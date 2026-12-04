@@ -268,7 +268,11 @@ $$
 
 六份的最优辨路率为 $1/2+\sqrt{15}|W|/16$。在六次张量积展开中，所有变化的矩都正比于 $W$。代入 $(3/5,4/5)$，在七维对称空间把密度矩阵之差除以 $W$，其特征多项式为 $x(x^2-5/192)^3$，于是由迹范数得到上式。能达到的最大值是 $1/2+\sqrt5/96$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397635848)
 
-- <a id="mirror-arc-qomega-route-li-deficit"></a> [在两条原生弧上，可以把黎曼零点的正性具体读成什么？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-li-deficit) · [从费耶尔谱测量路径亏量](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-li-deficit) <details><summary>逐项链接</summary><a id="mirror-arc-qomega-route-fejer-estimator"></a> [按原来的持续零点条目分布抽样，能否用有界的原生读数估计同一个李系数？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-fejer-estimator)</details>
+**李系数的有界读数。** 固定探测器的跨零点亏额给出李系数；按原持续出现律抽样时，有限谐波展开和可见度补偿给出有限方差评分。完整论证与制备条件见下列专题入口。
+
+- <a id="mirror-arc-qomega-route-li-deficit"></a>[双弧亏额与李系数](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-li-deficit)
+- <a id="mirror-arc-qomega-route-fejer-estimator"></a>[原出现律下的有限 Fejér 估计器](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fejer-estimator)
+- <a id="mirror-arc-qomega-route-finite-phase-access"></a>[有限相位副本、查询与原生制备义务](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-finite-phase-access)
 
 <a id="mirror-arc-qomega-walsh-centroid-entropy"></a>
 
@@ -360,7 +364,7 @@ $$
 
 <a id="mirror-arc-qomega-adaptive-li-asymptotic"></a>
 
-**如果每个零点都用最佳标签，整项李系数还留下多少？** `MODEL / ARGUED` 在[双弧标定](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-route-li-deficit)中取 $t\ge2$，把固定和最佳读法的总亏额均除以 $g_t$。固定读法给出 $\lambda_n$。令 $\theta_\gamma=2\arctan(1/(2\gamma))$，最佳读法给出
+**如果每个零点都用最佳标签，整项李系数还留下多少？** `MODEL / ARGUED` 在[双弧标定](#mirror-arc-qomega-route-li-deficit)中取 $t\ge2$，把固定和最佳读法的总亏额均除以 $g_t$。固定读法给出 $\lambda_n$。令 $\theta_\gamma=2\arctan(1/(2\gamma))$，最佳读法给出
 
 $$
 B_n=\lambda_n+4\sum_{\gamma>0:\,\cos(n\theta_\gamma)<0}\cos(n\theta_\gamma).
@@ -875,21 +879,7 @@ $P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
 
 **素数输入怎样改变一拍与两拍的返回率？** `MODEL` 沿用[一拍与两拍实验](#mirror-arc-qomega-native-second-cut)的固定双射 $b=\pi(a)$，各标签共享正实部旋量的相位约定。制备各卦概率 $p_a=(1+\lambda a_1)/8$ 的纯态，在同一受控门相干作用一次或两次后，把系统投影回其制备射线。写 $D=\sum p_a(a-b)$、$C=\sum p_a(a\times b)$。`ARGUED` 两次实验的返回概率之差为 $\Delta=P_1-P_2=-D\cdot C/4$。均匀时 $D=0$，故每种配对都有 $\Delta=\lambda(A+B\lambda)$。在两个端点 $\lambda=\pm1$，概率之差的绝对值至多为一，于是整个区间都有 $|\Delta|\le|\lambda|$。配对 $(x,y,z)\mapsto(-x,-z,y)$ 在每一点都取到上界，两种返回率分别是 $(1-\lambda)^2/4,(1+\lambda)^2/4$。由书中引用的[经典黎曼猜想定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点在临界线上。固定素数 $p$，令 $\lambda=\lambda_p(T)=N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma\log p)$，其中零点按重数计，$N(T)>0$ 为所计零点数。由[固定频率兰道公式](appendix-c.md)，当 $T\to\infty$ 时带符号的平均值渐近于 $-(\log p)/(\sqrt p\log T)$，最优绝对差为其绝对值。`MODEL` 这里允许实数制备。`NUM` 前十万正纵坐标给出的最大差异在 $p=2$ 时约为 $0.058418$，在 $p=13$ 时约为 $0.084813$。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7403716103)
 
-<a id="mirror-arc-qomega-frame-prime-squares"></a>
-
-**素数一次项能看出闭路标架的转动吗？** 取[闭路平均](#mirror-arc-qomega-closed-transport-spectrum)中的 $t_k=\operatorname{Tr}K^k=6/2^k+12/8^k$、$r_k=\operatorname{Tr}P^k=1+2/4^k$。定义一个算术观测：在每个素数 $p$ 放同一局部因子 $\det(I-p^{-s}K)^{-1}$，在 $\Re s>1$ 将所有因子相乘得到 $F_K$，对终点算子同样定义 $F_P$。把三个方向与三次终点读数相较，素数幂 $p^k$ 的迹权差为 $d_k=t_k-3r_k=(6\,2^{-k}-3)r_k$。于是 $d_1=0$，$d_2=-27/16$，以后每项都严格为负。写 $\Delta\Psi(X)=\sum_{p^k\le X}d_k\log p$。第 15 章引用的[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给[冻结的 Schoenfeld 界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)提供参数 `hRH`。对实数 $y\ge5000$，该界给出 $|\psi(y)-y|\le(7/8)\sqrt y\log^2 y$。 `ARGUED` 定义 $\theta(y)=\sum_{p\le y}\log p$。在 $\psi(y)$ 中减去 $j\ge2$ 的素数幂，每个 $j$ 的和至多为 $y^{1/j}\log y$，指数个数至多为 $\log_2 y$，故 $\theta(y)=y+O(\sqrt y\log^2 y)$。取 $y=\sqrt X$，平方项是 $-(27/16)\theta(\sqrt X)$，其误差为 $O(X^{1/4}\log^2X)$。权重 $d_k$ 一致有界，用同一计数从 $k=3$ 起求和得尾项 $O(X^{1/3}\log^2X)$。于是 $\Delta\Psi(X)=-(27/16)\sqrt X+O(X^{1/3}\log^2X)$。 [第 15 章的两步引用](https://github.com/the-omega-institute/trureturing-books/blob/930e7c6b17b0fec7e57ce785a171b6decef2dbad/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#L47)
-
-这项消去还可直接在零点上检验。因 $t_1=9/2,\ t_2=27/16$，欧拉乘积的对数逐项给出
-
-$$F_K^{32}=\zeta(s)^{144}\zeta(2s)^{-45}E_K(s),\qquad (F_K/F_P^3)^{32}=\zeta(2s)^{-27}E_\Delta(s).$$
-
-余因子的对数均从 $p^{-3s}$ 起，系数有界，所以 $E_K,E_\Delta$ 在 $\Re s>1/3$ 全纯且无零点。由上述冻结定理，$\zeta(2s)$ 的非平凡零点实部为 $1/4$，故在 $\Re s>1/3$ 的所有有限值均非零。第一式中每个重数为 $m$ 的非实经典零点具有重数 $144m$，第二式中这些零点全部消去。因 $\zeta(1/2)\ne0$，$\zeta(2s)$ 在 $s=1/2$ 的一阶极点分别在 $F_K^{32}$ 与 $(F_K/F_P^3)^{32}$ 留下 $45$ 阶和 $27$ 阶实零点。给每个素数配置同一输运算子，是这项比较所选的定义。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404367955)
-
-<a id="mirror-arc-qomega-prime-cube-frame"></a>
-
-**能构造一个在素数与素数平方上都读零的标架观测吗？** 沿用上述门与素数幂的对应。令 $P,K,Q$ 分别输运端点质量、三维切向量、五维实对称无迹偏振张量，张量沿闭路按 $X\mapsto R X R^\top$ 变换。记 $h_k=\operatorname{Tr}Q^k-\operatorname{Tr}K^k-2\operatorname{Tr}P^k$。若一条闭路的标架转角为 $\phi$，三个表示的迹之差逐路便是 $(1+2\cos\phi+2\cos2\phi)-(1+2\cos\phi)-2=-4\sin^2\phi$。一拍或两拍返回时只能转零圈或半圈，因此 $h_1=h_2=0$。三拍已有四分之一圈，之后可在起点追加静止门，故所有 $k\ge3$ 都有 $h_k<0$。
-
-对三拍闭路，记 $z=\operatorname{tr}R$。此路的差为 $(z+1)(z-3)$。逐项累加[一门与双门的标架计数](#mirror-arc-qomega-full-frame)，反转直达门即闭合第三条边。固定起点的 $22528$ 个返回字按十二个起点与门权重乘 $12/64^3$，给出 $h_3=-157/192$。第 15 章引用的[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给[冻结的 Schoenfeld 界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)提供参数 `hRH`。对 $y\ge5000$，$|\psi(y)-y|\le(7/8)\sqrt y\log^2y$。 `ARGUED` 在 $\psi(y)$ 中减去 $j\ge2$ 的素数幂，它们合计为 $O(\sqrt y\log^2y)$，故 $\theta(y)=\sum_{p\le y}\log p=y+O(\sqrt y\log^2y)$。取 $y=X^{1/3}$，立方项 $h_3\theta(X^{1/3})$ 的误差为 $O(X^{1/6}\log^2X)$。各 $h_k$ 一致有界，逐指数用 $X^{1/k}\log X$ 估计从 $k=4$ 开始的尾和，得 $O(X^{1/4}\log^2 X)$。因此 $\sum_{p^k\le X}h_k\log p=-(157/192)X^{1/3}+O(X^{1/4}\log^2 X)$。系数的符号来自各闭路的几何量。 [第 15 章的两步引用](https://github.com/the-omega-institute/trureturing-books/blob/930e7c6b17b0fec7e57ce785a171b6decef2dbad/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#L47) [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7404542689)
+- <a id="mirror-arc-qomega-frame-prime-squares"></a> [素数一次项能看出闭路标架的转动吗？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-frame-prime-squares) · [同一标架中的素数幂](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-frame-prime-squares) <details><summary>逐项链接</summary><a id="mirror-arc-qomega-prime-cube-frame"></a> [能构造一个在素数与素数平方上都读零的标架观测吗？](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-prime-cube-frame)</details>
 
 <a id="mirror-arc-qomega-prime-route-cancellation"></a>
 

@@ -1354,7 +1354,7 @@
     ],
     duel: [
       ['高斯—博内对决', 'Gauss–Bonnet duel'],
-      ['欧氏鞍颈 · 射影常曲率', 'Euclidean neck · projective curvature']
+      ['克莱因瓶 · 射影平面', 'Klein bottle · projective plane']
     ],
     klein: [
       ['64 补片钻探', '64-patch drilling'],
@@ -1389,7 +1389,7 @@
         if (!m.curv.exact) return L(`表盘在两站之间：曲面跟着 detGram3 连续变形。`, `Between two stops: the patch deforms with detGram3.`);
         if (st.real)
           return lens
-            ? L(`${L(...st.name)}：detGram3 ${sign(st.det) > 0 ? '> 0，补片向外鼓（K > 0）' : '= 0，三条方向共面，补片压成平面'}。`, `${L(...st.name)}: detGram3 ${sign(st.det) > 0 ? '> 0, the patch bulges outward (K > 0)' : '= 0, the three directions are coplanar and the patch is flat'}.`)
+            ? L(`${L(...st.name)}：detGram3 ${sign(st.det) > 0 ? '> 0，三条方向线性无关' : '= 0，三条方向共面'}。`, `${L(...st.name)}: detGram3 ${sign(st.det) > 0 ? '> 0, the three directions are independent' : '= 0, the three directions are coplanar'}.`)
             : L(`${L(...st.name)}：det U = ${int(st.detU)}，detGram3 = det U²/(${st.n2.map(int).join('·')}) = ${fstr(st.det)}。`, `${L(...st.name)}: det U = ${int(st.detU)}, detGram3 = det U²/(${st.n2.map(int).join('·')}) = ${fstr(st.det)}.`);
         return L(`${L(...st.name)}：detGram3 = ${fstr(st.det)} < 0，最小特征值 ${st.eigQ ? '= ' + fstr(st.eigQ[0]) : approx(st.eig[0], 4)}，没有实向量能实现它（反事实）。`, `${L(...st.name)}: detGram3 = ${fstr(st.det)} < 0, least eigenvalue ${st.eigQ ? '= ' + fstr(st.eigQ[0]) : approx(st.eig[0], 4)}; no real vectors realize it (counterfactual).`) + (c < 0 ? '' : '');
       }
@@ -1459,10 +1459,10 @@
       case 'curv':
         return {
           long: [
-            '表盘从反事实鞍面走到八分体穹顶：detGram3 为正时补片向外鼓（青），为零时三条方向共面、平行六面体压平（墨），为负的格拉姆在实数里画不出来，只剩内凹的鞍面（品红）。',
-            'The dial runs from the counterfactual saddle to the octant dome: with detGram3 > 0 the patch bulges outward (cyan), at 0 the three directions are coplanar and the parallelepiped is flat (ink), and a negative Gram has no real picture, only an inward saddle (magenta).'
+            '三个青色站给出三条单位方向张成的体积平方。墨色站的三条方向共面。品红鞍形标出正定内积中无法实现的矩阵。',
+            'At the three cyan stops the determinant gives the squared volume spanned by the unit directions. At the ink stop the directions are coplanar. A magenta saddle marks a matrix that a positive-definite inner product cannot realize.'
           ],
-          fig: ['detGram3 > 0 外鼓（青），= 0 压平（墨），< 0 只是反事实鞍面（品红）。', 'detGram3 > 0 bulges (cyan), = 0 is flat (ink), < 0 is only a counterfactual saddle (magenta).']
+          fig: ['青色为满秩，墨色为共面，品红为不能实现的矩阵。', 'Cyan marks full rank, ink marks coplanarity and magenta marks an unrealizable matrix.']
         };
       case 'hecke':
         return {
@@ -1475,10 +1475,10 @@
       case 'duel':
         return {
           long: [
-            '左边是 ℝ³ 里的克莱因瓶：曲率的正负两部分相抵，∫K dA = 0，所以一定有品红的鞍颈，还穿过自己一次。右边是 S² 的两叶（青色上叶、紫色下叶）：对径点粘在一起就是 ℝP²，每一块都是 K = +1，没有鞍点。',
-            'Left, the Klein bottle in ℝ³: its positive and negative curvature cancel, ∫K dA = 0, so a magenta saddle neck is forced, and it passes through itself once. Right, the two sheets of S² (cyan above, violet below): glued at antipodes they make ℝP², and every patch has K = +1, no saddle point.'
+            '左侧克莱因瓶的欧拉示性数为 0，沿这条浸入路径可采到正、负曲率。右侧是单位球面对径粘合得到的射影平面，欧拉示性数为 1，曲率积分为 2π。',
+            'The Klein bottle on the left has Euler characteristic zero. The marked path on this immersion visits both signs of curvature. The antipodal quotient of the unit sphere on the right is a projective plane of Euler characteristic one and total curvature 2π.'
           ],
-          fig: ['瓶子：∫K dA = 0，品红鞍颈与自交；ℝP²：处处 K = +1，对径粘合。', 'Bottle: ∫K dA = 0, magenta neck and a double curve; ℝP²: K = +1 everywhere, antipodes glued.']
+          fig: ['克莱因瓶的总曲率为 0，圆射影平面的总曲率为 2π。', 'Total curvature is zero on the Klein bottle and 2π on the round projective plane.']
         };
       case 'klein':
         return {

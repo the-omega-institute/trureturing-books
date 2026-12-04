@@ -118,7 +118,7 @@ Indeed $D>0$ and squaring $D+eb\le e\sqrt{b^2+(cx-s)^2}$ gives the cap. Rational
 
 Bisect the longest interval in the $c,s$ box for the aligned case and in the $c,s,b$ box for the opposite case. Discard cells above the length limit or below the target coefficient. Use exact dyadic interval arithmetic with outward square roots. In cells where the aligned cap controls, a centered estimate uses the first partial derivatives in $c,s$. The replay verifies the upper bound with 8,637 aligned cells and 5,131 opposite cells. The meridian middle leg already has a smaller bound.
 
-For the lower witness take $c=8063/5000$, $b=98583/100000$, and $\tan(\theta/2)=201/1000$ with aligned signs. The replay verifies $M>U$ and $\sqrt{M^2+U^2}<T<M+U$ with outward bounds. Its coefficient exceeds $0.02032502$. Run `python3 books/omega-unification/replay/intrinsic-waist-design.py` from the repository root to reproduce the bounds.
+For the lower witness take $c=8063/5000$, $b=98583/100000$, and $\tan(\theta/2)=201/1000$ with aligned signs. The replay verifies $M>U$ and $\sqrt{M^2+U^2}<T<M+U$ with outward bounds. Its coefficient exceeds $0.02032502$. Run `python3 experiments/ch39-omega-research/replay/intrinsic-waist-design.py` from the experiment repository root to reproduce the bounds.
 
 ### The unique maximizing waist shape {#ou-body-intrinsic-waist-maximizing-shape}
 
@@ -232,7 +232,7 @@ k\bar j+k_3\bar l+\frac{R}{12h}k^3\bar l
 $$
 To obtain it, parameterize the short geodesic affinely on $[0,1]$ with leading latitude $l(t)=l_0+(l_1-l_0)t$ and leading angular velocity $k$. The cubic corrections with zero endpoint values have second derivatives $-Rk^2l(t)/h$ in latitude and $2hk(l_1-l_0)l(t)/R$ in angular arclength, by the geodesic equation. Integrating $\sin\lambda\,dr$ gives the formula. It includes the edge from $A$ to the one-join corner, whose angular displacement starts at cubic order.
 
-The replay inserts the cubic endpoint and corner expansions, including $b=b_*-\nu\epsilon^2+O(\epsilon^4)$, and composes the edge transfers through degree four. It reads the antisymmetric part in the registered waist frame and substitutes the Cayley clock expansion. Simultaneous reversal of latitude and both angular coordinates fixes the waist vertex and acts there as minus the identity. It conjugates the loops at opposite signs of $\epsilon$, so the registered matrices are even in $\epsilon$. This gives the stated remainder after clock substitution. Run `python3 books/omega-unification/replay/intrinsic-waist-holonomy.py` from the repository root to reproduce the interval bounds.
+The replay inserts the cubic endpoint and corner expansions, including $b=b_*-\nu\epsilon^2+O(\epsilon^4)$, and composes the edge transfers through degree four. It reads the antisymmetric part in the registered waist frame and substitutes the Cayley clock expansion. Simultaneous reversal of latitude and both angular coordinates fixes the waist vertex and acts there as minus the identity. It conjugates the loops at opposite signs of $\epsilon$, so the registered matrices are even in $\epsilon$. This gives the stated remainder after clock substitution. Run `python3 experiments/ch39-omega-research/replay/intrinsic-waist-holonomy.py` from the experiment repository root to reproduce the interval bounds.
 
 ### How does a shared frame resolve the relative transport on the double-null branch? {#ou-waist-double-null-fixed-frame-expansion}
 
@@ -886,7 +886,7 @@ The first two terms give the desired endpoint dot products. The Gram determinant
 The exact integer replay checks the two-turn construction and the single-shell classification for seven primes.
 
 ~~~sh
-python3 books/omega-unification/replay/prime-power-waist-turns.py
+python3 experiments/ch39-omega-research/replay/prime-power-waist-turns.py
 ~~~
 
 ## Radial shutters on waist routes of equal length {#ou-waist-radial-shutters-derivation}

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "43038b96aafad893d9e6dc1ffe348c92fbc7acde",
-  "pinned_at": "2026-12-04T10:09:00Z",
+  "commit": "c7a67b64047cd1df1349d9c817197a0b54069757",
+  "pinned_at": "2026-12-04T16:08:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -644,7 +644,12 @@
       "kind": "theorem",
       "statement_id": "sha256:73452cca2519671f0aac9172804b037d4893debaea39150d42b302516ea39ac3",
       "line": 223,
-      "signature": "theorem three_gap_card_le_three (a : ℝ) (N : ℕ) : (gaps a N).toFinset.card ≤ 3"
+      "signature": "theorem three_gap_card_le_three (a : ℝ) (N : ℕ) : (gaps a N).toFinset.card ≤ 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Phase/ThreeGap/Main.three_gap_lengths_eq": {
       "module": "D5/S1/Phase/ThreeGap/Main",
@@ -652,7 +657,12 @@
       "kind": "theorem",
       "statement_id": "sha256:73452cca2519671f0aac9172804b037d4893debaea39150d42b302516ea39ac3",
       "line": 237,
-      "signature": "theorem three_gap_lengths_eq (a : ℝ) {N : ℕ} (h3 : (gaps a N).toFinset.card = 3) : (gaps a N).toFinset = ({etaPos a N, etaNeg a N, etaPos a N + etaNeg a N} : Finset ℝ)"
+      "signature": "theorem three_gap_lengths_eq (a : ℝ) {N : ℕ} (h3 : (gaps a N).toFinset.card = 3) : (gaps a N).toFinset = ({etaPos a N, etaNeg a N, etaPos a N + etaNeg a N} : Finset ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Recurrence/NormOneTraceAddition.trace_recurrence": {
       "module": "D5/S1/Recurrence/NormOneTraceAddition",
@@ -1131,11 +1141,50 @@
       "line": 114,
       "signature": "theorem critical_window_off_mass {a : ℝ} (ha : 1 ≤ a) {g : ℝ → ℝ} (hg : Measurable g) {M : ℝ} (hM : ∀ u, 0 ≤ u → |g u| ≤ M * exp (2*u)) : let k"
     },
+    "D5/S3/Analytic/MomentMinors/FiveBandTriplePositivity.three_probes_posSemidef_iff": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandTriplePositivity",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandTriplePositivity.three_probes_posSemidef_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:9deff441c27684e251d732ac3aa79abeb094eaa59f813f88e8efabc761a8f095",
+      "line": 148,
+      "signature": "theorem three_probes_posSemidef_iff {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (a : ℤ → ℂ) (h0 : a 0 = 1) (ha : ∀ j, 2 < |j| → a j = 0) (hconj : ∀ j, a (-j) = conj (a j)) : (∀ t : Fin 3 → ℝ, (gram u L 2 a t).PosSemidef) ↔ ‖a 2 - (a 1) ^ 2‖ ≤ 1 - ‖a 1‖ ^ 2 ∧ 2 * ‖a 2‖ ^ 2 ≤ 1 ∧ ‖a 1‖ ^ 2 + ‖a 2‖ ^ 2 ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/MomentMinors/MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandProbePositivity",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns",
+      "kind": "theorem",
+      "statement_id": "sha256:6e64a82e3312473e76bb8977e45e578582501e030bc748254fdc6658c06e7561",
+      "line": 444,
+      "signature": "theorem all_probes_posSemidef_iff_bounded_patterns {n : ℕ} (hn : 0 < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (q : ℕ) (a : ℤ → ℂ) (ha : ∀ j, (q : ℤ) < |j| → a j = 0) (hconj : ∀ j, a (-j) = conj (a j)) : (∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) ↔ (∀ p : Fin n → ℤ, p ⟨0, hn⟩ = 0 → StrictMono p → (∀ i j : Fin n, j.val = i.val + 1 → p j - p i ≤ (q : ℤ) + 1) → (sectionMatrix a p).PosSemidef)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/MomentMinors/MultibandSymbolLowerBound.symbol_lower_of_all_probes": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandSymbolLowerBound",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandSymbolLowerBound.symbol_lower_of_all_probes",
+      "kind": "theorem",
+      "statement_id": "sha256:98300fa7440648a3336fc1fdd4b736698fb2ea3cb4a8f37651a5aee4b0dd7248",
+      "line": 394,
+      "signature": "theorem symbol_lower_of_all_probes {n q : ℕ} (hnq : q < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (a : ℤ → ℂ) (ha : ∀ d, (q : ℤ) < |d| → a d = 0) (hc : ∀ d, a (-d) = conj (a d)) (hPSD : ∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) (z : ℂ) (hz : ‖z‖ = 1) : -2 * (1 - Real.cos (Real.pi / (n + 1 : ℝ))) * (∑ j ∈ Finset.Icc 1 q, (j : ℝ) ^ 2 * ‖a j‖) ≤ (a 0).re + 2 * ∑ j ∈ Finset.Icc 1 q, (a j * z ^ j).re",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity.relative_gram_sharp": {
       "module": "D5/S3/Analytic/MomentMinors/ThreeBandProbePositivity",
       "name": "D5.S3.Analytic.MomentMinors.ThreeBandProbePositivity.relative_gram_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:0e7bb25a58d8fd8f354cc61a16080b68cc64d8b6944fed34247a42f31b6b923a",
+      "statement_id": "sha256:39b76ec35ea47f81a886d20c73c4fabb3b717e12aa0e921aa61761c81269b9d0",
       "line": 790,
       "signature": "theorem relative_gram_sharp {n : ℕ} (hn : 2 ≤ n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b r : ℝ} (hL : 0 < L) (hw : w < L) (hr : 0 ≤ r) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) (phase : ℂ) (hphase : ‖phase‖ = 1) : let γ",
       "axioms": [
@@ -1824,6 +1873,58 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicGapDefect.cubicGapMass_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:6e68c5ad4f676646ae051fba131ff685690087a0eac24ee2206a7b90a6ebacc0",
+      "line": 348,
+      "signature": "theorem cubicGapMass_bound {L : ℕ} : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_fractional_moment": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicGapDefect.cubicGapMass_eq_fractional_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:6e68c5ad4f676646ae051fba131ff685690087a0eac24ee2206a7b90a6ebacc0",
+      "line": 219,
+      "signature": "theorem cubicGapMass_eq_fractional_moment (n : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_simplex_integral": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicGapDefect.cubicGapMass_eq_simplex_integral",
+      "kind": "theorem",
+      "statement_id": "sha256:6e68c5ad4f676646ae051fba131ff685690087a0eac24ee2206a7b90a6ebacc0",
+      "line": 296,
+      "signature": "theorem cubicGapMass_eq_simplex_integral (n : ℕ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubic_quartic_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCubicGapDefect.cubic_quartic_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:6e68c5ad4f676646ae051fba131ff685690087a0eac24ee2206a7b90a6ebacc0",
+      "line": 383,
+      "signature": "theorem cubic_quartic_bound (m : ℕ) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.early_threshold_derivative_pos": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.early_threshold_derivative_pos",
@@ -1980,6 +2081,45 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.depth_remainder_expansion": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.depth_remainder_expansion",
+      "kind": "theorem",
+      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
+      "line": 547,
+      "signature": "theorem depth_remainder_expansion (m : ℕ) : let R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
+      "line": 489,
+      "signature": "theorem finite_gap_quadratic_bound (m : ℕ) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:9d1218231134a992c8adbdc57fbe5c65de4aa1e89643e470d9998afb66c47ceb",
+      "line": 465,
+      "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingDepthResolventCorrection.moving_depth_integral_limit",
@@ -2088,8 +2228,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexGapMass.mass_eq_simplex_integral",
       "kind": "theorem",
-      "statement_id": "sha256:aac3662dbf8b112af15725ad0948d949d35c91d715fa7b4e3d799127df32c667",
-      "line": 379,
+      "statement_id": "sha256:5ffe81b327325077ae5a4730ab52d4d325251e8804f56343489bf19a98d61493",
+      "line": 426,
       "signature": "theorem mass_eq_simplex_integral (n : ℕ) : let M",
       "axioms": [
         "Classical.choice",
@@ -15550,6 +15690,58 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeCommonOffset.common_offset_eq": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeCommonOffset",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeCommonOffset.common_offset_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:3574a09c06c2afca2c6f89b1a26673397496d55df5407ffaf8259c8fffb56336",
+      "line": 100,
+      "signature": "public theorem common_offset_eq {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : commonOffsetSet rates d t₀ t₁ = commonOffsetRegion a b d t₀ t₁",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptHull.endpoint_hull": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptHull",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeSweptHull.endpoint_hull",
+      "kind": "theorem",
+      "statement_id": "sha256:08e3c74ddbfd477102117e8941074cc5872d439caf21e9b7835b026eb24ce4c0",
+      "line": 129,
+      "signature": "public theorem endpoint_hull {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : convexHull ℝ (sweptVertices rates d t₀ t₁) = endpointHull a b d t₀ t₁",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptLowerBoundary.lower_boundary": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeSweptLowerBoundary",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeSweptLowerBoundary.lower_boundary",
+      "kind": "theorem",
+      "statement_id": "sha256:c1b905bea83f3f54ddd2be9838c861df5c79c9b55c9c36e1b299e62c2bdaf8ac",
+      "line": 99,
+      "signature": "public theorem lower_boundary {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a * t₀) (hhi : b * (t₁ + d) ≤ log 3) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : let F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/FirstPrimeTwoIntervalCertificate.exactly_two": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FirstPrimeTwoIntervalCertificate",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FirstPrimeTwoIntervalCertificate.exactly_two",
+      "kind": "theorem",
+      "statement_id": "sha256:7196af63d93c5f920546ac2c9fd09178444420789b15053974a33d6ec08a3fb2",
+      "line": 60,
+      "signature": "public theorem exactly_two {rates : Set ℝ} {a b d t₀ t₁ : ℝ} (hd : 0 < d) (ht₀ : 0 < t₀) (h01 : t₀ ≤ t₁) (hlo : log 2 < a*t₀) (hhi : b*(t₁+d) < log 3) (haS : a ∈ rates) (hbS : b ∈ rates) (hS : rates ⊆ Icc a b) : convexHull ℝ (sweptVertices rates d t₀ t₁) \\ commonOffsetSet rates d t₀ t₁ = certificateRegion rates b d t₀ t₁",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability.exists_late_uniform_stable_schedule": {
       "module": "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability",
       "name": "D5.S3.Geometry.ProbabilityTransport.LateRateDelayStability.exists_late_uniform_stable_schedule",
@@ -16890,7 +17082,12 @@
       "kind": "theorem",
       "statement_id": "sha256:54510d39cca680833b9e9afdac044d7ea7bc354f9e3ee4e84d88341f7c11efa9",
       "line": 34,
-      "signature": "theorem prefix_constrained_greedy_optimality {Channel : Type u} [Finite Channel] (depth budget : Nat) (gain : Channel → Fin depth → Real) (gain_antitone : ∀ channel, Antitone (gain channel)) (top : Finset (Channel × Fin depth)) (top_card : top.card = budget) (top_dominates : ∀ inside ∈ top, ∀ outside ∉ top, gain outside.1 outside.2 ≤ gain inside.1 inside.2) : ∃ adjusted : Finset (Channel × Fin depth), adjusted.card = budget ∧ (∀ channel level, (channel, level) ∈ adjusted → ∀ earlier, earlier < level → (channel, earlier) ∈ adjusted) ∧ (∑ cell ∈ top, gain cell.1 cell.2) ≤ ∑ cell ∈ adjusted, gain"
+      "signature": "theorem prefix_constrained_greedy_optimality {Channel : Type u} [Finite Channel] (depth budget : Nat) (gain : Channel → Fin depth → Real) (gain_antitone : ∀ channel, Antitone (gain channel)) (top : Finset (Channel × Fin depth)) (top_card : top.card = budget) (top_dominates : ∀ inside ∈ top, ∀ outside ∉ top, gain outside.1 outside.2 ≤ gain inside.1 inside.2) : ∃ adjusted : Finset (Channel × Fin depth), adjusted.card = budget ∧ (∀ channel level, (channel, level) ∈ adjusted → ∀ earlier, earlier < level → (channel, earlier) ∈ adjusted) ∧ (∑ cell ∈ top, gain cell.1 cell.2) ≤ ∑ cell ∈ adjusted, gain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction": {
       "module": "D5/S3/Observer/BornReduction",
@@ -26466,6 +26663,14 @@
       "line": 24,
       "signature": "theorem qubit_weyl_star : qubitZ * qubitX = -(qubitX * qubitZ) ∧ star qubitX = qubitX ∧ star qubitZ = qubitZ ∧ qubitX ^ 2 = 1 ∧ qubitZ ^ 2 = 1"
     },
+    "D5/S3/Quantum/FixedPointProjection.faithfulTraceZero": {
+      "module": "D5/S3/Quantum/FixedPointProjection",
+      "name": "D5.S3.Quantum.FixedPointProjection.Faithful.faithfulTraceZero",
+      "kind": "theorem",
+      "statement_id": "sha256:3682bd2f8e44f2dc9b8a4e24da8e83f64981410ee35d8b1d08cc31f046990afd",
+      "line": 203,
+      "signature": "lemma faithfulTraceZero (σ D : Matrix n n ℂ) (hσ : σ.PosDef) (hD : D.PosSemidef) (hz : (σ * D).trace = 0) : D = 0"
+    },
     "D5/S3/Quantum/Foundation/BinaryCenterGeometry.repeated_block_finite_compatibility": {
       "module": "D5/S3/Quantum/Foundation/BinaryCenterGeometry",
       "name": "D5.S3.Quantum.Foundation.BinaryCenterGeometry.repeated_block_finite_compatibility",
@@ -31570,6 +31775,14 @@
       "statement_id": "sha256:2909ef65010735ed4ca29ba011f64369fe2438d906d77a2deab5a2e1fba79a09",
       "line": 90,
       "signature": "theorem complete_quantum_channel (K : s → Matrix b a ℂ) (P : Matrix a a ℂ) (v : b) (hP : Pᴴ = P) (hPP : P * P = P) (hK : (∑ i, (K i)ᴴ * K i) = P) : ∃ channel : QuantumChannel a b, ∀ X : Matrix a a ℂ, CStarMatrix.ofMatrix.symm (channel.toCompletelyPositiveMap (CStarMatrix.ofMatrix X)) = (∑ i, K i * X * (K i)ᴴ) + Matrix.trace ((1 - P) * X) • Matrix.single v v (1 : ℂ)"
+    },
+    "D5/S3/Quantum/Recovery/KrausLeftInverseNecessity.identity_kraus_scalar": {
+      "module": "D5/S3/Quantum/Recovery/KrausLeftInverseNecessity",
+      "name": "D5.S3.Quantum.Recovery.KrausLeftInverseNecessity.identity_kraus_scalar",
+      "kind": "theorem",
+      "statement_id": "sha256:ad0ec123207d221a4ca3d555d32acce658cfd96f65ea766e3462b4e6a81dd41a",
+      "line": 64,
+      "signature": "theorem identity_kraus_scalar (F : s → Matrix d d ℂ) (hF : ∀ X : Matrix d d ℂ, (∑ a, F a * X * (F a)ᴴ) = X) (j₀ : d) (a : s) : F a = F a j₀ j₀ • (1 : Matrix d d ℂ)"
     },
     "D5/S3/Quantum/Recovery/KrausLeftInverseNecessity.left_inverse_error_products": {
       "module": "D5/S3/Quantum/Recovery/KrausLeftInverseNecessity",

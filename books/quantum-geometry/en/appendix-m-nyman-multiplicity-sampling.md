@@ -384,6 +384,47 @@ $$
 
 For $t\ge0$, the derivative is $f^{(d)}(t)=2\Gamma(d+3/2)\sqrt{t}/\sqrt{\pi}$, including at zero. For $Y=\sum_{i=1}^L p_i^2 X_i$, where the $X_i$ are independent rate-one exponentials, the rational product is $Q_p(u)=\mathbb E[e^{-Y/u^2}]$. Integrating $1-Q_p(u)$ gives $M(p)=(2/\sqrt{\pi})\mathbb E[\sqrt Y]$. The radial change of variables separates this moment into a Gamma moment and a simplex average. The squared knots may coincide or vanish. For $L=1$, the simplex integral evaluates at the sole knot and gives $|p_1|$. Multiplying this value of $M(p)$ by $2\binom{n+L-1}{L}$ gives the first-order term at zero depth. [Simplex formula](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral) · [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1)
 
+**The quadratic coefficient for arbitrary finite gaps at moving depth.** Fix a nonnegative integer $m$ and a gap count $L\ge1$, and put $a=1-x>0$. For the kernel $G_a(s)=(1+s)^{-2}(a+s)^{-m}$ on $s\ge0$, let $R_j$ be the signed remainder and $C_j(a)=R_j(a,0)$, so that
+$$
+G_a(s)=\sum_{j<L}(-s)^j C_j(a)+(-s)^L R_L(a,s),
+\qquad C_L(a)-R_L(a,s)=sR_{L+1}(a,s).
+$$
+Write $G_a$ as a positive constant times a finite product of factors $(1+rs)^{-1}$. Adding the factors one at a time gives nonnegative and continuous remainders. [Mixed-rate remainder expansion](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.depth_remainder_expansion)
+
+With $Q_p$ and $M(p)$ as above, write $S=\sum_i p_i^2$ and set
+$$
+J_L(a)=\frac4\pi\int_0^\infty R_L(a,u^2)\,du,\qquad
+I_L(a,p)=\frac4\pi\int_0^\infty Q_p(u)R_L(a,u^2)\,du.
+$$
+Subtract the actual integral loss $J_L(a)-I_L(a,p)$ from the first-order term $2C_L(a)M(p)$. The resulting $F(a,p)$ satisfies
+$$
+0\le F(a,p)\le J_{L+1}(a)S,\qquad
+\frac{F(a,p)}{S}\longrightarrow J_{L+1}(a_0).
+$$
+The bound holds for every $a>0$ and every real gap vector. The limit takes $a\to a_0>0$ and each $p_i\to0$, with $S>0$ eventually, along any countably generated filter. Gaps may coincide, vanish, or shrink at arbitrary relative rates. [Quadratic error bound](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_bound) · [Quadratic coefficient](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_limit)
+
+The remainder recurrence writes $F$ as $(4/\pi)\int_0^\infty u^2(1-Q_p(u))R_{L+1}(a,u^2)\,du$. With $h=S/u^2$, the bounds $h/(1+h)\le 1-Q_p(u)\le h$ put the normalized factor $u^2(1-Q_p(u))/S$ in $[0,1]$ and give its limit as one for each $u>0$. On a compact positive neighborhood of $a_0$, a constant multiple of $(1+u^2)^{-1}$ dominates $R_{L+1}(a,u^2)$. For $m=L=1$ at $a_0=1$, the remainder is $R_2(1,u^2)=3r+2r^2+r^3$, where $r=(1+u^2)^{-1}$. The Beta integrals above give $J_2(1)=35/4$. Applying the integral coefficient to an actual root displacement also requires the corresponding pole balance and a comparison with a truncated root.
+
+**The cubic correction and a quartic error bound.** The difference between the quadratic bound $J_{L+1}(a)S$ and $F(a,p)$ comes from the part of the rational deficit that its squared-gap approximation misses. Put
+$$
+H_p(u)=S-u^2(1-Q_p(u)),\qquad
+K(p)=\frac4\pi\int_0^\infty H_p(u)\,du .
+$$
+For $u>0$, the two rational bounds above give $0\le H_p(u)\le S^2/(u^2+S)$. The half-line Cauchy integral yields $0\le K(p)\le 2S\sqrt S$, including $S=0$. [Bound for the cubic mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_bound)
+
+For $G(a,p)=J_{L+1}(a)S-F(a,p)$, the same recurrence gives the sharper estimate
+$$
+0\le C_{L+1}(a)K(p)-G(a,p)\le J_{L+2}(a)S^2 .
+$$
+Indeed, $G$ is the integral of $H_p(u)R_{L+1}(a,u^2)$ with prefactor $4/\pi$. Subtracting it from $C_{L+1}(a)K(p)$ replaces the factor $R_{L+1}$ by $u^2R_{L+2}$. The inequality $0\le u^2H_p(u)\le S^2$ gives the quartic bound. It holds at every $a>0$ and for any fixed finite $L\ge1$, with no separation condition on the gaps. [Quartic error bound](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubic_quartic_bound)
+
+With the independent rate-one exponentials and the simplex coordinates above, put $Y=\sum_i p_i^2 X_i$, $d=L-1$, and $f_3(t)=\max(t,0)^{d+3/2}$. Then
+$$
+K(p)=\frac{8}{3\sqrt\pi}\,\mathbb E[Y^{3/2}]
+=2\int_{\Delta_d} f_3^{(d)}\!\left(\sum_i w_i p_i^2\right)\,dw .
+$$
+Since $\mathbb E[Y]=S$, the integrand $H_p(u)$ is the mean of $Y-u^2(1-e^{-Y/u^2})=\int_0^Y(1-e^{-t/u^2})\,dt$. Integrating first over $u>0$ gives $\int_0^Y\sqrt{\pi t}\,dt$. The radial change of variables then gives the simplex formula, with the same coordinate volume and at coincident or zero squared gaps. For equal $S=2$, the pair $(1,1)$ gives $K=5$, while $(\sqrt2,0)$ gives $K=4\sqrt2$. These values follow directly from the rational integrand and distinguish gap shapes that share the same quadratic coefficient. Applying this estimate to a zero still requires a pole balance and a comparison with a root of the balance truncated at the corresponding depth. [Fractional moment](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_fractional_moment) · [Simplex formula](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_eq_simplex_integral)
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
