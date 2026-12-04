@@ -28,6 +28,18 @@ $$
 
 保留符号时，两个整行就决定 $R$。在前两行各读三个坐标轴，第三行由前两行的有向叉积给出。在指针限于三个坐标方向的固定实验中，五种标量设置无法分辨全部旋转。按固定指针 $p=e_j$ 给五个设置分组。已知非零门方向 $\alpha$ 时，由 $D=-2p^\mathsf T(R-I)\alpha$ 标定得到 $p\cdot\alpha-D/2=p^\mathsf T R\alpha$，所以门方向探测的是 $R$ 的第 $j$ 行。按组大小递减排列并记住原有行号，第二组至多有两个方向，第三组至多一个。让第二组对应的行垂直于本组方向，第三组对应的行垂直于第二组所选的行和本组已有的方向。两行均取单位长度，再按原有行序补成正定向标架。同时翻转所选的两行即得另一旋转，五个读数全都相同。若 $P$ 为两行的投影，两个不同旋转 $R,S$ 满足 $\|P(R-S)\|_F^2/\|R-S\|_F^2\in[1/2,1]$，因为 $(R-S)(R-S)^\mathsf T$ 是相对转轴正交补上投影的标量倍数。两端均可取到，故按 Frobenius 距离衡量，已标定两行读数的最坏反演因子为 $\sqrt2$。相应旋子仍有整体符号歧义。[有符号原生门的测量设计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327640147)
 
+## 反号延迟下的装调与报告阈值 {#ou-waist-opposite-delay-mounting}
+
+`MODEL` 每圈先走所选路线，再逆走共同参考路线。设两种比较圈在同一有向切平面上的输运为恒等与转角 $\theta=2\arctan(19/180)$ 的旋转。在超静态时空中以同一恒定亚光速行进，每圈的坐标时与固有时分别相同。指针在试验内随各圈连续输运，试验间复位。[等长腰面路线的输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) · [相对转角的标定](appendix-g-waist-spin-calibration.md#ou-waist-unoriented-winding)
+
+由经典 RH [@thm-ou-ch03-imported-rh]，从计重的实际带符号零点 $|\gamma|\le4096$ 按 $\operatorname{sinc}^4(\gamma/20)$ 归一化抽样。两档 $j=1,2$ 等概率，延迟 $t_1=\log2$、$t_2=-\log2$。另抽独立均匀数，以概率 $1/2+\cos(\gamma t_j)/4$ 走 $j$ 圈，否则走 $j+1$ 圈。余弦的偶性使两档选择较少圈数的边缘概率同为 $p$，且每档内两种圈数的概率均为正。隐藏圈数、纵坐标和计时记录，只读指针相对分析器的较暗投影平方 $F(x)=\min(\cos^2x,\sin^2x)$ 的总体分布。每路分别拟合每档的固定装调角，档间变化按模 $\pi/2$ 界于 $D$。
+
+`ARGUED` 若 $0\le D\le\theta$，旋转路线两档的圈后角对各相隔 $\theta$，两中点的差在 $[\theta-D,\theta+D]$。因 $2\theta<\pi/4$，至少一档的中点距折点集 $(\pi/4)\mathbb Z$ 至少 $(\theta-D)/2$。把角折到 $[0,\pi/4]$ 后，该档的两端覆盖 $[D/2,\theta-D/2]$ 或它的向上平移。函数 $\sin^2x$ 在此区间的导数递增，所以亮度差至少为 $\sin\theta\sin(\theta-D)$。擦去档位后，恒等路线的两个折角至多相距 $D$。因此 $D<\theta/2$ 时无法无误差覆盖旋转路线的两端。保留档位时，每档恒等亮度只有一个值，所以 $D<\theta$ 时也无法无误差共报。
+
+在 $D=\theta/2$，恒等路线用 $\theta/4,3\theta/4$，亮度为 $L=1/362$ 与 $H=292681/11859482$。旋转路线的初始相对角取 $-7\theta/4,-9\theta/4$，两档的圈后亮度依次为 $(H,L)$ 与 $(L,H)$，每对首值的条件概率均为 $p$。擦去档位后，两路线各以一半概率读到 $L,H$。在 $D=\theta$，旋转路线可把每档的两个圈后角都置于下折点的两侧、距折点 $\theta/2$，两档与恒等路线都读到 $\sin^2(\theta/2)$。所以两种无噪声装调阈值分别恰为 $\theta/2$ 与 $\theta$。
+
+在 $D=\theta/2$ 保留档位时，若每次报告的绝对亮度误差至多 $\varepsilon$，且误差可随隐藏分支变化，共报要求同档两个旋转亮度都落在一个恒等亮度的 $2\varepsilon$ 邻域内。由上面的折角界，其亮度跨度至少为 $H-L$。让恒等路线两档都取 $(H+L)/2$，各分支报告两路对应理想亮度的中点，恰达到临界误差 $(H-L)/4=32490/5929741$。若将亮度解释为记忆份额，还须把分析器的两个投影标定为所保留的记忆线与其正交补。[锐界推导与有理算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336670168)
+
 ## 同标签零互协方差与相位偏差椭圆 {#ou-waist-zero-diagonal-bias-ellipse}
 
 `MODEL` 在共同的有向横向标架中标定等时两路的复单位读数 $z_A,z_B$，以 $z_B\overline{z_A}=e^{i\theta}$ 表示二倍相对自旋。与[独立高斯误差下的三次去偏](appendix-g-waist-spin-calibration.md#ou-waist-correlated-exposures)相比，这里的相位已知，读数取自两路拟合系数的总体乘积。按重数保留同一有限窗内的正零点高度 $\gamma_i$ 作为配对标签。临界线定理 [@thm-ou-ch03-imported-rh] 给出 $\rho_i=1/2+i\gamma_i$。令 $\psi_i=\gamma_i\log\sqrt2$，两路使用同一个满列秩设计矩阵 $X$，行向量为 $(1,\cos\psi_i,-\sin\psi_i,\cos2\psi_i,-\sin2\psi_i)$。各路分别拟合常数和二次谐波。以最小二乘算子的两条基频行为 $L$，将每路的两个基频系数合成复数 $\widehat z_A,\widehat z_B$。假定无噪声时这两个系数对恰好给出 $z_A,z_B$。

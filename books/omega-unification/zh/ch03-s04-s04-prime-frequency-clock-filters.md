@@ -782,6 +782,8 @@ $$
 
 `MODEL / CERT` 还可以让两个等时腰面读数分别采用 $\zeta^2$ 与本原三阶特征共轭乘积的零点谱。容许每个候选各有一个任意误报的素数通道后，导子不超过 $39\,199$ 时，素数取到 $31$ 已足以在两组保留读数中找到系数不同的通道。 [一个素数通道误报时的谱辨识](ch03-mixed-prime-power-windows.md#ou-cubic-prime-channel-fault)
 
+同一个素数平方窗也可在保留三个地址的同时混合两档延迟。等时腰面路线在这种读法下的首次共报由混合谱系数的极值比决定。[双延迟混合的共报阈值](appendix-a-waist-design-corrections.md#ou-waist-blended-delay-contact)
+
 **擦去差值标签与扫线归属。** `MODEL` 先看四档单线读数。取外腿角为 $\pi/8$ 的反射等时腰部路线，把秩一窗口对准一转路线的抵达切线。一转与两转的带标签份额 $\kappa$ 分别为 $1$ 与 $0$。先用该份额设定延迟，再擦去差值的标签。把上文谱权重换为 $H_*(y)=H(y)\operatorname{sinc}^6(y/1600)$，取 $T=2^{22}$，对带符号的零点纵标按重数求和，记 $S_{*,T}(t)=\sum_{|\gamma|\le T}H_*(\gamma)\cos(t\gamma)$。在 $j=0,1,2,3$ 读取 $Y_j=u+vj+G S_{*,T}(t_j)+e_j$，其中 $t_j=\log4+\eta(1-\kappa)+\delta-\eta/2+(j-3/2)9/160$，共用时偏满足 $|\delta|\le1/200$，增益满足 $G\ge g_{\min}>0$，读数误差满足 $|e_j|\le\varepsilon$。从两个内点读数中分别减去端点连线在该处的值，再按从小到大报告两项差值的绝对值。两路即使分别拟合漂移，$u+vj$ 也会被消去。[反射腰部路线](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles) · [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 `ARGUED / CERT` 只取 $\log4$ 的素数幂项时，$\delta=0$ 处的两项内点读数恰好互换，共用增益时，无噪声的排序结果相同。完整公式的背景曲率随四档延迟递增。计入截断尾项后，若共用增益，两路首次可能给出相同报告时，单次原始读数的误差半宽介于 $2.58\times10^{-6}g_{\min}$ 与 $2.62\times10^{-6}g_{\min}$ 之间。若分别拟合增益，则存在介于 $1/2000$ 与 $1/800$ 之间的共用时偏，使两路无噪声报告相同。两个排序向量的行列式在该区间两端异号，过零时向量成比例，此时一转路线的增益高 $2\%$ 至 $6\%$。[推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369265084)
