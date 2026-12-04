@@ -3,11 +3,12 @@
 For an integer cutoff z >= 64, return bounds on log Q at the smaller
 of the two candidate indices. Positive log Q certifies a descending
 step. The program uses only the standard library and the neighboring
-endpoint reader's directed logarithm.
+endpoint reader's directed logarithm. absolute_score_bounds separately
+checks the absolute Robin inequality at a specified legal integer.
 """
 
 from fractions import Fraction
-from math import comb, isqrt
+from math import comb, isqrt, lcm
 from pathlib import Path
 from runpy import run_path
 
@@ -103,10 +104,11 @@ def gamma_bounds(m, precision):
     return center - hi - Fraction(1, 120*m**4), center - lo + Fraction(m, scale)
 
 
-def approximate_endpoint(z, refinement):
-    bits = z.bit_length()
-    degree = (4 * bits + 8) * refinement
-    precision = (bits + 12) * refinement
+def lcm_log_bounds(z, degree, precision):
+    """Return the prime-power count and bounds on log L_z and log D(odd L_z)."""
+    if z == 1:
+        zero = Fraction(0)
+        return 0, zero, zero, zero, zero
     table, primes = prime_moments(z, degree)
     psi_lo, psi_hi, d_lo, d_hi = prime_logs(z, table, degree, precision)
     lo, hi = log_bounds(Fraction(3, 2), precision)
@@ -125,6 +127,14 @@ def approximate_endpoint(z, refinement):
             lo, hi = log_bounds(correction, precision)
             d_lo, d_hi = d_lo + lo, d_hi + hi
 
+    return count, psi_lo, psi_hi, d_lo, d_hi
+
+
+def approximate_endpoint(z, refinement):
+    bits = z.bit_length()
+    degree = (4 * bits + 8) * refinement
+    precision = (bits + 12) * refinement
+    count, psi_lo, psi_hi, d_lo, d_hi = lcm_log_bounds(z, degree, precision)
     s = bits - 1
     j = ((s - 1).bit_length() - 1) // 6
     h_lo, h_hi = log_bounds(Fraction(64), precision)
@@ -148,6 +158,64 @@ def endpoint_bounds(z):
         if result[3] - result[2] <= width:
             return result
         refinement *= 2
+
+
+def gamma_at_precision(precision):
+    """Apply the digamma expansion at an integer with a rational error bound."""
+    terms = max(2, (precision + 3) // 4)
+    anchor = 2 * terms
+    harmonic = sum(Fraction(1, n) for n in range(1, anchor + 1))
+    center = harmonic - Fraction(1, 2 * anchor)
+    bernoulli = [Fraction(1)]
+    for n in range(1, 2 * terms):
+        weighted = sum(comb(n + 1, i) * b for i, b in enumerate(bernoulli))
+        bernoulli.append(-weighted / (n + 1))
+        if n % 2 == 0:
+            center += bernoulli[n] / (n * anchor**n)
+    # The first omitted term is below 4*(2*terms/(2*pi*anchor))**(2*terms).
+    error = Fraction(1, 16**terms)
+    low, high = log_bounds(Fraction(anchor), precision)
+    return center - high - error, center - low + error
+
+
+def absolute_score_bounds(z, frame, accuracy):
+    """Enclose log((sigma(n)/n)/(exp(gamma)*log(log(n)))) for n=64**frame*L_z.
+
+    Require n > 5040. The returned interval has width below 2**(-accuracy).
+    A strictly positive lower endpoint certifies negative Robin margin.
+    """
+    if type(z) is not int or z < 1 or type(frame) is not int or frame < 0:
+        raise ValueError("Expected a positive cutoff and a nonnegative frame index")
+    if type(accuracy) is not int or accuracy < 1:
+        raise ValueError("Expected a positive number of accuracy bits")
+    if z <= 10 and frame <= 2 and 64**frame * lcm(*range(1, z + 1)) <= 5040:
+        raise ValueError("The represented integer must exceed 5040")
+
+    precision = accuracy + z.bit_length() + frame.bit_length() + 16
+    _, psi_lo, psi_hi, odd_lo, odd_hi = lcm_log_bounds(z, precision + 4, precision)
+    h_lo, h_hi = log_bounds(Fraction(64), precision)
+    log_y_lo = log_bounds(psi_lo + frame * h_lo, precision)[0]
+    log_y_hi = log_bounds(psi_hi + frame * h_hi, precision)[1]
+    ruler_lo = log_bounds(log_y_lo, precision)[0]
+    ruler_hi = log_bounds(log_y_hi, precision)[1]
+
+    exponent = z.bit_length() + 6 * frame
+    if exponent >= precision + 3:
+        # D(2**(exponent-1)) = 2*(1-2**(-exponent)).
+        two_lo, two_hi = log_bounds(Fraction(2), precision)
+        two_lo -= Fraction(1, 1 << (precision + 2))
+    else:
+        power = 1 << exponent
+        two_lo, two_hi = log_bounds(Fraction(2 * (power - 1), power), precision)
+    gamma_lo, gamma_hi = gamma_at_precision(precision)
+    low = odd_lo + two_lo - gamma_hi - ruler_hi
+    high = odd_hi + two_hi - gamma_lo - ruler_lo
+    # Publish short dyadic endpoints. Each rounding loses at most 2**(-accuracy-3).
+    scale = 1 << (accuracy + 3)
+    low = Fraction((low * scale).__floor__(), scale)
+    high = Fraction((high * scale).__ceil__(), scale)
+    assert 0 <= high - low < Fraction(1, 1 << accuracy)
+    return low, high
 
 
 def first_at_least(left, stop, meets):
@@ -197,3 +265,10 @@ if __name__ == "__main__":
     for exponent in (8, 12):
         first, end = isolate_band(exponent)
         print(f"Band 2^{exponent}: first possible descent {first}, first certain descent {end}")
+
+    for cutoff, frame, accuracy in ((4153, 0, 36), (4153, 1, 36), (64, 2**127, 40)):
+        low, high = absolute_score_bounds(cutoff, frame, accuracy)
+        scale = 1 << (accuracy + 3)
+        assert high < 0
+        print(f"Cutoff {cutoff}, frame {frame}: absolute score in "
+              f"[{low * scale}, {high * scale}] / 2^{accuracy + 3}")

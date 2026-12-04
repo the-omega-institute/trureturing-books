@@ -90,6 +90,40 @@ Exactly $L$ divisions reach a norm-one endpoint of the same parity, necessarily 
 
 Finally, no nonempty reduced word represents the identity rotation: an integral scalar of norm $5^L$ would require even $L$ and scalar $\pm5^{L/2}$, contradicting primitivity modulo five. Primitive integral spinors for the same rotation differ only by sign. Applying this to the reduced relative word proves that $\Gamma$ is free on the three generators. In particular, the norm exponent of every spinor with the stated norm, parity, and primitivity is its word length.
 
+### Exact common denominators and the minimum half-step count {#ou-norm-five-exact-denominator}
+
+`ARGUED` For every nonempty reduced $n$-word, the rotation matrix $R_A$ has least positive integer common denominator exactly $5^n$. This is also the least positive integer common scale making the outputs of all three coordinate seeds $i,j,k$ integral. Among normalized actions over the [half-step alphabets](appendix-a-arc-body-transport.md#ou-body-acute-dense-extension), the minimum number of occurrences of $E$ realizing this operator in $\mathcal A_{65}$ is exactly $n$; in $\mathcal A_{66}$ the minimum total number of $E,E^{-1}$ occurrences is also $n$.
+
+Write $A=s+xi+yj+zk$ and $N=5^n$. Expanding $R_A$ gives an integer matrix divided by $N$, with three diagonal numerators
+
+$$
+2(s^2+x^2)-N,\qquad 2(s^2+y^2)-N,\qquad 2(s^2+z^2)-N.
+$$
+
+If all vanish modulo five, then $x^2=y^2=z^2=-s^2$, and the norm identity gives $-2s^2=0$. All four coordinates would vanish modulo five, contradicting the primitivity from the six-kernel factorization. Thus at least one diagonal numerator is coprime to five and has reduced denominator $5^n$; all entries have denominators dividing $5^n$. This proves both common-denominator and common-scale claims. A single axis can require much less: $(1+2i)^n$ fixes $i$ for every $n\ge1$, whereas $R_{1+2i}j=(-3j+4k)/5$. The lower bound concerns the operator and a uniform scale.
+
+Every native bilateral gate has its four-dimensional matrix entries in $\mathbb Z[1/2]$, while the entries of $E^{\pm1}$ have denominators dividing five. Any word with $r$ half-step occurrences therefore has entries in $5^{-r}\mathbb Z[1/2]$, including words with intermediate nondiagonal bilateral gates. Comparing the diagonal entries on the three imaginary axes gives $r\ge n$.
+
+The bound is attained with 65 addresses. For a unit quaternion $u$ put $D_u(Z)=uZ\bar u$, and set $s_0=(1+i+j+k)/2$, $C=D_{s_0}$, $I_i=D_i$, and $J=D_j$. Each of $s_0,\bar s_0i,\bar s_0j$ has scalar coordinate $1/2$ and vector coordinates $\pm1/2$, so its $D_u$ is a native diagonal gate, and $I_i=CD_{\bar s_0i}$, $J=CD_{\bar s_0j}$. Conjugation preserves the eight trigram letters, so these gates also have native inverses. Put $T=I_iE$. Then
+
+$$
+T=\operatorname{Ad}_{(-1+2i)/\sqrt5}=R_{1-2i},\qquad
+R_{1-2e_r}=C^rTC^{-r},\qquad R_{1+2e_r}=C^rJTJ^{-1}C^{-r},\quad
+(e_0,e_1,e_2)=(i,j,k).
+$$
+
+Here $J$ sends $i$ to $-i$, and $C$ cycles $i,j,k$. Each of the six expressions uses one $E$ and a bounded number of native gates. Substitution letter by letter gives an exact operator word with $n$ occurrences of $E$, proving optimality with the lower bound. The [ordered integer macros](#ou-norm-five-ordered-macros) give a separate finite rule-list execution. The physical clock's acute guards and durations, and the zero sampler's probability laws, retain their respective model hypotheses.
+
+`CERT` Exact integer controls covered all $6\sum_{r=0}^6 5^r=117\,186$ nonempty reduced words at depths $1$–$7$, and $3\cdot6\sum_{r=0}^4 5^r=14\,058$ complete tagged executions on the three coordinate seeds at depths $1$–$5$. To reproduce, extend words recursively over the six letters, excluding adjacent conjugates, compute the three diagonal numerators, and check that their joint greatest common divisor with $5^n$ is one. For each shorter word and seed, execute the linked rules from the initial state, testing every rule at each step: the enabled index must be exactly the current step, the terminal state must enable none, and the output divided by $5^n$ must equal the seed reading under $R_A$. These finite controls support the all-depth proofs above.
+
+### Finite ordered macros for norm-five words {#ou-norm-five-ordered-macros}
+
+`ARGUED` For $n\ge1$, prescribe the application sequence $b_0,\ldots,b_{n-1}$ of norm-five letters, so the quaternion product is $A=b_{n-1}\cdots b_0$, with the rightmost factor acting first. Put $B_j(Y)=b_jY\bar b_j$. In coordinates $1,i,j,k$, the numerator matrix for $b=1+2i$ is $\operatorname{diag}(5,5,\bigl(\begin{smallmatrix}-3&-4\\4&-3\end{smallmatrix}\bigr))$; the others follow by changing axes and signs. All are integer matrices with $\det B_j=5^4$. Let $p_0,\ldots,p_{n-1}$ be the first $n$ distinct primes other than five, and set $p_n=1$. For any nonzero primitive seed $x\in\mathbb Z^4$, start at $Q_0=p_0 5^n x$ and list the rules $F_j(Q)=p_{j+1}B_jQ/(5p_j)$ in order $j=0,\ldots,n-1$. A rule is enabled exactly when all four output coordinates are integral; each step selects the first enabled rule from the start of the list.
+
+The data are $x_0=5^nx$ and $x_i=5^{n-i}B_{i-1}\cdots B_0x$ for $1\le i\le n$, with states $Q_i=p_ix_i$. These data are integral and $F_i(Q_i)=Q_{i+1}$. Modulo any tag prime, $5$ is a unit and every $B_j$ is invertible. Primitivity makes the seed nonzero modulo that prime, so every $x_i$ remains nonzero. If $j\ne i$, neither $p_i$ nor $p_{j+1}$ is divisible by $p_j$, and $B_jx_i\not\equiv0\pmod{p_j}$. Some numerator coordinate of the wrong rule therefore fails divisibility by its denominator's $p_j$. Exactly rule $i$ is enabled at each nonterminal state. At $Q_n=x_n$ the same argument excludes every $j<n$, forcing a halt. The output satisfies $Q_n/5^n=Ax\bar A/5^n=R_Ax$. For a reduced word, the [common-denominator proof](#ou-norm-five-exact-denominator) also makes the initial data scale $5^n$ optimal uniformly over the three imaginary coordinate seeds; tags are additional.
+
+The largest of the first $n$ non-five primes is $O(n\log(n+2))$. Each rule stores one fixed letter and two tags of $O(\log(n+2))$ bits, giving $O(n\log(n+2))$ bits for the complete rule list. The initial radial scale $p_0 5^n$ has $O(n)$ bits. This uses a growing list of distinct primes to shorten rule storage; the [four-prime compiler](appendix-a-arc-body-transport.md#ou-short-waist-native-replay) keeps fixed guard primes and handles general divisors. The macros compute the prescribed normalized operator; the linked proof gives its native half-step realization. The physical clock additionally requires its [acute guards and durations](appendix-a-arc-body-transport.md#ou-body-acute-dense-extension), and zero sampling requires the [specified probability laws](#ou-general-axis-guard-and-landau).
+
 ### Exact spacing when both columns have error {#ou-general-axis-two-column-spacing}
 
 `MODEL` Fix known depth $n\ge1$ and the native labeled directed orthogonal unit axes $i,j$, with normal $k$. Write $R_Ax=Ax\bar A/5^n$ and observe the two columns $F(A)=(R_Ai,R_Aj)$. A report $Z\in\mathbb R^6$ satisfies one joint bound $\|Z-F(A)\|_2\le\epsilon_2$; both columns may be perturbed. The cross product of the exact columns supplies the third, so the pair determines $R_A$ and, by freeness, the word $A$.
