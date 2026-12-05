@@ -246,6 +246,48 @@ Since $\Lambda(r)\le\log r$, summing over $r>x$ gives $T(x)=U(x)/36+O(x^{-3}\log
 
 `MODEL` Another readout aggregates all addresses at depth $L$ from the standard root cell. Give each address of lattice index $I$ the weight $I^{-t}$ for $t\ge0$ and record the total under the label $4^L$. See *Quantum Geometry* §31.9.2.1 for the resulting series and its abscissa of convergence. [Whole-level address model and its pole](https://github.com/the-omega-institute/trureturing-books/blob/08f647ea369126606999d9537ee114e706e131f8/books/quantum-geometry/en/ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md?plain=1#L308)
 
+<a id="ou-nested-phase-address"></a>
+
+**How many angular digits of one ray suffice to sample ten rational phases exactly?** Choose a point by normalized planar area on the nonnegative root triangle $x+y+z=1$ and keep the ray through it. Use this section’s four-way subdivision, in which child $3$ is central. The first three digits select one of the 64 first-frame addresses. The next digit distinguishes its four children. Label the ten outputs from $0$ to $9$, with phases in the following order.
+
+$$
+ 1,\;-1,\;i,\;-i,\;(3+4i)/5,\;(3-4i)/5,\;
+ (-3+4i)/5,\;(-3-4i)/5,\;(-4+3i)/5,\;(-4-3i)/5 .
+$$
+
+::: {.proposition #prop-ou-nested-phase-address title="Four angular digits of one ray are necessary and sufficient for the ten-phase law" status="written-proof" proof="pf-ou-nested-phase-address" source="Issue #6142, comment 7435802996" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1594"}
+Under the stated planar area law, the least worst-case depth of a deterministic prefix reader that returns the ten phases with probabilities $(358,288,204,204,300,300,225,225,100,100)/2304$ is four. Every reader with maximum depth four must distinguish descendants of prefix $333$. Each of the two outputs of probability $25/256$ contains an odd number of the four children of $333$. Cell boundaries may be assigned by any fixed tie convention.
+:::
+
+::: {.proof #pf-ou-nested-phase-address}
+Let the integer vertex columns of a cell be $a,b,c$ and their coordinate sums be $h_1,h_2,h_3$. Dividing each column by its sum puts its endpoint on the root plane. The child and root tetrahedra from the origin have the same altitude. Their volume ratio therefore gives the planar area fraction $|\det(a,b,c)|/(h_1h_2h_3)$. Start with the three coordinate axes and replace each parent by this section’s four triples of child columns. After three digits, the 64 areas have least common denominator $141120=2^6 3^2 5\cdot7^2$. Every output determined within three digits is a union of these cells, so it cannot have mass $25/256$. Their boundaries are finitely many line segments of zero area.
+
+At depth four each child of $333$ has mass $1/256$. In the other 252 cells the reduced area denominators contain at most seven factors of two. Multiply the area of an output class by $256$ and reduce modulo two, inverting the remaining odd denominators. Each child of $333$ contributes one and every other cell contributes zero. Both outputs of area $25/256$ must therefore contain an odd number of these children.
+
+For sufficiency let $a,b,c,d$ be the four digits. Return the digit in row $4a+b$ and column $4c+d$ of the table, counting both from zero. Evaluate the same determinant formula on all 256 cells and sum by output digit. The ten resulting numerators over $2304$ are exactly the stated multiplicities. [Integer vertices, area replay and correspondence between the two digit conventions](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435802996)
+
+```text
+6666222200006666
+5454000011111111
+5768333377771111
+7777444444447777
+0000341911110000
+4444222288880000
+4444930855551111
+0000444455551111
+9999444437315555
+0000111118637777
+3333888855553333
+9999444411114444
+0179187074307717
+4157537519174045
+6113730401081750
+2244012147307677
+```
+:::
+
+This reader follows a single direction across the frame boundary and reads one more angular digit. In an experiment that draws a fresh direction at the second frame, keeping a decoder fixed can change the fourth harmonic. Shuffling pairs while preserving both frame marginals gives a separate test of their dependence. [Control with both frame marginals held fixed](https://github.com/the-omega-institute/trureturing-requests/issues/1591#issuecomment-7435582886)
+
 ### When the reference must come from a hexagram gate {#ou-native-spin-reference}
 
 Returning to the two-turn logarithmic clock, we next restrict the reference for its signed inner product to one prepared by a bilateral gate.
