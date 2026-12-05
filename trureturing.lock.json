@@ -1279,6 +1279,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/MomentMinors/MultibandMeasurableSupport.uniform_bounded_patterns_iff_null_period_overlaps": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandMeasurableSupport",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandMeasurableSupport.uniform_bounded_patterns_iff_null_period_overlaps",
+      "kind": "theorem",
+      "statement_id": "sha256:6c97ae443bcc82005802c7d1da58949d6caf598ca1ae0154fa700001ab7f7279",
+      "line": 439,
+      "signature": "theorem uniform_bounded_patterns_iff_null_period_overlaps {L : ℝ} (hL : 0 < L) {S : Set ℝ} (hS : NullMeasurableSet S volume) : (∀ k : ℤ, k ≠ 0 → volume {x | x ∈ S ∧ x + (k : ℝ) * L ∈ S} = 0) ↔ ∀ {n : ℕ} (hn : 0 < n) {u : ℝ → ℂ}, MemLp u 2 volume → 0 < normalization u → (∀ᵐ x : ℝ, x ∉ S → u x = 0) → ∀ (q : ℕ) (a : ℤ → ℂ), (∀ j, (q : ℤ) < |j| → a j = 0) → (∀ j, a (-j) = conj (a j)) → ((∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) ↔ ∀ p : Fin n → ℤ, p ⟨0, hn⟩ = 0 → StrictMono p → (∀ i j : Fin n, j.val = i.val + 1 → p j - p i ≤ (q : ℤ) + 1) → (sectionMatrix a p).PosSemidef)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/MomentMinors/MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns": {
       "module": "D5/S3/Analytic/MomentMinors/MultibandProbePositivity",
       "name": "D5.S3.Analytic.MomentMinors.MultibandProbePositivity.all_probes_posSemidef_iff_bounded_patterns",
