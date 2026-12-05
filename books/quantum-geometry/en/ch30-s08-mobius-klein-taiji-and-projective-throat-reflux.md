@@ -318,6 +318,31 @@ Bredon and Wood (1969, `Literature`) give embedding criteria for $\mathbb{RP}^3\
 
 ---
 
+### Smoothing a cone of the eight-octant Klein bottle
+
+The [eight-octant gluing in §39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2) joins six right angles at each of four vertices. In polar coordinates around one vertex the metric is $dr^2+a^2\sin^2 r\,d\theta^2$ with $a=3/2$ and $\theta$ of period $2\pi$. How much negative curvature must a smooth replacement of the tip carry?
+
+::: {.theorem #thm-klein64-curvature-cap title="Sharp negative curvature cost of smoothing a cone" status="written-proof" proof="pf-klein64-curvature-cap" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Smoothing a cone of the eight-octant Klein bottle" request="https://github.com/the-omega-institute/trureturing-requests/issues/1547"}
+Excise a sufficiently small open cone disk of radius $\epsilon$. Every smooth replacement disk agreeing with its spherical boundary collar has $\int K\,dA=2\pi(1-a\cos\epsilon)$, which tends to $-\pi$. Among disks also admitting geodesic polar coordinates from a smooth center up to the boundary at distance $\epsilon$, the sharp infimum is
+$$
+\inf_{\rm caps}\epsilon^2\max(-K)=t_\epsilon^2,\qquad
+\frac{\sinh t_\epsilon}{t_\epsilon}=\frac{a\sin\epsilon}{\epsilon},\quad t_\epsilon>0.
+$$
+Smooth caps approach this value without attaining it. The dimensionless coefficient tends to $2.6313096875\ldots$ as $\epsilon\to0$.
+:::
+
+::: {.proof #pf-klein64-curvature-cap}
+The collar supplies total boundary geodesic curvature $2\pi a\cos\epsilon$. Disk Gauss–Bonnet gives the signed integral. Now suppose the disk has the stated polar chart and $K\ge-t^2/\epsilon^2$. Its angular length density $G(r,\theta)$ satisfies $G_{rr}=-KG$, $G(0,\theta)=0$ and $G_r(0,\theta)=1$ in unit tangent angle. Comparing the initial-value equations gives $G(\epsilon,\theta)\le\epsilon\sinh(t)/t$. Indeed the difference from the constant negative curvature solution is the convolution of $(t^2/\epsilon^2+K)G$ with the positive kernel $\sinh(tr/\epsilon)/(t/\epsilon)$. The collar has $K=1$, so the inequality is strict at the boundary. Integrate over $\theta$ and use the circumference $2\pi a\sin\epsilon$ to obtain $t>t_\epsilon$. This argument permits nonrotational caps.
+
+For sharpness fix $t>t_\epsilon$, set $x=r/\epsilon$, $H(x)=\sinh(tx)/t$, $C(x)=a\sin(\epsilon x)/\epsilon$ and $s=H/C$. The ratio tends to $1/a<1$ at the center and exceeds one at the boundary. Smooth $\min(s,1)$ by convolution with a symmetric nonnegative smooth mollifier supported sufficiently close to zero. The resulting concave function $\phi$ equals $s$ near $1/a$ and one near $s(1)$. It satisfies $\phi'\ge0$ and $\phi-s\phi'\ge0$ by concavity and $\phi(0)=0$. For $F=C\phi(H/C)$,
+$$
+F''=\phi'H''+(\phi-s\phi')C''+C\phi''(s)(s')^2\le t^2 F.
+$$
+Here $H''=t^2H$ and $C''=-\epsilon^2C$. The metric $dr^2+\epsilon^2F(r/\epsilon)^2d\theta^2$ is smooth at its hyperbolic center, positive away from it and spherical in the required collar. Its curvature satisfies $K=-F''/(\epsilon^2 F)\ge-t^2/\epsilon^2$. Let $t$ decrease to $t_\epsilon$. Finally $\sinh t/t$ increases strictly for positive $t$, so the limiting coefficient is the square of the positive root of $\sinh t/t=3/2$. [Proof and cap construction](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430785513)
+:::
+
+**Cost of extending all 64 address operators.** In the [flat address algebra of §39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension), a meridian has order two on $M_8(\mathbb Q)$. A lift of local degree $e$ admits the full algebra across its center exactly when $e$ is even. Its cone angle is $3\pi e$. For a degree $D$ cover branched only at the four vertices, the sum of local degrees over each vertex is $D$. If every lift admits the full algebra, each vertex has at most $D/2$ lifts. Their total negative curvature mass per sheet is consequently at least $12\pi-2\pi(4D/2)/D=8\pi$. The connected double cover simply branched at all four vertices attains equality. The cap proof at each lift uses $a=3e/2$. The least possible limiting coefficient for $\epsilon^2\max(-K)$ is then $8.0567778524\ldots$, the square of the positive root of $\sinh u/u=3$, attained as an infimum on that double cover. [Flat extension and geometric cost](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430837150)
+
 ## 30.8.3 Klein Throat Scale Reflux (`[1:k] ↔ [k:1]`), Antipodal $\mathcal{E}_{1/8}$ Twist, and 360° Flip / 720° Spinor Restoration {#sec-ch30-8-3}
 
 The throat model represents the inner and outer sheets by meridian rays. Write the quaternion $q=w+x\mathbf i+y\mathbf j+z\mathbf k$ as $(w,x,y,z)$ and define the real linear operator $\mathcal{J}(q)=\overline q\mathbf i$. Its left-multiplied counterpart $\mathcal{J}_L(q)=\mathbf i\overline q=(x,w,z,-y)$ is $\mathcal J^{-1}$. It preserves the norm, has the same determinant $-1$, and acts the same way on the meridian plane. Direct expansion gives the following identities (`manual derivation`).

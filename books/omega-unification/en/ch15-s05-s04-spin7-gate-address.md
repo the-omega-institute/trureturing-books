@@ -226,6 +226,80 @@ $$
 
 It cannot annihilate the nonzero all-ones column. This excludes all weights one through four and proves the $[14,6,\ge5]$ construction. Finally, for $q=6$, appending overall parity gives length fifteen and distance at least six. A code of length at most fourteen and distance six would puncture to a violation of the distance-five lower bound. This proves all six optima.
 
+## Adaptive full-address reads: a sharp two-flip budget {#ou-spin7-adaptive-two-flips}
+
+Allowing a later batch of parity masks to depend on earlier answers recovers all six address bits in thirteen packets despite two flips. The unknown address $x=(a,b)\in\mathbb F_2^6$ stays fixed throughout. Strategies are deterministic; every unerased return supplies just the requested homogeneous linear parity $m\cdot x$, and the adversary may place at most $e$ flips of unerased bits and $f$ marked erasures anywhere. Every attempted packet counts, including an erased one. Let $N_{\mathrm{ad}}(e,f)$ be the minimum worst-case budget guaranteeing exact recovery.
+
+::: {.remark #rem-ou-spin7-adaptive-budgets title="Adaptive parity budgets for the full six-bit address"}
+**Written-proof result (not formalized in this book).** For every integer $f\ge0$,
+
+$$
+N_{\mathrm{ad}}(0,f)=6+f,\qquad
+N_{\mathrm{ad}}(1,f)=10+f,\qquad
+N_{\mathrm{ad}}(2,f)=13+f.
+$$
+
+The two-flip upper bound uses just two batches: retain ten fixed parity answers, then choose at most three homogeneous linear parity masks from their syndrome. Marked erasures trigger retries of the same mask.
+:::
+
+**A lower bound for every adaptive strategy.** Suppose a strategy makes at most $N$ attempts. The adversary first erases $f$ attempts; a history containing only erasures cannot distinguish the $64$ addresses, so a correct strategy must continue, with at most $n=N-f$ binary returns left. Pad any early leaves of this binary answer tree to depth $n$ with arbitrary legal parity queries, whose answers the decoder ignores.
+
+Fix an address $x$ and two distinct sets of flip positions $T,T'\subseteq\{1,\ldots,n\}$, each of size at most $e$. Before the first position where these sets differ, the two executions have the same history and therefore request the same parity at that position. Exactly one execution flips it, so their answers differ. Each address consequently produces exactly $\sum_{i=0}^e\binom ni$ distinct length-$n$ answer transcripts. The transcript sets for different addresses are disjoint as well: otherwise the deterministic decoder would have to assign two addresses to one transcript. Hence
+
+$$
+64\sum_{i=0}^e\binom ni\le2^n.
+$$
+
+For $e=0,1,2$, respectively, $n=5,9,12$ violates this inequality: $64>32$, $640>512$, and $5056>4096$. Any shallower tree can also be padded to the corresponding depth and is excluded. This proves the lower bounds $6+f,10+f,13+f$, including strategies that stop early.
+
+**Ten first-batch reads and disjoint syndrome pairs.** First take $f=0$. For $e=0$, read a basis of six coordinates; for $e=1$, use the [preceding $[10,6,3]$ code](#ou-spin7-full-counts). For $e=2$, use the same ten distinct nonzero four-bit check columns $S=\{1,\ldots,10\}\subset\mathbb F_2^4$, now in the systematic order
+
+$$
+\begin{aligned}
+h&=(3,5,6,7,9,10,1,2,4,8),\\
+M&=(1,2,4,8,16,32,27,45,14,48).
+\end{aligned}
+$$
+
+Integers denote binary vectors with the least significant bit first; $h_j$ is column $j$ of $H$, and $M_j$ is a six-bit query mask. Set $c(x)_j=M_j\cdot x$. Its first six bits are $x$, and its last four cancel the check sums of the first six columns in the $1,2,4,8$ directions, so $Hc(x)=0$. Since $H$ contains these four basis columns, its rank is four, and $x\mapsto c(x)$ is an isomorphism from $\mathbb F_2^6$ onto $C=\ker H$.
+
+After receiving the first-batch word $y\in\mathbb F_2^{10}$, compute its syndrome $s=Hy$. The possible first-batch error vectors are exactly the $p$ with $|p|\le2$ and $Hp=s$; each gives a candidate codeword $y+p\in C$. If $s=0$, only $p=0$ is possible, since distinct nonzero columns exclude zero-syndrome errors of weight one or two. The address is then recovered, and the strategy stops.
+
+For $s\ne0$, a weight-two error uses columns $c,c+s\in S$. These unordered pairs have disjoint supports for fixed $s$, because each column has only one possible partner. If $s\in S$, there is also a unique single error $p_0$ at column $s$; it lies in no pair, since its partner would be zero. Thus there are at most four double-error competitors. If $s\notin S$, there are no single errors and at most five disjoint error pairs; choose one as $p_0$. Fix all choices and orderings in advance for each $s$, always choosing a leader $p_0$ of minimum weight.
+
+**Constructing the last three homogeneous masks.** Write the other candidates as $p_1,\ldots,p_k$, where $k\le4$. Let $x_i$ be the first six bits of $y+p_i$, and put $d_i=x_i+x_0$. Since
+
+$$
+c(d_i)=p_i+p_0,
+$$
+
+choose one coordinate $r_i$ in the error pair of each competitor $p_i$. It belongs neither to $p_0$ nor to any other pair. The corresponding first-batch masks therefore satisfy
+
+$$
+M_{r_i}\cdot d_j=\delta_{ij}\qquad(1\le i,j\le k).
+$$
+
+These are linear functions that select the candidate offsets individually. Assign a three-bit word $w_i$ to each competitor and $w_0=000$ to the leader. For $t=1,2,3$, choose
+
+$$
+\lambda_t=\sum_{\{i:(w_i)_t=1\}}M_{r_i},
+\qquad \lambda_t\cdot d_i=(w_i)_t,
+$$
+
+where addition is in $\mathbb F_2^6$. The three masks depend only on $s$, not on second-batch returns. Every actual query is the homogeneous parity $\lambda_t\cdot x$; only after receiving a second-batch bit $z_t$ does the decoder form $z_t+\lambda_t\cdot x_0$. If a mask $\lambda_t$ is zero, omit that packet and fill its decoding coordinate with the known value zero.
+
+When $s\in S$, assign the at most four competitors distinct words from $011,101,110,111$. If the true candidate is $p_0$, one flip was spent in the first batch, leaving at most one for the second. The shifted return therefore lies in the radius-one ball $\{000,001,010,100\}$ about $000$. If the true candidate is $p_i$ with $i\ge1$, both flips were spent in the first batch, and the second returns $w_i$ exactly. The four assigned words are distinct and outside that ball, so decoding is unique.
+
+When $s\notin S$, every candidate has already spent both flips. Assign distinct three-bit words to the at most five candidates, including $000$ for $p_0$; no flips remain in the second batch. For the present $S$, each absent syndrome $s\in\{11,\ldots,15\}$ in fact has exactly three pairs: each high column $c\in\{8,9,10\}$ pairs with a nonzero low column $c+s\in\{1,\ldots,7\}$, and a pair of two low or two high columns cannot produce such an $s$. These branches can therefore even use the two-bit words $00,01,10$, realized by the same linear construction. The uniform budget is at most $10+3=13$, while the $s=0$ branch stops after ten. The proof uses disjointness of the error pairs and needs no syndrome lookup table; the same argument gives at most three suffix returns for any ten distinct nonzero four-bit check columns.
+
+**Erasures, classical attribution, and resources.** For arbitrary $f$, retry the same requested parity after every marked erasure, advancing the strategy only when a binary answer is retained. However the adversary interleaves erasures and flips, at most $e$ retained bits are flipped, and erasures add at most $f$ attempts. This attains all three lower bounds.
+
+Classical search with two lies allows arbitrary yes/no questions. F. Cicalese and D. Mundici, *Optimal Binary Search with Two Unreliable Tests and Minimum Adaptiveness* (1999), DOI [10.1007/3-540-48481-7_23](https://doi.org/10.1007/3-540-48481-7_23), proved that two batches attain that model's information bound for $m\ne2,4$; at $m=6$ the count is thirteen. The construction here attains the same count with the additional restriction to homogeneous linear parities. Against the preceding section, the exact comparison for two flips and no erasures is thirteen adaptive parity reads versus fourteen fixed **linear** parity reads.
+
+If a fixed list may instead ask arbitrary Boolean questions, thirteen also suffices. N. I. Gillespie and C. E. Praeger, *New characterisations of the Nordstrom–Robinson codes*, DOI [10.1112/blms.12016](https://doi.org/10.1112/blms.12016), record the classical punctured Nordstrom–Robinson $(15,256,5)$ code. Fix any two coordinate positions and partition its $256$ words by their four possible bit pairs. At least one class has $64$ words. Select $64$ of them and delete those two constant coordinates, obtaining a $(13,64,\ge5)$ code. Bijection with the six-bit addresses makes each code coordinate a fixed Boolean question. This comparison specifies why linearity is essential to the fourteen-packet lower bound.
+
+Every actual parity packet still uses the [resources specified above](#ou-spin7-one-call); a geometric implementation still needs, for each packet, the [registered shortest arc matching the actual signed endpoint](#ou-spin7-geometric-packet). Adaptive mask selection adds no native gate capability and yields no new RH or arithmetic conclusion.
+
 ## Arithmetic transfer and classical sources {#ou-spin7-references}
 
 The results on this page act pointwise on encoded addresses. Once an existing arithmetic selector meets its original occurrence, support, or equidistribution hypotheses, it can supply a source address to this finite bijection, preserving the preimages of the categories. For queries on a restricted support, the address pairs used by a lower bound must actually occur; the worst-case lower bounds over all $64$ addresses do not transfer automatically. This adds no new RH claim, arithmetic verification, or physical hardware realization.

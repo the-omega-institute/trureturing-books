@@ -634,3 +634,45 @@ $$
  \mu^T\Sigma^{-1}\mu\sim\frac{12ZJ_m^2}{\pi H\log H}.
 $$
 The covariance is positive definite for all sufficiently large $H$ along the limit, by asymptotic decorrelation. For every deterministic linear combination with nonzero mean the squared mean divided by its variance is bounded by this exact quadratic-form optimum. The unweighted $S$ attains the leading bound. In particular the minimum per-trial variance after calibrating the mean to $J_m$ is asymptotic to $\pi H\log H/(12Z)$, uniformly in $\theta$, even if the weights are allowed to diverge with the cutoff or offset. This makes the scale $H\log H$ sharp within the specified linear readouts. Both scores remain identically zero on rejection.
+
+#### A smaller effective cutoff from the same guarded reading {#ou-native-qian-prime-grid-virtual-cutoff}
+
+The sharp short-height linear bound concerns deterministic linear combinations of the two differences. The raw guarded cosine also permits a nonlinear selection. Keep the same fixed-gain, three-reading architecture, and let $K\to\infty$, $aK\to0$, while the actual inclusive cutoff $H\ge K$ is arbitrary, including $H=\infty$. Define
+$$
+ T=Y\,\mathbf 1\{\cos(aG\gamma)\ge\cos(aK)\}.
+$$
+No ordinate is directly read. The indicator uses the already retained guarded cosine. Under the conditional signed Poisson law at the actual cutoff, the admitted statistic has, uniformly in the grid offset,
+$$
+ \mathbb E_H T\sim\frac{2J_m}{\pi}a^2K,\qquad
+ \operatorname{Var}_H(T)\sim\frac{a^4K^3\log K}{3\pi Z}.
+$$
+It vanishes exactly on rejection. In particular independent draws $n\sim sK\log K$ give $\pi\overline T/(2a^2K)\Rightarrow\mathcal N(J_m,\pi/(12Zs))$. Thus when $K/H\to0$ the same three raw readings admit a nonlinear statistic with the sample scale of a smaller cutoff. The gain and the physical guarded continuation are unchanged.
+
+On admission, the retained interval about zero is $0<|\gamma|\le K$. There are also folded intervals about the nonzero multiples of $2\pi/a$. Write $I_j=[2\pi j/a-K,2\pi j/a+K]\cap(0,H]$ for $j\ge1$ on the positive axis. For $H=\infty$, let $q_H=1$. For general $H\ge K$, the principal interval contributes the short-height first and second moments at $K$, multiplied by $q_K/q_H\to1$.
+
+For an alias interval put $f_\theta(y)=-2(1-\cos y)(e^{-i\theta y}+e^{i(1-\theta)y})$, so the admitted score is $\Re(e^{iu\gamma}f_\theta(a\gamma))$. At each $2\pi j$ the envelope has a double zero. Throughout $I_j$ we have $|f_\theta(at)|\le C a^2K^2$, $|f'_\theta(at)|\le C aK$, and $t\asymp j/a$. Thus the weight $w(t)=f_\theta(at)/(t^2+1/4)$ obeys
+$$
+ \sup_{I_j}|w|\le C a^4K^2/j^2,\qquad
+ \int_{I_j}|w'|\le C a^4K^2/j^2.
+$$
+The same estimates hold when the actual upper cutoff truncates the interval. Apply sharp Landau at $m$ and partial summation on each closed or truncated interval. Its main integral is $O_m(a^4K^3/j^2)$, and its remainder, including both endpoint terms, is $O_m(a^4K^2\log^2(2+j/a)/j^2)$. The left endpoint uses the left limit of the cumulative sum if an ordinate lies exactly there, which has the same Landau remainder bound. Summing over all $j\ge1$, taking real parts and dividing by $Zq_H$, the total mean of the folded intervals is
+$$
+ O_m(a^4K^3+a^4K^2\log^2(1/a))=o(a^2K).
+$$
+This uses $aK\to0$ and $a\log^2(1/a)\to0$, and it requires no limit on $aH$.
+
+For the second moment, Riemann–von Mangoldt bounds the number of ordinates with multiplicity in $I_j$ by $C(K+1)\log(2+j/a)$. The positive-ordinate Poisson weight there is $O(a^2/j^2)$ and the squared score is $O(a^4K^4)$. Summing gives a total folded second moment $O(a^6K^5\log(1/a))$. Relative to the principal second moment its order is
+$$
+ (aK)^2\frac{\log(1/a)}{\log K}\longrightarrow0.
+$$
+Indeed if $\log K\ge\frac12\log(1/a)$ the ratio of logarithms is bounded. Otherwise $(aK)^2\le a$ and $a\log(1/a)/\log K\to0$. The squared mean is again negligible. This gives the two asserted moments. On every retained interval $|T|\le Ca^2K^2$, and for the stated sample count the centered row-sum standard deviation is of order $a^2K^2\log K$. The bounded-row Lindeberg argument therefore gives the claimed normal limit.
+
+There is also a bounded-reading-error version. Suppose each reference cosine has additive error at most $\alpha=o(1/\log K)$ and the guarded cosine at most $\beta=o(a^2K)$. Compute the same product and indicator using these observed values. On admission, the indicator changes only when the distance $d(t)$ of the positive ordinate $t$ from $(2\pi/a)\mathbb Z$ satisfies
+$$
+ |d(t)-K|\le C\beta/(a^2K)=:\delta=o(1).
+$$
+To see this, $1-\cos(a d)$ is strictly increasing for $0\le d\le\pi/a$. A guard ambiguity implies its value differs from $1-\cos(aK)$ by at most $\beta=o(a^2K^2)$, which puts $d$ between $K/2$ and $2K$ for sufficiently small $aK$. The derivative there is bounded below by a positive constant times $a^2 K$, giving the inequality.
+
+On the principal boundary band, the zero count is $O((\delta+1)\log K)$, and the magnitude of the exact score times the probability weight is $O(a^2)$ per ordinate. Thus its contribution to the expected absolute score perturbation is $O(a^2\log K)$. The corresponding bands about the folded interval endpoints have zero count $O((\delta+1)\log(2+j/a))$ and weighted score $O(a^4K^2/j^2)$ per ordinate. Their total is $O(a^4K^2\log(1/a))$. Both boundary contributions are $o(a^2K)$ uniformly in $H\ge K$. This argument allows an ordinate exactly on a threshold and arbitrary ordinate-dependent errors.
+
+Inside any interval retained by the observed indicator, $d(t)\le K+\delta$. The ideal gated deficit has expected value there of size $O(a^2K\log K)$ on the principal interval, by the zero count and $1-\cos(at)\le a^2t^2/2$. The aliases contribute at most $O(a^4K^3\log(1/a))=o(a^2K\log K)$ by the same absolute weight calculation. Expanding the three-reading product gives expected absolute error at most $4\beta+4\alpha\mathbb E_H[(1-\cos(a\gamma))\mathbf1_{\mathrm{observed\ retain}}]+4\alpha\beta$ on the retained set. Including the boundary errors therefore gives $\mathbb E_H|T_{\rm observed}-T|=o(a^2K)$. On rejection the product itself has absolute value at most $4(1+\alpha)\beta=o(a^2K)$. Markov's inequality for the sample average shows that the scaled observed and ideal estimators differ by a term converging to zero in probability, so the same normal limit and exact ideal rejection law yield a robust calibrated separation.
