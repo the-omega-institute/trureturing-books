@@ -62,15 +62,17 @@ $$
 
 <a id="ou-angular-prime-jump"></a>
 
-**同一根射线的前后两次观测能留下怎样的算术信号？** 在根三角形 $x+y+z=1$ 的非负部分按面积均匀取一点。沿射线连续读四个角向数字，中央子胞记作 $3$。前三位组成地址 $g\in\{0,\ldots,63\}$，第四位为 $h\in\{0,1,2,3\}$。记联合面积为 $J_{gh}$，行、列边际分别为 $p_g,p'_h$。与连续读同一射线比较的实验分别独立抽取这两个边际。两种实验使用同一张四位查找表，十个输出依次取相位 $1,-1,i,-i,(3+4i)/5,(3-4i)/5,(-3+4i)/5,(-3-4i)/5,(-4+3i)/5,(-4-3i)/5$，表项记为 $z_{gh}$。[四位查找表和中央子胞编号](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435802996)
+**同一根射线的前后两次观测能留下怎样的算术信号？** 在根三角形 $x+y+z=1$ 的非负部分按面积均匀取一点。沿射线连续读四个角向数字，中央子胞记作 $3$。前三位组成地址 $g\in\{0,\ldots,63\}$，第四位为 $h\in\{0,1,2,3\}$。记联合面积为 $J_{gh}$，行、列边际分别为 $p_g,p'_h$。与连续读同一射线比较的实验分别独立抽取这两个边际。两种实验使用同一张四位查找表，十个输出依次取相位 $1,-1,i,-i,(3+4i)/5,(3-4i)/5,(-3+4i)/5,(-3-4i)/5,(-4+3i)/5,(-4-3i)/5$。复算使用来源中的中央末位表 `rows`。令 $ab=a+b$、$bc=b+c$、$ca=c+a$，四个子胞依次为 $(a,ab,ca),(ab,b,bc),(ca,bc,c),(bc,ca,ab)$。按行展平后，索引 $4g+h$ 给出相位标签，将对应相位记为 $z_{gh}$。[四位查找表和中央子胞编号](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435940303)
 
-取书中经典黎曼猜想定理 [@thm-ou-ch03-imported-rh] 给出的带符号零点纵坐标。按重数，对每次出现的 $\gamma$ 赋予概率 $1/[Z(1+\gamma^2)]$，其中 $Z=\xi'(3/2)/\xi(3/2)>0$。每次试验都独立于角向地址抽一次 $\Gamma$，全次试验共用这个读数，记 $F(t)=\mathbb E e^{it\Gamma}$。
+书中经典黎曼猜想定理 [@thm-ou-ch03-imported-rh] 将每个非平凡零点写成 $1/2+i\gamma$。取其带符号纵坐标 $\gamma$。按重数，对每次出现的 $\gamma$ 赋予概率 $1/[Z(1+\gamma^2)]$，其中 $Z=\xi'(3/2)/\xi(3/2)>0$。每次试验都独立于角向地址抽一次 $\Gamma$，全次试验共用这个读数，记 $F(t)=\mathbb E e^{it\Gamma}$。
 
 ::: {.proposition #prop-ou-angular-prime-jump title="素数幂处的斜率跳跃区分两种角向观测" status="written-proof" proof="pf-ou-angular-prime-jump" source="Issue #6142, comment 7435940303" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1596"}
 在同一射线和独立抽取边际的实验中，复相位 $z_{gh}e^{it\Gamma}$ 的四阶矩分别为 $0$ 和 $LF(4t)$，其中
+
 $$
 L=-\frac{221140365143}{6575631562500}-i\frac{92140796161}{17177160000000}.
 $$
+
 对于素数幂 $m>1$，在 $t=(\log m)/4$ 处，四阶矩右导数减左导数分别等于 $0$ 和 $4L\Lambda(m)/(Z\sqrt m)$，其中 $\Lambda$ 是冯·曼戈尔特函数。再乘一次试验共享的独立均匀四分之一圈相位 $i^K$，令 $z=i^K z_{gh}e^{it\Gamma}$。对于等先验的两种制备，三次以内正向查询 $\operatorname{diag}(1,z)$ 的最优判别成功率为 $1/2$，四次查询则为 $1/2+|LF(4t)|/4$。查询间允许使用与相位无关的辅助系统和等距操作。
 :::
 
