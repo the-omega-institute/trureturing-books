@@ -330,7 +330,7 @@ Stripping away the low-dimensional Euclidean illusions of "sphere interior vs. e
 
    With the frame and the vertical and horizontal generator labels fixed, there are $576$ projective pairs in all, of which $504$ lift and $72$ are obstructed. [`fixed_frame_counts`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_frame_counts)
 
-   The written proof of the conjugacy class counts under simultaneous changes of frame is in [@thm-ch39-klein64-marked-conjugacy]. [Conjugacy class formalization request #1492](https://github.com/the-omega-institute/trureturing-requests/issues/1492)
+   For simultaneous conjugation by native gates, see [@thm-ch39-klein64-marked-conjugacy]. For ambient orthogonal changes of frame that preserve the gate group, see [@prop-ch39-klein64-ambient-frames]. [Conjugacy class formalization request #1492](https://github.com/the-omega-institute/trureturing-requests/issues/1492)
 
    Now restrict the horizontal gate $B$ to a single native step by taking $u,v\in S\subset H$, where $S$ consists of the eight units with real part $1/2$. For $A=C$, only $v=u^{-1}$ among the choices $v=\pm u^{-1}$ belongs to $S$. This gives exactly eight horizontal gates $B=T_{u,u^{-1}}$. Since $u^3=-1$, we have $B^3=T_{-1,-1}=I$, while $B(1)=u^2\ne1$. Each gate thus has order three, and reversing the loop gives a distinct gate $B^{-1}$. For $A=J$, conjugation by $xy=-i$ reverses the $j,k$ components of $u\in S$ and preserves its real part, so no single native gate satisfies even the projective relation. In the closure, however, $B=T_{j,j}$ gives $JBJ^{-1}=-B^{-1}$. Its projective class satisfies the loop relation, and both signed lifts retain the minus sign.
 
@@ -600,6 +600,50 @@ For a general density matrix $R$, the limit almost surely lies on a prefix mirro
 ---
 
 ## 39.11.3 Three Coupled Closure Laws, the Nine-Row Master Specification Table, and Capstone Handoff {#sec-ch39-11-3}
+
+**Which orthogonal changes of frame preserve the gate group?** Regard the 24 Hurwitz units as the vertices of the 24-cell. The six vertices perpendicular to $1$ give the three imaginary axes. The same inner-product test at every vertex recovers three frames of four axes each. For example, exchanging $i$ and $j$ preserves all three frames and reverses the four-dimensional orientation. Such changes of frame still keep the vertical generator $a$ and horizontal generator $b$ individually marked. The counts for native gate conjugation are in [@thm-ch39-klein64-marked-conjugacy].
+
+::: {.proposition #prop-ch39-klein64-ambient-frames title="Orthogonal normalizer and ambient marked-orbit counts of the Klein64 gate group" status="written-proof" proof="pf-ch39-klein64-ambient-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, ambient frames" request="https://github.com/the-omega-institute/trureturing-requests/issues/1531"}
+Let $H=2T$ be the Hurwitz unit group, $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$, $C(q)=\bar q$, and $T_{a,b}(q)=aqb^{-1}$. Set $G=\{T_{a,b},T_{a,b}C\mid a,b\in H\}$ and $O(H)=\{g\in O(4)\mid gH=H\}$, and write $\pi$ for the permutation action of $O(H)$ on the three frames given by $H/Q_8$. Then
+
+$$
+N_{O(4)}(G)=O(H),\qquad |O(H)|=1152,\qquad
+G=\ker\bigl(g\mapsto\det(g)\operatorname{sgn}(\pi(g))\bigr).
+$$
+
+Take ordered pairs $(A,B)$ in the signed or projective gate group with $A$ orientation-reversing and vertical, $B$ orientation-preserving and horizontal, and $ABA^{-1}=B^{-1}$. An ambient change of frame conjugates both gates by the same $g\in O(H)$ and fixes their generator labels. The lift fibre of a projective orbit consists of the signed orbits that map to it.
+
+| Ambient frames | Signed orbits | Projective orbits | Fibre frequencies at $0$, $2$, $4$ |
+| --- | ---: | ---: | ---: |
+| Orientation-preserving | 28 | 9 | $1,\ 2,\ 6$ |
+| All | 24 | 8 | $1,\ 2,\ 5$ |
+:::
+
+::: {.proof #pf-ch39-klein64-ambient-frames}
+**Recovering the group from the vertices.** The vertices perpendicular to $1$ are $\pm i,\pm j,\pm k$. For $h\in H$, left multiplication by $h$ sends $1$, its antipode, and these six perpendicular vertices onto the coset $hQ_8$. Thus $O(H)$ permutes the three cosets, each of which consists of the endpoints of four mutually orthogonal axes. Left multiplication is transitive on the vertices. A symmetry fixing $1$ must act by a signed permutation of the three imaginary axes, and every such permutation preserves the sixteen half-integral vertices. Thus $|O(H)|=24\cdot 2^3\cdot 3!=1152$.
+
+A bilateral gate has determinant $+1$ and acts by a translation of the cyclic quotient $H/Q_8$, an even permutation. Conjugation $C$ has determinant $-1$ and inverts the quotient, exchanging the two nontrivial cosets. The coordinate swap $R(w,x,y,z)=(w,y,x,z)$ has determinant $-1$. It fixes the $Q_8$ frame and preserves the product of the four coordinate signs that distinguishes the two half-integral frames, so $\pi(R)$ is the identity. Hence $\det(g)\operatorname{sgn}(\pi(g))$ is a nontrivial character whose kernel contains $G$. Both have order $576$. Since $R^2=I$, we have $O(H)=G\rtimes\langle R\rangle$.
+
+**Recovering the vertices from reflections.** For a unit normal $n$, reflection in the hyperplane perpendicular to $n$ is $q\mapsto -n\bar q n=T_{-n,\bar n}C(q)$. In coordinates $q=np$ it sends $p$ to $-\bar p$, reversing the real axis. Two pairs of unit-quaternion factors give the same bilateral gate exactly when they agree up to simultaneous sign. Thus this reflection belongs to $G$ exactly when $n\in H$. An orthogonal normalizer must permute the reflection normals of $G$ as lines, and thus permute their unit vectors, which are precisely $H$. Conversely, $G$ is the kernel of a character of $O(H)$, so all of $O(H)$ normalizes it.
+
+**Counting marked orbits.** Use the native normal form $A=T_{1,h}C$ and $B=T_{u,su^{-1}}$, where $[u]$ is the image of $u$ in $H/\{\pm1\}\cong A_4$ and $s=\pm1$. Signed compatibility requires $hu=uh$. Projective compatibility requires $[h]$ and $[u]$ to commute. Orientation-preserving ambient changes of frame are generated by the orientation-preserving native gates and $RC$. Once $A$ is in normal form, the remaining native action is by tetrahedral rotations. The quaternion automorphism $RC(w,x,y,z)=(w,-y,-x,-z)$ exchanges two unoriented coordinate axes. Together with the tetrahedral rotations it generates the cube rotation group $\Gamma\cong S_4$, which acts on $h$ and $[u]$ simultaneously and preserves $s$. Allowing orientation reversal adds the action of $C$. On restoring the normal form of $A$, this keeps $h$ and $s$ fixed and sends $[u]$ to $[u]^{-1}$.
+
+The last two columns count classes of $[u]$ per throat orbit.
+
+| Signed throat $h$ | Orbits of $h$ | Preserving orientation | All frames |
+| --- | ---: | ---: | ---: |
+| Central units $1,-1$ | 2 | 3 | 3 |
+| Coordinate units $\pm i,\pm j,\pm k$ | 1 | 2 | 2 |
+| Sixteen half-integral units | 2 | 3 | 2 |
+
+For a central unit, $\Gamma$ groups the horizontal projective parameters into the identity, double transpositions, and three-cycles. At a coordinate unit, signed commutation allows the identity and the parallel projective axis. The half-integral units form two orbits indexed by the sign of their real part. The stabilizer of a representative fixes an oriented body diagonal and is cyclic of order three. It fixes all three compatible values of $[u]$, while inversion merges the two nonidentity values. Including the independent horizontal sign $s$ gives $2(2\cdot3+2+2\cdot3)=28$ and $2(2\cdot3+2+2\cdot2)=24$.
+
+Projectively there is one central, one axial, and one three-cycle orbit of throat parameters. At the axial throat the stabilizer contains a quarter turn about the axis, which exchanges the two transverse projective involutions. These give the single obstructed orbit because their quaternion representatives anticommute with the throat unit. The projective counts are therefore $3+3+3=9$ and $3+3+2=8$. In the two liftable axial orbits, a half turn about a perpendicular axis sends $h$ to $-h$ and fixes the horizontal identity or the parallel projective axis. The sign $s$ then distinguishes two signed orbits in each fibre. For central and half-integral throats the real part distinguishes the two signs of $h$. Along with $s$ this gives four lifts per orbit and yields both fibre profiles in the table.
+
+Exact enumeration of the ambient permutations of the 24 signed vertices and a breadth-first search of the marked-pair conjugacy orbits give the same counts. [Original written proof and exact enumeration](https://github.com/the-omega-institute/trureturing-books/issues/7687#issuecomment-7429186126)
+:::
+
+For background on the 24-cell symmetry group and its 576-element quaternionic subgroup, see [the quaternionic description by Koca, Al-Ajmi, and Koca](https://arxiv.org/abs/0906.2109).
 
 Across Tier V, quantum mechanics, general relativity, and non-equilibrium thermodynamics converge on the `Octarcon` $\mathcal{Q}_\Omega$ (`Klein64`) into **three exact rational closure equations** (`manual derivation` / `NUM` + `LEAN ✓` + `MODEL`):
 
