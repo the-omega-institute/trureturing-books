@@ -443,6 +443,59 @@ $$
 两个四面体承载同一个四标号置换作用的两个副本。在地址有序对的每个轨道上，全局矩阵可独立指定一个有理元素。因此全局维数等于四标号有序对轨道数的四倍，即 $(4/|H|)\sum_{g\in H}|\operatorname{Fix}(g)|^2$，得到末列。非传递子群要么包含在某个顶点的稳定子群中，要么分别保持两对标号。传递子群的阶为 $4,8,12$ 或 $24$。四阶时为循环群或正则 $V_4$，八阶时为 Sylow 子群，十二阶时为指数二子群。由此穷尽表中各项。全部 64 个算子全局平行需要 24 层，而它们[跨过四个锥点延拓](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)只需两层。[余类覆盖与最小代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431132622)
 :::
 
+### 要求覆盖在原曲面上正规时，曲率代价怎样变化？
+
+在正规覆盖中，同一个底面顶点的所有提升都有相同的局部次数 $e_i$，它们的负锥曲率绝对值平均到每层为 $3\pi-2\pi/e_i$。因此，要求甲板变换在各层上传递作用会改变最优值。例如，要同时保留完整展开输运群 $S_4$ 和外围群 $V_4$，八层时每层至少需要 $11\pi/2$，二十四层时最小值降为 $5\pi$。
+
+::: {.theorem #thm-klein64-regular-cost title="正规覆盖的最优曲率代价" status="written-proof" proof="pf-klein64-regular-cost" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Optimal curvature of regular covers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+对在原克莱因瓶上正规的覆盖，可实现的群对为 $(1,1)$ 以及 $H\in\{V_4,A_4,S_4\}$、$N\in\{1,V_4\}$ 的 $(H,N)$。除 $(S_4,V_4)$ 且次数能被四整除外，每对群的每层最小负锥曲率质量，都能在其最小次数的任意正整数倍上由正规覆盖达到。
+
+对这个例外群对，写 $D=2^k n$，其中 $n$ 为奇数且 $k\ge2$。每个最优正规覆盖恰在一个底面顶点处分歧。其每层代价为 $6\pi-2\pi/e$。这里 $e$ 取遍所有 $D$ 阶群的生成对 $x,y$ 来求，是在没有二值特征把 $x,y$ 同时映为一的条件下，$x^2y^2$ 的最小阶。若 $n=1$，代价为 $6\pi-4\pi/2^k$。若 $k=2$，任意奇数 $n$ 的代价均为 $5\pi$。以下混合次数有显式算术判据。
+
+| $2^k$ | 使代价为 $5\pi$ 的条件 | 其余奇数 $n$ 的代价 |
+| ---: | --- | ---: |
+| $8$ | $\gcd(n,21)>1$ | $11\pi/2$ |
+| $16$ | $\gcd(n,105)>1$ | $23\pi/4$ |
+| $32$ | $\gcd(n,3255)>1$ | $47\pi/8$ |
+:::
+
+::: {.proof #pf-klein64-regular-cost}
+正规覆盖子群使 $H,N$ 均正规于 $S_4$，且 $N\le H\cap V_4$，从而只剩上述七对。对 $N=V_4$，取等的无分歧覆盖来自闭克莱因瓶群 $aba^{-1}=b^{-1}$。子群 $\langle a^{2m},b^3\rangle$ 和 $\langle a^{2m},b\rangle$ 分别给出 $H=V_4,A_4$。对 $H=S_4$，正规子群须含一个反定向元素，它与 $b$ 的交换子给出 $b^{\pm2}$。水平指数是奇数，竖直指数整除二。相应次数都由 $\langle a^i,b^j\rangle$ 实现，其中 $i$ 为奇数且 $j=1,2$。
+
+对 $N=1$，四个局部次数均须为偶数，全为二时取到最小代价。对 $H=1$，在展开输运的核上再取水平指数模 $2m$ 的核。水平指数在展开核上的像是 $2\mathbb Z$，因为对应循环商是 $S_4$ 的商，且模二给出定向特征。这给出 $24m$ 层。对另三个 $H$，将 $S_4/H$ 商与一个 $2m$ 阶二面体群商合用。在二面体因子把两个交叉帽生成元映为单位元，把四个子午圈依次映为两个相邻反射，每个重复两次。子午圈的第一坐标平凡，第二坐标生成整个二面体因子。该二面体表示的核含一个反定向交叉帽，它的展开像正规于 $S_4$，故是整个 $S_4$。再取第一坐标的核，展开像恰为 $H$。[正规覆盖的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432263839)
+
+对 $(S_4,V_4)$，若至少两个底点分歧，代价已不低于 $6\pi$。取 $D$ 阶循环群，将交叉帽映为 $1,n-1$，将唯一分歧顶点的子午圈映为 $-2n$。它的阶为 $2^{k-1}$，定向特征不能经此群分解，代价严格低于 $6\pi$。恰有一个底点分歧时，曲面关系用两个交叉帽决定子午圈。定向特征经甲板群分解，当且仅当有二值特征把两个交叉帽都映为一。否则核的展开像是含奇置换的正规子群，故是整个 $S_4$。其余三条无分歧子午圈正规生成 $V_4$。这就证明了有限极小值公式。若甲板群有 $2^k$ 阶商，在此商中，二生成的非循环二群的两个生成元模平方和交换子后线性无关，从而定向特征会经此商分解。因此该商须为循环群，两个交叉帽的指数奇偶不同，使子午圈的阶为 $2^{k-1}$ 的倍数。
+
+在表中每一行，最大公因数条件所用常数的素因数恰为 $|\operatorname{GL}(k,2)|$ 的奇素因数。在互素情形中，甲板群在任一二子群上诱导的自同构群都是二群，因为在二元 Frattini 商上的作用之核具有二幂阶，而商空间维数至多为 $k$。Frobenius 正规补定理给出一个奇数阶正规子群，对应商的阶为 $2^k$。于是上段论证给出了表中的最小值。[David A. Craven《The Theory of Fusion Systems》定理 1.12](https://assets.cambridge.org/97811070/05969/excerpt/9781107005969_excerpt.pdf#page=8)
+
+若有公共奇素因数 $p$，令 $f=\operatorname{ord}_p(2)$。令 $C_n$ 的生成元在加法群 $V=\mathbb F_{2^f}$ 上乘以一个 $p$ 阶元素 $z$。两个交叉帽 $(0,1),(1,-1)$ 生成 $V\rtimes C_n$，其平方之积是非零平移 $z^2+z$。该群的交换化具有奇数阶。若 $k-f\le2$，再直乘 $2^{k-f}$ 阶循环因子，使两个交叉帽在此因子上的坐标为 $1,0$，外围元素仍为二阶，定向特征不能分解。只有 $k=5,p=3$ 需换用另一构造。令 $C_n$ 的生成元 $t$ 在 $Q_8$ 中循环置换 $i,j,k'$，令 $s$ 生成 $C_8$。在 $((Q_8\rtimes C_n)\times C_8)/\langle(-1,s^4)\rangle$ 中取 $(t,s),(it^{-1},1)$。由 $n$ 为奇数且共轭元生成 $Q_8$，它们生成全群。平方之积提升为 $(-i,s^2)$，取商后是非平凡二阶元。所有二值特征在四元数因子和奇阶循环因子上都平凡，故定向特征不能分解。这些构造都达到统一下界 $5\pi$。[算术构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432312269) · [四元数构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432349303)
+:::
+
+::: {.corollary #cor-klein64-odd-part-saturation title="固定奇数部分时的最终曲率成本" status="written-proof" proof="pf-klein64-odd-part-saturation" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Eventual regular curvature at fixed odd part" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设 $D=2^k n$，其中 $n$ 为奇数。记 $C_k(n)$ 为在原克莱因瓶上正规、保留完整输运 $S_4$ 和惯性 $V_4$ 的 $D$ 层覆盖中，每层负曲率质量的最小值。固定 $n>1$，则对所有充分大的 $k$，均有 $C_k(n)=5\pi$。若 $3\mid n$，从 $k=2$ 起即取等。若 $7\mid n$，从 $k=3$ 起即取等。若 $5\mid n$，从 $k=4$ 起即取等。对任一素因子 $p\ge5$，令 $f=\operatorname{ord}_p(2)$、$h=\max(1,f-3)$，则 $k\ge f+\lfloor(ph/2)\log_2(2p)\rfloor$ 是充分条件。例如 $p=11$ 时，$k\ge181$ 即可。一般 $n$ 的最早永久取等指数仍待确定。对于 $n=1$，$k\ge2$ 时有 $C_k(1)=(6-2^{2-k})\pi\longrightarrow6\pi$。
+:::
+
+::: {.proof #pf-klein64-odd-part-saturation}
+由[前一定理](#thm-klein64-regular-cost)，只需在一个底面顶点实现分歧指数二。以 $x,y$ 表示两个叉帽生成元；其余三个底面顶点的外围元取恒等，第四个为 $c=(x^2y^2)^{-1}$。以下曲面同调格构造使 $y$ 的阶为奇数，故把两个叉帽都送到 $1\in C_2$ 的定向特征不能经甲板群分解。覆盖子群的输运像正规且含奇置换，因而等于 $S_4$；未分歧的三个标记顶点给出 $V_4$ 惯性。
+
+先取 $n=p$ 为奇素数。在 $G_0=\mathbb F_{2^f}^+\rtimes C_p$ 中，让 $t$ 按阶为 $p$ 的域元素 $\alpha$ 作用，取 $x=t,\ y=vt^{-1}$，其中 $v=1$ 是平移向量。$xy$ 的共轭生成平移群，$x,y$ 均为 $p$ 阶，而 $x^2y^2$ 是非零平移。对 $p=3$，保留关系 $y^3=c^2=1$ 得到有二阶、三阶锥点的实射影平面的轨形群。其到 $A_4=G_0$ 的核 $K$ 无挠，欧拉示性数为 $12(1/2+1/3-1)=-2$。核中的 $x^3$ 反向，所以这是非定向四亏格面群。其阿贝尔化 $H$ 的自由商 $L$ 秩三，挠子群为 $C_2$。对 $r\ge1$，在 $2^rL/2^{r+1}L$ 中取 $A_4$ 模的组成列。简单因子维数只可能为一或二，因为正规二子群在简单二元模上作用平凡，剩下的是 $C_3$ 模。对每个中间格 $J\subset 2L$，它在 $H$ 中的全原像与它在 $2H\simeq2L$ 中的原像，指数恰差一倍。两种取法把每次至多二的指数幂跳跃填满，从 $k=5$ 起每个整数都出现。初始 $k=2,3,4$ 可由 $A_4$ 分别附加平凡群、$C_2$、$C_4$ 实现，把附加生成元赋给 $x$。
+
+对 $p\ge5$，再加 $x^p=1$，得到有向 $(p,p,2)$ 三角群。三个锥点的阶在 $G_0$ 中都保持，所以其核 $K$ 是有向闭面群，一阶同调秩为 $b=2+2^{f-1}(p-4)$。当 $p=7$ 时，在每个二进同调层取组成列，简单因子维数只可能为一或三。每个所得商仍有七阶 $x,y$；给 $x$ 附加 $C_2$ 或 $C_4$ 生成元可把二指数再加一或二，$x^7$ 生成整个附加因子且 $c$ 仍为二阶。因此从 $k=3$ 起每个指数均可实现。[三与七的覆盖构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432446094)
+
+一般地写 $V=\mathbb F_{2^f}^+$、$L=H_1(K;\mathbb Z_2)$，此处系数为二进整数。$L\otimes\mathbb Q_2$ 中 $V$ 的不变空间为零：中间的 $C_p$ 覆盖只在两个 $p$ 阶点全分歧，其紧化是球面，其余锥点只有有限阶，故轨形群的一阶有理同调为零。非平凡符号特征在 $t$ 下分成 $(2^f-1)/p$ 个轨道，每个轨道内重数相同，各轨道的平均重数为 $b/(2^f-1)>(p-4)/2$。因 $h\le p-4$，重数最大的两个轨道足以选出 $h$ 个秩 $p$ 的直和项。若只有一个轨道，由 $b/p\ge2^{f-1}/5$ 知其重数 $b/p\ge\max(1,f-3)$。沿每个轨道搬运特征空间的基，等变投影到选出的 $h$ 项。$L$ 的像 $L'$ 的秩为 $r=ph$，至多含 $2p$ 个不同特征。整同调的像稠密，故满射到 $L'$ 的每个有限商。
+
+令 $M$ 为 $L'$ 中各整特征格之和，其正秩记为 $m_j$，写 $[L':M]=2^s$。沿 $V$ 的一组基依次按对合分裂。一次分裂的两个特征空间秩若为 $u,v$，原格模两个整特征格之和可经投影嵌入任一侧的半格模整格，故这一步的指数幂至多为 $\min(u,v)$。二元熵给出 $2\min(u,v)\le(u+v)\log_2(u+v)-u\log_2u-v\log_2v$，其中 $0\log_2 0=0$。沿分裂树求和时中间项抵消，再用至多 $2p$ 个特征的熵上界，得到
+$$
+s\le\tfrac12\bigl(r\log_2 r-\sum_jm_j\log_2m_j\bigr)\le\tfrac{ph}{2}\log_2(2p).
+$$
+
+沿轨道搬运整基，使 $M$ 分解为 $h$ 个秩 $p$ 的块，每块模二是正则 $C_p$ 模。把一块缩放 $2^a$，指数幂增加 $pa$。在该块的下一模二层可取 $j$ 个维数为 $f$ 的非平凡因子，其中 $0\le j\le(p-1)/f$，还可独立地在 $h$ 块中的任意 $i$ 块选取平凡因子。这些不变格拉回给出三角群的正规子群。附加 $C_2$ 或 $C_4$ 又可增加一或二。因为 $h+2\ge f-1$，增量 $jf+i+\{0,1,2\}$ 覆盖从零到 $p-1$ 的全部余数，得到所有 $k\ge f+s$。最后对 $p\mid n$，把所得商的生成元与 $C_n$ 中的 $1,-1$ 配对。$y^p$ 生成 $C_n\to C_p$ 的核，故得到阶恰为 $2^kn$ 的纤维积，外围元仍为二阶。[任意奇数部分的阈值证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432463831) · [多项式上界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432595249)
+
+对 $p=5$，选出的块恰有五条特征直线。五个特征张成 $V$ 的四维不可约对偶空间且其和为零，所以 $V$ 可实现全部偶数次坐标变号。标量 $-I$ 保持 $L'$，故每个单独坐标的变号也保持 $L'$。以恒等减去该变号，可见 $L'$ 的每个坐标投影乘二后都落在 $M$。因此 $L'/M\subseteq(\tfrac12 M)/M\simeq\mathbb F_2^5$。像中若含单位向量，相应直线上的整特征格便可扩大，矛盾。故 $s\le4$，从 $k=8$ 起均可取等。前述仿射构造给出 $k=4,5,6$。
+
+对 $k=7$，取 $32$ 阶群 $E$，由四个对合 $e_0,\ldots,e_3$ 和中心对合 $\varepsilon$ 生成，$i\ne j$ 时 $e_i e_j=\varepsilon e_j e_i$。标准形 $\varepsilon^a\prod_i e_i^{b_i}$ 相乘时的中心修正为 $\sum_{i>j}b_i b'_j\bmod2$。乘积 $e_4=e_0e_1e_2e_3$ 也是对合，与前四个交换时均产生 $\varepsilon$，故循环置换五个 $e_i$ 保持全部关系，包括 $\prod_{i=0}^4 e_i=1$。用 $C_n$ 的生成元 $t$ 实现这一作用，以 $z$ 生成 $C_8$。在 $2^7n$ 阶群 $((E\rtimes C_n)\times C_8)/\langle(\varepsilon,z^4)\rangle$ 中取 $x=(t,z)$、$y=(e_0t^{-1},1)$。因 $n$ 为奇数，$x^n$ 生成最后一个循环因子，再由 $t$ 共轭得到全部 $e_i$。平方乘积提升为 $(e_2e_1,z^2)$，其像非平凡，平方恰为 $(\varepsilon,z^4)$。任一到 $C_2$ 的特征杀去换位子 $\varepsilon$ 和奇阶元 $t$。五个 $e_i$ 的像相同，而乘积为一迫使该像为零，故 $y$ 的像为零，定向特征不能下降。唯一有分歧的外围元阶为二，于是取到 $5\pi$。[奇数部分含五的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432640500)
+:::
+
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
 
 喉道模型用子午射线表示内外两叶。把四元数 $q=w+x\mathbf i+y\mathbf j+z\mathbf k$ 写成坐标 $(w,x,y,z)$，定义实线性算子 $\mathcal{J}(q)=\overline q\mathbf i$。左乘得到的算子 $\mathcal{J}_L(q)=\mathbf i\overline q=(x,w,z,-y)$ 是 $\mathcal J^{-1}$，保范数，行列式同为 $-1$，在子午平面上作用相同。直接展开右乘可得以下恒等式（`手工推导`）。
