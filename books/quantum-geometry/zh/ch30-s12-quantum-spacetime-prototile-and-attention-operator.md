@@ -171,6 +171,12 @@ $$
 
 **同一个方向如何同时实现所有幂采样？（书面推导。）** 从任意有限共同蓝图前缀都能算出一个内点方向 $\omega$，它同时适用于三个初始循环标号和每个整数 $d\ge2$。在深度 $(j+288\ell)^d$ 采样，记 $A(j)$ 为从 $\ell=0$ 开始连续成功的读数个数。所选标号在采样之间逐帧读零门。每次成功时，它的带符号终端都与该标号的幂采样参考流匹配，父址的严格负余量是其补零射线的唯一最低值，另两个标号各自的整条补零射线均严格正。设 $\Theta$ 为非平凡 ζ 零点实部的上确界，则 $\limsup_{j\to\infty}\ln(1+A(j))/\ln j=\max\{0,1-d(1-\Theta)\}$。沿这同一方向，平方深度的成功串长度无界当且仅当 RH 失效，立方深度的成功串长度无界当且仅当 $\Theta>2/3$。构造逐次认证有限续写，每一阶段都补入一个中央帧。[同时构造与证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7436746891)
 
+**同一幂采样层能找到多少个这样的起始胞？（书面推导。）** 固定共同前缀、一个循环标号、整数 $d\ge2$ 及 $0\le r<1$。在同一层 $t=j^d$，只计沿该标号的实际零后缀能连续成功至少 $\lceil j^r\ln(2j)\rceil$ 次的不同起始胞，成功条件沿用上段。再要求前 $3t$ 个子步中有至少 $t^\eta$ 个完整段，每段在遇到中央或首次换角时结束。记胞数为 $N_\eta(j)$，令 $a=1-(1-r)/d$。若 $\Theta\le a$，则所有充分大的 $j$ 都有 $N_\eta(j)=0$。若 $\Theta>a$，对每个 $0\le\eta<(1+\Theta)/2$ 都有
+$$
+\limsup_{j\to\infty}\frac{\ln(1+\ln(1+N_\eta(j)))}{\ln(j^d)}=\frac{1+\Theta}{2}.
+$$
+每个这样的起始胞的球面角直径至多为 $C2^{-t^\eta}$。例如取 $d=2,r=0,\eta=1/2$。若黎曼猜想失效，则在无穷多个共同平方层 $t=j^2$，计入的每个胞都至少连续成功 $\lceil\ln(2j)\rceil$ 次，角直径至多为 $C2^{-j}$。在这个平方例中，取宽度至多 $2^{-\lceil\log_2 j\rceil}$ 的 Robin 余量包围，配合整数筛，可对每个地址在有限步内判定，并保留计数指数。在根八分球内做一次单比特方向测量，读出起始胞并从该址计算规定的零后缀。成功时按该胞相对立体角的倒数计分，其余计零。在 $\Theta>a$ 和上述 $\eta$ 范围内，即使逐层改变输入态，条件期望仍有同一双对数指数，且所有态可以共用同一采样子列。单次直接命中的概率至多为 $O(1/[t(\ln t)^2])$。[§39.11 的原生门与终端](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) · [同层计数与角直径证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437068872) · [逆面积计分与直接命中率](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437133318) · [定精度判定](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437171185)
+
 
 **读出任一前缀后，能否用同一张证书补全地址？（手工推导）** 记 $D(n)=\sigma(n)/n$、$C=e^\gamma$。深度 $t\ge3$ 的原始地址位于 $[64^t,2\cdot64^t)$。用固定的有理区间算法包围该层的上端标尺 $C\ln\ln(2\cdot64^t)$，取首个宽度小于 $2^{-t}$ 的包围上端 $b_t$。若整数 $0\le r\le t$ 和 $1\le n\le X=64^{t-r}$ 满足 $D(n)>b_t$，则对深度 $r$ 的每个有序前缀 $H$，区间 $[HX,(H+1)X)$ 内都有一个可直接算出的严格负地址 $m_H=n\lceil HX/n\rceil$。这是因为 $m_H\le HX+n-1$，而 $n\mid m_H$ 给出 $D(m_H)\ge D(n)$。若只读前 $r$ 帧，接受“存在严格负补全”的所有胞，其效应之和为八分体效应 $B$。沿同一实测方向继续读出恰好这个后代，还取决于后代胞自身的效应。
 
