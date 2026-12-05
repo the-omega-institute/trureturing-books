@@ -182,6 +182,8 @@ $$
 
 看到第一个非中心子位时，还能给三个标号共同定一个精度预算。若它出现在第 $d$ 个四分子步（从 $1$ 起数），三个读者此前都读 $3$，这一步分别读 $0,1,2$。此后每步的数字差至多为 $2$，整个后缀至多抵消 $(2/3)4^{-d}$ 的归一化地址差。因此在该记录的所有充分大深度，至少两个标号的分离位数不超过 $2d+4$，其中至少一个不超过 $2d+2$。例如首角在第三个子步时，三个读数中最低精度的逐深度上极限为 $7$ 位或 $8$ 位。[三标号的地址间隔与精度界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428858987)
 
+有限前缀还能确定这个上极限 $Z=\limsup_{t\to\infty}\min_i T_i(t)$。把首角读到 $2$ 和 $0$ 的标号分别记为 $H,L$，其归一化无限地址为 $U_H,U_L$。若 $d=1$，取 $\tau=1/2$，否则取 $\tau=4^{-d}$。读满 $n$ 个子步后，两地址的有理前缀区间宽度各为 $4^{-n}$。一旦区间能严格判定 $U_H-e^\tau U_L$ 的符号，每种无限续写都给出同一 $Z$。当 $d\ge2$ 时，正号给出 $2d+1$，负号给出 $2d+2$。例如 $d=1$ 时，首角后接中心给出 $U_H/U_L\le28/19<e^{1/2}$，故 $Z=3$。若头四步均读到同一对角位 $(2,0)$，则 $U_H/U_L\ge426/257>e^{1/2}$，故 $Z=2$。利用两标号共同允许的尾数范围，首角之后还需读取的最坏子步数对 $d=1,2,3,4,5$ 依次为 $40,2,8,13,14$，对 $d\ge6$ 则为 $2d+2$。每个数都能取到。唯一不能靠有限前缀判定的是无限全中心记录，此时 $Z=+\infty$。对每个输入态，条件 Born 平均读步数有限。[有限前缀判据与平均读步数的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429098568) · [最坏读步数的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429191051)
+
 只输出「三个标号中至少一个地址被奇数 $M\ge3$ 整除」，流式读者要记住多少状态？读者必须能在任意整帧结束时回答，计入全部持久记忆。按**当前**偏移 $j=0,1,2$ 排列三个地址余数 $x_j$。蓝图中心使 $x'_j=4x_j+3$，蓝图角 $b\in\{1,2,3\}$ 使 $x'_j=4x_{j-(b-1)}+j$，其中下标取模三、地址取模 $M$。这种排列已记录换标的作用。令 $g=\gcd(M,9)$。同一充分大的深度能达到全部 $M^3/g$ 个相容状态。任取两个不同状态，总有同一段合法蓝图续写使两者输出相反。因此精确经典读者恰需 $M^3/g$ 个状态，零误差量子读者也恰需这么多维。可区分的前缀必须占据正交子空间，而每帧在这些状态上的置换可直接作用于一组正交基。模 $9$ 时是 $81$ 个状态，即 $7$ 个量子比特。取 $M$ 为 $\operatorname{lcm}(1,\ldots,3157846)$ 的奇部时，$\lceil\log_2(M^3/9)\rceil=13\,667\,536$ 个量子比特。[定长区分续写与记忆下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7424273023)。
 
 若终点允许回答「无结论」，三个量子比特就能单侧确证三个余数全部非零。设 $s$ 是公开的四进子步数，取 $r_j=4^{-s}x_j\bmod M$。第 $j$ 个比特存于 $(|0\rangle+e^{2\pi i r_j/M}|1\rangle)/\sqrt2$。蓝图每步只需交换比特的位置并施加已知相位。选定终点后，只测一次 $|---\rangle$，点击概率为 $\prod_{j=0}^2\sin^2(\pi r_j/M)$。只要任一地址被 $M$ 整除，此概率就是零，否则严格为正。大模数时成功概率可以很小。对上述有限窗口所用的 $M$，八个同层前缀和八段等长续写给出零概率与正概率的三角矩阵，所以八维也是下界。 [单侧测量与最小维数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7424642892)。
@@ -379,6 +381,8 @@ $$
 
 沿球面闭路展平后，八个象限的坐标可能被重排。若要求密度帧在这些重标号下保持相同，几何读者还能分辨哪些地址？把八个振幅标签取为三个坐标的符号。标架群置换坐标并翻转偶数个符号，所以符号乘积为正的四个标签是一组。用对顶映射为另外四个配上相同的四面体顶点编号。这时每个标架变换对两组施加同一个 $S_4$ 置换。[球面展开与标架群](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425087033)
 
+若五个比特各自发生独立退极化，误差取决于总自旋的分布。[含噪顶点的最优翻面](appendix-j-s06-depolarized-cube-antipode.md)
+
 ::: {.theorem #thm-klein64-cube-antipode title="立方体八条射线的翻面代价" status="written-proof" proof="pf-klein64-cube-antipode" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Copy cost of reversing the cube rays" request="https://github.com/the-omega-institute/trureturing-requests/issues/1523"}
 把正四面体四个顶点及其对跖点视为 Bloch 球上的八个纯量子比特态。给定其中一个未知态的 $N$ 份相同副本，若完全正、迹不增的成功分支必须精确输出它的对跖态，则最优最坏情形成功率在 $1\le N\le3$ 时为零，在 $N=4$ 时为 $2/3$，在 $N\ge5$ 时为一。若要求在这八个态上实现沿闭路展开八分体所得的任一反向球面等距，成功率相同。
 :::
@@ -389,6 +393,24 @@ $$
 在四份输入的归一化 Dicke 基底 $|j\rangle$ 中，未归一化自旋态的第 $j$ 个坐标为 $\sqrt{\binom4j}z^j$。相应的两个算子 $K_A,K_B$ 只在 $S=\operatorname{span}\{(|0\rangle+|4\rangle)/\sqrt2,|1\rangle,|3\rangle\}$ 上作用，且 $K_A^*K_A+K_B^*K_B=4P_S$。任何精确分支的成功效应至多为 $P_S$，两个算子分别除以二即达上界。每个输入在 $S$ 上的投影概率均为 $[(1+u^2)^2/2+4u+4u^3]/(1+u)^4=2/3$。
 
 五份输入时，取多项式对 $K=(A,zB,B,zA)$。在这些算子上用正半定系数矩阵 $C$ 构造分支 $\sum_{ab}C_{ab}K_a(\cdot)K_b^*$。$8C$ 的对角为 $(3,3,5,5)$，仅首两个指标间的两个非对角元为二，其余非对角元为零。以单项式系数计算成功效应，六个对角元为 $1,5,10,10,5,1$；仅有的候选交叉项 $(0,4),(1,5)$ 及其反向的系数均为 $(3+5-4\cdot2)/8=0$。除去归一化 Dicke 基底的二项式因子后，效应就是恒等。所有非零 Kraus 输出都位于指定对跖射线上，所以成功率为一。可把对称空间的正交补送往一个固定态，以延拓到全输入空间；多余副本可以丢弃。最后，反向球面等距 $g$ 是对跖映射与旋转 $-g$ 的复合，后者由单比特幺正实现。[四份副本的最优界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428398648) · [五份副本的信道](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428422758)
+:::
+
+五份副本足以精确翻转八个顶点。制备方向落在两个顶点之间时，同一台装置会输出什么？以下用沿实际输入方向测到自旋的概率衡量翻面误差。
+
+::: {.theorem #thm-klein64-cube-fidelity title="五副本立方体翻面的保真度" status="written-proof" proof="pf-klein64-cube-fidelity" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Fidelity of the five-copy cube antipode" request="https://github.com/the-omega-institute/trureturing-requests/issues/1525"}
+八个顶点上的精确翻面唯一确定保迹量子信道 $\Phi$ 在五副本对称子空间上的作用。取立方体的面法线为坐标轴，令纯态 $\rho$ 的单位 Bloch 向量为 $(X,Y,Z)$，记 $e_2=X^2Y^2+Y^2Z^2+Z^2X^2$、$e_3=X^2Y^2Z^2$。给定五份相同的 $\rho$，输出与实际输入的对跖态之间的保真度为 $1-L$，其中
+$$
+L=\operatorname{tr}\bigl(\rho\,\Phi(\rho^{\otimes5})\bigr)=\frac{3-7e_2-18e_3}{8}.
+$$
+顶点方向保真度为一，面法线方向取最小值 $5/8$。在球面上均匀取向时，平均保真度为 $23/28$。若制备方向离某个顶点的球面角为 $\theta$ 弧度，则 $L=(13/12)\theta^2+O(\theta^3)$，各切向的二阶系数相同。
+:::
+
+::: {.proof #pf-klein64-cube-fidelity}
+沿用上一定理的多项式对。在两个圆上将 $uQ+zP$ 分别模 $z^4-u^2$ 化简，四个余数系数使用互不相交的未知量。常数项含 $u q_0+u^2p_3$，第 $j$ 项含 $u q_j+p_{j-1}$（$1\le j\le3$），故两个 $u$ 值在每组给出两个独立约束。十二个系数留下四维解空间，其基为 $K=(A,zB,B,zA)$。以 $k_{ati}$ 表示 $(K_a)_t$ 中 $z^i$ 的系数，下标从零起。保迹条件在单项式基中的系数矩阵为 $M_{6i+j,4a+b}=\sum_{t=0}^1 k_{ati}k_{btj}$（交换系数矩阵的两指标等于转置）。取行 $0$ 至 $11$ 及 $13,14,21,22$，对应的十六阶行列式为 $2^{32}$。故保迹条件唯一确定基中各对 Kraus 算子的系数。
+
+立方体的每个旋转都把八个输入输出对置换回自身。由唯一性，$L$ 在这些旋转下不变。将 $\rho=(I+X\sigma_x+Y\sigma_y+Z\sigma_z)/2$ 代入迹式，得到次数至多六的多项式，可先在旋转群上取平均。同时改变两个坐标的符号，说明单项式的三个指数同为偶数或同为奇数。全奇部分为 $XYZ$ 乘以三个平方量的交错多项式，后者可被三个平方差的乘积整除，总次数至少九。全偶部分是平方量的对称多项式；它们的和为一，故 $L$ 属于 $1,e_2,e_3$ 的线性张成。面法线（$z=0$）、棱中点方向（$z=1$）、顶点给出 $L=3/8,5/32,0$。在 $z=1$ 处，四个多项式输出与 $(1,1)$ 的内积都是 $-2$。代入上一定理的系数矩阵并归一化，即得 $4(20/8)/2^6=5/32$。三值确定上式。
+
+极值由 $0\le e_2\le1/3$、$0\le e_3\le1/27$ 得到。均匀球面上的矩为 $\mathbb E[X^2Y^2]=1/15$、$\mathbb E[X^2Y^2Z^2]=1/105$。最后写 $d_i=n_i^2-1/3$，其中 $n=(X,Y,Z)$。利用 $\sum_i d_i=0$ 展开得 $L=(13/16)\sum_i d_i^2-(9/4)d_1d_2d_3$。设 $n=v\cos\theta+t\sin\theta$，其中 $v$ 为顶点，$t$ 为单位切向量。由 $v_i^2=1/3$ 得 $\sum_i d_i^2=(4/3)\theta^2+O(\theta^3)$。[唯一性证书与制备误差证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428705188)
 :::
 
 ::: {.proposition #prop-klein64-octant-invariant-frames title="标架重标号下的十二个闭合帧" status="written-proof" proof="pf-klein64-octant-invariant-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7425268036" request="https://github.com/the-omega-institute/trureturing-requests/issues/1491"}

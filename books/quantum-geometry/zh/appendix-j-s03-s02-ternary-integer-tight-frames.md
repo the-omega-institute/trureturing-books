@@ -99,12 +99,12 @@ $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 $$T=\tfrac73I-\sum_{i=1}^4 v_iv_i^{\mathsf T}q.$$
 此算子对 $q$ 自伴且迹为三。写 $S=\operatorname{tr}((T-I)^2)/2$，$C=\det(T-I)/2$。
 
-::: {.proposition #prop-seven-slot-genus-four-completion title="固定四列后的有理补全" status="written-proof" proof="pf-seven-slot-genus-four-completion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428177265" request="https://github.com/the-omega-institute/trureturing-requests/issues/1520"}
+::: {.proposition #prop-seven-slot-genus-four-completion title="固定四列后的有理补全" status="written-proof" proof="pf-seven-slot-genus-four-completion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7428177265 and 7428651118" request="https://github.com/the-omega-institute/trureturing-requests/issues/1520"}
 若 $T$ 正定、谱简单且 $C\ne0$，这四列只有有限多个有理有序三列补全。每个补全的三个带符号内积 $(x,y,z)$ 落在光滑亏格四曲线
 $$x^2+y^2+z^2=S,\qquad xyz=C$$
 的仿射部分。其 Jacobian 在 $\mathbb Q$ 上同源于 $E_0\times E_1^3$，其中
 $$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
-每个仿射有理点给出的 Gram 矩阵都可用一次三次可分代数中的平方检验判定能否补全。任意七槽有理解都可重排成满足上述假设的切片。
+该仿射曲线是否在实数和每个 $\mathbb Q_p$ 上有点，可通过有限次赋值与同余检验判定。每个仿射有理点给出的 Gram 矩阵都可用一次三次可分代数中的平方检验判定能否补全。任意七槽有理解都可重排成满足上述假设的切片。
 :::
 
 ::: {.proof #pf-seven-slot-genus-four-completion}
@@ -112,9 +112,61 @@ $$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
 
 在射影坐标 $[x:y:z:w]$ 中，两曲面由 $x^2+y^2+z^2=Sw^2$ 与 $xyz=Cw^3$ 给出。简单谱保证 $S^3-27C^2\ne0$。在仿射图中，若两梯度相关，则 $x^2=y^2=z^2$，与判别式矛盾。在无穷远处的六个几何点中，$x,y,z$ 恰有一个为零，两个梯度线性无关。这个光滑 $(2,3)$ 完全交在代数闭包上连通，因而几何整。伴随公式给出典范线丛 $\mathcal O(1)$，次数六，故亏格为四。Faltings 定理给出有理点有限。它本身不给枚举这些点的高度界。[Faltings 定理](https://doi.org/10.1007/BF01388432)
 
+寻找有理内积之前，可以先查曲线在各处是否有仿射点。实处的条件是 $S>0$ 且 $S^3>27C^2$，令 $x=y>0$、$z=C/x^2$ 即得充分性。当 $p\equiv1\pmod4$，光滑无穷远点 $(1:\sqrt{-1}:0:0)$ 附近已有仿射点。其余只须检验 $2$、小于 $67$ 且模四余三的素数，以及 $S,C$ 的既约分子或分母中的惰性素数 $p\equiv3\pmod4$。在这份清单外，模 $p$ 的光滑曲线由亏格四的 Hasse–Weil 界得到仿射点。若模 $p$ 后曲线奇异，缩放可得 $(S,C)=(3,1)$，由 $v^2+w^2=-2$ 的 $p+1$ 个解仍能构造光滑点。两种情形都可提升。清单内的素数由赋值和有限剩余类判定。例如 $S,C$ 若都是二进单位，曲线有二进点当且仅当 $v_2(S^3-27C^2)$ 是至少六的偶数。[逐素充要条件与有限证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428651118)
+
+平方长 $n=204=4\cdot51$ 通过七槽壳的局部检验。取四列 $(1,-5,-2),(8,-4,2),(8,2,4),(13,1,2)$，各列都是 $q$-单位列。$Tq^{-1}$ 正定，行列式为 $168^2$，且 $T$ 的迹为三，故能在实数上补全。令 $(X,Y,Z)=102(x,y,z)$，计算得 $X^2+Y^2+Z^2=12067$、$XYZ=171249$。三进处若最小赋值为负，一项或两项最低平方在模三不能抵消，三项同取负赋值又与乘积整矛盾。因此三数都整。乘积的三进赋值恰为一，迫使两项为单位，平方和应模三余二，而 $12067\equiv1\pmod3$。选定这四列后，三进障碍已排除有理补全。[四列的计算与实补全](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428177265)
+
+平方长 $396$ 的四列 $(5,7,2),(9,-3,-6),(9,-3,6),(12,0,6)$ 给出更细的区分。将内积乘 $-66$ 后，参数为 $(3142,11250)$。相关系数曲线处处有仿射点，但椭圆商 $E_0$ 的三个有理点都在仿射像外。原度量下，三根单位列在二进和七进处可以补出，三进处则受本征线范数平方类阻碍。[相关曲线与三进本征线](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428816637) · [二进与七进的补全](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428852459)
+
+即使每一处都能补出真正的三根列，整体仍可失败。取平方长 $7884$ 及四列 $(4,32,10),(24,-12,30),(25,14,29),(88,2,-4)$。对两种行列式符号，实数和每个 $p$ 进域中都有补全。有限个素数由正交矩阵的光滑提升覆盖，其余素数由[亏格十三定向覆盖](#prop-seven-slot-oriented-quartic-cover)的 Hasse–Weil 界覆盖。整体障碍可在模 $79$ 看见。相关曲线的每个点给出 $E_1$ 上的三个循环点，而模 $79$ 的全部 $72$ 个有序三元组都使三点在 $E_1(\mathbb F_{79})/2E_1(\mathbb F_{79})$ 中张成二维。全局二 Selmer 群只有一维，故这些局部类无法同时来自有理数。由此，相关曲线及两条定向补全曲线都有阿代尔点，Brauer–Manin 集均为空。[四列与局部证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429213835) · [二下降及 Brauer–Manin 证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429230990)
+
 两个椭圆模型的三次式判别式分别为 $16C^2(S^3-27C^2)$ 与 $4(S^3-27C^2)$，各有一个有理无穷点。取 $u=1/x$，则 $(u,(y-z)/x)$ 与 $(-u,(y+z)/x)$ 均落在 $E_1$。反过来，若 $(u,v),(-u,h)\in E_1$ 且 $u\ne0$，则 $x=1/u$、$y=(h+v)/(2u)$、$z=(h-v)/(2u)$。循环置换三坐标得到三个到 $E_1$ 的映射；$(1/x^2,(y^2-z^2)/x^2)$ 给出到 $E_0$ 的映射。这些映射在光滑射影曲线上延拓。置 $\omega=dx/[2x(y^2-z^2)]$。微分两条曲线方程可知 $\omega$ 在坐标循环下不变。从 $E_0$ 与三个 $E_1$ 拉回 $du/V$，依次得 $-4\omega$、$-2(y+z)\omega$、$-2(z+x)\omega$、$-2(x+y)\omega$。系数是 $1,x,y,z$ 的可逆线性组合，且完全交不含于任何平面，故这四条正则微分线性无关。诱导的 Jacobian 同态在微分上同构，从而给出所述同源。
 
 对候选内积构造 $B$ 后，同一简单特征多项式给出有理可逆矩阵 $L$ 满足 $TL=LB$。$T$ 的自伴性使 $L^{\mathsf T}qL$ 与 $B$ 交换。$B$ 的中心化子为三次可分代数 $\mathbb Q[B]$，其中的矩阵都是对称的。因此全部补全恰为 $X=LF$，其中 $F\in\mathbb Q[B]$ 且 $F^2=(L^{\mathsf T}qL)^{-1}B$。这些等式同时给出 $X^{\mathsf T}qX=B$ 和 $XX^{\mathsf T}q=T$。有限个数域的直积中可逆元素至多有八个平方根。
 
 最后，对假设的七槽解，可把二进中心槽与来自两个不同水平余类的各一槽留作最后三列。这三列独立。三个内积在七进处均非零，在二进处与中心的两项为偶数，另一项的赋值为 $-1$。于是 $C\ne0$，且内积绝对值不全相等。算术几何平均不等式严格给出 $S^3>27C^2$，故 $T$ 正定且谱简单。有理补全的有限性针对固定的四列，所有四列取值上的有理解存在性仍开放。[三列的二进独立性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427678370) · [七进非零性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428052020) · [切片证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428177265)
+:::
+
+## 四面体顶点上的四个根
+
+把 $(x,y,z)$ 分别与立方体的四个角 $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ 作内积，所得四个数记为 $r_1,r_2,r_3,r_4$。这四个角组成一个正四面体，重排顶点给出前述八槽四点作用的同一个置换群。四个根也保留了内积的符号，例如 $x=(r_1+r_2)/2$。[八槽中的四点作用](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-octant-holonomy)
+
+::: {.proposition #prop-seven-slot-quartic-cover title="四次分裂覆盖与完整实自同构群" status="written-proof" proof="pf-seven-slot-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428904496" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+在 $S>0,\ C\ne0,\ S^3>27C^2$ 时，令 $L=x^2y^2+y^2z^2+z^2x^2$。相关系数曲线到 $L$ 直线的覆盖是下列四次式的 $S_4$ 分裂覆盖，其次数为 $24$。
+$$s^4-2Ss^2-8Cs+S^2-4L.$$
+顶点置换给出的这 $24$ 个变换也是光滑射影曲线的全部实代数自同构。
+:::
+
+::: {.proof #pf-seven-slot-quartic-cover}
+展开 $\prod_i(s-r_i)$ 即得四次式。反向用 $r_1$ 分别与其余三根作半和，就能恢复 $x,y,z$。函数域是分裂域，而坐标置换与偶数个符号翻转已经给出 $24$ 种根置换。三个有限临界点是 $s^3-Ss-2C$ 的三个单根。两个临界值若相同，该四次式会有两个二重根；其三次项为零便迫它为 $(s^2-a^2)^2$，与 $C\ne0$ 矛盾。故三个有限分支处各交换两根，无穷处四根作四循环。
+
+由伴随公式，上述射影嵌入是正则嵌入，其唯一二次曲面为 $Q=x^2+y^2+z^2-Sw^2$ 的零集。曲线的有限实自同构群保持此 Lorentz 型，因而作用于 $Q=-1,\ w>0$ 的双曲面。任取一点，把它的群轨道求和并归一化，便得到共同固定点。偶换号群的共同固定点只能在 $w$ 轴上，所以每个自同构均可写成 $(v,w)\mapsto(Av,w)$，其中 $A\in O(3)$。令 $p(v)=v_1v_2v_3$。由完全交的理想，
+$$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
+比较含 $w^2v_i,\ wv_i^2,\ w^3$ 的系数，得 $b=d=0,\lambda=1$。故 $A$ 保持三个坐标平面的并集，必须是符号乘积为正的带符号置换矩阵。[四次覆盖的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428904496)
+:::
+
+四个根只记内积。若还要恢复三列本身，就要为剩余算子 $T$ 的三个本征方向选择符号。固定三列的行列式以后，可同时翻转其中任意两个方向。
+
+::: {.proposition #prop-seven-slot-oriented-quartic-cover title="定向补全的九十六重覆盖" status="written-proof" proof="pf-seven-slot-oriented-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428923752" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+设 $T$ 可逆、自伴且有简单谱，$C\ne0$。在特征零代数闭域上，固定行列式的三列补全曲线 $Y$ 是亏格十三曲线。其到相关系数曲线的映射是无分歧的四重覆盖，到 $L$ 直线的几何甲板群为 $V_4\times S_4$，覆盖次数为 $96$。
+:::
+
+::: {.proof #pf-seven-slot-oriented-quartic-cover}
+令 $a,b,c$ 为 $f(s)=s^3-Ss-2C$ 的根。以 $x$ 为底坐标，内积曲线开出 $y\pm z$，即 $g_\pm=S-x^2\pm2C/x$ 的平方根。在 $T$ 的本征坐标中，Gram 矩阵减去单位矩阵所得 $B$ 满足 $B_{23}=x$。伴随矩阵表明，$a$ 的谱投影在首个对角位置为 $(a^2-x^2)/f'(a)$。选择该平方根即可从谱投影的第一列恢复单位本征向量；对 $b$ 重复，第三根由定向确定。于是定向补全再开出 $a^2-x^2,b^2-x^2$ 的平方根。
+
+四个平方类的奇赋值支撑依次为 $\{0,a,b,c\},\{0,-a,-b,-c\}$（前两项可互换）、$\{\pm a\},\{\pm b\}$；这些向量线性无关。所得十六重覆盖有七个二阶分歧点，Riemann–Hurwitz 给出 $2g(Y)-2=16(-2+7/2)=24$。底曲线在这七处已经分歧，故相对四重覆盖无分歧。左乘与 $T$ 交换的保定向正交矩阵给出本征方向上的偶换号群 $V_4$。右乘保定向的带符号置换矩阵给出 $S_4$，在内积上忠实置换上述四根。两种作用交换，交集平凡，阶数 $4\cdot24$ 等于覆盖次数。[定向补全的源证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428923752)
+:::
+
+若要用一个参数同时描述各条曲线，把 $x,y,z$ 乘以 $S/C$，两条方程右端便都成为 $t=S^3/C^2$。下面的次数指相对于函数域 $\mathbf Q(t)$ 的扩张次数。
+
+::: {.proposition #prop-seven-slot-generic-quartic-degree title="泛型仿射点的最小次数" status="written-proof" proof="pf-seven-slot-generic-quartic-degree" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428809250" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+设 $t$ 为不定元。曲线 $x^2+y^2+z^2=xyz=t$ 的射影模型指标为二，仿射点所需的最小扩张次数为四。
+:::
+
+::: {.proof #pf-seven-slot-generic-quartic-degree}
+取 $t<0$ 的序，奇数次扩张仍可嵌入该序的实闭包。仿射方程在此无解，无穷点则需要 $\sqrt{-1}$，二次常数扩张已经给出无穷点。因此全部闭点次数的最大公因数为二。
+
+写 $k=\mathbf Q(t)$。椭圆因子 $E_1:Y^2=X^3+tX^2-4t^2$ 满足 $E_1(k)=0$。确实，$c_4=16t^2,\ \Delta=256t^4(t-27)$；在 $0,27,\infty$ 处的极小纤维分别为 $\mathrm{IV},\mathrm I_1,\mathrm I_1^*$。这是几何 Picard 数为十的有理椭圆曲面，故 Shioda–Tate 公式给出 $\overline{\mathbf Q}(t)$ 上的秩 $10-2-2-5=1$。两个加性纤维的分量群阶分别为三和四，扭子注入两者，故为零。复共轭将非零截面 $(0,2it)$ 变为其负，因而秩一群上没有非零不变点。[椭圆曲面的纤维与秩公式](https://arxiv.org/abs/0907.0298)
+
+在二次扩张中，一个仿射点的三个循环椭圆像与各自的共轭相加均为零，所以横坐标 $-2t/x,-2t/y,-2t/z$ 全在 $k$ 中。这将给出已被排除的 $k$ 上仿射点。四次扩张的见证取 $z=1$，则 $(x+y)^2=3t-1,\ (x-y)^2=-t-1$。两个平方类有不同的简单零点，因此它们生成的双二次扩张次数恰为四。[泛型点的完整推导](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428809250)
 :::
