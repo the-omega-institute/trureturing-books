@@ -79,6 +79,8 @@ $$
 
 **在预定深度读出射线极小值（手工推导）。** 沿同一方向细分到第 $t$ 帧，若只保存算术地址 $q_t$ 除以 $L_z=\operatorname{lcm}(1,\ldots,\lfloor z\rfloor)$ 的余数，便可恢复 $g=\gcd(q_t,L_z)$。写 $C=e^\gamma$，$D(n)=\sigma(n)/n$，$\operatorname{odd}(g)$ 表示 $g$ 的最大奇因子。用 $C\ln(t\ln64)-2D(\operatorname{odd}(g))$ 估计全部合法补零端点的最小 Robin 余量 $m_t$。这个估计从端点的约数和出发。补 $k=\lceil2\log_{64}(t+1)\rceil$ 个零门时，约数比已接近奇部的饱和值，而参考项只增加 $O(\ln(t+2)/t)$。[射线极小值与奇部读数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413042859)
 
+同一方向上的三个余量差是否独立？固定一个 Bloch 输入，在正八分球测一次方向，沿它细分。在深度 $t$ 记 $X_i(t)=C\ln(t\ln64)-m(q_i(t))$，其中 $i$ 是初始标号。将 $3$ 到 $T$ 的各个深度等权计入。对几乎每条实测方向，当 $T\to\infty$，三元组的经验分布弱收敛，同时每个非负整数阶混合矩的深度平均收敛到相应的极限矩。给定任意正概率的有限蓝图前缀也成立。极限中三项两两独立，均值各为 $\pi^2/4$。沿同一条记录，三项乘积的均值除以三个均值之积，趋于 $177632/177147$，约高出 $0.274\%$。差别来自模 $9$ 的 $81$ 个等可能状态。任给两项余数，第三项由 $q_0+4q_1+7q_2\equiv3\pmod9$ 唯一确定。即使每项读数的绝对误差达 $2^{-7}$，仍有一个取值在 $[0,1]$ 的统计量，在共同方向与三个独立边缘的取样下，其均值相差超过 $0.03579$。[极限分布与三阶矩](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427321953) · [逐方向强律的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427517453) · [误差界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427372559)
+
 已经看到原胞的 $d$ 帧后，余下的每条射线至少还有多少正余量？固定实际前缀 $P$ 和一个标号。在总深度 $s$，令 $B_P(s)$ 为全部相容原始地址 $q$ 及其补零端点 $64^kq$（$k\ge0$）上的最小 Robin 余量，令 $B_s$ 为整个深度层的最小值。当 $d=o(\sqrt s)$ 时，$0\le B_P(s)-B_s=o(s^{-1/2})$，误差对这些前缀和标号一致。令 $r=s-d-1$，$H$ 为已见前缀的地址。在深度 $r$ 取达到全层最小值的 $64^kb$。把 $b$ 换成不小于 $H64^{s-d}$ 的最小倍数，就落入指定前缀。保留同一个 $k$，约数比只增不减，参考项增加至多 $e^\gamma\ln((s+1)/r)$。
 
 按本书采用的 RH 声明，整层极小余量的上下界给出了读数需要的绝对精度。设某条射线的真实最小余量为 $m_*$，仪器报告 $u$ 并保证 $|u-m_*|\le2^{-p}$，只在 $u-2^{-p}>0$ 时签发正号。要使每条相容射线、每个允许的读数都能签发，恰需 $B_P(s)>2^{1-p}$。对每个整数 $m\ge72$，以下精度同时适用于三个标号和每一个长度 $d\le\lfloor\sqrt{s}/1000\rfloor$ 的实际前缀。
@@ -398,6 +400,32 @@ $$
 :::
 
 开头的平移例中，$S$ 的三行依次是 $(1,1,0),(1,\sqrt2,1),(0,1,1)$，公因子为 $1/(2\sqrt2)$。其唯一负特征值为 $\lambda=(1+\sqrt2-\sqrt{11-2\sqrt2})/(4\sqrt2)$。最近态的平方 Hellinger 距离恰为 $1-\sqrt{1-\lambda^2}\approx0.00309034$。总变差距离至少为此值。这个下界只用了一个输入，在成功概率任意小但为正时也成立。[单输入探针的精确误差](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427005118)
+
+**当辅助维数可以任意增大时，哪些读数可以逼近？** 把八个母标签记为 $(i,+),(i,-)$，其中 $1\le i\le4$。用一个数 $1/3\le x\le1/2$ 指定一条曲线。置 $u=x(4x-1)/3$，令 $16p(x)$ 的四个二阶对角块均为 $\operatorname{diag}(x,1-x)$，其余十二个二阶块的两行均为 $(u,x-u),(x-u,1-2x+u)$。例如 $x=1/3$ 和 $x=3/8$ 都能精确实现，它们之间的 $x=7/20$ 则与全部有限维读数保持正距离。
+
+::: {.theorem #thm-klein64-symmetric-closure title="对称选胞曲线上的完整标量谱" status="written-proof" proof="pf-klein64-symmetric-closure" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Scalar spectrum on a symmetric curve of tables" request="https://github.com/the-omega-institute/trureturing-requests/issues/1515"}
+令 $F$ 为使用任意有限辅助维数的联合态按母胞块范数平方归一化得到的八标签概率表集合。在上述曲线上，$p(x)\in\overline F$、$p(x)\in F$ 与下述算术条件等价：$4x=2$，或 $4x=2-2/m$ 且 $m\ge3$ 为整数。$F$ 和它在整个概率单纯形中的闭包都不是半代数集。
+:::
+
+::: {.proof #pf-klein64-symmetric-closure}
+写联合态为 $BB^*$，把 $B$ 按母标签分块为 $B_a$。令 $G_a=B_a^*B_a$ 并作共同缩放，就得到 $p_{ab}=\operatorname{tr}(G_aG_b)$。反过来把正半定因子的平方根按行叠起，再归一化，就得到产生同一表的有限维态。因此 $F$ 是完全正半定锥中总项和为一的截面。复因子的实矩阵表示除以 $\sqrt2$ 保持迹内积。由 Burgdorf、Laurent 与 Piovesan 的闭包定理，$p(x)\in\overline F$ 时也有正因子的 Gram 表示，此时迹来自带忠实迹的算子代数。[闭包定理 5.6](https://doi.org/10.13001/1081-3810.3201)
+
+每对因子有相同的和 $T$，四个正号因子的和为 $4xT$。这可由块条目计算上述差的平方范数得到。每对中的交叉项为零，由迹的忠实性，两因子支撑正交。于是正号因子可写为 $TE_i$，其中 $E_i$ 是其支撑投影。在正算子 $T$ 的支撑上它的核为零，因此可在等式两侧消去 $T$，得到 $\sum_i E_i=\lambda I$，其中 $\lambda=4x$。
+
+若 $1<\lambda<2$，用 $v\mapsto(E_iv)_i/\sqrt\lambda$ 将空间等距嵌入四个值域的直和。将各坐标子空间投影至这个像的正交补，各向量的平方范数缩放为原来的 $1-1/\lambda>0$。这四个新值域的投影之和为 $\lambda/(\lambda-1)$ 倍恒等，因各坐标投影之和原为恒等。再把四个投影分别取补，得到非零空间上的新标量 $(3\lambda-4)/(\lambda-1)$。用 $m=2/(2-\lambda)$ 记参数，这一步将 $m$ 减二。若 $m$ 非整数，有限步后落在 $(0,2)$ 且不等于一，相应标量小于零或严格介于零与一之间。非零空间上任何非零投影都在其值域上取值一，这两种标量都不可能。
+
+反向构造从 $m=1$ 的四个零投影、或 $m=2$ 的四个正交坐标线投影出发，先对各投影取补，再作上述等距嵌入与正交补构造，每步将 $m$ 增二。这保持有限维和四个指标的置换对称。各投影的归一化迹为 $x$，异指标两投影的归一化迹内积由和式给出 $u$，遂得到指定表。端点 $\lambda=2$ 由四面体方向的四个量子比特秩一投影实现。于是整条曲线与 $F$、$\overline F$ 的交均为离散列及其极限。多项式映射下半代数集的原像仍为半代数集，而实直线上的半代数集只有有限个区间与孤立点。这就证明最后的断言。[完整曲线推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427526348) · [四投影族](https://arxiv.org/abs/2103.01729)
+:::
+
+::: {.corollary #cor-klein64-symmetric-costs title="对称曲线上两种资源的精确下界" status="written-proof" proof="pf-klein64-symmetric-costs" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Resource minima on the symmetric curve" request="https://github.com/the-omega-institute/trureturing-requests/issues/1516"}
+在 $4x=2-2/m$ 处，依次写出最小子系统维数与联合密度态的最小秩。奇数 $m$ 给出 $((m+1)/2,m)$，偶数 $m$ 给出 $(m+1,2m)$，端点 $4x=2$ 给出 $(1,2)$。每个参数处都有一个实现同时取得这两个最小值。例如 $x=1/3,3/8,2/5$ 时所需子系统能级依次为二、五、三。
+:::
+
+::: {.proof #pf-klein64-symmetric-costs}
+在 $T$ 的支撑 $H$ 上使用上述因子 $TE_i,T(I-E_i)$。联合态的秩等于 $\dim H$，因为共同缩放后 $B^*B=4T$。当 $m$ 为奇数时，在 $\sum_i E_i=(2-2/m)I$ 两侧取迹可知 $m$ 整除 $\dim H$。每对因子的秩之和等于 $\dim H$。从一维空间的四个零投影向上构造，所得空间维数为 $m$，四个正号投影的秩均为 $(m-1)/2$，遂同时达到两个下界。
+
+当 $m=2s$ 时，标量为 $\lambda=2-1/s$。表的对角元相等，故四个加权迹 $\operatorname{tr}(T^2E_i)$ 相等。降阶时，在四个坐标值域的直和上置权算子 $L$，它是各个 $T$ 限制的直和。上述嵌入 $V$ 满足 $LV=VT$，故像的正交补约化 $L$。从每个坐标分量到正交补的归一化等距映射交织新旧权算子，因此对新权算子的平方取迹，四个值域投影所得的加权迹仍相等。再将四个投影取补仍保持相等。新权算子始终正定，每步空间维数乘以 $\lambda-1=(s-1)/s$。降至 $s=1$，四个正交投影之和为恒等，各自的加权迹相等且为正，四个值域均非零。故起始空间的维数至少为 $4s$。四个负号因子的平均秩为 $(1-\lambda/4)\dim H\ge2s+1$。从四条坐标线向上构造，可得维数 $4s$，且由对称性，正负投影的秩分别为 $2s-1,2s+1$。端点处四面体构造在二维空间中使用秩一因子。一维支撑容不下一对非零且正交的因子。[加权降阶与联合态的秩](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427659436)
+:::
 
 **非法换标至少会偏离多少？** 以下数值允许为每个探针分别选最接近的输出密度矩阵。取全部基态和全部等幅二态，对每种非法换标求这些探针中最大的最小总变差误差。$d\ge3$ 时再对非法换标取最小，精确值为 $e_*=1-\sqrt3/2$。即使设备可以使用多份输入或按成功标志筛选，只要在见证探针上成功概率为正，归一化后的输出仍受这个下界约束。
 

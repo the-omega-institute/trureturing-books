@@ -219,6 +219,36 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 
 在 Klein64 上，混合两种不同的循环平移要保留一个量子比特，混合全部八种要保留三个。即使用十份输入，只比较一个基态和二十一个相位态的精确概率，也足以推出这个维数下界。
 
+### 固定子系统维数时，哪些选胞表可以出现？ {#klein64-retained-gram-tables}
+
+先给定一张表，再问是否存在一个联合态产生它。当 $h=1$ 时，每个母胞块只有一个复数。增加子系统能级后，一块可以容纳多个互相正交的分量。
+
+::: {.theorem #thm-klein64-retained-gram title="保留有限子系统的选胞表" status="written-proof" proof="pf-klein64-retained-gram" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Gram description of retained child levels" request="https://github.com/the-omega-institute/trureturing-requests/issues/1511"}
+设母系统有 $d$ 个标签，保留的子系统有 $h\ge1$ 个能级。概率表 $p$ 能写成某个联合密度态 $Y$ 的读数 $p_{ij}=\|Y_{ij}\|_F^2/\operatorname{tr}(Y^2)$，当且仅当存在同阶的复正半定矩阵 $G_i$，使 $p_{ij}=\operatorname{tr}(G_iG_j)$ 且每个 $G_i$ 的秩至多为 $h$。共同的矩阵阶数可取至多 $dh$。因此对每个固定的 $d,h$，可实现的读数构成紧的半代数集。
+:::
+
+::: {.proof #pf-klein64-retained-gram}
+将 $Y$ 缩放到 Frobenius 范数一并写成 $BB^*$，按母标签把 $B$ 分成各有 $h$ 行的块 $B_i$。取 $G_i=B_i^*B_i$，由迹的循环性即得 $\|B_iB_j^*\|_F^2=\operatorname{tr}(G_iG_j)$。反过来，把所有 $G_i$ 限于它们的值域之和，维数至多为各秩之和。取各有 $h$ 行的因子使 $B_i^*B_i=G_i$，再把它们上下排成 $B$。由 $\sum_{ij}p_{ij}=1$ 得 $\|BB^*\|_F=1$，将 $BB^*$ 归一化到迹一即得所求态。密度态集紧，读数映射连续，故其像紧。固定的矩阵阶数把条件化成有限个实多项式等式与不等式；投影到 $p$ 的坐标后仍为半代数集。
+
+若赋予两张表权重 $\alpha,1-\alpha$，将各自的因子乘以 $\sqrt\alpha,\sqrt{1-\alpha}$ 后作直和，就能用两个子系统维数之和实现混合表。放宽到任意有限子系统维数，所得是完全正半定锥中总项和为一的截面。通常的 cpsd 秩极小化各因子的共同阶数；这里最小的子系统维数则是所有分解中最大单因子秩的最小值。[Gram 分解与回构](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427149480) · [cpsd 秩的定义](https://www.sciencedirect.com/science/article/pii/S0024379516304888)
+:::
+
+**有理概率也可能需要复相位。** 取 $e_0,e_1,e_0+e_1,e_0+i e_1$ 的 Gram 矩阵并归一化为迹一。读数的四行依次为 $(1,0,1,1),(0,1,1,1),(1,1,4,2),(1,1,2,4)$，分母均为 $22$。若有实密度态产生同表，缩放其 Gram 向量后，前两个向量正交归一，后两个向量在这两个方向的投影已耗尽各自的平方范数二。后两者各自的坐标只能是 $(\pm1,\pm1)$，故内积的绝对值只能取零或二，而表要求 $\sqrt2$。三个母标签上的半正定矩阵逐项取模仍半正定，故四是出现这种区别的最少标签数。
+
+每个复数 $a+ib$ 都可换成行向量分别为 $(a,-b),(b,a)$ 的实二阶矩阵。对一个复联合态作此替换再除以二，便得到迹一的实联合态，母胞块的范数平方与全局纯度同时减半。这个逐态构造把子系统从 $h$ 个复能级增至 $2h$ 个实能级，并保留同一张母胞表。上述四标签例在 $h=1$ 时达到这个倍数。[有理反例与最近实态距离](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427200291)
+
+::: {.proposition #prop-klein64-unbounded-child title="八个母标签所需的精确子系统维数无上界" status="written-proof" proof="pf-klein64-unbounded-child" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Unbounded exact child dimension on eight labels" request="https://github.com/the-omega-institute/trureturing-requests/issues/1512"}
+对每个整数 $k\ge1$，同一组 $64$ 个胞上都有一张有理概率表 $p_k$，使精确实现所需的最小子系统维数为 $k+1$。存在一张单用母系统即可得到的表 $p_\infty$，满足 $\operatorname{TV}(p_k,p_\infty)=\delta+\delta^2$，其中 $\delta=1/(4k+2)$。取 $k=100$，精确实现需要 $101$ 个能级，但与 $p_\infty$ 的总变差距离仅为 $403/161604<0.0025$。
+:::
+
+::: {.proof #pf-klein64-unbounded-child}
+记 $n=2k+1$，$\lambda=4k/n$。使用 Mančinska、Prakash 与 Schafhauser 的奇数维四投影族。四个秩 $k$ 的投影 $P_i$ 作用在 $n$ 维空间上，和为 $\lambda I$，对指标置换对称。可从 $k=0$ 时一维空间上的四个零投影出发构造它们。令 $Q_i=I-P_i$、$\beta=4-\lambda$，用 $Vv=(Q_iv)_i/\sqrt\beta$ 把原空间等距嵌入四个值域的直和。将每个坐标分量投影至 $V$ 的像的正交补。该分量中的向量在 $V$ 的像上的投影消耗原平方范数的 $1/\beta$，故余下的平方范数比例均为 $1-1/\beta$。缩放后得到四个等距嵌入。它们的值域投影作用在 $2k+3$ 维正交补上，秩均为 $k+1$，总和为该空间恒等算子的 $\beta/(\beta-1)$ 倍。这就给出下一项，且构造保持四指标的置换对称。[四投影族，§7.1](https://arxiv.org/abs/2103.01729)
+
+将八个因子标成 $(i,+),(i,-)$，分别取 $P_i,Q_i$。因子之和为 $4I$，故迹 Gram 矩阵除以 $16n$ 就是概率表 $p_k$。除法前的二阶对角块为 $\operatorname{diag}(k,k+1)$。其余各块的两行为 $(t,k-t),(k-t,1+t)$，其中 $t=k(\lambda-1)/3$，由指标对称及对 $j\ne i$ 求和 $\operatorname{tr}(P_iP_j)$ 得到。对这张表的任一正半定 Gram 分解，每对因子的和都是同一个 $T$，四个正号因子的和为 $\lambda T$。这是因为上述各线性关系的差的平方范数都由 Gram 表确定。每对因子之间的读数为零，故支撑正交。在 $T$ 的支撑上，正号因子可写为 $TE_i$，其中 $E_i$ 是与 $T$ 可交换的投影，且 $\sum_i E_i=\lambda I$。取迹并利用 $\gcd(4k,n)=1$，得 $n\mid\operatorname{rank}T$。每对因子的秩之和为 $\operatorname{rank}T$，较大者至少为 $k+1$。原构造达到了这个下界。
+
+取 Bloch 球上正四面体四个方向的秩一投影及其四个补投影。不同正号投影的迹内积为 $1/3$，因子的 Gram 表除以 $32$ 后给出子系统维数为一的极限表 $p_\infty$。在 $16(p_k-p_\infty)$ 中，各对角块的对角元为 $-\delta,+\delta$。其余十二块各有两个对角元 $-\delta+4\delta^2/3,\delta+4\delta^2/3$，两个非对角元均为 $-4\delta^2/3$。将各项取绝对值，加总再除以 $32$ 即得总变差距离。[有理表的显式条目与维数证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427339256)
+:::
+
 ### 四面体选胞表需要哪些数？ {#klein64-rational-tetrahedron}
 
 把八个母标签配成四对。每个对角胞的概率为 $1/16$，同一对中两个不同标签之间为零。来自不同对的两个标签同号时为 $1/48$，异号时为 $1/24$。取量子比特 Bloch 球上四个正四面体顶点及其对跖点，八个单位自旋向量的 Gram 矩阵经迹一归一化就给出这张表。若要求制备态的实部与虚部逐项有理，还需要多少子能级？
