@@ -362,7 +362,7 @@ $$
  y_c=\sqrt{\frac{2\max_{u}P(u)}{\pi\log(729/256)}} .
 $$
 
-As $t\downarrow0$, $C/t=-\log(729/256)/(2Z)+P(\tau)/(\pi Zy^2)+o(1)$. For $y>y_c$ all sufficiently small positive delays give $C<0$. For $0<y\le y_c$ both signs occur at arbitrarily small positive delays. In the stated equal-prior experiment with positive visibility, the negative sign gives a strict advantage for two laboratories with joint operations within each lab over individual measurements on four bits. The positive sign gives equal optimal success.
+As $t\downarrow0$, $C/t=-\log(729/256)/(2Z)+P(\tau)/(\pi Zy^2)+o(1)$. For $y>y_c$ all sufficiently small positive delays give $C<0$. For $0<y\le y_c$ both signs occur at arbitrarily small positive delays. For all sufficiently small positive delays in the stated equal-prior experiment with positive visibility, the negative sign gives a strict advantage for two laboratories with joint operations within each lab over individual measurements on four bits. The positive sign gives equal optimal success.
 :::
 
 ::: {.proof #pf-ou-five-point-clock-tail}
