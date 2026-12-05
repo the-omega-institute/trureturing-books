@@ -291,6 +291,26 @@ $$\ell^\mathsf TK\ell=0,\qquad h^2=-\ell^\mathsf TH\operatorname{adj}(K)H\ell.$$
 每个原四环还有一个光滑反射纤维，其首条方向的锥在 $\mathbf Q_{19}$ 无点。忘掉其余两线的顺序给出次数二的除子类，其完整线性系是这个锥。其余有理次数二类与它相差一个有理 Jacobian 点。三处反射的下降计算均给出这些点在 $\mathbf Q_{19}$ 上可二除，按局部的一半平移就将两个线性系同构。因此没有一个有理次数二类有有理有效代表。超平面截面的次数为四，故反射纤维的指数为四。闭点在光滑纤维上保次数特化，迫通用指数也为四；每个通用超平面截面于是都是一个四次闭点。原六个读数的完整表最小域次数为二。将一端锚沿另外两锚张成的平面反射，只替换其一条边的读数。改 $14,23,24,34$ 中任一项，最小次数均升为四。改 $13$ 仍为二，改 $12$ 则无实表。[三个反射纤维的周期与指数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430782966)
 :::
 
+实可行弧上的有理锚可以很稠密。要求三条余线同时给出有理读数，还会限制承载七条线的度量，甚至排除整条弧。
+
+::: {.proposition #prop-seven-slot-four-cycle-metric title="四环有理表的唯一度量与五个候选分支" status="written-proof" proof="pf-seven-slot-four-cycle-metric" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7435271438, 7435278973, 7435368764 and 7435452228" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+在上述 $7884$ 四环和保留率 $97/195$ 下，若全表有理，七条射影线的共同有理度量相似于 $\langle1,7,7\rangle$。设 $1j$ 及其对边是两条缺边。按标号排列交叉块并取前三项的原号，则第四项也必为原号。二十四个比例与符号分支中，只余五个候选。
+$$
+(j,r)=(2,1),\ (3,1),\ (4,1),\ (2,772/675),\ (3,773/507).
+$$
+前四支在可行实弧上都有稠密的有理锚。第五支有可行有理锚当且仅当其椭圆基的秩为四。这些分支能否给出全有理表仍开放。
+:::
+
+::: {.proof #pf-seven-slot-four-cycle-metric}
+在奇素处，若度量各向异性，将它写为 $U\perp pV$，两块约化后均各向异性。设 $k=\dim V$，七条线中有 $e$ 条的范数具有奇赋值。紧标架恒等式在两块上的整性排除 $p=3$，对第二块取迹得 $3e\equiv7k\pmod p$。若 $p$ 不整除比例的平方自由代表，四锚范数的赋值均偶，故 $e\le3$。结合 $k=1,2$，其余可能的奇分歧素处为 $5,7,11$。在 $5,11$ 处余下的可能都要求 $U$ 为一维，于是四条已知边的归一内积平方都应约化为一。每个四环均有两项的比值违反这一条件。由此和四元数互反律，偶 Clifford 代数唯一的有限分歧素数只能是二或七。[局部迹与三元度量的分类](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435278973)
+
+记 $b$ 为沿缺边 $1j$ 的两项三阶主子式 $D_1,D_2$ 的共同正平方类。对任一已知交叉项 $v$，缩放锚的二阶子式为 $1/r-v^2$，度量的行列式类为 $b/r$，故 $C_0(q)=(v^2-1/r,-b/r)$。两个主子式的结式约束 $b$ 的素支撑，各自配方又给出一个二元范数条件。对余下的 $b$，四个已知交叉项的 Hilbert 符号排除了只在二和实处分歧的类。唯一余下的度量相似于 $\langle1,7,7\rangle$。在七处将四锚约到单位块，再与椭圆基的实分量条件取交，恰得所列五支。特别地，$r=1$ 时四条已知边在模七都是 $\pm1$，单位锚的和或差为零范数，只能约化为同一条线，故三个翻号分支全部排除。[四边的 Hilbert 符号与二十四支证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435368764)
+
+原比例中还可明确写出一支所需的亏格五曲线。取缺边 $13,24$，记 $g$ 为残差行列式。两轴的主子式和七处的单位块迫 $b=219$，且 $[g]$ 只余 $219$ 或 $219\cdot175146367001$。具体地，Clifford 符号先给 $b=219,80439$。二者的七进赋值均偶，单位块因而是一维。七条线的范数全是七进平方，故 $[g]=[b]$ 于 $\mathbf Q_7$。再用主子式结果式与局部平方条件，第二个 $b$ 在素数 $367$ 的条件下被排除，第一个只余上述两个行列式类。于是所有可能的锚都投影自 $z^2=g/219$ 或 $z^2=g/(219\cdot175146367001)$ 的有理点。[两条亏格五曲线与可重放证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435452228)
+
+以缺边 $12,34$、原比例、交叉块右下项翻号为例。这支本有稠密的可行有理锚。直接用残差行列式和两个缺边方向的三阶主子式作平方类下降，至多得到 $112$ 组三元组。素数 $2,3,13,19$ 上的射影同余依次排除 $74,32,3,3$ 组，独立地排除了整条弧上的全有理补全。[四张射影图上的同余证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435271438)
+:::
+
 平方读数抹去了单位列的符号。对平方长 $7884$ 的四根已知列，这会改变补全所需的数域。取保留率 $97/195$，指定这四列的六个非对角平方读数中的任意五个。数域次数均相对于 $\mathbf Q$，槽位保留标号。[五地址的恢复条件](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-partial-address-hasse)
 
 ::: {.proposition #prop-seven-slot-completion-fields title="五个读数决定的补全数域次数" status="written-proof" proof="pf-seven-slot-completion-fields" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7429981237 and 7430226085" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
