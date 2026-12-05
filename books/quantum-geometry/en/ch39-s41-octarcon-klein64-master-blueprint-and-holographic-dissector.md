@@ -810,16 +810,7 @@ Across Tier V, quantum mechanics, general relativity, and non-equilibrium thermo
 
    Choosing an exact-denominator grid in the input disk or directly in the output ellipse can give different frequencies for the minimum preparation rank. The two counts are proved in [Appendix J.7](appendix-j-s07-klein64-preparation-rank-sampling.md#sec-klein64-preparation-rank-sampling).
 
-   Fix a physical retention factor $r=1-\eta\in[0,1]\cap\mathbb{Q}$ and an integer $n\ge1$. An arbitrary rational $8\times8$ matrix $N$ is reachable from a rational positive semidefinite trace-one input after $n$ steps if and only if there are rational $X,Z$ for which the full matrix satisfies $N=S(X,Z)\otimes I_4/4$ and
-
-   $$
-   \begin{cases}
-   (X/r^n)^2+Z^2\le1, & 0<r\le1,\\
-   X=0,\quad Z^2\le1, & r=0.
-   \end{cases}
-   $$
-
-   For positive retention, the reachable coordinates are the rational points in the filled ellipse, including its rational boundary points. With complete dephasing, they are the rational points of the segment on $X=0$, including both endpoints $Z=\pm1$. [`two_sheet_reachability`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability) The [output-plane symmetry proposition](#prop-ch39-klein64-output-plane-symmetries) describes the rational orthogonal transformations that preserve this plane.
+   Fix a physical retention factor $r=1-\eta\in[0,1]\cap\mathbb{Q}$ and an integer $n\ge1$. An arbitrary rational $8\times8$ matrix $N$ is reachable from a rational positive semidefinite trace-one input after $n$ steps if and only if there are rational $X,Z$ for which the full matrix satisfies $N=S(X,Z)\otimes I_4/4$. For positive retention the coordinates must lie in the closed ellipse $(X/r^n)^2+Z^2\le1$, including its boundary. At zero retention they must lie on the segment $X=0$, $-1\le Z\le1$, including both endpoints. [`two_sheet_reachability`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability) The [output-plane symmetry proposition](#prop-ch39-klein64-output-plane-symmetries) describes the rational orthogonal transformations that preserve this plane.
 
    For rational rank-one preparations and $r>0$, an output at depth $n$ requires $1-(X/r^n)^2-Z^2$ to be a sum of three rational squares. At $r=0$ every rational point on the segment $X=0$, $-1\le Z\le1$ is reachable. See [@prop-ch39-klein64-rational-pure-reachability]. For $r>0$, sample points of least common denominator exactly $2^k$ in the open input disk and map them to the output ellipse. The fraction of these outputs requiring rank two tends to $1/3$ as $k$ grows. See [@prop-ch39-klein64-preparation-rank-density].
 
