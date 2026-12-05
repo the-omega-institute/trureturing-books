@@ -68,3 +68,35 @@ $$
 :::
 
 该最优概率在 $\mathbb Q$ 上的代数次数为八。[八次性证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430405768)
+
+## 用有限量子参考态读取四面体符号
+
+将立方体的八个顶点按三个坐标符号之积分成两个正四面体。发送者从某个顶点制备 $n$ 份相同的纯量子比特，另发送 $r$ 个参考比特。参考态独立于顶点，接收者没有与它预先纠缠的辅助系统。两组比特经历同一个任意未知旋转 $U\in SU(2)$。接收者可以报告正号、负号或「无法判定」。每个顶点、每种朝向都要求错误概率为零。以下成功率取所有顶点和朝向中的最小值。
+
+::: {.theorem #thm-klein64-quantum-reference title="未知朝向下的四面体符号读出" status="written-proof" proof="pf-klein64-quantum-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, A finite reference for the tetrahedral sign" request="https://github.com/the-omega-institute/trureturing-requests/issues/1542"}
+若双方可以共享一个独立于信号、用来选择参考态的经典随机标签，成功率为正当且仅当 $n\ge4$ 且 $r\ge4$。在 $r=4,\ n\ge4$ 时，最优成功率为
+$$
+p_{n,4}=\frac{n-3}{6(n+1)}.
+$$
+若每次发送同一个固定参考态，且接收者没有外部制备标签，成功率为正当且仅当 $n\ge4$ 且 $r\ge6$。在 $(n,r)=(4,6)$ 可达到 $1/30$。
+:::
+
+::: {.proof #pf-klein64-quantum-reference}
+固定一个报告符号，记另一四面体的四个禁报顶点为 $F$，单位旋量为 $\psi_i$。取相应测量效应平方根的一行 $\langle M|$ 和参考态的一个纯分量 $\eta$。对二分量向量 $y$ 与复二阶方阵 $g$，振幅 $f(y,g)=\langle M,y^{\otimes n}\otimes g^{\otimes r}\eta\rangle$ 是双次数 $(n,r)$ 的多项式。对每个 $i\in F$，无误性给出 $f(g\psi_i,g)=0$ 在 $SU(2)$ 上成立。其 Zariski 闭包是 $SL_2(\mathbb C)$，因为李代数 $\mathfrak{su}(2)$ 的复线性张成是 $\mathfrak{sl}_2(\mathbb C)$，且后一个群连通。由齐次性，该等式对所有可逆 $g$ 成立。在行列式 $[y,g\psi_i]=\det(y,g\psi_i)$ 的零集上，可逆 $g$ 对应稠密部分，在那里 $y$ 与 $g\psi_i$ 共线。这个行列式不可约，不同顶点给出的因子互不相伴。因此
+$$
+f(y,g)=Q_F(y,g)h(y,g),\qquad Q_F(y,g)=\prod_{i\in F}[y,g\psi_i].
+$$
+非零振幅要求 $n,r\ge4$。错误概率是非负项之和，故此论证也适用于混态的每个正权分量。对于连续的经典随机标签，先在可数稠密的旋转集合上取共同的满测度标签集，再用连续性推广。
+
+写 $s_F=\operatorname{Sym}(\bigotimes_{i\in F}\psi_i)$，其中对称化取排列平均。令 $g=u\alpha^T$。上述等式的左边变成 $\langle M,y^{\otimes n}\otimes u^{\otimes r}\rangle(\alpha^T)^{\otimes r}\eta$，右边含因子 $[y,u]^4\prod_i(\alpha^T\psi_i)$。当 $r=4,5$ 时，$h$ 对矩阵元至多一次。非零的 $h$ 不会在所有秩一矩阵上恒为零，因这些矩阵张成整个矩阵空间。因此，能在某个分量上成功的一行有非零的左侧测量因子。固定使这个因子非零的 $y,u$，对参考态的每个纯分量，其二元多项式 $(\alpha^T)^{\otimes r}\eta$ 都被禁报四次式整除，恒零的多项式也满足此条件。若同一参考态能报告两个符号，则每个分量的多项式都被两个互素四次式的积整除，而成功的分量至少有一个非零多项式。这与 $r<8$ 矛盾，排除了 $r=4,5$ 的固定态。
+
+当 $r=4$ 时 $h=h(y)$。秩一矩阵等式分离变量，迫使成功分量的对称投影正比于 $s_F$。相应测量行限制在两组对称张量上，其多项式为 $[y,u]^4h(y)$ 的常数倍。这些多项式恰构成总自旋 $J=(n-4)/2$ 的子空间 $W$：乘以不变的行列式四次方把次数 $n-4$ 的二元式等变地嵌入两组对称幂，而这一自旋在张量积分解中只出现一次。对 $u$ 极化，代入 $g^{\otimes4}s_F$，所得是完整的 $Q_F(y,g)h(y)$，比例系数已经由秩一等式确定。因此成功振幅完全由这两个投影给出。所有行的效应之和至多为恒等算子，投影后的效应至多为 $W$ 的正交投影 $P_W$。取单位参考态 $s_F/\|s_F\|$ 并测量 $P_W$ 即可达到此界。[四比特参考态的最优率](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430576838)
+
+取待报告顶点作量子化轴。信号的磁量子数是 $j=n/2$，只有参考态的 $m=-2$ 分量能进入 $J=j-2$。由旋转不变性，对参考系统取偏迹得到 $\operatorname{tr}_{\rm ref}P_W=(n-3)I/(n+1)$。故该分量被接收的概率系数是 $(n-3)/(n+1)$。若 $v_i$ 为禁报顶点的单位 Bloch 向量，用球面均匀概率和自旋二的相干态恒等分解可得
+$$
+\|s_F\|^2=\frac5{16}\int_{S^2}\prod_i(1+x\cdot v_i)\,d\mu(x)=\frac19.
+$$
+乘积中二次项、四次项的均值分别为 $-2/3,1/45$，奇次项均值为零。待报告顶点与禁报顶点的行列式模方依次为 $1,1/3,1/3,1/3$。因此归一化参考态落入 $m=-2$ 的概率为 $(1/27)/(1/9)=1/3$。在一个经典分支上只能报告一个符号。等概率选取要检测的符号即达到公式，对两类取等权平均给出相同的上界。$n=4$ 时 $P_W$ 是自旋二单态投影，成功率为 $1/30$。[门槛处的归一化计算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430513660)
+
+六个参考比特的自旋二表示出现 $\binom61-\binom60=5$ 次。旋转在重数空间上作用为恒等。取其中两个正交向量，分别配上两种归一化四次式参考态，再以等幅叠加制成同一个纯态。接收者测量重数标签，然后在自旋二因子与四份信号上作相应的单态检测。这在所有顶点和朝向上均给出 $1/30$。多余比特可弃置。固定六比特时的最优成功率仍待确定。[固定参考态的下界与构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430534801)
+:::

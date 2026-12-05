@@ -68,3 +68,35 @@ These integer enclosures follow by evaluating the displayed matrices with ration
 :::
 
 This probability has algebraic degree eight over $\mathbb Q$. [Degree-eight certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430405768)
+
+## Reading the sign with a finite quantum reference
+
+Partition the eight cube vertices into two regular tetrahedra by the product of their coordinate signs. A sender prepares $n$ copies of a pure qubit at one vertex and transmits $r$ reference qubits prepared independently of the vertex. The receiver holds no ancillary system pre-entangled with the reference. Both groups undergo the same arbitrary unknown rotation $U\in SU(2)$. The receiver may report either sign or an inconclusive outcome. An incorrect sign must have probability zero at every vertex and orientation. Success is measured at the least favorable vertex and orientation.
+
+::: {.theorem #thm-klein64-quantum-reference title="Tetrahedral signs in an unknown orientation" status="written-proof" proof="pf-klein64-quantum-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, A finite reference for the tetrahedral sign" request="https://github.com/the-omega-institute/trureturing-requests/issues/1542"}
+If a shared signal-independent classical random label can select the reference preparation, positive success is possible exactly when $n\ge4$ and $r\ge4$. At $r=4$ and $n\ge4$ the optimal probability is
+$$
+p_{n,4}=\frac{n-3}{6(n+1)}.
+$$
+If each run uses a single fixed reference state with no external preparation label, positive success is possible exactly when $n\ge4$ and $r\ge6$. At $(n,r)=(4,6)$ a fixed reference attains $1/30$.
+:::
+
+::: {.proof #pf-klein64-quantum-reference}
+Fix one conclusive sign. Write $F$ for its four forbidden vertices and $\psi_i$ for their unit spinors. Choose a row $\langle M|$ of the square root of the corresponding effect and a pure component $\eta$ of the reference. For a two-component vector $y$ and a complex two-by-two matrix $g$, the amplitude $f(y,g)=\langle M,y^{\otimes n}\otimes g^{\otimes r}\eta\rangle$ is polynomial of bidegree $(n,r)$. Zero error gives $f(g\psi_i,g)=0$ on $SU(2)$ for each $i\in F$. Its Zariski closure is $SL_2(\mathbb C)$ because the complex span of $\mathfrak{su}(2)$ is $\mathfrak{sl}_2(\mathbb C)$ and the latter group is connected. Homogeneity extends the identity to all invertible $g$. On the hypersurface $[y,g\psi_i]=\det(y,g\psi_i)=0$, invertible $g$ form a dense subset on which $y$ is proportional to $g\psi_i$. This determinant is irreducible, and different forbidden rays give nonassociate factors. Hence
+$$
+f(y,g)=Q_F(y,g)h(y,g),\qquad Q_F(y,g)=\prod_{i\in F}[y,g\psi_i].
+$$
+A nonzero amplitude requires $n,r\ge4$. Zero error is a sum of nonnegative probabilities, so the argument applies to each positive-weight component of a mixed state. For continuous classical randomization take a common full-measure set of labels on a countable dense set of rotations, then use continuity.
+
+Let $s_F=\operatorname{Sym}(\bigotimes_{i\in F}\psi_i)$, using the average over permutations. At $g=u\alpha^T$ the left side becomes $\langle M,y^{\otimes n}\otimes u^{\otimes r}\rangle(\alpha^T)^{\otimes r}\eta$ and the right side contains $[y,u]^4\prod_i(\alpha^T\psi_i)$. For $r=4,5$, the remaining factor $h$ is at most linear in the entries of $g$. A nonzero such $h$ cannot vanish on every rank-one matrix, since these matrices span the matrix space. A row that succeeds on one component therefore has a nonzero measurement factor on the left. Fix $y,u$ where that factor is nonzero. For every pure component the reference polynomial $(\alpha^T)^{\otimes r}\eta$ is divisible by the forbidden quartic, including when the polynomial is zero. If one fixed preparation can report both signs, each component polynomial is divisible by two coprime quartics, and at least one polynomial is nonzero on a successful component. Their product has degree eight, excluding $r=4,5$.
+
+At $r=4$ we have $h=h(y)$. Separating variables in the rank-one identity forces the symmetric reference component of each successful input to be proportional to $s_F$. The row restricted to symmetric signal and reference tensors has polynomial proportional to $[y,u]^4h(y)$. These polynomials form the total spin $J=(n-4)/2$ subspace $W$. Multiplication by the fourth power of the invariant determinant embeds the degree $n-4$ binary forms equivariantly, and this spin occurs once in the tensor product. Polarizing in $u$ and evaluating on $g^{\otimes4}s_F$ recovers the full polynomial $Q_F(y,g)h(y)$ with the coefficient already determined on rank-one matrices. Thus only the two projected components contribute to a successful amplitude. The sum of row effects is at most the identity, so the compressed effect is bounded by the orthogonal projector $P_W$. Measuring $P_W$ with the unit reference $s_F/\|s_F\|$ attains that bound. [Optimal four-reference rate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430576838)
+
+Choose the desired vertex as quantization axis. The signal has magnetic number $j=n/2$. Only the $m=-2$ reference component can enter $J=j-2$. Rotational invariance gives the partial trace $\operatorname{tr}_{\rm ref}P_W=(n-3)I/(n+1)$, hence the acceptance coefficient on that component is $(n-3)/(n+1)$. For the forbidden unit Bloch vectors $v_i$ the spin-two coherent-state resolution with uniform sphere probability gives
+$$
+\|s_F\|^2=\frac5{16}\int_{S^2}\prod_i(1+x\cdot v_i)\,d\mu(x)=\frac19.
+$$
+The quadratic and quartic terms in the product have means $-2/3$ and $1/45$, and the odd terms average to zero. The squared brackets between the desired vertex and the forbidden spinors are $1,1/3,1/3,1/3$. The normalized reference therefore has weight $(1/27)/(1/9)=1/3$ at $m=-2$. Each classical branch can report only one sign. Choosing which sign to test with equal probability attains the formula, and averaging the two classes equally gives the matching upper bound. At $n=4$ the projector is the spin-two singlet test and the probability is $1/30$. [Normalization at the threshold](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430513660)
+
+Six reference qubits contain spin two with multiplicity $\binom61-\binom60=5$. Rotations act trivially on the multiplicity space. Pair two orthogonal multiplicity vectors with the two normalized quartic references and prepare their equal-amplitude superposition as one fixed pure state. The receiver reads the invariant multiplicity label and performs the corresponding singlet test on the spin-two factor and four signal copies. This gives $1/30$ on every vertex and orientation. Extra qubits may be discarded. The optimal probability for a fixed six-qubit reference remains open here. [Fixed-reference obstruction and construction](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430534801)
+:::
