@@ -298,6 +298,25 @@ $$
 当 $w=o(\epsilon)$ 时，从最优协议中取一个收敛子列。先验、四个二可分参考态与四组读出器均在紧集上。对保有正权的制备标签，每个串错符号的权重为 $p_a\epsilon/3$，故极限中每个制备与读出器的组合都无误报。上段按秩一情形重配读出器的论证再次给出 $4/397$。另一种极限中，选取均匀的对跖轴，旋转同一枚六加二参考态，并按接收轴给两个极点输出重新命名。轴收到正确时，最坏顶点正确率贡献 $(1-\epsilon)5/369$。轴串错时，所有已报告的极点都属于另一轴，平均误报率为 $\epsilon\,5/369$。完美标签的读出器可以模拟此信道；由紧性，其在 $w\downarrow0$ 时的最优值趋于零误报最优值 $5/369$。这给出第二个极限。[两比特制备](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435339439) · [两种极限](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435460162)
 :::
 
+::: {.theorem #thm-klein64-block-tag-exponent title="经典侧信道的最优误报指数" status="written-proof" proof="pf-klein64-block-tag-exponent" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7435919752" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+在七份信号、八个参考量子位的立方体顶点读出中，制备者独立于顶点选取一个长度为 $n$ 的经典词，并依词制备二可分参考态。经典词经过有限字母、处处正的无记忆信道 $W$，不使用反馈。给定所发词与顶点后，信道输出与量子寄存器条件独立。接收者可以依整个输出词选择测量，也可以拒答。设 $W_x$ 为输入 $x$ 的输出分布，且至少两行不同。在最坏顶点正确率趋于 $5/369$、均匀顶点平均误报率 $w_n\to0$ 的方案中，每次信道使用的最佳指数为
+$$
+\sup\liminf_{n\to\infty}\frac{-\log w_n}{n}
+=\max_{x_1,x_2,x_3,x_4}\frac1{12}\sum_{m\ne a}D(W_{x_m}\Vert W_{x_a}).
+$$
+这里 $D(P\Vert Q)=\sum_y P(y)\log(P(y)/Q(y))$ 取自然对数。四元组允许重复字母，所发词的个数可随 $n$ 增长。
+:::
+
+::: {.proof #pf-klein64-block-tag-exponent}
+对每个所发词 $s$，记 $P_s$ 为输出词的分布，$R_s$ 为按它平均的读出器。按所发词的概率给各个“条件参考态、平均读出器”对赋权。在这个紧空间中取弱极限，平均误报为零，各顶点的正确率都至少为 $5/369$。单个无误报源与读出器的八顶点平均至多为这个值。因此极限只支撑在四条轴的取等集合上，每条轴的质量为 $1/4$。分属不同轴的任意两个取等对，拿一个的源配另一个的读出器，平均误报至少为 $\kappa_*=25/13284$。由紧性和连续性，四个集合有两两不交的开邻域，异轴交叉误报均至少为 $\kappa_*/2$。充分大时每个邻域的质量超过 $1/8$，条件误报超过 $16w_n$ 的词总质量至多为 $1/16$。从每个邻域选一个条件误报至多为 $16w_n$ 的词。[取等条件与异轴误报下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435604763)
+
+对所选四词，用 $a,m$ 标号。设 $f_a(y)$ 为源 $a$ 配输出词 $y$ 的测量时的平均误报。异轴时 $\mathbb E_{P_m}f_a\ge\kappa_*/2$。在 $P_m$ 下，对数似然比 $\log(P_m/P_a)$ 是独立有界项之和，均值为 $D(P_m\Vert P_a)$。切掉高于均值 $n^{2/3}$ 的尾部，只损失 $o(1)$ 的概率。变换测度得到 $w_n\ge(\kappa_*/64)\exp[-D(P_m\Vert P_a)-n^{2/3}]$。十二个有向散度的最小值至多为其平均值。乘积分布的散度按码字各列相加，每列的有向平均至多为公式右侧。任何可能超出上界的子列都可作前述紧性抽取，故上界成立。
+
+为达到上界，依次使用最优四元组的全部 $24$ 个置换作码字列，循环至长度 $n$。每个有向散度均为 $n$ 乘该上界加 $O(1)$。仅当对另三词 $a$ 的对数似然比都至少为 $D(P_m\Vert P_a)-n^{2/3}$ 时，才接受词 $m$。其余情形拒答。正确词以概率 $1-o(1)$ 通过，而在另一个词 $a$ 下误收 $m$ 的概率至多为 $\exp[-D(P_m\Vert P_a)+n^{2/3}]$。把接受的词交给相应的极轴读出器，便得到所需指数。[证明与有限码长算例](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435919752)
+:::
+
+例如比特以概率 $1/4$ 独立翻转时，一个最优列含两个零和两个一，指数为 $(\log3)/3$。把 $000,011,101,110$ 各自的每一位重复 $60$ 次。任意两词在 $120$ 位上不同。候选词与每个竞争者相异的这 $120$ 位中，收到的词都至多有 $44$ 位与候选词不符，才接受该候选。配合四个不交的物理端口对，$180$ 次信道使用保证每个顶点的正确率高于 $0.0134837$，平均误报低于 $5.18\times10^{-21}$。[二项和与阈值](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435919752)
+
 ::: {.theorem #thm-klein64-noisy-tag-threshold title="保留最优共享标签成功率的精确噪声阈值" status="written-proof" proof="pf-klein64-noisy-tag-threshold" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Sharp noise threshold for the optimal shared-label success" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
 对称四符号信道以概率 $\epsilon$ 将独立制备的轴标签替换为另外三个标签中均匀抽取的一个。在七份信号、八个二分可分参考端口的模型中，令 $\epsilon,w\downarrow0$，$w/\epsilon\to\kappa$。最优最差顶点正确率的极限等于 $5/369$ 的充要条件是 $\kappa\ge25/13284$。给四条几何轴分配两两不交的物理端口对可达到该阈值。在有限的 $\epsilon$ 下，这个方案给出
 $$
