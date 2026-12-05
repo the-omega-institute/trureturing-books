@@ -74,6 +74,57 @@ $$
 
 例如 $I_8/8$ 在两个对角类上各给出 $1/2$。上述读出选用正交地址基；十二副本相干编码的物理伴随由其 Gram 矩阵决定。若实验目标是报出具体有序胞，让两个端点各提供七个同受未知旋转的信号。在零误报且每个胞成功率均为正的条件下，$14,15,16$ 个参考量子比特分别至少需要 $36,8,1$ 种接收方可见、独立于输入的制备标签，且都可达到。[完整地址的读出与证明](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-full-ordered-readout)
 
+::: {.corollary #cor-klein64-overlap-endpoint-ranks title="六类概率在重合度端点确定哪些秩" status="written-proof" proof="pf-klein64-overlap-endpoint-ranks" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438353650" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+设 $x,y>0$ 且 $z=2\sqrt{xy}$。用 $\alpha,\beta,\gamma$ 表示三类质量中角标相等的份额，令 $r=\sqrt{\alpha-1/4}$、$s=\sqrt{\beta-1/4}$。若可实现的读数满足 $|\gamma-1/4|=rs$，则整体密度矩阵的秩如下。
+
+| 读数 | 可实现的全部秩 |
+|---|---|
+| $\min(\alpha,\beta)=1/4$ 或 $\alpha\ne\beta$ | $1$ |
+| $\alpha=\beta=a>1/4$ 且 $\gamma=a$ | $1,2,3,4$ |
+| $\alpha=\beta=a>1/4$ 且 $\gamma=1/2-a$ | $1,2$ |
+
+例如 $x=y=1/4$、$z=1/2$ 以及 $(\alpha,\beta,\gamma)=(1/3,7/12,5/12)$ 强制整体为纯态。两侧取条件布居 $(1/2,1/6,1/6,1/6)$ 与 $(3/4,1/12,1/12,1/12)$，用实振幅即可实现。
+:::
+
+::: {.proof #pf-klein64-overlap-endpoint-ranks}
+把密度矩阵写成 Gram 矩阵。粗界取等使两侧的四个列外积可以分别缩放为 $\sum_i S_i=\sum_i T_i=H$，取 $\operatorname{tr}(H^2)=1$。各项秩至多一，$H$ 的像空间由两侧的列共同张成，故其秩就是整体密度秩，至多为四。三份额分别是 $\sum_i\operatorname{tr}(S_i^2)$、$\sum_i\operatorname{tr}(T_i^2)$、$\sum_i\operatorname{tr}(S_iT_i)$。两组四元组各减去 $H/4$ 后用 Hilbert–Schmidt 柯西不等式，得到所述两端。若 $r=0$，则每个 $S_i=H/4$，故秩为一；$s=0$ 同理。余下取等要求 $T_i=(1-\lambda)H/4+\lambda S_i$，其中 $\lambda=\pm s/r$。正系数且 $\lambda\ne1$ 时，必要时互换两侧可得 $0<\lambda<1$，从而 $T_i$ 控制 $H$ 的正倍数，迫使 $H$ 秩一。负系数时 $H$ 的正倍数分解成两个秩至多一的正项，故秩至多二。在秩二支撑上，用 $H^{-1/2}$ 双侧乘得到 $E_i,F_i$。由 $F_i=(1-\lambda)I/4+\lambda E_i$ 的秩至多一，每个 $E_i$ 的非零特征值都等于 $(1-\lambda)/(-4\lambda)$。四项的迹之和等于二，给出 $\lambda=-1$。
+
+上端 $\gamma=a$ 取 $T_i=S_i$。布居平方和为 $a$ 的任意四元分布给出秩一。对 $d=2,3,4$，选秩 $d$、迹一的正对角 $H$，使 $P=\operatorname{tr}(H^2)>1/(4a)$。将 $\sqrt H$ 用零列补成四列。在右侧乘归一化四阶实 Hadamard 矩阵，各列的平方范数均成为 $1/4$。调整一列符号以取行列式一，再用旋转连续连接到单位阵。各列平方范数的平方和除以 $P$，从 $1/(4P)$ 连续达到 $1$，故可取 $a$。下端要求 $a\le1/2$。秩一时取两种布居，各有两个 $1/4+u$ 与两个 $1/4-u$，两侧互换这两对，$u=\sqrt{a-1/4}/2$。秩二时选迹一的 $H$ 使 $P=1/(4a)$，在其特征基中取沿 $(1,1)$、$(1,-1)$ 的正交投影各两次，记为 $P_i$。令 $S_i=\sqrt H P_i\sqrt H/2$、$T_i=\sqrt H(I-P_i)\sqrt H/2$。各项的迹均为 $1/4$，且 $S_i+T_i=H/2$。按 $P$ 归一化得到 $\alpha=\beta=a$、$\gamma=1/2-a$。这些外积分解给出实际 Gram 态，两侧分别缩放即可取得指定的粗质量比。[端点分类与构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438353650)
+:::
+
+::: {.theorem #thm-klein64-six-mass-stability title="由有误差的六个地址读数估计最大本征值" status="written-proof" proof="pf-klein64-six-mass-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438486537" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+设三组质量 $x,y,z$ 均为正，各组角标相同的份额为 $\alpha,\beta,\gamma$。记 $c=z/(2\sqrt{xy})$、$d=\sqrt{2(1-c)}$。任取 $0<t<1$，令
+$$
+D=\beta-1/4+t^2(\alpha-1/4)-2tc(\gamma-1/4),\qquad
+e=(\sqrt x+\sqrt y)\frac{2\sqrt D+d}{1-t}+\sqrt y\,d .
+$$
+对实现这六个读数的任意密度矩阵，均有 $D\ge0$。若 $e<1$，则其最大本征值至少为 $\sqrt{1-e^2}/(\sqrt{1-e^2}+\sqrt7\,e)$。两侧可交换。取 $t=1/2$，若读数满足 $c\ge1-10^{-6}$ 且 $D\le10^{-6}$，则最大本征值超过 $0.97$。在六读数 $m_0=(7/48,5/48,1/12,1/6,5/24,7/24)$ 附近，若 $\delta=\|m-m_0\|_\infty$，则到最近纯态的迹距离为 $O(\sqrt\delta)$。指数 $1/2$ 为最优。
+:::
+
+::: {.proof #pf-klein64-six-mass-stability}
+取 Gram 分解中两侧各四个行向量的外积，分别缩放每一组，使两组的和 $A=\sum S_i$、$B=\sum T_i$ 具有单位 Hilbert–Schmidt 范数。由此 $\operatorname{tr}(AB)=c$、$\|A-B\|_F=d$。两族在居中前的内积为 $c\gamma$，故四元组 $(T_i-B/4)-t(S_i-A/4)$ 的范数平方为 $D$。其中至少一项范数不超过 $\sqrt D/2$。对该指标，秩至多一的 $T_i$ 到 $tS_i+(1-t)A/4$ 的距离至多为 $\sqrt D/2+d/4$，而后者在算子序下大于等于 $(1-t)A/4$。利用本征值的单调性和 Frobenius 范数下的最佳秩一逼近，$A$ 除最大本征值外的谱尾范数至多为 $(2\sqrt D+d)/(1-t)$。物理谱来自 $H=\sqrt x A+\sqrt y B$ 的迹归一化。$H$ 的 Frobenius 范数为一，到 $(\sqrt x+\sqrt y)A$ 的距离至多为 $\sqrt y\,d$。故其谱尾范数至多为 $e$，维数至多为八使谱尾之和至多为 $\sqrt7\,e$；最大本征值至少为 $\sqrt{1-e^2}$。迹归一化即得所述界。密度矩阵到首本征向量投影的迹距离为 $1-\lambda_{\max}$，对任一候选纯态测量其投影可知这是最小值。数值例中有 $e\le(4+5\sqrt2)/1000$。
+
+六项依次为第一侧、第二侧、跨侧的角标相同和不同质量。在 $m_0$，取 $t=1/2$ 有 $1-c=D=0$。三组质量为正时各函数光滑，故附近 $1-c,D=O(\delta)$。为证明最优性，取 $u=(0,1,-1,0)/\sqrt2$。令 $p_1=3/4-\varepsilon/8$、$q_1=1/2-\varepsilon/16$，并把两侧各自的余量均分到另外三个角。八个二维 Gram 向量分别为 $(\sqrt{p_i},\sqrt\varepsilon\,u_i)$ 与 $(\sqrt{q_i},\sqrt{\varepsilon/8}\,u_i)$。两侧外积之和分别为 $\operatorname{diag}(1,\varepsilon)$、$\operatorname{diag}(1,\varepsilon/8)$，故迹归一化密度矩阵的第二本征值为 $9\varepsilon/(16+9\varepsilon)$。三组质量的分子是 $1+\varepsilon^2$、$1+\varepsilon^2/64$、$2+\varepsilon^2/4$，公分母为 $4+(9\varepsilon/8)^2$。三组同角标质量的分子依次为 $\sum(p_i+\varepsilon u_i^2)^2$、$\sum(q_i+\varepsilon u_i^2/8)^2$、$2\sum(\sqrt{p_iq_i}+\varepsilon u_i^2/\sqrt8)^2$。六个读数的一次项都消失，二次项系数依次为 $(1289,811,-268,-656,-202,-974)/12288$。因此 $\delta=\Theta(\varepsilon^2)$，到最近纯态的迹距离则为 $\Theta(\varepsilon)$。[稳定性界与六读数见证](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438486537)
+:::
+
+::: {.corollary #cor-klein64-six-mass-testing title="检验六质量见证的观测数与副本数" status="written-proof" proof="pf-klein64-six-mass-testing" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438535632" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+区分 $m=m_0$ 与 $1-\lambda_{\max}(\rho)\ge\eta$，要求两种错误的概率各不超过 $0<\xi\le1/4$，其中 $\eta>0$ 充分小。若每次独立按归一化的六个概率返回一个类别，最优样本数为 $\Theta(\eta^{-4}\log(1/\xi))$。若可对独立制备的量子副本做联合测量，最优副本数为 $\Theta(\eta^{-1}\log(1/\xi))$。
+:::
+
+::: {.proof #pf-klein64-six-mass-testing}
+由稳定性界，每个备择态的六概率与 $m_0$ 的最大坐标差均至少为常数乘 $\eta^2$，固定邻域外的备择态也满足此界。以该间距的一半为阈值检验六个经验频率，由 Hoeffding 不等式得到样本上界。在上文的两列见证中取 $\varepsilon=16\eta/[9(1-\eta)]$。因 $m_0$ 各项严格为正，单次观测的相对熵至多为 $\sum_i(m_i-m_{0i})^2/m_{0i}=O(\eta^4)$。独立样本的相对熵相加，而压缩到二元判决仍至少为 $(1-2\xi)\log((1-\xi)/\xi)$，故得下界。
+
+在两个物理副本上，每个类别都包含端点交换后的地址，故六个类别的投影 $P_j$ 与交换算子 $F$ 对易。测量 $P_j(I\pm F)/2$ 同时返回类别和符号。每类中正负两种概率之差给出该类未经归一化的矩阵元模方权重，除以六个差的总和即得 $m_j$。检验时第一次出现负号就拒绝。在纯态原假设下其概率为零；在备择态下，由 $\operatorname{tr}(\rho^2)\le\lambda_{\max}$，每对独立副本出现负号的概率至少为 $\eta/2$。反过来，任选一个原假设纯态 $\psi$，以权重 $\eta$ 混入与之正交的纯态。在 $n$ 个副本中，全为 $\psi$ 的分量权重是 $(1-\eta)^n$，任何测量接受这个备择态的概率都至少为 $(1-\eta)^n(1-\xi)$。由此得到也适用于集体测量的副本数下界。[两种观测模型与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438535632)
+:::
+
+::: {.corollary #cor-klein64-six-mass-boundary-stability title="精确粗质量边界上的线性稳定性" status="written-proof" proof="pf-klein64-six-mass-boundary-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438747589" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+若制备精确满足 $z=2\sqrt{xy}$，则在 $m_0$ 附近最优稳定性界改善为 $O(\delta)$，类别抽样的最优样本数为 $\Theta(\eta^{-2}\log(1/\xi))$。
+:::
+
+::: {.proof #pf-klein64-six-mass-boundary-stability}
+ $A=B=H$。取 $H$ 的首单位本征向量与相应本征值 $h\ge1/2$，记 $k=(1-t)/4$。当 $\sqrt D\le kh/2$，逐项取残差 $T_i-tS_i-kH$ 的首方向对角元，可知第二侧各 Gram 向量的首分量模方至少为第一侧相应值的 $t$ 倍加 $kh/2$。以这些第二侧首分量除残差中连接首方向与正交补的块，对各项取直和范数，共同的谱尾之和 $L$ 满足 $\sqrt L\le\sqrt t\sqrt L+\sqrt{2D/(kh)}$。故 $1-\lambda_{\max}=L/(h+L)=O(D)=O(\delta)$。为达此阶，在上文的两列构造中把布居固定为 $\varepsilon=0$ 时的值，并让两侧第二列都取 $\sqrt\varepsilon\,u$。两侧外积和均为 $\operatorname{diag}(1,\varepsilon)$，六个质量的改变量均为 $O(\varepsilon)$，而第二本征值为 $\varepsilon/(1+\varepsilon)$。沿用经验频率检验与相对熵下界即得所述的样本数阶。[精确边界条件与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438747589)
+:::
+
 ### 逐级角标的可逆乘法
 
 ::: {.theorem #thm-klein64-graded-word-quaternions title="角点三旋确定可逆字乘法的有理代数" status="written-proof" proof="pf-klein64-graded-word-quaternions" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437167785" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
@@ -81,7 +132,7 @@ $$
 :::
 
 ::: {.proof #pf-klein64-graded-word-quaternions}
-每个 $u_x^2$ 都是非零标量，故互换两基元的因子为符号 $(-1)^{b(x,y)}$。结合律使 $b$ 成为交替双线性型；其根空间中的齐次元为中心元，所以 $b$ 非退化。平方的有理平方类在 $T$ 轨道上相同。又 $x+Tx=T^2x$，故乘积平方公式给出 $[u_x^2]=[(-1)^{b(x,Tx)}]$。令 $q(x)=b(x,Tx)$。由于 $T$ 保 $b$ 且 $T+T^{-1}=I$，$q$ 的极化为 $b$。每个非零、非退化、$T$ 稳定的空间都含 $q(x)=1$ 的向量。于是 $\langle x,Tx\rangle$ 非退化，其三个非零字都可用有理数缩放到平方为 $-1$。两生成元反交换，给出 Hamilton 四元数因子。正交补 $T$ 稳定，与之对应的齐次元和此因子对易。两子代数的张量基逐一乘到不同字线上，因此乘法给出同构，递归即得结论。
+每个 $u_x^2$ 都是非零标量，故互换两基元的因子为符号 $(-1)^{b(x,y)}$。结合律使 $b$ 成为交替双线性型；其根空间中的齐次元为中心元，所以 $b$ 非退化。平方的有理平方类在 $T$ 轨道上相同。又 $x+Tx=T^2x$，故乘积平方公式给出 $[u_x^2]=[(-1)^{b(x,Tx)}]$。令 $q(x)=b(x,Tx)$。由于 $T$ 保 $b$ 且 $T+T^{-1}=I$，[$q$ 的极化为 $b$](lean:D5/S3/QuadraticForms/CornerCyclicPlane.refinement_add)。每个非零、非退化、$T$ 稳定的空间都含 $q(x)=1$ 的向量。于是 $\langle x,Tx\rangle$ 非退化，其三个非零字都可用有理数缩放到平方为 $-1$。两生成元反交换，给出 Hamilton 四元数因子。[正交补 $T$ 稳定](lean:D5/S3/QuadraticForms/CornerCyclicPlane.split_plane)，与之对应的齐次元和此因子对易。两子代数的张量基逐一乘到不同字线上，因此乘法给出同构，递归即得结论。
 
 在模型的一位取 $1,i,j,k$。置换三虚单位时，对奇置换再同时乘 $-1$，就得到提升整个角点 $S_3$ 的代数自同构。张量字含偶数个虚单位时平方为正；三级有 $28$ 条正平方线（含单位）及 $36$ 条负平方线。四元数范数在 $\mathbb Q$ 上各向异性，且 $\mathbb H\otimes\mathbb H^{\mathrm{op}}\cong\operatorname{End}_{\mathbb Q}(\mathbb H)$，四元数共轭识别相反代数。故三重张量是 $M_4(\mathbb H)$。在 $\mathbb Q(i)$ 上，用 $\operatorname{diag}(i,-i)$ 和 $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ 即可分裂一个四元数因子。[有理分类证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437167785)
 :::
@@ -114,3 +165,15 @@ $k=0$ 的全局代数已在上文求出。$k=1$ 时其余两个因子为 $\opera
 :::
 
 经标定的子午环在选中的各位置作用同一未知 Pauli 轴。三轴都可能时，要用一程确切辨认子集，闲置辅助系统的最小维数是八。任一非恒等三位 Pauli 字都是两个不同候选子集在两候选轴下的相对算子：取字中出现的轴和另一个轴，用两子集的局部隶属情形表示恒等、第一轴、第二轴或第三轴。正交性迫使探针约化态的 $63$ 个非平凡 Pauli 期望全为零，故它等于 $I_8/8$，纯探针的 Schmidt 秩为八。三个 Bell 对达到此界。无辅助系统时，对同一个固定子午环用新的 $Z$、$X$ 基乘积探针分别走一程，取两次翻转位置的并就能确定子集。[探针成本证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437426631)
+
+::: {.theorem #thm-klein64-global-hamilton-frames title="四元数因子标架的全局输运" status="written-proof" proof="pf-klein64-global-hamilton-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comments 7437770832 and 7438640053" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
+在三个位置各取 $1,i,j,k$ 且角标置换同时作用于三处的上述模型中，把三级字空间分成三个两两正交、非退化、在角点三旋下稳定的二元平面，每个平面给出一个带分次的 Hamilton 因子。无序分解恰有四种。允许所有保三旋、保交换型的线性换字，四种分解上的像是 $A_4$。沿曲面的角标输运，其中两种无序分解在每条闭路后都保持原样，且只有坐标分解中的三个因子都能逐个保持。在角标置换的符号二重覆盖上，四种分解的每个因子都能逐个保持；该覆盖在锥点也无分歧。八种符号提升给出同一标架置换。
+:::
+
+::: {.proof #pf-klein64-global-hamilton-frames}
+写 $\mathbb F_4=\mathbb F_2[\omega]$，令 $\omega x=Tx$，其中 $T$ 是三旋。交换型 $b$ 给出 Hermitian 型 $h(x,y)=b(x,Ty)+\omega b(x,y)$。其域迹为 $b$，且 $h(x,x)=b(x,Tx)$。在三个字位置组成的正交单位基中，向量的范数为非零坐标数的奇偶性。首个单位向量有 $9+27=36$ 种选法，正交补中的第二个有 $6$ 种，第三个有 $3$ 种。因此酉群阶为 $648$。每个无序标架有 $3!\,3^3=162$ 个有序单位基，故共有四个标架。[Hermitian 型及计数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437770832)
+
+记坐标标架为 $\infty$。其余单位直线各有唯一代表 $(1,\omega^a,\omega^b)$。对 $s=0,1,2$，满足 $a+b=s\pmod3$ 的三线两两正交，构成标架 $s$。固定 $\infty$ 的酉矩阵是单项矩阵。置换坐标保持总指数，对角相位的指数 $u,v,w$ 使 $s$ 增加 $u+v+w$；重新归一化首坐标只从总指数减去三的倍数。故稳定子在其余三个标架上恰给出三次循环群。酉群在四个标架上传递，置换像阶为 $12$，从而为 $A_4$；核由三个相位乘积为一的单项矩阵组成，阶为 $54$。
+
+几何输运经 $S_4\to S_3$ 同时置换三个位置的无向轴。轴三旋是公共标量，在所有直线上均平凡。轴换位是域共轭乘公共标量，交换标架 $1,2$ 并固定 $\infty,0$。在标架 $0$ 内，它固定 $(1,1,1)$ 所在直线，交换指数对为 $(1,2)$、$(2,1)$ 的两线。角标置换的符号核固定全部十二条直线，锥点子午环落在 $S_4\to S_3$ 的核中，故对应的二重覆盖可无分歧地延拓。字生成元上的符号保留各条齐次线。[全局作用与覆盖证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438640053)
+:::

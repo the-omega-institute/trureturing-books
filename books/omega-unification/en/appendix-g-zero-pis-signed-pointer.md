@@ -144,6 +144,23 @@ Under a detector calibration that uses these clock differences as logarithmic wi
 
 In the normalized residual and its first scaled clock derivative, the change for $|e|\le p_0$ is $O_{m,X,Y}((1+\eta)|e|p_0^{m-1})$ on $|y|\le Y$, with $\eta=w(wH)\log(2+H)$. In the main integral at $z=1+p_0u$, differentiate the cosine power with respect to $e$. Its absolute cosine during interpolation is at most a constant times $p_0(1+u)$, so the difference has a factor $|e|p_0^{m-1}$ against integrable exponential moments. In the Stieltjes remainder put $r=(z^2-1)/(2p_0)$, use $z-1\le p_0r$ and $dz/dr=p_0/z$, and differentiate also in $z$. The latter derivative loses at most one cosine power and $dz/dr$ supplies the missing $p_0$. The endpoint change is $O(|e|^m)$. This bounds the remaining weighted integral by the same factor times $\eta$. Taking sufficiently large convergent denominators makes $H|h'-h|=o(p_0)$, with the corresponding growth in the physical length of the return words.
 
+#### The two clocks together recover all six leg counts {#ou-zero-pis-native-two-clock-counts}
+
+For acute literal words starting at the same horizontal seam $p=e^{i\alpha}$, keep the overlap clock and the elapsed time at a common constant speed on the round unit sphere. Their joint readings agree exactly when the words have the same six leg counts in the preceding overlap types. The result holds for every transcendental $t=\tan\alpha$ in $(0,1)$.
+
+`ARGUED` The overlap-clock calculation leaves count differences of the form $(u,-2u,u,-2v,v,v)$ for integers $u,v$. Their arclength changes are $-u\Delta_a-v\Delta_b$, where
+$$
+\begin{aligned}
+\Delta_a&=2\arccos(a_1)-\arccos(a_0)-\arccos(a_2),\\
+\Delta_b&=2\arccos(b_0)-\arccos(b_+)-\arccos(b_-).
+\end{aligned}
+$$
+Each defect is positive. If the leg has clock cost $s=-\log c$, its angle $\arccos(e^{-s})$ is strictly concave in $s>0$, and each count replacement preserves the sum of the two clock costs.
+
+Suppose $u\Delta_a+v\Delta_b=0$ at a transcendental $t_0$. For each overlap $c(t)$, the phase $e^{i\arccos(c(t))}=c(t)+i\sqrt{1-c(t)^2}$ is algebraic over $\mathbb Q(i)(t)$. Thus $F(t)=e^{i(u\Delta_a(t)+v\Delta_b(t))}$ is algebraic over that field. Clear denominators in its irreducible minimal polynomial $P(t,Z)$. The value $F(t_0)=1$ gives $P(t_0,1)=0$. Transcendence implies the polynomial $P(t,1)$ vanishes identically. Irreducibility in $Z$ then gives the factor $Z-1$ as the entire minimal polynomial over $\mathbb Q(i)(t)$. Hence $F=1$ on $(0,1)$. The real exponent is continuous there and takes values in $2\pi\mathbb Z$, so it is constant.
+
+As $t\downarrow0$, the expansions of the three $a$ types give $\Delta_a=\pi/2-(2+\sqrt2)t+O(t^2)$. The $b$ types all tend to $1/2$, and the opposite derivatives of $b_+$ and $b_-$ cancel, so $\Delta_b=O(t^2)$. Constancy forces $u=0$. Since $\Delta_b$ is strictly positive on $(0,1)$ and tends to zero at $0$, it also forces $v=0$. Both clocks therefore fix all six counts. Different gate orders and addresses can still share these counts.
+
 ### Native durations for arbitrary mounting axes {#ou-zero-pis-native-general-frame}
 
 Keep the same two-sided reversible relative call and allow an arbitrary S axis $e$. Here a plane axis has exactly two nonzero coordinates, and a body diagonal has all three coordinates of absolute value $1/\sqrt3$. A nonzero exact target $\exp(txg)$ requires $g$ on an unoriented native orbit line of $f$ and one of the following mountings.
@@ -577,3 +594,27 @@ For the leading lower bound let $p_+(x)$ be the positive probability of any exac
 $$\frac{2\mathcal T(T+\gamma_1)}\pi+\log\bigl(2e\gamma_1(1+\mathcal T)\bigr)
 \ \ge\ 4\int_0^T\frac{N_{\rm d}(u)}u\,du-O(\log^2 T).$$
 Here the error absorbs the first pair and the difference between $\log(T/\gamma_j)$ and $\log((T+\gamma_1)/(\gamma_j+\gamma_1))$, since $\sum_{\gamma_j\le T}\gamma_j^{-1}=O(\log^2 T)$. If $N_{\rm d}(T)\sim T\log T/(2\pi)$, this gives $\mathcal T\ge(1-o(1))\log T$ for any sequence of circuits with $\mathcal T=O(\log T)$. Circuits with larger exposure already obey that asymptotic lower bound. Under this additional distinct-count hypothesis the minimum is asymptotic to $\log T$.
+
+#### A single spatial phase-rate field realizes the six seam delays {#ou-zero-pis-native-spatial-phase}
+
+At the actual horizontal seam, model each acute gate leg by its short round geodesic in $S^3$ at angular speed $v>0$. There is a positive real polynomial $F$ on the sphere, of degree at most $2302$, for which every such leg of overlap $c$ satisfies
+$$
+ \int_{\mathrm{leg}} F(q(s))\,ds = -K\log c,
+$$
+where $s$ is physical elapsed time. The same field works at every vertex of the literal gate orbit. It is invariant under the finite group of bilateral Hurwitz actions.
+
+`CERT` The acute orbit has 144 vertices and 2304 undirected short arcs, with gate addresses giving the same pair of vertices counted once. Form the six wedge coordinates of the two endpoint vectors $v_0+t v_1$ and $w_0+t w_1$. Evaluate them at the auxiliary rational argument $t=1/2$, clear denominators, then divide by their integer gcd and fix their common sign. Every wedge is nonzero and the exact integer enumeration gives 1152 classes, each consisting of an arc and its antipode. If two supporting planes coincided at the actual transcendental $t$, all cross-multiplications of their polynomial wedge coordinates would vanish there and hence identically. Their sampled planes would then coincide. Antipodal arcs always have the same supporting plane, so the same classification holds at the actual seam.
+
+`ARGUED` Write $\mathcal V$ for these supporting two-planes. For each $W\in\mathcal V$ put
+$$
+ P_W(q)=\prod_{V\in\mathcal V,\ V\ne W}\|\pi_{V^\perp}q\|^2 .
+$$
+The polynomial is nonnegative, even, and identically zero on every other supporting plane. On the two arcs supported by $W$, it vanishes only at finitely many points, since two different planes intersect the unit sphere in at most two common points. Its integral $I_W$ with respect to elapsed time on either arc is positive. Evenness gives the same integral on the antipode. The two arcs also share the same duration $T_W$ and overlap-clock cost $C_W=-K\log c_W$. Choose $0<F_0<\min_W C_W/T_W$, then set
+$$
+ F(q)=F_0+\sum_{W\in\mathcal V}\frac{C_W-F_0T_W}{I_W}P_W(q).
+$$
+The formula assigns the prescribed integral on each arc, in either orientation. Its degree is at most $2(1152-1)$. A bilateral Hurwitz action sends literal gates to literal gates by conjugation, so it permutes the planes and the arcs and preserves $T_W,C_W,I_W$. This proves the claimed invariance of $F$.
+
+`MODEL` Couple the frequency-labelled probe amplitudes $z_\gamma$ to this static field by the equation $\dot z_\gamma=i\gamma F(q(s))z_\gamma$. Start every preparation in the same phase reference. The same equation applies across gate joins. It preserves the magnitude of every mode at any fixed Gaussian width and cutoff. On each leg the transfer is exactly $e^{i\gamma C_W}$, and on a word it is $e^{i\gamma\sum C_W}$. Thus a specified position-dependent phase interaction implements the logarithmic shift without detecting joins or measuring each word's total elapsed time. The finite same-endpoint return constructions give dense relative settings under this probe model. The polynomial is constructed from the fixed seam geometry. Its realization by an existing physical detector remains open.
+
+A single fixed real-analytic field cannot realize the same calibrated law across an open interval of starting phases. Keep the literal gate of type $a_2(t)=t^2/(1+t^2)$ on that interval. Its short-arc integral against such a field is real analytic in $t$ on $(0,1)$: the endpoints and the short arc interpolation depend analytically on $t$, and the angles stay strictly between zero and $\pi/2$. Equality on an open subinterval would extend to the whole interval. As $t$ tends to zero, $-K\log a_2(t)$ diverges while the arc duration stays bounded by $\pi/(2v)$ and the field is bounded on the sphere. Thus the constructed analytic field is specific to its geometric calibration.
