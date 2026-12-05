@@ -25,4 +25,19 @@
 固定 $s,t$ 后，共同置换在相等角标对上可迁，在不等角标对上也可迁。交换算子在每个轨道上取常值。连续换角两次，若回到原角，中间角有三种，若到达另一角，中间角有两种，故得 $K$ 的乘法式。投影 $(I_4+K)/4$ 和 $(3I_4-K)/4$ 给出两个矩阵代数直和项。输运仅重排 $p_{ab}$，而厄米性给出 $p_{ab}=p_{ba}$。若六类质量满足 $\sum_C t_C p(C)=c$，用有理正定态趋近每个基向量的投影，两种对角类的系数必为 $c$。对其余每类取代表 $a\ne b$，令 $\rho=I_8/8+z(E_{ab}+E_{ba})$，其中 $z$ 为有理数且 $0<|z|<1/8$。相对于 $I_8/8$，加权平方和增加 $2t_Cz^2$，纯度增加 $2z^2$，故 $t_C=c$。归一化遂给出全部仿射等式。
 :::
 
+::: {.theorem #thm-klein64-six-mass-purity title="六类读数的粗投影与纯态检验" status="written-proof" proof="pf-klein64-six-mass-purity" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7436993940" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+将六类概率合并为两端同在正侧、同在负侧、分居两侧的质量 $x,y,z$，跨侧包含两个方向。它们的可达域恰为 $x,y,z\ge0$、$x+y+z=1$、$z^2\le4xy$。设 $x,y,z>0$，在这三类内分别记角标相等的份额为 $\alpha,\beta,\gamma$。若 $\alpha=1$，则六个质量能由纯态产生，当且仅当 $z=2\sqrt{xy}$ 且
+$$
+\gamma^2+(1-\gamma)^2/3\le\beta\le\gamma^2+(1-\gamma)^2.
+$$
+:::
+
+::: {.proof #pf-klein64-six-mass-purity}
+把密度矩阵写成 $[S,T]$ 的列的 Gram 矩阵，每侧四列。归一化前，三块质量是 $\|SS^*\|_F^2,\|TT^*\|_F^2,2\operatorname{tr}(SS^*TT^*)$。Hilbert–Schmidt 柯西不等式给出上界。反过来，每侧只取一个角标，令二阶矩阵的对角元为 $\sqrt x,\sqrt y$，非对角元为 $\sqrt{z/2}$。给定不等式保证它半正定，除以迹后得到所需密度矩阵。
+
+纯态恰要求 $z=2\sqrt{xy}$ 并存在四维概率向量 $p,q$，使 $\alpha=\sum p_i^2$、$\beta=\sum q_i^2$、$\gamma=\sum p_iq_i$。这是两侧的条件布居；反向取实振幅 $x^{1/4}\sqrt{p_i},y^{1/4}\sqrt{q_i}$ 即可。减去均匀布居再用柯西不等式，得 $(\gamma-1/4)^2\le(\alpha-1/4)(\beta-1/4)$。两组布居沿均匀点到同一顶点的射线可达到 $\gamma$ 的上端。$\alpha=1$ 时 $p$ 集中在一角，$q$ 在对应角的分量就是 $\gamma$。另三个分量总和为 $1-\gamma$，其平方和在均分与集中之间连续取遍，给出所述充要区间。若只有一侧有质量，纯态在该侧的同角份额可取 $[1/4,1]$。
+
+取每侧两个成对角标，在这四维上令 $\rho=\tfrac14\begin{pmatrix}I&U\\ U^T&I\end{pmatrix}$，其余方向为零。取实旋转 $U$ 的余弦、正弦为 $3/5,4/5$。此态秩二，两个非零特征值均为 $1/2$。依次按正侧同角、异角，负侧同角、异角，跨侧同角、异角排列，六个概率为 $(1/4,0,1/4,0,9/50,8/25)$。所以 $\alpha=\beta=1$ 而 $\gamma=9/25$，上式排除纯态，实现这些读数的最小秩恰为二。[可达域与有理见证的证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436993940)
+:::
+
 例如 $I_8/8$ 在两个对角类上各给出 $1/2$。上述读出选用正交地址基；十二副本相干编码的物理伴随由其 Gram 矩阵决定。若实验目标是报出具体有序胞，让两个端点各提供七个同受未知旋转的信号。在零误报且每个胞成功率均为正的条件下，$14,15,16$ 个参考量子比特分别至少需要 $36,8,1$ 种接收方可见、独立于输入的制备标签，且都可达到。[完整地址的读出与证明](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-full-ordered-readout)

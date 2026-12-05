@@ -474,6 +474,40 @@ Dominated convergence uses the bound by $e^{-z}$ times a fixed polynomial in $z$
 
 The strictly convex polynomial $J_m$ has a unique minimizer $c_m>0$ with $\int_0^\infty (z-c_m)^{2m-1}e^{-z}\,dz=0$. Integration by parts gives $J_m(c_m)=c_m^{2m}$. The choice $\beta=2\pi k/(R+c_m/R)$ with $k$ rounded to make $\beta\to\beta_*$ attains this constant. For $m=1$ this puts the nearest phase zero at $R+1/R$. The Landau remainder is smaller than the common tail scale in this range, so the same minimum applies to the signed finite-height loss.
 
+### Where does the omitted zero sum change sign? {#ou-gaussian-arithmetic-tail-nodes}
+
+Fix $X>1$ and retain the positive ordinates through height $H\ge1$, including the endpoint. Under the [frozen critical-line input](lean:D5/S3/Zeros/GRH.riemannHypothesis), the omitted part of the Gaussian residual at center $\log X+y/H$ is
+$$
+D(y)=-2\operatorname{Re}\sum_{\gamma>H}m_\gamma e^{-(w\gamma)^2/2}e^{i\gamma(\log X+y/H)}.
+$$
+Here $w$ is the Gaussian standard deviation and $m_\gamma$ is analytic multiplicity. Write $L=wH\ge1$, $a_X=\Lambda(X)/(\pi\sqrt X)$, and $\eta=wL\log(2+H)$, extending $\Lambda$ by zero away from prime powers.
+
+If $X$ is a prime power, let $L\to\infty$ and $\eta\to0$. In any fixed scan with endpoints away from the roots of $\cos y$, there is exactly one zero near each $y_0=(k+1/2)\pi$ in the scan. These are all the zeros in that scan and their positions satisfy
+$$
+y=y_0(1-L^{-2}+3L^{-4})+O(L^{-6}+\eta).
+$$
+The first positive zero is asymptotically $\pi/(2H)$ from $\log X$. The estimate resolves both shifts when $\eta=o(L^{-4})$. At a fixed scale outside the prime powers, the omitted part and its first $y$ derivative are $O(e^{-L^2/2}\log(2+H))$ on bounded scans.
+
+`ARGUED` The inclusive complex Landau sum through $t$ is $-a_Xt/2+E(t)$, with $E(t)=O_X(\log(2+t))$. For $W(t)=e^{-(wt)^2/2+iyt/H}$, Stieltjes integration by parts on $(H,\infty)$ gives the lower boundary term $-E(H)W(H)$ and the integral term $-\int_H^\infty E(t)W'(t)\,dt$. Use $(it/H)W$ for the first $y$ derivative. Setting $z=t/H$ and $r=L^2(z^2-1)/2$ gives $z\le1+r$ and $\log(2+t)\le\log(2+H)+r$. The derivative weights are bounded by $(2+Y+r)e^{-r}$ after taking out $e^{-L^2/2}$, for $|y|\le Y$. This bounds both errors by $O_{X,Y}(e^{-L^2/2}\log(2+H))$. [Fixed-base Landau remainder, equation (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
+
+In the main integral put $u=wL(t-H)$ and $p=L^{-2}$. After taking out $e^{-L^2/2+iy}/(wL)$ the integrand is $e^{-u}\exp[p(-u^2/2+iyu)]$. Expanding through $p^2$ and using $\int_0^\infty u^j e^{-u}\,du=j!$ gives
+$$
+e^{L^2/2}wL\,D(y)=a_X\operatorname{Re}\{e^{iy}[1+(iy-1)p+(3-3iy-y^2)p^2]\}+O_{X,Y}(p^3+\eta).
+$$
+The nonpositive real part of the exponent controls the Taylor remainder in $C^1$ by integrable polynomial moments. After division by $a_X>0$, the profile tends to $\cos y$ in $C^1$. Strict monotonicity near each simple zero and separation from zero elsewhere give the exact count. Substitution of $y_0(1-p+3p^2)$ cancels the terms of orders $p$ and $p^2$, and the derivative bound controls the residual displacement. Multiplying the already smoothed residual by $e^{-(\log X+y/H)/2}$ preserves its zeros.
+
+For a growing scan $|y|\le BL^2$ with fixed $B$, keep $\beta=py$ in the phase and put $z=1-i\beta$. The normalized tail is
+$$
+a_X\operatorname{Re}\{e^{iy}(z^{-1}-p z^{-3}+3p^2 z^{-5})\}+O_{X,B}(p^3+\eta)
+$$
+in $C^1$. In the Stieltjes bound the phase derivative enters as $|y|/L^2\le B$. In the main integral, expand only $e^{-pu^2/2}$ and integrate $u^j e^{-zu}$ to obtain $j!z^{-j-1}$. The leading amplitude is $a_X/\sqrt{1+\beta^2}$ with phase $y+\arctan\beta$. At a prime power it stays bounded away from zero, and the phase is strictly increasing. As $L\to\infty$ and $\eta\to0$, the $C^1$ error gives a single zero near each interior half-odd multiple of $\pi$ in that phase, away from the scan endpoints. The phase shift tends to a nonzero limit when $\beta$ does.
+
+If the apparatus can read the center and both offsets $\pm\pi/H$ in log coordinates, use weights $1/2$ at the center and $1/4$ at each offset. These are the [three timed weights](ch03-s02-real-part-weights-and-phase-cancellation.md#sec-ou-timed-readings-and-triangular-sweep) scaled to place a double zero at the cutoff. The spectral factor is $f(z)=(1+\cos(\pi z))/2$ for $z=\gamma/H$. Among symmetric probability laws on $[-\pi,\pi]$ in detuning units, this is the unique law with a double zero at $z=1$. For a law $\mu$, the derivative of its cosine transform at $1$ is $-\int s\sin s\,d\mu(s)$. Its vanishing confines the support to $0,\pm\pi$, and the zero of the transform fixes the weights. In particular the half-width $\pi$ is minimal.
+
+The same integration gives the filtered, normalized tail $a_X(\pi^2/2)p^2\cos y+O_{X,Y}(p^3+\eta p^2)$ in $C^1$. The Stieltjes boundary term vanishes. In the integral, $0\le f(z)\le(\pi^2/4)p^2r^2$ and $|f'(z)|\le(\pi^2/2)pr$, with $dz/dr=p/z$, so the Landau error gains $p^2$. In the main term, $f(1+pu)=(\pi^2/4)p^2u^2+O(p^4u^4)$ and the second exponential moment is $2$. The averaging has norm one on uniform errors in residual units. For readings in density units, remove the factors $e^{-S_i/2}$ at the three log centers $S_i$ before averaging, then restore the factor at the central $S$. The exact error norm in density units is $(1+\cosh(\pi/(2H)))/2$.
+
+For a double zero of the full complex characteristic function, symmetry is forced at the minimum span. Translating the support interval to its midpoint preserves both complex zero conditions. On $[-\pi,\pi]$ the real derivative again confines the support to $0,\pm\pi$. The imaginary derivative is $-\pi$ times the difference between the two endpoint masses, so they must be equal. Thus the minimal log-scale span is $2\pi/H$, and the middle read is the center when the offsets are taken in chronological order.
+
 ### Moving the window within the prime-two peak {#ou-actual-signed-zero-moving-window}
 
 Move the common window center from $\log2$ to $\log2+\alpha\sqrt v$ while keeping the same positive delay protocol. At $b=\beta\sqrt v$, the finite-zero gain in units of $A_v$ becomes
