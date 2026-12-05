@@ -686,7 +686,7 @@ $$
 $$
  F_j(z)\,\mathbf1\{z\ge\cos(aK)\}.
 $$
-任意实际 $H\ge K$（包括无界高度）、$K\to\infty$、$aK\to0$ 下，该单读数统计量具有此前折叠截止结果的相同两矩及正态极限。物理操作仅需受守卫的单腿或停机。多项式次数 $j+1$ 按 $1/a$ 的量级增长，计算在后处理中进行，无需额外物理时钟时滞。 已锁定的 Mathlib 依赖中 `Polynomial.Chebyshev.T_real_cos` 已证明多项式求值恒等式。 [Chebyshev 求值](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean#L149)
+任意实际 $H\ge K$（包括无界高度）、$K\to\infty$、$aK\to0$ 下，该单读数统计量具有此前折叠截止结果的相同两矩及正态极限。物理操作仅需受守卫的单腿或停机。多项式次数 $j+2$ 按 $1/a$ 的量级增长，计算在后处理中进行，无需额外物理时钟时滞。 已锁定的 Mathlib 依赖中 `Polynomial.Chebyshev.T_real_cos` 已证明多项式求值恒等式。 [Chebyshev 求值](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean#L149)
 
 设唯一保留的余弦读数具有有界加性误差 $\beta$，先将观测值截到 $[-1,1]$ 再计算多项式与阈值。记
 $$
