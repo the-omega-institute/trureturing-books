@@ -8,7 +8,7 @@
       "mode": "100644"
     },
     ".chrono-harness/FILEMAP.json": {
-      "sha256": "3b5f4dc3d9aeab433c6b12bae208f97499a3f00e73157383a6695f561e1de8d5",
+      "sha256": "b763ee9532bdd697d90ca54d08c57dcfd2c476714eaa215f1ff4d11d8dfd3a60",
       "mode": "100644"
     },
     ".chrono-harness/USAGE.md": {
@@ -76,7 +76,7 @@
       "mode": "100644"
     },
     ".chrono-harness/verification/filemap_inventory.rs": {
-      "sha256": "3ef0913c158e33bca846ce0a1394e5cea7f92bfedaedcf8db44a7948bdd35f33",
+      "sha256": "626468cbef26ed86258fbe971e003f92e69fdd70d157d8cb4412234aa0366b1a",
       "mode": "100644"
     },
     ".chrono-harness/verification/publication_boundary.rs": {
@@ -184,7 +184,7 @@
       "mode": "100644"
     },
     ".github/workflows/ci.yml": {
-      "sha256": "0832f65b503863e39d7cd1061da720bcc22d048c56f90fef51d55017fc351463",
+      "sha256": "0b4152ab461d14c746f2574c80893836dc5b112f5aab7e9691737289ee8aec72",
       "mode": "100644"
     },
     ".github/workflows/dependabot-auto-merge.yml": {
@@ -783,6 +783,10 @@
       "sha256": "40f2f3615a49e5208c673127d95a4fc5aa29bc66fef2ed4240bccae7a14cabe2",
       "mode": "100644"
     },
+    "tools/ci/resolve-toolchain.sh": {
+      "sha256": "b6553288ee418acc59460c90b1381ef4f33cbec46a17d0c3a853a584a1f0e213",
+      "mode": "100644"
+    },
     "tools/ci/run.py": {
       "sha256": "d27d9690f8bf28d39bc1f7dec41732b99d33636d47b538b8b01e392d4527e706",
       "mode": "100644"
@@ -1348,7 +1352,7 @@
       "mode": "100644"
     },
     "tools/tests/test_verification.py": {
-      "sha256": "f639f0ee8617b08a84e8ad8831fd283682f94a74f9f7e5f541d2542763b14f71",
+      "sha256": "f630fa448eea6a0519060c48282d097e054826a95388924da1aed3baff1feba3",
       "mode": "100644"
     },
     "tools/tests/test_viz.py": {
