@@ -151,10 +151,10 @@ $$
 
 固定四列时，概率表可以在二次域上出现。若只固定其中三列，以及第四列到一个中心列的内积，第四列就可沿圆移动。对整个圆给出一个补全公式需要多大的函数域扩张？
 
-::: {.proposition #prop-seven-slot-leaf-family title="第四列沿圆变化时的泛型补全" status="written-proof" proof="pf-seven-slot-leaf-family" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430782966, 7431090931, 7431192396, 7431682795 and 7432130374. Issue 7798, comments 7433186475, 7433664464, 7433756195, 7433833468, 7434002689 and 7435261640" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+::: {.proposition #prop-seven-slot-leaf-family title="第四列沿圆变化时的泛型补全" status="written-proof" proof="pf-seven-slot-leaf-family" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430782966, 7431090931, 7431192396, 7431682795 and 7432130374. Issue 7798, comments 7433186475, 7433664464, 7433756195, 7433833468, 7434002689, 7435261640 and 7435660761" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
 在上述平方长 $7884$ 的四列中，任选一根为活动列，再从其余三根中任选一根为中心，保留原有符号的三角形内积与活动列到中心的内积。以 $t$ 有理参数化所得圆。反转三角形的内积乘积符号后，带有理点的叶圆仅余活动列与中心标号为 $(1,2),(3,4),(4,3)$ 的三种。对原号十二条圆和这三条反号圆，最后三条有序射影方向的泛型补全曲线 $W/\mathbf Q(t)$ 都有周期二、指数四。能在函数域上给出补全的最小扩张次数为四。扩张常数域至 $k=\overline{\mathbf Q}$ 后，Jacobian 的截面群仍为 $\operatorname{Jac}(W)(k(t))\simeq\mathbf Z/3$，其椭圆曲面的几何 Picard 数为 $32$。 对有理参数，若特化的补全曲线与第一余线锥均光滑，且在每个完备化上都有有序补全，则该纤维的指数为一或二。
 
-四根锚的六条边中任选四条，若两条缺边相交，所得十二种图都是三角形加一条悬边。无论参数高度与三角符号如何，任何全有理概率表的七个活跃槽都有 $49$ 个严格正的有向读数。两条缺边不相交的三种图见[四环判据](#prop-seven-slot-four-cycle-rational-table)。
+反号 $(1,2)$ 和 $(3,4)$ 在整条圆上都没有全有理概率表。若反号 $(4,3)$ 有这样的表，其带号 Gram 系数域在二处含有 $\mathbf Q_2(\sqrt2,\sqrt5)$，故全局次数至少为四。 四根锚的六条边中任选四条，若两条缺边相交，所得十二种图都是三角形加一条悬边。无论参数高度与三角符号如何，任何全有理概率表的七个活跃槽都有 $49$ 个严格正的有向读数。两条缺边不相交的三种图见[四环判据](#prop-seven-slot-four-cycle-rational-table)。
 
 给定圆上的既约参数 $t=a/b$（$b>0$），记 $H(t)=\max(|a|,b)$，并令 $H(\infty)=1$。对每条圆，$H(t)\le B$ 且三条余线在所有完备化中可补全的有理参数至多有 $O((1+\log B)^M)$ 个，其中 $M$ 只依赖该圆。对原号活动列 $3$、中心 $4$，可取 $M=1$。在任意高度，该圆的行列式至多剩八个候选扭转。在十五条圆各自固定的坐标中，$H(t)\le2000$ 时没有全有理概率表。在这一高度范围内，除原锚外，唯一处处局部可补全的参数是原号圆 $(4,3)$ 上的 $t=57/1762$。固定这四根锚，全部 $64$ 个有向读数中最少恰有 $20$ 个无理数，此界可在实二次域上达到，最小定义域次数为二。
 :::
@@ -173,6 +173,8 @@ $s,a$ 都是四次多项式。$az$ 的六个单根给 $I_6$ 纤维，$J=s^3-27a^
 六根的 Galois 群为 $S_4\times C_2$。在每族的一个完全分裂素数处，比较 $J$ 的两个不同剩余根的下降值，可消去未知的常数因子。所得三次剩余关系区分四次因子中的一对根，也区分二次因子的两根。对换分别作用于这两组根，迫前四个指数相等，后两个相等。六指数和为零模三，故它们全相等，第一下降像由既有三挠占满。几何秩为零，Shioda–Tate 公式给 Picard 数 $32$。[十五组两节点证书及完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431682795)
 
 对于反号圆，令 $Q$ 为按中心排首的三锚 Gram。给定中心内积 $d$，叶为有理单位列的条件是中心正交平面的二元型表示 $1-d^2$；十二种选择中九种有有限处障碍，另三种有有理点。以这些点参数化圆，上述行列式模型与水平下降仍然成立。每条反号圆也有第一余线锥不分裂的特化。次数二类的线性系就是该锥，而所有 Jacobian 有理点都可二除，故其他有理二次类的线性系与它同构。由超平面截面得到指数四。[有理叶圆的判定](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430670303) · [反号的三下降与指数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431090931)
+
+三锚的度量已经区分这三条反号圆。依次取 $(1,2),(3,4),(4,3)$，三元型的偶 Clifford 代数各有一个有限分歧素数，分别为 $181,19,2$。在前两处写各向异性度量为 $U\perp pV$。对紧标架恒等式的 $V$ 块乘 $pV$ 并取迹模 $p$，得 $3e\equiv7\dim V\pmod p$，其中 $e$ 是范数赋值为奇的射线数。四个单位锚使 $e\le3$，而 $\dim V$ 为一或二，两处同余均无解。最后一型与标准三平方相似。对本原方向 $v$，矩阵 $2vv^{\mathsf T}/(v^{\mathsf T}v)$ 在二处为整。模 $16$ 将三条余线的矩阵和与锚的剩余量比较，所得余线范数平方类相对于单位锚只可能是 $\{1,5,2\}$ 或 $\{1,5,10\}$。每条余线与某个锚内积非零，故带号读数可恢复相应范数的平方根。 [有限分歧处与模十六的射影检验](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435660761)
 
 把活动列的分母写为 $z=1+kt^2$。原号取上述 $k=219$，反号取来源中各自固定的有理基点与参数。令 $f$ 为 $z^2\det(Dq)$ 的本原整多项式部分（反号用 $Q$ 代替 $q$）。十五个 $f$ 都是无重根四次，其零点与 $z$ 的零点、$Dq$ 的特征值碰撞点均相离。在有限个坏素数以外，若 $p\mid b^4f(a/b)$，则 $D$ 约化为秩二且 $Dq$ 谱单。若行列式赋值为奇，三条本原余线将约化为非退化二平面内三条非零范数的两两正交直线，所以赋值必偶。于是 $f(t)$ 只落在有限多个有理平方类 $d$ 中。扭转 $d y^2=f(t)$ 有亏格一，有有理点时其 Mordell–Weil 格中的典范高度随格点距离的平方增长。由二次映射 $t$ 的高度比较，秩为 $r$ 的扭转至多贡献 $O((1+\log B)^{r/2})$ 个参数。相加即得上界。[秩二约化引理](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431078170)
 
@@ -293,20 +295,24 @@ $$\ell^\mathsf TK\ell=0,\qquad h^2=-\ell^\mathsf TH\operatorname{adj}(K)H\ell.$$
 
 实可行弧上的有理锚可以很稠密。要求三条余线同时给出有理读数，还会限制承载七条线的度量，甚至排除整条弧。
 
-::: {.proposition #prop-seven-slot-four-cycle-metric title="四环有理表的唯一度量与五个候选分支" status="written-proof" proof="pf-seven-slot-four-cycle-metric" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7435271438, 7435278973, 7435368764 and 7435452228" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
-在上述 $7884$ 四环和保留率 $97/195$ 下，若全表有理，七条射影线的共同有理度量相似于 $\langle1,7,7\rangle$。设 $1j$ 及其对边是两条缺边。按标号排列交叉块并取前三项的原号，则第四项也必为原号。二十四个比例与符号分支中，只余五个候选。
+::: {.proposition #prop-seven-slot-four-cycle-metric title="四环有理表的唯一度量与四个候选分支" status="written-proof" proof="pf-seven-slot-four-cycle-metric" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7435271438, 7435278973, 7435368764, 7435452228, 7435646546 and 7435727531" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+在上述 $7884$ 四环和保留率 $97/195$ 下，若全表有理，七条射影线的共同有理度量相似于 $\langle1,7,7\rangle$。设 $1j$ 及其对边是两条缺边。按标号排列交叉块并取前三项的原号，则第四项也必为原号。二十四个比例与符号分支中，只余四个候选。
 $$
-(j,r)=(2,1),\ (3,1),\ (4,1),\ (2,772/675),\ (3,773/507).
+(j,r)=(2,1),\ (3,1),\ (4,1),\ (3,773/507).
 $$
-前四支在可行实弧上都有稠密的有理锚。第五支有可行有理锚当且仅当其椭圆基的秩为四。这些分支能否给出全有理表仍开放。
+前三支在可行实弧上都有稠密的有理锚。第四支有可行有理锚当且仅当其椭圆基的秩为四。按上式顺序，所有候选锚均来自 $z^2=g/d$ 的有理点，其中 $g$ 是残差行列式，四组平方自由扭转 $d$ 的个数依次至多为 $128,2,4,40$。这些亏格五曲线合计至多 $174$ 条。若第四支的秩小于四，上界降至 $134$ 条。即便找到曲线上的有理点，仍须检验该锚的三条余线能否有理补全。
 :::
 
 ::: {.proof #pf-seven-slot-four-cycle-metric}
 在奇素处，若度量各向异性，将它写为 $U\perp pV$，两块约化后均各向异性。设 $k=\dim V$，七条线中有 $e$ 条的范数具有奇赋值。紧标架恒等式在两块上的整性排除 $p=3$，对第二块取迹得 $3e\equiv7k\pmod p$。若 $p$ 不整除比例的平方自由代表，四锚范数的赋值均偶，故 $e\le3$。结合 $k=1,2$，其余可能的奇分歧素处为 $5,7,11$。在 $5,11$ 处余下的可能都要求 $U$ 为一维，于是四条已知边的归一内积平方都应约化为一。每个四环均有两项的比值违反这一条件。由此和四元数互反律，偶 Clifford 代数唯一的有限分歧素数只能是二或七。[局部迹与三元度量的分类](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435278973)
 
-记 $b$ 为沿缺边 $1j$ 的两项三阶主子式 $D_1,D_2$ 的共同正平方类。对任一已知交叉项 $v$，缩放锚的二阶子式为 $1/r-v^2$，度量的行列式类为 $b/r$，故 $C_0(q)=(v^2-1/r,-b/r)$。两个主子式的结式约束 $b$ 的素支撑，各自配方又给出一个二元范数条件。对余下的 $b$，四个已知交叉项的 Hilbert 符号排除了只在二和实处分歧的类。唯一余下的度量相似于 $\langle1,7,7\rangle$。在七处将四锚约到单位块，再与椭圆基的实分量条件取交，恰得所列五支。特别地，$r=1$ 时四条已知边在模七都是 $\pm1$，单位锚的和或差为零范数，只能约化为同一条线，故三个翻号分支全部排除。[四边的 Hilbert 符号与二十四支证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435368764)
+记 $b$ 为沿缺边 $1j$ 的两项三阶主子式 $D_1,D_2$ 的共同正平方类。对任一已知交叉项 $v$，缩放锚的二阶子式为 $1/r-v^2$，度量的行列式类为 $b/r$，故 $C_0(q)=(v^2-1/r,-b/r)$。两个主子式的结式约束 $b$ 的素支撑，各自配方又给出一个二元范数条件。对余下的 $b$，四个已知交叉项的 Hilbert 符号排除了只在二和实处分歧的类。唯一余下的度量相似于 $\langle1,7,7\rangle$。在七处将四锚约到单位块，再与椭圆基的实分量条件取交，剩下三个原比例正号分支和 $(2,772/675),(3,773/507)$ 两个非原比例正号分支。特别地，$r=1$ 时四条已知边在模七都是 $\pm1$，单位锚的和或差为零范数，只能约化为同一条线，故三个翻号分支全部排除。[四边的 Hilbert 符号与二十四支证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435368764)
+
+要补三条余线，还须使余度量 $H=qT^{-1}$ 有一组正交基，每根基向量在 $H$ 和 $q$ 下等长，这里 $T$ 为残余算子。在 $(2,772/675)$ 上，两种候选 $b$ 在 $p=4553453$ 处的赋值都奇。四个三阶子式模 $p$ 同时为零，将缺边定为 $(x,y)=(4513475,2177825)$。首对锚张成幺模平面，故可写 $q=Q_2\perp pu$，其中 $u$ 为单位。$T$ 整且可逆，在剩余垂直线上作用为 $7/3$。于是 $H$ 的垂直系数为 $(3/7)pu\bmod p^2$。$H$ 的水平块约化后各向异性，因为首对残余子式 $L=939797$ 满足 $(-L/p)=-1$。$H$ 的行列式赋值奇，正交基中至少有一根范数赋值奇的线。取其本原代表，水平坐标必被 $p$ 整除，垂直坐标 $z$ 为单位。两范数除以 $p$ 后分别约化为 $uz^2$ 和 $(3/7)uz^2$，故整支无法补全。在 $(3,773/507)$ 上，$b=39201,10100791$ 于 $p=179$ 给出同一障碍，此时 $L=45$。唯一的非原比例因而只余 $b=39,10049$。[两个素数处的矩阵与奇赋值范数线](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435646546)
 
 原比例中还可明确写出一支所需的亏格五曲线。取缺边 $13,24$，记 $g$ 为残差行列式。两轴的主子式和七处的单位块迫 $b=219$，且 $[g]$ 只余 $219$ 或 $219\cdot175146367001$。具体地，Clifford 符号先给 $b=219,80439$。二者的七进赋值均偶，单位块因而是一维。七条线的范数全是七进平方，故 $[g]=[b]$ 于 $\mathbf Q_7$。再用主子式结果式与局部平方条件，第二个 $b$ 在素数 $367$ 的条件下被排除，第一个只余上述两个行列式类。于是所有可能的锚都投影自 $z^2=g/219$ 或 $z^2=g/(219\cdot175146367001)$ 的有理点。[两条亏格五曲线与可重放证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435452228)
+
+在其余三支，同样用残差行列式的奇赋值条件限制 $d$ 的素支撑，再同步检验 $dg$ 和四个锚主子式的局部平方类。两个原比例分支分别留下至多 $128$ 和 $4$ 个扭转。非原比例的两个 $b$ 各余 $16,28$ 个 $d$，其中四个重合，故并集至多四十个。每个二覆盖在椭圆基上恰有八个简单分歧点，Riemann–Hurwitz 公式给亏格五。[四支的显式扭转清单与重放](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435727531)
 
 以缺边 $12,34$、原比例、交叉块右下项翻号为例。这支本有稠密的可行有理锚。直接用残差行列式和两个缺边方向的三阶主子式作平方类下降，至多得到 $112$ 组三元组。素数 $2,3,13,19$ 上的射影同余依次排除 $74,32,3,3$ 组，独立地排除了整条弧上的全有理补全。[四张射影图上的同余证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435271438)
 :::

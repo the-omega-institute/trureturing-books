@@ -496,7 +496,13 @@ $$
 =C_{\mathrm{tie}}\int_0^1 e^{x\alpha+(1-x)\beta}\,dx .
 $$
 
-当 $\alpha=\beta$ 时，积分因子等于 $e^\alpha$。参数不等时，因子为 $(e^\alpha-e^\beta)/(\alpha-\beta)$。若两率 $r,t$ 不同，谱参数 $s=u^{-2}$ 下的间距余项就是 $z^{k+1}/(1+sz)$ 在 $r,t$ 上的差商。对两个移动率分别使用 $|z(1+sv)/(1+sz)-v|\le |z-v|$，该界对所有 $s\ge0$ 成立。提取 $v^k$ 并利用 $k(r-t)\to v(\alpha-\beta)$ 后，相对于固定重根余项的误差一致趋于零。非负深度余项使这一比较在积分后仍成立。两个参数相等时，可用上面的共同缩放。若还有更小的平方间距，则需要进一步估计。 [两个间距分裂时的临界极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting.twoGapSplitting_critical_limit)
+当 $\alpha=\beta$ 时，积分因子等于 $e^\alpha$。参数不等时，因子为 $(e^\alpha-e^\beta)/(\alpha-\beta)$。若两率 $r,t$ 不同，谱参数 $s=u^{-2}$ 下的间距余项就是 $z^{k+1}/(1+sz)$ 在 $r,t$ 上的差商。对两个移动率分别使用 $|z(1+sv)/(1+sz)-v|\le |z-v|$，该界对所有 $s\ge0$ 成立。提取 $v^k$ 并利用 $k(r-t)\to v(\alpha-\beta)$ 后，相对于固定重根余项的误差一致趋于零。非负深度余项使这一比较在积分后仍成立。两个参数相等时，可用上面的共同缩放。[两个间距分裂时的临界极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting.twoGapSplitting_critical_limit)
+
+**保留其余固定间距时。** 保留上面两个移动率，另取 $N$ 个固定平方间距 $q_i^2<v$。同一极限式仍成立，其中 $C_{\mathrm{tie}}$ 取 $L=N+2$、$g=1$ 和 $P_G=\prod_i(1-q_i^2/v)^{-1}$。在有限截断阶，移动率可以低于某个固定率。
+
+把各率除以 $v$。对每个固定的阶数偏移 $i$，归一化的双率余项在 $k-i$ 阶与 $k$ 阶有相同极限。所有不超过 $k$ 阶的余项除以 $k+1$ 后又有共同上界。加入一个固定率 $r=q_i^2/v$ 时，递推式给出以 $r^j$ 为权重的截断卷积，以及一个乘以 $r^k$ 的零阶修正项。共同上界使卷积受可求和的几何序列支配，因此交换极限与求和便得到因子 $1/(1-r)$。再由固定深度核给出余项质量的可积上界。由此，移动双率的积分因子保留，固定尾部贡献上述乘积，允许尾率重复或为零。 [含固定较小间距的临界极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapFixedTail.twoGapSplitting_fixedTail_critical_limit)
+
+例如 $m=0$、$a=1$、唯一的固定率 $q_0^2=99/100$ 且 $\alpha=\beta=-1$ 时，$A_k/k^2\to100/e$。若第三个平方间距恰好固定在 $v$，且两个指数都为零，由固定间距的定理可知，除以 $k^{d+2}$ 后得到正极限。
 
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$

@@ -286,6 +286,51 @@ At $W=0$ two nonzero labels force $D=0$, so the exact cut bound gives $p_4/q\le3
 :::
 
 
+::: {.theorem #thm-klein64-noisy-preparation-tag title="Two limits for errors in the preparation label" status="written-proof" proof="pf-klein64-noisy-preparation-tag" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7435460162" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+Seven identical signals encode a cube vertex. An independent classical preparation label may select the eight-qubit biseparable reference. Both registers undergo the same unknown rotation. The receiver observes only the output of a finite classical channel applied to the label. If every input label can produce every output with positive probability, the optimal worst-vertex correct probability at zero error is $4/397$.
+
+For the symmetric four-symbol channel with error probability $\epsilon$ and three equiprobable incorrect symbols, write $S(\epsilon,w)$ for the optimal worst-vertex correct probability with uniform mean wrong probability at most $w$. As $\epsilon\downarrow0$ with $w=o(\epsilon)$, $S\to4/397$. As $\epsilon,w\downarrow0$ with $w\ge(5/369)\epsilon$, $S\to5/369$.
+:::
+
+::: {.proof #pf-klein64-noisy-preparation-tag}
+Let label $a$ have prior $p_a$ and reference $\rho_a$, and let $E^m$ be the reader for received symbol $m$. The wrong probability is a sum of nonnegative terms. Under full support, zero error forces every $E^m$ to be error-free on every positive-weight reference. If each vertex has positive success, a uniform mixture of the readers still reports all vertices on the average reference $\bar\rho=\sum_a p_a\rho_a$. The fixed-reference criterion makes $Q\bar\rho Q$ rank one, where $Q$ projects onto reference spins three and four. Hence $Q\rho_aQ=s_a Q\bar\rho Q$ with $s_a\ge0$ and $\sum_a p_a s_a=1$. Only total spin $1/2$ contributes a zero-error report, and that sector uses only $Q$. Every correct probability on $\rho_a$ is thus $s_a$ times its value on $\bar\rho$. Choosing $E^m$ with probability $\sum_a p_aP(m\mid a)s_a$ reproduces all eight correct rates on this one reference. The unlabelled optimum $4/397$ gives the upper bound and is attained by ignoring the label. [Fixed-reference criterion](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431323759) · [Full-support proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435428989)
+
+When $w=o(\epsilon)$ take a convergent subsequence of optimizers. Priors, the four biseparable states and the four readers range over compact sets. For a preparation retaining positive weight, each incorrect received label has weight $p_a\epsilon/3$. Every preparation-reader pair is therefore error-free in the limit. The same rank-one argument gives the unlabelled limit $4/397$. For the other limit, use a uniform antipodal axis, rotate the same six-plus-two token and name the two pole reports according to the received axis. Correctly transmitted axes give worst-vertex correct rate $(1-\epsilon)5/369$. With a misidentified axis every conclusive pole report names a vertex on another axis, giving mean wrong probability $\epsilon\,5/369$. A perfect-label receiver can simulate the channel. By compactness its optimum as $w\downarrow0$ tends to the exact zero-error value $5/369$, which gives the second limit. [Two-bit construction](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435339439) · [Joint limits](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435460162)
+:::
+
+::: {.theorem #thm-klein64-noisy-tag-threshold title="Sharp noise threshold for the optimal shared-label success" status="written-proof" proof="pf-klein64-noisy-tag-threshold" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Sharp noise threshold for the optimal shared-label success" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+Let the symmetric four-symbol channel replace the independently prepared axis label by a uniformly chosen different label with probability $\epsilon$. In the seven-signal model with eight biseparable reference ports, take $\epsilon,w\downarrow0$ with $w/\epsilon\to\kappa$. The limiting optimal worst-vertex correct probability equals $5/369$ precisely for $\kappa\ge25/13284$. Assigning disjoint pairs of physical ports to the four geometric axes attains the threshold. At finite $\epsilon$ this protocol gives
+$$
+C_i=(1-\epsilon)\frac5{369}+\epsilon\frac5{13284}\quad\text{for every }i,\qquad
+W=\epsilon\frac{25}{13284}.
+$$
+:::
+
+::: {.proof #pf-klein64-noisy-tag-threshold}
+Write $D$ for reception of the sent label and $X$ for reception of a uniformly chosen different label. Each probability is the mixture of these two conditional laws with weights $1-\epsilon,\epsilon$. Compactness of the joint preparations and readers gives, for finite $\kappa$, the limiting objective $\max\{\min_i C_{D,i}: W_D=0,\ W_X\le\kappa\}$. Every limit of optimal protocols obeys these constraints. Conversely a feasible protocol gives the claimed limit, thinning its reports by $\min(1,w/(\epsilon\kappa))$ if $\kappa>0$. At $\kappa=0$ the preceding full-support argument applies. It suffices to minimize $W_X$ among the perfect-label optimizers. [Compactness and both limits](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435460162)
+
+In any such optimizer the four labels select four distinct geometric axes uniformly. In each pure component the two-pole block occupies a physical pair $A=\{i,j\}$, its top-spin probability is $3/4$ and that of its complement is one. Equality in the two next-spin budgets and the top budget forces these weights. The top and next-spin cross terms then force equal pole weights $1/14$. In the mean-zero port coordinates of spin three put $b_A=(\mathbf1_A-\mathbf1/4)/\sqrt{3/2}$ and $e_A=(e_i-e_j)/\sqrt2$. Let $\mu$ be the spin-four multiplicity vector. Dividing the three used path entries by their respective preparation amplitudes gives two orthonormal reporting vectors
+$$
+c_{A,\pm}=\sqrt{3/8}\,\mu+b_A/\sqrt8\ \pm e^{i\theta_A}e_A/\sqrt2 .
+$$
+The compressed effects are their projectors. If a positive contraction has expectation one on a unit vector $c$, it fixes $c$ and dominates $cc^*$. Thus every matched reader must contain these two projectors, even if its preparation has additional unpublished randomness. Taking just the projectors gives the smallest cross-label wrong probability for the selected pure tokens. [Equality and spin budgets](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435273905)
+
+For a true physical pair $A$ and a received label assigned to pair $M$, abbreviate $bb=\langle b_A,b_M\rangle$, $be=\langle b_A,e_M\rangle$, $eb=\langle e_A,b_M\rangle$ and $ee=\langle e_A,e_M\rangle$. For the true poles write $X_\pm=h_\pm\otimes s_\pm$ for their unit reciprocal maps with consistent octic phases. Set $X_0=(X_++X_-)/2$, $D_0=(X_+-X_-)/2$, $K=\Pi_4X_0$ and $B=X_0-K$. Projecting a compulsory vector onto the three used coordinates gives its map multiplied by $\sqrt{14}$ as
+$$
+K+B(bb\pm2e^{i\theta_M}be)+D_0(e^{-i\theta_A}eb/2\pm e^{i(\theta_M-\theta_A)}ee).
+$$
+On the two true pole inputs $K=X_0/4$, $B=3X_0/4$, $D_0=\pm X_0$ and $\|X_0\|^2=g/4$, $g=280/369$. All four combinations of a true pole and a received pole are wrong. Their summed prior-weighted probability is $g[(1+3bb)^2/16+9be^2/4+eb^2/4+ee^2]/112$, as summing the two signs of each kind cancels the phase terms.
+
+| Shared physical ports | $bb$ | $be^2=eb^2$ | $ee^2$ | Wrong probability from the true poles |
+|---:|---:|---:|---:|---:|
+| 2 | $1$ | $0$ | $1$ | $5/369$ |
+| 1 | $1/3$ | $1/3$ | $1/4$ | $10/1107$ |
+| 0 | $-1/3$ | $0$ | $0$ | $0$ |
+
+For disjoint pairs both maps are $(4K-X_0)/(3\sqrt{14})$. In true-axis coordinates let $S_+=(2\sqrt2 x^6y-7x^3y^4-2\sqrt2 y^7)/27$, $S_-=xS_+/y$, $O=xS_+$ and $\sigma=41/2835$. Then $X_0=(S_+,S_-)/(2\sqrt\sigma)$ and $K=(\partial_xO,\partial_yO)/(8\sqrt\sigma)$. Evaluating the map at the dual coordinates $(-v,u)$ of each spinor $(u,v)$ gives squared norm $0$ on the two poles and $5/3321$ on each of the six other vertices. With two reports, precisely two of those twelve nonzero report/input pairs are correct and ten are wrong. Applying the uniform prior gives $C_X=5/13284$ and $W_X=25/13284$. Both positive pole-only bounds in the table exceed this $W_X$. Averaging over hidden components preserves the lower bound. Assigning disjoint port pairs to the four axes attains it for every ordered pair of distinct labels and equalizes all vertex rates. The exact curve for $0<\kappa<25/13284$ remains open. [Sharp threshold and polynomial evaluation](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435604763)
+:::
+
+
 ## How few wrong reports can an arbitrary invariant detector achieve?
 
 ::: {.theorem #thm-klein64-tagged-zero-optimum title="Exact zero-error readout with a shared preparation label" status="written-proof" proof="pf-klein64-tagged-zero-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Exact zero-error readout with a shared preparation label" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
