@@ -584,7 +584,7 @@ $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 的相干有符号读数可以标定
 
 **要读几次才能辨认整个切向变换？** **MODEL.** 每次让标记切向走过同一个未知闭环程序。它在三根原生坐标轴上施加一个保持定向的带符号置换 $g$。从这 24 个保持定向的立方体旋转中任选已知参考 $R$，在同一副标架中接上它，仪器读出 $\operatorname{tr}(Rg)$，或读出 $Rg$ 在立方体旋转群中的整个共轭类。一次实验只取得一个精确的终端读数，参考路径可以含多个转动。要恢复的是原生标架中的变换 $g$，允许多个路径词实现同一变换。记绕第一、第二、第三轴正转四分之一圈的操作为 $X,Y,Z$，乘积的右因子先作用。
 
-::: {.proposition #prop-ou-four-trace-octant-transport title="四次终端读数辨认八分体的原生切向变换" status="written-proof" proof="pf-ou-four-trace-octant-transport" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437172454" request="https://github.com/the-omega-institute/trureturing-requests/issues/1615"}
+::: {.proposition #prop-ou-four-trace-octant-transport title="四次终端读数辨认八分体的原生切向变换" status="written-proof" proof="pf-ou-four-trace-octant-transport" repository="https://github.com/the-omega-institute/trureturing-books" source="Chapter 15, Four terminal readings identify a native octant transport" request="https://github.com/the-omega-institute/trureturing-requests/issues/1615"}
 依次取四个固定参考 $I,X,Y,XY$，它们的迹读数能辨认全部 24 种切向变换。若各变换等概率出现，三次实验允许自适应选择任意参考旋转，即使每次读出完整共轭类，最大猜对概率也只有 $5/6$。若参考只能取 $I,X^{\pm1},Y^{\pm1},Z^{\pm1}$，两种仪器各自都留下恰好三对无法区分的变换。
 :::
 
@@ -598,7 +598,52 @@ $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 的相干有符号读数可以标定
 | 可能的变换数 | 1 | 6 | 3 | 8 | 6 |
 | 再读两次最多能区分的记录数 | 1 | 5 | 3 | 6 | 5 |
 
-每个不同记录最多猜对一个变换。在最优树的每片叶上选一个代表便达到上界，24 种情形共能猜对 20 种。最后，同时取空参考和六个单轴参考，两种读法都把 24 个置换分成 18 个单点和三个二元组。每个二元组对应一对坐标 $i<j$，成员是分别绕 $\mathbb R(e_i+e_j)$ 与 $\mathbb R(e_i-e_j)$ 的两个半转，其中 $e_i$ 表示第 $i$ 根坐标轴的单位向量。反复或自适应选取这七个参考，同组两个变换的读数始终相同。[置换枚举与决策树复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437172454) · [整数旋转矩阵](https://github.com/the-omega-institute/trureturing-requests/issues/1610#issuecomment-7437143199)
+每个不同记录最多猜对一个变换。在最优树的每片叶上选一个代表便达到上界，24 种情形共能猜对 20 种。最后，同时取空参考和六个单轴参考，两种读法都把 24 个置换分成 18 个单点和三个二元组。每个二元组对应一对坐标 $i<j$，成员是分别绕 $\mathbb R(e_i+e_j)$ 与 $\mathbb R(e_i-e_j)$ 的两个半转，其中 $e_i$ 表示第 $i$ 根坐标轴的单位向量。反复或自适应选取这七个参考，同组两个变换的读数始终相同。这项有限重构与决策树计数由 loning（2026）贡献。
+:::
+
+**线性读数何时会放大切向误差？** 前一项识别单个原生旋转，这里让未知量取遍实响应矩阵，以包含多条路径的平均。 设待测对象是一张实 $3\times3$ 切向变换矩阵 $A$，它也可以是多条路线输运的平均。组合上面标定出的八分体四分之一圈输运及其坐标循环置换可以实现立方体的 $24$ 个保定向带符号置换 $R$。在同一副已标定的保定向正交立方标架 $(e_1,e_2,e_3)$ 中逐个制备基切向。每次经同一 $A$ 后追加已知闭环 $R$，再测带符号重叠 $\langle e_i,RAe_i\rangle$。如果 $A$ 是路线平均，各输入与参考设置使用相同的混合概率。三次重叠相加给出 $\operatorname{tr}(RA)$。所有量作同一正交换基时，迹与弗罗贝尼乌斯范数保持不变。参考置换的奇偶性依据这副已标定的立方轴。把偶置换对应的十二个旋转排成一组，把奇置换对应的十二个排成另一组。
+
+::: {.proposition #prop-ou-isotropic-loop-trace title="保持全部切向误差范数的十二个参考" status="written-proof" proof="pf-ou-isotropic-loop-trace" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Isotropic tangent measurements and erasures" request="https://github.com/the-omega-institute/trureturing-requests/issues/1611"}
+在 $24$ 个参考上取总和为一的非负权重。对每个实矩阵 $A$，加权读数平方和恰为 $\|A\|_F^2/3$ 的充要条件，是权重为上述两组均匀分布的凸组合。最少需要十二个参考。对任一极端组 $\mathcal T$，原始读数满足
+$$
+\sum_{R\in\mathcal T}\operatorname{tr}(RA)^2=4\|A\|_F^2,\qquad
+A=\frac14\sum_{R\in\mathcal T}\operatorname{tr}(RA)R^\top .
+$$
+原始测量算子的条件数为一。丢失任一读数后条件数为二。丢失两个读数时，恰在两个旋转的无符号坐标置换相同时下降一秩。
+:::
+
+::: {.proof #pf-ou-isotropic-loop-trace}
+本节的原始推导与复算由 loning 贡献。
+
+把 $R^\top$ 的九个元素排成向量 $v_R$，读数就是它与 $A$ 的对应向量的内积。所需的加权矩阵 $\sum p_Rv_Rv_R^\top$ 为 $I_9/3$。在每个置换所占的三个位置上，有四种允许的符号组合。三处中任意两处已经决定第三处。该位置对的交叉项为零，故三种两两符号乘积的加权和都为零。在这四个符号组合上，这三种乘积与常数列两两正交，因此四个权重相等。
+
+设每个置换的总权重为 $s_\pi$。每个偶置换与每个奇置换恰有一个公共位置，该位置只由这两个置换占据。对角项要求 $s_e+s_o=1/3$，故所有偶置换等权，所有奇置换也等权。反过来，每组的三个置换占据互不相交的三元位置组，每组内四个符号向量的外积之和为 $4I_3$。这给出两条公式及所有凸组合。原始读数的误差向量 $e$ 导致的重构误差至多为 $\|e\|_2/2$。删去一行后正规矩阵为 $4I_9-v_Rv_R^\top$，其中 $\|v_R\|^2=3$，故奇异值为一和二。每个位置组内任意三行张满三维，两行只张成二维，这也决定了两行缺失的后果。[权重分类与逐项复算](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/isotropic-trace.md)
+:::
+
+**一次终端读数丢失或错记时，要读多少次？** **MODEL.** 回到 [@prop-ou-four-trace-octant-transport] 的单个未知旋转，并在同一组原生轴上从这 24 种立方体旋转中选择参考。分别考察两种故障。一种会标出哪个位置缺失，另一种会报出正确符号以外的任何合法符号，且不标出哪次读数有误。每次实验都重新准备同一未知变换。要求对每个变换及每种允许的故障都能正确恢复。
+
+::: {.proposition #prop-ou-octant-corrupted-terminal-readings title="一次擦除或错记时所需的终端读数" status="written-proof" proof="pf-ou-octant-corrupted-terminal-readings" repository="https://github.com/the-omega-institute/trureturing-books" source="Chapter 15, Terminal observations needed for one erasure or one substitution" request="https://github.com/the-omega-institute/trureturing-requests/issues/1614"}
+读迹或读完整共轭类，最少实验次数均如下表。任意长度为 $n$ 的固定参考表，其最小汉明距离不超过 $\lfloor5n/12\rfloor$。重复完整的 24 个参考表项可以达到等号。
+
+| 至多一次故障 | 固定参考 | 自适应参考 |
+| --- | --- | --- |
+| 标出位置的擦除 | 6 | 5 |
+| 位置未知的错记 | 10 | 7 |
+:::
+
+::: {.proof #pf-ou-octant-corrupted-terminal-readings}
+**ARGUED.** 固定参考后，每个变换都产生一个读数词。两词的汉明距离就是对应读数不同的位置数。一次擦除可以抹掉唯一不同处。对距离为二的两词，各改其中一个不同位置就可得到相同记录。因此抵御一次标记擦除需要最小距离二，纠正一次未知错记需要最小距离三。这些距离也都足够，前者丢弃已标出的位置，后者选取与收到的记录最多相差一处的唯一可能词。
+
+按上文四条体对角线的编号，把参考置换的像序列按字典序排列。前六个置换都固定第 $0$ 条对角线。逐对比较 $\binom{24}{2}$ 对迹读数词，前六个参考的最小距离为二，前十个参考的最小距离为三。核查下界时使用较细的共轭类读数。把全表参考同时右乘某一参考的逆，只把未知变换重新编号，故可固定一个参考为 $I$。其余参考构成可重复的无序多重集。五次实验共有 $\binom{27}{4}=17\,550$ 种此类表，九次共有 $\binom{31}{8}=7\,888\,725$ 种。依像序列将群元素编号为 $g_0,\ldots,g_{23}$，其中 $g_0=I$。对每组有序编号 $0=i_1\le i_2\le\cdots\le i_n<24$，计算
+$$
+d(i_1,\ldots,i_n)=\min_{0\le a<b<24}\sum_{j=1}^n
+\mathbf 1_{\operatorname{type}(g_{i_j}g_a)\ne\operatorname{type}(g_{i_j}g_b)}.
+$$
+复合四项像序列以乘出置换，再把它的循环长度排序即得循环型。遍历上述有序编号取 $d$ 的最大值，$n=5$ 时得一，$n=9$ 时得二。追加参考只能增加或保持任意两词的汉明距离，所以这两个上界也排除了所有更短的参考表。
+
+若擦除已标出，补做丢失的那次实验即可。四次有效读数足够，而若在四次中擦除第一次，只剩三次有效读数，仍无法保证辨认所有变换。若错记位置未知，记与已收记录有零处、一处差异的候选变换集分别为 $A,B$。初始 $A$ 有 24 个元素，$B$ 为空。参考 $R$ 得到读数 $c$ 时置 $M=\{g:\operatorname{read}(Rg)=c\}$，更新后的两个集合是 $A\cap M$ 与 $(B\cap M)\cup(A\setminus M)$。若 $|A\cup B|\le1$，该分支已判清。若已无剩余实验且仍有至少两个候选，该分支即失败。余下 $d>0$ 次实验时，检查是否存在一个参考，使每种读数对应的分支都能在 $d-1$ 次内判清。遍历 24 个参考得到，共轭类读数在深度六仍失败，迹读数在深度七已成功。由共轭类可确定迹，故这两个界对两种读法都成立。
+
+再将每个 $g$ 与 $gD$ 配对，其中 $D=\operatorname{diag}(1,-1,-1)$。任何参考的左乘作用都置换这十二对变换。在恒等参考下，恰好五对给出不同读数，其中一对是 $I$ 与 $D$，另外四对各含一个对换和一个四循环。余下七对内部循环型相同。因此，$n$ 次实验在十二对之间合计产生 $5n$ 处差异，至少一对至多有 $\lfloor5n/12\rfloor$ 处差异。用全体 24 个参考逐一比较 276 对变换，最小距离为十。整表重复多少次，每对之间的距离便乘以多少。这项故障模型、有限枚举与计数证明由 loning（2026）贡献。
 :::
 
 **持续携带一个切向。** 范数五旋子每拍使相位增加 $\beta$ 圈。当相邻象限为 $(0,1)$ 时走两段路径，其余走直达路径。令 $C_n$ 为前 $n$ 拍绕行的次数，则第 $n$ 次读数为 $H^{C_n}\mathbf j$。每拍绕行的频率是 $\ell=1/2-\beta$。在任意避开边界的轨道上，经过许多拍之后，四种末端切向各占 $1/4$，在任一给定相位区间 $I$ 内各占全部拍的 $|I|/4$。因为到达相位 $y$ 时的绕行指标为 $\mathbf1_{(0,1/2]}(y)-\mathbf1_{(0,\beta]}(y)$，可用四层方格曲面实现计数器。过相位零点时减一，在到达的前半圈加一，绕圈的减一置换连通全部四层。无理斜率流的等分布给出上述联合比例。[方格曲面上的等分布，定理 E](https://arxiv.org/pdf/2106.14001#page=20)
@@ -624,6 +669,24 @@ $$
 实验指定使用 Lean 4.35.0 和 trureturing 提交 `3c2b40898227cb21e1bb59aaa3060dec83c488d8` 的严格 Omega 后端。重放入口载入 `OmegaQuadraticClockHexagram`，其直接导入为 `OmegaWeightedPrimeClock`、`OmegaInit.Data.Int.Basic` 和 `OmegaMath.Geometry.BargmannGram.Coordinates`。库的导入闭包由 `OmegaInit` (`Prelude`、`Core`、`Data.Nat.Basic`、`Data.Nat.Lemmas`、`Data.Int`、`Data.Int.Basic`、`Data.Int.Lemmas`、`Data.Int.Order`) 与 `OmegaMath` (`Data.Nat`、`Data.Ratio`、`Data.Int`、`Data.IntRatio`、`Geometry.BargmannGram.Coordinates`) 下所列模块构成。从这两份钉版 Git 源码开始，在空目录编译严格移植插件、13 个库模块和两个实验模块，再由宿主重放器导入本次编译的严格模块。空内核重放得到 86 条声明，包含入口所列的五个根，公理数为零。[重放后端](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaChecks/InitPort/StrictReplay.lean#L8) · [五根重放入口](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/ReplayQuadraticClockHexagram.lean#L5) · [实验报告](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/quadratic-clock-hexagram.md#L5) · [结果报告](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7371598380) · [从源码构建并重放](https://github.com/the-omega-institute/trureturing-books/pull/6707#issuecomment-7376971417)
 
 用同一个辅助素数反复读数，只会反复施加同一个三阶门。这里的门序列允许在每一步独立选取辅助素数。从 $1$ 出发，这 32 个门能到达哪些状态？在 Hurwitz 单位对上做广度优先枚举，同时取负的单位对代表同一算子。32 个门生成全部 288 个双侧线性算子，可达 24 个带符号的种子终态，把 $q$ 与 $-q$ 视为同一条实射线后得到 12 条。在这 32 个算术读数选出的门中，若要求每一步所得状态都是整四元数，符合条件的门有 16 个，其内外三爻的 Hamming 距离为偶数。这 16 个门生成 96 个算子，可达八个带符号终态或四条射线。原生门的 64 个标签中有 32 个整门，它们生成的算子是四元数坐标的偶置换与偶数次坐标变号的组合。算术读数选出的 16 个整门也生成这同一组 96 个算子。整单位群 $Q_8$ 在 Hurwitz 单位群中正规，所以一个门能将某个整单位送到整单位，当且仅当它把 $1$ 送到整单位。分别用算术读数选出的全部 32 个门或其中 16 个整门作为字母表，所生成的线性算子的最大最短字长均为三。对这两种算术字母表，若字长不限，只保留六个寄存器各自的符号乘积，则每个可达的乘积报告都与该字母表所生成群的全部算子相容。任取允许的一门，连续追加四次会保持六个乘积，却等效于施加该门一次，因为门的三次方为恒等映射。[精确闭包枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/quadratic-clock-hexagram.py#L34) · [门序与算术校准](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7371598380) · [原生整门群](appendix-a-rational-orthogonal-gates.md#ou-native-pell-gram-minimum)
+
+<a id="ou-native-hexagram-input-cost"></a>
+
+**如果只用原生的十二个方向，要几次端点读数才能辨认门址？** 采用前文的七次测量译码，以素数 $17$ 的读数填入第一寄存器，便可选遍 $64$ 个有序地址。观察者知道这个候选集合，固定其中一个未知地址，在各次复位后改变输入。计算平均次数与猜中率时，给这 $64$ 个地址等先验。沿用 §38.18 的双侧旋子和 §39.11 的射影约定，读出同一实验室标架中的完整四元数射线。一次读数指给出这条射线；用有限次抽样估计它所需的次数另计。记 $T\simeq A_4$ 为正四面体的十二个射影旋转，$V=\{1,i,j,k\}$ 为其中的克莱因四元子群（均取射影类），$S=T\setminus V$ 为八个卦旋子。地址 $(a,b)\in S^2$ 作用为 $G(q)=aqb^{-1}$。
+
+::: {.proposition #prop-ou-native-hexagram-input-cost title="从射影端点辨认六十四门所需的输入" status="written-proof" proof="pf-ou-native-hexagram-input-cost" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437830448" request="https://github.com/the-omega-institute/trureturing-requests/issues/1624"}
+输入限制于 $T$ 时，即使能根据前一次结果选择输入，精确辨址的最坏次数也是 $3$。若门址等概率，精确辨址的最小平均次数为 $5/2$，至多两次读数的最佳猜中率为 $3/4$。允许任意有理射影输入时，一个方向便可分开所有门。这样的方向以互素整数表示，其最小平方范数为 $9$。
+:::
+
+::: {.proof #pf-ou-native-hexagram-input-cost}
+若首个输入为 $u\in T$，把每个输出和输入都右乘 $u^{-1}$，未知右因子随之替换成 $ubu^{-1}\in S$。故可从恒等元开始。第一次读出 $h=ab^{-1}$。在商群 $T/V\simeq C_3$ 上，$b,hb$ 的剩余类均非零。当 $h\in V$ 时有八个 $b$ 候选；当 $h\notin V$ 时仅有一个四元陪集。对第二个输入 $x$，剥去左因子 $h$ 后得到 $bxb^{-1}$。两个候选 $b,b'$ 给出同一结果恰当 $b^{-1}b'\in C_T(x)$，即其差与 $x$ 交换。
+
+取三阶 $x$。它的三阶中心化子在每个 $V$ 陪集恰取一点，故两次探测产生 $32$ 个单地址记录和 $16$ 个双地址记录。若改取二阶 $x$，其中心化子为 $V$，两次读数只能产生 $16$ 个四地址记录。对每个第一次读数，任何第二次输入最多给出四种结果，故即使自适应，八地址组中也至少需要第三次读数才能保证辨址。具体而言，三阶输入把该组分成四对，二阶输入分成两个四元组，重复输入则保留整组。第三次取 $V$ 中任一二阶元，它与三阶输入的中心化子交集为平凡群，遂分开每一对。八地址组占等权门址的一半，给出平均次数和猜中率。
+
+对一般射影输入 $q$，令 $K=T\cap q^{-1}Tq$。与 $(a,b)$ 给出同一输出的地址恰为 $(a(qkq^{-1}),bk)$，其中 $k\in K$ 且两因子仍属 $S$。若 $|K|=1,2,3,12$，依次有 $64,32,48,12$ 种输出。二阶元使每一地址配对。三阶群的两个非恒等元各给出 $4\cdot4$ 个有序碰撞，每一地址至多有一个伙伴。若 $K=T$，共轭只重排八个旋子，回到首个原生实验。其余阶数均可排除：若 $K$ 含两个不同的二阶元，$q$ 必置换三根坐标轴，从而正规化 $T$；而两个不同的三阶子群或同时出现二阶和三阶元都生成 $A_4$。
+
+最后在 $[-\lfloor\sqrt N\rfloor,\lfloor\sqrt N\rfloor]^4$ 枚举平方范数为 $N$ 的互素整数四元组，认同相反号。对每组用整数 Hamilton 乘法计算 $(1,\boldsymbol\epsilon)q(1,-\boldsymbol\delta)$，两组三分量符号独立取遍。$N=1,\ldots,7$ 时每个输入所得射线数依次为 $12,12,48,12,32,48,48$；$N=8$ 无互素代表。$N=9$ 的有理单位输入 $(2,2,1,0)/3$ 给出 $64$ 条射线，两条不同输出间最大的平方保真度为 $289/324$。这里最小化的是输入方向的互素代表范数。[中点处范数 $18$ 的实验](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker)另要求实际整数载荷通过全部整除门并能识别空拍；要在整数寄存器上实施本段的射影测试，可先将代表乘四以清除门矩阵的分母。[群论证明与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437830448)
+:::
 
 ### 复位后在哪一拍读数，会改变哪些结论？ {#ou-octant-observation-window}
 

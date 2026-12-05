@@ -182,6 +182,12 @@ $$
 
 令 $J(t)$ 为通过这一有理比较的最大 $r$，无解时取零。有限枚举即可计算它。由 [@conj-riemann-hypothesis] 和 §22.4 的 Robin 蕴含，本书所钉声明给出每个 $t$ 都有 $J(t)=0$。
 
+给定有理门槛 $b_t$，用整数给各素因子计权，可在关于 $t$ 和 $b_t$ 位长的多项式时间内算出 $\ell\le J(t)\le u$，其中 $u-\ell\le1$。若 $\ell>0$，算法同时返回一个覆盖所有长度 $\ell$ 的实测前缀的公共种子。例如第 $3$ 层以 $14/5$ 为测试门槛，得到 $1\le J\le2$，种子是 $120$，穷举实值为 $1$。实际 Robin 门槛给出 $J(3)=0$。写 $h=\ln64$、$Y=th$、$C=e^\gamma$。若 $1/2<\Theta<1$，则 $hJ(t)/Y^\Theta=[-G(\ln Y)/C]_++o(1)$，其中 $[x]_+=\max(x,0)$，$G$ 对实部为 $\Theta$ 的零点求和。因此，当最右边界上确有零点时，可以从公共种子允许预先指定的帧数读出它的信号。[§22.4 的边界零点和](ch22-s04-critical-line-and-rh.md#rem-robin-criterion-literature) · [有限层算法与容量公式](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7438617577)
+
+最小种子还能定位得更细。令 $N_>(b)$ 为第一个满足 $D(n)>b$ 的整数。记 $F_o(x)$ 为对数预算 $x$ 下的最大除数比，其中允许最后一项奇素数幂增量只取一部分，并把素数 $2$ 的因子取到饱和值 $2$。写 $x=F_o^{-1}(b)$、$v=x\ln x/2$。当 $b\to\infty$ 时，$2$ 的指数须取整数，这使所需预算多出一个关于 $\log_2 v$ 的周期为 $1$ 的项。具体地，$\ln N_>(b)=x+\ln v+\Phi(\log_2 v)+o(1)$，其中 $\Phi(u)=\min_{a\in\mathbb Z}((a-u)\ln2+2^{u-a})$ 的值域从 $1$ 到 $2\ln2-\ln(2\ln2)$。代入 $b_t$ 即得 $J(t)=\max(0,t-\lceil\log_{64}N_>(b_t)\rceil)$。接近整帧边界时，可用前面的有限整数计算取得认证区间。[素数幂预算的舍入证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7438643728) · [有限层复算](https://github.com/the-omega-institute/trureturing-experiments/pull/850)
+
+读完 $r\ge1$ 帧后，若公共种子已覆盖全部前缀，可在每个前缀的一个已认证负后代胞内选一个代表方向。按各前缀的实际 Born 概率输出代表，得到离散方向分布。对任意输入态，条件于正八分球，该分布与原方向分布的 $W_\infty$ 距离（所有耦合中最小的最坏球面夹角）介于 $\tfrac14\arctan(1/(3\sqrt2 r))$ 与 $\delta=\arccos(9r^2/(9r^2+1))$ 之间，故角分辨率的阶恰为 $1/r$。保留一个量子参照，并以代表方向的纯态代替按实测方向制备的纯态，两种条件联合输出的迹距离至多 $\sin(\delta/2)$。当 $r=8$ 时，角距离在 $0.00736$ 到 $0.05889$ 弧度之间，迹距离至多 $1/\sqrt{1154}<0.02944$。[方向耦合与带参照的迹距离](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7438706369)
+
 **追加同一串零门，何时能让整层通过检验？（手工推导）** 设原始深度 $s\ge3$，始址 $q$ 遍历 $[64^s,2\cdot64^s)$ 内的整数。先追加 $t-s$ 个零门（$t\ge s$），再在所有 $q$ 和所有额外零帧数 $k\ge0$ 中取最小余量 $B(s,t)$。只须先求一个有理极值 $M_s=2\max D(m)$，其中 $m$ 遍历小于 $2\cdot64^s$ 的正奇数。每个这样的 $m$ 恰有一个二的幂倍数落在始址层内，而 $2D(m)$ 是该射线上约数比的极限。因此 $0\le B(s,t)-[C\ln(t\ln64)-M_s]\ll\ln(t+2)/t$。从达到最大值的奇部出发，再添 $\lceil2\log_{64}(t+1)\rceil$ 帧，就足以给出这里的另一侧估计。特别地，当 $s\to\infty$ 时，$B(s,t)=C\ln(t/s)+o(1)$ 对所有 $t\ge s$ 一致。
 
 令 $Z(s)$ 为使每个始址及其全部后继都严格为正所需的最少附加零帧数。取 $\exp(M_s/C)/\ln64$ 的有理上端 $U_s$，包围宽度小于 $1/4$，则 $\widehat Z(s)=\max(0,\lfloor U_s\rfloor+1-s)$ 是可计算的安全帧数，超出 $Z(s)$ 至多 $O(\ln(s+2))$。在第 $3$ 至第 $13$ 层，该上界给一帧；第 $14$ 至第 $64$ 层给零帧。§22.4 的逐段证书在整个有限范围给出 $Z(s)=0$。书中所钉 RH 声明和 Robin 蕴含给所有 $s\ge3$ 同一零值。
