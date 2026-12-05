@@ -202,6 +202,26 @@ $$
 
 会使三档行列式同时为零，三档也就精确共报。同一首对在 $\mu=1/2$ 时给出 $-0.070976<D(1)<-0.070975$。这里的分量比受谱增益控制，[三档相干核的环积](ch03-s04-s04-prime-frequency-clock-filters.md#ou-octant-three-coherent-kernel-cycle)在特征向量归一化后消去了共同增益。[首枚纵坐标证书](ch03-s04-s01-finite-signed-hopf-grid.md#ou-hopf-first-ordinate-certificate) · [三档碰撞与标架配平](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304633785)
 
+<a id="ou-zero-controlled-tangent-frame"></a>
+
+**一种零点钟读数何时把两种输运看成同一个？** 固定返回点处的保定向立方正交标架 $(e_1,e_2,e_3)$。设 $A$ 是待测实 $3\times3$ 切向响应，所有输入和参考设置使用同一制备。采用本页[宽度一的零点钟](#ou-angular-prime-jump)，按重数抽取带符号纵坐标 $\gamma$。给定 $\gamma$，仪器以概率 $(1-\cos(\gamma s))/2$ 触发一次标架变化，其中 $s$ 是谱延迟。触发后，在六个带方向的坐标四分之一圈转动中独立均匀选择 $U$，否则取 $U=I$。对一个输入，同一 $U$ 用于共轭 $U^\top A U$。对每个已知立方旋转 $R$，按相同分布重复制备，测三个有符号重叠 $\langle e_i,RU^\top A Ue_i\rangle$ 的总体均值之和。这样得到 $\operatorname{tr}(R M_s A)$，其中 $M_s A=\mathbb E(U^\top A U)$。这项二值制备给出了具体的仪器模型。
+
+::: {.proposition #prop-ou-zero-controlled-tangent-frame title="零点控制的标架何时丢失三个分量，双延迟何时恢复输运" status="written-proof" proof="pf-ou-zero-controlled-tangent-frame" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437326403" request="https://github.com/the-omega-institute/trureturing-requests/issues/1616"}
+记 $F(s)=\mathbb E\cos(\gamma s)$。平均响应算子 $M_s$ 仅在 $F(s)=-1/2$ 时降秩，此时恰好丢失三个非对角对称分量。任一实延迟 $s$ 和它的两倍 $2s$ 中至少有一个给出满秩算子。实际宽度一零点律在 $(182.47,182.48)$、$(182.49,182.50)$ 中各有奇异延迟。对整个 $182.47\le s\le182.50$，倍延迟算子 $M_{2s}$ 的弗罗贝尼乌斯条件数小于 $2.26$。
+:::
+
+::: {.proof #pf-ou-zero-controlled-tangent-frame}
+坐标四分之一圈的六种共轭平均把对角矩阵变为其标量部分，对 $i\ne j$ 把矩阵单位 $E_{ij}$ 变为 $-E_{ji}/3$。因而在标量、无迹对角、反对称、零对角对称四个相互正交的空间上，$M_s$ 的增益依次为
+$$
+1,\qquad (1+F(s))/2,\qquad (2+F(s))/3,\qquad (1+2F(s))/3 .
+$$
+用全部保定向立方旋转测迹即可读出平均矩阵。固定一个坐标置换时，四种允许的行符号在三个相应矩阵位置上张满三维，让置换遍历即可覆盖九个位置。奇异时，绕 $(1,1,0)$ 和 $(1,-1,0)$ 各转半圈的两个矩阵只相差零对角对称分量，因此所有平均读数一致。
+
+取书中的经典 RH [@thm-ou-ch03-imported-rh] 与固定底数兰道公式 [@thm-ou-fixed-base-landau-cutoff]。若 $s\ne0$，对每个正整数 $n$ 取底数 $\exp(n|s|)$，高度 $H$ 内的第 $n$ 阶相位和为 $O_{n,s}(H)$，而按重数计的正纵坐标数渐近于 $H\log H/(2\pi)$。由 Weyl 判据，$\gamma s$ 的相位等分布。每个零点对的钟权重都为正，故 $|F(s)|<1$ 且 $\cos(\gamma s)$ 的钟加权方差严格为正。在 $F(s)=-1/2$ 处，倍角公式给出 $1+2F(2s)=4\operatorname{Var}(\cos(\gamma s))>0$。在 $s=0$ 两个算子都是恒等。
+
+把前一万个正纵坐标各包入半径 $3\cdot10^{-9}$ 的区间，用独立算出的完整归一化总量扣除已列权重，把全部遗漏权重计入余弦误差。在上述四个端点分别得到 $(-.467,-.454),(-.515,-.502),(-.548,-.535),(-.480,-.467)$；绝对一致收敛保证 $F$ 连续。对整段作 $300$ 个等宽区间，用前一千对零点及其余权重作同样包围，得到 $.1644<F(2s)<.4103$。把这个界代回四个增益即得条件数。此处的延迟与条件数针对给定的观测制备。[零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [逐项区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437326403)
+:::
+
 <a id="ou-octant-gate-tomography"></a>
 
 **从八槽原胞能反读多少素数权重？**　`MODEL / ARGUED` 将 §38.18 的八条体对角射线按三个符号的乘积分成两组，每组四条。再加四条坐标轴，得到三个两两互无偏的实正交基。把 §30.12 的八个槽用于上文的四维编码，一次观察覆盖两个基，每个基的权重各为一半。64 个双侧门中，32 个保留三个基，另外两组各 16 个按相反方向循环置换三基。对任意实四维密度矩阵，先按原槽读一次，再在独立制备上加一个循环门读一次，即可重建全矩阵。只读第一组时，四个不同的坐标轴纯态都有完全相同的八个布居。复态的虚反对称部分也超出这些实测量的范围。
