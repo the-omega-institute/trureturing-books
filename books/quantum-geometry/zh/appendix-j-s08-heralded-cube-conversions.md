@@ -135,8 +135,8 @@ $$
 合并自旋零和自旋一所得的界便有 $5\sum\|h\|^2\le1$。每行只在八个顶点中的四个上有贡献，且内积模方为 $1/3$，故八顶点的平均成功率至多为 $1/30$。由正性并对纯分量取平均，同一界也适用于混合参考态。[固定参考态的锐上界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430669634)
 :::
 
-::: {.corollary #cor-klein64-full-vertex-reference title="用有限参考态识别完整顶点" status="written-proof" proof="pf-klein64-full-vertex-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7430674315" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
-在共同未知旋转下，若要无误识别具体的立方体顶点，接收方已知独立的参考制备标签时，最坏成功率为正当且仅当信号数 $n\ge7$、参考比特数 $r\ge7$。当 $r=7$ 时，最优成功率为 $35(n-6)/(369(n+1))$。只允许单一固定参考态时，正成功率阈值是 $n\ge7$、$r\ge8$。在 $r=8$ 时，下述八端口协议可达到 $(n-6)/(729(n+1))$。
+::: {.corollary #cor-klein64-full-vertex-reference title="用有限参考态识别完整顶点" status="written-proof" proof="pf-klein64-full-vertex-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comments 7430674315 and 7431033137" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+在共同未知旋转下，若要无误识别具体的立方体顶点，接收方已知独立的参考制备标签时，最坏成功率为正当且仅当信号数 $n\ge7$、参考比特数 $r\ge7$。当 $r=7$ 时，最优成功率为 $35(n-6)/(369(n+1))$。只允许单一固定参考态时，正成功率阈值是 $n\ge7$、$r\ge8$。在 $r=8$ 时，下述八端口协议可达到 $(n-6)/(729(n+1))$。当 $(n,r)=(7,8)$ 时，该乘积参考态达到 $1/5832$，而在所有固定参考态中优化所得的精确最优成功率为 $5/198$。
 :::
 
 ::: {.proof #pf-klein64-full-vertex-reference}
@@ -149,4 +149,20 @@ $$
 由 $\|X^{7-k}Y^k\|^2=1/\binom7k$ 得 $\|s_v\|^2=(8/7+49/35+8)/729=41/2835$。归一化前极端分量的系数模方为 $8/729$，故归一化后的权重是 $280/369$。最低总自旋投影的偏迹给出因子 $(n-6)/(n+1)$。带制备标签的每个分支检测一个顶点。均匀选取八个分支即可达到由八顶点平均给出的最坏成功率上界，所得最优值在 $n=7$ 时为 $35/2952$。
 
 固定参考态可选八个顶点旋量按已知次序排列的张量积。接收方均匀猜测 $v$，丢弃相应参考端口，再将其余七个比特投影到对称幂。此步以 $41/2835$ 的概率成功，制备出 $s_v/\|s_v\|$。随后的最低总自旋检测给出所述可达率，且不会误报顶点。[七条禁报射线的证明与资源界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430674315)
+
+在 $n=7$ 时，保留八参考比特的自旋三与自旋四两个分量之间的相干性，可以求出固定参考态的精确最优值。记 $\hat s_v=s_v/\|s_v\|$，令 $f_v^*$ 为消去七个禁报信号的单位余向量。在自旋对偶下它对应 $\hat s_v$，且 $|f_v^*(\psi_v^{\otimes7})|^2=280/369$。对共同旋转平均 POVM 后，在一个纯参考分量上，成功效应在重数空间的每一行给出有效映射 $L=hf_v^*:V_{7/2}\to V_J$。其最高自旋投影为两个二元形式之积，自旋等于 $J+7/2$。参考态最高自旋为四，故 $J=1/2$。
+
+自旋四的重数为一。因此，每条有效行的最高自旋投影都与参考态的自旋四八次式成比例，且该式被七次式 $\hat s_v$ 整除。对在每个顶点上均有正成功率的混合态，为每个顶点选一条在某个纯分量上成功的行。它在自旋四重数空间上的标量系数非零，因而在*每个*具有非零自旋四部分的纯分量上都有非零最高自旋投影。正性保证每个纯分量自身都无误报，所以它的八次式同时被全部八个七次式整除，只能与八个顶点形式的乘积成比例。这就迫使 $h$ 与缺少的旋量 $h_v=\psi_v$ 成比例。没有自旋四部分的分量不给出成功结果。
+
+令 $t=\|\Pi_4(h_v\otimes\hat s_v)\|^2$。用北极旋量 $X$ 乘上文未归一化的七次式，所得八次式的范数平方为 $(8/8+49/70+8/8)/729=1/270$，因此 $t=(1/270)/(41/2835)=21/82$。按自旋二分之一输出的 Clebsch–Gordan Hilbert–Schmidt 归一化取
+$$
+y_v=\bigl(\sqrt{7/2}\,\Pi_3(h_v\otimes\hat s_v),\ \sqrt{9/2}\,\Pi_4(h_v\otimes\hat s_v)\bigr),\qquad H=\sum_v y_vy_v^* .
+$$
+把纯参考分量在这两个自旋空间的系数写为 $B=\operatorname{diag}(B_3,B_4)$，各块从重数空间映到相应自旋空间。同一顶点的有效行成比例，可合并为一行。八个重数列构成收缩映射 $C=(c_v)_v$，满足 $Bc_v=k_vy_v$。这是因为上述投影迹公式给出自旋 $j$ 的部分收缩的范数平方为 $(2j+1)\|\Pi_jL\|_{HS}^2/2$。于是 $\sum_v|k_v|^2y_vy_v^*\preceq BB^*$ 且 $\operatorname{tr}BB^*\le1$。八列 $y_v$ 等范数，取迹就把每个有效分量在八顶点上的平均成功率限制在 $(280/369)/\operatorname{tr}H$ 以下。混合态也服从同一上界。
+
+为达到上界，给各旋量一致定相，使所有自旋四投影等于同一个八次式。对任何面法轴，八个顶点排成上下两个四点环，相应八次式中只出现指数 $0,4,8$，因而每个绕面法轴的四分之一转都固定此式。这样，自旋三分量之和也必须是立方体保向旋转的不变向量。在三次调和多项式模型中，坐标半转的不变量只有 $xyz$ 的倍数，但四分之一转使它变号。因此该和为零，$H$ 的交叉块消失。两对角块的秩分别至多为七与一，可装入八参考比特的自旋三与自旋四重数空间，其维数正是 $7$ 与 $1$。选取单一纯参考态满足 $BB^*=H/\operatorname{tr}H$。记 $Y$ 的列为 $y_v$，由极分解可选收缩映射 $C$ 满足 $BC=Y/\sqrt{\operatorname{tr}H}$。在总自旋 $1/2$ 上以其各列为测量行，并把互补效应归为失败，每个顶点的成功率均为
+$$
+\frac{280/369}{\operatorname{tr}H}=\frac{280/369}{4[7+2(21/82)]}=\frac5{198}.
+$$
+[最优固定参考态与联合测量](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431033137)
 :::
