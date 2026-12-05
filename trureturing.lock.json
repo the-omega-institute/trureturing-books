@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "85f66f67a3915c222f00cb795642948092310d35",
-  "pinned_at": "2026-12-05T05:34:34Z",
+  "commit": "4617c5fdae542d7956a170e3614374561eac0cec",
+  "pinned_at": "2026-12-05T06:21:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1221,6 +1221,32 @@
       "statement_id": "sha256:9deff441c27684e251d732ac3aa79abeb094eaa59f813f88e8efabc761a8f095",
       "line": 148,
       "signature": "theorem three_probes_posSemidef_iff {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (a : ℤ → ℂ) (h0 : a 0 = 1) (ha : ∀ j, 2 < |j| → a j = 0) (hconj : ∀ j, a (-j) = conj (a j)) : (∀ t : Fin 3 → ℝ, (gram u L 2 a t).PosSemidef) ↔ ‖a 2 - (a 1) ^ 2‖ ≤ 1 - ‖a 1‖ ^ 2 ∧ 2 * ‖a 2‖ ^ 2 ≤ 1 ∧ ‖a 1‖ ^ 2 + ‖a 2‖ ^ 2 ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/MomentMinors/MultibandCriticalSupport.all_probes_posSemidef_iff_bounded_patterns_at_critical_width": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandCriticalSupport",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandCriticalSupport.all_probes_posSemidef_iff_bounded_patterns_at_critical_width",
+      "kind": "theorem",
+      "statement_id": "sha256:7632dfdd367956d162c4e67b2332a4427d3f0e8f13aa6f4c0b6ef18f9648e0f0",
+      "line": 101,
+      "signature": "theorem all_probes_posSemidef_iff_bounded_patterns_at_critical_width {n : ℕ} (hn : 0 < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w ≤ L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (q : ℕ) (a : ℤ → ℂ) (ha : ∀ j, (q : ℤ) < |j| → a j = 0) (hconj : ∀ j, a (-j) = conj (a j)) : (∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) ↔ (∀ p : Fin n → ℤ, p ⟨0, hn⟩ = 0 → StrictMono p → (∀ i j : Fin n, j.val = i.val + 1 → p j - p i ≤ (q : ℤ) + 1) → (sectionMatrix a p).PosSemidef)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/MomentMinors/MultibandCriticalSupport.bounded_pattern_test_fails_above_spacing": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandCriticalSupport",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandCriticalSupport.bounded_pattern_test_fails_above_spacing",
+      "kind": "theorem",
+      "statement_id": "sha256:7632dfdd367956d162c4e67b2332a4427d3f0e8f13aa6f4c0b6ef18f9648e0f0",
+      "line": 255,
+      "signature": "theorem bounded_pattern_test_fails_above_spacing {L w : ℝ} (hL : 0 < L) (hw : L < w) : ∃ (u : ℝ → ℂ) (a : ℤ → ℂ), MemLp u 2 volume ∧ 0 < normalization u ∧ (∀ᵐ x : ℝ, x ∉ Set.Icc 0 w → u x = 0) ∧ a 0 = 1 ∧ (∀ j, (1 : ℤ) < |j| → a j = 0) ∧ (∀ j, a (-j) = conj (a j)) ∧ (∀ p : Fin 2 → ℤ, p 0 = 0 → StrictMono p → (∀ i j : Fin 2, j.val = i.val + 1 → p j - p i ≤ (1 : ℤ) + 1) → (sectionMatrix a p).PosSemidef) ∧ ∃ t : Fin 2 → ℝ, ¬ (gram u L 1 a t).PosSemidef",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
