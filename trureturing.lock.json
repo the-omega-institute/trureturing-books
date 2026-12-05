@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9ced0e086c63a0012c6c30446d6e7a2e9f2464f9",
-  "pinned_at": "2026-12-05T00:03:07Z",
+  "commit": "89c4cf3c17d1534c4feba7caaeedc63b9e83877d",
+  "pinned_at": "2026-12-05T00:57:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1188,6 +1188,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/MomentMinors/FiveBandSixProbeSharpSymbol.sharp_six_probe_symbol_floor": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandSixProbeSharpSymbol",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandSixProbeSharpSymbol.sharp_six_probe_symbol_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:a40b04158ccc335ee4499fe44ba9ce283d641ee7ad131010f623d75a26420037",
+      "line": 530,
+      "signature": "theorem sharp_six_probe_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) : let feasible (a : ℤ → ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/MomentMinors/FiveBandTriplePositivity.three_probes_posSemidef_iff": {
       "module": "D5/S3/Analytic/MomentMinors/FiveBandTriplePositivity",
       "name": "D5.S3.Analytic.MomentMinors.FiveBandTriplePositivity.three_probes_posSemidef_iff",
@@ -2294,27 +2307,17 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.higher_gap_recurrence",
       "kind": "theorem",
-      "statement_id": "sha256:78f333b06cffa016ef7b1046e44083eb0b88d972397055a3c4513ce46e864f96",
+      "statement_id": "sha256:c5cdf8c1a049317ff986f433ab5d517ab789310d630760f9d2e7e8321fda5e95",
       "line": 789,
-      "signature": "theorem higher_gap_recurrence (m : ℕ) : let J",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem higher_gap_recurrence (m : ℕ) : let J"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.quartic_quintic_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.quartic_quintic_correction",
       "kind": "theorem",
-      "statement_id": "sha256:78f333b06cffa016ef7b1046e44083eb0b88d972397055a3c4513ce46e864f96",
+      "statement_id": "sha256:c5cdf8c1a049317ff986f433ab5d517ab789310d630760f9d2e7e8321fda5e95",
       "line": 811,
-      "signature": "theorem quartic_quintic_correction (m : ℕ) : let J",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem quartic_quintic_correction (m : ℕ) : let J"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
@@ -34394,14 +34397,9 @@
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonWidth",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonWidth.exists_background",
       "kind": "theorem",
-      "statement_id": "sha256:d96744f2bf78864a921fc562539505674023bd4021ea220d51cb2df6d3fe27e2",
+      "statement_id": "sha256:a4275e52b88c7d1ec1ae56a282baf957750987c72a75bedf7814e73456ced980",
       "line": 551,
-      "signature": "theorem exists_background {η : ℝ} (hη : 0 < η) : ∃ B : ℝ → ℝ, ContDiffOn ℝ ∞ B (Ioo 0 (log 4)) ∧ ∀ t ∈ Ioo 0 (log 4), actualTrace η t = B t + (log 2 / sqrt 2) * clippedRamp η (log 2) t + (log 3 / sqrt 3) * clippedRamp η (log 3) t",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem exists_background {η : ℝ} (hη : 0 < η) : ∃ B : ℝ → ℝ, ContDiffOn ℝ ∞ B (Ioo 0 (log 4)) ∧ ∀ t ∈ Ioo 0 (log 4), actualTrace η t = B t + (log 2 / sqrt 2) * clippedRamp η (log 2) t + (log 3 / sqrt 3) * clippedRamp η (log 3) t"
     },
     "D5/S3/Weil/Mertens/IntegratedExplicit/PrimeAttainedCriticalWidth.prime_tail_zero_liminf_iff_le_critical_width": {
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PrimeAttainedCriticalWidth",
@@ -35029,7 +35027,7 @@
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.WidePrimeWindowMass.prime_tail_wide_window_mass",
       "kind": "theorem",
       "statement_id": "sha256:20294f05f6b725867304404397ce24c4387f29a1c2b7f41fd302acc64cbfad48",
-      "line": 77,
+      "line": 78,
       "signature": "theorem prime_tail_wide_window_mass (b : ℝ) (hb : 1 < b) : let tail"
     },
     "D5/S3/Weil/Mertens/Third.E₃.bound''": {
