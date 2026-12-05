@@ -587,6 +587,18 @@ for all natural numbers $k,i$ with $k\ge1$ and $0\le i\le k$, and all $r\in[0,1]
 
 The recurrence gives a single-order increment bounded by a constant times $k^2/[(1+\lambda)(1+s)]$. The three-rate term retains $r$, and the four-rate term gains a factor of order $1/k$ from $|e^{\alpha/k}-1|$. Summing the increments supplies the $i$ contribution. Each fixed tail rate $t$ introduces the recurrence multiplier $t$ and changes the comparison value by $1/(1-t)$. The order-zero reciprocal product starts the induction, which retains the error affine in the shift. The estimate covers repeated tail rates, the empty list and $i=k$. It is a bound on the gap factor before the depth integral. [Uniform estimate with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error)
 
+**The finite-cutoff critical mass.** Use the same four moving squared gaps and fixed gap coordinates as above. For each integer $k\ge1$ and $r\in[0,1]$, write $A_k^+(r)$ for the mass with fourth rate $vr$, put $\lambda=k(1-r)$, and set $n=N+3$. Fix $a>0$, the critical product $bv=1$, the multiplicity $d+1$ of the maximal depth rate $b$, and the fixed gap coordinates $q_j$ with $q_j^2<v$. Use the depth product $P_D$ and the fixed gap product $P_G=\prod_j(1-q_j^2/v)^{-1}$. One constant $C\ge0$ depending only on these fixed data and the three face exponents satisfies
+
+$$
+\left|
+\frac{A_k^+(r)}{k^3\binom{n+k+1+d}{d}} -
+\frac{b^{n+1}P_D P_G}{6a^m\sqrt b}\,T_4(-\lambda)
+\right|
+\le\frac{C}{k(1+\lambda)}.
+$$
+
+In the depth integral the two estimates use the same $u>0$, with spectral arguments $u^2$ and $v/u^2$ after scaling the gap rates by $v$. After taking out the spectral denominators, multiply the gap error by the bounded depth factor and the depth error by the weighted gap comparison. The depth order is $n+k+1$, so its uniform deficit is bounded by a constant times $1/k$. The relation $bv=1$ cancels the cutoff-dependent powers, and the common kernel has mass $1/\sqrt b$ with the half-line prefactor $4/\pi$. The inequality includes $r=0$ and $r=1$. The fixed tail products include all repeats and have value one for an empty list.
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
