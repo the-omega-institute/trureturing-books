@@ -188,5 +188,3 @@ Numerical check of these results (`NUM`): on four slots, with the two classes $\
 - Whether, under uniform dephasing, almost every product frame $\rho\otimes\rho$ settles in the frame of a diagonal slot rests only on the floating-point check of the previous section.
 - Which slot (or which $\rho$) a frame lands on is known only through the more-than-half test of the third section and the complete rule at $\eta=1$; there is no general rule.
 - Outside the three-parameter family of the fourth section, the end points of symmetric mixed frames (for example frames invariant under translations applied separately on the row and mirror sides) have not been classified.
-
-[Derivations and review record](https://github.com/the-omega-institute/trureturing-books/issues/7381)
