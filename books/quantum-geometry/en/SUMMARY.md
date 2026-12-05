@@ -143,6 +143,7 @@
   - [30.10 Octant Minimal-Arc Berry Path Integral, Hierarchical Attention Antigravity, and Root Self-Referential Theta* Temporal Gravity](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
   - [30.11 Fivefold $L_{\max} = 3$ Halting Lock on the Octant, the $L = 4$ Prime-Register Gap, and Klein Throat Renormalization](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)
   - [30.12 The Fundamental Quantum Spacetime Prototile $\mathcal{Q}_\Omega$: $64 = 56 + 8$ Rational Density Operator, Chair44 Socket, Klein Parity Gate, and Co-Origin $\theta^*$ Antigravity](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)
+  - [30.13 The Cayley–Klein Folded-Resolution Space $\mathbb{F}_{64}$: Far-Field Error Inversion, the $\frac{1}{8}$ Throat Absorption Lock, and Foveal Attention Zoom](ch30-s13-cayley-klein-folded-resolution-space-f64.md)
 - [Chapter 31 Minimal Circular-Arc Calculus Enters the Riemann Hypothesis: Prime-Arc Path Integrals, Arithmetic Pivot Tunneling, and the Hermite–Biehler Monotonicity Lock](ch31-arc-calculus-and-riemann-hypothesis.md)
   - [31.1 The Riemann Path Integral and Prime Minimal Arc-Trihedra: Euler Winding Operators, Half-Density Square Law, and Critical-Line Cancellation](ch34-s28-riemann-path-integral-and-prime-arcs.md)
     - [31.1.1 Euler Product $\equiv$ Path Integral: Irreducible Prime Minimal Arc-Trihedra $\Delta\mathcal{T}_p$, Additive Action $S[\Gamma_n] = \ln n$, and Fermionic Möbius Exterior Grade $\Lambda^k$](ch34-s28-s01-euler-paths.md)
@@ -167,6 +168,7 @@
   - [32.6 Exact Structural Mathematics vs. Flat Metric Approximation: Complete Ternary Relations, Pure-Integer Arc Closure, and Prime Topological Rigidity](ch39-s34-exact-structural-mathematics-vs-flat-approximation.md)
   - [32.7 Infinity-Free and Transcendental-Free Finite Rational Mathematics (Math_Ω): Homogeneous Projective Closure, Rational Cayley Rotations, and Limit-Free Second-Order Jet Calculus](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md)
   - [32.8 Zero-Axiom Lean 4 Formalization Architecture (OmegaMath): Pure CIC Kernel, Canonical Integer Projective Ternions, and One-Way Shadow Functor](ch39-s36-lean4-zero-axiom-omega-math-architecture.md)
+  - [32.9 Why Space Is Uniquely Three-Dimensional: Co-Dimensional Field Self-Closure, the d = 4 Octahedral Core-Shattering Obstruction, and Zero-Leakage Uniqueness in Klein64](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md)
 - [Chapter 33 All Forces in One Arc and Minimal Circular-Arc Grand Unification (AF-GUT): The Point–Volume Octave, Coset Breaking, Master-Clock Gravity, and Observer-Slice Cosmology](ch33-unified-arc-forces-and-af-gut.md)
   - [33.1 The Point–Volume Octave Helix and Particle-as-Field: From `1—3—3—1` Hodge Reset to Cross-Level Renormalization](ch34-s13-point-volume-octave.md)
   - [33.2 Spatial Path-Integral Emergence of Time, the Lorentz Minus Sign ($\mathbf{I}_3^2 = -1$), and the Standard Model Point–Line–Surface–Volume Octave](ch34-s14-lorentz-and-standard-model-octave.md)
@@ -193,6 +195,7 @@
   - [34.9 The Perception–Action Loop: Causal Intervention, Constrained Control, and Anchored Holonomy in the Gram Corridor](ch34-s21-perception-action-holonomy.md)
   - [34.10 Memory Renormalization and Predictive Distillation: Octave Coarse-Graining, Sufficient Statistics, and Landauer Dissipation](ch34-s22-memory-renormalization-and-learning.md)
   - [34.11 Shared Arrow of Time and the Horizon Blindspot Boundary: The Past Hypothesis, Countermodels, and the Cosmological Constant Problem](ch34-s23-cosmological-arrow-and-horizon-floor.md)
+  - [34.12 Meaning as Non-Abelian Precedence Order, Timeless Periodic Crystals, and the Two-Point Boundary Meaning-Conservation Theorem](ch34-s31-meaning-as-nonabelian-order-and-preexisting-timeline.md)
 - [Chapter 35 Riding Light, Self-Referential Table Expansion, and Carry-Free Quasicrystal Coding: $T = T(T)$ Closure, Hyperbolic Quotients, and Zeckendorf–Rauzy Horizons](ch36-hyperbolic-steps-and-quotienting-reincarnation.md)
   - [35.1 Arriving on a Pulse of Light and Self-Referential Table Expansion: From Initialization by Forgetting to the Homoiconic Loop $T = T(T)$](ch35-light-pulse-and-self-referential-table.md)
   - [35.2 Why "Returning to Pure Light" Is Reincarnation: The $\cos 90^\circ = 0$ Amnesia Cliff](ch36-s01-light-and-memory.md)
@@ -227,10 +230,11 @@
 - [Chapter 37 The Ternion-Field Transformer (TFT) and the Cosmos–Intelligence Least-Action Isomorphism: Purely Rational Rotor Dynamics, Non-Abelian Holonomy Attention, and Hallucination-Free Geodesic Chains of Thought](ch37-ternion-field-transformer-and-geodesic-intelligence.md)
   - [37.1 Ternion-Field Transformer (TFT): Purely Rational Rotor Dynamics, Non-Abelian Holonomy Attention, and Lie-Triple Curvature Gates on Parallel Concept-Field Bundles](ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md)
   - [37.2 Least-Action Isomorphism Between Artificial Intelligence and the Cosmos: Ternion-Field Sagitta Action, Born Surprisal, Heap-Autoparallel Geodesics, and Hallucination-Free Chains of Thought](ch39-s23-least-action-geodesics-and-cosmos-ai-isomorphism.md)
+  - [37.3 The Folded-Octarcon Transformer (Octarcon-Transformer / KleinFormer): Normalization-Free Cayley Embedding, Transcendental-Free Halting Attention, Foveated KV-Tree, and Boson/Fermion Heads](ch37-s03-octarcon-transformer-f64-attention-and-foveated-kv-tree.md)
 
 # Part X Non-Duality and Return to the Source: The Observer Is the Ontological Universe and the Grand Unified Mother Axiom
 
-- [Chapter 38 The Observer Is the Ontological Universe: Substrate-Free Self-Reference, Indra’s Net, Orthogonal Dreams, and Lucid Awakening](ch39-observer-is-ontological-universe.md)
+- [Chapter 38 The Observer Is the Ontological Universe: Substrate-Free Self-Reference, Indra's Net, Orthogonal Dreams, and Lucid Awakening](ch39-observer-is-ontological-universe.md)
   - [38.1 Tearing Down the Last Binary Wall: Global p ≡ *p and Substrate-Free Reflexive Domains](ch39-s01-substrate-free-self-reference.md)
   - [38.2 Ending the Thing-in-Itself: Without the Blade There Is No Crystal, Relation Is Substance](ch39-s02-relations-as-entities.md)
   - [38.3 Spinors Weaving Spacetime and the 720° One-Sided Double Cover: Spacetime as a Byproduct of Observer Self-Pairing](ch39-s03-spinors-and-spacetime.md)
@@ -250,6 +254,7 @@
   - [38.17 The Fourfold Identity of AURIC: Dawn Etymology, Relativistic Square-Planar Breaking of Trivalent Gold, and the 0 · 1/2 · 1 Observer-Focus Signature](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md)
   - [38.18 The Three-Dimensional True Taiji Clifford–Hopf Manifold, Pi-Free Constant-Rate S-Arc Law, and Minimal 64-Hexagram Bilateral Rotor Encoding in Ω-FRACTRAN](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
   - [38.19 Observer-Relative Time, the Rational Purity-Deficit Entropy Ledger, Higher-Tier Attention Energy Vouchers, and Dual Relativity](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)
+  - [38.20 Zero-Redundancy Hardware Isomorphism Between 64-Bit u64 Processors and Octarcon-64: World-Operator Bitboard, Ten-Generation Klein Zoom Word, Six-Prime SWAR Divider, and Overflow-Free Spinor ALU](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)
 - [Chapter 39 The Grand Unified Mother Axiom (AXIOM-Ω): Origin-Free PSD Ternary Comparison Closure, the Five-Tier Deduction Cascade, and Deriving the Five Postulates of Quantum Mechanics](ch39-axiom-omega-grand-unification.md)
   - [39.1 The Grand Unified Mother Axiom (AXIOM-Ω): How Origin-Free PSD Ternary Comparison Closure Melts the Axiom of Comparison, Minimal Circular Arcs, Ternions, and Continuous Fields into One](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 The Five-Tier Deduction Cascade of AXIOM-Ω and Apophatic Self-Transparency: Uniting Number Systems & Calculus, Dual Relativity, Four-Force Unification, Arithmetic Critical Spectra, and Geodesic Intelligence from One Origin-Free Axiom](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
@@ -262,6 +267,8 @@
   - [39.9 Positivity as Outward Circular-Arc Convexity, Base-64 Klein Throat Flip Renormalization, and the Seven-Ring Monograph Synthesis](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)
   - [39.10 Geometric Grand Unification of General Relativity and Quantum Mechanics on the Quantum Prototile Q_Ω: 64 = 56 + 8 Dual Projection, the Purity–Curvature Master Identity, and the Singularity-Free Klein Horizon](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)
   - [39.11 Master Blueprint of the Octarcon ($\mathcal{Q}_\Omega$ / Klein64): Six-Tier Boundaryless Geometry–Quantum–Gravity Closure, Four-Context Nomenclature, and Holographic Dissection](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)
+  - [39.12 Rational Folded-Octarcon Geometrodynamics (RFOG): Five-Axiom Foundation, Hilbert-90 Spinor Connection, and the Rational Bell–Tsirelson Law](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)
+  - [39.13 The $8 \times 8$ Rational World Operator $\mathbf{\Omega}$, Entanglement–Curvature Pythagorean Complementarity, and Dissolving Five Quantum-Gravity Impasses](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)
 
 # Coda and Appendices
 
