@@ -594,3 +594,27 @@ For the leading lower bound let $p_+(x)$ be the positive probability of any exac
 $$\frac{2\mathcal T(T+\gamma_1)}\pi+\log\bigl(2e\gamma_1(1+\mathcal T)\bigr)
 \ \ge\ 4\int_0^T\frac{N_{\rm d}(u)}u\,du-O(\log^2 T).$$
 Here the error absorbs the first pair and the difference between $\log(T/\gamma_j)$ and $\log((T+\gamma_1)/(\gamma_j+\gamma_1))$, since $\sum_{\gamma_j\le T}\gamma_j^{-1}=O(\log^2 T)$. If $N_{\rm d}(T)\sim T\log T/(2\pi)$, this gives $\mathcal T\ge(1-o(1))\log T$ for any sequence of circuits with $\mathcal T=O(\log T)$. Circuits with larger exposure already obey that asymptotic lower bound. Under this additional distinct-count hypothesis the minimum is asymptotic to $\log T$.
+
+#### A single spatial phase-rate field realizes the six seam delays {#ou-zero-pis-native-spatial-phase}
+
+At the actual horizontal seam, model each acute gate leg by its short round geodesic in $S^3$ at angular speed $v>0$. There is a positive real polynomial $F$ on the sphere, of degree at most $2302$, for which every such leg of overlap $c$ satisfies
+$$
+ \int_{\mathrm{leg}} F(q(s))\,ds = -K\log c,
+$$
+where $s$ is physical elapsed time. The same field works at every vertex of the literal gate orbit. It is invariant under the finite group of bilateral Hurwitz actions.
+
+`CERT` The acute orbit has 144 vertices and 2304 undirected short arcs, with gate addresses giving the same pair of vertices counted once. Form the six wedge coordinates of the two endpoint vectors $v_0+t v_1$ and $w_0+t w_1$. Evaluate them at the auxiliary rational argument $t=1/2$, clear denominators, then divide by their integer gcd and fix their common sign. Every wedge is nonzero and the exact integer enumeration gives 1152 classes, each consisting of an arc and its antipode. If two supporting planes coincided at the actual transcendental $t$, all cross-multiplications of their polynomial wedge coordinates would vanish there and hence identically. Their sampled planes would then coincide. Antipodal arcs always have the same supporting plane, so the same classification holds at the actual seam.
+
+`ARGUED` Write $\mathcal V$ for these supporting two-planes. For each $W\in\mathcal V$ put
+$$
+ P_W(q)=\prod_{V\in\mathcal V,\ V\ne W}\|\pi_{V^\perp}q\|^2 .
+$$
+The polynomial is nonnegative, even, and identically zero on every other supporting plane. On the two arcs supported by $W$, it vanishes only at finitely many points, since two different planes intersect the unit sphere in at most two common points. Its integral $I_W$ with respect to elapsed time on either arc is positive. Evenness gives the same integral on the antipode. The two arcs also share the same duration $T_W$ and overlap-clock cost $C_W=-K\log c_W$. Choose $0<F_0<\min_W C_W/T_W$, then set
+$$
+ F(q)=F_0+\sum_{W\in\mathcal V}\frac{C_W-F_0T_W}{I_W}P_W(q).
+$$
+The formula assigns the prescribed integral on each arc, in either orientation. Its degree is at most $2(1152-1)$. A bilateral Hurwitz action sends literal gates to literal gates by conjugation, so it permutes the planes and the arcs and preserves $T_W,C_W,I_W$. This proves the claimed invariance of $F$.
+
+`MODEL` Couple the frequency-labelled probe amplitudes $z_\gamma$ to this static field by the equation $\dot z_\gamma=i\gamma F(q(s))z_\gamma$. Start every preparation in the same phase reference. The same equation applies across gate joins. It preserves the magnitude of every mode at any fixed Gaussian width and cutoff. On each leg the transfer is exactly $e^{i\gamma C_W}$, and on a word it is $e^{i\gamma\sum C_W}$. Thus a specified position-dependent phase interaction implements the logarithmic shift without detecting joins or measuring each word's total elapsed time. The finite same-endpoint return constructions give dense relative settings under this probe model. The polynomial is constructed from the fixed seam geometry. Its realization by an existing physical detector remains open.
+
+A single fixed real-analytic field cannot realize the same calibrated law across an open interval of starting phases. Keep the literal gate of type $a_2(t)=t^2/(1+t^2)$ on that interval. Its short-arc integral against such a field is real analytic in $t$ on $(0,1)$: the endpoints and the short arc interpolation depend analytically on $t$, and the angles stay strictly between zero and $\pi/2$. Equality on an open subinterval would extend to the whole interval. As $t$ tends to zero, $-K\log a_2(t)$ diverges while the arc duration stays bounded by $\pi/(2v)$ and the field is bounded on the sphere. Thus the constructed analytic field is specific to its geometric calibration.
