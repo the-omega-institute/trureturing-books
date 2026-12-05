@@ -417,8 +417,10 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 
 平方读数抹去了单位列的符号。对平方长 $7884$ 的四根已知列，这会改变补全所需的数域。取保留率 $97/195$，指定这四列的六个非对角平方读数中的任意五个。数域次数均相对于 $\mathbf Q$，槽位保留标号。[五地址的恢复条件](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-partial-address-hasse)
 
-::: {.proposition #prop-seven-slot-completion-fields title="五个读数决定的补全数域次数" status="written-proof" proof="pf-seven-slot-completion-fields" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7429981237 and 7430226085" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
+::: {.proposition #prop-seven-slot-completion-fields title="五个读数决定的补全数域次数" status="written-proof" proof="pf-seven-slot-completion-fields" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7429981237 and 7430226085. Issue 7798, comment 7439074889" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
 整张概率表的最小定义域次数为二。有一张达到此界的表，$64$ 个有向地址中恰有 $20$ 个无理，实现它的固定态系数生成八阶二面体扩张。固定原来的四列及行列式符号，次数至多二的补全总共只有有限个，而全实循环四次域上的补全在每个实连通分量中稠密。使补全稠密的最小次数上界因此为四。固定一个显式实二次域，也能在这四列的整个实概率表族中稠密地取表，并同时使全部十五条可变边无理、对应的固定态系数生成八次数域。
+
+固定这四根原锚及其带号 Gram 配置，保持原实谱，令 $L=\mathbf Q(Y_{ij}:1\le i,j\le 8)$。所有代数概率表的 $[L:\mathbf Q]$ 恰为全部正偶数。对每个这样的 $n$，可使 $L$ 为全实 $n$ 次域、正规闭包群为 $S_n$，并使 $34$ 个有向地址有理，其余 $30$ 个地址各自生成 $L$。
 :::
 
 ::: {.proof #pf-seven-slot-completion-fields}
@@ -431,6 +433,10 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 上述十六重覆盖的七个惯性元素互异，每个非平凡甲板变换至多固定八点。若亏格十三曲线有亏格零或一的二重商，其对合由 Castelnuovo–Severi 界唯一，且由 Riemann–Hurwitz 有 $28$ 或 $24$ 个不动点。因此它与甲板群交换且不属于甲板群，$(C_2)^4$ 必忠实作用在商上。亏格零与一的几何自同构群所容纳的初等阿贝尔二群秩分别至多二与三。故曲线既非超椭圆也非双椭圆，Harris–Silverman 的定理给出全部次数至多二的点有限。此例是否有个别二次补全仍开放。[Harris–Silverman，推论 3](https://doi.org/10.1090/S0002-9939-1991-1055774-0)
 
 最后固定 $F=\mathbf Q(\sqrt{497238132889})$。有序射影方向组成亏格一曲线 $W$，上面的二次表示例给出一点 $P\in W(F)$。其雅可比簇 $E_0$ 的有理秩为一，故 $P+E_0(\mathbf Q)$ 与交换末两线所得的轨道在两个实圆上分别稠密。十五个可变边函数均为八次映射，$E_0(F)$ 又无非零二挠，故非零平移 $\sigma P-P$ 不能保持任何一个函数，其中 $\sigma$ 为 $F$ 的共轭。每条轨道仅有有限多个点使某一边有理。单位化至多需开出两根向量长度的平方根，若所得扩张对 $F$ 次数至多二，便给出 $Y$ 在 $F$ 上的低次点，前段定理保证这类点总共有限。其余概率表有三十个无理有向读数，固定态由锚列恢复，系数域对 $\mathbf Q$ 次数为八。[固定二次域中的稠密性与十五个函数的次数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430226085)
+
+整表域若为奇次数，任选两条使用不同锚与不同余线的混合边，它们的读数生成的域也为奇次数。这时两读数在像曲线上唯一提升，而原方向曲线的非零周期二挠子类在奇次扩张上仍非零。因此整表的有限次数必须为偶数。[双读数的奇次障碍](#prop-seven-slot-four-cycle-rational-table)
+
+反过来，第一条余线给出到有理圆锥的二覆盖 $\pi:W\to\mathbf P^1$。对 $n=2d\ge4$，用次数 $n$ 的线丛 $\pi^*\mathcal O(d)$ 将曲线嵌入射影空间。从一个实可行开区间取 $d$ 个不同的二点纤维就给全实横截超平面。过两个相异点的超平面构成射影空间丛，单值群二重传递。一般切超平面只有一个简单切点，给出换位，故群为 $S_n$。十五个变动边函数都非常值，每个函数的相异等值点对至多成一维族，一般超平面可同时避开它们。Hilbert 不可约性与实逼近给全实 $n$ 次点，每条变动边的 $n$ 个共轭值互异。若 $n=2$，用秩一 Jacobian 的有理点平移共轭二覆盖对合，使其避开保持任一读数的有限个自同构，再作同样的实特化。八个对角、空槽的十四个非对角地址和原锚之间的十二个地址合计 $34$ 项，每条变动边贡献两个方向。[全部偶次整表的构造](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7439074889)
 :::
 
 回到谱隙 $7/45$ 的七槽分支，固定原四列与第八个空槽。十五条可变边分成三组。每条待补方向负责它到四锚的四条边，以及另外两条待补方向之间的一条边。
