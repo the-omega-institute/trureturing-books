@@ -166,3 +166,30 @@ $$
 $$
 [Optimal fixed reference and joint measurement](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431033137)
 :::
+
+## Can wrong reports still certify eight-qubit entanglement?
+
+Use seven identical cube-vertex signals and eight fixed reference qubits, all subject to one unknown rotation. Choose the vertex uniformly and independently of the reference, and compare the report with its known preparation label. Write $C,W$ for the probabilities of a correct and a wrong report per **attempted trial**. Abstentions count in the denominator. A biseparable state is a mixture of product states across bipartitions, with the cut allowed to vary between terms.
+
+::: {.theorem #thm-klein64-robust-reference title="Error-tolerant eight-qubit reference witness" status="written-proof" proof="pf-klein64-robust-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Error-tolerant eight-qubit reference witness" request="https://github.com/the-omega-institute/trureturing-requests/issues/1555"}
+For the calibrated rotation-invariant reader below, every biseparable reference satisfies
+$$
+\sqrt C\ \le\ \sqrt{\frac5{198}\frac{179}{264}}+\frac14\sqrt{150W}.
+$$
+Thus $C\ge1/40$ and $W\le1/20000$ suffice to certify genuine eight-qubit entanglement.
+:::
+
+::: {.proof #pf-klein64-robust-reference}
+Let $P_j$ project onto total reference spin $j$, $Q=P_3+P_4$ and $T=P_3+P_4/3$. The isometry $D_v$ puts a free qubit in port $v$ and prepares a normalized spin-$7/2$ singlet between the signals and the symmetric power of the other seven reference ports. Measure the ranges of $\sqrt2\,TD_v$ and abstain on their complement. These are eight isometries with orthogonal ranges. Indeed, averaging the free qubit leaves reference marginal $I_2/2\otimes I_8/8$, so $D_v$ has weight $9/16$ in spin four. Its spin-four component is independent of $v$. The spin-three components point along the eight mean-zero one-versus-rest port directions, with mutual inner products $-1/7$ after normalization. Applying $T$ gives the asserted orthogonality. Singlet contraction at input vertex $i$ gives the reference effect for report $v$,
+$$
+E_{iv}=\tfrac14 T\bigl(I_v\otimes (|\psi_i^\perp\rangle\langle\psi_i^\perp|)^{\otimes7}\bigr)T .
+$$
+
+Set $\phi=\bigotimes_v\psi_v$, normalize $(3P_4+P_3)\phi$ to obtain $\eta$, and write $P=|\eta\rangle\langle\eta|$. On this token the reader makes no errors and succeeds with $p=5/198$. Put $A=\sum_v E_{vv}/8$ and $B=\sum_{i\ne v}E_{iv}/8$. Both are supported on $Q$. In the correct effect, the vectors $h_v\otimes(\psi_v^\perp)^{\otimes7}$ give a block Gram matrix whose off-diagonal operator norms sum in each row to $3(2/3)^3+3(1/3)^3=1$. The diagonal blocks are identities, hence the norm is at most two. Including the averaging factor gives $A\le Q/16$.
+
+Exact arithmetic gives $B\ge(Q-P)/150$. To reproduce the computation, take the nine weight indicators of eight-bit strings together with the seven coordinate differences $b_j-b_8$ restricted to each weight $1,\dots,7$ as a 58-column basis $L$ for $Q$. The matrix $(L^*L)^{-1}L^*BL$ has a simple zero eigenvalue. For every other positive-leading factor $f$ of its characteristic polynomial, every coefficient of $(-1)^{\deg f}f(1/150-z)$ is positive, so its nonzero eigenvalues exceed $1/150$. Across the eight singleton cuts of $\eta$, the Schmidt weights are $179/264,85/264$. For the remaining 119 unordered cuts, reshape the amplitudes as a matrix $X$. The maximum of $\operatorname{tr}[(XX^*)^2]$ is $251641/633600<(179/264)^2$. Hence the largest Schmidt weight across any cut is $179/264$. [Matrix construction, factors and cut certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431835203)
+
+Write $F=\langle\eta|\rho|\eta\rangle$. Split $\sqrt A\sqrt\rho$ over $P$ and $Q-P$ and take Hilbert–Schmidt norms to obtain $\sqrt C\le\sqrt{pF}+\sqrt{150W}/4$. Biseparability bounds $F$ by the largest Schmidt weight above, proving the result. At $W=1/20000$ the biseparable upper bound on $C$ is below $0.023257$. [Reader construction and error bound](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431811556)
+:::
+
+**Finite counts.** For this reader one can test the null that every conditional reference state is biseparable, even if preparations depend on past records. Conditional on the past, the new vertex must still be uniform and independent of the reference. Score a correct report, a wrong report and an abstention by $1,-50,0$. Completing the square in $\sqrt W$ gives a conditional mean score of at most $\beta=895/42471$. If $n_C,n_W$ are the correct and wrong counts through trial $n$, then $E_n=(101/100)^{n_C}(1/2)^{n_W}/(1+\beta/100)^n$ is a nonnegative supermartingale starting at one. Each multiplicative factor has conditional mean at most one, so the probability of ever crossing $1/\alpha$ is at most $\alpha$. For example, a hypothetical record of at least 25,000 correct reports and at most 20 wrong reports in one million attempts gives an anytime-valid $p$-value at most $3.14\times10^{-11}$ with these prespecified factors. [Sequential test and stopping bound](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431846774)
