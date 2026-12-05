@@ -469,6 +469,35 @@ This payload is a rational approximation with an exact rank label. If a consumer
 
 Every label of (1) has positive mass in (2), so the support is infinite. If a deterministic bound $D$ on fair-bit queries existed for an exact sampler, there would be at most $2^D$ full bit-prefix possibilities; deterministic computation on those possibilities could produce only finitely many labels. This contradicts the infinite positive support. Over a finite alphabet there are only finitely many strings of bounded length, so no injective occurrence code has a deterministic finite length cap. A deterministic finite bound on ordinary bit/output-machine steps bounds both queried bits and printed symbols, and gives the same contradiction. These are worst-case impossibilities in the declared machine models. They do not conflict with (3), finite expected compact length, or almost-sure termination.
 
+<a id="ou-variable-depth-phase-sampling"></a>
+
+**How many 64-way frames does it take to draw an exact rational rotor?** At each throat restart, draw a fresh address independently and uniformly from the 64 possibilities. The decoder uses only the addresses read so far to decide whether to output a phase or draw another frame. This gives a probabilistic model for the cost of restarting. Successive subdivisions along a single spatial direction require their own measurement of address correlations. [Cross-frame observations in the Octarcon](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435451411)
+
+::: {.proposition #prop-ou-variable-depth-phase-sampling title="Minimum mean number of independent uniform frames for a rational phase preparation" status="written-proof" proof="pf-ou-variable-depth-phase-sampling" source="Issue #6142, comment 7435451411" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1591"}
+With independent uniform 64-way addresses as its sole randomness, a deterministic decoder with a fixed maximum depth cannot produce a law on rational planar unit rotors with vanishing fourth complex moment. Consider the specified ten-phase preparation with probabilities $n_i/2304$, whose multiplicities in order are
+
+$$
+ (358,288,204,204,300,300,225,225,100,100).
+$$
+
+If the decoder can stop according to the addresses already read, it can sample this preparation exactly and terminate almost surely. Its least possible expected number of frames is $4351/4032$.
+:::
+
+::: {.proof #pf-ou-variable-depth-phase-sampling}
+If the decoder reads at most $d$ frames, pad every terminal prefix to depth $d$ and give its descendants the same output. The result is a table of $64^d$ equally likely addresses. Vanishing of the fourth complex moment of an equal-weight rational circle table forces its length to be divisible by $2304$, while $9$ does not divide $64^d$. [Phase table and divisibility proof](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435175145)
+
+Put $p_i=n_i/2304$. Each prefix of depth $d$ has probability $64^{-d}$. At most $\lfloor64^dp_i\rfloor$ prefixes can already have returned $i$ without exceeding its target probability. Thus at least $r_d=64^d-\sum_i\lfloor64^dp_i\rfloor$ prefixes remain undecided. To attain all these bounds simultaneously, give $\lfloor64^{d+1}p_i\rfloor-64\lfloor64^dp_i\rfloor$ children of undecided prefixes to output $i$. These counts are nonnegative and sum to $64r_d-r_{d+1}$, so each allocation fits. The probability assigned to each $i$ tends to $p_i$. Since $r_d<10$, the probability of running forever vanishes.
+
+Taking the floors gives $r_0=1,r_1=5,r_2=4$. For $d\ge2$, $64^d$ is zero modulo $256$ and one modulo $9$, so it has the same residue modulo $2304$ at every such depth. Hence $r_d$ stays at four. Summing the probabilities of requiring another frame gives
+
+$$
+ \mathbb E T_{\min}=1+\frac5{64}+\frac4{64^2}\frac{64}{63}
+ =\frac{4351}{4032}.
+$$
+
+On the first draw this decoder settles 59 of the 64 addresses. After the second, only four of the 4096 prefixes require another draw.
+:::
+
 ## 7. Actual-law cost separation and the remaining cost obligations
 
 <a id="ou-zero-occurrence-costs"></a>
