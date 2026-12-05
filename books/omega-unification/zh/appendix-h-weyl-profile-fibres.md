@@ -448,3 +448,7 @@ $$
   六类范围及推进边界见 [H.4.2–H.4.5](appendix-h-weyl-observer-spectrum.md#sec-ou-apph-weyl-range)，
   实电磁重建见 [H.4.7](appendix-h-weyl-observer-spectrum.md#sec-ou-apph-weyl-real-reconstruction)，
   独立几何系数及其完整证明见 [H.3](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-vacuum-causal-diamond)。
+
+逐点纤维确定后，还可问相位能否随位置光滑变化。
+[H.6](appendix-h-weyl-relative-phases.md#sec-ou-apph-weyl-relative-phases)在额外给定的光滑洛伦兹背景与无源自对偶方程下，
+比较两个已满足方程且剖面相同的候选场，给出实湮灭子、局部可积性、全局周期与零边界的完整条件。

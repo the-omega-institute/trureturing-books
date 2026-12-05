@@ -10,7 +10,9 @@
 [H.3](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-vacuum-causal-diamond)先在光滑 Ricci 平坦、因果凸且正规凸的邻域中，以完整固有时求固定观察者的局部体积系数。
 [H.4](appendix-h-weyl-observer-spectrum.md#sec-ou-apph-weyl-observer-spectrum)随后固定一个有定向的切空间与 Weyl 张量，求所有观察者的加权潮汐读数、下确界及全部取等者；
 [H.5](appendix-h-weyl-profile-fibres.md#sec-ou-apph-weyl-profile-fibres)保留观察者标签，回答整个系数函数究竟确定哪些张量。
-这三节采用书面论证（`ARGUED`）；将后两节的代数比较用于体积时，先逐个观察者取 H.3 的小尺度极限，再变化观察者。
+[H.6](appendix-h-weyl-relative-phases.md#sec-ou-apph-weyl-relative-phases)再在额外给定的光滑洛伦兹背景与无源方程下，
+确定两个同剖面候选场的光滑相对相位，包括 N 型自由、全局周期与零边界。
+这四节采用书面论证（`ARGUED`）；将 H.4、H.5 的代数比较用于体积时，先逐个观察者取 H.3 的小尺度极限，再变化观察者。
 全书仍保持 **4/4 模型见证、0/4 第一性原理推导**。
 
 ## H.0 分节总览与正文衔接 {#sec-ou-apph-index}
@@ -22,5 +24,6 @@
 | **H.3** | [真空小因果菱形的潮汐体积系数](appendix-h-vacuum-causal-diamond.md) | 固定观察者的完整局部推导、电磁 Weyl 平方项与精确几何标定 | [第十五章](ch15-unified-verdict-and-open-roadmap.md)的局部体积检验；光滑 Ricci 平坦几何 |
 | **H.4** | [加权 Weyl 潮汐读数的观察者谱](appendix-h-weyl-observer-spectrum.md) | 六类 Petrov 取值域、全部极小者、推进边界与实电磁重构 | H.3 系数的点态代数比较；主观察者与 Bel–Robinson 密度 |
 | **H.5** | [带标签 Weyl 观察者剖面的精确张量纤维](appendix-h-weyl-profile-fibres.md) | 剖面提取、统一唯一性证明、二元／四元／圆／单点纤维与对偶相位 | H.4 的带标签逆问题；在 H.3 假设下逐观察者取极限 |
+| **H.6** | [无源 Weyl 候选场的光滑相对相位](appendix-h-weyl-relative-phases.md) | 全类型实湮灭子、相位乘积法则、N 型可积性、全局周期与光滑场例 | H.5 的光滑场比较；洛伦兹背景与无源方程为额外假设 |
 
 与引力相关的诱导牛顿常数、热核紫外抵消与暗能量真空歧义，请对照 [第十一章](ch11-induced-gravity-and-dark-energy.md) 与 [附录 F](appendix-f.md)。

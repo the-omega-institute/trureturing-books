@@ -423,3 +423,8 @@ give the six ranges and boost boundaries;
 [H.4.7](appendix-h-weyl-observer-spectrum.md#sec-ou-apph-weyl-real-reconstruction) proves the real electric–magnetic
 reconstruction; [H.3](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-vacuum-causal-diamond) gives the separate
 geometric coefficient and its full proof.
+
+With the pointwise fibre determined, one can ask whether its phase can vary smoothly with position.
+[H.6](appendix-h-weyl-relative-phases.md#sec-ou-apph-weyl-relative-phases) compares two already source-free
+equal-profile candidates on an additionally stipulated smooth Lorentzian background, giving the complete real
+annihilator, local integrability, global period and zero-boundary conditions for their relative phase.
