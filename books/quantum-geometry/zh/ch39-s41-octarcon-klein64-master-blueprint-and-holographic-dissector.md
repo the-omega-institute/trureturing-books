@@ -225,6 +225,16 @@ $$
 
 固定一个标号并要求 $9\mid q_i(t)$，还可让末零数随深度 $t$ 增长。对几乎每个根方向，末 $\lceil\sqrt{t\ln t}\rceil$ 个四进位都是零且满足该整除条件的深度有无穷多个；改为 $\lceil\sqrt t\,\ln t\rceil$ 个末零，两项条件都满足的深度只有有限多个。[增长阈值的级数判据](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7420929781)
 
+这条末零串判据也限制了观察三条射线所需的时间。对同一次方向测量，记 $m_i(t)$ 为第 $i$ 个标号在第 $t$ 帧的地址沿补零射线所取的最低 Robin 余量。三个 $m_i(t)$ 除以 $C\ln(t\ln64)$ 都趋于 $1$，其中 $C=e^\gamma$。要看出它们的差别，记录
+
+$$
+U_i(t)=\frac{C\ln(t\ln64)-m_i(t)}{C\ln\ln t},\qquad i=0,1,2,\quad t\ge3.
+$$
+
+预先给定非减整数窗宽 $1\le w(T)\le T$，观察 $T$ 至 $T+w(T)$ 的所有三元组。对几乎每个根方向，当 $\sum_{T\ge3}w(T)^{-2}$ 收敛时，这些读数与集合 $\{u\in[0,1]^3:\min_i u_i\le8/9\}$ 的 Hausdorff 距离随 $T\to\infty$ 趋零。每个充分晚的窗口都能在给定误差内看到 $(1,1,8/9)$。模九不变量使至少一个地址至多含一个因子 $3$，给出 $8/9$ 的上界。当级数发散时，存在一列窗口，其中三个坐标在整个窗口内同时趋零。在长同角串的入口选定三个余数，可以使三个地址都避开任意预先给定的有限批大于 $3$ 的素数。允许集合包含 $(1,0,0)$，故按最大坐标距离计算的 Hausdorff 距离的上极限恰为 $1$。
+
+取 $w(T)=\lceil T^\beta\rceil$，$0\le\beta\le1$，每个充分晚的窗口能以任意给定精度看到整个集合，当且仅当 $\beta>1/2$。在临界的对数尺度，取 $w(T)=\lceil\sqrt{T\ln T}(\ln\ln T)^a\rceil$（从充分大的 $T$ 开始），相应条件恰为 $a>1/2$。[幂窗证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427144994) · [一般窗宽的级数判据](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427186340) · [三个坐标同时趋零](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427355680)
+
 蓝图的末门还给出一个无条件的算术筛。若写完这帧的整数 $m=64q+g>5040$ 具有非正 Robin 余量，则末门必须为 $21$，且入门偏移 $c=0$。确实，$g\ne0$ 时 $m$ 中因子 $2$ 的指数至多为 $5$；$g=0$ 而 $c\ne0$ 时，前缀最后一次选择的角是 $1$ 或 $2$，其后只可能选中央 $3$，所以 $q$ 中因子 $2$ 的指数至多为 $1$，$m$ 中至多为 $7$。Hertlein 对指数至多 $19$ 的整数已证明 Robin 严格不等式，剩余情形只有从 $c=0$ 写 $111_4$。同一文献界还要求非正端点末尾至少有十个四进零；第一次选角 $0$ 后偏移归零，故末三个完整蓝图帧必为 $21\mid21\mid21$。实际触发严格负停机仍需对端点的余量给出负上界。[Hertlein，定理 1](https://math.colgate.edu/~integers/s71/s71.pdf) · [末门筛的量词与证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410945139)
 
 从哨兵 $1$、偏移 $0$ 开始，重复任意至多五帧的蓝图词。在任意一帧截断，再接任意多个算术零门，每个大于 $5040$ 的端点都严格满足 Robin 不等式。只看原始地址时，可以用末尾的 $21\mid21\mid21$ 缩小范围，四、五帧分别只须考察 $253$ 与 $20{,}161$ 个带起点的词。要证明整条射线上的结论，需要补零后仍然有效的奇因子。[原始端点计数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7411493936) · [短周期的奇素数轨道核验](https://github.com/the-omega-institute/trureturing-experiments/blob/a1f3c66b2a04cd6e06a66bf3ae6d194184de2b1b/experiments/quantum-geometry/replay/robin-blueprint-period-sieve.py)
@@ -629,6 +639,8 @@ $$
 
    保留系数为正时，可达坐标是闭椭圆区域内的有理点，含椭圆边界上的有理点。完全退相干时，可达坐标是 $X=0$ 上闭线段的有理点，含两个端点 $Z=\pm1$。[`two_sheet_reachability`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability)
 
+   用有理秩一投影制备时，若 $r>0$，深度 $n$ 的输出要求 $1-(X/r^n)^2-Z^2$ 是三个有理数的平方和。若 $r=0$，则线段 $X=0$、$-1\le Z\le1$ 上的每个有理点均可达。见 [@prop-ch39-klein64-rational-pure-reachability]。
+
    **把一拍接在这个信道后面。**（`MODEL` / 手工推导）$\mathcal P_n$ 只走信道，回路没有闭合；每步之后再施 $\Theta$，闭合在哪里要看门标签留不留。丢掉标签时，一拍之后的态恰是两叶上的一个 $2\times2$ 态与叶内完全混合的乘积，此后就是两个槽的一拍，只多一次换叶：$a\ne\tfrac12$ 时纯度趋于 $\tfrac14$，$\eta>0$ 时权重整个落到较重的一叶并逐拍换叶；$a=\tfrac12$ 时，若 $c\ne0$ 且 $\eta<\tfrac12$，留下带跨叶相干的闭合帧，跨叶块的迹收敛到 $\pm\sqrt{1-2\eta}/\bigl(2(1-\eta)\bigr)$，纯度趋于 $\tfrac18+\tfrac{1-2\eta}{8(1-\eta)^2}$，否则回到视界。例如 $\eta=\tfrac38$ 时，等幅同相的那个纯态的纯度不再趋于 $\tfrac18$，而是趋于 $\tfrac{41}{200}$。保留标签时，六十四个门把二十四胞的顶点互换，从单叶基向量出发的态始终是叶内平谱与一个顶点纯态的混合，只带一个极化参数；$1-\eta<2^{-3/2}$（$\eta>0.646\ldots$）时，权重在一叶的任何态几乎必然落到平谱的一叶，与丢掉标签的归宿相同，$2^{-3/2}<1-\eta<1$ 时这个极化几乎必然不收敛。[推导见附录 J.5](appendix-j-s05-klein64-two-sheet-beat.md)
 
    **一步纯度需要多少种门？**（手工推导）在 $64$ 个地址上取固定的概率分布，要求同一分布对每个有理实密度矩阵都给出上述 $\mathcal P_1$。令 $E$ 将输出 $\rho'$ 的每个四阶块 $X$ 替换为 $\operatorname{Tr}(X)I_4/4$。这是 Frobenius 内积下的正交投影。各块的迹经换叶、$J$ 和退相干后的值与选门无关，故 $E\rho'$ 就是均匀选门的输出。实际纯度比 $\mathcal P_1$ 恰好多出 $\|\rho'-E\rho'\|_F^2$。
@@ -649,6 +661,41 @@ $$
 
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="coupled-metric-horizon-and-theta-voucher-flow" height="540"}
 **耦合度规弯曲、视界 $\frac{1}{8}$ 无奇点回流与 $\theta^*$ 能量借用凭证实验卡（`coupled-metric-horizon-and-theta-voucher-flow`）。** 三维舞台联动开启外凸网格与克莱因喉道图层并施加子午剖切面，剖开展示内部鱼眼喉口、`[1:1:1]` 角插槽与 $\theta^*$ 本源核：拖动舞台琥珀色手柄在耦合参数 $(\eta = 1,\; \nu = 1/2,\; v = 1/4)$ 与穿喉税 $\tau_{\mathrm{tax}} = 1/8$ 下，同屏读出路径圆守恒 $(\dot{\tau}, R) = (3/5, 4/5)$（$3^2 + 4^2 = 5^2$）、视界纯度防火墙 $\mathcal{P}(1) = 1/8 = \varepsilon_{\mathrm{self}}$ 与饱和熵 $S_\Omega(1) = 7/8$，以及凭证冲减后子层熵 $S_{\mathrm{low}} = 7/8 - 1/4 = 5/8$、母层记账 $S_{\mathrm{up}} = 1/4 + 1/8 = 3/8$ 与净穿喉税 $\Delta S_{\mathrm{tot}} = +1/8 > 0$（蓝色 `LEAN ✓ · 无公理` 锚定 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 与 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)，绿色 `LEAN ✓` 锚定 [`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) 与 [`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）。
+:::
+
+固定双叶信道的保留因子后，制备方式决定哪些输出能够精确到达。这里的有理纯态是矩阵元素为有理数的秩一正交投影。它可以由非零有理向量生成，归一化后的单位振幅则可能含有根式。例如，两叶首坐标等幅同相时，投影的非零元素都是 $1/2$，单位向量的非零振幅是 $1/\sqrt{2}$。
+
+::: {.proposition #prop-ch39-klein64-rational-pure-reachability title="双叶信道的有理纯态可达域" status="written-proof" proof="pf-ch39-klein64-rational-pure-reachability" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, rational pure-state preparations" request="https://github.com/the-omega-institute/trureturing-requests/issues/1514"}
+记两叶的二阶边际为 $S(x,z)=\tfrac12\begin{pmatrix}1+z&x\\x&1-z\end{pmatrix}$。对有理数 $x,z$，$S(x,z)$ 是某个有理纯态的部分迹，当且仅当 $1-x^2-z^2$ 是三个有理数的平方和。
+
+设 $r=1-\eta\in\mathbb Q\cap[0,1]$，深度 $n$ 为正整数。有理八阶矩阵 $N$ 是有理纯态经上述均匀双叶信道迭代 $n$ 步的输出，当且仅当存在 $X,Z\in\mathbb Q$，使 $N=S(X,Z)\otimes I_4/4$，且满足相应条件。
+
+- 若 $r>0$，则 $1-(X/r^n)^2-Z^2$ 是三个有理数的平方和。一般有理密度输入可以达到 $(X,Z)=(3r^n/4,0)$，有理纯态无法达到该点。
+- 若 $r=0$，则 $X=0$ 且 $-1\le Z\le1$。整条有理竖直线段均可达。
+:::
+
+::: {.proof #pf-ch39-klein64-rational-pure-reachability}
+将一个非零有理八向量按两叶分成 $v,w$ 两个四维分量，合记为列向量 $u$。将 $v,w$ 视为有理四元数，记 $d=|v|^2+|w|^2$，对应的投影为 $uu^\top/d$。反过来，有理秩一正交投影的任一非零列都是张成其像的有理向量，由它按同一公式即可恢复原投影。
+
+取 $p=w\bar v$，其标量部 $\operatorname{Re}p$ 等于两叶向量的内积。对四阶块取迹，得到 $x=2\operatorname{Re}p/d$、$z=(|v|^2-|w|^2)/d$。由四元数范数的乘法性 $|p|^2=|v|^2|w|^2$，得到
+
+$$
+1-x^2-z^2=\sum_{j=1}^3\left(\frac{2\operatorname{Im}_j p}{d}\right)^2,
+$$
+
+其中 $\operatorname{Im}_j p$ 是虚部的第 $j$ 个坐标。反过来，若 $1-x^2-z^2=b_1^2+b_2^2+b_3^2$ 且 $z>-1$，取 $v=(1+z,0,0,0)$、$w=(x,b_1,b_2,b_3)$。此时 $|w|^2=1-z^2$，所以 $d=2(1+z)$，代回便得到 $S(x,z)$。北极 $(0,1)$ 可取 $v=1,w=0$，南极 $(0,-1)$ 可取 $v=0,w=1$。圆周上的有理点余量为零，均满足三平方条件。
+
+从第一步起，门平均将每个四阶块变成其迹乘以 $I_4/4$，后续操作保持这种标量块结构。每一步换叶使 $z$ 反号，退相干将 $x$ 乘以 $r$，因此第 $n$ 步的全矩阵为
+
+$$
+N=S(r^n x,(-1)^n z)\otimes I_4/4.
+$$
+
+当 $r>0$ 时，由输出坐标唯一恢复 $x=X/r^n$、$z=(-1)^n Z$。输出 $(X,Z)=(3r^n/4,0)$ 对应缩放前的输入坐标 $(x,z)=(3/4,0)$，其差额 $1-x^2-z^2=7/16$ 必须是三个有理数的平方和。若成立，清除分母并约去公因子，便有本原整数解 $A^2+B^2+C^2=7D^2$，其中 $D>0$。若 $D$ 为奇数，三个模八属于 $\{0,1,4\}$ 的平方余数无法相加得到 $7$。若 $D$ 为偶数，等式模四迫使 $A,B,C$ 也全为偶数，与本原性矛盾。一般有理密度输入 $S(3/4,0)\otimes I_4/4$ 的边际正定，特征值为 $7/8$ 与 $1/8$，它经该信道恰好给出所需输出。
+
+当 $r=0$ 时，第 $n$ 步只能得到 $X=0$，而 $Z=(-1)^n z$，由部分迹的公式知 $|Z|\le1$。给定线段上的任一有理 $Z$，令 $z=(-1)^n Z$。若 $z>-1$，取 $v=1$，并选有理四元数 $w$ 使 $|w|^2=(1-z)/(1+z)$，则部分迹的纵坐标恰为 $z$。这样的 $w$ 总存在。把该非负有理数写成 $a/b$，其中 $a\ge0$、$b>0$ 为整数。由拉格朗日四平方定理，把 $ab$ 写成四个整数平方之和，再将这四个整数各除以 $b$，即得 $w$ 的坐标。若 $z=-1$，取 $v=0,w=1$。
+
+[原始书面证明](https://github.com/the-omega-institute/trureturing-books/issues/7637#issuecomment-7427450440)
 :::
 
 我们将整座八分弧元 $\mathcal{Q}_\Omega$（`Klein64`）的六层架构正式凝练为统一模型定义与全链路有理对账表：

@@ -73,6 +73,24 @@ $$q=1+(1-2p)u-p(1-p)u^2.$$
 
 后两列同取较大数，当且仅当七槽秩三有理等对角投影存在。$8/13$ 有两个不同的高根重数比例 $3/7,4/7$；$97/195$ 则有 $3/7$ 的两个不同谱隙。两种情形均多出 $2\cdot8\cdot2=32$ 个分支。
 
+### 哪些固定帧能给出有理的地址概率？
+
+保留率 $c$ 可以是任意实数 $0<c<1$。对固定帧 $R$，记捏合后的矩阵为 $S=D_cR$，$\tau=\operatorname{tr}(S^2)$。读数是有序地址的概率 $Y_{ij}=S_{ij}^2/\tau$。例如四个活跃槽取秩一投影 $P=J_4/4$（$J_4$ 为全一矩阵），其余四槽为空。在 $c=11/(16+4\sqrt2)$ 时，下述谱隙取 $v=\sqrt2$。四个对角地址各占 $2/11$，十二个非对角地址各占 $1/44$，其余地址概率为零。这张表全为有理数，而 $(c^{-1}-1)^2$ 无理，前面的保留率判据排除了此强度的所有有理相干固定帧。
+
+::: {.proposition #prop-klein64-rational-address-law title="带标号实固定分支上的有理地址律" status="written-proof" proof="pf-klein64-rational-address-law" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7427731551" request="https://github.com/the-omega-institute/trureturing-requests/issues/1517"}
+在每个最大非平谱等布居组上，写 $m$ 为槽数，$\delta>0$ 为各槽的布居，$P$ 为高谱投影，$p=\operatorname{rank}(P)/m$。以捏合后的谱隙 $v$ 为参数，则
+$$S_{\rm group}/\delta=I+v(P-pI),\qquad 0<v<1/p,\qquad c=\frac{1+p(1-p)v^2}{2+(1-2p)v}.$$
+一个带标号的实固定分支中存在 $64$ 项均为有理数的地址表，当且仅当每个这样的组都有 $v^2\in\mathbb Q$。
+:::
+
+::: {.proof #pf-klein64-rational-address-law}
+置 $K=v(P-pI)$、$B=p(1-p)v^2$。因 $P$ 为等对角投影，有 $K_{ii}=0$、$K^2=(1-2p)vK+BI$。固定条件 $R=S^2/\tau$ 的对角项给出 $\tau=\delta(1+B)$，整块因而满足 $(I+K)^2=(1+B)(I+K/c)$。比较 $K$ 的系数即得参数式，且 $c-pv=(1-pv)^2/[2+(1-2p)v]>0$ 保证逆捏合后的块为正。若概率表有理，行和 $\sum_jY_{ij}=R_{ii}=\delta$ 与对角地址 $Y_{ii}=\delta^2/\tau$ 给出有理的 $\delta,\tau$。于是 $B=\tau/\delta-1$ 以及 $v^2$ 都有理。
+
+反之，每个投影分支都可以使 $P_{ij}^2$ 全有理。秩一与余秩一时所有符号选择皆可。其余类型取下列单位紧标架的 Gram 矩阵乘以 $p$，并按需取补。平面偶数槽用重复标准基，奇数槽用一组正三角形再添若干组标准基，将第一个顶点置于第一坐标轴。七槽秩三用标准正交基和一个单位正四面体，其顶点的三个坐标均为 $\pm1/\sqrt3$。平衡型可用两组标准正交基，八槽秩三可选八阶 Walsh 矩阵中的三行构造投影。这些 Gram 元的平方全有理，所列高秩、非余秩一的投影空间各自道路连通。若 $v^2$ 有理，则每组按迹归一的块有捏合纯度 $(1+B)/m$，且其捏合矩阵的每个元素平方均为有理数。按各组捏合纯度的倒数分配质量并归一，所得 $\tau$ 与各地址概率均有理。平谱组在此取 $B=0$。[完整推导与投影见证](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427731551)
+:::
+
+半保留率的非零谱隙都是有理数，故 $50\,609$ 个实分支全都有有理读出。在 $c=97/195$ 时，逐一代入 $2\le m\le8$ 与 $1\le k<m$，只有 $(m,k)=(7,3)$ 通过平方谱隙检验，两个根为 $7/45$ 与 $7/52$。选择七槽支撑有八种方法，余槽可取空或平谱，于是恰有 $32$ 个相干分支和 $255$ 个对角分支有有理地址律。正交基与四面体之间的投影元绝对值为 $3/(7\sqrt3)$，已足以在这 $32$ 个分支上实现有理读出。分支中能否选到有理固定帧仍取决于七槽有理投影。
+
 ## 七槽秩三的对称限制
 
 ::: {.proposition #prop-klein64-seven-slot-hasse title="七槽秩三的三循环固定层" status="written-proof" proof="pf-klein64-seven-slot-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7424813453" request="https://github.com/the-omega-institute/trureturing-requests/issues/1483"}
@@ -116,4 +134,22 @@ Fano 平面有七条线，故 $35$ 个三元组中有 $28$ 个行列式模二已
 $$\sum_i\frac{s^2|e^{\mathsf T}v_i|^2}{\|Tv_i\|^2}=\frac73=\sum_i|e^{\mathsf T}v_i|^2.$$
 每个乘数 $s^2/\|Tv_i\|^2$ 至少为一，因此凡在 $W$ 上投影非零的列已属于 $W$。在 $W$ 上取紧性等式的迹，得其中有 $7\dim W/3$ 个槽，迫使 $W$ 的维数为三。所以 $T$ 是等距变换的标量倍数。前述镜面排除给出平凡射影稳定子；七线互异使带符号置换仅剩共同换号。[射影刚性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427539946)
 
+:::
+
+### 从一张七槽地址表能恢复多少个固定帧？
+
+逐槽换号会改变投影的非对角元，但地址表只记录其平方。在已知谱隙与布居的七槽组内，给出整张表等价于给出 $P$ 的逐项平方。不同的符号轨道何时也会产生同一张表？
+
+::: {.proposition #prop-seven-slot-squared-readout title="七槽平方读出的正规化与例外纤维" status="written-proof" proof="pf-seven-slot-squared-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7427999352 and 7427810027" request="https://github.com/the-omega-institute/trureturing-requests/issues/1519"}
+令 $Y$ 为 $X$ 在逐项平方下的像，$H=\{\pm1\}^7/\{\pm I\}$ 以对角换号共轭作用于 $X$。在 $\mathbb Q$ 上，$X/H$ 是 $Y$ 的正规化，一般几何纤维恰是一个 $64$ 点轨道。在 $c=97/195$ 的既定相干分支中，固定三个带标号的正交基槽，另四槽取同一正交变换作用下的正四面体。所得三维实读出族内，一张表的全部实固定帧原像可有 $64,128,384$ 个。有理表的每个原像生成同一个包含 $\sqrt3$ 的多二次域。其次数可取 $2,4,8$，每种次数的有理表都在这族中稠密。
+:::
+
+::: {.proof #pf-seven-slot-squared-readout}
+在代数闭包上，七个三维单位紧列的不可约簇通过归一化 Gram 映射满射到 $X$。在秩三投影的正交轨道上，对角线的微分关系对应与 $P$ 交换的对角矩阵。若该矩阵不是标量，$P$ 会分成真块，某块的秩就等于 $3m/7$，其中 $1\le m<7$。因此对角条件的微分秩为六，$X$ 光滑。相同的真块论证使非零相关图连通，$H$ 的作用自由。[紧框架簇的不可约性，定理 3.3](https://arxiv.org/abs/1812.10353)
+
+逐项平方是有限映射。若同一表的另一原像在 $(i,j)$ 处多出符号 $e_{ij}$，比较两式 $P^2=P$ 可知：对满足 $e_{ik}e_{kj}\ne e_{ij}$ 的中间槽 $k$，有 $\sum_kP_{ik}P_{kj}=0$。任一非空子集 $S$ 的这种子和都不恒为零，因为置换五个中间槽后取平均，得到 $(|S|/5)P_{ij}/7$。由不可约性，一般点同时避开所有这些零集及条目零集，此时 $e_{ij}=e_{1i}e_{1j}$，仅有逐槽换号。故 $X/H\to Y$ 有限且双有理；不变量环正规，给出所述正规化。[一般纤维证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427999352)
+
+在实族中，基槽间的零项强制任一原像仍有这组三基。其余四槽的帧算子为 $4I/3$，相应四阶投影的核由等模长向量张成，故换号后四槽为正四面体。令 $A\in O_3(\mathbb R)$ 给出其方位。对每行 $(a,b,e)$，四个跨组平方的 Hadamard 反演给出 $ab,ae,be$。三个坐标非零时，这些乘积唯一确定行直线；没有坐标轴行时至少两行满足此条件，从而确定第三行。恰有一条轴行时，另两行形成二阶正交块，只能同时交换剩余两列；两绝对值相等时，交换已等价于行换号。若三行都是轴，存在六种轴分配。于是换号轨道数分别可能为一、二、六，每个轨道恰有 $64$ 个矩阵。该有限纤维也给出像的实维数三；多轨道纤维对应 $Y$ 的非正规点。
+
+有理表决定每行的三个有理乘积。无轴行时，可写各行为 $r_i/\sqrt{d_i}$，其中 $r_i$ 有理且 $d_i=r_ir_i^{\mathsf T}$。此时所有原像的条目域均为 $K=\mathbb Q(\sqrt{3d_1},\sqrt{3d_2},\sqrt{3d_3})$，而 $d_1d_2d_3$ 是有理平方。轴行直接给出 $1/\sqrt3$；剩余二阶块至多再需两个有理数的平方根，由 $(a\pm b)^2=1\pm2ab$ 给出。三种次数的例子可取标准基、取行方向 $(1,1,0),(1,-1,0),(0,0,1)$，或取 $(1,2,0),(2,-1,1),(2,-1,-5)$，再各自归一。右乘稠密的有理正交矩阵使各组行方向保持有理且 $d_i$ 不变，在一般位置即实现相应次数的稠密读出。[纤维分类与定义域](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427810027)
 :::
