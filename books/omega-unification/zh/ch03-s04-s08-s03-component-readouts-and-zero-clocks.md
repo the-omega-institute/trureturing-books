@@ -394,46 +394,10 @@ $$
 
 <a id="mirror-quarter-short-time-clock-cutoff"></a>
 
-**四份参考比特能否在短时延下分辨两种时钟记忆？** `MODEL` 抛一枚公平硬币选出记忆律，再制备四个量子比特。时钟抽样 $\Gamma$ 将赤道相位定为 $\theta=t\Gamma$。记忆律 I 以概率 $1/3$ 让前三个时钟共用一次抽样，其余情形逐个独立抽样。记忆律 II 在三个比特对中等概率选取恰好一对共用抽样，剩余时钟独立重抽。第四个时钟复用第三个时钟的抽样。每次试验独立抽取四个比特共用的隐藏公平符号 $s\in\{-1,1\}$，以及固定可见度 $v\in(0,1]$。给定符号和时钟相位后，四个比特是乘积态，单比特态为
-
-$$
-\rho_{s,\theta}=\frac12\begin{pmatrix}1&sv e^{-i\theta}\\ sv e^{i\theta}&1\end{pmatrix}.
-$$
-
-两种律的两两边缘分布相同。对隐藏符号取平均后只保留偶数阶关联，所以前三个比特的平均态相同。下面比较联合测量，包括任意给定二分下各实验室内部的集体操作及实验室之间的经典通信，与四个比特完全分离的 POVM。读出的标签是时钟共用的制备方式。两条路线固有时是否相等，仍须由另一只时钟读出。
+**时延缩短时，四份参考比特能分辨什么？** `MODEL` 沿用[四比特时钟共用实验](#prop-ou-clock-sharing-separable)，第四个时钟复用第三次抽样。可见度 $0<v\le1$ 在整个实验中固定。每次试验独立抽取一个公平隐藏符号，由四个比特共用。记 $P_{\rm joint}$ 为联合测量所能达到的最大成功率，每一种两实验室分割都有协议达到该值。记 $P_{\rm sep}$ 为四个位点采用完全可分测量时的最大成功率。所辨别的标签是时钟的共用方式。
 
 ::: {.proposition #prop-ou-short-time-clock-cutoff title="短时二分优势与移动截断边界" status="written-proof" proof="pf-ou-short-time-clock-cutoff" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7434740119 and request #1583, comment 7434784686" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
-对称时钟律的特征函数记为 $F(u)=\mathbb E\cos(u\Gamma)$，并令
-$c=F(t),\ e=F(2t),\ f=F(3t),\ g=F(4t)$。定义
-
-$$
-A=(1-e)(1+e-2c^2),\qquad
-B=c(2ce-c-f),\qquad
-C=g-e^2-2cf+2c^2e.
-$$
-
-再令
-
-$$
-G=|A|+2|B|+|C|.
-$$
-
-任意联合测量，以及任意给定二分下允许两实验室内部集体操作并相互经典通信的协议，其最优成功率都是
-
-$$
-P_{\rm joint}=\frac12+\frac{v^4G}{96}.
-$$
-
-四个比特完全分离的 POVM 的精确最优值为
-
-$$
-P_{\rm sep}=\frac12+\frac{v^4L_{\rm opt}}{96},
-\qquad
-L_{\rm opt}=\max_{-1\le r\le1}
-\left[\sqrt{A^2+B^2+2ABr}+\sqrt{B^2+C^2+2BCr}\right].
-$$
-
-两种最优值相等，当且仅当 $B=0$ 或 $AC\ge0$。
+前述[四比特判别命题](#prop-ou-clock-sharing-separable)给出 $P_{\rm joint}-P_{\rm sep}=v^4(G-L_{\rm opt})/96$。其中 $A,B,C$ 由 $F(t),F(2t),F(3t),F(4t)$ 决定。下文的 $C_H$ 将同一公式应用于重新归一后的截断时钟。
 
 对完整的成对零点钟，正纵标按重数计数，权重为 $2/((1+\gamma^2)Z)$，其中 $Z=\xi'(3/2)/\xi(3/2)$。当 $t\downarrow0$ 时，
 
@@ -461,7 +425,7 @@ $$
 :::
 
 ::: {.proof #pf-ou-short-time-clock-cutoff}
-四比特计算将每个计算基字与其互补字配对。隐藏符号消去奇数汉明距离的项，相同的两两边缘分布消去距离为二的项。密度矩阵之差在各互补块的非对角元为 $v^4(A,B,B,C)/48$，每块对应一项。取迹范数即得 $P_{\rm joint}$。任意二分下，各室投影到局部互补字平面可保留这些相干项，再对两个逻辑比特作赤道奇偶测量即可达到联合最优值。对完全可分效应，乘积态上界归结为在单位复数 $x,y$ 上最大化 $|A+B(x+y)+Cxy|$，赤道乘积基可达到此界。先对 $y$ 取最大，令 $r=\operatorname{Re}x$，即得两个平方根。若 $B\ne0$ 且 $AC<0$，两项分别在 $[-1,1]$ 的相反端点达到各自的最大值。其余情形有一个共同的最优端点。[原四比特证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434628734)
+沿用[四比特命题](#prop-ou-clock-sharing-separable)的互补字块证明和成功率判据。两个最优成功率相等的充要条件是 $B=0$ 或 $AC\ge0$。
 
 对完整时钟，使用书中[已发表的临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)以及[黎曼--冯·曼戈尔特零点计数](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)。由已发表的宽度一展开，对每个固定正整数 $k$，存在与 $k$ 无关的常数 $b$，使
 

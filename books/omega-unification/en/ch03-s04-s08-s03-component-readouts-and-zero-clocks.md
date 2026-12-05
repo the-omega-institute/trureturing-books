@@ -405,46 +405,10 @@ Indeed, $\gamma^2/(1+\gamma^2)=1-1/(1+\gamma^2)$ gives $\mathbb E_H\gamma^2=2N(H
 
 <a id="mirror-quarter-short-time-clock-cutoff"></a>
 
-**Can four reference bits distinguish two clock memories when the delay is short?** `MODEL` Flip a fair coin to choose a memory law, then prepare four qubits. A clock draw $\Gamma$ sets the equatorial phase $\theta=t\Gamma$. Under law I, the first three clocks share one draw with probability $1/3$ and otherwise are drawn independently. Under law II, exactly one of the three pairs is chosen uniformly to share a draw and the remaining clock is redrawn independently. The fourth clock reuses the draw of the third bit. Every trial has one independently drawn, hidden fair sign $s\in\{-1,1\}$, fixed across the four bits, and a fixed visibility $v\in(0,1]$. Conditional on the sign and clock phases, the four qubits are a product, with one-bit state
-
-$$
-\rho_{s,\theta}=\frac12\begin{pmatrix}1&sv e^{-i\theta}\\ sv e^{i\theta}&1\end{pmatrix}.
-$$
-
-The two laws have identical pair marginals. Averaging over the hidden sign leaves only even-order correlations, so the first three bits give identical states. The experiment below compares a joint measurement, including collective operations within either laboratory of any chosen bipartition followed by classical communication, with a POVM that is fully separable across all four bits. The label being observed is the clock-sharing preparation. Equality of the routes' proper times is a separate clock reading.
+**How does a short delay change what the four reference bits can distinguish?** `MODEL` Use the [four-bit clock-sharing experiment](#prop-ou-clock-sharing-separable). The fourth clock repeats the third draw. The visibility $0<v\le1$ is fixed throughout the experiment. Each trial draws one independent fair hidden sign shared by all four bits. Write $P_{\rm joint}$ for the maximum success over joint measurements, attainable by a protocol for every partition into two laboratories, and $P_{\rm sep}$ for the maximum with a fully separable POVM across all four bits. The label being inferred is the clock-sharing preparation.
 
 ::: {.proposition #prop-ou-short-time-clock-cutoff title="Short-time bipartite advantage and moving-cutoff boundary" status="written-proof" proof="pf-ou-short-time-clock-cutoff" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7434740119 and request #1583, comment 7434784686" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
-Let $F(u)=\mathbb E\cos(u\Gamma)$ for a symmetric clock law and put
-$c=F(t),\ e=F(2t),\ f=F(3t),\ g=F(4t)$. Define
-
-$$
-A=(1-e)(1+e-2c^2),\qquad
-B=c(2ce-c-f),\qquad
-C=g-e^2-2cf+2c^2e.
-$$
-
-With
-
-$$
-G=|A|+2|B|+|C|,
-$$
-
-any joint measurement, and also any two-laboratory protocol for any bipartition with collective operations inside each laboratory and classical communication between them, has optimal success
-
-$$
-P_{\rm joint}=\frac12+\frac{v^4G}{96}.
-$$
-
-The exact optimum for fully separate four-bit POVMs is
-
-$$
-P_{\rm sep}=\frac12+\frac{v^4L_{\rm opt}}{96},
-\qquad
-L_{\rm opt}=\max_{-1\le r\le1}
-\left[\sqrt{A^2+B^2+2ABr}+\sqrt{B^2+C^2+2BCr}\right].
-$$
-
-The two optima are equal exactly when $B=0$ or $AC\ge0$.
+The preceding [four-bit discrimination proposition](#prop-ou-clock-sharing-separable) gives $P_{\rm joint}-P_{\rm sep}=v^4(G-L_{\rm opt})/96$. Its $A,B,C$ depend on $F(t),F(2t),F(3t),F(4t)$. Below, $C_H$ is that same coefficient computed with the normalized retained law.
 
 For the complete paired zero clock, positive ordinates are counted with multiplicity and have weights
 $2/((1+\gamma^2)Z)$, where
@@ -475,7 +439,7 @@ the optima coincide for $y<y_*$ and the joint optimum is strictly higher for $y>
 :::
 
 ::: {.proof #pf-ou-short-time-clock-cutoff}
-The four-bit calculation pairs each computational word with its complement. The hidden sign cancels odd Hamming distances, and the matching pair marginals cancel distance two. The surviving off-diagonal entries of the density difference are $v^4(A,B,B,C)/48$, one per complementary block. Their trace norm gives $P_{\rm joint}$. Local projections onto complementary-word planes preserve these blocks across any bipartition. Equatorial parity measurements of the two logical qubits then attain the joint optimum. For fully separable effects the product-state bound reduces to maximizing $|A+B(x+y)+Cxy|$ over unit complex numbers $x,y$, and equatorial product bases attain it. Maximizing first over $y$ gives the two square roots with $r=\operatorname{Re}x$. When $B\ne0$ and $AC<0$, the two roots reach their individual maxima at opposite endpoints of $[-1,1]$. Otherwise a common maximizing endpoint exists. [Original four-bit proof](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434628734)
+Use the success criterion and complementary-block proof in the [four-bit proposition](#prop-ou-clock-sharing-separable). In particular, equality of the two optimal successes is equivalent to $B=0$ or $AC\ge0$.
 
 For the complete clock, use the book's [published critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and its [Riemann--von Mangoldt zero count](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). The published width-one expansion gives, for each fixed positive integer $k$ and a constant $b$ independent of $k$,
 
