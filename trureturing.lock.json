@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "aef70aee3cae61b5be270f07b5c4fcf7405f671e",
-  "pinned_at": "2026-12-05T11:00:31Z",
+  "commit": "6ff53d5be1e4dc8d9ac72a2f8ca42909183609f4",
+  "pinned_at": "2026-12-05T18:00:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2444,6 +2444,32 @@
       "line": 435,
       "signature": "theorem finite_gap_series_convergence (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) : let b"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:5b7ae1a6327f2f0d3eb3a88959d3010430005a7e66131ca151a6c9b4a1d2306e",
+      "line": 586,
+      "signature": "theorem threeGapSplitting_finiteScaleTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ u ∈ depthTail, u < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) (r : ℕ → ℝ) (hr : ∀ k, 0 ≤ r k) (hr' : ∀ k, r k ≤ 1) {lam : ℝ} (hlam : 0 ≤ lam) (hscale : Tendsto (fun k : ℕ => (k : ℝ) * (1 - r k)) atTop (𝓝 lam)) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error",
+      "kind": "theorem",
+      "statement_id": "sha256:b94622ca702f80774f1ea35f06739bee3b84ca013b29eb34d010d1542d848ef8",
+      "line": 74,
+      "signature": "theorem fourthGap_uniform_spectral_error (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r s : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → 0 ≤ s → let lam",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.higher_gap_recurrence",
@@ -2590,6 +2616,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:4aa9fa2eb124d29dac21764d04580dbc5fc0509f2efb3f22b4c683edc0209c87",
+      "line": 212,
+      "signature": "theorem tetrahedronAverage_endpoint_limit (α β γ : ℝ) : Tendsto (fun lam : ℝ => lam * tetrahedronAverage α β γ (-lam) / 3) atTop (𝓝 (2 * (∫ u in triangle, simplexExp α β γ u)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexGapMass.mass_eq_simplex_integral",
@@ -2633,8 +2672,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:3757ce1ac1013ad5e496c660fe2f0292d59de31db92f9de0305c4de16bed708e",
-      "line": 773,
+      "statement_id": "sha256:b2af3a6a932b32299e8a09bc3614b0a2db8acdcf0196598326095cadf8e6364f",
+      "line": 731,
       "signature": "theorem threeGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
       "axioms": [
         "Classical.choice",
@@ -2659,8 +2698,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapFixedTail",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanTwoGapFixedTail.twoGapSplitting_fixedTail_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:a95fc1794d7708e67e9b085715043e06a1ca8cb6054bc4e44658c0f155c98b32",
-      "line": 481,
+      "statement_id": "sha256:090dd761d919c19eb2edea75823dea3009bf8929b4c9248d48c559b396d6fe78",
+      "line": 493,
       "signature": "theorem twoGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
       "axioms": [
         "Classical.choice",
@@ -2675,6 +2714,19 @@
       "statement_id": "sha256:1339433c8b689f11085fc1bcacb55cfd76dba0ef24f2131f6c655ba946599b89",
       "line": 317,
       "signature": "theorem twoGapSplitting_critical_limit (m : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap.fourthGap_uniform_lattice_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGap.fourthGap_uniform_lattice_error",
+      "kind": "theorem",
+      "statement_id": "sha256:db46be72649569b8362651a2f63b8fff1f66e20bd287f597bdb7946f3f82ac1a",
+      "line": 683,
+      "signature": "theorem fourthGap_uniform_lattice_error (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → let lam",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3005,6 +3057,19 @@
       "statement_id": "sha256:ced2505033fbc3c54ce3c2d12826f1a89030a1d3ab72d8fd62948368fe3a9a88",
       "line": 47,
       "signature": "theorem first_distinguishing_precision (p : Nat) (x y : Int) (hp : p.Prime) (hxy : x ≠ y) : IsLeast {k : Nat | precisionReading p k x ≠ precisionReading p k y} (padicValInt p (x - y) + 1)"
+    },
+    "D5/S3/Arith/Congruence/RationalTangentFourMoments/Attainment.four_harmonics_attained": {
+      "module": "D5/S3/Arith/Congruence/RationalTangentFourMoments/Attainment",
+      "name": "D5.S3.Arith.Congruence.RationalTangentFourMoments.Attainment.four_harmonics_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:ce4183e8494ea2ed2eab10f3726e16ca1bc060c16279ccf9b193754830e7ef31",
+      "line": 35,
+      "signature": "theorem four_harmonics_attained (m : ℕ) (hm : 0 < m) : ∃ (x y : Fin 10 → ℤ) (w : Fin 10 → ℕ) (c : Fin 10 → Fin 10), (∀ i, (x i)^2 + (y i)^2 = 5^2) ∧ (∀ i, 0 < w i) ∧ (∑ i, w i) = m * 2304 ∧ (∀ i, c (c i) = i ∧ x (c i) = x i ∧ y (c i) = -y i ∧ w (c i) = w i) ∧ ∀ k : Fin 4, (∑ i, (w i : ℤ) * (powerNumerators (x i) (y i) (k.val + 1)).1) = 0 ∧ (∑ i, (w i : ℤ) * (powerNumerators (x i) (y i) (k.val + 1)).2) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Arith/Congruence/RationalTangentPanel.sharp_panel_size": {
       "module": "D5/S3/Arith/Congruence/RationalTangentPanel",
@@ -18455,6 +18520,32 @@
       "statement_id": "sha256:9e836481bacd3e34dabe5fd9912111b7f5ca9c0841d80801d261f038b9430a10",
       "line": 145,
       "signature": "theorem exists_posSemidef_completion {V : Type u} [Finite V] (G : SimpleGraph V) (hG : G.IsChordal) (A : Matrix V V ℝ) (hA : ∀ C : Set V, G.IsClique C → (A.submatrix (Subtype.val : C → V) Subtype.val).PosSemidef) : ∃ B : Matrix V V ℝ, B.PosSemidef ∧ ∀ i j, i = j ∨ G.Adj i j → B i j = A i j"
+    },
+    "D5/S3/QuadraticForms/CornerCyclicPlane.refinement_add": {
+      "module": "D5/S3/QuadraticForms/CornerCyclicPlane",
+      "name": "D5.S3.QuadraticForms.CornerCyclicPlane.refinement_add",
+      "kind": "theorem",
+      "statement_id": "sha256:cd2fd250aba2de6fbc4edbe03477e34b6a0fdd771b68d0ed6820d152079dd1de",
+      "line": 37,
+      "signature": "theorem refinement_add (halt : B.IsAlt) (hiso : ∀ x y, B (T x) (T y) = B x y) (hthree : ∀ x, T (T (T x)) = x) (hfix : ∀ x, T x = x → x = 0) (x y : V) : refinement B T (x+y) = refinement B T x + refinement B T y + B x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuadraticForms/CornerCyclicPlane.split_plane": {
+      "module": "D5/S3/QuadraticForms/CornerCyclicPlane",
+      "name": "D5.S3.QuadraticForms.CornerCyclicPlane.split_plane",
+      "kind": "theorem",
+      "statement_id": "sha256:cd2fd250aba2de6fbc4edbe03477e34b6a0fdd771b68d0ed6820d152079dd1de",
+      "line": 71,
+      "signature": "theorem split_plane [FiniteDimensional (ZMod 2) V] [Nontrivial V] (halt : B.IsAlt) (hB : B.Nondegenerate) (hiso : ∀ x y, B (T x) (T y) = B x y) (hthree : ∀ x, T (T (T x)) = x) (hfix : ∀ x, T x = x → x = 0) : ∃ x : V, refinement B T x = 1 ∧ let W",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuadraticForms/CycleRankThreePsdCompletion.cycle_rank_three_iff": {
       "module": "D5/S3/QuadraticForms/CycleRankThreePsdCompletion",

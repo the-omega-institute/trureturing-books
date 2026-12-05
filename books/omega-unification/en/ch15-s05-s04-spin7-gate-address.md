@@ -529,15 +529,15 @@ At the [eighth zero of the preceding catalogue](#ou-spin-coordinate-four-zero-pr
 
 ### Four-label query budgets at arbitrary even width {#ou-spin-coordinate-four-label-width}
 
-Take any even $n\ge4$ and a known support of exactly four distinct even-weight addresses. Keep the fixed calibrated coordinate $x_0$, all coordinate-pair comparisons, and two shared flips. A query giving a two-versus-two split defines a balanced partition; every other nonconstant query isolates one label and defines a singleton partition. Identify queries whose answers on the support differ by a known bit complement. If $k$ is the number of available balanced partitions, then $1\le k\le3$. With the preceding notation for the one-batch budget $F$, the at-most-two-batch budget $J$, the fully adaptive budget $H$, and the minimum number $K$ of nonempty batches attaining $H$, the exact values are
+Take any even $n\ge4$ and a known support of exactly four distinct even-weight addresses. Keep the fixed calibrated coordinate $x_0$ and all coordinate-pair comparisons, with one global allowance of at most $e$ flips for any integer $e\ge0$. A query giving a two-versus-two split defines a balanced partition; every other nonconstant query isolates one label and defines a singleton partition. Identify queries whose answers on the support differ by a known bit complement. If $k$ is the number of available balanced partitions, then $1\le k\le3$. With the preceding notation for the one-batch budget $F$, the at-most-two-batch budget $J$, the fully adaptive budget $H$, and the minimum number $K$ of nonempty batches attaining $H$, the exact values are
 
 | Balanced partitions $k$ | $F$ | $J$ | $H$ | $K$ |
-| ---: | ---: | ---: | ---: | ---: |
-| 1 | 13 | 9 | 8 | 3 |
-| 2 | 10 | 8 | 8 | 2 |
-| 3 | 8 | 8 | 8 | 1 |
+| ---: | ---: | ---: | ---: | :--- |
+| 1 | $5e+3$ | $\lceil(10e+5)/3\rceil$ | $3e+2$ | $2$ for $e=0,1$<br>$3$ for $e\ge2$ |
+| 2 | $4e+2$ | $3e+2$ | $3e+2$ | $1$ for $e=0$<br>$2$ for $e\ge1$ |
+| 3 | $3e+2$ | $3e+2$ | $3e+2$ | $1$ |
 
-The table has no erasures. Under the same-query retry convention, $f$ marked erasures add $f$ to $F,J,H$ and preserve $K$. Thus a four-label support has a one-query penalty for using two batches exactly when it has one balanced partition. The following is a written proof with a finite integer certificate, not formalized in this book.
+The table has no erasures. Under the same-query retry convention, $f$ marked erasures add $f$ to $F,J,H$ and preserve $K$. With one balanced partition, the exact two-batch penalty is $J-H=\lfloor(e+1)/3\rfloor$. In particular, at $e=2$ the three rows give $(F,J,H,K)=(13,9,8,3),(10,8,8,2),(8,8,8,1)$, preserving every budget of the preceding zero witnesses. The argument below gives a written proof for every $e$. The finite replay provides a supplementary check.
 
 **The complete query-alphabet classification.** Order the four labels. For each coordinate, subtract its value at the first label from its values at the last three, giving a signature $c_i\in\mathbb F_2^3$. This also removes known answer complements. Pair queries have signatures $c_i+c_j$, and the calibrated query has signature $c_0$. The three nonzero even-weight signatures give balanced partitions; the four odd-weight signatures give singleton partitions. These queries distinguish all four labels: equality of every pair answer makes two addresses equal or complementary, and calibration distinguishes complementary addresses.
 
@@ -545,29 +545,78 @@ If there were no balanced partition, each parity class of coordinate signatures 
 
 If $k=1$, write $B$ for the unique balanced signature. Each parity class of coordinate signatures has at most two distinct members: any two distinct members differ by $B$, which excludes a third. If only one parity class occurred, pair queries would supply at most $B$, and calibration at most one further partition. A balanced partition and a singleton distinguish at most three labels, while another balanced partition would violate $k=1$. If both parity classes had just one member, pair queries would supply exactly one singleton partition; adding a singleton, a balanced partition, or a constant calibrated query still cannot distinguish four labels. This includes the case where both classes are singletons. Thus both parity classes occur and at least one has two members. Cross-parity sums then give exactly two odd signatures $C,C+B$, and same-parity sums give $B$. These singleton partitions isolate the two labels of one half of $B$, since the sum of their indicators gives that half up to complement. Calibration must isolate a label of the other half. The entire nonconstant alphabet is therefore $B$ together with these three singleton partitions.
 
-**The adaptive lower bound of eight.** The bound holds even with every binary partition available. Pad any strategy of depth at most seven to seven queries while retaining its original decoding, and choose any three labels. For each label, count discrepancies between its truthful answers and the replies; it remains viable when this count is at most two. Give each query the majority truthful reply among these three labels until the first exclusion. Each majority reply adds at most one discrepancy in total. If no exclusion occurs, all three labels remain viable at the final leaf. Otherwise let $t$ be the first exclusion time. The excluded label has exactly three discrepancies, so the other two have together at most $t-3$. Their individual remaining flip budgets are nonnegative and sum to at least $4-(t-3)=7-t$, the remaining depth. On each subsequent query, give their common truthful reply if they agree. If they disagree, the combined budget is at least the positive number of queries still to be answered, so some label has positive budget; answer against that label and deduct one from its budget. Each query reduces the combined budget by at most one, keeping it at least the remaining depth and both individual budgets nonnegative. Thus at least two labels can each produce the final transcript with at most two flips, precluding unique recovery.
+**Residual budgets and fixed suffixes.** In the single-balanced case, name the halves $\{1,2\}$ and $\{3,4\}$ so that the singleton partitions isolate $1,2,3$. Order the queries as $B=\{1,2\},S_1=\{1\},S_2=\{2\},S_3=\{3\}$, with the displayed set answering one. Write $w_i$ for label $i$'s first-list prediction. A first reply word $y$ leaves radius $r_i=e-d_H(y,w_i)$ at label $i$. Negative radii exclude labels. By the [disjoint-error-ball criterion](#ou-spin-coordinate-four-zero-prefix), a fixed suffix succeeds exactly when each surviving pair $i,j$ has prediction distance at least $r_i+r_j+1$. At distance at most the radius sum, distributing the differing coordinates between the two centers constructs a common reply; at greater distance the balls are disjoint. The radii describe alternative label explanations of one transcript, each using one global flip budget.
 
-**Attaining the feedback budgets.** Ask one balanced query $B$ three times in the first batch. If all three replies agree, only the selected half remains viable; five repetitions of an available query splitting that half finish within eight queries. Otherwise each label in the majority half has one flip left, and each in the minority half has none. If a second balanced partition is available, ask $B$ twice and that partition three times in the second batch. Within-half prediction distances are three and across-half distances are at least two, exceeding the respective sums of residual budgets. The total is eight.
+When all four radii are nonnegative, the exact minimum fixed-suffix length is
 
-With one balanced partition, the classification supplies an available singleton splitting each half. Ask $B$ twice, a singleton splitting the majority half three times, and one splitting the minority half once in the second batch. Within-half distances are three and one, respectively, and across-half distances are at least two, so nine queries in two batches suffice. To attain eight in three batches, after a mixed first word ask $B$ just once in the second batch. A majority-side reply leaves only that half with one flip left at each label; repeat its singleton three times in the third batch. A minority-side reply exhausts all viable labels; one query each of $B$ and a singleton from each half distinguishes them in the third batch.
+$$
+R(r)=r_1+r_2+r_3+2r_4+3.
+$$
 
-**The two-batch lower bound with one balanced partition.** Name the halves $\{1,2\}$ and $\{3,4\}$ so that the three singleton partitions isolate $1,2,3$. Order the query types as $B,\{1\},\{2\},\{3\}$, with the displayed set answering one. For first-list multiplicities $m_i$, the number $y_i\in\{0,\ldots,m_i\}$ of one replies of each type determines every distance. For label $x$, its distance $d_x$ sums $y_i$ where its prediction is zero and $m_i-y_i$ where it is one. Retain labels with $s_x=2-d_x\ge0$. By the [earlier disjoint-error-ball criterion](#ou-spin-coordinate-four-zero-prefix), a second list succeeds exactly when it gives distance at least $s_x+s_z+1$ for every viable pair $x,z$. For each first length $\ell$, minimize over first multiplicities the largest required second length over first replies. The values are
+Indeed, the three distances on labels $1,2,4$ sum to at least $2(r_1+r_2+r_4)+3$. Each non-$S_3$ query contributes at most two and $S_3$ contributes zero, requiring at least $r_1+r_2+r_4+2$ non-$S_3$ positions. Only $S_3$ separates $3,4$, requiring another $r_3+r_4+1$ positions. Counts $(r_4+1,r_1+1,r_2,r_3+r_4+1)$ attain their sum. The distances on $12,14,24$ are $r_1+r_2+1,r_1+r_4+2,r_2+r_4+1$, respectively, the distance on $34$ is $r_3+r_4+1$, and the other two pairs also meet their requirements. Known complements can be normalized first. Constant queries can be deleted after restricting the adversary to truthful replies there, without increasing the induced strategy's worst-case cost.
+
+**The adaptive lower bound $3e+2$.** This bound allows every binary partition. Choose any three labels and pad a putative strategy of depth at most $L=3e+1$ to depth $L$. Give their majority truthful reply until the first label is excluded. Each reply adds at most one discrepancy in total. If no exclusion occurs, all three labels remain viable at the final leaf. Otherwise let $t$ be the first exclusion time. The excluded label has spent $e+1$ flips, while the other two have together spent at most $t-e-1$. Their remaining budgets sum to at least $2e-(t-e-1)=L-t$. Thereafter give their common truth when they agree. When they differ, charge one discrepancy to a label with positive budget. Each step decreases the combined budget by at most one, leaving enough for the remaining depth and keeping both budgets nonnegative. Two labels remain viable at the final leaf, a contradiction. This includes $e=0$.
+
+**One batch and the two-balanced strategy.** Put $D=2e+1$. For $k=1$, setting all four initial radii to $e$ in the suffix formula gives $F=5e+3$, attained by counts $(e+1,e+1,e,2e+1)$. For $k=2$, take the two within-half label pairs from each balanced partition, giving four pairs. Every available nonconstant query separates exactly two of these pairs, so their four distance requirements sum to $2F\ge4D$. Repeating each balanced query $D$ times attains $F=4e+2$. For $k=3$, balanced-query counts $(e,e+1,e+1)$ give every pair distance at least $D$, since exactly two partitions separate each pair. Their length $3e+2$ attains the adaptive lower bound.
+
+Two distinct balanced partitions cross, so their two truth bits label the four possibilities bijectively. Ask each $e+1$ times in the first batch. Break majority ties by a fixed rule, let $a,b$ be the minority counts in the two blocks, and put $r=e-a-b$, $d_1=e+1-2a$, $d_2=e+1-2b$. The four residual radii are $r,r-d_1,r-d_2,r-d_1-d_2$. The diagonal radius is $a+b-e-2\le-1$, and the two neighbor radii are $a-b-1,b-a-1$, which cannot both be nonnegative. On a feasible transcript $r\ge0$, so at most two labels remain. If the first neighbor survives, repeat the first partition $2r-d_1+1=e-2b\le e$ times in the second batch; for the second neighbor use $e-2a\le e$ repetitions of the other partition. A sole survivor needs no suffix. Thus $J=H=3e+2$. Ties in both blocks give $r=-1$ and an impossible transcript. At $e=0$ the two first-batch reads already identify the label.
+
+**The single-balanced two-batch upper bound.** For $e=0$, ask $B$ once, then a singleton splitting the selected half once. For $e\ge1$, put $t=\lceil(e-1)/3\rceil=\lfloor(e+1)/3\rfloor$ and first ask $B$ exactly $e+1+t$ times. If only one half survives, at most $2e+1$ repetitions of its separator suffice, giving total length at most $3e+2+t$. If both halves survive, let their per-label residual radii be $u,v\ge0$, so $u+v=e-1-t$. The second-list counts $(v+1,u+1,u,2v+1)$ meet all distance requirements by the construction for $R$ and have length $2u+3v+3\le3e-3t$. The total is at most $4e+1-2t\le3e+2+t$, using $3t\ge e-1$. Finally $3e+2+t=\lceil(10e+5)/3\rceil$.
+
+**The single-balanced two-batch lower bound.** Let a strategy have worst-case total length $T$ and first-list counts $(a,b,c,d)$. On restricting to the other three labels, any singleton becomes constant. Give it truthful replies and delete all its first-list copies. The induced three-label strategy has the same global error allowance. The adaptive lower bound therefore gives
+
+$$
+T\ge3e+2+\max(b,c,d).
+$$
+
+Suppose $T<(10e+5)/3$ and put $\beta=T-3e-2$, so $0\le\beta<(e-1)/3$. This already contradicts $e=0,1$, leaving $e\ge2$. Exchange $1,2$ so that $b\ge c$. The bound gives $b,c,d\le\beta<e$. Labels $3,4$ have first-list distance $d\le2e$. Give their common truth on agreeing positions and split the differing positions into two parts of size at most $e$, leaving residual-radius sum $2e-d$. Their fixed suffix needs at least $2e-d+1$ queries. Consequently
+
+$$
+T\ge2e+1+a+b+c,
+\qquad a+b+d\le e+1+2\beta<\frac{5e+1}{3}\le2e.
+$$
+
+Now reply one on exactly $x=\max(0,a+b-e)$ copies of $B$ and zero everywhere else. Since $b<e$, we have $0\le x\le a$. The four residual radii are
+
+$$
+(r_1,r_2,r_3,r_4)
+=(e-a+x-b,\ e-a+x-c,\ e-x-d,\ e-x).
+$$
+
+The first two radii are nonnegative by the definition of $x$ and $b\ge c$. The third is nonnegative by $d<e$ when $x=0$ and by $2e-a-b-d\ge0$ when $x>0$. The fourth is at least the third. Adding $R(r)$ to the first length gives $T\ge5e+3-a-x$. If $x=0$, then $a\le e$ and $T\ge4e+3>(10e+5)/3$. If $x>0$, then $T\ge6e+3-2a-b$. Add this to twice the preceding pair lower bound to obtain $3T\ge10e+5+b+2c\ge10e+5$, again a contradiction. Thus integer $T$ is at least $\lceil(10e+5)/3\rceil$.
+
+**Three batches attain $3e+2$.** First ask $B$ exactly $e+1$ times, with $z$ one replies. The per-label radii in the two halves are $p=z-1,q=e-z$. If $z=0$ or $z=e+1$, only one half survives. Repeating its singleton separator $2e+1$ times gives total length $3e+2$. Otherwise $p,q\ge0$ and $p+q=e-1$.
+
+If $p\ge q$, ask $B$ exactly $q$ times in the second batch. With $x$ one replies, the new half-radii are $P=p-q+x,Q=q-x$, both nonnegative. Third-list counts $(Q+1,P+1,P,2Q+1)$ succeed by the construction for $R$. The total length is $e+1+q+2P+3Q+3=3e+2-x\le3e+2$. When $q=0$, omit the empty second list.
+
+If $p<q$, fix a second list of $p+1$ copies of $B$ and $q$ copies of $S_3$, of length $e$. If their respective one-counts are $x,y$, the new radii are
+
+$$
+(L,L,A,C)=(x-y-1,\ x-y-1,\ y-x,\ q-x-y).
+$$
+
+Since $L+A=-1$, the left pair and label $3$ cannot coexist. The third list depends on which labels survive the second batch.
+
+- If $L,C\ge0$, only $1,2,4$ survive. Use counts $(C+1,L+1,L,0)$. Their three distances are $2L+1,L+C+2,L+C+1$, and the length is $2L+C+2=q+x-3y\le q+p+1=e$.
+- If $L\ge0>C$, only $1,2$ survive. Ask $S_1$ exactly $2L+1\le2p+1\le e-1$ times.
+- If $L<0$ and $C\ge0$, then $A\ge0$ and only $3,4$ survive. Ask $S_3$ exactly $A+C+1=q-2x+1\le q+1\le e$ times.
+- If $L,C<0$, only label $3$ survives and no further query is needed.
+
+This branch has total length at most $e+1+e+e=3e+1$. Omit empty lists throughout. Each list depends only on completed earlier batches, giving at most three batches overall.
+
+**Boundaries, minimum batch counts, and erasures.** With one balanced partition, $e=0$ gives $(F,J,H)=(3,2,2)$ and $e=1$ gives $(8,5,5)$. In the latter case, two first-batch copies of $B$ leave a half of radius one after equal replies, or four zero-radius labels after mixed replies; repeat the selected singleton three times in the former case, or ask $B,S_1,S_3$ once each in the latter. Both have a fixed suffix of at most three queries, and $F>H$ proves that both boundary cases need exactly two batches. For $e\ge2$, the gap $J-H=\lfloor(e+1)/3\rfloor\ge1$ and the three-batch construction give $K=3$. With two balanced partitions $F-H=e$, giving one batch at $e=0$ and exactly two at $e\ge1$; three balanced partitions always need one. Retrying the same scheduled query after an erasure, without advancing its list, gives the additive $f$ upper bounds without extra batches. Erasing the first $f$ attempts and then imposing the no-erasure hard instance gives the additive lower bounds at each batch limit, preserving $K$ as well.
+
+This is a liar game with a restricted query family. [Dumitriu and Spencer, *The Two-Batch Liar Game over an Arbitrary Channel*](https://doi.org/10.1137/040617510), Theorem 1.2, studies two-batch asymptotics with a fixed lie budget, a growing number of questions, and arbitrary partitions. [Gupta, Guruswami and Zhang, *Binary Error-Correcting Codes with Minimal Noiseless Feedback*](https://arxiv.org/abs/2212.05673v1), Appendix A.2, presents the classical majority-adversary argument for at least three messages. The argument above directly proves the required finite constants and exact all-$e$ values for four fixed labels and the specified query family.
+
+**Supplementary finite replay.** At $e=2$, for each first length $\ell$, minimizing over first multiplicities the largest required second length over first replies still gives
 
 | First length $\ell$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Minimum worst second length | 13 | 11 | 9 | 6 | 5 | 4 | 4 | 3 | 3 |
 
-To reproduce the check, enumerate nonnegative four-part multiplicities of each $\ell$ and all first-reply counts in $\prod_i\{0,\ldots,m_i\}$. For each residual budget vector, test second lengths from zero to fifteen in order, enumerating their nonnegative four-part multiplicities and checking whether the sum of separating multiplicities is at least $s_x+s_z+1$ for every viable pair. At most one viable label requires length zero. Fifteen suffices because five repetitions of each of the three singletons correct two flips. Known complements can be normalized first. Constants can be deleted: they separate no predictions and cannot improve the worst budget beyond their truthful-reply branch. Thus the enumeration covers every strategy. Every column has total length at least nine, excluding all two-batch strategies of total length eight. This is the [preceding batch recurrence](#ou-spin-coordinate-four-support-profiles) evaluated on the four-label alphabet.
+For reproduction, enumerate nonnegative four-part counts $(m_i)$ of sum $\ell$ and all one-reply counts $y_i\in\{0,\ldots,m_i\}$. Compute $r_i=2-d_H(y,w_i)$ from the predictions and discard negative radii. For each state, enumerate second lengths from zero to fifteen and their four-part counts, checking pair distances against $r_i+r_j+1$. At most one viable label needs length zero. Fifteen suffices because five repetitions of each of the three singletons correct two flips. A fixed order within a batch only permutes reply coordinates and preserves distances. This is an exact finite evaluation of the [preceding batch recurrence](#ou-spin-coordinate-four-support-profiles), separate from the all-parameter proof above.
 
-**One batch and the minimum batch counts.** Correcting two flips in one batch is equivalent to minimum prediction distance five. For $k=1$, let $a,b,c,d$ be the multiplicities of $B,\{1\},\{2\},\{3\}$. The pairs $(3,4),(1,2),(1,4),(2,4)$ require, respectively,
-
-$$
-d\ge5,\qquad b+c\ge5,\qquad a+b\ge5,\qquad a+c\ge5.
-$$
-
-Thus $a+b+c\ge5+\max(b,c)\ge8$, giving total length at least thirteen. The counts $(3,3,2,5)$ give distance at least five on all six pairs and attain thirteen. For $k=2$, take the two within-half label pairs from each balanced partition, giving four distinct pairs. Every available nonconstant query separates exactly two of these four pairs: a balanced query separates the other partition's two pairs, and a singleton separates one pair from each partition. Summing their four distance requirements gives $2F\ge20$. Five repetitions of each balanced query attain ten. For $k=3$, use balanced-query multiplicities $2,3,3$. Every label pair is split by exactly two of them, giving distance at least five, so eight suffice; the adaptive lower bound excludes seven. Together with the proved $J,H$ values, these give minimum batch counts three, two, and one. Retries give the erasure upper bounds; erasing the first $f$ attempts and then imposing the original hard no-erasure instance gives the additive lower bounds with the same batch limit.
-
-**Higher-width zero witnesses.** In the original four-coordinate example, the four actual addresses at indices $1,4,5,8$ already give $J=9,H=8$. Keep the original calibrated coordinate and append an even number of copies of any one original coordinate. This preserves even row weight and every nonconstant query partition: new pair comparisons duplicate old comparisons or are constant. Hence this example embeds into every even width $n\ge4$.
+**Higher-width zero witnesses.** Keep $e=2$. In the original four-coordinate example, the four actual addresses at indices $1,4,5,8$ already give $J=9,H=8$. Keep the original calibrated coordinate and append an even number of copies of any one original coordinate. This preserves even row weight and every nonconstant query partition: new pair comparisons duplicate old comparisons or are constant. Hence this example embeds into every even width $n\ge4$.
 
 There are also realizations using distinct primes. At width $n$, take the first $n-1$ bits from the phase signs of the first $n-1$ primes and append the even-parity bit. The calibrated bit stays fixed at $x_0$, corresponding to prime $2$. The first zero prefix containing a four-label support with a two-batch penalty ends at index $17$ for width six and at $37$ for width eight. The table lists witnesses in the label order used to normalize signatures. In each signature integer, bits of weights $1,2,4$ record the differences from the first label at the second, third, and fourth labels.
 
@@ -583,6 +632,109 @@ For reproduction, use the first $37$ rows of the same Odlyzko table [specified a
 For each width, accumulate addresses and retain only the first index of each distinct address. Test each new address with every triple of earlier distinct addresses. Form the coordinate signatures, then the set of all nonzero $c_i+c_j$ and nonzero $c_0$, and check whether exactly one of $\{3,5,6\}$ belongs to it. Every four-label support is tested when its last distinct address first appears, so this enumeration certifies both the witnesses and absence in all earlier prefixes. The zero ordering and stated row errors remain external numerical inputs; rational arithmetic certifies their implied signs. [Odlyzko's zero table and accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/index.html)
 
 The classification proof uses calibration only to distinguish complementary addresses. Consequently the classification and budgets also hold if calibration is replaced by any fixed, separately supplied binary read that distinguishes complementary addresses: replace $c_0$ by that read's normalized signature on the four labels. This includes the [fixed odd parity in the next subsection](#ou-spin-coordinate-fixed-odd-parity). The repeated-coordinate example and both distinct-prime scans above always use the original fixed coordinate $x_0$.
+
+### Zero-generated four-label gap supports and their frequencies {#ou-spin-coordinate-four-label-zero-frequencies}
+
+How large a class do the preceding zero witnesses represent, and how often does it occur? The following written deduction answers both questions. At every fixed even width and every fixed choice of distinct primes, each address occurs at arbitrarily large heights. For $e\ge2$, we count exactly the four-label supports requiring a third batch to attain the adaptive optimum, and obtain conditional and unconditional limits under uniform sampling of distinct zero occurrence indices. For the first $d$ primes, the same relative frequency laws hold at growing width when $d^2\log(d+1)=o(\log T)$. The analytic argument uses the book's [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the classical estimates cited below. These deductions are not formalized in this book.
+
+**The complement-pair criterion and count.** Let $n\ge4$ be even, $d=n-1$, $E_n=\{x\in\mathbb F_2^n:\sum_i x_i=0\}$, $M=|E_n|=2^d$, and $L=M/2=2^{n-2}$. The queries remain all coordinate-pair comparisons and the fixed calibrated read $\alpha(x)=x_0$. A four-element support has exactly one balanced partition if and only if it consists of a complementary pair $\{u,u+\mathbf1\}$ and two other addresses $v,w$ with $\alpha(v)=\alpha(w)$.
+
+For necessity, use the [preceding signature classification](#ou-spin-coordinate-four-label-width), writing $B$ for the unique balanced signature. Each parity class of coordinate signatures has at most two distinct members differing by $B$. Both classes occur, and at least one has two members. Pair queries therefore supply exactly $B$ and two singleton partitions isolating the two labels of one half of $B$. The two labels in the other half agree on every pair query. For two addresses with this property, every pair of coordinates of their difference sums to zero, so all coordinates of the difference are equal. Distinctness forces that difference to be $\mathbf1$. Calibration must split this complementary pair. Neither a constant nor $B$ splits it, and another balanced partition would violate uniqueness. Calibration must therefore isolate one label of this half and be constant on the other two labels.
+
+Conversely, pair queries do not split $u,u+\mathbf1$, so any balanced pair partition has this pair as an entire half. There is at most one such partition. Calibration splits the pair and is constant on $v,w$, so it is a singleton partition. The preceding classification supplies at least one balanced partition, hence exactly one. Since $v,w$ have the same calibrated value, they are not complementary. Each address has only one complement, excluding any further complementary pair. The doubled complement class is thus unique. Choose it among the $L$ classes, choose two distinct other classes, and choose the common calibrated value of their representatives. Each class has exactly one representative of each calibrated value. The family $\mathcal G_n$ of gap supports therefore has size and proportion
+
+$$
+G_n=2L\binom{L-1}{2}=L(L-1)(L-2),\qquad q_n=\frac{G_n}{\binom{2L}{4}}=\frac{6(L-2)}{(2L-1)(2L-3)}\sim6\,2^{-n}.
+$$
+
+At $n=4$, $G_4=24$ and $q_4=12/35$. Width $n=2$ has fewer than four addresses and is outside the result. The preceding exact budgets give $J-H=\lfloor(e+1)/3\rfloor$ on this class, positive exactly when $e\ge2$, with $K=3$ then. At $e=0,1$ the same combinatorial class has one balanced partition but no positive two-batch penalty. Below, take $e\ge2$ and let the event “gap” mean that the sampled support belongs to $\mathcal G_n$.
+
+**Sampling zero occurrence indices.** Choose a tuple $P=(p_1,\ldots,p_d)$ of distinct primes. At each positive zero ordinate $\gamma$, assign free bit one to a negative $\cos(\gamma\log p_j)$, fix either sign convention at cosine zeros, and append the even-parity bit. Let $N(T)$ count occurrences with $0<\gamma\le T$, with analytic multiplicity, and let $N_x(T)$ count those at address $x$. The uniform estimate proved below gives, at fixed width and fixed primes, $N_x(T)=N(T)M^{-1}(1+O_{d,p_1,\ldots,p_d}(1/\log T))$. Thus every address occurs at unbounded heights, and every counted support is realized by actual zeros arbitrarily high. The fixed sign convention assigns one address to each ordinate, so four different addresses have different ordinates. No simplicity or rational independence of zero ordinates is assumed.
+
+Choose a uniformly random four-element subset of the $N=N(T)\ge4$ occurrence indices, equivalently an ordered uniform sample without replacement. Let $A$ be the event of four distinct addresses. A four-address support $S$ is realized by exactly $w_T(S)=\prod_{x\in S}N_x(T)$ occurrence subsets. Whenever the conditioning event has positive probability, the exact finite-height formulas are
+
+$$
+\begin{aligned}\Pr_T(\mathrm{gap}\mid A)&=\frac{\sum_{S\in\mathcal G_n}w_T(S)}{\sum_{S\in\binom{E_n}{4}}w_T(S)},\\
+\Pr_T(\mathrm{gap})&=\frac{\sum_{S\in\mathcal G_n}w_T(S)}{\binom N4}.\end{aligned}
+$$
+
+With $n$ and the primes fixed, every weight is $(N/M)^4(1+o(1))$ as $T\to\infty$. Writing $(M)_4=M(M-1)(M-2)(M-3)$ gives
+
+$$
+\begin{aligned}\Pr_T(\mathrm{gap}\mid A)&\longrightarrow q_n,\\
+\Pr_T(\mathrm{gap})&\longrightarrow\frac{24G_n}{M^4}=\frac{3(L-1)(L-2)}{2L^3},\\
+\Pr_T(A)&\longrightarrow\frac{(M)_4}{M^4}.\end{aligned}
+$$
+
+At $n=4$ the conditional limit is $12/35$ and the unconditional limit is $9/64$. Distinct occurrence indices can share an address or belong to the same multiple zero, which explains the difference. Uniform sampling of four-element subsets of the observed distinct address catalogue instead gives exactly $q_n$ once all $M$ addresses have appeared. None of these sampling laws concerns four consecutive zeros.
+
+**A uniform sign-box estimate including boundaries.** Put $\ell=\log T$, $W=\sum_j\log p_j$, and $b_P=\sum_j\log p_j/(\sqrt{p_j}-1)$. In this analytic argument let $h$ denote the Fourier degree, with integer $h\ge1$, $q=h+1\ge16d$, and $R=hW$. There are absolute constants $C,T_0$ such that all $T\ge T_0$, all choices of distinct primes, all sign words, and all assignments of boundary signs satisfy
+
+$$
+\max_{x\in E_n}\left|\frac{M N_x(T)}{N(T)}-1\right|\le C\left[\frac d q+\frac{b_P}{\ell}+(2h+1)^d\frac{e^{R/2}(\log(3T)+R)^2}{T\ell}\right].
+$$
+
+**Analytic input and prime-power separation.** Write $\rho=1/2+i\gamma$ for a nontrivial zero, and let $\Lambda$ be the von Mangoldt function. The classical inputs are $N(T)=\frac{T}{2\pi}\log\frac{T}{2\pi e}+O(\log T)\asymp T\log T$ and the following uniform formula. For every real $z>1$ and $T\ge2$, choose a nearest prime power $q_0$ to $z$. With an absolute implied constant,
+
+$$
+\begin{aligned}\sum_{0<\gamma\le T}z^\rho&=-\frac{\Lambda(q_0)}{2\pi}J_T(\log(z/q_0))+O\left(z\log^2(Tz)+\frac{\log T}{\log z}\right),\\
+J_T(v)&=\int_0^T e^{ivt}\,dt.\end{aligned}
+$$
+
+The sum includes the height endpoint and counts multiplicities. If $z=q_0=p^r$, the main term has its full $\log p$ coefficient and $J_T(0)=T$. The frozen RH is used precisely to replace $z^\rho/\sqrt z$ by $e^{i\gamma\log z}$. [Ford–Soundararajan–Zaharescu, *On the distribution of imaginary parts of zeros of the Riemann zeta function, II*, arXiv:0805.2745v3, p. 2 (1.2) and p. 4 (1.6)](https://arxiv.org/pdf/0805.2745v3)
+
+For a nonzero integer vector $m$ with $|m_j|\le h$, set $\lambda=\sum_jm_j\log p_j$. Unique factorization gives $\lambda\ne0$ and writes $z=e^{|\lambda|}=a/b>1$ in lowest terms, with $ab=\prod_jp_j^{|m_j|}\le e^R$ and $\log z\ge(a-b)/a\ge1/a$. A power of two in $[z,2z]$ gives $q_0\le2z$. If $z\ne q_0$, the nonzero integer $a-bq_0$ gives $|z-q_0|\ge1/b$ and hence
+
+$$
+|\log(z/q_0)|\ge\frac{|z-q_0|}{\max(z,q_0)}\ge\frac1{2a},\qquad |J_T(\log(z/q_0))|\le4a.
+$$
+
+After division by $\sqrt z$, the off-resonant main term and the remainder are bounded by $C\sqrt{ab}(\log(3T)+R)^2$. Indeed, $a/\sqrt z=\sqrt{ab}$, $\sqrt z\le\sqrt{ab}$, $1/(\sqrt z\log z)\le\sqrt{ab}$, and $\Lambda(q_0)\le\log(2z)\le\log2+R$. If $z$ is an integer prime power, unique factorization forces exactly one nonzero coordinate of $m$. The normalized character mean therefore satisfies
+
+$$
+\begin{aligned}\widehat\mu_T(m):=\frac1{N(T)}\sum_{0<\gamma\le T}e^{i\gamma\lambda}&=b_m+O\left(\frac{e^{R/2}(\log(3T)+R)^2}{T\ell}\right),\\
+b_{\pm r e_j}&=-\frac{T\log p_j}{2\pi N(T)p_j^{r/2}}\quad(1\le r\le h).\end{aligned}
+$$
+
+All other nonzero modes have $b_m=0$. Here $e_j$ is an integer coordinate unit vector, and negative frequencies use complex conjugation. This exhausts the prime-power resonances that must be retained.
+
+**Product brackets and coefficients.** On the normalized circle phase $\gamma\log p_j/(2\pi)$, each prescribed sign is a semicircle indicator $I_j$ of length $1/2$. Degree-$h$ Selberg brackets $m_j\le I_j\le M_j$ have means $1/2-1/q$ and $1/2+1/q$, respectively. The off-endpoint inequalities and continuity give $m_j\le0$ and $M_j\ge1$ at each endpoint, so the same brackets cover either boundary sign. [Ford–Soundararajan–Zaharescu, arXiv:0805.2745v3, p. 6, Selberg polynomials](https://arxiv.org/pdf/0805.2745v3)
+
+Write $a_0=1/2+1/q$, $\Delta=2/q$, and $v=2^{-d}$. Separation of the variables gives the following polynomials and their Haar means:
+
+$$
+\begin{aligned}P^+&=\prod_jM_j,\qquad P^-=P^+-\sum_j(M_j-m_j)\prod_{i\ne j}M_i,\\
+a_+&=a_0^d,\qquad a_-=a_0^d-d\Delta a_0^{d-1}.\end{aligned}
+$$
+
+Replace the factors of $\prod M_j$ by $I_j$ one at a time. Each difference is $M_j-I_j$ times a product of some $I_i$ and some $M_i$. Since $0\le I_i\le M_i$ and $0\le M_j-I_j\le M_j-m_j$, it is at most $(M_j-m_j)\prod_{i\ne j}M_i$. Summing proves $P^-\le\prod I_j\le P^+$ without requiring the minorants $m_j$ to be nonnegative. With normalized Haar integration and $q\ge16d$,
+
+$$
+\begin{aligned}1-4d/q&\le a_-/v\le1\le a_+/v\le e^{2d/q},\qquad \int|P^+|=a_0^d,\\
+\int|P^-|&\le a_0^d+d\Delta a_0^{d-1}\le\tfrac54e^{1/8}v<2v.\end{aligned}
+$$
+
+Each Fourier coefficient of either bracket is bounded by its absolute integral, hence by $2v$. Its constant coefficient differs from $v$ by $O(vd/q)$, and there are at most $(2h+1)^d$ modes. The sum of the absolute pure-axis resonances is at most $\frac{T}{\pi N(T)}\sum_j\log p_j\sum_{r\ge1}p_j^{-r/2}=O(b_P/\ell)$. Substituting the character estimate term by term bounds their contribution by $O(vb_P/\ell)$ and all remaining errors by $O(v(2h+1)^d e^{R/2}(\log(3T)+R)^2/(T\ell))$. Divide both brackets by $v$ to obtain the uniform estimate, with no extra factor $2^d$. Boundary signs and $\gamma=T$ are included throughout.
+
+**Fixed primes and growing width.** For fixed $d,p_1,\ldots,p_d$, take $h=\lfloor\ell/(2W)\rfloor$. Eventually $q\ge16d$, and $R\le\ell/2$. The mode count is a fixed power of $\ell$, so the last term is $O_{d,P}(T^{-3/4}\ell^{d+1})$, while the first two are $O_{d,P}(1/\ell)$. This proves the fixed-prime relative error and unbounded occurrence used above.
+
+Now take the first $d$ primes. Write $\psi(y)=\sum_{p^r\le y}\log p$, $\theta(y)=\sum_{p\le y}\log p$, and $\pi(y)=\#\{p\le y:p\text{ prime}\}$, with $r\ge1$ in the first sum. The [frozen Chebyshev bound used in the preceding section](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le) gives $\psi(y)\sim y$. Higher prime powers contribute at most $O(\sqrt y\log^2y)$, so $\theta(y)\sim y$. From $\pi(y)\ge\theta(y)/\log y$, choosing a sufficiently large fixed multiple $y=C_1d\log(d+1)$ gives $\pi(y)\ge d$. Thus $p_d=O(d\log(d+1))$, $W=O(d\log(d+1))$, and $b_P\le W/(\sqrt2-1)$. In the following range choose the degree
+
+$$
+\begin{aligned}d^2\log(d+1)&=o(\ell),\qquad h=\left\lfloor\sqrt{d\ell/W}\right\rfloor,\\
+h/d&\longrightarrow\infty,\qquad R=O(\sqrt{dW\ell})=o(\ell).\end{aligned}
+$$
+
+Since $W\ge d\log2$, we have $h=O(\sqrt\ell)$ and $\log((2h+1)^d)=O(d\log\ell)=o(\ell)$. The last step uses $d=o(\sqrt\ell)$ in this range. All three terms in the uniform estimate tend to zero, giving $N_x(T)=(1+o(1))N(T)/M$ uniformly over every sign word. This applies to any sequence of odd $d=n-1$ satisfying the condition. Fixed width allows any fixed distinct primes. The growing-width conclusion here concerns the first $d$ primes. Prime choices varying arbitrarily with $T$ require separate control of the three terms in the uniform estimate.
+
+Finally, every four-address support now has weight $(N/M)^4(1+o(1))$ uniformly. Summing over any support family preserves this relative error, so even when the gap family has vanishing proportion,
+
+$$
+\begin{aligned}\Pr_T(\mathrm{gap}\mid A)&=q_n(1+o(1)),\\
+\Pr_T(\mathrm{gap})&=\frac{24G_n}{M^4}(1+o(1)),\qquad \Pr_T(A)=\frac{(M)_4}{M^4}(1+o(1)).\end{aligned}
+$$
+
+The unconditional formulas also use $(N)_4=N^4(1+O(1/N))$. In this range $M=\exp(O(d))=T^{o(1)}$, while $N(T)\asymp T\log T$, so each address population tends to infinity and the conditioning event eventually has positive probability. These frequency laws retain the original deterministic query family and shared global flip budget.
 
 ### A fixed odd parity can serve as the calibrated bit {#ou-spin-coordinate-fixed-odd-parity}
 
