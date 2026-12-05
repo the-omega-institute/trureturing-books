@@ -507,6 +507,24 @@ $$
 
 故对每个登记末段，每个非中心复合作用对应的直角四次多项式都非零。登记因子属于 Hurwitz 单位，因而复合作用集合有限。避开这些四次型在 $S^3$ 上的有限个零集后，任何复合目标都没有正锐角的直角续接。其补集开、稠密且具有全体球面测度。对 64 种末段同时取有限并集仍成立。这个量词遍历未受约束的带符号端点。若制备预先由精确的转角与时钟方程选定，则需在约束集本身另行检验。精确矩阵复算统计全部 288 个带符号作用并核对标量对称部的情形，见 `experiments/quantum-geometry/replay/native-generic-right-continuation.py`。
 
+### 两条正交路线到达同一旋量时，切向指针会怎样转动？ {#sec-ch38-18-strict-native-reunion}
+
+取三位符号 $a=(-,-,-)$、$b=(-,+,+)$，令 $u_a=(1-i-j-k)/2$、$u_b=(1-i+j+k)/2$，记双侧门为 $G_{ab}(q)=u_aq\bar u_b$。从单位四元数 $k$ 出发，单门 $G_{aa}$ 送到 $j$；先用 $G_{ab}$ 再用 $G_{ba}$ 则得到 $k\to1\to j$。用哈密尔顿乘法逐项相乘即可验证，三个顶点两两正交。把各段补成单位球面上的最短大圆弧，直达弧长为 $\pi/2$，折线总长为 $\pi$。若让两条路线同时抵达，折线所需的平均弧速是直达的两倍。[有理四元数复算](https://github.com/the-omega-institute/trureturing-requests/issues/1563#issuecomment-7432663734)
+
+在任意三位地址 $a,b,c$ 上，设 $q_1=G_{ab}(q_0)$，$q_2=G_{bc}(q_1)=G_{ac}(q_0)$，并要求三个单位旋量两两正交。称这样的选择为一次严格正交的端点重合。沿折线搬运一个切向指针，然后用直达的逆搬运把它拉回起点。按球面短弧作列维–奇维塔平行移动所得的旋转记为 $L$，按各原生门自身的微分搬运所得的旋转记为 $G$。两者都作用在同一个三维切空间 $T_{q_0}S^3$。
+
+::: {.proposition #prop-ch38-native-reunion-frames title="严格正交重合处的两个切向标架" status="written-proof" proof="pf-ch38-native-reunion-frames" source="Quantum Geometry §38.18.3, strict native reunion frames" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1564"}
+每次严格正交的端点重合处，$L$ 和 $G$ 分别转过 $90^\circ$ 和 $120^\circ$，两根单位旋转轴的内积平方为 $1/3$。相对旋转 $L^{-1}G$ 转过 $180^\circ$，而 $L,G$ 生成立方体的 24 元保向旋转群。对任何单位切向量 $v$，都有 $\|Lv-v\|^2+\|Gv-v\|^2\ge1$，且可以取等。
+:::
+
+::: {.proof #pf-ch38-native-reunion-frames}
+记 $m=u_aq_0$。消去共同的右因子 $\bar u_c$ 后，端点重合等价于 $m$ 与 $u_b$ 交换。于是 $q_0=\bar u_a m$、$q_1=\bar u_b m=m\bar u_b$、$q_2=m\bar u_c$。两段的正交条件要求 $a,b$ 和 $b,c$ 的汉明距离各为二，留下 $8\cdot3\cdot3=72$ 个地址三元组。绕 $b$ 的体对角线转动时，$a,c$ 的横向投影夹角记为 $\alpha$，直达内积为 $(1+2\cos\alpha)/3$。两投影来自三个相隔 $120^\circ$ 的方向，所以令内积为零，每组三元组有两个射影解，均为赫尔维茨单位旋量的射线。取相反的输入符号给出相同的切向结论。[分类推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432645664)
+
+以 $q_1,q_2$ 及与两者正交的单位切向量 $h$ 为标架。沿三条短弧作平行移动，得到 $Lq_1=q_2$、$Lq_2=-q_1$、$Lh=h$。对门微分作同样的往返比较，得到 $G(v)=\bar u_a u_b u_a v\bar u_b$；写成 $v=q_0x$，它在纯虚四元数 $x$ 上就是 $u_b$ 的共轭作用。因此 $G$ 绕 $g=q_0\operatorname{Im}(u_b)/|\operatorname{Im}(u_b)|$ 转过 $120^\circ$。在上述 144 种情形逐项代入四元数，$g$ 在三条标架轴上的分量平方均为 $1/3$，且 $L^{-1}G$ 的切空间迹均为 $-1$。复算只用有理数。$L$ 交换两条坐标轴，$G$ 沿体对角线循环三条坐标轴；$L^2$ 及其共轭给出行列式为一的四种对角符号矩阵，故群的阶为 $6\cdot4$。[有限枚举与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432761916)
+
+最后，两个平方弦距之和的矩阵为 $5I-2hh^\top-3gg^\top$。后两项组成的正半定和在轴平面上的迹为五，行列式为 $6(1-1/3)=4$。因此平方弦距和的三个特征值为 $1,4,5$。沿最小特征向量观测即取等，沿任一旋转轴观测则只会漏掉对应的那一次转动。
+:::
+
 ## 38.18.4 64 卦有理旋子状态转移与 $\Omega\text{-FRACTRAN}$ 极简双层门编码 {#sec-ch38-18-4}
 
 现在正面回答那个直抵计算本体论核心的收官之问：**这 $64$ 种有理旋子状态转移与 $\Omega\text{-FRACTRAN}$ 的基本逻辑门集之间，究竟是否存在一套极简编码映射？**答案不仅肯定，而且在标量阿贝尔寄存器层与三维非阿贝尔旋子层同时达到了各自信息论与群论的严格极小下界（`手工推导` / `NUM`，双层架构标 `MODEL`）：
