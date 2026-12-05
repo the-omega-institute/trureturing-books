@@ -89,6 +89,28 @@ At $\gamma=1$, $C$ is diagonal. The trace of $A$ is at most $\sqrt{1+4e_A}$ whil
 For any $\gamma$ set $x=e_1$ and $y=(\sqrt\gamma,\sqrt{(1-\gamma)/3},\sqrt{(1-\gamma)/3},\sqrt{(1-\gamma)/3})^T$. Both satisfy $\|Pl\|^2\le3/4$ for $l=x,y$. For each $l$, take a unit vector $z$ along $Pl$ when it is nonzero, or any unit vector in $u^\perp$ otherwise. Use $A_l=(uu^*+hzz^*)/\sqrt{1+h^2}$. The diagonal squared norm equals $(1/4+h/2+h^2\sum|z_i|^4)/(1+h^2)$. The required excess $e$ determines $h=2e+O(e^2)$ uniformly in $z$. Use these two blocks for $A,B$ and let $C=txy^*$ with $t^2=1/[(x^*A^+x)(y^*B^+y)]$, where $+$ denotes the Moore–Penrose inverse. This makes the full block positive. Each inverse factor is at most $(3/4+O(h))/h$, giving $c=t^2\ge(64/9-o(1))e_Ae_B$ uniformly in $\gamma$. The matching fraction is exactly $\gamma$. Decreasing $t$ realizes every smaller positive $c$. [Derivation and sharp constant](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439512963)
 :::
 
+::: {.corollary #cor-klein64-near-uniform-matching-window title="Largest coarse cosine at a prescribed corner overlap" status="written-proof" proof="pf-klein64-near-uniform-matching-window" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439512963" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+Fix $\alpha=1/4+e_A,\ \beta=1/4+e_B$, with both excesses small and positive. For a prescribed matching fraction $\gamma$, the attainable positive coarse cosines form the interval $(0,c_{\max}]$. The bounds in the table have constants independent of both excesses and of $\gamma$.
+
+| Cross-side matching fraction | Largest coarse cosine |
+|---|---|
+| $\gamma=1/4$ | $c_{\max}=1$ |
+| $0\le\gamma\le1/2,\ \delta=\lvert\gamma-1/4\rvert>0$ | $c_{\max}\asymp\min\{1,\sqrt{e_Ae_B}/\delta,\min(e_A,e_B)/\delta^2\}$ |
+| $1/2\le\gamma\le1,\ g=\gamma-1/2$ | $c_{\max}\asymp e_Ae_B/(e_A+e_B+g^2)$ |
+
+For example, with $e_A=e_B=e$ and $\gamma=1/2+g$, the largest cosine has order $e$ up to $g$ of order $\sqrt e$, and order $e^2/g^2$ when $g/\sqrt e$ grows without bound.
+:::
+
+::: {.proof #pf-klein64-near-uniform-matching-window}
+Write $\Delta C$ for the diagonal of the cross block and keep the preceding proof's $u,P,P_A,P_B$. A unit leading eigenvector $a$ of $A$ has squared moduli $1/4+O(\sqrt{e_A})$. The norm of $P_A C$ is $O(\sqrt{e_A})$ in Frobenius norm by the contraction factorization. Decomposing $C=aa^* C+P_A C$ and comparing the squared diagonal norm with one quarter of the squared full norm therefore gives $|\gamma-1/4|\sqrt c=O(\sqrt{e_A})$, and the same holds on the other side. Centering the two four-tuples of column outer products in a Gram representation also gives $c|\gamma-1/4|\le\sqrt{e_Ae_B}$.
+
+For $\gamma\ge1/2$, the one-sided bounds give $c=O(\min(e_A,e_B))$. In Frobenius geometry, diagonal extraction on the space $P Z P=0$ has norm $1/\sqrt2$. Indeed the corresponding product with its adjoint, on four diagonal entries, is $I/2-J/16$ for the all-ones matrix $J$. After rephasing both sides, $P_A,P_B$ differ from $P$ by $O(\sqrt{e_A}),O(\sqrt{e_B})$. The tail compression has norm $O(\sqrt{e_Ae_B})$ as in the preceding proof. Thus $(\sqrt\gamma-1/\sqrt2)\sqrt c=O(\sqrt{e_Ae_B}+(\sqrt{e_A}+\sqrt{e_B})\sqrt c)$. The one-sided bounds absorb the last term, giving the upper bound for $g>0$.
+
+For attainment in order, put $Q=uu^*$ and use side blocks $(Q+h_jP)/\sqrt{1+3h_j^2}$ with $h_j=2e_j/3+O(e_j^2)$ chosen for the required shares. For unit Frobenius $Z$, setting $C=Z/\|A^{-1/2}ZB^{-1/2}\|_{\rm op}$ makes the full matrix positive. For the upper half, put $D=\operatorname{diag}(3,-1,-1,-1)/\sqrt{12}$, $T=\sqrt2(D-PDP)$ and $S=\sqrt2PDP$. These are orthogonal unit matrices $T,S$ with the same diagonal. For $Z=(T+vS)/\sqrt{1+v^2}$ choose $v\in[0,1]$ with $v/(1+v^2)=g$. The diagonal fraction is $\gamma$. Its inverse contraction norm is $O(h_A^{-1/2}+h_B^{-1/2}+v/\sqrt{h_Ah_B})$, and $v\le2g$.
+
+For the lower half take a real unit $l\perp u$ and $Z=tQ+xlu^*\pm yul^*$ with $t^2+x^2+y^2=1,\ xy=2\delta$. The squared diagonal norm is $1/4\pm\delta$. Assume $h_A\le h_B$ and put $r=\sqrt{h_A/h_B}$. If $2\delta(r+1/r)\le1$, take $x^2=2\delta r,\ y^2=2\delta/r$. Otherwise take $t=0,\ x\le y$, giving $x^2\le8\delta^2,\ r\le4\delta$. The squared inverse norm is $O(1+x^2/h_A+y^2/h_B)$ in each case. For $\gamma=1/4$, take pure-state populations obtained by adding $\sqrt{e_A}l_1,\sqrt{e_B}l_2$ to the uniform population, with orthogonal real zero-sum unit vectors $l_1,l_2$. Their overlap is $1/4$. Scaling the cross block down preserves $\gamma$ at every smaller positive cosine, and compactness gives attainment of the maximum. [Uniform upper and lower bounds](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439512963)
+:::
+
 ::: {.theorem #thm-klein64-pure-corner-overlap title="A pure-state test for all six address masses" status="written-proof" proof="pf-klein64-pure-corner-overlap" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438182847" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
 For positive totals $x,y,z$ in the preceding theorem, a pure state realizes the six masses exactly when $z=2\sqrt{xy}$ and the equal-corner share $\gamma$ of cross-side events lies in the table below. Exchange the sides so that their two conditional corner collision probabilities satisfy $1/4\le\alpha\le\beta\le1$. Put $r=\sqrt{\alpha-1/4}$, $s=\sqrt{\beta-1/4}$, $L=1/4-rs$, $U=1/4+rs$, and $m(t)=(1+\sqrt{2t-1})/2$ for $t\ge1/2$.
 
