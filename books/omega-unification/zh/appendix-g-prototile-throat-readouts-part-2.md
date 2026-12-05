@@ -34,7 +34,7 @@
 
 <a id="mirror-arc-qomega-octarcon-shared-address-resonance"></a>
 
-**MODEL · 三个单钟均值随截断高度趋于零的地址钟能否共同读出路径奇偶？** 把[三次频谱检测](#mirror-arc-qomega-octarcon-three-spectral-trials)的三个地址分别设为 $a=14$、$b=65$、$c=910=ab$，两类先验各半，类内均匀抽取一个旋转并在三次检测中固定。每个独立的高度样本从 $0<\gamma\le T$ 的正零点纵坐标按重数均匀抽取。三次使用同一根在实验前选优的单位标记，其坐标平方可取 $(0,t,1-t)$，$t=(3-\sqrt3)/6$。若有两个坐标平方相同，即使三钟共用纵坐标，判对概率也只有 $1/2$。早先的[三符号实验](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7413078830)用这些钟判断是否共用纵坐标。这里用相同的矩判断原生步数奇偶。三钟共用纵坐标 $\gamma$ 时，设 $A=\gamma\log a$、$B=\gamma\log b$。三份可见度的乘积满足
+**MODEL · 三个单钟均值随截断高度趋于零的地址钟能否共同读出路径奇偶？** 把[三次频谱检测](#mirror-arc-qomega-octarcon-three-spectral-trials)的三个地址分别设为 $a=14$、$b=65$、$c=910=ab$，两类先验各半，类内均匀抽取一个旋转并在三次检测中固定。每个独立的高度样本从 $0<\gamma\le T$ 的正零点纵坐标按重数均匀抽取。三次使用同一根在实验前选优的单位标记，其坐标平方可取 $(0,t,1-t)$，$t=(3-\sqrt3)/6$。若有两个坐标平方相同，即使三钟共用纵坐标，判对概率也只有 $1/2$。早先的实验用这些钟的矩判断是否共用纵坐标。参见[三符号实验的推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7413078830)。这里用相同的矩判断原生步数奇偶。三钟共用纵坐标 $\gamma$ 时，设 $A=\gamma\log a$、$B=\gamma\log b$。三份可见度的乘积满足
 $$\cos A\cos B\cos(A+B)=\tfrac14[1+\cos(2A)+\cos(2B)+\cos(2A+2B)].$$
 `ARGUED` 常数项来自整数恒等式 $14\cdot65=910$。三个单钟、任意两个钟的乘积，以及上式右侧的非恒定项，其固定频率都对应非素数幂。对两个钟用积化和差即可核对，包括比值 $65/14,65,14$。[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 与[附录 C 的尖截断估计](appendix-c.md#尖截断的陆道和) 把这些平均值约束为 $O(L)$，其中 $L=\log(T)/T$。
 

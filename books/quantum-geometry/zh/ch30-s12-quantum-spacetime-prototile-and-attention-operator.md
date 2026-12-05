@@ -97,6 +97,12 @@ $$
 
 深度二只保留首帧或只保留末帧时，独立均匀制备都以 $11/64$ 的概率留下候选。若只测一次自旋方向，条件于它落在正八分球，最大混合态的两种概率依次约为 $0.15594746$ 和 $0.19244332$，纯态 $(0,-1,0)$ 则更容易用首帧留下候选。[球面概率的区间核验](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410462989)
 
+若擦除段的位置和其余有序门均已知，一次带误差的余量读数能认出哪些父地址？令 $q$ 为深度 $t$ 的实际地址，$m(q)=\min_{j\ge0}R(64^jq)$。固定整数 $k\ge0$，在算术端点 $64^kq$ 读一次 $R$，绝对误差上界固定。擦除长度的临界指数是 $\beta_k=1-2^{-6k-1}$。对任意固定的 $\alpha<\beta_k$ 和阈值 $\tau$，只要连续擦除的帧数 $L\le t^\alpha$，在每个充分大的深度，凡 $m(q)\le\tau$ 的实际父址都可唯一辨认。因而给定 $p\ge0$，可返回这条射线上的一个严格负整数见证，或证明 $m(q)>-2^{-p}$。在原始端点读数时指数为 $1/2$，补一个算术零帧后为 $127/128$。
+
+临界处可在任意指定的有限前缀之后构造任意深的两条记录。擦去最后 $\lfloor t^{\beta_k}\rfloor$ 帧时，它们保留相同的有序门，一次余量读数之差趋于零，但两条射线的最低余量分别趋于零和正无穷。因此对每个固定正阈值，任何固定正误差都允许同一个报告对应两种答案。若 RH 失败，可进一步使第一条射线含有可签发的严格负端点。[单次读数的擦除界与临界构造](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431251332)
+
+若允许补零深度随 $t$ 增长，可处理占深度固定比例的缺窗。设绝对误差至多 $\delta>0$，$C=e^\gamma$，已知 $L\le\lambda t$，$0<\lambda<1$。当 $2\delta+2\tau<-C\ln[\lambda(2-\lambda)]$ 时，一次读数就能在充分深层辨认每个 $m(q)\le\tau$ 的父址（$\tau\ge0$）。若 $\lambda>e^{-2\delta/C}$，即使取得所有补零深度的读数，也有余量轨迹相容而最低值不同的两条射线。取 $\delta=1/1024$，近零地址的识别保证覆盖 $\lambda<0.96689411$，不可区分的构造覆盖 $\lambda>0.99890401$。两界之间的一般识别边界仍然开放。三帧例子中，$(10,39,13)$ 与 $(10,39,55)$ 只差末帧，最低值约为 $1.25271808$ 和 $1.25449736$。末帧擦去后，所有补零询问可以得到同一组容许读数，最低值却分居 $1.253$ 两侧。[线性缺窗两界与三帧反例](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431355512)
+
 每帧独立制备 $I_8/8$ 时，64 个门等概率。要在预定深度 $t$ 估计地址 $q_t$ 的除数比 $D(n)=\sigma(n)/n$，可只保留它模 $L_z=\operatorname{lcm}(1,\ldots,\lfloor z\rfloor)$ 的余数，用 $D(\gcd(q_t,L_z))$ 读数。取 $z=c\ln t$，$c>0$。几乎必然，加性误差的下极限为零，而且对每个固定 $\rho>1$，区间 $T\le t\le\rho T$ 内的最大误差随 $T\to\infty$ 趋于 $e^\gamma\ln(1+1/c)$。同一公式适用于补零后除数比的上确界 $2D(\operatorname{odd}q_t)$ 及其截断读数。取 $c=1$ 时，约 $\log_2 t$ 位模数给出的峰值为 $e^\gamma\ln2$。[公平门流的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413300788)
 
 同一串独立制备的 $I_8/8$ 帧可以用三个初始循环标号来读。对每个标号，在当前地址 $q_t$ 的 Robin 分数 $\sigma(q_t)/(e^\gamma q_t\ln\ln q_t)$ 达到整条补零链的最大值时记一次，并列也计。这里沿链可乘以 $64$，也可除以 $64$，只取大于 $5040$ 的整数。分数严格超过 $1$ 的峰才给出负余量证书。固定 $\alpha>1$，当 $T\to\infty$ 时，三个标号在 $T\le t<T^\alpha$ 的计数联合收敛到三个独立的泊松变量，各自均值为 $\ln\alpha/\ln2$。例如，在 $[T,T^2)$ 内，指定标号至少命中一次的概率趋于 $1-e^{-1}$，三个标号中至少一个命中的概率趋于 $1-e^{-3}\approx95.02\%$。沿几乎每条独立帧记录，每个标号截至 $T$ 的累计峰数都渐近于 $\ln\ln T/\ln2$。按一个实测方向逐层细分时，对几乎每条方向，每个标号的累计峰数渐近于 $(48/\pi^2)T/(\log_2 T)^2$。[独立帧计数的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430076172) · [单方向测量的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429966299)
@@ -345,6 +351,12 @@ $$
 :::
 
 在原胞中怎样用这个引理？固定 $M\ge1$ 且 $\gcd(M,42)=1$，取 $X=64^t$。在 $X\le h<2X$ 中，满足 $M\mid A$ 的父地址构成步长 $M$ 的一列，每个地址的六十四进制首位都是哨兵 $1$。写 $B=2m$，则 $m=32h+21$ 为奇数，且 $2m\equiv21\pmod M$。因此这些 $m$ 构成与步长 $32M$ 互素的等差列。取 $Y=64X+21$，记项数为 $N$。当 $t$ 增大时，$N$ 与 $X/M$ 相差至多 $1$，而 $\sum_{d\le Y}1/d\le1+\ln Y$。又因 $d\ge3$ 时 $1/d^2<1/(d(d-1))$，平方倒数之和至多 $7/4$。因此对充分大的 $t$，引理给出同一个父地址，使 $D(B)=\tfrac32D(m)<3$，而由 $M\mid A$ 得 $D(A)\ge D(M)$。从这一步比较两条零门射线的极小深度，还需用 [§22.4](ch22-s04-critical-line-and-rh.md#ex-robin-5040-threshold) 的逐帧增量。[极小深度差的手工推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7392631939)
+
+同一个深度 $t-1$ 的父地址 $b$ 有 $64$ 个可能的子地址 $q_s=64b+s$。取 $S=\{1,8,57,26\}$，记 $m(q)$ 为从 $q$ 补零所得整条射线的最低 Robin 余量，$A_t=e^\gamma\ln(t\ln64)$。在任意给定的有限前缀内选择同一个 $b$，四条射线中最高的余量最低点可以降到哪里？当 $t\to\infty$，有 $A_t-\min_b\max_{s\in S}m(q_s)\sim(505856\,A_t/25725)^{1/4}$。四个门差共有的奇素因子决定常数，其余小素数可用中国剩余定理分配到四个子地址。[四胞首项的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430850779)
+
+一次方向测量给出另一种读法。沿一个固定标号记录每层的实际父地址，再为这个父地址计算全部 $64$ 个可能子址的 $X_s=A_t-m(q_s)$ 和 $W_s=A_t-R(q_s)$。方向每层只进入其中一个子胞。对每个固定 Bloch 输入及几乎每条测得的方向，若 $s\ne v$，截至第 $T$ 层的乘积均值在 $T\to\infty$ 时趋于 $6\sum_{d\mid\mathrm{odd}(|s-v|)}d^{-3}$，其中 $\mathrm{odd}$ 表示奇部。例如门 $8,26$ 给出 $1514/243$，门 $1,8$ 给出 $6(1+7^{-3})$。若 $64$ 个通道曾被同一个未知置换打乱，$W_s$ 的均值可识别零门及各非零门的二进尾零数，与零门的 $X$ 乘积均值则确定门号的奇部。这能恢复全部门号，即使每次读数都承受绝对值至多 $2^{-22}$ 的误差。[§39.11 的原胞蓝图](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) · [逐方向校准与误差界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430927825)
+
+若只记录实际走过的门名，从第 $3$ 帧起再独立给出实际地址的有理余量读数，误差至多 $1/1024$，也能作有限证书。读者从哨兵 $1$ 按每张候选表重算实际地址，只在余量的有理区间与读数严格不相容时排除该表，对每个固定 Bloch 输入都几乎必然只剩真表。最短可签的记录恰为 $63$ 帧，而任何可靠读者的签发表时刻 $\tau$ 对每个输入态都有 $\mathbb E[\tau^2]=\infty$。 [实际轨迹上的有限签发](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431078069) · [最短记录与签发时间](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431098676)
 
 在第三张预设实验卡中对比克莱因喉道奇偶穿行下的 $720^\circ$ 玻色相融与 $360^\circ$ 费米泡利排斥：
 

@@ -129,18 +129,26 @@ $$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
 
 固定四列时，概率表可以在二次域上出现。若只固定其中三列，以及第四列到一个中心列的内积，第四列就可沿圆移动。对整个圆给出一个补全公式需要多大的函数域扩张？
 
-::: {.proposition #prop-seven-slot-leaf-family title="第四列沿圆变化时的泛型补全" status="written-proof" proof="pf-seven-slot-leaf-family" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430766488, 7430782966 and 7430896178" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
-在上述平方长 $7884$ 的四列中，任选一根为活动列，再从其余三根中任选一根为中心，保留原有符号的三角形内积与活动列到中心的内积。以 $t$ 有理参数化所得圆。对这十二种选择，最后三条有序射影方向的泛型补全曲线 $W/\mathbf Q(t)$ 都有周期二、指数四。能在函数域上给出补全的最小扩张次数为四，且 $\operatorname{Jac}(W)(\mathbf Q(t))\simeq\mathbf Z/3$。
+::: {.proposition #prop-seven-slot-leaf-family title="第四列沿圆变化时的泛型补全" status="written-proof" proof="pf-seven-slot-leaf-family" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430782966, 7430896178, 7431090931 and 7431192396" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+在上述平方长 $7884$ 的四列中，任选一根为活动列，再从其余三根中任选一根为中心，保留原有符号的三角形内积与活动列到中心的内积。以 $t$ 有理参数化所得圆。反转三角形的内积乘积符号后，带有理点的叶圆仅余活动列与中心标号为 $(1,2),(3,4),(4,3)$ 的三种。对原号十二条圆和这三条反号圆，最后三条有序射影方向的泛型补全曲线 $W/\mathbf Q(t)$ 都有周期二、指数四。能在函数域上给出补全的最小扩张次数为四，且 $\operatorname{Jac}(W)(\mathbf Q(t))\simeq\mathbf Z/3$。
+
+给定圆上的既约参数 $t=a/b$（$b>0$），记 $H(t)=\max(|a|,b)$，并令 $H(\infty)=1$。对每条圆，$H(t)\le B$ 且三条余线在所有完备化中可补全的有理参数至多有 $O((1+\log B)^M)$ 个，其中 $M$ 只依赖该圆。在下述十五个固定参数坐标中，高度至多 $500$ 的 $4\,566\,960$ 个带标号选择均不能给出全有理概率表。
 :::
 
 ::: {.proof #pf-seven-slot-leaf-family}
 设中心为 $u$、活动列原值为 $w$，令 $d=u^{\mathsf T}qw$、$e=w-du$、$h=7q^{-1}(u\times w)/(6\cdot7884)$。以 $v(t)=du+((1-219t^2)e+2th)/(1+219t^2)$ 替换 $w$，得四列矩阵 $V_t$。写 $D=7q^{-1}/3-V_tV_t^{\mathsf T}$、$H=D^{-1}$、$K=q-H$。后三条射影线须两两 $H$-正交，且 $K$ 在各线上为零。给定第一条 $[\ell]$，其正交平面含第二条零线的条件给出两二次曲面
 $$\ell^{\mathsf T}K\ell=0,\qquad y^2=-\ell^{\mathsf T}H\operatorname{adj}(K)H\ell.$$
-这条光滑交线有四次超平面除子。每个圆上都有光滑特化纤维，其每个有理二次除子类的线性系均为非分裂锥。因而这些纤维的指数为四。除子的次数在特化时保持，得到泛型指数四，并由超平面截得四次点。交线到第一条射影线所在锥的二重覆盖给有理的二次除子类，故周期为二。[十二个圆的特化与指数证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430782966)
+这条光滑交线有四次超平面除子。在每个原号圆上都有光滑特化纤维，其每个有理二次除子类的线性系均为非分裂锥。因而这些纤维的指数为四。除子的次数在特化时保持，得到泛型指数四，并由超平面截得四次点。交线到第一条射影线所在锥的二重覆盖给有理的二次除子类，故周期为二。[十二个圆的特化与指数证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430782966)
 
 置 $T=Dq-I$、$z=1+219t^2$、$s=z^2\mathrm{tr}(T^2)/2$、$a=z^2\det(T)/2$。取以上二次曲面束的行列式，就得到 Jacobian 的模型
 $$Y^2+2sXY+8a^2z^2Y=X^3.$$
-$s,a$ 都是四次多项式。六个单根 $az=0$ 给出 $I_6$ 纤维，$s^3-27a^2z^2$ 的十二个单根给出 $I_1$ 纤维，无穷远为良纤维。$(0,0)$ 的切线三重相交，给出三挠。三同源下降的第一像除去此扭点后只能取常数类，因为 $a,z$ 各不可约且无穷远处的赋值为三的倍数。对偶下降的潜在因子 $s^3-27a^2z^2$ 在 $\mathbf Q(\sqrt{-3})$ 上仍不可约，由范数立方条件也只剩常数。每个圆上取一个已验证秩零、扭三的良纤维，随后在 $t=0$ 处的一个有理素数检验赋值，就排除剩余常数类。两像的阶为三与一，故泛型有理秩为零。扭群又单射到该良纤维，得到所述截面群。[椭圆曲面与判别式](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430766488) · [三下降与十二组赋值](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430896178)
+$s,a$ 都是四次多项式。六个单根 $az=0$ 给出 $I_6$ 纤维，$s^3-27a^2z^2$ 的十二个单根给出 $I_1$ 纤维，无穷远为良纤维。$(0,0)$ 的切线三重相交，给出三挠。三同源下降的第一像除去此扭点后只能取常数类，因为 $a,z$ 各不可约且无穷远处的赋值为三的倍数。对偶下降的潜在因子 $s^3-27a^2z^2$ 在 $\mathbf Q(\sqrt{-3})$ 上仍不可约，由范数立方条件也只剩常数。在每个原号圆上取一个已验证秩零、扭三的良纤维，随后在 $t=0$ 处的一个有理素数检验赋值，就排除剩余常数类。两像的阶为三与一，故泛型有理秩为零。扭群又单射到该良纤维，得到所述截面群。[椭圆曲面与判别式](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430766488) · [三下降与十二组赋值](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430896178)
+
+对于反号圆，令 $Q$ 为按中心排首的三锚 Gram。给定中心内积 $d$，叶为有理单位列的条件是中心正交平面的二元型表示 $1-d^2$；十二种选择中九种有有限处障碍，另三种有有理点。以这些点参数化圆，上述行列式模型与水平下降仍然成立。用有限素数处的赋值压缩第一下降的候选，再将三次覆盖约化到三条共轭直线，可排尽所有非平凡常数类。对偶常数类在模七处排除，故截面群仍为三阶。每条反号圆也有第一余线锥不分裂的特化。次数二类的线性系就是该锥，而所有 Jacobian 有理点都可二除，故其他有理二次类的线性系与它同构。由超平面截面得到指数四。[有理叶圆的判定](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430670303) · [反号的三下降与指数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431090931)
+
+把活动列的分母写为 $z=1+kt^2$。原号取上述 $k=219$，反号取来源中各自固定的有理基点与参数。令 $f$ 为 $z^2\det(Dq)$ 的本原整多项式部分（反号用 $Q$ 代替 $q$）。十五个 $f$ 都是无重根四次，其零点与 $z$ 的零点、$Dq$ 的特征值碰撞点均相离。在有限个坏素数以外，若 $p\mid b^4f(a/b)$，则 $D$ 约化为秩二且 $Dq$ 谱单。若行列式赋值为奇，三条本原余线将约化为非退化二平面内三条非零范数的两两正交直线，所以赋值必偶。于是 $f(t)$ 只落在有限多个有理平方类 $d$ 中。扭转 $d y^2=f(t)$ 有亏格一，有有理点时其 Mordell–Weil 格中的典范高度随格点距离的平方增长。由二次映射 $t$ 的高度比较，秩为 $r$ 的扭转至多贡献 $O((1+\log B)^{r/2})$ 个参数。相加即得上界。[秩二约化引理](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431078170)
+
+在指定坐标下，每族有 $304\,463$ 个高度至多 $500$ 的有限参数和一个无穷点。用结式确定坏素数后，对齐次四次值除尽这些素因子，余数须为平方。有限非零参数仅余 $(\text{活动列},\text{中心},t)=(2,3,1/106)$ 和 $(4,2,-14/25)$。前者的第一余线锥在 $13$ 处无点，后者的方向四次在 $5$ 处无点。十五个无穷点各有局部障碍。其余候选是十二条原号圆上的 $t=0$，都对应同一组原锚，其有序射影余线有整体障碍。[固定坐标、结式与逐项复核](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431192396) · [原锚的有理方向障碍](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429842181)
 :::
 
 ## 四面体顶点上的四个根
@@ -189,8 +197,8 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 
 若只要求四环延拓成全有理概率表，单位列可以含有无理数。两条缺边仍给出有理锚参数，余下需要恢复的是三条有序射影直线。
 
-::: {.proposition #prop-seven-slot-four-cycle-rational-table title="四环能延拓为有理概率表的判据" status="written-proof" proof="pf-seven-slot-four-cycle-rational-table" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430649533, 7430703096 and 7430782966" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
-在同样三个四环中，若所有 $64$ 个读数有理，缺边的有符号 Gram 元 $x,y$ 均有理。按谱比例与符号选择相应的椭圆基曲线。一个满足正定条件的有理锚产生全有理概率表，当且仅当其射影方向的亏格一纤维有有理点。在原比例、原符号的三条基上，通用方向扭子的周期为二、指数为四，得到一个方向点的最小函数域扩张次数恰为四。
+::: {.proposition #prop-seven-slot-four-cycle-rational-table title="四环能延拓为有理概率表的判据" status="written-proof" proof="pf-seven-slot-four-cycle-rational-table" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430649533, 7430703096, 7430782966 and 7431078170" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+在同样三个四环中，若所有 $64$ 个读数有理，缺边的有符号 Gram 元 $x,y$ 均有理。按谱比例与符号选择相应的椭圆基曲线。一个满足正定条件的有理锚产生全有理概率表，当且仅当其射影方向的亏格一纤维有有理点。只有有限多个有理锚在每个完备化都容许三条所需的射影方向，因此也只有有限多个可以延拓为全有理表。在原比例、原符号的三条基上，通用方向扭子的周期为二、指数为四，得到一个方向点的最小函数域扩张次数恰为四。
 :::
 
 ::: {.proof #pf-seven-slot-four-cycle-rational-table}
@@ -198,7 +206,9 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 
 取有理 $x,y$，把后一对锚除以 $\sqrt r$。此时用有理坐标表示四锚 $a_i$，其度量为 $q$，平方长为 $n_i=1,1,1/r,1/r$。保留 $q$ 及 $D=(7/3)q^{-1}-\sum_i a_i a_i^\mathsf T/n_i$ 均正定的实锚，置 $H=D^{-1}$，$K=q-H$。四锚的平方读数恢复各条射影方向。反之，第一条方向 $\ell$ 的 $H$-正交平面上还有两条 $K$-零线可在有理数上取到，恰当判别式为平方。因此所求纤维在 $\mathbf P^3$ 中为
 $$\ell^\mathsf TK\ell=0,\qquad h^2=-\ell^\mathsf TH\operatorname{adj}(K)H\ell.$$
-这些有理锚的正则性检验保证两二次曲面的交光滑。其有理点给出三条有理方向，按实范数归一便得到全部平方读数有理的补全。到平方内积椭圆商的映射是倍二映射的扭转，故通用周期整除二。原比例、原符号下若有有理截面，真性会使它在已知无有理方向的光滑原纤维处延拓，故周期恰为二。其他有理基点上的存在性仍须判定。[纤维、Jacobian 与通用周期](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430703096)
+这些有理锚的正则性检验保证两二次曲面的交光滑。其有理点给出三条有理方向，按实范数归一便得到全部平方读数有理的补全。到平方内积椭圆商的映射是倍二映射的扭转，故通用周期整除二。原比例、原符号下若有有理截面，真性会使它在已知无有理方向的光滑原纤维处延拓，故周期恰为二。[纤维、Jacobian 与通用周期](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430703096)
+
+为约束锚，置 $g=\det(Dq)$。在每条椭圆基上它有八个单零点和四个二重极点。除去有限组素数 $S$，这些点保持相离，且在零点附近 $q$ 整而酉模，$D$ 整，$Dq$ 的剩余谱简单、剩余秩为二。若 $v_p(g)$ 为正奇数，可整合同分解 $D=D_2\perp[d]$，其中 $D_2$ 酉模，$v_p(d)=2m+1$。在本原方向 $(u,z)$ 上，$q=H$ 迫 $v_p(z)\ge m+1$。三条方向因而约化为平面中三个非零且两两 $D_2^{-1}$-正交的向量。若其中一个各向同性，它也使二元剩余度量 $q_2$ 为零，两种型的协向量都湮灭同一条线，故它是 $D_2 q_2$ 的各向同性本征线，与简单自伴谱矛盾。三个非各向同性的正交向量又不能存在于一个平面中。故每个 $p\notin S$ 的赋值均为偶数，包括二重极点附近的赋值。对有局部解的有理锚，$g$ 只有有限多种平方类 $d$ 可取。相应双覆盖 $z^2=g/d$ 各在八点分歧，亏格为五。Faltings 定理给出有限性。取约分分数的高度 $H(a/b)=\max(|a|,|b|)$。在 $\min(H(x),H(y))\le250000$ 内，两条缺边的投影共给出 $33$ 个带标号候选，其中 $10$ 个在实处排除、$20$ 个由某个素数排除，其余 $3$ 个均为无有理方向点的原锚。此界以外的完整枚举仍开放。[局部归约与二十四组分歧证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431078170)
 
 每个原四环还有一个光滑反射纤维，其首条方向的锥在 $\mathbf Q_{19}$ 无点。忘掉其余两线的顺序给出次数二的除子类，其完整线性系是这个锥。其余有理次数二类与它相差一个有理 Jacobian 点。三处反射的下降计算均给出这些点在 $\mathbf Q_{19}$ 上可二除，按局部的一半平移就将两个线性系同构。因此没有一个有理次数二类有有理有效代表。超平面截面的次数为四，故反射纤维的指数为四。闭点在光滑纤维上保次数特化，迫通用指数也为四；每个通用超平面截面于是都是一个四次闭点。原六个读数的完整表最小域次数为二。将一端锚沿另外两锚张成的平面反射，只替换其一条边的读数。改 $14,23,24,34$ 中任一项，最小次数均升为四。改 $13$ 仍为二，改 $12$ 则无实表。[三个反射纤维的周期与指数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430782966)
 :::

@@ -675,3 +675,60 @@ $$
 主区间边界带的零点计数为 $O((\delta+1)\log K)$，每个纵坐标的精确读数绝对值乘概率权重为 $O(a^2)$，故对绝对读数扰动的期望贡献为 $O(a^2\log K)$。折叠区间端点附近对应边界带的零点计数为 $O((\delta+1)\log(2+j/a))$，每个纵坐标的加权读数为 $O(a^4K^2/j^2)$。总量为 $O(a^4K^2\log(1/a))$。两种边界贡献均为 $o(a^2K)$，关于 $H\ge K$ 一致成立。该论证允许纵坐标恰在阈值处以及任意依赖纵坐标的误差。
 
 在观测示性函数保留的任意区间内，$d(t)\le K+\delta$。其中理想守卫亏损的期望在主区间的量级为 $O(a^2K\log K)$，由零点计数和 $1-\cos(at)\le a^2t^2/2$ 得到。由同样的绝对权重计算，折叠区间贡献至多为 $O(a^4K^3\log(1/a))=o(a^2K\log K)$。展开三次读数的乘积，在保留集上绝对误差的期望至多为 $4\beta+4\alpha\mathbb E_H[(1-\cos(a\gamma))\mathbf1_{\mathrm{observed\ retain}}]+4\alpha\beta$。计入边界误差，得 $\mathbb E_H|T_{\rm observed}-T|=o(a^2K)$。拒绝时乘积本身的绝对值至多为 $4(1+\alpha)\beta=o(a^2K)$。对样本均值使用 Markov 不等式，可知标定后的观测估计量与理想估计量之差依概率趋零，故相同的正态极限和理想拒绝律给出稳健的标定区分。
+
+#### 有标定精度时一次守卫余弦读数已足够 {#ou-native-qian-prime-grid-one-reading}
+
+整数网格的两个参考时滞为 $ja$ 和 $(j+1)a$，其中 $j=\lfloor\log(m)/a\rfloor$。记只保留的守卫余弦为 $z=\cos(aG\gamma)$。对 Chebyshev 多项式 $T_k(\cos x)=\cos(kx)$，定义
+$$
+ F_j(z)=2(z-1)[T_j(z)+T_{j+1}(z)].
+$$
+准入时 $F_j(z)$ 准确等于原三次读数的 $Y$。拒绝时 $z=1$，两个读数均为零。该恒等式对每个带符号纵坐标逐点成立，沿用原固定增益和实际测试的几何续接。由单次保留的守卫读数确定性数值后处理可代替单独制备的参考通道。特别地，有效截止统计量恰为
+$$
+ F_j(z)\,\mathbf1\{z\ge\cos(aK)\}.
+$$
+任意实际 $H\ge K$（包括无界高度）、$K\to\infty$、$aK\to0$ 下，该单读数统计量具有此前折叠截止结果的相同两矩及正态极限。物理操作仅需受守卫的单腿或停机。多项式次数 $j+1$ 按 $1/a$ 的量级增长，计算在后处理中进行，无需额外物理时钟时滞。 已锁定的 Mathlib 依赖中 `Polynomial.Chebyshev.T_real_cos` 已证明多项式求值恒等式。 [Chebyshev 求值](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean#L149)
+
+设唯一保留的余弦读数具有有界加性误差 $\beta$，先将观测值截到 $[-1,1]$ 再计算多项式与阈值。记
+$$
+ \delta=\frac{\beta}{a^2K}.
+$$
+在 $n\sim sK\log K$ 的取样尺度下，保持同一极限估计量的充分条件为
+$$
+ \delta=o\big((\log K\,\log\log K)^{-1}\big).
+$$
+令 $K$ 充分大以使两对数为正。这给出无需参考读数的单读数构造的有界误差保证。拒绝时截过的观测读数绝对值至多为 $4\beta$，其归一化值趋零。
+
+为证明该界，记 $z'$ 为截过的观测值，则 $|z'-z|\le\beta$。准入时记 $d=d(t)$ 为 $t=|\gamma|$ 与 $2\pi/a$ 的最近整数倍的距离，故 $z=\cos(ad)$。依上一证明的阈值论证，观测示性函数发生改变必有 $|d-K|\le C\delta$，由理想读数带来的绝对误差期望贡献为 $O(a^2\log K+a^4K^2\log(1/a))=o(a^2K)$。在观测保留集上 $d\le K+C\delta$，因此该集合中 $ad=o(1)$。
+
+在此集合中的多项式求值扰动满足
+$$
+ |F_j(z')-F_j(z)|\le C_m\big[\beta+\min(a^2d^2,\beta d)\big].
+$$
+事实上可将差展开为 $2(z'-z)[T_j(z')+T_{j+1}(z')]+2(z-1)[T_j(z')-T_j(z)+T_{j+1}(z')-T_{j+1}(z)]$。第一项至多为 $4\beta$。若 $1-z\le2\beta$，因 $T_k$ 在 $[-1,1]$ 上有界，第二项为 $O(\beta)$。否则 $z$ 与 $z'$ 之间所有中间值的亏损与 $1-z\asymp a^2d^2$ 同阶。对该线段上一点 $r=\cos x$，因 $x\asymp ad$，有 $|T_k'(r)|=k|\sin(kx)|/\sin x\le Ck/(ad)$。此导数界乘以 $1-z$ 得到 $Ckad\le C_m d$，其中 $k=j,j+1$，因为 $a(j+1)\le\log m+a$。有界性也给出第二项的上界 $C a^2d^2$。二界合并即为所示最小值。$d=0$ 已包含在第一种情况。
+
+对主区间 $d=t$ 置 $M=\max(1,\beta/a^2)$，最终有 $M\le K/2$。在 $t\le M$ 上求和 $a^2t^2$，在 $M$ 之上求和 $\beta t$，均使用实际截止下的正纵坐标 Poisson 权重。Riemann–von Mangoldt 公式给出的贡献上界为
+$$
+ C_m\big[a^2M\log(2+M)+\beta\log(2+K)(1+\log((K+1)/M))\big].
+$$
+第一项使用 $t^2/(t^2+1/4)\le1$ 及 $N(M)=O(M\log(2+M))$，第二项利用 $t/(t^2+1/4)\le1/t$ 与 $N(t)=O(t\log(2+t))$ 分部求和。若 $\beta<a^2$，该界除以 $a^2K$ 得 $O(\log^2 K/K)$。若 $\beta\ge a^2$，则 $M=\delta K$，此比值为 $O_m(\delta\log K(1+\log(1/\delta)))$，在所给精度假设下趋于零。函数 $r(1+\log(1/r))$ 在 $0<r<1$ 上递增，将 $r=\varepsilon/(\log K\log\log K)$、$\varepsilon\to0$ 代入即可验证此极限。
+
+对折叠区间选取最小值中的上界 $\beta d$。此处 $d\le K+C\delta$，其 Poisson 概率总量为 $O(a^2K\log(1/a))$。故贡献除以 $a^2K$ 得 $O_m(\delta(aK)^2\log(1/a))$，由已证明的 $(aK)^2\log(1/a)/\log K\to0$ 知其趋零。常数 $\beta$ 项归一后仅贡献 $O(\delta)$。加上阈值边界带的界即得 $\mathbb E_H|T_{\rm observed}-T|=o(a^2K)$，关于实际截断及网格余位一致成立。对样本均值使用 Markov 不等式，即使误差依赖纵坐标，也可将理想单读数估计量的正态极限传递到扰动后的估计量。
+
+对于上述特定多项式与阈值统计量，在任意依赖纵坐标的有界误差下保持相同中心化极限的统一保证中，此对数精度阶是尖锐的。固定 $\lambda>0$，取允许误差大小
+$$
+ \beta=\lambda a^2K/(\log K\log\log K),\qquad M=\beta/a^2.
+$$
+存在这样的误差，使 $n\sim sK\log K$ 时归一化偏差为正且有正下界。因此，当误差预算与上述尺度之比不趋零时，不能统一保证该统计量的相同中心化正态极限。
+
+为证明此结果，将误差限制在主区间 $L<t\le U=K/2$ 中，其中 $L=C_m M$，$C_m$ 为充分大的固定常数。此时 $L\to\infty$ 且 $U/L\to\infty$。在 $z=\cos(at)$ 对多项式求导给出
+$$
+ F_j'(\cos(at))=2[\cos(jat)+\cos((j+1)at)]
+ -2\tan(at/2)[j\sin(jat)+(j+1)\sin((j+1)at)].
+$$
+由于 $aj=u-\theta a$，当 $t\le K$ 时一致等于 $-2ut\sin(ut)+O_m(1+at^2)$。在指定区间中满足 $|\sin(ut)|\ge1/2$ 的子集上，导数绝对值至少为 $c_m t$，且在距 $z$ 至多 $\beta$ 的余弦值线段上符号不变。事实上此时亏损与 $a^2t^2\gg\beta$ 同阶，故对应的扰动商 $t'=\arccos(z')/a$ 满足 $|t'-t|\le C\beta/(a^2t)=CM/t$。取 $C_m$ 足够大可使相位改变量 $u|t'-t|$ 足够小，且 $at'\to0$ 一致成立。两端点均留在主保留区间内。选择沿导数方向的误差 $+\beta$ 或 $-\beta$，其他处取零误差。则观测读数在该子集增加至少 $c_m\beta t$，其他处不减少。
+
+记 $b(t)=t/(t^2+1/4)$。由 Riemann–von Mangoldt 公式及分部求和，
+$$
+ \sum_{L<\gamma\le U} b(\gamma)\sim\frac{\log^2U-\log^2L}{4\pi}\asymp\log K\log\log K.
+$$
+计数余项贡献 $O(\log L/L)$，在渐近主项中用 $1/t$ 代替 $b(t)$ 的误差为 $O(\log L/L^2)$。将 $m^2$ 处的 Landau 估计作用于同一权重，得 $\sum_{L<\gamma\le U} b(\gamma)\cos(2u\gamma)=O_m(\log(U/L)+\log^2(2+L)/L)$，其量级小于正权重和。因此 $\sin^2(u\gamma)$ 的加权和渐近于总量的一半。逐点不等式 $\sin^2 x\le1/4+(3/4)\mathbf1\{|\sin x|\ge1/2\}$ 表明选中子集具有固定正比例的权重。因为 $H\ge K$，Poisson 归一后由此引起的读数增量期望至少为 $c_m\beta\log K\log\log K=c_m\lambda a^2K$。此前证明的扰动上界表明在此精度阶上归一化期望有界。所选区间上的读数变化至多为 $C_m\beta t$，由导数界可知变化的二阶矩为 $O_m(\beta^2K\log K)$。在 $n\sim sK\log K$ 的取样下，其样本均值的方差除以 $a^4K^2$ 后趋于零。因此附加归一化偏差集中且有正下界，沿子序列收敛于正值，移动理想正态标定。更大的预算仍允许同样选择的误差。这证明了指定统计量及对抗性误差模型下的尖锐性。

@@ -2,7 +2,7 @@
 
 <a id="ou-zero-occurrence-main"></a>
 
-Can fair bits sample the full signed, multiplicity-sensitive Poisson law of the actual zeta zeros exactly? For the original law centered at zero with width $b>0$, they can, uniformly relative to any Cauchy name of $b$; an autonomous digital sampler exists exactly for computable $b$. Using the book's classical RH input, certified contour counts of the actual completed zeta function give computable ordered occurrences without deciding simplicity or equality of roots. A finite-stage interval sampler uses between the entropy and the entropy plus seven fair bits in expectation. The same law has infinite mean rank and absolute height, so short records and finite expected bit consumption coexist with infinite expected comparison cost for sequential inversion.
+Can fair bits sample the full signed, multiplicity-sensitive Poisson law of the actual zeta zeros exactly? For the original law centered at zero with width $b>0$, they can, uniformly relative to any Cauchy name of $b$; an autonomous digital sampler exists exactly for computable $b$. Using the book's classical RH input, certified contour counts of the actual completed zeta function give computable ordered occurrences without deciding simplicity or equality of roots. A finite-stage interval sampler uses between the entropy and the entropy plus seven fair bits in expectation. Yet at one computable width every eligible ordinary autonomous exact sampler has infinite expected total machine time. Thus short records and finite expected bit consumption do not ensure finite expected computation time; rank-ordered sequential inversion diverges at every positive width.
 
 This page retains [C.7's original normalization](ch03-s04-poisson-preparations-and-clock-readouts.md) and supplies the effective construction, records and cost analysis for its law centered at zero. The mathematics below is an `ARGUED` written deduction; RH is the existing frozen statement [RH], and each imported classical fact has its stated source. Physical fresh randomness, native calibration, reference return and integrability of actual acquisition/runtime costs remain distinct `MODEL` contracts. [Finite Li Estimation](appendix-g-finite-li-phase-access.md) and [Conditional Li Scores](appendix-g-conditional-li-history.md) use this mathematical source at the precise scopes below.
 
@@ -58,7 +58,13 @@ A repeated ordinate occupies as many consecutive ranks as its analytic multiplic
 
 7. A separately initialized instance, using fair bits fresh conditional on the full reached history and all relevant retained memory, has conditional output law $p$. An independently supplied exact nominal harmonic lottery gives joint conditional law $p_ow_j$. This supplies the occurrence-sampling part of the [conditional calibration contract](appendix-g-conditional-li-history.md#conditional-li-calibration), retaining its other calibration, secrecy, record and memory premises. Section 8 treats null histories and constant-score boundaries.
 
-The inference order is actual compact analytic evaluation and nonvanishing at the origin, certified finite counts, rank refinement, normalization and named probabilities, the effective sampler, information and moment estimates, records and cost distinctions, and finally the conditional consumer bridge. The classical counting formula also supplies the elementary convergence needed for normalization. No unknown Li coefficient is an input at any step.
+8. There is a real with an explicit total Cauchy-name program,
+   $$
+   b_*\in[5/4,7/4]\subset(1,2),
+   $$
+   such that for every autonomous finite-description ordinary machine $M$, and every fixed injective finite-word encoding in its output alphabet, almost-sure completion with exactly the full law (2) at this width implies $\mathbb E T_M=\infty$. In the [local-transition model of Section 7.3](#ou-zero-occurrence-native-time), $T_M$ includes all initialization, deterministic computation, bit reading and output until completion. There is no runtime input, oracle, noncomputable advice or unit-cost exact-real operation. At the same width the autonomous sampler of Sections 4 and 6 still exists, with $H(p_{b_*})\leq\mathbb E B\leq H(p_{b_*})+7$ and finite expected compact-record length at every fixed precision. The assertion covers each individual program, including finite optimized names, constants and caches. It requires no program to work at several widths and gives no classification of prescribed computable widths.
+
+The inference order is actual compact analytic evaluation and nonvanishing at the origin, certified finite counts, rank refinement, normalization and named probabilities, the effective sampler, information and moment estimates, records and cost distinctions. Section 7.3 then combines finite-time simulations, actual probability separation and an explicit modulus to exclude each machine and proposed finite mean bound, producing a computable limit that retains every closed-interval exclusion. Section 8 supplies the conditional consumer bridge. The classical counting formula also supplies the elementary convergence needed for normalization. No unknown Li coefficient is an input at any step.
 
 ## 1. Arithmetic input and classical results
 
@@ -475,7 +481,7 @@ A fixed finite cached prefix does not remove this divergence. After bypassing at
 
 More generally let $C\geq0$ be an actual extended-valued cost for one draw, including any internal randomness. If for some $c>0$ and $k_0$ its conditional expected cost given $(\sigma,k)$ is at least $ck$ for every $k\geq k_0$ and both signs, then $\mathbb E C=\infty$. The same conclusion holds for an eventual lower bound $c\gamma_k$. It also holds when the lower bound is pathwise, since then it holds conditionally. The divergent first moments in Section 5 prove these assertions after deleting a finite initial sum. Bounds on an event or subset require that subset's own weighted lower sum to diverge; the assertion is not silently extended to arbitrary sparse subsets.
 
-These conclusions concern specified algorithms or charges. They are not lower bounds of infinite expected runtime for every exact sampler. In particular Section 4's finite expected bit count measures a different resource from sequential ideal comparisons.
+These conclusions concern specified algorithms or charges and do not themselves imply infinite expected runtime for every exact sampler. Section 4's finite expected bit count measures a different resource from sequential ideal comparisons. Section 7.3 obtains an all-program conclusion at one constructed computable width by a separate argument.
 
 ### 7.2 The exact expectation to be bounded
 
@@ -496,7 +502,7 @@ $$
 \sum_{o,j}p_ow_j c_a(h,o,j)\,dP_{H_{a-1}}(h).
 \tag{35}
 $$
-Conditional Tonelli followed by the tower property proves this identity, including infinite values. If an actual sampler lacks that conditional law, replace $p_ow_j$ by its actual conditional kernel in (35). A marginal law, or an ideal process's kernel, cannot substitute for it.
+Conditional Tonelli followed by the tower property proves this identity, including infinite values. When $w_j=0$, the corresponding conditional cost can be assigned any value and its weighted contribution is interpreted as zero; no conditional division is used. If an actual sampler lacks that conditional law, replace $p_ow_j$ by its actual conditional kernel in (35). A marginal law, or an ideal process's kernel, cannot substitute for it.
 
 For fixed finite constants, a supplied upper profile $c(o)\leq M(1+(\log(2+k))^r)$, $r\geq0$, is integrable by Section 5. So is $M(1+\gamma_k^q)$ with $0\leq q<1$. A history-dependent coefficient needs its corresponding integrated bound in (35); pointwise finiteness at each history alone does not provide a finite expectation. The word “sublinear” without a quantitative integrable profile is insufficient: the profile $\gamma_k/\log(2+\gamma_k)$ is sublinear in height, but (33) and $\log\gamma_k\sim\log k$ make its weighted series comparable to $\sum_k1/k$, which diverges.
 
@@ -517,6 +523,231 @@ $$
 \tag{36}
 $$
 with initialization and genuinely one-time costs additionally charged when incurred. A certified reusable cost follows its reuse contract; it is neither automatically multiplied per copy nor automatically free thereafter. The [logical resource formulas (36)–(38) in L](appendix-g-conditional-li-history.md#conditional-li-costs) bound logical totals under a producer cap. They are distinct from (36) here, which concerns full acquisition/runtime integrability. This page supplies terminating mathematical record-generation subroutines and finite expected fair-bit consumption. It gives no growth bound for deterministic search costs and no apparatus costs, so it does not discharge (36).
+
+**Actual charging at the constructed width.** Take $b_*$ from Section 7.3. Suppose a separately initialized ordinary digital realization actually executes an eligible full-law draw, and a nonnegative account pays for its total native machine time. For example, suppose that for fixed $\alpha>0$ and finite $\beta\geq0$ the pathwise bound is
+
+$$
+T_M\leq\beta+\alpha(C_{\rm sample}+C_{\rm occ}+C_{\rm init}).
+$$
+
+Then this account has infinite expectation: otherwise $\mathbb E T_M$ would be finite, contrary to Section 7.3. Here $C_{\rm init}$ is initialization not already included in the first two categories. If it is already included, or has finite separate expectation, then $\mathbb E(C_{\rm sample}+C_{\rm occ})=\infty$. Actual conditional profiles also suffice directly. Put $\tau(o)=\mathbb E[T_M\mid O=o]$ and $c_r(o)=\mathbb E[C_r\mid O=o]$; it is enough to supply, for every $o$,
+
+$$
+\tau(o)\leq\beta+\alpha\bigl(c_{\rm sample}(o)+c_{\rm occ}(o)+c_{\rm init}(o)\bigr).
+$$
+
+By (34), $\sum_o p_{b_*}(o)\tau(o)=\infty$. A finite weighted sum of the charged profiles on the right would make the left finite by normalization, again a contradiction. These actual conditional bounds need no pathwise domination. The categories must partition or pay for the same execution once: one occurrence acquisition is not charged again for every mixed copy or controlled call. Label acquisition and printing, and any additionally generated enclosure or certificate, are charged when incurred. Finite one-time deterministic initialization, tables and caches were already included in the universal finite-description quantifier.
+
+For the deterministic finite $K\geq1$ in (35), the conditional law, freshness and initialization premises of Section 8.1 must still be supplied for the actual implementation. If a batch meets the separate-draw and charging conditions above, its corresponding expected cost is infinite. In the [finite-classical-history extension of Section 7.3](#ou-zero-occurrence-finite-history), conditional domination at each qualifying history makes the inner conditional cost infinite there. A single positive-probability discrete history suffices for infinite batch expectation; an almost-everywhere premise also makes that batch's term in (35) infinite. Other nonnegative charges cannot cancel it, so such a realization cannot satisfy (36), including initialization, one-time and reuse charges when incurred. An abstract conditional occurrence kernel alone implies no machine-time charge; without actual domination this inference is unavailable. Section 8.2's zero-score and constant estimators that need no occurrence draw still incur no such sampling charge, and the other native, memory and physical contracts retain their scopes.
+
+### 7.3 Infinite mean time for every ordinary sampler at one computable width
+
+<a id="ou-zero-occurrence-native-time"></a>
+
+We prove clause 8 of the main result. Write $p_b(o)$ for (2), making its width dependence explicit. Every analytic input is already established on this page: (8), (10) and (11) give the original normalization, unbounded distinct positive heights and inverse-square convergence; Section 2.4 gives the total actual-rank enclosure algorithm; Section 3.1 gives named probabilities. No effective asymptotic zero-tail constant, simplicity, root equality or tail oracle is used below.
+
+**Ordinary machines and finite descriptions.** An autonomous machine starts in a fixed control state with blank work tapes, empty output channels and a fresh independent fair-bit tape. Its description specifies finitely many work tapes and output channels, one designated label channel, finite work/output alphabets, states and a local transition table. A primitive step is a deterministic local tape operation, a request of one new fair bit, emission of one symbol on one channel, or a halt; heads make bounded local moves $-1,0,+1$. Every executed initialization operation and the halt are charged. Completion time $T$ is a nonnegative integer, with $T=\infty$ on noncompletion. Copying or constructing tables, names, records or states is part of execution. The fixed program text may contain any finite tables, integers, rational constants, certificates and auxiliary programs. There is no free input name, noncomputable real constant, infinite advice, exact-real primitive or external oracle. All execution of an included total name program is charged.
+
+The probability space is $\{0,1\}^{\mathbb N_+}$ with independent fair product measure. Each finite completion is determined by a finite bit prefix, so time and output events are measurable. Null nonhalting tapes allowed by almost-sure halting still have $T=\infty$. For any fixed injective encoding $e:\mathcal O\to\Sigma^*$, the label channel prints $e(o)$; opposite signs and distinct multiplicity slots have distinct finite words. We need neither enumerate the infinite map $e$ nor execute a general decoder: we compare two specified finite words. Additional records can occupy other channels, with generation, printing and waiting for completion all charged. A syntactically delimited label field can likewise be matched directly. No finite expected cost for conversion between arbitrary encodings is assumed.
+
+Fix length-then-lexicographic order on finite binary encodings. Integers and finite tuples use self-delimiting codes; tables list states, symbols and entries in numeric order; rationals use reduced numerator/positive-denominator codes. A total parser interprets missing or malformed transitions as a noncompletion state. Tape and channel counts, alphabets and the designated channel are finite syntactic data, so all these descriptions can be enumerated effectively. Fix one implementation of the total analytic programs of Sections 2 and 3, taking the first successful finite witness in this ordering. These choices fix a particular construction; the resulting real need not be independent of coding conventions.
+
+Enumerate all tuples
+
+$$
+(M,\chi_0,\chi_1,C),\qquad C\in\mathbb N_+,
+\tag{41}
+$$
+
+where $\chi_0,\chi_1$ are distinct finite words over the machine's label alphabet, unrelated to the harmonic weights $w_j$. The prescribed order of finite encodings gives an infinite list. Syntactically invalid tuples can be rejected in finite time, and malformed machines can be treated as never completing. Every eligible tuple occurs. No semantically invalid machine is removed, and enumeration decides neither almost-sure halting, the output law nor the truth of a mean bound.
+
+**Finite-time probabilities and a true mean bound.** Given (41) and an integer $t\geq1$, the following rational numbers are totally computable:
+
+$$
+q_j(t)=\Pr\{M\text{ completes within }t\text{ steps with label word }\chi_j\},
+\qquad j=0,1.
+\tag{42}
+$$
+
+At most $t$ bits are read in the first $t$ steps. For each of the $2^t$ length-$t$ bit words, simulate at most $t$ native transitions and count the corresponding completed outputs; division by $2^t$ gives (42). Unread bits duplicate each shorter halting cylinder exactly as required. The host interprets finite transitions rather than calling candidate subprograms as host routines that must run to completion. A candidate may never halt or may simulate itself. This rational calculation can be extremely expensive, but always terminates; its cost is distinct from the simulated native time $t$.
+
+If $M$ really is an almost-surely halting exact sampler, its final word probabilities are $P_j$, and $\mathbb E T_M\leq C$, then each completed event is contained in the final event and the mass difference is at most $\Pr(T_M>t)$. The pointwise inequality $\mathbf1_{\{T_M>t\}}\leq T_M/t$, with the extended-value convention, gives
+
+$$
+0\leq P_j-q_j(t)\leq C/t,\qquad j=0,1.
+\tag{43}
+$$
+
+The mean need not be computable and the bound is never tested for truth. The model includes ordinary one-tape and multitape machines with arbitrary finite alphabets. Another effectively enumerable local presentation whose steps combine a bounded number of local actions, bit requests or emissions can be expanded using finite extra control states into at most a description-dependent constant number of primitive steps. Finite mean then implies finite mean for an enumerated machine. More generally, a local presentation with its own native steps and a computable bound on bits read admits the finite-time mass calculation directly. This is no assertion that arbitrary polynomial simulation preserves finite expectation, and says nothing about unbounded word operations, exact-real models or other clocks.
+
+**Actual probability separation and an effective radius.** Reuse the finite-witness search of Section 3.2: dovetail finer enclosure requests for $\gamma_1,\gamma_k$ until a positive lower endpoint and disjoint ordered intervals certify
+
+$$
+\begin{aligned}
+0<x:=\gamma_1&<y:=\gamma_{k_\dagger},\qquad u=x^2<v=y^2,\\
+o_0&=(+,1),\qquad o_1=(+,k_\dagger).
+\end{aligned}
+\tag{44}
+$$
+
+Each request terminates by Section 2.4, and positivity of $\gamma_1$ and unbounded distinct heights ensure a successful finite witness. The first two ranks need not differ. Fix these computable actual constants and define a new probability pair
+
+$$
+\Pi(b)=(p_b(o_0),p_b(o_1)).
+\tag{45}
+$$
+
+Section 3.1 computes it uniformly from any positive-width name. Both coordinates are positive, and
+
+$$
+\begin{aligned}
+\frac{p_b(o_0)}{p_b(o_1)}&=\frac{b^2+v}{b^2+u},\\
+\frac{b^2+v}{b^2+u}-\frac{c^2+v}{c^2+u}
+&=\frac{(v-u)(c^2-b^2)}{(b^2+u)(c^2+u)}>0
+\quad(0<b<c).
+\end{aligned}
+\tag{46}
+$$
+
+Thus distinct positive widths give distinct pairs. For distinct positive rationals $r_0,r_1$, enclose all four coordinates to width at most $2^{-n}$ successively. Let $g_n$ be the maximum of the nonnegative rational gaps between the two corresponding coordinate intervals. Distinct vectors ensure that eventually $g_n>0$. At the first successful stage set $d=g_n/2$, obtaining in finite time
+
+$$
+0<d<\|\Pi(r_0)-\Pi(r_1)\|_\infty.
+\tag{47}
+$$
+
+An interval gap is no greater than the true difference, giving the strict inequality without an equality query on named reals.
+
+The exclusion interval also needs an explicit modulus. Over all signs and multiplicities put
+
+$$
+\begin{aligned}
+f_o(b)&=\frac1{b^2+\gamma_o^2},\qquad W(b)=\sum_{o\in\mathcal O}f_o(b),\\
+A_b&=1/W(b),\qquad p_b(o)=f_o(b)/W(b).
+\end{aligned}
+\tag{48}
+$$
+
+The last two identities are exactly the full normalization (8). On $[1,2]$,
+
+$$
+\begin{aligned}
+0<f_o(b)&\leq(1+\gamma_o^2)^{-1},\\
+|f'_o(b)|/f_o(b)&=\frac{2b}{b^2+\gamma_o^2}\leq2/b\leq2.
+\end{aligned}
+\tag{49}
+$$
+
+Equation (11) at width one makes the inverse-square majorant summable. Thus the series for $W$ and for its derivatives converge uniformly, dominated respectively by this sum and twice this sum. Explicitly, finite partial sums obey the fundamental theorem of calculus. Uniform derivative convergence permits passage to the limit in their integrals on any subinterval, and uniform convergence of the original sums gives the endpoint limits. The derivative limit is continuous by uniform convergence, so the resulting integral identity proves that $W$ is continuously differentiable and $W'=\sum_o f'_o$. Since $W>0$ and $|W'|\leq2W$,
+
+$$
+\begin{aligned}
+|p'_b(o)|&\leq\frac{|f'_o(b)|}{W(b)}
++\frac{f_o(b)|W'(b)|}{W(b)^2}\leq4p_b(o)\leq4,\\
+\|\Pi(b)-\Pi(c)\|_\infty&\leq4|b-c|
+\quad(b,c\in[1,2]).
+\end{aligned}
+\tag{50}
+$$
+
+The final bound follows by integration for the two coordinates. These are the complete sums throughout; no effective tail constant is extracted from zero asymptotics.
+
+**Closed exclusion that terminates for every proposed bound.** Given a nondegenerate closed rational interval $J=[a,c]\subset[1,2]$, a tuple (41) and an integer $s\geq1$, put
+
+$$
+r_0=a+(c-a)/3,\qquad r_1=a+2(c-a)/3.
+\tag{51}
+$$
+
+Compute $d>0$ from (47), then use the probability names to find rational vectors $z_i$ with $\|z_i-\Pi(r_i)\|_\infty\leq d/16$. Midpoints of coordinate enclosures of width at most $d/8$ suffice. Choose
+
+$$
+\begin{aligned}
+t&=\lfloor16C/d\rfloor+1,\qquad C/t<d/16,\\
+q&=(q_0(t),q_1(t)),
+\end{aligned}
+\tag{52}
+$$
+
+and compute $q$ totally by (42). At least one strict rational test $\|z_i-q\|_\infty>d/4$ passes. Otherwise
+
+$$
+\|\Pi(r_0)-\Pi(r_1)\|_\infty
+\leq d/16+d/4+d/4+d/16=5d/8<d,
+$$
+
+contradicting (47). Choose the first passing index, with $0$ before $1$, and let
+
+$$
+\rho=\min\{(c-a)/12,d/64,2^{-(s+2)}\}>0,
+\qquad J'=[r_i-\rho,r_i+\rho].
+\tag{53}
+$$
+
+Each center is at least $(c-a)/3$ from the boundary. Hence $J'$ is nondegenerate, lies strictly inside $J$, and has diameter at most $2^{-(s+1)}$. For every $b\in J'$, including its endpoints, (50) gives
+
+$$
+\begin{aligned}
+\|\Pi(b)-q\|_\infty
+&\geq\|z_i-q\|_\infty-\|z_i-\Pi(r_i)\|_\infty
+      -\|\Pi(r_i)-\Pi(b)\|_\infty\\
+&>d/4-d/16-4\rho\geq d/8>C/t.
+\end{aligned}
+\tag{54}
+$$
+
+If $M$ halted almost surely with the exact original law at this $b$, encoded $o_j$ by $\chi_j$, and had $\mathbb E T_M\leq C$, (43) would instead give $\|\Pi(b)-q\|_\infty\leq C/t$, a contradiction. Thus the whole closed $J'$ excludes this combination of machine, encoding witnesses and mean bound.
+
+The interval algorithm is total even for a false bound: the distinct-point search (47) succeeds, probability requests terminate by Section 3.1, (52) is finite rational arithmetic, (42) is bounded simulation, and at least one rational test passes. Equality in a test makes that test fail; the other still passes. The strict margin in (54) covers the closed endpoints. The algorithm requires neither candidate halting, legitimate outputs, the correct law nor a true guessed bound.
+
+**Nested limit and a total Cauchy name.** Write the list (41) as $(M_s,\chi_{s,0},\chi_{s,1},C_s)$, $s\geq1$, and start with
+
+$$
+J_0=[5/4,7/4].
+\tag{55}
+$$
+
+At stage $s$, apply (51)–(53) to $J_{s-1}$, the $s$th tuple and integer $s$, obtaining $J_s=[a_s,c_s]$. Every stage terminates. Every nondegenerate rational closed interval is strictly inside its predecessor, and
+
+$$
+\operatorname{diam}J_s\leq2^{-(s+1)}\qquad(s\geq0).
+\tag{56}
+$$
+
+At $s=0$ the diameter is exactly $1/2$. Let $b_*=\sup_s a_s$; the sequence $a_s$ is bounded and nondecreasing. Every $c_s$ bounds all $a_r$: use nesting for $r\geq s$, and $a_r\leq a_s\leq c_s$ for $r<s$. Hence $a_s\leq b_*\leq c_s$. Any two points in every interval differ by at most its diameter, which tends to zero. Their intersection is therefore exactly $\{b_*\}$, with $b_*\in[5/4,7/4]$.
+
+An explicit total name program on input $m\in\mathbb N$ first fixes the actual witnesses by the terminating search (44), then starts from $J_0$, performs exactly the first $m$ exclusion stages and returns the rational midpoint $b_m$ of $J_m$. For $m=0$ it can return the midpoint of $J_0$ directly. Every finite prefix terminates, and
+
+$$
+|b_m-b_*|\leq2^{-(m+2)}\leq2^{-m}.
+\tag{57}
+$$
+
+This is a total Cauchy name with an explicit error modulus, rather than a computable sequence with unknown convergence rate. The program contains no advice identifying true bounds; no time bound for computing the name is claimed.
+
+Suppose an eligible individual autonomous sampler at $b_*$ had finite $\mathbb E T_M$. Take its actual distinct output words $\chi_j=e(o_j)$ and a positive integer $C\geq\mathbb E T_M$. This tuple occurs at some finite stage $s$, but $b_*\in J_s$ contradicts the closed-interval exclusion (54). Every such machine therefore has infinite mean time. The same program need not be correct at any other width. Finite names optimized for $b_*$, fixed finite-string advice, precomputed tables and arbitrary injective encodings are all covered. The proof enumerates the two actual words and uses neither expensive decoding nor polynomial simulation that might destroy finite expectation.
+
+Even a candidate containing this very Cauchy-name construction causes no circular host call: (42) interprets finitely many native steps and never waits for the candidate's name program to return. The constructor's own unbounded searches are the independently terminating actual-zero, probability and separation searches at rational widths. Each stage excludes an entire closed interval, so passage to the limit preserves the strict contradiction.
+
+**Non-vacuity and resource separation.** Substitute the finite total name program (57) into Section 4's relative sampler and inline the total rational analytic programs of Sections 2 and 3. This produces an ordinary finite-description autonomous machine. Every deterministic stage terminates and certified prefixes approach mass one, so it halts almost surely with the original signs, ranks and full multiplicities, without truncation or renormalization. Equation (3), proved in Sections 4 and 5 for every computable positive width, therefore holds at $b_*$. Section 6 also supplies a sign/rank code and a compact enclosure record at each fixed precision with finite expected length; the latter is generated almost surely in finite time. Section 3.2's autonomous-existence boundary remains exactly computability of the width.
+
+The all-program result applies to this sampler itself. When it prints just the canonical label, the primitive model gives
+
+$$
+\begin{aligned}
+T&=D+B+L,\qquad \mathbb E B<\infty,\quad\mathbb E L<\infty,\\
+\mathbb E T&=\mathbb E D=\infty,
+\end{aligned}
+\tag{58}
+$$
+
+where $D$ counts deterministic steps, including initialization and halting, and $L$ counts printed symbols. Nonnegative additivity proves the deterministic-mean conclusion. Finite bit consumption does not count work between requests, and long output is not a necessary cause. Full analytic certificates, search workspace and complete adaptive transcripts remain the other resources distinguished in Section 6. Section 7.1's sequential divergence at every width does not itself imply this result. The all-machine conclusion follows from (43) and the complete exclusion construction, not from deliberately supplying a slow name.
+
+<a id="ou-zero-occurrence-finite-history"></a>
+
+**Finite classical histories and clock boundaries.** At a positive-probability discrete reached history, suppose all relevant classical memory is a fixed finite configuration, future bits are conditionally independent and fair, and the continuation draws exactly $p_{b_*}$. Hardwire that configuration into an autonomous program, paying finite deterministic initialization. A finite conditional mean continuation would give an eligible autonomous finite-mean machine, a contradiction. Thus the conditional mean is infinite at every such history. The same argument holds for almost every reached finite classical configuration in a countable state space when these properties hold. A saved output generally no longer has the full law after conditioning on memory; a correct marginal cannot replace this conditional premise. A continuum of exact-real advice states, unmodeled quantum resources and external physical states are outside this hardwiring argument.
+
+For an arbitrary prescribed computable width, including a simple rational one, this construction establishes neither existence nor impossibility of a finite-expected-total-time sampler. A positive assertion still needs integrable control of all computation, bit, output and initialization costs. Unit-cost queries to an arbitrary name belong to Section 3's relative model, whose clock has no lower bound here; substituting an ordinary total name program and charging its execution returns to this model. An ideal DDG tree's $H+2$ bound does not guarantee a finite-mean ordinary digital implementation. Clock changes with unbounded or polynomial overhead, positive logarithmic clocks, physical acquisition and calibration, joint reference return and arbitrary retained transcripts are not classified. A finite deterministic table remains within the description quantifier even if its construction was already paid; retained random states and reused samples require the actual conditional-kernel premises above and in Section 8. This digital result enters the cost integral through Section 7.2's actual domination and supplies no physical certification.
 
 ## 8. The conditional source kernel and the unchanged native consumer
 
@@ -549,7 +780,7 @@ $$
 $$
 For $w_j=0$, (39) simply gives zero; no conditional division on that event is used. This proof assumes the exact $J$ contract and does not construct a support/equality decision procedure for it from arbitrary real parameter names. The law of $b$ is fixed through the horizon. Adaptive calibration changes may occur as in [L], but they do not change (2) or the nominal $w_j$.
 
-Condition (37), including the independence from relevant memory, is a MODEL input for an actual random source. Mathematical fair-bit algorithms do not certify it physically. A correct occurrence marginal, the distribution of one producer output, or the return of a reference marginal does not prove (37) or (39). For instance, drawing one $O_*\sim p$ and reusing it gives the correct marginal every time but conditional future occurrence $O_*$ after the first recorded draw; since every $p_o<1$, that kernel differs from (38). This falsifies precisely the assertion that correct single-draw marginals imply fresh conditional draws. It is the same source distinction retained in [L], Section 6's sampler paragraph, and requires no new concentration argument.
+Condition (37), including the independence from relevant memory, is a MODEL input for an actual random source. Mathematical fair-bit algorithms do not certify it physically. A correct occurrence marginal, the distribution of one producer output, or the return of a reference marginal does not prove (37) or (39). For instance, drawing one $O_*\sim p$ and reusing it gives the correct marginal every time but conditional future occurrence $O_*$ after the first recorded draw; since every $p_o<1$, that kernel differs from (38). This falsifies precisely the assertion that correct single-draw marginals imply fresh conditional draws. It is the same [sampling-freshness distinction](appendix-g-conditional-li-history.md#conditional-li-adaptive-witness) retained in [L], Section 6's sampler paragraph, and requires no new concentration argument.
 
 ### 8.2 Supplied conditions and retained contracts
 
