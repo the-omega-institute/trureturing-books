@@ -1476,6 +1476,14 @@ class BuildCacheWorkflowTests(unittest.TestCase):
             self.assertFalse(gha_if(prune["if"], event=event, ref=ref,
                                     context={"inputs.mode": "save", "inputs.prune": "false"}))
 
+    def test_image_build_prepares_stills_for_the_example_tests(self):
+        image = workflow_jobs(GITHUB_DIR / "workflows/toolchain-image.yml")["image"]
+        check = next(step for step in image if step["name"] == "Check and build the example books in the container")
+        commands = [line.strip() for line in check["run"].splitlines()]
+        build = commands.index("./tbook build all")
+        self.assertLess(build, commands.index("PYTHONPATH=tools python -m unittest discover -s tools/tests"))
+        self.assertLess(build, commands.index("node tools/node/viz-test.mjs --full"))
+
     def test_pr_toolchain_uses_a_published_digest_and_falls_back_for_missing_inputs(self):
         jobs = workflow_jobs(self.WORKFLOWS / "ci.yml")
         resolver = next(step for step in jobs["plan"] if step.get("id") == "pr-toolchain")
