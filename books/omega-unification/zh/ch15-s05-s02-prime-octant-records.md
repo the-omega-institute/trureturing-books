@@ -533,6 +533,22 @@ H\mathbf i=\mathbf i,\qquad H\mathbf j=\mathbf k,\qquad H\mathbf k=-\mathbf j .
 $$
 沿正交单位向量 $a$ 到 $b$ 的四分之一圆，切向 $b$ 被送到 $-a$，弧所在平面以外的向量保持不动。将这个规则依次用于 $1,\mathbf k,-\mathbf j,1$ 即得上式。两种路径有相同的有符号端点。读 $\mathbf i$ 的仪器也看到相同结果，携带横向切向 $\mathbf j$ 的仪器则可分辨四种回转。每拍都用同一三角形和同一个返回标架。[书中已有的八分体切向实验](ch03-s04-s04-prime-frequency-clock-filters.md)
 
+**两个闭环各走一次，能从终端切向读出先后吗？** 把上面的三段闭环记作 $X$。它在有序切基 $(\mathbf i,\mathbf j,\mathbf k)$ 上的作用是 $(\mathbf i,\mathbf k,-\mathbf j)$。循环置换坐标得到闭环 $Y$、$Z$，分别固定第二、第三根轴。采用右因子先作用的列向量约定，比较程序 $P=XY$ 和 $Q=YX$。二者都有相同的起终点与分段集合，在每段耗时与执行顺序无关的标定下总耗时也相同。观察者只记录最终的切空间变换，并允许三根轴在保持定向的条件下同时换名、变号。因此读数是该变换在立方体旋转群中的共轭类。附加的参考闭环与被测程序共用同一副标架。
+
+::: {.proposition #prop-ou-closed-loop-order title="辨认两个八分体闭环执行次序的最短参考路径" status="written-proof" proof="pf-ou-closed-loop-order" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437080636" request="https://github.com/the-omega-institute/trureturing-requests/issues/1610"}
+若可附加的参考闭环仅有 $X,Y$ 及其逆，区分 $P,Q$ 最少需要两个参考闭环。若还能使用 $Z$，最少需要一个。
+:::
+
+::: {.proof #pf-ou-closed-loop-order}
+由 $P=XQX^{-1}$，空参考给出相同读数。附加参考 $R$ 后读 $RP$ 或 $RQ$。若 $R=X^{\pm1}$，二者仍由 $X$ 共轭；若 $R=Y^{\pm1}$，共轭元为 $Y^{-1}$。现在取 $R=Q^{-1}=X^{-1}Y^{-1}$。令 $I$ 表示恒等变换，三轴分别绕正向转四分之一圈，直接作用于有序切基给出
+
+$$
+RQ=I,\qquad RP=\begin{pmatrix}0&-1&0\\0&0&1\\-1&0&0\end{pmatrix}.
+$$
+
+后一个矩阵把三根坐标轴依次送到另外的轴，三次作用回到原标架。它的迹为零，恒等变换的迹为三。若使用第三个闭环，一个参考已给出 $\operatorname{tr}(ZP)=-1$ 与 $\operatorname{tr}(ZQ)=1$。迹在标架变换下不变，所述下界均达到。[闭环矩阵与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437080636)
+:::
+
 $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 的相干有符号读数可以标定到什么精度？§38.18 的 24 个带极性原生参考中，每个坐标轴参考至少合并一对读数，每个半单位参考也只能给出两个数值。取 $\mathbf j,\mathbf k$ 两个参考，读数便是平面正方形的四个顶点，欧氏误差小于 $1/\sqrt2$ 时能唯一识别。若允许自由选择单个单位参考，$(\mathbf j+3\mathbf k)/\sqrt{10}$ 给出四个等距标量读数，唯一识别的误差半径为 $1/\sqrt{10}$。任取系数 $0\le a\le b$、$a^2+b^2\le1$，四个数 $\pm a,\pm b$ 的最小间距为 $\min(2a,b-a)$，故这个单参考半径最优。平方强度会把相反切向合并。
 
 **持续携带一个切向。** 范数五旋子每拍使相位增加 $\beta$ 圈。当相邻象限为 $(0,1)$ 时走两段路径，其余走直达路径。令 $C_n$ 为前 $n$ 拍绕行的次数，则第 $n$ 次读数为 $H^{C_n}\mathbf j$。每拍绕行的频率是 $\ell=1/2-\beta$。在任意避开边界的轨道上，经过许多拍之后，四种末端切向各占 $1/4$，在任一给定相位区间 $I$ 内各占全部拍的 $|I|/4$。因为到达相位 $y$ 时的绕行指标为 $\mathbf1_{(0,1/2]}(y)-\mathbf1_{(0,\beta]}(y)$，可用四层方格曲面实现计数器。过相位零点时减一，在到达的前半圈加一，绕圈的减一置换连通全部四层。无理斜率流的等分布给出上述联合比例。[方格曲面上的等分布，定理 E](https://arxiv.org/pdf/2106.14001#page=20)
