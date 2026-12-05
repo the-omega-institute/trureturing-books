@@ -368,7 +368,7 @@ $$
 沿球面闭路展平后，八个象限的坐标可能被重排。若要求密度帧在这些重标号下保持相同，几何读者还能分辨哪些地址？把八个振幅标签取为三个坐标的符号。标架群置换坐标并翻转偶数个符号，所以符号乘积为正的四个标签是一组。用对顶映射为另外四个配上相同的四面体顶点编号。这时每个标架变换对两组施加同一个 $S_4$ 置换。[球面展开与标架群](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425087033)
 
 ::: {.theorem #thm-klein64-cube-antipode title="立方体八条射线的翻面代价" status="written-proof" proof="pf-klein64-cube-antipode" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Copy cost of reversing the cube rays" request="https://github.com/the-omega-institute/trureturing-requests/issues/1523"}
-把正四面体四个顶点及其对跖点视为 Bloch 球上的八个纯量子比特态。给定其中一个未知态的 $N$ 份相同副本，若完全正、迹不增的成功分支必须精确输出它的对跖态，则最优最坏情形成功率在 $1\le N\le3$ 时为零，在 $N=4$ 时为 $2/3$，在 $N\ge5$ 时为一。对这八个态实现八分体展图的任意指定反向的球面完整群元素，成功率相同。
+把正四面体四个顶点及其对跖点视为 Bloch 球上的八个纯量子比特态。给定其中一个未知态的 $N$ 份相同副本，若完全正、迹不增的成功分支必须精确输出它的对跖态，则最优最坏情形成功率在 $1\le N\le3$ 时为零，在 $N=4$ 时为 $2/3$，在 $N\ge5$ 时为一。若要求在这八个态上实现沿闭路展开八分体所得的任一反向球面等距，成功率相同。
 :::
 
 ::: {.proof #pf-klein64-cube-antipode}
