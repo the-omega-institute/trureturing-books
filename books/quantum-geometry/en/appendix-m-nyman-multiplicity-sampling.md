@@ -584,6 +584,19 @@ for all $k\ge1$, $r\in[0,1]$, and $s\ge0$. [Uniform spectral estimate](lean:D5/S
 
 Put $x=e^{\alpha/k}$, and let $U(n,s)$ be the remainder for the three rates left after removing $x$. The recurrence gives $(1+sx)R_k(r,s)=R_k(r,0)-sU(k+1,s)$ with $0\le sU(k+1,s)\le U(k,0)$. The three-rate list retains $r$. The geometric sum of its powers, multiplied by $1+\lambda$, is at most $3k$, so the weighted three-rate correction is bounded by a constant times $k^2$. The ratio $(1+s)/(1+sx)$ is bounded, and its difference from one is bounded by a constant times $1/k$, uniformly in $s$. This yields the estimate from the zero-argument bound. In the unscaled spectral remainder the error therefore carries a factor $1/(1+s)$. The four-rate comparison precedes addition of the fixed tail and depth integration.
 
+**Fixed tail rates and shifted order.** Keep the cutoff $k$ in all four moving rates and write $B_k=(r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k})$. Let $L$ be any fixed finite list of rates in $[0,1)$, and put $H_L=\prod_{t\in L}(1-t)^{-1}$. If $P(D,n,s)$ denotes the order-$n$ positive remainder for the list $D$, then for one $C\ge0$ depending on $L,\alpha,\beta,\gamma$,
+
+$$
+(1+\lambda)\left|
+(1+s)\frac{P(L\mathbin{+\!\!+}B_k,k-i,s)}{k^3}
+-\frac{H_LT_4(-\lambda)}{6}
+\right|\le\frac{C(1+i)}k
+$$
+
+for all natural numbers $k,i$ with $k\ge1$ and $0\le i\le k$, and all $r\in[0,1]$ and $s\ge0$. Here $L\mathbin{+\!\!+}B_k$ is the concatenated list. The order falls from $k$ to $k-i$ while the rates retain the original cutoff.
+
+The recurrence gives a single-order increment bounded by a constant times $k^2/[(1+\lambda)(1+s)]$. The three-rate term retains $r$, and the four-rate term gains a factor of order $1/k$ from $|e^{\alpha/k}-1|$. Summing the increments supplies the $i$ contribution. Each fixed tail rate $t$ introduces the recurrence multiplier $t$ and changes the comparison value by $1/(1-t)$. The order-zero reciprocal product starts the induction, which retains the error affine in the shift. The estimate covers repeated tail rates, the empty list and $i=k$. It is a bound on the gap factor before the depth integral. [Uniform estimate with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error)
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad

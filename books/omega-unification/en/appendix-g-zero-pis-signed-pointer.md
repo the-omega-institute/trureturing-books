@@ -732,3 +732,46 @@ The required padding at those two phases lies outside the acute literal alphabet
 Feed the two recovered clocks into fresh equal-time Taiji phase settings prepared at the common actuator basepoint. Use the same sampled ordinate $\gamma$ for the two routes. Assume a common relative reference phase within each comparison pair, possibly different from pair to pair. On each route independently choose the cosine or sine quadrature with equal probability, record a sign $X$, and encode it as $2X$ or $2iX$ respectively. Given the shared reference and the frequency, these encodings $Z_1,Z_2$ have means $e^{i(\gamma C_j+\beta)}$. Conditional independence of the two clicks then gives $\mathbb E[Z_2\bar Z_1\mid\gamma,\beta]=e^{i\gamma(C_2-C_1)}$. Their product has magnitude four. Sampling with the same normalized positive Gaussian weights and cutoff yields $M(C_2-C_1)$ as the mean, even if the reference changes between pairs. [Taiji phase settings](#ou-zero-pis-native-isochronous-phase)
 
 For equal clocks the magnitude of this mean is 1. For the matched Hopf endpoints with $\tau=K\log\rho>0$, the RH-based Gaussian phase estimate gives $|M(\tau)|\to0$ as the inverse width $R\to\infty$, uniformly in $H\ge R$ at fixed positive $K$. At large enough $R$, $|M(\tau)|<1/4$. An additional numerical clock error $e$ changes each conditional phasor by at most $H|e|$. The empirical mean's real and imaginary parts have bounded ranges, so a threshold of $1/2$ on its modulus distinguishes those alternatives with $O(\log(1/\alpha))$ pairs at error probability $\alpha$. This comparison uses the original two turn phases, a known leg start time and calibrated speed, and phase control at a fixed Gaussian width and cutoff within each experiment. [Gaussian phase estimate](#ou-gaussian-phase-clock-resolution)
+
+##### A sharp single-height rule using the registered total duration {#ou-zero-pis-native-turn-remaining-time}
+
+Use the same matched paths of angular lengths $L=\alpha+\beta$ and $R=L+\alpha$. Normalize the lower speed to one and write $\lambda$ for the ratio of the upper speed to the lower speed. Suppose the common duration $T\in[R/\lambda,L]$ is known before the sample is scheduled. The sample time may depend on $T$. The sharp range in which one height can always distinguish the paths is
+$$
+ \frac RL\le\lambda<\Lambda,\qquad
+ \Lambda=1+\frac{\alpha}{d_C}=4.4939888238511379\ldots .
+$$
+Here $d_C$ is the backward angular distance from the shallow one-turn endpoint to height $-C$ on its final rising branch. Thus $H(d_C)=-C$ for $H(s)=F(L-s)$. At $\Lambda$ a single common duration admits an equal-height shallow pair at every sample time. [The fixed-fraction comparison and its profiles](#ou-zero-pis-native-turn-single-height)
+
+##### A uniform rule before the endpoint
+
+Choose a remaining time $U$ satisfying
+$$
+ d_C<U<\min\{0.35,\alpha/(\lambda-1)\}.
+$$
+The replay gives $T\ge R/\Lambda>0.35$, so the time $T-U$ is admissible. The one-turn progress $x$ lies in $[L-\lambda U,L-U]$. This interval is contained in $[1.05,L-U]$. Both one-turn profiles have a single trough, so their maxima over the latter interval occur at its endpoints. The replay verifies
+$$
+ F(1.05),\ J(1.05),\ J(L-d_C)<F(L-0.35),
+$$
+where $J$ denotes the deep one-turn profile. For $J$ the bound applies on the entire interval $[1.05,L-d_C]$. The shallow profile $F$ rises to its endpoint throughout $[L-0.35,L]$. Consequently both one-turn heights are at most $F(L-U)<-C$. The two-turn progress is at least $R-\lambda U>L-U$. If it is still in its common prefix with $F$, its height is strictly above $F(L-U)$ by that final rise. If it is in its extra arc, its height is at least $-C$. This gives strict comparison for every admissible common duration. At $\lambda=22/5$, the rational choice $U=43/125$ gives a uniform height gap greater than $0.0042$.
+
+##### Equal heights at every time for one common duration
+
+Set $\lambda=\Lambda$ and $T=5/4$. The interval inequalities certified below show $R/\Lambda<T<L$, so this is an admissible duration. Write $U=T-t$. If $U\ge d_C$, the two progress intervals intersect inside $[0,L]$. Indeed, their common lower and upper bounds are $\max(t,R-\Lambda U)$ and $\min(\Lambda t,L-U)$. The first is at most the second because $\Lambda T\ge R$, $T\le L$, and $(\Lambda-1)U\ge\alpha$. Choose equal progress for both paths in their identical shallow prefix.
+
+For $0<U<d_C$, the attainable remaining-angle interval for either path is exactly $[U,\Lambda U]$. This follows from
+$$
+ (R+\alpha)/\Lambda<T<\beta=L-\alpha
+$$
+and $(\Lambda-1)U<\alpha$, by applying the progress interval formula on the two sides of the sample. In backward angular distance the short path has height $H(s)$ on its final rising arc. The extra arc of the long path has height $G(s)$ in backward distance as well as in forward distance. Its endpoints are both zero and its unique trough of depth $C$ lies at $d=\alpha/2$. Let $b_B,b_C$ be the amplitudes of the two arcs and let $m_0=-H'(0)$.
+
+The short height at remaining angle $U$ is $H(U)\ge-C$. If $\Lambda U\ge d$, the long range contains $G(d)=-C$. Otherwise $G$ is convex on $[0,d]$ and gives
+$$
+ G(\Lambda U)\le -C\Lambda U/d\le -2b_B U\le H(U).
+$$
+Conversely the long range contains $G(U)$. If $\Lambda U\ge d_C$, the short range contains $H(d_C)=-C\le G(U)$. Otherwise $H(s)$ has downward slope at least $m_0$ in magnitude for $0\le s\le d_C$, since the center of its sinusoid lies below $-C$. Thus
+$$
+ H(\Lambda U)\le-m_0\Lambda U\le-2b_C U\le G(U).
+$$
+The interval images in height therefore overlap in both cases. At the final endpoint both heights are zero. For each interior time, a point in the overlap is attained by choosing the two speeds before and after that sample from the exact progress intervals. The witness duration and all these choices remain admissible in wider speed bands. Hence any single time scheduled from $T$ admits a collision at or above $\Lambda$.
+
+`CERT` The replay uses the exact harmonic catalogue of both cubic phases and checks the numerical bounds on slopes, endpoint heights and witness duration. [Finite speed with a full height trace](#ou-zero-pis-native-turn-speed-band)

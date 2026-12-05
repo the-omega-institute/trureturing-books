@@ -1,16 +1,16 @@
 # J.5.8 低保留率下的根标架正区：无穷多次回到平谱旁与一个平稳分布 {#sec-klein64-root-low-retention}
 
-[J.5](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-two-sheet-beat) 结论 6 证明：在根标架上对角、在正区里的态，$2^{-3/2}\le c\le1$ 时对每一条门序列都不趋于平谱。「根标架旁的同步」第 2 条又证明 $\tfrac12<c<1$ 时这些态三个比的最大值的上极限不超过 $r_*$，第 3 条证明 $0.55\le c<1$ 时它们对每一条门序列同步；[J.5.5](appendix-j-s05-s05-klein64-root-basin.md#sec-klein64-root-basin)「保留率低于 0.55 时的根标架」第 3 条用计算机辅助的证明把同步推到 $0.51\le c<0.55$，那里的同步只是几乎必然的，并给出平稳分布的唯一与三行相等且为负的横向指数。$2^{-3/2}\le c\le\tfrac12$ 时 $g$ 在 $[0,1)$ 上没有不动点（第 1 条），J.5 只说正区仍不变，J.5.5 同一节第 4 条又说几乎必然 $\limsup_n\max_lr_l(n)=1$；这些态长时间在哪里，此外没有说。这一页回答这件事，并对 $2^{-3/2}<c<1$ 给出长时间分布的存在与它的尾。
+[J.5](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-two-sheet-beat) 结论 6 证明：在根标架上对角、在正区里的态，$2^{-3/2}\le c\le1$ 时对每一条门序列都不趋于平谱。「根标架旁的同步」第 2 条又证明 $\tfrac12<c<1$ 时这些态三个比的最大值的上极限不超过 $r_*$，第 3 条证明 $0.55\le c<1$ 时它们对每一条门序列同步；[J.5.5](appendix-j-s05-s05-klein64-root-basin.md#sec-klein64-root-basin)「保留率低于 0.55 时的根标架」第 3 条用计算机辅助的证明把同步推到 $0.51\le c<0.55$，那里的同步只是几乎必然的，并给出平稳分布的唯一与三行相等且为负的横向指数。$2^{-3/2}\le c\le\tfrac12$ 时 $g$ 在 $[0,1)$ 上没有不动点（第 1 条），J.5 只说正区仍不变，J.5.5 同一节第 4 条又说几乎必然 $\limsup_n\max_lr_l(n)=1$；这些态长时间在哪里，此外没有说。这一页回答这件事，并对 $2^{-3/2}\le c<1$ 给出长时间分布的存在与它的尾。
 
-答案如下。正区的闭包除了正区与它的面，还有三条平面族拼成的“三足”：每条足的一端是平谱，另一端是本征值为 $(\tfrac12,\tfrac12,0,0)$ 的压扁的态。$2^{-3/2}\le c\le\tfrac12$ 时，对每一条门序列 $\lvert\zeta(n)\rvert\ge\tfrac1{36}$ 无穷多次；而几乎必然地，每个比的上极限都是一，$\lvert\zeta(n)\rvert$ 的下极限是零：态无穷多次任意贴近某个压扁的态，也无穷多次任意接近平谱。$\tfrac12$ 是锐利的分界：$\tfrac12<c<1$ 时，对每一条门序列，态从某一拍起离三足与平谱都有正的距离。$2^{-3/2}<c<1$ 时正区上有平稳概率，到三足与到平谱的尾都有幂次的上界；$2^{-3/2}<c<\tfrac12$ 时到三足的尾另有幂次的下界，并且同一条行序列下的任意两个初态几乎必然无穷多次任意接近。
+答案如下。正区的闭包除了正区与它的面，还有三条平面族拼成的“三足”：每条足的一端是平谱，另一端是本征值为 $(\tfrac12,\tfrac12,0,0)$ 的压扁的态。$2^{-3/2}\le c\le\tfrac12$ 时，对每一条门序列 $\lvert\zeta(n)\rvert\ge\tfrac1{36}$ 无穷多次；而几乎必然地，每个比的上极限都是一，$\lvert\zeta(n)\rvert$ 的下极限是零：态无穷多次任意贴近某个压扁的态，也无穷多次任意接近平谱。$\tfrac12$ 是锐利的分界：$\tfrac12<c<1$ 时，对每一条门序列，态从某一拍起离三足与平谱都有正的距离（离平谱的距离对一切不是平谱的态公共的下界见 [J.5.9](appendix-j-s05-s09-klein64-flat-neighborhood.md#sec-klein64-flat-neighborhood) 结论三）。$2^{-3/2}<c<1$ 时正区上有平稳概率，到三足与到平谱的尾都有幂次的上界；$2^{-3/2}<c<\tfrac12$ 时到三足的尾另有幂次的下界，并且同一条行序列下的任意两个初态几乎必然无穷多次任意接近。恰在分界 $c=2^{-3/2}$ 处正区上仍有平稳概率：每个平稳概率下 $e^{S/2}$ 可积（$S=-\ln(m_1m_2m_3)$），到三足与到平谱的尾有指数 $1$ 与 $\tfrac32$ 的幂次上界，常数只知道有限；证明里有一步是计算机辅助的证明。
 
-没有证明的有：平稳概率是否唯一（$0.51\le c<0.55$ 时由 J.5.5 给出），$2^{-3/2}\le c<0.51$ 时的同步；$c=2^{-3/2}$ 时平稳概率是否存在；尾的精确指数（本页定义了一个候选尾指数，证明它夹在两个显式的指数之间，数值另列，尾恰为这个指数是猜想）。详见最后一节。
+没有证明的有：平稳概率是否唯一（$0.51\le c<0.55$ 时由 J.5.5 给出；分界处也没有证明），$2^{-3/2}\le c<0.51$ 时的同步；分界处离平谱有正距离的拍所占份额几乎必然有正的下密度（已证的只是期望版本）；尾的精确指数（本页定义了一个候选尾指数，证明它夹在两个显式的指数之间，数值另列，尾恰为这个指数是猜想；分界处已证的指数不是它）。详见最后一节。
 
 与 J.5 其余各处的关系：J.5 结论 4 第 2 条说，分界处及其上方不是平谱的单叶的态几乎必然无穷多次 $\lvert\zeta\rvert>r_c$，与这里的下极限为零合起来，正说明本征值不收敛；正区里的态三行的系数都不为零，下极限仍是零。[J.5](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-two-sheet-beat) 结论 4 第 4 条 (i) 说，$0<c<2\sqrt3-3$ 时对每个起始的行，在一个与初态无关的概率为一的事件上 $\liminf_n\sup_\tau\lvert\zeta(n;\tau)\rvert=0$（上确界取遍一切单叶的初态 $\tau$），所以 $2^{-3/2}\le c<2\sqrt3-3$ 时正区里的态的下极限为零也可由它得到（即同一条的 (ii)），本页「分界到 $\tfrac12$」第 2 条把这一点推到 $2\sqrt3-3\le c\le\tfrac12$；同一条的 (iv) 又说，$2\sqrt3-3\le c<1$ 时顶点族里 $p_0\ge x_+$ 的态对每一条门序列都有 $\lvert\zeta\rvert\ge\sqrt3\,x_+$，所以在 $2\sqrt3-3\le c\le\tfrac12$ 上，正区里的态与顶点族里的这些态长时间的行为不同。顶点标架上其余的态见 [J.5.6](appendix-j-s05-s06-klein64-vertex-family.md#sec-klein64-vertex-family)「顶点标架上其余的态」，本页不涉及。
 
-下面的结论都是由 J.5 保留门标签的接法（`MODEL`）出发的手工推导，另用到三条文献结果（莱维零一律、克雷洛夫—博戈留博夫定理、反向的法图引理），各处标明前提怎样满足；解释与数值（`NUM`）分别标出。
+下面的结论都是由 J.5 保留门标签的接法（`MODEL`）出发的手工推导（「恰在分界处」一节有一步是计算机辅助的证明），另用到三条文献结果（莱维零一律、克雷洛夫—博戈留博夫定理、反向的法图引理），各处标明前提怎样满足；解释与数值（`NUM`）分别标出。
 
-**记号。** 沿用 J.5：$c=1-\eta$ 是保留率，$\Lambda=\ln2+\tfrac23\ln c$（「分界 $1-\eta=2^{-3/2}$」）；随动坐标、当拍的行及其马尔可夫链（留在原行的概率 $\tfrac12$，换到另两行各 $\tfrac14$）、$a_n$、$d_b$（「随动坐标里的一拍」）；第 $a$ 行当拍的一拍 $F_a$ 与极限点的集合 $\Omega$（结论 4 第 3 条，本页在正区的闭包与三行的乘积上取）；系数 $\zeta$、三个模 $m_l$、$\mu=D\,m$、映射 $Q$ 与标号（「六个标架上的本征值」）；正区与它的不等式（结论 6）；比 $r_l=\lambda_l/\lambda_0$、$g$、$r_*$ 与 $r$ 坐标里的 $F_a$（「根标架旁的同步」）；平面族与 $\chi(y)=2y/(1+y^2)$（「顶点族：只剩一个极化」）；$\varkappa(y)=(1-y)/(1+y)$ 与符号 $\mathfrak s$（「顶点族的横向」）；带符号的比 $\varsigma$（[J.5.6](appendix-j-s05-s06-klein64-vertex-family.md#sec-klein64-vertex-family)「锐化的横向锥」）。对行的序列 $w=(w_1,\dots,w_k)$ 记 $F_w=F_{w_k}\circ\cdots\circ F_{w_1}$。本页另引入的记号只在本页有效：两模之和 $\mathsf s_l$ 与几何平均 $\mathsf p_l$；三足 $\mathfrak L_l$ 与 $\mathfrak L$；压扁的态 $\mathsf f_l$；平面族的比较轨道 $y_n$；成对的增量 $\mathsf b(l,j)$；马尔可夫链 $X_n$；$\alpha=(2c)^{-\theta}$ 与 $\beta_\theta=(2\sqrt c)^{-\theta}$（不是 J.5「顶点族的横向」的证明与 J.5.6 里 $v_\pm$ 下的分量 $\alpha,\beta$）；矩阵 $\mathsf M_\theta$、它的谱半径 $\mathsf R(\theta)$ 与佩龙向量 $(\mathsf h_=,\mathsf h_{\ne})$；指数 $\theta_*$、$\theta^+$；李雅普诺夫函数 $\mathsf V$、常数 $\mathsf a,\mathsf B,\mathsf C_\theta,\mathsf C'_\delta$ 与水平 $\mathsf u$；平稳概率 $\pi$；线性化的向量 $\mathsf x_n$ 与矩阵 $\mathsf A(y,j)$；压力 $\mathsf P_c(\theta)$ 与候选尾指数 $\theta_c$。本页的 $\theta$ 是指数，不是 J.5 数值一节里的倾斜角；证明里临时用的 $\delta,\delta',\mathsf q,\mathsf w,\mathsf S,f,e_n,r_0,C,L,\varepsilon$ 只在所在的那一段有效。
+**记号。** 沿用 J.5：$c=1-\eta$ 是保留率，$\Lambda=\ln2+\tfrac23\ln c$（「分界 $1-\eta=2^{-3/2}$」）；随动坐标、当拍的行及其马尔可夫链（留在原行的概率 $\tfrac12$，换到另两行各 $\tfrac14$）、$a_n$、$d_b$（「随动坐标里的一拍」）；第 $a$ 行当拍的一拍 $F_a$ 与极限点的集合 $\Omega$（结论 4 第 3 条，本页在正区的闭包与三行的乘积上取）；系数 $\zeta$、三个模 $m_l$、$\mu=D\,m$、映射 $Q$ 与标号（「六个标架上的本征值」）；正区与它的不等式（结论 6）；比 $r_l=\lambda_l/\lambda_0$、$g$、$r_*$ 与 $r$ 坐标里的 $F_a$（「根标架旁的同步」）；平面族与 $\chi(y)=2y/(1+y^2)$（「顶点族：只剩一个极化」）；$\varkappa(y)=(1-y)/(1+y)$ 与符号 $\mathfrak s$（「顶点族的横向」）；带符号的比 $\varsigma$（[J.5.6](appendix-j-s05-s06-klein64-vertex-family.md#sec-klein64-vertex-family)「锐化的横向锥」）。对行的序列 $w=(w_1,\dots,w_k)$ 记 $F_w=F_{w_k}\circ\cdots\circ F_{w_1}$。本页另引入的记号只在本页有效：两模之和 $\mathsf s_l$ 与几何平均 $\mathsf p_l$；三足 $\mathfrak L_l$ 与 $\mathfrak L$；压扁的态 $\mathsf f_l$；平面族的比较轨道 $y_n$；成对的增量 $\mathsf b(l,j)$；马尔可夫链 $X_n$；$\alpha=(2c)^{-\theta}$ 与 $\beta_\theta=(2\sqrt c)^{-\theta}$（不是 J.5「顶点族的横向」的证明与 J.5.6 里 $v_\pm$ 下的分量 $\alpha,\beta$）；矩阵 $\mathsf M_\theta$、它的谱半径 $\mathsf R(\theta)$ 与佩龙向量 $(\mathsf h_=,\mathsf h_{\ne})$；指数 $\theta_*$、$\theta^+$；李雅普诺夫函数 $\mathsf V$、常数 $\mathsf a,\mathsf B,\mathsf C_\theta,\mathsf C'_\delta$ 与水平 $\mathsf u$；平稳概率 $\pi$；线性化的向量 $\mathsf x_n$ 与矩阵 $\mathsf A(y,j)$；压力 $\mathsf P_c(\theta)$ 与候选尾指数 $\theta_c$。「恰在分界处」一节另用：$S=-\ln(m_1m_2m_3)$（「分界到 $\tfrac12$」第 1 条证明里临时的 $\mathsf S$ 是 $-S$），模的对数 $u_k$ 与 $u_\perp,\tilde u$，增量 $\xi_k(a),\sigma_k,\nu,\varrho$，$\mathsf G$ 与李雅普诺夫函数 $W$，步数 $\mathsf k(x)$，水平 $S_0$ 与紧集 $\mathcal K$，停时 $T_i,T_{\mathcal K}$，常数 $\mathsf Z,\mathsf K,\mathsf k_1,\mathsf k_2$，角区的比 $\mathsf e,\hat{\mathsf e}$、横向的界 $\mathsf t_j$、角区五拍里第 $j$ 拍之前的 $y_j$ 与 $\mu_{l,j}$（$y_j$ 是 $m_l$ 的值，不是比较轨道 $y_n$）、序号 $\iota$ 与读法里的对数坐标 $v_k$；那里 $W$ 不是上一节的 $\mathsf V$，系数 $\tfrac14$ 不是 $\mathsf a$，$\mathsf K$ 不是 $\mathsf B$，$R$ 不是 $\mathsf R(\theta)$，尾里的 $\delta$ 不是 $\eta=1-c$。本页的 $\theta$ 是指数，不是 J.5 数值一节里的倾斜角；证明里临时用的 $\delta,\delta',\mathsf q,\mathsf w,\mathsf S,f,e_n,r_0,C,L,\varepsilon$ 只在所在的那一段有效。
 
 ## 正区的闭包与三足
 
@@ -117,6 +117,85 @@ $$
 
 第 5 条：对两条轨道用 $\mathsf V+\tilde{\mathsf V}$，同一个漂移成立（两者走同一行，期望是线性的），照第 3 条（上一节）的论证，几乎必然有 $\mathsf u$ 使两条轨道同时无穷多次落在 $\{\mathsf V\le\mathsf u\}$ 里；在这样的每一拍，接下来 $L$ 拍都是同一行 $l$ 的条件概率不小于 $4^{-L}$，由上一节第 3 条证明里的一致吸引，两条轨道同时进入 $\mathsf f_l$ 的任给邻域；再照上一节第 3 条证明里的用法用莱维零一律（同时访问的事件上它几乎必然无穷多次发生，对可数个 $\mathsf u$ 与 $L$ 取交）。
 
+## 恰在分界处：正区上仍有平稳概率
+
+**设定。** $c=2^{-3/2}$，$X_n=(m(n),a_n)$ 是上一节的链。记 $S=-\ln(m_1m_2m_3)$。正区里 $m_k\le1$，所以 $S\ge0$；平谱、三足与只有一个模为零的面上 $S=\infty$。$S\le s$ 推出每个模不小于 $e^{-s}$，所以 $\{S\le s\}$ 是正区与三行的乘积里的紧集。上一节第 1 条的漂移来自 $\mathsf R'(0)=-\Lambda<0$；分界处 $\Lambda=0$，那个方法失效。这一节换一个李雅普诺夫函数：主项是 $e^{S/2}S^2$，修正项记下三个模的对数在平面内的位置。
+
+**结论（手工推导，其中一步是计算机辅助的证明）。** 设 $c=2^{-3/2}$。
+
+1. 存在。链在正区与三行的乘积上至少有一个平稳概率。它在平谱、三足与只有一个模为零的面上都没有质量。
+2. 矩。有常数 $\mathsf K<\infty$，使每一个平稳概率 $\pi$ 都满足 $\int e^{S/2}\,d\pi\le\mathsf K$。
+3. 尾。对每一个平稳概率 $\pi$、每个 $l$ 与 $\delta,\varepsilon>0$，
+   $$
+   \pi\{m_1m_2m_3<\delta\}\le\mathsf K\,\delta^{1/2},\qquad \pi\{\lvert\zeta\rvert<\varepsilon\}\le\mathsf K\,\varepsilon^{3/2},\qquad \pi\{1-r_l<\varepsilon\}\le\mathsf K\,\varepsilon .
+   $$
+   对每个初态，把左边换成 Cesàro 平均的上极限 $\limsup_N\frac1N\sum_{n<N}\Pr\{\cdot\}$（事件取在第 $n$ 拍），同样的界成立，常数与初态无关。这里只有 Cesàro 平均，不是上一节第 3 条那样的 $\limsup_n\Pr$。
+4. 到达紧集。取 $S_0=3\times10^6$，$\mathcal K=\{S\le S_0\}$。从任一状态 $x$ 出发，第一次落入 $\mathcal K$ 的拍数 $T_{\mathcal K}$ 满足 $\mathbb E_xT_{\mathcal K}\le\mathsf k_1W(x)+\mathsf k_2$，其中 $W$ 是下面的李雅普诺夫函数，$\mathsf k_1=4681/0.3$，$\mathsf k_2=0.04\,\mathsf k_1$。
+5. 占位（期望版本）。对每个初态与 $R>0$，$\liminf_N\frac1N\sum_{n<N}\Pr\{\lvert\zeta(n)\rvert\ge e^{-R/3}\}\ge1-\mathsf K\,e^{-R/2}$；对任给的 $q<1$，取 $R$ 足够大可使右边不小于 $q$。
+
+这些界的分量要分清。$S_0$ 只是让证明走得通的一个水平，$\mathsf K$ 不超过 $\tfrac{4681}{0.3}\bigl(9e^{S_0/2}(S_0+3\ln4)^2\bigr)$，是天文数字：它们只说明有限，不是可用的数。已证的指数对 $S$ 是 $\tfrac12$（对 $1-r_l$ 是 $1$），不是下一节的候选尾指数 $\theta_c$。第 4 条的界是 $e^{S/2}S^2$ 的量级，不是 $S$ 的多项式。
+
+**李雅普诺夫函数。** 记 $u_k=\ln m_k\le0$，$\mathbf 1=(1,1,1)$。第 $a'$ 行当拍的一拍里 $\mu_k=d_km_k$（$d_{a'}=1$，另两行是 $c$），由 $Q$（「六个标架上的本征值」），$m_k'=2(\mu_k+\mu_{k'}\mu_{k''})/(1+\lvert\mu\rvert^2)$。记
+
+$$
+\xi_k(a')=\ln(2d_k),\qquad \sigma_k=\ln\Bigl(1+\frac{\mu_{k'}\mu_{k''}}{\mu_k}\Bigr)\ge0,
+$$
+
+$\xi_k(a')$ 在 $k=a'$ 时是 $\ln2$，否则是 $\ln(2c)=-\tfrac12\ln2$；$\xi(a')$ 是这三个数组成的向量。$a$ 是当前的行。令
+
+$$
+u_\perp=u+\tfrac S3\mathbf 1,\qquad \tilde u=u_\perp+\tfrac13\xi(a),\qquad \mathsf G=S^2-\tfrac14\lvert\tilde u\rvert^2,\qquad W=e^{S/2}\,\mathsf G .
+$$
+
+**恒等式与界（手工推导）。**
+
+1. 一拍：$u_k'=u_k+\xi_k(a')+\sigma_k-\ln(1+\lvert\mu\rvert^2)$。又 $m_k'\le1$，因为 $1+\lvert\mu\rvert^2-2\mu_k-2\mu_{k'}\mu_{k''}=(1-\mu_k)^2+(\mu_{k'}-\mu_{k''})^2$。
+2. 分界的特征：$\sum_k\xi_k(a')=3\ln2+2\ln c=3\Lambda$，恰在分界处为零，即线性部分把三个模之积守恒。所以分界处 $\Delta S=3\ln(1+\lvert\mu\rvert^2)-\sum_k\sigma_k$。
+3. 配对：$\sum_k\sigma_k=\tfrac12\sum_l\ln\bigl(1+\mu_l^2+\mu_l(\mu_{l'}/\mu_{l''}+\mu_{l''}/\mu_{l'})\bigr)\ge\sum_l\ln(1+\mu_l)$。
+4. 平面内的位置：$\tilde u'=\tilde u+\nu+\varrho$，其中 $\nu=\tfrac43\xi(a')-\tfrac13\xi(a)$，$\varrho_k=\sigma_k-\tfrac13\sum_j\sigma_j$。$\mathbb E[\nu\mid a]=0$；$\lvert\nu\rvert^2$ 在 $a'=a$ 时是 $\tfrac32\ln^22$，否则是 $\tfrac72\ln^22$，条件均值 $\tfrac52\ln^22$ 与 $a$ 无关；$\lvert\nu\rvert\le\sqrt{7/2}\,\ln2<1.297$，$\lvert\varrho\rvert\le\sqrt{2/3}\sum_k\sigma_k$。
+5. 大小：$\lvert u_\perp\rvert\le\sqrt{2/3}\,S$，$(-\tilde u_k)_+\le\tfrac23S+\tfrac16\ln2$，$\lvert\tilde u\rvert\le\sqrt{2/3}\,S+0.283$。所以 $S^2\ge\mathsf G\ge0.833S^2-0.116S-0.021\ge-0.03$；$\mathsf G<0$ 只在 $S<0.25$ 时发生，于是 $W\ge-0.04$。
+6. 一拍的漂移：
+   $$
+   \mathbb E\,\Delta\mathsf G\le\mathbb E\bigl[S'^2-S^2\bigr]-\tfrac58\ln^22+\tfrac12\,\mathbb E\Bigl[\sum_k\sigma_k\bigl((-\tilde u_k)_++1.06\bigr)\Bigr],\qquad \tfrac58\ln^22=0.30028\ldots
+   $$
+   在 $\Delta S\le0$ 的路径上，由 $S'\ge0$，$S'^2-S^2=\Delta S\,(2S+\Delta S)\le S\,\Delta S$。
+
+证明。第 1 条：对 $m_k'$ 的式子取对数，$\ln(2\mu_k)=\ln(2d_k)+u_k$。第 2 条：对 $k$ 求和，$\ln2$ 出现一次，$\ln(2c)$ 出现两次。第 3 条：$1+\mu_l^2+\mu_l(\mu_{l'}/\mu_{l''}+\mu_{l''}/\mu_{l'})=(\mu_{l'}+\mu_l\mu_{l''})(\mu_{l''}+\mu_l\mu_{l'})/(\mu_{l'}\mu_{l''})$；对 $l$ 求积，每个因子 $\mu_k+\mu_{k'}\mu_{k''}$ 恰出现两次，分母是 $(\mu_1\mu_2\mu_3)^2$，而 $e^{\sigma_k}=(\mu_k+\mu_{k'}\mu_{k''})/\mu_k$；不等式由 $x+1/x\ge2$。第 4 条：$\ln(1+\lvert\mu\rvert^2)$ 一项沿 $\mathbf 1$，$\xi(a')$ 的分量之和为零，所以 $u_\perp'=u_\perp+\xi(a')+\varrho$，没有截断，代入即得。三行的 $\xi$ 之和是零向量，所以 $\mathbb E[\xi(a')\mid a]=\tfrac12\xi(a)+\tfrac14\bigl(-\xi(a)\bigr)=\tfrac14\xi(a)$，$\nu$ 的条件均值为零；$\lvert\xi(a)\rvert^2=\tfrac32\ln^22$，$a'\ne a$ 时 $\xi(a')\cdot\xi(a)=-\tfrac34\ln^22$，由此得 $\lvert\nu\rvert^2$。$\varrho$ 是非负向量 $\sigma$ 去掉均值，$\lvert\varrho\rvert^2=\lvert\sigma\rvert^2-\tfrac13(\sum\sigma)^2\le\tfrac23(\sum\sigma)^2$。第 5 条：$u\le0$、$\sum u=-S$，所以 $\lvert u_\perp\rvert^2=\lvert u\rvert^2-\tfrac13S^2\le\tfrac23S^2$，$u_{\perp,k}\ge-\tfrac23S$，$\tfrac13\xi_k\ge-\tfrac16\ln2$，$\lvert\tfrac13\xi(a)\rvert<0.283$。第 6 条：$\Delta\mathsf G=S'^2-S^2-\tfrac14\bigl(\lvert\nu+\varrho\rvert^2+2\tilde u\cdot\nu+2\tilde u\cdot\varrho\bigr)$；$\mathbb E[\tilde u\cdot\nu]=0$；$\lvert\nu+\varrho\rvert^2\ge\lvert\nu\rvert^2-2\lvert\nu\rvert\lvert\varrho\rvert$，$1.297\sqrt{2/3}<1.06$；$\tilde u\perp\mathbf 1$，所以 $\tilde u\cdot\varrho=\sum_k\sigma_k\tilde u_k\ge-\sum_k\sigma_k(-\tilde u_k)_+$。
+
+**四个区域。** 状态 $S\ge S_0$ 时按三个模分区，并规定下一步看几拍，记作 $\mathsf k(x)$。中心区：$\max_km_k\le\tfrac18$，$\mathsf k=1$。否则记最大的模为 $m_l>\tfrac18$：两模区是 $\max(m_{l'},m_{l''})>2^{-14}$，$\mathsf k=1$；远角区是 $m_{l'},m_{l''}\le2^{-14}$ 且 $\lvert\ln(m_{l'}/m_{l''})\rvert>13\ln2$，$\mathsf k=1$；角区是 $m_{l'},m_{l''}\le2^{-14}$ 且 $\lvert\ln(m_{l'}/m_{l''})\rvert\le13\ln2$，$\mathsf k=5$。四个区域覆盖 $\{S\ge S_0\}$，两个模都大于 $\tfrac18$ 的态在两模区；远角区与角区里 $l$ 唯一。$S<S_0$ 时取 $\mathsf k=1$。$\mathsf k$ 只依赖当前的模。
+
+**各区的漂移（手工推导，角区用到下一段的计算机辅助的证明）。** 对 $S(x)\ge S_0$，$\mathbb E_xW(X_{\mathsf k(x)})-W(x)\le-0.3\,e^{S(x)/2}$。
+
+- 中心区。$\mu_k\le m_k\le\tfrac18$，所以 $3\ln(1+\lvert\mu\rvert^2)\le3\lvert\mu\rvert^2\le\tfrac38\sum\mu$，而 $\sum\sigma\ge\sum\ln(1+\mu_l)\ge\tfrac78\sum\mu$；于是每条路径上 $\Delta S\le-\tfrac47\sum\sigma\le0$，$S$ 不增。代入第 6 条，$\sum_k\sigma_k$ 的系数不超过 $-\tfrac47S+\tfrac12(\tfrac23S+\tfrac16\ln2+1.06)=-0.238S+0.588$，所以 $\mathbb E\,\Delta\mathsf G\le-\tfrac58\ln^22$。换到 $W$：每条路径上 $e^{\Delta S/2}\le1$；$\mathsf G'\ge0$ 时 $e^{S'/2}\mathsf G'\le e^{S/2}\mathsf G'$，$\mathsf G'<0$ 时由 $\mathsf G'\ge-0.03$，$e^{S'/2}\mathsf G'\le e^{S/2}\bigl(\mathsf G'+0.015\lvert\Delta S\rvert\bigr)$，而 $\lvert\Delta S\rvert\le\sum\sigma$，这一项被同一个负系数吸收。所以 $\mathbb E\,W'-W\le-0.3002\,e^{S/2}$（$S\ge3$ 即可）。
+- 远角区。设 $m_{l'}/m_{l''}>2^{13}$（另一侧对称）。对每个当拍的行，$\mu_l\mu_{l'}/\mu_{l''}\ge c^2\cdot\tfrac18\cdot2^{13}=128$，所以 $\sigma_{l''}\ge\ln129$；$3\ln(1+\lvert\mu\rvert^2)\le3\ln(2+2^{-27})<2.0795<0.428\ln129\le0.428\sum\sigma$。于是 $\Delta S\le-0.572\sum\sigma<0$，以下同中心区，系数是 $-0.572S+\tfrac13S+0.588<0$。
+- 两模区。设 $m_{l'}>2^{-14}$，则 $m_{l''}=e^{-S}/(m_lm_{l'})<2^{17}e^{-S}$。对每个当拍的行，$\sigma_{l''}\ge\ln(\mu_l\mu_{l'}/\mu_{l''})\ge\ln\bigl(c^2(m_lm_{l'})^2e^S\bigr)\ge S-37\ln2$，所以每条路径上 $S'\le37\ln2+3\ln4<29.81$，$W'\le e^{S'/2}S'^2<2.7\times10^9$。而 $S\ge32$ 时 $W\ge e^{S/2}(0.833S^2-0.116S-0.021)>7.5\times10^9$，所以 $\mathbb E\,W'-W\le-\tfrac12W\le-0.3\,e^{S/2}$。
+- 角区。由下一段的计算机辅助的证明，$\mathbb E_x\,e^{(S(X_5)-S(x))/2}\le0.99$。沿五拍的每条路径：横向两模之和不超过 $(1+\sqrt2)^5\,2^{-13}<0.0101$（影子估计），所以每拍 $\Delta S\le3\ln(1+\lvert\mu\rvert^2)<2.08$，$e^{\Delta S_5/2}<e^{5.2}<182$。把五拍记作 $j=0,\dots,4$，记 $y_j$、$\mu_{l,j}$ 为第 $j$ 拍之前的 $m_l$ 与 $\mu_l$；一拍给出 $y'\ge2\mu_l/(1+\mu_l^2+\mathsf t_j^2)$，所以 $y_j\ge\bigl(2c/(2+\mathsf t_j^2)\bigr)^j/8\ge c^j/9$；比 $\mathsf e=m_{l'}/m_{l''}$ 的递推（下一段第 3 条）给出 $\mathsf e_{j+1}\in[\mu_{l,j},1/\mu_{l,j}]$，所以 $j=0$ 时 $\sigma_{l'}+\sigma_{l''}\le\ln\bigl(2(1+2^{29/2})\bigr)<10.75$；$j=1,\dots,4$ 时 $\mu_{l,j-1}\ge c\,y_{j-1}\ge c^j/9$，$\hat{\mathsf e}_j$ 与 $1/\hat{\mathsf e}_j$ 都不超过 $9c^{-j-1}$，所以它不超过 $\ln2+\ln(1+9c^{-j-1})$，五拍的 $\sigma_l$ 合计小于 $0.1$，五拍的 $\sum\sigma<38$。于是 $\lvert S(X_5)-S\rvert<38$，$\lvert\tilde u(X_5)-\tilde u\rvert\le5\cdot1.297+\sqrt{2/3}\cdot38<38$，$\lvert\mathsf G(X_5)-\mathsf G\rvert\le\lvert\Delta S\rvert(2S+\lvert\Delta S\rvert)+\tfrac14\lvert\Delta\tilde u\rvert(2\lvert\tilde u\rvert+\lvert\Delta\tilde u\rvert)\le92S+1810$（$S\ge1$）。由 $\mathsf G\ge0$，$\mathbb E\,e^{\Delta S_5/2}\mathsf G(X_5)\le0.99\,\mathsf G+182(92S+1810)$，所以 $\mathbb E\,W(X_5)-W\le e^{S/2}\bigl(-0.01\,\mathsf G+182(92S+1810)\bigr)\le-e^{S/2}$，只要 $S\ge3\times10^6$。
+
+**角区五拍（计算机辅助的证明）。** 对角区里的每个状态与每个当前的行，$\mathbb E_x\,e^{(S(X_5)-S(x))/2}\le0.99$。记 $y=m_l$，$\mathsf e=m_{l'}/m_{l''}$，$\hat{\mathsf e}=\mu_{l'}/\mu_{l''}=d_{l'}\mathsf e/d_{l''}$，$\mathsf t_j$ 为第 $j$ 拍横向两模之和的上界。被估计的量是这个期望的一个上界：五拍的 $3^5=243$ 条行路径全部枚举，每条路径的概率是 $\tfrac12$ 与 $\tfrac14$ 的精确乘积，每一拍的因子 $e^{\Delta S/2}$ 用下面四个包络不等式取上界。
+
+1. 一拍的增量。由恒等式第 2、3 条并丢掉 $\sigma_l\ge0$（$\sigma_{l'}+\sigma_{l''}=\ln\bigl(1+\mu_l^2+\mu_l(\hat{\mathsf e}+1/\hat{\mathsf e})\bigr)$ 是精确的），$e^{\Delta S}\le(1+\mu_l^2+\mathsf t_j^2)^3/\bigl(1+\mu_l^2+\mu_l(\hat{\mathsf e}+1/\hat{\mathsf e})\bigr)$，$\mu_l=d_ly$。分子在 $\mu_l$ 的上端取，分母在下端取；$\hat{\mathsf e}+1/\hat{\mathsf e}$ 在区间含 $1$ 时取 $2$，否则取离 $1$ 最近的端点。
+2. 横向。由影子估计 $\mathsf s'\le(1+\sqrt2)\mathsf s$，$\mathsf t_0=2^{-13}$，$\mathsf t_{j+1}=(1+\sqrt2)\mathsf t_j$。
+3. 比的递推是精确的：$\mathsf e'=(\hat{\mathsf e}+\mu_l)/(1+\mu_l\hat{\mathsf e})$。它对 $\hat{\mathsf e}$ 递增，对固定的 $\hat{\mathsf e}$ 是 $\mu_l$ 的默比乌斯函数，所以在盒子的角上取极值；实现里把分子与分母分开取界，再在 $\mu_l$ 的两端取值，包络较宽但同样有效。
+4. $y$ 的递推：$2\mu_l/(1+\mu_l^2+\mathsf t_j^2)\le y'\le\min\bigl(1,\ 2(\mu_l+\tfrac14\mathsf t_j^2)/(1+\mu_l^2)\bigr)$。下界丢掉 $\mu_{l'}\mu_{l''}\ge0$，上界用 $\mu_{l'}\mu_{l''}\le\tfrac14\mathsf t_j^2$ 与 $m_l'\le1$。
+
+范围：$y\in[\tfrac18,1]$，$\mathsf e\in[2^{-13},2^{13}]$，横向两模各不超过 $2^{-14}$（和不超过 $2^{-13}$），当前的行是 $l$、$l'$ 或 $l''$。这个盒子盖住角区；正区的约束只使它是可取状态的超集。算术只用加、减、乘、除与开方（$e^{\Delta S/2}$ 是商的平方根），它们在双精度下正确舍入，每一步的结果再向外推一个最小单位，$c$ 以夹住 $\sqrt2/4$ 的区间进入。在 $(y,\mathsf e)$ 的盒子上分支定界，上界不超过 $0.99$ 的盒子被接受，被接受的盒子覆盖整个范围。三种当前的行分别用 $185$、$32$、$31$ 个盒子，最大上界 $0.98986$。两套独立的实现得到同样的结论：另一套用多精度区间算术，每步向外舍入，横向用更紧的一拍因子，$y'$ 的上界与比的递推也另行取界（剖分规则相同），三种当前的行分别用 $42$、$12$、$12$ 个盒子，最坏的上界是 $0.98736$，在 $0.975$ 下也通过。独立的精确枚举（完整的三模映射，浮点）给出的真值最大约为 $0.96295$，在 $y=1$、$\mathsf e=1$、当前的行为 $l$ 处取到；当前的行不是 $l$ 时最大约为 $0.723$。
+
+**由漂移到结论（手工推导）。** 每拍 $1+\lvert\mu\rvert^2\le4$，所以 $\Delta S\le3\ln4$，$e^{S(X_j)/2}\le8^je^{S(X_0)/2}$，$\sum_{j<\mathsf k(x)}e^{S(X_j)/2}\le4681\,e^{S(x)/2}$（$1+8+\dots+8^4=4681$）。令 $\mathsf Z$ 为 $0$ 与 $\sup_{S(x)<S_0}\bigl(\mathbb E_xW(X_1)-W(x)+\tfrac{0.3}{4681}e^{S(x)/2}\bigr)$ 中较大的一个（下面逐次叠加时要用 $\mathsf Z\ge0$）；$S(X_1)\le S(x)+3\ln4$ 且 $W\ge-0.04$，所以 $\mathsf Z\le9e^{S_0/2}(S_0+3\ln4)^2<\infty$。与上面各区的漂移合起来，对一切状态 $x$，
+
+$$
+\mathbb E_xW(X_{\mathsf k(x)})+\frac{0.3}{4681}\,\mathbb E_x\sum_{j<\mathsf k(x)}e^{S(X_j)/2}\le W(x)+\mathsf Z\cdot\mathbf 1\{S(x)<S_0\}.
+$$
+
+令 $T_0=0$，$T_{i+1}=T_i+\mathsf k(X_{T_i})$；$\mathsf k$ 只看当前状态，所以它们都是停时。由强马尔可夫性逐次叠加（$T_i\le5i$，每拍 $\Delta S\le3\ln4$，所涉期望都有限），$\mathbb E_xW(X_{T_i})+\tfrac{0.3}{4681}\mathbb E_x\sum_{j<T_i}e^{S(X_j)/2}\le W(x)+\mathsf Z\,i$。由 $W\ge-0.04$ 与 $T_i\ge i$，
+
+$$
+\frac1i\sum_{j<i}\mathbb E_x\,e^{S(X_j)/2}\le\frac{4681}{0.3}\Bigl(\mathsf Z+\frac{W(x)+0.04}{i}\Bigr).
+$$
+
+记 $\mathsf K=4681\,\mathsf Z/0.3$；足端点旁一拍的 $\mathbb E\,e^{\Delta S/2}$ 约为 $1.105$，所以 $\mathsf Z$ 实际上与 $e^{S_0/2}S_0^2$ 同量级（解释）。第 1 条：由上式与马尔可夫不等式，前 $i$ 拍分布的平均在紧集 $\{S\le2\ln R'\}$ 外的质量不超过一个与 $i$ 无关的常数除以 $R'$，所以胎紧；由克雷洛夫—博戈留博夫定理（文献结果，未在本书形式化；出处与前提的核对同「平稳概率与尾」第 2 条的证明：正区与三行的乘积局部紧、可分，$F_a$ 连续，链是弱费勒的），有平稳概率；它是正区与三行的乘积上的概率，所以平谱、三足与只有一个模为零的面上没有质量。第 2 条：对平稳的 $\pi$ 与 $R>0$，$\min(\cdot,R)$ 是凹的，所以 $\int\min(e^{S/2},R)\,d\pi=\int\tfrac1i\sum_{j<i}\mathbb E_x\min\bigl(e^{S(X_j)/2},R\bigr)\,d\pi(x)\le\int\min\Bigl(R,\ \tfrac{4681}{0.3}\bigl(\mathsf Z+\tfrac{W(x)+0.04}i\bigr)\Bigr)\,d\pi(x)$；$W$ 在正区上有限，由控制收敛令 $i\to\infty$，得 $\le\min(R,\mathsf K)$，再令 $R\to\infty$。这对每一个平稳概率成立，不只是构造出来的那个。第 3 条：$m_1m_2m_3<\delta$ 就是 $e^{S/2}>\delta^{-1/2}$，用马尔可夫不等式；$m_1m_2m_3\le\lvert m\rvert^3=\lvert\zeta\rvert^3$；由第一节，$1-r_l\ge\mathsf p_l\ge\sqrt{m_1m_2m_3}$（$m_l\le1$）。Cesàro 形式用上式代替 $\int e^{S/2}\,d\pi$。第 4 条：记 $\iota$ 为第一个使 $S(X_{T_i})<S_0$ 的 $i$；在 $i<\iota$ 时上式右边没有 $\mathsf Z$ 项，又 $e^{S/2}\ge1$，所以 $\tfrac{0.3}{4681}\mathbb E_xT_{\iota\wedge i}\le W(x)+0.04$；由单调收敛，$\mathbb E_xT_\iota\le\mathsf k_1(W(x)+0.04)$，而 $T_{\mathcal K}\le T_\iota$。第 5 条：$\Pr\{S(X_n)>R\}\le e^{-R/2}\,\mathbb E\,e^{S(X_n)/2}$，平均后取上极限不超过 $\mathsf K\,e^{-R/2}$；$S\le R$ 推出 $\lvert\zeta\rvert\ge\max_km_k\ge e^{-R/3}$。
+
+**读法（解释，不是定理）。** 在对数坐标 $v_k=-\ln m_k\ge0$ 里，$S=v_1+v_2+v_3$ 的截面是一个随 $S$ 放大的三角形，$\tilde u$ 记的是态在这个三角形里的位置。分界处线性部分不改变 $S$，在三角形里是零漂移的游动（恒等式第 2、4 条）。只支在一行上的态只剩一维的 $-\ln p$，它的游动没有漂移，在分界处没有平稳概率，几乎所有的拍都在平谱旁（[J.5.9](appendix-j-s05-s09-klein64-flat-neighborhood.md#sec-klein64-flat-neighborhood)「分界处：只支在一行上的态几乎所有的拍都在平谱旁」）。三行都不为零时多了增益项 $\sigma_k$：一个 $v_k$ 比另两个之和大得越多，$\sigma_k$ 越大，所以三张面 $v_k=v_{k'}+v_{k''}$ 把轨道弹回，远角区与两模区里 $S$ 一拍就降下来；三个模都小时每条路径上 $S$ 不增，平面内游动的方差使 $\mathsf G$ 每拍平均下降 $\tfrac58\ln^22$。只在三足的端点旁（一个模接近一，另两个很小）$\Delta S$ 可以为正：$y=1$、$\mathsf e=1$ 时第 $l$ 行当拍的一拍 $\Delta S=\ln2$，一拍的 $\mathbb E\,e^{\Delta S/2}$ 约为 $1.105$。但那里横向两个模的增益 $\ln\bigl(1+\mu_l^2+\mu_l(\hat{\mathsf e}+1/\hat{\mathsf e})\bigr)-2\ln(1+\mu_l^2)\ge2\ln\frac{1+\mu_l}{1+\mu_l^2}\ge0$（$0<\mu_l<1$ 时为正），$y$ 不小时每拍平均约 $0.35$；沿足一直推进（第 $l$ 行连续当拍，每拍 $\Delta S=\ln2$）的路径族在 $e^{S/2}$ 下的权重按 $2^{-n/2}$ 衰减。从这一点出发，二到五拍的 $\mathbb E\,e^{\Delta S/2}$ 依次约为 $1.112,\ 1.077,\ 1.024,\ 0.963$（浮点的精确枚举），所以要看五拍。这个负漂移只在 $y\ge\tfrac18$ 的有限窗口里用到：长时间沿足走时几乎所有的拍 $y$ 都很小，$y$ 变小后横向增益消失，态进入中心区，由方差项接管；说“沿足平均下来横向有正的指数”是不对的。
+
 ## 候选尾指数
 
 **定义。** 设 $2^{-3/2}\le c<\tfrac12$。在 $\mathfrak L_l$ 旁把一拍线性化：记另两行为 $b,\bar b$，$\mathsf x=(m_b,m_{\bar b})$ 是离开足的方向，$y=m_l$。到一阶，
@@ -143,6 +222,7 @@ $$
 
 - 候选尾指数。用克隆算法求 $\mathsf P_c$ 的根（$\mathsf P_c$ 的标准误约 $8\times10^{-5}$，根的误差约 $\pm0.005$）：$c=2^{-3/2},\ 0.38,\ 0.42,\ 0.46$ 时是 $1.703,\ 2.305,\ 3.872,\ 8.304$；后三个 $c$ 上 $\theta_*$ 是 $1.016,\ 3.075,\ 8.040$（分界处 $\mathsf R'(0)=0$，下界退化为 $0$），$\theta^+$ 是 $2,\ 2.526,\ 3.976,\ 8.313$。接近根时，倾斜之后的样本多半停在 $y=1$ 旁，即压扁的态旁（$y>0.999$ 的比例在分界处约六成，$c=0.46$ 时约百分之九十九）。平稳尾的局部斜率：$c=2^{-3/2}$ 时 $1.77,\ 1.71,\ 1.65,\ 1.76$（深度 $-\ln(1-\max_lr_l)$ 从 $2$ 到 $10$，每两个自然对数单位一段，$2.5\times10^8$ 个样本），$c=0.38$ 时 $2.36,\ 2.07$（样本少）；$c=2^{-3/2}$ 的斜率与上面的根相符。迭代都在模的对数里做（对数域求和，各项为正，没有相消），双精度，没有区间算术。
 - 分界处的平稳性。$c=2^{-3/2}$，一千条链各 $2.5\times10^5$ 拍：八个时间窗里 $-\ln(1-\max_lr_l)$、$-\ln\lvert\zeta\rvert$ 与 $\sum_l\ln m_l$ 的各分位数相同，没有漂移。
+- 分界处的占位与尾（「恰在分界处」）。$c=2^{-3/2}$，对数域迭代，双精度，不向外舍入；两组运行（六条链各 $2^{26}$ 拍；四千条链各 $2^{16}$ 拍）的读数一致。占位：在时间窗 $[2^j,2^{j+1})$（前一组 $j=10,\dots,25$）里，$\lvert\zeta\rvert\ge0.5$ 的拍所占比例在 $0.9681$ 与 $0.9711$ 之间（后一组约 $0.969$），$\lvert\zeta\rvert\ge0.3$ 的在 $0.9964$ 与 $0.9984$ 之间，$\lvert\zeta\rvert\ge0.1$ 的不小于 $0.9998$；比例不随时间下降，没有 J.5.9 结论八里 $\sqrt N$ 律的迹象。$S$ 的尾：$\Pr\{S\ge x\}$ 在 $x=4,6,\dots,16$ 依次约为 $0.161,\ 2.95\times10^{-2},\ 5.49\times10^{-3},\ 9.9\times10^{-4},\ 1.80\times10^{-4},\ 3.35\times10^{-5},\ 6.3\times10^{-6}$，每两个单位约降为五点四分之一，指数速率约 $0.85$，与候选尾指数的一半 $\theta_c/2\approx0.85$ 相符；已证的速率只是 $\tfrac12$。条件漂移 $\mathbb E[\Delta S\mid S]$（$S$ 每单位一格）：$[1,2)$ 上 $+0.110$，$[2,3)$ 上 $+0.024$，$[3,4)$ 上 $-0.056$，$[4,5)$ 上 $-0.092$，$[5,6)$ 上 $-0.111$，此后到 $S=17$ 在 $-0.10$ 与 $-0.13$ 之间，大致是常数，更高的格样本少。回到 $\{S<6\}$ 的平均拍数：从足旁 $S=10,\ 20,\ 40,\ 80,\ 160$ 出发是 $17,\ 55,\ 155,\ 481,\ 1431$，从中心 $S=12,\ 24,\ 48,\ 96$ 出发是 $29,\ 111,\ 406,\ 1469$，后者约按起点 $S$ 的 $1.85$ 次幂增长；另有四千条独立的路径给出相近的数。这比「恰在分界处」第 4 条的界小得多：那个界是 $e^{S/2}S^2$ 的量级，成立，但很松。
 - 下极限为零的机制。从 $m=(0.2,0.1,0.15)$ 出发，先走 $L$ 拍同一行 $a$，再走另一行 $b$，记 $\lvert\zeta\rvert$ 的最小值：$c=2^{-3/2}$、$L=10,\ 40,\ 160,\ 400$ 时是 $10^{-0.64},\ 10^{-2.15},\ 10^{-8.2},\ 10^{-20.2}$，约为 $L$ 拍之后的 $\mathsf s_a$ 的三分之一次幂；$L=400$ 时 $c=0.40,\ 0.45,\ 0.50$ 分别只到 $10^{-9.6},\ 10^{-2.6},\ 10^{-0.12}$。随机的行序列下（$50$ 条链各 $10^6$ 拍，去掉前一千拍），$\lvert\zeta\rvert$ 的运行最小值的中位数随时间缓慢下降：$c=2^{-3/2}$ 时从 $10^{-0.83}$（$10^4$ 拍）降到 $10^{-1.33}$（$10^6$ 拍），全体最小 $0.016$；$c=0.40,\ 0.45$ 时 $10^6$ 拍是 $10^{-0.54},\ 10^{-0.17}$；$c=0.49$ 时几乎不动。这与重尾而下极限为零的图像相符，与 J.5「尚未证明的部分」里四十万拍内不低于约 $0.04$ 的观察相容；数值本身不能证明下极限为零。
 - 同步。四百条链各 $3\times10^4$ 拍，模的对数坐标里的最大李雅普诺夫指数在 $c=2^{-3/2},\ 0.38,\ 0.42,\ 0.46,\ 0.50,\ 0.501,\ 0.505,\ 0.51$ 是 $-0.286,\ -0.437,\ -0.676,\ -0.930,\ -1.194,\ -1.201,\ -1.229,\ -1.263$，链间标准差约 $0.01$，在 $\tfrac12$ 两侧连续；每个 $c$ 的四百对轨道在 $3\times10^4$ 拍之后逐位重合。
 - 不等式的抽查。成对的不等式在二十万个态（含贴近三足、贴近平谱的态）上没有例外；$c=0.4$、$\theta=1$ 时 $\mathsf R(\theta)=0.96079$，在 $\mathsf V>10^2$ 的四十万个态上 $\mathbb E\,\mathsf V'/\mathsf V$ 的最大值就是这个数。
@@ -151,6 +231,6 @@ $$
 
 - 尾的精确指数。猜想：$2^{-3/2}<c<\tfrac12$ 时 $\pi\{1-r_l<\varepsilon\}=\varepsilon^{\theta_c+o(1)}$。已证的只是夹逼 $\theta_*\le\theta_c\le\theta^+$ 与「平稳概率与尾」第 3、4 条的上下界；$\mathsf P_c$ 定义里的极限是否存在也没有证明。证明大概要一个贴着不变边界的、由马尔可夫链调制的矩阵乘积的尾定理；分界附近还要处理平谱旁的中性。
 - 平稳概率是否唯一，以及 $2^{-3/2}\le c<0.51$ 时的同步（已有的是 $2^{-3/2}<c<\tfrac12$ 时的弱同步与上面的数值）。$0.51\le c<0.55$ 时几乎必然的同步与平稳分布的唯一由 J.5.5「保留率低于 0.55 时的根标架」第 3 条给出（计算机辅助的证明），对每一条门序列的同步在那里没有证明；$0.55\le c<1$ 时唯一应当由「根标架旁的同步」第 3 条的同步推出，本页没有写出这一步。
-- $c=2^{-3/2}$ 时平稳概率是否存在（还是只有无穷的不变测度）：$\Lambda=0$ 使 $\mathsf R'(0)=0$，平谱旁的漂移是中性的，「平稳概率与尾」第 1 条的方法失效；数值支持存在。
+- 分界处 $c=2^{-3/2}$：平稳概率的存在、它的 $e^{S/2}$ 矩与尾的上界见「恰在分界处：正区上仍有平稳概率」。没有证明的是：平稳概率是否唯一；离平谱有正距离的拍所占份额几乎必然有正的下密度（已证的只是 Cesàro 平均的期望版本；几乎必然的版本需要遍历性，或带二阶矩的鞅强大数律）；尾的精确指数（已证 $\pi\{m_1m_2m_3<\delta\}\le\mathsf K\delta^{1/2}$，数值速率约 $0.85\approx\theta_c/2$；猜测加大拍数可以把已证的指数推过 $\tfrac12$，从 $y=1$、$\mathsf e=1$ 出发十二拍时 $\mathbb E\,e^{0.7\,\Delta S}$ 约为 $0.875$，但极限是否就是 $\theta_c/2$ 没有证明）；可用的常数 $S_0,\mathsf K$ 也没有求出。
 - $c=2^{-3/2}$ 与 $c=\tfrac12$ 时三个压扁的态是否都在 $\Omega$ 里：已证的是某一个与平谱。$c=\tfrac12$ 时 $g'(1)=1$，压扁的态不再吸引一个邻域。
 - $\tfrac12<c<0.51$：存在由「平稳概率与尾」第 2 条给出，离三足与平谱有正的距离由「分界到 $\tfrac12$」第 4 条给出；同步与唯一没有证明（$0.51\le c<0.55$ 时见上面第二条）。

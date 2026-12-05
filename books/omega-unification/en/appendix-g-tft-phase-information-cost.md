@@ -530,6 +530,119 @@ where the second entry is omitted when $\nu=0$. For $|b|=1$ the phase response i
 
 At fixed positive $t$, the change of regime is at $H$ of order $\eta/\nu$ when $\nu>0$, which is asymptotic to $\sin^2t/d^2$ as $d\to0$. At $d=0$ only the fifth-power term remains. In this family the geometric gain is $2\eta$ and stays positive near $d=0$.
 
+### Oriented frame invariants and actual spherical joins {#ou-tft-relation-frame-support}
+
+The quaternion determinant test can be expressed solely in the three axis inner products, their orientation, and the three arc angles. For unit axes $a,b,c$ and $0<\alpha,\beta,\gamma<\pi$, set
+
+$$
+r=a\cdot b,\quad s=b\cdot c,\quad z=a\cdot c,\quad d=rs,\quad
+\zeta=z-d,\quad T=a\cdot(b\times c),\quad R=1-r^2,\quad S=1-s^2 .
+$$
+
+The Gram identity gives $T^2+\zeta^2=RS$. Write $p=\sin\alpha\sin\beta\sin\gamma$ and define
+
+$$
+\begin{aligned}
+f_\sigma={}&R\cot^2\gamma+S\cot^2\alpha
+ +(\zeta\csc\beta+d\cot\beta)^2-\cot^2\beta\\
+&-2\sigma T\csc\beta\cot\alpha\cot\gamma .
+\end{aligned}
+$$
+
+For axes which are not all collinear, the two conditional Choi supports differ exactly when $f_+f_-=0$. Each of the two normalized Choi states satisfies
+
+$$
+\det J_\sigma=\frac{p^4 f_\sigma^2}{256}.
+$$
+
+For the calculation, take an oriented orthonormal coordinate frame with $b=e_3$, $a=(u,0,r)$ and $c=(v,w,s)$, so $u^2=R$, $v^2+w^2=S$, $\zeta=uv$, $T=-uw$. Put $l=\tan(\alpha/2)$, $m=\tan(\beta/2)$, $n=\tan(\gamma/2)$ and $N=(1+l^2)(1+m^2)(1+n^2)$. The four unnormalized quaternion columns of the preceding test, in scalar and vector coordinates, are
+
+$$
+M_\sigma=\begin{pmatrix}
+1-\sigma uwlmn & \sigma smn &-\sigma(rs+uv)ln &\sigma rlm\\
+\sigma(rv+su)lmn&ul+\sigma wmn&-\sigma rwln&vn\\
+\sigma rwlmn&-\sigma vmn&\sigma(rv-su)ln&wn+\sigma ulm\\
+\sigma(rs-uv)lmn&rl&-m+\sigma uwln&sn
+\end{pmatrix}.
+$$
+
+Expanding the determinant, collecting by the powers of $l,m,n$, and using $u^2+r^2=v^2+w^2+s^2=1$ gives
+
+$$
+\begin{aligned}
+\sigma\det M_\sigma={}&l^2m^2R(1-n^2)^2
+ +m^2n^2S(1-l^2)^2\\
+&+l^2n^2\big[(\zeta(1+m^2)+d(1-m^2))^2-(1-m^2)^2\big]\\
+&-\sigma Tlmn(1+m^2)(1-l^2)(1-n^2).
+\end{aligned}
+$$
+
+The expression on the right equals $4l^2m^2n^2 f_\sigma$ by the half-angle formulas. Walsh orthogonality gives the normalized Choi state in the Bell basis as $M_\sigma M_\sigma^{\mathsf T}/N$. Thus $\det J_\sigma=(\det M_\sigma)^2/N^4$ and the displayed identity follows from $p=8lmn/N$. This also gives a direct coordinate replay of the invariant without numerical evaluation of angles.
+
+For the actual spherical paths, retain the chronological order $c$, inverse $b$, then $a$. Let the signs be $x_j\in\{\pm1\}$. A path with each rotation following a minor great-circle arc of the specified angle must enter its rotation perpendicular to the corresponding axis. If $b,c$ are nonparallel, its first intermediate point must be
+
+$$
+v_1=\pm\frac{b\times c}{\sqrt S}.
+$$
+
+Its second intermediate point is $v_2=R_b(-x_2\beta)v_1$. Hence $v_2\perp a$ exactly when
+
+$$
+T\cos\beta+x_2\zeta\sin\beta=0.
+$$
+
+This condition suffices: take the initial point to be $R_c(-x_3\gamma)v_1$ and the third endpoint to be $R_a(x_1\alpha)v_2$. All rotations then trace the required minor arcs. At the two joins the absolute tangent inner products are $|s|$ and $|r|$, because the shared endpoints are perpendicular to both adjoining axes.
+
+Assume first $R,S>0$ and that this actual path exists for one word. The compatibility condition and $T^2+\zeta^2=RS$ yield $\xi=T/\sin\beta=\pm\sqrt{RS}$ and $\zeta=-x_2\xi\cos\beta$. Substitution into the determinant gives
+
+$$
+f_\sigma=
+\left(\sqrt S\cot\alpha-\sigma\operatorname{sgn}(T)\sqrt R\cot\gamma\right)^2
+-\left[1-(d-x_2\xi)^2\right]\cot^2\beta .
+$$
+
+The square bracket is nonnegative by Cauchy--Schwarz on $(r,\sqrt R)$ and $(s,\pm\sqrt S)$. For exactly one right join, $d=0$ and the square bracket becomes $1-RS=r^2+s^2$. If both joins are right, $R=S=1$ and $d=0$, so the bracket vanishes. The two conditional Choi supports then differ if and only if
+
+$$
+|\cot\alpha|=|\cot\gamma|,
+\quad\text{equivalently}\quad
+\alpha=\gamma\ \text{or}\ \alpha+\gamma=\pi .
+$$
+
+This conclusion uses compatibility of an individual word's arcs and concerns the full parity-conditioned experiment. If $R=0$ or $S=0$ and the remaining pair is nonparallel, there is an actual compatible path by choosing the first intermediate ray or its image perpendicular to the appropriate axis. In this boundary case the determinant reduces respectively to $S(\cot^2\alpha-\cot^2\beta)$ or $R(\cot^2\gamma-\cot^2\beta)$.
+
+Finally distinguish probes chosen separately for the words from a common starting point. For two right joins, actual paths for both middle signs require $T\cos\beta=\zeta\sin\beta=0$. Since $T^2+\zeta^2=1$, the axes must be pairwise orthogonal and $\beta=\pi/2$. The outer angles may be arbitrary if the starting point can depend on the word. If a single initial point must work for every sign word, the two possible first intermediate points lie on the same line $b\times c$, and the rotation $R_c(2\gamma)$ preserves this line. Its interior-angle condition forces $\gamma=\pi/2$. Conversely, with these conditions choose an initial point on the line $b$ and all sign words have both right joins. The support criterion now reduces to $\alpha=\pi/2$. The first criterion uses the existence of a path for a specified sign word, whereas the common starting point criterion requires one probe for all signs. Both support conclusions refer to the ordinary channel with fresh hidden masks.
+
+### Uniform cost near a support boundary {#ou-tft-relation-soft-support}
+
+The fixed-channel exponent also admits a quantitative form. For two normalized qubit Choi states set
+
+$$
+m=\lambda_{\min}(J_++J_-)>0,\qquad
+\lambda_*=\min_{\sigma=\pm1}\lambda_{\min}(J_\sigma),\qquad
+L=\epsilon^{-2}(\log H+\log(1/\delta)).
+$$
+
+If $\lambda_*\le m/4$, then the minimax box call cost $N_*$ satisfies
+
+$$
+c(H^5+\lambda_*H^6)L\le N_*
+\le C(H^5/m+\lambda_*H^6/m^2)L
+$$
+
+for universal constants $c,C>0$ and the previous ranges of $H,\epsilon,\delta$. On every family with $m\ge m_0>0$ these bounds give the same order uniformly near the support boundary.
+
+Choose a unit eigenvector $v$ of $J_\sigma$ at the minimum $\lambda_*$. The event given by projection onto $v$ on a maximally entangled probe has probability $\nu=\lambda_*$ under that parity and probability at least $m-\lambda_*$ under the opposite parity. Their difference $\eta$ is at least $m/2$. After relabeling the latter parity as positive, the conditional event mean is $\nu+\eta(1+\theta)/2$. Choose the narrow cut widths, complementing one if needed, so $1+b\le3/H$. The centered event estimator has second moment at most $(4\nu/\eta^2+2(1+b)/\eta)/|A_n|^2$. The simultaneous block estimator proves the upper bound.
+
+For the lower bound, $J_\sigma\preceq I$ and $J_\sigma\succeq\lambda_* I$. Thus $J_+\succeq\lambda_*J_-$ and conversely. The earlier exact channel simulation applies with $g=(1-\lambda_*)/(1+\lambda_*)$ if $\lambda_*>0$ and with $g=1$ otherwise. From the cosine alternatives, the one-call relative entropy of the simulated sign is bounded by
+
+$$
+\frac{\epsilon^2|A_n|^2}{1-b^2+g^{-2}-1},
+\qquad g^{-2}-1=\frac{4\lambda_*}{(1-\lambda_*)^2}.
+$$
+
+Since $\lambda_*\le1/4$, the added denominator is comparable to $\lambda_*$. The cut estimates bound the entropy by $C\epsilon^2K^{-2}\min(q,1/\lambda_*)$ for $q=\min_j|n_j|$ and $K=\prod_j|n_j|$, omitting the second entry at $\lambda_*=0$. For the positive Fano family the bound is at most a constant times $\epsilon^2/(H^5+\lambda_*H^6)$. Sequential simulation, the adaptive chain rule and the binary confidence test then give the lower bound. The support of the sum is full for noncollinear axes with interior angles in the rotation model, as established above. For positive $\lambda_*$ near a support boundary, the crossover frequency cutoff is of order $1/\lambda_*$.
+
 ### The finite prime window {#ou-tft-relation-prime-window}
 
 Draw a prime with probabilities proportional to $(\log p)/p$ on $B<\log p\le B+T$, and take $X=a\log p\bmod2\pi$. Set $\lambda=n\cdot a$ and $E=B+T$. In every window of positive weight $W$, an exact relation gives $m_n=1$. Conversely, if the window contains two distinct primes and $m_n=1$, equality in the unit-circle average forces both $\lambda\log p$ and $\lambda\log q$ to belong to $2\pi\mathbb Z$. Their log ratio is irrational by unique factorization, so $\lambda=0$. With one prime this population equivalence can fail. To quantify a separated nonzero mode, put
