@@ -539,3 +539,40 @@ For positivity put $P_h(x)=\pi^{-1}\int_0^h(1-\cos(xy))y^{-2}\,dy$. Then $C_h(\t
 When $aH$ stays in a compact positive interval, the mean with the actual cutoff has error $O_m(a^2\log(1/a))$ and the variance has error $O_m(a)$ after subtracting $a\log(1/a)V_{aH}$. To save one logarithm in the mean, average the horizontal integral of $|m^s\zeta'(s)/\zeta(s)|$ over heights in $[T,T+1]$ and real parts in $[-1/4,2]$. On the right of the critical line, the local partial-fraction expansion gives $O(\log T)$ total multiplicity in a fixed-width interval of ordinates and an $O(\log T)$ remainder. Each local pole contributes a bounded double integral since $|s-\rho|^{-1}$ is locally integrable in two real variables. The functional equation gives the same bound on the left. At a height selected by the average, the right vertical edge gives the main term $\Lambda(m)T$ by the Dirichlet series. On the left edge its reflected Dirichlet series has nonzero frequencies $\log(mn)$. The gamma-factor derivative is $-\log(t/(2\pi))+O(1/t)$ there. After multiplication by $m^{it}$, integration by parts gives an $O_m(\log T)$ contribution. The residue sign of $-\zeta'/\zeta$ gives the negative prime term in the Landau sum. Returning to the right-closed cutoff changes only $O(\log T)$ ordinates with multiplicity, so the improved remainder holds at every $T$ and carries through the same partial summation. The discarded Poisson mass is $O(\log H/H)$, which absorbs $q_H^{-1}-1$ at this precision. [Local partial-fraction bound](https://github.com/the-omega-institute/trureturing/blob/289b46ff4159c949e14afa21826daae575084693/D5/S3/Weil/ZetaExplicit/Landau.lean#L521)
 
 For the improved variance error apply the Riemann–von Mangoldt formula by partial summation directly to $|f_\theta(at)|^2/(t^2+1/4)$. Its counting remainder contributes $O(a^2\log(1/a))$. In the main term the weight derivative of the zero-count main function contributes $\log(1/a)+\log(y/(2\pi))$ after the change of variable. The second logarithm gives only $O(a)$ because $f_\theta(y)=O(y^2)$ at zero. The $m^2$ term is already $O_m(a)$. This gives the stated error uniformly in $\theta$ with the actual height $aH$.
+
+#### Vanishing and unbounded scaled zero cutoffs {#ou-native-qian-prime-grid-extreme-heights}
+
+Keep the shared-ordinate admitted score and the inclusive conditional cutoff of the preceding finite-height calculation. Take $a\downarrow0$ and $H\to\infty$, with all zero multiplicities retained. The two extreme limits are
+$$
+\begin{array}{ll}
+ aH\to0:&\displaystyle \mathbb E_H Y\sim\frac{2J_m}{\pi}a^2H,\qquad
+ \operatorname{Var}_H(Y)\sim\frac{a^4H^3\log H}{3\pi Z},\\[4pt]
+ aH\to\infty:&\displaystyle \mathbb E_H Y\sim J_m a,\qquad
+ \operatorname{Var}_H(Y)\sim\frac{a\log(1/a)}{2Z}.
+\end{array}
+$$
+Both limits are uniform in $0\le\theta\le1$. The score on rejection is identically zero at every cutoff. In the first limit the logarithm in the variance is $\log H$. Its ratio to $\log(1/a)$ need not tend to one.
+
+For $aH\to0$ the bounded-height partial summation proof gives
+$$
+ \mathbb E_H Y=\frac{J_m a}{q_H}C_{aH}(\theta)+O_m(a^2\log^2(2+H)/q_H).
+$$
+Using $C_h(\theta)=2h/\pi+O(h^3)$ uniformly and $q_H\to1$ proves the mean assertion, since $\log^2(2+H)/H\to0$.
+
+For the variance, write the Taylor expansion on the entire admitted band as $Y=-2a^2\gamma^2\cos(u\gamma)+O(a^3|\gamma|^3)$, uniformly in $\theta$. Squaring it and summing with the positive-ordinate weight $1/[Zq_H(\gamma^2+1/4)]$ produces an error $O(a^5 H^4\log H/q_H)$, by the zero count. Replacing $\gamma^4/(\gamma^2+1/4)$ by $\gamma^2$ costs $O(a^4 H\log H/q_H)$. The cosine-square identity then gives
+$$
+ \mathbb E_H Y^2=\frac{2a^4}{Zq_H}
+ \sum_{0<\gamma\le H}\gamma^2[1+\cos(2u\gamma)]
+ +o(a^4H^3\log H).
+$$
+Riemann–von Mangoldt and summation by parts give $\sum_{0<\gamma\le H}\gamma^2\sim H^3\log H/(6\pi)$. Sharp Landau at the fixed prime power $m^2$ and the same partial summation give an oscillatory sum of size $O_m(H^3+H^2\log^2(2+H))$. The squared mean is $O_m(a^4H^2)$ and disappears at the second-moment scale. This proves the first variance assertion.
+
+For independent draws from the conditional law, $n\sim sH\log H$ with $s>0$ gives
+$$
+ \frac{\pi\overline Y}{2a^2H}\ \Rightarrow\ \mathcal N\left(J_m,\frac{\pi}{12Zs}\right).
+$$
+Indeed $|Y|\le C a^2 H^2$ and the standard deviation of the centered row sum is asymptotic to $\sqrt{s/(3\pi Z)}a^2H^2\log H$. The ratio tends to zero, verifying the Lindeberg condition. Apply the variance formula above to the scaled sample mean. The same bounded perturbation calculation as for the full-height readout gives expected absolute score perturbation at most $4\beta+4\alpha\mathbb E_H(1-\cos(a\gamma))+4\alpha\beta$ for reference and guard error bounds $\alpha,\beta$ on admission. Here $\mathbb E_H(1-\cos(a\gamma))=O(a^2H\log H)$ by $1-\cos t\le t^2/2$ and the zero count. Thus small fixed multiples of $1/\log H$ and $a^2H$ suffice for fixed relative precision at fixed confidence when $s$ is sufficiently large, and the corresponding little-oh bounds give a perturbation converging to zero in probability in the displayed normalized estimator by Markov's inequality.
+
+For $aH\to\infty$, put $f_\theta(y)=2[\cos(3y/2)-\cos(y/2)]e^{i(1/2-\theta)y}$. Both it and its derivative are uniformly bounded on the real line. The omitted mean is the real part of the sum over $\gamma>H$ of $e^{iu\gamma}f_\theta(a\gamma)/[Z(\gamma^2+1/4)]$. Write the Landau cumulative sum as $-\Lambda(m)t/(2\pi\sqrt m)+R_m(t)$, with $R_m(t)=O_m(\log^2(2+t))$. Partial summation on $(H,\infty)$ bounds the main integral by $O_m(H^{-1})$, the remainder boundary by $O_m(H^{-2}\log^2(2+H))$, and the integral of the remainder against the weight derivative by $O_m((a/H+H^{-2})\log^2(2+H))$. These estimates use the bound $C(a/t^2+t^{-3})$ for the derivative at $t\ge H\ge1$. The resulting total is $o(a)$ under the sole assumption $aH\to\infty$. Dividing by $q_H\to1$ and applying the full-height mean gives the second mean assertion.
+
+The absolute omitted Poisson mass is $O(\log H/H)$. With $h=aH\to\infty$, its ratio to $a\log(1/a)$ is bounded by a constant times $(1+\log h/\log(1/a))/h$, which tends to zero. The bounded score therefore has a conditional second moment differing from the original one by $o(a\log(1/a))$, including the effect of normalization by $q_H$. The full-height variance and bounded-row central limit theorem consequently hold also for this growing cutoff, with $n\sim s\log(1/a)/a$ and estimator $\overline Y/a$. No rate of growth of $h$ beyond divergence is needed.

@@ -149,6 +149,12 @@ $$
 
 若 $z/\ln t\to\infty$，绝对误差逐层趋零。严格负停机所需的证据则是一个具体的 $n=64^kq_t>5040$，以及其 Robin 余量严格小于零的可复核上界。[临界绝对误差、素数环带与两侧证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413243734) · [最小胞面积给出的短窗口下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413407181)
 
+在一整层地址中搜索严格负见证时，可以先数末尾有几个二进制零。地址 $n>5040$ 的分数 $T(n)=\sigma(n)/(n e^\gamma\ln\ln n)$ 大于 $1$ 恰好等价于余量严格为负。选取同一条允许的补零链上分数最大的地址，就能保留任何已有的严格负见证。令 $h=\ln64$、$y=\ln n$、$a=v_2(n)$，并设 $F(y)=1+63\ln y/[64\ln(1+h/y)]$。追加一个算术零帧使分数上升，当且仅当 $2^{a+1}<F(y)$。若 $n/64$ 是允许的前驱，分数在 $n$ 取峰值，当且仅当 $F(y)\le 2^{a+1}\le64F(y-h)$。只查固定前缀的后代时须保留该前缀的起始地址。只许从 $q$ 向前追加零帧时也须保留 $q$。
+
+对每个深度 $t\ge16$，该层的地址满足 $64^t\le n<2\cdot64^t$。令 $Y=th$，在 $F(Y+\ln2-h)<S<F(Y)$ 中取一个非 $2$ 的幂的有理数 $S$，并置 $b=\lceil\log_2 S\rceil$。所有具有允许前驱的分数峰都落在 $a=b-1,\ldots,b+4$ 这六档。若 $a\le5$，则 $2^{a+1}\le64<F(Y)$，补一帧便会升分。深度 $t<16$ 的地址可全部保留。到深度 $T_0$ 为止，除至多 $O(\ln T_0)$ 层外，六档中的每个地址都是分数峰。第 $20$ 层可取 $S=88$，恰得 $6\le a\le11$。直接读最后两帧即可选中全部峰，条件是倒数第二个算术帧非零，最后一个为零。两帧的 $4096$ 种组合中有 $63$ 种通过，占该层地址的 $63/4096$。要在其中某个地址停机，还须算出其 Robin 余量的严格负上界。[六档筛选的书面推导与第 20 层的数值复核](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429873955)
+
+沿几乎每个实测方向，固定一个标号，从首帧读到第 $T$ 帧时，分数峰的个数渐近于 $(48/\pi^2)T/(\log_2 T)^2$。在这些峰中，实际门串随后读出的连续零子位至少与到达峰时已有的末零数一样多的比例趋于 $1/4$。[同一方向上的计数与后继零串](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429966299)
+
 大量小因子与很长的零尾可以同时出现在一条可认证为正的射线上。以同一根方向和固定的初始标号为例，取 $y=\ln(2T)/8$，把 $y<p\le2y$ 的素数相乘得 $P$。对几乎每个方向，每个充分大的整数 $T$ 都有至少 $T^{0.42}$ 个帧深 $t\in[T,2T]$，其地址 $q_t$ 同时含有 $L_y$ 的全部奇因子和至少 $\lceil t^{1/4}\rceil$ 个末尾四进位零，并且与 $P$ 互素。每个补零端点 $n=64^k q_t$ 也与 $P$ 互素。乘回这批缺失素数会把 $D(n)$ 提高到 $D(nP)=D(n)\prod_{p\mid P}(1+1/p)$，而 $\ln\ln(nP)-\ln\ln n=O(\ln T/T)$ 对全部 $k\ge0$ 一致。将 Axler 的约数比上界用于 $nP$，便得到整条射线的最低余量 $m_t>1.2\,\ln t/\ln\ln t$。[同时命中的计数与整射线正余量推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421368802)
 
 顺此进入蓝图前两层几何微观结构（`MODEL` + `手工推导` / `NUM`）：
@@ -183,6 +189,8 @@ $$
 看到第一个非中心子位时，还能给三个标号共同定一个精度预算。若它出现在第 $d$ 个四分子步（从 $1$ 起数），三个读者此前都读 $3$，这一步分别读 $0,1,2$。此后每步的数字差至多为 $2$，整个后缀至多抵消 $(2/3)4^{-d}$ 的归一化地址差。因此在该记录的所有充分大深度，至少两个标号的分离位数不超过 $2d+4$，其中至少一个不超过 $2d+2$。例如首角在第三个子步时，三个读数中最低精度的逐深度上极限为 $7$ 位或 $8$ 位。[三标号的地址间隔与精度界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428858987)
 
 有限前缀还能确定这个上极限 $Z=\limsup_{t\to\infty}\min_i T_i(t)$。把首角读到 $2$ 和 $0$ 的标号分别记为 $H,L$，其归一化无限地址为 $U_H,U_L$。若 $d=1$，取 $\tau=1/2$，否则取 $\tau=4^{-d}$。读满 $n$ 个子步后，两地址的有理前缀区间宽度各为 $4^{-n}$。一旦区间能严格判定 $U_H-e^\tau U_L$ 的符号，每种无限续写都给出同一 $Z$。当 $d\ge2$ 时，正号给出 $2d+1$，负号给出 $2d+2$。例如 $d=1$ 时，首角后接中心给出 $U_H/U_L\le28/19<e^{1/2}$，故 $Z=3$。若头四步均读到同一对角位 $(2,0)$，则 $U_H/U_L\ge426/257>e^{1/2}$，故 $Z=2$。利用两标号共同允许的尾数范围，首角之后还需读取的最坏子步数对 $d=1,2,3,4,5$ 依次为 $40,2,8,13,14$，对 $d\ge6$ 则为 $2d+2$。每个数都能取到。唯一不能靠有限前缀判定的是无限全中心记录，此时 $Z=+\infty$。对每个输入态，条件 Born 平均读步数有限。[有限前缀判据与平均读步数的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429098568) · [最坏读步数的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429191051)
+
+设首角不迟于第 $D$ 个四分子步。读者单遍读入完整的 64 地址帧，在停机时输出 $Z$。计入内部时钟与持久记录后，要在每条满足承诺的输入上给出正确答案，最少需要 $2\log_2D+O(1)$ 个经典位或同样多的零误差量子位。即使只报 $Z$ 的奇偶，存储量的首项仍相同。若读完 $t$ 帧后可免费取得 $t\bmod M$（已知整数 $M\ge1$），最小经典状态数或量子空间维数为 $\Theta(D+D^2/M)$。免费获得绝对帧号 $t$ 时为 $\Theta(D)$。现在让首角位置自由变化，记 $N$ 为首次能确定 $Z$ 的前缀子步数。对归一平面面积 $\lambda$，有 $\lambda(N>n)\sim(226/125)n4^{-n}$。在重心方向 $g=(1,1,1)/\sqrt3$ 的对跖纯态 $r=-g$ 下，八分区的条件 Born 概率满足 $\mathbb P_{-g}(N>n)\asymp4^{-4n/3}$。[精确存储界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429297763) · [读步数的尾概率](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429407590) · [奇偶判别的下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429547448) · [外部时钟的存储界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429735320)
 
 只输出「三个标号中至少一个地址被奇数 $M\ge3$ 整除」，流式读者要记住多少状态？读者必须能在任意整帧结束时回答，计入全部持久记忆。按**当前**偏移 $j=0,1,2$ 排列三个地址余数 $x_j$。蓝图中心使 $x'_j=4x_j+3$，蓝图角 $b\in\{1,2,3\}$ 使 $x'_j=4x_{j-(b-1)}+j$，其中下标取模三、地址取模 $M$。这种排列已记录换标的作用。令 $g=\gcd(M,9)$。同一充分大的深度能达到全部 $M^3/g$ 个相容状态。任取两个不同状态，总有同一段合法蓝图续写使两者输出相反。因此精确经典读者恰需 $M^3/g$ 个状态，零误差量子读者也恰需这么多维。可区分的前缀必须占据正交子空间，而每帧在这些状态上的置换可直接作用于一组正交基。模 $9$ 时是 $81$ 个状态，即 $7$ 个量子比特。取 $M$ 为 $\operatorname{lcm}(1,\ldots,3157846)$ 的奇部时，$\lceil\log_2(M^3/9)\rceil=13\,667\,536$ 个量子比特。[定长区分续写与记忆下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7424273023)。
 
@@ -332,7 +340,7 @@ $$
 
    固定标架并保留竖直、水平生成元的标记，一共有 $576$ 对射影解，其中 $504$ 对可提升，$72$ 对提升受阻。[`fixed_frame_counts`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_frame_counts)
 
-   同时换标架所得的共轭类计数见 [@thm-ch39-klein64-marked-conjugacy] 的书面证明。[共轭类形式化请求 #1492](https://github.com/the-omega-institute/trureturing-requests/issues/1492)
+   以原生门同时换标架的共轭类计数见 [@thm-ch39-klein64-marked-conjugacy]。允许保留门群的环境正交换标架时，计数见 [@prop-ch39-klein64-ambient-frames]。[共轭类形式化请求 #1492](https://github.com/the-omega-institute/trureturing-requests/issues/1492)
 
    现在把水平门 $B$ 限于单步原生门，即 $u,v\in S\subset H$，其中 $S$ 由实部为 $1/2$ 的八个单位组成。取 $A=C$ 时，$v=\pm u^{-1}$ 中只有 $v=u^{-1}$ 属于 $S$，故恰有八个水平门 $B=T_{u,u^{-1}}$。由 $u^3=-1$ 得 $B^3=T_{-1,-1}=I$，而 $B(1)=u^2\ne1$。因此每个门的阶都是三，反向绕行给出不同的门 $B^{-1}$。取 $A=J$ 时，$xy=-i$ 的共轭翻转 $u\in S$ 的 $j,k$ 分量，同时保留其实部，故没有原生单门满足射影关系。在闭包中则可取 $B=T_{j,j}$，此时 $JBJ^{-1}=-B^{-1}$。它的射影类满足回路关系，两种带符号提升都保留这个负号。
 
@@ -433,9 +441,28 @@ $$
 十二份时所有环乘积的相位都为零。再沿生成树定相，因单份内积模方为 $(1+a\cdot b)/2$，Hamming 距离 $0,1,2,3$ 对应的 Gram 元素依次为 $1,64/729,1/729,0$，每行非对角元之和为 $195/729<1$。八个码字定义了 Gram 矩阵为 $G$ 的有理内积空间。在顶点基中，全体有理线性算子构成 $M_8(\mathbb Q)$，伴随为 $A^\sharp=G^{-1}A^TG$。矩阵单位 $E_{uv}$ 把基向量 $v$ 送到 $u$，把其余基向量送到零，因而 $E_{uv}E_{wx}=\delta_{vw}E_{ux}$，且 $\sum_uE_{uu}=I$。Hamming 等距群 $C_2^3\rtimes S_3$ 保持 $G$，共轭作用把 $E_{uv}$ 送到 $E_{gu,gv}$。[构造及证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429100536)
 :::
 
+把一个地址算子沿曲面平行输运，绕过一个锥顶时，它可能与出发时不同。若要在锥顶也定义同一个平坦算子，就要查明哪些算子在这次绕行下保持不变。
+
+::: {.theorem #thm-klein64-cone-address-extension title="穿过锥点的有理地址代数" status="written-proof" proof="pf-klein64-cone-address-extension" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Extension of the rational address algebra across cone points" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+在去掉四个锥顶的八卦限 Klein 瓶上，以球面展开的 $S_4$ 作用平行输运十二副本地址代数 $M_8(\mathbb Q)$。一个锥顶的周线固定一个 $32$ 维算子代数。能作为平坦子局部系统同时穿过四个锥顶的最大代数为 $M_2(\mathbb Q)^4$，维数 $16$。其全局平行截面组成 $M_2(\mathbb Q)^2$，维数 $8$。若要延拓全部 $64$ 维，分支覆盖的最小次数为二。四点都作简单分支时，每个这类二重覆盖的剩余整体和乐群仍为 $S_4$。
+:::
+
+::: {.proof #pf-klein64-cone-address-extension}
+一个 $3\pi$ 锥角使展开标架绕顶点轴转半圈，交换八个地址中的四对。该置换有两个四维特征空间，故与它可交换的代数是 $M_4(\mathbb Q)\oplus M_4(\mathbb Q)$。填入四个顶点会在基本群中杀掉这些周线的正规闭包。半转在四面体上诱导双换位，在展开群中其共轭元生成四元群 $N=V_4$。平坦子局部系统能通过填点延拓，当且仅当这些周线逐点固定其纤维。于是所求最大纤维就是与 $N$ 可交换的全体算子。
+
+将互为对跖的两个四面体按顶点配对。$N$ 在二者上同时作正则置换，每个有理符号特征出现两次。四个二维重数空间给出 $M_2(\mathbb Q)^4$。剩余的 $S_4/N=S_3$ 固定平凡特征，置换另三个特征。坐标置换固定两个互为对跖的基准顶点，因而在配对的两份重数坐标上无需额外换基。全局平行截面恰在后三块取同一个矩阵，给出 $M_2(\mathbb Q)^2$。十二副本的 Gram 矩阵在平凡特征与每个非平凡特征上的限制分别正比于
+$$
+H_0=\begin{pmatrix}732&192\\192&732\end{pmatrix},\qquad
+H_1=\begin{pmatrix}728&-64\\-64&728\end{pmatrix}.
+$$
+事实上，同一四面体内不同顶点的内积为 $1/729$，两四面体间的非对跖内积为 $64/729$。对四个地址取常数向量或符号和即得两式。每块的物理伴随为 $X\mapsto H_i^{-1}X^TH_i$。
+
+取去点 Klein 瓶的表示 $a^2 b^2\mu_1\mu_2\mu_3\mu_4=1$。将四个周线 $\mu_i$ 都送到 $\mathbb Z/2$ 的非零元，$a,b$ 的像可任取。得到四个连通二重覆盖，补点后每个周线映到 $\mu_i^2$，在纤维上作用为恒等。一次覆盖已因一个锥顶的非平凡半转而失败。这四个覆盖子群在 $S_4$ 中的像都是全群，否则指数二迫使其像为 $A_4$，而覆盖特征与符号特征在周线上取值不同。覆盖也不可定向，因为定向二重覆盖的特征在周线上取零。补点曲面的 Euler 示性数为 $2\chi(K)-4=-4$，故不可定向亏格为六。四个新锥角各为 $6\pi$，面内积分曲率 $8\pi$ 与顶点亏量 $-16\pi$ 合为 $2\pi\chi=-8\pi$。[平坦延拓与最小分支覆盖](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429766986)
+:::
+
 这八个线性无关的地址之间仍有非零内积。允许测量回答「无法判定」时，无误识别单个顶点的最优最坏成功率是 $20/27$，无误识别两个独立制备的地址所成的有序对则是 $400/729$。[对偶向量及 Gram 谱](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429121873)
 
-若只指定输出份数 $m=6a+r\ge1$（$0\le r<6$），精确对跖转换的最小输入份数为 $6a+b_r$，其中 $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$。[全部确定性副本转换](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132)
+若只指定输出份数 $m=6a+r\ge1$（$0\le r<6$），精确对跖转换的最小输入份数为 $6a+b_r$，其中 $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$。[全部确定性副本转换](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132) 允许报告失败时，任意输入、输出份数的最优成功率见[附录 J.8](appendix-j-s08-heralded-cube-conversions.md)。
 
 ::: {.proposition #prop-klein64-octant-invariant-frames title="标架重标号下的十二个闭合帧" status="written-proof" proof="pf-klein64-octant-invariant-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7425268036" request="https://github.com/the-omega-institute/trureturing-requests/issues/1491"}
 在这两组各四个带标号的槽上，取实对称、迹为一的半正定密度矩阵。要求它在上述同时置换下不变。将非对角项乘以 $c$，再将矩阵平方并除以平方的迹，这一拍封闭在五维状态空间中。保留率 $c=1/2$ 时恰有十二个闭合帧，矩阵元全部有理。
@@ -628,6 +655,50 @@ $$
 ---
 
 ## 39.11.3 三大闭合动力学方程、九层全规格蓝图总表与第三十九章压轴交棒 {#sec-ch39-11-3}
+
+**哪些四维正交换标架保留门群？** 把二十四个 Hurwitz 单位看作 24 胞体的顶点。在顶点 $1$ 处，六个正交顶点恰好给出三条虚轴。把这组邻接关系搬到任意顶点，就能从内积认出三组四轴标架。例如交换 $i,j$ 保留这三组标架，却翻转四维定向。允许这类换标架，竖直生成元 $a$ 与水平生成元 $b$ 的标记仍各自固定。原生门换标架的计数见 [@thm-ch39-klein64-marked-conjugacy]。
+
+::: {.proposition #prop-ch39-klein64-ambient-frames title="Klein64 门群的正交正规化子与环境换标架轨道" status="written-proof" proof="pf-ch39-klein64-ambient-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, ambient frames" request="https://github.com/the-omega-institute/trureturing-requests/issues/1531"}
+令 $H=2T$ 为 Hurwitz 单位群，$Q_8=\{\pm1,\pm i,\pm j,\pm k\}$，$C(q)=\bar q$，$T_{a,b}(q)=aqb^{-1}$。设 $G=\{T_{a,b},T_{a,b}C\mid a,b\in H\}$，$O(H)=\{g\in O(4)\mid gH=H\}$，$\pi$ 为 $O(H)$ 在 $H/Q_8$ 的三组标架上的置换作用。则
+
+$$
+N_{O(4)}(G)=O(H),\qquad |O(H)|=1152,\qquad
+G=\ker\bigl(g\mapsto\det(g)\operatorname{sgn}(\pi(g))\bigr).
+$$
+
+令 $A$ 为竖直反定向门，$B$ 为水平保定向门，取带符号或射影门群中满足 $ABA^{-1}=B^{-1}$ 的有序对 $(A,B)$。环境换标架用同一个 $g\in O(H)$ 共轭两门，并固定各自的生成元标记。提升纤维的大小是映到指定射影轨道的带符号轨道数。
+
+| 允许的环境换标架 | 带符号轨道 | 射影轨道 | 纤维大小为 $0$、$2$、$4$ 的射影轨道数 |
+| --- | ---: | ---: | ---: |
+| 保定向 | 28 | 9 | $1,\ 2,\ 6$ |
+| 全部 | 24 | 8 | $1,\ 2,\ 5$ |
+:::
+
+::: {.proof #pf-ch39-klein64-ambient-frames}
+**从顶点恢复群。** 与 $1$ 正交的顶点是 $\pm i,\pm j,\pm k$。对任意 $h\in H$，左乘 $h$ 将 $1$、其对径点和这六个正交顶点送到陪集 $hQ_8$。所以 $O(H)$ 置换这三个陪集，每个陪集由四条两两正交的轴的端点组成。左乘在顶点上传递。固定 $1$ 的对称必须带符号地置换三条虚轴，而每一种带符号置换都保留十六个半整数顶点。因此 $|O(H)|=24\cdot 2^3\cdot 3!=1152$。
+
+双侧门行列式为 $+1$，在循环商群 $H/Q_8$ 上作平移，置换为偶。$C$ 的行列式为 $-1$，在商群上取逆，交换两个非平凡陪集。坐标交换 $R(w,x,y,z)=(w,y,x,z)$ 的行列式为 $-1$。它固定 $Q_8$ 这组轴，也保持区分两组半整数顶点的四坐标符号乘积，故 $\pi(R)$ 为恒等。于是 $\det(g)\operatorname{sgn}(\pi(g))$ 是非平凡特征，其核含有 $G$，且两者的阶都是 $576$。又因 $R^2=I$，得到 $O(H)=G\rtimes\langle R\rangle$。
+
+**从反射恢复顶点。** 取单位法向量 $n$，垂直于 $n$ 的超平面反射是 $q\mapsto -n\bar q n=T_{-n,\bar n}C(q)$。在坐标 $q=np$ 中，它把 $p$ 送到 $-\bar p$，即翻转实轴。两对单位四元数因子给出同一个双侧门，当且仅当它们相差同时变号。因此这个反射属于 $G$ 当且仅当 $n\in H$。正交正规化子必须置换 $G$ 中反射的法线，因而置换这些法线上的单位向量，也就是 $H$。反过来，$G$ 是 $O(H)$ 的特征核，故 $O(H)$ 中每个元素都正规化 $G$。
+
+**数有标记的轨道。** 沿用原生门的正规形 $A=T_{1,h}C$、$B=T_{u,su^{-1}}$，其中 $[u]$ 表示 $u$ 在 $H/\{\pm1\}\cong A_4$ 中的像，$s=\pm1$。带符号相容条件为 $hu=uh$。射影情形只要求 $[h]$ 与 $[u]$ 交换。保定向的环境换标架由保定向原生门和 $RC$ 生成。正规化 $A$ 后，原生门中剩下的作用是四面体旋转。$RC(w,x,y,z)=(w,-y,-x,-z)$ 是四元数自同构，并把两条无向坐标轴互换。它与四面体旋转生成正方体旋转群 $\Gamma\cong S_4$，同时作用于 $h$ 与 $[u]$，并保持 $s$。允许反定向换标架时，再加入 $C$ 的作用。把 $A$ 恢复为正规形后，$h$ 与 $s$ 保持原值，$[u]$ 变为 $[u]^{-1}$。
+
+表中最后两列按穿喉轨道分别统计 $[u]$ 的类数。
+
+| 带符号穿喉参数 $h$ | $h$ 的轨道数 | 保定向 | 全部换标架 |
+| --- | ---: | ---: | ---: |
+| 中心单位 $1,-1$ | 2 | 3 | 3 |
+| 坐标轴单位 $\pm i,\pm j,\pm k$ | 1 | 2 | 2 |
+| 十六个半整数单位 | 2 | 3 | 2 |
+
+对中心单位，$\Gamma$ 将水平门的射影参数归为恒等元、两对换之积、三循环三类。对坐标轴单位，带符号交换只容许恒等元和与穿喉轴平行的射影轴。半整数单位按实部的符号分成两轨道，每个轨道中所选代表元的稳定子是绕有向体对角线旋转的三阶循环群。它逐个固定三个相容的 $[u]$，取逆则合并两个非恒等元。计入独立的水平符号 $s$，得到 $2(2\cdot3+2+2\cdot3)=28$ 与 $2(2\cdot3+2+2\cdot2)=24$。
+
+射影穿喉参数按中心、坐标轴、三循环各有一轨道。轴向穿喉的稳定子包含绕该轴的四分之一转，交换两个横向射影对合。它们合成唯一的提升受阻类，因为各自的四元数代表都与穿喉单位反交换。因此射影计数为 $3+3+3=9$ 与 $3+3+2=8$。在两个可提升的轴向类中，绕垂直轴转半圈把 $h$ 变为 $-h$，同时固定水平恒等元或平行的射影轴。于是每类只剩两个由 $s$ 区分的带符号轨道。中心和半整数穿喉的实部区分 $h$ 的两个符号，连同 $s$ 得到每类四个提升。这给出表中的两个纤维分布。
+
+逐一枚举 24 个有符号顶点上的环境置换，再用广度优先搜索求有标记门对的共轭轨道，也得到同样的计数。[原始书面证明与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/7687#issuecomment-7429186126)
+:::
+
+关于 24 胞体对称群及其 576 元四元数子群的背景，见 [Koca、Al-Ajmi 与 Koca 的四元数表示](https://arxiv.org/abs/0906.2109)。
 
 在第五层动力学与大一统层面上，量子力学、广义相对论与非平衡热力学在八分弧元 $\mathcal{Q}_\Omega$（`Klein64`）上收敛为**三条严格闭合的有理方程**（`手工推导` / `NUM` + `LEAN ✓` + `MODEL`）：
 

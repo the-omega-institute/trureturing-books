@@ -9,3 +9,4 @@ In [Section 4.2](ch04-s02-quantum-noise.md), we presented phase damping, amplitu
 - [J.5 The Beat behind the Two-Sheet Channel: Two Sheets, Twenty-Four Vertices and One Threshold](appendix-j-s05-klein64-two-sheet-beat.md)
 - [J.6 Reversing independently depolarized cube vertices](appendix-j-s06-depolarized-cube-antipode.md)
 - [J.7 Sampling preparation ranks in the disk and the ellipse](appendix-j-s07-klein64-preparation-rank-sampling.md)
+- [J.8 Exact success rates for heralded cube conversions](appendix-j-s08-heralded-cube-conversions.md)
