@@ -336,6 +336,23 @@ $$
 
 二元输入时写 $d=D(P\Vert Q)$、$e=D(Q\Vert P)$、$H=d+e$、$M=\max(d,e)$。$L=1$ 时将两行置于每种字母的列在四轴间对称化，给出 $H/3$；各列的十二个有向散度的平均至多为此值。$L=2,3$ 时对换两个待检轴，令 $r$ 为两行字母相异的列比例。两行间的平均散度为 $rH/2$，对任一外部行的向外平均至多为 $M(1-r/2)$。在两行相同的列让它们取产生 $M$ 的源字母；在相异列均匀交换两行；两种情形的外部行都取产生 $M$ 的目标字母，即可同时取等。最大值在 $r=2M/(H+M)$ 处，为 $MH/(M+H)$。$L\ge4$ 时为 $M$。所以一比特反馈严格改善指数当且仅当 $d\ne e$。翻转率为 $1/4$ 的二元对称信道在 $L=1,2,3$ 时均给出 $(\log3)/3$，四种记录给出 $(\log3)/2$。
 
+::: {.theorem #thm-klein64-hidden-feedback-exponent title="一次有噪回传的最优误报指数" status="written-proof" proof="pf-klein64-hidden-feedback-exponent" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7436240258" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+沿用上述正的无记忆前向信道 $W$、预先制备的参考态及正确率目标。现在收端可在 $n$ 次前向使用中的某个预定时刻经有限反向信道 $V$ 发一次 $b$。只有前向发端看到回执 $z$；收端知道自己发出的 $b$，可用全部前向观测选读出器。记 $S_b=\{z:V(z\mid b)>0\}$。选四个可重复的反向输入 $b_1,\ldots,b_4$，让每一列为每个轴 $a$ 和回执 $z$ 指定一个前向字母 $x_a(z)$。对回传时刻和协议优化，误报指数恰为
+$$
+\max_{b_1,\ldots,b_4}\max_{\mu}\min_{\substack{m\ne a\\ z,z'\in S_{b_m}}}
+\mathbb E_\mu D(W_{x_m(z)}\Vert W_{x_a(z')}).
+$$
+固定四个反向输入后，列分布 $\mu$ 给出一个有限线性规划。反向信道通过各个 $S_b$ 影响指数。
+:::
+
+::: {.proof #pf-klein64-hidden-feedback-exponent}
+沿用上一定理的四轴抽取并选真轴 $m$ 下概率至少为 $1/|\mathcal B|$ 的 $b_m$。每个 $z\in S_{b_m}$ 都给出概率有正下界的支路，故其条件读出器趋向该轴的最优集，在另一轴 $a$ 上的误报有正下界。将策略 $u$ 的回执定为 $z$，记所得整字的前向乘积律为 $Q_u^z$。把收端随机数计入观测 $y$ 后，产生 $b$ 的事件 $B_b$ 只取决于前导和这些随机数。$(y,b,z)$ 的联合子概率律是 $\mathbf1_{B_b}(y)Q_u^z(dy)V(z\mid b)$，其中 $Q_u^z$ 含收端随机数的独立分布。收端在同一 $(y,b)$ 上使用同一个测量，所以可以把 $Q_m^z$ 下的误报与任意 $Q_a^{z'}$ 比较，只要 $z,z'\in S_{b_m}$。删去对数似然比超过乘积散度加 $n^{2/3}$ 的小概率上尾，再在 $B_{b_m}$ 上换测度。因 $V(z'\mid b_m)>0$ 是与 $n$ 无关的常数，每一对比较都给出相应指数上界。所有固定字的 $n$ 列共同给出一个 $\mu$。这也适用于任意已指定的回传时刻。
+
+为取等，使用长度趋于无穷的次线性前导估计轴 $m$ 并发送 $b_m$。余下前向列按最优 $\mu$ 的频率排列，发端按实际回执选字。在收端已发送的 $b$ 下，只检验 $b_m=b$ 的候选 $m$。若存在 $z\in S_b$，使候选对所有 $a\ne m$ 及所有 $z'\in S_b$ 的对数似然比均至少为各自散度减 $n^{2/3}$，则接受该候选。正确前导下真实回执以 $1-o(1)$ 的概率通过。任何错误候选都须通过对真实轴及真实回执的比较，故换测度及有限并界给出所需指数。正阈值排除同时接受两个候选。接回理想四轴读出器即保留极限正确率。[一次有噪回传的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436240258)
+:::
+
+若前向为二元对称信道，两行间的散度皆为 $D>0$。反向信道一次能无错传四个符号时，四个支撑不交，收端可无混淆地回传暂定轴，指数达 $D$。否则任选四个 $b_m$，其中两个标号 $i,j$ 的支撑共享回执 $z$。再取第三轴 $h$，同一 $z$ 下的三条汉明距离 $ij,ih,jh$ 均受规划约束。每列三距离之和至多为二，故指数至多为 $2D/3$；忽略回传即可取等。翻转率 $1/4$ 时，这两种指数分别为 $(\log3)/2$ 和 $(\log3)/3$。
+
 ::: {.theorem #thm-klein64-noisy-tag-threshold title="保留最优共享标签成功率的精确噪声阈值" status="written-proof" proof="pf-klein64-noisy-tag-threshold" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Sharp noise threshold for the optimal shared-label success" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
 对称四符号信道以概率 $\epsilon$ 将独立制备的轴标签替换为另外三个标签中均匀抽取的一个。在七份信号、八个二分可分参考端口的模型中，令 $\epsilon,w\downarrow0$，$w/\epsilon\to\kappa$。最优最差顶点正确率的极限等于 $5/369$ 的充要条件是 $\kappa\ge25/13284$。给四条几何轴分配两两不交的物理端口对可达到该阈值。在有限的 $\epsilon$ 下，这个方案给出
 $$
