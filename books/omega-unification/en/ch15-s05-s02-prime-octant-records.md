@@ -172,6 +172,134 @@ $$
 $$
 At $X=10^{12}$ the remaining prime weight $\sum_{a<p\le b}\log p$ exceeds $267496534$ in each of the 1908 intervals. Every word therefore has a prime starting point. At length 478, 1911 intervals still pass this prime test. The remaining interval contains $1960285590217$, whose primality is verified by trial division through its square root. Thus all 1912 words have a prime starting point. The finite sieve shows where the two kinds of coverage part company. At $X=5000$ the first word containing a higher prime power and no prime has length 457. Its interval contains the integers 6230 through 6245, with $79^2$ as its only prime power. At $X=10000$ the first such word has length 335 and contains the integers 12166 through 12196, with $23^3$ as its only prime power. [Prime and higher-power replay](https://github.com/the-omega-institute/trureturing-experiments/blob/c3b5671f36035538675924a3d240dc5806eabe08/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
+## Does adding prime coordinates preserve the gap on four fixed zeros? {#ou-spin-fixed-pair-prime-extension}
+
+`ARGUED` Fix four positive zero ordinates and the initial prime coordinates. Can further coordinates preserve the gap between two batches and fully adaptive queries? The [complement-pair criterion](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-label-zero-frequencies) reduces this question to opposite readings of two fixed cosines. The following written deduction transfers continuous logarithmic occupancy to prime weight, with an exponentially decaying remainder from the frozen RH Chebyshev bound.
+
+Use the cited model at even width $n\ge4$: append the XOR of the $n-1$ free bits as an even-parity bit, and allow all coordinate-pair comparisons together with the original fixed calibrated read $\alpha(x)=x_0$. A free bit is one when $\cos(\gamma\log p)<0$. Fix a bit rule at exact cosine zeros in advance. Suppose the original four addresses have exactly one balanced partition, their unique complementary pair comes from distinct positive ordinates $a,b$, and the other two addresses have equal calibrated bits. Keep the four ordinates, original free coordinates and calibrated read fixed, add any even number of distinct new prime coordinates, and recompute parity. The extended support has exactly one balanced partition if and only if every new coordinate gives opposite bits to $a,b$.
+
+Indeed, any new complementary pair projects to complementary original free words. Their odd number of coordinates also makes the original parity bits opposite, so this can only be the original unique complementary pair. That pair remains complementary on the new free coordinates exactly when every added bit is opposite. The new free width is still odd, making the recomputed parity bits opposite as well. The retained free words keep all four addresses distinct, and the other two calibrated bits remain equal. The complement-pair criterion proves both directions. With the cited budget notation and shared flip budget $e$, this class has $J-H=\lfloor(e+1)/3\rfloor$. Thus a **positive gap requires $e\ge2$**. At $e=0,1$ the same combinatorial criterion holds without a positive gap.
+
+**Prime weights at fixed frequencies.** For fixed $a,b>0$ with $a\ne b$, put
+
+$$
+D=\{t\ge0:\cos(at)\cos(bt)<0\},\qquad L_D(T)=|D\cap[0,T]|,\qquad w_p=\frac{\log p}{p},
+$$
+
+$$
+S_D(T)=\sum_{\log p\le T}w_p\mathbf1_D(\log p),\qquad W(T)=\sum_{\log p\le T}w_p.
+$$
+
+The preceding [frozen RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and [frozen Chebyshev bound](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le) give constants $c_{a,b},c_{\rm all}$ such that
+
+$$
+\begin{aligned}
+S_D(T)&=L_D(T)+c_{a,b}+O\bigl((1+a+b)(1+T)^2e^{-T/2}\bigr),\\
+W(T)&=T+c_{\rm all}+O\bigl((1+T)^2e^{-T/2}\bigr).
+\end{aligned}
+$$
+
+All frequencies remain fixed as $T\to\infty$, and the implied constants are absolute. To prove this, write $\theta(x)=\sum_{p\le x}\log p$ and $E(x)=\theta(x)-x$. Higher powers contribute $\psi(x)-\theta(x)=\sum_{j=2}^{\lfloor\log x/\log2\rfloor}\theta(x^{1/j})=O(\sqrt x(1+\log x)^2)$: each term is at most $x^{1/j}\log x$, and there are $O(\log x)$ terms. Combine this with the frozen bound and absorb the bounded range $1\le x<5000$ to obtain the same bound for $E(x)$. For $0\le v\le w$, Stieltjes integration by parts gives
+
+$$
+\sum_{v<\log p\le w}w_p-(w-v)
+=\frac{E(e^w)}{e^w}-\frac{E(e^v)}{e^v}
++\int_{e^v}^{e^w}\frac{E(x)}{x^2}\,dx.
+$$
+
+Every interval within $[j,j+1]$ therefore has weight minus length $O((1+j)^2e^{-j/2})$. Changing endpoint inclusion adds at most two prime atoms, each of weight at most $(j+1)e^{-j}$. The two cosines together have at most $2+(a+b)/\pi$ zeros in a unit interval, splitting $D$ into $O(1+a+b)$ intervals. Count each artificial integer boundary once. The block discrepancies are absolutely summable. Define $c_{a,b}$ as their sum. The tail starting at $\lfloor T\rfloor$, together with the partial block containing $T$, gives the stated exponential remainder. Applying the same calculation to the whole nonnegative axis proves the formula for $W$.
+
+Under a fixed bit rule, there may be infinitely many cosine zeros. Replacing strict $D$ by the set $D_\varepsilon$ where the two assigned bits differ adds atoms only at those zeros. Their number per unit interval is still $O(1+a+b)$, so their total added weight converges absolutely, with tail $O((1+a+b)(1+T)e^{-T})$ beyond $T$. Thus $S_{D_\varepsilon}(T)$ has the same formula and continuous occupancy $L_D(T)$, with constant $c_{a,b,\varepsilon}$ and remainder still $O((1+a+b)(1+T)^2e^{-T/2})$.
+
+**Exact density.** Continuous occupancy and normalized prime weight have the same limit:
+
+$$
+\frac{L_D(T)}T\longrightarrow\delta(a,b),\qquad
+\frac{S_D(T)}{W(T)},\ \frac{S_{D_\varepsilon}(T)}{W(T)}\longrightarrow\delta(a,b).
+$$
+
+For irrational $a/b$, $\delta=1/2$. For $a/b=m/n$ in lowest positive terms,
+
+$$
+\delta(a,b)=
+\begin{cases}
+\tfrac12,&m\text{ or }n\text{ is even},\\
+\tfrac12\left(1-\dfrac{(-1)^{(m+n-2)/2}}{mn}\right),&m,n\text{ are odd}.
+\end{cases}
+$$
+
+To prove the formula, let $s(x)=\operatorname{sgn}\cos x$. Away from zeros, $\mathbf1_D(t)=(1-s(at)s(bt))/2$. For irrational ratio the flow on the two-dimensional torus is equidistributed: every nonzero integer character has nonzero frequency $ha+kb$ and hence time average zero. The discontinuity set has Haar measure zero, so the product has mean zero. For rational ratio write $a=mc,b=nc$ and average over the period $2\pi/c$. The $L^2$ cosine coefficients of $s$ are $4(-1)^{(k-1)/2}/(\pi k)$ at positive odd $k$, and zero at even $k$. In the $L^2$ inner product, orthogonality leaves precisely $km=\ell n$, or $k=nr,\ell=mr$. If one of $m,n$ is even, there are no matching odd indices. If both are odd, $\sum_{r\ge1,\ r\text{ odd}}r^{-2}=\pi^2/8$ gives product mean $(-1)^{(m+n-2)/2}/(mn)$, proving the density formula.
+
+For distinct positive frequencies, $2/5\le\delta\le2/3$. The largest negative correlation magnitude is $1/3$, at ratio $3$ or $1/3$. The largest positive correlation is $1/5$, at $5$ or $1/5$, since distinct coprime odd integers cannot have product one and product three gives a negative sign. Thus the density endpoints are attained at general frequency ratios $5$ and $3$, respectively. No such rational relationship is asserted for actual zero ordinates. Writing $L_D(T)=\delta T+R_{\rm cont}(T)$, the continuous remainder is bounded and periodic for rational ratio; for irrational ratio we use only $R_{\rm cont}=o(T)$. The exponential tail controls $S_D-L_D-c_{a,b}$, so $R_{\rm cont}$ must be retained.
+
+**Sampling two distinct new primes.** Take $e\ge2$. Exclude finitely many existing primes, and call an allowed prime good when $\log p\in D_\varepsilon$. Write $W$ for the total allowed weight up to $\log p\le T$, $W_D$ for its good part, and $Q=\sum_{\rm all}w_p^2$, $Q_D=\sum_{\rm good}w_p^2$. When $W^2>Q$, draw twice independently with probabilities $w_p/W$, then condition on distinct draws. The exact probability of preserving the gap is
+
+$$
+\Pr_T(\text{gap preserved}\mid p\ne q)
+=\frac{W_D^2-Q_D}{W^2-Q}\longrightarrow\delta(a,b)^2\in[4/25,4/9].
+$$
+
+The numerator and denominator subtract the diagonal from ordered product weights. Unordered pairs divide both by two and give the same ratio. Finite exclusions change only additive constants: $W\sim T$, $W_D/W\to\delta$, and $\sum_p w_p^2\le\sum_{n\ge2}(\log n)^2/n^2<\infty$, so normalized diagonal terms vanish. For irrational ratio or a reduced ratio with an even entry, the limit is $1/4$. Positive density also supplies infinitely many good primes after the exclusions, allowing any fixed even number of new coordinates for the same four zeros. This probability uses the specified product weights. A deterministic consecutive-prime list must be checked coordinate by coordinate.
+
+**A finite certificate on the original four zeros.** Take `zeros1` rows $1,4,5,8$ with the [original ordering and error convention](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-zero-prefix). Their tabulated ordinates are $14.134725142,30.424876126,32.935061588,43.327073281$, each with error at most $3\cdot10^{-9}$. The original free primes are $(2,3,5)$, calibrated at $p=2$. Including recomputed even parity, the four addresses are $1111,1100,1010,0101$. The complementary pair is $(\gamma_5,\gamma_8)$. The table gives the integers certified by strict enclosures for $k_{i,p}=\lfloor1/2+\gamma_i\log p/\pi\rfloor$; the bit is $k_{i,p}\bmod2$.
+
+| Zero row $i$ | $p=2$ | $p=3$ | $p=5$ | $p=7$ | $p=11$ | $p=17$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 3 | 5 | 7 | 9 | 11 | 13 |
+| 4 | 7 | 11 | 16 | 19 | 23 | 27 |
+| 5 | 7 | 12 | 17 | 20 | 25 | 30 |
+| 8 | 10 | 15 | 22 | 27 | 33 | 39 |
+
+For reproduction, use the cited rational endpoint formula and $\pi$ bracket. The [higher-width certificate's logarithm constants](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-label-width) have lower numerators $1945910149055,2397895272798,2833213344056$ for $\log7,\log11,\log17$, all at denominator $10^{12}$. Add one for each upper numerator. For $u=(p-1)/(p+1)$, take the first $256$ logarithmic-series terms with tail bound $2u^{513}/(513(1-u^2))$. Exact rational comparisons check all constant brackets and all $24$ enclosures in the table, each strictly more than $1/100$ from both endpoints of its unit interval.
+
+At $7,11,17$, the complementary pair gives bits $(0,1),(1,1),(0,1)$, respectively. Adding $7,11$ gives six-bit addresses $111111,110110,101011,010111$. Pair comparisons supply all three balanced partitions, so the gap disappears, with $(F,J,H,K)=(8,8,8,1)$ at $e=2$. Adding $7,17$ gives $111111,110110,101000,010111$, retaining exactly one balanced partition and $(F,J,H,K)=(13,9,8,3)$ at $e=2$. These budgets follow from the cited exact classification. The finite certificate determines readings using the source table's stated order and error.
+
+The same row enclosures put $\gamma_5/\gamma_8$ strictly between $6703/8818$ and $29452/38745$ by integer cross multiplication. The determinant $29452\cdot8818-6703\cdot38745$ equals one. For any rational $m/n$ strictly between the two bounds, the integers $u=29452n-38745m$ and $v=8818m-6703n$ are positive. The determinant identity gives $m=6703u+29452v\ge36155$ and $n=8818u+38745v\ge47563$. The odd-over-odd case therefore differs from $\delta=1/2$ by at most $\varepsilon=1/(2\cdot36155\cdot47563)=1/3439280530$. Every other ratio case gives $\delta=1/2$. In particular the limiting probability of preserving the gap with two distinct weighted draws differs from $1/4$ by at most $\varepsilon(1+\varepsilon)<3\cdot10^{-10}$.
+
+## Can identical sign-pair distributions hide a different triple product? {#ou-prime-three-phase-parity}
+
+`ARGUED` Fix three positive frequencies $a=(a_1,a_2,a_3)$ and read the signs $X_j(p)=s(a_j\log p)$ at the same prime $p$, where $s(x)=\operatorname{sgn}(\cos x)$ with a fixed $\pm1$ rule at cosine zeros. Give every prime with $\log p\le T$ its weight $w_p=(\log p)/p$ and normalize by the actual total $W(T)$. If $S(T)=\sum_{\log p\le T}w_pX_1(p)X_2(p)X_3(p)$, the probability of an odd number of negative signs is exactly $(1-S(T)/W(T))/2$ whenever $W(T)>0$. The three frequencies may be fixed zeta ordinates. The prime $p$ varies in this experiment.
+
+Take either $a=(1,\sqrt2,1+\sqrt2)$ or $a=(1,\sqrt2,\sqrt3)$. All three pair marginals are uniform in both limiting laws. Their odd-parity probabilities are $1/4$ and $1/2$, respectively. Even the complete list of pair marginals admits both triple laws. The integer-relation formula below gives this separation and bounds the bias for actual ordinates of unknown relation rank.
+
+**Integer-relation formula.** Put $\Lambda=\{u\in\mathbb Z^3:u\cdot a=0\}$ and let $C=\lim_{T\to\infty}S(T)/W(T)$ be the limiting triple mean. At rank zero, $C=0$. If $\Lambda=\mathbb Z u$ for a primitive generator $u$, then
+
+$$
+C=\begin{cases}
+0,& \text{some }u_j\text{ is even},\\
+\dfrac{(-1)^{(|u_1|+|u_2|+|u_3|-3)/2}}{2|u_1u_2u_3|},& \text{all }u_j\text{ are odd}.
+\end{cases}
+$$
+
+The three cosine functions together have at most $3+\sum_j a_j/\pi$ zeros per unit log interval. Apply the preceding prime-weight comparison on every constant-sign interval, with the same bound for endpoint atoms at ties. The block errors from the frozen RH Chebyshev bound used above are absolutely summable, so
+
+$$
+S(T)=\int_0^T\prod_{j=1}^3s(a_jt)\,dt+c_a+O\bigl((1+\textstyle\sum_j a_j)(1+T)^2e^{-T/2}\bigr).
+$$
+
+This estimate compares the unnormalized readings. Since $W(T)\sim T$, their normalized limits equal the continuous time mean. The character indexed by $v\in\mathbb Z^3$ along $t\mapsto(a_jt\bmod 2\pi)_j$ is $e^{itv\cdot a}$. Its time mean tends to one for $v\in\Lambda$ and zero otherwise. These are also its Haar integrals on the orbit closure. Density of trigonometric polynomials proves equidistribution for continuous functions. Because each frequency is positive, the Haar marginal in each coordinate is uniform, so the three sign boundaries together have measure zero. The equality of time and Haar means also holds for the sign product.
+
+Approximate $s$ by its Fejér means, which lie in $[-1,1]$ and converge pointwise away from the boundaries. Dominated convergence applies to their triple product on the orbit closure. At odd integers $m$ the complex Fourier coefficient is $2(-1)^{(|m|-1)/2}/(\pi|m|)$, by integrating on the two half-circles. All even coefficients vanish, including the constant. Integrating the product of the three approximants keeps only frequencies in $\Lambda$. At rank zero or at rank one with an even generator component, every term vanishes. For an all-odd generator, only odd multiples $ku$ survive, and the coefficient products decay as $|k|^{-3}$. Thus we may remove the Fejér factors by absolute convergence and combine the positive and negative multiples, obtaining
+
+$$
+\frac{16(-1)^{(\sum_j|u_j|-3)/2}}{\pi^3|u_1u_2u_3|}
+\sum_{\substack{k\ge1\\ k\text{ odd}}}\frac{(-1)^{(k-1)/2}}{k^3}.
+$$
+
+The last sum is $\pi^3/32$. Integrate the absolutely and uniformly convergent Fourier series $\sum_{n\ge1}\cos(nx)/n^2=\pi^2/6-\pi x/2+x^2/4$ over $[0,\pi/2]$. Its coefficients follow by integration by parts on the quadratic.
+
+At rank two, the rational span of the frequencies has dimension one. Write $a_j=c n_j$ for $c>0$ and positive integers with $\gcd(n_1,n_2,n_3)=1$. Set $L=\operatorname{lcm}(n_1,n_2,n_3)$. In the common angle $ct$, every sign boundary is an integer multiple of $\pi/(2L)$. Split $[0,2\pi]$ into $4L$ equal intervals and average their midpoint sign products to compute $C$ exactly. A half-turn multiplies the product by $(-1)^{n_1+n_2+n_3}$, so an odd sum gives $C=0$.
+
+**Identical pairs and a different triple law.** Every ratio within either example is irrational. Each two-coordinate orbit therefore fills its torus uniformly and gives all four sign pairs with equal probability. The first triple has generator $(1,1,-1)$ and $C=1/2$. The second has rationally independent frequencies. In a rational relation, isolating $\sqrt3$ and squaring forces the coefficient of $\sqrt2$ in the square to vanish. A nonzero $\sqrt3$ coefficient would then make $\sqrt3$ or $\sqrt{3/2}$ rational. The sign word $x\in\{\pm1\}^3$ has indicator $\prod_j(1+x_jX_j)/8$. Expanding and taking the mean gives limiting mass $(1+C x_1x_2x_3)/8$, so the two joint laws have total variation distance $1/4$. In a test with equal prior probabilities on the two limiting laws, hide the prime and supply only the selected signs. Observing at most two signs from one triple gives success probability $1/2$. This holds for adaptive selection because each first sign is fair and the conditional law of either remaining sign given the first is fair under both hypotheses. A product read gives optimal success probability $5/8$. At a finite common cutoff the parity-only success is $1/2+|C_1(T)-C_2(T)|/4$, where $C_i(T)$ is the normalized product mean in law $i$. The calibrated directed coordinate-axis quarter-turn read supplies that product in the TFT model. [Calibrated TFT three-sign readout](appendix-a-ordered-mark-native-optimum.md#ou-ordered-tft-parity)
+
+For any input triple $X$, the conditional mask law in the TFT experiment can also be prepared explicitly. Draw $M$ uniformly from the four sign words with $M_1M_2M_3=1$, independent of the prime, hypothesis and previous calls, and supply $(M_1X_1,M_2X_2,M_3X_3)$. This preserves the product for every draw. For any fixed $X$, multiplication by $X$ bijects the four masks with the four words of product $X_1X_2X_3$. The masked words are therefore uniform conditional on their product, including for the actual-zero experiment below. To obtain the symmetric hypotheses of the TFT risk model, start with one prime law and flip one registered sign under the second hypothesis. The two product means are then opposites. For the resonant example their limiting magnitudes are $1/2$.
+
+**A finite certificate for three actual ordinates.** At any relation rank, if there is no all-odd relation with $|u_j|\le 2m-2$, then $|C|\le6/A_m$, where $A_m=(2m^2+1)/(3m)$. On the circle measured in turns let $F_m(t)=m^{-1}(\sin(\pi m t)/\sin(\pi t))^2$, extended continuously at the integers. Summing the squares of its triangular Fourier coefficients gives $\int F_m^2=A_m$. Approximate the half-circle sign by convolution with $K_m=F_m^2/A_m$. The approximation has absolute value at most one and contains only odd frequencies of absolute value at most $2m-2$. Hence the orbit-closure mean of the approximating triple product is zero.
+
+On $|t|\le1/2$, $F_m(t)\le\min(m,1/(4mt^2))$. Splitting $\int_{-1/2}^{1/2}|t|F_m(t)^2\,dt$ at distance $1/(2m)$ gives at most $1/4$ from each region, so $\int |t|K_m(t)\,dt\le1/(2A_m)$. Translating the half-circle sign by $t$ changes it in $L^1$ by $4|t|$. The error of each convolution is therefore at most $2/A_m$. Replace the three factors in succession. Each has absolute value at most one, and each coordinate Haar marginal is uniform, so the three $L^1$ errors sum to at most $6/A_m$.
+
+Take $(a_1,a_2,a_3)=(\gamma_1,\gamma_4,\gamma_5)$. The integer centers for $10^9$ times these ordinates are $(h_1,h_2,h_3)=(14134725142,30424876126,32935061588)$, with each error at most three. Enumerate $i=1,3,\ldots,999$ and $j=-999,-997,\ldots,999$. For each pair take an integer $0\le r\le999$ nearest to $(999h_3-h_1i-h_2j)/(2h_3)$ and put $k=2r-999$. Either minimizer gives the same absolute value in a tie. The minimum of the resulting $500000$ integers $|h_1i+h_2j+h_3k|$ is $30560$, attained at $(743,615,-887)$. Simultaneous sign reversal covers negative $i$. The scaled error for the true linear form is at most $3(999+999+999)=8991$, excluding every all-odd relation in this box. With $m=500$, the limiting odd-parity probability is within $3/A_{500}=1500/166667<0.009$ of $1/2$. [Zero table ordering and error convention](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-zero-prefix)
+
 ## Can the recorded words distinguish the two sheets of the spin lift? {#ou-two-turn-prime-spin}
 
 Observe two consecutive turns of the logarithmic clock. Write the phase as $j+u$ with $j\in\{0,1\}$ and $0<u\le1$. Fix the initial sign reference as in §30.8. In the circle subgroup the continuous lift is $q(j+u)=(-1)^j(\cos\pi u+i\sin\pi u)$. The two lifts at the same $u$ have opposite signs. Their conjugation actions agree on every spatial ray. Applying the same sequence of subsequent rotor steps therefore gives identical octant words, however long the record. Here a turn of the clock traces one full spatial rotation from a specified initial lift. [History lift in §30.8](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)
@@ -584,7 +712,7 @@ How accurately can one identify $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ by c
 
 **How many observations identify the whole transport?** **MODEL.** A marked tangent follows the same unknown closed program in each run. Its effect is a proper signed permutation $g$ of the three native axes. Choose $R$ from those same 24 proper cube rotations and append it in the same axes and read $\operatorname{tr}(Rg)$, or the full cube-rotation conjugacy class of $Rg$. A run ends in one exact reading, however many turns the reference contains. The target is the transformation $g$ in the named axes. Several route words can realise it. Write $X,Y,Z$ for positive quarter turns about the first, second and third axes, with the right factor acting first.
 
-::: {.proposition #prop-ou-four-trace-octant-transport title="Four terminal readings identify a native octant transport" status="written-proof" proof="pf-ou-four-trace-octant-transport" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437172454" request="https://github.com/the-omega-institute/trureturing-requests/issues/1615"}
+::: {.proposition #prop-ou-four-trace-octant-transport title="Four terminal readings identify a native octant transport" status="written-proof" proof="pf-ou-four-trace-octant-transport" repository="https://github.com/the-omega-institute/trureturing-books" source="Chapter 15, Four terminal readings identify a native octant transport" request="https://github.com/the-omega-institute/trureturing-requests/issues/1615"}
 The four fixed references $I,X,Y,XY$ identify all 24 possible transports by trace. With three runs and any adaptive choice of reference rotations, the greatest success probability under a uniform prior is $5/6$ even when each run reports the full conjugacy class. If the references are restricted to $I,X^{\pm1},Y^{\pm1},Z^{\pm1}$, either readout leaves exactly three indistinguishable pairs.
 :::
 
@@ -598,7 +726,52 @@ For a nonempty candidate set $S$, let $B_d(S)$ count the largest number of disti
 | Possible transports | 1 | 6 | 3 | 8 | 6 |
 | Maximum distinct transcripts in two more runs | 1 | 5 | 3 | 6 | 5 |
 
-A guess can be correct for one transport in each transcript. The maximum of $20$ correct guesses out of $24$ is attained by choosing one representative per leaf of an optimal tree. Finally, taking all seven single-axis-or-empty references together partitions the 24 permutations into 18 singletons and three doubletons with either reading. The two rotations in each doubleton are half-turns about $\mathbb R(e_i+e_j)$ and $\mathbb R(e_i-e_j)$ for one coordinate pair $i<j$, where $e_i$ is the $i$th coordinate vector. Repeating or adaptively selecting those references gives the same answers within each pair. [Permutation enumeration and decision tree](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437172454) · [Integer rotation matrices](https://github.com/the-omega-institute/trureturing-requests/issues/1610#issuecomment-7437143199)
+A guess can be correct for one transport in each transcript. The maximum of $20$ correct guesses out of $24$ is attained by choosing one representative per leaf of an optimal tree. Finally, taking all seven single-axis-or-empty references together partitions the 24 permutations into 18 singletons and three doubletons with either reading. The two rotations in each doubleton are half-turns about $\mathbb R(e_i+e_j)$ and $\mathbb R(e_i-e_j)$ for one coordinate pair $i<j$, where $e_i$ is the $i$th coordinate vector. Repeating or adaptively selecting those references gives the same answers within each pair. This finite reconstruction and the decision-tree count were contributed by loning (2026).
+:::
+
+**When do linear readings amplify an error in tangent transport?** The preceding four-reading experiment identified a single native rotation. Here the response may average several routes. Let the unknown response be a real $3\times3$ matrix $A$, which can also represent an average over routes. Composing the calibrated octant quarter turn above and its cyclic coordinate rotations realizes the 24 orientation-preserving signed permutations $R$ of the cube. Use one calibrated oriented orthonormal cube frame $(e_1,e_2,e_3)$ in the tangent space at the common base point. Prepare each basis tangent, apply the same $A$, append the known $R$, and measure the signed overlap $\langle e_i,RAe_i\rangle$. For an average response, repeat the same route mixture at every input and reference setting. The sum of the three signed overlaps gives $\operatorname{tr}(RA)$. A common orthonormal change of basis preserves the traces and the Frobenius norm. Sort the references by permutation parity in the registered cube axes. Each group has twelve rotations.
+
+::: {.proposition #prop-ou-isotropic-loop-trace title="Twelve references preserving every tangent error norm" status="written-proof" proof="pf-ou-isotropic-loop-trace" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Isotropic tangent measurements and erasures" request="https://github.com/the-omega-institute/trureturing-requests/issues/1611"}
+Give the 24 references nonnegative weights summing to one. The weighted sum of squared readings equals $\|A\|_F^2/3$ for every real $A$ exactly when the weights form a convex combination of the two uniform laws above. The minimum support size is twelve. On either endpoint set $\mathcal T$ the raw readings satisfy
+$$
+\sum_{R\in\mathcal T}\operatorname{tr}(RA)^2=4\|A\|_F^2,\qquad
+A=\frac14\sum_{R\in\mathcal T}\operatorname{tr}(RA)R^\top .
+$$
+The raw measurement map has condition number one. Losing any one reading gives condition number two. Losing two readings lowers the rank by one exactly when the two rotations have the same unsigned permutation.
+:::
+
+::: {.proof #pf-ou-isotropic-loop-trace}
+The original derivation and replay are due to loning.
+
+Arrange the nine entries of $R^\top$ in a vector $v_R$. Its dot product with the entries of $A$ gives the reading. The required weighted matrix $\sum p_Rv_Rv_R^\top$ is $I_9/3$. On the three positions belonging to one permutation there are four allowed sign choices. Any two of the positions determine the third. The vanishing cross term for that pair therefore makes the weighted sum of its sign products zero. On the four choices the three pair products and the constant column are mutually orthogonal, so the four weights agree.
+
+Write $s_\pi$ for the total weight on a permutation. Each even and odd pair intersect at exactly one position, covered by those two permutations alone. Its diagonal entry requires $s_e+s_o=1/3$. Consequently all even permutations have one common weight, and all odd permutations have another. Conversely, within either parity group the three permutations occupy disjoint triples of positions. On each triple the four sign vectors have outer products summing to $4I_3$. This gives both displayed identities and verifies every convex mixture. For error $e$ in the raw readings the reconstruction error is at most $\|e\|_2/2$ in Frobenius norm. After one row is erased the normal matrix is $4I_9-v_Rv_R^\top$ with $\|v_R\|^2=3$, giving singular values one and two. Within a triple any three rows span three dimensions and any two span two, which gives the rule for two erasures. [Classification and exact replay](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/isotropic-trace.md)
+:::
+
+**How many readings suffice if one report is missing or wrong?** **MODEL.** Return to a single hidden rotation and choose every reference from the 24 proper cube rotations in the named axes as in [@prop-ou-four-trace-octant-transport]. In the two separate fault models, the detector can flag a missing symbol with its position, or it can report any other legal symbol and leave its position unknown. Each new run starts with the same hidden transport. We seek guaranteed recovery for every transport and every allowed fault.
+
+::: {.proposition #prop-ou-octant-corrupted-terminal-readings title="Terminal observations needed for one erasure or one substitution" status="written-proof" proof="pf-ou-octant-corrupted-terminal-readings" repository="https://github.com/the-omega-institute/trureturing-books" source="Chapter 15, Terminal observations needed for one erasure or one substitution" request="https://github.com/the-omega-institute/trureturing-requests/issues/1614"}
+For trace readings and for complete conjugacy-class readings the minimum number of runs is as follows. For every fixed reference list of length $n$, its minimum Hamming distance is at most $\lfloor 5n/12\rfloor$. Repeating complete lists of 24 references attains equality.
+
+| At most one fault | Fixed references | Adaptive references |
+| --- | --- | --- |
+| Flagged erasure | 6 | 5 |
+| Unflagged substitution | 10 | 7 |
+:::
+
+::: {.proof #pf-ou-octant-corrupted-terminal-readings}
+**ARGUED.** With fixed references every possible transport produces a word. Its Hamming distance from another word counts the positions where the two reports differ. An erasure can hide a distance of one. A single substitution can give two words at distance two the same received word by changing a different position in each. Thus a flagged erasure requires minimum distance two and an unflagged substitution requires three. These distances also suffice, by discarding the erased position or by selecting the unique word within one substitution of the report.
+
+Order the reference permutations lexicographically by their images of the four diagonals labelled above. The first six permutations fix diagonal $0$. Comparing the $\binom{24}{2}$ pairs of trace words gives minimum distance two for these six references and three for the first ten. To check the opposite bounds, use the finer class reading. Right-multiplying every reference by the inverse of one chosen reference only permutes the hidden transports, so one reference can be fixed as $I$. The remaining references form an unordered multiset, with repetitions allowed. For five runs there are $\binom{27}{4}=17\,550$ such lists. For nine there are $\binom{31}{8}=7\,888\,725$. Number the group elements $g_0,\ldots,g_{23}$ by their image lists, with $g_0=I$. For each sorted index list $0=i_1\le i_2\le\cdots\le i_n<24$, compute
+$$
+d(i_1,\ldots,i_n)=\min_{0\le a<b<24}\sum_{j=1}^n
+\mathbf 1_{\operatorname{type}(g_{i_j}g_a)\ne\operatorname{type}(g_{i_j}g_b)}.
+$$
+Multiply the permutations by composing their four-entry image lists and sort their cycle lengths to obtain each type. Taking the largest value of $d$ over the sorted lists gives one at $n=5$ and two at $n=9$. Appending a reference can only increase or preserve each Hamming distance. The same upper bounds therefore exclude every shorter list.
+
+With a flagged erasure, repeat the missing query. Four valid observations suffice, and erasing the first of four runs leaves only three valid observations, which cannot resolve every transport. For an unflagged substitution, let $A,B$ be the sets of transports with zero or one discrepancy with the reports so far. Initially $A$ contains all 24 and $B$ is empty. If reference $R$ gives report $c$, put $M=\{g:\operatorname{read}(Rg)=c\}$. The new sets are $A\cap M$ and $(B\cap M)\cup(A\setminus M)$. A state with $|A\cup B|\le1$ is resolved. At depth zero, two or more candidates give failure. At remaining depth $d>0$ accept a state if some reference takes it to resolved states within $d-1$ runs for every report. Enumerating the 24 possible references gives failure at depth six for the class reading and success at seven for the trace reading. Since the class determines the trace, these bounds apply to both.
+
+For the distance bound, pair each $g$ with $gD$, where $D=\operatorname{diag}(1,-1,-1)$. Every reference permutes these twelve pairs by left multiplication. Exactly five pairs have different reports at the identity reference. One pairs $I$ with $D$, and four pair a transposition with a four-cycle. The other seven pairs have matching cycle types. Across $n$ runs there are therefore $5n$ differences among twelve pairs. Some pair differs in at most $\lfloor5n/12\rfloor$ positions. Comparing all 276 pairs after all 24 references gives minimum distance ten. Repeating the list multiplies every distance by the number of repetitions. The fault model, finite enumeration and counting argument were contributed by loning (2026).
 :::
 
 **Carry the tangent across ticks.** The norm-five rotor advances the phase by $\beta$ turns per tick. Take the two-leg route when the quarter pair is $(0,1)$ and the direct route otherwise. If $C_n$ counts detours in the first $n$ ticks, the reading is $H^{C_n}\mathbf j$. The event rate per tick is $\ell=1/2-\beta$. On each orbit avoiding the cuts, the four terminal directions nevertheless occur with frequency $1/4$ each. In a phase interval $I$ each direction accounts for $|I|/4$ of all ticks. At arrival phase $y$ the detour indicator is $\mathbf1_{(0,1/2]}(y)-\mathbf1_{(0,\beta]}(y)$. A four-sheet square-tiled surface thus implements the counter. Subtract one at the phase wrap and add one on an arrival in the first half-turn. Subtraction connects all four sheets. Equidistribution of the irrational straight flow gives the joint frequencies. [Square-tiled equidistribution, Theorem E](https://arxiv.org/pdf/2106.14001#page=20)
@@ -641,6 +814,30 @@ Choose $x$ of order three. Each coset of its three-element centralizer meets eac
 For a general projective input $q$, put $K=T\cap q^{-1}Tq$. The addresses that agree with $(a,b)$ are precisely $(a(qkq^{-1}),bk)$ with $k\in K$ and both factors in $S$. The possible orders $1,2,3,12$ give $64,32,48,12$ distinct outputs, respectively. A common involution pairs every address. Each of the two nonidentity elements of a cyclic group of order three gives $4\cdot4$ ordered collisions, and an address can have at most one partner. When $K=T$, conjugation permutes the trigrams and gives the native first experiment. If $K$ contains two distinct involutions, $q$ permutes their three coordinate axes and hence normalizes $T$. Two distinct subgroups of order three, or elements of both orders two and three, generate $A_4$. This exhausts the possibilities.
 
 To check minimality enumerate primitive integer quadruples of squared norm $N$ in $[-\lfloor\sqrt N\rfloor,\lfloor\sqrt N\rfloor]^4$ up to sign. Compute the lines of the integer Hamilton products $(1,\boldsymbol\epsilon)q(1,-\boldsymbol\delta)$ over all pairs of sign triples. For $N=1,\ldots,7$ the output counts per input are $12,12,48,12,32,48,48$. Norm eight has no primitive representatives. At norm nine the rational unit $(2,2,1,0)/3$ gives 64 distinct lines with maximum squared fidelity $289/324$ between different outputs. This minimum concerns primitive representatives of input directions. [The norm-18 midpoint experiment](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker) requires an actual integer payload admitting every gate and includes idle among the candidates. To run the present projective test on an integer register, multiply the representative by four to clear the gate denominators. [Group proof and integer replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437830448)
+:::
+
+<a id="ou-optimal-hexagram-line-gap"></a>
+
+**How accurately must the observer measure the output direction?** Keep all 64 addresses in the preceding experiment. Apply the chosen rational rotor to one calibrated input and measure its entire quaternion line in the same frame. For each pair of unit representatives use the projective angle $\arccos|\langle u,v\rangle|$. Two labels with the same output have gap zero. An angular error smaller than half the closest gap allows unique nearest-line decoding. At half the gap, a midpoint of a closest pair is consistent with either label.
+
+::: {.proposition #prop-ou-optimal-hexagram-line-gap title="Sharp angular separation of the 64 bilateral gate outputs" status="written-proof" proof="pf-ou-optimal-hexagram-line-gap" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Sharp angular resolution of a projective probe" request="https://github.com/the-omega-institute/trureturing-requests/issues/1631"}
+Over all real projective inputs the largest possible closest gap is $\Delta_*=\arccos((18+\sqrt5)/22)$, about $23.10003^\circ$. One optimal input is $[22:1+3\sqrt5:7-\sqrt5:0]$. Rational inputs approach $\Delta_*$ and each gives a strictly smaller gap. Among rational directions for which the largest absolute overlap of different labels is at most $23/25$, the least squared norm of a primitive integer representative is $2105$, attained by $[30:30:17:4]$.
+:::
+
+::: {.proof #pf-ou-optimal-hexagram-line-gap}
+The original derivation and replay are due to loning.
+
+Use the preceding tetrahedral group $T$ and trigram set $S$. Every $k\in T$ equals $a^{-1}a'$ for some $a,a'\in S$, since there is a nonzero residue modulo $V$ whose product with $k$ also has nonzero residue. Left and right differences can be chosen independently. The largest absolute overlap $F(q)$ thus compares all unit representatives of $u$ and $qv q^{-1}$ with $(u,v)\in T^2\setminus\{(1,1)\}$. For $R$ the rotation induced by $q$, compare pure axes and body diagonals. The four bounds whose maximum gives $F$ are $1/2$, the largest absolute entry of $R$, half the largest row or column sum of absolute entries, and $(1+\max_{\epsilon,\delta\in\{\pm1\}^3}\epsilon^\top R\delta)/4$.
+
+Multiplication of $R$ by a cube rotation on either side leaves this maximum unchanged. Inverting $q$ transposes $R$ and exchanges the two factors. Multiply by the inverse of a closest cube rotation so the identity is a closest one. Write $q=[1:x:y:z]$. Cube conjugation and inversion allow $x\ge y\ge z\ge0$. Comparison with $[1:1:0:0]$ and $[1:1:1:1]$ gives $x\le\sqrt2-1$ and $x+y+z\le1$.
+
+Put $N=1+x^2+y^2+z^2$ and $t=(18+\sqrt5)/22$. The first axial entry and two body-diagonal pairs give $NF\ge\max(U,V_0,W)$ with
+$$
+U=1+x^2-y^2-z^2,\qquad V_0=1+xy+xz+yz,\qquad W=(1+(x-y)^2+2(x+y)-z^2)/2 .
+$$
+At the proposed input all three equal $tN$, and substitution over the remaining pairs gives $F=t$. The [integer interval certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/global-projective-probe.md) bisects $[0,1/2]^3$. It discards 686 boxes outside the permitted region, bounds $F\ge0.919822>t$ in 3775 boxes, and leaves 55 inside sup-distance $1/1000$ of the proposed input. At the proposed optimizer, every sup-norm unit direction into the region gives at least one of $U-tN,V_0-tN,W-tN$ a directional derivative of at least $1531/8000$. The same certificate checks the five faces of the unit cube with nonnegative third coordinate using rational intervals. The quadratic remainder at displacement $s$ is at most $6s^2$, giving strict inequality for $0<s<1/1000$. This proves uniqueness in the reduced region. The reduction preserves rational lines and rational inputs are dense.
+
+For the finite norm bound, $[60:21:13:0]$ gives overlap $3873/4210<23/25$ and squared norm $4210$. Enumerate primitive integer representatives through that norm, up to signs and coordinate permutations. These symmetries follow from cube conjugation, inversion and multiplication by $i$, which exchanges the scalar and first imaginary coordinates up to a signed permutation. Clearing the squared norm denominator in the displayed formula for $F$ gives the least norm and the claimed witness, also of overlap $3873/4210$. [Exact enumeration](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/global-projective-probe.md)
 :::
 
 ### What changes when the observation time varies after a reset? {#ou-octant-observation-window}

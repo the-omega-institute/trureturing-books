@@ -144,6 +144,23 @@ Under a detector calibration that uses these clock differences as logarithmic wi
 
 In the normalized residual and its first scaled clock derivative, the change for $|e|\le p_0$ is $O_{m,X,Y}((1+\eta)|e|p_0^{m-1})$ on $|y|\le Y$, with $\eta=w(wH)\log(2+H)$. In the main integral at $z=1+p_0u$, differentiate the cosine power with respect to $e$. Its absolute cosine during interpolation is at most a constant times $p_0(1+u)$, so the difference has a factor $|e|p_0^{m-1}$ against integrable exponential moments. In the Stieltjes remainder put $r=(z^2-1)/(2p_0)$, use $z-1\le p_0r$ and $dz/dr=p_0/z$, and differentiate also in $z$. The latter derivative loses at most one cosine power and $dz/dr$ supplies the missing $p_0$. The endpoint change is $O(|e|^m)$. This bounds the remaining weighted integral by the same factor times $\eta$. Taking sufficiently large convergent denominators makes $H|h'-h|=o(p_0)$, with the corresponding growth in the physical length of the return words.
 
+#### The two clocks together recover all six leg counts {#ou-zero-pis-native-two-clock-counts}
+
+For acute literal words starting at the same horizontal seam $p=e^{i\alpha}$, keep the overlap clock and the elapsed time at a common constant speed on the round unit sphere. Their joint readings agree exactly when the words have the same six leg counts in the preceding overlap types. The result holds for every transcendental $t=\tan\alpha$ in $(0,1)$.
+
+`ARGUED` The overlap-clock calculation leaves count differences of the form $(u,-2u,u,-2v,v,v)$ for integers $u,v$. Their arclength changes are $-u\Delta_a-v\Delta_b$, where
+$$
+\begin{aligned}
+\Delta_a&=2\arccos(a_1)-\arccos(a_0)-\arccos(a_2),\\
+\Delta_b&=2\arccos(b_0)-\arccos(b_+)-\arccos(b_-).
+\end{aligned}
+$$
+Each defect is positive. If the leg has clock cost $s=-\log c$, its angle $\arccos(e^{-s})$ is strictly concave in $s>0$, and each count replacement preserves the sum of the two clock costs.
+
+Suppose $u\Delta_a+v\Delta_b=0$ at a transcendental $t_0$. For each overlap $c(t)$, the phase $e^{i\arccos(c(t))}=c(t)+i\sqrt{1-c(t)^2}$ is algebraic over $\mathbb Q(i)(t)$. Thus $F(t)=e^{i(u\Delta_a(t)+v\Delta_b(t))}$ is algebraic over that field. Clear denominators in its irreducible minimal polynomial $P(t,Z)$. The value $F(t_0)=1$ gives $P(t_0,1)=0$. Transcendence implies the polynomial $P(t,1)$ vanishes identically. Irreducibility in $Z$ then gives the factor $Z-1$ as the entire minimal polynomial over $\mathbb Q(i)(t)$. Hence $F=1$ on $(0,1)$. The real exponent is continuous there and takes values in $2\pi\mathbb Z$, so it is constant.
+
+As $t\downarrow0$, the expansions of the three $a$ types give $\Delta_a=\pi/2-(2+\sqrt2)t+O(t^2)$. The $b$ types all tend to $1/2$, and the opposite derivatives of $b_+$ and $b_-$ cancel, so $\Delta_b=O(t^2)$. Constancy forces $u=0$. Since $\Delta_b$ is strictly positive on $(0,1)$ and tends to zero at $0$, it also forces $v=0$. Both clocks therefore fix all six counts. Different gate orders and addresses can still share these counts.
+
 ### Native durations for arbitrary mounting axes {#ou-zero-pis-native-general-frame}
 
 Keep the same two-sided reversible relative call and allow an arbitrary S axis $e$. Here a plane axis has exactly two nonzero coordinates, and a body diagonal has all three coordinates of absolute value $1/\sqrt3$. A nonzero exact target $\exp(txg)$ requires $g$ on an unoriented native orbit line of $f$ and one of the following mountings.
@@ -577,3 +594,81 @@ For the leading lower bound let $p_+(x)$ be the positive probability of any exac
 $$\frac{2\mathcal T(T+\gamma_1)}\pi+\log\bigl(2e\gamma_1(1+\mathcal T)\bigr)
 \ \ge\ 4\int_0^T\frac{N_{\rm d}(u)}u\,du-O(\log^2 T).$$
 Here the error absorbs the first pair and the difference between $\log(T/\gamma_j)$ and $\log((T+\gamma_1)/(\gamma_j+\gamma_1))$, since $\sum_{\gamma_j\le T}\gamma_j^{-1}=O(\log^2 T)$. If $N_{\rm d}(T)\sim T\log T/(2\pi)$, this gives $\mathcal T\ge(1-o(1))\log T$ for any sequence of circuits with $\mathcal T=O(\log T)$. Circuits with larger exposure already obey that asymptotic lower bound. Under this additional distinct-count hypothesis the minimum is asymptotic to $\log T$.
+
+#### A single spatial phase-rate field realizes the six seam delays {#ou-zero-pis-native-spatial-phase}
+
+At the actual horizontal seam, model each acute gate leg by its short round geodesic in $S^3$ at angular speed $v>0$. There is a positive real polynomial $F$ on the sphere, of degree at most $2302$, for which every such leg of overlap $c$ satisfies
+$$
+ \int_{\mathrm{leg}} F(q(s))\,ds = -K\log c,
+$$
+where $s$ is physical elapsed time. The same field works at every vertex of the literal gate orbit. It is invariant under the finite group of bilateral Hurwitz actions.
+
+`CERT` The acute orbit has 144 vertices and 2304 undirected short arcs, with gate addresses giving the same pair of vertices counted once. Form the six wedge coordinates of the two endpoint vectors $v_0+t v_1$ and $w_0+t w_1$. Evaluate them at the auxiliary rational argument $t=1/2$, clear denominators, then divide by their integer gcd and fix their common sign. Every wedge is nonzero and the exact integer enumeration gives 1152 classes, each consisting of an arc and its antipode. If two supporting planes coincided at the actual transcendental $t$, all cross-multiplications of their polynomial wedge coordinates would vanish there and hence identically. Their sampled planes would then coincide. Antipodal arcs always have the same supporting plane, so the same classification holds at the actual seam.
+
+`ARGUED` Write $\mathcal V$ for these supporting two-planes. For each $W\in\mathcal V$ put
+$$
+ P_W(q)=\prod_{V\in\mathcal V,\ V\ne W}\|\pi_{V^\perp}q\|^2 .
+$$
+The polynomial is nonnegative, even, and identically zero on every other supporting plane. On the two arcs supported by $W$, it vanishes only at finitely many points, since two different planes intersect the unit sphere in at most two common points. Its integral $I_W$ with respect to elapsed time on either arc is positive. Evenness gives the same integral on the antipode. The two arcs also share the same duration $T_W$ and overlap-clock cost $C_W=-K\log c_W$. Choose $0<F_0<\min_W C_W/T_W$, then set
+$$
+ F(q)=F_0+\sum_{W\in\mathcal V}\frac{C_W-F_0T_W}{I_W}P_W(q).
+$$
+The formula assigns the prescribed integral on each arc, in either orientation. Its degree is at most $2(1152-1)$. A bilateral Hurwitz action sends literal gates to literal gates by conjugation, so it permutes the planes and the arcs and preserves $T_W,C_W,I_W$. This proves the claimed invariance of $F$.
+
+`MODEL` Couple the frequency-labelled probe amplitudes $z_\gamma$ to this static field by the equation $\dot z_\gamma=i\gamma F(q(s))z_\gamma$. Start every preparation in the same phase reference. The same equation applies across gate joins. It preserves the magnitude of every mode at any fixed Gaussian width and cutoff. On each leg the transfer is exactly $e^{i\gamma C_W}$, and on a word it is $e^{i\gamma\sum C_W}$. Thus a specified position-dependent phase interaction implements the logarithmic shift without detecting joins or measuring each word's total elapsed time. The finite same-endpoint return constructions give dense relative settings under this probe model. The polynomial is constructed from the fixed seam geometry. Its realization by an existing physical detector remains open.
+
+A single fixed real-analytic field cannot realize the same calibrated law across an open interval of starting phases. Keep the literal gate of type $a_2(t)=t^2/(1+t^2)$ on that interval. Its short-arc integral against such a field is real analytic in $t$ on $(0,1)$: the endpoints and the short arc interpolation depend analytically on $t$, and the angles stay strictly between zero and $\pi/2$. Equality on an open subinterval would extend to the whole interval. As $t$ tends to zero, $-K\log a_2(t)$ diverges while the arc duration stays bounded by $\pi/(2v)$ and the field is bounded on the sphere. Thus the constructed analytic field is specific to its geometric calibration.
+
+#### The fixed Hopf trajectory also suffices for a spatial phase rate {#ou-zero-pis-native-hopf-phase}
+
+At the same fixed seam and speed $v$, let $H_i(q)=qi\bar q$ be the fixed Hopf projection. There is a single positive smooth $f:S^2\to\mathbb R$ such that $\int f(H_i(q(s)))\,ds=-K\log c$ on every acute literal gate leg of overlap $c$. In the phase model above the field can therefore be driven by the full Hopf trajectory.
+
+`CERT` Write the unnormalized polynomial endpoint vectors as $P,Q$, both of squared norm $N=16(1+t^2)$. Put $n=\operatorname{Im}(Q\bar P)$ and $X=\operatorname{Im}(Pi\bar P)$. The affine plane of the projected circle has coefficients $(Nn,-n\cdot X)$. The same arc has nonconstant projection whenever $n$ and $X$ are nonparallel. At the auxiliary rational $t=1/2$, exact integer arithmetic verifies nonparallelism for all 2304 arcs. Their affine circle plane coefficients yield 480 normalized sample classes, each with exactly one overlap polynomial. A constant projection at the actual transcendental $t$ would force all components of $n\times X$ to vanish identically, contradicting the sample. Two coincident actual circles would force all the cross-products of their plane coefficients to vanish identically, so their sample circles would coincide. Hence each actual projected circle has only one overlap type. The sample class count is used for this implication.
+
+`ARGUED` On the short round source arc, $q(s)=\exp(vs\,u)p$, with $u$ the unit axis along $n$. Therefore $H_i(q(s))=\exp(vs\,u)H_i(p)\exp(-vs\,u)$, a rotation along its circle with angular speed $2v$ about the circle axis. The projected arc subtends $2\arccos c<\pi$. On any one supporting circle the elapsed-time measure is $d\phi/(2v)$ in its central angle $\phi$, and the required mean rate for every arc on it is $(-K\log c)/(\arccos(c)/v)$.
+
+Cut each circle at all of its arc endpoints and all intersections with other supporting circles. Each open segment covered by an arc has an interior point away from all other closed segments. Choose mutually disjoint small neighborhoods of these points on $S^2$. In each neighborhood take a smooth nonnegative function normalized to have segment integral one for the elapsed-time measure. Starting from a positive constant $f_0$ below every required mean rate, multiply the function on each segment by its duration times the difference between its required rate and $f_0$. The sum plus $f_0$ has the prescribed integral on every segment and hence on every gate arc. The same magnitude-preserving mode equation uses $f(H_i(q(s)))$ in place of the full-spinor field.
+
+The fixed Hopf field need not have full bilateral Hurwitz symmetry. In fact, imposing that symmetry on its pullback would force a constant field. The pullback is already invariant under right rotations around $i$. Conjugating by a right Hurwitz action that sends $i$ to a distinct coordinate axis gives invariance under both continuous rotations, which generate the full transitive right unit-quaternion action. A constant cannot realize the required mean rates for two different overlap types, since $(-\log\cos\theta)/\theta$ is strictly increasing.
+
+The fixed Hopf field can also be chosen polynomial. The list of arc integrals is a continuous linear map from $C(S^2)$ to a finite-dimensional real vector space. Polynomials in the three ambient coordinates are uniformly dense on $S^2$. Their images span the entire range of the integral map, since a subspace in finite dimension is closed. Choose finitely many polynomials whose images form a basis of that range. Uniformly approximate the positive smooth field by polynomials, then correct each integral error exactly using these basis polynomials. The correction coefficients tend to zero with the approximation error. For a sufficiently close approximation the corrected polynomial stays positive.
+
+For a perturbed trajectory within distance $\epsilon$ of the calibrated one and a field error at most $\eta$ in supremum norm, a word of duration $T$ has clock error at most $T(\eta+L\epsilon)$, where $L$ is the Lipschitz constant of the field in the same metric. In a register with $|\gamma|\le H$, this gives projective distance at most $HT(\eta+L\epsilon)$ on the normalized Gaussian probe. This estimate uses the same time interval for both trajectories.
+
+#### Two fixed Hopf components suffice for the seam phase rate {#ou-zero-pis-native-two-hopf-readings}
+
+Use the fixed Hopf frame $H_i(q)=x i+yj+zk$, with constant round speed $v$. On the actual seam there is a positive polynomial $F(x,y)$, positive on the full measurement square $[-1,1]^2$, whose time integral on every acute literal gate leg is $-K\log c$. With the original single $i$-component $x$, a nonnegative position rate cannot achieve this. A specific pair of acute legs needs maximum absolute error at least $0.0584K$.
+
+`ARGUED` The signed action $q\mapsto kq\bar j$ preserves the seam orbit, the acute arc set, and their clock targets. Its action on the Hopf vector is reflection across $z=0$, since $\bar j i j=-i$. Average the positive Hopf rate with its reflection. The resulting rate depends continuously on $x,y$ on the closed unit disk, including its boundary. Extend it positively to the square by radial projection onto the disk. The vector of all arc integrals is a continuous linear map of functions on the square. As polynomials are uniformly dense, their images span the entire finite-dimensional range of this map. Pick a finite polynomial basis of that range, approximate the positive extension uniformly by polynomials, and correct the resulting vector of integral errors using the fixed basis. The correction coefficients tend to zero with the approximation error. A sufficiently good corrected polynomial is positive on the square and has exactly the target integrals.
+
+`CERT` To test the single $i$-component use the common start $P=(t-i)/\sqrt{D}$, where $D=1+t^2$ and $t$ is the actual seam parameter. The literal prefix with zero-based gate addresses $(0,23)$ reaches $P$ by two acute legs. Gates $17$ and $34$ then send $P$ to $(-i-tk)/\sqrt{D}$ and $(1-tj)/\sqrt{D}$, with overlaps $c_0=1/D$ and $c_1=t/D$. The normalized Hopf height falls along both arcs from $1$ to $x_*=(1-t^2)/D$. For the $j$-th arc, at arc angle $s$ from $P$ write $u=1-x=\lambda_j\sin^2s$, where $\lambda_j=(1-x_*)/(1-c_j^2)$. This follows by writing the short round arc as $P\cos s+\xi_j\sin s$ and using $1-x$ equal to twice the squared norm of its $j,k$ quaternion components. Its time measure in $u$ is $du/(2v\sqrt{u(\lambda_j-u)})$ on $0<u<1-x_*$.
+
+The density ratio of arc 1 to arc 0 increases to
+$$
+ r=\sqrt{\frac{1+t^2+t^4}{t^4(2+t^2)}}<4 .
+$$
+The last bound follows from $9/20<t<1/2$. Thus every nonnegative height rate gives integrals $I_1\le rI_0$. The targets $C_j=-K\log c_j$ satisfy $C_1>4C_0$, since $c_1/c_0^4=t(1+t^2)^3<1$. Their maximum absolute error is at least $(C_1-rC_0)/(1+r)$, which lies in $(0.0584K,0.0585K)$ at the actual seam. This is the optimal error for these two arcs alone. Nonnegative smooth rates supported progressively closer to their common terminal height have ratios tending to $r$, and can be scaled so $I_0=C_0+(C_1-rC_0)/(1+r)$.
+
+`MODEL` The two measurements can be supplied as binary analyzer trials. Affinely rescale each component into its analyzer probability, $p=(1+x)/2$ and $q=(1+y)/2$. A polynomial strictly positive on $[0,1]^2$ has positive coefficients when expressed in the tensor Bernstein basis of sufficiently large degree $n$ in each argument. Indeed, for a monomial the coefficient at indices $(a,b)$ is the product of the normalized falling factorials for the two exponents. As $n$ grows these coefficients approach the monomial at $(a/n,b/n)$ uniformly, so strict positivity gives the claim. Perform $n$ independent trials on each axis at the same replayed state, and output the coefficient indexed by their counts of positive results. Its expectation is exactly the calibrated rate. Its values lie in a finite positive interval $[m,M]$. With independent uniform elapsed-time samples on repeated trials of a word of duration $T$, $T$ times the sample mean is unbiased for its full clock. With $N$ time samples its standard deviation is at most $T(M-m)/(2\sqrt N)$. At a fixed height cutoff $H$, applying the corresponding calibrated phase command gives a root-mean-square vector error at most $HT(M-m)/(2\sqrt N)$, with amplitudes preserved in each trial. Averaging phase vectors instead of individual clock samples changes each normalized phasor by at most $\gamma^2 T^2(M-m)^2/(8N)$, since the clock error has mean zero. This realization assumes repeatable positions, the two fixed binary analyzers, and an independently controllable frequency-labelled phase command.
+
+#### Equal-time phase settings from the original Taiji subarc loops {#ou-zero-pis-native-isochronous-phase}
+
+Use the upper Taiji arm at colatitude $b=\pi/4$, with its shorter great-circle returns and a fixed speed $v$ on the round base. Each loop starts and ends at the same basepoint. Its geometric phase can be added or subtracted by reversing the traversal. Within this loop family with no idle time, the smallest common physical duration that can write every phase modulo $2\pi$ is
+$$
+  \frac{6L_*+L(\Phi^{-1}(\pi-6P))}{v},\qquad
+  P=\frac{\pi}{2}(1-1/\sqrt2),\qquad L_*=L(\pi/2).
+$$
+Eight loop slots suffice at this duration. Seven slots cannot provide all phases at any common duration. An empty slot has zero length.
+
+`ARGUED` The half-span $d\in[0,\pi/2]$ gives the geometric phase and length
+$$
+  \Phi(d)=\arctan(\cos b\,\tan d)-d\cos b,\qquad
+  L(d)=2r\bigl(d\sin b+\arcsin(\sin b\,\sin d)\bigr),
+$$
+where the endpoint values are taken continuously. Both functions increase strictly. The phase as a function of length, $g=\Phi\circ L^{-1}$, is strictly convex. Its derivative is $\sin b\, (1-\cos d/\sqrt{1-\sin^2 b\,\sin^2 d})/(2r\cos b)$, an increasing function of $d$. At fixed length the maximum sum of unsigned phases is achieved by filling loops of length $L_*$ first, leaving at most one partial loop. Thus even for signed loops, phase $\pi$ modulo $2\pi$ requires at least length $L_{\rm opt}=6L_*+\ell_*$, with $\ell_*=L(\Phi^{-1}(\pi-6P))$, since $6P<\pi<7P$. [Taiji subarc phase and loop length](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-subarc-holonomy-excess-details)
+
+At length $L_{\rm opt}$ start with six positive full loops, the positive partial loop of length $\ell_*$, and one empty slot. Transfer length from one positive loop to the empty slot, increasing the latter as a negative loop. If the initial length is $\ell$, at transfer $u\in[0,\ell]$ that pair contributes $g(\ell-u)-g(u)$ and has unchanged total length $\ell$. The old positive slot is empty at the end. Use it for the next transfer. The total phase decreases continuously from $\pi$ to $-\pi$ after all seven transfers. Every principal angle is therefore attained with the exact same length and at most eight slots.
+
+To exclude seven slots, any common length must be at least $L_{\rm opt}$. Each loop then has length at least $\ell_*$. Its absolute phase is at least $p_*=\pi-6P$ and at most $P$. If the signs are mixed, the absolute summed phase is at most $6P-p_*$. If the signs agree, its principal absolute phase is at least $\min\{7p_*,2\pi-7P\}$. The bounds $1/7<P/\pi<4/27$ make this latter quantity strictly greater than $6P-p_*$. The gap rules out all-phase synthesis by seven slots.
+
+`MODEL` Let $C$ be the seam clock obtained from its calibrated trajectory, or an estimate from the two Hopf analyzers. Draw a positive ordinate $\gamma\le H$ from the fixed truncated Gaussian law, including multiplicities, and retain its label for control. Program the loop phase to the principal angle of $\gamma C$. Send that loop word through the late arm and use the calibrated early reference and quadrature measurement of the Taiji loop model. Conditional on $\gamma$, the cosine and sine means are those of $e^{i\gamma C}$. Averaging over the same Gaussian law yields its complex delay mean at the same width and cutoff. All programmed words take the same physical time on the late arm. The phase control uses classical frequency labels and a common calibrated reference. For a coherent vector across different frequency labels, the corresponding conditional routing must preserve their coherence and return any routing degrees of freedom to a common terminal state.
