@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cd42766b4bb24279318e6ffed9c55feebc128a01",
-  "pinned_at": "2026-12-05T03:20:03Z",
+  "commit": "652d5059c1e194e00be9b63958f0ba93d2a6e66a",
+  "pinned_at": "2026-12-05T04:03:28Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2333,7 +2333,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.depth_remainder_expansion",
       "kind": "theorem",
-      "statement_id": "sha256:8f8aef7cbf18def4abd99e1e1355115b938729e735bd36277e889782b04086b2",
+      "statement_id": "sha256:17c45e8140ea8c2bd74f5dfe34a3a86a17a7408a182f7aeac8f865ccb816b921",
       "line": 547,
       "signature": "theorem depth_remainder_expansion (m : ℕ) : let R"
     },
@@ -2341,7 +2341,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_bound",
       "kind": "theorem",
-      "statement_id": "sha256:8f8aef7cbf18def4abd99e1e1355115b938729e735bd36277e889782b04086b2",
+      "statement_id": "sha256:17c45e8140ea8c2bd74f5dfe34a3a86a17a7408a182f7aeac8f865ccb816b921",
       "line": 489,
       "signature": "theorem finite_gap_quadratic_bound (m : ℕ) : let J"
     },
@@ -2349,7 +2349,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_limit",
       "kind": "theorem",
-      "statement_id": "sha256:8f8aef7cbf18def4abd99e1e1355115b938729e735bd36277e889782b04086b2",
+      "statement_id": "sha256:17c45e8140ea8c2bd74f5dfe34a3a86a17a7408a182f7aeac8f865ccb816b921",
       "line": 465,
       "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J"
     },
@@ -2357,14 +2357,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapSeries",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapSeries.finite_gap_series_convergence",
       "kind": "theorem",
-      "statement_id": "sha256:bb6dae8be8e898c4e456ac2b14164a4e7e79520236c26081de8d0633f1eed984",
+      "statement_id": "sha256:143e839054486515fa124563ce5269f077f726be60f5fea36461a83cd6d75ce2",
       "line": 435,
-      "signature": "theorem finite_gap_series_convergence (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) : let b",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem finite_gap_series_convergence (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) : let b"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
@@ -34554,6 +34549,19 @@
       "statement_id": "sha256:98fb5bb77728996fc057ae663cf187900aabf5329d4b46ef01c3dfa620523025",
       "line": 275,
       "signature": "theorem classify {η : ℝ} (hη : 0 < η) : ContDiffOn ℝ ∞ (fun t => actualTrace η t - primePowerResponse η t) (Ioi 0) ∧ (∀ {t : ℝ}, 0 < t → (DifferentiableAt ℝ (actualTrace η) t ↔ ∀ n : ℕ, IsPrimePow n → t ≠ log n)) ∧ (∀ {n : ℕ}, IsPrimePow n → DifferentiableWithinAt ℝ (actualTrace η) (Iic (log n)) (log n) ∧ DifferentiableWithinAt ℝ (actualTrace η) (Ici (log n)) (log n) ∧ derivWithin (actualTrace η) (Ici (log n)) (log n) - derivWithin (actualTrace η) (Iic (log n)) (log n) = ArithmeticFunction.vonMangoldt n / sqrt n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonProduct.primePowerJumps": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonProduct",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonProduct.primePowerJumps",
+      "kind": "theorem",
+      "statement_id": "sha256:5d821882a7794b861de989d2b80b48eccb8c1115b8d9e9deab21bb990804aa3c",
+      "line": 279,
+      "signature": "theorem primePowerJumps (widths : List ℝ) {r : ℝ} (hr : 0 < r) (hwidths : ∀ a ∈ widths, 0 < a) : let k",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
