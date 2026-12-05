@@ -730,6 +730,21 @@ Here $U$ is the unit meridian and $T=K_t$ is the angular sectional curvature. Th
 
 Set $M_{ii}=Y(v_i)$ and $M_{ij}=Y((v_i+v_j)/\sqrt2)-(M_{ii}+M_{jj})/2$. The smallest eigenvalue gives $2\kappa$ and its eigenline gives the meridian line. The repeated largest eigenvalue gives $\kappa T$, hence the local spherical fiber radius is $f=1/(\sqrt{2T}-2)$. If each normalized reading has error at most $\epsilon$, all three eigenvalues have errors at most $5\epsilon$ by the matrix row sum bound. Put $\eta=5\epsilon$ and $g=\kappa(T-2)$. For $\eta<\min(2\kappa,g/2)$, estimate the gain by half the lowest eigenvalue and $T$ by twice the highest-to-lowest eigenvalue ratio. Their absolute errors are bounded by $\eta/2$ and $(T+2)\eta/(2\kappa-\eta)$, respectively. The sine of the angle between the recovered and true meridian lines is at most $\eta/(g-\eta)$. If the raw errors satisfy $|\widehat D-D|\le d$ and $|\widehat\beta-\beta|\le b<\beta$, the normalized reading error is at most $Z(d+|D|b/\beta)/[2(\beta-b)]$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426414338)
 
+Use the off-waist matched mountings with calibrated $\beta_v>0$ for the fourth-order clock differences below.
+
+<a id="mirror-arc-qomega-spectrum-independent-curvature"></a>
+
+**MODEL · Does a change of zero spectrum change the inferred curvature?** In the [six-direction experiment](#mirror-arc-qomega-octarcon-six-curvature-directions), use one fixed spectral law and gain across directions and the same signed ordinate in both equal-length routes. Write the measured deficit as $d_v(L)=\mathbb E[1-\cos(\kappa\gamma(C_2-C_3))]$ and put $Q(v)=|dN_p(v)|^2$. Fix a reference direction $w$. The book's full Poisson law at width $1/2$ gives a leading deficit $s\log(1/s)/(4Z)$ at small positive delay $s$. Any fixed height law with a finite, positive second moment gives the leading term $s^2\mathbb E[\gamma^2]/2$ by dominated convergence using $1-\cos y\le y^2/2$. Since the path delay scales as $L^4$, doubling the route length makes $d_w(2L)/d_w(L)$ tend to $16$ in the full Poisson experiment and $256$ in the finite-moment experiment.
+
+For these two designs set $\alpha=\log(\lim d_w(2L)/d_w(L))/\log16$. The directional ratios are
+
+$$
+\frac{Q(v)}{Q(w)}=\frac{\beta_w}{\beta_v}
+\left(\lim_{L\to0}\frac{d_v(L)}{d_w(L)}\right)^{1/\alpha}.
+$$
+
+Polarize the six ratios. The lowest eigenline still identifies the meridian and the ratio of the largest to the smallest eigenvalue still equals $K_t/2$. A finite spectrum can even consist of one unknown nonzero absolute height. When the ordinate scale is unknown, multiplying all heights by $c>0$ and dividing the gain by $c$ preserves every reading, leaving only their combined scale observable. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426460758)
+
 #### Exact signed equivalence at the waist with an oblique departure {#ou-actual-geodesic-one-two-waist-oblique}
 
 At the waist, choose an oriented starting frame with meridional components $a_1=\langle e_1,U\rangle$ and $a_3=\langle e_3,U\rangle$ satisfying
@@ -973,18 +988,3 @@ The normal orbit argument again makes the two positive limiting displacement vec
 The same obstruction applies if exact native subdivisions of a physical leg are allowed. Finiteness of the composite endpoint actions implies that every action used on the shrinking path fixes $q_*$ for sufficiently small members. An action not fixing $q_*$ has a positive limiting displacement, uniformly over the finite set. Thus every native vertex has the same height $\langle q_*,N\rangle$, since orthogonal actions fixing $q_*$ preserve that inner product. On the physical body the function $1-\langle q_*,N\rangle=\tfrac12|N-q_*|^2$ has positive definite Hessian $(dN)^*dN$ at the limiting base. It is strictly convex along sufficiently short induced geodesics in a common neighborhood. Along each positive leg with equal-height ends, the value of this function at every interior point is strictly below the endpoint value. An extra positive subdivision would place a native vertex at such an interior point, contradicting its preserved height. At a fixed starting point $p_*$ this also gives an order-$L$ obstruction for registered waypoint approximation. If all the candidate normals are sufficiently close to $q_*$, every used action fixes $q_*$, so all candidate normals have the same distance to $q_*$. If the first two candidates both match the corresponding actual vertices to normal-chord error at most $e$, then the true first step has normal-chord length at most $2e$. The actual first step has physical length $AL$ with $A>0$ fixed. The local inverse Gauss estimate therefore forces $e\ge cL$ for some $c>0$.
 
 <a id="ou-closed-error-exact-holonomy"></a>[The length needed for a closed error to rotate the frame](appendix-g-frame-and-spinor-rotation-costs.md#ou-closed-error-exact-holonomy) · <a id="ou-bilateral-closed-error-length"></a>[Closed errors on both sides of a spinor](appendix-g-frame-and-spinor-rotation-costs.md#ou-bilateral-closed-error-length)
-
-<a id="mirror-arc-qomega-spectrum-independent-curvature"></a>
-
-**MODEL · Does a change of zero spectrum change the inferred curvature?** In the [six-direction experiment](#mirror-arc-qomega-octarcon-six-curvature-directions), use one fixed spectral law and gain across directions and the same signed ordinate in both equal-length routes. Write the measured deficit as $d_v(L)=\mathbb E[1-\cos(\kappa\gamma(C_2-C_3))]$ and put $Q(v)=|dN_p(v)|^2$. Fix a reference direction $w$. The book's full Poisson law at width $1/2$ gives a leading deficit $s\log(1/s)/(4Z)$ at small positive delay $s$. Any fixed height law with a finite, positive second moment gives the leading term $s^2\mathbb E[\gamma^2]/2$ by dominated convergence using $1-\cos y\le y^2/2$. Since the path delay scales as $L^4$, doubling the route length makes $d_w(2L)/d_w(L)$ tend to $16$ in the full Poisson experiment and $256$ in the finite-moment experiment.
-
-For these two designs set $\alpha=\log(\lim d_w(2L)/d_w(L))/\log16$. The directional ratios are
-
-$$
-\frac{Q(v)}{Q(w)}=\frac{\beta_w}{\beta_v}
-\left(\lim_{L\to0}\frac{d_v(L)}{d_w(L)}\right)^{1/\alpha}.
-$$
-
-Polarize the six ratios. The lowest eigenline still identifies the meridian and the ratio of the largest to the smallest eigenvalue still equals $K_t/2$. A finite spectrum can even consist of one unknown nonzero absolute height. When the ordinate scale is unknown, multiplying all heights by $c>0$ and dividing the gain by $c$ preserves every reading, leaving only their combined scale observable. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426460758)
-
-## Curvature readings from matched paths

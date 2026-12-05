@@ -730,6 +730,21 @@ $$
 
 对称矩阵的对角元为 $M_{ii}=Y(v_i)$，非对角元为 $M_{ij}=Y((v_i+v_j)/\sqrt2)-(M_{ii}+M_{jj})/2$。最小特征值给出 $2\kappa$，相应的特征直线给出子午轴。二重最大特征值给出 $\kappa T$，于是当地球面纤维半径为 $f=1/(\sqrt{2T}-2)$。每项归一化读数若误差至多为 $\epsilon$，则三个特征值各自的误差至多为 $5\epsilon$。令 $\eta=5\epsilon$、$g=\kappa(T-2)$。当 $\eta<\min(2\kappa,g/2)$ 时，以最小特征值的一半估计增益，以最大与最小特征值之比的两倍估计 $T$，两项绝对误差分别至多为 $\eta/2$ 和 $(T+2)\eta/(2\kappa-\eta)$。估计子午轴与真轴夹角的正弦至多为 $\eta/(g-\eta)$。原始数据若满足 $|\widehat D-D|\le d$、$|\widehat\beta-\beta|\le b<\beta$，则归一化误差至多为 $Z(d+|D|b/\beta)/[2(\beta-b)]$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426414338)
 
+以下四阶钟差使用离腰部、已定标 $\beta_v>0$ 的等输运路径对。
+
+<a id="mirror-arc-qomega-spectrum-independent-curvature"></a>
+
+**模型 · 换一张零点高度表，还能辨认同一处曲率吗？** 对[六方向短程实验](#mirror-arc-qomega-octarcon-six-curvature-directions)，各方向沿用同一谱律和公共增益，在两条等长路径内共用同一带号纵坐标。记实测相位亏损为 $d_v(L)=\mathbb E[1-\cos(\kappa\gamma(C_2-C_3))]$，并令 $Q(v)=|dN_p(v)|^2$。取一参考方向 $w$。书中宽度 $1/2$ 的全谱泊松律在小时延 $s$ 下有亏损 $s\log(1/s)/(4Z)$ 的首项；任意固定、具有有限非零二阶矩的高度律则有首项 $s^2\mathbb E[\gamma^2]/2$，由 $1-\cos y\le y^2/2$ 和支配收敛得到。由于路径时延与 $L^4$ 成正比，把路径加长一倍，亏损比 $d_w(2L)/d_w(L)$ 分别趋于 $16$ 和 $256$。
+
+在这两种实验中，可取 $\alpha=\log(\lim d_w(2L)/d_w(L))/\log16$，再计算
+
+$$
+\frac{Q(v)}{Q(w)}=\frac{\beta_w}{\beta_v}
+\left(\lim_{L\to0}\frac{d_v(L)}{d_w(L)}\right)^{1/\alpha}.
+$$
+
+对六个方向的比值作极化，最小特征直线仍给出子午轴，最大、最小特征值之比仍等于 $K_t/2$。有限谱甚至可以只用一个未知的非零绝对高度。若高度单位也未知，同时将高度乘以 $c>0$、将增益除以 $c$ 保留所有读数，因而只凭这组观测能确定二者的乘积尺度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426460758)
+
 #### 腰部斜向出发时的精确带号等价 {#ou-actual-geodesic-one-two-waist-oblique}
 
 在腰部选取定向出发标架，令子午分量 $a_1=\langle e_1,U\rangle$、$a_3=\langle e_3,U\rangle$ 满足
@@ -973,18 +988,3 @@ $$
 允许对实际段作精确原生细分时，同一障碍仍成立。由于复合端点门只有有限多个，足够短的路径中每个实际使用的门都固定 $q_*$。任何不固定 $q_*$ 的门都有正的极限位移，且在有限集合上一致成立。因此每个原生顶点的高度 $\langle q_*,N\rangle$ 相同，因为固定 $q_*$ 的正交作用保持该内积。在实际弧体上，函数 $1-\langle q_*,N\rangle=\tfrac12|N-q_*|^2$ 在极限基点具有正定 Hessian $(dN)^*dN$，故它在共同邻域中沿充分短的诱导测地线严格凸。每个正长段的两端高度相同，该函数在所有内点的值严格低于端点值。若再作正长细分，就会在这样的内点放置一个原生顶点，与保持的高度矛盾。在固定起点 $p_*$ 时，这还给出已配准路点近似的 $L$ 阶障碍。若候选法向都足够接近 $q_*$，则各门都固定 $q_*$，所有候选法向距 $q_*$ 的距离相同。若前两个候选法向与对应实际顶点的法向弦误差都至多为 $e$，则实际首步的法向弦长至多为 $2e$。实际首步长为 $AL$，其中 $A>0$ 固定。由局部逆高斯估计，存在 $c>0$ 使 $e\ge cL$。
 
 <a id="ou-closed-error-exact-holonomy"></a>[闭合误差转动标架所需的累计角长](appendix-g-frame-and-spinor-rotation-costs.md#ou-closed-error-exact-holonomy) · <a id="ou-bilateral-closed-error-length"></a>[旋子两侧同时闭合的门误差](appendix-g-frame-and-spinor-rotation-costs.md#ou-bilateral-closed-error-length)
-
-<a id="mirror-arc-qomega-spectrum-independent-curvature"></a>
-
-**模型 · 换一张零点高度表，还能辨认同一处曲率吗？** 对[六方向短程实验](#mirror-arc-qomega-octarcon-six-curvature-directions)，各方向沿用同一谱律和公共增益，在两条等长路径内共用同一带号纵坐标。记实测相位亏损为 $d_v(L)=\mathbb E[1-\cos(\kappa\gamma(C_2-C_3))]$，并令 $Q(v)=|dN_p(v)|^2$。取一参考方向 $w$。书中宽度 $1/2$ 的全谱泊松律在小时延 $s$ 下有亏损 $s\log(1/s)/(4Z)$ 的首项；任意固定、具有有限非零二阶矩的高度律则有首项 $s^2\mathbb E[\gamma^2]/2$，由 $1-\cos y\le y^2/2$ 和支配收敛得到。由于路径时延与 $L^4$ 成正比，把路径加长一倍，亏损比 $d_w(2L)/d_w(L)$ 分别趋于 $16$ 和 $256$。
-
-在这两种实验中，可取 $\alpha=\log(\lim d_w(2L)/d_w(L))/\log16$，再计算
-
-$$
-\frac{Q(v)}{Q(w)}=\frac{\beta_w}{\beta_v}
-\left(\lim_{L\to0}\frac{d_v(L)}{d_w(L)}\right)^{1/\alpha}.
-$$
-
-对六个方向的比值作极化，最小特征直线仍给出子午轴，最大、最小特征值之比仍等于 $K_t/2$。有限谱甚至可以只用一个未知的非零绝对高度。若高度单位也未知，同时将高度乘以 $c>0$、将增益除以 $c$ 保留所有读数，因而只凭这组观测能确定二者的乘积尺度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426460758)
-
-## 由等输运路径读出曲率
