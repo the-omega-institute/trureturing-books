@@ -288,6 +288,37 @@ For sufficiency let $a,b,c,d$ be the four digits. Return the digit in row $4a+b$
 
 This reader follows a single direction across the frame boundary and reads one more angular digit. In an experiment that draws a fresh direction at the second frame, keeping a decoder fixed can change the fourth harmonic. Shuffling pairs while preserving both frame marginals gives a separate test of their dependence. [Control with both frame marginals held fixed](https://github.com/the-omega-institute/trureturing-requests/issues/1591#issuecomment-7435582886)
 
+<a id="ou-angular-observer-rank"></a>
+
+**How much of the original joint law can a phase observation recover?** Use the [four-digit angular lookup](#ou-nested-phase-address) with central child $3$. The first three digits select one of $64$ addresses $g$ and the last digit is $h$. The table assigns one of ten rational phases to each pair $(g,h)$. Hold both marginal distributions fixed and vary the joint probabilities in the $64\times4$ table. Assume its entries are strictly positive so that sufficiently small perturbations are possible in either direction.
+
+::: {.proposition #prop-ou-angular-observer-rank title="Invisible angular dependence after phase observation" status="written-proof" proof="pf-ou-angular-observer-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #1596, comment 7436235743" request="https://github.com/the-omega-institute/trureturing-requests/issues/1602"}
+Among the $189$ real directions of variation at fixed marginals, observing the ten phase-label probabilities leaves $180$ invisible. An independent uniform quarter-turn rotation shared throughout each trial leaves $187$ invisible. At zero delay without the mask, the first five complex harmonics determine every label probability. At most four forward queries to $\operatorname{diag}(1,z)$ with the same $z$ in a trial cannot recover them in general, even with ancillary systems and phase-independent coherent control. With the mask, one complex fourth moment recovers the three phase-orbit totals.
+:::
+
+::: {.proof #pf-ou-angular-observer-rank}
+Write $E_{gh}$ for a matrix unit. Perturbations preserving both marginals have basis $E_{gh}-E_{0h}-E_{g0}+E_{00}$ for $1\le g\le63$ and $1\le h\le3$. Sum the signed changes by output label. Omit the row for label $9$ and take the nine columns indexed by the pairs below. In this order their determinant is $-1$, so the output differences span the entire nine-dimensional zero-sum space.
+
+$$
+(4,1),(8,1),(8,2),(8,3),(17,1),(17,2),(17,3),(25,2),(60,2).
+$$
+
+The kernel thus has dimension $189-9=180$. For example, add and subtract equal amounts in a checkerboard on rows $0,3$ and columns $0,1$. All four entries carry label $6$. A sufficiently small nonzero change preserves both marginals, every label probability and strict positivity.
+
+On the label phases $z_\ell$, form the real matrix with first row all ones and two rows $\operatorname{Re}(z_\ell^j),\operatorname{Im}(z_\ell^j)$ at each subsequent order $j$. Exact rational reduction gives ranks $1,3,5,7,9,10$ through orders $j=0,1,2,3,4,5$, respectively. Interfering two arms at two reference phases reads the complex moment of order $j$ with $j$ shared queries. Conversely, after $q$ forward queries the output amplitudes are polynomials in $z$ of degree at most $q$. Their averaged density matrix uses only moments of absolute order at most $q$. At $q=4$ one direction is still undetermined. The nine columns above ensure that a strictly positive joint table can realize a small change in that direction. [Integer minor, rational ranks and replay](https://github.com/the-omega-institute/trureturing-requests/issues/1596#issuecomment-7436235743)
+
+The quarter-turn mask distributes each phase uniformly over its four-point orbit. The ten phases have just three fourth powers, $1,(-527+336i)/625,(-527-336i)/625$. Write their class probabilities as $q_0,q_+,q_-$ and the observed complex fourth moment as $M$. The three points are noncollinear. Its real and imaginary parts give
+
+$$
+q_0=(625\operatorname{Re}M+527)/1152,\qquad
+q_+-q_-=(625/336)\operatorname{Im}M,\qquad q_++q_-=1-q_0.
+$$
+
+The three class totals can vary in two real dimensions, leaving a kernel of dimension $189-2=187$. The orbit totals determine the entire masked phase distribution and hence govern every subsequent phase query on the same preparation.
+:::
+
+This gives an operational meaning to agreement on an observation. Two angular tables can carry different path dependence while assigning exactly the same probabilities to every phase measurement available to the specified instrument. The indistinguishability persists in exact arithmetic.
+
 ### When the reference must come from a hexagram gate {#ou-native-spin-reference}
 
 Returning to the two-turn logarithmic clock, we next restrict the reference for its signed inner product to one prepared by a bilateral gate.
