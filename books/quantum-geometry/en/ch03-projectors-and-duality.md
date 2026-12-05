@@ -78,13 +78,7 @@ $$
 :::
 
 ::: proof
-For any $\rho \in M_n(\mathbb{C})$, evaluate the left product $P_k \cdot \operatorname{unreadState}(P, \rho) = \sum_{l \in \kappa} P_k P_l \rho P_l$. By pairwise orthogonality in [@def-record-measurement], every cross-term $l \neq k$ vanishes via $P_k P_l = 0$; only $l = k$ survives, simplifying via $P_k^2 = P_k$ to $P_k \rho P_k$. Multiplying on the right by $P_k$ and using $P_k^2 = P_k$ a second time gives
-
-$$
-P_k\,\operatorname{unreadState}(P, \rho)\,P_k = (P_k \rho P_k) P_k = P_k \rho P_k^2 = P_k \rho P_k.
-$$
-
-Summing over all $k \in \kappa$ shows $\operatorname{unreadState}(P, \operatorname{unreadState}(P, \rho)) = \operatorname{unreadState}(P, \rho)$ for every $\rho$, establishing the composition identity by function extensionality. The full proof is checked by the Lean kernel.
+At branch $k$ of the second pass, orthogonality filters out every other branch from the first pass. Idempotence leaves this branch as it was, so $P_k\,\operatorname{unreadState}(P,\rho)\,P_k=P_k\rho P_k$. Add the branches back together and the same unread state returns. The full proof is checked by the Lean kernel.
 :::
 
 Which states $\rho$ pass through this pinching sieve completely unscathed ($\operatorname{unreadState}(P, \rho) = \rho$), with no coherence between branches of the record $P$? The next theorem provides an exact block-diagonal characterization.
@@ -98,15 +92,7 @@ $$
 :::
 
 ::: proof
-**($\Rightarrow$)**: Suppose $\rho = \operatorname{unreadState}(P, \rho)$. For any $k \neq l$, left-multiplying by $P_k$ yields $P_k \rho = P_k \rho P_k$ as in the proof of [@thm-pinching-idempotent]; right-multiplying by $P_l$ and applying orthogonality $P_k P_l = 0$ immediately gives $P_k \rho P_l = P_k \rho(P_k P_l) = 0$.
-
-**($\Leftarrow$)**: Conversely, assume $P_k \rho P_l = 0$ whenever $k \neq l$. Using completeness $I = \sum_{l \in \kappa} P_l$, expand $P_k \rho = P_k \rho I = \sum_{l \in \kappa} P_k \rho P_l$; every $l \neq k$ term vanishes, leaving $P_k \rho = P_k \rho P_k$. Summing over $k \in \kappa$ and invoking completeness once more yields
-
-$$
-\operatorname{unreadState}(P, \rho) = \sum_{k \in \kappa} P_k \rho P_k = \sum_{k \in \kappa} P_k \rho = \Bigl(\sum_{k \in \kappa} P_k\Bigr)\rho = \rho.
-$$
-
-The full proof is checked by the Lean kernel.
+The same orthogonality kills every term when the unread state is sandwiched between distinct projections $P_k$ and $P_l$. A fixed point therefore has zero cross-branch blocks. Conversely, completeness lets us insert $I=\sum_k P_k$ on both sides of $\rho$. If the cross-branch blocks vanish, the expansion leaves just $\sum_k P_k\rho P_k$, the unread state. The full proof is checked by the Lean kernel.
 :::
 
 [@thm-unread-fixed-iff] shows how a classical record emerges from quantum geometry: once a record measurement $P$ is chosen, the fixed points have no inter-branch coherence, $P_k \rho P_l = 0$ ($k \neq l$). The branch labels go into a classical ledger without interference, but a branch of rank greater than one can still retain internal quantum coherence. Refining the record to rank-one projections makes the unread state fully diagonal in the corresponding basis, leaving only classical probabilities.

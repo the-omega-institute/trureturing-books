@@ -78,13 +78,7 @@ $$
 :::
 
 ::: proof
-任取 $\rho \in M_n(\mathbb{C})$，先计算单侧左乘 $P_k \cdot \operatorname{unreadState}(P, \rho) = \sum_{l \in \kappa} P_k P_l \rho P_l$。由 [@def-record-measurement] 的两两正交性，一切 $l \neq k$ 的交叉项皆满足 $P_k P_l = 0$ 而归零；唯独 $l = k$ 项幸存，并由幂等性 $P_k^2 = P_k$ 化简为 $P_k \rho P_k$。再在右侧乘上 $P_k$ 并再次利用 $P_k^2 = P_k$，得
-
-$$
-P_k\,\operatorname{unreadState}(P, \rho)\,P_k = (P_k \rho P_k) P_k = P_k \rho P_k^2 = P_k \rho P_k.
-$$
-
-对全体 $k \in \kappa$ 求和，即证对一切 $\rho$ 均有 $\operatorname{unreadState}(P, \operatorname{unreadState}(P, \rho)) = \operatorname{unreadState}(P, \rho)$；由函数外延性即得复合等式。完整证明由 Lean 内核检查。
+第二遍筛到第 $k$ 支时，正交性滤掉第一遍留下的其余各支。幂等性让这一支原样留下，即 $P_k\,\operatorname{unreadState}(P,\rho)\,P_k=P_k\rho P_k$。把各支重新相加，就得到同一个未读态。完整证明由 Lean 内核检查。
 :::
 
 那么，究竟哪些状态 $\rho$ 能够毫发无损地穿过这道捏合筛网（即满足不动点方程 $\operatorname{unreadState}(P, \rho) = \rho$），在这套记录框架下不含跨分支相干？下面的充要条件给出了刀锋般精准的判据。
@@ -98,15 +92,7 @@ $$
 :::
 
 ::: proof
-**必要性（$\Rightarrow$）**：若 $\rho = \operatorname{unreadState}(P, \rho)$，对任意 $k \neq l$，如 [@thm-pinching-idempotent] 证明所示先左乘 $P_k$ 得 $P_k \rho = P_k \rho P_k$，再右乘 $P_l$ 并用正交性 $P_k P_l = 0$，立即得到 $P_k \rho P_l = P_k \rho (P_k P_l) = 0$。
-
-**充分性（$\Leftarrow$）**：反之，若对一切 $k \neq l$ 均有 $P_k \rho P_l = 0$，利用完备性 $I = \sum_{l \in \kappa} P_l$ 展开 $P_k \rho = P_k \rho I = \sum_{l \in \kappa} P_k \rho P_l$；求和号下所有 $l \neq k$ 项全为 $0$，仅剩 $P_k \rho = P_k \rho P_k$。再对 $k \in \kappa$ 求和并再次使用 $\sum_{k \in \kappa} P_k = I$，得
-
-$$
-\operatorname{unreadState}(P, \rho) = \sum_{k \in \kappa} P_k \rho P_k = \sum_{k \in \kappa} P_k \rho = \Bigl(\sum_{k \in \kappa} P_k\Bigr)\rho = \rho.
-$$
-
-完整证明由 Lean 内核检查。
+用同样的正交性把未读态夹在不同分支 $P_k$、$P_l$ 之间，每一项都归零，所以不动点的跨分支块也都为零。反过来，由完备性可在 $\rho$ 两侧插入 $I=\sum_k P_k$。如果跨分支块都为零，展开后只剩 $\sum_k P_k\rho P_k$，也就是未读态。完整证明由 Lean 内核检查。
 :::
 
 [@thm-unread-fixed-iff] 揭示了经典记录是怎样从量子几何中分娩出来的：一旦选定一套记录测量 $P$，不动点的跨分支相干块 $P_k \rho P_l$（$k \neq l$）就为零，分支标签可以记入互不干涉的经典账本。但秩大于一的分支内部仍可保留量子相干；若将记录细分为秩一投影，未读态才必在相应基下完全对角化，只留下经典概率。
