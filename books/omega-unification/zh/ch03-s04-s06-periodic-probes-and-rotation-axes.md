@@ -186,6 +186,24 @@ $$
 
 完整的居中泊松零点钟还能检验符号是否真的有用。如果 $A$ 在某个开区间为负，则固定正号产生的额外平均损失为 $4\mathbb E\max(0,-A(s\gamma))$。对每个固定 $s\ne0$，本节的兰道估计使各非零整数次谐波 $e^{ims\gamma}$ 的零点计数平均趋于零。由外尔判据，相位 $s\gamma$ 模 $2\pi$ 等分布；必有正权零点落入该区间，所以额外损失严格为正。有限零点表则可在一整段短钟差上只读到原点附近的正值。[兰道估计](#periodic-ou-projective-periodic-harmonics)
 
+### 零点编号与符号都被抹去后，总强度还能分辨哪个方向？ {#ou-broadband-current-readout}
+
+`MODEL` 在八个三位地址中，把少量概率沿 $0\to1\to2\to0$ 移动，同时在逆向各边减去同量。起点、终点的边际概率都没变，每对地址的余弦读数也一样。具体地，令联合概率 $P_{ij}$ 的左右边际都均匀，并取 $P_{ii}=1/64$、$P_{ij}+P_{ji}=1/32$（$i\ne j$）。边的方向差 $D_{ij}=P_{ij}-P_{ji}$ 在各顶点流入流出平衡。独立坐标为 $d=(D_{ij})_{1\le i<j\le7}$，共 21 个。每一坐标对应一个 $0\to i\to j\to0$ 的环，其余七条边由平衡条件确定；均匀分布附近允许这些坐标独立作小变动。
+
+把时刻标定为 $t_i=2^i-1$，$0\le i\le7$。在每个带号零点 $\gamma$ 上，观察者相干相加地址振幅 $A=\sum_{ij}P_{ij}e^{i(t_j-t_i)\gamma}=C+iB$。实部 $C$ 由上述对称权重确定。虚部为 $B=\sum_e d_e f_e$，其中环 $e=(i,j)$ 的响应为 $f_e(\gamma)=\sin(t_i\gamma)+\sin((t_j-t_i)\gamma)-\sin(t_j\gamma)$。转置 $P$ 使 $B$ 反号，逐点强度 $C^2+B^2$ 因而相同。现在允许仪器在同一次抽样上加入已标定的参考振幅，再对完整的居中、宽度 $1/2$ 的有符号泊松零点钟取平均强度。
+
+::: {.proposition #prop-ou-broadband-intensity title="恢复方向差所需的总强度读数" status="written-proof" proof="pf-ou-broadband-intensity" source="Omega Unification G.4, coherent reference intensities" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1560"}
+在上述模型中，采用预先固定的相干参考振幅，每次只读一个总强度。对全部可行 $d$ 作唯一恢复，所需读数的最小值为 21。
+:::
+
+::: {.proof #pf-ou-broadband-intensity}
+令 $G_{eh}=\mathbb E[f_e f_h]$。各正时差 $t_j-t_i=2^i(2^{j-i}-1)$ 互异，所以每个环有一项不出现在其他环中的非起点边频率。各 $f_e$ 线性无关。对任一非零实系数组合，所得三角多项式在某个开区间内非零。本节的兰道估计和外尔判据给出正零点模 $2\pi$ 等分布，且各正零点的泊松权重严格为正，故 $G$ 正定。[兰道估计](#periodic-ou-projective-periodic-harmonics)
+
+以 $-i\sum_e r_e f_e$ 为参考时，测得 $I_r=\mathbb EC^2+(d-r)^TG(d-r)$。每个 $i\sin(k\gamma)$ 都能由两个相反延时的振幅之差除以二实现。给信号与参考加同一时间偏移即可使所有延时非负。用标准基向量取 $r_1=e_1$，$r_j=e_1+e_j$（$2\le j\le21$）。若两组可行坐标 $d,d'$ 的读数相同，置 $\bar d=(d+d')/2$，$q=G(d-d')$。各读数之差给出 $(\bar d-r_j)^Tq=0$。减去第一式得 $q_j=0$（$j>1$）；又因 $|\bar d_1|\le1/32$，第一式给出 $q_1=0$，从而 $d=d'$。反过来，任何固定相干参考所得的强度都有同一二次项 $d^TGd$。少于 21 个读数时，在可行域内点取一个使各读数的一阶变化同时为零的非零方向。沿它作两个大小相等、方向相反的充分小位移，一次项都为零，二次项相同，于是无法区分两点。
+:::
+
+`CERT` 用前 2,469 个正零点及其在完整谱中的配对权重构造部分格拉姆矩阵，区间乔列斯基分解给出其最小特征值大于 $427801/4194304$。余项是半正定矩阵之和，故完整矩阵有 $\|G^{-1}\|_2<9.805$。此数约束从线性读数 $Gd$ 到方向差的误差放大。对上述原始强度，若两组可行模型的每个读数相差至多 $\epsilon$，同一差分方程给出 $\|d-d'\|_2\le45.31\epsilon$。[误差界推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432415218) · [区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432440446)
+
 ## G.4.2 从单一相位轴到任意标架旋转 {#periodic-ou-periodic-so3-extension}
 
 只比较一次与两次的读者可从[原生门字与恒速钟](#periodic-ou-native-orthogonal-turn-clock)入手，再用[旋量球上的直角判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)检验具体输入。若两条腿由不同观察者选轴，可查[轴分布的输运成本](#periodic-ou-axis-law-transport)。
