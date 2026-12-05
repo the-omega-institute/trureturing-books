@@ -541,37 +541,6 @@ $$
 
 **手工推导。** 把有限尺度的质量归一化 $A_k^+/k^{d+3}$ 乘以 $k(1-r_k)$，就得到发散尺度的归一化 $(1-r_k)A_k^+/k^{d+2}$。对每个固定的 $\lambda$，其系数为 $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$，随 $\lambda$ 趋于无穷而趋于 $bC_{\mathrm{tie}}T_3(\gamma)$。这里先对每个固定的 $\lambda$ 取截断阶极限，再令 $\lambda$ 趋于无穷。
 
-**对截断阶一致的格点误差。** 固定三个面指数 $\alpha,\beta,\gamma$。对整数 $k\ge1$ 和 $0\le r\le1$，令 $\lambda=k(1-r)$，并记
-
-$$
-H_k(r)=\frac1{k^3}\sum_{n_1+n_2+n_3+n_4=k}
-r^{n_4}\exp\!\left(\frac{\alpha n_1+\beta n_2+\gamma n_3}{k}\right),
-$$
-
-其中各计数是非负整数，约定 $0^0=1$。沿用上文的四面体概率平均 $T_4$，存在仅依赖三个固定指数的常数 $C\ge0$，使得
-
-$$
-(1+\lambda)\left|H_k(r)-\frac{T_4(-\lambda)}6\right|\le\frac Ck
-$$
-
-对所有上述 $k$ 和 $r$ 成立。 [第四间距的一致格点误差](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap.fourthGap_uniform_lattice_error)
-
-令 $z=(e^{\alpha/k},e^{\beta/k},e^{\gamma/k},r)$，并在四面体上记 $Z=\sum_i z_i x_i$。四个独立的速率一指数变量的加权和，其 $k$ 阶矩等于未归一化格点和乘 $k!$。把伽马径向变量与均匀单纯形分离后，同一个矩等于 $(k+3)!\int_T Z^k\,dx$。这给出原格点和的仿射幂积分表示，也允许权重重合及 $r=0$。 [Carl de Boor，*Divided Differences*（2005），式 (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
-
-作点态比较时，令 $t=\lambda x_4$、$u=Z-1$。第四个权重对 $u$ 的贡献恰为 $-t/k$。幂差界保留较大底数的衰减，对充分大的 $k$ 给出常数乘 $e^{-t/2}/k$ 的误差。端点估计把积分控制在 $1/(1+\lambda)$ 尺度，阶乘前因子也只增加同阶误差。这个格点界用于深度积分前的零谱参数处。
-
-**任意非负谱参数下的比较。** 令 $R_k(r,s)$ 为四个率 $r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k}$ 在谱参数 $s\ge0$ 处的 $k$ 阶正余项，于是 $R_k(r,0)/k^3=H_k(r)$。存在仅依赖三个面指数的常数 $C\ge0$，使得
-
-$$
-(1+\lambda)\left|
-(1+s)\frac{R_k(r,s)}{k^3}-\frac{T_4(-\lambda)}6
-\right|\le\frac Ck
-$$
-
-对所有 $k\ge1$、$r\in[0,1]$ 及 $s\ge0$ 都成立。 [对谱参数一致的误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error)
-
-取 $x=e^{\alpha/k}$，记 $U(n,s)$ 为删去 $x$ 后余下三个率的余项。由递推得到 $(1+sx)R_k(r,s)=R_k(r,0)-sU(k+1,s)$，并有 $0\le sU(k+1,s)\le U(k,0)$。三个率中仍含 $r$，其幂的有限几何和乘 $1+\lambda$ 后至多为 $3k$，所以加权后的三率修正项至多为常数乘 $k^2$。比值 $(1+s)/(1+sx)$ 有界，并且它与一的差在全部 $s$ 上统一受常数乘 $1/k$ 控制。结合零谱参数处的估计便得所述不等式。还原谱参数处的归一化余项时，误差保留一个因子 $1/(1+s)$。这一步只涉及四个率，后续还需接入固定尾部并完成深度积分。
-
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad

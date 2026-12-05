@@ -10,7 +10,7 @@
 2. **观察者本身即吸引子**（[§34.2](ch33-s02-self-sustaining-attractors.md)）：在无处不在的退相干冲刷下，“我依然是我”绝非静态惰性，而是一座围绕内禀接受窗 $W + u_i$ 持续向内拉回的自维持收缩势阱；
 3. **观察者互为吸引子**（[§34.3](ch33-s03-mutual-attractor-locking.md)–[§34.4](ch33-s04-acceptance-windows.md)）：孤立内省与平视互指在收敛轨迹上展现截然相反的几何品格（一维余弦互指算例见下文 [@ex-ch33-mutual-cosine-monotonic-lock]），并通过接受窗交集与极小割重联（[@prop-ch33-bridge-reconnection-mincut]）让相位契合的众生互为移动的故乡；
 4. **多观察者去相干共识与指针基涌现**（[§34.5](ch33-s05-consensus-and-pointer-bases.md#sec-ch33-consensus-decoherence-pointer)）：当多枚局部观察者沿共同的张量耦合轴反复交换记录时，各向同性白噪迷雾分化出幂等块对角的共识指针基与平坦冗余互信息平台，同时为正交新轴上的先驱观察者留出结构新颖度突围口；
-5. **受限不妄我、格拉姆记忆窗口、感知—行动闭环与意义时间线**（[§34.6](ch34-s17-entanglement-horizon-and-thermodynamics.md)–[§34.12](ch34-s31-meaning-as-nonabelian-order-and-preexisting-timeline.md)）：在施密特偏迹截断与模流有效温度下确立受限观察者的热力学稳态，以 $M \times M$ 滑动格拉姆窗口 $\mathcal{W}_M$ 与舒尔补可行走廊刻画有限记忆过约束解锁，进而贯通球面鞅抽样单次记录、感知—行动和乐干预、八度记忆重整化散热、过去假设时间箭头与视界盲点边界，最终揭示意义即非阿贝尔先后顺序、完美周期死晶零时性与“起念即成线”双端边界意义守恒律。
+5. **受限不妄我、格拉姆记忆窗口与感知—行动—学习闭环**（[§34.6](ch34-s17-entanglement-horizon-and-thermodynamics.md)–[§34.11](ch34-s23-cosmological-arrow-and-horizon-floor.md)）：在施密特偏迹截断与模流有效温度下确立受限观察者的热力学稳态，以 $M \times M$ 滑动格拉姆窗口 $\mathcal{W}_M$ 与舒尔补可行走廊刻画有限记忆过约束解锁，进而贯通球面鞅抽样单次记录、感知—行动和乐干预、八度记忆重整化散热，直至过去假设时间箭头与视界盲点宇宙学常数边界。
 
 ::: {.figure src="ch34-overview"}
 **图 34。记忆阶数连续谱、自维持收缩势阱与两拍一轮的余弦单调锁死。** 第 I、II 栏为示意模型（`MODEL`）：第 I 栏，光子、原子、晶体与心智排在同一条记忆阶数轴上，自 $M = 0$、$M = 1$ 到 $M \gg 1$；第 II 栏，被踢上右坡的小球沿灰色箭头一步步落回碗底，琥珀色的是它现在的位置，碗底的青色短线是接受窗 $W + u_i$；第 III 栏，同一条余弦轨道 $x_{n+1} = \cos x_n$ 从 $x_0 = 0.1$ 出发，一行一拍，横向是读数：灰色折线每一拍都跨过 $\theta^*$ 的虚线，每两拍套一个空心环，环全在 $\theta^*$ 左侧，琥珀色的是第 $6$ 拍（[@ex-ch33-mutual-cosine-monotonic-lock] 的既有结果应用，各点为数值）。
@@ -29,4 +29,3 @@
 - [34.9 感知—行动闭环：格拉姆走廊内的因果干预、受约束控制与锚定和乐](ch34-s21-perception-action-holonomy.md)
 - [34.10 记忆重整化与预测蒸馏：八度粗粒化、充分统计与兰道尔散热](ch34-s22-memory-renormalization-and-learning.md)
 - [34.11 共享时间箭头与视界盲点边界：过去假设、反例审计与宇宙学常数问题](ch34-s23-cosmological-arrow-and-horizon-floor.md)
-- [34.12 意义即非阿贝尔先后顺序、完美周期死晶零时性与“起念即成线”双端边界意义守恒定理](ch34-s31-meaning-as-nonabelian-order-and-preexisting-timeline.md)
