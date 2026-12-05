@@ -470,7 +470,7 @@ $$
 
 **若同一个隐藏脉冲可重复调用，观察者最终能读出多少路线信息？** 延续上述素数钟实验，等先验选定一条路线，所有调用均只开放终端通道。把两次不同调用所用脉冲是否来自同一条零点记录，作为实验条件。[单次点击与分箱](#prop-ou-native-prime-clock-click)
 
-::: {.proposition #prop-ou-native-pulse-persistence title="固定脉冲的最优判别率与重抽脉冲的九次点击" status="written-proof" proof="pf-ou-native-pulse-persistence" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Does repeating the same hidden prime-clock pulse reveal the route?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1647"}
+::: {.proposition #prop-ou-native-pulse-persistence title="固定脉冲的最优判别率与重抽脉冲的九次投影测量" status="written-proof" proof="pf-ou-native-pulse-persistence" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Does repeating the same hidden prime-clock pulse reveal the route?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1647"}
 从上述两万条带符号记录等概率选取一条，并在每次调用时复用其脉冲。即使允许任意有限次数的自适应调用，最优路线判别率也恰为 $11293/20000$，三次并行调用即可达到。若在每次调用前独立重抽一条记录，同一底数 $3$ 的终端投影重复九次，就首次使该投影的最优判别率超过这个上界。两种实验的单次调用分布相同。
 :::
 
