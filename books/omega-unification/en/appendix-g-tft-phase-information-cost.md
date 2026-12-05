@@ -834,3 +834,74 @@ $$
 The two strategies needed for the joint and single-bit objectives can use different inputs. To bound the single-bit score after one reset, grant the observer a flag indicating which of the two branches occurred. With probability $1/10$ both sides stayed, giving success at most one. With probability $9/10$ both changed independently to one of their respective three other labels. In the changed branch keep the right-side gate law fixed and write the left-side transition as $(4D_1-I_1)/3$, where $D_1$ is uniform independent resampling among the four left labels and $I_1$ is retention. Under $D_1$ the left bit is hidden even when the right-side sequence is given to the observer. For each fixed right label $b$ the average channel of $q\mapsto u_aq\bar u_b$ is independent of the left bit: the four $u_a$ form an orthonormal basis of the same real four-dimensional space, and the gate matrix is linear in $u_a$. Expanding the channel average in any such basis gives the same sum of matrix products. Independent left resampling applies this argument at each of the two calls, even with feedback. Thus success for the substituted $D_1$ experiment is $1/2$. Success under the substituted $I_1$ experiment is nonnegative, so affinity in the left transition bounds success for the changed branch by $(4(1/2)-0)/3=2/3$. The one-reset score is at most $1/10+(9/10)(2/3)=7/10$.
 
 To attain this bound prepare $\operatorname{vec}(K_{i,1})/2$ in place of $\operatorname{vec}(K_{i,i})/2$ and measure in the same sixteen-vector basis. The right report is the ray of $u_d\bar u_b$, which is $1$ exactly when $d=b$ and imaginary otherwise. It reveals the branch perfectly. The left report is still the target when the gate stayed and is uniform on its three nontarget rays when both changed. For the stayed branch assign $j$ to $+1$ and $k$ to $-1$. For the changed branch use the reversed assignment $k,1$ to $+1$ and $j,i$ to $-1$. The conditional success is one in the first branch and $2/3$ in the second for either true bit. With independent draws the left report is uniform, independently of the right report, and balanced assignments (including $1,i$ in the stayed branch) give $1/2$. With retained gates this scheme is exact. Substitution in the two branches of the kernel identity yields $T_r$ at every $r$, including zero, and also attains it in each parity block.
+
+## Hidden reset counts and the complete two-query spectrum {#ou-native-reversal-spectral-mixtures}
+
+`MODEL / ARGUED` In the preceding two-call experiment, let $R$ be a nonnegative integer-valued random variable with any known probability law independent of the parity pair, initial gate and apparatus. The observer need not know its realized value. Define the two spectral moments
+
+$$
+x=\mathbb E[5^{-R}],\qquad y=\mathbb E[(-1/5)^R].
+$$
+
+The optimal equal-prior probabilities of guessing both bits and of guessing a specified bit are respectively
+
+$$
+S=\frac14+\frac34x,\qquad T=\frac12+\frac{3x-y}{4}.
+$$
+
+Revealing $R$ cannot improve these scores. Indeed, conditioning on $R$ bounds them by the averages of the fixed-count optima. For the joint score, retain the two-payload input $\operatorname{vec}(K_{i,i})/2$. When both measured rays lie in $\{j,k\}$, assign each its corresponding bit. When exactly one lies in $\{j,k\}$, reverse the bit assigned to that ray and guess the other bit fairly. When neither does, guess both fairly and independently. With retained gates this reads both bits exactly. For one reset, the target-target outcome contributes $1/10$ to success. Among the nine pairs of nontarget rays, one has both rays in $\{j,k\}$ and gives an incorrect answer, four have exactly one such ray and succeed with conditional probability $1/2$, and four have neither and succeed with probability $1/4$. This gives $1/10+2/10+1/10=2/5$. The independent uniform channel draws again give $1/4$ in each block. Thus one rule simultaneously attains all fixed-count bounds in every block. For the specified-bit score, the right-side marker in the preceding construction already reads the stay/change branch, and the same rule works at $I,P,D$. Both rules therefore attain the conditional-average bounds even if the count is hidden.
+
+### A sufficient classical measurement for arbitrary two-query strategies
+
+Introduce $A=\mathbf 1\mathbf 1^t/4$ and $C=I_4-A$ on the four labels of either sign class. The block transition matrix, averaged over $R$, is
+
+$$
+Q=A\otimes A+xC\otimes C+y(A\otimes C+C\otimes A).
+$$
+
+For each fixed initial gate, let $L$ count the sides on which its successor differs, so $L\in\{0,1,2\}$. The numbers of successors with these three values are $1,6,9$. The entry of $Q$ at each such successor is respectively $(1+9x+6y)/16$, $(1-3x+2y)/16$, and $(1+x-2y)/16$. Consequently the law of $L$ is
+
+$$
+q(x,y)=\frac1{16}(1+9x+6y,\ 6(1-3x+2y),\ 9(1+x-2y)).
+$$
+
+Conditional on the initial gate and $L$, the successor is uniform over its corresponding class. The law of the initial gate and hidden parity pair is independent of $L$ and of the reset-count law, provided the two candidate experiments have the same prior and uniform initialization within each block. Thus one may generate their entire gate sequence from $L$ by a common randomized map. For comparison of any two reset-count laws, every strategy's record is a further common randomized map of that sequence. Its total variation distance is bounded by the total variation of $q$ under the two candidates.
+
+This bound is sharp for every pair of reset laws, without knowing the hidden parity. Prepare $\operatorname{vec}(K_{1,1})/2$ on the two payloads and measure the displaced coordinate rays. The two factors of the measured ray are those of $u_c\bar u_a$ and $u_d\bar u_b$. By the earlier quotient calculation, each is the ray of $1$ exactly when the corresponding label is unchanged. Counting the nonidentity rays reads $L$ exactly. In particular the maximum total variation distance over all two-call strategies is
+
+$$
+\frac{|9\Delta x+6\Delta y|+6|-3\Delta x+2\Delta y|+9|\Delta x-2\Delta y|}{32}.
+$$
+
+With equal prior probabilities for the two laws, the optimal binary decision has success one half plus half this distance. The TV expression vanishes exactly when $\Delta x=\Delta y=0$, so the two moments are complete invariants for two-call observations of the reset-law experiment. For repeated independent trials, the same measurement gives the full sufficient statistic on each trial: the change-count distribution can simulate the observed transcript of any other strategy for any fixed sequence of measured $L$ values by the common conditional gate law. The optimum scores above also recover $x=4(S-1/4)/3$ and $y=3x-4(T-1/2)$. Alternatively, the measured probabilities $q_0,q_1$ give $x=(8q_0-4q_1+1)/9$ and $y=(4q_0+2q_1-1)/3$ after solving the two linear equations.
+
+### Exactly realizable spectra
+
+Put $a=(x+y)/2$, $b=(x-y)/2$. These are the respective weighted masses of even and odd counts. The feasible region is the triangle
+
+$$
+a\ge0,\qquad b\ge0,\qquad a+5b\le1,
+$$
+
+with its origin removed. Each finite even count contributes at most one to its weighted mass, and each odd count contributes at most $1/5$, proving necessity. Since $5^{-R}>0$ almost surely, $a+b>0$. For sufficiency, along the even axis all values $0<a\le1$ are convex combinations of two adjacent terms of $1,5^{-2},5^{-4},\ldots$. Along the odd axis use $5^{-1},5^{-3},\ldots$. For $a,b>0$, put probability $a$ on count zero and probability $1-a$ on odd counts. The required conditional odd moment $b/(1-a)$ is in $(0,1/5]$, so two adjacent odd counts suffice. Thus every feasible spectrum has a representative on at most three counts. Equality $a+5b=1$ holds exactly when all mass lies on counts zero and one. The missing vertex $(0,0)$ belongs to the closure and corresponds to the independently redrawn gate experiment. The two-call process cannot generally resolve the full distribution inside one equivalence class.
+
+### Two positive spectral readouts at the classical zeros
+
+Normalize the fixed-count success excesses by $j_r=4(S_r-1/4)/3$ and $h_r=2(T_r-1/2)$. Then $j_r=5^{-r}$ and $h_r=(3/2)5^{-r}-(1/2)(-1/5)^r$. With $K_t(\theta)=(1-t^2)/(1-2t\cos\theta+t^2)$, their symmetric Fourier series give
+
+$$
+W_J=K_{1/5},\qquad W_T=\tfrac32K_{1/5}-\tfrac12K_{-1/5}.
+$$
+
+Both kernels have circle mean one and are strictly positive: $K_{1/5}/K_{-1/5}\ge4/9$ for every angle. The [normalized return kernel](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-reversal-return-landau-law) is the exact linear combination $(9W_J-4W_T)/5$. Thus the optimal query scores recover both spectral components in the return law.
+
+Under the [frozen classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), for a fixed prime $p$ and $u=1/(5\sqrt p)$, the two centered height-normalized sums over positive zero ordinates with multiplicity satisfy
+
+$$
+\begin{aligned}
+\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(W_J(\gamma\log p)-1)&=-\frac{\log p}{\pi}\frac{u}{1-u},\\
+\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(W_T(\gamma\log p)-1)&=-\frac{\log p}{\pi}\frac{u(2+u)}{1-u^2}.
+\end{aligned}
+$$
+
+To take these limits, truncate the Fourier sums at $L=\lceil2\log\log Y/\log5\rceil$. Both coefficient sequences have magnitudes bounded by $2\cdot5^{-r}$, so the centered tail after division by $Y$ is $O(5^{-L}\log Y)$ from $N(Y)=O(Y\log Y)$. For each retained frequency $p^r$ the height-normalized cosine main term is $-\log(p)/(2\pi p^{r/2})$. The uniform Landau estimate used for the return kernel gives a total error tending to zero since $p^L$ is bounded by a fixed power of $\log Y$. Summing the two geometric series gives the limits. Their same linear combination reproduces the earlier return-law limit.
