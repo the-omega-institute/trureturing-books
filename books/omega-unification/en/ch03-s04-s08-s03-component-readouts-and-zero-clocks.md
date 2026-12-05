@@ -781,12 +781,12 @@ Since $x^2-y^2\equiv1\pmod2$, vanishing of the imaginary sum gives $\sum s\equiv
 The full proof is checked by the Lean kernel.
 :::
 
-::: {.proposition #prop-ou-uniform-fourth-circle title="Conjugation-symmetric tables attaining all four harmonics" status="written-proof" proof="pf-ou-uniform-fourth-circle" source="Issue #6142, comment 7435175145" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1590"}
+::: {.proposition #prop-ou-uniform-fourth-circle title="Conjugation-symmetric tables attaining all four harmonics" lean="D5/S3/Arith/Congruence/RationalTangentFourMoments/Attainment.four_harmonics_attained"}
 Every positive multiple $N$ of $2304$ admits a list of $N$ rational unit-circle points invariant as a multiset under complex conjugation, with equal multiplicities at each phase and its conjugate, satisfying $\sum_{j=1}^N z_j^k=0$ simultaneously for $1\le k\le4$.
 :::
 
 ::: {.proof #pf-ou-uniform-fourth-circle}
-For attainment, assign the count shown to each individual point in a conjugate pair. Conjugation cancels the imaginary parts through order four. Successive multiplication by $(a+ib)(x+iy)=(ax-by)+i(ay+bx)$ and summation using the table give the real sums $(2304,0,0,0,0)$ at orders zero through four. Repeating the table yields every permitted length. [Exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435175145)
+At radius five the Lean witness assigns the listed positive counts to ten points, with the same count for each member of a conjugate pair. Divide the integer coordinates by five and repeat each phase according to its count. The zeroth sum is 2304. The two weighted integer power numerators vanish at each order from one through four. For uniform sampling the corresponding numerator is divided by the number of entries times $5^k$. Multiplying every count by the same positive integer gives the construction for all positive multiples of 2304.
 
 | Phase | Count per point |
 | --- | ---: |
@@ -796,6 +796,8 @@ For attainment, assign the count shown to each individual point in a conjugate p
 | $(3\pm4i)/5$ | $300$ |
 | $(-3\pm4i)/5$ | $225$ |
 | $(-4\pm3i)/5$ | $100$ |
+
+The full proof is checked by the Lean kernel.
 :::
 
 Thus if each of the 64 equally likely Klein64 addresses is read as a rational planar unit rotor, the real fourth-harmonic reading always survives averaging. For least common coordinate denominator $D$, its absolute mean is at least $D^{-4}$. Indeed $D$ is odd and the integer $D^4\sum_j\operatorname{Re}(z_j^4)$ equals $64$ modulo $128$. With unrestricted denominators, rotate two squares by conjugate rational phases and repeat every point eight times. As the rotation angle tends to $\pi/8$, the fourth moment approaches zero. [Finite-resolution readout](https://github.com/the-omega-institute/trureturing-requests/issues/1590#issuecomment-7435251770) Applying this to a bilateral gate requires specifying the map from the gate to the measured phase.
