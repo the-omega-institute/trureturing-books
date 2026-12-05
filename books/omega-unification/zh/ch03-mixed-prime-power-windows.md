@@ -336,6 +336,24 @@ $$
 对无外部参考的复信号，还可以连续改变输入相位。令 $C(q)=|\sum q_i^2|/\sum|q_i|^2$。将复四元数向量化为两个内部二能级因子，其两个约化 Bloch 向量的长度同为 $\sqrt{1-C(q)^2}$。首阶的输出差是作用在两个因子上的两项之和，迹范数等于两项 Bloch 响应长度中的较大者。因此在给定 $C$ 下调整输入方向，最优首阶系数为 $\sqrt{1-C^2}\max_{p,i}|\lambda_{p,i}|/8$，后一因子约为 $0.02259855$。实射影方向满足 $C=1$。 [实信号证书与复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/f189c91918cc9104c874edad4ec89314f0e7eb64/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/real-query-moments.md)
 :::
 
+**把探针限制在稳定子码内，要付出多少判别能力？** 沿用上述两只平滑素数钟的实验。等先验下，用一次普通信道调用判别一步与固定的 $d\ge2$ 步，允许外部参考。以 $C$ 表示猜中率超过 $1/2$ 的部分乘以 $N(H)/H$ 后，先取 $H\to\infty$ 再取 $M\to\infty$ 的最优系数。支撑限制施加在探针的信号约化态上。两边分别取恒等与三个按特征值递增排列的纯四元数轴，标为 $0,1,2,3$。以 $g=4i+j$ 标记双侧 Pauli 算子 $P_g$，相乘在忽略相位后对应逐位异或 $\oplus$。由前面的边缘特征值，权重为 $w_{4i+j}=(\lambda_{2,i}+\lambda_{3,j})/16$。
+
+::: {.proposition #prop-ou-stabilizer-reference-optima title="两类稳定子支撑的首阶优势" status="written-proof" proof="pf-ou-stabilizer-reference-optima" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Optimizing quantum reference states in stabilizer supports" request="https://github.com/the-omega-institute/trureturing-requests/issues/1640"}
+允许探针占据某一非恒等 $P_h$ 的二维特征空间时，$C$ 的最大值介于 $0.02784147550007779$ 与 $0.02784147550007781$ 之间，唯一获胜的标签为 $h=4$，两个特征空间均可达。允许的支撑改为一个两量子位稳定子态的三维正交补时，最优系数 $C_3$ 满足
+$$
+0.02866521633<C_3<0.02866521802 .
+$$
+在十五个极大对易 Pauli 标签群中，只有 $L=\{0,1,4,5\}$ 达到此范围。该群四个共同特征态中任取一个删去，最优值相同，其余十四个群的系数均小于 $0.0284280$。
+:::
+
+::: {.proof #pf-ou-stabilizer-reference-optima}
+设 $\psi_\rho$ 为信号态 $\rho$ 的纯化。判别系数是带符号输出 $\sum_g w_g (P_g\otimes I)|\psi_\rho\rangle\langle\psi_\rho|(P_g^*\otimes I)$ 的迹范数除以四。它对 $\rho$ 是凹函数。纯化一个态的混合时，可把分支标记保留在参考中，测量此标记并按分支选用测量，至少达到各分支系数的加权平均。任何两种纯化都由参考上的等距变换联系。Pauli 共轭不改变这个系数。在给定 $P_h$ 的特征空间内对全部与它对易的 Pauli 共轭取平均，得到归一化投影，故该投影最优。此时 $g$ 和 $g\oplus h$ 的输出同线，不同配对的输出相互正交。每个特征空间的系数恰为 $\frac14\sum_{\{g,g\oplus h\}}|w_g+w_{g\oplus h}|$，每对只算一次。区间计算枚举十五个 $h$，给出第一项结论。
+
+三维情形在固定的 $L$ 上平均，使约化态在共同特征基中对角化，且保留已选的支撑。Pauli 平移可交换任意指定的缺失特征态与平凡特征标。设 $u,v$ 为 $L$ 中最小的两个非零标签，按 $0,u,v,u\oplus v$ 排列群元素。删去平凡特征标，余下三项权重 $p_i$ 之和为一。写 $D_p=\operatorname{diag}(\sqrt{p_i})$。对每个陪集 $c+L$，令 $(H_c)_{ij}=\sum_{\ell\in L}w_{c\oplus\ell}\chi_i(\ell)\chi_j(\ell)$，其中 $\chi_i$ 为三个保留的特征标。每个陪集把这三条信号基矢送到同一组平移后的标签，不同陪集在带参考的输出中占据正交空间。故系数为 $\frac14\sum_c\|D_p H_c D_p\|_1$。
+
+任选各项为正的试探概率 $\pi$，置 $Y_c=D_\pi^{-1}|D_\pi H_cD_\pi|D_\pi^{-1}$，则 $Y_c\pm H_c$ 均半正定。分别在 $D_p H_c D_p$ 的正、负谱子空间取迹，任意 $p$ 的系数均不超过 $\frac14\max_i\sum_c(Y_c)_{ii}$。直接取 $p=\pi$ 给出下界。对 $L=\{0,1,4,5\}$，将三个非平凡特征标按二进制掩码 $1,2,3$ 排列，取 $\pi=(17508077,35123372,47368551)/10^8$。证书逐个包围四个三阶块的特征值与谱投影，再对其余十四个群分别检验上界，即得陈述中的严格不等式。三维参考可纯化这里用到的全部探针。[原始证明与区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f4166d71357207c1c65399a4b6834f7d2ab14e1e/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/stabilizer-reference-optima.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
