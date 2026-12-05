@@ -8,7 +8,7 @@
 
 ## 同一个方阵的另一种排法
 
-**按左右指标排（手工推导）。** 记 $\mathsf K_{aa'}=\operatorname{Tr}(\tau L_aR_{a'})$，$a,a'\in\{i,j,k\}$，排成 $3\times3$ 实矩阵 $\mathsf K$：行是左指标，列是右指标。它就是 J.5 结论 9 第 5 条的 $\zeta^{LR}$。九个 $L_aR_{a'}$ 就是九个 $\pm P_{b,k}$（「九个矩阵的方阵」第 4 条），所以
+**按左右指标排（手工推导）。** 记 $\mathsf K_{aa'}=\operatorname{Tr}(\tau L_aR_{a'})$，$a,a'\in\{i,j,k\}$，排成 $3\times3$ 实矩阵 $\mathsf K$：行是左指标，列是右指标。它就是 J.5 结论 9 第 5 条的 $\zeta^{LR}$。$\mathrm iL_a$ 与 $-\mathrm iR_a$ 是两组互相交换的泡利矩阵，所以 $\mathsf K$ 不差任何符号地就是两个旋量的关联矩阵；纠缠与贝尔读数见 [J.5.12](appendix-j-s05-s12-klein64-two-spinors.md#sec-klein64-two-spinors)。九个 $L_aR_{a'}$ 就是九个 $\pm P_{b,k}$（「九个矩阵的方阵」第 4 条），所以
 
 $$
 \tau=\tfrac14\Bigl(I+\sum_{a,a'\in\{i,j,k\}}\mathsf K_{aa'}L_aR_{a'}\Bigr),

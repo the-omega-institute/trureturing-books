@@ -971,7 +971,7 @@ If the observed moments must also certify the bound $R\le B$ against all unrestr
 
 ### Distinguishing shared from independent counts on a prime clock
 
-When the observer queries only the initial and terminal gates across $k$ intervals, the normalized optimal joint score for shared $R$ is $M_k$, whereas independent counts of the same law at each interval give $M_1^k$. The corresponding endpoint kernels are $\mathbb E[P^{kR}]$ and $(\mathbb E[P^R])^k$. These scores use two endpoints even when intermediate calls are made and their outputs discarded. In particular $M_2-M_1^2=\operatorname{Var}(5^{-R})$, so three calls distinguish their exact population statistics whenever the count law is nonconstant. For any fixed damping $\lambda\in(0,1)$, the corresponding positive mean-one spectral densities are
+When the observer queries only the initial and terminal gates across $k$ intervals, the normalized optimal joint score for shared $R$ is $M_k$, whereas independent counts of the same law at each interval give $M_1^k$. The corresponding endpoint kernels are $\mathbb E[P^{kR}]$ and $(\mathbb E[P^R])^k$. These scores use two endpoints even when intermediate calls are made and their outputs discarded. For recovery using all intermediate outputs, see [successive reversal calls](appendix-g-finite-trigram-channel-moments.md#ou-native-three-call-parity-recovery). In particular $M_2-M_1^2=\operatorname{Var}(5^{-R})$, so three calls distinguish their exact population statistics whenever the count law is nonconstant. For any fixed damping $\lambda\in(0,1)$, the corresponding positive mean-one spectral densities are
 
 $$
 W_{\rm shared}(\theta)=\mathbb E[K_{\lambda 5^{-R}}(\theta)],\qquad W_{\rm independent}(\theta)=K_{\lambda M_1}(\theta).
