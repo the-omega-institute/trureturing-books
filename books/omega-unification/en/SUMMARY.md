@@ -49,6 +49,7 @@
     - [What can a history of three cuts detect?](ch15-s05-s02-prime-octant-records.md)
     - [Spin(n) Minimum Arcs, Clifford Lift Signs, and Sharp Probe Calibration](ch15-s05-s03-spin-minimizing-arc-signs.md)
     - [Spin(7) Six-Bit Gate Addresses, Native Operator Obstruction, and Sharp Read Counts](ch15-s05-s04-spin7-gate-address.md)
+    - [Two-Batch Parity Reads: Two Lies, All-Dimension Bounds, and Boolean Separation](ch15-s05-s05-two-stage-parity-search.md)
 
 # Coda and Appendices
 

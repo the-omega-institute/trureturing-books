@@ -49,6 +49,7 @@
     - [三个切面的观测历史能辨认什么？](ch15-s05-s02-prime-octant-records.md)
     - [Spin(n) 极小圆弧、Clifford 提升符号与尖锐探针标定](ch15-s05-s03-spin-minimizing-arc-signs.md)
     - [Spin(7) 六位门址编码、原生算子阻碍与尖锐读出次数](ch15-s05-s04-spin7-gate-address.md)
+    - [两批次奇偶读数：两次谎报、全维界与 Boolean 分离](ch15-s05-s05-two-stage-parity-search.md)
 
 # 终章与附录
 
