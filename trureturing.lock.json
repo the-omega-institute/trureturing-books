@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0400a316c14cdef6b9efd756f2ddab9d91cbbd1e",
-  "pinned_at": "2026-12-05T09:25:17Z",
+  "commit": "94adb593cac308ad41076ac1c23b515502ad10e1",
+  "pinned_at": "2026-12-05T09:55:33Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -27,7 +27,12 @@
       "kind": "theorem",
       "statement_id": "sha256:a365beeb85e26bb1c7b6ee52d6535048e4a071ee4f0d1e0dfe3e1a3f4a0f81ef",
       "line": 13,
-      "signature": "theorem golden_ratio_spec : Real.goldenRatio = (1 + Real.sqrt 5) / 2 ∧ Real.goldenRatio ^ 2 = Real.goldenRatio + 1 ∧ 1 - Real.goldenRatio = -(1 / Real.goldenRatio)"
+      "signature": "theorem golden_ratio_spec : Real.goldenRatio = (1 + Real.sqrt 5) / 2 ∧ Real.goldenRatio ^ 2 = Real.goldenRatio + 1 ∧ 1 - Real.goldenRatio = -(1 / Real.goldenRatio)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Carrier/Norm.norm": {
       "module": "D5/S0/Carrier/Norm",
@@ -2628,7 +2633,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapFixedTail",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanTwoGapFixedTail.twoGapSplitting_fixedTail_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:67488ba0d3e8ce63f417d6887ae9430190be1938499d6afe716a0a0631efd0cc",
+      "statement_id": "sha256:a95fc1794d7708e67e9b085715043e06a1ca8cb6054bc4e44658c0f155c98b32",
       "line": 481,
       "signature": "theorem twoGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
       "axioms": [
@@ -34809,6 +34814,45 @@
       "statement_id": "sha256:e38f434247e7c71f6f490b6b3df8d71a588a0559577dcf4833436ecc10dcad77",
       "line": 191,
       "signature": "theorem monotone_tail_quadratic_depth_cubic_mass {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1 / 2) : ∃ A : ℝ → ℝ, Monotone A ∧ (∀ t ≥ 1, 0 ≤ A t) ∧ (∀ t ∉ Icc (2 - s) (2 + s), A t = t) ∧ Integrable (fun t => (A t - t) / t ^ 2) ∧ let Q"
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods.actualTrace_normalized_eq_spectral": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonClockPeriods.actualTrace_normalized_eq_spectral",
+      "kind": "theorem",
+      "statement_id": "sha256:8e7ce36bd46aa99a62cc07f1cfa2cd45fb20a5889c9487c39fdb658bd102d551",
+      "line": 212,
+      "signature": "theorem actualTrace_normalized_eq_spectral (η s : ℝ) : actualTrace η s / actualTrace η 0 = ∑' i : ℕ, (actualWeight η i / (∑' j : ℕ, actualWeight η j)) * Real.cos (actualFrequency i * s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods.actualTrace_periodic_iff": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonClockPeriods.actualTrace_periodic_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8e7ce36bd46aa99a62cc07f1cfa2cd45fb20a5889c9487c39fdb658bd102d551",
+      "line": 161,
+      "signature": "theorem actualTrace_periodic_iff {η T : ℝ} (hη : 0 < η) : Function.Periodic (actualTrace η) T ↔ T = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods.actualTrace_strict_visibility": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonClockPeriods.actualTrace_strict_visibility",
+      "kind": "theorem",
+      "statement_id": "sha256:8e7ce36bd46aa99a62cc07f1cfa2cd45fb20a5889c9487c39fdb658bd102d551",
+      "line": 224,
+      "signature": "theorem actualTrace_strict_visibility {η s : ℝ} (hη : 0 < η) (hs : s ≠ 0) : |actualTrace η s / actualTrace η 0| < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonPrimePowers.classify": {
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonPrimePowers",
