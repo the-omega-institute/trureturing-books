@@ -335,6 +335,7 @@
     - [J.3.2 Three-dimensional integer tight frames and seven-slot rational projections](appendix-j-s03-s02-ternary-integer-tight-frames.md)
   - [J.4 Mixed frames: after realignment, one beat on sixty-four slots](appendix-j-s04-klein64-mixed-frames.md)
   - [J.5 The Beat behind the Two-Sheet Channel: Two Sheets, Twenty-Four Vertices and One Threshold](appendix-j-s05-klein64-two-sheet-beat.md)
+    - [J.5.1 Fluctuations between the two ends: a random walk in a channel](appendix-j-s05-s01-klein64-channel-random-walk.md)
   - [J.6 Reversing independently depolarized cube vertices](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 Sampling preparation ranks in the disk and the ellipse](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 Exact success rates for heralded cube conversions](appendix-j-s08-heralded-cube-conversions.md)
