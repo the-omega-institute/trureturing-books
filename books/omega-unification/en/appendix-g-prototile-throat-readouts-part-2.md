@@ -39,15 +39,3 @@ $$\cos A\cos B\cos(A+B)=\tfrac14[1+\cos(2A)+\cos(2B)+\cos(2A+2B)].$$
 `ARGUED` The constant term comes from the integer identity $14\cdot65=910$. The three single clocks, each product of two clocks, and the nonconstant terms on the right have fixed frequency arguments that are not prime powers. For the pairs, product-to-sum gives the three ratios above one as $65/14,65,14$. The [frozen classical RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [sharp cutoff bound in Appendix C](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) give mean $O(L)$ for these terms, with $L=\log(T)/T$.
 
 With one shared ordinate the mean product is therefore $1/4+O(L)$, and the best three-trial probability of identifying step parity tends to $113/216$. If only two clocks share an ordinate and the third is independent, the advantage over chance is $O(L^2)$. With three independent ordinates it is $O(L^3)$. `CERT` For this optimal marker an interval calculation using the first 100,000 positive tabulated ordinates gives success about $0.52314850$ when all share one ordinate. Each of the three pair-only arrangements gives success within $3\times10^{-9}$ of $1/2$. For these addresses and this sampling law, every single visibility mean and every mean of a pair product tends to zero as $T$ grows, while the shared triple product has limiting mean $1/4$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7424862106)
-
-<a id="mirror-arc-qomega-clock-reference-centering"></a>
-
-**MODEL · Where should the observer place a time reference to remove the [refresh background](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426651946)?** Allow each route to subtract the same calibrated delay $g$ using its own sampled ordinate. The original exposures are $x,y$ with $\delta=x-y>0$. Setting $g=y$ makes the second phase exactly zero, so the cross deficit is $1-\phi(\delta)$ for any coupling of the two heights. The control requires access to each route's ordinate during phase accumulation.
-
-Move the reference to $g=y+t\delta$, $0\le t\le1$. Refresh independently with probability $q$ and otherwise share a signed height. For the book's zero-centered full Poisson law at width $1/2$, the increase over $1-\phi(\delta)$ is
-
-$$
-\frac{q\delta}{4Z}\,[-t\log t-(1-t)\log(1-t)]+o(\delta)
-$$
-
-with natural logarithms and $0\log0=0$. Applying the explicit formula to the two residual delays adds their leading logarithmic and linear terms according to the two lengths, leaving the displayed splitting correction. For $q>0$ the order-$\delta$ coefficient is largest at the midpoint, and the correction vanishes exactly at either end. For $q=0$ the correction vanishes throughout. For a fixed signed height law symmetric about zero with a finite positive second moment, the deficit divided by $1-\phi(\delta)$ tends instead to $1-2qt(1-t)$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426704044)

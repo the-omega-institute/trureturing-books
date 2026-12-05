@@ -39,15 +39,3 @@ $$\cos A\cos B\cos(A+B)=\tfrac14[1+\cos(2A)+\cos(2B)+\cos(2A+2B)].$$
 `ARGUED` 常数项来自整数恒等式 $14\cdot65=910$。三个单钟、任意两个钟的乘积，以及上式右侧的非恒定项，其固定频率都对应非素数幂。对两个钟用积化和差即可核对，包括比值 $65/14,65,14$。[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 与[附录 C 的尖截断估计](appendix-c.md#尖截断的陆道和) 把这些平均值约束为 $O(L)$，其中 $L=\log(T)/T$。
 
 因此三钟全部共用纵坐标时，乘积平均为 $1/4+O(L)$，三次检测判断正交步数奇偶的最佳正确率趋于 $113/216$。两钟共用同一样本、第三钟独立重抽时，超出随机猜测的优势为 $O(L^2)$；三个钟各自独立时为 $O(L^3)$。`CERT` 用上述最优标记及前十万个正零点纵坐标做区间复算，三钟共用的正确率约为 $0.52314850$，只有两钟共用的三种方式均距 $1/2$ 不到 $3\times10^{-9}$。对这三个地址和上述抽样律，随 $T$ 增大，每个单钟可见度的均值和每对钟的乘积均值都趋于零，三钟共用样本的乘积均值却趋于 $1/4$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7424862106)
-
-<a id="mirror-arc-qomega-clock-reference-centering"></a>
-
-**模型 · 在何处设定时间零点，可以消去[换钟造成的背景](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426651946)？** 允许观察者在两条路径上各自使用该路抽到的纵坐标，减去同一个已标定的参考时延 $g$。两路原有时延为 $x,y$，差为 $\delta=x-y>0$。若取 $g=y$，第二路的相位恒为零，交叉余弦亏损便精确等于 $1-\phi(\delta)$，两次抽样间可以有任意相关。实现这项控制需要每路在相位积累时都能调用自己的纵坐标。
-
-把参考时延连续移到 $g=y+t\delta$，$0\le t\le1$。以概率 $q$ 独立换钟，其余比较共用同一带号高度。对于书中以零为中心、宽度 $1/2$ 的全谱泊松律，亏损相对 $1-\phi(\delta)$ 增加
-
-$$
-\frac{q\delta}{4Z}\,[-t\log t-(1-t)\log(1-t)]+o(\delta)
-$$
-
-（自然对数，约定 $0\log0=0$）。将显式公式分别用到两个剩余时延，$\delta\log(1/\delta)$ 和线性项均按两段长度相加，留下上述分割项。当 $q>0$ 时，关于 $t$ 的这一阶系数在中点最大，两端的修正精确归零。$q=0$ 时各处修正均为零。若固定的带号高度律关于零对称，且有有限非零二阶矩，移动后的亏损与 $1-\phi(\delta)$ 之比趋于 $1-2qt(1-t)$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426704044)
