@@ -45,7 +45,7 @@ $$
 C_\phi=C_0\,\operatorname{sgn}(\cos\psi)\left(1-\frac{4D^2}{\pi^2}\right).
 $$
 
-In particular $C_\phi=0$ at $D=\pi/2$. The prime-to-continuum proof is uniform in the offsets because the number of sign changes and the bound on endpoint atoms in each unit log interval stay the same.
+In particular $C_\phi=0$ at $D=\pi/2$. The prime-to-continuum proof is uniform in the offsets because the bounds on sign changes and endpoint atom weights in each unit log interval are independent of the offsets.
 
 Translating the sign functions multiplies their Fourier coefficients at $v_j$ by $e^{iv_j\phi_j}$. In the product of the three Fejér approximants, Haar integration keeps $v=ku$ only. The odd-frequency condition gives zero if some $u_j$ is even. For all-odd $u$, the $|k|^{-3}$ bound permits removal of the Fejér factors. Pairing positive and negative multiples gives
 
