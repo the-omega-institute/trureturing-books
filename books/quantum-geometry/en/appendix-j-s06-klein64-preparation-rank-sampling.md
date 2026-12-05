@@ -1,0 +1,82 @@
+# J.6 Sampling preparation ranks in the disk and the ellipse {#sec-klein64-preparation-rank-sampling}
+
+Each step of the two-sheet channel multiplies the coherence coordinate by the retention factor and reverses the difference in sheet weights. We can choose a grid in the input disk and send its points to the output ellipse, or place the grid directly on the ellipse. At retention $1/2$, the first procedure gives a limiting rank-two fraction of $1/3$. The second gives $5/12$ after one step and $17/24$ after two. The two counts below specify which points carry equal weight. [The channel formula in §39.11.3](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3)
+
+## Reading the preparation rank from the radial deficit {#sec-klein64-rank-predicate}
+
+Write the two-sheet marginal as $S(x,z)=\tfrac12\begin{pmatrix}1+z&x\\x&1-z\end{pmatrix}$. Take a rational retention factor $0<r\le1$ and an integer depth $n\ge1$. With gate labels discarded, the uniform two-sheet channel sends input coordinates $(x,z)$ to $(X,Z)=(r^n x,(-1)^n z)$, with full output matrix $S(X,Z)\otimes I_4/4$. The minimum preparation rank is the smallest matrix rank of a real, rational-entry, positive semidefinite trace-one input producing this entire output. Embedding $S(x,z)$ on the span of the same basis coordinate on each sheet gives a rational input of rank at most two. A rank-one input exists exactly when $1-x^2-z^2$ is a sum of three rational squares. Positive retention makes the deficit uniquely determined by the output. [Rational pure-state reachability and complete dephasing](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#prop-ch39-klein64-rational-pure-reachability)
+
+Rational points on the circle have zero deficit and preparation rank one. The counts use the open disk and its corresponding open ellipse. At full dephasing, $r=0$, the reachable region collapses to the closed segment $X=0,\ |Z|\le1$. Every rational output on it, including both endpoints, has preparation rank one. The rank-two locus is empty there, and the ellipse sampling laws apply to $r>0$.
+
+For $(x,z)=(a/T,b/T)$ with integers $a,b$ and positive integer $T$, the deficit inside the open disk is $C/T^2$, where $C=T^2-a^2-b^2>0$. The minimum rank is two exactly when $C$ has the forbidden form $4^j(8m+7)$ with $j,m\ge0$. For other positive integers $C$, Legendre's three-square theorem gives a sum of three integer squares. Dividing by $T^2$ gives the rational representation. Conversely, a rational representation of $C/T^2$ would give an integer representation of $L^2C$ after clearing denominators, for some positive integer $L$. Multiplication by $L^2$ preserves the forbidden form. Write $L=2^t u$ with $u$ odd, so $u^2\equiv1\pmod8$ and $4^t$ simply changes the power of four. In any three-square representation of a forbidden integer, reduction modulo four forces all three bases to be even each time a factor of four is removed. After removing all such factors, three squares with residues $0,1,4$ cannot sum to $7$ modulo eight. The test thus works with any common denominator. [Steve Fan, *On Geometric Proofs of Theorems on Sums of Squares*, Theorem 5.1](https://stvfan.github.io/files/expositions/On%20Geometric%20Proofs%20of%20Theorems%20on%20Sums%20of%20Squares.pdf#page=6)
+
+## Choosing the input denominator {#sec-klein64-input-denominator}
+
+::: {.proposition #prop-ch39-klein64-exact-denominator-rank title="Rank-two fraction at an arbitrary exact input denominator" status="written-proof" proof="pf-ch39-klein64-exact-denominator-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, sampling preparation ranks across denominators" request="https://github.com/the-omega-institute/trureturing-requests/issues/1526"}
+Fix a rational retention factor $0<r\le1$ and an integer depth $n\ge1$. For each integer $D\ge2$, sample each rational point in the open unit disk with least common denominator exactly $D$ once and send it through the uniform two-sheet channel. The fraction of outputs whose minimum preparation rank is two is
+$$
+\frac13+O\!\left(\frac{\log^2(2D)}{D}\right).
+$$
+The implied constant is independent of $D,r,n$.
+:::
+
+::: {.proof #pf-ch39-klein64-exact-denominator-rank}
+Let $A(T)$ count all integer points in the open disk $a^2+b^2<T^2$, and let $B(T)$ count those for which $C=T^2-a^2-b^2$ has the forbidden form. Both counts initially allow common factors. For any fixed modulus $d$, each pair of residue classes contains $\pi T^2/d^2+O_d(T)$ points. Tile the plane by squares of side $d$ centered on the points of that class. The disk and the union of tiles whose centers lie in the disk can differ only within a fixed distance of the circle, a region of area $O_d(T)$. In particular, $A(T)=\pi T^2+O(T)$.
+
+**Odd radius.** When $T$ is odd, two odd coordinates give $C\equiv7\pmod8$ and contribute $\pi T^2/4+O(T)$. Two even coordinates give $C\equiv1$ or $5\pmod8$ and contribute nothing. Fix an even $b$ and consider odd $a$. If $b\equiv2\pmod4$, then $C\equiv4\pmod8$, so only $j=1$ can occur. If $4\mid b$, then $8\mid C$, so only $j\ge2$ can occur. For each applicable $j$ the condition is
+$$
+a^2\equiv T^2-b^2-7\cdot4^j\pmod{8\cdot4^j}.
+$$
+The right-hand side is one modulo eight and has exactly four roots modulo $2^s$ for $s=3+2j$. The kernel of squaring on the odd units consists of the solutions of $u^2\equiv1$. Exactly one of $u-1,u+1$ is divisible by two only once, so the other must be divisible by $2^{s-1}$. The classes $u\equiv\pm1\pmod{2^{s-1}}$ give four solutions modulo $2^s$. The image of squaring therefore has $2^{s-3}$ elements, all congruent to one modulo eight, which exhausts those classes. Each $j$ thus accounts for a fraction $4/(8\cdot4^j)$ of all integer positions in the row. The classes for different $j$ are disjoint because they fix different valuations of $C$. The two types of even rows have densities $1/8$ and $\sum_{j\ge2}4/(8\cdot4^j)=1/24$.
+
+Extend the row length $L_T(b)=2\sqrt{T^2-b^2}$ by zero outside the disk. The actual count of a residue class in the open row interval differs from its length divided by the modulus by $O(1)$, including when an endpoint is an integer. Since $0<C\le T^2$, the largest possible exponent is $J=\lfloor\log_4(T^2)\rfloor$. The number of contributing indices is $O(\log(2T))$, so the accumulated counting error per row has that same bound. Extending the density sum to infinity adds at most $O(L_T(b)\,4^{-J})=O(1/T)$. The row-length function has total variation $4T$, so on each fixed class modulo four the row lengths sum to $\frac14\int_{\mathbb R}L_T(y)\,dy+O(T)=\pi T^2/4+O(T)$. To see the error bound, compare four times each sampled length with the integral over its interval of width four. The error is bounded by four times the variation on that interval. The contribution from odd $a$ and even $b$ is therefore $(1/8+1/24)\pi T^2/4+O(T\log(2T))$. Swapping the coordinates gives the same count, so mixed parities contribute $\pi T^2/12+O(T\log(2T))$. Together the contributions give $B(T)=\pi T^2/3+O(T\log(2T))$.
+
+**Even radius.** Two odd coordinates give $C\equiv2$ or $6\pmod8$. With exactly one odd coordinate, $C$ is odd and is seven modulo eight exactly when the even coordinate is congruent to $T$ modulo four. The four resulting pairs of residue classes contribute $\pi T^2/4+O(T)$. Halving two even coordinates gives a point in the disk of radius $T/2$, and dividing $C$ by four preserves the forbidden form. This part contributes exactly $B(T/2)$. Subtracting $\pi T^2/3$ from the recurrence $B(T)=\pi T^2/4+B(T/2)+O(T)$ leaves the error at half the radius plus $O(T)$. Iterating down to the odd part of $T$ sums the linear errors to $O(T)$. The odd-radius estimate then gives the same uniform bound.
+
+**Exact denominator.** The least common denominator of $(a/D,b/D)$ is $D/\gcd(a,b,D)$. Cancelling the common divisor gives that denominator, and any further reduction would require a prime that still divides both numerators and the denominator. Select the primitive pairs pointwise with $\mathbf 1_{\gcd(a,b,D)=1}=\sum_{e\mid\gcd(a,b,D)}\mu(e)$, where $\mu$ is the Möbius function. For each $e\mid D$, the points with both coordinates divisible by $e$ biject with the integer points in the open disk of radius $D/e$ after dividing both coordinates by $e$. Multiplication or division of the deficit numerator by $e^2$ preserves the forbidden form. Thus the rank-two count is $\sum_{e\mid D}\mu(e)B(D/e)$ and the total count is $\sum_{e\mid D}\mu(e)A(D/e)$. Both main terms use
+$$
+J_2(D)=\sum_{e\mid D}\mu(e)(D/e)^2=D^2\prod_{\ell\mid D,\ \ell\ \mathrm{prime}}(1-\ell^{-2})\ge D^2/\zeta(2).
+$$
+Since $\sum_{e\mid D}1/e\le1+\log D$, the two errors are $O(D\log^2(2D))$ and $O(D\log(2D))$, respectively. The total count consequently grows quadratically. The sample contains $(1/D,0)$ for each $D\ge2$. Dividing the rank-two count by the total gives the claimed fraction. The coordinate map is bijective, so carrying the sample to the output preserves its equal weights.
+
+[Original written proof for arbitrary denominators](https://github.com/the-omega-institute/trureturing-books/issues/7651#issuecomment-7428589379)
+:::
+
+The table contains exact integer counts. For $2\le D\le65$, enumerating the integers representable by three integer squares also checks the forbidden-form test point by point. Dividing the two counts in a row gives the finite sampling fraction.
+
+| Exact denominator $D$ | Rank-two points | Total points |
+| ---: | ---: | ---: |
+| 63 | 3552 | 10856 |
+| 64 | 3192 | 9644 |
+| 65 | 4176 | 12652 |
+| 315 | 86908 | 260580 |
+| 1001 | 1013068 | 3040072 |
+| 1024 | 823448 | 2470624 |
+
+## Choosing the output denominator {#sec-klein64-output-denominator}
+
+::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="Rank-two fraction on the exact dyadic output grid" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, sampling preparation ranks across denominators" request="https://github.com/the-omega-institute/trureturing-requests/issues/1526"}
+Fix a rational retention factor $0<r\le1$ and an integer depth $n\ge1$, and write the accumulated retention $r^n=p/q$ as a reduced positive fraction. Let $h=|v_2(q)-v_2(p)|$, where $v_2$ is the two-adic valuation. In the open output ellipse $(X/r^n)^2+Z^2<1$, sample each rational point of least common denominator exactly $2^k$ once. As $k\to\infty$, the fraction with minimum preparation rank two tends to
+$$
+P(h)=
+\begin{cases}
+1/3,& h=0,\\
+1-7/(6\cdot2^h),& h\ge1.
+\end{cases}
+$$
+In particular, at $r=1/2$ the one-step limit is $5/12$ and the two-step limit is $17/24$.
+:::
+
+::: {.proof #pf-ch39-klein64-dyadic-output-rank}
+Write $(X,Z)=(a/2^k,b/2^k)$, so at least one of $a,b$ is odd. The input preimage has common denominator $p2^k$ and numerators $qa$ and $(-1)^n pb$. Cancel the powers of two common to both numerators and the denominator. Since at least one of $a,b$ is odd, the exponent cancelled is at most $\max(v_2(p),v_2(q))$. When $k\ge h+2$, the remaining denominator is still divisible by four and at least one remaining numerator is odd. The deficit is positive and the squared denominator is zero modulo eight. Two odd numerators give a deficit numerator of six modulo eight. With exactly one odd numerator, the residue is seven if the other is divisible by four, and three if it is two modulo four. The forbidden form therefore occurs exactly when one reduced numerator is odd and the other is divisible by four.
+
+For points where both numerators are nonzero, set $s=v_2(q)-v_2(p)$. The rank-two condition is $|v_2(a)-v_2(b)+s|\ge2$, because cancelling powers of two subtracts the same amount from both valuations. The axes contain only $O(2^k)$ points in total and can be omitted from the limiting count.
+
+If $h=0$, there are twelve pairs of residue classes modulo four with at least one odd coordinate. Four consist of one odd coordinate and one divisible by four. If $s=h>0$, the rank-one points have $a$ odd and $v_2(b)$ in $\{h-1,h,h+1\}$. Indeed, if $a$ is even, then $b$ is odd and the valuation difference is at least $h+1\ge2$. If $a$ is odd, the difference is $h-v_2(b)$, whose absolute value is at most one exactly for those three valuations. Set $M=2^{h+2}$. The eligible classes of $b$ modulo $M$ are $2^{h-1},2\cdot2^{h-1},\dots,7\cdot2^{h-1}$. There are consequently $7M/2$ rank-one pairs of classes out of $3M^2/4$ pairs with at least one odd coordinate. For $s=-h$ the roles of $a,b$ in the valuation condition are exchanged, giving the same class counts.
+
+The ellipse in the integer coordinates $(a,b)$ has semiaxes $(p/q)2^k$ and $2^k$. Use the same square tiling as for the disk, with fixed modulus four if $h=0$ and $M$ otherwise. Errors come from a region of fixed width around the ellipse boundary. The inverse of the fixed linear scaling maps that region into a strip of fixed width about the circle of radius $2^k$, so its area is $O_{r,n,M}(2^k)$. Each residue class has the same area main term, and the axis points contribute an error of the same order. The limiting rank-two fraction is $4/12$ or $1-(7M/2)/(3M^2/4)$, respectively. At $r=1/2$ we have $h=n$, which gives the stated fractions at $n=1,2$.
+
+[Original written proof for the output grid](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7428733679)
+:::
+
+The input preimage determines the minimum preparation rank of a given output point. The choice of sampling coordinates determines which points carry equal weight. For instance, at $r=1/2$ and $n=1$, an even $a$ paired with an odd $b$ on the output grid gains an extra factor of two in the coherence numerator when pulled back, so the valuation gap is at least two. If the common denominator is fixed in the input disk, the weights travel with the points and the limiting fraction remains $1/3$.

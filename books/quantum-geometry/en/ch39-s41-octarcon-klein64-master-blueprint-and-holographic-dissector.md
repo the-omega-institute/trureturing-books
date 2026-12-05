@@ -646,6 +646,8 @@ Across Tier V, quantum mechanics, general relativity, and non-equilibrium thermo
 
    The possible $(x,z)$ from the input partial trace are exactly the rational points of the closed unit disk. Each such point is realized by the input $S(x,z)\otimes I_4/4$. Each step multiplies the cross-sheet coherence $x$ by $r=1-\eta$ and reverses the population difference $z$ by swapping the sheets. The output at depth $n\ge1$ is therefore $S(r^n x,(-1)^n z)\otimes I_4/4$.
 
+   Choosing an exact-denominator grid in the input disk or directly in the output ellipse can give different frequencies for the minimum preparation rank. The two counts are proved in [Appendix J.6](appendix-j-s06-klein64-preparation-rank-sampling.md#sec-klein64-preparation-rank-sampling).
+
    Fix a physical retention factor $r=1-\eta\in[0,1]\cap\mathbb{Q}$ and an integer $n\ge1$. An arbitrary rational $8\times8$ matrix $N$ is reachable from a rational positive semidefinite trace-one input after $n$ steps if and only if there are rational $X,Z$ for which the full matrix satisfies $N=S(X,Z)\otimes I_4/4$ and
 
    $$

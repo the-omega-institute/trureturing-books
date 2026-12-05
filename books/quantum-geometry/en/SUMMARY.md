@@ -335,6 +335,7 @@
     - [J.3.2 Three-dimensional integer tight frames and seven-slot rational projections](appendix-j-s03-s02-ternary-integer-tight-frames.md)
   - [J.4 Mixed frames: after realignment, one beat on sixty-four slots](appendix-j-s04-klein64-mixed-frames.md)
   - [J.5 The Beat behind the Two-Sheet Channel: Two Sheets, Twenty-Four Vertices and One Threshold](appendix-j-s05-klein64-two-sheet-beat.md)
+  - [J.6 Sampling preparation ranks in the disk and the ellipse](appendix-j-s06-klein64-preparation-rank-sampling.md)
 - [Appendix K Shor Finite-Period Sampling, Continued-Fraction Events, and Executable Order Certificates](appendix-k.md)
   - [K.1 Actual counting distributions and phase sampling](ch15-s04-s01-phase-sampling.md)
   - [K.2 Continued-fraction candidates and observation events](ch15-s04-s02-continued-fraction-candidates.md)
