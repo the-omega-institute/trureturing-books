@@ -491,6 +491,8 @@ $$
 
 输运会置换同一四面体内的四个顶点。若发送者和接收者只共享这两个四面体的区分，输入所属的四面体仍是一个可测的比特。读出这个比特，要先约定仪器能否回答“无法判定”。 若收发双方的相对朝向未知，[附录 J.8](appendix-j-s08-heralded-cube-conversions.md#thm-klein64-quantum-reference) 给出了读取同一符号所需的参考比特数。同一附录还给出[八类地址读出](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-eight-orbit-readout)与[副本转换的成功率](appendix-j-s08-heralded-cube-conversions.md#thm-klein64-heralded-copy-frontier)。 [同一参考态与读出器的联合设计](appendix-j-s08-heralded-cube-conversions.md#thm-klein64-gram-detector)把逐顶点正确率固定为 $1/40$，平均误报率低于 $0.002291$。
 
+若两端各发七份顶点态，要求每个有序胞都有正概率被无误读出，14、15、16 个参考量子位分别需要至少 36、8、1 种制备标签。[全部 64 胞的读出阈值](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-full-ordered-readout)
+
 ::: {.theorem #thm-klein64-tetrahedron-readout title="读取顶点所属的四面体" status="written-proof" proof="pf-klein64-tetrahedron-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Reading the tetrahedral orbit" request="https://github.com/the-omega-institute/trureturing-requests/issues/1538"}
 给定同一未知立方体顶点的 $n$ 份纯量子比特，仪器要报告三个坐标符号的乘积。取八个顶点中的最坏情形。要求每次有结论时都正确，三份输入的最优有结论概率为零，十二份为 $211/243$。若每次必须报告一个符号，三份和十二份的最优正确率分别为
 $$
