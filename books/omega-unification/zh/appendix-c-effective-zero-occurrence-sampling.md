@@ -790,6 +790,8 @@ $w_j=0$ 时 (39) 只给零，不在零事件上条件相除。本证明假定精
 
 <a id="ou-zero-occurrence-consumer"></a>
 
+若实际调用需要确定有限原生上限，可用[有限实际来源](appendix-c-finite-actual-zero-occurrence-source.md#ou-finite-actual-result)：它另构造有限二进有理律 $q$，对完整原律 $p_b$ 给严格 TV 证书，并证明含标准记录、全部私有返回及任意保留旁观输入的仪器界。其[李转移](appendix-c-finite-actual-zero-occurrence-source.md#ou-finite-actual-li)把误差每次条目调用计入一次实际到理想预算；本页八项精确原律结论、标称评分及其余装置合同保持各自范围。
+
 沿用同一个原生实验：条目在批内持续，两符号与每个重数槽分开；所选谐波、制备符号和共用八卦旋子不泄露给固定探测器；路线先验各半，平局按公平核处理。探测器先猜测，再与保留路线真值比较形成 $U$，并用保留 $J$ 评分。所有抽样及评分记录保留。用于条件化的数学历史不增加探测器输入。
 
 记 $\theta_o=2\arctan(1/(2\gamma_o))$、$d_n(o)=1-\cos(n\theta_o)$，并沿用实带符号条目李约定 $\lambda_n=\sum_o d_n(o)$，即 [L] 的[原评分式 (1)–(5)](appendix-g-conditional-li-history.md#conditional-li-score)。收敛性也直接由本页给出：$1-e^{in\theta}$ 的有限几何因式分解给 $d_n\leq n^2d_1=n^2/[2(\gamma_o^2+1/4)]$，再用 (11) 的可和正控制。$n\geq1,t\geq2$ 时，保留 [L] 式 (6) 的同一增益
