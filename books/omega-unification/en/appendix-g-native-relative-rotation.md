@@ -576,3 +576,61 @@ Indeed $|Y|\le C a^2 H^2$ and the standard deviation of the centered row sum is 
 For $aH\to\infty$, put $f_\theta(y)=2[\cos(3y/2)-\cos(y/2)]e^{i(1/2-\theta)y}$. Both it and its derivative are uniformly bounded on the real line. The omitted mean is the real part of the sum over $\gamma>H$ of $e^{iu\gamma}f_\theta(a\gamma)/[Z(\gamma^2+1/4)]$. Write the Landau cumulative sum as $-\Lambda(m)t/(2\pi\sqrt m)+R_m(t)$, with $R_m(t)=O_m(\log^2(2+t))$. Partial summation on $(H,\infty)$ bounds the main integral by $O_m(H^{-1})$, the remainder boundary by $O_m(H^{-2}\log^2(2+H))$, and the integral of the remainder against the weight derivative by $O_m((a/H+H^{-2})\log^2(2+H))$. These estimates use the bound $C(a/t^2+t^{-3})$ for the derivative at $t\ge H\ge1$. The resulting total is $o(a)$ under the sole assumption $aH\to\infty$. Dividing by $q_H\to1$ and applying the full-height mean gives the second mean assertion.
 
 The absolute omitted Poisson mass is $O(\log H/H)$. With $h=aH\to\infty$, its ratio to $a\log(1/a)$ is bounded by a constant times $(1+\log h/\log(1/a))/h$, which tends to zero. The bounded score therefore has a conditional second moment differing from the original one by $o(a\log(1/a))$, including the effect of normalization by $q_H$. The full-height variance and bounded-row central limit theorem consequently hold also for this growing cutoff, with $n\sim s\log(1/a)/a$ and estimator $\overline Y/a$. No rate of growth of $h$ beyond divergence is needed.
+
+#### Optimal adjacent differences under a sharp cutoff {#ou-native-qian-prime-grid-optimal-stencil}
+
+Use the two scores $D_j=2\cos(\gamma v)[\cos(aG\gamma)-1]$ and $D_{j+1}=2\cos(\gamma(v+a))[\cos(aG\gamma)-1]$ implemented by the same three readings. Their mean vector on admission, divided by $J_m a$, approaches $c_h=(c_0,c_1)^T$ for $aH\to h\in(0,\infty)$, where
+$$
+ c_0=\frac{2}{\pi}\int_0^h\frac{(1-\cos y)\cos(\theta y)}{y^2}\,dy,
+ \qquad c_1=c_0\big|_{\theta\mapsto1-\theta}.
+$$
+The covariance matrix divided by $a\log(1/a)$ approaches
+$$
+ K_h=\begin{pmatrix} d&e\\ e&d\end{pmatrix},\quad
+ d=\frac{1}{\pi Z}\int_0^h\frac{(1-\cos y)^2}{y^2}\,dy,\quad
+ e=\frac{1}{\pi Z}\int_0^h\frac{(1-\cos y)^2\cos y}{y^2}\,dy.
+$$
+The convergence is uniform in the cell position and on compact positive height intervals when the integrals use the actual $h=aH$. For the means apply the finite-height Landau calculation separately with envelopes $-2(1-\cos y)e^{-i\theta y}$ and $-2(1-\cos y)e^{i(1-\theta)y}$. For the mixed second moment use the cosine product formula. The difference-frequency product gives $\cos y$ in the off-diagonal integral, and the sum-frequency product uses Landau at $m^2$, contributing $O_m(a)$. The diagonal computation is the same with the difference frequency zero. Both mean products are $O_m(a^2)$.
+
+The two eigenvalues $\lambda_\pm=d\pm e$ are positive because the integrands $(1-\cos y)^2(1\pm\cos y)/y^2$ are nonnegative and strictly positive on subintervals. Also $c_0+c_1=C_h(\theta)>0$. For $n\sim s\log(1/a)/a$, the minimum limiting variance among deterministic linear combinations with unit leading jump response is $1/(sQ_h)$, where
+$$
+ Q_h=c_h^T K_h^{-1}c_h=\frac{(c_0+c_1)^2}{2\lambda_+}+\frac{(c_0-c_1)^2}{2\lambda_-}.
+$$
+It is attained by $\overline{w_0D_j+w_1D_{j+1}}/a$ with $w=K_h^{-1}c_h/Q_h$. The response constraint is $w^Tc_h=1$. Cauchy–Schwarz for the positive quadratic form proves optimality. The centered estimator multiplied by $\sqrt{sQ_h}$ converges to the standard normal even for varying offsets $\theta$, using the actual $h=aH$. Indeed the weights are bounded uniformly on compact positive height intervals and the variance asymptotics are uniform, so bounded row variables give the Lindeberg condition. Along any convergent offset subsequence the estimator itself converges to the Gaussian with mean $J_m$ and the corresponding displayed variance. This choice uses the calibrated cell position; it introduces no additional reading. The unweighted sum with normalization by $C_h(\theta)$ uses only the symmetric direction.
+
+As $h\to\infty$, $c_h\to(1-\theta,\theta)^T$ uniformly and $K_h\to(4Z)^{-1}\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$. These integrals follow either from the full-height calculation or by expanding the trigonometric products into $1-\cos(ky)$ and integrating. Thus the weights and variance reduce to the full-height optimal stencil. The same optimal covariance and response also apply in the simultaneous limit $aH\to\infty$, with no growth-rate restriction. Each individual score has a bounded complex envelope and derivative. The signed mean tail bound of the preceding long-height proof applies to each score, giving $o(a)$, and their bounded products have omitted moments $O(\log H/H)=o(a\log(1/a))$. The normalization by $q_H$ has the same negligible effect. Since the limiting full-height covariance is positive definite, its inverse and the optimal normalized variance converge uniformly in the offset. As $h\downarrow0$, Taylor expansion gives uniformly
+$$
+ c_0+c_1=2h/\pi+O(h^3),\quad c_0-c_1=(1-2\theta)h^3/(6\pi)+O(h^5),
+ \qquad \lambda_+=h^3/(6\pi Z)+O(h^5),\quad \lambda_-=h^5/(40\pi Z)+O(h^7).
+$$
+In the limiting finite-height experiment, the two weights have
+$$
+ w_0+w_1=\pi/h+O(h),\qquad w_0-w_1=5\pi(1-2\theta)/(9h)+O(h),\qquad
+ Q_h^{-1}=\pi h/(12 Z)+O(h^3).
+$$
+The relative information gain from the antisymmetric direction is $\frac{5}{108}(1-2\theta)^2h^2+O(h^4)$, obtained by dividing the second summand of $Q_h$ by its first. These expansions concern the finite-height transfer matrices. In a simultaneous short-height limit one must also account for the small sine response and the smaller eigenvalue, as follows.
+
+Let $H\to\infty$, $aH\to0$ at an arbitrary rate. Write $S=D_j+D_{j+1}$, $A=D_j-D_{j+1}$ and $u=\log m$. Their entire-band expansions are
+$$
+ S=-2(a\gamma)^2\cos(u\gamma)+O((a|\gamma|)^3),\qquad
+ A=-(a\gamma)^3\sin(u\gamma)+O((a|\gamma|)^4),
+$$
+uniformly in the cell position. The short-height calculation gives the leading mean and variance of $S$. The fixed-frequency Landau estimate gives a stronger directional bound for $A$,
+$$
+ |\mathbb E_H A|=O_m(a^4H^3+a^3 H\log^2(2+H)).
+$$
+Indeed its complex envelope is $-2(1-\cos y)(e^{-i\theta y}-e^{i(1-\theta)y})=iy^3+O(y^4)$. Its real part is $O(y^4)$, and the derivative of the full envelope divided by $t^2+1/4$, evaluated at $y=at$, has size $O(a^3)$ for $aH\le1$. The real Landau main term is therefore $O_m(a^4H^3)$ and the sharp-cutoff remainder contributes $O_m(a^3 H\log^2(2+H))$ by partial summation. Dividing by $q_H\to1$ preserves the bound.
+
+By Riemann–von Mangoldt, $\sum_{0<\gamma\le H}\gamma^4\sim H^5\log H/(10\pi)$. Squaring the expansion of $A$, replacing $\gamma^6/(\gamma^2+1/4)$ by $\gamma^4+O(\gamma^2)$, and using Landau at $m^2$ to bound the oscillatory term give
+$$
+ \operatorname{Var}_H A\sim\frac{a^6H^5\log H}{20\pi Z}.
+$$
+The squared Taylor error and its cross term are negligible because $aH\to0$, and the mean bound above gives a negligible squared mean. The leading mixed second moment of $S,A$ uses the weighted sum $\sum_{0<\gamma\le H}\gamma^3\sin(2u\gamma)$, whose absolute value is $O_m(H^3\log^2(2+H))$ by the imaginary part of Landau at $m^2$. The remaining terms are $O(a^6H^5\log H+a^5H^2\log H)$ after the same denominator replacement. Subtracting the mean product thus gives
+$$
+ \operatorname{Cov}_H(S,A)=o(a^5H^4\log H).
+$$
+These estimates imply asymptotic decorrelation after dividing the two scores by their respective standard deviations. Moreover $\mathbb E_H S/\sqrt{\operatorname{Var}_H S}\sim J_m\sqrt{12Z/(\pi H\log H)}$, while the standardized mean of $A$ is $O_m((aH+\log^2(2+H)/H)/\sqrt{H\log H})=o((H\log H)^{-1/2})$. If $\mu$ and $\Sigma$ denote the actual conditional mean and covariance of $(S,A)$, the quadratic-form optimum is consequently
+$$
+ \mu^T\Sigma^{-1}\mu\sim\frac{12ZJ_m^2}{\pi H\log H}.
+$$
+The covariance is positive definite for all sufficiently large $H$ along the limit, by asymptotic decorrelation. For every deterministic linear combination with nonzero mean the squared mean divided by its variance is bounded by this exact quadratic-form optimum. The unweighted $S$ attains the leading bound. In particular the minimum per-trial variance after calibrating the mean to $J_m$ is asymptotic to $\pi H\log H/(12Z)$, uniformly in $\theta$, even if the weights are allowed to diverge with the cutoff or offset. This makes the scale $H\log H$ sharp within the specified linear readouts. Both scores remain identically zero on rejection.
