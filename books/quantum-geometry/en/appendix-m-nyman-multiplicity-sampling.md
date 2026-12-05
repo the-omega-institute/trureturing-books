@@ -461,6 +461,15 @@ For $bv<1$, choose $b<d<t$ with $tv<1$. The positive coefficient generating func
 
 For $bv\ge1$, a pole at the largest inverse scale contributes $C_j(a)\ge a^{-m}b^j$. A gap coordinate attaining $v$ gives $Y\ge vX_i$, and the half-integer moment of a unit-rate exponential gives $K_k\ge2v^{k+1/2}$. The odd terms therefore have magnitude at least $2a^{-m}b^L\sqrt v\,(bv)^k$, which stays away from zero even at equality. Zero and repeated gaps are allowed. The conclusion concerns the individual terms in degree order. An application to an actual root still requires the pole balance at the same depth and a truncated-root comparison. [Convergence boundary for the finite-gap series](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapSeries.finite_gap_series_convergence)
 
+**Adjacent pairs at the critical radius.** At $bv=1$, group the terms of degrees $2k$ and $2k+1$. The sum of the first $N$ pairs is exactly $A_0-A_N$. The depth list contains two unit rates and $m$ copies of $a^{-1}$. Write $d+1$ for the multiplicity of its maximum $b$ and $g+1$ for the multiplicity of the maximum squared gap $v$. Put $P_D=\prod_{r<b}(1-r/b)^{-1}$ and $P_G=\prod_{r<v}(1-r/v)^{-1}$, taking the products over all entries strictly below the maximum in the respective lists, with multiplicities. Then
+$$
+\lim_{k\to\infty}\frac{A_k}{k^{d+g}}
+=C,\qquad C=\frac{a^{-m}b^L P_D P_G}{\sqrt b\,d!\,g!}>0 .
+$$
+The paired partial sums have the finite limit $A_0-C$ exactly when $d=g=0$. This requires $m=1$, $0<a<1$, and a unique coordinate attaining the largest squared gap. In every other critical case the paired partial sums tend to $-\infty$. Convergence in degree order still requires $bv<1$.
+
+The depth remainder and the averaged exponential remainder for the gaps follow the same reciprocal-product recurrence. After dividing the lists by their respective maxima, each additional unit rate gives a partial sum of the previous list's remainders plus an order-independent correction. Binomial normalization yields both a pointwise limit and a bound at every order. At $bv=1$, the powers of the two maximal rates leave a factor $b^L$ in the product. A constant times $(1+u^2)^{-1}$ dominates the normalized integrand, and its limiting kernel is $bu^2/(1+bu^2)^2$. The integral of this kernel on the positive half-line, multiplied by $4/\pi$, equals $b^{-1/2}$. The depth and the finite gap vector stay fixed as the number of pairs tends to infinity. [Paired limit at the critical radius](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing.finite_gap_series_critical_pairing)
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
