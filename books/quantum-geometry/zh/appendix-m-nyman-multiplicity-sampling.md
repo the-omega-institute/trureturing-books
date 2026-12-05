@@ -453,6 +453,12 @@ A_2=\frac{S^2+\sum_i p_i^4}{2}J_{L+2}(a)
 $$
 固定 $a,m,L$，将所有间距乘以实数 $\lambda$ 时，前两项分别按 $|\lambda|^4$ 与 $|\lambda|^5$ 缩放，余项上界按 $|\lambda|^6$ 缩放。同为 $S=2$，$(1,1)$ 与 $(\sqrt2,0)$ 的四次系数分别是 $3J_{L+2}(a)$ 与 $4J_{L+2}(a)$。要把这些积分系数用于实际零点位移，还需要同一深度的极点平衡与相应截断根的比较。[四次与五次修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.quartic_quintic_correction)
 
+**整个间距级数何时收敛。** 令 $v=\max_i p_i^2$，令 $b$ 为核中实际出现的极点尺度的倒数最大值。核有两个单位尺度因子和 $m$ 个尺度为 $a$ 的因子，所以 $m=0$ 时 $b=1$，其余情形 $b=\max(1,1/a)$。按间距次数排列，度数 $2k$ 的项为 $h_kJ_{L+k}(a)$，度数 $2k+1$ 的项为 $-C_{L+k}(a)K_k$。这一排列收敛的充要条件是 $bv<1$。在此范围内级数绝对收敛到 $I_L(a,p)$，非负余项 $A_{k+1}$ 有几何上界。
+
+若 $bv<1$，选取 $b<d<t$ 且 $tv<1$。深度核的正系数生成函数给出 $C_j(a)\le B d^j$。指数矩 $M=\mathbb E e^{tY}$ 有限，并由 $(tY)^k/k!\le e^{tY}$ 给出 $h_k\le Mt^{-k}$。对 $j\ge1$，积分比较给出 $J_j(a)\le2(C_j(a)+C_{j-1}(a))$。用 $0\le h_k-H_k(u)\le h_k$ 及 $u^2(h_k-H_k(u))=H_{k+1}(u)$ 得 $K_k\le2(h_k+h_{k+1})$。两种次数的项与余项都由常数乘 $(d/t)^k$ 控制。对递推求和并令余项趋零，得到原积分。
+
+若 $bv\ge1$，最大逆极点在系数中贡献 $C_j(a)\ge a^{-m}b^j$。一个达到 $v$ 的间距坐标满足 $Y\ge vX_i$，代入单位指数分布的半整数矩得到 $K_k\ge2v^{k+1/2}$。奇数项的绝对值因此至少为 $2a^{-m}b^L\sqrt v\,(bv)^k$，临界点也无法使这些项趋零。公式允许零间距和重复间距。结论适用于逐项级数，应用到实际零点仍需同深度的极点平衡与截断根比较。[有限间距级数的收敛边界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapSeries.finite_gap_series_convergence)
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad

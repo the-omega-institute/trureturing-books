@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "cb683137a625560b606a1db45bded8f88d7bfbd4",
-  "pinned_at": "2026-12-05T02:15:01Z",
+  "pinned_at": "2026-12-05T02:38:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2339,6 +2339,19 @@
       "statement_id": "sha256:8f8aef7cbf18def4abd99e1e1355115b938729e735bd36277e889782b04086b2",
       "line": 465,
       "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapSeries.finite_gap_series_convergence": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapSeries",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapSeries.finite_gap_series_convergence",
+      "kind": "theorem",
+      "statement_id": "sha256:bb6dae8be8e898c4e456ac2b14164a4e7e79520236c26081de8d0633f1eed984",
+      "line": 435,
+      "signature": "theorem finite_gap_series_convergence (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",

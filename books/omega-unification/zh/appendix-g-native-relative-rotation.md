@@ -538,3 +538,40 @@ $$
 当 $aH$ 位于正的紧区间内，保留实际截断高度的均值误差可改为 $O_m(a^2\log(1/a))$，方差减去 $a\log(1/a)V_{aH}$ 后的误差为 $O_m(a)$。在高度 $[T,T+1]$ 和实部 $[-1/4,2]$ 内，对 $|m^s\zeta'(s)/\zeta(s)|$ 的水平积分取平均。临界线右侧的局部分式展开在固定宽度的纵坐标带内只有 $O(\log T)$ 总重数，余项也是 $O(\log T)$。每个局部极点在这两个实变量上的积分有固定界，因为 $|s-\rho|^{-1}$ 局部可积。函数方程给出左半部分的同阶估计。取平均所得的高度，在右竖边用 Dirichlet 级数得到主项 $\Lambda(m)T$。左竖边的反射级数只含非零频率 $\log(mn)$，伽马因子的对数导数为 $-\log(t/(2\pi))+O(1/t)$。乘以 $m^{it}$ 再分部积分，左边给出 $O_m(\log T)$。由 $-\zeta'/\zeta$ 的留数符号得到 Landau 和中的负素数项。回到包含右端的原截断只涉及 $O(\log T)$ 个带重数的纵坐标，故改进的余项对每个 $T$ 成立，也适用于前述分部求和。舍去的泊松质量是 $O(\log H/H)$，在该精度下可吸收 $q_H^{-1}-1$。 [局部分式展开界](https://github.com/the-omega-institute/trureturing/blob/289b46ff4159c949e14afa21826daae575084693/D5/S3/Weil/ZetaExplicit/Landau.lean#L521)
 
 为得到更细的方差误差，对 $|f_\theta(at)|^2/(t^2+1/4)$ 直接应用 Riemann–von Mangoldt 公式并分部求和。零点计数余项贡献 $O(a^2\log(1/a))$。零点计数主项的导数在换元后给出 $\log(1/a)+\log(y/(2\pi))$。第二项只贡献 $O(a)$，因为零处 $f_\theta(y)=O(y^2)$。$m^2$ 对应的部分已有 $O_m(a)$ 界。于是保留实际高度 $aH$ 时，方差误差对 $\theta$ 一致成立。
+
+#### 归一化零点截断高度趋零与趋于无穷 {#ou-native-qian-prime-grid-extreme-heights}
+
+沿用上一有限高度计算中的共享纵坐标准入读数和含端点的条件截断。令 $a\downarrow0$、$H\to\infty$，保留零点的全部解析重数。两个极端的渐近式为
+$$
+\begin{array}{ll}
+ aH\to0:&\displaystyle \mathbb E_H Y\sim\frac{2J_m}{\pi}a^2H,\qquad
+ \operatorname{Var}_H(Y)\sim\frac{a^4H^3\log H}{3\pi Z},\\[4pt]
+ aH\to\infty:&\displaystyle \mathbb E_H Y\sim J_m a,\qquad
+ \operatorname{Var}_H(Y)\sim\frac{a\log(1/a)}{2Z}.
+\end{array}
+$$
+两式均关于 $0\le\theta\le1$ 一致成立。任意截断高度下拒绝读数恒为零。第一种极限的方差含 $\log H$，它与 $\log(1/a)$ 的比值未必趋于一。
+
+当 $aH\to0$ 时，有界归一化高度情形的分部求和证明给出
+$$
+ \mathbb E_H Y=\frac{J_m a}{q_H}C_{aH}(\theta)+O_m(a^2\log^2(2+H)/q_H).
+$$
+用一致展开 $C_h(\theta)=2h/\pi+O(h^3)$ 和 $q_H\to1$ 即得均值公式，因为 $\log^2(2+H)/H\to0$。
+
+为计算方差，在整个准入区间上一致作 Taylor 展开 $Y=-2a^2\gamma^2\cos(u\gamma)+O(a^3|\gamma|^3)$。平方后按正纵坐标权重 $1/[Zq_H(\gamma^2+1/4)]$ 求和，由零点计数可知误差为 $O(a^5 H^4\log H/q_H)$。将 $\gamma^4/(\gamma^2+1/4)$ 替换为 $\gamma^2$ 的误差为 $O(a^4H\log H/q_H)$。余弦平方公式给出
+$$
+ \mathbb E_H Y^2=\frac{2a^4}{Zq_H}
+ \sum_{0<\gamma\le H}\gamma^2[1+\cos(2u\gamma)]
+ +o(a^4H^3\log H).
+$$
+由 Riemann–von Mangoldt 公式及分部求和，$\sum_{0<\gamma\le H}\gamma^2\sim H^3\log H/(6\pi)$。在固定素数幂 $m^2$ 处使用尖锐 Landau 求和估计，再作分部求和，振荡和的量级为 $O_m(H^3+H^2\log^2(2+H))$。均值平方为 $O_m(a^4H^2)$，在此二阶矩尺度下消失，故得第一种方差公式。
+
+从条件分布独立取样 $n\sim sH\log H$ 次，其中 $s>0$，则
+$$
+ \frac{\pi\overline Y}{2a^2H}\ \Rightarrow\ \mathcal N\left(J_m,\frac{\pi}{12Zs}\right).
+$$
+事实上 $|Y|\le C a^2H^2$，而中心化行和的标准差渐近于 $\sqrt{s/(3\pi Z)}a^2H^2\log H$，二者之比趋于零，满足 Lindeberg 条件。代入上述方差即得归一化样本均值的结论。沿用全高度读数的有界扰动展开，准入情况下两个参考读数及守卫读数分别有误差界 $\alpha,\beta$ 时，绝对读数扰动的期望至多为 $4\beta+4\alpha\mathbb E_H(1-\cos(a\gamma))+4\alpha\beta$。由 $1-\cos t\le t^2/2$ 与零点计数，$\mathbb E_H(1-\cos(a\gamma))=O(a^2H\log H)$。因此分别取 $1/\log H$ 和 $a^2H$ 的充分小固定倍数且 $s$ 取充分大时，即可以固定置信度达到固定相对精度，对应的小 $o$ 误差界还可由 Markov 不等式得到上述归一化估计量的扰动依概率趋零。
+
+当 $aH\to\infty$ 时，置 $f_\theta(y)=2[\cos(3y/2)-\cos(y/2)]e^{i(1/2-\theta)y}$，它及其导数在实线上均一致有界。截掉的均值是 $\gamma>H$ 上 $e^{iu\gamma}f_\theta(a\gamma)/[Z(\gamma^2+1/4)]$ 求和的实部。将 Landau 累积和写成 $-\Lambda(m)t/(2\pi\sqrt m)+R_m(t)$，其中 $R_m(t)=O_m(\log^2(2+t))$。在 $(H,\infty)$ 上分部求和，主项积分为 $O_m(H^{-1})$，余项的边界贡献为 $O_m(H^{-2}\log^2(2+H))$，余项与权重导数相乘的积分为 $O_m((a/H+H^{-2})\log^2(2+H))$。这里利用了 $t\ge H\ge1$ 时权重导数的上界 $C(a/t^2+t^{-3})$。仅由 $aH\to\infty$ 即知总误差为 $o(a)$。除以 $q_H\to1$ 并利用全高度均值，得到第二种均值公式。
+
+截掉的 Poisson 概率质量为 $O(\log H/H)$。令 $h=aH\to\infty$，该质量与 $a\log(1/a)$ 的比值至多为 $(1+\log h/\log(1/a))/h$ 的常数倍，趋于零。由读数有界，条件二阶矩与原二阶矩之差为 $o(a\log(1/a))$，其中已包含除以 $q_H$ 的归一化效果。因此全高度方差及有界行变量中心极限定理同样适用，取样次数为 $n\sim s\log(1/a)/a$，估计量为 $\overline Y/a$。无需给 $h$ 附加发散速率条件。
