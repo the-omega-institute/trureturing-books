@@ -403,6 +403,157 @@ The exponential factor vanishes at the infinite endpoint. The critical height is
 
 Indeed, $\gamma^2/(1+\gamma^2)=1-1/(1+\gamma^2)$ gives $\mathbb E_H\gamma^2=2N(H)/Z_H-1\sim H\log H/(\pi Z)$. When $H=o(n)$, the quadratic cosine expansion is uniform over the catalogue, so $n(1-m_{n,H})\sim3s^2\mathbb E_H\gamma^2/n$. This proves the finite-$v$ limits. If $H\log H/n\to\infty$, keep only nonnegative losses at heights below $h=\min(H,n/\sqrt{\log n})$. Here $h=o(n)$ and $h\log h/n\to\infty$, so this contribution alone forces $n(1-m_{n,H})\to\infty$. Also $m_{n,H}\to1$ by first keeping a fixed low-frequency catalogue and bounding the full spectral tail above it. Hence $m_{n,H}^{\,n}\to0$. The calculation assumes an independent redraw after every component projection and makes detector bandwidth and observation frequency separately adjustable in the experiment.
 
+<a id="mirror-quarter-short-time-clock-cutoff"></a>
+
+**Can four reference bits distinguish two clock memories when the delay is short?** `MODEL` Flip a fair coin to choose a memory law, then prepare four qubits. A clock draw $\Gamma$ sets the equatorial phase $\theta=t\Gamma$. Under law I, the first three clocks share one draw with probability $1/3$ and otherwise are drawn independently. Under law II, exactly one of the three pairs is chosen uniformly to share a draw and the remaining clock is redrawn independently. The fourth clock reuses the draw of the third bit. Every trial has one independently drawn, hidden fair sign $s\in\{-1,1\}$, fixed across the four bits, and a fixed visibility $v\in(0,1]$. Conditional on the sign and clock phases, the four qubits are a product, with one-bit state
+
+$$
+\rho_{s,\theta}=\frac12\begin{pmatrix}1&sv e^{-i\theta}\\ sv e^{i\theta}&1\end{pmatrix}.
+$$
+
+The two laws have identical pair marginals. Averaging over the hidden sign leaves only even-order correlations, so the first three bits give identical states. The experiment below compares a joint measurement, including collective operations within either laboratory of any chosen bipartition followed by classical communication, with a POVM that is fully separable across all four bits. The label being observed is the clock-sharing preparation. Equality of the routes' proper times is a separate clock reading.
+
+::: {.proposition #prop-ou-short-time-clock-cutoff title="Short-time bipartite advantage and moving-cutoff boundary" status="written-proof" proof="pf-ou-short-time-clock-cutoff" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7434740119 and request #1583, comment 7434784686" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
+Let $F(u)=\mathbb E\cos(u\Gamma)$ for a symmetric clock law and put
+$c=F(t),\ e=F(2t),\ f=F(3t),\ g=F(4t)$. Define
+
+$$
+A=(1-e)(1+e-2c^2),\qquad
+B=c(2ce-c-f),\qquad
+C=g-e^2-2cf+2c^2e.
+$$
+
+With
+
+$$
+G=|A|+2|B|+|C|,
+$$
+
+any joint measurement, and also any two-laboratory protocol for any bipartition with collective operations inside each laboratory and classical communication between them, has optimal success
+
+$$
+P_{\rm joint}=\frac12+\frac{v^4G}{96}.
+$$
+
+The exact optimum for fully separate four-bit POVMs is
+
+$$
+P_{\rm sep}=\frac12+\frac{v^4L_{\rm opt}}{96},
+\qquad
+L_{\rm opt}=\max_{-1\le r\le1}
+\left[\sqrt{A^2+B^2+2ABr}+\sqrt{B^2+C^2+2BCr}\right].
+$$
+
+The two optima are equal exactly when $B=0$ or $AC\ge0$.
+
+For the complete paired zero clock, positive ordinates are counted with multiplicity and have weights
+$2/((1+\gamma^2)Z)$, where
+$Z=\xi'(3/2)/\xi(3/2)$. Then, as $t\downarrow0$,
+
+$$
+P_{\rm joint}-P_{\rm sep}
+\sim \frac{v^4}{48Z^2}t^2\log^2(1/t).
+$$
+
+Every fixed finite symmetric positive catalogue with at least two distinct absolute ordinates and positive retained weights has $P_{\rm joint}=P_{\rm sep}$ for all sufficiently small positive $t$.
+
+For a cutoff $H=H(t)$, retain $0<\gamma\le H$ and renormalize the retained law. If
+$\ell=\log(1/t)$ and $Ht/\ell\to y\in(0,\infty)$, then the fourth-harmonic coefficient satisfies
+
+$$
+\frac{C_H}{t}\longrightarrow
+\frac{1}{\pi Zy}-\frac{\log(729/256)}{2Z}.
+$$
+
+Writing
+
+$$
+y_* = \frac{2}{\pi\log(729/256)},
+$$
+
+the optima coincide for $y<y_*$ and the joint optimum is strictly higher for $y>y_*$, in each case for all sufficiently small $t$. At $y=y_*$ the answer depends on the finer scaling of $H(t)$.
+:::
+
+::: {.proof #pf-ou-short-time-clock-cutoff}
+The four-bit calculation pairs each computational word with its complement. The hidden sign cancels odd Hamming distances, and the matching pair marginals cancel distance two. The surviving off-diagonal entries of the density difference are $v^4(A,B,B,C)/48$, one per complementary block. Their trace norm gives $P_{\rm joint}$. Local projections onto complementary-word planes preserve these blocks across any bipartition. Equatorial parity measurements of the two logical qubits then attain the joint optimum. For fully separable effects the product-state bound reduces to maximizing $|A+B(x+y)+Cxy|$ over unit complex numbers $x,y$, and equatorial product bases attain it. Maximizing first over $y$ gives the two square roots with $r=\operatorname{Re}x$. When $B\ne0$ and $AC<0$, the two roots reach their individual maxima at opposite endpoints of $[-1,1]$. Otherwise a common maximizing endpoint exists. [Original four-bit proof](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434628734)
+
+For the complete clock, use the book's [published critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and its [Riemann--von Mangoldt zero count](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). The published width-one expansion gives, for each fixed positive integer $k$ and a constant $b$ independent of $k$,
+
+$$
+1-F(kt)=\alpha kt\left[\log(1/t)+b-\log k\right]
++O\!\left(t^2\log^2(1/t)\right),
+\qquad \alpha=\frac1{2Z}.
+$$
+
+Put $H_0=\alpha t\log(1/t)$. Direct Taylor expansion of the displayed $A,B,C$ gives
+
+$$
+A\sim4H_0^2,\qquad B\sim-2H_0,
+\qquad C\sim-\alpha t\log(729/256).
+$$
+
+The coefficient of $t\log(1/t)$ cancels in $C$, because its linear part is
+$-\delta_4-2\delta_1+2\delta_3$ for $\delta_k=1-F(kt)$. Hence $A>0$, $B<0$, and $C<0$ for small $t$. The derivative at $r=1$ of the concave objective defining $L_{\rm opt}$ is
+
+$$
+-\frac{A(-B)}{-B-A}+\frac{(-B)(-C)}{-B-C}>0
+$$
+
+for sufficiently small $t$, since $A\ll -C\ll -B$. The maximum is therefore at $r=1$, and
+$G-L_{\rm opt}=2A$. Substitution into the two success formulas gives the stated
+$v^4t^2\log^2(1/t)/(48Z^2)$ gap.
+
+For a finite symmetric catalogue write $m_j=\mathbb E\Gamma^j$ and
+$V=m_4-m_2^2$. At least two distinct absolute ordinates with positive weights give $V>0$. Expanding the cosine series at zero gives
+
+$$
+A=m_2Vt^6+O(t^8),\qquad
+B=-2Vt^4+O(t^6),\qquad
+C=4Vt^4+O(t^6).
+$$
+
+Thus $A>0$ and $C>0$ throughout a sufficiently small interval. The equality criterion gives exact equality of the two optima on that interval.
+
+It remains to track a moving cutoff. Define the omitted tails
+
+$$
+R_k=\sum_{\gamma>H}\frac{2\cos(kt\gamma)}{Z(1+\gamma^2)},
+\qquad D=R_0,
+$$
+
+so that the normalized retained moment is
+$F_H(kt)=(F(kt)-R_k)/(1-D)$. From the Riemann--von Mangoldt formula with remainder $O(\log x)$, partial summation gives
+
+$$
+D=\frac{\log(H/(2\pi))+1}{\pi ZH}
++O\!\left(\frac{\log H}{H^2}\right).
+$$
+
+For every fixed $k\ge1$, the same summation and two integrations by parts give
+
+$$
+R_k=-\frac{\log(H/(2\pi))\sin(ktH)}{\pi Z\,ktH^2}
++O\!\left(\frac{\log H}{t^2H^3}+\frac{\log H}{H^2}+\frac{t\log H}{H}\right).
+$$
+
+The gradient of
+$C(c,e,f,g)=g-e^2-2cf+2c^2e$ at $(1,1,1,1)$ is $(2,0,-2,1)$. In the regime $Ht/\ell\to y$, these estimates yield
+
+$$
+C_H=C+D-2R_1+2R_3-R_4+o(t/\ell).
+$$
+
+Combining this with the complete-clock expansion gives
+
+$$
+\frac{C_H}{t}\longrightarrow
+\frac{1}{\pi Zy}-\frac{\log(729/256)}{2Z}.
+$$
+The same estimates give $A_H\sim t^2\ell^2/Z^2>0$ and $B_H\sim-t\ell/Z<0$. Therefore the sign of $C_H$ selects the equality criterion, producing the threshold $y_*$. At the dividing value, finer terms and the oscillatory boundary terms can alternate the sign along subsequences, as recorded in the [moving-cutoff source](https://github.com/the-omega-institute/trureturing-requests/issues/1583#issuecomment-7434784686).
+:::
+
+[Complete-clock derivation and finite-catalogue comparison](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434740119) · [Moving-cutoff derivation](https://github.com/the-omega-institute/trureturing-requests/issues/1583#issuecomment-7434784686)
+
 <a id="mirror-quarter-class-finite-resolution"></a>
 
 **Can an angular reading of finite precision resolve the three rational quadrant components?** `ARGUED` Calibrate angles from $p=1$. In the [rational quadrant graph](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-rational-quarter-components), $K$ consists of stations with odd reduced common denominator. Each of the other two classes has denominator $2\bmod4$. Suppose the endpoint height is at most $B\ge2$, and let $T$ be the largest integer at most $B$ equal to two modulo four. The least angular distance from $1$ to either other component is exactly
