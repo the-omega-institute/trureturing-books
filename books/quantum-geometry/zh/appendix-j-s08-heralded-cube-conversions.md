@@ -330,6 +330,32 @@ $$
 两对端口不交时，两个报告的映射均为 $(4K-X_0)/(3\sqrt{14})$。在真实轴坐标中令 $S_+=(2\sqrt2 x^6y-7x^3y^4-2\sqrt2 y^7)/27$、$S_-=xS_+/y$、$O=xS_+$、$\sigma=41/2835$。此时 $X_0=(S_+,S_-)/(2\sqrt\sigma)$、$K=(\partial_xO,\partial_yO)/(8\sqrt\sigma)$。在各自旋态 $(u,v)$ 的对偶坐标 $(-v,u)$ 求值，映射的范数平方在两极为零，在其余六个顶点各为 $5/3321$。两个报告与六个输入组成十二个非零事件，其中两个正确、十个错误。按均匀先验加权，得到 $C_X=5/13284$、$W_X=25/13284$。表中两个正的极点下界均超过这个 $W_X$。对未公开的纯成分取平均仍保持下界。将四条轴配给不交的物理端口对，就能在每一对不同标签上达到下界，并使所有顶点的正确率相等。$0<\kappa<25/13284$ 时的精确曲线仍待求解。[精确阈值与多项式求值](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435604763)
 :::
 
+::: {.corollary #cor-klein64-fixed-tag-envelope title="四个固定不交端口制备的误差曲线" status="written-proof" proof="pf-klein64-fixed-tag-envelope" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Fixed-preparation label-noise tradeoff" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+固定前一定理中四个等概率、物理端口对两两不交的最优参考态，允许任意在匹配态上零误报的旋转不变读出器。在匹配条件律 $D$ 和均匀错配条件律 $X$ 下，$W_X\ge(5/36)C_D$，且在 $W_X\le\kappa$ 下最优的最差顶点匹配正确率为 $\min\{5/369,36\kappa/5\}$。
+:::
+
+::: {.proof #pf-klein64-fixed-tag-envelope}
+只有匹配的两极可有正的正确率。将一个有贡献行的匹配映射记为 $kh_if_i^*$，正确概率为 $g|k|^2$，其中 $g=280/369$。记该行沿制备 $a$ 的块间方向 $b_a$ 的系数为 $\beta_a$，缩放使匹配制备 $m$ 满足 $\beta_m=k$。由 $\sum_a b_a=0$，得 $\sum_a\beta_a=0$，即使行在匹配态支撑之外还有分量也成立。在另一制备的六个非极点输入上，两条互易映射都为零，故前证中 $B=-K$、$D_0=0$。此行的作用除单位相位外等于 $(k-\beta_a)K$，且 $\|K\|^2=g/64$。六个输入中的五个会使该极点报告出错。Cauchy–Schwarz 不等式给出 $\sum_{a\ne m}|k-\beta_a|^2\ge16|k|^2/3$。乘以有序标签对先验 $1/12$ 和顶点先验 $1/8$ 并对行求和，得 $W_X\ge(5g/1152)\sum|k|^2=(5/36)C_D$。不交端口的方案取等，均匀舍弃一定比例的报告即可实现直线上所有较小的值。[固定制备的计算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435675787)
+:::
+
+::: {.theorem #thm-klein64-erasure-readout title="七个共同顶点报告与经典擦除信道" status="written-proof" proof="pf-klein64-erasure-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Seven common vertex reports and classical erasure" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+在零误报条件下，有限经典制备信道达到 $p_t=5/369$ 的充要条件是存在四个输入，其输出支撑两两不交。若信道以概率 $q$ 保留其四值输入，否则输出专用擦除符号，记 $p_0=4/397$，则最优最差顶点正确率 $S(q)$ 满足
+$$
+\max\{p_0,q p_t\}\le S(q)\le \min\{p_t,\max\{p_0,4q p_t\}\}.
+$$
+特别地，$q\le369/1985$ 时 $S(q)=p_0$，$q>1476/1985$ 时 $S(q)>p_0$。当 $q\uparrow1$，有 $S(q)=q p_t+o(1-q)$。
+:::
+
+::: {.proof #pf-klein64-erasure-readout}
+设同一零误报读出器在平均参考态上对至少七个顶点有正成功概率。在每个这样的顶点选一条成功行，记其自旋三重数向量为 $c_i$。对任一纯制备成分 $u$，其自旋四系数必须为立方体八次式上的 $\beta_u o$，因为两份不同的互易七次式已迫使这个整除关系。非零报告行的自旋四系数非零，故在每个自旋四非零的成分上都有作用。行方程为 $B_{u,3}c_i=\beta_u a_i z_i$，其中 $a_i\ne0$ 固定，$z_i$ 是互易极点映射自旋三部分经缩放后的向量。八个 $z_i$ 的秩为七，唯一线性关系的系数向量与全一向量成比例，故任取七个均独立。有某个 $\beta_u$ 非零，故七个 $c_i$ 构成一组基。方程于是给出 $B_{u,3}=\beta_u B_3$，$B_3$ 对所有成分相同，$\beta_u=0$ 的成分亦然。因此各成分在自旋三和四上的投影都成比例。零误报时，较高总自旋扇区没有正确输出，舍弃这些扇区后，每一成分的正确率向量都是同一读出器在平均参考态上所得向量的非负标量倍数。用相应权重混合各读出器，即可在单一平均参考态上实现完整的标签方案正确率向量。[互易向量的秩](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431323759)
+
+六个报告不足以迫使这种比例关系。取无标签最优的对跖两端口加另六端口的滤波参考态，再将这两个物理端口互换以得到第二个制备。在零均值端口坐标中，交换使端口内部差向量 $e$ 变号，并固定 $e^\perp$。非极点 $i$ 的互易行，其自旋三分量与 $T^{-1}m_i$ 成正比，其中 $m_i$ 是中心化端口向量，$T$ 在块间方向的乘子为一、在块内差向量的乘子为 $1/3$。六条非极点行都与 $e$ 垂直，自旋四分量也不随交换而变。只保留这六行即得六个共同报告。两个制备最高自旋分量相同，自旋三矩阵却都可逆且在 $e$ 上取不同值。因此两者的等权混合在自旋三和四上的压缩秩为二。[滤波参考态与六行反例](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435820913)
+
+对擦除信道，忽略标签能达到 $p_0$；沿用完美标签方案并舍弃擦除试验能达到 $q p_t$。完美信道可模拟任意擦除信道。若擦除读出器对七个顶点成功，上述比例关系使整个方案受 $p_0$ 约束。否则，至少两个顶点在擦除时从不成功。由纯分支平均界，标签保留时八个顶点的正确率总和至多为 $8p_t$，故这两个缺失顶点中至少一个的成功概率至多为 $4q p_t$。当 $q\uparrow1$，对最优器件取收敛子列。保留标签时的极限必须达到 $p_t$，故四个制备分别支撑四条不同轴。任一最优参考态在六端口的次自旋路径上权重为零，而报告非极点必须使用此路径，其零错读出器因而只能报告本轴两极。共同擦除读出器在极限中对全部顶点都弃权，每次擦除的贡献趋零，得到所列一阶展开。两个阈值之间何时首次有严格优势，仍待确定。
+
+对一般有限信道，四个两两不交的输出支撑能无误地传送四条制备轴。反过来若达到 $p_t$，每一对具有正联合概率的制备及所收读出器都须达到纯分支平均上界。根据两比特定理的取等条件，若两个制备可能产生同一输出，就必须使用同一条最优轴。四条轴均须出现，故从每条轴选一个输入即得四个输出支撑两两不交的输入。[有限信道判据与擦除界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435820913)
+:::
+
 
 ## 允许任意旋转不变探测器时，误报能降到多少？
 
