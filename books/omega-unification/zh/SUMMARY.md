@@ -155,6 +155,7 @@
         - [参照标架、记忆与有理时钟](appendix-g-prototile-reference-clocks.md)
     - [由原生横向探针恢复轴向预算](appendix-a-native-calibration-inversion.md)
   - [G.9 实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md)
+    - [圆弧体的反射商与固有时](appendix-g-arc-body-reflection-quotient.md)
   - [G.10 极小圆弧体上的边界输运与时钟](appendix-a-arc-body-transport.md)
     - [圆弧体上的有向直角对角线](appendix-g-oriented-right-angle-diagonals.md)
     - [太极子弧的输运与时钟](appendix-a-arc-body-taiji-subarc-clocks.md)
