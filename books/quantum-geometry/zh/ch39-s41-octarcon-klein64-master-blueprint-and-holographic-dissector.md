@@ -202,7 +202,7 @@ $$
 
 两名读者可以从各自的无序槽恢复有序门。在同一帧的三个子步上，第一标号读 $g$，相邻标号读 $\rho g$，其中 $\rho$ 把每个角位 $0,1,2$ 循环前移一位并固定中心位 $3$。写 $g=8a+b$，令 $U(g)=(\min(a,b),\max(a,b))$。两人分别只看到 $U(g)$ 和 $U(\rho g)$，各自给同一解码者发送定长消息。对 $t\ge1$ 帧，能无误恢复每一个有序门串的整数位数恰为 $c_0\ge t,\ c_1\ge t,\ c_0+c_1\ge6t$。总数来自 $64^t$ 种门串。若一侧连续读到同一非对角槽，另一侧仍须区分 $2^t$ 种门串。单帧时，从 $1+5$ 到 $5+1$ 的五种分配都能达到。用所引 $3+3$ 位表，门 $1$ 和 $8$ 给第一读者同一槽 $(0,1)$，两份消息分别为 $(0,0)$ 和 $(0,5)$，解码者因此能区分它们。若两人各自制备定长量子消息且事先不共享纠缠，零误差解码需要相同的量子比特预算。三个标号都参与时，可共用一张三位表，每帧总计九位最省。只要知道缺失哪一路，余下两路就能恢复每个门。若只问给定标号的第 20 层射线是否有余量低于 $0.155$ 的端点，每位读者只需为全部 20 帧报告一位，表示自己的记录是否与唯一最优父地址相符。任意留下的两位同为 $1$ 就能认证该事件。[通信界的书面证明与编码表](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430455971) · [三路擦除与阈值认证](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430522508)
 
-只留下一个标号时，整份记录也可能不足以判定射线的最低余量。固定任意有限前缀和目标算术标号，接上一帧门 $1$。在每个充分大的深度 $t$ 都能计算一个后代 $q_t$，使 $R(q_t)\to0$。保持其余门相同，分别将这枚门换成 $8,57,26$，得到 $q'_{0,t},q'_{1,t},q'_{2,t}$。三个替换依次保留标号 $0,1,2$ 的整份无序记录，因为它们在该帧保留的槽依次是 $(0,1),(2,6),(0,5)$。对第 $i$ 个替换，整条向前射线的最低余量是 $e^\gamma\ln(t\ln64)-h_i+o(1)$，其中 $(h_0,h_1,h_2)=(16/7,16/7,62/25)$。因此，给定任何正阈值，到足够深时同一原始地址已低于该阈值，而每个单独读者都有一个记录相同、整条射线却高于阈值的替换地址。原始余量趋零时的符号仍未确定。[三种替换与极限常数的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430809019)
+只留下一个标号时，整份记录也可能不足以判定射线的最低余量。固定任意有限前缀和目标算术标号，接上一帧门 $1$。在每个充分大的深度 $t$ 都能计算一个后代 $q_t$，使 $R(q_t)\to0$。保持其余门相同，分别将这枚门换成 $8,57,26$，得到 $q'_{0,t},q'_{1,t},q'_{2,t}$。三个替换依次保留标号 $0,1,2$ 的整份无序记录，因为它们在该帧保留的槽依次是 $(0,1),(2,6),(0,5)$。对第 $i$ 个替换，整条向前射线的最低余量是 $e^\gamma\ln(t\ln64)-h_i+o(1)$，其中 $(h_0,h_1,h_2)=(16/7,16/7,62/25)$。因此，给定任何正阈值，到足够深时同一原始地址已低于该阈值，而每个单独读者都有一个记录相同、整条射线却高于阈值的替换地址。这个渐近估计只给出原始余量趋于零。若采用 [§22.4 的黎曼猜想前提](ch22-s04-critical-line-and-rh.md#thm-robin-of-rh)，则由 Robin 定理，每个整数端点 $n>5040$ 的余量都严格为正。[三种替换与极限常数的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430809019)
 
 用第 $t$ 帧的地址 $q_t$ 截断最小公倍数 $L=\operatorname{lcm}(1,\ldots,q_t)$，可以比较 $64^jL$ 与 $64^{j+1}L$ 的 Robin 余量，其中 $64^j<6t\le64^{j+1}$。令 $Q$ 是这一步中除数比 $\sigma(n)/n$ 的增量除以参考项 $e^\gamma\ln\ln n$ 的增量。$Q>1$ 时余量下降。令 $T_t$ 为使 $|\ln Q|>2^{-b}$ 的最小非负整数 $b$，在 $6t+3$ 位处截顶。固定标号和一个给定门串的方向，在每个上述完整深度区间内按 $1/t$ 加权并归一化。对每个固定整数 $b\ge0$，需要超过 $b$ 位的深度权重随 $j\to\infty$ 趋于 $2^{1-b}/\ln64$。对 Born 几乎每个方向，平均分离位数趋于 $4/\ln64\approx0.9618$。这一均值可以小于一，因为约 $51.91\%$ 的权重在 $b=0$ 时就已越过门槛。[单标号的精度分布与均值](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428817382)
 
@@ -360,7 +360,7 @@ $$
 
    固定标架并保留竖直、水平生成元的标记，一共有 $576$ 对射影解，其中 $504$ 对可提升，$72$ 对提升受阻。[`fixed_frame_counts`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_frame_counts)
 
-   以原生门同时换标架的共轭类计数见 [@thm-ch39-klein64-marked-conjugacy]。允许保留门群的环境正交换标架时，计数见 [@prop-ch39-klein64-ambient-frames]。[共轭类形式化请求 #1492](https://github.com/the-omega-institute/trureturing-requests/issues/1492)
+   以原生门同时换标架的共轭类总数见 [@thm-ch39-klein64-signed-marked-orbits] 与 [@thm-ch39-klein64-projective-marked-orbits]，提升细分见 [@thm-ch39-klein64-marked-conjugacy]。允许保留门群的环境正交换标架时，计数见 [@prop-ch39-klein64-ambient-frames]。
 
    现在把水平门 $B$ 限于单步原生门，即 $u,v\in S\subset H$，其中 $S$ 由实部为 $1/2$ 的八个单位组成。取 $A=C$ 时，$v=\pm u^{-1}$ 中只有 $v=u^{-1}$ 属于 $S$，故恰有八个水平门 $B=T_{u,u^{-1}}$。由 $u^3=-1$ 得 $B^3=T_{-1,-1}=I$，而 $B(1)=u^2\ne1$。因此每个门的阶都是三，反向绕行给出不同的门 $B^{-1}$。取 $A=J$ 时，$xy=-i$ 的共轭翻转 $u\in S$ 的 $j,k$ 分量，同时保留其实部，故没有原生单门满足射影关系。在闭包中则可取 $B=T_{j,j}$，此时 $JBJ^{-1}=-B^{-1}$。它的射影类满足回路关系，两种带符号提升都保留这个负号。
 
@@ -634,27 +634,32 @@ $$
 **`Chair44`（`7 + 1 = 8`）组合骨架、`64 = 56 + 8` 密度矩阵与幺模非周期生时核实验卡（`chair44-density-matrix-and-unimodular-clock`）。** 三维舞台聚焦第三图层「`Chair44 与 8×8 密度场`」：$4\times 4\times 4$ `Superchair44` 外围 $56$ 枚青色相干子块环抱沿 `[1:1:1]` 嵌入的 $8$ 枚紫色对角角槽子块，联动左侧 $8\times 8 = 64$ 有理密度柱阵 $\boldsymbol{\rho}_\eta$（品红色虚柱标示被剥离的非对角退相干份额）与 $\mathbf{M} = \bigl(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\bigr)$ 幺模推进比 `[7:1] → [55:8] → [433:63]`；拖动舞台琥珀色手柄在默认 $\eta = 1/2$ 处直读 $\mathcal{P} = 11/32,\; S_\Omega = 21/32,\; \operatorname{Tr}\boldsymbol{\rho}_\eta = 1$（绿色 `LEAN ✓` 锚定 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)、[`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass) 与 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）。
 :::
 
-::: {.proposition #thm-ch39-klein64-marked-conjugacy title="固定生成元标记的 Klein64 门对共轭类" status="written-proof" proof="pf-ch39-klein64-marked-conjugacy" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.2, simultaneous conjugacy of marked gate pairs" request="https://github.com/the-omega-institute/trureturing-requests/issues/1492"}
-固定竖直、水平生成元的有序标记 $(a,b)$。在上述两种门群中，取反定向门 $A$ 与保定向门 $B$，满足 $ABA^{-1}=B^{-1}$。换标架只对 $(A,B)$ 同时作内共轭，保持生成元的标记。所得类数如下。
+::: {.theorem #thm-ch39-klein64-signed-marked-orbits title="带符号的有标记 Klein64 门对共轭类总数" lean="D5/S3/Quantum/AURICOmega/Klein64MarkedOrbits.signed_marked_orbit_count"}
+固定竖直、水平生成元的有序标记 $(a,b)$。在上述实单位四元数上的 Hurwitz 原生带符号门群中，取反定向门 $A$ 与保定向门 $B$，满足 $ABA^{-1}=B^{-1}$。换标架用同一个原生门同时内共轭 $A,B$，保持生成元的标记。只允许保定向门换标架时有 $44$ 类，允许全门群时有 $32$ 类。
+:::
 
-| 用于共轭的门 | 射影类 | 可提升的射影类 | 提升受阻的射影类 | 带符号类 |
-| --- | ---: | ---: | ---: | ---: |
-| 保定向门 | 14 | 12 | 2 | 44 |
-| 全门群 | 11 | 9 | 2 | 32 |
+::: proof
+在带符号群中取 $A=T_{1,h}C$，其中 $h=xy\in H=2T$，并写 $B=T_{u,v}$。$ABA^{-1}$ 与 $B^{-1}$ 的因子对分别是 $(v,huh^{-1})$ 与 $(u^{-1},v^{-1})$。两对因子给出同一个带符号算子，当且仅当它们相差共同符号 $s\in\{\pm1\}$。第一坐标给出 $v=su^{-1}$，代入第二坐标得 $huh^{-1}=s v^{-1}=u$。反之，这两个等式也推出回路关系。$B$ 的两个因子可同时变号，故参数为 $(h,[u],s)$。保定向换标架对 $h$ 与 $[u]$ 同时施以对角共轭，保留 $s$。固定 $h$ 的代表与 $s$ 后，按中心化子 $C_H(h)$ 在其射影像上的共轭轨道计数。两个中心元 $h=\pm1$ 各贡献 $4$ 类。共轭能轮换三个坐标轴并反转轴向，故六个纯虚坐标单位共成一类。其中心化子是同轴的四阶循环群，射影像有 $2$ 元。与半整数单位交换的 Hurwitz 单位位于 $1$ 与其虚部张成的实平面上，恰有六个。因此十六个半整数单位分成四个大小为 $4$ 的共轭类，每个中心化子的射影像有 $3$ 元。非中心情形的中心化子均为交换群，计入两种 $s$ 得 $2(2\cdot4+2+4\cdot3)=44$ 类。加入 $C$ 后，$s$ 仍保留，$[u]$ 与 $[u]^{-1}$ 合并，得到 $2(2\cdot3+2+4\cdot2)=32$ 类。 Lean 证明将正规形的等价关系化为有限作用，为每类给出在允许换标架下不变的标签，并验证每个正规形都能到达其标签的代表。完整证明由 Lean 内核检查。
+:::
 
-可提升是指存在满足同一关系的带符号门对。
+::: {.theorem #thm-ch39-klein64-projective-marked-orbits title="射影的有标记 Klein64 门对共轭类总数" lean="D5/S3/Quantum/AURICOmega/Klein64ProjectiveMarkedOrbits.projective_marked_orbit_count"}
+在相应的 Hurwitz 射影门群中，分别认同 $A$ 与 $-A$、$B$ 与 $-B$。取同样标记的有序门对，要求 $ABA^{-1}=B^{-1}$ 在射影群中成立。用同一个原生门同时共轭两者，只允许保定向门时有 $14$ 类，允许全门群时有 $11$ 类。
+:::
+
+::: proof
+以 $T_{1,x}$ 共轭使竖直门的首因子化为 $1$，留下两个在射影群中交换的标签。保定向换标架同时共轭这两个标签，反定向换标架还对水平标签取逆。有限证书验证每次允许的变换都保持类标签，且每个正规形都能到达相应的代表。完整证明由 Lean 内核检查。
+:::
+
+::: {.proposition #thm-ch39-klein64-marked-conjugacy title="有标记的 Klein64 门对共轭类的提升" status="written-proof" proof="pf-ch39-klein64-marked-conjugacy" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.2, simultaneous conjugacy of marked gate pairs" request="https://github.com/the-omega-institute/trureturing-requests/issues/1492"}
+沿用 [@thm-ch39-klein64-signed-marked-orbits] 与 [@thm-ch39-klein64-projective-marked-orbits] 的两种原生换标架。可提升是指某个代表有满足同一关系的带符号门对。只允许保定向门时，射影类中有 $12$ 类可提升、$2$ 类受阻。允许全门群时，有 $9$ 类可提升、$2$ 类受阻。遗忘符号把带符号类映到射影类，纤维大小为 $0$、$2$、$4$ 的射影类数依次为 $(2,2,10)$（保定向门）与 $(2,2,7)$（全门群）。
 :::
 
 ::: {.proof #pf-ch39-klein64-marked-conjugacy}
 记 $K=H/\{\pm1\}\cong A_4$，并用 $[w]$ 表示 $w\in H$ 在 $K$ 中的像。固定标架中的计数可逐个 $A$ 相加。在 $K$ 中，$xy$ 取恒等元、对合、三循环的方式分别有 $1,3,8$ 种，每个 $xy$ 对应 $12$ 个射影 $A$。由前面的固定 $A$ 计数，共有 $12(12+3\cdot4+8\cdot3)=576$ 对射影解，其中 $12(12+3\cdot2+8\cdot3)=504$ 对可提升。分别改变 $A,B$ 的整体符号仍满足关系，故每对可提升的射影解恰有四对带符号提升，共 $2016$ 对。
 
-在射影群中，以 $T_{1,x}$ 共轭可把 $A=T_{x,y}C$ 化为 $T_{1,h}C$，其中 $h=xy$。关系随即给出 $B=T_{u,u^{-1}}$ 与 $hu=uh$。保定向换标架要让竖直门的首因子仍为 $1$，就须用相同的左右因子。因此先在 $K$ 的共轭类中选定 $h$，再按中心化子 $C_K(h)$ 中的共轭类选取 $u$。$h$ 取恒等元、一个对合、两类三循环的代表时，分别贡献 $4,4,3,3$ 类，共 $14$ 类。后三个中心化子是 Klein 四元群 $V_4$ 和两个三阶循环群。由固定 $A$ 的提升条件，受阻恰在 $h$ 为对合、$u$ 为 $V_4$ 中另外两个对合时发生。取 $h=[i]$，则 $u=[j]$ 或 $[k]$，这些轴的四元数提升无论取何符号都反交换。
+在射影群中，以 $T_{1,x}$ 共轭可把 $A=T_{x,y}C$ 化为 $T_{1,h}C$，其中 $h=xy$。关系随即给出 $B=T_{u,u^{-1}}$ 与 $hu=uh$。保定向换标架要让竖直门的首因子仍为 $1$，就须用相同的左右因子。因此先在 $K$ 的共轭类中选定 $h$，再按中心化子 $C_K(h)$ 中的共轭类选取 $u$。$h$ 取恒等元、一个对合、两类三循环的代表时，分别贡献 $4,4,3,3$ 类，共 $14$ 类。后三个中心化子是 Klein 四元群 $V_4$ 和两个三阶循环群。由固定 $A$ 的提升条件，受阻恰在 $h$ 为对合、$u$ 为 $V_4$ 中另外两个对合时发生。取 $h=[i]$，则 $u=[j]$ 或 $[k]$，这些轴的四元数提升无论取何符号都反交换。 全门群还允许以 $C$ 共轭。交换因子后再以 $T_{1,h}$ 恢复正规形，作用为 $(h,u)\mapsto(h,u^{-1})$。当 $h=1$ 时，$u$ 的两类三循环合并。在每个三阶中心化子内，两个非恒等元也合并。于是类数为 $3+4+2+2=11$，两个受阻类各自保留。
 
-全门群还允许以 $C$ 共轭。交换因子后再以 $T_{1,h}$ 恢复正规形，作用为 $(h,u)\mapsto(h,u^{-1})$。当 $h=1$ 时，$u$ 的两类三循环合并。在每个三阶中心化子内，两个非恒等元也合并。于是类数为 $3+4+2+2=11$，两个受阻类各自保留。
-
-在带符号群中取 $A=T_{1,h}C$，其中 $h=xy\in H=2T$，并写 $B=T_{u,v}$。$ABA^{-1}$ 与 $B^{-1}$ 的因子对分别是 $(v,huh^{-1})$ 与 $(u^{-1},v^{-1})$。两对因子给出同一个带符号算子，当且仅当它们相差共同符号 $s\in\{\pm1\}$。第一坐标给出 $v=su^{-1}$，代入第二坐标得 $huh^{-1}=s v^{-1}=u$。反之，这两个等式也推出回路关系。$B$ 的两个因子可同时变号，故参数为 $(h,[u],s)$。保定向换标架对 $h$ 与 $[u]$ 同时施以对角共轭，保留 $s$。固定 $h$ 的代表与 $s$ 后，按中心化子 $C_H(h)$ 在其射影像上的共轭轨道计数。两个中心元 $h=\pm1$ 各贡献 $4$ 类。共轭能轮换三个坐标轴并反转轴向，故六个纯虚坐标单位共成一类。其中心化子是同轴的四阶循环群，射影像有 $2$ 元。与半整数单位交换的 Hurwitz 单位位于 $1$ 与其虚部张成的实平面上，恰有六个。因此十六个半整数单位分成四个大小为 $4$ 的共轭类，每个中心化子的射影像有 $3$ 元。非中心情形的中心化子均为交换群，计入两种 $s$ 得 $2(2\cdot4+2+4\cdot3)=44$ 类。加入 $C$ 后，$s$ 仍保留，$[u]$ 与 $[u]^{-1}$ 合并，得到 $2(2\cdot3+2+4\cdot2)=32$ 类。
-
-[原书面证明与独立整数枚举](https://github.com/the-omega-institute/trureturing-books/issues/7585#issuecomment-7425384087)
+对可提升的射影类，固定正规形后，可能的带符号类来自穿喉参数 $h,-h$ 与独立的水平符号 $s$。共轭保持 $h$ 的实部，故只在纯虚坐标轴上才可能认同 $h$ 与 $-h$。取 $h=i$，可提升的水平标签只有 $[1]$ 和 $[i]$，而 $j$ 的共轭固定这两个标签并交换 $i,-i$。因此这两类各有两个带符号类，其余可提升类各有四个。加入反定向换标架只额外允许水平标签取逆，仍保持穿喉共轭类和 $s$，所以这两类仍各有两个带符号类。受阻类的纤维为空。 [原书面证明与独立整数枚举](https://github.com/the-omega-institute/trureturing-books/issues/7585#issuecomment-7425384087) · [类映射纤维的书面推导](https://github.com/the-omega-institute/trureturing-requests/issues/1492#issuecomment-7426932653)
 :::
 
 **折半以后，地址的等概率还能代表弧长吗？** 把母胞中的射线写成 $x+y+z=1$ 的非负三元组。在镜面 $x=y$ 上用 $t=z\in[0,1]$ 定位。采用逐位成对的行列地址，一个对角帧 $(i,i)$ 依次给出三个二位字，每个字为中心 $00$ 或第三角 $11$。中心把 $(x,y,z)$ 送到 $(y+z,x+z,x+y)$，第三角把它送到 $(x,y,x+y+z)$。除以坐标和，镜面上的两个映射便是 $f_0(t)=(1-t)/2$ 和 $f_1(t)=1/(2-t)$。帧尾交换 $x,y$ 固定这条镜面上的每一点。按矩阵右乘，新字作用在复合的最内侧。首层两格各占区间的一半；若先走右格，下一层的分点在 $f_1(1/2)=2/3$，把 $[1/2,1]$ 分成 $1:2$。[逐胞列标与采样约定](https://github.com/the-omega-institute/trureturing-books/issues/7349#issuecomment-7410661532)
@@ -691,7 +696,7 @@ $$
 
 ## 39.11.3 三大闭合动力学方程、九层全规格蓝图总表与第三十九章压轴交棒 {#sec-ch39-11-3}
 
-**哪些四维正交换标架保留门群？** 把二十四个 Hurwitz 单位看作 24 胞体的顶点。在顶点 $1$ 处，六个正交顶点恰好给出三条虚轴。把这组邻接关系搬到任意顶点，就能从内积认出三组四轴标架。例如交换 $i,j$ 保留这三组标架，却翻转四维定向。允许这类换标架，竖直生成元 $a$ 与水平生成元 $b$ 的标记仍各自固定。原生门换标架的计数见 [@thm-ch39-klein64-marked-conjugacy]。
+**哪些四维正交换标架保留门群？** 把二十四个 Hurwitz 单位看作 24 胞体的顶点。在顶点 $1$ 处，六个正交顶点恰好给出三条虚轴。把这组邻接关系搬到任意顶点，就能从内积认出三组四轴标架。例如交换 $i,j$ 保留这三组标架，却翻转四维定向。允许这类换标架，竖直生成元 $a$ 与水平生成元 $b$ 的标记仍各自固定。原生门换标架的计数见 [@thm-ch39-klein64-signed-marked-orbits] 与 [@thm-ch39-klein64-projective-marked-orbits]。
 
 ::: {.proposition #prop-ch39-klein64-ambient-frames title="Klein64 门群的正交正规化子与环境换标架轨道" status="written-proof" proof="pf-ch39-klein64-ambient-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, ambient frames" request="https://github.com/the-omega-institute/trureturing-requests/issues/1531"}
 令 $H=2T$ 为 Hurwitz 单位群，$Q_8=\{\pm1,\pm i,\pm j,\pm k\}$，$C(q)=\bar q$，$T_{a,b}(q)=aqb^{-1}$。设 $G=\{T_{a,b},T_{a,b}C\mid a,b\in H\}$，$O(H)=\{g\in O(4)\mid gH=H\}$，$\pi$ 为 $O(H)$ 在 $H/Q_8$ 的三组标架上的置换作用。则

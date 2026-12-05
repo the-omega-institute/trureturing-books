@@ -40,6 +40,16 @@ $$\cos A\cos B\cos(A+B)=\tfrac14[1+\cos(2A)+\cos(2B)+\cos(2A+2B)].$$
 
 因此三钟全部共用纵坐标时，乘积平均为 $1/4+O(L)$，三次检测判断正交步数奇偶的最佳正确率趋于 $113/216$。两钟共用同一样本、第三钟独立重抽时，超出随机猜测的优势为 $O(L^2)$；三个钟各自独立时为 $O(L^3)$。`CERT` 用上述最优标记及前十万个正零点纵坐标做区间复算，三钟共用的正确率约为 $0.52314850$，只有两钟共用的三种方式均距 $1/2$ 不到 $3\times10^{-9}$。对这三个地址和上述抽样律，随 $T$ 增大，每个单钟可见度的均值和每对钟的乘积均值都趋于零，三钟共用样本的乘积均值却趋于 $1/4$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7424862106)
 
+<a id="mirror-arc-qomega-octarcon-clock-gram"></a>
+
+**MODEL · 三个地址钟的有符号读数能否属于同一实标架？** 令 $x,y,z$ 为[三个地址](#mirror-arc-qomega-octarcon-shared-address-resonance)读出的余弦。用它们作三个非对角元、对角全取 $1$，候选格拉姆行列式为 $D=1+2xyz-x^2-y^2-z^2$。
+
+`ARGUED` 三个钟共用一个纵坐标时，读数为 $\cos A,\cos B,\cos(A+B)$，恰是平面中方向角为 $0,A,A+B$ 的三个单位向量之间的内积，所以逐次都有 $D=0$。
+
+`ARGUED` 让任意一个钟独立重抽、另两个钟共用一个纵坐标。随截止高度增大，三个折叠角 $(a,b,c)=(\arccos x,\arccos y,\arccos z)/\pi$ 趋于单位立方体上的均匀分布。理由是 $\log14,\log65$ 的每个非零整数组合取指数后，至多取一次倒数就是固定的非素数幂，[附录 C](appendix-c.md#尖截断的陆道和) 的估计与[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 消去相应的非恒定傅里叶系数。把两相位之一换成两者之和保留环面上的均匀分布。配方给出 $D=(1-x^2)(1-y^2)-(z-xy)^2$，故 $D\ge0$ 等价于 $|a-b|\le c\le1-|1-a-b|$。不满足的点占据四个体积各为 $1/6$ 的角部四面体，所以 $D<0$ 的极限概率是 $2/3$，$D>0$ 的概率是 $1/3$。前一种读数无法作为同一组三个实单位向量的内积。
+
+`NUM` 以头十万个正纵坐标的全部 $10^{10}$ 个抽样索引对复算，仅刷新母地址 $910$ 时，有 $6\,666\,433\,309$ 至 $6\,666\,434\,290$ 对严格给出 $D<0$。界限计入了纵坐标表的舍入误差。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7425135714)
+
 <a id="mirror-arc-qomega-octarcon-phase-cycle"></a>
 
 **MODEL · 观察者能否对每次输入都单独提取三钟的相位差？** 在[三地址钟](#mirror-arc-qomega-octarcon-shared-address-resonance)的三个输入相位 $A,B,C$ 上加入一组已知偏移 $(\alpha,\beta,\alpha+\beta)$。观察者按固定概率抽取设置，将不同设置下的三次检测记录合并统计。记 $U=e^{2i\alpha},V=e^{2i\beta}$。积化和差给出，三份可见度的乘积在设置上的平均对所有 $A,B,C$ 都恰为 $\cos(A+B-C)/4$，其充要条件是 $\mathbb EU=\mathbb EV=\mathbb E(UV)=0$。这三个条件分别消去三个不同的傅里叶频率。若地址为 $14,65,910$ 且共用一个纵坐标，则 $A+B-C=0$ 对每一个纵坐标成立。即使只用一个固定纵坐标，在前述等先验三次检测模型下，判断步数奇偶的最佳正确率也恰为 $113/216$。
