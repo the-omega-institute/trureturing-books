@@ -337,6 +337,7 @@
   - [J.5 The Beat behind the Two-Sheet Channel: Two Sheets, Twenty-Four Vertices and One Threshold](appendix-j-s05-klein64-two-sheet-beat.md)
     - [J.5.1 Fluctuations between the two ends: a random walk in a channel](appendix-j-s05-s01-klein64-channel-random-walk.md)
     - [J.5.2 The whole picture at weak dephasing: ninety-six tetrahedra and one slow diffusion](appendix-j-s05-s02-klein64-slow-diffusion.md)
+    - [J.5.3 Which families close under one beat: thirteen classes and six qubit families](appendix-j-s05-s03-klein64-closed-families.md)
   - [J.6 Reversing independently depolarized cube vertices](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 Sampling preparation ranks in the disk and the ellipse](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 Exact success rates for heralded cube conversions](appendix-j-s08-heralded-cube-conversions.md)
