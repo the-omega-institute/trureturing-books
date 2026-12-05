@@ -887,21 +887,38 @@ $$
 
 ### 经典零点上的两个正谱读数
 
-将固定次数正确率的余量归一化为 $j_r=4(S_r-1/4)/3$、$h_r=2(T_r-1/2)$，则 $j_r=5^{-r}$、$h_r=(3/2)5^{-r}-(1/2)(-1/5)^r$。记 $K_t(\theta)=(1-t^2)/(1-2t\cos\theta+t^2)$，两对称傅里叶级数给出
+将隐藏次数的重置实验重复 $n$ 轮，各轮独立抽取同律次数，始终保留同一个奇偶块，只查询初始门与终端门。平均转移核为 $Q^n$，两个非常数特征值为 $x^n,y^n$。由前述最优正确率，对 $n\ge0$，归一化的双位正确率余量为 $j_n=x^n$，指定一位的余量为 $h_n=(3/2)x^n-(1/2)y^n$。除几乎必然 $R=0$ 的无重置律外，有 $0<x<1$、$|y|\le x$。记 $K_t(\theta)=(1-t^2)/(1-2t\cos\theta+t^2)$，两个余量序列的对称傅里叶级数给出
 
 $$
-W_J=K_{1/5},\qquad W_T=\tfrac32K_{1/5}-\tfrac12K_{-1/5}.
+W_J=K_x,\qquad W_T=\tfrac32K_x-\tfrac12K_y.
 $$
 
-两核的圆周平均均为一，且严格为正，因为任意角度都有 $K_{1/5}/K_{-1/5}\ge4/9$。[归一化返回核](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-reversal-return-landau-law)恰为线性组合 $(9W_J-4W_T)/5$。因此两个最优查询正确率恢复了返回律的两个谱分量。
-
-在[冻结的经典 RH 输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)下，固定素数 $p$，令 $u=1/(5\sqrt p)$。在计重数的正零点纵坐标上，两个高度归一化的中心和满足
+两核的圆周平均均为一，且严格为正。对 $W_T$ 的正性，由可达三角形得 $y\le x$、$3x-2y\le1$。由于 $(-1,1)$ 上有 $x/(1+x^2)\ge y/(1+y^2)$，比值 $K_x/K_y$ 关于 $\cos\theta$ 单调不减，最小值在 $\theta=\pi$ 处，为 $(1-x)(1+y)/[(1+x)(1-y)]$。此值大于 $1/3$，因为
 
 $$
-\begin{aligned}
-\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(W_J(\gamma\log p)-1)&=-\frac{\log p}{\pi}\frac{u}{1-u},\\
-\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(W_T(\gamma\log p)-1)&=-\frac{\log p}{\pi}\frac{u(2+u)}{1-u^2}.
-\end{aligned}
+1-2x+2y-xy\ \ge\ \tfrac32x(1-x)>0.
 $$
 
-为取此极限，将傅里叶和截断于 $L=\lceil2\log\log Y/\log5\rceil$。两个系数序列的模均由 $2\cdot5^{-r}$ 控制，由 $N(Y)=O(Y\log Y)$ 得除以 $Y$ 后的中心尾项为 $O(5^{-L}\log Y)$。每个保留频率 $p^r$ 的高度归一化余弦主项为 $-\log(p)/(2\pi p^{r/2})$。用于返回核的一致 Landau 估计给出趋于零的总误差，因为 $p^L$ 由 $\log Y$ 的某个固定次幂控制。求和两个几何级数便给出上述极限。同一线性组合恢复先前的返回律极限。
+$Q^n$ 在任意固定初始门处的返回概率为 $(1+9x^n+6y^n)/16$。减去 $1/16$ 后除以初始余量 $15/16$，得傅里叶核 $(3K_x+2K_y)/5=(9W_J-4W_T)/5$。当 $R=1$ 时，恰为[归一化原生返回核](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-reversal-return-landau-law)。
+
+在[冻结的经典 RH 输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)下，固定素数 $p$，记 $u=x/\sqrt p$、$v=y/\sqrt p$。对核 $W$ 定义缩放漂移
+
+$$
+d_p(W)=-\frac{\pi}{\log p}\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(W(\gamma\log p)-1),
+$$
+
+其中正零点纵坐标按重数计。则
+
+$$
+d_p(W_J)=\frac{u}{1-u},\qquad d_p(W_T)=\frac32\frac{u}{1-u}-\frac12\frac{v}{1-v}.
+$$
+
+为取此极限，将傅里叶和截断于 $L=\lceil2\log\log Y/(-\log x)\rceil$。两个系数序列的模均由 $2x^n$ 控制，由 $N(Y)=O(Y\log Y)$ 得除以 $Y$ 后的中心尾项为 $O_x(x^L\log Y)=o(1)$。每个保留频率 $p^n$ 的高度归一化余弦主项为 $-\log(p)/(2\pi p^{n/2})$。用于原生返回核的 Gonek 一致 Landau 估计给出趋于零的总误差，因为 $p^L$ 由 $\log Y$ 的某个固定次幂控制。对几何级数求和即得上述两个漂移。特别是当 $R=1$ 时，$u=1/(5\sqrt p)$、$v=-u$，两漂移归为 $u/(1-u)$ 与 $u(2+u)/(1-u^2)$。
+
+记 $d_J=d_p(W_J)$、$d_T=d_p(W_T)$，则在单个素数上的两极限即可恢复两次查询的完整谱矩
+
+$$
+x=\sqrt p\,\frac{d_J}{1+d_J},\qquad y=\sqrt p\,\frac{3d_J-2d_T}{1+3d_J-2d_T}.
+$$
+
+对固定素数 $p$，此反解在整个混合区域内具有统一的条件控制。映射 $z\mapsto\sqrt p\,z/(1+z)$ 在 $[-1/(1+\sqrt p),1/(\sqrt p-1)]$ 上导数至多为 $\sqrt p(1+1/\sqrt p)^2$，这一区间包含归一化漂移 $u/(1-u)$ 与 $v/(1-v)$ 的可能取值。因此可从理想极限读数稳定地恢复两个谱矩。对被排除的几乎必然 $R=0$ 的律，序列为常数，两个平均为一的密度均变为零角处的单位点质量。独立重抽门的闭包点 $x=y=0$ 给出常数核及零漂移。

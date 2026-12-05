@@ -887,21 +887,38 @@ with its origin removed. Each finite even count contributes at most one to its w
 
 ### Two positive spectral readouts at the classical zeros
 
-Normalize the fixed-count success excesses by $j_r=4(S_r-1/4)/3$ and $h_r=2(T_r-1/2)$. Then $j_r=5^{-r}$ and $h_r=(3/2)5^{-r}-(1/2)(-1/5)^r$. With $K_t(\theta)=(1-t^2)/(1-2t\cos\theta+t^2)$, their symmetric Fourier series give
+Repeat the hidden-count reset experiment for $n$ epochs, with independent counts of the same law in each epoch and the same block kept throughout. Query only the initial and terminal gates. The averaged intervening kernel is $Q^n$, with nonconstant eigenvalues $x^n,y^n$. By the preceding optimal scores, the normalized joint and single-bit success excesses are $j_n=x^n$ and $h_n=(3/2)x^n-(1/2)y^n$ for $n\ge0$. Except for the no-reset law $R=0$ almost surely, $0<x<1$ and $|y|\le x$. Write $K_t(\theta)=(1-t^2)/(1-2t\cos\theta+t^2)$. The symmetric Fourier series of the two excess sequences give
 
 $$
-W_J=K_{1/5},\qquad W_T=\tfrac32K_{1/5}-\tfrac12K_{-1/5}.
+W_J=K_x,\qquad W_T=\tfrac32K_x-\tfrac12K_y.
 $$
 
-Both kernels have circle mean one and are strictly positive: $K_{1/5}/K_{-1/5}\ge4/9$ for every angle. The [normalized return kernel](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-reversal-return-landau-law) is the exact linear combination $(9W_J-4W_T)/5$. Thus the optimal query scores recover both spectral components in the return law.
-
-Under the [frozen classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), for a fixed prime $p$ and $u=1/(5\sqrt p)$, the two centered height-normalized sums over positive zero ordinates with multiplicity satisfy
+Both kernels have circle mean one and are strictly positive. To see the latter property for $W_T$, the feasible triangle gives $y\le x$ and $3x-2y\le1$. The ratio $K_x/K_y$ is nondecreasing in $\cos\theta$ since $x/(1+x^2)\ge y/(1+y^2)$ on $(-1,1)$. Its minimum occurs at $\theta=\pi$ and is $(1-x)(1+y)/[(1+x)(1-y)]$. This is greater than $1/3$ because
 
 $$
-\begin{aligned}
-\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(W_J(\gamma\log p)-1)&=-\frac{\log p}{\pi}\frac{u}{1-u},\\
-\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(W_T(\gamma\log p)-1)&=-\frac{\log p}{\pi}\frac{u(2+u)}{1-u^2}.
-\end{aligned}
+1-2x+2y-xy\ \ge\ \tfrac32x(1-x)>0.
 $$
 
-To take these limits, truncate the Fourier sums at $L=\lceil2\log\log Y/\log5\rceil$. Both coefficient sequences have magnitudes bounded by $2\cdot5^{-r}$, so the centered tail after division by $Y$ is $O(5^{-L}\log Y)$ from $N(Y)=O(Y\log Y)$. For each retained frequency $p^r$ the height-normalized cosine main term is $-\log(p)/(2\pi p^{r/2})$. The uniform Landau estimate used for the return kernel gives a total error tending to zero since $p^L$ is bounded by a fixed power of $\log Y$. Summing the two geometric series gives the limits. Their same linear combination reproduces the earlier return-law limit.
+The return probability of $Q^n$ at any fixed initial gate is $(1+9x^n+6y^n)/16$. Subtracting $1/16$ and normalizing by the initial excess $15/16$ yields the Fourier kernel $(3K_x+2K_y)/5=(9W_J-4W_T)/5$. For $R=1$ this is exactly the [normalized native return kernel](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-reversal-return-landau-law).
+
+Under the [frozen classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), fix a prime $p$ and put $u=x/\sqrt p$, $v=y/\sqrt p$. For a kernel $W$ let its scaled drift be
+
+$$
+d_p(W)=-\frac{\pi}{\log p}\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(W(\gamma\log p)-1),
+$$
+
+where the positive zero ordinates are counted with multiplicity. Then
+
+$$
+d_p(W_J)=\frac{u}{1-u},\qquad d_p(W_T)=\frac32\frac{u}{1-u}-\frac12\frac{v}{1-v}.
+$$
+
+To take these limits, truncate the Fourier sums at $L=\lceil 2\log\log Y/(-\log x)\rceil$. Both coefficient sequences have magnitudes bounded by $2x^n$, so the centered tail after division by $Y$ is $O_x(x^L\log Y)=o(1)$ from $N(Y)=O(Y\log Y)$. For each retained frequency $p^n$ the height-normalized cosine main term is $-\log(p)/(2\pi p^{n/2})$. Gonek's uniform Landau estimate used for the native return kernel gives a total error tending to zero since $p^L$ is bounded by a fixed power of $\log Y$. Summing the geometric series gives the two drifts. In particular, for $R=1$ one has $u=1/(5\sqrt p)$, $v=-u$, so the two drifts reduce to $u/(1-u)$ and $u(2+u)/(1-u^2)$.
+
+Writing $d_J=d_p(W_J)$ and $d_T=d_p(W_T)$, the two limits at a single prime recover the full two-query spectrum by
+
+$$
+x=\sqrt p\,\frac{d_J}{1+d_J},\qquad y=\sqrt p\,\frac{3d_J-2d_T}{1+3d_J-2d_T}.
+$$
+
+This inversion remains well-conditioned throughout the mixing region for fixed $p$. The map $z\mapsto \sqrt p\, z/(1+z)$ has derivative at most $\sqrt p(1+1/\sqrt p)^2$ on $[-1/(1+\sqrt p),1/(\sqrt p-1)]$, the possible range of either normalized drift $u/(1-u)$ or $v/(1-v)$. Both spectra can therefore be recovered stably from the ideal limiting readouts. At the excluded law $R=0$ almost surely the sequence is constant, giving a unit point mass at zero angle in place of the two mean-one densities. The independently resampled closure point $x=y=0$ gives constant kernels and zero drifts.
