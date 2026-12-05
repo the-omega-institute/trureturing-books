@@ -420,28 +420,52 @@ $$
 固定四面体置换群 $S_4$ 的一个子群 $H$。全局平行算子沿覆盖曲面上的任何闭路输运后都必须恢复原值。这包括绕曲面生成元的回路和绕锥点的小回路。
 
 ::: {.theorem #thm-klein64-global-holonomy-spectrum title="有限覆盖的输运群与全局地址算子" status="written-proof" proof="pf-klein64-global-holonomy-spectrum" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Holonomy spectrum of Klein64 covers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
-在仅于四个锥点分歧、剩余输运群为 $H$ 的连通覆盖中，最小次数是 $[S_4:H]$。若 $s$ 为 $H$ 中的双换位个数，则每层负曲率原子总质量的最小值为 $8\pi-4\pi s/3$。同一个覆盖同时达到这两个最小值。末列是全局平行算子代数的有理维数，剩余输运群相同的覆盖都取此值。
+在仅于四个锥点分歧、剩余输运群为 $H$ 的连通覆盖中，最小次数是 $[S_4:H]$。若 $s$ 为 $H$ 中的双换位个数，则每层负曲率原子总质量的最小值为 $8\pi-4\pi s/3$。同一个覆盖同时达到这两个最小值。剩余输运群相同的覆盖具有相同的全局平行算子维数。末列给出下文寄存器定理所确定的代数，其中 $M_j=M_j(\mathbb Q)$。
 
-| $H$ 的共轭类型 | 最小次数 | $s$ | 全局维数 |
-| --- | ---: | ---: | ---: |
-| 平凡群 | 24 | 0 | 64 |
-| 一个单换位生成的群 | 12 | 0 | 40 |
-| 一个双换位生成的群 | 12 | 1 | 32 |
-| $C_3$ | 8 | 0 | 24 |
-| $C_4$ | 6 | 1 | 16 |
-| 正则作用的 $V_4$ | 6 | 3 | 16 |
-| 两个不相交单换位生成的群 | 6 | 1 | 24 |
-| 固定一个顶点的 $S_3$ | 4 | 0 | 20 |
-| 作用于正方形的 $D_8$ | 3 | 3 | 12 |
-| $A_4$ | 2 | 3 | 8 |
-| $S_4$ | 1 | 3 | 8 |
+| $H$ 的共轭类型 | 最小次数 | $s$ | 全局维数 | 有理代数 |
+| --- | ---: | ---: | ---: | --- |
+| 平凡群 | 24 | 0 | 64 | $M_8$ |
+| 一个单换位生成的群 | 12 | 0 | 40 | $M_6\times M_2$ |
+| 一个双换位生成的群 | 12 | 1 | 32 | $M_4^2$ |
+| $C_3$ | 8 | 0 | 24 | $M_4\times M_2(\mathbb Q(\sqrt{-3}))$ |
+| $C_4$ | 6 | 1 | 16 | $M_2^2\times M_2(\mathbb Q(i))$ |
+| 正则作用的 $V_4$ | 6 | 3 | 16 | $M_2^4$ |
+| 两个不相交单换位生成的群 | 6 | 1 | 24 | $M_4\times M_2^2$ |
+| 固定一个顶点的 $S_3$ | 4 | 0 | 20 | $M_4\times M_2$ |
+| 作用于正方形的 $D_8$ | 3 | 3 | 12 | $M_2^3$ |
+| $A_4$ | 2 | 3 | 8 | $M_2^2$ |
+| $S_4$ | 1 | 3 | 8 | $M_2^2$ |
 :::
 
 ::: {.proof #pf-klein64-global-holonomy-spectrum}
 记穿孔曲面的满射输运为 $\rho:\Gamma\to S_4$。像为 $H$ 的覆盖子群包含在 $\rho^{-1}(H)$ 中，故覆盖必经过 $\rho^{-1}(H)$ 的余类覆盖。后者次数为 $d=[S_4:H]$，像恰为 $H$。锥点小回路 $b$ 在各层上作用为对合。固定层占 $s/3$，因为 $g$ 均匀遍历 $S_4$ 时，$g^{-1}bg$ 均匀遍历三个双换位。故每个底锥点的不同提升数等于对合的循环数 $d(1+s/3)/2$。再取 $m$ 重覆盖，每个中间点至多有 $m$ 个提升，按层数平均的提升个数不能增大。每个局部次数 $e$ 贡献负曲率质量 $3\pi e-2\pi$，在四个底锥点上求和即得最小质量公式。
 
-两个四面体承载同一个四标号置换作用的两个副本。在地址有序对的每个轨道上，全局矩阵可独立指定一个有理元素。因此全局维数等于四标号有序对轨道数的四倍，即 $(4/|H|)\sum_{g\in H}|\operatorname{Fix}(g)|^2$，得到末列。非传递子群要么包含在某个顶点的稳定子群中，要么分别保持两对标号。传递子群的阶为 $4,8,12$ 或 $24$。四阶时为循环群或正则 $V_4$，八阶时为 Sylow 子群，十二阶时为指数二子群。由此穷尽表中各项。全部 64 个算子全局平行需要 24 层，而它们[跨过四个锥点延拓](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)只需两层。[余类覆盖与最小代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431132622)
+两个四面体承载同一个四标号置换作用的两个副本。在地址有序对的每个轨道上，全局矩阵可独立指定一个有理元素。因此全局维数等于四标号有序对轨道数的四倍，即 $(4/|H|)\sum_{g\in H}|\operatorname{Fix}(g)|^2$，得到维数一列。非传递子群要么包含在某个顶点的稳定子群中，要么分别保持两对标号。传递子群的阶为 $4,8,12$ 或 $24$。四阶时为循环群或正则 $V_4$，八阶时为 Sylow 子群，十二阶时为指数二子群。由此穷尽表中各项。全部 64 个算子全局平行需要 24 层，而它们[跨过四个锥点延拓](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)只需两层。[余类覆盖与最小代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431132622)
 :::
+
+::: {.theorem #thm-klein64-address-register-recovery title="从地址寄存器恢复输运群" status="written-proof" proof="pf-klein64-address-register-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Recovering holonomy from address registers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
+记四个角标的空间为 $U=\mathbb Q^4$，两个对跖配对的四面体合成 $W=U\oplus U$。角标置换在两个直和项上作相同的置换。上表十一类子群给出十种有理代数 $\operatorname{End}_H(W)$ 的同构类型，仅 $A_4$ 与 $S_4$ 同型。在已标记的角标基底中，该代数在 $S_4$ 共轭作用下的逐点稳定子就是 $H$，唯一例外是 $A_4$ 的稳定子扩大为 $S_4$。若两个寄存器同步经历同一置换，$\operatorname{End}_H(W^{\otimes 2})$ 的逐点稳定子总是恰好等于 $H$。
+
+在适当选择的相同实纯态制备上，固定的 $A_4$ 不变二值测量可以通过输出概率的变化探测奇输运。允许使用两个四面体时恰需两份输入，只占用一个四面体时恰需三份。
+:::
+
+::: {.proof #pf-klein64-address-register-recovery}
+将有理置换模 $U$ 分解，再把各重数加倍。对 $C_3$，三循环给出单因子域 $\mathbb Q(\sqrt{-3})$。对 $C_4$，正则模分解成两条有理直线与 $\mathbb Q(i)$。正则四元群有四个有理特征。非传递四元群有两个常值方向及两个不同的符号特征。对正方形群，常值方向、绕正方形交替变号的直线及正方形的二维平面是两两不等价的绝对不可约项。对 $A_4$ 和 $S_4$，则只有常值直线和绝对不可约的三维零和空间。在各重数空间取自同态代数得到表中各项；单因子及其中心区分了十种类型。
+
+置换固定每个矩阵当且仅当它保持每个角标有序对轨道。对角轨道首先区分角点轨道，立即得到平凡群、单换位群、非传递四元群和顶点稳定子。对双换位，还须保持两个二点轨道之间的配对。对 $C_3,C_4$ 须保持有向循环，对正则 $V_4$ 须保持所有群差，对 $D_8$ 须保持正方形的边。这些条件分别恢复原群。$A_4,S_4$ 在四点上都二重传递，只有相等与不等两种有序对轨道。
+
+两个寄存器的矩阵有四个角标指标。固定各指标所属的四面体，取 $(1,2,3,4)$ 的 $H$ 轨道的指示矩阵。保持这个轨道的置换在全部四个角点上与某个 $H$ 元素一致。故固定代数确定了已标记的群。其维数为 $16|H|^{-1}\sum_{g\in H}|\operatorname{Fix}(g)|^4$，对 $A_4,S_4$ 分别为 $352,240$。一个四面体上的带符号形式 $E_{(a,b),(c,d)}=\varepsilon_{abcd}$ 也可区分这两个群。交换两对指标保持其符号，每个奇置换则令其变号。将该形式在其余坐标上延拓为零。若 $G$ 是正定不变的地址 Gram 矩阵，对应的自伴观测量为 $(G\otimes G)^{-1}E$。
+
+在这个四面体上制备相同的 $u\otimes u$ 时，$E$ 的读数为零。对一般实地址射线 $w=(x,y)$，取四次式
+$$
+F(x,y)=\det[\mathbf 1,x,y,x\circ y],
+$$
+其中 $\circ$ 表示逐项相乘。置换角标即置换行。在 $x=(0,0,1,1)$、$y=(0,1,0,1)$ 处行列式为 $-1$。只占用一个四面体时，其四个振幅的任何交替多项式在各超平面 $x_a=x_b$ 上均为零，故被六次 Vandermonde 多项式 $\prod_{a<b}(x_a-x_b)$ 整除。对 $m$ 份相同实输入，$A_4$ 不变效应的期望值之奇部具有 $2m$ 次分子和不变分母 $(w^TGw)^m$。因此单一四面体上 $m\ge3$，取互异振幅并使用 Vandermonde 多项式即达下界。允许使用两个四面体时，单份的两个交换子代数相等，仍无法区分奇偶。
+
+对上述任一个能探测奇偶的多项式，作对称极化得到 $m$ 个寄存器上的有理对称形式 $S$，其在 $w^{\otimes m}$ 上的取值即原多项式，奇置换使其变号。物理观测量 $O=(G^{\otimes m})^{-1}S$ 自伴，取足够小的正有理数 $\lambda$ 即得效应 $(I\pm\lambda O)/2$。对上述制备，奇输运交换两个结果的概率。[标架算子与实纯态证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433158794) · [物理 Gram 形式](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)
+:::
+
+对 $n$ 个角点、每点 $r$ 个标记坐标，设 $d_r(n)$ 是 $r$ 变量中 $n$ 个互异单项式的最小总次数。要用相同实输入的测量概率恢复任意标架子群，最坏情形恰需 $\lceil d_r(n)/2\rceil$ 份。[一般判据与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433194678)
 
 ### 要求覆盖在原曲面上正规时，曲率代价怎样变化？
 
