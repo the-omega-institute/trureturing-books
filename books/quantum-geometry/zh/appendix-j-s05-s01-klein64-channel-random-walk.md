@@ -19,13 +19,13 @@ $$
 **两种步长的游动（手工推导）。** 对每个起始的 $I_0$，第 1、2 条对 $c<\nu<1$ 成立，第 3 至 7 条另设 $\nu>\sqrt c$（漂移为正）：
 
 1. 漂移与方差。几乎必然 $\mathcal Y^{\nu}_n/n\to\mathfrak d_\nu=\tfrac13\ln c+\tfrac23\ln\tfrac\nu c=\tfrac23\ln\tfrac{\nu}{\sqrt c}$，这就是 J.5 的 $\delta_\pm$ 的那个式子；$\operatorname{Var}(\mathcal Y^{\nu}_n)/n\to\mathfrak v_\nu=\tfrac{10}{27}\ln^2\tfrac{c^2}{\nu}$。例：$c=0.8$、$\nu=0.9$ 时 $\mathfrak d_\nu\approx0.00414$，$\mathfrak v_\nu\approx0.0430$，两者之比约为 $10.4$。
-2. 矩函数。对实数 $\vartheta$，$\mathbb E\bigl[e^{\vartheta\mathcal Y^{\nu}_n}\bigm|I_0\bigr]$ 是 $\mathfrak T_\vartheta^{\,n}(1,1)^{\!\top}$ 在 $I_0$ 那一行的分量，
+2. 矩函数。对实数 $\vartheta$，$\mathbb E\bigl[e^{\vartheta\mathcal Y^{\nu}_n}\mathrel{\big|}I_0\bigr]$ 是 $\mathfrak T_\vartheta^{\,n}(1,1)^{\!\top}$ 在 $I_0$ 那一行的分量，
 
    $$
    \mathfrak T_\vartheta=\begin{pmatrix}\tfrac12c^{\vartheta}&\tfrac12(\nu/c)^{\vartheta}\\ \tfrac14c^{\vartheta}&\tfrac34(\nu/c)^{\vartheta}\end{pmatrix},
    $$
 
-   行与列依次是 $I=1$、$I=0$。记 $\mathfrak r_\nu(\vartheta)$ 为 $\mathfrak T_\vartheta$ 较大的本征值，即 $\mathfrak r^2-\bigl(\tfrac12c^{\vartheta}+\tfrac34(\nu/c)^{\vartheta}\bigr)\mathfrak r+\tfrac14\nu^{\vartheta}=0$ 的较大根，$\mathcal L_\nu(\vartheta)=\ln\mathfrak r_\nu(\vartheta)$。则 $\tfrac1n\ln\mathbb E\bigl[e^{\vartheta\mathcal Y^{\nu}_n}\bigm|I_0\bigr]\to\mathcal L_\nu(\vartheta)$，与 $I_0$ 无关；$\mathcal L_\nu$ 是凸函数，$\mathcal L_\nu(0)=0$，$\mathcal L_\nu'(0)=\mathfrak d_\nu$，$\mathcal L_\nu''(0)=\mathfrak v_\nu$。
+   行与列依次是 $I=1$、$I=0$。记 $\mathfrak r_\nu(\vartheta)$ 为 $\mathfrak T_\vartheta$ 较大的本征值，即 $\mathfrak r^2-\bigl(\tfrac12c^{\vartheta}+\tfrac34(\nu/c)^{\vartheta}\bigr)\mathfrak r+\tfrac14\nu^{\vartheta}=0$ 的较大根，$\mathcal L_\nu(\vartheta)=\ln\mathfrak r_\nu(\vartheta)$。则 $\tfrac1n\ln\mathbb E\bigl[e^{\vartheta\mathcal Y^{\nu}_n}\mathrel{\big|}I_0\bigr]\to\mathcal L_\nu(\vartheta)$，与 $I_0$ 无关；$\mathcal L_\nu$ 是凸函数，$\mathcal L_\nu(0)=0$，$\mathcal L_\nu'(0)=\mathfrak d_\nu$，$\mathcal L_\nu''(0)=\mathfrak v_\nu$。
 3. 指数。$\mathcal L_\nu$ 恰有一个负的零点 $\vartheta_\nu$；$\mathcal L_\nu$ 在 $(\vartheta_\nu,0)$ 上为负，在 $(-\infty,\vartheta_\nu)$ 与 $(0,\infty)$ 上为正。方程
 
    $$
@@ -36,14 +36,14 @@ $$
 4. 回摆的概率。记 $\mathfrak h=(\mathfrak h(1),\mathfrak h(0))$ 为 $\mathfrak T_{\vartheta_\nu}$ 的正的右本征向量，$\mathfrak h(1)/\mathfrak h(0)=(\nu/c)^{\vartheta_\nu}/(2-c^{\vartheta_\nu})$，$\mathfrak C_\nu=\max\{\mathfrak h(1)/\mathfrak h(0),\ \mathfrak h(0)/\mathfrak h(1)\}$。对每个 $x>0$，
 
    $$
-   \frac{c^{\lvert\vartheta_\nu\rvert}}{\mathfrak C_\nu}\,e^{-\lvert\vartheta_\nu\rvert x}\ \le\ \Pr\Bigl(\inf_{n\ge0}\mathcal Y^{\nu}_n\le-x\Bigm|I_0\Bigr)\ \le\ \mathfrak C_\nu\,e^{-\lvert\vartheta_\nu\rvert x}.
+   \frac{c^{\lvert\vartheta_\nu\rvert}}{\mathfrak C_\nu}\,e^{-\lvert\vartheta_\nu\rvert x}\ \le\ \Pr\Bigl(\inf_{n\ge0}\mathcal Y^{\nu}_n\le-x\mathrel{\Big|}I_0\Bigr)\ \le\ \mathfrak C_\nu\,e^{-\lvert\vartheta_\nu\rvert x}.
    $$
 
 5. 两个方向的平均都增长。$\mathcal L_\nu(1)>0$；若 $\vartheta_\nu>-1$，又有 $\mathcal L_\nu(-1)>0$。所以几乎必然 $\mathcal Y^{\nu}_n\to+\infty$，而 $\mathbb E\,e^{\mathcal Y^{\nu}_n}$ 与 $\mathbb E\,e^{-\mathcal Y^{\nu}_n}$ 都按指数增长。
 6. 首达的平均拍数。对 $x>0$，记 $\mathfrak t_x$ 为 $\mathcal Y^{\nu}_n\ge x$ 的第一拍。则 $\mathbb E\,\mathfrak t_x<\infty$，并且
 
    $$
-   \mathbb E\bigl[\mathfrak t_x\bigm|I_0\bigr]=\frac{\mathbb E\bigl[\mathcal Y^{\nu}_{\mathfrak t_x}\bigm|I_0\bigr]+\tfrac13I_0\ln(\nu/c^2)}{\mathfrak d_\nu},\qquad x\le\mathcal Y^{\nu}_{\mathfrak t_x}<x+\ln\frac\nu c .
+   \mathbb E\bigl[\mathfrak t_x\mathrel{\big|}I_0\bigr]=\frac{\mathbb E\bigl[\mathcal Y^{\nu}_{\mathfrak t_x}\mathrel{\big|}I_0\bigr]+\tfrac13I_0\ln(\nu/c^2)}{\mathfrak d_\nu},\qquad x\le\mathcal Y^{\nu}_{\mathfrak t_x}<x+\ln\frac\nu c .
    $$
 
 7. $\nu_0=\tfrac12(1+c)$，即 $\beta=0$ 时非 $a$ 的拍的 $cf$。$\eta\to0$ 时，
@@ -62,11 +62,11 @@ $$
 
 证明。第 1 条：$\mathcal Y^{\nu}_n=n\ln(\nu/c)+\ln(c^2/\nu)\sum_{j\le n}I_j$。漂移由有限马尔可夫链的强大数律（J.5 所用的文献结果）得到。平稳时 $I$ 的均值是 $\tfrac13$、方差是 $\tfrac29$；转移矩阵 $\bigl(\begin{smallmatrix}1/2&1/2\\1/4&3/4\end{smallmatrix}\bigr)$ 的另一个本征值是 $\tfrac12-\tfrac14=\tfrac14$，所以 $\operatorname{Cov}(I_0,I_m)=\tfrac29\,4^{-m}$，$\operatorname{Var}\bigl(\sum_{j\le n}I_j\bigr)/n\to\tfrac29\bigl(1+2\sum_{m\ge1}4^{-m}\bigr)=\tfrac29\cdot\tfrac53=\tfrac{10}{27}$；起始分布不是平稳分布时，协方差只差一个按 $4^{-j}$ 衰减的量，极限不变。
 
-第 2 条：$\mathcal Y^{\nu}_n$ 的第 $j$ 步只依赖 $I_j$，所以 $\mathbb E\bigl[e^{\vartheta\mathcal Y^{\nu}_n}\bigm|I_0\bigr]=\sum\mathfrak p(I_0,I_1)e^{\vartheta\mathfrak e(I_1)}\cdots\mathfrak p(I_{n-1},I_n)e^{\vartheta\mathfrak e(I_n)}$，$\mathfrak p$ 是转移概率，$\mathfrak e(1)=\ln c$、$\mathfrak e(0)=\ln(\nu/c)$，这就是 $\mathfrak T_\vartheta^{\,n}$ 的行和。$\mathfrak T_\vartheta$ 的元都为正，较大的本征值是单重的，有正的左右本征向量，所以 $\mathfrak T_\vartheta^{\,n}(1,1)^{\!\top}$ 的两个分量都与 $\mathfrak r_\nu(\vartheta)^n$ 只差有界的正因子。特征多项式的迹与行列式是 $\tfrac12c^{\vartheta}+\tfrac34(\nu/c)^{\vartheta}$ 与 $\tfrac38\nu^{\vartheta}-\tfrac18\nu^{\vartheta}=\tfrac14\nu^{\vartheta}$。凸性：由赫尔德不等式，$\vartheta\mapsto\ln\mathbb E\,e^{\vartheta\mathcal Y^{\nu}_n}$ 是凸的，凸函数的逐点极限是凸的。$\vartheta=0$ 时 $\mathfrak T_0$ 是转移矩阵，$\mathfrak r=1$。记 $p(\mathfrak r,\vartheta)$ 为特征多项式，$p(1,0)=0$，$\partial_{\mathfrak r}p(1,0)=2-\tfrac54=\tfrac34$，$\partial_\vartheta p(1,0)=-\tfrac12\ln c-\tfrac34\ln\tfrac\nu c+\tfrac14\ln\nu=\tfrac14\ln c-\tfrac12\ln\nu$，所以 $\mathfrak r'(0)=\tfrac43\bigl(\tfrac12\ln\nu-\tfrac14\ln c\bigr)=\mathfrak d_\nu$；再对 $p(\mathfrak r(\vartheta),\vartheta)=0$ 求一次导数，直接计算得 $\mathfrak r''(0)-\mathfrak r'(0)^2=\mathfrak v_\nu$。
+第 2 条：$\mathcal Y^{\nu}_n$ 的第 $j$ 步只依赖 $I_j$，所以 $\mathbb E\bigl[e^{\vartheta\mathcal Y^{\nu}_n}\mathrel{\big|}I_0\bigr]=\sum\mathfrak p(I_0,I_1)e^{\vartheta\mathfrak e(I_1)}\cdots\mathfrak p(I_{n-1},I_n)e^{\vartheta\mathfrak e(I_n)}$，$\mathfrak p$ 是转移概率，$\mathfrak e(1)=\ln c$、$\mathfrak e(0)=\ln(\nu/c)$，这就是 $\mathfrak T_\vartheta^{\,n}$ 的行和。$\mathfrak T_\vartheta$ 的元都为正，较大的本征值是单重的，有正的左右本征向量，所以 $\mathfrak T_\vartheta^{\,n}(1,1)^{\!\top}$ 的两个分量都与 $\mathfrak r_\nu(\vartheta)^n$ 只差有界的正因子。特征多项式的迹与行列式是 $\tfrac12c^{\vartheta}+\tfrac34(\nu/c)^{\vartheta}$ 与 $\tfrac38\nu^{\vartheta}-\tfrac18\nu^{\vartheta}=\tfrac14\nu^{\vartheta}$。凸性：由赫尔德不等式，$\vartheta\mapsto\ln\mathbb E\,e^{\vartheta\mathcal Y^{\nu}_n}$ 是凸的，凸函数的逐点极限是凸的。$\vartheta=0$ 时 $\mathfrak T_0$ 是转移矩阵，$\mathfrak r=1$。记 $p(\mathfrak r,\vartheta)$ 为特征多项式，$p(1,0)=0$，$\partial_{\mathfrak r}p(1,0)=2-\tfrac54=\tfrac34$，$\partial_\vartheta p(1,0)=-\tfrac12\ln c-\tfrac34\ln\tfrac\nu c+\tfrac14\ln\nu=\tfrac14\ln c-\tfrac12\ln\nu$，所以 $\mathfrak r'(0)=\tfrac43\bigl(\tfrac12\ln\nu-\tfrac14\ln c\bigr)=\mathfrak d_\nu$；再对 $p(\mathfrak r(\vartheta),\vartheta)=0$ 求一次导数，直接计算得 $\mathfrak r''(0)-\mathfrak r'(0)^2=\mathfrak v_\nu$。
 
 第 3 条：$\mathcal L_\nu$ 凸、$\mathcal L_\nu(0)=0$、$\mathcal L_\nu'(0)=\mathfrak d_\nu>0$（因为 $\nu>\sqrt c$），所以它在 $0$ 的左侧附近为负；正矩阵的较大本征值不小于它的对角元，$\mathfrak r_\nu(\vartheta)\ge\tfrac12c^{\vartheta}\to\infty$（$\vartheta\to-\infty$）。所以有负的零点；凸函数在 $(-\infty,0)$ 上至多一个零点，符号由凸性得到。方程的左边是 $p(1,\vartheta)=(1-\mathfrak r_+)(1-\mathfrak r_-)$，$\mathfrak r_\pm$ 是两个本征值，所以 $\mathcal L_\nu$ 的零点都是它的根。反过来它至多有两个实根：把它写成 $-\tfrac12e^{\vartheta\ln c}+\tfrac14e^{\vartheta\ln\nu}+1-\tfrac34e^{\vartheta\ln(\nu/c)}$，指数依次增大（$\ln c<\ln\nu<0<\ln(\nu/c)$，用到 $c<\nu<1$）。任取 $\ln c<u<\ln\nu$，乘以 $e^{-u\vartheta}$ 再求导，得到四个指数依次增大、系数依次为 $+,+,+,-$ 的指数和；再取 $-u<v<\ln(\nu/c)-u$，乘以 $e^{-v\vartheta}$ 再求导，四个系数全为负，函数严格递减。所以前一个导数至多一个零点，方程至多两个根。在 $\vartheta_\nu$ 处 $\mathfrak r_+=1$，两根之积是行列式，所以 $\mathfrak r_-=\tfrac14\nu^{\vartheta_\nu}$，它小于单重的 $\mathfrak r_+=1$。
 
-第 4 条：记 $\kappa=\lvert\vartheta_\nu\rvert$。$\mathfrak T_{\vartheta_\nu}\mathfrak h=\mathfrak h$ 的第一行是 $\tfrac12c^{\vartheta_\nu}\mathfrak h(1)+\tfrac12(\nu/c)^{\vartheta_\nu}\mathfrak h(0)=\mathfrak h(1)$，即所写的比；$2-c^{\vartheta_\nu}>0$，因为对角元 $\tfrac12c^{\vartheta_\nu}$ 小于本征值 $1$。令 $\mathcal Z_n=e^{\vartheta_\nu\mathcal Y^{\nu}_n}\mathfrak h(I_n)$。$\mathbb E\bigl[e^{\vartheta_\nu(\mathcal Y^{\nu}_{n+1}-\mathcal Y^{\nu}_n)}\mathfrak h(I_{n+1})\bigm|I_0,\dots,I_n\bigr]=(\mathfrak T_{\vartheta_\nu}\mathfrak h)(I_n)=\mathfrak h(I_n)$，所以 $\mathcal Z_n$ 是正的鞅。记 $\mathfrak t$ 为 $\mathcal Y^{\nu}_n\le-x$ 的第一拍，$\{\inf_n\mathcal Y^{\nu}_n\le-x\}=\{\mathfrak t<\infty\}$；停在 $\mathfrak t\wedge n$ 的过程仍是鞅，$\mathbb E\,\mathcal Z_{\mathfrak t\wedge n}=\mathfrak h(I_0)$。上界：$\mathcal Z\ge0$，在 $\{\mathfrak t\le n\}$ 上 $\mathcal Z_{\mathfrak t}\ge e^{\kappa x}\min\mathfrak h$，所以 $\Pr(\mathfrak t\le n)\le\mathfrak h(I_0)e^{-\kappa x}/\min\mathfrak h$，令 $n\to\infty$。下界：$\mathfrak t$ 之前 $\mathcal Y^{\nu}>-x$，向下的一步恰是 $\ln c$，所以 $\mathcal Y^{\nu}_{\mathfrak t}>-x-\lvert\ln c\rvert$，$\mathcal Z_{\mathfrak t\wedge n}\le\max\mathfrak h\cdot e^{\kappa(x+\lvert\ln c\rvert)}$，有界。由第 1 条，几乎必然 $\mathcal Y^{\nu}_n\to+\infty$，在 $\{\mathfrak t=\infty\}$ 上 $\mathcal Z_n\to0$。由有界收敛，$\mathfrak h(I_0)=\mathbb E[\mathcal Z_{\mathfrak t};\mathfrak t<\infty]\le\Pr(\mathfrak t<\infty)\max\mathfrak h\cdot e^{\kappa x}c^{-\kappa}$。两个界里的 $\mathfrak h(I_0)/\min\mathfrak h$ 与 $\max\mathfrak h/\mathfrak h(I_0)$ 都不超过 $\mathfrak C_\nu$。
+第 4 条：记 $\kappa=\lvert\vartheta_\nu\rvert$。$\mathfrak T_{\vartheta_\nu}\mathfrak h=\mathfrak h$ 的第一行是 $\tfrac12c^{\vartheta_\nu}\mathfrak h(1)+\tfrac12(\nu/c)^{\vartheta_\nu}\mathfrak h(0)=\mathfrak h(1)$，即所写的比；$2-c^{\vartheta_\nu}>0$，因为对角元 $\tfrac12c^{\vartheta_\nu}$ 小于本征值 $1$。令 $\mathcal Z_n=e^{\vartheta_\nu\mathcal Y^{\nu}_n}\mathfrak h(I_n)$。$\mathbb E\bigl[e^{\vartheta_\nu(\mathcal Y^{\nu}_{n+1}-\mathcal Y^{\nu}_n)}\mathfrak h(I_{n+1})\mathrel{\big|}I_0,\dots,I_n\bigr]=(\mathfrak T_{\vartheta_\nu}\mathfrak h)(I_n)=\mathfrak h(I_n)$，所以 $\mathcal Z_n$ 是正的鞅。记 $\mathfrak t$ 为 $\mathcal Y^{\nu}_n\le-x$ 的第一拍，$\{\inf_n\mathcal Y^{\nu}_n\le-x\}=\{\mathfrak t<\infty\}$；停在 $\mathfrak t\wedge n$ 的过程仍是鞅，$\mathbb E\,\mathcal Z_{\mathfrak t\wedge n}=\mathfrak h(I_0)$。上界：$\mathcal Z\ge0$，在 $\{\mathfrak t\le n\}$ 上 $\mathcal Z_{\mathfrak t}\ge e^{\kappa x}\min\mathfrak h$，所以 $\Pr(\mathfrak t\le n)\le\mathfrak h(I_0)e^{-\kappa x}/\min\mathfrak h$，令 $n\to\infty$。下界：$\mathfrak t$ 之前 $\mathcal Y^{\nu}>-x$，向下的一步恰是 $\ln c$，所以 $\mathcal Y^{\nu}_{\mathfrak t}>-x-\lvert\ln c\rvert$，$\mathcal Z_{\mathfrak t\wedge n}\le\max\mathfrak h\cdot e^{\kappa(x+\lvert\ln c\rvert)}$，有界。由第 1 条，几乎必然 $\mathcal Y^{\nu}_n\to+\infty$，在 $\{\mathfrak t=\infty\}$ 上 $\mathcal Z_n\to0$。由有界收敛，$\mathfrak h(I_0)=\mathbb E[\mathcal Z_{\mathfrak t};\mathfrak t<\infty]\le\Pr(\mathfrak t<\infty)\max\mathfrak h\cdot e^{\kappa x}c^{-\kappa}$。两个界里的 $\mathfrak h(I_0)/\min\mathfrak h$ 与 $\max\mathfrak h/\mathfrak h(I_0)$ 都不超过 $\mathfrak C_\nu$。
 
 第 5 条：凸、$\mathcal L_\nu(0)=0$、$\mathcal L_\nu'(0)>0$ 给出 $\mathcal L_\nu(1)>0$；$-1<\vartheta_\nu$ 时 $-1$ 在负零点的左侧，由第 3 条 $\mathcal L_\nu(-1)>0$。
 
@@ -169,7 +169,7 @@ $$
 2. 矩函数的极限。对每个实数 $\vartheta$，令 $\mathfrak D_\vartheta=2\exp\bigl(\lvert\vartheta\rvert(2\sup\lvert\mathfrak f\rvert+\mathfrak l\operatorname{diam}\mathfrak B/(1-\mathfrak k))\bigr)$。有一个数 $\mathcal L_\circ(\vartheta)$，使对每个出发的态与每个 $n$，
 
    $$
-   \mathfrak D_\vartheta^{-1}\,e^{n\mathcal L_\circ(\vartheta)}\ \le\ \mathbb E\bigl[e^{\vartheta\mathcal V_n}\bigm|a_0,\mathfrak g_0\bigr]\ \le\ \mathfrak D_\vartheta\,e^{n\mathcal L_\circ(\vartheta)} .
+   \mathfrak D_\vartheta^{-1}\,e^{n\mathcal L_\circ(\vartheta)}\ \le\ \mathbb E\bigl[e^{\vartheta\mathcal V_n}\mathrel{\big|}a_0,\mathfrak g_0\bigr]\ \le\ \mathfrak D_\vartheta\,e^{n\mathcal L_\circ(\vartheta)} .
    $$
 
    所以 $\tfrac1n\ln\mathbb E\,e^{\vartheta\mathcal V_n}\to\mathcal L_\circ(\vartheta)$，对出发的态一致，极限与出发的态无关。
@@ -211,11 +211,11 @@ $$
 
 **回摆与爬升的精确指数（手工推导）。** 设定与范围同「两端的底」。这把推论第 1 条（情形 2）与第 2 条里两个指数 $\kappa_\pm$ 的夹逼换成同一个指数 $\kappa_\circ$；根一端的范围也从 $c>c_{\mathrm r}$ 放宽到 $0.55\le c<1$。
 
-1. 本征函数。有一个函数 $\mathfrak H:\{1,2,3\}\times\mathfrak B\to(0,\infty)$，$\max\mathfrak H\le\mathfrak D_{\vartheta_\circ}\min\mathfrak H$，固定行时 $\ln\mathfrak H$ 对底的态利普希茨（常数 $\kappa_\circ\mathfrak l/(1-\mathfrak k)$），满足 $\mathbb E\bigl[e^{\vartheta_\circ\mathfrak f(\mathfrak g_0,a_1)}\mathfrak H(a_1,\mathfrak g_1)\bigm|a_0,\mathfrak g_0\bigr]=\mathfrak H(a_0,\mathfrak g_0)$。
+1. 本征函数。有一个函数 $\mathfrak H:\{1,2,3\}\times\mathfrak B\to(0,\infty)$，$\max\mathfrak H\le\mathfrak D_{\vartheta_\circ}\min\mathfrak H$，固定行时 $\ln\mathfrak H$ 对底的态利普希茨（常数 $\kappa_\circ\mathfrak l/(1-\mathfrak k)$），满足 $\mathbb E\bigl[e^{\vartheta_\circ\mathfrak f(\mathfrak g_0,a_1)}\mathfrak H(a_1,\mathfrak g_1)\mathrel{\big|}a_0,\mathfrak g_0\bigr]=\mathfrak H(a_0,\mathfrak g_0)$。
 2. 回摆的概率。对每个出发的态与每个 $x>0$，
 
    $$
-   c^{\kappa_\circ}\,\frac{\mathfrak H(a_0,\mathfrak g_0)}{\max\mathfrak H}\,e^{-\kappa_\circ x}\ \le\ \Pr\Bigl(\inf_{n\ge0}\mathcal V_n\le-x\Bigm|a_0,\mathfrak g_0\Bigr)\ \le\ \frac{\mathfrak H(a_0,\mathfrak g_0)}{\min\mathfrak H}\,e^{-\kappa_\circ x}.
+   c^{\kappa_\circ}\,\frac{\mathfrak H(a_0,\mathfrak g_0)}{\max\mathfrak H}\,e^{-\kappa_\circ x}\ \le\ \Pr\Bigl(\inf_{n\ge0}\mathcal V_n\le-x\mathrel{\Big|}a_0,\mathfrak g_0\Bigr)\ \le\ \frac{\mathfrak H(a_0,\mathfrak g_0)}{\min\mathfrak H}\,e^{-\kappa_\circ x}.
    $$
 
    顶点一端，这就是 $\lvert\alpha/w\rvert$ 的线性化曾经退回到出发值的 $1/K$ 以下的概率：它在 $K^{-\kappa_\circ}$ 的两个常数倍之间，两个常数之比不超过 $c^{-\kappa_\circ}\mathfrak D_{\vartheta_\circ}$。

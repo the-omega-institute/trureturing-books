@@ -199,7 +199,7 @@ For the beat of the mirror family see "The invariant family of each stratum"; th
    Examples: at the center, where $\mathsf y_i^2=\tfrac13$, $\mathsf H=\tfrac13$ and $\mathsf N_0=\tfrac1{12}+\tfrac7{36}+\tfrac5{108}-\tfrac{19}{27}=-\tfrac{41}{108}$; at the corners it is $\tfrac1{12}$; on the sides $\mathsf H=0$, at the point with angle $\phi$ one has $(\mathsf y_1\mathsf y_2\mathsf y_3)^2=\tfrac1{54}\sin^23\phi$, so $\mathsf N_0$ is the $\mathsf N(\phi)$ of the edge, and at the midpoint of a side it is $-\tfrac{29}{108}$. The normal growth rate on $\mathsf K$ is
 
    $$
-   \int_{\mathsf K}\mathsf N_0\,\mathsf p\Big/\!\int_{\mathsf K}\mathsf p\approx0.0077005912 .
+   \frac{\int_{\mathsf K}\mathsf N_0\,\mathsf p}{\int_{\mathsf K}\mathsf p}\approx0.0077005912 .
    $$
 
    By item 9 of "The cross ratio" it equals $\tfrac14\mathbb E\,\mathsf H=\tfrac14-\tfrac12\mathbb E(\mathsf y_1^4+\mathsf y_2^4+\mathsf y_3^4)$, so it is positive; the number is a numerical integral, and no closed form for $\mathbb E\,\mathsf H$ was recognized. In passing, $\mathbb E(\mathsf y_1^4+\mathsf y_2^4+\mathsf y_3^4)\approx0.48459882$ and $\mathbb E(\mathsf y_1\mathsf y_2\mathsf y_3)^2\approx0.0050421828$.

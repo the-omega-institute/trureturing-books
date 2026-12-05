@@ -829,4 +829,110 @@ The actual moment error belongs to the new box, so the actual direction satisfie
 
 **Evidence boundary for the inherited-factor refinement.** Independent exact reconstruction completed before reading this group's producer inputs, then exactly matched all $58$ component moments, $277$ power moments, $277$ positive masses and $76729$ first-cutoff kernel coefficients, with zero solve residuals. Independent $320$-bit interval replay used its own reconstructed moments, freshly built native Grams and directly inverted them at all $994$ cutoffs, checking complete budgets, $4970$ individual term intervals and the quantified infinite tail; analytic audit passed $5256$ exact assertions. Every strict decimal bound is compared with original outward dyadic endpoints. These are manual mathematical certificates, not Lean/kernel verification, and do not identify synthetic endpoints with actual moment error. [Derivation and evidence scope for the inherited-factor refinement](https://github.com/the-omega-institute/trureturing-books/issues/8028).
 
+## Thirty-one functions: coherent scalar errors also obstruct every center {#sec-appm-nyman-k31-minimax-obstruction}
+
+The thirty-function cubic-$\Phi_{24}$ enclosure controls every invertible cutoff, but adding a direction changes both the native Gram geometry and the reciprocal enclosure. Retain cubic $\Phi_{24}$, seventh-order $\Phi_{30}$, order-one-hundred-twenty-seven $\Phi_{29}$, every other inherited factor and both quadrature factors, adding only first-order $\Phi_{31}$. The new optimal worst squared error exceeds one even when all component errors must arise from a single measurable scalar error. This is a **manual derivation, not formalized in Lean**, giving no lower bound on actual moment error.
+
+**The new direction and complete reconstruction.** For $0\le x\le1$, put
+
+$$
+\begin{aligned}
+f&=\Phi_{31}=P_{31}=\sum_{r=0}^{30}x^r,\quad z=1-f/31\in[0,30/31],\\
+h^-&=(1+z)/31,\quad h^+=h^-+z^2,\\
+fh^-&=1-z^2,\quad fh^+-1=(f-1)z^2\ge0.
+\end{aligned}
+$$
+
+Thus $0<h^-\le1/f\le h^+$. Multiply the preceding group's $\widetilde H^{\pm}$ by $h^{\pm}$ to obtain the new $H^{\pm}$, and set $S=S_{31}=S_{30}\Phi_{31}$ and $Q_k=R_kS/P_k$ for $2\le k\le31$. Every quotient remains polynomial. Since $P_4$ already contains $\Phi_2\Phi_4$, no factor is added twice; the signed $\Phi_{30}$ variable remains in $[-29/70,1/2]$. The degrees of $S,Q_k$ are $307,306$, and $S(1)=72201776446800$.
+
+Use the preceding complete integral formulas and Jacobian $4t^3$ with the new $H^{\pm},Q$ to rebuild $L,U,D=(U-L)/2,m=(U+L)/2,b,\widehat q$. The reciprocal products have degrees $6903,7210$, $D,m$ have degree $28855$, and component integrands degree at most $30082$. Recompute all $60$ component moments, $307$ power moments and $307$ Bernstein masses; all $29$ inherited midpoint coordinates change. Specifically, put
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{306}{i}x^i(1-x)^{306-i},\quad Q=Z\beta,\\
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0\quad(0\le i\le306),\quad b=Z\omega,\\
+\mathcal B&=\{Z\eta:|\eta_i|\le\omega_i\},\\
+\mathcal C&=\left\{\int_0^1 4t^3\epsilon(t)Q(t^4)\,dt:
+\epsilon\text{ real measurable},\ |\epsilon|\le D\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+The functions in $\mathcal C$ are real and measurable, with the bound understood almost everywhere. The masses are positive because $D\ge0$, $D(0)>0$ and each $\beta_i$ is positive in the open interval. For a common scalar error, taking $\eta_i=\int_0^1 4t^3\epsilon(t)\beta_i(t^4)\,dt$ gives $|\eta_i|\le\omega_i$. The scalar enclosure and the choices $\epsilon=\pm D$ therefore give
+
+$$
+q-\widehat q\in\mathcal C\subseteq\mathcal B,\qquad\pm b\in\mathcal C.
+$$
+
+Here coherence requires only that one scalar error generate all moments; it does not assert that the endpoints are realizable by actual arithmetic error or independently selectable reciprocal-factor errors.
+
+**The native affine target and fresh phases.** Use the preceding real $L^2(0,\infty)$ construction with $\rho_k(u)=\{1/(ku)\}$, $Tc=\sum_{k=1}^{31}c_k\rho_k$, columns $e_k-e_1/k$ for $Z_0$, and $V=TZ_0$. Then $q=V^*\rho_1$, and
+
+$$
+\begin{aligned}
+v_j&=((j\bmod k)/k)_{k=2}^{31},\quad
+A_M=\sum_{j=1}^{M-1}\frac{v_jv_j^{\top}}{j(j+1)},\quad A=\lim_M A_M=V^*V,\\
+y_M&=A_M^{-1}\widehat q,\quad
+\mathcal F_y(e)=(Ay-\widehat q-e)^{\top}A^{-1}(Ay-\widehat q-e).
+\end{aligned}
+$$
+
+The first $30$ rows have exact determinant $1/31$, so precisely the positive integer cutoffs $M\ge31$ are invertible, and $A\succ0$. Directions $\rho_1-Vy$ still satisfy the affine normalization $\sum_kc_k/k=1$, not unit Hilbert norm. Only for $e=q-\widehat q$ is the error-dependent reference $\rho_1-VA^{-1}(\widehat q+e)$ the true affine minimizing direction.
+
+Re-enumerate all $465$ native unordered pairs, with periods at most $930$. Retaining the finite Abel boundary term and using the preceding periodic-mean formula gives
+
+$$
+\begin{aligned}
+N&=4096,\quad R_N=\frac{9393635437006177}{92830855431600},\\
+A_\pm&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,\quad A_-\preceq A\preceq A_+,\\
+L_+&=A_+^{-1}\preceq A^{-1}\preceq A_-^{-1}=L_-.
+\end{aligned}
+$$
+
+Each sandwich matrix has $30$ LDL pivots certified positive by outward intervals. These constants use the new dimension and phases; no thirty-function constant is substituted. Put $H_\pm=Z^{\top}L_\pm Z$; the preceding scalar polarization of the centered inverse interval gives a strict lower bound for all $94249$ ordered coefficients:
+
+$$
+(Z^{\top}A^{-1}Z)_{ij}
+\ge\frac{(H_+)_{ij}+(H_-)_{ij}
+-\sqrt{((H_-)_{ii}-(H_+)_{ii})((H_-)_{jj}-(H_+)_{jj})}}2
+>1.89192374.
+$$
+
+This step retains diagonal uncertainty without squaring an inequality between noncommuting matrices.
+
+**The same optimal radius for both error classes.** Entrywise positivity retains all diagonal and mixed terms, giving $e^{\top}A^{-1}e\le b^{\top}A^{-1}b$ for every $e\in\mathcal B$, with equality at $\pm b$. For $y_*=A^{-1}\widehat q$ and $h=y-y_*$, exact square completion gives
+
+$$
+\begin{aligned}
+\mathcal F_y(e)&=h^{\top}Ah-2h^{\top}e+e^{\top}A^{-1}e,\\
+\frac{\mathcal F_y(b)+\mathcal F_y(-b)}2&=h^{\top}Ah+E_\infty,
+\quad E_\infty=b^{\top}A^{-1}b.
+\end{aligned}
+$$
+
+The preceding minimax argument therefore gives the unique optimal center $y_*$ and
+
+$$
+\begin{aligned}
+\inf_{y\in\mathbb R^{30}}\sup_{e\in\mathcal B}\mathcal F_y(e)
+&=\inf_{y\in\mathbb R^{30}}\sup_{e\in\mathcal C}\mathcal F_y(e)=E_\infty,\\
+5.88021365&<E_\infty<5.88041641.
+\end{aligned}
+$$
+
+The lower and upper bounds are certified by $b^{\top}L_+b$ and $b^{\top}L_-b$, respectively. Since $\mathcal C\subseteq\mathcal B$ contains both endpoints, the worst case needs no independent error choice for each moment. For every integer $M\ge31$, at least one endpoint satisfies $\mathcal F_{y_M}(\pm b)\ge E_\infty>1$; its sign may depend on the center.
+
+The complete first-cutoff error sandwiches retain every mixed term:
+
+| Quantity | Strict interval |
+| --- | --- |
+| $b^{\top}A_{31}^{-1}b$ | $(6.19311603,6.19311604)$ |
+| $\mathcal F_{y_{31}}(-b)$ | $(6.68229576,6.68283284)$ |
+| $\mathcal F_{y_{31}}(b)$ | $(5.35584260,5.35717379)$ |
+
+All $94249$ first-cutoff kernel coefficients are positive too, with exact minimum $2$. The table's anchor energy replaces neither the complete error nor the limiting radius.
+
+**Evidence and scope.** Independent reconstruction using cyclotomic recursion, binomial reciprocal expansion, Newton interpolation, shifted moments and fraction-free positive LDL solves exactly matches all $60$ component moments, $307$ power moments, $307$ positive masses and $94249$ first-cutoff kernel coefficients, with zero linear residuals. Independent outward-interval replay certifies complete endpoint bounds, limiting-energy bounds and positivity of every limiting kernel coefficient; both algorithms share the flint/Arb arithmetic library. These are manual mathematical certificates, not independent Lean-kernel verification.
+
+This obstruction belongs to the new $S_{31}$ enclosure and does not conflict with the thirty-function squared-error bound $0.99622579$ for every $M\ge30$ in its original box. Increasing dimension changes $S,Q,Z,A,\widehat q,\mathcal B$; no nesting between the two native-dimensional boxes is asserted, and no synthetic endpoint is identified with actual moment error.
+
 Earlier groups retain their own dimensions, midpoints, boxes and conclusions, including the twenty-nine-function order-one-hundred-twenty-seven all-cutoff bound $0.99920190$. This section does not use the separate frozen RH theorem. The obstruction for this particular enclosure neither refutes the Nyman route nor establishes growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH.

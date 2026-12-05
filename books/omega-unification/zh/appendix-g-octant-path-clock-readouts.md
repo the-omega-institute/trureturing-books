@@ -368,6 +368,26 @@ $(j_2,j_3)$ 的分布趋向全部 $64$ 个地址的均匀分布，$(j_2,j_2)$ �
 取前一万个正虚部，底数 $(2,3)$ 与 $(2,2)$ 的完整算子最佳猜中率分别恰为 $0.87499748$ 与 $0.749996$。复算时给每个表列虚部取半径 $3\cdot10^{-9}$ 的区间，核定 $\lfloor4\gamma\log(r)/\pi\rfloor\bmod8$；再按地址次数统计一步输出及两步有序乘积的重数。对每种读数取两种深度中较大的先验加权质量，最后求和。所有区间均能唯一判定标签，复位再输入 $i$ 也达到这两个有限表数值。这里的概率对应从该表有放回独立抽取的实验。[零点数据表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [区间核验与整数计数](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/prime-phase-depth.md)
 :::
 
+<a id="ou-quantum-depth-queries"></a>
+
+**一个量子信号能带出多少步数信息？** 在前文双素数时钟的极限实验中，比较一步与指定的 $d\ge2$ 步，给两者相等先验。每一步独立等概率抽取一个双侧门 $T_{a,b}(q)=aqb^{-1}$，共 $64$ 种。装置将所得实正交矩阵 $U$ 作用在复四能级信号上。一次查询对一个信号施门，并行查询重放已抽定的同一门词。观察者可联合制备输入并测量联合输出。此处实际获得的是可供测量的量子态，前面的端点实验则在每次读取时给出完整的输出方向。
+
+::: {.proposition #prop-ou-quantum-depth-queries title="对同一双侧门词作一次与两次量子查询" status="written-proof" proof="pf-ou-quantum-depth-queries" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Parallel quantum queries for a hidden route" request="https://github.com/the-omega-institute/trureturing-requests/issues/1633"}
+一次查询的最佳猜中率为 $1/2$，即使可配备任意量子参考系也是如此。两次并行查询可达 $U_d=1-(1-p_d)^2/2$，其中 $p_d=(1+2(-1/2)^d)/3$。判别一步与两步时，猜中率为 $7/8$。若只用这两个信号，达到 $U_d$ 的纯输入态恰有九条射影线。
+:::
+
+::: {.proof #pf-ou-quantum-depth-queries}
+本节的原始推导与复算由 loning 贡献。
+
+记 $T/V=C_3$ 为射影正四面体旋转群模其克莱因四元子群。每个非零剩余类中的四个单位四元数忽略符号后构成一组正交基。左右各取一类便得到 $16$ 个两两正交的酉矩阵，因为地址 $(a,b),(c,e)$ 的希尔伯特–施密特内积除以四为 $\langle a,c\rangle\langle b,e\rangle$。由这组矩阵的完备性，$UXU^\dagger$ 对它们的平均为 $\operatorname{Tr}(X)I_4/4$。单步与任一较长门词的平均信道因此相同，这对联合态的一个子系统也成立。
+
+在两个信号上制备 $\operatorname{vec}(T_{i,i})/2$，其中 $i$ 是一根已知的四元数虚轴。因 $U$ 为实矩阵，$U\otimes U$ 的输出是 $UT_{i,i}U^\top$ 保持相同归一的向量化，其矩阵等于 $T_{aia^{-1},bib^{-1}}$。两根输出轴忽略符号后各为 $i,j,k$ 之一，九个向量两两正交，所以两侧模 $V$ 的剩余类都可无误读出。这已达到前文已知完整端点算子时的上限 $U_d$。
+
+为刻画所有最优输入，取 $16$ 个基矢 $\operatorname{vec}(T_{u,v})/2$，其中 $u,v\in\{1,i,j,k\}$。四个射影轴单位的共轭作用在单侧四个标签上给出四个不同的符号特征标。固定两侧剩余类后，对左右独立均匀的 $V$ 因子取平均便消去这组基中的所有非对角项。剩余类循环置换各自的三个非恒等标签，固定标签 $1$。设输入的基支撑集为 $C$，用 $sC$ 表示剩余类对 $s$ 作用后的像。完整算子在 $E=(C_3\setminus\{0\})^2$ 上判作一步，在其补集上判作较长门词，两处的似然比较均严格。要取得同一成绩，从两类决定分别得到的 $sC$ 的并集就必须不交。含恒等标签的坐标会隐去该侧的剩余类，使两个并集相交。在余下九个胞上，作用自由且传递。若有两个不同的胞被占，其非零位移必须把 $E$ 平移到自身，但两侧的 $C_3\setminus\{0\}$ 都没有非零平移对称。因此最优纯态只占一个轴对胞。相应的九个矩阵都是信号空间的正交算子，各自产生一个最大纠缠的双信号输入。[完整论证与整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/quantum-depth-query.md)
+:::
+
+若装置以概率 $\alpha$ 重放同一门词，其余时候在同一深度独立重抽，则猜中率超出 $1/2$ 的部分为 $\alpha(U_d-1/2)$，因为重抽分支使两个信道独立地完全去极化。若施门后每个信号还以概率 $\eta$ 独立替换为 $I_4/4$，只要迹掉其中一个，输出便与门词深度无关。此时只有同词重放且两信号都保留的分支贡献辨识增益，结果为 $\alpha(1-\eta)^2(U_d-1/2)$。
+
 <a id="ou-octant-two-frame-memory"></a>
 
 **一次四拍结束后，最后的状态还保留多少父胞信息？**　`MODEL / ARGUED` 连续两帧各选 §38.18 的一枚有理旋子门，第二枚作用在第一枚的输出上。两次选门的联合权重形成 $64\times64$ 表。固定一侧地址，均匀平均另一侧的门，给出的实密度矩阵总是 $I_4/4$。因此只观察终态时，对各自的边际总量有 126 个独立差值不可见。沿用上文每帧至多两次地址受控异或的操作，可以测得其余全部 **3969** 个行列交互差值。若允许一个父地址位控制子地址的选门，终态还能测出子帧的 63 个边际差值。倒过来读取父帧则需要额外的记录或事先编排的反向控制。

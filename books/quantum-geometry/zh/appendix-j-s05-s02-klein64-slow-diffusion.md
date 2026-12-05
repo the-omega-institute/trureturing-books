@@ -199,7 +199,7 @@ $$
    例：中心 $\mathsf y_i^2=\tfrac13$ 处 $\mathsf H=\tfrac13$，$\mathsf N_0=\tfrac1{12}+\tfrac7{36}+\tfrac5{108}-\tfrac{19}{27}=-\tfrac{41}{108}$；角上 $\tfrac1{12}$；边上 $\mathsf H=0$，在角为 $\phi$ 的点 $(\mathsf y_1\mathsf y_2\mathsf y_3)^2=\tfrac1{54}\sin^23\phi$，$\mathsf N_0$ 就是棱上的 $\mathsf N(\phi)$，边的中点是 $-\tfrac{29}{108}$。$\mathsf K$ 上的法向增长率是
 
    $$
-   \int_{\mathsf K}\mathsf N_0\,\mathsf p\Big/\!\int_{\mathsf K}\mathsf p\approx0.0077005912 .
+   \frac{\int_{\mathsf K}\mathsf N_0\,\mathsf p}{\int_{\mathsf K}\mathsf p}\approx0.0077005912 .
    $$
 
    由「交比」第 9 条，它等于 $\tfrac14\mathbb E\,\mathsf H=\tfrac14-\tfrac12\mathbb E(\mathsf y_1^4+\mathsf y_2^4+\mathsf y_3^4)$，所以为正；数值是数值积分，$\mathbb E\,\mathsf H$ 没有认出闭式。顺带 $\mathbb E(\mathsf y_1^4+\mathsf y_2^4+\mathsf y_3^4)\approx0.48459882$，$\mathbb E(\mathsf y_1\mathsf y_2\mathsf y_3)^2\approx0.0050421828$。
