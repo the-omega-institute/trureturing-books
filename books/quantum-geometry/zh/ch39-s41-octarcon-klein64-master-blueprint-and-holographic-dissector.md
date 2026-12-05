@@ -413,6 +413,8 @@ $$
 
 这八个线性无关的地址之间仍有非零内积。允许测量回答「无法判定」时，无误识别单个顶点的最优最坏成功率是 $20/27$，无误识别两个独立制备的地址所成的有序对则是 $400/729$。[对偶向量及 Gram 谱](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429121873)
 
+若只指定输出份数 $m=6a+r\ge1$（$0\le r<6$），精确对跖转换的最小输入份数为 $6a+b_r$，其中 $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$。[全部确定性副本转换](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132)
+
 ::: {.proposition #prop-klein64-octant-invariant-frames title="标架重标号下的十二个闭合帧" status="written-proof" proof="pf-klein64-octant-invariant-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7425268036" request="https://github.com/the-omega-institute/trureturing-requests/issues/1491"}
 在这两组各四个带标号的槽上，取实对称、迹为一的半正定密度矩阵。要求它在上述同时置换下不变。将非对角项乘以 $c$，再将矩阵平方并除以平方的迹，这一拍封闭在五维状态空间中。保留率 $c=1/2$ 时恰有十二个闭合帧，矩阵元全部有理。
 :::
