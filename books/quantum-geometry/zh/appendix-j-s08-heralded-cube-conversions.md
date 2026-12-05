@@ -246,6 +246,27 @@ $w$ 和 $M$ 分别是耦合自旋系数平方的和及其按磁量子数加权�
 若有一个孤立标签，即使把它的对角报告免费提供，另外七个标签仍须覆盖其余 $63$ 个胞。在每一核心上取正对偶矩阵，使同一参考自旋的对角压缩之和至多为恒等。每个胞向允许报告它的端点收取最小的倒易列二次型值。相加所得总成本超过 $802.7866$，严格超过上述可达成本的四倍，故孤立情形不能改进最优率。证书用 $384$ 位区间核对正定主元和全部 $24$ 个正旋转。[完整归约与证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437586647)
 :::
 
+::: {.theorem #thm-klein64-any-label-optimum title="十五个参考比特与任意有限个可见标签" status="written-proof" proof="pf-klein64-any-label-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comments 7437715264, 7437838873 and 7437920484" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
+两端各发送七个信号比特，共同经历同一未知旋转。要求对全部 64 个有序胞零误报，令 $p$ 为最坏胞的最优正确报告率。允许任意有限个与输入无关的可见制备标签，每个标签可使用十五比特参考混态。则 $0.000722602177<p<0.000722602254$。下述有限半定规划的精确最优值恰需十六个标签。能严格超过八标签成功率的最少标签数为九。最优值四舍五入到小数点后九位是 $0.000722602$，严格超过上文的八标签最优值。
+:::
+
+::: {.proof #pf-klein64-any-label-optimum}
+对每个顶点各用一个星形制备，对每个重复端点另用一个专属制备。以 $i$ 为中心的星形给每个关联的有序非对角胞分配一个成功单位，给 $(i,i)$ 分配 $2(1-\eta)$ 个单位，其中 $\eta=369922707/10^9$。专属制备补足 $2\eta$ 个单位。合计十六个标签，每个胞都得到两个单位。记 $Z$ 为十五个归一倒易列构成的矩阵，$D=\operatorname{diag}(2(1-\eta),1,\ldots,1)$，专属对角胞的单位成本为 $C_d=\min\{C(-1)^2,C(1)^2\}$。证书中的矩阵满足 $\bigoplus_L Q_L\succeq ZDZ^*$。按参考成本分配标签概率，再用 Schmidt 构造，即得一致成功率 $g^2/[4(\sum_L\operatorname{tr}Q_L+2\eta C_d)]$，其中 $g=280/369$。
+
+为证上界，可公开参考混态的纯分量并沿用原读出。若某个纯标签能报两个不同的无序对，它们必共有顶点 $i$，最高自旋直线必为 $O^2/\ell_i$；即使 $(i,i)$ 沉默也成立。对这些星形，正对偶矩阵给每个胞分配一个成本下界，取该距离类别、两种次序的倒易列二次型的最小值。对角胞再与 $C_d$ 取小，以包括专属对角制备。三个非对角类别的单位成本下界都小于 16。
+
+只报一个非对角无序对的标签可自选单位输出旋量 $h$。由于参考最高自旋的重数为一，所有成功测量行共用这条旋量直线。信号自旋 $l$ 为奇数时，交换端点保持倒易列的投影，两种次序的成功量因而在该块相加。每个 $L=l\pm1/2$ 在这些奇数 $l$ 中仅出现一次。把倒易列视为 $h$ 的线性函数，记其 $2\times2$ Gram 矩阵为 $H_{lL}$。逐块用柯西–施瓦茨不等式，两种有序报告合计每一成功单位的成本至少为
+$$
+\left(\sum_{l\ {\rm odd},L}\sqrt{h^*H_{lL}h}\right)^2
+\ \ge\ \lambda_{\min}\!\left(\sum_{l\ {\rm odd},L}\sqrt{H_{lL}}\right)^2.
+$$
+三类非对角距离的最小特征值均大于四。验证程序用 $\sqrt{H_{lL}+10^{-12}I}-10^{-6}I$ 给每个平方根取算子下界，再用 384 位区间运算检验正主元。因此同一组成本下界适用于全部纯分量。按各类胞数 $8,24,24,8$ 求和即得总成本下界，用 $g^2$ 除以该和便得所述概率上界。[原证与证书构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437715264) · [可复算的区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/3fac27087129e5e54674ce0a21cbc73fac543111/experiments/klein64-tagged-address-readout/all_labels.py)
+
+有限优化还给出可以实现的真正最优值。令 $V(d)$ 为仅用每个顶点的一颗星和一个专属对角制备、使第 $c$ 类每胞成功需求达到 $d_c$ 的最低总成本。上述预算是参考块与报告权重的线性矩阵不等式。各自旋的正块秩都在可用重数之内，最高自旋限于已定的一条直线。迹成本有界的可行集是紧集，因此至多十六个标签即可实现此优化的最优值。在 $d=\mathbf1$，对偶证书给出 $V(\mathbf1)>796.8$。仅将一个非对角类的逐胞需求增加 $0.01$，三个可行证书分别给出小于 $800,799.28,797.28$ 的成本。凸且正齐次的 $V$ 在该内点有支持超平面。对立方体旋转及端点交换取平均，得到同类每胞的支持价格 $b_c$。若该类有 $n_c$ 个胞，则 $0.01n_c b_c\le V(\mathbf1+0.01e_c)-V(\mathbf1)$。代入 $n_c=24,24,8$，三个非对角单价都小于 16。因此即使允许单独服务一个非对角无序对的标签，其全部报告的计价也至多等于成本。对任意标签求和，得到 $p=g^2/V(\mathbf1)$。最后保留上一定理的七颗星，把第八颗换为本构造的一颗星和配对的专属对角。两种安排给该顶点各胞的份额相同。用两套证书的成本计算，成功率超过 $0.0007206206$，故九标签已严格优于八标签。 [有限归约与九标签构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437838873)
+
+最优成本下，每个非对角胞的支持价格严格小于 16，故专门服务单个非对角无序对的标签不能贡献成功报告。一个物理混态标签若能报告两个不同的无序对，其所有有贡献的纯分量必有同一星形中心。原因是每个成功测量行在唯一最高耦合上的系数非零，对每个最高自旋部分非零的分量都起作用；其余分量沉默。因此每个活跃标签只能承担八种星形或八种专属对角制备中的一种。若少于十六种，可旋转立方体使北极缺一项。对每个有序胞，在可用的关联星形中取最小对偶计价；若允许专属对角制备，也纳入该对角成本取小。正对偶矩阵给出的总成本在缺北极星形时大于 $829.48$，在缺北极专属对角时大于 $796.9667$。两者都高于已可实现的成本 $796.828$，故十六种均不可缺。[原证与缺项证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437920484)
+:::
+
 ::: {.theorem #thm-klein64-sixteen-reference-top title="固定十六位参考态的最高自旋" status="written-proof" proof="pf-klein64-sixteen-reference-top" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, The top spin of a fixed sixteen-qubit reference" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
 要求全部 64 个有序地址零误报。选定顶点 $v$，在两个坐标都避开 $v$ 的 49 个地址中，总自旋零对最坏地址的正确概率贡献严格小于 $(280/369)^2/912<25/39204$，即使读出器能看见制备标签。现取同一个固定的十六位参考密度 $\rho$，读出器独立于制备。若每个地址的正确概率都达到 $25/39204$，则自旋八块 $P_8\rho P_8$ 是 $O^2$ 所在线的一维投影的正倍数，其中 $O=\prod_v\ell_v$ 为倒易坐标下的立方体八次式。
 :::
