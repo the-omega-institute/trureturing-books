@@ -314,7 +314,7 @@ $$
 
 The sine-sign coefficients $4/(\pi j)$ at positive odd $j$ pair at indices $(Br,Ar)$ for odd $r$. By the $L^2$ inner product their mean product is $1/(AB)$. Since $A,B$ are distinct positive odd integers, $AB\ge3$ and $2|C|\le\mathbb E|Y+Z|=1+\mathbb E(YZ)\le4/3$.
 
-For the lower bound let $K=F_{11}^2/(81/11)$ be the squared Fejér kernel defined below and let $q=s*K$ in circle coordinates. Its Fourier factors are $\kappa_j=(11/81)\sum_k f_k f_{j-k}$, where $f_k=(1-|k|/11)_+$. They are nonnegative and decrease weakly with $|j|$. Indeed $f$ is the average of indicators of centered integer intervals of radii $0,\ldots,10$, and each convolution of two such indicators decreases weakly away from zero. The only frequencies of $q$ are odd and have magnitude at most $19$.
+For the lower bound let $K=F_{11}^2/(81/11)$ be the squared Fejér kernel defined above and let $q=s*K$ in circle coordinates. Its Fourier factors are $\kappa_j=(11/81)\sum_k f_k f_{j-k}$, where $f_k=(1-|k|/11)_+$. They are nonnegative and decrease weakly with $|j|$. Indeed $f$ is the average of indicators of centered integer intervals of radii $0,\ldots,10$, and each convolution of two such indicators decreases weakly away from zero. The only frequencies of $q$ are odd and have magnitude at most $19$.
 
 Write $P$ for the mean of the product of the three smoothed signs. Each coordinate is uniform and translation by $v\in[-1/2,1/2]$ changes $s$ in $L^1$ by $4|v|$, so $|C-P|\le12\int |v|K(v)\,dv$. The Fourier coefficients of $|v|$ on this interval are $1/4$ at zero and $-1/(\pi^2j^2)$ at odd $j$, by integration on the half intervals. The other coefficients vanish. The explicit convolution gives
 
