@@ -143,6 +143,20 @@ $$Y^2+2sXY+8a^2z^2Y=X^3.$$
 $s,a$ 都是四次多项式。六个单根 $az=0$ 给出 $I_6$ 纤维，$s^3-27a^2z^2$ 的十二个单根给出 $I_1$ 纤维，无穷远为良纤维。$(0,0)$ 的切线三重相交，给出三挠。三同源下降的第一像除去此扭点后只能取常数类，因为 $a,z$ 各不可约且无穷远处的赋值为三的倍数。对偶下降的潜在因子 $s^3-27a^2z^2$ 在 $\mathbf Q(\sqrt{-3})$ 上仍不可约，由范数立方条件也只剩常数。每个圆上取一个已验证秩零、扭三的良纤维，随后在 $t=0$ 处的一个有理素数检验赋值，就排除剩余常数类。两像的阶为三与一，故泛型有理秩为零。扭群又单射到该良纤维，得到所述截面群。[椭圆曲面与判别式](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430766488) · [三下降与十二组赋值](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430896178)
 :::
 
+在同一条叶圆上，第一条余线有时能通过一个素数处的检验，另两条却无法同时补进。把参数按高度排列，可以数出这种情形通常会遇到多少个素数。
+
+::: {.proposition #prop-seven-slot-leaf-local-primes title="一条余线与三条余线的素数障碍" status="written-proof" proof="pf-seven-slot-leaf-local-primes" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7431448502" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+在平方长 $7884$ 的十五条有理叶圆中固定一条。从其高度至多 $B$ 的正则有理参数中均匀取 $t$。以 $\omega_1(t)$ 计第一条余线在 $\mathbb Q_p$ 上不存在的素数，以 $\omega_3(t)$ 计三条有序余线在 $\mathbb Q_p$ 上无法同时补全的素数。令 $\Delta_1=1,\ \Delta_3=3/2$。当 $B\to\infty$ 时，对 $i=1,3$ 各有
+$$\frac{\omega_i(t)-\Delta_i\log\log B}{\sqrt{\Delta_i\log\log B}}\ \Longrightarrow\ N(0,1).$$
+因此，允许第一条余线而阻碍整组三线的素数个数，除以 $\log\log B$ 后依概率趋于 $1/2$。
+:::
+
+::: {.proof #pf-seven-slot-leaf-local-primes}
+记 $Q$ 为三锚度量，$D$ 为残差，$H=D^{-1}$，$K=Q-H$。第一余线落在锥 $\ell^{\mathsf T}K\ell=0$ 上，三条有序余线再要求 $-\ell^{\mathsf T}H\operatorname{adj}(K)H\ell$ 为平方。Loughran–Sofos 的局部可解性定理把正态分布的常数写成各闭点的贡献之和。每处贡献等于剩余 Galois 群中未固定任何重数一几何分支的元素比例。[Loughran–Sofos 定理 1.2](https://doi.org/10.1007/s00029-021-00645-2)
+
+设 $f,c$ 分别为 $\det(DQ),\det(DQ-I)$ 的四次分子。十五组中它们都是相异的不可约四次式。第一锥的四元数类恰在这两个闭点有非平凡留数，两个二次分裂域各给贡献 $1/2$。完整三线在 $f$ 处只允许偶分歧指数，贡献为一。在 $c$ 处，锥分成两条共轭线，方向方程的平方根也在同一二次域分裂。交换两线的元素无法固定重数一分支，因为锥节点的局部方程 $xy=\pi$ 迫以节点为中心的分支重数至少为二。故此处仍贡献 $1/2$。在叶参数分母的零点，剩余矩阵 $-H\operatorname{adj}(K)H$ 给出剩余域上一个一次式的平方，两个分支均已定义。其余纤维有 Galois 保持的重数一分支。将两个常数代入分布定理，再将两个计数除以 $\log\log B$ 取差，即得结论。[十五组留数与纤维的复算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431448502)
+:::
+
 ## 四面体顶点上的四个根
 
 把 $(x,y,z)$ 分别与立方体的四个角 $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ 作内积，所得四个数记为 $r_1,r_2,r_3,r_4$。这四个角组成一个正四面体，重排顶点给出前述八槽四点作用的同一个置换群。四个根也保留了内积的符号，例如 $x=(r_1+r_2)/2$。[八槽中的四点作用](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-octant-holonomy)
