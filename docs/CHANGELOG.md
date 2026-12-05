@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- 文件检查适配器允许完整、仅登记的历史漏登修复，保留原基线行、边与漏登证据；正文、模式、非文件政策变更及不完整补登仍拒绝。
+
 - GitHub 托管 Ubuntu 作业为 Chromium、出版字体和 FFmpeg 复用已下载的 APT 软件包。缓存按运行机镜像和安装组合区分。PR 继续从软件源安装。
 
 - Linux 作业安装 Chromium 后复用 Playwright 刷新的 APT 索引，影片分片可直接安装 FFmpeg 和字体。

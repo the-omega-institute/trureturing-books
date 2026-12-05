@@ -97,6 +97,22 @@ $$
 
 深度二只保留首帧或只保留末帧时，独立均匀制备都以 $11/64$ 的概率留下候选。若只测一次自旋方向，条件于它落在正八分球，最大混合态的两种概率依次约为 $0.15594746$ 和 $0.19244332$，纯态 $(0,-1,0)$ 则更容易用首帧留下候选。[球面概率的区间核验](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410462989)
 
+只留一个整除位，也能区分[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-1) 的两种整数 Klein64 制备。取 $\eta=0$，令 $a=(1,0,0,0)$、$b=(1,1,1,0)$，分别制备 $(b,-a)$ 和 $(a,b)$。把原胞的三条轴依次对准实验室的 $Y,Z,X$ 轴，两个第一比特在原胞中的布洛赫向量便为 $(0,1/2,-1/2)$ 和 $(0,-1/2,1/2)$。条件于正八分球，只保留前两帧各自取蓝图门 $21$（连续三次留在第一角）或 $0$（连续三次取中心）的方向，随即擦去这两个门号。对同一方向再读一帧。若从哨兵 $1$ 起写出的三帧整数 $N$ 能被 $3$ 整除，探测器就报 $1$。两个制备的条件报告率分别为 $0.2337572$ 和 $0.2354743$。报 $0$ 还给出一个数论结论。对每个 $n=64^kN>5040$，$k\ge0$，都仍有 $3\nmid n$。故 $\sigma(3n)/(3n)=4\sigma(n)/(3n)$；将 Robin 1984 年定理 2 的无条件约数和上界用于 $3n$，得到整条射线的余量 $R(n)>e^\gamma\ln\ln n/8$。[原始蓝图地址与球面积分复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0449cbeeab04f8421128b1a8ef5bd6e908c7821f/experiments/quantum-geometry/replay/octant-raw-divisibility-readout.py)
+
+若要求 $3^{13}7^7\mid N$，要沿同一方向读多远，探测器才可能第一次报 $1$？两个允许门 $0,21$ 都是 $21$ 的倍数，故任何允许前缀的父址都为 $1\pmod{21}$，下一帧只有门 $20,41,62$ 能通过。第一个通过的词在 $33$ 帧前缀后取门 $41$。它的地址不含因子 $11$，所以据 Hertlein 定理 2，所有合法补零端点仍有严格正余量。另两个末门 $62$ 和 $20$ 分别要等到前缀深度 $34$ 和 $35$ 才首次通过。 [首次通过的整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b4c1f85f39cbe0e4eecb386c33beaf6b86e98e33/experiments/quantum-geometry/replay/robin-blueprint-first-sieve-hits.py) · [Hertlein 的整除界](https://arxiv.org/abs/1612.05186)
+
+即使知道四个奇素数的精确指数，也未必知道该补几个零门。两条深度为 $2860$ 的蓝图都以 $2604$ 个中心帧开头，各含 $109$ 个角帧，最后取门 $41$。两地址在 $3,5,7,11$ 处的指数都恰为 $13,8,7,6$。补零保持五进赋值为 $8$，所以 Axler 定理 3 已保证这两条射线的每个合法端点都有严格正余量。第一条在 $64^2N$ 唯一达到最低余量，介于 $11.8794$ 与 $11.9030$ 之间；第二条在 $64^3N$ 唯一达到最低余量，介于 $11.5019$ 与 $11.5272$ 之间。 [两条完整射线的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/6a5c409b23e2d97e60179ac473832b343769cb2e/experiments/quantum-geometry/replay/robin-gate41-two-minima.py) · [Axler 定理 3](https://link.springer.com/article/10.1007/s11139-022-00683-0)
+
+这种步数差还可以任意大。给定整数 $A\ge1$，设总前缀深度为 $t$，其中末 $s$ 个角／中心帧可任选。若 $2^s/\log\log t\to\infty$，则在充分大的每个深度，无论先写定哪 $t-s$ 帧并指定哪种角数奇偶，总能在末门 $41$ 找到两个延伸。它们保留上述四个精确指数，整条射线的余量都严格为正，唯一最低点的补零步数恰好相差 $A$。 [公平门词的除数比分布与端点比较](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7441790370)
+
+固定末门后，哪种制备更容易点击，还取决于探测器接受多大的 Robin 余量。在 $79$ 个允许帧后取门 $62$，恰有 $180$ 个地址 $N$ 通过上述整除筛。它们的父址模 $3^{13}7^7$ 相同，每条射线的唯一最低余量都在 $64N$ 处取得。只接受 $R(64N)<6$ 时，入选的 $33$ 个方向胞都使第二种制备更容易点击。把阈值提高到 $31/5$，偏向第二种制备的胞增至 $34$ 个，但同时多出一个偏向第一种制备的胞。这个胞对两态点击率之差的贡献超过其余入选胞之和的绝对值，第一种制备的总点击率遂更高。 [180 条射线与球胞测量的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/711fd75a3ea2fe0e2f9d4e8c810b3a5109d8a1b3/experiments/quantum-geometry/replay/robin-gate62-margin-switch.py)
+
+这个翻转对探测器朝向的容差也可由胞的向量矩求出。例如将原胞三轴依次对准实验室 $Z,X,Y$，取胞坐标为 $\pm(1,-2,0)/3$ 的两种整数制备，探测器沿任意方向转动小于 $14.44^\circ$ 仍保持两次读数偏向相反。 [整数制备与角度界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7441370858)
+
+若每个通过整除筛的词只投一票，给偏向第一种制备的胞记正票，偏向第二种的记负票，则两扇末门还有共同的周期。对任意前缀深度 $t\ge530$，分别在门 $41$、$62$ 计票，两边都恰在 $t\bmod36$ 从 $8$ 到 $25$ 时正票占多数，其余深度均是负票占多数。实际点击概率还取决于每个胞的向量矩。 [36 帧周期与充分起点](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7441586530)
+
+也可以让探测器直接报告整条射线的最低 Robin 余量是否小于 $1$。对上述两种制备，只测正八分球中的方向。若从根胞立刻读一帧，$64$ 个地址中有 $9$ 个通过余量阈值；若先要求一帧取 $0$ 或 $21$、再读一帧，则 $128$ 个地址中有 $6$ 个通过。以概率 $w$ 选择前一种成功样本，其余取后一种，其中 $w\simeq0.1946444880$ 由两次点击率半差恰好抵消确定。擦去所选深度后，两个输入态的单次点击率都约为 $0.07710338$。若两次独立制备共用同一个隐藏深度，正号态与负号态的双击概率却相差约 $-0.0003725270$。等先验时，两次读数相同就猜负号态，不同就猜正号态，成功率约为 $0.5003725270$。 [射线极小值与双击概率的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/e35692fc02dfaaafa66efd54913f860dbead91cd/experiments/quantum-geometry/replay/robin-erased-clock-bit.py)
+
 若擦除段的位置和其余有序门均已知，一次带误差的余量读数能认出哪些父地址？令 $q$ 为深度 $t$ 的实际地址，$m(q)=\min_{j\ge0}R(64^jq)$。固定整数 $k\ge0$，在算术端点 $64^kq$ 读一次 $R$，绝对误差上界固定。擦除长度的临界指数是 $\beta_k=1-2^{-6k-1}$。对任意固定的 $\alpha<\beta_k$ 和正阈值 $\tau$，只要连续擦除的帧数 $L\le t^\alpha$，在每个充分大的深度，凡 $m(q)\le\tau$ 的实际父址都可唯一辨认。在原始端点读数时指数为 $1/2$，补一个算术零帧后为 $127/128$。
 
 临界处可在任意指定的有限前缀之后构造任意深的两条记录。擦去最后 $\lfloor t^{\beta_k}\rfloor$ 帧时，它们保留相同的有序门，一次余量读数之差趋于零，但两条射线的最低余量分别趋于零和正无穷。因此对每个固定正阈值，任何固定正误差都允许同一个报告对应两种答案。

@@ -124,7 +124,7 @@ $$
 (of the same form as the matrix of item 2 of J.5.1). Then there is exactly one $\mathfrak k>0$ at which the larger eigenvalue of $\mathfrak T_{\mathfrak k}$ equals one; it is a root of $1-\tfrac12e^{\vartheta\mathfrak e(1)}-\tfrac34e^{\vartheta\mathfrak e(0)}+\tfrac14e^{\vartheta(\mathfrak e(1)+\mathfrak e(0))}=0$. Let $\mathfrak h$ be the positive right eigenvector of $\mathfrak T_{\mathfrak k}$, $\mathfrak h(1)/\mathfrak h(0)=\tfrac12e^{\mathfrak k\mathfrak e(0)}/\bigl(1-\tfrac12e^{\mathfrak k\mathfrak e(1)}\bigr)$, and $\mathfrak C(\mathfrak e)=\max\{\mathfrak h(1)/\mathfrak h(0),\ \mathfrak h(0)/\mathfrak h(1)\}$. With the convention of J.5.1 ($I_0$ is the indicator of the beat before the start), for every $y>0$ and every $I_0$,
 
 $$
-\Pr\Bigl(\sup_{n\ge0}\mathcal Y^{\mathfrak e}_n\ge y\Bigm|I_0\Bigr)\le\mathfrak C(\mathfrak e)\,e^{-\mathfrak k y}.
+\Pr\Bigl(\sup_{n\ge0}\mathcal Y^{\mathfrak e}_n\ge y\mathrel{\Big|}I_0\Bigr)\le\mathfrak C(\mathfrak e)\,e^{-\mathfrak k y}.
 $$
 
 For $\mathfrak e(1)=-\ln c$, $\mathfrak e(0)=-\ln(\nu/c)$ the walk is $-\mathcal Y^{\nu}_n$, $\mathfrak k=\lvert\vartheta_\nu\rvert$ and $\mathfrak C(\mathfrak e)=\mathfrak C_\nu$, which is the upper bound of item 4 of J.5.1.
