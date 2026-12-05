@@ -213,6 +213,8 @@ $$
 对 $t>0$ 令 $R=(B|_U+tI)^{-1}$。秩一行列式恒等式给出上式的有理函数 $h=\langle u,Ru\rangle$，且 $m=\langle u,R^2u\rangle$。对 $B|_U+tI$ 定义的内积用柯西–施瓦茨不等式，得 $A|_U\le ah(B|_U+tI)$，在 $Ru$ 上取等。该纯态给出 $C=ah^2/m$ 与 $W=h/m-t$。在 $\lambda=ah>0$ 处的支撑不等式说明，对所有满足 $W\le w(t)$ 的参考态，此值最优。求导得 $w'=2(h\langle u,R^3u\rangle/m^2-1)>0$。这里柯西–施瓦茨不等式严格成立，因为 $|\langle\eta,u\rangle|^2=(5/198)/a$ 严格介于零与一之间，而 $B$ 在 $U$ 中的核由 $\eta$ 张成。令 $t$ 趋于零或正无穷，归一化后的参考态分别趋于 $\eta$ 或 $u$。零误报子空间和 $A$ 的全局最大值给出两个端点。[独立矩计算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432059120)
 :::
 
+整条曲线上的最优参考态都具有八比特真正多体纠缠。每个取等态与 $\eta$ 的重叠平方至少为 $g=(5/198)/a=2160/2783$，因为 $B\eta=0$ 且 $t^2m(t)\le1$。另一方面，二分可分态与 $\eta$ 的重叠至多为 $\mu=179/264<g$。把任一跨切分的乘积态沿 $\eta$ 及其正交补展开，它与取等态的重叠平方至多为 $\nu=(\sqrt{g\mu}+\sqrt{(1-g)(1-\mu)})^2$。对任一支撑斜率，$A-\lambda B$ 的第一、第二特征值之差至少为 $a-3/100$。这是因为 $A$ 在 $U$ 上秩为一，在 $Q\ominus U$ 上严格小于 $3I/100$，而该补空间的误报率超过 $w_*$。因此，即使每项采用不同切分，二分可分混合态在相同预算下的正确率仍比最优曲线至少低 $(a-3/100)(1-\nu)>0.0000308$。[全区间差距的证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432103595)
+
 对于**二分可分**参考态，同一对效应还给出一个更强的检验。正确报告记一分，错误报告扣四分。令 $P=|\eta\rangle\langle\eta|$。使 $A-4B\le dP$ 成立的最小 $d$ 为 $440/15843$。取此值时，两边之差在 $Q$ 上有一个单零特征值，其余特征值均为正。减小 $d$ 后，在 $[(A-4B)|_Q]^{-1}\eta$ 上的期望变为负值，其中逆算符取在 $Q$ 上。二分可分态与 $P$ 的重叠至多为 $179/264$，因此其平均得分满足
 $$C-4W\le895/47529.$$
 正确率 $C\ge1/40$ 且误报率 $W\le1/650$ 即可见证八比特真正多体纠缠。求二分可分态的最优得分还需要在所有二分切分上优化。[舒尔补证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431961001) · [独立正性证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431979613)
