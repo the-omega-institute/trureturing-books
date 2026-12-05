@@ -758,6 +758,26 @@ Compare each route against itself using the same refresh probability. Subtractin
 
 For the centered full Poisson law at width $1/2$, the least cost to see a click with fixed probability at least $1-\eta$ is asymptotic to $8Z\log(1/\eta)/[\delta\log(1/\delta)]$. Independent single traversals attain it. At this total cost all block arguments $k\delta$ tend uniformly to zero. The negative log miss probability per block is at most $(1+o(1))k\delta\log(1/\delta)/(8Z)$, and summing gives the lower bound. With a fixed height law of finite positive second moment, independent single traversals cost $\Theta(\delta^{-2})$, while the optimal coherent cost is $\Theta(\delta^{-1})$. Indeed the total click probability is at most $\mathbb E[\gamma^2]\delta^2(\sum k)^2/4$. For the upper bound choose a fixed $s>0$ with $p(s)>0$, take the integer nearest $s/\delta$ as the block length, and use enough independent blocks to attain the specified power. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426563911)
 
+<a id="mirror-arc-qomega-waist-common-scale"></a>
+
+**MODEL · Can one clock scale cover both the waist and points away from it?** In the [off-waist construction](#ou-actual-geodesic-one-two-offwaist-equivalence) the shortest leg fraction $m$ of the three-leg route scales as $L^2$. In the [oblique-waist construction](#ou-actual-geodesic-one-two-waist-oblique) it scales as $L^4$. Both give one- and two-join routes with matched endpoints, total length and signed spin transport. In the book's fixed length units measure $s=L^2m$ directly. Both constructed families satisfy $C_2-C_3=2Q(v)s+O(s(L+m))$ with $Q(v)=|dN_p(v)|^2$. Use one signed ordinate through both routes and write $D$ for their cosine deficit. The zero-centered full Poisson law at width $1/2$ gives
+
+$$
+\lim_{L\to0}\frac{2ZD}{s\log(1/s)}=\kappa Q(v),\qquad Z=(2+\gamma_{\rm E}-\log(4\pi))/2 .
+$$
+
+For a fixed symmetric law with finite positive second moment $M_2$, the ratio $\sqrt{2D/M_2}/(2s)$ has the same limit. This compares the local change in the normal across admissible frames without first fitting the short-leg power.
+
+In the [accidental redraw experiment](#mirror-arc-qomega-route-clock-refresh), write $m\sim\beta L^k$ with $k=2$ off the waist and $k=4$ at the oblique waist. Each raw route delay is asymptotic to $\kappa Q(v)L^2/2$. The independent-to-shared deficit ratio is asymptotic to $1/[(k+2)m]$ for the full law and $1/(8m^2)$ under finite second moment. Preserving the shared leading coefficient therefore requires redraw probability $o(m)$ and $o(m^2)$, respectively. At the oblique waist these become $o(L^4)$ and $o(L^8)$ in terms of total length. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426928793)
+
+<a id="mirror-arc-qomega-refresh-count-test"></a>
+
+The [self comparisons on the two routes](#mirror-arc-qomega-route-clock-refresh) remove a common background from the mean. How many independently prepared binary port readings resolve the resulting difference? Fix a refresh probability $0<q<1$. Both exposures are asymptotic to $bL^2$ and their difference to $aL^4$, with $a,b>0$. Use half the independent trials for cross comparisons. For each remaining trial choose one of the two self comparisons with equal probability. Let $p$ be the average of the two self click rates and $D$ the cross rate minus $p$.
+
+`ARGUED` Equal exposures give a common click rate $p$ in all three settings. Given $S$ total clicks, the cross count has the hypergeometric law for selecting $N/2$ out of $N$ positions with $S$ marked. Its upper tail controls the false-positive rate at every even sample size without knowing $p$. The variance of the cross-minus-pooled-self estimator under equal exposures is $4p(1-p)/N$. At fixed significance and target power above significance, the required sample size for randomized self pooling with discarded route labels has order $p/D^2$. If $ND^2/p\to0$, the relative entropy from a common-background null with click rate $p+D/2$ tends to zero. If this ratio tends to infinity the test is consistent.
+
+The total is $\Theta(L^{-6}/\log(1/L))$ for the full Poisson spectrum and $\Theta(L^{-12})$ for a symmetric spectrum of finite positive second moment. Keeping the self-route labels in the finite-moment case gives self rates differing by $q\mathbb E[\gamma^2]abL^6(1+o(1))$. For testing equality of the two exposures, $\Theta(L^{-8})$ trials then suffice and this order is sharp. A genuinely dark direct control under the null or a simulation that reuses one random threshold across the three settings has a different joint law. The count bounds above use independent preparations. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426690628)
+
 #### Exact signed equivalence at the waist with an oblique departure {#ou-actual-geodesic-one-two-waist-oblique}
 
 At the waist, choose an oriented starting frame with meridional components $a_1=\langle e_1,U\rangle$ and $a_3=\langle e_3,U\rangle$ satisfying

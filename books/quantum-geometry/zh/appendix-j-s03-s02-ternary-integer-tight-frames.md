@@ -127,6 +127,48 @@ $$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
 最后，对假设的七槽解，可把二进中心槽与来自两个不同水平余类的各一槽留作最后三列。这三列独立。三个内积在七进处均非零，在二进处与中心的两项为偶数，另一项的赋值为 $-1$。于是 $C\ne0$，且内积绝对值不全相等。算术几何平均不等式严格给出 $S^3>27C^2$，故 $T$ 正定且谱简单。有理补全的有限性针对固定的四列，所有四列取值上的有理解存在性仍开放。[三列的二进独立性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427678370) · [七进非零性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428052020) · [切片证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428177265)
 :::
 
+固定四列时，概率表可以在二次域上出现。若只固定其中三列，以及第四列到一个中心列的内积，第四列就可沿圆移动。对整个圆给出一个补全公式需要多大的函数域扩张？
+
+::: {.proposition #prop-seven-slot-leaf-family title="第四列沿圆变化时的泛型补全" status="written-proof" proof="pf-seven-slot-leaf-family" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430782966, 7431090931, 7431192396 and 7431682795" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+在上述平方长 $7884$ 的四列中，任选一根为活动列，再从其余三根中任选一根为中心，保留原有符号的三角形内积与活动列到中心的内积。以 $t$ 有理参数化所得圆。反转三角形的内积乘积符号后，带有理点的叶圆仅余活动列与中心标号为 $(1,2),(3,4),(4,3)$ 的三种。对原号十二条圆和这三条反号圆，最后三条有序射影方向的泛型补全曲线 $W/\mathbf Q(t)$ 都有周期二、指数四。能在函数域上给出补全的最小扩张次数为四。扩张常数域至 $k=\overline{\mathbf Q}$ 后，Jacobian 的截面群仍为 $\operatorname{Jac}(W)(k(t))\simeq\mathbf Z/3$，其椭圆曲面的几何 Picard 数为 $32$。
+
+给定圆上的既约参数 $t=a/b$（$b>0$），记 $H(t)=\max(|a|,b)$，并令 $H(\infty)=1$。对每条圆，$H(t)\le B$ 且三条余线在所有完备化中可补全的有理参数至多有 $O((1+\log B)^M)$ 个，其中 $M$ 只依赖该圆。在下述十五个固定参数坐标中，高度至多 $500$ 的 $4\,566\,960$ 个带标号选择均不能给出全有理概率表。
+:::
+
+::: {.proof #pf-seven-slot-leaf-family}
+设中心为 $u$、活动列原值为 $w$，令 $d=u^{\mathsf T}qw$、$e=w-du$、$h=7q^{-1}(u\times w)/(6\cdot7884)$。以 $v(t)=du+((1-219t^2)e+2th)/(1+219t^2)$ 替换 $w$，得四列矩阵 $V_t$。写 $D=7q^{-1}/3-V_tV_t^{\mathsf T}$、$H=D^{-1}$、$K=q-H$。后三条射影线须两两 $H$-正交，且 $K$ 在各线上为零。给定第一条 $[\ell]$，其正交平面含第二条零线的条件给出两二次曲面
+$$\ell^{\mathsf T}K\ell=0,\qquad y^2=-\ell^{\mathsf T}H\operatorname{adj}(K)H\ell.$$
+这条光滑交线有四次超平面除子。在每个原号圆上都有光滑特化纤维，其每个有理二次除子类的线性系均为非分裂锥。因而这些纤维的指数为四。除子的次数在特化时保持，得到泛型指数四，并由超平面截得四次点。交线到第一条射影线所在锥的二重覆盖给有理的二次除子类，故周期为二。[十二个圆的特化与指数证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430782966)
+
+置 $T=Dq-I$、$z=1+219t^2$、$s=z^2\mathrm{tr}(T^2)/2$、$a=z^2\det(T)/2$。取以上二次曲面束的行列式，就得到 Jacobian 的模型
+$$Y^2+2sXY+8a^2z^2Y=X^3.$$
+$s,a$ 都是四次多项式。$az$ 的六个单根给 $I_6$ 纤维，$J=s^3-27a^2z^2$ 的十二个单根给 $I_1$ 纤维，无穷远良约化。此时 $h^{1,1}=40$。零截面、一般纤维和可约纤维分量生成秩 $2+6\cdot5=32$ 的平凡格，所以几何截面秩至多八。高度公式要求每个非零挠截面在六个 $I_6$ 分量上的贡献之和至少为八。二阶截面每处贡献零或 $3/2$，达不到允许的高度值。三阶截面必须在六处各贡献 $4/3$。挠群嵌入分量群直积，因而恰由 $(0,0)$ 生成。[奇异纤维](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430766488) · [截面高度](https://doi.org/10.14992/00009994)
+
+在每一族，$J$ 不可约，且在一个良素数处有十一次因子。十一循环的非平凡有理线性表示至少需要十维，因此其适当幂固定全部截面，同时仍循环十一个根。对偶三同源下降仅在 $J$ 的十二根有支撑。对上述循环取共轭后，十二个赋值指数必须相同，对偶像便由对偶核生成。因此模三的几何截面群嵌入第一下降的六个赋值，即 $az$ 各根处的指数。所有截面都降到这六根的分裂域：该域上的 Galois 作用模三恒等，而自由格的模三主同余子群无挠，三阶挠点也由其模三类区分。
+
+六根的 Galois 群为 $S_4\times C_2$。在每族的一个完全分裂素数处，比较 $J$ 的两个不同剩余根的下降值，可消去未知的常数因子。所得三次剩余关系区分四次因子中的一对根，也区分二次因子的两根。对换分别作用于这两组根，迫前四个指数相等，后两个相等。六指数和为零模三，故它们全相等，第一下降像由既有三挠占满。几何秩为零，Shioda–Tate 公式给 Picard 数 $32$。[十五组两节点证书及完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431682795)
+
+对于反号圆，令 $Q$ 为按中心排首的三锚 Gram。给定中心内积 $d$，叶为有理单位列的条件是中心正交平面的二元型表示 $1-d^2$；十二种选择中九种有有限处障碍，另三种有有理点。以这些点参数化圆，上述行列式模型与水平下降仍然成立。每条反号圆也有第一余线锥不分裂的特化。次数二类的线性系就是该锥，而所有 Jacobian 有理点都可二除，故其他有理二次类的线性系与它同构。由超平面截面得到指数四。[有理叶圆的判定](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430670303) · [反号的三下降与指数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431090931)
+
+把活动列的分母写为 $z=1+kt^2$。原号取上述 $k=219$，反号取来源中各自固定的有理基点与参数。令 $f$ 为 $z^2\det(Dq)$ 的本原整多项式部分（反号用 $Q$ 代替 $q$）。十五个 $f$ 都是无重根四次，其零点与 $z$ 的零点、$Dq$ 的特征值碰撞点均相离。在有限个坏素数以外，若 $p\mid b^4f(a/b)$，则 $D$ 约化为秩二且 $Dq$ 谱单。若行列式赋值为奇，三条本原余线将约化为非退化二平面内三条非零范数的两两正交直线，所以赋值必偶。于是 $f(t)$ 只落在有限多个有理平方类 $d$ 中。扭转 $d y^2=f(t)$ 有亏格一，有有理点时其 Mordell–Weil 格中的典范高度随格点距离的平方增长。由二次映射 $t$ 的高度比较，秩为 $r$ 的扭转至多贡献 $O((1+\log B)^{r/2})$ 个参数。相加即得上界。[秩二约化引理](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431078170)
+
+在指定坐标下，每族有 $304\,463$ 个高度至多 $500$ 的有限参数和一个无穷点。用结式确定坏素数后，对齐次四次值除尽这些素因子，余数须为平方。有限非零参数仅余 $(\text{活动列},\text{中心},t)=(2,3,1/106)$ 和 $(4,2,-14/25)$。前者的第一余线锥在 $13$ 处无点，后者的方向四次在 $5$ 处无点。十五个无穷点各有局部障碍。其余候选是十二条原号圆上的 $t=0$，都对应同一组原锚，其有序射影余线有整体障碍。[固定坐标、结式与逐项复核](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431192396) · [原锚的有理方向障碍](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429842181)
+:::
+
+在同一条叶圆上，第一条余线有时能通过一个素数处的检验，另两条却无法同时补进。把参数按高度排列，可以数出这种情形通常会遇到多少个素数。
+
+::: {.proposition #prop-seven-slot-leaf-local-primes title="一条余线与三条余线的素数障碍" status="written-proof" proof="pf-seven-slot-leaf-local-primes" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7431448502" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+在平方长 $7884$ 的十五条有理叶圆中固定一条。从其高度至多 $B$ 的正则有理参数中均匀取 $t$。以 $\omega_1(t)$ 计第一条余线在 $\mathbb Q_p$ 上不存在的素数，以 $\omega_3(t)$ 计三条有序余线在 $\mathbb Q_p$ 上无法同时补全的素数。令 $\Delta_1=1,\ \Delta_3=3/2$。当 $B\to\infty$ 时，对 $i=1,3$ 各有
+$$\frac{\omega_i(t)-\Delta_i\log\log B}{\sqrt{\Delta_i\log\log B}}\ \Longrightarrow\ N(0,1).$$
+因此，允许第一条余线而阻碍整组三线的素数个数，除以 $\log\log B$ 后依概率趋于 $1/2$。
+:::
+
+::: {.proof #pf-seven-slot-leaf-local-primes}
+记 $Q$ 为三锚度量，$D$ 为残差，$H=D^{-1}$，$K=Q-H$。第一余线落在锥 $\ell^{\mathsf T}K\ell=0$ 上，三条有序余线再要求 $-\ell^{\mathsf T}H\operatorname{adj}(K)H\ell$ 为平方。Loughran–Sofos 的局部可解性定理把正态分布的常数写成各闭点的贡献之和。每处贡献等于剩余 Galois 群中未固定任何重数一几何分支的元素比例。[Loughran–Sofos 定理 1.2](https://doi.org/10.1007/s00029-021-00645-2)
+
+设 $f,c$ 分别为 $\det(DQ),\det(DQ-I)$ 的四次分子。十五组中它们都是相异的不可约四次式。第一锥的四元数类恰在这两个闭点有非平凡留数，两个二次分裂域各给贡献 $1/2$。完整三线在 $f$ 处只允许偶分歧指数，贡献为一。在 $c$ 处，锥分成两条共轭线，方向方程的平方根也在同一二次域分裂。交换两线的元素无法固定重数一分支，因为锥节点的局部方程 $xy=\pi$ 迫以节点为中心的分支重数至少为二。故此处仍贡献 $1/2$。在叶参数分母的零点，剩余矩阵 $-H\operatorname{adj}(K)H$ 给出剩余域上一个一次式的平方，两个分支均已定义。其余纤维有 Galois 保持的重数一分支。将两个常数代入分布定理，再将两个计数除以 $\log\log B$ 取差，即得结论。[十五组留数与纤维的复算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431448502)
+:::
+
 ## 四面体顶点上的四个根
 
 把 $(x,y,z)$ 分别与立方体的四个角 $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ 作内积，所得四个数记为 $r_1,r_2,r_3,r_4$。这四个角组成一个正四面体，重排顶点给出前述八槽四点作用的同一个置换群。四个根也保留了内积的符号，例如 $x=(r_1+r_2)/2$。[八槽中的四点作用](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-octant-holonomy)
@@ -155,6 +197,70 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 令 $a,b,c$ 为 $f(s)=s^3-Ss-2C$ 的根。以 $x$ 为底坐标，内积曲线开出 $y\pm z$，即 $g_\pm=S-x^2\pm2C/x$ 的平方根。在 $T$ 的本征坐标中，Gram 矩阵减去单位矩阵所得 $B$ 满足 $B_{23}=x$。伴随矩阵表明，$a$ 的谱投影在首个对角位置为 $(a^2-x^2)/f'(a)$。选择该平方根即可从谱投影的第一列恢复单位本征向量；对 $b$ 重复，第三根由定向确定。于是定向补全再开出 $a^2-x^2,b^2-x^2$ 的平方根。
 
 四个平方类的奇赋值支撑依次为 $\{0,a,b,c\},\{0,-a,-b,-c\}$（前两项可互换）、$\{\pm a\},\{\pm b\}$；这些向量线性无关。所得十六重覆盖有七个二阶分歧点，Riemann–Hurwitz 给出 $2g(Y)-2=16(-2+7/2)=24$。底曲线在这七处已经分歧，故相对四重覆盖无分歧。左乘与 $T$ 交换的保定向正交矩阵给出本征方向上的偶换号群 $V_4$。右乘保定向的带符号置换矩阵给出 $S_4$，在内积上忠实置换上述四根。两种作用交换，交集平凡，阶数 $4\cdot24$ 等于覆盖次数。[定向补全的源证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428923752)
+:::
+
+平方长 $7884$ 的四根锚列共有六条边。去掉两条没有公共端点的边，剩下的四个读数构成一个环。此时锚列本身也能移动。要应用上面的亏格十三纤维，须先确定两条缺边能取多少种锚 Gram 矩阵。
+
+::: {.proposition #prop-seven-slot-four-cycle-finiteness title="四环读数与亏格五的行列式曲线" status="written-proof" proof="pf-seven-slot-four-cycle-finiteness" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430605198" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+在保留率 $97/195$ 下，保留原例三个四环中的任意一个。对每个固定嵌入 $\mathbf R$ 的奇次数域，满足这四个读数的密度固定态只有有限多个。原例附近却有一段实弧，其上可实补全的有理有符号锚 Gram 矩阵稠密。预先指定任意有限组素数后，弧上还有无穷多组有理六边读数，精确保留该四环，在实数及所选各素处都有固定态，而在所有实嵌入的奇次数域中均无固定态。
+:::
+
+::: {.proof #pf-seven-slot-four-cycle-finiteness}
+奇次域中的固定态从行和与对角恢复谱隙。谱隙在 $\mathbf Q$ 上至多二次，故为有理数，已知边的平方根又选出原七槽秩三分支。将缺边记为 $12,34$，有符号内积为 $x,y$。设从前两锚到后两锚的已知块为 $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$。四锚 Gram 行列式为零，其关于 $y$ 的判别式为 $4D_1D_2$，其中 $D_1=1-x^2-a^2-c^2+2acx$，$D_2=1-x^2-b^2-d^2+2bdx$。三种删边各有两种独立符号选择，六组的 $D_1D_2$ 均无重根，故锚的参数曲线 $E:w^2=D_1D_2$ 的亏格为一。[分支与行列式的推导](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430605198)
+
+取四锚帧算子 $T_A$，令 $h(z)=\det(zI-T_A)$。首三锚基的度量行列式是 $D_1$，余三列的帧算子为 $(7/3)I-T_A$。所以余列坐标阵 $Z$ 满足 $D_1h(7/3)=(D_1\det Z)^2$。在 $E$ 上，$D_1$ 的各处阶数皆偶，$h(7/3)$ 在四个无穷点有二重极，另有八个单零点。开平方所得二重覆盖的亏格为五。消去 $y$ 后，$h(7/3),h(4/3),\operatorname{disc}(h)$ 的三个结式分别不可约、次数为 $8,8,24$，故在奇次域中余算子可逆、有简单谱，且减去单位阵后仍可逆。Faltings 定理先给出有限多个锚，再对每个锚的两条定向亏格十三曲线给出有限多个补全。[六组结式与分歧点](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430605198)
+
+原符号下 $E$ 的有理扭群阶为二，而两无穷点与原锚给出三个有理点。无穷阶点的适当倍数可同时任意逼近原锚于所选有限素处，并在其实分量中稠密。原来的局部补全可随锚移动。方阵映射 $Z\mapsto ZZ^\mathsf T$ 在可逆 $Z$ 处满秩，正交旋转对三个范数平方的导数又张满和为零的平面，因为原余列的三个非对角内积均非零。因此局部隐函数定理在各指定处都适用。对于这些有理有符号锚，六边读数若有奇次域补全，其有理行列式乘积在该域为平方，便已是有理平方。删去亏格五曲线有限多个有理点在各符号下给出的六边读数，即得所述无穷族。仅给四环时是否存在有理固定态仍待判定。[逼近与局部延拓](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430605198)
+:::
+
+若只要求四环延拓成全有理概率表，单位列可以含有无理数。两条缺边仍给出有理锚参数，余下需要恢复的是三条有序射影直线。
+
+::: {.proposition #prop-seven-slot-four-cycle-rational-table title="四环能延拓为有理概率表的判据" status="written-proof" proof="pf-seven-slot-four-cycle-rational-table" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430649533, 7430703096, 7430782966 and 7431078170" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+在同样三个四环中，若所有 $64$ 个读数有理，缺边的有符号 Gram 元 $x,y$ 均有理。按谱比例与符号选择相应的椭圆基曲线。一个满足正定条件的有理锚产生全有理概率表，当且仅当其射影方向的亏格一纤维有有理点。只有有限多个有理锚在每个完备化都容许三条所需的射影方向，因此也只有有限多个可以延拓为全有理表。在原比例、原符号的三条基上，通用方向扭子的周期为二、指数为四，得到一个方向点的最小函数域扩张次数恰为四。
+:::
+
+::: {.proof #pf-seven-slot-four-cycle-rational-table}
+已知交叉块是 $\sqrt r\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$，其中 $r$ 取 $1,772/675,4/3,773/507$。Gram 行列式给出一条与上面同型的椭圆曲线。由 $x^2,y^2\in\mathbf Q$，比较行列式中的 $1,x,y,xy$ 四项，再施加 $|x|,|y|\le1$，只留下八个可能含无理缺边的例外。在每一例的一个完全分裂素处，两组共轭锚锥的平方读数像没有交点，均不可能出现有理整表。[二次根的消元与八个有限域证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430649533)
+
+取有理 $x,y$，把后一对锚除以 $\sqrt r$。此时用有理坐标表示四锚 $a_i$，其度量为 $q$，平方长为 $n_i=1,1,1/r,1/r$。保留 $q$ 及 $D=(7/3)q^{-1}-\sum_i a_i a_i^\mathsf T/n_i$ 均正定的实锚，置 $H=D^{-1}$，$K=q-H$。四锚的平方读数恢复各条射影方向。反之，第一条方向 $\ell$ 的 $H$-正交平面上还有两条 $K$-零线可在有理数上取到，恰当判别式为平方。因此所求纤维在 $\mathbf P^3$ 中为
+$$\ell^\mathsf TK\ell=0,\qquad h^2=-\ell^\mathsf TH\operatorname{adj}(K)H\ell.$$
+这些有理锚的正则性检验保证两二次曲面的交光滑。其有理点给出三条有理方向，按实范数归一便得到全部平方读数有理的补全。到平方内积椭圆商的映射是倍二映射的扭转，故通用周期整除二。原比例、原符号下若有有理截面，真性会使它在已知无有理方向的光滑原纤维处延拓，故周期恰为二。[纤维、Jacobian 与通用周期](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430703096)
+
+为约束锚，置 $g=\det(Dq)$。在每条椭圆基上它有八个单零点和四个二重极点。除去有限组素数 $S$，这些点保持相离，且在零点附近 $q$ 整而酉模，$D$ 整，$Dq$ 的剩余谱简单、剩余秩为二。若 $v_p(g)$ 为正奇数，可整合同分解 $D=D_2\perp[d]$，其中 $D_2$ 酉模，$v_p(d)=2m+1$。在本原方向 $(u,z)$ 上，$q=H$ 迫 $v_p(z)\ge m+1$。三条方向因而约化为平面中三个非零且两两 $D_2^{-1}$-正交的向量。若其中一个各向同性，它也使二元剩余度量 $q_2$ 为零，两种型的协向量都湮灭同一条线，故它是 $D_2 q_2$ 的各向同性本征线，与简单自伴谱矛盾。三个非各向同性的正交向量又不能存在于一个平面中。故每个 $p\notin S$ 的赋值均为偶数，包括二重极点附近的赋值。对有局部解的有理锚，$g$ 只有有限多种平方类 $d$ 可取。相应双覆盖 $z^2=g/d$ 各在八点分歧，亏格为五。Faltings 定理给出有限性。取约分分数的高度 $H(a/b)=\max(|a|,|b|)$。在 $\min(H(x),H(y))\le250000$ 内，两条缺边的投影共给出 $33$ 个带标号候选，其中 $10$ 个在实处排除、$20$ 个由某个素数排除，其余 $3$ 个均为无有理方向点的原锚。此界以外的完整枚举仍开放。[局部归约与二十四组分歧证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431078170)
+
+能否通过更低亏格的曲线枚举这些锚？二十四组数据的每个扭转都有一条双覆盖 $\pi:C_d\to E$。它的雅可比簇在同源意义下分解为 $E$ 与一个四维 Prym 簇，即范数映射核的单位分支。每组在一个好素数处的 Frobenius 多项式及其各次幂均不可约，故这个四维因子在代数闭包上仍然简单。于是 $C_d$ 没有亏格二、三的商，Riemann–Hurwitz 公式又排除了亏格四。任何到椭圆曲线的态射都消去 Prym 因子，经覆叠对合前后只差一个常平移。在分歧点比较，平移为零，所以态射必经 $\pi$ 分解。四个有理无穷点已多于 $E$ 的两个有理挠点，故这条椭圆基曲线本身有无穷多个有理点。[点数证书与低亏格商的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431590445)
+
+每个原四环还有一个光滑反射纤维，其首条方向的锥在 $\mathbf Q_{19}$ 无点。忘掉其余两线的顺序给出次数二的除子类，其完整线性系是这个锥。其余有理次数二类与它相差一个有理 Jacobian 点。三处反射的下降计算均给出这些点在 $\mathbf Q_{19}$ 上可二除，按局部的一半平移就将两个线性系同构。因此没有一个有理次数二类有有理有效代表。超平面截面的次数为四，故反射纤维的指数为四。闭点在光滑纤维上保次数特化，迫通用指数也为四；每个通用超平面截面于是都是一个四次闭点。原六个读数的完整表最小域次数为二。将一端锚沿另外两锚张成的平面反射，只替换其一条边的读数。改 $14,23,24,34$ 中任一项，最小次数均升为四。改 $13$ 仍为二，改 $12$ 则无实表。[三个反射纤维的周期与指数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430782966)
+:::
+
+平方读数抹去了单位列的符号。对平方长 $7884$ 的四根已知列，这会改变补全所需的数域。取保留率 $97/195$，指定这四列的六个非对角平方读数中的任意五个。数域次数均相对于 $\mathbf Q$，槽位保留标号。[五地址的恢复条件](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-partial-address-hasse)
+
+::: {.proposition #prop-seven-slot-completion-fields title="五个读数决定的补全数域次数" status="written-proof" proof="pf-seven-slot-completion-fields" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7429981237 and 7430226085" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
+整张概率表的最小定义域次数为二。有一张达到此界的表，$64$ 个有向地址中恰有 $20$ 个无理，实现它的固定态系数生成八阶二面体扩张。固定原来的四列及行列式符号，次数至多二的补全总共只有有限个，而全实循环四次域上的补全在每个实连通分量中稠密。使补全稠密的最小次数上界因此为四。固定一个显式实二次域，也能在这四列的整个实概率表族中稠密地取表，并同时使全部十五条可变边无理、对应的固定态系数生成八次数域。
+:::
+
+::: {.proof #pf-seven-slot-completion-fields}
+奇次实扩域中的表可由行和与对角恢复谱隙，这些至多二次的数必为有理数。五个读数的分支消元只需排除没有有理根的二次式和四次式，它们没有奇次不可约因子。余下的实分支带有非平凡的二挠扭子类或锥曲线类。限制再取核范数等于乘扩张次数，故这些类在奇次扩域中仍非零。[六种删边选择的消元](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429907474)
+
+在该四列的正交补全坐标中，无迹对称矩阵 $K$ 的对角为 $(840,-1764,924)$，上三角非对角元为 $(1191,-127,1210)$。取它的一根零向量 $u=(442,-140,525)$。令 $A=u^\mathsf Tu=490589$，$d=-u^\mathsf T\operatorname{adj}(K)u=497238132889$。$u^\perp$ 中两条零线正交，在 $F=\mathbf Q(\sqrt d)$ 上共轭。把 $u$ 和两线依次放入第五、六、七槽，共轭恰交换末两线。前五槽各自到这两线的平方内积之差依次有符号 $+,-,+,-,-$，故恰有十条无向边、二十个有向读数无理。取一条线的 $F$ 上生成元 $v$，记 $B=v^\mathsf Tv$。两共轭向量的叉积给出 $N_{F/\mathbf Q}(B)=Ad$ 乘有理平方。$A,d$ 互素且平方自由，故 $M=F(\sqrt A,\sqrt B)$ 次数为八。单位化的列落在 $M$，而它们与张满空间的有理锚列的内积又恢复两平方根。共轭将 $\sqrt B$ 送到 $\sqrt{Ad}/\sqrt B$ 的有理倍数，与仅翻转 $\sqrt A$ 的自同构不交换，故群为八阶二面体群。[矩阵、符号与范数计算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429981237)
+
+有理单位列由亏格一曲线 $u^\mathsf TKu=0,\ u^\mathsf Tu=w^2$ 描述。它二重盖住具有有理点的锥曲线，又由各处的补全得到局部点。其雅可比簇 $E_1$ 的二次下降给出秩一、二 Selmer 维数一且无有理二挠，故 $\operatorname{Sha}(E_1)[2]=0$。有理单位列在实单位分量中稠密，换号又交换两个分量。此时 $A=1$，射影方向的障碍保证 $d$ 非平方。写 $N(B)=db^2$，则 $\sqrt B\mapsto b\sqrt d/\sqrt B$ 提升共轭，其平方将 $\sqrt B$ 变号，所以 $F(\sqrt B)$ 为全实循环四次域。每一实单位列在固定定向下局部有四种连续补全，故稠密性提升到每个实分量。[二次下降与四次域构造](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429981237)
+
+上述十六重覆盖的七个惯性元素互异，每个非平凡甲板变换至多固定八点。若亏格十三曲线有亏格零或一的二重商，其对合由 Castelnuovo–Severi 界唯一，且由 Riemann–Hurwitz 有 $28$ 或 $24$ 个不动点。因此它与甲板群交换且不属于甲板群，$(C_2)^4$ 必忠实作用在商上。亏格零与一的几何自同构群所容纳的初等阿贝尔二群秩分别至多二与三。故曲线既非超椭圆也非双椭圆，Harris–Silverman 的定理给出全部次数至多二的点有限。此例是否有个别二次补全仍开放。[Harris–Silverman，推论 3](https://doi.org/10.1090/S0002-9939-1991-1055774-0)
+
+最后固定 $F=\mathbf Q(\sqrt{497238132889})$。有序射影方向组成亏格一曲线 $W$，上面的二次表示例给出一点 $P\in W(F)$。其雅可比簇 $E_0$ 的有理秩为一，故 $P+E_0(\mathbf Q)$ 与交换末两线所得的轨道在两个实圆上分别稠密。十五个可变边函数均为八次映射，$E_0(F)$ 又无非零二挠，故非零平移 $\sigma P-P$ 不能保持任何一个函数，其中 $\sigma$ 为 $F$ 的共轭。每条轨道仅有有限多个点使某一边有理。单位化至多需开出两根向量长度的平方根，若所得扩张对 $F$ 次数至多二，便给出 $Y$ 在 $F$ 上的低次点，前段定理保证这类点总共有限。其余概率表有三十个无理有向读数，固定态由锚列恢复，系数域对 $\mathbf Q$ 次数为八。[固定二次域中的稠密性与十五个函数的次数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430226085)
+:::
+
+回到谱隙 $7/45$ 的七槽分支，固定原四列与第八个空槽。十五条可变边分成三组。每条待补方向负责它到四锚的四条边，以及另外两条待补方向之间的一条边。
+
+::: {.proposition #prop-seven-slot-irrational-counts title="固定四列时无理读数的全部可能个数" status="written-proof" proof="pf-seven-slot-irrational-counts" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430298659" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
+整张表的无理有向读数个数恰可取 $20,24,26,28,30$。恰有 $20$ 个当且仅当某条待补射影直线有理。$24$ 个与 $28$ 个的表分别在实表族中稠密。
+:::
+
+::: {.proof #pf-seven-slot-irrational-counts}
+一条有理直线使其所属组的五条边有理。另两线共轭，模 $59$ 的锥上检验保证其余十条边悉为无理。若三线都非有理，取锥的有理参数，同组五个读数都是四次有理函数。两个函数在不同共轭参数处相等，迫参数满足去掉对角因子的结式。十对函数的结式仅留下三类实二次例外，各使同一组中两条边有理，正交的其余两线各有次数四且其十条边全无理，给出 $26$ 个无理有向读数。其余情形每组至多一条有理边，至少有 $24$ 个无理有向读数。[结式与模剩余证据](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430298659)
+
+在二覆盖 $W\to E_0$ 下，一个像点有理恰好使三根待补线之间的三个平方内积同时有理。二下降中代表有理点模二非零类的四次多项式没有实根，故其二覆盖在原点之上没有实点。相应有理点位于 $2E_0(\mathbf R)$ 以外，秩一于是给出两个实分量中的稠密性。此覆盖实局部可逆，提升后的每组恰有一条有理边，实现 $24$。要实现 $28$，取一条锚边的八次函数 $f$。其余函数均不属于 $\mathbf Q(f)$。同组由上述结式排除，异组若仅差分式线性换元，则两组的换线对合之积为保 $f$ 的三循环，与次数八矛盾。Hilbert 不可约定理与实弱逼近给出稠密的有理 $f$ 值，其纤维为单个八次闭点。避开有限个例外后，其余每个函数在该纤维上的值不全相同，由共轭传递性均无有理值。上面的固定二次域构造实现 $30$。[两个稠密族的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430298659)
 :::
 
 若要用一个参数同时描述各条曲线，把 $x,y,z$ 乘以 $S/C$，两条方程右端便都成为 $t=S^3/C^2$。下面的次数指相对于函数域 $\mathbf Q(t)$ 的扩张次数。

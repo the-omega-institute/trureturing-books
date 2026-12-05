@@ -1,6 +1,6 @@
 # J.7 在圆盘与椭圆中采样制备秩 {#sec-klein64-preparation-rank-sampling}
 
-双叶信道每走一步，就把相干坐标乘以保留率，把两叶的权重差反号。在输入开圆盘中，等权选取最小公分母恰为 $D$ 的点并映到输出椭圆。当 $D$ 趋于无穷时，需要秩二输入的点占 $1/3$。固定保留率 $r=1/2$，直接在输出开椭圆中等权选取最小公分母恰为 $2^k$ 的点。随着 $k$ 增大，这一比例在一步后趋于 $5/12$，在两步后趋于 $17/24$。[§39.11.3 的信道公式](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3)
+双叶信道每走一步，就把相干坐标乘以保留率，把两叶的权重差反号。在输入开圆盘中，等权选取最小公分母恰为 $D$ 的点并映到输出椭圆。当 $D$ 趋于无穷时，需要秩二输入的点占 $1/3$。下面的直接输出实验固定累计保留率为 $r^n=1/2$，在严格输出椭圆中对每个最小公分母恰为 $D$ 的点各取一次，得到三个分母窗口的极限 $1/12$、$19/36$ 与 $5/12$。二进网格提供另一项对照。其中两步的 $17/24$ 使用累计保留率 $1/4$，是另一种采样实验。[§39.11.3 的信道公式](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3)
 
 ## 从径向余量读出制备秩 {#sec-klein64-rank-predicate}
 
@@ -54,6 +54,124 @@ $$
 | 1024 | 823448 | 2470624 |
 
 ## 直接选输出分母 {#sec-klein64-output-denominator}
+
+::: {.proposition #prop-ch39-klein64-exact-output-windows title="半保留率输出精确分母的三个极限" status="written-proof" proof="pf-ch39-klein64-exact-output-windows" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, direct output sampling" request="https://github.com/the-omega-institute/trureturing-requests/issues/1540"}
+固定有理保留率 $0<r\le1$ 与正整数深度 $n$，满足 $r^n=1/2$。在严格输出椭圆 $4X^2+Z^2<1$ 内，将最小共同分母恰为 $D$ 的每个有理点各取一次。记完整八维输出中最小制备秩为二的点所占比例为 $Q_D$。当 $D$ 趋于无穷时，
+
+$$
+Q_D=
+\begin{cases}
+1/12,& D\text{ 为奇数},\\
+19/36,& D\equiv2\pmod4,\\
+5/12,& 4\mid D
+\end{cases}
+\quad+O\!\left(\frac{\log^2(2D)}{D}\right).
+$$
+
+误差常数对三类分母统一，且与 $r,n$ 无关。整个序列没有极限。
+:::
+
+::: {.proof #pf-ch39-klein64-exact-output-windows}
+固定 $D$ 后，每个有理输出有唯一一对分子 $(a,b)=(DX,DZ)$。最小共同分母为 $D/\gcd(a,b,D)$，故样本恰好保留满足 $\gcd(a,b,D)=1$ 的点。严格椭圆条件是 $4a^2+b^2<D^2$。经 $r^n=1/2$ 拉回后，输入在共同分母 $D$ 上的两个分子为 $(2a,\pm b)$，所以物理阻碍量为
+
+$$
+C=D^2-4a^2-b^2>0
+$$
+
+对 $C/D^2$ 应用三平方判据可知，最小制备秩恰为二，当且仅当 $C=4^j(8m+7)$（$j,m$ 为非负整数）。
+
+先作原始格点计数。记 $A_{\rm disk}(T)$、$B_{\rm disk}(T)$ 为严格整数圆盘 $u^2+v^2<T^2$ 的总点数和禁形余量点数，其中 $B_{\rm disk}$ 要求 $T^2-u^2-v^2$ 为上述禁形。记首坐标为偶数的切片为 $A_{\rm half}(T)$、$B_{\rm half}(T)$，写成 $(u,v)=(2a,b)$。于是 $A_{\rm half}(T)=\frac12\pi T^2+O(T)$，而 $B_{\rm half}$ 正是输出椭圆中的阻碍点数。
+
+沿用输入分母证明中的估计 $B_{\rm disk}(T)=\pi T^2/3+O(T\log(2T))$。奇半径下，双奇点的余量模八为 $7$，这类点数 $B_{\rm oo}(T)=\pi T^2/4+O(T)$。双偶点的余量模八为 $1$ 或 $5$。两种奇偶混合的禁形点由交换坐标一一对应，因此
+
+$$
+B_{\rm disk}(T)=B_{\rm oo}(T)+2B_{\rm half}(T)
+$$
+
+从而
+
+$$
+B_{\rm half}(T)=\frac1{12}A_{\rm half}(T)+O(T\log(2T))\qquad(T\text{ 为奇数})
+$$
+
+半径为偶数时，双奇点的余量模四为 $2$，故禁形点至少有一个偶坐标。$B_{\rm disk}(2t)$ 的首偶切片与次偶切片的并是全集，交集除以二后正好是 $B_{\rm disk}(t)$，两切片由交换坐标而等势。因此
+
+$$
+2B_{\rm half}(2t)=B_{\rm disk}(2t)+B_{\rm disk}(t)
+$$
+
+代入圆盘计数估计得到
+
+$$
+B_{\rm half}(T)=\frac5{12}A_{\rm half}(T)+O(T\log(2T))\qquad(T\text{ 为偶数})
+$$
+
+记 $A_D^*$ 为精确分母 $D$ 的总点数，$B_D^*$ 为其中秩二点数，则 $Q_D=B_D^*/A_D^*$。保留格点的指示函数为
+
+$$
+\mathbf 1_{\gcd(a,b,D)=1}=\sum_{e\mid\gcd(a,b,D)}\mu(e)
+$$
+
+若 $e$ 同时整除两个分子与 $D$，约去 $e$ 后椭圆半径变为 $D/e$，余量分子除以平方因子 $e^2$，禁形条件不变。因此
+
+$$
+A_D^*=\sum_{e\mid D}\mu(e)A_{\rm half}(D/e),\qquad
+B_D^*=\sum_{e\mid D}\mu(e)B_{\rm half}(D/e)
+$$
+
+总数为 $A_D^*=(\pi/2)J_2(D)+O(D\log(2D))$，其中
+
+$$
+J_2(D)=\sum_{e\mid D}\mu(e)(D/e)^2
+=D^2\prod_{\ell\mid D,\ \ell\ \mathrm{prime}}(1-\ell^{-2})\ge D^2/\zeta(2)
+$$
+
+这里用到 $\sum_{e\mid D}1/e\le1+\log D$。同一上界把禁形计数的误差控制在 $O(D\log^2(2D))$，而 $A_D^*$ 有二次量级。
+
+若 $D$ 为奇数，所有 $D/e$ 都为奇数，故 $Q_D=1/12+O(\log^2(2D)/D)$。若 $4\mid D$，每个平方自由除数 $e\mid D$ 都使 $D/e$ 仍为偶数，故 $Q_D=5/12+O(\log^2(2D)/D)$。最后令 $D=2M$ 且 $M$ 为奇数，在 Möbius 和中把奇除数 $d$ 与 $2d$ 配对，因为 $\mu(2d)=-\mu(d)$。分子与分母分别变成
+
+$$
+\sum_{d\mid M}\mu(d)\bigl(B_{\rm half}(2M/d)-B_{\rm half}(M/d)\bigr),
+\quad
+\sum_{d\mid M}\mu(d)\bigl(A_{\rm half}(2M/d)-A_{\rm half}(M/d)\bigr)
+$$
+
+由于 $A_{\rm half}(M/d)=\frac14A_{\rm half}(2M/d)+O(M/d)$，两个差值的二次主项之比为
+
+$$
+\frac{\frac5{12}-\frac14\frac1{12}}{1-\frac14}=\frac{19}{36}
+$$
+
+对每对差值，按这个比值消去二次主项。求和后的误差为 $O(D\log^2(2D))$，除以 $A_D^*$ 即得所示比例误差。子序列 $D=4N+1$ 和 $D=4N$ 分别趋于 $1/12$ 与 $5/12$，所以整个序列没有极限。
+
+[书面源证明与精确整数核对](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7428967984)
+:::
+
+下面的精确计数展示三个窗口在取极限前的差异。它们使用上面的整数余量判据，并以三整数平方和的独立枚举再次核对秩分类。
+
+| 精确输出分母 $D$ | 秩二点数 | 总点数 | 比例 |
+| ---: | ---: | ---: | ---: |
+| 511 | 33,292 | 401,712 | $8323/100428$ |
+| 514 | 164,096 | 311,172 | $41024/77793$ |
+| 516 | 116,080 | 278,644 | $29020/69661$ |
+
+::: {.corollary #cor-ch39-klein64-closed-output title="加入椭圆边界时的秩二比例" status="written-proof" proof="pf-ch39-klein64-closed-output" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1540, closed output ellipse" request="https://github.com/the-omega-institute/trureturing-requests/issues/1540"}
+固定正整数深度 $n$ 和有理保留率 $0<r\le1$，记累计保留率为 $r^n=p/q$，其中 $p,q$ 为正整数。在输出椭圆 $(qX/p)^2+Z^2\le1$ 中，对最小共同分母恰为 $D$ 的有理点各取一次。用 $F_D$ 和 $\bar F_D$ 分别表示开椭圆和闭椭圆中最小制备秩为二的点所占比例。当 $pD\ge2q$ 时，
+$$
+0\le F_D-\bar F_D\le\frac{384q^2}{p^2D}.
+$$
+因此，当 $D$ 趋于无穷时，每个开椭圆的子序列极限也适用于闭椭圆。累计保留率为 $1/2$ 时，奇分母、模四余二的分母和四的倍数分别给出 $1/12$、$19/36$ 和 $5/12$，整个序列没有极限。
+:::
+
+::: {.proof #pf-ch39-klein64-closed-output}
+写 $(X,Z)=(a/D,b/D)$。边界上 $(qa)^2+(pb)^2=(pD)^2$，拉回输入的径向余量为零，三个有理补坐标可全取零，故最小制备秩为一。因为 $|a|\le D$，且每个 $a$ 至多对应两个 $b$，精确分母的边界点数 $E$ 满足 $E\le2(2D+1)$。
+
+取 $N=\lfloor pD/(2q)\rfloor$。方块 $1\le a,b\le N$ 落在开椭圆内，因为归一化后的两坐标绝对值均至多为 $1/2$。其中不互素的数对至多有 $N^2\sum_{d=2}^\infty d^{-2}\le3N^2/4$ 个，末步用 $1/4+\int_2^\infty x^{-2}\,dx=3/4$。每对互素分子都给出精确分母 $D$，且 $N\ge pD/(4q)$，故内部点数 $A\ge N^2/4\ge(pD)^2/(64q^2)$。若其中有 $B$ 个秩二点，则两比例之差为 $B/A-B/(A+E)\le E/A$。代入 $E\le6D$ 即得误差界。[书面证明](https://github.com/the-omega-institute/trureturing-requests/issues/1540#issuecomment-7431262296)
+:::
+
+取 $p/q=1/2$、$D=10$。开椭圆里 $108$ 个点中有 $52$ 个需要秩二制备。边界再添四个秩一点，其分子为 $(\pm3,\pm8)$，两处符号独立。秩二比例从 $52/108$ 降到 $52/112$。
+
+### 二进输出网格作为采样对照
 
 ::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="精确二进输出网格的制备秩二比例" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}
 固定有理保留率 $0<r\le1$ 与整数深度 $n\ge1$，将累积保留率 $r^n=p/q$ 写成既约正分数。设 $h=|v_2(q)-v_2(p)|$，其中 $v_2$ 为二进赋值。在开输出椭圆 $(X/r^n)^2+Z^2<1$ 内，将最小共同分母恰为 $2^k$ 的有理点各取一次。随 $k\to\infty$，其中最小制备秩为二的比例趋于
