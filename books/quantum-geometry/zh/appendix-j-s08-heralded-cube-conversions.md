@@ -206,6 +206,34 @@ $$
 相同、相邻、面对角和对跖四类各有 $8,12,12,4$ 对，每类的 $t_M$ 依次约为 $0.01689923,0.00920923,0.00924211,0.01025378$。在两个七次式的乘积上用总自旋 Casimir 的谱投影计算 $q_\ell$，四类的全部权重均为有理数。[精确成功率证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436440914) · [可重跑的有理投影和平方根区间](https://github.com/the-omega-institute/trureturing-experiments/tree/71c94a43e70a05debd9bcece77f2fc4a46a414e1/experiments/klein64-tagged-address-readout)
 :::
 
+::: {.theorem #thm-klein64-fifteen-address-rate title="十五位参考的同时配对与对角胞极限" status="written-proof" proof="pf-klein64-fifteen-address-rate" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7436753196" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
+两个有序端点各发送七份信号。允许十五个参考量子位以及读者可见的独立制备标签，要求全部 $64$ 个输入上零误报。记 $p_{15}$ 为在所有胞上最大化的最坏正确率，$p_{\rm diag}$ 为在同一零误报要求下仅对八个对角胞计算并最大化的最坏正确率。则
+$$
+\frac{19600}{34448733}\le p_{15}\le p_{\rm diag}
+=\frac{(280/369)^2}{8\min\{C(-1),C(1)\}^2}.
+$$
+下界约为 $0.0005689614187$，上界约为 $0.0026642134809$。下面给出 $C$ 的根式。全体 $64$ 胞在十五位时的精确最优率仍开放。
+:::
+
+::: {.proof #pf-klein64-fifteen-address-rate}
+保留七位定向参考 $C$ 与八位通用参考，均匀选取 $C$ 拟认证的顶点。设 $A,B$ 为两个有序信号寄存器。将 $C$ 分别与 $A$、$B$ 配对的两组成功效应，其和各自受单重态投影 $P_{AC},P_{BC}$ 支配，其余因子上作用恒等。在对称自旋空间，每个单重态都是维数 $d=8$ 的最大纠缠态。在正交基中收缩两次给出 $P_{AC}P_{BC}P_{AC}=P_{AC}/d^2$，从而 $\|P_{AC}+P_{BC}\|=1+1/d$。把两组效应同时乘 $8/9$ 后相加，同一报告的效应合并，余量作为弃答。两种配对各自在每个胞上给出 $(35/2952)(5/198)$，包括对角胞。因此新读出器零误报，在每个胞上达到 $175/328779$，即原率的 $16/9$ 倍。
+
+更高的下界由八种制备给出。固定核心顶点 $i$，取十五个含 $i$ 的有序胞 $I$，令系数 $a_I$ 在 $(i,i)$ 为 $\sqrt2$，其余为 $1$。设 $h_I$ 为另一端点的单位旋量，$f_I$ 为两端单位倒易向量的张量积。在每条 $j=\ell\pm1/2$ 路径组成列矩阵 $Y_{j\ell}$，其第 $I$ 列为 $a_I\sqrt{(2j+1)/2}\,\Pi_j(h_I\otimes\Pi_\ell f_I)$。沿 $j=1/2,\ldots,15/2$ 分配参考质量 $b_j=(24,41,91,131,166,201,223,123)/1000$。低于最高自旋时取 $S_j=10^{-4}I+\sum_\ell Y_{j\ell}Y_{j\ell}^*$，参考态的块矩阵为 $Q_j=b_jS_j/\operatorname{tr}S_j$；最高自旋处取 $b_j$ 乘共同多项式 $O^2/\ell_i$ 的线投影。这些秩均可由十五位的重数实现。全部最小范数预像的 Gram 矩阵为 $H=\sum_{j,\ell}Y_{j\ell}^*Q_j^+Y_{j\ell}$。用 192 位复球算术对 $253I-H$ 消元，十五个对角主元的下端均超过 $1.49$。故预像列乘 $1/\sqrt{253}$ 后构成收缩，可作为零误报测量。每一非对角胞有两种核心各给一份强度，对角胞由唯一核心给双倍强度。均匀选核心即得全胞率 $(280/369)^2/(4\cdot253)$。
+
+固定一个对角胞 $(i,i)$。记 $f=\hat s_i\otimes\hat s_i$ 为两端的单位倒易向量之积，其在正确输入上的重叠平方为 $(280/369)^2$。任一有效行是 $hf^*$ 的倍数，输出在自旋 $1/2$。同一纯制备的唯一最高自旋多项式迫使各行有相同的输出旋量直线。将行投到参考收缩映射的核的正交补后，它们平行，可合并强度。交换两信号使 $f$ 只含奇自旋 $\ell=1,3,5,7$。以顶点为 $z$ 轴，写 $w_\ell=\|\Pi_\ell f\|^2$，$M_\ell=\langle\Pi_\ell f,J_z\Pi_\ell f\rangle$。三重旋转使横向磁矩为零。对单位 $h$ 置 $t=\langle h,\sigma_z h\rangle$。自旋 $\ell+1/2$ 的投影为 $(\ell+1+\boldsymbol\sigma\cdot\boldsymbol J)/(2\ell+1)$。乘入行归一化因子 $(2j+1)/2$ 后，两个块给出
+$$
+u_{\ell,+}=\frac{(\ell+1)((\ell+1)w_\ell+tM_\ell)}{2\ell+1},\qquad
+u_{\ell,-}=\frac{\ell(\ell w_\ell-tM_\ell)}{2\ell+1},\qquad
+C(t)=\sum_{\ell}(\sqrt{u_{\ell,+}}+\sqrt{u_{\ell,-}}).
+$$
+这八个参考自旋 $j=\ell\pm1/2$ 各不相同。设 $b_j$ 为各块的参考态概率，$u_j$ 表示对应的 $u_{\ell,\pm}$。产生单位强度所需的行范数平方至少为 $\sum_j u_j/b_j\ge C(t)^2$。在每块沿目标取一条重数方向，令 $b_j\propto\sqrt{u_j}$，两处均取等。$C$ 是仿射非负函数的平方根之和，其最小值在区间端点达到。在 $\ell=1,3,5,7$ 的顺序下，
+$$
+w=(84/1681,4606/55473,15460/65559,151725/240383),\quad
+M=(-84/1681,-882/18491,-14460/21853,-995925/240383).
+$$
+$w$ 和 $M$ 分别是耦合自旋系数平方的和及其按磁量子数加权的和，给出 $C(-1)\approx5.19759$、$C(1)\approx5.37462$。一条纯制备至多能报告一个对角胞，所以对角最坏率至多为单胞最优率的八分之一。均匀选取八个定向最优制备即达此界。[磁矩的有限求和及完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436753196)
+:::
+
 十六位参考给出一个独立的扇区限制。若所有成功报告都处于总自旋零，即使允许任意制备标签，对全部地址所保证的概率也严格小于 $1120/1770093$。两个独立八位读出器可达 $(5/198)^2=25/39204$，高于这条界。因此，达到该乘积率的方案对至少一个地址须使用总自旋一。[十六位单态扇区的对偶证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436608559)
 
 ## 出现误报时，怎样检验八体纠缠？
