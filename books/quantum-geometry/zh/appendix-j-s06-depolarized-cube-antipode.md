@@ -57,3 +57,21 @@ $$
 
 还可让独立制备的最优装置同时达到这个最坏界。在 $s=3$ 块中，完整的激发数写为 $J'=I+\operatorname{diag}(0,1,2,3)$。沿顶点轴转 $120$ 度保留错误效应 $F$，因此只有 $j=0,3$ 可以耦合。由 $F_{00}=c_3(1)=1/9$ 及 $0\le F\le I$，得 $|F_{03}|^2\le1/9$。在这对指标上，$(J'+2I)/4-F$ 的对角元至少为 $23/36,1/2$，其积大于 $1/9$；另外两项上 $(J'+2I)/4\ge I$。故激发数均值为 $x$ 时，块误差至多 $\min(1,(x+2)/4)\le G(x)$，最后一步用 $G(1)=3/4$、$G(2)=1$ 和凹性。在 $s=1$ 块，激发数落在 $[2,3]$，其上 $G=1$。再按总自旋各块取平均，就得到同一台装置对两类制备各自的最优保证。[共同最优信道](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429032505)
 :::
+
+## 用两份输入读出三个量子比特的奇字质量 {#sec-klein64-word-parity-readout}
+
+对一个量子比特，自旋翻转把三个非恒等厄米 Pauli 矩阵都变号。对三个量子比特，记 $P_x$ 为 $I,X,Y,Z$ 的三重张量积。每个八分片的三级细分给出 $64$ 个三字母词，把中心记为 $I$，三个角分别记为 $X,Y,Z$。其中 $36$ 个词有奇数个非恒等字母。正交 Pauli 展开给出一种选胞规则：将每个展开系数的平方除以全部系数的平方和。它所需的基和[正交矩阵槽读出](appendix-j.md#sec-klein64-finite-structure)各有明确定义。[字乘法与符号](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437167785)
+
+::: {.theorem #thm-klein64-word-parity-readout title="奇字质量、纯度与两副本测量" status="written-proof" proof="pf-klein64-word-parity-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437211032" request="https://github.com/the-omega-institute/trureturing-requests/issues/1613"}
+对三个量子比特的密度矩阵 $\rho$，令 $P=\operatorname{tr}(\rho^2)$，$w=\sum_{x\text{ 奇}}|\operatorname{tr}(P_x\rho)|^2/(8P)$。二者的全部可达值恰为
+$$
+0\le w\le\tfrac12,\qquad \frac{1}{8(1-w)}\le P\le\frac{1}{2(1-w)} .
+$$
+在独立制备的 $\rho\otimes\rho$ 上，一种固定的三结果投影测量即可从结果概率同时恢复 $P,w$。特别地，每个纯态都把一半质量放在奇字上。
+:::
+
+::: {.proof #pf-klein64-word-parity-readout}
+取 $J=(i\sigma_y)^{\otimes3}$，令 $\Theta=JK$，其中 $K$ 为计算基下的复共轭。由 $\Theta^2=-I$，与 $\Theta$ 对易的密度矩阵 $B=(\rho+\Theta\rho\Theta^{-1})/2$ 的特征值成对出现，每一对都有正交的特征向量。Pauli 正交性及自旋翻转的符号给出 $\operatorname{tr}(B^2)=P(1-w)$ 和 $\operatorname{tr}(\rho\Theta\rho\Theta^{-1})=P(1-2w)\ge0$。成对的谱给出 $1/8\le\operatorname{tr}(B^2)\le1/2$。反过来，在四对这样的基向量上取对角布居 $\lambda_i(1+t)/2,\lambda_i(1-t)/2$，其中 $\lambda_i\ge0,\sum_i\lambda_i=1$。令 $t^2=w/(1-w)$，再选布居使 $\sum_i\lambda_i^2/2=P(1-w)$。后者连续覆盖 $[1/8,1/2]$，所以区域内每个点都能达到。
+
+写 $\Phi_8=\sum_a|a,a\rangle/\sqrt8$ 与 $\Omega_J=(I\otimes J)\Phi_8$。由 $J^T=-J$，$\Omega_J$ 落在反对称子空间。把两个副本投影到对称子空间、$\Omega_J$ 的直线以及剩余的反对称子空间。交换算子的期望给出第一项概率 $p_{\rm sym}=(1+P)/2$，Bell 向量的期望给出第二项 $p_\Omega=P(1-2w)/8$。故 $P=2p_{\rm sym}-1$，$w=(1-8p_\Omega/P)/2$。[自旋翻转](https://doi.org/10.1103/PhysRevA.64.042315) · [可达域与测量证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437211032)
+:::

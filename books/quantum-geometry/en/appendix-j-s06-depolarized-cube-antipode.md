@@ -57,3 +57,21 @@ On the arc the two excitation numbers differ by three. Their cross term vanishes
 
 The device optimized for independent preparations also attains this bound. In order three the full excitation count is $J'=I+\operatorname{diag}(0,1,2,3)$. The wrong-ray effect $F$ commutes with the rotation through $120$ degrees about the vertex axis, so only $j=0,3$ can couple. From $F_{00}=c_3(1)=1/9$ and $0\le F\le I$ we get $|F_{03}|^2\le1/9$. On this pair the diagonal entries of $(J'+2I)/4-F$ are at least $23/36,1/2$, whose product exceeds $1/9$. On the other indices $(J'+2I)/4\ge I$. The block loss at mean excitation $x$ is therefore at most $\min(1,(x+2)/4)\le G(x)$ by concavity and the values $G(1)=3/4$, $G(2)=1$. In order one all excitations lie in $[2,3]$, where $G=1$. Averaging over the measured spin sectors gives the two optimal guarantees with the same device. [Simultaneous attainment](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429032505)
 :::
+
+## Reading odd-word mass on three qubits with two copies {#sec-klein64-word-parity-readout}
+
+A spin flip changes the sign of each nonidentity Hermitian Pauli matrix on one qubit. On three qubits let $P_x$ range over tensor products of $I,X,Y,Z$. Label the center by $I$ and the three corners by $X,Y,Z$ in each subdivision of an octant. Of the $64$ three-letter words, $36$ have an odd number of nonidentity letters. The orthogonal Pauli expansion defines a cell probability by dividing each squared coefficient by their sum. This choice of basis complements the [matrix-entry readout](appendix-j.md#sec-klein64-finite-structure). [Word multiplication and signs](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437167785)
+
+::: {.theorem #thm-klein64-word-parity-readout title="Odd-word mass, purity and a two-copy measurement" status="written-proof" proof="pf-klein64-word-parity-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437211032" request="https://github.com/the-omega-institute/trureturing-requests/issues/1613"}
+For a three-qubit density matrix $\rho$ let $P=\operatorname{tr}(\rho^2)$ and $w=\sum_{x\text{ odd}}|\operatorname{tr}(P_x\rho)|^2/(8P)$. Their full attainable region is
+$$
+0\le w\le\tfrac12,\qquad \frac{1}{8(1-w)}\le P\le\frac{1}{2(1-w)} .
+$$
+The probabilities of one fixed three-outcome projective measurement on two independent copies $\rho\otimes\rho$ determine both $P$ and $w$. In particular, every pure state puts half its mass on odd words.
+:::
+
+::: {.proof #pf-klein64-word-parity-readout}
+Put $J=(i\sigma_y)^{\otimes3}$ and $\Theta=JK$, where $K$ is complex conjugation in the computational basis. Since $\Theta^2=-I$, the eigenvalues of the invariant density $B=(\rho+\Theta\rho\Theta^{-1})/2$ come in pairs of orthogonal eigenvectors. Pauli orthogonality and the spin-flip signs give $\operatorname{tr}(B^2)=P(1-w)$ and $\operatorname{tr}(\rho\Theta\rho\Theta^{-1})=P(1-2w)\ge0$. The paired spectrum gives $1/8\le\operatorname{tr}(B^2)\le1/2$. Conversely choose diagonal populations $\lambda_i(1+t)/2,\lambda_i(1-t)/2$ in four such basis pairs, where $\lambda_i\ge0$ and $\sum_i\lambda_i=1$. Set $t^2=w/(1-w)$ and choose the populations so that $\sum_i\lambda_i^2/2=P(1-w)$. This last sum fills $[1/8,1/2]$ continuously, realizing the entire region.
+
+Write $\Phi_8=\sum_a|a,a\rangle/\sqrt8$ and $\Omega_J=(I\otimes J)\Phi_8$. Since $J^T=-J$, the vector $\Omega_J$ is antisymmetric. Project the copies onto the symmetric subspace, the line of $\Omega_J$ and the rest of the antisymmetric subspace. The swap expectation gives the first probability $p_{\rm sym}=(1+P)/2$. Bell contraction gives the second, $p_\Omega=P(1-2w)/8$. Hence $P=2p_{\rm sym}-1$ and $w=(1-8p_\Omega/P)/2$. [Spin flip](https://doi.org/10.1103/PhysRevA.64.042315) · [Attainment and measurement proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437211032)
+:::
