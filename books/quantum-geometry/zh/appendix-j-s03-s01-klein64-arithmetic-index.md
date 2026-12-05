@@ -172,16 +172,18 @@ $$
 
 现在允许一般的七槽紧标架。保持原谱比例与空第八槽，从平方长 $7884$ 的四锚中保留一个四环的四个平方读数。余下两个读数可以共同生成一个数域，补足三个方向后，整张表只再添一层域扩张。
 
-::: {.proposition #prop-seven-slot-wreath-field title="四环读数的三层数域" status="written-proof" proof="pf-seven-slot-wreath-field" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comment 7437644662" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
-在保留率 $97/195$ 下，三个原四环各容许无穷多张实表，其中 $30$ 个有向地址的读数有理，$4$ 个各自生成同一九次域 $K$，另 $30$ 个各自生成同一三十六次域 $L$。整张表生成的域恰为 $L$，其所有子域为 $\mathbf Q,K,L$。$L$ 的正规闭包群是 $S_4^9\rtimes S_9$，其中 $S_9$ 置换九个四点组。
+::: {.proposition #prop-seven-slot-wreath-field title="四环读数的三层数域" status="written-proof" proof="pf-seven-slot-wreath-field" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7437644662 and 7437721860" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+取 $n=8$ 或 $9$。在保留率 $97/195$ 下，三个原四环各容许无穷多张实表，其中 $30$ 个有向地址的读数有理，$4$ 个各自生成同一 $n$ 次域 $K$，另 $30$ 个各自生成同一 $4n$ 次域 $L$。整张表生成的域恰为 $L$，它的全部子域为 $\mathbf Q,K,L$。$L$ 的正规闭包群是 $S_4^n\rtimes S_n$，其中 $S_n$ 置换 $n$ 个四点组。八次锚可使整表至少有八个实嵌入，九次锚可使整表恰有十二个实嵌入。
 :::
 
 ::: {.proof #pf-seven-slot-wreath-field}
 在亏格九锚曲线上选一个可在原实锚附近实现的九次点，使锚域的正规闭包群为 $S_9$。缺边的两个坐标函数各为八次，九次点在两者上均取非有理值。由于 $S_8$ 在 $S_9$ 中极大，锚域 $K$ 没有真中间域，故两坐标的平方各自生成 $K$。 [九次锚与实逼近](appendix-j-s03-s02-ternary-integer-tight-frames.md#prop-seven-slot-genus-nine-quotients)
 
-在一般锚上，有序余线的曲线是射影三维空间中的光滑亏格一四次曲线。平面截它于四点。过两个不同点的平面构成射影直线丛，一般切平面给一个换位，故四点的几何单值群是 $S_4$。在 $K$ 的九个嵌入上独立选平面，对平面参数作 Weil 限制即得有理仿射空间。九组四点的正规覆盖取积给出 $(S_4)^9$，九个锚的 Galois 作用补齐 $S_9$。十五条涉及余线的边在一般方向曲线上各给非常值读数。每个函数的不同等值点对至多成一维族，所以一般平面能将其四个值分开。不同组的参数独立，可同时分开全部三十六个值。Hilbert 不可约性与实逼近允许在横截实方向的平面上实现全群。
+八次锚取自保留 $z$ 的亏格五商的奇范数分量，两次缺边平方测量各生成同一个八次域。沿实曲线在两个实圈上取奇数拓扑次数，使同一锚有至少两个可行实嵌入。九次锚则可在有理参数的实邻域中取恰三个实嵌入，三个四环的九次纤维均由 Sturm 计数核验。在每个这样的实嵌入上，三阶锚子式和残差行列式为正，四锚帧算子的迹为四，故残差正定。 [实嵌入与 Sturm 证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7437721860)
 
-八个对角、空槽的十四个非对角地址和四条原环边的八个地址共给三十个有理值。两个缺边各计两次。其余十五条边各计两次，每个读数的三十六个共轭互异。轮积中一个点的稳定子有大小 $1,3,32$ 的三个轨道。含该点的块大小整除 $36$，故只能是单点、本组四点或全集。这就确定了整个子域链。 [全群、特化与地址计数](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7437644662)
+在一般锚上，有序余线的曲线是射影三维空间中的光滑亏格一四次曲线。平面截它于四点。过两个不同点的平面构成射影直线丛，一般切平面给一个换位，故四点的几何单值群是 $S_4$。在 $K$ 的各个嵌入上独立选平面，对平面参数作 Weil 限制即得有理仿射空间。各组四点的正规覆盖取积给出 $(S_4)^n$，锚的 Galois 作用补齐 $S_n$。十五条涉及余线的边在一般方向曲线上各给非常值读数。每个函数的不同等值点对至多成一维族，所以一般平面能将其四个值分开。不同组的参数独立，可同时分开全部 $4n$ 个值。在每个可行实嵌入处，取曲线上三个一般实点，过它们的平面还截出第四个实点。Hilbert 不可约性与同时实逼近可保留所有这些横截实点并实现全群。
+
+八个对角、空槽的十四个非对角地址和四条原环边的八个地址共给三十个有理值。两个缺边各计两次。其余十五条边各计两次，每个读数的全部 $4n$ 个共轭互异。轮积中一个点的稳定子有大小 $1,3,4(n-1)$ 的三个轨道。含该点的块大小整除 $4n$，故只能是单点、本组四点或全集。这就确定了整个子域链。 [全群、特化与地址计数](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7437644662)
 :::
 
 再多保留一个读数。在六个原值中任选五个，逐个地方都能补全，而实表中无理概率的最小个数也可精确算出。
