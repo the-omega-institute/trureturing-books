@@ -40,6 +40,50 @@ $$
 
 若 $(x,z)=(a/T,b/T)$，其中 $a,b$ 为整数、$T$ 为正整数，则开圆盘内的余量为 $C/T^2$，其中 $C=T^2-a^2-b^2>0$。制备秩为二恰在 $C=4^j(8m+7)$（$j,m\ge0$）时发生。对其他正整数 $C$，Legendre 三平方定理给出整数平方表示，除以 $T^2$ 即得所需的有理表示。反过来，若 $C/T^2$ 有有理表示，清分母得 $L^2 C$ 是三个整数平方之和，其中 $L$ 是正整数。乘以 $L^2$ 保持禁形，因为 $L=2^t u$ 且 $u$ 为奇数时，$u^2\equiv1\pmod 8$，而 $4^t$ 只改变四的幂次。若禁形是三个整数平方之和，模四迫使三项的底数在每次除以四时都为偶数。除尽四的幂后，三个平方的模八余数 $0,1,4$ 无法加出 $7$。因此这个判据适用于任意共同分母。[Steve Fan, *On Geometric Proofs of Theorems on Sums of Squares*, Theorem 5.1](https://stvfan.github.io/files/expositions/On%20Geometric%20Proofs%20of%20Theorems%20on%20Sums%20of%20Squares.pdf#page=6)
 
+## 由两个输出确定保留率 {#sec-klein64-sharp-retention-identification}
+
+给定两个精确的目标坐标对 $(X,Z)$，问哪个有效保留率 $m$ 允许两个目标各自用每叶两个有理坐标纯制备。
+
+::: {.theorem #thm-klein64-sharp-retention-identification title="由两个输出确定保留率" status="written-proof" proof="pf-klein64-sharp-retention-identification" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/6dd4c8799bded2bd9069e6ad085e9e5aa62173bc" source="simultaneous-retention-effective.md, Two strict outputs suffice, and this number is minimal" request="https://github.com/the-omega-institute/trureturing-requests/issues/1627"}
+对任意有理数 $0<m_*\le1$，令
+$$
+(X_1,Z_1)=\left(\frac{25m_*}{33},\frac{8}{33}\right),
+\qquad
+(X_2,Z_2)=\left(\frac{3m_*}{5},0\right).
+$$
+对有理数 $m\in(0,1]$，记 $\Delta_i(m)=1-(X_i/m)^2-Z_i^2$。两个目标分别允许各自的每叶两个坐标有理纯制备，且共用有理有效保留率 $m$，当且仅当 $m=m_*$。此时两个亏量均为正。若单个目标在某个有理保留率下有正亏量的此类制备，则它在无穷多个有理保留率下均有正亏量的此类制备。
+:::
+
+::: {.proof #pf-klein64-sharp-retention-identification}
+置 $t=1/m$、$t_*=1/m_*$，并令 $s=t/t_*=m_*/m$。由[载荷坐标判据](#prop-ch39-klein64-payload-multiplicity)，两个制备条件等价于
+$$
+\frac{41}{25}-s^2
+\quad\text{和}\quad
+\frac{25}{9}-s^2
+$$
+都是有理平方，可以为零。在 $s=1$ 时，它们的正平方根分别为 $4/5$ 和 $4/3$，所以两亏量的正平方根分别为 $20/33$ 和 $4/5$。
+
+反过来，令 $x=225s^2$。两个平方条件说明 $x$、$369-x$ 和 $625-x$ 都是有理数平方，因而其乘积的平方根给出曲线
+$$
+D:\qquad Y^2=x(x-369)(x-625)
+$$
+上的有理纵坐标 $Y$。固定源文的「Two strict outputs suffice, and this number is minimal」一节通过二次同源下降证明该曲线秩为零。作可逆换元 $x=4U+333$、$Y=8V+4U+4$，得到
+$$
+V^2+UV+V=U^3+U^2-6170U+54695.
+$$
+LMFDB 1230.f6 独立记录该方程的秩为零、挠群为 $\mathbb Z/2\mathbb Z\oplus\mathbb Z/4\mathbb Z$，故恰有八个有理点。在原坐标中逐点代入即可验证这八个点。
+$$
+D(\mathbb Q)=\{\infty,(0,0),(369,0),(625,0),(225,\pm3600),(1025,\pm16400)\}。
+$$
+
+物理范围 $m\in(0,1]$ 对应 $s\ge m_*>0$，因此 $x\ge225m_*^2>0$。取正平方根，逆式为 $m=15m_*/\sqrt{x}$。平方条件还给出 $x\le369$。整数 $369$ 介于 $19^2$ 和 $20^2$ 之间，故没有有理平方根。唯一留下的是 $x=225$，给出 $s=1$，即 $m=m_*$。
+
+对一个 $X\ne0$ 的严格内部目标，令 $A=(1-Z^2)/X^2$，并令 $y^2=(1-(X/m)^2-Z^2)/X^2$。有理保留率对应于 $t=1/m\ge1$ 上的圆 $t^2+y^2=A$ 的有理点。严格内部的有理点满足 $y\ne0$，过该点作有理斜率直线，第二个交点给出圆上稠密的有理点。由于 $y
+e0$，附近有一段圆弧的 $t$ 大于原值。取这段弧上无穷多个不同的有理 $t$，便得到无穷多个严格可制备的保留率。若 $X=0$，亏量与 $m$ 无关，因而直接得到无穷多个有理保留率。
+
+[固定书面源文](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/6dd4c8799bded2bd9069e6ad085e9e5aa62173bc#file-simultaneous-retention-effective-md) · [LMFDB 独立记录](https://www.lmfdb.org/EllipticCurve/Q/1230/f/6)
+:::
+
 ## 先选输入分母 {#sec-klein64-input-denominator}
 
 ::: {.proposition #prop-ch39-klein64-exact-denominator-rank title="任意精确输入分母的制备秩二比例" status="written-proof" proof="pf-ch39-klein64-exact-denominator-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, sampling preparation ranks across denominators" request="https://github.com/the-omega-institute/trureturing-requests/issues/1526"}
