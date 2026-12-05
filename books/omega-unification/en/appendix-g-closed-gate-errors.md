@@ -740,6 +740,18 @@ The reconstruction bound below applies when the six projectors span the symmetri
 
 The frame operator of the six measurements has trace six and Rayleigh quotient two along the unit trace direction $I/\sqrt3$. The remaining five traceless directions have mean quotient $4/5$. If the smallest eigenvalue reaches $4/5$, all five have that quotient and positivity forces the coupling to the trace direction to vanish. Every pair of distinct lines then has squared fidelity $1/5$. The six opposite-vertex axes of a regular icosahedron attain this value. For rationally represented directions the normalized Bargmann triple product of any three would be rational, yet its required square is $1/125$. Rational probes can approach the optimum using $(0,1,\pm q),(1,\pm q,0),(\pm q,0,1)$ as $q$ tends to the golden ratio. Already at $q=13/8$ the error amplification is $233/208$, within $0.2\%$ of the real optimum. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426498020)
 
+<a id="mirror-arc-qomega-route-clock-refresh"></a>
+
+**MODEL · When does an accidental refresh mask the path difference?** In the [spectral curvature experiment](#mirror-arc-qomega-spectrum-independent-curvature), use independent signed zero heights on the two routes with probability $q_L$ and one shared draw otherwise. Let $\phi(t)=\mathbb E\cos(t\gamma)$ under a symmetric height law. Write $x=\kappa C_2,\ y=\kappa C_3$. A single long leg on each route gives $x,y\sim bL^2$ with $b=\kappa |dN_p(v)|^2/2$, whereas their accumulated clock difference gives $\delta=x-y\sim aL^4$, $a=2\kappa\beta_v|dN_p(v)|^2>0$. `ARGUED` Conditioning on whether the draw is shared and using symmetry of the height law gives the mixed cosine deficit
+
+$$
+D(x,y)=(1-q_L)[1-\phi(\delta)]+q_L[1-\phi(x)\phi(y)] .
+$$
+
+For the centered full Poisson law at width $1/2$, the independent term divided by the shared term is asymptotic to $(b/a)L^{-2}$. Preserving the shared leading coefficient requires and suffices that $q_L=o(L^2)$. For a height law of finite positive second moment the ratio is asymptotic to $(2b^2/a^2)L^{-4}$, so the condition becomes $q_L=o(L^4)$.
+
+Compare each route against itself using the same refresh probability. Subtracting the mean of the two self deficits from the cross deficit leaves exactly $(1-q_L)[1-\phi(\delta)]+q_L[\phi(x)-\phi(y)]^2/2$. The last term is $O(L^8\log^2(1/L))$ for the full spectrum by differentiating the local explicit formula, and $O(L^{12})$ for the finite-moment law by $|\phi'(t)|\le |t|\mathbb E[\gamma^2]$. For fixed $q<1$, the common retention factor $1-q$ cancels in the limiting directional ratios of the corrected population deficits as $L\to0$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426651946)
+
 #### Exact signed equivalence at the waist with an oblique departure {#ou-actual-geodesic-one-two-waist-oblique}
 
 At the waist, choose an oriented starting frame with meridional components $a_1=\langle e_1,U\rangle$ and $a_3=\langle e_3,U\rangle$ satisfying
