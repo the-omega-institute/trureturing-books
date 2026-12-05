@@ -304,6 +304,24 @@ $$
 几何衰减使上述顺序下的级数绝对收敛。反射 $x\mapsto1-x$ 同时翻转三符号，积分核为偶，故奇数个位被选中的掩码全消失。掩码 $3,6$ 在格端点外分别为 $\cos(2\pi x)$、$\cos(4\pi x)$ 的符号，求和奇次谐波得到积分 $4\arctan(r)/\pi$、$4\arctan(r^2)/\pi$。掩码 $5$ 在前半圈的四格上为 $+,-,+,-$，由于核在那里严格递减，两个相邻格差的积分均为正。对称补上后半圈即得全部符号。最后 $\arctan(1/\sqrt3)=\pi/6$ 给出所述常数。前一万个零点的原始掩码 $3$ 计数差为 $-1146$，除以末高度约为 $-0.116018$。上述平滑极限约为 $-0.116566$。未平滑计数的同阶极限还需控制随高度变化的傅里叶尾项。[推导与分格复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4174af4fc38cb200b4ac02b9e2bacf8f67a0695a/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/landau-query-modes.md)
 :::
 
+**六个算术偏移能使实际判别改善多少？** 对每个零点，两只钟的八个格指示函数分别取 $M$ 阶 Fejér 平均。核非负且保持常数，八个权重构成概率分布。给定同一虚部后，左右标签按各自权重独立抽取。每一步从高度 $H$ 内按重数所计的 $N(H)$ 个正虚部均匀、有放回地重抽。令 $P(H,M,d)$ 为一个观察者携带任意参考、调用一次信道时，判别等先验深度一与固定深度 $d\ge2$ 的最佳猜中率。
+
+::: {.proposition #prop-ou-landau-quantum-advantage title="两只平滑素数钟给出的一次查询优势" status="written-proof" proof="pf-ou-landau-quantum-advantage" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Quantum depth discrimination at the first Landau scale" request="https://github.com/the-omega-institute/trureturing-requests/issues/1637"}
+置 $(m_0,m_1,m_2,m_3)=(0,1,2,4)$。对 $p=2,3$，在掩码 $3,5,6$ 上令 $b_p$ 为上一命题对应钟的单边极限，其余取零。以 $\lambda_{p,i}$ 记实对称矩阵 $A_p=(b_p(m_i\oplus m_j))_{ij}$ 的四个特征值。则
+$$
+\lim_{M\to\infty}\lim_{H\to\infty}\frac{N(H)}H\bigl(P(H,M,d)-\tfrac12\bigr)
+=\frac1{64}\sum_{i,j=0}^3|\lambda_{2,i}+\lambda_{3,j}|
+\in(0.03077705753728091,\,0.03077705753728092).
+$$
+一个最大纠缠的信号与参考对可达这个首项。它对每个指定的 $d\ge2$ 都相同。
+:::
+
+::: {.proof #pf-ou-landau-quantum-advantage}
+固定 $M$，令 $\epsilon=H/N(H)$，将 $A_p$ 中的极限换为有限 Fejér 权重，得到 $A_{p,M}$。以 $\mathcal D$ 表示完全去极化信道。由[卦门的 Choi 矩阵元](appendix-g-octant-path-clock-readouts.md#prop-ou-trigram-query-moments)，一步信道展开为 $\Phi=\mathcal D+\epsilon E_M+o(\epsilon)$，其中 $E_M$ 的归一化 Choi 矩阵为 $(A_{2,M}\otimes I+I\otimes A_{3,M})/16$。维数固定，余项在菱形范数中也是 $o(\epsilon)$。保迹保幺性给出 $\mathcal D(\Phi-\mathcal D)=(\Phi-\mathcal D)\mathcal D=0$，故 $\Phi^d=\mathcal D+(\Phi-\mathcal D)^d$。一步与多步的首项差由同一个 $E_M$ 决定。
+
+在两边的实正交特征基中，任意一对单位特征向量 $a,b$ 对应于酉变换 $x\mapsto ax\bar b$ 的归一化向量化。因此 $E_M$ 是十六个酉信道的带符号和，系数为上述 Choi 矩阵的特征值。其菱形范数至多为特征值绝对值之和。用最大纠缠输入并测量正负谱子空间即可达到该界。等先验判别的优势为菱形范数的四分之一。移去平滑后矩阵依范数收敛，即得公式。每边有一个零特征值，其余三根满足 $x^3-(a^2+b^2+c^2)x-2abc=0$，其中 $a,b,c$ 是该侧三个非零掩码值。用泊松核原函数在四个半圈格上取值，再以区间二分夹住每一实根，给出所述区间。[原始推导与区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/683458201b86366c326bea58a53b4e537ce9b53d/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/quantum-landau-advantage.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
