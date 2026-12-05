@@ -163,15 +163,19 @@ Equipped with $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ and these thirty blue-a
 
    where odd cancellation locks localized matter onto the six-prime prefix $\{2,3,5,7,11,13\}$ while even reinforcement condenses gauge bosons and the $2$ graviton polarizations in $D = 4$ ([`graviton_polarizations_three_four_five`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five), [`grand_unification_unique_dimension_four`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four));
 
-5. **Impasse V (Black-Hole $r = 0$ Singularity & Information Loss) $\Longrightarrow$ $S_{\max} = \frac{7}{8}$ Surface Cap, $\mathcal{P}_{\min} = \frac{1}{8}$ Firewall, and `64 → 64` Unimodular Bounce**: In harmony with Quantum Focusing and GSL ([`quantum_expansion_eq`](lean:D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.quantum_expansion_eq), [`qfc_implies_gsl`](lean:D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.qfc_implies_gsl), [`jacobson_einstein_on`](lean:D5/S3/Geometry/Lorentz/SachsJacobsonEinstein4D.jacobson_einstein_on)), full horizon pinching $\eta = 1$ enforces simultaneous area-entropy saturation, a nonzero purity firewall, and an invertible unimodular bounce ([`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic), [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)):
+5. **Impasse V (Singularities and information loss) and the phase-recovery condition at full pinching.** At $\eta=1$, the world operator retains the populations in the fixed computational basis. For populations $p_0,\ldots,p_7$, the purity is $\sum_i p_i^2\ge 1/8$, with equality exactly for uniform populations. The model's linear entropy then reaches $7/8$. Throat inversion gives an isometry of a Schwarzschild spatial slice. Evolution across a horizon requires a separate dynamical construction. See [the throat inversion isometry](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry).
+
+   Send eight equally probable Walsh phase states through the same world operator. The normalized columns of $\mathbf H_8$ define mutually orthogonal projectors $W_a$, each with computational-basis diagonal $1/8$. Partial pinching gives $\rho_a=(1-\eta)W_a+\eta I_8/8$. An exterior reader with one copy can guess the input label using any eight-outcome measurement $\{M_a\}$. The average success probability satisfies
 
    $$
-   S_{\max} \;=\; \mathcal{S}_{\mathrm{GR}}(1) \;=\; \mathbf{\frac{7}{8}} \;=\; \frac{56}{64}, \qquad \mathcal{P}_{\min} \;=\; \mathcal{P}_{\mathrm{QM}}(1) \;=\; \mathbf{\frac{1}{8}} \;=\; \varepsilon_{\mathrm{self}} \;>\; 0, \qquad \det\mathbf{M}_{\mathrm{bounce}}^2 \;=\; \mathbf{1}\;\;(64 \to 64),
+   \frac{1}{8}\sum_a\operatorname{Tr}(M_a\rho_a)
+   =\frac{1-\eta}{8}\sum_a\operatorname{Tr}(M_aW_a)+\frac{\eta}{8}
+   \le 1-\frac{7\eta}{8}.
    $$
 
-   halting collapse at minimal throat radius $R_{\mathrm{areal}} = 2M$ with neither $r \to 0$ density blowup nor pure-state information erasure!
+   Each $\operatorname{Tr}(M_aW_a)$ is at most one because $M_a\le I_8$. Measuring in the Walsh basis attains equality. For $\eta>0$, any quantum channel that recovered all eight inputs from the pinched states would give perfect discrimination, contradicting the bound. At $\eta=1$, eight orthogonal inputs all give $I_8/8$, and the probability of recovering the label from one copy falls to $1/8$. Any subsequent transformation of this output alone receives the same state. The same pinching channel can be implemented by random diagonal sign flips, with probability $1-7\eta/8$ for the identity and $\eta/8$ for each of the seven other Walsh sign flips. Each flip squares to the identity, so a reader who retains the branch label can reverse it on any input. The dynamical question for a horizon is whether radiation retains a record or correlations sufficient to recover an unknown state together with its entanglement with a reference system. See [@prob-appendix-d-time-horizon]. [Exact rational replay](https://github.com/the-omega-institute/trureturing-experiments/blob/cf0f1e742eec027f5f323b8425b6e8ae427f8202/experiments/quantum-geometry/replay/world_operator_horizon.py).
 
-The table below summarizes how all five centenary quantum-gravity impasses dissolve within one unified `RFOG` framework:
+The table below summarizes the candidate mechanisms for five quantum-gravity problems in the `RFOG` framework:
 
 | Centenary Impasse | Flat-Continuum Dualist Bottleneck | `RFOG` World-Operator & $\mathbb{F}_{64}$ Dissolution | Rational Criterion & Kernel Anchor |
 | :--- | :--- | :--- | :--- |
@@ -179,7 +183,7 @@ The table below summarizes how all five centenary quantum-gravity impasses disso
 | **II. Problem of Time** | Global $\hat{H}\Psi = 0$ vs. external clock $t$ | Global $\delta(\mathcal{P}+\mathcal{S}) = 0$; local $\mathbf{H}_8$ slice drives $\theta^*$ | `[1,0^7]`: $0 \xrightarrow{\mathbf{H}_8} \frac{7}{8}$ |
 | **III. Equivalence vs. Superposition** | Superposed backgrounds lack single geodesics | Shared diagonal budget; division-free $\overline{a}_{\mathrm{fall}}\cdot p$ | $\nu_{\mathrm{local}} = 0$, tides in $-\mathbf{x}_a \times \mathbf{x}_p$ |
 | **IV. Marble vs. Wood** | Geometry $G_{\mu\nu}$ alien to matter $T_{\mu\nu}$ | Klein ($\chi = 0$) spinor double-cover winding parity | $K_{\mathrm{spin}}(\Psi_0,1) = 0$ vs. $K_{\mathrm{spin}}(\Psi_0,2) = 2\Psi_0$ |
-| **V. Singularity & Info Loss** | $r \to 0$ blowup & mixed thermal evaporation | Area cap $\frac{7}{8}$, firewall $\frac{1}{8} > 0$ & unimodular bounce | $R_{\mathrm{areal}} \ge 2M$, $\mathcal{P}_{\min} = \frac{1}{8}$, $\det^2 = 1$ |
+| **V. Singularity & Info Loss** | The $r\to 0$ singularity and recovery during evaporation | Purity floor and exterior phase readout at full pinching | $\mathcal{P}_{\min}=1/8$ and optimal eight-label success $1/8$ |
 
 ---
 
@@ -195,7 +199,7 @@ We synthesize the reconciliation of standard quantum mechanics, classical genera
 | **4. Short-Distance / UV** | Point-particle loops requiring UV cutoffs & counterterms | Perturbative 2-loop UV non-renormalizable blowup | $\mathbb{F}_{64}$ UV–IR inversion isometry; $k \ge 3$ ($d_{\mathbb{F}}^2 < \frac{1}{8}$) absorbed into throat bin |
 | **5. Inertia & Equivalence** | Mass $m$ inserted as an external equation parameter | Postulated $m_i \equiv m_g$; free-fall geodesic local flatness | Shared diagonal duty-cycle budget; comoving $\overline{a}_{\mathrm{fall}}\cdot p$ zeroes force, keeps tides |
 | **6. Matter vs. Geometry** | Fermionic/bosonic fields coupled externally to metric | "Marble" $G_{\mu\nu}$ juxtaposed with "wood" $T_{\mu\nu}$ | Klein ($\chi = 0$) throat winding parity: odd $-1$ fermionic matter, even $+1$ bosonic gravity |
-| **7. Horizon & Singularity** | Unitarity forbids pure-to-mixed thermal information loss | Collapse crushes to $r = 0$ singularity & erases data | Area cap $S_{\max} = \frac{7}{8}$, purity firewall $\mathcal{P}_{\min} = \frac{1}{8} > 0$, `64 → 64` unimodular bounce |
+| **7. Horizon & Singularity** | Quantum state and its correlations with a reference | Throat inversion on a Schwarzschild spatial slice | Linear entropy $7/8$ for uniform populations. Phase recovery in radiation dynamics remains open. |
 
 ::: {.definition #def-ch39-world-operator-and-complementarity-circle title="The 8×8 Rational World Operator Ω, π-Free Field Balance, and Entanglement–Curvature Complementarity Circle (MODEL)"}
 On the four-dimensionally locked `Octarcon` $\mathcal{Q}_\Omega$ and folded resolution space $\mathbb{F}_{64}$, the **Rational World-Operator Grand Unification Model** (marked **`MODEL`**) is the triple $(\mathbf{\Omega}(\boldsymbol{\psi},\eta),\; \mathcal{G}_\Omega = \mathcal{T}_\Omega,\; \mathcal{E}_{\mathrm{QM}}^2 + \mathcal{K}_{\mathrm{GR}} \equiv 1)$, where $\mathbf{\Omega}(\boldsymbol{\psi},\eta) \in \mathbb{Q}^{8 \times 8}$ encodes gravitational clock–volume metrics on $\mathbf{8}_{\mathrm{GR}}$ and quantum interference amplitudes on $\mathbf{56}_{\mathrm{QM}}$, jointly obeying the pure rational master laws
@@ -242,13 +246,13 @@ We verify in exact integer and rational arithmetic every benchmark witness acros
 | $a_{\mathrm{fall}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(15, 0, 0, 0)} \equiv [1:0:0:0]$ | $225 = 15 \times 15$ | $\nu_{\mathrm{local}} = 0 \implies \dot{\tau}_{\mathrm{local}} = 1$ (zero local gravity) |
 | $p_{\mathrm{near}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(-5, 5, 12, -11)}$ | $315 = 15 \times 21$ | Cross tide $-\mathbf{x}_a \times \mathbf{x}_p = (8,6,-12)$ drives **$z = -11 \neq 0$** |
 
-5. **Klein spin–statistics gate and horizon $\frac{1}{8}$ firewall bounce ledger**: Auditing odd/even throat passes at $\Psi_0 = 7$ alongside the horizon purity floor:
+5. **Klein spin–statistics gate and phase readout at full pinching**: Auditing odd/even throat passes at $\Psi_0 = 7$ alongside the horizon purity floor:
 
-| Throat / Horizon Check | Input Parameters | Exact Rational Output | Matter–Geometry & Singularity-Free Verdict |
+| Throat / Horizon Check | Input Parameters | Exact Rational Output | Parity and exterior phase readout |
 | :--- | :---: | :---: | :--- |
 | Odd single pass $K_{\mathrm{spin}}(7, 1)$ | $\Psi_0 = 7,\; m = 1$ | $7 - 7 = \mathbf{0}$ | $360^\circ$ Pauli exclusion locks six-prime fermionic "wood" $T_{\mu\nu}$ |
 | Even double pass $K_{\mathrm{spin}}(7, 2)$ | $\Psi_0 = 7,\; m = 2$ | $7 + 7 = \mathbf{14}$ | $720^\circ$ coherent fusion builds dual-helicity "marble" $G_{\mu\nu}$ |
-| Uniform horizon limit $\mathbf{\Omega}(\boldsymbol{\psi}_{\mathrm{uni}}, 1)$ | $\eta = 1$ | $\mathcal{P}_{\mathrm{QM}}(1) = \mathbf{\frac{1}{8}},\; \mathcal{S}_{\mathrm{GR}}(1) = \mathbf{\frac{7}{8}}$ | Nonzero firewall $\frac{1}{8} = \varepsilon_{\mathrm{self}} > 0$ drives `64 → 64` bounce |
+| Horizon limit for eight Walsh phase states | $\eta=1$ | $\rho_a=I_8/8$, $\mathcal{P}_{\mathrm{QM}}(1)=1/8$ | Optimal exterior single-copy phase-label success $1/8$ |
 :::
 
 Closing Chapter 39, we seal all thirty frozen kernel anchors, century-spanning quantum-gravity literature citations, and open research bridges under our four-tier epistemic contract:
