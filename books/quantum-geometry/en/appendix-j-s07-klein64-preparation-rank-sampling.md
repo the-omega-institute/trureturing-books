@@ -236,6 +236,41 @@ Sum over $D=ed$ and use $\sum_{d\le y}d^2=y^3/3+O(y^2)$, with $y^3/6+O(y^2)$ for
 For odd $q$ the exact-denominator rank fractions have a common limit, and every finite initial set of denominators has vanishing weight. For even $q$ the preceding theorem gives the limit $L_h(s)$ on layer $s$. Insert its correction for primitive pairs and shift the absolutely convergent series to obtain $M_h=\sum_{s\ge0}w_sL_h(s)=\sum_{s\ge0}2^{-s-1}F(h,s)$. The recurrence gives $M_1=1/4$ and $M_h=1/48+M_{h-1}/4+1/8$ for $h\ge2$. The first term comes from $s=0$ and the last from the additive term $1/2$ at $s\ge2$. Solving gives the stated limit. [Written population and weight calculation](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7432861207) · [Evaluation of the series](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7431064573)
 :::
 
+The cumulative height law gives the weights of the two preparation ranks. Keeping track of where the sampled outputs lie also gives the purity distribution within each rank.
+
+::: {.theorem #thm-ch39-klein64-rank-purity-law title="Joint limit of preparation rank and output purity" status="written-proof" proof="pf-ch39-klein64-rank-purity-law" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, rank-conditioned output purity" request="https://github.com/the-omega-institute/trureturing-requests/issues/1570"}
+Fix a positive integer depth and reduced effective retention $m=p/q\in(0,1]$. Let $E_m$ be the open output ellipse $(X/m)^2+Z^2<1$ or its closure. The height of $(X,Z)=(a/D,b/D)$ is the least common denominator of the two coordinates, so $D>0$ and $\gcd(a,b,D)=1$. Let $\mathbb P_H$ be the uniform probability on the rational points in $E_m$ of height $D\le H$, counting each point once. Let $R$ be the minimum rational input-matrix rank needed to prepare the full output, and let $\pi_i$ be the cumulative limiting probability of rank $i=1,2$ from the preceding theorem. For every Jordan-measurable $B\subset E_m$,
+
+$$
+\lim_{H\to\infty}\mathbb P_H(R=i,\ (X,Z)\in B)=\pi_i\,\frac{\operatorname{area}(B)}{\pi m}.
+$$
+
+Both limiting rank probabilities are positive. For either rank, let $P=\operatorname{Tr}(\rho^2)$ be the purity of the full output and $T=8P-1$. The limiting conditional CDF of $T$ for $0\le t\le1$ is
+
+$$
+G_m(t)=\frac{2}{\pi}\int_0^{\pi/2}\min\left(1,\frac{t}{m^2\cos^2\theta+\sin^2\theta}\right)\,d\theta.
+$$
+
+It is zero for $t<0$ and one for $t>1$. At $m=1$ it reduces to $G_1(t)=t$ on $[0,1]$. The conditional mean and variance of $P$ satisfy
+
+$$
+\begin{aligned}
+\lim_{H\to\infty}\mathbb E_H[P\mid R=i]&=\frac{5+m^2}{32},\\
+\lim_{H\to\infty}\operatorname{Var}_H(P\mid R=i)&=\frac{3m^4-2m^2+3}{3072}.
+\end{aligned}
+$$
+:::
+
+::: {.proof #pf-ch39-klein64-rank-purity-law}
+Represent the points in $B$ by primitive integer triples $(a,b,D)$ in $H K_B$, where $K_B=\{(sX,sZ,s):(X,Z)\in B,\ 0<s\le1\}$ is a Jordan-measurable cone of volume $\operatorname{area}(B)/3$. Fix a modulus $M=2^N$ and a residue class $c$ of triples with at least one odd coordinate. Use Möbius inversion to remove common odd divisors. For each odd $d$, dividing by $d$ leaves the class $d^{-1}c$ in $(H/d)K_B$. By Riemann sums the count in this class divided by $H^3$ tends to $\operatorname{area}(B)/(3M^3d^3)$. There are $O((H/d)^3)$ candidates for $d\le H$ and none for $d>H$. The summability of $d^{-3}$ permits termwise limits. The primitive count in class $c$ divided by $H^3$ thus tends to $\operatorname{area}(B)\sum_{d\ \mathrm{odd}}\mu(d)d^{-3}/(3M^3)$, with a positive coefficient independent of $c$.
+
+By the [pointwise radial-deficit criterion](#sec-klein64-rank-predicate), an interior point has minimum rank two exactly when $Q=(pD)^2-(qa)^2-(pb)^2$ has the form $4^j(8v+7)$. The deficit of the unique input marginal is $Q/(pD)^2$. Reduction modulo $2^N$ decides all cases with $v_2(Q)\le N-3$. Every undecided class satisfies $2^{N-2}\mid Q$. In $\mathbb Z_2^3$ these divisibility sets decrease to the zero set of $Q$. For fixed $(a,b)$ the equation has at most two 2-adic solutions in $D$, so the zero set has Haar measure zero by Fubini. The classes have equal weight, so the undecided share of the total sample vanishes as $H\to\infty$ and then $N\to\infty$. Count the classes decided as rank two in $B$ and in the whole ellipse, normalizing by the total sample in the ellipse. This gives the stated area factor for rank two. Taking its complement in $B$ gives the rank-one law. The cone over the ellipse boundary has volume zero, so including the boundary gives the same limits.
+
+The matrix formula $\rho=S(X,Z)\otimes I_4/4$ gives $T=X^2+Z^2$. Write $(X,Z)=(mU,V)$ with $(U,V)$ uniform in the unit disk. The polar angle is uniform and independent of the squared radius, which is uniform on $[0,1]$. At a fixed angle, $T$ is the squared radius times $m^2\cos^2\theta+\sin^2\theta$. Integrating over the four quadrants gives $G_m$. The threshold sets have area-zero boundaries, so the conditional CDFs converge at every threshold. Polar integration gives $\mathbb E[U^2]=\mathbb E[V^2]=1/4$, $\mathbb E[U^4]=\mathbb E[V^4]=1/8$, and $\mathbb E[U^2V^2]=1/24$. Inserting these into $P=(1+m^2U^2+V^2)/8$ gives the two limiting moments since purity and its square are bounded continuous functions. [Written proof and finite-height counts](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7433267099)
+:::
+
+At $m=1/2$, the threshold $P\le5/32$ is equivalent to $T\le1/4$. The disk of radius $1/2$ occupies half the ellipse area, so both ranks have limiting conditional probability $1/2$ at this threshold and limiting conditional mean $21/128$. Through $H=192$ in the open ellipse, the threshold fractions are $1163085/2328357$ for rank one and $387530/772586$ for rank two. These counts pool all heights up to $192$. Conditional probabilities and moments for any single exact denominator require their own counts on that layer.
+
 ### Dyadic output grids as a sampling comparison
 
 ::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="Rank-two fraction on the exact dyadic output grid" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}

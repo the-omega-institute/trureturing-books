@@ -236,6 +236,41 @@ $$
 若 $q$ 为奇数，各精确分母层的秩二比例已有同一极限，有限多个初始分母的总权重趋于零。若 $q$ 为偶数，前一定理给出第 $s$ 层的秩二极限 $L_h(s)$。代入该定理的去公因子公式并平移绝对收敛的级数，得到 $M_h=\sum_{s\ge0}w_sL_h(s)=\sum_{s\ge0}2^{-s-1}F(h,s)$。递推给出 $M_1=1/4$，而 $h\ge2$ 时 $M_h=1/48+M_{h-1}/4+1/8$。其中首项来自 $s=0$，末项来自 $s\ge2$ 的加项 $1/2$。解得所示极限。[累计点数与权重的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7432861207) · [级数计算](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7431064573)
 :::
 
+累计高度的秩分布给出了两种制备秩各自的权重。再记录点在椭圆中的位置，就能求出给定制备秩时的纯度分布。
+
+::: {.theorem #thm-ch39-klein64-rank-purity-law title="制备秩与输出纯度的联合极限" status="written-proof" proof="pf-ch39-klein64-rank-purity-law" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, rank-conditioned output purity" request="https://github.com/the-omega-institute/trureturing-requests/issues/1570"}
+固定正整数深度，令有效保留率为既约分数 $m=p/q\in(0,1]$，输出椭圆 $E_m$ 取 $(X/m)^2+Z^2<1$ 或其闭包。点 $(X,Z)=(a/D,b/D)$ 的高度为两坐标的最小共同分母 $D>0$，即 $\gcd(a,b,D)=1$ 时的分母。以 $\mathbb P_H$ 表示 $E_m$ 中高度 $D\le H$ 的有理点上的均匀概率，每个点只计一次。记 $R$ 为产生完整输出矩阵的最小有理输入矩阵秩，$\pi_i$ 为前一定理给出的累计高度极限下秩 $i$ 的概率，$i=1,2$。对任意 Jordan 可测的 $B\subset E_m$，有
+
+$$
+\lim_{H\to\infty}\mathbb P_H(R=i,\ (X,Z)\in B)=\pi_i\,\frac{\operatorname{area}(B)}{\pi m}.
+$$
+
+两种秩的极限概率都为正。给定任一秩，令 $P=\operatorname{Tr}(\rho^2)$ 为完整输出的纯度，$T=8P-1$。$T$ 的极限条件分布函数在 $0\le t\le1$ 上为
+
+$$
+G_m(t)=\frac{2}{\pi}\int_0^{\pi/2}\min\left(1,\frac{t}{m^2\cos^2\theta+\sin^2\theta}\right)\,d\theta.
+$$
+
+在 $t<0$ 时取零，在 $t>1$ 时取一。当 $m=1$ 时，在 $[0,1]$ 上有 $G_1(t)=t$。$P$ 的条件均值和方差满足
+
+$$
+\begin{aligned}
+\lim_{H\to\infty}\mathbb E_H[P\mid R=i]&=\frac{5+m^2}{32},\\
+\lim_{H\to\infty}\operatorname{Var}_H(P\mid R=i)&=\frac{3m^4-2m^2+3}{3072}.
+\end{aligned}
+$$
+:::
+
+::: {.proof #pf-ch39-klein64-rank-purity-law}
+将 $B$ 上方的有理点写成本原整数三元组 $(a,b,D)$。这些三元组落在 $H K_B$ 中，其中 $K_B=\{(sX,sZ,s):(X,Z)\in B,\ 0<s\le1\}$ 是体积为 $\operatorname{area}(B)/3$ 的 Jordan 可测锥体。固定模数 $M=2^N$ 和一个至少有一个奇坐标的三元组剩余类 $c$。用 Möbius 反演去掉奇公因子。对每个奇数 $d$，除以 $d$ 后在 $(H/d)K_B$ 中数模 $M$ 的类 $d^{-1}c$。由 Riemann 和，该项计数除以 $H^3$ 后趋于 $\operatorname{area}(B)/(3M^3d^3)$。当 $d\le H$ 时，候选三元组数为 $O((H/d)^3)$，而 $d>H$ 时没有候选。由于 $\sum_d d^{-3}$ 收敛，可逐项取极限。于是类 $c$ 的本原点计数除以 $H^3$ 后趋于 $\operatorname{area}(B)\sum_{d\ \mathrm{odd}}\mu(d)d^{-3}/(3M^3)$。该系数为正，且与 $c$ 无关。
+
+由[径向余量的逐点判据](#sec-klein64-rank-predicate)，椭圆内部的最小制备秩为二，当且仅当 $Q=(pD)^2-(qa)^2-(pb)^2$ 具有 $4^j(8v+7)$ 的形式。这里 $Q/(pD)^2$ 是唯一输入原像的径向余量。模 $2^N$ 可判定所有 $v_2(Q)\le N-3$ 的情形，未判定的类都满足 $2^{N-2}\mid Q$。在 $\mathbb Z_2^3$ 中，这些整除集合递减到 $Q=0$ 的零点集。固定 $(a,b)$ 时，关于 $D$ 的方程至多有两个二进解，所以由 Fubini 定理该零点集的 Haar 测度为零。剩余类等权，故先令 $H\to\infty$，再令 $N\to\infty$，未判定部分在总样本中的比例趋于零。将判定为秩二的剩余类分别在 $B$ 和整个椭圆中计数，再以全椭圆样本总数归一化，就得到秩二联合概率的面积因子。对其补集即得秩一的结论。椭圆边界的锥体体积为零，因此闭椭圆给出相同的极限。
+
+由 $\rho=S(X,Z)\otimes I_4/4$ 得 $T=X^2+Z^2$。将面积均匀的椭圆点写成 $(X,Z)=(mU,V)$，其中 $(U,V)$ 在单位圆盘上按面积均匀分布。极角均匀，且与在 $[0,1]$ 上均匀分布的半径平方独立。给定极角，$T$ 等于半径平方乘以 $m^2\cos^2\theta+\sin^2\theta$，对四个象限积分即得 $G_m$。阈值集合的边界面积为零，所以条件分布函数逐点收敛。极坐标积分给出 $\mathbb E[U^2]=\mathbb E[V^2]=1/4$、$\mathbb E[U^4]=\mathbb E[V^4]=1/8$ 和 $\mathbb E[U^2V^2]=1/24$。将这些值代入 $P=(1+m^2U^2+V^2)/8$，即得两个极限矩，因为纯度及其平方均为有界连续函数。 [书面证明及有限高度计数](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7433267099)
+:::
+
+当 $m=1/2$ 时，阈值 $P\le5/32$ 对应 $T\le1/4$。半径 $1/2$ 的圆盘占椭圆面积的一半，故两种秩下的极限条件概率均为 $1/2$，条件均值均趋于 $21/128$。在开椭圆中累计到 $H=192$ 时，两种秩的阈值比例分别为 $1163085/2328357$ 和 $387530/772586$。这些是累计样本的计数。若给定某个精确分母层，条件概率和矩须在该层单独计数。
+
 ### 二进输出网格作为采样对照
 
 ::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="精确二进输出网格的制备秩二比例" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}
