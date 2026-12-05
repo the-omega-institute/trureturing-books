@@ -151,8 +151,10 @@ $$
 
 固定四列时，概率表可以在二次域上出现。若只固定其中三列，以及第四列到一个中心列的内积，第四列就可沿圆移动。对整个圆给出一个补全公式需要多大的函数域扩张？
 
-::: {.proposition #prop-seven-slot-leaf-family title="第四列沿圆变化时的泛型补全" status="written-proof" proof="pf-seven-slot-leaf-family" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430782966, 7431090931, 7431192396, 7431682795 and 7432130374. Issue 7798, comments 7433186475, 7433664464, 7433756195, 7433833468 and 7434002689" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+::: {.proposition #prop-seven-slot-leaf-family title="第四列沿圆变化时的泛型补全" status="written-proof" proof="pf-seven-slot-leaf-family" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430782966, 7431090931, 7431192396, 7431682795 and 7432130374. Issue 7798, comments 7433186475, 7433664464, 7433756195, 7433833468, 7434002689 and 7435261640" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
 在上述平方长 $7884$ 的四列中，任选一根为活动列，再从其余三根中任选一根为中心，保留原有符号的三角形内积与活动列到中心的内积。以 $t$ 有理参数化所得圆。反转三角形的内积乘积符号后，带有理点的叶圆仅余活动列与中心标号为 $(1,2),(3,4),(4,3)$ 的三种。对原号十二条圆和这三条反号圆，最后三条有序射影方向的泛型补全曲线 $W/\mathbf Q(t)$ 都有周期二、指数四。能在函数域上给出补全的最小扩张次数为四。扩张常数域至 $k=\overline{\mathbf Q}$ 后，Jacobian 的截面群仍为 $\operatorname{Jac}(W)(k(t))\simeq\mathbf Z/3$，其椭圆曲面的几何 Picard 数为 $32$。 对有理参数，若特化的补全曲线与第一余线锥均光滑，且在每个完备化上都有有序补全，则该纤维的指数为一或二。
+
+四根锚的六条边中任选四条，若两条缺边相交，所得十二种图都是三角形加一条悬边。无论参数高度与三角符号如何，任何全有理概率表的七个活跃槽都有 $49$ 个严格正的有向读数。两条缺边不相交的三种图见[四环判据](#prop-seven-slot-four-cycle-rational-table)。
 
 给定圆上的既约参数 $t=a/b$（$b>0$），记 $H(t)=\max(|a|,b)$，并令 $H(\infty)=1$。对每条圆，$H(t)\le B$ 且三条余线在所有完备化中可补全的有理参数至多有 $O((1+\log B)^M)$ 个，其中 $M$ 只依赖该圆。对原号活动列 $3$、中心 $4$，可取 $M=1$。在任意高度，该圆的行列式至多剩八个候选扭转。在十五条圆各自固定的坐标中，$H(t)\le2000$ 时没有全有理概率表。在这一高度范围内，除原锚外，唯一处处局部可补全的参数是原号圆 $(4,3)$ 上的 $t=57/1762$。固定这四根锚，全部 $64$ 个有向读数中最少恰有 $20$ 个无理数，此界可在实二次域上达到，最小定义域次数为二。
 :::
@@ -173,6 +175,8 @@ $s,a$ 都是四次多项式。$az$ 的六个单根给 $I_6$ 纤维，$J=s^3-27a^
 对于反号圆，令 $Q$ 为按中心排首的三锚 Gram。给定中心内积 $d$，叶为有理单位列的条件是中心正交平面的二元型表示 $1-d^2$；十二种选择中九种有有限处障碍，另三种有有理点。以这些点参数化圆，上述行列式模型与水平下降仍然成立。每条反号圆也有第一余线锥不分裂的特化。次数二类的线性系就是该锥，而所有 Jacobian 有理点都可二除，故其他有理二次类的线性系与它同构。由超平面截面得到指数四。[有理叶圆的判定](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430670303) · [反号的三下降与指数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431090931)
 
 把活动列的分母写为 $z=1+kt^2$。原号取上述 $k=219$，反号取来源中各自固定的有理基点与参数。令 $f$ 为 $z^2\det(Dq)$ 的本原整多项式部分（反号用 $Q$ 代替 $q$）。十五个 $f$ 都是无重根四次，其零点与 $z$ 的零点、$Dq$ 的特征值碰撞点均相离。在有限个坏素数以外，若 $p\mid b^4f(a/b)$，则 $D$ 约化为秩二且 $Dq$ 谱单。若行列式赋值为奇，三条本原余线将约化为非退化二平面内三条非零范数的两两正交直线，所以赋值必偶。于是 $f(t)$ 只落在有限多个有理平方类 $d$ 中。扭转 $d y^2=f(t)$ 有亏格一，有有理点时其 Mordell–Weil 格中的典范高度随格点距离的平方增长。由二次映射 $t$ 的高度比较，秩为 $r$ 的扭转至多贡献 $O((1+\log B)^{r/2})$ 个参数。相加即得上界。[秩二约化引理](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431078170)
+
+零读数意味着两列正交。四锚之间的内积分子在有理射影参数处均不为零。两根余线正交则三根余线的单位 Gram 减 $I$ 后行列式为零，但 $z^2\det(Dq-I)$ 是不可约四次式。对于锚 $a$ 与余线，置 $M=Dq$、$g=\det M$，在 $a^{\perp_q}$ 上限制二元型 $q-D^{-1}$。其负行列式要为平方，故 $d=[g]$ 的正平方自由代表必须使 $dz^2g$ 和 $-dz^2\det(q)\,a^{\mathsf T}q(M^2-2M+gI)a$ 在同一参数处都为平方。秩二约化与两四次式的结式将 $d$ 限于有限集。对十五条叶圆的四个锚逐一检验两个射影坐标图，只有原号活动列 $2$、中心 $4$ 的中心锚余下十六类。模 $137^2$ 和 $1319^2$ 的平方条件各排除八类，故七槽内每项都严格为正。[四次式与两个射影图的证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435261640)
 
 对原号 $(3,4)$，取本原整四次式 $f$ 的符号使 $\det(Dq)$ 的平方类为 $219f(t)$。秩二约化和结式把正平方自由代表的素因子限制在十六个素数内。在 $2,3,7,11,23,73,331$ 检验扭转的局部点和首条余线锥，$2^{16}$ 个正因子中只留下十六个。相应 Jacobian 的有理扭群均平凡。二下降给出十二条扭转的秩上界为一，另两条的秩上界为二，最后两条的秩为零。秩零的两条若有有理点，双覆盖对合将给出第二个有理点，因为四次式不可约、有理分歧点不存在。这与平凡的有理 Jacobian 群矛盾。十六条行列式曲线在实处及每个素处均有点，故这两条各给出一个非平凡的二挠 Tate–Shafarevich 类。对各自的 Jacobian $J_d$，二 Selmer 群与 Cassels 配对的秩均为二。有理点群平凡，故 $\operatorname{Sha}(J_d)[2]$ 的维数为二，且其中没有可被二除的非零类。因此 $\operatorname{Sha}(J_d)[2^\infty]\simeq(\mathbf Z/2)^2$。另六条扭转各与一个处处局部可解的二覆盖配对为 $1/2$，因而也没有有理点。余下至多八条的秩上界均至多二，代入格点计数便得 $O(1+\log B)$。其中能否补出三条有理方向仍须判定。[行列式的局部筛与十六条秩证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7432130374) · [另六条扭转的配对证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7434002689)
 
