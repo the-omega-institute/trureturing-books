@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b1edf4b472e1324ae84a6850ab7d0a0a1d35a9c9",
-  "pinned_at": "2026-12-05T22:33:35Z",
+  "commit": "5ef7a34f156e56f54923e48f88e534425e390ed3",
+  "pinned_at": "2026-12-05T23:12:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2624,9 +2624,17 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit",
       "kind": "theorem",
-      "statement_id": "sha256:4aa9fa2eb124d29dac21764d04580dbc5fc0509f2efb3f22b4c683edc0209c87",
+      "statement_id": "sha256:edb18b5e00803e92fe356f5e4d7c52687cf35a98b1c25c7b98a7f7e8df1c7793",
       "line": 212,
-      "signature": "theorem tetrahedronAverage_endpoint_limit (α β γ : ℝ) : Tendsto (fun lam : ℝ => lam * tetrahedronAverage α β γ (-lam) / 3) atTop (𝓝 (2 * (∫ u in triangle, simplexExp α β γ u)))",
+      "signature": "theorem tetrahedronAverage_endpoint_limit (α β γ : ℝ) : Tendsto (fun lam : ℝ => lam * tetrahedronAverage α β γ (-lam) / 3) atTop (𝓝 (2 * (∫ u in triangle, simplexExp α β γ u)))"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate",
+      "kind": "theorem",
+      "statement_id": "sha256:055cf9a43f232c3cc928dc7fe572da029616f6e3a9423c22e2599fea46847a57",
+      "line": 254,
+      "signature": "theorem tetrahedronAverage_endpoint_rate (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u)| ≤ C / (1 + lam)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

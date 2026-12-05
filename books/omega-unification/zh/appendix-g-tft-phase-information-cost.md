@@ -971,7 +971,7 @@ $$
 
 ### 在素数时钟上区分共用次数与独立抽取次数
 
-观察者跨越 $k$ 个间隔而只调用初始门与终端门时，共用 $R$ 的归一化最优双位正确率余量为 $M_k$，而各间隔独立抽取同律次数时为 $M_1^k$。对应的首尾转移核分别为 $\mathbb E[P^{kR}]$ 与 $(\mathbb E[P^R])^k$。即使中间也发生调用，此处得分仅使用首尾两个输出并丢弃中间输出。特别地，$M_2-M_1^2=\operatorname{Var}(5^{-R})$，因此只要次数律非常数，三次调用即可区分两种制备的精确总体统计。固定任意阻尼 $\lambda\in(0,1)$，对应的两个平均为一的正谱密度为
+观察者跨越 $k$ 个间隔而只调用初始门与终端门时，共用 $R$ 的归一化最优双位正确率余量为 $M_k$，而各间隔独立抽取同律次数时为 $M_1^k$。对应的首尾转移核分别为 $\mathbb E[P^{kR}]$ 与 $(\mathbb E[P^R])^k$。即使中间也发生调用，此处得分仅使用首尾两个输出并丢弃中间输出。 [连续反转调用](appendix-g-finite-trigram-channel-moments.md#ou-native-three-call-parity-recovery)研究使用全部中间输出时的恢复。特别地，$M_2-M_1^2=\operatorname{Var}(5^{-R})$，因此只要次数律非常数，三次调用即可区分两种制备的精确总体统计。固定任意阻尼 $\lambda\in(0,1)$，对应的两个平均为一的正谱密度为
 
 $$
 W_{\rm shared}(\theta)=\mathbb E[K_{\lambda5^{-R}}(\theta)],\qquad W_{\rm independent}(\theta)=K_{\lambda M_1}(\theta).

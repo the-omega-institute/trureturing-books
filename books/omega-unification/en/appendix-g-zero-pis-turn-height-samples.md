@@ -208,3 +208,179 @@ The full interval replay checks all 130,944 duration and report cells. It certif
 At \(\lambda=6.3605\), partition the common duration range \([R/\lambda,L]\) into 64 equal cells. The first remaining-time indices on cells \(0\)–\(6\), \(7\)–\(21\), \(22\)–\(23\), and \(24\)–\(63\) are \(66000,66821,66815,66920\), respectively, with denominator \(200000\). Divide each of the zero-based first-report bands \(605\) through \(619\) of the preceding table into four equal parts. The resulting table has 2,091 report bands. Its entries specify the second remaining-time indices or a decision after the first report.
 
 Outward-rounded replay covers all 133,824 duration and report cells across the 128 matched pairs. There are 99,902 first-only decisions. In the other 33,922 cells, every competing pair of feasible second-height images has separation greater than \(0.00010197\), allowing absolute error \(1/20000\) on each report. Table SHA-256 `559a873231c0c5659892f6f6748e0e9ea3a1e946df3c957de8c3a51262b03642`. [Archived 6.3605 timing table](https://github.com/the-omega-institute/trureturing-experiments/blob/29b41eab7be8343ef797571245dd5952ac18ab7a/experiments/ch39-omega-research/replay/native-seam-two-height/native-seam-turn-height-variable-first-6.3605-plan.json)
+
+## A single Hopf reading at a registered terminal overlap
+
+Give the detector a separate reference to the terminal spinor of each run and a signal that arms it on the final native minor arc. The reference supplies overlap with the current spinor. On that last arc the normalized remaining overlap clock is
+$$
+ \tau(d)=-\log\langle q,q_{\rm end}\rangle=-\log\cos d,
+$$
+where \(d\) is the remaining round angle. The sign of a representative can also be removed by taking the absolute overlap, which equals \(\cos d>0\) on the acute arc. The detector uses a threshold on this clock and asks for one height. Its time setting uses the terminal reference in addition to the height instrument.
+
+Take the same target \(\tau_0=-\log\cos1\) for all routes. If the detector supplies a continuous clock reading with error at most \(0.1\) on the last arc, it reaches \(\tau_0\). At arming the true clock is at least \(-\log\cos\alpha>\tau_0+0.1\), and at the end it is zero. An externally set clock value within \(0.1\) of the target gives the same guarantee. Any such height reading occurs at \(0.93<d<1.06\), since \(d=\arccos(e^{-\tau})\). This argument uses only forward traversal of the native path, the terminal reference, and the clock error bound.
+
+The exact native profile reduction gives the shallow and deep one-turn routes and the extra arc on the two-turn route. Here \(u\) is the root of \(2u^3+u^2+2u-1=0\) in \((1/3,1/2)\), with \(\alpha=\arccos u\) and \(\beta=\arccos(1/2-u)>\alpha\). The three final legs have lengths \(\beta,\alpha,\alpha\), respectively. Each backward height has the form \(a(1-\cos2d)-w\sin2d\). For the shallow leg take \(a=-(6u^2+u+2)/11\) and \(w^2=(34-30u^2-16u)/121-a^2\). For the deep leg take
+$$
+ a=u^2/4-5u/8+1/8,\qquad
+ w^2=(-u^2/4-11u/8-1/8)^2-3u^2/4+7u/8+1/8-a^2.
+$$
+The positive square roots follow from the positive forward terminal slopes. The two-turn height is \(G(\alpha-d)=G(d)\) with \(a=c=u(2u+1)/4\) and \(w=b_C\sin\alpha\), \(b_C=(2u+1)/4\). The interval replay covers \(d\in[0.93,1.06]\) and bounds the shallow and deep heights above by \(-0.69\) and \(-0.87\), respectively. The two-turn height is above \(-0.18\) throughout. The threshold \(-0.435\) therefore separates every one of the 128 matched cases with height error at most \(0.25\), even when the actual triggering angles differ between runs. The rule applies to forward traversals at arbitrary positive speed. [Native profile reduction](appendix-g-zero-pis-seam-clock-recovery.md#ou-zero-pis-native-turn-height-order)
+
+For exact angular registration, the largest minimum absolute height gap on the common final-leg window \(0\le d\le\alpha\) is \(G(\alpha)-H(\alpha)>0.7348\), attained at \(d=\alpha\). Indeed \(G-H=A(1-\cos2d)-B\sin2d\), where \(A\) and \(B\) are the differences of the extra and shallow centers and positive sine coefficients, respectively. Both are positive. Its only interior stationary point is the minimum at \(d=\tfrac12\arctan(B/A)\). The minimum's magnitude is smaller than the gap at \(\alpha\), which is also smaller than the deep-route gap there. This proves maximality by comparing the shallow gap alone everywhere and both gaps at \(\alpha\).
+
+### Triggering from the common Hopf endpoint
+
+The reference can be the common terminal Hopf point \(N_e\). Let \(N\) denote the current Hopf point and put \(m=(1-\langle N,N_e\rangle)/2\). Along the final round leg \(N\) rotates about a fixed unit axis \(b\) by angle \(2d\), so \(m=v\sin^2d\), where \(v=1-\langle b,N_e\rangle^2\). Here \(m\) can be measured by a single scalar chord comparison to the common endpoint. The height axis \(n\) is the one used in the native height profiles above. Write \(s=1-\langle b,n\rangle^2\). The height has center \(a=\langle b,n\rangle\langle b,N_e\rangle\) and squared amplitude \(vs=a^2+w^2\). Hence \((1-v)(1-s)=a^2\) and \(v+s=1+w^2\). Both possible radii \(v\) are covered by the roots of
+$$
+ X^2-(1+w^2)X+a^2+w^2=0.
+$$
+Thus the trigger can use the height-profile formulas without knowing which of the two radii applies to an individual route.
+
+Use a target \(m=0.16\), with trigger error at most \(0.01\). For each of the three final profiles and both possible radii, the final leg starts above \(m=0.17\) and ends at zero. An armed continuous proxy with this error bound therefore crosses the target. On the trigger interval \(m\in[0.15,0.17]\), substitute \(d=\arcsin\sqrt{m/v}\). Outward rounding bounds the one-turn heights above by \(-0.347\) and the two-turn heights below by \(-0.252\). One height read with error at most \(0.0475\) therefore suffices, with decision threshold \(-0.2995\). The final-leg arming condition is still required in forward traversal. A reversed acquisition starting from the terminal point can use its first crossing, since it crosses before leaving the original final leg.
+
+The projective log overlap is \(\tau_{\rm H}=-\tfrac12\log(1-m)\). In fact the maximum absolute inner product of the two spinors after varying the terminal fiber phase is \(\sqrt{1-m}\), by projecting the first spinor onto the real plane spanned by \(q_e,q_e i\). The target \(-\tfrac12\log(0.84)\) with absolute error \(0.005\) keeps \(m\) strictly between \(0.15\) and \(0.17\). The clock, trigger and height are thus defined directly from Hopf data.
+
+### The first crossing during forward traversal
+
+The same projective target can be used starting at launch. From a continuous chord report with absolute error at most \(0.01\) in \(m\), trigger on its first crossing of \(0.16\). The first trigger can occur on an earlier leg, so classify its height using the following intervals.
+
+| Route class | Certified intervals for the true trigger height |
+| --- | --- |
+| One turn | \([-0.755,-0.668]\), \([-0.376,-0.344]\), \([0.654,0.709]\) |
+| Two turns | \([-0.625,-0.601]\), \([-0.254,-0.240]\) |
+
+Every cross-class gap is at least \(0.043\), so expanding each interval by \(0.02\) still yields disjoint report sets. The rule uses one height read plus the continuous chord trigger from the common endpoint. Arbitrary positive speed gives the same ordering of angular positions.
+
+For the replay, enumerate the literal matched words at both native phases. On each leg evaluate the height and the dot product with the final Hopf point by the rotation formula \(N(s)=a_0+(N(0)-a_0)\cos(2s)+(b\times N(0))\sin(2s)\), where \(a_0=b\langle b,N(0)\rangle\). Enclose these harmonics on 1,000 closed angular cells per leg, in traversal order. Retain every cell whose chord enclosure could meet \([0.15,0.17]\). Stop at the first cell certified wholly below \(0.15\), since at that cell the reported chord is below \(0.16\) and the launch report was above it. Continuity puts the first crossing in one of the retained cells before this stop. The replay encloses all 2,368 retained cells and verifies the table across all 128 pairs. A continuous projective log-overlap report with error \(0.005\) gives the same first-crossing proof. At its target the true \(m\) is in the same interval, and a true \(m<0.15\) places the report below the target.
+
+An independent replay sharpens the first-crossing height tolerance to \(0.02378\). The one-turn bands tighten to \([-0.751596,-0.670439]\), \([-0.373444,-0.346846]\), and \([0.656886,0.706137]\). The two-turn bands tighten to \([-0.622865,-0.603072]\) and \([-0.251453,-0.242545]\). The cross-class gap exceeds \(0.04757\). The same replay checks the common endpoint keys and their normalization exactly.
+
+### Physical time at the trigger
+
+Under angular speed bounds \([1,k]\), route length \(S\), and total registered duration \(T\), the exact compatible physical remaining times for a known remaining angle \(d\) fill
+$$
+ \left[\max\!\left(\frac{d}{k},T-(S-d)\right),\
+       \min\!\left(d,T-\frac{S-d}{k}\right)\right].
+$$
+These are the forward and remaining segment inequalities, solved for the remaining time. Each point in the interval is attained by taking constant speed on each side of the reading. At \(d=1,T=0.84,k=6.3601\), this interval has width greater than \(0.4262\) on either one-turn route and greater than \(0.2398\) on the two-turn route. Thus even with the route class and exact overlap known, the physical time at this trigger has substantial ambiguity. The two-reading physical schedule requires timing information that resolves that ambiguity. The terminal-overlap rule instead uses one height after direct angular registration.
+
+If either normalized log overlap is the register \(h+gx\) used by the Gaussian spectral calibration, its target \(\tau_*\) can be set through the estimated register at \(x=(\tau_*-\widehat h)/\widehat g\) whenever \(|x|\le1\) and the acquisition is on the final arc. Its setting error is bounded by \(0.0723/z\), within both tolerances at \(z\ge10^8\). The shared register in this application is log overlap. The speed may vary throughout the physical traversal. [Interval replays](https://github.com/the-omega-institute/trureturing-experiments/pull/906)
+
+### Finite readings at unrestricted speed
+
+Allow finitely many chronological or nonchronological queries of the chord and height, each with positive absolute report error \(\epsilon_m,\epsilon_y\). With arbitrary positive speed, the minimax classification error is \(1/2\) even at a known common duration \(T\). Fix a matched pair and choose \(0<a<\min(\epsilon_m,\epsilon_y/2,L/2)\). The routes share their launch and terminal Hopf vectors. For each route take constant speed on three successive intervals. Advance through angle \(a\) before a middle time window, through the rest except \(a\) within the window, and through the last \(a\) afterward. A Hopf vector is \(2\)-Lipschitz in angle. Thus the chord and height are \(1\)- and \(2\)-Lipschitz, respectively, and the pair can report common exact launch or finish values outside the middle window.
+
+Use a window of width \(w<T/3\) with center uniform on \([T/3,2T/3]\). Fix the private seed of a policy using at most \(n\) queries. The common endpoint reports generate a binary tree with at most \(2^n-1\) query times. The first hit of the window, if any, must be at one of these times. The probability of any hit is at most \(3w(2^n-1)/T\). The records agree outside the hit event. Equal priors on the two paths therefore give mean classification error at least \((1-3w(2^n-1)/T)/2\), also after averaging the seed. Let \(w\) tend to zero. Uniform guessing gives the upper bound \(1/2\).
+
+### Linear sample order in a single chronological traversal
+
+Normalize the angular speed range to \([1,k]\) and use chord and height errors at most \(0.009\) and \(0.018\). Uniformly over registered common durations, the worst-case chronological sample count is \(\Theta(k)\) for any fixed target error below \(1/2\).
+
+Take a grid of step \(\Delta\le0.001/k\). Linear interpolation of the chord reports gives a continuous proxy with error at most \(0.009+k\Delta/2<0.01\). Indeed the interpolation error of the true endpoints at fraction \(a\) of a step is at most \(2a(1-a)k\Delta\). Detect the first interpolated crossing as soon as its right grid endpoint is sampled. That endpoint's height report differs from the true height at the crossing by at most \(0.018+2k\Delta\le0.02\), so the first-crossing table applies. Since \(T\le L\), there are at most \(\lceil1000kL\rceil+1\) sampled times.
+
+For the lower bound set \(T=a\) in the shared-report construction, with \(a\) satisfying the noise bounds above. Use \(w=R/k\). For all sufficiently large \(k\), both side durations lie in \([T/6,T]\), giving side speeds in \([1,6]\), and the middle speed \((S-2a)/w\) lies in \([1,k]\) for \(S=L,R\). Any chronological query that first hits the window lies on the branch with all earlier reports equal to launch values. An earlier finish report would put the policy after the window. That single branch has at most \(n\) query times, so the hit probability is at most \(3nw/T\). Worst-case error at most \(p<1/2\) requires \(n\ge(1-2p)Tk/(3R)\).
+
+### Logarithmic sample order for a repeatable timed trajectory
+
+With access to the same timed trajectory in arbitrary query order, the sample count is \(\Theta(\log k)\) under the same noise budgets and quantifiers. Keep the first-crossing height bands and add \([-0.560,-0.500]\) for one turn and \([-0.103,0.002]\) for two turns. The replay examines every leg and certifies all 6,096 cells whose chord could lie in \([0.15,0.17]\). The enlarged cross-class gaps are at least \(0.041\), allowing height error \(0.02\).
+
+Bisect the physical time interval while keeping a reported chord above \(0.16\) at its left endpoint and at most \(0.16\) at its right. The known launch and finish values supply the initial endpoints. At final width at most \(0.001/k\), the actual right endpoint chord is at most \(0.169\) and at least \(0.151-k(0.001/k)=0.15\). Its height gives the class by the enlarged table. This uses at most \(\lceil\log_2(1000kT)\rceil\) chord readings and one height reading. The shared-report lower bound at \(w=R/k\) uses the full binary tree and gives \(n\ge\log_2(1+(1-2p)Tk/(3R))\) at the chosen duration \(T=a\). [Verified replay of all crossings](https://github.com/the-omega-institute/trureturing-experiments/tree/bbf1932805843ac0ac6b6102ea2339e399a7120b/experiments/ch39-omega-research/replay/native-seam-two-height)
+
+### Timing error across repeated traversals
+
+Fix an unknown reference traversal of one of the matched routes, with registered duration \(T\) and angular speed in \([1,k]\). On each repeat allow a separate increasing time change \(\phi:[0,T]\to[0,T]\) fixing the endpoints and satisfying \(|\phi(t)-t|\le\eta\). A query at nominal time \(t\) reads the reference at \(\phi(t)\). The reference chord \(m\) is \(k\)-Lipschitz in time.
+
+Suppose a certified chord window is \([c-r,c+r]\subset(0,1/2)\) and the associated height error is within its certified budget. Write \(e\) for the additive chord error. To use just one height read on a separate repeat, assume \(B=r-e-2k\eta>0\). Bisect on chord reports with threshold \(b=c+B/2\), retaining a report at least \(b\) at the left endpoint and at most \(b\) at the right. The known launch and finish supply the initial bracket. Stop at nominal bracket width at most \(B/k\) and take a height at its right endpoint. Its reference time differs from the left chord's reference time by at most \(B/k+2\eta\), and from the right chord's by at most \(2\eta\). Its true chord therefore belongs to
+$$
+ [b-e-B-2k\eta,\ b+e+2k\eta]
+ =[c-r+B/2,\ c+r-B/2].
+$$
+The classifier uses the height at this point. The bound is \(\lceil\log_2(kT/B)\rceil\) chord reads and one height read. For paired reads at each query, take \(B=r-e-k\eta>0\) and \(b=c+k\eta+B/2\). The right chord and height share a reference time, giving the same chord interval for the saved height at the right endpoint. The interval lies strictly inside \((0,1/2)\), so the final right endpoint is an actual sample.
+
+The outward-rounded replay gives an additional window \([0.145,0.175]\) at height error \(0.012\), checked on 8,560 cells for all 128 pairs. The one-turn height intervals are \([-0.762,-0.660]\), \([-0.572,-0.487]\), \([-0.382,-0.339]\), and \([0.642,0.719]\). The two-turn intervals are \([-0.629,-0.597]\), \([-0.254,-0.239]\), and \([-0.122,0.002]\). The smallest cross-class gap is \(0.025\). With \(e=0.009\) this window allows \(k\eta<0.003\) for a separate height repeat and \(k\eta<0.006\) for paired reads. If the signed Gaussian calibration supplies \(\eta\le0.0723/z\) for the shared time register, \(z>24.1k\) meets the separate-repeat criterion. A fixed margin in the ratio keeps the logarithmic order uniform.
+
+### A lower bound for independently retimed repeats
+
+For a model with one sampled time per repeat, the scale \(1/k\) of the admissible drift is necessary. Fix a matched pair of lengths \(L,R\), choose \(0<a<\min(e,\epsilon_y/2,L/2)\), where \(\epsilon_y>0\) is the height error, and set \(T=a\). With \(k\) sufficiently large, use the shared-report construction with middle interval of width \(w=(R-2a)/k\) centered at \(t_0\in[T/3,2T/3]\). The clocks before and after the interval traverse angles \(a,a\), respectively. The middle part of each traversal has constant speed \((S-2a)/w\), for \(S=L,R\). This belongs to \([1,k]\). The side speeds stay in \([1,k]\) also when the center is shifted by at most \(w/2\). Each shifted traversal is related to its reference by the piecewise linear time change matching the two breaks and the endpoints. The maximum deviation of that change is the magnitude of the shift.
+
+At a requested time \(t\le t_0\), choose the later center \(t_0+\min(\eta,w/2)\). At \(t>t_0\) choose the earlier center \(t_0-\min(\eta,w/2)\). Outside the central interval of width \((w-2\eta)_+\), the two route classes can share the same launch or finish report. If \(\eta\ge w/2\), this gives identical transcripts for any number of queries and minimax error \(1/2\). With \(\eta<w/2\), choose \(t_0\) uniformly on \([T/3,2T/3]\). For a fixed private seed, the first query capable of avoiding the shared reports must hit that central interval at a time from the binary tree of launch and finish reports. Its probability is at most \(3(w-2\eta)(2^n-1)/T\) for \(n\) queries. Thus worst-case error at most \(p<1/2\) requires
+$$
+ n\ \ge\ \log_2\!\left(1+\frac{(1-2p)T}{3(w-2\eta)}\right).
+$$
+The lower bound also holds when both scalar channels are read at the requested time. It uses the ability to choose each repeat's time change separately.
+
+### Coarse bracketing followed by one chronological repeat
+
+Multiple samples on a final repeat allow a different guarantee. Suppose every actual repeat also has angular speed at most \(k\), and \(r>2e\). Call a paired sample usable if its chord report lies in \([c-r+e,c+r-e]\). The true chord is then in the certified window. A report outside this interval places the true chord strictly on the corresponding side of \(c\), since \(r>2e\).
+
+Bisect at one time per repeat and stop as soon as a usable height is recorded. If none is recorded, the last left and right reports certify opposite sides of \(c\) at their reference times. The reference trajectory must reach \(c\) between these two reference times. Both are within \(\eta\) of their nominal times, so some crossing is in \([t_L-\eta,t_R+\eta]\cap[0,T]\), even if the two actual times have reversed order. In the next repeat that same crossing occurs inside the padded interval \([t_L-2\eta,t_R+2\eta]\cap[0,T]\) because \(\phi^{-1}\) also deviates by at most \(\eta\).
+
+Set \(\Delta=(r-2e)/(2k)\), bisect to nominal width at most \(\Delta\), then sample the padded interval chronologically with step at most \(\Delta\), including its endpoints. Some sample is within \(\Delta\) of the crossing. The true chord is then within \(k\Delta\) of \(c\) and the report is within \(e+k\Delta<r-e\), so its height is usable. The total number of paired times is at most
+$$
+ \left\lceil\log_2(T/\Delta)\right\rceil+
+ \left\lceil\min(T,4\eta+\Delta)/\Delta\right\rceil+1 .
+$$
+For fixed error budgets this is \(O(\log k+\min\{kT,k\eta\})\) uniformly over the registered durations. The widened window with chord error \(0.006\) and height error \(0.012\) satisfies \(r>2e\). Thus coarse bracketing can save samples even above the one-time-per-repeat obstruction. The final chronological repeat supplies the extra information.
+
+### A spatial separation with the endpoints aligned
+
+At either native matching phase, let \(A\) and \(B\) be the images on the unit Hopf sphere of a matched one-turn and two-turn path. Align their common launch and terminal vectors \(N_s,N_e\). The Euclidean Hausdorff distance between the two images is at least \(0.04\). The bound also applies after any spatial isometry of either route that fixes both endpoints. It is independent of the traversal clocks.
+
+Use endpoint coordinates \(y(N)=\langle N,N_s\rangle\) and \(m(N)=(1-\langle N,N_e\rangle)/2\). On the entire chord window \([0.14,0.18]\), the interval replay gives the following height bounds.
+
+| Route | At any point in the window | At a witness with \(m=0.16\) |
+| --- | --- | --- |
+| One turn | \([-0.771,-0.649]\), \([-0.584,-0.472]\), \([-0.388,-0.332]\), \([0.628,0.730]\) | \([-0.736,-0.687]\), \([-0.535,-0.528]\), \([-0.363,-0.358]\), \([0.679,0.686]\) |
+| Two turns | \([-0.633,-0.591]\), \([-0.257,-0.236]\), \([-0.140,0.002]\) | \([-0.251,-0.052]\) |
+
+The witness exists on every one-turn path since the launch has \(m>0.16\) and the finish has \(m=0\). For the two-turn witness use a crossing on the last leg, whose start also has \(m>0.16\). The replay checks 11,024 window cells and 128 witness cells. Each witness band has distance greater than \(0.04\) from every opposite-class height band in the window.
+
+Compare either witness with an arbitrary point on the opposite path. Within the window the height difference bounds the Euclidean distance from below by more than \(0.04\). Outside the window the change in \(m\) has absolute value greater than \(0.02\), so the component along \(N_e\) differs by more than \(0.04\). This gives a directed bound for each path, and hence the Hausdorff bound. Both coordinates are defined by the endpoints, so they survive a change of spatial frame that aligns the ordered endpoints. This separates the two native classes at the level of their unparametrized Hopf images.
+
+If a spatial alignment places each ordered endpoint within Euclidean error \(\delta\) of its counterpart, the same argument gives a Hausdorff lower bound \(\max(0,0.04-\delta)\). In either comparison, replacing the corresponding endpoint axis by the common axis changes its dot product with a unit point by at most \(\delta\).
+
+### A narrow bound on the minimum whole-arc separation
+
+The minimum Euclidean Hausdorff distance over the 128 matched pairs and both endpoint-preserving alignments lies in \((0.8117,0.812)\). The launch and terminal Hopf vectors are perpendicular. An orthogonal map fixing both is either the identity or the reflection in their plane. For the lower bound, the replay chooses a witness on the two-turn path for each alignment and bounds its distance to the entire one-turn path.
+
+Along a one-turn leg write \(N(s)=a+b\cos(2s)+c\sin(2s)\), where \(a,b,c\) are the vector coefficients from the rotation formula. For a two-turn witness \(W\), squared chord distance is \(2-2\langle W,N(s)\rangle\). The replay uses a finite list of angles at eighth-fractions of the two-turn legs. For each alignment it verifies that at least one witness has
+$$
+ \langle W,a\rangle+\langle W,b\rangle\cos(2s)+
+       \langle W,c\rangle\sin(2s) < 1-\frac{0.8117^2}{2}
+$$
+throughout both one-turn legs. On each leg the replay uses either the full-circle harmonic amplitude bound or a subdivision into closed outward-rounded angle intervals. Reflection acts on \(W\) before this calculation. Thus the two-turn image contains a point at distance greater than \(0.8117\) from the one-turn image in all 256 pair-and-alignment cases.
+
+For the upper bound the replay exhibits a pair at the phase \(2u^3+u^2+2u-1=0\) using the identity alignment. In each direction it covers the entire source path by balls of radius \(0.812\) centered at actual points of the target. Candidate centers lie at fractions \(j/96\) of target legs. Each accepted source cell has dot product with its chosen center strictly above \(1-0.812^2/2\) on the entire cell. This supplies an outward-rounded upper certificate in both directions.
+
+When each ordered endpoint is aligned within Euclidean error \(\delta\), the lower bound becomes \(\max(0,0.8117-\sqrt6\,\delta)\). In the orthonormal frame given by the two endpoints and their cross product, an approximate alignment differs from the exact alignment of the same orientation by column norms at most \(\delta,\delta,2\delta\). The third bound follows by expanding the difference of the cross products. Its operator norm is at most the Frobenius bound \(\sqrt6\,\delta\), which bounds the motion of each unit vector. [Joint replay archive](https://github.com/the-omega-institute/trureturing-experiments/pull/912)
+
+### Exact minimum in the endpoint frame
+
+Let \(u\) be the root of \(2u^3+u^2+2u-1=0\) in \((1/3,1/2)\). Over all 128 native matched pairs and both endpoint-preserving alignments, the minimum Euclidean Hausdorff distance is
+$$
+ D=\sqrt{\,2+u^2+\frac{u}{2}-\frac{\sqrt{17-8u-20u^2}}{2}\,}
+  =0.8117678744056049914\ldots .
+$$
+Exactly 32 pair-and-alignment cases attain it, all with identity alignment and 16 at each phase. The other 224 have distance greater than \(0.82\).
+
+The replay first checks a strict whole-arc witness for the 224 cases. For each remaining pair, let \(W\) be the Hopf vector at the last junction of the two-turn route and write \(N(s)=a+b\cos(2s)+c\sin(2s)\) on the final one-turn leg. Its scalar product with \(W\) has constant \(A=\langle W,a\rangle\) and amplitude \(\rho=\sqrt{\langle W,b\rangle^2+\langle W,c\rangle^2}\). These quantities are computed from the scalar products with the rotation axis. If \(v\) is the raw axis and \(P\) is the starting Hopf vector of the leg, then
+$$
+ A=\frac{(v\cdot P)(v\cdot W)}{v\cdot v},\qquad
+ \rho^2=\left(1-\frac{(v\cdot P)^2}{v\cdot v}\right)
+        \left(1-\frac{(v\cdot W)^2}{v\cdot v}\right).
+$$
+Reduction in the cubic phase field gives \(A=-u^2/2-u/4\) and \(\rho^2=(17-8u-20u^2)/16\). At the second phase \(t^3+2t-1=0\), the substitution \(u=(1-t)/(1+t)\) gives the same root of the first cubic. The replay checks both reductions exactly.
+
+The maximum \(A+\rho\) is attained inside the final one-turn leg. The replay brackets the maximizing angle using the sine and cosine coefficients and bounds the other one-turn leg strictly below \(A+\rho\). Thus \(W\) is at distance exactly \(D\) from the one-turn image.
+
+For the reverse inequality take the maximizing point \(P_*\) on the final one-turn leg. Its scalar product with the two-turn path decreases toward \(W\) on the last sixteenth of the preceding leg and increases away from \(W\) on the first sixteenth of the final leg. Outward interval bounds verify both derivative signs. On these portions, the distance to \(P_*\) is at most \(D\). The remaining two-turn portions are covered by balls of radius \(D\) centered on the one-turn curve. The entire one-turn curve is also covered by balls of that radius centered on the two-turn curve. The replay certifies each cover on closed angular intervals by bounding the scalar product with a chosen target point. This proves equality for each of the 32 cases.
+
+### Separation without endpoint alignment
+
+For each of the 128 native matched pairs, the directed distance from the two-turn Hopf image to an arbitrary affine image of the one-turn Hopf path is greater than \(0.05573\). Here directed distance means the supremum, over the two-turn points, of their distance to the other image. The bound applies to all rotations, reflections and translations, including those that move either endpoint.
+
+A one-turn path has two Hopf circle arcs. An affine image of it lies in a union of at most two affine planes in \(\mathbb R^3\), with lower-dimensional images included. On each of the three two-turn arcs use the five fractions \(0,1/5,2/5,3/5,4/5\) of its own angular sweep, and add the final endpoint. This gives 16 samples. If each sample is within \(\varepsilon\) of the union of two planes, assign it to one of the planes within that distance. In each group the projection range normal to its assigned plane is at most \(2\varepsilon\).
+
+For four samples let \(K\) be their tetrahedron. Its minimum projection width equals the radius of the largest ball centered at the origin in \(K-K\). It is attained on a facet normal of \(K-K\). A supporting face of \(K-K\) is the difference of the two opposite supporting faces of \(K\). A two-dimensional supporting face therefore has a normal among the four face normals of \(K\) or the three cross products of opposite edges. For each of these seven unnormalized axes the projection range equals the absolute scalar triple product of three edges from a common vertex. The minimum width is that determinant divided by the largest of the seven axis lengths. A coplanar quartet contributes the lower bound zero.
+
+For each group take the largest verified tetrahedron half width contained in it, with zero for groups of fewer than four points. For each partition of the 16 samples take the larger bound of its two groups. The replay evaluates the minimum over partitions, fixing the first point's label to eliminate label exchange. Its smallest lower bound over the 16 distinct two-turn routes is greater than \(0.05573\). Thus at least one sample is farther than \(0.05573\) from any union of two affine planes. The samples use the native quaternion great-circle interpolation and Arb bounds rounded outwards. [Archived spatial replays](https://github.com/the-omega-institute/trureturing-experiments/pull/921)
