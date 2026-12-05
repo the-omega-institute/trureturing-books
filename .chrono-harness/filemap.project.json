@@ -1,13 +1,79 @@
 {
+  "owners": [
+    "native-three-query-model",
+    "native-three-query"
+  ],
+  "scripts": [
+    {
+      "id": "native-three-query-model",
+      "language": "python",
+      "path": "docs/project/native-three-query/parallel_probe.py",
+      "test_script": "native-three-query",
+      "actions": {
+        "prepare": {
+          "operation": "prepare.native-three-query",
+          "tool": "sh",
+          "argv": [
+            "-ec",
+            "mkdir -p .chrono-harness/state\nstage=.chrono-harness/state/native-three-query-env\ntrap 'rm -rf -- \"$stage\"' EXIT\npython3 -m venv --clear \"$stage\"\n\"$stage/bin/python\" -m pip --isolated install --disable-pip-version-check --no-cache-dir --only-binary=:all: \"numpy==2.2.6; python_version < '3.12'\" \"numpy==2.5.4; python_version >= '3.12'\" sympy==1.14.0 mpmath==1.3.0\ntrap - EXIT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "native-three-query",
+      "language": "python",
+      "path": "docs/project/native-three-query/verify_parallel.py",
+      "tests_for": "native-three-query-model",
+      "actions": {
+        "execute": {
+          "operation": "test.native-three-query",
+          "tool": "sh",
+          "argv": [
+            "-ec",
+            "stage=.chrono-harness/state/native-three-query-env\ntrap 'rm -rf -- \"$stage\"' EXIT\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1\nfor checker in verify_adaptive.py verify_parallel.py verify_pgm.py verify_marginal.py; do\n    \"$stage/bin/python\" -B \"docs/project/native-three-query/$checker\"\ndone"
+          ]
+        }
+      }
+    }
+  ],
+  "project_edges": [
+    {
+      "from": "script:native-three-query-model",
+      "kind": "test-execution",
+      "to": "test:native-three-query"
+    }
+  ],
+  "execution_plans": {
+    "test:native-three-query": {
+      "operations": [
+        "prepare.native-three-query",
+        "test.native-three-query"
+      ],
+      "timeout_seconds": 600,
+      "output_limit_bytes": 2097152
+    }
+  },
+  "test_costs": [
+    {
+      "test": "native-three-query",
+      "cost": "unmeasured"
+    }
+  ],
+  "unit_tests": {
+    "book": [
+      "test:native-three-query"
+    ]
+  },
   "files": [
-    {"path": "docs/project/native-three-query/verify_marginal.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
-    {"path": "docs/project/native-three-query/parallel_certificate.npz","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
-    {"path": "docs/project/native-three-query/parallel_probe.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
-    {"path": "docs/project/native-three-query/three_call_lower_certificate.npz","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
-    {"path": "docs/project/native-three-query/three_call_upper_certificate.npz","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
-    {"path": "docs/project/native-three-query/verify_adaptive.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
-    {"path": "docs/project/native-three-query/verify_parallel.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
-    {"path": "docs/project/native-three-query/verify_pgm.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path":"docs/project/native-three-query/verify_marginal.py","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
+    {"path":"docs/project/native-three-query/parallel_certificate.npz","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_parallel.py"}],"verification":{"role":"data","roots":[]}},
+    {"path":"docs/project/native-three-query/parallel_probe.py","owner":"native-three-query-model","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_parallel.py"}],"verification":{"role":"data","roots":[]}},
+    {"path":"docs/project/native-three-query/three_call_lower_certificate.npz","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_adaptive.py"}],"verification":{"role":"data","roots":[]}},
+    {"path":"docs/project/native-three-query/three_call_upper_certificate.npz","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_adaptive.py"}],"verification":{"role":"data","roots":[]}},
+    {"path":"docs/project/native-three-query/verify_adaptive.py","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
+    {"path":"docs/project/native-three-query/verify_parallel.py","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
+    {"path":"docs/project/native-three-query/verify_pgm.py","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
     {"path": "books/omega-unification/zh/appendix-c-effective-zero-occurrence-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/omega-unification/en/appendix-c-effective-zero-occurrence-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/omega-unification/zh/appendix-c-fixed-basis-zero-occurrence-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
