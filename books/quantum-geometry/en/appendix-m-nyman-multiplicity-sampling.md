@@ -478,7 +478,7 @@ $$
 $$
 When $d=0$, the same deficit is also bounded by $A\rho^j$, with $A\ge0$ and $0<\rho<1$. The constants depend only on the fixed rates and their multiplicities. The bounds include an empty tail, repeated subcritical rates and every permutation of the list.
 
-Scale the maximal rate to one. For a single unit rate, the coefficients of the tail at zero spectral argument admit a geometric bound with ratio strictly below one. Adding a unit rate sums the preceding binomial-weighted deficits through order $j$, together with an order-zero correction in $[0,1]$. Dividing by the binomial weight at the new multiplicity yields the inverse-linear estimate uniformly in the spectral argument. This bounds the depth factor in the paired integral.
+Scale the maximal rate to one. For a single unit rate, the coefficients of the tail at zero spectral argument admit a geometric bound with ratio strictly below one. Adding a unit rate sums the preceding binomial-weighted deficits through order $j$, together with an order-zero correction in $[0,1]$. Dividing by the binomial weight at the new multiplicity yields the inverse-linear estimate uniformly in the spectral argument. This bounds the depth factor in the paired integral. [Uniform depth remainder estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformDepthDeficit.normalizedRemainder_uniform_deficit)
 
 **When the radius moves with the truncation order.** Write $A_k(a,p)$ to display the depth and gap parameters. Keep $a>0$ fixed and multiply every gap by $c>0$. For every $k\ge 0$,
 
