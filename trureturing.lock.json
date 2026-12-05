@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4617c5fdae542d7956a170e3614374561eac0cec",
-  "pinned_at": "2026-12-05T06:21:40Z",
+  "commit": "f82159b485fd905324bb42e91baa6db65565c7ad",
+  "pinned_at": "2026-12-05T07:12:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1273,6 +1273,19 @@
       "statement_id": "sha256:6db48a5cf5bb486f75a282f2f236de61f5e19f08749f5e472857cd1fbbfee965",
       "line": 296,
       "signature": "theorem symbol_lower_exact {n q : ℕ} (hnq : q < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (a : ℤ → ℂ) (ha : ∀ d, (q : ℤ) < |d| → a d = 0) (hc : ∀ d, a (-d) = conj (a d)) (hPSD : ∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) (z : ℂ) (hz : ‖z‖ = 1) : -2 * (∑ j ∈ Finset.Icc 1 q, (1 - sineLagWeight n j) * ‖a j‖) ≤ (a 0).re + 2 * ∑ j ∈ Finset.Icc 1 q, (a j * z ^ j).re",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/MomentMinors/MultibandMeasurableSupport.uniform_bounded_patterns_iff_null_period_overlaps": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandMeasurableSupport",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandMeasurableSupport.uniform_bounded_patterns_iff_null_period_overlaps",
+      "kind": "theorem",
+      "statement_id": "sha256:6c97ae443bcc82005802c7d1da58949d6caf598ca1ae0154fa700001ab7f7279",
+      "line": 439,
+      "signature": "theorem uniform_bounded_patterns_iff_null_period_overlaps {L : ℝ} (hL : 0 < L) {S : Set ℝ} (hS : NullMeasurableSet S volume) : (∀ k : ℤ, k ≠ 0 → volume {x | x ∈ S ∧ x + (k : ℝ) * L ∈ S} = 0) ↔ ∀ {n : ℕ} (hn : 0 < n) {u : ℝ → ℂ}, MemLp u 2 volume → 0 < normalization u → (∀ᵐ x : ℝ, x ∉ S → u x = 0) → ∀ (q : ℕ) (a : ℤ → ℂ), (∀ j, (q : ℤ) < |j| → a j = 0) → (∀ j, a (-j) = conj (a j)) → ((∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) ↔ ∀ p : Fin n → ℤ, p ⟨0, hn⟩ = 0 → StrictMono p → (∀ i j : Fin n, j.val = i.val + 1 → p j - p i ≤ (q : ℤ) + 1) → (sectionMatrix a p).PosSemidef)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
