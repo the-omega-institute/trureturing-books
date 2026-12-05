@@ -310,10 +310,6 @@ $$
 
 两种先后次序的帧数差都无界。记 $G_t=J_1(t)-J_{63}(t)$、$H_t=\log_{64}(\ln\ln t)$。沿三的倍数令 $t\to\infty$，比值 $G_t/H_t$ 的上极限为 $7/8$，下极限为 $-35/192$。两个数来自父址的素因子限制。若奇素数 $p$ 整除门 $1$ 的父址，$2$ 模 $p$ 的乘法阶不能被 $9$ 整除。对门 $63$ 的父址，这个阶必须与 $6$ 互素。相应素数的密度分别是 $7/8$ 和 $35/192$。可以选择深度，使一侧同时含有许多符合条件的小素因子，而另一侧的除数比趋向常数。两侧的最低余量均为 $e^\gamma\ln t+O(\ln\ln t)$。严格正号对每个合法端点都成立。$64\equiv1\pmod3$ 且 $3\mid t$，所以两个父址及其全部零帧后代模 $3$ 均余 $1$，适用 Hertlein 定理 2。[两个算例与上下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7435687657) · [Erdős 的除数和估计](https://www.renyi.hu/~p_erdos/1971-14.pdf) · [Moree 的乘法阶密度](https://arxiv.org/pdf/math/0407421#page=2) · [Hertlein 定理 2](https://math.colgate.edu/~integers/s71/s71.pdf)
 
-<a id="robin-identity-depth-average"></a>
-
-若把深度 $3,6,\ldots,3X$ 各计一次，门 $1$ 平均多用多少零帧？令 $C_X=X^{-1}\sum_{s=1}^X G_{3s}$。其下极限大于 $0.00331$ 帧，上极限与下极限之差大于 $0.0211$ 帧。选取使 $\log_{64}(3X)$ 的小数部分趋于同一相位的窗口，均值就收敛；让该相位遍历一周，得到全部极限值组成的闭区间。取整使相位进入结果，例如半数深度上门 $1$ 的父址能被 $65$ 整除，其约数比至少为 $84/65$。改为按 $1/s$ 加权并归一化，均值收敛到一个大于 $0.05014712$ 帧的常数。[等权窗口的书面推导与振荡下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7436159746)
-
 若只固定门 $1$，让 $t$ 沿 $t\equiv2\pmod3$ 变化，终端也始终是同一个 $U_1^2$。此时 $J_1(t)-\log_{64}t$ 的全部有限聚点恰为 $[L,\infty)$，其中 $L=\log_{64}(63D(4161)/(64e^\gamma))\approx-0.05780$，$D(n)=\sigma(n)/n$。所有父址都被 $4161$ 整除，这给出下端。取 $t+1=3m\ell$，先固定 $m$ 再让素数 $\ell$ 增大，就能得到长度为一的整段极限值。让 $m$ 依次取 $1$ 至 $j$ 的最小公倍数，这些区间互相衔接，一直延伸至任意高度。[固定门与固定终端的聚点证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7435732100)
 
 <a id="robin-three-gate-hoggar"></a>
