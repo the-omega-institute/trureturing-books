@@ -354,6 +354,33 @@ $$
 任选各项为正的试探概率 $\pi$，置 $Y_c=D_\pi^{-1}|D_\pi H_cD_\pi|D_\pi^{-1}$，则 $Y_c\pm H_c$ 均半正定。分别在 $D_p H_c D_p$ 的正、负谱子空间取迹，任意 $p$ 的系数均不超过 $\frac14\max_i\sum_c(Y_c)_{ii}$。直接取 $p=\pi$ 给出下界。对 $L=\{0,1,4,5\}$，将三个非平凡特征标按二进制掩码 $1,2,3$ 排列，取 $\pi=(17508077,35123372,47368551)/10^8$。证书逐个包围四个三阶块的特征值与谱投影，再对其余十四个群分别检验上界，即得陈述中的严格不等式。三维参考可纯化这里用到的全部探针。[原始证明与区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f4166d71357207c1c65399a4b6834f7d2ab14e1e/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/stabilizer-reference-optima.md)
 :::
 
+**把正负零点配对后，怎样看出走了一步还是两步？** 在同一条正虚部记录 $\gamma$ 上读取基数 $p=2,3$ 的素数钟，并以等概率同时把两钟的输入换成 $-\gamma$。硬分箱取 $j_p=\lfloor8\{\gamma\log p/(2\pi)\}\rfloor$，按负号在前的字典序将 $0,\ldots,7$ 编为三符号 $s,t$。硬分箱要求避开边界。使用前文的 Fejér 平滑分箱时，给定同一带符号记录独立抽取两侧标签，可包含边界。每一步重新独立抽样。记 $R_s$ 为单位四元数 $(1,s)/2$ 共轭诱导的三维旋转，置 $L=\mathbb E R_s$、$R=\mathbb E R_t$ 和 $K=\mathbb E(R_s\otimes R_t)$。
+
+::: {.proposition #prop-ou-paired-ordinate-returns title="正负零点配对后的两种回返测量" status="written-proof" proof="pf-ou-paired-ordinate-returns" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Paired zeta ordinates and the spectrum of one and two independent gates" request="https://github.com/the-omega-institute/trureturing-requests/issues/1641"}
+用四维信号与参考系的最大纠缠态作输入，在末端投影回同一态，记深度 $d$ 的回返概率为 $T_B(d)$。另从四条坐标射线与八条 $(1,s)$ 实四元数射线中均匀选取输入，末端投影回原射线，记平均回返概率为 $T_R(d)$。一步回返分别为 $1/16$ 与 $1/4$。记 $\Delta T=T(2)-T(1)$，则
+$$
+\Delta T_B=\frac{\|L\|_F^2+\|R\|_F^2+\|K\|_F^2}{16},\qquad
+\Delta T_R=\frac{\|K\|_F^2}{12}.
+$$
+Bell 测量恰在配对通道完全去极化时读出零差值。实射线测量恰在 $K=0$ 时读出零差值。取 Odlyzko 的 zeros1 表最初一万条记录与其负像，对两万条等权硬分箱，两个差值依次为 $522973/400000000$、$341/60000000$。一步通道在 $L,R,K$ 三块中分别有 $1,1,4$ 个负特征值。
+
+取截至 $H$ 的全部正虚部（计重数）与其等权负像，按上述方式作 $M$ 阶 Fejér 平滑。记 $\epsilon=H/N(H)$，$b_p(m)$ 为前文的单素数兰道偏差。则
+$$
+\lim_{M\to\infty}\lim_{H\to\infty}\frac{\Delta T_B}{\epsilon^2}
+=\frac1{32}\sum_{p\in\{2,3\}}\sum_{m\in\{3,5,6\}}b_p(m)^2
+\in(0.00130358793732373,\,0.00130358793732374).
+$$
+同一次序下 $\Delta T_R/\epsilon^2$ 趋于零。
+:::
+
+::: {.proof #pf-ou-paired-ordinate-returns}
+反射将箱号 $j$ 送到 $7-j$，两个三元符号同时变号，所得双侧门为原门的逆。偶 Fejér 核保持该对称性。设正虚部的一步通道为 $\Psi$，配对通道遂为 $\Phi=(\Psi+\Psi^\dagger)/2$，其中伴随取 Hilbert–Schmidt 内积。在恒等、左边缘、右边缘与双侧关联算子上，$\Phi$ 分块为 $1,L,R,K$。后三块均为实对称矩阵，其迹因每个 $R_s$ 的对角线为零而消失。独立抽样两次使算子成为 $\Phi^2$。Bell 回返为 $\operatorname{tr}(\Phi^d)/16$，故一步只剩常数，两步多出三块的弗罗贝尼乌斯范数平方。若刻意用同一门的逆门回走，两步的复合恒为恒等。
+
+十二条实射线的单位代表满足 $\mathbb E x_i^4=1/8$、$\mathbb E x_i^2x_j^2=1/24$（$i\ne j$），含奇数重数的四次单项式均值为零。将四阶矩与输入、输出投影收缩得 $T_R(d)=1/4+\operatorname{tr}(K^d)/12$，因为九维无迹实对称算子恰承载 $K$。对有限样本，以 $3\cdot10^{-9}$ 为每个表值的误差半径，用 128 位区间算术确定全部箱号。由有理门矩阵得到 $\|L\|_F^2=208663/25000000$、$\|R\|_F^2=62521/5000000$、$\|K\|_F^2=341/5000000$。对各块特征多项式作 Sturm 计数即给出所述负根数。
+
+固定 $M$ 时，固定底数兰道公式使 $K/\epsilon$ 中全部混合谐波趋零。两侧边缘上，移除平滑后的极限矩阵均为零对角，对应掩码 $3,5,6$ 的非对角元各为 $b_p(m)/2$，每个值出现两次。代入两个回返差值即得二次尺度及其区间。[源文、分箱与特征值证书](https://github.com/the-omega-institute/trureturing-experiments/blob/4cdc1987326fafd6c74a2d36c32432e095337b64/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/paired-ordinate-return-spectrum.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
