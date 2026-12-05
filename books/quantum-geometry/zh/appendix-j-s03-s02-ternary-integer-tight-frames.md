@@ -118,3 +118,47 @@ $$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
 
 最后，对假设的七槽解，可把二进中心槽与来自两个不同水平余类的各一槽留作最后三列。这三列独立。三个内积在七进处均非零，在二进处与中心的两项为偶数，另一项的赋值为 $-1$。于是 $C\ne0$，且内积绝对值不全相等。算术几何平均不等式严格给出 $S^3>27C^2$，故 $T$ 正定且谱简单。有理补全的有限性针对固定的四列，所有四列取值上的有理解存在性仍开放。[三列的二进独立性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427678370) · [七进非零性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428052020) · [切片证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428177265)
 :::
+
+## 四面体顶点上的四个根
+
+把 $(x,y,z)$ 分别与立方体的四个角 $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ 作内积，所得四个数记为 $r_1,r_2,r_3,r_4$。这四个角组成一个正四面体，重排顶点给出前述八槽四点作用的同一个置换群。四个根也保留了内积的符号，例如 $x=(r_1+r_2)/2$。[八槽中的四点作用](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-octant-holonomy)
+
+::: {.proposition #prop-seven-slot-quartic-cover title="四次分裂覆盖与完整实自同构群" status="written-proof" proof="pf-seven-slot-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428904496" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+在 $S>0,\ C\ne0,\ S^3>27C^2$ 时，令 $L=x^2y^2+y^2z^2+z^2x^2$。相关系数曲线到 $L$ 直线的覆盖是下列四次式的 $S_4$ 分裂覆盖，其次数为 $24$。
+$$s^4-2Ss^2-8Cs+S^2-4L.$$
+顶点置换给出的这 $24$ 个变换也是光滑射影曲线的全部实代数自同构。
+:::
+
+::: {.proof #pf-seven-slot-quartic-cover}
+展开 $\prod_i(s-r_i)$ 即得四次式。反向用 $r_1$ 分别与其余三根作半和，就能恢复 $x,y,z$。函数域是分裂域，而坐标置换与偶数个符号翻转已经给出 $24$ 种根置换。三个有限临界点是 $s^3-Ss-2C$ 的三个单根。两个临界值若相同，该四次式会有两个二重根；其三次项为零便迫它为 $(s^2-a^2)^2$，与 $C\ne0$ 矛盾。故三个有限分支处各交换两根，无穷处四根作四循环。
+
+由伴随公式，上述射影嵌入是正则嵌入，其唯一二次曲面为 $Q=x^2+y^2+z^2-Sw^2$ 的零集。曲线的有限实自同构群保持此 Lorentz 型，因而作用于 $Q=-1,\ w>0$ 的双曲面。任取一点，把它的群轨道求和并归一化，便得到共同固定点。偶换号群的共同固定点只能在 $w$ 轴上，所以每个自同构均可写成 $(v,w)\mapsto(Av,w)$，其中 $A\in O(3)$。令 $p(v)=v_1v_2v_3$。由完全交的理想，
+$$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
+比较含 $w^2v_i,\ wv_i^2,\ w^3$ 的系数，得 $b=d=0,\lambda=1$。故 $A$ 保持三个坐标平面的并集，必须是符号乘积为正的带符号置换矩阵。[四次覆盖的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428904496)
+:::
+
+四个根只记内积。若还要恢复三列本身，就要为剩余算子 $T$ 的三个本征方向选择符号。固定三列的行列式以后，可同时翻转其中任意两个方向。
+
+::: {.proposition #prop-seven-slot-oriented-quartic-cover title="定向补全的九十六重覆盖" status="written-proof" proof="pf-seven-slot-oriented-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428923752" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+设 $T$ 可逆、自伴且有简单谱，$C\ne0$。在特征零代数闭域上，固定行列式的三列补全曲线 $Y$ 是亏格十三曲线。其到相关系数曲线的映射是无分歧的四重覆盖，到 $L$ 直线的几何甲板群为 $V_4\times S_4$，覆盖次数为 $96$。
+:::
+
+::: {.proof #pf-seven-slot-oriented-quartic-cover}
+令 $a,b,c$ 为 $f(s)=s^3-Ss-2C$ 的根。以 $x$ 为底坐标，内积曲线开出 $y\pm z$，即 $g_\pm=S-x^2\pm2C/x$ 的平方根。在 $T$ 的本征坐标中，Gram 矩阵减去单位矩阵所得 $B$ 满足 $B_{23}=x$。伴随矩阵表明，$a$ 的谱投影在首个对角位置为 $(a^2-x^2)/f'(a)$。选择该平方根即可从谱投影的第一列恢复单位本征向量；对 $b$ 重复，第三根由定向确定。于是定向补全再开出 $a^2-x^2,b^2-x^2$ 的平方根。
+
+四个平方类的奇赋值支撑依次为 $\{0,a,b,c\},\{0,-a,-b,-c\}$（前两项可互换）、$\{\pm a\},\{\pm b\}$；这些向量线性无关。所得十六重覆盖有七个二阶分歧点，Riemann–Hurwitz 给出 $2g(Y)-2=16(-2+7/2)=24$。底曲线在这七处已经分歧，故相对四重覆盖无分歧。左乘与 $T$ 交换的保定向正交矩阵给出本征方向上的偶换号群 $V_4$。右乘保定向的带符号置换矩阵给出 $S_4$，在内积上忠实置换上述四根。两种作用交换，交集平凡，阶数 $4\cdot24$ 等于覆盖次数。[定向补全的源证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428923752)
+:::
+
+若要用一个参数同时描述各条曲线，把 $x,y,z$ 乘以 $S/C$，两条方程右端便都成为 $t=S^3/C^2$。下面的次数指相对于函数域 $\mathbf Q(t)$ 的扩张次数。
+
+::: {.proposition #prop-seven-slot-generic-quartic-degree title="泛型仿射点的最小次数" status="written-proof" proof="pf-seven-slot-generic-quartic-degree" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428809250" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+设 $t$ 为不定元。曲线 $x^2+y^2+z^2=xyz=t$ 的射影模型指标为二，仿射点所需的最小扩张次数为四。
+:::
+
+::: {.proof #pf-seven-slot-generic-quartic-degree}
+取 $t<0$ 的序，奇数次扩张仍可嵌入该序的实闭包。仿射方程在此无解，无穷点则需要 $\sqrt{-1}$，二次常数扩张已经给出无穷点。因此全部闭点次数的最大公因数为二。
+
+写 $k=\mathbf Q(t)$。椭圆因子 $E_1:Y^2=X^3+tX^2-4t^2$ 满足 $E_1(k)=0$。确实，$c_4=16t^2,\ \Delta=256t^4(t-27)$；在 $0,27,\infty$ 处的极小纤维分别为 $\mathrm{IV},\mathrm I_1,\mathrm I_1^*$。这是几何 Picard 数为十的有理椭圆曲面，故 Shioda–Tate 公式给出 $\overline{\mathbf Q}(t)$ 上的秩 $10-2-2-5=1$。两个加性纤维的分量群阶分别为三和四，扭子注入两者，故为零。复共轭将非零截面 $(0,2it)$ 变为其负，因而秩一群上没有非零不变点。[椭圆曲面的纤维与秩公式](https://arxiv.org/abs/0907.0298)
+
+在二次扩张中，一个仿射点的三个循环椭圆像与各自的共轭相加均为零，所以横坐标 $-2t/x,-2t/y,-2t/z$ 全在 $k$ 中。这将给出已被排除的 $k$ 上仿射点。四次扩张的见证取 $z=1$，则 $(x+y)^2=3t-1,\ (x-y)^2=-t-1$。两个平方类有不同的简单零点，因此它们生成的双二次扩张次数恰为四。[泛型点的完整推导](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428809250)
+:::
