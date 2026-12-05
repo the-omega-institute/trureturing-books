@@ -222,6 +222,24 @@ Use the book's classical RH [@thm-ou-ch03-imported-rh] and fixed-base Landau for
 Enclose the first ten thousand positive ordinates to radius $3\cdot10^{-9}$. Subtract their enclosed weights from the independently computed full normalization and charge all remaining mass to the cosine error. In the stated endpoint order the resulting bounds are $(-.467,-.454),(-.515,-.502),(-.548,-.535),(-.480,-.467)$. Absolute uniform convergence gives continuity of $F$. Subdividing the full interval into $300$ equal pieces and using the first thousand pairs with the remaining mass gives $.1644<F(2s)<.4103$ throughout. Substitution into the four gains yields the claimed condition number. Both delay and conditioning here concern the specified clock preparation. [Catalogue and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437326403)
 :::
 
+<a id="ou-singular-route-continuation"></a>
+
+**Can the same turn appended to two indistinguishable routes reveal a difference?** The preceding experiment recovered transport by doubling the delay. Here the delay stays fixed while the second group of trials follows a different route. Fix a singular delay of the [zero-controlled frame](#ou-zero-controlled-tangent-frame) and call its mean operator $M$. Prepare the same real tangent matrix $A$ repeatedly in one calibrated native cube frame. The first set of trials reads $M(A)$. In the second, apply $A$, append the known rotation $R$, and then apply the random frame change to the entire composite to read $M(RA)$. Both sets use the same distribution of frame changes. The signed traces against all proper cube references in each set determine its mean matrix. Rotating the result on the laboratory bench after averaging would give $R M(A)$ and preserve every equality of the original readings.
+
+::: {.proposition #prop-ou-singular-route-continuation title="Continuations preserving an observation and turns recovering transport at singular delay" status="written-proof" proof="pf-ou-singular-route-continuation" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437657228" request="https://github.com/the-omega-institute/trureturing-requests/issues/1622"}
+Write $A\sim B$ when $M(A)=M(B)$. A real matrix $L$ satisfies $LA\sim LB$ for every such pair exactly when $L$ is scalar. The remaining kernel dimension of the joint reading $(M(A),M(RA))$ is $3,1,0,0$ for the identity, a half turn, a quarter turn and a third turn of the cube, respectively.
+:::
+
+::: {.proof #pf-ou-singular-route-continuation}
+The kernel consists of the matrices
+$$
+ D=\begin{pmatrix}0&a&c\\a&0&b\\c&b&0\end{pmatrix}.
+$$
+Call this space $K$. The condition on $L$ is $LK\subset K$. For $D=E_{ij}+E_{ji}$, the zero diagonal of $LD$ requires $L_{ij}=L_{ji}=0$. As $i,j$ range over distinct indices this forces $L$ to be diagonal. Symmetry then requires $L_{ii}=L_{jj}$. Scalar matrices satisfy the condition.
+
+The joint kernel consists of $D\in K$ with $RD\in K$. For the quarter turn with rows $(e_1^\top,-e_3^\top,e_2^\top)$, a zero diagonal requires $b=0$ and symmetry requires $a=c=-a$. For the cyclic permutation of the three axes the diagonal of $RD$ reads $a,b,c$ in some order. The coordinate half turn $\operatorname{diag}(1,-1,-1)$ leaves only $b$ free. For the edge half turn with rows $(e_2^\top,e_1^\top,-e_3^\top)$ the equations are $a=0,\ b=-c$. A proper cube change of axes preserves $K$, and these representatives cover all rotation classes. A single known quarter turn therefore recovers the three missing components at the original singular delay. [Representative matrices, kernel and conditioning calculation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437657228)
+:::
+
 <a id="ou-positive-lag-frame"></a>
 
 **Which delays should an observer sample if only one mean will be retained?** Use the quarter-turn frame experiment above. In each trial choose a delay from $s,2s,\ldots,ns$, selecting $ks$ with probability $p_k$ independently of the ordinate, tangent response and reference. Use the same preparation for the three basis inputs and every reference. Pooling the signed trace readings replaces $F(s)$ in the four gains by $G_p(s)=\sum_{k=1}^n p_k F(ks)$. The worst case below ranges over all symmetric clock probability laws, including the actual width-one law. The available multipliers are the positive integers from one to $n$.

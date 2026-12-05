@@ -222,6 +222,24 @@ $$
 把前一万个正纵坐标各包入半径 $3\cdot10^{-9}$ 的区间，用独立算出的完整归一化总量扣除已列权重，把全部遗漏权重计入余弦误差。在上述四个端点分别得到 $(-.467,-.454),(-.515,-.502),(-.548,-.535),(-.480,-.467)$；绝对一致收敛保证 $F$ 连续。对整段作 $300$ 个等宽区间，用前一千对零点及其余权重作同样包围，得到 $.1644<F(2s)<.4103$。把这个界代回四个增益即得条件数。此处的延迟与条件数针对给定的观测制备。[零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [逐项区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437326403)
 :::
 
+<a id="ou-singular-route-continuation"></a>
+
+**在两条看起来相同的路后接上同一个转动，还能分清它们吗？** 上一段通过把延迟加倍恢复了输运。现在固定原来的延迟，改变第二组实验所走的路。取[零点控制标架](#ou-zero-controlled-tangent-frame)的一个奇异延迟，记其平均算子为 $M$。在同一副已标定的原生立方切向标架中反复制备实矩阵 $A$。第一组测量读出 $M(A)$。第二组先走 $A$，再接已知旋转 $R$，最后才用同一个随机标架变换整个复合，读出 $M(RA)$。两组采用相同的标架抽样律，每组用全部保定向立方参考的带符号迹重构平均矩阵。若先把读数平均，再从实验台上转动这个平均矩阵，所得 $R M(A)$ 对原读数相同的两条路仍然相同。
+
+::: {.proposition #prop-ou-singular-route-continuation title="奇异延迟处保留观测等价的续接与恢复输运的转动" status="written-proof" proof="pf-ou-singular-route-continuation" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437657228" request="https://github.com/the-omega-institute/trureturing-requests/issues/1622"}
+定义 $A\sim B$ 为 $M(A)=M(B)$。实矩阵 $L$ 对所有这样的矩阵对均满足 $LA\sim LB$ 的充要条件是 $L$ 为标量矩阵。联合读数 $(M(A),M(RA))$ 的剩余核维数，对恒等、半圈、四分之一圈、三分之一圈立方旋转依次为 $3,1,0,0$。
+:::
+
+::: {.proof #pf-ou-singular-route-continuation}
+核中矩阵为
+$$
+ D=\begin{pmatrix}0&a&c\\a&0&b\\c&b&0\end{pmatrix}.
+$$
+记此空间为 $K$，所求条件为 $LK\subset K$。在 $D=E_{ij}+E_{ji}$ 上考察 $LD$，零对角要求 $L_{ij}=L_{ji}=0$。遍历所有不同的 $i,j$，$L$ 只能是对角矩阵。对称性再要求 $L_{ii}=L_{jj}$。标量矩阵显然满足条件。
+
+联合读数的核由 $D\in K$ 且 $RD\in K$ 给出。对按行写为 $(e_1^\top,-e_3^\top,e_2^\top)$ 的四分之一圈，零对角要求 $b=0$，对称性要求 $a=c=-a$。对三根轴的循环置换，$RD$ 的三个对角元依次读出 $a,b,c$ 的一个排列。对坐标半圈 $\operatorname{diag}(1,-1,-1)$，仅 $b$ 自由。对按行写为 $(e_2^\top,e_1^\top,-e_3^\top)$ 的边轴半圈，剩下 $a=0,\ b=-c$。保定向立方换轴保持 $K$，这些代表覆盖全部旋转类。因此同一奇异延迟下，追加一个已标定的四分之一圈就能再读出原先缺失的三个分量。[代表矩阵、核与条件数复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437657228)
+:::
+
 <a id="ou-positive-lag-frame"></a>
 
 **若只保留一个平均读数，该怎样选择时延？** 沿用上面的四分之一圈标架实验。同一轮只从 $s,2s,\ldots,ns$ 中选一次延迟，选中 $ks$ 的概率为 $p_k$，独立于零点、切向响应和参考。三个基输入及所有参考均使用相同的制备。把带符号的迹读数合并求均值后，四个增益中的 $F(s)$ 都换成 $G_p(s)=\sum_{k=1}^n p_k F(ks)$。以下最坏情形允许任意对称钟概率律，实际宽度一零点律也在其中。可选的倍数指标为 $1,\ldots,n$。
