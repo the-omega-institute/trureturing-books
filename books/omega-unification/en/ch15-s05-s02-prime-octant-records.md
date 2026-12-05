@@ -885,6 +885,10 @@ At the proposed input all three equal $tN$, and substitution over the remaining 
 For the finite norm bound, $[60:21:13:0]$ gives overlap $3873/4210<23/25$ and squared norm $4210$. Enumerate primitive integer representatives through that norm, up to signs and coordinate permutations. These symmetries follow from cube conjugation, inversion and multiplication by $i$, which exchanges the scalar and first imaginary coordinates up to a signed permutation. Clearing the squared norm denominator in the displayed formula for $F$ gives the least norm and the claimed witness, also of overlap $3873/4210$. [Exact enumeration](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/global-projective-probe.md)
 :::
 
+<a id="ou-rational-gate-probe-height"></a>
+
+[How closely can a finite integer probe approach the optimal 64-gate angular gap?](ch15-s05-rational-hexagram-probe-height.md)
+
 ### What changes when the observation time varies after a reset? {#ou-octant-observation-window}
 
 `MODEL / ARGUED` For the parallel transport in [the common-endpoint example](#ou-octant-transport-memory), reset the tangent to $\mathbf j$ at each prime-power seed. Wait $L$ ticks, then sample one of the next $M$ ticks uniformly and independently of the seed. As $M$ grows, the four directions each have probability $1/4$ in the limit, uniformly over initial phase, delay $L$ and initial tangent $H^s\mathbf j$. Widening the observation window therefore suffices even with the arithmetic sample held fixed. The missing directions at fixed tick $q$ in the [fixed-tick reset experiment](#ou-octant-transport-memory) distinguish the width of the window from the delay before it opens.

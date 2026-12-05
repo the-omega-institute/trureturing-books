@@ -47,6 +47,7 @@
   - [15.5 跨账本投影桥、正交时空律、64 卦模 4 整除门与三大未闭合红线](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
     - [同一个零点制备种子和门址](ch15-s05-s01-one-zero-gate-and-seed.md)
     - [三个切面的观测历史能辨认什么？](ch15-s05-s02-prime-octant-records.md)
+    - [有限整数高度能把 64 门的角间隔逼近到什么精度？](ch15-s05-rational-hexagram-probe-height.md)
     - [Spin(n) 极小圆弧、Clifford 提升符号与尖锐探针标定](ch15-s05-s03-spin-minimizing-arc-signs.md)
     - [Spin(7) 六位门址编码、原生算子阻碍与尖锐读出次数](ch15-s05-s04-spin7-gate-address.md)
     - [两次谎报下的奇偶读数：全维界与自适应分离](ch15-s05-s05-two-stage-parity-search.md)
