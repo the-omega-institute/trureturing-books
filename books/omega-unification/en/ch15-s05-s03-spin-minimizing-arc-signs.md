@@ -219,7 +219,7 @@ Smaller even coordinate planes lie in one of these maximal planes. Principal-sub
 
 For $n=3$, a maximal negative plane has dimension two, so $m=1$ and one unit probe is enough. The equal-row construction is the single column $(1,1,1)/\sqrt3$, and both exact half-gaps are $\sqrt{2/3}$. If $R_t$ is the rotation through angle $2t$ under quaternion conjugation, its constant-speed half-arclength midpoint sends the calibrated vector to the same Hopf midpoint vector used in [the preceding midpoint analysis](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-axis-midpoint-budgets). The ordered-target count is the one in [the preceding ordered-sign section](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-axis-midpoint-targets). The factor of two between the $\mathrm{SO}(3)$ angle and the unit-round $\mathrm{Spin}(3)$ length changes lengths only; it does not change the midpoint vector or the threshold.
 
-The Clifford mechanism also makes the TFT comparison precise. In $\mathrm{Cl}_{0,n}$ set
+The Clifford mechanism also makes the TFT comparison precise. For $n\ge3$, set the following in $\mathrm{Cl}_{0,n}$.
 
 $$
  a=e_1e_2,\qquad b=e_2e_3,\qquad c=e_1e_3.

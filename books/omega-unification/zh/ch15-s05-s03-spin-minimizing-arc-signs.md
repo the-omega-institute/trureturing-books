@@ -218,7 +218,7 @@ $$
 
 当 $n=3$ 时，最大负平面为二维，故 $m=1$，一个单位探针即足够。等行能量构造是单列 $(1,1,1)/\sqrt3$，两种精确半间隙均为 $\sqrt{2/3}$。若 $R_t$ 在四元数共轭下是角度 $2t$ 的旋转，则其常速半弧长中点把标定向量送到[前面中点分析](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-axis-midpoint-budgets)中使用的同一个 Hopf 中点向量。[前面的有序目标小节](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-axis-midpoint-targets)给出有序目标计数。$\mathrm{SO}(3)$ 角度与单位球面 $\mathrm{Spin}(3)$ 长度之间的二倍尺度只改变长度，不改变中点向量或阈值。
 
-Clifford 机制也使 TFT 比较变得精确。在 $\mathrm{Cl}_{0,n}$ 中置
+Clifford 机制也使 TFT 比较变得精确。当 $n\ge3$ 时，在 $\mathrm{Cl}_{0,n}$ 中取下列元素。
 
 $$
  a=e_1e_2,\qquad b=e_2e_3,\qquad c=e_1e_3.
