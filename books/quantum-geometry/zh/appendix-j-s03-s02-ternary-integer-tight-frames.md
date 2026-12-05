@@ -129,7 +129,7 @@ $$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
 
 现在让余列的单位代表取实数，只要求最后的地址概率有理。四锚不动时，可能出现多少张不同的表？
 
-::: {.proposition #prop-seven-slot-direction-table-count title="固定四锚的有理读数表数" status="written-proof" proof="pf-seven-slot-direction-table-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comment 7434929227" request="https://github.com/the-omega-institute/trureturing-requests/issues/1585"}
+::: {.proposition #prop-seven-slot-direction-table-count title="固定四锚的有理读数表数" status="written-proof" proof="pf-seven-slot-direction-table-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7434929227 and 7435836670" request="https://github.com/the-omega-institute/trureturing-requests/issues/1585"}
 在 $c=97/195$ 固定七个带标号的非平槽与其谱比例。四条锚线在一个正定有理三元度量中有有理代表。设任三锚独立，将四锚分成两对所得的三个交叉 Gram 子式均非零，按单位代表计算的余算子 $T$ 正定且有单谱，$C=\det(T-I)/2\ne0$。带标号的全有理表数只能为零、六、十二或可数无穷。若有一张，则其数目等于下列椭圆曲线的有理点数，其中 $S=\operatorname{tr}((T-I)^2)/2$。
 
 $$
@@ -137,6 +137,8 @@ J:\quad Y^2=X^3+(SX+4C^2)^2 .
 $$
 
 正秩时，有理表在同一组锚的全部实表中稠密。六和十二均可在七槽内部每项概率为正的例子中达到。
+
+将度量 $q$ 缩放到一根有理锚代表的范数为一。令 $A$ 为锚范数的平方类生成的群，$D=Tq^{-1}$，$\delta=[\det D]$，$F=\mathbf Q(\sqrt A,\sqrt\delta)$。每张表的带号单位 Gram 域 $L$ 都包含 $F$，且 $[L:F]\le4$。在无穷纤维上，除有限张外 $[L:F]=4$。对任意固定数域 $E$，除有限张外 $L\cap E=F\cap E$。可以固定四锚，使无穷多张全正表的带号 Gram 域达到绝对次数上界 $64$。
 :::
 
 ::: {.proof #pf-seven-slot-direction-table-count}
@@ -145,6 +147,8 @@ $$
 若两个单位代表有相同的四个锚平方读数，它们的和与差分别垂直于两组锚，且和与差相互正交。一组含三个锚就确定了射影线；两组各含两个锚时，两个法向若正交则相应的交叉子式为零。故射影线唯一。有理读数给代数坐标，唯一的射影线在共轭下不变，因而有有理代表。反之，有理方向归一化后给出有理平方律。于是所求表与 $W(\mathbf Q)$ 一一对应。有一有理点即可用它作原点，把 $W$ 识别为 $J$。重排三条相互正交的余线给出六种不同的带标号表。秩零时有理挠群的阶因而被六整除，Mazur 的分类只留下六或十二。[有理挠群分类，定理 8](https://www.numdam.org/item/PMIHES_1977__47__33_0/)
 
 三循环在实椭圆曲线上按非零三挠点平移，因为保原点的实自同构只有正负恒等。一个换位共轭此平移为逆平移，故作 $P\mapsto s-P$，其中 $s$ 有理。它在实有序方向上没有不动点，所以 $s$ 在 $2J(\mathbf R)$ 之外。若秩为正，任一非挠有理点的偶倍生成的子群在实单位圆分量上稠密，平移 $s$ 达到另一分量。
+
+若三根余线的范数类为 $a,b,c$，将它们的单位投影相加后取行列式，得 $abc=\delta$。锚的非正交图连通，每条余线又与某个锚非正交，沿边的带号 Gram 元可以依次恢复所有范数平方根，故 $L=F(\sqrt a,\sqrt b)$。有理换基只使 $\det D$ 乘以平方，更换单位锚只使范数类与 $\delta$ 同乘 $A$ 中的元素。要把一条余线的范数类指定为 $s$，在 $W$ 上加入 $q(v)=s z^2$。在代数闭包上取 $H=I$，使 $K$ 对角化，三个互异特征值和为零。锥 $K(v)=0$ 与 $q(v)=H(v)=0$ 横截于四点。在这些点，$W$ 的分歧二次式非零，因为三个特征值的 Vandermonde 行列式非零。四点各有两个原像，所以二覆盖有八个简单分歧点，几何连通且亏格五。Faltings 定理使每个固定 $s$ 只对应有限张表。若次数下降，或与 $E$ 的交扩大，$a,b,c$ 之一便落入由锚、$\delta$ 和 $E$ 的有限多个二次子域确定的有限平方类集。在三对正交槽的参数化中取 $(1:2),(1:4),(1:8)$，固定中心与每对的首线。此时 $F=\mathbf Q(\sqrt{15},\sqrt{19},\sqrt{31},\sqrt{79})$ 为十六次。该纤维有一张有理表，Jacobian 有无限阶点。与某个锚正交在第一余线锥上至多给两点，故删去含零读数的有限张后，仍有无穷多张达到次数 $64$。[分歧计算与全正六十四次的整数射线证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435836670)
 
 取 $v=(2,1,-1)^t$ 与中心线 $(1,1,1)^t$。另六列分别为 $v$ 和 $w$ 的三个循环坐标置换，各自归一化。当 $w=(-2,17,-1)^t/7$，依序将中心、$v$ 和 $v$ 的第一次循环置换留作余列，所得 $J$ 的极小模型系数为 $[1,0,0,-1196,15760]$。当 $w=(-2,7,1)^t/3$，将中心、$v$ 和 $w$ 的第一次循环置换留作余列，系数为 $[1,0,0,-4393456,-140558080]$。这里的置换是 $(x,y,z)\mapsto(z,x,y)$。两例的秩均为零，挠群分别为六阶循环群、六阶循环群与二阶群之积。第二例沿余算子的有理本征线作轴对称给出两组不同的无序补全，各自六种排序都有正读数。出处逐项核对紧性、锚子式、非零读数及秩的上下界。[尖锐性实例与复算](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7434929227)
 :::
