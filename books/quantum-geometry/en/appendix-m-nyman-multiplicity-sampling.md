@@ -531,6 +531,18 @@ e^{x_1\alpha+x_2\beta+x_3\gamma-x_4\lambda}\,dx_1\,dx_2\,dx_3 .
 $$
 The fourth rate has $r_k-e^{-\lambda/k}=o(1/k)$. Both rates belong to $[0,1]$, so for $j\le k$ the difference between their $j$th powers is at most $k|r_k-e^{-\lambda/k}|$. This controls the replacement throughout the lattice sum. The four counts summing to $k$ give a three-dimensional grid, and the coordinate volume $1/6$ accounts for the factor $6$. The new depth factor is $b$, and the four-way tie introduces $3!$ in place of $2!$ in the prefactor. The result allows equal exponents and any index with $r_k=1$. In particular, if $r_k=1$ and the three original exponents are zero, the limit is $b C_{\mathrm{tie}}/3$. [Critical limit with a fourth gap on the inverse-cutoff scale](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit)
 
+**How the two coefficients meet.** Keep the original three exponents fixed. Let $T_3(\eta)$ be the normalized triangle average for $(\alpha,\beta,\eta)$ and $T_4(\delta)$ the normalized tetrahedral average for $(\alpha,\beta,\gamma,\delta)$. Integrating in the third tetrahedral coordinate, from $0$ to $1-x_1-x_2$, gives
+
+$$
+\frac{\gamma-\delta}{3}\,T_4(\delta)=T_3(\gamma)-T_3(\delta).
+$$
+
+The factor $\gamma-\delta$ comes from differentiating the exponential along that interval. The two endpoints give the two triangle integrands. This form also holds at $\delta=\gamma$. It is the divided-difference recursion for the exponential under the Genocchi–Hermite simplex formula. [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
+
+With $\delta=-\lambda$, the term $T_3(-\lambda)$ tends to zero by dominated convergence since $x_1+x_2=1$ has area zero. The factor $\lambda/(\lambda+\gamma)$ tends to one, so $\lambda T_4(-\lambda)/3\to T_3(\gamma)$. [Endpoint limit of the simplex average](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit)
+
+**Hand derivation.** Multiplying the finite-scale mass normalization $A_k^+/k^{d+3}$ by $k(1-r_k)$ gives the divergent-scale normalization $(1-r_k)A_k^+/k^{d+2}$. At each fixed $\lambda$ this gives the coefficient $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$, which tends to $bC_{\mathrm{tie}}T_3(\gamma)$. Here the cutoff limit is taken at each fixed $\lambda$ before sending $\lambda$ to infinity.
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
@@ -766,3 +778,5 @@ A shared upper bound on $Q_q(v)$ gives one choice of $B$ for a comparison family
 Fix an interior $s$ and put $t=(2^q-1)(s-1)$ and $\tau=\min(t,1-t)/2$. For each integer $n\ge2$, use the parity witnesses above and write $u=(2^q-1)(s_n-1)\in[0,1]$ for their normalized first moment. Keep a fraction $\tau$ of each witness and fill the remaining mass with a common two-point law of normalized first moment $(t-\tau u)/(1-\tau)$. This value lies in $[0,1]$. The mixtures have first moment exactly $s$, are supported on $m\le2n$, and each has $q$-th moment at most $2-(1-t)/2-\tau/(2n)^q$. The common part cancels in the difference of the weights. Their first-moment weighted distance is exactly $3n\tau/(2n)^q$ and their full-curve discrepancy is at most $2\pi\tau/((2n)^q8^{n-1})$. [Instability at a prescribed first moment](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.fixed_mean_coefficient_instability)
 
 For fixed $q,s$ the fraction $\tau$ is positive and independent of $n$, so the upper and lower bounds still give the order $(\log(1/\delta))^{1-q}$ at each interior mean. The inverse modulus is zero within either endpoint class because that class contains a single weight sequence. The result concerns abstract probability weights. Whether actual zeros can realize the witness weights remains open.
+
+[^nyman-de-boor-2005]: Carl de Boor, *Divided Differences*, *Surveys in Approximation Theory* 1 (2005), 46–69. [arXiv:math/0502036v1](https://arxiv.org/abs/math/0502036v1).

@@ -124,7 +124,7 @@ $$
 （与 J.5.1 第 2 条的矩阵同型）。则恰有一个 $\mathfrak k>0$ 使 $\mathfrak T_{\mathfrak k}$ 较大的本征值等于一，它是方程 $1-\tfrac12e^{\vartheta\mathfrak e(1)}-\tfrac34e^{\vartheta\mathfrak e(0)}+\tfrac14e^{\vartheta(\mathfrak e(1)+\mathfrak e(0))}=0$ 的根。记 $\mathfrak h$ 为 $\mathfrak T_{\mathfrak k}$ 的正的右本征向量，$\mathfrak h(1)/\mathfrak h(0)=\tfrac12e^{\mathfrak k\mathfrak e(0)}/\bigl(1-\tfrac12e^{\mathfrak k\mathfrak e(1)}\bigr)$，$\mathfrak C(\mathfrak e)=\max\{\mathfrak h(1)/\mathfrak h(0),\ \mathfrak h(0)/\mathfrak h(1)\}$。按 J.5.1 的约定（$I_0$ 是出发之前那一拍的示性数），对每个 $y>0$ 与每个 $I_0$，
 
 $$
-\Pr\Bigl(\sup_{n\ge0}\mathcal Y^{\mathfrak e}_n\ge y\Bigm|I_0\Bigr)\le\mathfrak C(\mathfrak e)\,e^{-\mathfrak k y}.
+\Pr\Bigl(\sup_{n\ge0}\mathcal Y^{\mathfrak e}_n\ge y\mathrel{\Big|}I_0\Bigr)\le\mathfrak C(\mathfrak e)\,e^{-\mathfrak k y}.
 $$
 
 $\mathfrak e(1)=-\ln c$、$\mathfrak e(0)=-\ln(\nu/c)$ 时游动是 $-\mathcal Y^{\nu}_n$，$\mathfrak k=\lvert\vartheta_\nu\rvert$，$\mathfrak C(\mathfrak e)=\mathfrak C_\nu$，这就是 J.5.1 第 4 条的上界。
