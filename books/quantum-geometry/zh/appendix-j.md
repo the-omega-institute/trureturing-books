@@ -40,6 +40,39 @@ $$
 取每侧两个成对角标，在这四维上令 $\rho=\tfrac14\begin{pmatrix}I&U\\ U^T&I\end{pmatrix}$，其余方向为零。取实旋转 $U$ 的余弦、正弦为 $3/5,4/5$。此态秩二，两个非零特征值均为 $1/2$。依次按正侧同角、异角，负侧同角、异角，跨侧同角、异角排列，六个概率为 $(1/4,0,1/4,0,9/50,8/25)$。所以 $\alpha=\beta=1$ 而 $\gamma=9/25$，上式排除纯态，实现这些读数的最小秩恰为二。[可达域与有理见证的证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436993940)
 :::
 
+::: {.theorem #thm-klein64-interior-boundaries title="六类地址读数的混态可达边界" status="written-proof" proof="pf-klein64-interior-boundaries" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439387361" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+设 $x,y,z>0$，记 $c=z/(2\sqrt{xy})$。两个同侧类和跨侧类的同角份额分别记作 $\alpha,\beta,\gamma$。
+
+1. 若 $\alpha=1/4$，必有 $\gamma=1/4$。所有 $\beta\in[1/4,1]$ 与 $0<c\le1$ 均可实现。$c=1$ 时最小秩为一，其余为二。
+2. 若 $\alpha=\beta=1$，所有 $0<c\le1$ 与 $\gamma\in[0,1]$ 均可实现。$c=1$ 且 $\gamma\in\{0,1\}$ 时最小秩为一，其余为二。
+3. 若 $\alpha=\gamma=1$，可实现的充要条件为 $0<c\le M(\beta)$。当 $\beta=1/4$ 时 $M=0$。当 $7/15\le\beta\le1$ 时 $M=\sqrt{(3\beta-1)/2}$。当 $1/4<\beta<7/15$ 时，置 $k=(1-\beta)/6$，取方程
+$$
+\beta=3u+\frac{9u^3}{(u+k)^2}
+$$
+的唯一正根，则 $M=\sqrt{\beta-3u}+\sqrt u-k/\sqrt u$。除 $c=\beta=1$ 时最小秩为一，其余可实现点最小秩均为二。例如 $\beta=1/2$ 时恰有 $0<c\le1/2$。
+
+更一般地，若 $\alpha,\beta\ge1/2$，令 $U=1/4+\sqrt{(\alpha-1/4)(\beta-1/4)}$。当 $0<c<1$ 时，$[0,U]$ 中每个 $\gamma$ 都能以最小秩二实现。有些读数还能超过 $U$。例如在两个角标上取主块 $I+r\sigma_x,\ I-r\sigma_x$，跨块 $\sqrt{1-r^2}\,I$，整体除以四。舒尔补为零。取 $r=1/2$，这个秩二态给出 $\alpha=\beta=4/5$、$c=3/5$、$\gamma=1>U=4/5$。
+:::
+
+::: {.proof #pf-klein64-interior-boundaries}
+对密度矩阵的两侧分别作正标量合同缩放，将主块 $A,B$ 的弗罗贝尼乌斯范数都调到一，记跨块为 $C$。于是 $\|\operatorname{diag}A\|_2^2=\alpha$，$\|\operatorname{diag}B\|_2^2=\beta$，$\|C\|_F^2=c$，$\|\operatorname{diag}C\|_2^2=c\gamma$。恢复主块范数比后再将迹归一即可恢复给定的三组质量，秩保持不变。纯态必有 $c=1$。
+
+若 $\alpha=1/4$，由 $1/4=\sum A_{ii}^2\ge(\operatorname{tr}A)^2/4\ge1/4$，可知 $A$ 为秩一且首特征向量各分量等模。$C$ 的每列都在 $A$ 的像中，所以 $\gamma=1/4$。反之，取高侧四列均为 $e/2$，低侧列为 $\sqrt{q_i} f$，其中 $e,f$ 是单位向量，$|\langle e,f\rangle|^2=c$。沿均匀布居到顶点的线段可取到 $\sum q_i^2=\beta$。这些列在 $c=1$ 时张成一维，其余情形张成二维。
+
+若 $\alpha=\beta=1$，每侧在同样两个角标上各取两列正交向量，平方范数依次为 $\lambda,\mu\ge0$，$\lambda^2+\mu^2=1$。两组正交基之间取实旋转，对角元的平方为 $t=c\gamma$。同角跨侧贡献为 $t$，异角贡献为 $(1-t)2\lambda\mu$。$t<1$ 时取 $2\lambda\mu=c(1-\gamma)/(1-t)\in[0,1]$。$t=1$ 时两侧各占同一角即可。若态纯且两主块均对角，每侧只能占一角，两侧角标相同或不同分别给出 $\gamma=1$ 或 $0$。
+
+为证 $\alpha,\beta\ge1/2$ 的秩二区域，置 $a=(1+\sqrt{2\alpha-1})/2$、$b=(1+\sqrt{2\beta-1})/2$。当下文的纯态布居区间包含 $\gamma$ 时，取平方和为 $\alpha,\beta$、内积为 $\gamma$ 的两组布居 $p,q$。两侧列取 $\sqrt{p_i}e$ 和 $\sqrt{q_i}f$，其中 $|\langle e,f\rangle|^2=c$。其余位于 $[0,U]$ 的值均小于 $ab$。将上段高侧两列各拆到一对独立角标上，平方范数比例为 $a,1-a$。低侧同样按 $b,1-b$ 拆分。两个帧算子保持不变，两同侧份额为 $\alpha,\beta$，匹配贡献成为 $ht$，其中 $h=ab+(1-a)(1-b)\ge ab$。取 $t=c\gamma/h$ 与 $2\lambda\mu=(c-t)/(1-t)$ 即实现所需读数。$c<1$ 排除了秩一。
+
+在第三种情形中，$A=\operatorname{diag}(a_i)$ 与 $C$ 都是对角阵。若 $a_i=0$，正性迫使 $C_{ii}=0$。令 $d_i=|C_{ii}|^2/a_i$，分母为零时取零。对 $A$ 的支撑取舒尔补，得 $B=\operatorname{diag}(d_i)+E$、$E\succeq0$，故 $c=\sum a_i d_i\le\|d\|_2$。取 $v=\min E_{ii}$，其余三个对角元的均方根记作 $w$。由 $|E_{ij}|^2\le E_{ii}E_{jj}$ 得 $1-\beta\le6w(w+v)$。展开主块 $B$ 对角线的平方和，并用 $\sum d_i\ge c$，得到 $\beta\ge(c+v)^2+3w^2$。当 $\beta<1$ 时将 $v,w$ 同比缩小至 $6w(w+v)=1-\beta$，则
+$$
+c\le f(w)=\sqrt{\beta-3w^2}+w-k/w,\qquad
+\sqrt{k/2}\le w\le\min(\sqrt{k},\sqrt{\beta/3}).
+$$
+在 $\beta=1/4$ 时最大值为零。对 $1/4<\beta<1$，函数严格凹，导数 $1+k/w^2-3w/\sqrt{\beta-3w^2}$ 在左端为正，在右端非负恰当 $\beta\ge7/15$。这给出上面后一段的显式平方根公式；其余情形有唯一内点极大值且 $u=w^2$ 满足所列方程。$\beta=1$ 时粗界给出 $c\le1$。
+
+取最大值处的 $w$，令 $A=e_1e_1^*$、$C=\sqrt M e_1e_1^*$，并取 $B=M e_1e_1^*+ss^*$，其中 $|s_i|^2=(v,w,w,w)$。舒尔补为 $ss^*$，$B$ 的对角平方和为 $\beta$，非对角平方和为 $1-\beta$。当 $\beta<1$ 且 $0<c<M$ 时，记 $q=s/\|s\|$，改取 $C=\sqrt c e_1e_1^*$、$B=c e_1e_1^*+hqq^*$，$h$ 为 $c^2+2ch|q_1|^2+h^2=1$ 的正根。减小 $c$ 会增大 $h$，故对角平方和 $1-h^2(1-\sum|q_i|^4)$ 至多为原来的 $\beta$。将 $q$ 连续变到 $e_1$，同时按此式选取 $h$，终点对角平方和为一，中途必取到 $\beta$。舒尔补始终秩一，整体秩为二。$\beta=1$ 已由第二种情形覆盖。若纯态使 $A$ 对角且跨侧完全同角，则低侧也只占一角，故所述秩均最小。 [完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439387361)
+:::
+
 ::: {.theorem #thm-klein64-pure-corner-overlap title="六类地址质量的完整纯态判据" status="written-proof" proof="pf-klein64-pure-corner-overlap" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438182847" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
 对上一定理中均为正的三组质量 $x,y,z$，纯态能实现六类质量，当且仅当 $z=2\sqrt{xy}$ 且跨侧事件中角标相同的比例 $\gamma$ 落入下表。两侧各自四个条件角标概率的平方和为 $\alpha,\beta$，可交换两侧使 $1/4\le\alpha\le\beta\le1$。令 $r=\sqrt{\alpha-1/4}$、$s=\sqrt{\beta-1/4}$、$L=1/4-rs$、$U=1/4+rs$，并对 $t\ge1/2$ 记 $m(t)=(1+\sqrt{2t-1})/2$。
 
