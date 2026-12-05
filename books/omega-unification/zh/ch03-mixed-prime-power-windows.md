@@ -544,6 +544,24 @@ $$
 在 $\{2,5\}\times\{0,7\}$ 的四个地址上，公共符号给出的差按字典序为 $55,-19,-19,55$。改变相关系数后，对角两点的差为 $18+37c$，另两点为 $18-37c$。其余非固定地址的截距绝对值均严格大于斜率绝对值，四个固定地址对所有 $c$ 均平局。对全部计数差的绝对值求和再除以 $8n$，得到上式中超过 $1/2$ 的部分。[前缀、末端计数与相关阈值的复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b5ba8169b9118210edf317d4fb57216fb23355b9/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-pulse-prefixes.md)
 :::
 
+**零点高度越高，需要多少次独立抽样才能分辨同一对路线？** 固定一条未知路线，先验各半。在费耶尔阶数 $M$ 下，每次重新抽取一个带符号零点，并在给定零点时独立抽取底数 $2,3$ 两个标号。一次抽样内对同一脉冲并行调用三次，可完整读出终端标号。因而 $n$ 次独立抽样用到 $3n$ 次门调用。给定全部标号后，实验报告的分布与路线无关。[固定脉冲标号的读出](#prop-ou-native-pulse-persistence)
+
+::: {.proposition #prop-ou-native-renewal-information title="独立脉冲的判别成本与每次抽样保留的标号信息" status="written-proof" proof="pf-ou-native-renewal-information" repository="https://github.com/the-omega-institute/trureturing-experiments" source="How many independently renewed native pulses preserve route discrimination at growing height?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1651"}
+设 $\epsilon_H=H/N(H)$，$N(H)$ 按重数计正纵坐标。令 $d_x$ 为地址 $x$ 的直接与分步概率差除以 $\epsilon_H$ 后，先令 $H\to\infty$、再令 $M\to\infty$ 的极限。若 $n(H)\epsilon_H^2\to\lambda\in(0,\infty)$，在同一有序极限下，完整标号的最优成功率趋于
+$$
+\Phi\!\left(\frac{\sqrt{\lambda J}}2\right),\qquad J=64\sum_x d_x^2\in(0.10119091080,0.10119091082),
+$$
+其中 $\Phi$ 为标准正态分布函数。当 $n\epsilon_H^2$ 趋于零或无穷时，成功率分别趋于 $1/2$ 或 $1$。
+
+对每次读出的标号使用同一个确定性编码，要保留全部系数 $J$，恰需十六个输出值。四比特编码 $(\min(i,7-i),\min(j,7-j))$ 达到此界。若只存一比特，查询该地址是否属于 24 个 $d_x>0$ 的地址，系数位于 $(0.06936897466,0.06936897468)$。在确定性的一比特编码中，只有交换这两个输出值仍能达到同一最优值。
+:::
+
+::: {.proof #pf-ou-native-renewal-information}
+固定 $M$，记单个标号在两路线下的分布为 $P,Q$。各地址概率均趋于 $1/64$，且 $(P_x-Q_x)/\epsilon_H\to d_x^M$。令 $z_x=(P_x-Q_x)/Q_x$，则 $\mathbb E_Q z=0$，$\max_x|z_x|=O(\epsilon_H)$。写 $J_M=64\sum_x(d_x^M)^2$。展开 $\log(1+z)$，在 $Q$ 下其均值为 $-\epsilon_H^2J_M/2+o(\epsilon_H^2)$，方差为 $\epsilon_H^2J_M+o(\epsilon_H^2)$。在 $P$ 下均值首项反号，方差首项相同。独立增量一致有界于 $O(\epsilon_H)$，故 $J_M>0$ 时三角阵中心极限定理给出总对数似然比的两个正态极限，均值为 $\pm\lambda J_M/2$，方差为 $\lambda J_M$。在零处判决并令 $M\to\infty$ 即得公式。单次亲和系数 $\sum_x\sqrt{P_xQ_x}=1-\epsilon_H^2J_M/8+o(\epsilon_H^2)$ 在独立抽样下相乘，其总变差界给出两个极端尺度的结论。[兰道系数与极限顺序](#prop-ou-native-landau-cutoff)
+
+将输出标号分为若干类 $S$ 后，每类的极限质量为 $|S|/64$。相应系数为 $\sum_S(\sum_{x\in S}d_x)^2/(|S|/64)$。柯西不等式的等号要求每类内部的 $d_x$ 全部相同。两坐标的反射各自保留 $d_x$，十六个反射类的系数经区间运算验证两两不同。对大小固定为 $k$ 的一比特正类，系数取决于类内系数之和的平方，故只需检查已排序地址中最大的或最小的 $k$ 项。对互补类交换标记后，检查 $1\le k\le63$ 的上端前缀，恰得上述严格最优划分。随机化编码是确定性编码的混合。由 $v^2/t$ 的联合凸性，随机化也无法提高其系数。[原稿与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/1da951da9440d25d2c786f6fcc7c64cb16fd7cd9/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-renewal-information.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
