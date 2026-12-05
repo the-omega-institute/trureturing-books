@@ -606,6 +606,8 @@ $$
 用同一对 $x,y$ 将 $K$ 映入 $A_i\times B_j$。其像满射到两个因子，且在共同的 $x$ 作用下不变。若像为真子群，Goursat 引理给出两个有限二群的非平凡公共商，商同构与 $x$ 可交换。这个公共商有非零 Frattini 商，须同时为两边 Frattini 商的商模，而两边无共同单因子。故核的像是整个直积。得到的甲板群阶为 $2^{u_i+2f+j}p$，$w$ 恰为二阶，两个交叉帽均为奇数阶。由本节的单分歧点判据，此群实现 $5\pi$。各区间 $[2f+u_i,3f-1+u_i]$ 的起点之差至多为 $f$，覆盖所有 $k\ge2f$。前一推论在 $k=2f-1$ 给出严格大于 $5\pi$ 的值，故阈值精确。对 $p\mid n$，将生成元与 $C_n$ 中的 $1,-1$ 配对，提升后的 $y^p$ 生成 $C_n\to C_p$ 的核，周边仍为二阶。[构造与阈值证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433808504) · [奇倍数提升](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432463831)
 :::
 
+对于一般奇素数 $p$，令 $f=\operatorname{ord}_p(2)$。当 $p-1-2f>\sqrt{8p}$ 时，同一方法给出充分界 $k\ge2f$，适用于 $p$ 的所有奇倍数。[一般素数的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433844461)
+
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
 
 喉道模型用子午射线表示内外两叶。把四元数 $q=w+x\mathbf i+y\mathbf j+z\mathbf k$ 写成坐标 $(w,x,y,z)$，定义实线性算子 $\mathcal{J}(q)=\overline q\mathbf i$。左乘得到的算子 $\mathcal{J}_L(q)=\mathbf i\overline q=(x,w,z,-y)$ 是 $\mathcal J^{-1}$，保范数，行列式同为 $-1$，在子午平面上作用相同。直接展开右乘可得以下恒等式（`手工推导`）。
