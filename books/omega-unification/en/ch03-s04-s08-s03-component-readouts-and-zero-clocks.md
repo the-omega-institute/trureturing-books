@@ -121,6 +121,131 @@ With exact spectral calibration and absolute error at most $\delta$ in each retu
 
 For replication, use the first 10142 positive heights with radius $3\cdot10^{-9}$ in the cosine numerators of $F$ and apply the preceding omitted-mass bound to each numerator. Evaluate $a_q=(4+12g-8f-8f^2)/27$, $b_q=(4+4g-8f^2)/27$ and $a_q-b_q=8(g-f)/27$ directly before enclosing the determinant and $K$. If only this prefix normalized on itself is used to calibrate the $(2,121)$ templates, its inverse gain is below $9.765$. Enclosing the differences between all six prefix and full-spectrum pure probabilities gives an absolute discrepancy below $0.00331$ for each. Nonnegative mixing carries that same bound to each return rate. Using the prefix inverse on full-spectrum data therefore gives weight errors at most $9.765(\delta+0.00331)$. The first term accounts for measurement error and the second for the finite calibration table. [Height table and full-spectrum tail bound](#mirror-quarter-native-zero-clock-three-returns)
 
+**Does the full zero clock preserve the sign of relative transport?** `MODEL`
+Use the [Klein64 reference bit with a shared phase](#thm-ou-klein64-shared-phase-recovery).
+Let $u\in[-1,1]$ be the mean of the route sign $s=\pm1$, the signed visibility of
+the relative transport. Draw the signed zero ordinate $\gamma$ independently of $s$,
+assigning mass $1/((1+\gamma^2)Z)$ to each occurrence, with multiplicity.
+On the critical line, pair conjugate factors in the product for $\xi(1/2+z)$.
+The logarithmic derivative at $z=1$ gives
+
+$$
+Z=\sum_{\gamma}\frac{1}{1+\gamma^2}=\frac{\xi'(3/2)}{\xi(3/2)}.
+$$
+
+At probe time $t$, gain $k$ sets the phase to $kt\gamma$. Write
+$F_k(t)=\mathbb E\cos(kt\gamma)$. The reference-bit Pauli $X$ mean conditional
+on $s,\gamma$ is $s\cos(kt\gamma)$, so the average is $y_k=uF_k(t)$.
+[The book's classical RH input][ou-full-clock-rh]
+
+::: {.proposition #prop-ou-full-clock-transport-sign title="Transport sign and calibration on the full zero clock" status="written-proof" proof="pf-ou-full-clock-transport-sign" source="Issue #6142, comments 7434023840 and 7434047808" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1575"}
+Let $F_k$ be the real cosine moments of a symmetric phase probability law,
+with $F_0=1$. For even $K>0$, set $n=K+1=2q-1$. The normalized Toeplitz Gram
+matrix on indices $0,\ldots,K$ has entries $G_{ab}=F_{|a-b|}$.
+Let $B=u(G-I)$, with zero diagonal and readings $y_{|a-b|}$ off the diagonal.
+If $\widehat u$ is the negative of the median eigenvalue of $B$, then
+
+$$
+\widehat u=u(1-\lambda_q(G)),
+$$
+
+where $\lambda_q$ is counted from the largest eigenvalue. If retaining $j$
+conjugate phase pairs (cosine atoms) leaves mass $\delta$ and $q>2j$, then
+
+$$
+0\le\lambda_q(G)\le\frac{n\delta}{q-2j}.
+$$
+
+For calibration, allow any integer $K\ge1$. If a phase atom has mass at least
+$p\in(0,1]$, then $c=\max_{1\le k\le K}|F_k|$ satisfies the sharp bound
+
+$$
+c\ge\max\!\left(0,\frac{(K+1)p-1}{K}\right).
+$$
+
+If the vector $(F_k)_{k=1}^K$ is known and $c>0$, and each reading has additive
+error of magnitude at most $\varepsilon\ge0$, the minimax absolute error for
+estimating $u\in[-1,1]$ is $\min(1,\varepsilon/c)$.
+:::
+
+::: {.proof #pf-ou-full-clock-transport-sign}
+Subtracting $I$ shifts every eigenvalue of $G$. Multiplication by $u<0$
+reverses their order and leaves the middle index $q$ in place. Thus
+$\widehat u/u=1-\lambda_q(G)$ for either nonzero sign, and the estimate is zero
+when $u=0$.
+
+The conjugate pair at phase $\theta$ contributes
+$\cos((a-b)\theta)=\cos(a\theta)\cos(b\theta)+\sin(a\theta)\sin(b\theta)$.
+This is a sum of two outer products, so it is positive semidefinite and its
+rank is at most two. The retained part has rank at most $2j$. The omitted
+matrix $T$ is positive semidefinite and has $\delta$ on its diagonal, hence
+trace $n\delta$. Rank interlacing gives $\lambda_q(G)\le\lambda_{q-2j}(T)$.
+The latter is bounded by the average of the largest $q-2j$ tail eigenvalues,
+which is at most $n\delta/(q-2j)$. For any countable purely atomic ordinate
+law, fix $j$ and let even $K$ tend to infinity. The bound tends to $2\delta$.
+Then increase $j$ to make $\delta$ arbitrarily small, giving convergence
+uniformly in time. [Full-spectrum reversal and tail bound][ou-full-clock-tail]
+
+Put $n=K+1$ and center the nonnegative Fejér kernel
+$L_n(x)=|\sum_{a=0}^{n-1}e^{iax}|^2/n$ at the atom. Its integral is at least
+$np$ since $L_n(0)=n$. Symmetry makes the Fourier coefficients real.
+Expanding the kernel and applying the triangle inequality bounds its integral
+above by $1+2c\sum_{k=1}^{K}(1-k/n)=1+Kc$. If $p\ge1/n$, put mass $p$ at
+root $1$ and divide the remaining mass equally among the other $n$th roots
+of unity. Each of the first $K$ coefficients is $(np-1)/K$. If $p\le1/n$,
+use the uniform law on all $n$ roots, which makes those coefficients zero.
+Both laws are symmetric under conjugation.
+
+Take a coordinate with $|F_k|=c$. Divide its measured mean by $F_k$ and clip
+to $[-1,1]$ for error at most $\varepsilon/c$. Estimating zero gives error
+at most $1$. Conversely, both $u=\pm m$ with $m=\min(1,\varepsilon/c)$
+admit the same all-zero data. Any estimate must err by at least $m$ for one
+of those values. [Fejér bound and calibration error][ou-clock-calibration]
+:::
+
+`CERT` At $K=4$ and $t=1/8$, the full median $\lambda_3(G)>1.15495$, so the
+exact median estimate reverses the sign of every nonzero $u$. The certificate
+takes the first 10142 positive ordinates and their conjugates, keeping the
+full denominator $Z$. Its first five moments lie within $10^{-5}$ of
+$(99422,-19445,-10809,8489,13036)/10^5$. The corresponding integer Toeplitz
+matrix shifted by $-115500 I$ has leading principal minor signs
+$(+,-,-,+,+,+)$, including the empty minor. Two sign changes give two negative
+eigenvalues, placing the rescaled approximate median above $1.155$. Each
+absolute row error sum is less than $5\cdot10^{-5}$, which bounds the eigenvalue
+error. Adding the omitted positive semidefinite terms can only raise the median.
+[Full-spectrum reversal certificate][ou-full-clock-tail]
+
+`CERT` At $t=4/25$ the same retained part has median below $0.85005$. Adding
+the trace of the omitted matrix still gives less than $0.88$, bounding the
+full median from above. Split $[1/8,4/25]$ into 32 intervals and enclose the
+retained first cosine moment on each. Adding the omitted mass gives an upper
+bound below $-0.13$ on every interval. The finite total mass gives uniform
+convergence of the cosine sums, so the median is continuous in $t$. At some
+interior time, therefore, $\lambda_3(G)=1$ and the median estimate is zero for
+every $u$, while the first gain still has $F_1<-0.13$.
+[Numerical certificate for the vanishing median][ou-clock-blind]
+
+`CERT` The tail bound gives two sufficient gain counts that hold at every
+time. With $K=198$ and $j=15$, the median satisfies $\lambda_q(G)<0.998226$,
+preserving the noiseless sign. With $K=40{,}568$ and $j=4{,}307$,
+$\lambda_q(G)<0.038174$, giving relative bias below $0.038174$ for nonzero
+visibility. [Full-spectrum tail certificate][ou-full-clock-tail]
+
+Known $F_k(t)$ allow the sign and magnitude of visibility to be recovered by
+calibrated division. For example, a reference preparation with known $u=1$
+at the same $t$ calibrates the coefficients. The first positive ordinate
+alone has probability mass greater than $0.10794876$. Coincident phases can
+only increase its atom's mass. The Fejér bound then gives at least one of
+the first nine gains with $|F_k(t)|>0.00883196$ at every time. The bit readings
+estimate the signed visibility of relative transport. Comparing the proper
+times of the two routes requires a clock comparison.
+[First-ordinate mass and nine-gain calibration][ou-clock-calibration]
+
+[ou-full-clock-rh]: ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh
+[ou-full-clock-tail]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434023840
+[ou-clock-calibration]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434047808
+[ou-clock-blind]: https://github.com/the-omega-institute/trureturing-requests/issues/1575#issuecomment-7434113379
+
 <a id="mirror-native-bridge-signed-revival"></a>
 
 **Can the endpoint distinguish two evolutions that agree on every sequence of component records?** `MODEL` Compare two actions on the [24 signed stations](#mirror-quarter-native-bridge-observation). The bilateral gate $Vx=\bar Hx\bar H$ satisfies $V^3=I$. Left multiplication $Sx=Hx$ satisfies $S^3=P$, where $P|x\rangle=|-x\rangle$ interchanges antipodes. Both advance the component label by one. For $Z=V,S$ choose the Hamiltonian $aA+b(Z+Z^{-1})$. Start within one component and initially allow only projective component readings.
