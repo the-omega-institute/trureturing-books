@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "aef70aee3cae61b5be270f07b5c4fcf7405f671e",
-  "pinned_at": "2026-12-05T11:00:31Z",
+  "commit": "4730ff7d2b0e04899c2877009c4384608ef538c1",
+  "pinned_at": "2026-12-05T13:13:33Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2633,14 +2633,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:3757ce1ac1013ad5e496c660fe2f0292d59de31db92f9de0305c4de16bed708e",
-      "line": 773,
-      "signature": "theorem threeGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:e7f2a7662f56048e82d2ed74cbb0dadac911a371e57748192c2ca371209eef4d",
+      "line": 731,
+      "signature": "theorem threeGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold",
@@ -2659,14 +2654,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapFixedTail",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanTwoGapFixedTail.twoGapSplitting_fixedTail_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:a95fc1794d7708e67e9b085715043e06a1ca8cb6054bc4e44658c0f155c98b32",
-      "line": 481,
-      "signature": "theorem twoGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:090dd761d919c19eb2edea75823dea3009bf8929b4c9248d48c559b396d6fe78",
+      "line": 493,
+      "signature": "theorem twoGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting.twoGapSplitting_critical_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting",
@@ -20682,6 +20672,45 @@
       "statement_id": "sha256:4f9c3487d537ac519dfeba9a0d99ac5a712f0bf781b227fe3961f2b664c1a157",
       "line": 226,
       "signature": "theorem realizable_iff (n : ℕ) : (∃ a b c d : Fin n → ℚ, hasUnitGram a b c d) ↔ 7 ≤ n"
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceNumerator.coherence_numerator_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceNumerator",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64CoherenceNumerator.coherence_numerator_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5abe73edb14d9f9cf4cd61568be44ceb389d2b493d207e635f5c5e80d2b2cab8",
+      "line": 402,
+      "signature": "theorem coherence_numerator_iff (r : ℚ) (n p q : ℕ) (hp : 0 < p) (hq : 0 < q) (cop : p.Coprime q) (effective : r^(n+1) = (p:ℚ)/q) (strict : Bool) (B : ℕ) (a : ℤ) : let k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_horizontal_tips_sharp": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64CoherenceResolution.physical_horizontal_tips_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:17a7552aed297d2e59aa8ade96ebe1b83f58c02548796cace2ae6bb5e168cf22",
+      "line": 140,
+      "signature": "theorem physical_horizontal_tips_sharp (H : ℕ) (hH : 0 < H) : let m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_output_resolution": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64CoherenceResolution.physical_output_resolution",
+      "kind": "theorem",
+      "statement_id": "sha256:17a7552aed297d2e59aa8ade96ebe1b83f58c02548796cace2ae6bb5e168cf22",
+      "line": 96,
+      "signature": "theorem physical_output_resolution (r : ℚ) (n : ℕ) : let m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64MatrixEntryHeight.exact_height": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64MatrixEntryHeight",

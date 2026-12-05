@@ -345,14 +345,26 @@ $$
 对每个非负整数 $H$，$H\rho$ 的全部条目均为整数，当且仅当 $M$ 整除 $H$。这也包括 $H=0$。
 :::
 
+::: {.theorem #thm-ch39-klein64-coherence-resolution title="矩阵高度能分辨的水平相干" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_output_resolution"}
+从有理半正定、迹为一的输入出发，让双层通道作用 $n+1$ 次，设有效保留率 $m=r^{n+1}>0$。高度上限 $H$ 为正整数。设正整数 $M\le H$ 能清除输出矩阵 $\rho$ 的全部条目分母。若 $Hm\le8$，则输出具有坐标 $(X,Z)$，满足 $(X/m)^2+Z^2\le1$。当 $Hm<8$ 时，$X=0$。若 $X\ne0$，则 $Hm=8$，$(X,Z)=(\pm m,0)$ 且 $M=H$。此时 $8\mid H$，$H$ 是最小正清分母，对每个非负整数 $K$，$K\rho$ 的全部条目为整数当且仅当 $H\mid K$。
+:::
+
+::: {.corollary #cor-ch39-klein64-coherence-sharp-tips title="阈值处可达的两个端点" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_horizontal_tips_sharp"}
+给定正整数 $H$，取保留率 $m=8/H$。对两个符号分别取 $X=\pm m$。输出 $(X,0)$ 能由有理半正定、迹为一的输入经一步达到，且最小正清分母恰为 $H$，当且仅当 $8\mid H$。
+:::
+
+矩阵有一个条目为 $X/8$。若 $X\ne0$，则 $MX/8$ 是非零整数，故 $8\le M|X|\le Hm$。例如 $m=1/3$ 时，高度上限 $H=12$ 只容许 $X=0$。上限提高到 $24$ 时，两个端点 $(\pm1/3,0)$ 都能达到，且最小正清分母均为 $24$。
+
 矩阵条目的最小共同分母也给相干条目定了整数尺度。固定保留率后，可以问哪些相干整数能在某个矩阵高度上出现。
 
-::: {.theorem #thm-ch39-klein64-coherence-numerator title="两坐标纯制备的相干整数" status="written-proof" proof="pf-ch39-klein64-coherence-numerator" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/2a252722ff677356e17167e3e37e23832239c72e" source="Coherence and first matrix height at retention p/q, Exact entries and Local congruences" request="https://github.com/the-omega-institute/trureturing-requests/issues/1608"}
+::: {.theorem #thm-ch39-klein64-coherence-numerator title="两坐标纯制备的相干整数" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceNumerator.coherence_numerator_iff"}
 固定既约保留率 $m=p/q\in(0,1]$。令 $B$ 为 $p$ 中素数 $2$ 及所有模 $4$ 余 $3$ 的素数的完整幂次之积，空积为 $1$。给定整数 $k\ge0$，存在每层用两个有理坐标纯制备的输出 $(X,Z)$，其原 $8\times8$ 矩阵的最小条目分母 $M$ 满足 $k=|MX|/8$，当且仅当 $B\mid k$。开椭圆和闭椭圆中的判据相同。特别地，$k=0$ 总能实现，最小的正相干整数为 $B$。
+
+两层的制备行支撑在同一对固定载荷轴上，在其余两轴上的坐标均为零。固定正整数深度 $n$ 和有理数 $r$ 使 $r^n=m$。对每个整数 $a$ 和每个自然数 $H$，在所选椭圆中存在上述输出，满足 $M>H$ 且 $MX/8=a$，当且仅当 $-1$ 在模 $(p/\gcd(p,|a|))^2$ 下有平方根。这也等价于 $B\mid |a|$。
 :::
 
 ::: {.proof #pf-ch39-klein64-coherence-numerator}
-三个条目类型为 $(1+Z)/8$、$(1-Z)/8$ 和 $X/8$。乘以 $M$，前两项得非负整数 $s,t$，第三项的绝对值为 $k$。于是 $d=s+t=M/4$，$Z=(s-t)/d$，$|X|=2k/d$。由 [@prop-ch39-klein64-payload-multiplicity]，两坐标纯制备等价于 $1-(qX/p)^2-Z^2=w^2$，其中 $w$ 为有理数。令 $C=pdw/2$，代入即得
+三个条目类型为 $(1+Z)/8$、$(1-Z)/8$ 和 $X/8$。乘以 $M$，前两项得非负整数 $s,t$，第三项的绝对值为 $k$。于是 $d=s+t=M/4$，$Z=(s-t)/d$，$|X|=2k/d$。由 给 $C$ 加上 $BP^2$ 的正整数倍保留两条同余式，并能使 $M=4(1+t)$ 超过任意给定的下界。改变 $X$ 的符号就能实现负分子。 [@prop-ch39-klein64-payload-multiplicity]，两坐标纯制备等价于 $1-(qX/p)^2-Z^2=w^2$，其中 $w$ 为有理数。令 $C=pdw/2$，代入即得
 
 $$
 (kq)^2+C^2=p^2st.
