@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "d1e5630aaeea46c9a5c91e8d7cf5de05f2def4a5",
-  "pinned_at": "2026-12-05T10:10:30Z",
+  "pinned_at": "2026-12-05T10:23:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2610,6 +2610,19 @@
       "statement_id": "sha256:6a53d2af8eb73037ddc6780d89c6b18f5ea2dae8583fe8255eb42c6374c58998",
       "line": 409,
       "signature": "theorem three_node_threshold_scale (k : ℕ) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:8cee3dcb5c08dafe8c22f5a21cc565f23164cf53b6988d2dd3e65cb763fabe9c",
+      "line": 750,
+      "signature": "theorem threeGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
