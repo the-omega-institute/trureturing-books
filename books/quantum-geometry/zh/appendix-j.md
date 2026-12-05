@@ -89,6 +89,28 @@ $$
 给定 $\gamma$，置 $x=e_1$、$y=(\sqrt\gamma,\sqrt{(1-\gamma)/3},\sqrt{(1-\gamma)/3},\sqrt{(1-\gamma)/3})^T$。对 $l=x,y$ 均有 $\|Pl\|^2\le3/4$。取沿 $Pl$ 的单位向量 $z$，若 $Pl=0$ 则取 $u^\perp$ 中任一单位向量。使用主块 $A_l=(uu^*+hzz^*)/\sqrt{1+h^2}$。其对角平方和为 $(1/4+h/2+h^2\sum|z_i|^4)/(1+h^2)$，故可取 $h=2e+O(e^2)$ 达到给定超额 $e$，误差对所有 $z$ 一致。以所得主块作 $A,B$，令 $C=txy^*$，取 $t^2=1/[(x^*A^+x)(y^*B^+y)]$，其中 $+$ 表示摩尔–彭若斯广义逆。整体分块矩阵为半正定。每个广义逆因子至多为 $(3/4+O(h))/h$，故 $c=t^2\ge(64/9-o(1))e_Ae_B$，对所有 $\gamma$ 一致。实际同角份额恰为 $\gamma$，缩小 $t$ 即可得到每个更小的正 $c$。[完整推导与锐常数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439512963)
 :::
 
+::: {.corollary #cor-klein64-near-uniform-matching-window title="给定跨侧同角份额时的最大粗粒余弦" status="written-proof" proof="pf-klein64-near-uniform-matching-window" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439512963" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+设 $\alpha=1/4+e_A,\ \beta=1/4+e_B$，两侧超额均为充分小的正数。固定同角份额 $\gamma$ 时，可实现的正粗粒余弦组成区间 $(0,c_{\max}]$。下表的比较常数对两侧超额以及 $\gamma$ 一致。
+
+| 跨侧同角份额 | 最大粗粒余弦 |
+|---|---|
+| $\gamma=1/4$ | $c_{\max}=1$ |
+| $0\le\gamma\le1/2,\ \delta=\lvert\gamma-1/4\rvert>0$ | $c_{\max}\asymp\min\{1,\sqrt{e_Ae_B}/\delta,\min(e_A,e_B)/\delta^2\}$ |
+| $1/2\le\gamma\le1,\ g=\gamma-1/2$ | $c_{\max}\asymp e_Ae_B/(e_A+e_B+g^2)$ |
+
+例如，当 $e_A=e_B=e$ 且 $\gamma=1/2+g$ 时，若 $g=O(\sqrt e)$，最大余弦与 $e$ 同阶；若 $g/\sqrt e$ 趋于无穷，则与 $e^2/g^2$ 同阶。
+:::
+
+::: {.proof #pf-klein64-near-uniform-matching-window}
+用 $\Delta C$ 表示跨块的对角线，沿用上段证明的 $u,P,P_A,P_B$。$A$ 的首单位特征向量 $a$ 各项模方均为 $1/4+O(\sqrt{e_A})$。由收缩分解，$P_A C$ 的弗罗贝尼乌斯范数为 $O(\sqrt{e_A})$。将 $C$ 拆成 $aa^* C+P_A C$，比较对角平方和与整体平方和的四分之一，得 $|\gamma-1/4|\sqrt c=O(\sqrt{e_A})$，另一侧同理。再在格拉姆表示中将两组四个列外积分别中心化，柯西不等式给出 $c|\gamma-1/4|\le\sqrt{e_Ae_B}$。
+
+当 $\gamma\ge1/2$ 时，两侧分别给出 $c=O(\min(e_A,e_B))$。在弗罗贝尼乌斯内积下，取对角线的映射限制到 $P Z P=0$ 上的算子范数为 $1/\sqrt2$。该映射乘其伴随在四个对角坐标上的矩阵为 $I/2-J/16$，其中 $J$ 为全一矩阵。两侧独立调整相位后，$P_A,P_B$ 与 $P$ 的差分别为 $O(\sqrt{e_A}),O(\sqrt{e_B})$。由上一证明，两侧尾投影夹出的块范数为 $O(\sqrt{e_Ae_B})$，故 $(\sqrt\gamma-1/\sqrt2)\sqrt c=O(\sqrt{e_Ae_B}+(\sqrt{e_A}+\sqrt{e_B})\sqrt c)$。用单侧界吸收末项，即得 $g>0$ 时的上界。
+
+为实现相应数量级，置 $Q=uu^*$，使用主块 $(Q+h_jP)/\sqrt{1+3h_j^2}$，取 $h_j=2e_j/3+O(e_j^2)$ 达到给定份额。对弗罗贝尼乌斯范数为一的 $Z$，令 $C=Z/\|A^{-1/2}ZB^{-1/2}\|_{\rm op}$ 即使整体半正定。在上半区，令 $D=\operatorname{diag}(3,-1,-1,-1)/\sqrt{12}$、$T=\sqrt2(D-PDP)$、$S=\sqrt2PDP$。$T,S$ 相互正交、范数为一且对角线相同。取 $Z=(T+vS)/\sqrt{1+v^2}$，其中 $0\le v\le1$ 且 $v/(1+v^2)=g$。它的对角平方和恰为 $\gamma$，分母逆缩放算子的范数为 $O(h_A^{-1/2}+h_B^{-1/2}+v/\sqrt{h_Ah_B})$，且 $v\le2g$。
+
+在下半区，取实单位向量 $l\perp u$，用 $Z=tQ+xlu^*\pm yul^*$，其中 $t^2+x^2+y^2=1,\ xy=2\delta$。对角平方和恰为 $1/4\pm\delta$。可设 $h_A\le h_B$，并记 $r=\sqrt{h_A/h_B}$。若 $2\delta(r+1/r)\le1$，取 $x^2=2\delta r,\ y^2=2\delta/r$。否则取 $t=0,\ x\le y$，则 $x^2\le8\delta^2,\ r\le4\delta$。这两种情形的分母算子范数平方均为 $O(1+x^2/h_A+y^2/h_B)$。当 $\gamma=1/4$ 时，在均匀布居上分别加 $\sqrt{e_A}l_1,\sqrt{e_B}l_2$，其中 $l_1,l_2$ 是两个分量和为零的正交实单位向量。这两组布居可由纯态实现，内积为 $1/4$。按比例缩小跨块可保持 $\gamma$ 并实现每个更小的正余弦，紧致性给出最大值。[全区一致的上下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439512963)
+:::
+
 ::: {.theorem #thm-klein64-pure-corner-overlap title="六类地址质量的完整纯态判据" status="written-proof" proof="pf-klein64-pure-corner-overlap" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438182847" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
 对上一定理中均为正的三组质量 $x,y,z$，纯态能实现六类质量，当且仅当 $z=2\sqrt{xy}$ 且跨侧事件中角标相同的比例 $\gamma$ 落入下表。两侧各自四个条件角标概率的平方和为 $\alpha,\beta$，可交换两侧使 $1/4\le\alpha\le\beta\le1$。令 $r=\sqrt{\alpha-1/4}$、$s=\sqrt{\beta-1/4}$、$L=1/4-rs$、$U=1/4+rs$，并对 $t\ge1/2$ 记 $m(t)=(1+\sqrt{2t-1})/2$。
 
