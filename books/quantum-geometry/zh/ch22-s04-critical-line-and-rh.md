@@ -616,11 +616,11 @@ $$
 ::: {.remark #rem-robin-criterion-literature title="罗宾判据"}
 **罗宾判据（G. Robin，1984）。** 正向蕴含由 [@thm-robin-of-rh] 给出，反向蕴含由上文的对称性与 [@thm-off-line-zero-robin-violation] 手工推出。将冻结的 [@conj-riemann-hypothesis] 代入正向蕴含，再除以 $n$，即得到每个 $n>5040$ 上的原不等式 $\sigma(n)/n < e^\gamma\ln\ln n$。
 
-**只取最小公倍数发生变化的端点（手工推导）。** 写 $R(N)=e^\gamma\ln\ln N-\sigma(N)/N$。取素数幂 $q=p^a\ge11$，其中 $p$ 为素数，$a$ 为正整数，令 $L_q=\operatorname{lcm}(1,\ldots,q)$。这些端点从 $L_{11}=27720>5040$ 开始。对 $L_q$，只要能被 $64$ 整除且商仍大于 $5040$，就除以 $64$。写所得分解为 $L_q=64^{j_q}b_q$。在这段零号门路径上，哪一帧最接近违反罗宾不等式？最低点总在最后一帧：
+**最大素因子可以有多小？** 固定原胞前缀和一个算术标号。第 $t$ 层中，令 $N_\lambda(t)$ 计数满足 $P^+(q)\le\lambda\ln q$ 且有某个合法端点 $64^kq>5040$、$k\ge0$ 使 $R(64^kq)\le0$ 的父址 $q$，其中 $P^+(q)$ 是最大素因子。若 RH 为真，计数恒为零。若 RH 为假，记 $\Theta$ 为 ζ 函数非平凡零点实部的上确界。当 $0<\lambda<1$ 时，从某层起计数为零。当 $\lambda=1$ 时，指数 $\limsup_{t\to\infty}\ln(1+\ln(1+N_\lambda(t)))/\ln t$ 恰为 $\Theta$，而每个固定 $\lambda>1$ 都给出 $(1+\Theta)/2$。只数父址本身已严格违反不等式，即 $q>5040$ 且 $R(q)<0$，三档结论仍成立。[临界比例的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437833116)
 
-$$
-M_q=\min_{0\le k\le j_q}R(64^k b_q)=R(L_q).
-$$
+给出父址 $q$ 和二进制帧数 $k$ 后，可直接用宽度至多 $2^{-p}$ 的有理区间包围合法端点的 $R(64^kq)$，无需展开该整数。记 $b,\ell$ 分别为 $q,k+1$ 的位数。若给出奇部的完整素因数分解，验证分解和计算区间共需 $\operatorname{poly}(b+\ell+p)$ 次位运算。没有分解时，试除给出 $\operatorname{poly}(b+\ell+2^p)$ 的界，对每个固定精度仍为多项式。区间上端严格小于零时，$(q,k)$ 就给出可独立核验的负见证。[压缩端点的误差与复杂度](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437790341)
+
+**只取最小公倍数发生变化的端点（手工推导）。** 写 $R(N)=e^\gamma\ln\ln N-\sigma(N)/N$。取素数幂 $q=p^a\ge11$，其中 $p$ 为素数，$a$ 为正整数，令 $L_q=\operatorname{lcm}(1,\ldots,q)$。这些端点从 $L_{11}=27720>5040$ 开始。对 $L_q$，只要能被 $64$ 整除且商仍大于 $5040$，就除以 $64$。写所得分解为 $L_q=64^{j_q}b_q$。在这段零号门路径上，哪一帧最接近违反罗宾不等式？最低点总在最后一帧 $M_q=\min_{0\le k\le j_q}R(64^k b_q)=R(L_q)$。
 
 若 $q<64$，则 $64\nmid L_q$，整段只有端点。若路径有最后一步 $L_q/64\to L_q$，必有 $q\ge64$。写 $L_q=2^a m$，其中 $m$ 为奇数，则 $2^a\le q$。由 [@ex-robin-5040-threshold] 的增量公式，这一步的除数比增加 $B=63D(m)/2^a\ge63/q$，其中 $D(m)=\sigma(m)/m$。
 
