@@ -391,6 +391,24 @@ $$
 五份输入时，取多项式对 $K=(A,zB,B,zA)$。在这些算子上用正半定系数矩阵 $C$ 构造分支 $\sum_{ab}C_{ab}K_a(\cdot)K_b^*$。$8C$ 的对角为 $(3,3,5,5)$，仅首两个指标间的两个非对角元为二，其余非对角元为零。以单项式系数计算成功效应，六个对角元为 $1,5,10,10,5,1$；仅有的候选交叉项 $(0,4),(1,5)$ 及其反向的系数均为 $(3+5-4\cdot2)/8=0$。除去归一化 Dicke 基底的二项式因子后，效应就是恒等。所有非零 Kraus 输出都位于指定对跖射线上，所以成功率为一。可把对称空间的正交补送往一个固定态，以延拓到全输入空间；多余副本可以丢弃。最后，反向球面等距 $g$ 是对跖映射与旋转 $-g$ 的复合，后者由单比特幺正实现。[四份副本的最优界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428398648) · [五份副本的信道](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428422758)
 :::
 
+五份副本足以精确翻转八个顶点。制备方向落在两个顶点之间时，同一台装置会输出什么？以下用沿实际输入方向测到自旋的概率衡量翻面误差。
+
+::: {.theorem #thm-klein64-cube-fidelity title="五副本立方体翻面的保真度" status="written-proof" proof="pf-klein64-cube-fidelity" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Fidelity of the five-copy cube antipode" request="https://github.com/the-omega-institute/trureturing-requests/issues/1525"}
+八个顶点上的精确翻面唯一确定保迹量子信道 $\Phi$ 在五副本对称子空间上的作用。取立方体的面法线为坐标轴，令纯态 $\rho$ 的单位 Bloch 向量为 $(X,Y,Z)$，记 $e_2=X^2Y^2+Y^2Z^2+Z^2X^2$、$e_3=X^2Y^2Z^2$。给定五份相同的 $\rho$，输出与实际输入的对跖态之间的保真度为 $1-L$，其中
+$$
+L=\operatorname{tr}\bigl(\rho\,\Phi(\rho^{\otimes5})\bigr)=\frac{3-7e_2-18e_3}{8}.
+$$
+顶点方向保真度为一，面法线方向取最小值 $5/8$。在球面上均匀取向时，平均保真度为 $23/28$。若制备方向离某个顶点的球面角为 $\theta$ 弧度，则 $L=(13/12)\theta^2+O(\theta^3)$，各切向的二阶系数相同。
+:::
+
+::: {.proof #pf-klein64-cube-fidelity}
+沿用上一定理的多项式对。在两个圆上将 $uQ+zP$ 分别模 $z^4-u^2$ 化简，四个余数系数使用互不相交的未知量。常数项含 $u q_0+u^2p_3$，第 $j$ 项含 $u q_j+p_{j-1}$（$1\le j\le3$），故两个 $u$ 值在每组给出两个独立约束。十二个系数留下四维解空间，其基为 $K=(A,zB,B,zA)$。以 $k_{ati}$ 表示 $(K_a)_t$ 中 $z^i$ 的系数，下标从零起。保迹条件在单项式基中的系数矩阵为 $M_{6i+j,4a+b}=\sum_{t=0}^1 k_{ati}k_{btj}$（交换系数矩阵的两指标等于转置）。取行 $0$ 至 $11$ 及 $13,14,21,22$，对应的十六阶行列式为 $2^{32}$。故保迹条件唯一确定基中各对 Kraus 算子的系数。
+
+立方体的每个旋转都把八个输入输出对置换回自身。由唯一性，$L$ 在这些旋转下不变。将 $\rho=(I+X\sigma_x+Y\sigma_y+Z\sigma_z)/2$ 代入迹式，得到次数至多六的多项式，可先在旋转群上取平均。同时改变两个坐标的符号，说明单项式的三个指数同为偶数或同为奇数。全奇部分为 $XYZ$ 乘以三个平方量的交错多项式，后者可被三个平方差的乘积整除，总次数至少九。全偶部分是平方量的对称多项式；它们的和为一，故 $L$ 属于 $1,e_2,e_3$ 的线性张成。面法线（$z=0$）、棱中点方向（$z=1$）、顶点给出 $L=3/8,5/32,0$。在 $z=1$ 处，四个多项式输出与 $(1,1)$ 的内积都是 $-2$。代入上一定理的系数矩阵并归一化，即得 $4(20/8)/2^6=5/32$。三值确定上式。
+
+极值由 $0\le e_2\le1/3$、$0\le e_3\le1/27$ 得到。均匀球面上的矩为 $\mathbb E[X^2Y^2]=1/15$、$\mathbb E[X^2Y^2Z^2]=1/105$。最后写 $d_i=n_i^2-1/3$，其中 $n=(X,Y,Z)$。利用 $\sum_i d_i=0$ 展开得 $L=(13/16)\sum_i d_i^2-(9/4)d_1d_2d_3$。设 $n=v\cos\theta+t\sin\theta$，其中 $v$ 为顶点，$t$ 为单位切向量。由 $v_i^2=1/3$ 得 $\sum_i d_i^2=(4/3)\theta^2+O(\theta^3)$。[唯一性证书与制备误差证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428705188)
+:::
+
 ::: {.proposition #prop-klein64-octant-invariant-frames title="标架重标号下的十二个闭合帧" status="written-proof" proof="pf-klein64-octant-invariant-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7425268036" request="https://github.com/the-omega-institute/trureturing-requests/issues/1491"}
 在这两组各四个带标号的槽上，取实对称、迹为一的半正定密度矩阵。要求它在上述同时置换下不变。将非对角项乘以 $c$，再将矩阵平方并除以平方的迹，这一拍封闭在五维状态空间中。保留率 $c=1/2$ 时恰有十二个闭合帧，矩阵元全部有理。
 :::
