@@ -170,6 +170,22 @@ $$
 
 `ARGUED` 对中心泊松分布，设 $t\to0$ 时 $1-\Re F(t)\sim c|t|\log(1/|t|)$。以 $d_i$ 记原表时刻 $x_i$ 上的有符号差系数，则 $\sum_i d_i=0$ 且 $-\sum_{i,j}d_i d_j|x_i-x_j|=12$。按有限个时间差展开，$\varepsilon\downarrow0$ 时的泊松加权均方差为 $12c\varepsilon\log(1/\varepsilon)(1+o(1))$。这里两张时间表展示了读数的歧义，计算只需指定六个标记时刻。[Bloom 的六点例](https://www.sciencedirect.com/science/article/pii/0097316577900139) · [泊松时钟的短时延展开](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
 
+### 整条记录共用一个旋量符号，原点至少要占多少次曝光？ {#ou-common-lift-origin-attention}
+
+`MODEL` 比较一步直达与两段正交路线时，保留起点、接点和终点的读数。设每次比较共用一枚带号零点 $\gamma$，标定后的相对相位依次为 $0,y,2y$，其中 $y=s\gamma$，$s$ 是相邻读数的相对钟差。三次曝光的权重为 $a,b,c$，非负且和为一。观察者可为整条记录选一次正负号。令 $A(y)=a+b\cos y+c\cos(2y)$，固定正号的加权平方弦距为 $2(1-A)$，选较好符号后的弦距平方为 $2(1-|A|)$。因此要让固定正号始终最优，恰需每个相位上都有 $A(y)\ge0$。在 $y=2\pi/3$，两次非零相位的余弦都是 $-1/2$，所以 $a\ge1/3$。取 $(a,b,c)=(1/3,4/9,2/9)$，得 $A(y)=(1+2\cos y)^2/9$，这个下界可以达到。
+
+::: {.proposition #prop-ou-common-lift-origin title="等距记录的最小原点权重" status="written-proof" proof="pf-ou-common-lift-origin" source="Omega Unification §3.4, common lift on an equally timed record" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1556"}
+令 $n\ge1$，令 $a_0,\ldots,a_n\ge0$ 的和为一。如果 $A(y)=\sum_{k=0}^n a_k\cos(ky)$ 在实轴上非负，则 $a_0\ge 1/(n+1)$。等号成立当且仅当 $a_k=2(n+1-k)/(n+1)^2$ 对 $1\le k\le n$ 成立，且 $a_0=1/(n+1)$。
+:::
+
+::: {.proof #pf-ou-common-lift-origin}
+在 $n+1$ 个等分相位 $2\pi j/(n+1)$ 上取平均。所有非常数谐波的平均值为零，故平均值为 $a_0$。零相位处的值是一，其余值非负，即得下界。若取等，其余 $n$ 点都是极小值，函数值与导数都为零。把 $A$ 写作 $z=e^{iy}$ 的洛朗多项式并乘以 $z^n$，得到次数至多 $2n$ 的多项式，在每个非平凡的 $(n+1)$ 次单位根处至少有二重根。它在 $z=1$ 的值为一，这就唯一确定了它。展开 $\left|(1+e^{iy}+\cdots+e^{iny})/(n+1)\right|^2$ 得到所列权重，并验证非负性。
+:::
+
+如何用 §38.18 的 64 个门地址安排八次曝光？把每侧三位地址按同一位序读成 $i,j\in\{0,\ldots,7\}$。令每个有序门地址各用一次，规定它读取第 $|i-j|$ 个时刻。八个时刻分别收到 $(8,14,12,10,8,6,4,2)$ 个地址，恰好达到 $a_0=8/64$。把地址差转换成曝光时刻是这里选用的时钟标定。同一个费耶尔核也出现在第三章的芒戈尔特正性判据中。[费耶尔间隙判据](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap)
+
+完整的居中泊松零点钟还能检验符号是否真的有用。如果 $A$ 在某个开区间为负，则固定正号产生的额外平均损失为 $4\mathbb E\max(0,-A(s\gamma))$。对每个固定 $s\ne0$，本节的兰道估计使各非零整数次谐波 $e^{ims\gamma}$ 的零点计数平均趋于零。由外尔判据，相位 $s\gamma$ 模 $2\pi$ 等分布；必有正权零点落入该区间，所以额外损失严格为正。有限零点表则可在一整段短钟差上只读到原点附近的正值。[兰道估计](#periodic-ou-projective-periodic-harmonics)
+
 ## G.4.2 从单一相位轴到任意标架旋转 {#periodic-ou-periodic-so3-extension}
 
 只比较一次与两次的读者可从[原生门字与恒速钟](#periodic-ou-native-orthogonal-turn-clock)入手，再用[旋量球上的直角判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)检验具体输入。若两条腿由不同观察者选轴，可查[轴分布的输运成本](#periodic-ou-axis-law-transport)。

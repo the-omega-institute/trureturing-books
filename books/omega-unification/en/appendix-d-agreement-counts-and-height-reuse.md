@@ -590,7 +590,28 @@ Write $X=\operatorname{Re}(a_1z)$ and $Y=\operatorname{Re}(a_2z^2)$. Modulating 
 For attainment, it suffices to test the twelve lattice patterns with gaps one or two in which every unit gap has a unit neighbor. The positive vectors above certify the consecutive and doubled-gap patterns. Each of the ten mixed patterns has positive integer weights satisfying $Mv\le v$ at the common rational upper bounds $(1/8,14/25)$, with section $I-M$. Decreasing the two band magnitudes to $(x,r)$ preserves all the row inequalities. Gap reduction then gives positivity at every real six-probe tuple. The full proof is checked by the Lean kernel.
 :::
 
-The six-probe floor is negative. A stationary determinantal point process still requires spectral occupation in $[0,1]$ almost everywhere and local trace class.
+**Seven probes.** The same two lattice sections still determine the floor. Testing attainment now involves nineteen mixed gap patterns.
+
+::: {.theorem #thm-ou-appa-five-band-seven-probe-sharp-symbol title="The sharp five-band symbol floor at seven probes" lean="D5/S3/Analytic/MomentMinors/FiveBandSevenProbeSharpSymbol.sharp_seven_probe_symbol_floor"}
+Use the normalized five-band kernel with a square-integrable generator of positive norm, supported almost everywhere on an interval of width $w<L$. These hypotheses imply $L>0$. Suppose the Gram matrix is positive semidefinite at every real seven-probe tuple, including repeated probes. Set $r=1/(2\cos(\pi/8))$, the root of $2r^4-4r^2+1=0$ in $(5411/10000,5412/10000)$. Take $x\in(93/1000,47/500)$ satisfying
+$$
+(1-r-r^2)(1-2r^2)-(4+5r+4r^2)x^2+2x^4=0.
+$$
+This is the largest real $x'$ for which the consecutive seven-site section with $a_1=-x'$ and $a_2=-r$ is positive semidefinite. For every $|z|=1$, $S(z)\ge 1-2(x+r)$. For each fixed generator and period, $a_1=-x$ and $a_2=-r$ pass every seven-probe test and attain equality at $z=1$.
+:::
+
+::: {.proof}
+The doubled section saturates at $-r$ on the positive vector $(r^2,r,1-r^2,2r(1-r^2),1-r^2,r,r^2)$. Testing with this vector at the corresponding phase gives $\operatorname{Re}(a_2z^2)+r\ge0$. The consecutive section saturates on $(p,q,s,1,s,q,p)$. With $d=1-r-r^2-(2+r)x^2$, its coordinates are
+$$
+q=\frac{r(1-r-r^2)+(1+r)x^2}{d},\qquad
+s=\frac{(1-x^2)x+(1+r)xr}{d},\qquad p=xq+rs.
+$$
+The consecutive test gives a linear inequality in $\operatorname{Re}(a_1z)+x$ and $\operatorname{Re}(a_2z^2)+r$, weighted by $2pq+2qs+2s$ and $2ps+2q+s^2$, respectively. Rational bounds on $p,q,s$ give a first weight at least as large as the second. Adding the difference times $\operatorname{Re}(a_2z^2)+r$ gives the bound on $S(z)$.
+
+Gap reduction leaves 21 lattice patterns. The two saturated vectors certify the consecutive and doubled sections. Each mixed section has positive integer weights satisfying $Mv\le v$ at $x=47/500$ and $r=271/500$, where $I-M$ is the section. Entrywise monotonicity preserves the inequalities at the attaining pair, and the gap reduction gives positivity at all real seven-probe tuples.
+:::
+
+The six- and seven-probe floors are negative. A stationary determinantal point process still requires spectral occupation in $[0,1]$ almost everywhere and local trace class.
 
 **Error bounds with compact support (NUM).** Truncate at $|p|\le R_N=128N(N+1)$, then normalize and center each occupation. For $|p|\ge R_N$ the first $N$ uniform-convolution factors in $\widehat u$ have modulus at most $1/6$ each. Summing the resulting bounds over successive tail intervals controls the discarded mass and second moment. The mass controls the Gram entries, and both bounds control $D$ through the coalescence formula and bound the phase shift due to centering. At $N=48$ ($R_N=301056$), rational bounds give two- and three-point discrepancies below $10^{-20}$ for every probe tuple and a discrepancy in $D$ below $10^{-10}$ at every lag. The centered kernels still differ by more than $1/4$ at $L$. As $N$ increases, the three input discrepancies tend to zero while the coherent gap stays bounded away from zero. Compact support for each occupation, with no common bound on support size, therefore gives no uniform inverse error bound tending to zero with the input error. These are constructed occupations. Chapter 3 gives Montgomery's own near-origin benchmark for the zero-pair statistic. [Chapter 3 occupation model](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Three-band construction, tail bounds and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 

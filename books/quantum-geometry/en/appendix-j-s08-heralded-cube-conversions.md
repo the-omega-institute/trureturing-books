@@ -166,3 +166,55 @@ $$
 $$
 [Optimal fixed reference and joint measurement](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431033137)
 :::
+
+## Can wrong reports still certify eight-qubit entanglement?
+
+Use seven identical cube-vertex signals and eight fixed reference qubits, all subject to one unknown rotation. Choose the vertex uniformly and independently of the reference, and compare the report with its known preparation label. Write $C,W$ for the probabilities of a correct and a wrong report per **attempted trial**. Abstentions count in the denominator. A biseparable state is a mixture of product states across bipartitions, with the cut allowed to vary between terms.
+
+::: {.theorem #thm-klein64-robust-reference title="Error-tolerant eight-qubit reference witness" status="written-proof" proof="pf-klein64-robust-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Error-tolerant eight-qubit reference witness" request="https://github.com/the-omega-institute/trureturing-requests/issues/1555"}
+For the calibrated rotation-invariant reader below, every biseparable reference satisfies
+$$
+\sqrt C\ \le\ \sqrt{\frac5{198}\frac{179}{264}}+\frac14\sqrt{150W}.
+$$
+Thus $C\ge1/40$ and $W\le1/20000$ suffice to certify genuine eight-qubit entanglement.
+:::
+
+::: {.proof #pf-klein64-robust-reference}
+Let $P_j$ project onto total reference spin $j$, $Q=P_3+P_4$ and $T=P_3+P_4/3$. The isometry $D_v$ puts a free qubit in port $v$ and prepares a normalized spin-$7/2$ singlet between the signals and the symmetric power of the other seven reference ports. Measure the ranges of $\sqrt2\,TD_v$ and abstain on their complement. These are eight isometries with orthogonal ranges. Indeed, averaging the free qubit leaves reference marginal $I_2/2\otimes I_8/8$, so $D_v$ has weight $9/16$ in spin four. Its spin-four component is independent of $v$. The spin-three components point along the eight mean-zero one-versus-rest port directions, with mutual inner products $-1/7$ after normalization. Applying $T$ gives the asserted orthogonality. Singlet contraction at input vertex $i$ gives the reference effect for report $v$,
+$$
+E_{iv}=\tfrac14 T\bigl(I_v\otimes (|\psi_i^\perp\rangle\langle\psi_i^\perp|)^{\otimes7}\bigr)T .
+$$
+
+Set $\phi=\bigotimes_v\psi_v$, normalize $(3P_4+P_3)\phi$ to obtain $\eta$, and write $P=|\eta\rangle\langle\eta|$. On this token the reader makes no errors and succeeds with $p=5/198$. Put $A=\sum_v E_{vv}/8$ and $B=\sum_{i\ne v}E_{iv}/8$. Both are supported on $Q$. In the correct effect, the vectors $h_v\otimes(\psi_v^\perp)^{\otimes7}$ give a block Gram matrix whose off-diagonal operator norms sum in each row to $3(2/3)^3+3(1/3)^3=1$. The diagonal blocks are identities, hence the norm is at most two. Including the averaging factor gives $A\le Q/16$.
+
+Exact arithmetic gives $B\ge(Q-P)/150$. To reproduce the computation, take the nine weight indicators of eight-bit strings together with the seven coordinate differences $b_j-b_8$ restricted to each weight $1,\dots,7$ as a 58-column basis $L$ for $Q$. The matrix $(L^*L)^{-1}L^*BL$ has a simple zero eigenvalue. For every other positive-leading factor $f$ of its characteristic polynomial, every coefficient of $(-1)^{\deg f}f(1/150-z)$ is positive, so its nonzero eigenvalues exceed $1/150$. Across the eight singleton cuts of $\eta$, the Schmidt weights are $179/264,85/264$. For the remaining 119 unordered cuts, reshape the amplitudes as a matrix $X$. The maximum of $\operatorname{tr}[(XX^*)^2]$ is $251641/633600<(179/264)^2$. Hence the largest Schmidt weight across any cut is $179/264$. [Matrix construction, factors and cut certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431835203)
+
+Write $F=\langle\eta|\rho|\eta\rangle$. Split $\sqrt A\sqrt\rho$ over $P$ and $Q-P$ and take Hilbert–Schmidt norms to obtain $\sqrt C\le\sqrt{pF}+\sqrt{150W}/4$. Biseparability bounds $F$ by the largest Schmidt weight above, proving the result. At $W=1/20000$ the biseparable upper bound on $C$ is below $0.023257$. [Reader construction and error bound](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431811556)
+:::
+
+**Finite counts.** For this reader one can test the null that every conditional reference state is biseparable, even if preparations depend on past records. Conditional on the past, the new vertex must still be uniform and independent of the reference. Score a correct report, a wrong report and an abstention by $1,-50,0$. Completing the square in $\sqrt W$ gives a conditional mean score of at most $\beta=895/42471$. If $n_C,n_W$ are the correct and wrong counts through trial $n$, then $E_n=(101/100)^{n_C}(1/2)^{n_W}/(1+\beta/100)^n$ is a nonnegative supermartingale starting at one. Each multiplicative factor has conditional mean at most one, so the probability of ever crossing $1/\alpha$ is at most $\alpha$. For example, a hypothetical record of at least 25,000 correct reports and at most 20 wrong reports in one million attempts gives an anytime-valid $p$-value at most $3.14\times10^{-11}$ with these prespecified factors. [Sequential test and stopping bound](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431846774)
+
+## How much success can one buy with a small error budget?
+
+With the reader fixed, the preparation of the eight reference qubits is the remaining choice. At zero wrong reports, at most $5/198$ of the attempted trials yield the correct vertex. Allowing about $0.057\%$ wrong reports raises the achievable correct fraction from about $2.525\%$ to $2.910\%$. The curve below specifies the best preparation at each intermediate budget. All eight-qubit states are allowed.
+
+::: {.theorem #thm-klein64-reader-frontier title="Exact success curve of the calibrated cube reader" status="written-proof" proof="pf-klein64-reader-frontier" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Exact success curve of the calibrated cube reader" request="https://github.com/the-omega-institute/trureturing-requests/issues/1557"}
+For the uniform independent vertex and the fixed reader above, put $S(w)=\max_{\rho:\operatorname{tr}(B\rho)\le w}\operatorname{tr}(A\rho)$ for $0\le w\le1$. Define $a=253/7776$, $w_*=11635/1967328$ and
+$$
+h(t)=\frac{1274828544t^3+117549792t^2+3084480t+21600}
+{1274828544t^4+125089272t^3+3574131t^2+27830t},\qquad m(t)=-h'(t).
+$$
+Then $S(0)=5/198$ and $S(w)=a$ for $w\ge w_*$. As $t$ runs from zero to infinity, $w(t)=h(t)/m(t)-t$ increases strictly from zero to $w_*$, and $S(w(t))=a h(t)^2/m(t)$. A pure reference attains each value.
+:::
+
+::: {.proof #pf-klein64-reader-frontier}
+Set $U=\operatorname{span}\{\eta,A\eta,BA\eta,B^2A\eta\}$ and normalize $A\eta$ to obtain $u$. Multiplication in the 58-column basis above gives four independent vectors spanning a common invariant space. Since $A,B$ are self-adjoint, $U^\perp$ is invariant too. On $U$ the correct effect is $a|u\rangle\langle u|$, with $\langle u,Bu\rangle=w_*<1/150$. The largest eigenvalue of $A$ on $Q\ominus U$ is strictly below $a$. There $B\ge I/150$, so for every $\lambda\ge0$ the value $a-\lambda w_*$ on $u$ exceeds all expectations of $A-\lambda B$ on this complement. Both effects vanish off $Q$, and $\eta$ has strictly positive score. Hence the top eigenvalue of $A-\lambda B$ on the entire reference space is attained in $U$. [Restricted matrices and complementary eigenvalues](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432006387)
+
+For $t>0$ write $R=(B|_U+tI)^{-1}$. The rank-one determinant identity gives $h=\langle u,Ru\rangle$ from the displayed rational function, and $m=\langle u,R^2u\rangle$. Cauchy–Schwarz in the $B|_U+tI$ inner product gives $A|_U\le ah(B|_U+tI)$, with equality on $Ru$. This pure ray yields $C=ah^2/m$ and $W=h/m-t$. The supporting inequality at $\lambda=ah>0$ proves optimality for every state with $W\le w(t)$. Differentiating gives $w'=2(h\langle u,R^3u\rangle/m^2-1)>0$ by strict Cauchy–Schwarz. Indeed $|\langle\eta,u\rangle|^2=(5/198)/a$ lies strictly between zero and one, and $\eta$ spans the kernel of $B$ inside $U$. The normalized ray approaches $\eta$ as $t$ decreases to zero and $u$ as $t$ tends to infinity. The zero-error kernel and the global maximum of $A$ give the two endpoint values. [Independent moment calculation](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432059120)
+:::
+
+Every optimizing reference along the curve has genuine eight-qubit entanglement. Its squared overlap with $\eta$ is at least $g=(5/198)/a=2160/2783$ because $B\eta=0$ and $t^2m(t)\le1$. Every biseparable reference has overlap at most $\mu=179/264<g$ with $\eta$. Decomposing a product vector across any cut along $\eta$ and its orthogonal complement bounds its squared overlap with the optimizer by $\nu=(\sqrt{g\mu}+\sqrt{(1-g)(1-\mu)})^2$. For every supporting slope the top two eigenvalues of $A-\lambda B$ are separated by at least $a-3/100$. Indeed $A$ has rank one on $U$, and on $Q\ominus U$ it is strictly below $3I/100$ while the wrong probability exceeds $w_*$. It follows that biseparable mixtures, even over varying cuts, fall short of the curve by at least $(a-3/100)(1-\nu)>0.0000308$ in correct probability at the same budget. [Uniform separation proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432103595)
+
+The same effects give a stronger test for **biseparable** references. Count one point for a correct report and subtract four for a wrong one. Write $P=|\eta\rangle\langle\eta|$. The least $d$ such that $A-4B\le dP$ is $440/15843$. To verify the upper bound, the residual has a simple zero on $Q$ and all its other eigenvalues are positive. Lowering $d$ gives a negative expectation on $[(A-4B)|_Q]^{-1}\eta$, where the inverse is taken on $Q$. Since a biseparable state's overlap with $P$ is at most $179/264$, its mean score satisfies
+$$C-4W\le895/47529.$$
+Thus $C\ge1/40$ and $W\le1/650$ certify genuine eight-qubit entanglement. Determining the optimal biseparable score requires optimizing over bipartitions. [Schur complement proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431961001) · [Independent positivity certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431979613)

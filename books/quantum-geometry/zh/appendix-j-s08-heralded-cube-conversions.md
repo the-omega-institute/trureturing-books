@@ -166,3 +166,55 @@ $$
 $$
 [最优固定参考态与联合测量](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431033137)
 :::
+
+## 出现误报时，怎样检验八体纠缠？
+
+仍取七份相同的立方体顶点信号与八个固定参考比特，十五个比特一起经历未知旋转。每次独立于参考态等概率选择顶点，用已知制备标签核对读出。记 $C,W$ 为正确和错误报告各自占**全部尝试**的比例所对应的总体概率，弃权也计入分母。若参考态可以写成跨某个二分割的乘积态的混合，即使混合的每一项选择不同分割，也称它为二分可分态。
+
+::: {.theorem #thm-klein64-robust-reference title="容许误报的八比特参考态纠缠见证" status="written-proof" proof="pf-klein64-robust-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Error-tolerant eight-qubit reference witness" request="https://github.com/the-omega-institute/trureturing-requests/issues/1555"}
+对下述已校准的旋转不变读出器，每个二分可分参考态满足
+$$
+\sqrt C\ \le\ \sqrt{\frac5{198}\frac{179}{264}}+\frac14\sqrt{150W}.
+$$
+因此 $C\ge1/40$ 且 $W\le1/20000$ 足以认证真正的八体纠缠。
+:::
+
+::: {.proof #pf-klein64-robust-reference}
+记参考总自旋投影为 $P_j$，令 $Q=P_3+P_4$，$T=P_3+P_4/3$。让等距映射 $D_v$ 把一个自由比特放在端口 $v$，并在信号和其余七个参考比特的对称子空间间制备归一化自旋 $7/2$ 单态。测量八个 $\sqrt2\,TD_v$ 的像空间，在其补空间上弃权。这八个映射是相互正交的等距映射。事实上，自由比特取均匀混合时，参考约化态为 $I_2/2\otimes I_8/8$，故 $D_v$ 的自旋四权重为 $9/16$。这一部分不依赖 $v$。自旋三部分沿八个端口中「一个对其余七个」的均值为零方向，归一化后两两内积为 $-1/7$。代入 $T$ 即得所需正交性。输入来自顶点 $i$ 时，收缩单态得到报告 $v$ 的参考效应
+$$
+E_{iv}=\tfrac14 T\bigl(I_v\otimes (|\psi_i^\perp\rangle\langle\psi_i^\perp|)^{\otimes7}\bigr)T .
+$$
+
+写 $\phi=\bigotimes_v\psi_v$，将 $(3P_4+P_3)\phi$ 归一化得到 $\eta$，再记 $P=|\eta\rangle\langle\eta|$。在此态上，读出器无误报，正确率为 $p=5/198$。令 $A=\sum_v E_{vv}/8$，$B=\sum_{i\ne v}E_{iv}/8$。二者都支撑在 $Q$ 上。正确效应中，向量 $h_v\otimes(\psi_v^\perp)^{\otimes7}$ 形成分块 Gram 矩阵，每行非对角块的算子范数之和为 $3(2/3)^3+3(1/3)^3=1$。对角块为恒等，故矩阵范数至多为二，计入平均系数得 $A\le Q/16$。
+
+精确算术给出 $B\ge(Q-P)/150$。一种复算方法是按八位串的重量分块，用九个重量指示向量和各重量 $1,\dots,7$ 上的七个坐标差 $b_j-b_8$ 作为 $Q$ 的 58 列基 $L$。以 $(L^*L)^{-1}L^*BL$ 求特征多项式，零根为单根。其他每个首项为正的因子 $f$ 在作代换 $(-1)^{\deg f}f(1/150-z)$ 后各项系数均为正，故全部非零根大于 $1/150$。对 $\eta$ 的八个单比特分割，Schmidt 权重为 $179/264,85/264$。其余 119 个无序分割中，把振幅按分割排成矩阵 $X$，所得 $\operatorname{tr}[(XX^*)^2]$ 的最大值为 $251641/633600<(179/264)^2$。故所有分割的最大 Schmidt 权重为 $179/264$。[矩阵生成式、全部因子和分割验算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431835203)
+
+令 $F=\langle\eta|\rho|\eta\rangle$。将 $\sqrt A\sqrt\rho$ 按 $P$ 与 $Q-P$ 分解并取 Hilbert–Schmidt 范数，得 $\sqrt C\le\sqrt{pF}+\sqrt{150W}/4$。二分可分态的 $F$ 至多为上述最大 Schmidt 权重，结论随即成立。在 $W=1/20000$ 时，二分可分态的 $C$ 上界小于 $0.023257$。[读出器构造与误报上界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431811556)
+:::
+
+**有限计数。** 对同一个读出器，即使各轮制备随既往记录改变，只要在给定过去后当前顶点仍均匀且独立于参考态，就可以逐次检验「每轮的条件参考态都二分可分」。给正确、错误、弃权分别记分 $1,-50,0$。对上界中的 $\sqrt W$ 配方，得条件平均分至多 $\beta=895/42471$。令 $n_C,n_W$ 表示前 $n$ 次的正确和错误次数，则 $E_n=(101/100)^{n_C}(1/2)^{n_W}/(1+\beta/100)^n$ 是从一出发的非负上鞅：每个乘数的条件均值至多为一。在任意时刻越过 $1/\alpha$ 的概率至多为 $\alpha$。例如，假设一百万次中至少 25,000 次正确、至多 20 次错误，则任意时刻有效的 $p$ 值上界为 $3.14\times10^{-11}$。这里使用了预先固定的记分及乘数。[逐次检验与停止界的证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431846774)
+
+## 允许少量误报，正确率能提高到多少？
+
+读出器固定后，还可以选择八个参考量子比特的制备方式。要求零误报时，全部尝试中至多有 $5/198$ 能正确报出顶点。把允许的误报率放宽到约 $0.057\%$，可达到的正确率就从约 $2.525\%$ 提高到 $2.910\%$。下面给出每个误报预算对应的最优制备，优化范围包括所有八比特参考态。
+
+::: {.theorem #thm-klein64-reader-frontier title="已校准立方体读出器的精确成功率曲线" status="written-proof" proof="pf-klein64-reader-frontier" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Exact success curve of the calibrated cube reader" request="https://github.com/the-omega-institute/trureturing-requests/issues/1557"}
+对上述均匀独立的顶点与固定读出器，在 $0\le w\le1$ 上令 $S(w)=\max_{\rho:\operatorname{tr}(B\rho)\le w}\operatorname{tr}(A\rho)$。记 $a=253/7776$、$w_*=11635/1967328$，并令
+$$
+h(t)=\frac{1274828544t^3+117549792t^2+3084480t+21600}
+{1274828544t^4+125089272t^3+3574131t^2+27830t},\qquad m(t)=-h'(t).
+$$
+则 $S(0)=5/198$；当 $w\ge w_*$ 时 $S(w)=a$。当 $t$ 从零趋向无穷时，$w(t)=h(t)/m(t)-t$ 从零严格递增至 $w_*$，且 $S(w(t))=a h(t)^2/m(t)$。每个最优值都可用纯参考态达到。
+:::
+
+::: {.proof #pf-klein64-reader-frontier}
+令 $U=\operatorname{span}\{\eta,A\eta,BA\eta,B^2A\eta\}$，将 $A\eta$ 归一化得到 $u$。在上述 58 列基中做矩阵乘法，这四个向量线性无关，张成 $A,B$ 的公共不变子空间。两算符均自伴，故 $U^\perp$ 也不变。在 $U$ 上，正确效应为 $a|u\rangle\langle u|$，而 $\langle u,Bu\rangle=w_*<1/150$。在 $Q\ominus U$ 上，$A$ 的最大特征值严格小于 $a$，且 $B\ge I/150$。因此对一切 $\lambda\ge0$，$u$ 上的期望 $a-\lambda w_*$ 严格超过该补空间内 $A-\lambda B$ 的所有期望值。在 $Q$ 以外两个效应都为零，$\eta$ 则给出严格正的得分。因此整个参考空间上 $A-\lambda B$ 的最大特征值在 $U$ 中达到。[限制矩阵与补空间的特征值](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432006387)
+
+对 $t>0$ 令 $R=(B|_U+tI)^{-1}$。秩一行列式恒等式给出上式的有理函数 $h=\langle u,Ru\rangle$，且 $m=\langle u,R^2u\rangle$。对 $B|_U+tI$ 定义的内积用柯西–施瓦茨不等式，得 $A|_U\le ah(B|_U+tI)$，在 $Ru$ 上取等。该纯态给出 $C=ah^2/m$ 与 $W=h/m-t$。在 $\lambda=ah>0$ 处的支撑不等式说明，对所有满足 $W\le w(t)$ 的参考态，此值最优。求导得 $w'=2(h\langle u,R^3u\rangle/m^2-1)>0$。这里柯西–施瓦茨不等式严格成立，因为 $|\langle\eta,u\rangle|^2=(5/198)/a$ 严格介于零与一之间，而 $B$ 在 $U$ 中的核由 $\eta$ 张成。令 $t$ 趋于零或正无穷，归一化后的参考态分别趋于 $\eta$ 或 $u$。零误报子空间和 $A$ 的全局最大值给出两个端点。[独立矩计算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432059120)
+:::
+
+整条曲线上的最优参考态都具有八比特真正多体纠缠。每个取等态与 $\eta$ 的重叠平方至少为 $g=(5/198)/a=2160/2783$，因为 $B\eta=0$ 且 $t^2m(t)\le1$。另一方面，二分可分态与 $\eta$ 的重叠至多为 $\mu=179/264<g$。把任一跨切分的乘积态沿 $\eta$ 及其正交补展开，它与取等态的重叠平方至多为 $\nu=(\sqrt{g\mu}+\sqrt{(1-g)(1-\mu)})^2$。对任一支撑斜率，$A-\lambda B$ 的第一、第二特征值之差至少为 $a-3/100$。这是因为 $A$ 在 $U$ 上秩为一，在 $Q\ominus U$ 上严格小于 $3I/100$，而该补空间的误报率超过 $w_*$。因此，即使每项采用不同切分，二分可分混合态在相同预算下的正确率仍比最优曲线至少低 $(a-3/100)(1-\nu)>0.0000308$。[全区间差距的证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432103595)
+
+对于**二分可分**参考态，同一对效应还给出一个更强的检验。正确报告记一分，错误报告扣四分。令 $P=|\eta\rangle\langle\eta|$。使 $A-4B\le dP$ 成立的最小 $d$ 为 $440/15843$。取此值时，两边之差在 $Q$ 上有一个单零特征值，其余特征值均为正。减小 $d$ 后，在 $[(A-4B)|_Q]^{-1}\eta$ 上的期望变为负值，其中逆算符取在 $Q$ 上。二分可分态与 $P$ 的重叠至多为 $179/264$，因此其平均得分满足
+$$C-4W\le895/47529.$$
+正确率 $C\ge1/40$ 且误报率 $W\le1/650$ 即可见证八比特真正多体纠缠。求二分可分态的最优得分还需要在所有二分切分上优化。[舒尔补证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431961001) · [独立正性证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431979613)

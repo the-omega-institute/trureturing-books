@@ -8,7 +8,7 @@ $$
 
 and the minima for all six address bits at $q=1,\ldots,6$ are $6,7,10,11,14,15$. Each packet returns one linear parity chosen in advance; an unrestricted joint measurement has a different information capacity.
 
-This page gives written proofs of these conditional results. It continues the [native six-bit addresses and seed classification](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3) and the [Spin(n) minimum-arc analysis](ch15-s05-s03-spin-minimizing-arc-signs.md#ou-spin-setting). The real plus-type Pauli model for the Clifford colors and the binary error-correcting codes are classical structures; their attribution appears in the [source discussion](#ou-spin7-references).
+This page gives written proofs of these conditional results. It continues the [native six-bit addresses and seed classification](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3) and the [Spin(n) minimum-arc analysis](ch15-s05-s03-spin-minimizing-arc-signs.md#ou-spin-setting). The real plus-type Pauli model for the Clifford colors and the binary error-correcting codes are classical structures; their attribution appears in the [source discussion](#ou-spin7-references). Controlled conjugation also constructs a shortest arc that carries a chosen address parity. Restricting each query to one coordinate plane still attains the one-flip information bound with feedback.
 
 ## The native order-three obstruction {#ou-spin7-native-obstruction}
 
@@ -130,6 +130,94 @@ For $D_C$, the negative eigenspace is $\operatorname{span}(e_1,e_2)$. The two sh
 
 The assertion that the projected endpoint alone suffices has a concrete counterexample. Set the comparison subset to $B=\{1,2\}$ and take unknown subsets $A=\varnothing$ and $A=\{1,3\}$. Their intersection parities are zero and one, so the commutators are $+1,-1$ and the actual endpoints are $g_C,-g_C$. Both project to $D_C$. Arbitrarily choosing the same positive shortest arc for both gives $+e_2$ twice and erases the address bit. The required arc must match the actual signed endpoint.
 
+## Controlled conjugation supplies the minimizing arc {#ou-spin-coordinate-conjugate-arcs}
+
+For odd $n\ge3$, extend the coordinate colors to all even subsets $A\subset\{1,\ldots,n\}$. Write $U=\pm g_A$ for the reusable unknown lift and $D_A=\operatorname{diag}(\alpha_i)$ for its projection, where $\alpha_i=(-1)^{\mathbf1_{i\in A}}$. Give the observer control of the conjugation of a reference curve by $D_A$. One midpoint vector then reads the intersection parity with any chosen nonempty even subset $B$. For a matching of $B$ into $m$ planes, the best guaranteed Euclidean error radius is $1/\sqrt m$, with a strict inequality for closed error balls. One unit vector fixed for all masks and matchings gives the sharp uniform radius $\sqrt{2/n}$.
+
+**Constructing the arc.** Choose ordered pairs $(i_j,k_j)$ partitioning $B$, and on each associated coordinate plane $P_j$ let $J_j e_{i_j}=e_{k_j}$ and $J_j e_{k_j}=-e_{i_j}$. Extend $J_j$ by zero to the orthogonal complement and set
+
+$$
+R_B(t)=\exp\!\left(\pi t\sum_{j=1}^m J_j\right).
+$$
+
+It is shortest from $I$ to $D_B$ by the minimum logarithm characterization. Since $D_A$ commutes with $D_B$, the conjugate curve $D_A R_B(t)D_A$ has the same endpoints and length. Conjugating the lifted reference curve by $U$ gives the lift starting at $1$. The reference endpoint is the ordered bivector product $\prod_j e_{i_j}e_{k_j}$. Conjugation multiplies the $j$th bivector by $\sigma_j=\alpha_{i_j}\alpha_{k_j}$, so the endpoint differs from the reference lift by $\prod_j\sigma_j=(-1)^{|A\cap B|}$.
+
+For a midpoint instrument, it suffices to evaluate $D_A R_B(1/2)D_A v$ on the chosen unit vector $v$. Composing projected operators uses two calls to the unknown forward action $D_A$ and one known rotation, since $D_A^{-1}=D_A$. The conjugation model instead supplies the conjugated curve directly. In both cases the prescribed matching fixes the reference lift, and the same unknown address is used throughout the read.
+
+**Calibrating the error radius.** Put $v_j=\Pi_jv$, where $\Pi_jv$ denotes orthogonal projection to the $j$th plane. The ideal report has components $\sigma_j J_jv_j$ in the matched planes and a fixed component in their complement. Because $n$ is odd and $|B|$ is even, there is a coordinate outside $B$ where one can enforce $\prod_i\alpha_i=1$. Thus all $m$ plane signs are independently realizable. Two reports with opposite target parity differ in an odd, nonempty set of planes, and their squared distance is four times the sum of $\|v_j\|^2$ over those planes. The closest pair takes opposite signs only on a plane minimizing $\|v_j\|$. Its half-distance is exactly $\min_j\|v_j\|$. A nearest-report classifier works below that radius. At equality the average of such a pair lies in both closed balls, so uniform classification fails.
+
+Since $\sum_j\|v_j\|^2\le1$, the best choice for one matching has $\|v_j\|=1/\sqrt m$ for every $j$. For a single vector used uniformly, the squared half-distance in the worst matching is $\min_{i<k}(|v_i|^2+|v_k|^2)$, as every pair is itself an allowed mask. The average of these sums is $2/n$. Taking every coordinate of $v$ to have magnitude $1/\sqrt n$ makes every pair attain that value.
+
+The planes and matching are fixed by the reference curve in this construction. The [general minimizing-arc probe threshold](ch15-s05-s03-spin-minimizing-arc-signs.md#ou-spin-setting) allows every minimizing branch on the endpoint's negative eigenspace. An instrument that exposes the full vector $D_Av$ for a probe with every coordinate nonzero also exposes every $\alpha_i$ in one noiseless call. The following query model supplies just the classified bit.
+
+In even dimension the complementary colors $A$ and $A^c$ are both even, and $D_{A^c}=-D_A$ induces the same conjugation on every reference curve. Pair comparisons against one reference coordinate identify the class modulo complement. Reading the sign of that reference coordinate fixes the representative.
+
+## An optimal adaptive search using individual coordinate planes {#ou-spin-coordinate-edge-search}
+
+Restrict each call to a single coordinate plane, so comparison $(i,j)$ returns $b_i+b_j$ over $\mathbb F_2$ for the bits defined by $\alpha_i=(-1)^{b_i}$. The comparisons identify the bit vector modulo simultaneous complement. For odd $n$, each such class has exactly one even representative, hence it determines $A$. Allow at most one adversarial flipped binary answer and $f$ marked erasures, and retry the same comparison after each erasure.
+
+**Written proof.** In this model the deterministic worst-case adaptive budget is
+
+$$
+n-1+R+f,\qquad R=\min\{r\ge0:2^r\ge n+r\}.
+$$
+
+In particular the six-bit marking in $\mathrm{Spin}(7)$ uses exactly $10+f$ attempts, even when every retained answer must be obtained from a chosen pair of coordinates.
+
+For the lower bound, first take $f=0$ and pad early stops to depth $L$. For a fixed hidden label, the no-flip transcript and the $L$ one-flip transcripts are distinct, by comparing the answers at the first differing flip position. The $2^{n-1}$ labels must have disjoint sets of such transcripts, so $2^{n-1}(L+1)\le2^L$. Setting $L=n-1+r$ gives the stated condition on $r$.
+
+To attain it, first query the $n-1$ successive edges of a spanning path. Divide those edges into consecutive nonempty blocks, numbered $j=1,\ldots,q$ in order, of lengths $b_j\le 2^{R-j}-1$. Such a division can fill the blocks in order to the stated caps and omit unused blocks, since the sum of the caps for $1\le j<R$ is $2^R-1-R\ge n-1$. For each block, compare its endpoints once and check this new reply against the sum of its saved path answers. If every check agrees, no path answer was flipped and the path determines the label class.
+
+At the first disagreement, in block $j$, the only flip was on one of that block's $b_j$ path edges or on its closing comparison. All subsequent replies are truthful. A comparison between the first vertex of the block and the endpoint of a prefix of its path, checked against that prefix's saved answer sum, tests whether the flipped edge is in the prefix. Order the $b_j$ path edges by position and the closing comparison last. Binary search on these $b_j+1$ possibilities costs at most $\lceil\log_2(b_j+1)\rceil\le R-j$ further comparisons. Correct the saved edge if needed and recover the label class. The total is at most $n-1+R$. Retrying erased comparisons adds at most $f$. For the matching lower bound, erase the first $f$ attempts and then apply the binary transcript bound to the remaining strategy.
+
+**Fixed comparisons.** With the same retry rule, a list fixed before the replies needs exactly $\lceil3n/2\rceil+f$ attempts. Each list determines a comparison multigraph. Two labelings differing on a nonempty proper subset $S$ give answer words differing on precisely the edges of the cut of $S$. Therefore one-error correction requires every cut to have size at least three. It follows that every vertex has degree at least three, and the number of comparisons is at least $\lceil3n/2\rceil$.
+
+For a matching construction, write $n=2k+1$ and take the cycle on $0,\ldots,2k$. Add the $k+1$ chords $(i,i+k)$ for $0\le i\le k$, retaining repeated edges at $n=3$. This is the odd-order three-connected graph construction of Harary, with its three-vertex multigraph case included here. Every cut crosses the cycle an even, positive number of times. If it crosses only twice, its smaller shore is a cyclic interval of at most $k$ vertices. Each vertex meets an added chord of circular distance $k$, so any such chord from the smaller shore leaves it. The minimum cut is at least three and the total is $\lceil3n/2\rceil$. The decoder selects the unique label within one mismatch of the replies. Initial erasures and retries give the same exact additive cost $f$. Thus at $n=7$ the fixed list needs $11+f$. [Harary, *The Maximum Connectivity of a Graph*](https://doi.org/10.1073/pnas.48.7.1142)
+
+**Addresses supplied by zero phases.** The six-prime selector uses $\operatorname{sgn}\cos(\gamma\log p)$ at $\rho=1/2+i\gamma$. The frozen RH input and the fixed-frequency Landau estimate give the joint prime-phase law used in the parent chapter. Each of the $64$ binary sign cells has positive Haar measure and thus occurs in the full catalogue. At a finite cutoff with $M$ distinct marked addresses, the adaptive transcript argument excludes nine retained calls as soon as $10M>2^9$, so $M\ge52$ suffices for the exact ten-call result. For fixed lists, a supported address pair witnessing each singleton cut suffices to force every vertex degree to be at least three. [Prime-phase selection in the parent chapter](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
+
+## Two flips change the leading query cost {#ou-spin-coordinate-two-flips}
+
+Continue to read one bit per comparison, restrict each mask to one coordinate pair, and now allow two adversarial flips. Let $Q_{\mathrm{pair}}(n;2,f)$ be the optimum deterministic worst-case number of attempts, with the same retries for $f$ marked erasures. For odd $n\ge17$, as well as $n=9,13$, the leading term is $3n/2$. More precisely, with $\sigma_2$ the [two-flip transcript bound](ch15-s05-s05-two-stage-parity-search.md#ou-two-liar-model),
+
+$$
+\max\!\left\{\sigma_2(n-1),\left\lceil\frac{3n}{2}\right\rceil+2\right\}+f
+\le Q_{\mathrm{pair}}(n;2,f)
+\le \left\lceil\frac{3n}{2}\right\rceil+3+f.
+$$
+
+Two batches suffice for the upper bound. A list fixed before all binary replies needs exactly $\lceil5n/2\rceil+f$. Thus the one-flip adaptive optimum has leading term $n$ even with pair comparisons, and unrestricted parity masks also retain leading term $n$ under two flips.
+
+**A graph along one truthful prefix.** Take $f=0$, pad early stops to depth $L$, and follow the first $L-2$ replies of a fixed address $x_0$ with no flips. If a different address can reach the same prefix using at most two flips, let that address answer the two remaining queries truthfully. Starting from the common prefix, $x_0$ can reproduce these two replies using at most two flips. This creates two addresses with the same full transcript.
+
+In the comparison graph on that prefix, the label obtained by toggling only vertex $v$ differs from $x_0$ on exactly the edges incident to $v$. For odd $n$ one obtains its even representative by taking the complement if needed. The collision argument forces every vertex degree to be at least three by depth $L-2$, so $L\ge\lceil3n/2\rceil+2$. This argument also works on a restricted finite support whenever it contains $x_0$ and its $n$ singleton-cut neighbors. The transcript bound gives the other lower bound. Under the same fixed-prime phase law, using $n-1$ distinct primes to select the $n-1$ free coordinate bits gives a positive limiting frequency to each required witness. A finite cutoff can use this lower bound as soon as the witness addresses have actually occurred.
+
+**A sparse graph with small shores for small cuts.** The base graph is the generalized Petersen graph $G(m,2)$ on $2m$ vertices, with two rings indexed by residues modulo $m$. The outer ring joins neighbors at step one, the inner ring joins neighbors at step two, and spokes join equal indices. Here $m$ is odd and at least five, or even and at least ten. The graph is cubic. A shore with outer index set $T$ and inner index set $S$ has cut size
+
+$$
+|\partial_1 T|+|\partial_2 S|+|T\mathbin{\triangle}S|,
+$$
+
+where $\partial_j$ counts crossings of the step-$j$ edges. Every nontrivial cut of size at most four has a shore consisting of a singleton or an adjacent pair, as follows.
+
+If $T$ is empty or full, take its complement if necessary to make it empty. When $|\partial_2 S|\ge2$, the bound forces $|S|\le2$, and size two requires its two vertices to be adjacent. When $|\partial_2 S|=0$, a nonempty $S$ contains a whole inner component of at least five vertices, exceeding the budget. If $T$ is nontrivial and $|\partial_2 S|\ge2$, both boundary counts are positive even numbers. They must both be two, and $S=T$. Then $T$ is a cyclic interval of the outer ring. An interval and its complement both having at least two vertices give four step-two crossings, two at each end. Hence $T=S$ gives a pair joined by one spoke on the smaller shore. Finally, if $T$ is nontrivial and $|\partial_2 S|=0$, then $S$ is empty, full, or one parity class when $m$ is even. The empty and full cases reduce to a shore of at most two adjacent outer vertices. For a parity class, a nontrivial outer interval differs from it in at least $m/2-1$ positions, since an interval's two parity counts differ by at most one. The outer boundary of two then pushes the cut beyond four. If the outer boundary is four, the cut could fit only if $T=S$, but the outer boundary of a parity class is $m$. This proves the classification. In particular all nontrivial cuts have size at least three. For the graph family, see Watkins, *A theorem on Tait colorings with an application to the generalized Petersen graphs*. [DOI](https://doi.org/10.1016/S0021-9800(69)80116-X)
+
+For the odd-order query graph $H$, start from $G((n+1)/2,2)$ and contract any edge $pq$ to one graph vertex $z_*$. This constructs the comparison list on $n$ distinct coordinates. In the allowed range, each ring component of the base graph has length at least five. A cycle using two spokes needs an outer and an inner path. If it has at most four edges, both paths must be single edges, which would make the same index difference both $\pm1$ and $\pm2$ modulo $m$. Four or more spokes require at least eight edges because the spokes form a matching. Thus the base graph has girth at least five.
+
+The contraction creates no parallel edges because $p,q$ have no common neighbor. The graph $H$ has $\lceil3n/2\rceil$ edges, with degree four at $z_*$ and degree three elsewhere. It has no triangles, since a triangle through $z_*$ would lift to a triangle or quadrilateral in the base graph. Deleting $z_*$ also leaves a graph of girth at least five. Any cut in $H$ lifts to a cut keeping $p,q$ on the same side. The base cut classification gives exactly three types of cuts of size at most four. An ordinary singleton has cut size three. The singleton $\{z_*\}$ and any adjacent pair of ordinary vertices have cut size four. For the last two types, start with the old adjacent pair $\{p,q\}$ or with a pair avoiding both $p,q$.
+
+**Two batches.** Ask all edges of $H$. A candidate is a label class whose predicted replies have at most two discrepancies with this first batch. Choose a candidate $z$ minimizing its number $d$ of discrepancies and let $E$ be its discrepancy edge set. For any other candidate, the cut $F$ on which it disagrees with $z$ has size three or four, and its discrepancy count is $|E|+|F|-2|E\cap F|$. When $d=0$, the minimum cut of three makes $z$ unique.
+
+When $d=1$, write $E=\{uv\}$. Every competing cut has size three and crosses $uv$. Its small shore is a singleton, so the only alternatives toggle $u$ or $v$ and have spent both flips. Take any third coordinate $r$ and query $(u,r),(v,r),(u,v)$. Subtract the predicted bits of $z$ from the answers. The truthful words for $z$ and the two possible alternatives are $000$, $101$ and $011$, respectively. The alternatives are distinct and both lie outside the radius-one ball about $000$, which contains all possible suffix answers for $z$.
+
+When $d=2$, every candidate has spent both flips. Competing cuts must contain both edges of $E$ and have size four, since a cut of size three containing both edges would contradict minimality of $d$. Suppose the two edges meet. Their common endpoint cannot be ordinary, because its singleton cut would reduce $d$ to one. Hence they meet at $z_*$, and the only possible competing cut isolates $z_*$. An ordinary adjacent pair crossing both would have to consist of their other endpoints, which cannot be adjacent in the triangle-free graph $H$.
+
+If the two discrepancy edges are disjoint, a competing shore must be an ordinary adjacent pair using one endpoint from each. Two connecting edges sharing an endpoint would form a triangle with a discrepancy edge. Two disjoint connecting edges would form a quadrilateral with both discrepancy edges, entirely on ordinary vertices, where the girth is at least five. Thus there is at most one competing candidate. One truthful comparison separates two distinct classes modulo common complement. The total suffix length is at most three, and its list is fixed once the first batch is read.
+
+For this first batch the bound of three is sharp. Pick an edge with two ordinary endpoints and a first report flipping just that edge from one label. The central candidate with one flip left needs three distinct suffix transcripts in a depth-two continuation, and each of the two exhausted endpoint alternatives needs one more. A binary subtree of depth two has capacity four.
+
+**Fixed comparisons and erasures.** For a fixed list, the distance between answer words is the cut size, so two-flip correction needs every cut to have at least five edges. Summing degrees gives at least $\lceil5n/2\rceil$ comparisons. Add a copy of a spanning cycle to the preceding one-flip fixed-list construction to meet that bound. Retrying erased comparisons adds at most $f$, and an adversary who erases the first $f$ attempts gives the matching additive lower bound in both models.
+
 ## Address parity and intrinsic TFT lift signs {#ou-spin7-tft-scope}
 
 The commutator cancels the lift signs of both $U$ and the comparison factor. It reads a linear function of the color address and cannot recover the unknown overall sign above a fixed color. TFT has a different unknown: the fixed lift sign of each indexed token. If $T_j=(-1)^{z_j}T_j^0$, every word, including inverse letters, satisfies
@@ -142,6 +230,8 @@ T_{j_1}^{\epsilon_1}\cdots T_{j_r}^{\epsilon_r}
 $$
 
 Indeed, central signs move to the front, and $((-1)^z)^{-1}=(-1)^z$. Each token is counted modulo two, while the reference product retains the original word order. Thus $XY^{-1}Z$ has the same sign row as $XYZ$, and the six permutations of three distinct tokens all give the row $z_X+z_Y+z_Z$, although their reference products may differ. This directly proves the universal TFT occurrence law used here. On an actual feasible set $S$, identifiability requires the target sign to be constant on each actual answer fiber. The central identity does not imply equality of generic fibers in different models or identify intrinsic token signs with the six address bits.
+
+Each coordinate-plane comparison is a row of this same binary incidence calculation with two entries equal to one. A simultaneous sign reversal lies in the kernel of all those rows. A TFT triple with three distinct tokens has three entries equal to one, and a simultaneous reversal changes the value of that row.
 
 ## Fixed parity packets and the all-q category optimum {#ou-spin7-category-counts}
 
