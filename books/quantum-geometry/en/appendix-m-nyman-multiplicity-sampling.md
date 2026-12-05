@@ -521,6 +521,7 @@ $$
 h_j=\frac{q^{2j+2}-p^{2j+2}}{q^2-p^2},\qquad
 K_j=2\frac{q^{2j+3}-p^{2j+3}}{q^2-p^2},\qquad j\ge0 .
 $$
+[Integer moment formula](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairMoment_formula) · [Half-integer moment formula](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairHalfIntegerMass_formula)
 
 Induction in the remainder recurrence writes $H_j(u)$ as a divided difference of two rational terms. Taking $u\to\infty$ gives $h_j$. Integrating the two weighted Cauchy tails in the deficit $h_j-H_j(u)$ gives $K_j$. The Cauchy mean value theorem for $x^{2j+3}$ and $x^{2j+2}$ gives $K_j/h_j=(2j+3)\xi/(j+1)$ for some $p<\xi<q$. In particular, $K_j/(q h_j)$ tends to $(2j+3)/(j+1)$ as $p/q\to1$. For every nonnegative integer $m$, positive integer $r$, and $a>0$, this yields
 
@@ -528,6 +529,7 @@ $$
 0\le J_{r+2}(a)-\frac{A_r}{h_r}
 \le C_{r+2}(a)\frac{(2r+3)q}{r+1}.
 $$
+[Relative remainder bound](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairResidual_bound)
 
 Return to the three depths $1,1-p^2,1-q^2$. Fix natural numbers $k$ and $r\ge1$, and put $m=k+1$, $d=k+2$, $N=pq(p+q)$, $\lambda=N^{1/d}$, $c=(2m)^{1/d}$, and $a=1-x$. With the exact pole numerator, set
 
@@ -539,12 +541,15 @@ F_{2r-1,\varepsilon}(y)=y^d B_{2r-1,\varepsilon}(\lambda y)
    -\widetilde P_\varepsilon(\lambda y).
 $$
 
-Along a path with $q\to0$ and eventually $0<p<q$, this balance eventually has a root $w^{(r)}_\varepsilon$ in $(c/2,3c/2)$, unique on the closed band. Existence and uniqueness also hold for the empty sum, which gives the earlier two-term approximation. Let $z_\varepsilon$ eventually be a zero of the $k$th residual derivative in $(0,1-q^2)$. Then
+As $\varepsilon\downarrow0$, with $q\to0$ and eventually $0<p<q$, this balance eventually has a root $w^{(r)}_\varepsilon$ in $(c/2,3c/2)$, unique on the closed band. Existence and uniqueness also hold for the empty sum, which gives the earlier two-term approximation. [Fixed-order truncation root](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.eventually_unique_higher_truncated_gap_root)
+
+Let $z_\varepsilon$ eventually be a zero of the $k$th residual derivative in $(0,1-q^2)$. Then
 
 $$
 \frac{z_\varepsilon-\lambda w^{(r)}_\varepsilon}{\lambda N h_r}
 \longrightarrow -\frac{c J_{r+2}(1)}{2d}.
 $$
+[Fixed-order displacement limit](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.higher_gap_root_displacement)
 
 The finite sum is bounded and uniformly Lipschitz in the depth near one, with constants that can depend on the fixed orders. At the actual zero the integral recurrence leaves the error $-N A_r$ at depth $1-z_\varepsilon$. The relative remainder bound gives $A_r/h_r\to J_{r+2}(1)$ there. The secant slope of the truncated balance between $z_\varepsilon/\lambda$ and $w^{(r)}_\varepsilon$ tends to $2dc^{d-1}$. The gap ratio $p/q$ may oscillate. A truncation order varying with $\varepsilon$ requires estimates uniform in that order.
 
