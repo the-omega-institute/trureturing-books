@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "92a90952011507511db34ebf26da8c61a22a049c",
-  "pinned_at": "2026-12-04T22:53:40Z",
+  "commit": "207bd69d00ab55d919e0cd2841dfc0cb264b9de0",
+  "pinned_at": "2026-12-05T00:46:22Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1162,6 +1162,19 @@
       "line": 283,
       "signature": "theorem sharp_four_probe_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) : let r"
     },
+    "D5/S3/Analytic/MomentMinors/FiveBandGapCompression.all_probes_posSemidef_iff_no_isolated_unit_gap": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandGapCompression",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandGapCompression.all_probes_posSemidef_iff_no_isolated_unit_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf42e40da302956bd60e04ba37e45ac14e3002ee3842f6e090909331de4482d",
+      "line": 231,
+      "signature": "theorem all_probes_posSemidef_iff_no_isolated_unit_gap {n : ℕ} (hn : 0 < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) {x r : ℝ} (hx : 0 ≤ x) (hxr : x ≤ r) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol.sharp_symbol_floor": {
       "module": "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol",
       "name": "D5.S3.Analytic.MomentMinors.FiveBandSharpSymbol.sharp_symbol_floor",
@@ -2281,27 +2294,17 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.higher_gap_recurrence",
       "kind": "theorem",
-      "statement_id": "sha256:78f333b06cffa016ef7b1046e44083eb0b88d972397055a3c4513ce46e864f96",
+      "statement_id": "sha256:c5cdf8c1a049317ff986f433ab5d517ab789310d630760f9d2e7e8321fda5e95",
       "line": 789,
-      "signature": "theorem higher_gap_recurrence (m : ℕ) : let J",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem higher_gap_recurrence (m : ℕ) : let J"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.quartic_quintic_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.quartic_quintic_correction",
       "kind": "theorem",
-      "statement_id": "sha256:78f333b06cffa016ef7b1046e44083eb0b88d972397055a3c4513ce46e864f96",
+      "statement_id": "sha256:c5cdf8c1a049317ff986f433ab5d517ab789310d630760f9d2e7e8321fda5e95",
       "line": 811,
-      "signature": "theorem quartic_quintic_correction (m : ℕ) : let J",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem quartic_quintic_correction (m : ℕ) : let J"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
@@ -18441,13 +18444,78 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_frame_counts": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64KleinLoopLifts.fixed_frame_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:82c1fe8f926f36023cb98789fb9a8d9f1950e832c468d132d53a4e8b6e03ab96",
+      "line": 608,
+      "signature": "theorem fixed_frame_counts (classes : Finset Label) : (∀ h : Label, (throatFibre h).card = 12) ∧ frameChoices classes = (∑ h ∈ classes, 12 * (classCounts h).1, ∑ h ∈ classes, 12 * (classCounts h).2.1, ∑ h ∈ classes, 12 * (classCounts h).2.2) ∧ frameChoices Finset.univ = (576, 504, 72)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_throat_counts": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64KleinLoopLifts.fixed_throat_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:82c1fe8f926f36023cb98789fb9a8d9f1950e832c468d132d53a4e8b6e03ab96",
+      "line": 559,
+      "signature": "theorem fixed_throat_counts (x y h : Label) (hh : SameClass (unit x * unit y) (unit h)) : horizontalChoices x y = classCounts h ∧ signedChoices x y = 2 * (classCounts h).2.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64KleinLoopLifts.loop_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:82c1fe8f926f36023cb98789fb9a8d9f1950e832c468d132d53a4e8b6e03ab96",
+      "line": 163,
+      "signature": "theorem loop_iff (negative : Bool) (x y u v : U) : (∀ q : U, loopWord x y u v q = liftSign negative q) ↔ (x * v * x⁻¹ = u⁻¹ ∨ x * v * x⁻¹ = -u⁻¹) ∧ (x * y) * u * (x * y)⁻¹ * u⁻¹ = liftSign negative 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64KleinLoopLifts.loop_sign_invariant",
+      "kind": "theorem",
+      "statement_id": "sha256:82c1fe8f926f36023cb98789fb9a8d9f1950e832c468d132d53a4e8b6e03ab96",
+      "line": 175,
+      "signature": "theorem loop_sign_invariant (e f : Bool) (x y u v q : U) : loopWord (liftSign e x) y (liftSign f u) v q = loopWord x y u v q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_purity": {
       "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
       "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.two_sheet_purity",
       "kind": "theorem",
-      "statement_id": "sha256:d5454b83f0a2c224426412171cb15e71d8956392b594ba61c29d57438f10e0fe",
-      "line": 144,
+      "statement_id": "sha256:fbecaacce5892ed6cfb21b5ca384076e3fd4854e24b7ca20a93741702d6479f4",
+      "line": 146,
       "signature": "theorem two_sheet_purity (r : ℚ) (M : State) (k : ℕ) : let N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.two_sheet_reachability",
+      "kind": "theorem",
+      "statement_id": "sha256:fbecaacce5892ed6cfb21b5ca384076e3fd4854e24b7ca20a93741702d6479f4",
+      "line": 327,
+      "signature": "theorem two_sheet_reachability (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ X Z : ℚ, N = output X Z ∧ (if r = 0 then X = 0 ∧ Z^2 ≤ 1 else (X / r^(k+1))^2 + Z^2 ≤ 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -18458,8 +18526,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
       "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.uniform_gate_twirl",
       "kind": "theorem",
-      "statement_id": "sha256:d5454b83f0a2c224426412171cb15e71d8956392b594ba61c29d57438f10e0fe",
-      "line": 42,
+      "statement_id": "sha256:fbecaacce5892ed6cfb21b5ca384076e3fd4854e24b7ca20a93741702d6479f4",
+      "line": 44,
       "signature": "theorem uniform_gate_twirl (X : Mat) : gateMean X = (X.trace / 4) • (1 : Mat)",
       "axioms": [
         "Classical.choice",
@@ -34312,18 +34380,26 @@
       "line": 191,
       "signature": "theorem monotone_tail_quadratic_depth_cubic_mass {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1 / 2) : ∃ A : ℝ → ℝ, Monotone A ∧ (∀ t ≥ 1, 0 ≤ A t) ∧ (∀ t ∉ Icc (2 - s) (2 + s), A t = t) ∧ Integrable (fun t => (A t - t) / t ^ 2) ∧ let Q"
     },
-    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonWidth.exists_background": {
-      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonWidth",
-      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonWidth.exists_background",
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonPrimePowers.classify": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonPrimePowers",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonPrimePowers.classify",
       "kind": "theorem",
-      "statement_id": "sha256:d96744f2bf78864a921fc562539505674023bd4021ea220d51cb2df6d3fe27e2",
-      "line": 551,
-      "signature": "theorem exists_background {η : ℝ} (hη : 0 < η) : ∃ B : ℝ → ℝ, ContDiffOn ℝ ∞ B (Ioo 0 (log 4)) ∧ ∀ t ∈ Ioo 0 (log 4), actualTrace η t = B t + (log 2 / sqrt 2) * clippedRamp η (log 2) t + (log 3 / sqrt 3) * clippedRamp η (log 3) t",
+      "statement_id": "sha256:98fb5bb77728996fc057ae663cf187900aabf5329d4b46ef01c3dfa620523025",
+      "line": 275,
+      "signature": "theorem classify {η : ℝ} (hη : 0 < η) : ContDiffOn ℝ ∞ (fun t => actualTrace η t - primePowerResponse η t) (Ioi 0) ∧ (∀ {t : ℝ}, 0 < t → (DifferentiableAt ℝ (actualTrace η) t ↔ ∀ n : ℕ, IsPrimePow n → t ≠ log n)) ∧ (∀ {n : ℕ}, IsPrimePow n → DifferentiableWithinAt ℝ (actualTrace η) (Iic (log n)) (log n) ∧ DifferentiableWithinAt ℝ (actualTrace η) (Ici (log n)) (log n) ∧ derivWithin (actualTrace η) (Ici (log n)) (log n) - derivWithin (actualTrace η) (Iic (log n)) (log n) = ArithmeticFunction.vonMangoldt n / sqrt n)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonWidth.exists_background": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonWidth",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonWidth.exists_background",
+      "kind": "theorem",
+      "statement_id": "sha256:a4275e52b88c7d1ec1ae56a282baf957750987c72a75bedf7814e73456ced980",
+      "line": 551,
+      "signature": "theorem exists_background {η : ℝ} (hη : 0 < η) : ∃ B : ℝ → ℝ, ContDiffOn ℝ ∞ B (Ioo 0 (log 4)) ∧ ∀ t ∈ Ioo 0 (log 4), actualTrace η t = B t + (log 2 / sqrt 2) * clippedRamp η (log 2) t + (log 3 / sqrt 3) * clippedRamp η (log 3) t"
     },
     "D5/S3/Weil/Mertens/IntegratedExplicit/PrimeAttainedCriticalWidth.prime_tail_zero_liminf_iff_le_critical_width": {
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PrimeAttainedCriticalWidth",

@@ -219,6 +219,76 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 
 在 Klein64 上，混合两种不同的循环平移要保留一个量子比特，混合全部八种要保留三个。即使用十份输入，只比较一个基态和二十一个相位态的精确概率，也足以推出这个维数下界。
 
+### 固定子系统维数时，哪些选胞表可以出现？ {#klein64-retained-gram-tables}
+
+先给定一张表，再问是否存在一个联合态产生它。当 $h=1$ 时，每个母胞块只有一个复数。增加子系统能级后，一块可以容纳多个互相正交的分量。
+
+::: {.theorem #thm-klein64-retained-gram title="保留有限子系统的选胞表" status="written-proof" proof="pf-klein64-retained-gram" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Gram description of retained child levels" request="https://github.com/the-omega-institute/trureturing-requests/issues/1511"}
+设母系统有 $d$ 个标签，保留的子系统有 $h\ge1$ 个能级。概率表 $p$ 能写成某个联合密度态 $Y$ 的读数 $p_{ij}=\|Y_{ij}\|_F^2/\operatorname{tr}(Y^2)$，当且仅当存在同阶的复正半定矩阵 $G_i$，使 $p_{ij}=\operatorname{tr}(G_iG_j)$ 且每个 $G_i$ 的秩至多为 $h$。共同的矩阵阶数可取至多 $dh$。因此对每个固定的 $d,h$，可实现的读数构成紧的半代数集。
+:::
+
+::: {.proof #pf-klein64-retained-gram}
+将 $Y$ 缩放到 Frobenius 范数一并写成 $BB^*$，按母标签把 $B$ 分成各有 $h$ 行的块 $B_i$。取 $G_i=B_i^*B_i$，由迹的循环性即得 $\|B_iB_j^*\|_F^2=\operatorname{tr}(G_iG_j)$。反过来，把所有 $G_i$ 限于它们的值域之和，维数至多为各秩之和。取各有 $h$ 行的因子使 $B_i^*B_i=G_i$，再把它们上下排成 $B$。由 $\sum_{ij}p_{ij}=1$ 得 $\|BB^*\|_F=1$，将 $BB^*$ 归一化到迹一即得所求态。密度态集紧，读数映射连续，故其像紧。固定的矩阵阶数把条件化成有限个实多项式等式与不等式；投影到 $p$ 的坐标后仍为半代数集。
+
+若赋予两张表权重 $\alpha,1-\alpha$，将各自的因子乘以 $\sqrt\alpha,\sqrt{1-\alpha}$ 后作直和，就能用两个子系统维数之和实现混合表。放宽到任意有限子系统维数，所得是完全正半定锥中总项和为一的截面。通常的 cpsd 秩极小化各因子的共同阶数；这里最小的子系统维数则是所有分解中最大单因子秩的最小值。[Gram 分解与回构](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427149480) · [cpsd 秩的定义](https://www.sciencedirect.com/science/article/pii/S0024379516304888)
+:::
+
+**有理概率也可能需要复相位。** 取 $e_0,e_1,e_0+e_1,e_0+i e_1$ 的 Gram 矩阵并归一化为迹一。读数的四行依次为 $(1,0,1,1),(0,1,1,1),(1,1,4,2),(1,1,2,4)$，分母均为 $22$。若有实密度态产生同表，缩放其 Gram 向量后，前两个向量正交归一，后两个向量在这两个方向的投影已耗尽各自的平方范数二。后两者各自的坐标只能是 $(\pm1,\pm1)$，故内积的绝对值只能取零或二，而表要求 $\sqrt2$。三个母标签上的半正定矩阵逐项取模仍半正定，故四是出现这种区别的最少标签数。
+
+每个复数 $a+ib$ 都可换成行向量分别为 $(a,-b),(b,a)$ 的实二阶矩阵。对一个复联合态作此替换再除以二，便得到迹一的实联合态，母胞块的范数平方与全局纯度同时减半。这个逐态构造把子系统从 $h$ 个复能级增至 $2h$ 个实能级，并保留同一张母胞表。上述四标签例在 $h=1$ 时达到这个倍数。[有理反例与最近实态距离](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427200291)
+
+::: {.proposition #prop-klein64-unbounded-child title="八个母标签所需的精确子系统维数无上界" status="written-proof" proof="pf-klein64-unbounded-child" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Unbounded exact child dimension on eight labels" request="https://github.com/the-omega-institute/trureturing-requests/issues/1512"}
+对每个整数 $k\ge1$，同一组 $64$ 个胞上都有一张有理概率表 $p_k$，使精确实现所需的最小子系统维数为 $k+1$。存在一张单用母系统即可得到的表 $p_\infty$，满足 $\operatorname{TV}(p_k,p_\infty)=\delta+\delta^2$，其中 $\delta=1/(4k+2)$。取 $k=100$，精确实现需要 $101$ 个能级，但与 $p_\infty$ 的总变差距离仅为 $403/161604<0.0025$。
+:::
+
+::: {.proof #pf-klein64-unbounded-child}
+记 $n=2k+1$，$\lambda=4k/n$。使用 Mančinska、Prakash 与 Schafhauser 的奇数维四投影族。四个秩 $k$ 的投影 $P_i$ 作用在 $n$ 维空间上，和为 $\lambda I$，对指标置换对称。可从 $k=0$ 时一维空间上的四个零投影出发构造它们。令 $Q_i=I-P_i$、$\beta=4-\lambda$，用 $Vv=(Q_iv)_i/\sqrt\beta$ 把原空间等距嵌入四个值域的直和。将每个坐标分量投影至 $V$ 的像的正交补。该分量中的向量在 $V$ 的像上的投影消耗原平方范数的 $1/\beta$，故余下的平方范数比例均为 $1-1/\beta$。缩放后得到四个等距嵌入。它们的值域投影作用在 $2k+3$ 维正交补上，秩均为 $k+1$，总和为该空间恒等算子的 $\beta/(\beta-1)$ 倍。这就给出下一项，且构造保持四指标的置换对称。[四投影族，§7.1](https://arxiv.org/abs/2103.01729)
+
+将八个因子标成 $(i,+),(i,-)$，分别取 $P_i,Q_i$。因子之和为 $4I$，故迹 Gram 矩阵除以 $16n$ 就是概率表 $p_k$。除法前的二阶对角块为 $\operatorname{diag}(k,k+1)$。其余各块的两行为 $(t,k-t),(k-t,1+t)$，其中 $t=k(\lambda-1)/3$，由指标对称及对 $j\ne i$ 求和 $\operatorname{tr}(P_iP_j)$ 得到。对这张表的任一正半定 Gram 分解，每对因子的和都是同一个 $T$，四个正号因子的和为 $\lambda T$。这是因为上述各线性关系的差的平方范数都由 Gram 表确定。每对因子之间的读数为零，故支撑正交。在 $T$ 的支撑上，正号因子可写为 $TE_i$，其中 $E_i$ 是与 $T$ 可交换的投影，且 $\sum_i E_i=\lambda I$。取迹并利用 $\gcd(4k,n)=1$，得 $n\mid\operatorname{rank}T$。每对因子的秩之和为 $\operatorname{rank}T$，较大者至少为 $k+1$。原构造达到了这个下界。
+
+取 Bloch 球上正四面体四个方向的秩一投影及其四个补投影。不同正号投影的迹内积为 $1/3$，因子的 Gram 表除以 $32$ 后给出子系统维数为一的极限表 $p_\infty$。在 $16(p_k-p_\infty)$ 中，各对角块的对角元为 $-\delta,+\delta$。其余十二块各有两个对角元 $-\delta+4\delta^2/3,\delta+4\delta^2/3$，两个非对角元均为 $-4\delta^2/3$。将各项取绝对值，加总再除以 $32$ 即得总变差距离。[有理表的显式条目与维数证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427339256)
+:::
+
+### 四面体选胞表需要哪些数？ {#klein64-rational-tetrahedron}
+
+把八个母标签配成四对。每个对角胞的概率为 $1/16$，同一对中两个不同标签之间为零。来自不同对的两个标签同号时为 $1/48$，异号时为 $1/24$。取量子比特 Bloch 球上四个正四面体顶点及其对跖点，八个单位自旋向量的 Gram 矩阵经迹一归一化就给出这张表。若要求制备态的实部与虚部逐项有理，还需要多少子能级？
+
+::: {.theorem #thm-klein64-gaussian-tetra title="四面体表的有理实现" status="written-proof" proof="pf-klein64-gaussian-tetra" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Rational realizations of the tetrahedral table" request="https://github.com/the-omega-institute/trureturing-requests/issues/1518"}
+按母胞块的 Frobenius 范数平方归一化读数。若联合密度矩阵的条目限于高斯有理数 $\mathbb Q(i)$，则精确给出这张表所需的最小子系统维数为二。若条目限于实有理数，所需的最小维数恰为三。
+:::
+
+::: {.proof #pf-klein64-gaussian-tetra}
+维数为一时，两个异对同号标签之间的概率与对角概率之比为 $1/3$，它必须是一个高斯有理数的模方。整数的两个平方之和若被三整除，两个整数都被三整除，因此非零高斯有理模方在三处的赋值总是偶数。$1/3$ 的赋值为负一。
+
+在有理四元数上取 $a=(1+i+j)/3$。令 $u$ 遍历三个纯虚四元数，其坐标依次为 $(2,2,0),(-2,0,2),(0,-2,-2)$。四个正号向量取 $e_1$ 以及 $v=(a,ua/2)$。这些向量均有范数一。两个不同的 $u$ 点积为 $-4$，叉积长度平方为 $48$，故 $|1+\bar u_i u_j/4|^2=3$。于是异对正号向量内积的模方都是 $1/3$。给 $e_1$ 配上 $e_2$；给每个 $v$ 配上 $(e_2-v\langle v,e_2\rangle)(1+i+j)$，它与 $v$ 正交且归一。每对是四元数二维空间的正交归一基，故异对异号内积模方为 $2/3$，异对负号之间为 $1/3$。
+
+将 $z+wj$ 替换为两行分别为 $(z,w),(-\bar w,\bar z)$ 的复矩阵。这一表示保持乘法与共轭转置。有理四元数的像有高斯有理条目。对上述八个向量的 Gram 矩阵作此替换，得到迹为 $16$ 的正半定矩阵，每一块的 Frobenius 范数平方为对应四元数模方的两倍。归一化后即在两个子能级上得到所求表。
+
+在实有理数上，把六个坐标标成四元集合的二元子集。给第 $i$ 个正号标签挑出含 $i$ 的三个坐标，负号挑出余下三个。将每个标签的三个坐标行向量叠成三行块，再叠起八个块得到 $B$。异对同号选择交于一个坐标，异对异号交于两个。故 $BB^{\mathsf T}$ 经迹一归一化就是三能级的实有理实现。[有理构造与精确内积](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427915618)
+
+为排除实有理的两个能级，设 $Y$ 是这样的联合态，$H$ 是它的像，$P$ 是投影到 $H$ 的正交投影。它可由像空间的有理基算出，有有理条目。令 $D_a$ 为母标签的坐标投影，取未归一化因子 $G_a=Y^{1/2}D_aY^{1/2}$。各对因子的和相等，因为各对和的差的平方范数由表算得为零。公共和为 $T=Y/4$。每对支撑正交，故在 $H$ 上，正号因子等于 $TE_i$，其中 $E_i$ 是与 $T$ 可交换的支撑投影。消去两侧的 $Y^{1/2}$ 得 $E_i=4PD_{i,+}P$，所以这些投影在 $H$ 上有理。每个因子秩至多为二，故 $\dim H\le4$。
+
+令 $A_i=2E_i-I$。由表可算得四个正号因子之和为 $2T$，故 $\sum_i A_i=0$。将 $A_1$ 分别与 $A_2,A_3,A_4$ 取半和，记为 $U,V,W$。四个 $A_i$ 分别是这三个轴按 $+++,+--,-+-,--+$ 取和。把它们的平方和 $I$ 逐个比较，可得三轴两两反交换且 $U^2+V^2+W^2=I$。以 $\operatorname{tr}(T^2\,\cdot)/\operatorname{tr}(T^2)$ 取均值，表的各项给出每轴均值为零、平方均值为 $1/3$。
+
+三个平方彼此可交换并与三轴可交换。在它们的共同特征空间上，把非零轴归一化为对称对合。若三轴都非零，前两轴可写成在两半上分别取正负号以及交换这两半的算子。第三轴的非对角块必须是反对称的正交矩阵，因此两半各有二维，已占满整个 $H$。与三轴可交换的对称矩阵在两半上都是同一个与二维直角旋转可交换的对称块，必为标量。因此 $T=tI$，其中 $t$ 有理，且每个轴的平方为 $I/3$。写 $C_i=D_{i,+}|_H$，则 $4C_i^*C_i=E_i$，故 $2C_i$ 在 $E_i$ 的像上等距。恒等式 $E_1U^2E_1=E_1E_2E_1$ 给出正号标签间的块 $Y_{12}=4C_1TC_2^*$ 满足 $Y_{12}Y_{12}^{\mathsf T}=t^2 I/3$。其第一行的有理坐标经 $t$ 缩放后，模方须为 $1/3$，矛盾。
+
+余下的共同特征空间可拆成直线和实平面。在一条直线上恰有一个轴非零，取值 $\pm1$。两个非零轴作用时，在第一个归一化对合的正半空间取 $T$ 的正交特征基，第二个对合将各基向量配到负半空间，给出二维不变平面。在每个这样的平面上 $T$ 为标量，两个非零轴都无迹。若全是直线，每轴须同时有正负号才能使均值为零，共需六维。若只有一个平面，缺失的轴必须占用另两条符号相反且权重相等的直线。若有两个平面，它们必须缺失不同的轴。因此总能选一轴 $U$，其核与像均为二维，$T$ 在两者上各为标量 $t_1,t_2$。两空间都是有理的，故两标量均有理。相应的 $E_1,E_2$ 在两平面上各秩一，在核上互补，在像上由 $E_1U^2E_1=E_1E_2E_1$ 可知交叠非零。于是交叉块 $Y_{12}$ 秩一，而对角块 $Y_{11}$ 的两个特征值为 $t_1,t_2$。有理秩一的二阶矩阵可写作两个有理向量的外积，其 Frobenius 范数平方是两个高斯有理范数之积。对角块范数平方 $t_1^2+t_2^2$ 也是高斯有理范数。两者之比理应仍是高斯有理范数，表中却为 $1/3$。这排除了最后一种可能。[实有理两能级障碍](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428120581)
+
+若允许任意实数条目，最小维数恰为二。把复母态的每个条目换成对应的实二阶乘法矩阵，再归一化其迹，即得两个实子能级的实现。若只有一个实能级，每对正交因子均秩一，它们张成的公共支撑是实平面。由表的条目，四个正负因子之差的 Gram 矩阵秩为三。这四个差均与公共和迹正交，而实平面上与给定非零矩阵迹正交的对称矩阵空间仅有二维，矛盾。
+:::
+
+::: {.corollary #cor-klein64-tetra-denominator title="四面体读数的分母代价" status="written-proof" proof="pf-klein64-tetra-denominator" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Denominator cost of tetrahedral readings" request="https://github.com/the-omega-institute/trureturing-requests/issues/1521"}
+令迹一联合密度矩阵所有条目的公分母至多为 $D$。使用一个高斯有理子能级，或两个实有理子能级时，与四面体表的最小总变差距离在 $D\to\infty$ 时均为 $\Theta(D^{-2})$。
+:::
+
+::: {.proof #pf-klein64-tetra-denominator}
+设 $dY$ 的条目为整数（复情形为高斯整数）。全部胞的概率有公分母 $S=\operatorname{tr}((dY)^2)\le d^2\le D^2$。目标概率的分母均整除 $48$。由上文的精确实现障碍，至少有一个坐标与目标相差 $1/(48D^2)$ 或更多，故总变差距离亦有这个下界。
+
+为达到同阶上界，令 $\omega=(-1+i\sqrt3)/2$。取 $e_1$ 以及三个自旋向量 $(1,(1+i)\omega^r)/\sqrt3$，其中 $r=0,1,2$，再给每个向量 $v$ 配上正交伙伴 $(-\overline{v_2},\overline{v_1})$。异对正号向量的内积模方为 $1/3$，故八个向量归一化到迹一的 Gram 矩阵给出目标表。它可写成 $A+\sqrt3 B$，其中 $A,B$ 具有高斯有理条目。在域中固定 $i$ 并反转 $\sqrt3$ 的符号，该自同构与复共轭可交换。把它作用于 Gram 分解，所得 $A-\sqrt3 B$ 也是正半定的迹一矩阵。因此在整个 $|t|\le\sqrt3$ 段上，$A+tB$ 都是密度矩阵。由于纯度至少为 $1/8$，归一化后的各项读数在这段上是 $t$ 的 Lipschitz 函数。
+
+令 $a+b\sqrt3=(1+\sqrt3)(2+\sqrt3)^j$，其中 $j\ge0$。于是 $a^2-3b^2=-2$，故 $a/b$ 从下方逼近 $\sqrt3$，误差为 $2/[b^2(\sqrt3+a/b)]$。相邻分母之比小于四。取能消去 $A,B$ 全部条目分母的固定整数 $L$，选满足 $Lb\le D$ 的最大 $b$，则当 $D$ 足够大时 $b>D/(4L)$。所得态保持正半定，读数误差为 $O(D^{-2})$。实化到两个子能级保持母胞读数，公分母至多翻倍。[单侧 Pell 逼近构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428207293) · [实有理误差界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428256273)
+:::
+
 ### 让三面镜共读同一张表 {#klein64-common-readout-probabilities}
 
 上述相等检验还可用来比较两个输入寄存器的制备。先确定每个寄存器单独容许哪些实密度表，再看它们合在一起可以产生怎样的读数。

@@ -513,6 +513,10 @@ $$
 
 依次比较有理数，取首个 $B_k\le U_k$ 的下标。此前余量逐步严格下降。由于 $s_k\ge12$，每走一帧，比值 $B_k/U_k$ 乘以 $(s_k+6)/(64s_k)\le3/128$，所以比较必定终止。又有 $U_k/64<L_{k+1}$，因为 $3(s_k+13)<64s_k$；于是 $B_{k+1}\le U_k/64<H_{k+1}$。从第 $k+1$ 帧起余量严格上升，全部最低点都在 $\{k,k+1\}$。检验这两处余量的符号时，可以直接对两处各自求有理上下界，省去判断哪一帧更低的步骤。
 
+也可以只计算一个端点的余量。对整数 $q=2^a m>5040$（$m$ 为奇数），记 $x=\log_{64}q$、$C=e^\gamma$、$B=\lfloor\log_2q\rfloor+1$、$W=63xD(m)/(64C\,2^a)$。细化 $W$ 的有理包围，取有理上界 $W\le V\le(1+1/B)W$，令 $j$ 为满足 $64^j\ge V$ 的最小非负整数。全部极小点都在 $\{j,j+1\}$，且 $R(64^jq)$ 比整条射线的最小余量至多高出 $\delta=C(j+\tfrac12)/[x(x+j+\tfrac12)]$。若这个端点的余量在有理区间 $[\ell,u]$ 内，且 $d\ge\delta$ 是有理数，则最小余量在 $[\ell-d,u]$ 内。$\ell>d$ 证明整条射线严格为正，$u<0$ 给出严格负见证 $64^jq$。例如 $q=3^{292}$ 时可取 $V=63.95$，于是 $j=1$，第 $2$ 帧达到最低点。实际高出的余量约为 $0.00042106960137$，误差界约为 $0.00044046076399$。事先固定任一蓝图前缀和一个初始标号后，对任意 $u\in[0,1]$，仍有 $3$ 的幂使实际误差与 $\delta$ 的比值趋于 $u$。[单端点误差的书面推导与算例](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427842991) · [指定前缀的尖锐性](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427888577)
+
+给定整数 $p\ge0$，也可将整条射线的最低余量包到宽度 $2^{-p}$。令 $u=1/(2(x+j)+1)$。以 $2\operatorname{atanh}(u)$ 的前 $s$ 个奇次幂项逼近两候选的对数标尺增量，余项位于 $[0,2u^{2s+1}/((2s+1)(1-u^2))]$。取 $\ell=\lfloor\log_2((B+2+6j)/3)\rfloor$ 和 $s=\max(1,\lceil(p+1)/(2\ell)\rceil)$，把余项区间的中点加到部分和后，与 $W/(x64^j)$ 比较。即使两帧近乎并列，按所引舍入规则选出的整数 $n$ 也至多比最低点多报 $h=2^{-(p+1)}$。将这一个 $R(n)$ 包在宽度至多 $h$ 的有理区间 $[l,v]$ 内，即可返回 $[l-h,v]$。对 $q=3^{292}$，一项就选中第 2 帧。[端点选择、舍入规则与算例](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428542255)
+
 真正的并列受到更强限制（文献结果与手工推导）。所有满足 $N>5040$ 且 $R(64N)=R(N)$ 的不同整数，其奇部乘法独立。因此在固定奇数 $m>1$ 的整族 $N=2^a m^b$（$b\ge1$）中至多一处并列。证明从一组并列整数的有理除数比增量中取公因子 $q>0$，写作 $B_i=q m_i$。因标尺增量随 $N_i$ 严格递减，正整数 $m_i$ 互异。令 $u=\exp(q/e^\gamma)$，即得 $\ln N_i/\ln64=1/(u^{m_i}-1)$。纯二次幂在合法范围内严格递增。其余整数的对数比无理，由格尔丰德–施奈德定理，$u$ 必为超越数。
 
 ::: {.lemma #lem-robin-tie-reciprocal-powers title="一族有理函数的线性无关性" lean="D5/S3/Arith/FunctionField/ReciprocalPowerIndependence.linear_independent_reciprocal_powers"}
