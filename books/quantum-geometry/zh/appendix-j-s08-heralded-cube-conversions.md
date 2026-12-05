@@ -35,3 +35,34 @@ $$
 此时 $g=(16/81,1/81)$。$D$ 的顶点为 $(0,1),(\pm2/3,-1/3)$。缩放之前，$C_{18}$ 的顶点为 $(\pm1,-1),(\pm1/3,1/3)$。取方向 $w=(2,1)$，可算出 $h_D(w)=1$、$h_E(w)=7/27$、$w\cdot g=11/27$，故支撑不等式给出 $p\le(1-11/27)/(1-7/27)=4/5$。
 
 下界取 $e=(32/243,-1/243)\in E$ 和 $d=(112/243,19/243)\in D$，后者位于边 $2d_1+d_2=1$ 上。代入即得 $g=d/5+4e/5$。这就达到上界，确定了最优概率。
+
+## 从 64 个地址无误读出八类 {#sec-klein64-eight-orbit-readout}
+
+分别制备[第 39.11 节](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code)的两个十二份码字。每个顶点带有一个四面体符号和一个四元集合中的标签。两寄存器共用一套标签；若标签可以同时作任意置换，能区分的只有两个符号和标签是否相同，共八类。测量可以回答「无法判定」，一旦作答就须在每个输入上判对整个类别。
+
+::: {.theorem #thm-klein64-eight-orbit-optimum title="八类有序地址的最优无误读出" status="written-proof" proof="pf-klein64-eight-orbit-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7430368985" request="https://github.com/the-omega-institute/trureturing-requests/issues/1539"}
+允许无结果时，最坏输入上的最优成功概率等于下文实对称 $2\times2$ 矩阵 $F$ 的较小特征值 $P$，且 $0.721916300268<P<0.721916300269$。
+:::
+
+::: {.proof #pf-klein64-eight-orbit-optimum}
+十二份编码中，同符号的单寄存器 Gram 对角元为一，异标签内积为 $b=1/729$。异符号时，同标签内积为零，其余为 $a=64/729$。对两寄存器独立翻转符号作平均，四种符号对共用同一个 $16\times16$ 半正定成功块 $S$，相等与不等标签之间的成功块为零。对两个符号作傅里叶变换，失败 Gram 半正定等价于对 $e,f=\pm1$ 均有 $S\preceq H_e\otimes H_f$，其中 $H_e=(1-b)I+b\mathbf 1\mathbf 1^T+ea(\mathbf 1\mathbf 1^T-I)$。反过来，把成功和失败 Gram 分解成向量，附上互相正交的结果标志，再延拓等距映射，即可对原先 64 个码字实施测量。
+
+再对同时置换四个标签与交换寄存器作平均。四个相等标签对分解为常数线和三维标准表示。六个对称的不等标签对分解为常数、标准和二维表示。六个反对称的不等标签对分解为标准表示及其符号扭转，各为三维。令 $A,B$ 为相等、不等两个常数分量的成功特征值，$C,D,E$ 为相等、对称不等、反对称不等三个标准分量的成功特征值。其余两分量均可取最大值 $M=u_+^2$。相等、不等输入的成功率分别为 $(A+3C)/4$ 和 $(B+3D+3E+5M)/12$，其中 $(l_+,l_-,u_+,u_-)=(924,540,664,792)/729$ 为 $H_\pm$ 在常数与标准分量上的特征值。
+
+令 $h=(l_eu_f+u_el_f)/2$、$z=(l_eu_f-u_el_f)/2$。从张量基换到上述类别基后，常数及标准分量的上界矩阵为
+$$
+U=\tfrac12\begin{pmatrix}1&\sqrt3\\\sqrt3&-1\end{pmatrix},\quad W=\begin{pmatrix}1/\sqrt2&1/\sqrt2&0\\1/\sqrt2&-1/\sqrt2&0\\0&0&1\end{pmatrix},\quad T_{ef}=U^T\operatorname{diag}(l_el_f,u_eu_f)U,\quad N_{ef}=W^T\begin{pmatrix}h&0&z\\0&u_eu_f&0\\z&0&h\end{pmatrix}W.
+$$
+
+取 $J=\operatorname{diag}(1/2,1/(2\sqrt3))$、$K=\left(\begin{smallmatrix}\sqrt3/2&0\\0&1/2\\0&-1/2\end{smallmatrix}\right)$，定义 $F=J^TT_{--}J+K^TN_{+-}K+\operatorname{diag}(0,5M/12)$。对任一单位向量 $w=(x,y)^T$，用 $Jw$ 和 $Kw$ 分别检验两项半正定余量，得到 $x^2 q_{\rm eq}+y^2 q_{\rm neq}\le w^TFw$。右侧取最小即给出上界 $P$。
+
+取其较小特征值的特征向量 $w=(1,r)^T$，其中 $r=(F_{11}-P)/(-F_{12})$。令 $(A,B)=(T_{--}Jw)/(Jw)$、$(C,D,E)=(N_{+-}Kw)/(Kw)$，除法逐坐标进行。特征方程给出 $q_{\rm eq}=q_{\rm neq}=P$。为检验原先 64 输入上的可行性，下表在各上界矩阵中减去相应对角成功矩阵，列出顺序主子式乘 $10^4$ 后的向下取整值。末项为零的两处由余量分别消去 $Jw$ 和 $Kw$ 精确保证。各低阶顺序主子式为正，因此由 Schur 补可知全部失败块半正定。交换两个符号只需用 $\operatorname{diag}(1,1,-1)$ 共轭标准块。成功特征值均为正，乘 $10^4$ 后向下取整依次为 $6938,4789,7312,7745,5708$。
+
+| $ef$ | $T_{ef}$ | $N_{ef}$ |
+| --- | --- | --- |
+| $++$ | 3299, 1948 | 2607, 303, 177 |
+| $+-$ | 2829, 1332 | 2764, 641, 0 |
+| $--$ | 3285, 0 | 2612, 217, 50 |
+
+用有理区间代入上述矩阵即可复核各个整数界。对有理端点 $c/d$ 的平方根，取 $j=\lfloor\sqrt{\lfloor10^{32}c/d\rfloor}\rfloor$，用区间 $[j,j+1]/10^{16}$ 包住它，得到 $2.080428166<r<2.080428167$。由此重建的 Gram 达到上界。 [全体分块证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430368985) · [原十六维问题的独立界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430364645)
+:::

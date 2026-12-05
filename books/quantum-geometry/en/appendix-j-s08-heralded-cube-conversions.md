@@ -35,3 +35,34 @@ For two polygons it suffices to test the outward edge normals of $D$ and $E$. If
 Here $g=(16/81,1/81)$. The vertices of $D$ are $(0,1),(\pm2/3,-1/3)$. Before scaling, $C_{18}$ has vertices $(\pm1,-1),(\pm1/3,1/3)$. In direction $w=(2,1)$ the supports are $h_D(w)=1$, $h_E(w)=7/27$, and $w\cdot g=11/27$. The support inequality gives $p\le(1-11/27)/(1-7/27)=4/5$.
 
 For attainability choose $e=(32/243,-1/243)\in E$ and $d=(112/243,19/243)\in D$. The latter lies on $2d_1+d_2=1$. Direct substitution gives $g=d/5+4e/5$. The two certificates therefore determine the optimal probability exactly.
+
+## Reading eight classes from 64 addresses {#sec-klein64-eight-orbit-readout}
+
+Prepare two independent twelve-copy codewords from [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code). Each vertex has a tetrahedral sign and a label in a four-element set. If the two registers share the same unknown permutation of those labels, only the two signs and the equality of the labels can be reported invariantly. There are eight classes. A conclusive measurement must identify the entire class correctly on every input. It may instead return “inconclusive.”
+
+::: {.theorem #thm-klein64-eight-orbit-optimum title="Exact unambiguous readout of eight address classes" status="written-proof" proof="pf-klein64-eight-orbit-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7430368985" request="https://github.com/the-omega-institute/trureturing-requests/issues/1539"}
+The optimal worst-case conclusive probability is the smaller eigenvalue $P$ of the real symmetric $2\times2$ matrix $F$ below. It satisfies $0.721916300268<P<0.721916300269$.
+:::
+
+::: {.proof #pf-klein64-eight-orbit-optimum}
+Within each sign set, the twelve-copy one-register Gram has diagonal one and off-diagonal $b=1/729$. Between opposite sign sets it has zero on equal labels and $a=64/729$ elsewhere. Average the successful output Gram over independent sign flips in the two registers. It then has the same $16\times16$ positive block $S$ for each sign pair, with zero entries between equal and unequal labels. Fourier transformation on the signs turns positivity of the failure Gram into $S\preceq H_e\otimes H_f$ for $e,f=\pm1$, where $H_e=(1-b)I+b\mathbf 1\mathbf 1^T+ea(\mathbf 1\mathbf 1^T-I)$. Conversely, positive success and failure Grams factor into vectors. Attaching distinct orthogonal flags and extending the isometry gives a measurement on the original 64 codewords.
+
+Average further under simultaneous label permutations and register exchange. The four equal pairs carry a constant line and the standard three-dimensional representation. The six symmetric unequal pairs carry constant, standard and two-dimensional components. The six antisymmetric unequal pairs carry standard and alternating-standard three-dimensional components. Thus the success eigenvalues are $A,B$ on the equal and unequal constant lines and $C,D,E$ on the equal, symmetric unequal and antisymmetric unequal standard copies. The two remaining components can take the maximum $M=u_+^2$. The probabilities on equal and unequal inputs are $(A+3C)/4$ and $(B+3D+3E+5M)/12$. Here $(l_+,l_-,u_+,u_-)=(924,540,664,792)/729$ are the constant and standard eigenvalues of $H_\pm$.
+
+Put $h=(l_eu_f+u_el_f)/2$, $z=(l_eu_f-u_el_f)/2$. Changing from the tensor basis to these class components gives the constant and standard upper bounds
+$$
+U=\tfrac12\begin{pmatrix}1&\sqrt3\\\sqrt3&-1\end{pmatrix},\quad W=\begin{pmatrix}1/\sqrt2&1/\sqrt2&0\\1/\sqrt2&-1/\sqrt2&0\\0&0&1\end{pmatrix},\quad T_{ef}=U^T\operatorname{diag}(l_el_f,u_eu_f)U,\quad N_{ef}=W^T\begin{pmatrix}h&0&z\\0&u_eu_f&0\\z&0&h\end{pmatrix}W.
+$$
+
+With $J=\operatorname{diag}(1/2,1/(2\sqrt3))$ and $K=\left(\begin{smallmatrix}\sqrt3/2&0\\0&1/2\\0&-1/2\end{smallmatrix}\right)$, set $F=J^TT_{--}J+K^TN_{+-}K+\operatorname{diag}(0,5M/12)$. For any unit $w=(x,y)^T$, test the two positive residuals on $Jw$ and $Kw$. Their bounds give $x^2 q_{\rm eq}+y^2 q_{\rm neq}\le w^TFw$. Minimizing yields the upper bound $P$.
+
+Choose its lowest eigenvector $w=(1,r)^T$, with $r=(F_{11}-P)/(-F_{12})$. Set $(A,B)=(T_{--}Jw)/(Jw)$ and $(C,D,E)=(N_{+-}Kw)/(Kw)$ by coordinatewise division. The eigenvector equation gives $q_{\rm eq}=q_{\rm neq}=P$. To check feasibility in all 64 inputs, the table gives the floors of $10^4$ times the successive leading principal minors after subtracting these diagonal success matrices. Each final zero holds exactly because the corresponding matrix annihilates $Jw$ or $Kw$. All proper leading minors are positive, so the Schur complements give positive semidefinite failure blocks. Exchanging the signs conjugates the standard block by $\operatorname{diag}(1,1,-1)$. The success eigenvalues are all positive, as their floors after multiplication by $10^4$ are $6938,4789,7312,7745,5708$.
+
+| $ef$ | $T_{ef}$ | $N_{ef}$ |
+| --- | --- | --- |
+| $++$ | 3299, 1948 | 2607, 303, 177 |
+| $+-$ | 2829, 1332 | 2764, 641, 0 |
+| $--$ | 3285, 0 | 2612, 217, 50 |
+
+These integer enclosures follow by evaluating the displayed matrices with rational intervals. Enclose each square root of a rational endpoint $c/d$ in $[j,j+1]/10^{16}$ with $j=\lfloor\sqrt{\lfloor10^{32}c/d\rfloor}\rfloor$. This gives $2.080428166<r<2.080428167$. The reconstructed Gram attains the upper bound. [Full block certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430368985) · [Independent bounds on the 16-dimensional problem](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430364645)
+:::
