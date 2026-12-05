@@ -329,6 +329,12 @@ $$
 \frac{\sinh t_\epsilon}{t_\epsilon}=\frac{a\sin\epsilon}{\epsilon},\quad t_\epsilon>0.
 $$
 光滑圆盘可以任意逼近此值，等号不能达到。当 $\epsilon\to0$ 时，该无量纲系数趋于 $2.6313096875\ldots$。
+
+若允许光滑圆盘自由选取内禀半径，令 $B=a\sin\epsilon$、$k=\cot\epsilon$。在具有指定球面边界邻域的全部光滑圆盘中，$\max(-K)$ 的下确界为
+$$
+\kappa_*=k^2-B^{-2}=\frac{a^2\cos^2\epsilon-1}{a^2\sin^2\epsilon}.
+$$
+这一界也不可达到。此时 $\epsilon^2\max(-K)$ 的最小极限系数为 $5/9$。
 :::
 
 ::: {.proof #pf-klein64-curvature-cap}
@@ -339,6 +345,14 @@ $$
 F''=\phi'H''+(\phi-s\phi')C''+C\phi''(s)(s')^2\le t^2 F,
 $$
 因为 $H''=t^2H$ 而 $C''=-\epsilon^2C$。度量 $dr^2+\epsilon^2 F(r/\epsilon)^2d\theta^2$ 在双曲中心光滑，角向长度在中心以外为正，边界邻域与要求的球面度量吻合。其曲率满足 $K=-F''/(\epsilon^2F)\ge-t^2/\epsilon^2$。令 $t$ 下降到 $t_\epsilon$ 即得下确界。最后，$\sinh t/t$ 在正半轴严格递增，故极限系数是 $\sinh t/t=3/2$ 的正根之平方。[锐界证明与圆盘构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430785513)
+
+半径自由时，边界周长 $L=2\pi B$，向内测地曲率为 $k$。记 $\kappa=\max(-K)$。当 $\epsilon$ 充分小时，高斯–博内公式给出 $\kappa>0$。若 $\kappa\ge k^2$，所需下界随即成立。否则从边界沿向内单位法线走到割点。法向坐标中的长度密度初值为一，初始导数为 $-k$。与曲率 $-\kappa$ 的雅可比方程比较可知，在割点以前，该密度至多为
+$$
+h(s)=\cosh(\sqrt\kappa s)-\frac{k}{\sqrt\kappa}\sinh(\sqrt\kappa s).
+$$
+规则最短法线段至迟在 $h$ 的首个零点 $R$ 终止。几乎每个内点都有唯一的规则最短法线，故圆盘面积 $A\le L\int_0^R h(s)\,ds=L/(k+\sqrt{k^2-\kappa})$。球面边界邻域有正面积，从而 $2\pi=kL+\int K\,dA>kL-\kappa A\ge L\sqrt{k^2-\kappa}$，得到 $\kappa>\kappa_*$。
+
+为逼近下界，固定 $\kappa>\kappa_*$，用圆周长度除以 $2\pi$ 作坐标 $s\in[0,B]$，取度量 $ds^2/q(s)+s^2d\theta^2$，其曲率为 $-q'(s)/(2s)$。取 $q_H=1+\kappa s^2$ 与 $q_S=a^2-s^2$ 的光滑最小值 $q=q_S+\phi(q_H-q_S)$，其中 $\phi$ 是 $\min(t,0)$ 与对称磨光核的卷积。核的支撑充分小时，$q$ 为正，在中心附近等于 $q_H$，在边界附近等于 $q_S$。其导数为两函数导数的凸组合，故 $q'\le2\kappa s$。中心光滑，在边界用 $s=a\sin r$ 即得指定球面邻域。令 $\kappa\downarrow\kappa_*$，证明在任意光滑圆盘类中下界亦锐。局部分歧次数为二时 $a=3$，半径自由的系数变为 $8/9$。[法向比较与逼近构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431053975)
 :::
 
 **延拓全部 64 个地址算子的几何代价。** 在[第 39.11 节的平坦地址代数](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)中，绕锥点一周在 $M_8(\mathbb Q)$ 上的作用为二阶。局部次数为 $e$ 的提升容许整个代数穿过中心延拓，当且仅当 $e$ 为偶数。其锥角为 $3\pi e$。取仅在四个顶点分歧的 $D$ 次覆盖，每个顶点上方的局部次数之和为 $D$。若处处容许全部地址算子延拓，每个顶点的提升数至多为 $D/2$。因此按覆盖层数平均的负曲率原子总质量至少为 $12\pi-2\pi(4D/2)/D=8\pi$。在四个顶点均为简单分歧的连通二重覆盖上达到等号。各个提升处的圆盘证明只需改取 $a=3e/2$。此时 $\epsilon^2\max(-K)$ 的最小极限系数为 $8.0567778524\ldots$，即 $\sinh u/u=3$ 的正根之平方；在该二重覆盖上可任意逼近。[平坦延拓与几何代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430837150)

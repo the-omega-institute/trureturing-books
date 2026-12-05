@@ -329,6 +329,12 @@ $$
 \frac{\sinh t_\epsilon}{t_\epsilon}=\frac{a\sin\epsilon}{\epsilon},\quad t_\epsilon>0.
 $$
 Smooth caps approach this value without attaining it. The dimensionless coefficient tends to $2.6313096875\ldots$ as $\epsilon\to0$.
+
+If the smooth disk has unrestricted intrinsic radius, set $B=a\sin\epsilon$ and $k=\cot\epsilon$. Over all smooth disks with the specified spherical collar, the infimum of $\max(-K)$ is
+$$
+\kappa_*= k^2-B^{-2}=\frac{a^2\cos^2\epsilon-1}{a^2\sin^2\epsilon}.
+$$
+This infimum is also unattained. In particular, the sharp limiting coefficient for $\epsilon^2\max(-K)$ with free radius is $5/9$.
 :::
 
 ::: {.proof #pf-klein64-curvature-cap}
@@ -339,6 +345,14 @@ $$
 F''=\phi'H''+(\phi-s\phi')C''+C\phi''(s)(s')^2\le t^2 F.
 $$
 Here $H''=t^2H$ and $C''=-\epsilon^2C$. The metric $dr^2+\epsilon^2F(r/\epsilon)^2d\theta^2$ is smooth at its hyperbolic center, positive away from it and spherical in the required collar. Its curvature satisfies $K=-F''/(\epsilon^2 F)\ge-t^2/\epsilon^2$. Let $t$ decrease to $t_\epsilon$. Finally $\sinh t/t$ increases strictly for positive $t$, so the limiting coefficient is the square of the positive root of $\sinh t/t=3/2$. [Proof and cap construction](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430785513)
+
+With the radius free, the boundary length is $L=2\pi B$ and its inward geodesic curvature is $k$. Write $\kappa=\max(-K)>0$, by Gauss–Bonnet for small $\epsilon$. If $\kappa\ge k^2$, the desired lower bound follows. Otherwise follow the inward unit normals from the boundary while they minimize distance. The angular length density has initial value one and derivative $-k$. Up to the cut point it is bounded above by
+$$
+h(s)=\cosh(\sqrt\kappa s)-\frac{k}{\sqrt\kappa}\sinh(\sqrt\kappa s).
+$$
+This is Jacobi comparison with curvature $-\kappa$. Each regular minimizing normal ends by the first zero $R$ of $h$. Almost every interior point admits a unique regular minimizing normal, so the area satisfies $A\le L\int_0^R h(s)\,ds=L/(k+\sqrt{k^2-\kappa})$. The spherical collar has positive area. Hence $2\pi=kL+\int K\,dA>kL-\kappa A\ge L\sqrt{k^2-\kappa}$, giving $\kappa>\kappa_*$.
+
+For any $\kappa>\kappa_*$ use circumference coordinate $s\in[0,B]$ and metric $ds^2/q(s)+s^2d\theta^2$. The curvature equals $-q'(s)/(2s)$. Smooth the minimum of $q_H=1+\kappa s^2$ and $q_S=a^2-s^2$ by writing $q=q_S+\phi(q_H-q_S)$, with $\phi$ a symmetric mollification of $\min(t,0)$. With sufficiently small support, $q$ is positive, equals $q_H$ near zero and $q_S$ near $B$. Its derivative is a convex combination of the profile derivatives, hence $q'\le2\kappa s$. This gives a smooth center and the prescribed spherical collar under $s=a\sin r$. Taking $\kappa\downarrow\kappa_*$ proves sharpness for arbitrary disks. With a local branching degree two, $a=3$ and the free-radius coefficient becomes $8/9$. [Free-radius comparison and smooth approximants](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431053975)
 :::
 
 **Cost of extending all 64 address operators.** In the [flat address algebra of §39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension), a meridian has order two on $M_8(\mathbb Q)$. A lift of local degree $e$ admits the full algebra across its center exactly when $e$ is even. Its cone angle is $3\pi e$. For a degree $D$ cover branched only at the four vertices, the sum of local degrees over each vertex is $D$. If every lift admits the full algebra, each vertex has at most $D/2$ lifts. Their total negative curvature mass per sheet is consequently at least $12\pi-2\pi(4D/2)/D=8\pi$. The connected double cover simply branched at all four vertices attains equality. The cap proof at each lift uses $a=3e/2$. The least possible limiting coefficient for $\epsilon^2\max(-K)$ is then $8.0567778524\ldots$, the square of the positive root of $\sinh u/u=3$, attained as an infimum on that double cover. [Flat extension and geometric cost](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430837150)
