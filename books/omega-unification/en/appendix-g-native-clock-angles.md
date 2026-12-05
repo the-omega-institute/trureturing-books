@@ -553,3 +553,75 @@ For intended endpoint $p_0$, let $p_h$ be its nearest horizontal lift of $h$, an
 For every quartet of clock types that does not share a value at either pole, the replay proves that the span of their saturated clock values is greater than $13Z/25$. It uses two half-angle charts $T$ and $1/T$ on $[0,1]$. For each quartet and each ordered pair of its types, it forms the polynomial difference whose positivity implies a clock gap greater than $13Z/25$. Bivariate Bernstein subdivision in the half-angle parameter and $6Z$ verifies that at least one such difference is positive on each rectangle. The exact calculation covers 140 quartets in 388 rectangles.
 
 Under $\eta\le Z^2/80$, the possible spread of the saturated clocks associated with one actual common clock is strictly below $13Z/25$. Thus any four associated types lie in a common pole group. If a larger set of types were contained in neither pole group of one of its members, choose a second and a third member witnessing failure at the respective poles. Extend these to four types to obtain a contradiction. Consequently a saturated group is still covered by at most three types or by one pole group. The previous finite table applies without enlargement, proving five adaptive queries throughout the displayed width. At $Z=1/6$ this gives five through $e=35/37+1/2880$.
+
+#### The cubic adaptive threshold {#ou-native-adaptive-cubic}
+
+With exact clock and one exact Hopf coordinate, the equal half-width at the transition from five to six adaptive queries satisfies
+$$
+e_*(\delta)=1-\frac43\delta^2-\frac{2}{9\sqrt3}\delta^3+O(\delta^4).
+$$
+This holds for any of the three choices of exact axis.
+
+Put $c=1/\sqrt3$ and $e=1-4\delta^2/3+4c^3K\delta^3$. At an intermediate nominal clock $C_0$ and a center in the noisy plane, write the endpoint in the tangent coordinates of the preceding analysis as $fp_0+\delta(ap_x+bp_y+tp_t)$, where $f=\sqrt{1-\delta^2(a^2+b^2+t^2)}$. The cap condition is $a^2+b^2+t^2\le(\sin\delta/\delta)^2$. Write $X$ for the reported exact component divided by $2\delta$ and $m=(C-C_0)/\delta$. Direct quaternion multiplication gives
+$$
+ X=fa+\delta s bt,\quad
+ m=f(\sigma a+\beta b+\gamma t)+\delta Q(a,b,t),\quad H=a^2+b^2,
+$$
+where $s=(h_0\times j)\cdot n$ is a sign and $Q$ is the quadratic clock form on the tangent space after subtracting $C_0$ times the squared norm. The true magnitude in the intended signed direction is $1-2\delta^2H$. Consequently opposite intended signs on the same noisy axis can share a report only if
+$$
+H_i+H_j\ge \frac43-4c^3K\delta .
+$$
+For small $\delta$ this pair condition is also sufficient for the noisy-coordinate reports once the endpoints with a common $X,m$ have been chosen. All opposite-sign pairs on an axis give pairwise intersecting error intervals. Endpoints on the other axis have coordinate $O(\delta)$, so their error intervals intersect every interval from either sign. Real intervals have a common point when they intersect pairwise, and the two noisy coordinates can be reported independently.
+
+Call an antipodal $A_\sigma,D_\sigma$ pair a same-sign clock pair and an antipodal $A_+,A_-$ pair an opposite-sign clock pair. If either kind is absent, one of the earlier two enclosing tables applies. For a report containing both kinds, the preceding leading bounds, with uniform errors $O(\delta)$, give
+$$
+X^2\ge c^2-O(\delta),\qquad X^2+m^2\le c^2+O(\delta).
+$$
+Thus $m=O(\sqrt\delta)$ and $X=\chi c+O(\delta)$ for a sign $\chi$. For any endpoint with an antipodal mate, $H=2/3+O(\sqrt\delta)$. Indeed the type $A$ and type $D$ linear constraints give $H\le2/3+O(\sqrt\delta)$, and the type $B$ constraint gives the same bound because $b^2-t^2=(\beta b+\gamma t)(\beta b-\gamma t)=O(\sqrt\delta)$. The pair inequality gives the lower bound for each mate.
+
+Set
+$$
+ U=\frac{X^2-c^2+m^2}{2c^3\delta},\qquad V=\frac{Xm}{c^3\delta}.
+$$
+For gates with antipodal mates, the following affine expressions $S_g$ bound $(H-2/3)/(2c^3\delta)$ from above with error $O(\sqrt\delta)$:
+$$
+ S_{A_\sigma}=-U+\sigma V+1,\qquad
+ S_{D_\sigma}=2U-\sigma V+2,\qquad
+ S_B=U/2+|V|/2+b_B .
+$$
+The sign-dependent offset $b_B$ is $1/2$ or $-1/2$ and changes sign with $\chi$. For fixed finite $U,V$ every expression is attained with error $O(\delta)$ while satisfying the exact readouts and the cap.
+
+For type $A$, solve the clock for the phase using $a=X-\delta sbt+O(\delta^2)$ and bound $H$ by $(\sin\delta/\delta)^2-t^2$. At the limit $(a,b,t)=c(\chi,y,-\sigma\chi/\gamma)$ with $y=\pm1$. In units of $2c^3$, the correction to the base $1-(m-\sigma X)^2$ is
+$$
+ -\sigma\chi\bigl[Q(z)-\sigma s z_2z_3\bigr],
+ \qquad z=(\chi,y,-\sigma\chi/\gamma).
+$$
+The maximum is $1$. The two choices of $y$ define actual cap boundary branches by solving the exact component, clock and cap equations. The Jacobian in $(a,t,b)$ is triangular at $\delta=0$ with nonzero diagonal entries $1,\gamma,2b$.
+
+For type $D$, solve the clock for $b$ and expand $H=a^2+b^2$. The base is $X^2+(m-\sigma X)^2$ and the correction in the same units is
+$$
+ \sigma\chi Q(z)-2\chi s z_2z_3,\qquad
+ z=(\chi,-\sigma\chi/\beta,r),\quad -1\le r\le1.
+$$
+The maximum is $2$. The replay checks the endpoints and any interior maximum of the phase quadratic. For an interior maximizer, fix the phase and solve the two readouts inside the cap. For an endpoint maximizer, solve also the cap equation, whose derivative in the free phase is $2t\ne0$ at the limit. In normalizing the base of type $D$, a term $-m^2/(2c^3\delta)$ can be dropped for the upper bound.
+
+For type $B$, let $\epsilon$ be the sign of $\beta b$ at the limit. The boundary branch has $(a,b,t)\to c(\chi,\beta\epsilon,-\gamma\epsilon)$. At fixed $X,m$, solve the exact readouts for $a,t$ as functions of $b$. At the limiting point the derivative of the squared norm with respect to $b$ is $4b$, and that of $H$ is $2b$. Therefore the boundary branch maximizes $H$ locally on that sign. At $\delta=0$ its value is
+$$
+ \frac{1+X^2}{2}+\frac{\epsilon m}{2}\sqrt{2(1-X^2)-m^2}.
+$$
+Its $\delta$ derivative at $(X,m)=(\chi c,0)$, in units of $2c^3$, is
+$$
+ \frac{-\chi s z_2z_3-\epsilon Q(z)}2,\qquad
+ z=(\chi,\beta\epsilon,-\gamma\epsilon).
+$$
+The replay verifies that this derivative is $b_B$ on both branches for every gate. The square root contribution is $\epsilon c m+O(\delta^{3/2})$ in the report regime, and maximizing the two signs replaces $\epsilon c m$ by $|Xm|+O(\delta^{3/2})$. Dropping the nonpositive $-m^2/(4c^3\delta)$ in the normalized base gives the stated score. These estimates use $m=O(\sqrt\delta)$ and allow $m/\delta$ to grow without bound.
+
+Each implicit branch extends to an open neighborhood of its limiting readouts. Choose a smaller closed neighborhood inside it. Its derivatives through order two are bounded there by smoothness, and a single neighborhood size and bound work for this finite collection. The algebraic remainders are also uniform because the cap coordinates stay bounded. For type $A$, the coordinates of any gate with an antipodal mate are within $O(\sqrt\delta)$ of one of the stated limiting boundary points. For type $D$, the free phase is within $O(\sqrt\delta)$ of the limiting interval. For type $B$, the boundary branches are smooth in $(X,m,\delta)$, and the difference between their actual $\delta$ derivatives and the limiting derivatives is $O(\sqrt\delta)$. For the converse with fixed finite $U,V$, take $X=\chi\sqrt{c^2+2c^3U\delta}$ and $m=c^3V\delta/X$. The displayed definition of $U$ then has only $O(\delta)$ error. Each maximizing branch has an expansion with error $O(\delta)$ in the normalized score, since $X-\chi c$ and $m$ are both $O(\delta)$. Use those branches only for gates having an antipodal mate. A gate lacking such a mate can realize the same exact readouts with cap slack. At the limiting readouts, choose $b=0$ for $A$, $t=0$ for $D$, and $b=t=0$ for $B$, using the clock to determine the remaining coordinate. The two readout equations have independent linear parts there.
+
+The finite certificate enumerates subsets within each of the four signed noisy-axis groups, at each intermediate clock level and for both $\chi$. Gates of the same score and clock type on a signed axis enter together. For each subset, require $S_i+S_j\ge-2K$ for all opposite-sign pairs, with no inequality for a sign lacking an opposite mate. Split by the sign of $V$ and eliminate $U$ by pairing its lower and upper bounds. The resulting half-lines for $|V|\ge0$ are checked in rational arithmetic. The same elimination tests strict inequalities by requiring the appropriate endpoints to be open. The two extreme clocks and the nonzero nominal exact components use their known single-axis masks. Near the widths considered here these masks are realizable by the common horizontal clockwise or counterclockwise lifts and by nominal endpoints, respectively.
+
+At $K_0=-1/6$, form the strict table and add every mask missing either kind of clock pair. Also add the weak tables at $K=-1/8$ restricted to $|V|\ge100$. This union has 404 maximal masks across the twelve resets and adaptive depth five for each exact axis. The table admitting weak inequalities at $K_0$ over all $V$, without either addition, has 164 maximal masks across the resets and adaptive depth six. The computation intersects the surviving gate set with each maximal report mask after a proposed reset and minimizes the worst residual depth over the twelve resets. This tests all adaptive strategies, since the adversary can choose a preparation independently at each reset and an observed report carries precisely its set of compatible gates.
+
+To apply the union to a width just below $K_0$, consider each report containing both kinds of pair. If $|V|\ge100$, the uniform $O(\sqrt\delta)$ error is smaller than the fixed slack from increasing $K_0$ to $-1/8$ for small $\delta$. The mask therefore belongs to the large-$|V|$ table. If $|V|<100$, then $m=O(\delta)$. In this regime the same upper and lower bounds for gates with antipodal mates give $H=2/3+O(\delta)$. The type $A$ limiting coordinates and the type $D$ limiting phase interval are now approached to $O(\delta)$. Smoothness of the type $B$ branches gives the same refinement. The score errors are therefore $O(\delta)$ on this bounded range. At $K=K_0-C\delta$ with a sufficiently large fixed $C$, these errors are absorbed and the mask passes the strict table at $K_0$. Nominal full reports supply the five-query lower bound.
+
+Conversely, choose a finite feasible $(U,V)$ for each mask in the weak table at $K_0$. There are finitely many witnesses. At $K=K_0+C'\delta$ with sufficiently large fixed $C'$, their $O(\delta)$ score errors are absorbed by the increase in $K$. Each mask then has an actual common report, and the single-axis protocol gives the matching six-query upper bound. Monotonicity in $e$ sandwiches the threshold. The cubic coefficient is $4c^3K_0=-2/(9\sqrt3)$.
