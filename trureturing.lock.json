@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "232b08e8cd0a7ec190e895fe630e80b7e0009fa4",
-  "pinned_at": "2026-12-05T03:39:02Z",
+  "commit": "7519c0f7c5d22ac37f9f7d3b0530efe05527ac99",
+  "pinned_at": "2026-12-05T03:56:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -32096,6 +32096,32 @@
       "statement_id": "sha256:7d9b5d2da3264553d2abfeacadcdd5fcfae6898abe391bb4f991c279b5f8babb",
       "line": 86,
       "signature": "theorem exists_real_rephasing_iff_triple_products_real {N : ℕ} (G : Matrix (Fin N) (Fin N) ℂ) (hG : G.IsHermitian) (i₀ : Fin N) (hne : ∀ j, G i₀ j ≠ 0) : (∃ θ : Fin N → ℝ, ∀ i j, (Complex.exp (θ i * I) * G i j * Complex.exp (-(θ j) * I)).im = 0) ↔ ∀ i j k, (G i j * G j k * G k i).im = 0"
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeInstruments.five_copy_channel": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeInstruments",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeInstruments.Five.five_copy_channel",
+      "kind": "theorem",
+      "statement_id": "sha256:d73d74fb426a138dfd28ca8f3bb0a0e06e0f8dcb491f49ed4dd587988e52c745",
+      "line": 188,
+      "signature": "theorem five_copy_channel : ∃ channel : QuantumChannel (Fin 6) (Fin 2), (∀ X : Matrix (Fin 6) (Fin 6) ℂ, CStarMatrix.ofMatrix.symm (channel.toCompletelyPositiveMap (CStarMatrix.ofMatrix X)) = action X) ∧ ∀ (z : ℂ) (u : ℝ) (_ : 0 < u) (_ : conj z * z = (u : ℂ)) (_ : z^4 = (u : ℂ)^2) (_ : 1 + u^2 = 4*u) (c : ℂ), let v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeInstruments.four_copy_instrument": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeInstruments",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeInstruments.Four.four_copy_instrument",
+      "kind": "theorem",
+      "statement_id": "sha256:d73d74fb426a138dfd28ca8f3bb0a0e06e0f8dcb491f49ed4dd587988e52c745",
+      "line": 69,
+      "signature": "theorem four_copy_instrument : (∑ r, (success r).conjTranspose * success r) + (∑ r, (failure r).conjTranspose * failure r) = 1 ∧ ∀ (z : ℂ) (u : ℝ) (_ : 0 < u) (_ : conj z * z = (u : ℂ)) (_ : z^4 = (u : ℂ)^2) (_ : 1 + u^2 = 4*u), PhyslibLeaf.MatrixMap.of_kraus success success (input z u) = (2/3 : ℂ) • target z u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/PureState/NoCloningInnerProductCriterion.no_cloning_inner_product_criterion": {
       "module": "D5/S3/Quantum/PureState/NoCloningInnerProductCriterion",
