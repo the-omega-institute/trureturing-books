@@ -885,29 +885,9 @@ At the proposed input all three equal $tN$, and substitution over the remaining 
 For the finite norm bound, $[60:21:13:0]$ gives overlap $3873/4210<23/25$ and squared norm $4210$. Enumerate primitive integer representatives through that norm, up to signs and coordinate permutations. These symmetries follow from cube conjugation, inversion and multiplication by $i$, which exchanges the scalar and first imaginary coordinates up to a signed permutation. Clearing the squared norm denominator in the displayed formula for $F$ gives the least norm and the claimed witness, also of overlap $3873/4210$. [Exact enumeration](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/global-projective-probe.md)
 :::
 
-### How closely can a finite integer probe approach the optimal 64-gate angular gap? {#ou-rational-gate-probe-height}
+<a id="ou-rational-gate-probe-height"></a>
 
-Probe all 64 bilateral hexagram gates with one quaternion input and read the entire output line in the same calibrated frame. Let $F(Q)$ be the largest absolute normalized inner product between outputs of distinct gate addresses at input line $Q$. Coincident outputs contribute $1$. The real-input minimum is $t_*=(18+\sqrt5)/22$. For a rational input, take a primitive integer representative $q$ and measure its preparation height by $h(Q)=\sum_{j=0}^3 q_j^2$. The other choice of overall sign gives the same height. [Optimal real-input angular gap](#prop-ou-optimal-hexagram-line-gap)
-
-::: {.proposition #prop-ou-rational-gate-probe-height title="The best rational probe has correlation loss of inverse order in its height budget" status="written-proof" proof="pf-ou-rational-gate-probe-height" repository="https://github.com/the-omega-institute/trureturing-experiments" source="rational-gate-height.md, Uniform lower bound and Constructive upper bound (a6d00dfac3d6)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1632"}
-Put $E(H)=\min_{h(Q)\le H}F(Q)-t_*$ over all rational inputs in the budget. For every real $H\ge48$,
-
-$$
-\frac{c}{H}\le E(H)\le\frac{24\sqrt{10}}{H},\qquad c=\min\!\left\{\frac{919822}{10^6}-t_*,\frac{1}{16000}\right\}>0.
-$$
-
-The difference between the optimal real and rational minimum angular gaps is $\Theta(H^{-1})$. Uniformly over all gate labels and all admissible perturbations, nearest-line decoding is guaranteed unique for errors strictly below half the actual minimum angle. At the half-angle the midpoint of a closest pair is compatible with both labels. If the budget is the integer representative's Euclidean radius $B=\sqrt H$, the angular loss has order $B^{-2}$.
-:::
-
-::: {.proof #pf-ou-rational-gate-probe-height}
-For the lower bound, reduce $Q$ to the closed chamber of the real optimum. Use coordinates $(1,x,y,z)$ and set $d=\max(|x-x_*|,|y-y_*|,z)$. Composing left and right cubic rotations, conjugation by cubic rotations and inversion gives $AqB$ or $A\bar qB$ projectively. Each cubic quaternion has an integer representative of squared norm $1,2$ or $4$. Quaternion norms multiply, and primitive reduction can only decrease squared norm. Hence the primitive chamber coordinates $(w,p_x,p_y,p_z)$ satisfy $0<w^2\le16H$. The second vector coordinate of the optimum, $y_*=(7-\sqrt5)/22$, satisfies $11y_*^2-7y_*+1=0$. Both roots are irrational, so the absolute value of the integer $11p_y^2-7p_yw+w^2$ is at least one. In the chamber $0\le y,y_*\le\sqrt2-1$, giving $|11(y+y_*)-7|\le7$. Factoring the polynomial difference now gives $d\ge|p_y/w-y_*|\ge1/(7w^2)\ge1/(112H)$.
-
-The interval certificate for the real optimum puts each chamber point either in the region $F\ge919822/10^6$, where the loss has a positive constant lower bound, or in the box $d<1/1000$. Put $N=1+x^2+y^2+z^2<2$. In the box, at least one of the three active correlation numerators exceeds or equals $t_*N+d/50-6d^2\ge t_*N+7d/500$. Here $1/50$ bounds the directional gain on the feasible unit directions and $6d^2$ bounds the quadratic remainder. Dividing by $N$ yields $F-t_*\ge7d/1000\ge1/(16000H)$. Combining the two regions proves the lower estimate. [Integer certificate for the real optimum](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7438354766)
-
-For the upper bound, $x_*+3y_*=1$ and $1/y_*=(7+\sqrt5)/2$, so $y_*=[0;4,\overline{1}]$. The convergents $p/q$ starting with $1/4$ satisfy $|p/q-y_*|<q^{-2}$ and $0<p/q\le1/4$. Consecutive denominators increase by a factor at most two. Choose the largest convergent denominator $q\le\sqrt{H/3}$. It exists for $H\ge48$, and its successor exceeds the cutoff, so $q>\sqrt{H/3}/2$. The integer quaternion $(q,q-3p,p,0)$ is primitive and has squared norm at most $3q^2\le H$.
-
-The Euclidean chart distance to the optimum is $\sqrt{10}|p/q-y_*|$. Normalization in the chart with first coordinate one is 1-Lipschitz. Its derivative is an orthogonal projection divided by the norm, and the norm stays at least one along the straight segment. On unit inputs $u$, each absolute overlap is $|\langle u,G_i^\top G_j u\rangle|$, with an orthogonal relative gate matrix. Varying the two arguments of the inner product gives a Lipschitz constant of two, which also bounds their finite maximum. Thus $F-t_*\le2\sqrt{10}/q^2<24\sqrt{10}/H$. Near $t_*\in(0,1)$, the absolute derivative of $\arccos$ is bounded above and below by positive constants. It transfers the same order of loss to the angular gap. [Full written proof](https://github.com/the-omega-institute/trureturing-experiments/blob/a6d00dfac3d6f3e66bd9720b9c4cddbda677b0f3/experiments/ch39-omega-research/replay/route-readout-certificates/rational-gate-height.md)
-:::
+[How closely can a finite integer probe approach the optimal 64-gate angular gap?](ch15-s05-rational-hexagram-probe-height.md)
 
 ### What changes when the observation time varies after a reset? {#ou-octant-observation-window}
 
