@@ -16605,6 +16605,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.card_objects_mod_three": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantSlotSymmetry.card_objects_mod_three",
+      "kind": "theorem",
+      "statement_id": "sha256:e825f73c839b513b93058c9197b8a150dfcb0a469d8ef90c73f9249c34d7306f",
+      "line": 71,
+      "signature": "theorem card_objects_mod_three (I Y : Type*) [Fintype Y] (s : Function.End Y) (e : (I → Digit) ≃ (Y × Y)) (he : ∀ w, e (fun i => rotate (w i)) = Prod.map s s (e w)) : Fintype.card Y ≡ 1 [MOD 3]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.evenEncoder_natural": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantSlotSymmetry.evenEncoder_natural",
+      "kind": "theorem",
+      "statement_id": "sha256:e825f73c839b513b93058c9197b8a150dfcb0a469d8ef90c73f9249c34d7306f",
+      "line": 53,
+      "signature": "theorem evenEncoder_natural (I : Type*) (g : Equiv.Perm (Fin 3)) (w : I → Digit × Digit) : evenEncoder I (fun i => Prod.map (Option.map g) (Option.map g) (w i)) = actSlot (fun v i => Option.map g (v i)) (reverses g) (evenEncoder I w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.literal_transpose_obstruction": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantSlotSymmetry.literal_transpose_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:e825f73c839b513b93058c9197b8a150dfcb0a469d8ef90c73f9249c34d7306f",
+      "line": 106,
+      "signature": "theorem literal_transpose_obstruction (I Y : Type*) [Nonempty I] (e : (I → Digit) ≃ (Y × Y)) (s : Y → Y) (b : Bool) (mirror : ∀ w, e (fun i => reflect (w i)) = (e w).swap) : ¬ ∀ w, e (fun i => rotate (w i)) = actSlot s b (e w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/OctantThirdCornerOverlap.every_budget": {
       "module": "D5/S3/Geometry/UnitQuaternions/OctantThirdCornerOverlap",
       "name": "D5.S3.Geometry.UnitQuaternions.OctantThirdCornerOverlap.every_budget",
@@ -26379,6 +26418,19 @@
       "statement_id": "sha256:645a742c6e7896714552969915b3f0e356a2d17c84ca74f4375ceb0b525a04bb",
       "line": 32,
       "signature": "theorem nonselective_recording_marginal {System Outcome : Type*} [Fintype System] [DecidableEq System] [Fintype Outcome] [DecidableEq Outcome] (projector : Outcome -> Matrix System System ℂ) (projectorSelfAdjoint : forall a, Matrix.conjTranspose (projector a) = projector a) (projectorOrthogonal : forall a b, projector a * projector b = if a = b then projector a else 0) (projectorComplete : ∑ a, projector a = 1) (rho : Matrix System System ℂ) : let recording : Matrix (System × Outcome) System ℂ"
+    },
+    "D5/S3/Quantum/Decoherence/PechukasAssignment.positive_consistent_assignment_iff_product": {
+      "module": "D5/S3/Quantum/Decoherence/PechukasAssignment",
+      "name": "D5.S3.Quantum.Decoherence.PechukasAssignment.positive_consistent_assignment_iff_product",
+      "kind": "theorem",
+      "statement_id": "sha256:3f31ed2c820850e03ad6af9407f2f0535d702c7caafc587bc9aaa33ce1144df9",
+      "line": 135,
+      "signature": "theorem positive_consistent_assignment_iff_product [Nonempty S] (F : Matrix S S ℂ →ₗ[ℂ] Matrix (S × E) (S × E) ℂ) : (∀ ρ, ρ.PosSemidef → ρ.trace = 1 → (F ρ).PosSemidef ∧ partialTraceRight (F ρ) = ρ) ↔ ∃ τ : Matrix E E ℂ, τ.PosSemidef ∧ τ.trace = 1 ∧ ∀ X, F X = X ⊗ₖ τ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect": {
       "module": "D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect",
