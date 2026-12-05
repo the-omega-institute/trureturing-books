@@ -101,6 +101,10 @@ $$
 
 若要求 $3^{13}7^7\mid N$，要沿同一方向读多远，探测器才可能第一次报 $1$？两个允许门 $0,21$ 都是 $21$ 的倍数，故任何允许前缀的父址都为 $1\pmod{21}$，下一帧只有门 $20,41,62$ 能通过。第一个通过的词在 $33$ 帧前缀后取门 $41$。它的地址不含因子 $11$，所以据 Hertlein 定理 2，所有合法补零端点仍有严格正余量。另两个末门 $62$ 和 $20$ 分别要等到前缀深度 $34$ 和 $35$ 才首次通过。 [首次通过的整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b4c1f85f39cbe0e4eecb386c33beaf6b86e98e33/experiments/quantum-geometry/replay/robin-blueprint-first-sieve-hits.py) · [Hertlein 的整除界](https://arxiv.org/abs/1612.05186)
 
+即使知道四个奇素数的精确指数，也未必知道该补几个零门。两条深度为 $2860$ 的蓝图都以 $2604$ 个中心帧开头，各含 $109$ 个角帧，最后取门 $41$。两地址在 $3,5,7,11$ 处的指数都恰为 $13,8,7,6$。第一条在 $64^2N$ 唯一达到最低余量，介于 $11.8794$ 与 $11.9030$ 之间；第二条在 $64^3N$ 唯一达到最低余量，介于 $11.5019$ 与 $11.5272$ 之间。 [两条完整射线的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/020bdf2babe352c8bc6d7905892292adcf6fdc9a/experiments/quantum-geometry/replay/robin-gate41-two-minima.py)
+
+这种步数差还可以任意大。给定整数 $A\ge1$，设总前缀深度为 $t$，其中末 $s$ 个角／中心帧可任选。若 $2^s/\log\log t\to\infty$，则在充分大的每个深度，无论先写定哪 $t-s$ 帧并指定哪种角数奇偶，总能在末门 $41$ 找到两个延伸。它们保留上述四个精确指数，整条射线的余量都严格为正，唯一最低点的补零步数恰好相差 $A$。 [公平门词的除数比分布与端点比较](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7441790370)
+
 固定末门后，哪种制备更容易点击，还取决于探测器接受多大的 Robin 余量。在 $79$ 个允许帧后取门 $62$，恰有 $180$ 个地址 $N$ 通过上述整除筛。它们的父址模 $3^{13}7^7$ 相同，每条射线的唯一最低余量都在 $64N$ 处取得。只接受 $R(64N)<6$ 时，入选的 $33$ 个方向胞都使第二种制备更容易点击。把阈值提高到 $31/5$，偏向第二种制备的胞增至 $34$ 个，但同时多出一个偏向第一种制备的胞。这个胞对两态点击率之差的贡献超过其余入选胞之和的绝对值，第一种制备的总点击率遂更高。 [180 条射线与球胞测量的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/711fd75a3ea2fe0e2f9d4e8c810b3a5109d8a1b3/experiments/quantum-geometry/replay/robin-gate62-margin-switch.py)
 
 这个翻转对探测器朝向的容差也可由胞的向量矩求出。例如将原胞三轴依次对准实验室 $Z,X,Y$，取胞坐标为 $\pm(1,-2,0)/3$ 的两种整数制备，探测器沿任意方向转动小于 $14.44^\circ$ 仍保持两次读数偏向相反。 [整数制备与角度界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7441370858)
