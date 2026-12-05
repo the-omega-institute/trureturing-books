@@ -78,8 +78,7 @@ $$
 
 The physical range $m\in(0,1]$ gives $s\ge m_*>0$, hence $x\ge225m_*^2>0$. The inverse is $m=15m_*/\sqrt{x}$ with the positive square root. The square conditions also give $x\le369$. The integer $369$ lies between $19^2$ and $20^2$, so it cannot be a rational square. This leaves $x=225$, giving $s=1$ and $m=m_*$.
 
-For one target admitting a strict preparation with $X\ne0$, write $A=(1-Z^2)/X^2$ and $y^2=(1-(X/m)^2-Z^2)/X^2$. Then rational retentions are the rational points with $t=1/m\ge1$ on $t^2+y^2=A$. A strict rational point has $y\ne0$, and the second intersections of rational-slope lines through it give dense rational points on the circle. Since $y
-e0$ there, a nearby arc has larger $t$. Infinitely many distinct rational $t$ on this arc give distinct strict retentions. If $X=0$, the deficit is independent of $m$, so infinitely many rational retentions are immediate.
+For one target admitting a strict preparation with $X\ne0$, write $A=(1-Z^2)/X^2$ and $y^2=(1-(X/m)^2-Z^2)/X^2$. Then rational retentions are the rational points with $t=1/m\ge1$ on $t^2+y^2=A$. A strict rational point has $y\ne0$, and the second intersections of rational-slope lines through it give dense rational points on the circle. Since $y\ne0$ there, a nearby arc has larger $t$. Infinitely many distinct rational $t$ on this arc give distinct strict retentions. If $X=0$, the deficit is independent of $m$, so infinitely many rational retentions are immediate.
 
 [Fixed written source](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/6dd4c8799bded2bd9069e6ad085e9e5aa62173bc#file-simultaneous-retention-effective-md) · [Independent LMFDB record](https://www.lmfdb.org/EllipticCurve/Q/1230/f/6)
 :::
