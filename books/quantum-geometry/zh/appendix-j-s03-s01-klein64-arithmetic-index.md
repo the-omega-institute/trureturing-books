@@ -243,12 +243,20 @@ $$\sum_i\frac{s^2|e^{\mathsf T}v_i|^2}{\|Tv_i\|^2}=\frac73=\sum_i|e^{\mathsf T}v
 
 逐槽换号会改变投影的非对角元，但地址表只记录其平方。在已知谱隙与布居的七槽组内，给出整张表等价于给出 $P$ 的逐项平方。不同的符号轨道何时也会产生同一张表？
 
-::: {.proposition #prop-seven-slot-squared-readout title="七槽平方读出的正规化与例外纤维" status="written-proof" proof="pf-seven-slot-squared-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7427999352 and 7427810027" request="https://github.com/the-omega-institute/trureturing-requests/issues/1519"}
+::: {.proposition #prop-seven-slot-squared-readout title="七槽平方读出的正规化与例外纤维" status="written-proof" proof="pf-seven-slot-squared-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7427999352 and 7427810027. Issue 7798, comment 7436222971" request="https://github.com/the-omega-institute/trureturing-requests/issues/1519"}
 令 $Y$ 为 $X$ 在逐项平方下的像，$H=\{\pm1\}^7/\{\pm I\}$ 以对角换号共轭作用于 $X$。在 $\mathbb Q$ 上，$X/H$ 是 $Y$ 的正规化，一般几何纤维恰是一个 $64$ 点轨道。在 $c=97/195$ 的既定相干分支中，固定三个带标号的正交基槽，另四槽取同一正交变换作用下的正四面体。所得三维实读出族内，一张表的全部实固定帧原像可有 $64,128,384$ 个。有理表的每个原像生成同一个包含 $\sqrt3$ 的多二次域。其次数可取 $2,4,8$，每种次数的有理表都在这族中稠密。
+
+一张有理平方表还决定射线及其正定度量所需的最小实定义域。取非零读数图的一棵生成树，以 $G$ 记单位 Gram；对每条非树边的基本回路 $C$ 取 $h_C=\sqrt{\prod_{ij\in C}G_{ij}^2}$，则此域为 $E=\mathbf Q(h_C)$。对七槽三维单位紧标架，任意零模式都有 $[E:\mathbf Q]\le2$。七个活跃槽全支撑时，换号轨道有 $64$ 点，每张这样的表至少有 $64[E:\mathbf Q]$ 个真实 Gram 提升，故一般单轨道上的有理表均有有理射影模型。七槽全正时也能有 $E=\mathbf Q(\sqrt{11})$，且恰有 $128$ 个提升。
 :::
 
 ::: {.proof #pf-seven-slot-squared-readout}
 在代数闭包上，七个三维单位紧列的不可约簇通过归一化 Gram 映射满射到 $X$。在秩三投影的正交轨道上，对角线的微分关系对应与 $P$ 交换的对角矩阵。若该矩阵不是标量，$P$ 会分成真块，某块的秩就等于 $3m/7$，其中 $1\le m<7$。因此对角条件的微分秩为六，$X$ 光滑。相同的真块论证使非零相关图连通，$H$ 的作用自由。[紧框架簇的不可约性，定理 3.3](https://arxiv.org/abs/1812.10353)
+
+沿回路相乘，每个单位代表的范数平方根都出现两次，故任何射影模型的定义域必须包含 $h_C$。反向构造时令树根 $n_i=1$，沿树边置 $n_j=n_iG_{ij}^2$。把 Gram 项乘以 $\sqrt{n_in_j}$ 后，树边成为有理数，其余非零边成为相应 $h_C$ 的有理倍。所得矩阵在 $E$ 上，除去其核便给出正定的射影模型。一般非零图有 $n$ 个顶点和 $c$ 个连通分量时，对每个分量各取一棵树和一个树根，有效换号轨道大小为 $2^{n-c}$。七槽带号 Gram 的数域全实且为多二次域，每个共轭保持 $G^2=(7/3)G$，因而仍给真实提升。$E$ 的不同嵌入改变某个回路乘积，只能落入不同换号轨道。
+
+为何至多二次？每条边周围的五个三角积之和为 $G_{ij}^2/3$。按平方类上的两个二元线性泛函将五项分组，同时取零的组必非空，其余各组都不能恰有一项。沿星形树把六条边的取值选为零后，单个泛函由十五个边位确定。逐边检查留下 $2082$ 个非零三角位型，任取两个不同位型都违反最少一条边的分组条件。因此不存在两个独立泛函。若有零边，对长度至少四的无弦圈展开其 Gram 主行列式。秩至多三使行列式为零，除顺逆两个圈项外只剩有理的匹配项，故该圈乘积有理。于是射影域仍由非零三角积生成。对七点全部 $1044$ 种图，在连通且每边至少属于一个三角的 $218$ 种上检验实际三角，均排除两个独立泛函。
+
+取北极和高度 $\sqrt2/3$ 的两个正三角形。让第二组三角形绕轴转过余弦为 $4/7$ 的角。七列轴向与水平方向的帧算子均为 $7/3$。中心内积为 $\sqrt2/3$，同组内积为 $-1/6$，三种跨组内积为 $2/3,\pm\sqrt{11}/6$。经过中心的三角形即可测出最小域 $\mathbf Q(\sqrt{11})$。换号使六条中心边为正后，中心行的紧性迫每个顶点处两条根号跨边异号，组内边均为负，对齐跨边为正。六条待定跨边构成六圈，恰有两种交错符号，各自给出 $64$ 个提升。[回路下降与两个三角形的精确纤维](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7436222971)
 
 逐项平方是有限映射。若同一表的另一原像在 $(i,j)$ 处多出符号 $e_{ij}$，比较两式 $P^2=P$ 可知：对满足 $e_{ik}e_{kj}\ne e_{ij}$ 的中间槽 $k$，有 $\sum_kP_{ik}P_{kj}=0$。任一非空子集 $S$ 的这种子和都不恒为零，因为置换五个中间槽后取平均，得到 $(|S|/5)P_{ij}/7$。由不可约性，一般点同时避开所有这些零集及条目零集，此时 $e_{ij}=e_{1i}e_{1j}$，仅有逐槽换号。故 $X/H\to Y$ 有限且双有理；不变量环正规，给出所述正规化。[一般纤维证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427999352)
 
