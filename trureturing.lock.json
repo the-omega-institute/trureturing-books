@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "547028d49e7aa1885058fcb8d42286a2632d538f",
-  "pinned_at": "2026-12-05T01:40:14Z",
+  "commit": "56a8af8b84137707267625aab75e09df0e84af54",
+  "pinned_at": "2026-12-05T02:08:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2320,35 +2320,33 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.depth_remainder_expansion",
       "kind": "theorem",
-      "statement_id": "sha256:0922d9d3400ece7775e4dc81f47aa20e6fea6716b4ed4df53a1ae91129cad2e6",
+      "statement_id": "sha256:8f8aef7cbf18def4abd99e1e1355115b938729e735bd36277e889782b04086b2",
       "line": 547,
-      "signature": "theorem depth_remainder_expansion (m : ℕ) : let R",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem depth_remainder_expansion (m : ℕ) : let R"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_bound": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_bound",
       "kind": "theorem",
-      "statement_id": "sha256:0922d9d3400ece7775e4dc81f47aa20e6fea6716b4ed4df53a1ae91129cad2e6",
+      "statement_id": "sha256:8f8aef7cbf18def4abd99e1e1355115b938729e735bd36277e889782b04086b2",
       "line": 489,
-      "signature": "theorem finite_gap_quadratic_bound (m : ℕ) : let J",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem finite_gap_quadratic_bound (m : ℕ) : let J"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth.finite_gap_quadratic_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_limit",
       "kind": "theorem",
-      "statement_id": "sha256:0922d9d3400ece7775e4dc81f47aa20e6fea6716b4ed4df53a1ae91129cad2e6",
+      "statement_id": "sha256:8f8aef7cbf18def4abd99e1e1355115b938729e735bd36277e889782b04086b2",
       "line": 465,
-      "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J",
+      "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapSeries.finite_gap_series_convergence": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapSeries",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapSeries.finite_gap_series_convergence",
+      "kind": "theorem",
+      "statement_id": "sha256:bb6dae8be8e898c4e456ac2b14164a4e7e79520236c26081de8d0633f1eed984",
+      "line": 435,
+      "signature": "theorem finite_gap_series_convergence (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) : let b",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2359,7 +2357,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.higher_gap_recurrence",
       "kind": "theorem",
-      "statement_id": "sha256:c5cdf8c1a049317ff986f433ab5d517ab789310d630760f9d2e7e8321fda5e95",
+      "statement_id": "sha256:48049eddaf5a686d6a8f9939ea764063bdcbf6842a62bfb794e460dab1d0710e",
       "line": 789,
       "signature": "theorem higher_gap_recurrence (m : ℕ) : let J"
     },
@@ -2367,7 +2365,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.quartic_quintic_correction",
       "kind": "theorem",
-      "statement_id": "sha256:c5cdf8c1a049317ff986f433ab5d517ab789310d630760f9d2e7e8321fda5e95",
+      "statement_id": "sha256:48049eddaf5a686d6a8f9939ea764063bdcbf6842a62bfb794e460dab1d0710e",
       "line": 811,
       "signature": "theorem quartic_quintic_correction (m : ℕ) : let J"
     },
@@ -35157,7 +35155,7 @@
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.WidePrimeWindowMass.prime_tail_wide_window_mass",
       "kind": "theorem",
       "statement_id": "sha256:20294f05f6b725867304404397ce24c4387f29a1c2b7f41fd302acc64cbfad48",
-      "line": 77,
+      "line": 78,
       "signature": "theorem prime_tail_wide_window_mass (b : ℝ) (hb : 1 < b) : let tail"
     },
     "D5/S3/Weil/Mertens/Third.E₃.bound''": {
