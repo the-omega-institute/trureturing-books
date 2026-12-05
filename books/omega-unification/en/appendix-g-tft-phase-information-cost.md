@@ -837,7 +837,7 @@ To attain this bound prepare $\operatorname{vec}(K_{i,1})/2$ in place of $\opera
 
 ## Hidden reset counts and the complete two-query spectrum {#ou-native-reversal-spectral-mixtures}
 
-`MODEL / ARGUED` In the preceding two-call experiment, let $R$ be a nonnegative integer-valued random variable with any known probability law independent of the parity pair, initial gate and apparatus. The observer need not know its realized value. Define the two spectral moments
+`MODEL / ARGUED` In the preceding two-call experiment, let $R$ be a nonnegative integer-valued random variable with any known probability law, sampled in advance independently of the parity pair, initial gate, reset transition randomness and apparatus. The observer need not know its realized value. Define the two spectral moments
 
 $$
 x=\mathbb E[5^{-R}],\qquad y=\mathbb E[(-1/5)^R].
