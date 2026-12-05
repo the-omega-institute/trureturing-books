@@ -829,4 +829,110 @@ $$
 
 **继承因子细化的证据范围。** 独立精确重建先于读取本组生产输入完成，随后完全匹配全部 $58$ 个分量矩、$277$ 个幂矩、$277$ 个正质量与 $76729$ 个首截止核系数，求解残差为零。独立 $320$ 位区间复算使用自己重建的矩，在全部 $994$ 个截止重新建立原生 Gram 并直接求逆，核对完整预算、$4970$ 个分项区间及量化无限尾界；解析审计通过 $5256$ 个精确断言。所有严格小数界都与原始向外二进有理端点比较。这些是手工数学证书，不是 Lean／内核验证，也不把合成端点认定为实际矩误差。[继承因子细化的推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/8028)。
 
+## 三十一个函数：共同标量误差也有全中心障碍 {#sec-appm-nyman-k31-minimax-obstruction}
+
+三十函数的三次 $\Phi_{24}$ 包络在每个可逆截止都受控，但增加方向同时改变原生 Gram 几何和倒数包络。保留三次 $\Phi_{24}$、七阶 $\Phi_{30}$、一百二十七阶 $\Phi_{29}$、其余全部继承因子及两个求积因子，只加入一阶 $\Phi_{31}$。新的最优最坏平方误差超过一，即使所有分量误差必须来自同一个可测标量误差也如此。以下是**手工推导，未在 Lean 中形式化**，不提供实际矩误差的下界。
+
+**新方向与完整重建。** 对 $0\le x\le1$ 令
+
+$$
+\begin{aligned}
+f&=\Phi_{31}=P_{31}=\sum_{r=0}^{30}x^r,\quad z=1-f/31\in[0,30/31],\\
+h^-&=(1+z)/31,\quad h^+=h^-+z^2,\\
+fh^-&=1-z^2,\quad fh^+-1=(f-1)z^2\ge0.
+\end{aligned}
+$$
+
+因此 $0<h^-\le1/f\le h^+$。将上一组的 $\widetilde H^{\pm}$ 乘以 $h^{\pm}$ 得新 $H^{\pm}$，并令 $S=S_{31}=S_{30}\Phi_{31}$、$Q_k=R_kS/P_k$，其中 $2\le k\le31$。每个商仍为多项式。$P_4$ 已含 $\Phi_2\Phi_4$，不重复加入因子；$\Phi_{30}$ 的有号变量仍在 $[-29/70,1/2]$ 内。$S,Q_k$ 次数为 $307,306$，且 $S(1)=72201776446800$。
+
+沿用前面的完整积分式和雅可比 $4t^3$，以新 $H^{\pm},Q$ 重建 $L,U,D=(U-L)/2,m=(U+L)/2,b,\widehat q$。倒数产品次数为 $6903,7210$，$D,m$ 次数为 $28855$，分量被积式次数至多 $30082$。全部 $60$ 个分量矩、$307$ 个幂矩及 $307$ 个 Bernstein 质量重新计算；$29$ 个继承中点坐标全部改变。具体地，令
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{306}{i}x^i(1-x)^{306-i},\quad Q=Z\beta,\\
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0\quad(0\le i\le306),\quad b=Z\omega,\\
+\mathcal B&=\{Z\eta:|\eta_i|\le\omega_i\},\\
+\mathcal C&=\left\{\int_0^1 4t^3\epsilon(t)Q(t^4)\,dt:
+\epsilon\text{ real measurable},\ |\epsilon|\le D\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+这里 $\mathcal C$ 中的函数为实可测函数，不等式按几乎处处理解。质量为正，因为 $D\ge0$、$D(0)>0$ 且每个 $\beta_i$ 在开区间内为正。对共同标量误差取 $\eta_i=\int_0^1 4t^3\epsilon(t)\beta_i(t^4)\,dt$，即得 $|\eta_i|\le\omega_i$。标量包络和选择 $\epsilon=\pm D$ 因而给出
+
+$$
+q-\widehat q\in\mathcal C\subseteq\mathcal B,\qquad\pm b\in\mathcal C.
+$$
+
+这里的相干性只要求同一个标量误差生成全部矩，并不声称端点可由实际算术误差或独立可选的倒数因子误差实现。
+
+**原生仿射目标与新相位。** 沿用上面的实 $L^2(0,\infty)$ 构造，取 $\rho_k(u)=\{1/(ku)\}$、$Tc=\sum_{k=1}^{31}c_k\rho_k$，$Z_0$ 的列为 $e_k-e_1/k$，并令 $V=TZ_0$。于是 $q=V^*\rho_1$，且
+
+$$
+\begin{aligned}
+v_j&=((j\bmod k)/k)_{k=2}^{31},\quad
+A_M=\sum_{j=1}^{M-1}\frac{v_jv_j^{\top}}{j(j+1)},\quad A=\lim_M A_M=V^*V,\\
+y_M&=A_M^{-1}\widehat q,\quad
+\mathcal F_y(e)=(Ay-\widehat q-e)^{\top}A^{-1}(Ay-\widehat q-e).
+\end{aligned}
+$$
+
+前 $30$ 行的精确行列式为 $1/31$，所以正整数截止中恰为 $M\ge31$ 时可逆，且 $A\succ0$。方向 $\rho_1-Vy$ 仍满足仿射归一化 $\sum_kc_k/k=1$，并非单位 Hilbert 范数。只有 $e=q-\widehat q$ 时，误差依赖参照 $\rho_1-VA^{-1}(\widehat q+e)$ 才是真正的仿射极小方向。
+
+重新枚举全部 $465$ 个原生无序对，其周期至多 $930$。保留有限 Abel 边界项，使用前面的周期均值公式得
+
+$$
+\begin{aligned}
+N&=4096,\quad R_N=\frac{9393635437006177}{92830855431600},\\
+A_\pm&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,\quad A_-\preceq A\preceq A_+,\\
+L_+&=A_+^{-1}\preceq A^{-1}\preceq A_-^{-1}=L_-.
+\end{aligned}
+$$
+
+两个夹逼矩阵各有 $30$ 个经外向区间认证为正的 LDL 枢轴。这里使用新维数、新相位的常数，不代入三十函数的常数。令 $H_\pm=Z^{\top}L_\pm Z$；前面的中心化逆区间标量极化给出全部 $94249$ 个有序系数的严格下界：
+
+$$
+(Z^{\top}A^{-1}Z)_{ij}
+\ge\frac{(H_+)_{ij}+(H_-)_{ij}
+-\sqrt{((H_-)_{ii}-(H_+)_{ii})((H_-)_{jj}-(H_+)_{jj})}}2
+>1.89192374.
+$$
+
+此步骤保留对角不确定性，不对不交换矩阵的不等式平方。
+
+**同一个最优半径控制两类误差。** 逐项正性保留全部对角项和混合项，给出 $e^{\top}A^{-1}e\le b^{\top}A^{-1}b$，对每个 $e\in\mathcal B$ 都成立，且在 $\pm b$ 取等。对 $y_*=A^{-1}\widehat q$、$h=y-y_*$，精确配方得到
+
+$$
+\begin{aligned}
+\mathcal F_y(e)&=h^{\top}Ah-2h^{\top}e+e^{\top}A^{-1}e,\\
+\frac{\mathcal F_y(b)+\mathcal F_y(-b)}2&=h^{\top}Ah+E_\infty,
+\quad E_\infty=b^{\top}A^{-1}b.
+\end{aligned}
+$$
+
+因此复用前面的 minimax 论证，最优中心唯一为 $y_*$，而且
+
+$$
+\begin{aligned}
+\inf_{y\in\mathbb R^{30}}\sup_{e\in\mathcal B}\mathcal F_y(e)
+&=\inf_{y\in\mathbb R^{30}}\sup_{e\in\mathcal C}\mathcal F_y(e)=E_\infty,\\
+5.88021365&<E_\infty<5.88041641.
+\end{aligned}
+$$
+
+上下界分别由 $b^{\top}L_+b$、$b^{\top}L_-b$ 认证。由于 $\mathcal C\subseteq\mathcal B$ 且含两个端点，最坏情形无需为各矩独立选择误差。对每个整数 $M\ge31$，至少一个端点满足 $\mathcal F_{y_M}(\pm b)\ge E_\infty>1$；端点符号可随中心改变。
+
+首截止的完整误差夹逼保留所有混合项：
+
+| 量 | 严格区间 |
+| --- | --- |
+| $b^{\top}A_{31}^{-1}b$ | $(6.19311603,6.19311604)$ |
+| $\mathcal F_{y_{31}}(-b)$ | $(6.68229576,6.68283284)$ |
+| $\mathcal F_{y_{31}}(b)$ | $(5.35584260,5.35717379)$ |
+
+首截止核的 $94249$ 个系数也全为正，精确最小值为 $2$。表中锚点能量既不替代完整误差，也不替代极限半径。
+
+**证据与适用范围。** 独立的割圆递归、二项式倒数展开、Newton 插值、移位矩与无分数正 LDL 重建，精确匹配全部 $60$ 个分量矩、$307$ 个幂矩、$307$ 个正质量和 $94249$ 个首截止核系数，线性残差为零。独立外向区间复算认证完整端点界、极限能量界及全部极限核系数正性；两套算法共用 flint/Arb 算术库。这些是手工数学证书，不是独立 Lean 内核验证。
+
+这个障碍只属于新的 $S_{31}$ 包络，不与三十函数原盒中每个 $M\ge30$ 的平方误差界 $0.99622579$ 冲突。维数增加改变 $S,Q,Z,A,\widehat q,\mathcal B$；不声称两个原生维数的误差盒相互嵌套，也不将任何合成端点认作实际矩误差。
+
 先前各组保留各自的维数、中点、误差盒及结论，包括二十九函数一百二十七阶的全截止界 $0.99920190$。本节不使用另有的冻结 RH 定理；这个特定包络的障碍不否定 Nyman 路线，也不证明增长维数稠密性、独立 RH 证明、零点单重性或 Hecke／Dedekind／Artin GRH。
