@@ -139,7 +139,7 @@ $$
 $$
 With direct access to independent quantum copies, the optimal cost is $\Theta(\eta^{-1}\log(1/\xi))$ for every fixed $\kappa$.
 
-The coefficient may also vary with $\eta$. Put $g=\max(0,\kappa_*-\kappa)$. The smallest maximum-norm distance of the six masses of an alternative from $m_0$ is $\Theta(\eta^2+\eta g^2)$, with constants uniform in $\kappa\ge0$. The number of independent observations required is therefore
+At the null, the coarse readings are $x=y=1/4$ and $z=1/2$, so $c=1$. The coefficient may also vary with $\eta$. Put $g=\max(0,\kappa_*-\kappa)$. The smallest maximum-norm distance of the six masses of an alternative from $m_0$ is $\Theta(\eta^2+\eta g^2)$, with constants uniform in $\kappa\ge0$. The number of independent observations required is therefore
 $$
 \Theta\!\left(\frac{\log(1/\xi)}{\eta^2(\eta+g^2)^2}\right).
 $$
