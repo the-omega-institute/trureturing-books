@@ -108,7 +108,7 @@
       "mode": "100644"
     },
     ".config/mise/conf.d/chrono-harness.toml": {
-      "sha256": "4e5f66ee35d4aa8f96da140aa541e185bd68af2f69dc8d8f859a66253c5ca561",
+      "sha256": "4d89567daa89a07dbf9579af11d0b22827b8cc4ab3d8c711c824cc4ab3d8cebe",
       "mode": "100644"
     },
     ".config/mise/conf.d/selected-chrono-harness.toml": {
@@ -156,7 +156,7 @@
       "mode": "100644"
     },
     ".github/actions/harness-tools/action.yml": {
-      "sha256": "237ac662014db88f5e184b50e0ad3007f02bb1d09ec4ca177098ade59cd06ab9",
+      "sha256": "4d148e2d0d8cb52eb443fe24d223a1cf895642e13748d144022ba550f8294369",
       "mode": "100644"
     },
     ".github/actions/resolve-lock/action.yml": {
@@ -260,7 +260,7 @@
       "mode": "100644"
     },
     "docs/CHANGELOG.md": {
-      "sha256": "1c9049c750ba960abf26510fbeee06d876660da407f9fd53e0a495a56c0b9626",
+      "sha256": "1fb558ef53dfab434e6ec5536f563607457f1f1c67a711b8f32817703ff8ab73",
       "mode": "100644"
     },
     "docs/CONTAINERS.md": {
@@ -760,7 +760,7 @@
       "mode": "100644"
     },
     "tools/ci/harness_check.py": {
-      "sha256": "b46e8763f877bc35caa4aa9995261e046faf2af2b92415a35bc0d94eaaae9b28",
+      "sha256": "fb882f767ec5f098790aaa16f99eb4d6335fec0dc2dcc4371460bdc010f5c96a",
       "mode": "100644"
     },
     "tools/ci/harness_release.py": {
@@ -1236,7 +1236,7 @@
       "mode": "100644"
     },
     "tools/tests/test_harness.py": {
-      "sha256": "5092cd629402c25717a297413ffcc4a849f320c7eb283dc61fe1c02175fe71ad",
+      "sha256": "1d934b2e97eb94c059b7e00e2c471a8c586ac89ed32acd283ea65420d60da215",
       "mode": "100644"
     },
     "tools/tests/test_heading_checks.py": {
