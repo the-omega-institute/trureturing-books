@@ -781,12 +781,12 @@ Since $x^2-y^2\equiv1\pmod2$, vanishing of the imaginary sum gives $\sum s\equiv
 The full proof is checked by the Lean kernel.
 :::
 
-::: {.proposition #prop-ou-uniform-fourth-circle title="Conjugation-symmetric tables attaining all four harmonics" status="written-proof" proof="pf-ou-uniform-fourth-circle" source="Issue #6142, comment 7435175145" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1590"}
+::: {.proposition #prop-ou-uniform-fourth-circle title="Conjugation-symmetric tables attaining all four harmonics" lean="D5/S3/Arith/Congruence/RationalTangentFourMoments/Attainment.four_harmonics_attained"}
 Every positive multiple $N$ of $2304$ admits a list of $N$ rational unit-circle points invariant as a multiset under complex conjugation, with equal multiplicities at each phase and its conjugate, satisfying $\sum_{j=1}^N z_j^k=0$ simultaneously for $1\le k\le4$.
 :::
 
 ::: {.proof #pf-ou-uniform-fourth-circle}
-For attainment, assign the count shown to each individual point in a conjugate pair. Conjugation cancels the imaginary parts through order four. Successive multiplication by $(a+ib)(x+iy)=(ax-by)+i(ay+bx)$ and summation using the table give the real sums $(2304,0,0,0,0)$ at orders zero through four. Repeating the table yields every permitted length. [Exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435175145)
+At radius five the Lean witness assigns the listed positive counts to ten points, with the same count for each member of a conjugate pair. Divide the integer coordinates by five and repeat each phase according to its count. The zeroth sum is 2304. The two weighted integer power numerators vanish at each order from one through four. For uniform sampling the corresponding numerator is divided by the number of entries times $5^k$. Multiplying every count by the same positive integer gives the construction for all positive multiples of 2304.
 
 | Phase | Count per point |
 | --- | ---: |
