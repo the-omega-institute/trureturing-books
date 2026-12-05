@@ -790,6 +790,18 @@ $$
 
 对全泊松谱，所需总次数为 $\Theta(L^{-6}/\log(1/L))$；对对称且有有限正二阶矩的谱，为 $\Theta(L^{-12})$。若保留两种自比较的标签，有限二阶矩情形下其点击率之差为 $q\mathbb E[\gamma^2]abL^6(1+o(1))$，只检验两曝光是否相等时，$\Theta(L^{-8})$ 次便足够且为最优阶。在零假设下真正全暗的直接对照，或对三组重复使用同一随机阈值的模拟，会改变观测的联合分布。上述计数界要求各次制备独立。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426690628)
 
+<a id="mirror-arc-qomega-conjugate-or-refresh"></a>
+
+**模型 · 共轭零点和重新抽样能留下不同的记录吗？** 在[可移动时间零点的路径实验](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426704044)中，在每个参考位置用同一分支概率，分支选择与第一路高度独立。设第二路以概率 $r$ 取第一路高度的相反数，以概率 $q$ 从同一带号分布独立重抽，抽到相同高度或其相反数均计入重抽，其余情形保留原带号高度。给定对称谱律 $\phi(t)=\mathbb E\cos(t\gamma)$ 和标定的 $\delta=x-y>0$，参考位置 $g=y+t\delta$ 给出的可见度为
+
+$$
+V_t=(1-r-q)\phi(\delta)+r\phi((1-2t)\delta)+q\phi(t\delta)\phi((1-t)\delta).
+$$
+
+对[前述可调参考钟所用的全谱泊松律](#mirror-arc-qomega-clock-reference-centering)，以及 $W>0$ 的固定有限谱，取 $t=1/2,1/4$ 即可从两个总体均值求出两项混合概率，条件是正时延充分小。对居中、宽度 $1/2$ 的全谱泊松律，翻号按 $\delta\log(1/\delta)$ 的量级改变亏损，独立重抽按 $\delta$ 的量级改变亏损。记 $Z=\sum_{\gamma>0}(1/4+\gamma^2)^{-1}$ 为正纵坐标的权重之和，每个零点按重数计。正负两侧的总权重为 $2Z$，带号纵坐标 $\gamma$ 的每一次出现各占概率 $[2Z(1/4+\gamma^2)]^{-1}$。由[附录 G 的 RH 归一化展开](https://github.com/the-omega-institute/trureturing-books/blob/838f1747f96b3892990b1d1c8b71613d9aae4b31/books/omega-unification/zh/appendix-g-closed-gate-errors.md#%E7%94%A8%E5%90%8C%E4%B8%80%E5%B8%A6%E5%8F%B7%E9%9B%B6%E7%82%B9%E7%9B%B8%E4%BD%8D%E8%AF%BB%E5%87%BA%E5%89%A9%E4%BD%99%E6%97%B6%E9%92%9F%E5%B7%AE-ou-actual-geodesic-one-two-rh-phase)，两位置的系数行列式首项是 $-3\log(4/3)\delta^2\log(1/\delta)/(64Z^2)$。
+
+对有限谱，写 $z=t(1-t)$、$\mu_2=\mathbb E\gamma^2$、$W=\operatorname{Var}(\gamma^2)$。相对于端点，二阶只看见 $r+q/2$。独立重抽还会减去 $q$ 倍的协方差 $\operatorname{Cov}(\cos(t\delta\gamma),\cos((1-t)\delta\gamma))$，其展开为 $Wz^2\delta^4/4+o(\delta^4)$。翻号的二阶系数与 $z$ 成正比，两个位置有不同的正 $z$，故 $W>0$ 时四阶便能区分两种操作。若 $|\gamma|=a>0$ 以概率一成立，独立抽取两个正负号恰好相当于等概率保留和翻号，全部读数仅通过 $c=r+q/2$ 依赖混合概率。用对该组合敏感的设置求得 $c$ 后，可行值为 $r=c-q/2$、$0\le q\le2\min(c,1-c)$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426736617)
+
 #### 腰部斜向出发时的精确带号等价 {#ou-actual-geodesic-one-two-waist-oblique}
 
 在腰部选取定向出发标架，令子午分量 $a_1=\langle e_1,U\rangle$、$a_3=\langle e_3,U\rangle$ 满足
