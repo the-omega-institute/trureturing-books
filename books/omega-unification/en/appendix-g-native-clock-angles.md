@@ -678,3 +678,50 @@ For the upper bound, include every exceptional mask whose best combined value ca
 The same tables control the remainder one order further. On the upper side the two opposite bounds on $U+W$ imply $U+W=1/3+O(h)$, uniformly for bounded $L$. Each remaining affine inequality then holds on the critical line with error $O(h)$. Any positive upper endpoint of the corresponding segment is enforced by an affine inequality with nonzero slope. Hence $W$ is within $O(h)$ of that segment, with a common constant because the mask and sign choices are finite. A fixed neighborhood of $W=0$ can be excluded for $L$ near $-37/3$ by using both $B$ branches, continuity and the strict gap between $14$ and $37$. Outside that neighborhood the maximizing branches have uniform Taylor remainders of order $h^3$ in $J$, by smoothness on the bounded parameter range. Substituting the nearest point of the segment changes the combined quartic scores by $O(h)$. Every exceptional mask with limiting lower bound at least $-37/3$ therefore requires $L\ge-37/3-O(h)$. The five-query upper table applies at $L=-37/3-Ch$ with a sufficiently large fixed $C$.
 
 For the lower side, each of the 16 decisive masks has a sign choice attaining its quartic bound at $W=1$. Choose $Z$ to satisfy the weak quartic inequalities there at $L=-37/3$. For small $h$, set $W=1-Ah$ and $U=1/3-W+hZ$. Each additional affine inequality that is tight only at $W=1$ acquires positive slack proportional to $Ah$ in its cubic score. A sufficiently large fixed $A$ absorbs the bounded effects of $hZ$ and the quartic corrections in all these inequalities. The inequalities tight along the whole segment already hold through order $h^2$ at $W=1$. Shifting $W$ by $Ah$ only changes their quartic scores by $O(h)$, and the branch remainders in $J$ are $O(h^3)$. Taking $L=-37/3+C'h$ with a sufficiently large fixed $C'$ gives a common report for each decisive mask. The strictly feasible cubic masks keep their leading slack. Thus the transition differs from the displayed quartic polynomial by $O(h^5)=O(\delta^5)$.
+
+#### The fifth-order adaptive threshold {#ou-native-adaptive-quintic}
+
+For each choice of exact axis,
+$$
+e_*(\delta)=1-\frac43\delta^2-\frac{2}{9\sqrt3}\delta^3
+-\frac{37}{27}\delta^4+\frac{260}{81\sqrt3}\delta^5+o(\delta^5).
+$$
+
+Write $L_0=-37/3$ and set $e=1-4h^2-(2/3)h^3+L_0 h^4+Nh^5$ in the variable $h=\delta/\sqrt3$ of the preceding calculation. Each antipodal pair must satisfy $J_i+J_j\ge4+(2/3)h-L_0h^2-Nh^3$. The masks that already pass the quartic upper calculation at a strictly smaller $L$ remain available to the enclosing table. They form a table of depth five together with the cubic enclosing masks. A possible new report must come from an exceptional subset of the closed cubic table. The finite calculation completes that subset under exact equivalence of tangent data within each signed axis and clock level. Two such gates have the same signed axis, orientation sign $s$, clock linear form and clock quadratic after possibly changing $(z_2,z_3)$ to $(-z_2,-z_3)$. This transformation preserves $P$, $J$, and the cap and identifies the two clock equations. Replacing a gate by all members of its equivalence class preserves the pair conditions. The enumeration again yields 1920 exceptional masks per exact axis.
+
+For each choice of report signs, the quartic comparison is the maximum over its critical segment of the pointwise minimum of the combined quadratics. The comparison is carried out at both endpoints and every affine intersection of two distinct quadratics. For the masks left at the quartic boundary, every sign choice achieving $L=L_0$ has the unique maximizing $W=1$. The objective on the segment loses value at least linearly on moving away from this endpoint. Indeed, near its isolated maximum it is a quadratic with positive quadratic coefficient on each of finitely many adjacent intervals, so the one-sided slope toward the segment at that endpoint is strictly negative. The previous estimate $U+W=1/3+O(h)$ and the affine constraints imply that $W$ is within $O(h)$ of the segment. The order-$h^3$ perturbation of the quartic inequalities gives $W=1+O(h)$ by the linear loss estimate. Put
+$$
+W=1+hY,\qquad U=-\tfrac23+h(Z-Y).
+$$
+The two opposite classes of pairs tight along the entire segment determine $Z=Z_0+O(h)$, where
+$$
+Z_0=L_0+\min G_-=-\tfrac12(L_0+\min G_+).
+$$
+Here $G_-$ and $G_+$ are the respective pair coefficients at $(U,W)=(-2/3,1)$, in the notation of the preceding section.
+
+The third-order Taylor calculation uses the same cap branch matrix as at lower orders. For $U,V$ fixed, the coefficients at order $h^3$ in $P,M$ are
+$$
+P_3=\tfrac12\chi U(U^2+3V^2),\qquad M_3=\tfrac12\chi V(3U^2+V^2).
+$$
+Since $f=1-\tfrac32h^2+O(h^4)$ on the cap boundary, the equations for $z_3$ are
+$$
+\begin{aligned}
+ (z_3)_1 &=P_3-s[(z_2)_2(z_0)_3+(z_1)_2(z_1)_3+(z_0)_2(z_2)_3]+\tfrac32(z_1)_1,\\
+ \ell(z_3)&=M_3-2Q(z_0,z_2)-Q(z_1,z_1)+\tfrac32\ell(z_1),\\
+ z_0\cdot z_3&=-z_1\cdot z_2.
+\end{aligned}
+$$
+The coefficient of $h^3$ in $J$ is $T=-2[(z_0)_3(z_3)_3+(z_1)_3(z_2)_3]$. For the additional endpoint pairs, type $D$ can also occur. The rational calculation checks that its leading phase quadratic has a unique maximum at a cap endpoint and a nonzero outward derivative there. The derivative remains nonzero at nearby parameters. The maximizing phase is therefore the cap endpoint branch, with its quartic coefficient given by the same $z_1,z_2$ equations. For the pairs tight at both orders, the maximizing Taylor data for the type $A$ and $B$ branches are unique through the coefficients and derivatives used below. All these expansions are uniform near $(U,W)=(-2/3,1)$ because the cap branch matrices remain invertible and their derivatives are bounded on a smaller closed neighborhood.
+
+Let $a,b$ denote the respective $U,W$ coefficients of the sum of the two cubic gate scores. A pair that is tight only at $W=1$ must satisfy in the limit
+$$
+L_0+G+2aZ_0+2(b-a)Y\ge0 .
+$$
+The replay checks $b-a<0$ for each such pair. These inequalities give an upper bound $Y_{\max}$ by taking the minimum over the pairs. The pairs tight along the segment for which $L_0+G+2aZ_0=0$ then contribute
+$$
+N+T+Z_0\partial_U G+Y(\partial_W-\partial_U)G
+     +2a\,\frac{Z-Z_0}{h}+o(1)\ge0 .
+$$
+Here $G,T$ are the pair sums, differentiated at the critical endpoint while holding the sign of $V$ fixed. Combining two copies of a negative constraint with one positive constraint cancels the last term containing $Z-Z_0$, since their respective $a$ values are $-1/2$ and $1$. Every combined coefficient of $Y$ is positive in the rational calculation. The necessary width is obtained by inserting $Y_{\max}$ into all such combined inequalities.
+
+For each exact axis the enumeration has 576 masks left at the quartic boundary. They all require $N\ge260/9$ in the limit. For any fixed $N<260/9$ the depth-five enclosing table therefore suffices for small $\delta$. For the converse the independent witness calculation uses 16 maximal masks per axis. For their sign choices the endpoint data give $Z_0=25/6$ and $Y_{\max}=5/3$. The active combined inequality is $3N-145+35Y\ge0$. For each fixed $N>260/9$, choose a fixed $Y<5/3$ sufficiently close to $5/3$. This gives strict slack for the extra endpoint pairs and in every combined inequality. The latter supplies a common value of $(Z-Z_0)/h$ giving strict slack for all pairs tight at both orders. Taking $P,M$ at these actual parameters and the corresponding cap branches produces each full report by the antipodal pair criterion. The 16 masks, together with the strictly feasible cubic masks, give depth six for each axis. The previously established six-query protocol supplies the matching upper bound. The strict comparisons for every fixed $N$ on the two sides give the expansion, with $(260/9)h^5=260\delta^5/(81\sqrt3)$.

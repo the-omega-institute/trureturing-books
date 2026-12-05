@@ -332,8 +332,8 @@ At $m=3/4$, the tangent circle has purity $(1+9/16)/8=25/128$ and $q^2-p^2=16-9=
 
 Given an $8\times8$ output density matrix, find the smallest positive integer that clears the denominators of all 64 entries. This is its matrix-entry height. Two outputs of the same coordinate height can have different matrix heights because different factors cancel in those entries.
 
-::: {.theorem #thm-ch39-klein64-matrix-entry-height title="Rank-two fraction at cumulative matrix-entry height" status="written-proof" proof="pf-ch39-klein64-matrix-entry-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, matrix-entry height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1571"}
-Fix a positive integer depth in the equal-weight two-sheet channel and write the effective retention as $m=p/q\in(0,1]$ in lowest terms. For rational output coordinates $(X,Z)=(a/D,b/D)$, take $D>0$ and $\gcd(a,b,D)=1$. The least common denominator of the density matrix entries is
+::: {.theorem #thm-ch39-klein64-matrix-clearing title="Clearing all entries of the rational output matrix" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64MatrixEntryHeight.exact_height"}
+Write the rational output coordinates as $(X,Z)=(a/D,b/D)$ with $D>0$ and $\gcd(a,b,D)=1$. Let $\rho$ be the two-sheet output density matrix. The least positive integer that clears all 64 of its entries is
 
 $$
 M=\begin{cases}
@@ -341,6 +341,12 @@ M=\begin{cases}
 8D,&\text{otherwise}.
 \end{cases}
 $$
+
+For every nonnegative integer $H$, all entries of $H\rho$ are integers if and only if $M$ divides $H$. This includes $H=0$.
+:::
+
+::: {.theorem #thm-ch39-klein64-matrix-entry-height title="Rank-two fraction at cumulative matrix-entry height" status="written-proof" proof="pf-ch39-klein64-matrix-entry-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, matrix-entry height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1571"}
+Fix a positive integer depth in the equal-weight two-sheet channel and write the effective retention as $m=p/q\in(0,1]$ in lowest terms.
 
 On either the open or the closed output ellipse, count each rational output with $M\le H$ once. As $H\to\infty$, the fraction with minimum rational input-matrix preparation rank two tends to
 
@@ -439,7 +445,7 @@ Parametrize the rational sphere by coprime Gaussian integer pairs $(\alpha,\beta
 $$
 (X+iY,Z)=\left(\frac{2\alpha\overline\beta}{S_0},\frac{|\alpha|^2-|\beta|^2}{S_0}\right).
 $$
-The [height parametrization](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-scaled-square-height-md) gives a cancellation factor $\delta$ equal to $2$ when both norms are odd and $1$ otherwise. The projection has common denominator $D=S_0/\delta$ because any prime dividing both projected numerators and the denominator also divides the third numerator by the sphere equation. The [matrix-height formula](#thm-ch39-klein64-matrix-entry-height) gives $M=cD$ with $c=4$ or $8$. Both $\delta$ and $c$ are fixed by the pair modulo $4$, so each admissible residue class has a four-ball cutoff $S_0\le\delta H/c$.
+The [height parametrization](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-scaled-square-height-md) gives a cancellation factor $\delta$ equal to $2$ when both norms are odd and $1$ otherwise. The projection has common denominator $D=S_0/\delta$ because any prime dividing both projected numerators and the denominator also divides the third numerator by the sphere equation. The [matrix-height formula](#thm-ch39-klein64-matrix-clearing) gives $M=cD$ with $c=4$ or $8$. Both $\delta$ and $c$ are fixed by the pair modulo $4$, so each admissible residue class has a four-ball cutoff $S_0\le\delta H/c$.
 
 Restrict each ball by direction, for example to points whose projection lands in a given rectangle. Scaling to radius one gives a fixed semialgebraic region. At radius $R$ its lattice count in the residue class has a volume main term and error $O(1+R^3)$. Gaussian ideal Möbius inversion imposes coprimality. Each common ideal is coprime to $4$, so dividing by a generator sends the pair to a fixed residue class, preserves its sphere direction, and reduces the radius to $R/\sqrt{N\mathfrak a}$, with $N\mathfrak a$ the ideal norm. There are $O(v)$ ideals of norm at most $v$, so the errors sum to $O(H^{3/2})$ and extending the main series costs $O(H)$. The main series has positive Euler product $\prod_{\mathfrak p\nmid 4}(1-(N\mathfrak p)^{-2})$. Its directional volume fraction is the same in every class, so normalization gives uniform directions in the four-ball. For a uniform direction, polar coordinates in the two complex factors make $|\alpha|^2/S_0$ uniform on $[0,1]$ and independent of the uniform phase difference. Thus $Z$ is uniform on $[-1,1]$ and independent of azimuth, which gives normalized sphere area. The equator has area zero, so its lifts have vanishing proportion. All other lifts project in pairs, giving the same projected limit when each output counts once.
 

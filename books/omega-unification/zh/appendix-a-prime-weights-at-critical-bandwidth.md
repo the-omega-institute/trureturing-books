@@ -106,6 +106,51 @@ $$
 
 [素数频率与时钟筛选中的主结论](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-pair-signed-tail)
 
+::: {.proposition #prop-ou-poisson-tail-prime-cube title="泊松高尾 Gram 矩阵与六素数立方体" status="written-proof" proof="pf-ou-poisson-tail-prime-cube" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436040105" request="https://github.com/the-omega-institute/trureturing-requests/issues/1597"}
+固定宽度 $a>0$，在实际 $\zeta$ 零点的正负纵坐标上按重数赋予权重 $(a^2+\gamma^2)^{-1}$，归一化得到全谱泊松律。将它条件化于 $|\gamma|>H$，记所得余弦均值为 $F_H(s)=\mathbb E[\cos(s\gamma)\mid |\gamma|>H]$。对任意固定的两两不同的实数时刻 $t_1,\ldots,t_d$，令 $K_H(i,j)=F_H(t_i-t_j)$。记 $L_H=\log(H/(2\pi))+1$，取 $B_{ii}=0$，并令 $B_{ij}=b(t_i-t_j)$（$i\ne j$），其中 $b(s)=\Lambda(e^{|s|})e^{-|s|/2}$，$\Lambda$ 在整数素数幂以外取零。则在算子范数下
+
+$$
+K_H=I-\frac{B}{L_H}+O(H^{-1}) .
+$$
+
+误差对固定网格和任意有界正宽度范围 $0<a\le A$ 一致。同一网格上，由原全谱泊松律得到的 Gram 矩阵严格正定。
+
+特取 $(p_1,\ldots,p_6)=(2,3,5,7,11,13)$，把这些素数的平方自由子集乘积的对数 $t_S=\log\prod_{i\in S}p_i$ 选为 $64$ 个时间地址，空集对应 $0$。极限矩阵 $B=\lim_{H\to\infty}L_H(I-K_H)$ 的非零项恰位于六维布尔立方体的 $192$ 条无向边上。它的 Walsh 特征值为 $\lambda_\epsilon=\sum_{i=1}^6\epsilon_i(\log p_i)/\sqrt{p_i}$，其中 $\epsilon\in\{-1,1\}^6$。最小间距 $\Delta$ 严格满足
+
+$$
+0.0064602246089990<\Delta<0.0064602246089991 .
+$$
+:::
+
+::: {.proof #pf-ou-poisson-tail-prime-cube}
+沿用本节的经典黎曼假设输入，将零点写为 $\rho=1/2+i\gamma$。正负纵坐标成对，取余弦后只需用正纵坐标求和，公因子 $2$ 在归一化时消去。[经典黎曼假设](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+对固定非零时滞 $s$，上面的固定频率兰道尾公式给出主密度 $-b(s)/(2\pi)$。时滞为零时，用 Riemann–von Mangoldt 计数公式，主密度为 $\log(u/(2\pi))/(2\pi)$。记正尾上用 $w(u)=(a^2+u^2)^{-1}$ 加权的余弦和为 $M_s$，则 $M_0$ 是未归一的尾质量。设右闭前缀的两个余项分别由 $C_s\log(2u)$ 和 $C_0\log(2u)$ 控制，且对所有 $u\ge H$ 成立。对 $H\ge 2\pi$，分部求和各有一个端点项和一个积分项。由 $w(u)\le u^{-2}$、$|w'(u)|\le 2u^{-3}$，二者合计至多为 $C_jD_H$（$j=s,0$），其中 $D_H=(2\log(2H)+1/2)/H^2$。
+
+在两个主密度积分中以 $u^{-2}$ 代 $w(u)$，用 $0\le u^{-2}-w(u)\le a^2u^{-4}$ 控制误差。写 $h=L_H/(2\pi H)$，则 $M_s$ 与 $-b(s)/(2\pi H)$ 之差至多为 $E_s$，而 $M_0$ 与 $h$ 之差至多为 $E_0$，其中
+
+$$
+\begin{aligned}
+E_s &= C_sD_H+\frac{b(s)a^2}{6\pi H^3},\\
+E_0 &= C_0D_H+\frac{a^2}{2\pi H^3}
+       \left(\frac{\log(H/(2\pi))}{3}+\frac19\right).
+\end{aligned}
+$$
+
+若 $E_0<h$，由 $F_H(s)=M_s/M_0$ 得到
+
+$$
+\left|F_H(s)+\frac{b(s)}{L_H}\right|
+\le r_s:=\frac{E_s+(b(s)/L_H)E_0}{h-E_0}.
+$$
+
+固定时滞时 $r_s=O(H^{-1})$，在 $0<a\le A$ 上可用 $A$ 代入余项界。对角恰为 $1$。对称余项矩阵的最大绝对行和至多为 $(d-1)\max_s r_s$，其中最大值取遍网格的非零时滞。这给出算子范数界，单点网格则直接成立。全谱 Gram 是相位向量的外积平均，其二次型下界为正的尾概率乘以 $K_H$ 的二次型。因 $K_H\to I$，充分大的 $H$ 使 $K_H$ 的最小特征值至少为 $1/2$，故全谱 Gram 严格正定。
+
+两地址的较大整数乘积除以较小者。由唯一分解，这个比值恰在两个子集只差一个素数 $p_i$ 时为整数素数幂，且此时比值就是 $p_i$。因此 $B=\sum_{i=1}^6[(\log p_i)/\sqrt{p_i}]X_i$，其中 $X_i$ 翻转第 $i$ 位。每个位给出 $32$ 条无向边。归一 Walsh 特征向量 $S\mapsto 2^{-3}\prod_{i\in S}\epsilon_i$ 在 $X_i$ 下的特征值为 $\epsilon_i$。两个不同符号组的向量内积在其符号不同的一个坐标上求和即为零。这些向量构成正交归一基，给出上述极限谱。对每个 $\log p$，取反双曲正切级数的前 $140$ 项并用几何尾界包围余项，再用整数平方根包围 $\sqrt p$。有理算术将全部符号和的区间排序，验证其互不重叠，再对相邻区间作差，严格包围最小间距。[原始证明、完整余项常数与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436040105)
+
+在 $H\ge2\pi$、前缀余项界有效且 $E_0<h$ 时，若 $63 L_H\max_s r_s<\Delta/2$，则 $L_H(I-K_H)$ 的有序特征值与 $B$ 的对应特征值之差至多为 $63 L_H\max_s r_s$。这是实对称矩阵的 Weyl 扰动界，因而有限高度的特征值区间互不相交。也可用已经证实的间距下端点代替此充分条件中的 $\Delta$。
+:::
+
 ## 固定纬度上的四个高斯读数 {#ou-four-gaussian-latitude-inverse}
 
 在固定纬度上，已知热尺度 $s$ 充分小时，取共同截止 $T\ge4/s$，并将漂移和背景限制在给定范围内。此时四道高斯谱读数将带符号坐标的误差控制在与读数误差同阶。横向坐标互为反射的两个端点在漂移与背景相同时给出相同的理想读数。[四道热读数的稳定性估计](appendix-f-finite-cap-heat-traces.md#ou-heat-four-gaussian-latitude)
