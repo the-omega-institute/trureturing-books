@@ -16,7 +16,18 @@ $$
 
 where $\rho=\beta+i\gamma$ is counted with multiplicity and $\Lambda$ is the von Mangoldt function. This estimate for the sum of powers holds unconditionally.
 
-The nearest prime power $q$ determines the main term. At $x=q$ the oscillatory integral is $J_T(0)=T$.
+At a fixed base, $J_T(0)=T$ at an exact prime power, and $J_T(v)$ stays bounded for each fixed nonzero $v$. This gives a prime-power coefficient in the fixed-base limit.
+
+::: {.theorem #thm-ou-fixed-base-landau-cutoff title="Fixed-base Landau limit through the inclusive cutoff" lean="D5/S3/Weil/ZetaExplicit/LandauFixed/Cutoff.actual_fixed_phase_tendsto"}
+Fix a real $x>1$. Let $\Lambda_{\mathbb R}(x)$ equal $\Lambda(n)$ when $x$ is a natural number $n$, and zero at nonintegers. With each positive ordinate counted with its analytic multiplicity,
+
+$$
+\lim_{H\to\infty}\frac{1}{H}\sum_{0<\gamma\le H}e^{i\gamma\log x}
+=-\frac{\Lambda_{\mathbb R}(x)}{2\pi\sqrt x}.
+$$
+:::
+
+The classical RH theorem [@thm-ou-ch03-imported-rh] locates the nontrivial zeros on the critical line and gives $x^\rho=\sqrt{x}\,e^{i\gamma\log x}$. In the rectangle identity, only the zero-frequency term on the right edge remains after division by $H$. The reciprocal base on the reflected left edge lies strictly below one. A nearby zero-free height changes the sum by $O(\log(H+9))$ and gives the same limit at every real height, including a zero ordinate. The limit holds for each fixed $x$. The bound above also handles $x$ varying with height and gives an explicit finite-height error. [Gonek, equation (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
 
 The proof uses a unit-interval count needed again below. Any unit interval centered at $u$ contains at most $50\log(3+|u|)$ zero ordinates, counting both signs with multiplicity. [Proof with explicit estimates in C.7.3](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-appc-landau-sharp-cutoff-proof)
 
