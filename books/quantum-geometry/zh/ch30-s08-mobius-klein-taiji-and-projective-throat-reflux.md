@@ -545,6 +545,18 @@ $$
 以同一方式重标两份四角坐标。八个地址上的有理矩阵与每个偶置换的输运矩阵交换，当且仅当它与全部四角置换的输运矩阵交换。
 :::
 
+::: {.theorem #thm-klein64-support-rank-covers title="用选胞概率的支撑判定密度秩" status="written-proof" proof="pf-klein64-support-rank-covers" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439862778" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+在正交地址基中只记录哪些无序端点类的质量为正。对只在四个锥点处分歧的连通覆盖，能够由这种记录推出密度秩至少为 $3,4,8$ 的最小覆盖次数分别为 $3,4,24$。给定一种可行记录，从其最小秩到正对角类所含的地址总数之间的每个整数秩都能实现。
+:::
+
+::: {.proof #pf-klein64-support-rank-covers}
+把态写成八列的归一化 Gram 矩阵。秩一时所有非零列的内积均非零。秩至多二时，一条复直线只有一条正交线。因此非零列的正交图由孤立点和互不相交的完全二部图组成。反向给每个分支取一对新的有理正交直线，避开先前用过的方向及其正交线，孤立点再用一条新的直线，即可实现该图。对每个非空地址子集，按最小剩余地址递归枚举它孤立或属于哪一个二部图，删去正交边，再将正质量端点对投影到输运轨道。没有秩限制时，先选非空对角类，在其地址上对正定对角矩阵作小的对称扰动，便可独立选取连接这些地址的非对角类。
+
+原曲面和二叶覆盖共有六类读数，$20$ 种可行支撑中有 $12$ 种能由纯态实现，全部能由秩至多二的态实现。三叶正方形群覆盖的 $136$ 种可行支撑中，$37$ 种能由纯态实现，$122$ 种能由秩至多二的态实现。其余 $14$ 种分别有显式三维整数 Gram 向量。例如要求每侧的相邻和对角顶点对都有正质量，跨侧只有相同角标有正质量。每侧至少占用三个角标。取一对内积非零的同角列。在二维中，两侧其余列必须分别位于对方该列的正交线上。这两条线不正交，必有一对异角跨侧内积非零。三维构造可在两侧同样三个连续顶点分别放置 Gram 矩阵为 $I+J$ 的基和它的对偶基，其中 $J$ 为全一矩阵。
+
+次数至多三时，剩余单值群只可能是 $S_4,A_4,D_8$。四叶顶点稳定子有四个对角类，要求它们都为正且所有非对角类为零即迫使秩至少为四。若某个非对角类为正，在活动地址上取所需边的非零对称邻接矩阵，从对角减去其最小特征值，就得到奇异半正定矩阵，归一化后秩至多七。只有对角类时最小秩等于正对角轨道数，八个这样的轨道要求平凡单值群，其最小叶数为二十四。给允许地址中处于当前值域外的坐标向量添加正的坐标投影，每次秩增一且类支撑不变。 [证明与计数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439862778) · [整数见证与复算程序](https://github.com/the-omega-institute/trureturing-experiments/tree/9dd2791d82e02d5c61cda2cee0bc5097d9beacdb/experiments/klein64-address-supports)
+:::
+
 ::: {.theorem #thm-klein64-address-register-recovery title="从地址寄存器恢复输运群" status="written-proof" proof="pf-klein64-address-register-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Recovering holonomy from address registers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
 记四个角标的空间为 $U=\mathbb Q^4$，两个对跖配对的四面体合成 $W=U\oplus U$。角标置换在两个直和项上作相同的置换。上表十一类子群给出十种有理代数 $\operatorname{End}_H(W)$ 的同构类型，仅 $A_4$ 与 $S_4$ 同型。在已标记的角标基底中，该代数在 $S_4$ 共轭作用下的逐点稳定子就是 $H$，唯一例外是 $A_4$ 的稳定子扩大为 $S_4$。若两个寄存器同步经历同一置换，$\operatorname{End}_H(W^{\otimes 2})$ 的逐点稳定子总是恰好等于 $H$。
 
