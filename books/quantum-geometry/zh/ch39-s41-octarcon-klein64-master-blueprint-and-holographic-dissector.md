@@ -129,11 +129,17 @@ $$
 y=\log_{64}(tD/H)-a/6.
 $$
 
-在 $N\le t<64N$ 中按 $1/t$ 加权并归一化。对几乎每个方向，当 $N\to\infty$，预测 $K=\max(0,\lceil y\rceil)$ 出错的权重趋零，取整误差 $K-y$ 依分布趋于 $[0,1]$ 上的均匀变量，且在极限中独立于 $(D,a)$。即使每一帧给出的 $D$ 都有至多 $1/128$ 的绝对误差，正确定位最早帧的渐近权重下限仍超过 $99.624\%$。因为 $D\ge1$，误差可能跨过整数的相位区间总长至多为 $\log_{64}(129/127)$。
+在 $N\le t<64N$ 中按 $1/t$ 加权并归一化。对几乎每个方向，当 $N\to\infty$，预测 $K=\max(0,\lceil y\rceil)$ 出错的权重趋零，取整误差 $K-y$ 依分布趋于 $[0,1]$ 上的均匀变量，且在极限中独立于 $(D,a)$。若 $D$ 的绝对误差至多 $1/128$，把每一个允许报告都能找对首帧的深度计为成功，则成功深度的极限权重约为 $99.6854\%$。给定奇部约数比 $D$，可能跨过取整边界的相位长度恰为 $\log_{64}((D+1/128)/(D-1/128))$。[精确权重推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428015232) · [区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/cd99ced411b02f95a47e08fed2b59545f5e58ad3/experiments/quantum-geometry/replay/robin-earliest-frame-readout.py)
 
 在同一个加权窗口内，先把负预测截为零，$K-\max(0,y)$ 的均值就趋于半帧。若保留负预测，稀少的长末零串使 $K-y$ 的窗均值沿几乎每条方向趋于正无穷。[截到零前后的平均误差](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427714436)
 
 若对 $t\le T$ 逐帧等权，$K-y$ 的极限分布随末深度的相位而变。沿 $\{\log_{64}T\}\to\theta$ 的子列，写 $b_0$ 为 $\log_{64}(D/H)-a/6$ 的极限随机变量。给定 $b_0$，误差在 $0<e<1$ 上的密度为 $\rho(\{-e-\theta-b_0\})$，其中 $\rho(x)=(\ln64)64^x/63$，花括号取小数部分。这来自等权抽样时 $t/T$ 在 $[0,1]$ 上渐近均匀。[首个极小帧、两种取样与误差界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427614268)
+
+若只给读者沿测量方向制备的量子比特，能分辨两种取样吗？固定初始标号和输入态。两个制备各以 $1/2$ 的先验概率被选中，各自只抽一次根八分球内的方向 $\omega$。第一种用条件 Born 律 $P$，第二种用算术权重 $G_N(\omega)=\langle\max(0,-y)\rangle_N$ 对 $P$ 重新抽样。这里取 $N\le t<64N$ 的归一化 $1/t$ 加权平均，所以第二种方向律是 $Q_N=G_NP/\mathbb E_PG_N$。若告知完整方向，读者判断是哪种制备的最佳成功率趋于 $3/4$。
+
+若读者只收到根据同一 $\omega$ 独立制备的 $k$ 枚纯态 $(I+\omega\cdot\sigma)/2$，即使允许联合测量，固定 $k$ 再令 $N\to\infty$，最佳成功率也趋于 $1/2$。因为每个固定前缀的两种概率趋于相同，而 $k$ 枚态的密度矩阵元是方向的连续函数。反过来，固定 $N$ 并增加 $k$，测量三个 Pauli 分量即可估计方向，达到完整方向的判别率。此后再令 $N\to\infty$ 就得到 $3/4$。[两种制备与极限次序](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428134265)
+
+若读者看到的是同一方向的前 $N$、$8N$ 或 $64N$ 个完整蓝图帧，最佳判别成功率分别趋于 $1/2$、$5/8$ 和 $3/4$。若只给同向纯态，固定 $1/2<r<3/4$，记 $K_N(r)$ 为达到成功率 $r$ 所需的最少份数。存在常数 $0<c_r<C_r$，使所有充分大的 $N$ 都满足 $e^{c_rN}\le K_N(r)\le e^{C_rN}$。[可见帧数与同向纯态的份数界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428319787)
 
 在充分深的连续命中段中，检验段首的整数就能判定这一段里是否出现严格负余量。固定上述标号和奇数 $M$，把 $M\mid q_t$ 且 $k_t=0$ 的相邻帧合为一段。沿几乎每个实测方向，截至第 $T$ 帧的段首数渐近为 $\frac{12(\ln4)^2}{\pi^2 M}\frac{T}{(\ln T)^2}$。一个非零门就会结束这样的段，因为新地址的二进赋值至多为 $5$。连续的零门使段内各地址沿同一射线前进，余量自段首起单调不减。令 $L_T=\log_{64}T$。从不晚于 $T$ 的段首中均匀取一个，段长至少为 $uL_T$ 帧的比例趋于 $(1+u)^{-2}$。从不晚于 $T$ 的命中帧中均匀取一个，从该帧起还连续命中至少 $uL_T$ 帧的比例趋于 $(1+u)^{-1}$，两式均对每个固定 $u\ge0$ 成立。例如取 $u=1$，两个比例分别趋于四分之一和二分之一。若每帧独立均匀选门，从任何充分晚的段首起，段长至少为整数 $h\ge1$ 帧的条件概率恰为 $64^{1-h}$。[两种取样的段长推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7423764662)。
 
@@ -366,6 +372,18 @@ $$
 :::
 
 沿球面闭路展平后，八个象限的坐标可能被重排。若要求密度帧在这些重标号下保持相同，几何读者还能分辨哪些地址？把八个振幅标签取为三个坐标的符号。标架群置换坐标并翻转偶数个符号，所以符号乘积为正的四个标签是一组。用对顶映射为另外四个配上相同的四面体顶点编号。这时每个标架变换对两组施加同一个 $S_4$ 置换。[球面展开与标架群](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425087033)
+
+::: {.theorem #thm-klein64-cube-antipode title="立方体八条射线的翻面代价" status="written-proof" proof="pf-klein64-cube-antipode" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Copy cost of reversing the cube rays" request="https://github.com/the-omega-institute/trureturing-requests/issues/1523"}
+把正四面体四个顶点及其对跖点视为 Bloch 球上的八个纯量子比特态。给定其中一个未知态的 $N$ 份相同副本，若完全正、迹不增的成功分支必须精确输出它的对跖态，则最优最坏情形成功率在 $1\le N\le3$ 时为零，在 $N=4$ 时为 $2/3$，在 $N\ge5$ 时为一。若要求在这八个态上实现沿闭路展开八分体所得的任一反向球面等距，成功率相同。
+:::
+
+::: {.proof #pf-klein64-cube-antipode}
+旋转坐标，可将八个自旋向量写成 $(1,z)/\sqrt{1+|z|^2}$，其中 $z=ri^j$、$j=0,1,2,3$，两条纬圈的 $u=r^2$ 分别为 $2\pm\sqrt3$。对称张量空间上，每个 Kraus 算子的两行给出次数至多为 $N$ 的多项式 $(P,Q)$，在未归一化输入上取值。目标为纯态，故每一项都须满足 $uQ+zP=0$。在每条纬圈上模 $z^4-u^2$ 比较系数。若 $N\le3$，得 $q_0+up_3=0$ 和 $uq_j+p_{j-1}=0$（$1\le j\le3$）。两个不同的 $u$ 迫使系数全零。若 $N=4$，常数和一次项分别给出 $q_0+up_3+u^2q_4=0$ 与 $p_0+uq_1+u^2p_4=0$，其余两项同前。两纬圈满足 $u^2-4u+1=0$，所以解空间恰由 $A=(1+z^4,-4z)$ 和 $B=(-4z^3,1+z^4)$ 张成。
+
+在四份输入的归一化 Dicke 基底 $|j\rangle$ 中，未归一化自旋态的第 $j$ 个坐标为 $\sqrt{\binom4j}z^j$。相应的两个算子 $K_A,K_B$ 只在 $S=\operatorname{span}\{(|0\rangle+|4\rangle)/\sqrt2,|1\rangle,|3\rangle\}$ 上作用，且 $K_A^*K_A+K_B^*K_B=4P_S$。任何精确分支的成功效应至多为 $P_S$，两个算子分别除以二即达上界。每个输入在 $S$ 上的投影概率均为 $[(1+u^2)^2/2+4u+4u^3]/(1+u)^4=2/3$。
+
+五份输入时，取多项式对 $K=(A,zB,B,zA)$。在这些算子上用正半定系数矩阵 $C$ 构造分支 $\sum_{ab}C_{ab}K_a(\cdot)K_b^*$。$8C$ 的对角为 $(3,3,5,5)$，仅首两个指标间的两个非对角元为二，其余非对角元为零。以单项式系数计算成功效应，六个对角元为 $1,5,10,10,5,1$；仅有的候选交叉项 $(0,4),(1,5)$ 及其反向的系数均为 $(3+5-4\cdot2)/8=0$。除去归一化 Dicke 基底的二项式因子后，效应就是恒等。所有非零 Kraus 输出都位于指定对跖射线上，所以成功率为一。可把对称空间的正交补送往一个固定态，以延拓到全输入空间；多余副本可以丢弃。最后，反向球面等距 $g$ 是对跖映射与旋转 $-g$ 的复合，后者由单比特幺正实现。[四份副本的最优界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428398648) · [五份副本的信道](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428422758)
+:::
 
 ::: {.proposition #prop-klein64-octant-invariant-frames title="标架重标号下的十二个闭合帧" status="written-proof" proof="pf-klein64-octant-invariant-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7425268036" request="https://github.com/the-omega-institute/trureturing-requests/issues/1491"}
 在这两组各四个带标号的槽上，取实对称、迹为一的半正定密度矩阵。要求它在上述同时置换下不变。将非对角项乘以 $c$，再将矩阵平方并除以平方的迹，这一拍封闭在五维状态空间中。保留率 $c=1/2$ 时恰有十二个闭合帧，矩阵元全部有理。
