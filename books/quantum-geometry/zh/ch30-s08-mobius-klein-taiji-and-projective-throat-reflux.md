@@ -632,6 +632,21 @@ $$
 用同一对 $x,y$ 将 $K$ 映入 $A_i\times B_j$。其像满射到两个因子，且在共同的 $x$ 作用下不变。若像为真子群，Goursat 引理给出两个有限二群的非平凡公共商，商同构与 $x$ 可交换。这个公共商有非零 Frattini 商，须同时为两边 Frattini 商的商模，而两边无共同单因子。故核的像是整个直积。得到的甲板群阶为 $2^{u_i+2f+j}p$，$w$ 恰为二阶，两个交叉帽均为奇数阶。由本节的单分歧点判据，此群实现 $5\pi$。各区间 $[2f+u_i,3f-1+u_i]$ 的起点之差至多为 $f$，覆盖所有 $k\ge2f$。前一推论在 $k=2f-1$ 给出严格大于 $5\pi$ 的值，故阈值精确。对 $p\mid n$，将生成元与 $C_n$ 中的 $1,-1$ 配对，提升后的 $y^p$ 生成 $C_n\to C_p$ 的核，周边仍为二阶。[构造与阈值证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433808504) · [奇倍数提升](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432463831)
 :::
 
+::: {.corollary #cor-klein64-prime-pair-curvature title="两组二元表示给出的永久曲率界" status="written-proof" proof="pf-klein64-prime-pair-curvature" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434741756" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设 $p$ 为奇素数，$f=\operatorname{ord}_p(2)$，$d=p-1-2f>0$ 且 $d^2>8p$。对每个含因子 $p$ 的奇数 $n$，在原 Klein 瓶上正规、保留 $(S_4,V_4)$ 的 $2^k n$ 次覆盖中，只要 $k\ge2f$，每层最小负曲率质量就等于 $5\pi$。例如取 $p=73,89,109,113$，充分指数分别为 $18,22,72,56$。这些例子的最早永久指数仍待确定。
+:::
+
+::: {.proof #pf-klein64-prime-pair-curvature}
+沿用上一证明的三角群及其指标 $p$ 的核。从 $p$ 个锥点的二元增广模中选两个不同的单模 $U_1,U_2$。当 $f$ 为奇数时选互为对偶的两个模。除去在这两模上生成的一个向量的循环轨道，所得 pro-2 群的生成秩为 $d$，关系数至多为 $2p$。条件 $d^2>8p$ 保证此群无限。沿用上面的主因子列得到指数增量为 $1$ 或 $f$ 的有限商核 $A_i$。它们的 Frattini 商均不含所选的两个单模。
+
+还需构造二阶分歧、核的阶为 $2^{2f+j}$ 的商，其中 $0\le j<f$。当 $f$ 为奇数时，上面的 Heisenberg 群取任一 $p$ 阶域元素 $\alpha$ 即可。现在设 $f=2s$，置 $q=2^s$、$F=\mathbb F_{q^2}$ 和 $\bar a=a^q$。因 $2^s\equiv-1\pmod p$，可在范数一子群中从所选的两个 Frobenius 轨道各取一个 $p$ 阶元 $\alpha_i$。取群
+$$
+ B=\{(a,z)\in F^2:z+\bar z=a\bar a\},\qquad
+ (a,z)(b,w)=(a+b,z+w+\bar a b).
+$$
+其中心为 $(0,\mathbb F_q)$。平方映射给出 $(0,a\bar a)$，由域范数满射知中心就是 Frattini 子群。在两份 $B$ 上让 $t$ 分别作用为 $(a,z)\mapsto(\alpha_i a,z)$。取 $x=t$、$y=g t^{-1}$，其中 $g$ 的两个 $a$ 坐标均为一。$y^p$ 落在中心，调整 $g$ 的中心坐标可令 $y^p=1$。$yx$ 的轨道张成 $U_1\oplus U_2$，故 $x,y$ 生成整个半直积。$x^2y^2$ 的两个首坐标分别为 $\alpha_i^2+\alpha_i$，故其平方是联合中心内的一个非零向量。此中心的二元维数为 $f$，将该向量消去后可让剩余维数等于任意 $j=0,\ldots,f-1$。所得外围元恰为二阶。与 $A_i$ 按共同的 $C_p$ 商配对，两边 Frattini 商没有共同单因子，故所得核为直积。连续 $f$ 个指数遂填满相邻 $A_i$ 之间的间隙。奇数倍的提升沿用前述循环群构造。[一般素数的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434741756)
+:::
+
 对于一般奇素数 $p$，令 $f=\operatorname{ord}_p(2)$。当 $p-1-2f>\sqrt{8p}$ 时，同一方法给出充分界 $k\ge2f$，适用于 $p$ 的所有奇倍数。[一般素数的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433844461)
 
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
