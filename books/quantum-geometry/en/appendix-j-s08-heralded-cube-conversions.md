@@ -212,7 +212,7 @@ $$
 \frac{19600}{34448733}\le p_{15}\le p_{\rm diag}
 =\frac{(280/369)^2}{8\min\{C(-1),C(1)\}^2}.
 $$
-The lower and upper bounds are about $0.0005689614187$ and $0.0026642134809$, respectively. The proof gives $C$ in radicals. The exact fifteen-qubit optimum for all $64$ cells remains open.
+The lower and upper bounds are about $0.0005689614187$ and $0.0026642134809$, respectively. The proof gives $C$ in radicals. The optimum allowing any number of visible labels remains open. The next theorem resolves the minimum eight-label case to nine decimal places.
 :::
 
 ::: {.proof #pf-klein64-fifteen-address-rate}
@@ -232,6 +232,18 @@ w=(84/1681,4606/55473,15460/65559,151725/240383),\quad
 M=(-84/1681,-882/18491,-14460/21853,-995925/240383).
 $$
 These are the sums of squared coupled spin coefficients, respectively unweighted and weighted by the magnetic quantum number. They give $C(-1)\approx5.19759$ and $C(1)\approx5.37462$. Each pure preparation can report at most one repeated endpoint. The worst diagonal rate is at most one eighth of the targeted optimum, attained by selecting the eight targeted optimizers uniformly. [Finite sums for the moments and full proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436753196)
+:::
+
+::: {.theorem #thm-klein64-eight-label-optimum title="Optimal readout with fifteen reference qubits and eight visible labels" status="written-proof" proof="pf-klein64-eight-label-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437586647" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
+Send seven copies of the vertex signal at each endpoint under a common unknown rotation. With fifteen reference qubits, zero wrong reports and exactly eight visible preparation labels, the optimal worst-cell success satisfies $0.000720338408<p_{15,8}<0.000720338484$. It rounds to $0.000720338$ at nine decimal places.
+:::
+
+::: {.proof #pf-klein64-eight-label-optimum}
+The eight diagonals need different labels. Name each label by the diagonal $(i,i)$ it serves. If it serves another unordered pair, its top polynomial is proportional to $O^2/\ell_i$. Its addresses must contain $i$ and its output direction is $\ell_j$ for the other endpoint $j$. Call a label isolated if it reports only its diagonal. Two isolated labels would leave the edge between them unreadable.
+
+First suppose each label reports a nondiagonal cell. Average over proper cube rotations and exchange of the signal registers. Each core keeps its fixed top reference line, and the lower-spin multiplicities realize the averaged blocks with one preparation per core. Split the success on each nondiagonal address equally between its endpoints and assign each diagonal to its own core. Stack the reciprocal columns for the fifteen addresses of the north core in $Z$. In the block for signal spin $l$ and reference spin $L=l\pm1/2$ each column is $\sqrt{(2L+1)/2}\,\mathrm{CG}_{1/2,l}^{L}(\ell_j\otimes(f_I)_l)$, compressing the top block to its line. Take $W=\operatorname{diag}(2,1,\ldots,1)$ with the diagonal report first. Minimize $C=\sum_L\operatorname{tr}Q_L$ subject to $\bigoplus_{(l,L)}Q_L\succeq ZWZ^*$. Schmidt factorization realizes the blocks. Each label has probability $1/8$, giving optimal rate $g^2/(4C_{\min})$ for $g=280/369$. Rational primal and dual witnesses yield $199.832776165<C_{\min}<199.832797031$.
+
+If one label is isolated, grant its diagonal report for free. The seven remaining cores must still cover the other $63$ addresses. For each core choose positive dual matrices whose diagonal compressions at each repeated reference spin sum to at most identity. Charge each address the smallest reciprocal-column quadratic form among its permitted reporting endpoints. The total cost exceeds $802.7866$, strictly greater than four times the feasible eight-core cost. Thus an isolated label cannot improve the rate. The certificate checks the positive pivots and all $24$ proper cube rotations in 384-bit interval arithmetic. [Full reduction and certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437586647)
 :::
 
 ::: {.theorem #thm-klein64-sixteen-reference-top title="The top spin of a fixed sixteen-qubit reference" status="written-proof" proof="pf-klein64-sixteen-reference-top" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, The top spin of a fixed sixteen-qubit reference" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}

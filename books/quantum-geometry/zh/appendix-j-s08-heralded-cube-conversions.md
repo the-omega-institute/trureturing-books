@@ -234,6 +234,18 @@ $$
 $w$ 和 $M$ 分别是耦合自旋系数平方的和及其按磁量子数加权的和，给出 $C(-1)\approx5.19759$、$C(1)\approx5.37462$。一条纯制备至多能报告一个对角胞，所以对角最坏率至多为单胞最优率的八分之一。均匀选取八个定向最优制备即达此界。[磁矩的有限求和及完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436753196)
 :::
 
+::: {.theorem #thm-klein64-eight-label-optimum title="十五个参考比特与八种可见标签的最优读出率" status="written-proof" proof="pf-klein64-eight-label-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437586647" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
+两个端点各给出七份顶点信号。在共同未知旋转、零误报和恰好八种可见制备标签下，十五个参考量子比特的最优最坏胞成功率满足 $0.000720338408<p_{15,8}<0.000720338484$，四舍五入至小数点后九位为 $0.000720338$。
+:::
+
+::: {.proof #pf-klein64-eight-label-optimum}
+八个对角胞各需不同的标签。给报告 $(i,i)$ 的标签编号 $i$。若它还报告另一无序对，最高参考多项式必正比于 $O^2/\ell_i$，只能报告端点含 $i$ 的胞，对另一端 $j$ 的输出方向为 $\ell_j$。若某标签仅报告对角，称为孤立标签。两个标签同时孤立，会使连接二者的边无人读出。
+
+先设每个标签均报告非对角胞。对立方体旋转和两个信号寄存器的交换取平均，同一端点的最高参考线保持固定，低自旋重数足以实现平均后的密度块；每一核心仍只需一个制备。每个非对角胞的成功量可在两端均分，对角胞由单一核心承担。取北极核心十五个胞的倒易列组成 $Z$，在信号自旋 $l$、参考自旋 $L=l\pm1/2$ 的块上，列为 $\sqrt{(2L+1)/2}\,\mathrm{CG}_{1/2,l}^{L}(\ell_j\otimes(f_I)_l)$。最高块压缩到指定直线。取 $W=\operatorname{diag}(2,1,\ldots,1)$，对角胞在首位。在 $\bigoplus_{(l,L)}Q_L\succeq ZWZ^*$ 下极小化 $C=\sum_L\operatorname{tr}Q_L$。施密特分解实现这些块，各标签以 $1/8$ 概率选取，故最优率为 $g^2/(4C_{\min})$，其中 $g=280/369$。有理原始和对偶证书给出 $199.832776165<C_{\min}<199.832797031$。
+
+若有一个孤立标签，即使把它的对角报告免费提供，另外七个标签仍须覆盖其余 $63$ 个胞。在每一核心上取正对偶矩阵，使同一参考自旋的对角压缩之和至多为恒等。每个胞向允许报告它的端点收取最小的倒易列二次型值。相加所得总成本超过 $802.7866$，严格超过上述可达成本的四倍，故孤立情形不能改进最优率。证书用 $384$ 位区间核对正定主元和全部 $24$ 个正旋转。[完整归约与证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437586647)
+:::
+
 ::: {.theorem #thm-klein64-sixteen-reference-top title="固定十六位参考态的最高自旋" status="written-proof" proof="pf-klein64-sixteen-reference-top" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, The top spin of a fixed sixteen-qubit reference" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
 要求全部 64 个有序地址零误报。选定顶点 $v$，在两个坐标都避开 $v$ 的 49 个地址中，总自旋零对最坏地址的正确概率贡献严格小于 $(280/369)^2/912<25/39204$，即使读出器能看见制备标签。现取同一个固定的十六位参考密度 $\rho$，读出器独立于制备。若每个地址的正确概率都达到 $25/39204$，则自旋八块 $P_8\rho P_8$ 是 $O^2$ 所在线的一维投影的正倍数，其中 $O=\prod_v\ell_v$ 为倒易坐标下的立方体八次式。
 :::
