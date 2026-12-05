@@ -973,8 +973,6 @@ $$
 Before turning the final page of Chapter 39, we seal the `Octarcon` / `Klein64` master blueprint under our four-tier epistemic contract:
 
 ::: {.remark #rem-ch39-octarcon-epistemic-boundary title="Four-Tier Epistemic Audit: Ten Zero-Axiom Anchors, Sixteen General Frozen Theorems, Classical Literature & Finite Audits, and Three Open Frontiers (Literature / OPEN)"}
-**Strictly stratified four-tier evidence boundary.** Formal kernel declarations, external literature, finite rational calculations, and model/open bridges remain strictly distinct:
-
 1. **Tier 1 — Blue Zero-Axiom Kernel Anchors (`10` `LEAN ✓ · Axiom-free`, `axioms = []`)**: At the commit resolved by this edition's lockfile, the ten declarations in [@thm-ch39-octarcon-omega-axiom-free-anchors] have strictly empty axiom closure, certifying orthogonal half-step triad excess $\frac{1}{4}$, norm-$5$ rotor squared norm $5$ and $\kappa = \frac{1}{5}$, midpoint 2-jet $\langle\frac{1}{2},-\frac{1}{2},\frac{1}{4}\rangle$ and cubic nilpotency $\eta^3 \equiv 0$, closed vertex-chain loop vanishing, coboundary nilpotency $d_2 \circ d_1 \equiv 0$, choice-free two-cochain exactness, Hurwitz twelve-core doubled norm $4$, and FRACTRAN step equivalence with post-halting stability;
 
 2. **Tier 2 — Green General Frozen Kernel Anchors (`16` `LEAN ✓`, Axiom Upper Bound $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$)**: [@thm-ch39-octarcon-klein64-general-anchors] certifies nonzero scaling $\kappa(kp,kq) \approx \kappa(p,q)$ ($k \neq 0$), the six-beat spinor orbit, Gram nonnegativity, circle overlap–spread unity, classical `riemannHypothesis`, double-cover $360^\circ$ sheet-flipping lifts, on-site Jordan–Wigner anticommutation `fullC_CAR`, $2\times 2$ `QubitMatrix` pinching Pythagoras, discarded coherence mass, and Hadamard pointer fixed points ($c \neq 1$), arbitrary-finite-`n` record pinching idempotence, finite-index Walsh moments, invariant common-factor existence, Schwarzschild throat inversion isometry $R_{\mathrm{areal}} \ge 2M$, Lawvere's diagonal fixed point, and global Dottie convergence;
@@ -986,8 +984,6 @@ Before turning the final page of Chapter 39, we seal the `Octarcon` / `Klein64` 
    - **Large-scale continuum $3+1$D Lorentz boosts and spin-$2$ gravitational dynamics ([@prob-ch34-gravity-dynamics-and-coupling])**: Taking the continuum limit of discrete `Klein64` networks to recover long-range Lorentz boost invariance and full Einstein field equations;
    - **Dynamical horizon evaporation and Lorentz-covariant unitarity ([@prob-appendix-d-time-horizon])**: Establishing the microscopic Page curve and Lorentz-covariant unitary evolution under radiative backreaction and multi-observer throat updates.
 :::
-
----
 
 Across the entire `Octarcon` ($\mathcal{Q}_\Omega$ / `Klein64`) architecture, the local geometry starts with a spherical octant: **one $\frac{1}{8}$ outward-convex spherical circular-arc brick carved by three orthogonal cuts guards a gap-free finite prime spectrum through its $L_{\max} = 3$ $64$-cell halting lock, joins seven more copies under the chosen edge pairings to close into a *Taiji*–Klein bottle, accommodates universal quantum fusion alongside relativistic gravitational condensation through `Chair44`'s `7 + 1 = 8` split, and weaves matter, energy, space, and time beat by beat under the eternal pull of the self-referential root $\theta^*$.**
 
