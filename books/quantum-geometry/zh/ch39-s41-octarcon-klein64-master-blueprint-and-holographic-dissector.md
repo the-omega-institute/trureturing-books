@@ -876,7 +876,7 @@ $$
 
 当 $r=0$ 时，秩一输入恰好给出整条有理线段上的整矩阵 $S(0,Z)\otimes I_4/4$，其中 $Z$ 为有理数且 $-1\le Z\le1$，两个端点均可达。四平方定理可将余量 $1-Z^2$ 的一个平方项分配给被擦去的横坐标。 [`zero_retention_segment`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.zero_retention_segment)
 
-**有限分辨率下的制备秩。** 给定可达的整矩阵，最小制备秩是能产生它的有理密度输入的最小矩阵秩。对任意有理 $r$ 和正整数深度，一般有理密度输入能达到的整矩阵恰好是秩至多为二的有理密度输入能达到的整矩阵。 [`rank_at_most_two_suffices`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rank_at_most_two_suffices) 对圆盘中任一有理输入坐标 $(x,z)$，取 $S(x,z)\otimes ee^\top$，其中 $e$ 为四维标准基向量，即可用秩至多为二的输入实现同一边际。于是当 $r\ne0$ 时，上述混合输入见证的最小制备秩为二。
+**有限分辨率下的制备秩。** 给定可达的整矩阵，最小制备秩是能产生它的有理密度输入的最小矩阵秩。对任意有理 $r$ 和正整数深度，一般有理密度输入能达到的整矩阵恰好是秩至多为二的有理密度输入能达到的整矩阵。 [`rank_at_most_two_suffices`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rank_at_most_two_suffices) 对圆盘中任一有理输入坐标 $(x,z)$，取 $S(x,z)\otimes ee^\top$，其中 $e$ 为四维标准基向量，即可用秩至多为二的输入实现同一边际。**手工推导。** 迹为一排除了秩零。于是当 $r\ne0$ 时，上述混合输入见证的最小制备秩为二。
 
 例如，输入圆盘中的 $(1/4,0)$ 与 $(1/4,1/4)$ 只差一个坐标的一个网格步长。前者的余量为 $15/16$，需要秩二。后者的余量为 $14/16=(3^2+2^2+1^2)/16$，秩一已足够。缩小网格步长后，任何内部邻域仍同时含有这两类点。
 
