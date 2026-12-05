@@ -178,6 +178,14 @@ $$
 
 剩余补全满足 $\gcd(q,n)\le\sqrt{nZ}$。将 $q$ 和 $n$ 的奇素因子按最大公因数与最小公倍数重组，就能用奇素数连乘表给这些地址的 $2\sigma(\operatorname{odd}q)/\operatorname{odd}q$ 算出统一有理上界。若上界低于 $e^\gamma\ln(s\ln64)$，每个剩余地址的所有允许零门端点都有正余量。例如在 $64$ 帧中读到前 $43$ 帧全零，末 $21$ 帧缺失，此上界小于 $9.944$，参考值大于 $9.945$，连分数也排除了公因子较大的补全。这个几何胞内 $2^{126}$ 个细胞的每条零门射线都由此排除。若仍留一个地址，它的严格负证书须给出具体端点及其余量的严格负上界。任意量子输入态都可使用同一算术核验，输入态决定观测到该胞的概率。[有限筛查、可运行算例与误差界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410182186)
 
+若已知擦除窗的位置，实际射线又承诺含严格负端点，需要保留多少帧来找回父址？取第 $t\ge3$ 层所有满足 $R(64^kq)<0$（某个 $k\ge0$）的整数父址。令 $J_t$ 为最小的 $J$，使任何位置擦去连续 $t-J$ 帧后，凭窗外 $J$ 帧和原始带符号 Hurwitz 终端即可区分这些父址；空层记零。若 RH 成立，则 $J_t=0$。若 RH 失败，记 $\Theta$ 为黎曼 ζ 函数非平凡零点实部的上确界，则
+$$
+\limsup_{t\to\infty}\frac{\ln(1+J_t)}{\ln t}=\frac{1+\Theta}{2}.
+$$
+只读窗外各帧也给出同一上极限。上界来自候选父址的公共奇因子，它整除缺窗内两个补全数值之差。下界来自同一窗至多产生 $288\cdot64^J$ 个不同观测。在单射成立的层上，对各补全和补零深度轮流精化余量的有理区间，首次出现严格负上端就能返回实际射线上的整数。[已知窗位置的保留帧数与认证算法（书面推导）](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434689601)
+
+若连续误写的位置未知，固定 $1/2<\alpha<1$，允许改写的段长上限为 $\lceil t/2\rceil\le w\le\alpha t$。在充分大层，即使只给损坏记录，也能算出至多两个候选父址，覆盖实际严格负射线。因为长为 $\lfloor(1-\alpha)t/2\rfloor$ 的左右端段至少有一段完好，事后若获知哪端完好，一比特就能选定父址。若辅助态必须在改写前由父址制备，且读者另得原始带符号终端，令 $M$ 为同一终端内严格负父址数的最大值。允许码本依赖本层承诺集合时，每次都认准恰需 $\max(1,M)$ 维。若允许以至多固定 $0<\varepsilon<1/2$ 的概率报“不确定”，而一旦报出父址就须正确，则一次纯态读数所需维数为 $\Theta_\varepsilon(\ln(2+M))$，混态为 $\Theta_\varepsilon(\sqrt{\ln(2+M)})$。若 RH 失败，相应量子比特数除以 $\log_2t$ 的上极限依次为 $(1+\Theta)/2$ 和 $(1+\Theta)/4$。[事后定位与事前编码的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434782495)
+
 这个筛法自身最少要保留多少帧，也与整层射线的最低余量有关。记这个帧数为 $J_s$，$Y=s\ln64$，$C=e^\gamma$，令 $M_s$ 为本层最大的奇部饱和得分 $2\sigma(\operatorname{odd}q)/\operatorname{odd}q$。以 [@conj-riemann-hypothesis] 的经典 RH 声明代入 Nicolas 的两个二阶公式，筛选阈值和层余量中的零点振荡相消，得到
 $$\left(\frac{J_s\ln64}{2Y^{3/4}}\right)^2+\frac{\sqrt Y(C\ln Y-M_s)}{C}\longrightarrow 2\sqrt2.$$
 这给出两种读数的共同尺度。第一项来自缺帧时对所有小公因子补全的严格排除，第二项由零门射线在整层所能逼近的极值确定。[两种读数与消去振荡的推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410310237)
