@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "63d08100f31ab7d8563971cba7bc4d27c5a48c5f",
-  "pinned_at": "2026-12-05T14:03:16Z",
+  "commit": "20ffe8acecd2a25648a105961c5f1fd781c6adc3",
+  "pinned_at": "2026-12-05T14:46:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2448,7 +2448,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:81d3d0159f0f02832a70c1754c81814e2451e18718e815bc39ad7f9961d010bf",
+      "statement_id": "sha256:5b7ae1a6327f2f0d3eb3a88959d3010430005a7e66131ca151a6c9b4a1d2306e",
       "line": 586,
       "signature": "theorem threeGapSplitting_finiteScaleTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ u ∈ depthTail, u < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) (r : ℕ → ℝ) (hr : ∀ k, 0 ≤ r k) (hr' : ∀ k, r k ≤ 1) {lam : ℝ} (hlam : 0 ≤ lam) (hscale : Tendsto (fun k : ℕ => (k : ℝ) * (1 - r k)) atTop (𝓝 lam)) : let C",
       "axioms": [
@@ -2603,6 +2603,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:4aa9fa2eb124d29dac21764d04580dbc5fc0509f2efb3f22b4c683edc0209c87",
+      "line": 212,
+      "signature": "theorem tetrahedronAverage_endpoint_limit (α β γ : ℝ) : Tendsto (fun lam : ℝ => lam * tetrahedronAverage α β γ (-lam) / 3) atTop (𝓝 (2 * (∫ u in triangle, simplexExp α β γ u)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexGapMass.mass_eq_simplex_integral",
@@ -2646,7 +2659,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:e7f2a7662f56048e82d2ed74cbb0dadac911a371e57748192c2ca371209eef4d",
+      "statement_id": "sha256:b2af3a6a932b32299e8a09bc3614b0a2db8acdcf0196598326095cadf8e6364f",
       "line": 731,
       "signature": "theorem threeGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
       "axioms": [
