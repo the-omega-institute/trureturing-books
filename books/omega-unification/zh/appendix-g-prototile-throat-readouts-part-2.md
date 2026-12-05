@@ -1,5 +1,45 @@
 # 汇合处的切向输运与奇偶读数
 
+## 同一标架内的标记能区分两种被隐藏的边轴半转吗？ {#ou-shared-frame-marker}
+
+用 $24$ 个保持定向的带符号坐标置换矩阵作为标架。有限记录集上的总变差定义为两分布对同一事件的概率之差的绝对值的最大值。在[含 $24$ 种旋转的八面体相对作用模型](#mirror-arc-qomega-octahedral-parity-fidelity-optimum)中固定 $i\ne j$，记 $G_+,G_-$ 为绕 $e_i+e_j,e_i-e_j$ 所在直线的半转。两个矩阵在 $ij,ji$ 位置分别同为 $+1$ 或同为 $-1$，在剩余的对角位置取 $-1$，其余位置取零。在[零点时钟控制的切向标架制备](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437326403)中，取宽度一的零点时钟特征函数等于 $-1/2$ 的延迟。此时随机标架 $U$ 以 $1/4$ 概率取恒等矩阵，以各 $1/8$ 的概率取六种有向坐标四分之一转。一次实验完整记录经输运的路径矩阵 $U^\top G_\pm U$。再配上标记 $C$，使 $e_1\mapsto e_2$，$e_2\mapsto e_3$，$e_3\mapsto e_1$。
+
+::: {.proposition #prop-ou-shared-frame-marker title="共用标架的概率等于标记与路径联合读数的总变差" status="written-proof" proof="pf-ou-shared-frame-marker" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue #1616, comment 7437397853" request="https://github.com/the-omega-institute/trureturing-requests/issues/1619"}
+两种半转仅凭整张路径矩阵所得的分布相同。现于每次试验记录有序对 $(V^\top C V,U^\top G_\pm U)$。以概率 $\alpha\in[0,1]$ 选取共享分支，令 $V=U$。分支选择独立于输入和标架抽样。在其余试验中，$U,V$ 按上述标架律独立抽取，允许偶然相等。则完整联合记录的两种分布之间的总变差为 $\alpha$。两矩阵的弗罗贝尼乌斯内积 $B$ 只取 $\pm1$，且有 $\Pr_\pm(B=1)=(1\pm\alpha)/2$。在两个输入等先验时，读取一次 $B$ 的最优判别成功率为 $(1+\alpha)/2$。
+:::
+
+::: {.proof #pf-ou-shared-frame-marker}
+恒等矩阵保留原半转。绕未使用的那根坐标轴作两个方向的四分之一转，各自将边轴两非零坐标的相对符号翻转，交换两个候选半转。其余四转各自通向另外四种边轴半转之一。因此无论输入哪种候选，原来两种候选各有输出质量 $1/4$，另外四种各为 $1/8$。独立重复仅观察路径的实验，两种联合分布仍相同。
+
+在任一带符号坐标置换标架下，$C$ 的共轭矩阵对角为零，每一对无序非对角位置中恰有一个位置非零。经输运的边轴半转则恰有一对对称的非零非对角元，因而 $B$ 只取 $\{-1,1\}$。在共享分支中，同时作正交共轭保持弗罗贝尼乌斯内积，故 $B=\langle C,G_\pm\rangle_F=\pm1$。在独立分支中，固定 $V$。共同的路径分布对每一种边轴及相对符号相反的边轴赋予相等质量，因而其均值矩阵为对角矩阵。它与 $V^\top C V$ 的内积为零，因此给定 $V$ 的二值读数正负等概率。混合两分支即得命题所列正读数概率，两种标量分布的总变差为 $\alpha$。
+
+独立分支的完整联合分布是共同路径律与同一标记律的乘积，在两个输入下相同。以概率 $\alpha$ 混入共享分支，联合总变差至多为 $\alpha$。事件 $B=1$ 达到此界。按标量读数的符号分类，即得等先验时的最优成功率。
+:::
+
+此处共用标架指同一次试验内，标记和路径共用一次随机抽样。在独立分支中，即使 $\alpha=0$，两次抽得的标架也可能偶然一致。同时重新命名三根坐标轴不改变 $B$。[完整联合分布复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4cf5e5427dd0306f12a1e8381dea031c8761da9b/experiments/ch39-omega-research/replay/route-readout-certificates/tangent_shared_marker.py) · [书面证明来源](https://github.com/the-omega-institute/trureturing-requests/issues/1616#issuecomment-7437397853)
+
+若路径响应为实矩阵 $A$，还可在标记与路径确实共用标架时分别实施三种线性读数。令 $S$ 为 $A$ 的对称零对角分量，令 $K=(A-A^\top)/2$。这里采用的循环标记对角恒为零。在此设置下，对同一个固定的实 $3\times3$ 矩阵 $A$，除标量读数外还测普通均值 $M_sA=\mathbb E[U^\top A U]$。由四分之一转平均，其反对称部分为 $K/2$。取该实测部分的两倍即可确定每项标量中要扣除的反对称贡献，剩余未知数为 $(S_{12},S_{23},S_{31})$。用符号分别为 $(+,+,+),(+,-,-),(-,+,-)$ 的三个对角矩阵对 $C$ 作共轭，每个非对角元因而乘上相应的两个坐标符号。每项实测标量均为所选带符号循环标记 $C_j$ 与 $A$ 的内积 $\langle C_j,A\rangle_F$。扣除 $\langle C_j,K\rangle_F$ 后，所得系数行为 $(1,1,1),(-1,1,-1),(-1,-1,1)$，行列式为 $4$。三个标量读数即可恢复整个分量，在该三维空间上少于三项线性读数必有非零核。
+
+### 哪条逆路径能测出标架是否延续？ {#ou-inverse-frame-return}
+
+令已知立方体旋转 $R$ 后接 $R^{-1}$，原生程序精确回到恒等。把两次经共轭的记录在同一实验室坐标下相乘，询问乘积是否也回到恒等。每一段的标架以 $1-t$ 的概率取恒等，以各 $t/6$ 的概率取六种有向坐标四分之一转。两段能否共用标架，按[配对标记实验](#ou-shared-frame-marker)的约定独立于所选程序抽取。
+
+::: {.proposition #prop-ou-inverse-frame-return title="用两条逆路径的返回记录校准标架滑移与共享概率" status="written-proof" proof="pf-ou-inverse-frame-return" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437719687" request="https://github.com/the-omega-institute/trureturing-requests/issues/1623"}
+当两标架独立时，恒等、坐标轴半转、四分之一转、体对角线三分之一转和边轴半转的返回概率 $c_R(t)$ 依次为
+
+$$
+1,\quad 1-4t/3+2t^2/3,\quad 1-4t/3+5t^2/9,\quad 1-2t+4t^2/3,\quad 1-2t+11t^2/9.
+$$
+
+当 $0<t<1$ 时，在各旋转类别中，只有边轴半转使 $1-c_R(t)$ 最大。在 $t=3/4$ 处，它的完整乘积记录对共享分支与独立分支的分辨总变差为 $13/16$。现对边轴半转和体对角线三分之一转采用相同的 $t,\alpha$，记混合实验中的两个总体非返回率分别为 $e,b$。若 $\Delta=e-b>0$，则 $t=18\Delta/(e+11\Delta)$，$1-\alpha=(e+11\Delta)^2/(36\Delta)$。若 $\Delta=0$，则两个非返回率均为零，此时 $t=0$ 或 $\alpha=1$。
+:::
+
+::: {.proof #pf-ou-inverse-frame-return}
+共用标架时，乘积 $RR^{-1}$ 经共轭仍为恒等。独立标架时，返回当且仅当两次独立抽得的前向输运相同，因此其概率为各输出质量的平方和。对旋转轴施加六种四分之一转，所得坐标半转的输出质量为 $1-2t/3,t/3,t/3$。四分之一转的输出质量为 $1-2t/3$ 和四个 $t/6$。三分之一转为 $1-t$ 和三个 $t/3$。边轴半转为 $1-t,t/3$ 和四个 $t/6$。求平方和即得上列多项式。从坐标半转、四分之一转和三分之一转的碰撞概率中分别减去边轴半转的碰撞概率，得到 $t(6-5t)/9$、$2t(1-t)/3$、$t^2/9$，在所述区间内均严格为正。共享分支的乘积分布集中在恒等上，所以仅用非返回事件即可达到完整乘积律的总变差 $1-c_R$。当 $t=3/4$ 时，边轴碰撞概率为 $3/16$。
+
+在混合实验中，每条程序的非返回率都等于 $(1-\alpha)(1-c_R)$。代入可得 $\Delta=(1-\alpha)t^2/9$ 和 $e+11\Delta=2(1-\alpha)t$。当 $\Delta>0$ 时，相除得到两项反演公式。第一条恒等式还给出了边界情形。[全部 24 种旋转及精确参数反演](https://github.com/the-omega-institute/trureturing-experiments/blob/78419395b38da52bd808d7874667edfa52662172/experiments/ch39-omega-research/replay/route-readout-certificates/inverse_frame_returns.py) · [书面证明来源](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437719687)
+:::
+
 ## 角子胞重启后能读出多大的方向概率差？ {#sec-ou-corner-restart-variation}
 
 在闭三角形 $\Delta=\{y_j\ge0,\ \sum_j y_j=1\}$ 上取重心坐标 $y=(y_1,y_2,y_3)$，记均匀平面面积概率为 $\lambda$。重新抽样时，从原分布再取一个方向。继承读数时，保留原来的方向，以它进入指定子胞为条件，再用该子胞的局部坐标表示它。对 $\Delta$ 上的两个分布 $P,Q$，在所有局部博雷尔事件 $E$ 上取 $d_{\mathrm{TV}}(P,Q)=\sup_E|P(E)-Q(E)|$。[四种结果的继承读数](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-prototile-inherited-cut)
