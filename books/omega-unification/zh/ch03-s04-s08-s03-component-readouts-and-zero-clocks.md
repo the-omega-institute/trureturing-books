@@ -555,6 +555,38 @@ $$
 
 将截止高度也随 $u\downarrow0$ 增大。若 $Hu\to0$，余弦展开在目录内一致，$\mathbb E_H\gamma^2\sim H\log H/(\pi Z)$ 给出 $p_H(u)/u\sim uH\log H/(4\pi Z)$。故 $uH\log H\to v$ 时比值趋于 $v/(4\pi Z)$。若 $Hu$ 趋于正数或无穷，取 $0<\alpha<\liminf Hu$ 并只计 $\alpha/(2u)<\gamma<\alpha/u$ 的项，令 $\alpha<1$。此区间零点数与 $\log(1/u)/u$ 同阶，每项质量与 $u^2$ 同阶，且 $1-\cos(u\gamma)$ 有正下界。因此 $p_H(u)/u$ 趋于无穷。比较的是两个已规定输入资源的实验：零点钟的延迟必须由制备端提供，直接测轴只接收自旋输出。
 
+<a id="ou-uniform-fourth-circle"></a>
+
+**若每个地址出现的机会相同，一张有理相位表要多长？** 每条记录存一枚平面单位旋子 $z=x+iy$，其中 $x,y$ 为有理数。抽中一条记录后，把旋子连续作用四次，读取实、虚两个分量。若这两个分量的均值都为零，就称表消去了第四谐波。同一旋子可以占用多个地址。
+
+::: {.proposition #prop-ou-uniform-fourth-circle title="等权有理相位表的最短长度" status="written-proof" proof="pf-ou-uniform-fourth-circle" source="Issue #6142, comment 7435175145" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1590"}
+设 $N$ 为正整数。若 $N$ 个有理单位圆点（允许重复）满足 $\sum_{j=1}^N z_j^4=0$，则 $2304\mid N$。对每个正的 $2304$ 的倍数，都存在在复共轭下不变的 $N$ 项表，同时满足 $\sum_{j=1}^N z_j^k=0$，$1\le k\le4$。
+:::
+
+::: {.proof #pf-ou-uniform-fourth-circle}
+对每点写 $(x,y)=(a/c,b/c)$，其中 $a^2+b^2=c^2$，三整数互素。若 $c$ 是偶数或 $3\mid c$，分别模 $4$ 或模 $3$ 可知两条直角边都有同一公因数。因此分母与 $6$ 互素。模 $16$ 的奇数平方只有 $1,9$，偶数平方只有 $0,4$，故偶数边必被 $4$ 整除。另有一条边被 $3$ 整除。令 $s=xy/4$，则 $s$ 的分母为奇数，且
+
+$$
+ \operatorname{Re}(z^4)=1-128s^2,\qquad
+ \operatorname{Im}(z^4)=16s(x^2-y^2).
+$$
+
+由于 $x^2-y^2\equiv1\pmod2$，虚部总和为零给出 $\sum s\equiv0\pmod2$。实部总和为零给出 $N=128\sum s^2$。又因 $s^2\equiv s\pmod2$，有 $256\mid N$。在模 $9$ 可逆的分母下，$\operatorname{Re}(z^4)=1-8x^2y^2\equiv1\pmod9$，故 $9\mid N$。两者合起来给出 $2304\mid N$。
+
+下表中共轭对的两个点各取所列次数。由共轭性，四阶以内各虚部总和均为零。用 $(a+ib)(x+iy)=(ax-by)+i(ay+bx)$ 逐次乘法并按表加权，零至四阶的实部总和依次为 $(2304,0,0,0,0)$。整张表重复任意正整数次即得全部允许长度。[逐项有理算术复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435175145)
+
+| 相位 | 每点次数 |
+| --- | ---: |
+| $1$ | $358$ |
+| $-1$ | $288$ |
+| $\pm i$ | $204$ |
+| $(3\pm4i)/5$ | $300$ |
+| $(-3\pm4i)/5$ | $225$ |
+| $(-4\pm3i)/5$ | $100$ |
+:::
+
+因此，若将 Klein64 的每个地址等概率读成一枚有理平面单位旋子，第四谐波的实部一定非零。若所有坐标的最小公共分母为 $D$，其实部均值的绝对值至少为 $D^{-4}$。事实上 $D$ 为奇数，而整数 $D^4\sum_j\operatorname{Re}(z_j^4)$ 模 $128$ 同余于 $64$。若不限制分母，可取两组四次单位根乘以互为共轭的有理旋子，各点重复八次；当前者的转角趋于 $\pi/8$ 时，第四谐波读数可任意接近零。[有限分辨率下的读数](https://github.com/the-omega-institute/trureturing-requests/issues/1590#issuecomment-7435251770)将这个结论用于双侧门时，须指定从门到该平面相位的读数。
+
 <a id="mirror-quarter-hopf-fixed-copy-instrument"></a>
 
 **能否只用自旋输出模拟[零点钟暗端口](#mirror-quarter-hopf-dark-zero-budget)，不另外输入延迟？** `MODEL` 给仪器 $m$ 份相同的纯自旋态，$u$ 是它与亮参考态的平方重叠损失。要求在参考态上零误报，且响应不依赖绕参考轴的方位。若只校准一个已知备择 $u>0$，暗概率的最大值是 $1-(1-u)^m$：暗效应在全亮参考张量上为零，故至多是其正交补投影，而该投影可直接达到上界。对 $0<u<1$，模拟指定概率 $0<p(u)<1$ 的最少份数是 $\lceil\log(1-p(u))/\log(1-u)\rceil$；达到上界后按已标定概率随机保留点击即可。完整零点钟的短时式给出 $m\sim\log(1/u)/(4Z)$。

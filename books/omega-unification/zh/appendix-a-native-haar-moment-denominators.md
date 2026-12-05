@@ -148,38 +148,6 @@ $$
 
 这个公分母约束等权表的长度。下面先构造同一钟时的正权求积，再用有理权重构造等权表。
 
-<a id="ou-uniform-fourth-circle"></a>
-
-**若每个地址出现的机会相同，一张有理相位表要多长？** 每条记录存一枚平面单位旋子 $z=x+iy$，其中 $x,y$ 为有理数。抽中一条记录后，把旋子连续作用四次，读取实、虚两个分量。若这两个分量的均值都为零，就称表消去了第四谐波。同一旋子可以占用多个地址。
-
-::: {.proposition #prop-ou-uniform-fourth-circle title="等权有理相位表的最短长度" status="written-proof" proof="pf-ou-uniform-fourth-circle" source="Issue #6142, comment 7435175145" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1590"}
-设 $N$ 为正整数。若 $N$ 个有理单位圆点（允许重复）满足 $\sum_{j=1}^N z_j^4=0$，则 $2304\mid N$。对每个正的 $2304$ 的倍数，都存在在复共轭下不变的 $N$ 项表，同时满足 $\sum_{j=1}^N z_j^k=0$，$1\le k\le4$。
-:::
-
-::: {.proof #pf-ou-uniform-fourth-circle}
-对每点写 $(x,y)=(a/c,b/c)$，其中 $a^2+b^2=c^2$，三整数互素。若 $c$ 是偶数或 $3\mid c$，分别模 $4$ 或模 $3$ 可知两条直角边都有同一公因数。因此分母与 $6$ 互素。模 $16$ 的奇数平方只有 $1,9$，偶数平方只有 $0,4$，故偶数边必被 $4$ 整除。另有一条边被 $3$ 整除。令 $s=xy/4$，则 $s$ 的分母为奇数，且
-
-$$
- \operatorname{Re}(z^4)=1-128s^2,\qquad
- \operatorname{Im}(z^4)=16s(x^2-y^2).
-$$
-
-由于 $x^2-y^2\equiv1\pmod2$，虚部总和为零给出 $\sum s\equiv0\pmod2$。实部总和为零给出 $N=128\sum s^2$。又因 $s^2\equiv s\pmod2$，有 $256\mid N$。在模 $9$ 可逆的分母下，$\operatorname{Re}(z^4)=1-8x^2y^2\equiv1\pmod9$，故 $9\mid N$。两者合起来给出 $2304\mid N$。
-
-下表中共轭对的两个点各取所列次数。由共轭性，四阶以内各虚部总和均为零。用 $(a+ib)(x+iy)=(ax-by)+i(ay+bx)$ 逐次乘法并按表加权，零至四阶的实部总和依次为 $(2304,0,0,0,0)$。整张表重复任意正整数次即得全部允许长度。[逐项有理算术复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435175145)
-
-| 相位 | 每点次数 |
-| --- | ---: |
-| $1$ | $358$ |
-| $-1$ | $288$ |
-| $\pm i$ | $204$ |
-| $(3\pm4i)/5$ | $300$ |
-| $(-3\pm4i)/5$ | $225$ |
-| $(-4\pm3i)/5$ | $100$ |
-:::
-
-因此，若将 Klein64 的每个地址等概率读成一枚有理平面单位旋子，四次谐波必留下可测的实部或虚部。将这个结论用于双侧门时，须指定从门到该平面相位的读数。
-
 ## 同一原生钟时的有理求积 {#ou-native-haar-clock-cubature}
 
 这里的前缀、闭路时钟和标架分布沿用[同钟原生前缀标定](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration)。 [两步混合](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)给出有理闭路对 $g,h$、平均算子 $P$、两步范数 $q$ 与覆盖指数 $\beta$。[有限标架检验](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame)给出带限空间的矩条件。

@@ -148,38 +148,6 @@ Suppose an equal-weight list of $N$ entries integrates these polynomials exactly
 
 This common denominator constrains the length of an equal-weight list. We first construct positive-weight cubature at one clock time, then turn rational weights into an equal-weight list.
 
-<a id="ou-uniform-fourth-circle"></a>
-
-**How long must a rational phase table be when its addresses are equally likely?** Each entry stores a planar unit rotor $z=x+iy$ with rational coordinates. Draw an entry, apply its rotor four times and measure both the real and imaginary components. The table cancels the fourth harmonic if both components average to zero. Multiple addresses may store the same rotor.
-
-::: {.proposition #prop-ou-uniform-fourth-circle title="Minimum length of an equal-weight rational phase table" status="written-proof" proof="pf-ou-uniform-fourth-circle" source="Issue #6142, comment 7435175145" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1590"}
-Let $N$ be a positive integer. If $N$ rational unit-circle points, with repetitions allowed, satisfy $\sum_{j=1}^N z_j^4=0$, then $2304\mid N$. Every positive multiple of $2304$ admits a conjugation-invariant list of $N$ points satisfying $\sum_{j=1}^N z_j^k=0$ simultaneously for $1\le k\le4$.
-:::
-
-::: {.proof #pf-ou-uniform-fourth-circle}
-Write each point as $(x,y)=(a/c,b/c)$ with $a^2+b^2=c^2$ and the three integers coprime. If $c$ were even or divisible by $3$, reduction modulo $4$ or $3$, respectively, would give the same common factor in both legs. Hence every denominator is coprime to $6$. Modulo $16$ the odd squares are $1,9$ and the even squares are $0,4$, so the even leg is divisible by $4$. One leg is also divisible by $3$. Put $s=xy/4$, which has odd denominator. Then
-
-$$
- \operatorname{Re}(z^4)=1-128s^2,\qquad
- \operatorname{Im}(z^4)=16s(x^2-y^2).
-$$
-
-Since $x^2-y^2\equiv1\pmod2$, vanishing of the imaginary sum gives $\sum s\equiv0\pmod2$. The real sum gives $N=128\sum s^2$. Now $s^2\equiv s\pmod2$, so $256\mid N$. Every denominator is invertible modulo $9$ and $\operatorname{Re}(z^4)=1-8x^2y^2\equiv1\pmod9$, giving $9\mid N$. The two divisors together give $2304\mid N$.
-
-For attainment, assign the count shown to each individual point in a conjugate pair. Conjugation cancels the imaginary parts through order four. Successive multiplication by $(a+ib)(x+iy)=(ax-by)+i(ay+bx)$ and summation using the table give the real sums $(2304,0,0,0,0)$ at orders zero through four. Repeating the table yields every permitted length. [Exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435175145)
-
-| Phase | Count per point |
-| --- | ---: |
-| $1$ | $358$ |
-| $-1$ | $288$ |
-| $\pm i$ | $204$ |
-| $(3\pm4i)/5$ | $300$ |
-| $(-3\pm4i)/5$ | $225$ |
-| $(-4\pm3i)/5$ | $100$ |
-:::
-
-Thus if each of the 64 equally likely Klein64 addresses is read as a rational planar unit rotor, either the real or the imaginary fourth-harmonic reading must survive averaging. Applying this to a bilateral gate requires specifying the map from the gate to the measured phase.
-
 ## Rational cubature at one native clock time {#ou-native-haar-clock-cubature}
 
 The prefixes, loop clock and frame distribution come from [equal-clock native prefix calibration](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration). [Two-step mixing](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing) specifies the rational loop pair $g,h$, their averaging operator $P$, the two-step norm $q$, and the covering exponent $\beta$. The [finite common-frame test](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame) gives the moment conditions for the band-limited space.
