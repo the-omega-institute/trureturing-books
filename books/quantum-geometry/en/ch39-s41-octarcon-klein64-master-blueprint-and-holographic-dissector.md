@@ -435,7 +435,7 @@ At twelve copies all cycle products have phase zero. Choose phases along the tre
 
 These eight independent addresses have nonzero overlaps. A measurement allowed to return “inconclusive” can identify one vertex without error with optimal worst-case success $20/27$. For an ordered pair of independently prepared addresses the optimum is $400/729$. [Reciprocal states and Gram spectrum](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429121873)
 
-For a prescribed output count $m=6a+r\ge1$, $0\le r<6$, the least input count for an exact antipodal conversion is $6a+b_r$, where $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$. [All deterministic copy conversions](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132) When failure can be reported, [Appendix J.7](appendix-j-s07-heralded-cube-conversions.md) gives the optimal success probability for all input and output counts.
+For a prescribed output count $m=6a+r\ge1$, $0\le r<6$, the least input count for an exact antipodal conversion is $6a+b_r$, where $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$. [All deterministic copy conversions](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132) When failure can be reported, [Appendix J.8](appendix-j-s08-heralded-cube-conversions.md) gives the optimal success probability for all input and output counts.
 
 ::: {.proposition #prop-klein64-octant-invariant-frames title="Twelve closed frames invariant under octant holonomy" status="written-proof" proof="pf-klein64-octant-invariant-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7425268036" request="https://github.com/the-omega-institute/trureturing-requests/issues/1491"}
 On the two labeled four-slot orbits, consider real symmetric positive semidefinite density matrices of trace one that are invariant under these simultaneous permutations. Multiply the off-diagonal entries by $c$, then square the matrix and divide by the trace of its square. This beat preserves a five-dimensional state space. At retention $c=1/2$ it has exactly twelve closed frames, all with rational entries.
@@ -697,6 +697,8 @@ Across Tier V, quantum mechanics, general relativity, and non-equilibrium thermo
    $$
 
    The possible $(x,z)$ from the input partial trace are exactly the rational points of the closed unit disk. Each such point is realized by the input $S(x,z)\otimes I_4/4$. Each step multiplies the cross-sheet coherence $x$ by $r=1-\eta$ and reverses the population difference $z$ by swapping the sheets. The output at depth $n\ge1$ is therefore $S(r^n x,(-1)^n z)\otimes I_4/4$.
+
+   Choosing an exact-denominator grid in the input disk or directly in the output ellipse can give different frequencies for the minimum preparation rank. The two counts are proved in [Appendix J.8](appendix-j-s07-klein64-preparation-rank-sampling.md#sec-klein64-preparation-rank-sampling).
 
    Fix a physical retention factor $r=1-\eta\in[0,1]\cap\mathbb{Q}$ and an integer $n\ge1$. An arbitrary rational $8\times8$ matrix $N$ is reachable from a rational positive semidefinite trace-one input after $n$ steps if and only if there are rational $X,Z$ for which the full matrix satisfies $N=S(X,Z)\otimes I_4/4$ and
 

@@ -1,4 +1,4 @@
-# J.7 立方体对跖转换的精确成功率 {#sec-heralded-cube-conversions}
+# J.8 立方体对跖转换的精确成功率 {#sec-heralded-cube-conversions}
 
 装置收到同一纯量子比特的 $n$ 份副本，只知道其 Bloch 向量指向立方体的某个顶点。装置可以报告失败；一旦报告成功，就必须输出该顶点的 $m$ 份精确对跖态。在最不利的顶点上，成功率最多能有多大？八份输入、十份输出时答案是 $4/5$。同一个平面计算适用于所有正整数 $n,m$。八个顶点的非正交图及六份可逆编码见[第 39.11 节](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code)。
 

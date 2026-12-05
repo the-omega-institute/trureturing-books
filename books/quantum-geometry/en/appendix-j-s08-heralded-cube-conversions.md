@@ -1,4 +1,4 @@
-# J.7 Exact success rates for heralded cube conversions {#sec-heralded-cube-conversions}
+# J.8 Exact success rates for heralded cube conversions {#sec-heralded-cube-conversions}
 
 A device receives $n$ identical copies of a pure qubit at an unknown vertex of the Bloch cube. It may report failure. When it reports success, it must return $m$ perfect copies of the antipodal qubit. What is its greatest success probability on the least favorable vertex? For eight inputs and ten outputs the answer is $4/5$. The same two-dimensional calculation works for arbitrary positive integers $n,m$. The underlying graph and the reversible six-copy case appear in [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code).
 

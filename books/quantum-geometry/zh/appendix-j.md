@@ -8,4 +8,5 @@
 - [J.4 混合的帧：重排之后是六十四个槽上的一拍](appendix-j-s04-klein64-mixed-frames.md)
 - [J.5 接上双叶信道的一拍：两叶、二十四个顶点与一个分界](appendix-j-s05-klein64-two-sheet-beat.md)
 - [J.6 独立退极化下的立方体翻面](appendix-j-s06-depolarized-cube-antipode.md)
-- [J.7 立方体对跖转换的精确成功率](appendix-j-s07-heralded-cube-conversions.md)
+- [J.7 在圆盘与椭圆中采样制备秩](appendix-j-s07-klein64-preparation-rank-sampling.md)
+- [J.8 立方体对跖转换的精确成功率](appendix-j-s08-heralded-cube-conversions.md)

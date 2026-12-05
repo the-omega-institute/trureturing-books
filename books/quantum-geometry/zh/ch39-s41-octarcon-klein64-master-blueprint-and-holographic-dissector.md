@@ -435,7 +435,7 @@ $$
 
 这八个线性无关的地址之间仍有非零内积。允许测量回答「无法判定」时，无误识别单个顶点的最优最坏成功率是 $20/27$，无误识别两个独立制备的地址所成的有序对则是 $400/729$。[对偶向量及 Gram 谱](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429121873)
 
-若只指定输出份数 $m=6a+r\ge1$（$0\le r<6$），精确对跖转换的最小输入份数为 $6a+b_r$，其中 $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$。[全部确定性副本转换](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132) 允许报告失败时，任意输入、输出份数的最优成功率见[附录 J.7](appendix-j-s07-heralded-cube-conversions.md)。
+若只指定输出份数 $m=6a+r\ge1$（$0\le r<6$），精确对跖转换的最小输入份数为 $6a+b_r$，其中 $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$。[全部确定性副本转换](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132) 允许报告失败时，任意输入、输出份数的最优成功率见[附录 J.8](appendix-j-s08-heralded-cube-conversions.md)。
 
 ::: {.proposition #prop-klein64-octant-invariant-frames title="标架重标号下的十二个闭合帧" status="written-proof" proof="pf-klein64-octant-invariant-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7425268036" request="https://github.com/the-omega-institute/trureturing-requests/issues/1491"}
 在这两组各四个带标号的槽上，取实对称、迹为一的半正定密度矩阵。要求它在上述同时置换下不变。将非对角项乘以 $c$，再将矩阵平方并除以平方的迹，这一拍封闭在五维状态空间中。保留率 $c=1/2$ 时恰有十二个闭合帧，矩阵元全部有理。
@@ -697,6 +697,8 @@ $$
    $$
 
    输入的部分迹给出的 $(x,z)$ 恰好是闭单位圆盘内的有理点。圆盘内每个有理点都可取 $S(x,z)\otimes I_4/4$ 为输入来实现。每一步把跨叶相干 $x$ 乘以 $r=1-\eta$，并因换叶把布居差 $z$ 变号。于是第 $n\ge1$ 步的输出为 $S(r^n x,(-1)^n z)\otimes I_4/4$。
+
+   先在输入圆盘上按共同分母取点，或直接在输出椭圆上取等分母网格，可能得到不同的制备秩频率。两种采样的分母条件与计数见[附录 J.8](appendix-j-s07-klein64-preparation-rank-sampling.md#sec-klein64-preparation-rank-sampling)。
 
    固定物理保留系数 $r=1-\eta\in[0,1]\cap\mathbb{Q}$ 和整数 $n\ge1$。任意有理 $8\times8$ 矩阵 $N$ 能由某个有理、半正定、迹一输入在 $n$ 步后得到，当且仅当存在 $X,Z\in\mathbb{Q}$，使整个矩阵满足 $N=S(X,Z)\otimes I_4/4$，并且
 
