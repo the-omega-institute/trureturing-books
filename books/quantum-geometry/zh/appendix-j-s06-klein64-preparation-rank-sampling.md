@@ -55,7 +55,7 @@ $$
 
 ## 直接选输出分母 {#sec-klein64-output-denominator}
 
-::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="精确二进输出网格的制备秩二比例" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, sampling preparation ranks across denominators" request="https://github.com/the-omega-institute/trureturing-requests/issues/1526"}
+::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="精确二进输出网格的制备秩二比例" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}
 固定有理保留率 $0<r\le1$ 与整数深度 $n\ge1$，将累积保留率 $r^n=p/q$ 写成既约正分数。设 $h=|v_2(q)-v_2(p)|$，其中 $v_2$ 为二进赋值。在开输出椭圆 $(X/r^n)^2+Z^2<1$ 内，将最小共同分母恰为 $2^k$ 的有理点各取一次。随 $k\to\infty$，其中最小制备秩为二的比例趋于
 $$
 P(h)=

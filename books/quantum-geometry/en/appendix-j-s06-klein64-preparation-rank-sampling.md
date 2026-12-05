@@ -55,7 +55,7 @@ The table contains exact integer counts. For $2\le D\le65$, enumerating the inte
 
 ## Choosing the output denominator {#sec-klein64-output-denominator}
 
-::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="Rank-two fraction on the exact dyadic output grid" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, sampling preparation ranks across denominators" request="https://github.com/the-omega-institute/trureturing-requests/issues/1526"}
+::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="Rank-two fraction on the exact dyadic output grid" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}
 Fix a rational retention factor $0<r\le1$ and an integer depth $n\ge1$, and write the accumulated retention $r^n=p/q$ as a reduced positive fraction. Let $h=|v_2(q)-v_2(p)|$, where $v_2$ is the two-adic valuation. In the open output ellipse $(X/r^n)^2+Z^2<1$, sample each rational point of least common denominator exactly $2^k$ once. As $k\to\infty$, the fraction with minimum preparation rank two tends to
 $$
 P(h)=

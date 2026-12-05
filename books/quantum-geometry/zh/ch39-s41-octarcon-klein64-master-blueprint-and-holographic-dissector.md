@@ -648,7 +648,7 @@ $$
 
    输入的部分迹给出的 $(x,z)$ 恰好是闭单位圆盘内的有理点。圆盘内每个有理点都可取 $S(x,z)\otimes I_4/4$ 为输入来实现。每一步把跨叶相干 $x$ 乘以 $r=1-\eta$，并因换叶把布居差 $z$ 变号。于是第 $n\ge1$ 步的输出为 $S(r^n x,(-1)^n z)\otimes I_4/4$。
 
-   先在输入圆盘上按共同分母取点，或直接在输出椭圆上取等分母网格，会得到不同的制备秩频率。两种采样的分母条件与计数见[附录 J.6](appendix-j-s06-klein64-preparation-rank-sampling.md#sec-klein64-preparation-rank-sampling)。
+   先在输入圆盘上按共同分母取点，或直接在输出椭圆上取等分母网格，可能得到不同的制备秩频率。两种采样的分母条件与计数见[附录 J.6](appendix-j-s06-klein64-preparation-rank-sampling.md#sec-klein64-preparation-rank-sampling)。
 
    固定物理保留系数 $r=1-\eta\in[0,1]\cap\mathbb{Q}$ 和整数 $n\ge1$。任意有理 $8\times8$ 矩阵 $N$ 能由某个有理、半正定、迹一输入在 $n$ 步后得到，当且仅当存在 $X,Z\in\mathbb{Q}$，使整个矩阵满足 $N=S(X,Z)\otimes I_4/4$，并且
 
