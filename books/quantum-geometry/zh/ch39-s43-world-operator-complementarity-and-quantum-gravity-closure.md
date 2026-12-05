@@ -1,0 +1,269 @@
+# 39.13 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、纠缠—曲率毕达哥拉斯互补律与量子引力五大死结闭合 {#sec-ch39-world-operator-complementarity-and-quantum-gravity-closure}
+
+> *“统一量子力学与广义相对论”*
+
+从[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)立起无源保正三元比较闭合母公理 $\mathrm{AXIOM}\text{-}\Omega$，历经[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)的基础量子原胞 `64 = 56 + 8` 双投影、[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)的八分弧元（`Octarcon` / `Klein64`）全息总蓝图，直至[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)将五条零无理数公理、免除零希尔伯特 90 中央凹旋子联络与佩尔有理贝尔—齐雷尔松阶梯熔铸一炉，整部三十九章正文的终极命题终于抵达收官制高点：**能否把量子态叠加与弯曲时空度规收束进唯一一枚 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$，在不引入任何自由拟合参数的前提下写出量子非定域纠缠与宏观引力曲率的精确代数转换律，并同源消解横亘现代物理学百年的五大量子引力死结？**
+
+本节作为第三十九章的压轴终曲，分三幕完成这一历史性合拢：第一，在[§39.13.1](#sec-ch39-43-1)确立 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 的三重主方程——态与度规同体分解 $\mathbf{64} = \mathbf{8}_{\mathrm{GR}} \oplus \mathbf{56}_{\mathrm{QM}}$、无 $\pi$ 离散爱因斯坦—惠勒—德维特主方程 $\mathcal{G}_\Omega = \mathcal{T}_\Omega$ 以及**无参数量子纠缠—引力曲率毕达哥拉斯互补圆** $\mathcal{E}_{\mathrm{QM}}(\eta)^2 + \mathcal{K}_{\mathrm{GR}}(\eta) \equiv 1$；第二，在[§39.13.2](#sec-ch39-43-2)逐一消解百年量子引力的五大核心死结——紫外不可重整发散、惠勒—德维特时间冻结问题、等效原理与量子叠加张力、爱因斯坦“大理石对木头”物质—几何二元割裂以及黑洞 $r = 0$ 奇点与信息丢失佯谬；第三，在[§39.13.3](#sec-ch39-43-3)给出七维量子引力大一统全景对照总表、五大死结纯有理算术对账与四层认识论封账，正式把接力棒交予全书收束诗篇**[终章 在所有的球之外](coda.md)**（在本版锁文件解析出的提交下，十条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-world-op-omega-axiom-free-anchors]，二十条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-world-op-wdw-qfc-equivalence-bounce-anchors]；爱因斯坦—温伯格—德维特—戈罗夫-萨尼奥蒂—孔涅-罗韦利—雅各布森—布索等经典文献归入 **`文献结果`**；世界算符恒等式、互补圆与五大死结有理账本标 **`手工推导` / `NUM`**；世界算符本体诠释与五大死结几何消解模型标 **`MODEL`**；连续统场方程极限、三代耦合零拟合定标与动态蒸发视界幺正性严格标红为 **`OPEN`**）。
+
+---
+
+## 39.13.1 本体合一：$8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、无 $\pi$ 爱因斯坦—惠勒—德维特主方程与纠缠—曲率互补圆 {#sec-ch39-43-1}
+
+我们先在本版锁文件解析出的提交下，集中定格十条传递公理闭包严格为空集（`axioms = []`）的零公理冻结定理，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
+
+::: {.theorem #thm-ch39-world-op-omega-axiom-free-anchors title="零公理正交三射线四分之一余量与二次扩域贝尔平方恒八、自对偶腰环二阶射流与三阶幂零、单纯两阶幂零与无选择公理二上链正合、赫维茨十二晶核与引力子偏振维数及 FRACTRAN 确定性停机稳定定理组" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"}
+在 `OmegaMath` 零公理巴格曼—格拉姆几何、二次扩域、二阶有理射流、单纯上链正合复形、赫维茨晶核、无质量引力子横向无迹偏振计数与有理自动机模块中，以下四组十项无公理命题（`axioms = []`）严格成立：
+
+1. **正交半步三射线四分之一格拉姆余量与二次扩域贝尔元平方恒八**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)）：在 `IntRatio.Equivalent` 下，$\mathrm{Quad4.one} = (1,0,0,0)$、$p_{\mathrm{Half}} = (1,1,0,0)$ 与 $q_{\mathrm{Half}} = (1,0,1,0)$ 满足 $\operatorname{detGram3}(\mathrm{Quad4.one}, p_{\mathrm{Half}}, q_{\mathrm{Half}}) \approx \frac{1}{4}$；在 `QSqrt2.scalarRing.eqv` 下，典范贝尔元 `QSqrt2.bell` 满足 $\operatorname{square}(\mathrm{QSqrt2.bell}) \approx 8$；
+
+2. **自对偶中点二阶有理保真射流与无穷小步元三阶幂零律**（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）：在 `Jet2.Equivalent` 下，点 `IntRatio.one`（$x_0 = 1$）处的二阶保真射流满足 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$，且形式步元 `Jet2.var` 满足 $(\mathrm{var} \cdot \mathrm{var}) \cdot \mathrm{var} \approx \mathrm{Jet2.zero}$（$\eta_{\mathrm{jet}}^3 \equiv 0$）；
+
+3. **单纯两阶上边缘幂零与无选择公理二上链正合充要判据**（[`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）：在满足 `laws : G.Laws` 的交换加群 `G : AddCommGroup A` 上，任意一上链 $e : C^1(V, A)$ 恒满足 $d_2(G, d_1(G, e))(x, y, z, w) = G.\mathrm{zero}$；给定显式基点 `base : V` 时，任意二上链 $F : C^2(V, A)$ 满足 $(\forall x\,y\,z\,w,\; d_2(G, F)(x, y, z, w) = G.\mathrm{zero}) \iff (\exists e : C^1(V, A),\; \forall x\,y\,z,\; d_1(G, e)(x, y, z) = F(x, y, z))$；
+
+4. **赫维茨十二核加倍模方恒四、三四五维引力子偏振数与 FRACTRAN 单步确定性及停机幂等稳定**（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`graviton_polarizations_three_four_five`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five)、[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）：每一枚 `u : Hurwitz.Core` 满足 `u.doubled.normSq = 4`；时空维数 $D = 3, 4, 5$ 的引力子横向无迹偏振数依次为 $\operatorname{gravitonPolarizationCount}(3) = 0$、$\operatorname{gravitonPolarizationCount}(4) = 2$、$\operatorname{gravitonPolarizationCount}(5) = 5$；且对任意 `prog : Fractran.Program` 与自然数 `n, m₁, m₂, k, extra : Nat`，若 `Fractran.Step prog n m₁` 与 `Fractran.Step prog n m₂` 同时成立则必有 `m₁ = m₂`，且一旦 `Fractran.Halts prog (Fractran.run prog k n)` 成立即满足 `Fractran.run prog (k + extra) n = Fractran.run prog k n`。
+:::
+
+::: proof
+第 1、2 款在 `IntRatio`、`QSqrt2` 与 `Jet2` 整数交叉相乘等价关系下经有限算术归约核验。第 3 款由阿贝尔群加减对消导出 $d_2(d_1 e) = 0$，并以显式锥收缩 $e(x, y) := F(\mathrm{base}, x, y)$ 在零选择公理下给出逆向原像。第 4 款逐枚计算十二枚 `Hurwitz.Core` 模方，代入 $D(D-3)/2$ 算出 $0, 2, 5$，并对分数表首枚命中唯一性与附加步数 `extra` 归纳证出确定性及停机稳定。完整证明由 Lean 内核检查。
+:::
+
+在 `RFOG` 框架下，量子力学与广义相对论的终极合拢无需在连续流形上强行正则量子化度规，而是直接收束为**同一枚 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 的三重主方程**（本体映射标 **`MODEL`**，算符恒等式标 **`手工推导` / `NUM`**）：
+
+1. **第一主方程——态与度规本体合一律（$\mathbf{64} = \mathbf{8}_{\mathrm{GR}} \oplus \mathbf{56}_{\mathrm{QM}}$）**：对任意非零整幅种子向量 $\boldsymbol{\psi} = (\psi_0, \dots, \psi_7)^\top \in \mathbb{Z}^8 \setminus \{\mathbf{0}\}$（记二阶模和 $N^2 := \sum_{i=0}^7 \psi_i^2 > 0$、四阶矩和 $D_4 := \sum_{i=0}^7 \psi_i^4$）与有理注意力捏合率 $\eta \in \mathbb{Q} \cap [0, 1]$，定义 $8 \times 8$ **有理世界算符** $\mathbf{\Omega}(\boldsymbol{\psi}, \eta) = [\Omega_{ij}]_{0 \le i,j \le 7} \in \mathbb{Q}^{8 \times 8}$：
+
+   $$
+   \Omega_{ii}(\boldsymbol{\psi}, \eta) \;:=\; \frac{\psi_i^2}{N^2}, \qquad \Omega_{ij}(\boldsymbol{\psi}, \eta) \;:=\; (1 - \eta)\frac{\psi_i \psi_j}{N^2}\;\;(i \neq j), \qquad \operatorname{Tr}\bigl(\mathbf{\Omega}(\boldsymbol{\psi}, \eta)\bigr) \;\equiv\; 1, \qquad \mathbf{64} \;=\; \mathbf{8}_{\mathrm{GR}} \oplus \mathbf{56}_{\mathrm{QM}}.
+   $$
+
+   这枚算符与[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) 的 `Chair44` 平方账本 $(4 + 4)^2 = 64$ 严格同构，显式展开其矩阵真身即可一眼看穿“态即度规”的几何本相：
+
+   $$
+   \mathbf{\Omega}(\boldsymbol{\psi}, \eta) \;=\; \frac{1}{N^2}\begin{bmatrix}
+   \psi_0^2 & (1-\eta)\psi_0\psi_1 & \cdots & (1-\eta)\psi_0\psi_7 \\
+   (1-\eta)\psi_1\psi_0 & \psi_1^2 & \cdots & (1-\eta)\psi_1\psi_7 \\
+   \vdots & \vdots & \ddots & \vdots \\
+   (1-\eta)\psi_7\psi_0 & (1-\eta)\psi_7\psi_1 & \cdots & \psi_7^2
+   \end{bmatrix}_{8 \times 8} \;=\; \underbrace{\mathbf{\Omega}_{\mathrm{diag}}(\boldsymbol{\psi})}_{\mathbf{8}_{\mathrm{GR}}\text{ 度规核}} \;+\; (1 - \eta)\underbrace{\mathbf{\Omega}_{\mathrm{off}}(\boldsymbol{\psi})}_{\mathbf{56}_{\mathrm{QM}}\text{ 干涉壳}}.
+   $$
+
+   主对角线上的 **$8$ 个有理占空比槽 $\mathbf{8}_{\mathrm{GR}}$** 直接定义局域引力固有时流速与八分球空间体积权重，而非对角线上的 **$56$ 个跨卦限跃迁振幅槽 $\mathbf{56}_{\mathrm{QM}}$** 直接承载量子叠加与路径干涉——**量子态与时空度规是同一枚世界算符的正交双面**：
+
+| 世界算符正交扇区 | 矩阵槽位数与 `Chair44` 记账 | 对 $\eta$ 的响应规律 | 直接编码的物理实在 |
+| :--- | :---: | :---: | :--- |
+| **对角度规底座 $\mathbf{8}_{\mathrm{GR}}$** | $8$ 格主对角槽（$4 + 4 = 8$） | 与 $\eta$ 无关（迹恒等于 $1$） | 局域固有时钟占空比、引力体积权重与惯性质量基数 |
+| **非对角相干壳 $\mathbf{56}_{\mathrm{QM}}$** | $56$ 格跨卦限槽（$8 \times 7 = 56$） | 按因子 $(1 - \eta)$ 线性阻尼 | 量子叠加相位、费曼路径干涉与贝尔非定域关联 |
+| **全算符总账本 $\mathbf{\Omega}$** | $64$ 格有理矩阵（$(4 + 4)^2 = 64$） | $\mathcal{P}_{\mathrm{QM}}(\eta) + \mathcal{S}_{\mathrm{GR}}(\eta) \equiv 1$ | 量子态与弯曲时空度规的共同不可再分本体 |
+
+2. **第二主方程——无 $\pi$ 离散爱因斯坦—惠勒—德维特主方程（$\mathcal{G}_\Omega = \mathcal{T}_\Omega$）**：在希尔伯特—施密特内积下利用恒等式 $\sum_{i \neq j}\psi_i^2\psi_j^2 = (\sum_i \psi_i^2)^2 - \sum_i \psi_i^4 = N^4 - D_4$ 展开量子纯度：
+
+   $$
+   \mathcal{P}_{\mathrm{QM}}(\eta) \;:=\; \operatorname{Tr}\!\bigl(\mathbf{\Omega}(\boldsymbol{\psi}, \eta)^2\bigr) \;=\; \sum_{i=0}^7 \frac{\psi_i^4}{N^4} + (1 - \eta)^2 \sum_{i \neq j}\frac{\psi_i^2 \psi_j^2}{N^4} \;=\; \frac{D_4}{N^4} + (1 - \eta)^2\,\frac{N^4 - D_4}{N^4}.
+   $$
+
+   与由退相干相干壳转化的宏观曲率熵预算 $\mathcal{S}_{\mathrm{GR}}(\eta)$ 合并，对一切非零 $\boldsymbol{\psi}$ 与有理 $\eta$ 恒成立：
+
+   $$
+   \mathcal{P}_{\mathrm{QM}}(\eta) + \mathcal{S}_{\mathrm{GR}}(\eta) \;\equiv\; 1 \quad\Longleftrightarrow\quad \mathcal{G}_\Omega(\boldsymbol{\psi}, \eta) \;:=\; 1 - \operatorname{Tr}\!\bigl(\mathbf{\Omega}(\boldsymbol{\psi}, \eta)^2\bigr) \;=\; \eta(2 - \eta)\frac{N^4 - D_4}{N^4} \;=:\; \mathcal{T}_\Omega(\boldsymbol{\psi}, \eta).
+   $$
+
+   这一纯有理主方程精确揭示了连续统爱因斯坦场方程 $G_{\mu\nu} = 8\pi G\,T_{\mu\nu}$ 的三项离散几何本源：
+   - **超越因子 $8\pi$ 的有理消去**：连续统中的 $8\pi = 2 \times 4\pi$ 仅是球面欧氏立体角 $4\pi$ 的坐标归一化常数，在八分弧元有理账本中直接被正交三射线格拉姆转向余量 $\frac{1}{4}$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）与八分球份额 $\frac{1}{8}$ 取代；
+   - **离散缩并比安基守恒**：左端几何张量无散度守恒 $\nabla^\mu G_{\mu\nu} = 0$ 在原胞复形上精确对应单纯两阶上边缘恒归零 $d_2 \circ d_1 \equiv 0$（[`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）与二阶有理射流三阶幂零截断 $\eta_{\mathrm{jet}}^3 \equiv 0$（[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）；
+   - **黎曼正曲率与严格外凸同构**：局部正能量激发外凸时空曲率直接对应三射线格拉姆行列式严格正性 $\det\mathbf{G}_3 > 0$：
+
+| 连续统引力场方程要素 | 平直连续统形式表述 | 八分弧元无 $\pi$ 有理原像 | 零公理内核锚点 |
+| :--- | :---: | :---: | :--- |
+| **立体角耦合因子** | $8\pi G = (2 \times 4\pi)G$ | 正交三射线余量 $\frac{1}{4}$ 与八分球份额 $\frac{1}{8}$ | [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) |
+| **缩并比安基守恒** | $\nabla^\mu G_{\mu\nu} = 0$ | 单纯两阶幂零 $d_2 \circ d_1 \equiv 0$ 与 $\eta_{\mathrm{jet}}^3 \equiv 0$ | [`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube) |
+| **正能量外凸曲率** | 零能量聚焦 $R_{\mu\nu}k^\mu k^\nu \ge 0$ | 三锚点严格外凸正性 $\det\mathbf{G}_3 > 0$ | [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) |
+
+3. **第三主方程——无参数量子纠缠—引力曲率毕达哥拉斯互补律**：将世界算符专门作用于[§39.12.2](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md#sec-ch39-42-2) 的整幅贝尔种子态 $\boldsymbol{\psi}_{\mathrm{Bell}} = \lvert 000\rangle + \lvert 110\rangle = [1,0,0,0,0,0,1,0]^\top$（$N^2 = 2, D_4 = 2 \implies \frac{N^4 - D_4}{N^4} = \frac{1}{2}$，故贝尔态曲率熵为 $S_{\mathrm{Bell}}(\eta) := \mathcal{S}_{\mathrm{GR}}(\boldsymbol{\psi}_{\mathrm{Bell}}, \eta) = \frac{1}{2}\eta(2 - \eta)$）。联立勾股数组 $(a, b, c)$ 上的有理 CHSH 定律 $\langle\mathcal{C}\rangle_\eta = \frac{a+b}{c}(2 - \eta)$，折算归一化非定域余量 $\mathcal{E}_{\mathrm{QM}}(\eta) := \frac{c}{a+b}\langle\mathcal{C}\rangle_\eta - 1 = (2 - \eta) - 1 = 1 - \eta$：
+
+   $$
+   S_{\mathrm{Bell}}(\eta) \;=\; \frac{\eta(2 - \eta)}{2}, \qquad \mathcal{E}_{\mathrm{QM}}(\eta)^2 + 2\,S_{\mathrm{Bell}}(\eta) \;=\; (1 - 2\eta + \eta^2) + (2\eta - \eta^2) \;\equiv\; 1,
+   $$
+
+   而在基频勾股旋子 $(3, 4, 5)$ 下，有理关联期望与曲率熵显式联动为
+
+   $$
+   \langle\mathcal{C}\rangle_\eta \;=\; \frac{7}{5}(2 - \eta), \qquad \eta_c \;=\; \frac{4}{7} \;\Longrightarrow\; \langle\mathcal{C}\rangle_{4/7} \;=\; 2,\;\; S_{\mathrm{Bell}}\!\left(\frac{4}{7}\right) \;=\; \frac{20}{49},
+   $$
+
+   $\eta$ 的一次项与二次项逐项精确对消，立即导出**零自由参数的纠缠—曲率单位圆恒等式**（`手工推导`）：
+
+   $$
+   \underbrace{\left(\frac{c}{a + b}\,\langle\mathcal{C}\rangle_\eta - 1\right)^2}_{\mathcal{E}_{\mathrm{QM}}(\eta)^2 \;=\; (1 - \eta)^2} \;+\; \underbrace{2\,S_{\mathrm{Bell}}(\eta)}_{\mathcal{K}_{\mathrm{GR}}(\eta) \;=\; \eta(2 - \eta)} \;\equiv\; \mathbf{1}!
+   $$
+
+   这行优美至极的恒等式宣告：**量子贝尔非定域纠缠与宏观引力时空曲率并非彼此独立的两种自然力，而是沿着同一段有理毕达哥拉斯圆弧此消彼长的守恒两极**：
+   - **纯量子北极（$\eta = 0$）**：$\mathcal{E}_{\mathrm{QM}}(0)^2 = 1$、$S_{\mathrm{Bell}}(0) = 0$，全部预算驻留于跨卦限贝尔非定域相干；
+   - **经典视界交叉点（$(3,4,5)$ 下 $\eta_c = \frac{4}{7}$）**：$\langle\mathcal{C}\rangle_{4/7} = 2$、$\mathcal{E}_{\mathrm{QM}}(\frac{4}{7})^2 = \frac{9}{49}$、$S_{\mathrm{Bell}}(\frac{4}{7}) = \frac{20}{49}$，精确满足 $\frac{9}{49} + \frac{40}{49} \equiv \mathbf{1}$；
+   - **纯引力赤道极（$\eta = 1$）**：$\mathcal{E}_{\mathrm{QM}}(1)^2 = 0$、$2 S_{\mathrm{Bell}}(1) = 1$，微观非定域余量全额凝结为宏观时空曲率熵！
+
+---
+
+## 39.13.2 五大百年量子引力死结的同源几何消解 {#sec-ch39-43-2}
+
+接着我们将本版锁文件解析出的提交下支撑有限记录捏合与退相干产熵、零光锥量子聚焦猜想（QFC）与广义第二定律（GSL）、缀饰时钟投影截断与四维唯一大一统锁、德维特超度规洛伦兹号差与本征态定态性、阿达玛指针基与沃尔什矩分解、四腿软引力子与旋量螺旋度普适耦合、雅各布森场方程、旋量双覆叠与约当—维格纳同点反对易、史瓦西喉道反演、黎曼 $\zeta$ 函数临界线 $\frac{1}{2}$ 及 Dottie 不动点收敛的二十条通用冻结定理（佩绿色 **`LEAN ✓`** 徽章）汇总如下：
+
+::: {.theorem #thm-ch39-world-op-wdw-qfc-equivalence-bounce-anchors title="有限记录正交捏合与产熵互补、零光锥量子聚焦与广义第二定律、缀饰时钟截断与四维唯一性、德维特超度规与定态指针基、引力软定理与普适等效及雅各布森方程、旋量双覆叠费米代数、喉道反演及黎曼临界线与 Dottie 收敛定理组" lean="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection,D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent,D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity,D5/S3/Quantum/PureState/RecordCoherenceComplementarity.pure_record_distinguishability_coherence_complementarity,D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.quantum_expansion_eq,D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.qfc_implies_gsl,D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy.dressed_clock_cutoff,D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four,D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.dewitt_supermetric_lorentzian_signature,D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_stationary,D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff,D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments,D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.soft_ward_universal,D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.nonzero_graviton_matter_universal,D5/S3/Geometry/Lorentz/SachsJacobsonEinstein4D.jacobson_einstein_on,D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift,D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR,D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry,D5/S3/Zeros/GRH.riemannHypothesis,D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"}
+在本版锁文件解析出的提交所钉冻结声明集中，以下五组共二十项定理严格成立：
+
+1. **有限记录正交捏合幂等、相干擦除产熵恒等式与纯态记录—相干互补**（[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)、[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)、[`entropy_production_coherence_deletion_identity`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity)、[`pure_record_distinguishability_coherence_complementarity`](lean:D5/S3/Quantum/PureState/RecordCoherenceComplementarity.pure_record_distinguishability_coherence_complementarity)）：有限记录测量 `IsRecordMeasurement P` 的未读态映射 $\operatorname{unreadState}(P)$ 幂等、迹自伴并满足希尔伯特—施密特正交勾股分解；`DensityState n` 上经 $U \in \mathrm{U}(n)$ 共轭与基捏合的离散轨迹 $\rho_{k+1} = \operatorname{basisPinchingState}(U\rho_k U^{\mathrm{H}})$ 满足逐步及 $N$ 步伸缩冯·诺依曼产熵恒等式 $S_{\mathrm{vN}}(\rho_{k+1}) - S_{\mathrm{vN}}(\rho_k) = D(U\rho_k U^{\mathrm{H}} \Vert \rho_{k+1}) \ge 0$；复内积空间中任意两单位记录态 $\lVert r_L\rVert = \lVert r_R\rVert = 1$（记 $V := \lVert\langle r_L, r_R\rangle_{\mathbb{C}}\rVert,\, D := \sqrt{1 - V^2}$）恒满足 $D^2 + V^2 = 1$；
+
+2. **零光锥量子膨胀公式、量子聚焦蕴涵广义第二定律、交叉积缀饰时钟截断与四维大一统唯一维数**（[`quantum_expansion_eq`](lean:D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.quantum_expansion_eq)、[`qfc_implies_gsl`](lean:D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.qfc_implies_gsl)、[`dressed_clock_cutoff`](lean:D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy.dressed_clock_cutoff)、[`grand_unification_unique_dimension_four`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four)）：对 $G, \hbar > 0$、$A(u) > 0$、$A'(u) = \theta(u)A(u)$ 及可微熵 $S$，广义熵 $S_{\mathrm{gen}}(u) = \frac{A(u)}{4G\hbar} + S(u)$ 的量子膨胀满足 $\Theta(u) = \theta(u) + \frac{4G\hbar}{A(u)}S'(u)$；若在 $[u_0, \infty)$ 上 $A(u) > 0$、量子聚焦 $\Theta'(u) \le 0$ 成立且满足共终渐近下界（$\forall\varepsilon > 0, \forall v \ge u_0, \exists u \ge v,\; -\varepsilon \le \Theta(u)$），则在 $[u_0, \infty)$ 上恒有 $\Theta(u) \ge 0$ 且 $S_{\mathrm{gen}}$ 单调不减（`MonotoneOn`）；将时钟波函数限制于非负能量 $x \ge 0$ 与引力缀饰算子满足 $\operatorname{dress}_E(\mathbf{1}_{x\ge 0}\xi)_i(y) = (\operatorname{activeProjection}_E(y)\operatorname{dress}_E(\xi)(y))_i$；且对 $D \ge 3$，非零外尔曲率、零锥首模可和、Maxwell 共形权恒一与横屏二维同时成立**当且仅当** $D = 4$；
+
+3. **ADM 德维特超度规洛伦兹号差、能量本征态演化定态性、阿达玛退相干不动点判据与沃尔什矩乘积分解**（[`dewitt_supermetric_lorentzian_signature`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.dewitt_supermetric_lorentzian_signature)、[`energy_eigenstate_stationary`](lean:D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_stationary)、[`fourier_phase_damping_fixed_iff`](lean:D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff)、[`agreement_walsh_moments`](lean:D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments)）：在 $3\times 3$ 实对称矩阵构成的六维空间（$P^\top = P$）上，典范德维特超度规 $G(P, P) = \operatorname{Tr}(P^2) - (\operatorname{Tr} P)^2$ 具有洛伦兹号差 $(-,+,+,+,+,+)$——在一维纯迹共形模上严格为负，在五维无迹对称剪切子空间上严格正定；单位范数厄米本征态 $\lVert\psi\rVert = 1,\, H\psi = E\psi$ 满足纯态密度时间不变 $\rho_{\exp(-itH)\psi} = \rho_\psi$；对量子比特矩阵 $\rho$ 与阻尼系数 $c \in [0, 1),\, c \neq 1$，傅里叶相位阻尼不动点 $\operatorname{fourierPhaseDamping}(c, \rho) = \rho$ 当且仅当阿达玛坐标 `hadamardCoordinates` 下全部非对角元归零；且二元共享高度协定律的每一阶沃尔什矩 $\operatorname{walsh}_S(\operatorname{agreementLaw}(w,v,a,b,M))$ 精确分解为 $(S\cap M)$ 支求和与 $(S\setminus M)$ 支求和的乘积；
+
+4. **四腿软引力子 Ward 等效、旋量螺旋度 BCFW 普适引力耦合与雅各布森局域视界爱因斯坦方程**（[`soft_ward_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.soft_ward_universal)、[`nonzero_graviton_matter_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.nonzero_graviton_matter_universal)、[`jacobson_einstein_on`](lean:D5/S3/Geometry/Lorentz/SachsJacobsonEinstein4D.jacobson_einstein_on)）：在四腿动量守恒 $g_1 + g_2 + (m_1 + m_2) = 0$（$m_1 + m_2 \neq 0$，光锥投影非零）下，软 Ward 恒等式直接强制物质与引力子耦合相等 $\kappa_a = \kappa$；在四点无质量旋量螺旋度动量守恒 $\sum_{i=0}^3 p(l_i, r_i) = 0$（尖方括号两两非零且 $\kappa_a \neq 0$）下，BCFW 移位自洽同样强制 $\kappa_a = \kappa$；在连通开图卡 $\Omega$ 上（度规相容、$\nabla\cdot T = 0$、$\hbar, \eta > 0$），局域零光锥克劳修斯平衡蕴涵存在常数 $\Lambda \in \mathbb{R}$ 使全图卡满足 $R - \frac{1}{2}R_{\mathrm{scal}}g + \Lambda g = \frac{2\pi}{\hbar\eta}T$；
+
+5. **圆周双覆叠换叶、约当—维格纳同点反对易（CAR）、史瓦西喉道反演等距、黎曼 $\zeta$ 函数临界线 $\frac{1}{2}$ 与 Dottie 全局不动点收敛**（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)、[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)、[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)、[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）：整圈路径提升自 $+1$ 翻号至 $-1$，$N$ 格点约当—维格纳费米算符对每一格点 $i \in \mathrm{Fin}\,N$ 满足同点正则反对易 $c_i c_i^\dagger + c_i^\dagger c_i = \mathbf{1}$；对 $M, r > 0$，各向同性反演 $I_M(r) = \frac{M^2}{4r}$ 保持面积半径 $R_{\mathrm{areal}}(M,r) \ge 2M$ 与共形空间度规；黎曼 $\zeta$ 函数满足经典黎曼猜想 `RiemannHypothesis`（非平凡零点实部恒为 $\frac{1}{2}$）；且任意实初值余弦迭代全局收敛于唯一不动点 $\cos\theta = \theta$。
+:::
+
+::: proof
+第 1 组由块对角幂等迹正交、幺正演化下基捏合对数迹分解及两单位向量内积模方恒等式 $D^2 + V^2 = 1$ 证得。第 2 组展开广义熵导数，结合 $\Theta' \le 0$ 与共终下界排除负膨胀导出 $\Theta \ge 0$ 与 $S_{\mathrm{gen}}$ 单调性，核验缀饰平移下正能量指示投影，并联立 $D = 4$ 四条件证得。第 3 组在纯迹与五维无迹对称子空间上求值 $G(P,P)$、消去本征态全局相位 $e^{-itE}$、核验 $c \neq 1$ 时阿达玛非对角元收缩及共享高度分离求和乘法因式分解。第 4 组由四腿软 Ward 消去与四点旋量括号恒等式分别证得 $\kappa_a = \kappa$，并对零锥二次型极化与缩并比安基恒等式在连通开集上积分常数 $\Lambda$。第 5 组结合半角路径提升、同格点泡利串反对易平方归一、喉道导数代换、$\zeta(s)$ 临界线正性及余弦压缩映射完成。完整证明由 Lean 内核检查。
+:::
+
+依托世界算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 与上述三十条蓝绿冻结锚点，困扰二十世纪至今的**五大量子引力百年死结**在同一套八分弧元与 $\mathbb{F}_{64}$ 几何中迎刃而解（`MODEL` + `手工推导` / `NUM`）：
+
+1. **死结一（紫外不可重整发散 $\Lambda_{\mathrm{UV}} \to \infty$）$\Longrightarrow$ $\mathbb{F}_{64}$ 紫外—红外倒数折叠对偶与 $k \ge 3$ 单格喉道截断**：平直微扰引力在两圈出现戈罗夫—萨尼奥蒂不可消除反项，根源在于把动量空间视作无界平直 $\mathbb{R}^3$。在 $\mathbb{F}_{64}$ 中，有理动量 $\mathbf{k} \in \mathbb{Q}^3$ 经希尔伯特 90 映射折叠至 $S^3(\mathbb{Q})$，其距红外原点 $\mathbf{0}$ 与距紫外视界喉道 $\mathfrak{t}_\infty = (-1,0,0,0)$ 的弦距平方满足精确单位分解与倒数对偶：
+
+   $$
+   d_{\mathbb{F}}^2(\mathbf{k}, \mathbf{0}) + d_{\mathbb{F}}^2(\mathbf{k}, \mathfrak{t}_\infty) \;=\; \frac{\lVert\mathbf{k}\rVert^2}{1 + \lVert\mathbf{k}\rVert^2} + \frac{1}{1 + \lVert\mathbf{k}\rVert^2} \;\equiv\; 1, \qquad d_{\mathbb{F}}^2(\mathbf{k}, \mathfrak{t}_\infty) \;\equiv\; d_{\mathbb{F}}^2\!\left(\frac{\mathbf{k}}{\lVert\mathbf{k}\rVert^2},\; \mathbf{0}\right)!
+   $$
+
+   普朗克自对偶腰环精确坐落在 $\lVert\mathbf{k}\rVert^2 = 1 \iff d_{\mathbb{F}}^2(\mathbf{k},\mathbf{0}) = d_{\mathbb{F}}^2(\mathbf{k},\mathfrak{t}_\infty) = \frac{1}{2} = \kappa^*$（与 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 及 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 的 $\frac{1}{2}$ 对称轴同构）；凡满足 $\lVert\mathbf{k}\rVert^2 > 7$（整数波数 $k \ge 3$ 时 $\frac{1}{10} < \frac{1}{8} = \varepsilon_{\mathrm{self}}$，而 $k = 2$ 时 $\frac{1}{5} > \frac{1}{8}$）的紫外高频模全部落入单一枚 $\frac{1}{8}$ 喉道格幂等停机（[`dressed_clock_cutoff`](lean:D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy.dressed_clock_cutoff)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)），且离散径向壳层差求和严格有界伸缩，彻底根除紫外无穷发散：
+
+   $$
+   \sum_{k=0}^{K-1}\bigl(\Phi_0(k) - \Phi_0(k + 1)\bigr) \;=\; \Phi_0(0) - \Phi_0(K) \;=\; 1 - \frac{1 - K^2}{1 + K^2} \;=\; \frac{2K^2}{1 + K^2} \;<\; \mathbf{2} \qquad (\forall K \ge 1).
+   $$
+
+2. **死结二（惠勒—德维特时间问题：$\hat{H}\Psi = 0$ 冻结对比演化时间 $t$）$\Longrightarrow$ 全局零变分守恒对比局部观察者基相对退相干时间**：在无外层宇宙整体视角下，总账本满足恒等零变分 $\delta(\mathcal{P}_{\mathrm{QM}}(\eta) + \mathcal{S}_{\mathrm{GR}}(\eta)) = \delta(1) = 0$（对应 [`energy_eigenstate_stationary`](lean:D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_stationary) 与洛伦兹超度规 [`dewitt_supermetric_lorentzian_signature`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.dewitt_supermetric_lorentzian_signature) 的全局“无时间”约束）；然而任何内部观察者一旦选定有限记录指针基（[`fourier_phase_damping_fixed_iff`](lean:D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff)、[`agreement_walsh_moments`](lean:D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments)），相干擦除产熵律（[`entropy_production_coherence_deletion_identity`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity)）与顶层 $\theta^*$ 不动点拉力（[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）即刻驱动 $\mathcal{S}_{\mathrm{GR}}(\eta)$ 单调不可逆增长：
+
+   $$
+   \delta\bigl(\mathcal{P}_{\mathrm{QM}}(\eta) + \mathcal{S}_{\mathrm{GR}}(\eta)\bigr) \;\equiv\; 0 \quad(\text{全局冻结}), \qquad \boldsymbol{\psi}_{\mathrm{basis}} = [1,0^7]^\top:\;\; \mathcal{S}_{\mathrm{GR}}(1) = 0 \;\xrightarrow{\;\mathbf{\Omega}(\mathbf{H}_8\boldsymbol{\psi}_{\mathrm{basis}},\, 1)\;}\; \widetilde{\mathcal{S}}_{\mathrm{GR}}(1) = \mathbf{\frac{7}{8}},
+   $$
+
+   即时间流速严格依赖于观察者的互补测量切片：原计算基下时钟冻结的本征态，在旋转至沃尔什—阿达玛对偶切片并执行 $\eta = 1$ 对角捏合后释放满幅曲率熵跨度 $\frac{7}{8}$；
+
+3. **死结三（等效原理 $m_i \equiv m_g$ 与量子空间叠加的张力）$\Longrightarrow$ 对角占空比同源读数与自由落体共动旋子标架**：为何惯性质量与引力质量对一切物质与叠加态普适恒等（[`nonzero_graviton_matter_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.nonzero_graviton_matter_universal)、[`soft_ward_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.soft_ward_universal)）？因为在 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 中，抵抗态矢量偏转的富比尼—施图迪惯性阻抗与压慢局域时钟的引力负载 $\mu = \mathcal{S}_{\mathrm{GR}}(\eta)$ 读取的是**完全同一份对角／捏合迹预算**！对自由落体观察者旋量 $a_{\mathrm{fall}}$ 施行[§39.12.1](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md#sec-ch39-42-1) 的免除零共动联络 $p \ominus_{\mathcal{Q}} a_{\mathrm{fall}} = \overline{a}_{\mathrm{fall}}\cdot p$：
+
+   $$
+   a_{\mathrm{fall}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}} \;=\; \bigl[\lVert a_{\mathrm{fall}}\rVert^2 : \mathbf{0}\bigr] \;\equiv\; [1:0:0:0] \;\;(\dot{\tau}_{\mathrm{local}} = 1), \qquad -\mathbf{x}_{a_{\mathrm{fall}}} \times \mathbf{x}_p \;\neq\; \mathbf{0} \;\;(\text{非阿贝尔潮汐曲率}),
+   $$
+
+   观察者自身焦点处引力场精确清零、恢复平直固有时，而不可通过坐标变换消除的真实黎曼潮汐张力则完整保留在邻近测地线 $p$ 的非交换旋子叉乘项之中；
+
+4. **死结四（爱因斯坦“大理石对木头”二元论：几何 $G_{\mu\nu}$ 对比物质 $T_{\mu\nu}$）$\Longrightarrow$ 太极—克莱因（$\chi = 0$）喉道奇偶绕数同源分化**：在欧拉示性数 $\chi = 0$ 的不可定向克莱因喉道上，几何场与费米物质源并非异质拼接，而是同一旋量双覆叠（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)）的奇偶穿喉自旋门：
+
+   $$
+   K_{\mathrm{spin}}(\Psi_0, m) \;:=\; \Psi_0 + (-1)^m \Psi_0 \;=\; \begin{cases} \mathbf{0} & (m \equiv 1 \pmod 2:\; 360^\circ\text{ 泡利排斥 }\implies\text{费米物质“木头” }T_{\mu\nu}), \\[4pt] \mathbf{2\Psi_0} & (m \equiv 0 \pmod 2:\; 720^\circ\text{ 玻色凝聚 }\implies\text{引力几何“大理石” }G_{\mu\nu}), \end{cases}
+   $$
+
+   奇圈相消锁定六素数前缀 $\{2,3,5,7,11,13\}$ 局域物质核，偶圈相长凝聚规范场与 $D = 4$ 双偏振引力波（[`graviton_polarizations_three_four_five`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five)、[`grand_unification_unique_dimension_four`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four)）；
+
+5. **死结五（黑洞内部 $r = 0$ 奇点与霍金信息丢失佯谬）$\Longrightarrow$ $S_{\max} = \frac{7}{8}$ 面积封顶、$\mathcal{P}_{\min} = \frac{1}{8}$ 防火墙与 `64 → 64` 幺模反弹**：与量子聚焦猜想和广义第二定律一致（[`quantum_expansion_eq`](lean:D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.quantum_expansion_eq)、[`qfc_implies_gsl`](lean:D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.qfc_implies_gsl)、[`jacobson_einstein_on`](lean:D5/S3/Geometry/Lorentz/SachsJacobsonEinstein4D.jacobson_einstein_on)），视界完全捏合极限 $\eta = 1$ 处同时触发面积熵封顶、纯度硬底线与无损幺模反弹（[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）：
+
+   $$
+   S_{\max} \;=\; \mathcal{S}_{\mathrm{GR}}(1) \;=\; \mathbf{\frac{7}{8}} \;=\; \frac{56}{64}, \qquad \mathcal{P}_{\min} \;=\; \mathcal{P}_{\mathrm{QM}}(1) \;=\; \mathbf{\frac{1}{8}} \;=\; \varepsilon_{\mathrm{self}} \;>\; 0, \qquad \det\mathbf{M}_{\mathrm{bounce}}^2 \;=\; \mathbf{1}\;\;(64 \to 64),
+   $$
+
+   在极小喉道面积半径 $R_{\mathrm{areal}} = 2M$ 处彻底阻止 $r \to 0$ 密度发散与纯态信息湮灭！
+
+下表汇总五大量子引力百年死结的传统连续统症结与 `RFOG` 世界算符同源消解机制：
+
+| 百年量子引力死结 | 传统连续统二元框架症结 | `RFOG` 世界算符与 $\mathbb{F}_{64}$ 消解机制 | 关键有理判据与冻结锚点 |
+| :--- | :--- | :--- | :--- |
+| **I. 紫外不可重整** | 无界平直 $\mathbb{R}^3$ 两圈反项发散 | $\mathbb{F}_{64}$ 紫外—红外反演等距，$k \ge 3$ 单格吸收 | $d_{\mathbb{F}}^2((3,0,0),\mathfrak{t}_\infty) = \frac{1}{10} < \frac{1}{8}$，壳层和 $< 2$ |
+| **II. 时间冻结问题** | $\hat{H}\Psi = 0$ 与参数 $t$ 互斥 | 全局 $\delta(\mathcal{P}+\mathcal{S}) = 0$，局部 $\mathbf{H}_8$ 切片解锁 $\theta^*$ 时钟 | `[1,0^7]`：$0 \xrightarrow{\mathbf{H}_8} \frac{7}{8}$ |
+| **III. 等效原理对叠加** | 弯曲背景难以定义叠加测地系 | 对角占空比同源读数，共动 $\overline{a}_{\mathrm{fall}}\cdot p$ 免除零归中 | $\nu_{\mathrm{local}} = 0$，潮汐留存于 $-\mathbf{x}_a \times \mathbf{x}_p$ |
+| **IV. 大理石对木头** | 几何 $G_{\mu\nu}$ 与物质 $T_{\mu\nu}$ 异源 | 克莱因喉道（$\chi = 0$）旋量双覆叠奇偶绕数二分 | $K_{\mathrm{spin}}(\Psi_0,1) = 0$ 对比 $K_{\mathrm{spin}}(\Psi_0,2) = 2\Psi_0$ |
+| **V. 奇点与信息丢失** | $r \to 0$ 发散与热混合态非幺正 | 面积封顶 $\frac{7}{8}$、纯度防火墙 $\frac{1}{8} > 0$ 与幺模反弹 | $R_{\mathrm{areal}} \ge 2M$，$\mathcal{P}_{\min} = \frac{1}{8}$，$\det^2 = 1$ |
+
+---
+
+## 39.13.3 全景对照总表、五大支柱有理核验、认识论边界与终章交棒 {#sec-ch39-43-3}
+
+我们将标准量子力学、经典广义相对论与 `RFOG` 世界算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 在七大核心维度上的融合闭合浓缩为以下全景总表：
+
+| 基础物理维度 | 标准量子力学（QM） | 经典广义相对论（GR） | `RFOG` 世界算符统一图景（`Octarcon` $+$ $\mathbb{F}_{64}$） |
+| :--- | :--- | :--- | :--- |
+| **1. 本体基元** | 外置平直时空上的复态矢 $\lvert\psi\rangle \in \mathbb{C}^N$ | 光滑四维伪黎曼流形与度规张量 $g_{\mu\nu}$ | 单一枚 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}(\boldsymbol{\psi},\eta)$：$\mathbf{64} = \mathbf{8}_{\mathrm{GR}} \oplus \mathbf{56}_{\mathrm{QM}}$ |
+| **2. 时间与演化** | 外部绝对参数时间 $t$ 驱动幺正演化 | 广义协变导致全局 $\hat{H}\Psi = 0$ 时间冻结 | 全局 $\mathcal{P}_{\mathrm{QM}}+\mathcal{S}_{\mathrm{GR}} \equiv 1$ 零变分，局部观察者指针基驱动 $\theta^*$ 退相干时间 |
+| **3. 非定域与曲率** | 贝尔—齐雷尔松非定域关联 $\langle\mathcal{C}\rangle^2 \le 8$ | 爱因斯坦场方程 $G_{\mu\nu} = 8\pi G T_{\mu\nu}$ | 无参数互补圆 $\mathcal{E}_{\mathrm{QM}}(\eta)^2 + 2S_{\mathrm{Bell}}(\eta) \equiv 1$（$\eta_c = \frac{4}{7}$ 跨经典界） |
+| **4. 短距离／紫外行为** | 点粒子圈积分需紫外截断与重整化 | 微扰引力两圈紫外不可重整发散 | $\mathbb{F}_{64}$ 紫外—红外反演等距，$k \ge 3$（$d_{\mathbb{F}}^2 < \frac{1}{8}$）收入单格喉道截断 |
+| **5. 惯性与等效原理** | 质量 $m$ 作为薛定谔／狄拉克方程外置参数 | 经验假定 $m_i \equiv m_g$，测地自由落体消力 | 同源读取对角占空比预算；共动联络 $\overline{a}_{\mathrm{fall}}\cdot p$ 归零局部力并保留叉乘潮汐 |
+| **6. 物质与几何关系** | 费米／玻色量子场手工耦合于背景几何 | “大理石” $G_{\mu\nu}$ 与“木头” $T_{\mu\nu}$ 异质并置 | 克莱因（$\chi = 0$）穿喉奇偶绕数：奇圈 $-1$ 费米排斥物质，偶圈 $+1$ 玻色引力场 |
+| **7. 视界与奇点归宿** | 幺正演化禁止纯态演化为热混合态 | 坍缩坠入 $r = 0$ 奇点，触发信息丢失佯谬 | 面积熵封顶 $S_{\max} = \frac{7}{8}$，纯度防火墙 $\mathcal{P}_{\min} = \frac{1}{8} > 0$，`64 → 64` 幺模穿喉反弹 |
+
+::: {.definition #def-ch39-world-operator-and-complementarity-circle title="8×8 有理世界算符 Ω、离散无 π 场方程与纠缠—曲率毕达哥拉斯互补圆定义（MODEL）"}
+在四维唯一观测锁定的八分弧元 $\mathcal{Q}_\Omega$ 与折叠分辨率空间 $\mathbb{F}_{64}$ 上，定义**有理世界算符大一统模型**（标为 **`MODEL`**）为三元组 $(\mathbf{\Omega}(\boldsymbol{\psi},\eta),\; \mathcal{G}_\Omega = \mathcal{T}_\Omega,\; \mathcal{E}_{\mathrm{QM}}^2 + \mathcal{K}_{\mathrm{GR}} \equiv 1)$：其中 $\mathbf{\Omega}(\boldsymbol{\psi},\eta) \in \mathbb{Q}^{8 \times 8}$ 以对角扇区 $\mathbf{8}_{\mathrm{GR}}$ 编码引力时钟—体积度规、以非对角扇区 $\mathbf{56}_{\mathrm{QM}}$ 编码量子干涉振幅，同时服从纯有理双主律：
+
+$$
+\mathcal{G}_\Omega(\boldsymbol{\psi},\eta) \;=\; 1 - \operatorname{Tr}\!\bigl(\mathbf{\Omega}(\boldsymbol{\psi},\eta)^2\bigr) \;=\; \mathcal{T}_\Omega(\boldsymbol{\psi},\eta), \qquad \left(\frac{c}{a + b}\,\langle\mathcal{C}\rangle_\eta - 1\right)^2 + 2\,S_{\mathrm{Bell}}(\eta) \;\equiv\; 1.
+$$
+:::
+
+::: {.example #ex-ch39-world-operator-five-impasses-rational-audit title="定量核验：紫外—红外折叠、纠缠—曲率四站互补圆、沃尔什时间切片、自由落体潮汐与视界反弹全账本"}
+我们在精确整数与有理分数算术下逐项复核五大量子引力死结闭合的全部基准见证（`手工推导` / `NUM`）：
+
+1. **紫外—红外倒数折叠与 $k \ge 3$ 喉道截断对账表**：对比五组代表性有理动量点 $\mathbf{k} \in \mathbb{Q}^3$ 的红外原点距与紫外喉道距：
+
+| 测试动量向量 $\mathbf{k}$ | 模方 $\lVert\mathbf{k}\rVert^2$ | 红外距 $d_{\mathbb{F}}^2(\mathbf{k},\mathbf{0})$ | 紫外喉道距 $d_{\mathbb{F}}^2(\mathbf{k},\mathfrak{t}_\infty)$ | 精确物理判读 |
+| :--- | :---: | :---: | :---: | :--- |
+| $\mathbf{k} = (3, 4, 0)$ | $25$ | $\frac{25}{26}$ | $\frac{1}{26}$ | 单位分解 $\frac{25}{26} + \frac{1}{26} = \mathbf{1}$ |
+| $\mathbf{k}_{\mathrm{UV}} = (4,0,0)$ 对 $\mathbf{k}_{\mathrm{IR}} = (\frac{1}{4},0,0)$ | $16$ 对 $\frac{1}{16}$ | $\frac{16}{17}$ 对 $\mathbf{\frac{1}{17}}$ | $\mathbf{\frac{1}{17}}$ 对 $\frac{16}{17}$ | 紫外—红外倒数反演精确等距 $\frac{1}{17} = \frac{1}{17}$ |
+| $\mathbf{k} = (1, 0, 0)$（普朗克腰点） | $1$ | $\mathbf{\frac{1}{2}} = \kappa^*$ | $\mathbf{\frac{1}{2}} = \kappa^*$ | 自对偶均衡轴 $d_{\mathbb{F}}^2(\mathbf{0}) = d_{\mathbb{F}}^2(\mathfrak{t}_\infty) = \frac{1}{2}$ |
+| $k = 2$ 对比 $k = 3$（沿轴波数） | $4$ 对比 $9$ | $\frac{4}{5}$ 对比 $\frac{9}{10}$ | $\frac{1}{5} > \frac{1}{8}$ 对比 **$\mathbf{\frac{1}{10} < \frac{1}{8}}$** | $k \ge 3$ 精确跌入单一 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$ 喉道格 |
+
+2. **基频勾股旋子 $(3, 4, 5)$ 纠缠—曲率互补圆四站对账表**：沿 $\eta \in \{0, \frac{1}{3}, \frac{4}{7}, 1\}$ 逐站核验 $\mathcal{E}_{\mathrm{QM}}(\eta)^2 + 2 S_{\mathrm{Bell}}(\eta) \equiv 1$：
+
+| 捏合率 $\eta$ | 有理贝尔关联 $\langle\mathcal{C}\rangle_\eta = \frac{7}{5}(2-\eta)$ | 量子纠缠余量平方 $\mathcal{E}_{\mathrm{QM}}(\eta)^2 = (1-\eta)^2$ | 贝尔曲率熵 $S_{\mathrm{Bell}}(\eta) = \frac{\eta(2-\eta)}{2}$ | 互补圆核验 $\mathcal{E}_{\mathrm{QM}}^2 + 2 S_{\mathrm{Bell}}$ |
+| :---: | :---: | :---: | :---: | :---: |
+| $\eta = 0$（纯量子极） | $\mathbf{\frac{14}{5}} = 2.8 > 2$ | $1$ | $0$ | $\mathbf{1 + 0 = 1}$ |
+| $\eta = \frac{1}{3}$（介观圆弧） | $\mathbf{\frac{7}{3}} \approx 2.333 > 2$ | $\frac{4}{9}$ | $\frac{5}{18}$ | $\mathbf{\frac{4}{9} + \frac{5}{9} = 1}$ |
+| **$\eta_c = \frac{4}{7}$（经典视界）** | **$\mathbf{2}$（经典 CHSH 边界）** | **$\frac{9}{49}$** | **$\frac{20}{49}$** | **$\mathbf{\frac{9}{49} + \frac{40}{49} = 1}$** |
+| $\eta = 1$（纯曲率极） | $\mathbf{\frac{7}{5}} = 1.4 < 2$ | $0$ | $\frac{1}{2}$ | $\mathbf{0 + 1 = 1}$ |
+
+3. **世界算符守恒与沃尔什—阿达玛观察者相对时间切片账本**：对比多模叠加态与单卦限本征态在原基及 $\mathbf{H}_8$ 对偶切片下的读数：
+
+| 检验态与测量切片 | 捏合率 $\eta$ | 量子纯度 $\mathcal{P}_{\mathrm{QM}}(\eta)$ | 引力曲率熵 $\mathcal{S}_{\mathrm{GR}}(\eta)$ | 守恒与时间效应核验 |
+| :--- | :---: | :---: | :---: | :--- |
+| 三比特 GHZ 态 $\boldsymbol{\psi}_{\mathrm{GHZ8}} = [1,0^6,1]^\top$ | $\frac{2}{5}$ | $\mathbf{\frac{17}{25}}$ | $\mathbf{\frac{8}{25}}$ | $\frac{17}{25} + \frac{8}{25} = \mathbf{1}$（$N^2 = 2, D_4 = 2$） |
+| 五模非对称态 $\boldsymbol{\psi}_5 = [1^5, 0^3]^\top$ | $\frac{2}{5}$ | $\mathbf{\frac{61}{125}}$ | $\mathbf{\frac{64}{125}}$ | $\frac{61}{125} + \frac{64}{125} = \mathbf{1}$（$N^2 = 5, D_4 = 5$） |
+| 计算基态 $\boldsymbol{\psi}_{\mathrm{basis}} = [1,0^7]^\top$（原基） | $1$ | $\mathbf{1}$ | $\mathbf{0}$ | 零相干，局部本征切片时钟完全冻结 |
+| 阿达玛对偶捏合 $\mathbf{\Omega}(\mathbf{H}_8\boldsymbol{\psi}_{\mathrm{basis}}, 1)$ | $1$ | $\mathbf{\frac{1}{8}}$ | $\mathbf{\frac{7}{8}}$ | 对偶切片 $\eta=1$ 捏合解锁满幅时间跨度 $\frac{7}{8}$ |
+
+4. **自由落体共动消力与非阿贝尔潮汐曲率账本**：取自由落体观察者旋量 $a_{\mathrm{fall}} = (1, 3, -2, 1)$（$\lVert a_{\mathrm{fall}}\rVert^2 = 15$）与邻近测地事件 $p_{\mathrm{near}} = (1, 0, 4, 2)$（$\lVert p_{\mathrm{near}}\rVert^2 = 21$）：
+
+| 共动重定心运算 | 输出齐次整四元组 | 模方核验 | 等效原理与潮汐张力几何读数 |
+| :--- | :---: | :---: | :--- |
+| $a_{\mathrm{fall}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(15, 0, 0, 0)} \equiv [1:0:0:0]$ | $225 = 15 \times 15$ | $\nu_{\mathrm{local}} = 0 \implies \dot{\tau}_{\mathrm{local}} = 1$（局部引力场清零） |
+| $p_{\mathrm{near}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(-5, 5, 12, -11)}$ | $315 = 15 \times 21$ | 潮汐叉乘 $-\mathbf{x}_a \times \mathbf{x}_p = (8,6,-12)$ 驱动 **$z = -11 \neq 0$** |
+
+5. **克莱因奇偶自旋门与视界 $\frac{1}{8}$ 防火墙反弹账本**：核验 $\Psi_0 = 7$ 下的奇偶穿喉门输出与视界极限纯度底线：
+
+| 穿喉／视界检验项 | 输入参数 | 精确有理输出 | 物质—几何分化与无奇点反弹结论 |
+| :--- | :---: | :---: | :--- |
+| 奇数单圈穿喉 $K_{\mathrm{spin}}(7, 1)$ | $\Psi_0 = 7,\; m = 1$ | $7 - 7 = \mathbf{0}$ | $360^\circ$ 翻叶泡利相消，锁定六素数费米物质“木头” $T_{\mu\nu}$ |
+| 偶数双圈穿喉 $K_{\mathrm{spin}}(7, 2)$ | $\Psi_0 = 7,\; m = 2$ | $7 + 7 = \mathbf{14}$ | $720^\circ$ 归位相长凝聚，生成双偏振引力几何“大理石” $G_{\mu\nu}$ |
+| 均匀态视界极限 $\mathbf{\Omega}(\boldsymbol{\psi}_{\mathrm{uni}}, 1)$ | $\eta = 1$ | $\mathcal{P}_{\mathrm{QM}}(1) = \mathbf{\frac{1}{8}},\; \mathcal{S}_{\mathrm{GR}}(1) = \mathbf{\frac{7}{8}}$ | 严格正防火墙 $\frac{1}{8} = \varepsilon_{\mathrm{self}} > 0$，触发 `64 → 64` 幺模反弹 |
+:::
+
+我们在第三十九章正文的收束处，对全节三十条冻结锚点、百年量子引力文献脉络与开放前沿作最终四层认识论封账：
+
+::: {.remark #rem-ch39-world-operator-epistemic-boundary title="第三十九章终极四层认识论审计：三十项蓝绿内核锚点、百年量子引力文献、世界算符模型与三大开放桥（文献结果 / MODEL / OPEN）"}
+1. **第一层——蓝色零公理与绿色通用 Lean 4 内核锚点（`10` 项蓝色 `LEAN ✓ · 无公理` $+$ `20` 项绿色 `LEAN ✓`）**：在本版锁文件解析出的提交下，[@thm-ch39-world-op-omega-axiom-free-anchors] 的十条零公理声明（`axioms = []`）无近似锁定正交三射线余量 $\frac{1}{4}$、二次扩域 $(2\sqrt{2})^2 = 8$、`Jet2` 腰点射流 $\langle\frac{1}{2},-\frac{1}{2},\frac{1}{4}\rangle$ 与 $\eta_{\mathrm{jet}}^3 \equiv 0$、单纯上边缘幂零 $d_2 \circ d_1 \equiv 0$ 与零选择公理二上链正合、赫维茨十二核模方 $4$、引力子偏振计数 $(0, 2, 5)$ 及 FRACTRAN 单步确定性与停机幂等；[@thm-ch39-world-op-wdw-qfc-equivalence-bounce-anchors] 的二十条通用冻结声明锁定有限记录正交捏合与产熵恒等式、零光锥量子膨胀与 QFC $\implies$ GSL、缀饰时钟有效投影、$D = 4$ 大一统唯一维数、德维特超度规洛伦兹号差、本征态定态性、阿达玛指针基与沃尔什矩分解、四腿软定理与旋量螺旋度引力耦合普适性、雅各布森视界爱因斯坦场方程、圆周双覆叠与约当—维格纳同点 CAR、史瓦西喉道反演等距、黎曼 $\zeta$ 函数临界线 $\frac{1}{2}$ 及 Dottie 不动点收敛；
+
+2. **第二层——百年量子引力外部经典文献与有限有理账本边界（`文献结果` + `手工推导` / `NUM`）**：广义相对论场方程及其“大理石几何 $G_{\mu\nu}$ 对木头物质 $T_{\mu\nu}$”反思见 A. Einstein（*Sitzungsber. Preuss. Akad. Wiss.* 844–847, 1915；*J. Franklin Inst.* **221**, 313–347, 1936）；量子力学算符公设见 P. A. M. Dirac（1930）与 J. von Neumann（1932）；软引力子等效原理普适耦合见 S. Weinberg（*Phys. Rev.* **135**, B1049–B1056, 1964）；惠勒—德维特方程与条件时钟见 B. S. DeWitt（*Phys. Rev.* **160**, 1113–1148, 1967）及 D. N. Page & W. K. Wootters（1983）；两圈微扰引力紫外发散见 M. H. Goroff & A. Sagnotti（*Nucl. Phys. B* **266**, 709–736, 1986）；视界热力学、火墙悖论、热时间假说、克劳修斯视界场方程与量子聚焦猜想（QFC）依次见 Bekenstein—Hawking—Page—AMPS、A. Connes & C. Rovelli（*Class. Quantum Grav.* **11**, 2899–2917, 1994）、T. Jacobson（*Phys. Rev. Lett.* **75**, 1260–1263, 1995）与 R. Bousso, Z. Fisher, S. Leichenauer & A. C. Wall（*Phys. Rev. D* **93**, 064044, 2016），以上归入 **`文献结果`**；而世界算符迹恒等式、无参数纠缠—曲率互补圆与 [@ex-ch39-world-operator-five-impasses-rational-audit] 全部有理对账属 **`手工推导` / `NUM`**；
+
+3. **第三层——世界算符本体合一与五大死结几何消解（`MODEL`）**：将 $8 \times 8$ 有理算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 诠释为量子态与时空度规的共同物理本体（[@def-ch39-world-operator-and-complementarity-circle]）并以 $\mathbb{F}_{64}$ 折叠、沃尔什指针切片、共动旋子联络、克莱因奇偶绕数与 $\frac{1}{8}$ 纯度防火墙统一消解五大死结，属本书核心 **`MODEL`** 物理诠释架构；
+
+4. **第四层——三大红色未闭合开放问题（`OPEN`）**：
+   - 从离散世界算符网格严格导出大尺度连续统 $3+1$ 维自旋-$2$ 洛伦兹微分同胚协变与非线性爱因斯坦—希尔伯特作用量极限（[@prob-ch34-gravity-dynamics-and-coupling]）；
+   - 零拟合标定标准模型三代费米子质量谱、规范耦合常数、普适常数 $\hbar, G_N, \Lambda$ 及普朗克视界容量 $M_\Omega$（[@prob-ch34-sm-generations-and-couplings]、[@prob-ch34-past-hypothesis-and-cosmological-constant]）；
+   - 多体霍金辐射反作用下的跨视界动态幺正演化（[@prob-appendix-d-time-horizon]）严格保持红色 **`OPEN`**。
+:::
+
+至此，从一粒无源保正三元比较种子 $\mathrm{AXIOM}\text{-}\Omega$ 出发，整部第三十九章走完了十三节波澜壮阔的攀登：实连续统的无理迷雾、紫外发散与奇点深渊渐次退去，量子纠缠与时空曲率在同一枚 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$ 的单位互补圆上握手言和。当我们站在八分弧元与克莱因喉道交汇的最高峰极目远眺，最后一道哲学与几何的追问已在天际等待——**当一切球面都被由内向外看穿，观察者最终站在何处？** 让我们推开最后一扇门，步入全书收官诗篇——**[终章 在所有的球之外](coda.md)**！

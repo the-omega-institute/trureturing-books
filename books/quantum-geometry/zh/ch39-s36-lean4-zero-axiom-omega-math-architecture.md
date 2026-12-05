@@ -401,7 +401,7 @@ $$
 
 **沙盘沿着 Lean 的求值过程展示一项有限整数计算。**
 
-第一张卡片展示 `omega_zero_axiom_master_check` 的八个有限断言。原型隐式导入标准 `Init`，这条定理的公理清单为空。严格库的空内核重放另选 `OmegaMath.Projective.Circle` 等库根并核验其导入闭包。其余卡片展示 `pHalf` 与 `qHalf` 随次序变化的乘积、`g120` 的三拍归位、舒尔极小值 $S=4/3$ 和整数证书 $70<128$。下一章继续讨论圆弧模型。[第三十三章](ch33-unified-arc-forces-and-af-gut.md)
+第一张卡片展示 `omega_zero_axiom_master_check` 的八个有限断言。原型隐式导入标准 `Init`，这条定理的公理清单为空。严格库的空内核重放另选 `OmegaMath.Projective.Circle` 等库根并核验其导入闭包。其余卡片展示 `pHalf` 与 `qHalf` 随次序变化的乘积、`g120` 的三拍归位、舒尔极小值 $S=4/3$ 和整数证书 $70<128$。下一节在闭合克莱因 64 空间（`Klein64`）中证明物理空间为何唯一锁定为三维（[§32.9](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md)），随后交棒[第三十三章](ch33-unified-arc-forces-and-af-gut.md)展开圆弧大统一模型。
 
 ::: {.viz src="lean4-zero-axiom-omega-math-sandbox" height="620"}
 五张卡片分别展示有限原型的公理审计、整数射线规范化、三元数与射流的八个有限断言、有理舒尔证书与单向实数桥接，以及四项证明基准。两张图给出实测证明依赖、浏览器的整数运算步数和精确四分深度界。
