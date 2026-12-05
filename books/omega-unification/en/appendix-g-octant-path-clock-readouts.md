@@ -136,6 +136,25 @@ Use the book's classical RH [@thm-ou-ch03-imported-rh] and fixed-base Landau for
 Enclose the first ten thousand positive ordinates to radius $3\cdot10^{-9}$. Subtract their enclosed weights from the independently computed full normalization and charge all remaining mass to the cosine error. In the stated endpoint order the resulting bounds are $(-.467,-.454),(-.515,-.502),(-.548,-.535),(-.480,-.467)$. Absolute uniform convergence gives continuity of $F$. Subdividing the full interval into $300$ equal pieces and using the first thousand pairs with the remaining mass gives $.1644<F(2s)<.4103$ throughout. Substitution into the four gains yields the claimed condition number. Both delay and conditioning here concern the specified clock preparation. [Catalogue and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437326403)
 :::
 
+<a id="ou-positive-lag-frame"></a>
+
+**Which delays should an observer sample if only one mean will be retained?** Use the quarter-turn frame experiment above. In each trial choose a delay from $s,2s,\ldots,ns$, selecting $ks$ with probability $p_k$ independently of the ordinate, tangent response and reference. Use the same preparation for the three basis inputs and every reference. Pooling the signed trace readings replaces $F(s)$ in the four gains by $G_p(s)=\sum_{k=1}^n p_k F(ks)$. The worst case below ranges over all symmetric clock probability laws, including the actual width-one law. The available multipliers are the positive integers from one to $n$.
+
+::: {.proposition #prop-ou-positive-lag-frame title="Optimal frame calibration using only positive delay multiples" status="written-proof" proof="pf-ou-positive-lag-frame" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue #1616, comment 7437418946" request="https://github.com/the-omega-institute/trureturing-requests/issues/1617"}
+For $n\ge3$, the unique fixed delay distribution minimizing the worst-case Frobenius condition number is $p_k=2(n+1-k)/[n(n+1)]$. The optimal value is $3n/(n-2)$. For $n=1,2$, every fixed distribution admits a clock law and delay making the pooled mean response singular. In particular, sampling $s,2s,3s$ in the ratio $3:2:1$ gives condition number at most nine. For the actual width-one clock this three-delay bound is strict at every nonzero delay.
+:::
+
+::: {.proof #pf-ou-positive-lag-frame}
+Write $f(\theta)=\sum p_k\cos(k\theta)$. Expanding the squared geometric sum for the stated triangular weights gives
+$$
+\frac1n+f(\theta)=\frac{1}{n(n+1)}
+ \left|\sum_{j=0}^n e^{ij\theta}\right|^2 .
+$$
+Taking the expectation at $\theta=\gamma s$ gives $G_p(s)\ge-1/n$. In this range the smallest gain is $(1+2G_p)/3$ and the largest is one. For arbitrary weights, put equal mass on the $n$ nonidentity $(n+1)$-st roots of unity. One can realize these phases at a fixed nonzero delay with sign-symmetric ordinates. Their first $n$ cosine moments all equal $-1/n$, giving the lower bound on worst-case conditioning. This construction kills the symmetric off-diagonal gain for $n=2$. For $n=1$ use a symmetric phase pair with cosine $-1/2$.
+
+If another set of weights also attains the optimum, symmetric two-point clock laws realize every value of $f(\theta)$. Starting from $f(0)=1$, continuity requires $f(\theta)\ge-1/n$ throughout, since a smaller value already gives worse conditioning before reaching $-1/2$. The average of $f$ over the nonidentity roots is $-1/n$. Hence $f+1/n$ vanishes at every one of these roots, and nonnegativity makes its derivative vanish there too. With $z=e^{i\theta}$, multiplication by $z^n$ yields a polynomial of degree at most $2n$ with $n$ distinct double roots. It is a constant multiple of $(1+z+\cdots+z^n)^2$. The value $f(0)=1$ fixes the constant and all the weights. For the actual width-one law at $s\ne0$, the fixed-base Landau result used above gives positive mass to phases where the squared sum is strictly positive. This makes the bound strict. [Weight calculation and rational replay](https://github.com/the-omega-institute/trureturing-requests/issues/1616#issuecomment-7437418946)
+:::
+
 <a id="ou-octant-gate-tomography"></a>
 
 **How many prime weights can an eight-slot prototile recover?**　`MODEL / ARGUED` Split the eight body-diagonal rays of §38.18 by the product of their three signs. Each group of four forms a real orthonormal basis after normalization. Together with the four coordinate axes they give three mutually unbiased bases. On the four-dimensional encoding above, the eight slots of §30.12 read two bases with half weight each. Of the 64 bilateral gates, 32 preserve all three bases and two groups of 16 cycle them in opposite directions. One octant reading and another on a fresh preparation after a cycling gate reconstruct any real four-dimensional density matrix. The four distinct axis states have identical populations in the first reading. The imaginary antisymmetric part of a complex state is invisible to the real tests.
