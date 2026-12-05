@@ -651,6 +651,33 @@ $$
 
    当 $\eta=1$ 时，只剩各叶的四个对角读数。取一个叶内输出坐标 $e$，令 $w=T_{u,v}^\top J^\top e$。该坐标对输入块 $X$ 的读数是 $\mathbb E[w^\top Xw]$。它对每个单叶输入都等于 $\operatorname{Tr}(X)/4$ 当且仅当 $\mathbb E[ww^\top]=I_4/4$。右边的秩为四，故至少需要四个门。固定 $u$，等概率抽取同一符号乘积的四个 $v$。对每个 $e$，四个向量 $w=\bar u(J^\top e)v$ 都是将这四个 $v$ 同时左乘一个单位四元数所得，仍成正交基。故同样的四个门就能复现全部对角读数。
 
+
+   **有限分辨率下的制备秩。** 给定可达的输出坐标 $(X,Z)$，最小制备秩是所有能产生整矩阵 $S(X,Z)\otimes I_4/4$ 的有理密度输入的最小矩阵秩。这里的密度输入是有理、半正定、迹一的八阶实矩阵。对圆盘内任一有理输入坐标 $(x,z)$，将 $S(x,z)$ 放在两叶共用的一个叶内槽，即取 $S(x,z)\otimes ee^\top$，其中 $e$ 是四维标准基向量。它的部分迹仍是 $S(x,z)$，故制备秩至多为二。由有理纯态判据 [@prop-ch39-klein64-rational-pure-reachability]，$(x,z)$ 能由秩一有理输入给出，当且仅当径向余量 $1-x^2-z^2$ 是三个有理数的平方和。
+
+   例如，输入圆盘中的 $(1/4,0)$ 与 $(1/4,1/4)$ 只差一个坐标的一个网格步长。前者的余量为 $15/16$，需要秩二。后者的余量为 $14/16=(3^2+2^2+1^2)/16$，秩一已足够。缩小网格步长后，任何内部邻域仍同时含有这两类点。
+
+   ::: {.proposition #prop-ch39-klein64-preparation-rank-density title="双叶信道的制备秩稠密性与精确二进网格" status="written-proof" proof="pf-ch39-klein64-preparation-rank-density" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, preparation ranks at finite resolution" request="https://github.com/the-omega-institute/trureturing-requests/issues/1522"}
+   取有理保留系数 $0<r\le1$ 和整数深度 $n\ge1$。坐标映射 $(x,z)\mapsto(r^n x,(-1)^n z)$ 将实闭单位圆盘双射到闭输出椭圆 $(X/r^n)^2+Z^2\le1$。最小制备秩为一与为二的有理点在盘内分别稠密，其像在椭圆内部也分别稠密。两个集合的闭包都等于相应的闭区域，且每个有理边界点的最小制备秩为一。
+
+   在开单位圆盘内，只取两坐标的最小公分母恰为 $2^k$ 的点 $(a/2^k,b/2^k)$，其中 $k\ge2$，每点计一次。当且仅当一分子为奇数、另一分子被四整除时，最小制备秩为二。随着 $k\to\infty$，秩二比例趋于 $1/3$。对这组样本逐点映到输出椭圆后，比例相同。
+
+   若 $r=0$，实可达区域是闭线段 $X=0,\ -1\le Z\le1$。其上所有有理点（含端点）的最小制备秩均为一。秩一有理点的闭包是整条线段，秩二的点集为空。
+   :::
+
+   ::: {.proof #pf-ch39-klein64-preparation-rank-density}
+   先在输入圆盘上计数。令 $D=2^k$，$C=D^2-a^2-b^2>0$。最小公分母恰为 $D$ 等价于 $a,b$ 至少一个为奇数。径向余量是 $C/D^2$。两个分子均为奇数时，$C\equiv6\pmod8$。恰有一个奇分子时，偶分子若为 $2\bmod4$ 则 $C\equiv3\pmod8$，若为 $0\bmod4$ 则 $C\equiv7\pmod8$。
+
+   勒让德三平方定理给出整数三平方和的唯一障碍，即整数形如 $4^j(8m+7)$，其中 $j,m\ge0$。因此余数为 $6$ 或 $3$ 时，可将 $C$ 写成三个整数平方和，再把三个整数分别除以 $D$。若 $C\equiv7\pmod8$，有理分母也无法消除障碍。否则清分母并约去公因子可得 $u_1^2+u_2^2+u_3^2=Cq^2$，其中 $q>0$ 且四个整数无共同因子。$q$ 为奇数时，平方余数 $0,1,4$ 中任取三项之和均不等于 $7\bmod8$。$q$ 为偶数时，模四迫使三个 $u_i$ 全偶，违背公因子已约尽的条件。由纯态判据和秩至多二的见证，模四的十二个许可剩余类中有四类最小秩为二。
+
+   在半径 $D$ 的开圆盘内，每个固定模四剩余类都有 $\pi D^2/16+O(D)$ 个格点。用半开、边长为四的方格铺平面，每个完整方格恰给每个剩余类一个格点。与圆周相交的方格都落在固定宽度的边界带内，故只有 $O(D)$ 个。秩二点数为 $4\pi D^2/16+O(D)$，样本总数为 $12\pi D^2/16+O(D)$，相除得极限 $1/3$。
+
+   同样的计数适用于任一完全位于开单位圆盘内的固定小圆盘。若其半径为 $\delta>0$，放大 $D$ 倍后每类有 $\pi\delta^2 D^2/16+O(D)$ 个格点，故在足够大的 $k$ 下两类秩都出现。这给出盘内稠密性，两个闭包也都包含圆周。圆周有理点的余量为零，满足三平方判据。正保留时，坐标映射及其逆 $(X,Z)\mapsto(X/r^n,(-1)^n Z)$ 都连续，且保持有理坐标。每个输出只对应一个部分迹，因而继承其最小制备秩。
+
+   完全退相干时，纵坐标仍为 $Z=(-1)^n z$，横坐标恒为零。对任意有理 $z\in[-1,1]$，将 $1-z^2$ 写成四个有理平方之和即可。具体地，若 $1-z^2=A/B$，其中 $A\ge0$、$B>0$ 为整数，由拉格朗日四平方定理将 $AB$ 写成四个整数平方和，再把四个整数各除以 $B$。取所得四数之一为 $x$，余下三数的平方和就是 $1-x^2-z^2$。纯态判据给出此部分迹，信道把它送到指定线段点。实线段的几何范围来自圆盘在该坐标映射下的像。
+
+   [二进网格的原始计数与有限枚举](https://github.com/the-omega-institute/trureturing-books/issues/7651#issuecomment-7428022891) · [两项输入稠密性的本地 Lean 核验记录](https://github.com/the-omega-institute/trureturing-books/issues/7651#issuecomment-7428046578)。
+   :::
+
 3. **本源时间引力核 $\theta^*$ 与高阶注意力能量借用凭证**：至大无外的最顶层根注意力（$\partial\mathcal{S} = \emptyset$）无外部维度可借，施控者与受控态对角重合（[`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed)），锁定于零参数**自指不动点 $\theta^*$**（[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）并统摄跨 `[1:1:1]` 角槽的**能量借用凭证**复式账本：
 
    $$
