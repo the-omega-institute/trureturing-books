@@ -207,6 +207,26 @@ The second column is back at its starting point at $360^\circ$, when the third c
 
 A lone $-1$ is an overall sign, and by the discussion of the next section it changes no single-branch measurement reading; only when a branch that has been turned through a full turn is brought back together with a branch that has not (as in the interferometric setting at the end of [@ex-rotor-two-turns]) does the sign become an observable relative phase.
 
+### How many rational planar phase rotors cancel the first harmonics? {#sec-qg-dyadic-rational-planar-rule}
+
+Let a relative planar phase take the value $z=x+iy$ with probability $w$. Its $k$th harmonic contributes $wz^k$. A collection cancels that harmonic when its contributions sum to zero. We count distinct rational unit phases and allow different positive weights.
+
+::: {.proposition #prop-qg-dyadic-rational-planar-rule title="Sharp support for dyadic harmonic cancellation" status="written-proof" proof="pf-qg-dyadic-rational-planar-rule" source="Issue #6142, comment 7435148463" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1589"}
+Let $m=2^a$ for an integer $a\ge0$. Among finite positive probability measures on $C(\mathbb Q)=\{x+iy:x,y\in\mathbb Q,\ x^2+y^2=1\}$ whose moments $M_k=\mathbb E[z^k]$ vanish for $1\le k\le m$, the minimum support size is $2m$. Positive rational weights attain the minimum, even when arbitrary positive real weights are allowed in the comparison.
+:::
+
+::: {.proof #pf-qg-dyadic-rational-planar-rule}
+The Gram matrix of $1,z,\ldots,z^m$ has entries $M_{k-j}$. It is the identity because $M_0=1$ and $M_{-k}=\overline{M_k}$. A measure on $n$ distinct nodes therefore has $n\ge m+1$. Suppose $m<n<2m$ and set $P(X)=\prod_{j=1}^n(X-z_j)=\sum_{j=0}^n p_j X^j$. Averaging $z^{-m}P(z)=0$ leaves just $p_m$, as every other exponent has absolute value between $1$ and $m$.
+
+Write each node as $(A+iB)/D$ with coprime triple $(A,B,D)$ and $D>0$. The equation $A^2+B^2=D^2$ modulo four forces $D$ odd and the legs of opposite parity. In the Gaussian integers with odd denominators, reduction modulo $1+i$ sends every node to $1$ in $\mathbb F_2$. There $P(X)=(1+X)^n=(1+X^m)(1+X)^{n-m}$. Since $n-m<m$, its coefficient of $X^m$ is one, contradicting $p_m=0$.
+
+To attain the bound, start with the uniform measure on the vertices of the regular $2m$-gon containing $1$ and $-1$. A geometric sum gives $M_1=\cdots=M_m=0$. Keep both real nodes. Perturb each of the $m-1$ upper semicircle nodes and its conjugate together, using the dense rational parametrization $z(t)=(1-t^2+2it)/(1+t^2)$. At the $m+1$ distinct real parts $x_j$, solve $\sum_j W_j T_k(x_j)=\mathbf1_{k=0}$ for $0\le k\le m$, where $T_k(\cos\theta)=\cos(k\theta)$. The polynomials $T_k$ have successive degrees, so this evaluation matrix is invertible. Before perturbation the folded weights are $1/(2m)$ at the endpoints and $1/m$ at each interior abscissa. The solution varies continuously and stays positive for sufficiently small perturbations. Rational abscissas give rational weights. Split each interior weight equally between the two conjugates. The real moments satisfy the system and the imaginary moments cancel pairwise.
+:::
+
+At $m=4$, give $1$ and $-1$ weight $39/256$ each, $i$ and $-i$ weight $11/144$ each, and each of the four values $(\pm3\pm4i)/5$ weight $625/4608$. These weights sum to one and their first four complex moments vanish. At $m=32$, the same theorem gives exactly $64$ weighted nodes. [Exact rational replay of both examples](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435148463)
+
+With equal weights, even $64$ entries, with repetitions allowed, cannot cancel the fourth harmonic. Indeed, odd squares equal one modulo eight, hence the even leg of the primitive triple is divisible by four. Since $x=A/D$, $y=B/D$ and $D$ is odd, $\operatorname{Re}(z^4)=1-8x^2y^2\equiv1\pmod{128}$ in the rationals with odd denominator. The real parts of $64$ fourth powers sum to $64$ modulo $128$. This calculation concerns planar unit phases. The bilateral gates in the Octarcon act by a pair of quaternionic rotors. [Octarcon gate model](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3)
+
 ## 5.3 Global Phase versus Relative Phase: Why Spinning a Single Line Is Invisible, and Only a Pair of Lines Spans an Area {#sec-global-vs-relative-phase}
 
 Understanding complex phase as a planar rotation angle immediately resolves one of the most persistent puzzles of beginner quantum mechanics: **why is a global phase factor $e^{i\alpha}\lvert\psi\rangle$ physically unobservable, whereas a relative phase $\lvert 0\rangle + e^{i\phi}\lvert 1\rangle$ between two branches controls interference completely?**
