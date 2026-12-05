@@ -219,6 +219,24 @@ Each phase probe has uniform cell probabilities. All shifts preserve that distri
 
 For Klein64, mixing two distinct cyclic shifts needs one retained qubit. Mixing all eight needs three. Even with ten copies, the basis input and 21 phase inputs suffice to impose this dimension bound on exact probabilities.
 
+### Which numbers does the tetrahedral table require? {#klein64-rational-tetrahedron}
+
+Group the eight parents into four signed pairs. Each diagonal cell has probability $1/16$, and the two partners have zero weight between them. Labels from different pairs have weight $1/48$ for like signs and $1/24$ for opposite signs. Take the four tetrahedral vertices on the qubit Bloch sphere and their antipodes. The trace-normalized Gram matrix of the eight unit spinors gives this table. How many child levels are needed if both parts of every matrix entry must be rational?
+
+::: {.theorem #thm-klein64-gaussian-tetra title="Rational realizations of the tetrahedral table" status="written-proof" proof="pf-klein64-gaussian-tetra" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Rational realizations of the tetrahedral table" request="https://github.com/the-omega-institute/trureturing-requests/issues/1518"}
+Read the normalized squared Frobenius norms of the parent blocks. If all joint density entries must lie in the Gaussian rationals $\mathbb Q(i)$, the smallest child dimension giving the table exactly is two. Over the real rationals the minimum is between two and three inclusive.
+:::
+
+::: {.proof #pf-klein64-gaussian-tetra}
+With one child level the ratio of a distinct-pair, like-sign probability to a diagonal probability is $1/3$. It must be a squared Gaussian rational modulus. If three divides the sum of two integer squares, it divides both integers. Every nonzero Gaussian rational norm therefore has even valuation at three, whereas $1/3$ has valuation minus one.
+
+In the rational quaternions put $a=(1+i+j)/3$. Take the three pure quaternions $u$ with vector parts $(2,2,0),(-2,0,2),(0,-2,-2)$. The four plus vectors are $e_1$ and the three columns $v=(a,ua/2)$, all of unit norm. Different vectors $u$ have dot product $-4$ and squared cross-product length $48$, giving $|1+\bar u_i u_j/4|^2=3$. It follows that distinct plus vectors have squared overlap $1/3$. Pair $e_1$ with $e_2$ and each $v$ with the orthogonal unit vector $(e_2-v\langle v,e_2\rangle)(1+i+j)$. Each pair is an orthonormal quaternionic basis in dimension two, giving squared overlaps $2/3$ for opposite signs in different pairs and $1/3$ for two minus signs in different pairs.
+
+Represent $z+wj$ by the complex matrix with rows $(z,w),(-\bar w,\bar z)$. This preserves multiplication and adjoints. Rational quaternions have Gaussian rational images. Apply the representation to the Gram matrix of the eight vectors. The result is positive semidefinite with trace $16$, and each squared block norm is twice the corresponding quaternion norm squared. Trace normalization gives the desired state with two child levels.
+
+Over the real rationals, index six coordinates by the two-element subsets of a four-element set. The plus label for $i$ selects the three coordinates containing $i$, and its partner selects the other three. Stack the three coordinate row vectors of each label as a block, then stack the eight blocks to obtain $B$. Different like-sign selections overlap in one coordinate and opposite-sign selections in two. Trace-normalizing $BB^{\mathsf T}$ gives a real rational state with three child levels. [Rational construction and exact overlaps](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427915618)
+:::
+
 ### One table for three mirrors {#klein64-common-readout-probabilities}
 
 The label agreement test also distinguishes ways of preparing two input registers. We first determine which real density tables each register can represent, then examine the joint reading.
