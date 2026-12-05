@@ -447,3 +447,37 @@ $$
 
 [原书面证明及局部方向估计](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-square-purity-md) · [固定枚举记录](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-direction-enumeration-txt)
 :::
+
+### 哪些精确矩阵高度有输出 {#sec-klein64-matrix-height-support}
+
+累积采样汇集了高度至多为 $H$ 的点。若只取一个精确高度 $M$，连该层是否有点也要先判断。固定保留率 $m$ 后，双坐标制备的平方亏量判据变为 $1-(X/m)^2-Z^2$ 是有理数的平方。亏量为零的点位于椭圆边界。
+
+::: {.theorem #thm-ch39-klein64-matrix-height-support title="双坐标有理纯制备的精确矩阵高度" status="written-proof" proof="pf-ch39-klein64-matrix-height-support" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba" source="Appendix J.7, exact height support" request="https://github.com/the-omega-institute/trureturing-requests/issues/1600"}
+在均匀双叶信道中固定约分后的有效保留率 $m=p/q\in(0,1]$。记 $q=2^tq_0$、$M=2^jR$，其中 $q_0,R$ 为奇数，$M$ 是原 $8\times8$ 输出矩阵条目的最小共同分母。令 $Q_-$ 为 $q_0$ 中所有模四余三的素数幂因子之积（空积为 $1$），并令 $L_0=R/\gcd(R,Q_-)$。
+
+若高度 $M$ 的闭椭圆上有可用每叶两个有理坐标纯制备的输出，则 $j$ 必须满足下表。存在依赖于 $p,q$ 的阈值 $M_0$，使得对每个 $M\ge M_0$，表中条件也足以保证开椭圆内有这样的输出。因此开、闭两种取样方式下，符合表格却为空的高度都只有有限多个。
+
+| 保留率分母 | 奇数部分条件 | 容许的 $j$ |
+| --- | --- | --- |
+| $t=0$ | 任意 $R$ | $2,3$ |
+| $t\ge1$ | $L_0\equiv1\pmod4$ | $2\le j\le\max(3,t+1)$，或 $j=t+3$ |
+| $t\ge1$ | $L_0\equiv3\pmod4$ | $j=t+2,t+3$ |
+
+两种取样方式下，有输出的高度在正整数中的自然密度相同。$q$ 为奇数时是 $3/16$，$q\equiv2\pmod4$ 时是 $5/32$，$4\mid q$ 时是 $1/8$。例如 $m=1/3$ 时，$M=12$ 符合表格，却连闭椭圆上也没有这样的输出。
+:::
+
+::: {.proof #pf-ch39-klein64-matrix-height-support}
+把衰减前的球面升点写成既约整数坐标 $(a,y,b)/L$，其中 $a^2+y^2+b^2=L^2$、$L>0$。模四可知 $L$ 为奇数，且三个分子恰有一个为奇数。衰减后的坐标为 $(pa/(qL),b/L)$。令 $d=\gcd(a,q_0)$、$h=\gcd(p,b,L)$。由既约性，$\gcd(a,b,L)=1$，因为同时整除 $a,b,L$ 的素数也整除 $y$。所以约去的公因子为 $\gcd(a,q)h$，得到分子与分母 $(A',B',D')=(pa,qb,qL)/(\gcd(a,q)h)$。按矩阵条目高度公式，$D',B'$ 均奇且 $A'$ 偶时 $M=4D'$，其余情形 $M=8D'$。故 $R=(q_0/d)(L/h)$。 [矩阵条目高度公式](#thm-ch39-klein64-matrix-entry-height)
+
+若 $\ell\equiv3\pmod4$ 为素数，则 $\ell\mid L$ 时，$\ell$ 既不能整除 $a$，也不能整除 $b$。否则另两个分子的平方和模 $\ell$ 为零，迫使它们同为 $\ell$ 的倍数，违背既约性。因此这类素数不整除 $h$。若 $\ell^e\parallel q_0$，记 $w=v_\ell(R)$、$k=v_\ell(d)$，则 $v_\ell(L)=w-e+k$，且 $k>0$ 时 $v_\ell(L)=0$。于是 $k=\max(e-w,0)$。从 $R$ 中除去的这类素数幂恰构成 $\gcd(R,Q_-)$，其余参与约分的奇素数都模四余一，所以 $L\equiv L_0\pmod4$。
+
+在 $2$ 处，若 $b$ 为奇数，可用一个范数为奇数的二进高斯单位 $\alpha$ 和另一个坐标 $w\alpha$ 表示升点，其中 $w\in(1+i)\mathbb Z_2[i]$。以 $N$ 表示高斯范数，则 $L=N\alpha(1+Nw)$，两个偶分子是 $w$ 的实、虚部各乘以 $2N\alpha$，符号可变。奇的高斯范数模四余一，所以 $L\equiv3\pmod4$ 时两个偶分子的二进赋值均为 $1$，$L\equiv1\pmod4$ 时均至少为 $2$。在这两种情形分别取 $w=1+i$ 或 $w=2^{s-1}$（$s\ge2$），即可在指定的偶分子上实现相应赋值，因为每个模四余一的二进单位都是高斯范数。交换球面坐标可实现其他奇分子的位置。令 $s=v_2(a)$，并约定 $v_2(0)=+\infty$。约分后 $v_2(D')=\max(t-s,0)$，且短分支 $M=4D'$ 恰在 $b$ 奇且 $s>t$ 时出现。若 $s<t$，则 $j=t+3-s$。若 $s=t$，则 $j=3$。若 $s>t$，则 $b$ 奇时 $j=2$，$b$ 偶时 $j=3$。代入上述赋值即得表格。 [伴随证明的局部构造](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba#file-coset-challenge-md)
+
+反过来，对表中任意容许的 $M$，取 $h=1$、$d=q_0/\gcd(R,q_0)$、$L=R/\gcd(R,q_0)$。若模四余三的素数整除 $d$，则 $L$ 在该素数处是单位。伴随证明的奇素数构造表明，这正是这些素数处唯一额外的限制。模四余一的分母素数允许 $d$ 所需的任意赋值，分子素数处可实现 $h=1$。将这些局部构造与上面的二进选择用中国剩余定理合并，得到模 $T=2^{t+2}(pq)_{\mathrm{odd}}$ 的高斯整数对剩余类 $r$，其中 $(pq)_{\mathrm{odd}}$ 是 $pq$ 的奇数部分。该类在 $T$ 的每个高斯素因子处互素，固定了所需的消去与高度分支。设 $Q(\alpha,\beta)=N\alpha+N\beta$。所需范数为 $n=L$（$b$ 奇）或 $2L$（$b$ 偶），且 $n\equiv Q(r)\pmod{2T}$。 [奇素数构造与同余条件](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba#file-coset-challenge-md)
+
+对固定 $T$ 和满足上述条件的类，余类估计 (7)–(9) 给出充分大的 $n$ 上至少常数倍 $n^{1-\varepsilon}$ 个全局互素的高斯整数对，例如取 $\varepsilon=1/8$。这一下界对相容类一致。固定 $p,q$ 时，$n$ 与 $M$ 成固定比例（比例由所选分支确定），而赤道 $y=0$ 的升点在每个 $L$ 上只有 $O_\varepsilon(L^\varepsilon)$ 个。每个升点对应四个相差公共高斯单位的整数对，故充分大的容许高度必有 $y\ne0$ 的升点，投影落在开椭圆内。 [余类计数与赤道估计](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba#file-coset-main-md)
+
+奇数剩余类模 $4Q_-$ 下，$R\mapsto-R$ 交换 $L_0$ 模四余一和余三的两类，因此在每个 $j$ 层各占一半。第 $j$ 层在所有正整数中占 $2^{-j-1}$。$t=0$ 时第 $2,3$ 层全计。$t=1$ 时第 $2$ 层计一半，第 $3,4$ 层全计。$t\ge2$ 时第 $2$ 到第 $t+2$ 层各计一半，第 $t+3$ 层全计。相加即得三个密度，有限例外不改变这些极限。
+
+在 $m=1/3$、$M=12$ 时，只有 $M=4D'$ 的分支可用，故 $D'=3$、$A'$ 偶、$B'$ 奇。闭椭圆的横向限制 $|X|\le1/3$ 给出 $|A'|\le1$，于是 $A'=0$。既约性和 $|Z|\le1$ 只留下 $B'=\pm1$。此时亏量 $8/9$ 不是有理数的平方，故这一高度为空。 [原书面证明](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba#file-height-support-md)
+:::
