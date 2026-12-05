@@ -388,10 +388,30 @@ $$
 对每个非负整数 $H$，$H\rho$ 的全部条目均为整数，当且仅当 $M$ 整除 $H$。这也包括 $H=0$。
 :::
 
+::: {.theorem #thm-ch39-klein64-coherence-resolution title="矩阵高度能分辨的水平相干" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_output_resolution"}
+固定有理参数 $r$ 和正整数深度 $d$，使有效保留率 $m=r^d>0$。双层通道作用于有理半正定、迹为一的输入。高度上限 $H$ 为正整数。设正整数 $M\le H$ 能清除输出矩阵 $\rho$ 的全部条目分母。若 $Hm\le8$，则输出具有坐标 $(X,Z)$，满足 $(X/m)^2+Z^2\le1$。当 $Hm<8$ 时，$X=0$。若 $X\ne0$，则 $Hm=8$，$(X,Z)=(\pm m,0)$ 且 $M=H$。此时 $8\mid H$，$H$ 是最小正清分母，对每个非负整数 $K$，$K\rho$ 的全部条目为整数当且仅当 $H\mid K$。
+:::
+
+::: {.proof #pf-ch39-klein64-coherence-resolution}
+矩阵有一个条目为 $X/8$。若 $X\ne0$，则 $MX/8$ 是非零整数。可达椭圆给出 $|X|\le m$，故 $8\le M|X|\le Mm\le Hm$。当 $Hm\le8$ 时，各步取等迫使 $M=H$、$|X|=m$ 且 $Z=0$。端点的对角条目为 $1/8$，因此 $8\mid H$，而非零相干条目的绝对值为 $1/H$，故恰好是 $H$ 的倍数能清分母。完整证明由 Lean 内核检查。
+:::
+
+::: {.corollary #cor-ch39-klein64-coherence-sharp-tips title="阈值处可达的两个端点" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_horizontal_tips_sharp"}
+给定正整数 $H$，取保留率 $m=8/H$。对两个符号分别取 $X=\pm m$。输出 $(X,0)$ 能由有理半正定、迹为一的输入经一步达到，且最小正清分母恰为 $H$，当且仅当 $8\mid H$。
+:::
+
+::: {.proof #pf-ch39-klein64-coherence-sharp-tips}
+取水平坐标为 $\pm1$、垂直坐标为零的有理半正定、迹一输入。一步后得到 $(\pm8/H,0)$。输出的非零条目为 $1/8$ 和带符号的 $1/H$，故最小正清分母是 $8$ 与 $H$ 的最小公倍数。它等于 $H$ 当且仅当 $8\mid H$。完整证明由 Lean 内核检查。
+:::
+
+例如 $m=1/3$ 时，高度上限 $H=12$ 只容许 $X=0$。上限提高到 $24$ 时，两个端点 $(\pm1/3,0)$ 都能达到，且最小正清分母均为 $24$。
+
 矩阵条目的最小共同分母也给相干条目定了整数尺度。固定保留率后，可以问哪些相干整数能在某个矩阵高度上出现。
 
-::: {.theorem #thm-ch39-klein64-coherence-numerator title="两坐标纯制备的相干整数" status="written-proof" proof="pf-ch39-klein64-coherence-numerator" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/2a252722ff677356e17167e3e37e23832239c72e" source="Coherence and first matrix height at retention p/q, Exact entries and Local congruences" request="https://github.com/the-omega-institute/trureturing-requests/issues/1608"}
-固定既约保留率 $m=p/q\in(0,1]$。令 $B$ 为 $p$ 中素数 $2$ 及所有模 $4$ 余 $3$ 的素数的完整幂次之积，空积为 $1$。给定整数 $k\ge0$，存在每层用两个有理坐标纯制备的输出 $(X,Z)$，其原 $8\times8$ 矩阵的最小条目分母 $M$ 满足 $k=|MX|/8$，当且仅当 $B\mid k$。开椭圆和闭椭圆中的判据相同。特别地，$k=0$ 总能实现，最小的正相干整数为 $B$。
+::: {.theorem #thm-ch39-klein64-coherence-numerator title="两坐标纯制备的相干整数" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceNumerator.coherence_numerator_iff"}
+固定正整数深度 $n$ 和有理数 $r$，使有效保留率 $r^n=m=p/q\in(0,1]$，且 $p,q$ 互素。令 $B$ 为 $p$ 中素数 $2$ 及所有模 $4$ 余 $3$ 的素数的完整幂次之积，空积为 $1$。考虑两行有理制备坐标，其平方和为正，两行都支撑在同一对固定载荷轴上，在其余两轴上的坐标均为零。
+
+选定开椭圆或闭椭圆。对每个整数 $a$ 和每个自然数 $H$，存在这样的纯制备，使输出 $(X,Z)$ 位于所选椭圆中，原 $8\times8$ 矩阵的最小正清分母 $M$ 满足 $M>H$ 且 $MX/8=a$，当且仅当 $-1$ 在模 $(p/\gcd(p,|a|))^2$ 下有平方根。这也等价于 $B\mid |a|$。
 :::
 
 ::: {.proof #pf-ch39-klein64-coherence-numerator}
@@ -403,8 +423,12 @@ $$
 
 $C^2$ 是整数，故 $C$ 也是整数。若奇素数 $\ell\equiv3\pmod 4$ 整除两平方之和，则因 $-1$ 模 $\ell$ 无平方根，$\ell$ 同时整除两个底数。若 $4$ 整除两平方之和，两个底数都为偶数。对 $B$ 中的每个素数反复除去其平方，得 $B\mid kq$，从而由 $\gcd(p,q)=1$ 得 $B\mid k$。
 
-反过来，设 $B\mid k$，令 $P=p/B$。在 $P$ 的每个素因子处，该素数模 $4$ 余 $1$，故 $-1$ 有平方根。在根处导数 $2i$ 可逆，故根可提升到所有素数幂。由中国剩余定理可取 $i^2\equiv-1\pmod{P^2}$，$P=1$ 时此条件自动成立。再选正整数 $C$，使 $C\equiv0\pmod B$ 且 $C\equiv i kq\pmod{P^2}$。两模数互素，因此可同时满足，且 $p^2\mid (kq)^2+C^2$。取 $s=1$，$t=((kq)^2+C^2)/p^2$，$d=1+t$，$X=2k/d$，$Z=(1-t)/d$。此时 $w=2C/(pd)>0$，故输出在开椭圆内且可用两坐标纯制备。三个条目可由 $4d$ 清分母，其中第一项为 $1/(4d)$，所以 $M=4d$ 确为最小分母。所得相干整数正是 $k$。[原证明](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/2a252722ff677356e17167e3e37e23832239c72e#file-numerator-coherence-height-md)
+反过来，设 $B\mid k$，令 $P=p/B$。在 $P$ 的每个素因子处，该素数模 $4$ 余 $1$，故 $-1$ 有平方根。在根处导数 $2i$ 可逆，故根可提升到所有素数幂。由中国剩余定理可取 $i^2\equiv-1\pmod{P^2}$，$P=1$ 时此条件自动成立。再选正整数 $C$，使 $C\equiv0\pmod B$ 且 $C\equiv i kq\pmod{P^2}$。两模数互素，因此可同时满足，且 $p^2\mid (kq)^2+C^2$。取 $s=1$，$t=((kq)^2+C^2)/p^2$，$d=1+t$，$X=2k/d$，$Z=(1-t)/d$。此时 $w=2C/(pd)>0$，故输出在开椭圆内且可用两坐标纯制备。三个条目可由 $4d$ 清分母，其中第一项为 $1/(4d)$，所以 $M=4d$ 确为最小分母。所得相干整数正是 $k$。给 $C$ 加上 $BP^2$ 的正整数倍保留两条同余式，并能使 $M=4(1+t)$ 超过任意给定的下界。改变 $X$ 的符号就能实现负分子。[原证明](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/2a252722ff677356e17167e3e37e23832239c72e#file-numerator-coherence-height-md)
+
+完整证明由 Lean 内核检查。
 :::
+
+因此，相干整数的绝对值 $k=|MX|/8$ 恰好取 $B$ 的非负整数倍。零总能实现，最小的正值为 $B$。
 
 例如，$m=30/31$ 时 $B=6$。取 $k=6$、$C=102$，有 $186^2+102^2=30^2\cdot 5\cdot 10$。取 $s=5,t=10$，得到 $(X,Z)=(4/5,-1/3)$，平方亏量为 $(34/75)^2$。三个条目为 $5/60,10/60,6/60$，因 $\gcd(5,10,6)=1$，最小分母确为 $60$。故 $6$ 在高度 $60$ 出现，而 $k=1$ 在任何高度都不能出现。
 
