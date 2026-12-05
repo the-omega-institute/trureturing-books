@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "20ffe8acecd2a25648a105961c5f1fd781c6adc3",
-  "pinned_at": "2026-12-05T14:46:05Z",
+  "pinned_at": "2026-12-05T15:37:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3031,6 +3031,19 @@
       "statement_id": "sha256:ced2505033fbc3c54ce3c2d12826f1a89030a1d3ab72d8fd62948368fe3a9a88",
       "line": 47,
       "signature": "theorem first_distinguishing_precision (p : Nat) (x y : Int) (hp : p.Prime) (hxy : x ≠ y) : IsLeast {k : Nat | precisionReading p k x ≠ precisionReading p k y} (padicValInt p (x - y) + 1)"
+    },
+    "D5/S3/Arith/Congruence/RationalTangentFourMoments/Attainment.four_harmonics_attained": {
+      "module": "D5/S3/Arith/Congruence/RationalTangentFourMoments/Attainment",
+      "name": "D5.S3.Arith.Congruence.RationalTangentFourMoments.Attainment.four_harmonics_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:ce4183e8494ea2ed2eab10f3726e16ca1bc060c16279ccf9b193754830e7ef31",
+      "line": 35,
+      "signature": "theorem four_harmonics_attained (m : ℕ) (hm : 0 < m) : ∃ (x y : Fin 10 → ℤ) (w : Fin 10 → ℕ) (c : Fin 10 → Fin 10), (∀ i, (x i)^2 + (y i)^2 = 5^2) ∧ (∀ i, 0 < w i) ∧ (∑ i, w i) = m * 2304 ∧ (∀ i, c (c i) = i ∧ x (c i) = x i ∧ y (c i) = -y i ∧ w (c i) = w i) ∧ ∀ k : Fin 4, (∑ i, (w i : ℤ) * (powerNumerators (x i) (y i) (k.val + 1)).1) = 0 ∧ (∑ i, (w i : ℤ) * (powerNumerators (x i) (y i) (k.val + 1)).2) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Arith/Congruence/RationalTangentPanel.sharp_panel_size": {
       "module": "D5/S3/Arith/Congruence/RationalTangentPanel",
