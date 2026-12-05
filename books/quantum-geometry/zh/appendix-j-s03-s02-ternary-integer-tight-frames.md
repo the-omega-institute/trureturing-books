@@ -329,11 +329,13 @@ $$
 
 哪些较低亏格的曲线能够承接这些候选的有理点？只记 $u$、只记 $z$，或只记乘积 $uz$，给出三种遗忘部分坐标的方式。所有通向较低正亏格曲线的映射都来自这三种方式。
 
-::: {.proposition #prop-seven-slot-genus-nine-quotients title="亏格九锚覆盖的商曲线与整数自同态环" status="written-proof" proof="pf-seven-slot-genus-nine-quotients" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7436493807 and 7436592810" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-genus-nine-quotients title="亏格九锚覆盖的商曲线与整数自同态环" status="written-proof" proof="pf-seven-slot-genus-nine-quotients" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7436493807, 7436592810, 7436963737 and 7436986836" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 在三个原比例、原符号四环中，令 $B$ 为联立 $u^2=D_1/b$ 与 $z^2=g/d$ 的光滑射影覆盖，$b,d\in\mathbf Q^\times$。在代数闭包上，$B$ 的自同构群由 $u,z$ 的独立换号生成，同构于 $C_2\times C_2$。到亏格一曲线的非常值映射都经只记 $u$ 的商，亏格介于二与八之间的商恰有只记 $z$ 和只记 $uz$ 的两条，均为亏格五，计至目标同构。从 $B$ 到射影直线的非常值映射最低为四次。固定一个数域后，次数小于八的闭点除有限个外都是椭圆商上某个闭点的完整二次纤维。特别地，次数为一、三、五或七的闭点合起来只有有限多个。到射影直线且不经椭圆商的映射，几何最低次数恰为八。
 
 Jacobian 在同源意义下分成维数为 $1,4,4$ 的三个因子。它们绝对单且彼此不同源。按这三个因子取坐标，几何自同态环为
 $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
+
+椭圆二覆盖上的十六个分歧点按八对排列。它们的 Galois 群为 $W(D_8)=(\mathbf Z/2)^7\rtimes S_8$，允许任意置换八对并在偶数对内换位。取含原锚的扭转 $b=d=219$，九是出现无穷多个闭点的最小奇数次数。在每个原四环上都可取无穷多个九次正定实锚，其数域的正规闭包具有群 $S_9$。
 :::
 
 ::: {.proof #pf-seven-slot-genus-nine-quotients}
@@ -342,6 +344,10 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 换号已生成三个整坐标同奇偶的子环。更大的整数环会含有一个各坐标为零或一的非平凡幂等元。正 Rosati 对合逐一固定三个因子，该幂等元便会把 Jacobian 的主极化分成直积，与 theta 除子不可约矛盾。只给 $z$ 换号有十六个不动点，故 $B$ 不能超椭圆，否则此对合在超椭圆直线上至多固定两点，其上至多有四点。环的八个符号单位中，已知换号占四个。再多一个便会给出在全部微分上作用为负的对合，其商应为亏格零，故已知换号穷尽自同构。椭圆二覆盖有分歧，范数核连通，因而所有椭圆商都经它。其余较低亏格商的 Jacobian 维数只能为四、五或八，Riemann–Hurwitz 排除八，余下只能是对合商。合成椭圆商与二次函数给四次到直线的映射，而三次函数与椭圆二覆盖会由 Castelnuovo–Severi 不等式迫亏格至多为四。
 
 设次数 $m<8$ 的闭点除子 $D$ 不含椭圆二覆盖 $\pi$ 的完整几何纤维。其截面在 $\pi_*\mathcal O_B(D)$ 中无处为零，商线丛的次数由 Euler 特征算得 $m-8<0$。故 $D$ 是其类的唯一有效代表，以椭圆基的任意非平凡零次线丛扭转后均无截面。由 Mordell–Lang，$W_m$ 的有理类落在有限个阿贝尔子簇平移上。Debarre–Fahlaoui 的界将这些子簇的维数限制到 $m/2<4$，唯一可能的正维子簇便是椭圆因子。上述消失结论只留下有限多个孤立类。若 $D$ 含一个完整纤维，取其所有共轭便得到整个 $D$。最后，Castelnuovo–Severi 给独立映射次数下界八。在只记 $z$ 的亏格五商上，$z^2=g/d$ 配方给光滑二次曲面。锚四次方程在其上截出 $(4,4)$ 曲线，换 $z$ 的号交换两族直线。任一族给出的四次映射拉回至 $B$ 即达到八次。 [低次闭点与八次构造](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7436592810)
+
+八个基分歧点的群为 $S_8$。各点的两个提升相差 $u$ 的符号，而八个 $D_1/b$ 的积为非零有理平方，故换号总数为偶。三个分支分别在素数 $103,59,41$ 有循环型 $[1,2,5]$，其二次因子上 $D_1/219$ 的范数均非平方。Frobenius 的十次幂只在该二循环的两个标号上换号，所有共轭生成整个偶换号群。改变 $b$ 所引入的常数平方根也被十次幂固定。[分歧域与二挠的计算](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7436963737)
+
+原锚有有理提升。在椭圆二覆盖上记 $v^2=D_2/219$，以 $1,x,y,xy,u,v,uy,vy$ 的线性组合 $s$ 拟合 $z$ 在该点的前七项 Taylor 系数，以 $h$ 表示同一齐次方程的核向量。函数 $(z-s)/h$ 的两个截面共用的极点除子次数至多十六，又有七阶基点。模 $101$ 的纤维有九个不同几何原像，故度数恰为九。剩余纤维中的八循环与换位给出算术群 $S_9$，同一素数处出现的两种判别式符号给出相同的几何群。Hilbert 不可约性与实逼近给出原正定锚附近的九次锚。[九次函数与可分纤维](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7436986836)
 
 :::
 
