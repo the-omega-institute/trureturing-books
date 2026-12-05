@@ -2,7 +2,7 @@
 
 `MODEL / ARGUED` The [coordinate-axis TFT parity readout](appendix-a-ordered-mark-native-optimum.md#ou-ordered-tft-parity) transfers the entire hidden product of three signs into one directed spherical reading. What is lost when the three known axes and angles change, and which configurations retain all parity information? The largest singular value of three cross-product operators answers both questions. We first prove the one-call optimum and the exact perfection criterion for arbitrary axes and angles. At quarter turns, we then reduce every adaptive complete-call experiment exactly to independent four-letter sampling, obtaining its finite risk and local asymptotic constant. These are written derivations within the stated model, not formalized in this book.
 
-Reading three fixed frequencies at a common weighted prime gives an exact example with this conditional mask law, together with a uniform triple as a control. For arbitrary frequency triples, a uniform even sign mask prepares the same conditional law and preserves each product read. [The prime-weighted three-sign law](ch15-s05-s02-prime-octant-records.md#ou-prime-three-phase-parity)
+Three fixed frequencies sampled at a common weighted prime give a source of parity signs. For the symmetric hypotheses below, use the same source under both hypotheses and flip a fixed sign under the second. A fresh uniform even sign mask prepares the required conditional law and preserves the product. The directed quarter-turn read with gain one recovers this product. [The prime-weighted three-sign law](ch15-s05-s02-prime-octant-records.md#ou-prime-three-phase-parity)
 
 ## Hidden Resources, Rotation Order, and Directed Readout {#ou-tft-rotation-model}
 
