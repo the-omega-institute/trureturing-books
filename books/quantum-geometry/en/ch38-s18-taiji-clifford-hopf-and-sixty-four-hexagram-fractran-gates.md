@@ -68,6 +68,33 @@ $$
 
 Calibrating the output by $\bar L(\,\cdot\,)L$ leaves both constants unchanged; a finite word uses its accumulated left and right factors. This requires the right-factor axis label and left-factor calibration. Discarding those records does not transfer the estimate to an untracked fixed-axis reading.
 
+**A common rational unit state for two moving charts (hand derivation).** For two known rational unit pairs, put $F_j(q)=L_jq\bar R_j$, $n_j=F_j(k)$ and $h_j=F_j(1)$, and assume the supplied four-coordinate unit normals $n_1,n_2\in\mathbb Q^4$ are independent.
+Take rational $0<B_j<1$ and set $\eta_j=(1-B_j)/(1+B_j)$, $c=\langle n_1,n_2\rangle$ and $s=1-c^2>0$. Write
+
+$$
+\begin{aligned}
+N&=[n_1\ n_2],\qquad \mathcal E=n_1^\perp\cap n_2^\perp,\\
+P&=I-N(N^{\mathsf T}N)^{-1}N^{\mathsf T}.
+\end{aligned}
+$$
+
+The plane $\mathcal E$ contains a rational unit point exactly when $s=a^2+b^2$ has a solution $a,b\in\mathbb Q$.
+Put $A=\|Ph_1\|^2$, $C=\|Ph_2\|^2$, $D=\langle Ph_1,Ph_2\rangle$ and $e=D-\eta_1\eta_2$. Under that two-squares condition, there is a rational unit point in $\mathcal E$ satisfying both strict caps $\langle h_j,x\rangle>\eta_j$ exactly when
+
+$$
+\begin{aligned}
+A&>\eta_1^2,\qquad C>\eta_2^2,\\
+e&\ge0\quad\lor\quad e^2<(A-\eta_1^2)(C-\eta_2^2).
+\end{aligned}
+$$
+
+A rational Householder reflection sends the first normal to a coordinate axis, reducing unit existence to a unit point in $v^\perp\subset\mathbb Q^3$ with $\|v\|^2=s$. Sending that unit point to an axis gives the two-squares representation; an equal-norm reflection proves the converse, with the identity used when the vectors coincide.
+Rational stereographic parametrization from any rational unit point is dense in the real unit circle. The two positive caps are open arcs; their angular separation being less than the sum of their halfwidths gives precisely the displayed inequalities, so strict real feasibility also supplies a rational point.
+
+For example, take $R_1=R_2=1$, $L_1=-k$, $L_2=j$ and $B_1=B_2=1/2$. Then $x=(3j-4k)/5$ has chart addresses $(-1/3,0)$ and $(1/2,0)$, respectively.
+Changing only $L_2$ to $(1-i+j+k)/2$ gives $c=-1/2$ and $s=3/4$: the real unit point $(-i+2j-k)/\sqrt6$ still satisfies both strict caps, but a primitive denominator argument modulo $3$ rules out the two-squares representation, hence any common rational unit state.
+The criterion requires independent normals, strict caps and known frames, and uses no RH; the unit-representative obstruction does not exclude common rational homogeneous rays.
+
 **Closing a single-axis fiber under bilateral gates (manual derivation).** Can the [native bilateral gates](#sec-ch38-18-3) act on the classes obtained by identifying states with the same single-axis reading? Each gate must send states in one class to states in one class. Take $\mathbb F=\mathbb R$ or $\mathbb Q$ and work in $G_{\mathbb F}=\{q\in\mathbb H(\mathbb F):\|q\|^2=1\}$. For each axis $a\in\{i,j,k\}$, its rotor circle is $T_a=G_{\mathbb F}\cap\operatorname{span}_{\mathbb F}(1,a)$. The three circles generate a subgroup $K$. The native gate $q\mapsto u q\bar u$, with $u=(1+i+j+k)/2$, cycles the three axes. It therefore sends the fibers $qT_i$ of the first reading to both other families of fibers under iteration. Transitivity forces each class to contain $qK$. Conversely, the gate $q\mapsto Lq\bar R$ takes the relative rotor $\bar q r$ to $R\bar q r\bar R$. Every native right factor $R$ cycles the coordinate axes up to sign and hence preserves $K$. The cosets $qK$ are exactly the smallest classes on which all these gates act.
 
 Every real unit quaternion is a product of three circle factors about $i,j,i$, so all real states belong to one class. For rational unit quaternions, the primitive integer coordinates of a circle factor satisfy $A^2+B^2=C^2$. If $3$ divides $C$, it must also divide $A$ and $B$. Thus the circle factors and their products have coordinate denominators coprime to $3$. The unit rotor $(1+2i+2j)/3$ has denominator $3$ and lies in a different class from $1$. The rational points are dense in each real axis circle, so every rational coset is dense in the chord metric and every continuous metric-valued readout that is constant on each class is globally constant. [Axis cycles and the denominator witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288470666)
