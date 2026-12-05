@@ -34620,6 +34620,19 @@
         "propext"
       ]
     },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonProduct.primePowerJumps": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonProduct",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonProduct.primePowerJumps",
+      "kind": "theorem",
+      "statement_id": "sha256:5d821882a7794b861de989d2b80b48eccb8c1115b8d9e9deab21bb990804aa3c",
+      "line": 279,
+      "signature": "theorem primePowerJumps (widths : List ℝ) {r : ℝ} (hr : 0 < r) (hwidths : ∀ a ∈ widths, 0 < a) : let k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonWidth.exists_background": {
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonWidth",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonWidth.exists_background",
