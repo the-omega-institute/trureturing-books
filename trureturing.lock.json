@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "20ffe8acecd2a25648a105961c5f1fd781c6adc3",
-  "pinned_at": "2026-12-05T15:37:02Z",
+  "commit": "6ff53d5be1e4dc8d9ac72a2f8ca42909183609f4",
+  "pinned_at": "2026-12-05T17:32:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2701,6 +2701,19 @@
       "statement_id": "sha256:1339433c8b689f11085fc1bcacb55cfd76dba0ef24f2131f6c655ba946599b89",
       "line": 317,
       "signature": "theorem twoGapSplitting_critical_limit (m : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap.fourthGap_uniform_lattice_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGap.fourthGap_uniform_lattice_error",
+      "kind": "theorem",
+      "statement_id": "sha256:db46be72649569b8362651a2f63b8fff1f66e20bd287f597bdb7946f3f82ac1a",
+      "line": 683,
+      "signature": "theorem fourthGap_uniform_lattice_error (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → let lam",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
