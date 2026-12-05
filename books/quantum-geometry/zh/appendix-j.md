@@ -74,6 +74,24 @@ $$
 
 例如 $I_8/8$ 在两个对角类上各给出 $1/2$。上述读出选用正交地址基；十二副本相干编码的物理伴随由其 Gram 矩阵决定。若实验目标是报出具体有序胞，让两个端点各提供七个同受未知旋转的信号。在零误报且每个胞成功率均为正的条件下，$14,15,16$ 个参考量子比特分别至少需要 $36,8,1$ 种接收方可见、独立于输入的制备标签，且都可达到。[完整地址的读出与证明](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-full-ordered-readout)
 
+::: {.corollary #cor-klein64-overlap-endpoint-ranks title="六类概率在重合度端点确定哪些秩" status="written-proof" proof="pf-klein64-overlap-endpoint-ranks" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438353650" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+设 $x,y>0$ 且 $z=2\sqrt{xy}$。用 $\alpha,\beta,\gamma$ 表示三类质量中角标相等的份额，令 $r=\sqrt{\alpha-1/4}$、$s=\sqrt{\beta-1/4}$。若可实现的读数满足 $|\gamma-1/4|=rs$，则整体密度矩阵的秩如下。
+
+| 读数 | 可实现的全部秩 |
+|---|---|
+| $\min(\alpha,\beta)=1/4$ 或 $\alpha\ne\beta$ | $1$ |
+| $\alpha=\beta=a>1/4$ 且 $\gamma=a$ | $1,2,3,4$ |
+| $\alpha=\beta=a>1/4$ 且 $\gamma=1/2-a$ | $1,2$ |
+
+例如 $x=y=1/4$、$z=1/2$ 以及 $(\alpha,\beta,\gamma)=(1/3,7/12,5/12)$ 强制整体为纯态。两侧取条件布居 $(1/2,1/6,1/6,1/6)$ 与 $(3/4,1/12,1/12,1/12)$，用实振幅即可实现。
+:::
+
+::: {.proof #pf-klein64-overlap-endpoint-ranks}
+把密度矩阵写成 Gram 矩阵。粗界取等使两侧的四个列外积可以分别缩放为 $\sum_i S_i=\sum_i T_i=H$，取 $\operatorname{tr}(H^2)=1$。各项秩至多一，$H$ 的像空间由两侧的列共同张成，故其秩就是整体密度秩，至多为四。三份额分别是 $\sum_i\operatorname{tr}(S_i^2)$、$\sum_i\operatorname{tr}(T_i^2)$、$\sum_i\operatorname{tr}(S_iT_i)$。两组四元组各减去 $H/4$ 后用 Hilbert–Schmidt 柯西不等式，得到所述两端。若 $r=0$，则每个 $S_i=H/4$，故秩为一；$s=0$ 同理。余下取等要求 $T_i=(1-\lambda)H/4+\lambda S_i$，其中 $\lambda=\pm s/r$。正系数且 $\lambda\ne1$ 时，必要时互换两侧可得 $0<\lambda<1$，从而 $T_i$ 控制 $H$ 的正倍数，迫使 $H$ 秩一。负系数时 $H$ 的正倍数分解成两个秩至多一的正项，故秩至多二。在秩二支撑上，用 $H^{-1/2}$ 双侧乘得到 $E_i,F_i$。由 $F_i=(1-\lambda)I/4+\lambda E_i$ 的秩至多一，每个 $E_i$ 的非零特征值都等于 $(1-\lambda)/(-4\lambda)$。四项的迹之和等于二，给出 $\lambda=-1$。
+
+上端 $\gamma=a$ 取 $T_i=S_i$。布居平方和为 $a$ 的任意四元分布给出秩一。对 $d=2,3,4$，选秩 $d$、迹一的正对角 $H$，使 $P=\operatorname{tr}(H^2)>1/(4a)$。将 $\sqrt H$ 用零列补成四列。在右侧乘归一化四阶实 Hadamard 矩阵，各列的平方范数均成为 $1/4$。调整一列符号以取行列式一，再用旋转连续连接到单位阵。各列平方范数的平方和除以 $P$，从 $1/(4P)$ 连续达到 $1$，故可取 $a$。下端要求 $a\le1/2$。秩一时取两种布居，各有两个 $1/4+u$ 与两个 $1/4-u$，两侧互换这两对，$u=\sqrt{a-1/4}/2$。秩二时选迹一的 $H$ 使 $P=1/(4a)$，在其特征基中取沿 $(1,1)$、$(1,-1)$ 的正交投影各两次，记为 $P_i$。令 $S_i=\sqrt H P_i\sqrt H/2$、$T_i=\sqrt H(I-P_i)\sqrt H/2$。各项的迹均为 $1/4$，且 $S_i+T_i=H/2$。按 $P$ 归一化得到 $\alpha=\beta=a$、$\gamma=1/2-a$。这些外积分解给出实际 Gram 态，两侧分别缩放即可取得指定的粗质量比。[端点分类与构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438353650)
+:::
+
 ### 逐级角标的可逆乘法
 
 ::: {.theorem #thm-klein64-graded-word-quaternions title="角点三旋确定可逆字乘法的有理代数" status="written-proof" proof="pf-klein64-graded-word-quaternions" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437167785" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
@@ -81,7 +99,7 @@ $$
 :::
 
 ::: {.proof #pf-klein64-graded-word-quaternions}
-每个 $u_x^2$ 都是非零标量，故互换两基元的因子为符号 $(-1)^{b(x,y)}$。结合律使 $b$ 成为交替双线性型；其根空间中的齐次元为中心元，所以 $b$ 非退化。平方的有理平方类在 $T$ 轨道上相同。又 $x+Tx=T^2x$，故乘积平方公式给出 $[u_x^2]=[(-1)^{b(x,Tx)}]$。令 $q(x)=b(x,Tx)$。由于 $T$ 保 $b$ 且 $T+T^{-1}=I$，$q$ 的极化为 $b$。每个非零、非退化、$T$ 稳定的空间都含 $q(x)=1$ 的向量。于是 $\langle x,Tx\rangle$ 非退化，其三个非零字都可用有理数缩放到平方为 $-1$。两生成元反交换，给出 Hamilton 四元数因子。正交补 $T$ 稳定，与之对应的齐次元和此因子对易。两子代数的张量基逐一乘到不同字线上，因此乘法给出同构，递归即得结论。
+每个 $u_x^2$ 都是非零标量，故互换两基元的因子为符号 $(-1)^{b(x,y)}$。结合律使 $b$ 成为交替双线性型；其根空间中的齐次元为中心元，所以 $b$ 非退化。平方的有理平方类在 $T$ 轨道上相同。又 $x+Tx=T^2x$，故乘积平方公式给出 $[u_x^2]=[(-1)^{b(x,Tx)}]$。令 $q(x)=b(x,Tx)$。由于 $T$ 保 $b$ 且 $T+T^{-1}=I$，[$q$ 的极化为 $b$](lean:D5/S3/QuadraticForms/CornerCyclicPlane.refinement_add)。每个非零、非退化、$T$ 稳定的空间都含 $q(x)=1$ 的向量。于是 $\langle x,Tx\rangle$ 非退化，其三个非零字都可用有理数缩放到平方为 $-1$。两生成元反交换，给出 Hamilton 四元数因子。[正交补 $T$ 稳定](lean:D5/S3/QuadraticForms/CornerCyclicPlane.split_plane)，与之对应的齐次元和此因子对易。两子代数的张量基逐一乘到不同字线上，因此乘法给出同构，递归即得结论。
 
 在模型的一位取 $1,i,j,k$。置换三虚单位时，对奇置换再同时乘 $-1$，就得到提升整个角点 $S_3$ 的代数自同构。张量字含偶数个虚单位时平方为正；三级有 $28$ 条正平方线（含单位）及 $36$ 条负平方线。四元数范数在 $\mathbb Q$ 上各向异性，且 $\mathbb H\otimes\mathbb H^{\mathrm{op}}\cong\operatorname{End}_{\mathbb Q}(\mathbb H)$，四元数共轭识别相反代数。故三重张量是 $M_4(\mathbb H)$。在 $\mathbb Q(i)$ 上，用 $\operatorname{diag}(i,-i)$ 和 $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ 即可分裂一个四元数因子。[有理分类证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437167785)
 :::

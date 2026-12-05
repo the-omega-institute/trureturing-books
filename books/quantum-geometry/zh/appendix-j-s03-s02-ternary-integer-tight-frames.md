@@ -243,14 +243,20 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 
 四个根只记内积。若还要恢复三列本身，就要为剩余算子 $T$ 的三个本征方向选择符号。固定三列的行列式以后，可同时翻转其中任意两个方向。
 
-::: {.proposition #prop-seven-slot-oriented-quartic-cover title="定向补全的九十六重覆盖" status="written-proof" proof="pf-seven-slot-oriented-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428923752" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+::: {.proposition #prop-seven-slot-oriented-quartic-cover title="定向补全的九十六重覆盖" status="written-proof" proof="pf-seven-slot-oriented-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428923752. Issue 7798, comment 7438899335" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
 设 $T$ 可逆、自伴且有简单谱，$C\ne0$。在特征零代数闭域上，固定行列式的三列补全曲线 $Y$ 是亏格十三曲线。其到相关系数曲线的映射是无分歧的四重覆盖，到 $L$ 直线的几何甲板群为 $V_4\times S_4$，覆盖次数为 $96$。
+
+对平方长 $7884$ 的原锚，曲线的全部几何自同构正好是这 $96$ 个，有理自同构群为列上的 $S_4$。其 Jacobian 的几何自同态代数为 $\mathbf Q\times M_3(\mathbf Q)^4$，有理自同态代数为 $\mathbf Q\times M_3(\mathbf Q)^2$。使全部几何自同构或全部几何自同态有定义的最小域，均为残差算子的三次特征多项式的分裂域。
 :::
 
 ::: {.proof #pf-seven-slot-oriented-quartic-cover}
 令 $a,b,c$ 为 $f(s)=s^3-Ss-2C$ 的根。以 $x$ 为底坐标，内积曲线开出 $y\pm z$，即 $g_\pm=S-x^2\pm2C/x$ 的平方根。在 $T$ 的本征坐标中，Gram 矩阵减去单位矩阵所得 $B$ 满足 $B_{23}=x$。伴随矩阵表明，$a$ 的谱投影在首个对角位置为 $(a^2-x^2)/f'(a)$。选择该平方根即可从谱投影的第一列恢复单位本征向量；对 $b$ 重复，第三根由定向确定。于是定向补全再开出 $a^2-x^2,b^2-x^2$ 的平方根。
 
 四个平方类的奇赋值支撑依次为 $\{0,a,b,c\},\{0,-a,-b,-c\}$（前两项可互换）、$\{\pm a\},\{\pm b\}$；这些向量线性无关。所得十六重覆盖有七个二阶分歧点，Riemann–Hurwitz 给出 $2g(Y)-2=16(-2+7/2)=24$。底曲线在这七处已经分歧，故相对四重覆盖无分歧。左乘与 $T$ 交换的保定向正交矩阵给出本征方向上的偶换号群 $V_4$。右乘保定向的带符号置换矩阵给出 $S_4$，在内积上忠实置换上述四根。两种作用交换，交集平凡，阶数 $4\cdot24$ 等于覆盖次数。[定向补全的源证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428923752)
+
+在原锚上，忘去归一列的符号给出另一张四重覆盖，底是亏格一的有序射影方向曲线 $W$。其三个非平凡惯性群分别同时翻转一对列，各有四个分支点。把第一方向 $l$ 的圆锥参数化为 $\mathbf P^1$，记 $N$ 为它的平方长，$B$ 为区分另两根线的判别式，略去平方因子。这两个四次式各有四个单根，零点互不相交。令 $E_B,E_N,A$ 分别表示 $z^2=B,N,BN$ 的 Jacobian。每个字符的中间曲线从 $W$ 开出相应列的范数平方根；在该列的圆锥上，这就是双二次覆盖。由三个字符的微分空间可得 $J(Y)\sim_{\mathbf Q}E_B\times E_N^3\times A^3$。残差特征线的三个偶换号在其分裂域上又将 $A$ 分为三条椭圆曲线，由特征根的 $S_3$ 置换。在 $181,457$ 两处的普通约化中，五种椭圆因子各给五个不同的虚二次自同态域，两处的域集也没有交点。这既区别了五种几何同源类型，又排除了复乘。
+
+只有 $E_B$ 在分解中重数为一。因此 $\operatorname{Hom}(J(Y),J(W))$ 秩为一，任一自同构作用于此格都只差一个符号，它下降为 $W$ 的一个自同构，允许平移。保持十二个分支点的平移群阶数至多十二，定原点的部分至多二，再乘四重覆盖的甲板群得到上界 $96$。列的定向带号置换在有理数上定义，特征线的三个非平凡偶换号则由 $S_3$ 置换。由此也可读出这两种自同构群的定义域。[两个四重商、约化证书与自同构证明](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7438899335)
 :::
 
 平方长 $7884$ 的四根锚列共有六条边。去掉两条没有公共端点的边，剩下的四个读数构成一个环。此时锚列本身也能移动。要应用上面的亏格十三纤维，须先确定两条缺边能取多少种锚 Gram 矩阵。
@@ -435,14 +441,29 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 
 回到谱隙 $7/45$ 的七槽分支，固定原四列与第八个空槽。十五条可变边分成三组。每条待补方向负责它到四锚的四条边，以及另外两条待补方向之间的一条边。
 
-::: {.proposition #prop-seven-slot-irrational-counts title="固定四列时无理读数的全部可能个数" status="written-proof" proof="pf-seven-slot-irrational-counts" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430298659" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
+::: {.proposition #prop-seven-slot-irrational-counts title="固定四列时无理读数的全部可能个数" status="written-proof" proof="pf-seven-slot-irrational-counts" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430298659. Issue 7798, comments 7438790549 and 7439060249" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
 整张表的无理有向读数个数恰可取 $20,24,26,28,30$。恰有 $20$ 个当且仅当某条待补射影直线有理。$24$ 个与 $28$ 个的表分别在实表族中稠密。
+
+固定锚 $i$ 对第五列的平方读数 $r$，表的个数只在两个正临界值 $a<b$ 及零值处改变。表中 $A,B$ 表示 $10^5a,10^5b$ 的整数部分。
+
+| 锚 $i$ | $A$ | $B$ | $r=0$ | $0<r<a$ | $r=a$ | $a<r<b$ | $r=b$ | $r>b$ |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 28543 | 85930 | 4 | 8 | 6 | 4 | 2 | 0 |
+| 2 | 20598 | 80883 | 4 | 8 | 6 | 4 | 2 | 0 |
+| 3 | 4022 | 23431 | 0 | 0 | 2 | 4 | 2 | 0 |
+| 4 | 57854 | 99983 | 4 | 8 | 6 | 4 | 2 | 0 |
+
+若取第一锚和第五列的单位内积平方为 $1/8$，恰有八张共轭实表。每张的 $64$ 个有向读数按次数 $1,4,8$ 分别有 $36,8,20$ 个。相应固定态的系数按次数 $1,2,8,16$ 分别有 $34,2,8,20$ 个，共同生成全实三十二次域。其十二个子域中，唯一二次域为 $\mathbf Q(\sqrt2)$。
 :::
 
 ::: {.proof #pf-seven-slot-irrational-counts}
 一条有理直线使其所属组的五条边有理。另两线共轭，模 $59$ 的锥上检验保证其余十条边悉为无理。若三线都非有理，取锥的有理参数，同组五个读数都是四次有理函数。两个函数在不同共轭参数处相等，迫参数满足去掉对角因子的结式。十对函数的结式仅留下三类实二次例外，各使同一组中两条边有理，正交的其余两线各有次数四且其十条边全无理，给出 $26$ 个无理有向读数。其余情形每组至多一条有理边，至少有 $24$ 个无理有向读数。[结式与模剩余证据](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430298659)
 
 在二覆盖 $W\to E_0$ 下，一个像点有理恰好使三根待补线之间的三个平方内积同时有理。二下降中代表有理点模二非零类的四次多项式没有实根，故其二覆盖在原点之上没有实点。相应有理点位于 $2E_0(\mathbf R)$ 以外，秩一于是给出两个实分量中的稠密性。此覆盖实局部可逆，提升后的每组恰有一条有理边，实现 $24$。要实现 $28$，取一条锚边的八次函数 $f$。其余函数均不属于 $\mathbf Q(f)$。同组由上述结式排除，异组若仅差分式线性换元，则两组的换线对合之积为保 $f$ 的三循环，与次数八矛盾。Hilbert 不可约定理与实弱逼近给出稠密的有理 $f$ 值，其纤维为单个八次闭点。避开有限个例外后，其余每个函数在该纤维上的值不全相同，由共轭传递性均无有理值。上面的固定二次域构造实现 $30$。[两个稠密族的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430298659)
+
+第一补线的圆锥可用有理参数表示。令第一锚的平方读数为 $1/8$，便得到一个有四个单实根的四次式；在每个根上，另两线的判别式都为正。模 $7,11$ 的分解型为 $1+3,4$，模 $397$ 有四个一次根且只有一个判别式为非平方，故有序方向的正规闭包群为 $C_2^4\rtimes S_4$。归一化时，第一列的范数平方类为 $2$，三列的行列式可固定为 $169/11$。模 $641$，四组归一化符号中独立两两换号的核含有一个重量为三的向量，其置换张成四维；模 $3389$ 又给出共同的 $\sqrt2$ 换号。固定态域的正规闭包群因此为 $C_4^4\rtimes(S_4\times C_2)$，最后一因子同时使四个循环坐标取逆。稳定一个第一方向得到四次域，在它之上三十二次域是八阶二面体扩张。按群稳定的分块求出全部十二个子域，逐条计算内积平方及其换号便给出地址次数。[根的隔离、子域格与完整概率表](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7438790549)
+
+对原四锚，方向判别式在整个实圆锥上严格为正，故每个第一方向都给两种实排序。将锥有理参数化后，单个读数写成 $L(t)^2/N(t)$，其中 $L$ 为二次式，范数 $N$ 为正四次式。将 $2L'N-LN'$ 与 $L^2-rN$ 消去 $t$，所得四次式只有上表列出的两个单实根。Sturm 计数给出各开区间的表数。正临界值处只有一个简单折点，表数取两侧的平均。零值处直接数 $L$ 的实根。[临界值的有理隔离与各区间的实纤维](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7439060249)
 :::
 
 若要用一个参数同时描述各条曲线，把 $x,y,z$ 乘以 $S/C$，两条方程右端便都成为 $t=S^3/C^2$。下面的次数指相对于函数域 $\mathbf Q(t)$ 的扩张次数。
