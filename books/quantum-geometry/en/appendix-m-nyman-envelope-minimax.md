@@ -557,4 +557,103 @@ All $76729$ first-cutoff kernel coefficients are positive, with exact minimum $2
 
 Exact power-basis integration and direct rational solves agree with independent cyclotomic recursion, binomial reciprocals, Newton reconstruction, shifted moments and fraction-free positive LDL solves on all $58$ component moments, $277$ power moments, $277$ positive masses and $76729$ first-cutoff kernel coefficients, with zero solve residuals. Independent $320$-bit interval replay certifies every limiting kernel coefficient and complete endpoint and energy sandwich; analytic replay passed $5065$ exact assertions. Strict decimal bounds are compared with original outward dyadic endpoints. These are manual mathematical certificates, not Lean/kernel verification. [Derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7836).
 
+**Cubic reciprocal: first-cutoff failure, whole-box control from the next cutoff.** The obstruction above belongs to the first-order enclosure. Refine only $\Phi_{30}$, keeping $S_{30},Q,Z,A_M,A$, order-one-hundred-twenty-seven $\Phi_{29}$ and every inherited factor and quadrature enclosure fixed. Put
+
+$$
+\begin{aligned}
+h_3^-&=1+z+z^2+z^3=(1+z)(1+z^2)>0,\\
+h_3^+&=h_3^-+2z^4,\\
+fh_3^-&=1-z^4,\\
+fh_3^+-1&=(2f-1)z^4\ge0.
+\end{aligned}
+$$
+
+Thus $h_3^-\le1/f\le h_3^+$. With $a=z^2(1+z)\ge0$, we have $h_3^--h^-=a$ and $h^+-h_3^+=(2f-1)a\ge0$; nesting survives the signed expansion variable. Set $H_{30,3}^{\pm}=H_{127}^{\pm}h_3^{\pm}$ and rebuild $L_3,U_3,D_3,m_3,b_3,\widehat q_3,\omega_3,\mathcal C_3,\mathcal B_3$ from this section's integral formulas, retaining $4t^3$. The reciprocal products have degrees $6825,7102$, $D_3,m_3$ have degree $28423$, and component integrands degree at most $29530$. All $58$ component moments, $277$ power moments and $277$ strictly positive masses are recomputed; all $29$ midpoint coordinates change. We still have $b_3=Z\omega_3$ and $q-\widehat q_3\in\mathcal C_3\subseteq\mathcal B_3$. The preceding translated-box argument gives $\widehat q_3+\mathcal B_3\subseteq\widehat q+\mathcal B$, without transferring complete-error conclusions at old centers.
+
+Set $y_M^3=\mathsf J_M\widehat q_3$ and define $\mathcal F_M^3(e)=\mathcal F_{y_M^3}(e)$, also replacing the midpoint in the complete-error formula by $\widehat q_3$. At the first cutoff,
+
+| Quantity | Strict interval |
+| --- | --- |
+| $b_3^{\top}\mathsf J_{30}b_3$ | $(0.93937824,0.93937825)$ |
+| $\mathcal F_{30}^3(-b_3)$ | $(1.00989323,1.00998419)$ |
+| $\mathcal F_{30}^3(b_3)$ | $(0.86643080,0.86672754)$ |
+
+The first row is below one, while the complete negative-endpoint error remains above one. The endpoint lower bound comes from the complete Gram/inverse sandwich at $N=4096$; the whole-box budget at $M=30$ below sharpens its upper bound. The admissible synthetic error $-b_3\in\mathcal C_3$ is not a lower bound on actual moment error.
+
+**Finite budgets retaining mixed terms.** For the new masses define
+
+$$
+W_3(J)=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_{3,i}\omega_{3,j}.
+$$
+
+Take $N=8192$ and $d_M=y_M^3-y_N^3$. Expand the complete error using $A^{-1}\preceq\mathsf J_N$ and $A_Ny_N^3=\widehat q_3$, then apply the periodic Abel bound with its boundary term retained. For every $e\in\mathcal B_3$,
+
+$$
+\begin{aligned}
+\mathcal F_M^3(e)&\le C_M^3:=W_3(\mathsf J_N)
++2\sum_i\omega_{3,i}|(Z^{\top}d_M)_i|+d_M^{\top}A_Nd_M\\
+&\quad+\frac{(y_M^3)^{\top}\mu y_M^3}{N}
++\frac{R_N\lVert y_M^3\rVert^2}{N(N+1)},\\
+R_N&=\frac{445122449131907}{4287642149700}.
+\end{aligned}
+$$
+
+Here $\mu$ remains this section's native mean matrix for $k=2,\ldots,30$, and $R_N$ depends on the same dimension and phase; no lower-dimensional constants are imported. All $76729$ ordered absolute kernel costs and linear mixed costs are retained. Enclose all $994$ five-term budgets for $30\le M\le1023$: $C_{30}^3\in(1.0099841867,1.0099841868)$; among the remaining $993$, the unique largest budget occurs at $M=31$, with
+
+$$
+0.9959017868<C_{31}^3<0.9959017869<0.99590179.
+$$
+
+A budget above one is not itself a failure proof; the independent endpoint lower bound above supplies that proof at the first cutoff. The finite scan also makes no monotonicity claim for actual errors.
+
+**The infinite tail.** Take $N_0=16384$, $B_0=\sum_{k=2}^{30}((k-1)/k)^2$, and put
+
+$$
+\begin{aligned}
+L_0&=(A_{N_0}+(B_0/N_0)I)^{-1},\\
+\mathcal D_0&=\mathsf J_{1024}-L_0,\\
+y_c&=(\mathsf J_{1024}-\mathcal D_0/2)\widehat q_3.
+\end{aligned}
+$$
+
+For every $M\ge1024$, $L_0\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{1024}$. Let $R_0$ be the maximum absolute row sum of $\mathcal D_0$. Centered scalar polarization gives
+
+$$
+\lVert y_M^3\rVert\le\lVert y_c\rVert+\tfrac12\sqrt{R_0\widehat q_3^{\top}\mathcal D_0\widehat q_3}<\nu_3:=2.853941769.
+$$
+
+Put $T=\mathcal D_0/2-(\mathsf J_{1024}-\mathsf J_M)$, so $y_M^3=y_c+T\widehat q_3$. Bound $T\widehat q_3$ from $-\mathcal D_0/2\preceq T\preceq\mathcal D_0/2$, without directly squaring noncommuting matrices to infer order. Substitute $A_My_M^3=\widehat q_3$ into the complete error and cancel the mixed terms algebraically before using $A^{-1}\preceq\mathsf J_M$. Then
+
+$$
+\begin{aligned}
+\mathcal F_M^3(e)&\le e^{\top}\mathsf J_Me+(y_M^3)^{\top}(A-A_M)y_M^3\\
+&<\alpha_3+\nu_3^2\left(\frac{U_\mu}{M}+\frac{R_*}{M(M+1)}\right),\\
+W_3(\mathsf J_{1024})&<\alpha_3:=0.9105416451,\\
+U_\mu&=\frac{47138310711529}{7228208988000},\\
+R_*&=\frac{452098476967}{3373806060}.
+\end{aligned}
+$$
+
+Complete periodic enumeration of the $435$ native residue pairs, with maximum period $870$, gives $U_\mu,R_*$. The scalar majorant decreases and is already strictly below $0.96345359$ at $M=1024$, controlling the entire infinite tail. Combining it with the finite budgets gives
+
+$$
+\mathcal F_M^3(e)<0.99590179<1
+\qquad(M\in\mathbb Z,\ M\ge31,\ e\in\mathcal B_3).
+$$
+
+Thus this cutoff-center family has a whole-box obstruction at $M=30$ and a whole-box subunit guarantee at every $M\ge31$, with no intervening unclassified cutoff. Membership of the actual moment error gives the same upper bound. The first-order all-center obstruction retains its original midpoint and enclosure. The cubic group's limiting kernel is positive entrywise, so the endpoint-average and minimax argument gives
+
+$$
+\begin{aligned}
+\min_y\max_{e\in\mathcal B_3}\mathcal F_y^3(e)
+&=\min_y\sup_{e\in\mathcal C_3}\mathcal F_y^3(e)
+=b_3^{\top}A^{-1}b_3,\\
+0.90999993&<b_3^{\top}A^{-1}b_3<0.91004372,
+\end{aligned}
+$$
+
+where $\mathcal F_y^3$ uses the new midpoint and the unique optimal center is $A^{-1}\widehat q_3$. A limiting optimum below one does not guarantee first-cutoff success.
+
+**Evidence boundary for the cubic group.** Exact power-basis integration and direct rational solves agree with independent cyclotomic recursion, binomial reciprocals, shifted moments, Newton reconstruction and fraction-free positive LDL solves on all $58$ component moments, $277$ power moments, $277$ positive masses and $76729$ first-cutoff kernel coefficients, with zero residuals. Independent $320$-bit conditional interval replay freshly builds native Grams and inverses at all $994$ cutoffs, enclosing complete five-term budgets, endpoints, the limiting kernel and the infinite tail; independent exact reconstruction separately checks its large-input conditions. Every limiting kernel coefficient is strictly above $1.89132674$; the first-cutoff kernel has exact minimum $2$. Strict decimal bounds are compared with outward dyadic endpoints. These remain manual mathematical certificates, not Lean/kernel verification. [Cubic derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7877).
+
 Earlier groups retain their own dimensions, midpoints, boxes and conclusions, including the twenty-nine-function order-one-hundred-twenty-seven all-cutoff bound $0.99920190$. This section does not use the separate frozen RH theorem. The obstruction for this particular enclosure neither refutes the Nyman route nor establishes growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH.
