@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b6cc1dc78660d5e208e6ec87c8884bd7f1ffd228",
-  "pinned_at": "2026-12-05T08:29:48Z",
+  "commit": "0400a316c14cdef6b9efd756f2ddab9d91cbbd1e",
+  "pinned_at": "2026-12-05T08:58:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2112,7 +2112,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCriticalPairing.finite_gap_series_critical_pairing",
       "kind": "theorem",
-      "statement_id": "sha256:c394cd079881cc96c0a399bcfd65da8ac2f9a2e4fd8754688b99a57f1d58584f",
+      "statement_id": "sha256:0d52e6def3f5ae92668cb5805b23c6b99db5cf314e81b888192aa07d7b8061e1",
       "line": 659,
       "signature": "theorem finite_gap_series_critical_pairing (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) {b v : ℝ} (hb : 0 < b) (hcrit : b * v = 1) (d g : ℕ) {depthTail gapTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hgap : (List.ofFn fun i => (p i) ^ 2).Perm (List.replicate (g + 1) v ++ gapTail)) (hdt : ∀ r ∈ depthTail, 0 ≤ r ∧ r < b) (hgt : ∀ r ∈ gapTail, 0 ≤ r ∧ r < v) : let A",
       "axioms": [
@@ -2615,7 +2615,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanTwoGapSplitting.twoGapSplitting_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:3f885a4518123890191030ad4619e7d87683aa5273dd74f908f85aab8b87f1a0",
+      "statement_id": "sha256:1339433c8b689f11085fc1bcacb55cfd76dba0ef24f2131f6c655ba946599b89",
       "line": 317,
       "signature": "theorem twoGapSplitting_critical_limit (m : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) : let C",
       "axioms": [
@@ -35807,6 +35807,19 @@
       "statement_id": "sha256:0c230a6759a124696a2512db419424da8cec03eefde3f5514acdc29e7f51bce3",
       "line": 124,
       "signature": "theorem golden_right_half_strip_implies_rh (hRight : forall rho : Complex, riemannZeta rho = 0 -> (1 : Real) / 2 < rho.re -> rho.re < 1 -> False) : RiemannHypothesis"
+    },
+    "D5/S3/Weil/ZetaExplicit/LandauFixed/Cutoff.actual_fixed_phase_tendsto": {
+      "module": "D5/S3/Weil/ZetaExplicit/LandauFixed/Cutoff",
+      "name": "D5.S3.Weil.ZetaExplicit.LandauFixed.Cutoff.actual_fixed_phase_tendsto",
+      "kind": "theorem",
+      "statement_id": "sha256:ebe487ffccd8d4d96b5c8d786b6357c0f0fa410ef4428cd999bcd50e9effedcc",
+      "line": 89,
+      "signature": "theorem actual_fixed_phase_tendsto {x : ℝ} (hx : 1 < x) : Tendsto (fun H : ℝ => (∑ j ∈ positiveCutoff riemannHypothesis H, (zeroMult j.val : ℂ) * phase (ordinate j) (Real.log x)) / (H : ℂ)) atTop (𝓝 (-(Vertical.realMangoldt x : ℂ) / (2 * (Real.pi : ℂ) * (Real.sqrt x : ℂ))))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Weil/ZetaExplicit/LandauLeftVertical.norm_left_vertical_integral": {
       "module": "D5/S3/Weil/ZetaExplicit/LandauLeftVertical",
