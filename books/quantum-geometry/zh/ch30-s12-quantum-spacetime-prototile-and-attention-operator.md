@@ -101,9 +101,11 @@ $$
 
 若要求 $3^{13}7^7\mid N$，要沿同一方向读多远，探测器才可能第一次报 $1$？两个允许门 $0,21$ 都是 $21$ 的倍数，故任何允许前缀的父址都为 $1\pmod{21}$，下一帧只有门 $20,41,62$ 能通过。第一个通过的词在 $33$ 帧前缀后取门 $41$。它的地址不含因子 $11$，所以据 Hertlein 定理 2，所有合法补零端点仍有严格正余量。另两个末门 $62$ 和 $20$ 分别要等到前缀深度 $34$ 和 $35$ 才首次通过。 [首次通过的整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b4c1f85f39cbe0e4eecb386c33beaf6b86e98e33/experiments/quantum-geometry/replay/robin-blueprint-first-sieve-hits.py) · [Hertlein 的整除界](https://arxiv.org/abs/1612.05186)
 
-固定末门后，哪种制备更容易点击，还取决于探测器接受多大的 Robin 余量。在 $79$ 个允许帧后取门 $62$，恰有 $180$ 个地址 $N$ 通过上述整除筛。它们的父址模 $3^{13}7^7$ 相同，每条射线的唯一最低余量都在 $64N$ 处取得。只接受 $R(64N)<6$ 时，入选的 $33$ 个方向胞都使第二种制备更容易点击。把阈值提高到 $31/5$，偏向第二种制备的胞增至 $34$ 个，但同时多出一个偏向第一种制备的胞。这个胞对两态点击率之差的贡献超过其余入选胞之和的绝对值，第一种制备的总点击率遂更高。 [180 条射线与球胞测量的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9990805cfc55ffecb8544848ba64be96303a2730/experiments/quantum-geometry/replay/robin-gate62-margin-switch.py)
+固定末门后，哪种制备更容易点击，还取决于探测器接受多大的 Robin 余量。在 $79$ 个允许帧后取门 $62$，恰有 $180$ 个地址 $N$ 通过上述整除筛。它们的父址模 $3^{13}7^7$ 相同，每条射线的唯一最低余量都在 $64N$ 处取得。只接受 $R(64N)<6$ 时，入选的 $33$ 个方向胞都使第二种制备更容易点击。把阈值提高到 $31/5$，偏向第二种制备的胞增至 $34$ 个，但同时多出一个偏向第一种制备的胞。这个胞对两态点击率之差的贡献超过其余入选胞之和的绝对值，第一种制备的总点击率遂更高。 [180 条射线与球胞测量的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/711fd75a3ea2fe0e2f9d4e8c810b3a5109d8a1b3/experiments/quantum-geometry/replay/robin-gate62-margin-switch.py)
 
 这个翻转对探测器朝向的容差也可由胞的向量矩求出。例如将原胞三轴依次对准实验室 $Z,X,Y$，取胞坐标为 $\pm(1,-2,0)/3$ 的两种整数制备，探测器沿任意方向转动小于 $14.44^\circ$ 仍保持两次读数偏向相反。 [整数制备与角度界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7441370858)
+
+若每个通过整除筛的词只投一票，给偏向第一种制备的胞记正票，偏向第二种的记负票，则两扇末门还有共同的周期。对任意前缀深度 $t\ge530$，分别在门 $41$、$62$ 计票，两边都恰在 $t\bmod36$ 从 $8$ 到 $25$ 时正票占多数，其余深度均是负票占多数。实际点击概率还取决于每个胞的向量矩。 [36 帧周期与充分起点](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7441586530)
 
 也可以让探测器直接报告整条射线的最低 Robin 余量是否小于 $1$。对上述两种制备，只测正八分球中的方向。若从根胞立刻读一帧，$64$ 个地址中有 $9$ 个通过余量阈值；若先要求一帧取 $0$ 或 $21$、再读一帧，则 $128$ 个地址中有 $6$ 个通过。以概率 $w$ 选择前一种成功样本，其余取后一种，其中 $w\simeq0.1946444880$ 由两次点击率半差恰好抵消确定。擦去所选深度后，两个输入态的单次点击率都约为 $0.07710338$。若两次独立制备共用同一个隐藏深度，正号态与负号态的双击概率却相差约 $-0.0003725270$。等先验时，两次读数相同就猜负号态，不同就猜正号态，成功率约为 $0.5003725270$。 [射线极小值与双击概率的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/e35692fc02dfaaafa66efd54913f860dbead91cd/experiments/quantum-geometry/replay/robin-erased-clock-bit.py)
 
