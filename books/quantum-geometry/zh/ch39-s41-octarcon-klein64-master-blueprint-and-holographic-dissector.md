@@ -460,6 +460,23 @@ $$
 取去点 Klein 瓶的表示 $a^2 b^2\mu_1\mu_2\mu_3\mu_4=1$。将四个周线 $\mu_i$ 都送到 $\mathbb Z/2$ 的非零元，$a,b$ 的像可任取。得到四个连通二重覆盖，补点后每个周线映到 $\mu_i^2$，在纤维上作用为恒等。一次覆盖已因一个锥顶的非平凡半转而失败。这四个覆盖子群在 $S_4$ 中的像都是全群，否则指数二迫使其像为 $A_4$，而覆盖特征与符号特征在周线上取值不同。覆盖也不可定向，因为定向二重覆盖的特征在周线上取零。补点曲面的 Euler 示性数为 $2\chi(K)-4=-4$，故不可定向亏格为六。四个新锥角各为 $6\pi$，面内积分曲率 $8\pi$ 与顶点亏量 $-16\pi$ 合为 $2\pi\chi=-8\pi$。[平坦延拓与最小分支覆盖](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429766986)
 :::
 
+输运会置换同一四面体内的四个顶点。若发送者和接收者只共享这两个四面体的区分，输入所属的四面体仍是一个可测的比特。读出这个比特，要先约定仪器能否回答“无法判定”。
+
+::: {.theorem #thm-klein64-tetrahedron-readout title="读取顶点所属的四面体" status="written-proof" proof="pf-klein64-tetrahedron-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Reading the tetrahedral orbit" request="https://github.com/the-omega-institute/trureturing-requests/issues/1538"}
+给定同一未知立方体顶点的 $n$ 份纯量子比特，仪器要报告三个坐标符号的乘积。取八个顶点中的最坏情形。要求每次有结论时都正确，三份输入的最优有结论概率为零，十二份为 $211/243$。若每次必须报告一个符号，三份和十二份的最优正确率分别为
+$$
+\frac23,\qquad \frac12+\frac{\sqrt{385}+2\sqrt{913}}{162}.
+$$
+:::
+
+::: {.proof #pf-klein64-tetrahedron-readout}
+将仪器在立方体旋转群上平均；交换两四面体的旋转同时交换两个输出标签。这样使八个成功率都等于原平均值，因此求最坏情形可用等先验的两种四面体混态 $\rho_+,\rho_-$。三份时，每个四面体的四个自旋张量幂由 Vandermonde 行列式知线性无关，均张成整个四维对称空间。无误的有结论效应必须在另一个四面体的全部支撑上为零，故效应本身为零。
+
+三份时八个顶点的方向矩直到三阶与均匀球面相同，因而均匀混合是对称空间上的 $I/4$，即 $\rho_++\rho_-=I/2$。一个四面体的四个码字的 Gram 矩阵是 $I+B/(3\sqrt3)$，其中 $B$ 对角为零，非对角为三份重叠的相位。$B^2=3I$，因为每个非对角元的两条中间路径相对于直接边的相位为 $\pm3\pi/2$，互相抵消。故 $\rho_+$ 的特征值为 $1/3,1/6$，各二重。沿 $\rho_+-\rho_-$ 的正负谱作决策，最佳正确率为 $1/2+\|\rho_+-\rho_-\|_1/4=2/3$。
+
+十二份时将四个标签分解为常数方向及其三维正交补。由上述两块物理 Gram 形式，两种输入在这两个可区分扇区的权重都是 $61/243,182/243$。扇区内要区分的是一对等先验的纯态，另有一个与符号无关的重数因子。两对纯态的重叠模分别为 $c_0=192/732=16/61$ 和 $c_1=64/728=8/91$。重叠模为 $c$ 时，无误仪器的两条失败向量须保留该重叠，故平均失败率至少为 $c$；取两条共线失败向量与正交成功标签达界。强制作答时，两个纯态投影之差的非零特征值为 $\pm\sqrt{1-c^2}$，正确率为 $(1+\sqrt{1-c^2})/2$。按两扇区权重求和即得上式。[任意副本数的无误读出](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430139257) · [强制作答的最优率](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430166852)
+:::
+
 这八个线性无关的地址之间仍有非零内积。允许测量回答「无法判定」时，无误识别单个顶点的最优最坏成功率是 $20/27$，无误识别两个独立制备的地址所成的有序对则是 $400/729$。[对偶向量及 Gram 谱](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429121873)
 
 若只指定输出份数 $m=6a+r\ge1$（$0\le r<6$），精确对跖转换的最小输入份数为 $6a+b_r$，其中 $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$。[全部确定性副本转换](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132) 允许报告失败时，任意输入、输出份数的最优成功率见[附录 J.8](appendix-j-s08-heralded-cube-conversions.md)。
