@@ -67,12 +67,12 @@ $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 还须排除同一平方长度的七槽。因 $v_7(4032)=1$，所有 $x_j$ 都被七整除，各 $y_j^2+z_j^2$ 模七都是同一非零值。在 $\mathbb F_{49}=\mathbb F_7[i]$（$i^2=-1$）中将 $y_j+iz_j$ 除以第一项，得到七个范数一元素。两平面行正交且等长，故七个平方的和为零。这些平方均属 $\{1,-1,i,-i\}$。实部和虚部的正负项数差都被七整除，两差若都为零则总项数为偶数。因此七项全相同，第一项使它们都等于一。所有 $(y_j,z_j)$ 模七遂共线，$s_j=-z_1y_j+y_1z_j$ 都被七整除。但 $\sum s_j^2=(n/3)(y_1^2+z_1^2)$ 的七进赋值为一，矛盾。[固定范数壳的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426771064)
 :::
 
-### 同一范数的七列在每个完备化上都能实现吗？
+### 哪些平方长允许七槽框架在每个完备化上存在？
 
-平方长 $4032$ 的七列已经在七进处受阻。把平方长换为 $4827$，仍固定度量 $Q=\operatorname{diag}(1,7,7)$，所有完备化都允许同一组方程有解。记 $V_n$ 为七列 $U=(u_1,\ldots,u_7)$ 满足 $u_i^{\mathsf T}Q u_i=n$ 及 $UU^{\mathsf T}=(7n/3)Q^{-1}$ 所成的空间。
+平方长 $4032$ 的七列已经在七进处受阻。固定度量 $Q=\operatorname{diag}(1,7,7)$ 后，可行平方长由两个有限素处与实处符号决定。记 $V_n$ 为七列 $U=(u_1,\ldots,u_7)$ 满足 $u_i^{\mathsf T}Q u_i=n$ 及 $UU^{\mathsf T}=(7n/3)Q^{-1}$ 所成的空间。
 
-::: {.proposition #prop-seven-slot-adelic-shell title="固定七槽范数壳的阿代尔点" status="written-proof" proof="pf-seven-slot-adelic-shell" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426927515" request="https://github.com/the-omega-institute/trureturing-requests/issues/1509"}
-每个素数 $p\ge17$ 和每个 $n\in\mathbb Q_p^\times$ 都有 $V_n(\mathbb Q_p)\ne\varnothing$。对 $n=4827$，实处和其余六个素处也都有解，且对所有充分大的 $p$ 均有 $V_{4827}(\mathbb Z_p)\ne\varnothing$。因此 $V_{4827}(\mathbb A_{\mathbb Q})\ne\varnothing$。
+::: {.proposition #prop-seven-slot-adelic-shell title="七槽范数壳的局部平方类" status="written-proof" proof="pf-seven-slot-adelic-shell" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7427191735" request="https://github.com/the-omega-institute/trureturing-requests/issues/1509"}
+对于 $n\in\mathbb Q^\times$，$V_n$ 有阿代尔点当且仅当 $n>0$、$n/3$ 在 $\mathbb Q_2$ 中为平方且 $n$ 在 $\mathbb Q_7$ 中为平方。每个其他素数 $p$ 处的非零 $p$ 进范数全都可实现。满足这些有理局部条件的最小正整数为 $11$，最小的三的正倍数为 $51$。
 :::
 
 ::: {.proof #pf-seven-slot-adelic-shell}
@@ -80,9 +80,15 @@ $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 
 该零范数解是光滑初值。列长及行 Gram 方程间的微分关系可写成 $(B+c_iQ)u_i=0$，其中 $B$ 对称。因此 $Q^{-1}B$ 的特征线包含七个圆锥点。任三点的代表构成一组基，第四个代表在该基下各坐标非零，故 $Q^{-1}B$ 为标量。唯一关系来自取迹，删去一个冗余方程后雅可比秩为十二。对指定 $n$，取 $k\ge0$ 使 $n'=p^{2k}n\in p\mathbb Z_p$，以同一初值用多元 Hensel 引理提升到 $V_{n'}(\mathbb Z_p)$，将各列除以 $p^k$ 即可。
 
-在 $p=2,3,5,11,13$，$1609$ 都是局部平方，故对 $4827=3\cdot1609$ 只需实现平方长三。两组三角形的局部构造在三元型 $\langle1,A,3A\rangle$ 上给出七个单位紧列，其中在 $2,11,13$ 处取 $A=1$，在 $3,5$ 处分别取 $105/169,21/25$。这些型与 $Q/3$ 的行列式平方类都是三。两型在五处都各向同性，故由双曲平面分解等距。七进处 $4827\equiv4\pmod7$，将平方长一的局部解作共同缩放。实处用三个正交基向量与四个正四面体顶点。[两组局部三角形](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-seven-slot-hasse) · [七进单位解](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426828451)
+对 $p=3,11$，可直接在特征零的局部域取六个互异的圆锥参数，使五个权 $c/F'(t_i)$ 为平方，第六个是两项非零平方之和，故总共得到七列。对 $p=5,13$，取三条不同零线上的代表 $v_j$，每条放入 $v_j,\sqrt{-1}\,v_j$ 两列使行 Gram 为零。自伴算子若保持这三条线，由于任两条的内积非零，它在三条上的特征值相等。六列的约束因此只有迹关系。另取范数为 $n$ 的第七列，将其缩到充分小，用局部反函数定理调节前六列的范数与行 Gram，再撤销缩放。这便覆盖了七以外的所有奇素数。[四个小奇素数的节点与权](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427010881)
+
+七进处整体缩放至整且本原。若 $v_7(n)=1$，前述七槽在 $\mathbb F_{49}$ 内的计数与行二阶矩矛盾。若 $7\mid x_i$ 且 $49\mid n$，由 $-1$ 模七非平方得每列也有 $7\mid y_i,z_i$。故本原解的范数为单位，由 $n\equiv x_i^2\pmod7$ 得它是七进平方。反过来，平方长一的光滑解可缩放到任意非零平方。[七进单位解](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7426828451)
+
+二进处令 $P$ 为七槽投影，$d=3/7$。在其像空间取饱和行格 $L$。该格的 Smith 因子给 $2P$ 整，且 $P$ 的分母恰为二。若 $P$ 整，$E=I-P$ 模二的每行重量必为四。其补图邻接矩阵 $J+I+E\bmod2$ 二正则且幂等，因而每个圈只能是三角形，与七个顶点矛盾。模二的 $2P$ 的各行则生成二维二元线性码，三个非零码字各有四个非零坐标；任取两基字，$10,01,11$ 各出现两次，$00$ 恰有一次。[Smith 因子与分母上界](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427090089)
+
+令 $j$ 为 $00$ 所在的槽。$w=Pe_j$ 整、$w\cdot w=d$，故 $L=\mathbb Z_2w\perp N$，而 $N$ 中的向量第 $j$ 坐标为零。$N$ 的 Gram 为 $2H$，其中 $H$ 是偶幺模二元型。把 $L$ 上的点积乘 $1/d$ 得到 $Q/n$，故 $n$ 的平方类为 $\det H$，其模八为三或七。若为七，$H$ 分裂，于是 $N$ 有各向同性整基 $u,v$，且 $u\cdot v=2b$、$b$ 为单位。投影的对角等式给 $u_i v_i=bd(1-(w_i/d)^2)$。每个 $i\ne j$ 若 $u_i$ 偶，则 $v_i$ 奇，由此式得 $w_i/d$ 奇，再得 $8\mid u_i$。由于 $u_j=0$ 而 $u$ 有四个奇坐标，$u\cdot u\equiv4\pmod8$，矛盾。故只许三的平方类。范数三的二进解由两组三角形给出，其单位度量 $\langle1,1,3\rangle$ 与 $Q/3$ 都各向同性且行列式平方类相同。实处正定性迫 $n>0$，这时三个正交基向量与四个正四面体顶点给出实解。[二进平方类的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427191735) · [局部三角形](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-seven-slot-hasse)
 
 要在几乎所有素处取得整点，引入齐次坐标 $h$，将固定右端都乘 $h^2$。在 $\mathbb P^{21}$ 内，上述 $h=0$ 的光滑有理点确定唯一一个定义在 $\mathbb F_p$ 上的九维几何不可约分支。十二个方程在此处对 $h$ 的导数都为零，因而存在 $dh\ne0$ 的切向量，此分支伸入 $h\ne0$ 处。删去 $h=0$ 与一个在初值非零的十二阶雅可比子式的零集，只去掉有界次数、至多八维的集合。Lang–Weil 估计给整支 $p^9+O(p^{17/2})$ 个点，删去的点为 $O(p^8)$，常数与 $p$ 无关。于是充分大的 $p$ 都在 $h=1$ 图上留下光滑点，再提升即得整点。[Lang–Weil 定理](https://doi.org/10.2307/2372655)
 :::
 
-平方长 $4827$ 的壳是否含有有理点，以及 Brauer–Manin 条件是否排除有理点，仍待判定。允许平方长度变化时，唯一仍待判定的槽数是七。该情形的有理解决定半保留率实分支中拥有有理代表的个数。[实分支与有理代表的计数](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-half-retention-field)
+在正整数中，允许的二进平方类密度为 $1/6$，七进平方类密度为 $7/16$。中国剩余定理给出两条件同时成立的密度 $7/96$。平方长 $11,51,4827$ 均通过判据。这些壳上的有理点与 Brauer–Manin 障碍仍待判定。允许平方长度变化时，唯一仍待判定的槽数是七。该情形的有理解决定半保留率实分支中拥有有理代表的个数。[实分支与有理代表的计数](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-half-retention-field)
