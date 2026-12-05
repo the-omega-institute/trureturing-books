@@ -73,6 +73,24 @@ $$q=1+(1-2p)u-p(1-p)u^2.$$
 
 后两列同取较大数，当且仅当七槽秩三有理等对角投影存在。$8/13$ 有两个不同的高根重数比例 $3/7,4/7$；$97/195$ 则有 $3/7$ 的两个不同谱隙。两种情形均多出 $2\cdot8\cdot2=32$ 个分支。
 
+### 哪些固定帧能给出有理的地址概率？
+
+保留率 $c$ 可以是任意实数 $0<c<1$。对固定帧 $R$，记捏合后的矩阵为 $S=D_cR$，$\tau=\operatorname{tr}(S^2)$。读数是有序地址的概率 $Y_{ij}=S_{ij}^2/\tau$。例如四个活跃槽取秩一投影 $P=J_4/4$（$J_4$ 为全一矩阵），其余四槽为空。在 $c=11/(16+4\sqrt2)$ 时，下述谱隙取 $v=\sqrt2$。四个对角地址各占 $2/11$，十二个非对角地址各占 $1/44$，其余地址概率为零。这张表全为有理数，而 $(c^{-1}-1)^2$ 无理，前面的保留率判据排除了此强度的所有有理相干固定帧。
+
+::: {.proposition #prop-klein64-rational-address-law title="带标号实固定分支上的有理地址律" status="written-proof" proof="pf-klein64-rational-address-law" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7427731551" request="https://github.com/the-omega-institute/trureturing-requests/issues/1517"}
+在每个最大非平谱等布居组上，写 $m$ 为槽数，$\delta>0$ 为各槽的布居，$P$ 为高谱投影，$p=\operatorname{rank}(P)/m$。以捏合后的谱隙 $v$ 为参数，则
+$$S_{\rm group}/\delta=I+v(P-pI),\qquad 0<v<1/p,\qquad c=\frac{1+p(1-p)v^2}{2+(1-2p)v}.$$
+一个带标号的实固定分支中存在 $64$ 项均为有理数的地址表，当且仅当每个这样的组都有 $v^2\in\mathbb Q$。
+:::
+
+::: {.proof #pf-klein64-rational-address-law}
+置 $K=v(P-pI)$、$B=p(1-p)v^2$。因 $P$ 为等对角投影，有 $K_{ii}=0$、$K^2=(1-2p)vK+BI$。固定条件 $R=S^2/\tau$ 的对角项给出 $\tau=\delta(1+B)$，整块因而满足 $(I+K)^2=(1+B)(I+K/c)$。比较 $K$ 的系数即得参数式，且 $c-pv=(1-pv)^2/[2+(1-2p)v]>0$ 保证逆捏合后的块为正。若概率表有理，行和 $\sum_jY_{ij}=R_{ii}=\delta$ 与对角地址 $Y_{ii}=\delta^2/\tau$ 给出有理的 $\delta,\tau$。于是 $B=\tau/\delta-1$ 以及 $v^2$ 都有理。
+
+反之，每个投影分支都可以使 $P_{ij}^2$ 全有理。秩一与余秩一时所有符号选择皆可。其余类型取下列单位紧标架的 Gram 矩阵乘以 $p$，并按需取补。平面偶数槽用重复标准基，奇数槽用一组正三角形再添若干组标准基，将第一个顶点置于第一坐标轴。七槽秩三用标准正交基和一个单位正四面体，其顶点的三个坐标均为 $\pm1/\sqrt3$。平衡型可用两组标准正交基，八槽秩三可选八阶 Walsh 矩阵中的三行构造投影。这些 Gram 元的平方全有理，所列高秩、非余秩一的投影空间各自道路连通。若 $v^2$ 有理，则每组按迹归一的块有捏合纯度 $(1+B)/m$，且其捏合矩阵的每个元素平方均为有理数。按各组捏合纯度的倒数分配质量并归一，所得 $\tau$ 与各地址概率均有理。平谱组在此取 $B=0$。[完整推导与投影见证](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427731551)
+:::
+
+半保留率的非零谱隙都是有理数，故 $50\,609$ 个实分支全都有有理读出。在 $c=97/195$ 时，逐一代入 $2\le m\le8$ 与 $1\le k<m$，只有 $(m,k)=(7,3)$ 通过平方谱隙检验，两个根为 $7/45$ 与 $7/52$。选择七槽支撑有八种方法，余槽可取空或平谱，于是恰有 $32$ 个相干分支和 $255$ 个对角分支有有理地址律。正交基与四面体之间的投影元绝对值为 $3/(7\sqrt3)$，已足以在这 $32$ 个分支上实现有理读出。分支中能否选到有理固定帧仍取决于七槽有理投影。
+
 ## 七槽秩三的对称限制
 
 ::: {.proposition #prop-klein64-seven-slot-hasse title="七槽秩三的三循环固定层" status="written-proof" proof="pf-klein64-seven-slot-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7424813453" request="https://github.com/the-omega-institute/trureturing-requests/issues/1483"}
