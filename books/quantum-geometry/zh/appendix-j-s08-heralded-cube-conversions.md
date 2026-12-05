@@ -219,6 +219,51 @@ $$
 $$C-4W\le895/47529.$$
 正确率 $C\ge1/40$ 且误报率 $W\le1/650$ 即可见证八比特真正多体纠缠。求二分可分态的最优得分还需要在所有二分切分上优化。[舒尔补证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431961001) · [独立正性证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431979613)
 
+### 能否同时优化参考态和探测器？
+
+::: {.theorem #thm-klein64-gram-detector title="参考态与探测器的联合优化" status="written-proof" proof="pf-klein64-gram-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Joint optimization of the reference and detector" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+从立方体八个顶点中均匀选择一个，将其七份信号与八个参考量子比特一起作同一未知旋转。固定参考的一个二分、小块的纯态及大块最高自旋的一条磁量子态直线。在每个顶点的正确率均达到给定值的条件下，同一个半定规划可在大块所有其余允许的纯态和所有旋转不变探测器上求得最小无条件平均误报率。对 $7|1$ 划分，每个报告矩阵的阶至多为 26。存在一个 $6|2$ 纯乘积参考态，只在两个总自旋扇区报告，使各顶点正确率恰为 $1/40$，平均误报率小于 $0.002291$。
+:::
+
+::: {.proof #pf-klein64-gram-detector}
+把大块的 $b$ 个量子比特分解为 $\bigoplus_j V_j\otimes M_j$。自旋 $j=b/2-k$ 的重数是 $(2j+1)\binom bk/(b-k+1)$，当 $k\ge1$ 时至少为 $2j+1$。在每个较低自旋中取标准向量 $\sum_m|jm\rangle|\overline{jm}\rangle$，在最高自旋取所固定直线上的单位向量。于每个分量的重数空间作用映射 $L_j$，即可得到所有允许的纯态。其 Gram 矩阵 $X_j=L_j^*L_j$ 可取遍满足 $\sum_j\operatorname{tr}X_j=1$ 的半正定矩阵组，最高自旋对应一个标量。
+
+将标准向量的相干直和与固定小块、顶点 $i$ 的信号耦合。在每个总自旋 $K$ 中对磁量子数取偏迹，得到重数空间上的半正定矩阵 $A_{Ki}$。令 $B_{Ki}=\sum_{v\ne i}A_{Kv}/8$。重数映射 $L_K$ 沿各条耦合路径取原映射的直和，在小块的重数指标上取恒等。对物理效应 $E_{Ki}$ 置 $T_{Ki}=L_K^*E_{Ki}L_K$。若所需正确率为 $c$，规划为
+$$
+\min\sum_{K,i}\operatorname{tr}(B_{Ki}T_{Ki}),\qquad
+T_{Ki}\succeq0,\quad\sum_iT_{Ki}\preceq L_K^*L_K,\quad
+\sum_K\operatorname{tr}(A_{Ki}T_{Ki})\ge c.
+$$
+右端上界以 $X_j$ 的副本为对角块，因此各约束都是线性矩阵不等式。反过来，分解 $X_j$，用 $L_K$ 的伪逆在其像空间上实现这些效应，剩余概率归入弃答。若小块只有一个量子比特，维数 $2,4,6,1$ 各自至多贡献两条耦合路径，即得阶数上界。[原始与对偶规划](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434186977)
+
+在六加二构造中，双比特块在耦合基下取 $(\sqrt6|0,0\rangle+\sqrt{19}|1,0\rangle)/5$。独立的六比特块使用自旋二及自旋三的一条直线，两个 Gram 矩阵的迹分别为 $0.5245$ 和 $0.4755$。只在 $K=1/2,3/2$ 时报告。绕立方体一条顶点轴旋转 $120^\circ$ 即生成两个三点环上的各项报告。证书给出的整数列经有理数正主元消元，满足全部 Gram 上界。直接收缩得到 64 个条件报告概率，每个原始正确率 $C_i$ 都大于 $0.0250748$。以概率 $1/(40C_i)$ 保留报告 $i$，可得到要求的八个正确率及 $W=0.00229026723536842359\ldots$。二分可分参考态上的全局最优值仍待求出。[构造与证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434297846)
+:::
+
+### 允许读出器知道制备分支时，误报能降到多少？
+
+::: {.theorem #thm-klein64-biseparable-error-floor title="任意二可分参考态的误报下界" status="written-proof" proof="pf-klein64-biseparable-error-floor" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434612839" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+发送者均匀选择一个立方体顶点，制备七份相同的信号。独立的八比特参考态可沿任一非平凡二分割制备为乘积态，也可将这些制备混合。两个寄存器经历同一未知转动。即使读出器知道选中了哪个制备分支，正确、错误报告占全部试验的比例 $C,W$ 仍满足
+$$
+C\le0.0249+10^{15}W .
+$$
+因而每个顶点的正确率均至少为 $1/40$ 时，$W\ge10^{-19}$。零误报时有更强的上界 $C\le2/81$。
+:::
+
+::: {.proof #pf-klein64-biseparable-error-floor}
+先固定一个纯乘积分支及其读出器。七份信号的八个向量 $u_i$ 构成基，单位互易协向量满足 $f_i^*u_j=\sqrt g\,\delta_{ij}$，其中 $g=280/369$。一次报告 $i$ 的测量行与参考态收缩，得到映射 $A$，其输出自旋为 $J$。置 $h=Au_i/\sqrt g$ 和 $E=A-h f_i^*$。用互易基展开，得到所有行的误差平方和 $\sum\|E\|_{HS}^2\le56W/g\le e^2$，其中 $e=10\sqrt W$，而 $C=(g/8)\sum\|h\|^2$。参考态的自旋至多为四。对 $J>1/2$，$A$ 的最高自旋投影为零，$h f_i^*$ 在该投影上的范数平方却至少为 $\|h\|^2/\binom{2J+7}{7}$。这是两个对称张量作完全对称化的下界。因此高自旋行对 $\sum\|h\|^2$ 的贡献至多为 $10^6 e^2$。
+
+只看 $J=1/2$。所有实际测量行的自旋四投影都沿参考态的同一条线 $z$，其范数平方和至多为 $2p_4/9$，其中 $p_4$ 是参考态的自旋四权重。设 $s_i$ 为其余七个顶点旋量的归一化对称积。映射 $M_i h=\Pi_4(h\otimes s_i)$ 的两个奇异值平方为 $t=21/82$ 和 $285/328$。若报告 $i$ 的这些行满足 $\sum\|h\|^2\ge1/80$，称该标签活跃。其输出只有两维，适当混合测量行，可取到范数至少为 $1/\sqrt{160}$ 的一列。于是 $z$ 到 $M_i$ 像空间的角度正弦至多为 $2\sqrt{160}\,e$。
+
+两个不同标签活跃时，它们对应的七次式合起来在所有八个顶点都给出一个零点。八次式在这八点取值的共同核是立方体八次式 $o$ 的直线。将每个七次互易式乘以在相应顶点取值为一的单位线性式，可得范数至多为 $1/\sqrt g$ 的八次插值式。因此 $z$ 到 $o$ 的角度正弦至多为 $16\sqrt{160/g}\,e$。当 $W\le10^{-15}$ 时，此值小于 $10^{-4}$。在每个理想根周围取弦距离半径 $10^{-4}$ 的圆盘，Rouché 定理给出每盘恰有一个扰动根。两个局域因子因而选出标号的一个二分割。对较小块大小 $1,2,3,4$，理想最高自旋权重的最大值依次为 $21/82,12/41,1/6,3/10$。乘积态的迹距离对这四个上界的改变量依次至多为 $10^{-4}$ 的 $83,54,29,24$ 倍。故 $p_4\le0.3024$，再由 $\|M_i h\|\ge\sqrt t\|h\|$ 得
+$$
+C\le\frac g8\left[\frac{(\sqrt{2(0.3024)/9}+e)^2}{t}+10^6e^2\right]<0.0249 .
+$$
+[根的分离与分割权重](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434589209)
+
+至多一个标签活跃时，对贡献最大的标签，$M_i$ 的伪逆范数小于二。将 $M_i h$ 投到 $z$ 再取伪逆，可把这些列逼近为秩一矩阵，残差范数至多为 $2e$。混合各行后只需估计一列。Clebsch–Gordan 归一化及行范数约束给出 $\sqrt{7/2}\|\Pi_3 A\|+\sqrt{9/2}\|\Pi_4 A\|\le1$。对 $h f_i^*$，同一加权和至少为 $5\|h\|/2$，故该列的 $\|h\|\le(1+3e)/(5/2)$。其余七个标签各贡献至多 $1/80$。代入 $C$ 仍小于 $0.0249$。若 $W>10^{-15}$，用 $C\le1$ 即得所述不等式。该不等式对分支取平均后仍成立。$W=0$ 时，两个非零标签使 $z=o$，故可将上式中的 $0.3024$ 换成 $3/10$，得到 $2/81$。只有一个非零标签时，其上界更低。[完整行估计与有理数计算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434612839)
+:::
+
+
 ## 允许任意旋转不变探测器时，误报能降到多少？
 
 ::: {.theorem #thm-klein64-biseparable-detector title="任意旋转不变探测器的顶点误报界" status="written-proof" proof="pf-klein64-biseparable-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Error bounds over all invariant vertex detectors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
@@ -238,4 +283,39 @@ $$
 再将极化载体与第八比特耦合。总自旋 $3/2$ 时只报告上半球四点，$1/2$ 时只报告下半球四点。令 $d=1/\sqrt3$，各分支在本侧和对侧输入上的概率 $(a,b)$ 依次为 $((2+d)/3,(2-d)/3)$ 和 $((1+d)/3,(1-d)/3)$。设 $X=\sum_{v\text{ 在本侧}}f_vf_v^*$，其谱为 $1,1,(1+d)/2,(1-d)/2,0,0$。这个谱可由半球四阶 Gram 矩阵的迹 $3$、平方的迹 $8/3$ 以及至多二秩的单位阵差读出。取 $R=bI+(a-b)X$ 和 $D=\operatorname{tr}(XR^{-1})/4$。面轴四分之一转动保证本侧各 $f_v^*R^{-1}f_v=D$。给顶点 $v$ 的测量效应取为 $R^{-1}f_v f_v^*R^{-1}/(40gaD^2)$，剩余效应归放弃。对 $X$ 的六个特征值 $\xi$ 代入 $\xi/[40gaD^2(b+(a-b)\xi)^2]$，两分支的效应和范数分别小于 $0.574$ 和 $0.963$，因此测量可实现。
 
 每个输入的正确率恰为 $1/40$。对八个输入求和时，顶点 $v$ 的总报告率为 $1/(40aD)$。两分支的 $D$ 分别为 $927/770-243\sqrt3/1540$ 和 $99/32-27\sqrt3/32$，代入 $W=\tfrac1{80}\sum(1/(aD)-1)$ 即得右端。[半球测量与精确上界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432952930)
+:::
+
+::: {.theorem #thm-klein64-six-two-detector title="固定六加二参考态时的双向误报界" status="written-proof" proof="pf-klein64-six-two-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Two-sided detector bounds for a fixed six-plus-two reference" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+把一对相反顶点分给两个参考端口，其余六个顶点分给另一块。在每个大小为 $m$ 的块上，对相应顶点自旋态的有序乘积施加 $3P_{m/2}+P_{m/2-1}$ 并归一化，取两块的乘积作为固定参考态。在前述七信号模型中，要求每个顶点的正确率 $C_i\ge1/40$，则这枚参考态在所有旋转不变测量上的最小每次误报概率满足
+$$
+0.0020211300<\tau_{6|2}^{\rm fixed}(1/40)<0.002743353745.
+$$
+允许优化所有二分可分参考态时，右端仍是可达误报率的上界。
+:::
+
+::: {.proof #pf-klein64-six-two-detector}
+将那对相反顶点取为 $(1,0),(0,1)$。其余六个自旋态为 $(\sqrt{2/3},\omega^s/\sqrt3)$ 与 $(1/\sqrt3,-\sqrt{2/3}\,\omega^s)$，其中 $\omega=e^{2\pi i/3}$，$s=0,1,2$。在总自旋 $J=n/2$ 上，令 $V_i$ 为顶点 $i$ 的信号与参考态的联合系数矩阵，行标记重数，列按磁量子数递减排列。旋转不变测量在重数空间上看到 $\sigma_i=V_iV_i^*$，其迹包含进入此扇区的概率。下文的 $S=\sum_i\sigma_i$ 在每个扇区分别计算。
+
+在 $J=1/2$ 上采用这枚参考态已有的零错读出，把各正确率以独立舍弃调至 $p=4/397$。在 $n=3,5$ 上分别分配正确概率 $c_3=9/1000$、$c_5=1/40-p-c_3$。取 $q_i=\psi_i^{\otimes n}$ 在归一化 Dicke 基下的坐标，定义
+$$
+z_i=(S+I/1024)^{-1}V_i\overline{q_i},\qquad
+d_i=z_i^*\sigma_i z_i,\qquad E_i=c_n z_i z_i^*/d_i .
+$$
+于是 $\operatorname{tr}(E_i\sigma_i)=c_n$。令 $Z$ 以 $z_i$ 为列。对 $\operatorname{diag}(d_i/c_n)-Z^*Z$ 作区间 $LDL^*$ 消元，两扇区的最小主元分别超过 $14,84$，故各自剩有正的弃权效应。两个扇区每次尝试的平均误报分别介于 $0.00159432524338$ 与 $0.00159432524340$、$0.00114902850104$ 与 $0.00114902850106$ 之间。其余扇区均弃权，每个顶点的总正确率恰为 $1/40$。[零错读出](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431466918)
+
+下界同时约束这枚参考态上的每一种读出。取 $t=23/4$ 和 $\epsilon=10^{-7}$，在 $n=1$ 取 $A$ 的列为 $V_i\overline{\psi_i}$，$e=(1,\ldots,1)/\sqrt8$。令 $Y_1=\epsilon I+(59/50)A(I-ee^*)A^*$，其余扇区令 $Y_n=\epsilon I$。对每个顶点及八个扇区，区间消元给出 $Y_n+tS-(1+t)\sigma_i\succ0$。分别乘报告该顶点的正效应并取迹求和，由每个扇区的效应和至多为 $I$，得到 $C-tW\le\sum_n\operatorname{tr}(Y_n)/8$，其中 $C=\sum_i C_i/8$。代入 $C\ge1/40$ 得 $W\ge0.00202113002409\ldots$。核验程序将八个参考自旋依次与信号自旋 $7/2$ 耦合，使用 256 位球区间复算两个效应和与全部 64 个对偶不等式。[双向证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434231439) · [固定版本核验程序](https://github.com/the-omega-institute/trureturing-experiments/tree/52d0e3a162da10b722d4c22023f9124fd03e7a92/experiments/octarcon-six-two-vertex-detector)
+:::
+
+::: {.corollary #cor-klein64-reference-score-fidelity title="参考态制备误差下的误报下界" status="written-proof" proof="pf-klein64-reference-score-fidelity" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434460848" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+以刚才六加二分块的纯参考态 $|r\rangle$ 为制备目标。实际八比特参考态 $\rho$ 与顶点标签独立，记保真度平方为 $F=\langle r|\rho|r\rangle$。在七份信号、均匀顶点先验和共同未知转动下，若每个顶点的正确报告率至少为 $1/40$，则 $F\ge0.9999$ 时，每种转动不变读出器的平均误报率都大于 $0.0011011$。要做到零误报，必须有 $F\le206713175623/207000000000$。实际参考态可以是混态，也可以跨此分割纠缠。
+:::
+
+::: {.proof #pf-klein64-reference-score-fidelity}
+按正确、错误、弃答的顺序，给三个结果赋分 $h=(1,-t,0)$，其中 $t=23/4$。固定同一读出器，记目标参考态上的结果分布为 $q$，实际参考态上的分布为 $p=(C,W,1-C-W)$。上面的对偶证书给出 $q\cdot h\le b=5351401/400000000$。用同一均匀先验制备信号、读出并按真实标签计分，便得到参考态上的三结果测量。测量后的经典保真度满足 $F\le(\sum_k\sqrt{p_kq_k})^2$。具体地，取内积为 $\sqrt F$ 的两个纯化，把每个测量效应的正平方根分别作用到两边，再用柯西–施瓦茨不等式并求和。
+
+取 $0<\lambda<1/(t+b)$，令 $D_k=1+\lambda(h_k-b)$。由 $\sum q_kD_k\le1$，加权柯西–施瓦茨不等式给出 $F\le\sum p_k/D_k$。记 $c=1/40$，用 $C\ge c$ 及 $D_C>D_A>D_W$ 得
+$$
+W\ge\frac{F-c/D_C-(1-c)/D_A}{1/D_W-1/D_A}.
+$$
+代入 $\lambda=7/200$ 与 $F=0.9999$，右边为 $0.00110110329\ldots$。取 $W=0$ 并令 $\lambda$ 趋于上端点，得到 $F\le(t+b)[c/(1+t)+(1-c)/t]$。这给出陈述中的分数。只使用这条标称得分不等式时，三个结果的经典分布可以取到该端点。物理参考态与读出器能否取到它仍待确定。[端点等号的分布与其他保真度](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434460848)
 :::

@@ -371,3 +371,48 @@ $$
 An isometric gate preserves the preparation cap. The Hopf map sends that cap onto the angular cap of radius $2\delta$ about the intended Hopf direction. A shortest rotation of the Hopf direction lifts to a quaternion of half the angle, giving every point of the cap. Because the intended vector is a signed coordinate axis, the largest coordinate deviation is $\max(\sin(2\delta),1-\cos(2\delta))=B_H$.
 
 Independent orthogonal changes of the left and right quaternion axes conjugate the bilateral gate to $q\mapsto u q\bar u$ for $u=\cos(\pi/3)+\mathbf i\sin(\pi/3)$. Its symmetric part is $1$ on the fixed plane and $-1/2$ on its perpendicular plane. If $\phi$ is the angle to the fixed plane then $C=-1/2+(3/2)\cos^2\phi$. Under a reset error $\phi$ varies over the interval of radius $\delta$ intersected with $[0,\pi/2]$, with each endpoint realized along a meridian. At the four native overlaps, the largest deviation is attained from $C=0$ upwards or $C=1/2$ downwards. These changes equal $B_C$. The two outer native overlaps have deviation $(3/2)\sin^2\delta\le B_C$, and deviations in the other direction from the middle overlaps are smaller. The function $T(\phi)=2\arcsin(\sqrt3\sin\phi/2)/v$ is increasing and concave on the latitude interval. Thus its maximum change is $T(\delta)-T(0)$, attained by perturbing a fixed-plane reset. Adding the preparation biases to the respective instrument errors gives sufficient conditions for the query counts in the table. A joint error analysis can use the correlation between the coordinate biases.
+
+### Exact reset radius for the inverse native pair {#ou-native-inverse-pair-exact-reset-radius}
+
+With exact directed Hopf and exact actual-input clock measurements, the least reset radius at which the inverse gates $1,62$ can match every native query is
+$$
+ \delta_* = \arccos\sqrt{\frac14+\frac{\sqrt2}{8}+\frac{\sqrt3+\sqrt6}{12}}
+ \simeq 0.493930529.
+$$
+Below this radius, the intended reset $1$ separates the pair in one query. At the threshold the two gates can give a common report at all twelve native resets, so repeated or adaptive queries cannot separate them. The same result holds for overlap and round time because the latter is strictly monotone in the former.
+
+Write $G$ for gate $1$. The signed rotors have cube $-1$, so $G^3=I$ and gate $62$ is $G^{-1}$. Their overlap form is the same quadratic $q^{\mathsf T}Aq$, where $A=(G+G^{-1})/2$. It can equally be evaluated at the actual endpoint because $A$ commutes with both actions. Fix a common reported Hopf direction $h$. The endpoints then lie on the unit circle in the plane $hp=p\mathbf i$, with orthogonal projector $P=(I-L_hR_{\mathbf i})/2$. Let $v_1,v_2$ be the projections of the two intended endpoints onto this plane. Let $B=PAP-\operatorname{tr}(PAP)P/2$ be the centered form on the plane. If $B$ is nonzero, $S=B/\sqrt{\operatorname{tr}(B^2)/2}$ is a reflection. Equal clocks require the second actual endpoint to equal $Tp$ when the first is $p$, for $T\in\{I,-I,S,-S\}$ on the plane. This follows by choosing a principal-axis basis and equating the squared coordinate along one axis. For each choice of $T$, the largest possible smaller inner product with the two intended endpoints is the distance from the origin to $[v_1,Tv_2]$. The direction of a closest point of the segment attains this distance by the projection inequality, and evaluating the inner product at that point bounds every unit direction. If the segment contains the origin, a perpendicular unit direction has minimum inner product zero. When $B=0$ both endpoints can independently maximize their respective inner products, giving $\min(\|v_1\|,\|v_2\|)$.
+
+At each native reset the two intended Hopf directions are orthogonal. At their normalized midpoint the two angular caps of radius $\pi/4$ touch. The minimum-distance lifts of this midpoint from the two intended endpoints are unique. To see this, rotate an intended endpoint horizontally to the midpoint, at displacement $\pi/8$. All other lifts differ by right multiplication by $\exp(\mathbf i t)$, and their inner product with the intended endpoint is $\cos(\pi/8)\cos t$. Exact Hamilton multiplication at the twelve resets gives equal clocks at six of these tangent pairs. At the other six, the midpoint fiber is nonconstant and the projected endpoints satisfy
+$$
+ \|v_1\|^2=\|v_2\|^2=\tfrac12+\tfrac{\sqrt2}{4},
+ \qquad v_1\cdot S v_2=\tfrac{\sqrt3+\sqrt6}{6}.
+$$
+The normalized sum of $v_1$ and $S v_2$ gives the first endpoint, and its reflection the second. Both inner products with the intended endpoints are $\cos\delta_*$. The six earlier tangent witnesses and these six reflected pairs give legal common reports at every reset.
+
+For sharpness use the intended reset $1$. Its midpoint direction is $(-\mathbf j+\mathbf k)/\sqrt2$. Write $h=(x,(z-r)/\sqrt2,(z+r)/\sqrt2)$ and put $a=(x+\sqrt2z)/\sqrt3$, $b=(z-\sqrt2x)/\sqrt3$. The exact polynomial identities on the unit sphere are
+$$
+ \|v_1\|^2+\|v_2\|^2=1+r/\sqrt2,
+ \quad \operatorname{tr}(B^2)/2=3(1-a^2)/8,
+ \quad v_1\cdot Bv_2=\bigl[2(r^2+b^2)+\sqrt2(r-ab)\bigr]/8.
+$$
+For $a^2<1$, Cauchy–Schwarz and $r^2+b^2=1-a^2$ give
+$$
+ |v_1\cdot S v_2|\le\frac{2\sqrt{1-a^2}+\sqrt2\sqrt{1+a^2}}{\sqrt{24}}
+ \le\frac{2+\sqrt2}{\sqrt{24}}.
+$$
+The last step uses $\sqrt{1+t}\le1+t/2$ with $t=\pm a^2$. For either reflection sign the segment distance is bounded above by the norm of its midpoint. The norm-sum identity and the cross term bound give the asserted maximum $\cos\delta_*$. If $a^2=1$, then $r=0$ and the constant fiber yields squared score at most $1/2$. The equal-endpoint and antipodal alternatives require at least $\pi/6$ and $\pi/3$, respectively, by the distances of the intended endpoints. Since $\delta_*<\pi/6$, the reflected midpoint witnesses are sharp.
+
+The same polynomial identities hold at all six separating resets. Take $r$ along the normalized sum of the two intended Hopf directions, $z$ along their normalized difference, and $x$ along their cross product. Reverse the transverse axis at indices $1,6,10$. The replay verifies the identities in each chart by reduction modulo $x^2+r^2+z^2-1$. Thus each of these resets gives the same global bound for identical actual Hopf directions.
+
+The same threshold holds with arbitrary reporting error in one specified Hopf coordinate when the other two coordinates and the clock are exact. Two unit vectors agreeing on the two exact coordinates are either identical or related by changing the sign of the third. Identical directions give the preceding problem. When coordinate $x,y,z$ has error, use respectively the zero-based reset index $10,0,1$, with the order $1,\mathbf i,\mathbf j,\mathbf k$ followed by the rotor sign triples with plus first.
+
+Write $h_k(p)=p^{\mathsf T}H_kp$ for the quadratic Hopf coordinates, $P_j=p_j^0(p_j^0)^{\mathsf T}$ for the intended endpoints, and $F$ for the sign change of the noisy coordinate. The following parameters give two positive definite matrices $sA-\sum_k\lambda_kH_k-uP_1-\alpha I$ and $-sA+\sum_k(F\lambda)_kH_k-vP_2-\beta I$. The replay uses exact Hamilton multiplication and checks their leading principal minors.
+
+| Noisy coordinate | Reset index | $s$ | $\lambda$ | $u$ | $v$ | $\alpha$ | $\beta$ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $x$ | $10$ | $1$ | $(.77,.36,.78)$ | $2.06$ | $2.03$ | $-.933$ | $-2.137$ |
+| $y$ | $0$ | $-1$ | $(-.36,.77,-.78)$ | $2.03$ | $2.06$ | $-2.137$ | $-.933$ |
+| $z$ | $1$ | $1$ | $(.34,.82,.72)$ | $2.06$ | $2.03$ | $-1$ | $-2.07$ |
+
+For reflected directions the Hopf terms cancel when the two inequalities are added. In caps of cosine at least $22/25$, the signed clock difference is therefore at least $\alpha+\beta+(u+v)(22/25)^2=6081/62500>0$. A separate rational box subdivision of the sphere also verifies clock separation in the three cases. Since $22/25<\cos\delta_*$ and the common-report witnesses at $\delta_*$ have identical directions, the exact radius is unaffected by the error in the specified coordinate.

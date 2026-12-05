@@ -272,6 +272,73 @@ The matrix formula $\rho=S(X,Z)\otimes I_4/4$ gives $T=X^2+Z^2$. Write $(X,Z)=(m
 
 At $m=1/2$, the threshold $P\le5/32$ is equivalent to $T\le1/4$. The disk of radius $1/2$ occupies half the ellipse area, so both ranks have limiting conditional probability $1/2$ at this threshold and limiting conditional mean $21/128$. Through $H=192$ in the open ellipse, the threshold fractions are $1163085/2328357$ for rank one and $387530/772586$ for rank two. These counts pool all heights up to $192$. Conditional probabilities and moments for any single exact denominator require their own counts on that layer.
 
+### Fixing one output purity {#sec-klein64-exact-output-purity}
+
+The cumulative limit assigns probabilities to purity thresholds by measuring areas in the ellipse. Fixing a single purity $P$ selects the rational points on $X^2+Z^2=8P-1$. That circle has area zero, so both ranks give it probability zero in the cumulative limit. To determine the rank at a point, divide its horizontal coordinate by the retention $m$ and then compute the input deficit. One output radius can give different input radii.
+
+::: {.theorem #thm-ch39-klein64-exact-output-purity title="Minimum preparation rank at exact output purity" status="written-proof" proof="pf-ch39-klein64-exact-output-purity" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, exact output purity" request="https://github.com/the-omega-institute/trureturing-requests/issues/1580"}
+At positive integer depth in the equal-weight two-sheet channel, let $m\in(0,1]$ be the rational effective retention and let $P=\operatorname{Tr}(\rho^2)$ be the purity of the full output matrix.
+
+1. At $m=1$, all reachable rational outputs at a given purity have the same minimum rational input-matrix rank. It is one exactly when $2-8P$ is a sum of three rational squares, and two otherwise.
+2. At $m=1/2$, the points $(1/4,0)$ and $(0,1/4)$ are both strictly reachable with purity $17/128$. Their minimum preparation ranks are one and two, respectively.
+3. For $m=p/q<1$ in lowest terms, the purity $P=(1+m^2)/8$ selects the circle $X^2+Z^2=m^2$. The whole circle lies in the closed output ellipse. Its two points of tangency $(\pm m,0)$ have minimum preparation rank one. Every other rational point lies in the open ellipse and has minimum preparation rank two exactly when $q^2-p^2=4^e(8j+7)$ for nonnegative integers $e,j$, and rank one otherwise.
+:::
+
+::: {.proof #pf-ch39-klein64-exact-output-purity}
+The full output purity satisfies $8P-1=X^2+Z^2$. By the [pointwise criterion](#sec-klein64-rank-predicate), for nonnegative input deficit $G=1-X^2/m^2-Z^2$ the minimum preparation rank is one exactly when $G$ is a sum of three rational squares, and two otherwise.
+
+1. At $m=1$, the deficit $G=1-(X^2+Z^2)=2-8P$ is constant at the given purity. The boundary has zero deficit and also satisfies the rank-one criterion.
+2. At $m=1/2$, both points have radius $1/4$, so $P=(1+1/16)/8=17/128$. The horizontal point has input deficit $3/4=3(1/2)^2$, a sum of three rational squares. The vertical point has deficit $15/16$, with $15=8+7$ of the forbidden form in the three-square criterion. Both deficits are positive, so both points lie in the open ellipse.
+3. On $X^2+Z^2=m^2$, substitute $X^2=m^2-Z^2$ to obtain
+   $$
+   G=(m^{-2}-1)Z^2=(q^2-p^2)(Z/p)^2.
+   $$
+   This vanishes at $Z=0$ and is positive for $Z\ne0$, giving the two boundary points and strict reachability everywhere else on the circle. At a rational point with $Z\ne0$, multiplying or dividing the three square roots in a representation by $Z/p$ shows that $G$ is a sum of three rational squares exactly when $q^2-p^2$ is. Apply the three-square criterion to that integer. [Written source proof](https://github.com/the-omega-institute/trureturing-requests/issues/1570#issuecomment-7434438990)
+:::
+
+At $m=3/4$, the tangent circle has purity $(1+9/16)/8=25/128$ and $q^2-p^2=16-9=7$. Every rational point of this purity in the open ellipse requires rank two, including $(0,3/4)$. The closed ellipse adds exactly the two rank-one points $(\pm3/4,0)$.
+
+### Sampling by the denominators of the density matrix
+
+Given an $8\times8$ output density matrix, find the smallest positive integer that clears the denominators of all 64 entries. This is its matrix-entry height. Two outputs of the same coordinate height can have different matrix heights because different factors cancel in those entries.
+
+::: {.theorem #thm-ch39-klein64-matrix-entry-height title="Rank-two fraction at cumulative matrix-entry height" status="written-proof" proof="pf-ch39-klein64-matrix-entry-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, matrix-entry height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1571"}
+Fix a positive integer depth in the equal-weight two-sheet channel and write the effective retention as $m=p/q\in(0,1]$ in lowest terms. For rational output coordinates $(X,Z)=(a/D,b/D)$, take $D>0$ and $\gcd(a,b,D)=1$. The least common denominator of the density matrix entries is
+
+$$
+M=\begin{cases}
+4D,&D,b\ \text{odd and}\ a\ \text{even},\\
+8D,&\text{otherwise}.
+\end{cases}
+$$
+
+On either the open or the closed output ellipse, count each rational output with $M\le H$ once. As $H\to\infty$, the fraction with minimum rational input-matrix preparation rank two tends to
+
+$$
+\begin{cases}
+1/4,&p,q\ \text{both odd},\\
+1-2^{-v_2(p)},&p\ \text{even},\\
+5/36+1/(9\cdot4^{v_2(q)}),&q\ \text{even}.
+\end{cases}
+$$
+:::
+
+::: {.proof #pf-ch39-klein64-matrix-entry-height}
+From $\rho=S(X,Z)\otimes I_4/4$, the entries are zero or one of $(D+b)/(8D)$, $(D-b)/(8D)$, and $a/(8D)$. All three fractions occur, so $M=8D/\gcd(8D,D+b,D-b,a)$. Any odd prime in the gcd would divide $a,b,D$, contradicting primitivity. An even gcd requires $a$ even and $D,b$ of the same parity. Primitivity then forces $D,b$ odd. Exactly one of $D+b,D-b$ is two modulo four, so the gcd is two. Call this parity class $S_0$.
+
+Use the triple residue-class count from the [proof of the joint rank and purity law](#pf-ch39-klein64-rank-purity-law). Each of the seven classes with at least one odd entry contributes $1/7$ of the coordinate-height sample asymptotically, and its population grows cubically in the cutoff. Matrix height allows $D\le H/4$ in $S_0$ and $D\le H/8$ in the other six classes. The leading count in $S_0$ is therefore eight times its count at the common cutoff $H/8$. Let $L$ be the coordinate-height rank-two limit and $c$ the rank-two limit within $S_0$. Adding seven copies of $S_0$ to the common-cutoff sample adds $c$ to the rank-two count and $1$ to the total count, in units of the original total. The new fraction is $(L+c)/2$. The boundary has vanishing share under both cutoffs because its cone has volume zero.
+
+Within $S_0$, equiprobable residues modulo powers of two give independent odd $D,b$ and even $a$ in the $2$-adic integers. Odd squares are uniform in $1+8\mathbb Z_2$ since every residue congruent to one modulo eight has four odd square roots modulo $2^k$ for $k\ge3$. Thus $D^2-b^2$ is uniform in $8\mathbb Z_2$ independently of $a$. In the interior, rank two requires $Q=p^2(D^2-b^2)-q^2a^2$ to have even two-adic valuation and odd part seven modulo eight. The [proof of the joint law](#pf-ch39-klein64-rank-purity-law) justifies passing from counts at fixed moduli to this criterion. For uniform $U\in\mathbb Z_2$, the probability that $8U$ meets it is $1/12$. The valuation of $U$ is odd with probability $1/3$, and the four odd parts modulo eight are equiprobable.
+
+- For even $q$, $(qa)^2$ is a multiple of sixteen and $p$ is odd. Hence $Q$ is uniform in $8\mathbb Z_2$ and $c=1/12$.
+- For odd $p,q$, the half of the even $a$ divisible by four gives $1/12$. The other half gives $Q$ uniform in $4+8\mathbb Z_2$. Its valuation is two and its odd part is seven modulo eight with probability $1/4$. Averaging gives $c=1/6$.
+- For even $p$, put $h=v_2(p)$ and divide $Q$ by four. The resulting variable has the form $2^{2h+1}U-y^2$, where $y=qa/2$ and $U,y$ are independently uniform in $\mathbb Z_2$. If $v_2(y)<h$, the valuation is even and the odd part is seven modulo eight. If $v_2(y)=h$, the factor after removing $2^{2h}$ is uniformly odd, giving probability $1/4$. If $v_2(y)>h$, the variable is uniform in $2^{2h+1}\mathbb Z_2$, giving probability $1/12$. The three cases have weights $1-2^{-h},2^{-h-1},2^{-h-1}$, so $c=1-5/(6\cdot2^h)$.
+
+Substituting these values and the coordinate-height limits $L$ into $(L+c)/2$ gives the three fractions. [Written source proof](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7433420251)
+:::
+
+Take $m=1/2$. The nonzero entries of the output at $(0,1/3)$ are $1/6$ and $1/12$, giving matrix height $12$. At $(0,2/3)$ the entries are $5/24$ and $1/24$, giving height $24$. Both points have coordinate height $3$, but a matrix-height cutoff of $12$ admits only the first. At matrix cutoff $H$, the $4D$ class accounts for a limiting share of $4/7$. Its additional points with $H/8<D\le H/4$ account for half of the final sample and have limiting rank-two fraction $1/12$. The other half contains all outputs with $D\le H/8$ and has limiting rank-two fraction $1/4$. Their average is $1/6$.
+
 ### Dyadic output grids as a sampling comparison
 
 ::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="Rank-two fraction on the exact dyadic output grid" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}

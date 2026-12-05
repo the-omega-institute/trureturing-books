@@ -6,6 +6,8 @@ Can fair bits sample the full signed, multiplicity-sensitive Poisson law of the 
 
 This page retains [C.7's original normalization](ch03-s04-poisson-preparations-and-clock-readouts.md) and supplies the effective construction, records and cost analysis for its law centered at zero. The mathematics below is an `ARGUED` written deduction; RH is the existing frozen statement [RH], and each imported classical fact has its stated source. Physical fresh randomness, native calibration, reference return and integrability of actual acquisition/runtime costs remain distinct `MODEL` contracts. [Finite Li Estimation](appendix-g-finite-li-phase-access.md) and [Conditional Li Scores](appendix-g-conditional-li-history.md) use this mathematical source at the precise scopes below.
 
+The [fixed-basis native-time topic](appendix-c-fixed-basis-zero-occurrence-sampling.md) uses this complete actual-family construction, builds a separate width $b_{\mathrm Q}$, and supplies total Born masses and the legal conditional-quantum-state argument. The ordinary width $b_*$ and the eight clauses on this page retain their respective scopes.
+
 Write $\mathbb N_+=\{1,2,\ldots\}$. All logarithms are natural except $\log _2$ and Shannon entropy, which use base two. Let $\gamma_k$, in nondecreasing order and with repetitions, be the positive ordinates of the analytic zeros of $\xi$. The construction below establishes this sequence effectively under RH. Its occurrence alphabet and signed heights are
 $$
 \mathcal O=\{-1,+1\}\times\mathbb N_+,
@@ -504,7 +506,7 @@ $$
 $$
 Conditional Tonelli followed by the tower property proves this identity, including infinite values. When $w_j=0$, the corresponding conditional cost can be assigned any value and its weighted contribution is interpreted as zero; no conditional division is used. If an actual sampler lacks that conditional law, replace $p_ow_j$ by its actual conditional kernel in (35). A marginal law, or an ideal process's kernel, cannot substitute for it.
 
-For fixed finite constants, a supplied upper profile $c(o)\leq M(1+(\log(2+k))^r)$, $r\geq0$, is integrable by Section 5. So is $M(1+\gamma_k^q)$ with $0\leq q<1$. A history-dependent coefficient needs its corresponding integrated bound in (35); pointwise finiteness at each history alone does not provide a finite expectation. The word “sublinear” without a quantitative integrable profile is insufficient: the profile $\gamma_k/\log(2+\gamma_k)$ is sublinear in height, but (33) and $\log\gamma_k\sim\log k$ make its weighted series comparable to $\sum_k1/k$, which diverges.
+For fixed finite constants, a supplied upper profile $c(o)\leq M(1+(\log(2+k))^r)$, $r\geq0$, is integrable by Section 5. So is $M(1+\gamma_k^q)$ with $0\leq q<1$. A history-dependent coefficient needs its corresponding integrated bound in (35); pointwise finiteness at each history alone does not provide a finite expectation. The word "sublinear" without a quantitative integrable profile is insufficient: the profile $\gamma_k/\log(2+\gamma_k)$ is sublinear in height, but (33) and $\log\gamma_k\sim\log k$ make its weighted series comparable to $\sum_k1/k$, which diverges.
 
 For the native consumer, at its fixed precision/calibration targets, let $c_{\rm occ}$, $c_{\rm sample}$, $c_{\rm select}$, $c_{\rm cal}$, and $c_{\rm reference}$ be the actual conditional expected nonnegative charges for the following tasks, with any internal randomness already averaged:
 
@@ -543,6 +545,8 @@ For the deterministic finite $K\geq1$ in (35), the conditional law, freshness an
 ### 7.3 Infinite mean time for every ordinary sampler at one computable width
 
 <a id="ou-zero-occurrence-native-time"></a>
+
+The [complete native-time argument](appendix-c-fixed-basis-zero-occurrence-sampling.md#ou-fixed-basis-result) for the fixed $H,P_8,\mathrm{CNOT}$ basis constructs a separate $b_{\mathrm Q}$. Its finite-horizon masses remain in $\mathbb Q(\sqrt2)$, with a separately charged rational Born-mass approximation error; that construction is distinct from the ordinary one below.
 
 We prove clause 8 of the main result. Write $p_b(o)$ for (2), making its width dependence explicit. Every analytic input is already established on this page: (8), (10) and (11) give the original normalization, unbounded distinct positive heights and inverse-square convergence; Section 2.4 gives the total actual-rank enclosure algorithm; Section 3.1 gives named probabilities. No effective asymptotic zero-tail constant, simplicity, root equality or tail oracle is used below.
 

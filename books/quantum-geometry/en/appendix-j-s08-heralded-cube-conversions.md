@@ -219,6 +219,51 @@ The same effects give a stronger test for **biseparable** references. Count one 
 $$C-4W\le895/47529.$$
 Thus $C\ge1/40$ and $W\le1/650$ certify genuine eight-qubit entanglement. Determining the optimal biseparable score requires optimizing over bipartitions. [Schur complement proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431961001) · [Independent positivity certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431979613)
 
+### Can the reference preparation and the detector be optimized together?
+
+::: {.theorem #thm-klein64-gram-detector title="Joint optimization of the reference and detector" status="written-proof" proof="pf-klein64-gram-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Joint optimization of the reference and detector" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+Seven copies of a uniformly chosen cube vertex and eight reference qubits undergo the same unknown rotation. Fix a bipartition of the reference, a pure state on its smaller block and a magnetic line for the highest spin of its larger block. One semidefinite program minimizes the unconditional mean wrong probability over all remaining pure preparations of the larger block and all invariant detectors, subject to a prescribed correct probability at each vertex. For a $7|1$ cut each conclusive matrix has order at most 26. A pure $6|2$ preparation and two conclusive total spins realize correct probability $1/40$ at every vertex with mean wrong probability below $0.002291$.
+:::
+
+::: {.proof #pf-klein64-gram-detector}
+On the larger block of $b$ qubits write the spin decomposition as $\bigoplus_j V_j\otimes M_j$. At spin $j=b/2-k$ the multiplicity equals $(2j+1)\binom bk/(b-k+1)$. For $k\ge1$ it is at least $2j+1$. Take a canonical vector $\sum_m|jm\rangle|\overline{jm}\rangle$ in each lower spin, and the chosen unit vector in the highest magnetic line. Applying a multiplicity map $L_j$ to each component gives every allowed pure preparation. Its Gram matrices $X_j=L_j^*L_j$ can be arbitrary positive semidefinite matrices with $\sum_j\operatorname{tr}X_j=1$. The highest-spin Gram matrix is a scalar.
+
+Couple the canonical vectors coherently to the fixed small block and the signal at vertex $i$. In each total spin $K$, trace out its magnetic space to get the positive multiplicity matrix $A_{Ki}$. Put $B_{Ki}=\sum_{v\ne i}A_{Kv}/8$. The multiplicity map $L_K$ is the direct sum of the original maps along the coupling paths, acting as identity on the small block's multiplicity coordinates. For the physical effect $E_{Ki}$ set $T_{Ki}=L_K^*E_{Ki}L_K$. At required correct probability $c$ the program is
+$$
+\min\sum_{K,i}\operatorname{tr}(B_{Ki}T_{Ki}),\qquad
+T_{Ki}\succeq0,\quad\sum_iT_{Ki}\preceq L_K^*L_K,\quad
+\sum_K\operatorname{tr}(A_{Ki}T_{Ki})\ge c.
+$$
+The right-hand budget is block diagonal with copies of $X_j$, so all constraints are linear matrix inequalities. Conversely, factor the $X_j$ and use the pseudoinverse of $L_K$ to realize the effects on its range. Assign the unused probability to abstention. With a spectator qubit there are at most two coupling paths for each of the dimensions $2,4,6,1$, giving the order bound. [Primal and dual programs](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434186977)
+
+For the six-plus-two construction take $(\sqrt6|0,0\rangle+\sqrt{19}|1,0\rangle)/5$ in the two-qubit coupled basis. The independent six-qubit block uses spin two and a spin-three line. Its two Gram matrices have traces $0.5245$ and $0.4755$. Only $K=1/2,3/2$ make reports. Turns of $120^\circ$ about a cube vertex generate the reports on each three-vertex ring. The integer columns in the certificate satisfy the complete Gram budgets by rational positive-pivot elimination. Direct contraction gives all 64 report probabilities. Every raw correct rate $C_i$ exceeds $0.0250748$. Retaining report $i$ with probability $1/(40C_i)$ gives the required eight correct rates and $W=0.00229026723536842359\ldots$. The global optimum over biseparable references is still open. [Construction and certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434297846)
+:::
+
+### How much does knowing the preparation branch help?
+
+::: {.theorem #thm-klein64-biseparable-error-floor title="A wrong-report floor for every biseparable reference" status="written-proof" proof="pf-klein64-biseparable-error-floor" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434612839" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+The sender chooses a uniform cube vertex and prepares seven identical signals. The independent eight-qubit reference may be a product across any nontrivial cut or a mixture of such preparations. Both registers undergo one common unknown rotation. Even if the receiver knows the preparation branch, the probabilities of a correct and a wrong report per attempted trial satisfy
+$$
+C\le0.0249+10^{15}W .
+$$
+A correct probability of at least $1/40$ at every vertex therefore forces $W\ge10^{-19}$. At zero wrong probability the stronger bound $C\le2/81$ holds.
+:::
+
+::: {.proof #pf-klein64-biseparable-error-floor}
+Fix a pure product branch and its detector. The eight seven-copy signals $u_i$ form a basis with unit reciprocal covectors $f_i^*u_j=\sqrt g\,\delta_{ij}$, where $g=280/369$. Contracting a measurement row for report $i$ with the reference gives a map $A$ of output spin $J$. Put $h=Au_i/\sqrt g$ and $E=A-h f_i^*$. Expanding in the reciprocal basis bounds the summed squared residuals by $\sum\|E\|_{HS}^2\le56W/g\le e^2$, where $e=10\sqrt W$, while $C=(g/8)\sum\|h\|^2$. The reference has spin at most four. For $J>1/2$ the highest-spin projection of $A$ vanishes, whereas that of $hf_i^*$ has squared norm at least $\|h\|^2/\binom{2J+7}{7}$ by symmetrization of two symmetric tensors. Together the higher-spin rows contribute at most $10^6e^2$ to $\sum\|h\|^2$.
+
+Consider $J=1/2$. All actual spin-four projections lie on one reference line $z$, with total squared norm at most $2p_4/9$ for spin-four weight $p_4$. Let $s_i$ be the normalized symmetric product of the seven other vertex spinors. The squared singular values of $M_i h=\Pi_4(h\otimes s_i)$ are $t=21/82$ and $285/328$. Call a label active if its low-spin rows have $\sum\|h\|^2\ge1/80$. As their output is two-dimensional, mixing the rows gives a column of norm at least $1/\sqrt{160}$. The sine distance from $z$ to the range of $M_i$ is consequently at most $2\sqrt{160}\,e$.
+
+For two distinct active labels the two septics between them vanish at all eight evaluation points. Their eight evaluation functionals in degree eight have common kernel the line of the cube octic $o$. Multiplying each degree-seven reciprocal by a unit linear form of value one at that vertex gives an interpolant of norm at most $1/\sqrt g$. Hence the sine distance from $z$ to $o$ is at most $16\sqrt{160/g}\,e$, below $10^{-4}$ for $W\le10^{-15}$. On chordal disks of radius $10^{-4}$ about the ideal roots, Rouché's theorem gives one perturbed root per disk. The two local factors therefore select a bipartition of the labels. For smaller block sizes $1,2,3,4$ the greatest ideal spin-four weights are $21/82,12/41,1/6,3/10$. The trace-distance allowances from perturbing the product state are at most $10^{-4}$ times $83,54,29,24$ respectively. Thus $p_4\le0.3024$ and $\|M_i h\|\ge\sqrt t\|h\|$ gives
+$$
+C\le\frac g8\left[\frac{(\sqrt{2(0.3024)/9}+e)^2}{t}+10^6e^2\right]<0.0249 .
+$$
+[Root separation and cut weights](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434589209)
+
+If at most one label is active, take the label of largest contribution. The pseudoinverse of $M_i$ has norm below two. Project the $M_i h$ columns onto $z$ and apply this inverse to approximate the columns by a rank-one matrix with residual norm at most $2e$. Mixing rows leaves one column to estimate. Clebsch–Gordan normalization and the row budget give $\sqrt{7/2}\|\Pi_3 A\|+\sqrt{9/2}\|\Pi_4 A\|\le1$. The same weighted sum for $hf_i^*$ is at least $5\|h\|/2$, so this column has $\|h\|\le(1+3e)/(5/2)$. The seven remaining labels each contribute at most $1/80$. Substitution again gives $C<0.0249$. For $W>10^{-15}$ use $C\le1$. The resulting linear inequality survives averaging over branches. At $W=0$ two nonzero labels force $z=o$, allowing $3/10$ in place of $0.3024$ and giving $2/81$. A single nonzero label has a smaller bound. [Full row estimates and arithmetic](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434612839)
+:::
+
+
 ## How few wrong reports can an arbitrary invariant detector achieve?
 
 ::: {.theorem #thm-klein64-biseparable-detector title="Error bounds over all invariant vertex detectors" status="written-proof" proof="pf-klein64-biseparable-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Error bounds over all invariant vertex detectors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
@@ -238,4 +283,39 @@ Use the spin-$5/2$ sector of seven reference qubits, with multiplicity six. Put 
 Couple the polarized carrier to the eighth qubit. Report only upper-hemisphere vertices on total spin $3/2$ and only lower-hemisphere vertices on spin $1/2$. With $d=1/\sqrt3$, the flag probabilities $(a,b)$ on the reporting and opposite hemispheres are $((2+d)/3,(2-d)/3)$ and $((1+d)/3,(1-d)/3)$ in the respective branches. Set $X=\sum_{v\text{ in reporting hemisphere}} f_vf_v^*$. Its eigenvalues are $1,1,(1+d)/2,(1-d)/2,0,0$. The four-by-four hemisphere Gram matrix has trace three, squared-matrix trace $8/3$, and differs from identity by a matrix of rank at most two. These facts give the listed eigenvalues. Put $R=bI+(a-b)X$ and $D=\operatorname{tr}(XR^{-1})/4$. Face-axis quarter turns give $f_v^*R^{-1}f_v=D$ for every allowed report. Use the multiplicity effects $R^{-1}f_v f_v^*R^{-1}/(40gaD^2)$ and assign the remainder to abstention. Substituting the six eigenvalues $\xi$ of $X$ into $\xi/[40gaD^2(b+(a-b)\xi)^2]$ bounds the two effect-sum norms by $0.574$ and $0.963$. This verifies the measurement.
 
 Each correct probability is exactly $1/40$. Summing the probability of a given report over all eight inputs gives $1/(40aD)$. The respective values of $D$ are $927/770-243\sqrt3/1540$ and $99/32-27\sqrt3/32$. Substitution in $W=\tfrac1{80}\sum(1/(aD)-1)$ gives the stated upper bound. [Hemisphere effects and exact probability](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432952930)
+:::
+
+::: {.theorem #thm-klein64-six-two-detector title="Two-sided detector bounds for a fixed six-plus-two reference" status="written-proof" proof="pf-klein64-six-two-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Two-sided detector bounds for a fixed six-plus-two reference" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+Put a pair of antipodal vertices in two reference ports and the remaining six vertices in the other block. In each block of size $m$, apply $3P_{m/2}+P_{m/2-1}$ to the ordered product of its vertex spinors and normalize. Fix the product of these two blocks as the reference. In the seven-signal model above, require correct probability $C_i\ge1/40$ at every vertex. The minimum wrong-report probability per attempt over all rotation-invariant measurements on this reference satisfies
+$$
+0.0020211300<\tau_{6|2}^{\rm fixed}(1/40)<0.002743353745.
+$$
+The right endpoint also bounds the attainable error from above when optimizing over all biseparable references.
+:::
+
+::: {.proof #pf-klein64-six-two-detector}
+Take the antipodal spinors to be $(1,0),(0,1)$. The other six are $(\sqrt{2/3},\omega^s/\sqrt3)$ and $(1/\sqrt3,-\sqrt{2/3}\,\omega^s)$, where $\omega=e^{2\pi i/3}$ and $s=0,1,2$. In total spin $J=n/2$ let $V_i$ be the joint signal-reference coefficient matrix for vertex $i$, with multiplicity rows and columns in descending magnetic weight. An invariant measurement sees $\sigma_i=V_iV_i^*$ on the multiplicity space. Its trace includes the probability of reaching this sector. Compute $S=\sum_i\sigma_i$ separately in each sector.
+
+In $J=1/2$ use the known zero-error reader on this reference and thin individual outcomes to give each vertex correct probability $p=4/397$. Allocate correct probabilities $c_3=9/1000$ and $c_5=1/40-p-c_3$ to $n=3$ and $n=5$. Write $q_i=\psi_i^{\otimes n}$ in normalized Dicke coordinates and set
+$$
+z_i=(S+I/1024)^{-1}V_i\overline{q_i},\qquad
+d_i=z_i^*\sigma_i z_i,\qquad E_i=c_n z_i z_i^*/d_i .
+$$
+Then $\operatorname{tr}(E_i\sigma_i)=c_n$. For $Z$ with columns $z_i$, interval $LDL^*$ elimination on $\operatorname{diag}(d_i/c_n)-Z^*Z$ gives minimum pivots above $14$ and $84$ in the respective sectors. The reporting effects thus leave a positive abstention effect in each sector. The two mean wrong probabilities per attempt lie in $(0.00159432524338,0.00159432524340)$ and $(0.00114902850104,0.00114902850106)$. Abstaining on all other sectors gives exactly $1/40$ correct at every vertex. [Zero-error reader](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431466918)
+
+For a lower bound valid for every measurement on this reference, put $t=23/4$ and $\epsilon=10^{-7}$. In $n=1$ let $A$ have columns $V_i\overline{\psi_i}$ and let $e=(1,\ldots,1)/\sqrt8$. Set $Y_1=\epsilon I+(59/50)A(I-ee^*)A^*$ and $Y_n=\epsilon I$ in the remaining sectors. Interval elimination gives $Y_n+tS-(1+t)\sigma_i\succ0$ at every vertex in all eight sectors. Multiply by each vertex's positive reporting effect, take traces and sum. Since the effects sum to at most $I$ in each sector, $C-tW\le\sum_n\operatorname{tr}(Y_n)/8$ with $C=\sum_i C_i/8$. Substituting $C\ge1/40$ gives $W\ge0.00202113002409\ldots$. The verifier couples the eight reference spins successively to signal spin $7/2$ and uses 256-bit ball arithmetic for the two effect sums and all 64 dual inequalities. [Two-sided proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434231439) · [Fixed verifier](https://github.com/the-omega-institute/trureturing-experiments/tree/52d0e3a162da10b722d4c22023f9124fd03e7a92/experiments/octarcon-six-two-vertex-detector)
+:::
+
+::: {.corollary #cor-klein64-reference-score-fidelity title="A wrong-report bound under preparation error" status="written-proof" proof="pf-klein64-reference-score-fidelity" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434460848" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+Let $|r\rangle$ be the pure six-plus-two reference just constructed. The actual eight-qubit reference $\rho$ is independent of the vertex label and has squared fidelity $F=\langle r|\rho|r\rangle$. With seven signals, a uniform vertex prior and a common unknown rotation, require correct probability at least $1/40$ at every vertex. If $F\ge0.9999$, every invariant detector has mean wrong probability greater than $0.0011011$. Zero wrong probability requires $F\le206713175623/207000000000$. The actual preparation may be mixed or entangled across the cut.
+:::
+
+::: {.proof #pf-klein64-reference-score-fidelity}
+Score a correct report, a wrong report and an abstention by $h=(1,-t,0)$, with $t=23/4$. For the same detector write $q$ for the outcome law on the nominal reference and $p=(C,W,1-C-W)$ for the actual law. The preceding dual certificate gives $q\cdot h\le b=5351401/400000000$. Preparing the signals from the same uniform prior, reading the detector and scoring its answer against the vertex label defines a three-outcome measurement on the reference. The resulting classical fidelity satisfies $F\le(\sum_k\sqrt{p_kq_k})^2$. To see this, take purifications with overlap $\sqrt F$, apply the positive square root of each effect on both sides, use Cauchy–Schwarz and sum.
+
+For $0<\lambda<1/(t+b)$ put $D_k=1+\lambda(h_k-b)$. Since $\sum q_kD_k\le1$, weighted Cauchy–Schwarz gives $F\le\sum p_k/D_k$. Put $c=1/40$. From $C\ge c$ and $D_C>D_A>D_W$ we obtain
+$$
+W\ge\frac{F-c/D_C-(1-c)/D_A}{1/D_W-1/D_A}.
+$$
+At $\lambda=7/200$ and $F=0.9999$ the right side is $0.00110110329\ldots$. For $W=0$, taking the upper limit in $\lambda$ gives $F\le(t+b)[c/(1+t)+(1-c)/t]$, the stated fraction. Three-outcome distributions subject only to this nominal score can attain the endpoint. Its attainment by a physical reference and detector remains open. [Endpoint distributions and other fidelities](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434460848)
 :::

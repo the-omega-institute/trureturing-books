@@ -109,12 +109,13 @@ $$
 
 沿同一条实测方向，有多少帧在起点就达到射线最低点？例如 $6826=2\cdot3413$ 已是其射线的唯一最低点，而 $5461$ 还要补一个零门才达到最低点（[§22.4 的手算例](ch22-s04-critical-line-and-rh.md#sec-ch22-4)）。固定一种循环标号，记从哨兵 $1$ 写满 $t$ 帧后的地址为 $q_t$。对几乎每个正八分球方向，也对每个固定单比特输入的条件 Born 律几乎处处，同时对所有奇数 $M\ge1$，当 $T\to\infty$ 时有
 $$
-\#\!\left\{t\le T:q_t>5040,\ M\mid q_t,\ R(q_t)=\min_{k\ge0}R(64^kq_t)\right\}
-\sim \frac{4\ln4}{\pi^2 M}\,\frac{T}{\ln T}.
+\#\!\left\{t\le T:q_t>5040,\ M\mid q_t,\ R(q_t)=\min_{k\ge0}R(64^kq_t)\right\} \sim \frac{4\ln4}{\pi^2 M}\,\frac{T}{\ln T}.
 $$
 只计起点为唯一最低点的帧，首项也相同。取 $M=1$，首项系数约为 $0.56184394$。相邻余量差把这类帧夹在两道末零门槛之间，两道门槛都是约 $\ln t/\ln4$ 个连续四进位零。对实测方向逐串计数便得到上式。遇到这样的帧，检验 $R(q_t)$ 的符号就能判断整条射线上是否有严格负余量。[计数的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421733466)。
 
 若每帧独立制备最大混合态 $I_8/8$，64 个门等概率，连续末零出现得较少。记 $N_M(T)$ 为上式所计的帧数。固定奇数 $M\ge1$，对每个奇素数 $p$ 独立取非负整数 $V_p$，其中 $\Pr(V_p=j)=(1-1/p)p^{-j}$。令 $Y=\prod_{p\text{ 为奇素数}}D(p^{V_p})$，令 $E_M$ 表示所有 $p\mid M$ 都满足 $V_p\ge v_p(M)$。沿几乎每条公平门流，$N_M(T)/\ln T$ 趋于 $\frac{32e^\gamma}{63\ln2}\,\mathbb E[\mathbf1_{E_M}/Y]$；其期望也趋于同一常数。要求起点为唯一最低点仍得同一极限。$M=1$ 时常数约为 $1.09296994$，所以把深度上限从 $T$ 改为 $T^2$，累计计数的首项会加倍。在预先指定的深度，记 $P_t$ 为起点极小的概率（$M=1$）。此时 $tP_t=B(\log_2t)+o(1)$，其中 $B$ 是连续的一周期函数，峰谷差大于 $0.13452$，周期均值就是上述累计系数。[公平门的计数证明与 Euler 乘积](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7423129422) · [定深相位的推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7423558074)
+
+在同一公平门协议下，给定带符号终端算子 $G_t=g$ 后，Robin 射线极小余量的平均值是多少？按符号 $(+,-)$ 的字典序将八个 Hurwitz 单位 $(1\pm i\pm j\pm k)/2$ 编为 $s_a$。从哨兵 $1$ 依次写入门 $T_{s_a,s_b}$ 的数字 $8a+b$ 得到 $q$，新门左复合。三帧后有 $640$ 个词给恒等算子，其中 $189$ 个满足 $3\mid q$。对每个奇数 $d>1$、余类 $r$ 和全部 $288$ 个终端 $g$，联合概率 $\Pr(q\equiv r\pmod d,G_t=g)$ 与 $1/(288d)$ 之差的绝对值为 $O(\exp[-ct/(1+\ln d)])$，其中 $c>0$ 为绝对常数。令 $C=e^\gamma$、$h=\ln64$、$m(q)=\min_{k\ge0}R(64^kq)$，则 $\mathbb E[m(q)\mid G_t=g]=C\ln(th)-\pi^2/4+(C/t)[\log_{64}t+P(\log_{64}t)]+o(1/t)$。奇约数给出 $\pi^2/4=2\sum_{d\ {\rm odd}}d^{-2}$。深度 $k$ 取整数，使全部终端共有一个连续的一周期函数 $P$，其峰谷差大于 $0.1534874353$。余项对各终端一致，推导无须假设 RH。[书面混合证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433860315) · [周期修正的推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433898363)
 
 平均要补多少个零帧才能到达最低点？记 $k_t$ 为从 $q_t$ 起首次达到最低点所需的补零帧数，起点已最低时 $k_t=0$。对上述同一组方向与奇数 $M$，
 $$
@@ -169,7 +170,7 @@ $$
 
 把候选父址在三个循环标号下的无序记录分别编成词典，每位读者只发本地词条号，未收录则发零。已知留下的是哪两路时，若两词条共同指向一个候选，就能恢复实际父址，并对任意精度复用其分解。若没有共同候选，该射线处处严格为正。[任失一路的读数与条件通信界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430649308) 若寄存器最后只回答三帧地址是否入表，在全部 $64^3$ 个有序词上，判定含 54 个地址的约数和筛表恰需 84 个状态，判定含 1024 个地址的欧拉函数筛表恰需 150 个状态。即使步号公开，零误差量子记忆也受此下界约束。每张表各用一组 64 个置换门，三个位置复用，就能达到对应下界。若某个共同后缀能使两个前缀得到相反的入表答案，它们的记忆态必须正交。逐步计算这些后缀强制的维数便得下界。回答入表意味着该地址保留作 Robin 余量检验。 [书面证明与有限置换证书](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433214220)
 
-内表只收 $D(q)$ 大于层顶有理上界的地址，外表留下 $2D(\mathrm{odd}(q))$ 至少为层底有理下界的地址，其中 $\mathrm{odd}(q)$ 是奇部。若 RH 成立，内表始终为空，外表从某一层起也为空。若 RH 失败，设 $w_t$ 为任一表的三路词典中最长的编号位数，$\Theta$ 为非平凡零点实部的上确界。两表都满足 $\limsup_t\ln(1+w_t)/\ln t=(1+\Theta)/2$。若所有门名都丢失，但承诺真实射线上存在严格负端点，恢复父址后可交错精化各端点，直到给出属于它的整数 $64^kq$ 及一个严格负的余量上界。令 $b_t^-$ 为保证每个承诺输入都能停机所需的最少每读小数位数，误差至多 $2^{-b_t^-}$，空层取零。RH 成立时，Robin 判据使这项承诺为空。若 RH 失败，则 $\limsup_{t\to\infty}\ln(1+b_t^-)/\ln t=(1+\Theta)/2$。下界来自同层的一组父址，它们连整条射线都容许相同的有理读数，而不同父址的射线两两不相交。 [两本可计算词典与零点指数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430690806) · [实际射线负见证的精度证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7432908046)
+内表只收 $D(q)$ 大于层顶有理上界的地址，外表留下 $2D(\mathrm{odd}(q))$ 至少为层底有理下界的地址，其中 $\mathrm{odd}(q)$ 是奇部。若 RH 成立，内表始终为空，外表从某一层起也为空。若 RH 失败，设 $w_t$ 为任一表的三路词典中最长的编号位数，$\Theta$ 为非平凡零点实部的上确界。两表都满足 $\limsup_t\ln(1+w_t)/\ln t=(1+\Theta)/2$。若所有门名都丢失，但承诺真实射线上存在严格负端点，恢复父址后可交错精化各端点，直到给出属于它的整数 $64^kq$ 及一个严格负的余量上界。令 $b_t^-$ 为保证每个承诺输入都能停机所需的最少每读小数位数，误差至多 $2^{-b_t^-}$，空层取零。RH 成立时，Robin 判据使这项承诺为空。若 RH 失败，则 $\limsup_{t\to\infty}\ln(1+b_t^-)/\ln t=(1+\Theta)/2$。下界来自同层的一组父址，它们连整条射线都容许相同的有理读数，而不同父址的射线两两不相交。 [两本可计算词典与零点指数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430690806) · [实际射线负见证的精度证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7432908046) [分块整除筛如何保留全域严格负搜索](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-block-sums)
 
 大量小因子与很长的零尾可以同时出现在一条可认证为正的射线上。以同一根方向和固定的初始标号为例，取 $y=\ln(2T)/8$，把 $y<p\le2y$ 的素数相乘得 $P$。对几乎每个方向，每个充分大的整数 $T$ 都有至少 $T^{0.42}$ 个帧深 $t\in[T,2T]$，其地址 $q_t$ 同时含有 $L_y$ 的全部奇因子和至少 $\lceil t^{1/4}\rceil$ 个末尾四进位零，并且与 $P$ 互素。每个补零端点 $n=64^k q_t$ 也与 $P$ 互素。乘回这批缺失素数会把 $D(n)$ 提高到 $D(nP)=D(n)\prod_{p\mid P}(1+1/p)$，而 $\ln\ln(nP)-\ln\ln n=O(\ln T/T)$ 对全部 $k\ge0$ 一致。将 Axler 的约数比上界用于 $nP$，便得到整条射线的最低余量 $m_t>1.2\,\ln t/\ln\ln t$。[同时命中的计数与整射线正余量推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421368802)
 
@@ -346,7 +347,7 @@ $$
    两路振幅的加减由相位假设决定。把这两种读数解释成玻色场与费米物质，还须指定多粒子态及其在粒子交换下的变换律（`MODEL`）。同格点费米算符的反交换关系另见 [`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)。
    - **`64 → 64` 穿喉翻面有限闭环状态机**：因 $L_{\max} = 3$ 全部 $64$ 枚子三角严格外凸、整顶点矩阵 $\mathbf{V}$ 满秩可逆（$\lvert\det\mathbf{V}\rvert = 2^{n_0} \ge 1$），注意力深探任一子块时无需越界踏入有断口的 $L = 4$，而是穿过鱼眼喉道执行莫比乌斯极性换列 $\mathbf{a} \leftrightarrow \mathbf{b}$（行列式反号而归一化格拉姆行列式 $\det\mathbf{G}_3 > 0$ 不变），将该子块重整为新一代 $L' = 0$ 母原胞再分 $64$ 次，闭合成无无穷的 Base-64 状态机。
 
-   双侧门 $T_{u,v}(q)=uq\bar v$ 的两个因子独立取自 $S=\{(1\pm i\pm j\pm k)/2\}$，即 $24$ 元 Hurwitz 单位群 $H$ 中实部为 $1/2$ 的八个单位（`MODEL` / 手工推导）。由附录的两步乘积 $S^2=H\setminus\{-1\}$，任取 $h\in H$，总能选 $s\in S$ 使 $hs^{-1}\ne-1$，故 $S^3=H$。同一带符号算子的因子对恰相差一个共同符号。恰好一、二、三步的门字给出 $64,287,288$ 个带符号算子，其中两步只缺 $-I$。射影下另认同整体正负号，$-I$ 与 $I$ 同类，三种步长的计数依次为 $64,144,144$。[附录 G 的两步计数](https://github.com/the-omega-institute/trureturing-books/blob/b825fe4c08e4886fe30ec9c33fed9b61bc64ed2f/books/omega-unification/zh/appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-each-gate-ten-two-step-words) 按 $(+,-)$ 字典序排列八个单位 $s_0,\ldots,s_7$，$k$ 的符号变得最快。用 $8a+b$ 编号门 $(s_a,s_b)$，每个新门从左复合。三帧的 $262144$ 个有序词中，Robin 的 $1024$ 项候选表占 $269$ 个带符号算子类，$54$ 项紧表占 $42$ 类。每个命中的类还包含表外地址。仅恒等算子便对应 $640$ 个词，其中两张表都只收录 $478170$，它由哨兵 $1$ 后接三个门 $52,47,26$ 生成。它补一帧零时余量最低，为 $0.4632097019\ldots$。同一算子的 $262144$ 由三个零门生成，在原址达到最低值 $2.4951791767\ldots$。两词从同一整数载荷 $64(1,0,0,0)$ 出发，每一步都可整除。若 RH 失败，在无穷多个层上，同层的 $J+1$ 条实际射线可各自只在不同深度严格为负，其中 $J=\log_{64}(T\ln T)+O(1)$，$T$ 是层深。任意固定门编号下，至少 $\lceil(J+1)/288\rceil$ 个这样的深度共享同一带符号乘积。 [原生门穷举及互斥负深度的条件证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433784239)
+   双侧门 $T_{u,v}(q)=uq\bar v$ 的两个因子独立取自 $S=\{(1\pm i\pm j\pm k)/2\}$，即 $24$ 元 Hurwitz 单位群 $H$ 中实部为 $1/2$ 的八个单位（`MODEL` / 手工推导）。由附录的两步乘积 $S^2=H\setminus\{-1\}$，任取 $h\in H$，总能选 $s\in S$ 使 $hs^{-1}\ne-1$，故 $S^3=H$。同一带符号算子的因子对恰相差一个共同符号。恰好一、二、三步的门字给出 $64,287,288$ 个带符号算子，其中两步只缺 $-I$。射影下另认同整体正负号，$-I$ 与 $I$ 同类，三种步长的计数依次为 $64,144,144$。[附录 G 的两步计数](https://github.com/the-omega-institute/trureturing-books/blob/b825fe4c08e4886fe30ec9c33fed9b61bc64ed2f/books/omega-unification/zh/appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-each-gate-ten-two-step-words) 按 $(+,-)$ 字典序排列八个单位 $s_0,\ldots,s_7$，$k$ 的符号变得最快。用 $8a+b$ 编号门 $(s_a,s_b)$，每个新门从左复合。三帧的 $262144$ 个有序词中，Robin 的 $1024$ 项候选表占 $269$ 个带符号算子类，$54$ 项紧表占 $42$ 类。每个命中的类还包含表外地址。仅恒等算子便对应 $640$ 个词，其中两张表都只收录 $478170$，它由哨兵 $1$ 后接三个门 $52,47,26$ 生成。它补一帧零时余量最低，为 $0.4632097019\ldots$。同一算子的 $262144$ 由三个零门生成，在原址达到最低值 $2.4951791767\ldots$。两词从同一整数载荷 $64(1,0,0,0)$ 出发，每一步都可整除。若 RH 失败，在无穷多个层上，同层的 $J+1$ 条实际射线可各自只在不同深度严格为负，其中 $J=\log_{64}(T\ln T)+O(1)$，$T$ 是层深。任意固定门编号下，至少 $\lceil(J+1)/288\rceil$ 个这样的深度共享同一带符号乘积。 [原生门穷举及互斥负深度的条件证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433784239) 从已知父址 $478170$ 再补若干零门，原生算子使四元数虚轴按 $i,j,k$ 三拍循环，而 $1/478170$ 的六十四进制循环节长为 $330$。从完整 $330$ 帧中均匀抽取停下的时刻，读出完整带符号算子或三个轴可区分的载荷后，还剩 $110$ 个等可能的算术相位。若再接一个独立的 $D$ 维寄存器，每个零门施同一幺正，末次读准算术相位的最佳概率为 $\min(1,D/110)$，$D=8$ 时为 $4/55$。若原生读者只得到沿三个 Bloch 正轴之一制备的一枚量子比特，其单独成功率为 $(1+\sqrt{2/3})/330$。三个比特态两两内积非零，这种读者须配 $330$ 个独立辅助维度才能次次读准。这里所读的是停止时刻模算术循环节的余数。 [三拍轨道与算术相位读数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434341714) 令 $t=2\ell-1$、$X=64^\ell$，在该层 $X-1$ 或 $X+1$ 的倍数中均匀取一个父址。计入哨兵后，前一族的六十四进字两半逐位互补，后一族两半相同。每个 $\ell\ge3$ 时，两族分别恰占 $32$ 和 $98$ 个带符号算子。前一族在这 $32$ 个算子上的条件分布趋于均匀。后一族的门词形如 $w,1,w$，若 $w$ 的积为 $A$，则终端为 $(A g_1)^2g_1^{-1}$，这 $98$ 个算子的极限概率从 $1/144$ 至 $5/72$ 不等。分别在各族的所有父址与所有补零端点上取最低 Robin 余量，两者都无条件趋于 $e^\gamma\ln2>0$。当 $\ell=3$ 时，两族的最低值分别为 $0.5258209513\ldots$ 与 $0.8013297225\ldots$，由父址 $1874322450$ 和 $1816664850$ 各补一帧零取得。 [整族最低余量与正证书](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434047190) · [两类门分布与五帧穷举](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434078697)
 
    将穿喉在四元数载荷上建模为 $J(q)=\bar q i$。共轭 $C(q)=\bar q$ 把 $T_{u,v}$ 变为 $T_{v,u}$，而 $J=T_{1,-i}C$。$C$ 翻转三个虚轴，故 $\det J=-1$。两次穿喉给出 $J^2(q)=-iqi=T_{i,i}(q)$，回到双侧门群。加入 $J$ 后，闭包由原来的 $288$ 个保定向算子及其反定向陪集组成，共 $576$ 个带符号算子，或 $288$ 个射影算子。$J^2$ 在子午平面 $\operatorname{span}_{\mathbb{R}}(1,i)$ 上恒等，而 $J^2(1+j)=1-j$，与 $1+j$ 的射影方向也不同。
 
@@ -480,7 +481,7 @@ $$
 取去点 Klein 瓶的表示 $a^2 b^2\mu_1\mu_2\mu_3\mu_4=1$。将四个周线 $\mu_i$ 都送到 $\mathbb Z/2$ 的非零元，$a,b$ 的像可任取。得到四个连通二重覆盖，补点后每个周线映到 $\mu_i^2$，在纤维上作用为恒等。一次覆盖已因一个锥顶的非平凡半转而失败。这四个覆盖子群在 $S_4$ 中的像都是全群，否则指数二迫使其像为 $A_4$，而覆盖特征与符号特征在周线上取值不同。覆盖也不可定向，因为定向二重覆盖的特征在周线上取零。补点曲面的 Euler 示性数为 $2\chi(K)-4=-4$，故不可定向亏格为六。四个新锥角各为 $6\pi$，面内积分曲率 $8\pi$ 与顶点亏量 $-16\pi$ 合为 $2\pi\chi=-8\pi$。[平坦延拓与最小分支覆盖](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429766986)
 :::
 
-输运会置换同一四面体内的四个顶点。若发送者和接收者只共享这两个四面体的区分，输入所属的四面体仍是一个可测的比特。读出这个比特，要先约定仪器能否回答“无法判定”。
+输运会置换同一四面体内的四个顶点。若发送者和接收者只共享这两个四面体的区分，输入所属的四面体仍是一个可测的比特。读出这个比特，要先约定仪器能否回答“无法判定”。 若收发双方的相对朝向未知，[附录 J.8](appendix-j-s08-heralded-cube-conversions.md#thm-klein64-quantum-reference) 给出了读取同一符号所需的参考比特数。同一附录还给出[八类地址读出](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-eight-orbit-readout)与[副本转换的成功率](appendix-j-s08-heralded-cube-conversions.md#thm-klein64-heralded-copy-frontier)。 [同一参考态与读出器的联合设计](appendix-j-s08-heralded-cube-conversions.md#thm-klein64-gram-detector)把逐顶点正确率固定为 $1/40$，平均误报率低于 $0.002291$。
 
 ::: {.theorem #thm-klein64-tetrahedron-readout title="读取顶点所属的四面体" status="written-proof" proof="pf-klein64-tetrahedron-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Reading the tetrahedral orbit" request="https://github.com/the-omega-institute/trureturing-requests/issues/1538"}
 给定同一未知立方体顶点的 $n$ 份纯量子比特，仪器要报告三个坐标符号的乘积。取八个顶点中的最坏情形。要求每次有结论时都正确，三份输入的最优有结论概率为零，十二份为 $211/243$。若每次必须报告一个符号，三份和十二份的最优正确率分别为
@@ -496,8 +497,6 @@ $$
 
 十二份时将四个标签分解为常数方向及其三维正交补。由上述两块物理 Gram 形式，两种输入在这两个可区分扇区的权重都是 $61/243,182/243$。扇区内要区分的是一对等先验的纯态，另有一个与符号无关的重数因子。两对纯态的重叠模分别为 $c_0=192/732=16/61$ 和 $c_1=64/728=8/91$。重叠模为 $c$ 时，无误仪器的两条失败向量须保留该重叠，故平均失败率至少为 $c$；取两条共线失败向量与正交成功标签达界。强制作答时，两个纯态投影之差的非零特征值为 $\pm\sqrt{1-c^2}$，正确率为 $(1+\sqrt{1-c^2})/2$。按两扇区权重求和即得上式。[任意副本数的无误读出](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430139257) · [强制作答的最优率](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430166852)
 :::
-
-若收发双方的相对朝向未知，[附录 J.8](appendix-j-s08-heralded-cube-conversions.md#thm-klein64-quantum-reference) 给出了读取同一符号所需的参考比特数。 同一附录还给出[八类地址读出](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-eight-orbit-readout)与[副本转换的成功率](appendix-j-s08-heralded-cube-conversions.md#thm-klein64-heralded-copy-frontier)。
 
 ::: {.proposition #prop-klein64-octant-invariant-frames title="标架重标号下的十二个闭合帧" status="written-proof" proof="pf-klein64-octant-invariant-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7425268036" request="https://github.com/the-omega-institute/trureturing-requests/issues/1491"}
 在这两组各四个带标号的槽上，取实对称、迹为一的半正定密度矩阵。要求它在上述同时置换下不变。将非对角项乘以 $c$，再将矩阵平方并除以平方的迹，这一拍封闭在五维状态空间中。保留率 $c=1/2$ 时恰有十二个闭合帧，矩阵元全部有理。
@@ -848,13 +847,8 @@ $$
 
 固定双叶信道的保留因子后，制备方式决定哪些输出能够精确到达。这里的有理纯态是矩阵元素为有理数的秩一正交投影。它可以由非零有理向量生成，归一化后的单位振幅则可能含有根式。例如，两叶首坐标等幅同相时，投影的非零元素都是 $1/2$，单位向量的非零振幅是 $1/\sqrt{2}$。
 
-::: {.proposition #prop-ch39-klein64-rational-pure-reachability title="双叶信道的有理纯态可达域" status="written-proof" proof="pf-ch39-klein64-rational-pure-reachability" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, rational pure-state preparations" request="https://github.com/the-omega-institute/trureturing-requests/issues/1514"}
+::: {.proposition #prop-ch39-klein64-rational-pure-marginal title="有理纯态的双叶边际" status="written-proof" proof="pf-ch39-klein64-rational-pure-reachability" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, rational pure-state preparations" request="https://github.com/the-omega-institute/trureturing-requests/issues/1514"}
 记两叶的二阶边际为 $S(x,z)=\tfrac12\begin{pmatrix}1+z&x\\x&1-z\end{pmatrix}$。对有理数 $x,z$，$S(x,z)$ 是某个有理纯态的部分迹，当且仅当 $1-x^2-z^2$ 是三个有理数的平方和。
-
-设 $r=1-\eta\in\mathbb Q\cap[0,1]$，深度 $n$ 为正整数。有理八阶矩阵 $N$ 是有理纯态经上述均匀双叶信道迭代 $n$ 步的输出，当且仅当存在 $X,Z\in\mathbb Q$，使 $N=S(X,Z)\otimes I_4/4$，且满足相应条件。
-
-- 若 $r>0$，则 $1-(X/r^n)^2-Z^2$ 是三个有理数的平方和。一般有理密度输入可以达到 $(X,Z)=(3r^n/4,0)$，有理纯态无法达到该点。
-- 若 $r=0$，则 $X=0$ 且 $-1\le Z\le1$。整条有理竖直线段均可达。
 :::
 
 ::: {.proof #pf-ch39-klein64-rational-pure-reachability}
@@ -868,20 +862,18 @@ $$
 
 其中 $\operatorname{Im}_j p$ 是虚部的第 $j$ 个坐标。反过来，若 $1-x^2-z^2=b_1^2+b_2^2+b_3^2$ 且 $z>-1$，取 $v=(1+z,0,0,0)$、$w=(x,b_1,b_2,b_3)$。此时 $|w|^2=1-z^2$，所以 $d=2(1+z)$，代回便得到 $S(x,z)$。北极 $(0,1)$ 可取 $v=1,w=0$，南极 $(0,-1)$ 可取 $v=0,w=1$。圆周上的有理点余量为零，均满足三平方条件。
 
-从第一步起，门平均将每个四阶块变成其迹乘以 $I_4/4$，后续操作保持这种标量块结构。每一步换叶使 $z$ 反号，退相干将 $x$ 乘以 $r$，因此第 $n$ 步的全矩阵为
-
-$$
-N=S(r^n x,(-1)^n z)\otimes I_4/4.
-$$
-
-当 $r>0$ 时，由输出坐标唯一恢复 $x=X/r^n$、$z=(-1)^n Z$。输出 $(X,Z)=(3r^n/4,0)$ 对应缩放前的输入坐标 $(x,z)=(3/4,0)$，其差额 $1-x^2-z^2=7/16$ 必须是三个有理数的平方和。若成立，清除分母并约去公因子，便有本原整数解 $A^2+B^2+C^2=7D^2$，其中 $D>0$。若 $D$ 为奇数，三个模八属于 $\{0,1,4\}$ 的平方余数无法相加得到 $7$。若 $D$ 为偶数，等式模四迫使 $A,B,C$ 也全为偶数，与本原性矛盾。一般有理密度输入 $S(3/4,0)\otimes I_4/4$ 的边际正定，特征值为 $7/8$ 与 $1/8$，它经该信道恰好给出所需输出。
-
-当 $r=0$ 时，第 $n$ 步只能得到 $X=0$，而 $Z=(-1)^n z$，由部分迹的公式知 $|Z|\le1$。给定线段上的任一有理 $Z$，令 $z=(-1)^n Z$。若 $z>-1$，取 $v=1$，并选有理四元数 $w$ 使 $|w|^2=(1-z)/(1+z)$，则部分迹的纵坐标恰为 $z$。这样的 $w$ 总存在。把该非负有理数写成 $a/b$，其中 $a\ge0$、$b>0$ 为整数。由拉格朗日四平方定理，把 $ab$ 写成四个整数平方之和，再将这四个整数各除以 $b$，即得 $w$ 的坐标。若 $z=-1$，取 $v=0,w=1$。
-
 [原始书面证明](https://github.com/the-omega-institute/trureturing-books/issues/7637#issuecomment-7427450440)
 :::
 
-**有限分辨率下的制备秩。** 给定可达的输出坐标 $(X,Z)$，最小制备秩是所有能产生整矩阵 $S(X,Z)\otimes I_4/4$ 的有理密度输入的最小矩阵秩。这里的密度输入是有理、半正定、迹一的八阶实矩阵。对圆盘内任一有理输入坐标 $(x,z)$，将 $S(x,z)$ 放在两叶共用的一个叶内槽，即取 $S(x,z)\otimes ee^\top$，其中 $e$ 是四维标准基向量。它的部分迹仍是 $S(x,z)$，故制备秩至多为二。由有理纯态判据 [@prop-ch39-klein64-rational-pure-reachability]，$(x,z)$ 能由秩一有理输入给出，当且仅当径向余量 $1-x^2-z^2$ 是三个有理数的平方和。
+::: {.proposition #prop-ch39-klein64-rational-pure-reachability title="双叶信道的有理纯态可达域" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rank_one_reachability"}
+设 $r\in\mathbb Q$，$n=k+1$，$k$ 为自然数。对有理八阶矩阵 $N$，存在半正定、迹一、秩一的有理输入 $M$，使代数映射 $\operatorname{step}_r$ 迭代 $n$ 步恰好得到 $N$，当且仅当存在 $x,z\in\mathbb Q$，使 $1-x^2-z^2$ 为三个有理数的平方和，并且有整矩阵等式 $N=S(r^n x,(-1)^n z)\otimes I_4/4$。
+:::
+
+在物理信道中，$r=1-\eta\in[0,1]$。当 $r\ne0$ 时，可由输出坐标反解 $x=X/r^n$、$z=(-1)^n Z$，因而余量为 $1-(X/r^n)^2-Z^2$。点 $(X,Z)=(3r^n/4,0)$ 对应输入余量 $7/16$，无法写成三个有理数的平方和。一般有理密度输入能达到这个整矩阵，因此在 $0<r\le1$ 时，有理纯态的输出集合严格包含于一般有理密度输入的输出集合中。 [`strict_mixed_pure`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.strict_mixed_pure)
+
+当 $r=0$ 时，秩一输入恰好给出整条有理线段上的整矩阵 $S(0,Z)\otimes I_4/4$，其中 $Z$ 为有理数且 $-1\le Z\le1$，两个端点均可达。四平方定理可将余量 $1-Z^2$ 的一个平方项分配给被擦去的横坐标。 [`zero_retention_segment`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.zero_retention_segment)
+
+**有限分辨率下的制备秩。** 给定可达的整矩阵，最小制备秩是能产生它的有理密度输入的最小矩阵秩。对任意有理 $r$ 和正整数深度，一般有理密度输入能达到的整矩阵恰好是秩至多为二的有理密度输入能达到的整矩阵。 [`rank_at_most_two_suffices`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rank_at_most_two_suffices) 对圆盘中任一有理输入坐标 $(x,z)$，取 $S(x,z)\otimes ee^\top$，其中 $e$ 为四维标准基向量，即可用秩至多为二的输入实现同一边际。**手工推导。** 迹为一排除了秩零。于是当 $r\ne0$ 时，上述混合输入见证的最小制备秩为二。
 
 例如，输入圆盘中的 $(1/4,0)$ 与 $(1/4,1/4)$ 只差一个坐标的一个网格步长。前者的余量为 $15/16$，需要秩二。后者的余量为 $14/16=(3^2+2^2+1^2)/16$，秩一已足够。缩小网格步长后，任何内部邻域仍同时含有这两类点。
 

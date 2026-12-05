@@ -121,6 +121,120 @@ $$
 
 复算时，用前 10142 个正高度的 $3\cdot10^{-9}$ 区间计算 $F$ 的相应余弦分子，逐项加入前节的遗漏质量界。对每一行直接计算 $a_q=(4+12g-8f-8f^2)/27$、$b_q=(4+4g-8f^2)/27$ 和 $a_q-b_q=8(g-f)/27$，再做行列式及 $K$ 的区间运算。若只用此零表重新归一来标定 $(2,121)$ 的模板，其逆放大倍数小于 $9.765$。比较归一前缀和完整谱的六个纯返回率区间，各项误差小于 $0.00331$；非负混合的每个返回率因而也满足同一界。用这个前缀反演完整谱数据时，各权重误差至多为 $9.765(\delta+0.00331)$。前项来自返回率测量，后项是采用有限校准表的确定性预算。[零点表及全谱尾界](#mirror-quarter-native-zero-clock-three-returns)
 
+**完整零点钟能保住相对传播的符号吗？** `MODEL` 沿用
+[共用相位的 Klein64 参考比特](#thm-ou-klein64-shared-phase-recovery)。
+令路径符号 $s=\pm1$ 的均值 $u\in[-1,1]$ 表示两种相对传播的有符号可见度。
+独立于 $s$ 抽取带符号的零点纵标 $\gamma$，按重数给每次出现分配质量
+$1/((1+\gamma^2)Z)$。在临界线上，按共轭对写出 $\xi(1/2+z)$ 的乘积，
+在 $z=1$ 取对数导数，得到
+
+$$
+Z=\sum_{\gamma}\frac{1}{1+\gamma^2}=\frac{\xi'(3/2)}{\xi(3/2)}.
+$$
+
+在探测时长 $t$，增益 $k$ 将相位乘为 $kt\gamma$。令
+$F_k(t)=\mathbb E\cos(kt\gamma)$，则参考比特的 Pauli $X$ 条件均值是
+$s\cos(kt\gamma)$，平均读数是 $y_k=uF_k(t)$。[本书采用的经典 RH 结论][ou-full-clock-rh]
+
+::: {.proposition #prop-ou-full-clock-transport-sign title="全谱零点钟的符号与标定" status="written-proof" proof="pf-ou-full-clock-transport-sign" source="Issue #6142, comments 7434023840 and 7434047808" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1575"}
+对任意对称相位概率律，令 $F_k$ 为其实余弦矩，$F_0=1$。
+正偶数 $K$ 给出 $n=K+1=2q-1$。在指标 $0,\ldots,K$ 上，
+归一化 Toeplitz Gram 矩阵为 $G_{ab}=F_{|a-b|}$。
+令 $B=u(G-I)$，即对角线为零、其余项为读数 $y_{|a-b|}$。
+若 $\widehat u$ 是 $B$ 的中位特征值取负，则
+
+$$
+\widehat u=u(1-\lambda_q(G)),
+$$
+
+其中 $\lambda_q$ 从大到小计数。若保留 $j$ 个共轭相位对（余弦原子），
+遗漏质量为 $\delta$，则当 $q>2j$ 时，
+
+$$
+0\le\lambda_q(G)\le\frac{n\delta}{q-2j}.
+$$
+
+标定时可用任意整数 $K\ge1$。若某个相位原子质量至少为 $p\in(0,1]$，
+则 $c=\max_{1\le k\le K}|F_k|$ 满足尖锐下界
+
+$$
+c\ge\max\!\left(0,\frac{(K+1)p-1}{K}\right).
+$$
+
+若向量 $(F_k)_{k=1}^K$ 已知且 $c>0$，每项读数的加性误差绝对值
+至多为 $\varepsilon\ge0$，则估计 $u\in[-1,1]$ 的最坏情形绝对误差
+最小为 $\min(1,\varepsilon/c)$。
+:::
+
+::: {.proof #pf-ou-full-clock-transport-sign}
+减去 $I$ 将 $G$ 的特征值整体平移。$u<0$ 时，乘以 $u$ 反转排序，
+而 $q$ 位于奇数列的中央。故两种非零符号都满足
+$\widehat u/u=1-\lambda_q(G)$，$u=0$ 时估计也为零。
+
+相位 $\theta$ 的一对共轭点贡献
+$\cos((a-b)\theta)=\cos(a\theta)\cos(b\theta)+\sin(a\theta)\sin(b\theta)$。
+这是两个外积之和，因而半正定，秩至多为二。保留部分的秩至多为 $2j$。
+遗漏矩阵 $T$ 半正定，且对角元都是 $\delta$，故迹为 $n\delta$。
+秩扰动的特征值交错给出 $\lambda_q(G)\le\lambda_{q-2j}(T)$。
+后者至多是最大的 $q-2j$ 个特征值的均值，故至多为 $n\delta/(q-2j)$。
+对任意可数纯原子纵标律，固定 $j$，令偶数 $K$ 趋于无穷，右端趋于
+$2\delta$。再增大 $j$ 使 $\delta$ 趋于零，便得到与时长无关的一致收敛。
+[全谱反转与尾界][ou-full-clock-tail]
+
+令 $n=K+1$，把非负 Fejér 核
+$L_n(x)=|\sum_{a=0}^{n-1}e^{iax}|^2/n$ 的中心移到该原子。
+由于 $L_n(0)=n$，其积分至少为 $np$。对称性使傅里叶系数为实数。
+展开核，用三角不等式将积分上界写为
+$1+2c\sum_{k=1}^{K}(1-k/n)=1+Kc$，即得下界。
+若 $p\ge1/n$，在单位根 $1$ 处放质量 $p$，在其余 $n$ 次单位根上
+均分剩余质量，每项前 $K$ 阶系数均为 $(np-1)/K$。
+若 $p\le1/n$，用全部 $n$ 次单位根上的均匀律，前 $K$ 阶系数全为零。
+两种分布都关于共轭对称。
+
+取 $|F_k|=c$ 的坐标，用读数除以 $F_k$ 后截到 $[-1,1]$，误差至多为
+$\varepsilon/c$。恒估为零给出误差上界 $1$。反过来，令
+$m=\min(1,\varepsilon/c)$，则 $u=\pm m$ 都允许观测向量为零。
+任何估计在这两个值中至少对一个误差不小于 $m$。
+[Fejér 下界与标定误差][ou-clock-calibration]
+:::
+
+`CERT` 取 $K=4$、$t=1/8$，全谱中位值 $\lambda_3(G)>1.15495$，
+所以对任意非零 $u$，无误差的中位估计都会反转其符号。
+证书用前 10142 个正纵标及其共轭，保留全谱的归一化分母 $Z$。
+保留矩阵的前五个矩分别距
+$(99422,-19445,-10809,8489,13036)/10^5$ 不到 $10^{-5}$。
+相应整数 Toeplitz 矩阵减去 $115500 I$ 后，顺序主子式的符号为
+$(+,-,-,+,+,+)$，其中含空子式。两次变号给出两个负特征值，
+所以近似矩阵缩放后的中位值大于 $1.155$。
+每行的绝对误差和小于 $5\cdot10^{-5}$，也界定了特征值的扰动。
+补回遗漏的半正定项只会抬高中位值。[全谱反转证书][ou-full-clock-tail]
+
+`CERT` 在 $t=4/25$，同一保留矩阵的中位值低于 $0.85005$，
+加上遗漏矩阵的迹仍小于 $0.88$，故全谱中位值也低于 $0.88$。
+将 $[1/8,4/25]$ 分成 32 个子区间，对各段的首阶保留余弦和作区间包围，
+再加遗漏质量，所得上界均低于 $-0.13$。由于总质量有限，各矩的余弦级数
+一致收敛，故中位值随 $t$ 连续。区间内部必有一点使 $\lambda_3(G)=1$，
+此时所有 $u$ 的中位读数都为零，首阶增益仍满足 $F_1<-0.13$。
+[中位读数消失的数值证书][ou-clock-blind]
+
+`CERT` 余项界给出两组对所有时长都成立的充分增益数。
+$K=198$、$j=15$ 时，$\lambda_q(G)<0.998226$，足以在无误差时保住符号。
+$K=40{,}568$、$j=4{,}307$ 时，$\lambda_q(G)<0.038174$，
+也就是非零可见度的相对偏差小于 $0.038174$。[全谱尾质量证书][ou-full-clock-tail]
+
+已知 $F_k(t)$ 时，可以直接用标定系数的符号和大小恢复可见度。
+例如，在同一 $t$ 用已知 $u=1$ 的参考制备，就能分别标定这些系数。
+首个正纵标单独占有的概率质量大于 $0.10794876$。
+映到相位后，重合只会增加该原子的质量。由 Fejér 界，
+在任意时长，前九个增益至少有一个满足 $|F_k(t)|>0.00883196$。
+相对传播的有符号可见度由这些比特读数估计。比较两条路径的固有时
+需要另行比较时钟。[首纵标质量与九项标定界][ou-clock-calibration]
+
+[ou-full-clock-rh]: ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh
+[ou-full-clock-tail]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434023840
+[ou-clock-calibration]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434047808
+[ou-clock-blind]: https://github.com/the-omega-institute/trureturing-requests/issues/1575#issuecomment-7434113379
+
 <a id="mirror-native-bridge-signed-revival"></a>
 
 **任意多次分支读数都相同，两种传播还能在终点分开吗？** `MODEL` 在[24 个有符号测站](#mirror-quarter-native-bridge-observation)上比较两个作用。一个是双侧门 $Vx=\bar Hx\bar H$，满足 $V^3=I$。另一个是左乘 $Sx=Hx$，满足 $S^3=P$，其中 $P|x\rangle=|-x\rangle$ 对换对跖点。两者都将分支前移一位。对 $Z=V,S$ 分别取哈密顿量 $aA+b(Z+Z^{-1})$。初态位于一个给定分支，每次投影只读分支。
@@ -130,6 +244,24 @@ $$
 改在终点分辨有符号测站。设 $a=0$、$b>0$，等待 $\tau=2\pi/(3b)$，中途保持相干。写 $\Pi_\pm=(I\pm P)/2$、$\omega=e^{2\pi i/3}$。双侧门演化为 $\omega I$，左乘演化为 $\omega\Pi_++\bar\omega\Pi_-$。输入 $|1\rangle$ 时，前者读到 $|-1\rangle$ 的概率为零，后者为 $|\omega-\bar\omega|^2/4=3/4$。等先验下，单次最优测量的错误率是 $(2-\sqrt3)/4$。理由是两输出态的内积绝对值最小为 $1/2$，由两个奇偶分量等重的输入达到，随后用二元纯态的 Helstrom 测量。
 
 两次并行调用还可完全区分。令 $|\pm\rangle=(|1\rangle\pm|-1\rangle)/\sqrt2$，制备 $(|++\rangle+|+-\rangle+|--\rangle)/\sqrt3$。两个探针各自在同一初始分支。忽略已知公共相位，三项在两种演化下的相对相位为 $1,\omega,\omega^2$，所以两输出的内积为零。这个检验要求保留对跖点的相干性，并在终点联合测量两个探针。
+
+<a id="ou-klein64-resonant-phase-readout"></a>
+
+**三次读数能消去同一随机相位，同时保留输运符号吗？** `MODEL` 在 [Klein64 参考位实验](#ou-klein64-shared-phase-recovery)中，令两条路线的符号 $s=\pm1$ 等可能，可见度大小为 $0\le v\le1$。每次试验共用一个隐藏相位 $\theta$，在给定 $s,\theta$ 时独立制备各参考位。正整数增益 $k$ 在试验前选定，该位沿泡利 $X,Y$ 轴的读数均值分别为 $sv\cos(k\theta)$、$sv\sin(k\theta)$，沿 $Z$ 轴的均值为零。先想象增益 $1,1,2$ 的三个钟面。前两根指针的角度相加，恰好追上第三根指针。怎样用每根指针一次二值读数检验这个关系？
+
+::: {.proposition #prop-ou-klein64-resonant-phase-readout title="共用相位的三参考位共振判别" status="written-proof" proof="pf-ou-klein64-resonant-phase-readout" source="Issue #6142, comment 7434243963" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1577"}
+固定三个正整数增益。允许任意联合测量，先对两种符号的正确率取平均，再取所有相位中的下确界。若重排后 $c=a+b$，这个最坏正确率的最大值为 $1/2+v^3/8$。其余三元组以及任何一个或两个正增益的最大值均为 $1/2$。
+:::
+
+::: {.proof #pf-ou-klein64-resonant-phase-readout}
+若 $c=a+b$，按增益 $(a,b,c)$ 的次序，等概率选择 $XXX,XYY,YXY,YYX$ 四组测量轴中的一组。将三个正负读数相乘，选中最后一组时再反号，用结果猜 $s$。展开 $\Re[e^{ia\theta}e^{ib\theta}e^{-ic\theta}]=1$ 即得这四个带符号的乘积项。因此对每个相位，输出的条件均值均为 $sv^3/4$，判断正确的概率为 $1/2+v^3/8$。
+
+任一测量的最坏正确率至多为它在均匀相位下的均值。对 $d\le3$ 个参考位和计算基二进制字 $x$，记 $q(x)=\sum_j k_jx_j$。均匀相位平均后，密度矩阵只保留 $q(x)=q(y)$ 的元素，值为 $2^{-d}(sv)^{d_H(x,y)}$，其中 $d_H$ 是汉明距离。只有奇距离能区分符号。距离一会改变正增益之和。距离三要求两个互补子集的增益和相等，即一项等于其余两项之和。按 $c=a+b$ 排序时，仅有无序字对 $110,001$ 满足条件。两种符号的平均密度矩阵之差仅在这对非对角位置取 $v^3/4$，迹范数为 $v^3/2$。由等先验二元判别公式得到上述上界。其余情形的平均态相同，公平猜测达到上界 $1/2$。
+:::
+
+`ARGUED` 现在保留增益 $1,1,2$ 和四组测量轴，允许三个相位分别取 $\theta_1,\theta_2,\theta_3$。乘积输出的条件均值变为 $sv^3\cos(\theta_1+\theta_2-2\theta_3)/4$。在本书的经典 RH 输入下，按 $1/(1+\gamma^2)$ 给每个带符号零点纵坐标赋权并归一化，令 $F(t)=\mathbb E\cos(t\gamma)$。每一组共用一次抽样，各组相互独立。三个位全共用、仅前两位共用、仅第三位与其中一位共用，以及三位全部重抽，对应的均值依次为 $sv^3/4$ 乘以 $1,\ F(2t)^2,\ F(t)^2,\ F(t)^2F(2t)$。 [@thm-ou-ch03-imported-rh]
+
+`CERT` 在校准试验中记录所制备的符号 $s$，以 $s$ 乘以带符号的乘积输出作为分数，并取 $v>0$。该分数的均值为上述条件均值再乘以 $s$。若重新公平抽取符号并隐藏标签，单看乘积的正负始终等可能。取 $t=1/8$。使用前 $10142$ 对纵坐标的公布误差，以 $\xi'(3/2)/\xi(3/2)$ 归一化，并以遗漏的总权重夹住余下的每个余弦和，得 $-0.004566<F(t)^2F(2t)<-0.003608$。因此三次独立重抽的平均分数为负，全共用的平均分数为正。若全共用与全重抽的试验占比分别为 $q,1-q$，记 $B=F(t)^2F(2t)$，平均分数在 $q_*=-B/(1-B)$ 过零，且 $0.00359<q_*<0.00455$。这个读数可以检验参考位是否共用一个零点。比较两条路径经历的固有时，还需时钟读数。[零点区间与复算程序](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434243963)
 
 <a id="mirror-quarter-zero-clock-frequent-observation"></a>
 
