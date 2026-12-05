@@ -40,6 +40,34 @@ A pure state realizes the six masses precisely when $z=2\sqrt{xy}$ and there exi
 On two paired corners per side take $\rho=\tfrac14\begin{pmatrix}I&U\\ U^T&I\end{pmatrix}$ and extend by zero. Use a real rotation $U$ with cosine $3/5$ and sine $4/5$. Two eigenvalues are $1/2$ and the others are zero. In equal-then-distinct corner order within the positive, negative and cross-side groups, the masses are $(1/4,0,1/4,0,9/50,8/25)$. Thus $\alpha=\beta=1$ while $\gamma=9/25$. The interval excludes a pure state, and the minimum rank for these six readings is exactly two. [Achievable region and rational witness](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436993940)
 :::
 
+::: {.theorem #thm-klein64-pure-corner-overlap title="A pure-state test for all six address masses" status="written-proof" proof="pf-klein64-pure-corner-overlap" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438182847" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+For positive totals $x,y,z$ in the preceding theorem, a pure state realizes the six masses exactly when $z=2\sqrt{xy}$ and the equal-corner share $\gamma$ of cross-side events lies in the table below. Exchange the sides so that their two conditional corner collision probabilities satisfy $1/4\le\alpha\le\beta\le1$. Put $r=\sqrt{\alpha-1/4}$, $s=\sqrt{\beta-1/4}$, $L=1/4-rs$, $U=1/4+rs$, and $m(t)=(1+\sqrt{2t-1})/2$ for $t\ge1/2$.
+
+| Corner collision probabilities | All attainable $\gamma$ |
+| --- | --- |
+| $r=0$ | $\{1/4\}$ |
+| $\beta\le1/2$ | $[L,U]$ |
+| $\alpha<1/2<\beta$, $r>0$, $b=m(\beta)\le h=(1+s/r)/4$ | $[L,U]$ |
+| $\alpha<1/2<\beta$, $r>0$, $b>h$ | $[(1-b)(1-\sqrt{6\alpha-2})/3,U]$ |
+| $\alpha\ge1/2$, $a=m(\alpha)$, $b=m(\beta)$ | $[0,a+b-2ab]\,\cup\,[ab,U]$ |
+
+The last row has a gap precisely when $3ab>a+b$. For example, $\alpha=\beta=5/8$ allows $[0,3/8]\cup[9/16,5/8]$ and excludes $\gamma=1/2$. With $\alpha=3/8$, $\beta=5/8$, the least overlap is $1/24$, attained by $(0,1/6,5/12,5/12)$ and $(3/4,1/4,0,0)$. If one same-side total vanishes, purity forces $z=0$ and every collision probability in $[1/4,1]$ on the surviving side occurs.
+:::
+
+::: {.proof #pf-klein64-pure-corner-overlap}
+Let $u=(1,1,1,1)/4$. The four-corner population vectors $p,q$ lie on spheres centered at $u$ in the sum-one hyperplane, of radii $r,s$. Their dot product is $\gamma$. Through collision probability $1/2$, cutting such a sphere by the simplex leaves it path connected. Two open negative-coordinate caps cannot meet because the other two coordinates would have sum above one and squared sum above $1/2$. A great-circle arc can be detoured along the boundary of each cap it crosses. At $1/4$ the sphere is a single point. For collision probability $t\ge1/2$, the region with a prescribed largest coordinate is connected as well. Every tail distribution $v$ on the three other corners determines a unique continuous choice $w\in[1/2,1]$ with $w^2+(1-w)^2\|v\|^2=t$. The vector is $(w,(1-w)v)$ in that ordering. Thus each product of connected regions gives an interval. Permuting corners identifies all choices of one prescribed largest corner, or leaves two cases when both are prescribed.
+
+Centered Cauchy–Schwarz gives $L,U$. A common ray with one large and three equal small coordinates always attains $U$. For $\beta\le1/2$, opposite displacements along $(1,1,-1,-1)/2$ attain $L$. For $\beta>1/2$ the largest coordinate $w$ of $q$ satisfies $w\ge\beta$ and $\beta\le w^2+(1-w)^2$, hence $w\ge b$. The vector $q=(b,1-b,0,0)$ permits the antipode $p=u-(r/s)(q-u)$ precisely if $b\le h$.
+
+If $b>h$, that antipode is infeasible for every $q$. At a minimum $p$ must therefore have a zero coordinate, since an interior minimum of a nonconstant linear functional on a sphere can occur only at its antipode. The entire sphere fits inside the simplex at $\alpha\le1/3$, so here $\alpha>1/3$. By reverse ordering take $p_1=0$, $q_1=w\ge b$. Centering the remaining three coordinates gives
+$$
+p\cdot q\ \ge\ (1-w)/3-\sqrt{\alpha-1/3}\sqrt{\beta-w^2-(1-w)^2/3}.
+$$
+The derivative of this lower bound has the sign of $(4w-1)\sqrt{\alpha-1/3}-\sqrt{\beta-w^2-(1-w)^2/3}$, positive for $w>h$ wherever the radicand is positive. Continuity includes its endpoints. The minimum at $w=b$ occurs for the above $q$ and $p=(0,c,(1-c)/2,(1-c)/2)$ with $c=(1-\sqrt{6\alpha-2})/3$.
+
+In the last row, equal largest corners contribute at least $ab$. Putting the two remaining masses at different corners attains $ab$. With different largest corners, disjoint two-point supports attain zero. Let $w,v$ be the largest coordinates, and $P,Q$ the respective total masses at the other two corners. Then $p\cdot q\le w(1-v-Q)+v(1-w-P)+PQ\le w+v-2wv\le a+b-2ab$. Two-point populations $(a,1-a)$ and $(1-b,b)$ on the same two corners attain this endpoint. The connected regions therefore yield exactly the stated union, including ties at $1/2$. [Full derivation](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438182847)
+:::
+
 For example, $I_8/8$ gives mass $1/2$ to each diagonal class. This readout chooses an orthonormal address basis. The twelve-copy coherent encoding uses its Gram matrix for the physical adjoint. To report an individual ordered cell, give each endpoint seven signals under a common unknown rotation. With $14,15,16$ reference qubits, respectively, the minimum numbers of visible, input-independent preparation labels are $36,8,1$ for positive success on every cell with zero wrong reports. [Complete address readout and proof](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-full-ordered-readout)
 
 ### Multiplying invertible corner words
