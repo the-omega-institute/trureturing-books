@@ -211,6 +211,7 @@
     - [Two Clock Readings of a Common Four-Spectrum Cutoff](appendix-h-four-spectrum-clock-readings.md)
     - [A light-spectrum CP time window in the one-singlet lift](appendix-a-light-spectrum-cp-window.md)
       - [The four-mass-pole threshold in the one-singlet lift](appendix-h-light-spectrum-cp-window.md)
+  - [H.3 The Tidal Volume Coefficient of a Small Four-Dimensional Vacuum Causal Diamond](appendix-h-vacuum-causal-diamond.md)
 - [Appendix I Automorphic Theta Lifts, Hecke Eigenvalue Spectra, and CM Weil Positivity Certificates](appendix-i.md)
   - [I.1 Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
   - [I.2 Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
