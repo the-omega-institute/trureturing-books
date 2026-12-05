@@ -122,6 +122,34 @@ $$
 | $773/507$ | 5 | 773 | 773 | 773 | 41 | 773 |
 :::
 
+把每对正交槽看作同一平面内的两根刻度线。七槽若有三对这样的刻度线，余下的单槽 $s$ 决定三个平面的相对位置，只有各对在自己平面内的转角可变。
+
+::: {.proposition #prop-seven-slot-orthogonal-pairs title="三对正交槽的有理读数与分母" status="written-proof" proof="pf-seven-slot-orthogonal-pairs" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7434368075 and 7434389425" request="https://github.com/the-omega-institute/trureturing-requests/issues/1579"}
+在七槽三维实单位紧标架中指定三对互不相交的正交槽，固定各对的顺序和一个循环取向。平方 Gram 表全有理，当且仅当各对的一根线可用三个独立参数 $(u:v)\in\mathbf P^1(\mathbf Q)$ 按下式表示。配偶的参数为 $(-v:15u)$。设 $N(u,v)=v^2+15u^2$，一根线与单槽的内积平方为 $4v^2/(9N(u,v))$。循环相邻两对中参数为 $(u:v),(t:w)$ 的两根线之间，内积平方为
+
+$$
+\frac{(vw+15uw-15vt-45ut)^2}{36N(u,v)N(t,w)}.
+$$
+
+在全族的平方 Gram 元中，约分分母的素因子恰为 $3$ 及在 $\mathbf Q(\sqrt{-15})$ 中分裂的素数。$3$ 的分母指数最大为二，每个分裂素数的指数均无上界。每张带标号实表恰有 $64$ 个实 Gram 原像，构成一个列换号轨道。对有理表，令 $N_i=N(u_i,v_i)$，每个原像的矩阵元恰好生成 $\mathbf Q(\sqrt{15},\sqrt{N_1},\sqrt{N_2},\sqrt{N_3})$。在固定配对的实读数族中，次数 $2,4,8,16$ 各自稠密。四种谱比下，六个指定地址都无法保留各自的原读数。
+:::
+
+::: {.proof #pf-seven-slot-orthogonal-pairs}
+令 $M$ 的三列为各对所在平面的单位法向 $n_j$。每对的投影之和为 $I-n_jn_j^t$，故紧性给出 $MM^t=2I/3+ss^t$。于是 $M^tM=2I/3+zz^t$，其中 $z$ 为单位向量。其对角元均为一，故 $z_j^2=1/3$。选定法向和 $s$ 的符号后，由 $Mz=\sqrt{5/3}\,s$ 得 $n_j\cdot s=\sqrt5/3$，各法向两两内积为 $1/3$。因此可写
+
+$$
+n_j=(\sqrt5\,s+2h_j)/3,\qquad e_j=(2s-\sqrt5\,h_j)/3,\qquad f_j=s\times h_j,
+$$
+
+其中 $h_j$ 是 $s^\perp$ 中互隔 $120^\circ$ 的单位向量。对平面内的单位向量 $U=c e_j+b f_j$，单槽读数给出 $4c^2/9$。到另一对两槽的平方之和为 $1-(U\cdot n_k)^2$，而 $U\cdot n_k=(\sqrt5 c\pm\sqrt3 b)/3$。平方表因此确定 $c^2,b^2,\sqrt{15}\,cb$。当这些数有理且 $c\ne0$ 时，$b/(\sqrt{15}c)$ 有理。因此在整体符号意义下 $(c,b)=(v,\sqrt{15}u)/\sqrt{N(u,v)}$，$c=0$ 对应 $(1:0)$。直接取内积即得上式，其中选择循环取向使 $f_j\cdot e_{j+1}=\sqrt{15}/6$。任意三个有理参数都给出有理平方表。
+
+取互素整数坐标。对惰性素数 $p$，$-15$ 模 $p$ 为非平方，故 $N$ 为单位。在 $p=3,5$ 处，$N$ 的赋值为零或一，等于一恰当 $p\mid v$。若 $p\mid v$ 或 $p\mid w$，跨对分子中被平方的式子被 $p$ 整除，平方后抵消两项范数可能引入的分母。单槽公式中 $v^2$ 也足够抵消范数。$(0:1)$ 的单槽读数 $4/9$ 达到指数二。对任一分裂素数，取 $u=1$ 并让整数 $v$ 在 $\mathbf Q_p$ 中逼近 $\sqrt{-15}$，单槽读数的分母指数便任意大。这也包括 $p=2$，因为 $-15\equiv1\pmod8$。在 $73$ 处，$(-15)^{36}\equiv-1\pmod{73}$，而每个 $g_i$ 的分母恰含一次 $73$，各谱比 $r$ 均为单位。因此 $rg_i^2$ 的赋值为 $-2$，全部平方 Gram 元却在该处整。[三对正交槽的参数化与分母证明](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7434368075)
+
+同一实表保留指定的三对零边，故可用共同正交变换将每个原像置于上述标准三平面。单槽平方与另一对的平方和确定 $c^2,b^2$ 和带号的 $cb$，由此复原每条带标号直线的二阶投影。只剩列换号自由度。非零内积图连通，否则大小为 $m$ 的真分块在投影 $3G/7$ 中的秩等于迹 $3m/7$，与秩为整数矛盾。因此 $2^7/2=64$ 种换号给出不同 Gram 矩阵。
+
+若某行 $cb\ne0$，它与配偶的两个单槽内积之积为 $\pm4cb/9$，是 $\sqrt{15}$ 的非零有理倍。否则各线为 $e_i,f_i$，跨平面内积可取 $\pm\sqrt{15}/6$。单槽内积 $\pm2v_i/(3\sqrt{N_i})$ 随后给出每个 $v_i\ne0$ 的 $\sqrt{N_i}$，而 $v_i=0$ 时已有 $\sqrt{N_i}=|u_i|\sqrt{15}$。全部内积都属于所列数域，因为配偶的范数是 $15N_i$。所以任一七槽有理秩三常对角投影的零边图中，匹配数至多为二。取 $u=1$ 和 $v=1,2,4,8$ 得到范数 $16,19,31,79$，其中 $15,19,31,79$ 的平方类独立。固定这些范数的任一平方类 $d$，圆锥 $v^2+15u^2=dz^2$ 具有有理点，过该点的有理直线给出稠密的实参数方向。三对独立选择，便使四种次数各自稠密。[实原像及其生成域](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7434389425)
+:::
+
 现在允许任意紧标架。在六个原值中任选五个，逐个地方都能补全，而实表中无理概率的最小个数也可精确算出。
 
 ::: {.proposition #prop-klein64-partial-address-hasse title="五个地址读数的局部整体反例" status="written-proof" proof="pf-klein64-partial-address-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430429070" request="https://github.com/the-omega-institute/trureturing-requests/issues/1533"}
