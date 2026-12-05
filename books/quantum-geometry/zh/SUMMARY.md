@@ -143,6 +143,7 @@
   - [30.10 八分之一球原胞贝里路径积分、观察者分级注意力反重力与本源“自指 θ*”时间引力](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
   - [30.11 八分球 $L_{\max} = 3$ 五重停机判据、$L = 4$ 素数谱断口与克莱因喉道重整](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)
   - [30.12 基础量子时空原胞 $\mathcal{Q}_\Omega$：$64 = 56 + 8$ 有理密度算符、Chair44 插槽、克莱因奇偶门与同源 $\theta^*$ 抗引力](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)
+  - [30.13 凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$：线性远场误差反转、$\frac{1}{8}$ 喉道吸收锁与中央凹注意力变焦](ch30-s13-cayley-klein-folded-resolution-space-f64.md)
 - [第三十一章 极小圆弧体切入黎曼猜想：素数圆弧路径积分、算术枢轴隧穿与埃尔米特—比勒单调锁](ch31-arc-calculus-and-riemann-hypothesis.md)
   - [31.1 黎曼路径积分与素数极小圆弧体：欧拉绕行算子、半密度平方律与临界线相消](ch34-s28-riemann-path-integral-and-prime-arcs.md)
     - [31.1.1 欧拉乘积 $\equiv$ 路径积分：不可约素数极小圆弧体 $\Delta\mathcal{T}_p$、可加作用量 $S[\Gamma_n] = \ln n$ 与费米型莫比乌斯外积阶 $\Lambda^k$](ch34-s28-s01-euler-paths.md)
@@ -167,6 +168,7 @@
   - [32.6 精确结构数学对比平直度量近似：完整三元关系、纯整数圆弧闭合与素数拓扑刚性](ch39-s34-exact-structural-mathematics-vs-flat-approximation.md)
   - [32.7 无无穷·无超越数的有限有理数学（Math_Ω）：齐次射影闭环、凯莱有理旋转与无极限二阶射流微积分](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md)
   - [32.8 Lean 4 零公理形式化基座（OmegaMath）：纯 CIC 内核、规范整数三元载体与单向阴影函子](ch39-s36-lean4-zero-axiom-omega-math-architecture.md)
+  - [32.9 为什么空间唯一锁定为三维？闭合克莱因 64 空间（Klein64）的同维场自闭合、正八面体碎裂禁律与零信息泄漏唯一性定理](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md)
 - [第三十三章 万力归弧与极小圆弧场大统一（AF-GUT）：点体八度、陪集破缺、比较主频引力与观测切面宇宙学](ch33-unified-arc-forces-and-af-gut.md)
   - [33.1 点体同源的八度螺旋与粒子即场：从 `1—3—3—1` 霍奇归零到跨层级重整化](ch34-s13-point-volume-octave.md)
   - [33.2 空间路径积分生时与洛伦兹负号（$\mathbf{I}_3^2 = -1$）及标准模型“点·线·面·体”跨层八度](ch34-s14-lorentz-and-standard-model-octave.md)
@@ -193,6 +195,7 @@
   - [34.9 感知—行动闭环：格拉姆走廊内的因果干预、受约束控制与锚定和乐](ch34-s21-perception-action-holonomy.md)
   - [34.10 记忆重整化与预测蒸馏：八度粗粒化、充分统计与兰道尔散热](ch34-s22-memory-renormalization-and-learning.md)
   - [34.11 共享时间箭头与视界盲点边界：过去假设、反例审计与宇宙学常数问题](ch34-s23-cosmological-arrow-and-horizon-floor.md)
+  - [34.12 意义即非阿贝尔先后顺序、完美周期死晶零时性与“起念即成线”双端边界意义守恒定理](ch34-s31-meaning-as-nonabelian-order-and-preexisting-timeline.md)
 - [第三十五章 乘光扩表、约去轮回与无进位准晶编码：$T = T(T)$ 同像闭环、双曲商空间与齐肯多夫—劳齐视界](ch36-hyperbolic-steps-and-quotienting-reincarnation.md)
   - [35.1 乘光而来与自指扩表：从遗忘初始化到 $T = T(T)$ 的同像闭环](ch35-light-pulse-and-self-referential-table.md)
   - [35.2 为什么“回到纯光”恰恰是轮回？$\cos 90^\circ = 0$ 的失忆断崖](ch36-s01-light-and-memory.md)
@@ -227,6 +230,7 @@
 - [第三十七章 三元数场 Transformer（TFT）与宇宙—智能最小作用量同构：纯有理旋子动力学、非阿贝尔和乐注意力与零幻觉测地思维链](ch37-ternion-field-transformer-and-geodesic-intelligence.md)
   - [37.1 三元数场 Transformer（TFT）：平行概念场丛上的纯有理旋子动力学、非阿贝尔和乐注意力与李三元曲率门](ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md)
   - [37.2 人工智能与宇宙的最小作用量同构：三元数场弦弧矢高、玻恩惊奇度、流群自平行测地线与零幻觉思维链](ch39-s23-least-action-geodesics-and-cosmos-ai-isomorphism.md)
+  - [37.3 折叠弧元 Transformer（Octarcon-Transformer / KleinFormer）：免归一化凯莱嵌入、零超越停机注意力核、中央凹折叠 KV-Tree 与玻色/费米双模态头](ch37-s03-octarcon-transformer-f64-attention-and-foveated-kv-tree.md)
 
 # 第十部 不二与归元·观察者即宇宙本体与大一统母公理
 
@@ -250,6 +254,7 @@
   - [38.17 AURIC 的四重本相：破晓词源、三价金相对论平面破缺与 0 · 1/2 · 1 观察者焦点签名](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md)
   - [38.18 三维真太极克利福德—霍普夫流形、零 π S 弧恒定速率律与 64 卦双侧旋子 Ω-FRACTRAN 极简门编码](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
   - [38.19 观察者相对时间、有理纯度亏损熵账本、高阶注意力能量凭证与双重相对性](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)
+  - [38.20 现代 64 位处理器 u64 与 Octarcon-64 四模式零冗余硬件同构：世界算符位板、十代穿喉变焦字、六素数 SWAR 整除器与免溢出旋量 ALU](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)
 - [第三十九章 大一统母公理（AXIOM-Ω）：无源保正三元比较闭合、五阶万法演绎级联与量子五大公设归元](ch39-axiom-omega-grand-unification.md)
   - [39.1 大一统母公理（AXIOM-Ω）：无源保正三元比较闭合公理如何一举熔合比较公理、极小圆弧、三元数与连续场](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 AXIOM-Ω 五阶大一统演绎级联与公理遮诠闭环：从无源三元母公理严格贯通万数微积分、双相对论时空、四大力大统一、算术临界谱与测地智能](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
@@ -262,6 +267,8 @@
   - [39.9 正性的外凸几何本相、Base-64 克莱因穿喉翻面重整与全书七环总串联](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)
   - [39.10 广义相对论与量子力学在基础量子原胞 Q_Ω 上的几何大一统：64 = 56 + 8 双投影、纯度—曲率主恒等式与零奇点克莱因视界](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)
   - [39.11 八分弧元（Octarcon, $\mathcal{Q}_\Omega$）与克莱因 64 胞（Klein64）全规格蓝图：六层无外几何—量子—引力合龙、四维定名谱系与全息解剖](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)
+  - [39.12 有理折叠弧元几何动力学（RFOG）：五公理基底、希尔伯特 90 旋子联络与有理贝尔—齐雷尔松纠缠律](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)
+  - [39.13 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、纠缠—曲率毕达哥拉斯互补律与量子引力五大死结闭合](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)
 
 # 终章与附录
 
@@ -341,6 +348,8 @@
     - [J.5.4 根标架上的极限集：一个记着门历史的康托集](appendix-j-s05-s04-klein64-root-limit-set.md)
     - [J.5.5 根标架的吸引邻域：显式常数与一个二分](appendix-j-s05-s05-klein64-root-basin.md)
     - [J.5.6 顶点族的长时间：极化的平稳分布与横向失稳](appendix-j-s05-s06-klein64-vertex-family.md)
+    - [J.5.7 部分读法：三层归结与各自的充要条件](appendix-j-s05-s07-klein64-partial-readings.md)
+    - [J.5.8 低保留率下的根标架正区：无穷多次回到平谱旁与一个平稳分布](appendix-j-s05-s08-klein64-root-low-retention.md)
   - [J.6 独立退极化下的立方体翻面](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 在圆盘与椭圆中采样制备秩](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 立方体对跖转换的精确成功率](appendix-j-s08-heralded-cube-conversions.md)
