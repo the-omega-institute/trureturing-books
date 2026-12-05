@@ -46,6 +46,28 @@ $$
 
 The identity follows by expressing the single-axis difference as a commutator and squaring. The lower and upper bounds have coefficients $4(1-|n\cdot m|)$ and $8$, respectively, multiplying the same $\|v\|^2$. The lower stability bound for recovery tends to zero as the axes approach parallelism.
 
+**One normal-axis readout on a known rational slice (hand derivation).** Fix a rational $0\le B<1$. For $u=(s,t),v\in\mathbb Q^2$ with $\|u\|^2,\|v\|^2\le B$, choose the unit spinor
+
+$$
+C(u)=\frac{(1-\|u\|^2)+2s i+2t j}{1+\|u\|^2}.
+$$
+
+Its $k$ coordinate is zero and its scalar coordinate is at least $(1-B)/(1+B)>0$. Put $E_k=\|H_k(C(u))-H_k(C(v))\|^2$. Then
+
+$$
+\frac{16(1-B)^2}{(1+B)^4}\|u-v\|^2\le E_k\le16\|u-v\|^2.
+$$
+
+A single known normal axis therefore controls address differences on this specified slice. Each relevant full-carrier circle fiber meets this slice at most once. The [paper derivation and boundary cases](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7430787151) use no RH. These are exact readings of states satisfying the chart premises. The preparation protocol must establish the chart and axis conditions; noise and timing are assessed separately.
+
+Apply the same known rational unit pair $L,R$ to both addresses. Put $F(q)=Lq\bar R$ and $n_R=Rk\bar R$. Direct expansion gives
+
+$$
+H_{n_R}(F(C(u)))=L H_k(C(u))\bar L.
+$$
+
+Calibrating the output by $\bar L(\,\cdot\,)L$ leaves both constants unchanged; a finite word uses its accumulated left and right factors. This requires the right-factor axis label and left-factor calibration. Discarding those records does not transfer the estimate to an untracked fixed-axis reading.
+
 **Closing a single-axis fiber under bilateral gates (manual derivation).** Can the [native bilateral gates](#sec-ch38-18-3) act on the classes obtained by identifying states with the same single-axis reading? Each gate must send states in one class to states in one class. Take $\mathbb F=\mathbb R$ or $\mathbb Q$ and work in $G_{\mathbb F}=\{q\in\mathbb H(\mathbb F):\|q\|^2=1\}$. For each axis $a\in\{i,j,k\}$, its rotor circle is $T_a=G_{\mathbb F}\cap\operatorname{span}_{\mathbb F}(1,a)$. The three circles generate a subgroup $K$. The native gate $q\mapsto u q\bar u$, with $u=(1+i+j+k)/2$, cycles the three axes. It therefore sends the fibers $qT_i$ of the first reading to both other families of fibers under iteration. Transitivity forces each class to contain $qK$. Conversely, the gate $q\mapsto Lq\bar R$ takes the relative rotor $\bar q r$ to $R\bar q r\bar R$. Every native right factor $R$ cycles the coordinate axes up to sign and hence preserves $K$. The cosets $qK$ are exactly the smallest classes on which all these gates act.
 
 Every real unit quaternion is a product of three circle factors about $i,j,i$, so all real states belong to one class. For rational unit quaternions, the primitive integer coordinates of a circle factor satisfy $A^2+B^2=C^2$. If $3$ divides $C$, it must also divide $A$ and $B$. Thus the circle factors and their products have coordinate denominators coprime to $3$. The unit rotor $(1+2i+2j)/3$ has denominator $3$ and lies in a different class from $1$. The rational points are dense in each real axis circle, so every rational coset is dense in the chord metric and every continuous metric-valued readout that is constant on each class is globally constant. [Axis cycles and the denominator witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288470666)

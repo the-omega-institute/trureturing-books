@@ -508,6 +508,21 @@ The same integration gives the filtered, normalized tail $a_X(\pi^2/2)p^2\cos y+
 
 For a double zero of the full complex characteristic function, symmetry is forced at the minimum span. Translating the support interval to its midpoint preserves both complex zero conditions. On $[-\pi,\pi]$ the real derivative again confines the support to $0,\pm\pi$. The imaginary derivative is $-\pi$ times the difference between the two endpoint masses, so they must be equal. Thus the minimal log-scale span is $2\pi/H$, and the middle read is the center when the offsets are taken in chronological order.
 
+#### The Gaussian remainder at higher cancellation orders {#ou-gaussian-binomial-cutoff-tail}
+
+The [positive-weight sampling theorem](appendix-a.md#sec-ou-appa-midpoint-cancellation) gives the exact clock span needed to impose a zero of order $m\ge1$ at the cutoff frequency $H$. Place the readouts at log-clock offsets $(j-m/2)\pi/H$ with weights $2^{-m}\binom mj$, $0\le j\le m$. Their span is $m\pi/H$, and they give the unique minimum-span probability law up to translation. The centered frequency factor is $f_m(z)=\cos^m(\pi z/2)$, where $z=\gamma/H$.
+
+The improvement for the actual Gaussian arithmetic tail has a sharp leading coefficient. With the notation above, for fixed $m,X,Y$ the normalized filtered remainder on $|y|\le Y$ is
+$$
+(-1)^m a_X m!(\pi/2)^m p^m\cos y
+    +O_{m,X,Y}(p^{m+1}+\eta p^m)
+$$
+in $C^1$. At a fixed prime power and the central readout $y=0$, the magnitude relative to the unfiltered tail is asymptotic to $m!(\pi/2)^mL^{-2m}$ as $L\to\infty$ and $\eta\to0$.
+
+`ARGUED` In the Landau calculation the boundary term vanishes and the integral gains $p^m$. Indeed, $z-1\le pr$ and $dz/dr=p/z$ in the earlier derivative integral. The bounds $|f_m(z)|\le(\pi/2)^m(pr)^m$ and $|f_m'(z)|\le m(\pi/2)^m(pr)^{m-1}$ leave only integrable polynomial factors times $e^{-r}$ after extracting $p^m$. In the main integral $z=1+pu$. The factor $f_m(1+pu)$ has leading term $(-\pi pu/2)^m$ with remainder $O_m(p^{m+2}u^{m+2})$. The other exponential contributes a relative order-$p$ moment error in $C^1$, and $\int_0^\infty e^{-u}u^m\,du=m!$. This gives the coefficient and the stated error.
+
+The positive weights have error norm one in signed residual units. For errors in density units, use the same pointwise removal and central restoration of the density factors as for the three-read filter. The resulting error norm is exactly $\cosh^m(\pi/(4H))$ by the binomial formula.
+
 ### Moving the window within the prime-two peak {#ou-actual-signed-zero-moving-window}
 
 Move the common window center from $\log2$ to $\log2+\alpha\sqrt v$ while keeping the same positive delay protocol. At $b=\beta\sqrt v$, the finite-zero gain in units of $A_v$ becomes

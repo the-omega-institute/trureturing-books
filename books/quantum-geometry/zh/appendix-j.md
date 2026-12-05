@@ -41,3 +41,23 @@ $$
 :::
 
 例如 $I_8/8$ 在两个对角类上各给出 $1/2$。上述读出选用正交地址基；十二副本相干编码的物理伴随由其 Gram 矩阵决定。若实验目标是报出具体有序胞，让两个端点各提供七个同受未知旋转的信号。在零误报且每个胞成功率均为正的条件下，$14,15,16$ 个参考量子比特分别至少需要 $36,8,1$ 种接收方可见、独立于输入的制备标签，且都可达到。[完整地址的读出与证明](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-full-ordered-readout)
+
+### 逐级角标的可逆乘法
+
+::: {.theorem #thm-klein64-graded-word-quaternions title="角点三旋确定可逆字乘法的有理代数" status="written-proof" proof="pf-klein64-graded-word-quaternions" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437167785" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
+每级细分以 $\mathbb F_2^2$ 的零元标中心，其余三元标三个角。深度 $L\ge1$ 的字空间是 $V=(\mathbb F_2^2)^L$，角点三旋 $T$ 逐位作用。考虑有理含幺结合代数 $A=\bigoplus_{x\in V}\mathbb Q u_x$，其中 $A_0=\mathbb Q1$，各 $u_x$ 可逆，$A_xA_y=A_{x+y}$，中心为 $\mathbb Q$。若某个代数自同构把每条 $A_x$ 送至 $A_{Tx}$，则 $A\cong\mathbb H_{\mathbb Q}^{\otimes L}$，其中 $\mathbb H_{\mathbb Q}=(-1,-1)_{\mathbb Q}$。矩阵单位的箭头乘法保留首尾匹配规则，这里的字乘法使每两条基线的乘积均非零。深度三给出 $M_4(\mathbb H_{\mathbb Q})$，最小非零有理模维数为 $16$，扩到 $\mathbb Q(i)$ 后分裂成八阶全矩阵代数。
+:::
+
+::: {.proof #pf-klein64-graded-word-quaternions}
+每个 $u_x^2$ 都是非零标量，故互换两基元的因子为符号 $(-1)^{b(x,y)}$。结合律使 $b$ 成为交替双线性型；其根空间中的齐次元为中心元，所以 $b$ 非退化。平方的有理平方类在 $T$ 轨道上相同。又 $x+Tx=T^2x$，故乘积平方公式给出 $[u_x^2]=[(-1)^{b(x,Tx)}]$。令 $q(x)=b(x,Tx)$。由于 $T$ 保 $b$ 且 $T+T^{-1}=I$，$q$ 的极化为 $b$。每个非零、非退化、$T$ 稳定的空间都含 $q(x)=1$ 的向量。于是 $\langle x,Tx\rangle$ 非退化，其三个非零字都可用有理数缩放到平方为 $-1$。两生成元反交换，给出 Hamilton 四元数因子。正交补 $T$ 稳定，与之对应的齐次元和此因子对易。两子代数的张量基逐一乘到不同字线上，因此乘法给出同构，递归即得结论。
+
+在模型的一位取 $1,i,j,k$。置换三虚单位时，对奇置换再同时乘 $-1$，就得到提升整个角点 $S_3$ 的代数自同构。张量字含偶数个虚单位时平方为正；三级有 $28$ 条正平方线（含单位）及 $36$ 条负平方线。四元数范数在 $\mathbb Q$ 上各向异性，且 $\mathbb H\otimes\mathbb H^{\mathrm{op}}\cong\operatorname{End}_{\mathbb Q}(\mathbb H)$，四元数共轭识别相反代数。故三重张量是 $M_4(\mathbb H)$。在 $\mathbb Q(i)$ 上，用 $\operatorname{diag}(i,-i)$ 和 $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ 即可分裂一个四元数因子。[有理分类证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437167785)
+:::
+
+::: {.corollary #cor-klein64-graded-word-holonomy title="无向坐标轴输运的平行字算子" status="written-proof" proof="pf-klein64-graded-word-holonomy" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437211297" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
+在三级模型中，将展开输运投到三根无向坐标轴的置换，再在各四元数因子上采用上述带符号提升。所得 $64$ 维平坦系统延拓越过原曲面的四个锥点，其全局平行算子代数为 $\mathbb Q(\sqrt{-2})\oplus M_3(\mathbb Q)$，有理维数 $11$。
+:::
+
+::: {.proof #pf-klein64-graded-word-holonomy}
+轴置换 $S_4\to S_3$ 的核为偶数次坐标换号组成的 Klein 四元群，包含所有锥点子午环的输运。取 $r=-(1+i+j+k)/2$、$t=j-k$，其共轭给出三旋与带符号换位；令 $R=r^{\otimes3}$、$S=t^{\otimes3}/2$，则 $R^3=1$、$S^2=-2$、$SRS^{-1}=R^{-1}$。在复分裂的八维表示中，$R$ 的 $1,\omega,\omega^2$ 重数为 $2,3,3$，其中 $\omega$ 是本原三次单位根。幂等元 $p=(1+R+R^2)/3$ 与 $1-p$ 的角代数分别为 $\mathbb H$、$M_3(\mathbb H)$。与 $R$ 对易使算子按这两块分解。第一块中 $pS$ 的中心化子为 $\mathbb Q(\sqrt{-2})$。第二块中 $R^2+R+1=0$；$R,S$ 的关系至多张成四维，而 $r,t$ 在 $\mathbb H$ 中实现同一关系并生成该除代数。因此第二块生成的代数为 $\mathbb H$，它在 $M_3(\mathbb H)$ 中的中心化子为 $M_3(\mathbb Q)$。[固定代数与延拓证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437211297)
+:::
