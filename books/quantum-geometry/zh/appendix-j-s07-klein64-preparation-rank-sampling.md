@@ -365,6 +365,22 @@ $C^2$ 是整数，故 $C$ 也是整数。若奇素数 $\ell\equiv3\pmod 4$ 整�
 
 例如，$m=30/31$ 时 $B=6$。取 $k=6$、$C=102$，有 $186^2+102^2=30^2\cdot 5\cdot 10$。取 $s=5,t=10$，得到 $(X,Z)=(4/5,-1/3)$，平方亏量为 $(34/75)^2$。三个条目为 $5/60,10/60,6/60$，因 $\gcd(5,10,6)=1$，最小分母确为 $60$。故 $6$ 在高度 $60$ 出现，而 $k=1$ 在任何高度都不能出现。
 
+相干整数的判据遍历了所有高度。若固定一个高度，分子中的这类素因子仍可逐个去掉。
+
+::: {.theorem #thm-ch39-klein64-numerator-matrix-height title="去掉保留率分子因子时保持精确矩阵高度" status="written-proof" proof="pf-ch39-klein64-numerator-matrix-height" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/4ea293cb64e95e1488cffada95ab3b104c3ef127" source="numerator-bad-factor-reduction.md, Removing inert and ramified numerator factors at every matrix height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1621"}
+设 $0<p/q\le1$ 已约分，且 $p=ba$，$\gcd(b,q)=1$。设 $b$ 的素因子只有 $2$ 与模 $4$ 余 $3$ 的惯性素数。对任意固定的正整数 $M$，映射 $(X',Z)\mapsto(bX',Z)$ 将保留率 $a/q$ 下最小偶载荷为二、最小矩阵条目分母恰为 $M$ 的有理输出，双射到保留率 $p/q$ 下的对应集合。开椭圆与闭椭圆分别成立。映射逐点固定纵轴，也固定闭椭圆所含的两极。
+:::
+
+::: {.proof #pf-ch39-klein64-numerator-matrix-height}
+沿用上面的 $s,t,k,C$，取 $C\ge0$。最小性等价于 $\gcd(s,t,k)=1$，因为三个条目是以 $M=4(s+t)$ 为分母的分数。拉回坐标 $qX/p=qX'/a$ 保持相同，故平方亏量也相同。开椭圆对应 $C>0$，闭椭圆还包含 $C=0$。纵轴上矩阵本身相同。
+
+从保留率 $p/q$ 出发，对每个 $\ell^e\mid b$，前述两平方整除论证由 $\ell^{2e}\mid(kq)^2+C^2$ 给出 $\ell^e\mid kq,C$。由 $\gcd(b,q)=1$ 得 $k=bj$、$C=bc$，于是 $(jq)^2+c^2=a^2st$ 且 $\gcd(s,t,j)=1$。保留 $X$ 的符号并令 $X'=X/b$，其高度仍为 $M$。
+
+反过来，将保留率 $a/q$ 下的本原数组 $(s,t,j)$ 变为 $(s,t,bj)$，补全整数也乘以 $b$。若素数 $\ell$ 同时整除 $s,t,bj$，则由本原性知 $\ell\mid b$，且 $\ell^2\mid a^2st=(jq)^2+c^2$。同一整除论证迫使 $\ell\mid jq$，由互素性得 $\ell\mid j$，与本原性矛盾。故放大后的数组仍为本原数组，最小分母仍为 $M$。两个方向互逆，且保持补全整数为零或为正。[书面证明](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/4ea293cb64e95e1488cffada95ab3b104c3ef127#file-numerator-bad-factor-reduction-md)
+:::
+
+分裂素数 $5$ 可使高度下降。保留率从 $1/6$ 变到 $5/6$ 时，$(X',Z)=(1/10,0)$ 映到 $(1/2,0)$。两点拉回后均为 $(3/5,0)$，平方亏量为 $(4/5)^2>0$，都在开椭圆内。矩阵条目类型由 $1/8,1/8,1/80$ 变为 $1/8,1/8,1/16$，故最小分母由 $80$ 降至 $16$。
+
 ::: {.theorem #thm-ch39-klein64-matrix-entry-height title="累积矩阵条目高度下的制备秩二比例" status="written-proof" proof="pf-ch39-klein64-matrix-entry-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, matrix-entry height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1571"}
 在均匀双叶信道中固定正整数深度，设约分后的累积保留率为 $m=p/q\in(0,1]$。
 
