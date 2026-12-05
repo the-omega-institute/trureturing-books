@@ -381,6 +381,31 @@ Unit representatives of the twelve rays have fourth moments $\mathbb E x_i^4=1/8
 At fixed $M$ the fixed-base Landau formula makes every mixed harmonic in $K/\epsilon$ vanish in the height limit. After removing the smoothing, both limiting marginal matrices have zero diagonal and two off-diagonal entries $b_p(m)/2$ for each mask $m=3,5,6$. Substitution in the two return differences yields the quadratic coefficient and its interval. [Source proof, bin and eigenvalue certificates](https://github.com/the-omega-institute/trureturing-experiments/blob/4cdc1987326fafd6c74a2d36c32432e095337b64/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/paired-ordinate-return-spectrum.md)
 :::
 
+**Which depth information survives when two steps share a reflection sign?** Use the preceding 10,000 positive records and read both prime clocks on the same record at each step. Redraw the positive record independently between steps. Signs $\sigma,\tau\in\{-1,1\}$ are independent of the positive draws, have fair marginals, and each sets the orientation of both clocks at its step. Write $c=\mathbb E(\sigma\tau)\in[-1,1]$. The probability of repeating the sign is $(1+c)/2$. All these choices give the same one-step law.
+
+::: {.proposition #prop-ou-reflection-memory-returns title="Reflection memory and one bit of the preparation label" status="written-proof" proof="pf-ou-reflection-memory-returns" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Which readout equates a one-step route and a two-step route with reflection memory?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1642"}
+On the stated hard-bin sample, let $\Delta T$ denote the two-step return probability minus the one-step probability. The maximally entangled return and the uniform twelve-ray return give
+$$
+\Delta T_B(c)=\frac{522973-2155c}{400000000},\qquad
+\Delta T_R(c)=\frac{1705-1819c}{300000000}.
+$$
+The Bell difference is positive throughout. The twelve-ray average agrees at the two depths only at $c_*=1705/1819$, where each individual ray still distinguishes the depths.
+
+Number the coordinate rays $e_0,e_1,e_2,e_3$ first, then the eight trigram rays in the stated lexicographic order, using indices $0,\ldots,11$. Take equal depth priors, prepare a uniformly chosen ray, and record the binary return outcome. Keeping one additional bit indicating membership in $\{0,2,5,6,9,10\}$ attains the same optimal success probability as keeping the full preparation index,
+$$
+P(c)=\frac12+\frac{590131-643c}{1200000000}.
+$$
+Among deterministic preparation labels with at most two classes, the attaining partition is unique up to renaming. At $c_*$ the averaged return alone gives success $1/2$, and the additional bit gives advantage $178725329/363800000000$.
+:::
+
+::: {.proof #pf-ou-reflection-memory-returns}
+In each of the left marginal, right marginal and correlation blocks decompose the positive-record mean as $A=S+D$, where $S=(A+A^\top)/2$ and $D=(A-A^\top)/2$. Reflection transposes the block. The one-step mean is $S$. Independence of the positive draws gives the two-step mean $\mathbb E[(S+\tau D)(S+\sigma D)]=S^2+cD^2$, since both mixed terms have zero expectation. Each $S$ has trace zero, so the trace difference is $\|S\|_F^2-c\|D\|_F^2$. The three squared skew norms are $(153,183,1819)/25000000$. Combining them with the preceding symmetric norms, summing the three contributions and dividing by $16$ gives the Bell difference. Taking just the correlation contribution and dividing by $12$ gives the real-ray average.
+
+Let $T_{ij}$ represent $x\mapsto e_i x\bar e_j$ for $i,j=1,2,3$, and put $v(q)_{ij}=q^\top T_{ij}q/(q^\top q)$. In the correlation block set $x_q=v(q)^\top(S^2-S)v(q)/4$ and $y_q=-v(q)^\top D^2v(q)/4$. A single ray has return difference $x_q-cy_q$. Substituting the rational gate matrices from the certified bins gives $|x_q|>y_q>0$ for every ray, with $x_q>0$ exactly on the six listed indices. Each difference therefore has a fixed strict sign throughout the interval. For example the coordinate ray $e_0$ gives $83801927/45475000000$ at $c_*$.
+
+For equal priors the full label and return bit give advantage $\sum_q|x_q-cy_q|/24$. Guess depth two on a positive-class return or a negative-class nonreturn and depth one otherwise. The decision only requires the sign class. Any class mixing opposite signs strictly loses advantage by cancellation before taking the absolute value. Summing the twelve absolute values gives the displayed probability. In the smoothed height-then-resolution limits, every skew block divided by $H/N(H)$ tends to zero. Uniformly over $|c|\le1$, the two averaged differences thus retain the quadratic Landau limits of the preceding proposition. [Derivation and exact replay for all twelve rays](https://github.com/the-omega-institute/trureturing-experiments/blob/aef15d6e7ded2cc9fced2d5ce8bdffdb3c63950a/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/reflected-sign-memory.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **With complex readings, how far can one extra reading lower the largest address?** `MODEL` Compare $\zeta$ with $\zeta L(\cdot,\chi)$, where $\chi$ is the primitive cubic character modulo $7$ with $\chi(3)=e^{2\pi i/3}$. The critical-line results supply all signed nontrivial zero ordinates, counted with analytic multiplicity, for each preparation. For each label $n=p^k$, use the spectral test function $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$. Here $\operatorname{sinc}(v)=\sin(v)/v$ with its continuous value at zero. The Fourier transform is a triangular window centered at $\log n$ with half-width $\eta$. Subtract the zero sum from each preparation's own explicit-formula background and retain both complex quadratures. When only the selected address has nonzero window weight, the result is $w_nc_n$, with $w_n=(\log p)/\sqrt n$ and $c_n$ equal to $1$ or $1+\chi(p)^k$, respectively. [Triangular window](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [Classical and Dirichlet critical-line results](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)

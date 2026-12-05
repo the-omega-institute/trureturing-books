@@ -381,6 +381,31 @@ $$
 固定 $M$ 时，固定底数兰道公式使 $K/\epsilon$ 中全部混合谐波趋零。两侧边缘上，移除平滑后的极限矩阵均为零对角，对应掩码 $3,5,6$ 的非对角元各为 $b_p(m)/2$，每个值出现两次。代入两个回返差值即得二次尺度及其区间。[源文、分箱与特征值证书](https://github.com/the-omega-institute/trureturing-experiments/blob/4cdc1987326fafd6c74a2d36c32432e095337b64/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/paired-ordinate-return-spectrum.md)
 :::
 
+**两步之间保留一个反射符号，哪些终端读数仍能辨别深度？** 沿用上一命题的一万条正记录与同一条记录上的双素数钟。每一步独立重抽正记录。符号 $\sigma,\tau\in\{-1,1\}$ 与正记录独立，各自等概率，并同时决定当步两只钟的方向。令 $c=\mathbb E(\sigma\tau)\in[-1,1]$，故两步同号的概率为 $(1+c)/2$。无论符号如何相关，一步的边缘分布相同。
+
+::: {.proposition #prop-ou-reflection-memory-returns title="带反射记忆的回返与一位制备标签" status="written-proof" proof="pf-ou-reflection-memory-returns" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Which readout equates a one-step route and a two-step route with reflection memory?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1642"}
+在上述硬分箱样本上，记 $\Delta T$ 为两步减一步的回返概率差。最大纠缠态与十二条实射线的等权平均分别给出
+$$
+\Delta T_B(c)=\frac{522973-2155c}{400000000},\qquad
+\Delta T_R(c)=\frac{1705-1819c}{300000000}.
+$$
+Bell 回返差处处为正。十二射线平均仅在 $c_*=1705/1819$ 时相等，此时每条射线单独测量仍能辨别两种深度。
+
+先依次编号四条坐标射线 $e_0,e_1,e_2,e_3$，再按上文的字典序编号八条三元符号射线，总编号为 $0,\ldots,11$。等概率选择深度一或二，制备均匀随机的一条射线，末端读出是否回返。若同时保留制备编号是否属于 $\{0,2,5,6,9,10\}$ 这一位，最优成功概率等于保留完整编号时的值
+$$
+P(c)=\frac12+\frac{590131-643c}{1200000000}.
+$$
+在至多两类的确定性制备标签中，达到此值的划分在交换类名的意义下唯一。在 $c_*$ 处，仅用平均回返的成功率为 $1/2$，这一位额外提供 $178725329/363800000000$ 的优势。
+:::
+
+::: {.proof #pf-ou-reflection-memory-returns}
+在左、右边缘块与关联块中分别将正记录的平均矩阵写为 $A=S+D$，其中 $S=(A+A^\top)/2$，$D=(A-A^\top)/2$。反射使平均矩阵转置。一次的平均为 $S$，两次因正记录独立而为 $\mathbb E[(S+\tau D)(S+\sigma D)]=S^2+cD^2$，两项混合矩由符号的零均值消失。因 $\operatorname{tr}S=0$，每块的迹差为 $\|S\|_F^2-c\|D\|_F^2$。三个块的反对称部范数平方依次为 $(153,183,1819)/25000000$。与上一命题的对称部范数合并，三个块求和后除以 $16$ 给出 Bell 差值，只取关联块除以 $12$ 给出实射线平均差值。
+
+令 $T_{ij}$ 为作用 $x\mapsto e_ix\bar e_j$ 的九个实对称矩阵（$i,j=1,2,3$），$v(q)_{ij}=q^\top T_{ij}q/(q^\top q)$。对单条射线，在关联块上置 $x_q=v(q)^\top(S^2-S)v(q)/4$，$y_q=-v(q)^\top D^2v(q)/4$，其回返差即 $x_q-cy_q$。用认证箱号的有理矩阵逐项代入得到全部十二条射线皆满足 $|x_q|>y_q>0$，且 $x_q>0$ 的编号恰为所列六个。因而每个差值在整个区间保持同一严格符号。例如在 $c_*$ 处，$e_0$ 的回返差为 $83801927/45475000000$。
+
+深度先验相等时，完整编号连同回返位给出的优势为 $\sum_q|x_q-cy_q|/24$。正类回返或负类未回返就判为两步，其余判为一步。该决策只需要编号的符号类。若一类混入两个相反符号，有符号差相加后取绝对值会严格损失优势。对十二个绝对值求和即得上式。在平滑分箱的先高度、后分辨率极限中，所有反对称块除以 $H/N(H)$ 后趋于零，故对 $|c|\le1$，两种平均差在二次兰道尺度的极限仍由上一命题给出。[完整推导与十二条射线逐项复算](https://github.com/the-omega-institute/trureturing-experiments/blob/aef15d6e7ded2cc9fced2d5ce8bdffdb3c63950a/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/reflected-sign-memory.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
