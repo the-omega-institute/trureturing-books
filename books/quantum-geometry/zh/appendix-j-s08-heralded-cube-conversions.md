@@ -239,6 +239,31 @@ $$
 在六加二构造中，双比特块在耦合基下取 $(\sqrt6|0,0\rangle+\sqrt{19}|1,0\rangle)/5$。独立的六比特块使用自旋二及自旋三的一条直线，两个 Gram 矩阵的迹分别为 $0.5245$ 和 $0.4755$。只在 $K=1/2,3/2$ 时报告。绕立方体一条顶点轴旋转 $120^\circ$ 即生成两个三点环上的各项报告。证书给出的整数列经有理数正主元消元，满足全部 Gram 上界。直接收缩得到 64 个条件报告概率，每个原始正确率 $C_i$ 都大于 $0.0250748$。以概率 $1/(40C_i)$ 保留报告 $i$，可得到要求的八个正确率及 $W=0.00229026723536842359\ldots$。二分可分参考态上的全局最优值仍待求出。[构造与证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434297846)
 :::
 
+### 允许读出器知道制备分支时，误报能降到多少？
+
+::: {.theorem #thm-klein64-biseparable-error-floor title="任意二可分参考态的误报下界" status="written-proof" proof="pf-klein64-biseparable-error-floor" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434612839" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+发送者均匀选择一个立方体顶点，制备七份相同的信号。独立的八比特参考态可沿任一非平凡二分割制备为乘积态，也可将这些制备混合。两个寄存器经历同一未知转动。即使读出器知道选中了哪个制备分支，正确、错误报告占全部试验的比例 $C,W$ 仍满足
+$$
+C\le0.0249+10^{15}W .
+$$
+因而每个顶点的正确率均至少为 $1/40$ 时，$W\ge10^{-19}$。零误报时有更强的上界 $C\le2/81$。
+:::
+
+::: {.proof #pf-klein64-biseparable-error-floor}
+先固定一个纯乘积分支及其读出器。七份信号的八个向量 $u_i$ 构成基，单位互易协向量满足 $f_i^*u_j=\sqrt g\,\delta_{ij}$，其中 $g=280/369$。一次报告 $i$ 的测量行与参考态收缩，得到映射 $A$，其输出自旋为 $J$。置 $h=Au_i/\sqrt g$ 和 $E=A-h f_i^*$。用互易基展开，得到所有行的误差平方和 $\sum\|E\|_{HS}^2\le56W/g\le e^2$，其中 $e=10\sqrt W$，而 $C=(g/8)\sum\|h\|^2$。参考态的自旋至多为四。对 $J>1/2$，$A$ 的最高自旋投影为零，$h f_i^*$ 在该投影上的范数平方却至少为 $\|h\|^2/\binom{2J+7}{7}$。这是两个对称张量作完全对称化的下界。因此高自旋行对 $\sum\|h\|^2$ 的贡献至多为 $10^6 e^2$。
+
+只看 $J=1/2$。所有实际测量行的自旋四投影都沿参考态的同一条线 $z$，其范数平方和至多为 $2p_4/9$，其中 $p_4$ 是参考态的自旋四权重。设 $s_i$ 为其余七个顶点旋量的归一化对称积。映射 $M_i h=\Pi_4(h\otimes s_i)$ 的两个奇异值平方为 $t=21/82$ 和 $285/328$。若报告 $i$ 的这些行满足 $\sum\|h\|^2\ge1/80$，称该标签活跃。其输出只有两维，适当混合测量行，可取到范数至少为 $1/\sqrt{160}$ 的一列。于是 $z$ 到 $M_i$ 像空间的角度正弦至多为 $2\sqrt{160}\,e$。
+
+两个不同标签活跃时，它们对应的七次式合起来在所有八个顶点都给出一个零点。八次式在这八点取值的共同核是立方体八次式 $o$ 的直线。将每个七次互易式乘以在相应顶点取值为一的单位线性式，可得范数至多为 $1/\sqrt g$ 的八次插值式。因此 $z$ 到 $o$ 的角度正弦至多为 $16\sqrt{160/g}\,e$。当 $W\le10^{-15}$ 时，此值小于 $10^{-4}$。在每个理想根周围取弦距离半径 $10^{-4}$ 的圆盘，Rouché 定理给出每盘恰有一个扰动根。两个局域因子因而选出标号的一个二分割。对较小块大小 $1,2,3,4$，理想最高自旋权重的最大值依次为 $21/82,12/41,1/6,3/10$。乘积态的迹距离对这四个上界的改变量依次至多为 $10^{-4}$ 的 $83,54,29,24$ 倍。故 $p_4\le0.3024$，再由 $\|M_i h\|\ge\sqrt t\|h\|$ 得
+$$
+C\le\frac g8\left[\frac{(\sqrt{2(0.3024)/9}+e)^2}{t}+10^6e^2\right]<0.0249 .
+$$
+[根的分离与分割权重](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434589209)
+
+至多一个标签活跃时，对贡献最大的标签，$M_i$ 的伪逆范数小于二。将 $M_i h$ 投到 $z$ 再取伪逆，可把这些列逼近为秩一矩阵，残差范数至多为 $2e$。混合各行后只需估计一列。Clebsch–Gordan 归一化及行范数约束给出 $\sqrt{7/2}\|\Pi_3 A\|+\sqrt{9/2}\|\Pi_4 A\|\le1$。对 $h f_i^*$，同一加权和至少为 $5\|h\|/2$，故该列的 $\|h\|\le(1+3e)/(5/2)$。其余七个标签各贡献至多 $1/80$。代入 $C$ 仍小于 $0.0249$。若 $W>10^{-15}$，用 $C\le1$ 即得所述不等式。该不等式对分支取平均后仍成立。$W=0$ 时，两个非零标签使 $z=o$，故可将上式中的 $0.3024$ 换成 $3/10$，得到 $2/81$。只有一个非零标签时，其上界更低。[完整行估计与有理数计算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434612839)
+:::
+
+
 ## 允许任意旋转不变探测器时，误报能降到多少？
 
 ::: {.theorem #thm-klein64-biseparable-detector title="任意旋转不变探测器的顶点误报界" status="written-proof" proof="pf-klein64-biseparable-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Error bounds over all invariant vertex detectors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}

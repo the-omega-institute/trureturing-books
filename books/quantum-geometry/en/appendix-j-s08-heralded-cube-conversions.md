@@ -239,6 +239,31 @@ The right-hand budget is block diagonal with copies of $X_j$, so all constraints
 For the six-plus-two construction take $(\sqrt6|0,0\rangle+\sqrt{19}|1,0\rangle)/5$ in the two-qubit coupled basis. The independent six-qubit block uses spin two and a spin-three line. Its two Gram matrices have traces $0.5245$ and $0.4755$. Only $K=1/2,3/2$ make reports. Turns of $120^\circ$ about a cube vertex generate the reports on each three-vertex ring. The integer columns in the certificate satisfy the complete Gram budgets by rational positive-pivot elimination. Direct contraction gives all 64 report probabilities. Every raw correct rate $C_i$ exceeds $0.0250748$. Retaining report $i$ with probability $1/(40C_i)$ gives the required eight correct rates and $W=0.00229026723536842359\ldots$. The global optimum over biseparable references is still open. [Construction and certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434297846)
 :::
 
+### How much does knowing the preparation branch help?
+
+::: {.theorem #thm-klein64-biseparable-error-floor title="A wrong-report floor for every biseparable reference" status="written-proof" proof="pf-klein64-biseparable-error-floor" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434612839" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+The sender chooses a uniform cube vertex and prepares seven identical signals. The independent eight-qubit reference may be a product across any nontrivial cut or a mixture of such preparations. Both registers undergo one common unknown rotation. Even if the receiver knows the preparation branch, the probabilities of a correct and a wrong report per attempted trial satisfy
+$$
+C\le0.0249+10^{15}W .
+$$
+A correct probability of at least $1/40$ at every vertex therefore forces $W\ge10^{-19}$. At zero wrong probability the stronger bound $C\le2/81$ holds.
+:::
+
+::: {.proof #pf-klein64-biseparable-error-floor}
+Fix a pure product branch and its detector. The eight seven-copy signals $u_i$ form a basis with unit reciprocal covectors $f_i^*u_j=\sqrt g\,\delta_{ij}$, where $g=280/369$. Contracting a measurement row for report $i$ with the reference gives a map $A$ of output spin $J$. Put $h=Au_i/\sqrt g$ and $E=A-h f_i^*$. Expanding in the reciprocal basis bounds the summed squared residuals by $\sum\|E\|_{HS}^2\le56W/g\le e^2$, where $e=10\sqrt W$, while $C=(g/8)\sum\|h\|^2$. The reference has spin at most four. For $J>1/2$ the highest-spin projection of $A$ vanishes, whereas that of $hf_i^*$ has squared norm at least $\|h\|^2/\binom{2J+7}{7}$ by symmetrization of two symmetric tensors. Together the higher-spin rows contribute at most $10^6e^2$ to $\sum\|h\|^2$.
+
+Consider $J=1/2$. All actual spin-four projections lie on one reference line $z$, with total squared norm at most $2p_4/9$ for spin-four weight $p_4$. Let $s_i$ be the normalized symmetric product of the seven other vertex spinors. The squared singular values of $M_i h=\Pi_4(h\otimes s_i)$ are $t=21/82$ and $285/328$. Call a label active if its low-spin rows have $\sum\|h\|^2\ge1/80$. As their output is two-dimensional, mixing the rows gives a column of norm at least $1/\sqrt{160}$. The sine distance from $z$ to the range of $M_i$ is consequently at most $2\sqrt{160}\,e$.
+
+For two distinct active labels the two septics between them vanish at all eight evaluation points. Their eight evaluation functionals in degree eight have common kernel the line of the cube octic $o$. Multiplying each degree-seven reciprocal by a unit linear form of value one at that vertex gives an interpolant of norm at most $1/\sqrt g$. Hence the sine distance from $z$ to $o$ is at most $16\sqrt{160/g}\,e$, below $10^{-4}$ for $W\le10^{-15}$. On chordal disks of radius $10^{-4}$ about the ideal roots, Rouché's theorem gives one perturbed root per disk. The two local factors therefore select a bipartition of the labels. For smaller block sizes $1,2,3,4$ the greatest ideal spin-four weights are $21/82,12/41,1/6,3/10$. The trace-distance allowances from perturbing the product state are at most $10^{-4}$ times $83,54,29,24$ respectively. Thus $p_4\le0.3024$ and $\|M_i h\|\ge\sqrt t\|h\|$ gives
+$$
+C\le\frac g8\left[\frac{(\sqrt{2(0.3024)/9}+e)^2}{t}+10^6e^2\right]<0.0249 .
+$$
+[Root separation and cut weights](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434589209)
+
+If at most one label is active, take the label of largest contribution. The pseudoinverse of $M_i$ has norm below two. Project the $M_i h$ columns onto $z$ and apply this inverse to approximate the columns by a rank-one matrix with residual norm at most $2e$. Mixing rows leaves one column to estimate. Clebsch–Gordan normalization and the row budget give $\sqrt{7/2}\|\Pi_3 A\|+\sqrt{9/2}\|\Pi_4 A\|\le1$. The same weighted sum for $hf_i^*$ is at least $5\|h\|/2$, so this column has $\|h\|\le(1+3e)/(5/2)$. The seven remaining labels each contribute at most $1/80$. Substitution again gives $C<0.0249$. For $W>10^{-15}$ use $C\le1$. The resulting linear inequality survives averaging over branches. At $W=0$ two nonzero labels force $z=o$, allowing $3/10$ in place of $0.3024$ and giving $2/81$. A single nonzero label has a smaller bound. [Full row estimates and arithmetic](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434612839)
+:::
+
+
 ## How few wrong reports can an arbitrary invariant detector achieve?
 
 ::: {.theorem #thm-klein64-biseparable-detector title="Error bounds over all invariant vertex detectors" status="written-proof" proof="pf-klein64-biseparable-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Error bounds over all invariant vertex detectors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}

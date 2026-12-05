@@ -444,3 +444,117 @@ Membership of the actual moment error gives the same direction guarantee. The ne
 **Evidence boundary for order one hundred twenty-seven.** Exact power-basis integration and direct rational solves agree with a separate worker's cyclotomic recursion, binomial reciprocals, shifted moments, Newton reconstruction and fraction-free positive LDL solves, without reading the producer's large inputs. All $56$ component moments, $269$ power moments, $269$ positive masses and $72361$ first-cutoff kernel entries match, with zero solve residuals. An independent $320$-bit Arb conditional replay freshly inverts all $995$ native Grams and encloses each five-term budget, both complete endpoints and the infinite tail; the independent reconstruction separately checks its large-input conditions. Finite-budget review passed $6971$ interval/term comparisons and analytic review passed $4723$ exact assertions; strict decimal bounds are compared with outward dyadic endpoints. These are manual mathematical certificates, not Lean/kernel verification. [Order-one-hundred-twenty-seven derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7772).
 
 Neither the first-order obstruction nor either refined group treats synthetic endpoints as lower bounds on actual error. Earlier groups retain their own midpoints and conclusions. The argument does not use the separate frozen RH theorem, refute the Nyman route or establish growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH.
+
+## Thirty functions: a signed reciprocal and an all-center obstruction {#sec-appm-nyman-k30-minimax-obstruction}
+
+The order-one-hundred-twenty-seven enclosure with twenty-nine functions controls every invertible cutoff, but this does not guarantee success after adding a direction. Keep all its inherited factors, put $S_{30}=S_{29}\Phi_{30}$, and redefine $Q_k=R_kS_{30}/P_k$ and the native Grams for $2\le k\le30$. The new enclosure remains positive, yet is too wide for any center to keep the entire error set below one in squared direction error. This is a **manual derivation, not formalized in Lean**; it constrains this enclosure without giving a lower bound on actual moment error.
+
+**First handle the possibly negative expansion variable.** For $0\le x\le1$,
+
+$$
+\begin{aligned}
+f&=\Phi_{30}=1+x-x^3-x^4-x^5+x^7+x^8,\quad z=1-f,\\
+(\text{degree-eight Bernstein coefficients of }f)&=(1,9/8,5/4,19/14,99/70,19/14,15/14,1/2,1).
+\end{aligned}
+$$
+
+The Bernstein basis is nonnegative and sums to one, so $1/2\le f\le99/70$ and $-29/70\le z\le1/2$. We cannot assume $z\ge0$: for example, $z(1/2)=-75/256$. Set
+
+$$
+\begin{aligned}
+h^-&=1+z=2-f\ge41/70>0,\quad h^+=h^-+2z^2,\\
+fh^-&=1-z^2,\quad fh^+-1=(2f-1)z^2\ge0,\quad h^-\le1/f\le h^+.
+\end{aligned}
+$$
+
+Multiply $H_{127}^{\pm}$ by these new factors to obtain $H_{30}^{\pm}=H_{127}^{\pm}h^{\pm}$. Retain cubic $\Phi_{20},\Phi_{21},\Phi_{22},\Phi_{26}$, order-sixty-three $P_{23}$, first-order $\Phi_{24}$, seventh-order $\Phi_{25}$, fifteenth-order $\Phi_{27}$, seventh-order $\Phi_{28}$, order-one-hundred-twenty-seven $\Phi_{29}$, every earlier factor and the original quadrature enclosure. Use the twenty-nine-function integral formulas with the new $H_{30}^{\pm},Q$ to rebuild $L,U,D=(U-L)/2,m=(U+L)/2,b,\widehat q$, retaining the Jacobian $4t^3$. The degrees of $S_{30},Q_k$ are $277,276$; the reciprocal products have degrees $6809,7086$, $D,m$ have degree $28359$, and component integrands degree at most $29466$. Recompute all $58$ component moments; all $28$ inherited midpoint coordinates change.
+
+Put $\beta_i(x)=\binom{276}{i}x^i(1-x)^{276-i}$ and $Q=Z\beta$. Recompute all $277$ power moments and positive masses, and define
+
+$$
+\begin{aligned}
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0\quad(0\le i\le276),\quad b=Z\omega,\\
+\mathcal B&=\{Z\eta:|\eta_i|\le\omega_i\},\\
+\mathcal C&=\left\{\int_0^1 4t^3D(t)Q(t^4)\rho(t)\,dt:\rho\text{ measurable},\ |\rho|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+Continuity, $D\ge0$ and $D(0)>0$ make every mass strictly positive. Divide the actual scalar discrepancy by $D$ where $D>0$, setting the ratio to zero where $D=0$. This gives $q-\widehat q\in\mathcal C\subseteq\mathcal B$; constant choices $\rho=\pm1$ give $\pm b\in\mathcal C$.
+
+**Complete errors and the optimal center.** The native Gram matrices now have dimension $29$ and remain separate from the twenty-nine-function group. Set
+
+$$
+v_j=((j\bmod k)/k)_{k=2}^{30},\quad
+A_M=\sum_{j=1}^{M-1}\frac{v_jv_j^{\top}}{j(j+1)},\quad A=\lim_M A_M,\quad\mathsf J_M=A_M^{-1}.
+$$
+
+The preceding row-difference and cofactor-sign argument gives determinant $1/30$ for the first $29$ rows, so $A_M\succ0$ exactly at positive integer cutoffs $M\ge30$. Retain the affine normalization $\sum_kc_k/k=1$, not unit Hilbert norm. For arbitrary $y\in\mathbb R^{29}$ and $u=\widehat q+e$, keep the complete error
+
+$$
+\begin{aligned}
+\mathcal F_y(e)&=(Ay-u)^{\top}A^{-1}(Ay-u)
+=y^{\top}Ay-2y^{\top}u+u^{\top}A^{-1}u,\\
+\frac{\mathcal F_y(b)+\mathcal F_y(-b)}2
+&=\mathcal F_y(0)+E_\infty,\quad E_\infty=b^{\top}A^{-1}b.
+\end{aligned}
+$$
+
+Averaging the two endpoints cancels their mixed terms exactly; no mixed term is dropped from either endpoint. Thus $E_\infty>1$ already excludes a uniform subunit guarantee at every center. The positive-kernel calculation below also determines the exact optimum.
+
+Enumerate all $435$ native residue pairs, with periods at most $870$. The preceding periodic Abel proof, retaining its finite boundary term, freshly gives
+
+$$
+\begin{aligned}
+\mu_{kl}&=\frac{(k-1)(l-1)}{4kl}+\frac{\gcd(k,l)^2-1}{12kl},\quad
+N=4096,\quad R=\frac{1065242884573831}{11097426740400},\\
+A_\pm&=A_N+\mu/N\pm\frac{R}{N(N+1)}I,\quad A_-\preceq A\preceq A_+,\\
+L_+&=A_+^{-1}\preceq A^{-1}\preceq A_-^{-1}=L_-.
+\end{aligned}
+$$
+
+Both endpoints have $29$ outward-certified positive LDL pivots. Put $H_\pm=Z^{\top}L_\pm Z$. The same centered scalar polarization used for twenty-nine functions gives
+
+$$
+(Z^{\top}A^{-1}Z)_{ij}\ge
+\frac{(H_+)_{ij}+(H_-)_{ij}-\sqrt{((H_-)_{ii}-(H_+)_{ii})((H_-)_{jj}-(H_+)_{jj})}}2>1.89132674.
+$$
+
+Every one of the $76729$ ordered coefficients satisfies this lower bound; no order is inferred by squaring noncommuting matrices. Since the kernel coefficients are positive, for every $|\eta_i|\le\omega_i$,
+
+$$
+(Z\eta)^{\top}A^{-1}(Z\eta)
+\le\sum_{i,j}(Z^{\top}A^{-1}Z)_{ij}\omega_i\omega_j
+=E_\infty,
+$$
+
+with equality at $\eta=\pm\omega$. At $y_*=A^{-1}\widehat q$, we have $\mathcal F_{y_*}(e)=e^{\top}A^{-1}e$. Combining this with the endpoint-average identity gives
+
+$$
+\min_{y\in\mathbb R^{29}}\max_{e\in\mathcal B}\mathcal F_y(e)
+=\min_{y\in\mathbb R^{29}}\sup_{e\in\mathcal C}\mathcal F_y(e)
+=E_\infty,\qquad1.02769956<E_\infty<1.02774986.
+$$
+
+Every other center has $\mathcal F_y(0)>0$, so $y_*$ is unique. This all-center obstruction includes every cutoff center $\mathsf J_M\widehat q$ at integer $M\ge30$, without scanning cutoffs; it still does not show that actual moment error exceeds one.
+
+**Complete first-cutoff endpoints.** Set $y=\mathsf J_{30}\widehat q$ and $u=\widehat q\pm b$. The same sandwich gives
+
+$$
+y^{\top}A_-y-2y^{\top}u+u^{\top}L_+u
+\le\mathcal F_y(\pm b)
+\le y^{\top}A_+y-2y^{\top}u+u^{\top}L_-u.
+$$
+
+| Quantity | Strict interval |
+| --- | --- |
+| $b^{\top}\mathsf J_{30}b$ | $(1.06001982,1.06001983)$ |
+| $\mathcal F_{\mathsf J_{30}\widehat q}(-b)$ | $(1.13673631,1.13688555)$ |
+| $\mathcal F_{\mathsf J_{30}\widehat q}(b)$ | $(0.98103612,0.98137905)$ |
+
+All $76729$ first-cutoff kernel coefficients are positive, with exact minimum $2$; the first row also equals the complete absolute coefficient cost. The other rows retain the full mixed terms and cannot be replaced by the first.
+
+**Refinement direction and evidence boundary.** For odd $r$, put $h_r^-=\sum_{j=0}^rz^j>0$ and $h_r^+=h_r^-+2z^{r+1}$. Since $r+1$ is even and $|z|\le1/2$, these still enclose $1/f$. For $s=2r+1$, we have $a=h_s^--h_r^-=z^{r+1}h_r^-\ge0$ and $h_r^+-h_s^+=(2f-1)a\ge0$. Thus odd-order enclosures nest even for signed $z$; this certifies neither numerical success at cubic or higher order nor complete-error conclusions at changed midpoints.
+
+Exact power-basis integration and direct rational solves agree with independent cyclotomic recursion, binomial reciprocals, Newton reconstruction, shifted moments and fraction-free positive LDL solves on all $58$ component moments, $277$ power moments, $277$ positive masses and $76729$ first-cutoff kernel coefficients, with zero solve residuals. Independent $320$-bit interval replay certifies every limiting kernel coefficient and complete endpoint and energy sandwich; analytic replay passed $5065$ exact assertions. Strict decimal bounds are compared with original outward dyadic endpoints. These are manual mathematical certificates, not Lean/kernel verification. [Derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7836).
+
+Earlier groups retain their own dimensions, midpoints, boxes and conclusions, including the twenty-nine-function order-one-hundred-twenty-seven all-cutoff bound $0.99920190$. This section does not use the separate frozen RH theorem. The obstruction for this particular enclosure neither refutes the Nyman route nor establishes growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH.
