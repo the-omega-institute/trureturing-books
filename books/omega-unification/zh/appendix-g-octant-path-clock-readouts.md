@@ -114,6 +114,62 @@ $$
 用前一万个正纵坐标及其 $3\cdot10^{-9}$ 误差界，对各共轭对的权重与余弦做区间运算。由对数导数算得的总权重给出未列归一质量小于 $0.00584$，以此包住其余余弦的总贡献。得到 $|z-x|>0.225$、$|x+z-2xy|>0.458$ 且 $|x|+|y|<0.291$。令 $\eta=10^{-4},\ e=2\eta/(1-\eta)$，除以实测基准后每个归一化读数的误差至多为 $e$，乘积 $xy$ 的误差至多为 $(0.291+e)e$。将真实的 $d-c,d+c$ 分别代入实测两式，两个分子减去对应真实参数乘实测分母的绝对值均至多为 $4e$。第二式用到 $0\le d+c\le1$。两个实测分母的绝对值下界分别为 $0.225-2e$、$0.458-(2.582+2e)e$。代入半和、半差和补概率即得所述误差。这些精度条件作用在均值差上，单次测量的统计误差另计。[零点表及精度说明](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) [区间与反演误差复算](https://github.com/the-omega-institute/trureturing-requests/issues/1604#issuecomment-7436702089)
 :::
 
+<a id="ou-height-dependent-angular-clock"></a>
+
+**分支概率随零点高度变化时，双端口能读出什么？** 沿用 [@prop-ou-angular-clock-mixture] 的同射线角向双端口。对四位查表的六个带符号单元作概率扰动，使两个角向制备的 $z_0\overline{z_3}$ 均值之差为 $i\delta$，其中 $\delta\ne0$，两端口共用相位参考。钟的制备独立于几何地址。延迟 $(u,v)$ 引入相对相位因子 $e^{i(u\Gamma_1-v\Gamma_2)}$。各设置共用一个固定的非零增益，同一设置的两种角向制备共用加性偏置。取两种制备的虚部总体均值之差，再除以非零的零延迟对比值，读出标定量 $Y(u,v)$。 [角向对比的六单元构造](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436566197)
+
+以书中已冻结的经典黎曼猜想 [@thm-ou-ch03-imported-rh] 为输入。设 $0<\gamma_1<\gamma_2<\dots$ 为零点的不同正高度，$m_k$ 为 $\gamma_k$ 处的重数。宽度一的完整带符号零点律在 $\pm\gamma_k$ 各放一半的配对质量 $w_k=2m_k/[Z(1+\gamma_k^2)]$，其中 $Z=\xi'(3/2)/\xi(3/2)$ 为全谱归一化常数，故 $\sum_k w_k=1$。记 $\Gamma$ 为从此律所抽的纵坐标，$F(t)=\mathbb E\cos(t\Gamma)=\sum_k w_k\cos(t\gamma_k)$。
+
+先从该完整律抽取 $\Gamma_1$。在 $|\Gamma_1|=\gamma_k$ 时，分别以 $d_k,c_k,r_k$ 的概率令第二只钟取 $\Gamma_1$、$-\Gamma_1$ 或从原完整律独立重抽。这三个概率之和为一，且只依赖高度。分支按制备方式计数，独立重抽偶然落在同一高度或同一纵坐标时仍计为重抽。记 $d=\sum_k w_kd_k$、$c=\sum_k w_kc_k$、$r=\sum_k w_kr_k$。
+
+::: {.proposition #prop-ou-height-dependent-angular-clock title="高度依赖的零点钟制备与对角读数" status="written-proof" proof="pf-ou-height-dependent-angular-clock" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436945249" request="https://github.com/the-omega-institute/trureturing-requests/issues/1607"}
+1. 两只钟的带符号边缘律相同，当且仅当 $r_k=r$ 对权重 $w_k$ 几乎处处成立，即在每个正质量的不同高度上成立。此时各高度可任意分配 $d_k+c_k=1-r$。
+2. 在上述等边缘条件下，只在有限个实际零点共轭对的高度改变直接与共轭的分配，沿任意仿射延迟扫描只会给 $Y$ 加上有限三角多项式。故凡两侧斜率存在之处，斜率跳跃均相同，任取有限个跳跃坐标所得读数也相同。在 $r=0$ 时，改变按重数计的前 $10\,000$ 个正纵坐标所及的不同高度，可使两个制备的 $d$ 相差超过 $0.99416$。
+3. 当 $\Delta_a=1+F(2a)-2F(a)^2=2\operatorname{Var}(\cos(a\Gamma))>0$ 时，两种对角设置 $(a,a)$ 与 $(a,-a)$ 精确给出重抽率
+
+   $$
+   r=\frac{1+F(2a)-Y(a,a)-Y(a,-a)}{\Delta_a}.
+   $$
+
+   取 $a=(\log 2)/3$ 时，$\Delta_a>1.0940$。令 $B(t)=Y(t/2,t/2)-rF(t/2)^2$。对任意 $T>0$，其归一化三角窗平均 $M_T=\frac{2}{T}\int_0^T (1-t/T)B(t)\,dt$ 满足
+
+   $$
+   0\le M_T-d\le c\min\!\left(1,\frac{4}{(\gamma_1T)^2}\right).
+   $$
+
+   取 $T=10$ 时，上界可取 $0.000201c$，也涵盖 $c=0$。当 $e=4/(\gamma_1T)^2<1$ 时，读数给出区间
+
+   $$
+   \max\!\left(0,\frac{M_T-e(1-r)}{1-e}\right)
+   \le d\le \min(M_T,1-r).
+   $$
+:::
+
+::: {.proof #pf-ou-height-dependent-angular-clock}
+第二只钟保留在高度 $\gamma_k$ 的质量是 $w_k(1-r_k)$，所有重抽贡献 $rw_k$。这两部分在正负号间均分。因此两个带符号边缘律相同恰好等价于 $w_k(r-r_k)=0$ 对每个 $k$ 成立。
+
+令 $D(t)=\sum_k w_kd_k\cos(t\gamma_k)$、$C(t)=\sum_k w_kc_k\cos(t\gamma_k)$。钟与几何独立，且两只钟的联合律在同时反号下不变，所以归一化虚部对比等于相对相位因子的实均值。在 $r_k=r$ 的条件下，按高度及分支求期望，得到
+
+$$
+Y(u,v)=D(u-v)+C(u+v)+rF(u)F(v),\qquad D+C=(1-r)F.
+$$
+
+若有限个高度的直接概率改变量为 $\Delta d_k$，共轭概率便改变量 $-\Delta d_k$。于是 $Y$ 的变化是这些高度上 $w_k\Delta d_k[\cos(\gamma_k(u-v))-\cos(\gamma_k(u+v))]$ 的有限和。代入任何仿射扫描后，此和处处解析，在跳跃位置给左右斜率加上同一个数。取 $r=0$，比较处处共轭的制备与在所选高度全部改为直接的制备。两者的 $d$ 之差是这些高度的全谱归一化质量之和，至少等于按重数计的前 $10\,000$ 个正纵坐标所贡献的配对质量。
+
+两种对角读数相加给出 $(1-r)[1+F(2a)]+2rF(a)^2$。倍角公式给出 $\mathbb E\cos^2(a\Gamma)=[1+F(2a)]/2$，从而得到分母的方差式。标定所需的 $F$ 也可由同一仪器读出，因为 $Y(u,0)=F(u)$。在等延迟设置，扣除重抽项后有 $B(t)=d+C(t)$。
+
+级数绝对且一致收敛，故可逐项作窗平均。积分余弦得到
+
+$$
+M_T-d=\sum_k w_kc_k
+   \left(\frac{\sin(\gamma_k T/2)}{\gamma_k T/2}\right)^2 .
+$$
+
+每项非负，平方因子至多为 $\min(1,4/(\gamma_1T)^2)$。因 $c=1-r-d$，解不等式 $M_T-d\le e(1-r-d)$ 并与 $0\le d\le1-r$ 合并，即得区间。因此 $T$ 趋于无穷时，$M_T$ 收敛到 $d$。若 $c=0$，则对每个 $T>0$ 都有 $M_T=d$。
+
+区间核算用 Odlyzko 零点表的前 $10\,000$ 个正纵坐标，每项以 $3\cdot10^{-9}$ 为半径，按重数用 $2/[Z(1+\gamma^2)]$ 作配对权。对数导数独立确定 $Z$，给出所列质量 $>0.99416$、未列质量 $<0.00584$。把未列质量作为余弦和的双侧误差加到 $F(a),F(2a)$ 的区间上，得到 $\Delta_a>1.0940$。首个正纵坐标的区间 $14.134725142\pm0.000000003$ 又给出 $4/(10\gamma_1)^2<0.000201$。这些界作用于标定后的总体读数。 [书面证明来源](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436945249) · [区间复算](https://github.com/the-omega-institute/trureturing-requests/issues/1604#issuecomment-7436702089) · [零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+:::
+
 <a id="ou-octant-matched-delay-packet-readout"></a>
 
 **等延迟包态读数。** `MODEL` 取八分球面直达路线 $i\to k$ 与折路 $i\to j\to k$。两路均抵达 $k$，却把初切向 $k$ 分别送到 $-i$ 与 $-j$。在[尖锐 theta 提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)的有限等级窗上，假设有交织的酉 $\mathrm{SU}(2)$ 作用，且含初轴环面权 $\pm1$。用 $L(L^*L)^{-1/2}$ 归一化提升。另假设能在包态的两个因子上分别相干施加相对旋转器及其逆，使两条包线的相对符号在直达时为 $r=+1$、折行时为 $r=-1$。制备两包的振幅分别为 $(1,re^{ia})/\sqrt2$ 和 $(1,e^{ib})/\sqrt2$。固定共同相位参考与正对比增益 $\kappa\le1$。奇 Bell 扇区的两个概率之差为 $\kappa r\cos(a-b)/2$。按同一符号合并偶 Bell 扇区，再增加 $\kappa r\cos(a+b)/2$，故联合包线交换观测的两种概率之差为 $\kappa r\cos a\cos b$。
