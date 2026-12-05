@@ -491,19 +491,19 @@ Right after the threshold, $5041 = 71^2$ sits on a single large prime axis and r
 
 One can read the same step prime by prime. For the nonzero rational $q=N/n$, we have $v_p(q)=v_p(N)-v_p(n)$ and $|q|_p=p^{-v_p(q)}$. Divisibility means precisely that every $v_p(q)\ge0$. In that case each finite absolute value is at most $1$, and the rational product formula $|q|_\infty\prod_p|q|_p=1$ gives the integer lower bound $|q|_\infty\ge1$. At gate zero the quotient is $64$, with factors $64$ at the real place and $1/64$ at the prime $2$. All the others equal $1$. These factors measure **one quotient at different places**. In the divisor ratio $D(n)=\sigma(n)/n$, each factor is **a finite geometric sum on one prime axis**. [Rational product formula](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)
 
-For gate zero write $n=2^a m$ with $m$ odd. Moving to $64n$ adds six terms on the $2$-axis. Let $R(n)=e^\gamma\ln\ln n-D(n)$ be Robin's margin. Subtracting gives
+For gate zero write $n=2^a m$ with $m$ odd. Moving to $64n$ adds six terms on the $2$-axis. The six terms give $D(64n)-D(n)=D(m)\sum_{j=1}^6 2^{-(a+j)}=63D(m)/(64\cdot2^a)$. Let $R(n)=e^\gamma\ln\ln n-D(n)$ be Robin's margin. Subtracting gives
 
 $$
-\begin{aligned}
-D(64n)-D(n)&=D(m)\sum_{j=1}^6 2^{-(a+j)}
-=\frac{63D(m)}{64\cdot 2^a},\\
-R(64n)-R(n)&=e^\gamma\ln\!\left(1+\frac{\ln64}{\ln n}\right)-\frac{63D(m)}{64\cdot 2^a}.
-\end{aligned}
+R(64n)-R(n)=e^\gamma\ln\!\left(1+\frac{\ln64}{\ln n}\right)-\frac{63D(m)}{64\cdot 2^a}.
 $$
 
 For $n=2^{13}$ the divisor ratio gains only $63/524288$, and the margin increases by about $0.675778$. For $n=3^8$, using $D(3^8)=(3^9-1)/(2\cdot3^8)$ gives a gain of $68887/46656$ in the divisor ratio, and the margin falls by about $0.786438$. The first integer has nearly saturated its $2$-axis. The second opens that axis for the first time.
 
 Where does repeated use of gate zero bring the margin closest to violating Robin's inequality? Set $n_k=64^k n$, $x_k=\ln n_k$, and $h=\ln64$. From $n_k$ to $n_{k+1}$ the ruler gains $H_k=e^\gamma\int_0^h(x_k+t)^{-1}\,dt$, and the divisor ratio gains $B_k=63D(m)/(64\cdot2^a\cdot64^k)$. Comparing the integrands pointwise gives $H_{k+1}/H_k\ge x_k/(x_k+h)>1/2$, while $B_{k+1}/B_k=1/64$. Thus $H_k/B_k$ grows by a factor greater than $32$ at each step. There is a first $k$ with $H_k\ge B_k$, and $R(n_k)$ is the minimum on this entire sequence. Equality gives a tie with the next term.
+
+**How many repetitions make gate zero the only label whose ray is lowest at its parent?** Repeating digit $d$ for $t$ frames gives $q=64^t+d(64^t-1)/63$. At every depth $t\ge58$, only $d=0$ minimizes at the parent. Its parent is $64^t$ and every subsequent margin increases strictly. For $d\ne0$ we have $v_2(q)=v_2(d)\le5$, so the first margin increment is less than $e^\gamma/t-63/2048<0$. At depth $57$, digit $32$ still minimizes at the parent. Its odd part has $338$ bits. Trial division through $10000$ bounds the first margin increment strictly between $0.0000810$ and $0.0001612$. The increment ratio above then gives strict increase at every later step. [Sharp threshold and integer certificate](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7435221627)
+
+Suppose the reader can query the actual bilateral gate of §39.11, retain arbitrary auxiliary states, and use adaptive controls between queries. At depths $t\ge58$, deciding whether the parent minimizes takes exactly three queries. Fix the right gate and vary the three signs of the left half-unit. After two queries every amplitude is a polynomial of degree at most two in the signs. Its alternating sum over the eight sign choices vanishes, so the output for gate zero cannot be orthogonal to all seven alternatives. An integer probe on three query registers distinguishes all gate labels. The answer locates the minimum. A strictly negative witness also requires checking the margin of an actual integer. [Native probe and query lower bound](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7435221627) If the reader must always answer yes or no, receives no list of candidates, and needs a guarantee for every gate, the optimal worst-case success probabilities with zero, one, two and three queries are $1/2,4/5,49/50,1$, respectively. With two queries the error can be held to $1/50$ for every gate. A guarantee of zero error takes the third query. [False-positive limits and integer probes](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7435302321)
 
 Can integer arithmetic locate the minimum even if adjacent frames tie? Put $s_k=\lfloor\log_2 n\rfloor+6k$, the bit length of $n_k$ minus one. Since $1<e^\gamma<3$ and $u/(1+u)<\ln(1+u)<u$ for $u>0$, the ruler gain $H_k=e^\gamma\ln(1+6/\log_2 n_k)$ satisfies
 
