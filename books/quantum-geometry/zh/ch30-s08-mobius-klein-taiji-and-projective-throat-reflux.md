@@ -353,6 +353,12 @@ $$
 \frac{\sinh t_\epsilon}{t_\epsilon}=\frac{a\sin\epsilon}{\epsilon},\quad t_\epsilon>0.
 $$
 光滑圆盘可以任意逼近此值，等号不能达到。当 $\epsilon\to0$ 时，该无量纲系数趋于 $2.6313096875\ldots$。
+
+若允许光滑圆盘自由选取内禀半径，令 $B=a\sin\epsilon$、$k=\cot\epsilon$。在具有指定球面边界邻域的全部光滑圆盘中，$\max(-K)$ 的下确界为
+$$
+\kappa_*=k^2-B^{-2}=\frac{a^2\cos^2\epsilon-1}{a^2\sin^2\epsilon}.
+$$
+这一界也不可达到。此时 $\epsilon^2\max(-K)$ 的最小极限系数为 $5/9$。
 :::
 
 ::: {.proof #pf-klein64-curvature-cap}
@@ -363,9 +369,45 @@ $$
 F''=\phi'H''+(\phi-s\phi')C''+C\phi''(s)(s')^2\le t^2 F,
 $$
 因为 $H''=t^2H$ 而 $C''=-\epsilon^2C$。度量 $dr^2+\epsilon^2 F(r/\epsilon)^2d\theta^2$ 在双曲中心光滑，角向长度在中心以外为正，边界邻域与要求的球面度量吻合。其曲率满足 $K=-F''/(\epsilon^2F)\ge-t^2/\epsilon^2$。令 $t$ 下降到 $t_\epsilon$ 即得下确界。最后，$\sinh t/t$ 在正半轴严格递增，故极限系数是 $\sinh t/t=3/2$ 的正根之平方。[锐界证明与圆盘构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430785513)
+
+半径自由时，边界周长 $L=2\pi B$，向内测地曲率为 $k$。记 $\kappa=\max(-K)$。当 $\epsilon$ 充分小时，高斯–博内公式给出 $\kappa>0$。若 $\kappa\ge k^2$，所需下界随即成立。否则从边界沿向内单位法线走到割点。法向坐标中的长度密度初值为一，初始导数为 $-k$。与曲率 $-\kappa$ 的雅可比方程比较可知，在割点以前，该密度至多为
+$$
+h(s)=\cosh(\sqrt\kappa s)-\frac{k}{\sqrt\kappa}\sinh(\sqrt\kappa s).
+$$
+规则最短法线段至迟在 $h$ 的首个零点 $R$ 终止。几乎每个内点都有唯一的规则最短法线，故圆盘面积 $A\le L\int_0^R h(s)\,ds=L/(k+\sqrt{k^2-\kappa})$。球面边界邻域有正面积，从而 $2\pi=kL+\int K\,dA>kL-\kappa A\ge L\sqrt{k^2-\kappa}$，得到 $\kappa>\kappa_*$。
+
+为逼近下界，固定 $\kappa>\kappa_*$，用圆周长度除以 $2\pi$ 作坐标 $s\in[0,B]$，取度量 $ds^2/q(s)+s^2d\theta^2$，其曲率为 $-q'(s)/(2s)$。取 $q_H=1+\kappa s^2$ 与 $q_S=a^2-s^2$ 的光滑最小值 $q=q_S+\phi(q_H-q_S)$，其中 $\phi$ 是 $\min(t,0)$ 与对称磨光核的卷积。核的支撑充分小时，$q$ 为正，在中心附近等于 $q_H$，在边界附近等于 $q_S$。其导数为两函数导数的凸组合，故 $q'\le2\kappa s$。中心光滑，在边界用 $s=a\sin r$ 即得指定球面邻域。令 $\kappa\downarrow\kappa_*$，证明在任意光滑圆盘类中下界亦锐。局部分歧次数为二时 $a=3$，半径自由的系数变为 $8/9$。[法向比较与逼近构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431053975)
 :::
 
 **延拓全部 64 个地址算子的几何代价。** 在[第 39.11 节的平坦地址代数](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)中，绕锥点一周在 $M_8(\mathbb Q)$ 上的作用为二阶。局部次数为 $e$ 的提升容许整个代数穿过中心延拓，当且仅当 $e$ 为偶数。其锥角为 $3\pi e$。取仅在四个顶点分歧的 $D$ 次覆盖，每个顶点上方的局部次数之和为 $D$。若处处容许全部地址算子延拓，每个顶点的提升数至多为 $D/2$。因此按覆盖层数平均的负曲率原子总质量至少为 $12\pi-2\pi(4D/2)/D=8\pi$。在四个顶点均为简单分歧的连通二重覆盖上达到等号。各个提升处的圆盘证明只需改取 $a=3e/2$。此时 $\epsilon^2\max(-K)$ 的最小极限系数为 $8.0567778524\ldots$，即 $\sinh u/u=3$ 的正根之平方；在该二重覆盖上可任意逼近。[平坦延拓与几何代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430837150)
+
+### 全局平行的地址算子
+
+固定四面体置换群 $S_4$ 的一个子群 $H$。全局平行算子沿覆盖曲面上的任何闭路输运后都必须恢复原值。这包括绕曲面生成元的回路和绕锥点的小回路。
+
+::: {.theorem #thm-klein64-global-holonomy-spectrum title="有限覆盖的输运群与全局地址算子" status="written-proof" proof="pf-klein64-global-holonomy-spectrum" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Holonomy spectrum of Klein64 covers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+在仅于四个锥点分歧、剩余输运群为 $H$ 的连通覆盖中，最小次数是 $[S_4:H]$。若 $s$ 为 $H$ 中的双换位个数，则每层负曲率原子总质量的最小值为 $8\pi-4\pi s/3$。同一个覆盖同时达到这两个最小值。末列是全局平行算子代数的有理维数，剩余输运群相同的覆盖都取此值。
+
+| $H$ 的共轭类型 | 最小次数 | $s$ | 全局维数 |
+| --- | ---: | ---: | ---: |
+| 平凡群 | 24 | 0 | 64 |
+| 一个单换位生成的群 | 12 | 0 | 40 |
+| 一个双换位生成的群 | 12 | 1 | 32 |
+| $C_3$ | 8 | 0 | 24 |
+| $C_4$ | 6 | 1 | 16 |
+| 正则作用的 $V_4$ | 6 | 3 | 16 |
+| 两个不相交单换位生成的群 | 6 | 1 | 24 |
+| 固定一个顶点的 $S_3$ | 4 | 0 | 20 |
+| 作用于正方形的 $D_8$ | 3 | 3 | 12 |
+| $A_4$ | 2 | 3 | 8 |
+| $S_4$ | 1 | 3 | 8 |
+:::
+
+::: {.proof #pf-klein64-global-holonomy-spectrum}
+记穿孔曲面的满射输运为 $\rho:\Gamma\to S_4$。像为 $H$ 的覆盖子群包含在 $\rho^{-1}(H)$ 中，故覆盖必经过 $\rho^{-1}(H)$ 的余类覆盖。后者次数为 $d=[S_4:H]$，像恰为 $H$。锥点小回路 $b$ 在各层上作用为对合。固定层占 $s/3$，因为 $g$ 均匀遍历 $S_4$ 时，$g^{-1}bg$ 均匀遍历三个双换位。故每个底锥点的不同提升数等于对合的循环数 $d(1+s/3)/2$。再取 $m$ 重覆盖，每个中间点至多有 $m$ 个提升，按层数平均的提升个数不能增大。每个局部次数 $e$ 贡献负曲率质量 $3\pi e-2\pi$，在四个底锥点上求和即得最小质量公式。
+
+两个四面体承载同一个四标号置换作用的两个副本。在地址有序对的每个轨道上，全局矩阵可独立指定一个有理元素。因此全局维数等于四标号有序对轨道数的四倍，即 $(4/|H|)\sum_{g\in H}|\operatorname{Fix}(g)|^2$，得到末列。非传递子群要么包含在某个顶点的稳定子群中，要么分别保持两对标号。传递子群的阶为 $4,8,12$ 或 $24$。四阶时为循环群或正则 $V_4$，八阶时为 Sylow 子群，十二阶时为指数二子群。由此穷尽表中各项。全部 64 个算子全局平行需要 24 层，而它们[跨过四个锥点延拓](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)只需两层。[余类覆盖与最小代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431132622)
+:::
 
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
 

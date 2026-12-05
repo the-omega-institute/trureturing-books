@@ -2,6 +2,8 @@
 
 A device receives $n$ identical copies of a pure qubit at an unknown vertex of the Bloch cube. It may report failure. When it reports success, it must return $m$ perfect copies of the antipodal qubit. What is its greatest success probability on the least favorable vertex? For eight inputs and ten outputs the answer is $4/5$. The same two-dimensional calculation works for arbitrary positive integers $n,m$. The underlying graph and the reversible six-copy case appear in [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code).
 
+For a prescribed output count $m=6a+r\ge1$, $0\le r<6$, the least input count for an exact antipodal conversion is $6a+b_r$, where $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$. [All deterministic copy conversions](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132)
+
 ::: {.theorem #thm-klein64-heralded-copy-frontier title="Optimal heralded cube antipode rates" status="written-proof" proof="pf-klein64-heralded-copy-frontier" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7429598049" request="https://github.com/the-omega-institute/trureturing-requests/issues/1534"}
 Put $a=\sqrt{2/3}$, $b=1/\sqrt3$, $g=(a^n,b^n)$, and $s=n+m$. The convex sets $C_k$ repeat with period twelve. If $k\equiv3\pmod6$, take the closed disk of radius $1/\sqrt3$ centered at zero. Otherwise, for both values $\beta=c\pm\sqrt{c^2+3}$ with $c=\cos(k\pi/2)$, take the convex hull of the points
 $$
@@ -57,6 +59,8 @@ The choice $b=(3/185,-1/5,349/555,-1)^T$ gives $Bb=(3/185)\mathbf1$. For the pro
 :::
 
 ## Reading eight classes from 64 addresses {#sec-klein64-eight-orbit-readout}
+
+With twelve copies per vertex, the eight independent addresses have nonzero overlaps. A measurement allowed to return “inconclusive” can identify one vertex without error with optimal worst-case success $20/27$. For an ordered pair of independently prepared addresses the optimum is $400/729$. [Reciprocal states and Gram spectrum](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429121873) When only simultaneous relabeling is known, the optimal eight-class success probability is about $0.7219163$.
 
 Prepare two independent twelve-copy codewords from [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code). Each vertex has a tetrahedral sign and a label in a four-element set. If the two registers share the same unknown permutation of those labels, only the two signs and the equality of the labels can be reported invariantly. There are eight classes. A conclusive measurement must identify the entire class correctly on every input. It may instead return “inconclusive.”
 
@@ -131,8 +135,8 @@ $$
 The spin-zero and spin-one budgets accordingly give $5\sum\|h\|^2\le1$. Each row succeeds on four of eight vertices with squared overlap $1/3$, so the vertex average is at most $1/30$. The same bound holds on mixed tokens by positivity and averaging. [Sharp fixed-token upper bound](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430669634)
 :::
 
-::: {.corollary #cor-klein64-full-vertex-reference title="Identifying the full vertex with a finite reference" status="written-proof" proof="pf-klein64-full-vertex-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7430674315" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
-For error-free identification of the actual cube vertex under a common unknown rotation, a known independent reference-preparation label permits positive worst-case success exactly for $n\ge7$ signals and $r\ge7$ reference qubits. At $r=7$ the optimum is $35(n-6)/(369(n+1))$. With a single fixed token the positivity threshold is $n\ge7$, $r\ge8$. The eight-port protocol below attains $(n-6)/(729(n+1))$ at $r=8$.
+::: {.corollary #cor-klein64-full-vertex-reference title="Identifying the full vertex with a finite reference" status="written-proof" proof="pf-klein64-full-vertex-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comments 7430674315 and 7431033137" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+For error-free identification of the actual cube vertex under a common unknown rotation, a known independent reference-preparation label permits positive worst-case success exactly for $n\ge7$ signals and $r\ge7$ reference qubits. At $r=7$ the optimum is $35(n-6)/(369(n+1))$. With a single fixed token the positivity threshold is $n\ge7$, $r\ge8$. The eight-port protocol below attains $(n-6)/(729(n+1))$ at $r=8$. At $(n,r)=(7,8)$ this product token gives $1/5832$, and the exact optimum over all fixed tokens is $5/198$.
 :::
 
 ::: {.proof #pf-klein64-full-vertex-reference}
@@ -145,4 +149,20 @@ $$
 Using $\|X^{7-k}Y^k\|^2=1/\binom7k$ gives $\|s_v\|^2=(8/7+49/35+8)/729=41/2835$. Its squared extreme coefficient before normalization is $8/729$, hence its normalized weight is $280/369$. The partial trace of the minimum-spin projector supplies the factor $(n-6)/(n+1)$. A labeled preparation tests one vertex. Uniformly choosing among the eight attains the worst-case upper bound from their average, giving the stated optimum and $35/2952$ at $n=7$.
 
 For a fixed token, send the ordered product of all eight vertex spinors. The receiver guesses $v$ uniformly, discards its reference port and projects the other seven onto their symmetric power. This step succeeds with probability $41/2835$ and prepares $s_v/\|s_v\|$. The minimum-spin test then gives the stated achievable rate and never reports a wrong vertex. [Seven-ray proof and resource bounds](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430674315)
+
+At $n=7$, the exact fixed-token optimum can be obtained by keeping the coherence between the spin-three and spin-four parts of the eight reference qubits. Write $\hat s_v=s_v/\|s_v\|$ and let $f_v^*$ be the unit covector orthogonal to the seven forbidden signal rays. Under spin duality $f_v^*$ corresponds to $\hat s_v$, and $|f_v^*(\psi_v^{\otimes7})|^2=280/369$. Twirl the POVM over common rotations. On a pure token component, a conclusive multiplicity row has effective map $L=hf_v^*:V_{7/2}\to V_J$. Its highest-spin projection is the product of two binary forms and has spin $J+7/2$. The largest reference spin is four, forcing $J=1/2$.
+
+Spin four occurs once. For any effective row, its highest-spin projection must therefore be proportional to the token's spin-four octic. This octic is divisible by the septic $\hat s_v$. For a mixed token with positive success on every vertex, choose for each vertex a row that succeeds on some pure component. That row has a nonzero scalar coefficient on spin four. It therefore has nonzero highest-spin projection on *every* component with nonzero spin four. Positivity enforces zero error on each such component, so its octic is divisible by all eight septics. It is the product of the eight vertex forms, and $h$ is proportional to the missing spinor $h_v=\psi_v$. Components with zero spin four never give a conclusive output.
+
+Let $t=\|\Pi_4(h_v\otimes\hat s_v)\|^2$. Multiplying the unnormalized septic above by the north spinor $X$ gives an octic with squared norm $(8/8+49/70+8/8)/729=1/270$. Hence $t=(1/270)/(41/2835)=21/82$. Using Clebsch–Gordan Hilbert–Schmidt normalization for a spin-half output, define
+$$
+y_v=\bigl(\sqrt{7/2}\,\Pi_3(h_v\otimes\hat s_v),\ \sqrt{9/2}\,\Pi_4(h_v\otimes\hat s_v)\bigr),\qquad H=\sum_v y_vy_v^* .
+$$
+For a pure token write its two relevant coefficient matrices as $B=\operatorname{diag}(B_3,B_4)$, from the multiplicity spaces to the spin spaces. The effective rows for the same vertex are parallel and can be combined. Their eight multiplicity columns form a contraction $C=(c_v)_v$ with $Bc_v=k_vy_v$. Indeed a spin-$j$ partial contraction has squared norm $(2j+1)\|\Pi_jL\|_{HS}^2/2$ by the projector trace argument above. Thus $\sum_v|k_v|^2y_vy_v^*\preceq BB^*$ and $\operatorname{tr}BB^*\le1$. The eight columns $y_v$ have equal squared norms. Taking the trace bounds the vertex-average success on each active component, and hence on a mixed token, by $(280/369)/\operatorname{tr}H$.
+
+To attain the bound, choose consistent phases for the spinors. All eight spin-four projections then equal the same octic. It is invariant under the proper cube rotations. About a face axis the two four-vertex rings give only exponents $0,4,8$ in the octic, so every face quarter-turn fixes it. The spin-three components consequently sum to an invariant vector. In the harmonic-cubic model, invariance under the coordinate half-turns leaves only $xyz$, and a quarter-turn negates that polynomial. Hence the sum vanishes and $H$ has zero cross block. Its spin-three and spin-four blocks have ranks at most seven and one, fitting the physical multiplicities $7$ and $1$. Choose a single pure token with $BB^*=H/\operatorname{tr}H$. If $Y$ has columns $y_v$, polar decomposition gives a contraction $C$ with $BC=Y/\sqrt{\operatorname{tr}H}$. Reading its columns in total spin $1/2$ and assigning the complement to failure yields success on every vertex of
+$$
+\frac{280/369}{\operatorname{tr}H}=\frac{280/369}{4[7+2(21/82)]}=\frac5{198}.
+$$
+[Optimal fixed reference and joint measurement](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431033137)
 :::
