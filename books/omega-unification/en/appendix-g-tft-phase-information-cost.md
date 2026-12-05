@@ -530,6 +530,209 @@ where the second entry is omitted when $\nu=0$. For $|b|=1$ the phase response i
 
 At fixed positive $t$, the change of regime is at $H$ of order $\eta/\nu$ when $\nu>0$, which is asymptotic to $\sin^2t/d^2$ as $d\to0$. At $d=0$ only the fifth-power term remains. In this family the geometric gain is $2\eta$ and stays positive near $d=0$.
 
+### Oriented frame invariants and actual spherical joins {#ou-tft-relation-frame-support}
+
+The quaternion determinant test can be expressed solely in the three axis inner products, their orientation, and the three arc angles. For unit axes $a,b,c$ and $0<\alpha,\beta,\gamma<\pi$, set
+
+$$
+r=a\cdot b,\quad s=b\cdot c,\quad z=a\cdot c,\quad d=rs,\quad
+\zeta=z-d,\quad T=a\cdot(b\times c),\quad R=1-r^2,\quad S=1-s^2 .
+$$
+
+The Gram identity gives $T^2+\zeta^2=RS$. Write $p=\sin\alpha\sin\beta\sin\gamma$ and define
+
+$$
+\begin{aligned}
+f_\sigma={}&R\cot^2\gamma+S\cot^2\alpha
+ +(\zeta\csc\beta+d\cot\beta)^2-\cot^2\beta\\
+&-2\sigma T\csc\beta\cot\alpha\cot\gamma .
+\end{aligned}
+$$
+
+For axes which are not all collinear, the two conditional Choi supports differ exactly when $f_+f_-=0$. Each of the two normalized Choi states satisfies
+
+$$
+\det J_\sigma=\frac{p^4 f_\sigma^2}{256}.
+$$
+
+For the calculation, take an oriented orthonormal coordinate frame with $b=e_3$, $a=(u,0,r)$ and $c=(v,w,s)$, so $u^2=R$, $v^2+w^2=S$, $\zeta=uv$, $T=-uw$. Put $l=\tan(\alpha/2)$, $m=\tan(\beta/2)$, $n=\tan(\gamma/2)$ and $N=(1+l^2)(1+m^2)(1+n^2)$. The four unnormalized quaternion columns of the preceding test, in scalar and vector coordinates, are
+
+$$
+M_\sigma=\begin{pmatrix}
+1-\sigma uwlmn & \sigma smn &-\sigma(rs+uv)ln &\sigma rlm\\
+\sigma(rv+su)lmn&ul+\sigma wmn&-\sigma rwln&vn\\
+\sigma rwlmn&-\sigma vmn&\sigma(rv-su)ln&wn+\sigma ulm\\
+\sigma(rs-uv)lmn&rl&-m+\sigma uwln&sn
+\end{pmatrix}.
+$$
+
+Expanding the determinant, collecting by the powers of $l,m,n$, and using $u^2+r^2=v^2+w^2+s^2=1$ gives
+
+$$
+\begin{aligned}
+\sigma\det M_\sigma={}&l^2m^2R(1-n^2)^2
+ +m^2n^2S(1-l^2)^2\\
+&+l^2n^2\big[(\zeta(1+m^2)+d(1-m^2))^2-(1-m^2)^2\big]\\
+&-\sigma Tlmn(1+m^2)(1-l^2)(1-n^2).
+\end{aligned}
+$$
+
+The expression on the right equals $4l^2m^2n^2 f_\sigma$ by the half-angle formulas. Walsh orthogonality gives the normalized Choi state in the Bell basis as $M_\sigma M_\sigma^{\mathsf T}/N$. Thus $\det J_\sigma=(\det M_\sigma)^2/N^4$ and the displayed identity follows from $p=8lmn/N$. This also gives a direct coordinate replay of the invariant without numerical evaluation of angles.
+
+For the actual spherical paths, retain the chronological order $c$, inverse $b$, then $a$. Let the signs be $x_j\in\{\pm1\}$. A path with each rotation following a minor great-circle arc of the specified angle must enter its rotation perpendicular to the corresponding axis. If $b,c$ are nonparallel, its first intermediate point must be
+
+$$
+v_1=\pm\frac{b\times c}{\sqrt S}.
+$$
+
+Its second intermediate point is $v_2=R_b(-x_2\beta)v_1$. Hence $v_2\perp a$ exactly when
+
+$$
+T\cos\beta+x_2\zeta\sin\beta=0.
+$$
+
+This condition suffices: take the initial point to be $R_c(-x_3\gamma)v_1$ and the third endpoint to be $R_a(x_1\alpha)v_2$. All rotations then trace the required minor arcs. At the two joins the absolute tangent inner products are $|s|$ and $|r|$, because the shared endpoints are perpendicular to both adjoining axes.
+
+Assume first $R,S>0$ and that this actual path exists for one word. The compatibility condition and $T^2+\zeta^2=RS$ yield $\xi=T/\sin\beta=\pm\sqrt{RS}$ and $\zeta=-x_2\xi\cos\beta$. Substitution into the determinant gives
+
+$$
+f_\sigma=
+\left(\sqrt S\cot\alpha-\sigma\operatorname{sgn}(T)\sqrt R\cot\gamma\right)^2
+-\left[1-(d-x_2\xi)^2\right]\cot^2\beta .
+$$
+
+The square bracket is nonnegative by Cauchy--Schwarz on $(r,\sqrt R)$ and $(s,\pm\sqrt S)$. For exactly one right join, $d=0$ and the square bracket becomes $1-RS=r^2+s^2$. If both joins are right, $R=S=1$ and $d=0$, so the bracket vanishes. The two conditional Choi supports then differ if and only if
+
+$$
+|\cot\alpha|=|\cot\gamma|,
+\quad\text{equivalently}\quad
+\alpha=\gamma\ \text{or}\ \alpha+\gamma=\pi .
+$$
+
+This conclusion uses compatibility of an individual word's arcs and concerns the full parity-conditioned experiment. If $R=0$ or $S=0$ and the remaining pair is nonparallel, there is an actual compatible path by choosing the first intermediate ray or its image perpendicular to the appropriate axis. In this boundary case the determinant reduces respectively to $S(\cot^2\alpha-\cot^2\beta)$ or $R(\cot^2\gamma-\cot^2\beta)$.
+
+Finally distinguish probes chosen separately for the words from a common starting point. For two right joins, actual paths for both middle signs require $T\cos\beta=\zeta\sin\beta=0$. Since $T^2+\zeta^2=1$, the axes must be pairwise orthogonal and $\beta=\pi/2$. The outer angles may be arbitrary if the starting point can depend on the word. If a single initial point must work for every sign word, the two possible first intermediate points lie on the same line $b\times c$, and the rotation $R_c(2\gamma)$ preserves this line. Its interior-angle condition forces $\gamma=\pi/2$. Conversely, with these conditions choose an initial point on the line $b$ and all sign words have both right joins. The support criterion now reduces to $\alpha=\pi/2$. The first criterion uses the existence of a path for a specified sign word, whereas the common starting point criterion requires one probe for all signs. Both support conclusions refer to the ordinary channel with fresh hidden masks.
+
+### Uniform cost near a support boundary {#ou-tft-relation-soft-support}
+
+The fixed-channel exponent also admits a quantitative form. For two normalized qubit Choi states set
+
+$$
+m=\lambda_{\min}(J_++J_-)>0,\qquad
+\lambda_*=\min_{\sigma=\pm1}\lambda_{\min}(J_\sigma),\qquad
+L=\epsilon^{-2}(\log H+\log(1/\delta)).
+$$
+
+If $\lambda_*\le m/4$, then the minimax box call cost $N_*$ satisfies
+
+$$
+c(H^5+\lambda_*H^6)L\le N_*
+\le C(H^5/m+\lambda_*H^6/m^2)L
+$$
+
+for universal constants $c,C>0$ and the previous ranges of $H,\epsilon,\delta$. On every family with $m\ge m_0>0$ these bounds give the same order uniformly near the support boundary.
+
+Choose a unit eigenvector $v$ of $J_\sigma$ at the minimum $\lambda_*$. The event given by projection onto $v$ on a maximally entangled probe has probability $\nu=\lambda_*$ under that parity and probability at least $m-\lambda_*$ under the opposite parity. Their difference $\eta$ is at least $m/2$. After relabeling the latter parity as positive, the conditional event mean is $\nu+\eta(1+\theta)/2$. Choose the narrow cut widths, complementing one if needed, so $1+b\le3/H$. The centered event estimator has second moment at most $(4\nu/\eta^2+2(1+b)/\eta)/|A_n|^2$. The simultaneous block estimator proves the upper bound.
+
+For the lower bound, $J_\sigma\preceq I$ and $J_\sigma\succeq\lambda_* I$. Thus $J_+\succeq\lambda_*J_-$ and conversely. The earlier exact channel simulation applies with $g=(1-\lambda_*)/(1+\lambda_*)$ if $\lambda_*>0$ and with $g=1$ otherwise. From the cosine alternatives, the one-call relative entropy of the simulated sign is bounded by
+
+$$
+\frac{\epsilon^2|A_n|^2}{1-b^2+g^{-2}-1},
+\qquad g^{-2}-1=\frac{4\lambda_*}{(1-\lambda_*)^2}.
+$$
+
+Since $\lambda_*\le1/4$, the added denominator is comparable to $\lambda_*$. The cut estimates bound the entropy by $C\epsilon^2K^{-2}\min(q,1/\lambda_*)$ for $q=\min_j|n_j|$ and $K=\prod_j|n_j|$, omitting the second entry at $\lambda_*=0$. For the positive Fano family the bound is at most a constant times $\epsilon^2/(H^5+\lambda_*H^6)$. Sequential simulation, the adaptive chain rule and the binary confidence test then give the lower bound. The support of the sum is full for noncollinear axes with interior angles in the rotation model, as established above. For positive $\lambda_*$ near a support boundary, the crossover frequency cutoff is of order $1/\lambda_*$.
+
+### Rank, Hopf fibers, and stability of two right joins {#ou-tft-relation-rank-stability}
+
+For interior angles and axes which are not all collinear, the rank of $J_\sigma$ is four if $f_\sigma\ne0$, three if $f_\sigma=0$ and $\beta\ne\pi/2$, and two if $f_\sigma=0$ and $\beta=\pi/2$. No such state has rank one. In particular, if the two supports are unequal, their intersection has dimension $\operatorname{rank}J_++\operatorname{rank}J_--4$. The rank pair $(2,2)$ gives a zero intersection, with orthogonality governed by the earlier perfect-parity criterion.
+
+To prove the rank statement, use the four unit quaternion words at fixed sign product $\sigma$. Take the word with signs $(+1,\sigma,+1)$ as reference. Multiplication of all four words by the same unit quaternions on the left and right preserves their real spans and places this reference at $1$. Explicitly multiply on the left by $e^{-a\alpha/2}$ and on the right by $e^{-c\gamma/2}e^{\sigma b\beta/2}$. With
+
+$$
+A=e^{-a\alpha},\quad B=e^{\sigma b\beta},\quad
+C=e^{-\sigma b\beta/2}e^{-c\gamma}e^{\sigma b\beta/2},
+$$
+
+the four transformed words are $1,X=AB,Y=BC,Z=AC$. If their span has dimension at most two, it lies in $\operatorname{span}_{\mathbb R}\{1,u\}$ for some unit imaginary quaternion $u$. This is a complex subalgebra, so $B^{-2}=X^{-1}ZY^{-1}$ belongs to it. If $\beta\ne\pi/2$, the imaginary part of $B^{-2}$ is nonzero, which forces $b$ and $B$ into that subalgebra. Then $A=XB^{-1}$ and $C=B^{-1}Y$ belong to it as well. The interior angles force $a,b,c$ to be collinear, a contradiction.
+
+At $\beta=\pi/2$, $B^2=-1$ and $Z=-XY$. If the imaginary parts of $X,Y$ are linearly independent, the imaginary part of $XY$ has a nonzero cross-product component perpendicular to both and the four words span the entire quaternion space. If these imaginary parts are dependent, all four belong to one complex subalgebra. Rank one would require both $X,Y$ real, forcing $A,C$ to have axes parallel to $b$ and again giving collinearity. Hence all determinant-zero states at this middle angle have rank two.
+
+The middle-quarter-turn locus is explicitly determined from the scalar test. If $R>0$, then
+
+$$
+R f_\sigma=(R\cot\gamma-\sigma T\cot\alpha)^2
++\zeta^2(\cot^2\alpha+R).
+$$
+
+It vanishes exactly when $\zeta=0$ and $R\cot\gamma=\sigma T\cot\alpha$. If $R=0$ and $S>0$, the condition is $\alpha=\pi/2$. The formula with $R>0$ also covers $S=0$. Thus both ranks are two exactly when $\beta=\pi/2$, $\zeta=0$ and $R\cot^2\gamma+S\cot^2\alpha=0$. For noncollinear axes, the possible rank pairs are $(4,4),(4,3),(3,4),(3,3),(4,2),(2,4),(2,2)$. For example, all ranks four occur at generic orthogonal axes and angles. The earlier $(2,2,1/4)$ half-angle tangents give the rank pair $(3,4)$, and the detuning family at $d=0$ gives $(3,3)$. With $a,b,c$ pairwise orthogonal, $\beta=\pi/2$ and $\alpha=\gamma=t\ne\pi/2$, the pair is $(2,4)$ up to reversing labels. The three quarter turns give $(2,2)$. Changing one axis sign exchanges the two parity labels. The intersection formula follows from the full combined span.
+
+Rank two has a direct Hopf interpretation. Relative to any one of the four unit quaternion representatives, the other representatives then lie in a circle subgroup generated by some imaginary unit $u$. Writing the words as $q_0e^{\theta_j u}$ with a common reference $q_0$, they all send the pure Bloch vector $u$ to $q_0uq_0^{-1}$. The reference and input direction here may depend on the fixed parity. Conversely, if the channel sends a pure input to a pure output, each of the four unitary terms must send that input to the same pure output, because a convex mixture of unit Bloch vectors has norm one only in this case. The relative quaternions then belong to the stabilizer circle of the input vector. For noncollinear axes this is exactly rank two. The circle in the three-sphere is a Hopf fiber for the corresponding input and output directions.
+
+**A fourth-power leakage scale.** Fix $t\in(0,\pi)$ with $t\ne\pi/2$, take $\beta$ in a compact subinterval of $(0,\pi)$, and set
+
+$$
+a=\sin\beta\,i-\cos\beta\,k,\quad b=j,\quad c=k,
+\qquad\gamma=t,\qquad \alpha=t+\Delta .
+$$
+
+The word with $x_2=x_3=+1$ has two actual right joins for either first-slot sign $x_1$: take the starting point $\cos t\,i-\sin t\,j$, yielding intermediate points $i$ and $\cos\beta\,i+\sin\beta\,k$. The starting point here realizes the specified word. The channel experiment still uses all hidden signs.
+
+Put $h=\sin\beta$, $k_0=\cos\beta$, $x=\sin^2(\Delta/2)$ and
+
+$$
+L=x+\tfrac12 k_0^2\sin(t+\Delta)\sin t,\qquad
+\eta=\tfrac12 h^2\sin(t+\Delta)\sin t.
+$$
+
+For sufficiently small $|\Delta|$, uniformly over the compact interval of $\beta$, the smallest conditional Choi eigenvalue is
+
+$$
+\nu=\frac{L-\sqrt{L^2-h^2 x^2}}2.
+$$
+
+To see this use the half-angle tangents $l=\tan(\alpha/2)$, $m_0=\tan(\beta/2)$, $n=\tan(\gamma/2)$ and $N=(1+l^2)(1+m_0^2)(1+n^2)$. In scalar and $i,j,k$ coordinates the four Walsh columns split into the two blocks on $(1,j)$ and $(i,k)$, using columns $(0,2)$ and $(1,3)$, respectively. The two blocks are
+
+$$
+E_\sigma=\frac1{\sqrt N}
+\begin{pmatrix}
+1+\sigma lm_0nh&\sigma lnk_0\\
+\sigma lm_0nk_0&-m_0-\sigma lnh
+\end{pmatrix},
+\quad
+D_\sigma=\frac1{\sqrt N}
+\begin{pmatrix}
+lh-\sigma m_0n &-\sigma lm_0 k_0\\
+-lk_0 &n-\sigma lm_0h
+\end{pmatrix}.
+$$
+
+Its conditional Choi block is $D_\sigma D_\sigma^{\mathsf T}$. For $\sigma=+1$, its determinant before squaring is $-m_0(l-n)^2/N=-hx/2$, using $h=2m_0/(1+m_0^2)$. The trace of the Choi block is
+
+$$
+\frac{(1+m_0^2)(l^2+n^2)-4lm_0nh}{N}
+=x+\tfrac12 k_0^2\sin\alpha\sin\gamma=L .
+$$
+
+The smaller eigenvalue is exactly $\nu$. The $\sigma=-1$ block exceeds this block by $\eta I$ (subtract the two diagonal squares and note the shared off-diagonal expression). In the other block the difference has the opposite sign, as follows from the scalar and $j$ rows of the same Walsh expansion. At $\Delta=0$ the determinant criterion gives $f_+=0$ and $f_-=4\cot^2t>0$, so $J_-$ is uniformly positive definite on the chosen compact interval. Continuity and the block comparisons bound all eigenvalues of $J_-$ and of the first block of $J_+$ below by a positive constant for small $|\Delta|$. Thus the smaller eigenvalue of the second block really is the least eigenvalue over both parities.
+
+Rationalizing the smaller root shows that its order is
+
+$$
+\nu\asymp\frac{\Delta^4}{\cos^2\beta+\Delta^2}
+$$
+
+uniformly, with value zero at $\Delta=0$. For $\Delta\ne0$ the denominator in the rationalized form $h^2x^2/[2(L+\sqrt{L^2-h^2x^2})]$ lies between $2L$ and $4L$. At a fixed $\beta\ne\pi/2$ its leading term is $\sin^2\beta\,\Delta^4/(32\cos^2\beta\sin^2t)$, whereas at $\beta=\pi/2$ it is exactly $\sin^2(\Delta/2)/2$.
+
+The sum of conditional states has a uniform positive smallest eigenvalue here, and $\nu$ is uniformly small near $\Delta=0$. By the spectral call-cost bound, the complete box experiment has minimax cost of order
+
+$$
+\left(H^5+H^6\frac{\Delta^4}{\cos^2\beta+\Delta^2}\right)
+\epsilon^{-2}(\log H+\log(1/\delta)),
+$$
+
+with constants depending on $t$ and the compact angle interval and with the quotient interpreted as zero at $\Delta=0$. The transition at a fixed nonquarter middle angle has scale $|\Delta|\asymp H^{-1/4}$, while at a middle quarter turn the scale is $H^{-1/2}$. The realized two right joins persist at both scales.
+
 ### The finite prime window {#ou-tft-relation-prime-window}
 
 Draw a prime with probabilities proportional to $(\log p)/p$ on $B<\log p\le B+T$, and take $X=a\log p\bmod2\pi$. Set $\lambda=n\cdot a$ and $E=B+T$. In every window of positive weight $W$, an exact relation gives $m_n=1$. Conversely, if the window contains two distinct primes and $m_n=1$, equality in the unit-circle average forces both $\lambda\log p$ and $\lambda\log q$ to belong to $2\pi\mathbb Z$. Their log ratio is irrational by unique factorization, so $\lambda=0$. With one prime this population equivalence can fail. To quantify a separated nonzero mode, put
@@ -578,3 +781,206 @@ for H in [986, 987]:
 ~~~
 
 When $B\ge50$ and $T\ge300000$, all the nonzero modes in the certified box satisfy $|m_n|<0.36$. Indeed $|\lambda|<77000$, $r(u)<4\cdot10^{-7}$ for $u\ge50$ and $I(B)<7\cdot10^{-7}$. The last two estimates follow from monotonicity and $e>19/7$. The continuous mean has modulus at most $2/((18831/10^9)T)\le0.354027$, and the arithmetic error is less than $2\cdot10^{-7}$. The finite certificate fixes the range of integer vectors covered by this conclusion.
+## Two-query information after native reversal resets {#ou-native-reversal-two-query-risk}
+
+`MODEL / ARGUED` Take the [native bilateral gate](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-parity-hidden-in-one-query) $H_{a,b}(q)=u_aq\bar u_b$, where $u_a=(1+a_1i+a_2j+a_3k)/2$ and $a,b\in\{\pm1\}^3$. Choose its hidden bit pair $s=(\prod_j a_j,\prod_j b_j)$ uniformly and then choose an initial gate uniformly within its sixteen-member block. Make exactly two ordinary gate-channel calls with a known number $r\ge0$ of [native reversal resets](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-reversed-history-parity-memory) between them. Given the current gate, each reset is independent of the query apparatus, with no reset labels supplied. Allow arbitrary coherent reference memory, intermediate operations and feedback. The optimal probability of correctly guessing **both** bits is
+
+$$
+S_r=\frac14+\frac34\,5^{-r}.
+$$
+
+This is also the maximum worst-block success probability. Zero, one and two intervening resets give success probabilities $1,2/5,7/25$, respectively.
+
+### Upper bound for arbitrary strategies
+
+In each block let $D_{gh}=1/16$ and $P=(I+K\otimes K)/10$, where $K$ is the four-vertex complete-graph adjacency matrix. Its eigenvalues are $1,1/5,-1/5$ with the constants spanning the eigenspace at $1$. Consequently
+
+$$
+P^r=\begin{cases}
+(1-5^{-r})D+5^{-r}I,&r\text{ even},\\
+(1-5^{-(r-1)})D+5^{-(r-1)}P,&r\text{ odd}.
+\end{cases}
+$$
+
+For any fixed query strategy let $f_s(g,h)\in[0,1]$ be the probability of guessing pair $s$ when the calls apply specified gates $g,h$, including all internal randomness and intermediate measurements. Its conditional success is the average of $f_s$ under the initial uniform law and the transition kernel. It is affine in the kernel. Under $D$ the gates at the two calls are independently uniform in the same hidden block. Each block averages to the same completely depolarizing channel even with a reference. Hence every strategy's report law is independent of $s$, giving equal-prior success $1/4$. Under $I$ success is at most one, and [two entangled payloads attain one](appendix-g-native-phase-readouts.md#mirror-arc-octant-entangled-two-midpoint-payloads). Thus the even branch gives the stated optimum.
+
+For one reset, $P_{gh}\le(8/5)D_{gh}$ since each of the ten allowed next gates has probability $1/10$. Nonnegativity of $f_s$ bounds the equal-prior success for $P$ by $(8/5)(1/4)=2/5$. The odd branch now gives the upper bound $S_r$. This argument includes adaptive strategies of any finite memory size.
+
+### Attainment by two payloads
+
+Set $B=\{1,i,j,k\}$ and $K_{x,y}(q)=xq\bar y$. Prepare the real unit state $\operatorname{vec}(K_{i,i})/2$ on two four-dimensional payloads. Retain one payload in memory until the second call. With vectorization ordered so that the second gate acts on the matrix's left, the joint output is
+
+$$
+\tfrac12\operatorname{vec}(H_{c,d}K_{i,i}H_{a,b}^{t})=
+\tfrac12\operatorname{vec}(K_{u_ci\bar u_a,\,u_di\bar u_b}).
+$$
+
+Measure in the sixteen-vector orthonormal basis $\operatorname{vec}(K_{x,y})/2$, $x,y\in B$. Orthogonality follows from the bilateral trace identity $\operatorname{tr}(K_{x,y}^{t}K_{v,w})=4\langle x,v\rangle\langle y,w\rangle$.
+
+For fixed $a$, the four $c$ of the same sign-product class give orthogonal one-sided rotors. Their quotients $u_c\bar u_a$ are signed coordinate units, with the identity at $c=a$. Nonidentical triples differ in two signs, so the quotient has real part zero. All its imaginary coordinates are multiples of $1/2$ by the product formula, and three such coordinates can have squared sum one only if exactly one has magnitude one. Right multiplication by $\bar u_a$ preserves orthogonality, so the three alternatives give distinct imaginary coordinate rays. The $i,j,k$ coordinates of $u_ai\bar u_a$ are $(0,(a_1a_2+a_3)/2,(a_1a_3-a_2)/2)$, giving a signed $j$ axis for sign product $+1$ and a signed $k$ axis for sign product $-1$. Thus $u_ci\bar u_a$ ranges over the four coordinate rays, with $c\ne a$ giving precisely the other three rays. The right factor follows the same calculation.
+
+Call the unchanged-gate ray the target, $j$ for bit $+1$ and $k$ for bit $-1$. After one reset the measured pair is both targets with probability $1/10$, or one of the nine pairs with both coordinates nontarget, each with probability $1/10$. Assign $k,1$ to the guess $+1$ and $j,i$ to $-1$ on each side. For either true bit, exactly two of its three nontarget rays are assigned correctly. Exactly four of the ten possible pairs therefore give two correct guesses, with success $2/5$ in every block.
+
+Under $D$, the four-ray calculation makes the sixteen measured pairs uniform. The odd-reset rule above and the even-reset rule that assigns $j$ to $+1$ and $k$ to $-1$ (assigning $1,i$ one bit each) both give success $1/4$ in every block. The appropriate rule for the known parity of $r$ attains $S_r$ in each block by the kernel identity. This proves the worst-block optimum as well. The two sign products persist exactly, while their optimal joint recovery advantage above uniform guessing decays as $5^{-r}$ across the two calls.
+
+### Optimal recovery of one specified bit
+
+For a single specified bit, say the left sign product, the optimal probability under the same two-call experiment is
+
+$$
+T_r=\frac12+\frac{3-(-1)^r}{4}\,5^{-r}.
+$$
+
+The two strategies needed for the joint and single-bit objectives can use different inputs. To bound the single-bit score after one reset, grant the observer a flag indicating which of the two branches occurred. With probability $1/10$ both sides stayed, giving success at most one. With probability $9/10$ both changed independently to one of their respective three other labels. In the changed branch keep the right-side gate law fixed and write the left-side transition as $(4D_1-I_1)/3$, where $D_1$ is uniform independent resampling among the four left labels and $I_1$ is retention. Under $D_1$ the left bit is hidden even when the right-side sequence is given to the observer. For each fixed right label $b$ the average channel of $q\mapsto u_aq\bar u_b$ is independent of the left bit: the four $u_a$ form an orthonormal basis of the same real four-dimensional space, and the gate matrix is linear in $u_a$. Expanding the channel average in any such basis gives the same sum of matrix products. Independent left resampling applies this argument at each of the two calls, even with feedback. Thus success for the substituted $D_1$ experiment is $1/2$. Success under the substituted $I_1$ experiment is nonnegative, so affinity in the left transition bounds success for the changed branch by $(4(1/2)-0)/3=2/3$. The one-reset score is at most $1/10+(9/10)(2/3)=7/10$.
+
+To attain this bound prepare $\operatorname{vec}(K_{i,1})/2$ in place of $\operatorname{vec}(K_{i,i})/2$ and measure in the same sixteen-vector basis. The right report is the ray of $u_d\bar u_b$, which is $1$ exactly when $d=b$ and imaginary otherwise. It reveals the branch perfectly. The left report is still the target when the gate stayed and is uniform on its three nontarget rays when both changed. For the stayed branch assign $j$ to $+1$ and $k$ to $-1$. For the changed branch use the reversed assignment $k,1$ to $+1$ and $j,i$ to $-1$. The conditional success is one in the first branch and $2/3$ in the second for either true bit. With independent draws the left report is uniform, independently of the right report, and balanced assignments (including $1,i$ in the stayed branch) give $1/2$. With retained gates this scheme is exact. Substitution in the two branches of the kernel identity yields $T_r$ at every $r$, including zero, and also attains it in each parity block.
+
+## Hidden reset counts and the complete two-query spectrum {#ou-native-reversal-spectral-mixtures}
+
+`MODEL / ARGUED` In the preceding two-call experiment, let $R$ be a nonnegative integer-valued random variable with any known probability law, sampled in advance independently of the parity pair, initial gate, reset transition randomness and apparatus. The observer need not know its realized value. Define the two spectral moments
+
+$$
+x=\mathbb E[5^{-R}],\qquad y=\mathbb E[(-1/5)^R].
+$$
+
+The optimal equal-prior probabilities of guessing both bits and of guessing a specified bit are respectively
+
+$$
+S=\frac14+\frac34x,\qquad T=\frac12+\frac{3x-y}{4}.
+$$
+
+Revealing $R$ cannot improve these scores. Indeed, conditioning on $R$ bounds them by the averages of the fixed-count optima. For the joint score, retain the two-payload input $\operatorname{vec}(K_{i,i})/2$. When both measured rays lie in $\{j,k\}$, assign each its corresponding bit. When exactly one lies in $\{j,k\}$, reverse the bit assigned to that ray and guess the other bit fairly. When neither does, guess both fairly and independently. With retained gates this reads both bits exactly. For one reset, the target-target outcome contributes $1/10$ to success. Among the nine pairs of nontarget rays, one has both rays in $\{j,k\}$ and gives an incorrect answer, four have exactly one such ray and succeed with conditional probability $1/2$, and four have neither and succeed with probability $1/4$. This gives $1/10+2/10+1/10=2/5$. The independent uniform channel draws again give $1/4$ in each block. Thus one rule simultaneously attains all fixed-count bounds in every block. For the specified-bit score, the right-side marker in the preceding construction already reads the stay/change branch, and the same rule works at $I,P,D$. Both rules therefore attain the conditional-average bounds even if the count is hidden.
+
+### A sufficient classical measurement for arbitrary two-query strategies
+
+Introduce $A=\mathbf 1\mathbf 1^t/4$ and $C=I_4-A$ on the four labels of either sign class. The block transition matrix, averaged over $R$, is
+
+$$
+Q=A\otimes A+xC\otimes C+y(A\otimes C+C\otimes A).
+$$
+
+For each fixed initial gate, let $L$ count the sides on which its successor differs, so $L\in\{0,1,2\}$. The numbers of successors with these three values are $1,6,9$. The entry of $Q$ at each such successor is respectively $(1+9x+6y)/16$, $(1-3x+2y)/16$, and $(1+x-2y)/16$. Consequently the law of $L$ is
+
+$$
+q(x,y)=\frac1{16}(1+9x+6y,\ 6(1-3x+2y),\ 9(1+x-2y)).
+$$
+
+Conditional on the initial gate and $L$, the successor is uniform over its corresponding class. The law of the initial gate and hidden parity pair is independent of $L$ and of the reset-count law, provided the two candidate experiments have the same prior and uniform initialization within each block. Thus one may generate their entire gate sequence from $L$ by a common randomized map. For comparison of any two reset-count laws, every strategy's record is a further common randomized map of that sequence. Its total variation distance is bounded by the total variation of $q$ under the two candidates.
+
+This bound is sharp for every pair of reset laws, without knowing the hidden parity. Prepare $\operatorname{vec}(K_{1,1})/2$ on the two payloads and measure the displaced coordinate rays. The two factors of the measured ray are those of $u_c\bar u_a$ and $u_d\bar u_b$. By the earlier quotient calculation, each is the ray of $1$ exactly when the corresponding label is unchanged. Counting the nonidentity rays reads $L$ exactly. In particular the maximum total variation distance over all two-call strategies is
+
+$$
+\frac{|9\Delta x+6\Delta y|+6|-3\Delta x+2\Delta y|+9|\Delta x-2\Delta y|}{32}.
+$$
+
+With equal prior probabilities for the two laws, the optimal binary decision has success one half plus half this distance. The TV expression vanishes exactly when $\Delta x=\Delta y=0$, so the two moments are complete invariants for two-call observations of the reset-law experiment. For repeated independent trials, the same measurement gives the full sufficient statistic on each trial: the change-count distribution can simulate the observed transcript of any other strategy for any fixed sequence of measured $L$ values by the common conditional gate law. The optimum scores above also recover $x=4(S-1/4)/3$ and $y=3x-4(T-1/2)$. Alternatively, the measured probabilities $q_0,q_1$ give $x=(8q_0-4q_1+1)/9$ and $y=(4q_0+2q_1-1)/3$ after solving the two linear equations.
+
+### Exactly realizable spectra
+
+Put $a=(x+y)/2$, $b=(x-y)/2$. These are the respective weighted masses of even and odd counts. The feasible region is the triangle
+
+$$
+a\ge0,\qquad b\ge0,\qquad a+5b\le1,
+$$
+
+with its origin removed. Each finite even count contributes at most one to its weighted mass, and each odd count contributes at most $1/5$, proving necessity. Since $5^{-R}>0$ almost surely, $a+b>0$. For sufficiency, along the even axis all values $0<a\le1$ are convex combinations of two adjacent terms of $1,5^{-2},5^{-4},\ldots$. Along the odd axis use $5^{-1},5^{-3},\ldots$. For $a,b>0$, put probability $a$ on count zero and probability $1-a$ on odd counts. The required conditional odd moment $b/(1-a)$ is in $(0,1/5]$, so two adjacent odd counts suffice. Thus every feasible spectrum has a representative on at most three counts. Equality $a+5b=1$ holds exactly when all mass lies on counts zero and one. The missing vertex $(0,0)$ belongs to the closure and corresponds to the independently redrawn gate experiment. The two-call process cannot generally resolve the full distribution inside one equivalence class.
+
+### Two positive spectral readouts at the classical zeros
+
+Repeat the hidden-count reset experiment for $n$ epochs, with independent counts of the same law in each epoch and the same block kept throughout. Query only the initial and terminal gates. The averaged intervening kernel is $Q^n$, with nonconstant eigenvalues $x^n,y^n$. By the preceding optimal scores, the normalized joint and single-bit success excesses are $j_n=x^n$ and $h_n=(3/2)x^n-(1/2)y^n$ for $n\ge0$. Except for the no-reset law $R=0$ almost surely, $0<x<1$ and $|y|\le x$. Write $K_t(\theta)=(1-t^2)/(1-2t\cos\theta+t^2)$. The symmetric Fourier series of the two excess sequences give
+
+$$
+W_J=K_x,\qquad W_T=\tfrac32K_x-\tfrac12K_y.
+$$
+
+Both kernels have circle mean one and are strictly positive. To see the latter property for $W_T$, the feasible triangle gives $y\le x$ and $3x-2y\le1$. The ratio $K_x/K_y$ is nondecreasing in $\cos\theta$ since $x/(1+x^2)\ge y/(1+y^2)$ on $(-1,1)$. Its minimum occurs at $\theta=\pi$ and is $(1-x)(1+y)/[(1+x)(1-y)]$. This is greater than $1/3$ because
+
+$$
+1-2x+2y-xy\ \ge\ \tfrac32x(1-x)>0.
+$$
+
+The return probability of $Q^n$ at any fixed initial gate is $(1+9x^n+6y^n)/16$. Subtracting $1/16$ and normalizing by the initial excess $15/16$ yields the Fourier kernel $(3K_x+2K_y)/5=(9W_J-4W_T)/5$. For $R=1$ this is exactly the [normalized native return kernel](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-reversal-return-landau-law).
+
+Under the [frozen classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), fix a prime $p$ and put $u=x/\sqrt p$, $v=y/\sqrt p$. For a kernel $W$ let its scaled drift be
+
+$$
+d_p(W)=-\frac{\pi}{\log p}\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(W(\gamma\log p)-1),
+$$
+
+where the positive zero ordinates are counted with multiplicity. Then
+
+$$
+d_p(W_J)=\frac{u}{1-u},\qquad d_p(W_T)=\frac32\frac{u}{1-u}-\frac12\frac{v}{1-v}.
+$$
+
+To take these limits, truncate the Fourier sums at $L=\lceil 2\log\log Y/(-\log x)\rceil$. Both coefficient sequences have magnitudes bounded by $2x^n$, so the centered tail after division by $Y$ is $O_x(x^L\log Y)=o(1)$ from $N(Y)=O(Y\log Y)$. For each retained frequency $p^n$ the height-normalized cosine main term is $-\log(p)/(2\pi p^{n/2})$. Gonek's uniform Landau estimate used for the native return kernel gives a total error tending to zero since $p^L$ is bounded by a fixed power of $\log Y$. Summing the geometric series gives the two drifts. In particular, for $R=1$ one has $u=1/(5\sqrt p)$, $v=-u$, so the two drifts reduce to $u/(1-u)$ and $u(2+u)/(1-u^2)$.
+
+Writing $d_J=d_p(W_J)$ and $d_T=d_p(W_T)$, the two limits at a single prime recover the full two-query spectrum by
+
+$$
+x=\sqrt p\,\frac{d_J}{1+d_J},\qquad y=\sqrt p\,\frac{3d_J-2d_T}{1+3d_J-2d_T}.
+$$
+
+This inversion remains well-conditioned throughout the mixing region for fixed $p$. The map $z\mapsto \sqrt p\, z/(1+z)$ has derivative at most $\sqrt p(1+1/\sqrt p)^2$ on $[-1/(1+\sqrt p),1/(\sqrt p-1)]$, the possible range of either normalized drift $u/(1-u)$ or $v/(1-v)$. Both spectra can therefore be recovered stably from the ideal limiting readouts. At the excluded law $R=0$ almost surely the sequence is constant, giving a unit point mass at zero angle in place of the two mean-one densities. The independently resampled closure point $x=y=0$ gives constant kernels and zero drifts.
+
+## The query hierarchy for one shared hidden reset count {#ou-native-shared-count-moment-hierarchy}
+
+`MODEL / ARGUED` Draw one nonnegative integer $R$ in advance per trial as in [the hidden-count experiment](#ou-native-reversal-spectral-mixtures), and use this same count in every interval between $n$ ordinary gate-channel calls. Conditional on the realized $R$, evolve the gate by $P^R$ in each interval, independently given the current gate. The initial gate is uniform within its hidden parity block. Define
+
+$$
+M_k=\mathbb E[5^{-kR}],\qquad N_k=\mathbb E[(-1)^R5^{-kR}]\quad(k\ge1).
+$$
+
+Two laws of $R$ produce identical output statistics for every $n$-call strategy, including coherent memory and adaptive interventions, if and only if their $M_k,N_k$ agree for $1\le k\le n-1$. The criterion includes the one-call case with an empty set of moments. The class of indistinguishable laws strictly decreases with each additional call. All orders together determine the entire law.
+
+### Upper bound and exact moment readouts
+
+For a specified history of $n$ gates in one block, its probability is the initial uniform probability times $n-1$ transition entries. Each entry of $P^R$ is affine in $X=5^{-R}$ and $Y=(-1)^RX$. Their product is a polynomial in $X,Y$ of degree at most $n-1$. Every monomial $X^iY^j$ equals $5^{-(i+j)R}$ times $(-1)^{jR}$. Averaging the history probability therefore requires only the listed moments and normalization. Any strategy's conditional output law given the history is independent of the candidate count law, so matching moments suffice for operational equivalence even with adaptive queries.
+
+For necessity, use $n$ independent maximally entangled label inputs. The joint outputs are $v_{a_1b_1},\ldots,v_{a_nb_n}$. As in the [one-use parity experiment](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-parity-hidden-in-one-query), their fixed isometry to $u_{a_j}\otimes u_{b_j}$ separates the left and right factors. Within each side of the hidden block the label states form an orthonormal basis. For any selected set of adjacent edges on the left factor path, divide it into contiguous runs. Permute the factors of each run by the full cyclic permutation of its incident slots. The expectation of that permutation on the product state equals the product of the inner products around each cycle. It is one exactly when every selected adjacent pair has the same left label, and zero otherwise. Apply an independent permutation for any selected set of right edges. The expectation of the tensor product of these two permutations gives the probability of all specified equalities. Although a permutation need not be Hermitian, its Hermitian part has the same real expectation and is an observable with spectrum in $[-1,1]$.
+
+For each edge let $E$ be its left-label equality indicator and $F$ its right-label equality indicator. Conditional on $R$, each row of the transition matrix has the same equality-category probabilities. Thus the pairs $(E,F)$ across edges are independent given $R$. The means of $E,F$ each equal $(1+3Y)/4$, and the mean of $EF$ equals $(1+9X+6Y)/16$. The linear scores
+
+$$
+\xi=\frac{(4E-1)(4F-1)}9,\qquad \eta=\frac{4E-1}3
+$$
+
+have respective conditional means $X,Y$. By expanding any product of these scores on distinct edges, the expectation becomes a linear combination of probabilities of the equality events just measured by permutations. Hence with $k+1$ calls the products of $k$ scores $\xi$ on successive edges and of $k-1$ scores $\xi$ followed by one $\eta$ give exactly $M_k$ and $N_k$. This is a family of expectation measurements on separately repeated trials. All observables and reference inputs are independent of the hidden parity block and count law. If a listed moment differs, one of these bounded observable expectations differs, and some allowed output statistics differ.
+
+### Strictness and recovery of the count law
+
+Fix $n\ge1$. Use the $n+1$ distinct nodes $t_j=5^{-2j}$ for $0\le j\le n$ and coefficients $w_j=1/\prod_{i\ne j}(t_j-t_i)$. Lagrange interpolation of the monomials $t^k$ and comparison of leading coefficients shows
+
+$$
+\sum_{j=0}^n w_j t_j^k=0\quad(0\le k<n),\qquad \sum_{j=0}^n w_j t_j^n=1.
+$$
+
+The positive and negative coefficients have the same nonzero total magnitude by the constant identity. Normalize each sign part by this total and use the resulting probabilities on the even counts $2j$. The two distributions have disjoint supports. Their unsigned and signed moments coincide through order $n-1$ because all counts are even, but their order-$n$ moments differ. They are indistinguishable with $n$ calls and distinguishable with $n+1$. Their combined support of $n+1$ nodes is minimal for such a pair: on at most $n$ distinct nodes, the ordinary Vandermonde matrix of orders $0,\ldots,n-1$ has full column rank, so matching unsigned moments forces identical masses. No finite number of calls fixes the unrestricted distribution in general.
+
+For the full sequence, put $\mu_r=\Pr(R=r)$. The unsigned moments alone determine each probability successively by
+
+$$
+\mu_r=\lim_{k\to\infty}5^{kr}\left(M_k-\sum_{j<r}\mu_j5^{-kj}\right)\qquad (r\ge0).
+$$
+
+Indeed the expression before the limit equals $\mu_r+\sum_{j>r}\mu_j5^{-k(j-r)}$, with the tail bounded by $5^{-k}$. If the lower masses in this formula are already known, a finite moment of order $k$ gives an upper estimate with this same exact error bound. The formula proves uniqueness for every probability law on the nonnegative integers.
+
+If it is known that $R\le B$ almost surely for an integer $B\ge1$, then exactly $1+\lceil B/2\rceil$ calls are necessary and sufficient to identify every such law at population level. To prove it, let $d$ be the largest measured moment order. The even and odd parts of every moment are $(M_k+N_k)/2$ and $(M_k-N_k)/2$. At $B=2m$, there are $m+1$ even nodes and $m$ odd nodes. Orders $1,\ldots,m$ determine the odd masses by an invertible Vandermonde matrix with nonzero nodes. Normalization then gives the even mass at order zero, and orders $0,\ldots,m$ determine the even masses. At $B=2m+1$, each parity has $m+1$ nodes and orders $1,\ldots,m+1$ separately determine all masses. For necessity the largest order strictly below the claimed threshold gives at most $1+2d$ independent linear equations including normalization in $B+1$ coordinates. Since $1+2d<B+1$, there is a nonzero real null direction. Perturb the uniform law on all $B+1$ counts by small opposite multiples of that direction to obtain two distinct valid laws with identical moments. The equivalence theorem makes them indistinguishable at that call count. The case $B=0$ consists of a single known law.
+
+If the observed moments must also certify the bound $R\le B$ against all unrestricted count laws, the sharp uniform threshold is $2+\lfloor B/2\rfloor$ calls, including $B=0$. For each parity $\sigma\in\{+1,-1\}$ define $f_\sigma(t)=\prod_{0\le r\le B,\,(-1)^r=\sigma}(1-5^rt)$, with an empty product equal to one. On its own parity grid $t=5^{-r}$, the polynomial vanishes through $B$ and is strictly positive above $B$. Both polynomials have constant coefficient one, and their maximum degree is $1+\lfloor B/2\rfloor$. Their joint parity-weighted expectation is therefore determined by normalization and the measured moments through this degree. A zero expectation forces the bound. The preceding Vandermonde inversion then determines the law within the bound. For odd $B$ the earlier lower bound already proves necessity. For even $B=2m$, take a positive law on $0,2,\ldots,2m$ and add the node $2m+2$. The Lagrange null direction on these $m+2$ even nodes preserves all moments through $m$. Choose its sign to add positive mass at the new node and scale it sufficiently small to preserve positivity at the old nodes. The resulting unrestricted law passes all tests with $m+1$ calls yet violates the bound. This proves necessity also for even $B$, including zero.
+
+### Distinguishing shared from independent counts on a prime clock
+
+When the observer queries only the initial and terminal gates across $k$ intervals, the normalized optimal joint score for shared $R$ is $M_k$, whereas independent counts of the same law at each interval give $M_1^k$. The corresponding endpoint kernels are $\mathbb E[P^{kR}]$ and $(\mathbb E[P^R])^k$. These scores use two endpoints even when intermediate calls are made and their outputs discarded. In particular $M_2-M_1^2=\operatorname{Var}(5^{-R})$, so three calls distinguish their exact population statistics whenever the count law is nonconstant. For any fixed damping $\lambda\in(0,1)$, the corresponding positive mean-one spectral densities are
+
+$$
+W_{\rm shared}(\theta)=\mathbb E[K_{\lambda 5^{-R}}(\theta)],\qquad W_{\rm independent}(\theta)=K_{\lambda M_1}(\theta).
+$$
+
+Their symmetric Fourier coefficients at positive order $k$ are $\lambda^kM_k$ and $(\lambda M_1)^k$. The damping is fixed before sampling and makes these densities finite even if $\Pr(R=0)>0$. The [same uniform Landau argument](#ou-native-reversal-spectral-mixtures) applies since both coefficient sequences are bounded by $\lambda^k$, using a logarithmic cutoff with $-\log\lambda$ in its denominator. For a fixed prime $p$, set $s=\lambda/\sqrt p$ and $F(t)=t/(1-t)$. The scaled drifts under the frozen classical RH are
+
+$$
+d_p(W_{\rm shared})=\mathbb E[F(s5^{-R})],\qquad d_p(W_{\rm independent})=F(sM_1).
+$$
+
+Here $F''(t)=2/(1-t)^3>0$ for $0\le t<1$. Strict Jensen inequality gives a positive drift gap exactly when $R$ is nonconstant. The shared drift at every prime is the value of the analytic series $\sum_{k\ge1}M_k z^k$ at $z=\lambda/\sqrt p$. If two count laws agree at infinitely many distinct primes, these arguments have limit zero inside the unit disk, so the analytic identity theorem gives equality of all $M_k$. The preceding recovery formula then identifies the entire law. Thus the full prime-clock drift data of this prescribed kernel distinguish all shared count laws. The result uses fixed positive damping and population-limit readings.
