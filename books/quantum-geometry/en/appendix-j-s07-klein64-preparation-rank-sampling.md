@@ -311,7 +311,7 @@ Within $S_0$, equiprobable residues modulo powers of two give independent odd $D
 Substituting these values and the coordinate-height limits $L$ into $(L+c)/2$ gives the three fractions. [Written source proof](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7433420251)
 :::
 
-Take $m=1/2$. The nonzero entries of the output at $(0,1/3)$ are $1/6$ and $1/12$, giving matrix height $12$. At $(0,2/3)$ the entries are $5/24$ and $1/24$, giving height $24$. Both points have coordinate height $3$, but a matrix-height cutoff of $12$ admits only the first. As the cutoff grows, half the admitted points come from the $4D$ class in the limit, and its rank-two fraction tends to $1/12$. Averaging that with the coordinate-height limit $1/4$ gives about one output in six requiring rank-two preparation.
+Take $m=1/2$. The nonzero entries of the output at $(0,1/3)$ are $1/6$ and $1/12$, giving matrix height $12$. At $(0,2/3)$ the entries are $5/24$ and $1/24$, giving height $24$. Both points have coordinate height $3$, but a matrix-height cutoff of $12$ admits only the first. At matrix cutoff $H$, the $4D$ class accounts for a limiting share of $4/7$. Its additional points with $H/8<D\le H/4$ account for half of the final sample and have limiting rank-two fraction $1/12$. The other half contains all outputs with $D\le H/8$ and has limiting rank-two fraction $1/4$. Their average is $1/6$.
 
 ### Dyadic output grids as a sampling comparison
 
