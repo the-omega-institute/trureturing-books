@@ -8,7 +8,7 @@ All results below are manual derivations and enumerations starting from the labe
 
 ## The same square arranged another way
 
-**Arranged by left and right indices (manual derivation).** Put $\mathsf K_{aa'}=\operatorname{Tr}(\tau L_aR_{a'})$ for $a,a'\in\{i,j,k\}$ and arrange these as a real $3\times3$ matrix $\mathsf K$: rows are the left index, columns the right index. This is the $\zeta^{LR}$ of Result 9, item 5 of J.5. The nine $L_aR_{a'}$ are the nine $\pm P_{b,k}$ (item 4 of "A square of nine matrices"), so
+**Arranged by left and right indices (manual derivation).** Put $\mathsf K_{aa'}=\operatorname{Tr}(\tau L_aR_{a'})$ for $a,a'\in\{i,j,k\}$ and arrange these as a real $3\times3$ matrix $\mathsf K$: rows are the left index, columns the right index. This is the $\zeta^{LR}$ of Result 9, item 5 of J.5. Since $\mathrm iL_a$ and $-\mathrm iR_a$ are two mutually commuting sets of Pauli matrices, $\mathsf K$ is, without any sign change, the correlation matrix of two spinors; entanglement and Bell readings are in [J.5.12](appendix-j-s05-s12-klein64-two-spinors.md#sec-klein64-two-spinors). The nine $L_aR_{a'}$ are the nine $\pm P_{b,k}$ (item 4 of "A square of nine matrices"), so
 
 $$
 \tau=\tfrac14\Bigl(I+\sum_{a,a'\in\{i,j,k\}}\mathsf K_{aa'}L_aR_{a'}\Bigr),
