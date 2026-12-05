@@ -239,7 +239,7 @@ $$
 累计高度的秩分布给出了两种制备秩各自的权重。再记录点在椭圆中的位置，就能求出给定制备秩时的纯度分布。
 
 ::: {.theorem #thm-ch39-klein64-rank-purity-law title="制备秩与输出纯度的联合极限" status="written-proof" proof="pf-ch39-klein64-rank-purity-law" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, rank-conditioned output purity" request="https://github.com/the-omega-institute/trureturing-requests/issues/1570"}
-固定正整数深度，令有效保留率为既约分数 $m=p/q\in(0,1]$，输出椭圆 $E_m$ 取 $(X/m)^2+Z^2<1$ 或其闭包。点 $(X,Z)=(a/D,b/D)$ 的高度为两坐标的最小共同分母 $D>0$，即 $\gcd(a,b,D)=1$ 时的分母。以 $\mathbb P_H$ 表示 $E_m$ 中高度 $D\le H$ 的有理点上的均匀概率，每个点只计一次。记 $R$ 为产生完整输出矩阵的最小有理输入矩阵秩，$\pi_i$ 为前一定理给出的累计高度极限下秩 $i$ 的概率，$i=1,2$。对任意 Jordan 可测的 $B\subset E_m$，有
+固定正整数深度 $n$，令有效保留率为既约分数 $m=p/q\in(0,1]$，输出椭圆 $E_m$ 取 $(X/m)^2+Z^2<1$ 或其闭包。点 $(X,Z)=(a/D,b/D)$ 的高度为两坐标的最小共同分母 $D>0$，即 $\gcd(a,b,D)=1$ 时的分母。以 $\mathbb P_H$ 表示 $E_m$ 中高度 $D\le H$ 的有理点上的均匀概率，每个点只计一次。记 $R$ 为产生完整输出矩阵的最小有理输入矩阵秩，$\pi_i$ 为前一定理给出的累计高度极限下秩 $i$ 的概率，$i=1,2$。对任意 Jordan 可测的 $B\subset E_m$，有
 
 $$
 \lim_{H\to\infty}\mathbb P_H(R=i,\ (X,Z)\in B)=\pi_i\,\frac{\operatorname{area}(B)}{\pi m}.
