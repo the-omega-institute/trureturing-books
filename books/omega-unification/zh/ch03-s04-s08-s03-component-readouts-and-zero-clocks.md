@@ -86,6 +86,24 @@ $$
 
 于是 $g<f<0$。在这批共用纵标的参考制备中，即使允许对两份作联合测量，成功率也低于 $0.507$。三份只需分别测 $X$，对乘积取反，便以高于 $0.523$ 的成功率达到该三份制备的最优值。这里直接把时长定在区间的有理端点即可。[固定时长的全谱证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
 
+<a id="ou-klein64-dyadic-route-sign"></a>
+
+**只读实部时，怎样对每个未知相位都辨认出路径符号？** 在前面的 Klein64 参考比特实验中，给定路径符号 $s\in\{-1,1\}$ 和本次共用的相位 $\theta=\gamma t$。现在允许把相位乘以选定的正整数 $k$。读取泡利 $X$ 得到 $\pm1$，其条件均值为 $s\cos(k\theta)$。这一增益是测量模型的设定。我们先比较同一制备下各增益的精确均值，再给出每次至多读三个比特的判别方法。
+
+::: {.proposition #prop-ou-dyadic-route-sign title="实余弦读数的路径符号分离" status="written-proof" proof="pf-ou-dyadic-route-sign" source="Issue #6142, comment 7433492871" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1572"}
+取非空有限正整数增益集 $K$，记 $v_2(k)$ 为 $k$ 含有的因子 $2$ 的个数。两种符号给出的均值向量集合 $\{\pm(\cos(k\theta))_{k\in K}:\theta\in\mathbb R\}$（正负号分别取定）相交，当且仅当 $K$ 中出现至多两个不同的 $v_2(k)$。对 $K=\{1,2,4\}$，两集合在最大范数下的距离为 $r$，其中 $r$ 是 $[0,1/2]$ 内方程 $-4r^4+4r^3+9r^2+r-2=0$ 的唯一根。
+:::
+
+::: {.proof #pf-ou-dyadic-route-sign}
+若正号在相位 $\theta$ 的读数等于负号在 $\phi$ 的读数，余弦和公式说明，每个 $k$ 至少使 $k(\theta+\phi)$、$k(\theta-\phi)$ 之一为 $\pi$ 的奇数倍。乘同一个括号得到奇数倍的增益，两两之比是奇数之比，故其 $v_2$ 相等。反过来，若仅有两个指数 $a,b$，取 $\theta+\phi=\pi/2^a$、$\theta-\phi=\pi/2^b$ 即可。只有一个指数时令 $b=a$。
+
+写 $T(x)=2x^2-1$、$V(x)=(x,T(x),T(T(x)))$。所求距离是 $\|V(x)+V(y)\|_\infty$ 在 $[-1,1]^2$ 上的最小值。令 $u=x+y$、$v=T(x)+T(y)$。第三个坐标展开为 $-2+v^2+8u^2+4vu^2-4u^4$。若三坐标的绝对值均不超过 $d\le1/2$，则第三个坐标至多为 $-2+9d^2+4d^3-4d^4$，因为 $z(2+d-z)$ 在 $0\le z\le d^2$ 上递增。该上界必须至少为 $-d$。所得四次多项式在 $[0,1/2]$ 上严格递增，两端异号，故 $d\ge r$。取 $x,y=(r\pm\sqrt{2+r-r^2})/2$，二者在 $[-1,1]$ 内，三坐标恰为 $(r,r,-r)$，达到下界。
+:::
+
+数值上 $0.40070306<r<0.40070307$。若每个均值的绝对测量误差都小于 $r/2$，选择最近的符号曲线总能给出正确答案。最近点之间的中点说明，误差等于 $r/2$ 时可能无法判别。将本书引用的经典 RH 冻结声明和兰道公式用于固定 $t\ne0$，每个非零整数频率在正零点上的相位和为 $O(H)$，而高度 $H$ 以下的零点计数为 $\Theta(H\log H)$。由魏尔判据，正零点的相位在圆周上稠密。因此，即使两种符号各自的未知相位都限于实际零点，均值集合间距离的下确界仍为 $r$。[@thm-ou-ch03-imported-rh]
+
+还能直接消去隐藏相位。记三个条件均值为 $A=sx$、$B=sT(x)$、$C=sT(T(x))$，两次使用倍角公式给出 $4A^2B-2B-C=s$。以 $4/7$ 的概率在增益 $(1,1,2)$ 上分别读三个条件独立、共用相位的比特，输出读数乘积。以 $2/7$ 或 $1/7$ 的概率分别选增益 $2$ 或 $4$，读一个比特并将符号反转。每次在观察相位前随机选定操作，因而对每个 $s,\theta$，输出的条件期望都是 $s/7$，答对概率都是 $4/7$。各次实验之间可以重抽零点。[判据与推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433492871)
+
 <a id="mirror-quarter-bridge-mixture-two-times"></a>
 
 **只看末端分支，怎样估计三种制备各占多少？** `MODEL` 每次试验先用固定概率 $(w_0,w_1,w_2)$ 选择[三种制备](#mirror-quarter-native-zero-clock-three-returns)之一，依次为只测终点且保持纵标、中点投影且保持纵标、中点投影且重抽纵标。两种时长使用同一组概率，给定机制后的谱抽样及投影均沿用前节的标定。对半段时长 $t_q=\log(q)/3$，写 $f=F(\log q),g=F(\log(q^2))$，则三个纯制备的末端返回率分别为

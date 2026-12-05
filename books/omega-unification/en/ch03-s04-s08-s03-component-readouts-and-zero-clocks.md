@@ -86,6 +86,24 @@ $$
 
 Thus $g<f<0$. Even a joint measurement on two bits sharing the draw has success below $0.507$. Measuring $X$ on each of three bits and guessing the negative of their product attains the three-copy optimum above $0.523$. The rational endpoint can be set directly. [Full-spectrum certificate at the fixed setting](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
 
+<a id="ou-klein64-dyadic-route-sign"></a>
+
+**Can real-valued measurements distinguish the two routes at every hidden phase?** In the preceding Klein64 reference-bit experiment, fix the route sign $s\in\{-1,1\}$ and the phase $\theta=\gamma t$ shared within one preparation. We now allow a positive integer gain $k$ to multiply the phase. Reading Pauli $X$ gives $\pm1$ with conditional mean $s\cos(k\theta)$. This gain is part of the measurement model. We first compare the exact conditional means and then give a decision using at most three bits per trial.
+
+::: {.proposition #prop-ou-dyadic-route-sign title="Separation of route signs by real cosine readings" status="written-proof" proof="pf-ou-dyadic-route-sign" source="Issue #6142, comment 7433492871" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1572"}
+Let $K$ be a nonempty finite set of positive integer gains, and let $v_2(k)$ count the factors of two in $k$. The mean vectors $(\cos(k\theta))_{k\in K}$ and their negatives form two sets as $\theta$ varies. The sets intersect exactly when $K$ has at most two distinct values of $v_2(k)$. For $K=\{1,2,4\}$ their distance in the maximum norm is the unique root $r\in[0,1/2]$ of $-4r^4+4r^3+9r^2+r-2=0$.
+:::
+
+::: {.proof #pf-ou-dyadic-route-sign}
+Suppose the positive sign at phase $\theta$ gives the same readings as the negative sign at $\phi$. By the cosine sum formula, for each $k$ at least one of $k(\theta+\phi)$ and $k(\theta-\phi)$ is an odd multiple of $\pi$. Gains using the same bracket have ratios of odd integers, hence the same $v_2$. Conversely, for two valuations $a,b$ take $\theta+\phi=\pi/2^a$ and $\theta-\phi=\pi/2^b$. If only one occurs, use $b=a$.
+
+Put $T(x)=2x^2-1$ and $V(x)=(x,T(x),T(T(x)))$. The distance is the minimum of $\|V(x)+V(y)\|_\infty$ over $[-1,1]^2$. Write $u=x+y$, $v=T(x)+T(y)$. The third coordinate expands to $-2+v^2+8u^2+4vu^2-4u^4$. If all three coordinates have absolute value at most $d\le1/2$, the third is at most $-2+9d^2+4d^3-4d^4$, since $z(2+d-z)$ increases on $0\le z\le d^2$. This upper bound must be at least $-d$. The resulting quartic increases strictly on $[0,1/2]$ and has opposite signs at the endpoints, so $d\ge r$. The pair $x,y=(r\pm\sqrt{2+r-r^2})/2$ lies in $[-1,1]$ and gives the three coordinates $(r,r,-r)$, attaining the bound.
+:::
+
+Numerically $0.40070306<r<0.40070307$. Choosing the nearer sign curve always succeeds when the absolute error in each mean is strictly below $r/2$. At equality, the midpoint of a closest pair gives an ambiguous reading. For fixed $t\ne0$, the book's frozen classical RH input and Landau's formula bound the phase sum over positive zeros by $O(H)$ at each nonzero integer multiple of $t$. The zero count up to height $H$ grows as $\Theta(H\log H)$. Weyl's criterion gives density on the circle. Thus $r$ is also the infimum distance when each sign's unknown phase ranges over actual zero ordinates. [@thm-ou-ch03-imported-rh]
+
+There is also a direct way to eliminate the phase. Write the three conditional means as $A=sx$, $B=sT(x)$ and $C=sT(T(x))$. Applying the doubling formula twice gives $4A^2B-2B-C=s$. With probability $4/7$, read three conditionally independent bits at gains $(1,1,2)$ sharing the same phase, and output their product. With probabilities $2/7$ and $1/7$, respectively, read one bit at gain 2 or 4 and reverse its sign. Choose the operation before observing the phase. For each $s,\theta$ the expected output is $s/7$, giving success probability $4/7$. A fresh zero may be drawn between trials. [Criterion and derivation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433492871)
+
 <a id="mirror-quarter-bridge-mixture-two-times"></a>
 
 **How can terminal-component returns estimate the fractions of all three preparations?** `MODEL` In each trial choose one of the [three preparations](#mirror-quarter-native-zero-clock-three-returns) with fixed probabilities $(w_0,w_1,w_2)$. In order these are terminal observation with a retained ordinate, midpoint projection with retention, and midpoint projection with a redraw. Use the same fractions at both durations and the preceding conditional calibrations for spectral draws and projections. For half-duration $t_q=\log(q)/3$ put $f=F(\log q),g=F(\log(q^2))$. The three pure terminal return rates are
