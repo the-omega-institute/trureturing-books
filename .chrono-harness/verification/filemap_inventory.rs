@@ -143,6 +143,8 @@ fn main() {
         (".github/actions/harness-tools/action.yml", include_bytes!("../../.github/actions/harness-tools/action.yml").as_slice()),
         (".github/actions/setup/action.yml", include_bytes!("../../.github/actions/setup/action.yml").as_slice()),
         (".github/workflows/check.yml", include_bytes!("../../.github/workflows/check.yml").as_slice()),
+        ("tools/container/prepare.py", include_bytes!("../../tools/container/prepare.py").as_slice()),
+        ("tools/ci/resolve-toolchain.sh", include_bytes!("../../tools/ci/resolve-toolchain.sh").as_slice()),
         (".github/workflows/ci.yml", include_bytes!("../../.github/workflows/ci.yml").as_slice()),
         (".github/workflows/template-release.yml", include_bytes!("../../.github/workflows/template-release.yml").as_slice()),
         ("tools/ci/harness_check.py", include_bytes!("../../tools/ci/harness_check.py").as_slice()),
@@ -217,6 +219,7 @@ fn main() {
     assert!(impact.status.success(), "{}", String::from_utf8_lossy(&impact.stderr));
     let toolchain = std::process::Command::new("python3")
         .args(["-B", "-m", "unittest",
+            "test_verification.BuildCacheWorkflowTests.test_pr_toolchain_uses_a_published_digest_and_falls_back_for_missing_inputs",
             "test_verification.BuildCacheWorkflowTests.test_pdf_and_epub_jobs_see_the_same_system_fonts",
             "test_verification.BuildCacheWorkflowTests.test_chromium_install_is_bounded_and_cleans_up_on_linux",
             "test_verification.BuildCacheWorkflowTests.test_system_package_installation_has_apt_deadlines"])
