@@ -93,10 +93,10 @@ $$S_{\rm group}/\delta=I+v(P-pI),\qquad 0<v<1/p,\qquad c=\frac{1+p(1-p)v^2}{2+(1
 
 一张表可能只公布几个地址。仍取 $c=97/195$，在四个带标号的槽中任选五对。下面给出的读数在每个地方都可补成一张固定态的表，而每张实现这五项的实固定态表都含有多个无理概率。
 
-::: {.proposition #prop-klein64-partial-address-hasse title="五个地址读数的局部整体反例" status="written-proof" proof="pf-klein64-partial-address-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7429907474 and 7429890412" request="https://github.com/the-omega-institute/trureturing-requests/issues/1533"}
+::: {.proposition #prop-klein64-partial-address-hasse title="五个地址读数的局部整体反例" status="written-proof" proof="pf-klein64-partial-address-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430151271 and 7430198220" request="https://github.com/the-omega-institute/trureturing-requests/issues/1533"}
 按 $12,13,14,23,24,34$ 的顺序令
 $$g=\frac1{7884}(-492,5266,520,5514,1104,1584).$$
-在上述六个有序地址中任取五个，指定 $Y_{ij}=(3/4753)g_{ij}^2$，其余地址自由。存在实现这些读数的实密度固定态，且固定方程在每个 $\mathbf Q_p$ 中都有解。每个实现这五项的实固定态，在完整的 $64$ 项有向地址概率中都至少有八个无理数。因此没有整体有理密度固定态实现这些读数。
+在上述六个有序地址中任取五个，指定 $Y_{ij}=(3/4753)g_{ij}^2$，其余地址自由。存在实现这些读数的实密度固定态，且固定方程在每个 $\mathbf Q_p$ 中都有解。每个实现这五项的实固定态，在完整的 $64$ 项有向地址概率中都至少有十二个无理数。另有一张实现全部六项的实固定态表，恰有二十项无理，所有概率同属实二次域 $\mathbf Q(\sqrt{497238132889})$。
 :::
 
 ::: {.proof #pf-klein64-partial-address-hasse}
@@ -112,7 +112,13 @@ $$\ell^{\mathsf T}K\ell=0,\qquad h^2=-\ell^{\mathsf T}\operatorname{adj}(K)\ell,
 
 对反射四锚 $V'$，余量 $D'=7q^{-1}/3-V'V'^{\mathsf T}$ 在删去 $12$ 时行列式为 $-186320370432/25$，排除实补全。其余五个反射仍满足四锚的射影恢复条件。令 $H=(D')^{-1}$、$K'=q-H$，后三列必须给出三条 $H$-正交且使 $K'$ 为零的有理直线。第一条 $[\ell]$ 需满足 $\ell^{\mathsf T}K'\ell=0$，且 $-\ell^{\mathsf T}H\operatorname{adj}(K')H\ell$ 为平方，因为其 $H$-正交平面的普通法向为 $H\ell$。删去 $14,23,24,34$ 时，第一式分别在 $5,35773957,19,19$ 处无解。删去 $13$ 时两式的四次模型在 $1204882472333929$ 处无点。由此排除六种删边的全有理表。[反射的逐素数证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429907474)
 
-为计数，先在任意实补全中考虑两条完整三角形。若所在组的秩至多二，则两个三阶 Gram 行列式须同时为零。以 $U_i,V_i$ 表示各三角形在 $7884g$ 中的三边平方和与积，吸收公因子的整体符号后令 $d=U_1-U_2$、$b=2(V_1\pm V_2)$。两个行列式给出 $b^3-U_1d^2b+2V_1d^3=0$，但六种删边的两种取号在模 $17$ 下均非零。因 $c<1/2$ 迫 $p<1/2$，实候选只剩七槽或八槽秩三。七槽时所有布居与对角读数均有理，故各顶点处关联的非对角概率之和在 $\mathbb R/\mathbb Q$ 中为零。非零边图没有叶子，只有三条边时只能构成三角形，三个和式又迫每条边为二挠，故全为零。因此至少有四条无向边，即八个有向地址。八槽时 $p=3/8$，谱隙方程的判别式为 $1621/390^2$，线性系数非零，故 $v^2$ 无理。八个对角读数均为 $1/[8(1+p(1-p)v^2)]$，各行和为 $1/8$，因此每行还至少有一个非对角无理数。[三角子式的余数与计数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429890412)
+为计数，先在任意实补全中考虑两条完整三角形。若所在组的秩至多二，则两个三阶 Gram 行列式须同时为零。以 $U_i,V_i$ 表示各三角形在 $7884g$ 中的三边平方和与积，吸收公因子的整体符号后令 $d=U_1-U_2$、$b=2(V_1\pm V_2)$。两个行列式给出 $b^3-U_1d^2b+2V_1d^3=0$，但六种删边的两种取号在模 $17$ 下均非零。因 $c<1/2$ 迫 $p<1/2$，实候选只剩七槽或八槽秩三。七槽时所有布居与对角读数均有理，故各顶点处关联的非对角概率之和在 $\mathbb R/\mathbb Q$ 中为零。非零边图没有叶子，只有三条边时只能构成三角形，三个和式又迫每条边为二挠，故全为零。四条边只能构成四环。五条边则只可能是奇五环或缺一边的 $K_4$，关联方程分别迫全部边或两度三顶点间的边为零。八槽时 $p=3/8$，谱隙方程的判别式为 $1621/390^2$，线性系数非零，故 $v^2$ 无理。八个对角读数均为 $1/[8(1+p(1-p)v^2)]$，各行和为 $1/8$，因此每行还至少有一个非对角无理数。[三角子式的余数与计数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429890412)
+
+还需排除七槽中的四环。若漏边的概率有理，四锚 Gram 已缩减为原组或反射。四环在锚间没有边，故至少有一根余列 $e$ 对四锚的内积平方全有理，其方向由射影恢复引理确定为有理。另两方向是 $e$ 的正交平面内共轭的二次零线，五条已知方向中至少三条在这两条零线上给出的平方内积相等。相等要求相应协向量在平面上的投影沿二元压缩的本征线。对此齐次条件，原锚模 $59$ 的六十个锥点均无一条满足，余下可有有理第一方向的 $13$ 反射在模 $19$ 的二十点上各至多满足一条。
+
+若漏边的概率无理，它就是四环中的一边，两端是环上仅有的两根锚。环外的第三根余列 $w$ 对四锚的内积平方仍全有理。以三锚作基，记锚数域为 $E=\mathbf Q(\sqrt r,G_{12})$，其中漏边已重标为 $12$。射影恢复给出 $[w]\in\mathbf P^2(E)$。将残差零锥 $w^{\mathsf T}(q-D^{-1})w=0$ 映到 $[w^{\mathsf T}qw:(u_1^{\mathsf T}qw)^2:\cdots:(u_4^{\mathsf T}qw)^2]$，所得点必须有理。因此在 $E$ 完全分裂的良素数处，各共轭锥的射影像必须有公共点。三锚协向量独立保证映射在约化后仍处处有定义。对六种删边剩余的九十个系数与符号选择，逐例在不超过 $131$ 的素数处得到空交集。四环被排除，故至少有六条无向边，即十二个有向无理地址。[射影锥、素数表与复算程序](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430151271)
+
+对上界，在原锚的 $D=LL^{\mathsf T}$ 分解中取 $K=3942(L^{\mathsf T}qL-I)$。方向 $e=(442,-140,525)$ 满足 $e^{\mathsf T}Ke=0$，且 $-e^{\mathsf T}\operatorname{adj}(K)e=497238132889$。正交平面上的两条零线因此在所述实二次域上互为共轭，将三条方向归一后左乘 $L$ 即得后三列。四锚与 $Le$ 是五条有理方向，它们到两条共轭线的平方内积两两共轭。上述模 $59$ 检验保证这五对都相异，故恰有十条无向边的概率无理。两条共轭线之间的内积平方在交换下不变，属于 $\mathbf Q$。[二次域上的二十项见证](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430198220)
 :::
 
 保留率也可以变化。在 $(28\sqrt3-48,1/2)$ 中有稠密的有理保留率，使任选五个读数并按相应分支系数缩放后仍有逐处解，且每张实现它们的实固定态表都含无理数。[谱隙的五个同余条件](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429907474)
