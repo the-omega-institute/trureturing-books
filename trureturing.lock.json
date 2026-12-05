@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "772b734481c35228d74e398a5419d0fc9002e645",
-  "pinned_at": "2026-12-05T03:54:01Z",
+  "commit": "7519c0f7c5d22ac37f9f7d3b0530efe05527ac99",
+  "pinned_at": "2026-12-05T04:29:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1169,6 +1169,19 @@
       "statement_id": "sha256:3bf42e40da302956bd60e04ba37e45ac14e3002ee3842f6e090909331de4482d",
       "line": 231,
       "signature": "theorem all_probes_posSemidef_iff_no_isolated_unit_gap {n : ℕ} (hn : 0 < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) {x r : ℝ} (hx : 0 ≤ x) (hxr : x ≤ r) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/MomentMinors/FiveBandSevenProbeSharpSymbol.sharp_seven_probe_symbol_floor": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandSevenProbeSharpSymbol",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandSevenProbeSharpSymbol.sharp_seven_probe_symbol_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:838293e1817dec6fe0ff906770f3515c4896afb77ac5b501ed46b40a0a3d3cda",
+      "line": 586,
+      "signature": "theorem sharp_seven_probe_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hw : w < L) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) : let feasible (a : ℤ → ℂ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

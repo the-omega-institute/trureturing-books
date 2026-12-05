@@ -752,6 +752,18 @@ For the centered full Poisson law at width $1/2$, the independent term divided b
 
 Compare each route against itself using the same refresh probability. Subtracting the mean of the two self deficits from the cross deficit leaves exactly $(1-q_L)[1-\phi(\delta)]+q_L[\phi(x)-\phi(y)]^2/2$. The last term is $O(L^8\log^2(1/L))$ for the full spectrum by differentiating the local explicit formula, and $O(L^{12})$ for the finite-moment law by $|\phi'(t)|\le |t|\mathbb E[\gamma^2]$. For fixed $q<1$, the common retention factor $1-q$ cancels in the limiting directional ratios of the corrected population deficits as $L\to0$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426651946)
 
+<a id="mirror-arc-qomega-clock-reference-centering"></a>
+
+**MODEL · Where should the observer place a time reference to remove the [refresh background](#mirror-arc-qomega-route-clock-refresh)?** This phase control uses the refresh experiment above. Here $Z$ sums over positive ordinates, so the total weight of all signed ordinates is $2Z$. Allow each route to subtract the same calibrated delay $g$ using its own sampled ordinate. The original exposures are $x,y$ with $\delta=x-y>0$. Setting $g=y$ makes the second phase exactly zero, so the cross deficit is $1-\phi(\delta)$ for any coupling of the two heights. The control requires access to each route's ordinate during phase accumulation.
+
+Move the reference to $g=y+t\delta$, $0\le t\le1$. Refresh independently with probability $q$ and otherwise share a signed height. For the book's zero-centered full Poisson law at width $1/2$, the increase over $1-\phi(\delta)$ is
+
+$$
+\frac{q\delta}{4Z}\,[-t\log t-(1-t)\log(1-t)]+o(\delta)
+$$
+
+with natural logarithms and $0\log0=0$. Applying the explicit formula to the two residual delays adds their leading logarithmic and linear terms according to the two lengths, leaving the displayed splitting correction. For $q>0$ the order-$\delta$ coefficient is largest at the midpoint, and the correction vanishes exactly at either end. For $q=0$ the correction vanishes throughout. For a fixed signed height law symmetric about zero with a finite positive second moment, the deficit divided by $1-\phi(\delta)$ tends instead to $1-2qt(1-t)$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426704044)
+
 <a id="mirror-arc-qomega-coherent-clock-budget"></a>
 
 **MODEL · How many traversals can coherent phase retention save?** For the [equal-transport spectral experiment](#mirror-arc-qomega-spectrum-independent-curvature), take a calibrated delay difference $\delta\sim aL^4>0$. Use an ideal dark port with zero click probability under its zero-delay control. A block of $k$ traversals accumulates phase about the same axis with the same signed height, then clicks with probability $p(k\delta)=\mathbb E[1-\cos(k\delta\gamma)]/2$. Different blocks draw their heights independently. Cost counts traversals.

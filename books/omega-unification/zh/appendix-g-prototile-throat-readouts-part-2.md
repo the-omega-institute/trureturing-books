@@ -42,6 +42,10 @@ $$\cos A\cos B\cos(A+B)=\tfrac14[1+\cos(2A)+\cos(2B)+\cos(2A+2B)].$$
 
 <a id="mirror-arc-qomega-octarcon-clock-gram"></a>
 
-**MODEL · 三个地址钟的有符号读数能否属于同一实标架？** 令 $x,y,z$ 为[三个地址](#mirror-arc-qomega-octarcon-shared-address-resonance)读出的余弦。用它们作三个非对角元、对角全取 $1$，候选格拉姆行列式为 $D=1+2xyz-x^2-y^2-z^2$。三个钟共用一个纵坐标时，读数为 $\cos A,\cos B,\cos(A+B)$，恰是平面中方向角为 $0,A,A+B$ 的三个单位向量之间的内积，所以逐次都有 $D=0$。
+**MODEL · 三个地址钟的有符号读数能否属于同一实标架？** 令 $x,y,z$ 为[三个地址](#mirror-arc-qomega-octarcon-shared-address-resonance)读出的余弦。用它们作三个非对角元、对角全取 $1$，候选格拉姆行列式为 $D=1+2xyz-x^2-y^2-z^2$。
 
-让任意一个钟独立重抽、另两个钟共用一个纵坐标。随截止高度增大，三个折叠角 $(a,b,c)=(\arccos x,\arccos y,\arccos z)/\pi$ 趋于单位立方体上的均匀分布。理由是 $\log14,\log65$ 的每个非零整数组合取指数后，至多取一次倒数就是固定的非素数幂，[附录 C](appendix-c.md#尖截断的陆道和) 的估计与[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 消去相应的非恒定傅里叶系数。把两相位之一换成两者之和保留环面上的均匀分布。配方给出 $D=(1-x^2)(1-y^2)-(z-xy)^2$，故 $D\ge0$ 等价于 $|a-b|\le c\le1-|1-a-b|$。不满足的点占据四个体积各为 $1/6$ 的角部四面体，所以 $D<0$ 的极限概率是 $2/3$，$D>0$ 的概率是 $1/3$。前一种读数无法作为同一组三个实单位向量的内积。以头十万个正纵坐标的全部 $10^{10}$ 个抽样索引对复算，仅刷新母地址 $910$ 时，有 $6\,666\,433\,309$ 至 $6\,666\,434\,290$ 对严格给出 $D<0$。界限计入了纵坐标表的舍入误差。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7425135714)
+`ARGUED` 三个钟共用一个纵坐标时，读数为 $\cos A,\cos B,\cos(A+B)$，恰是平面中方向角为 $0,A,A+B$ 的三个单位向量之间的内积，所以逐次都有 $D=0$。
+
+`ARGUED` 让任意一个钟独立重抽、另两个钟共用一个纵坐标。随截止高度增大，三个折叠角 $(a,b,c)=(\arccos x,\arccos y,\arccos z)/\pi$ 趋于单位立方体上的均匀分布。理由是 $\log14,\log65$ 的每个非零整数组合取指数后，至多取一次倒数就是固定的非素数幂，[附录 C](appendix-c.md#尖截断的陆道和) 的估计与[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 消去相应的非恒定傅里叶系数。把两相位之一换成两者之和保留环面上的均匀分布。配方给出 $D=(1-x^2)(1-y^2)-(z-xy)^2$，故 $D\ge0$ 等价于 $|a-b|\le c\le1-|1-a-b|$。不满足的点占据四个体积各为 $1/6$ 的角部四面体，所以 $D<0$ 的极限概率是 $2/3$，$D>0$ 的概率是 $1/3$。前一种读数无法作为同一组三个实单位向量的内积。
+
+`NUM` 以头十万个正纵坐标的全部 $10^{10}$ 个抽样索引对复算，仅刷新母地址 $910$ 时，有 $6\,666\,433\,309$ 至 $6\,666\,434\,290$ 对严格给出 $D<0$。界限计入了纵坐标表的舍入误差。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7425135714)

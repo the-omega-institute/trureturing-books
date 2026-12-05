@@ -752,6 +752,18 @@ $$
 
 同样的刷新概率下，把每条路径与自己再比一次。交叉亏损减去两个自比较亏损的平均值，精确剩下 $(1-q_L)[1-\phi(\delta)]+q_L[\phi(x)-\phi(y)]^2/2$。最后一项在全谱律下为 $O(L^8\log^2(1/L))$，在有限二阶矩下为 $O(L^{12})$，这分别由显式公式的导数界和 $|\phi'(t)|\le |t|\mathbb E[\gamma^2]$ 得到。固定 $q<1$ 时，比较不同方向上自比较校正后的总体亏损，公共因子 $1-q$ 在 $L\to0$ 的方向比极限中约去。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426651946)
 
+<a id="mirror-arc-qomega-clock-reference-centering"></a>
+
+**模型 · 在何处设定时间零点，可以消去[换钟造成的背景](#mirror-arc-qomega-route-clock-refresh)？** 修正以前述换钟实验为起点。这里的 $Z$ 对正纵坐标求和，所有有符号纵坐标的总权重为 $2Z$。 允许观察者在两条路径上各自使用该路抽到的纵坐标，减去同一个已标定的参考时延 $g$。两路原有时延为 $x,y$，差为 $\delta=x-y>0$。若取 $g=y$，第二路的相位恒为零，交叉余弦亏损便精确等于 $1-\phi(\delta)$，两次抽样间可以有任意相关。实现这项控制需要每路在相位积累时都能调用自己的纵坐标。
+
+把参考时延连续移到 $g=y+t\delta$，$0\le t\le1$。以概率 $q$ 独立换钟，其余比较共用同一带号高度。对于书中以零为中心、宽度 $1/2$ 的全谱泊松律，亏损相对 $1-\phi(\delta)$ 增加
+
+$$
+\frac{q\delta}{4Z}\,[-t\log t-(1-t)\log(1-t)]+o(\delta)
+$$
+
+（自然对数，约定 $0\log0=0$）。将显式公式分别用到两个剩余时延，$\delta\log(1/\delta)$ 和线性项均按两段长度相加，留下上述分割项。当 $q>0$ 时，关于 $t$ 的这一阶系数在中点最大，两端的修正精确归零。$q=0$ 时各处修正均为零。若固定的带号高度律关于零对称，且有有限非零二阶矩，移动后的亏损与 $1-\phi(\delta)$ 之比趋于 $1-2qt(1-t)$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426704044)
+
 <a id="mirror-arc-qomega-coherent-clock-budget"></a>
 
 **模型 · 复走同一对路径时，保留相位值得多少次比较？** 对[等输运路径的谱实验](#mirror-arc-qomega-spectrum-independent-curvature)，设两条路线的标定时延差为 $\delta\sim aL^4>0$。采用理想暗端口，零时延对照从不产生点击。允许在同一轴上用同一带号高度连续积累 $k$ 遍相位，随后以 $p(k\delta)=\mathbb E[1-\cos(k\delta\gamma)]/2$ 的概率点击。各组独立抽取高度，成本为走过的总遍数。
