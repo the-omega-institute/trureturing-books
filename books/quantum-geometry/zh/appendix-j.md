@@ -176,6 +176,47 @@ $$
  $A=B=H$。取 $H$ 的首单位本征向量与相应本征值 $h\ge1/2$，记 $k=(1-t)/4$。当 $\sqrt D\le kh/2$，逐项取残差 $T_i-tS_i-kH$ 的首方向对角元，可知第二侧各 Gram 向量的首分量模方至少为第一侧相应值的 $t$ 倍加 $kh/2$。以这些第二侧首分量除残差中连接首方向与正交补的块，对各项取直和范数，共同的谱尾之和 $L$ 满足 $\sqrt L\le\sqrt t\sqrt L+\sqrt{2D/(kh)}$。故 $1-\lambda_{\max}=L/(h+L)=O(D)=O(\delta)$。为达此阶，在上文的两列构造中把布居固定为 $\varepsilon=0$ 时的值，并让两侧第二列都取 $\sqrt\varepsilon\,u$。两侧外积和均为 $\operatorname{diag}(1,\varepsilon)$，六个质量的改变量均为 $O(\varepsilon)$，而第二本征值为 $\varepsilon/(1+\varepsilon)$。沿用经验频率检验与相对熵下界即得所述的样本数阶。[精确边界条件与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438747589)
 :::
 
+::: {.theorem #thm-klein64-critical-coarse-tolerance title="粗边界容差的精确取样转折点" status="written-proof" proof="pf-klein64-critical-coarse-tolerance" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, Critical coarse tolerance in six-outcome purity testing" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+取六类概率的原假设 $m_0=(7/48,5/48,1/12,1/6,5/24,7/24)$，备择状态到所有纯态的迹距离至少为 $\eta$。令 $c=z/(2\sqrt{xy})$，两类假设都满足 $1-c\le\kappa\eta^2$。给定固定 $\kappa\ge0$、两类错误概率上限 $0<\xi\le1/4$，当 $\eta\to0$ 时，独立观测六类标签的最优次数如下。
+
+| 粗边界容差 | 六类标签观测次数 |
+|---|---|
+| $\kappa<\kappa_*$ | $\Theta(\eta^{-2}\log(1/\xi))$ |
+| $\kappa\ge\kappa_*$ | $\Theta(\eta^{-4}\log(1/\xi))$ |
+
+设 $b=(4-\sqrt6)/12$、$a=1-2b$、$d(w)=2w/(1+4w)$、$R(v)=(1+v)/(1-v)$，则
+$$
+\kappa_* = \frac{2}{1+R(d(b))^2+R(2b\,d(a)+a\,d(b))^2}=0.365811874584274\ldots .
+$$
+若可直接测量独立量子副本，则每个固定 $\kappa$ 的副本数都为 $\Theta(\eta^{-1}\log(1/\xi))$。
+
+在原假设处，粗读数为 $x=y=1/4$、$z=1/2$，所以 $c=1$。系数也可随 $\eta$ 变化。令 $g=\max(0,\kappa_*-\kappa)$。所有备择中，六个读数与 $m_0$ 的最小最大范数距离为 $\Theta(\eta^2+\eta g^2)$，其中常数可对所有 $\kappa\ge0$ 统一选取。因此所需独立观测次数为
+$$
+\Theta\!\left(\frac{\log(1/\xi)}{\eta^2(\eta+g^2)^2}\right).
+$$
+过渡窗口在系数 $\kappa$ 上宽 $\sqrt{\eta}$。例如 $\kappa=\kappa_*-\eta^{1/4}$ 时，所需次数为 $\Theta(\eta^{-3}\log(1/\xi))$。
+:::
+
+::: {.proof #pf-klein64-critical-coarse-tolerance}
+令 $\delta=\|m-m_0\|_\infty$、$\theta=1-\lambda_{\max}(\rho)$，取 $t=1/2$。把两侧的列外积和 $A,B$ 按 Frobenius 范数归一化，得 $d_0=\|A-B\|_F=\sqrt{2(1-c)}$。设 $D=\beta-1/4+t^2(\alpha-1/4)-2tc(\gamma-1/4)$。它是两侧四元组减去各自平均值后的平方误差，在 $m_0$ 附近为 $O(\delta)$。以 $A$ 的顶本征向量区分首行和余行，顶本征值 $h\ge1/2$。记两侧在正交补上的迹为 $L_A,L_B$。残差给出 $\sqrt{L_B}\le\sqrt t\sqrt{L_A}+O(\sqrt D+d_0)$：各列低侧首分量的模平方至少为高侧相应值的 $t$ 倍再加 $(1-t)h/8$，故可除以低侧首分量估计余行。又 $|L_A-L_B|\le\sqrt7 d_0$。真实状态的尾质量至多为两个尾迹的较大者，故 $\theta=O(D+d_0)$。
+
+若某个备择序列的 $\delta=o(\eta)$、$1-c=O(\eta^2)$，则 $\eta\le\theta=O(\eta)$。取子列并调整列相位，高低两侧首行的平方模收敛到概率向量 $p,q$，其中 $\sum p_i^2=7/12$、$q_i=p_i/2+1/8$。高侧余行除以 $\sqrt\theta$ 后有极限 $W$，且 $W\sqrt p=0$。因 $D=o(\theta)$，低侧余行的极限为 $W\operatorname{diag}(\sqrt{p_i}/(2\sqrt{q_i}))$。记 $B_0$ 为 $\operatorname{diag}(p_i/(4q_i))$ 在 $(\sqrt p)^\perp$ 上的压缩，$X=WW^*$、$Y=WB_0W^*$。物理首行与余行间的块为 $O(\theta)$，用 Schur 补可知它对顶本征值的改变量为 $O(\theta^2)$，故 $\operatorname{tr}(X+Y)=2$。由两个余块之差及 Hilbert–Schmidt 柯西不等式，
+$$
+\liminf\frac{1-c}{\theta^2}\ \ge\ \frac{2\operatorname{tr}[(X-Y)^2]}{[\operatorname{tr}(X+Y)]^2}\ \ge\ \frac{2}{\operatorname{tr}[R(B_0)^2]}.
+$$
+末式把 $Z=(I-B_0)^{1/2}W^*W(I-B_0)^{1/2}$ 与 $R(B_0)$ 配对，两者成比例即取等。
+
+下面的三维优化决定常数。在 $\sum p_i=1$、$\sum p_i^2=7/12$ 上，$\operatorname{tr}[R(B_0)^2]$ 只在 $(a,b,b,0)$ 的排列上最大。用 $e_3,e_4$ 表示四个布居的第三、第四基本对称多项式。压缩矩阵的特征多项式与 $\sum_i p_i(1+4p_i)\prod_{j\ne i}[s+(4s-2)p_j]$ 成比例。在 $s=1$ 处取对数导数，算出的目标严格随 $e_3$ 增、随 $e_4$ 减。四个分量正且互异时，这两个量是局部坐标。边界上有零坐标或重根。有零坐标时，最大化其余三项乘积即得 $a,b,b$。若两项均为 $r$，其余两项乘积为 $5/24-2r+3r^2$，故 $0\le r\le b$。在 $r\le1/40$ 时 $e_3\le1/96<ab^2$；在 $[1/40,b]$ 上目标导数的符号与 $12r-1$ 相同。源证明给出完整有理多项式及各项符号界。在最大点 $B_0$ 的三个本征值为 $0,d(b),2b\,d(a)+a\,d(b)$。
+
+为在临界值实现最难区分的备择，取这个 $p$ 及取等的 $W$。两侧首行取 $\sqrt p,\sqrt q$，余行分别取 $\sqrt\varepsilon W$ 与 $\sqrt\varepsilon W\operatorname{diag}(\sqrt{p_i}/(2\sqrt{q_i}))$。在各侧两个不等的正坐标间转移 $O(\varepsilon)$ 布居，重新把 $W$ 投影到 $(\sqrt p)^\perp$。由隐函数定理可使 $\alpha,\beta$ 保持原值，两个转移量在零点的雅可比对角且可逆。首行与余行正交，居中误差的一阶振幅相消，所以 $D=O(\varepsilon^2)$、$1-c=O(\varepsilon^2)$、$\delta=O(\varepsilon^2)$，而 $\theta$ 与 $\varepsilon$ 同阶。再将低侧余行乘 $1+s\varepsilon$。第一项比值由 $F(v)=2\operatorname{tr}[(X-vY)^2]/[\operatorname{tr}(X+vY)]^2$ 给出，$v=(1+s\varepsilon)^2$，且 $F'(1)<0$。比值对 $\varepsilon,v$ 解析，故足够大的固定 $s$ 使它从小于 $\kappa_*$ 的一侧逼近。反解 $\theta=\eta$ 得到包含等号的构造。
+
+因此低于临界值时所有备择的 $\delta$ 至少为 $\eta$ 的一个固定正倍数，精确粗边界上的秩二族达到同阶。达到或超过临界值时，最小分离为 $\Theta(\eta^2)$。对六种标签用经验频率检验给出上界。因 $m_0$ 每项均为正，所构造备择的单次相对熵为 $O(\delta^2)$，二元检验给出匹配下界。原始量子副本可用两副本交换测量，精确粗边界上的混合态含权重 $1-\eta$ 的原假设纯态，给出副本下界。[临界容差的完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439187029)
+
+为使估计对移动的 $\kappa$ 一致，沿物理态的首特征向量取正交补。物理尾迹恰为 $\theta\operatorname{tr}H$，两组归一化帧的尾迹均为 $O(\theta)$。将高侧尾列除以 $\sqrt\theta$ 再向 $(\sqrt p)^\perp$ 投影，上述两组极限矩阵的有限误差为 $O(e)$，其中 $e=\sqrt{\delta/\theta}+\theta$。这是因为首行与尾行之间的残差范数为 $O(\sqrt\delta)$，而低侧各列首分量有统一正下界。此时 $\sum p_i^2=7/12+O(\delta+\theta)$。最大布居与次大布居有一致的正间距，两者也都远离零，故可在两者间移动 $O(\delta+\theta)$ 的质量恢复精确平方和。压缩矩阵及其目标函数的改变量同阶。代回矩阵柯西不等式，得到 $(1-c)/\theta^2\ge\kappa_*-O(e)$。结合 $\delta\ge c_0\theta^2$ 和容差条件，推出 $\delta\ge c_1\eta g^2$。
+
+反向在四维构造中将低侧尾行乘以 $\sqrt v$。因 $F'(1)<0$，隐函数定理可同时实现 $\theta=\eta$ 和 $(1-c)/\theta^2=\kappa_*-g$，且 $\varepsilon=O(\eta)$、$v-1=O(\eta+g)$，对零附近的 $g\ge0$ 一致。首行与尾行之间的残差为 $O(\sqrt\varepsilon(|v-1|+\varepsilon))$，其余块为 $O(\varepsilon)$，故六个质量的偏差至多为 $O(\eta^2+\eta g^2)$。对远离零的 $g$ 可用精确粗边界上的秩二族。对 $\kappa\ge\kappa_*$ 可直接使用临界态。[过渡窗口的完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439298781)
+:::
+
 ### 逐级角标的可逆乘法
 
 ::: {.theorem #thm-klein64-graded-word-quaternions title="角点三旋确定可逆字乘法的有理代数" status="written-proof" proof="pf-klein64-graded-word-quaternions" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437167785" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
