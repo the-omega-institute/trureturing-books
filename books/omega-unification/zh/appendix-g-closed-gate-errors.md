@@ -712,6 +712,24 @@ $$
 $$
 将 $T=G^2/2$、$G'=-(G-2)\lambda$、$\Delta=G(G-2)/2$ 代入，再乘同一扇形面积矩的系数 $-2/3$，得到所述公式。缩放后隐函数 Jacobian 的对角元为 $1/2$、$g_0$ 及此系数，仍如前选取 $g_0=\pm2$。三段减两段的对数重叠时钟差仍以 $-2|dN_p(e_1)|^2L^2m$ 为首项。由主曲率，在此标架中 $|dN_p(e_1)|^2=2a_1^2+T(1-a_1^2)$。
 
+#### 由等输运路径读出曲率
+
+离腰部的相位首项系数随出发方向而变。用六个方向的等输运路径对进行比较，可以恢复这种方向依赖并求出当地角向截面曲率。
+
+<a id="mirror-arc-qomega-octarcon-six-curvature-directions"></a>
+
+**观察者能从等端点、等长、等旋量输运的路径对读出当地曲率吗？** `MODEL`  在[等输运路径对的几何构造](#ou-actual-geodesic-one-two-offwaist-equivalence)中，取弧体离腰部的正则点，取两条路径在 $L\to0$ 时共同的极限单位出发方向 $v$，安装一次和两次正交的[等输运短程路径对](https://github.com/the-omega-institute/trureturing-books/pull/7607)。设物理总长为 $L$，三段路径中最短一段占比为 $m$，且 $\beta_v=\lim m/L^2>0$。$L$、半径 $f$ 和曲率均按书中同一固定长度单位取数值。$C_2,C_3$ 分别是两段、三段路径上 $-\log(N_{\rm start}\cdot N_{\rm end})$ 的逐段累加，每到接点便重置参考法向。[谱实验](#ou-actual-geodesic-one-two-rh-phase)在两条完整路径上共用一次带号零点抽样，按解析重数给每个 $\gamma$ 配置以零为中心、宽度 $1/2$ 的权重 $1/[2Z(1/4+\gamma^2)]$，所有安装共用未知增益 $\kappa>0$。记 $D_v$ 为 $1-\mathbb E\cos(\kappa\gamma(C_2-C_3))$ 除以 $L^4\log(1/L)$ 后的极限。路径构造给出累计钟差 $C_2-C_3\sim 2\beta_v |dN_p(v)|^2L^4$。用书中[积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)，可将观测归一化为
+
+$$
+Y(v)=\frac{Z D_v}{2\beta_v}=\kappa\bigl[T-(T-2)(v\cdot U)^2\bigr],\qquad Z=(2+\gamma_{\rm E}-\log(4\pi))/2 .
+$$
+
+其中 $U$ 为单位子午方向，$T=K_t$ 为角向截面曲率。书中定标给出 $|dN_p(U)|^2=2$ 和 $T=(2+1/f)^2/2$。
+
+`ARGUED` 对以 $e_1=v$ 出发的定向标准正交标架，记 $G=K_m=2+1/f\ge4+2\sqrt2$、$\lambda=f'/f\ne0$、$a_1=e_1\cdot U$ 和 $a_3=e_3\cdot U$。[一般标架下的计算](https://github.com/the-omega-institute/trureturing-books/blob/838f1747f96b3892990b1d1c8b71613d9aae4b31/books/omega-unification/zh/appendix-g-closed-gate-errors.md#L694-L713)给出 $\beta_v=c^2/4$，其中 $c=-(G-2)\lambda a_3[1-(1+4/G)a_1^2]/3$。为在给定点同时安装六个标架，先取一组使 $U=(1,-1,0)/\sqrt2$ 的正交坐标轴 $v_1,v_2,v_3$。依次取三根轴及 $12,13,23$ 三个两轴和的平分方向，所得 $a_1^2$ 分别为 $1/2,1/2,0,0,1/4,1/4$。对每个 $v$，沿 $U$ 在 $v^\perp$ 上的投影取 $e_3$，则 $a_3\ge1/\sqrt2$ 且 $1-(1+4/G)a_1^2\ge(G-4)/(2G)>0$。这组安装中的六个方向均满足 $\beta_v\ge(G-2)^2\lambda^2(G-4)^2/(288G^2)>0$。若 $U$ 未知，对预设的六个完整标架施以同一次按 Haar 概率均匀抽取的旋转。对每个标架，旋转后坐标中的例外方向满足 $a_3=0$ 或 $a_1^2=G/(G+4)$，在单位球上只占有限条面积为零的圆。六个标架因而几乎必然都有 $\beta_v>0$，可分别测量各自的 $m/L^2$ 极限来定标。
+
+对称矩阵的对角元为 $M_{ii}=Y(v_i)$，非对角元为 $M_{ij}=Y((v_i+v_j)/\sqrt2)-(M_{ii}+M_{jj})/2$。最小特征值给出 $2\kappa$，相应的特征直线给出子午轴。二重最大特征值给出 $\kappa T$，于是当地球面纤维半径为 $f=1/(\sqrt{2T}-2)$。每项归一化读数若误差至多为 $\epsilon$，则三个特征值各自的误差至多为 $5\epsilon$。令 $\eta=5\epsilon$、$g=\kappa(T-2)$。当 $\eta<\min(2\kappa,g/2)$ 时，以最小特征值的一半估计增益，以最大与最小特征值之比的两倍估计 $T$，两项绝对误差分别至多为 $\eta/2$ 和 $(T+2)\eta/(2\kappa-\eta)$。估计子午轴与真轴夹角的正弦至多为 $\eta/(g-\eta)$。原始数据若满足 $|\widehat D-D|\le d$、$|\widehat\beta-\beta|\le b<\beta$，则归一化误差至多为 $Z(d+|D|b/\beta)/[2(\beta-b)]$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426414338)
+
 #### 腰部斜向出发时的精确带号等价 {#ou-actual-geodesic-one-two-waist-oblique}
 
 在腰部选取定向出发标架，令子午分量 $a_1=\langle e_1,U\rangle$、$a_3=\langle e_3,U\rangle$ 满足
