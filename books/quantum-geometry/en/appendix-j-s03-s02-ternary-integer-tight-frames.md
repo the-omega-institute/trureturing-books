@@ -92,3 +92,29 @@ To obtain integral points at almost all primes, introduce the homogenizing coord
 :::
 
 For positive integers the allowed 2-adic square class has density $1/6$ and the allowed 7-adic class has density $7/16$. The Chinese remainder theorem gives their joint density $7/96$. The squared lengths $11,51,4827$ all satisfy the criterion. Existence of a rational point on these shells and the possibility of a Brauer–Manin obstruction remain open. When the squared length may vary, seven is the sole remaining frame size. Its rational solvability determines the number of real components at half retention with rational representatives. [Real components and rational representatives](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-half-retention-field)
+
+### How can four given columns be completed?
+
+The local criterion uses the squared length. Four chosen rational directions supply additional geometric data. Let $q=\operatorname{diag}(1,7,7)/n$, and let $v_1,\ldots,v_4$ be rational $q$-unit columns. The three missing columns must have frame operator
+$$T=\tfrac73I-\sum_{i=1}^4 v_iv_i^{\mathsf T}q.$$
+This operator is self-adjoint for $q$ and has trace three. Put $S=\operatorname{tr}((T-I)^2)/2$ and $C=\det(T-I)/2$.
+
+::: {.proposition #prop-seven-slot-genus-four-completion title="Rational completions of four fixed columns" status="written-proof" proof="pf-seven-slot-genus-four-completion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428177265" request="https://github.com/the-omega-institute/trureturing-requests/issues/1520"}
+If $T$ is positive definite with simple spectrum and $C\ne0$, these four columns admit only finitely many ordered rational completing triples. The three signed inner products $(x,y,z)$ of each triple lie on the affine part of the smooth genus-four curve
+$$x^2+y^2+z^2=S,\qquad xyz=C.$$
+Its Jacobian is isogenous over $\mathbb Q$ to $E_0\times E_1^3$, where
+$$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
+For each affine rational point, a square test in a separable cubic algebra decides whether its Gram matrix gives a completion. Every rational seven-slot solution can be reordered to give a slice satisfying these hypotheses.
+:::
+
+::: {.proof #pf-seven-slot-genus-four-completion}
+Let $X$ be the matrix of the missing columns and $B=X^{\mathsf T}qX$. Since $XX^{\mathsf T}q=T$, the matrix $X$ is invertible and $TX=XB$. The diagonal of $B$ is one. Its three off-diagonal entries $x,y,z$ give characteristic polynomial $t^3-(x^2+y^2+z^2)t-2xyz$ for $B-I$. Comparing with $T-I$ gives the curve equations.
+
+In projective coordinates $[x:y:z:w]$ the two surfaces have equations $x^2+y^2+z^2=Sw^2$ and $xyz=Cw^3$. Simple spectrum gives $S^3-27C^2\ne0$. On the affine chart, dependent gradients would force $x^2=y^2=z^2$, contradicting the discriminant condition. At each of the six geometric points at infinity, exactly one of $x,y,z$ vanishes and the two gradients are independent. This smooth complete intersection of type $(2,3)$ is connected over an algebraic closure, hence geometrically integral. Adjunction gives canonical bundle $\mathcal O(1)$ of degree six, hence genus four. Faltings' theorem gives finitely many rational points. An effective height bound for enumerating them would require further information. [Faltings' theorem](https://doi.org/10.1007/BF01388432)
+
+The two elliptic cubics have discriminants $16C^2(S^3-27C^2)$ and $4(S^3-27C^2)$, respectively, and each model has a rational point at infinity. Put $u=1/x$. Both $(u,(y-z)/x)$ and $(-u,(y+z)/x)$ lie on $E_1$. Conversely points $(u,v),(-u,h)\in E_1$ with $u\ne0$ give $x=1/u$, $y=(h+v)/(2u)$ and $z=(h-v)/(2u)$. Cycling the three coordinates gives three maps to $E_1$, and $(1/x^2,(y^2-z^2)/x^2)$ gives a map to $E_0$. These maps extend over the smooth projective curve. Write $\omega=dx/[2x(y^2-z^2)]$. Differentiating the two curve equations shows that $\omega$ is invariant under cyclic permutation. The pullbacks of $du/V$ from $E_0$ and the three copies of $E_1$ are $-4\omega$, $-2(y+z)\omega$, $-2(z+x)\omega$ and $-2(x+y)\omega$, respectively. Their coefficients are an invertible linear combination of $1,x,y,z$. The complete intersection lies in no plane, so the four regular differentials are independent. The resulting map on Jacobians induces an isomorphism on differentials and is therefore an isogeny.
+
+Construct $B$ from a candidate triple of inner products. Its characteristic polynomial agrees with that of $T$ and has simple roots, so an invertible rational $L$ satisfies $TL=LB$. Self-adjointness of $T$ makes $L^{\mathsf T}qL$ commute with $B$. The centralizer of $B$ is the separable cubic algebra $\mathbb Q[B]$, whose matrices are symmetric. Thus the completions are exactly $X=LF$ with $F\in\mathbb Q[B]$ and $F^2=(L^{\mathsf T}qL)^{-1}B$. This gives both $X^{\mathsf T}qX=B$ and $XX^{\mathsf T}q=T$. An invertible element in this product of number fields has at most eight square roots.
+
+Finally, in any rational seven-slot solution keep the dyadic central slot and one slot from each of two different planar residue classes as the last three columns. They are independent. Their three inner products are nonzero at seven. At two the inner products with the central column are even, and the third has valuation $-1$. Thus $C\ne0$ and the three magnitudes cannot coincide. Strict arithmetic-geometric mean gives $S^3>27C^2$, so $T$ is positive definite with simple spectrum. Finiteness holds for each fixed choice of four columns. Existence over all such choices remains open. [Dyadic independence](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427678370) · [Nonvanishing at seven](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428052020) · [Slice proof](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428177265)
+:::

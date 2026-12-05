@@ -92,3 +92,29 @@ $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 :::
 
 在正整数中，允许的二进平方类密度为 $1/6$，七进平方类密度为 $7/16$。中国剩余定理给出两条件同时成立的密度 $7/96$。平方长 $11,51,4827$ 均通过判据。这些壳上的有理点与 Brauer–Manin 障碍仍待判定。允许平方长度变化时，唯一仍待判定的槽数是七。该情形的有理解决定半保留率实分支中拥有有理代表的个数。[实分支与有理代表的计数](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-half-retention-field)
+
+### 已定四列，还能怎样补齐最后三列？
+
+前面的局部检验只依赖平方长度。若已选定四个有理方向，还可以保留它们的几何信息。取 $q=\operatorname{diag}(1,7,7)/n$，令 $v_1,\ldots,v_4$ 为四个有理 $q$-单位列。三个待补列的二阶矩算子必须等于
+$$T=\tfrac73I-\sum_{i=1}^4 v_iv_i^{\mathsf T}q.$$
+此算子对 $q$ 自伴且迹为三。写 $S=\operatorname{tr}((T-I)^2)/2$，$C=\det(T-I)/2$。
+
+::: {.proposition #prop-seven-slot-genus-four-completion title="固定四列后的有理补全" status="written-proof" proof="pf-seven-slot-genus-four-completion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428177265" request="https://github.com/the-omega-institute/trureturing-requests/issues/1520"}
+若 $T$ 正定、谱简单且 $C\ne0$，这四列只有有限多个有理有序三列补全。每个补全的三个带符号内积 $(x,y,z)$ 落在光滑亏格四曲线
+$$x^2+y^2+z^2=S,\qquad xyz=C$$
+的仿射部分。其 Jacobian 在 $\mathbb Q$ 上同源于 $E_0\times E_1^3$，其中
+$$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
+每个仿射有理点给出的 Gram 矩阵都可用一次三次可分代数中的平方检验判定能否补全。任意七槽有理解都可重排成满足上述假设的切片。
+:::
+
+::: {.proof #pf-seven-slot-genus-four-completion}
+令 $X$ 为待补列组成的方阵，$B=X^{\mathsf T}qX$。由 $XX^{\mathsf T}q=T$ 得 $X$ 可逆且 $TX=XB$。$B$ 的对角为一，三个非对角元 $x,y,z$ 给出 $B-I$ 的特征多项式 $t^3-(x^2+y^2+z^2)t-2xyz$。与 $T-I$ 比较系数即得曲线方程。
+
+在射影坐标 $[x:y:z:w]$ 中，两曲面由 $x^2+y^2+z^2=Sw^2$ 与 $xyz=Cw^3$ 给出。简单谱保证 $S^3-27C^2\ne0$。在仿射图中，若两梯度相关，则 $x^2=y^2=z^2$，与判别式矛盾。在无穷远处的六个几何点中，$x,y,z$ 恰有一个为零，两个梯度线性无关。这个光滑 $(2,3)$ 完全交在代数闭包上连通，因而几何整。伴随公式给出典范线丛 $\mathcal O(1)$，次数六，故亏格为四。Faltings 定理给出有理点有限。它本身不给枚举这些点的高度界。[Faltings 定理](https://doi.org/10.1007/BF01388432)
+
+两个椭圆模型的三次式判别式分别为 $16C^2(S^3-27C^2)$ 与 $4(S^3-27C^2)$，各有一个有理无穷点。取 $u=1/x$，则 $(u,(y-z)/x)$ 与 $(-u,(y+z)/x)$ 均落在 $E_1$。反过来，若 $(u,v),(-u,h)\in E_1$ 且 $u\ne0$，则 $x=1/u$、$y=(h+v)/(2u)$、$z=(h-v)/(2u)$。循环置换三坐标得到三个到 $E_1$ 的映射；$(1/x^2,(y^2-z^2)/x^2)$ 给出到 $E_0$ 的映射。这些映射在光滑射影曲线上延拓。置 $\omega=dx/[2x(y^2-z^2)]$。微分两条曲线方程可知 $\omega$ 在坐标循环下不变。从 $E_0$ 与三个 $E_1$ 拉回 $du/V$，依次得 $-4\omega$、$-2(y+z)\omega$、$-2(z+x)\omega$、$-2(x+y)\omega$。系数是 $1,x,y,z$ 的可逆线性组合，且完全交不含于任何平面，故这四条正则微分线性无关。诱导的 Jacobian 同态在微分上同构，从而给出所述同源。
+
+对候选内积构造 $B$ 后，同一简单特征多项式给出有理可逆矩阵 $L$ 满足 $TL=LB$。$T$ 的自伴性使 $L^{\mathsf T}qL$ 与 $B$ 交换。$B$ 的中心化子为三次可分代数 $\mathbb Q[B]$，其中的矩阵都是对称的。因此全部补全恰为 $X=LF$，其中 $F\in\mathbb Q[B]$ 且 $F^2=(L^{\mathsf T}qL)^{-1}B$。这些等式同时给出 $X^{\mathsf T}qX=B$ 和 $XX^{\mathsf T}q=T$。有限个数域的直积中可逆元素至多有八个平方根。
+
+最后，对假设的七槽解，可把二进中心槽与来自两个不同水平余类的各一槽留作最后三列。这三列独立。三个内积在七进处均非零，在二进处与中心的两项为偶数，另一项的赋值为 $-1$。于是 $C\ne0$，且内积绝对值不全相等。算术几何平均不等式严格给出 $S^3>27C^2$，故 $T$ 正定且谱简单。有理补全的有限性针对固定的四列，所有四列取值上的有理解存在性仍开放。[三列的二进独立性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427678370) · [七进非零性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428052020) · [切片证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428177265)
+:::
