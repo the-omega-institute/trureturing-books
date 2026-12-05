@@ -940,6 +940,15 @@ Summing the cell bounds uses $b+r+2\le(b+2)(r+1)$ and $\sum_{r\ge0}(r+1)^2q^r=(1
 
 **Finite parity experiment.** For $a=(1,\sqrt2,1+\sqrt2)$, take $(\omega,\nu)=(1,\sqrt2)$. If $m$ is nearest to $k\sqrt2$, then $|2k^2-m^2|\ge1$ gives $\|k\sqrt2\|\ge(2\sqrt2|k|+1/2)^{-1}$. Hence this triple satisfies the hypothesis with $\sigma=1$. With zero offsets and $H(x)=x_1x_2x_3$, its torus mean is $1/2$ by the [three-sign calculation](ch15-s05-s02-prime-octant-records.md#ou-prime-three-phase-parity). Uniform even masks make all pair marginals exactly uniform at each nonempty prime window and preserve its parity. Flipping one registered sign under the second hypothesis yields equal-prior optimal success $(1+|S_f(B,T)/W(B,T)|)/2$ with the calibrated gain-one read. The estimate above gives $3/4+O(T^{-1})$ uniformly over the window origin.
 
+**Sharp order at the prefix.** Set $B=0$, take $H(x)=x_1x_2x_3$ and suppose $|C_\phi|<1$. Let $Z=\sum_j(1+\lfloor a_j/\pi\rfloor)$. Each unit interval has at most $Z$ cosine zeros, hence a sign-constant subinterval of length at least $1/(Z+1)$. On its interior $f_\phi$ is $+1$ or $-1$. The signed discrepancy $\int_0^T(f_\phi(t)-C_\phi)\,dt$ therefore changes between those endpoints by magnitude at least $(1-|C_\phi|)/(Z+1)$. The prime correction to this discrepancy has a finite limit by the same summable cell bounds, so its change across the endpoints tends to zero. At least one endpoint has an absolute prime discrepancy of at least half the resulting change. Since $W(0,T)/T\to1$, this gives
+
+$$
+\limsup_{T\to\infty} T\left|\frac{S_f(0,T)}{W(0,T)}-C_\phi\right|
+\ge \frac{1-|C_\phi|}{2(Z+1)}.
+$$
+
+Half this lower bound applies both to the total variation error, by testing with parity, and to the absolute error in calibrated success. For success use $\bigl||S_f/W|-|C_\phi|\bigr|=|S_f/W-C_\phi|$ once the two means have the same sign, and the identity holds for every cutoff if $C_\phi=0$. The resonant zero-offset example has $Z=3$, giving a success lower bound of $1/32$ for this limit superior.
+
 **Finite bound from a zero-ordinate certificate.** The prime-window comparison above uses only the three fixed positive frequencies. It can be combined with a finite certificate when the full integer-relation lattice is unknown. Use the squared Fejér kernel and its normalization $A_m=(2m^2+1)/(3m)$ from the [three-sign calculation](ch15-s05-s02-prime-octant-records.md#ou-prime-three-phase-parity). Let $m\ge2$, $d=2m-2$, and suppose
 
 $$
@@ -957,3 +966,24 @@ $$
 $$
 
 Indeed each smoothed sign has uniform bound one and period $2\pi/a_j$ as a function of time. Its $L^1$ error from the original sign, averaged over that period, is at most $2/A_m$. An incomplete period adds at most $4\pi/a_j$ to the integrated error. Telescope the three factors to get the first two terms. The smoothed product has only the indicated odd modes, whose absolute coefficients sum to at most $J_d^3$ by the cosine-sign coefficients and the probability normalization of the kernel. Integrating each exponential over the window costs at most $\min\{T,2/\Delta\}$, independently of the offsets. Add $M_aP(B)$ to the right side and divide by $W(B,T)$ to bound the absolute normalized prime parity mean. For the ordinates $(\gamma_1,\gamma_4,\gamma_5)$, the integer interval certificate in the cited calculation gives $\Delta=(30560-8991)/10^9$ for $m=500$. This yields a finite-window upper bound on the calibrated parity advantage for these actual ordinates using only their tabulated intervals and the frozen Chebyshev input.
+
+**A smaller bound using the mode weights.** For the same three ordinate intervals and $m=500$, the integrated smoothed product has magnitude less than $1.1$ in every window. In the continuous bound above this replaces $J_d^3\min\{T,2/\Delta\}$ by $\min\{J_d^3T,1.1\}$.
+
+Let $h=(14134725142,30424876126,32935061588)$ be the tabulated centers at scale $10^9$. Write $N_v=\sum_{|s|<m}(m-|s|)(m-|v-s|)_+$, where $x_+=\max(x,0)$. The squared Fejér taper at $v$ is $N_v/N_0$. For positive odd $v\le d$ put
+
+$$
+Q=10^{12},\qquad L_0=10^5,\qquad
+c_v=\left\lceil\frac{637L_0N_v}{1000vN_0}\right\rceil,
+\qquad Q_1=2\sum_{v=1,3,\ldots,997}c_v .
+$$
+
+Because $2/\pi<637/1000$, $c_v/L_0$ bounds the absolute smoothed sign coefficient for both modes $\pm v$. For each positive odd $i\le d$ and signed odd $j$ with $|j|\le d$, define $k_0=2\lfloor-(h_1i+h_2j)/(2h_3)\rfloor+1$. It is a nearest odd integer to the center of the third coordinate resonance. Enumerate $k=k_0+2r$ for $-16\le r\le16$ and retain $|k|\le d$. For retained triples set $D_{ijk}=|h_1i+h_2j+h_3k|-3(i+|j|+|k|)>0$. The integration bound on the retained terms, including their simultaneous negatives, is at most
+
+$$
+\frac1Q\sum_{\text{retained }(i,j,k)}
+\left\lceil\frac{4\cdot 10^9 Q\,c_i c_{|j|} c_{|k|}}{D_{ijk}L_0^3}\right\rceil .
+$$
+
+The factor four includes the bound $2/|k\cdot a|$ on one exponential and the two simultaneous signs. Each omitted third coordinate is at center distance at least $33h_3$ in the scaled linear form. Subtracting the largest possible ordinate error gives a gap of at least $(33h_3-9d)/10^9$. The omitted sum is bounded by $2\cdot10^9(Q_1/L_0)^3/(33h_3-9d)$. Using integer division with the displayed ceilings gives $N_0=83333500$, $Q_1=448858$, and $15139311$ retained triples. The retained numerator is $924762796301$, and the omitted bound rounded up to units $1/Q$ is $166411942295/Q$. Their sum is less than $1.1$. For the full continuous parity integral add the smoothing and partial-period errors from above. For the prime law add $M_aP(B)$ and normalize by $W(B,T)$.
+
+For example, $B\ge50$ and $T\ge3000$ guarantee that calibrated success for these three ordinates is less than $0.5095$ at every offset. Indeed $M_a=30$, $4\pi\sum_j a_j^{-1}<1.8$, and $P(B)\le P(50)<10^{-4}$. The last inequality follows from $e>27/10$, $q<5/8$, and the formula for $P$. Then $(6T/A_{500}+2.9+30\cdot10^{-4})/[2(T-10^{-4})]<0.0095$ for $T\ge3000$ by direct comparison.
