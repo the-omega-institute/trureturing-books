@@ -1,6 +1,6 @@
 # J.7 Sampling preparation ranks in the disk and the ellipse {#sec-klein64-preparation-rank-sampling}
 
-Each step of the two-sheet channel multiplies the coherence coordinate by the retention factor and reverses the difference in sheet weights. Give equal weight to points of least common denominator exactly $D$ in the open input disk and map them to the output ellipse. As $D$ grows, the fraction requiring a rank-two input tends to $1/3$. At retention $r=1/2$, sample instead with equal weights directly in the open output ellipse at least common denominator exactly $2^k$. As $k$ grows, this fraction tends to $5/12$ after one step and $17/24$ after two. [The channel formula in §39.11.3](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3)
+Each step of the two-sheet channel multiplies the coherence coordinate by the retention factor and reverses the difference in sheet weights. Give equal weight to points of least common denominator exactly $D$ in the open input disk and map them to the output ellipse. As $D$ grows, the fraction requiring a rank-two input tends to $1/3$. The direct output experiment below fixes the cumulative retention at $r^n=1/2$, samples every point of least common denominator exactly $D$ in the strict output ellipse, and exhibits three denominator windows with limits $1/12$, $19/36$, and $5/12$. The dyadic grid provides a second comparison. Its value $17/24$ at two steps uses cumulative retention $1/4$, so it is a different sampling experiment. [The channel formula in §39.11.3](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3)
 
 ## Reading the preparation rank from the radial deficit {#sec-klein64-rank-predicate}
 
@@ -54,6 +54,108 @@ The table contains exact integer counts. For $2\le D\le65$, enumerating the inte
 | 1024 | 823448 | 2470624 |
 
 ## Choosing the output denominator {#sec-klein64-output-denominator}
+
+::: {.proposition #prop-ch39-klein64-exact-output-windows title="Three exact-denominator limits for half-retention output sampling" status="written-proof" proof="pf-ch39-klein64-exact-output-windows" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, direct output sampling" request="https://github.com/the-omega-institute/trureturing-requests/issues/1540"}
+Fix a rational retention factor $0<r\le1$ and a positive integer depth $n$ with $r^n=1/2$. In the strict output ellipse $4X^2+Z^2<1$, sample every rational point of least common denominator exactly $D$ once. Let $Q_D$ be the fraction whose full eight-dimensional output has minimum preparation rank two. As $D$ grows,
+
+$$
+Q_D=
+\begin{cases}
+1/12,& D\text{ odd},\\
+19/36,& D\equiv2\pmod4,\\
+5/12,& 4\mid D
+\end{cases}
+\quad+O\!\left(\frac{\log^2(2D)}{D}\right).
+$$
+
+The implied constant is uniform across the three classes and independent of $r,n$. The full sequence has no limit.
+:::
+
+::: {.proof #pf-ch39-klein64-exact-output-windows}
+At fixed $D$, each rational output has a unique pair of numerators $(a,b)=(DX,DZ)$. The least common denominator is $D/\gcd(a,b,D)$, so the sample consists of pairs with $\gcd(a,b,D)=1$. The strict ellipse is $4a^2+b^2<D^2$. Pulling it back through $r^n=1/2$ gives input numerators $(2a,\pm b)$ over the common denominator $D$. Thus the physical obstruction is
+
+$$
+C=D^2-4a^2-b^2>0.
+$$
+
+The three-square criterion applied to $C/D^2$ gives minimum preparation rank two exactly when $C=4^j(8m+7)$ for integers $j,m\ge0$.
+
+For the raw lattice counts, let $A_{\rm disk}(T)$ and $B_{\rm disk}(T)$ count all points in the strict integer disk $u^2+v^2<T^2$, with $B_{\rm disk}$ restricted to the forbidden defect $T^2-u^2-v^2$. Let $A_{\rm half}(T)$ and $B_{\rm half}(T)$ be the even-first-coordinate slices, written as $(u,v)=(2a,b)$. Hence $A_{\rm half}(T)=\frac12\pi T^2+O(T)$ and $B_{\rm half}$ is exactly the obstruction count in the output ellipse.
+
+Use the estimate $B_{\rm disk}(T)=\pi T^2/3+O(T\log(2T))$ from the input-denominator proof. At odd radius, two odd coordinates give a deficit of seven modulo eight. They contribute $B_{\rm oo}(T)=\pi T^2/4+O(T)$. Two even coordinates give one or five modulo eight. Swapping coordinates pairs the two mixed-parity contributions, so
+
+$$
+B_{\rm disk}(T)=B_{\rm oo}(T)+2B_{\rm half}(T),
+$$
+
+and therefore
+
+$$
+B_{\rm half}(T)=\frac1{12}A_{\rm half}(T)+O(T\log(2T))\qquad(T\text{ odd}).
+$$
+
+At even radius, two odd coordinates give a deficit of two modulo four, so every obstructed point has an even coordinate. The union of the even-first and even-second slices is all of $B_{\rm disk}(2t)$, their intersection becomes $B_{\rm disk}(t)$ after division by two, and the two slices have equal size. Thus
+
+$$
+2B_{\rm half}(2t)=B_{\rm disk}(2t)+B_{\rm disk}(t).
+$$
+
+Substituting the disk estimate gives
+
+$$
+B_{\rm half}(T)=\frac5{12}A_{\rm half}(T)+O(T\log(2T))\qquad(T\text{ even}).
+$$
+
+Let $A_D^*$ count the points with exact denominator $D$ and $B_D^*$ count the rank-two points among them, so $Q_D=B_D^*/A_D^*$. The indicator for retaining a pair is
+
+$$
+\mathbf 1_{\gcd(a,b,D)=1}=\sum_{e\mid\gcd(a,b,D)}\mu(e).
+$$
+
+When $e$ divides both numerators and $D$, cancelling it changes the ellipse radius to $D/e$ and divides the deficit numerator by $e^2$. This preserves the forbidden form. Consequently
+
+$$
+A_D^*=\sum_{e\mid D}\mu(e)A_{\rm half}(D/e),\qquad
+B_D^*=\sum_{e\mid D}\mu(e)B_{\rm half}(D/e).
+$$
+
+The total is $A_D^*=(\pi/2)J_2(D)+O(D\log(2D))$, where
+
+$$
+J_2(D)=\sum_{e\mid D}\mu(e)(D/e)^2
+=D^2\prod_{\ell\mid D,\ \ell\ \mathrm{prime}}(1-\ell^{-2})\ge D^2/\zeta(2).
+$$
+
+Here $\sum_{e\mid D}1/e\le1+\log D$. The same bound sums the obstruction-count errors to $O(D\log^2(2D))$, while $A_D^*$ grows quadratically.
+
+If $D$ is odd, every $D/e$ is odd, so the first raw ratio gives $Q_D=1/12+O(\log^2(2D)/D)$. If $4\mid D$, every squarefree $e\mid D$ leaves $D/e$ even, so the second raw ratio gives $Q_D=5/12+O(\log^2(2D)/D)$. Finally let $D=2M$ with $M$ odd. Pair each odd divisor $d$ with $2d$ in the Möbius sums, using $\mu(2d)=-\mu(d)$. The paired numerator and denominator are
+
+$$
+\sum_{d\mid M}\mu(d)\bigl(B_{\rm half}(2M/d)-B_{\rm half}(M/d)\bigr),
+\quad
+\sum_{d\mid M}\mu(d)\bigl(A_{\rm half}(2M/d)-A_{\rm half}(M/d)\bigr).
+$$
+
+Since $A_{\rm half}(M/d)=\frac14A_{\rm half}(2M/d)+O(M/d)$, the quadratic terms in the paired differences have ratio
+
+$$
+\frac{\frac5{12}-\frac14\frac1{12}}{1-\frac14}=\frac{19}{36},
+$$
+
+This ratio cancels the quadratic term in each pair. The summed error is $O(D\log^2(2D))$, which gives the claimed fraction error after division by $A_D^*$. The subsequences $D=4N+1$ and $D=4N$ tend to $1/12$ and $5/12$, respectively, so no overall limit exists.
+
+[Written source proof and exact integer checks](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7428967984)
+:::
+
+The following exact counts make the three windows visible before taking limits. They use the integer defect test above, and independent enumeration of sums of three squares gives the same rank classification.
+
+| Exact output denominator $D$ | Rank-two points | Total points | Fraction |
+| ---: | ---: | ---: | ---: |
+| 511 | 33,292 | 401,712 | $8323/100428$ |
+| 514 | 164,096 | 311,172 | $41024/77793$ |
+| 516 | 116,080 | 278,644 | $29020/69661$ |
+
+### Dyadic output grids as a sampling comparison
 
 ::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="Rank-two fraction on the exact dyadic output grid" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}
 Fix a rational retention factor $0<r\le1$ and an integer depth $n\ge1$, and write the accumulated retention $r^n=p/q$ as a reduced positive fraction. Let $h=|v_2(q)-v_2(p)|$, where $v_2$ is the two-adic valuation. In the open output ellipse $(X/r^n)^2+Z^2<1$, sample each rational point of least common denominator exactly $2^k$ once. As $k\to\infty$, the fraction with minimum preparation rank two tends to
