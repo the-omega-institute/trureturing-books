@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0400a316c14cdef6b9efd756f2ddab9d91cbbd1e",
-  "pinned_at": "2026-12-05T09:25:17Z",
+  "commit": "4c1e0eeeb18417da7fa1a936b73f6759fecc132c",
+  "pinned_at": "2026-12-05T09:45:34Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -27,7 +27,12 @@
       "kind": "theorem",
       "statement_id": "sha256:a365beeb85e26bb1c7b6ee52d6535048e4a071ee4f0d1e0dfe3e1a3f4a0f81ef",
       "line": 13,
-      "signature": "theorem golden_ratio_spec : Real.goldenRatio = (1 + Real.sqrt 5) / 2 ∧ Real.goldenRatio ^ 2 = Real.goldenRatio + 1 ∧ 1 - Real.goldenRatio = -(1 / Real.goldenRatio)"
+      "signature": "theorem golden_ratio_spec : Real.goldenRatio = (1 + Real.sqrt 5) / 2 ∧ Real.goldenRatio ^ 2 = Real.goldenRatio + 1 ∧ 1 - Real.goldenRatio = -(1 / Real.goldenRatio)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Carrier/Norm.norm": {
       "module": "D5/S0/Carrier/Norm",
@@ -2611,6 +2616,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:8cee3dcb5c08dafe8c22f5a21cc565f23164cf53b6988d2dd3e65cb763fabe9c",
+      "line": 750,
+      "signature": "theorem threeGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeTailThreshold.singular_first_depth_iff",
@@ -2628,7 +2646,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapFixedTail",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanTwoGapFixedTail.twoGapSplitting_fixedTail_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:67488ba0d3e8ce63f417d6887ae9430190be1938499d6afe716a0a0631efd0cc",
+      "statement_id": "sha256:a95fc1794d7708e67e9b085715043e06a1ca8cb6054bc4e44658c0f155c98b32",
       "line": 481,
       "signature": "theorem twoGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
       "axioms": [
