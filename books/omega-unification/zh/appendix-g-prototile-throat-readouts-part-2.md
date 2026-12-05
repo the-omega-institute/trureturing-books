@@ -55,9 +55,3 @@ $$\cos A\cos B\cos(A+B)=\tfrac14[1+\cos(2A)+\cos(2B)+\cos(2A+2B)].$$
 **MODEL · 观察者能否对每次输入都单独提取三钟的相位差？** 在[三地址钟](#mirror-arc-qomega-octarcon-shared-address-resonance)的三个输入相位 $A,B,C$ 上加入一组已知偏移 $(\alpha,\beta,\alpha+\beta)$。观察者按固定概率抽取设置，将不同设置下的三次检测记录合并统计。记 $U=e^{2i\alpha},V=e^{2i\beta}$。积化和差给出，三份可见度的乘积在设置上的平均对所有 $A,B,C$ 都恰为 $\cos(A+B-C)/4$，其充要条件是 $\mathbb EU=\mathbb EV=\mathbb E(UV)=0$。这三个条件分别消去三个不同的傅里叶频率。若地址为 $14,65,910$ 且共用一个纵坐标，则 $A+B-C=0$ 对每一个纵坐标成立。即使只用一个固定纵坐标，在前述等先验三次检测模型下，判断步数奇偶的最佳正确率也恰为 $113/216$。
 
 等概率取 $\alpha=\beta=\pi j/3$，$j=0,1,2$ 即可。最少需要三个设置，因为 $1,U,\overline V$ 是设置概率内积下的三个正交单位向量。相应矩阵每行的模平方和为 $3w_j\le1$，所以只有三个设置时各权重均为 $1/3$，且三个 $U$ 必为单位圆上的正三角形顶点。若所有偏移的正弦与余弦须为有理数，则任意两个 $U$ 的比均在 $\mathbb Q(i)$，其中没有本原三次单位根。此时最少四个设置，独立等概率取 $\alpha,\beta\in\{0,\pi/2\}$ 就能达到。同一项相位差因此既可用三个一般设置提取，也可完全用四个有理四分之一转提取。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7424929083)
-
-<a id="mirror-arc-qomega-natural-clock-aperture"></a>
-
-**模型 · 要看清两条短路径上的零点配对，共同增益要有多大？** 取[离腰部与腰部斜向的路径对](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426928793)，两路累计时延记作 $x=\kappa C_2,\ y=\kappa C_3$，$\delta=x-y>0$。在各次制备中维持同一联合分布，扫描前八对正负高度的复均值 $\mathbb E e^{it(xX-yY)}$。只要 $0<\delta/x\le0.00034$，$256$ 个频率的最小间距就恰为 $d\delta$，其中 $d=2.4083542687675\ldots$ 是这些带号高度的最小间距。同一 $X-Y$ 类内的读数因第二项高度而分开，$X=Y$ 的类达到此下界；不同类的间距由实际零点区间另行核验。
-
-设 $|t|\le H$。若 $H\ge10.2/\delta$，把复均值分别与各频率的共轭指数相乘，再在 $[-H,H]$ 上取平均，得到对角元为一的线性方程组。按频率排序，每行非对角元绝对值之和至多为 $2\sum_{j=1}^{255}(1/j)/(Hd\delta)<1/2$。整个区间的复均值若误差至多为 $\eta$，反演所得每项配对概率误差至多为 $2\eta$。另一方面，在完全同步时已有两份相异、边缘相同的配对律给出相同读数；现在它们在整个区间的读数差至多为 $O(H\delta)$。因而保持反演误差倍率有界所需的增益范围恰为 $\Theta(1/\delta)$。离腰部为 $\Theta(L^{-4})$，腰部斜向为 $\Theta(L^{-6})$。这里的成本是共同增益的可扫描范围。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427387705)
