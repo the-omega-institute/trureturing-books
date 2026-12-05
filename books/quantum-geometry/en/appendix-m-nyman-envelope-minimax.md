@@ -190,9 +190,9 @@ For seventh-order $\Phi_{28}$, two exact algorithms by the same worker recompute
 
 Every failure witness is a synthetic endpoint in the common measurable-selection enclosure, not identified with the actual moment error; first-cutoff failure cannot be extended to every larger cutoff. All earlier groups retain their original midpoints and conclusions. These fixed-space calculations prove neither growing-dimensional density, an independent RH proof, zero simplicity nor Hecke/Dedekind/Artin GRH; the separate frozen classical RH theorem is unused.
 
-## Twenty-nine functions: an exact obstruction for every center {#sec-appm-nyman-k29-minimax-obstruction}
+## Twenty-nine functions: enclosure width, exact obstruction and reciprocal refinement {#sec-appm-nyman-k29-minimax-obstruction}
 
-The preceding first-cutoff failures can still be repaired at larger cutoffs. The obstruction here is stronger: fix this new enclosure, and even a freely chosen center has worst squared error strictly above one. Its optimal value is
+The preceding first-cutoff failures can still be repaired at larger cutoffs. The first-order $\Phi_{29}$ enclosure has a stronger obstruction: fix this enclosure, and even a freely chosen center has worst squared error strictly above one. We first prove its exact optimum, then show how an order-sixty-three reciprocal narrows the error set enough to restore a sufficient cutoff. The first-order optimum is
 
 $$
 \min_{y\in\mathbb R^{28}}\max_{e\in\mathcal B}\mathcal F_y(e)=E_\infty:=b^{\top}A^{-1}b,\qquad5.69524165<E_\infty<5.69541758.
@@ -279,4 +279,107 @@ All $72361$ first-cutoff kernel coefficients are nonnegative, with minimum $2$, 
 
 **Evidence boundary.** Power-basis exact integration and direct rational solves agree with an independent reconstruction using cyclotomic recursion, binomial reciprocal expansion, Newton interpolation, shifted moments and fraction-free positive LDL solves on all $56$ component moments, $269$ power moments, $269$ positive masses and $72361$ first-cutoff kernel entries, with zero linear residuals. An independent $320$-bit Arb replay outwardly encloses every limiting kernel coefficient and energy bound; this interval stage is conditional on explicit inputs, checked separately by the independent large-input reconstruction. Negative lower bounds from a coarser polarization are inconclusive bounds, not negative kernel coefficients. [Derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7695).
 
-This excludes a uniform small-error guarantee for this first-order $\Phi_{29}$ enclosure; these lower bounds leave the actual fixed moment error unclassified. Earlier groups retain their own midpoints and conclusions. The argument does not use the separate frozen RH theorem, refute the Nyman route or establish growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH.
+**Order-sixty-three reciprocal: first-cutoff failure and eventual whole-box control.** Keep the same $S_{29},Q,Z,A_M,A$, replacing only the first-order $\Phi_{29}$ reciprocal by
+
+$$
+\begin{aligned}
+h_{63}^-&=\tfrac1{29}\sum_{j=0}^{63}z^j,\quad h_{63}^+=h_{63}^-+z^{64},\quad H_{63}^{\pm}=H_{28,7}^{\pm}h_{63}^{\pm},\\
+fh_{63}^-&=1-z^{64},\quad fh_{63}^+-1=(f-1)z^{64}\ge0.
+\end{aligned}
+$$
+
+Retain cubic $\Phi_{20},\Phi_{21},\Phi_{22},\Phi_{26}$, order-sixty-three $P_{23}$, first-order $\Phi_{24}$, seventh-order $\Phi_{25}$, fifteenth-order $\Phi_{27}$, seventh-order $\Phi_{28}$, every earlier factor and the original quadrature enclosure. Rebuild $L_{63},U_{63},D_{63},m_{63},b_{63},\widehat q_{63},\omega_{63},\mathcal C_{63},\mathcal B_{63}$ by the formulas above, retaining the full Jacobian $4t^3$. The new $H_{63}^-,H_{63}^+$ degrees are $5009,5278$, the $D_{63},m_{63}$ degrees are $21127$, and component integrands have degree at most $22202$. Recompute all $56$ component moments, $269$ power moments and $269$ positive Bernstein masses; all $28$ midpoint coordinates change. No first-order moment values are reused.
+
+Set $y_M^{63}=\mathsf J_M\widehat q_{63}$, $u=\widehat q_{63}+e$, and define complete squared error by
+
+$$
+\mathcal F_M^{63}(e)=(Ay_M^{63}-u)^{\top}A^{-1}(Ay_M^{63}-u).
+$$
+
+The pointwise enclosure still gives $q-\widehat q_{63}\in\mathcal C_{63}\subseteq\mathcal B_{63}$ and $\pm b_{63}\in\mathcal C_{63}$. Reuse the same-dimensional Gram sandwich at $N=4096$, recomputing the full mixed terms for the new midpoint and endpoints:
+
+| Quantity | Strict interval |
+| --- | --- |
+| $b_{63}^{\top}\mathsf J_{29}b_{63}$ | $(0.94306267,0.94306268)$ |
+| $\mathcal F_{29}^{63}(-b_{63})$ | $(1.01182258,1.01192870)$ |
+| $\mathcal F_{29}^{63}(b_{63})$ | $(0.86148027,0.86174695)$ |
+
+All $72361$ ordered first-cutoff kernel coefficients remain positive, with minimum $2$. The first row equals the complete absolute coefficient cost, but does not control the complete errors in the other rows: the negative synthetic endpoint still exceeds one at the first cutoff. Neither endpoint is identified with actual moment error.
+
+**A complete budget for infinitely many cutoffs.** For this new box define $W_{63}(J)=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_{63,i}\omega_{63,j}$. At $\mathsf J_{512}$ all $72361$ ordered coefficients are also strictly positive, so
+
+$$
+e^{\top}\mathsf J_Me\le e^{\top}\mathsf J_{512}e\le W_{63}(\mathsf J_{512})=b_{63}^{\top}\mathsf J_{512}b_{63}<\alpha:=\frac{1426927}{1562500}
+\quad(M\ge512,\ e\in\mathcal B_{63}).
+$$
+
+Re-enumerate periodic prefixes for all $406$ residue pairs, retaining the finite Abel boundary term until the limit. This gives same-dimensional constants independent of the enclosure:
+
+$$
+\begin{aligned}
+R_{\mathrm{glob}}&=\frac{22792793367916823}{188656254586800}<121,\quad U_\mu=\frac{90894191138057}{14582125958400}<\frac{156}{25},\\
+0\preceq A-A_M&\preceq\frac\mu M+\frac{R_{\mathrm{glob}}}{M(M+1)}I
+\preceq\left(\frac{U_\mu}M+\frac{R_{\mathrm{glob}}}{M(M+1)}\right)I.
+\end{aligned}
+$$
+
+To control every later center at the new midpoint, set
+
+$$
+\begin{aligned}
+B&=\sum_{k=2}^{29}\left(\frac{k-1}{k}\right)^2,\quad L_0=(A_{16384}+(B/16384)I)^{-1},\\
+\mathcal D_0&=\mathsf J_{512}-L_0,\quad c=(\mathsf J_{512}+L_0)\widehat q_{63}/2,\quad
+L_0\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{512}\quad(M\ge512).
+\end{aligned}
+$$
+
+The preceding scalar polarization proof applies to this new midpoint and gives
+
+$$
+\lVert y_M^{63}-c\rVert^2\le\tfrac14\lVert\mathcal D_0\rVert\widehat q_{63}^{\top}\mathcal D_0\widehat q_{63}.
+$$
+
+Outward interval inputs permit the following rational upper bounds, making the center norm budget checkable by two sign-justified squarings:
+
+$$
+\begin{aligned}
+\lVert c\rVert^2&<C:=\frac{31739205361}{10000000000},\quad
+\widehat q_{63}^{\top}\mathcal D_0\widehat q_{63}<\varepsilon:=\frac{3009933}{500000000},\\
+\lVert\mathcal D_0\rVert&\le\max_k\sum_l|\mathcal D_{0,kl}|<R_0:=\frac{450935763}{500000},\quad\nu=\frac{14733}{5000},\\
+s&=\nu^2-C-R_0\varepsilon/4>0,\quad s^2>CR_0\varepsilon,\quad
+\lVert y_M^{63}\rVert<\sqrt C+\tfrac12\sqrt{R_0\varepsilon}<\nu.
+\end{aligned}
+$$
+
+Only nonnegative scalars are squared; no order is inferred by squaring noncommuting matrices. Finally retain the complete error identity
+
+$$
+e^{\top}\mathsf J_Me+(y_M^{63})^{\top}(A-A_M)y_M^{63}-\mathcal F_M^{63}(e)
+=(\widehat q_{63}+e)^{\top}(\mathsf J_M-A^{-1})(\widehat q_{63}+e)\ge0.
+$$
+
+For every integer $M\ge644$ and every $e\in\mathcal B_{63}$, this yields
+
+$$
+\mathcal F_M^{63}(e)<\alpha+\nu^2\left(\frac{156}{25M}+\frac{121}{M(M+1)}\right)
+\le\frac{17305606146827}{17307500000000}<0.99989058<1.
+$$
+
+This scalar majorant decreases with the cutoff; actual-error monotonicity is unnecessary. The independently replayed coarser budget $2769043598051/2769200000000<0.99994353$ also holds at the same cutoff. Integers $30\le M\le643$ remain unclassified; $644$ is a sufficient-budget cutoff, not a minimal actual success cutoff. The same budget exceeding one at $643$ only makes this test inconclusive; it does not prove failure there.
+
+**Why refinement can remove the old all-center obstruction.** The first-order and order-sixty-three groups share $Q=Z\beta$, and reciprocal nesting gives $L\le L_{63}\le U_{63}\le U$. Set $a=L_{63}-L\ge0$, $d=U-U_{63}\ge0$. Then
+
+$$
+\begin{aligned}
+D-D_{63}&=(a+d)/2,\quad m_{63}-m=(a-d)/2,\quad|m_{63}-m|\le D-D_{63},\\
+\delta_i&=\int_0^1 4t^3(m_{63}-m)\beta_i(t^4)\,dt,\quad|\delta_i|\le\omega_i-\omega_{63,i},\quad
+\widehat q_{63}-\widehat q=Z\delta,\\
+\widehat q_{63}+\mathcal B_{63}&\subseteq\widehat q+\mathcal B.
+\end{aligned}
+$$
+
+For the final inclusion, take old-box coefficients $\delta+\eta$ for any new-box coefficients $\eta$. This inclusion of translated uncertainty sets explains how narrowing an enclosure can restore a sufficient cutoff; it does not compare complete errors at changing midpoints. The first-order minimax interval $(5.69524165,5.69541758)$ remains valid only for its original enclosure.
+
+**Evidence boundary for order sixty-three.** Exact power-basis integration and direct rational solves agree exactly with a separate worker's reconstruction by cyclotomic recursion, binomial reciprocals, Newton interpolation, shifted moments and fraction-free positive LDL, without reading the producer's large inputs. All $56$ component moments, $269$ power moments, $269$ positive masses and $72361$ first-cutoff kernel entries match, with zero solve residuals. Independent bounded analytic review passed $4723$ exact assertions; a separate $320$-bit Arb conditional replay rebuilt native Grams, inverses, endpoints and every ordered tail kernel cost, retaining complete mixed terms. Its large-input conditions are checked separately by the independent reconstruction; exact scalar comparisons support the sharper norm and budget above. These are manual mathematical certificates, not Lean/kernel verification. [Order-sixty-three derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7726).
+
+Neither the first-order obstruction nor the order-sixty-three sufficient bound treats synthetic endpoints as lower bounds on actual error. Earlier groups retain their own midpoints and conclusions. The argument does not use the separate frozen RH theorem, refute the Nyman route or establish growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH.
