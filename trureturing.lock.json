@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ce94c9b2e2417ce9e2a8117b0cda36050fecbc31",
-  "pinned_at": "2026-12-04T23:27:53Z",
+  "commit": "192742dad944d3aedffb3e99abd462ef02877479",
+  "pinned_at": "2026-12-05T00:03:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2281,27 +2281,17 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.higher_gap_recurrence",
       "kind": "theorem",
-      "statement_id": "sha256:78f333b06cffa016ef7b1046e44083eb0b88d972397055a3c4513ce46e864f96",
+      "statement_id": "sha256:c5cdf8c1a049317ff986f433ab5d517ab789310d630760f9d2e7e8321fda5e95",
       "line": 789,
-      "signature": "theorem higher_gap_recurrence (m : ℕ) : let J",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem higher_gap_recurrence (m : ℕ) : let J"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.quartic_quintic_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.quartic_quintic_correction",
       "kind": "theorem",
-      "statement_id": "sha256:78f333b06cffa016ef7b1046e44083eb0b88d972397055a3c4513ce46e864f96",
+      "statement_id": "sha256:c5cdf8c1a049317ff986f433ab5d517ab789310d630760f9d2e7e8321fda5e95",
       "line": 811,
-      "signature": "theorem quartic_quintic_correction (m : ℕ) : let J",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem quartic_quintic_correction (m : ℕ) : let J"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
@@ -18441,6 +18431,58 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_frame_counts": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64KleinLoopLifts.fixed_frame_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:82c1fe8f926f36023cb98789fb9a8d9f1950e832c468d132d53a4e8b6e03ab96",
+      "line": 608,
+      "signature": "theorem fixed_frame_counts (classes : Finset Label) : (∀ h : Label, (throatFibre h).card = 12) ∧ frameChoices classes = (∑ h ∈ classes, 12 * (classCounts h).1, ∑ h ∈ classes, 12 * (classCounts h).2.1, ∑ h ∈ classes, 12 * (classCounts h).2.2) ∧ frameChoices Finset.univ = (576, 504, 72)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_throat_counts": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64KleinLoopLifts.fixed_throat_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:82c1fe8f926f36023cb98789fb9a8d9f1950e832c468d132d53a4e8b6e03ab96",
+      "line": 559,
+      "signature": "theorem fixed_throat_counts (x y h : Label) (hh : SameClass (unit x * unit y) (unit h)) : horizontalChoices x y = classCounts h ∧ signedChoices x y = 2 * (classCounts h).2.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64KleinLoopLifts.loop_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:82c1fe8f926f36023cb98789fb9a8d9f1950e832c468d132d53a4e8b6e03ab96",
+      "line": 163,
+      "signature": "theorem loop_iff (negative : Bool) (x y u v : U) : (∀ q : U, loopWord x y u v q = liftSign negative q) ↔ (x * v * x⁻¹ = u⁻¹ ∨ x * v * x⁻¹ = -u⁻¹) ∧ (x * y) * u * (x * y)⁻¹ * u⁻¹ = liftSign negative 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64KleinLoopLifts.loop_sign_invariant",
+      "kind": "theorem",
+      "statement_id": "sha256:82c1fe8f926f36023cb98789fb9a8d9f1950e832c468d132d53a4e8b6e03ab96",
+      "line": 175,
+      "signature": "theorem loop_sign_invariant (e f : Bool) (x y u v q : U) : loopWord (liftSign e x) y (liftSign f u) v q = loopWord x y u v q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_purity": {
       "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
       "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.two_sheet_purity",
@@ -18448,6 +18490,19 @@
       "statement_id": "sha256:fbecaacce5892ed6cfb21b5ca384076e3fd4854e24b7ca20a93741702d6479f4",
       "line": 146,
       "signature": "theorem two_sheet_purity (r : ℚ) (M : State) (k : ℕ) : let N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.two_sheet_reachability",
+      "kind": "theorem",
+      "statement_id": "sha256:fbecaacce5892ed6cfb21b5ca384076e3fd4854e24b7ca20a93741702d6479f4",
+      "line": 327,
+      "signature": "theorem two_sheet_reachability (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ X Z : ℚ, N = output X Z ∧ (if r = 0 then X = 0 ∧ Z^2 ≤ 1 else (X / r^(k+1))^2 + Z^2 ≤ 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
