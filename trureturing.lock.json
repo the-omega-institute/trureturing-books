@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d88b530b95e8551898fe614562c01b31faf13202",
-  "pinned_at": "2026-12-05T06:52:25Z",
+  "commit": "281dd025639ca0c4d886db659f8a951956b07819",
+  "pinned_at": "2026-12-05T07:35:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -35722,38 +35722,41 @@
       "line": 124,
       "signature": "theorem golden_right_half_strip_implies_rh (hRight : forall rho : Complex, riemannZeta rho = 0 -> (1 : Real) / 2 < rho.re -> rho.re < 1 -> False) : RiemannHypothesis"
     },
-    "D5/S3/Weil/ZetaExplicit/LandauLeftVertical.norm_left_vertical_integral": {
-      "module": "D5/S3/Weil/ZetaExplicit/LandauLeftVertical",
-      "name": "D5.S3.Weil.ZetaExplicit.LandauLeftVertical.norm_left_vertical_integral",
+    "D5/S3/Weil/ZetaExplicit/LandauFixed/Cutoff.actual_fixed_phase_tendsto": {
+      "module": "D5/S3/Weil/ZetaExplicit/LandauFixed/Cutoff",
+      "name": "D5.S3.Weil.ZetaExplicit.LandauFixed.Cutoff.actual_fixed_phase_tendsto",
       "kind": "theorem",
-      "statement_id": "sha256:d4dad2a5823c28a0c616a2123871c0c07558f4789a27d3782478c5b101875015",
-      "line": 161,
-      "signature": "theorem norm_left_vertical_integral {x V : ℝ} (hx : 1 < x) (hV : 1 ≤ V) : ‖∫ t in 1..V, (x : ℂ) ^ ((-1 / 4 : ℂ) + t * I) * (-logDeriv riemannZeta ((-1 / 4 : ℂ) + t * I))‖ ≤ let logBase",
+      "statement_id": "sha256:ebe487ffccd8d4d96b5c8d786b6357c0f0fa410ef4428cd999bcd50e9effedcc",
+      "line": 89,
+      "signature": "theorem actual_fixed_phase_tendsto {x : ℝ} (hx : 1 < x) : Tendsto (fun H : ℝ => (∑ j ∈ positiveCutoff riemannHypothesis H, (zeroMult j.val : ℂ) * phase (ordinate j) (Real.log x)) / (H : ℂ)) atTop (𝓝 (-(Vertical.realMangoldt x : ℂ) / (2 * (Real.pi : ℂ) * (Real.sqrt x : ℂ))))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Weil/ZetaExplicit/LandauLeftVertical.norm_left_vertical_integral": {
+      "module": "D5/S3/Weil/ZetaExplicit/LandauLeftVertical",
+      "name": "D5.S3.Weil.ZetaExplicit.LandauLeftVertical.norm_left_vertical_integral",
+      "kind": "theorem",
+      "statement_id": "sha256:3dc8c1c8aef4d14abeb1f331703d23a37722f421451255d2648abc88d74bc649",
+      "line": 161,
+      "signature": "theorem norm_left_vertical_integral {x V : ℝ} (hx : 1 < x) (hV : 1 ≤ V) : ‖∫ t in 1..V, (x : ℂ) ^ ((-1 / 4 : ℂ) + t * I) * (-logDeriv riemannZeta ((-1 / 4 : ℂ) + t * I))‖ ≤ let logBase"
     },
     "D5/S3/Weil/ZetaExplicit/LandauRightVertical.norm_right_vertical_integral": {
       "module": "D5/S3/Weil/ZetaExplicit/LandauRightVertical",
       "name": "D5.S3.Weil.ZetaExplicit.LandauRightVertical.norm_right_vertical_integral",
       "kind": "theorem",
-      "statement_id": "sha256:7d347f16be4ae70e1b2a2b87fed49256e0dc5dbae73a80b25466d39f239acdeb",
+      "statement_id": "sha256:a0769dbe727b3d0dee0d078e49a028e7dc8de58ad21122ef836d3500a08f5a4a",
       "line": 279,
-      "signature": "theorem norm_right_vertical_integral {x V : ℝ} (hx : 1 < x) (hV : 1 < V) : let c",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem norm_right_vertical_integral {x V : ℝ} (hx : 1 < x) (hV : 1 < V) : let c"
     },
     "D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope": {
       "module": "D5/S3/Weil/ZetaExplicit/LandauUniformCutoff",
       "name": "D5.S3.Weil.ZetaExplicit.LandauUniformCutoff.actual_cutoff_landau_envelope",
       "kind": "theorem",
-      "statement_id": "sha256:9c780899125212184ffb4b36258561f0ff193a6290f347dfc54006ba367e06f6",
-      "line": 572,
+      "statement_id": "sha256:67e914f765d707cb33aa8a91c3dbd80dbadb36a370364bd4749fea96f317467f",
+      "line": 541,
       "signature": "theorem actual_cutoff_landau_envelope (rh : RiemannHypothesis) : ∃ C : ℝ, 0 < C ∧ ∀ V t : ℝ, 1 < V → 0 < |t| → ‖∑ j ∈ positiveCutoff rh V, (zeroMult j.val : ℂ) * phase (ordinate j) t‖ ≤ let expFrequency"
     },
     "D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig": {
