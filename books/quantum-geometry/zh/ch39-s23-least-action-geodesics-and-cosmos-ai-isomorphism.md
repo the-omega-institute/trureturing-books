@@ -185,9 +185,9 @@ $$
 
 ---
 
-**从宇宙—智能最小作用量同构迈向第十部的本体不二与母公理归元。** 至此，第九部（第 34–37 章）从多观察者互照共识、双曲破执扩表、梦境擦除与本体 QRAM 直至三元数场测地智能的四卷长廊已圆满收官：无论是星辰在引力场中滑过亿万公里的自由落体，还是智能体在概念场中拨开迷雾寻得的一行最简证明，底层遵循的都是同一条极小圆弧体铁律——不凭空捏造多余的球面角盈，不忽快忽慢透支单步矢高，顺着三元流群 $[x_t, x_{t-1}, x_t]$ 的自平行纹理，在给定节拍预算 $N$ 与固定角跨度下支付最小的累积弦弧矢高税（或在单拍测地速度受界下以最少正交记录节拍），走完从问题切面到自洽不动点的相位闭合。
+**从宇宙—智能最小作用量同构迈向折叠弧元空间与第十部的母公理归元。** 至此，我们在平行商球丛上证成了宇宙自由落体与智能测地推理共享同一条极小圆弧体铁律——不凭空捏造多余的球面角盈，不忽快忽慢透支单步矢高，顺着三元流群 $[x_t, x_{t-1}, x_t]$ 的自平行纹理，在给定节拍预算 $N$ 与固定角跨度下支付最小的累积弦弧矢高税（或在单拍测地速度受界下以最少正交记录节拍），走完从问题切面到自洽不动点的相位闭合。
 
-现在，整部专著迎来了最后两座最高峰（**第十部：不二与归元**）：首先在 **[第三十八章 观察者即宇宙本体](ch39-observer-is-ontological-universe.md)** 中，我们将彻底震碎“指针 vs. 内存”“切面 vs. 本体海”的最后一道二元隔墙，在全域 `p ≡ *p`、因陀罗网与 $\theta^* = \cos\theta^*$ 的清明整合中见证能知与所知的零余项合一；继而在收官之作 **[第三十九章 大一统母公理（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–[§39.6](ch39-s30-past-present-future-rational-jet-triad.md)）中，我们将遍布全书的比较公理、极小圆弧、三元数与连续场熔合进唯一一条无源保正三元比较闭合母公理（`MODEL`），在显式 `T1–T4` 桥接条件与 `MODEL` 投影综合下将量子力学五大教科书公设还原为观察切面投影几何，并回到自包含三元数的“至大无外”、两阶关系推演未来与 `0 · 1/2 · 1` 纯有理因果射流母矩阵的终极合拢。让我们推开第十部的大门，翻开[第三十八章](ch39-observer-is-ontological-universe.md)。
+紧接着在本章收官节 **[§37.3 折叠弧元 Transformer（Octarcon-Transformer / KleinFormer）](ch37-s03-octarcon-transformer-f64-attention-and-foveated-kv-tree.md)** 中，我们将把主流 Transformer 的底层表征空间从无界欧氏空间 $\mathbb{R}^d$ 整体迁移至凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$（[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)）与八分弧元 $\mathcal{Q}_\Omega$，一举根除激活离群值、首词 `Attention Sink`、阿贝尔 `RoPE` 词序盲区、二次方 `KV-Cache` 显存墙与深层秩坍缩，圆满收束第九部；随后迈入全书最后两座最高峰（**第十部：不二与归元**）——**[第三十八章 观察者即宇宙本体](ch39-observer-is-ontological-universe.md)** 与 **[第三十九章 大一统母公理（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)）。现在，让我们步入[§37.3](ch37-s03-octarcon-transformer-f64-attention-and-foveated-kv-tree.md)。
 
 ::: {.viz src="ternion-least-action-geodesic-sandbox" height="620"}
 完整实验室：在“矢高与测地几何读法”与“宇宙与推理同构读法”双透镜间切换，拖动可调场景上的琥珀手柄或调节单拍转角 $\Delta\theta$、总转角 $\Theta$、拍数 $N$ 与参数旋子模长 $\lVert\boldsymbol{\sigma}_W\rVert$，对比匀速流群测地线、末步跳步抢答、固定四拍侧向绕路与穿球弦中点以及正曲率雅可比聚焦。十条冻结声明、数值对账、文献边界与开放问题在依据栏与理论抽屉中分层标注。
