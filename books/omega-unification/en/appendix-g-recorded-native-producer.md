@@ -626,8 +626,8 @@ The argument uses [Phase Production on Fixed Instruction Loops](appendix-g-fixed
 [fixed source version](https://github.com/the-omega-institute/trureturing-books/blob/e9538c35f9cf2365ba8023b5c4bc820452627357/books/omega-unification/en/appendix-g-fixed-loop-phase-production.md) supplies the controlled-projector preparation, radius/argument certificate, and coherent-source boundary. Sections 9.1–9.5 restate the
 complete mathematical interface used here, so no inference depends on unpublished working notes. The used
 [read/write contract, §§34.9.1–34.9.2](https://github.com/the-omega-institute/trureturing-books/blob/e9538c35f9cf2365ba8023b5c4bc820452627357/books/quantum-geometry/en/ch34-s21-perception-action-holonomy.md#L1-L72), is the original file's lines 1–72. The used
-[Hurwitz gates and scalar singlet readout, §38.18.4](https://github.com/the-omega-institute/trureturing-books/blob/e9538c35f9cf2365ba8023b5c4bc820452627357/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L643-L669), are its lines 643–669; the scalar click calculation also appears in the
-[original public mathematical explanation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7271344591). These links preserve source identity; a repository namespace does not establish an institutional affiliation.
+[Hurwitz gates and scalar singlet readout, §38.18.4](https://github.com/the-omega-institute/trureturing-books/blob/e9538c35f9cf2365ba8023b5c4bc820452627357/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L643-L669), are its lines 643–669, including the scalar click calculation used here.
+These links preserve source identity; a repository namespace does not establish an institutional affiliation.
 
 The source read/write contract provides local replacement and distinguishes unread pinching, selected READ, classically selected WRITE, and
 passive frame change. It does not determine an unknown control's off-diagonal coherent extension. The source's scalar singlet result

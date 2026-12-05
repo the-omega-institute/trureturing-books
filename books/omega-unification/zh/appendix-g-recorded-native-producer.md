@@ -685,7 +685,7 @@ $j-1$ 个偶子集位、三个共享八分区位、一个等路线先验位及�
 本论证使用[固定指令环的相位制备](appendix-g-fixed-loop-phase-production.md)，其[固定版本原文](https://github.com/the-omega-institute/trureturing-books/blob/e9538c35f9cf2365ba8023b5c4bc820452627357/books/omega-unification/en/appendix-g-fixed-loop-phase-production.md)给出受控投影制备、模长／辐角证书及相干来源边界。
 第 9.1—9.5 节完整重述这里使用的精确数学接口，论证不依赖未公开工作笔记。
 [读写合同 §34.9.1—34.9.2](https://github.com/the-omega-institute/trureturing-books/blob/e9538c35f9cf2365ba8023b5c4bc820452627357/books/quantum-geometry/en/ch34-s21-perception-action-holonomy.md#L1-L72)的所用范围为原文件第 1—72 行；
-[Hurwitz 门与标量单重态读出 §38.18.4](https://github.com/the-omega-institute/trureturing-books/blob/e9538c35f9cf2365ba8023b5c4bc820452627357/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L643-L669)的所用范围为原文件第 643—669 行，标量点击计算还见[原公开数学说明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7271344591)。
+[Hurwitz 门与标量单重态读出 §38.18.4](https://github.com/the-omega-institute/trureturing-books/blob/e9538c35f9cf2365ba8023b5c4bc820452627357/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L643-L669)的所用范围为原文件第 643—669 行，其中包含这里使用的标量点击计算。
 这些链接保留来源身份；
 仓库命名空间不表示机构隶属。
 
