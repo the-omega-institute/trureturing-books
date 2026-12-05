@@ -843,3 +843,127 @@ D_T\le\frac16\min(r,1-r)^{2m-2}
 $$
 
 ensures that every legal fine history occurs, supporting the partition, alternating and threshold formulas together. Frozen RH supplies the arithmetic input to the existing Landau and discrepancy estimates; support coverage is the additional condition for their finite-height application. The empty word still costs zero. At $r=0,1$, the degenerate supports must be evaluated on their actual legal fibers rather than assigned these full-support lower bounds.
+
+## Midpoint budgets for one prescribed ordered product {#ou-one-zero-axis-midpoint-targets}
+
+`MODEL / ARGUED` TFT motivates reading the central sign of a chosen ordered word rather than every token sign. The [preceding central action](#ou-one-zero-axis-interval-signs) reduces this to one parity target: select the run-tree edges whose runs occur oddly in the target, and let $T$ be their odd-degree boundary, with $|T|=2s$. Let $a\ge b\ge c\ge d$ be its four color counts, including zeros. Retain the [prescribed minimum-arc midpoint model](#ou-one-zero-axis-midpoint-budgets): $0<r<1$, a known coarse word, coherent lifts in one gauge, support containing all legal fine paths, and fixed queries with distance requirement $q=2e+f+1$. The results below are written derivations in this model.
+
+**Target-budget theorem.** Write $M$ for the minimum number of midpoint reads recovering just this ordered product. With all three directions visible, or with only distinct directions $\alpha,\beta$ visible, respectively,
+
+$$
+\boxed{M_{\rm all}=q\max(s,a),\qquad M_{\alpha,\beta}=q\max(t_0,t_1).}
+$$
+
+Here $t_0,t_1$ count terminals in the two fibers of the unique linear map $\lambda:V_4\to\mathbb F_2$ with $\lambda(\alpha)=\lambda(\beta)=1$; the second formula requires actual prefix vertices in both fibers. Optimizing the initial calibration once, with one fixed Hopf pole and closed ambient error balls of radius $\eta\ge0$, gives the exact optimum for nonempty $T$:
+
+$$
+\boxed{M_{\rm opt}(\eta)=
+\begin{cases}
+q\max(s,a),&0\le\eta<\sqrt{2/3},\\
+q\max(a+d,b+c),&\sqrt{2/3}\le\eta<1,\\
+\infty,&\eta\ge1.
+\end{cases}}
+$$
+
+Empty $T$ always costs zero. A prescribed two-direction calibration with no actual vertices in one fiber cannot recover a nonempty target. The geometric error radius determines which directions guarantee classification; $e,f$ still count additional sign flips and marked erasures after classification.
+
+### From ordered occurrences to terminal cuts
+
+Suppose the target takes signed tokens from runs $j_1,\ldots,j_n$ in that order; repeated occurrences use the same unknown run bit $h_j$. Let $\epsilon_j$ be the occurrence count modulo two, and let $P_w^0$ be the known reference product in the target's original order. Centrality gives
+
+$$
+P_w(h)=(-1)^{\tau(h)}P_w^0,\qquad
+\tau(h)=\sum_j\epsilon_jh_j=\sum_{v\in T}\phi(v),\qquad \phi(0)=0.
+$$
+
+The last equality replaces each selected tree edge's $h_j$ by its endpoint potentials; even incidences cancel, leaving the odd-degree boundary. It also shows that $|T|$ is even. Tree differentiation is bijective after fixing the root potential, so the nonroot terminal coefficients are unique, and evenness fixes the root coefficient. Conversely, every even vertex set is the boundary of a unique edge set: both spaces have dimension $k$, and the boundary map has zero kernel since every nonempty forest has an odd-degree leaf. Recovering $\tau$ and multiplying by $P_w^0$ restores the product with every reference factor in its original order.
+
+Call a cut $U$ legal when its tree-edge derivative $\partial_{\mathcal T}U$ belongs to $S_C+S_C$, taking its complement to exclude the root when necessary. A fixed query multigraph $G$ recovers the target exactly when
+
+$$
+|\partial_GU|\ge q\quad\text{for every legal cut }U\text{ with }|U\cap T|\text{ odd}.
+$$
+
+Indeed, the query crossing count is the two histories' answer distance, and odd terminal intersection means different targets; evenness makes complementation harmless. At distance at most $2e+f$, erase at most $f$ differing positions and split the remaining differences into at most $e$ flips on each side to obtain a common record. Conversely, two legal explanations of one record differ in at most $2e+f$ positions. Thus every compatible explanation must have the same target; all run bits need not be recovered.
+
+### Matchings and two-edge paths in the multipartite host
+
+The preceding section proves that every vertex singleton cut is legal, using the complement for the root. Every terminal therefore needs degree at least $q$. Summing over all terminals counts each edge at most twice, giving $|E|\ge qs$; summing over the largest terminal color class counts each edge at most once, giving $|E|\ge qa$. This applies to any permitted complete multipartite host with at least two nonempty color classes.
+
+If every terminal color count is at most $s$, arrange the $2s$ terminals in contiguous color blocks and pair position $i$ with $i+s$, $1\le i\le s$. A block of length at most $s$ cannot contain two positions at distance $s$, so these $s$ edges are permitted. If a dominant color has $a>s$ terminals, pair every minority terminal with a distinct dominant terminal, using $2s-a$ edges. Pair the remaining $2a-2s$ dominant terminals through one fixed host vertex of another color, using two edges per pair. This vertex may itself be a terminal: its internal incidences cancel in pairs. The total is $(2s-a)+(2a-2s)=a$ edges, still with boundary exactly $T$.
+
+Repeat every constructed edge $q$ times. At least $2e+1$ unerased answers remain, at most $e$ wrong, so majority decodes each edge sign. Their sum gives $\tau$, proving the upper bound $q\max(s,a)$. Every edge is an interval between two actual cuts; consecutive edges of a path need not follow time order. In the unrestricted abstract interval benchmark, arbitrary terminal pairs are available, so the exact cost is $qs$.
+
+With only $\alpha,\beta$ visible, the permitted color differences are exactly the two nonzero classes where $\lambda$ equals $1$. The host is therefore complete bipartite between its fibers, and the preceding result becomes $q\max(t_0,t_1)$. If one actual side is empty, a terminal on the other side is isolated; its legal singleton cut changes the target without changing any answer, proving impossibility.
+
+### Strict visibility thresholds and optimal calibration
+
+Let $n$ be the calibrated initial unit direction. Unsigned coordinate rotations only change coordinate signs, so the coarse word tracks $n$ at every cut and preserves each $n_x^2$. The preceding candidate midpoints have separation $2\sqrt{1-n_x^2}$, so coordinate direction $x$ is visible exactly when
+
+$$
+n_x^2<1-\eta^2.
+$$
+
+At equality the closed error balls already intersect, preventing guaranteed classification. Each invisible query admits a fixed report valid for both signs: the candidates' Euclidean midpoint. Its position is determined by the coarse word and calibration, independently of the unknown history, so retaining raw analog reports cannot improve worst-case exact decoding.
+
+For $\eta<\sqrt{2/3}$, a body diagonal makes all three directions visible; every host with fewer directions is a subgraph, proving the first optimum. For $\eta\ge\sqrt{2/3}$, three visible directions would require all three coordinate squares to be strictly below $1-\eta^2\le1/3$, contradicting their sum $1$. For $\eta<1$, however, alignment on the omitted axis makes the other two visible. The three omitted-axis choices give the three partitions of four colors into pairs. The smallest maximum side count is $\max(a+d,b+c)$: the other two partitions have maximum at least $a+c$, whereas $a+d,b+c\le a+c$.
+
+If an optimal split has no actual colors on one side, all actual colors lie among the other side's two colors. The root and first new vertex ensure at least two actual colors; another split separates them. There are then at most two terminal colors and the optimum remains $a$. A zero- or one-direction host is contained in some two-direction host and cannot improve the optimum. At $\eta\ge1$ no direction is visible, and every nonempty $T$ has a target-changing terminal singleton witness, proving impossibility.
+
+This geometric threshold increases a nonempty target's budget by at most $4/3$. Put $F=\max(s,a)$ and $B=\max(a+d,b+c)$. Since $B\ge a$ and $2B\ge a+b+c+d=2s$, we have $F\le B$. If $a\ge s$, then $a\ge b+c+d$, so $B=a+d$ and $3d\le b+c+d\le a$, giving $B\le4F/3$. If $a\le s$, the inequality $a\le b+c+d$ gives $a+d\le b+c+2d\le2(b+c)$, while $b+c\le2(a+d)$. The two sides sum to $2s$, so their maximum is at most $4s/3$.
+
+For six runs $(i,j,k,i,j,k)$, all of length two, the tree is a star; taking one token from every run gives terminal counts $(2,2,2,0)$ and budgets $3q,4q$, attaining equality.
+
+### Exact identifiability with one visible direction
+
+With only direction $\beta$ visible, the host consists of complete bipartite graphs between the two colors in each coset of $\operatorname{span}(\beta)$; vertices lacking the opposing color are isolated. An isolated terminal makes recovery impossible. If each component $K$ has even terminal count, write $t_{K,0},t_{K,1}$ for its two side counts. The exact budget is
+
+$$
+M_\beta=q\sum_K\max(t_{K,0},t_{K,1}).
+$$
+
+For the lower bound sum terminal degrees on each side of each component, then sum over components. The matching and two-edge-path construction within each component supplies the upper bound. Isolated nonterminals require no queries. If no terminal is isolated and the component counts are not all even, exactly two nontrivial components have odd counts, requiring all four colors.
+
+**One-direction criterion.** In this two-odd-component case, the target is identifiable exactly when the run labels contain a consecutive triple $(a,\beta,a)$ with $a\ne\beta$. Indeed, apart from zero, the full host's kernel has just the cut consisting of one whole coset, unique up to complement. Its potential is a nonzero linear function of color with kernel $\operatorname{span}(\beta)$, so its tree derivative is $D_j=\mathbf1_{\{c_j\ne\beta\}}$. It changes the target because each component has odd terminal count.
+
+By the [order-convex characterization of legal differences](#ou-one-zero-axis-per-word-budgets), this kernel difference is legal exactly when its support is order-convex. Arrows along the directed path align at an internal run exactly when its two neighboring labels agree, so directed chains extend precisely along alternating two-label intervals. If the support is not convex, a chain between non-$\beta$ endpoints omits an intermediate $\beta$; that alternating chain contains $(a,\beta,a)$. Conversely, such a triple is itself a three-element chain with its middle omitted. Thus absence of the triple supplies indistinguishable legal witnesses with opposite targets. Its presence makes the only nonzero kernel difference illegal, so the full host distinguishes all legal histories. Repeating all available edges $q$ times then recovers the target.
+
+The general exact noisy budget in this odd-component case is an integer cut optimization, and need not equal $q$ times the noiseless budget. With $E_\beta$ the set of available simple edges,
+
+$$
+M_\beta=\min_{m_e\in\mathbb Z_{\ge0}}\left\{\sum_{e\in E_\beta}m_e:
+\sum_{e\in\partial_{E_\beta}U}m_e\ge q\ \text{for every legal }U\text{ with }|U\cap T|\text{ odd}\right\}.
+$$
+
+This is the necessary and sufficient target-distance condition with edge multiplicities, proving both directions, with value $\infty$ if infeasible. Zero visible directions cannot read a nonconstant target; every nonempty $T$ is nonconstant on full legal support.
+
+### Sharp nonlinear examples with sparse visibility
+
+Take $c=(i,j,k,j,i)$ with all lengths even. The prefix tree is a star and the creation-vertex colors are $(0,i,j,k,j,i)$. With only $k$ visible, the host is edge $(0,3)$ and the four-cycle in cyclic order $1,2,5,4$. The target $\tau=h_1+h_2+h_5$ has terminals $\{0,1,2,5\}$. The only three-element directed chain is runs $2,3,4$, so a difference $x$ is legal exactly when it avoids $x_2=x_4=1,x_3=0$.
+
+The root singleton cut has all-one derivative, is legal and changes the target, forcing at least $q$ copies of $(0,3)$. These guarantee the distance for every difference with $x_3=1$. At $x_3=0$, the legal target-changing potential supports on the cycle are exactly
+
+$$
+\{1\},\ \{2\},\ \{5\},\ \{1,2,5\},\ \{1,4\},\ \{5,4\}.
+$$
+
+The first three cuts and the complement of the fourth force every cycle vertex to have degree at least $q$, hence total cycle multiplicity at least $2q$. The last two adjacent-pair cuts cross the opposite-edge pairs $\{12,54\}$ and $\{25,41\}$; their complements give the same crossing conditions. These six crossing sets are exactly all two-element subsets of the four cycle edges. For even $q$, weight $q/2$ on every edge attains the bound. For odd $q$, total weight $2q$ would force every degree to be $q$, with alternating edge weights $u,q-u,u,q-u$. The opposite-edge sums are $2u,2(q-u)$, at least one below $q$. One weight $\lfloor q/2\rfloor$ and three weights $\lceil q/2\rceil$ make every pair sum at least $q$, proving the exact total budget $3q+(q\bmod2)$. In particular, the noiseless budget is four, whereas even $q$ requires just $3q$.
+
+Terminal color counts do not even determine the noiseless budget for two odd components. Take $c=(i,j,i,j)$, lengths $(1,2,1,1)$ and only $j$ visible. The colors are $(0,i,k,0,j)$; call the available edges $A=04,B=12,C=34$. The prefix potentials give $A=h_1+h_3+h_4$, $B=h_2$, $C=h_4$.
+
+The inverse table forbids $(h_1,h_2)=(1,1)$, $(h_2,h_3)=(0,0)$ and $(h_3,h_4)=(1,1)$. Splitting on $h_2=0,1$ gives exactly these legal states:
+
+$$
+\begin{array}{c|ccccc}
+h&0100&0010&1010&0110&0101\\ \hline
+ABC&010&100&000&110&111
+\end{array}
+$$
+
+The targets $h_1,h_3$ each have one terminal of color $0$ and one of color $i$. In the table, $h_1=1$ exactly when $AB=00$; the state pairs $(0010,1010)$ and $(0100,1010)$ differ only on $A$ and $B$, respectively, with opposite targets, proving exact budget $2q$. For $h_3$, the pairs $(0100,0110)$, $(0100,1010)$ and $(0110,0101)$ differ only on $A,B,C$, respectively, and change the target. Each edge needs $q$ copies, and repeating all three suffices, proving exact budget $3q$. These are explicit legal witnesses and decoding arguments.
+
+### TFT scope and finite-height witnesses
+
+Here each occurrence uses its run's bit, whereas TFT fixes the lift sign of each indexed token. Both use occurrence parity and a reference product in the original order. The six permutations of three indexed tokens still give one invariant central row; whether a chosen target is fixed depends on that row on the actual legal fiber. The coordinate calibration and order-convex constraints here imply neither TFT's generic full-fiber converse nor an experimentally realized device.
+
+Every upper bound remains valid on support subsets. The lower bounds for full visibility, two directions and even components need one legal history pair per terminal singleton cut, at most $2|T|$ witness histories. Arbitrary impossibility and nonlinear lower bounds require their corresponding cut witnesses to occur. If $\lambda>0$ is the smallest selected cylinder length, the preceding $D_T\le\lambda$, including equality, transfers these lower bounds; alternatively use the existing full-support condition $D_T\le\frac16\min(r,1-r)^{2m-2}$. Frozen RH and Landau supply only this support transfer, changing neither the strict geometric endpoints nor the target identity; degenerate $r=0,1$ still require their actual supports.
