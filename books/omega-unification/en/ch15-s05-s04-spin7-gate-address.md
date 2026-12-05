@@ -475,6 +475,58 @@ The full-support value ten has the following direct construction. With the pair 
 
 There is a direct lower bound at $S_{17}$. Among the four words with $x_0=1$, all four values of $(u,v)$ occur. The word $101$ also has its complementary address in the support, with free bits $010$. In a strategy of depth $L$, pad to depth $L$ and follow the truthful path for $101$ for its first $L-2$ queries. Each distinct alternative must disagree on at least three of these replies. Otherwise let that alternative give the truthful last two replies. The center $101$ can copy those replies using at most two flips, leaving both labels possible at the same leaf. The complementary address therefore requires three calibrated reads in the prefix. With $x_0=1$ fixed, the three other values of $(u,v)$ differ from the center on the three two-element subsets of the pair forms. If the form counts are $a,b,c$, this forces $a+b,a+c,b+c\ge3$ and hence $a+b+c\ge5$. The prefix has length at least eight, so $L\ge10$.
 
+### Which four-coordinate supports need a third batch {#ou-spin-coordinate-four-support-profiles}
+
+Keep the same four queries and two shared flips. Write the address as $(\alpha,u,v)=(x_0,x_0+x_1,x_0+x_2)$, so a query reads one of $\alpha,u,v,u+v$. For a known nonempty support $S$, classify each of the four pair addresses $(u,v)$ according to whether it occurs with neither calibrated value, only zero, only one, or both. Let $(E,N_0,N_1,D)$ count these four types and order the calibrated values so that $N_0\ge N_1$. Put $M=|S|=N_0+N_1+2D$ and $a=D+N_0$, the size of the larger calibrated layer. The exact classification is: two batches cost one more query than fully adaptive feedback if and only if $a=3$ and $D>0$. In every such case three batches are necessary and sufficient to attain the adaptive optimum. All other supports attain it in at most two batches. This is a written argument with a finite evaluation of the recurrences below, not formalized in this book.
+
+**A complete symmetry reduction.** Every permutation of the four pair addresses is an affine bijection of $\mathbb F_2^2$, since $|\operatorname{AGL}(2,2)|=4\cdot6=24$ and its action is faithful. This change of coordinates permutes the three nonconstant linear parity queries up to specified bit complements. Exchanging the calibrated values also just complements known replies. Such operations preserve flips, retries, and all batch budgets. Any two supports with the same profile are related by these operations. The nonempty representatives are therefore the 21 profiles in the table. To generate each representative, assign the four types in the stated order to $(u,v)=(0,0),(0,1),(1,0),(1,1)$, using the corresponding count of each type.
+
+Let $F$ be the optimum with a single fixed list, $J$ the optimum with at most two batches, $H$ the fully adaptive optimum, and $K$ the fewest nonempty batches needed to attain $H$ in the worst case. A nonempty batch schedules at least one query; its entire list is fixed before any of its binary replies are used to choose the next list. Empty lists do not count as batches. In this notation the one-query penalty is exactly
+
+$$
+J-H=\begin{cases}1,&a=3\text{ and }D>0,\\0,&\text{otherwise}.\end{cases}
+$$
+
+The table uses no erasures. For nonsingleton supports, $f$ marked erasures change $F,J,H$ by an additive $f$ and preserve $K$ under the same-query retry convention: retry an erased query until a binary answer is retained, without advancing its scheduled list. These attempts remain in the same batch; binary replies cannot change queries within it. Erasing the first $f$ attempts leaves a binary strategy with at most the original number of batches, giving the lower bounds; retries give the upper bounds. A singleton needs no attempts and keeps all four entries zero. The fixed-list column has a direct distance proof below; the adaptive and batch columns are exact finite evaluations of the proved recurrences.
+
+| $(E,N_0,N_1,D)$ | $F$ | $J$ | $H$ | $K$ |
+| :---: | ---: | ---: | ---: | ---: |
+| $(0,0,0,4)$ | 13 | 10 | 10 | 2 |
+| $(0,1,0,3)$ | 13 | 10 | 10 | 2 |
+| $(0,1,1,2)$ | 13 | 10 | 9 | 3 |
+| $(0,2,0,2)$ | 13 | 10 | 10 | 2 |
+| $(0,2,1,1)$ | 13 | 10 | 9 | 3 |
+| $(0,2,2,0)$ | 8 | 8 | 8 | 1 |
+| $(0,3,0,1)$ | 13 | 10 | 10 | 2 |
+| $(0,3,1,0)$ | 8 | 8 | 8 | 1 |
+| $(0,4,0,0)$ | 8 | 8 | 8 | 1 |
+| $(1,0,0,3)$ | 13 | 10 | 9 | 3 |
+| $(1,1,0,2)$ | 13 | 10 | 9 | 3 |
+| $(1,1,1,1)$ | 10 | 8 | 8 | 2 |
+| $(1,2,0,1)$ | 13 | 9 | 8 | 3 |
+| $(1,2,1,0)$ | 8 | 8 | 8 | 1 |
+| $(1,3,0,0)$ | 8 | 8 | 8 | 1 |
+| $(2,0,0,2)$ | 10 | 8 | 8 | 2 |
+| $(2,1,0,1)$ | 10 | 8 | 8 | 2 |
+| $(2,1,1,0)$ | 5 | 5 | 5 | 1 |
+| $(2,2,0,0)$ | 5 | 5 | 5 | 1 |
+| $(3,0,0,1)$ | 5 | 5 | 5 | 1 |
+| $(3,1,0,0)$ | 0 | 0 | 0 | 0 |
+
+**Reproducing the batch counts.** For $H$, use the adaptive predicate $A_L(b)$ from the preceding subsection. For the batched optima, let $B_{k,L}(b)$ mean feasibility with remaining flip budgets $b_x\in\{-1,0,1,2\}$, at most $L$ further queries and at most $k$ nonempty batches. It is true when at most one label remains. On every other state it is false if $k=0$ or $L=0$. Otherwise enumerate $m=1,\ldots,L$ and four-part query multiplicities of sum $m$, with a fixed ordering within each list. Let $w_x$ be the prediction for that list, and enumerate each reply word $y$ with $d_H(y,w_x)\le b_x$ for at least one candidate. Set
+
+$$
+b_x^{(y)}=\max\{-1,b_x-d_H(y,w_x)\}.
+$$
+
+Then $B_{k,L}(b)$ is true exactly when some first list has $B_{k-1,L-m}(b^{(y)})$ true for every such $y$. Induction on $k$ proves the recurrence: a strategy fixes its whole first list, and can choose each remaining substrategy after its complete reply word; conversely passing substrategies attach to that list. The remaining budgets retain all relevant discrepancies. Ordering causes no loss because a permutation of a list permutes all reply words and preserves distances. For $k=1$, feasibility is equivalently the existence of a list of length $L$ whose predictions for all live $x\ne z$ have distance at least $b_x+b_z+1$, by the disjoint-ball argument in the preceding subsection; shorter lists can be padded. At the initial state, on $S$ set $b_x=2$ and use $-1$ elsewhere; test $L=0,\ldots,13$: the first successes of $B_{1,L}$, $B_{2,L}$ and $A_L$ give $F,J,H$. At length $H$, the first successful $k=0,1,2,3$ gives $K$. The bound 13 suffices because five calibrated reads and pair-form multiplicities $3,3,2$ distinguish the full support with distance at least five.
+
+**Why the fixed-list column is exact.** A singleton has $F=0$; for two labels, five repetitions of a separating query attain the preceding lower bound five. For $M\ge3$, the fixed-list column follows directly from minimum distance five. If $D=0$, three different addresses require pairwise answer distances at least five. Each bit position contributes at most two to the sum of the distances on any three words, giving a lower bound of eight. Ask the pair forms with multiplicities $3,3,2$ to attain it on all distinct pair addresses. If $D>0$, five calibrated reads are necessary to distinguish a doubled pair address. When $a\ge3$, the three pairwise differences of any three pair addresses in one calibrated layer give all three nonzero directions. The three two-form sums of pair-query counts are at least five, so at least eight pair reads are necessary. Five calibrated reads together with the same $3,3,2$ pair counts attain $F=13$. When $a=2$, some calibrated layer contains two labels, so at least five pair reads are necessary. There are at most two within-layer differences. One nonzero pair form takes value one on both if they are distinct, since the two nonzero differences then form a basis. If there is only one difference, choose any pair form that separates it. Repeating this form five times and the calibrated read five times attains $F=10$.
+
+**The minimal separating supports.** The five profiles with $a=3$ and $D>0$ have $J-H=1$ and $K=3$. Equivalently, these are $(1,2,0,1)$ and the profiles with $M\in\{5,6\}$ and $a\le3$. The four-label profile consists of one doubled pair address and two other pair addresses with the same calibrated value. It is the only minimal profile under inclusion: no support of at most three labels separates the optima, as the table shows. Indeed, any separating support of size five or six contains a layer of size three and a doubled pair address in that layer. Take the three labels of the layer and the other label of the doubled pair address. The number of minimal supports is $4\cdot3\cdot2=24$. Each profile represents $4!/(E!N_0!N_1!D!)$ supports, doubled when $N_0>N_1$. For the five separating rows in table order this gives $12+24+4+24+24=88$ among the $2^8-1=255$ nonempty supports.
+
+At the [eighth zero of the preceding catalogue](#ou-spin-coordinate-four-zero-prefix), the words $111,110,101,010$, first appearing at indices $1,4,5,8$, already form this minimal support. The first three share $x_0=1$, and $010$ is the other label at the pair address of $101$. Thus a subcollection of four actual addresses already exhibits an $8$ versus $9$ budget, while the complete prefix at that height exhibits $9$ versus $10$.
+
 ### A fixed odd parity can serve as the calibrated bit {#ou-spin-coordinate-fixed-odd-parity}
 
 Replace the fixed coordinate read by a separately supplied read of a known fixed binary function $\alpha(x)$, still counting one query per attempt and sharing the same $e,f$ budgets. The general bounds, asymptotic law and both exact two-flip values above need only that $\alpha$ separates every complementary pair: $\alpha(x+\mathbf1)=1-\alpha(x)$. The virtual path can prescribe either bit and select its matched representatives by $\alpha$. For the odd-tail upper bound, omit any one coordinate; a complementary pair of tails extends by the even-weight condition to precisely two complementary full addresses. The decoded value of $\alpha(x)$ selects one. The cubic-graph constructions already recover the pair class of the full address before selecting the representative.

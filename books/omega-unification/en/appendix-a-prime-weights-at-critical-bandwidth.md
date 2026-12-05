@@ -106,6 +106,51 @@ The biases reverse order by size between $H=512$ and $1024$.
 
 [Main result in Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-pair-signed-tail)
 
+::: {.proposition #prop-ou-poisson-tail-prime-cube title="Poisson tail Gram matrices and the six-prime cube" status="written-proof" proof="pf-ou-poisson-tail-prime-cube" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436040105" request="https://github.com/the-omega-institute/trureturing-requests/issues/1597"}
+Fix a width $a>0$. The full Poisson law assigns weight proportional to $(a^2+\gamma^2)^{-1}$ to the signed ordinates of the actual $\zeta$ zeros, counted with multiplicity. Condition this law on $|\gamma|>H$ and write $F_H(s)=\mathbb E[\cos(s\gamma)\mid |\gamma|>H]$. For any fixed grid of distinct real times $t_1,\ldots,t_d$, let $K_H(i,j)=F_H(t_i-t_j)$. Put $L_H=\log(H/(2\pi))+1$, $B_{ii}=0$, and $B_{ij}=b(t_i-t_j)$ for $i\ne j$, where $b(s)=\Lambda(e^{|s|})e^{-|s|/2}$ and $\Lambda$ vanishes outside the integer prime powers. Then in operator norm,
+
+$$
+K_H=I-\frac{B}{L_H}+O(H^{-1}) .
+$$
+
+On a fixed grid the error is uniform over every bounded range $0<a\le A$. The Gram matrix of the original full Poisson law on the same grid is strictly positive definite.
+
+Choose $(p_1,\ldots,p_6)=(2,3,5,7,11,13)$ and take as the $64$ time addresses the logarithms $t_S=\log\prod_{i\in S}p_i$ of the squarefree subset products, including $0$ for the empty subset. The nonzero entries of the limit $B=\lim_{H\to\infty}L_H(I-K_H)$ lie exactly on the $192$ undirected edges of the six-dimensional Boolean cube. Its Walsh eigenvalues are $\lambda_\epsilon=\sum_{i=1}^6\epsilon_i(\log p_i)/\sqrt{p_i}$ for $\epsilon\in\{-1,1\}^6$. Their minimum spacing $\Delta$ satisfies the strict bounds
+
+$$
+0.0064602246089990<\Delta<0.0064602246089991 .
+$$
+:::
+
+::: {.proof #pf-ou-poisson-tail-prime-cube}
+Use the classical RH input from this section to write the zeros as $\rho=1/2+i\gamma$. Pairing positive and negative ordinates doubles each cosine contribution, so the factor $2$ cancels in the normalized mean over the positive ordinates. [Classical Riemann hypothesis](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+For a fixed nonzero lag $s$, the fixed-frequency Landau tail formula above gives the main density $-b(s)/(2\pi)$. At zero lag, the Riemann–von Mangoldt count gives the main density $\log(u/(2\pi))/(2\pi)$. Write $M_s$ for the cosine sum over the positive tail weighted by $w(u)=(a^2+u^2)^{-1}$, so $M_0$ is the unnormalized tail mass. Bound the two right-closed prefix remainders by $C_s\log(2u)$ and $C_0\log(2u)$ for all $u\ge H$. For $H\ge 2\pi$, partial summation gives an endpoint term and an integral term. Using $w(u)\le u^{-2}$ and $|w'(u)|\le 2u^{-3}$, their combined absolute value is at most $C_jD_H$ for $j=s,0$, where $D_H=(2\log(2H)+1/2)/H^2$.
+
+In the two main-density integrals replace $w(u)$ by $u^{-2}$, using $0\le u^{-2}-w(u)\le a^2u^{-4}$ to bound the error. With $h=L_H/(2\pi H)$, the difference of $M_s$ from $-b(s)/(2\pi H)$ is bounded by $E_s$, and the difference of $M_0$ from $h$ is bounded by $E_0$, where
+
+$$
+\begin{aligned}
+E_s &= C_sD_H+\frac{b(s)a^2}{6\pi H^3},\\
+E_0 &= C_0D_H+\frac{a^2}{2\pi H^3}
+       \left(\frac{\log(H/(2\pi))}{3}+\frac19\right).
+\end{aligned}
+$$
+
+If $E_0<h$, the quotient $F_H(s)=M_s/M_0$ gives
+
+$$
+\left|F_H(s)+\frac{b(s)}{L_H}\right|
+\le r_s:=\frac{E_s+(b(s)/L_H)E_0}{h-E_0}.
+$$
+
+For each fixed lag, $r_s=O(H^{-1})$, uniformly for $0<a\le A$ by bounding the errors with $A$. The diagonal is exactly $1$. The maximum absolute row sum of the symmetric remainder is at most $(d-1)\max_s r_s$, with the maximum over the grid's nonzero lags. This bounds the operator norm, and the single-point case follows directly. The full Gram is an average of outer products of phase vectors, so its quadratic form dominates the positive tail probability times the quadratic form of $K_H$. Since $K_H\to I$, the least eigenvalue of $K_H$ is at least $1/2$ for all sufficiently large $H$. This proves strict positive definiteness of the full Gram.
+
+By unique factorization the ratio of the larger address product to the smaller is an integer prime power exactly when the subsets differ by one prime $p_i$, in which case the ratio is $p_i$. Thus $B=\sum_{i=1}^6[(\log p_i)/\sqrt{p_i}]X_i$, where $X_i$ flips bit $i$. Each bit contributes $32$ undirected edges. The normalized Walsh vector $S\mapsto 2^{-3}\prod_{i\in S}\epsilon_i$ has eigenvalue $\epsilon_i$ under $X_i$. Distinct Walsh vectors are orthogonal by summing over a bit on which their signs differ. They form an orthonormal basis and give the stated limiting spectrum. To enclose each $\log p$, take $140$ terms of the inverse hyperbolic tangent series and bound its remainder by a geometric tail. Enclose $\sqrt p$ by integer square roots. The rational replay sorts the intervals of the signed sums, verifies that they are disjoint, and subtracts adjacent intervals to certify the strict enclosure for the minimum spacing. [Source proof, full remainder constants, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436040105)
+
+At a height $H\ge2\pi$ where the prefix bounds hold and $E_0<h$, suppose $63 L_H\max_s r_s<\Delta/2$. Then Weyl's perturbation bound places each ordered eigenvalue of $L_H(I-K_H)$ within $63 L_H\max_s r_s$ of the corresponding eigenvalue of $B$, so the finite-height eigenvalue intervals are disjoint. The certified lower endpoint for $\Delta$ can serve in this sufficient condition.
+:::
+
 ## Four Gaussian readings at a fixed latitude {#ou-four-gaussian-latitude-inverse}
 
 On the fixed latitude, take a sufficiently small known heat scale $s$, a common cutoff $T\ge4/s$ and the specified drift and background bounds. The four Gaussian spectral readings then control the signed coordinate to within a constant times the reading error. Endpoints related by reflection in the transverse coordinate give the same ideal readings at matched drift and background. [Stability estimate for the four heat readings](appendix-f-finite-cap-heat-traces.md#ou-heat-four-gaussian-latitude)
