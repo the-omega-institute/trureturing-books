@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "89c4cf3c17d1534c4feba7caaeedc63b9e83877d",
-  "pinned_at": "2026-12-05T01:47:27Z",
+  "pinned_at": "2026-12-05T02:18:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -16618,6 +16618,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.card_objects_mod_three": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantSlotSymmetry.card_objects_mod_three",
+      "kind": "theorem",
+      "statement_id": "sha256:e825f73c839b513b93058c9197b8a150dfcb0a469d8ef90c73f9249c34d7306f",
+      "line": 71,
+      "signature": "theorem card_objects_mod_three (I Y : Type*) [Fintype Y] (s : Function.End Y) (e : (I → Digit) ≃ (Y × Y)) (he : ∀ w, e (fun i => rotate (w i)) = Prod.map s s (e w)) : Fintype.card Y ≡ 1 [MOD 3]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.evenEncoder_natural": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantSlotSymmetry.evenEncoder_natural",
+      "kind": "theorem",
+      "statement_id": "sha256:e825f73c839b513b93058c9197b8a150dfcb0a469d8ef90c73f9249c34d7306f",
+      "line": 53,
+      "signature": "theorem evenEncoder_natural (I : Type*) (g : Equiv.Perm (Fin 3)) (w : I → Digit × Digit) : evenEncoder I (fun i => Prod.map (Option.map g) (Option.map g) (w i)) = actSlot (fun v i => Option.map g (v i)) (reverses g) (evenEncoder I w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.literal_transpose_obstruction": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantSlotSymmetry.literal_transpose_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:e825f73c839b513b93058c9197b8a150dfcb0a469d8ef90c73f9249c34d7306f",
+      "line": 106,
+      "signature": "theorem literal_transpose_obstruction (I Y : Type*) [Nonempty I] (e : (I → Digit) ≃ (Y × Y)) (s : Y → Y) (b : Bool) (mirror : ∀ w, e (fun i => reflect (w i)) = (e w).swap) : ¬ ∀ w, e (fun i => rotate (w i)) = actSlot s b (e w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/OctantThirdCornerOverlap.every_budget": {
       "module": "D5/S3/Geometry/UnitQuaternions/OctantThirdCornerOverlap",
       "name": "D5.S3.Geometry.UnitQuaternions.OctantThirdCornerOverlap.every_budget",
@@ -26393,6 +26432,19 @@
       "line": 32,
       "signature": "theorem nonselective_recording_marginal {System Outcome : Type*} [Fintype System] [DecidableEq System] [Fintype Outcome] [DecidableEq Outcome] (projector : Outcome -> Matrix System System ℂ) (projectorSelfAdjoint : forall a, Matrix.conjTranspose (projector a) = projector a) (projectorOrthogonal : forall a b, projector a * projector b = if a = b then projector a else 0) (projectorComplete : ∑ a, projector a = 1) (rho : Matrix System System ℂ) : let recording : Matrix (System × Outcome) System ℂ"
     },
+    "D5/S3/Quantum/Decoherence/PechukasAssignment.positive_consistent_assignment_iff_product": {
+      "module": "D5/S3/Quantum/Decoherence/PechukasAssignment",
+      "name": "D5.S3.Quantum.Decoherence.PechukasAssignment.positive_consistent_assignment_iff_product",
+      "kind": "theorem",
+      "statement_id": "sha256:3f31ed2c820850e03ad6af9407f2f0535d702c7caafc587bc9aaa33ce1144df9",
+      "line": 135,
+      "signature": "theorem positive_consistent_assignment_iff_product [Nonempty S] (F : Matrix S S ℂ →ₗ[ℂ] Matrix (S × E) (S × E) ℂ) : (∀ ρ, ρ.PosSemidef → ρ.trace = 1 → (F ρ).PosSemidef ∧ partialTraceRight (F ρ) = ρ) ↔ ∃ τ : Matrix E E ℂ, τ.PosSemidef ∧ τ.trace = 1 ∧ ∀ X, F X = X ⊗ₖ τ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect": {
       "module": "D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect",
       "name": "D5.S3.Quantum.Decoherence.ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect",
@@ -33174,6 +33226,19 @@
       "statement_id": "sha256:a2d45f27069aab5859662a990253e1e8f4a44aec98179298418b7b74be2bd495",
       "line": 68,
       "signature": "theorem mixed_state_robertson_uncertainty (rho : DensityState d) (A B : Matrix d d ℂ) (hA : A.IsHermitian) (hB : B.IsHermitian) : let rhoMatrix : Matrix d d ℂ"
+    },
+    "D5/S3/QuantumBounds/Designs/TernaryIntegralFrameLengths.result": {
+      "module": "D5/S3/QuantumBounds/Designs/TernaryIntegralFrameLengths",
+      "name": "D5.S3.QuantumBounds.Designs.TernaryIntegralFrameLengths.result",
+      "kind": "theorem",
+      "statement_id": "sha256:1578904958bbda38f619d5d78268fce5f429b5a679843566634600182858f31b",
+      "line": 340,
+      "signature": "theorem result {m : ℕ} (hm : 3 ≤ m) : (∃ (n : ℕ) (U : Matrix (Fin 3) (Fin m) ℤ), 0 < n ∧ (∀ j, ∑ i, U i j ^ 2 = (n : ℤ)) ∧ (3 : ℤ) • (U * U.transpose) = ((m : ℤ) * (n : ℤ)) • (1 : Matrix (Fin 3) (Fin 3) ℤ)) ↔ m≠5 ∧ m≠7 ∧ m≠10 ∧ m≠13",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumBounds/FubiniStudyRecordTime.fsAngle": {
       "module": "D5/S3/QuantumBounds/FubiniStudyRecordTime",

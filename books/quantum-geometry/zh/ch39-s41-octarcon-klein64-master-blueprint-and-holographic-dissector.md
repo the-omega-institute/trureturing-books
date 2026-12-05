@@ -262,11 +262,11 @@ $$
 :::
 
 ::: {.proof #pf-klein64-slot-symmetry}
-用 $*$ 记中央子面，用 $1,2,3$ 记三个角。给中央子面的每个边中点贴上原边缺少的顶点号。对留住角 $i$ 的子面，把从 $i$ 通往 $j$ 的边中点贴上 $j$。这样，坐标置换逐位作用在地址上。轮换三个坐标只固定全取中央的一个词。另一方面，保持复合的双射必把恒等箭头置换为恒等箭头。若对象置换为 $\sigma$，唯一的箭头 $i\to j$ 就须变成 $\sigma(i)\to\sigma(j)$；反序时再交换端点。三阶轮换必保持复合，因为它在二阶的顺序符号上作用平凡。若它固定 $f$ 个对象，便固定 $f^2$ 个槽。于是 $f=1$，其余对象三个一组，故 $2^L\equiv1\pmod3$。三级有八个对象，可能的 $f$ 是 $2,5,8$，固定槽最少四个。
+用 $*$ 记中央子面，用 $1,2,3$ 记三个角。给中央子面的每个边中点贴上原边缺少的顶点号。对留住角 $i$ 的子面，把从 $i$ 通往 $j$ 的边中点贴上 $j$。这样，坐标置换逐位作用在地址上。轮换三个坐标只固定全取中央的一个词。另一方面，保持复合的双射必把恒等箭头置换为恒等箭头。若对象置换为 $\sigma$，唯一的箭头 $i\to j$ 就须变成 $\sigma(i)\to\sigma(j)$；反序时再交换端点。三阶轮换必保持复合，因为它在二阶的顺序符号上作用平凡。若它固定 $f$ 个对象，便固定 $f^2$ 个槽。于是 $f=1$，其余对象三个一组，故 $2^L\equiv1\pmod3$。三级有八个对象，可能的 $f$ 是 $2,5,8$，固定槽最少四个。在逐位轮换的符号地址上，Lean 对任意有限对象集与任意端点映射给出[对象数的模三条件](lean:D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.card_objects_mod_three)。
 
-偶深度可以两位一组编码。取对象字母表 $A=\{*,1,2,3\}$。在 $A\times A$ 上同时重排两端，奇置换再反转箭头。相同的两位原样输出。若 $(i,j,k)$ 为循环顺序，把 $(*,i)$ 编成 $(j,k)$，把 $(i,*)$ 编成 $(k,j)$。对两个不同的角 $(i,j)$，令 $k$ 为余下的角。若 $(i,j,k)$ 为循环顺序就输出 $(*,k)$，否则输出 $(k,*)$。这给出十六个槽的双射。偶置换保循环顺序，奇置换倒转它，故各项均满足所需对称性。逐组拼接箭头两端便得到任意偶深度的编号。
+偶深度可以两位一组编码。取对象字母表 $A=\{*,1,2,3\}$。在 $A\times A$ 上同时重排两端，奇置换再反转箭头。相同的两位原样输出。若 $(i,j,k)$ 为循环顺序，把 $(*,i)$ 编成 $(j,k)$，把 $(i,*)$ 编成 $(k,j)$。对两个不同的角 $(i,j)$，令 $k$ 为余下的角。若 $(i,j,k)$ 为循环顺序就输出 $(*,k)$，否则输出 $(k,*)$。这给出十六个槽的双射。偶置换保循环顺序，奇置换倒转它，故各项均满足所需对称性。逐组拼接箭头两端便得到任意偶深度的编号。任取块的位置集合，各组分别编码后再拼成两个端点词，[逐块等变性](lean:D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.evenEncoder_natural)适用于全部六个坐标置换。
 
-最后，单纯的转置 $(i,j)\mapsto(j,i)$ 与同时重排两端以及反转箭头都可交换。若指定一个镜面恰为转置，三个共轭镜面便只能给出同一个变换，两镜面之积就固定全部槽。但相应三阶转动会移动角子面。单个镜面仍可单独取作转置：它在每个不变父面内固定中央和一个角，因此在深度 $L$ 固定 $2^L$ 个面，恰与转置固定的对角槽数相等。其余面和槽都两两交换，可逐对编号。
+最后，单纯的转置 $(i,j)\mapsto(j,i)$ 与同时重排两端以及反转箭头都可交换。若指定一个镜面恰为转置，三个共轭镜面便只能给出同一个变换，两镜面之积就固定全部槽。但相应三阶转动会移动角子面。单个镜面仍可单独取作转置：它在每个不变父面内固定中央和一个角，因此在深度 $L$ 固定 $2^L$ 个面，恰与转置固定的对角槽数相等。其余面和槽都两两交换，可逐对编号。在非空位置集上，[字面转置障碍](lean:D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.literal_transpose_obstruction)直接用全取同一角的词区分两种作用顺序。
 :::
 
 要在同一地址空间中同时计算两端的复合与全部坐标置换，可以明确指定允许的运算。以 $V=M_8(\mathbb Q)$ 的 $64$ 个矩阵单位为地址基，允许左乘 $L_A(X)=AX$ 和右乘 $R_B(X)=XB$。例如，从地址 $(i,j)$ 到地址 $(a,b)$ 的单独跃迁为
@@ -413,6 +413,30 @@ $$
 极值由 $0\le e_2\le1/3$、$0\le e_3\le1/27$ 得到。均匀球面上的矩为 $\mathbb E[X^2Y^2]=1/15$、$\mathbb E[X^2Y^2Z^2]=1/105$。最后写 $d_i=n_i^2-1/3$，其中 $n=(X,Y,Z)$。利用 $\sum_i d_i=0$ 展开得 $L=(13/16)\sum_i d_i^2-(9/4)d_1d_2d_3$。设 $n=v\cos\theta+t\sin\theta$，其中 $v$ 为顶点，$t$ 为单位切向量。由 $v_i^2=1/3$ 得 $\sum_i d_i^2=(4/3)\theta^2+O(\theta^3)$。[唯一性证书与制备误差证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428705188)
 :::
 
+::: {.theorem #thm-klein64-reversible-cube-code title="立方体的可逆编码与有理地址代数" status="written-proof" proof="pf-klein64-reversible-cube-code" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7429100536" request="https://github.com/the-omega-institute/trureturing-requests/issues/1530"}
+把每个立方体顶点 $v\in\{\pm1\}^3$ 编成 Bloch 向量为 $v/\sqrt3$ 的纯量子比特的 $k\ge1$ 份副本。存在确定性量子通道，把每个码字精确送到其对跖态的同样多份副本，当且仅当 $6\mid k$。三个副本数对应三种任务。
+
+| 输入份数 → 输出份数 | 能保留哪些信息？ |
+| --- | --- |
+| $5\to1$ | [@thm-klein64-cube-antipode] 保证能精确输出一个对跖量子比特。 |
+| $6\to6$ | 首次实现保持副本数的可逆翻面。八个码字张成七维空间。 |
+| $12\to12$ | 首次在可逆翻面的同时得到八个线性无关的顶点地址。其有理自同态代数为 $64$ 维。 |
+:::
+
+::: {.proof #pf-klein64-reversible-cube-code}
+记 $s_v=\psi_v^{\otimes k}$。自旋翻转使单份内积取复共轭。在 Stinespring 等距表示中，纯输入若有纯的对跖输出，联合输出必为该输出与某个单位环境向量的张量积。沿每条内积非零的边，等距性迫使两端环境向量内积的模为一。这样的边把八个顶点连成一片，故所有环境向量只差相位。因此，码空间上存在翻面的酉算子，当且仅当输入 Gram 矩阵与其复共轭能通过顶点定相变为相同。沿生成树定相后，每个环给出一个条件：沿环的单份内积乘积取 $k$ 次幂后须为实数。码空间上的等距映射可以延拓为整个输入空间上的酉算子。
+
+对单位 Bloch 向量 $a,b,c$，三角形的内积乘积为 $(1+a\cdot b+b\cdot c+c\cdot a+i\det(a,b,c))/4$。三条边的 Hamming 长度只有 $(1,1,2)$ 和 $(2,2,2)$ 两种，对应相位分别为 $\pm\pi/6$ 和 $\pm\pi/2$。第一种迫使 $6\mid k$。每个顶点只有一个不同于自身的非邻点，长度至少为五的环必有弦。无弦四环占据两对对跖顶点，从第三对任取一个顶点就能把四环分解成四个三角形。反向走同一条边时内积取共轭，故三角形条件也充分。[已冻结的 Bloch 三角形公式](lean:D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch)
+
+在 Dicke 基中，八个旋量的张量幂给出八个不同坐标处的 Vandermonde 矩阵，各行和各列只多乘非零因子。因此秩为 $\min(8,k+1)$。六份时，保向旋转给出通常的自旋三表示。固定每条码字射线的酉算子由非正交图的连通性必为标量，故翻面算子 $U$ 可定相为 $U^2=I$，对每个旋转 $R$ 又有 $UR=\pm RU$。在七维取行列式排除负号，由此得到完整立方体群的线性表示。在更大的六的倍数处，对六份一组的表示取张量积即可。
+
+十二份时所有环乘积的相位都为零。再沿生成树定相，因单份内积模方为 $(1+a\cdot b)/2$，Hamming 距离 $0,1,2,3$ 对应的 Gram 元素依次为 $1,64/729,1/729,0$，每行非对角元之和为 $195/729<1$。八个码字定义了 Gram 矩阵为 $G$ 的有理内积空间。在顶点基中，全体有理线性算子构成 $M_8(\mathbb Q)$，伴随为 $A^\sharp=G^{-1}A^TG$。矩阵单位 $E_{uv}$ 把基向量 $v$ 送到 $u$，把其余基向量送到零，因而 $E_{uv}E_{wx}=\delta_{vw}E_{ux}$，且 $\sum_uE_{uu}=I$。Hamming 等距群 $C_2^3\rtimes S_3$ 保持 $G$，共轭作用把 $E_{uv}$ 送到 $E_{gu,gv}$。[构造及证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429100536)
+:::
+
+这八个线性无关的地址之间仍有非零内积。允许测量回答「无法判定」时，无误识别单个顶点的最优最坏成功率是 $20/27$，无误识别两个独立制备的地址所成的有序对则是 $400/729$。[对偶向量及 Gram 谱](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429121873)
+
+若只指定输出份数 $m=6a+r\ge1$（$0\le r<6$），精确对跖转换的最小输入份数为 $6a+b_r$，其中 $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$。[全部确定性副本转换](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132)
+
 ::: {.proposition #prop-klein64-octant-invariant-frames title="标架重标号下的十二个闭合帧" status="written-proof" proof="pf-klein64-octant-invariant-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7425268036" request="https://github.com/the-omega-institute/trureturing-requests/issues/1491"}
 在这两组各四个带标号的槽上，取实对称、迹为一的半正定密度矩阵。要求它在上述同时置换下不变。将非对角项乘以 $c$，再将矩阵平方并除以平方的迹，这一拍封闭在五维状态空间中。保留率 $c=1/2$ 时恰有十二个闭合帧，矩阵元全部有理。
 :::
@@ -508,7 +532,7 @@ $$
 
    - **细分后还能读回同一张密度表吗？** 把母地址 $(i,j)$ 的末尾各添一位，四个子地址就是 $(2i+u,2j+v)$，其中 $u,v\in\{0,1\}$。要求细层态经过一次部分迹就能恢复任意未知母态。下面的全态域赋值定理说明新增比特能携带什么信息。
 
-::: {.theorem #thm-klein64-consistent-assignment title="保持所有母态的线性赋值" status="written-proof" proof="pf-klein64-consistent-assignment" doi="10.1103/PhysRevA.81.012313" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/1460"}
+::: {.theorem #thm-klein64-consistent-assignment title="保持所有母态的线性赋值" lean="D5/S3/Quantum/Decoherence/PechukasAssignment.positive_consistent_assignment_iff_product"}
 设 $S,E$ 为非零有限维复希尔伯特空间。复线性映射 $\Lambda:\mathcal L(S)\to\mathcal L(S\otimes E)$ 在所有密度矩阵 $R$ 上均满足 $\Lambda(R)\succeq0$ 与 $\operatorname{Tr}_E\Lambda(R)=R$，当且仅当存在同一个 $E$ 上的密度矩阵 $\tau$，使每个 $X\in\mathcal L(S)$ 都满足 $\Lambda(X)=X\otimes\tau$。
 :::
 
@@ -673,6 +697,8 @@ $$
    $$
 
    输入的部分迹给出的 $(x,z)$ 恰好是闭单位圆盘内的有理点。圆盘内每个有理点都可取 $S(x,z)\otimes I_4/4$ 为输入来实现。每一步把跨叶相干 $x$ 乘以 $r=1-\eta$，并因换叶把布居差 $z$ 变号。于是第 $n\ge1$ 步的输出为 $S(r^n x,(-1)^n z)\otimes I_4/4$。
+
+   先在输入圆盘上按共同分母取点，或直接在输出椭圆上取等分母网格，可能得到不同的制备秩频率。两种采样的分母条件与计数见[附录 J.7](appendix-j-s07-klein64-preparation-rank-sampling.md#sec-klein64-preparation-rank-sampling)。
 
    固定物理保留系数 $r=1-\eta\in[0,1]\cap\mathbb{Q}$ 和整数 $n\ge1$。任意有理 $8\times8$ 矩阵 $N$ 能由某个有理、半正定、迹一输入在 $n$ 步后得到，当且仅当存在 $X,Z\in\mathbb{Q}$，使整个矩阵满足 $N=S(X,Z)\otimes I_4/4$，并且
 
