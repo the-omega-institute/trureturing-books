@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3d5af33fe4baea350b33ade42a063f3630ee2b3a",
-  "pinned_at": "2026-12-05T07:44:16Z",
+  "commit": "7817522f3cea4425818416658f518f7cc237eeb6",
+  "pinned_at": "2026-12-05T08:55:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2112,7 +2112,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCriticalPairing.finite_gap_series_critical_pairing",
       "kind": "theorem",
-      "statement_id": "sha256:c394cd079881cc96c0a399bcfd65da8ac2f9a2e4fd8754688b99a57f1d58584f",
+      "statement_id": "sha256:0d52e6def3f5ae92668cb5805b23c6b99db5cf314e81b888192aa07d7b8061e1",
       "line": 659,
       "signature": "theorem finite_gap_series_critical_pairing (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) {b v : ℝ} (hb : 0 < b) (hcrit : b * v = 1) (d g : ℕ) {depthTail gapTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hgap : (List.ofFn fun i => (p i) ^ 2).Perm (List.replicate (g + 1) v ++ gapTail)) (hdt : ∀ r ∈ depthTail, 0 ≤ r ∧ r < b) (hgt : ∀ r ∈ gapTail, 0 ≤ r ∧ r < v) : let A",
       "axioms": [
@@ -2615,7 +2615,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanTwoGapSplitting.twoGapSplitting_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:3f885a4518123890191030ad4619e7d87683aa5273dd74f908f85aab8b87f1a0",
+      "statement_id": "sha256:1339433c8b689f11085fc1bcacb55cfd76dba0ef24f2131f6c655ba946599b89",
       "line": 317,
       "signature": "theorem twoGapSplitting_critical_limit (m : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) : let C",
       "axioms": [
@@ -16442,6 +16442,19 @@
       "statement_id": "sha256:d9ac78339e3f77f3c7873f510e3ffa6aef7877aa70cf744da6778d4611420194",
       "line": 120,
       "signature": "theorem unit_perpendicular_pair (a b : Space) : ∃ n : Space, ‖n‖ = 1 ∧ ⟪a, n⟫_ℝ = 0 ∧ ⟪b, n⟫_ℝ = 0"
+    },
+    "D5/S3/Geometry/UnitQuaternions/AlternatingAddressCommutant.alternating_commutes_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/AlternatingAddressCommutant",
+      "name": "D5.S3.Geometry.UnitQuaternions.AlternatingAddressCommutant.alternating_commutes_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:15a345a11dc67053c89f6eec8523d197203b927aa0a1f37055c2cdfe6868c15e",
+      "line": 39,
+      "signature": "theorem alternating_commutes_iff (A : Operator) : A ∈ fixedAlgebra (fun q : alternatingGroup Corner => (q : Equiv.Perm Corner)) ↔ ∀ p : Equiv.Perm Corner, (transport p).permMatrix ℚ * A = A * (transport p).permMatrix ℚ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity.frame_recovery": {
       "module": "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity",
