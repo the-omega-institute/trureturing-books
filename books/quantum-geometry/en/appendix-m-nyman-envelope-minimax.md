@@ -656,4 +656,86 @@ where $\mathcal F_y^3$ uses the new midpoint and the unique optimal center is $A
 
 **Evidence boundary for the cubic group.** Exact power-basis integration and direct rational solves agree with independent cyclotomic recursion, binomial reciprocals, shifted moments, Newton reconstruction and fraction-free positive LDL solves on all $58$ component moments, $277$ power moments, $277$ positive masses and $76729$ first-cutoff kernel coefficients, with zero residuals. Independent $320$-bit conditional interval replay freshly builds native Grams and inverses at all $994$ cutoffs, enclosing complete five-term budgets, endpoints, the limiting kernel and the infinite tail; independent exact reconstruction separately checks its large-input conditions. Every limiting kernel coefficient is strictly above $1.89132674$; the first-cutoff kernel has exact minimum $2$. Strict decimal bounds are compared with outward dyadic endpoints. These remain manual mathematical certificates, not Lean/kernel verification. [Cubic derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7877).
 
+**Seventh-order reciprocal: a narrower box still does not repair the first cutoff.** The cubic enclosure controls the whole box from the next cutoff onward but fails at the first. Raising only the reciprocal order for $\Phi_{30}$ to seven, retaining order-one-hundred-twenty-seven $\Phi_{29}$, every inherited factor, the quadrature enclosure and the native matrices, gives the same cutoff classification with a smaller whole-box upper bound. This remains a **manual derivation, not formalized in Lean**. Keep the signed variable $z=1-f\in[-29/70,1/2]$ and put
+
+$$
+\begin{aligned}
+h_7^-&=\sum_{j=0}^7z^j=(1+z)(1+z^2)(1+z^4)>0,\\
+h_7^+&=h_7^-+2z^8,\\
+fh_7^-&=1-z^8,\\
+fh_7^+-1&=(2f-1)z^8\ge0,\\
+h_7^--h_3^-&=a:=z^4h_3^-\ge0,\\
+h_3^+-h_7^+&=(2f-1)a\ge0.
+\end{aligned}
+$$
+
+These identities prove $h_7^-\le1/f\le h_7^+$ and nesting inside the cubic enclosure without requiring $z\ge0$. Set $H_{30,7}^{\pm}=H_{127}^{\pm}h_7^{\pm}$ and recompute $L_7,U_7,D_7,m_7,b_7,\widehat q_7,\omega_7,\mathcal C_7,\mathcal B_7$ using the same integral formulas and full Jacobian $4t^3$. The reciprocal products have degrees $6857,7134$, $D_7,m_7$ have degree $28551$, and component integrands degree at most $29658$. Recompute all $58$ component moments, $277$ power moments and $277$ positive Bernstein masses; all $29$ midpoint coordinates change. We still have $b_7=Z\omega_7$, $q-\widehat q_7\in\mathcal C_7\subseteq\mathcal B_7$ and $\pm b_7\in\mathcal C_7$. The translated inclusion is $\widehat q_7+\mathcal B_7\subseteq\widehat q_3+\mathcal B_3$; it does not compare actual errors at the two midpoints.
+
+Put $y_M^7=\mathsf J_M\widehat q_7$ and define $\mathcal F_M^7$ with the new midpoint. The Hilbert-space target remains $\rho_1(u)=\{1/u\}$: if $w_e^7=T(e_1-Z_0A^{-1}(\widehat q_7+e))$, then
+
+$$
+\begin{aligned}
+\mathcal F_M^7(e)&=\lVert T(e_1-Z_0y_M^7)-w_e^7\rVert_2^2,\\
+q&=(TZ_0)^*\rho_1=\int_0^1 Q(x)K(x)/S_{30}(x)\,dx.
+\end{aligned}
+$$
+
+Only at $e=q-\widehat q_7$ is $w_e^7$ the actual affine minimum-norm direction. A general finite-synthesis Gram projection formula applies to this target; the unconstrained Nyman finite-shell problem targeting the unit-interval indicator cannot directly replace it. The complete first-cutoff calculation gives
+
+| Quantity | Strict interval |
+| --- | --- |
+| $b_7^{\top}\mathsf J_{30}b_7$ | $(0.93049321,0.93049322)$ |
+| $\mathcal F_{30}^7(-b_7)$ | $(1.00056503,1.00065502)$ |
+| $\mathcal F_{30}^7(b_7)$ | $(0.85793540,0.85822862)$ |
+
+The negative-endpoint lower bound comes from the complete Gram/inverse sandwich at $N=4096$, with $29$ positive LDL pivots at each end; the complete first-cutoff budget sharpens the upper bound. All $76729$ first-cutoff kernel coefficients are positive, with exact minimum still $2$, yet subunit anchor energy has not removed the synthetic endpoint obstruction. Neither endpoint is identified with actual moment error.
+
+**The same complete budget, with every term recomputed.** Substitute $y_M^7,\omega_7$ into the cubic group's five-term formula, calling the result $C_M^7$ and the absolute kernel cost $W_7$. Keep $N=8192$ and the native $\mu,R_N$, retaining all $76729$ ordered kernel costs, linear mixed terms, Gram displacement and both periodic tail terms. Re-enclosing all $994$ budgets for $30\le M\le1023$ gives
+
+$$
+\begin{aligned}
+1.0006550182&<C_{30}^7<1.0006550183<1.00065502,\\
+0.9866752537&<C_{31}^7<0.9866752538<0.98667526,\\
+C_M^7&<C_{31}^7\quad(32\le M\le1023),\\
+W_7(\mathsf J_{8192})&<0.9013998763.
+\end{aligned}
+$$
+
+Thus all $993$ subsequent finite cutoffs share a subunit upper bound; the maximum sufficient budget does not locate an actual-error extremum. First-cutoff failure rests on the strict endpoint lower bound, not on a budget exceeding one.
+
+**The centered inverse interval still covers the entire infinite tail.** Keep $L_0,\mathcal D_0,R_0,N_0=16384$ and recompute $y_{c,7}=(\mathsf J_{1024}-\mathcal D_0/2)\widehat q_7$ with the new midpoint. The same scalar polarization argument gives
+
+$$
+\begin{aligned}
+\lVert y_M^7\rVert&\le\lVert y_{c,7}\rVert+\tfrac12\sqrt{R_0\widehat q_7^{\top}\mathcal D_0\widehat q_7}<\nu_7:=2.837272066,\\
+W_7(\mathsf J_{1024})&<\alpha_7:=0.9018521667,\\
+\mathcal F_M^7(e)&<\alpha_7+\nu_7^2\left(\frac{U_\mu}{M}+\frac{R_*}{M(M+1)}\right)<0.95414781
+\quad(M\ge1024,\ e\in\mathcal B_7).
+\end{aligned}
+$$
+
+Here $U_\mu,R_*$ are the fully enumerated native constants of the same dimension in the cubic group. Only scalar reciprocal factors decrease; no complete-error monotonicity or square-order inference for noncommuting matrices is used. Combining the finite budgets gives the exact cutoff classification
+
+$$
+\begin{aligned}
+1.00056503&<\mathcal F_{30}^7(-b_7)<1.00065502,\\
+\mathcal F_M^7(e)&<0.98667526<1
+\quad(M\in\mathbb Z,\ M\ge31,\ e\in\mathcal B_7).
+\end{aligned}
+$$
+
+There is no intervening unclassified cutoff. Actual-error membership transfers the second line to the actual direction; the first line supplies no actual-error lower bound. Every limiting kernel coefficient remains above $1.89132674$, so the same endpoint-average argument also gives
+
+$$
+\begin{aligned}
+\min_y\max_{e\in\mathcal B_7}\mathcal F_y^7(e)
+&=\min_y\sup_{e\in\mathcal C_7}\mathcal F_y^7(e)=b_7^{\top}A^{-1}b_7,\\
+0.90131383&<b_7^{\top}A^{-1}b_7<0.90135712.
+\end{aligned}
+$$
+
+The unique optimal center is $A^{-1}\widehat q_7$. This refined box's subunit limiting radius still does not repair the cutoff center at $M=30$ or alter the old box's all-center obstruction.
+
+**Evidence boundary for the seventh-order group.** Independent exact reconstruction completed before reading this group's producer inputs, then matched all $58$ component moments, $277$ power moments, $277$ positive masses and $76729$ first-cutoff kernel coefficients. Independent $320$-bit interval replay used its own reconstructed moments and freshly inverted every native finite Gram at all $994$ cutoffs; all budgets and $4970$ individual term intervals overlap the original calculations. Separate replay checked complete endpoints, every limiting kernel sign and the infinite tail; the signed-reciprocal, native-rank and periodic-phase audit passed $5255$ exact assertions. Strict decimal bounds are compared with outward dyadic endpoints. These support manual mathematical arguments and remain distinct from Lean/kernel verification. [Seventh-order derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7990).
+
 Earlier groups retain their own dimensions, midpoints, boxes and conclusions, including the twenty-nine-function order-one-hundred-twenty-seven all-cutoff bound $0.99920190$. This section does not use the separate frozen RH theorem. The obstruction for this particular enclosure neither refutes the Nyman route nor establishes growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH.

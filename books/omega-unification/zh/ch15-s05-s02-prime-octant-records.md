@@ -461,6 +461,37 @@ $$
 
 `CERT` 将上述 $32$ 个整门的分子矩阵各除以 $4$，再用所得门矩阵的乘法闭包复算 $p=13$ 的全部 $112$ 个带号输入。$(0,0,2,3)$、$(1,2,2,2)$、$(1,-2,2,2)$ 的轨道互不相交，大小分别为 $48,32,32$。即使只保留射线，后两轨仍可由 $P=8$ 和 $P=-8$ 区分。另取 $p=29$ 的 $(0,2,3,4)$ 和 $(0,3,2,4)$，两者的平方列表相同且 $P=0$，而 $D$ 分别为 $241920$ 和 $-241920$，所以分属不同轨道。[整数复算的 整门归一化与 signed_orbits 循环（评论正文第 48–56、153–161、184–190 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7368684008) · [整数复算的 samples 样例（正文第 204–206 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7368684701)
 
+### 两项角向正交读数如何检测依赖零点符号的重抽偏差？ {#ou-signed-zero-clock-contrast}
+
+在[四位查表](#ou-nested-phase-address)的第四层子胞内部制备两组角向总体。两端口读同一条射线，共用相位参考，并匹配相位偏置。设未加时钟时两总体的复对比度为 $i\delta$，其中实数 $\delta\ne0$ 已知。两总体使用相同且独立于方向的时钟制备。在频谱延迟 $u,v$ 处，角向复对比度为 $i\delta K(u,v)$，其中 $K=\mathbb E e^{iu\Gamma_1-iv\Gamma_2}$。角向虚部读数为 $\delta\operatorname{Re}K$，角向实部读数为 $-\delta\operatorname{Im}K$。
+
+对书中黎曼猜想定理 [@thm-ou-ch03-imported-rh] 的零点纵坐标取宽度一的权重。相异正高度 $\gamma_k$ 的重数为 $n_k$，它与负高度合占质量 $w_k=2n_k/[(1+\gamma_k^2)Z]$，两侧等分。其中 $Z=\sum_{\gamma\ {\rm signed}}(1+\gamma^2)^{-1}$ 按重数对正负纵坐标求和，记 $F(v)=\sum_k w_k\cos(\gamma_kv)$。已知第一个时钟取值 $\Gamma_1=s\gamma_k$（$s=\pm1$），第二个时钟可以保留原值、取其相反数，或从全谱独立重抽。
+
+::: {.proposition #prop-ou-signed-zero-clock-contrast title="两个固定延迟给出对带号重抽偏差的统一灵敏度" status="written-proof" proof="pf-ou-signed-zero-clock-contrast" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comments 7436992995 and 7437048272" request="https://github.com/the-omega-institute/trureturing-requests/issues/1609"}
+两个时钟的带号边际均为给定分布，当且仅当 $(k,s)$ 处保留、反射和重抽的概率分别为 $d_k-sb_k/2$、$c_k-sb_k/2$、$r+sb_k$，其中 $0\le r\le1$，$d_k,c_k\ge0$，$d_k+c_k=1-r$，且 $|b_k|\le\min(r,2d_k,2c_k)$。固定 $r,d_k,c_k$ 时，$K$ 的实部与 $b_k$ 无关。记乘子 $m_k(v)=F(v)-\cos(\gamma_kv)$，则虚部为 $\sum_k w_k b_k\sin(\gamma_ku)m_k(v)$。
+
+令 $a=(\log2)/3$。每一高度的 $|m_k(a)|,|m_k(2a)|$ 至少有一个大于 $0.44$。在这两个延迟下分别扫描 $u$，理想总体读数可恢复每个 $b_k$。对任意单一固定的 $v$，有 $\inf_k|m_k(v)|=0$。因此，若除去高度质量 $w_k$ 后仍要求乘子在全谱有统一正下界，第二臂恰需两个固定延迟。
+:::
+
+::: {.proof #pf-ou-signed-zero-clock-contrast}
+记总体重抽概率为 $r$。在输出 $(k,s)$ 处平衡概率质量，得到 $d_{k,s}+c_{k,-s}=1-r$。对两种符号的方程相加、相减，再用 $d_{k,s}+c_{k,s}+r_{k,s}=1$，即得上述参数式。参数界恰好保证每个分量非负，代回可验证双侧边际。将 $e^{is\gamma_k u}$ 乘三种分支的条件响应，对两种符号取平均，符号偶部给出实信号，依赖符号的各项之和为 $iw_k b_k\sin(\gamma_k u)[F(v)-\cos(\gamma_k v)]$。
+
+令 $x=F(a),y=F(2a),h=\cos(\gamma_ka)$。利用前 $10{,}000$ 个正纵坐标和余下总质量进行区间计算，得 $|x|<0.144$ 和 $1+y-2x^2>1.094$。若 $|x-h|\le0.44$，则 $|y-(2h^2-1)|>1.094-2(0.44)(0.44+2\cdot0.144)>0.44$。对每个固定 $v$，将 $\operatorname{Im}K(u,v)\sin(\gamma_k u)$ 在 $[0,T]$ 上的均匀时间平均乘二，极限为 $w_k b_k m_k(v)$。这是因为相异正弦频率在此极限下正交，而绝对可和性允许逐项取极限。取两个延迟中乘子绝对值较大者，除以相应系数即得 $b_k$。
+
+$v=0$ 时所有乘子均为零。若 $v\ne0$，对每个正整数 $j$，在冻结的兰道截断定理 [@thm-ou-fixed-base-landau-cutoff] 中取 $x=e^{j|v|}$，得到含端点高度 $H$ 以内的正纵坐标相位和 $\sum_{0<\gamma\le H}e^{ij|v|\gamma}=O_{j,v}(H)$。按重数的黎曼–冯·曼戈尔特零点计数渐近于 $H\log H/(2\pi)$。二者相除并应用外尔判据，得到 $\gamma v$ 模 $2\pi$ 等分布。其余弦可任意逼近 $F(v)\in[-1,1]$，单延迟的结论随之成立。
+:::
+
+取 $r=1/2$、$d_k=c_k=1/4$，将 $b_1=1/2$ 与 $b_1=-1/2$ 比较，其余各高度的 $b_k$ 均取零。在 $(u,v)=(a/2,a)$，两者的 $\operatorname{Im}K$ 之差为 $w_1\sin(\gamma_1a/2)m_1(a)\in(0.1829,0.1855)$。两者的 $\operatorname{Re}K$ 在所有延迟处一致，在这一个延迟对上的角向实部之差的绝对值则大于 $0.1829|\delta|$。
+
+测首高度时也可只用有限时间。固定 $v=a$，以密度 $2(1-u/T)/T$ 在 $[0,T]$ 中抽取 $u$。令 $L_T(x)=(\sin(Tx/2)/(Tx/2))^2$，其中 $L_T(0)=1$。由积化和差及直接积分，$\operatorname{Im}K(u,a)\sin(\gamma_1u)$ 的总体均值乘二后，第 $k$ 个正弦系数的权为 $L_T(\gamma_k-\gamma_1)-L_T(\gamma_k+\gamma_1)$。除以 $w_1 m_1(a)[1-L_T(2\gamma_1)]$ 即得 $b_1$ 的估计。对各较高频率，两个非负核值均不超过 $4/[T(\gamma_2-\gamma_1)]^2$。由 $|b_k|\le\min(r,1-r)\le1/2$，较高频率造成的泄漏偏差至多为
+
+$$
+\frac{2(1-w_1)(1+|F(a)|)}
+{[T(\gamma_2-\gamma_1)]^2w_1|m_1(a)|[1-L_T(2\gamma_1)]}.
+$$
+
+$T=10$ 时，此确定性的总体偏差小于 $0.002063$。有限样本的噪声另计。复算对前两个高度和省略的正质量给出区间包围，并用三种高度的有理数例子验证两套带号边际。[区间与有理数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/75ddcb387cbedfc011d244af184a03607bed3e98/experiments/ch39-omega-research/replay/route-readout-certificates/signed_zero_quadratures.py) · [带号时钟证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436992995) · [延迟数最优性与有限观测证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437048272)
+
 ### 制备高度与读数误差如何限制观察轴标定？ {#ou-octant-axis-calibration}
 
 `MODEL` 上述双侧门能制备哪些空间观察轴？取纯虚四元数 $b=i+j+k$ 为初始轴，要求门序列的终态把整个空间截面 $V=1^\perp$ 映到自身。每次查询选一个本原整数探针 $q$，比较不同标架时保持它在实验室中的坐标不变。若 $T$ 把观察者坐标送到实验室坐标，就对 $y=T^{-1}q$ 连续施加三次中心子胞的线性嵌入，并报告所得三个原始坐标的最小二进赋值。奇分母有理坐标也用这个读数。[中心子胞嵌入](#ou-octant-forgotten-frame) · [转动标架与读数，评论正文第 3–5 行](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7372172039)
@@ -550,6 +581,25 @@ $$
 :::
 
 $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 的相干有符号读数可以标定到什么精度？§38.18 的 24 个带极性原生参考中，每个坐标轴参考至少合并一对读数，每个半单位参考也只能给出两个数值。取 $\mathbf j,\mathbf k$ 两个参考，读数便是平面正方形的四个顶点，欧氏误差小于 $1/\sqrt2$ 时能唯一识别。若允许自由选择单个单位参考，$(\mathbf j+3\mathbf k)/\sqrt{10}$ 给出四个等距标量读数，唯一识别的误差半径为 $1/\sqrt{10}$。任取系数 $0\le a\le b$、$a^2+b^2\le1$，四个数 $\pm a,\pm b$ 的最小间距为 $\min(2a,b-a)$，故这个单参考半径最优。平方强度会把相反切向合并。
+
+**要读几次才能辨认整个切向变换？** **MODEL.** 每次让标记切向走过同一个未知闭环程序。它在三根原生坐标轴上施加一个保持定向的带符号置换 $g$。从这 24 个保持定向的立方体旋转中任选已知参考 $R$，在同一副标架中接上它，仪器读出 $\operatorname{tr}(Rg)$，或读出 $Rg$ 在立方体旋转群中的整个共轭类。一次实验只取得一个精确的终端读数，参考路径可以含多个转动。要恢复的是原生标架中的变换 $g$，允许多个路径词实现同一变换。记绕第一、第二、第三轴正转四分之一圈的操作为 $X,Y,Z$，乘积的右因子先作用。
+
+::: {.proposition #prop-ou-four-trace-octant-transport title="四次终端读数辨认八分体的原生切向变换" status="written-proof" proof="pf-ou-four-trace-octant-transport" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437172454" request="https://github.com/the-omega-institute/trureturing-requests/issues/1615"}
+依次取四个固定参考 $I,X,Y,XY$，它们的迹读数能辨认全部 24 种切向变换。若各变换等概率出现，三次实验允许自适应选择任意参考旋转，即使每次读出完整共轭类，最大猜对概率也只有 $5/6$。若参考只能取 $I,X^{\pm1},Y^{\pm1},Z^{\pm1}$，两种仪器各自都留下恰好三对无法区分的变换。
+:::
+
+::: {.proof #pf-ou-four-trace-octant-transport}
+**ARGUED.** 跟踪旋转如何交换立方体的四条无向体对角线。依次用 $(1,1,1),(1,1,-1),(1,-1,1),(1,-1,-1)$ 为代表向量，将四条直线编号为 $0,1,2,3$。24 个旋转忠实地作用为置换群 $S_4$。$X,Y,Z$ 将四个编号依次送到 $(2,0,3,1),(1,2,3,0),(3,2,0,1)$。置换的循环型给出完整共轭类。恒等变换的迹为三，两类半转的迹都为负一，转三分之一圈的迹为零，转四分之一圈的迹为一。对全部 24 个置换 $g$，逐一取 $Rg$ 的循环型并换成相应的迹。依次读 $I,X,Y,XY$，所得不同前缀数依次为 $4,9,16,24$。例如 $g=I$ 时读出 $(3,1,1,0)$。
+
+对非空候选集 $S$，记再读 $d$ 次完整共轭类能得到的最多不同记录数为 $B_d(S)$，则 $B_0(S)=1$。令 $S_{R,c}=\{g\in S:\operatorname{type}(Rg)=c\}$。每个已读到的类都可以单独选择下一参考，故 $B_d(S)=\max_R\sum_{c:S_{R,c}\ne\varnothing}B_{d-1}(S_{R,c})$。将未知变换重新记为 $R_1g$，后续参考换为 $RR_1^{-1}$，首个参考就可取 $I$。把全部 24 个置换代入递推，得到余下两次实验的记录数。
+
+| 首次读到的循环型 | $1^4$ | $2\,1^2$ | $2^2$ | $3\,1$ | $4$ |
+| --- | --- | --- | --- | --- | --- |
+| 可能的变换数 | 1 | 6 | 3 | 8 | 6 |
+| 再读两次最多能区分的记录数 | 1 | 5 | 3 | 6 | 5 |
+
+每个不同记录最多猜对一个变换。在最优树的每片叶上选一个代表便达到上界，24 种情形共能猜对 20 种。最后，同时取空参考和六个单轴参考，两种读法都把 24 个置换分成 18 个单点和三个二元组。每个二元组对应一对坐标 $i<j$，成员是分别绕 $\mathbb R(e_i+e_j)$ 与 $\mathbb R(e_i-e_j)$ 的两个半转，其中 $e_i$ 表示第 $i$ 根坐标轴的单位向量。反复或自适应选取这七个参考，同组两个变换的读数始终相同。[置换枚举与决策树复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437172454) · [整数旋转矩阵](https://github.com/the-omega-institute/trureturing-requests/issues/1610#issuecomment-7437143199)
+:::
 
 **持续携带一个切向。** 范数五旋子每拍使相位增加 $\beta$ 圈。当相邻象限为 $(0,1)$ 时走两段路径，其余走直达路径。令 $C_n$ 为前 $n$ 拍绕行的次数，则第 $n$ 次读数为 $H^{C_n}\mathbf j$。每拍绕行的频率是 $\ell=1/2-\beta$。在任意避开边界的轨道上，经过许多拍之后，四种末端切向各占 $1/4$，在任一给定相位区间 $I$ 内各占全部拍的 $|I|/4$。因为到达相位 $y$ 时的绕行指标为 $\mathbf1_{(0,1/2]}(y)-\mathbf1_{(0,\beta]}(y)$，可用四层方格曲面实现计数器。过相位零点时减一，在到达的前半圈加一，绕圈的减一置换连通全部四层。无理斜率流的等分布给出上述联合比例。[方格曲面上的等分布，定理 E](https://arxiv.org/pdf/2106.14001#page=20)
 
