@@ -57,6 +57,13 @@ Thus $L\geq0$, and $L=0$ exactly when $C(p)=0$. Local flatness gives the exact f
 interval. Vanishing curvature at the midpoint alone gives $V/V_0=1+O(\tau^6)$, without an exact-flatness or a sign conclusion
 for the remainder.
 
+Taking this limit separately for each fixed observer, then comparing observers, gives the
+[weighted Weyl observer spectrum in H.4](appendix-h-weyl-observer-spectrum.md#sec-ou-apph-weyl-observer-spectrum).
+Retaining every observer label leads to the exact tensor fibre of the whole coefficient function in
+[H.5](appendix-h-weyl-profile-fibres.md#sec-ou-apph-weyl-profile-fibres).
+Here $L$ is the fixed-observer limit (4); H.4 instead uses $L=\sum_i|\lambda_i|^2$ for a spectral invariant.
+This comparison supplies no geometric remainder estimate uniform over unbounded boosts.
+
 This supplies the previously conditional general local coefficient in the [Chapter 15 tidal-volume
 benchmark](ch15-unified-verdict-and-open-roadmap.md). Its inputs already include a smooth Lorentzian continuum and the vacuum
 Einstein equation (`MODEL`); it derives neither those inputs nor gravitational coupling nor the separate first-principles

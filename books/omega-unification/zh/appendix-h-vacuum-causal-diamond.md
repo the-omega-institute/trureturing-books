@@ -48,6 +48,12 @@ $$
 
 因此 $L\geq0$，且 $L=0$ 当且仅当 $C(p)=0$。邻域平直时，每个充分小的区间都有精确的平直体积。仅中点曲率为零时，只能得到 $V/V_0=1+O(\tau^6)$，不能断言邻域平直或余项的符号。
 
+先对每个固定观察者取上述极限，再比较不同观察者，便得到
+[H.4 的加权 Weyl 观察者谱](appendix-h-weyl-observer-spectrum.md#sec-ou-apph-weyl-observer-spectrum)；
+保留每个观察者的标签后，[H.5](appendix-h-weyl-profile-fibres.md#sec-ou-apph-weyl-profile-fibres)进一步确定整个系数函数的精确张量纤维。
+本节的 $L$ 是式 (4) 的固定观察者极限；H.4 的 $L=\sum_i|\lambda_i|^2$ 则是谱不变量。
+这种比较不要求、也不提供对无界推进一致的几何余项估计。
+
 这一结果补全[第十五章潮汐体积检验](ch15-unified-verdict-and-open-roadmap.md)中原先有条件的一般局部系数。
 输入已经包含光滑洛伦兹连续统和真空爱因斯坦方程（`MODEL`）；
 结论不推导这些输入、引力耦合或第四问的第一性原理引力。
