@@ -117,9 +117,9 @@ $P_{b,k}=\pm L_aR_{a'}$ 时 $\zeta_{b,k}=\pm\mathsf K_{aa'}$，纯度是 $(1+\lV
 5. 几乎必然的去向。设 $\lvert\vec n_0\rvert>0$，$0<c<1$。
    - $\tfrac12<c<1$：$\liminf_t\lvert\vec n_t\rvert=x_*$。
    - $0<c\le\tfrac12$：$\liminf_t\lvert\vec n_t\rvert=0$。
-   - $2^{-3/2}<c<1$：$\limsup_t\lvert\vec n_t\rvert=1$。
+   - $2^{-3/2}\le c<1$：$\limsup_t\lvert\vec n_t\rvert=1$。 临界情形见下方[单叶半径与纯度定理](#thm-klein64-critical-qubit-radius)。
 
-   所以 $2^{-3/2}<c\le\tfrac12$ 时半径无穷多次任意接近零，又无穷多次任意接近一；$c<2^{-3/2}$ 时它几乎必然趋于零（J.5 结论 4 第 1 条）。$c=1$ 时 $\lvert\vec n_t\rvert$ 单调增到一。
+   所以 $2^{-3/2}\le c\le\tfrac12$ 时半径无穷多次任意接近零，又无穷多次任意接近一；$c<2^{-3/2}$ 时它几乎必然趋于零（J.5 结论 4 第 1 条）。$c=1$ 时 $\lvert\vec n_t\rvert$ 单调增到一。
 6. 族里的闭合帧。同一行 $l$ 一直当拍时，一拍的不动点是：球心（平谱）；那条轴的两极 $\vec n=\pm e_l$（秩二的平谱 $\tfrac12\Pi$，$\Pi$ 是在第 $l$ 行的顶点标架里两个向量上的投影）；$\tfrac12<c<1$ 时，与那条轴垂直的赤道面上半径为 $x_*$ 的整个圆。
 
 证明。第 1 条：$A_l$ 是同一个 $L_a$ 乘以不同的 $R$，两两反交换；$L_a$ 与 $L_aR_{a'}$ 交换，与 $L_bR_{b'}$（$b\ne a$）反交换，所以与 $L_a$ 可交换的对称矩阵恰由 $I$ 与这一行张成（维数直接算出是四）。与 $L_a$ 交换的实对称矩阵，读成复矩阵就是厄米矩阵，每个本征值在实的意义下出现两次。第 2 条：方阵的每一行在 $\mathsf K$ 的这一行里恰占一格，所以 $E_l$ 恰不缩第 $l$ 个分量；秩一的 $\mathsf K$ 的二阶子式全为零，$\operatorname{cof}\mathsf K=0$，由上一节第 2 条即得。门：$\operatorname{rot}(u)$ 是带符号置换，把一行送到一行，$J$ 转置。第 3 条：每拍各分量乘以 $1$ 或 $c$，再乘以共同的正因子 $2/(1+\lvert D\vec n\rvert^2)$。第 4 条：$\chi(cz)>z$ 当且仅当 $c^2z^2<2c-1$；由单调性，从 $z_0=\lvert\vec n_0\rvert$ 出发的 $z_{t+1}=\chi(cz_t)$ 满足 $\lvert\vec n_t\rvert\ge z_t$，而 $z_t$ 单调地趋于 $x_*$。
@@ -135,6 +135,31 @@ $P_{b,k}=\pm L_aR_{a'}$ 时 $\zeta_{b,k}=\pm\mathsf K_{aa'}$，纯度是 $(1+\lV
 (iv) $2^{-3/2}<c<1$，先证半径不会最终一直很小。对每个分量，$\ln\lvert n_l(t)\rvert=\ln\lvert n_l(t_0)\rvert+(t-t_0)\ln2+\bigl(\bar t_l(t)-\bar t_l(t_0)\bigr)\ln c-\sum_{t_0\le s<t}\ln\bigl(1+\lvert D\vec n_s\rvert^2\bigr)$；某个 $n_l(0)\ne0$，由第 3 条 $n_l(t_0)\ne0$。若从 $t_0$ 起一直 $\lvert\vec n_t\rvert<\delta$，最后一项不超过 $(t-t_0)\delta^2$；由有限马尔可夫链的强大数律，$\bar t_l(t)/t\to\tfrac23$，所以 $\tfrac1t\ln\lvert n_l(t)\rvert$ 的下极限不小于 $\Lambda-\delta^2$。取 $\delta^2<\Lambda$，它为正，与 $\lvert n_l\rvert\le1$ 矛盾。对 $t_0$ 取可数并：几乎必然 $\lvert\vec n_t\rvert\ge\delta$ 无穷多次。在这样的一拍之后让第 $l^\star$ 行连续当拍 $M$ 拍：那时 $\lvert D\vec n\rvert/\lvert\vec n\rvert\ge n_{l^\star}/\lvert\vec n\rvert$，第 $j$ 拍之后不小于 $(1+2c^{2j})^{-1/2}$，起初至少 $1/\sqrt3$；半径不小于从 $\delta$ 出发、第 $j$ 拍用 $z\mapsto\chi\bigl((1+2c^{2j})^{-1/2}z\bigr)$ 的迭代，后者趋于一（系数趋于一，$\chi\bigl((1-\varepsilon)\,\cdot\bigr)$ 的正不动点 $\sqrt{1-2\varepsilon}/(1-\varepsilon)$ 随 $\varepsilon\to0$ 趋于一）。所以 $M$ 足够大时半径超过 $1-\delta'$，条件概率至少 $\tfrac14 2^{-(M-1)}$；在 $\lvert\vec n_t\rvert\ge\delta$ 的每一拍用莱维零一律（用法同 J.5 结论 5 的证明），得 $\limsup=1$。
 
 第 6 条：不动点满足 $n_l\bigl(1-2/(1+\lvert D\vec n\rvert^2)\bigr)=0$ 与 $n_{l'}\bigl(1-2c/(1+\lvert D\vec n\rvert^2)\bigr)=0$（$l'\ne l$）；$c<1$ 时两个括号不能同时为零，于是 $\vec n=0$，或 $n_l^2=1$ 而其余为零，或 $n_l=0$ 而 $c^2\lvert\vec n\rvert^2=2c-1$。
+
+::: {.theorem #thm-klein64-critical-qubit-radius title="临界保留率下的单叶半径与纯度" status="written-proof" proof="pf-klein64-critical-qubit-radius" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/26416a7f95021b90ffd636277562c546c0944a33#file-critical-qubit-radius-md" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/1639"}
+取 $c=2^{-3/2}$，令 $R_t=\lvert\vec n_t\rvert$。在上述任一行族或列族中，每拍保留标签。同一行在下一拍继续当拍的概率为 $1/2$，其余两行各为 $1/4$。对任意初始行及任意固定的 $0<R_0\le1$ 的初态，几乎必然有
+
+$$
+\limsup_{t\to\infty}R_t=1,\qquad \liminf_{t\to\infty}R_t=0,\qquad
+\lim_{T\to\infty}\frac1T\sum_{t=0}^{T-1}R_t^2=0.
+$$
+
+单叶纯度 $\operatorname{Tr}(\rho_t^2)=(1+R_t^2)/4$ 的上极限、下极限与时间平均依次为 $1/2,1/4,1/4$。若 $R_0=0$，半径恒为零，纯度恒为 $1/4$。
+:::
+
+::: {.proof #pf-klein64-critical-qubit-radius}
+记 $J_{t+1}$ 为从 $t$ 到 $t+1$ 当拍的行。若第一拍已指定，从该拍结束时开始即可，因为正的乘数保留非零分量。令 $I=\{i:n_i(0)\ne0\}$，$g_i(j)=\log(2(D_j)_{ii})$，$S_i(t)=\sum_{k=1}^t g_i(J_k)$。将所有分量共有的归一化因子记作 $B_t$。由第 2 条，$B_0=1$，$B_{t+1}=B_t(1+b_t)$，其中 $b_t=\lvert D_{J_{t+1}}\vec n_t\rvert^2\le1$。因此 $B_t n_i(t)=n_i(0)e^{S_i(t)}$。取 $A_t=B_tR_t$，则 $A_{t+1}^2=4B_t^2b_t$，从而
+
+$$
+B_{t+1}^2-B_t^2=A_{t+1}^2(1/2+b_t/4).
+$$
+
+临界时 $g_i$ 在三行的取值为 $\log2,-(\log2)/2,-(\log2)/2$，平稳均值为零。有限马尔可夫链的强大数律给出各 $S_i(t)=o(t)$，故 $H_t=\max_{k\le t,i\in I}S_i(k)=o(t)$。上式求和，利用 $A_k^2\le e^{2H_t}$，得 $\log B_t\le H_t+O(\log(t+2))$。又有 $\log(1+b_t)\ge b_t/2\ge c^2R_t^2/2$，所以平方半径的时间平均为零，下极限也为零。
+
+为证上极限，设 $Y_t=\min_{i\in I}(4-\log\lvert n_i(t)\rvert-g_i(J_t)/3)>1$，根据截至 $t$ 的历史选一个取到最小值的 $i$。转移矩阵 $P$ 满足 $Pg_i=g_i/4$。于是 $Y_{t+1}\le Y_t+\xi_t+\log(1+b_t)$，其中 $\xi_t=(g_i(J_t)-4g_i(J_{t+1}))/3$ 的条件均值为零，绝对值至多 $2\log2$。它的两个可能值相距 $2\log2$，其中一值的概率为 $1/4$ 或 $1/2$，故条件方差至少为 $3(\log2)^2/4$。由 $Y_t$ 的定义，每个分量绝对值至多 $e^{4+(\log2)/3-Y_t}$，因而 $\log(1+b_t)\le C e^{-2Y_t}$。对 $\log(Y_t+\xi_t)$ 作二阶泰勒估计，负的条件二阶项量级为 $Y_t^{-2}$，而最后的正增量至多 $C e^{-2Y_t}/(Y_t-2\log2)$。故存在 $L,d>0$，当 $Y_t>L$ 时，$\log Y_t$ 的条件期望增量至多 $-d/Y_t^2$。
+
+以 $\sigma$ 表示首次进入 $Y_t\le L$ 的时刻。停住的 $\log Y_t$ 是非负超鞅，几乎必然收敛到有限值。漂移不等式求和给出 $\mathbb E\sum_{t<\sigma}Y_t^{-2}<\infty$。若永不进入，收敛性会让 $Y_t$ 有界，使该级数发散。因此等待任意固定拍数后也几乎必然再进入。每次进入时，某个分量绝对值 $w$ 至少为固定的 $\delta=e^{4-(\log2)/3-L}>0$。若其对应的行连续当拍，$w$ 单调不减，经过 $k$ 拍后，其余分量与它的平方比之和至多 $\delta^{-2}c^{2k}$。给定 $0<\varepsilon<1$，先取 $k$ 使 $a=(1+\delta^{-2}c^{2k})(1-\varepsilon)^2<1$。此后只要 $w\le1-\varepsilon$，每拍它至少乘以 $2/(1+a)>1$。故存在统一的有限长度 $m$ 使半径达到 $1-\varepsilon$。该行连续 $m$ 拍的条件概率至少为 $2^{-(m+1)}$。在相隔至少 $m$ 拍的进入时刻尝试，连续 $N$ 次失败的概率至多为 $(1-2^{-(m+1)})^N$。从每次尝试重新计数可知几乎必然成功无穷多次。令 $\varepsilon$ 沿可数序列趋零，即得上极限。第 1 条的两对本征值给出纯度的三个结论。
+:::
 
 **与丢掉标签的两槽映射、与 J.3 的闭合帧。** 赤道上的半径走的映射 $z\mapsto\chi(cz)=2cz/(1+c^2z^2)$，与 J.5 结论 2 第 2 条两叶等权时的 $x\mapsto2cx/(1+c^2x^2)$ 是同一个，不动点都是 $x_*$。但两者不是同一件事：那里是丢掉标签之后两叶上的平均态，这里是保留标签时叶内一个族的动力学，而且只在同一行一直当拍时才只走这个映射。赤道上的圆指认如下（手工推导）。同一行 $l$ 一直当拍时，在第 $l$ 行的顶点标架里一拍就是四个槽上 J.3 的一拍 $T_\eta$（J.5 结论 4 的证明 (ii)），所以第 6 条的不动点就是 J.3 的闭合帧。在这个标架里，赤道上的态是 $\tfrac14\bigl(I+x_*(\cos\phi\,A_{l'}+\sin\phi\,A_{l''})\bigr)$，对角元全是 $\tfrac14$，本征值 $\tfrac14(1\pm x_*)$ 各两重：这是 J.3「秩二的块：闭合的等边多边形」里 $m=4$、$\lambda_+$ 二重的块（菱形块），那里的二次式给出 $\lambda_+=\tfrac14\bigl(1+\sqrt{1-\eta^2/c^2}\bigr)=\tfrac14(1+x_*)$。$A_{l'}$、$A_{l''}$ 在这个标架里是两种不同的配对（例：$a=i$、$l$ 为轴标架时是 $X\otimes I$ 与 $W\otimes W$，配对 $\{13\},\{24\}$ 与 $\{14\},\{23\}$），所以一般的 $\phi$ 给出连通四个槽的一块；只有 $\phi$ 是 $\tfrac\pi2$ 的整数倍的四个点上，它分成两个带相干的两槽帧的等权直和，这就是 J.3 所说的“菱形压扁成两条重合的边”。反过来，在一个顶点标架里，对角元全是 $\tfrac14$ 的秩二块 $\tfrac14\bigl(I+x_*Y\bigr)$（$Y$ 对称、$Y^2=I$、对角元为零）恰是这六个量子比特族的赤道圆：$Y$ 是另两行的六个矩阵的组合，$Y^2=I$ 要求每一行至多用一个、两行用的又不在同一列，即恰是一对反交换的矩阵。六个圆首尾相接成一圈：共用一格的两个圆在那一格的正负两点相交，每个圆恰与另两个相交，交点合起来就是那十二个两槽帧的直和，所以六个圆合起来连通。所以这一圈连续的闭合帧 J.3 已经列出；本页只是指出它在量子比特族里，是赤道。
 
@@ -172,6 +197,6 @@ $P_{b,k}=\pm L_aR_{a'}$ 时 $\zeta_{b,k}=\pm\mathsf K_{aa'}$，纯度是 $(1+\lV
 ## 尚未证明的部分
 
 - 非线性的不变集没有分类：凸的不变集只定出了线性包（「线性的不变族只有这些」第 3 条），集合本身没有分类，已知其中有不是 $\operatorname{Fix}(H)$ 的（同一段第 4 条）。
-- 量子比特族：$c=2^{-3/2}$ 时半径的上极限没有判定（第 5 条的下界论证要 $\Lambda>0$）；半径的长时间分布没有求出。
+- 对超临界区间 $2^{-3/2}<c<1$，半径的长时间分布仍有待确定。
 - 平面族：$\tfrac12<c<0.55$ 时根标架那一对的增长只有数值；两个失稳方向的增长率是否存在（时间平均是否收敛）没有证明，只有上下界；$c\le\tfrac12$ 时没有讨论。
 - 各族之内的去向大多只有数值：九维的族就是全体单叶的态，$\eta$ 不超过 J.5.2 的 $\eta_{**}$ 时，勒贝格几乎所有的态几乎必然趋于某个根标架已经证明（[J.5.2](appendix-j-s05-s02-klein64-slow-diffusion.md#sec-klein64-mixed-initial-states)）；其余的 $\eta$ 下九维的族，以及五、四维的族是否几乎必然趋于所含的根标架，顶点标架族是否几乎必然趋于顶点族（「顶点族的横向」第 5 条只给出标架内两个方向在线性化里的收缩），六维的族里哪些态不趋于根标架、它们长时间停在哪里，都没有证明；大六边形族之内的去向本页没有讨论（$\eta$ 很小时见 J.5.2）。
