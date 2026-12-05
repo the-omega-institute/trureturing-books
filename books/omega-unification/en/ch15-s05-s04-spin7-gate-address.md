@@ -257,6 +257,35 @@ Without such a path only the center, up to two singleton competitors and their u
 
 Deleting a vertex gives $29$ coordinates and $42$ initial comparisons, with a suffix of at most four. The truthful-prefix lower bound from the preceding section gives $C+2=46$. The strict two-batch lower bound and the contracted-graph construction give $C+3=47$.
 
+## The one-query separation holds in all sufficiently large odd orders {#ou-spin-coordinate-odd-orders}
+
+For every sufficiently large odd $n$, let $C=\lceil3n/2\rceil$. The optimal pair-comparison budgets against two flips and $f$ marked erasures are
+
+$$
+Q_{\mathrm{pair}}(n;2,f)=C+2+f,\qquad B_2(n,f)=C+3+f.
+$$
+
+Both exact values hold on any known support containing one address and its $n$ singleton-cut neighbors. The preceding lower bounds already apply to that support, and the contracted Petersen construction gives the two-batch upper bound. The remaining step is to supply the cubic graph for the four-query adaptive suffix on every sufficiently large even order $N=n+1$.
+
+**The pairing model.** Give each of the $N$ vertices three labelled half-edges and pair all $3N$ half-edges uniformly. We prove that the probability of girth at least eight has a positive limit, while the probability of any cut of size at most seven with both shores of size at least eight tends to zero. The first event includes simplicity. Together the events give a connected simple graph with no cut of size at most seven having a cycle on both shores. Connectivity follows because each component of a cubic graph contains a cycle, so if there were more than one component, both shores of a component cut would have at least eight vertices.
+
+**Short cycles.** Let $Y$ count cycles of lengths $1$ through $7$, where a loop is a cycle of length one and a pair of parallel edges is a cycle of length two. A specified length-$\ell$ cycle is obtained by ordering $\ell$ distinct vertices and choosing an ordered pair of distinct half-edges at each. The count is $(N)_\ell 6^\ell/(2\ell)$ after dividing by the cyclic orders and the two orientations, with the same half-edge count for $\ell=1,2$. Here $(N)_\ell=N(N-1)\cdots(N-\ell+1)$. The probability of all $\ell$ prescribed pairs occurring is $\prod_{i=0}^{\ell-1}(3N-2i-1)^{-1}$. Its contribution to the mean therefore tends to $2^\ell/(2\ell)$.
+
+For each fixed $j$, the falling factorial $(Y)_j$ counts ordered collections of distinct short cycles. Collections on disjoint vertex sets give the limiting moment $\lambda^j$, where $\lambda=\sum_{\ell=1}^{7}2^\ell/(2\ell)$, by the same pairing count with all vertices distinct. For a compatible intersecting collection, at least one connected component of its union contains two different cycles. That component has more edges than vertices, since the two cycle edge sets are distinct nonzero vectors in its binary cycle space. Each other component has at least as many edges as vertices. A union type with $v$ vertices and $b$ edges has $O(N^v)$ embeddings including half-edge choices, each of probability $O(N^{-b})$. Since $j$ is fixed, only finitely many union types occur, and the intersecting contribution is $O(N^{-1})$. Incompatible pairings contribute zero. Thus $\mathbb E[(Y)_j]\to\lambda^j$. The upper and lower Bonferroni bounds for $\Pr(Y=0)$ are alternating partial sums of $\mathbb E[(Y)_j]/j!$. First take $N\to\infty$ at each fixed truncation and then let the truncation grow. Both bounds converge to $e^{-\lambda}>0$.
+
+**Cuts of size at most seven.** Fix a subset of $s$ vertices, with $8\le s\le N/2$, and put $M=3N$ and $a=3s$. A cut can have size $c$ only when $c\equiv s\pmod2$. When this holds, choose the $c$ half-edges on each side, match them in $c!$ ways, and pair the rest internally. The count is $\binom ac\binom{M-a}c c!(a-c-1)!!(M-a-c-1)!!$ out of $(M-1)!!$ pairings. Expanding the double factorials gives
+
+$$
+\frac{2^c}{\binom Ma}
+\binom{M/2}{c}\binom{M/2-c}{(a-c)/2}.
+$$
+
+For fixed $s,c$, choosing and realizing the $(3s-c)/2$ internal pairs in the fixed shore costs $O(N^{-(3s-c)/2})$. There are $O(N^s)$ shores, so the expected count is $O(N^{(c-s)/2})$. Since $s\ge8$, $c\le7$ and $s,c$ have the same parity, this is $O(N^{-1})$. This bound suffices for $s<48$.
+
+For larger $s$, put $x=s/N$ and $H(x)=-x\log x-(1-x)\log(1-x)$. The last binomial coefficient in the probability is at most $\binom{M/2}{\lfloor a/2\rfloor}$ by adjoining a prescribed $\lfloor c/2\rfloor$-element subset of the $c$ excluded slots. This is at most $\exp[(M/2)H(x)]$, because $x\le1/2$ and $H$ increases up to $1/2$. The denominator is at least $\exp[MH(x)]/(M+1)$, since the probability at $a$ is maximal in the binomial law with parameters $M,x$. The $\binom Ns$ choices of shores contribute at most $\exp[NH(x)]$. Therefore for each permitted $s$ and $0\le c\le7$ the expected count is $O(N^8\exp[-NH(x)/2])$, with an absolute constant. If $48\le s\le\sqrt N$, use $H(x)\ge x\log(1/x)$ to bound it by $O(N^{8-s/4})$. If $\sqrt N\le s\le N/2$, use $H(x)\ge x\log2$ to get an exponential bound in $\sqrt N$. Summing over $s$ and $c$ now gives $o(1)$.
+
+There is thus a pairing with both required properties at each sufficiently large even $N$. Deleting a vertex and applying the four-query suffix proves the adaptive upper bound. The argument gives existence in every sufficiently large odd query dimension. The order-$29$ construction above gives a concrete dimension with the same separation.
+
 ## Address parity and intrinsic TFT lift signs {#ou-spin7-tft-scope}
 
 The commutator cancels the lift signs of both $U$ and the comparison factor. It reads a linear function of the color address and cannot recover the unknown overall sign above a fixed color. TFT has a different unknown: the fixed lift sign of each indexed token. If $T_j=(-1)^{z_j}T_j^0$, every word, including inverse letters, satisfies
