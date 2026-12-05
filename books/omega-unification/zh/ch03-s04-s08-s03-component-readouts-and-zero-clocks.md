@@ -104,6 +104,44 @@ $$
 
 `ARGUED` 还能直接消去隐藏相位。记三个条件均值为 $A=sx$、$B=sT(x)$、$C=sT(T(x))$，两次使用倍角公式给出 $4A^2B-2B-C=s$。以 $4/7$ 的概率在增益 $(1,1,2)$ 上分别读三个条件独立、共用相位的比特，输出读数乘积。以 $2/7$ 或 $1/7$ 的概率分别选增益 $2$ 或 $4$，读一个比特并将符号反转。每次在观察相位前随机选定操作，因而对每个 $s,\theta$，输出的条件期望都是 $s/7$，答对概率都是 $4/7$。各次实验之间可以重抽零点。[判据与推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433492871)
 
+**方向标签要有多可靠，两个增益才分得清正负号？** 在上文的实余弦读数上再记录正交分量。设方向标签取值 $\pm1$，与相位独立，判对概率为 $(1+\beta)/2$。同一未知相位 $\theta$ 在增益 $k=1,2$ 上给出总体复均值 $s(\cos k\theta+i\beta\sin k\theta)$，其中 $s=\pm1$。每个均值允许落入同样大的欧氏误差圆盘。判别符号时，两个候选可以使用不同的隐藏相位。
+
+::: {.proposition #prop-ou-dyadic-orientation-margin title="带不完全方向标签的双增益抗噪半径" status="written-proof" proof="pf-ou-dyadic-orientation-margin" source="Issue #6142, comment 7434282552" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1578"}
+令 $b=\beta^2$，$0\le\beta\le1$，并令 $b_*=(9+\sqrt{33})/24$。用两个复读数误差模长的最大值作距离，正负符号像之间的半距为
+$$
+D(\beta)=
+\begin{cases}
+\beta(\sqrt{b+8}-\beta)/4,& b\le b_*,\\
+\sqrt{1+3b}/4,& b\ge b_*.
+\end{cases}
+$$
+误差半径严格小于 $D$ 时符号唯一。达到 $D$ 时，一对最近读数的逐坐标中点同时容许两种符号。
+:::
+
+::: {.proof #pf-ou-dyadic-orientation-margin}
+设两种符号的相位分别为 $\theta,\phi$，记 $x=|\cos((\theta-\phi)/2)|$，$y=|\cos((\theta+\phi)/2)|$。和角与差角可独立选取，所以 $(x,y)$ 遍历单位正方形。用和差化积公式，两个增益下的半距分别为 $x\sqrt{b+(1-b)y^2}$ 与 $|2x^2-1|\sqrt{b+(1-b)(2y^2-1)^2}$。求其最大值的最小值时，可将 $y^2>1/2$ 换为 $1-y^2$。设 $t=1-2y^2$，则 $0\le t\le1$。记 $a=(1+b-(1-b)t)/2$，$v=b+(1-b)t^2$。对 $b>0$，固定 $t$ 后存在唯一的最优 $x\in(0,1/\sqrt2)$，使递增的 $x\sqrt a$ 与递减的 $(1-2x^2)\sqrt v$ 相等。超过该区间后两个半距都递增。对 $r\ge0$、$a\ge2r^2$，代入 $x=r/\sqrt a$ 可知，此最优半距至少为 $r$ 当且仅当
+$$
+F=(a-2r^2)^2v-r^2a^2\ge0 .
+$$
+
+先取 $b\ge b_*$，$r^2=(1+3b)/16$，于是 $a\ge b\ge2r^2$。直接展开得
+$$
+64F=(1-b)(2t-1)^2\,\cdot\,
+\bigl[4(1-b)^2t^2-2(1-b)(1+3b)t+2b^2+3b-1\bigr].
+$$
+因 $b_*>3/7$，括号在 $[0,1]$ 上单调不增。它在 $t=1$ 处的值为 $12b^2-9b+1\ge0$。取 $x=y=1/2$ 即达到 $r$。
+
+对 $0<b<b_*$，取 $r=\beta(\sqrt{b+8}-\beta)/4$。这等价于 $b=2r^2/(1-r)$，故 $a\ge b\ge2r^2$，且 $0<r<(1+\sqrt{33})/16<3/7$。代入 $b$ 后，令 $K(t)=4(1-r)^3F/[(1-t)(1+r)(2r-1)]$。消去因子后它是三次多项式，其判别式为
+$$
+4r^2(8r^2-r-1)(32r^4+28r^3+3r+1)(r+1)^3(2r-1)^3(r-1)^7<0 .
+$$
+故 $K$ 只有一个实根，且该根为单根。两个端值 $K(0)=r^2(2r-1)(8r^3-7r^2+2r+1)$ 与 $K(1)=8r^3(4r^3-r^2+2r-1)$ 均为负。前者用到凹函数 $1+2r-7r^2$ 在 $[0,1/2]$ 两端均为正。后者用到括号内的函数严格递增，在 $3/7$ 时仍为 $-4/343$。所以 $K$ 在 $[0,1]$ 上为负，$F\ge0$。令 $y=0$、$x=(\sqrt{b+8}-\beta)/4$ 即取等。
+
+在分界点 $b=b_*$，两支所列的相位对都取等。对 $b=1$，任意 $y$ 配 $x=1/2$ 给出半距 $1/2$。对 $b=0$，两项同时为零恰在 $(x,y)=(0,1/\sqrt2)$ 或 $(1/\sqrt2,0)$，故零误差也容许双解。两种符号的像紧致，最近对一定存在，由三角不等式和最近对中点得到误差半径结论。
+:::
+
+当 $\beta=1/2$ 时，半径为 $(\sqrt{33}-1)/16\approx0.296535$。当 $\beta=4/5$ 时，最近相位对已换到第二支，半径为 $\sqrt{73}/20\approx0.427200$。[多项式恒等式、判别式与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434282552)
+
 <a id="mirror-quarter-bridge-mixture-two-times"></a>
 
 **只看末端分支，怎样估计三种制备各占多少？** `MODEL` 每次试验先用固定概率 $(w_0,w_1,w_2)$ 选择[三种制备](#mirror-quarter-native-zero-clock-three-returns)之一，依次为只测终点且保持纵标、中点投影且保持纵标、中点投影且重抽纵标。两种时长使用同一组概率，给定机制后的谱抽样及投影均沿用前节的标定。对半段时长 $t_q=\log(q)/3$，写 $f=F(\log q),g=F(\log(q^2))$，则三个纯制备的末端返回率分别为

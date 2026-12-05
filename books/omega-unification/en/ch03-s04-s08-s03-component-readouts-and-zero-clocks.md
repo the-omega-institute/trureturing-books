@@ -104,6 +104,44 @@ Put $T(x)=2x^2-1$ and $V(x)=(x,T(x),T(T(x)))$. The distance is the minimum of $\
 
 `ARGUED` There is also a direct way to eliminate the phase. Write the three conditional means as $A=sx$, $B=sT(x)$ and $C=sT(T(x))$. Applying the doubling formula twice gives $4A^2B-2B-C=s$. With probability $4/7$, read three conditionally independent bits at gains $(1,1,2)$ sharing the same phase, and output their product. With probabilities $2/7$ and $1/7$, respectively, read one bit at gain 2 or 4 and reverse its sign. Choose the operation before observing the phase. For each $s,\theta$ the expected output is $s/7$, giving success probability $4/7$. A fresh zero may be drawn between trials. [Criterion and derivation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433492871)
 
+**How reliable must an orientation label be for two gains to distinguish the sign?** Add a quadrature measurement to the preceding real cosine readout. An orientation label takes values $\pm1$, independently of the phase, and is correct with probability $(1+\beta)/2$. One hidden phase $\theta$ gives the population means $s(\cos k\theta+i\beta\sin k\theta)$ at gains $k=1,2$, with $s=\pm1$. Each mean admits a Euclidean error disk of the same radius. The two competing signs may use different hidden phases.
+
+::: {.proposition #prop-ou-dyadic-orientation-margin title="Two-gain noise radius with an imperfect orientation label" status="written-proof" proof="pf-ou-dyadic-orientation-margin" source="Issue #6142, comment 7434282552" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1578"}
+Put $b=\beta^2$ with $0\le\beta\le1$, and let $b_*=(9+\sqrt{33})/24$. Measure two-readout errors by the larger of their complex moduli. The half-distance of the two sign images is
+$$
+D(\beta)=
+\begin{cases}
+\beta(\sqrt{b+8}-\beta)/4,& b\le b_*,\\
+\sqrt{1+3b}/4,& b\ge b_*.
+\end{cases}
+$$
+An error radius strictly below $D$ determines the sign uniquely. At $D$, the componentwise midpoint of a closest pair is consistent with both signs.
+:::
+
+::: {.proof #pf-ou-dyadic-orientation-margin}
+Let $\theta,\phi$ be the phases under the two signs. Write $x=|\cos((\theta-\phi)/2)|$ and $y=|\cos((\theta+\phi)/2)|$. The half-sum and half-difference of the phases can be chosen independently, so $(x,y)$ ranges over the unit square. Sum-to-product gives the half-distances $x\sqrt{b+(1-b)y^2}$ and $|2x^2-1|\sqrt{b+(1-b)(2y^2-1)^2}$ at the two gains. To minimize their maximum we may replace $y^2>1/2$ by $1-y^2$. Set $t=1-2y^2$, so $0\le t\le1$, and put $a=(1+b-(1-b)t)/2$, $v=b+(1-b)t^2$. If $b>0$, the unique optimum at fixed $t$ occurs at the crossing of the increasing $x\sqrt a$ and decreasing $(1-2x^2)\sqrt v$ in $(0,1/\sqrt2)$. Both half-distances increase beyond that interval. For $r\ge0$ and $a\ge2r^2$, evaluating at $x=r/\sqrt a$ shows that the optimum is at least $r$ exactly when
+$$
+F=(a-2r^2)^2v-r^2a^2\ge0 .
+$$
+
+First suppose $b\ge b_*$ and put $r^2=(1+3b)/16$. Then $a\ge b\ge2r^2$, and expansion gives
+$$
+64F=(1-b)(2t-1)^2\,\cdot\,
+\bigl[4(1-b)^2t^2-2(1-b)(1+3b)t+2b^2+3b-1\bigr].
+$$
+Since $b_*>3/7$, the bracket is nonincreasing on $[0,1]$. Its value at $t=1$ is $12b^2-9b+1\ge0$. The choice $x=y=1/2$ attains $r$.
+
+For $0<b<b_*$ take $r=\beta(\sqrt{b+8}-\beta)/4$. Equivalently $b=2r^2/(1-r)$, so $a\ge b\ge2r^2$ and $0<r<(1+\sqrt{33})/16<3/7$. After substituting for $b$, put $K(t)=4(1-r)^3F/[(1-t)(1+r)(2r-1)]$. Cancelling common factors gives a cubic whose discriminant is
+$$
+4r^2(8r^2-r-1)(32r^4+28r^3+3r+1)(r+1)^3(2r-1)^3(r-1)^7<0 .
+$$
+Thus $K$ has exactly one real root, which is simple. Its endpoint values $K(0)=r^2(2r-1)(8r^3-7r^2+2r+1)$ and $K(1)=8r^3(4r^3-r^2+2r-1)$ are both negative. For the first, the concave polynomial $1+2r-7r^2$ is positive at both ends of $[0,1/2]$. For the second, the cubic in parentheses is strictly increasing and still equals $-4/343$ at $3/7$. Hence $K<0$ on $[0,1]$ and $F\ge0$. Equality is attained at $y=0$ and $x=(\sqrt{b+8}-\beta)/4$.
+
+At $b=b_*$ both displayed pairs attain the minimum. At $b=1$ any $y$ with $x=1/2$ gives half-distance $1/2$. At $b=0$ the two expressions vanish together precisely at $(x,y)=(0,1/\sqrt2)$ and $(1/\sqrt2,0)$, so exact observations can fit both signs. The sign images are compact. Applying the triangle inequality and taking the midpoint of a closest pair gives the noise-radius assertion.
+:::
+
+At $\beta=1/2$ the radius is $(\sqrt{33}-1)/16\approx0.296535$. At $\beta=4/5$ the minimizing pair lies on the second branch and the radius is $\sqrt{73}/20\approx0.427200$. [Polynomial identities, discriminant and numerical replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434282552)
+
 <a id="mirror-quarter-bridge-mixture-two-times"></a>
 
 **How can terminal-component returns estimate the fractions of all three preparations?** `MODEL` In each trial choose one of the [three preparations](#mirror-quarter-native-zero-clock-three-returns) with fixed probabilities $(w_0,w_1,w_2)$. In order these are terminal observation with a retained ordinate, midpoint projection with retention, and midpoint projection with a redraw. Use the same fractions at both durations and the preceding conditional calibrations for spectral draws and projections. For half-duration $t_q=\log(q)/3$ put $f=F(\log q),g=F(\log(q^2))$. The three pure terminal return rates are
