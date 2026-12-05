@@ -319,6 +319,34 @@ The three class totals can vary in two real dimensions, leaving a kernel of dime
 
 This gives an operational meaning to agreement on an observation. Two angular tables can carry different path dependence while assigning exactly the same probabilities to every phase measurement available to the specified instrument. The indistinguishability persists in exact arithmetic.
 
+<a id="ou-angular-cyclic-views"></a>
+
+**What do three views of the same ray add?** Use the [four-digit angular lookup](#ou-nested-phase-address). In the original coordinates the first three digits form an address $g$ and the last digit is $h$. Take a strictly positive $64\times4$ joint probability table and fix its row and column marginals in these original coordinates. Assume the cell boundaries have probability zero. Each setting permutes the axes of the root triangle and reads the same physical direction in the resulting frame. Separate samples give a label histogram for each setting. Reading all settings on one draw also records which labels occurred together.
+
+::: {.proposition #prop-ou-angular-cyclic-views title="Three cyclic views attain the observable rank of all six coordinate permutations" status="written-proof" proof="pf-ou-angular-cyclic-views" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436566197" request="https://github.com/the-omega-institute/trureturing-requests/issues/1604"}
+On the $189$-dimensional real space of fixed-marginal perturbations, the separate histograms of the three cyclic coordinate settings together have rank $27$. Their joint label histogram on one ray has rank $66$. All six coordinate permutations together still have joint rank $66$, and any two have joint rank at most $53$. With independent uniform quarter-turn phase masks at the six settings their joint histogram has rank $65$. One additional measurement of the imaginary part of a two-port relative phase with a shared reference recovers the sixty-sixth direction.
+:::
+
+::: {.proof #pf-ou-angular-cyclic-views}
+Generate the $256$ cells. Apply the same coordinate permutation to each of the three vertex vectors of a cell, reduce each to its primitive integer ray and identify the unordered triple in the original table. Form the tuple of labels for the same ray in the chosen settings. With independent uniform quarter-turn masks at the ports, replace each component by its fourth power to identify the observable phase orbit. For each observation class $C$ let $I_C$ be its indicator. The coefficient of its probability on the fixed-marginal perturbation indexed by $(g,h)$ is
+
+$$
+ I_C(g,h)-I_C(0,h)-I_C(g,0)+I_C(0,0),\qquad 1\le g\le63,\quad 1\le h\le3.
+$$
+
+Integer elimination on the class indicators gives $112$ raw joint classes and rank $66$ for the three cyclic settings. Stacking the rows from the three separate histograms gives rank $27$. The raw joint observations from all six permutations have $130$ classes. At $22$ first-frame addresses each of the four last digits is identified individually, giving $88$ singleton classes. Each of the other $42$ addresses contributes one quartet whose mass is already fixed by its row marginal. This leaves at most $22\cdot3=66$ observable within-row contrasts. Checking all $15$ pairs of settings gives maximum rank $53$. Independent masks at all six ports give $107$ classes and rank $65$. [Cell indexing, integer matrices and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436566197)
+
+Let a signed perturbation $W$ have just three nonzero rows, with columns in last-digit order $h=0,1,2,3$.
+
+$$
+ W_{51}=(0,1,-1,0),\qquad W_{55}=(-1,0,1,0),\qquad W_{59}=(1,-1,0,0).
+$$
+
+Its row and column sums vanish. With six independent masks the six signed cells cancel in pairs in their observation classes. Thus $P$ and $P+\epsilon W$ have the same joint histogram for sufficiently small $\epsilon$. Now read phases $z_0,z_3$ in the original coordinates and in the cyclic setting $(x,y,z)\mapsto(y,z,x)$, respectively. The same lookup gives an increment $16\epsilon/5$ in $\mathbb E\operatorname{Im}(z_0\overline{z_3})$. This extra observation detects the kernel direction and is itself a function of the raw six-view tuple, so the combined rank is exactly $66$. A common zero-clock factor $e^{it\Gamma}$ at the same delay and from the same draw at both ports cancels in this product.
+:::
+
+Permuting the axes specifies a geometric operation on the instrument. Across all six settings, $189-66=123$ directions of fixed-marginal variation still give identical observation probabilities. Interpreting such agreement as equality of elapsed proper time requires a clock model.
+
 ### When the reference must come from a hexagram gate {#ou-native-spin-reference}
 
 Returning to the two-turn logarithmic clock, we next restrict the reference for its signed inner product to one prepared by a bilateral gate.

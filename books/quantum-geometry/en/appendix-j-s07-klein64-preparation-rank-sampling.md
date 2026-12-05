@@ -345,6 +345,26 @@ $$
 For every nonnegative integer $H$, all entries of $H\rho$ are integers if and only if $M$ divides $H$. This includes $H=0$.
 :::
 
+The least common denominator of the matrix entries also puts the coherence entry on an integer scale. At fixed retention, which integers can occur on that scale as the matrix height varies?
+
+::: {.theorem #thm-ch39-klein64-coherence-numerator title="Coherence integers for two-coordinate pure preparations" status="written-proof" proof="pf-ch39-klein64-coherence-numerator" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/2a252722ff677356e17167e3e37e23832239c72e" source="Coherence and first matrix height at retention p/q, Exact entries and Local congruences" request="https://github.com/the-omega-institute/trureturing-requests/issues/1608"}
+Fix a reduced retention $m=p/q\in(0,1]$. Let $B$ be the product of the full prime powers in $p$ at $2$ and at all primes congruent to $3$ modulo $4$, with empty product $1$. For an integer $k\ge0$, there is an output $(X,Z)$ admitting a pure preparation with two rational coordinates per sheet whose original $8\times8$ matrix has least entry denominator $M$ and $k=|MX|/8$ if and only if $B\mid k$. The criterion holds in both the open and the closed ellipse. In particular, zero occurs, and the least positive coherence integer is $B$.
+:::
+
+::: {.proof #pf-ch39-klein64-coherence-numerator}
+The three entry types are $(1+Z)/8$, $(1-Z)/8$, and $X/8$. Multiplying by $M$ gives nonnegative integers $s,t$ for the first two and absolute value $k$ for the third. Thus $d=s+t=M/4$, $Z=(s-t)/d$, and $|X|=2k/d$. By [@prop-ch39-klein64-payload-multiplicity], two-coordinate pure preparation is equivalent to $1-(qX/p)^2-Z^2=w^2$ for some rational $w$. Set $C=pdw/2$. Substitution gives the determinant equation
+
+$$
+(kq)^2+C^2=p^2st.
+$$
+
+Since $C^2$ is integral, so is $C$. If a prime $\ell\equiv3\pmod 4$ divides a sum of two squares, it divides both bases because $-1$ has no square root modulo $\ell$. If $4$ divides a sum of two squares, both bases are even. Repeatedly dividing out the square of each prime in $B$ gives $B\mid kq$, hence $B\mid k$ since $\gcd(p,q)=1$.
+
+Conversely, suppose $B\mid k$ and put $P=p/B$. At each prime dividing $P$, a square root of $-1$ exists because the prime is $1$ modulo $4$. The derivative $2i$ at any such root is a unit, so the root lifts to all prime powers. The Chinese remainder theorem gives $i^2\equiv-1\pmod{P^2}$, with the condition vacuous for $P=1$. Choose $C>0$ with $C\equiv0\pmod B$ and $C\equiv ikq\pmod{P^2}$. The moduli are coprime, so both congruences can hold and $p^2\mid(kq)^2+C^2$. Take $s=1$, $t=((kq)^2+C^2)/p^2$, $d=1+t$, $X=2k/d$, and $Z=(1-t)/d$. Then $w=2C/(pd)>0$, so the output is in the open ellipse and admits a two-coordinate pure preparation. All entries clear at $4d$, and the first entry type is $1/(4d)$, so $M=4d$ is the least denominator. Its coherence integer is exactly $k$. [Source proof](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/2a252722ff677356e17167e3e37e23832239c72e#file-numerator-coherence-height-md)
+:::
+
+For $m=30/31$, the factor $B$ is $6$. Take $k=6$ and $C=102$. Then $186^2+102^2=30^2\cdot 5\cdot 10$. Setting $s=5$ and $t=10$ gives $(X,Z)=(4/5,-1/3)$ with deficit $(34/75)^2$. The entry types are $5/60,10/60,6/60$, so $\gcd(5,10,6)=1$ makes $60$ their least denominator. Thus $k=6$ occurs at height $60$, whereas $k=1$ is excluded at every height.
+
 ::: {.theorem #thm-ch39-klein64-matrix-entry-height title="Rank-two fraction at cumulative matrix-entry height" status="written-proof" proof="pf-ch39-klein64-matrix-entry-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, matrix-entry height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1571"}
 Fix a positive integer depth in the equal-weight two-sheet channel and write the effective retention as $m=p/q\in(0,1]$ in lowest terms.
 
@@ -452,4 +472,38 @@ Restrict each ball by direction, for example to points whose projection lands in
 By sphere symmetry, $W=|Y|$ is uniform on $[0,1]$. Taking the trace of the square of the original matrix gives $P=(2-W^2)/8$, so on the support its CDF is $\Pr(W\ge\sqrt{2-8u})$. Integration gives the mean $(2-1/3)/8=5/24$, and $W=1/2$ gives the median $7/32$.
 
 [Written source and localized direction estimate](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-square-purity-md) · [Fixed enumeration receipt](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-direction-enumeration-txt)
+:::
+
+### Which exact matrix heights contain outputs? {#sec-klein64-matrix-height-support}
+
+A cumulative sample gathers points of height at most $H$. At a single exact height $M$, the first question is whether there are any points to sample. With retention $m$ fixed, the square-deficit criterion for a two-coordinate preparation is that $1-(X/m)^2-Z^2$ be a rational square. Zero deficit gives the boundary of the ellipse.
+
+::: {.theorem #thm-ch39-klein64-matrix-height-support title="Exact matrix heights of two-coordinate rational pure preparations" status="written-proof" proof="pf-ch39-klein64-matrix-height-support" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba" source="Appendix J.7, exact height support" request="https://github.com/the-omega-institute/trureturing-requests/issues/1600"}
+Fix the reduced effective retention $m=p/q\in(0,1]$ of the equal-weight two-sheet channel. Write $q=2^tq_0$ and $M=2^jR$ with $q_0,R$ odd, where $M$ is the least common denominator of the original $8\times8$ output matrix entries. Let $Q_-$ be the product of the prime-power factors of $q_0$ at primes congruent to three modulo four, with empty product $1$. Put $L_0=R/\gcd(R,Q_-)$.
+
+If the closed ellipse contains an output of exact height $M$ with a rational pure preparation using two coordinates per sheet, then $j$ satisfies the table. There is a threshold $M_0$ depending on $p,q$ such that for every $M\ge M_0$ the table also guarantees such an output in the open ellipse. Thus with either boundary convention, only finitely many heights allowed by the table can be empty.
+
+| Retention denominator | Condition on the odd part | Allowed $j$ |
+| --- | --- | --- |
+| $t=0$ | Any $R$ | $2,3$ |
+| $t\ge1$ | $L_0\equiv1\pmod4$ | $2\le j\le\max(3,t+1)$ or $j=t+3$ |
+| $t\ge1$ | $L_0\equiv3\pmod4$ | $j=t+2,t+3$ |
+
+The natural density of occupied heights among positive integers is the same for both boundary conventions. It is $3/16$ for odd $q$, $5/32$ for $q\equiv2\pmod4$, and $1/8$ for $4\mid q$. For example, at $m=1/3$ the table allows $M=12$, but even the closed ellipse contains no such output at that height.
+:::
+
+::: {.proof #pf-ch39-klein64-matrix-height-support}
+Write an unattenuated sphere lift in primitive integer coordinates as $(a,y,b)/L$, where $a^2+y^2+b^2=L^2$ and $L>0$. Reduction modulo four shows that $L$ is odd and exactly one numerator is odd. The attenuated coordinates are $(pa/(qL),b/L)$. Set $d=\gcd(a,q_0)$ and $h=\gcd(p,b,L)$. Primitivity implies $\gcd(a,b,L)=1$, since a prime dividing $a,b,L$ also divides $y$. The common cancellation is therefore $\gcd(a,q)h$, leaving $(A',B',D')=(pa,qb,qL)/(\gcd(a,q)h)$. The matrix-entry height formula gives $M=4D'$ when $D',B'$ are both odd and $A'$ is even, and $M=8D'$ otherwise. Thus $R=(q_0/d)(L/h)$. [Matrix-entry height formula](#thm-ch39-klein64-matrix-clearing)
+
+If a prime $\ell\equiv3\pmod4$ divides $L$, it divides neither $a$ nor $b$. Otherwise the other two squares sum to zero modulo $\ell$, forcing both numerators to be multiples of $\ell$ and contradicting primitivity. Thus no such prime divides $h$. If $\ell^e\parallel q_0$, write $w=v_\ell(R)$ and $k=v_\ell(d)$. Then $v_\ell(L)=w-e+k$, and $k>0$ forces $v_\ell(L)=0$. Hence $k=\max(e-w,0)$. The factors removed from $R$ at these primes give precisely $\gcd(R,Q_-)$, while the remaining odd factors involved in the cancellation are one modulo four. It follows that $L\equiv L_0\pmod4$.
+
+At $2$, take the sector with $b$ odd. A Gaussian pair for the lift has a $2$-adic Gaussian unit $\alpha$ and a second coordinate $w\alpha$ with $w\in(1+i)\mathbb Z_2[i]$, after interchanging the two if necessary. With $N$ denoting the Gaussian norm, $L=N\alpha(1+Nw)$, and the even numerators are the real and imaginary parts of $w$ times $2N\alpha$, up to signs. Odd Gaussian norms are one modulo four. Thus both even numerators have valuation one if $L\equiv3\pmod4$, and both have valuation at least two if $L\equiv1\pmod4$. The choices $w=1+i$ and $w=2^{s-1}$ for $s\ge2$ realize those respective valuations at a chosen even numerator, since every $2$-adic unit congruent to one modulo four is a Gaussian norm. Permuting the sphere coordinates realizes the other positions of the odd numerator. Put $s=v_2(a)$ with $v_2(0)=+\infty$. Cancellation gives $v_2(D')=\max(t-s,0)$, and the short branch $M=4D'$ occurs exactly when $b$ is odd and $s>t$. If $s<t$, then $j=t+3-s$. If $s=t$, then $j=3$. If $s>t$, then $j=2$ for odd $b$ and $j=3$ for even $b$. Substitution gives the table. [Local constructions in the companion proof](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba#file-coset-challenge-md)
+
+Conversely, for an allowed $M$, choose $h=1$, $d=q_0/\gcd(R,q_0)$ and $L=R/\gcd(R,q_0)$. If a prime congruent to three modulo four divides $d$, then $L$ is a unit there. The odd-prime constructions in the companion proof show that this is the only additional restriction at those primes. Denominator primes congruent to one modulo four allow any required valuation of $d$, and the numerator primes allow $h=1$. Combine these choices and the dyadic sector by the Chinese remainder theorem. This gives a class $r$ of Gaussian pairs modulo $T=2^{t+2}(pq)_{\mathrm{odd}}$, where $(pq)_{\mathrm{odd}}$ is the odd part of $pq$. The class is primitive at every Gaussian prime dividing $T$ and fixes the required cancellation and height branch. For $Q(\alpha,\beta)=N\alpha+N\beta$, the required norm is $n=L$ for odd $b$ or $2L$ for even $b$, and $n\equiv Q(r)\pmod{2T}$. [Odd-prime constructions and congruence conditions](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba#file-coset-challenge-md)
+
+For fixed $T$ and classes satisfying these hypotheses, the coset estimate (7)–(9) gives at least a constant times $n^{1-\varepsilon}$ globally primitive Gaussian pairs for sufficiently large $n$, for example with $\varepsilon=1/8$. The bound is uniform over compatible classes. At fixed $p,q$, $n$ is proportional to $M$ with a factor determined by the chosen branch. The equator $y=0$ accounts for only $O_\varepsilon(L^\varepsilon)$ lifts at each $L$, and each lift has four Gaussian representatives related by common units. Thus every sufficiently large allowed height has a lift with $y\ne0$, which projects into the open ellipse. [Coset count and equatorial estimate](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba#file-coset-main-md)
+
+Among odd classes modulo $4Q_-$, the map $R\mapsto-R$ exchanges the two residues of $L_0$ modulo four, so each has half the density in a fixed $j$ layer. The layer itself has density $2^{-j-1}$. For $t=0$ take all of layers $2,3$. For $t=1$ take half of layer $2$ and all of layers $3,4$. For $t\ge2$ take half of each layer from $2$ through $t+2$ and all of layer $t+3$. Summing gives the three densities. Finite exceptions do not change these limits.
+
+At $m=1/3$ and $M=12$, only the $M=4D'$ branch is possible, so $D'=3$, $A'$ is even and $B'$ is odd. The closed ellipse imposes $|X|\le1/3$, hence $|A'|\le1$ and $A'=0$. Primitivity and $|Z|\le1$ leave $B'=\pm1$. Their deficit $8/9$ is not a rational square, so the shell is empty. [Original written proof](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba#file-height-support-md)
 :::

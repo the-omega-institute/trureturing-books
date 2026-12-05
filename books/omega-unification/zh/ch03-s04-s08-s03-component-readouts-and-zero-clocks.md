@@ -31,6 +31,42 @@ $$
 $$
 在这一个时长设置下，机制的总体返回率区间相距均大于 $0.09198$。若返回频率与真概率之差小于 $0.0459$，取最近区间即可鉴别。在理想投影与独立重复试验的模型下，880 次返回比特已足以使误判概率小于 $5\%$，由 $2\exp(-2\cdot880\cdot0.0459^2)<0.05$。该次数是充分界。[完整谱质量界](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
 
+**实际泊松钟何时能完整复现读数？** 上面的两段实验用到宽度一的余弦均值 $F$。取 Lean 中实际非平凡零点的枚举 $\rho_i$（$i\in\mathbb N$），保留正负纵标和解析重数，记 $\gamma_i=\operatorname{Im}\rho_i$。经典 RH 给出 $\operatorname{Re}\rho_i=1/2$。在实宽度参数 $\eta$ 下，记 $w_\eta(i)=1/(\eta^2+\gamma_i^2)$，$Y_\eta(s)=\sum_{i\in\mathbb N}w_\eta(i)\cos(\gamma_i s)$ 为实际迹。物理制备取 $\eta>0$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+::: {.theorem #thm-ou-actual-clock-spectral-average title="归一化实际迹等于全谱余弦平均" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods.actualTrace_normalized_eq_spectral"}
+对任意 $\eta,s\in\mathbb R$，按 Lean 的全定义除法约定（除以零得零），有
+
+$$
+\frac{Y_\eta(s)}{Y_\eta(0)}
+=\sum_{i\in\mathbb N}
+  \frac{w_\eta(i)}{\sum_{j\in\mathbb N} w_\eta(j)}\cos(\gamma_i s).
+$$
+:::
+
+::: proof
+在零滞后处，各余弦项都等于一，故 $Y_\eta(0)=\sum_{j\in\mathbb N}w_\eta(j)$。将除以该总质量写入每一项即得等式。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ou-actual-clock-periods title="实际迹的周期只有零" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods.actualTrace_periodic_iff"}
+设 $\eta,T\in\mathbb R$ 且 $\eta>0$。$Y_\eta(s+T)=Y_\eta(s)$ 对每个 $s\in\mathbb R$ 成立，当且仅当 $T=0$。
+:::
+
+::: proof
+对这条正宽度全谱实际迹，在正滞后处，不可微点恰为素数幂的对数。[素数幂折点定理](lean:D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonPrimePowers.classify)
+
+若 $T>0$ 是周期，$\log 2$ 和 $\log 3$ 的折点平移后仍是折点，所以 $2e^T$ 与 $3e^T$ 都是素数幂。两者之差 $e^T$ 是大于一的整数，其任一素因子既须为 $2$ 又须为 $3$，矛盾。若 $T<0$ 是周期，则 $-T$ 是正周期。零平移恒成立。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-ou-actual-clock-strict-visibility title="非零滞后的绝对可见度严格小于一" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods.actualTrace_strict_visibility"}
+设 $\eta,s\in\mathbb R$，$\eta>0$ 且 $s\ne0$，则 $\lvert Y_\eta(s)/Y_\eta(0)\rvert<1$。
+:::
+
+::: proof
+经典 RH 给出半宽度 $\eta=1/2$ 的谱和在零滞后处收敛。正宽度的每项权重均为正，且至多为半宽度对应权重的 $\max(1,1/(4\eta^2))$ 倍。因此总质量有限且为正，除以它便得到概率权重。归一化平均若等于 $+1$，则每个 $\cos(\gamma_i s)$ 都等于 $+1$，余弦加法公式给出整条迹的周期 $s$。平均若等于 $-1$，则每个余弦都等于 $-1$，倍角公式给出周期 $2s$。两种情形都与周期定理矛盾。完整证明由 Lean 内核检查。
+:::
+
+宽度一时，$F(s)=Y_1(s)/Y_1(0)$，所以下面的参考比特从单位可见度出发，经谱平均后在非零滞后处的绝对可见度为 $|F(s)|<1$。整条迹的平移周期要求每个滞后的读数都复现。单个读数仍可重复，例如偶性给出 $F(s)=F(-s)$。严格不等式允许读数任意接近一。[书中的近回返见证](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity)
+
 <a id="ou-klein64-shared-phase-recovery"></a>
 
 **同一个零点纵标作用在几份参考比特上，才能重新辨认路径？** `MODEL` 在零退相干下，取 Klein64 制备的两个四槽半部 $(a,sa)$，其中 $a=(-1,-1,1,0)$，路径符号 $s=\pm1$ 等先验。归一化后，首比特因子是 $(|0\rangle+s|1\rangle)/\sqrt2$，余下两比特的因子是同一个 $a/\sqrt3$。沿用[上文的宽度一对称带符号泊松律](#mirror-quarter-native-zero-clock-three-returns)，以 [@thm-ou-ch03-imported-rh] 给出的临界线为输入，按重数从实际零点纵标中抽取 $\gamma$，且抽样与 $s$ 独立。装置另行施加相对相位 $\gamma t$，使首比特变为 $|\psi_s(\gamma,t)\rangle=(|0\rangle+s e^{i\gamma t}|1\rangle)/\sqrt2$。每批共用一个未读出的 $\gamma$，给定它后分别制备 $k$ 份首比特。[Klein64 相干参考制备](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433077285)

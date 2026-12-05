@@ -345,6 +345,26 @@ $$
 对每个非负整数 $H$，$H\rho$ 的全部条目均为整数，当且仅当 $M$ 整除 $H$。这也包括 $H=0$。
 :::
 
+矩阵条目的最小共同分母也给相干条目定了整数尺度。固定保留率后，可以问哪些相干整数能在某个矩阵高度上出现。
+
+::: {.theorem #thm-ch39-klein64-coherence-numerator title="两坐标纯制备的相干整数" status="written-proof" proof="pf-ch39-klein64-coherence-numerator" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/2a252722ff677356e17167e3e37e23832239c72e" source="Coherence and first matrix height at retention p/q, Exact entries and Local congruences" request="https://github.com/the-omega-institute/trureturing-requests/issues/1608"}
+固定既约保留率 $m=p/q\in(0,1]$。令 $B$ 为 $p$ 中素数 $2$ 及所有模 $4$ 余 $3$ 的素数的完整幂次之积，空积为 $1$。给定整数 $k\ge0$，存在每层用两个有理坐标纯制备的输出 $(X,Z)$，其原 $8\times8$ 矩阵的最小条目分母 $M$ 满足 $k=|MX|/8$，当且仅当 $B\mid k$。开椭圆和闭椭圆中的判据相同。特别地，$k=0$ 总能实现，最小的正相干整数为 $B$。
+:::
+
+::: {.proof #pf-ch39-klein64-coherence-numerator}
+三个条目类型为 $(1+Z)/8$、$(1-Z)/8$ 和 $X/8$。乘以 $M$，前两项得非负整数 $s,t$，第三项的绝对值为 $k$。于是 $d=s+t=M/4$，$Z=(s-t)/d$，$|X|=2k/d$。由 [@prop-ch39-klein64-payload-multiplicity]，两坐标纯制备等价于 $1-(qX/p)^2-Z^2=w^2$，其中 $w$ 为有理数。令 $C=pdw/2$，代入即得
+
+$$
+(kq)^2+C^2=p^2st.
+$$
+
+$C^2$ 是整数，故 $C$ 也是整数。若奇素数 $\ell\equiv3\pmod 4$ 整除两平方之和，则因 $-1$ 模 $\ell$ 无平方根，$\ell$ 同时整除两个底数。若 $4$ 整除两平方之和，两个底数都为偶数。对 $B$ 中的每个素数反复除去其平方，得 $B\mid kq$，从而由 $\gcd(p,q)=1$ 得 $B\mid k$。
+
+反过来，设 $B\mid k$，令 $P=p/B$。在 $P$ 的每个素因子处，该素数模 $4$ 余 $1$，故 $-1$ 有平方根。在根处导数 $2i$ 可逆，故根可提升到所有素数幂。由中国剩余定理可取 $i^2\equiv-1\pmod{P^2}$，$P=1$ 时此条件自动成立。再选正整数 $C$，使 $C\equiv0\pmod B$ 且 $C\equiv i kq\pmod{P^2}$。两模数互素，因此可同时满足，且 $p^2\mid (kq)^2+C^2$。取 $s=1$，$t=((kq)^2+C^2)/p^2$，$d=1+t$，$X=2k/d$，$Z=(1-t)/d$。此时 $w=2C/(pd)>0$，故输出在开椭圆内且可用两坐标纯制备。三个条目可由 $4d$ 清分母，其中第一项为 $1/(4d)$，所以 $M=4d$ 确为最小分母。所得相干整数正是 $k$。[原证明](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/2a252722ff677356e17167e3e37e23832239c72e#file-numerator-coherence-height-md)
+:::
+
+例如，$m=30/31$ 时 $B=6$。取 $k=6$、$C=102$，有 $186^2+102^2=30^2\cdot 5\cdot 10$。取 $s=5,t=10$，得到 $(X,Z)=(4/5,-1/3)$，平方亏量为 $(34/75)^2$。三个条目为 $5/60,10/60,6/60$，因 $\gcd(5,10,6)=1$，最小分母确为 $60$。故 $6$ 在高度 $60$ 出现，而 $k=1$ 在任何高度都不能出现。
+
 ::: {.theorem #thm-ch39-klein64-matrix-entry-height title="累积矩阵条目高度下的制备秩二比例" status="written-proof" proof="pf-ch39-klein64-matrix-entry-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, matrix-entry height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1571"}
 在均匀双叶信道中固定正整数深度，设约分后的累积保留率为 $m=p/q\in(0,1]$。
 
@@ -452,4 +472,38 @@ $$
 按球面对称性，$W=|Y|$ 在 $[0,1]$ 上均匀。对原矩阵求平方的迹得 $P=(2-W^2)/8$，故区间内的分布函数为 $\Pr(W\ge\sqrt{2-8u})$。积分得均值 $(2-1/3)/8=5/24$，取 $W=1/2$ 得中位数 $7/32$。
 
 [原书面证明及局部方向估计](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-square-purity-md) · [固定枚举记录](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-direction-enumeration-txt)
+:::
+
+### 哪些精确矩阵高度有输出 {#sec-klein64-matrix-height-support}
+
+累积采样汇集了高度至多为 $H$ 的点。若只取一个精确高度 $M$，连该层是否有点也要先判断。固定保留率 $m$ 后，双坐标制备的平方亏量判据变为 $1-(X/m)^2-Z^2$ 是有理数的平方。亏量为零的点位于椭圆边界。
+
+::: {.theorem #thm-ch39-klein64-matrix-height-support title="双坐标有理纯制备的精确矩阵高度" status="written-proof" proof="pf-ch39-klein64-matrix-height-support" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba" source="Appendix J.7, exact height support" request="https://github.com/the-omega-institute/trureturing-requests/issues/1600"}
+在均匀双叶信道中固定约分后的有效保留率 $m=p/q\in(0,1]$。记 $q=2^tq_0$、$M=2^jR$，其中 $q_0,R$ 为奇数，$M$ 是原 $8\times8$ 输出矩阵条目的最小共同分母。令 $Q_-$ 为 $q_0$ 中所有模四余三的素数幂因子之积（空积为 $1$），并令 $L_0=R/\gcd(R,Q_-)$。
+
+若高度 $M$ 的闭椭圆上有可用每叶两个有理坐标纯制备的输出，则 $j$ 必须满足下表。存在依赖于 $p,q$ 的阈值 $M_0$，使得对每个 $M\ge M_0$，表中条件也足以保证开椭圆内有这样的输出。因此开、闭两种取样方式下，符合表格却为空的高度都只有有限多个。
+
+| 保留率分母 | 奇数部分条件 | 容许的 $j$ |
+| --- | --- | --- |
+| $t=0$ | 任意 $R$ | $2,3$ |
+| $t\ge1$ | $L_0\equiv1\pmod4$ | $2\le j\le\max(3,t+1)$，或 $j=t+3$ |
+| $t\ge1$ | $L_0\equiv3\pmod4$ | $j=t+2,t+3$ |
+
+两种取样方式下，有输出的高度在正整数中的自然密度相同。$q$ 为奇数时是 $3/16$，$q\equiv2\pmod4$ 时是 $5/32$，$4\mid q$ 时是 $1/8$。例如 $m=1/3$ 时，$M=12$ 符合表格，却连闭椭圆上也没有这样的输出。
+:::
+
+::: {.proof #pf-ch39-klein64-matrix-height-support}
+把衰减前的球面升点写成既约整数坐标 $(a,y,b)/L$，其中 $a^2+y^2+b^2=L^2$、$L>0$。模四可知 $L$ 为奇数，且三个分子恰有一个为奇数。衰减后的坐标为 $(pa/(qL),b/L)$。令 $d=\gcd(a,q_0)$、$h=\gcd(p,b,L)$。由既约性，$\gcd(a,b,L)=1$，因为同时整除 $a,b,L$ 的素数也整除 $y$。所以约去的公因子为 $\gcd(a,q)h$，得到分子与分母 $(A',B',D')=(pa,qb,qL)/(\gcd(a,q)h)$。按矩阵条目高度公式，$D',B'$ 均奇且 $A'$ 偶时 $M=4D'$，其余情形 $M=8D'$。故 $R=(q_0/d)(L/h)$。 [矩阵条目高度公式](#thm-ch39-klein64-matrix-clearing)
+
+若 $\ell\equiv3\pmod4$ 为素数，则 $\ell\mid L$ 时，$\ell$ 既不能整除 $a$，也不能整除 $b$。否则另两个分子的平方和模 $\ell$ 为零，迫使它们同为 $\ell$ 的倍数，违背既约性。因此这类素数不整除 $h$。若 $\ell^e\parallel q_0$，记 $w=v_\ell(R)$、$k=v_\ell(d)$，则 $v_\ell(L)=w-e+k$，且 $k>0$ 时 $v_\ell(L)=0$。于是 $k=\max(e-w,0)$。从 $R$ 中除去的这类素数幂恰构成 $\gcd(R,Q_-)$，其余参与约分的奇素数都模四余一，所以 $L\equiv L_0\pmod4$。
+
+在 $2$ 处，若 $b$ 为奇数，可用一个范数为奇数的二进高斯单位 $\alpha$ 和另一个坐标 $w\alpha$ 表示升点，其中 $w\in(1+i)\mathbb Z_2[i]$。以 $N$ 表示高斯范数，则 $L=N\alpha(1+Nw)$，两个偶分子是 $w$ 的实、虚部各乘以 $2N\alpha$，符号可变。奇的高斯范数模四余一，所以 $L\equiv3\pmod4$ 时两个偶分子的二进赋值均为 $1$，$L\equiv1\pmod4$ 时均至少为 $2$。在这两种情形分别取 $w=1+i$ 或 $w=2^{s-1}$（$s\ge2$），即可在指定的偶分子上实现相应赋值，因为每个模四余一的二进单位都是高斯范数。交换球面坐标可实现其他奇分子的位置。令 $s=v_2(a)$，并约定 $v_2(0)=+\infty$。约分后 $v_2(D')=\max(t-s,0)$，且短分支 $M=4D'$ 恰在 $b$ 奇且 $s>t$ 时出现。若 $s<t$，则 $j=t+3-s$。若 $s=t$，则 $j=3$。若 $s>t$，则 $b$ 奇时 $j=2$，$b$ 偶时 $j=3$。代入上述赋值即得表格。 [伴随证明的局部构造](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba#file-coset-challenge-md)
+
+反过来，对表中任意容许的 $M$，取 $h=1$、$d=q_0/\gcd(R,q_0)$、$L=R/\gcd(R,q_0)$。若模四余三的素数整除 $d$，则 $L$ 在该素数处是单位。伴随证明的奇素数构造表明，这正是这些素数处唯一额外的限制。模四余一的分母素数允许 $d$ 所需的任意赋值，分子素数处可实现 $h=1$。将这些局部构造与上面的二进选择用中国剩余定理合并，得到模 $T=2^{t+2}(pq)_{\mathrm{odd}}$ 的高斯整数对剩余类 $r$，其中 $(pq)_{\mathrm{odd}}$ 是 $pq$ 的奇数部分。该类在 $T$ 的每个高斯素因子处互素，固定了所需的消去与高度分支。设 $Q(\alpha,\beta)=N\alpha+N\beta$。所需范数为 $n=L$（$b$ 奇）或 $2L$（$b$ 偶），且 $n\equiv Q(r)\pmod{2T}$。 [奇素数构造与同余条件](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba#file-coset-challenge-md)
+
+对固定 $T$ 和满足上述条件的类，余类估计 (7)–(9) 给出充分大的 $n$ 上至少常数倍 $n^{1-\varepsilon}$ 个全局互素的高斯整数对，例如取 $\varepsilon=1/8$。这一下界对相容类一致。固定 $p,q$ 时，$n$ 与 $M$ 成固定比例（比例由所选分支确定），而赤道 $y=0$ 的升点在每个 $L$ 上只有 $O_\varepsilon(L^\varepsilon)$ 个。每个升点对应四个相差公共高斯单位的整数对，故充分大的容许高度必有 $y\ne0$ 的升点，投影落在开椭圆内。 [余类计数与赤道估计](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba#file-coset-main-md)
+
+奇数剩余类模 $4Q_-$ 下，$R\mapsto-R$ 交换 $L_0$ 模四余一和余三的两类，因此在每个 $j$ 层各占一半。第 $j$ 层在所有正整数中占 $2^{-j-1}$。$t=0$ 时第 $2,3$ 层全计。$t=1$ 时第 $2$ 层计一半，第 $3,4$ 层全计。$t\ge2$ 时第 $2$ 到第 $t+2$ 层各计一半，第 $t+3$ 层全计。相加即得三个密度，有限例外不改变这些极限。
+
+在 $m=1/3$、$M=12$ 时，只有 $M=4D'$ 的分支可用，故 $D'=3$、$A'$ 偶、$B'$ 奇。闭椭圆的横向限制 $|X|\le1/3$ 给出 $|A'|\le1$，于是 $A'=0$。既约性和 $|Z|\le1$ 只留下 $B'=\pm1$。此时亏量 $8/9$ 不是有理数的平方，故这一高度为空。 [原书面证明](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/ff2ca8c1c399374f1a8bd9ecaa61137a35a599ba#file-height-support-md)
 :::

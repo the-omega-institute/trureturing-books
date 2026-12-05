@@ -513,6 +513,14 @@ $$
 
 在谱参数为零时，余项递推给出三角格点上的齐次和。除以 $k^2$ 后，格点和趋于上式的三角形积分。对任意非负谱参数和不超过 $k$ 的余项阶数，余项与乘上单率倒数因子的齐次和之间的边界误差至多随阶数线性增长。固定尾率再各自贡献一个几何级数因子。这里的 $2$ 将面积为 $1/2$ 的坐标三角形归一化为概率测度。三个指数都等于 $t$ 时，积分因子就是 $e^t$。固定尾率可以为零或重复。尾率若随 $k$ 逼近 $v$，则需要另外控制几何卷积。 [三个移动间距与固定尾的临界极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit)
 
+**额外一个尾率随截断阶数移动时。** 在这 $N+3$ 个间距之外，再加一个平方间距 $v r_k$，其中 $0\le r_k<1$，且 $k(1-r_k)\to\infty$。令 $A_k^+$ 表示含这个额外间距的质量。仍用原来 $N+3$ 项的固定三重常数 $C_{\mathrm{tie}}$，则
+$$
+\lim_{k\to\infty}\frac{(1-r_k)A_k^+}{k^{d+2}}
+= b C_{\mathrm{tie}}\,2\int_{\substack{x,y\ge0\\x+y\le1}}
+e^{x\alpha+y\beta+(1-x-y)\gamma}\,dx\,dy .
+$$
+在加入新率之前，对任意非负谱参数，在阶数 $j<k$ 时相邻余项之差至多为常数乘 $k+1$。归一化后，回退 $j$ 阶的误差至多为常数乘 $j/(k+1)$。新率加入后，权重 $(1-r_k)r_k^j$ 的一阶矩为 $r_k/(1-r_k)$，截断端点的质量也至多为 $1/[k(1-r_k)]$。这两部分误差都趋于零，额外间距则使深度配对的因子多乘一个 $b$。例如 $k\ge1$ 时取 $r_k=1-k^{-1/2}$，并令 $r_0=0$。若 $k(1-r_k)$ 有界，需重新计算截断尺度上的积分。 [移动尾率的临界极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanApproachingTail.threeGapSplitting_approachingTail_critical_limit)
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad

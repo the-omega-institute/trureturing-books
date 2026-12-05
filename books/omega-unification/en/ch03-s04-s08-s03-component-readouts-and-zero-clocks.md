@@ -31,6 +31,42 @@ $$
 $$
 At this one time setting, every pair of population return intervals is separated by more than $0.09198$. If the observed frequency differs from its true probability by less than $0.0459$, choosing the nearest interval identifies the preparation. Under ideal projection and independent repetitions, 880 return bits suffice for error probability below $5\%$, since $2\exp(-2\cdot880\cdot0.0459^2)<0.05$. This is a sufficient sample budget. [Complete spectral mass bound](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
 
+**When does the actual Poisson clock replay its whole trace?** The two-interval experiment uses the width-one cosine mean $F$. Let $\rho_i$ ($i\in\mathbb N$) be Lean’s enumeration of the actual nontrivial zeros, retaining both signs of the ordinates and their analytic multiplicities. Write $\gamma_i=\operatorname{Im}\rho_i$. The classical RH theorem gives $\operatorname{Re}\rho_i=1/2$. For a real width parameter $\eta$, set $w_\eta(i)=1/(\eta^2+\gamma_i^2)$ and write $Y_\eta(s)=\sum_{i\in\mathbb N}w_\eta(i)\cos(\gamma_i s)$ for the actual trace. The physical preparation uses $\eta>0$. [Classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+::: {.theorem #thm-ou-actual-clock-spectral-average title="The normalized actual trace is the full spectral average" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods.actualTrace_normalized_eq_spectral"}
+For any $\eta,s\in\mathbb R$, with Lean’s totalized division convention (division by zero gives zero),
+
+$$
+\frac{Y_\eta(s)}{Y_\eta(0)}
+=\sum_{i\in\mathbb N}
+  \frac{w_\eta(i)}{\sum_{j\in\mathbb N} w_\eta(j)}\cos(\gamma_i s).
+$$
+:::
+
+::: proof
+Every cosine equals one at zero lag, so $Y_\eta(0)=\sum_{j\in\mathbb N}w_\eta(j)$. Dividing each term by this total mass gives the identity. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-actual-clock-periods title="Zero is the only period of the actual trace" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods.actualTrace_periodic_iff"}
+Let $\eta,T\in\mathbb R$ with $\eta>0$. The equality $Y_\eta(s+T)=Y_\eta(s)$ holds for every $s\in\mathbb R$ if and only if $T=0$.
+:::
+
+::: proof
+For this full actual trace at positive width, the nondifferentiable points at positive lags are exactly the logarithms of prime powers. [Prime-power corner theorem](lean:D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonPrimePowers.classify)
+
+If $T>0$ were a period, it would translate the corners at $\log 2$ and $\log 3$ to other corners, making $2e^T$ and $3e^T$ prime powers. Their difference $e^T$ would be an integer greater than one. Any prime divisor of that integer would have to be both $2$ and $3$. If $T<0$ were a period, $-T$ would be a positive period. Translation by zero always preserves the trace. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-actual-clock-strict-visibility title="Strict absolute visibility bound at nonzero lag" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods.actualTrace_strict_visibility"}
+Let $\eta,s\in\mathbb R$ with $\eta>0$ and $s\ne0$. Then $\lvert Y_\eta(s)/Y_\eta(0)\rvert<1$.
+:::
+
+::: proof
+The classical RH input gives convergence of the half-width ($\eta=1/2$) spectral sum at zero lag. At positive width each weight is positive and at most $\max(1,1/(4\eta^2))$ times its half-width counterpart. The total mass is therefore finite and positive, and dividing by it gives probability weights. If the normalized average were $+1$, every $\cos(\gamma_i s)$ would equal $+1$, and the cosine addition formula would make $s$ a period of the entire trace. If the average were $-1$, every cosine would equal $-1$, and the double-angle formula would give period $2s$. Both cases contradict the period theorem. The full proof is checked by the Lean kernel.
+:::
+
+At width one, $F(s)=Y_1(s)/Y_1(0)$, so the reference bit below starts at unit visibility and has absolute visibility $|F(s)|<1$ after spectral averaging at each nonzero lag. A period requires every reading to recur under the same shift. Individual readings can coincide, as evenness gives $F(s)=F(-s)$. The strict inequality still allows readings arbitrarily close to one. [Near-return witness in the book](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity)
+
 <a id="ou-klein64-shared-phase-recovery"></a>
 
 **How many reference bits must share a zero ordinate before the route becomes distinguishable again?** `MODEL` At zero dephasing, prepare the two four-slot halves of the Klein64 state as $(a,sa)$ with $a=(-1,-1,1,0)$ and equally likely route signs $s=\pm1$. After normalization the first-bit factor is $(|0\rangle+s|1\rangle)/\sqrt2$, and the remaining two bits have the same factor $a/\sqrt3$ for both signs. Use the [symmetric width-one signed Poisson law above](#mirror-quarter-native-zero-clock-three-returns) with the critical-line input [@thm-ou-ch03-imported-rh]. Draw an actual zero ordinate $\gamma$, counting multiplicity, independently of $s$. The apparatus adds a relative phase $\gamma t$, giving the first bit $|\psi_s(\gamma,t)\rangle=(|0\rangle+s e^{i\gamma t}|1\rangle)/\sqrt2$. A batch uses one unobserved $\gamma$ and prepares $k$ copies of the bit independently conditional on that draw. [Coherent Klein64 reference preparation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433077285)

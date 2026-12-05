@@ -84,6 +84,36 @@ $$
 
 例如 $m=2$ 时，独立抽取边际的实验给出实部跳跃约 $-1.42909712$，$m=4$ 时为前者的 $1/\sqrt2$。该数值对应带符号的矩。固定的正增益同比缩放两个跳跃，可微且导数连续的加性背景在斜率差中抵消。这里测量的是两次角向读取的相关性，要把测量同引力钟速联系起来，还需要给出时钟与路径的物理耦合。
 
+<a id="ou-angular-clock-mixture"></a>
+
+**同一个角向信号能否分清“共用零点”“使用其共轭”和“另抽零点”？** 使用[四位角向查找表](ch15-s05-s02-prime-octant-records.md#ou-nested-phase-address)，用同一条射线分别在原坐标和循环坐标 $(y,z,x)$ 下读出 $z_0,z_3$。两种制备都在第四层角向子胞的内部抽取射线，边界的概率为零。两种制备的 $256$ 个胞概率相差 $\epsilon W$。$W$ 仅在地址 $51,55,59$ 的三行分别取 $(0,1,-1,0),(-1,0,1,0),(1,-1,0,0)$，四列按末位排序。取非零 $\epsilon$ 使两表都非负。使用共用相位基准，逐项相加给出 $\mathbb E(z_0\overline{z_3})$ 的增量 $i\delta$，其中 $\delta=16\epsilon/5$。[六个胞的相位值与符号](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436566197)
+
+沿用[宽度一的零点钟](#ou-angular-prime-jump)。书中经典 RH 定理 [@thm-ou-ch03-imported-rh] 给出临界线上的带符号纵坐标，制备按重数赋予每次出现概率 $1/[Z(1+\gamma^2)]$。记 $F(t)=\mathbb E e^{it\Gamma}$。两种角向制备均先以固定概率 $d,c,r$ 独立于角向地址选择钟分支，其中 $r=1-d-c$。在每个正概率分支内，独立于角向地址，从上述完整带符号零点律抽取 $\Gamma_1$。直接分支令 $\Gamma_2=\Gamma_1$，共轭分支令 $\Gamma_2=-\Gamma_1$，重抽分支从同一分布再独立抽取 $\Gamma_2$，允许偶然重合或互为相反数。带符号延迟 $(u,v)$ 在相对相位中引入因子 $e^{iu\Gamma_1-iv\Gamma_2}$。
+
+::: {.proposition #prop-ou-angular-clock-mixture title="从素数 2 的斜率跳跃或六个有限读数辨认三种零点钟制备" status="written-proof" proof="pf-ou-angular-clock-mixture" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue #1604, comments 7436643637 and 7436702089" request="https://github.com/the-omega-institute/trureturing-requests/issues/1605"}
+记 $t_*=(\log 2)/3$。测两种角向制备在虚部读数上的均值之差。沿 $(3t,0),(t,2t),(t,-2t)$ 三种设置，其读数在 $t_*$ 处的右导数减左导数之比为 $1:c:d$。三条曲线可共用在该点非零的连续可微增益，各自可有连续可微的加性背景。
+
+若六种设置共用一个固定的非零增益，且每一设置的加性偏置在两种角向制备间相同，在 $(0,0),(t_*,0),(2t_*,0),(3t_*,0),(t_*,2t_*),(t_*,-2t_*)$ 的六个总体均值差也唯一确定 $d,c,r$。每个均值差的绝对误差若不超过真实零延迟均值差绝对值的 $10^{-4}$，则下述反演给出的 $d,c$ 绝对误差均小于 $0.00267$，$r$ 的绝对误差小于 $0.00175$。
+:::
+
+::: {.proof #pf-ou-angular-clock-mixture}
+由钟与几何独立，且 $F$ 为实偶函数，增益取一时的虚部均值差为
+
+$$
+ A(u,v)=\delta\,[dF(u-v)+cF(u+v)+rF(u)F(v)].
+$$
+
+配对零点显式公式给出 $F'$ 在 $\log 2$ 的跳跃 $J=\log 2/(Z\sqrt2)$，而 $F$ 在 $(0,\log 2)$ 光滑。在 $t_*$ 处，只有 $3t$ 碰到素数幂位置。三次跳跃分别为 $3\delta J,3\delta cJ,3\delta dJ$。乘以共同增益只将三者同乘该点的增益值，连续可微背景没有导数跳跃。[显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) [分支符号和跳跃复算](https://github.com/the-omega-institute/trureturing-requests/issues/1604#issuecomment-7436643637)
+
+有限读数除以零延迟读数后，三个单端设置分别给出 $x=F(t_*),y=F(2t_*),z=F(3t_*)$。归一化的两种双端读数为 $u_+=dx+cz+rxy,\ u_-=dz+cx+rxy$。相减与相加给出
+
+$$
+ d-c=\frac{u_- -u_+}{z-x},\qquad d+c=\frac{u_++u_--2xy}{x+z-2xy}.
+$$
+
+用前一万个正纵坐标及其 $3\cdot10^{-9}$ 误差界，对各共轭对的权重与余弦做区间运算。由对数导数算得的总权重给出未列归一质量小于 $0.00584$，以此包住其余余弦的总贡献。得到 $|z-x|>0.225$、$|x+z-2xy|>0.458$ 且 $|x|+|y|<0.291$。令 $\eta=10^{-4},\ e=2\eta/(1-\eta)$，除以实测基准后每个归一化读数的误差至多为 $e$，乘积 $xy$ 的误差至多为 $(0.291+e)e$。将真实的 $d-c,d+c$ 分别代入实测两式，两个分子减去对应真实参数乘实测分母的绝对值均至多为 $4e$。第二式用到 $0\le d+c\le1$。两个实测分母的绝对值下界分别为 $0.225-2e$、$0.458-(2.582+2e)e$。代入半和、半差和补概率即得所述误差。这些精度条件作用在均值差上，单次测量的统计误差另计。[零点表及精度说明](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) [区间与反演误差复算](https://github.com/the-omega-institute/trureturing-requests/issues/1604#issuecomment-7436702089)
+:::
+
 <a id="ou-octant-matched-delay-packet-readout"></a>
 
 **等延迟包态读数。** `MODEL` 取八分球面直达路线 $i\to k$ 与折路 $i\to j\to k$。两路均抵达 $k$，却把初切向 $k$ 分别送到 $-i$ 与 $-j$。在[尖锐 theta 提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)的有限等级窗上，假设有交织的酉 $\mathrm{SU}(2)$ 作用，且含初轴环面权 $\pm1$。用 $L(L^*L)^{-1/2}$ 归一化提升。另假设能在包态的两个因子上分别相干施加相对旋转器及其逆，使两条包线的相对符号在直达时为 $r=+1$、折行时为 $r=-1$。制备两包的振幅分别为 $(1,re^{ia})/\sqrt2$ 和 $(1,e^{ib})/\sqrt2$。固定共同相位参考与正对比增益 $\kappa\le1$。奇 Bell 扇区的两个概率之差为 $\kappa r\cos(a-b)/2$。按同一符号合并偶 Bell 扇区，再增加 $\kappa r\cos(a+b)/2$，故联合包线交换观测的两种概率之差为 $\kappa r\cos a\cos b$。
