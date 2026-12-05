@@ -284,3 +284,38 @@ Couple the polarized carrier to the eighth qubit. Report only upper-hemisphere v
 
 Each correct probability is exactly $1/40$. Summing the probability of a given report over all eight inputs gives $1/(40aD)$. The respective values of $D$ are $927/770-243\sqrt3/1540$ and $99/32-27\sqrt3/32$. Substitution in $W=\tfrac1{80}\sum(1/(aD)-1)$ gives the stated upper bound. [Hemisphere effects and exact probability](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432952930)
 :::
+
+::: {.theorem #thm-klein64-six-two-detector title="Two-sided detector bounds for a fixed six-plus-two reference" status="written-proof" proof="pf-klein64-six-two-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Two-sided detector bounds for a fixed six-plus-two reference" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+Put a pair of antipodal vertices in two reference ports and the remaining six vertices in the other block. In each block of size $m$, apply $3P_{m/2}+P_{m/2-1}$ to the ordered product of its vertex spinors and normalize. Fix the product of these two blocks as the reference. In the seven-signal model above, require correct probability $C_i\ge1/40$ at every vertex. The minimum wrong-report probability per attempt over all rotation-invariant measurements on this reference satisfies
+$$
+0.0020211300<\tau_{6|2}^{\rm fixed}(1/40)<0.002743353745.
+$$
+The right endpoint also bounds the attainable error from above when optimizing over all biseparable references.
+:::
+
+::: {.proof #pf-klein64-six-two-detector}
+Take the antipodal spinors to be $(1,0),(0,1)$. The other six are $(\sqrt{2/3},\omega^s/\sqrt3)$ and $(1/\sqrt3,-\sqrt{2/3}\,\omega^s)$, where $\omega=e^{2\pi i/3}$ and $s=0,1,2$. In total spin $J=n/2$ let $V_i$ be the joint signal-reference coefficient matrix for vertex $i$, with multiplicity rows and columns in descending magnetic weight. An invariant measurement sees $\sigma_i=V_iV_i^*$ on the multiplicity space. Its trace includes the probability of reaching this sector. Compute $S=\sum_i\sigma_i$ separately in each sector.
+
+In $J=1/2$ use the known zero-error reader on this reference and thin individual outcomes to give each vertex correct probability $p=4/397$. Allocate correct probabilities $c_3=9/1000$ and $c_5=1/40-p-c_3$ to $n=3$ and $n=5$. Write $q_i=\psi_i^{\otimes n}$ in normalized Dicke coordinates and set
+$$
+z_i=(S+I/1024)^{-1}V_i\overline{q_i},\qquad
+d_i=z_i^*\sigma_i z_i,\qquad E_i=c_n z_i z_i^*/d_i .
+$$
+Then $\operatorname{tr}(E_i\sigma_i)=c_n$. For $Z$ with columns $z_i$, interval $LDL^*$ elimination on $\operatorname{diag}(d_i/c_n)-Z^*Z$ gives minimum pivots above $14$ and $84$ in the respective sectors. The reporting effects thus leave a positive abstention effect in each sector. The two mean wrong probabilities per attempt lie in $(0.00159432524338,0.00159432524340)$ and $(0.00114902850104,0.00114902850106)$. Abstaining on all other sectors gives exactly $1/40$ correct at every vertex. [Zero-error reader](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431466918)
+
+For a lower bound valid for every measurement on this reference, put $t=23/4$ and $\epsilon=10^{-7}$. In $n=1$ let $A$ have columns $V_i\overline{\psi_i}$ and let $e=(1,\ldots,1)/\sqrt8$. Set $Y_1=\epsilon I+(59/50)A(I-ee^*)A^*$ and $Y_n=\epsilon I$ in the remaining sectors. Interval elimination gives $Y_n+tS-(1+t)\sigma_i\succ0$ at every vertex in all eight sectors. Multiply by each vertex's positive reporting effect, take traces and sum. Since the effects sum to at most $I$ in each sector, $C-tW\le\sum_n\operatorname{tr}(Y_n)/8$ with $C=\sum_i C_i/8$. Substituting $C\ge1/40$ gives $W\ge0.00202113002409\ldots$. The verifier couples the eight reference spins successively to signal spin $7/2$ and uses 256-bit ball arithmetic for the two effect sums and all 64 dual inequalities. [Two-sided proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434231439) · [Fixed verifier](https://github.com/the-omega-institute/trureturing-experiments/tree/52d0e3a162da10b722d4c22023f9124fd03e7a92/experiments/octarcon-six-two-vertex-detector)
+:::
+
+::: {.corollary #cor-klein64-reference-score-fidelity title="A wrong-report bound under preparation error" status="written-proof" proof="pf-klein64-reference-score-fidelity" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434460848" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+Let $|r\rangle$ be the pure six-plus-two reference just constructed. The actual eight-qubit reference $\rho$ is independent of the vertex label and has squared fidelity $F=\langle r|\rho|r\rangle$. With seven signals, a uniform vertex prior and a common unknown rotation, require correct probability at least $1/40$ at every vertex. If $F\ge0.9999$, every invariant detector has mean wrong probability greater than $0.0011011$. Zero wrong probability requires $F\le206713175623/207000000000$. The actual preparation may be mixed or entangled across the cut.
+:::
+
+::: {.proof #pf-klein64-reference-score-fidelity}
+Score a correct report, a wrong report and an abstention by $h=(1,-t,0)$, with $t=23/4$. For the same detector write $q$ for the outcome law on the nominal reference and $p=(C,W,1-C-W)$ for the actual law. The preceding dual certificate gives $q\cdot h\le b=5351401/400000000$. Preparing the signals from the same uniform prior, reading the detector and scoring its answer against the vertex label defines a three-outcome measurement on the reference. The resulting classical fidelity satisfies $F\le(\sum_k\sqrt{p_kq_k})^2$. To see this, take purifications with overlap $\sqrt F$, apply the positive square root of each effect on both sides, use Cauchy–Schwarz and sum.
+
+For $0<\lambda<1/(t+b)$ put $D_k=1+\lambda(h_k-b)$. Since $\sum q_kD_k\le1$, weighted Cauchy–Schwarz gives $F\le\sum p_k/D_k$. Put $c=1/40$. From $C\ge c$ and $D_C>D_A>D_W$ we obtain
+$$
+W\ge\frac{F-c/D_C-(1-c)/D_A}{1/D_W-1/D_A}.
+$$
+At $\lambda=7/200$ and $F=0.9999$ the right side is $0.00110110329\ldots$. For $W=0$, taking the upper limit in $\lambda$ gives $F\le(t+b)[c/(1+t)+(1-c)/t]$, the stated fraction. Three-outcome distributions subject only to this nominal score can attain the endpoint. Its attainment by a physical reference and detector remains open. [Endpoint distributions and other fidelities](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434460848)
+:::
