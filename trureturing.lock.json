@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "192742dad944d3aedffb3e99abd462ef02877479",
-  "pinned_at": "2026-12-05T00:03:13Z",
+  "pinned_at": "2026-12-05T00:33:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1161,6 +1161,19 @@
       "statement_id": "sha256:b2f2faad317ee6a86ed9f21cf78c4319f75057ea5ae9788e9261d5d2114bea42",
       "line": 283,
       "signature": "theorem sharp_four_probe_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) : let r"
+    },
+    "D5/S3/Analytic/MomentMinors/FiveBandGapCompression.all_probes_posSemidef_iff_no_isolated_unit_gap": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandGapCompression",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandGapCompression.all_probes_posSemidef_iff_no_isolated_unit_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf42e40da302956bd60e04ba37e45ac14e3002ee3842f6e090909331de4482d",
+      "line": 231,
+      "signature": "theorem all_probes_posSemidef_iff_no_isolated_unit_gap {n : ℕ} (hn : 0 < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) {x r : ℝ} (hx : 0 ≤ x) (hxr : x ≤ r) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol.sharp_symbol_floor": {
       "module": "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol",
@@ -16521,6 +16534,45 @@
       "statement_id": "sha256:11395fa356b85e1be733e7694575f250392fadab8071fb8af0f3d1681e7b83b5",
       "line": 34,
       "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.card_objects_mod_three": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantSlotSymmetry.card_objects_mod_three",
+      "kind": "theorem",
+      "statement_id": "sha256:e825f73c839b513b93058c9197b8a150dfcb0a469d8ef90c73f9249c34d7306f",
+      "line": 71,
+      "signature": "theorem card_objects_mod_three (I Y : Type*) [Fintype Y] (s : Function.End Y) (e : (I → Digit) ≃ (Y × Y)) (he : ∀ w, e (fun i => rotate (w i)) = Prod.map s s (e w)) : Fintype.card Y ≡ 1 [MOD 3]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.evenEncoder_natural": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantSlotSymmetry.evenEncoder_natural",
+      "kind": "theorem",
+      "statement_id": "sha256:e825f73c839b513b93058c9197b8a150dfcb0a469d8ef90c73f9249c34d7306f",
+      "line": 53,
+      "signature": "theorem evenEncoder_natural (I : Type*) (g : Equiv.Perm (Fin 3)) (w : I → Digit × Digit) : evenEncoder I (fun i => Prod.map (Option.map g) (Option.map g) (w i)) = actSlot (fun v i => Option.map g (v i)) (reverses g) (evenEncoder I w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.literal_transpose_obstruction": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantSlotSymmetry.literal_transpose_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:e825f73c839b513b93058c9197b8a150dfcb0a469d8ef90c73f9249c34d7306f",
+      "line": 106,
+      "signature": "theorem literal_transpose_obstruction (I Y : Type*) [Nonempty I] (e : (I → Digit) ≃ (Y × Y)) (s : Y → Y) (b : Bool) (mirror : ∀ w, e (fun i => reflect (w i)) = (e w).swap) : ¬ ∀ w, e (fun i => rotate (w i)) = actSlot s b (e w)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
