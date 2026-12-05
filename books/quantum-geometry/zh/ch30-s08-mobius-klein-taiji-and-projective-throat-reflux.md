@@ -471,6 +471,22 @@ $$
 若有公共奇素因数 $p$，令 $f=\operatorname{ord}_p(2)$。令 $C_n$ 的生成元在加法群 $V=\mathbb F_{2^f}$ 上乘以一个 $p$ 阶元素 $z$。两个交叉帽 $(0,1),(1,-1)$ 生成 $V\rtimes C_n$，其平方之积是非零平移 $z^2+z$。该群的交换化具有奇数阶。若 $k-f\le2$，再直乘 $2^{k-f}$ 阶循环因子，使两个交叉帽在此因子上的坐标为 $1,0$，外围元素仍为二阶，定向特征不能分解。只有 $k=5,p=3$ 需换用另一构造。令 $C_n$ 的生成元 $t$ 在 $Q_8$ 中循环置换 $i,j,k'$，令 $s$ 生成 $C_8$。在 $((Q_8\rtimes C_n)\times C_8)/\langle(-1,s^4)\rangle$ 中取 $(t,s),(it^{-1},1)$。由 $n$ 为奇数且共轭元生成 $Q_8$，它们生成全群。平方之积提升为 $(-i,s^2)$，取商后是非平凡二阶元。所有二值特征在四元数因子和奇阶循环因子上都平凡，故定向特征不能分解。这些构造都达到统一下界 $5\pi$。[算术构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432312269) · [四元数构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432349303)
 :::
 
+::: {.corollary #cor-klein64-odd-part-saturation title="固定奇数部分时的最终曲率成本" status="written-proof" proof="pf-klein64-odd-part-saturation" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Eventual regular curvature at fixed odd part" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设 $D=2^k n$，其中 $n$ 为奇数。记 $C_k(n)$ 为在原克莱因瓶上正规、保留完整输运 $S_4$ 和惯性 $V_4$ 的 $D$ 层覆盖中，每层负曲率质量的最小值。固定 $n>1$，则对所有充分大的 $k$，均有 $C_k(n)=5\pi$。若 $3\mid n$，从 $k=2$ 起即取等。若 $7\mid n$，从 $k=3$ 起即取等。对任一素因子 $p\ge5$，令 $f=\operatorname{ord}_p(2)$、$b=2+2^{f-1}(p-4)$，则 $k\ge f(1+b)$ 是充分条件。一般 $n$ 的最早永久取等指数仍待确定。对于 $n=1$，$k\ge2$ 时有 $C_k(1)=(6-2^{2-k})\pi\longrightarrow6\pi$。
+:::
+
+::: {.proof #pf-klein64-odd-part-saturation}
+由[前一定理](#thm-klein64-regular-cost)，只需在一个底面顶点实现分歧指数二。以 $x,y$ 表示两个叉帽生成元；其余三个底面顶点的外围元取恒等，第四个为 $c=(x^2y^2)^{-1}$。以下构造使 $y$ 的阶为奇数，故把两个叉帽都送到 $1\in C_2$ 的定向特征不能经甲板群分解。覆盖子群的输运像正规且含奇置换，因而等于 $S_4$；未分歧的三个标记顶点给出 $V_4$ 惯性。
+
+先取 $n=p$ 为奇素数。在 $G_0=\mathbb F_{2^f}^+\rtimes C_p$ 中，让 $t$ 按阶为 $p$ 的域元素 $\alpha$ 作用，取 $x=t,\ y=vt^{-1}$，其中 $v=1$ 是平移向量。$xy$ 的共轭生成平移群，$x,y$ 均为 $p$ 阶，而 $x^2y^2$ 是非零平移。对 $p=3$，保留关系 $y^3=c^2=1$ 得到有二阶、三阶锥点的实射影平面的轨形群。其到 $A_4=G_0$ 的核 $K$ 无挠，欧拉示性数为 $12(1/2+1/3-1)=-2$。核中的 $x^3$ 反向，所以这是非定向四亏格面群。其阿贝尔化 $H$ 的自由商 $L$ 秩三，挠子群为 $C_2$。对 $r\ge1$，在 $2^rL/2^{r+1}L$ 中取 $A_4$ 模的组成列。简单因子维数只可能为一或二，因为正规二子群在简单二元模上作用平凡，剩下的是 $C_3$ 模。对每个中间格 $J\subset 2L$，它在 $H$ 中的全原像与它在 $2H\simeq2L$ 中的原像，指数恰差一倍。两种取法把每次至多二的指数幂跳跃填满，从 $k=5$ 起每个整数都出现。初始 $k=2,3,4$ 可由 $A_4$ 分别附加平凡群、$C_2$、$C_4$ 实现，把附加生成元赋给 $x$。
+
+对 $p\ge5$，再加 $x^p=1$，得到有向 $(p,p,2)$ 三角群。三个锥点的阶在 $G_0$ 中都保持，所以其核 $K$ 是有向闭面群，一阶同调秩为 $b$。当 $p=7$ 时，在每个二进同调层取组成列，简单因子维数只可能为一或三。每个所得商仍有七阶 $x,y$；给 $x$ 附加 $C_2$ 或 $C_4$ 生成元可把二指数再加一或二，$x^7$ 生成整个附加因子且 $c$ 仍为二阶。因此从 $k=3$ 起每个指数均可实现。[三与七的覆盖构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432446094)
+
+一般地写 $V=\mathbb F_{2^f}^+$、$L=H_1(K;\mathbb Z_2)$，此处系数为二进整数。$L\otimes\mathbb Q_2$ 中 $V$ 的不变空间为零：中间的 $C_p$ 覆盖只在两个 $p$ 阶点全分歧，其紧化是球面，其余锥点只有有限阶，故轨形群的一阶有理同调为零。取各非平凡符号特征空间与 $L$ 之交的直和 $M$。各特征投影乘 $2^f$ 皆为整算子，故 $2^fL\subseteq M\subseteq L$，写 $[L:M]=2^s$ 则 $s\le fb$。$t$ 在非平凡特征上均按长度 $p$ 循环；沿每个轨道搬运整基，使 $M$ 分解为 $\ell=b/p$ 个秩 $p$ 的带符号循环置换格。每块模二是正则 $C_p$ 模，其中有一个平凡因子和 $(p-1)/f$ 个维数为 $f$ 的因子。
+
+把一块缩放 $2^r$，指数幂增加 $pr$；随后在它的模二层选取 $j$ 个非平凡因子，各块再各自选择是否取其平凡因子，总增量为 $jf+i$，其中 $0\le i\le\ell$。这些不变格拉回给出三角群的正规子群。附加 $C_2$ 或 $C_4$ 又可增加一或二。因为 $\ell\ge2^{f-1}/5\ge f-3$，可补齐模 $p$ 的全部余数，得到所有 $k\ge f+s$。最后对 $p\mid n$，把所得商的生成元与 $C_n$ 中的 $1,-1$ 配对。$y^p$ 生成 $C_n\to C_p$ 的核，故得到阶恰为 $2^kn$ 的纤维积，外围元仍为二阶。[任意奇数部分的阈值证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432463831)
+:::
+
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
 
 喉道模型用子午射线表示内外两叶。把四元数 $q=w+x\mathbf i+y\mathbf j+z\mathbf k$ 写成坐标 $(w,x,y,z)$，定义实线性算子 $\mathcal{J}(q)=\overline q\mathbf i$。左乘得到的算子 $\mathcal{J}_L(q)=\mathbf i\overline q=(x,w,z,-y)$ 是 $\mathcal J^{-1}$，保范数，行列式同为 $-1$，在子午平面上作用相同。直接展开右乘可得以下恒等式（`手工推导`）。
