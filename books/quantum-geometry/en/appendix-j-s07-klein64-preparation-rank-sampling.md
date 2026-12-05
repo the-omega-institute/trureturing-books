@@ -365,6 +365,22 @@ Conversely, suppose $B\mid k$ and put $P=p/B$. At each prime dividing $P$, a squ
 
 For $m=30/31$, the factor $B$ is $6$. Take $k=6$ and $C=102$. Then $186^2+102^2=30^2\cdot 5\cdot 10$. Setting $s=5$ and $t=10$ gives $(X,Z)=(4/5,-1/3)$ with deficit $(34/75)^2$. The entry types are $5/60,10/60,6/60$, so $\gcd(5,10,6)=1$ makes $60$ their least denominator. Thus $k=6$ occurs at height $60$, whereas $k=1$ is excluded at every height.
 
+The coherence criterion ranges over all heights. At a fixed height, the same primes give a way to remove factors from the retention numerator.
+
+::: {.theorem #thm-ch39-klein64-numerator-matrix-height title="Removing retention numerator factors at fixed matrix height" status="written-proof" proof="pf-ch39-klein64-numerator-matrix-height" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/4ea293cb64e95e1488cffada95ab3b104c3ef127" source="numerator-bad-factor-reduction.md, Removing inert and ramified numerator factors at every matrix height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1621"}
+Let $0<p/q\le1$ be in lowest terms and write $p=ba$ with $\gcd(b,q)=1$. Suppose every prime dividing $b$ is either $2$ or an inert prime congruent to $3$ modulo $4$. For each fixed positive integer $M$, the map $(X',Z)\mapsto(bX',Z)$ is a bijection from rational outputs at retention $a/q$ of least even payload two and least matrix-entry denominator exactly $M$ to the corresponding outputs at retention $p/q$. This holds separately in the open and closed ellipses. The map fixes the vertical axis pointwise, including both poles in the closed ellipse.
+:::
+
+::: {.proof #pf-ch39-klein64-numerator-matrix-height}
+Use the preceding integer numerators $s,t,k,C$ with $C\ge0$. The three entry types have denominator $M=4(s+t)$, so $M$ is least exactly when $\gcd(s,t,k)=1$. The pullback coordinate $qX/p=qX'/a$ and hence the square deficit are unchanged. The open ellipse has $C>0$, and the closed ellipse also includes $C=0$. On the vertical axis the matrix itself is identical.
+
+Starting at retention $p/q$, for each $\ell^e\mid b$ the preceding sum-of-two-squares argument turns $\ell^{2e}\mid(kq)^2+C^2$ into $\ell^e\mid kq,C$. Coprimality with $q$ gives $k=bj$ and $C=bc$. Then $(jq)^2+c^2=a^2st$ and $\gcd(s,t,j)=1$. Keeping the sign of $X$ and setting $X'=X/b$ gives the same least denominator $M$.
+
+In the other direction, take a primitive triple $(s,t,j)$ at retention $a/q$. Scaling gives $(s,t,bj)$ and completion $bc$. A prime $\ell$ dividing $s,t,bj$ would have to divide $b$ by primitivity. Since $\ell^2\mid a^2st=(jq)^2+c^2$, the same divisibility argument forces $\ell\mid jq$, hence $\ell\mid j$ by coprimality. This contradicts primitivity. The scaled triple therefore still has least denominator $M$. The two maps are inverses and preserve whether the completion is zero or positive. [Written proof](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/4ea293cb64e95e1488cffada95ab3b104c3ef127#file-numerator-bad-factor-reduction-md)
+:::
+
+The split prime $5$ can lower the height. At retentions $1/6$ and $5/6$, the map takes $(X',Z)=(1/10,0)$ to $(1/2,0)$. Both pull back to $(3/5,0)$ with square deficit $(4/5)^2>0$, placing them in the open ellipse. The entry types change from $1/8,1/8,1/80$ to $1/8,1/8,1/16$, so the least denominator drops from $80$ to $16$.
+
 ::: {.theorem #thm-ch39-klein64-matrix-entry-height title="Rank-two fraction at cumulative matrix-entry height" status="written-proof" proof="pf-ch39-klein64-matrix-entry-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, matrix-entry height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1571"}
 Fix a positive integer depth in the equal-weight two-sheet channel and write the effective retention as $m=p/q\in(0,1]$ in lowest terms.
 

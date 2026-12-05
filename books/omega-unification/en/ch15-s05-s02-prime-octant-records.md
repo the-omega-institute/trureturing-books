@@ -347,6 +347,30 @@ Its row and column sums vanish. With six independent masks the six signed cells 
 
 Permuting the axes specifies a geometric operation on the instrument. Across all six settings, $189-66=123$ directions of fixed-marginal variation still give identical observation probabilities. Interpreting such agreement as equality of elapsed proper time requires a clock model.
 
+#### How large an imaginary contrast can six masked views conceal? {#ou-angular-shared-capacity}
+
+Continue the [six-coordinate experiment](#ou-angular-cyclic-views). In the [four-digit lookup](#ou-nested-phase-address), use the original three-digit address $g=0,\ldots,63$ and last digit $h=0,\ldots,3$. A preparation is a nonnegative probability table $P_{gh}$ with row and column marginals $p,q$. Each draw is one ray away from the cell boundaries. Read the same ray in all six permutations of the coordinate axes, using mask exponents that, conditional on that ray, are independent and uniform on $\{0,1,2,3\}$ quarter turns. Two preparations must have equal joint histograms in this observation. In a separate reading, ports $0$ (identity) and $3$ (cyclic order $y,z,x$) are read without independent masks, using either unmasked phases or the same unit-modulus phase factor at both ports. That factor cancels in their product. Their imaginary contrast is $M(P)=\mathbb E_P\operatorname{Im}(z_0\overline{z_3})$.
+
+::: {.proposition #prop-ou-angular-shared-capacity title="Sharp shared-reference contrast at fixed angular marginals" status="written-proof" proof="pf-ou-angular-shared-capacity" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436837987" request="https://github.com/the-omega-institute/trureturing-requests/issues/1606"}
+For two nonnegative preparations with the specified marginals, maximize over pairs with equal masked histograms. Their common histogram may vary across pairs. The maximum of $|M(P)-M(Q)|$ is $16T/5$, where $T=\min(p_{51},p_{55},p_{59},q_0,q_1,q_2)$. Define the ordered cell lists
+
+$$
+D_+=((51,1),(55,2),(59,0)),\qquad D_-=((51,2),(55,0),(59,1)).
+$$
+
+If one preparation is fixed at a table $A$ with those same marginals, all possible signed increases from $M(A)$ are $16t/5$ with $-\min_{D_+} A\le t\le\min_{D_-} A$. For strictly positive marginals and strictly positive tables the free-pair bound is an unattained supremum. If $A$ and the comparison table must both be strictly positive, the interval is open. If only $A$ is strictly positive, allowing zeros in the comparison table includes both endpoints.
+:::
+
+::: {.proof #pf-ou-angular-shared-capacity}
+Separate the rows by their six unmasked labels. In $42$ rows the tuple is constant across the four columns, so fixing the row masses also fixes their contributions to both observations. Subtract these known contributions even when a masked class also contains cells from other rows. Among the other $22$ rows, the masked tuples identify every cell individually except for the following groups. Three pairs are $\{(51,1),(55,0)\}$, $\{(51,2),(59,0)\}$ and $\{(55,2),(59,1)\}$. The fourth group is $\{(48,0),(53,1),(58,2),(60,0),(61,1),(62,2)\}$. To check this finite list, apply each permutation to all three integer vertices, identify their unordered primitive rays in the four-digit table, and group the resulting six-tuples modulo a quarter turn at each port. [Six-view table and exact indexing](https://github.com/the-omega-institute/trureturing-experiments/blob/02581b08e3b2792e7072093f6d6956199a97e3e2/experiments/ch39-omega-research/replay/route-readout-certificates/angular_six_views.py)
+
+In every row of the six-cell group the other three cells are individually determined. The fourth cell therefore has zero mass difference as well. Each of the three remaining pairs has zero total difference, as does each affected row. Beginning with $t$ in cell $(51,1)$ fixes all six differences to $tW$, where $W=1_{D_+}-1_{D_-}$, on the active rows. In the displayed orders the values of $\operatorname{Im}(z_0\overline{z_3})$ are $(4/5,0,4/5)$ and $(-4/5,-4/5,0)$. Hence the contrast increases by $16t/5$.
+
+For $t\ge0$, the two endpoint tables must reserve $t$ in each cell of $D_+$ and $D_-$ respectively. Thus $t\le T$. Conversely, after those reservations both tables have the same residual row and column masses $r_g,s_h$ and total mass $1-3t$. Fill both remainders with $r_gs_h/(1-3t)$ when this total is positive, and with zeros when it is zero. The difference is exactly $tW$ and all masked class sums agree. For $t<T$ and positive marginals every residual entry is positive. At $t=T>0$ a binding row or column puts all its mass in one cell. With a fixed endpoint $A$, nonnegativity on the six cells gives the stated interval, and $A+tW$ realizes each permitted value. Requiring all entries to be positive excludes both endpoints.
+:::
+
+For uniform planar area the three rows each weigh $1/72$, the six distinguished cells each weigh $1/252$, and each of the first three columns weighs $15187119361/57715257600>1/72$. Projecting the integer vertices to unit coordinate sum and taking triangle areas gives these fractions. With the planar marginals the free-pair contrast is $2/45$. Fixing the planar preparation itself gives $4/315$. A binary detector whose conditional plus probability is $(1+\operatorname{Im}(z_0\overline{z_3}))/2$ has output total variations $1/45$ and $2/315$ respectively at these bounds. [Area and contrast replay](https://github.com/the-omega-institute/trureturing-experiments/blob/02581b08e3b2792e7072093f6d6956199a97e3e2/experiments/ch39-omega-research/replay/route-readout-certificates/angular_contrast_capacity.py) · [Source proof](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436837987)
+
 ### When the reference must come from a hexagram gate {#ou-native-spin-reference}
 
 Returning to the two-turn logarithmic clock, we next restrict the reference for its signed inner product to one prepared by a bilateral gate.
@@ -508,6 +532,22 @@ $$
 H\mathbf i=\mathbf i,\qquad H\mathbf j=\mathbf k,\qquad H\mathbf k=-\mathbf j .
 $$
 Along the quarter circle from orthogonal unit vectors $a$ to $b$, the tangent $b$ travels to $-a$ and vectors normal to the arc plane stay fixed. Apply this rule in order to $1,\mathbf k,-\mathbf j,1$. The signed endpoint agrees along both routes. A probe along $\mathbf i$ also agrees, while a carried transverse tangent $\mathbf j$ distinguishes four possible turns. Every tick uses the same triangle and return frame. [Earlier octant tangent experiment](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+**Can a final tangent record tell which of two closed routes came first?** Denote the three-leg loop above by $X$. It carries the ordered tangent basis $(\mathbf i,\mathbf j,\mathbf k)$ to $(\mathbf i,\mathbf k,-\mathbf j)$. Cycling the coordinates gives loops $Y$ and $Z$ fixing the second and third axes, respectively. With the right factor acting first on column vectors, compare $P=XY$ and $Q=YX$. They have the same start, finish and collection of segments. Their total times agree whenever the time assigned to a segment is independent of execution order. The observer records only the final tangent transformation, allowing a common orientation-preserving signed permutation of the axes. The reading is therefore a conjugacy class in the cube rotation group. An appended reference loop operates in the same frame as the test program.
+
+::: {.proposition #prop-ou-closed-loop-order title="Shortest reference distinguishing the order of two octant loops" status="written-proof" proof="pf-ou-closed-loop-order" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437080636" request="https://github.com/the-omega-institute/trureturing-requests/issues/1610"}
+With $X,Y$ and their inverses as the available reference loops, the shortest appended reference distinguishing $P$ from $Q$ has length two. With $Z$ also available, the minimum is one.
+:::
+
+::: {.proof #pf-ou-closed-loop-order}
+The empty reference gives equal readings because $P=XQX^{-1}$. An appended reference $R$ gives $RP$ or $RQ$. For $R=X^{\pm1}$ these are still conjugate by $X$. For $R=Y^{\pm1}$ the conjugating element is $Y^{-1}$. Now take $R=Q^{-1}=X^{-1}Y^{-1}$. Write $I$ for the identity. Applying the positive quarter turns about the three axes to the ordered basis gives
+
+$$
+RQ=I,\qquad RP=\begin{pmatrix}0&-1&0\\0&0&1\\-1&0&0\end{pmatrix}.
+$$
+
+The second matrix takes each coordinate axis to a different axis and restores the frame after three applications. Its trace is zero, while the identity has trace three. When the third loop is available, a single reference gives $\operatorname{tr}(ZP)=-1$ and $\operatorname{tr}(ZQ)=1$. Trace is invariant under a change of frame, so both lower bounds are attained. [Loop matrices and integer replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437080636)
+:::
 
 How accurately can one identify $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ by calibrated signed overlaps? Among the 24 oriented native references of §38.18, every coordinate reference merges at least two readings and every half-unit gives only two values. The two references $\mathbf j,\mathbf k$ give the four vertices of a square and identify the state uniquely under Euclidean errors smaller than $1/\sqrt2$. With an unrestricted single unit reference, $(\mathbf j+3\mathbf k)/\sqrt{10}$ gives four equally spaced scalar readings and a sharp error radius $1/\sqrt{10}$. Indeed, ordering the magnitudes of the two relevant coefficients as $0\le a\le b$, with $a^2+b^2\le1$, gives the smallest spacing $\min(2a,b-a)$ among $\pm a,\pm b$. Squared intensities identify antipodal tangents.
 

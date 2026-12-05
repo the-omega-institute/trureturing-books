@@ -114,6 +114,62 @@ $$
 Use the first ten thousand positive ordinates with their $3\cdot10^{-9}$ error bounds to enclose the conjugate-pair weights and cosines by interval arithmetic. The independently normalized logarithmic derivative bounds the missing probability mass by $0.00584$. That also bounds the remaining cosine contribution in absolute value. The resulting intervals give $|z-x|>0.225$, $|x+z-2xy|>0.458$ and $|x|+|y|<0.291$. Put $\eta=10^{-4},\ e=2\eta/(1-\eta)$. Division by the measured baseline gives error at most $e$ in each normalized reading and at most $(0.291+e)e$ in the product $xy$. In the two measured fractions the numerator minus the true parameter times the measured denominator is at most $4e$ in absolute value, using $0\le d+c\le1$ in the second fraction. The absolute measured denominators are at least $0.225-2e$ and $0.458-(2.582+2e)e$, respectively. Taking half-sums, half-differences and the complementary probability gives the stated bounds. These accuracies apply to estimated contrasts. Single-trial sampling uncertainty must be accounted for when estimating them. [Ordinate catalogue and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) [Interval and inversion replay](https://github.com/the-omega-institute/trureturing-requests/issues/1604#issuecomment-7436702089)
 :::
 
+<a id="ou-height-dependent-angular-clock"></a>
+
+**What can the two ports read when branch probabilities depend on zero height?** Use the same-ray angular instrument of [@prop-ou-angular-clock-mixture]. Both angular preparations sample the interiors of the level-four cells, assigning zero probability to boundary rays. Perturb the probabilities on the six signed cells of the four-digit lookup so that the two angular preparations differ by $i\delta$ in the mean of $z_0\overline{z_3}$, with $\delta\ne0$ and a common phase reference at the ports. The clock preparation is independent of the geometric address. Delays $(u,v)$ multiply the relative phase by $e^{i(u\Gamma_1-v\Gamma_2)}$. Use one fixed nonzero gain across settings and the same additive offset for the two preparations at each setting. Subtract their imaginary-quadrature population means and divide by the nonzero zero-delay contrast to obtain the calibrated reading $Y(u,v)$. [Six-cell angular contrast](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436566197)
+
+Take the book’s frozen classical Riemann hypothesis theorem [@thm-ou-ch03-imported-rh] as input. Write $0<\gamma_1<\gamma_2<\dots$ for the distinct positive zero heights and $m_k$ for the multiplicity at $\gamma_k$. The full signed width-one zero law assigns half the pair mass $w_k=2m_k/[Z(1+\gamma_k^2)]$ to each sign, with $Z=\xi'(3/2)/\xi(3/2)$ normalizing the full spectrum so that $\sum_k w_k=1$. For a draw $\Gamma$ from this law, write $F(t)=\mathbb E\cos(t\Gamma)=\sum_k w_k\cos(t\gamma_k)$.
+
+Draw $\Gamma_1$ from the full law. Given $|\Gamma_1|=\gamma_k$, set the second clock to $\Gamma_1$, to $-\Gamma_1$, or to an independent fresh draw from the original full law with probabilities $d_k,c_k,r_k$, respectively. These probabilities sum to one and depend only on height. The labels describe how the clock was prepared, so a fresh draw remains fresh if its height or signed ordinate happens to match. Write $d=\sum_k w_kd_k$, $c=\sum_k w_kc_k$ and $r=\sum_k w_kr_k$.
+
+::: {.proposition #prop-ou-height-dependent-angular-clock title="Height-dependent zero-clock preparations and diagonal readouts" status="written-proof" proof="pf-ou-height-dependent-angular-clock" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436945249" request="https://github.com/the-omega-institute/trureturing-requests/issues/1607"}
+1. The clocks have the same signed marginal law if and only if $r_k=r$ for $w_k$-almost every height, that is, at every distinct height of positive mass. The split $d_k+c_k=1-r$ is then arbitrary at each height.
+2. Under that equal-marginal condition, changing the direct–conjugate split on finitely many actual zero pairs adds only a finite trigonometric polynomial to $Y$ along any affine delay scan. The slope jumps agree at every position where the one-sided slopes exist, so every finite collection of jump coordinates agrees. At $r=0$, changing the split at the distinct heights reached by the first $10\,000$ positive ordinates counted with multiplicity lets the two values of $d$ differ by more than $0.99416$.
+3. Suppose the two clocks have equal signed marginals. Whenever $\Delta_a=1+F(2a)-2F(a)^2=2\operatorname{Var}(\cos(a\Gamma))>0$, the diagonal settings $(a,a)$ and $(a,-a)$ recover the redraw fraction exactly.
+
+   $$
+   r=\frac{1+F(2a)-Y(a,a)-Y(a,-a)}{\Delta_a}.
+   $$
+
+   At $a=(\log 2)/3$, $\Delta_a>1.0940$. Under the same equal-marginal assumption, let $B(t)=Y(t/2,t/2)-rF(t/2)^2$. For every $T>0$, its normalized triangular average $M_T=\frac{2}{T}\int_0^T (1-t/T)B(t)\,dt$ satisfies
+
+   $$
+   0\le M_T-d\le c\min\!\left(1,\frac{4}{(\gamma_1T)^2}\right).
+   $$
+
+   At $T=10$ the error is at most $0.000201c$, including $c=0$. When $e=4/(\gamma_1T)^2<1$, the readings give the interval
+
+   $$
+   \max\!\left(0,\frac{M_T-e(1-r)}{1-e}\right)
+   \le d\le \min(M_T,1-r).
+   $$
+:::
+
+::: {.proof #pf-ou-height-dependent-angular-clock}
+At height $\gamma_k$, the second clock receives mass $w_k(1-r_k)$ from the two reuse branches and mass $rw_k$ from all fresh draws. Each contribution splits evenly between the signs. Equality of the signed marginals is therefore equivalent to $w_k(r-r_k)=0$ for every $k$.
+
+Let $D(t)=\sum_k w_kd_k\cos(t\gamma_k)$ and $C(t)=\sum_k w_kc_k\cos(t\gamma_k)$. The clocks are independent of the geometry and their joint law is invariant under reversal of both signs. The calibrated imaginary contrast therefore reads the real expectation of the relative-phase factor. Conditioning on height and branch with $r_k=r$ gives
+
+$$
+Y(u,v)=D(u-v)+C(u+v)+rF(u)F(v),\qquad D+C=(1-r)F.
+$$
+
+A change $\Delta d_k$ at any chosen height changes the conjugate probability by $-\Delta d_k$. The change in $Y$ is the finite sum of $w_k\Delta d_k[\cos(\gamma_k(u-v))-\cos(\gamma_k(u+v))]$ over the changed heights. Its restriction to any affine scan is analytic, so at each jump position it adds the same derivative to both slopes. At $r=0$, compare conjugating everywhere with going direct at every chosen height. The difference in $d$ is the globally normalized mass of those heights, at least the pair mass contributed by the first $10\,000$ positive ordinate occurrences.
+
+Adding the two diagonal readings gives $(1-r)[1+F(2a)]+2rF(a)^2$. The double-angle identity gives $\mathbb E\cos^2(a\Gamma)=[1+F(2a)]/2$ and hence the variance in the denominator. The same instrument calibrates $F$ through $Y(u,0)=F(u)$. On the matched diagonal, subtracting the redraw term gives $B(t)=d+C(t)$.
+
+The series converges absolutely and uniformly, so the window average can be taken term by term. Integrating the cosine gives
+
+$$
+M_T-d=\sum_k w_kc_k
+   \left(\frac{\sin(\gamma_k T/2)}{\gamma_k T/2}\right)^2 .
+$$
+
+Each summand is nonnegative and the squared factor is bounded by $\min(1,4/(\gamma_1T)^2)$. Substitute $c=1-r-d$ into $M_T-d\le e(1-r-d)$ and combine with $0\le d\le1-r$ to obtain the stated interval. Thus $M_T$ tends to $d$ as $T$ grows and equals $d$ for every $T>0$ if $c=0$.
+
+For the numerical bounds, enclose each of Odlyzko’s first $10\,000$ positive ordinate entries within $3\cdot10^{-9}$ and use the pair weight $2/[Z(1+\gamma^2)]$ for each occurrence. The independent log-derivative value of $Z$ yields retained mass $>0.99416$ and omitted mass $<0.00584$. Enlarge the retained cosine sums at $a$ and $2a$ by the omitted mass in both directions to obtain $\Delta_a>1.0940$. The first ordinate enclosure $14.134725142\pm0.000000003$ gives $4/(10\gamma_1)^2<0.000201$. These bounds apply to calibrated population readings. [Written proof source](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436945249) · [Interval replay](https://github.com/the-omega-institute/trureturing-requests/issues/1604#issuecomment-7436702089) · [Zero tables and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+:::
+
 <a id="ou-octant-matched-delay-packet-readout"></a>
 
 **Matched-delay packet readout.** `MODEL` Use the direct octant route $i\to k$ and the broken route $i\to j\to k$. Both end at $k$ but transport the initial tangent $k$ to $-i$ and $-j$. In the finite level window of the [sharp theta lift](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), assume a unitary intertwined $\mathrm{SU}(2)$ action with initial-axis weights $\pm1$. Normalize the lift by $L(L^*L)^{-1/2}$. Assume coherent application of the relative rotor and its inverse on two factors of a packet, so that the two packet lines acquire a relative sign $r=+1$ for the direct route and $r=-1$ for the broken route. The two prepared packets have amplitudes $(1,re^{ia})/\sqrt2$ and $(1,e^{ib})/\sqrt2$. Fix a common phase reference and a positive contrast gain $\kappa\le1$. The difference of the two odd Bell probabilities is $\kappa r\cos(a-b)/2$. Including the even Bell probabilities with the same labels adds $\kappa r\cos(a+b)/2$, so the difference of the two probabilities of the joint line-exchange observable is $\kappa r\cos a\cos b$.
@@ -145,6 +201,26 @@ $$
 $$
 
 makes both three-width determinants vanish, giving an exact match even with three widths. The same first pair gives $-0.070976<D(1)<-0.070975$ at $\mu=1/2$. The component ratios depend on the spectral gain. In the [cycle product of the three coherent kernels](ch03-s04-s04-prime-frequency-clock-filters.md#ou-octant-three-coherent-kernel-cycle), normalizing the feature vectors cancels the gain. [First ordinate certificate](ch03-s04-s01-finite-signed-hopf-grid.md#ou-hopf-first-ordinate-certificate) · [Three-width collision and frame alignment](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304633785)
+
+<a id="ou-zero-controlled-tangent-frame"></a>
+
+**When does the zero clock make two tangent transports look the same?** Fix an oriented orthonormal cube frame $(e_1,e_2,e_3)$ at the return point. Let $A$ be the unknown real $3\times3$ tangent response, prepared the same way for all inputs and references. Draw a signed ordinate $\gamma$ with multiplicity from the [width-one zero clock](#ou-angular-prime-jump). Given $\gamma$, trigger a frame change with probability $(1-\cos(\gamma s))/2$ at spectral delay $s$. On a trigger choose $U$ independently and uniformly among the six oriented coordinate quarter turns. Otherwise take $U=I$. The same $U$ acts on both sides of $U^\top A U$ within a trial. For each known cube rotation $R$, repeat the same preparation and sum the population means of the three signed overlaps $\langle e_i,RU^\top A Ue_i\rangle$. This gives $\operatorname{tr}(R M_s A)$ with $M_s A=\mathbb E(U^\top A U)$. The binary preparation specifies the measuring instrument.
+
+::: {.proposition #prop-ou-zero-controlled-tangent-frame title="Loss of three tangent components and recovery at double delay" status="written-proof" proof="pf-ou-zero-controlled-tangent-frame" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437326403" request="https://github.com/the-omega-institute/trureturing-requests/issues/1616"}
+Write $F(s)=\mathbb E\cos(\gamma s)$. The mean response operator $M_s$ loses rank exactly when $F(s)=-1/2$. Its kernel then consists of the three symmetric off-diagonal components. At least one of $M_s,M_{2s}$ has full rank at every real delay $s$. The actual width-one law has a singular delay in each of $(182.47,182.48)$ and $(182.49,182.50)$. Throughout $182.47\le s\le182.50$ the doubled-delay operator $M_{2s}$ has Frobenius condition number less than $2.26$.
+:::
+
+::: {.proof #pf-ou-zero-controlled-tangent-frame}
+Averaging conjugation by the six quarter turns sends a diagonal matrix to its scalar part and sends each matrix unit $E_{ij}$ with $i\ne j$ to $-E_{ji}/3$. The gains of $M_s$ on the mutually orthogonal scalar, traceless diagonal, skew-symmetric and symmetric zero-diagonal spaces are therefore
+$$
+1,\qquad (1+F(s))/2,\qquad (2+F(s))/3,\qquad (1+2F(s))/3 .
+$$
+Traces against the proper cube rotations determine the mean matrix. For each coordinate permutation the four admissible row-sign vectors span its three occupied positions, and varying the permutation covers all nine positions. At a singular delay the half turns about $(1,1,0)$ and $(1,-1,0)$ differ only in their symmetric off-diagonal part. All their mean readings agree.
+
+Use the book's classical RH [@thm-ou-ch03-imported-rh] and fixed-base Landau formula [@thm-ou-fixed-base-landau-cutoff]. For $s\ne0$ and each positive integer $n$, the base $\exp(n|s|)$ gives a phase sum $O_{n,s}(H)$ through height $H$. The count of positive ordinates with multiplicity is asymptotic to $H\log H/(2\pi)$. Weyl's criterion gives equidistribution of the phases $\gamma s$. Every zero pair has positive clock weight, so $|F(s)|<1$ and the clock-weighted variance of $\cos(\gamma s)$ is positive. At $F(s)=-1/2$ the double-angle identity gives $1+2F(2s)=4\operatorname{Var}(\cos(\gamma s))>0$. Both operators are the identity at $s=0$.
+
+Enclose the first ten thousand positive ordinates to radius $3\cdot10^{-9}$. Subtract their enclosed weights from the independently computed full normalization and charge all remaining mass to the cosine error. In the stated endpoint order the resulting bounds are $(-.467,-.454),(-.515,-.502),(-.548,-.535),(-.480,-.467)$. Absolute uniform convergence gives continuity of $F$. Subdividing the full interval into $300$ equal pieces and using the first thousand pairs with the remaining mass gives $.1644<F(2s)<.4103$ throughout. Substitution into the four gains yields the claimed condition number. Both delay and conditioning here concern the specified clock preparation. [Catalogue and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437326403)
+:::
 
 <a id="ou-octant-gate-tomography"></a>
 
