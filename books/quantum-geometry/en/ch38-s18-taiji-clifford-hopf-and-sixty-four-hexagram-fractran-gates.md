@@ -379,6 +379,48 @@ Today, `OmegaMath` welds both lineages into one: **using *Taiji*'s exteriorless 
 
    The tetrahedral rotation group has three cyclic cosets of the diagonal half-turn subgroup $V_4$. A first preparation in a coset gives a new direction sign, and all three cosets must be visited. Relative signs within a coset depend only on the position of the right axis. The first reading leaves at most two such positions at one step and three at two steps. In the worst case this requires one and two repeat visits, respectively. The cycle preparations $I,C,C^2$ followed by coordinate half-turns supply the requisite sign bits. The sharp strict Euclidean noise radius for native preparations is $\sqrt2/2$. Two classes at different cyclic positions always produce orthogonal axes on native inputs, so midpoint reports attain this noise boundary. [Adaptive lower bound and exact enumeration](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7282740433)
 
+   **Three sequential uses with adaptive controls (paper argument; not Lean verified).** Keep one unknown original gate $G_{a,b}(q)=aq\bar b$ fixed. Start at $1$ and assume that, after each application of that unknown gate, the protocol supplies all six labelled Cartesian components of the ordered Hopf vectors $H_i,H_j$ exactly in the same calibrated signed frame $(e_1,e_2,e_3)=(i,j,k)$. The known controls also come from the original 64 gates. The single history is
+
+   $$
+   \begin{aligned}
+   q_1&=G(1),\\
+   q_2&=G(C_1(q_1)),\\
+   q_3&=G(C_2(q_2)).
+   \end{aligned}
+   $$
+
+   Each readout determines $[q]$ modulo the central sign. These classes form $A_4=V\rtimes\mathbb Z_3$, where $V=\{0,[i],[j],[k]\}$ is written additively and $\tau$ cycles its three nonzero elements. Its multiplication is $(v,m)(w,n)=(v+\tau^m w,m+n)$. The allowed rotor classes are the eight elements with $m=1,2$; each has one lift with real coordinate $1/2$. Put $s_+=(1+i+j+k)/2$, $s_-=(1-i-j-k)/2$ and $r=[q_1]$. The two named rotor classes have exponents one and two, respectively. Choose
+
+   $$
+   \begin{aligned}
+   C_1&=G_{s_+,s_-} &&r\in V,\\
+   C_1&=G_{s_+,s_+} &&r\notin V.
+   \end{aligned}
+   $$
+
+   To see what this achieves, write $A,B$ for the unknown rotor classes. For a known control pair $P,D$, set $x=PrD^{-1}=(u,k)$. The second class is $AxA^{-1}r$, with
+
+   $$
+   \begin{aligned}
+   A&=(v,m),\\
+   A x A^{-1}&=((1+\tau^k)v+\tau^m u,k).
+   \end{aligned}
+   $$
+
+   When $r\in V$, the chosen control makes $k=2$; otherwise it leaves the nonzero exponent of $r$ unchanged. For $k\ne0$, the coefficient $1+\tau^k$ is invertible on $V$. When $r\in V$, two unknown exponents are possible and each maps the four vector choices bijectively onto the four outputs, leaving pairs. Outside $V$, the exponent is fixed and the label is unique. Thus 32 labels are identified after two uses; the other 32 form 16 pairs. On the singleton branches, the fixed choice $C_2=G_{s_+,s_+}$ completes the same three-use history.
+
+   Let $t=[q_2]$ and suppose two candidates $(A_0,B_0),(A_1,B_1)$ remain. Their common first observation gives $B_j^{-1}=A_j^{-1}r$. Fix the right control rotor $d=s_+$, write $D=[d]$ and vary its left rotor $p$ over the eight allowed choices. For $P=[p]$ and $z=PtD^{-1}$, the predicted third classes are $A_jzA_j^{-1}r$. They coincide exactly when $z$ commutes with the known nonidentity element $h=A_1^{-1}A_0$.
+
+   Such an element has at most four commuting elements in $A_4$. Indeed, for $h=(w,k)$ the commuting equation is
+
+   $$
+   (1+\tau^k)v=(1+\tau^m)w.
+   $$
+
+   If $k=0$ and $w\ne0$, it forces $m=0$, giving four solutions. If $k\ne0$, it gives one solution for each exponent, hence three. The eight values $PtD^{-1}$ are distinct, so at least four allowed left rotors separate the pair. Order their sign triples lexicographically with $-1<+1$ and choose the first separating $p$. This defines $C_2=G_{p,d}$ from the two observed readouts alone. The third readout selects the unique candidate.
+
+   Three uses are necessary in the worst case. For a first observation in $V$, any two-use control either loses the vector coordinate or leaves a pair covering the two exponents. No policy based only on that first observation can identify every label in two uses. The third-use rule resolves these pairs without resetting or selecting an unobserved signed lift. The count concerns the same unknown gate under the exact stated readout assumptions; it supplies no native compiler or physical realization.
+
    **Hand derivation.** Suppose the instrument records only whether the input and output both lie on the Clifford divider of §38.18.1. Write $q=w+xi+yj+zk$ and define the divider by $F(q)=\langle i,q i\bar q\rangle=0$. Put $v_s=\bar u_s i u_s$. Then $F(H_{ab}q)=\langle v_a,q v_b\bar q\rangle$. Each of $\pm j,\pm k$ occurs twice among the eight inverse axes $v_s$. The second reading tests whether an entry of the $i^\perp$ block of the conjugation rotation vanishes. Each entry accounts for $16$ gate labels.
 
    Independent coordinate rotations about $i$ on the left and right preserve the first divider and carry both inverse axes to $j$. Adding and subtracting the two divider equations then gives $z^2=w^2$ and $y^2=x^2$. On the unit sphere the two readings therefore describe four great circles with two orthogonal curve branches at each of eight intersections. Every gate admits such inputs, so two membership flags leave all $64$ gate labels possible. If the exact input is available, write it as $q=(\cos s,\sin s,\cos t,\sin t)/\sqrt2$. The block is the outer product of the column $(\cos(s+t),\sin(s+t))^{\mathsf T}$ and the row $(\cos(s-t),-\sin(s-t))$. When zero, one or two of the angles $s+t,s-t$ lie in $(\pi/2)\mathbb Z$, there are $0,32,48$ compatible labels respectively. Even with known input, a successful second divider reading leaves at least $32$ candidates. [Divider intersections and exact quaternion checks](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7277802938)
