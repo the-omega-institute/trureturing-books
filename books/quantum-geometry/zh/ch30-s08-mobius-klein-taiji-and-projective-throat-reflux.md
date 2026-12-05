@@ -496,6 +496,22 @@ $$
 对 $k=7$，取 $32$ 阶群 $E$，由四个对合 $e_0,\ldots,e_3$ 和中心对合 $\varepsilon$ 生成，$i\ne j$ 时 $e_i e_j=\varepsilon e_j e_i$。标准形 $\varepsilon^a\prod_i e_i^{b_i}$ 相乘时的中心修正为 $\sum_{i>j}b_i b'_j\bmod2$。乘积 $e_4=e_0e_1e_2e_3$ 也是对合，与前四个交换时均产生 $\varepsilon$，故循环置换五个 $e_i$ 保持全部关系，包括 $\prod_{i=0}^4 e_i=1$。用 $C_n$ 的生成元 $t$ 实现这一作用，以 $z$ 生成 $C_8$。在 $2^7n$ 阶群 $((E\rtimes C_n)\times C_8)/\langle(\varepsilon,z^4)\rangle$ 中取 $x=(t,z)$、$y=(e_0t^{-1},1)$。因 $n$ 为奇数，$x^n$ 生成最后一个循环因子，再由 $t$ 共轭得到全部 $e_i$。平方乘积提升为 $(e_2e_1,z^2)$，其像非平凡，平方恰为 $(\varepsilon,z^4)$。任一到 $C_2$ 的特征杀去换位子 $\varepsilon$ 和奇阶元 $t$。五个 $e_i$ 的像相同，而乘积为一迫使该像为零，故 $y$ 的像为零，定向特征不能下降。唯一有分歧的外围元阶为二，于是取到 $5\pi$。[奇数部分含五的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432640500)
 :::
 
+### 达到下界之后，最小值还会上升吗？
+
+取次数 $31\cdot2^k$。当 $k=7,8,9,10$ 时，每层最小负曲率质量依次为 $5\pi,11\pi/2,23\pi/4,5\pi$。因此，求出第一次达到 $5\pi$ 的指数以后，还要另外判定它是否在所有更大指数上保持。
+
+::: {.corollary #cor-klein64-curvature-rebound title="梅森素数奇部上的曲率回升" status="written-proof" proof="pf-klein64-curvature-rebound" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Curvature rebound at Mersenne odd parts" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设 $p=2^f-1$ 为素数，$f\ge3$ 为奇数。考虑在原克莱因瓶上正规、展开输运群为 $S_4$、外围群为 $V_4$ 的覆盖。在次数 $2^k p$、$f\le k<2f$ 时，每层最小代价为 $6\pi-2\pi/e$，其中 $e=\max(2,2^{k-f-1})$。在 $k=2f$ 时最小值为 $5\pi$。
+:::
+
+::: {.proof #pf-klein64-curvature-rebound}
+由 Sylow 同余，$2^k p$ 阶甲板群 $G$ 的 Sylow $p$ 子群个数为一或 $2^f$。前一情形给出 $2^k$ 阶商，故单个底点分歧时外围元素的阶至少为 $2^{k-1}$。后一情形中，一个 Sylow 子群 $P$ 在共轭作用中只固定自身，且循环置换另外 $p$ 个点。因此该作用二重传递。由 Burnside 两素数定理，忠实置换像可解。其极小正规子群是初等阿贝尔群，且传递地作用，因而正则并同构于 $V=\mathbb F_2^f$。点稳定子嵌入 $\operatorname{GL}(V)$ 并正规化 Singer 循环群 $P$。这个循环群的线性正规化子由有限域的标量乘法和 Frobenius 幂组成，阶为奇数 $pf$。因此忠实像为 $V\rtimes P$。
+
+作用之核 $K$ 的阶为 $2^{k-f}$，其 Frattini 商维数小于 $f$，故 $P$ 在 $K$ 上作用平凡。令 $L$ 为 $V$ 的原像，$M=[L,P]$。则 $M$ 满射到 $V$，与 $K$ 可交换，且 $L=MK$。$M$ 的交换子在 $V$ 上诱导一个 $P$ 不变交替配对，取值于 $K$ 的中心二阶元和单位元。特征指数在模 $p$ 下形如 $2^j$，其中任意两个都不互为相反数，故配对为零。因此 $M$ 阿贝尔。由 $M=[M,P]$，$P$ 的一个生成元在 $M$ 上的作用减去恒等是双射，故 $M\cap K=1$，得到 $G=(V\rtimes P)\times K$。在 $K$ 上应用二群奇偶判据，即得外围元素阶的下界。取循环群 $K$，给 [@thm-klein64-regular-cost] 的两个仿射生成元附加一个生成元和零作为坐标，便达到下界。
+
+若 $k=2f$，取两个不同构的 $f$ 维不可约二元 $C_p$ 模；这样的模有 $(p-1)/f\ge2$ 个。在它们的直和上取仿射作用，用循环指数写两个交叉帽为 $(0,1),(v,-1)$，其中 $v$ 在两个直和项上的分量都非零。两极小多项式互素，故 $v$ 的轨道张成整个直和。两个生成元的平方之积是非零二阶平移，两个交叉帽都是奇阶，另三条子午圈取单位元。这就达到下界。[群分类与取等覆盖](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433013111)
+:::
+
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
 
 喉道模型用子午射线表示内外两叶。把四元数 $q=w+x\mathbf i+y\mathbf j+z\mathbf k$ 写成坐标 $(w,x,y,z)$，定义实线性算子 $\mathcal{J}(q)=\overline q\mathbf i$。左乘得到的算子 $\mathcal{J}_L(q)=\mathbf i\overline q=(x,w,z,-y)$ 是 $\mathcal J^{-1}$，保范数，行列式同为 $-1$，在子午平面上作用相同。直接展开右乘可得以下恒等式（`手工推导`）。
