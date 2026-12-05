@@ -567,3 +567,146 @@ D_T\le\frac16\min(r,1-r)^{2m-2},
 $$
 
 every legal fine word occurs in the catalogue, and the exact lower bounds and matching constructions apply to its actual support. This holds for each fixed $m$ at sufficiently large $T$, and also for $m=m_T$ satisfying the same inequality, including equality. Without the support condition, the upper constructions still work pointwise for every actual sample, while lower bounds must be recomputed on the paths that occur. The central sign identity itself has no arithmetic error; the arithmetic input that transfers these worst-case lower bounds to finite height is precisely this interval-support criterion.
+
+## Per-word budgets, arbitrary holds and adaptive calibration {#ou-one-zero-axis-per-word-budgets}
+
+`ARGUED` Every known coarse word has the same fixed budget once noise is allowed: if a nonempty record has $k$ constant runs and $q=2e+f+1\ge2$, then
+
+$$
+\boxed{R(C;e,f)=\left\lceil\frac{(k+1)q}{2}\right\rceil.}
+$$
+
+Here $q\ge2$ means that at least one flip or erasure is allowed; the actual number of errors may still be zero. Keep the model, notation and fixed coherent cut gauge of the [preceding section](#ou-one-zero-axis-interval-signs): $0<r<1$, a known unsigned coarse word, support containing all its legal native paths, and one coherent sign read per nonempty contiguous coarse interval, with repetitions charged separately, at most $e$ flips and $f$ marked erasures. The queries defining $R$ are still fixed before any answers. Write $c_1,\ldots,c_k$ for the compressed run labels and $L_1,\ldots,L_k$ for their positive integer lengths, with neighboring labels distinct. Without noise, $R(C;0,0)\ge\lceil(k+1)/2\rceil$ always holds, but the per-word answer depends on the boundary constraints. Alternating two-axis labels, even with arbitrary holds, satisfy the exact formulas
+
+$$
+\begin{aligned}
+R_{\rm alt}(C;e,f)&=\left\lceil\frac{(k+1)(2e+f+1)}2\right\rceil,\\
+R_{\rm adapt,alt}(C;0,f)&=\left\lceil\log_2(k+1)\right\rceil+f.
+\end{aligned}
+$$
+
+The second line allows deterministic queries to depend on earlier answers and covers no flips and at most $f$ marked erasures. This strengthens the worst-case fixed budget in [Books #7608](https://github.com/the-omega-institute/trureturing-books/pull/7608) to a per-word noisy budget, and extends its alternating two-axis result without holds to arbitrary positive integer run lengths. The proofs below are written arguments given here; their evidence level remains `ARGUED`.
+
+### Legal pairwise differences are exactly the order-convex sets
+
+Each neighboring-run edge has one forbidden bit pair. Choose known bit complements from left to right: after fixing the first complement, the next can always be chosen so that the forbidden pair is $(1,0)$ or $(0,1)$. Denote the transformed bits by $y_i$. Forbidding $(1,0)$ imposes $y_i\le y_{i+1}$, directed as $i\to i+1$; forbidding $(0,1)$ imposes $y_{i+1}\le y_i$, directed as $i+1\to i$. The path has no directed cycle, and its transitive closure defines a partial order on the run positions. The zero sets of legal strings are exactly its order ideals, that is, downward-closed sets.
+
+A set $K$ is order-convex if $x,z\in K$ and $x\le u\le z$ imply $u\in K$. The symmetric difference of two order ideals $I,J$ is order-convex. Comparable endpoints cannot lie on opposite sides $I\setminus J$ and $J\setminus I$: downward closure of the ideal containing the upper endpoint would put the lower endpoint in that ideal too. Thus both endpoints lie on the same side, say $I\setminus J$. Each point between them belongs to $I$ by the upper endpoint, and cannot belong to $J$, since that would put the lower endpoint in $J$. All intermediate points remain in the same difference.
+
+Conversely, for an order-convex $K$, put $I=\mathord\downarrow K$ and $J=I\setminus K$. The set $I$ is an order ideal, and so is $J$: if $z\in J$ and $x\le z$, then $x\in I$; if also $x\in K$, membership $z\in\mathord\downarrow K$ supplies $w\in K$ with $x\le z\le w$. Convexity would force $z\in K$, a contradiction. Hence $x\in J$, and $I\mathbin\triangle J=K$. Known bit complements leave pairwise differences unchanged, giving
+
+$$
+S_C+S_C=\{\mathbf1_K:K\text{ is order-convex in the directed-path order}\}.
+$$
+
+Every interval of run indices is order-convex: the unique directed path between two comparable positions passes through all successive indices between them.
+
+### Singleton-cut lower bounds for each word and the noiseless boundary
+
+Denote the preceding prefix-parity tree by $\mathcal T$, retaining its $k$ edges with run labels $1,\ldots,k$. At each vertex the incident edge labels form a nonempty interval of indices. Indeed, each new vertex first attaches along one run edge. If that run has even length, the vertex remains a leaf. If its length is odd, the vertex becomes active for the next run; successive even-length runs attach leaves there, until an odd-length run departs from it, after which it never returns. The root likewise remains active from the first edge until the first odd-length run departs. Thus incident labels are consecutive at every vertex.
+
+The singleton potential difference at a nonroot vertex has tree-edge derivative equal to the indicator of its incident labels. For the root singleton cut, take its complementary side to keep root potential zero; the tree-edge derivative is the same. Convexity of these intervals supplies a pair of legal paths for every such cut. Every vertex of a successful query multigraph $G$ must therefore have degree at least $q$, counting repeated edges with multiplicity. By the preceding distance criterion,
+
+$$
+2|E(G)|=\sum_{v\in V(\mathcal T)}\deg_G(v)\ge(k+1)q.
+$$
+
+This holds also at $q=1$. For $q\ge2$, $\lceil(k+1)q/2\rceil\ge k$, and the preceding universal construction for all nontrivial cuts attains this lower bound. This proves the opening per-word theorem.
+
+Without noise, the full $k$ reads are necessary and sufficient exactly when the compressed labels have no return, meaning $c_{i-1}\ne c_{i+1}$ at every interior position. To check the direction explicitly, if the two edges forbid opposite values at their shared center, their directions are $i-1\to i\to i+1$ or the reverse: an arrow forbidding $(1,0)$ forbids $1$ at its tail and $0$ at its head. If the forbidden center values coincide, both arrows point into the center or both point out. In the native inverse table, $c_{i-1}=c_{i+1}$ makes the two forbidden center orientations opposite; three distinct labels make them equal. Complementing the center bit preserves this distinction.
+
+Thus no return is equivalent to no directed chain of length two. In that case the order has no strict chain of three distinct elements, every subset is order-convex, and legal differences fill the whole space. A successful query graph must be connected, requiring at least $k$ edges, attained by a spanning tree. If a chain $a\to b\to c$ exists, take $D=\mathbf1_{\{a,c\}}$, which is not order-convex. The unique potential with root zero and tree-edge derivative $D$ is nonconstant, splitting the vertices into nonempty zero and one sides. Choose a query spanning tree on each side, using $k-1$ edges in total. Its kernel consists of zero and $D$, and $D$ is not a legal difference, so all legal paths are distinguished. This proves both directions of the boundary; $k=1,2$ have no interior return and still require $k$ reads.
+
+An exact finite partition formula also describes the noiseless minimum for every word. For $U\subseteq V(\mathcal T)$, let $\partial_{\mathcal T}U$ be the set of run-edge labels crossing this cut. Then
+
+$$
+R(C;0,0)=k+1-\max_{\mathcal P}|\mathcal P|,
+$$
+
+where $\mathcal P$ ranges over vertex partitions such that every nonempty proper union $U$ of blocks has nonconvex $\partial_{\mathcal T}U$. The condition is vacuous for a single block. To prove the formula, the kernel of a query graph consists exactly of potentials constant on each connected component, so its component partition must satisfy this condition; each component needs at least its vertex count minus one edges. Conversely, a spanning tree within every block of an admissible partition attains that count. Every pair of distinct prefix types is realizable by a read interval, so all these edges are available.
+
+### A fixed construction for alternating axes with arbitrary holds
+
+For alternating two-axis labels, known complements make the legal strings $0^t1^{k-t}$, $0\le t\le k$, and their nonzero differences are exactly the indicators of single contiguous run intervals $[a,b]$. Holds change the shape of the prefix tree, but leave this legal difference set unchanged.
+
+Label the root $0$, and for run $j$ label its newly attached vertex $j$. These are vertex labels and do not redefine the starting prefix type $v_j$ in the preceding section. Put
+
+$$
+p_j=\sum_{i<j}L_i\pmod2,\qquad 1\le j\le k+1.
+$$
+
+For the legal difference $\mathbf1_{[a,b]}$, the potential at new vertex $j$ is
+
+$$
+\phi_0=0,\qquad
+\phi_j=
+\begin{cases}
+0,&j<a,\\
+1+p_j+p_a,&a\le j\le b,\\
+p_{b+1}+p_a,&j>b.
+\end{cases}
+$$
+
+This follows term by term because the new vertex's prefix type is the active prefix plus $\mathbf e_j$, and every earlier run contributes its length parity. Order all $N=k+1$ vertices cyclically: root first, then, in increasing $j$, the vertices with $p_j=0$, then, in decreasing $j$, those with $p_j=1$. Every potential-one set above is a nonempty contiguous arc avoiding the root. If $p_{b+1}+p_a=0$, it is just the slice in the parity group $p_j=p_a$ restricted to $[a,b]$. If that value is $1$, all vertices $j>b$ form an arc across the join of the two parity groups, extended along the corresponding group by the slice of $[a,b]$ with $p_j=p_a$. The nonzero tree-edge derivative ensures that the arc is nonempty.
+
+Put $\ell=\lfloor N/2\rfloor$ and choose query edges between positions in this cyclic order as
+
+$$
+(i,i+\ell),\qquad 0\le i<\lceil N/2\rceil.
+$$
+
+These positions lie in $0,\ldots,N-1$, the edges cover every vertex, and each has circular distance $\ell$. The smaller side of any nontrivial contiguous arc cut has at most $\ell$ consecutive vertices and therefore cannot contain both endpoints of a chosen edge. Any vertex on that side has an incident edge, so at least one edge crosses the cut. Thus $\lceil N/2\rceil$ reads detect every nonzero legal difference, attaining the degree lower bound at $q=1$. For $q\ge2$, use the universal construction already proved, completing the fixed-budget formula for arbitrary holds.
+
+### The exact adaptive comparison budget without flips
+
+An alternating word has exactly $k+1$ legal threshold strings. Every deterministic noiseless adaptive binary decision tree has worst-case depth at least $\lceil\log_2(k+1)\rceil$. A singleton coarse-increment interval within run $j$, followed by the known bit complement, returns $y_j=\mathbf1_{\{t<j\}}$. Balanced binary search for the threshold $t$ therefore attains this depth, independently of the hold lengths.
+
+With marked erasures, repeat an erased comparison unchanged. Each erasure costs at most one additional read, giving the upper bound with $f$ added. For the lower bound, an adversary erases the first $f$ answers; stopping before then cannot distinguish all thresholds. The remaining binary decision tree must still distinguish $k+1$ thresholds, requiring at least another $\lceil\log_2(k+1)\rceil$ reads. Thus the addition is exact. Fixed queries, threshold support and permission to adapt jointly determine the distinction between the two budgets; no adaptive formula with flips is asserted here.
+
+### Transfer to finite height using a small set of witness cylinders
+
+The per-word noisy lower bound used just the $k+1$ singleton vertex cuts. For any coarse word, choose a pair of legal fine paths realizing the tree-edge derivative of each cut, using at most two phase cylinders per cut. Let $\lambda>0$ be the smallest Haar length of these selected half-open cylinder intervals. The preceding empty-arc lemma gives directly
+
+$$
+D_T\le\lambda
+\quad\Longrightarrow\quad
+R_T(C;e,f)=\left\lceil\frac{(k+1)q}{2}\right\rceil
+\quad(q\ge2),
+$$
+
+where $R_T$ requires recovery only on paths in the actual finite catalogue conditional on this same coarse word. Each selected witness occurs, preserving the lower bound, and the universal construction supplies the upper bound. Coverage of all remaining legal paths is unnecessary.
+
+For a three-axis cycle of $k\ge3$ runs without holds, with $0<r\le1/2$, there is an explicit choice
+
+$$
+\lambda=\frac16r^2(1-r)^{2k-4}.
+$$
+
+Take the preceding independent-set gauge, whose forbidden pair is $11$. In this gauge $00$ is exactly two third-axis choices; the inverse table gives the complete legal two-decision table
+
+$$
+\begin{array}{c|ccc}
+\text{neighboring gauge bits}&00&01&10\\ \hline
+\text{fine decisions}&TT&RT&TR
+\end{array}
+$$
+
+Here $R$ is a return and $T$ a third-axis choice. The empty independent set gives the all-zero string. For a singleton tree-edge derivative, pair the empty set with that singleton. For two adjacent tree edges, pair the two singleton independent sets. Without holds the prefix tree is a path, so these are exactly the two types of witness needed. Every selected history has at most two returns; all other edges give $TT$. Its cylinder length therefore satisfies
+
+$$
+\frac16r^a(1-r)^{2k-2-a}
+\ge\frac16r^2(1-r)^{2k-4},
+\qquad 0\le a\le2.
+$$
+
+The inequality follows from $r/(1-r)\le1$. For $k\ge3$, a selected interior-singleton history has exactly two returns, so the minimum length is indeed $\lambda$.
+
+For fixed $k,r$, sufficiently large $T$ meets this support condition. In the rare-return limit $r=r_T\to0$, $k=k_T\ge3$ and $k_Tr_T=O(1)$, the factor $(1-r_T)^{2k_T-4}$ is bounded below by a positive constant. The original $D_T=O(1/\log T)$ therefore makes
+
+$$
+r_T^2\log T\longrightarrow\infty
+$$
+
+a sufficient condition. This transfers the sharp budget for $q\ge2$: these witnesses do not imply occurrence of every catalogue path, and do not automatically transfer arbitrary-word noiseless minima or the alternating adaptive lower bound. Those require the corresponding legal-difference or threshold witnesses in the support. The empty word has no unknown orientations and costs zero in both models; the degenerate supports at $r=0,1$ remain subject to the preceding separate treatment.
+
+These budgets sharpen the condition for observation equivalence. In the fixed coherent gauge, interval-sign records attaining distance $q$ recover the fine-axis word within the specified noise budget. For a single target ordered product, the preceding target-parity criterion on the actual observation fiber still applies. Arithmetic enters only through the original frozen RH, Landau estimate and $D_T$ for support transfer; it changes neither the central sign identity nor the observation model.
