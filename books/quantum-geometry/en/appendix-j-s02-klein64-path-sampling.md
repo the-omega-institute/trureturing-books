@@ -35,7 +35,31 @@ For strengths fixed in advance, $m_j=1$ and the batch has $L=3\cdot2^k-2$ copies
 
 How likely is a minimal batch to succeed? With two beats at fixed strengths, the three frames require ten input copies. Write $s_j=\|P_j\|_F^2$. Every exact instrument using this minimal batch succeeds with probability $\gamma s_1s_2^2$ for a constant $\gamma$ independent of the input. A purification in a single slot, $B=E_{00}$, gives $s_1=s_2=1$. The flat eight-slot purification $B_0=I/\sqrt8$ gives $s_1=1/8$ and $s_2=1/8^3$, so its success probability is $1/8^7$ of the single-slot value. [Success probability for a minimal batch](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7423397791)
 
-If the device can retain successful frames and readings, it can retry the current preparation along the observed path until it delivers the complete record and final frame. Let $T$ count calls to the original purification source and require almost-sure delivery on every real input. Under a small diagonal perturbation near $B_0$, the amplitudes at beat $j$ are proportional to the diagonal entries raised to the power $2^j$. Along a unit tangent that raises one slot and lowers another, the derivative of the readout distribution grows by a factor of $2^j$, giving a factor of $4^j$ in Fisher information. Summing over the $k$ addresses and one reading of the final frame yields $\mathbb E_{B_0}T\ge\sum_{j=1}^k4^j+4^k$. Pilot measurements used to choose a filter along the observed path attain the same order when all retention rates belong to $\{0,1\}$. Thus the optimal worst-case expected number of calls on a depth-$k$ binary-retention feedback tree is $\Theta(4^k)$. For arbitrary $c_i\in[0,1]$, trace preservation under dephasing lets spectral factors at consecutive beats cancel. For general real purifications, the worst-case expectation has bounds $\Omega(4^k)$ and $O((2+4\sqrt2)^k)$, and its optimal growth rate remains open. If the row marginal $BB^{\mathsf T}$ is invariant under all eight translations of $\mathbb F_2^3$, a calculation in the Walsh basis gives $O(4^k)$ for every choice of retention rates, with the worst-case order attained when $c_i=1$ throughout. [Diagonal sensitivity and lower bound](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7423588634) · [Upper bound for general real purifications](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425509870) · [Bound for translation-invariant row marginals](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425452955)
+If the device can retain successful frames and readings, it can retry the current preparation along the observed path until it delivers the complete record and final frame. Let $T$ count calls to the original purification source and require almost-sure delivery on every real input. Under a small diagonal perturbation near $B_0$, the amplitudes at beat $j$ are proportional to the diagonal entries raised to the power $2^j$. Along a unit tangent that raises one slot and lowers another, the derivative of the readout distribution grows by a factor of $2^j$, giving a factor of $4^j$ in Fisher information. Summing over the $k$ addresses and one reading of the final frame yields $\mathbb E_{B_0}T\ge\sum_{j=1}^k4^j+4^k$. Pilot measurements used to choose a filter along the observed path attain the same order when all retention rates belong to $\{0,1\}$. Thus the optimal worst-case expected number of calls on a depth-$k$ binary-retention feedback tree is $\Theta(4^k)$.
+
+When the retention can vary at every beat, fix one address prefix. Dephasing preserves the trace, so traces at adjacent beats can be paired. A sum of squares controls the ratio in each pair.
+
+::: {.lemma #lem-klein64-spectral-trace-deficit title="The trace deficit as a sum of squares" lean="D5/S3/QuantumBounds/SpectralTracePrefix.matrix_deficit"}
+
+Let $A$ be a real symmetric $d\times d$ matrix with eigenvalues $\lambda_i$ counted with multiplicity and $\lambda_r=1$. Set $M=(1+\sqrt d)/2$. Then
+
+$$M\operatorname{tr}(A^2)-\operatorname{tr} A=M\sum_{i\ne r}\left(\lambda_i-\frac{1}{2M}\right)^2.$$
+
+Hence $\operatorname{tr}A\le M\operatorname{tr}(A^2)$, with equality exactly when $\lambda_i=1/(2M)$ for every $i\ne r$.
+
+:::
+
+::: {.lemma #lem-klein64-spectral-trace-prefix title="The trace product along a feedback prefix" lean="D5/S3/QuantumBounds/SpectralTracePrefix.matrix_prefix"}
+
+Let $A_1,\ldots,A_j$ be real symmetric $d\times d$ matrices, with $j\ge1$. Each matrix has spectrum in $[0,1]$ and has eigenvalue $1$. Write $t_i=\operatorname{tr} A_i$ and $u_i=\operatorname{tr}(A_i^2)$. Given $u_0>0$ and real factors $\ell_i$ satisfying $\ell_i t_i=u_{i-1}$ for $1\le i\le j$,
+
+$$u_0\prod_{i=1}^j\ell_i^{-1}=t_j\prod_{i=1}^{j-1}\frac{t_i}{u_i}\le d\left(\frac{1+\sqrt d}{2}\right)^{j-1}.$$
+
+:::
+
+In the feedback loop take $x_i=\|P_i\|_{\rm op}$, $A_i=P_i/x_i$ for $i\ge1$, $\ell_i=x_i/x_{i-1}^2$, and $u_0=\|B\|_F^2/x_0^2$. The first beat preserves the trace of $BB^{\mathsf T}$, so this choice also covers nonsymmetric $B$. For $j=1$ the interior product is empty and equals one. The written bound on expected calls then uses complex perturbation estimates, polarization, and retries along the observed path.
+
+For general real purifications, the worst-case expectation has bounds $\Omega(4^k)$ and $O((2+4\sqrt2)^k)$, and its optimal growth rate remains open. If the row marginal $BB^{\mathsf T}$ is invariant under all eight translations of $\mathbb F_2^3$, a calculation in the Walsh basis gives $O(4^k)$ for every choice of retention rates, with the worst-case order attained when $c_i=1$ throughout. [Diagonal sensitivity and lower bound](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7423588634) · [Upper bound for general real purifications](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425509870) · [Bound for translation-invariant row marginals](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425452955)
 
 ## Preserving the diagonal readings
 

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d88b530b95e8551898fe614562c01b31faf13202",
-  "pinned_at": "2026-12-05T06:52:25Z",
+  "commit": "b6cc1dc78660d5e208e6ec87c8884bd7f1ffd228",
+  "pinned_at": "2026-12-05T07:42:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18753,7 +18753,7 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
       "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.two_sheet_purity",
       "kind": "theorem",
-      "statement_id": "sha256:fbecaacce5892ed6cfb21b5ca384076e3fd4854e24b7ca20a93741702d6479f4",
+      "statement_id": "sha256:78757443e3942bb987fed6fa284f9c550caf1cb95915f294bc6d873ce7f92e0e",
       "line": 146,
       "signature": "theorem two_sheet_purity (r : ℚ) (M : State) (k : ℕ) : let N",
       "axioms": [
@@ -18766,8 +18766,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
       "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.two_sheet_reachability",
       "kind": "theorem",
-      "statement_id": "sha256:fbecaacce5892ed6cfb21b5ca384076e3fd4854e24b7ca20a93741702d6479f4",
-      "line": 327,
+      "statement_id": "sha256:78757443e3942bb987fed6fa284f9c550caf1cb95915f294bc6d873ce7f92e0e",
+      "line": 341,
       "signature": "theorem two_sheet_reachability (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ X Z : ℚ, N = output X Z ∧ (if r = 0 then X = 0 ∧ Z^2 ≤ 1 else (X / r^(k+1))^2 + Z^2 ≤ 1)",
       "axioms": [
         "Classical.choice",
@@ -18779,7 +18779,7 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity",
       "name": "D5.S3.Quantum.AURICOmega.Klein64TwoSheetPurity.uniform_gate_twirl",
       "kind": "theorem",
-      "statement_id": "sha256:fbecaacce5892ed6cfb21b5ca384076e3fd4854e24b7ca20a93741702d6479f4",
+      "statement_id": "sha256:78757443e3942bb987fed6fa284f9c550caf1cb95915f294bc6d873ce7f92e0e",
       "line": 44,
       "signature": "theorem uniform_gate_twirl (X : Mat) : gateMean X = (X.trace / 4) • (1 : Mat)",
       "axioms": [
@@ -20564,24 +20564,24 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalGramCospectral",
       "name": "D5.S3.Quantum.AURICOmega.RationalGramCospectral.five_seven_on_conic",
       "kind": "theorem",
-      "statement_id": "sha256:cbaeb6f1f2a12cb5d440e08ad23148ac46436d211006f0e23e23ebd6a573b0a8",
-      "line": 696,
+      "statement_id": "sha256:4c5db194cb917281aad9b3c09c0403c9574823917fe377c7a5a8a151cd6e5f22",
+      "line": 697,
       "signature": "theorem five_seven_on_conic (u v : ℚ) (hu : u ≠ 0) (h : 5 * u ^ 2 + 4 * v ^ 2 = 9) (n : ℕ) : let t"
     },
     "D5/S3/Quantum/AURICOmega/RationalGramCospectral.seven_five_on_conic": {
       "module": "D5/S3/Quantum/AURICOmega/RationalGramCospectral",
       "name": "D5.S3.Quantum.AURICOmega.RationalGramCospectral.seven_five_on_conic",
       "kind": "theorem",
-      "statement_id": "sha256:cbaeb6f1f2a12cb5d440e08ad23148ac46436d211006f0e23e23ebd6a573b0a8",
-      "line": 828,
+      "statement_id": "sha256:4c5db194cb917281aad9b3c09c0403c9574823917fe377c7a5a8a151cd6e5f22",
+      "line": 829,
       "signature": "theorem seven_five_on_conic (u v : ℚ) (h : u ^ 2 + 14 * v ^ 2 = 15) (n : ℕ) : let t"
     },
     "D5/S3/Quantum/AURICOmega/RationalGramCospectral.spectrum_and_thresholds": {
       "module": "D5/S3/Quantum/AURICOmega/RationalGramCospectral",
       "name": "D5.S3.Quantum.AURICOmega.RationalGramCospectral.spectrum_and_thresholds",
       "kind": "theorem",
-      "statement_id": "sha256:cbaeb6f1f2a12cb5d440e08ad23148ac46436d211006f0e23e23ebd6a573b0a8",
-      "line": 521,
+      "statement_id": "sha256:4c5db194cb917281aad9b3c09c0403c9574823917fe377c7a5a8a151cd6e5f22",
+      "line": 522,
       "signature": "theorem spectrum_and_thresholds : ((∃ P : GramMatrix, P.det ≠ 0 ∧ ∀ t : ℚ, pairedEdges t * P = P * triangleBlock t) ∧ ∀ t : ℚ, (pairedEdges t).charpoly = (triangleBlock t).charpoly ∧ (pairedEdges t).charpoly = (Polynomial.X - Polynomial.C (1 + 4 * t)) * (Polynomial.X - 1) * (Polynomial.X - Polynomial.C (1 - 2 * t)) ^ 2) ∧ ∀ (u v : ℚ), 5*u^2 + 7*v^2 = 3 → ∀ n : ℕ, let t"
     },
     "D5/S3/Quantum/AURICOmega/RationalGramCospectralFourCoordinates.four_coordinate_criterion": {
@@ -33503,6 +33503,32 @@
       "line": 46,
       "signature": "theorem robertson_schrodinger {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (A B : E →ₗ[ℂ] E) (psi : E) (hA : A.IsSymmetric) (hB : B.IsSymmetric) (hpsi : ‖psi‖ = 1) : let u"
     },
+    "D5/S3/QuantumBounds/SpectralTracePrefix.matrix_deficit": {
+      "module": "D5/S3/QuantumBounds/SpectralTracePrefix",
+      "name": "D5.S3.QuantumBounds.SpectralTracePrefix.matrix_deficit",
+      "kind": "theorem",
+      "statement_id": "sha256:a88c8f7efa2e0ac5b7ff7a7cc61bf79f1662e57927a51d5af9966d4aa4ce6d57",
+      "line": 58,
+      "signature": "theorem matrix_deficit {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsHermitian) (r : ι) (hr : hA.eigenvalues r = 1) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/SpectralTracePrefix.matrix_prefix": {
+      "module": "D5/S3/QuantumBounds/SpectralTracePrefix",
+      "name": "D5.S3.QuantumBounds.SpectralTracePrefix.matrix_prefix",
+      "kind": "theorem",
+      "statement_id": "sha256:a88c8f7efa2e0ac5b7ff7a7cc61bf79f1662e57927a51d5af9966d4aa4ce6d57",
+      "line": 108,
+      "signature": "theorem matrix_prefix {ι : Type*} [Fintype ι] [DecidableEq ι] {k : ℕ} (A : Fin (k + 1) → Matrix ι ι ℝ) (hA : ∀ i, (A i).IsHermitian) (r : Fin (k + 1) → ι) (hr : ∀ i, (hA i).eigenvalues (r i) = 1) (hspec : ∀ i j, (hA i).eigenvalues j ∈ Set.Icc (0 : ℝ) 1) (s₀ : ℝ) (hs₀ : 0 < s₀) (loss : Fin (k + 1) → ℝ) (hfirst : loss 0 * (A 0).trace = s₀) (hstep : ∀ i : Fin k, loss i.succ * (A i.succ).trace = (A i.castSucc ^ 2).trace) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest": {
       "module": "D5/S3/QuantumBounds/TsirelsonTightness",
       "name": "D5.S3.QuantumBounds.TsirelsonTightness.bell_chsh_state_expectation_is_greatest",
@@ -35726,34 +35752,24 @@
       "module": "D5/S3/Weil/ZetaExplicit/LandauLeftVertical",
       "name": "D5.S3.Weil.ZetaExplicit.LandauLeftVertical.norm_left_vertical_integral",
       "kind": "theorem",
-      "statement_id": "sha256:d4dad2a5823c28a0c616a2123871c0c07558f4789a27d3782478c5b101875015",
+      "statement_id": "sha256:3dc8c1c8aef4d14abeb1f331703d23a37722f421451255d2648abc88d74bc649",
       "line": 161,
-      "signature": "theorem norm_left_vertical_integral {x V : ℝ} (hx : 1 < x) (hV : 1 ≤ V) : ‖∫ t in 1..V, (x : ℂ) ^ ((-1 / 4 : ℂ) + t * I) * (-logDeriv riemannZeta ((-1 / 4 : ℂ) + t * I))‖ ≤ let logBase",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem norm_left_vertical_integral {x V : ℝ} (hx : 1 < x) (hV : 1 ≤ V) : ‖∫ t in 1..V, (x : ℂ) ^ ((-1 / 4 : ℂ) + t * I) * (-logDeriv riemannZeta ((-1 / 4 : ℂ) + t * I))‖ ≤ let logBase"
     },
     "D5/S3/Weil/ZetaExplicit/LandauRightVertical.norm_right_vertical_integral": {
       "module": "D5/S3/Weil/ZetaExplicit/LandauRightVertical",
       "name": "D5.S3.Weil.ZetaExplicit.LandauRightVertical.norm_right_vertical_integral",
       "kind": "theorem",
-      "statement_id": "sha256:7d347f16be4ae70e1b2a2b87fed49256e0dc5dbae73a80b25466d39f239acdeb",
+      "statement_id": "sha256:a0769dbe727b3d0dee0d078e49a028e7dc8de58ad21122ef836d3500a08f5a4a",
       "line": 279,
-      "signature": "theorem norm_right_vertical_integral {x V : ℝ} (hx : 1 < x) (hV : 1 < V) : let c",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem norm_right_vertical_integral {x V : ℝ} (hx : 1 < x) (hV : 1 < V) : let c"
     },
     "D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope": {
       "module": "D5/S3/Weil/ZetaExplicit/LandauUniformCutoff",
       "name": "D5.S3.Weil.ZetaExplicit.LandauUniformCutoff.actual_cutoff_landau_envelope",
       "kind": "theorem",
-      "statement_id": "sha256:9c780899125212184ffb4b36258561f0ff193a6290f347dfc54006ba367e06f6",
-      "line": 572,
+      "statement_id": "sha256:67e914f765d707cb33aa8a91c3dbd80dbadb36a370364bd4749fea96f317467f",
+      "line": 541,
       "signature": "theorem actual_cutoff_landau_envelope (rh : RiemannHypothesis) : ∃ C : ℝ, 0 < C ∧ ∀ V t : ℝ, 1 < V → 0 < |t| → ‖∑ j ∈ positiveCutoff rh V, (zeroMult j.val : ℂ) * phase (ordinate j) t‖ ≤ let expFrequency"
     },
     "D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig": {
