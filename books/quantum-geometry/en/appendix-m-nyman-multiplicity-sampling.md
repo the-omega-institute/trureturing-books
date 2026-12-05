@@ -556,7 +556,7 @@ $$
 (1+\lambda)\left|H_k(r)-\frac{T_4(-\lambda)}6\right|\le\frac Ck
 $$
 
-for every such $k$ and $r$.
+for every such $k$ and $r$. [Uniform fourth-gap lattice error](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap.fourthGap_uniform_lattice_error)
 
 Let $z=(e^{\alpha/k},e^{\beta/k},e^{\gamma/k},r)$ and write $Z=\sum_i z_i x_i$ on the tetrahedron. The $k$th moment of a weighted sum of four independent rate-one exponentials is $k!$ times the unnormalized lattice sum. Separating the Gamma radial variable from the uniform simplex gives the same moment as $(k+3)!\int_T Z^k\,dx$. This identifies the original lattice sum with the affine-power integral, including coincident weights and $r=0$. [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
 

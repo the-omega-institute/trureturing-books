@@ -554,7 +554,7 @@ $$
 (1+\lambda)\left|H_k(r)-\frac{T_4(-\lambda)}6\right|\le\frac Ck
 $$
 
-对所有上述 $k$ 和 $r$ 成立。
+对所有上述 $k$ 和 $r$ 成立。 [第四间距的一致格点误差](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap.fourthGap_uniform_lattice_error)
 
 令 $z=(e^{\alpha/k},e^{\beta/k},e^{\gamma/k},r)$，并在四面体上记 $Z=\sum_i z_i x_i$。四个独立的速率一指数变量的加权和，其 $k$ 阶矩等于未归一化格点和乘 $k!$。把伽马径向变量与均匀单纯形分离后，同一个矩等于 $(k+3)!\int_T Z^k\,dx$。这给出原格点和的仿射幂积分表示，也允许权重重合及 $r=0$。 [Carl de Boor，*Divided Differences*（2005），式 (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
 
