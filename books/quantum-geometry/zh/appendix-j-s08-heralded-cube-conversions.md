@@ -186,8 +186,27 @@ $$
 
 为达到下界，对标签中每个指定顶点制备一个七位定向参考态。在 $r=N+1$ 时再加一个能读出任意顶点的固定八位参考态。接收者随机排列各参考态与有序信号寄存器的配对，只在所有局部测量都成功时才按原寄存器次序报告。每个含指定子多重集的元组都至少有一种正确配对。让每种标签均以正概率出现即可。对两个端点，八个 $(i,i)$ 强制选全八个单点。对三个端点，八个 $(i,i,i)$ 强制选全八个重复对；其余 $28$ 条简单边中，未选边须组成无三角形图。八顶点无三角形图最多有 $16$ 条边，完全二部图 $K_{4,4}$ 取到等号。因此三端点在 $21,22,23$ 位上的标签数依次为 $120,20,1$。
 
-最后，在 $r=N+2$ 位时，信号的每个自旋 $\ell$ 在参考态中都有至少 $d_\ell=2\ell+1$ 个重数坐标。令 $j=r/2-\ell\ge1$，重数除以 $d_\ell$ 等于 $\binom r{j-1}/j\ge1$。在各自旋与同维重数空间之间取最大纠缠态，按振幅 $d_\ell/\sqrt{\sum d_\ell^2}$ 相干叠加。将信号与参考态投影到总自旋零，并保留不同 $\ell$ 对应的全部重数坐标。归一化单态收缩和最大纠缠态分别贡献 $1/\sqrt{d_\ell}$，故各块以同一振幅传入旋转不变的寄存器。随后对完整张量积基使用充分缩小的倒易投影即可无误读出。两端点的传送成功率为 $1/680$，还需乘末级读出的成功率。用两个独立的最优八位参考态，则每个地址的正确率均为 $(5/198)^2$。在十四位上，按无序对优化参考态可得最坏正确率 $0.000288605373643683928\ldots$。十五位和十六位上的最优值仍待求解。[十四位精确式](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436440914)[完整构造与计数证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436336908)
+最后，在 $r=N+2$ 位时，信号的每个自旋 $\ell$ 在参考态中都有至少 $d_\ell=2\ell+1$ 个重数坐标。令 $j=r/2-\ell\ge1$，重数除以 $d_\ell$ 等于 $\binom r{j-1}/j\ge1$。在各自旋与同维重数空间之间取最大纠缠态，按振幅 $d_\ell/\sqrt{\sum d_\ell^2}$ 相干叠加。将信号与参考态投影到总自旋零，并保留不同 $\ell$ 对应的全部重数坐标。归一化单态收缩和最大纠缠态分别贡献 $1/\sqrt{d_\ell}$，故各块以同一振幅传入旋转不变的寄存器。随后对完整张量积基使用充分缩小的倒易投影即可无误读出。两端点的传送成功率为 $1/680$，还需乘末级读出的成功率。用两个独立的最优八位参考态，则每个地址的正确率均为 $(5/198)^2$。下文给出十四位带标签参考的精确成功率。十五位和十六位上的最优值仍待求解。[完整构造与计数证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436336908)
 :::
+
+::: {.theorem #thm-klein64-fourteen-tagged-rate title="十四个带标签参考量子位的最优地址成功率" status="written-proof" proof="pf-klein64-fourteen-tagged-rate" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Sharp tagged fourteen-qubit address readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
+两个端点各给七份相同的信号量子位。独立于地址的十四位参考态可以带制备标签，信号与参考共同旋转。允许拒答且要求零误报时，对全部 64 个有序地址能保证的最优正确概率为
+$$
+ p_{14}=\left(\sum_{M}t_M^{-1}\right)^{-1}
+       =0.0002886053736436839282762103478326344739\ldots .
+$$
+求和遍及 36 个无序顶点对 $M=\{i,j\}$，含重复顶点。取单位倒易七次式 $s_i,s_j$，令 $q_\ell=\|\Pi_\ell(s_i\otimes s_j)\|^2$，其中 $\Pi_\ell$ 投影到自旋 $\ell$。记 $A$、$B$ 分别为 $\sqrt{(2\ell+1)q_\ell}$ 在奇、偶自旋上的和，则 $t_M=(280/369)^2/[(2-\delta_{ij})(A^2+B^2)]$。
+:::
+
+::: {.proof #pf-klein64-fourteen-tagged-rate}
+由上一定理，每个有非零报告的制备标签只服务一个无序对，且只有总自旋零扇区能报告。两个自旋 $7/2$ 的信号中，每个 $\ell=0,\ldots,7$ 各出现一次。交换端点给该扇区乘以 $(-1)^{7-\ell}$。设纯参考在各自旋上的权重为 $b_\ell$。单态收缩贡献 $1/\sqrt{2\ell+1}$，参考系数算符的范数至多为 $\sqrt{b_\ell}$。因此要产生该方向，测量行在此扇区的最小逆像范数平方至少为 $(2\ell+1)q_\ell/b_\ell$。沿目标方向取秩一参考分量即可取等。零权重扇区只可省去 $q_\ell=0$ 的项。
+
+当 $i\ne j$ 时，两条最小范数逆像由上述符号酉变换互换。对成功系数作交换平均保持可行，故任意两方向成功率之和至多为均衡最优值的两倍。均衡时，将两行相加、相减，测量约束就分别落在奇、偶自旋上，并各带因子二。Cauchy–Schwarz 给出两类最优总权重之比 $A^2:B^2$，在类内取 $b_\ell\propto\sqrt{(2\ell+1)q_\ell}$。若 $i=j$，只有一行且全为奇自旋。每个端点的倒易重叠平方为 $280/369$，这给出式中的 $t_M$。对纯分量平均即得相同混态上界。为使每个有序地址的成功率至少为 $p$，分给 $M$ 的标签总概率至少是 $p/t_M$。逐对取等便得到所述调和公式。
+
+相同、相邻、面对角和对跖四类各有 $8,12,12,4$ 对，每类的 $t_M$ 依次约为 $0.01689923,0.00920923,0.00924211,0.01025378$。在两个七次式的乘积上用总自旋 Casimir 的谱投影计算 $q_\ell$，四类的全部权重均为有理数。[精确成功率证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436440914) · [可重跑的有理投影和平方根区间](https://github.com/the-omega-institute/trureturing-experiments/tree/71c94a43e70a05debd9bcece77f2fc4a46a414e1/experiments/klein64-tagged-address-readout)
+:::
+
+十六位参考给出一个独立的扇区限制。若所有成功报告都处于总自旋零，即使允许任意制备标签，对全部地址所保证的概率也严格小于 $1120/1770093$。两个独立八位读出器可达 $(5/198)^2=25/39204$，高于这条界。因此，达到该乘积率的方案对至少一个地址须使用总自旋一。[十六位单态扇区的对偶证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436608559)
 
 ## 出现误报时，怎样检验八体纠缠？
 
