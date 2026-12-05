@@ -322,6 +322,20 @@ $$
 在两边的实正交特征基中，任意一对单位特征向量 $a,b$ 对应于酉变换 $x\mapsto ax\bar b$ 的归一化向量化。因此 $E_M$ 是十六个酉信道的带符号和，系数为上述 Choi 矩阵的特征值。其菱形范数至多为特征值绝对值之和。用最大纠缠输入并测量正负谱子空间即可达到该界。等先验判别的优势为菱形范数的四分之一。移去平滑后矩阵依范数收敛，即得公式。每边有一个零特征值，其余三根满足 $x^3-(a^2+b^2+c^2)x-2abc=0$，其中 $a,b,c$ 是该侧三个非零掩码值。用泊松核原函数在四个半圈格上取值，再以区间二分夹住每一实根，给出所述区间。[原始推导与区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/683458201b86366c326bea58a53b4e537ce9b53d/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/quantum-landau-advantage.md)
 :::
 
+**只准备原胞的有理射影方向时，还能看到这些素数偏移吗？** 让观察者用一个实四元数方向制备纯信号，调用一次双侧门信道，然后测量输出。观察者可以反复制备不同输入以估计整个信道的统计，各次实验均独立抽门。这里没有外部参考寄存器。
+
+::: {.proposition #prop-ou-real-trigram-query title="实四元数信号可读出的三十六个混合矩" status="written-proof" proof="pf-ou-real-trigram-query" repository="https://github.com/the-omega-institute/trureturing-experiments" source="One quantum call with the real projective inputs of the Octarcon" request="https://github.com/the-omega-institute/trureturing-requests/issues/1638"}
+在线性的 $64$ 个门频权重上，实输入过程的秩为 $37$。可见量正好是归一化和两个掩码都在 $1,\ldots,6$ 中的 $36$ 个混合 Walsh 矩。有理齐次坐标的方向已足以确定它们。在上述 Fejér 抽样协议中，对每个固定阶数 $M$ 与步数 $d\ge2$，实信号区分深度一与深度 $d$ 的最佳优势为 $o(H/N(H))$。对前一万个零点重做原始硬分格实验，区分一步与两步的最佳猜中率满足 $0.50182469\le P_{\mathbb R}<0.502972$。
+:::
+
+::: {.proof #pf-ou-real-trigram-query}
+令 $T_{ij}(x)=e_i x\bar e_j$。取 $i,j=1,2,3$，九个 $T_{ij}$ 均为对称无迹实矩阵，两两 Frobenius 正交，范数为二。加上恒等矩阵便张满实对称矩阵空间。坐标轴以及每两条坐标轴的和所给出的有理方向，其秩一投影已张满这个空间。门 $(s,t)$ 的共轭在九维无迹部分上作用为 $R_s\otimes R_t$，其中 $R_s$ 是相应四元数对三根纯虚轴的旋转。它的对角元全为零。不同指标 $i,j$ 所在的一对转置位置，元素之和为 $s_i s_j$，差为 $\pm s_k$，其中 $k$ 是余下指标。因此单侧恰能张成六个非常数符号特征，两边的乘积给出所述 $36$ 项。不同特征正交，另加独立的归一化即得秩。每个混合矩的固定阶兰道极限均为零，故九维块 $K=\mathbb E[R_s\otimes R_t]$ 为 $o(H/N(H))$，其一步与 $d$ 步之差 $K-K^d$ 也是同阶小量。
+
+有限样本沿用原始表的误差半径 $3\cdot10^{-9}$，两钟共用同一虚部，逐步独立有放回地抽取。令 $D=K-K^2$。从实纯态扣去 $I_4/4$ 后的 Frobenius 范数为 $\sqrt3/2$。四维输出的迹范数至多是其 Frobenius 范数的两倍，所以最佳优势至多为 $\sqrt3\|D\|_2/4$。对有理矩阵 $(6861/10^6)^2I-D^\top D$ 检查全部顺序主子式，得到严格正定。准备 $e_2$ 并测量 $e_0$ 的投影可得精确优势 $182469/100000000$。这两项给出所述界。有限表中共有 $34$ 个混合矩非零，绝对值最大的为 $c_{2,3}=-7/1000$。
+
+对无外部参考的复信号，还可以连续改变输入相位。令 $C(q)=|\sum q_i^2|/\sum|q_i|^2$。将复四元数向量化为两个内部二能级因子，其两个约化 Bloch 向量的长度同为 $\sqrt{1-C(q)^2}$。首阶的输出差是作用在两个因子上的两项之和，迹范数等于两项 Bloch 响应长度中的较大者。因此在给定 $C$ 下调整输入方向，最优首阶系数为 $\sqrt{1-C^2}\max_{p,i}|\lambda_{p,i}|/8$，后一因子约为 $0.02259855$。实射影方向满足 $C=1$。 [实信号证书与复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/f189c91918cc9104c874edad4ec89314f0e7eb64/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/real-query-moments.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
