@@ -336,6 +336,7 @@
   - [J.4 混合的帧：重排之后是六十四个槽上的一拍](appendix-j-s04-klein64-mixed-frames.md)
   - [J.5 接上双叶信道的一拍：两叶、二十四个顶点与一个分界](appendix-j-s05-klein64-two-sheet-beat.md)
   - [J.6 独立退极化下的立方体翻面](appendix-j-s06-depolarized-cube-antipode.md)
+  - [J.7 立方体对跖转换的精确成功率](appendix-j-s07-heralded-cube-conversions.md)
 - [附录 K Shor 有限周期采样、连分数观察事件与可执行取阶证书](appendix-k.md)
   - [K.1 实际计数分布与相位采样](ch15-s04-s01-phase-sampling.md)
   - [K.2 连分数候选与观察事件](ch15-s04-s02-continued-fraction-candidates.md)

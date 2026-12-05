@@ -8,3 +8,4 @@ In [Section 4.2](ch04-s02-quantum-noise.md), we presented phase damping, amplitu
 - [J.4 Mixed frames: after realignment, one beat on sixty-four slots](appendix-j-s04-klein64-mixed-frames.md)
 - [J.5 The Beat behind the Two-Sheet Channel: Two Sheets, Twenty-Four Vertices and One Threshold](appendix-j-s05-klein64-two-sheet-beat.md)
 - [J.6 Reversing independently depolarized cube vertices](appendix-j-s06-depolarized-cube-antipode.md)
+- [J.7 Exact success rates for heralded cube conversions](appendix-j-s07-heralded-cube-conversions.md)
