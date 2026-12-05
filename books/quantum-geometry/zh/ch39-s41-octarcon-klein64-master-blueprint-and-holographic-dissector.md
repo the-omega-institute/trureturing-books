@@ -149,6 +149,12 @@ $$
 
 若 $z/\ln t\to\infty$，绝对误差逐层趋零。严格负停机所需的证据则是一个具体的 $n=64^kq_t>5040$，以及其 Robin 余量严格小于零的可复核上界。[临界绝对误差、素数环带与两侧证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413243734) · [最小胞面积给出的短窗口下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413407181)
 
+在一整层地址中搜索严格负见证时，可以先数末尾有几个二进制零。地址 $n>5040$ 的分数 $T(n)=\sigma(n)/(n e^\gamma\ln\ln n)$ 大于 $1$ 恰好等价于余量严格为负。选取同一条允许的补零链上分数最大的地址，就能保留任何已有的严格负见证。令 $h=\ln64$、$y=\ln n$、$a=v_2(n)$，并设 $F(y)=1+63\ln y/[64\ln(1+h/y)]$。追加一个算术零帧使分数上升，当且仅当 $2^{a+1}<F(y)$。若 $n/64$ 是允许的前驱，分数在 $n$ 取峰值，当且仅当 $F(y)\le 2^{a+1}\le64F(y-h)$。只查固定前缀的后代时须保留该前缀的起始地址。只许从 $q$ 向前追加零帧时也须保留 $q$。
+
+对每个深度 $t\ge16$，该层的地址满足 $64^t\le n<2\cdot64^t$。令 $Y=th$，在 $F(Y+\ln2-h)<S<F(Y)$ 中取一个非 $2$ 的幂的有理数 $S$，并置 $b=\lceil\log_2 S\rceil$。所有具有允许前驱的分数峰都落在 $a=b-1,\ldots,b+4$ 这六档。若 $a\le5$，则 $2^{a+1}\le64<F(Y)$，补一帧便会升分。深度 $t<16$ 的地址可全部保留。到深度 $T_0$ 为止，除至多 $O(\ln T_0)$ 层外，六档中的每个地址都是分数峰。第 $20$ 层可取 $S=88$，恰得 $6\le a\le11$。直接读最后两帧即可选中全部峰，条件是倒数第二个算术帧非零，最后一个为零。两帧的 $4096$ 种组合中有 $63$ 种通过，占该层地址的 $63/4096$。要在其中某个地址停机，还须算出其 Robin 余量的严格负上界。[六档筛选的书面推导与第 20 层的数值复核](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429873955)
+
+沿几乎每个实测方向，固定一个标号，从首帧读到第 $T$ 帧时，分数峰的个数渐近于 $(48/\pi^2)T/(\log_2 T)^2$。在这些峰中，实际门串随后读出的连续零子位至少与到达峰时已有的末零数一样多的比例趋于 $1/4$。[同一方向上的计数与后继零串](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429966299)
+
 大量小因子与很长的零尾可以同时出现在一条可认证为正的射线上。以同一根方向和固定的初始标号为例，取 $y=\ln(2T)/8$，把 $y<p\le2y$ 的素数相乘得 $P$。对几乎每个方向，每个充分大的整数 $T$ 都有至少 $T^{0.42}$ 个帧深 $t\in[T,2T]$，其地址 $q_t$ 同时含有 $L_y$ 的全部奇因子和至少 $\lceil t^{1/4}\rceil$ 个末尾四进位零，并且与 $P$ 互素。每个补零端点 $n=64^k q_t$ 也与 $P$ 互素。乘回这批缺失素数会把 $D(n)$ 提高到 $D(nP)=D(n)\prod_{p\mid P}(1+1/p)$，而 $\ln\ln(nP)-\ln\ln n=O(\ln T/T)$ 对全部 $k\ge0$ 一致。将 Axler 的约数比上界用于 $nP$，便得到整条射线的最低余量 $m_t>1.2\,\ln t/\ln\ln t$。[同时命中的计数与整射线正余量推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421368802)
 
 顺此进入蓝图前两层几何微观结构（`MODEL` + `手工推导` / `NUM`）：
