@@ -147,13 +147,15 @@
 
    即时间流速严格依赖于观察者的互补测量切片：原计算基下时钟冻结的本征态，在旋转至沃尔什—阿达玛对偶切片并执行 $\eta = 1$ 对角捏合后释放满幅曲率熵跨度 $\frac{7}{8}$；
 
-3. **死结三（等效原理 $m_i \equiv m_g$ 与量子空间叠加的张力）$\Longrightarrow$ 对角占空比同源读数与自由落体共动旋子标架**：为何惯性质量与引力质量对一切物质与叠加态普适恒等（[`nonzero_graviton_matter_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.nonzero_graviton_matter_universal)、[`soft_ward_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.soft_ward_universal)）？因为在 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 中，抵抗态矢量偏转的富比尼—施图迪惯性阻抗与压慢局域时钟的引力负载 $\mu = \mathcal{S}_{\mathrm{GR}}(\eta)$ 读取的是**完全同一份对角／捏合迹预算**！对自由落体观察者旋量 $a_{\mathrm{fall}}$ 施行[§39.12.1](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md#sec-ch39-42-1) 的免除零共动联络 $p \ominus_{\mathcal{Q}} a_{\mathrm{fall}} = \overline{a}_{\mathrm{fall}}\cdot p$：
+3. **死结三（等效原理与量子叠加）——共动归中与闭路输运。** 模型用同一份对角和捏合迹预算表征惯性与引力负载。对自由落体观察者旋量 $a_{\mathrm{fall}}$，按[§39.12.1](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md#sec-ch39-42-1) 用 $p \ominus_{\mathcal{Q}} a_{\mathrm{fall}}=\overline{a}_{\mathrm{fall}}\cdot p$ 重定心。取 $p=a_{\mathrm{fall}}$，有
 
    $$
-   a_{\mathrm{fall}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}} \;=\; \bigl[\lVert a_{\mathrm{fall}}\rVert^2 : \mathbf{0}\bigr] \;\equiv\; [1:0:0:0] \;\;(\dot{\tau}_{\mathrm{local}} = 1), \qquad -\mathbf{x}_{a_{\mathrm{fall}}} \times \mathbf{x}_p \;\neq\; \mathbf{0} \;\;(\text{非阿贝尔潮汐曲率}),
+   a_{\mathrm{fall}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}} \;=\; \bigl[\lVert a_{\mathrm{fall}}\rVert^2 : \mathbf{0}\bigr] \;\equiv\; [1:0:0:0] \;.
    $$
 
-   观察者自身焦点处引力场精确清零、恢复平直固有时，而不可通过坐标变换消除的真实黎曼潮汐张力则完整保留在邻近测地线 $p$ 的非交换旋子叉乘项之中；
+   归中使基点回到单位旋子。若直接把端点比值 $U_{xy}=a_x^{-1}a_y$ 当作边输运，闭路上的因子逐一抵消。取 $a_0=1$、$a_1=(3+4i)/5$、$a_2=(3+4j)/5$，边 $1\to 2$ 的 $k$ 分量为 $-16/25$，三角闭路却满足 $U_{01}U_{12}U_{20}=1$。单边叉乘项描述两旋子之间的相对方向。要得到时空潮汐曲率，模型需要给出能产生非平凡闭路输运的边规则。
+
+   [@thm-ch34-vacuum-ppwave-weyl-focusing-and-diamond-volume] 的真空平面波提供可区分的对照。对书中的 Brinkmann 度规，取波幅 $A=3/7$，沿 $u,x$ 边长为 $2/5,5/6$ 的定向矩形平行移动，得到零方向旋转，系数为 $s=A(2/5)(5/6)=1/7$。把波幅换成 $-3/7$，系数变为 $-1/7$，平直情形 $A=0$ 给出恒等输运。模型还需从世界算符的网络数据给出一条边规则，在同一取向约定下重现这三种读数。 [有理闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/66c1c0fd891ae6f379084fe2836dc70bd1427a98/experiments/quantum-geometry/world-operator-loop-holonomy)。
 
 4. **死结四（爱因斯坦“大理石对木头”二元论：几何 $G_{\mu\nu}$ 对比物质 $T_{\mu\nu}$）$\Longrightarrow$ 太极—克莱因（$\chi = 0$）喉道奇偶绕数同源分化**：在欧拉示性数 $\chi = 0$ 的不可定向克莱因喉道上，几何场与费米物质源并非异质拼接，而是同一旋量双覆叠（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)）的奇偶穿喉自旋门：
 
@@ -181,7 +183,7 @@
 | :--- | :--- | :--- | :--- |
 | **I. 紫外不可重整** | 无界平直 $\mathbb{R}^3$ 两圈反项发散 | $\mathbb{F}_{64}$ 紫外—红外反演等距，$k \ge 3$ 单格吸收 | $d_{\mathbb{F}}^2((3,0,0),\mathfrak{t}_\infty) = \frac{1}{10} < \frac{1}{8}$，壳层和 $< 2$ |
 | **II. 时间冻结问题** | $\hat{H}\Psi = 0$ 与参数 $t$ 互斥 | 全局 $\delta(\mathcal{P}+\mathcal{S}) = 0$，局部 $\mathbf{H}_8$ 切片解锁 $\theta^*$ 时钟 | `[1,0^7]`：$0 \xrightarrow{\mathbf{H}_8} \frac{7}{8}$ |
-| **III. 等效原理对叠加** | 弯曲背景难以定义叠加测地系 | 对角占空比同源读数，共动 $\overline{a}_{\mathrm{fall}}\cdot p$ 免除零归中 | $\nu_{\mathrm{local}} = 0$，潮汐留存于 $-\mathbf{x}_a \times \mathbf{x}_p$ |
+| **III. 等效原理对叠加** | 弯曲背景难以定义叠加测地系 | 对角占空比同源读数，共动 $\overline{a}_{\mathrm{fall}}\cdot p$ 免除零归中 | 端点归中的闭路乘积恒为 $1$ |
 | **IV. 大理石对木头** | 几何 $G_{\mu\nu}$ 与物质 $T_{\mu\nu}$ 异源 | 克莱因喉道（$\chi = 0$）旋量双覆叠奇偶绕数二分 | $K_{\mathrm{spin}}(\Psi_0,1) = 0$ 对比 $K_{\mathrm{spin}}(\Psi_0,2) = 2\Psi_0$ |
 | **V. 奇点与信息丢失** | $r\to 0$ 的奇点与蒸发中的信息恢复 | 完全捏合后的纯度底线与外部相位读出上限 | $\mathcal{P}_{\min}=1/8$，八标签最优成功率 $1/8$ |
 
@@ -197,7 +199,7 @@
 | **2. 时间与演化** | 外部绝对参数时间 $t$ 驱动幺正演化 | 广义协变导致全局 $\hat{H}\Psi = 0$ 时间冻结 | 全局 $\mathcal{P}_{\mathrm{QM}}+\mathcal{S}_{\mathrm{GR}} \equiv 1$ 零变分，局部观察者指针基驱动 $\theta^*$ 退相干时间 |
 | **3. 非定域与曲率** | 贝尔—齐雷尔松非定域关联 $\langle\mathcal{C}\rangle^2 \le 8$ | 爱因斯坦场方程 $G_{\mu\nu} = 8\pi G T_{\mu\nu}$ | 无参数互补圆 $\mathcal{E}_{\mathrm{QM}}(\eta)^2 + 2S_{\mathrm{Bell}}(\eta) \equiv 1$（$\eta_c = \frac{4}{7}$ 跨经典界） |
 | **4. 短距离／紫外行为** | 点粒子圈积分需紫外截断与重整化 | 微扰引力两圈紫外不可重整发散 | $\mathbb{F}_{64}$ 紫外—红外反演等距，$k \ge 3$（$d_{\mathbb{F}}^2 < \frac{1}{8}$）收入单格喉道截断 |
-| **5. 惯性与等效原理** | 质量 $m$ 作为薛定谔／狄拉克方程外置参数 | 经验假定 $m_i \equiv m_g$，测地自由落体消力 | 同源读取对角占空比预算；共动联络 $\overline{a}_{\mathrm{fall}}\cdot p$ 归零局部力并保留叉乘潮汐 |
+| **5. 惯性与等效原理** | 质量 $m$ 作为薛定谔／狄拉克方程外置参数 | 经验假定 $m_i \equiv m_g$，测地自由落体消力 | 同源读取对角占空比预算；共动联络 $\overline{a}_{\mathrm{fall}}\cdot p$ 提供端点归中，潮汐需要独立的闭路读数 |
 | **6. 物质与几何关系** | 费米／玻色量子场手工耦合于背景几何 | “大理石” $G_{\mu\nu}$ 与“木头” $T_{\mu\nu}$ 异质并置 | 克莱因（$\chi = 0$）穿喉奇偶绕数：奇圈 $-1$ 费米排斥物质，偶圈 $+1$ 玻色引力场 |
 | **7. 视界与奇点归宿** | 量子态及其与参考系的关联 | 史瓦西空间切片的喉道反演 | 均匀布居时线性熵 $7/8$，辐射动力学中的相位恢复开放 |
 
@@ -209,7 +211,7 @@ $$
 $$
 :::
 
-::: {.example #ex-ch39-world-operator-five-impasses-rational-audit title="定量核验：紫外—红外折叠、纠缠—曲率四站互补圆、沃尔什时间切片、自由落体潮汐与视界反弹全账本"}
+::: {.example #ex-ch39-world-operator-five-impasses-rational-audit title="定量核验：紫外—红外折叠、纠缠—曲率四站互补圆、沃尔什时间切片、共动归中与视界相位读出"}
 我们在精确整数与有理分数算术下逐项复核五大量子引力死结闭合的全部基准见证（`手工推导` / `NUM`）：
 
 1. **紫外—红外倒数折叠与 $k \ge 3$ 喉道截断对账表**：对比五组代表性有理动量点 $\mathbf{k} \in \mathbb{Q}^3$ 的红外原点距与紫外喉道距：
@@ -239,12 +241,12 @@ $$
 | 计算基态 $\boldsymbol{\psi}_{\mathrm{basis}} = [1,0^7]^\top$（原基） | $1$ | $\mathbf{1}$ | $\mathbf{0}$ | 零相干，局部本征切片时钟完全冻结 |
 | 阿达玛对偶捏合 $\mathbf{\Omega}(\mathbf{H}_8\boldsymbol{\psi}_{\mathrm{basis}}, 1)$ | $1$ | $\mathbf{\frac{1}{8}}$ | $\mathbf{\frac{7}{8}}$ | 对偶切片 $\eta=1$ 捏合解锁满幅时间跨度 $\frac{7}{8}$ |
 
-4. **自由落体共动消力与非阿贝尔潮汐曲率账本**：取自由落体观察者旋量 $a_{\mathrm{fall}} = (1, 3, -2, 1)$（$\lVert a_{\mathrm{fall}}\rVert^2 = 15$）与邻近测地事件 $p_{\mathrm{near}} = (1, 0, 4, 2)$（$\lVert p_{\mathrm{near}}\rVert^2 = 21$）：
+4. **自由落体的共动归中算例**：取自由落体观察者旋量 $a_{\mathrm{fall}} = (1, 3, -2, 1)$（$\lVert a_{\mathrm{fall}}\rVert^2 = 15$）与邻近测地事件 $p_{\mathrm{near}} = (1, 0, 4, 2)$（$\lVert p_{\mathrm{near}}\rVert^2 = 21$）：
 
-| 共动重定心运算 | 输出齐次整四元组 | 模方核验 | 等效原理与潮汐张力几何读数 |
+| 共动重定心运算 | 输出齐次整四元组 | 模方核验 | 共动归中与相对方向读数 |
 | :--- | :---: | :---: | :--- |
-| $a_{\mathrm{fall}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(15, 0, 0, 0)} \equiv [1:0:0:0]$ | $225 = 15 \times 15$ | $\nu_{\mathrm{local}} = 0 \implies \dot{\tau}_{\mathrm{local}} = 1$（局部引力场清零） |
-| $p_{\mathrm{near}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(-5, 5, 12, -11)}$ | $315 = 15 \times 21$ | 潮汐叉乘 $-\mathbf{x}_a \times \mathbf{x}_p = (8,6,-12)$ 驱动 **$z = -11 \neq 0$** |
+| $a_{\mathrm{fall}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(15, 0, 0, 0)} \equiv [1:0:0:0]$ | $225 = 15 \times 15$ | 自比归到单位旋子 |
+| $p_{\mathrm{near}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(-5, 5, 12, -11)}$ | $315 = 15 \times 21$ | 叉乘项 $-\mathbf{x}_a \times \mathbf{x}_p = (8,6,-12)$ 驱动 **$z = -11 \neq 0$** |
 
 5. **克莱因奇偶自旋门与完全捏合的相位读出**：核验 $\Psi_0 = 7$ 下的奇偶穿喉门输出与视界极限纯度底线：
 

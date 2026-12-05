@@ -147,13 +147,15 @@ Equipped with $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ and these thirty blue-a
 
    showing that time flow is strictly slice-relative: a basis eigenstate whose clock is frozen in its own slice unlocks full curvature-entropy span $\frac{7}{8}$ under $\eta = 1$ diagonal pinching in the complementary Walsh–Hadamard dual slice;
 
-3. **Impasse III (Equivalence Principle $m_i \equiv m_g$ vs. Quantum Superposition) $\Longrightarrow$ Co-Origin Diagonal Duty Cycle & Comoving Free-Fall Spinor Frame**: Why do inertial resistance and gravitational weight coincide universally ([`nonzero_graviton_matter_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.nonzero_graviton_matter_universal), [`soft_ward_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.soft_ward_universal)) even across superpositions? Because in $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$, Fubini–Study inertial resistance to state reorientation and gravitational clock-slowing load $\mu = \mathcal{S}_{\mathrm{GR}}(\eta)$ read **the exact same diagonal/pinched trace budget**! Transforming into a freely falling observer's comoving spinor frame via $p \ominus_{\mathcal{Q}} a_{\mathrm{fall}} = \overline{a}_{\mathrm{fall}}\cdot p$ ([§39.12.1](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md#sec-ch39-42-1)):
+3. **Impasse III (the equivalence principle and quantum superposition) through comoving recentering and loop transport.** The model uses the same diagonal and pinched trace budget to represent inertia and gravitational load. For a freely falling observer with spinor $a_{\mathrm{fall}}$, recenter using $p \ominus_{\mathcal{Q}} a_{\mathrm{fall}}=\overline{a}_{\mathrm{fall}}\cdot p$ from [§39.12.1](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md#sec-ch39-42-1). Taking $p=a_{\mathrm{fall}}$ gives
 
    $$
-   a_{\mathrm{fall}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}} \;=\; \bigl[\lVert a_{\mathrm{fall}}\rVert^2 : \mathbf{0}\bigr] \;\equiv\; [1:0:0:0] \;\;(\dot{\tau}_{\mathrm{local}} = 1), \qquad -\mathbf{x}_{a_{\mathrm{fall}}} \times \mathbf{x}_p \;\neq\; \mathbf{0} \;\;(\text{non-Abelian tides}),
+   a_{\mathrm{fall}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}} \;=\; \bigl[\lVert a_{\mathrm{fall}}\rVert^2 : \mathbf{0}\bigr] \;\equiv\; [1:0:0:0] \;.
    $$
 
-   eliminating local gravitational force and restoring flat proper time at the focal point while faithfully preserving non-removable Riemann tidal tension in the spinor cross product on nearby geodesics;
+   Recentering sends the base point to the identity spinor. If the endpoint ratio $U_{xy}=a_x^{-1}a_y$ serves directly as edge transport, the factors cancel around every closed loop. Take $a_0=1$, $a_1=(3+4i)/5$, and $a_2=(3+4j)/5$. The $k$ component of the edge $1\to 2$ is $-16/25$, yet the triangle satisfies $U_{01}U_{12}U_{20}=1$. The cross product on one edge records the relative orientation of two spinors. To obtain spacetime tidal curvature, the model needs an edge rule capable of nontrivial loop transport.
+
+   The vacuum plane wave in [@thm-ch34-vacuum-ppwave-weyl-focusing-and-diamond-volume] gives a control that distinguishes the two cases. In its Brinkmann metric, take wave amplitude $A=3/7$ and parallel transport around the oriented rectangle with $u,x$ side lengths $2/5,5/6$. The resulting null rotation has coefficient $s=A(2/5)(5/6)=1/7$. Reversing the amplitude to $-3/7$ gives $-1/7$, and the flat case $A=0$ gives identity transport. A rule derived from world-operator network data must reproduce these three readings in the same orientation convention. [Exact rational loop replay](https://github.com/the-omega-institute/trureturing-experiments/tree/66c1c0fd891ae6f379084fe2836dc70bd1427a98/experiments/quantum-geometry/world-operator-loop-holonomy).
 
 4. **Impasse IV (Einstein's "Marble vs. Wood" Dualism: Geometry $G_{\mu\nu}$ vs. Matter $T_{\mu\nu}$) $\Longrightarrow$ *Taiji*–Klein ($\chi = 0$) Throat Winding Parity**: Across the non-orientable $\chi = 0$ Klein throat, spacetime geometry and fermionic matter are odd/even winding modes of one spinor double cover ([`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift), [`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)):
 
@@ -181,7 +183,7 @@ The table below summarizes the candidate mechanisms for five quantum-gravity pro
 | :--- | :--- | :--- | :--- |
 | **I. UV Non-Renormalizability** | Unbounded flat $\mathbb{R}^3$ 2-loop counterterms | $\mathbb{F}_{64}$ UV–IR inversion isometry & $k \ge 3$ bin cutoff | $d_{\mathbb{F}}^2((3,0,0),\mathfrak{t}_\infty) = \frac{1}{10} < \frac{1}{8}$, shell sum $< 2$ |
 | **II. Problem of Time** | Global $\hat{H}\Psi = 0$ vs. external clock $t$ | Global $\delta(\mathcal{P}+\mathcal{S}) = 0$; local $\mathbf{H}_8$ slice drives $\theta^*$ | `[1,0^7]`: $0 \xrightarrow{\mathbf{H}_8} \frac{7}{8}$ |
-| **III. Equivalence vs. Superposition** | Superposed backgrounds lack single geodesics | Shared diagonal budget; division-free $\overline{a}_{\mathrm{fall}}\cdot p$ | $\nu_{\mathrm{local}} = 0$, tides in $-\mathbf{x}_a \times \mathbf{x}_p$ |
+| **III. Equivalence vs. Superposition** | Superposed backgrounds lack single geodesics | Shared diagonal budget; division-free $\overline{a}_{\mathrm{fall}}\cdot p$ | Endpoint recentering has closed-loop product $1$ |
 | **IV. Marble vs. Wood** | Geometry $G_{\mu\nu}$ alien to matter $T_{\mu\nu}$ | Klein ($\chi = 0$) spinor double-cover winding parity | $K_{\mathrm{spin}}(\Psi_0,1) = 0$ vs. $K_{\mathrm{spin}}(\Psi_0,2) = 2\Psi_0$ |
 | **V. Singularity & Info Loss** | The $r\to 0$ singularity and recovery during evaporation | Purity floor and exterior phase readout at full pinching | $\mathcal{P}_{\min}=1/8$ and optimal eight-label success $1/8$ |
 
@@ -197,7 +199,7 @@ We synthesize the reconciliation of standard quantum mechanics, classical genera
 | **2. Time & Evolution** | Unitary flow driven by external absolute parameter $t$ | Diffeomorphism invariance freezes global $\hat{H}\Psi = 0$ | Global $\mathcal{P}_{\mathrm{QM}}+\mathcal{S}_{\mathrm{GR}} \equiv 1$ stationarity; local pointer basis drives $\theta^*$ clock |
 | **3. Nonlocality & Curvature** | Bell–Tsirelson nonlocal correlations $\langle\mathcal{C}\rangle^2 \le 8$ | Einstein field equation $G_{\mu\nu} = 8\pi G T_{\mu\nu}$ | Parameter-free circle $\mathcal{E}_{\mathrm{QM}}(\eta)^2 + 2S_{\mathrm{Bell}}(\eta) \equiv 1$ ($\eta_c = \frac{4}{7}$ horizon) |
 | **4. Short-Distance / UV** | Point-particle loops requiring UV cutoffs & counterterms | Perturbative 2-loop UV non-renormalizable blowup | $\mathbb{F}_{64}$ UV–IR inversion isometry; $k \ge 3$ ($d_{\mathbb{F}}^2 < \frac{1}{8}$) absorbed into throat bin |
-| **5. Inertia & Equivalence** | Mass $m$ inserted as an external equation parameter | Postulated $m_i \equiv m_g$; free-fall geodesic local flatness | Shared diagonal duty-cycle budget; comoving $\overline{a}_{\mathrm{fall}}\cdot p$ zeroes force, keeps tides |
+| **5. Inertia & Equivalence** | Mass $m$ inserted as an external equation parameter | Postulated $m_i \equiv m_g$; free-fall geodesic local flatness | Shared diagonal duty-cycle budget; comoving $\overline{a}_{\mathrm{fall}}\cdot p$ recenters the endpoint frame. Tides require a separate loop reading. |
 | **6. Matter vs. Geometry** | Fermionic/bosonic fields coupled externally to metric | "Marble" $G_{\mu\nu}$ juxtaposed with "wood" $T_{\mu\nu}$ | Klein ($\chi = 0$) throat winding parity: odd $-1$ fermionic matter, even $+1$ bosonic gravity |
 | **7. Horizon & Singularity** | Quantum state and its correlations with a reference | Throat inversion on a Schwarzschild spatial slice | Linear entropy $7/8$ for uniform populations. Phase recovery in radiation dynamics remains open. |
 
@@ -239,12 +241,12 @@ We verify in exact integer and rational arithmetic every benchmark witness acros
 | Basis eigenstate $\boldsymbol{\psi}_{\mathrm{basis}} = [1,0^7]^\top$ (native) | $1$ | $\mathbf{1}$ | $\mathbf{0}$ | Zero coherence; local pointer clock frozen |
 | Hadamard pinched slice $\mathbf{\Omega}(\mathbf{H}_8\boldsymbol{\psi}_{\mathrm{basis}}, 1)$ | $1$ | $\mathbf{\frac{1}{8}}$ | $\mathbf{\frac{7}{8}}$ | Dual-slice $\eta=1$ pinching unlocks full span $\frac{7}{8}$ |
 
-4. **Free-fall comoving local flatness vs. non-Abelian tidal curvature ledger**: Take freely falling spinor $a_{\mathrm{fall}} = (1, 3, -2, 1)$ ($\lVert a_{\mathrm{fall}}\rVert^2 = 15$) and nearby geodesic ray $p_{\mathrm{near}} = (1, 0, 4, 2)$ ($\lVert p_{\mathrm{near}}\rVert^2 = 21$):
+4. **Recentering in a comoving free-fall frame**: Take freely falling spinor $a_{\mathrm{fall}} = (1, 3, -2, 1)$ ($\lVert a_{\mathrm{fall}}\rVert^2 = 15$) and nearby geodesic ray $p_{\mathrm{near}} = (1, 0, 4, 2)$ ($\lVert p_{\mathrm{near}}\rVert^2 = 21$):
 
 | Comoving Recentering | Homogeneous Integer Output | Norm-Product Check | Equivalence Principle & Tidal Reading |
 | :--- | :---: | :---: | :--- |
-| $a_{\mathrm{fall}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(15, 0, 0, 0)} \equiv [1:0:0:0]$ | $225 = 15 \times 15$ | $\nu_{\mathrm{local}} = 0 \implies \dot{\tau}_{\mathrm{local}} = 1$ (zero local gravity) |
-| $p_{\mathrm{near}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(-5, 5, 12, -11)}$ | $315 = 15 \times 21$ | Cross tide $-\mathbf{x}_a \times \mathbf{x}_p = (8,6,-12)$ drives **$z = -11 \neq 0$** |
+| $a_{\mathrm{fall}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(15, 0, 0, 0)} \equiv [1:0:0:0]$ | $225 = 15 \times 15$ | The base point maps to the identity spinor |
+| $p_{\mathrm{near}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(-5, 5, 12, -11)}$ | $315 = 15 \times 21$ | Cross product $-\mathbf{x}_a \times \mathbf{x}_p = (8,6,-12)$ drives **$z = -11 \neq 0$** |
 
 5. **Klein spin–statistics gate and phase readout at full pinching**: Auditing odd/even throat passes at $\Psi_0 = 7$ alongside the horizon purity floor:
 
