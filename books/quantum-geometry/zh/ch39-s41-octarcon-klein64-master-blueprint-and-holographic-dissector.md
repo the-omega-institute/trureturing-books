@@ -818,16 +818,7 @@ $$
 
    先在输入圆盘上按共同分母取点，或直接在输出椭圆上取等分母网格，可能得到不同的制备秩频率。两种采样的分母条件与计数见[附录 J.7](appendix-j-s07-klein64-preparation-rank-sampling.md#sec-klein64-preparation-rank-sampling)。
 
-   固定物理保留系数 $r=1-\eta\in[0,1]\cap\mathbb{Q}$ 和整数 $n\ge1$。任意有理 $8\times8$ 矩阵 $N$ 能由某个有理、半正定、迹一输入在 $n$ 步后得到，当且仅当存在 $X,Z\in\mathbb{Q}$，使整个矩阵满足 $N=S(X,Z)\otimes I_4/4$，并且
-
-   $$
-   \begin{cases}
-   (X/r^n)^2+Z^2\le1, & 0<r\le1,\\
-   X=0,\quad Z^2\le1, & r=0.
-   \end{cases}
-   $$
-
-   保留系数为正时，可达坐标是闭椭圆区域内的有理点，含椭圆边界上的有理点。完全退相干时，可达坐标是 $X=0$ 上闭线段的有理点，含两个端点 $Z=\pm1$。[`two_sheet_reachability`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability)
+   固定物理保留系数 $r=1-\eta\in[0,1]\cap\mathbb{Q}$ 和整数 $n\ge1$。任意有理 $8\times8$ 矩阵 $N$ 能由某个有理、半正定、迹一输入在 $n$ 步后得到，当且仅当存在 $X,Z\in\mathbb{Q}$，使整个矩阵满足 $N=S(X,Z)\otimes I_4/4$，且坐标属于相应的闭集：$r>0$ 时为 $(X/r^n)^2+Z^2\le1$，$r=0$ 时为 $X=0$ 且 $-1\le Z\le1$。[`two_sheet_reachability`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability) [输出平面的对称性](#prop-ch39-klein64-output-plane-symmetries)给出保持该平面的有理正交变换。
 
    用有理秩一投影制备时，若 $r>0$，深度 $n$ 的输出要求 $1-(X/r^n)^2-Z^2$ 是三个有理数的平方和。若 $r=0$，则线段 $X=0$、$-1\le Z\le1$ 上的每个有理点均可达。见 [@prop-ch39-klein64-rational-pure-reachability]。当 $r>0$ 时，在输入开圆盘中取最小公分母恰为 $2^k$ 的点，逐点映到输出椭圆。在这些输出中，最小制备秩为二的比例随 $k$ 增大趋于 $1/3$，见 [@prop-ch39-klein64-preparation-rank-density]。
 
@@ -841,6 +832,7 @@ $$
 
    当 $\eta=1$ 时，只剩各叶的四个对角读数。取一个叶内输出坐标 $e$，令 $w=T_{u,v}^\top J^\top e$。该坐标对输入块 $X$ 的读数是 $\mathbb E[w^\top Xw]$。它对每个单叶输入都等于 $\operatorname{Tr}(X)/4$ 当且仅当 $\mathbb E[ww^\top]=I_4/4$。右边的秩为四，故至少需要四个门。固定 $u$，等概率抽取同一符号乘积的四个 $v$。对每个 $e$，四个向量 $w=\bar u(J^\top e)v$ 都是将这四个 $v$ 同时左乘一个单位四元数所得，仍成正交基。故同样的四个门就能复现全部对角读数。
 
+   对有理平面相位，消去前 32 阶谐波最少恰需 64 个带正权重的节点。这个计数采用同一个平面相位坐标。[推导与等权障碍](ch05-complex-phase-and-rotors.md#sec-qg-dyadic-rational-planar-rule)
 3. **本源时间引力核 $\theta^*$ 与高阶注意力能量借用凭证**：至大无外的最顶层根注意力（$\partial\mathcal{S} = \emptyset$）无外部维度可借，施控者与受控态对角重合（[`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed)），锁定于零参数**自指不动点 $\theta^*$**（[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）并统摄跨 `[1:1:1]` 角槽的**能量借用凭证**复式账本：
 
    $$
@@ -851,6 +843,14 @@ $$
 
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="coupled-metric-horizon-and-theta-voucher-flow" height="540"}
 **耦合度规弯曲、视界 $\frac{1}{8}$ 无奇点回流与 $\theta^*$ 能量借用凭证实验卡（`coupled-metric-horizon-and-theta-voucher-flow`）。** 三维舞台联动开启外凸网格与克莱因喉道图层并施加子午剖切面，剖开展示内部鱼眼喉口、`[1:1:1]` 角插槽与 $\theta^*$ 本源核：拖动舞台琥珀色手柄在耦合参数 $(\eta = 1,\; \nu = 1/2,\; v = 1/4)$ 与穿喉税 $\tau_{\mathrm{tax}} = 1/8$ 下，同屏读出路径圆守恒 $(\dot{\tau}, R) = (3/5, 4/5)$（$3^2 + 4^2 = 5^2$）、视界纯度防火墙 $\mathcal{P}(1) = 1/8 = \varepsilon_{\mathrm{self}}$ 与饱和熵 $S_\Omega(1) = 7/8$，以及凭证冲减后子层熵 $S_{\mathrm{low}} = 7/8 - 1/4 = 5/8$、母层记账 $S_{\mathrm{up}} = 1/4 + 1/8 = 3/8$ 与净穿喉税 $\Delta S_{\mathrm{tot}} = +1/8 > 0$（蓝色 `LEAN ✓ · 无公理` 锚定 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 与 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)，绿色 `LEAN ✓` 锚定 [`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) 与 [`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）。
+:::
+
+::: {.proposition #prop-ch39-klein64-output-plane-symmetries title="双叶输出平面的有理正交对称" status="written-proof" proof="pf-ch39-klein64-output-plane-symmetries" repository="https://gist.github.com/loning/66161d4f118d9eb3afbabf4c2c189c89/90d42e954a9d76ba4321a9fea3d2b104b91878c1" source="§39, equal-weight two-sheet channel" request="https://github.com/the-omega-institute/trureturing-requests/issues/1584"}
+对上述舍弃门标签的等权信道（MODEL），按叶分块，每叶沿用四元数坐标 $(1,i,j,k)$，输出平面的坐标列按 $(Z,X)$ 排列。两个有理坐标点的全矩阵纯度 $\operatorname{Tr}(N^2)$ 相等，当且仅当它们在 $O(8,\mathbb Q)$ 的共轭下同轨。保持整个仿射平面的正规化子 $\mathcal N$ 在坐标上的作用给出分裂正合列 $1\to O(4,\mathbb Q)\to\mathcal N\to O(2,\mathbb Q)\to1$，核由 $V\mapsto I_2\otimes V$ 嵌入。固定 $0<r^n<1$ 时，保持可达椭圆区域的作用恰为四种独立坐标变号。原生可逆门的 $576$ 个带符号矩阵只诱导恒等与 $(Z,X)\mapsto(-Z,X)$，其中 $288$ 个逐点固定平面。
+:::
+
+::: {.proof #pf-ch39-klein64-output-plane-symmetries}
+对全矩阵 $N=S(X,Z)\otimes I_4/4$，纯度为 $(1+Z^2+X^2)/8$。将坐标平面的有理旋转和反射提升到八维，再限制到可达椭圆与原生门群，即得各层的作用。[附录 J.5 的完整证明](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-output-plane-symmetry-proof)
 :::
 
 固定双叶信道的保留因子后，制备方式决定哪些输出能够精确到达。这里的有理纯态是矩阵元素为有理数的秩一正交投影。它可以由非零有理向量生成，归一化后的单位振幅则可能含有根式。例如，两叶首坐标等幅同相时，投影的非零元素都是 $1/2$，单位向量的非零振幅是 $1/\sqrt{2}$。
