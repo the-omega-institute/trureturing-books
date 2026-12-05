@@ -530,9 +530,11 @@ $$
 第四条率满足 $r_k-e^{-\lambda/k}=o(1/k)$。两条率都在 $[0,1]$ 内，所以 $j\le k$ 时，它们的 $j$ 次幂之差的绝对值至多为 $k|r_k-e^{-\lambda/k}|$，可在整个格点和中统一控制替换误差。四个非负计数之和为 $k$，对应三维格点。坐标体积 $1/6$ 给出归一化因子 $6$。深度配对多贡献一个 $b$，而四重并列将系数分母中的 $2!$ 改为 $3!$。此结论允许指数重合，也允许任意下标处 $r_k=1$。特别地，若恒有 $r_k=1$ 且原三个指数均为零，极限为 $b C_{\mathrm{tie}}/3$。 [第四个间距处于逆截断阶尺度的临界极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit)
 
 **两个极限系数的衔接。** 保持原三个指数固定，记 $T_3(\eta)$ 为指数 $(\alpha,\beta,\eta)$ 的三角形概率平均，$T_4(\delta)$ 为指数 $(\alpha,\beta,\gamma,\delta)$ 的四面体概率平均。沿四面体的第三个坐标从 $0$ 积到 $1-x_1-x_2$，得到
+
 $$
 \frac{\gamma-\delta}{3}\,T_4(\delta)=T_3(\gamma)-T_3(\delta).
 $$
+
 沿该区间对指数函数求导产生因子 $\gamma-\delta$，两端分别给出两个三角形积分的被积函数。这个等式也适用于 $\delta=\gamma$。它是 Genocchi–Hermite 单纯形公式下指数函数的差商递推。 [Carl de Boor，*Divided Differences*（2005），式 (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
 
 令 $\delta=-\lambda$，由于边界 $x_1+x_2=1$ 的面积为零，支配收敛给出 $T_3(-\lambda)\to0$。再用 $\lambda/(\lambda+\gamma)\to1$，得 $\lambda T_4(-\lambda)/3\to T_3(\gamma)$。 [单纯形平均的端点极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit)
