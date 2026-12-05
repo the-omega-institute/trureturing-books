@@ -175,6 +175,18 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 最后固定 $F=\mathbf Q(\sqrt{497238132889})$。有序射影方向组成亏格一曲线 $W$，上面的二次表示例给出一点 $P\in W(F)$。其雅可比簇 $E_0$ 的有理秩为一，故 $P+E_0(\mathbf Q)$ 与交换末两线所得的轨道在两个实圆上分别稠密。十五个可变边函数均为八次映射，$E_0(F)$ 又无非零二挠，故非零平移 $\sigma P-P$ 不能保持任何一个函数，其中 $\sigma$ 为 $F$ 的共轭。每条轨道仅有有限多个点使某一边有理。单位化至多需开出两根向量长度的平方根，若所得扩张对 $F$ 次数至多二，便给出 $Y$ 在 $F$ 上的低次点，前段定理保证这类点总共有限。其余概率表有三十个无理有向读数，固定态由锚列恢复，系数域对 $\mathbf Q$ 次数为八。[固定二次域中的稠密性与十五个函数的次数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430226085)
 :::
 
+回到谱隙 $7/45$ 的七槽分支，固定原四列与第八个空槽。十五条可变边分成三组。每条待补方向负责它到四锚的四条边，以及另外两条待补方向之间的一条边。
+
+::: {.proposition #prop-seven-slot-irrational-counts title="固定四列时无理读数的全部可能个数" status="written-proof" proof="pf-seven-slot-irrational-counts" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430298659" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
+整张表的无理有向读数个数恰可取 $20,24,26,28,30$。恰有 $20$ 个当且仅当某条待补射影直线有理。$24$ 个与 $28$ 个的表分别在实表族中稠密。
+:::
+
+::: {.proof #pf-seven-slot-irrational-counts}
+一条有理直线使其所属组的五条边有理。另两线共轭，模 $59$ 的锥上检验保证其余十条边悉为无理。若三线都非有理，取锥的有理参数，同组五个读数都是四次有理函数。两个函数在不同共轭参数处相等，迫参数满足去掉对角因子的结式。十对函数的结式仅留下三类实二次例外，各使同一组中两条边有理，正交的其余两线各有次数四且其十条边全无理，给出 $26$ 个无理有向读数。其余情形每组至多一条有理边，至少有 $24$ 个无理有向读数。[结式与模剩余证据](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430298659)
+
+在二覆盖 $W\to E_0$ 下，一个像点有理恰好使三根待补线之间的三个平方内积同时有理。二下降中代表有理点模二非零类的四次多项式没有实根，故其二覆盖在原点之上没有实点。相应有理点位于 $2E_0(\mathbf R)$ 以外，秩一于是给出两个实分量中的稠密性。此覆盖实局部可逆，提升后的每组恰有一条有理边，实现 $24$。要实现 $28$，取一条锚边的八次函数 $f$。其余函数均不属于 $\mathbf Q(f)$。同组由上述结式排除，异组若仅差分式线性换元，则两组的换线对合之积为保 $f$ 的三循环，与次数八矛盾。Hilbert 不可约定理与实弱逼近给出稠密的有理 $f$ 值，其纤维为单个八次闭点。避开有限个例外后，其余每个函数在该纤维上的值不全相同，由共轭传递性均无有理值。上面的固定二次域构造实现 $30$。[两个稠密族的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430298659)
+:::
+
 若要用一个参数同时描述各条曲线，把 $x,y,z$ 乘以 $S/C$，两条方程右端便都成为 $t=S^3/C^2$。下面的次数指相对于函数域 $\mathbf Q(t)$ 的扩张次数。
 
 ::: {.proposition #prop-seven-slot-generic-quartic-degree title="泛型仿射点的最小次数" status="written-proof" proof="pf-seven-slot-generic-quartic-degree" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428809250" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
