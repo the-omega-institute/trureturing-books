@@ -218,6 +218,114 @@ For this first batch the bound of three is sharp. Pick an edge with two ordinary
 
 **Fixed comparisons and erasures.** For a fixed list, the distance between answer words is the cut size, so two-flip correction needs every cut to have at least five edges. Summing degrees gives at least $\lceil5n/2\rceil$ comparisons. Add a copy of a spanning cycle to the preceding one-flip fixed-list construction to meet that bound. Retrying erased comparisons adds at most $f$, and an adversary who erases the first $f$ attempts gives the matching additive lower bound in both models.
 
+## Twenty-nine coordinates distinguish two batches from full feedback {#ou-spin-coordinate-batch-separation}
+
+Let $B_2(n,f)$ denote the optimum for two batches of coordinate-pair comparisons against two flips and $f$ marked erasures. The first list is fixed before any binary reply. The second list may depend on the entire first word, and remains fixed during its own binary replies. Write $C=\lceil3n/2\rceil$. For every odd $n\ge5$, $B_2(n,f)\ge C+3+f$, with equality wherever the preceding contracted-graph construction applies. At $n=29$ the two optima differ by one query.
+
+$$
+Q_{\mathrm{pair}}(29;2,f)=46+f,\qquad B_2(29,f)=47+f.
+$$
+
+The lower bounds use one address and all its singleton-cut neighbors. The constructions apply to any support. Work without erasures and apply the established additive retry cost at the end.
+
+**Lower bound for all two-batch splits.** Suppose the worst-case depth is at most $C+2$. Pad the second batch to reach that depth. Let $s$ be the first length, $r=C+2-s$ the second length, and $d_v$ the degree of vertex $v$ in the first comparison multigraph. Relative to a truthful first word of a chosen address, any singleton neighbor with $d_v\le2$ remains viable with $2-d_v$ flips. The center has both flips left. The corresponding second words must have distance at least $5-d_v$: this is the condition for their binary balls of radii $2$ and $2-d_v$ to be disjoint. That distance counts the second-batch queries incident to $v$.
+
+Let $k$ be the number of such vertices and $D=\sum_{d_v\le2}(3-d_v)$. Their required second degrees sum to $D+2k\le2r$. First-batch degree counting gives $D\ge3n-2s=2r-5$. Hence $k\le2$ and $D\le6$, so $r\le5$. Each candidate with $h$ flips remaining occupies $V_h(r)=\sum_{j=0}^{\min(h,r)}\binom rj$ distinct transcripts.
+
+- At $r=5$, $D\ge5$ forces two deficient vertices, one isolated. The center and the isolated singleton already fill all $32$ transcripts, leaving none for the third address. At $r=4$, $D\ge3$. An isolated singleton and the center need $22$ transcripts. In the absence of an isolated vertex, two deficient vertices require at least $11+5+1>16$ transcripts together with the center.
+- At $r=3$, the truthful center needs seven of eight transcripts. The degree sum $3n-1$ therefore forces one degree-two vertex $v$ and degree three everywhere else. Flip one first-list reply on an edge $vw$. The center and the singleton at $v$ each have one flip left, and the singleton at $w$ is exhausted. They need $4+4+1>8$ transcripts.
+- At $r=2$, the truthful center fills the second subtree, so every first degree is at least three. The degree sum is $3n+1$, giving one degree-four vertex and all other degrees three. An edge joins two degree-three vertices because their $3(n-1)$ incidences cannot all meet the degree-four vertex. Flip its first reply. The center and two exhausted endpoint alternatives then need $3+1+1>4$ transcripts.
+- At $r=1$, the truthful center again forces degrees at least three. The sum $3n+3<4n$ forces a degree-three vertex. Flipping one of its incident first replies gives two candidates needing $2+1>2$ transcripts. At $r=0$, every vertex must have degree at least five for a fixed two-flip list, whereas $3n+5<5n$.
+
+**The first graph for full feedback.** Let $G$ be a connected simple cubic graph on $n+1$ vertices with girth at least eight, and suppose every cut of size at most seven has a forest shore. Delete one vertex to obtain $H$. Its three neighbors in $G$ are terminals of degree two in $H$, at mutual distance at least six. All other vertices have degree three. Query every edge of $H$, for a first batch of $3(n+1)/2-3=C-2$ comparisons.
+
+Every cut in $H$ of size at most four comes from a cut in $G$ of size at most seven by placing the deleted vertex on one shore. Removing it from a forest shore gives a nonempty forest shore in $H$. If this shore has $s$ vertices, $c$ components and $t$ terminals, its boundary has size $s+2c-t$. Since $t\le3$ and $c\ge1$, we have $s\le5$. No component contains two terminals, because their distance is at least six. Consequently the possible shores are a terminal singleton, an ordinary singleton, an adjacent terminal and ordinary vertex, an adjacent ordinary pair, a connected triple containing one terminal, or two terminal singletons. Their respective cut sizes are $2,3,3,4,4,4$.
+
+**Four adaptive comparisons after the first graph.** Choose a candidate $z$ with the fewest discrepancies $d\le2$, whose discrepancy set is $E$. For another candidate the cut $F$ of its difference from $z$ gives discrepancy count $d+|F|-2|E\cap F|$. Normalize suffix bits by subtracting the predicted parity of $z$. A test of one coordinate compares it with a reference coordinate outside the indicated correction shores. Any branch with no remaining alternative may stop immediately.
+
+If $d=0$, the alternatives are the three exhausted terminal singletons $a,b,c$. Query $(a,b)$. A zero leaves the center with both flips and the exhausted singleton $c$. Test $c$ three times. A one leaves the center with one flip and the exhausted singletons $a,b$. Query $(a,b)$ again. Its zero identifies the center. Its one exhausts the center, and at most two truthful comparisons distinguish the three remaining classes.
+
+If $d=1$ and the discrepancy edge $uv$ has ordinary endpoints, every alternative is exhausted. The possible shores are $\{u\},\{v\}$ and at most one adjacent pair consisting of an endpoint and a terminal, by terminal separation and the absence of triangles. The pair $(u,v)$ gives the center zero and every alternative one. Its zero identifies the center. Its one exhausts the center and leaves at most four truthful candidates. Three comparisons suffice to separate four distinct classes by successively separating two currently indistinguishable candidates.
+
+If $d=1$ and the edge is $tv$ with terminal $t$ and its other neighbor $w$, the possible corrections are $\varnothing,\{t\},\{v\},\{t,w\}$. The first two each have one flip left, and the others are exhausted. Test $t$. After a zero, $(t,v)$ separates the remaining one-flip candidate $\varnothing$ from both exhausted candidates. After a one, $(t,w)$ separates the remaining one-flip candidate $\{t\}$ from the two exhausted ones. In either case the bit given by the one-flip candidate identifies it immediately. The opposite reply exhausts it, leaving three truthful candidates that take at most two additional comparisons. Thus this case also costs at most four queries.
+
+If $d=2$, all candidates are exhausted. The two discrepancy edges are disjoint, since otherwise the singleton at their common endpoint would reduce the discrepancy count. The possible competitors are a touched terminal singleton, the union of two touched terminals, or a connected size-four-cut shore crossing both errors. In the last case the shore is a pair or triple and contains a path of length at most two joining one endpoint of each discrepancy edge. Such a connecting path is unique when it exists. Two different short paths, together with the discrepancy edges as needed to join their endpoints, would contain a cycle of length at most six. The paths avoid the other endpoints of both error edges, so if any joining discrepancy edge is used, it occurs exactly once in that closed walk and forces a cycle.
+
+Without such a path only the center, up to two singleton competitors and their union remain. If the path exists, at most one terminal occurs on the path, on the discrepancy edges, or adjacent to the path, by the distance-six condition. For a one-edge path there is at most one ordinary pair and one terminal triple. A terminal at an endpoint of the path has its two incident edges already used by the path and a discrepancy edge, so a third vertex can be added only through the other endpoint. That endpoint has at most one neighbor outside the path and the discrepancy edges. If the terminal is off the path, it can extend the path to at most one triple. For a two-edge path the triple is determined. In both cases there is at most one terminal singleton and no union of two terminals. At most four truthful candidates remain, so three comparisons suffice.
+
+**An explicit graph at order thirty.** Take the bipartite graph on the fifteen two-element subsets of $\{1,\ldots,6\}$ and the fifteen partitions into three pairs, with adjacency by containment. Each pair is in three partitions. Two disjoint pairs share a partition, and two intersecting pairs can each connect through a common disjoint pair, so the graph is connected. Permuting the six symbols acts transitively on edges. Two distinct partitions cannot share two pairs, excluding four-cycles. The three pair vertices in a six-cycle would be pairwise disjoint. They form a single partition, which forces the three partition vertices of the cycle to coincide. Consecutive pairs $12,34,15,36$ give an eight-cycle through partitions $12|34|56$, $34|15|26$, $15|36|24$, $36|12|45$. The girth is eight. Theorem 17 of Nedela and Škoviera gives cyclic edge connectivity equal to girth for this cubic edge-transitive graph, which supplies the forest-shore condition. [*Atoms of cyclic connectivity in cubic graphs*, Theorem 17](https://dml.cz/handle/10338.dmlcz/132921)
+
+Deleting a vertex gives $29$ coordinates and $42$ initial comparisons, with a suffix of at most four. The truthful-prefix lower bound from the preceding section gives $C+2=46$. The strict two-batch lower bound and the contracted-graph construction give $C+3=47$.
+
+## The one-query separation holds in all sufficiently large odd orders {#ou-spin-coordinate-odd-orders}
+
+For every sufficiently large odd $n$, let $C=\lceil3n/2\rceil$. The optimal pair-comparison budgets against two flips and $f$ marked erasures are
+
+$$
+Q_{\mathrm{pair}}(n;2,f)=C+2+f,\qquad B_2(n,f)=C+3+f.
+$$
+
+Both exact values hold on any known support containing one address and its $n$ singleton-cut neighbors. The preceding lower bounds already apply to that support, and the contracted Petersen construction gives the two-batch upper bound. The remaining step is to supply the cubic graph for the four-query adaptive suffix on every sufficiently large even order $N=n+1$.
+
+Wormald’s Theorem 2.12 also supplies this established graph-existence premise by taking degree three and cyclic edge connectivity eight. The pairing proof below gives the needed form directly. [*Models of random regular graphs*, Theorem 2.12](https://users.monash.edu.au/~nwormald/papers/regsurvey.pdf)
+
+**The pairing model.** Give each of the $N$ vertices three labelled half-edges and pair all $3N$ half-edges uniformly. We prove that the probability of girth at least eight has a positive limit, while the probability of any cut of size at most seven with both shores of size at least eight tends to zero. The first event includes simplicity. Together the events give a connected simple graph with no cut of size at most seven having a cycle on both shores. Connectivity follows because each component of a cubic graph contains a cycle, so if there were more than one component, both shores of a component cut would have at least eight vertices.
+
+**Short cycles.** Let $Y$ count cycles of lengths $1$ through $7$, where a loop is a cycle of length one and a pair of parallel edges is a cycle of length two. A specified length-$\ell$ cycle is obtained by ordering $\ell$ distinct vertices and choosing an ordered pair of distinct half-edges at each. The count is $(N)_\ell 6^\ell/(2\ell)$ after dividing by the cyclic orders and the two orientations, with the same half-edge count for $\ell=1,2$. Here $(N)_\ell=N(N-1)\cdots(N-\ell+1)$. The probability of all $\ell$ prescribed pairs occurring is $\prod_{i=0}^{\ell-1}(3N-2i-1)^{-1}$. Its contribution to the mean therefore tends to $2^\ell/(2\ell)$.
+
+For each fixed $j$, the falling factorial $(Y)_j$ counts ordered collections of distinct short cycles. Collections on disjoint vertex sets give the limiting moment $\lambda^j$, where $\lambda=\sum_{\ell=1}^{7}2^\ell/(2\ell)$, by the same pairing count with all vertices distinct. For a compatible intersecting collection, at least one connected component of its union contains two different cycles. That component has more edges than vertices, since the two cycle edge sets are distinct nonzero vectors in its binary cycle space. Each other component has at least as many edges as vertices. A union type with $v$ vertices and $b$ edges has $O(N^v)$ embeddings including half-edge choices, each of probability $O(N^{-b})$. Since $j$ is fixed, only finitely many union types occur, and the intersecting contribution is $O(N^{-1})$. Incompatible pairings contribute zero. Thus $\mathbb E[(Y)_j]\to\lambda^j$. The upper and lower Bonferroni bounds for $\Pr(Y=0)$ are alternating partial sums of $\mathbb E[(Y)_j]/j!$. First take $N\to\infty$ at each fixed truncation and then let the truncation grow. Both bounds converge to $e^{-\lambda}>0$.
+
+**Cuts of size at most seven.** Fix a subset of $s$ vertices, with $8\le s\le N/2$, and put $M=3N$ and $a=3s$. A cut can have size $c$ only when $c\equiv s\pmod2$. When this holds, choose the $c$ half-edges on each side, match them in $c!$ ways, and pair the rest internally. The count is $\binom ac\binom{M-a}c c!(a-c-1)!!(M-a-c-1)!!$ out of $(M-1)!!$ pairings. Expanding the double factorials gives
+
+$$
+\frac{2^c}{\binom Ma}
+\binom{M/2}{c}\binom{M/2-c}{(a-c)/2}.
+$$
+
+For fixed $s,c$, choosing and realizing the $(3s-c)/2$ internal pairs in the fixed shore costs $O(N^{-(3s-c)/2})$. There are $O(N^s)$ shores, so the expected count is $O(N^{(c-s)/2})$. Since $s\ge8$, $c\le7$ and $s,c$ have the same parity, this is $O(N^{-1})$. This bound suffices for $s<48$.
+
+For larger $s$, put $x=s/N$ and $H(x)=-x\log x-(1-x)\log(1-x)$. The last binomial coefficient in the probability is at most $\binom{M/2}{\lfloor a/2\rfloor}$ by adjoining a prescribed $\lfloor c/2\rfloor$-element subset of the $c$ excluded slots. This is at most $\exp[(M/2)H(x)]$, because $x\le1/2$ and $H$ increases up to $1/2$. The denominator is at least $\exp[MH(x)]/(M+1)$, since the probability at $a$ is maximal in the binomial law with parameters $M,x$. The $\binom Ns$ choices of shores contribute at most $\exp[NH(x)]$. Therefore for each permitted $s$ and $0\le c\le7$ the expected count is $O(N^8\exp[-NH(x)/2])$, with an absolute constant. If $48\le s\le\sqrt N$, use $H(x)\ge x\log(1/x)$ to bound it by $O(N^{8-s/4})$. If $\sqrt N\le s\le N/2$, use $H(x)\ge x\log2$ to get an exponential bound in $\sqrt N$. Summing over $s$ and $c$ now gives $o(1)$.
+
+There is thus a pairing with both required properties at each sufficiently large even $N$. Deleting a vertex and applying the four-query suffix proves the adaptive upper bound. The argument gives existence in every sufficiently large odd query dimension. The order-$29$ construction above gives a concrete dimension with the same separation.
+
+## The leading cost for every fixed number of flips {#ou-spin-coordinate-fixed-errors}
+
+Let $Q_e(n,f)$ be the optimum fully adaptive budget on the binary labels modulo simultaneous complement, with $e$ flips and $f$ marked erasures. Each query compares two distinct coordinates. For odd $n$, the even representative of each class gives the Spin address used above. With fixed $e\ge2$,
+
+$$
+Q_e(n,f)=\frac{(e+1)n}{2}+O_e(1)+f .
+$$
+
+This holds on the whole quotient. It also holds when the known support contains one address and its $n$ distinct singleton-cut neighbors. For $e=2$, the preceding cubic-graph constructions prove the estimate. The one-flip optimum on the full quotient is $n-1+\min\{r:2^r\ge n+r\}+f$, by the spanning-path construction above, whose proof works for either parity of $n$.
+
+**Lower bound from a truthful prefix.** Put $C_e=\lceil(e+1)n/2\rceil$ and take $n\ge3$, $e\ge1$. Pad a correct strategy to depth $L$ and follow the truthful replies of a supported address $x_0$ through depth $L-e$. If $L\le e$, either of two supported labels could imitate all replies of the other, so a correct strategy has $L>e$. Any other label reaching this prefix within its budget could give its truthful continuation. The remaining $e$ queries allow $x_0$ to imitate that entire continuation, which would violate unique decoding. Thus each singleton-cut neighbor must differ on at least $e+1$ earlier replies. These differences count incident edges, so $L\ge C_e+e$.
+
+If $(e+1)n$ is even, equality would leave $e+1$ queries after the truthful prefix of depth $C_e-1$. The center would use all but one of its $2^{e+1}$ transcripts. Yet the prefix degree sum is $(e+1)n-2$. There must be either two vertices of degree at most $e$, or one of degree at most $e-1$. The first case gives two distinct singleton neighbors needing at least one transcript each. In the second, one neighbor retains a flip and needs at least two transcripts. Both cases are impossible. Including erasures, the bound is
+
+$$
+Q_e(n,f)\ge C_e+e+\mathbf1_{\{(e+1)n\ {\rm even}\}}+f.
+$$
+
+**A comparison graph for $e\ge3$.** Put $d=e+1$, $k=\lfloor d/2\rfloor$ and let $N>2e$ be even. On the residues modulo $N$, join every vertex to the steps $1,\ldots,k-1,e$ in both directions. If $d$ is odd, add the antipodal matching. These steps are distinct and the resulting simple graph is connected, vertex-transitive and $d$-regular.
+
+Its minimum cut is $d$. Indeed let $\ell$ be the minimum cut size and $A$ a smallest shore of an $\ell$-cut. We have $|A|\le N/2$. If two automorphic translates of $A$ overlap without coinciding, their union is proper and cut submodularity forces their smaller intersection to be another minimum shore. Thus distinct translates are disjoint, and by vertex-transitivity the stabilizer of $A$ is transitive on $A$. Write $s=|A|$ and $b$ for the common external degree. Connectivity gives $b\ge1$ and simplicity gives $d-b\le s-1$. Hence $\ell=sb\ge s-1+b\ge d$. The singleton cut gives the reverse inequality.
+
+For a cut, write $b_i\in\{0,1\}$ for the shore membership at residue $i$ and $u_i=b_i+\cdots+b_{i+e-1}$. The step-$e$ boundary equals the cyclic variation $\sum_i|u_{i+1}-u_i|$. If both colors had a consecutive run of length at least $e$, that variation would be at least $2e$, since the sums attain both $0$ and $e$. The step-one boundary of a nontrivial cut is at least two. Consequently a cut of size at most $2e$ has one color with all runs of length at most $e-1$. There are at most $e$ such runs by the step-one count, so it has a shore of size at most $R=e(e-1)$.
+
+For odd order, start from $N=n-1$ and insert a vertex $x$ on the disjoint cycle edges $(0,1),(2,3),\ldots,(2k-2,2k-1)$, using the same $x$ for all replacements. If $d$ is odd also join $x$ to $2k$. The new neighbor set of $x$ is $\{0,\ldots,e\}$ and the edge count is $C_e$. A cut splitting the old vertices has at least the crossing count of its old restriction, since a replacement path still crosses whenever its old edge crossed. A cut isolating $x$ has size $d$. Thus the minimum cut remains at least $d$, and each cut of size at most $2e$ has a shore of size at most $R+1$ by taking the old small shore and including $x$ if it belongs there. Such a shore is connected, because two components would have disjoint boundaries of total size at least $2d>2e$.
+
+**The second batch costs a bounded number of comparisons.** For $n\ge2e+2$, use the appropriate graph and ask all its edges. Choose any candidate $z$ with discrepancy set $D$ of size at most $e$ in the first word. If an exact match exists, the minimum cut $d$ makes it unique. Otherwise each candidate has at most $e-1$ flips left. Any alternative differs from $z$ along a cut $F$ of size at most $2e$, since both first words are within $e$ mismatches of the report. Moreover $F$ meets $D$. If they were disjoint, the alternative would have at least $d+|D|>e$ mismatches. Its connected small shore therefore lies within distance $R$ of an endpoint of an edge of $D$.
+
+Let $U$ be the union of these radius-$R$ balls, over at most $2e$ endpoint vertices. Project $x$ to residue $0$ in the odd construction. Non-antipodal edges change this residue by a step of absolute value at most $e$. Antipodal steps have net shift either zero or $N/2$ modulo $N$. Hence a ball is contained in two cyclic intervals of radius $eR$, together with possibly $x$, and has at most $4eR+3$ vertices. Compare each vertex of $U$ with a reference outside $U$, or compare every vertex other than a reference if $U$ is the whole graph. Since every candidate has a correction shore inside $U$, these comparisons distinguish the classes. Repeat each comparison $2e-1$ times, sufficient to correct the remaining $e-1$ flips. The second list depends only on the first word and has length at most
+
+$$
+A_e=(2e-1)(8e^3(e-1)+6e).
+$$
+
+Thus $Q_e(n,f)\le C_e+A_e+f$. The finitely many smaller orders can use a star with $2e+1$ repetitions per edge. This proves the claimed leading term without imposing any distribution on the supported labels.
+
+**Fixed lists.** For any $n\ge3$, $e\ge1$, a first and only retained list needs exactly $\lceil(2e+1)n/2\rceil+f$. On the full quotient a fixed graph needs every nontrivial cut to have size at least $2e+1$. Even on a support containing the singleton witnesses, the same bound on every degree is necessary. For odd $n$ start with the three-edge-connected Harary construction above. For even $n$, a spanning cycle and the antipodal matching have minimum cut three, because a shore with just two cycle crossings is a cyclic interval and its smaller side has an antipodal edge leaving it. Add $e-1$ copies of the cycle to either graph. Every cut gains at least $2(e-1)$ and the edge count reaches the lower bound. In both models the exact $f$ term uses same-query retries and the adversary's initial $f$ erasures.
+
 ## Address parity and intrinsic TFT lift signs {#ou-spin7-tft-scope}
 
 The commutator cancels the lift signs of both $U$ and the comparison factor. It reads a linear function of the color address and cannot recover the unknown overall sign above a fixed color. TFT has a different unknown: the fixed lift sign of each indexed token. If $T_j=(-1)^{z_j}T_j^0$, every word, including inverse letters, satisfies

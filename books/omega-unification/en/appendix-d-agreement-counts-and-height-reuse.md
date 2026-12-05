@@ -611,6 +611,26 @@ The consecutive test gives a linear inequality in $\operatorname{Re}(a_1z)+x$ an
 Gap reduction leaves 21 lattice patterns. The two saturated vectors certify the consecutive and doubled sections. Each mixed section has positive integer weights satisfying $Mv\le v$ at $x=47/500$ and $r=271/500$, where $I-M$ is the section. Entrywise monotonicity preserves the inequalities at the attaining pair, and the gap reduction gives positivity at all real seven-probe tuples.
 :::
 
+**The critical support width.** The lattice reduction depends on autocorrelation at integer multiples of the band spacing. At equality of the support width and spacing, the same integer sections still determine the finite-probe test.
+
+::: {.theorem #thm-ou-appd-critical-support-width title="The lattice criterion at the critical support width" lean="D5/S3/Analytic/MomentMinors/MultibandCriticalSupport.all_probes_posSemidef_iff_bounded_patterns_at_critical_width"}
+Let a complex square-integrable generator have positive squared norm and almost-everywhere support in $[b,b+w]$, with $w\le L$ and $L>0$. For a nonnegative integer band radius $q$, assume $a_d=0$ when $|d|>q$ and $a_{-d}=\overline{a_d}$. For each integer $n>0$, the normalized multiband kernel gives positive semidefinite Gram matrices at all real $n$-probe tuples if and only if $(a_{p_j-p_i})_{ij}$ is positive semidefinite for every increasing integer $n$-tuple starting at zero with successive gaps at most $q+1$. Real probes may coincide.
+:::
+
+::: {.proof}
+Continuity of $L^2$ translations gives continuity of the autocorrelation $C$. For every nonzero integer $m$ and every $s>L$, strict support width gives $C(ms)=0$. Letting $s$ decrease to $L$ gives $C(mL)=0$. Together with $C(0)=\lVert u\rVert_2^2$, this identifies each lattice Gram matrix with its coefficient section entry by entry. For the converse, the integer criterion is independent of the spacing. When it holds, every larger spacing $s>L$ gives a positive semidefinite Gram matrix at each fixed real tuple. Continuity of the entries and closedness of the positive semidefinite cone give the result at $L$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-ou-appd-support-width-obstruction title="A two-probe obstruction above the spacing" lean="D5/S3/Analytic/MomentMinors/MultibandCriticalSupport.bounded_pattern_test_fails_above_spacing"}
+For every $L>0$ and $w>L$, there exist a complex square-integrable generator of positive squared norm supported almost everywhere in $[0,w]$ and conjugate-symmetric radius-one coefficients with $a_0=1$. Every normalized two-site integer section of gap at most two is positive semidefinite. A real two-probe tuple has a normalized multiband Gram matrix that fails positive semidefiniteness.
+:::
+
+::: {.proof}
+Set $d=\min(L/2,(w-L)/2)$. Take the generator equal to $1$ on $(0,d]$, equal to $-1$ on $(L,L+d]$, and zero elsewhere. Then $C(0)=2d$, $C(\pm L)=-d$, and $C(\pm 2L)=0$. With $a_{-1}=a_0=a_1=1$, the integer gaps one and two give the all-ones matrix and the identity. The actual kernel is zero at zero and equals $1/2$ at $\pm L$. The probes $(0,L)$ give quadratic form $-1$ at $(1,-1)$. The full proof is checked by the Lean kernel.
+:::
+
+The obstruction gives sharpness for a guarantee uniform over generators subject to an interval-width bound.
+
 The six- and seven-probe floors are negative. A stationary determinantal point process still requires spectral occupation in $[0,1]$ almost everywhere and local trace class.
 
 **Error bounds with compact support (NUM).** Truncate at $|p|\le R_N=128N(N+1)$, then normalize and center each occupation. For $|p|\ge R_N$ the first $N$ uniform-convolution factors in $\widehat u$ have modulus at most $1/6$ each. Summing the resulting bounds over successive tail intervals controls the discarded mass and second moment. The mass controls the Gram entries, and both bounds control $D$ through the coalescence formula and bound the phase shift due to centering. At $N=48$ ($R_N=301056$), rational bounds give two- and three-point discrepancies below $10^{-20}$ for every probe tuple and a discrepancy in $D$ below $10^{-10}$ at every lag. The centered kernels still differ by more than $1/4$ at $L$. As $N$ increases, the three input discrepancies tend to zero while the coherent gap stays bounded away from zero. Compact support for each occupation, with no common bound on support size, therefore gives no uniform inverse error bound tending to zero with the input error. These are constructed occupations. Chapter 3 gives Montgomery's own near-origin benchmark for the zero-pair statistic. [Chapter 3 occupation model](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Three-band construction, tail bounds and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)

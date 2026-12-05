@@ -31,6 +31,61 @@ $$
 $$
 At this one time setting, every pair of population return intervals is separated by more than $0.09198$. If the observed frequency differs from its true probability by less than $0.0459$, choosing the nearest interval identifies the preparation. Under ideal projection and independent repetitions, 880 return bits suffice for error probability below $5\%$, since $2\exp(-2\cdot880\cdot0.0459^2)<0.05$. This is a sufficient sample budget. [Complete spectral mass bound](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
 
+<a id="ou-klein64-shared-phase-recovery"></a>
+
+**How many reference bits must share a zero ordinate before the route becomes distinguishable again?** `MODEL` At zero dephasing, prepare the two four-slot halves of the Klein64 state as $(a,sa)$ with $a=(-1,-1,1,0)$ and equally likely route signs $s=\pm1$. After normalization the first-bit factor is $(|0\rangle+s|1\rangle)/\sqrt2$, and the remaining two bits have the same factor $a/\sqrt3$ for both signs. Use the [symmetric width-one signed Poisson law above](#mirror-quarter-native-zero-clock-three-returns) with the critical-line input [@thm-ou-ch03-imported-rh]. Draw an actual zero ordinate $\gamma$, counting multiplicity, independently of $s$. The apparatus adds a relative phase $\gamma t$, giving the first bit $|\psi_s(\gamma,t)\rangle=(|0\rangle+s e^{i\gamma t}|1\rangle)/\sqrt2$. A batch uses one unobserved $\gamma$ and prepares $k$ copies of the bit independently conditional on that draw. [Coherent Klein64 reference preparation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433077285)
+
+Write $F(u)=\mathbb E\cos(u\gamma)$. Symmetry makes the complex phase average equal to $F(u)$. The averaged density matrix entry for binary words $x,y$ is
+
+$$
+(\rho_s^{(k)})_{xy}=2^{-k}s^{|x|-|y|}F((|x|-|y|)t),
+$$
+
+where $|x|$ is Hamming weight. The phase average depends only on the difference in weights, applying the [shared-ordinate Toeplitz Gram rule](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram) with weights as channel indices.
+
+::: {.theorem #thm-ou-klein64-shared-phase-recovery title="Three-copy reference-bit discrimination with a shared symmetric phase" status="written-proof" proof="pf-ou-klein64-shared-phase-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7433140470" request="https://github.com/the-omega-institute/trureturing-requests/issues/1567"}
+For the equal-prior conditional product preparation above, the finite-copy formulas apply to any symmetric probability law for the ordinate. Let $f=F(t)$ and $g=F(3t)$. With one draw shared across the batch, the optimal success probabilities for identifying $s$ from $k$ reference bits are
+
+$$
+\begin{aligned}
+P_1=P_2&=\frac{1+|f|}{2},\\
+P_3&=\frac12+\frac{\sqrt{15f^2+g^2+6|f(f-g)|}}8 .
+\end{aligned}
+$$
+
+At $f=0$, sharing gives $P_3=1/2+|g|/8$, while independent redraws give optimal success $1/2$ for every copy count. If $f=0$ or $g<f<0$, three local Pauli $X$ measurements and the product of their outcomes attain the shared-draw optimum.
+:::
+
+::: {.proof #pf-ou-klein64-shared-phase-recovery}
+Let $\Delta_k=\rho_+^{(k)}-\rho_-^{(k)}$. With equal priors, the effect $E$ for guessing $+$ gives success $1/2+\operatorname{Tr}(E\Delta_k)/2$. Projection onto the positive eigenspace of $\Delta_k$ maximizes this expression. Since $\operatorname{Tr}\Delta_k=0$, this gives the Helstrom formula $P_k=1/2+\|\Delta_k\|_1/4$, where $\|\cdot\|_1$ is the trace norm.
+
+Subtracting the entries leaves only odd weight differences. The preparations are supported on the symmetric subspace, with normalized Dicke basis $|D_j^{(k)}\rangle$ given by the equal-amplitude sums of computational basis vectors of weight $j$. For one bit, $\Delta_1=fX$. For two bits in weight order $0,1,2$, the only entries connect adjacent weights and equal $f/\sqrt2$. The eigenvalues are $0,\pm f$. For three bits, group the even weights $(0,2)$ and odd weights $(1,3)$. The two diagonal blocks vanish, and the block with even rows and odd columns is
+
+$$
+C=\frac14\begin{pmatrix}
+\sqrt3 f & g\\
+3f & \sqrt3 f
+\end{pmatrix}.
+$$
+
+The nonzero eigenvalues of the difference are the nonzero singular values of $C$ and their negatives. The square of the sum of the two singular values is $\operatorname{Tr}(CC^*)+2|\det C|$, yielding $P_3$.
+
+Conditional on $\gamma,s$, one $X$ outcome has mean $s\cos(\gamma t)$. The product of three outcomes then has mean $s(3f+g)/4$ after spectral averaging, by $\cos(3u)=4\cos^3u-3\cos u$. Multiplying the product by $\operatorname{sgn}(3f+g)$ yields a success probability of $1/2+|3f+g|/8$, with either guess allowed at zero mean. For $f=0$ or $g<f<0$, the radicand is exactly $(3f+g)^2$. With independent redraws the averaged state is $[(I+s f X)/2]^{\otimes k}$, which equals $I/2^k$ for both signs at $f=0$. [Source derivation for finite copy counts](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
+:::
+
+`CERT` Use the first $10142$ positive ordinates from Odlyzko's table with radius $3\cdot10^{-9}$ for each entry, and the total-mass enclosure $0.04613592806046257535<Z<0.04613592806046257537$ from the paired $\xi$ product above. Write $w_\gamma=2/(1+\gamma^2)$ and let $Z_n$ be the sum of the tabulated weights. At any real argument, the sum of the absolute values of all omitted cosine numerator terms is at most $\sup Z-\inf Z_n$, since each is bounded by its positive weight. Widen the tabulated numerator interval by this tail bound and divide by the same total-mass enclosure. With these inputs, the Arb calculation gives $F(0.062)>0.0046$ and $F(0.065)<-0.0020$. Evaluating on each of $32$ equal subintervals of $[0.062,0.065]$ gives $F(3t)<-0.16$ throughout. Finite total mass gives uniform convergence of the cosine series and hence continuity of $F$. The intermediate value theorem gives at least one $t_*\in(0.062,0.065)$ with $F(t_*)=0$. At such a root, one or two bits give success $1/2$. With three bits sharing the ordinate, measure $X$ on each and guess the negative of their product to attain the optimum above $0.52$. Independent redraws still yield a maximally mixed state. [Full-spectrum tail bound and root certificate](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470) · [Ordinate table and accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+The same inputs give a fixed rational setting at $t=13/200$. The enclosures are
+
+$$
+\begin{aligned}
+-0.013563 &< F(t) < -0.002008,\\
+-0.189815 &< F(3t) < -0.178260 .
+\end{aligned}
+$$
+
+Thus $g<f<0$. Even a joint measurement on two bits sharing the draw has success below $0.507$. Measuring $X$ on each of three bits and guessing the negative of their product attains the three-copy optimum above $0.523$. The rational endpoint can be set directly. [Full-spectrum certificate at the fixed setting](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
+
 <a id="mirror-quarter-bridge-mixture-two-times"></a>
 
 **How can terminal-component returns estimate the fractions of all three preparations?** `MODEL` In each trial choose one of the [three preparations](#mirror-quarter-native-zero-clock-three-returns) with fixed probabilities $(w_0,w_1,w_2)$. In order these are terminal observation with a retained ordinate, midpoint projection with retention, and midpoint projection with a redraw. Use the same fractions at both durations and the preceding conditional calibrations for spectral draws and projections. For half-duration $t_q=\log(q)/3$ put $f=F(\log q),g=F(\log(q^2))$. The three pure terminal return rates are
@@ -297,6 +352,80 @@ For each integer $k$ in the table, take both addresses $x=\pm k/45$, retaining e
 ~~~
 
 The table allows freely chosen rational retention labels $R=1/2+x/8$. Requiring every address to use a single native arc speed $R=(1-\nu^2)/(1+\nu^2)$ with rational $\nu$ constrains its reduced denominator to be odd. Each such $R$ and $R^2$ has the same residue modulo two. The first two target power sums on 64 addresses, $32$ and $55/3$, have opposite parity, so this geometric restriction already obstructs joint exactness through degree two. [Normalization and measurement convention](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7428277214) · [Arithmetic condition for native clocks](https://github.com/the-omega-institute/trureturing-requests/issues/1535) · [Input preparation](https://github.com/the-omega-institute/trureturing-books/issues/7637#issuecomment-7427966491)
+
+**Which moments can a given address base reproduce with one native clock speed per address?** The freely chosen rational labels of [@thm-ou-klein64-quadrature-exact-degree-seven] match through degree seven on 64 addresses. Keep the same uniform target and require each label to be the first coordinate of a rational point on the unit circle. As the address count grows through powers of the base, the attainable degree is determined by the prime divisors of that base.
+
+::: {.theorem #thm-ou-native-circle-radix status="written-proof" proof="pf-ou-native-circle-radix" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comments 7432621902 and 7432558528" request="https://github.com/the-omega-institute/trureturing-requests/issues/1562" title="Exact native-circle moments by address base"}
+Let $X$ be uniform on $I=[(4-\sqrt7)/8,(4+\sqrt7)/8]$. Each equally probable address carries one speed $r_i=C(\nu_i)=(1-\nu_i^2)/(1+\nu_i^2)$, with $\nu_i\in\mathbb Q\cap[0,1]$ and $r_i$ strictly inside $I$. Speeds may repeat. For each integer $d\ge0$, let $\mathcal N_d$ be the set of positive address counts $N$ for which there are speeds satisfying
+
+$$
+\frac1N\sum_{i=1}^N r_i^k=\mathbb E X^k\qquad(0\le k\le d).
+$$
+
+Let $g_d=\gcd\mathcal N_d$. The first degree at which a prime $p$ divides every admissible count is
+
+$$
+d(p)=
+\begin{cases}
+1,&p=2,\\
+2,&p=3,\\
+(p+3)/2,&p\ge7,\quad p\equiv3\pmod4,\\
+\infty,&p\equiv1\pmod4 .
+\end{cases}
+$$
+
+Thus the prime divisors of $g_d$ are exactly the primes with $d(p)\le d$. For an integer base $B\ge2$, some depth $h\ge1$ has $B^h\in\mathcal N_d$ if and only if every prime divisor of $g_d$ divides $B$. When this holds, all sufficiently large depths work.
+:::
+
+::: {.proof #pf-ou-native-circle-radix}
+Write $X=(4+\sqrt7\,u)/8$ with $u$ uniform on $[-1,1]$. The odd powers of $u$ average to zero, giving
+
+$$
+\mathbb E X^k=\frac1{8^k}\sum_{j=0}^{\lfloor k/2\rfloor}\binom{k}{2j}\frac{4^{\,k-2j}7^j}{2j+1}.
+$$
+
+Degree zero fixes only the total mass, so every positive count works using the interior speed $C(4/7)=33/65$. For a reduced parameter $\nu=a/b$, the speed is $(b^2-a^2)/(b^2+a^2)$. The denominator is odd when $a,b$ have opposite parity. If both are odd, the denominator has exactly one factor of $2$, which cancels. The mean $1/2$ therefore forces an even count at degree one. Modulo $3$, the sum $a^2+b^2$ is a unit, so the second moment $55/192$ forces $3\mid N$. At degree one, $60$ copies of $33/65$ and $4$ of $5/13=C(2/3)$ are strictly inside the interval and have mean $1/2$, with $3\nmid64$.
+
+Let $p\ge7$ and $p\equiv3\pmod4$. Since $-1$ has no square root modulo $p$, $a^2+b^2$ is a unit. Write the circle point as $(r,q)=((b^2-a^2)/(b^2+a^2),2ab/(b^2+a^2))$. After reduction put $z=r+iq\in\mathbb F_{p^2}$ with $i^2=-1$. Since $i^p=-i$, we have $z^p=r-iq=z^{-1}$, so $z^{p+1}=1$ and $r=(z+z^{-1})/2$. For $m=(p+1)/2$, set $H(x)=(x^2-1)U_{m-1}(x)$, where $U_j$ is the Chebyshev polynomial of the second kind. For $z\ne\pm1$,
+
+$$
+U_{m-1}(r)=\frac{z^m-z^{-m}}{z-z^{-1}}=0.
+$$
+
+The factor $x^2-1$ accounts for the two remaining points. The degree of $H$ is $m+1=(p+3)/2$. Up to that degree the target moments have denominators coprime to $p$, since $2j+1\le(p+5)/2<p$ in the moment formula. Exactness at this degree gives $0\equiv N\mathbb E H(X)\pmod p$.
+
+To compute $e_p=\mathbb E H(X)$ modulo $p$, put $t^2=7$, $x_\pm=(4\pm t)/8$, $w=(1+x)/2$ and $v=(x-1)/2$. In characteristic $p$, substituting $x=(z+z^{-1})/2$ and using $(z\pm1)^p=z^p\pm1$ yields $T_m(x)=w^m+v^m$ for the Chebyshev polynomial of the first kind. From $T_m'=mU_{m-1}$ one obtains the antiderivative
+
+$$
+F(x)=8w^{m+1}(w/5-1/3)+8v^{m+1}(v/5+1/3).
+$$
+
+For $p>7$, $e_p=4(F(x_+)-F(x_-))/t$. The two endpoint values of $w$ have product $137/256$, and those of $v$ have product $9/256$. In the four cases $(+,+),(+,-),(-,+),(-,-)$ for the Legendre symbols $(7/p),(137/p)$, the endpoint algebra implies that a zero of $e_p$ requires $p$ to divide $539,481603,19,778181$, respectively. The source gives the expansion for each case. The eligible prime factors, together with $p=7$, are $7,11,19,331,2351,16607$. To check them, use $T_0=1$, $T_1=x$ and $T_{j+1}=2xT_j-T_{j-1}$ in $\mathbb F_p[t]/(t^2-7)$ and compute
+
+$$
+e_p=2[t]\left(\frac{T_{m+2}(x_+)}{m+2}-\frac{2T_m(x_+)}m+\frac{T_{m-2}(x_+)}{m-2}\right),
+$$
+
+where $[t]$ extracts the linear coefficient after reduction by $t^2=7$. This follows from $4H=U_{m+1}-2U_{m-1}+U_{m-3}$ and $T_j'=jU_{j-1}$. Taking the endpoint difference and dividing by $t$ over the rationals before reducing makes the formula valid at $p=7$ as well. The respective residues are $6,8,10,50,55,15328$. Hence $e_p$ is nonzero and $p$ divides $N$. [Four Legendre-symbol cases and recurrence check](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432558528)
+
+To construct positive weights, take the $s$ Gaussian quadrature nodes of the target, the roots of its degree-$s$ orthogonal polynomial. If there were fewer than $s$ sign-changing roots in the interior, multiplying the orthogonal polynomial by the product of their linear factors would give a nonzero polynomial of constant sign on the interval, contradicting orthogonality. The nodes are thus distinct and interior. Polynomial division and orthogonality give exactness through degree $2s-1$. Integrating the square of each Lagrange basis polynomial gives its strictly positive weight. For exactness through $s-1$, the Vandermonde system uniquely determines the weights, and small perturbations of the nodes preserve positivity. Rational nodes give rational weights, which can be cleared to integer multiplicities among equally probable addresses.
+
+For the inert prime take $s=m+1$. The norm-one circle over $\mathbb F_p$ has $p+1$ points. For each first coordinate, the second coordinates form a pair of opposites, with one point each at $r=\pm1$. Thus there are exactly $s$ first-coordinate residues. Assign one to each Gaussian node. Choose a circle point over each residue and a projective parameter $[a:b]$ for it, with $[1:0]$ giving $r=-1$. Every other circle point has $a/b=q/(1+r)$. Fix a representative modulo $p$, take an arbitrarily large positive denominator $b$ in its assigned class, and choose a numerator $a$ in its class within $p$ of $b$ times the desired real parameter. Reduction to lowest terms preserves the projective class. Since $C$ is a continuous bijection from $(0,1)$ onto $(0,1)$, this gives strictly interior speeds as close to the Gaussian nodes as needed. The distinct residues make the Vandermonde determinant a unit. The target moments are also integral at $p$, so the positive rational weights have a common denominator coprime to $p$. This yields a count prime to $p$ that matches through degree $m$.
+
+For a split prime $p\equiv1\pmod4$ and fixed $d\ge1$, take small neighborhoods of the $d+1$ Gaussian nodes. Choose a rational native speed $r_0$ near the first node and set $Y=X-r_0$. Choose an integer $L\ge0$ so that $v_p(r_0)$ and the valuations of $\mathbb E Y^k$ for $1\le k\le d$ are at least $-L$. In the remaining neighborhoods choose speeds $r_j$ with $v_p(r_j)=-a_j$ for integers $L<a_1<\cdots<a_d$. Here $v_p$ is the valuation normalized by $v_p(p)=1$. Lift a square root of $-1$ successively up to modulus $p^{a_j}$. At each step exactly one lift remains a root because the derivative $2\nu$ is a unit. Choose a lift modulo $p^{a_j+1}$ that ceases to be a root. This parameter class gives $v_p(1+\nu^2)=a_j$ and makes $1-\nu^2$ a unit. Arbitrarily large denominators congruent to $1$ modulo $p^{a_j+1}$ allow the numerator to approximate the desired real parameter while staying in the prescribed class.
+
+Put $y_j=r_j-r_0$, so $v_p(y_j)=-a_j$. For $j>0$, the Lagrange basis polynomial is
+
+$$
+\ell_j(Y)=\frac{Y}{y_j}\prod_{\substack{1\le k\le d\\k\ne j}}\frac{1-Y/y_k}{1-y_j/y_k}.
+$$
+
+The numerator factors have coefficients integral at $p$. The scalar denominators have inverses integral at $p$ since $v_p(y_j/y_k)=a_k-a_j\ne0$. Hence $\ell_j$ has zero constant term and coefficients of valuation at least $a_j>L$. The weight $\mathbb E\ell_j(Y)$ has positive valuation, and the remaining weight $1-\sum_{j>0}\mathbb E\ell_j(Y)$ is a unit. All weights are strictly positive and can be cleared with a denominator coprime to $p$. This works at every fixed degree. [Split-prime construction and radix criterion](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432621902)
+
+Positive rational quadrature gives a nonempty $\mathcal N_d$. Concatenating lists adds their moment sums, so $\mathcal N_d\cup\{0\}$ is closed under addition. Choose finitely many admissible counts with gcd $g_d$ and divide them by $g_d$. Fix one of the normalized counts $a$. The nonnegative sums of the normalized counts form a subgroup modulo $a$, since a submonoid of a finite group is a subgroup. Their gcd is one, so they reach every residue. Choose one sum for each residue and add copies of $a$ to cover all sufficiently large integers. It follows that every sufficiently large multiple of $g_d$ is admissible. If all its prime divisors divide $B$, then $g_d\mid B^h$ for all large enough $h$. A missing prime rules out every positive power.
+:::
+
+Base $64$ lacks $3$, so its exactness stops at degree one. Base $6$ lacks $7$ and reaches degree four. Base $42$ lacks $11$ and reaches degree six. Base $462$ lacks $19$ and reaches degree ten. Each bound is attained at sufficiently large depths.
 
 <a id="mirror-quarter-rest-to-rest-gyro"></a>
 

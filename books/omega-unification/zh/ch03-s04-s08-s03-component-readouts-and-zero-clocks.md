@@ -31,6 +31,61 @@ $$
 $$
 在这一个时长设置下，机制的总体返回率区间相距均大于 $0.09198$。若返回频率与真概率之差小于 $0.0459$，取最近区间即可鉴别。在理想投影与独立重复试验的模型下，880 次返回比特已足以使误判概率小于 $5\%$，由 $2\exp(-2\cdot880\cdot0.0459^2)<0.05$。该次数是充分界。[完整谱质量界](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
 
+<a id="ou-klein64-shared-phase-recovery"></a>
+
+**同一个零点纵标作用在几份参考比特上，才能重新辨认路径？** `MODEL` 在零退相干下，取 Klein64 制备的两个四槽半部 $(a,sa)$，其中 $a=(-1,-1,1,0)$，路径符号 $s=\pm1$ 等先验。归一化后，首比特因子是 $(|0\rangle+s|1\rangle)/\sqrt2$，余下两比特的因子是同一个 $a/\sqrt3$。沿用[上文的宽度一对称带符号泊松律](#mirror-quarter-native-zero-clock-three-returns)，以 [@thm-ou-ch03-imported-rh] 给出的临界线为输入，按重数从实际零点纵标中抽取 $\gamma$，且抽样与 $s$ 独立。装置另行施加相对相位 $\gamma t$，使首比特变为 $|\psi_s(\gamma,t)\rangle=(|0\rangle+s e^{i\gamma t}|1\rangle)/\sqrt2$。每批共用一个未读出的 $\gamma$，给定它后分别制备 $k$ 份首比特。[Klein64 相干参考制备](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433077285)
+
+记 $F(u)=\mathbb E\cos(u\gamma)$。由于纵标律对称，复指数的均值就是 $F(u)$。二进制串 $x,y$ 对应的平均密度矩阵元为
+
+$$
+(\rho_s^{(k)})_{xy}=2^{-k}s^{|x|-|y|}F((|x|-|y|)t),
+$$
+
+其中 $|x|$ 是汉明重量。相位平均只依赖重量之差，正是[共用纵标的 Toeplitz Gram 规则](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram)在重量指标上的应用。
+
+::: {.theorem #thm-ou-klein64-shared-phase-recovery title="共用对称相位时的三份参考比特判别" status="written-proof" proof="pf-ou-klein64-shared-phase-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7433140470" request="https://github.com/the-omega-institute/trureturing-requests/issues/1567"}
+对上述等先验、条件乘积制备，有限份数的公式适用于任意对称的纵标概率律。令 $f=F(t)$、$g=F(3t)$。在每批共用一次抽样时，用 $k$ 份参考比特判别 $s$ 的最优成功率为
+
+$$
+\begin{aligned}
+P_1=P_2&=\frac{1+|f|}{2},\\
+P_3&=\frac12+\frac{\sqrt{15f^2+g^2+6|f(f-g)|}}8 .
+\end{aligned}
+$$
+
+当 $f=0$ 时，共用抽样有 $P_3=1/2+|g|/8$，逐比特独立重抽则在任意份数下都只能达到 $1/2$。当 $f=0$ 或 $g<f<0$ 时，三份共用抽样的最优成功率可由各比特的局部 Pauli $X$ 测量及其结果乘积达到。
+:::
+
+::: {.proof #pf-ou-klein64-shared-phase-recovery}
+设 $\Delta_k=\rho_+^{(k)}-\rho_-^{(k)}$。等先验下，判为 $+$ 的效应 $E$ 给出成功率 $1/2+\operatorname{Tr}(E\Delta_k)/2$。在 $\Delta_k$ 的正特征空间上投影使此式最大，由 $\operatorname{Tr}\Delta_k=0$ 得 Helstrom 公式 $P_k=1/2+\|\Delta_k\|_1/4$，其中 $\|\cdot\|_1$ 是迹范数。
+
+矩阵元相减后仅保留奇数重量差。制备态都支撑在对称子空间，取归一化的 Dicke 基 $|D_j^{(k)}\rangle$，即重量为 $j$ 的各计算基矢的等幅叠加。对一份比特，$\Delta_1=fX$。对两份，按重量 $0,1,2$ 排列，差矩阵只有相邻重量之间的元 $f/\sqrt2$，特征值为 $0,\pm f$。对三份，按偶重量 $(0,2)$ 和奇重量 $(1,3)$ 排列，差矩阵的两个对角块为零，偶行奇列的块为
+
+$$
+C=\frac14\begin{pmatrix}
+\sqrt3 f & g\\
+3f & \sqrt3 f
+\end{pmatrix}.
+$$
+
+差矩阵的非零特征值是 $C$ 的非零奇异值及其相反数。两个奇异值之和的平方为 $\operatorname{Tr}(CC^*)+2|\det C|$，代入即得 $P_3$。
+
+给定 $\gamma,s$，单份 $X$ 读数的均值为 $s\cos(\gamma t)$。三份读数乘积的均值在取谱平均后为 $s(3f+g)/4$，由 $\cos(3u)=4\cos^3u-3\cos u$ 得出。把乘积乘以 $\operatorname{sgn}(3f+g)$ 作为所猜的符号，可达 $1/2+|3f+g|/8$，零均值时任猜。当 $f=0$ 或 $g<f<0$ 时，根号内的式子恰为 $(3f+g)^2$。逐比特独立重抽时，平均态是 $[(I+s f X)/2]^{\otimes k}$，在 $f=0$ 时两种制备都给出 $I/2^k$。[有限份数的源文推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
+:::
+
+`CERT` 用 Odlyzko 表的前 $10142$ 个正纵标，各取 $3\cdot10^{-9}$ 的包络半径，并沿用上文由配对 $\xi$ 乘积得到的总质量区间 $0.04613592806046257535<Z<0.04613592806046257537$。记 $w_\gamma=2/(1+\gamma^2)$，表内质量和为 $Z_n$。对任意实参数，余下全部余弦分子项的绝对和至多为 $\sup Z-\inf Z_n$，因为每项的绝对值至多为该项的正权重。用该尾界向两侧扩张表内分子区间，再除以同一个总质量区间。以这些输入作 Arb 区间计算得 $F(0.062)>0.0046$ 与 $F(0.065)<-0.0020$，对 $[0.062,0.065]$ 的 $32$ 个等分区间逐个计算则得 $F(3t)<-0.16$。有限总质量给出余弦级数的一致收敛，故 $F$ 连续。介值定理给出至少一个 $t_*\in(0.062,0.065)$ 满足 $F(t_*)=0$。在这样的根处，一份和两份都只有 $1/2$ 的成功率。三份共用纵标时只测各自的 $X$，以乘积的反号判决，最优成功率高于 $0.52$。独立重抽在此处仍给出完全混合态。[全谱尾界与根的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470) · [纵标表与精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+同一套输入也给出可直接设定的有理时长 $t=13/200$。在此处区间包络为
+
+$$
+\begin{aligned}
+-0.013563 &< F(t) < -0.002008,\\
+-0.189815 &< F(3t) < -0.178260 .
+\end{aligned}
+$$
+
+于是 $g<f<0$。在这批共用纵标的参考制备中，即使允许对两份作联合测量，成功率也低于 $0.507$。三份只需分别测 $X$，对乘积取反，便以高于 $0.523$ 的成功率达到该三份制备的最优值。这里直接把时长定在区间的有理端点即可。[固定时长的全谱证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
+
 <a id="mirror-quarter-bridge-mixture-two-times"></a>
 
 **只看末端分支，怎样估计三种制备各占多少？** `MODEL` 每次试验先用固定概率 $(w_0,w_1,w_2)$ 选择[三种制备](#mirror-quarter-native-zero-clock-three-returns)之一，依次为只测终点且保持纵标、中点投影且保持纵标、中点投影且重抽纵标。两种时长使用同一组概率，给定机制后的谱抽样及投影均沿用前节的标定。对半段时长 $t_q=\log(q)/3$，写 $f=F(\log q),g=F(\log(q^2))$，则三个纯制备的末端返回率分别为
@@ -297,6 +352,80 @@ $$
 ~~~
 
 这张表使用自由选取的有理留存标签 $R=1/2+x/8$。若每个地址只允许单段有理圆弧钟速 $R=(1-\nu^2)/(1+\nu^2)$，约分后分母为奇数，每项 $R$ 和 $R^2$ 在模二下同余。目标在 64 个地址上的前两阶幂和 $32$ 与 $55/3$ 的奇偶性不同。因此单段圆弧约束已在二阶造成障碍。[单模归一化与测量约定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7428277214) · [原生钟速的算术条件](https://github.com/the-omega-institute/trureturing-requests/issues/1535) · [输入制备](https://github.com/the-omega-institute/trureturing-books/issues/7637#issuecomment-7427966491)
+
+**每个地址只用一个原生钟速时，给定进制能精确复现哪些矩？** [@thm-ou-klein64-quadrature-exact-degree-seven] 的自由有理标签可以在 64 个地址上匹配到七阶。沿用同一个均匀目标，把每个标签限定为一个有理单位圆点的第一坐标。此时，地址数随进制的幂增大，精确阶数的上限由进制所含的素因子决定。
+
+::: {.theorem #thm-ou-native-circle-radix status="written-proof" proof="pf-ou-native-circle-radix" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comments 7432621902 and 7432558528" request="https://github.com/the-omega-institute/trureturing-requests/issues/1562" title="原生圆钟的精确矩与地址进制"}
+令 $X$ 均匀分布在 $I=[(4-\sqrt7)/8,(4+\sqrt7)/8]$ 上。每个等概率地址取一个速度 $r_i=C(\nu_i)=(1-\nu_i^2)/(1+\nu_i^2)$，其中 $\nu_i\in\mathbb Q\cap[0,1]$，且 $r_i$ 严格位于 $I$ 内。速度可以重复。对整数 $d\ge0$，令 $\mathcal N_d$ 为能满足
+
+$$
+\frac1N\sum_{i=1}^N r_i^k=\mathbb E X^k\qquad(0\le k\le d).
+$$
+
+的正整数地址数 $N$ 的集合，并令 $g_d=\gcd\mathcal N_d$。素数 $p$ 首次整除所有可行地址数的阶数为
+
+$$
+d(p)=
+\begin{cases}
+1,&p=2,\\
+2,&p=3,\\
+(p+3)/2,&p\ge7,\quad p\equiv3\pmod4,\\
+\infty,&p\equiv1\pmod4 .
+\end{cases}
+$$
+
+因而 $g_d$ 的素因子恰是满足 $d(p)\le d$ 的 $p$。对整数进制 $B\ge2$，存在深度 $h\ge1$ 使 $B^h\in\mathcal N_d$，当且仅当 $g_d$ 的每个素因子都整除 $B$。条件满足时，所有充分大的 $h$ 都可行。
+:::
+
+::: {.proof #pf-ou-native-circle-radix}
+用 $X=(4+\sqrt7\,u)/8$ 表示目标，其中 $u$ 在 $[-1,1]$ 上均匀分布。展开后奇次项相消，得到
+
+$$
+\mathbb E X^k=\frac1{8^k}\sum_{j=0}^{\lfloor k/2\rfloor}\binom{k}{2j}\frac{4^{\,k-2j}7^j}{2j+1}.
+$$
+
+零阶只要求总质量为一，任意正地址数都可用区间内的速度 $C(4/7)=33/65$ 实现。若 $\nu=a/b$ 已约分，速度为 $(b^2-a^2)/(b^2+a^2)$。$a,b$ 奇偶不同时分母为奇数，两者皆奇时分母仅有一个因子 $2$ 且可约去。故均值 $1/2$ 从一阶起迫使 $N$ 为偶数。模 $3$ 时，$a^2+b^2$ 是单位，二阶矩 $55/192$ 迫使 $3\mid N$。一阶可以用 $60$ 个 $33/65$ 和 $4$ 个 $5/13=C(2/3)$ 达到。两种速度都在区间内部，均值为 $1/2$，而 $3\nmid64$。
+
+设 $p\ge7$ 且 $p\equiv3\pmod4$。模 $p$ 时 $-1$ 无平方根，故 $a^2+b^2$ 是单位。写圆点为 $(r,q)=((b^2-a^2)/(b^2+a^2),2ab/(b^2+a^2))$。约化后令 $z=r+iq\in\mathbb F_{p^2}$，其中 $i^2=-1$。因 $i^p=-i$，有 $z^p=r-iq=z^{-1}$，故 $z^{p+1}=1$ 且 $r=(z+z^{-1})/2$。令 $m=(p+1)/2$，取第二类切比雪夫多项式 $U_j$，并设 $H(x)=(x^2-1)U_{m-1}(x)$。当 $z\ne\pm1$ 时，
+
+$$
+U_{m-1}(r)=\frac{z^m-z^{-m}}{z-z^{-1}}=0.
+$$
+
+其余两点由 $x^2-1$ 消去。$H$ 的次数为 $m+1=(p+3)/2$。到此阶的目标矩都有与 $p$ 互素的分母，因为公式中 $2j+1\le(p+5)/2<p$。匹配到该阶便给出 $0\equiv N\mathbb E H(X)\pmod p$。
+
+为验算 $e_p=\mathbb E H(X)$ 的剩余类，取 $t^2=7$、$x_\pm=(4\pm t)/8$、$w=(1+x)/2$、$v=(x-1)/2$。在特征 $p$ 中，代入 $x=(z+z^{-1})/2$ 并用 $(z\pm1)^p=z^p\pm1$，得到第一类切比雪夫多项式 $T_m(x)=w^m+v^m$。由 $T_m'=mU_{m-1}$ 得到 $H$ 的一个原函数
+
+$$
+F(x)=8w^{m+1}(w/5-1/3)+8v^{m+1}(v/5+1/3).
+$$
+
+当 $p>7$ 时，$e_p=4(F(x_+)-F(x_-))/t$。两端的 $w$ 之积为 $137/256$，$v$ 之积为 $9/256$。依勒让德符号 $(7/p),(137/p)$ 取值 $(+,+),(+,-),(-,+),(-,-)$ 代入，若 $e_p=0$，则 $p$ 分别须整除 $539,481603,19,778181$ 中对应的数。四种情形的代数展开见原证明。符合条件的素因子连同 $p=7$ 为 $7,11,19,331,2351,16607$。用 $T_0=1$、$T_1=x$、$T_{j+1}=2xT_j-T_{j-1}$ 在 $\mathbb F_p[t]/(t^2-7)$ 中递推，得到
+
+$$
+e_p=2[t]\left(\frac{T_{m+2}(x_+)}{m+2}-\frac{2T_m(x_+)}m+\frac{T_{m-2}(x_+)}{m-2}\right),
+$$
+
+其中 $[t]$ 取按 $t^2=7$ 降次后的一次项系数。此式来自 $4H=U_{m+1}-2U_{m-1}+U_{m-3}$ 和 $T_j'=jU_{j-1}$。在有理系数下先取端点差并除以 $t$，再约化，故 $p=7$ 也适用。所得余数依次为 $6,8,10,50,55,15328$。于是 $e_p$ 非零，$p$ 必整除 $N$。[四种勒让德符号的计算与递推核对](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432558528)
+
+为构造正权重，取目标的 $s$ 个高斯求积节点，即次数为 $s$ 的正交多项式的根。若区间内变号根不足 $s$ 个，用这些根的一次因子之积乘该正交多项式，得到区间内同号的非零多项式，违背正交性。故节点互异且均在内部。多项式除法和正交性给出到 $2s-1$ 阶的精确性。各拉格朗日基多项式的平方积分等于相应权重，权重严格为正。只要求匹配到 $s-1$ 阶时，权重由范德蒙德方程唯一确定，节点小幅移动仍保持正权重。有理节点给出有理权重，通分后可按整数重数分配到等概率地址。
+
+对上述惰性素数取 $s=m+1$。模 $p$ 的单位圆有 $p+1$ 个点。同一第一坐标对应互为相反数的两个第二坐标，第一坐标 $\pm1$ 各对应一个单点，故恰有 $s$ 个第一坐标。将它们逐一分配给高斯节点，为每个剩余类选择一个圆点及其射影参数 $[a:b]$，其中 $[1:0]$ 对应 $r=-1$。其余圆点都由反解 $a/b=q/(1+r)$ 取得。固定模 $p$ 的参数代表，取任意大的正分母 $b$ 落在指定类，再取指定类中的分子 $a$，使它与目标实参数乘以 $b$ 相差至多 $p$。约分保持射影类。由于 $C$ 将 $(0,1)$ 连续双射到 $(0,1)$，可把严格内点速度选在高斯节点附近。互异的模 $p$ 节点使范德蒙德行列式为单位，目标矩的分母也与 $p$ 互素。因此正有理权重有与 $p$ 互素的公分母，给出匹配到 $m$ 阶且 $p\nmid N$ 的地址数。
+
+对于分裂素数 $p\equiv1\pmod4$ 和固定 $d\ge1$，取 $d+1$ 个高斯节点的小邻域。先在第一处选有理原生速度 $r_0$，令 $Y=X-r_0$，取整数 $L\ge0$，使 $v_p(r_0)$ 和各 $\mathbb E Y^k$（$1\le k\le d$）的赋值都至少为 $-L$。在其余邻域选速度 $r_j$，使 $v_p(r_j)=-a_j$，其中 $L<a_1<\cdots<a_d$ 为整数。这里 $v_p$ 是归一化赋值，$v_p(p)=1$。把 $-1$ 的一个平方根逐级提升到模 $p^{a_j}$。每一步因导数 $2\nu$ 是单位，恰有一个提升仍是根。在模 $p^{a_j+1}$ 选一个不再是根的提升。这一参数类有 $v_p(1+\nu^2)=a_j$ 且 $1-\nu^2$ 为单位。取任意大且模 $p^{a_j+1}$ 为 $1$ 的分母，再在指定类中取分子，便可在满足赋值的同时逼近目标实参数。
+
+记 $y_j=r_j-r_0$，则 $v_p(y_j)=-a_j$。对 $j>0$，拉格朗日基多项式为
+
+$$
+\ell_j(Y)=\frac{Y}{y_j}\prod_{\substack{1\le k\le d\\k\ne j}}\frac{1-Y/y_k}{1-y_j/y_k}.
+$$
+
+分子因子的系数在 $p$ 处整，分母因子的倒数也在 $p$ 处整，因为 $v_p(y_j/y_k)=a_k-a_j\ne0$。因此 $\ell_j$ 无常数项，各系数的赋值至少为 $a_j>L$。权重 $\mathbb E\ell_j(Y)$ 具有正赋值，余下的权重 $1-\sum_{j>0}\mathbb E\ell_j(Y)$ 是单位。所有权重都严格为正，可用与 $p$ 互素的公分母分配地址。这对任意固定阶数成立。[分裂素数构造与进制判据](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432621902)
+
+正有理求积保证 $\mathcal N_d$ 非空。拼接两组地址时，各阶幂和相加，故 $\mathcal N_d\cup\{0\}$ 对加法封闭。取有限个可行地址数，其最大公因数已等于 $g_d$，并各除以 $g_d$。选其中一个商 $a$。这些商的非负整数和在模 $a$ 下构成有限群的子群，又因最大公因数为 $1$ 而遍及所有剩余类。每类选一个这样的和，再加上任意倍数的 $a$，就覆盖了所有充分大的整数。因此所有充分大的 $g_d$ 的倍数都可行。如果 $g_d$ 的素因子都整除 $B$，则 $g_d\mid B^h$ 对所有充分大的 $h$ 成立。缺少任一素因子时，任何正次幂都不可行。
+:::
+
+基数 $64$ 缺少素因子 $3$，最高只能匹配到一阶。基数 $6$ 缺少 $7$，最高到四阶。基数 $42$ 缺少 $11$，最高到六阶。基数 $462$ 缺少 $19$，最高到十阶。每个上限都可在充分深的地址上达到。
 
 <a id="mirror-quarter-rest-to-rest-gyro"></a>
 
