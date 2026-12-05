@@ -570,6 +570,28 @@ For attainment, the same vectors give exact weighted row equalities in their res
 
 The five-probe bound is still negative. A stationary determinantal point process requires spectral occupation in $[0,1]$ almost everywhere and local trace class.
 
+**Six probes.** The consecutive and doubled-gap sections still determine the floor. The attainment test now includes a gap word with two separate runs of unit gaps.
+
+::: {.theorem #thm-ou-appa-five-band-six-probe-sharp-symbol title="The sharp five-band symbol floor at six probes" lean="D5/S3/Analytic/MomentMinors/FiveBandSixProbeSharpSymbol.sharp_six_probe_symbol_floor"}
+Use the same generator, strict support-width condition, and normalized five-band coefficients. Suppose every real six-probe Gram matrix is positive semidefinite, allowing repeated probes. Set $r=1/(2\cos(\pi/7))$, the root of $r^3-2r^2-r+1=0$ in $(277/500,14/25)$. Take $x\in(0,1/8)$ satisfying
+
+$$
+(1-x-r^2)(1-x^2)-((1+r)x+r)^2=0.
+$$
+
+For real coefficients $a_1=-x'$ and $a_2=-r$, the largest $x'\in[0,r]$ for which the consecutive six-site section is positive semidefinite is $x$. For every $|z|=1$, $S(z)\ge 1-2(x+r)$. For each fixed generator and period, the coefficients $a_1=-x$ and $a_2=-r$ pass all six-probe tests and attain equality at $z=1$.
+:::
+
+::: {.proof}
+Set $q=((1+r)x+r)/(1-x^2)$ and $p=xq+r$. The equation for $x$ gives $q=xp+x+r$ and $1=x+(x+r)q+rp$. Thus the positive vector $(p,q,1,1,q,p)$ makes the consecutive quadratic form vanish at the attaining pair. At the doubled sites, the cubic for $r$ gives the corresponding row equalities for $(1-r,(1-r)/r,1,1,(1-r)/r,1-r)$.
+
+Write $X=\operatorname{Re}(a_1z)$ and $Y=\operatorname{Re}(a_2z^2)$. Modulating the second vector by $z^2$ gives $Y+r\ge0$. Modulating the first by $z$ gives $A(X+x)+B(Y+r)\ge0$, where $A=2pq+2q+1$ and $B=2p+2q$. The weights satisfy $A>B$ and $A>0$, so $X+Y\ge-(x+r)$. For real coefficients $-x'$ and $-r$ at $z=1$, the consecutive test gives $x'\le x$.
+
+For attainment, it suffices to test the twelve lattice patterns with gaps one or two in which every unit gap has a unit neighbor. The positive vectors above certify the consecutive and doubled-gap patterns. Each of the ten mixed patterns has positive integer weights satisfying $Mv\le v$ at the common rational upper bounds $(1/8,14/25)$, with section $I-M$. Decreasing the two band magnitudes to $(x,r)$ preserves all the row inequalities. Gap reduction then gives positivity at every real six-probe tuple. The full proof is checked by the Lean kernel.
+:::
+
+The six-probe floor is negative. A stationary determinantal point process still requires spectral occupation in $[0,1]$ almost everywhere and local trace class.
+
 **Error bounds with compact support (NUM).** Truncate at $|p|\le R_N=128N(N+1)$, then normalize and center each occupation. For $|p|\ge R_N$ the first $N$ uniform-convolution factors in $\widehat u$ have modulus at most $1/6$ each. Summing the resulting bounds over successive tail intervals controls the discarded mass and second moment. The mass controls the Gram entries, and both bounds control $D$ through the coalescence formula and bound the phase shift due to centering. At $N=48$ ($R_N=301056$), rational bounds give two- and three-point discrepancies below $10^{-20}$ for every probe tuple and a discrepancy in $D$ below $10^{-10}$ at every lag. The centered kernels still differ by more than $1/4$ at $L$. As $N$ increases, the three input discrepancies tend to zero while the coherent gap stays bounded away from zero. Compact support for each occupation, with no common bound on support size, therefore gives no uniform inverse error bound tending to zero with the input error. These are constructed occupations. Chapter 3 gives Montgomery's own near-origin benchmark for the zero-pair statistic. [Chapter 3 occupation model](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Three-band construction, tail bounds and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 
 ## Four clicks distinguish short-window models with identical pair statistics {#ou-homometric-four-click-window}

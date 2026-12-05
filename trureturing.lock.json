@@ -1188,6 +1188,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/MomentMinors/FiveBandSixProbeSharpSymbol.sharp_six_probe_symbol_floor": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandSixProbeSharpSymbol",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandSixProbeSharpSymbol.sharp_six_probe_symbol_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:a40b04158ccc335ee4499fe44ba9ce283d641ee7ad131010f623d75a26420037",
+      "line": 530,
+      "signature": "theorem sharp_six_probe_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) : let feasible (a : ℤ → ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/MomentMinors/FiveBandTriplePositivity.three_probes_posSemidef_iff": {
       "module": "D5/S3/Analytic/MomentMinors/FiveBandTriplePositivity",
       "name": "D5.S3.Analytic.MomentMinors.FiveBandTriplePositivity.three_probes_posSemidef_iff",
