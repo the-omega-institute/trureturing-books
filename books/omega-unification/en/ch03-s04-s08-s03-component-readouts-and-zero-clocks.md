@@ -111,6 +111,10 @@ For replication, use the first 10142 positive heights with radius $3\cdot10^{-9}
 Let $M<N+1$ unit complex contacts $z_r$ have weights $a_r>0$, and let $\omega$ be real. For indices $0\le j,k\le N$, the matrix with entries $\omega\delta_{jk}+\sum_r a_r z_r^j\overline{z_r^k}$ is $\omega I$ plus the adjoint product of the analysis matrix with entries $\sqrt{a_r}\,\overline{z_r^j}$. Its least spectral value is $\omega$, with eigenspace dimension at least $N+1-M$.
 :::
 
+::: {.proof #pf-ou-visibility-flat-floor}
+The analysis matrix $C$ maps $N+1$ inputs into $M$ outputs. Its kernel has dimension at least $N+1-M$. On this kernel the shifted matrix acts by $\omega$. In every direction its quadratic form exceeds or equals $\omega$ times the squared norm because the remaining term is $\|Cx\|^2$. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.proposition #prop-ou-klein64-spectral-visibility title="Recovery of signed visibility from consecutive harmonics" status="written-proof" proof="pf-ou-klein64-spectral-visibility" source="Issue #6142, comment 7433931778" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1573"}
 Index a symmetric matrix $A$ from $0$ through $4m$. Set its diagonal to zero and its off-diagonal entries to $y_{|i-j|}$. Then $u=-\operatorname{median}\lambda(A)$. If each mean has absolute error at most $\epsilon\ge0$, the smallest possible worst-case absolute estimation error is $\min(4m\epsilon,1)$. The first $4m-1$ positive gains can give identical noiseless means for opposite unit visibilities.
 :::

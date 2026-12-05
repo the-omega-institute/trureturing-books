@@ -111,6 +111,10 @@ $$
 取 $M<N+1$ 个单位复接触点 $z_r$、正权 $a_r$ 和实数 $\omega$。以 $0\le j,k\le N$ 编号，元素为 $\omega\delta_{jk}+\sum_r a_r z_r^j\overline{z_r^k}$ 的矩阵等于 $\omega I$ 加上分析矩阵（元素为 $\sqrt{a_r}\,\overline{z_r^j}$）的伴随与自身的乘积。它的最小谱值为 $\omega$，对应特征空间的维数至少为 $N+1-M$。
 :::
 
+::: {.proof #pf-ou-visibility-flat-floor}
+分析矩阵 $C$ 将 $N+1$ 维输入映入 $M$ 维输出，其核的维数至少为 $N+1-M$。在核上，平移后的矩阵恰为数乘 $\omega$。任一方向上的二次型都至少为 $\omega$ 乘以该向量的模方，因为余项为 $\|Cx\|^2$。完整证明由 Lean 内核检查。
+:::
+
 ::: {.proposition #prop-ou-klein64-spectral-visibility title="由连续谐波恢复带符号可见度" status="written-proof" proof="pf-ou-klein64-spectral-visibility" source="Issue #6142, comment 7433931778" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1573"}
 将对称矩阵 $A$ 的行列从 $0$ 编到 $4m$，令对角元为零，非对角元为 $y_{|i-j|}$。则 $u=-\operatorname{median}\lambda(A)$。若各均值的绝对误差至多为 $\epsilon\ge0$，所有估计方法中最小的最坏绝对误差为 $\min(4m\epsilon,1)$。只给前 $4m-1$ 个正增益时，正负两种单位可见度能产生完全相同的无噪声读数。
 :::
