@@ -559,6 +559,15 @@ $$
 
 乘法恒等式把有符号差写成 $-T_3(-\lambda)-\gamma T_4(-\lambda)/3$，也包含 $\lambda+\gamma=0$。在两个积分中，因子 $e^{-\lambda s}$ 都沿长度至多为一的松弛坐标区间积分，积分上界为 $2/(1+\lambda)$。再对其余指数取界，即得上面的常数。 [端点的一致误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate)
 
+端点误差还有一个带符号的首项修正。记
+$E(\lambda)=\lambda T_4(-\lambda)/3-T_3(\gamma)$，
+$L(\alpha,\beta)=\int_0^1 e^{t\alpha+(1-t)\beta}\,dt$。固定三个实面指数后，存在同一个常数 $C_2\ge0$，使所有实数 $\lambda\ge0$ 满足
+$$
+\left|E(\lambda)+\frac{2L(\alpha,\beta)+\gamma T_3(\gamma)}{1+\lambda}\right|
+\le\frac{C_2}{(1+\lambda)^2}.
+$$
+对三角形的一个坐标积分得到 $(\beta+\lambda)T_3(-\lambda)/2=L(\alpha,\beta)-L(\alpha,-\lambda)$。它与四面体恒等式共同确定修正项，剩余线段积分仍由同一个松弛区间估计控制。两个乘法恒等式都允许指数重合，分别涵盖 $\beta+\lambda=0$ 和 $\gamma+\lambda=0$。若三个固定指数均为零，则 $L=T_3(0)=1$，带符号的修正为 $-2/(1+\lambda)$。 [带符号的首项修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order)
+
 **手工推导。** 把有限尺度的质量归一化 $A_k^+/k^{d+3}$ 乘以 $k(1-r_k)$，就得到发散尺度的归一化 $(1-r_k)A_k^+/k^{d+2}$。对每个固定的 $\lambda$，其系数为 $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$，随 $\lambda$ 趋于无穷而趋于 $bC_{\mathrm{tie}}T_3(\gamma)$。这里先对每个固定的 $\lambda$ 取截断阶极限，再令 $\lambda$ 趋于无穷。
 
 **对截断阶一致的格点误差。** 固定三个面指数 $\alpha,\beta,\gamma$。对整数 $k\ge1$ 和 $0\le r\le1$，令 $\lambda=k(1-r)$，并记
@@ -625,6 +634,14 @@ $$
 $$
 
 深度和间距的固定数据沿用上式。不等式对所有自然数 $k\ge1$ 和实数 $r\in[0,1]$ 成立。沿 $k(1-r)$ 趋于无穷大的序列，两项误差同时趋于零，加权质量收敛到三角系数。
+
+比较值保留带符号的首项修正后，在相同的固定深度和间距条件下可得
+$$
+\left|\lambda M_k(r)-BT_3(\gamma)
++\frac{B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)}{1+\lambda}\right|
+\le\frac Ck+\frac{BC_2}{(1+\lambda)^2}.
+$$
+若 $\lambda\to\infty$ 且 $(1+\lambda)/k\to0$，乘以 $1+\lambda$ 后两项误差均趋于零，带符号的偏差 $(1+\lambda)(\lambda M_k(r)-BT_3(\gamma))$ 收敛到 $-B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)$。若 $r<1$ 固定，第一项 $C/k$ 乘以 $1+\lambda$ 后仍给出常数量级的误差界。要辨认该范围的系数，需要细化有限截断质量估计。
 
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$

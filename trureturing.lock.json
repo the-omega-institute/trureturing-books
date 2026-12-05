@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5ef7a34f156e56f54923e48f88e534425e390ed3",
-  "pinned_at": "2026-12-05T23:12:47Z",
+  "commit": "b49cd7ebf7d35353e4a1736b32a1d4e9c9721db7",
+  "pinned_at": "2026-12-05T23:49:28Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2632,14 +2632,17 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate",
       "kind": "theorem",
-      "statement_id": "sha256:055cf9a43f232c3cc928dc7fe572da029616f6e3a9423c22e2599fea46847a57",
-      "line": 254,
-      "signature": "theorem tetrahedronAverage_endpoint_rate (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u)| ≤ C / (1 + lam)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:79d4617f83678b37235f9e436bff021e58db86c5a78e5c3a49234c4853c00bcb",
+      "line": 265,
+      "signature": "theorem tetrahedronAverage_endpoint_rate (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u)| ≤ C / (1 + lam)"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order",
+      "kind": "theorem",
+      "statement_id": "sha256:79d4617f83678b37235f9e436bff021e58db86c5a78e5c3a49234c4853c00bcb",
+      "line": 365,
+      "signature": "theorem tetrahedronAverage_endpoint_second_order (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u) + (2 * (∫ t in Icc (0 : ℝ) 1, Real.exp (t * α + (1 - t) * β)) + γ * (2 * (∫ u in triangle, simplexExp α β γ u))) / (1 + lam)| ≤ C / (1 + lam)^2"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass",
