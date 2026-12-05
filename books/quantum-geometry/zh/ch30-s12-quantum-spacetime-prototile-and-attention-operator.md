@@ -308,6 +308,8 @@ $$
 
 两种先后次序的帧数差都无界。记 $G_t=J_1(t)-J_{63}(t)$、$H_t=\log_{64}(\ln\ln t)$。沿三的倍数令 $t\to\infty$，比值 $G_t/H_t$ 的上极限为 $7/8$，下极限为 $-35/192$。两个数来自父址的素因子限制。若奇素数 $p$ 整除门 $1$ 的父址，$2$ 模 $p$ 的乘法阶不能被 $9$ 整除。对门 $63$ 的父址，这个阶必须与 $6$ 互素。相应素数的密度分别是 $7/8$ 和 $35/192$。可以选择深度，使一侧同时含有许多符合条件的小素因子，而另一侧的除数比趋向常数。两侧最低余量都为 $e^\gamma\ln t+O(\ln\ln t)$，在充分深的每一层都严格为正。[两个算例与上下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7435687657) · [Erdős 的除数和估计](https://www.renyi.hu/~p_erdos/1971-14.pdf) · [Moree 的乘法阶密度](https://arxiv.org/pdf/math/0407421#page=2)
 
+若只固定门 $1$，让 $t$ 沿 $t\equiv2\pmod3$ 变化，终端也始终是同一个 $U_1^2$。此时 $J_1(t)-\log_{64}t$ 的全部有限聚点恰为 $[L,\infty)$，其中 $L=\log_{64}(63D(4161)/(64e^\gamma))\approx-0.05780$，$D(n)=\sigma(n)/n$。所有父址都被 $4161$ 整除，这给出下端。取 $t+1=3m\ell$，先固定 $m$ 再让素数 $\ell$ 增大，就能得到长度为一的整段极限值。让 $m$ 依次取 $1$ 至 $j$ 的最小公倍数，这些区间互相衔接，一直延伸至任意高度。[固定门与固定终端的聚点证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7435732100)
+
 <a id="robin-three-gate-hoggar"></a>
 
 **三个相同门都回到恒等算子，怎样读回实际门名？（手工推导与有限校验）** 用 [§39.11 的双侧 Hurwitz 门](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)，考虑全部 $64$ 个三帧词 $(d,d,d)$。每个半单位的立方都是 $-1$，共同变号使左右作用的乘积回到恒等。可是算术父址有 $64$ 个，分别为 $64^3+4161d$。遍历其全部补零射线，最低余量约为 $1.865523$，仅在 $d=16$ 的原址 $328720$ 取得。若相邻至多两门被误写，首末至少一门仍给出 $d$。任意两个不同标签 $d,e$ 都可能给出同一记录 $(d,d,e)$。
