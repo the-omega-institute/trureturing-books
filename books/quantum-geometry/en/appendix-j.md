@@ -138,6 +138,12 @@ $$
 \kappa_* = \frac{2}{1+R(d(b))^2+R(2b\,d(a)+a\,d(b))^2}=0.365811874584274\ldots .
 $$
 With direct access to independent quantum copies, the optimal cost is $\Theta(\eta^{-1}\log(1/\xi))$ for every fixed $\kappa$.
+
+The coefficient may also vary with $\eta$. Put $g=\max(0,\kappa_*-\kappa)$. The smallest maximum-norm distance of the six masses of an alternative from $m_0$ is $\Theta(\eta^2+\eta g^2)$, with constants uniform in $\kappa\ge0$. The number of independent observations required is therefore
+$$
+\Theta\!\left(\frac{\log(1/\xi)}{\eta^2(\eta+g^2)^2}\right).
+$$
+The transition has width $\sqrt{\eta}$ in the coefficient $\kappa$. For example, $\kappa=\kappa_*-\eta^{1/4}$ requires $\Theta(\eta^{-3}\log(1/\xi))$ observations.
 :::
 
 ::: {.proof #pf-klein64-critical-coarse-tolerance}
@@ -154,6 +160,10 @@ The remaining three-dimensional optimization fixes the constant. Among four popu
 For attainment at the critical tolerance choose the maximizing $p$ and a matrix $W$ attaining Cauchy equality. Use top rows $\sqrt p,\sqrt q$ and tail rows $\sqrt\varepsilon W$, $\sqrt\varepsilon W\operatorname{diag}(\sqrt{p_i}/(2\sqrt{q_i}))$. Transfer $O(\varepsilon)$ mass between two unequal positive coordinates on each side, projecting $W$ back onto $(\sqrt p)^\perp$. The implicit function theorem keeps $\alpha,\beta$ at their original values because the two transfer derivatives form an invertible diagonal Jacobian at zero. Top-to-tail blocks then vanish and the leading off-diagonal terms in the centred error cancel. Thus $D=O(\varepsilon^2)$, $1-c=O(\varepsilon^2)$ and $\delta=O(\varepsilon^2)$, while $\theta$ has order $\varepsilon$. Multiply the low-side tail rows by $1+s\varepsilon$ before choosing the transfers. The leading ratio is $F(v)=2\operatorname{tr}[(X-vY)^2]/[\operatorname{tr}(X+vY)]^2$, where $v=(1+s\varepsilon)^2$ and $F'(1)<0$. The full ratio extends analytically in $\varepsilon,v$, so sufficiently large fixed $s$ approaches $\kappa_*$ from below. Inverting $\theta=\eta$ gives the construction at equality.
 
 Below the threshold every alternative therefore differs from $m_0$ by at least a fixed positive multiple of $\eta$, and the rank-two family on the exact boundary achieves that order. At and above the threshold the smallest separation is $\Theta(\eta^2)$. Empirical frequencies give the upper bounds. Each null mass is positive, so one-draw relative entropy for the matching families is $O(\delta^2)$ and binary testing gives the lower bounds. For raw quantum copies, the two-copy swap measurement suffices. The exact-boundary mixture contains the original null pure state with weight $1-\eta$, giving the copy lower bound. [Full proof of the critical tolerance](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439187029)
+
+For a bound uniform in the moving coefficient, take the orthogonal complement of a leading eigenvector of the physical frame $H$. Its tail trace is exactly $\theta\operatorname{tr}H$, so each normalized frame has tail trace $O(\theta)$. Divide the high-side tail columns by $\sqrt\theta$ and project on the right onto $(\sqrt p)^\perp$. Both limiting tail-column matrices above now have finite error $O(e)$, where $e=\sqrt{\delta/\theta}+\theta$. Indeed, the top-to-tail residual is $O(\sqrt\delta)$ and all low-side top entries are bounded away from zero. The collision probability gives $\sum p_i^2=7/12+O(\delta+\theta)$. The largest and second-largest entries are bounded away from zero and separated from each other. Transferring $O(\delta+\theta)$ between them restores the exact squared sum and changes the compression and its objective by the same order. Substitution in the matrix Cauchy bound gives $(1-c)/\theta^2\ge\kappa_*-O(e)$. Since $\delta\ge c_0\theta^2$, the tolerance promise gives $\delta\ge c_1\eta g^2$.
+
+Conversely, multiply the low-side tail rows of the four-dimensional construction by $\sqrt v$. Since $F'(1)<0$, the implicit function theorem simultaneously gives $\theta=\eta$ and $(1-c)/\theta^2=\kappa_*-g$, with $\varepsilon=O(\eta)$ and $v-1=O(\eta+g)$ uniformly for small $g\ge0$. The top-to-tail residual is $O(\sqrt\varepsilon(|v-1|+\varepsilon))$ and the other blocks are $O(\varepsilon)$. The resulting six masses thus differ from the null by at most $O(\eta^2+\eta g^2)$. Use the exact-boundary rank-two family for $g$ bounded away from zero and the critical state for $\kappa\ge\kappa_*$. [Full proof of the transition window](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439298781)
 :::
 
 ### Multiplying invertible corner words

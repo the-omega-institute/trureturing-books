@@ -138,6 +138,12 @@ $$
 \kappa_* = \frac{2}{1+R(d(b))^2+R(2b\,d(a)+a\,d(b))^2}=0.365811874584274\ldots .
 $$
 若可直接测量独立量子副本，则每个固定 $\kappa$ 的副本数都为 $\Theta(\eta^{-1}\log(1/\xi))$。
+
+系数也可随 $\eta$ 变化。令 $g=\max(0,\kappa_*-\kappa)$。所有备择中，六个读数与 $m_0$ 的最小最大范数距离为 $\Theta(\eta^2+\eta g^2)$，其中常数可对所有 $\kappa\ge0$ 统一选取。因此所需独立观测次数为
+$$
+\Theta\!\left(\frac{\log(1/\xi)}{\eta^2(\eta+g^2)^2}\right).
+$$
+过渡窗口在系数 $\kappa$ 上宽 $\sqrt{\eta}$。例如 $\kappa=\kappa_*-\eta^{1/4}$ 时，所需次数为 $\Theta(\eta^{-3}\log(1/\xi))$。
 :::
 
 ::: {.proof #pf-klein64-critical-coarse-tolerance}
@@ -154,6 +160,10 @@ $$
 为在临界值实现最难区分的备择，取这个 $p$ 及取等的 $W$。两侧首行取 $\sqrt p,\sqrt q$，余行分别取 $\sqrt\varepsilon W$ 与 $\sqrt\varepsilon W\operatorname{diag}(\sqrt{p_i}/(2\sqrt{q_i}))$。在各侧两个不等的正坐标间转移 $O(\varepsilon)$ 布居，重新把 $W$ 投影到 $(\sqrt p)^\perp$。由隐函数定理可使 $\alpha,\beta$ 保持原值，两个转移量在零点的雅可比对角且可逆。首行与余行正交，居中误差的一阶振幅相消，所以 $D=O(\varepsilon^2)$、$1-c=O(\varepsilon^2)$、$\delta=O(\varepsilon^2)$，而 $\theta$ 与 $\varepsilon$ 同阶。再将低侧余行乘 $1+s\varepsilon$。第一项比值由 $F(v)=2\operatorname{tr}[(X-vY)^2]/[\operatorname{tr}(X+vY)]^2$ 给出，$v=(1+s\varepsilon)^2$，且 $F'(1)<0$。比值对 $\varepsilon,v$ 解析，故足够大的固定 $s$ 使它从小于 $\kappa_*$ 的一侧逼近。反解 $\theta=\eta$ 得到包含等号的构造。
 
 因此低于临界值时所有备择的 $\delta$ 至少为 $\eta$ 的一个固定正倍数，精确粗边界上的秩二族达到同阶。达到或超过临界值时，最小分离为 $\Theta(\eta^2)$。对六种标签用经验频率检验给出上界。因 $m_0$ 每项均为正，所构造备择的单次相对熵为 $O(\delta^2)$，二元检验给出匹配下界。原始量子副本可用两副本交换测量，精确粗边界上的混合态含权重 $1-\eta$ 的原假设纯态，给出副本下界。[临界容差的完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439187029)
+
+为使估计对移动的 $\kappa$ 一致，沿物理态的首特征向量取正交补。物理尾迹恰为 $\theta\operatorname{tr}H$，两组归一化帧的尾迹均为 $O(\theta)$。将高侧尾列除以 $\sqrt\theta$ 再向 $(\sqrt p)^\perp$ 投影，上述两组极限矩阵的有限误差为 $O(e)$，其中 $e=\sqrt{\delta/\theta}+\theta$。这是因为首行与尾行之间的残差范数为 $O(\sqrt\delta)$，而低侧各列首分量有统一正下界。此时 $\sum p_i^2=7/12+O(\delta+\theta)$。最大布居与次大布居有一致的正间距，两者也都远离零，故可在两者间移动 $O(\delta+\theta)$ 的质量恢复精确平方和。压缩矩阵及其目标函数的改变量同阶。代回矩阵柯西不等式，得到 $(1-c)/\theta^2\ge\kappa_*-O(e)$。结合 $\delta\ge c_0\theta^2$ 和容差条件，推出 $\delta\ge c_1\eta g^2$。
+
+反向在四维构造中将低侧尾行乘以 $\sqrt v$。因 $F'(1)<0$，隐函数定理可同时实现 $\theta=\eta$ 和 $(1-c)/\theta^2=\kappa_*-g$，且 $\varepsilon=O(\eta)$、$v-1=O(\eta+g)$，对零附近的 $g\ge0$ 一致。首行与尾行之间的残差为 $O(\sqrt\varepsilon(|v-1|+\varepsilon))$，其余块为 $O(\varepsilon)$，故六个质量的偏差至多为 $O(\eta^2+\eta g^2)$。对远离零的 $g$ 可用精确粗边界上的秩二族。对 $\kappa\ge\kappa_*$ 可直接使用临界态。[过渡窗口的完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439298781)
 :::
 
 ### 逐级角标的可逆乘法
