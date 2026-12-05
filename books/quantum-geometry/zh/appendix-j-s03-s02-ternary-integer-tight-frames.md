@@ -299,12 +299,12 @@ $$\ell^\mathsf TK\ell=0,\qquad h^2=-\ell^\mathsf TH\operatorname{adj}(K)H\ell.$$
 
 实可行弧上的有理锚可以很稠密。要求三条余线同时给出有理读数，还会限制承载七条线的度量，甚至排除整条弧。
 
-::: {.proposition #prop-seven-slot-four-cycle-metric title="四环有理表的唯一度量与四个候选分支" status="written-proof" proof="pf-seven-slot-four-cycle-metric" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7435271438, 7435278973, 7435368764, 7435452228, 7435646546 and 7435727531" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-four-cycle-metric title="四环有理表的唯一度量与四个候选分支" status="written-proof" proof="pf-seven-slot-four-cycle-metric" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7435271438, 7435278973, 7435368764, 7435452228, 7435646546, 7435727531 and 7435903773" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 在上述 $7884$ 四环和保留率 $97/195$ 下，若全表有理，七条射影线的共同有理度量相似于 $\langle1,7,7\rangle$。设 $1j$ 及其对边是两条缺边。按标号排列交叉块并取前三项的原号，则第四项也必为原号。二十四个比例与符号分支中，只余四个候选。
 $$
 (j,r)=(2,1),\ (3,1),\ (4,1),\ (3,773/507).
 $$
-前三支在可行实弧上都有稠密的有理锚。第四支有可行有理锚当且仅当其椭圆基的秩为四。按上式顺序，所有候选锚均来自 $z^2=g/d$ 的有理点，其中 $g$ 是残差行列式，四组平方自由扭转 $d$ 的个数依次至多为 $128,2,4,40$。这些亏格五曲线合计至多 $174$ 条。若第四支的秩小于四，上界降至 $134$ 条。即便找到曲线上的有理点，仍须检验该锚的三条余线能否有理补全。
+前三支在可行实弧上都有稠密的有理锚。第四支有可行有理锚当且仅当其椭圆基的秩为四。按上式顺序，所有候选锚均来自 $z^2=g/d$ 的有理点，其中 $g$ 是残差行列式，平方类筛给出的四组清单依次含有 $128,2,4,40$ 条亏格五曲线。其中恰有 $96,2,4,36$ 条在实数域和每个 $p$ 进域均有点。可能的锚因此落在这 $138$ 条曲线的有理点像中。若第四支的秩小于四，只须保留前 $102$ 条。即便找到曲线上的有理点，仍须检验该锚的三条余线能否有理补全。
 :::
 
 ::: {.proof #pf-seven-slot-four-cycle-metric}
@@ -317,6 +317,8 @@ $$
 原比例中还可明确写出一支所需的亏格五曲线。取缺边 $13,24$，记 $g$ 为残差行列式。两轴的主子式和七处的单位块迫 $b=219$，且 $[g]$ 只余 $219$ 或 $219\cdot175146367001$。具体地，Clifford 符号先给 $b=219,80439$。二者的七进赋值均偶，单位块因而是一维。七条线的范数全是七进平方，故 $[g]=[b]$ 于 $\mathbf Q_7$。再用主子式结果式与局部平方条件，第二个 $b$ 在素数 $367$ 的条件下被排除，第一个只余上述两个行列式类。于是所有可能的锚都投影自 $z^2=g/219$ 或 $z^2=g/(219\cdot175146367001)$ 的有理点。[两条亏格五曲线与可重放证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435452228)
 
 在其余三支，同样用残差行列式的奇赋值条件限制 $d$ 的素支撑，再同步检验 $dg$ 和四个锚主子式的局部平方类。两个原比例分支分别留下至多 $128$ 和 $4$ 个扭转。非原比例的两个 $b$ 各余 $16,28$ 个 $d$，其中四个重合，故并集至多四十个。每个二覆盖在椭圆基上恰有八个简单分歧点，Riemann–Hurwitz 公式给亏格五。[四支的显式扭转清单与重放](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435727531)
+
+怎样判断清单中的曲线能否在每个完备化上取点？第一支有三十二条曲线的 $d$ 与 $17$ 同属一个十七进平方类，第四支有四条的 $d$ 与 $6$ 同属一个二进平方类。在两条缺边的四个射影坐标图上同步检验锚方程与 $dg$ 为平方，前者在模 $17^3$ 时全部消失，后者在模 $2^{11}$ 时全部消失。其余曲线在每个完备化都有点。对充分大的素数，用 $g$ 沿缺边投影的范数多项式排除几何函数域中的平方，将二覆盖正规化为亏格至多五的曲线。Hasse–Weil 界给出避开零点和极点的光滑剩余点，可提升到 $\mathbf Q_p$。其余素数及 $d$ 的素因子则逐个平方类给出可提升的点。[两处障碍与其余所有地方的存在证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435903773)
 
 以缺边 $12,34$、原比例、交叉块右下项翻号为例。这支本有稠密的可行有理锚。直接用残差行列式和两个缺边方向的三阶主子式作平方类下降，至多得到 $112$ 组三元组。素数 $2,3,13,19$ 上的射影同余依次排除 $74,32,3,3$ 组，独立地排除了整条弧上的全有理补全。[四张射影图上的同余证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435271438)
 :::
