@@ -298,6 +298,38 @@ $$
 当 $w=o(\epsilon)$ 时，从最优协议中取一个收敛子列。先验、四个二可分参考态与四组读出器均在紧集上。对保有正权的制备标签，每个串错符号的权重为 $p_a\epsilon/3$，故极限中每个制备与读出器的组合都无误报。上段按秩一情形重配读出器的论证再次给出 $4/397$。另一种极限中，选取均匀的对跖轴，旋转同一枚六加二参考态，并按接收轴给两个极点输出重新命名。轴收到正确时，最坏顶点正确率贡献 $(1-\epsilon)5/369$。轴串错时，所有已报告的极点都属于另一轴，平均误报率为 $\epsilon\,5/369$。完美标签的读出器可以模拟此信道；由紧性，其在 $w\downarrow0$ 时的最优值趋于零误报最优值 $5/369$。这给出第二个极限。[两比特制备](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435339439) · [两种极限](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435460162)
 :::
 
+::: {.theorem #thm-klein64-noisy-tag-threshold title="保留最优共享标签成功率的精确噪声阈值" status="written-proof" proof="pf-klein64-noisy-tag-threshold" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Sharp noise threshold for the optimal shared-label success" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+对称四符号信道以概率 $\epsilon$ 将独立制备的轴标签替换为另外三个标签中均匀抽取的一个。在七份信号、八个二分可分参考端口的模型中，令 $\epsilon,w\downarrow0$，$w/\epsilon\to\kappa$。最优最差顶点正确率的极限等于 $5/369$ 的充要条件是 $\kappa\ge25/13284$。给四条几何轴分配两两不交的物理端口对可达到该阈值。在有限的 $\epsilon$ 下，这个方案给出
+$$
+C_i=(1-\epsilon)\frac5{369}+\epsilon\frac5{13284}\quad\text{对每个 }i,\qquad
+W=\epsilon\frac{25}{13284}.
+$$
+:::
+
+::: {.proof #pf-klein64-noisy-tag-threshold}
+以 $D$ 表示收到所发标签，$X$ 表示均匀收到另一个标签。每个概率都是这两个条件概率按权重 $1-\epsilon,\epsilon$ 的混合。对有限 $\kappa$，由制备和读出器的联合紧性，极限目标为 $\max\{\min_i C_{D,i}: W_D=0,\ W_X\le\kappa\}$。最优方案的每个极限均满足这些约束。反过来，任一可行方案都给出对应的极限；若 $\kappa>0$，以比例 $\min(1,w/(\epsilon\kappa))$ 保留报告即可。$\kappa=0$ 时用前述全支撑论证。因此只须在完美标签的最优方案中求最小 $W_X$。[紧性与两种极限](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435460162)
+
+任一这样的最优方案都让四个标签均匀选择四条不同的几何轴。每个纯制备成分将两极置于物理端口对 $A=\{i,j\}$ 上，其最高自旋概率为 $3/4$，互补块为一。这两个权重由两项次自旋预算和头部预算取等给出，头部与次自旋的交叉项再迫使两极各取报告权重 $1/14$。在自旋三的零均值端口坐标中，令 $b_A=(\mathbf1_A-\mathbf1/4)/\sqrt{3/2}$、$e_A=(e_i-e_j)/\sqrt2$；$\mu$ 为自旋四重数向量。将三个已用路径坐标分别除以对应的制备振幅，得到两个正交归一的报告向量
+$$
+c_{A,\pm}=\sqrt{3/8}\,\mu+b_A/\sqrt8\ \pm e^{i\theta_A}e_A/\sqrt2 .
+$$
+压缩后的报告效应是这两个向量的投影。正压缩算子若在单位向量 $c$ 上期望为一，必固定 $c$ 并支配 $cc^*$。因此匹配读出器必须含有这两个投影，即使其制备还有未公开的随机性。对给定纯参考态只使用这两个投影，可使错收标签时的误报最小。[取等条件与自旋预算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435273905)
+
+真实物理端口对记为 $A$，收到的标签使用端口对 $M$。简记 $bb=\langle b_A,b_M\rangle$、$be=\langle b_A,e_M\rangle$、$eb=\langle e_A,b_M\rangle$、$ee=\langle e_A,e_M\rangle$。将真实两极的单位互易映射记为 $X_\pm=h_\pm\otimes s_\pm$，选取一致的八次式相位。置 $X_0=(X_++X_-)/2$、$D_0=(X_+-X_-)/2$、$K=\Pi_4X_0$、$B=X_0-K$。将必有的报告向量投影到三个已用坐标，所得映射乘以 $\sqrt{14}$ 为
+$$
+K+B(bb\pm2e^{i\theta_M}be)+D_0(e^{-i\theta_A}eb/2\pm e^{i(\theta_M-\theta_A)}ee).
+$$
+在真实的两个极点输入上，$K=X_0/4$、$B=3X_0/4$、$D_0=\pm X_0$，且 $\|X_0\|^2=g/4$、$g=280/369$。真实两极与所收标签两极的四种组合全属误报。对两组符号分别求和消去所有相位项，得到按先验加权的误报贡献 $g[(1+3bb)^2/16+9be^2/4+eb^2/4+ee^2]/112$。
+
+| 共有物理端口数 | $bb$ | $be^2=eb^2$ | $ee^2$ | 真实两极的误报贡献 |
+|---:|---:|---:|---:|---:|
+| 2 | $1$ | $0$ | $1$ | $5/369$ |
+| 1 | $1/3$ | $1/3$ | $1/4$ | $10/1107$ |
+| 0 | $-1/3$ | $0$ | $0$ | $0$ |
+
+两对端口不交时，两个报告的映射均为 $(4K-X_0)/(3\sqrt{14})$。在真实轴坐标中令 $S_+=(2\sqrt2 x^6y-7x^3y^4-2\sqrt2 y^7)/27$、$S_-=xS_+/y$、$O=xS_+$、$\sigma=41/2835$。此时 $X_0=(S_+,S_-)/(2\sqrt\sigma)$、$K=(\partial_xO,\partial_yO)/(8\sqrt\sigma)$。在各自旋态 $(u,v)$ 的对偶坐标 $(-v,u)$ 求值，映射的范数平方在两极为零，在其余六个顶点各为 $5/3321$。两个报告与六个输入组成十二个非零事件，其中两个正确、十个错误。按均匀先验加权，得到 $C_X=5/13284$、$W_X=25/13284$。表中两个正的极点下界均超过这个 $W_X$。对未公开的纯成分取平均仍保持下界。将四条轴配给不交的物理端口对，就能在每一对不同标签上达到下界，并使所有顶点的正确率相等。$0<\kappa<25/13284$ 时的精确曲线仍待求解。[精确阈值与多项式求值](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435604763)
+:::
+
 
 ## 允许任意旋转不变探测器时，误报能降到多少？
 
