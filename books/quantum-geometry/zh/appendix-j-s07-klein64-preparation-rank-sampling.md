@@ -347,7 +347,7 @@ $$
 
 矩阵条目的最小共同分母也给相干条目定了整数尺度。固定保留率后，可以问哪些相干整数能在某个矩阵高度上出现。
 
-::: {.theorem #thm-ch39-klein64-coherence-numerator title="两坐标纯制备的相干整数" status="written-proof" proof="pf-ch39-klein64-coherence-numerator" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/2a252722ff677356e17167e3e37e23832239c72e" source="Coherence and first matrix height at retention p/q, Exact entries and Local congruences" request="https://github.com/the-omega-institute/trureturing-requests/issues/1600"}
+::: {.theorem #thm-ch39-klein64-coherence-numerator title="两坐标纯制备的相干整数" status="written-proof" proof="pf-ch39-klein64-coherence-numerator" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/2a252722ff677356e17167e3e37e23832239c72e" source="Coherence and first matrix height at retention p/q, Exact entries and Local congruences" request="https://github.com/the-omega-institute/trureturing-requests/issues/1608"}
 固定既约保留率 $m=p/q\in(0,1]$。令 $B$ 为 $p$ 中素数 $2$ 及所有模 $4$ 余 $3$ 的素数的完整幂次之积，空积为 $1$。给定整数 $k\ge0$，存在每层用两个有理坐标纯制备的输出 $(X,Z)$，其原 $8\times8$ 矩阵的最小条目分母 $M$ 满足 $k=|MX|/8$，当且仅当 $B\mid k$。开椭圆和闭椭圆中的判据相同。特别地，$k=0$ 总能实现，最小的正相干整数为 $B$。
 :::
 
