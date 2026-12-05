@@ -367,6 +367,18 @@ $$
 
 沿球面闭路展平后，八个象限的坐标可能被重排。若要求密度帧在这些重标号下保持相同，几何读者还能分辨哪些地址？把八个振幅标签取为三个坐标的符号。标架群置换坐标并翻转偶数个符号，所以符号乘积为正的四个标签是一组。用对顶映射为另外四个配上相同的四面体顶点编号。这时每个标架变换对两组施加同一个 $S_4$ 置换。[球面展开与标架群](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425087033)
 
+::: {.theorem #thm-klein64-cube-antipode title="立方体八条射线的翻面代价" status="written-proof" proof="pf-klein64-cube-antipode" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Copy cost of reversing the cube rays" request="https://github.com/the-omega-institute/trureturing-requests/issues/1523"}
+把正四面体四个顶点及其对跖点视为 Bloch 球上的八个纯量子比特态。给定其中一个未知态的 $N$ 份相同副本，若完全正、迹不增的成功分支必须精确输出它的对跖态，则最优最坏情形成功率在 $1\le N\le3$ 时为零，在 $N=4$ 时为 $2/3$，在 $N\ge5$ 时为一。对这八个态实现八分体展图的任意指定反向的球面完整群元素，成功率相同。
+:::
+
+::: {.proof #pf-klein64-cube-antipode}
+旋转坐标，可将八个自旋向量写成 $(1,z)/\sqrt{1+|z|^2}$，其中 $z=ri^j$、$j=0,1,2,3$，两条纬圈的 $u=r^2$ 分别为 $2\pm\sqrt3$。对称张量空间上，每个 Kraus 算子的两行给出次数至多为 $N$ 的多项式 $(P,Q)$，在未归一化输入上取值。目标为纯态，故每一项都须满足 $uQ+zP=0$。在每条纬圈上模 $z^4-u^2$ 比较系数。若 $N\le3$，得 $q_0+up_3=0$ 和 $uq_j+p_{j-1}=0$（$1\le j\le3$）。两个不同的 $u$ 迫使系数全零。若 $N=4$，常数和一次项分别给出 $q_0+up_3+u^2q_4=0$ 与 $p_0+uq_1+u^2p_4=0$，其余两项同前。两纬圈满足 $u^2-4u+1=0$，所以解空间恰由 $A=(1+z^4,-4z)$ 和 $B=(-4z^3,1+z^4)$ 张成。
+
+在四份输入的归一化 Dicke 基底 $|j\rangle$ 中，未归一化自旋态的第 $j$ 个坐标为 $\sqrt{\binom4j}z^j$。相应的两个算子 $K_A,K_B$ 只在 $S=\operatorname{span}\{(|0\rangle+|4\rangle)/\sqrt2,|1\rangle,|3\rangle\}$ 上作用，且 $K_A^*K_A+K_B^*K_B=4P_S$。任何精确分支的成功效应至多为 $P_S$，两个算子分别除以二即达上界。每个输入在 $S$ 上的投影概率均为 $[(1+u^2)^2/2+4u+4u^3]/(1+u)^4=2/3$。
+
+五份输入时，取多项式对 $K=(A,zB,B,zA)$。在这些算子上用正半定系数矩阵 $C$ 构造分支 $\sum_{ab}C_{ab}K_a(\cdot)K_b^*$。$8C$ 的对角为 $(3,3,5,5)$，仅首两个指标间的两个非对角元为二，其余非对角元为零。以单项式系数计算成功效应，六个对角元为 $1,5,10,10,5,1$；仅有的候选交叉项 $(0,4),(1,5)$ 及其反向的系数均为 $(3+5-4\cdot2)/8=0$。除去归一化 Dicke 基底的二项式因子后，效应就是恒等。所有非零 Kraus 输出都位于指定对跖射线上，所以成功率为一。可把对称空间的正交补送往一个固定态，以延拓到全输入空间；多余副本可以丢弃。最后，反向球面等距 $g$ 是对跖映射与旋转 $-g$ 的复合，后者由单比特幺正实现。[四份副本的最优界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428398648) · [五份副本的信道](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428422758)
+:::
+
 ::: {.proposition #prop-klein64-octant-invariant-frames title="标架重标号下的十二个闭合帧" status="written-proof" proof="pf-klein64-octant-invariant-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7425268036" request="https://github.com/the-omega-institute/trureturing-requests/issues/1491"}
 在这两组各四个带标号的槽上，取实对称、迹为一的半正定密度矩阵。要求它在上述同时置换下不变。将非对角项乘以 $c$，再将矩阵平方并除以平方的迹，这一拍封闭在五维状态空间中。保留率 $c=1/2$ 时恰有十二个闭合帧，矩阵元全部有理。
 :::
