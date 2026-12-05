@@ -122,6 +122,34 @@ The nonzero left side has even valuation at each odd prime $p\equiv2\pmod3$, sin
 | $773/507$ | 5 | 773 | 773 | 773 | 41 | 773 |
 :::
 
+An orthogonal pair marks two perpendicular directions in a plane. With three such pairs, the remaining slot $s$ fixes the relative positions of the planes. Each pair can still rotate inside its own plane.
+
+::: {.proposition #prop-seven-slot-orthogonal-pairs title="Rational readings and denominators for three orthogonal pairs" status="written-proof" proof="pf-seven-slot-orthogonal-pairs" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7434368075 and 7434389425" request="https://github.com/the-omega-institute/trureturing-requests/issues/1579"}
+Prescribe three disjoint orthogonal pairs in a seven-slot real unit tight frame in three dimensions. Order each pair and choose a cyclic orientation. The squared Gram table is rational exactly when one ray of each pair has one of the three independent parameters $(u:v)\in\mathbf P^1(\mathbf Q)$ below. Its partner has parameter $(-v:15u)$. Write $N(u,v)=v^2+15u^2$. The squared overlap with the singleton is $4v^2/(9N(u,v))$. For rays with parameters $(u:v),(t:w)$ in cyclically successive planes, the squared overlap is
+
+$$
+\frac{(vw+15uw-15vt-45ut)^2}{36N(u,v)N(t,w)}.
+$$
+
+Across this family the primes occurring in the reduced denominators of squared Gram entries are precisely $3$ and the primes splitting in $\mathbf Q(\sqrt{-15})$. The largest exponent at $3$ is two, and each split prime occurs to unbounded exponent. Every labeled real table has exactly $64$ real Gram preimages in a single orbit under column sign changes. For a rational table, let $N_i=N(u_i,v_i)$. The entries of each preimage generate exactly $\mathbf Q(\sqrt{15},\sqrt{N_1},\sqrt{N_2},\sqrt{N_3})$. Degrees $2,4,8,16$ each occur densely in the real family for the prescribed pairing. At all four spectral ratios, each of the six designated addresses must change its original reading.
+:::
+
+::: {.proof #pf-seven-slot-orthogonal-pairs}
+Let the columns of $M$ be the unit normals $n_j$ to the three planes. The projectors of a pair sum to $I-n_jn_j^t$, so tightness gives $MM^t=2I/3+ss^t$. Hence $M^tM=2I/3+zz^t$ for a unit vector $z$. Its diagonal entries equal one, giving $z_j^2=1/3$. Choose signs for the normals and $s$. Then $Mz=\sqrt{5/3}\,s$ gives $n_j\cdot s=\sqrt5/3$, and distinct normals have inner product $1/3$. Write
+
+$$
+n_j=(\sqrt5\,s+2h_j)/3,\qquad e_j=(2s-\sqrt5\,h_j)/3,\qquad f_j=s\times h_j,
+$$
+
+where the unit vectors $h_j$ in $s^\perp$ make angles of $120^\circ$. For a unit vector $U=c e_j+b f_j$ in its plane, the singleton reading gives $4c^2/9$. The two squared overlaps with another pair sum to $1-(U\cdot n_k)^2$, where $U\cdot n_k=(\sqrt5 c\pm\sqrt3 b)/3$. The squared table thus determines $c^2,b^2,\sqrt{15}\,cb$. When these numbers are rational and $c\ne0$, so is $b/(\sqrt{15}c)$. Up to a common sign, $(c,b)=(v,\sqrt{15}u)/\sqrt{N(u,v)}$, with $(1:0)$ giving $c=0$. Taking inner products gives the displayed formula in the cyclic orientation with $f_j\cdot e_{j+1}=\sqrt{15}/6$. Any three rational parameters therefore give a rational squared table.
+
+Take coprime integer coordinates. At each inert prime $p$, the nonsquare $-15$ modulo $p$ makes $N$ a unit. At $p=3,5$ its valuation is either zero or one, with one occurring exactly when $p\mid v$. If $p\mid v$ or $p\mid w$, the bilinear numerator between the pairs is divisible by $p$. Its square cancels the contributions of both norms, and $v^2$ cancels the norm in the singleton reading. The parameter $(0:1)$ attains the exponent two with singleton reading $4/9$. For a split prime, take $u=1$ and let integers $v$ approach $\sqrt{-15}$ in $\mathbf Q_p$. The resulting singleton readings have unbounded denominator exponent. This includes $p=2$ since $-15\equiv1\pmod8$. Finally $(-15)^{36}\equiv-1\pmod{73}$, whereas each $g_i$ has exactly one factor of $73$ in its denominator and every ratio $r$ is a unit there. Thus $rg_i^2$ has valuation $-2$ at a prime where all squared Gram entries are integral. [Parametrization and denominator proof for three orthogonal pairs](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7434368075)
+
+Every preimage retains the prescribed three zero edges, so a common orthogonal transformation puts its planes in the same standard position. The singleton reading and the sum from another pair recover $c^2,b^2$ and the signed product $cb$, hence the two-dimensional projector for each labeled ray. Only column signs are free. The graph of nonzero inner products is connected, since a proper component of size $m$ would give a block of the projection $3G/7$ with nonintegral rank $3m/7$ by its trace. The sign orbit therefore contains $2^7/2=64$ Gram matrices.
+
+If some $cb\ne0$, the two singleton overlaps of that pair multiply to $\pm4cb/9$, a nonzero rational multiple of $\sqrt{15}$. Otherwise the rays are the $e_i,f_i$ and a cross-plane overlap equals $\pm\sqrt{15}/6$. The singleton overlap $\pm2v_i/(3\sqrt{N_i})$ now recovers $\sqrt{N_i}$ whenever $v_i\ne0$. For $v_i=0$ we already have $\sqrt{N_i}=|u_i|\sqrt{15}$. Conversely all the overlaps lie in the stated field, since the partner has norm $15N_i$. Thus the zero-edge graph of any rational seven-slot rank-three constant-diagonal projection has matching number at most two. Taking $u=1$ and $v=1,2,4,8$ gives norms $16,19,31,79$, with $15,19,31,79$ independent modulo squares. For any of these norm classes $d$, the conic $v^2+15u^2=dz^2$ has a rational point. Rational lines through it supply parameter directions dense in the real projective line. Choosing the three classes independently gives density for each of the four degrees. [Real Gram preimages and their fields](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7434389425)
+:::
+
 Now allow arbitrary tight frames. Any five of the six targets extend to a fixed-state table at each place, and the minimum number of irrational probabilities in a real table can also be determined exactly.
 
 ::: {.proposition #prop-klein64-partial-address-hasse title="A local–global obstruction from five address readings" status="written-proof" proof="pf-klein64-partial-address-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430429070" request="https://github.com/the-omega-institute/trureturing-requests/issues/1533"}
