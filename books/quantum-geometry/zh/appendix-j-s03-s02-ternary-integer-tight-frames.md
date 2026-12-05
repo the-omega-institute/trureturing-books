@@ -441,8 +441,19 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 
 回到谱隙 $7/45$ 的七槽分支，固定原四列与第八个空槽。十五条可变边分成三组。每条待补方向负责它到四锚的四条边，以及另外两条待补方向之间的一条边。
 
-::: {.proposition #prop-seven-slot-irrational-counts title="固定四列时无理读数的全部可能个数" status="written-proof" proof="pf-seven-slot-irrational-counts" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430298659. Issue 7798, comment 7438790549" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
-整张表的无理有向读数个数恰可取 $20,24,26,28,30$。恰有 $20$ 个当且仅当某条待补射影直线有理。$24$ 个与 $28$ 个的表分别在实表族中稠密。若取第一锚和第五列的单位内积平方为 $1/8$，恰有八张共轭实表。每张的 $64$ 个有向读数按次数 $1,4,8$ 分别有 $36,8,20$ 个。相应固定态的系数按次数 $1,2,8,16$ 分别有 $34,2,8,20$ 个，共同生成全实三十二次域。其十二个子域中，唯一二次域为 $\mathbf Q(\sqrt2)$。
+::: {.proposition #prop-seven-slot-irrational-counts title="固定四列时无理读数的全部可能个数" status="written-proof" proof="pf-seven-slot-irrational-counts" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430298659. Issue 7798, comments 7438790549 and 7439060249" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
+整张表的无理有向读数个数恰可取 $20,24,26,28,30$。恰有 $20$ 个当且仅当某条待补射影直线有理。$24$ 个与 $28$ 个的表分别在实表族中稠密。
+
+固定锚 $i$ 对第五列的平方读数 $r$，表的个数只在两个正临界值 $a<b$ 及零值处改变。表中 $A,B$ 表示 $10^5a,10^5b$ 的整数部分。
+
+| 锚 $i$ | $A$ | $B$ | $r=0$ | $0<r<a$ | $r=a$ | $a<r<b$ | $r=b$ | $r>b$ |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 28543 | 85930 | 4 | 8 | 6 | 4 | 2 | 0 |
+| 2 | 20598 | 80883 | 4 | 8 | 6 | 4 | 2 | 0 |
+| 3 | 4022 | 23431 | 0 | 0 | 2 | 4 | 2 | 0 |
+| 4 | 57854 | 99983 | 4 | 8 | 6 | 4 | 2 | 0 |
+
+若取第一锚和第五列的单位内积平方为 $1/8$，恰有八张共轭实表。每张的 $64$ 个有向读数按次数 $1,4,8$ 分别有 $36,8,20$ 个。相应固定态的系数按次数 $1,2,8,16$ 分别有 $34,2,8,20$ 个，共同生成全实三十二次域。其十二个子域中，唯一二次域为 $\mathbf Q(\sqrt2)$。
 :::
 
 ::: {.proof #pf-seven-slot-irrational-counts}
@@ -451,6 +462,8 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 在二覆盖 $W\to E_0$ 下，一个像点有理恰好使三根待补线之间的三个平方内积同时有理。二下降中代表有理点模二非零类的四次多项式没有实根，故其二覆盖在原点之上没有实点。相应有理点位于 $2E_0(\mathbf R)$ 以外，秩一于是给出两个实分量中的稠密性。此覆盖实局部可逆，提升后的每组恰有一条有理边，实现 $24$。要实现 $28$，取一条锚边的八次函数 $f$。其余函数均不属于 $\mathbf Q(f)$。同组由上述结式排除，异组若仅差分式线性换元，则两组的换线对合之积为保 $f$ 的三循环，与次数八矛盾。Hilbert 不可约定理与实弱逼近给出稠密的有理 $f$ 值，其纤维为单个八次闭点。避开有限个例外后，其余每个函数在该纤维上的值不全相同，由共轭传递性均无有理值。上面的固定二次域构造实现 $30$。[两个稠密族的证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430298659)
 
 第一补线的圆锥可用有理参数表示。令第一锚的平方读数为 $1/8$，便得到一个有四个单实根的四次式；在每个根上，另两线的判别式都为正。模 $7,11$ 的分解型为 $1+3,4$，模 $397$ 有四个一次根且只有一个判别式为非平方，故有序方向的正规闭包群为 $C_2^4\rtimes S_4$。归一化时，第一列的范数平方类为 $2$，三列的行列式可固定为 $169/11$。模 $641$，四组归一化符号中独立两两换号的核含有一个重量为三的向量，其置换张成四维；模 $3389$ 又给出共同的 $\sqrt2$ 换号。固定态域的正规闭包群因此为 $C_4^4\rtimes(S_4\times C_2)$，最后一因子同时使四个循环坐标取逆。稳定一个第一方向得到四次域，在它之上三十二次域是八阶二面体扩张。按群稳定的分块求出全部十二个子域，逐条计算内积平方及其换号便给出地址次数。[根的隔离、子域格与完整概率表](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7438790549)
+
+对原四锚，方向判别式在整个实圆锥上严格为正，故每个第一方向都给两种实排序。将锥有理参数化后，单个读数写成 $L(t)^2/N(t)$，其中 $L$ 为二次式，范数 $N$ 为正四次式。将 $2L'N-LN'$ 与 $L^2-rN$ 消去 $t$，所得四次式只有上表列出的两个单实根。Sturm 计数给出各开区间的表数。正临界值处只有一个简单折点，表数取两侧的平均。零值处直接数 $L$ 的实根。[临界值的有理隔离与各区间的实纤维](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7439060249)
 :::
 
 若要用一个参数同时描述各条曲线，把 $x,y,z$ 乘以 $S/C$，两条方程右端便都成为 $t=S^3/C^2$。下面的次数指相对于函数域 $\mathbf Q(t)$ 的扩张次数。
