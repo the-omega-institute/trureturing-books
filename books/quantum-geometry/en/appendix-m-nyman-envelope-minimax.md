@@ -831,21 +831,21 @@ The actual moment error belongs to the new box, so the actual direction satisfie
 
 ## Thirty-one functions: coherent scalar errors also obstruct every center {#sec-appm-nyman-k31-minimax-obstruction}
 
-The thirty-function cubic-$\Phi_{24}$ enclosure controls every invertible cutoff, but adding a direction changes both the native Gram geometry and the reciprocal enclosure. Retain cubic $\Phi_{24}$, seventh-order $\Phi_{30}$, order-one-hundred-twenty-seven $\Phi_{29}$, every other inherited factor and both quadrature factors, comparing first-order, cubic and seventh-order $\Phi_{31}$ enclosures. Each precision increase strictly reduces the optimal worst squared error, but all three values remain above one even when all component errors must arise from a single measurable scalar error. This is a **manual derivation, not formalized in Lean**, giving no lower bound on actual moment error.
+The thirty-function cubic-$\Phi_{24}$ enclosure controls every invertible cutoff, but adding a direction changes both the native Gram geometry and the reciprocal enclosure. Retain cubic $\Phi_{24}$, seventh-order $\Phi_{30}$, order-one-hundred-twenty-seven $\Phi_{29}$, every other inherited factor and both quadrature factors, comparing first-order, cubic, seventh-order and fifteenth-order $\Phi_{31}$ enclosures. Each precision increase strictly reduces the optimal worst squared error, but all four values remain above one even when all component errors must arise from a single measurable scalar error. This is a **manual derivation, not formalized in Lean**, giving no lower bound on actual moment error.
 
 **The new direction and complete reconstruction.** For $0\le x\le1$, put
 
 $$
 \begin{aligned}
 f&=\Phi_{31}=P_{31}=\sum_{r=0}^{30}x^r,\quad z=1-f/31\in[0,30/31],\\
-h_r^-&=\frac1{31}\sum_{a=0}^{r}z^a,\quad h_r^+=h_r^-+z^{r+1},\quad r\in\{1,3,7\},\\
+h_r^-&=\frac1{31}\sum_{a=0}^{r}z^a,\quad h_r^+=h_r^-+z^{r+1},\quad r\in\{1,3,7,15\},\\
 fh_r^-&=1-z^{r+1},\quad fh_r^+-1=(f-1)z^{r+1}\ge0.
 \end{aligned}
 $$
 
-Thus $0<h_r^-\le1/f\le h_r^+$. Fix $r\in\{1,3,7\}$ throughout each argument below; unindexed enclosures, midpoints, error classes and centers belong to that precision. Multiply the preceding group's $\widetilde H^{\pm}$ by $h_r^{\pm}$ to obtain the new $H^{\pm}$, and set $S=S_{31}=S_{30}\Phi_{31}$ and $Q_k=R_kS/P_k$ for $2\le k\le31$. Every quotient remains polynomial. Since $P_4$ already contains $\Phi_2\Phi_4$, no factor is added twice; the signed $\Phi_{30}$ variable remains in $[-29/70,1/2]$. The degrees of $S,Q_k$ are $307,306$, and $S(1)=72201776446800$.
+Thus $0<h_r^-\le1/f\le h_r^+$. Fix $r\in\{1,3,7,15\}$ throughout each argument below; unindexed enclosures, midpoints, error classes and centers belong to that precision. Multiply the preceding group's $\widetilde H^{\pm}$ by $h_r^{\pm}$ to obtain the new $H^{\pm}$, and set $S=S_{31}=S_{30}\Phi_{31}$ and $Q_k=R_kS/P_k$ for $2\le k\le31$. Every quotient remains polynomial. Since $P_4$ already contains $\Phi_2\Phi_4$, no factor is added twice; the signed $\Phi_{30}$ variable remains in $[-29/70,1/2]$. The degrees of $S,Q_k$ are $307,306$, and $S(1)=72201776446800$.
 
-Use the preceding complete integral formulas and Jacobian $4t^3$ with the new $H^{\pm},Q$ to rebuild $L,U,D=(U-L)/2,m=(U+L)/2,b,\widehat q$. The first-order reciprocal products have degrees $6903,7210$, $D,m$ have degree $28855$, and component integrands degree at most $30082$; the cubic values are $6963,7270$, $29095$ and $30322$, respectively; the seventh-order values are $7083,7390$, $29575$ and $30802$. All three cases recompute all $60$ component moments, $307$ power moments and $307$ Bernstein masses. Adding the first-order direction changes all $29$ inherited midpoint coordinates; each increase from first-order to cubic and from cubic to seventh-order precision changes all $30$ midpoint coordinates. Specifically, put
+Use the preceding complete integral formulas and Jacobian $4t^3$ with the new $H^{\pm},Q$ to rebuild $L,U,D=(U-L)/2,m=(U+L)/2,b,\widehat q$. The first-order reciprocal products have degrees $6903,7210$, $D,m$ have degree $28855$, and component integrands degree at most $30082$; the cubic values are $6963,7270$, $29095$ and $30322$, respectively; the seventh-order values are $7083,7390$, $29575$ and $30802$; the fifteenth-order values are $7323,7630$, $30535$ and $31762$. All four cases recompute all $60$ component moments, $307$ power moments and $307$ Bernstein masses. Adding the first-order direction changes all $29$ inherited midpoint coordinates; each increase from first-order to cubic, from cubic to seventh-order and from seventh-order to fifteenth-order precision changes all $30$ midpoint coordinates. Specifically, put
 
 $$
 \begin{aligned}
@@ -873,13 +873,16 @@ h_3^--h_1^-&=z^2(1+z)/31\ge0,\\
 h_1^+-h_3^+&=z^2(1+z)(30/31-z)\ge0,\\
 B_4&=1+z+z^2+z^3,\\
 h_7^--h_3^-&=z^4B_4/31\ge0,\\
-h_3^+-h_7^+&=z^4B_4(30/31-z)\ge0.
+h_3^+-h_7^+&=z^4B_4(30/31-z)\ge0,\\
+B_8&=\sum_{a=0}^{7}z^a,\\
+h_{15}^--h_7^-&=z^8B_8/31\ge0,\\
+h_7^+-h_{15}^+&=z^8B_8(30/31-z)\ge0.
 \end{aligned}
 $$
 
-The single-factor width is multiplied by $z^2\le900/961$ from first-order to cubic precision and by $z^4\le810000/923521$ from cubic to seventh order. These factors do not scale the complete error. Every inherited bound is positive, so $L_1<L_3<L_7$ and $U_7<U_3<U_1$ on $0<t<1$, hence $D_7<D_3<D_1$. Integrating each positive Bernstein weight gives $0<\omega_{7,i}<\omega_{3,i}<\omega_{1,i}$; the common $Q,Z$ give $\mathcal B_7\subseteq\mathcal B_3\subseteq\mathcal B_1$, and the coherent classes nest too. The midpoints differ, and earlier conclusions keep their earlier midpoint and box.
+The single-factor width is multiplied by $z^2\le900/961$ from first-order to cubic precision, by $z^4\le810000/923521$ from cubic to seventh order and by $z^8\le656100000000/852891037441$ from seventh to fifteenth order. These factors do not scale the complete error. Every inherited bound is positive, so $L_1<L_3<L_7<L_{15}$ and $U_{15}<U_7<U_3<U_1$ on $0<t<1$, hence $D_{15}<D_7<D_3<D_1$. Integrating each positive Bernstein weight gives $0<\omega_{15,i}<\omega_{7,i}<\omega_{3,i}<\omega_{1,i}$; the common $Q,Z$ give $\mathcal B_{15}\subseteq\mathcal B_7\subseteq\mathcal B_3\subseteq\mathcal B_1$, and the coherent classes nest too. The midpoints differ, and earlier conclusions keep their earlier midpoint and box.
 
-The absolute moment uncertainty sets also nest. For consecutive precisions $(r,s)=(1,3),(3,7)$, pointwise interval nesting gives $|m_s-m_r|+D_s\le D_r$. Put
+The absolute moment uncertainty sets also nest. For consecutive precisions $(r,s)=(1,3),(3,7),(7,15)$, pointwise interval nesting gives $|m_s-m_r|+D_s\le D_r$. Put
 
 $$
 \zeta_i=\int_0^1 4t^3(m_s-m_r)\beta_i(t^4)\,dt,\quad
@@ -941,25 +944,26 @@ $$
 &=\inf_{y\in\mathbb R^{30}}\sup_{e\in\mathcal C}\mathcal F_y(e)=E_\infty,\\
 5.88021365&<E_{\infty,1}<5.88041641,\\
 4.10086248&<E_{\infty,3}<4.10103229,\\
-2.55608890&<E_{\infty,7}<2.55620905.
+2.55608890&<E_{\infty,7}<2.55620905,\\
+1.52296578&<E_{\infty,15}<1.52304295.
 \end{aligned}
 $$
 
-Each case's lower and upper bounds are certified by its $b^{\top}L_+b$ and $b^{\top}L_-b$, respectively. Since $\mathcal C\subseteq\mathcal B$ contains both endpoints, the worst case needs no independent error choice for each moment. For each of the three precisions and every center $y\in\mathbb R^{30}$, the endpoint average gives $\max\{\mathcal F_y(-b),\mathcal F_y(b)\}\ge(y-y_*)^{\top}A(y-y_*)+E_\infty>1$, including $y_M$ for every integer $M\ge31$; the endpoint sign may depend on the center.
+Each case's lower and upper bounds are certified by its $b^{\top}L_+b$ and $b^{\top}L_-b$, respectively. Since $\mathcal C\subseteq\mathcal B$ contains both endpoints, the worst case needs no independent error choice for each moment. For each of the four precisions and every center $y\in\mathbb R^{30}$, the endpoint average gives $\max\{\mathcal F_y(-b),\mathcal F_y(b)\}\ge(y-y_*)^{\top}A(y-y_*)+E_\infty>1$, including $y_M$ for every integer $M\ge31$; the endpoint sign may depend on the center.
 
-All three precisions share the entrywise strictly positive $H=Z^{\top}A^{-1}Z$. Comparing every term of $E_{\infty,r}=\omega_r^{\top}H\omega_r$, including all mixed terms, gives $E_{\infty,7}<E_{\infty,3}<E_{\infty,1}$. This strictly improves the optimal enclosure radius in the same space, without comparing actual errors at changed midpoints.
+All four precisions share the entrywise strictly positive $H=Z^{\top}A^{-1}Z$. Comparing every term of $E_{\infty,r}=\omega_r^{\top}H\omega_r$, including all mixed terms, gives $E_{\infty,15}<E_{\infty,7}<E_{\infty,3}<E_{\infty,1}$. This strictly improves the optimal enclosure radius in the same space, without comparing actual errors at changed midpoints.
 
 The complete first-cutoff error sandwiches retain every mixed term:
 
-| Quantity | First-order strict interval | Cubic strict interval | Seventh-order strict interval |
-| --- | --- | --- | --- |
-| $b^{\top}A_{31}^{-1}b$ | $(6.19311603,6.19311604)$ | $(4.26778186,4.26778187)$ | $(2.63920266,2.63920267)$ |
-| $\mathcal F_{y_{31}}(-b)$ | $(6.68229576,6.68283284)$ | $(4.55322688,4.55367959)$ | $(2.79760003,2.79793654)$ |
-| $\mathcal F_{y_{31}}(b)$ | $(5.35584260,5.35717379)$ | $(3.82582001,3.82693419)$ | $(2.42360306,2.42440636)$ |
+| Quantity | First-order strict interval | Cubic strict interval | Seventh-order strict interval | Fifteenth-order strict interval |
+| --- | --- | --- | --- | --- |
+| $b^{\top}A_{31}^{-1}b$ | $(6.19311603,6.19311604)$ | $(4.26778186,4.26778187)$ | $(2.63920266,2.63920267)$ | $(1.56776971,1.56776972)$ |
+| $\mathcal F_{y_{31}}(-b)$ | $(6.68229576,6.68283284)$ | $(4.55322688,4.55367959)$ | $(2.79760003,2.79793654)$ | $(1.66239677,1.66262905)$ |
+| $\mathcal F_{y_{31}}(b)$ | $(5.35584260,5.35717379)$ | $(3.82582001,3.82693419)$ | $(2.42360306,2.42440636)$ | $(1.45363470,1.45416633)$ |
 
 All $94249$ first-cutoff kernel coefficients are positive too, with exact minimum $2$. The table's anchor energy replaces neither the complete error nor the limiting radius.
 
-**Evidence and scope.** For all three precisions, independent reconstruction using cyclotomic recursion, binomial reciprocal expansion, Newton interpolation, shifted moments and fraction-free positive LDL solves exactly matches all $60$ component moments, $307$ power moments, $307$ positive masses and $94249$ first-cutoff kernel coefficients, with zero linear residuals. The cubic and seventh-order computations also exactly confirm that all masses strictly decrease and all midpoint coordinates change at each precision increase. Independent outward-interval replay certifies complete endpoint bounds, limiting-energy bounds and positivity of every limiting kernel coefficient; both algorithms share the flint/Arb arithmetic library. These are manual mathematical certificates, not independent Lean-kernel verification.
+**Evidence and scope.** For all four precisions, independent reconstruction using cyclotomic recursion, binomial reciprocal expansion, Newton interpolation, shifted moments and fraction-free positive LDL solves exactly matches all $60$ component moments, $307$ power moments, $307$ positive masses and $94249$ first-cutoff kernel coefficients, with zero linear residuals. The cubic, seventh-order and fifteenth-order computations also exactly confirm that all masses strictly decrease and all midpoint coordinates change at each precision increase. Independent outward-interval replay certifies complete endpoint bounds, limiting-energy bounds and positivity of every limiting kernel coefficient; both algorithms share the flint/Arb arithmetic library. These are manual mathematical certificates, not independent Lean-kernel verification.
 
 Each obstruction belongs to its own $S_{31}$ enclosure and does not conflict with the thirty-function squared-error bound $0.99622579$ for every $M\ge30$ in its original box. Increasing dimension changes $S,Q,Z,A,\widehat q,\mathcal B$; no nesting between the two native-dimensional boxes is asserted, and no synthetic endpoint is identified with actual moment error.
 
