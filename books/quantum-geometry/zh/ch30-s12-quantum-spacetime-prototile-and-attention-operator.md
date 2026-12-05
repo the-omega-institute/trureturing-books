@@ -175,7 +175,7 @@ $$
 $$
 \limsup_{j\to\infty}\frac{\ln(1+\ln(1+N_\eta(j)))}{\ln(j^d)}=\frac{1+\Theta}{2}.
 $$
-每个这样的起始胞的球面角直径至多为 $C2^{-t^\eta}$。例如取 $d=2,r=0,\eta=1/2$。若黎曼猜想失效，则在无穷多个共同平方层 $t=j^2$，计入的每个胞都至少连续成功 $\lceil\ln(2j)\rceil$ 次，角直径至多为 $C2^{-j}$。[§39.11 的原生门与终端](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) · [同层计数与角直径证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437068872)
+每个这样的起始胞的球面角直径至多为 $C2^{-t^\eta}$。例如取 $d=2,r=0,\eta=1/2$。若黎曼猜想失效，则在无穷多个共同平方层 $t=j^2$，计入的每个胞都至少连续成功 $\lceil\ln(2j)\rceil$ 次，角直径至多为 $C2^{-j}$。在根八分球内做一次单比特方向测量，读出起始胞并从该址计算规定的零后缀。成功时按该胞相对立体角的倒数计分，其余计零。在 $\Theta>a$ 和上述 $\eta$ 范围内，即使逐层改变输入态，条件期望仍有同一双对数指数，且所有态可以共用同一采样子列。单次直接命中的概率至多为 $O(1/[t(\ln t)^2])$。[§39.11 的原生门与终端](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) · [同层计数与角直径证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437068872) · [逆面积计分与直接命中率](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437133318)
 
 
 **读出任一前缀后，能否用同一张证书补全地址？（手工推导）** 记 $D(n)=\sigma(n)/n$、$C=e^\gamma$。深度 $t\ge3$ 的原始地址位于 $[64^t,2\cdot64^t)$。用固定的有理区间算法包围该层的上端标尺 $C\ln\ln(2\cdot64^t)$，取首个宽度小于 $2^{-t}$ 的包围上端 $b_t$。若整数 $0\le r\le t$ 和 $1\le n\le X=64^{t-r}$ 满足 $D(n)>b_t$，则对深度 $r$ 的每个有序前缀 $H$，区间 $[HX,(H+1)X)$ 内都有一个可直接算出的严格负地址 $m_H=n\lceil HX/n\rceil$。这是因为 $m_H\le HX+n-1$，而 $n\mid m_H$ 给出 $D(m_H)\ge D(n)$。若只读前 $r$ 帧，接受“存在严格负补全”的所有胞，其效应之和为八分体效应 $B$。沿同一实测方向继续读出恰好这个后代，还取决于后代胞自身的效应。
