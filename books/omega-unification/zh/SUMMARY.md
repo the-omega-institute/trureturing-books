@@ -212,6 +212,7 @@
     - [四谱共同截止的两次时钟读数](appendix-h-four-spectrum-clock-readings.md)
     - [单态连续提升的轻谱 CP 时间窗](appendix-a-light-spectrum-cp-window.md)
       - [单态提升中四条质量极点的门槛](appendix-h-light-spectrum-cp-window.md)
+  - [H.3 四维真空小因果菱形的潮汐体积系数](appendix-h-vacuum-causal-diamond.md)
 - [附录 I 自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书](appendix-i.md)
   - [I.1 惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
     - [I.1.1 Theta 链的公共前因子与绝对尺度](appendix-i-common-prefactor-composites.md)
