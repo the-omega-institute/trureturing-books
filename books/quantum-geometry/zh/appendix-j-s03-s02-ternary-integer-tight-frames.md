@@ -157,6 +157,20 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 四个平方类的奇赋值支撑依次为 $\{0,a,b,c\},\{0,-a,-b,-c\}$（前两项可互换）、$\{\pm a\},\{\pm b\}$；这些向量线性无关。所得十六重覆盖有七个二阶分歧点，Riemann–Hurwitz 给出 $2g(Y)-2=16(-2+7/2)=24$。底曲线在这七处已经分歧，故相对四重覆盖无分歧。左乘与 $T$ 交换的保定向正交矩阵给出本征方向上的偶换号群 $V_4$。右乘保定向的带符号置换矩阵给出 $S_4$，在内积上忠实置换上述四根。两种作用交换，交集平凡，阶数 $4\cdot24$ 等于覆盖次数。[定向补全的源证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428923752)
 :::
 
+平方长 $7884$ 的四根锚列共有六条边。去掉两条没有公共端点的边，剩下的四个读数构成一个环。此时锚列本身也能移动。要应用上面的亏格十三纤维，须先确定两条缺边能取多少种锚 Gram 矩阵。
+
+::: {.proposition #prop-seven-slot-four-cycle-finiteness title="四环读数与亏格五的行列式曲线" status="written-proof" proof="pf-seven-slot-four-cycle-finiteness" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430605198" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+在保留率 $97/195$ 下，保留原例三个四环中的任意一个。对每个固定嵌入 $\mathbf R$ 的奇次数域，满足这四个读数的密度固定态只有有限多个。原例附近却有一段实弧，其上可实补全的有理有符号锚 Gram 矩阵稠密。预先指定任意有限组素数后，弧上还有无穷多组有理六边读数，精确保留该四环，在实数及所选各素处都有固定态，而在所有实嵌入的奇次数域中均无固定态。
+:::
+
+::: {.proof #pf-seven-slot-four-cycle-finiteness}
+奇次域中的固定态从行和与对角恢复谱隙。谱隙在 $\mathbf Q$ 上至多二次，故为有理数，已知边的平方根又选出原七槽秩三分支。将缺边记为 $12,34$，有符号内积为 $x,y$。设从前两锚到后两锚的已知块为 $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$。四锚 Gram 行列式为零，其关于 $y$ 的判别式为 $4D_1D_2$，其中 $D_1=1-x^2-a^2-c^2+2acx$，$D_2=1-x^2-b^2-d^2+2bdx$。三种删边各有两种独立符号选择，六组的 $D_1D_2$ 均无重根，故锚的参数曲线 $E:w^2=D_1D_2$ 的亏格为一。[分支与行列式的推导](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430605198)
+
+取四锚帧算子 $T_A$，令 $h(z)=\det(zI-T_A)$。首三锚基的度量行列式是 $D_1$，余三列的帧算子为 $(7/3)I-T_A$。所以余列坐标阵 $Z$ 满足 $D_1h(7/3)=(D_1\det Z)^2$。在 $E$ 上，$D_1$ 的各处阶数皆偶，$h(7/3)$ 在四个无穷点有二重极，另有八个单零点。开平方所得二重覆盖的亏格为五。消去 $y$ 后，$h(7/3),h(4/3),\operatorname{disc}(h)$ 的三个结式分别不可约、次数为 $8,8,24$，故在奇次域中余算子可逆、有简单谱，且减去单位阵后仍可逆。Faltings 定理先给出有限多个锚，再对每个锚的两条定向亏格十三曲线给出有限多个补全。[六组结式与分歧点](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430605198)
+
+原符号下 $E$ 的有理扭群阶为二，而两无穷点与原锚给出三个有理点。无穷阶点的适当倍数可同时任意逼近原锚于所选有限素处，并在其实分量中稠密。原来的局部补全可随锚移动。方阵映射 $Z\mapsto ZZ^\mathsf T$ 在可逆 $Z$ 处满秩，正交旋转对三个范数平方的导数又张满和为零的平面，因为原余列的三个非对角内积均非零。因此局部隐函数定理在各指定处都适用。对于这些有理有符号锚，六边读数若有奇次域补全，其有理行列式乘积在该域为平方，便已是有理平方。删去亏格五曲线有限多个有理点在各符号下给出的六边读数，即得所述无穷族。仅给四环时是否存在有理固定态仍待判定。[逼近与局部延拓](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430605198)
+:::
+
 平方读数抹去了单位列的符号。对平方长 $7884$ 的四根已知列，这会改变补全所需的数域。取保留率 $97/195$，指定这四列的六个非对角平方读数中的任意五个。数域次数均相对于 $\mathbf Q$，槽位保留标号。[五地址的恢复条件](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-partial-address-hasse)
 
 ::: {.proposition #prop-seven-slot-completion-fields title="五个读数决定的补全数域次数" status="written-proof" proof="pf-seven-slot-completion-fields" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7429981237 and 7430226085" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
