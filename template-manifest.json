@@ -792,7 +792,7 @@
       "mode": "100644"
     },
     "tools/ci/testing.py": {
-      "sha256": "25a55faffdd4bae923712c3729ef036712f41b4b469226f6a08f688d6c917ef2",
+      "sha256": "7d44787e41fe6a91ac91021a14d266464da05454adff7ca46a5d901d03e24e95",
       "mode": "100644"
     },
     "tools/ci/tool_releases.py": {
@@ -1236,7 +1236,7 @@
       "mode": "100644"
     },
     "tools/tests/test_harness.py": {
-      "sha256": "3d9548bbb4eafda326afe1527affd1d06899844c9f3d6578964c69ec1d1c6247",
+      "sha256": "29177ebf32a1605827576f1371d170d7189f07d335155397768212098e48f4f3",
       "mode": "100644"
     },
     "tools/tests/test_heading_checks.py": {

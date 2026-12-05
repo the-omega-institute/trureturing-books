@@ -95,8 +95,9 @@ class FilemapTests(unittest.TestCase):
             policy.parent.mkdir()
             policy.write_text('{"required_checks":["Check"]}')
             event = root / "event"
-            event.write_text(json.dumps({"pull_request": {"merge_commit_sha": merge, "base": {"repo": {"full_name": repo}},
-                                                         "head": {"sha": head, "repo": {"full_name": "fork/books"}}}}))
+            pr = {"merge_commit_sha": merge, "base": {"sha": base, "repo": {"full_name": repo}},
+                  "head": {"sha": head, "repo": {"full_name": "fork/books"}}}
+            event.write_text(json.dumps({"pull_request": pr}))
             env = {"CHRONO_CHECK_SOURCE": "ci", "GITHUB_EVENT_NAME": "pull_request", "GITHUB_REPOSITORY": repo,
                    "GITHUB_EVENT_PATH": str(event), "CHRONO_WORKFLOW_REVISION": merge}
             parents = f"{merge} {base} {head}".encode()
@@ -117,6 +118,14 @@ class FilemapTests(unittest.TestCase):
                         output.assert_not_called()
 
             check_owner(True, [parents, b"", b""])
+            event.write_text(json.dumps({"pull_request": {**pr, "merge_commit_sha": None}}))
+            check_owner(True, [parents, b"", b""])
+            event.write_text(json.dumps({"pull_request": {**pr, "merge_commit_sha": head}}))
+            check_owner(False, [parents])
+            event.write_text(json.dumps({"pull_request": {**pr, "merge_commit_sha": None,
+                                                          "base": {**pr["base"], "sha": head}}}))
+            check_owner(False, [parents])
+            event.write_text(json.dumps({"pull_request": pr}))
             check_owner(False, platform="darwin")
             check_owner(False, [b"wrong parents"])
             check_owner(False, [parents], CHRONO_WORKFLOW_REVISION=head)
