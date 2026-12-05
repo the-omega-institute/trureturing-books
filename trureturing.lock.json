@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "0400a316c14cdef6b9efd756f2ddab9d91cbbd1e",
-  "pinned_at": "2026-12-05T08:58:48Z",
+  "pinned_at": "2026-12-05T09:25:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -35820,6 +35820,19 @@
       "statement_id": "sha256:0c230a6759a124696a2512db419424da8cec03eefde3f5514acdc29e7f51bce3",
       "line": 124,
       "signature": "theorem golden_right_half_strip_implies_rh (hRight : forall rho : Complex, riemannZeta rho = 0 -> (1 : Real) / 2 < rho.re -> rho.re < 1 -> False) : RiemannHypothesis"
+    },
+    "D5/S3/Weil/ZetaExplicit/LandauFixed/Cutoff.actual_fixed_phase_tendsto": {
+      "module": "D5/S3/Weil/ZetaExplicit/LandauFixed/Cutoff",
+      "name": "D5.S3.Weil.ZetaExplicit.LandauFixed.Cutoff.actual_fixed_phase_tendsto",
+      "kind": "theorem",
+      "statement_id": "sha256:ebe487ffccd8d4d96b5c8d786b6357c0f0fa410ef4428cd999bcd50e9effedcc",
+      "line": 89,
+      "signature": "theorem actual_fixed_phase_tendsto {x : ℝ} (hx : 1 < x) : Tendsto (fun H : ℝ => (∑ j ∈ positiveCutoff riemannHypothesis H, (zeroMult j.val : ℂ) * phase (ordinate j) (Real.log x)) / (H : ℂ)) atTop (𝓝 (-(Vertical.realMangoldt x : ℂ) / (2 * (Real.pi : ℂ) * (Real.sqrt x : ℂ))))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Weil/ZetaExplicit/LandauLeftVertical.norm_left_vertical_integral": {
       "module": "D5/S3/Weil/ZetaExplicit/LandauLeftVertical",
