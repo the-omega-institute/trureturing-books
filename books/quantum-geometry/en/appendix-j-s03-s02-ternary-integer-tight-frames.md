@@ -6,7 +6,7 @@ Each of the seven slots must carry weight $3/7$ in the three-dimensional image o
 
 Put $m$ integer columns $u_j$ in a matrix $U$ and let their common squared length be $n>0$. Every direction receives the same sum of squared projections precisely when $UU^{\mathsf T}=(mn/3)I_3$. The three rows must therefore be orthogonal and have the same length. For example, the four tetrahedral columns $(\pm1,\pm1,\pm1)$ with sign product one give second moment $4I_3$. At seven columns the obstruction already appears in the row sums of squares modulo eight.
 
-::: {.theorem #thm-ternary-integer-frame-cardinalities title="Cardinalities of three-dimensional integer tight frames" status="written-proof" proof="pf-ternary-integer-frame-cardinalities" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426221522" request="https://github.com/the-omega-institute/trureturing-requests/issues/1499"}
+::: {.theorem #thm-ternary-integer-frame-cardinalities title="Cardinalities of three-dimensional integer tight frames" lean="D5/S3/QuantumBounds/Designs/TernaryIntegralFrameLengths.result"}
 For $m\ge3$, a tight frame of $m$ nonzero integer vectors of equal length exists in standard Euclidean three-space if and only if $m\notin\{5,7,10,13\}$. Columns may repeat.
 :::
 
