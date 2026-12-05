@@ -142,7 +142,7 @@
     - [克莱因回路、旋量标定与佩尔回流](appendix-g-klein-octant-loop-calibration.md)
     - [八分球门地址、球面面积与兰道边界](appendix-g-octant-gate-area.md)
       - [原胞喉道的截面测量与贝里相位](appendix-g-prototile-throat-readouts.md)
-      - [原胞喉道的截面测量与贝里相位（续 2）](appendix-g-prototile-throat-readouts-part-2.md)
+        - [汇合处的切向输运与奇偶读数](appendix-g-prototile-throat-readouts-part-2.md)
         - [有限李系数估计与相位访问](appendix-g-finite-li-phase-access.md)
         - [固定指令环的相位制备](appendix-g-fixed-loop-phase-production.md)
         - [条件李评分与复用记忆](appendix-g-conditional-li-history.md)

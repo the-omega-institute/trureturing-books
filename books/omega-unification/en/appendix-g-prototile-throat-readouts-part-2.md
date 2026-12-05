@@ -1,4 +1,4 @@
-# Section measurements and Berry phase at the prototile throat (part 2)
+# Tangent transport and parity at reunion
 
 ## Inherited sections and closed arcs
 
