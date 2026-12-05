@@ -186,7 +186,7 @@ $$
 
 为达到下界，对标签中每个指定顶点制备一个七位定向参考态。在 $r=N+1$ 时再加一个能读出任意顶点的固定八位参考态。接收者随机排列各参考态与有序信号寄存器的配对，只在所有局部测量都成功时才按原寄存器次序报告。每个含指定子多重集的元组都至少有一种正确配对。让每种标签均以正概率出现即可。对两个端点，八个 $(i,i)$ 强制选全八个单点。对三个端点，八个 $(i,i,i)$ 强制选全八个重复对；其余 $28$ 条简单边中，未选边须组成无三角形图。八顶点无三角形图最多有 $16$ 条边，完全二部图 $K_{4,4}$ 取到等号。因此三端点在 $21,22,23$ 位上的标签数依次为 $120,20,1$。
 
-最后，在 $r=N+2$ 位时，信号的每个自旋 $\ell$ 在参考态中都有至少 $d_\ell=2\ell+1$ 个重数坐标。令 $j=r/2-\ell\ge1$，重数除以 $d_\ell$ 等于 $\binom r{j-1}/j\ge1$。在各自旋与同维重数空间之间取最大纠缠态，按振幅 $d_\ell/\sqrt{\sum d_\ell^2}$ 相干叠加。将信号与参考态投影到总自旋零，并保留不同 $\ell$ 对应的全部重数坐标。归一化单态收缩和最大纠缠态分别贡献 $1/\sqrt{d_\ell}$，故各块以同一振幅传入旋转不变的寄存器。随后对完整张量积基使用充分缩小的倒易投影即可无误读出。两端点的传送成功率为 $1/680$，还需乘末级读出的成功率。用两个独立的最优八位参考态，则每个地址的正确率均为 $(5/198)^2$。下文给出十四位带标签参考的精确成功率。十五位和十六位上的最优值仍待求解。[完整构造与计数证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436336908)
+最后，在 $r=N+2$ 位时，信号的每个自旋 $\ell$ 在参考态中都有至少 $d_\ell=2\ell+1$ 个重数坐标。令 $j=r/2-\ell\ge1$，重数除以 $d_\ell$ 等于 $\binom r{j-1}/j\ge1$。在各自旋与同维重数空间之间取最大纠缠态，按振幅 $d_\ell/\sqrt{\sum d_\ell^2}$ 相干叠加。将信号与参考态投影到总自旋零，并保留不同 $\ell$ 对应的全部重数坐标。归一化单态收缩和最大纠缠态分别贡献 $1/\sqrt{d_\ell}$，故各块以同一振幅传入旋转不变的寄存器。随后对完整张量积基使用充分缩小的倒易投影即可无误读出。两端点的传送成功率为 $1/680$，还需乘末级读出的成功率。用两个独立的最优八位参考态，则每个地址的正确率均为 $(5/198)^2$。下文给出十四位带标签参考的精确成功率。下文给出固定十六位参考的最优率区间。[完整构造与计数证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436336908)
 :::
 
 ::: {.theorem #thm-klein64-fourteen-tagged-rate title="十四个带标签参考量子位的最优地址成功率" status="written-proof" proof="pf-klein64-fourteen-tagged-rate" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Sharp tagged fourteen-qubit address readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
@@ -232,6 +232,34 @@ w=(84/1681,4606/55473,15460/65559,151725/240383),\quad
 M=(-84/1681,-882/18491,-14460/21853,-995925/240383).
 $$
 $w$ 和 $M$ 分别是耦合自旋系数平方的和及其按磁量子数加权的和，给出 $C(-1)\approx5.19759$、$C(1)\approx5.37462$。一条纯制备至多能报告一个对角胞，所以对角最坏率至多为单胞最优率的八分之一。均匀选取八个定向最优制备即达此界。[磁矩的有限求和及完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436753196)
+:::
+
+::: {.theorem #thm-klein64-sixteen-reference-top title="固定十六位参考态的最高自旋" status="written-proof" proof="pf-klein64-sixteen-reference-top" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, The top spin of a fixed sixteen-qubit reference" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
+要求全部 64 个有序地址零误报。选定顶点 $v$，在两个坐标都避开 $v$ 的 49 个地址中，总自旋零对最坏地址的正确概率贡献严格小于 $(280/369)^2/912<25/39204$，即使读出器能看见制备标签。现取同一个固定的十六位参考密度 $\rho$，读出器独立于制备。若每个地址的正确概率都达到 $25/39204$，则自旋八块 $P_8\rho P_8$ 是 $O^2$ 所在线的一维投影的正倍数，其中 $O=\prod_v\ell_v$ 为倒易坐标下的立方体八次式。
+:::
+
+::: {.proof #pf-klein64-sixteen-reference-top}
+令 $H$ 为这 49 个地址的单位倒易投影之和。从完整单态预算删去另十五个正项，原来的零误报约束仍成立。记 $D=\bigoplus_{\ell=0}^7(2\ell+1)I$、$g=280/369$。每个满足 $Y_{\ell\ell}\preceq(2\ell+1)I$ 的半正定对偶矩阵都给出 $p\le g^2/\operatorname{tr}(YH)$。令 $V_\ell$ 是 $HD^{1/2}$ 的自旋 $\ell$ 行块，$T_\ell=V_\ell V_\ell^*$。在各块上从 $K_0=I/256$ 开始迭代 $K_{n+1}=K_n(3I-T_\ell K_n^2)/2$。由 $\|T_\ell\|\le15\cdot49^2<256^2$，每个特征值 $t$ 上的 $\sqrt t K_n(t)$ 始终位于 $[0,1]$，也包括 $t=0$。将 $W_\ell=\sqrt{2\ell+1}K_{23}V_\ell$ 逐行叠成 $W$，则 $Y=WW^*$ 对偶可行。删去一个极点时，384 位区间证书将 $\operatorname{tr}(YH)$ 的偶、奇自旋贡献分别夹在 $(302.22,302.23)$ 和 $(610.96,610.97)$，总和超过 912。立方体旋转把结果移至任意 $v$。[对偶构造与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436990615)
+
+因此避开 $v$ 的某个地址 $(a,b)$ 有成功的自旋一测量行，十六位上更高的总自旋已被排除。固定这一行。对 $\rho$ 支撑中的每个纯向量 $u$，其自旋八多项式 $T_u$ 满足 $cT_u=s_a s_bh_u$，其中 $s_i=O/\ell_i$，$h_u$ 为二次输出旋量。最高信号自旋七、最高参考自旋八及两者耦合到自旋一的重数都为一，故该行对所有 $u$ 给出同一标量 $c$。该行在某个分量上成功，而对应的最高自旋乘积非零，故 $c\ne0$。因 $s_a,s_b$ 都含 $\ell_v$，每个支撑向量均满足 $\ell_v^2\mid T_u$。遍历八个 $v$ 得 $O^2\mid T_u$。至少一个 $T_u$ 非零，且次数恰为十六，固定混态的秩一结论随之成立。两个独立的八位读出器达到上述比较概率。
+:::
+
+::: {.corollary #cor-klein64-sixteen-fixed-rate title="固定十六位参考的最优地址读出" status="written-proof" proof="pf-klein64-sixteen-fixed-rate" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Optimal fixed sixteen-qubit address readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
+固定同一个十六位参考态，要求零误报。对全部 64 个有序地址能够保证的最优正确概率满足
+$$
+0.002088671816<p_{16}<0.002088672059.
+$$
+因此其四舍五入到小数点后九位的值为 $0.002088672$。
+:::
+
+::: {.proof #pf-klein64-sixteen-fixed-rate}
+刚性定理还把固定参考的一般读出化为有限维优化。记 $I=(a,b)$，$f_I=s_a\otimes s_b$，$d_j=2j+1$，以 $f_{I,\ell}$ 表示信号的自旋 $\ell$ 分量。在统一的自旋自对偶约定下，令 $U_{I,0}=1$，令 $U_{I,1}$ 为与 $\ell_a\ell_b$ 成比例的单位二次式。对总自旋 $J=0,1$，在每条允许的耦合路径 $(\ell,L)$ 上，把 $Z_{I,J}$ 的相应块取为 $\sqrt{d_L/d_J}\,\Pi_L(U_{I,J}\otimes f_{I,\ell})$。对半正定矩阵 $Q_L$ 及满足 $s_{I,0}+s_{I,1}=1$ 的非负数 $s_{I,J}$，极小化 $t=\sum_L\operatorname{tr}Q_L$。把 $Q_8$ 限制在 $O^2$ 所在线上，并对每个 $J$ 要求
+$$
+ \bigoplus_{(\ell,L)}Q_L\ \succeq\ \sum_I s_{I,J} Z_{I,J}Z_{I,J}^* .
+$$
+同一 $L$ 在每条路径上复用同一个矩阵。最优概率即为 $g^2/t_{\min}$。对必要性，取纯参考分量的系数矩阵 $B_L$，对全部报告行应用收缩不等式，再对各纯分量加权求和，由 $B_LB_L^*$ 得到公共块 $Q_L$。对成功率较高的地址按相同比例削减两个报告扇区，使各地址的保证概率相等。反之，各低自旋的参考重数足以纯化 $Q_L$，自旋八块只需一维。由 Douglas 分解，两组矩阵不等式在两个正交的总自旋扇区分别给出收缩读出。归一化这个公共参考态后，所有概率都除以 $t$。乘积读出器已有 $25/39204$ 的保证，因此将最优问题限制在所述最高自旋线上足以涵盖所有更优方案。
+
+立方体旋转在每个距离类的有序地址上传递。利用凸性取平均，可令两个报告权重只依赖距离类。交换端点和转动三分之一圈，把矩阵按信号自旋奇偶性与磁量子数模三分块。原问题和对偶问题的证书在各块中使用有理系数。384 位区间运算验证全部所需矩阵及共享参考自旋的对偶迹预算均有正 Schur 主元，将最小代价夹在 275.6722643156 和 275.6722962733 之间。取倒数即得所述概率区间。[有限维优化与两侧区间证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437084596)
 :::
 
 十六位参考给出一个独立的扇区限制。若所有成功报告都处于总自旋零，即使允许任意制备标签，对全部地址所保证的概率也严格小于 $1120/1770093$。两个独立八位读出器可达 $(5/198)^2=25/39204$，高于这条界。因此，达到该乘积率的方案对至少一个地址须使用总自旋一。[十六位单态扇区的对偶证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436608559)
