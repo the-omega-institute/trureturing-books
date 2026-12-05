@@ -397,6 +397,37 @@ Indeed, subtract $F$ times the measured denominator from the measured numerator 
 
 There is also an exact finite obstruction whenever the measured output count has positive weight. On a finite sample, multiply both Mangoldt-weighted counts by $T$ and a common multiple of the sampled integers $n$. The resulting sums of nonnegative integer multiples of $\log p$ are $\log A$ and $\log B$ for integers $A\ge1$, $B>1$. Thus $B^{F_X}=A$. Gelfond–Schneider excludes any algebraic irrational value of $F_X$, including $4-\sqrt{15}$, at each such finite sample. [Replay the variable-length clock](https://github.com/the-omega-institute/trureturing-experiments/blob/89c68173e80108a4c0b772b6a8384772e83c913d/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
+#### Can an angular measurement tell which sign of a zero triggered a redraw? {#ou-signed-zero-clock-contrast}
+
+Prepare two angular populations on interiors of the fourth-level cells of the [four-digit lookup](#ou-nested-phase-address). Use the same ray at both ports, a shared phase reference and matching offsets. Suppose their unclocked complex contrast is $i\delta$ for a calibrated real $\delta\ne0$, and both populations use the same angle-independent clock preparation. At spectral delays $u,v$ the angular contrast becomes $i\delta K(u,v)$, where $K=\mathbb E e^{iu\Gamma_1-iv\Gamma_2}$. The imaginary angular quadrature reads $\delta\operatorname{Re}K$. The real angular quadrature reads $-\delta\operatorname{Im}K$.
+
+Use the width-one law on the ordinates in the book’s RH theorem [@thm-ou-ch03-imported-rh]. A distinct positive height $\gamma_k$ of multiplicity $n_k$ has pair mass $w_k=2n_k/[(1+\gamma_k^2)Z]$, split equally over its two signs. Here $Z=\sum_{\gamma\ {\rm signed}}(1+\gamma^2)^{-1}$ counts multiplicity, and $F(v)=\sum_k w_k\cos(\gamma_kv)$. Given $\Gamma_1=s\gamma_k$ with $s=\pm1$, the second clock takes the same value, takes its negative or redraws independently from the full law.
+
+::: {.proposition #prop-ou-signed-zero-clock-contrast title="Two fixed delays give uniform sensitivity to signed redraw bias" status="written-proof" proof="pf-ou-signed-zero-clock-contrast" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comments 7436992995 and 7437048272" request="https://github.com/the-omega-institute/trureturing-requests/issues/1609"}
+Both signed clock marginals have the given law exactly when the direct, reflected and redraw probabilities at $(k,s)$ are $d_k-sb_k/2$, $c_k-sb_k/2$ and $r+sb_k$, where $0\le r\le1$, $d_k,c_k\ge0$, $d_k+c_k=1-r$ and $|b_k|\le\min(r,2d_k,2c_k)$. For fixed $r,d_k,c_k$, the real part of $K$ is independent of $b_k$. With $m_k(v)=F(v)-\cos(\gamma_kv)$ denoting the multiplier, the imaginary part is $\sum_k w_k b_k\sin(\gamma_ku)m_k(v)$.
+
+Put $a=(\log2)/3$. For every height, at least one of $|m_k(a)|,|m_k(2a)|$ exceeds $0.44$. Two ideal scans in $u$ recover every $b_k$. Each single fixed $v$ has $\inf_k|m_k(v)|=0$, so two fixed second-arm delays are necessary and sufficient for a positive uniform bound on the multiplier after factoring out $w_k$.
+:::
+
+::: {.proof #pf-ou-signed-zero-clock-contrast}
+Let $r$ be the population redraw probability. Balancing output mass at $(k,s)$ gives $d_{k,s}+c_{k,-s}=1-r$. Add and subtract the sign equations and use $d_{k,s}+c_{k,s}+r_{k,s}=1$ to obtain the displayed parametrization. Its bounds are precisely the componentwise nonnegativity conditions. Substitution verifies both marginals. Average $e^{is\gamma_k u}$ times the three conditional responses over both signs. The sign-even part gives the real signal, and the signed contributions give $iw_k b_k\sin(\gamma_k u)[F(v)-\cos(\gamma_k v)]$.
+
+Write $x=F(a),y=F(2a),h=\cos(\gamma_ka)$. The width-one interval calculation using the first $10{,}000$ ordinates gives $|x|<0.144$ and $1+y-2x^2>1.094$. If $|x-h|\le0.44$, then $|y-(2h^2-1)|>1.094-2(0.44)(0.44+2\cdot0.144)>0.44$. At each fixed $v$, twice the uniform time average of $\operatorname{Im}K(u,v)\sin(\gamma_k u)$ on $[0,T]$ tends to $w_k b_k m_k(v)$. Distinct positive sine frequencies are orthogonal in this limit, and absolute summability permits passage through the series. Divide by the coefficient at the better of the two lags.
+
+At $v=0$ every multiplier vanishes. For $v\ne0$ and each positive integer $j$, apply the frozen Landau cutoff theorem [@thm-ou-fixed-base-landau-cutoff] with $x=e^{j|v|}$. It bounds the inclusive sum of $e^{ij|v|\gamma}$ over positive ordinates through height $H$ by $O_{j,v}(H)$. The Riemann–von Mangoldt count, including multiplicities, grows as $H\log H/(2\pi)$. Dividing and applying Weyl’s criterion gives equidistribution of $\gamma v$ modulo $2\pi$. Its cosines approach $F(v)\in[-1,1]$ arbitrarily closely, proving the single-lag assertion.
+:::
+
+Take $r=1/2$, $d_k=c_k=1/4$, and compare $b_1=1/2$ with $b_1=-1/2$ while all other $b_k=0$. At $(u,v)=(a/2,a)$ the difference in $\operatorname{Im}K$ is $w_1\sin(\gamma_1a/2)m_1(a)\in(0.1829,0.1855)$. This gives identical $\operatorname{Re}K$ at every delay and a real angular difference of magnitude greater than $0.1829|\delta|$ at one delay pair.
+
+A finite first-height observation uses $v=a$ and samples $u\in[0,T]$ with density $2(1-u/T)/T$. Set $L_T(x)=(\sin(Tx/2)/(Tx/2))^2$, with $L_T(0)=1$. Twice the population mean of $\operatorname{Im}K(u,a)\sin(\gamma_1u)$ then weights the $k$th sine coefficient by $L_T(\gamma_k-\gamma_1)-L_T(\gamma_k+\gamma_1)$, by the product-to-sum identity and direct integration. Divide by $w_1 m_1(a)[1-L_T(2\gamma_1)]$ to estimate $b_1$. At higher heights both nonnegative kernel values are at most $4/[T(\gamma_2-\gamma_1)]^2$. Since $|b_k|\le\min(r,1-r)\le1/2$, leakage from these heights is at most
+
+$$
+\frac{2(1-w_1)(1+|F(a)|)}
+{[T(\gamma_2-\gamma_1)]^2w_1|m_1(a)|[1-L_T(2\gamma_1)]}.
+$$
+
+At $T=10$ this deterministic population bias is below $0.002063$. Finite-sample noise is a separate contribution. The replay encloses the first two heights and the omitted positive mass, and verifies the signed marginals on a three-height rational example. [Interval and rational replay](https://github.com/the-omega-institute/trureturing-experiments/blob/75ddcb387cbedfc011d244af184a03607bed3e98/experiments/ch39-omega-research/replay/route-readout-certificates/signed_zero_quadratures.py) · [Signed-clock proof](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436992995) · [Minimality and finite-time proof](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437048272)
+
 ### Which prime-shell endpoints can an integral gate word connect? {#ou-prime-shell-gate-orbits}
 
 `MODEL` Fix the quaternion basis $(1,i,j,k)$ and a prime $p>3$. Start at an integer quaternion of squared norm $p$. The bilateral gates have the form $q\mapsto h_aq\bar h_b/4$, where $h_a$ and $h_b$ each range over the eight choices $(1,\pm1,\pm1,\pm1)$. At each step allow a gate only if all four numerator coordinates are divisible by $4$. The orbit of an input consists of all endpoints reachable in finitely many steps, including zero steps. The observer records both endpoints exactly in the same basis, or records their rays at the fixed norm. [Bilateral gates in §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/c5f63f705f8fdf26a2bf1f8504d46889f2a8d19b/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)

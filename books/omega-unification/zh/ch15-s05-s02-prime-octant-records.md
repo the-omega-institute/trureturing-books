@@ -397,6 +397,37 @@ $$
 
 实测输出的总权重为正时，还能在每个有限样本上精确排除 Mystic 比例。将两个带 Mangoldt 权重的计数同时乘以 $T$ 和样本整数 $n$ 的一个公倍数，所得都是 $\log p$ 的非负整数系数和，分别等于 $\log A$、$\log B$，其中 $A\ge1$、$B>1$ 为整数。于是 $B^{F_X}=A$。由格尔丰德–施奈德定理，$F_X$ 不可能是无理代数数，因而也不可能等于 $4-\sqrt{15}$。 [复算变长时钟](https://github.com/the-omega-institute/trureturing-experiments/blob/89c68173e80108a4c0b772b6a8384772e83c913d/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
+#### 角向观测能辨认哪一侧的零点触发了重新抽样吗？ {#ou-signed-zero-clock-contrast}
+
+在[四位查表](#ou-nested-phase-address)的第四层子胞内部制备两组角向总体。两端口读同一条射线，共用相位参考，并匹配相位偏置。设未加时钟时两总体的复对比度为 $i\delta$，其中实数 $\delta\ne0$ 已知。两总体使用相同且独立于方向的时钟制备。在频谱延迟 $u,v$ 处，角向复对比度为 $i\delta K(u,v)$，其中 $K=\mathbb E e^{iu\Gamma_1-iv\Gamma_2}$。角向虚部读数为 $\delta\operatorname{Re}K$，角向实部读数为 $-\delta\operatorname{Im}K$。
+
+对书中黎曼猜想定理 [@thm-ou-ch03-imported-rh] 的零点纵坐标取宽度一的权重。相异正高度 $\gamma_k$ 的重数为 $n_k$，它与负高度合占质量 $w_k=2n_k/[(1+\gamma_k^2)Z]$，两侧等分。其中 $Z=\sum_{\gamma\ {\rm signed}}(1+\gamma^2)^{-1}$ 按重数对正负纵坐标求和，记 $F(v)=\sum_k w_k\cos(\gamma_kv)$。已知第一个时钟取值 $\Gamma_1=s\gamma_k$（$s=\pm1$），第二个时钟可以保留原值、取其相反数，或从全谱独立重抽。
+
+::: {.proposition #prop-ou-signed-zero-clock-contrast title="两个固定延迟给出对带号重抽偏差的统一灵敏度" status="written-proof" proof="pf-ou-signed-zero-clock-contrast" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comments 7436992995 and 7437048272" request="https://github.com/the-omega-institute/trureturing-requests/issues/1609"}
+两个时钟的带号边际均为给定分布，当且仅当 $(k,s)$ 处保留、反射和重抽的概率分别为 $d_k-sb_k/2$、$c_k-sb_k/2$、$r+sb_k$，其中 $0\le r\le1$，$d_k,c_k\ge0$，$d_k+c_k=1-r$，且 $|b_k|\le\min(r,2d_k,2c_k)$。固定 $r,d_k,c_k$ 时，$K$ 的实部与 $b_k$ 无关。记乘子 $m_k(v)=F(v)-\cos(\gamma_kv)$，则虚部为 $\sum_k w_k b_k\sin(\gamma_ku)m_k(v)$。
+
+令 $a=(\log2)/3$。每一高度的 $|m_k(a)|,|m_k(2a)|$ 至少有一个大于 $0.44$。在这两个延迟下分别扫描 $u$，理想总体读数可恢复每个 $b_k$。对任意单一固定的 $v$，有 $\inf_k|m_k(v)|=0$。因此，若除去高度质量 $w_k$ 后仍要求乘子在全谱有统一正下界，第二臂恰需两个固定延迟。
+:::
+
+::: {.proof #pf-ou-signed-zero-clock-contrast}
+记总体重抽概率为 $r$。在输出 $(k,s)$ 处平衡概率质量，得到 $d_{k,s}+c_{k,-s}=1-r$。对两种符号的方程相加、相减，再用 $d_{k,s}+c_{k,s}+r_{k,s}=1$，即得上述参数式。参数界恰好保证每个分量非负，代回可验证双侧边际。将 $e^{is\gamma_k u}$ 乘三种分支的条件响应，对两种符号取平均，符号偶部给出实信号，依赖符号的各项之和为 $iw_k b_k\sin(\gamma_k u)[F(v)-\cos(\gamma_k v)]$。
+
+令 $x=F(a),y=F(2a),h=\cos(\gamma_ka)$。利用前 $10{,}000$ 个正纵坐标和余下总质量进行区间计算，得 $|x|<0.144$ 和 $1+y-2x^2>1.094$。若 $|x-h|\le0.44$，则 $|y-(2h^2-1)|>1.094-2(0.44)(0.44+2\cdot0.144)>0.44$。对每个固定 $v$，将 $\operatorname{Im}K(u,v)\sin(\gamma_k u)$ 在 $[0,T]$ 上的均匀时间平均乘二，极限为 $w_k b_k m_k(v)$。这是因为相异正弦频率在此极限下正交，而绝对可和性允许逐项取极限。取两个延迟中乘子绝对值较大者，除以相应系数即得 $b_k$。
+
+$v=0$ 时所有乘子均为零。若 $v\ne0$，对每个正整数 $j$，在冻结的兰道截断定理 [@thm-ou-fixed-base-landau-cutoff] 中取 $x=e^{j|v|}$，得到含端点高度 $H$ 以内的正纵坐标相位和 $\sum_{0<\gamma\le H}e^{ij|v|\gamma}=O_{j,v}(H)$。按重数的黎曼–冯·曼戈尔特零点计数渐近于 $H\log H/(2\pi)$。二者相除并应用外尔判据，得到 $\gamma v$ 模 $2\pi$ 等分布。其余弦可任意逼近 $F(v)\in[-1,1]$，单延迟的结论随之成立。
+:::
+
+取 $r=1/2$、$d_k=c_k=1/4$，将 $b_1=1/2$ 与 $b_1=-1/2$ 比较，其余各高度的 $b_k$ 均取零。在 $(u,v)=(a/2,a)$，两者的 $\operatorname{Im}K$ 之差为 $w_1\sin(\gamma_1a/2)m_1(a)\in(0.1829,0.1855)$。两者的 $\operatorname{Re}K$ 在所有延迟处一致，在这一个延迟对上的角向实部之差的绝对值则大于 $0.1829|\delta|$。
+
+测首高度时也可只用有限时间。固定 $v=a$，以密度 $2(1-u/T)/T$ 在 $[0,T]$ 中抽取 $u$。令 $L_T(x)=(\sin(Tx/2)/(Tx/2))^2$，其中 $L_T(0)=1$。由积化和差及直接积分，$\operatorname{Im}K(u,a)\sin(\gamma_1u)$ 的总体均值乘二后，第 $k$ 个正弦系数的权为 $L_T(\gamma_k-\gamma_1)-L_T(\gamma_k+\gamma_1)$。除以 $w_1 m_1(a)[1-L_T(2\gamma_1)]$ 即得 $b_1$ 的估计。对各较高频率，两个非负核值均不超过 $4/[T(\gamma_2-\gamma_1)]^2$。由 $|b_k|\le\min(r,1-r)\le1/2$，较高频率造成的泄漏偏差至多为
+
+$$
+\frac{2(1-w_1)(1+|F(a)|)}
+{[T(\gamma_2-\gamma_1)]^2w_1|m_1(a)|[1-L_T(2\gamma_1)]}.
+$$
+
+$T=10$ 时，此确定性的总体偏差小于 $0.002063$。有限样本的噪声另计。复算对前两个高度和省略的正质量给出区间包围，并用三种高度的有理数例子验证两套带号边际。[区间与有理数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/75ddcb387cbedfc011d244af184a03607bed3e98/experiments/ch39-omega-research/replay/route-readout-certificates/signed_zero_quadratures.py) · [带号时钟证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436992995) · [延迟数最优性与有限观测证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437048272)
+
 ### 哪些素数壳端点可以由整门序列连接？ {#ou-prime-shell-gate-orbits}
 
 `MODEL` 固定四元数基 $(1,i,j,k)$ 与素数 $p>3$。从平方范数为 $p$ 的整数四元数出发。对八种 $h_a=(1,\pm1,\pm1,\pm1)$ 和八种 $h_b$，双侧门写成 $q\mapsto h_aq\bar h_b/4$。每步只有当分子的四个坐标均被 $4$ 整除才执行。任意有限步（含零步）能到达的端点构成起点的轨道。观察者在同一基中精确记录两个端点，或在固定范数下记录它们的射线。[第 38.18.3 节的双侧门](https://github.com/the-omega-institute/trureturing-books/blob/c5f63f705f8fdf26a2bf1f8504d46889f2a8d19b/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
