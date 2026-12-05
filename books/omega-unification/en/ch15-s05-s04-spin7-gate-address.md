@@ -555,7 +555,7 @@ $$
 
 Indeed, the three distances on labels $1,2,4$ sum to at least $2(r_1+r_2+r_4)+3$. Each non-$S_3$ query contributes at most two and $S_3$ contributes zero, requiring at least $r_1+r_2+r_4+2$ non-$S_3$ positions. Only $S_3$ separates $3,4$, requiring another $r_3+r_4+1$ positions. Counts $(r_4+1,r_1+1,r_2,r_3+r_4+1)$ attain their sum. The distances on $12,14,24$ are $r_1+r_2+1,r_1+r_4+2,r_2+r_4+1$, respectively, the distance on $34$ is $r_3+r_4+1$, and the other two pairs also meet their requirements. Known complements can be normalized first. Constant queries can be deleted after restricting the adversary to truthful replies there, without increasing the induced strategy's worst-case cost.
 
-**The adaptive lower bound $3e+2$.** This bound allows every binary partition. Choose any three labels and pad a putative strategy of depth at most $L=3e+1$ to depth $L$. Give their majority truthful reply until the first label is excluded. Each reply adds at most one discrepancy in total. If no exclusion occurs, all three labels remain viable at the final leaf. Otherwise let $t$ be the first exclusion time. the excluded label has spent $e+1$ flips, while the other two have together spent at most $t-e-1$. Their remaining budgets sum to at least $2e-(t-e-1)=L-t$. Thereafter give their common truth when they agree. When they differ, charge one discrepancy to a label with positive budget. Each step decreases the combined budget by at most one, leaving enough for the remaining depth and keeping both budgets nonnegative. Two labels remain viable at the final leaf, a contradiction. This includes $e=0$.
+**The adaptive lower bound $3e+2$.** This bound allows every binary partition. Choose any three labels and pad a putative strategy of depth at most $L=3e+1$ to depth $L$. Give their majority truthful reply until the first label is excluded. Each reply adds at most one discrepancy in total. If no exclusion occurs, all three labels remain viable at the final leaf. Otherwise let $t$ be the first exclusion time. The excluded label has spent $e+1$ flips, while the other two have together spent at most $t-e-1$. Their remaining budgets sum to at least $2e-(t-e-1)=L-t$. Thereafter give their common truth when they agree. When they differ, charge one discrepancy to a label with positive budget. Each step decreases the combined budget by at most one, leaving enough for the remaining depth and keeping both budgets nonnegative. Two labels remain viable at the final leaf, a contradiction. This includes $e=0$.
 
 **One batch and the two-balanced strategy.** Put $D=2e+1$. For $k=1$, setting all four initial radii to $e$ in the suffix formula gives $F=5e+3$, attained by counts $(e+1,e+1,e,2e+1)$. For $k=2$, take the two within-half label pairs from each balanced partition, giving four pairs. Every available nonconstant query separates exactly two of these pairs, so their four distance requirements sum to $2F\ge4D$. Repeating each balanced query $D$ times attains $F=4e+2$. For $k=3$, balanced-query counts $(e,e+1,e+1)$ give every pair distance at least $D$, since exactly two partitions separate each pair. Their length $3e+2$ attains the adaptive lower bound.
 
@@ -632,6 +632,109 @@ For reproduction, use the first $37$ rows of the same Odlyzko table [specified a
 For each width, accumulate addresses and retain only the first index of each distinct address. Test each new address with every triple of earlier distinct addresses. Form the coordinate signatures, then the set of all nonzero $c_i+c_j$ and nonzero $c_0$, and check whether exactly one of $\{3,5,6\}$ belongs to it. Every four-label support is tested when its last distinct address first appears, so this enumeration certifies both the witnesses and absence in all earlier prefixes. The zero ordering and stated row errors remain external numerical inputs; rational arithmetic certifies their implied signs. [Odlyzko's zero table and accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/index.html)
 
 The classification proof uses calibration only to distinguish complementary addresses. Consequently the classification and budgets also hold if calibration is replaced by any fixed, separately supplied binary read that distinguishes complementary addresses: replace $c_0$ by that read's normalized signature on the four labels. This includes the [fixed odd parity in the next subsection](#ou-spin-coordinate-fixed-odd-parity). The repeated-coordinate example and both distinct-prime scans above always use the original fixed coordinate $x_0$.
+
+### Zero-generated four-label gap supports and their frequencies {#ou-spin-coordinate-four-label-zero-frequencies}
+
+How large a class do the preceding zero witnesses represent, and how often does it occur? The following written deduction answers both questions. At every fixed even width and every fixed choice of distinct primes, each address occurs at arbitrarily large heights. For $e\ge2$, we count exactly the four-label supports requiring a third batch to attain the adaptive optimum, and obtain conditional and unconditional limits under uniform sampling of distinct zero occurrence indices. For the first $d$ primes, the same relative frequency laws hold at growing width when $d^2\log(d+1)=o(\log T)$. The analytic argument uses the book's [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the classical estimates cited below. These deductions are not formalized in this book.
+
+**The complement-pair criterion and count.** Let $n\ge4$ be even, $d=n-1$, $E_n=\{x\in\mathbb F_2^n:\sum_i x_i=0\}$, $M=|E_n|=2^d$, and $L=M/2=2^{n-2}$. The queries remain all coordinate-pair comparisons and the fixed calibrated read $\alpha(x)=x_0$. A four-element support has exactly one balanced partition if and only if it consists of a complementary pair $\{u,u+\mathbf1\}$ and two other addresses $v,w$ with $\alpha(v)=\alpha(w)$.
+
+For necessity, use the [preceding signature classification](#ou-spin-coordinate-four-label-width), writing $B$ for the unique balanced signature. Each parity class of coordinate signatures has at most two distinct members differing by $B$. Both classes occur, and at least one has two members. Pair queries therefore supply exactly $B$ and two singleton partitions isolating the two labels of one half of $B$. The two labels in the other half agree on every pair query. For two addresses with this property, every pair of coordinates of their difference sums to zero, so all coordinates of the difference are equal. Distinctness forces that difference to be $\mathbf1$. Calibration must split this complementary pair. Neither a constant nor $B$ splits it, and another balanced partition would violate uniqueness. Calibration must therefore isolate one label of this half and be constant on the other two labels.
+
+Conversely, pair queries do not split $u,u+\mathbf1$, so any balanced pair partition has this pair as an entire half. There is at most one such partition. Calibration splits the pair and is constant on $v,w$, so it is a singleton partition. The preceding classification supplies at least one balanced partition, hence exactly one. Since $v,w$ have the same calibrated value, they are not complementary. Each address has only one complement, excluding any further complementary pair. The doubled complement class is thus unique. Choose it among the $L$ classes, choose two distinct other classes, and choose the common calibrated value of their representatives. Each class has exactly one representative of each calibrated value. The family $\mathcal G_n$ of gap supports therefore has size and proportion
+
+$$
+G_n=2L\binom{L-1}{2}=L(L-1)(L-2),\qquad q_n=\frac{G_n}{\binom{2L}{4}}=\frac{6(L-2)}{(2L-1)(2L-3)}\sim6\,2^{-n}.
+$$
+
+At $n=4$, $G_4=24$ and $q_4=12/35$. Width $n=2$ has fewer than four addresses and is outside the result. The preceding exact budgets give $J-H=\lfloor(e+1)/3\rfloor$ on this class, positive exactly when $e\ge2$, with $K=3$ then. At $e=0,1$ the same combinatorial class has one balanced partition but no positive two-batch penalty. Below, take $e\ge2$ and let the event “gap” mean that the sampled support belongs to $\mathcal G_n$.
+
+**Sampling zero occurrence indices.** Choose a tuple $P=(p_1,\ldots,p_d)$ of distinct primes. At each positive zero ordinate $\gamma$, assign free bit one to a negative $\cos(\gamma\log p_j)$, fix either sign convention at cosine zeros, and append the even-parity bit. Let $N(T)$ count occurrences with $0<\gamma\le T$, with analytic multiplicity, and let $N_x(T)$ count those at address $x$. The uniform estimate proved below gives, at fixed width and fixed primes, $N_x(T)=N(T)M^{-1}(1+O_{d,p_1,\ldots,p_d}(1/\log T))$. Thus every address occurs at unbounded heights, and every counted support is realized by actual zeros arbitrarily high. The fixed sign convention assigns one address to each ordinate, so four different addresses have different ordinates. No simplicity or rational independence of zero ordinates is assumed.
+
+Choose a uniformly random four-element subset of the $N=N(T)\ge4$ occurrence indices, equivalently an ordered uniform sample without replacement. Let $A$ be the event of four distinct addresses. A four-address support $S$ is realized by exactly $w_T(S)=\prod_{x\in S}N_x(T)$ occurrence subsets. Whenever the conditioning event has positive probability, the exact finite-height formulas are
+
+$$
+\begin{aligned}\Pr_T(\mathrm{gap}\mid A)&=\frac{\sum_{S\in\mathcal G_n}w_T(S)}{\sum_{S\in\binom{E_n}{4}}w_T(S)},\\
+\Pr_T(\mathrm{gap})&=\frac{\sum_{S\in\mathcal G_n}w_T(S)}{\binom N4}.\end{aligned}
+$$
+
+With $n$ and the primes fixed, every weight is $(N/M)^4(1+o(1))$ as $T\to\infty$. Writing $(M)_4=M(M-1)(M-2)(M-3)$ gives
+
+$$
+\begin{aligned}\Pr_T(\mathrm{gap}\mid A)&\longrightarrow q_n,\\
+\Pr_T(\mathrm{gap})&\longrightarrow\frac{24G_n}{M^4}=\frac{3(L-1)(L-2)}{2L^3},\\
+\Pr_T(A)&\longrightarrow\frac{(M)_4}{M^4}.\end{aligned}
+$$
+
+At $n=4$ the conditional limit is $12/35$ and the unconditional limit is $9/64$. Distinct occurrence indices can share an address or belong to the same multiple zero, which explains the difference. Uniform sampling of four-element subsets of the observed distinct address catalogue instead gives exactly $q_n$ once all $M$ addresses have appeared. None of these sampling laws concerns four consecutive zeros.
+
+**A uniform sign-box estimate including boundaries.** Put $\ell=\log T$, $W=\sum_j\log p_j$, and $b_P=\sum_j\log p_j/(\sqrt{p_j}-1)$. In this analytic argument let $h$ denote the Fourier degree, with integer $h\ge1$, $q=h+1\ge16d$, and $R=hW$. There are absolute constants $C,T_0$ such that all $T\ge T_0$, all choices of distinct primes, all sign words, and all assignments of boundary signs satisfy
+
+$$
+\max_{x\in E_n}\left|\frac{M N_x(T)}{N(T)}-1\right|\le C\left[\frac d q+\frac{b_P}{\ell}+(2h+1)^d\frac{e^{R/2}(\log(3T)+R)^2}{T\ell}\right].
+$$
+
+**Analytic input and prime-power separation.** Write $\rho=1/2+i\gamma$ for a nontrivial zero, and let $\Lambda$ be the von Mangoldt function. The classical inputs are $N(T)=\frac{T}{2\pi}\log\frac{T}{2\pi e}+O(\log T)\asymp T\log T$ and the following uniform formula. For every real $z>1$ and $T\ge2$, choose a nearest prime power $q_0$ to $z$. With an absolute implied constant,
+
+$$
+\begin{aligned}\sum_{0<\gamma\le T}z^\rho&=-\frac{\Lambda(q_0)}{2\pi}J_T(\log(z/q_0))+O\left(z\log^2(Tz)+\frac{\log T}{\log z}\right),\\
+J_T(v)&=\int_0^T e^{ivt}\,dt.\end{aligned}
+$$
+
+The sum includes the height endpoint and counts multiplicities. If $z=q_0=p^r$, the main term has its full $\log p$ coefficient and $J_T(0)=T$. The frozen RH is used precisely to replace $z^\rho/\sqrt z$ by $e^{i\gamma\log z}$. [Ford–Soundararajan–Zaharescu, *On the distribution of imaginary parts of zeros of the Riemann zeta function, II*, arXiv:0805.2745v3, p. 2 (1.2) and p. 4 (1.6)](https://arxiv.org/pdf/0805.2745v3)
+
+For a nonzero integer vector $m$ with $|m_j|\le h$, set $\lambda=\sum_jm_j\log p_j$. Unique factorization gives $\lambda\ne0$ and writes $z=e^{|\lambda|}=a/b>1$ in lowest terms, with $ab=\prod_jp_j^{|m_j|}\le e^R$ and $\log z\ge(a-b)/a\ge1/a$. A power of two in $[z,2z]$ gives $q_0\le2z$. If $z\ne q_0$, the nonzero integer $a-bq_0$ gives $|z-q_0|\ge1/b$ and hence
+
+$$
+|\log(z/q_0)|\ge\frac{|z-q_0|}{\max(z,q_0)}\ge\frac1{2a},\qquad |J_T(\log(z/q_0))|\le4a.
+$$
+
+After division by $\sqrt z$, the off-resonant main term and the remainder are bounded by $C\sqrt{ab}(\log(3T)+R)^2$. Indeed, $a/\sqrt z=\sqrt{ab}$, $\sqrt z\le\sqrt{ab}$, $1/(\sqrt z\log z)\le\sqrt{ab}$, and $\Lambda(q_0)\le\log(2z)\le\log2+R$. If $z$ is an integer prime power, unique factorization forces exactly one nonzero coordinate of $m$. The normalized character mean therefore satisfies
+
+$$
+\begin{aligned}\widehat\mu_T(m):=\frac1{N(T)}\sum_{0<\gamma\le T}e^{i\gamma\lambda}&=b_m+O\left(\frac{e^{R/2}(\log(3T)+R)^2}{T\ell}\right),\\
+b_{\pm r e_j}&=-\frac{T\log p_j}{2\pi N(T)p_j^{r/2}}\quad(1\le r\le h).\end{aligned}
+$$
+
+All other nonzero modes have $b_m=0$. Here $e_j$ is an integer coordinate unit vector, and negative frequencies use complex conjugation. This exhausts the prime-power resonances that must be retained.
+
+**Product brackets and coefficients.** On the normalized circle phase $\gamma\log p_j/(2\pi)$, each prescribed sign is a semicircle indicator $I_j$ of length $1/2$. Degree-$h$ Selberg brackets $m_j\le I_j\le M_j$ have means $1/2-1/q$ and $1/2+1/q$, respectively. The off-endpoint inequalities and continuity give $m_j\le0$ and $M_j\ge1$ at each endpoint, so the same brackets cover either boundary sign. [Ford–Soundararajan–Zaharescu, arXiv:0805.2745v3, p. 6, Selberg polynomials](https://arxiv.org/pdf/0805.2745v3)
+
+Write $a_0=1/2+1/q$, $\Delta=2/q$, and $v=2^{-d}$. Separation of the variables gives the following polynomials and their Haar means:
+
+$$
+\begin{aligned}P^+&=\prod_jM_j,\qquad P^-=P^+-\sum_j(M_j-m_j)\prod_{i\ne j}M_i,\\
+a_+&=a_0^d,\qquad a_-=a_0^d-d\Delta a_0^{d-1}.\end{aligned}
+$$
+
+Replace the factors of $\prod M_j$ by $I_j$ one at a time. Each difference is $M_j-I_j$ times a product of some $I_i$ and some $M_i$. Since $0\le I_i\le M_i$ and $0\le M_j-I_j\le M_j-m_j$, it is at most $(M_j-m_j)\prod_{i\ne j}M_i$. Summing proves $P^-\le\prod I_j\le P^+$ without requiring the minorants $m_j$ to be nonnegative. With normalized Haar integration and $q\ge16d$,
+
+$$
+\begin{aligned}1-4d/q&\le a_-/v\le1\le a_+/v\le e^{2d/q},\qquad \int|P^+|=a_0^d,\\
+\int|P^-|&\le a_0^d+d\Delta a_0^{d-1}\le\tfrac54e^{1/8}v<2v.\end{aligned}
+$$
+
+Each Fourier coefficient of either bracket is bounded by its absolute integral, hence by $2v$. Its constant coefficient differs from $v$ by $O(vd/q)$, and there are at most $(2h+1)^d$ modes. The sum of the absolute pure-axis resonances is at most $\frac{T}{\pi N(T)}\sum_j\log p_j\sum_{r\ge1}p_j^{-r/2}=O(b_P/\ell)$. Substituting the character estimate term by term bounds their contribution by $O(vb_P/\ell)$ and all remaining errors by $O(v(2h+1)^d e^{R/2}(\log(3T)+R)^2/(T\ell))$. Divide both brackets by $v$ to obtain the uniform estimate, with no extra factor $2^d$. Boundary signs and $\gamma=T$ are included throughout.
+
+**Fixed primes and growing width.** For fixed $d,p_1,\ldots,p_d$, take $h=\lfloor\ell/(2W)\rfloor$. Eventually $q\ge16d$, and $R\le\ell/2$. The mode count is a fixed power of $\ell$, so the last term is $O_{d,P}(T^{-3/4}\ell^{d+1})$, while the first two are $O_{d,P}(1/\ell)$. This proves the fixed-prime relative error and unbounded occurrence used above.
+
+Now take the first $d$ primes. Write $\psi(y)=\sum_{p^r\le y}\log p$, $\theta(y)=\sum_{p\le y}\log p$, and $\pi(y)=\#\{p\le y:p\text{ prime}\}$, with $r\ge1$ in the first sum. The [frozen Chebyshev bound used in the preceding section](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le) gives $\psi(y)\sim y$. Higher prime powers contribute at most $O(\sqrt y\log^2y)$, so $\theta(y)\sim y$. From $\pi(y)\ge\theta(y)/\log y$, choosing a sufficiently large fixed multiple $y=C_1d\log(d+1)$ gives $\pi(y)\ge d$. Thus $p_d=O(d\log(d+1))$, $W=O(d\log(d+1))$, and $b_P\le W/(\sqrt2-1)$. In the following range choose the degree
+
+$$
+\begin{aligned}d^2\log(d+1)&=o(\ell),\qquad h=\left\lfloor\sqrt{d\ell/W}\right\rfloor,\\
+h/d&\longrightarrow\infty,\qquad R=O(\sqrt{dW\ell})=o(\ell).\end{aligned}
+$$
+
+Since $W\ge d\log2$, we have $h=O(\sqrt\ell)$ and $\log((2h+1)^d)=O(d\log\ell)=o(\ell)$. The last step uses $d=o(\sqrt\ell)$ in this range. All three terms in the uniform estimate tend to zero, giving $N_x(T)=(1+o(1))N(T)/M$ uniformly over every sign word. This applies to any sequence of odd $d=n-1$ satisfying the condition. Fixed width allows any fixed distinct primes. The growing-width conclusion here concerns the first $d$ primes. Prime choices varying arbitrarily with $T$ require separate control of the three terms in the uniform estimate.
+
+Finally, every four-address support now has weight $(N/M)^4(1+o(1))$ uniformly. Summing over any support family preserves this relative error, so even when the gap family has vanishing proportion,
+
+$$
+\begin{aligned}\Pr_T(\mathrm{gap}\mid A)&=q_n(1+o(1)),\\
+\Pr_T(\mathrm{gap})&=\frac{24G_n}{M^4}(1+o(1)),\qquad \Pr_T(A)=\frac{(M)_4}{M^4}(1+o(1)).\end{aligned}
+$$
+
+The unconditional formulas also use $(N)_4=N^4(1+O(1/N))$. In this range $M=\exp(O(d))=T^{o(1)}$, while $N(T)\asymp T\log T$, so each address population tends to infinity and the conditioning event eventually has positive probability. These frequency laws retain the original deterministic query family and shared global flip budget.
 
 ### A fixed odd parity can serve as the calibrated bit {#ou-spin-coordinate-fixed-odd-parity}
 

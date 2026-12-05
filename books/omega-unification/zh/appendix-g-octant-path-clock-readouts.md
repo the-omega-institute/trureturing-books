@@ -285,6 +285,35 @@ $L$ 随 $q$ 递增，例如其导数为 $2(1+q)/(1-q)^3-2/(1+q)^3>0$。代入 $p
 最后补上 $n$ 项，每项取 $-\sum_{j\le n}x_j/n$。新向量总和为零，首项仍为一。补入项的最大绝对值是 $O(n^{-\min(1,\sigma)})$，因为上述各区间均避开 $1$；其输出至多再乘以行和界 $(1-q)^{-2}$。原向量补零延长时输出也只是尾部添零。将总和为零的新向量的正负部分除以共同质量，得到两种真正的概率制备，输入差与输出差之比仍无界。[素数幂读数](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437496788) · [逆误差界](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437518506) · [定量反例与区间复算](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437537987)
 :::
 
+<a id="ou-prime-register-selection"></a>
+
+**只读几个素数寄存器，哪些组合足以稳定审计延迟？** 让每个寄存器对同一组固定的延迟概率测量 [@prop-ou-prime-delay-audit] 的归一斜率跳。设 $S$ 为所选素数集合，$x$ 为两种制备的概率差，联合读数误差取 $\max_{p\in S}\|T_{p,n}x\|_\infty$。每个有限 $n$ 的单寄存器系统都可以回代。现在问的是，当延迟档数增多时，能否一直使用同一个误差放大上界。
+
+::: {.proposition #prop-ou-prime-register-selection title="六个素数寄存器中稳定审计所需的极小组合" status="written-proof" proof="pf-ou-prime-register-selection" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1620, comments 7437718405 and 7437828575" request="https://github.com/the-omega-institute/trureturing-requests/issues/1625"}
+在 $\{2,3,5,7,11,13\}$ 的非空子集 $S$ 上，存在一个仅依赖 $S$ 的常数 $C$，使下式对所有有限档数 $n$ 及任意两种概率制备的差 $x$ 同时成立
+
+$$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
+
+当且仅当 $S$ 包含 $\{11\},\{13\},\{3,7\},\{5,7\}$ 四者之一。前两项的充分性由单素数结论给出。后两对可分别取 $C=48$ 和 $20$。
+:::
+
+::: {.proof #pf-ou-prime-register-selection}
+写 $q_p=p^{-1/2}$，令 $U_j$ 将第 $i$ 个输出对应到第 $ij$ 个输入，越界补零。取 $P=\sum_{j=1}^4 c_jU_j/1000$、$Q=\sum_{j=1}^4 d_jU_j/1000$。下表给出两对寄存器的系数，以及 $PT_{p,n}+QT_{s,n}-I$ 的最大范数上界 $D$。
+
+| $(p,s)$ | $(c_1,c_2,c_3,c_4)$ | $(d_1,d_2,d_3,d_4)$ | $D$ 小于 |
+| --- | --- | --- | --- |
+| $(3,7)$ | $(-225,118,71,-47)$ | $(1225,-503,-371,133)$ | $0.943874$ |
+| $(5,7)$ | $(-1042,680,262,-513)$ | $(2042,-1292,-512,813)$ | $0.639427$ |
+
+利用 $U_jU_m=U_{jm}$，对乘积指标至 $80$ 的各项先合并系数再取绝对值。每个 $j$ 的尾由 $\sum_{m>\lfloor80/j\rfloor}m q_p^{m-1}$ 及相应滤波系数的绝对值控制。于是 $C=(\sum_j(|c_j|+|d_j|))/(1000(1-D))$ 是可用上界。增加寄存器只会增加右端的最大值。
+
+任何不包含上述四种组合的子集，都包含于 $\{2,7\}$ 或 $\{2,3,5\}$。对于这两种集合，可分别构造同一个完全乘性函数 $\chi$ 同时消去集合内的所有级数 $B_p=\sum_{m\ge1}m q_p^{m-1}\chi(m)$。对 $\{2,7\}$，在素数 $2,3,5,7$ 上取坐标 $(-0.9741999071,-0.99,-0.99,0.7515936022)$，首末坐标允许在各自中心的 $10^{-6}$ 半径内调整。对 $\{2,3,5\}$，在 $2,3,5,7,11,13,17,19$ 上取 $(-0.95742403,-0.99312445,0.05005393,0.52527,-0.99261,-0.83093,-0.99859,-0.99285)$，允许调整前三个坐标，半径相同。其余素数坐标取零。这些坐标定义未知输入的数学见证。
+
+两份区间证书用中心雅可比逆的二进有理近似 $A$ 校正 $B=(B_p)_{p\in S}$。两素数盒内 $z\mapsto z-AB(z)$ 的最大范数压缩系数小于 $0.000041$，三素数盒内小于 $0.000269$。中心位移分别小于 $5.1\cdot10^{-11}$、$3.663\cdot10^{-9}$，因此两者均将盒映入自身。证书验证 $\det A\ne0$，故不动点为共同零点。前 $160$ 项以后，用 $\sum_{m>160}m q_p^{m-1}$ 盖住函数尾，逐坐标导数的尾用 $\sum_{m>160}m^2q_p^{m-1}$ 盖住。
+
+两组见证均满足 $|\chi(k)|\le k^{-0.0001}$。截取 $x_j=\chi(j)$ 到第 $n$ 项，完全乘性将每个输出化为 $jm>n$ 的负尾和，大小至多 $(1-q_p)^{-2}n^{-0.0001}$，而 $x_1=1$。在后面平均补入总量 $-\sum_{j\le n}x_j$ 的 $n$ 项，新添的最大绝对值也是 $O(n^{-0.0001})$。所有测量输出仍趋零。将正负两部分按共同质量归一，便得到误差比无界的两种概率制备。[两寄存器证书](https://github.com/the-omega-institute/trureturing-requests/issues/1620#issuecomment-7437718405) · [三寄存器证书](https://github.com/the-omega-institute/trureturing-requests/issues/1620#issuecomment-7437828575)
+:::
+
 <a id="ou-octant-gate-tomography"></a>
 
 **从八槽原胞能反读多少素数权重？**　`MODEL / ARGUED` 将 §38.18 的八条体对角射线按三个符号的乘积分成两组，每组四条。再加四条坐标轴，得到三个两两互无偏的实正交基。把 §30.12 的八个槽用于上文的四维编码，一次观察覆盖两个基，每个基的权重各为一半。64 个双侧门中，32 个保留三个基，另外两组各 16 个按相反方向循环置换三基。对任意实四维密度矩阵，先按原槽读一次，再在独立制备上加一个循环门读一次，即可重建全矩阵。只读第一组时，四个不同的坐标轴纯态都有完全相同的八个布居。复态的虚反对称部分也超出这些实测量的范围。
@@ -359,29 +388,7 @@ $(j_2,j_3)$ 的分布趋向全部 $64$ 个地址的均匀分布，$(j_2,j_2)$ �
 
 若装置以概率 $\alpha$ 重放同一门词，其余时候在同一深度独立重抽，则猜中率超出 $1/2$ 的部分为 $\alpha(U_d-1/2)$，因为重抽分支使两个信道独立地完全去极化。若施门后每个信号还以概率 $\eta$ 独立替换为 $I_4/4$，只要迹掉其中一个，输出便与门词深度无关。此时只有同词重放且两信号都保留的分支贡献辨识增益，结果为 $\alpha(1-\eta)^2(U_d-1/2)$。
 
-**有限零点表留下多大的单次可辨信号？** 沿用前面的底数 $2,3$ 八等分相位钟与字典序卦门。每一步从 Odlyzko 表的前 $10{,}000$ 个正虚部记录独立、有放回抽样，两侧共用该步的记录。按表值两侧各 $3\cdot10^{-9}$ 的闭区间标定门。深度一、深度二的先验各半，只给观察者一次普通信道调用，可以携带任意量子参考。
-
-::: {.proposition #prop-ou-finite-zero-quantum-query title="有限零点样本的一次量子查询界" status="written-proof" proof="pf-ou-finite-zero-quantum-query" repository="https://github.com/the-omega-institute/trureturing-experiments" source="One quantum query with a finite zero table" request="https://github.com/the-omega-institute/trureturing-requests/issues/1634"}
-在上述标定下，最优猜中率满足 $0.532092033<P_1<0.532092061$。把信号与四维参考制成最大纠缠态，猜中率严格小于 $0.53209126$。
-:::
-
-::: {.proof #pf-ou-finite-zero-quantum-query}
-令 $p$ 为整数频数表归一化所得的门分布，$p*p$ 为同一群乘法下的两步分布。把信号指标排在前，取未归一化的 Choi 差矩阵 $C=\sum_g (p_g-(p*p)_g)\operatorname{vec}(U_g)\operatorname{vec}(U_g)^\dagger$。校验程序用 $128$ 位 Arb 区间逐一检查每条记录在两只钟上均落入唯一格，随后全部以有理数计算。矩阵 $G$ 确定纯探针，$K=I_4\otimes G$。对称矩阵 $-I<S<I$ 给出测量效应 $(I\pm S)/2$，从而给出下界 $1/2+\operatorname{tr}(SKCK^\top)/(4\operatorname{tr}(G^\top G))$。
-
-上界证书满足 $Y\pm C>0$ 和 $\operatorname{tr}_{\rm signal}Y<uI$。对 $KCK^\dagger$ 的正、负谱子空间分别用这两个不等式，得到 $\|KCK^\dagger\|_1\le\operatorname{tr}(KYK^\dagger)\le u\operatorname{tr}(G^\dagger G)$。纯化和施密特分解表明，四维参考足以覆盖所有探针，故 $1/2+u/4$ 界住最优猜中率。对最大纠缠探针另用 $B\pm C>0$ 得上界 $1/2+\operatorname{tr}(B)/16$。原稿列出 $G,S,Y,u,B$ 的有理数证书，逐个顺序主子式验证正定，并以整数比较得出陈述中的三个严格界。[固定版本的表格约定与矩阵证书](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/zero-query.md)
-:::
-
-::: {.proposition #prop-ou-trigram-query-moments title="一次和两次调用分别看见哪些频数误差" status="written-proof" proof="pf-ou-trigram-query-moments" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Which gate-frequency errors can one or two uses see?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1635"}
-以 $s,t\in\{-1,1\}^3$ 表示门的两侧标签。记 $\chi_A$ 为掩码 $A$ 选中坐标的乘积，$c_{AB}=\mathbb E[\chi_A(s)\chi_B(t)]$。一次普通调用的全部信道统计恰好确定 $A,B\in\{0,\ldots,6\}$ 的 $49$ 个矩，包括恒为一的归一化项。在 $64$ 个权重上，测量映射的核维数为 $15$。若权重全正，则一步与任意指定的 $d\ge2$ 步给出相同的单次调用信道，当且仅当这 $49$ 项中的 $48$ 个非常数矩全部为零。两次并行调用若共用同一次抽出的门，完整信道统计能确定全部 $64$ 个矩。
-:::
-
-::: {.proof #pf-ou-trigram-query-moments}
-取四元数坐标单位 $e_i$，令 $T_{ij}(x)=e_i x\bar e_j$。由 $\operatorname{tr}(x\mapsto a x\bar b)=4\operatorname{Re}(a)\operatorname{Re}(b)$，向量 $\operatorname{vec}(T_{ij})/2$ 构成正交归一基。以此基表示归一化 Choi 态，其 $(i,j),(k,l)$ 元为 $c_{m_i\oplus m_k,m_j\oplus m_l}/16$，其中 $(m_0,m_1,m_2,m_3)=(0,1,2,4)$，$\oplus$ 为逐位异或。单侧出现的掩码恰为 $0$ 至 $6$。双侧可独立取遍，且不同 Walsh 特征正交，因此线性秩为 $49$。
-
-若全支撑的酉共轭平均在某个无迹矩阵上保持希尔伯特–施密特范数，则每个门的共轭结果相同。该矩阵于是与所有相对门乘积对易。两侧分别在固定的克莱因四元群陪集中变换标签，这些相对乘积包含全部 $16$ 个 $T_{ij}$ 的射影类。它们张满矩阵代数，其共同对易子仅有标量。在无迹矩阵单位球上由紧致性得到严格收缩。一步信道若等于它的第 $d$ 次幂，迭代即知所有无迹输入均映到零。这是完全去极化信道，在上述基中恰为 $48$ 个非常数矩消失。反向由幂等性成立。
-
-两次调用各带一个最大纠缠参考。共用同一门时，输出是纯 Choi 投影张量平方的均值。两个单次掩码可异或得到任意掩码，包括 $7=1\oplus6$。由字符反演即可复原权重。这一结论使用多次重做实验所估计的信道统计。上述零点样本有 $46$ 个可见非常数矩及全部 $15$ 个隐藏矩非零，归一化 Choi 态到 $I_{16}/16$ 的 Frobenius 距离平方为 $65641/50000000$。[掩码计数与有限样本复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0595cd756736088e8c73814e7850633e213a4541/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/trigram-query-moments.md)
-:::
+[有限零点表与卦门频矩](appendix-g-finite-trigram-channel-moments.md)
 
 <a id="ou-octant-two-frame-memory"></a>
 
