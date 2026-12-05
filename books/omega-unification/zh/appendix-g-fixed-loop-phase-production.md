@@ -2,6 +2,9 @@
 
 固定的 $30^3$ 指令环如何提供同一算术条目的相位副本？本页完整给出两种制备及其来源边界：完整水平载体经固定转换产生 $2mJ$ 相位；全分支受控投影把权重一的 $mJ$ 写入混合探针。后者的模长损失为 $O(m/M)$，辐角误差为 $O(m/M^2)$，因此在固定正半径下界上，每份相位误差 $\delta_\phi$ 可用 $O(\delta_\phi^{-2})$ 次受控调用保证。[有限李系数估计与相位访问](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-fixed-radius-score)证明混合读数与原律评分的合成。所有状态、重置、参考与联合操作的物理实现及校准费用保持 `MODEL` 身份。
 
+
+[带记录的原生端口构造](appendix-g-recorded-native-primitives.md#recorded-native-section-1)在独立复张量端口、共同经典标架、局部替换与不细分三重态的无损 Lüders 仪器这组明确 MODEL 前提下，推导所需联合 READ 的有限精度实现。[完整协议与联合误差](appendix-g-recorded-native-protocol.md#recorded-native-section-6)保留全部粗／辅助记录，包含中止运行，将输出传回原物理地址，并联合归还全部私有态；[生产者接口](appendix-g-recorded-native-producer.md#recorded-native-section-9)逐项保留本页的曲线、两次遍历、相位符号、坐标／半径域及原律评分。
+
 ## 固定指令环到带参考的相位态
 
 <a id="mirror-arc-qomega-route-fixed-loop-compiler"></a>
@@ -424,4 +427,4 @@ $$
 
 这里 $R$ 列全复用记忆，$\mathcal G_a$ 是理想保留信道及所需替换，实际 $\widehat{\mathcal G}_a$ 包含相应参考操作。证书同时给正确相干作用和与任意旁观系统的参考解耦。收缩与逐步三角不等式给整个有限字、再给 $j$ 次制备的误差至多初态误差加 $\sum_a e_a$，重置和准备步骤均须计入。全 diamond 域是一个充分条件；若证明全部可达联合输入在一个不变域内，只在该域及其旁观关联上给同样证书也足够。丢弃且不再使用的浴无须返回初态，复用记忆必须计入。
 
-由此，同一环在明确相干模型中的有限相位复制和原律消费者已经接通；原生张量编码、相位固定的联合耦合或联合 READ、以及带实际费用的重复参考过程仍未实例化。下一项有用的来源工作是对**一个实际提出的原生联合端口**核对 $D_{01}P,PD_{10}$、三维补空间相干性和上述有限时域的参考返回证书，并核对其费用；这会直接决定现有生产者能否落到该端口。没有新的端口或过程证据时，本来源判断止于这条精确边界，重复假设同一受控接口不能进一步推出内生物理来源或统一理论。
+同一环的有限相位复制与原律消费者已在明确相干模型中接通。[原生端口、完整协议与账本](appendix-g-recorded-native-primitives.md#recorded-native-section-1)进一步从独立寻址的左 Hurwitz 信道、局部替换及记录式无损单重态／三重态仪器，条件地构造这里的联合 READ；其[固定输出及联合返回证明](appendix-g-recorded-native-protocol.md#recorded-native-section-5)覆盖 $D_{01}P,PD_{10}$、秩三补空间相干性、全部失败历史和任意旁观系统。这使联合 READ 成为该明确张量模型中的推导结果。实际原生张量端口和无损仪器的实例、经典标架或复用设备记忆的联合证书，以及[每个执行动作的费用上比较](appendix-g-recorded-native-protocol.md#recorded-native-section-8)，仍须由具体过程提供。来源标量点击律不建立这些物理前提；条件数学构造也不推出内生物理来源或统一理论。
