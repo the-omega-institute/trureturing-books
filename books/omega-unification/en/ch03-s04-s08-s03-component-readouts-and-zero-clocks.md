@@ -200,7 +200,7 @@ Take a coordinate with $|F_k|=c$. Divide its measured mean by $F_k$ and clip
 to $[-1,1]$ for error at most $\varepsilon/c$. Estimating zero gives error
 at most $1$. Conversely, both $u=\pm m$ with $m=\min(1,\varepsilon/c)$
 admit the same all-zero data. Any estimate must err by at least $m$ for one
-of those values. [Fejér bound and calibration error][ou-full-clock-calibration]
+of those values. [Fejér bound and calibration error][ou-clock-calibration]
 :::
 
 `CERT` At $K=4$ and $t=1/8$, the full median $\lambda_3(G)>1.15495$, so the
@@ -223,7 +223,7 @@ bound below $-0.13$ on every interval. The finite total mass gives uniform
 convergence of the cosine sums, so the median is continuous in $t$. At some
 interior time, therefore, $\lambda_3(G)=1$ and the median estimate is zero for
 every $u$, while the first gain still has $F_1<-0.13$.
-[Numerical certificate for the vanishing median][ou-full-clock-blind]
+[Numerical certificate for the vanishing median][ou-clock-blind]
 
 `CERT` The tail bound gives two sufficient gain counts that hold at every
 time. With $K=198$ and $j=15$, the median satisfies $\lambda_q(G)<0.998226$,
@@ -239,12 +239,12 @@ only increase its atom's mass. The Fejér bound then gives at least one of
 the first nine gains with $|F_k(t)|>0.00883196$ at every time. The bit readings
 estimate the signed visibility of relative transport. Comparing the proper
 times of the two routes requires a clock comparison.
-[First-ordinate mass and nine-gain calibration][ou-full-clock-calibration]
+[First-ordinate mass and nine-gain calibration][ou-clock-calibration]
 
 [ou-full-clock-rh]: ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh
 [ou-full-clock-tail]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434023840
-[ou-full-clock-calibration]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434047808
-[ou-full-clock-blind]: https://github.com/the-omega-institute/trureturing-requests/issues/1575
+[ou-clock-calibration]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434047808
+[ou-clock-blind]: https://github.com/the-omega-institute/trureturing-requests/issues/1575#issuecomment-7434113379
 
 <a id="mirror-native-bridge-signed-revival"></a>
 

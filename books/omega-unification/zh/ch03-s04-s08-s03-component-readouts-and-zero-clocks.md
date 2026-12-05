@@ -195,7 +195,7 @@ $1+2c\sum_{k=1}^{K}(1-k/n)=1+Kc$，即得下界。
 $\varepsilon/c$。恒估为零给出误差上界 $1$。反过来，令
 $m=\min(1,\varepsilon/c)$，则 $u=\pm m$ 都允许观测向量为零。
 任何估计在这两个值中至少对一个误差不小于 $m$。
-[Fejér 下界与标定误差][ou-full-clock-calibration]
+[Fejér 下界与标定误差][ou-clock-calibration]
 :::
 
 `CERT` 取 $K=4$、$t=1/8$，全谱中位值 $\lambda_3(G)>1.15495$，
@@ -215,7 +215,7 @@ $(+,-,-,+,+,+)$，其中含空子式。两次变号给出两个负特征值，
 再加遗漏质量，所得上界均低于 $-0.13$。由于总质量有限，各矩的余弦级数
 一致收敛，故中位值随 $t$ 连续。区间内部必有一点使 $\lambda_3(G)=1$，
 此时所有 $u$ 的中位读数都为零，首阶增益仍满足 $F_1<-0.13$。
-[中位读数消失的数值证书][ou-full-clock-blind]
+[中位读数消失的数值证书][ou-clock-blind]
 
 `CERT` 余项界给出两组对所有时长都成立的充分增益数。
 $K=198$、$j=15$ 时，$\lambda_q(G)<0.998226$，足以在无误差时保住符号。
@@ -228,12 +228,12 @@ $K=40{,}568$、$j=4{,}307$ 时，$\lambda_q(G)<0.038174$，
 映到相位后，重合只会增加该原子的质量。由 Fejér 界，
 在任意时长，前九个增益至少有一个满足 $|F_k(t)|>0.00883196$。
 相对传播的有符号可见度由这些比特读数估计。比较两条路径的固有时
-需要另行比较时钟。[首纵标质量与九项标定界][ou-full-clock-calibration]
+需要另行比较时钟。[首纵标质量与九项标定界][ou-clock-calibration]
 
 [ou-full-clock-rh]: ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh
 [ou-full-clock-tail]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434023840
-[ou-full-clock-calibration]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434047808
-[ou-full-clock-blind]: https://github.com/the-omega-institute/trureturing-requests/issues/1575
+[ou-clock-calibration]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434047808
+[ou-clock-blind]: https://github.com/the-omega-institute/trureturing-requests/issues/1575#issuecomment-7434113379
 
 <a id="mirror-native-bridge-signed-revival"></a>
 
