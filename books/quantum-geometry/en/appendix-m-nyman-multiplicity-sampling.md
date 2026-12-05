@@ -535,7 +535,11 @@ The fourth rate has $r_k-e^{-\lambda/k}=o(1/k)$. Both rates belong to $[0,1]$, s
 $$
 \frac{\gamma-\delta}{3}\,T_4(\delta)=T_3(\gamma)-T_3(\delta).
 $$
-The factor $\gamma-\delta$ comes from differentiating the exponential along that interval. The two endpoints give the two triangle integrands. This form also holds at $\delta=\gamma$. With $\delta=-\lambda$, the term $T_3(-\lambda)$ tends to zero by dominated convergence since $x_1+x_2=1$ has area zero. The factor $\lambda/(\lambda+\gamma)$ tends to one, so $\lambda T_4(-\lambda)/3\to T_3(\gamma)$. Multiplying the finite-scale mass normalization $A_k^+/k^{d+3}$ by $k(1-r_k)$ gives the divergent-scale normalization $(1-r_k)A_k^+/k^{d+2}$. At each fixed $\lambda$ this gives the coefficient $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$, which tends to $bC_{\mathrm{tie}}T_3(\gamma)$. Here the cutoff limit is taken at each fixed $\lambda$ before sending $\lambda$ to infinity. [Endpoint limit of the simplex average](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit)
+The factor $\gamma-\delta$ comes from differentiating the exponential along that interval. The two endpoints give the two triangle integrands. This form also holds at $\delta=\gamma$. It is the divided-difference recursion for the exponential under the Genocchi–Hermite simplex formula. [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1#page=19)
+
+With $\delta=-\lambda$, the term $T_3(-\lambda)$ tends to zero by dominated convergence since $x_1+x_2=1$ has area zero. The factor $\lambda/(\lambda+\gamma)$ tends to one, so $\lambda T_4(-\lambda)/3\to T_3(\gamma)$. [Endpoint limit of the simplex average](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit)
+
+**Hand derivation.** Multiplying the finite-scale mass normalization $A_k^+/k^{d+3}$ by $k(1-r_k)$ gives the divergent-scale normalization $(1-r_k)A_k^+/k^{d+2}$. At each fixed $\lambda$ this gives the coefficient $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$, which tends to $bC_{\mathrm{tie}}T_3(\gamma)$. Here the cutoff limit is taken at each fixed $\lambda$ before sending $\lambda$ to infinity.
 
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
