@@ -47,6 +47,7 @@
   - [15.5 跨账本投影桥、正交时空律、64 卦模 4 整除门与三大未闭合红线](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
     - [同一个零点制备种子和门址](ch15-s05-s01-one-zero-gate-and-seed.md)
     - [三个切面的观测历史能辨认什么？](ch15-s05-s02-prime-octant-records.md)
+    - [Spin(n) 极小圆弧、Clifford 提升符号与尖锐探针标定](ch15-s05-s03-spin-minimizing-arc-signs.md)
 
 # 终章与附录
 
