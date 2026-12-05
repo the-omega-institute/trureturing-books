@@ -632,6 +632,109 @@ $$
 
 分类证明只用校准查询区分互补地址。因此，若将它换成任何预先固定、单独提供且区分互补地址的二元读数，用该读数在四标签上的归一化签名代替 $c_0$，分类和预算仍成立。[下一节的固定奇数项奇偶位](#ou-spin-coordinate-fixed-odd-parity)即属此类。上面的重复坐标实例和两次互异素数扫描始终使用原固定坐标 $x_0$。
 
+### 零点生成的四标签间隙支持及其频率 {#ou-spin-coordinate-four-label-zero-frequencies}
+
+上述零点实例属于多大的一类支持，又以什么频率出现？下面给出完整书面推导。对每个固定的偶数宽度和每组固定互异素数，每个地址都在任意高处出现。当 $e\ge2$ 时，四标签支持中恰需第三批才能达到自适应最优值的比例可以精确计数，均匀抽取不同零点出现指标时也有精确的条件与无条件极限。对前 $d$ 个素数，若 $d^2\log(d+1)=o(\log T)$，同一相对频率结论还对增长的宽度一致成立。解析部分使用本书的[冻结经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)与下引经典估计，这些推导本身未在本书形式化。
+
+**互补对判据与计数。** 取偶数 $n\ge4$，令 $d=n-1$，$E_n=\{x\in\mathbb F_2^n:\sum_i x_i=0\}$，$M=|E_n|=2^d$，$L=M/2=2^{n-2}$。仍只允许全部坐标对比较和固定校准读数 $\alpha(x)=x_0$。一个四元素支持恰有一个平衡分割，当且仅当它由一个互补对 $\{u,u+\mathbf1\}$ 和另两个地址 $v,w$ 组成，其中 $\alpha(v)=\alpha(w)$。
+
+先证必要性。沿用[前述签名分类](#ou-spin-coordinate-four-label-width)，唯一平衡签名记为 $B$。每个坐标签名奇偶类至多含两个相差 $B$ 的不同成员，两类都出现，且至少一类含两个成员。因此坐标对查询恰给出 $B$ 和两个单点分割，后两者分别孤立 $B$ 某一半的两个标签。另一半的两个标签对每个坐标对查询都给出相同答案。两个地址若满足这一条件，其差的任意两坐标之和均为零，所以差的所有坐标相等。地址不同，差便是 $\mathbf1$。校准必须分开这个互补对。常量查询和 $B$ 都不能分开它，另一个平衡分割会违反唯一性，所以校准是孤立这一半某个标签的单点分割，并在另两个标签上取相同值。
+
+反之，坐标对查询不能分开 $u,u+\mathbf1$，故任何平衡坐标对分割都以这一对为完整的一半，这样的分割至多一个。校准分开它并在 $v,w$ 上取相同值，故为单点分割。前述分类保证至少一个平衡分割，所以恰有一个。$v,w$ 的校准值相同，因而不能互补。每个地址只有一个互补地址，也排除了其他互补对。因此该互补对唯一。从 $L$ 个互补类中选出这个双占类，再选两个不同的其他类，并选后两个代表的共同校准值。每个类对每个校准值恰有一个代表，故间隙支持族 $\mathcal G_n$ 的大小及其在全部四元素支持中的比例为
+
+$$
+G_n=2L\binom{L-1}{2}=L(L-1)(L-2),\qquad q_n=\frac{G_n}{\binom{2L}{4}}=\frac{6(L-2)}{(2L-1)(2L-3)}\sim6\,2^{-n}.
+$$
+
+$n=4$ 时，$G_4=24$，$q_4=12/35$。$n=2$ 的地址不足四个，不在此结论内。由前述精确预算，这类支持的 $J-H=\lfloor(e+1)/3\rfloor$，且仅当 $e\ge2$ 时为正，此时 $K=3$。$e=0,1$ 时同一组合类仍有一个平衡分割，但没有正的两批惩罚。以下“间隙”事件取 $e\ge2$，指抽到 $\mathcal G_n$ 中的支持。
+
+**按零点出现指标抽样。** 选定互异素数组 $P=(p_1,\ldots,p_d)$。在每个正零点纵坐标 $\gamma$，以 $\cos(\gamma\log p_j)$ 的负号为自由位一，在余弦为零处固定任选一个符号约定，再补偶校验位。令 $N(T)$ 按解析重数计算 $0<\gamma\le T$ 的出现次数，$N_x(T)$ 为其中地址为 $x$ 的次数。下证一致估计特别给出：固定宽度和固定素数组时，$N_x(T)=N(T)M^{-1}(1+O_{d,p_1,\ldots,p_d}(1/\log T))$。因此每个地址都在无界高度出现，每个上述支持都可由任意高处的实际零点实现。固定符号约定使同一纵坐标只有一个地址，故四个不同地址对应不同纵坐标。这里不假定零点单重，也不假定纵坐标有理独立。
+
+从 $N=N(T)\ge4$ 个出现指标中均匀选择一个四元素子集，等价地有序均匀无放回抽取四次。令 $A$ 表示四个地址互异。给定四地址支持 $S$，恰有 $w_T(S)=\prod_{x\in S}N_x(T)$ 个出现指标子集实现它。因此当条件事件概率为正时，有限高度的精确公式为
+
+$$
+\begin{aligned}\Pr_T(\mathrm{gap}\mid A)&=\frac{\sum_{S\in\mathcal G_n}w_T(S)}{\sum_{S\in\binom{E_n}{4}}w_T(S)},\\
+\Pr_T(\mathrm{gap})&=\frac{\sum_{S\in\mathcal G_n}w_T(S)}{\binom N4}.\end{aligned}
+$$
+
+固定 $n$ 和素数组，让 $T\to\infty$，每个权重都是 $(N/M)^4(1+o(1))$。记 $(M)_4=M(M-1)(M-2)(M-3)$，便有
+
+$$
+\begin{aligned}\Pr_T(\mathrm{gap}\mid A)&\longrightarrow q_n,\\
+\Pr_T(\mathrm{gap})&\longrightarrow\frac{24G_n}{M^4}=\frac{3(L-1)(L-2)}{2L^3},\\
+\Pr_T(A)&\longrightarrow\frac{(M)_4}{M^4}.\end{aligned}
+$$
+
+$n=4$ 的条件极限为 $12/35$，无条件极限为 $9/64$。不同出现指标可能有相同地址，也可能来自同一个重零点，这正是两个极限不同的原因。若改为从已观测到的不同地址目录中均匀抽取四元素子集，则全部 $M$ 个地址出现后比例恰为 $q_n$。这些抽样法都不是抽取四个连续零点。
+
+**包含边界的一致符号盒估计。** 令 $\ell=\log T$，$W=\sum_j\log p_j$，$b_P=\sum_j\log p_j/(\sqrt{p_j}-1)$。在本段用 $h$ 表示傅里叶次数，取整数 $h\ge1$，$q=h+1\ge16d$，$R=hW$。存在绝对常数 $C,T_0$，使所有 $T\ge T_0$、所有互异素数组、所有符号字及边界符号选择都满足
+
+$$
+\max_{x\in E_n}\left|\frac{M N_x(T)}{N(T)}-1\right|\le C\left[\frac d q+\frac{b_P}{\ell}+(2h+1)^d\frac{e^{R/2}(\log(3T)+R)^2}{T\ell}\right].
+$$
+
+**解析输入与素数幂分离。** 以 $\rho=1/2+i\gamma$ 表示非平凡零点，$\Lambda$ 表示 von Mangoldt 函数。所需经典输入是 $N(T)=\frac{T}{2\pi}\log\frac{T}{2\pi e}+O(\log T)\asymp T\log T$ 和下式。对所有实数 $z>1$、$T\ge2$，取离 $z$ 最近的素数幂 $q_0$，有绝对隐常数的一致公式
+
+$$
+\begin{aligned}\sum_{0<\gamma\le T}z^\rho&=-\frac{\Lambda(q_0)}{2\pi}J_T(\log(z/q_0))+O\left(z\log^2(Tz)+\frac{\log T}{\log z}\right),\\
+J_T(v)&=\int_0^T e^{ivt}\,dt.\end{aligned}
+$$
+
+求和包含高度端点并按重数计数。若 $z=q_0=p^r$，主项取完整的 $\log p$ 系数，$J_T(0)=T$。冻结 RH 恰用于将 $z^\rho/\sqrt z$ 换成 $e^{i\gamma\log z}$。[Ford–Soundararajan–Zaharescu, *On the distribution of imaginary parts of zeros of the Riemann zeta function, II*, arXiv:0805.2745v3，第 2 页 (1.2)、第 4 页 (1.6)](https://arxiv.org/pdf/0805.2745v3)
+
+对非零整数向量 $m$，$|m_j|\le h$，令 $\lambda=\sum_jm_j\log p_j$。唯一分解保证 $\lambda\ne0$，并使 $z=e^{|\lambda|}=a/b>1$ 为既约有理数，满足 $ab=\prod_jp_j^{|m_j|}\le e^R$，$\log z\ge(a-b)/a\ge1/a$。在 $[z,2z]$ 中有二的幂，所以最近素数幂 $q_0\le2z$。若 $z\ne q_0$，非零整数 $a-bq_0$ 给出 $|z-q_0|\ge1/b$，从而
+
+$$
+|\log(z/q_0)|\ge\frac{|z-q_0|}{\max(z,q_0)}\ge\frac1{2a},\qquad |J_T(\log(z/q_0))|\le4a.
+$$
+
+将一致公式除以 $\sqrt z$，离共振主项和余项均至多为 $C\sqrt{ab}(\log(3T)+R)^2$。这里 $a/\sqrt z=\sqrt{ab}$，$\sqrt z\le\sqrt{ab}$，$1/(\sqrt z\log z)\le\sqrt{ab}$，且 $\Lambda(q_0)\le\log(2z)\le\log2+R$。若 $z$ 恰为整数素数幂，唯一分解迫使 $m$ 仅有一个非零坐标。因而归一化字符均值满足
+
+$$
+\begin{aligned}\widehat\mu_T(m):=\frac1{N(T)}\sum_{0<\gamma\le T}e^{i\gamma\lambda}&=b_m+O\left(\frac{e^{R/2}(\log(3T)+R)^2}{T\ell}\right),\\
+b_{\pm r e_j}&=-\frac{T\log p_j}{2\pi N(T)p_j^{r/2}}\quad(1\le r\le h).\end{aligned}
+$$
+
+其他非零模态均有 $b_m=0$。这里 $e_j$ 是整数坐标单位向量，负频率取共轭。这就列尽了必须保留的素数幂共振。
+
+**乘积括界与系数。** 在归一化圆周相位 $\gamma\log p_j/(2\pi)$ 上，每个所需符号是长 $1/2$ 的半圆指标 $I_j$。次数 $h$ 的 Selberg 括界 $m_j\le I_j\le M_j$ 的均值分别是 $1/2-1/q$ 与 $1/2+1/q$。端点外的括界与连续性给出端点处 $m_j\le0$、$M_j\ge1$，所以任选端点符号仍受同一括界控制。[Ford–Soundararajan–Zaharescu，arXiv:0805.2745v3，第 6 页的 Selberg 多项式](https://arxiv.org/pdf/0805.2745v3)
+
+记 $a_0=1/2+1/q$，$\Delta=2/q$，$v=2^{-d}$。各变量分离，故以下两多项式及其 Haar 均值为
+
+$$
+\begin{aligned}P^+&=\prod_jM_j,\qquad P^-=P^+-\sum_j(M_j-m_j)\prod_{i\ne j}M_i,\\
+a_+&=a_0^d,\qquad a_-=a_0^d-d\Delta a_0^{d-1}.\end{aligned}
+$$
+
+逐个把 $\prod M_j$ 的因子替换成 $I_j$，每个差项都是 $M_j-I_j$ 乘上若干 $I_i$ 和 $M_i$。因 $0\le I_i\le M_i$ 且 $0\le M_j-I_j\le M_j-m_j$，差项至多为 $(M_j-m_j)\prod_{i\ne j}M_i$。相加即得 $P^-\le\prod I_j\le P^+$，并不要求 $m_j$ 非负。用归一化 Haar 积分及 $q\ge16d$，有
+
+$$
+\begin{aligned}1-4d/q&\le a_-/v\le1\le a_+/v\le e^{2d/q},\qquad \int|P^+|=a_0^d,\\
+\int|P^-|&\le a_0^d+d\Delta a_0^{d-1}\le\tfrac54e^{1/8}v<2v.\end{aligned}
+$$
+
+所以两个括界的每个傅里叶系数的模都不超过其绝对值积分，从而不超过 $2v$，常数项与 $v$ 相差 $O(vd/q)$，模态数至多 $(2h+1)^d$。纯坐标共振的绝对值之和至多 $\frac{T}{\pi N(T)}\sum_j\log p_j\sum_{r\ge1}p_j^{-r/2}=O(b_P/\ell)$。逐项代入字符估计后，共振贡献为 $O(vb_P/\ell)$，其余模态总贡献为 $O(v(2h+1)^d e^{R/2}(\log(3T)+R)^2/(T\ell))$。上下括界再除以 $v$，便得到所述一致估计，未引入额外的 $2^d$ 因子。端点符号和 $\gamma=T$ 都已包含在推导中。
+
+**固定素数与增长宽度。** 对固定 $d,p_1,\ldots,p_d$，取 $h=\lfloor\ell/(2W)\rfloor$，最终满足 $q\ge16d$，且 $R\le\ell/2$。模态数是 $\ell$ 的固定次幂，最后一项为 $O_{d,P}(T^{-3/4}\ell^{d+1})$，前两项为 $O_{d,P}(1/\ell)$。这证明了上面使用的固定素数组相对误差和无界出现性。
+
+现在专取前 $d$ 个素数。记 $\psi(y)=\sum_{p^r\le y}\log p$，$\theta(y)=\sum_{p\le y}\log p$，$\pi(y)=\#\{p\le y:p\text{ prime}\}$，第一项求和中 $r\ge1$。[前节的冻结 Chebyshev 界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)给出 $\psi(y)\sim y$。高次素数幂贡献至多 $O(\sqrt y\log^2y)$，故 $\theta(y)\sim y$。再用 $\pi(y)\ge\theta(y)/\log y$，取充分大的固定倍数 $y=C_1d\log(d+1)$，便有 $\pi(y)\ge d$。因此 $p_d=O(d\log(d+1))$，$W=O(d\log(d+1))$，且 $b_P\le W/(\sqrt2-1)$。在如下范围选择次数
+
+$$
+\begin{aligned}d^2\log(d+1)&=o(\ell),\qquad h=\left\lfloor\sqrt{d\ell/W}\right\rfloor,\\
+h/d&\longrightarrow\infty,\qquad R=O(\sqrt{dW\ell})=o(\ell).\end{aligned}
+$$
+
+又因 $W\ge d\log2$，$h=O(\sqrt\ell)$，所以 $\log((2h+1)^d)=O(d\log\ell)=o(\ell)$。最后一步使用该范围内 $d=o(\sqrt\ell)$。一致估计的三项都趋于零，故全部符号字一致满足 $N_x(T)=(1+o(1))N(T)/M$。这适用于任意满足该条件的奇数 $d=n-1$ 序列。固定宽度时允许任意固定互异素数组，增长宽度结论在这里专指前 $d$ 个素数。随 $T$ 任意改变素数组时，须另行控制一致估计中的三个量。
+
+最后，每个四地址支持的权重现在一致为 $(N/M)^4(1+o(1))$。对任一支持族求和都保留同一相对误差，因此即使间隙支持的比例趋于零，也有
+
+$$
+\begin{aligned}\Pr_T(\mathrm{gap}\mid A)&=q_n(1+o(1)),\\
+\Pr_T(\mathrm{gap})&=\frac{24G_n}{M^4}(1+o(1)),\qquad \Pr_T(A)=\frac{(M)_4}{M^4}(1+o(1)).\end{aligned}
+$$
+
+无条件公式还用了 $(N)_4=N^4(1+O(1/N))$。上述范围内 $M=\exp(O(d))=T^{o(1)}$，而 $N(T)\asymp T\log T$，所以每个地址的出现次数都趋于无穷，条件事件最终有正概率。频率结论沿用原来的确定性查询族与同一全局翻转预算。
+
 ### 固定的奇数项奇偶读数也可充当校准位 {#ou-spin-coordinate-fixed-odd-parity}
 
 把固定坐标读数替换为另行提供的已知固定二值函数 $\alpha(x)$ 的读数，每次尝试仍计一问，并承受同一 $e,f$ 预算。上述一般界、渐近式及两次翻转的两个精确值，只需要 $\alpha$ 在每个互补对上取相反值，即 $\alpha(x+\mathbf1)=1-\alpha(x)$。在虚拟路径上可预先指定任一校准答复，再按 $\alpha$ 选取相符的代表。用奇长尾部求上界时，可先删去任意一个坐标；尾部的一对互补代表经偶重条件延拓为完整地址的一对互补代表，再用解码出的 $\alpha(x)$ 值选出其中一个。三正则图构造也先恢复完整地址的互补类，再选代表。

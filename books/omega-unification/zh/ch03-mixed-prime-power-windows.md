@@ -286,7 +286,7 @@ $$
 
 `ARGUED` 伽马项满足 $0<U_p<1/20$，其振幅 $w_p=U_p(-d)-U_p(d)$ 满足 $0<w_p\le w_2<1/8000$。在上述共同正常的通道，两路预测异号。两候选共用时偏时，最小共报误差半径为 $3a_0/4$。若各自拟合时偏，则为 $a_0(3/4-w_2/2)>11999a_0/16000$。在导子 $20\,809$ 处，让两候选分别把 $7$ 与 $31$ 视为误报，均取增益 $a_0$，并分别取相同的时偏或取 $-d$ 与 $d$。在双方均正常的通道取中点，其余通道采用正常一方的预测，误差恰在素数 $2$ 达到锐界。这是对全谱读数的算例，有限高度截断需要另行估计误差。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369668139)
 
-**零点的哪些频数偏移能穿过一次查询？** 把[附录 G 的八格符号函数](appendix-g-octant-path-clock-readouts.md#prop-ou-trigram-query-moments)的 Walsh 特征记为 $h_A(x)$，按字典序排列三个符号，掩码的第 $1,2,4$ 位依次指定它们。以 $h_{A,M}$ 表示 Fejér 和，频率 $|j|\le M$ 的权重为 $1-|j|/(M+1)$。令 $x_p=\gamma\log(p)/(2\pi)$。频数除以高度 $H$ 可看见除以零点总数时消失的次阶偏移。
+**零点的哪些频数偏移能穿过一次查询？** 把[附录 G 的八格符号函数](appendix-g-finite-trigram-channel-moments.md#prop-ou-trigram-query-moments)的 Walsh 特征记为 $h_A(x)$，按字典序排列三个符号，掩码的第 $1,2,4$ 位依次指定它们。以 $h_{A,M}$ 表示 Fejér 和，频率 $|j|\le M$ 的权重为 $1-|j|/(M+1)$。令 $x_p=\gamma\log(p)/(2\pi)$。频数除以高度 $H$ 可看见除以零点总数时消失的次阶偏移。
 
 ::: {.proposition #prop-ou-landau-trigram-modes title="两只素数钟中保留的六个兰道偏移" status="written-proof" proof="pf-ou-landau-trigram-modes" repository="https://github.com/the-omega-institute/trureturing-experiments" source="First-order Landau bias of the bilateral trigram measurements" request="https://github.com/the-omega-institute/trureturing-requests/issues/1636"}
 对 $(A,B)\ne(0,0)$，先固定分辨率 $M$，取高度极限，再移去平滑，定义

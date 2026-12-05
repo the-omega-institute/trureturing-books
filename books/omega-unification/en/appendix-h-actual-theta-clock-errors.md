@@ -523,6 +523,33 @@ in $C^1$. At a fixed prime power and the central readout $y=0$, the magnitude re
 
 The positive weights have error norm one in signed residual units. For errors in density units, use the same pointwise removal and central restoration of the density factors as for the three-read filter. The resulting error norm is exactly $\cosh^m(\pi/(4H))$ by the binomial formula.
 
+### How well does the Gaussian phase register resolve a delay? {#ou-gaussian-phase-clock-resolution}
+
+Suppose the detector supplies the frequency-labeled complex phases of the actual positive zero ordinates, up to a common phase. Keep analytic multiplicity and use an inclusive height cutoff $H$ that retains at least one positive zero. Let the Gaussian width be $w=1/R$ with $R>1$ and $H\ge R$. At delay $S$, the unit vector has components $\sqrt{p_\gamma}e^{i\gamma S}$, with $p_\gamma$ proportional to $e^{-\gamma^2/(2R^2)}$ over the retained copies. For a delay difference $\tau$ let $M(\tau)=\sum_\gamma p_\gamma e^{i\gamma\tau}$. The distance after minimizing over the unknown common phase is $d(\tau)=\sqrt{2(1-|M(\tau)|)}$.
+
+For every fixed $\varepsilon>0$ and all sufficiently large $R$, this distance is comparable to $\min(1,R|\tau|)$ uniformly in $H\ge R$ and
+$$
+|\tau|\le 2\log R-(2+\varepsilon)\log\log R.
+$$
+For small $y=R\tau$ a sharper formula is $d(y/R)^2=y^2v_{H/R}+O(y^2/\log R+y^4)$, where $v_b$ is the variance of the probability density proportional to $e^{-u^2/2}$ on $[0,b]$. Its limit as $b\to\infty$ is $1-2/\pi$. In the entire stated delay range, if $R|\tau|\to\infty$, the distance tends to $\sqrt2$.
+
+`ARGUED` Apply the inclusive uniform Landau bound from the frozen critical-line input to the unweighted positive sum through height $V$. The bound is a constant times $V+e^{|\tau|/2}(1+|\tau|)^2+\log V/|\tau|$. Stieltjes integration against $W(V)=e^{-V^2/(2R^2)}$ combines the endpoint weight $W(H)$ and the integral against $-W'$. The linear, constant and logarithmic terms then give bounds of orders $R$, $e^{|\tau|/2}(1+|\tau|)^2$ and $\log R/|\tau|$, respectively. For the last bound use $V=Ru$ and $\log(2+Ru)\le\log(2+R)+\log(1+u)$. Both the Gaussian boundary and the resulting integral are bounded uniformly in $H/R$. The total weight is at least $e^{-1/2}N(R)$, of order $R\log R$. This gives
+$$
+|M(\tau)|\ll \frac1{\log R}
+ +\frac{e^{|\tau|/2}(1+|\tau|)^2}{R\log R}
+ +\frac1{R|\tau|}\qquad(\tau\ne0).
+$$
+[Uniform Landau estimate and its RH input](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-3)
+
+For bounded $y=R\tau$ use the inclusive zero count
+$N(V)=V[\log(V/(2\pi))-1]/(2\pi)+O(\log^2(2+V))$. After the substitution $V=Ru$, the leading measure is $(R\log R)/(2\pi)$ times ordinary length, with an integrable correction proportional to $R\log(u/(2\pi))$. Integration by parts against the Gaussian times each fixed moment, or times $e^{iyu}$ and its first derivative, bounds the contribution of the count error by $O(\log^2 R)$. This holds uniformly in $b\ge1$. After normalization the characteristic function and moments converge to those of the truncated half-normal law with error $O(1/\log R)$ on bounded scans. For independent heights $U,V$ from the normalized scaled distribution, $|M(y/R)|^2=\mathbb{E}\cos(y(U-V))$. The fourth-moment bound gives the local variance formula, with $v_b$ bounded below uniformly by the masses on $[0,1/4]$ and $[3/4,1]$.
+
+At a bounded nonzero $y$, the limiting characteristic function has modulus strictly below one because the density is positive on an interval. This separation is uniform on compact sets away from $y=0$ and across $b\ge1$, including the limit of infinite $b$. For $|y|$ larger than a fixed constant, use the uniform Landau bound above. The local variance estimate and these two ranges yield the claimed two-sided resolution.
+
+If one reported vector is within Euclidean error $\xi$ of either candidate up to a common phase, its two compatible delays differ by at most $2\xi/(cR)$ for $\xi<c/2$, provided their difference lies in the stated delay range. Here $c$ is the lower constant in the two-sided bound. This follows from the triangle inequality after aligning the two phases with that report.
+
+At the full positive phase register there is no nonzero alias up to a common phase. Otherwise the unweighted phase sum at that fixed nonzero delay would have modulus $N(V)$ for all $V$, although the Landau bound gives $O(V+\log V)$. These conclusions apply once the readout implements the specified delay law with frequency labels and complex phases.
+
 ### Moving the window within the prime-two peak {#ou-actual-signed-zero-moving-window}
 
 Move the common window center from $\log2$ to $\log2+\alpha\sqrt v$ while keeping the same positive delay protocol. At $b=\beta\sqrt v$, the finite-zero gain in units of $A_v$ becomes

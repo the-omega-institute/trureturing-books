@@ -521,7 +521,58 @@ $$
 = b C_{\mathrm{tie}}\,2\int_{\substack{x,y\ge0\\x+y\le1}}
 e^{x\alpha+y\beta+(1-x-y)\gamma}\,dx\,dy .
 $$
-Before adjoining the extra rate, the difference between adjacent remainder orders is at most a constant times $k+1$ at every nonnegative spectral argument and each order $j<k$. After normalization, shifting the order back by $j$ therefore costs at most a constant times $j/(k+1)$. The weights $(1-r_k)r_k^j$ have first moment $r_k/(1-r_k)$, and the terminal mass is at most $1/[k(1-r_k)]$. Both errors vanish, while the extra gap supplies a factor of $b$ in the depth pairing. For example, take $r_k=1-k^{-1/2}$ for $k\ge1$ and $r_0=0$. Bounded $k(1-r_k)$ requires a separate cutoff-scale integral. [Critical limit with a moving tail rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanApproachingTail.threeGapSplitting_approachingTail_critical_limit)
+Before adjoining the extra rate, the difference between adjacent remainder orders is at most a constant times $k+1$ at every nonnegative spectral argument and each order $j<k$. After normalization, shifting the order back by $j$ therefore costs at most a constant times $j/(k+1)$. The weights $(1-r_k)r_k^j$ have first moment $r_k/(1-r_k)$, and the terminal mass is at most $1/[k(1-r_k)]$. Both errors vanish, while the extra gap supplies a factor of $b$ in the depth pairing. For example, take $r_k=1-k^{-1/2}$ for $k\ge1$ and $r_0=0$. A finite limit of $k(1-r_k)$ gives the four-rate regime below. [Critical limit with a moving tail rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanApproachingTail.threeGapSplitting_approachingTail_critical_limit)
+
+**Four rates on the inverse-cutoff scale.** Take the same extra squared gap $v r_k$ and mass $A_k^+$ with $0\le r_k\le1$ and $k(1-r_k)\to\lambda\ge0$. Write $T=\{(x_1,x_2,x_3):x_i\ge0,\;x_1+x_2+x_3\le1\}$ and $x_4=1-x_1-x_2-x_3$. Then
+$$
+\lim_{k\to\infty}\frac{A_k^+}{k^{d+3}}
+=\frac{b C_{\mathrm{tie}}}{3}\,6\int_T
+e^{x_1\alpha+x_2\beta+x_3\gamma-x_4\lambda}\,dx_1\,dx_2\,dx_3 .
+$$
+The fourth rate has $r_k-e^{-\lambda/k}=o(1/k)$. Both rates belong to $[0,1]$, so for $j\le k$ the difference between their $j$th powers is at most $k|r_k-e^{-\lambda/k}|$. This controls the replacement throughout the lattice sum. The four counts summing to $k$ give a three-dimensional grid, and the coordinate volume $1/6$ accounts for the factor $6$. The new depth factor is $b$, and the four-way tie introduces $3!$ in place of $2!$ in the prefactor. The result allows equal exponents and any index with $r_k=1$. In particular, if $r_k=1$ and the three original exponents are zero, the limit is $b C_{\mathrm{tie}}/3$. [Critical limit with a fourth gap on the inverse-cutoff scale](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit)
+
+**How the two coefficients meet.** Keep the original three exponents fixed. Let $T_3(\eta)$ be the normalized triangle average for $(\alpha,\beta,\eta)$ and $T_4(\delta)$ the normalized tetrahedral average for $(\alpha,\beta,\gamma,\delta)$. Integrating in the third tetrahedral coordinate, from $0$ to $1-x_1-x_2$, gives
+
+$$
+\frac{\gamma-\delta}{3}\,T_4(\delta)=T_3(\gamma)-T_3(\delta).
+$$
+
+The factor $\gamma-\delta$ comes from differentiating the exponential along that interval. The two endpoints give the two triangle integrands. This form also holds at $\delta=\gamma$. It is the divided-difference recursion for the exponential under the Genocchi–Hermite simplex formula. [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
+
+With $\delta=-\lambda$, the term $T_3(-\lambda)$ tends to zero by dominated convergence since $x_1+x_2=1$ has area zero. The factor $\lambda/(\lambda+\gamma)$ tends to one, so $\lambda T_4(-\lambda)/3\to T_3(\gamma)$. [Endpoint limit of the simplex average](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit)
+
+**Hand derivation.** Multiplying the finite-scale mass normalization $A_k^+/k^{d+3}$ by $k(1-r_k)$ gives the divergent-scale normalization $(1-r_k)A_k^+/k^{d+2}$. At each fixed $\lambda$ this gives the coefficient $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$, which tends to $bC_{\mathrm{tie}}T_3(\gamma)$. Here the cutoff limit is taken at each fixed $\lambda$ before sending $\lambda$ to infinity.
+
+**A cutoff-uniform lattice bound.** Fix the three face exponents $\alpha,\beta,\gamma$. For an integer $k\ge1$ and $0\le r\le1$, put $\lambda=k(1-r)$ and write
+
+$$
+H_k(r)=\frac1{k^3}\sum_{n_1+n_2+n_3+n_4=k}
+r^{n_4}\exp\!\left(\frac{\alpha n_1+\beta n_2+\gamma n_3}{k}\right),
+$$
+
+where the counts are nonnegative integers and $0^0=1$. With the tetrahedral probability average $T_4$ above, there is a constant $C\ge0$ depending only on the three fixed exponents such that
+
+$$
+(1+\lambda)\left|H_k(r)-\frac{T_4(-\lambda)}6\right|\le\frac Ck
+$$
+
+for every such $k$ and $r$. [Uniform fourth-gap lattice error](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap.fourthGap_uniform_lattice_error)
+
+Let $z=(e^{\alpha/k},e^{\beta/k},e^{\gamma/k},r)$ and write $Z=\sum_i z_i x_i$ on the tetrahedron. The $k$th moment of a weighted sum of four independent rate-one exponentials is $k!$ times the unnormalized lattice sum. Separating the Gamma radial variable from the uniform simplex gives the same moment as $(k+3)!\int_T Z^k\,dx$. This identifies the original lattice sum with the affine-power integral, including coincident weights and $r=0$. [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
+
+In the pointwise comparison put $t=\lambda x_4$ and $u=Z-1$. The fourth weight contributes exactly $-t/k$ to $u$. The difference-of-powers bound keeps the decay from the largest base and gives an error bounded by a constant times $e^{-t/2}/k$ for large $k$. The endpoint estimate controls its integral on the scale $1/(1+\lambda)$, and the factorial prefactor contributes a further error of the same order. The lattice estimate is for the zero spectral argument before the depth integral.
+
+**The same comparison at nonzero spectral argument.** Let $R_k(r,s)$ be the order-$k$ positive remainder of the four rates $r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k}$ at spectral argument $s\ge0$, so that $R_k(r,0)/k^3=H_k(r)$. For one constant $C\ge0$ depending only on the three face exponents, the estimate is
+
+$$
+(1+\lambda)\left|
+(1+s)\frac{R_k(r,s)}{k^3}-\frac{T_4(-\lambda)}6
+\right|\le\frac Ck
+$$
+
+for all $k\ge1$, $r\in[0,1]$, and $s\ge0$. [Uniform spectral estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error)
+
+Put $x=e^{\alpha/k}$, and let $U(n,s)$ be the remainder for the three rates left after removing $x$. The recurrence gives $(1+sx)R_k(r,s)=R_k(r,0)-sU(k+1,s)$ with $0\le sU(k+1,s)\le U(k,0)$. The three-rate list retains $r$. The geometric sum of its powers, multiplied by $1+\lambda$, is at most $3k$, so the weighted three-rate correction is bounded by a constant times $k^2$. The ratio $(1+s)/(1+sx)$ is bounded, and its difference from one is bounded by a constant times $1/k$, uniformly in $s$. This yields the estimate from the zero-argument bound. In the unscaled spectral remainder the error therefore carries a factor $1/(1+s)$. The four-rate comparison precedes addition of the fixed tail and depth integration.
 
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
@@ -758,3 +809,5 @@ A shared upper bound on $Q_q(v)$ gives one choice of $B$ for a comparison family
 Fix an interior $s$ and put $t=(2^q-1)(s-1)$ and $\tau=\min(t,1-t)/2$. For each integer $n\ge2$, use the parity witnesses above and write $u=(2^q-1)(s_n-1)\in[0,1]$ for their normalized first moment. Keep a fraction $\tau$ of each witness and fill the remaining mass with a common two-point law of normalized first moment $(t-\tau u)/(1-\tau)$. This value lies in $[0,1]$. The mixtures have first moment exactly $s$, are supported on $m\le2n$, and each has $q$-th moment at most $2-(1-t)/2-\tau/(2n)^q$. The common part cancels in the difference of the weights. Their first-moment weighted distance is exactly $3n\tau/(2n)^q$ and their full-curve discrepancy is at most $2\pi\tau/((2n)^q8^{n-1})$. [Instability at a prescribed first moment](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.fixed_mean_coefficient_instability)
 
 For fixed $q,s$ the fraction $\tau$ is positive and independent of $n$, so the upper and lower bounds still give the order $(\log(1/\delta))^{1-q}$ at each interior mean. The inverse modulus is zero within either endpoint class because that class contains a single weight sequence. The result concerns abstract probability weights. Whether actual zeros can realize the witness weights remains open.
+
+[^nyman-de-boor-2005]: Carl de Boor, *Divided Differences*, *Surveys in Approximation Theory* 1 (2005), 46–69. [arXiv:math/0502036v1](https://arxiv.org/abs/math/0502036v1).
