@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "17c91bf8d9474f4bfd5ba17d2f27ed678b87e360",
-  "pinned_at": "2026-12-05T23:36:41Z",
+  "pinned_at": "2026-12-05T23:45:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2627,6 +2627,19 @@
       "statement_id": "sha256:edb18b5e00803e92fe356f5e4d7c52687cf35a98b1c25c7b98a7f7e8df1c7793",
       "line": 212,
       "signature": "theorem tetrahedronAverage_endpoint_limit (α β γ : ℝ) : Tendsto (fun lam : ℝ => lam * tetrahedronAverage α β γ (-lam) / 3) atTop (𝓝 (2 * (∫ u in triangle, simplexExp α β γ u)))"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate",
+      "kind": "theorem",
+      "statement_id": "sha256:055cf9a43f232c3cc928dc7fe572da029616f6e3a9423c22e2599fea46847a57",
+      "line": 254,
+      "signature": "theorem tetrahedronAverage_endpoint_rate (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u)| ≤ C / (1 + lam)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass",
