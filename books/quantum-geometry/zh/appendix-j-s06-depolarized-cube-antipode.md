@@ -67,11 +67,13 @@ $$
 $$
 0\le w\le\tfrac12,\qquad \frac{1}{8(1-w)}\le P\le\frac{1}{2(1-w)} .
 $$
-在独立制备的 $\rho\otimes\rho$ 上，一种固定的三结果投影测量即可从结果概率同时恢复 $P,w$。特别地，每个纯态都把一半质量放在奇字上。
+在独立制备的 $\rho\otimes\rho$ 上，一种固定的三结果投影测量即可从结果概率同时恢复 $P,w$。特别地，每个纯态都把一半质量放在奇字上。若每次重复使用同一个固定测量并读取其完整结果分布，同时确定 $P,w$ 所需的最小结果数为：单副本 $64$ 个，任意有限 $n\ge2$ 份独立同态副本均为 $3$ 个。
 :::
 
 ::: {.proof #pf-klein64-word-parity-readout}
 取 $J=(i\sigma_y)^{\otimes3}$，令 $\Theta=JK$，其中 $K$ 为计算基下的复共轭。由 $\Theta^2=-I$，与 $\Theta$ 对易的密度矩阵 $B=(\rho+\Theta\rho\Theta^{-1})/2$ 的特征值成对出现，每一对都有正交的特征向量。Pauli 正交性及自旋翻转的符号给出 $\operatorname{tr}(B^2)=P(1-w)$ 和 $\operatorname{tr}(\rho\Theta\rho\Theta^{-1})=P(1-2w)\ge0$。成对的谱给出 $1/8\le\operatorname{tr}(B^2)\le1/2$。反过来，在四对这样的基向量上取对角布居 $\lambda_i(1+t)/2,\lambda_i(1-t)/2$，其中 $\lambda_i\ge0,\sum_i\lambda_i=1$。令 $t^2=w/(1-w)$，再选布居使 $\sum_i\lambda_i^2/2=P(1-w)$。后者连续覆盖 $[1/8,1/2]$，所以区域内每个点都能达到。
 
 写 $\Phi_8=\sum_a|a,a\rangle/\sqrt8$ 与 $\Omega_J=(I\otimes J)\Phi_8$。由 $J^T=-J$，$\Omega_J$ 落在反对称子空间。把两个副本投影到对称子空间、$\Omega_J$ 的直线以及剩余的反对称子空间。交换算子的期望给出第一项概率 $p_{\rm sym}=(1+P)/2$，Bell 向量的期望给出第二项 $p_\Omega=P(1-2w)/8$。故 $P=2p_{\rm sym}-1$，$w=(1-8p_\Omega/P)/2$。[自旋翻转](https://doi.org/10.1103/PhysRevA.64.042315) · [可达域与测量证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437211032)
+
+单副本若不能恢复全部密度矩阵，测量映射的核含某个非零无迹厄米矩阵 $H$。$I/8$ 与足够小的 $I/8+tH$ 给出同一分布，纯度却相差 $t^2\operatorname{tr}(H^2)$。所以结果单纯形至少有 $63$ 维。对 $63$ 个非恒等厄米 Pauli 字 $A_i$，取效应 $(I+\epsilon A_i)/64$ 及 $(I-\epsilon\sum_i A_i)/64$，其中 $0<\epsilon<1/63$，即可恢复全态。对任意有限 $n$，在 $I/8$ 附近取正交归一的无迹偶、奇 Pauli 方向 $A,B$。对小的正 $s,t$，态 $I/8+sA+tB$ 满足 $P=1/8+s^2+t^2$ 与 $Pw=t^2$。这两个量区分一个开方形中的每一点。二结果测量的单个独立概率连续，无法将方形内的一条圆周连续单射到实线。对 $n>2$ 只测前两份即达界。
 :::
