@@ -171,6 +171,20 @@ $$
 
 取 $p/q=1/2$、$D=10$。开椭圆里 $108$ 个点中有 $52$ 个需要秩二制备。边界再添四个秩一点，其分子为 $(\pm3,\pm8)$，两处符号独立。秩二比例从 $52/108$ 降到 $52/112$。
 
+::: {.theorem #thm-ch39-klein64-retention-convergence title="精确输出分母的收敛判据" status="written-proof" proof="pf-ch39-klein64-retention-convergence" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, exact output-denominator sampling" request="https://github.com/the-omega-institute/trureturing-requests/issues/1553"}
+固定正整数深度 $n$ 和有理保留率 $0<r\le1$，将累计保留率 $r^n=p/q$ 写成最简正分数。在输出椭圆 $(qX/p)^2+Z^2<1$ 中，每个最小共同分母恰为 $D$ 的有理点各计一次。设 $F_D$ 为其中完整输出的最低有理制备秩为二的比例。随 $D$ 取遍正整数趋于无穷，$F_D$ 收敛当且仅当 $q$ 为奇数。此时 $p$ 为奇数给出极限 $1/3$，而 $s=v_2(p)\ge1$ 给出极限 $1-7/(6\cdot2^s)$。将开椭圆改为闭椭圆，判据和极限值相同。
+:::
+
+::: {.proof #pf-ch39-klein64-retention-convergence}
+写 $(X,Z)=(a/D,b/D)$，内部点的秩二判据是 $C=(pD)^2-(qa)^2-(pb)^2$ 形如 $4^j(8v+7)$。先设 $q$ 为奇数，暂时计入全部整数分子。$p$ 为奇数时，奇系数椭圆的逐行计数给出秩二比例的主项 $L_0=1/3$，点数误差为 $O_{p,q}(D\log(2D))$。每将分子 $p$ 加倍，偶数 $a$ 的部分约去 $C$ 中的因子四，恰恢复加倍前的计数，占新椭圆面积的一半。对奇数 $a$，第一次加倍时 $C\equiv7\bmod 8$ 恰当 $b$ 与 $D$ 同奇偶，否则余三。以后每次加倍都有 $C\equiv7\bmod 8$。固定奇偶类的格点数与其面积份额只差 $O_{p,q}(D)$。于是 $L_1=L_0/2+1/4=5/12$，而 $L_s=L_{s-1}/2+1/2$（$s\ge2$），解得所示公式。[奇系数计数](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7431475256) · [分子加倍的推导](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7431667329)
+
+要只取精确分母，按 $\gcd(a,b,D)$ 作 Möbius 反演。约去公因子 $e$ 只使 $C$ 除以 $e^2$，禁形判据不变。主项 $L_s$ 对每个半径 $D/e$ 都相同，求和后的点数误差为 $O_{p,q}(D\log^2(2D))$。前一推论给出内部样本数的二次下界，故比例趋于 $L_s$。
+
+若 $q$ 为偶数，则 $p$ 为奇数。在 $D=3^j$ 上，禁形数模十六只能余 $0,7,12,15$。若 $b$ 为偶数，$C\equiv1\bmod4$。若 $b$ 为奇数，则 $(qa)^2\equiv0$ 或 $4\bmod16$，故要落入禁形，必须有 $b^2\equiv D^2\bmod16$，即 $b\equiv\pm D\bmod8$。这两类至多占全部格点的渐近份额 $1/4$，精确分母点则占 $1-1/9$，因此 $\limsup_{j\to\infty}F_{3^j}\le9/32$。在 $D=2^{j+2}$ 上，$a$ 偶、$b$ 奇的点全都满足 $C\equiv7\bmod8$，它们占 $1/4$，精确分母点占 $3/4$。于是 $\liminf_{j\to\infty}F_{2^{j+2}}\ge1/3$。这里各份额都来自固定剩余类的椭圆格点计数。由于 $9/32<1/3$，两列无法有公共极限。前一推论的 $O_{p,q}(1/D)$ 边界误差把所有结论传到闭椭圆。[书面分类证明](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7430607508)
+:::
+
+例如，累计保留率依次取 $1/5$、$2/5$、$4/5$，精确输出分母的极限依次为 $1/3$、$5/12$、$17/24$。
+
 ### 二进输出网格作为采样对照
 
 ::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="精确二进输出网格的制备秩二比例" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}
