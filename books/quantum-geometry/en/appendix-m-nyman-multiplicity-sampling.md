@@ -607,7 +607,7 @@ $$
 \le\frac{C}{k(1+\lambda)}.
 $$
 
-In the depth integral the two estimates use the same $u>0$, with spectral arguments $u^2$ and $v/u^2$ after scaling the gap rates by $v$. After taking out the spectral denominators, multiply the gap error by the bounded depth factor and the depth error by the weighted gap comparison. The depth order is $n+k+1$, so its uniform deficit is bounded by a constant times $1/k$. The relation $bv=1$ cancels the cutoff-dependent powers, and the common kernel has mass $1/\sqrt b$ with the half-line prefactor $4/\pi$. The inequality includes $r=0$ and $r=1$. The fixed tail products include all repeats and have value one for an empty list.
+In the depth integral the two estimates use the same $u>0$, with spectral arguments $u^2$ and $v/u^2$ after scaling the gap rates by $v$. After taking out the spectral denominators, multiply the gap error by the bounded depth factor and the depth error by the weighted gap comparison. The depth order is $n+k+1$, so its uniform deficit is bounded by a constant times $1/k$. The relation $bv=1$ cancels the cutoff-dependent powers, and the common kernel has mass $1/\sqrt b$ with the half-line prefactor $4/\pi$. The inequality includes $r=0$ and $r=1$. The fixed tail products include all repeats and have value one for an empty list. [Uniform bound for the integrated mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformCriticalGapMass.critical_mass_uniform_bound)
 
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
