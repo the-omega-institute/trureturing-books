@@ -472,6 +472,16 @@ The paired partial sums have the finite limit $A_0-C$ exactly when $d=g=0$. This
 
 The depth remainder and the averaged exponential remainder for the gaps follow the same reciprocal-product recurrence. After dividing the lists by their respective maxima, each additional unit rate gives a partial sum of the previous list's remainders plus an order-independent correction. Binomial normalization yields both a pointwise limit and a bound at every order. At $bv=1$, the powers of the two maximal rates leave a factor $b^L$ in the product. A constant times $(1+u^2)^{-1}$ dominates the normalized integrand, and its limiting kernel is $bu^2/(1+bu^2)^2$. The integral of this kernel on the positive half-line, multiplied by $4/\pi$, equals $b^{-1/2}$. The depth and the finite gap vector stay fixed as the number of pairs tends to infinity. [Paired limit at the critical radius](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing.finite_gap_series_critical_pairing)
 
+**Finite-order error of the depth remainder.** In a fixed finite list $D$, let the maximal rate $b>0$ occur $d+1$ times, and suppose every entry of the remaining list $T$ lies in $[0,b)$. Set $H=\prod_{t\in T}(1-t/b)^{-1}$, and let $P(D,j,s)$ be the order-$j$ positive remainder of the reciprocal-product recurrence. One constant $C_D\ge0$ bounds the deficit for every integer $j\ge0$ and real spectral argument $s\ge0$.
+
+$$
+0\le H-(1+bs)\frac{P(D,j,s)}{b^j\binom{j+d}{d}}\le\frac{C_D}{j+1}.
+$$
+
+When $d=0$, the same deficit is also bounded by $A\rho^j$, with $A\ge0$ and $0<\rho<1$. The constants depend only on the fixed rates and their multiplicities. The bounds include an empty tail, repeated subcritical rates and every permutation of the list.
+
+Scale the maximal rate to one. For a single unit rate, the coefficients of the tail at zero spectral argument admit a geometric bound with ratio strictly below one. Adding a unit rate sums the preceding binomial-weighted deficits through order $j$, together with an order-zero correction in $[0,1]$. Dividing by the binomial weight at the new multiplicity yields the inverse-linear estimate uniformly in the spectral argument. This bounds the depth factor in the paired integral. [Uniform depth remainder estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformDepthDeficit.normalizedRemainder_uniform_deficit)
+
 **When the radius moves with the truncation order.** Write $A_k(a,p)$ to display the depth and gap parameters. Keep $a>0$ fixed and multiply every gap by $c>0$. For every $k\ge 0$,
 
 $$
@@ -586,6 +596,18 @@ $$
 for all natural numbers $k,i$ with $k\ge1$ and $0\le i\le k$, and all $r\in[0,1]$ and $s\ge0$. Here $L\mathbin{+\!\!+}B_k$ is the concatenated list. The order falls from $k$ to $k-i$ while the rates retain the original cutoff.
 
 The recurrence gives a single-order increment bounded by a constant times $k^2/[(1+\lambda)(1+s)]$. The three-rate term retains $r$, and the four-rate term gains a factor of order $1/k$ from $|e^{\alpha/k}-1|$. Summing the increments supplies the $i$ contribution. Each fixed tail rate $t$ introduces the recurrence multiplier $t$ and changes the comparison value by $1/(1-t)$. The order-zero reciprocal product starts the induction, which retains the error affine in the shift. The estimate covers repeated tail rates, the empty list and $i=k$. It is a bound on the gap factor before the depth integral. [Uniform estimate with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error)
+
+**The finite-cutoff critical mass.** For each integer $k\ge1$ and $r\in[0,1]$, let $A_k^+(r)$ be the mass with moving squared gaps $v e^{\alpha/k}$, $v e^{\beta/k}$, $v e^{\gamma/k}$ and $vr$. Put $\lambda=k(1-r)$ and set $n=N+3$. Fix natural numbers $m,N,d$ and a depth parameter $a>0$. The depth list consists of two unit rates and $m$ copies of $a^{-1}$, with $d+1$ copies of its maximum $b$. The gap scale $v$ satisfies $bv=1$, and the $N$ fixed gap coordinates satisfy $q_j^2<v$. Use the depth product $P_D$ and the fixed gap product $P_G=\prod_j(1-q_j^2/v)^{-1}$. One constant $C\ge0$ depending only on these fixed data and the three face exponents satisfies
+
+$$
+\left|
+\frac{A_k^+(r)}{k^3\binom{n+k+1+d}{d}} -
+\frac{b^{n+1}P_D P_G}{6a^m\sqrt b}\,T_4(-\lambda)
+\right|
+\le\frac{C}{k(1+\lambda)}.
+$$
+
+In the depth integral the two estimates use the same $u>0$, with spectral arguments $u^2$ and $v/u^2$ after scaling the gap rates by $v$. After taking out the spectral denominators, multiply the gap error by the bounded depth factor and the depth error by the weighted gap comparison. The depth order is $n+k+1$, so its uniform deficit is bounded by a constant times $1/k$. The relation $bv=1$ cancels the cutoff-dependent powers, and the common kernel has mass $1/\sqrt b$ with the half-line prefactor $4/\pi$. The inequality includes $r=0$ and $r=1$. The fixed tail products include all repeats and have value one for an empty list. [Uniform bound for the integrated mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformCriticalGapMass.critical_mass_uniform_bound)
 
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
