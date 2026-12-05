@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "f82159b485fd905324bb42e91baa6db65565c7ad",
-  "pinned_at": "2026-12-05T07:12:38Z",
+  "pinned_at": "2026-12-05T07:39:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2618,6 +2618,19 @@
       "statement_id": "sha256:5e4923dd1247f9b3cc9adfe3f884f74b72a58e0f6a7b70d348dabba7f743cfdf",
       "line": 117,
       "signature": "theorem singular_first_depth_iff {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) : let D (t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting.twoGapSplitting_critical_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanTwoGapSplitting.twoGapSplitting_critical_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:3f885a4518123890191030ad4619e7d87683aa5273dd74f908f85aab8b87f1a0",
+      "line": 317,
+      "signature": "theorem twoGapSplitting_critical_limit (m : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) : let C",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
