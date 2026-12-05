@@ -850,13 +850,8 @@ Across Tier V, quantum mechanics, general relativity, and non-equilibrium thermo
 
 At a fixed retention factor, the preparation determines which outputs the two-sheet channel can reach exactly. A rational pure state here is a rank-one orthogonal projector with rational entries. A nonzero rational vector generates the projector, and its unit normalization may have irrational amplitudes. For example, an equal, in-phase superposition of the first coordinate on each sheet has projector entries $1/2$ wherever they are nonzero, while its nonzero unit amplitudes are $1/\sqrt{2}$.
 
-::: {.proposition #prop-ch39-klein64-rational-pure-reachability title="Reachability from rational pure states in the two-sheet channel" status="written-proof" proof="pf-ch39-klein64-rational-pure-reachability" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, rational pure-state preparations" request="https://github.com/the-omega-institute/trureturing-requests/issues/1514"}
+::: {.proposition #prop-ch39-klein64-rational-pure-marginal title="Two-sheet marginals of rational pure states" status="written-proof" proof="pf-ch39-klein64-rational-pure-reachability" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, rational pure-state preparations" request="https://github.com/the-omega-institute/trureturing-requests/issues/1514"}
 Write the two-sheet marginal as $S(x,z)=\tfrac12\begin{pmatrix}1+z&x\\x&1-z\end{pmatrix}$. For rational $x,z$, the matrix $S(x,z)$ is the partial trace of a rational pure state if and only if $1-x^2-z^2$ is a sum of three rational squares.
-
-Let $r=1-\eta\in\mathbb Q\cap[0,1]$ and let $n$ be a positive integer. A rational eight-by-eight matrix $N$ is the output after $n$ uniform two-sheet channel steps from some rational pure state if and only if there are rational $X,Z$ with $N=S(X,Z)\otimes I_4/4$ satisfying the corresponding condition.
-
-- If $r>0$, then $1-(X/r^n)^2-Z^2$ must be a sum of three rational squares. The point $(X,Z)=(3r^n/4,0)$ is attainable from a rational mixed state and unattainable from any rational pure state.
-- If $r=0$, then $X=0$ and $-1\le Z\le1$. Every rational point on the vertical segment is attainable.
 :::
 
 ::: {.proof #pf-ch39-klein64-rational-pure-reachability}
@@ -870,20 +865,18 @@ $$
 
 where $\operatorname{Im}_j p$ is the $j$th imaginary coordinate. Conversely, if $1-x^2-z^2=b_1^2+b_2^2+b_3^2$ and $z>-1$, take $v=(1+z,0,0,0)$ and $w=(x,b_1,b_2,b_3)$. Then $|w|^2=1-z^2$ and $d=2(1+z)$, so the partial trace is $S(x,z)$. The north pole $(0,1)$ is obtained with $v=1,w=0$ and the south pole $(0,-1)$ with $v=0,w=1$. The remainder vanishes on the unit circle, so every rational point on it satisfies the three-square condition.
 
-From the first step, the gate average replaces each four-by-four block by its trace times $I_4/4$. The remaining operations preserve this scalar block structure. At each step the sheet swap reverses the sign of $z$ and dephasing multiplies $x$ by $r$. Thus the full matrix at depth $n$ is
-
-$$
-N=S(r^n x,(-1)^n z)\otimes I_4/4.
-$$
-
-For $r>0$ the output determines $x=X/r^n$ and $z=(-1)^n Z$. The output $(X,Z)=(3r^n/4,0)$ gives input coordinates $(x,z)=(3/4,0)$ before scaling. Their deficit $1-x^2-z^2=7/16$ would have to be a sum of three rational squares. Clearing denominators and dividing out the common factor would give a primitive integer solution $A^2+B^2+C^2=7D^2$ with $D>0$. If $D$ is odd, the square residues $\{0,1,4\}$ cannot give a sum of $7$ modulo eight with three terms. If $D$ is even, reduction modulo four forces $A,B,C$ all to be even, contradicting primitivity. The rational mixed input $S(3/4,0)\otimes I_4/4$ has a positive definite marginal with eigenvalues $7/8$ and $1/8$, and the channel sends it to the specified output.
-
-For $r=0$ the only possible outputs have $X=0$ and $Z=(-1)^n z$, with $|Z|\le1$ by the partial trace formula. Given any rational $Z$ on the segment, set $z=(-1)^n Z$. If $z>-1$, take $v=1$ and choose a rational quaternion $w$ with $|w|^2=(1-z)/(1+z)$ to obtain the desired $z$. To construct $w$, write the nonnegative ratio as $a/b$ with integers $a\ge0$ and $b>0$. By Lagrange’s four-square theorem, $ab$ is a sum of four integer squares. Dividing each of the four integers by $b$ gives the coordinates of $w$. If $z=-1$, take $v=0,w=1$.
-
 [Original written proof](https://github.com/the-omega-institute/trureturing-books/issues/7637#issuecomment-7427450440)
 :::
 
-**Preparation rank at finite resolution.** For a reachable output $(X,Z)$, the minimum preparation rank is the smallest matrix rank of any rational density input that produces the full matrix $S(X,Z)\otimes I_4/4$. A rational density input is a positive semidefinite real $8\times8$ matrix with rational entries and trace one. To realize any rational input coordinate $(x,z)$ in the disk, place $S(x,z)$ on a single internal slot shared by the two sheets. The input $S(x,z)\otimes ee^\top$, with $e$ a four-dimensional standard basis vector, has partial trace $S(x,z)$ and rank at most two. By the rational pure-state criterion [@prop-ch39-klein64-rational-pure-reachability], a rank-one rational input realizes $(x,z)$ exactly when the radial remainder $1-x^2-z^2$ is a sum of three rational squares.
+::: {.proposition #prop-ch39-klein64-rational-pure-reachability title="Reachability from rational pure states in the two-sheet channel" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rank_one_reachability"}
+Let $r\in\mathbb Q$ and $n=k+1$ with $k$ a natural number. A rational $8\times8$ matrix $N$ is the result of iterating the algebraic map $\operatorname{step}_r$ for $n$ steps from a positive semidefinite rational matrix $M$ of trace one and rank one exactly when there are $x,z\in\mathbb Q$ such that $1-x^2-z^2$ is a sum of three rational squares and the full matrix satisfies $N=S(r^n x,(-1)^n z)\otimes I_4/4$.
+:::
+
+For the physical channel, $r=1-\eta\in[0,1]$. When $r\ne0$, the output coordinates recover $x=X/r^n$ and $z=(-1)^n Z$, so the deficit is $1-(X/r^n)^2-Z^2$. The target $(X,Z)=(3r^n/4,0)$ has input deficit $7/16$, which cannot be written as a sum of three rational squares. A rational density input reaches the full target matrix, so the rational pure output set is a strict subset of the rational density output set for $0<r\le1$. [`strict_mixed_pure`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.strict_mixed_pure)
+
+At $r=0$, the full matrices from rank-one inputs are exactly $S(0,Z)\otimes I_4/4$ for rational $Z$ with $-1\le Z\le1$, including both endpoints. The four-square theorem lets one square in $1-Z^2$ be assigned to the erased horizontal coordinate. [`zero_retention_segment`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.zero_retention_segment)
+
+**Preparation rank at finite resolution.** The minimum preparation rank of a reachable matrix is the smallest matrix rank of any rational density input that produces it. For every rational $r$ and positive depth, the full matrices reachable from rational density inputs are exactly those reachable from rational density inputs of rank at most two. [`rank_at_most_two_suffices`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rank_at_most_two_suffices) For any rational input coordinate $(x,z)$ in the disk, the matrix $S(x,z)\otimes ee^\top$, with $e$ a four-dimensional standard basis vector, realizes the same marginal with rank at most two. The mixed-input witness above therefore has minimum preparation rank two when $r\ne0$.
 
 The disk points $(1/4,0)$ and $(1/4,1/4)$ differ by one grid step in a single coordinate. The first has remainder $15/16$ and requires rank two. The second has remainder $14/16=(3^2+2^2+1^2)/16$, so rank one suffices. On finer grids, both ranks still occur in every interior neighborhood.
 
