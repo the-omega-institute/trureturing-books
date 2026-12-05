@@ -31,6 +31,61 @@ $$
 $$
 在这一个时长设置下，机制的总体返回率区间相距均大于 $0.09198$。若返回频率与真概率之差小于 $0.0459$，取最近区间即可鉴别。在理想投影与独立重复试验的模型下，880 次返回比特已足以使误判概率小于 $5\%$，由 $2\exp(-2\cdot880\cdot0.0459^2)<0.05$。该次数是充分界。[完整谱质量界](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
 
+<a id="ou-klein64-shared-phase-recovery"></a>
+
+**同一个零点纵标作用在几份参考比特上，才能重新辨认路径？** `MODEL` 在零退相干下，取 Klein64 制备的两个四槽半部 $(a,sa)$，其中 $a=(-1,-1,1,0)$，路径符号 $s=\pm1$ 等先验。归一化后，首比特因子是 $(|0\rangle+s|1\rangle)/\sqrt2$，余下两比特的因子是同一个 $a/\sqrt3$。沿用[上文的宽度一对称带符号泊松律](#mirror-quarter-native-zero-clock-three-returns)，以 [@thm-ou-ch03-imported-rh] 给出的临界线为输入，按重数从实际零点纵标中抽取 $\gamma$，且抽样与 $s$ 独立。装置另行施加相对相位 $\gamma t$，使首比特变为 $|\psi_s(\gamma,t)\rangle=(|0\rangle+s e^{i\gamma t}|1\rangle)/\sqrt2$。每批共用一个未读出的 $\gamma$，给定它后分别制备 $k$ 份首比特。[Klein64 相干参考制备](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433077285)
+
+记 $F(u)=\mathbb E\cos(u\gamma)$。由于纵标律对称，复指数的均值就是 $F(u)$。二进制串 $x,y$ 对应的平均密度矩阵元为
+
+$$
+(\rho_s^{(k)})_{xy}=2^{-k}s^{|x|-|y|}F((|x|-|y|)t),
+$$
+
+其中 $|x|$ 是汉明重量。相位平均只依赖重量之差，正是[共用纵标的 Toeplitz Gram 规则](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram)在重量指标上的应用。
+
+::: {.theorem #thm-ou-klein64-shared-phase-recovery title="共用对称相位时的三份参考比特判别" status="written-proof" proof="pf-ou-klein64-shared-phase-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7433140470" request="https://github.com/the-omega-institute/trureturing-requests/issues/1567"}
+对上述等先验、条件乘积制备，有限份数的公式适用于任意对称的纵标概率律。令 $f=F(t)$、$g=F(3t)$。在每批共用一次抽样时，用 $k$ 份参考比特判别 $s$ 的最优成功率为
+
+$$
+\begin{aligned}
+P_1=P_2&=\frac{1+|f|}{2},\\
+P_3&=\frac12+\frac{\sqrt{15f^2+g^2+6|f(f-g)|}}8 .
+\end{aligned}
+$$
+
+当 $f=0$ 时，共用抽样有 $P_3=1/2+|g|/8$，逐比特独立重抽则在任意份数下都只能达到 $1/2$。当 $f=0$ 或 $g<f<0$ 时，三份共用抽样的最优成功率可由各比特的局部 Pauli $X$ 测量及其结果乘积达到。
+:::
+
+::: {.proof #pf-ou-klein64-shared-phase-recovery}
+设 $\Delta_k=\rho_+^{(k)}-\rho_-^{(k)}$。等先验下，判为 $+$ 的效应 $E$ 给出成功率 $1/2+\operatorname{Tr}(E\Delta_k)/2$。在 $\Delta_k$ 的正特征空间上投影使此式最大，由 $\operatorname{Tr}\Delta_k=0$ 得 Helstrom 公式 $P_k=1/2+\|\Delta_k\|_1/4$，其中 $\|\cdot\|_1$ 是迹范数。
+
+矩阵元相减后仅保留奇数重量差。制备态都支撑在对称子空间，取归一化的 Dicke 基 $|D_j^{(k)}\rangle$，即重量为 $j$ 的各计算基矢的等幅叠加。对一份比特，$\Delta_1=fX$。对两份，按重量 $0,1,2$ 排列，差矩阵只有相邻重量之间的元 $f/\sqrt2$，特征值为 $0,\pm f$。对三份，按偶重量 $(0,2)$ 和奇重量 $(1,3)$ 排列，差矩阵的两个对角块为零，偶行奇列的块为
+
+$$
+C=\frac14\begin{pmatrix}
+\sqrt3 f & g\\
+3f & \sqrt3 f
+\end{pmatrix}.
+$$
+
+差矩阵的非零特征值是 $C$ 的非零奇异值及其相反数。两个奇异值之和的平方为 $\operatorname{Tr}(CC^*)+2|\det C|$，代入即得 $P_3$。
+
+给定 $\gamma,s$，单份 $X$ 读数的均值为 $s\cos(\gamma t)$。三份读数乘积的均值在取谱平均后为 $s(3f+g)/4$，由 $\cos(3u)=4\cos^3u-3\cos u$ 得出。把乘积乘以 $\operatorname{sgn}(3f+g)$ 作为所猜的符号，可达 $1/2+|3f+g|/8$，零均值时任猜。当 $f=0$ 或 $g<f<0$ 时，根号内的式子恰为 $(3f+g)^2$。逐比特独立重抽时，平均态是 $[(I+s f X)/2]^{\otimes k}$，在 $f=0$ 时两种制备都给出 $I/2^k$。[有限份数的源文推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
+:::
+
+`CERT` 用 Odlyzko 表的前 $10142$ 个正纵标，各取 $3\cdot10^{-9}$ 的包络半径，并沿用上文由配对 $\xi$ 乘积得到的总质量区间 $0.04613592806046257535<Z<0.04613592806046257537$。记 $w_\gamma=2/(1+\gamma^2)$，表内质量和为 $Z_n$。对任意实参数，余下全部余弦分子项的绝对和至多为 $\sup Z-\inf Z_n$，因为每项的绝对值至多为该项的正权重。用该尾界向两侧扩张表内分子区间，再除以同一个总质量区间。以这些输入作 Arb 区间计算得 $F(0.062)>0.0046$ 与 $F(0.065)<-0.0020$，对 $[0.062,0.065]$ 的 $32$ 个等分区间逐个计算则得 $F(3t)<-0.16$。有限总质量给出余弦级数的一致收敛，故 $F$ 连续。介值定理给出至少一个 $t_*\in(0.062,0.065)$ 满足 $F(t_*)=0$。在这样的根处，一份和两份都只有 $1/2$ 的成功率。三份共用纵标时只测各自的 $X$，以乘积的反号判决，最优成功率高于 $0.52$。独立重抽在此处仍给出完全混合态。[全谱尾界与根的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470) · [纵标表与精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+同一套输入也给出可直接设定的有理时长 $t=13/200$。在此处区间包络为
+
+$$
+\begin{aligned}
+-0.013563 &< F(t) < -0.002008,\\
+-0.189815 &< F(3t) < -0.178260 .
+\end{aligned}
+$$
+
+于是 $g<f<0$。在这批共用纵标的参考制备中，即使允许对两份作联合测量，成功率也低于 $0.507$。三份只需分别测 $X$，对乘积取反，便以高于 $0.523$ 的成功率达到该三份制备的最优值。这里直接把时长定在区间的有理端点即可。[固定时长的全谱证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
+
 <a id="mirror-quarter-bridge-mixture-two-times"></a>
 
 **只看末端分支，怎样估计三种制备各占多少？** `MODEL` 每次试验先用固定概率 $(w_0,w_1,w_2)$ 选择[三种制备](#mirror-quarter-native-zero-clock-three-returns)之一，依次为只测终点且保持纵标、中点投影且保持纵标、中点投影且重抽纵标。两种时长使用同一组概率，给定机制后的谱抽样及投影均沿用前节的标定。对半段时长 $t_q=\log(q)/3$，写 $f=F(\log q),g=F(\log(q^2))$，则三个纯制备的末端返回率分别为

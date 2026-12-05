@@ -218,3 +218,24 @@ $$
 对于**二分可分**参考态，同一对效应还给出一个更强的检验。正确报告记一分，错误报告扣四分。令 $P=|\eta\rangle\langle\eta|$。使 $A-4B\le dP$ 成立的最小 $d$ 为 $440/15843$。取此值时，两边之差在 $Q$ 上有一个单零特征值，其余特征值均为正。减小 $d$ 后，在 $[(A-4B)|_Q]^{-1}\eta$ 上的期望变为负值，其中逆算符取在 $Q$ 上。二分可分态与 $P$ 的重叠至多为 $179/264$，因此其平均得分满足
 $$C-4W\le895/47529.$$
 正确率 $C\ge1/40$ 且误报率 $W\le1/650$ 即可见证八比特真正多体纠缠。求二分可分态的最优得分还需要在所有二分切分上优化。[舒尔补证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431961001) · [独立正性证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431979613)
+
+## 允许任意旋转不变探测器时，误报能降到多少？
+
+::: {.theorem #thm-klein64-biseparable-detector title="任意旋转不变探测器的顶点误报界" status="written-proof" proof="pf-klein64-biseparable-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Error bounds over all invariant vertex detectors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+七份相同信号编码八个立方顶点之一。八比特参考态固定、与顶点独立，并且是二分可分态，即各非平凡二分下乘积态的凸组合。制备方不给经典分支标签，双方也没有共享的制备随机变量。信号和参考经历相同的未知旋转。接收方可用任意旋转不变测量，报告一个顶点或放弃。记 $C_i$ 为输入顶点 $i$ 时正确报告的概率，$W$ 为对八个输入均匀平均的每次试验误报概率，包括放弃的试验在分母内。在所有参考态和探测器中，满足每个 $C_i\ge1/40$ 的最小 $W$ 记作 $\tau(1/40)$。则
+$$
+0<\tau(1/40)\le \frac{12053}{1375784}-\frac{1768\sqrt3}{859865}
+=0.005199489655\ldots .
+$$
+右端由一个固定的 $7|1$ 二分制备达到。最优值仍待确定。
+:::
+
+::: {.proof #pf-klein64-biseparable-detector}
+二分可分态是有限个紧乘积态集之并的凸包，而不变测量构成有限维紧集。约束 $C_i\ge1/40$ 闭，均匀猜测给出可行点，因此最小误报率可达。若它为零，所有输入都无误报，而二分可分参考态的无误最坏正确率至多 $4/397<1/40$。这就证明了严格正性。固定最优测量后，把各个纯制备送到九个数 $(C_1,\ldots,C_8,W)$。最优点位于该凸包的一个至多八维的面上，否则可保持八个正确率并继续降低 $W$。由 Carathéodory 定理，至多九个纯乘积项就可制备一个最优混态。[无误上限](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431466918) · [紧致性与九项约化](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432782448)
+
+在七个参考比特中取自旋 $5/2$，其重数为六。令 $u_i=\psi_i^{\otimes5}$、$S=\sum_i u_i u_i^*$、$f_i=S^{-1/2}u_i$。在自旋空间与重数空间之间，以自旋对偶基制备系数矩阵 $S^{-1/2}/\sqrt{\operatorname{tr}S^{-1}}$；独立的第八比特指向一个面心。将七份信号的自旋 $7/2$ 与参考块耦合，选总自旋一。沿输入方向只有参考磁量子数 $-5/2$ 能通过，耦合系数的平方为 $3/8$。五次帧算子 $S$ 的谱为 $10/9$（四重）和 $16/9$（二重），故通过后重数向量为 $\sqrt g f_i$，$g=5/63$，磁量子态仍是沿输入方向极化的自旋一。只读重数并对输出作均匀抽样，即可在各 $C_i=1/40$ 时得到 $W=1/120$。[五次帧与无方向标定的制备](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432905723)
+
+再将极化载体与第八比特耦合。总自旋 $3/2$ 时只报告上半球四点，$1/2$ 时只报告下半球四点。令 $d=1/\sqrt3$，各分支在本侧和对侧输入上的概率 $(a,b)$ 依次为 $((2+d)/3,(2-d)/3)$ 和 $((1+d)/3,(1-d)/3)$。设 $X=\sum_{v\text{ 在本侧}}f_vf_v^*$，其谱为 $1,1,(1+d)/2,(1-d)/2,0,0$。这个谱可由半球四阶 Gram 矩阵的迹 $3$、平方的迹 $8/3$ 以及至多二秩的单位阵差读出。取 $R=bI+(a-b)X$ 和 $D=\operatorname{tr}(XR^{-1})/4$。面轴四分之一转动保证本侧各 $f_v^*R^{-1}f_v=D$。给顶点 $v$ 的测量效应取为 $R^{-1}f_v f_v^*R^{-1}/(40gaD^2)$，剩余效应归放弃。对 $X$ 的六个特征值 $\xi$ 代入 $\xi/[40gaD^2(b+(a-b)\xi)^2]$，两分支的效应和范数分别小于 $0.574$ 和 $0.963$，因此测量可实现。
+
+每个输入的正确率恰为 $1/40$。对八个输入求和时，顶点 $v$ 的总报告率为 $1/(40aD)$。两分支的 $D$ 分别为 $927/770-243\sqrt3/1540$ 和 $99/32-27\sqrt3/32$，代入 $W=\tfrac1{80}\sum(1/(aD)-1)$ 即得右端。[半球测量与精确上界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432952930)
+:::

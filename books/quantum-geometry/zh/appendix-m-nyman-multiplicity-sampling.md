@@ -470,6 +470,25 @@ $$
 
 证明中，深度余项和指数平均得到的间距余项都沿用倒数乘积的递推。把率列表除以最大率后，每增加一个单位率，余项就是前一列表余项的部分和再加一个与阶数无关的修正。用二项式权重归一化，得到逐点极限和对所有阶数成立的上界。因 $bv=1$，两侧的幂次因子在乘积中留下 $b^L$。积分的归一化被积函数由常数倍的 $(1+u^2)^{-1}$ 支配，极限留下核 $bu^2/(1+bu^2)^2$。该核在正半轴的积分乘以 $4/\pi$ 等于 $b^{-1/2}$。结论取固定深度和固定有限间距向量，仅配对数趋于无穷。[临界半径的配对极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing.finite_gap_series_critical_pairing)
 
+**随截断阶数移动的半径。** 用 $A_k(a,p)$ 标明余项的深度和间距参数。固定 $a>0$，把所有间距同时乘以 $c>0$。对每个 $k\ge 0$，有
+
+$$
+\min(1,c^{-1})(c^2)^k A_k(a,p)
+\ \le\ A_k(a,cp)\ \le\
+\max(1,c^{-1})(c^2)^k A_k(a,p).
+$$
+
+令 $s=u^2$。深度余项 $R_j(a,s)$ 随 $s$ 递减，$sR_j(a,s)$ 在 $j\ge1$ 时随 $s$ 递增。积分中将 $u$ 换成 $cu$，间距余项恰好乘以 $(c^2)^k$。用两条单调性夹住新的深度余项，再计入变量替换的因子 $c$，就得到一对与阶数无关的比较因子。再固定积分变量，用间距余项的单调性把其中一侧的因子收紧为 $1$。该比较允许零间距，也适用于非临界的基准间距。[共同缩放下的余项双边界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingRadius.higherRemainderMass_dilate_bounds)
+
+若基准 $p$ 位于临界半径 $bv=1$，且 $c_k\to1$，则 $c_k$ 最终为正，两个比较因子都趋于 $1$。归一化余项仍趋于常数 $C$。[移动临界半径的归一化极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingRadius.higherRemainderMass_moving_critical_limit)
+
+$$
+\lim_{k\to\infty}
+\frac{A_k(a,c_k p)}{(c_k^2)^k k^{d+g}}=C .
+$$
+
+取指数可得，若 $2k\log c_k+(d+g)\log k\to x\in\mathbb R$，则未归一化的余项趋于 $Ce^x$。共同缩放保持最大平方间距的重数。相对间距变化时，并列最大值的分裂需要单独控制。
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad

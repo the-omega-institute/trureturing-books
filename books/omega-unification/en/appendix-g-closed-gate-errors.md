@@ -837,6 +837,14 @@ $$
  \frac{3\kappa |dN_p(e_1)|^2 h_0^2}{Z}\,L^6\log(1/L).
 $$
 
+<a id="mirror-arc-qomega-natural-clock-aperture"></a>
+
+**How much common gain resolves pairings on the actual short routes?** `MODEL` Use the [common clock calibration](#mirror-arc-qomega-waist-common-scale) for the off-waist and oblique-waist route pairs. Let $L$ be their common physical length, take a fixed gain unit $\kappa>0$, and put $x=\kappa C_2$, $y=\kappa C_3$, $\delta=x-y>0$. At every setting $|t|\le H$, observe the complex population mean $\mathbb E e^{it(xX-yY)}$ under the same joint law on the first eight conjugate pairs of zeta ordinates.
+
+`ARGUED` For $0<\delta/x\le0.00034$, the least spacing of all $256$ carriers is $d\delta$, where $d=2.4083542687675\ldots$ is the least gap of the $16$ signed ordinates. Within an equal-$X-Y$ class the frequency difference is $\delta(Y-Y')$, and the diagonal class realizes the bound. `CERT` Arb enclosures give the least gap $d_0>0.05945$ between distinct $X-Y$ levels, $g_{\max}<43.328$ and $d<2.409$. Across classes the gap exceeds $d\delta+0.029x$, since $d_0-(2g_{\max}+d)\,0.00034>0.029$.
+
+`ARGUED` Averaging against each conjugated carrier on $[-H,H]$ gives a matrix with unit diagonal. Sorting the carriers bounds any off-diagonal absolute row sum by $2\sum_{j=1}^{255}1/(jHd\delta)<1/2$ for $H\ge10.2/\delta$. Uniform complex mean error at most $\eta$ gives fitted mass error at most $2\eta$ in every cell. Two distinct fixed laws with the same marginals and the same synchronous readings have detuned readings at most $O(H\delta)$ apart. Thus uniformly bounded error amplification requires $H=\Omega(1/\delta)$. Together these bounds give a required gain range of order $L^{-4}$ off the waist and $L^{-6}$ for the oblique-waist construction. [Synchronous pair of laws](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427252343) · [Derivation and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427387705)
+
 #### Separation near a collapsed middle leg with the same leg order {#ou-actual-geodesic-one-two-middle-collapse}
 
 Fix an oriented frame and an initial fraction $A\in(0,1)$ bounded away from $0,1,1/2$. In the normalized Euclidean triple put $u=Ae_1$, $v=Be_2$, and $w=C(qe_1+\sqrt{1-q^2}e_3)$ with $C=1-A-B$. Take $B,q$ near zero, allowing signed $B$ in the smooth extension. The ordered collapsed configuration at $B=q=0$ is $Ae_1,(1-A)e_3$. Consider actual path pairs near that same configuration, with the first and second legs of the pair in that order. For all sufficiently small $L$ and positive sufficiently small $B$, the two-join and one-join paths with equal endpoints and physical lengths in this neighborhood have relative signed rotation angle at least $cL^2 B$, with $c>0$.

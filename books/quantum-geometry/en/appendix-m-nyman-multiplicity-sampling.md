@@ -472,6 +472,25 @@ The paired partial sums have the finite limit $A_0-C$ exactly when $d=g=0$. This
 
 The depth remainder and the averaged exponential remainder for the gaps follow the same reciprocal-product recurrence. After dividing the lists by their respective maxima, each additional unit rate gives a partial sum of the previous list's remainders plus an order-independent correction. Binomial normalization yields both a pointwise limit and a bound at every order. At $bv=1$, the powers of the two maximal rates leave a factor $b^L$ in the product. A constant times $(1+u^2)^{-1}$ dominates the normalized integrand, and its limiting kernel is $bu^2/(1+bu^2)^2$. The integral of this kernel on the positive half-line, multiplied by $4/\pi$, equals $b^{-1/2}$. The depth and the finite gap vector stay fixed as the number of pairs tends to infinity. [Paired limit at the critical radius](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing.finite_gap_series_critical_pairing)
 
+**When the radius moves with the truncation order.** Write $A_k(a,p)$ to display the depth and gap parameters. Keep $a>0$ fixed and multiply every gap by $c>0$. For every $k\ge 0$,
+
+$$
+\min(1,c^{-1})(c^2)^k A_k(a,p)
+\ \le\ A_k(a,cp)\ \le\
+\max(1,c^{-1})(c^2)^k A_k(a,p).
+$$
+
+Set $s=u^2$. The depth remainder $R_j(a,s)$ decreases in $s$, and $sR_j(a,s)$ increases in $s$ for $j\ge1$. Substituting $cu$ for $u$ in the integral multiplies the gap remainder by exactly $(c^2)^k$. Bounding the new depth remainder by these two monotonicities and including the substitution factor $c$ gives comparison factors independent of order. At the original integration argument, monotonicity of the gap remainder tightens one of these factors to $1$. The comparison allows zero gaps and applies away from criticality as well. [Two-sided remainder bounds under common dilation](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingRadius.higherRemainderMass_dilate_bounds)
+
+If the baseline $p$ is critical with $bv=1$ and $c_k\to1$, then $c_k$ is eventually positive and both comparison factors tend to $1$. The normalized remainder again tends to $C$. [Normalized limit at a moving critical radius](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanMovingRadius.higherRemainderMass_moving_critical_limit)
+
+$$
+\lim_{k\to\infty}
+\frac{A_k(a,c_k p)}{(c_k^2)^k k^{d+g}}=C .
+$$
+
+It follows by exponentiation that if $2k\log c_k+(d+g)\log k\to x\in\mathbb R$, the unnormalized remainder tends to $Ce^x$. The common dilation preserves the multiplicity of the largest squared gap. A change in relative gaps can split that maximum and requires a separate estimate.
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad

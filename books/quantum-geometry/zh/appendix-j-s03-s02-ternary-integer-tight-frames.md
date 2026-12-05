@@ -237,12 +237,14 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 
 若只要求四环延拓成全有理概率表，单位列可以含有无理数。两条缺边仍给出有理锚参数，余下需要恢复的是三条有序射影直线。
 
-::: {.proposition #prop-seven-slot-four-cycle-rational-table title="四环能延拓为有理概率表的判据" status="written-proof" proof="pf-seven-slot-four-cycle-rational-table" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430649533, 7430703096, 7430782966 and 7431078170" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
-在同样三个四环中，若所有 $64$ 个读数有理，缺边的有符号 Gram 元 $x,y$ 均有理。按谱比例与符号选择相应的椭圆基曲线。一个满足正定条件的有理锚产生全有理概率表，当且仅当其射影方向的亏格一纤维有有理点。只有有限多个有理锚在每个完备化都容许三条所需的射影方向，因此也只有有限多个可以延拓为全有理表。在原比例、原符号的三条基上，通用方向扭子的周期为二、指数为四，得到一个方向点的最小函数域扩张次数恰为四。
+::: {.proposition #prop-seven-slot-four-cycle-rational-table title="四环能延拓为有理概率表的判据" status="written-proof" proof="pf-seven-slot-four-cycle-rational-table" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430649533, 7430703096, 7430782966 and 7431078170. Issue 7798, comment 7433117461" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+在同样三个四环中，若所有 $64$ 个读数有理，缺边的有符号 Gram 元 $x,y$ 均有理。三个四环的二十四种比例与符号选择中，两种没有实可行锚，九种虽有实可行弧却没有有理锚落在弧上。十种在实可行弧上有稠密的有理锚，其余三种在弧上有有理锚当且仅当各自的椭圆基曲线秩为四。一个满足正定条件的有理锚产生全有理概率表，当且仅当其射影方向的亏格一纤维有有理点。只有有限多个有理锚在每个完备化都容许三条所需的射影方向，因此也只有有限多个可以延拓为全有理表。在原比例、原符号的三条基上，通用方向扭子的周期为二、指数为四，得到一个方向点的最小函数域扩张次数恰为四。
 :::
 
 ::: {.proof #pf-seven-slot-four-cycle-rational-table}
 已知交叉块是 $\sqrt r\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$，其中 $r$ 取 $1,772/675,4/3,773/507$。Gram 行列式给出一条与上面同型的椭圆曲线。由 $x^2,y^2\in\mathbf Q$，比较行列式中的 $1,x,y,xy$ 四项，再施加 $|x|,|y|\le1$，只留下八个可能含无理缺边的例外。在每一例的一个完全分裂素处，两组共轭锚锥的平方读数像没有交点，均不可能出现有理整表。[二次根的消元与八个有限域证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430649533)
+
+有理锚还须落在正确的实分量。沿缺边 $x$ 投影，椭圆基为 $w^2=D_1(x)D_2(x)$，其中 $D_1,D_2$ 是含该缺边的两个三阶主子式。两者同正的区间对应有界卵形。它若有一个有理点，无穷阶点的偶倍平移便在卵形上稠密，从而进入残差正定的开弧。对二十四种选择作二下降并检验 Cassels–Tate 配对核的实符号，九种有实可行弧的基曲线只有单位分量含有有理点。另三种各有四个独立的有理模二类，都在单位分量，而四 Selmer 群在二 Selmer 群中的像为五维且遇到卵形，故恰在秩四时有理解落在弧上。[分支表、实分量见证与下降计算](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7433117461)
 
 取有理 $x,y$，把后一对锚除以 $\sqrt r$。此时用有理坐标表示四锚 $a_i$，其度量为 $q$，平方长为 $n_i=1,1,1/r,1/r$。保留 $q$ 及 $D=(7/3)q^{-1}-\sum_i a_i a_i^\mathsf T/n_i$ 均正定的实锚，置 $H=D^{-1}$，$K=q-H$。四锚的平方读数恢复各条射影方向。反之，第一条方向 $\ell$ 的 $H$-正交平面上还有两条 $K$-零线可在有理数上取到，恰当判别式为平方。因此所求纤维在 $\mathbf P^3$ 中为
 $$\ell^\mathsf TK\ell=0,\qquad h^2=-\ell^\mathsf TH\operatorname{adj}(K)H\ell.$$
