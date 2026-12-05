@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "aef70aee3cae61b5be270f07b5c4fcf7405f671e",
-  "pinned_at": "2026-12-05T11:00:31Z",
+  "commit": "056ec8011afd4b7508b40d7639b3b79bea476184",
+  "pinned_at": "2026-12-05T12:56:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2444,6 +2444,14 @@
       "line": 435,
       "signature": "theorem finite_gap_series_convergence (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) : let b"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:81d3d0159f0f02832a70c1754c81814e2451e18718e815bc39ad7f9961d010bf",
+      "line": 586,
+      "signature": "theorem threeGapSplitting_finiteScaleTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ u ∈ depthTail, u < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) (r : ℕ → ℝ) (hr : ∀ k, 0 ≤ r k) (hr' : ∀ k, r k ≤ 1) {lam : ℝ} (hlam : 0 ≤ lam) (hscale : Tendsto (fun k : ℕ => (k : ℝ) * (1 - r k)) atTop (𝓝 lam)) : let C"
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.higher_gap_recurrence",
@@ -2633,14 +2641,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:3757ce1ac1013ad5e496c660fe2f0292d59de31db92f9de0305c4de16bed708e",
-      "line": 773,
-      "signature": "theorem threeGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:e7f2a7662f56048e82d2ed74cbb0dadac911a371e57748192c2ca371209eef4d",
+      "line": 731,
+      "signature": "theorem threeGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold",
@@ -2659,14 +2662,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapFixedTail",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanTwoGapFixedTail.twoGapSplitting_fixedTail_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:a95fc1794d7708e67e9b085715043e06a1ca8cb6054bc4e44658c0f155c98b32",
-      "line": 481,
-      "signature": "theorem twoGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:090dd761d919c19eb2edea75823dea3009bf8929b4c9248d48c559b396d6fe78",
+      "line": 493,
+      "signature": "theorem twoGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting.twoGapSplitting_critical_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting",
