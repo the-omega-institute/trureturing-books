@@ -172,6 +172,90 @@ $$
 $$
 取 $X=10^{12}$，扣除后上述 1908 个区间各自的素数权重 $\sum_{a<p\le b}\log p$ 仍超过 $267496534$，因此每种记录都有素数起点。长度增至 478 时，其中 1911 个区间仍通过这个素数判据。剩余区间含有整数 $1960285590217$，试除至其平方根可验证它是素数。由此全部 1912 种记录都有素数起点。在有限筛查中，两种起点已经可以辨别。取 $X=5000$，首次出现“有高次素数幂而无素数”的记录长度为 457，区间内的整数为 6230 至 6245，唯一的素数幂是 $79^2$。取 $X=10000$，这种区别首次出现于长度 335，区间内的整数为 12166 至 12196，唯一的素数幂是 $23^3$。[素数与高次幂分别复算](https://github.com/the-omega-institute/trureturing-experiments/blob/c3b5671f36035538675924a3d240dc5806eabe08/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
+## 固定四个零点，增加素数坐标会保留间隙吗？ {#ou-spin-fixed-pair-prime-extension}
+
+`ARGUED` 固定四个正零点纵坐标以及原来的素数坐标，能否继续增加坐标而保留两批查询与完全自适应查询之间的间隙？[互补对判据](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-label-zero-frequencies) 把问题化为两个固定余弦读数何时相反。下面给出书面推导：冻结 RH 的切比雪夫界把连续对数占据量转为素数权重，并给出指数衰减的余项；这个推导没有新增 Lean 验证结论。
+
+采用所引判据的偶数宽度 $n\ge4$ 模型：$n-1$ 个自由位之后附加它们的异或作为偶校验位，查询为全部坐标对比较及原来固定的校准读数 $\alpha(x)=x_0$。自由位在 $\cos(\gamma\log p)<0$ 时为一；余弦恰为零时预先固定取位规则。设原四地址恰有一个平衡划分，其唯一互补对来自不同的正纵坐标 $a,b$，另两地址的校准位相等。保持四个纵坐标、原自由坐标和校准位不变，新增任意偶数个不同素数坐标，再重算校验位。则扩维后恰有一个平衡划分，当且仅当每个新坐标都给 $a,b$ 相反的位。
+
+证明如下。若新地址中有互补对，投影到原自由坐标也互补。原自由坐标数为奇数，故其校验位也相反，这只能是原来的唯一互补对。该对在新自由坐标上仍互补，恰好要求每个新增位相反；新自由坐标数仍为奇数，重算的校验位也随之相反。原自由字保留了四地址的互异性，另两地址的校准位仍相等，故互补对判据给出两个方向。沿用该处的预算记号和共享翻转预算 $e$，此类支持的 $J-H=\lfloor(e+1)/3\rfloor$，所以**正间隙要求 $e\ge2$**；$e=0,1$ 时只有同一个组合判据而无正间隙。
+
+**固定频率的素数权重。** 对固定的 $a,b>0$、$a\ne b$，令
+
+$$
+D=\{t\ge0:\cos(at)\cos(bt)<0\},\qquad L_D(T)=|D\cap[0,T]|,\qquad w_p=\frac{\log p}{p},
+$$
+
+$$
+S_D(T)=\sum_{\log p\le T}w_p\mathbf1_D(\log p),\qquad W(T)=\sum_{\log p\le T}w_p.
+$$
+
+由上面的[冻结 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 和[冻结切比雪夫界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)，存在常数 $c_{a,b},c_{\rm all}$，使
+
+$$
+\begin{aligned}
+S_D(T)&=L_D(T)+c_{a,b}+O\bigl((1+a+b)(1+T)^2e^{-T/2}\bigr),\\
+W(T)&=T+c_{\rm all}+O\bigl((1+T)^2e^{-T/2}\bigr).
+\end{aligned}
+$$
+
+这里 $T\to\infty$ 时所有频率保持固定，余项的隐含常数为绝对常数。先令 $\theta(x)=\sum_{p\le x}\log p$、$E(x)=\theta(x)-x$。高次幂差为 $\psi(x)-\theta(x)=\sum_{j=2}^{\lfloor\log x/\log2\rfloor}\theta(x^{1/j})=O(\sqrt x(1+\log x)^2)$；每项可用 $x^{1/j}\log x$ 控制，项数为 $O(\log x)$。结合冻结界并吸收 $1\le x<5000$ 的有界部分，得到同样的 $E(x)$ 界。对 $0\le v\le w$，Stieltjes 分部积分给出
+
+$$
+\sum_{v<\log p\le w}w_p-(w-v)
+=\frac{E(e^w)}{e^w}-\frac{E(e^v)}{e^v}
++\int_{e^v}^{e^w}\frac{E(x)}{x^2}\,dx.
+$$
+
+因此 $[j,j+1]$ 内任一区间的权重与长度之差均为 $O((1+j)^2e^{-j/2})$。改变端点归属至多增加两个素数原子，各自权重至多 $(j+1)e^{-j}$。两余弦在一个单位区间内合计至多有 $2+(a+b)/\pi$ 个零点，将 $D$ 分成 $O(1+a+b)$ 段即可；人为加入的整数边界只计一次。逐块误差绝对可和，定义其总和为 $c_{a,b}$。从 $\lfloor T\rfloor$ 起的尾和以及含 $T$ 的部分块给出所列指数余项。对整个非负轴作相同计算即得 $W$ 的公式。
+
+固定取位规则下，余弦零点可以有无限多个。把严格集合 $D$ 改为两位按该规则不同的集合 $D_\varepsilon$，只会在这些零点处增添原子。每个单位区间的原子数仍为 $O(1+a+b)$，故被增添权重的总和绝对收敛，$T$ 之后的尾和为 $O((1+a+b)(1+T)e^{-T})$。因此 $S_{D_\varepsilon}(T)$ 具有同一公式和连续占据量 $L_D(T)$，仅常数改为 $c_{a,b,\varepsilon}$，余项仍为 $O((1+a+b)(1+T)^2e^{-T/2})$。
+
+**精确密度。** 连续占据量和归一化素数权重有同一极限
+
+$$
+\frac{L_D(T)}T\longrightarrow\delta(a,b),\qquad
+\frac{S_D(T)}{W(T)},\ \frac{S_{D_\varepsilon}(T)}{W(T)}\longrightarrow\delta(a,b).
+$$
+
+若 $a/b$ 无理，则 $\delta=1/2$。若 $a/b=m/n$ 是既约正有理数，则
+
+$$
+\delta(a,b)=
+\begin{cases}
+\tfrac12,&m\text{ 或 }n\text{ 为偶数},\\
+\tfrac12\left(1-\dfrac{(-1)^{(m+n-2)/2}}{mn}\right),&m,n\text{ 均为奇数}.
+\end{cases}
+$$
+
+为证明此式，令 $s(x)=\operatorname{sgn}\cos x$，在零点之外有 $\mathbf1_D(t)=(1-s(at)s(bt))/2$。无理比值使二维环面流等分布：每个非零整数特征的频率 $ha+kb$ 非零，故其时间平均为零；不连续集的 Haar 测度为零。因此乘积平均为零。有理情形写 $a=mc,b=nc$，在周期 $2\pi/c$ 上计算平均。$s$ 的 $L^2$ 余弦系数在正奇数 $k$ 处为 $4(-1)^{(k-1)/2}/(\pi k)$，在偶数处为零。用 $L^2$ 内积和正交性，匹配项只能满足 $km=\ell n$，即 $k=nr,\ell=mr$。一方为偶数时没有匹配奇数项；双方为奇数时，利用 $\sum_{r\ge1,\ r\text{ 奇}}r^{-2}=\pi^2/8$，乘积平均为 $(-1)^{(m+n-2)/2}/(mn)$，得到所列密度。
+
+对不同的正频率，$2/5\le\delta\le2/3$。负相关绝对值最大为 $1/3$，对应比值 $3$ 或 $1/3$。正相关最大为 $1/5$，对应 $5$ 或 $1/5$，因为不同互素奇数的乘积不可能为一，而乘积三给负号。故两个端点分别在一般频率比 $5$ 与 $3$ 处达到。这里没有断言实际零点纵坐标具有这些有理比值。若写 $L_D(T)=\delta T+R_{\rm cont}(T)$，有理比值时 $R_{\rm cont}$ 有界且周期，无理比值时这里只用 $R_{\rm cont}=o(T)$。指数尾界控制的是 $S_D-L_D-c_{a,b}$，不能省去 $R_{\rm cont}$。
+
+**抽取两个不同的新素数。** 取 $e\ge2$。排除有限个已有素数后，把允许素数中满足 $\log p\in D_\varepsilon$ 的称为好素数。仍记截止 $\log p\le T$ 的全部允许权重为 $W$，好素数权重为 $W_D$，并令 $Q=\sum_{\rm all}w_p^2$、$Q_D=\sum_{\rm good}w_p^2$。在 $W^2>Q$ 时，先独立按概率 $w_p/W$ 抽取两次，再以两次不同为条件归一化，保留间隙的精确概率为
+
+$$
+\Pr_T(\text{保留间隙}\mid p\ne q)
+=\frac{W_D^2-Q_D}{W^2-Q}\longrightarrow\delta(a,b)^2\in[4/25,4/9].
+$$
+
+分子与分母均由有序乘积权重扣除对角项得到。无序对各再除以二，比例相同。有限排除只改变加性常数，$W\sim T$、$W_D/W\to\delta$，而 $\sum_p w_p^2\le\sum_{n\ge2}(\log n)^2/n^2<\infty$，故对角项归一化后消失。无理比值或既约比值含偶数时极限为 $1/4$。正密度还保证排除后仍有无限多个好素数，从中可为同一四零点选择任意固定偶数个新坐标。这个概率来自明确的乘积权重抽样。确定的连续素数列表须逐个检查判据。
+
+**原四零点的有限证书。** 取[原次序及误差约定](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-zero-prefix) 的 `zeros1` 行 $1,4,5,8$，表值分别为 $14.134725142,30.424876126,32.935061588,43.327073281$，各误差至多 $3\cdot10^{-9}$。原自由素数为 $(2,3,5)$，校准位为 $p=2$ 位。含重算偶校验位的四地址是 $1111,1100,1010,0101$，互补对为 $(\gamma_5,\gamma_8)$。下表给出 $k_{i,p}=\lfloor1/2+\gamma_i\log p/\pi\rfloor$ 的严格区间证书所确定的整数。位为 $k_{i,p}\bmod2$。
+
+| 零点行 $i$ | $p=2$ | $p=3$ | $p=5$ | $p=7$ | $p=11$ | $p=17$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 3 | 5 | 7 | 9 | 11 | 13 |
+| 4 | 7 | 11 | 16 | 19 | 23 | 27 |
+| 5 | 7 | 12 | 17 | 20 | 25 | 30 |
+| 8 | 10 | 15 | 22 | 27 | 33 | 39 |
+
+复算沿用所引页的有理端点公式及 $\pi$ 括区间。[高宽度证书的对数常数](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-label-width) 中，$\log7,\log11,\log17$ 的下端分子分别为 $1945910149055,2397895272798,2833213344056$，分母均为 $10^{12}$，上端分子加一。对 $u=(p-1)/(p+1)$，取对数级数前 $256$ 项，尾界为 $2u^{513}/(513(1-u^2))$。所有常数界和上表 $24$ 个括区间均由有理比较核对，距各自单位区间的两端均严格超过 $1/100$。
+
+在 $7,11,17$ 处，该互补对的两位分别为 $(0,1),(1,1),(0,1)$。加入 $7,11$ 后，六位地址为 $111111,110110,101011,010111$。逐对比较给出全部三个平衡划分，故间隙消失，$e=2$ 时 $(F,J,H,K)=(8,8,8,1)$。加入 $7,17$ 后则为 $111111,110110,101000,010111$，仍恰有一个平衡划分，$e=2$ 时 $(F,J,H,K)=(13,9,8,3)$。这些预算来自所引页的精确分类。有限证书只使用源表已声明的次序与误差来确定读数。
+
+把同一组零点区间交叉相乘，可以核对 $\gamma_5/\gamma_8$ 严格位于 $6703/8818$ 与 $29452/38745$ 之间。两端的行列式 $29452\cdot8818-6703\cdot38745$ 等于一。对任意严格落在两端之间的有理数 $m/n$，整数 $u=29452n-38745m$ 和 $v=8818m-6703n$ 均为正。由行列式等式，$m=6703u+29452v\ge36155$，$n=8818u+38745v\ge47563$。因此分子分母皆奇时，$\delta$ 与 $1/2$ 相差至多 $\varepsilon=1/(2\cdot36155\cdot47563)=1/3439280530$。其余比值情形给出 $\delta=1/2$。于是按上述加权方式抽取两个不同素数，保留间隙的极限概率与 $1/4$ 相差至多 $\varepsilon(1+\varepsilon)<3\cdot10^{-10}$。
+
 ## 两圈的记录能分辨旋子在哪一层吗？ {#ou-two-turn-prime-spin}
 
 在上面的对数钟上连续观测两圈，将相位写为 $j+u$，其中 $j\in\{0,1\}$、$0<u\le1$。固定 §30.8 所用的初始符号参考，在单位复数子群取连续提升 $q(j+u)=(-1)^j(\cos\pi u+i\sin\pi u)$。相同 $u$ 的两个提升互为相反数。它们共轭作用于每条空间射线的结果相同，此后再施加任意相同的旋子步，八分体符号仍逐步相同。这里的一圈是对数钟走过空间旋转的一整圈，给定的是有向提升的起点。[§30.8 的历史提升](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)
@@ -584,7 +668,7 @@ $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 的相干有符号读数可以标定
 
 **要读几次才能辨认整个切向变换？** **MODEL.** 每次让标记切向走过同一个未知闭环程序。它在三根原生坐标轴上施加一个保持定向的带符号置换 $g$。从这 24 个保持定向的立方体旋转中任选已知参考 $R$，在同一副标架中接上它，仪器读出 $\operatorname{tr}(Rg)$，或读出 $Rg$ 在立方体旋转群中的整个共轭类。一次实验只取得一个精确的终端读数，参考路径可以含多个转动。要恢复的是原生标架中的变换 $g$，允许多个路径词实现同一变换。记绕第一、第二、第三轴正转四分之一圈的操作为 $X,Y,Z$，乘积的右因子先作用。
 
-::: {.proposition #prop-ou-four-trace-octant-transport title="四次终端读数辨认八分体的原生切向变换" status="written-proof" proof="pf-ou-four-trace-octant-transport" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437172454" request="https://github.com/the-omega-institute/trureturing-requests/issues/1615"}
+::: {.proposition #prop-ou-four-trace-octant-transport title="四次终端读数辨认八分体的原生切向变换" status="written-proof" proof="pf-ou-four-trace-octant-transport" repository="https://github.com/the-omega-institute/trureturing-books" source="Chapter 15, Four terminal readings identify a native octant transport" request="https://github.com/the-omega-institute/trureturing-requests/issues/1615"}
 依次取四个固定参考 $I,X,Y,XY$，它们的迹读数能辨认全部 24 种切向变换。若各变换等概率出现，三次实验允许自适应选择任意参考旋转，即使每次读出完整共轭类，最大猜对概率也只有 $5/6$。若参考只能取 $I,X^{\pm1},Y^{\pm1},Z^{\pm1}$，两种仪器各自都留下恰好三对无法区分的变换。
 :::
 
@@ -598,7 +682,52 @@ $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 的相干有符号读数可以标定
 | 可能的变换数 | 1 | 6 | 3 | 8 | 6 |
 | 再读两次最多能区分的记录数 | 1 | 5 | 3 | 6 | 5 |
 
-每个不同记录最多猜对一个变换。在最优树的每片叶上选一个代表便达到上界，24 种情形共能猜对 20 种。最后，同时取空参考和六个单轴参考，两种读法都把 24 个置换分成 18 个单点和三个二元组。每个二元组对应一对坐标 $i<j$，成员是分别绕 $\mathbb R(e_i+e_j)$ 与 $\mathbb R(e_i-e_j)$ 的两个半转，其中 $e_i$ 表示第 $i$ 根坐标轴的单位向量。反复或自适应选取这七个参考，同组两个变换的读数始终相同。[置换枚举与决策树复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437172454) · [整数旋转矩阵](https://github.com/the-omega-institute/trureturing-requests/issues/1610#issuecomment-7437143199)
+每个不同记录最多猜对一个变换。在最优树的每片叶上选一个代表便达到上界，24 种情形共能猜对 20 种。最后，同时取空参考和六个单轴参考，两种读法都把 24 个置换分成 18 个单点和三个二元组。每个二元组对应一对坐标 $i<j$，成员是分别绕 $\mathbb R(e_i+e_j)$ 与 $\mathbb R(e_i-e_j)$ 的两个半转，其中 $e_i$ 表示第 $i$ 根坐标轴的单位向量。反复或自适应选取这七个参考，同组两个变换的读数始终相同。这项有限重构与决策树计数由 loning（2026）贡献。
+:::
+
+**线性读数何时会放大切向误差？** 前一项识别单个原生旋转，这里让未知量取遍实响应矩阵，以包含多条路径的平均。 设待测对象是一张实 $3\times3$ 切向变换矩阵 $A$，它也可以是多条路线输运的平均。组合上面标定出的八分体四分之一圈输运及其坐标循环置换可以实现立方体的 $24$ 个保定向带符号置换 $R$。在同一副已标定的保定向正交立方标架 $(e_1,e_2,e_3)$ 中逐个制备基切向。每次经同一 $A$ 后追加已知闭环 $R$，再测带符号重叠 $\langle e_i,RAe_i\rangle$。如果 $A$ 是路线平均，各输入与参考设置使用相同的混合概率。三次重叠相加给出 $\operatorname{tr}(RA)$。所有量作同一正交换基时，迹与弗罗贝尼乌斯范数保持不变。参考置换的奇偶性依据这副已标定的立方轴。把偶置换对应的十二个旋转排成一组，把奇置换对应的十二个排成另一组。
+
+::: {.proposition #prop-ou-isotropic-loop-trace title="保持全部切向误差范数的十二个参考" status="written-proof" proof="pf-ou-isotropic-loop-trace" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Isotropic tangent measurements and erasures" request="https://github.com/the-omega-institute/trureturing-requests/issues/1611"}
+在 $24$ 个参考上取总和为一的非负权重。对每个实矩阵 $A$，加权读数平方和恰为 $\|A\|_F^2/3$ 的充要条件，是权重为上述两组均匀分布的凸组合。最少需要十二个参考。对任一极端组 $\mathcal T$，原始读数满足
+$$
+\sum_{R\in\mathcal T}\operatorname{tr}(RA)^2=4\|A\|_F^2,\qquad
+A=\frac14\sum_{R\in\mathcal T}\operatorname{tr}(RA)R^\top .
+$$
+原始测量算子的条件数为一。丢失任一读数后条件数为二。丢失两个读数时，恰在两个旋转的无符号坐标置换相同时下降一秩。
+:::
+
+::: {.proof #pf-ou-isotropic-loop-trace}
+本节的原始推导与复算由 loning 贡献。
+
+把 $R^\top$ 的九个元素排成向量 $v_R$，读数就是它与 $A$ 的对应向量的内积。所需的加权矩阵 $\sum p_Rv_Rv_R^\top$ 为 $I_9/3$。在每个置换所占的三个位置上，有四种允许的符号组合。三处中任意两处已经决定第三处。该位置对的交叉项为零，故三种两两符号乘积的加权和都为零。在这四个符号组合上，这三种乘积与常数列两两正交，因此四个权重相等。
+
+设每个置换的总权重为 $s_\pi$。每个偶置换与每个奇置换恰有一个公共位置，该位置只由这两个置换占据。对角项要求 $s_e+s_o=1/3$，故所有偶置换等权，所有奇置换也等权。反过来，每组的三个置换占据互不相交的三元位置组，每组内四个符号向量的外积之和为 $4I_3$。这给出两条公式及所有凸组合。原始读数的误差向量 $e$ 导致的重构误差至多为 $\|e\|_2/2$。删去一行后正规矩阵为 $4I_9-v_Rv_R^\top$，其中 $\|v_R\|^2=3$，故奇异值为一和二。每个位置组内任意三行张满三维，两行只张成二维，这也决定了两行缺失的后果。[权重分类与逐项复算](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/isotropic-trace.md)
+:::
+
+**一次终端读数丢失或错记时，要读多少次？** **MODEL.** 回到 [@prop-ou-four-trace-octant-transport] 的单个未知旋转，并在同一组原生轴上从这 24 种立方体旋转中选择参考。分别考察两种故障。一种会标出哪个位置缺失，另一种会报出正确符号以外的任何合法符号，且不标出哪次读数有误。每次实验都重新准备同一未知变换。要求对每个变换及每种允许的故障都能正确恢复。
+
+::: {.proposition #prop-ou-octant-corrupted-terminal-readings title="一次擦除或错记时所需的终端读数" status="written-proof" proof="pf-ou-octant-corrupted-terminal-readings" repository="https://github.com/the-omega-institute/trureturing-books" source="Chapter 15, Terminal observations needed for one erasure or one substitution" request="https://github.com/the-omega-institute/trureturing-requests/issues/1614"}
+读迹或读完整共轭类，最少实验次数均如下表。任意长度为 $n$ 的固定参考表，其最小汉明距离不超过 $\lfloor5n/12\rfloor$。重复完整的 24 个参考表项可以达到等号。
+
+| 至多一次故障 | 固定参考 | 自适应参考 |
+| --- | --- | --- |
+| 标出位置的擦除 | 6 | 5 |
+| 位置未知的错记 | 10 | 7 |
+:::
+
+::: {.proof #pf-ou-octant-corrupted-terminal-readings}
+**ARGUED.** 固定参考后，每个变换都产生一个读数词。两词的汉明距离就是对应读数不同的位置数。一次擦除可以抹掉唯一不同处。对距离为二的两词，各改其中一个不同位置就可得到相同记录。因此抵御一次标记擦除需要最小距离二，纠正一次未知错记需要最小距离三。这些距离也都足够，前者丢弃已标出的位置，后者选取与收到的记录最多相差一处的唯一可能词。
+
+按上文四条体对角线的编号，把参考置换的像序列按字典序排列。前六个置换都固定第 $0$ 条对角线。逐对比较 $\binom{24}{2}$ 对迹读数词，前六个参考的最小距离为二，前十个参考的最小距离为三。核查下界时使用较细的共轭类读数。把全表参考同时右乘某一参考的逆，只把未知变换重新编号，故可固定一个参考为 $I$。其余参考构成可重复的无序多重集。五次实验共有 $\binom{27}{4}=17\,550$ 种此类表，九次共有 $\binom{31}{8}=7\,888\,725$ 种。依像序列将群元素编号为 $g_0,\ldots,g_{23}$，其中 $g_0=I$。对每组有序编号 $0=i_1\le i_2\le\cdots\le i_n<24$，计算
+$$
+d(i_1,\ldots,i_n)=\min_{0\le a<b<24}\sum_{j=1}^n
+\mathbf 1_{\operatorname{type}(g_{i_j}g_a)\ne\operatorname{type}(g_{i_j}g_b)}.
+$$
+复合四项像序列以乘出置换，再把它的循环长度排序即得循环型。遍历上述有序编号取 $d$ 的最大值，$n=5$ 时得一，$n=9$ 时得二。追加参考只能增加或保持任意两词的汉明距离，所以这两个上界也排除了所有更短的参考表。
+
+若擦除已标出，补做丢失的那次实验即可。四次有效读数足够，而若在四次中擦除第一次，只剩三次有效读数，仍无法保证辨认所有变换。若错记位置未知，记与已收记录有零处、一处差异的候选变换集分别为 $A,B$。初始 $A$ 有 24 个元素，$B$ 为空。参考 $R$ 得到读数 $c$ 时置 $M=\{g:\operatorname{read}(Rg)=c\}$，更新后的两个集合是 $A\cap M$ 与 $(B\cap M)\cup(A\setminus M)$。若 $|A\cup B|\le1$，该分支已判清。若已无剩余实验且仍有至少两个候选，该分支即失败。余下 $d>0$ 次实验时，检查是否存在一个参考，使每种读数对应的分支都能在 $d-1$ 次内判清。遍历 24 个参考得到，共轭类读数在深度六仍失败，迹读数在深度七已成功。由共轭类可确定迹，故这两个界对两种读法都成立。
+
+再将每个 $g$ 与 $gD$ 配对，其中 $D=\operatorname{diag}(1,-1,-1)$。任何参考的左乘作用都置换这十二对变换。在恒等参考下，恰好五对给出不同读数，其中一对是 $I$ 与 $D$，另外四对各含一个对换和一个四循环。余下七对内部循环型相同。因此，$n$ 次实验在十二对之间合计产生 $5n$ 处差异，至少一对至多有 $\lfloor5n/12\rfloor$ 处差异。用全体 24 个参考逐一比较 276 对变换，最小距离为十。整表重复多少次，每对之间的距离便乘以多少。这项故障模型、有限枚举与计数证明由 loning（2026）贡献。
 :::
 
 **持续携带一个切向。** 范数五旋子每拍使相位增加 $\beta$ 圈。当相邻象限为 $(0,1)$ 时走两段路径，其余走直达路径。令 $C_n$ 为前 $n$ 拍绕行的次数，则第 $n$ 次读数为 $H^{C_n}\mathbf j$。每拍绕行的频率是 $\ell=1/2-\beta$。在任意避开边界的轨道上，经过许多拍之后，四种末端切向各占 $1/4$，在任一给定相位区间 $I$ 内各占全部拍的 $|I|/4$。因为到达相位 $y$ 时的绕行指标为 $\mathbf1_{(0,1/2]}(y)-\mathbf1_{(0,\beta]}(y)$，可用四层方格曲面实现计数器。过相位零点时减一，在到达的前半圈加一，绕圈的减一置换连通全部四层。无理斜率流的等分布给出上述联合比例。[方格曲面上的等分布，定理 E](https://arxiv.org/pdf/2106.14001#page=20)
@@ -641,6 +770,30 @@ $$
 对一般射影输入 $q$，令 $K=T\cap q^{-1}Tq$。与 $(a,b)$ 给出同一输出的地址恰为 $(a(qkq^{-1}),bk)$，其中 $k\in K$ 且两因子仍属 $S$。若 $|K|=1,2,3,12$，依次有 $64,32,48,12$ 种输出。二阶元使每一地址配对。三阶群的两个非恒等元各给出 $4\cdot4$ 个有序碰撞，每一地址至多有一个伙伴。若 $K=T$，共轭只重排八个旋子，回到首个原生实验。其余阶数均可排除：若 $K$ 含两个不同的二阶元，$q$ 必置换三根坐标轴，从而正规化 $T$；而两个不同的三阶子群或同时出现二阶和三阶元都生成 $A_4$。
 
 最后在 $[-\lfloor\sqrt N\rfloor,\lfloor\sqrt N\rfloor]^4$ 枚举平方范数为 $N$ 的互素整数四元组，认同相反号。对每组用整数 Hamilton 乘法计算 $(1,\boldsymbol\epsilon)q(1,-\boldsymbol\delta)$，两组三分量符号独立取遍。$N=1,\ldots,7$ 时每个输入所得射线数依次为 $12,12,48,12,32,48,48$；$N=8$ 无互素代表。$N=9$ 的有理单位输入 $(2,2,1,0)/3$ 给出 $64$ 条射线，两条不同输出间最大的平方保真度为 $289/324$。这里最小化的是输入方向的互素代表范数。[中点处范数 $18$ 的实验](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker)另要求实际整数载荷通过全部整除门并能识别空拍；要在整数寄存器上实施本段的射影测试，可先将代表乘四以清除门矩阵的分母。[群论证明与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437830448)
+:::
+
+<a id="ou-optimal-hexagram-line-gap"></a>
+
+**观察者量取输出方向要精确到什么程度？** 保留前文全部 $64$ 个候选地址，对一个已标定输入施加所选有理旋子，在同一标架中读出整条四元数射影直线。两条直线取单位代表，以 $\arccos|\langle u,v\rangle|$ 计角。两个不同标签若给出同一输出，其夹角为零。读数角误差严格小于最近两条输出线夹角的一半时，取最近者就能唯一译码。达到半角时，最近一对的中点与两种标签都相容。
+
+::: {.proposition #prop-ou-optimal-hexagram-line-gap title="六十四个双侧门输出方向的最优角分离" status="written-proof" proof="pf-ou-optimal-hexagram-line-gap" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Sharp angular resolution of a projective probe" request="https://github.com/the-omega-institute/trureturing-requests/issues/1631"}
+取遍实射影输入，所能达到的最大最小夹角为 $\Delta_*=\arccos((18+\sqrt5)/22)$，约 $23.10003^\circ$。一个取等输入为 $[22:1+3\sqrt5:7-\sqrt5:0]$。有理输入可逼近 $\Delta_*$，每个有理输入的最小夹角都严格较小。若要求不同标签之间最大的绝对重叠度至多为 $23/25$，则合格方向的互素整数代表最小平方范数为 $2105$，可取 $[30:30:17:4]$。
+:::
+
+::: {.proof #pf-ou-optimal-hexagram-line-gap}
+本节的原始推导与复算由 loning 贡献。
+
+沿用前文的正四面体群 $T$ 和卦旋子集 $S$。每个 $k\in T$ 均可写成某对 $a,a'\in S$ 的 $a^{-1}a'$，因为模 $V$ 总有一个非零剩余类，乘 $k$ 后仍然非零。左右两侧可独立选择。求最大绝对重叠度 $F(q)$ 因此只需比较 $u$ 与 $qv q^{-1}$ 的单位代表，取遍 $(u,v)\in T^2\setminus\{(1,1)\}$。记 $R$ 为 $q$ 诱导的旋转。比较纯坐标轴与体对角方向，可得 $F$ 是下列四者的最大值：$1/2$、$R$ 各项绝对值的最大值、各行或各列绝对值之和的最大值的一半，以及 $(1+\max_{\epsilon,\delta\in\{\pm1\}^3}\epsilon^\top R\delta)/4$。
+
+在 $R$ 任一侧乘立方旋转都保持这个最大值，输入取逆则转置 $R$ 并交换两因子。乘以距离最近的立方旋转的逆，使恒等元成为最近者之一。写 $q=[1:x:y:z]$，由立方共轭及取逆可令 $x\ge y\ge z\ge0$。分别与 $[1:1:0:0]$ 和 $[1:1:1:1]$ 比较，得到 $x\le\sqrt2-1$ 及 $x+y+z\le1$。
+
+取 $N=1+x^2+y^2+z^2$，$t=(18+\sqrt5)/22$。第一根轴的对角元和两组体对角方向给出 $NF\ge\max(U,V_0,W)$，其中
+$$
+U=1+x^2-y^2-z^2,\qquad V_0=1+xy+xz+yz,\qquad W=(1+(x-y)^2+2(x+y)-z^2)/2 .
+$$
+在所给输入处，三者均等于 $tN$，其余各对代入后给出 $F=t$。[整数区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/global-projective-probe.md)将 $[0,1/2]^3$ 对分，排除允许区域外的 $686$ 个方盒，在 $3775$ 个方盒内证明 $F\ge0.919822>t$，剩余 $55$ 盒到所给输入的最大坐标距离小于 $1/1000$。在该输入处，对每个指向允许侧的单位最大范数方向，$U-tN,V_0-tN,W-tN$ 中至少一个的方向导数达到 $1531/8000$。证书用有理区间检验这些方向所在的五个面。位移范数为 $s$ 时二次余项至多 $6s^2$，故凡 $0<s<1/1000$，至少一项严格为正。这也证明约化区域内取等点唯一。约化保持射影坐标的有理性，而有理方向稠密。
+
+最后，$[60:21:13:0]$ 的绝对重叠度为 $3873/4210<23/25$，平方范数为 $4210$。枚举此上界以内的互素整数代表，认同坐标置换与变号。这些对称由立方共轭、取逆和左乘 $i$ 生成，其中左乘 $i$ 在变号置换意义下交换实部与第一虚部。将 $F$ 公式的平方范数分母清除，便得到最小范数和命题中的代表，其绝对重叠度同为 $3873/4210$。[整数组合复算](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/global-projective-probe.md)
 :::
 
 ### 复位后在哪一拍读数，会改变哪些结论？ {#ou-octant-observation-window}
