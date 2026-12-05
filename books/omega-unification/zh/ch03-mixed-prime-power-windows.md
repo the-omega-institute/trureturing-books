@@ -468,6 +468,25 @@ $$
 按本章的位序，$xy,yz$ 是均值为零的掩码 $3,6$。固定 $M$ 时，对有限傅里叶和的非零谐波逐项使用固定底数兰道定理，再令 $M\to\infty$。置 $r=p^{-1/2}$，两个掩码的泊松平均分别为 $4\arctan(r)/\pi$ 与 $4\arctan(r^2)/\pi$。乘上兰道因子 $-\log p/(2\pi)$ 与投影因子 $1/4$ 即得极限。该观测读取干预后的终点分布。比较沿路固有时还须给出时钟。[已形式化的固定底数兰道定理](appendix-c.md#thm-ou-fixed-base-landau-cutoff) · [两只钟的推导和区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4fe6ee0ee81a514387ae27d05a86f431112aa076/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-prime-clock-click.md)
 :::
 
+**若同一个隐藏脉冲可重复调用，观察者最终能读出多少路线信息？** 延续上述素数钟实验，等先验选定一条路线，所有调用均只开放终端通道。把两次不同调用所用脉冲是否来自同一条零点记录，作为实验条件。[单次点击与分箱](#prop-ou-native-prime-clock-click)
+
+::: {.proposition #prop-ou-native-pulse-persistence title="固定脉冲的最优判别率与重抽脉冲的九次点击" status="written-proof" proof="pf-ou-native-pulse-persistence" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Does repeating the same hidden prime-clock pulse reveal the route?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1647"}
+从上述两万条带符号记录等概率选取一条，并在每次调用时复用其脉冲。即使允许任意有限次数的自适应调用，最优路线判别率也恰为 $11293/20000$，三次并行调用即可达到。若在每次调用前独立重抽一条记录，同一底数 $3$ 的终端投影重复九次，就首次使该投影的最优判别率超过这个上界。两种实验的单次调用分布相同。
+:::
+
+::: {.proof #pf-ou-native-pulse-persistence}
+撤去共同末门后，令 $p$ 是直接路线 64 种脉冲的分布。分步路线的分布为 $\pi_*p$，其中 $\pi$ 在左、右标号上同时作置换 $(0\,5\,6)(1\,7\,2)$。给定复用的终端脉冲，两条路线的条件观测规程相同。即使直接告知脉冲标号，最优成功率也只有 $1/2+\|p-\pi_*p\|_1/4$。区间分箱认证的计数差有 24 项为正、36 项为负、4 项为零，绝对计数差之和为 5172，得到所述上界。
+
+用二阶复矩阵表示四元数后，双侧作用 $q\mapsto s q\bar t$ 的两个量子比特因子分别由 $s$ 与复共轭的 $t$ 控制。三次调用可在两侧分别读出所属射线。在每一侧的三个量子比特中取四维全对称空间，再加上前两比特为单态、第三比特任意的二维空间。制备这个六维空间上归一化投影的纯化。两个候选旋子的相对变换若有迹 $z$，则两个输出的内积是 $((z^3-2z)+z)/6$，两项分别来自对称立方和单态分量。不同候选射线给出 $z\in\{0,1,-1\}$，其输出正交。于是可以读出双侧标号并按较大计数选择路线，达到上界。[三次调用的旋子读出](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
+
+独立重抽时，在给定路线下的点击为独立伯努利试验，参数分别为 $a=4427/20000$、$b=67/250$。对 $n$ 次报告按点击数判决，最优成功率为
+$$
+\frac12+\frac14\sum_{k=0}^n {n\choose k}
+\left|a^k(1-a)^{n-k}-b^k(1-b)^{n-k}\right|.
+$$
+用有理数求和，八次的成功率位于 $(0.55928054,0.55928055)$，九次位于 $(0.56508428,0.56508430)$。九次时，点击数至多为二就选直接路线，否则选分步路线。增加报告时总可忽略新增报告，故九次是此投影越过固定脉冲上界的最小次数。[有限计数与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ace639dab34b7460cfca8a089baa86da02a0decb/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-pulse-persistence.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
