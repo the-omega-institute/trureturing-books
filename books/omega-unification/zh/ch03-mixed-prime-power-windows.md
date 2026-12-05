@@ -574,6 +574,22 @@ $$
 到 $M=102$，$A\times\{0,7\}$ 的四个地址改选分段路径。此前的阶数界保证此后各阶及顺序极限的符号分区均与有限记录表相同，故可直接应用[两次自适应查询的秩障碍](#prop-ou-adaptive-pulse-minimum)。三次并行调用读出整个脉冲。允许策略随高度或分辨率改变也得到相同界限。固定查询次数时可将记忆限制在有限个输入输出指标对应的记忆向量的张成空间，因而可行判决向量集紧，线性目标对有限个系数的最优值连续。$M=0$ 时脉冲均匀，两条路径给出同一分布。[推导与低阶符号复算](https://github.com/the-omega-institute/trureturing-experiments/blob/941429c9a56b2347080f3c20a0cd44a707dc06f5/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/fejer-query-transition.md)
 :::
 
+**若把每次门调用都计入成本，一次调用能提取多少路线信息？** 每一组独立抽取一个隐藏双侧脉冲，在组内可对它调用预定的 $k$ 次，组末测量并输出经典记录。若结果 $y$ 的无偏基准概率为 $p_y$，直接与分步路线的渐近概率差系数为 $b_y$，则该记录的局部信息为 $\sum_{p_y>0}b_y^2/p_y$。[完整标号的信息系数](#prop-ou-native-renewal-information)
+
+::: {.proposition #prop-ou-native-one-call-information title="独立测量的固定大小调用组中，一次调用即可达到最优的单位调用信息" status="written-proof" proof="pf-ou-native-one-call-information" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Which readout extracts the most route information for each gate call?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1653"}
+在上述素数钟的有序兰道极限中，令完整标号的信息系数为 $J$。对任何固定的一次调用制备、辅助系统与终端测量，信息至多为 $J/2$。四维贝尔制备后作一个固定的投影测量即可达到 $J/2\approx0.0505954554051$。在对同一抽样调用 $k\ge2$ 次并独立测量各组的规程中，每次调用的信息至多为 $J/k$。因而允许选择组大小时，每次调用可达到的最大系数仍为 $J/2$。
+:::
+
+::: {.proof #pf-ou-native-one-call-information}
+写 $d_{ij}=u_i+v_j$ 为 64 个地址的直接与分步概率差系数，其中 $\sum_i u_i=\sum_j v_j=0$，且两个数组在各自的反射下不变。令 $s_i=(1,x_i,y_i,z_i)/2$ 为八个单位四元数。归一化 Choi 表示中的脉冲输出向量是 $s_i\otimes s_j$。设 $X=\sum_i u_i s_i s_i^\top$、$Y=\sum_j v_j s_j s_j^\top$。由于 $\sum_i s_i s_i^\top=2I_4$，Choi 概率差的首阶算子为 $B=2(X\otimes I_4+I_4\otimes Y)$，基准态为 $I_{16}/16$。两个实对称矩阵各有实正交本征基。每个乘积本征向量都是两个实单位四元数的张量，因而是一个双侧酉门的归一化 Choi 态。
+
+令 $\lambda_\ell$ 为 $B$ 的本征值。若某协议作用于第 $\ell$ 个本征酉门时的输出分布是 $K(y\mid\ell)$，则线性性给出 $p_y=\sum_\ell K(y\mid\ell)/16$ 和 $b_y=\sum_\ell\lambda_\ell K(y\mid\ell)$。对每个输出用加权柯西不等式可得信息至多为 $16\sum_\ell\lambda_\ell^2$。贝尔制备配合上述本征基测量达到等号。同奇偶性的不同符号三元组给出正交四元数，不同奇偶性的重叠模方为 $1/4$。反射交换两种奇偶性，故 $u$ 在每个奇偶类上总和为零，$v$ 亦然。由此 $\operatorname{tr}(X^2)=\sum_i u_i^2$，$Y$ 同理。两个矩阵都无迹，于是
+$$
+16\operatorname{tr}(B^2)=256\left(\sum_i u_i^2+\sum_j v_j^2\right)=J/2 .
+$$
+最后一步来自 $J=64\sum_{ij}(u_i+v_j)^2$。对于预定的 $k$ 次同脉冲调用，给定完整标号后，测量结果的条件分布与路线无关。故每组的信息至多为 $J$，除以 $k$ 即得单位调用的界。[谱分解与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/c2c3abc7b555aac989c66891df740d218905590e/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-one-call-information.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
