@@ -535,7 +535,7 @@ The fourth rate has $r_k-e^{-\lambda/k}=o(1/k)$. Both rates belong to $[0,1]$, s
 $$
 \frac{\gamma-\delta}{3}\,T_4(\delta)=T_3(\gamma)-T_3(\delta).
 $$
-The factor $\gamma-\delta$ comes from differentiating the exponential along that interval. The two endpoints give the two triangle integrands. This form also holds at $\delta=\gamma$. It is the divided-difference recursion for the exponential under the Genocchi–Hermite simplex formula. [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1#page=19)
+The factor $\gamma-\delta$ comes from differentiating the exponential along that interval. The two endpoints give the two triangle integrands. This form also holds at $\delta=\gamma$. It is the divided-difference recursion for the exponential under the Genocchi–Hermite simplex formula. [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
 
 With $\delta=-\lambda$, the term $T_3(-\lambda)$ tends to zero by dominated convergence since $x_1+x_2=1$ has area zero. The factor $\lambda/(\lambda+\gamma)$ tends to one, so $\lambda T_4(-\lambda)/3\to T_3(\gamma)$. [Endpoint limit of the simplex average](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit)
 
@@ -776,3 +776,5 @@ A shared upper bound on $Q_q(v)$ gives one choice of $B$ for a comparison family
 Fix an interior $s$ and put $t=(2^q-1)(s-1)$ and $\tau=\min(t,1-t)/2$. For each integer $n\ge2$, use the parity witnesses above and write $u=(2^q-1)(s_n-1)\in[0,1]$ for their normalized first moment. Keep a fraction $\tau$ of each witness and fill the remaining mass with a common two-point law of normalized first moment $(t-\tau u)/(1-\tau)$. This value lies in $[0,1]$. The mixtures have first moment exactly $s$, are supported on $m\le2n$, and each has $q$-th moment at most $2-(1-t)/2-\tau/(2n)^q$. The common part cancels in the difference of the weights. Their first-moment weighted distance is exactly $3n\tau/(2n)^q$ and their full-curve discrepancy is at most $2\pi\tau/((2n)^q8^{n-1})$. [Instability at a prescribed first moment](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.fixed_mean_coefficient_instability)
 
 For fixed $q,s$ the fraction $\tau$ is positive and independent of $n$, so the upper and lower bounds still give the order $(\log(1/\delta))^{1-q}$ at each interior mean. The inverse modulus is zero within either endpoint class because that class contains a single weight sequence. The result concerns abstract probability weights. Whether actual zeros can realize the witness weights remains open.
+
+[^nyman-de-boor-2005]: Carl de Boor, *Divided Differences*, *Surveys in Approximation Theory* 1 (2005), 46–69. [arXiv:math/0502036v1](https://arxiv.org/abs/math/0502036v1).
