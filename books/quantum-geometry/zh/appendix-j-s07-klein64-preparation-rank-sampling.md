@@ -213,6 +213,27 @@ $$
 | $4$ | $1/24$ | $1/24$ | $67/72$ | $17/24$ | $17/24$ |
 | $8$ | $1/24$ | $1/72$ | $11/16$ | $139/144$ | $41/48$ |
 
+::: {.theorem #thm-ch39-klein64-output-height title="累计输出高度下的秩二比例" status="written-proof" proof="pf-ch39-klein64-output-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, cumulative output height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1565"}
+固定正整数深度 $n$，将累计保留率 $0<r^n=p/q\le1$ 写成既约分数。在输出椭圆上取最小共同分母 $D\le H$ 的全部有理点，每个点计一次。设 $R(H)$ 为其中最小有理制备秩为二的比例。对开椭圆和闭椭圆都有
+$$
+\lim_{H\to\infty}R(H)=
+\begin{cases}
+1/3,&p,q\ \text{均奇},\\
+1-7/(6\cdot2^{v_2(p)}),&p\ \text{偶},\\
+7/36+1/(18\cdot4^{h-1}),&q\ \text{偶},\quad h=v_2(q).
+\end{cases}
+$$
+在累计样本中，$v_2(D)=s$ 的点所占比例趋于 $w_0=4/7$（$s=0$）或 $w_s=3/(7\cdot2^s)$（$s\ge1$）。例如累计保留率 $1/2,1/4,1/8$ 分别给出 $1/4,5/24,19/96$。
+:::
+
+::: {.proof #pf-ch39-klein64-output-height}
+记 $A=\pi p/q$。分母为 $d$ 的整张网格在椭圆内有 $Ad^2+O_{p,q}(d+1)$ 个点，误差来自边界附近的单位方格，对开、闭椭圆均成立。按两分子与 $D$ 的公因子作 Möbius 反演，最小共同分母恰为 $D$ 的点数为 $N_D=A J_2(D)+O_{p,q}(D\log(2D))$，其中 $J_2(D)=\sum_{e\mid D}\mu(e)(D/e)^2$。累加到 $H$ 的误差为 $O_{p,q}(H^2\log(2H))$。
+
+对 $D=ed$ 求和，利用 $\sum_{d\le y}d^2=y^3/3+O(y^2)$ 及其奇数项之和 $y^3/6+O(y^2)$，得到 $\sum_{D\le H}J_2(D)\sim H^3/(3\zeta(3))$，只取奇数 $D$ 时则为 $4H^3/(21\zeta(3))$。两者之比为 $4/7$。写 $D=2^s v$，$v$ 为奇数；当 $s\ge1$，积性给出 $J_2(D)=3\cdot4^{s-1}J_2(v)$，而 $v\le H/2^s$，故该层权重为 $w_s=(4/7)\,3\cdot4^{s-1}/2^{3s}$。这些权重之和为一，因而可先对有限多个赋值层取极限，再令截断趋于无穷。
+
+若 $q$ 为奇数，各精确分母层的秩二比例已有同一极限，有限多个初始分母的总权重趋于零。若 $q$ 为偶数，前一定理给出第 $s$ 层的秩二极限 $L_h(s)$。代入该定理的去公因子公式并平移绝对收敛的级数，得到 $M_h=\sum_{s\ge0}w_sL_h(s)=\sum_{s\ge0}2^{-s-1}F(h,s)$。递推给出 $M_1=1/4$，而 $h\ge2$ 时 $M_h=1/48+M_{h-1}/4+1/8$。其中首项来自 $s=0$，末项来自 $s\ge2$ 的加项 $1/2$。解得所示极限。[累计点数与权重的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7432861207) · [级数计算](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7431064573)
+:::
+
 ### 二进输出网格作为采样对照
 
 ::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="精确二进输出网格的制备秩二比例" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}
