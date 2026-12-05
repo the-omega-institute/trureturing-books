@@ -50,7 +50,9 @@ $$
 using $P_b^* = P_b$ (`recording_isometry_and_state_blocks` in Lean; note also $V^* V = \sum_a P_a^* P_a = \sum_a P_a = I$, confirming that $V$ is an isometry). Setting $b = a$ and summing over $a \in \mathrm{Outcome}$ omits every off-diagonal environment block $a \neq b$ and leaves entrywise $\sum_a (P_a \rho P_a)_{i, j}$. The full proof is checked by the Lean kernel.
 :::
 
-Within this orthogonal-record model, [@thm-nonselective-marginal] demystifies decoherence at a stroke: the interference blocks $P_a \rho P_b$ ($a \neq b$) never vanished from $V \rho V^*$ — they are sitting intact in the off-diagonal environment sectors $(a, b)$! Only because $\Tr_{\mathrm{Outcome}}$ sums exclusively along diagonal sectors $(a, a)$ do those cross-blocks disappear from the local ledger. Traditional textbook orthodoxy drew a mysterious "Heisenberg cut" between microscopic systems and macroscopic observers, as if the observer enjoyed a special exemption outside quantum geometry; in this book's geometric interpretation, isometric recording provides a unified model across that artificial divide — **so everything is settled, without a single exception: even the structure of the observer works this exact way**: the observer's memory register can also be described within this model by orthogonal coupling and partial trace. The "tilted spear in a larger space" is a metaphor for the equal-weight two-branch example above, not a general vector-projection formula for the partial trace.
+In the orthogonal-record model of [@thm-nonselective-marginal], the interference terms $P_a \rho P_b$ ($a \neq b$) are still written into the environment blocks $(a,b)$ of the joint matrix $V \rho V^*$. The partial trace sums the diagonal blocks $(a,a)$, leaving those coherences out of the local ledger. Textbooks draw a "Heisenberg cut" between microscopic systems and macroscopic instruments. In this book's geometric picture, even an observer's memory register can be described by the same orthogonal coupling and partial trace. Two different inputs can leave exactly the same local reading, as the [controlled-copy example](#sec-ch04-local-loss-global-recovery) shows.
+
+## 4.1.1 From Orthogonal Records to Stinespring Dilations of Channels {#sec-ch04-channel-dilations}
 
 [@thm-nonselective-marginal] is an isometric recording dilation built by hand for one family of orthogonal projections. For a general completely positive map, Stinespring's dilation instead gives a representation compression $\varphi(a)=V^{\dagger}\pi(a)V$, where $V$ need not be an isometry; its general C\*-algebraic form is frozen in the pinned repository. The setting is the Heisenberg picture: the map $\varphi$ acts on observables rather than on states.
 
@@ -135,7 +137,9 @@ Complete positivity makes the Choi matrix, ordered by output–input coordinates
 The general C\*-algebraic representation-compression form is supplied by [@thm-stinespring-dilation]; [@thm-finite-channel-stinespring] obtains the finite matrix Schrodinger-picture form directly from Kraus operators. Minimum dimension, unique equivalence of minimal dilations, fixed-pure-environment unitary extension, and the physical interpretation of microscopic baths retain their respective literature status.
 :::
 
-An immediate, far-reaching consequence follows: **within this model, apparent local irreversibility is not dynamical destruction — it is an access defect caused by losing the environment key!**
+## 4.1.2 Local Indistinguishability and Global Recovery in Controlled Copying {#sec-ch04-local-loss-global-recovery}
+
+Return to the two orthogonal environment records. In the controlled-copy model, losing the environment key creates a local **access defect**.
 
 Test this on the sharpest possible pair: prepare East $\rho = \lvert +\rangle\langle +\rvert = \frac{1}{2}\bigl(\begin{smallmatrix}1 & 1\\ 1 & 1\end{smallmatrix}\bigr)$ versus West $\sigma = \lvert -\rangle\langle -\rvert = \frac{1}{2}\bigl(\begin{smallmatrix}1 & -1\\ -1 & 1\end{smallmatrix}\bigr)$ alongside a blank environment qubit $\lvert 0\rangle_{\mathrm{env}}$, and apply the reversible controlled-copy unitary $U_{\mathrm{copy}}$ (a CNOT permutation flipping the environment bit $a \mapsto 1 - a$ iff the system bit is $1$). Afterward:
 
