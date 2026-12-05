@@ -256,6 +256,50 @@ At $7,11,17$, the complementary pair gives bits $(0,1),(1,1),(0,1)$, respectivel
 
 The same row enclosures put $\gamma_5/\gamma_8$ strictly between $6703/8818$ and $29452/38745$ by integer cross multiplication. The determinant $29452\cdot8818-6703\cdot38745$ equals one. For any rational $m/n$ strictly between the two bounds, the integers $u=29452n-38745m$ and $v=8818m-6703n$ are positive. The determinant identity gives $m=6703u+29452v\ge36155$ and $n=8818u+38745v\ge47563$. The odd-over-odd case therefore differs from $\delta=1/2$ by at most $\varepsilon=1/(2\cdot36155\cdot47563)=1/3439280530$. Every other ratio case gives $\delta=1/2$. In particular the limiting probability of preserving the gap with two distinct weighted draws differs from $1/4$ by at most $\varepsilon(1+\varepsilon)<3\cdot10^{-10}$.
 
+## Can identical sign-pair distributions hide a different triple product? {#ou-prime-three-phase-parity}
+
+`ARGUED` Fix three positive frequencies $a=(a_1,a_2,a_3)$ and read the signs $X_j(p)=s(a_j\log p)$ at the same prime $p$, where $s(x)=\operatorname{sgn}(\cos x)$ with a fixed $\pm1$ rule at cosine zeros. Give every prime with $\log p\le T$ its weight $w_p=(\log p)/p$ and normalize by the actual total $W(T)$. If $S(T)=\sum_{\log p\le T}w_pX_1(p)X_2(p)X_3(p)$, the probability of an odd number of negative signs is exactly $(1-S(T)/W(T))/2$ whenever $W(T)>0$. The three frequencies may be fixed zeta ordinates. The prime $p$ varies in this experiment.
+
+Take either $a=(1,\sqrt2,1+\sqrt2)$ or $a=(1,\sqrt2,\sqrt3)$. All three pair marginals are uniform in both limiting laws. Their odd-parity probabilities are $1/4$ and $1/2$, respectively. Even the complete list of pair marginals admits both triple laws. The integer-relation formula below gives this separation and bounds the bias for actual ordinates of unknown relation rank.
+
+**Integer-relation formula.** Put $\Lambda=\{u\in\mathbb Z^3:u\cdot a=0\}$ and let $C=\lim_{T\to\infty}S(T)/W(T)$ be the limiting triple mean. At rank zero, $C=0$. If $\Lambda=\mathbb Z u$ for a primitive generator $u$, then
+
+$$
+C=\begin{cases}
+0,& \text{some }u_j\text{ is even},\\
+\dfrac{(-1)^{(|u_1|+|u_2|+|u_3|-3)/2}}{2|u_1u_2u_3|},& \text{all }u_j\text{ are odd}.
+\end{cases}
+$$
+
+The three cosine functions together have at most $3+\sum_j a_j/\pi$ zeros per unit log interval. Apply the preceding prime-weight comparison on every constant-sign interval, with the same bound for endpoint atoms at ties. The block errors from the frozen RH Chebyshev bound used above are absolutely summable, so
+
+$$
+S(T)=\int_0^T\prod_{j=1}^3s(a_jt)\,dt+c_a+O\bigl((1+\textstyle\sum_j a_j)(1+T)^2e^{-T/2}\bigr).
+$$
+
+This estimate compares the unnormalized readings. Since $W(T)\sim T$, their normalized limits equal the continuous time mean. The character indexed by $v\in\mathbb Z^3$ along $t\mapsto(a_jt\bmod 2\pi)_j$ is $e^{itv\cdot a}$. Its time mean tends to one for $v\in\Lambda$ and zero otherwise. These are also its Haar integrals on the orbit closure. Density of trigonometric polynomials proves equidistribution for continuous functions. Because each frequency is positive, the Haar marginal in each coordinate is uniform, so the three sign boundaries together have measure zero. The equality of time and Haar means also holds for the sign product.
+
+Approximate $s$ by its Fejér means, which lie in $[-1,1]$ and converge pointwise away from the boundaries. Dominated convergence applies to their triple product on the orbit closure. At odd integers $m$ the complex Fourier coefficient is $2(-1)^{(|m|-1)/2}/(\pi|m|)$, by integrating on the two half-circles. All even coefficients vanish, including the constant. Integrating the product of the three approximants keeps only frequencies in $\Lambda$. At rank zero or at rank one with an even generator component, every term vanishes. For an all-odd generator, only odd multiples $ku$ survive, and the coefficient products decay as $|k|^{-3}$. Thus we may remove the Fejér factors by absolute convergence and combine the positive and negative multiples, obtaining
+
+$$
+\frac{16(-1)^{(\sum_j|u_j|-3)/2}}{\pi^3|u_1u_2u_3|}
+\sum_{\substack{k\ge1\\ k\text{ odd}}}\frac{(-1)^{(k-1)/2}}{k^3}.
+$$
+
+The last sum is $\pi^3/32$. Integrate the absolutely and uniformly convergent Fourier series $\sum_{n\ge1}\cos(nx)/n^2=\pi^2/6-\pi x/2+x^2/4$ over $[0,\pi/2]$. Its coefficients follow by integration by parts on the quadratic.
+
+At rank two, the rational span of the frequencies has dimension one. Write $a_j=c n_j$ for $c>0$ and positive integers with $\gcd(n_1,n_2,n_3)=1$. Set $L=\operatorname{lcm}(n_1,n_2,n_3)$. In the common angle $ct$, every sign boundary is an integer multiple of $\pi/(2L)$. Split $[0,2\pi]$ into $4L$ equal intervals and average their midpoint sign products to compute $C$ exactly. A half-turn multiplies the product by $(-1)^{n_1+n_2+n_3}$, so an odd sum gives $C=0$.
+
+**Identical pairs and a different triple law.** Every ratio within either example is irrational. Each two-coordinate orbit therefore fills its torus uniformly and gives all four sign pairs with equal probability. The first triple has generator $(1,1,-1)$ and $C=1/2$. The second has rationally independent frequencies. In a rational relation, isolating $\sqrt3$ and squaring forces the coefficient of $\sqrt2$ in the square to vanish. A nonzero $\sqrt3$ coefficient would then make $\sqrt3$ or $\sqrt{3/2}$ rational. The sign word $x\in\{\pm1\}^3$ has indicator $\prod_j(1+x_jX_j)/8$. Expanding and taking the mean gives limiting mass $(1+C x_1x_2x_3)/8$, so the two joint laws have total variation distance $1/4$. In a test with equal prior probabilities on the two limiting laws, hide the prime and supply only the selected signs. Observing at most two signs from one triple gives success probability $1/2$. This holds for adaptive selection because each first sign is fair and the conditional law of either remaining sign given the first is fair under both hypotheses. A product read gives optimal success probability $5/8$. At a finite common cutoff the parity-only success is $1/2+|C_1(T)-C_2(T)|/4$, where $C_i(T)$ is the normalized product mean in law $i$. The calibrated directed coordinate-axis quarter-turn read supplies that product in the TFT model. [Calibrated TFT three-sign readout](appendix-a-ordered-mark-native-optimum.md#ou-ordered-tft-parity)
+
+For any input triple $X$, the conditional mask law in the TFT experiment can also be prepared explicitly. Draw $M$ uniformly from the four sign words with $M_1M_2M_3=1$, independent of the prime, hypothesis and previous calls, and supply $(M_1X_1,M_2X_2,M_3X_3)$. This preserves the product for every draw. For any fixed $X$, multiplication by $X$ bijects the four masks with the four words of product $X_1X_2X_3$. The masked words are therefore uniform conditional on their product, including for the actual-zero experiment below. To obtain the symmetric hypotheses of the TFT risk model, start with one prime law and flip one registered sign under the second hypothesis. The two product means are then opposites. For the resonant example their limiting magnitudes are $1/2$.
+
+**A finite certificate for three actual ordinates.** At any relation rank, if there is no all-odd relation with $|u_j|\le 2m-2$, then $|C|\le6/A_m$, where $A_m=(2m^2+1)/(3m)$. On the circle measured in turns let $F_m(t)=m^{-1}(\sin(\pi m t)/\sin(\pi t))^2$, extended continuously at the integers. Summing the squares of its triangular Fourier coefficients gives $\int F_m^2=A_m$. Approximate the half-circle sign by convolution with $K_m=F_m^2/A_m$. The approximation has absolute value at most one and contains only odd frequencies of absolute value at most $2m-2$. Hence the orbit-closure mean of the approximating triple product is zero.
+
+On $|t|\le1/2$, $F_m(t)\le\min(m,1/(4mt^2))$. Splitting $\int_{-1/2}^{1/2}|t|F_m(t)^2\,dt$ at distance $1/(2m)$ gives at most $1/4$ from each region, so $\int |t|K_m(t)\,dt\le1/(2A_m)$. Translating the half-circle sign by $t$ changes it in $L^1$ by $4|t|$. The error of each convolution is therefore at most $2/A_m$. Replace the three factors in succession. Each has absolute value at most one, and each coordinate Haar marginal is uniform, so the three $L^1$ errors sum to at most $6/A_m$.
+
+Take $(a_1,a_2,a_3)=(\gamma_1,\gamma_4,\gamma_5)$. The integer centers for $10^9$ times these ordinates are $(h_1,h_2,h_3)=(14134725142,30424876126,32935061588)$, with each error at most three. Enumerate $i=1,3,\ldots,999$ and $j=-999,-997,\ldots,999$. For each pair take an integer $0\le r\le999$ nearest to $(999h_3-h_1i-h_2j)/(2h_3)$ and put $k=2r-999$. Either minimizer gives the same absolute value in a tie. The minimum of the resulting $500000$ integers $|h_1i+h_2j+h_3k|$ is $30560$, attained at $(743,615,-887)$. Simultaneous sign reversal covers negative $i$. The scaled error for the true linear form is at most $3(999+999+999)=8991$, excluding every all-odd relation in this box. With $m=500$, the limiting odd-parity probability is within $3/A_{500}=1500/166667<0.009$ of $1/2$. [Zero table ordering and error convention](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-zero-prefix)
+
 ## Can the recorded words distinguish the two sheets of the spin lift? {#ou-two-turn-prime-spin}
 
 Observe two consecutive turns of the logarithmic clock. Write the phase as $j+u$ with $j\in\{0,1\}$ and $0<u\le1$. Fix the initial sign reference as in §30.8. In the circle subgroup the continuous lift is $q(j+u)=(-1)^j(\cos\pi u+i\sin\pi u)$. The two lifts at the same $u$ have opposite signs. Their conjugation actions agree on every spatial ray. Applying the same sequence of subsequent rotor steps therefore gives identical octant words, however long the record. Here a turn of the clock traces one full spatial rotation from a specified initial lift. [History lift in §30.8](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)
