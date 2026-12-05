@@ -435,6 +435,38 @@ $$
 对归一化的 $z$，把 $\langle z,sz\rangle=1-|z_j-z_k|^2$ 在六个换位 $s=(jk)$ 上平均，得到 $(2+|\sum z_j|^2)/6$。选一个重叠至少为 $1/3$ 的 $s$，将每个偶置换 $g$ 与奇置换 $gs$ 配对。由迹距离的凸性及纯态距离公式，$m$ 份相同输入的误判率至少为 $(1-\sqrt{1-9^{-m}})/2$。要准确读出奇偶，可分别制备两条不同的 Hadamard 射线 $(1,1,-1,-1)/2$、$(1,-1,1,-1)/2$，并在 Hadamard 基下分别测量。两个有序结果确定三种两两配对所受的置换。每个角点换位都交换两种配对，故读出配对置换的符号即得输运的奇偶。[乘积制备与有限份误判下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433345298)
 :::
 
+::: {.theorem #thm-klein64-optimal-parity-exponent title="重复制备四角态的最优渐近误判率" status="written-proof" proof="pf-klein64-optimal-parity-exponent" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Optimal asymptotic error for repeated parity probes" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
+在标准内积的 $\mathbb C^4$ 上，均匀抽取一次角点置换，让它作用在 $m$ 份相同的单位纯态上。记 $E_m$ 为联合测量猜错奇偶的最小概率，输入态也可随 $m$ 优化。设 $c$ 为区间 $(0.1184273103,0.1184273104)$ 内满足 $c(c+2)^3(1-c)^2+(c+1)^2=4c(c+2)^2$ 的唯一实根，则
+$$
+\lim_{m\to\infty}E_m^{1/m}=\delta^2\simeq 0.411328442,\qquad
+\delta=\min_{\|\psi\|=1}\max_{g\in S_4\setminus A_4}|\langle\psi,g\psi\rangle|=\frac{2}{3+c}.
+$$
+:::
+
+::: {.proof #pf-klein64-optimal-parity-exponent}
+固定输入 $\psi$，选使重叠模最大的奇置换 $g$，记其重叠模为 $s$。把每个偶置换 $h$ 与 $hg$ 配对，两种输出在 $m$ 份上的重叠模为 $s^m$。迹距的凸性与两纯态的最小误判公式给出下界 $(1-\sqrt{1-s^{2m}})/2\ge s^{2m}/4$。反向取使 $s=\delta$ 的态，单位球的紧性保证它存在。从它的偶轨道中每条不同的射线各留一个代表。其 $m$ 次张量幂的 Gram 矩阵趋于单位阵，因为不同射线间的重叠模严格小于一。测量时投影到这些代表张量幂张成的空间，偶置换总能判对。当 Gram 矩阵最小特征值至少为 $1/2$ 时，用其逆矩阵计算投影，任一奇输出被误收的概率至多 $2\cdot12\,\delta^{2m}$。两类各占一半，故对充分大的 $m$ 有 $\delta^{2m}/4\le E_m\le 12\delta^{2m}$。[轨道与误判率](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433425344)
+
+可直接制备达到 $\delta$ 的态。在前文的正交归一 Hadamard 基中，令 $b=1/(2+c)$，取
+$$
+\psi=\frac{(\sqrt{bc},\,u,\,\sqrt b,\,i\sqrt c)}{\sqrt{(1+b)(1+c)}},
+\qquad u=\frac{1-c}{2\sqrt b}+i\frac{1-b}{2\sqrt c}.
+$$
+根方程给出 $|u|^2=1$。对任意单位输入，记常数方向的权重为 $a$，其余三个振幅为 $v_i$，$q_i=|v_i|^2$，并对循环指标令 $h_i=\operatorname{Re}(\bar v_jv_k)$。固定第 $i$ 条分拆方向的两个换位在其余两线上同号交换，两个四循环异号交换并翻转固定线。因此这两对置换各自最大的重叠模为
+$$
+a+q_i+2|h_i|,\qquad \sqrt{(a-q_i)^2+4(q_jq_k-h_i^2)}.
+$$
+将上式用于未归一振幅，再除以 $(1+b)(1+c)$。三个换位最大值的分子均为 $D=1+bc$。固定权重 $1,c$ 的四循环也取 $D$，固定权重 $b$ 的四循环的分子平方比 $D^2$ 小 $2(1-b)[1-c(b+2)]>0$。十二个奇置换的最大重叠模于是为 $D/[(1+b)(1+c)]=2/(3+c)$。[代数制备与逐项核算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433468555)
+
+全局下界用有理区间作计算机辅助书面证明。将三个归一权重排为 $x\le y\le z=1-a-x-y$，相对的三个实内积记为 $r,s,t$。改变振幅符号可令 $r,s\ge0$，所有重叠模的最大值保持不变。三个复振幅视为平面向量，其实 Gram 行列式 $G=xyz+2rst-xr^2-ys^2-zt^2$ 为零。取 $T=641348926/10^9>2/(3+c)$，在质量单纯形上以整数细分，用上面两道重叠界和 Gram 关系排除不可行盒。共核查 51,399 个盒，所有最大重叠不超过 $T$ 的点都满足 $(a,x,y)$ 与 $(33955,71932,286719)/10^6$ 的逐坐标距离至多 $4/10^6$。原 Gram 关系与重叠界还给出 $r,s,t$ 的有理包围区间。
+
+在所得六维盒中，代数态使下列六个函数依次取到 $\delta,\delta,\delta,\delta,\delta^2,\delta^2$：
+$$
+a+x+2r,\quad a+y+2s,\quad a+z+2t,\quad a+z-2t,\quad
+(a-x)^2+4(yz-r^2),\quad (a-z)^2+4(xy-t^2).
+$$
+附上 $G$ 作第七个函数。从代数态的坐标向任一最大重叠相等或更小的点作线段，沿线段平均这七行梯度。所得矩阵乘以端点位移，前六项非正，末项为零。对六维盒中各梯度分量作有理区间估计，逐行删去前六行之一形成的六个有向最大子式全为负。余子式给出七行间的线性关系，故前六项也都为零。又因矩阵满列秩，位移为零，得到全局最优值。固定版本的核验程序可复算根区间、全部细分与余子式符号。[全局证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433519325) · [有理区间核验程序](https://github.com/the-omega-institute/trureturing-experiments/tree/d7f8a99bc94072b6222755f24d8a07031e12305f/experiments/octarcon-parity-rate)
+:::
+
 ### 全局平行的地址算子
 
 固定四面体置换群 $S_4$ 的一个子群 $H$。全局平行算子沿覆盖曲面上的任何闭路输运后都必须恢复原值。这包括绕曲面生成元的回路和绕锥点的小回路。
