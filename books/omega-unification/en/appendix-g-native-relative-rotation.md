@@ -687,7 +687,7 @@ On admission $F_j(z)$ is exactly the original three-reading score $Y$. On reject
 $$
  F_j(z)\,\mathbf1\{z\ge\cos(aK)\}.
 $$
-For arbitrary actual $H\ge K$ (including unbounded height), $K\to\infty$, $aK\to0$, this one-reading statistic has the same moments and normal limit as the preceding folded-cutoff result. Only the guarded physical leg or halt is needed. The degree $j+1$ of the polynomial grows at order $1/a$; it is used in postprocessing, without extra physical clock lags. The pinned Mathlib dependency already proves the polynomial evaluation identity as `Polynomial.Chebyshev.T_real_cos`. [Chebyshev evaluation](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean#L149)
+For arbitrary actual $H\ge K$ (including unbounded height), $K\to\infty$, $aK\to0$, this one-reading statistic has the same moments and normal limit as the preceding folded-cutoff result. Only the guarded physical leg or halt is needed. The degree $j+2$ of the polynomial grows at order $1/a$; it is used in postprocessing, without extra physical clock lags. The pinned Mathlib dependency already proves the polynomial evaluation identity as `Polynomial.Chebyshev.T_real_cos`. [Chebyshev evaluation](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean#L149)
 
 Suppose the single retained cosine has additive error bounded by $\beta$ and clip the observed value to $[-1,1]$ before evaluating the polynomial and threshold. Write
 $$
