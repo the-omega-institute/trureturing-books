@@ -84,6 +84,36 @@ The mask cancels moments one through three and preserves the fourth. Given $z$, 
 
 For example, independent marginal draws give a real slope jump of about $-1.42909712$ at $m=2$ and $1/\sqrt2$ times this value at $m=4$. These numbers concern the signed moment. A fixed positive gain scales both jumps together. A continuously differentiable additive background cancels from their derivative differences. The readout measures angular dependence. Interpreting it as a gravitational clock rate requires a physical coupling between the clock and the path.
 
+<a id="ou-angular-clock-mixture"></a>
+
+**Can one angular signal distinguish a shared zero, its conjugate and a fresh draw?** Use the [four-digit angular lookup](ch15-s05-s02-prime-octant-records.md#ou-nested-phase-address) to read phases $z_0,z_3$ on the same ray in the original and cyclic $(y,z,x)$ coordinates. The two preparations differ in their $256$ cell probabilities by $\epsilon W$. Its only nonzero rows are $51,55,59$, with last-digit entries $(0,1,-1,0),(-1,0,1,0),(1,-1,0,0)$, respectively. Take nonzero $\epsilon$ small enough for both tables to be nonnegative. With a common phase reference, summing the entries gives an increment $i\delta$ in $\mathbb E(z_0\overline{z_3})$, where $\delta=16\epsilon/5$. [Phases and signs in the six cells](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436566197)
+
+Use the [width-one zero clock](#ou-angular-prime-jump). The book's classical RH theorem [@thm-ou-ch03-imported-rh] writes each nontrivial zero as $1/2+i\gamma$. The preparation gives each occurrence of its signed ordinate probability $1/[Z(1+\gamma^2)]$ with multiplicity. Write $F(t)=\mathbb E e^{it\Gamma}$. Use the same clock branch probabilities for both angular preparations. The branch choice and the ordinate draws are independent of the angular address. Set $\Gamma_2=\Gamma_1$ with probability $d$ and $\Gamma_2=-\Gamma_1$ with probability $c$. With the remaining probability $r=1-d-c$, draw the two ordinates independently, including accidental equal and opposite pairs. Signed delays $(u,v)$ multiply the relative phase by $e^{iu\Gamma_1-iv\Gamma_2}$.
+
+::: {.proposition #prop-ou-angular-clock-mixture title="Three clock preparations from prime-2 slope jumps or six finite readings" status="written-proof" proof="pf-ou-angular-clock-mixture" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #1604, comments 7436643637 and 7436702089" request="https://github.com/the-omega-institute/trureturing-requests/issues/1605"}
+Put $t_*=(\log 2)/3$. Measure the difference of mean imaginary quadratures between the two angular preparations. For the settings $(3t,0),(t,2t),(t,-2t)$, its right-minus-left derivative jumps at $t_*$ have ratio $1:c:d$. The three traces may share a continuously differentiable gain nonzero at that point and have distinct continuously differentiable additive backgrounds.
+
+If the six settings have a common fixed nonzero gain and the additive offset at each setting is the same for both angular preparations, the six population contrasts at $(0,0),(t_*,0),(2t_*,0),(3t_*,0),(t_*,2t_*),(t_*,-2t_*)$ also identify $d,c,r$. If the absolute error of each contrast is at most $10^{-4}$ times the absolute true zero-delay contrast, the inversion below has absolute errors below $0.00267$ in each of $d,c$ and below $0.00175$ in $r$.
+:::
+
+::: {.proof #pf-ou-angular-clock-mixture}
+Independence from the angular preparation and the reality and evenness of $F$ give the quadrature contrast at unit gain,
+
+$$
+ A(u,v)=\delta\,[dF(u-v)+cF(u+v)+rF(u)F(v)].
+$$
+
+The paired-zero explicit formula gives a jump $J=\log 2/(Z\sqrt2)$ in $F'$ at $\log 2$, while $F$ is smooth on $(0,\log 2)$. At $t_*$ only the argument $3t$ reaches a prime-power position. The jumps are $3\delta J,3\delta cJ,3\delta dJ$, respectively. The shared gain multiplies all three by its value at the chosen dial position, and the differentiable backgrounds have continuous derivatives. [Explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) [Branch signs and jump calculation](https://github.com/the-omega-institute/trureturing-requests/issues/1604#issuecomment-7436643637)
+
+Normalize the finite contrasts by the zero-delay reading. The three single-arm settings give $x=F(t_*),y=F(2t_*),z=F(3t_*)$. The two normalized two-arm readings are $u_+=dx+cz+rxy,\ u_-=dz+cx+rxy$. Their difference and sum give
+
+$$
+ d-c=\frac{u_- -u_+}{z-x},\qquad d+c=\frac{u_++u_--2xy}{x+z-2xy}.
+$$
+
+Use the first ten thousand positive ordinates with their $3\cdot10^{-9}$ error bounds to enclose the conjugate-pair weights and cosines by interval arithmetic. The independently normalized logarithmic derivative bounds the missing probability mass by $0.00584$. That also bounds the remaining cosine contribution in absolute value. The resulting intervals give $|z-x|>0.225$, $|x+z-2xy|>0.458$ and $|x|+|y|<0.291$. Put $\eta=10^{-4},\ e=2\eta/(1-\eta)$. Division by the measured baseline gives error at most $e$ in each normalized reading and at most $(0.291+e)e$ in the product $xy$. In the two measured fractions the numerator minus the true parameter times the measured denominator is at most $4e$ in absolute value, using $0\le d+c\le1$ in the second fraction. The absolute measured denominators are at least $0.225-2e$ and $0.458-(2.582+2e)e$, respectively. Taking half-sums, half-differences and the complementary probability gives the stated bounds. These accuracies apply to estimated contrasts. Single-trial sampling uncertainty must be accounted for when estimating them. [Ordinate catalogue and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) [Interval and inversion replay](https://github.com/the-omega-institute/trureturing-requests/issues/1604#issuecomment-7436702089)
+:::
+
 <a id="ou-octant-matched-delay-packet-readout"></a>
 
 **Matched-delay packet readout.** `MODEL` Use the direct octant route $i\to k$ and the broken route $i\to j\to k$. Both end at $k$ but transport the initial tangent $k$ to $-i$ and $-j$. In the finite level window of the [sharp theta lift](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), assume a unitary intertwined $\mathrm{SU}(2)$ action with initial-axis weights $\pm1$. Normalize the lift by $L(L^*L)^{-1/2}$. Assume coherent application of the relative rotor and its inverse on two factors of a packet, so that the two packet lines acquire a relative sign $r=+1$ for the direct route and $r=-1$ for the broken route. The two prepared packets have amplitudes $(1,re^{ia})/\sqrt2$ and $(1,e^{ib})/\sqrt2$. Fix a common phase reference and a positive contrast gain $\kappa\le1$. The difference of the two odd Bell probabilities is $\kappa r\cos(a-b)/2$. Including the even Bell probabilities with the same labels adds $\kappa r\cos(a+b)/2$, so the difference of the two probabilities of the joint line-exchange observable is $\kappa r\cos a\cos b$.
