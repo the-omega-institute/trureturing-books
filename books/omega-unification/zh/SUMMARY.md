@@ -213,6 +213,7 @@
     - [H.2.3 圆弧体内在度量上的正转移](appendix-h-actual-guarded-intrinsic-epoch.md)
       - [实际 θ 素数幂钟的精确误差](appendix-h-actual-theta-clock-errors.md)
       - [用高斯零点尾读取重叠钟](appendix-h-gaussian-clock-readout.md)
+      - [高斯重叠钟的联合登记](appendix-h-gaussian-clock-joint-registration.md)
     - [半圆停向的固定时延检验](appendix-h-stopped-semicircle-test.md)
     - [四谱共同截止的两次时钟读数](appendix-h-four-spectrum-clock-readings.md)
     - [单态连续提升的轻谱 CP 时间窗](appendix-a-light-spectrum-cp-window.md)
