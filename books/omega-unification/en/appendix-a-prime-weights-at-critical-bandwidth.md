@@ -888,3 +888,102 @@ $$
 
 This gives the same expansion in logarithmic powers for both measurements and allows a finite-height advantage for the collective measurement.
 :::
+
+## Uniform error for a moving three-phase prime window {#ou-three-phase-prime-window-error}
+
+`ARGUED` Let $a_j=m_j\omega+n_j\nu>0$ for $1\le j\le3$, where $m_j,n_j\in\mathbb Z$ and $\omega>0$. Suppose $\alpha=\nu/\omega$ satisfies $\|k\alpha\|\ge\kappa |k|^{-\sigma}$ for all $k\ne0$, with $\kappa>0$ and $1\le\sigma<2$. Here $\|\cdot\|$ is distance to the nearest integer. For real offsets $\phi=(\phi_1,\phi_2,\phi_3)$ and any map $H:\{\pm1\}^3\to[-1,1]$, put
+
+$$
+f_\phi(t)=H\bigl((s(a_jt+\phi_j))_{j=1}^3\bigr),
+\qquad
+C_\phi=\int_{\mathbb T^2}H\bigl((s(m_jx+n_jy+\phi_j))_{j=1}^3\bigr)\,\frac{dx\,dy}{(2\pi)^2}.
+$$
+
+Use $\mathbb T=\mathbb R/(2\pi\mathbb Z)$ and $s(u)=\operatorname{sgn}(\cos u)$ with a fixed sign at zeros. Write $S_f(B,T)=\sum_{B<\log p\le B+T}(\log p)f_\phi(\log p)/p$ and let $W(B,T)$ be the same sum with $f_\phi=1$. The window has left endpoint $B\ge0$ and length $T>0$. There exist constants $K,A>0$ that depend only on the frequency representation and the Diophantine parameters, such that for all offsets, maps $H$ and windows,
+
+$$
+\begin{aligned}
+|S_f(B,T)-C_\phi W(B,T)|&\le K+A(1+B)^2e^{-B/2},\\
+|W(B,T)-T|&\le A(1+B)^2e^{-B/2}.
+\end{aligned}
+$$
+
+Hence for $W(B,T)>0$ the normalized mean differs from $C_\phi$ by at most the first bound divided by $W(B,T)$. In particular the error is $O(T^{-1})$ as $T$ grows uniformly in $B$ and $\phi$. The term involving $B$ comes from the prime weights.
+
+Taking the supremum over $|H|\le1$ and dividing by two bounds the total variation distance between the full three-sign prime law and the torus law by $(K+A(1+B)^2e^{-B/2})/(2W(B,T))$.
+
+**Continuous windows.** Put $L=2\pi/\omega$. The shift by $B$ adds $a_jB$ to the offsets and leaves $C_\phi$ unchanged by torus translation. Thus we may take the left endpoint as zero for the continuous integral. Write
+
+$$
+F(v)=\int_0^L H\bigl((s(a_ju+\phi_j+n_jv))_{j=1}^3\bigr)\,du.
+$$
+
+A complete block of length $L$ with index $r$ contributes $F(2\pi r\alpha)$. On $[0,L]\times[0,2\pi]$ every sign boundary has form $u=(\pi/2+\ell\pi-\phi_j-n_jv)/a_j$ for an integer $\ell$. The number of lines meeting the rectangle is bounded in terms of the frequency data uniformly in $\phi$. Add $u=0,L$. Between successive intersections in $v$, the order and the sign labels of consecutive intervals in $u$ are fixed, so $F$ is affine there. Identically coincident lines can be treated as one boundary. For each $v$ only finitely many $u$ are cosine zeros, so dominated convergence gives continuity at intersections and at the periodic join. The slopes and number of pieces are uniformly bounded. Consequently $F'$ has uniformly bounded variation, and integration by parts on the pieces gives $|\widehat F(k)|\le M/k^2$ for $k\ne0$, with a uniform $M$. In the mean of $F$ change variables to $x=\omega u$, $y=\nu u+v$ modulo $2\pi$. The inner $v$ integral covers a whole circle, so $\widehat F(0)=LC_\phi$.
+
+For $N\le k<2N$, their points $k\alpha\bmod1$ and zero have pairwise circular separation at least $\kappa/(2N)^\sigma$. If their distances from zero are sorted as $d_1\le\cdots\le d_N$, at most two points of each successive separation length fit on the two sides of zero, so $d_j\ge\kappa j/(2(2N)^\sigma)$. It follows that $\sum_{N\le k<2N}\|k\alpha\|^{-1}=O_{\kappa,\sigma}(N^\sigma\log(2N))$. Since $|1-e^{2\pi ik\alpha}|\ge4\|k\alpha\|$, summing dyadic blocks gives
+
+$$
+\sum_{k\ne0}\frac{|\widehat F(k)|}{|1-e^{2\pi ik\alpha}|}<\infty
+$$
+
+uniformly in $H,\phi$. The geometric sum over any number of complete blocks costs at most $2/|1-e^{2\pi ik\alpha}|$ for mode $k$. Absolute convergence and an incomplete final block of discrepancy at most $2L$ give $|\int_B^{B+T} f_\phi(t)\,dt-C_\phi T|\le K$ for one uniform $K$.
+
+**Prime windows.** The [prime-weight comparison for intervals of log length at most one](ch15-s05-s02-prime-octant-records.md#ou-spin-fixed-pair-prime-extension) gives a bound $O((1+j)^2e^{-j/2})$ on each subinterval of $[j,j+1]$ for integer $j\ge0$, including either endpoint convention, using the frozen RH Chebyshev estimate. In a unit cell the three cosines have a bounded number of zeros in terms of $a$. Split the part of the window in that cell into intervals of constant $f_\phi$ and include tied prime atoms separately. Each such atom costs at most $(j+1)e^{-j}$. Sum over $j\ge\lfloor B\rfloor$ to get $S_f(B,T)=\int_B^{B+T}f_\phi(t)\,dt+O_a((1+B)^2e^{-B/2})$. The same estimate with the constant reading gives the result for $W$. The constants remain uniform even when a prime is at the right endpoint or at a cosine zero.
+
+The arithmetic error can also be evaluated directly. For all $x\ge1$, $|\theta(x)-x|\le8\sqrt x(1+\log x)^2$. Above $5000$ combine the frozen bound for $\psi(x)$ with $\psi(x)-\theta(x)\le \sqrt x(\log x)^2/\log 2$. Below $5000$, use $|\theta(x)-x|\le x(1+\log x)$ and $\sqrt x/(1+\log x)<8$. On a half-open subinterval of $[j,j+1]$, partial summation has two endpoint terms and an integral of log length at most one. Each costs at most $8(j+2)^2 e^{-j/2}$. Reinstating the prescribed value at a right endpoint costs at most $2(j+1)e^{-j}$. The number of constant pieces in a cell is at most $M_a=4+\sum_j\lceil a_j/\pi\rceil$. With $b=\lfloor B\rfloor$, $q=e^{-1/2}$, put
+
+$$
+P(B)=26(b+2)^2e^{-b/2}\frac{1+q}{(1-q)^3}.
+$$
+
+Summing the cell bounds uses $b+r+2\le(b+2)(r+1)$ and $\sum_{r\ge0}(r+1)^2q^r=(1+q)/(1-q)^3$. Thus the unnormalized comparison errors for $S_f$ and $W$ are at most $M_aP(B)$ and $P(B)$, respectively. In particular, $T>P(B)$ guarantees positive prime mass.
+
+**Finite parity experiment.** For $a=(1,\sqrt2,1+\sqrt2)$, take $(\omega,\nu)=(1,\sqrt2)$. If $m$ is nearest to $k\sqrt2$, then $|2k^2-m^2|\ge1$ gives $\|k\sqrt2\|\ge(2\sqrt2|k|+1/2)^{-1}$. Hence this triple satisfies the hypothesis with $\sigma=1$. With zero offsets and $H(x)=x_1x_2x_3$, its torus mean is $1/2$ by the [three-sign calculation](ch15-s05-s02-prime-octant-records.md#ou-prime-three-phase-parity). Uniform even masks make all pair marginals exactly uniform at each nonempty prime window and preserve its parity. Flipping one registered sign under the second hypothesis yields equal-prior optimal success $(1+|S_f(B,T)/W(B,T)|)/2$ with the calibrated gain-one read. The estimate above gives $3/4+O(T^{-1})$ uniformly over the window origin.
+
+**Sharp order at the prefix.** Set $B=0$, take $H(x)=x_1x_2x_3$ and suppose $|C_\phi|<1$. Put $D(T)=S_f(0,T)-C_\phi W(0,T)$ and $G(T)=\int_0^T(f_\phi(t)-C_\phi)\,dt$. The summable cell errors show that $D(T)-G(T)$ converges to a constant. Let $L=\limsup_{T\to\infty}|D(T)|$. If $L$ is finite, then for every $\epsilon>0$ the oscillation of $G$ on a sufficiently late tail is at most $2(L+\epsilon)$. On an interval of length $T$ in that tail, $G$ is monotone on each constant-sign piece. There are at most $4+T\sum_j a_j/\pi$ such pieces, by the spacing of the cosine zeros. Its total variation per unit time tends to $1-C_\phi^2$ since $|f_\phi-C_\phi|=1-C_\phi f_\phi$ almost everywhere. Bounding the variation of each piece by the tail oscillation and sending $\epsilon$ to zero gives
+
+$$
+\limsup_{T\to\infty} T\left|\frac{S_f(0,T)}{W(0,T)}-C_\phi\right|
+\ge \frac{\pi(1-C_\phi^2)}{2\sum_j a_j}.
+$$
+
+Here $W(0,T)/T\to1$ and the inequality also holds when $L$ is infinite. Half the lower bound applies to the total variation error by testing with parity. The same is true for absolute error in calibrated success, since $S_f/W$ converges to $C_\phi$ and thus the absolute-value map preserves their difference eventually. This also holds for every cutoff if $C_\phi=0$. For the resonant zero-offset example the success-error lower bound after multiplication by $T$ is $3\pi/[32(1+\sqrt2)]$.
+
+**Finite bound from a zero-ordinate certificate.** The prime-window comparison above uses only the three fixed positive frequencies. It can be combined with a finite certificate when the full integer-relation lattice is unknown. Use the squared Fejér kernel and its normalization $A_m=(2m^2+1)/(3m)$ from the [three-sign calculation](ch15-s05-s02-prime-octant-records.md#ou-prime-three-phase-parity). Let $m\ge2$, $d=2m-2$, and suppose
+
+$$
+\Delta\le |k_1a_1+k_2a_2+k_3a_3|
+\quad\text{for every all-odd }k\in\mathbb Z^3\text{ with } |k_j|\le d,
+\qquad \Delta>0.
+$$
+
+For $H(x)=x_1x_2x_3$, put $J_d=(4/\pi)\sum_{1\le k\le d,\,k\ \mathrm{odd}}1/k$. Then
+
+$$
+\left|\int_B^{B+T} f_\phi(t)\,dt\right|
+\le \frac{6T}{A_m}+\frac{4\pi}{A_m}\sum_{j=1}^3\frac1{a_j}
+     +J_d^3\min\{T,2/\Delta\}.
+$$
+
+Indeed each smoothed sign has uniform bound one and period $2\pi/a_j$ as a function of time. Its $L^1$ error from the original sign, averaged over that period, is at most $2/A_m$. The error is nonnegative, so the integral over the remaining partial period is at most the full-period integral $4\pi/(a_jA_m)$. Telescope the three factors to get the first two terms. The smoothed product has only the indicated odd modes, whose absolute coefficients sum to at most $J_d^3$ by the cosine-sign coefficients and the probability normalization of the kernel. Integrating each exponential over the window costs at most $\min\{T,2/\Delta\}$, independently of the offsets. Add $M_aP(B)$ to the right side and divide by $W(B,T)$ to bound the absolute normalized prime parity mean. For the ordinates $(\gamma_1,\gamma_4,\gamma_5)$, the integer interval certificate in the cited calculation gives $\Delta=(30560-8991)/10^9$ for $m=500$. This yields a finite-window upper bound on the calibrated parity advantage for these actual ordinates using only their tabulated intervals and the frozen Chebyshev input.
+
+**A smaller bound using the mode weights.** For the same three ordinate intervals and $m=500$, the integrated smoothed product has magnitude less than $1.1$ in every window. In the continuous bound above this replaces $J_d^3\min\{T,2/\Delta\}$ by $\min\{J_d^3T,1.1\}$.
+
+Let $h=(14134725142,30424876126,32935061588)$ be the tabulated centers at scale $10^9$. Write $N_v=\sum_{|s|<m}(m-|s|)(m-|v-s|)_+$, where $x_+=\max(x,0)$. The squared Fejér taper at $v$ is $N_v/N_0$. For positive odd $v\le d$ put
+
+$$
+Q=10^{12},\qquad L_0=10^5,\qquad
+c_v=\left\lceil\frac{637L_0N_v}{1000vN_0}\right\rceil,
+\qquad Q_1=2\sum_{v=1,3,\ldots,997}c_v .
+$$
+
+Because $2/\pi<637/1000$, $c_v/L_0$ bounds the absolute smoothed sign coefficient for both modes $\pm v$. For each positive odd $i\le d$ and signed odd $j$ with $|j|\le d$, define $k_0=2\lfloor-(h_1i+h_2j)/(2h_3)\rfloor+1$. It is a nearest odd integer to the center of the third coordinate resonance. Enumerate $k=k_0+2r$ for $-16\le r\le16$ and retain $|k|\le d$. For retained triples set $D_{ijk}=|h_1i+h_2j+h_3k|-3(i+|j|+|k|)>0$. The integration bound on the retained terms, including their simultaneous negatives, is at most
+
+$$
+\frac1Q\sum_{\text{retained }(i,j,k)}
+\left\lceil\frac{4\cdot 10^9 Q\,c_i c_{|j|} c_{|k|}}{D_{ijk}L_0^3}\right\rceil .
+$$
+
+The factor four includes the bound $2/|k\cdot a|$ on one exponential and the two simultaneous signs. Each omitted third coordinate is at center distance at least $33h_3$ in the scaled linear form. Subtracting the largest possible ordinate error gives a gap of at least $(33h_3-9d)/10^9$. The omitted sum is bounded by $2\cdot10^9(Q_1/L_0)^3/(33h_3-9d)$. Using integer division with the displayed ceilings gives $N_0=83333500$, $Q_1=448858$, and $15139311$ retained triples. The retained numerator is $924762796301$, and the omitted bound rounded up to units $1/Q$ is $166411942295/Q$. Their sum is less than $1.1$. For the full continuous parity integral add the smoothing and partial-period errors from above. For the prime law add $M_aP(B)$ and normalize by $W(B,T)$.
+
+For example, $B\ge50$ and $T\ge1200$ guarantee that calibrated success for these three ordinates is less than $0.5095$ at every offset. Indeed $M_a=30$, $(4\pi/A_{500})\sum_j a_j^{-1}<0.006$, and $P(B)\le P(50)<10^{-4}$. The last inequality follows from $e>27/10$, $q<5/8$, and the formula for $P$. Then $(6T/A_{500}+1.106+30\cdot10^{-4})/[2(T-10^{-4})]<0.0095$ for $T\ge1200$ by direct comparison.

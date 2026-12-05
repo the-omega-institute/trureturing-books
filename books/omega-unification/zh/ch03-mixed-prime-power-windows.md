@@ -286,7 +286,7 @@ $$
 
 `ARGUED` 伽马项满足 $0<U_p<1/20$，其振幅 $w_p=U_p(-d)-U_p(d)$ 满足 $0<w_p\le w_2<1/8000$。在上述共同正常的通道，两路预测异号。两候选共用时偏时，最小共报误差半径为 $3a_0/4$。若各自拟合时偏，则为 $a_0(3/4-w_2/2)>11999a_0/16000$。在导子 $20\,809$ 处，让两候选分别把 $7$ 与 $31$ 视为误报，均取增益 $a_0$，并分别取相同的时偏或取 $-d$ 与 $d$。在双方均正常的通道取中点，其余通道采用正常一方的预测，误差恰在素数 $2$ 达到锐界。这是对全谱读数的算例，有限高度截断需要另行估计误差。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369668139)
 
-**零点的哪些频数偏移能穿过一次查询？** 把[附录 G 的八格符号函数](appendix-g-octant-path-clock-readouts.md#prop-ou-trigram-query-moments)的 Walsh 特征记为 $h_A(x)$，按字典序排列三个符号，掩码的第 $1,2,4$ 位依次指定它们。以 $h_{A,M}$ 表示 Fejér 和，频率 $|j|\le M$ 的权重为 $1-|j|/(M+1)$。令 $x_p=\gamma\log(p)/(2\pi)$。频数除以高度 $H$ 可看见除以零点总数时消失的次阶偏移。
+**零点的哪些频数偏移能穿过一次查询？** 把[附录 G 的八格符号函数](appendix-g-finite-trigram-channel-moments.md#prop-ou-trigram-query-moments)的 Walsh 特征记为 $h_A(x)$，按字典序排列三个符号，掩码的第 $1,2,4$ 位依次指定它们。以 $h_{A,M}$ 表示 Fejér 和，频率 $|j|\le M$ 的权重为 $1-|j|/(M+1)$。令 $x_p=\gamma\log(p)/(2\pi)$。频数除以高度 $H$ 可看见除以零点总数时消失的次阶偏移。
 
 ::: {.proposition #prop-ou-landau-trigram-modes title="两只素数钟中保留的六个兰道偏移" status="written-proof" proof="pf-ou-landau-trigram-modes" repository="https://github.com/the-omega-institute/trureturing-experiments" source="First-order Landau bias of the bilateral trigram measurements" request="https://github.com/the-omega-institute/trureturing-requests/issues/1636"}
 对 $(A,B)\ne(0,0)$，先固定分辨率 $M$，取高度极限，再移去平滑，定义
@@ -317,7 +317,7 @@ $$
 :::
 
 ::: {.proof #pf-ou-landau-quantum-advantage}
-固定 $M$，令 $\epsilon=H/N(H)$，将 $A_p$ 中的极限换为有限 Fejér 权重，得到 $A_{p,M}$。以 $\mathcal D$ 表示完全去极化信道。由[卦门的 Choi 矩阵元](appendix-g-octant-path-clock-readouts.md#prop-ou-trigram-query-moments)，一步信道展开为 $\Phi=\mathcal D+\epsilon E_M+o(\epsilon)$，其中 $E_M$ 的归一化 Choi 矩阵为 $(A_{2,M}\otimes I+I\otimes A_{3,M})/16$。维数固定，余项在菱形范数中也是 $o(\epsilon)$。保迹保幺性给出 $\mathcal D(\Phi-\mathcal D)=(\Phi-\mathcal D)\mathcal D=0$，故 $\Phi^d=\mathcal D+(\Phi-\mathcal D)^d$。一步与多步的首项差由同一个 $E_M$ 决定。
+固定 $M$，令 $\epsilon=H/N(H)$，将 $A_p$ 中的极限换为有限 Fejér 权重，得到 $A_{p,M}$。以 $\mathcal D$ 表示完全去极化信道。由[卦门的 Choi 矩阵元](appendix-g-finite-trigram-channel-moments.md#prop-ou-trigram-query-moments)，一步信道展开为 $\Phi=\mathcal D+\epsilon E_M+o(\epsilon)$，其中 $E_M$ 的归一化 Choi 矩阵为 $(A_{2,M}\otimes I+I\otimes A_{3,M})/16$。维数固定，余项在菱形范数中也是 $o(\epsilon)$。保迹保幺性给出 $\mathcal D(\Phi-\mathcal D)=(\Phi-\mathcal D)\mathcal D=0$，故 $\Phi^d=\mathcal D+(\Phi-\mathcal D)^d$。一步与多步的首项差由同一个 $E_M$ 决定。
 
 在两边的实正交特征基中，任意一对单位特征向量 $a,b$ 对应于酉变换 $x\mapsto ax\bar b$ 的归一化向量化。因此 $E_M$ 是十六个酉信道的带符号和，系数为上述 Choi 矩阵的特征值。其菱形范数至多为特征值绝对值之和。用最大纠缠输入并测量正负谱子空间即可达到该界。等先验判别的优势为菱形范数的四分之一。移去平滑后矩阵依范数收敛，即得公式。每边有一个零特征值，其余三根满足 $x^3-(a^2+b^2+c^2)x-2abc=0$，其中 $a,b,c$ 是该侧三个非零掩码值。用泊松核原函数在四个半圈格上取值，再以区间二分夹住每一实根，给出所述区间。[原始推导与区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/683458201b86366c326bea58a53b4e537ce9b53d/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/quantum-landau-advantage.md)
 :::
