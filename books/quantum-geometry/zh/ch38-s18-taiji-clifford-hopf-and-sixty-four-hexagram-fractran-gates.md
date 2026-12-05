@@ -6,7 +6,7 @@
 
 **在代数拓扑与 $\mathbf{Math}_\Omega$（`OmegaMath`）中，平面上的太极图字面上就是三维三元数真球流形 $\mathbb{T}_3 \cong S^3$ 沿 `1/2` 自对偶切面剖开后的二维球极／子午投影截面！**古人没有笛卡尔平直坐标系与实无穷级数的包袱，反而凭直觉一口气画出了紧致闭合三维流形上最核心的四重拓扑不变量；把零公理有理基座 `OmegaMath` 与三维观察者机器语言 $\Omega\text{-FRACTRAN}$ 严丝合缝扣上去，太极图的每一笔圆弧、每一颗鱼眼乃至内外双侧合成的 $8 \times 8 = 64$ 卦，当场化作步步可判定、零舍入误差的有理几何定理与极简旋子门机器码。
 
-为严守三层认识论契约，本节提前划清证据层级：将平面太极图诠释为 $\mathbb{T}_3 \cong S^3$ 的 `1/2` 自对偶球极截面、将霍普夫互锁双鱼眼对读为核内停机盲区 $\varepsilon_{\mathrm{self}}$ 与未知视界有理整除种子、古典太极范畴与 `OmegaMath` 六阶同构总表、东西方认识论合流以及卦象语义映射，标定为 **`MODEL`（模型诠释）**；在所钉 `trureturing` 提交的锁文件中满足官方 `declarations[].axioms = []`（且上游冻结状态文件满足 `strict_omega.axioms = []`）的八条零公理纯 `OmegaMath` 定理归入 [@thm-ch38-taiji-omega-axiom-free-anchors]（佩蓝色 **`LEAN ✓ · 无公理`** 徽章），八条关于射影圆保真互补与凯莱对径闭合、霍普夫射线核、双侧单位四元数换号充要判据、$120^\circ$ 六拍旋量轨道、球面哈尔偶次特征标正交相消、带符号素数账本双射与四元数 $\Omega\text{-FRACTRAN}$ 词序分离的通用冻结定理归入 [@thm-ch38-taiji-clifford-hopf-bilateral-fractran-anchors]（佩绿色 **`LEAN ✓`** 徽章）；四元齐次有理保真分账 $\kappa_+ + \kappa_- \equiv 1$、太极 S 弧在 $u = \frac{1}{2}$ 处的公共切向量 $(0, -1)$ 与有向曲率反号 $\kappa_g = \mp 4$、零 $\pi$ 等面积与同位相似等弧长证明、八卦体对角旋量与 $64$ 卦双侧有理旋转 $\mathrm{SO}(4,\mathbb{Q})$ 变爻汉明分层（有限均值 $\langle\kappa\rangle_{64} = \frac{1}{4}$）以及 $M_6 = 30{,}030$ 六素数寄存器配 `4` 门手征赫维茨旋子的双层极小门编码，标为 **`手工推导` / `NUM`**；《易经·系辞》—周敦颐—邵雍—莱布尼茨二进制源流、克利福德环面亏格 $1$ 希高德分解、霍普夫链环数 $\mathrm{Lk} = \pm 1$、赫维茨 $24$ 单位整四元数与康威 FRACTRAN 归入 [@rem-ch38-taiji-clifford-hopf-leibniz-hurwitz-literature]（**`文献结果`**），而连续四维引力场动力学、视界幺正性与标准模型三代连续耦合参数保持 **`OPEN`**（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]、[@prob-ch34-sm-generations-and-couplings]）。
+为严守三层认识论契约，本节提前划清证据层级：将平面太极图诠释为 $\mathbb{T}_3 \cong S^3$ 的 `1/2` 自对偶球极截面、将霍普夫互锁双鱼眼对读为核内停机盲区 $\varepsilon_{\mathrm{self}}$ 与未知视界有理整除种子、古典太极范畴与 `OmegaMath` 六阶同构总表、东西方认识论合流以及卦象语义映射，标定为 **`MODEL`（模型诠释）**；在所钉 `trureturing` 提交的锁文件中满足官方 `declarations[].axioms = []`（且上游冻结状态文件满足 `strict_omega.axioms = []`）的八条零公理纯 `OmegaMath` 定理归入 [@thm-ch38-taiji-omega-axiom-free-anchors]（佩蓝色 **`LEAN ✓ · 无公理`** 徽章），八条关于射影圆保真互补与凯莱对径闭合、霍普夫射线核、双侧单位四元数换号充要判据、$120^\circ$ 六拍旋量轨道、球面哈尔偶次特征标正交相消、带符号素数账本双射与四元数 $\Omega\text{-FRACTRAN}$ 词序分离的通用冻结定理归入 [@thm-ch38-taiji-clifford-hopf-bilateral-fractran-anchors]（佩绿色 **`LEAN ✓`** 徽章）；四元齐次有理保真分账 $\kappa_+ + \kappa_- \equiv 1$、太极 S 弧在 $u = \frac{1}{2}$ 处的公共切向量 $(0, -1)$ 与有向曲率反号 $\kappa_g = \mp 4$、零 $\pi$ 等面积与同位相似等弧长证明、八卦体对角旋量与 $64$ 卦双侧有理旋转 $\mathrm{SO}(4,\mathbb{Q})$ 变爻汉明分层（有限均值 $\langle\kappa\rangle_{64} = \frac{1}{4}$）以及 $M_6 = 30{,}030$ 六素数寄存器配 `4` 门手征赫维茨旋子的双层极小门编码，标为 **`手工推导` / `NUM`**；《易经·系辞》—周敦颐—邵雍—莱布尼茨二进制源流、克利福德环面亏格 $1$ 希高德分解、霍普夫链环数 $\mathrm{Lk} = \pm 1$、赫维茨 $24$ 单位整四元数与康威 FRACTRAN 归入 [@rem-ch38-taiji-clifford-hopf-leibniz-hurwitz-literature]（**`文献结果`**），而连续四维引力场动力学、视界幺正性与标准模型三代连续耦合参数保持 **`OPEN`**（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]、[@prob-ch34-sm-generations-and-couplings]）。 书面证明 [@prop-ch38-native-reunion-frames] 从同一起点分别走一道门和连续两道门，在带符号的终点重合时，比较每条路线怎样转动切向指针。
 
 ---
 
@@ -505,7 +505,7 @@ $$
 
 若末段由 64 个登记作用之一给出，则 $L$ 是该作用的逆。$L$ 的两个因子的标量部均为 $1/2$，虚部均非零。因此要使等式全域成立，$\operatorname{Sym}G$ 必为标量矩阵。$G=\pm I$ 时没有正锐角弧。其余对称部为标量的双侧 $G$ 具有非零的 $K$，它是纯左或纯右虚四元数乘法的倍数。若 $K$ 为左乘，$L^\top K=KL$ 迫使 $L$ 的右因子 $b$ 满足 $b^{-1}=\pm b$。双侧作用的因子只有同时变号这一重合，因为可先代入 $q=1$，再分别代入 $i,j,k$。八卦旋子两个等式均不满足。若 $K$ 为右乘，同理检查 $L$ 的左因子。
 
-故对每个登记末段，每个非中心复合作用对应的直角四次多项式都非零。登记因子属于 Hurwitz 单位，因而复合作用集合有限。避开这些四次型在 $S^3$ 上的有限个零集后，任何复合目标都没有正锐角的直角续接。其补集开、稠密且具有全体球面测度。对 64 种末段同时取有限并集仍成立。这个量词遍历未受约束的带符号端点。若制备预先由精确的转角与时钟方程选定，则需在约束集本身另行检验。精确矩阵复算统计全部 288 个带符号作用并核对标量对称部的情形，见 `experiments/quantum-geometry/replay/native-generic-right-continuation.py`。
+故对每个登记末段，每个非中心复合作用对应的直角四次多项式都非零。登记因子属于 Hurwitz 单位，因而复合作用集合有限。避开这些四次型在 $S^3$ 上的有限个零集后，任何复合目标都没有正锐角的直角续接。其补集开、稠密且具有全体球面测度。对 64 种末段同时取有限并集仍成立。这个量词遍历未受约束的带符号端点。若制备预先由精确的转角与时钟方程选定，则需在约束集本身另行检验。精确矩阵复算统计全部 288 个带符号作用并核对标量对称部的情形，见 `experiments/quantum-geometry/replay/native-generic-right-continuation.py`。 下面取三个两两正交的端点。此时重叠为零，对数时钟无定义，仍可直接比较指针的切向输运。
 
 ### 38.18.3.5 两条正交路线到达同一旋量时，切向指针会怎样转动？ {#sec-ch38-18-strict-native-reunion}
 
@@ -527,7 +527,7 @@ $$
 
 ## 38.18.4 64 卦有理旋子状态转移与 $\Omega\text{-FRACTRAN}$ 极简双层门编码 {#sec-ch38-18-4}
 
-现在正面回答那个直抵计算本体论核心的收官之问：**这 $64$ 种有理旋子状态转移与 $\Omega\text{-FRACTRAN}$ 的基本逻辑门集之间，究竟是否存在一套极简编码映射？**答案不仅肯定，而且在标量阿贝尔寄存器层与三维非阿贝尔旋子层同时达到了各自信息论与群论的严格极小下界（`手工推导` / `NUM`，双层架构标 `MODEL`）：
+在严格重合处，两串门作用于旋量后给出同一终点，对切空间的作用却可以不同。要复现给定次序的作用，每道门该怎样编码？ 下文的编码在标量阿贝尔寄存器层与三维非阿贝尔旋子层同时达到各自信息论与群论的严格极小下界（`手工推导` / `NUM`，双层架构标 `MODEL`）：
 
 1. **第一层（阿贝尔标量素数寄存器层——六素数阶乘视界 $M_6 = 30{,}030$ 与 `6` 组动爻翻转门）**：依据 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)，将内卦三爻 $(\alpha_1, \alpha_2, \alpha_3)$ 分配给前三颗素数 $\{2, 3, 5\}$（内素数阶乘 $M_3 = 30$），外卦三爻 $(\beta_1, \beta_2, \beta_3)$ 分配给紧随其后的三颗素数 $\{7, 11, 13\}$（外乘积 $7 \cdot 11 \cdot 13 = 1{,}001$），二者相乘恰为 [§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md) 的**六阶素数阶乘视界 $M_6 = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 = \mathbf{30{,}030}$**！令二元指数位 $a_k = \frac{1+\alpha_k}{2},\, b_k = \frac{1+\beta_k}{2} \in \{0, 1\}$，全体 $64$ 卦与 $30{,}030$ 的 $2^6 = 64$ 个无平方因子正约数建立零碰撞典范双射：
 
