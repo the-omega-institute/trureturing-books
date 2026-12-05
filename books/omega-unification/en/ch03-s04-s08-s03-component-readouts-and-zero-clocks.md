@@ -315,3 +315,26 @@ $$
 \cos(2\phi)=u_j,\qquad \sin(2\phi)=(25u_q+7u_j)/24 .
 $$
 A single probe has a reflection ambiguity. A second perpendicular probe only changes the sign of the same doubled-angle cosine. The rational oblique probe measures the missing independent component.
+
+**How many single-mode moments can 64 equally weighted addresses reproduce?** For the Octarcon $48+16$ mixture, choose one symmetric occupation mode uniformly on the two-dimensional support of $n$ copies. Dividing the full symmetric-test probability by the mode count $n+1$ gives the $n$th moment of a retention rate $R$ uniform on $[(4-\sqrt7)/8,(4+\sqrt7)/8]$. Set $x=8R-4$ and write $\mu_j$ for the target moments in this centered coordinate.
+
+::: {.theorem #thm-ou-klein64-quadrature-exact-degree-seven lean="D5/S3/Quantum/AURICOmega/OctarconQuadrature.sharp_single_mode_degree" title="Exact degree for 64 equally weighted rational addresses"}
+For each nonnegative integer $j$, set
+
+$$
+\mu_j=\begin{cases}7^{j/2}/(j+1),&j\ \text{even},\\0,&j\ \text{odd}.\end{cases}
+$$
+
+There exist 64 rational values $x_i$, with repetitions allowed, such that $x_i^2\le7$ for every $i$ and $\sum_i x_i^j=64\mu_j$ for every $0\le j\le7$. For every choice of 64 rational values, at least one of these equalities fails in degrees $0\le j\le8$.
+:::
+
+::: {.proof}
+For each integer $k$ in the table, take both addresses $x=\pm k/45$, retaining every repetition. Reflection cancels the odd moments. Direct summation gives $64,448/3,3136/5,3136$ in degrees zero, two, four and six, and $119^2<7\cdot45^2$ verifies the support. If all moments matched through degree eight, clear the least positive common denominator $d$. The lower moments force uniform numerator parity and eliminate every case except odd numerators with odd denominator. Each $(a_i^2-d^2)^4$ would then be divisible by $4096$, while the target moments give their sum as $349184d^8/45$, of 2-adic valuation ten. The full proof is checked by the Lean kernel.
+:::
+
+~~~text
+5 13 19 19 21 23 23 29 29 33 33 35 53 53 53 61
+61 61 69 71 73 77 79 93 97 97 101 101 107 107 109 119
+~~~
+
+The table allows freely chosen rational retention labels $R=1/2+x/8$. Requiring every address to use a single native arc speed $R=(1-\nu^2)/(1+\nu^2)$ with rational $\nu$ constrains its reduced denominator to be odd. Each such $R$ and $R^2$ has the same residue modulo two. The first two target power sums on 64 addresses, $32$ and $55/3$, have opposite parity, so this geometric restriction already obstructs joint exactness through degree two. [Normalization and measurement convention](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7428277214) · [Arithmetic condition for native clocks](https://github.com/the-omega-institute/trureturing-requests/issues/1535)
