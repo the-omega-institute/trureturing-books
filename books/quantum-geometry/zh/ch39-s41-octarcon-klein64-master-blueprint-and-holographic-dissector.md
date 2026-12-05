@@ -75,6 +75,14 @@ $$
 
 令 $q_i$ 为第 $i$ 帧后的哨兵地址。若其零门射线上某个 $n=64^kq_i>5040$ 的 Robin 余量非正，则 $5$ 至 $300000$ 的每个素数都必须整除 $q_i$。这些素数的乘积 $M$ 有 $431431$ 个二进位，取 $r=\lfloor\log_{64} M\rfloor=71905$。固定前缀后，长度 $r$ 的后缀中至多一个能使地址成为 $M$ 的倍数。因此每个固定深度出现这类射线的概率都小于 $10^{-69765}$；深度不足 $r$ 时地址小于 $M$。将模数改为 $\operatorname{lcm}(1,\ldots,\lfloor(\ln i)^3\rfloor)$ 的奇部，则存在常数 $c>0$，使足够大的 $i$ 上，某个合法零门后继的余量未超过 $e^\gamma/(4\ln^2 i)$ 的概率至多为 $\exp[-c(\ln i)^3]$。最后一次这样的异常深度几乎必然有限，且所有正阶矩有限。把深度分成三段求和，整条无限记录中出现任一非正端点的概率小于 $10^{-69736}$，也覆盖根据既往记录选择停止时刻和补零数的情形。独立选取有限词典中的块时，两个不能交换的块在末段的出现次序也给出可求和的界；若块两两可交换，它们都是同一词的幂，最终周期判据给出确定的有限截止。[概率界、词典证明与复算](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7412720852)
 
+**公平门与原生终端（书面推导）。** 每帧独立等概率地取一个双侧 Hurwitz 门。将 $(1\pm i\pm j\pm k)/2$ 按符号 $(+,-)$ 的字典序编号为 $s_0,\ldots,s_7$，用数字 $8a+b$ 表示 $T_{s_a,s_b}$，新门左复合。令 $G_t$ 为 $t$ 帧后的带符号算子，$q$ 为从哨兵 $1$ 写入这些数字所得的整数。三帧后有 $640$ 个词给出恒等算子，其中 $189$ 个满足 $3\mid q$。随深度增加，对每个奇数 $d>1$、余类 $r$ 和全部 $288$ 个终端 $g$，联合概率 $\Pr(q\equiv r\pmod d,G_t=g)$ 与 $1/(288d)$ 的差的绝对值为 $O(\exp[-ct/(1+\ln d)])$，其中 $c>0$ 为绝对常数。两门词 $(0,0),(30,43),(51,29)$ 产生相同算子，其数值相对首词增加 $1963$ 和 $3293$。这两个增量互素，使每个非零模频率在连续若干对门中衰减。[终端与余类的混合估计](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433860315)
+
+令 $m(q)=\min_{k\ge0}R(64^kq)$，$C=e^\gamma$，$h=\ln64$。对每个终端，公平层内的条件平均满足
+$$
+\mathbb E[m(q)\mid G_t=g]=C\ln(th)-\frac{\pi^2}{4}+\frac Ct\bigl[\log_{64}t+P(\log_{64}t)\bigr]+o(t^{-1}).
+$$
+常数 $\pi^2/4=2\sum_{d\ {\rm odd}}d^{-2}$ 来自地址的奇约数。深度 $k$ 只能取整数，因此在 $1/t$ 尺度留下连续的一周期函数 $P$。所有 $g$ 共用同一函数，余项对它们一致，且 $\max P-\min P>0.1534874353$。这个平均式无须假设 RH。[整数极小点与周期振幅](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433898363)
+
 若仅在根八分球测一次方向，此后一直细分包含该方向的胞，则对所有固定 Bloch 输入，第 $i$ 层有合法补零端点的余量未超过 $e^\gamma/(4\ln^2 i)$ 的概率一致为 $O((\ln i)^{-3})$。原因是每个父胞至多有一个满足整除条件的指定后缀，而这些后缀的面积总和可由父胞三个列高的比值控制。于是沿同一方向，发生这类例外的深度几乎必然占自然密度零。[同一方向的面积界与逐路径密度](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7412872390)
 
 **在预定深度读出射线极小值（手工推导）。** 沿同一方向细分到第 $t$ 帧，若只保存算术地址 $q_t$ 除以 $L_z=\operatorname{lcm}(1,\ldots,\lfloor z\rfloor)$ 的余数，便可恢复 $g=\gcd(q_t,L_z)$。写 $C=e^\gamma$，$D(n)=\sigma(n)/n$，$\operatorname{odd}(g)$ 表示 $g$ 的最大奇因子。用 $C\ln(t\ln64)-2D(\operatorname{odd}(g))$ 估计全部合法补零端点的最小 Robin 余量 $m_t$。这个估计从端点的约数和出发。补 $k=\lceil2\log_{64}(t+1)\rceil$ 个零门时，约数比已接近奇部的饱和值，而参考项只增加 $O(\ln(t+2)/t)$。[射线极小值与奇部读数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413042859)
