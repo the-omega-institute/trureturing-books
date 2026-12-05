@@ -781,3 +781,56 @@ for H in [986, 987]:
 ~~~
 
 When $B\ge50$ and $T\ge300000$, all the nonzero modes in the certified box satisfy $|m_n|<0.36$. Indeed $|\lambda|<77000$, $r(u)<4\cdot10^{-7}$ for $u\ge50$ and $I(B)<7\cdot10^{-7}$. The last two estimates follow from monotonicity and $e>19/7$. The continuous mean has modulus at most $2/((18831/10^9)T)\le0.354027$, and the arithmetic error is less than $2\cdot10^{-7}$. The finite certificate fixes the range of integer vectors covered by this conclusion.
+## Two-query information after native reversal resets {#ou-native-reversal-two-query-risk}
+
+`MODEL / ARGUED` Take the [native bilateral gate](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-parity-hidden-in-one-query) $H_{a,b}(q)=u_aq\bar u_b$, where $u_a=(1+a_1i+a_2j+a_3k)/2$ and $a,b\in\{\pm1\}^3$. Choose its hidden bit pair $s=(\prod_j a_j,\prod_j b_j)$ uniformly and then choose an initial gate uniformly within its sixteen-member block. Make exactly two ordinary gate-channel calls with a known number $r\ge0$ of [native reversal resets](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-reversed-history-parity-memory) between them. Given the current gate, each reset is independent of the query apparatus, with no reset labels supplied. Allow arbitrary coherent reference memory, intermediate operations and feedback. The optimal probability of correctly guessing **both** bits is
+
+$$
+S_r=\frac14+\frac34\,5^{-r}.
+$$
+
+This is also the maximum worst-block success probability. Zero, one and two intervening resets give success probabilities $1,2/5,7/25$, respectively.
+
+### Upper bound for arbitrary strategies
+
+In each block let $D_{gh}=1/16$ and $P=(I+K\otimes K)/10$, where $K$ is the four-vertex complete-graph adjacency matrix. Its eigenvalues are $1,1/5,-1/5$ with the constants spanning the eigenspace at $1$. Consequently
+
+$$
+P^r=\begin{cases}
+(1-5^{-r})D+5^{-r}I,&r\text{ even},\\
+(1-5^{-(r-1)})D+5^{-(r-1)}P,&r\text{ odd}.
+\end{cases}
+$$
+
+For any fixed query strategy let $f_s(g,h)\in[0,1]$ be the probability of guessing pair $s$ when the calls apply specified gates $g,h$, including all internal randomness and intermediate measurements. Its conditional success is the average of $f_s$ under the initial uniform law and the transition kernel. It is affine in the kernel. Under $D$ the gates at the two calls are independently uniform in the same hidden block. Each block averages to the same completely depolarizing channel even with a reference. Hence every strategy's report law is independent of $s$, giving equal-prior success $1/4$. Under $I$ success is at most one, and [two entangled payloads attain one](appendix-g-native-phase-readouts.md#mirror-arc-octant-entangled-two-midpoint-payloads). Thus the even branch gives the stated optimum.
+
+For one reset, $P_{gh}\le(8/5)D_{gh}$ since each of the ten allowed next gates has probability $1/10$. Nonnegativity of $f_s$ bounds the equal-prior success for $P$ by $(8/5)(1/4)=2/5$. The odd branch now gives the upper bound $S_r$. This argument includes adaptive strategies of any finite memory size.
+
+### Attainment by two payloads
+
+Set $B=\{1,i,j,k\}$ and $K_{x,y}(q)=xq\bar y$. Prepare the real unit state $\operatorname{vec}(K_{i,i})/2$ on two four-dimensional payloads. Retain one payload in memory until the second call. With vectorization ordered so that the second gate acts on the matrix's left, the joint output is
+
+$$
+\tfrac12\operatorname{vec}(H_{c,d}K_{i,i}H_{a,b}^{t})=
+\tfrac12\operatorname{vec}(K_{u_ci\bar u_a,\,u_di\bar u_b}).
+$$
+
+Measure in the sixteen-vector orthonormal basis $\operatorname{vec}(K_{x,y})/2$, $x,y\in B$. Orthogonality follows from the bilateral trace identity $\operatorname{tr}(K_{x,y}^{t}K_{v,w})=4\langle x,v\rangle\langle y,w\rangle$.
+
+For fixed $a$, the four $c$ of the same sign-product class give orthogonal one-sided rotors. Their quotients $u_c\bar u_a$ are signed coordinate units, with the identity at $c=a$. Nonidentical triples differ in two signs, so the quotient has real part zero. All its imaginary coordinates are multiples of $1/2$ by the product formula, and three such coordinates can have squared sum one only if exactly one has magnitude one. Right multiplication by $\bar u_a$ preserves orthogonality, so the three alternatives give distinct imaginary coordinate rays. The $i,j,k$ coordinates of $u_ai\bar u_a$ are $(0,(a_1a_2+a_3)/2,(a_1a_3-a_2)/2)$, giving a signed $j$ axis for sign product $+1$ and a signed $k$ axis for sign product $-1$. Thus $u_ci\bar u_a$ ranges over the four coordinate rays, with $c\ne a$ giving precisely the other three rays. The right factor follows the same calculation.
+
+Call the unchanged-gate ray the target, $j$ for bit $+1$ and $k$ for bit $-1$. After one reset the measured pair is both targets with probability $1/10$, or one of the nine pairs with both coordinates nontarget, each with probability $1/10$. Assign $k,1$ to the guess $+1$ and $j,i$ to $-1$ on each side. For either true bit, exactly two of its three nontarget rays are assigned correctly. Exactly four of the ten possible pairs therefore give two correct guesses, with success $2/5$ in every block.
+
+Under $D$, the four-ray calculation makes the sixteen measured pairs uniform. The odd-reset rule above and the even-reset rule that assigns $j$ to $+1$ and $k$ to $-1$ (assigning $1,i$ one bit each) both give success $1/4$ in every block. The appropriate rule for the known parity of $r$ attains $S_r$ in each block by the kernel identity. This proves the worst-block optimum as well. The two sign products persist exactly, while their optimal joint recovery advantage above uniform guessing decays as $5^{-r}$ across the two calls.
+
+### Optimal recovery of one specified bit
+
+For a single specified bit, say the left sign product, the optimal probability under the same two-call experiment is
+
+$$
+T_r=\frac12+\frac{3-(-1)^r}{4}\,5^{-r}.
+$$
+
+The two strategies needed for the joint and single-bit objectives can use different inputs. To bound the single-bit score after one reset, grant the observer a flag indicating which of the two branches occurred. With probability $1/10$ both sides stayed, giving success at most one. With probability $9/10$ both changed independently to one of their respective three other labels. In the changed branch keep the right-side gate law fixed and write the left-side transition as $(4D_1-I_1)/3$, where $D_1$ is uniform independent resampling among the four left labels and $I_1$ is retention. Under $D_1$ the left bit is hidden even when the right-side sequence is given to the observer. For each fixed right label $b$ the average channel of $q\mapsto u_aq\bar u_b$ is independent of the left bit: the four $u_a$ form an orthonormal basis of the same real four-dimensional space, and the gate matrix is linear in $u_a$. Expanding the channel average in any such basis gives the same sum of matrix products. Independent left resampling applies this argument at each of the two calls, even with feedback. Thus success for the substituted $D_1$ experiment is $1/2$. Success under the substituted $I_1$ experiment is nonnegative, so affinity in the left transition bounds success for the changed branch by $(4(1/2)-0)/3=2/3$. The one-reset score is at most $1/10+(9/10)(2/3)=7/10$.
+
+To attain this bound prepare $\operatorname{vec}(K_{i,1})/2$ in place of $\operatorname{vec}(K_{i,i})/2$ and measure in the same sixteen-vector basis. The right report is the ray of $u_d\bar u_b$, which is $1$ exactly when $d=b$ and imaginary otherwise. It reveals the branch perfectly. The left report is still the target when the gate stayed and is uniform on its three nontarget rays when both changed. For the stayed branch assign $j$ to $+1$ and $k$ to $-1$. For the changed branch use the reversed assignment $k,1$ to $+1$ and $j,i$ to $-1$. The conditional success is one in the first branch and $2/3$ in the second for either true bit. With independent draws the left report is uniform, independently of the right report, and balanced assignments (including $1,i$ in the stayed branch) give $1/2$. With retained gates this scheme is exact. Substitution in the two branches of the kernel identity yields $T_r$ at every $r$, including zero, and also attains it in each parity block.
