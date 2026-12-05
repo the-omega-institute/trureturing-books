@@ -381,6 +381,34 @@ $$
 
 **延拓全部 64 个地址算子的几何代价。** 在[第 39.11 节的平坦地址代数](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)中，绕锥点一周在 $M_8(\mathbb Q)$ 上的作用为二阶。局部次数为 $e$ 的提升容许整个代数穿过中心延拓，当且仅当 $e$ 为偶数。其锥角为 $3\pi e$。取仅在四个顶点分歧的 $D$ 次覆盖，每个顶点上方的局部次数之和为 $D$。若处处容许全部地址算子延拓，每个顶点的提升数至多为 $D/2$。因此按覆盖层数平均的负曲率原子总质量至少为 $12\pi-2\pi(4D/2)/D=8\pi$。在四个顶点均为简单分歧的连通二重覆盖上达到等号。各个提升处的圆盘证明只需改取 $a=3e/2$。此时 $\epsilon^2\max(-K)$ 的最小极限系数为 $8.0567778524\ldots$，即 $\sinh u/u=3$ 的正根之平方；在该二重覆盖上可任意逼近。[平坦延拓与几何代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430837150)
 
+### 全局平行的地址算子
+
+固定四面体置换群 $S_4$ 的一个子群 $H$。全局平行算子沿覆盖曲面上的任何闭路输运后都必须恢复原值。这包括绕曲面生成元的回路和绕锥点的小回路。
+
+::: {.theorem #thm-klein64-global-holonomy-spectrum title="有限覆盖的输运群与全局地址算子" status="written-proof" proof="pf-klein64-global-holonomy-spectrum" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Holonomy spectrum of Klein64 covers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+在仅于四个锥点分歧、剩余输运群为 $H$ 的连通覆盖中，最小次数是 $[S_4:H]$。若 $s$ 为 $H$ 中的双换位个数，则每层负曲率原子总质量的最小值为 $8\pi-4\pi s/3$。同一个覆盖同时达到这两个最小值。末列是全局平行算子代数的有理维数，剩余输运群相同的覆盖都取此值。
+
+| $H$ 的共轭类型 | 最小次数 | $s$ | 全局维数 |
+| --- | ---: | ---: | ---: |
+| 平凡群 | 24 | 0 | 64 |
+| 一个单换位生成的群 | 12 | 0 | 40 |
+| 一个双换位生成的群 | 12 | 1 | 32 |
+| $C_3$ | 8 | 0 | 24 |
+| $C_4$ | 6 | 1 | 16 |
+| 正则作用的 $V_4$ | 6 | 3 | 16 |
+| 两个不相交单换位生成的群 | 6 | 1 | 24 |
+| 固定一个顶点的 $S_3$ | 4 | 0 | 20 |
+| 作用于正方形的 $D_8$ | 3 | 3 | 12 |
+| $A_4$ | 2 | 3 | 8 |
+| $S_4$ | 1 | 3 | 8 |
+:::
+
+::: {.proof #pf-klein64-global-holonomy-spectrum}
+记穿孔曲面的满射输运为 $\rho:\Gamma\to S_4$。像为 $H$ 的覆盖子群包含在 $\rho^{-1}(H)$ 中，故覆盖必经过 $\rho^{-1}(H)$ 的余类覆盖。后者次数为 $d=[S_4:H]$，像恰为 $H$。锥点小回路 $b$ 在各层上作用为对合。固定层占 $s/3$，因为 $g$ 均匀遍历 $S_4$ 时，$g^{-1}bg$ 均匀遍历三个双换位。故每个底锥点的不同提升数等于对合的循环数 $d(1+s/3)/2$。再取 $m$ 重覆盖，每个中间点至多有 $m$ 个提升，按层数平均的提升个数不能增大。每个局部次数 $e$ 贡献负曲率质量 $3\pi e-2\pi$，在四个底锥点上求和即得最小质量公式。
+
+两个四面体承载同一个四标号置换作用的两个副本。在地址有序对的每个轨道上，全局矩阵可独立指定一个有理元素。因此全局维数等于四标号有序对轨道数的四倍，即 $(4/|H|)\sum_{g\in H}|\operatorname{Fix}(g)|^2$，得到末列。非传递子群要么包含在某个顶点的稳定子群中，要么分别保持两对标号。传递子群的阶为 $4,8,12$ 或 $24$。四阶时为循环群或正则 $V_4$，八阶时为 Sylow 子群，十二阶时为指数二子群。由此穷尽表中各项。全部 64 个算子全局平行需要 24 层，而它们[跨过四个锥点延拓](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)只需两层。[余类覆盖与最小代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431132622)
+:::
+
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
 
 喉道模型用子午射线表示内外两叶。把四元数 $q=w+x\mathbf i+y\mathbf j+z\mathbf k$ 写成坐标 $(w,x,y,z)$，定义实线性算子 $\mathcal{J}(q)=\overline q\mathbf i$。左乘得到的算子 $\mathcal{J}_L(q)=\mathbf i\overline q=(x,w,z,-y)$ 是 $\mathcal J^{-1}$，保范数，行列式同为 $-1$，在子午平面上作用相同。直接展开右乘可得以下恒等式（`手工推导`）。
