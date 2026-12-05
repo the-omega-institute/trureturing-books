@@ -406,6 +406,29 @@ $$
 深度先验相等时，完整编号连同回返位给出的优势为 $\sum_q|x_q-cy_q|/24$。正类回返或负类未回返就判为两步，其余判为一步。该决策只需要编号的符号类。若一类混入两个相反符号，有符号差相加后取绝对值会严格损失优势。对十二个绝对值求和即得上式。在平滑分箱的先高度、后分辨率极限中，所有反对称块除以 $H/N(H)$ 后趋于零，故对 $|c|\le1$，两种平均差在二次兰道尺度的极限仍由上一命题给出。[完整推导与十二条射线逐项复算](https://github.com/the-omega-institute/trureturing-experiments/blob/aef15d6e7ded2cc9fced2d5ce8bdffdb3c63950a/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/reflected-sign-memory.md)
 :::
 
+**同一条匿名射线能否留下门深度的信息？** 在前述十二射线实验中，等概率抽取一条射线 $q$，制备两个独立信号。两者使用同一条射线、同一隐藏深度 $j\in\{1,2\}$，各自重新抽取门历史。在每个二步历史内，两个反射符号的相关系数为 $c\in[-1,1]$。观察者只收到两个回返位 $X_1,X_2$。以下概率均使用前述一万个正零点记录的离散分箱。[十二射线的反射记忆](#prop-ou-reflection-memory-returns)
+
+两种“等价”可由制备和读出规程直接区分。固定门满足 $G_{65}\circ G_{14}=G_{910}$，对每一个带符号输入给出同一输出。又因 $14\cdot65=910$，固定同一零点纵坐标 $\gamma$ 时，两步的复相位乘积等于直接路径的相位。只读这个固定门的输出，重复制备仍给出相同的输出分布。十二射线实验则每次抽取随机门历史，在 $c_*$ 相等的是对射线取平均后的一次回返率。复用射线使二次报告得以测到条件回返率的二阶矩。这里的深度计数的是所施门数；比较固有时还需指定沿路径累计的时钟量。[固定门的正交拼接与相位](appendix-g-prototile-reference-clocks.md#mirror-arc-qomega-native-arcs-splice)
+
+::: {.proposition #prop-ou-shared-preparation-returns title="共享匿名射线时两次回返的极小极大判别" status="written-proof" proof="pf-ou-shared-preparation-returns" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Can repeated preparations reveal the hidden depth without a ray label?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1643"}
+取两种深度的先验概率各半。两位相同猜一步、相异猜两步，在 $c\in[-1,1]$ 上的最坏成功概率为
+$$
+\frac12+\frac{5354042867}{5000000000000000}.
+$$
+任何只读这两个位的随机化判别都无法提高这个保证值。在 $c_*=1705/1819$，单次回返对两个深度都服从参数 $1/4$ 的伯努利分布。每次独立重抽射线时，任意多个报告在两个深度的联合分布都相同。若始终沿同一隐藏射线独立重复制备，则有判别规则使成功概率随制备数趋于一。
+:::
+
+::: {.proof #pf-ou-shared-preparation-returns}
+记一步和两步在射线 $q$ 上的回返率分别为 $p_q$ 和 $p_q+x_q-cy_q$，其中 $x_q,y_q$ 取自前述十二射线表。在给定射线和深度后，两位独立。若条件回返率为 $r$，两位相同的概率为 $A(r)=r^2+(1-r)^2$。用 $\mathbb E_q$ 表示对十二条射线的等权平均，两步减一步的相同概率差为
+$$
+G(c)=\mathbb E_q[A(p_q+x_q-cy_q)-A(p_q)]
+=\frac{-492295796373+363792263614c+6503951c^2}{60000000000000000}.
+$$
+在整个区间内 $G'(c)>0$，且 $G(1)=-5354042867/2500000000000000$。所述规则的成功概率为 $(1-G(c))/2$，在 $c=1$ 取到最小值。此时单次回返均值的两步减一步之差为 $m=-114/300000000$。联合结果 $11,00$ 的概率差分别为 $G(1)/2+m$ 和 $G(1)/2-m$，均为负。结果 $01,10$ 的概率差均为 $-G(1)/2>0$。因此在 $c=1$，该规则对每个结果都选择似然较大的深度，给出了所有规则最坏成功概率的上界。
+
+在 $c_*$，每次重抽射线使各报告独立且均值同为 $1/4$。复用一条射线时，$11$ 的概率改由条件回返率的二阶矩给出，两步减一步为 $-41717226411968879/33087610000000000000000$。取两个深度的条件回返率集合，其最小跨集距离为 $\delta=1584953/11368750000>0$。将 $n$ 次回返的经验频率判给最近的集合，出错需频率偏离其条件均值至少 $\delta/2$。条件方差至多为 $1/(4n)$，切比雪夫不等式给出对每条射线都成立的误差上界 $1/(n\delta^2)$。[十二条射线的推导及精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/3d448f49132fed0c62eae847b96f65c4cca660e2/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/shared-preparation.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
