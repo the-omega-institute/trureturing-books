@@ -415,6 +415,26 @@ $$
 
 **延拓全部 64 个地址算子的几何代价。** 在[第 39.11 节的平坦地址代数](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)中，绕锥点一周在 $M_8(\mathbb Q)$ 上的作用为二阶。局部次数为 $e$ 的提升容许整个代数穿过中心延拓，当且仅当 $e$ 为偶数。其锥角为 $3\pi e$。取仅在四个顶点分歧的 $D$ 次覆盖，每个顶点上方的局部次数之和为 $D$。若处处容许全部地址算子延拓，每个顶点的提升数至多为 $D/2$。因此按覆盖层数平均的负曲率原子总质量至少为 $12\pi-2\pi(4D/2)/D=8\pi$。在四个顶点均为简单分歧的连通二重覆盖上达到等号。各个提升处的圆盘证明只需改取 $a=3e/2$。此时 $\epsilon^2\max(-K)$ 的最小极限系数为 $8.0567778524\ldots$，即 $\sinh u/u=3$ 的正根之平方；在该二重覆盖上可任意逼近。[平坦延拓与几何代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430837150)
 
+### 带标号的四面体能以多高的概率读出奇置换？
+
+::: {.theorem #thm-klein64-phase-parity title="相位信息与置换奇偶的读出" status="written-proof" proof="pf-klein64-phase-parity" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Phase information and parity readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
+取四个角点的标准 Gram 矩阵，让同一个未知置换作用于所有寄存器。制备相同的复纯态，要使某个 $A_4$ 不变二值测量在适当输入上探测到奇置换，最少需要两份。若效应矩阵只含实数，最少需要三份；若读数在四个角点的相位分别任意改变时都保持不变，最少需要六份。
+
+设奇、偶两类等先验，每类中均匀抽取置换。两份相同纯态配合任意效应时，单次判断奇偶的最优成功率为 $2/3$。效应矩阵限于 $\mathbb Q(i)$ 时，$2/3$ 为严格上确界。任意有限份相同纯态都有正的最小误判率。分别制备两个不同的实纯态并作乘积输入，则能准确读出奇偶。
+:::
+
+::: {.proof #pf-klein64-phase-parity}
+用 $m$ 份相同输入时，概率分子是关于 $z,\bar z$ 的双次数为 $(m,m)$ 的实值多项式。反过来，其系数给出对称张量上的厄米形式，乘以足够小的正有理数再加半个恒等算子即得二值效应。交替分子的每个非零单项式必须具有四个不同的指数行。在双次数 $(2,2)$ 上，交替分子都是 $D=\det[\mathbf1,z,\bar z,|z|^2]$ 的倍数，列中的幂逐项计算。对输入取共轭使 $D$ 变号。实值四次式 $iD$ 在 $(0,1,i,2)$ 处即可探测奇偶。实效应在输入取共轭时读数相同，故至少要三份。取 $\det[\mathbf1,z,\bar z^2,z^2\bar z]$ 的实部，在实输入上即得 Vandermonde 行列式，三份足够。各角相位可独立改变时只剩布居 $p_j=|z_j|^2$。任何关于布居的交替式都被 $\prod_{j<k}(p_j-p_k)$ 整除，该乘积本身给出六份输入上的对角观测量。[次数下界与构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433318006)
+
+两份输入所在的角点模对称平方按分拆记号分解成 $2[4]\oplus2[31]\oplus[22]$。限制到 $A_4$ 后，只有最后一项分成两条受奇置换交换的特征直线。群平均后，奇、偶两态的迹距离是 $|p_+-p_-|$，其中 $p_\pm$ 是输入在这两条直线上的权重。用 Hadamard 坐标 $(t,x,y,w)$，其中 $t$ 为常值方向。对三种两两配对作离散傅里叶变换给出
+$$
+p_\pm=\tfrac13|x^2+\omega^{\pm1}y^2+\omega^{\mp1}w^2|^2\le\tfrac13,\qquad \omega=e^{2\pi i/3}.
+$$
+按角点次序制备 $(0,1,\omega,\omega^2)/\sqrt3$，得到的两个权重为 $1/3$ 与 $0$，故成功率为 $(1+1/3)/2$。达到等号的效应必须在一条特征直线上取一，在另一条上取零。固定 $i$ 而使 $\sqrt3$ 变号的域自同构交换这两条直线，因此 $\mathbb Q(i)$ 上无法取到等号。把最优效应稍移向 $I/2$，再在留出的谱间隙内以高斯有理数逼近矩阵元素，即可任意逼近上确界。[特征直线与最优测量](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433324988)
+
+对归一化的 $z$，把 $\langle z,sz\rangle=1-|z_j-z_k|^2$ 在六个换位 $s=(jk)$ 上平均，得到 $(2+|\sum z_j|^2)/6$。选一个重叠至少为 $1/3$ 的 $s$，将每个偶置换 $g$ 与奇置换 $gs$ 配对。由迹距离的凸性及纯态距离公式，$m$ 份相同输入的误判率至少为 $(1-\sqrt{1-9^{-m}})/2$。要准确读出奇偶，可分别制备两条不同的 Hadamard 射线 $(1,1,-1,-1)/2$、$(1,-1,1,-1)/2$，并在 Hadamard 基下分别测量。两个有序结果确定三种两两配对所受的置换。每个角点换位都交换两种配对，故读出配对置换的符号即得输运的奇偶。[乘积制备与有限份误判下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433345298)
+:::
+
 ### 全局平行的地址算子
 
 固定四面体置换群 $S_4$ 的一个子群 $H$。全局平行算子沿覆盖曲面上的任何闭路输运后都必须恢复原值。这包括绕曲面生成元的回路和绕锥点的小回路。
