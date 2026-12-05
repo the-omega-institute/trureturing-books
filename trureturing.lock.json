@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "57d937a170613a707b07cf34b49a645f5d17a8d3",
-  "pinned_at": "2026-12-05T05:06:12Z",
+  "commit": "4617c5fdae542d7956a170e3614374561eac0cec",
+  "pinned_at": "2026-12-05T05:53:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1227,6 +1227,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/MomentMinors/MultibandCriticalSupport.all_probes_posSemidef_iff_bounded_patterns_at_critical_width": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandCriticalSupport",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandCriticalSupport.all_probes_posSemidef_iff_bounded_patterns_at_critical_width",
+      "kind": "theorem",
+      "statement_id": "sha256:7632dfdd367956d162c4e67b2332a4427d3f0e8f13aa6f4c0b6ef18f9648e0f0",
+      "line": 101,
+      "signature": "theorem all_probes_posSemidef_iff_bounded_patterns_at_critical_width {n : ℕ} (hn : 0 < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w ≤ L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) (q : ℕ) (a : ℤ → ℂ) (ha : ∀ j, (q : ℤ) < |j| → a j = 0) (hconj : ∀ j, a (-j) = conj (a j)) : (∀ t : Fin n → ℝ, (gram u L q a t).PosSemidef) ↔ (∀ p : Fin n → ℤ, p ⟨0, hn⟩ = 0 → StrictMono p → (∀ i j : Fin n, j.val = i.val + 1 → p j - p i ≤ (q : ℤ) + 1) → (sectionMatrix a p).PosSemidef)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/MomentMinors/MultibandCriticalSupport.bounded_pattern_test_fails_above_spacing": {
+      "module": "D5/S3/Analytic/MomentMinors/MultibandCriticalSupport",
+      "name": "D5.S3.Analytic.MomentMinors.MultibandCriticalSupport.bounded_pattern_test_fails_above_spacing",
+      "kind": "theorem",
+      "statement_id": "sha256:7632dfdd367956d162c4e67b2332a4427d3f0e8f13aa6f4c0b6ef18f9648e0f0",
+      "line": 255,
+      "signature": "theorem bounded_pattern_test_fails_above_spacing {L w : ℝ} (hL : 0 < L) (hw : L < w) : ∃ (u : ℝ → ℂ) (a : ℤ → ℂ), MemLp u 2 volume ∧ 0 < normalization u ∧ (∀ᵐ x : ℝ, x ∉ Set.Icc 0 w → u x = 0) ∧ a 0 = 1 ∧ (∀ j, (1 : ℤ) < |j| → a j = 0) ∧ (∀ j, a (-j) = conj (a j)) ∧ (∀ p : Fin 2 → ℤ, p 0 = 0 → StrictMono p → (∀ i j : Fin 2, j.val = i.val + 1 → p j - p i ≤ (1 : ℤ) + 1) → (sectionMatrix a p).PosSemidef) ∧ ∃ t : Fin 2 → ℝ, ¬ (gram u L 1 a t).PosSemidef",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/MomentMinors/MultibandExactSine.exact_error_comparison": {
       "module": "D5/S3/Analytic/MomentMinors/MultibandExactSine",
       "name": "D5.S3.Analytic.MomentMinors.MultibandExactSine.exact_error_comparison",
@@ -2086,7 +2112,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCriticalPairing.finite_gap_series_critical_pairing",
       "kind": "theorem",
-      "statement_id": "sha256:3bdb367c7db263751a74e8b8c20d45b530c8ba2199d1708d3ab0f6897cf23c21",
+      "statement_id": "sha256:c394cd079881cc96c0a399bcfd65da8ac2f9a2e4fd8754688b99a57f1d58584f",
       "line": 659,
       "signature": "theorem finite_gap_series_critical_pairing (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) {b v : ℝ} (hb : 0 < b) (hcrit : b * v = 1) (d g : ℕ) {depthTail gapTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hgap : (List.ofFn fun i => (p i) ^ 2).Perm (List.replicate (g + 1) v ++ gapTail)) (hdt : ∀ r ∈ depthTail, 0 ≤ r ∧ r < b) (hgt : ∀ r ∈ gapTail, 0 ≤ r ∧ r < v) : let A",
       "axioms": [
