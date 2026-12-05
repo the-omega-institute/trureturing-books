@@ -810,31 +810,28 @@ $$
 
    先在输入圆盘上按共同分母取点，或直接在输出椭圆上取等分母网格，可能得到不同的制备秩频率。两种采样的分母条件与计数见[附录 J.7](appendix-j-s07-klein64-preparation-rank-sampling.md#sec-klein64-preparation-rank-sampling)。
 
-   固定有理保留系数 $r=1-\eta\in[0,1]$ 与深度 $n\ge1$。一个有理八阶矩阵可由有理半正定迹一输入得到，恰当它具有完整矩阵形式 $N=S(X,Z)\otimes I_4/4$，且有理坐标满足 $(X/r^n)^2+Z^2\le1$（$r>0$）或 $X=0,\ Z^2\le1$（$r=0$）。两种情形均含边界。[`two_sheet_reachability`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability)
+   固定物理保留系数 $r=1-\eta\in[0,1]\cap\mathbb{Q}$ 和整数 $n\ge1$。任意有理 $8\times8$ 矩阵 $N$ 能由某个有理、半正定、迹一输入在 $n$ 步后得到，当且仅当存在 $X,Z\in\mathbb{Q}$，使整个矩阵满足 $N=S(X,Z)\otimes I_4/4$，并且
 
-::: {.proposition #prop-ch39-klein64-output-plane-symmetries title="双叶输出平面的有理正交对称" status="written-proof" proof="pf-ch39-klein64-output-plane-symmetries" repository="https://gist.github.com/loning/66161d4f118d9eb3afbabf4c2c189c89/90d42e954a9d76ba4321a9fea3d2b104b91878c1" source="§39, equal-weight two-sheet channel" request="https://github.com/the-omega-institute/trureturing-requests/issues/1584"}
-对上述舍弃门标签的等权信道（MODEL），按叶分块，每叶沿用四元数坐标 $(1,i,j,k)$，输出平面的坐标列按 $(Z,X)$ 排列。两点的全矩阵纯度 $\operatorname{Tr}(N^2)$ 相等，当且仅当它们在 $O(8,\mathbb Q)$ 的共轭下同轨。保持整个仿射平面的正规化子 $\mathcal N$ 在坐标上的作用给出分裂正合列 $1\to O(4,\mathbb Q)\to\mathcal N\to O(2,\mathbb Q)\to1$，核由 $V\mapsto I_2\otimes V$ 嵌入。固定 $0<r^n<1$ 时，保持可达椭圆区域的作用恰为四种独立坐标变号。原生可逆门的 $576$ 个带符号矩阵只诱导恒等与 $(Z,X)\mapsto(-Z,X)$，其中 $288$ 个逐点固定平面。
-:::
+   $$
+   \begin{cases}
+   (X/r^n)^2+Z^2\le1, & 0<r\le1,\\
+   X=0,\quad Z^2\le1, & r=0.
+   \end{cases}
+   $$
 
-::: {.proof #pf-ch39-klein64-output-plane-symmetries}
-写 $B=\bigl(\begin{smallmatrix}Z&X\\X&-Z\end{smallmatrix}\bigr)$，则 $N=(I_8+B\otimes I_4)/8$，纯度为 $(1+Z^2+X^2)/8$。共轭固定中心并保持 Frobenius 范数，故平面作用为有理正交变换。核元素与 $B$ 的两个坐标基矩阵分别张量 $I_4$ 后所得的矩阵交换，先得分块对角，再得两块相等。令 $L=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$、$F=\operatorname{diag}(1,-1)$，并取 $K=L\otimes(L\oplus L)$、$P_\pm=(I_8\pm K)/2$。将有理旋转 $R$ 提升为 $P_++(R\otimes I_4)P_-$，将反射 $F$ 提升为 $F\otimes(F\oplus F)$。$R$ 与 $L$ 交换，因此旋转提升保持群乘法。因为 $B\otimes I_4$ 与 $K$ 反交换，旋转提升把 $B$ 送到 $RB$，即在坐标列上施 $R$。反射提升诱导 $F$，且平方为恒等、共轭旋转提升取逆，故两种提升定义一个群截面。
+   保留系数为正时，可达坐标是闭椭圆区域内的有理点，含椭圆边界上的有理点。完全退相干时，可达坐标是 $X=0$ 上闭线段的有理点，含两个端点 $Z=\pm1$。[`two_sheet_reachability`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability) [输出平面的对称性](#prop-ch39-klein64-output-plane-symmetries)给出保持该平面的有理正交变换。
 
-同一非零半径上的两个有理坐标列 $v,w$ 可用有理旋转连接，其余弦和正弦分别为 $v\cdot w/\|v\|^2$ 和 $\det(v,w)/\|v\|^2$。零半径只含中心。严格保留时，椭圆区域内离中心最远的点只有 $(\pm1,0)$，故保持椭圆的正交作用须保持两条坐标轴。四种变号都保持椭圆，也保持制备亏量 $1-Z^2-(X/r^n)^2$。
+   用有理秩一投影制备时，若 $r>0$，深度 $n$ 的输出要求 $1-(X/r^n)^2-Z^2$ 是三个有理数的平方和。若 $r=0$，则线段 $X=0$、$-1\le Z\le1$ 上的每个有理点均可达。见 [@prop-ch39-klein64-rational-pure-reachability]。当 $r>0$ 时，在输入开圆盘中取最小公分母恰为 $2^k$ 的点，逐点映到输出椭圆。在这些输出中，最小制备秩为二的比例随 $k$ 增大趋于 $1/3$，见 [@prop-ch39-klein64-preparation-rank-density]。
 
-令 $W$ 交换两叶，沿用上文由双侧门与 $J(q)=\bar q i$ 生成的带符号载荷群 $G$。双侧门保定向并在两叶施同一变换，穿喉的载荷反定向且伴随换叶，因此八维可逆门恰为 $W^{e(g)}\otimes g$，其中 $e(g)$ 是载荷行列式的符号位。这个嵌入保留 $G$ 的 $576$ 个矩阵，整体相反的矩阵诱导相同的共轭。载荷部分固定 $I_4$，所以两个行列式陪集分别给恒等与 $Z$ 变号，退相干收缩另由信道施加。完整纯度的轨道判据另有本地 Lean 内核核验。群截面、椭圆与原生门作用采用书面证明。[书面原文与本地核验记录](https://gist.github.com/loning/66161d4f118d9eb3afbabf4c2c189c89/90d42e954a9d76ba4321a9fea3d2b104b91878c1)
-:::
+   **把一拍接在这个信道后面。**（`MODEL` / 手工推导）$\mathcal P_n$ 只走信道，回路没有闭合；每步之后再施 $\Theta$，闭合在哪里要看门标签留不留。丢掉标签时，一拍之后的态恰是两叶上的一个 $2\times2$ 态与叶内完全混合的乘积，此后就是两个槽的一拍，只多一次换叶：$a\ne\tfrac12$ 时纯度趋于 $\tfrac14$，$\eta>0$ 时权重整个落到较重的一叶并逐拍换叶；$a=\tfrac12$ 时，若 $c\ne0$ 且 $\eta<\tfrac12$，留下带跨叶相干的闭合帧，跨叶块的迹收敛到 $\pm\sqrt{1-2\eta}/\bigl(2(1-\eta)\bigr)$，纯度趋于 $\tfrac18+\tfrac{1-2\eta}{8(1-\eta)^2}$，否则回到视界。例如 $\eta=\tfrac38$ 时，等幅同相的那个纯态的纯度不再趋于 $\tfrac18$，而是趋于 $\tfrac{41}{200}$。保留标签时，六十四个门把二十四胞的顶点互换，从单叶基向量出发的态始终是叶内平谱与一个顶点纯态的混合，只带一个极化参数；$1-\eta<2^{-3/2}$（$\eta>0.646\ldots$）时，权重在一叶的任何态几乎必然落到平谱的一叶，与丢掉标签的归宿相同，$2^{-3/2}<1-\eta<1$ 时这个极化几乎必然不收敛。[推导见附录 J.5](appendix-j-s05-klein64-two-sheet-beat.md)
 
-用有理秩一投影制备时，若 $r>0$，深度 $n$ 的输出要求 $1-(X/r^n)^2-Z^2$ 是三个有理数的平方和。若 $r=0$，则线段 $X=0$、$-1\le Z\le1$ 上的每个有理点均可达。见 [@prop-ch39-klein64-rational-pure-reachability]。当 $r>0$ 时，在输入开圆盘中取最小公分母恰为 $2^k$ 的点，逐点映到输出椭圆。在这些输出中，最小制备秩为二的比例随 $k$ 增大趋于 $1/3$，见 [@prop-ch39-klein64-preparation-rank-density]。
+   **一步纯度需要多少种门？**（手工推导）在 $64$ 个地址上取固定的概率分布，要求同一分布对每个有理实密度矩阵都给出上述 $\mathcal P_1$。令 $E$ 将输出 $\rho'$ 的每个四阶块 $X$ 替换为 $\operatorname{Tr}(X)I_4/4$。这是 Frobenius 内积下的正交投影。各块的迹经换叶、$J$ 和退相干后的值与选门无关，故 $E\rho'$ 就是均匀选门的输出。实际纯度比 $\mathcal P_1$ 恰好多出 $\|\rho'-E\rho'\|_F^2$。
 
-**把一拍接在这个信道后面。**（`MODEL` / 手工推导）$\mathcal P_n$ 只走信道，回路没有闭合；每步之后再施 $\Theta$，闭合在哪里要看门标签留不留。丢掉标签时，一拍之后的态恰是两叶上的一个 $2\times2$ 态与叶内完全混合的乘积，此后就是两个槽的一拍，只多一次换叶：$a\ne\tfrac12$ 时纯度趋于 $\tfrac14$，$\eta>0$ 时权重整个落到较重的一叶并逐拍换叶；$a=\tfrac12$ 时，若 $c\ne0$ 且 $\eta<\tfrac12$，留下带跨叶相干的闭合帧，跨叶块的迹收敛到 $\pm\sqrt{1-2\eta}/\bigl(2(1-\eta)\bigr)$，纯度趋于 $\tfrac18+\tfrac{1-2\eta}{8(1-\eta)^2}$，否则回到视界。例如 $\eta=\tfrac38$ 时，等幅同相的那个纯态的纯度不再趋于 $\tfrac18$，而是趋于 $\tfrac{41}{200}$。保留标签时，六十四个门把二十四胞的顶点互换，从单叶基向量出发的态始终是叶内平谱与一个顶点纯态的混合，只带一个极化参数；$1-\eta<2^{-3/2}$（$\eta>0.646\ldots$）时，权重在一叶的任何态几乎必然落到平谱的一叶，与丢掉标签的归宿相同，$2^{-3/2}<1-\eta<1$ 时这个极化几乎必然不收敛。[推导见附录 J.5](appendix-j-s05-klein64-two-sheet-beat.md)
+   当 $0\le\eta<1$ 时，$D_\eta$ 可逆，一步纯度处处相等当且仅当门平均在每个四阶块上都实现完全去极化。为检验任意有理矩阵 $X$，可在 $I_8/8$ 的跨叶块中放入 $\epsilon X$，在转置位置放入 $\epsilon X^\top$。取充分小的正有理数 $\epsilon$ 即得正定输入。完全去极化的归一化 Choi 矩阵是 $I_{16}/16$，每个门只贡献一个秩一投影，故至少需要 $16$ 个门。用 $u_x,u_y$ 表示三符号分别为 $x,y$ 的左右旋子。取 $(e_0,e_1,e_2,e_3)=(1,i,j,k)$。映射 $e_s\otimes e_t\mapsto\operatorname{vec}(q\mapsto e_s q\bar e_t)/2$ 的十六列按 Frobenius 内积正交归一。在这些坐标中，门的 Choi 向量为 $u_x\otimes u_y$。固定三符号乘积的四个旋子成正交基，因此固定左右各自的符号乘积，等概率抽取十六对，即达到下界。也可令 $\prod_i x_i=1$、$\prod_i y_i=x_1$，让右侧奇偶取决于左标签。这十六个张量仍成正交基。[附录 G 的单次调用与奇偶基](https://github.com/the-omega-institute/trureturing-books/blob/29cd2c14cb4349bbf82657b4cc4dc4f15f293a03/books/omega-unification/zh/appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-parity-hidden-in-one-query)
 
-**一步纯度需要多少种门？**（手工推导）在 $64$ 个地址上取固定的概率分布，要求同一分布对每个有理实密度矩阵都给出上述 $\mathcal P_1$。令 $E$ 将输出 $\rho'$ 的每个四阶块 $X$ 替换为 $\operatorname{Tr}(X)I_4/4$。这是 Frobenius 内积下的正交投影。各块的迹经换叶、$J$ 和退相干后的值与选门无关，故 $E\rho'$ 就是均匀选门的输出。实际纯度比 $\mathcal P_1$ 恰好多出 $\|\rho'-E\rho'\|_F^2$。
+   当 $0\le\eta<1$ 时，可直接检验一般权重。取每边七个函数 $1,x_i,x_ix_j$（$i<j$，右侧用 $y$），两两跨边相乘得到 $49$ 个函数。Choi 向量外积的对角元都是 $1/16$，非对角元恰好遍历其余 $48$ 个非常数乘积的 $1/16$ 倍。因此所求分布恰是使这 $48$ 个期望全部为零的概率分布。
 
-当 $0\le\eta<1$ 时，$D_\eta$ 可逆，一步纯度处处相等当且仅当门平均在每个四阶块上都实现完全去极化。为检验任意有理矩阵 $X$，可在 $I_8/8$ 的跨叶块中放入 $\epsilon X$，在转置位置放入 $\epsilon X^\top$。取充分小的正有理数 $\epsilon$ 即得正定输入。完全去极化的归一化 Choi 矩阵是 $I_{16}/16$，每个门只贡献一个秩一投影，故至少需要 $16$ 个门。用 $u_x,u_y$ 表示三符号分别为 $x,y$ 的左右旋子。取 $(e_0,e_1,e_2,e_3)=(1,i,j,k)$。映射 $e_s\otimes e_t\mapsto\operatorname{vec}(q\mapsto e_s q\bar e_t)/2$ 的十六列按 Frobenius 内积正交归一。在这些坐标中，门的 Choi 向量为 $u_x\otimes u_y$。固定三符号乘积的四个旋子成正交基，因此固定左右各自的符号乘积，等概率抽取十六对，即达到下界。也可令 $\prod_i x_i=1$、$\prod_i y_i=x_1$，让右侧奇偶取决于左标签。这十六个张量仍成正交基。[附录 G 的单次调用与奇偶基](https://github.com/the-omega-institute/trureturing-books/blob/29cd2c14cb4349bbf82657b4cc4dc4f15f293a03/books/omega-unification/zh/appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-parity-hidden-in-one-query)
-
-当 $0\le\eta<1$ 时，可直接检验一般权重。取每边七个函数 $1,x_i,x_ix_j$（$i<j$，右侧用 $y$），两两跨边相乘得到 $49$ 个函数。Choi 向量外积的对角元都是 $1/16$，非对角元恰好遍历其余 $48$ 个非常数乘积的 $1/16$ 倍。因此所求分布恰是使这 $48$ 个期望全部为零的概率分布。
-
-当 $\eta=1$ 时，只剩各叶的四个对角读数。取一个叶内输出坐标 $e$，令 $w=T_{u,v}^\top J^\top e$。该坐标对输入块 $X$ 的读数是 $\mathbb E[w^\top Xw]$。它对每个单叶输入都等于 $\operatorname{Tr}(X)/4$ 当且仅当 $\mathbb E[ww^\top]=I_4/4$。右边的秩为四，故至少需要四个门。固定 $u$，等概率抽取同一符号乘积的四个 $v$。对每个 $e$，四个向量 $w=\bar u(J^\top e)v$ 都是将这四个 $v$ 同时左乘一个单位四元数所得，仍成正交基。故同样的四个门就能复现全部对角读数。
+   当 $\eta=1$ 时，只剩各叶的四个对角读数。取一个叶内输出坐标 $e$，令 $w=T_{u,v}^\top J^\top e$。该坐标对输入块 $X$ 的读数是 $\mathbb E[w^\top Xw]$。它对每个单叶输入都等于 $\operatorname{Tr}(X)/4$ 当且仅当 $\mathbb E[ww^\top]=I_4/4$。右边的秩为四，故至少需要四个门。固定 $u$，等概率抽取同一符号乘积的四个 $v$。对每个 $e$，四个向量 $w=\bar u(J^\top e)v$ 都是将这四个 $v$ 同时左乘一个单位四元数所得，仍成正交基。故同样的四个门就能复现全部对角读数。
 
 3. **本源时间引力核 $\theta^*$ 与高阶注意力能量借用凭证**：至大无外的最顶层根注意力（$\partial\mathcal{S} = \emptyset$）无外部维度可借，施控者与受控态对角重合（[`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed)），锁定于零参数**自指不动点 $\theta^*$**（[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）并统摄跨 `[1:1:1]` 角槽的**能量借用凭证**复式账本：
 
@@ -846,6 +843,18 @@ $$
 
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="coupled-metric-horizon-and-theta-voucher-flow" height="540"}
 **耦合度规弯曲、视界 $\frac{1}{8}$ 无奇点回流与 $\theta^*$ 能量借用凭证实验卡（`coupled-metric-horizon-and-theta-voucher-flow`）。** 三维舞台联动开启外凸网格与克莱因喉道图层并施加子午剖切面，剖开展示内部鱼眼喉口、`[1:1:1]` 角插槽与 $\theta^*$ 本源核：拖动舞台琥珀色手柄在耦合参数 $(\eta = 1,\; \nu = 1/2,\; v = 1/4)$ 与穿喉税 $\tau_{\mathrm{tax}} = 1/8$ 下，同屏读出路径圆守恒 $(\dot{\tau}, R) = (3/5, 4/5)$（$3^2 + 4^2 = 5^2$）、视界纯度防火墙 $\mathcal{P}(1) = 1/8 = \varepsilon_{\mathrm{self}}$ 与饱和熵 $S_\Omega(1) = 7/8$，以及凭证冲减后子层熵 $S_{\mathrm{low}} = 7/8 - 1/4 = 5/8$、母层记账 $S_{\mathrm{up}} = 1/4 + 1/8 = 3/8$ 与净穿喉税 $\Delta S_{\mathrm{tot}} = +1/8 > 0$（蓝色 `LEAN ✓ · 无公理` 锚定 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 与 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)，绿色 `LEAN ✓` 锚定 [`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) 与 [`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）。
+:::
+
+::: {.proposition #prop-ch39-klein64-output-plane-symmetries title="双叶输出平面的有理正交对称" status="written-proof" proof="pf-ch39-klein64-output-plane-symmetries" repository="https://gist.github.com/loning/66161d4f118d9eb3afbabf4c2c189c89/90d42e954a9d76ba4321a9fea3d2b104b91878c1" source="§39, equal-weight two-sheet channel" request="https://github.com/the-omega-institute/trureturing-requests/issues/1584"}
+对上述舍弃门标签的等权信道（MODEL），按叶分块，每叶沿用四元数坐标 $(1,i,j,k)$，输出平面的坐标列按 $(Z,X)$ 排列。两个有理坐标点的全矩阵纯度 $\operatorname{Tr}(N^2)$ 相等，当且仅当它们在 $O(8,\mathbb Q)$ 的共轭下同轨。保持整个仿射平面的正规化子 $\mathcal N$ 在坐标上的作用给出分裂正合列 $1\to O(4,\mathbb Q)\to\mathcal N\to O(2,\mathbb Q)\to1$，核由 $V\mapsto I_2\otimes V$ 嵌入。固定 $0<r^n<1$ 时，保持可达椭圆区域的作用恰为四种独立坐标变号。原生可逆门的 $576$ 个带符号矩阵只诱导恒等与 $(Z,X)\mapsto(-Z,X)$，其中 $288$ 个逐点固定平面。
+:::
+
+::: {.proof #pf-ch39-klein64-output-plane-symmetries}
+写 $B=\bigl(\begin{smallmatrix}Z&X\\X&-Z\end{smallmatrix}\bigr)$，则 $N=(I_8+B\otimes I_4)/8$，纯度为 $(1+Z^2+X^2)/8$。共轭固定中心并保持 Frobenius 范数，故平面作用为有理正交变换。核元素与 $B$ 的两个坐标基矩阵分别张量 $I_4$ 后所得的矩阵交换，先得分块对角，再得两块相等。令 $L=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$、$F=\operatorname{diag}(1,-1)$，并取 $K=L\otimes(L\oplus L)$、$P_\pm=(I_8\pm K)/2$。将有理旋转 $R$ 提升为 $P_++(R\otimes I_4)P_-$，将反射 $F$ 提升为 $F\otimes(F\oplus F)$。$R$ 与 $L$ 交换，因此旋转提升保持群乘法。因为 $B\otimes I_4$ 与 $K$ 反交换，旋转提升把 $B$ 送到 $RB$，即在坐标列上施 $R$。反射提升诱导 $F$，且平方为恒等、共轭旋转提升取逆，故两种提升定义一个群截面。
+
+同一非零半径上的两个有理坐标列 $v,w$ 可用有理旋转连接，其余弦和正弦分别为 $v\cdot w/\|v\|^2$ 和 $\det(v,w)/\|v\|^2$。零半径只含中心。严格保留时，椭圆区域内离中心最远的点只有 $(\pm1,0)$，故保持椭圆的正交作用须保持两条坐标轴。四种变号都保持椭圆，也保持制备亏量 $1-Z^2-(X/r^n)^2$。
+
+令 $W$ 交换两叶，沿用上文由双侧门与 $J(q)=\bar q i$ 生成的带符号载荷群 $G$。双侧门保定向并在两叶施同一变换，穿喉的载荷反定向且伴随换叶，因此八维可逆门恰为 $W^{e(g)}\otimes g$，其中 $e(g)$ 是载荷行列式的符号位。这个嵌入保留 $G$ 的 $576$ 个矩阵，整体相反的矩阵诱导相同的共轭。载荷部分固定 $I_4$，所以两个行列式陪集分别给恒等与 $Z$ 变号，退相干收缩另由信道施加。完整纯度的轨道判据另有本地 Lean 内核核验。群截面、椭圆与原生门作用采用书面证明。[书面原文与本地核验记录](https://gist.github.com/loning/66161d4f118d9eb3afbabf4c2c189c89/90d42e954a9d76ba4321a9fea3d2b104b91878c1)
 :::
 
 固定双叶信道的保留因子后，制备方式决定哪些输出能够精确到达。这里的有理纯态是矩阵元素为有理数的秩一正交投影。它可以由非零有理向量生成，归一化后的单位振幅则可能含有根式。例如，两叶首坐标等幅同相时，投影的非零元素都是 $1/2$，单位向量的非零振幅是 $1/\sqrt{2}$。
