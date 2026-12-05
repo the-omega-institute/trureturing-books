@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "status": "active",
-  "target_branch": "main",
+  "target_branch": "validation/299-registered-book",
   "feature_prefix": "feature/",
   "integration_prefix": "integration/",
   "staleness": {
