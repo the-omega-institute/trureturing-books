@@ -396,3 +396,34 @@ The ellipse in the integer coordinates $(a,b)$ has semiaxes $(p/q)2^k$ and $2^k$
 :::
 
 The input preimage determines the minimum preparation rank of a given output point. The choice of sampling coordinates determines which points carry equal weight. For instance, at $r=1/2$ and $n=1$, an even $a$ paired with an odd $b$ on the output grid gains an extra factor of two in the coherence numerator when pulled back, so the valuation gap is at least two. If the common denominator is fixed in the input disk, the weights travel with the points and the limiting fraction remains $1/3$.
+
+### Output purity from two-coordinate preparations {#sec-klein64-two-coordinate-purity}
+
+At full retention $m=1$, the [payload criterion](#prop-ch39-klein64-payload-multiplicity) says that a rational pure preparation with two coordinates per sheet exists exactly when $1-X^2-Z^2$ is a rational square, including zero. Filling in $Y=\pm\sqrt{1-X^2-Z^2}$ gives two points on the unit sphere. Both project to the same output $(X,Z)$, and the two lifts coincide on the equator $Y=0$. Purity comes from the original eight-dimensional output $\rho=S(X,Z)\otimes I_4/4$.
+
+::: {.theorem #thm-ch39-klein64-two-coordinate-purity title="Limiting output purity for two-coordinate preparations" status="written-proof" proof="pf-ch39-klein64-two-coordinate-purity" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d" source="square-purity.md, Direction and purity under either height cutoff" request="https://github.com/the-omega-institute/trureturing-requests/issues/1595"}
+At full retention $m=1$, sample the distinct outputs admitting two-coordinate rational pure preparations uniformly at matrix-entry height $M\le H$, where $M$ is the least common denominator of the entries of $\rho$. With either boundary convention, the distribution of $(X,Z)$ converges weakly as $H\to\infty$ to the planar projection of normalized area on the unit sphere. The purity $P=\operatorname{tr}(\rho^2)=(1+X^2+Z^2)/8$ has limiting cumulative distribution
+$$
+\Pr(P\le u)=
+\begin{cases}
+0,& u<1/8,\\
+1-\sqrt{2-8u},&1/8\le u\le1/4,\\
+1,& u>1/4.
+\end{cases}
+$$
+The limiting mean is $5/24$ and the median is $7/32$.
+:::
+
+::: {.proof #pf-ch39-klein64-two-coordinate-purity}
+Parametrize the rational sphere by coprime Gaussian integer pairs $(\alpha,\beta)$. Each point has four representatives, related by multiplication by a common Gaussian unit. Set $S_0=|\alpha|^2+|\beta|^2$. Then
+$$
+(X+iY,Z)=\left(\frac{2\alpha\overline\beta}{S_0},\frac{|\alpha|^2-|\beta|^2}{S_0}\right).
+$$
+The [height parametrization](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-scaled-square-height-md) gives a cancellation factor $\delta$ equal to $2$ when both norms are odd and $1$ otherwise. The projection has common denominator $D=S_0/\delta$ because any prime dividing both projected numerators and the denominator also divides the third numerator by the sphere equation. The [matrix-height formula](#thm-ch39-klein64-matrix-entry-height) gives $M=cD$ with $c=4$ or $8$. Both $\delta$ and $c$ are fixed by the pair modulo $4$, so each admissible residue class has a four-ball cutoff $S_0\le\delta H/c$.
+
+Restrict each ball by direction, for example to points whose projection lands in a given rectangle. Scaling to radius one gives a fixed semialgebraic region. At radius $R$ its lattice count in the residue class has a volume main term and error $O(1+R^3)$. Gaussian ideal Möbius inversion imposes coprimality. Each common ideal is coprime to $4$, so dividing by a generator sends the pair to a fixed residue class, preserves its sphere direction, and reduces the radius to $R/\sqrt{N\mathfrak a}$, with $N\mathfrak a$ the ideal norm. There are $O(v)$ ideals of norm at most $v$, so the errors sum to $O(H^{3/2})$ and extending the main series costs $O(H)$. The main series has positive Euler product $\prod_{\mathfrak p\nmid 4}(1-(N\mathfrak p)^{-2})$. Its directional volume fraction is the same in every class, so normalization gives uniform directions in the four-ball. For a uniform direction, polar coordinates in the two complex factors make $|\alpha|^2/S_0$ uniform on $[0,1]$ and independent of the uniform phase difference. Thus $Z$ is uniform on $[-1,1]$ and independent of azimuth, which gives normalized sphere area. The equator has area zero, so its lifts have vanishing proportion. All other lifts project in pairs, giving the same projected limit when each output counts once.
+
+By sphere symmetry, $W=|Y|$ is uniform on $[0,1]$. Taking the trace of the square of the original matrix gives $P=(2-W^2)/8$, so on the support its CDF is $\Pr(W\ge\sqrt{2-8u})$. Integration gives the mean $(2-1/3)/8=5/24$, and $W=1/2$ gives the median $7/32$.
+
+[Written source and localized direction estimate](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-square-purity-md) · [Fixed enumeration receipt](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-direction-enumeration-txt)
+:::
