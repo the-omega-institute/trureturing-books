@@ -127,6 +127,28 @@ $$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
 最后，对假设的七槽解，可把二进中心槽与来自两个不同水平余类的各一槽留作最后三列。这三列独立。三个内积在七进处均非零，在二进处与中心的两项为偶数，另一项的赋值为 $-1$。于是 $C\ne0$，且内积绝对值不全相等。算术几何平均不等式严格给出 $S^3>27C^2$，故 $T$ 正定且谱简单。有理补全的有限性针对固定的四列，所有四列取值上的有理解存在性仍开放。[三列的二进独立性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427678370) · [七进非零性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428052020) · [切片证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428177265)
 :::
 
+现在让余列的单位代表取实数，只要求最后的地址概率有理。四锚不动时，可能出现多少张不同的表？
+
+::: {.proposition #prop-seven-slot-direction-table-count title="固定四锚的有理读数表数" status="written-proof" proof="pf-seven-slot-direction-table-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comment 7434929227" request="https://github.com/the-omega-institute/trureturing-requests/issues/1585"}
+在 $c=97/195$ 固定七个带标号的非平槽与其谱比例。四条锚线在一个正定有理三元度量中有有理代表。设任三锚独立，将四锚分成两对所得的三个交叉 Gram 子式均非零，按单位代表计算的余算子 $T$ 正定且有单谱，$C=\det(T-I)/2\ne0$。带标号的全有理表数只能为零、六、十二或可数无穷。若有一张，则其数目等于下列椭圆曲线的有理点数，其中 $S=\operatorname{tr}((T-I)^2)/2$。
+
+$$
+J:\quad Y^2=X^3+(SX+4C^2)^2 .
+$$
+
+正秩时，有理表在同一组锚的全部实表中稠密。六和十二均可在七槽内部每项概率为正的例子中达到。
+:::
+
+::: {.proof #pf-seven-slot-direction-table-count}
+余列的正交度量记为 $H$，令 $K=q-H$。第一条余线满足 $K=0$。在其 $H$-正交平面中，限制型的 $H$-迹为零，且限制型非零，否则 $K$ 的秩至多二，与 $C\ne0$ 矛盾。因此平面上恰有两条不同的实零线，相互正交。第一条线及其余两线的次序构成光滑的方向曲线 $W$，它是 $J$ 的倍二覆盖。[方向曲线及其 Jacobian](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430703096)
+
+若两个单位代表有相同的四个锚平方读数，它们的和与差分别垂直于两组锚，且和与差相互正交。一组含三个锚就确定了射影线；两组各含两个锚时，两个法向若正交则相应的交叉子式为零。故射影线唯一。有理读数给代数坐标，唯一的射影线在共轭下不变，因而有有理代表。反之，有理方向归一化后给出有理平方律。于是所求表与 $W(\mathbf Q)$ 一一对应。有一有理点即可用它作原点，把 $W$ 识别为 $J$。重排三条相互正交的余线给出六种不同的带标号表。秩零时有理挠群的阶因而被六整除，Mazur 的分类只留下六或十二。[有理挠群分类，定理 8](https://www.numdam.org/item/PMIHES_1977__47__33_0/)
+
+三循环在实椭圆曲线上按非零三挠点平移，因为保原点的实自同构只有正负恒等。一个换位共轭此平移为逆平移，故作 $P\mapsto s-P$，其中 $s$ 有理。它在实有序方向上没有不动点，所以 $s$ 在 $2J(\mathbf R)$ 之外。若秩为正，任一非挠有理点的偶倍生成的子群在实单位圆分量上稠密，平移 $s$ 达到另一分量。
+
+取 $v=(2,1,-1)^t$ 与中心线 $(1,1,1)^t$。另六列分别为 $v$ 和 $w$ 的三个循环坐标置换，各自归一化。当 $w=(-2,17,-1)^t/7$，依序将中心、$v$ 和 $v$ 的第一次循环置换留作余列，所得 $J$ 的极小模型系数为 $[1,0,0,-1196,15760]$。当 $w=(-2,7,1)^t/3$，将中心、$v$ 和 $w$ 的第一次循环置换留作余列，系数为 $[1,0,0,-4393456,-140558080]$。这里的置换是 $(x,y,z)\mapsto(z,x,y)$。两例的秩均为零，挠群分别为六阶循环群、六阶循环群与二阶群之积。第二例沿余算子的有理本征线作轴对称给出两组不同的无序补全，各自六种排序都有正读数。出处逐项核对紧性、锚子式、非零读数及秩的上下界。[尖锐性实例与复算](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7434929227)
+:::
+
 固定四列时，概率表可以在二次域上出现。若只固定其中三列，以及第四列到一个中心列的内积，第四列就可沿圆移动。对整个圆给出一个补全公式需要多大的函数域扩张？
 
 ::: {.proposition #prop-seven-slot-leaf-family title="第四列沿圆变化时的泛型补全" status="written-proof" proof="pf-seven-slot-leaf-family" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430782966, 7431090931, 7431192396, 7431682795 and 7432130374. Issue 7798, comments 7433186475, 7433664464, 7433756195, 7433833468 and 7434002689" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}

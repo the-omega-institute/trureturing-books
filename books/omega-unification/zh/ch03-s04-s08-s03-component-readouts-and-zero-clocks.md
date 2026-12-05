@@ -104,6 +104,44 @@ $$
 
 `ARGUED` 还能直接消去隐藏相位。记三个条件均值为 $A=sx$、$B=sT(x)$、$C=sT(T(x))$，两次使用倍角公式给出 $4A^2B-2B-C=s$。以 $4/7$ 的概率在增益 $(1,1,2)$ 上分别读三个条件独立、共用相位的比特，输出读数乘积。以 $2/7$ 或 $1/7$ 的概率分别选增益 $2$ 或 $4$，读一个比特并将符号反转。每次在观察相位前随机选定操作，因而对每个 $s,\theta$，输出的条件期望都是 $s/7$，答对概率都是 $4/7$。各次实验之间可以重抽零点。[判据与推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433492871)
 
+**方向标签要有多可靠，两个增益才分得清正负号？** 在上文的实余弦读数上再记录正交分量。设方向标签取值 $\pm1$，与相位独立，判对概率为 $(1+\beta)/2$。同一未知相位 $\theta$ 在增益 $k=1,2$ 上给出总体复均值 $s(\cos k\theta+i\beta\sin k\theta)$，其中 $s=\pm1$。每个均值允许落入同样大的欧氏误差圆盘。判别符号时，两个候选可以使用不同的隐藏相位。
+
+::: {.proposition #prop-ou-dyadic-orientation-margin title="带不完全方向标签的双增益抗噪半径" status="written-proof" proof="pf-ou-dyadic-orientation-margin" source="Issue #6142, comment 7434282552" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1578"}
+令 $b=\beta^2$，$0\le\beta\le1$，并令 $b_*=(9+\sqrt{33})/24$。用两个复读数误差模长的最大值作距离，正负符号像之间的半距为
+$$
+D(\beta)=
+\begin{cases}
+\beta(\sqrt{b+8}-\beta)/4,& b\le b_*,\\
+\sqrt{1+3b}/4,& b\ge b_*.
+\end{cases}
+$$
+误差半径严格小于 $D$ 时符号唯一。达到 $D$ 时，一对最近读数的逐坐标中点同时容许两种符号。
+:::
+
+::: {.proof #pf-ou-dyadic-orientation-margin}
+设两种符号的相位分别为 $\theta,\phi$，记 $x=|\cos((\theta-\phi)/2)|$，$y=|\cos((\theta+\phi)/2)|$。和角与差角可独立选取，所以 $(x,y)$ 遍历单位正方形。用和差化积公式，两个增益下的半距分别为 $x\sqrt{b+(1-b)y^2}$ 与 $|2x^2-1|\sqrt{b+(1-b)(2y^2-1)^2}$。求其最大值的最小值时，可将 $y^2>1/2$ 换为 $1-y^2$。设 $t=1-2y^2$，则 $0\le t\le1$。记 $a=(1+b-(1-b)t)/2$，$v=b+(1-b)t^2$。对 $b>0$，固定 $t$ 后存在唯一的最优 $x\in(0,1/\sqrt2)$，使递增的 $x\sqrt a$ 与递减的 $(1-2x^2)\sqrt v$ 相等。超过该区间后两个半距都递增。对 $r\ge0$、$a\ge2r^2$，代入 $x=r/\sqrt a$ 可知，此最优半距至少为 $r$ 当且仅当
+$$
+F=(a-2r^2)^2v-r^2a^2\ge0 .
+$$
+
+先取 $b\ge b_*$，$r^2=(1+3b)/16$，于是 $a\ge b\ge2r^2$。直接展开得
+$$
+64F=(1-b)(2t-1)^2\,\cdot\,
+\bigl[4(1-b)^2t^2-2(1-b)(1+3b)t+2b^2+3b-1\bigr].
+$$
+因 $b_*>3/7$，括号在 $[0,1]$ 上单调不增。它在 $t=1$ 处的值为 $12b^2-9b+1\ge0$。取 $x=y=1/2$ 即达到 $r$。
+
+对 $0<b<b_*$，取 $r=\beta(\sqrt{b+8}-\beta)/4$。这等价于 $b=2r^2/(1-r)$，故 $a\ge b\ge2r^2$，且 $0<r<(1+\sqrt{33})/16<3/7$。代入 $b$ 后，令 $K(t)=4(1-r)^3F/[(1-t)(1+r)(2r-1)]$。消去因子后它是三次多项式，其判别式为
+$$
+4r^2(8r^2-r-1)(32r^4+28r^3+3r+1)(r+1)^3(2r-1)^3(r-1)^7<0 .
+$$
+故 $K$ 只有一个实根，且该根为单根。两个端值 $K(0)=r^2(2r-1)(8r^3-7r^2+2r+1)$ 与 $K(1)=8r^3(4r^3-r^2+2r-1)$ 均为负。前者用到凹函数 $1+2r-7r^2$ 在 $[0,1/2]$ 两端均为正。后者用到括号内的函数严格递增，在 $3/7$ 时仍为 $-4/343$。所以 $K$ 在 $[0,1]$ 上为负，$F\ge0$。令 $y=0$、$x=(\sqrt{b+8}-\beta)/4$ 即取等。
+
+在分界点 $b=b_*$，两支所列的相位对都取等。对 $b=1$，任意 $y$ 配 $x=1/2$ 给出半距 $1/2$。对 $b=0$，两项同时为零恰在 $(x,y)=(0,1/\sqrt2)$ 或 $(1/\sqrt2,0)$，故零误差也容许双解。两种符号的像紧致，最近对一定存在，由三角不等式和最近对中点得到误差半径结论。
+:::
+
+当 $\beta=1/2$ 时，半径为 $(\sqrt{33}-1)/16\approx0.296535$。当 $\beta=4/5$ 时，最近相位对已换到第二支，半径为 $\sqrt{73}/20\approx0.427200$。[多项式恒等式、判别式与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434282552)
+
 <a id="mirror-quarter-bridge-mixture-two-times"></a>
 
 **只看末端分支，怎样估计三种制备各占多少？** `MODEL` 每次试验先用固定概率 $(w_0,w_1,w_2)$ 选择[三种制备](#mirror-quarter-native-zero-clock-three-returns)之一，依次为只测终点且保持纵标、中点投影且保持纵标、中点投影且重抽纵标。两种时长使用同一组概率，给定机制后的谱抽样及投影均沿用前节的标定。对半段时长 $t_q=\log(q)/3$，写 $f=F(\log q),g=F(\log(q^2))$，则三个纯制备的末端返回率分别为
@@ -120,6 +158,30 @@ $$
 `CERT` 固定第一行 $q=2$。完整宽度一谱在第二行取 $q=3$ 时有 $-0.00772<D<-0.00296$ 且 $54.24<K<150.04$。改取 $q=121=11^2$ 时，第二行三个纯返回率分别位于 $(0.47437,0.48007)$、$(0.59452,0.60031)$、$(0.48814,0.49382)$，且 $0.02074<D<0.02402$、$K<10.88$。两个设置下均独立抽取同一机制混合，前一个时长已足以让三个纯制备给出相异返回率，而第二个时长提供辨认三项比例所需的另一行。
 
 复算时，用前 10142 个正高度的 $3\cdot10^{-9}$ 区间计算 $F$ 的相应余弦分子，逐项加入前节的遗漏质量界。对每一行直接计算 $a_q=(4+12g-8f-8f^2)/27$、$b_q=(4+4g-8f^2)/27$ 和 $a_q-b_q=8(g-f)/27$，再做行列式及 $K$ 的区间运算。若只用此零表重新归一来标定 $(2,121)$ 的模板，其逆放大倍数小于 $9.765$。比较归一前缀和完整谱的六个纯返回率区间，各项误差小于 $0.00331$；非负混合的每个返回率因而也满足同一界。用这个前缀反演完整谱数据时，各权重误差至多为 $9.765(\delta+0.00331)$。前项来自返回率测量，后项是采用有限校准表的确定性预算。[零点表及全谱尾界](#mirror-quarter-native-zero-clock-three-returns)
+
+<a id="ou-klein64-spectral-visibility"></a>
+
+**对比度也未知时，要读多少个谐波才能辨认路径符号？** `MODEL` 在正整数增益上读取 [Klein64 参考位](#ou-klein64-shared-phase-recovery)。先取单一相位，让满对比度的正路径取 $\theta=\pi/4$，负路径取 $\theta=3\pi/4$。前三个均值同为 $(1/\sqrt2,0,-1/\sqrt2)$，第四个均值分别为 $-1$ 与 $+1$。一般地，记带符号可见度为 $u=s(1-\eta)\in[-1,1]$，其中 $s$ 为输运符号，$\eta$ 为相干损失比例。设各增益使用同一组至多 $m\ge1$ 个相位与同一组正权 $w_\ell$，权重之和为一。第 $k$ 个均值为 $y_k=u\sum_\ell w_\ell\cos(k\theta_\ell)$。零增益能直接读出 $u$，这里仅使用正增益。
+
+::: {.lemma #lem-ou-visibility-flat-floor title="接触点格拉姆矩阵的谱底重数" lean="D5/S3/Observer/Tomography/ToeplitzFlatFloorMultiplicity.toeplitz_flat_floor_multiplicity"}
+取 $M<N+1$ 个单位复接触点 $z_r$、正权 $a_r$ 和实数 $\omega$。以 $0\le j,k\le N$ 编号，元素为 $\omega\delta_{jk}+\sum_r a_r z_r^j\overline{z_r^k}$ 的矩阵等于 $\omega I$ 加上分析矩阵（元素为 $\sqrt{a_r}\,\overline{z_r^j}$）的伴随与自身的乘积。它的最小谱值为 $\omega$，对应特征空间的维数至少为 $N+1-M$。
+:::
+
+::: {.proof #pf-ou-visibility-flat-floor}
+分析矩阵 $C$ 将 $N+1$ 维输入映入 $M$ 维输出，其核的维数至少为 $N+1-M$。在核上，平移后的矩阵恰为数乘 $\omega$。任一方向上的二次型都至少为 $\omega$ 乘以该向量的模方，因为余项为 $\|Cx\|^2$。完整证明由 Lean 内核检查。
+:::
+
+::: {.proposition #prop-ou-klein64-spectral-visibility title="由连续谐波恢复带符号可见度" status="written-proof" proof="pf-ou-klein64-spectral-visibility" source="Issue #6142, comment 7433931778" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1573"}
+将对称矩阵 $A$ 的行列从 $0$ 编到 $4m$，令对角元为零，非对角元为 $y_{|i-j|}$。则 $u=-\operatorname{median}\lambda(A)$。若各均值的绝对误差至多为 $\epsilon\ge0$，所有估计方法中最小的最坏绝对误差为 $\min(4m\epsilon,1)$。只给前 $4m-1$ 个正增益时，正负两种单位可见度能产生完全相同的无噪声读数。
+:::
+
+::: {.proof #pf-ou-klein64-spectral-visibility}
+写 $G_{ij}=\sum_\ell w_\ell\cos((i-j)\theta_\ell)$。由余弦差角公式，每个相位贡献两个外积，分别由分量为 $\cos(j\theta_\ell)$ 与 $\sin(j\theta_\ell)$ 的向量给出。因此 $G$ 的秩至多为 $2m$，对角元全为一。由 $A=u(G-I)$，它的 $4m+1$ 个特征值中至少有 $2m+1$ 个等于 $-u$，对 $u=0$ 亦然。加入噪声后，扰动矩阵每行元素的绝对值之和至多为 $4m\epsilon$，其谱范数和中间特征值的位移均受此数控制。若 $4m\epsilon<1$，将恢复值截到 $[-1,1]$ 内。否则直接估计为零。
+
+为证明误差界可达，将除一以外的 $(4m+1)$ 次单位根分为两组，每组 $m$ 对共轭根，在本组内每对权重为 $1/m$。对所有 $1\le k\le4m$，两组根的 $k$ 次幂总和为 $-1$。每对根只取一次余弦，所以第一组取可见度 $+h$、第二组取 $-h$ 时，前者减后者的每个读数都等于 $-h/(2m)$。取 $h=\min(4m\epsilon,1)$，两组读数的中点与两者均相容，任何估计在其中一组上的绝对误差至少为 $h$。考察无噪声情形时，改用 $z^{4m}=-1$ 的全部 $4m$ 个根，依旧分组。对 $1\le k<4m$，它们的幂和为零，故两种相反符号给出相同的读数。
+:::
+
+`ARGUED` 若已知 $|u|\ge v_0>0$ 且 $v_0\le1$，保证辨清符号的精确条件为 $\epsilon<v_0/(4m)$。取等号时，令 $h=v_0$ 即得上述中点歧义。在本书引入的经典 RH 下，固定 $t\ne0$，由兰道公式，到高度 $H$ 为止，正零点纵坐标的每个固定非零谐波之和为 $O_{k,t}(H)$。零点数的量级为 $\Theta(H\log H)$，因此韦尔判据给出相位 $\gamma t$ 模 $2\pi$ 的稠密性。若实验允许从这些相位中选取原子并指定权重，即可任意逼近上述极端配置。对权重已定的无穷[零点谱格拉姆矩阵](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram)，还须控制秩或谱尾。此处测得输运相对于参考位的符号。要比较两条路径的固有时，还需独立的时钟读数。 [@thm-ou-ch03-imported-rh]
 
 **完整零点钟能保住相对传播的符号吗？** `MODEL` 沿用
 [共用相位的 Klein64 参考比特](#thm-ou-klein64-shared-phase-recovery)。
@@ -291,6 +353,32 @@ $$
 因此固定总时长和同一观测频率后，只改变跨段复用同一纵标的次数便能产生三种极限。
 
 对于 $k\to\infty$，取 $L=n/\sqrt k$。把纵标写为 $Ly$ 时，单块核为 $1-\lambda(3sy/\sqrt k)^k$。它局部一致趋于 $1-e^{-3s^2y^2}$，且受 $\min(2,3s^2y^2)$ 控制。用前节的缩放计数及尾界，得 $1-\theta_{n,k}\sim C_s\log(L)/L$。这是趋零量，取 $n/k$ 次幂后的指数主项为 $-C_s\log(n/\sqrt k)/\sqrt k$。在临界尺度上 $\log(n/\sqrt k)\sim\log n$。若 $k=K$ 固定，令 $S_K$ 为 $K$ 个独立均匀取值于 $\{-1,0,1\}$ 的整数之和，$\lambda(x)^K=\mathbb E\cos(x S_K)$。代入中心余弦核的短时式，得 $1-\theta_{n,K}\sim3|s|\mathbb E|S_K|\log n/(2Zn)$。因 $\mathbb E|S_K|>0$，有界块长也给出第一种极限。
+
+<a id="ou-clock-sharing-separable"></a>
+
+**时钟之间的成对关系相同，分处两间实验室的观察者还能读出什么？** `MODEL` 在 [Klein64 参考位实验](#ou-klein64-shared-phase-recovery)中，比较等先验的两种制备。制备 I 以 $1/3$ 的概率让三个位共用一个时钟，其余试验中三次独立抽样。制备 II 每次等概率选一对共用，余下一位独立抽样。任意指定的一对在两种制备下都以 $1/3$ 的概率共用。每次试验另抽一个独立公平的路线符号 $s=\pm1$ 并隐藏。对可见度 $0<v\le1$，各位在给定符号和纵坐标后独立制备，其密度矩阵的对角元均为 $1/2$，右上元为 $sv e^{-it\Gamma}/2$。各独立抽样使用同一个对称谱律。增加第四位时，让它复用第三位的纵坐标，并独立制备其量子态。
+
+::: {.proposition #prop-ou-clock-sharing-separable title="隐藏路线符号后辨别时钟共用的最优正确率" status="written-proof" proof="pf-ou-clock-sharing-separable" source="Issue #6142, comment 7434628734" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
+只用原三个位，最优正确率为 $1/2$。令 $F(t)=\mathbb E\cos(t\Gamma)$，以 $c,e,f,g$ 依次表示 $F(t),F(2t),F(3t),F(4t)$，并置
+$$
+ A=(1-e)(1+e-2c^2),\qquad B=c(2ce-c-f),\qquad C=g-e^2-2cf+2c^2e .
+$$
+四位联合测量的最优正确率为 $1/2+v^4G/96$，其中 $G=|A|+2|B|+|C|$。将四个位任意分给两个非空实验室，允许室内联合测量、室间经典通信，即可达到此值。若测量的每个效应都在四个位上完全可分，最优正确率为 $1/2+v^4 L/96$，其中
+$$
+ L=\max_{-1\le r\le1}\left(\sqrt{A^2+B^2+2ABr}+\sqrt{B^2+C^2+2BCr}\right).
+$$
+选定四个赤道轴逐位测量即可达到 $L$ 对应的正确率。两种最优值相等当且仅当 $B=0$ 或 $AC\ge0$。
+:::
+
+::: {.proof #pf-ou-clock-sharing-separable}
+公平符号平均消去计算基中所有奇汉明距离的矩阵元。距离为零或二时，矩阵元至多涉及两个抽样，其联合律在两种制备下相同。因此原三位的平均态相同。四位之差 $\Delta=\rho_{\rm I}-\rho_{\rm II}$ 仅在互补二进制字之间可能非零。第三、四位指数符号相反时，它们的相位抵消。对余下四对选择使最后两项指数符号均为负的方向。前两项依次取 $++,+-,-+,--$ 时，矩阵元为 $v^4(A,B,B,C)/48$。例如 $++$ 时全共用的相位因子为一，仅共用一对的三项之和为 $e^2+2c^2$，全重抽项为 $c^2e$。每个互补字对形成一个二阶块，两个特征值为该矩阵元及其相反数。等先验正确率 $1/2+\|\Delta\|_1/4$ 遂给出联合上界。
+
+两间实验室可先各自投影到本地字与其补字张成的平面。这保留了所有相关相干项。交换平面编号后，两个逻辑位至多剩下两对互补相干项。其符号分别由两个赤道测量角的和与差匹配。两角可独立选取以实现所需的和与差，然后比较两位结果的乘积，即可在每块达到最优正确率。
+
+现在将完全可分测量的所有效应细分为带正权的秩一乘积效应。单位乘积向量在各互补字对上的振幅乘积具有同一模长，至多为 $1/16$，各单比特取赤道态时可达。四个非零项的相位给出一个可调的整体相位与两个单位复数 $x,y$，相对系数为 $1,x,y,xy$。所有细分效应的迹之和为 $16$，故总变差的相应上界由 $\max_{|x|=|y|=1}|A+B(x+y)+Cxy|$ 给出。具体地，每个单位乘积向量上的 $|\langle\Delta\rangle|$ 至多为该最大值的 $2v^4/(16\cdot48)$ 倍。选择取到最大值的赤道乘积基时，翻转任一读数仅改变总符号，各项均可达界。先对 $y$ 求最大值得 $|A+Bx|+|B+Cx|$，令 $r=\Re x$ 即得 $L$。当 $B\ne0$ 且 $AC<0$ 时，两项取到各自上限所需的 $r$ 互为相反数，其余情形可同时取到。
+:::
+
+`CERT` 对本书经典 RH 输入的全体带符号零点，按 $1/(1+\gamma^2)$ 赋权并归一化。取 $t=\log3$ 得 $A>0,B<0,C>0$，逐位读数达到联合最优值。取 $t=\log5$ 得 $A>0.5711,-B>0.1289,-C>0.1632$。记 $a=|A|, b=|B|, d=|C|$。将两项三角不等式的差分别有理化，在 $AC<0$ 时得 $G-L\ge2\min(ab/(a+b),bd/(b+d))$（此处 $a,b,d>0$）。因此此时两室联合与逐位可分测量的最优正确率之差超过 $0.0015v^4$。计算以区间包住前 $10142$ 对纵坐标，用归一化总质量控制全部遗漏项。这里辨别的是时钟共用方式，比较两条路线的固有时还需独立读数。 [@thm-ou-ch03-imported-rh] [全谱复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434628734)
 
 <a id="mirror-quarter-zero-clock-height-scale"></a>
 
