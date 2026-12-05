@@ -541,6 +541,27 @@ $$
 若总叶数 $D$ 已给定，就在上面的单值群表中只保留最小叶数整除 $D$ 且类数至少为 $k$ 的行，再取其中最小曲率代价。没有这样的行时，该叶数无法分辨所需类数。必要性来自陪集覆盖的因子分解，充分性来自[覆盖塔推论](#cor-klein64-cover-towers)。例如要区分十三类，四叶时最少需要 $8\pi$，六叶时只需 $20\pi/3$，五叶时无法实现。
 :::
 
+::: {.theorem #thm-klein64-rank-leakage title="六叶与十二叶覆盖上低秩态的最小禁类质量" status="written-proof" proof="pf-klein64-rank-leakage" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7440183380" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+使用正交地址基。每条无序非对角边的质量包括端点的两种次序。取两侧相对的双地址组 $A,B$ 和另一对 $C,D$。六叶非传递四元群同时交换 $A,B$ 的两个成员，并可独立交换 $C,D$ 的两个成员。要求 $B,C$ 各自的内部边、$A$–$B$ 与 $C$–$D$ 的匹配类以及 $A$–$D$ 类各有至少 $t$ 的质量。把两组错配及所有 $A$–$C,B$–$C,B$–$D$ 类的质量之和记为 $\varepsilon$。
+
+在十二叶双换位覆盖上，四个双组同步互换。要求 $B,C,D$ 各自的内部边及各组与 $A$ 的匹配类分别至少为 $t$。此时 $\varepsilon$ 是它们与 $A$ 的错配质量以及 $B,C,D$ 中各组之间的质量之和。给定上述信号下限，两种覆盖的结果如下。最后一列是从独立的类标签检验 $\varepsilon=0$ 对表中低秩备择时的最优观测次数，两个假设的误判概率均至多为 $0<\xi\le1/4$。
+
+| 覆盖 | 备择秩上界 | 最小 $\varepsilon$，$t\downarrow0$ | 所需独立观测次数 |
+|---|---:|---|---|
+| 六叶 | $4$ | $\Theta(t^5)$ | $\Theta(t^{-5}\log(1/\xi))$ |
+| 十二叶 | $5$ | $\Theta(t^4)$ | $\Theta(t^{-4}\log(1/\xi))$ |
+:::
+
+::: {.proof #pf-klein64-rank-leakage}
+将 $G=\rho/\|\rho\|_F$ 写成列的 Gram 矩阵，所有列范数至多为一。令 $q=\sqrt{t/8}$、$h=\sqrt{\varepsilon}$。正类中至少有一个内积的模达到 $q$，禁类中各项至多为 $h$。若 $h\le q^2/2$，$B$ 的两列范数均至少为 $q$。选一个模至少为 $q$ 的匹配内积，匹配列在另一列方向的投影至多贡献 $h/q$，所以其垂直分量的范数至少为 $q/2$。两奇异值之积至少为 $q^2/2$，故最小奇异值至少为 $q^2/3$。对 $C$ 也成立。
+
+六叶情形在四维内记 $P_B,P_C$ 为两组列张成平面的投影。由 $\|B^*C\|\le2h$ 得 $\|P_BP_C\|\le18h/q^4$。同理对任意 $a\in A,d\in D$ 的列有 $\|P_Ca\|,\|P_Bd\|\le5h/q^2$。两平面均为二维，主角公式给出 $\|I-P_B-P_C\|=\|P_BP_C\|$。因此正的 $A$–$D$ 内积须满足 $q\le28h/q^4$，推出五次下界。十二叶情形中 $B,C,D$ 的六列 Gram 主子矩阵与三个对角块的直和相差至多 $h$（Frobenius 范数），每块最小特征值至少为 $q^4/9$。若总秩至多五，必有 $h\ge q^4/9$。两种情形下，$h>q^2/2$ 已满足所需下界。
+
+六叶上界取四个单位向量 $e_0,f_0,e_1,f_1$，相互之间只有 $\langle e_1,f_1\rangle=s$ 非零。令 $B=(e_0,s e_0+s^2 e_1)$、$C=(f_0,s f_0+s^2 f_1)$。取 $a_0=s(1-s^2)e_0-e_1+s f_1$、$d_0=s(1-s^2)f_0-f_1+s e_1$，另两列为零。所需内积均为 $s$ 的同阶量，唯一非零禁边内积为 $s^5$。十二叶取正交基 $e_1,e_2,e_3,f$，三组分别取 $(e_j,\sqrt{s}\,e_j+s f)$，$A$ 的两列取 $\sqrt{s}\sum_j e_j-f$ 与零。所需内积为 $\sqrt{s}$，三个弱列两两内积为 $s^2$。两构造的 Gram 范数在零附近均有正下界，分别选 $s$ 为 $\sqrt{t}$ 与 $t$ 的适当常数倍。
+
+遇到一次禁类即拒绝零泄漏，给出观测次数上界。为匹配下界，对构造中的每条禁边 $(i,j)$，令其正内积为 $w$，向地址 Gram 矩阵加正矩阵 $w(e_i-e_j)(e_i-e_j)^*$。该禁边归零，所需正内积保持原值，预留常数余量可使归一化后的质量均达到 $t$。归一化后两组完整概率的逐项平方根相距 $O(w)$，且零泄漏态与低秩态的概率比在后者的支撑上一致有界，因为对角改变量至多为 $2w$，而原对应对角为六叶的 $\Theta(s^2)$、十二叶的 $\Theta(s)$。由平方差分解，单次相对熵至多为 $O(w^2)$，合并标签后此上界仍成立。独立样本的相对熵相加，二元检验给出表中的下界。 [六叶证明及样本数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7440183380) · [十二叶谱界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7440168451)
+:::
+
 ::: {.theorem #thm-klein64-even-address-commutant title="一个地址寄存器上的偶置换与全置换" lean="D5/S3/Geometry/UnitQuaternions/AlternatingAddressCommutant.alternating_commutes_iff"}
 以同一方式重标两份四角坐标。八个地址上的有理矩阵与每个偶置换的输运矩阵交换，当且仅当它与全部四角置换的输运矩阵交换。
 :::
