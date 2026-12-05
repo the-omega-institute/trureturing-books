@@ -470,6 +470,16 @@ $$
 
 证明中，深度余项和指数平均得到的间距余项都沿用倒数乘积的递推。把率列表除以最大率后，每增加一个单位率，余项就是前一列表余项的部分和再加一个与阶数无关的修正。用二项式权重归一化，得到逐点极限和对所有阶数成立的上界。因 $bv=1$，两侧的幂次因子在乘积中留下 $b^L$。积分的归一化被积函数由常数倍的 $(1+u^2)^{-1}$ 支配，极限留下核 $bu^2/(1+bu^2)^2$。该核在正半轴的积分乘以 $4/\pi$ 等于 $b^{-1/2}$。结论取固定深度和固定有限间距向量，仅配对数趋于无穷。[临界半径的配对极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing.finite_gap_series_critical_pairing)
 
+**深度余项的有限阶误差。** 对任意固定的有限率列表 $D$，设最大率 $b>0$ 出现 $d+1$ 次，余下固定列表 $T$ 的每项都在 $[0,b)$。令 $H=\prod_{t\in T}(1-t/b)^{-1}$，并用 $P(D,j,s)$ 表示由倒数乘积递推定义的 $j$ 阶正余项。存在只依赖固定率及其重数的 $C_D\ge0$，使下式对所有整数 $j\ge0$ 和实谱参数 $s\ge0$ 成立。
+
+$$
+0\le H-(1+bs)\frac{P(D,j,s)}{b^j\binom{j+d}{d}}\le\frac{C_D}{j+1}.
+$$
+
+当 $d=0$ 时，中间的差还至多为 $A\rho^j$，其中 $A\ge0$、$0<\rho<1$。这些常数只依赖固定率及其重数，允许空尾、重复的次临界率，以及列表的任意排列。
+
+把最大率缩放为一。只有一个单位率时，零谱参数处的尾部系数可以用一个公比严格小于一的几何级数控制。再加入单位率时，把前一重数下各阶的差按二项式权重累加到第 $j$ 阶，并计入介于零和一之间的零阶修正。最后除以本重数的二项式权重，得到对全谱参数一致的逆线性界。这个估计控制配对积分中的深度因子。 [深度余项的一致误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformDepthDeficit.normalizedRemainder_uniform_deficit)
+
 **随截断阶数移动的半径。** 用 $A_k(a,p)$ 标明余项的深度和间距参数。固定 $a>0$，把所有间距同时乘以 $c>0$。对每个 $k\ge 0$，有
 
 $$
@@ -528,6 +538,74 @@ $$
 e^{x_1\alpha+x_2\beta+x_3\gamma-x_4\lambda}\,dx_1\,dx_2\,dx_3 .
 $$
 第四条率满足 $r_k-e^{-\lambda/k}=o(1/k)$。两条率都在 $[0,1]$ 内，所以 $j\le k$ 时，它们的 $j$ 次幂之差的绝对值至多为 $k|r_k-e^{-\lambda/k}|$，可在整个格点和中统一控制替换误差。四个非负计数之和为 $k$，对应三维格点。坐标体积 $1/6$ 给出归一化因子 $6$。深度配对多贡献一个 $b$，而四重并列将系数分母中的 $2!$ 改为 $3!$。此结论允许指数重合，也允许任意下标处 $r_k=1$。特别地，若恒有 $r_k=1$ 且原三个指数均为零，极限为 $b C_{\mathrm{tie}}/3$。 [第四个间距处于逆截断阶尺度的临界极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit)
+
+**两个极限系数的衔接。** 保持原三个指数固定，记 $T_3(\eta)$ 为指数 $(\alpha,\beta,\eta)$ 的三角形概率平均，$T_4(\delta)$ 为指数 $(\alpha,\beta,\gamma,\delta)$ 的四面体概率平均。沿四面体的第三个坐标从 $0$ 积到 $1-x_1-x_2$，得到
+
+$$
+\frac{\gamma-\delta}{3}\,T_4(\delta)=T_3(\gamma)-T_3(\delta).
+$$
+
+沿该区间对指数函数求导产生因子 $\gamma-\delta$，两端分别给出两个三角形积分的被积函数。这个等式也适用于 $\delta=\gamma$。它是 Genocchi–Hermite 单纯形公式下指数函数的差商递推。 [Carl de Boor，*Divided Differences*（2005），式 (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
+
+令 $\delta=-\lambda$，由于边界 $x_1+x_2=1$ 的面积为零，支配收敛给出 $T_3(-\lambda)\to0$。再用 $\lambda/(\lambda+\gamma)\to1$，得 $\lambda T_4(-\lambda)/3\to T_3(\gamma)$。 [单纯形平均的端点极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit)
+
+**手工推导。** 把有限尺度的质量归一化 $A_k^+/k^{d+3}$ 乘以 $k(1-r_k)$，就得到发散尺度的归一化 $(1-r_k)A_k^+/k^{d+2}$。对每个固定的 $\lambda$，其系数为 $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$，随 $\lambda$ 趋于无穷而趋于 $bC_{\mathrm{tie}}T_3(\gamma)$。这里先对每个固定的 $\lambda$ 取截断阶极限，再令 $\lambda$ 趋于无穷。
+
+**对截断阶一致的格点误差。** 固定三个面指数 $\alpha,\beta,\gamma$。对整数 $k\ge1$ 和 $0\le r\le1$，令 $\lambda=k(1-r)$，并记
+
+$$
+H_k(r)=\frac1{k^3}\sum_{n_1+n_2+n_3+n_4=k}
+r^{n_4}\exp\!\left(\frac{\alpha n_1+\beta n_2+\gamma n_3}{k}\right),
+$$
+
+其中各计数是非负整数，约定 $0^0=1$。沿用上文的四面体概率平均 $T_4$，存在仅依赖三个固定指数的常数 $C\ge0$，使得
+
+$$
+(1+\lambda)\left|H_k(r)-\frac{T_4(-\lambda)}6\right|\le\frac Ck
+$$
+
+对所有上述 $k$ 和 $r$ 成立。 [第四间距的一致格点误差](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap.fourthGap_uniform_lattice_error)
+
+令 $z=(e^{\alpha/k},e^{\beta/k},e^{\gamma/k},r)$，并在四面体上记 $Z=\sum_i z_i x_i$。四个独立的速率一指数变量的加权和，其 $k$ 阶矩等于未归一化格点和乘 $k!$。把伽马径向变量与均匀单纯形分离后，同一个矩等于 $(k+3)!\int_T Z^k\,dx$。这给出原格点和的仿射幂积分表示，也允许权重重合及 $r=0$。 [Carl de Boor，*Divided Differences*（2005），式 (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
+
+作点态比较时，令 $t=\lambda x_4$、$u=Z-1$。第四个权重对 $u$ 的贡献恰为 $-t/k$。幂差界保留较大底数的衰减，对充分大的 $k$ 给出常数乘 $e^{-t/2}/k$ 的误差。端点估计把积分控制在 $1/(1+\lambda)$ 尺度，阶乘前因子也只增加同阶误差。这个格点界用于深度积分前的零谱参数处。
+
+**任意非负谱参数下的比较。** 令 $R_k(r,s)$ 为四个率 $r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k}$ 在谱参数 $s\ge0$ 处的 $k$ 阶正余项，于是 $R_k(r,0)/k^3=H_k(r)$。存在仅依赖三个面指数的常数 $C\ge0$，使得
+
+$$
+(1+\lambda)\left|
+(1+s)\frac{R_k(r,s)}{k^3}-\frac{T_4(-\lambda)}6
+\right|\le\frac Ck
+$$
+
+对所有 $k\ge1$、$r\in[0,1]$ 及 $s\ge0$ 都成立。 [对谱参数一致的误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error)
+
+取 $x=e^{\alpha/k}$，记 $U(n,s)$ 为删去 $x$ 后余下三个率的余项。由递推得到 $(1+sx)R_k(r,s)=R_k(r,0)-sU(k+1,s)$，并有 $0\le sU(k+1,s)\le U(k,0)$。三个率中仍含 $r$，其幂的有限几何和乘 $1+\lambda$ 后至多为 $3k$，所以加权后的三率修正项至多为常数乘 $k^2$。比值 $(1+s)/(1+sx)$ 有界，并且它与一的差在全部 $s$ 上统一受常数乘 $1/k$ 控制。结合零谱参数处的估计便得所述不等式。还原谱参数处的归一化余项时，误差保留一个因子 $1/(1+s)$。这一步只涉及四个率，后续还需接入固定尾部并完成深度积分。
+
+**固定尾部与阶数平移。** 四个变化率都保留原截断阶 $k$，记 $B_k=(r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k})$。取任意固定的有限列表 $L$，每个率均在 $[0,1)$，并记 $H_L=\prod_{t\in L}(1-t)^{-1}$。以 $P(D,n,s)$ 表示列表 $D$ 在谱参数 $s$ 处的 $n$ 阶正余项。存在只依赖 $L,\alpha,\beta,\gamma$ 的 $C\ge0$，使
+
+$$
+(1+\lambda)\left|
+(1+s)\frac{P(L\mathbin{+\!\!+}B_k,k-i,s)}{k^3}
+-\frac{H_LT_4(-\lambda)}{6}
+\right|\le\frac{C(1+i)}k
+$$
+
+对满足 $k\ge1$、$0\le i\le k$ 的所有自然数 $k,i$，以及所有 $r\in[0,1]$ 和 $s\ge0$，该界都成立。这里 $L\mathbin{+\!\!+}B_k$ 是拼接列表。余项取 $k-i$ 阶，四个变化率仍以 $k$ 为截断阶。
+
+递推给出相邻阶差的上界，量级为 $k^2/[(1+\lambda)(1+s)]$。三率项保留几何率 $r$，四率项乘上量级为 $1/k$ 的偏移 $|e^{\alpha/k}-1|$。把相邻阶差累加即得到误差中与 $i$ 成正比的一项。每添加一个固定尾率 $t$，递推系数为 $t$，比较值乘上 $1/(1-t)$。零阶倒数乘积提供初值，归纳保留关于阶数平移的仿射误差界。这一估计允许重复尾率、空列表和 $i=k$，控制深度积分前的间距因子。 [带固定尾部的一致估计](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error)
+
+**临界半径上的有限截断质量。** 对每个整数 $k\ge1$ 和 $r\in[0,1]$，记 $A_k^+(r)$ 为四个变化平方间距取 $v e^{\alpha/k}$、$v e^{\beta/k}$、$v e^{\gamma/k}$ 和 $vr$ 时的质量。令 $\lambda=k(1-r)$、$n=N+3$。固定自然数 $m,N,d$ 和深度参数 $a>0$。深度率列表由两个单位率和 $m$ 个 $a^{-1}$ 组成，最大率 $b$ 出现 $d+1$ 次。间距尺度 $v$ 满足临界关系 $bv=1$，其余 $N$ 个固定间距满足 $q_j^2<v$。取前述深度乘积 $P_D$ 和固定间距乘积 $P_G=\prod_j(1-q_j^2/v)^{-1}$。存在只依赖这些固定数据和三个面指数的 $C\ge0$，使
+
+$$
+\left|
+\frac{A_k^+(r)}{k^3\binom{n+k+1+d}{d}} -
+\frac{b^{n+1}P_D P_G}{6a^m\sqrt b}\,T_4(-\lambda)
+\right|
+\le\frac{C}{k(1+\lambda)}.
+$$
+
+两个估计用深度积分中的同一个 $u>0$。深度侧的谱参数为 $u^2$，将间距率除以 $v$ 后，间距侧的谱参数为 $v/u^2$。提取各自的谱分母后，用有界的深度因子乘间距误差，再用加权的间距比较值乘深度误差。深度余项取 $n+k+1$ 阶，它的一致误差受常数乘 $1/k$ 控制。临界关系 $bv=1$ 消去依赖截断阶的率幂，共同核在正半轴的积分乘以 $4/\pi$ 等于 $1/\sqrt b$。不等式包含 $r=0$ 和 $r=1$。固定尾部乘积保留重数，空列表的乘积为一。 [积分质量的一致误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformCriticalGapMass.critical_mass_uniform_bound)
 
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
@@ -764,3 +842,5 @@ $$
 固定任一内点 $s$，令 $t=(2^q-1)(s-1)$ 和 $\tau=\min(t,1-t)/2$。对每个整数 $n\ge2$，取前面的奇偶反例，记它们归一化的一阶矩为 $u=(2^q-1)(s_n-1)\in[0,1]$。保留各反例的比例 $\tau$，剩下的质量来自共同的两点分布，其归一化一阶矩为 $(t-\tau u)/(1-\tau)$。该值在 $[0,1]$ 内，因此混合恰好达到 $s$，两组权重均支撑于 $m\le2n$，且各自的 $q$ 阶矩至多为 $2-(1-t)/2-\tau/(2n)^q$。共同部分在两组权重之差中消去，一阶矩加权距离恰为 $3n\tau/(2n)^q$，整条曲线的差至多为 $2\pi\tau/((2n)^q8^{n-1})$。[固定一阶矩的反例](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.fixed_mean_coefficient_instability)
 
 由于 $\tau$ 对固定的 $q,s$ 为正常数，上下界在每个内点仍给出 $(\log(1/\delta))^{1-q}$ 阶。两个端点各只有一组权重，因而对应类内的逆模为零。这个结论适用于抽象概率权重。实际零点能否实现相应的反例权重仍是开放问题。
+
+[^nyman-de-boor-2005]: Carl de Boor，*Divided Differences*，*Surveys in Approximation Theory* 1（2005），46–69 页。[arXiv:math/0502036v1](https://arxiv.org/abs/math/0502036v1)。

@@ -2,9 +2,11 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path, PurePosixPath
 import subprocess
 import sys
+import tempfile
 
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
@@ -13,8 +15,8 @@ from tbook import template
 
 ROOT = TOOLS.parent
 REGISTRY = ".chrono-harness/FILEMAP.json"
-OPERATIONS = {"test:tbook", "test:template-manifest", "test:harness-projections", "test:setup-proof",
-              "test:filemap-inventory"}
+# These three checks predate execution plans in historical adoption baselines.
+PRE_NATIVE_TESTS = {"test:tbook", "test:template-manifest", "test:harness-projections"}
 
 
 def sibling(path):
@@ -46,7 +48,7 @@ def filemap_view(tree, siblings, *, reserved):
     return json.loads(result.stdout)
 
 
-def registry(tree, *, required, endpoint="candidate"):
+def registry(tree, *, required, endpoint="candidate", defer_missing=False):
     if REGISTRY not in tree.files:
         if required:
             raise ValueError(f"missing {REGISTRY}")
@@ -73,15 +75,19 @@ def registry(tree, *, required, endpoint="candidate"):
         rows[path] = row
     if required:
         missing_rows = tree.files - rows.keys()
-        if missing_rows:
+        if missing_rows and not defer_missing:
             raise ValueError(f"{REGISTRY}: unregistered path in {endpoint}: {min(missing_rows)}")
         missing_files = rows.keys() - tree.files
         if missing_files:
             raise ValueError(f"{REGISTRY}: registered path absent from {endpoint}: {min(missing_files)}")
+    plans = data.get("execution_plans", {})
+    if not isinstance(plans, dict):
+        raise ValueError(f"{REGISTRY}: expected execution_plans object in {endpoint}")
+    targets = plans if required or "execution_plans" in data else PRE_NATIVE_TESTS
     for path, row in rows.items():
         for edge in row["edges"]:
             target = edge["to"]
-            if edge["kind"] == "test-execution" and target in OPERATIONS:
+            if edge["kind"] == "test-execution" and target in targets:
                 continue
             if edge["kind"] == "runtime-input" and target.startswith("file:") and target[5:] in rows:
                 continue
@@ -93,11 +99,59 @@ def edges(rows):
     return [{"from": "file:" + path, **edge} for path, row in rows.items() for edge in row["edges"]]
 
 
+def forward_registration(old, current, before, after, changed):
+    """Admit only complete missing-row repairs; retain the actual historical rows."""
+    missing = old.files - before.keys()
+    if not missing:
+        return set()
+    original = f"{REGISTRY}: unregistered path in base: {min(missing)}"
+    def reject(reason):
+        raise ValueError(f"{original}; forward registration denied: {reason}")
+    if old.files != current.files:
+        reject("tracked path set changed")
+    if any(path != REGISTRY and not sibling(path) for path in changed):
+        reject("non-FILEMAP bytes changed")
+    old_objects = getattr(old, "objects", None)
+    new_objects = getattr(current, "objects", None)
+    if old_objects is None or new_objects is None:
+        reject("repair requires fixed Git object identities")
+    if any(not old_objects.get(path) or old_objects.get(path) != new_objects.get(path)
+           for path in old.files if path != REGISTRY and not sibling(path)):
+        reject("non-FILEMAP Git object changed or is unknown")
+    if old.file_modes != current.file_modes:
+        reject("file modes changed")
+    if any(old.file_modes.get(path) not in {"100644", "100755"} for path in missing):
+        reject("missing historical file is not regular")
+    if any(after.get(path) != row for path, row in before.items()):
+        reject("existing file row changed or was removed")
+    if after.keys() - before.keys() != missing or after.keys() != current.files:
+        reject("candidate does not cover exactly the missing file rows")
+    for path in sorted(p for p in old.files if p == REGISTRY or sibling(p)):
+        historical = dict(old.json(path))
+        candidate = dict(current.json(path))
+        old_paths = {r["path"] for r in historical.pop("files", [])}
+        new_paths = {r["path"] for r in candidate.pop("files", [])}
+        if old_paths - new_paths:
+            reject("existing file row moved from " + path)
+        if historical != candidate:
+            reject("non-file FILEMAP declaration changed")
+    return missing
+
+
 def selection(old, current, changed):
     # Releases before native file checks shipped a partial (or no) base registry.
+    native_base = ".chrono-harness/ci/check.json" in old.files
     before, old_sources, old_reservations, old_reserved = registry(
-        old, required=".chrono-harness/ci/check.json" in old.files, endpoint="base")
-    after, new_sources, new_reservations, new_reserved = registry(current, required=True)
+        old, required=native_base, endpoint="base", defer_missing=native_base)
+    try:
+        after, new_sources, new_reservations, new_reserved = registry(current, required=True)
+    except ValueError as error:
+        missing = old.files - before.keys() if native_base else set()
+        if missing:
+            raise ValueError(f"{REGISTRY}: unregistered path in base: {min(missing)}; "
+                             f"candidate validation failed: {error}") from error
+        raise
+    repaired = forward_registration(old, current, before, after, changed) if native_base else set()
     paths = set(changed)
     changed_reserved_paths = paths & (old_reserved | new_reserved)
     if changed_reserved_paths and old_reservations != new_reservations:
@@ -109,17 +163,85 @@ def selection(old, current, changed):
              "seeds": [{"id": p, "node": "file:" + p, "reference": p, "reason": "changed"} for p in sorted(paths)]}
     run = subprocess.run(["chrono-judge-filemap", "closure-v1"], input=json.dumps(query),
                          stdout=subprocess.PIPE, text=True, check=True)
-    return json.loads(run.stdout)
+    result = json.loads(run.stdout)
+    if repaired:
+        result["forward_file_registration"] = {"original_unregistered_files": sorted(repaired),
+                                               "inventory_only": True, "candidate_inventory_complete": True}
+    return result
+
+
+def fixed_book_command(root, base, candidate, repo, command):
+    """Run a clean admitted candidate against its immutable Linux publishing image."""
+    image = (root / ".chrono-harness/ci/book-runtime-image").read_text(encoding="ascii").strip()
+    if not re.fullmatch(r"[a-z0-9./_-]+@sha256:[0-9a-f]{64}", image):
+        raise ValueError("book runtime must be an OCI image pinned by SHA-256")
+    if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", repo) or repo.split("/")[1] in (".", ".."):
+        raise ValueError("book runtime requires a public GitHub owner/repository identity")
+    with tempfile.TemporaryDirectory(prefix="fixed-book-") as temporary:
+        source = Path(temporary) / "source.git"
+        subprocess.run(["git", "init", "--quiet", "--bare", "--template=", str(source)], check=True)
+        fetch = ["git", "-C", str(source), "fetch", "--quiet", "--no-tags", "--update-shallow"]
+        # Give the transfer a common commit before asking for the candidate.
+        # Only Git objects and the two explicit refs enter the container.
+        subprocess.run([*fetch, "--depth=1", str(root), f"{base}:refs/heads/base"], check=True)
+        subprocess.run([*fetch, str(root), f"{candidate}:refs/heads/book"], check=True)
+        subprocess.run([
+            "/usr/bin/docker", "run", "--rm", "--init", "--read-only", "--network", "none",
+            "--tmpfs", "/tmp:exec", "--tmpfs", "/root:exec",
+            # Slidev writes optimized modules alongside its read-only package installation.
+            "--tmpfs", "/opt/tbook/node_modules/.vite",
+            "--volume", f"{source}:/source:ro", image, "bash", "-eu", "-o", "pipefail", "-c",
+            'git config --global --add safe.directory /source\n'
+            'git clone --quiet --no-local --branch book file:///source /tmp/book\n'
+            'cd /tmp/book\n'
+            'test "$(git rev-parse HEAD)" = "$1"\n'
+            'git remote set-url origin "$2"\n'
+            'shift 2\n'
+            'python "$TBOOK_TOOLCHAIN/container/prepare.py"\n'
+            'exec "$@"',
+            "book-runtime", candidate, f"https://github.com/{repo}.git", *command,
+        ], check=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default="origin/main")
+    parser.add_argument("--book-action", choices=("test", "inspect", "node-suite"),
+                        help="run the selected registered publication operation at the fixed candidate")
+    parser.add_argument("--suite", help="registered JavaScript suite for --book-action node-suite")
     parser.add_argument("--head", help="exact checked-out candidate commit; default includes working changes")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--ci", action="store_true", help="book units run in the existing CI matrix")
     args = parser.parse_args()
     os.chdir(ROOT)
+    if args.book_action:
+        if not args.head or args.ci or args.list:
+            parser.error("--book-action requires --head and runs the selected operation")
+        if bool(args.suite) != (args.book_action == "node-suite"):
+            parser.error("--suite is required exclusively for --book-action node-suite")
+        head = plan.git(ROOT, "rev-parse", "--verify", "HEAD").decode().strip()
+        if args.head != head or not re.fullmatch(r"(?:[a-f0-9]{40}|[a-f0-9]{64})", args.base):
+            parser.error("registered book actions require a full base OID and the checked-out candidate OID")
+        repo = template._origin_repo(ROOT)
+        if args.book_action == "test":
+            # The fixed Linux runtime receives only Git objects and command arguments.
+            if testing.pr_check_owns_tests(ROOT, args.base, repo):
+                return
+            command = ["./tbook", "test", "--base", args.base]
+        elif args.book_action == "inspect":
+            command = ["./tbook", "template", "list", "--json"]
+            if repo.lower() == template.TemplateConfig.load(ROOT).repo.lower():
+                command = ["bash", "-ec", './tbook template manifest --check >&2\nexec "$@"', "manifest", *command]
+        else:
+            suite = PurePosixPath(args.suite)
+            if suite.is_absolute() or ".." in suite.parts or args.suite != suite.as_posix():
+                parser.error("--suite requires a repository-relative path")
+            command = ["node", "--", args.suite]
+        if sys.platform.startswith("linux"):
+            fixed_book_command(ROOT, args.base, head, repo, command)
+        else:
+            subprocess.run(command, cwd=ROOT, check=True)
+        return
     if args.head:
         old, current = plan.Tree(ROOT, args.base), plan.Tree(ROOT, args.head)
         if current.sha != plan.Tree(ROOT, "HEAD").sha:

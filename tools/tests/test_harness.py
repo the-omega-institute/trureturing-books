@@ -1,5 +1,7 @@
 """Behaviour at the native FILEMAP and release evidence boundaries."""
+import hashlib
 import json
+import runpy
 import os
 from pathlib import Path
 import subprocess
@@ -14,9 +16,11 @@ from ci import harness_accept as accept, harness_check as check, testing
 
 class Tree:
     def __init__(self, rows, *files):
-        self.data = {check.REGISTRY: {"schema_version": 2, "files": [row(check.REGISTRY), *rows]}}
+        self.data = {check.REGISTRY: {"schema_version": 2, "files": [row(check.REGISTRY), *rows],
+                                      "execution_plans": {"test:tbook": {}, "test:template-manifest": {}}}}
         self.files = {check.REGISTRY, *files}
         self.file_modes = dict.fromkeys(self.files, "100644")
+        self.objects = dict.fromkeys(self.files, "fixed-blob")
 
     def json(self, path):
         return self.data[path]
@@ -30,7 +34,79 @@ def row(path, target="test:tbook"):
             "edges": [{"kind": "test-execution", "to": target}]}
 
 
+class ProofRuntimeTests(unittest.TestCase):
+    def test_selected_rust_component_rejects_changed_installed_bytes(self):
+        runtime = runpy.run_path(str(check.ROOT / ".chrono-harness/verification/ubuntu-proof-runtime.py"))
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, RUSTUP_HOME=directory):
+            rustlib = Path(directory) / "toolchains/test-toolchain/lib/rustlib"
+            rustlib.mkdir(parents=True)
+            installed = rustlib / "libstd.rlib"
+            installed.write_bytes(b"original")
+            member = "lib/rustlib/libstd.rlib"
+            (rustlib / "manifest-rust-std-x86_64-unknown-linux-gnu").write_text("file:" + member + "\n")
+            expected = hashlib.sha256(member.encode() + b"\0" + hashlib.sha256(b"original").digest()).hexdigest()
+            manifest = {
+                "rust_toolchain": "test-toolchain", "rust": {"rust-std": expected},
+                "operations": {"setup-proof": {"programs": {}, "packages": [], "rust": ["rust-std"], "files": []}},
+            }
+            runtime["verify"]("setup-proof", manifest)
+            installed.write_bytes(b"Original")
+            with self.assertRaisesRegex(SystemExit, "setup-proof: rust-std: expected SHA-256"):
+                runtime["verify"]("setup-proof", manifest)
+
+
 class FilemapTests(unittest.TestCase):
+    def test_fixed_book_suite_selects_the_recorded_image_and_both_git_identities(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pin = root / ".chrono-harness/ci/book-runtime-image"
+            pin.parent.mkdir(parents=True)
+            image = "ghcr.io/example/book@sha256:" + "a" * 64
+            pin.write_text(image + "\n")
+            with patch.object(check.subprocess, "run") as run:
+                check.fixed_book_command(root, "b" * 40, "c" * 40, "owner/library", ["./tbook", "test"])
+                calls = [invocation.args[0] for invocation in run.call_args_list]
+                self.assertEqual(calls[1][-1], f"{'b' * 40}:refs/heads/base")
+                self.assertEqual(calls[2][-1], f"{'c' * 40}:refs/heads/book")
+                argv = calls[-1]
+                self.assertEqual(argv[0], "/usr/bin/docker")
+                self.assertIn(image, argv)
+                self.assertEqual(argv[-4:], ["c" * 40, "https://github.com/owner/library.git", "./tbook", "test"])
+                self.assertIn('git remote set-url origin "$2"', argv[argv.index("-c") + 1])
+                with self.assertRaisesRegex(ValueError, "public GitHub"):
+                    check.fixed_book_command(root, "b" * 40, "c" * 40, "token@example.com/owner/library", ["node"])
+                self.assertEqual(argv.count("--volume"), 1)
+                self.assertTrue(argv[argv.index("--volume") + 1].endswith("/source.git:/source:ro"))
+                self.assertNotIn(str(root), " ".join(argv))
+                self.assertIn("--read-only", argv)
+                scratch = [argv[i + 1] for i, arg in enumerate(argv) if arg == "--tmpfs"]
+                self.assertIn("/opt/tbook/node_modules/.vite", scratch)
+                self.assertIn("none", argv)
+                self.assertTrue(all(entry.kwargs["check"] for entry in run.call_args_list))
+                pin.write_text("ghcr.io/example/book:latest")
+                with self.assertRaisesRegex(ValueError, "pinned by SHA-256"):
+                    check.fixed_book_command(root, "b" * 40, "c" * 40, "owner/library", ["./tbook", "test"])
+                self.assertEqual(run.call_count, 4)
+
+    def test_registered_actions_restore_the_repository_used_for_template_checks(self):
+        base, head = "a" * 40, "b" * 40
+        source = "publisher/books-template"
+        for repo in (source, "writer/books"):
+            with (self.subTest(repo=repo),
+                  patch.object(check.plan, "git", return_value=head.encode()),
+                  patch.object(check.template, "_origin_repo", return_value=repo),
+                  patch.object(check.template.TemplateConfig, "load", return_value=SimpleNamespace(repo=source)),
+                  patch.object(check, "fixed_book_command") as command,
+                  patch.object(check.sys, "platform", "linux"),
+                  patch.object(check.sys, "argv", ["harness-check", "--base", base, "--head", head,
+                                                    "--book-action", "inspect"]),
+                  patch.object(check.os, "chdir")):
+                check.main()
+                args = command.call_args.args
+                self.assertEqual(args[:4], (check.ROOT, base, head, repo))
+                self.assertEqual(args[4][-4:], ["./tbook", "template", "list", "--json"])
+                self.assertEqual("template manifest --check" in " ".join(args[4]), repo == source)
+
     def test_harness_reuses_landed_setup_only_for_template_release_tags(self):
         workflow = (check.ROOT / ".github/workflows/check.yml").read_text()
         resolve = workflow.split("  resolve:\n", 1)[1].split("    runs-on:", 1)[0]
@@ -51,6 +127,46 @@ class FilemapTests(unittest.TestCase):
                     self.assertEqual(output.read_text(), "template-release=true\n"
                                      if tag in ("v1.33.2", "v2.0.0-rc.1") else "")
 
+    def test_macos_installation_uses_the_actual_setup_inputs_and_git_range(self):
+        workflow = (check.ROOT / ".github/workflows/check.yml").read_text()
+        step = workflow.split("      - name: Select macOS installation\n", 1)[1]
+        script = dedent(step.split("        run: |\n", 1)[1].split("\n  macos:", 1)[0])
+        stub = r"""
+git() {
+    [[ "$1 $2 $3" == "diff --quiet --no-renames" && "$4" == "$EXPECT_BASE" && "$5" == "$GITHUB_SHA" && "$6" == "--" ]] || return 98
+    shift 6
+    if [[ "$DIFF_ERROR" == true ]]; then return 128; fi
+    local input
+    for input in "$@"; do
+        if [[ "$CHANGED" == "$input" || "$CHANGED" == "$input/"* ]]; then return 1; fi
+    done
+    return 0
+}
+"""
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "output"
+            def run(event="pull_request", path="README.md", before="push-base", ref_type="branch", error=False):
+                output.write_text("")
+                result = subprocess.run(
+                    ["bash", "-eu", "-c", stub + script], capture_output=True, text=True,
+                    env=dict(os.environ, GITHUB_EVENT_NAME=event, GITHUB_REF_TYPE=ref_type,
+                             GITHUB_OUTPUT=str(output), GITHUB_SHA="candidate", BEFORE=before,
+                             EXPECT_BASE="candidate^1" if event == "pull_request" else before,
+                             CHANGED=path, DIFF_ERROR=str(error).lower()))
+                return result.returncode, output.read_text().strip()
+            self.assertEqual(run(), (0, "required=false"))
+            for path in (".github/actions/harness-tools/action.yml", ".chrono-harness/install-tools.sh",
+                         ".chrono-harness/check-template-host.sh", ".github/workflows/check.yml",
+                         ".config/mise/conf.d/chrono-harness.toml", ".chrono-harness/ci/bootstrap.sh",
+                         ".chrono-harness/config.json", ".chrono-harness/config-macos-aarch64.json"):
+                with self.subTest(path=path):
+                    self.assertEqual(run(path=path), (0, "required=true"))
+            self.assertEqual(run("push"), (0, "required=false"))
+            self.assertEqual(run("push", before="0" * 40), (0, "required=true"))
+            self.assertEqual(run("push", ref_type="tag"), (0, "required=true"))
+            self.assertEqual(run("workflow_dispatch"), (0, "required=true"))
+            self.assertEqual(run(error=True), (128, ""))
+
     def test_native_file_check_installs_only_tools_for_selected_tests(self):
         args = SimpleNamespace(base="HEAD^", full=False, list=False, slow=False)
         npm = ["npm", "ci", "--no-audit", "--no-fund"]
@@ -64,8 +180,8 @@ class FilemapTests(unittest.TestCase):
         ):
             selected = dict(unit_tests=units, browser_tests=browsers, suites=suites, layer_manifests=[])
             with (self.subTest(source=source, selected=selected),
-                  patch.dict(os.environ, CHRONO_CHECK_SOURCE=source),
-                  patch.object(testing, "working_changes", return_value=(None, None, [])),
+                  patch.dict(os.environ, CHRONO_CHECK_SOURCE=source, GITHUB_EVENT_NAME="push"),
+                  patch.object(testing, "working_changes", return_value=(SimpleNamespace(sha="base"), None, [])),
                   patch.object(testing.template, "_origin_repo", return_value="library"),
                   patch.object(check.plan, "impact", return_value=selected),
                   patch.object(testing, "run_tests") as tests,
@@ -79,6 +195,104 @@ class FilemapTests(unittest.TestCase):
                 if suites:
                     self.assertEqual(commands[-1][:2], ["node", "tools/node/viz-test.mjs"])
                 self.assertEqual(tests.call_args_list, [call(units), call(browsers, required=True)])
+
+    def test_pr_check_owns_tests_only_for_the_matching_required_linux_pr_check(self):
+        repo, base, head, merge = "owner/books", "a" * 40, "b" * 40, "c" * 40
+        workflow = ".github/workflows/ci.yml"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / workflow).parent.mkdir(parents=True)
+            (root / workflow).write_text("managed workflow")
+            manifest = testing.template.Manifest("template", "1", {workflow: testing.template.file_entry(root / workflow)})
+            (root / testing.template.MANIFEST_NAME).write_text(manifest.to_json())
+            policy = root / ".chrono-harness/pr-policy.json"
+            policy.parent.mkdir()
+            policy.write_text('{"required_checks":["Check"]}')
+            event = root / "event"
+            pr = {"merge_commit_sha": merge, "base": {"sha": base, "repo": {"full_name": repo}},
+                  "head": {"sha": head, "repo": {"full_name": "fork/books"}}}
+            event.write_text(json.dumps({"pull_request": pr}))
+            env = {"CHRONO_CHECK_SOURCE": "ci", "GITHUB_EVENT_NAME": "pull_request", "GITHUB_REPOSITORY": repo,
+                   "GITHUB_EVENT_PATH": str(event), "CHRONO_WORKFLOW_REVISION": merge}
+            parents = f"{merge} {base} {head}".encode()
+
+            def check_owner(delegated, git_outputs=(), platform="linux", ancestor=False, **changes):
+                with (patch.dict(os.environ, {**env, **changes}, clear=True), patch.object(testing.sys, "platform", platform),
+                      patch.object(check.plan, "ancestor", return_value=ancestor) as ancestry,
+                      patch.object(check.plan, "git", side_effect=git_outputs) as git, patch("builtins.print") as output):
+                    self.assertEqual(testing.pr_check_owns_tests(root, base, repo), delegated)
+                    if ancestor:
+                        ancestry.assert_called_once_with(root, "e" * 40, base)
+                    if delegated:
+                        self.assertEqual(git.call_args_list, [
+                            call(root, "rev-list", "--parents", "-n", "1", "HEAD"),
+                            call(root, "diff", "--name-only", base, merge, "--", workflow, ".chrono-harness/pr-policy.json"),
+                            call(root, "status", "--porcelain", "-z", "--untracked-files=normal"),
+                        ])
+                        self.assertIn(f"{base}..{merge}", output.call_args.args[0])
+                        self.assertIn("Check", output.call_args.args[0])
+                    else:
+                        output.assert_not_called()
+
+            check_owner(True, [parents, b"", b""])
+            for reported_merge in (None, "d" * 40):
+                event.write_text(json.dumps({"pull_request": {**pr, "merge_commit_sha": reported_merge}}))
+                check_owner(True, [parents, b"", b""])
+            event.write_text(json.dumps({"pull_request": {**pr, "merge_commit_sha": "d" * 40,
+                                                          "base": {**pr["base"], "sha": "e" * 40}}}))
+            check_owner(True, [parents, b"", b""], ancestor=True)
+            check_owner(False, [parents])
+            event.write_text(json.dumps({"pull_request": {**pr, "base": {"repo": {"full_name": repo}}}}))
+            check_owner(False, [parents])
+            event.write_text(json.dumps({"pull_request": {**pr, "base": {**pr["base"], "sha": "HEAD^"}}}))
+            check_owner(False, [parents])
+            event.write_text(json.dumps({"pull_request": pr}))
+            check_owner(False, platform="darwin")
+            check_owner(False, [b"wrong parents"])
+            check_owner(False, [parents], CHRONO_WORKFLOW_REVISION=head)
+            check_owner(False, [f"{merge} {base} {base}".encode()])
+            check_owner(False, [f"{merge} {head} {head}".encode()])
+            check_owner(False, GITHUB_REPOSITORY="other/books")
+            check_owner(False, [parents, b"changed workflow or policy"])
+            check_owner(False, [parents, b"", b"dirty"])
+            check_owner(False, GITHUB_EVENT_NAME="push")
+            check_owner(False, GITHUB_EVENT_NAME="workflow_dispatch")
+            check_owner(False, CHRONO_CHECK_SOURCE="local")
+            check_owner(False, GITHUB_EVENT_PATH="")
+            (root / workflow).write_text("custom workflow")
+            check_owner(False)
+            (root / workflow).write_text("managed workflow")
+            policy.write_text('{"required_checks":[]}')
+            check_owner(False)
+            policy.write_text('{"required_checks":"Check"}')
+            check_owner(False)
+
+    def test_native_test_entry_runs_explicit_requests_and_defers_ordinary_pr_tests(self):
+        selected = dict(unit_tests=["unit"], browser_tests=["browser"], suites=["scene"], layer_manifests=["layer"])
+        for request in ("auto", "list", "full", "slow"):
+            args = SimpleNamespace(base="base", list=request == "list", full=request == "full", slow=request == "slow")
+            with (self.subTest(request=request), patch.dict(os.environ, clear=True),
+                  patch.object(testing, "working_changes", return_value=(SimpleNamespace(sha="base"), None, [])),
+                  patch.object(testing.template, "_origin_repo", return_value="owner/books"),
+                  patch.object(check.plan, "impact", return_value=selected) as select,
+                  patch.object(testing, "pr_check_owns_tests", return_value=True) as owns,
+                  patch.object(testing, "check_layer_manifests") as layers,
+                  patch.object(testing, "run_tests") as tests, patch.object(testing.subprocess, "run") as run):
+                self.assertEqual(testing.local(args), 0)
+                if request == "auto":
+                    owns.assert_called_once()
+                    select.assert_not_called()
+                else:
+                    owns.assert_not_called()
+                    select.assert_called_once()
+                if request in ("slow", "full"):
+                    layers.assert_called_once()
+                    self.assertEqual(tests.call_args_list, [call(["unit"]), call(["browser"], required=True)])
+                    self.assertEqual("--slow" in run.call_args.args[0], args.slow)
+                else:
+                    layers.assert_not_called()
+                    tests.assert_not_called()
+                    run.assert_not_called()
 
     def test_manual_harness_recovery_requires_the_open_pull_request_merge_tree(self):
         workflow = (check.ROOT / ".github/workflows/check.yml").read_text()
@@ -211,6 +425,80 @@ mise() { printf '%s\n' "$*"; }
                     check.selection(old, new, changes)
             run.assert_not_called()
 
+    def test_forward_registration_repair_keeps_edges_and_seeds_both_added_rows(self):
+        profile = ".chrono-harness/ci/check.json"
+        source = ".chrono-harness/filemap.publication.json"
+        en, zh = "books/title/en/appendix.md", "books/title/zh/appendix.md"
+        old = Tree([row(profile), row(source)], profile, source, en, zh)
+        new = Tree([row(profile), row(source)], profile, source, en, zh)
+        old.data[source] = {"files": []}
+        new.data[source] = {"files": [row(en), row(zh)]}
+        def execute(argv, *, input, **kwargs):
+            query = json.loads(input)
+            if argv == ["chrono-judge-registration", "filemap-view-v1"]:
+                docs = query["documents"]
+                return subprocess.CompletedProcess(argv, 0, stdout=json.dumps({
+                    "filemap": {**docs[check.REGISTRY], "files": docs[check.REGISTRY]["files"] + docs[source]["files"]},
+                    "file_origins": {p: {"path": source, "pointer": "/files/0"} for p in (en, zh)}}))
+            self.assertEqual(argv, ["chrono-judge-filemap", "closure-v1"])
+            self.assertEqual({seed["id"] for seed in query["seeds"]}, {source, en, zh})
+            self.assertEqual(query["base"], check.edges({r["path"]: r for r in old.data[check.REGISTRY]["files"]}))
+            for path in (en, zh):
+                self.assertIn({"from": "file:" + path, **row(path)["edges"][0]}, query["candidate"])
+            self.assertTrue(kwargs["check"])
+            return subprocess.CompletedProcess(argv, 0, stdout='{"selected_tests":["test:tbook"]}')
+        with patch.object(check.subprocess, "run", side_effect=execute) as run:
+            result = check.selection(old, new, [source])
+        self.assertEqual(run.call_count, 3)
+        self.assertEqual(result["selected_tests"], ["test:tbook"])
+        self.assertEqual(result["forward_file_registration"]["original_unregistered_files"], [en, zh])
+
+    def test_forward_registration_preserves_existing_row_shards(self):
+        first = ".chrono-harness/filemap.first.json"
+        second = ".chrono-harness/filemap.second.json"
+        tracked = [first, second, "listed.md", "missing.md"]
+        old = Tree([row(first), row(second)], *tracked)
+        new = Tree([row(first), row(second)], *tracked)
+        old.data[first] = {"files": [row("listed.md")]}
+        old.data[second] = {"files": []}
+        new.data[first] = {"files": []}
+        new.data[second] = {"files": [row("listed.md"), row("missing.md")]}
+        before = {p: row(p) for p in old.files - {"missing.md"}}
+        after = {**before, "missing.md": row("missing.md")}
+        with self.assertRaisesRegex(ValueError, "unregistered path in base: missing.md.*existing file row moved"):
+            check.forward_registration(old, new, before, after, [first, second])
+
+    def test_forward_registration_rejects_incomplete_or_noninventory_repairs(self):
+        profile = ".chrono-harness/ci/check.json"
+        en, zh = "missing.en.md", "missing.zh.md"
+        def inputs():
+            old = Tree([row(profile)], profile, en, zh)
+            new = Tree([row(profile), row(en), row(zh)], profile, en, zh)
+            return old, new
+        for case in ("incomplete", "row-edit", "metadata", "content", "add", "delete", "mode", "symlink", "identity", "oid-content", "missing-oid"):
+            old, new = inputs()
+            before = {r["path"]: r for r in old.data[check.REGISTRY]["files"]}
+            after = {r["path"]: r for r in new.data[check.REGISTRY]["files"]}
+            changed = {check.REGISTRY}
+            if case == "incomplete": del after[zh]
+            if case == "row-edit": after[profile] = row(profile, "test:template-manifest")
+            if case == "metadata": new.data[check.REGISTRY]["execution_plans"]["test:extra"] = {}
+            if case == "content": changed.add(en)
+            if case == "add": new.files.add("added")
+            if case == "delete": new.files.remove(zh)
+            if case == "mode": new.file_modes[profile] = "100755"
+            if case == "symlink": old.file_modes[en] = new.file_modes[en] = "120000"
+            if case == "identity": del new.objects
+            if case == "oid-content": new.objects[en] = "different-blob"
+            if case == "missing-oid": del new.objects[en]
+            with self.subTest(case=case), self.assertRaisesRegex(ValueError, "unregistered path in base: missing.en.md"):
+                check.forward_registration(old, new, before, after, changed)
+        old, new = inputs()
+        new.data[check.REGISTRY]["files"] = old.data[check.REGISTRY]["files"]
+        with patch.object(check.subprocess, "run") as run, self.assertRaisesRegex(ValueError, "unregistered path in candidate"):
+            check.selection(old, new, [check.REGISTRY])
+        run.assert_not_called()
+
     def test_native_baseline_requires_registration_but_legacy_adoption_accepts_partial_map(self):
         profile = ".chrono-harness/ci/check.json"
         old = Tree([], "old-book.md")
@@ -240,7 +528,7 @@ mise() { printf '%s\n' "$*"; }
 
         def view(tree):
             return {
-                "filemap": {"schema_version": 2, "files": [
+                "filemap": {**tree.json(check.REGISTRY), "files": [
                     row(p) for p in sorted(tree.files) if p in (check.REGISTRY, solution, helper)
                 ]},
                 "file_origins": {
@@ -280,6 +568,23 @@ mise() { printf '%s\n' "$*"; }
             new.file_modes[solution] = "120000"
             with self.assertRaises(subprocess.CalledProcessError):
                 check.selection(old, new, [solution])
+
+    def test_book_test_target_must_have_a_plan_at_the_same_endpoint(self):
+        source = ".chrono-harness/filemap.project.json"
+        test_id = "test:rotor-readout"
+        book = Tree([row(source)], source, "rotor.js")
+        book.data[source] = {"files": [row("rotor.js", test_id)],
+                             "execution_plans": {test_id: {"operations": ["verify.rotor"]}}}
+        merged = {**book.json(check.REGISTRY),
+                  "files": [*book.json(check.REGISTRY)["files"], *book.data[source]["files"]],
+                  "execution_plans": {**book.json(check.REGISTRY)["execution_plans"],
+                                      **book.data[source]["execution_plans"]}}
+        with patch.object(check, "filemap_view", return_value={"filemap": merged, "file_origins": {}}):
+            rows, *_ = check.registry(book, required=True)
+            self.assertEqual(rows["rotor.js"]["edges"], [{"kind": "test-execution", "to": test_id}])
+            del merged["execution_plans"][test_id]
+            with self.assertRaisesRegex(ValueError, "rotor.js.*" + test_id):
+                check.registry(book, required=True)
 
     def test_unknown_edges_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "unknown.py"):

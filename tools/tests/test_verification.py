@@ -1292,7 +1292,8 @@ class ExportRegressionWorkflowTests(unittest.TestCase):
         self.assertEqual(browser['with']['browsers'], 'true')
         self.assertEqual(browser['with']['mdbook'], 'true')
         required, = [s for s in browser_steps if 'run.py browser ' in s.get('run', '')]
-        self.assertIn('--items-file "$RUNNER_TEMP/browser.json"', required['run'])
+        self.assertEqual(required['env']['BROWSER_SHARD'], '${{ matrix.shard }}')
+        self.assertIn('--shard "$BROWSER_SHARD"', required['run'])
         self.assertNotIn('continue-on-error', required)
         text = workflow.read_text()
         section = text.split('\n  browser:\n', 1)[1].split('\n  stills:\n', 1)[0]
@@ -1474,6 +1475,50 @@ class BuildCacheWorkflowTests(unittest.TestCase):
                            ("workflow_dispatch", "refs/heads/feature")):
             self.assertFalse(gha_if(prune["if"], event=event, ref=ref,
                                     context={"inputs.mode": "save", "inputs.prune": "false"}))
+
+    def test_image_build_prepares_stills_for_the_example_tests(self):
+        image = workflow_jobs(GITHUB_DIR / "workflows/toolchain-image.yml")["image"]
+        check = next(step for step in image if step["name"] == "Check and build the example books in the container")
+        commands = [line.strip() for line in check["run"].splitlines()]
+        build = commands.index("./tbook build all")
+        self.assertLess(build, commands.index("PYTHONPATH=tools python -m unittest discover -s tools/tests"))
+        self.assertLess(build, commands.index("node tools/node/viz-test.mjs --full"))
+
+    def test_pr_toolchain_uses_a_published_digest_and_falls_back_for_missing_inputs(self):
+        jobs = workflow_jobs(self.WORKFLOWS / "ci.yml")
+        resolver = next(step for step in jobs["plan"] if step.get("id") == "pr-toolchain")
+        selected = {"steps.plan.outputs.browser": "false", "steps.plan.outputs.build": "false",
+                    "steps.plan.outputs.stills": "true"}
+        self.assertTrue(gha_if(resolver["if"], event="pull_request", ref="refs/pull/21/merge", context=selected))
+        self.assertFalse(gha_if(resolver["if"], event="push", ref="refs/heads/main", context=selected))
+        self.assertEqual(resolver["run"].strip(), "bash tools/ci/resolve-toolchain.sh")
+        script = (self.WORKFLOWS.parents[1] / "tools/ci/resolve-toolchain.sh").read_text()
+        image = "ghcr.io/the-omega-institute/trureturing-books-toolchain"
+        key = "b" * 64
+        digest = "sha256:" + "a" * 64
+        mocks = """
+python3() { [[ "$*" == 'tools/container/prepare.py --image-key' ]] && echo "$KEY"; }
+docker() {
+    [[ "$*" == "buildx imagetools inspect $IMAGE:inputs-$KEY" ]] || exit 44
+    [[ "$CASE" != missing ]] || return 1
+    printf 'Name: %s\nDigest: %s\n' "$IMAGE" "$DIGEST"
+}
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "output"
+            for case, value, ok in [("published", digest, True), ("missing", "", True), ("invalid", "bad", False)]:
+                with self.subTest(case=case):
+                    output.write_text("")
+                    result = subprocess.run(["bash", "-eu", "-c", mocks + script], capture_output=True,
+                                            env=dict(os.environ, GITHUB_OUTPUT=str(output), IMAGE=image, KEY=key,
+                                                     DIGEST=value, CASE=case))
+                    self.assertEqual(result.returncode == 0, ok, result.stderr)
+                    if case == "published":
+                        name, payload = output.read_text().strip().split("=", 1)
+                        self.assertEqual(name, "container")
+                        self.assertEqual(json.loads(payload)["image"], f"{image}@{digest}")
+                    else:
+                        self.assertEqual(output.read_text(), "")
 
     def test_pdf_and_epub_jobs_see_the_same_system_fonts(self):
         """PDF and EPUB keys include the font families Typst finds on the system, so every job that builds them
