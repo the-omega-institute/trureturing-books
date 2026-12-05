@@ -104,6 +104,44 @@ Put $T(x)=2x^2-1$ and $V(x)=(x,T(x),T(T(x)))$. The distance is the minimum of $\
 
 `ARGUED` There is also a direct way to eliminate the phase. Write the three conditional means as $A=sx$, $B=sT(x)$ and $C=sT(T(x))$. Applying the doubling formula twice gives $4A^2B-2B-C=s$. With probability $4/7$, read three conditionally independent bits at gains $(1,1,2)$ sharing the same phase, and output their product. With probabilities $2/7$ and $1/7$, respectively, read one bit at gain 2 or 4 and reverse its sign. Choose the operation before observing the phase. For each $s,\theta$ the expected output is $s/7$, giving success probability $4/7$. A fresh zero may be drawn between trials. [Criterion and derivation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433492871)
 
+**How reliable must an orientation label be for two gains to distinguish the sign?** Add a quadrature measurement to the preceding real cosine readout. An orientation label takes values $\pm1$, independently of the phase, and is correct with probability $(1+\beta)/2$. One hidden phase $\theta$ gives the population means $s(\cos k\theta+i\beta\sin k\theta)$ at gains $k=1,2$, with $s=\pm1$. Each mean admits a Euclidean error disk of the same radius. The two competing signs may use different hidden phases.
+
+::: {.proposition #prop-ou-dyadic-orientation-margin title="Two-gain noise radius with an imperfect orientation label" status="written-proof" proof="pf-ou-dyadic-orientation-margin" source="Issue #6142, comment 7434282552" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1578"}
+Put $b=\beta^2$ with $0\le\beta\le1$, and let $b_*=(9+\sqrt{33})/24$. Measure two-readout errors by the larger of their complex moduli. The half-distance of the two sign images is
+$$
+D(\beta)=
+\begin{cases}
+\beta(\sqrt{b+8}-\beta)/4,& b\le b_*,\\
+\sqrt{1+3b}/4,& b\ge b_*.
+\end{cases}
+$$
+An error radius strictly below $D$ determines the sign uniquely. At $D$, the componentwise midpoint of a closest pair is consistent with both signs.
+:::
+
+::: {.proof #pf-ou-dyadic-orientation-margin}
+Let $\theta,\phi$ be the phases under the two signs. Write $x=|\cos((\theta-\phi)/2)|$ and $y=|\cos((\theta+\phi)/2)|$. The half-sum and half-difference of the phases can be chosen independently, so $(x,y)$ ranges over the unit square. Sum-to-product gives the half-distances $x\sqrt{b+(1-b)y^2}$ and $|2x^2-1|\sqrt{b+(1-b)(2y^2-1)^2}$ at the two gains. To minimize their maximum we may replace $y^2>1/2$ by $1-y^2$. Set $t=1-2y^2$, so $0\le t\le1$, and put $a=(1+b-(1-b)t)/2$, $v=b+(1-b)t^2$. If $b>0$, the unique optimum at fixed $t$ occurs at the crossing of the increasing $x\sqrt a$ and decreasing $(1-2x^2)\sqrt v$ in $(0,1/\sqrt2)$. Both half-distances increase beyond that interval. For $r\ge0$ and $a\ge2r^2$, evaluating at $x=r/\sqrt a$ shows that the optimum is at least $r$ exactly when
+$$
+F=(a-2r^2)^2v-r^2a^2\ge0 .
+$$
+
+First suppose $b\ge b_*$ and put $r^2=(1+3b)/16$. Then $a\ge b\ge2r^2$, and expansion gives
+$$
+64F=(1-b)(2t-1)^2\,\cdot\,
+\bigl[4(1-b)^2t^2-2(1-b)(1+3b)t+2b^2+3b-1\bigr].
+$$
+Since $b_*>3/7$, the bracket is nonincreasing on $[0,1]$. Its value at $t=1$ is $12b^2-9b+1\ge0$. The choice $x=y=1/2$ attains $r$.
+
+For $0<b<b_*$ take $r=\beta(\sqrt{b+8}-\beta)/4$. Equivalently $b=2r^2/(1-r)$, so $a\ge b\ge2r^2$ and $0<r<(1+\sqrt{33})/16<3/7$. After substituting for $b$, put $K(t)=4(1-r)^3F/[(1-t)(1+r)(2r-1)]$. Cancelling common factors gives a cubic whose discriminant is
+$$
+4r^2(8r^2-r-1)(32r^4+28r^3+3r+1)(r+1)^3(2r-1)^3(r-1)^7<0 .
+$$
+Thus $K$ has exactly one real root, which is simple. Its endpoint values $K(0)=r^2(2r-1)(8r^3-7r^2+2r+1)$ and $K(1)=8r^3(4r^3-r^2+2r-1)$ are both negative. For the first, the concave polynomial $1+2r-7r^2$ is positive at both ends of $[0,1/2]$. For the second, the cubic in parentheses is strictly increasing and still equals $-4/343$ at $3/7$. Hence $K<0$ on $[0,1]$ and $F\ge0$. Equality is attained at $y=0$ and $x=(\sqrt{b+8}-\beta)/4$.
+
+At $b=b_*$ both displayed pairs attain the minimum. At $b=1$ any $y$ with $x=1/2$ gives half-distance $1/2$. At $b=0$ the two expressions vanish together precisely at $(x,y)=(0,1/\sqrt2)$ and $(1/\sqrt2,0)$, so exact observations can fit both signs. The sign images are compact. Applying the triangle inequality and taking the midpoint of a closest pair gives the noise-radius assertion.
+:::
+
+At $\beta=1/2$ the radius is $(\sqrt{33}-1)/16\approx0.296535$. At $\beta=4/5$ the minimizing pair lies on the second branch and the radius is $\sqrt{73}/20\approx0.427200$. [Polynomial identities, discriminant and numerical replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434282552)
+
 <a id="mirror-quarter-bridge-mixture-two-times"></a>
 
 **How can terminal-component returns estimate the fractions of all three preparations?** `MODEL` In each trial choose one of the [three preparations](#mirror-quarter-native-zero-clock-three-returns) with fixed probabilities $(w_0,w_1,w_2)$. In order these are terminal observation with a retained ordinate, midpoint projection with retention, and midpoint projection with a redraw. Use the same fractions at both durations and the preceding conditional calibrations for spectral draws and projections. For half-duration $t_q=\log(q)/3$ put $f=F(\log q),g=F(\log(q^2))$. The three pure terminal return rates are
@@ -120,6 +158,30 @@ With exact spectral calibration and absolute error at most $\delta$ in each retu
 `CERT` Fix the first setting at $q=2$. For the complete width-one spectrum, choosing $q=3$ for the second row gives $-0.00772<D<-0.00296$ and $54.24<K<150.04$. Choosing $q=121=11^2$ gives second-row pure return rates in $(0.47437,0.48007)$, $(0.59452,0.60031)$ and $(0.48814,0.49382)$, respectively, with $0.02074<D<0.02402$ and $K<10.88$. Both settings independently sample the same mechanism mixture. The first duration separates the three pure mechanisms, and the second supplies the extra row needed to identify their fractions.
 
 For replication, use the first 10142 positive heights with radius $3\cdot10^{-9}$ in the cosine numerators of $F$ and apply the preceding omitted-mass bound to each numerator. Evaluate $a_q=(4+12g-8f-8f^2)/27$, $b_q=(4+4g-8f^2)/27$ and $a_q-b_q=8(g-f)/27$ directly before enclosing the determinant and $K$. If only this prefix normalized on itself is used to calibrate the $(2,121)$ templates, its inverse gain is below $9.765$. Enclosing the differences between all six prefix and full-spectrum pure probabilities gives an absolute discrepancy below $0.00331$ for each. Nonnegative mixing carries that same bound to each return rate. Using the prefix inverse on full-spectrum data therefore gives weight errors at most $9.765(\delta+0.00331)$. The first term accounts for measurement error and the second for the finite calibration table. [Height table and full-spectrum tail bound](#mirror-quarter-native-zero-clock-three-returns)
+
+<a id="ou-klein64-spectral-visibility"></a>
+
+**How many harmonics recover a route sign when the contrast is also unknown?** `MODEL` Read the [Klein64 reference bit](#ou-klein64-shared-phase-recovery) at positive integer gains. With one hidden phase, compare the positive route at $\theta=\pi/4$ with the negative route at $\theta=3\pi/4$, both at full contrast. Their first three means agree: $(1/\sqrt2,0,-1/\sqrt2)$. The fourth means are $-1$ and $+1$. More generally, let $u=s(1-\eta)\in[-1,1]$ be the signed visibility, where $s$ is the transport sign and $\eta$ the fraction of coherence lost. Let a fixed mixture of at most $m\ge1$ phases have positive weights $w_\ell$ summing to one. The mean at gain $k$ is $y_k=u\sum_\ell w_\ell\cos(k\theta_\ell)$. All gains use the same mixture. Gain zero would read $u$ directly and is excluded.
+
+::: {.lemma #lem-ou-visibility-flat-floor title="Multiplicity of the spectral floor of a contact Gram matrix" lean="D5/S3/Observer/Tomography/ToeplitzFlatFloorMultiplicity.toeplitz_flat_floor_multiplicity"}
+Let $M<N+1$ unit complex contacts $z_r$ have weights $a_r>0$, and let $\omega$ be real. For indices $0\le j,k\le N$, the matrix with entries $\omega\delta_{jk}+\sum_r a_r z_r^j\overline{z_r^k}$ is $\omega I$ plus the adjoint product of the analysis matrix with entries $\sqrt{a_r}\,\overline{z_r^j}$. Its least spectral value is $\omega$, with eigenspace dimension at least $N+1-M$.
+:::
+
+::: {.proof #pf-ou-visibility-flat-floor}
+The analysis matrix $C$ maps $N+1$ inputs into $M$ outputs. Its kernel has dimension at least $N+1-M$. On this kernel the shifted matrix acts by $\omega$. In every direction its quadratic form exceeds or equals $\omega$ times the squared norm because the remaining term is $\|Cx\|^2$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.proposition #prop-ou-klein64-spectral-visibility title="Recovery of signed visibility from consecutive harmonics" status="written-proof" proof="pf-ou-klein64-spectral-visibility" source="Issue #6142, comment 7433931778" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1573"}
+Index a symmetric matrix $A$ from $0$ through $4m$. Set its diagonal to zero and its off-diagonal entries to $y_{|i-j|}$. Then $u=-\operatorname{median}\lambda(A)$. If each mean has absolute error at most $\epsilon\ge0$, the smallest possible worst-case absolute estimation error is $\min(4m\epsilon,1)$. The first $4m-1$ positive gains can give identical noiseless means for opposite unit visibilities.
+:::
+
+::: {.proof #pf-ou-klein64-spectral-visibility}
+Write $G_{ij}=\sum_\ell w_\ell\cos((i-j)\theta_\ell)$. The addition formula expresses each phase contribution as two outer products, from the vectors with entries $\cos(j\theta_\ell)$ and $\sin(j\theta_\ell)$. Hence $G$ has rank at most $2m$ and diagonal one. Since $A=u(G-I)$, at least $2m+1$ of its $4m+1$ eigenvalues equal $-u$, including when $u=0$. Under noise the absolute row sums of the perturbation are at most $4m\epsilon$. This bounds its spectral norm and therefore the displacement of the middle eigenvalue. Clip the recovered value to $[-1,1]$ if $4m\epsilon<1$, and return zero otherwise.
+
+To see sharpness, split the nontrivial $(4m+1)$-st roots of unity into two groups of $m$ conjugate pairs each. Give each pair weight $1/m$ within its group. For every $1\le k\le4m$ the sum of the $k$-th powers over both groups is $-1$. Taking cosines counts each pair once, so the reading on the first group with visibility $+h$ minus the reading on the second with visibility $-h$ is $-h/(2m)$ in every coordinate. At $h=\min(4m\epsilon,1)$ their midpoint obeys the noise bound for both, forcing absolute error at least $h$ for one. For the noiseless obstruction use the $4m$ roots of $z^{4m}=-1$ and the same grouping. Their power sums vanish for $1\le k<4m$, giving the claimed collision.
+:::
+
+`ARGUED` If $|u|\ge v_0>0$, the sign is uniformly recoverable precisely for $\epsilon<v_0/(4m)$, with $v_0\le1$. At equality the midpoint construction applies with $h=v_0$. In the book's classical RH setting at fixed $t\ne0$, Landau's formula bounds each fixed nonconstant Fourier sum over the positive zero ordinates through height $H$ by $O_{k,t}(H)$. The zero count grows as $\Theta(H\log H)$, so Weyl's criterion gives dense phases $\gamma t$ modulo $2\pi$. A source free to choose its atoms and weights from these phases can approximate the extremizers. The prescribed infinite [zero-spectrum Gram matrix](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram) requires separate rank or tail control. The observable here measures transport relative to the reference. Comparing the routes' proper times requires an independent clock reading. [@thm-ou-ch03-imported-rh]
 
 **Does the full zero clock preserve the sign of relative transport?** `MODEL`
 Use the [Klein64 reference bit with a shared phase](#thm-ou-klein64-shared-phase-recovery).
@@ -302,6 +364,32 @@ $$
 At a common observation frequency and total travel time, changing how many intervals share the sampled ordinate suffices to produce these three limits.
 
 For $k\to\infty$ take $L=n/\sqrt k$. Writing the ordinate as $Ly$ gives single-block kernel $1-\lambda(3sy/\sqrt k)^k$. It converges locally uniformly to $1-e^{-3s^2y^2}$ and is bounded by $\min(2,3s^2y^2)$. The scaled count and tail bounds in the preceding experiment give $1-\theta_{n,k}\sim C_s\log(L)/L$. This deficit tends to zero. Raising the eigenvalue to the $n/k$ power gives leading logarithm $-C_s\log(n/\sqrt k)/\sqrt k$. At the critical scale $\log(n/\sqrt k)\sim\log n$. For fixed $k=K$, let $S_K$ be the sum of $K$ independent uniform draws from $\{-1,0,1\}$. Then $\lambda(x)^K=\mathbb E\cos(xS_K)$. Substituting the central cosine cusp gives $1-\theta_{n,K}\sim3|s|\mathbb E|S_K|\log n/(2Zn)$. Since $\mathbb E|S_K|>0$, bounded block lengths also yield the first limit.
+
+<a id="ou-clock-sharing-separable"></a>
+
+**When every pair of clocks agrees in law, what can two laboratories still read?** `MODEL` Compare two equally likely preparations in the [Klein64 reference-bit experiment](#ou-klein64-shared-phase-recovery). Preparation I shares a single clock draw across three bits with probability $1/3$ and otherwise draws all three independently. Preparation II always shares exactly one pair, chosen uniformly, with an independent draw for the remaining bit. Under both preparations any given pair shares with probability $1/3$. Each trial also has an independent, fair, hidden route sign $s=\pm1$. Given the sign and ordinates, prepare the bits independently with visibility $0<v\le1$, diagonal entries $1/2$, and upper-right entry $sv e^{-it\Gamma}/2$. Independent clock draws use the same symmetric law. Add a fourth bit that reuses the third ordinate and has an independent conditional preparation.
+
+::: {.proposition #prop-ou-clock-sharing-separable title="Optimal discrimination of clock sharing with a hidden route sign" status="written-proof" proof="pf-ou-clock-sharing-separable" source="Issue #6142, comment 7434628734" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
+The optimal success on the original three bits is $1/2$. Write $F(t)=\mathbb E\cos(t\Gamma)$ and let $c,e,f,g$ stand for $F(t),F(2t),F(3t),F(4t)$ respectively. Put
+$$
+ A=(1-e)(1+e-2c^2),\qquad B=c(2ce-c-f),\qquad C=g-e^2-2cf+2c^2e .
+$$
+Optimal joint success on the four bits is $1/2+v^4G/96$, where $G=|A|+2|B|+|C|$. Any division of the bits into two nonempty laboratories attains this value with joint operations within each lab and classical communication between them. If every measurement effect is fully separable across the four bits, optimal success is $1/2+v^4L/96$, where
+$$
+ L=\max_{-1\le r\le1}\left(\sqrt{A^2+B^2+2ABr}+\sqrt{B^2+C^2+2BCr}\right).
+$$
+Individual measurements along four fixed equatorial axes attain this latter probability. The optima coincide exactly when $B=0$ or $AC\ge0$.
+:::
+
+::: {.proof #pf-ou-clock-sharing-separable}
+Averaging the fair sign eliminates every matrix entry at odd Hamming distance. Entries at distance zero or two involve at most two clock draws, whose joint laws agree. Thus the original three-bit averages coincide. The four-bit difference $\Delta=\rho_{\rm I}-\rho_{\rm II}$ can survive only between complementary binary words. Opposite exponents on the third and fourth bits cancel their shared phase. Orient the four remaining pairs so that both final exponents are negative. The entries for first signs $++,+-,-+,--$ are $v^4(A,B,B,C)/48$. For instance, at $++$ full sharing gives phase factor one, the three pair-sharing terms sum to $e^2+2c^2$, and independent redraws give $c^2e$. Each complementary pair is a two-dimensional block with eigenvalues equal to its entry and its negative. The equal-prior success formula $1/2+\|\Delta\|_1/4$ gives the joint bound.
+
+Across a bipartition each lab first projects onto its local planes spanned by a word and its complement. This preserves every relevant coherence. After the plane indices are exchanged, the two logical bits have at most two complementary coherences. Their signs can be matched by the sum and difference of two equatorial measurement angles. The labs can choose both angles to realize the required sum and difference, then compare the product of their binary outcomes to attain the optimum in each block.
+
+Refine all effects of a fully separable measurement into positively weighted rank-one product effects. In a unit product vector the complementary amplitude products have a common modulus at most $1/16$, attained on the equator of every bit. The four surviving phases give an adjustable overall phase and two unit complex numbers $x,y$ with relative factors $1,x,y,xy$. Each product expectation $|\langle\Delta\rangle|$ is therefore at most $2v^4/(16\cdot48)$ times $\max_{|x|=|y|=1}|A+B(x+y)+Cxy|$. The traces of all refined effects sum to $16$. In the equatorial product basis attaining this maximum, reversing one binary outcome changes only the overall sign, so every term attains the bound. Maximizing first over $y$ gives $|A+Bx|+|B+Cx|$, and $r=\Re x$ yields $L$. When $B\ne0$ and $AC<0$, the two summands require opposite values of $r$ to attain their individual upper bounds. In all other cases both bounds can be attained together.
+:::
+
+`CERT` On the book's classical RH input, normalize weights $1/(1+\gamma^2)$ over all signed zero ordinates with multiplicity. At $t=\log3$ one gets $A>0,B<0,C>0$, so individual readings attain joint success. At $t=\log5$ the bounds are $A>0.5711,-B>0.1289,-C>0.1632$. Put $a=|A|, b=|B|, d=|C|$. Rationalizing the two triangle deficits gives $G-L\ge2\min(ab/(a+b),bd/(b+d))$ for these opposite signs and positive moduli. The success advantage of the two labs over fully separable measurements thus exceeds $0.0015v^4$. The calculation encloses the first $10142$ ordinate pairs and bounds all omitted terms by the remaining normalized mass. This experiment tests clock sharing. Comparing the elapsed proper times of the two routes requires a separate clock reading. [@thm-ou-ch03-imported-rh] [Full-spectrum replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434628734)
 
 <a id="mirror-quarter-zero-clock-height-scale"></a>
 
