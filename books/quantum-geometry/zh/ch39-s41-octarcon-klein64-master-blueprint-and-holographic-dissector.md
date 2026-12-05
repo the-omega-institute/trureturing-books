@@ -117,6 +117,8 @@ $$
 
 在同一公平门协议下，给定带符号终端算子 $G_t=g$ 后，Robin 射线极小余量的平均值是多少？按符号 $(+,-)$ 的字典序将八个 Hurwitz 单位 $(1\pm i\pm j\pm k)/2$ 编为 $s_a$。从哨兵 $1$ 依次写入门 $T_{s_a,s_b}$ 的数字 $8a+b$ 得到 $q$，新门左复合。三帧后有 $640$ 个词给恒等算子，其中 $189$ 个满足 $3\mid q$。对每个奇数 $d>1$、余类 $r$ 和全部 $288$ 个终端 $g$，联合概率 $\Pr(q\equiv r\pmod d,G_t=g)$ 与 $1/(288d)$ 之差的绝对值为 $O(\exp[-ct/(1+\ln d)])$，其中 $c>0$ 为绝对常数。令 $C=e^\gamma$、$h=\ln64$、$m(q)=\min_{k\ge0}R(64^kq)$，则 $\mathbb E[m(q)\mid G_t=g]=C\ln(th)-\pi^2/4+(C/t)[\log_{64}t+P(\log_{64}t)]+o(1/t)$。奇约数给出 $\pi^2/4=2\sum_{d\ {\rm odd}}d^{-2}$。深度 $k$ 取整数，使全部终端共有一个连续的一周期函数 $P$，其峰谷差大于 $0.1534874353$。余项对各终端一致，推导无须假设 RH。[书面混合证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433860315) · [周期修正的推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433898363)
 
+若重复固定的门 $1$ 或 $63$，两者每三帧都回到同一恒等算子。两条射线到达最低余量所需的平均补帧数之差随深度窗口振荡。[等权深度的帧差](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-identity-depth-average)
+
 平均要补多少个零帧才能到达最低点？记 $k_t$ 为从 $q_t$ 起首次达到最低点所需的补零帧数，起点已最低时 $k_t=0$。对上述同一组方向与奇数 $M$，
 $$
 \frac{1}{T}\sum_{\substack{3\le t\le T\\ M\mid q_t}}\bigl(\log_{64}t-k_t\bigr)
