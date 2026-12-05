@@ -213,6 +213,29 @@ The recurrence gives $F(h,t)=1-7/(6\cdot2^h)$ for $t\ge h$, so $L_h(t)$ is const
 | $4$ | $1/24$ | $1/24$ | $67/72$ | $17/24$ | $17/24$ |
 | $8$ | $1/24$ | $1/72$ | $11/16$ | $139/144$ | $41/48$ |
 
+::: {.theorem #thm-ch39-klein64-output-height title="Rank-two fraction at cumulative output height" status="written-proof" proof="pf-ch39-klein64-output-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, cumulative output height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1565"}
+Fix a positive integer depth $n$ and write the cumulative retention $0<r^n=p/q\le1$ in lowest terms. Take all rational points of the output ellipse whose least common denominator satisfies $D\le H$, counting each point once. Let $R(H)$ be the fraction with minimum rational preparation rank two. On both the open and closed ellipses,
+
+$$
+\lim_{H\to\infty}R(H)=
+\begin{cases}
+1/3,&p,q\ \text{both odd},\\
+1-7/(6\cdot2^{v_2(p)}),&p\ \text{even},\\
+7/36+1/(18\cdot4^{h-1}),&q\ \text{even},\quad h=v_2(q).
+\end{cases}
+$$
+
+Among the pooled points, the share with $v_2(D)=s$ tends to $w_0=4/7$ for $s=0$ and $w_s=3/(7\cdot2^s)$ for $s\ge1$. For example, cumulative retentions $1/2,1/4,1/8$ give $1/4,5/24,19/96$, respectively.
+:::
+
+::: {.proof #pf-ch39-klein64-output-height}
+Write $A=\pi p/q$. The full grid with denominator $d$ contributes $Ad^2+O_{p,q}(d+1)$ points to either ellipse, since only unit squares near the boundary affect the error. Möbius inversion over the common divisors of both numerators and $D$ gives the number of points of least common denominator exactly $D$ as $N_D=A J_2(D)+O_{p,q}(D\log(2D))$, where $J_2(D)=\sum_{e\mid D}\mu(e)(D/e)^2$. Summing through $H$ incurs an error of $O_{p,q}(H^2\log(2H))$.
+
+Sum over $D=ed$ and use $\sum_{d\le y}d^2=y^3/3+O(y^2)$, with $y^3/6+O(y^2)$ for the odd terms. This gives $\sum_{D\le H}J_2(D)\sim H^3/(3\zeta(3))$, and $4H^3/(21\zeta(3))$ as the main term for odd $D$. Their ratio is $4/7$. Write $D=2^s v$ with $v$ odd. For $s\ge1$, multiplicativity gives $J_2(D)=3\cdot4^{s-1}J_2(v)$, with $v\le H/2^s$. The weight of this layer is therefore $w_s=(4/7)\,3\cdot4^{s-1}/2^{3s}$. These weights sum to one, so one can take limits over finitely many valuation layers and then let their number grow.
+
+For odd $q$ the exact-denominator rank fractions have a common limit, and every finite initial set of denominators has vanishing weight. For even $q$ the preceding theorem gives the limit $L_h(s)$ on layer $s$. Insert its correction for primitive pairs and shift the absolutely convergent series to obtain $M_h=\sum_{s\ge0}w_sL_h(s)=\sum_{s\ge0}2^{-s-1}F(h,s)$. The recurrence gives $M_1=1/4$ and $M_h=1/48+M_{h-1}/4+1/8$ for $h\ge2$. The first term comes from $s=0$ and the last from the additive term $1/2$ at $s\ge2$. Solving gives the stated limit. [Written population and weight calculation](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7432861207) · [Evaluation of the series](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7431064573)
+:::
+
 ### Dyadic output grids as a sampling comparison
 
 ::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="Rank-two fraction on the exact dyadic output grid" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}

@@ -837,6 +837,14 @@ $$
  \frac{3\kappa |dN_p(e_1)|^2h_0^2}{Z}\,L^6\log(1/L).
 $$
 
+<a id="mirror-arc-qomega-natural-clock-aperture"></a>
+
+**要看清两条短路径上的零点配对，共同增益要有多大？** `MODEL` 对离腰部和腰部斜向的路径对采用[同一把钟尺](#mirror-arc-qomega-waist-common-scale)。令 $L$ 为两条路线共同的物理总长，固定增益单位 $\kappa>0$，记 $x=\kappa C_2$、$y=\kappa C_3$、$\delta=x-y>0$。在每个设置 $|t|\le H$ 下，对前八对共轭零点纵坐标的同一联合分布观测总体复均值 $\mathbb E e^{it(xX-yY)}$。
+
+`ARGUED` 当 $0<\delta/x\le0.00034$ 时，全部 $256$ 个载频的最小间距为 $d\delta$，其中 $d=2.4083542687675\ldots$ 是 $16$ 个带号纵坐标的最小间距。同一 $X-Y$ 类内的频差为 $\delta(Y-Y')$，对角类达到下界。 `CERT` Arb 区间包围给出不同 $X-Y$ 层级的最小间距 $d_0>0.05945$、$g_{\max}<43.328$ 和 $d<2.409$。由 $d_0-(2g_{\max}+d)\,0.00034>0.029$，跨类频差大于 $d\delta+0.029x$。
+
+`ARGUED` 将复均值分别与各载波的共轭相乘，在 $[-H,H]$ 上取平均，得到对角元为一的矩阵。按载频排序，各行非对角项绝对值之和至多为 $2\sum_{j=1}^{255}1/(jHd\delta)$，在 $H\ge10.2/\delta$ 时小于 $1/2$。整个区间的复均值若误差至多为 $\eta$，每格配对概率的拟合误差至多为 $2\eta$。取两份相异而固定的联合分布，使其边缘分布及同步读数分别相同，失谐后的读数相差至多 $O(H\delta)$。所以误差放大倍率一致有界要求 $H=\Omega(1/\delta)$。上下界合起来，所需增益范围在离腰部构造中为 $L^{-4}$ 阶，在腰部斜向构造中为 $L^{-6}$ 阶。 [同步时不可区分的两份分布](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427252343) · [推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427387705)
+
 #### 中间段退化且保持原边次序时的分离 {#ou-actual-geodesic-one-two-middle-collapse}
 
 固定定向标架和起步占比 $A\in(0,1)$，并使 $A$ 与 $0,1,1/2$ 保持正距离。归一欧氏三段取 $u=Ae_1$、$v=Be_2$ 和 $w=C(qe_1+\sqrt{1-q^2}e_3)$，其中 $C=1-A-B$。令 $B,q$ 在零附近，并用带号 $B$ 作光滑延拓。$B=q=0$ 时，原边按 $Ae_1,(1-A)e_3$ 的次序排列。考虑此构型附近的实际路径对，并保持两段路径的第一、第二边依该次序。对所有充分小的 $L$ 及正的充分小 $B$，此邻域中具共同终点、等实际长度的两次和一次连接路径，其相对有符号旋转角至少为 $cL^2B$，其中 $c>0$。
