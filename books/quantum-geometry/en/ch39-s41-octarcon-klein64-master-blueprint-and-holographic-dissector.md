@@ -413,6 +413,30 @@ Each cube rotation permutes the eight input-output pairs, so uniqueness makes $L
 The extrema follow from $0\le e_2\le1/3$ and $0\le e_3\le1/27$. The uniform spherical moments are $\mathbb E[X^2Y^2]=1/15$ and $\mathbb E[X^2Y^2Z^2]=1/105$. Finally set $d_i=n_i^2-1/3$ for $n=(X,Y,Z)$. Using $\sum_i d_i=0$ gives $L=(13/16)\sum_i d_i^2-(9/4)d_1d_2d_3$. Write $n=v\cos\theta+t\sin\theta$ at a vertex $v$ with unit tangent $t$. Since $v_i^2=1/3$, we get $\sum_i d_i^2=(4/3)\theta^2+O(\theta^3)$. [Uniqueness certificate and preparation error](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428705188)
 :::
 
+::: {.theorem #thm-klein64-reversible-cube-code title="Reversible cube code and its rational address algebra" status="written-proof" proof="pf-klein64-reversible-cube-code" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7429100536" request="https://github.com/the-omega-institute/trureturing-requests/issues/1530"}
+Encode each cube vertex $v\in\{\pm1\}^3$ by $k\ge1$ copies of the pure qubit with Bloch vector $v/\sqrt3$. A deterministic quantum channel maps every encoded ray to the same number of copies of its antipode exactly when $6\mid k$. The three copy counts answer different questions.
+
+| Input → output | What can the device preserve? |
+| --- | --- |
+| $5\to1$ | [@thm-klein64-cube-antipode] guarantees one exact antipodal qubit. |
+| $6\to6$ | This is the first reversible equal-copy code. The eight codewords span seven dimensions. |
+| $12\to12$ | This is the first reversible code with eight linearly independent vertex addresses. Its rational endomorphism algebra has dimension $64$. |
+:::
+
+::: {.proof #pf-klein64-reversible-cube-code}
+Write $s_v=\psi_v^{\otimes k}$. Spin flip conjugates the overlaps of the single-copy states. A Stinespring isometry sending each pure input to its pure antipodal output attaches a unit environment vector to that output. On every edge of nonzero overlap, preservation of inner products forces the two environment vectors to have overlap of modulus one. These edges connect all eight vertices, so the environment vectors differ only by phases. Consequently a unitary on the code span implements inversion exactly when the input Gram matrix agrees with its conjugate up to vertex phases. Fixing phases along a spanning tree leaves one test for each cycle: the $k$th power of its overlap product must be real. An isometry on the span extends to a unitary on the full input space.
+
+For unit Bloch vectors $a,b,c$, the triangle product is $(1+a\cdot b+b\cdot c+c\cdot a+i\det(a,b,c))/4$. The possible Hamming side lengths are $(1,1,2)$ and $(2,2,2)$, with phases $\pm\pi/6$ and $\pm\pi/2$, respectively. The first forces $6\mid k$. Every cycle of length at least five has a chord since each vertex has only one nonneighbor. A chordless four-cycle uses two antipodal pairs, and a vertex from a third pair joins it to four triangles. Reversing an edge in the cycle product contributes its conjugate, so the triangle tests suffice. [Frozen Bloch triangle formula](lean:D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch)
+
+In a Dicke basis the eight spinor powers form a row- and column-scaled Vandermonde matrix at eight distinct coordinates. Its rank is $\min(8,k+1)$. At six copies the proper rotations act in the ordinary spin-three representation. A unitary fixing all eight rays is scalar on their span by connectedness. Thus the inversion unitary $U$ can be phased so $U^2=I$, and for each rotation $R$ we have $UR=\pm RU$. Taking determinants in seven dimensions forces the plus sign. This represents the full cube group; tensoring blocks of six implements the same symmetries at larger multiples.
+
+At twelve copies all cycle products have phase zero. Choose phases along the tree again. The resulting Gram entries at Hamming distances $0,1,2,3$ are respectively $1,64/729,1/729,0$, since a single-copy squared overlap is $(1+a\cdot b)/2$. The off-diagonal row sum is $195/729<1$. The eight codewords define a rational inner-product space with Gram matrix $G$. In its vertex basis the full endomorphism algebra is $M_8(\mathbb Q)$ with adjoint $A^\sharp=G^{-1}A^TG$. Each matrix unit $E_{uv}$ sends basis vector $v$ to $u$ and annihilates the others. Thus $E_{uv}E_{wx}=\delta_{vw}E_{ux}$ and $\sum_uE_{uu}=I$. The Hamming isometries $C_2^3\rtimes S_3$ preserve $G$ and send $E_{uv}$ to $E_{gu,gv}$ by conjugation. [Construction and proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429100536)
+:::
+
+These eight independent addresses have nonzero overlaps. A measurement allowed to return “inconclusive” can identify one vertex without error with optimal worst-case success $20/27$. For an ordered pair of independently prepared addresses the optimum is $400/729$. [Reciprocal states and Gram spectrum](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429121873)
+
+For a prescribed output count $m=6a+r\ge1$, $0\le r<6$, the least input count for an exact antipodal conversion is $6a+b_r$, where $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$. [All deterministic copy conversions](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132)
+
 ::: {.proposition #prop-klein64-octant-invariant-frames title="Twelve closed frames invariant under octant holonomy" status="written-proof" proof="pf-klein64-octant-invariant-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7425268036" request="https://github.com/the-omega-institute/trureturing-requests/issues/1491"}
 On the two labeled four-slot orbits, consider real symmetric positive semidefinite density matrices of trace one that are invariant under these simultaneous permutations. Multiply the off-diagonal entries by $c$, then square the matrix and divide by the trace of its square. This beat preserves a five-dimensional state space. At retention $c=1/2$ it has exactly twelve closed frames, all with rational entries.
 :::
