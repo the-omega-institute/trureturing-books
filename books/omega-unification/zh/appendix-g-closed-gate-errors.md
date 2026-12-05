@@ -712,6 +712,24 @@ $$
 $$
 将 $T=G^2/2$、$G'=-(G-2)\lambda$、$\Delta=G(G-2)/2$ 代入，再乘同一扇形面积矩的系数 $-2/3$，得到所述公式。缩放后隐函数 Jacobian 的对角元为 $1/2$、$g_0$ 及此系数，仍如前选取 $g_0=\pm2$。三段减两段的对数重叠时钟差仍以 $-2|dN_p(e_1)|^2L^2m$ 为首项。由主曲率，在此标架中 $|dN_p(e_1)|^2=2a_1^2+T(1-a_1^2)$。
 
+#### 由等输运路径读出曲率
+
+离腰部的相位首项系数随出发方向而变。用六个方向的等输运路径对进行比较，可以恢复这种方向依赖并求出当地角向截面曲率。
+
+<a id="mirror-arc-qomega-octarcon-six-curvature-directions"></a>
+
+**观察者能从等端点、等长、等旋量输运的路径对读出当地曲率吗？** `MODEL`  在[等输运路径对的几何构造](#ou-actual-geodesic-one-two-offwaist-equivalence)中，取弧体离腰部的正则点，取两条路径在 $L\to0$ 时共同的极限单位出发方向 $v$，安装一次和两次正交的[等输运短程路径对](https://github.com/the-omega-institute/trureturing-books/pull/7607)。设物理总长为 $L$，三段路径中最短一段占比为 $m$，且 $\beta_v=\lim m/L^2>0$。$L$、半径 $f$ 和曲率均按书中同一固定长度单位取数值。$C_2,C_3$ 分别是两段、三段路径上 $-\log(N_{\rm start}\cdot N_{\rm end})$ 的逐段累加，每到接点便重置参考法向。[谱实验](#ou-actual-geodesic-one-two-rh-phase)在两条完整路径上共用一次带号零点抽样，按解析重数给每个 $\gamma$ 配置以零为中心、宽度 $1/2$ 的权重 $1/[2Z(1/4+\gamma^2)]$，所有安装共用未知增益 $\kappa>0$。记 $D_v$ 为 $1-\mathbb E\cos(\kappa\gamma(C_2-C_3))$ 除以 $L^4\log(1/L)$ 后的极限。路径构造给出累计钟差 $C_2-C_3\sim 2\beta_v |dN_p(v)|^2L^4$。用书中[积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)，可将观测归一化为
+
+$$
+Y(v)=\frac{Z D_v}{2\beta_v}=\kappa\bigl[T-(T-2)(v\cdot U)^2\bigr],\qquad Z=(2+\gamma_{\rm E}-\log(4\pi))/2 .
+$$
+
+其中 $U$ 为单位子午方向，$T=K_t$ 为角向截面曲率。书中定标给出 $|dN_p(U)|^2=2$ 和 $T=(2+1/f)^2/2$。
+
+`ARGUED` 对以 $e_1=v$ 出发的定向标准正交标架，记 $G=K_m=2+1/f\ge4+2\sqrt2$、$\lambda=f'/f\ne0$、$a_1=e_1\cdot U$ 和 $a_3=e_3\cdot U$。[一般标架下的计算](https://github.com/the-omega-institute/trureturing-books/blob/838f1747f96b3892990b1d1c8b71613d9aae4b31/books/omega-unification/zh/appendix-g-closed-gate-errors.md#L694-L713)给出 $\beta_v=c^2/4$，其中 $c=-(G-2)\lambda a_3[1-(1+4/G)a_1^2]/3$。为在给定点同时安装六个标架，先取一组使 $U=(1,-1,0)/\sqrt2$ 的正交坐标轴 $v_1,v_2,v_3$。依次取三根轴及 $12,13,23$ 三个两轴和的平分方向，所得 $a_1^2$ 分别为 $1/2,1/2,0,0,1/4,1/4$。对每个 $v$，沿 $U$ 在 $v^\perp$ 上的投影取 $e_3$，则 $a_3\ge1/\sqrt2$ 且 $1-(1+4/G)a_1^2\ge(G-4)/(2G)>0$。这组安装中的六个方向均满足 $\beta_v\ge(G-2)^2\lambda^2(G-4)^2/(288G^2)>0$。若 $U$ 未知，对预设的六个完整标架施以同一次按 Haar 概率均匀抽取的旋转。对每个标架，旋转后坐标中的例外方向满足 $a_3=0$ 或 $a_1^2=G/(G+4)$，在单位球上只占有限条面积为零的圆。六个标架因而几乎必然都有 $\beta_v>0$，可分别测量各自的 $m/L^2$ 极限来定标。
+
+对称矩阵的对角元为 $M_{ii}=Y(v_i)$，非对角元为 $M_{ij}=Y((v_i+v_j)/\sqrt2)-(M_{ii}+M_{jj})/2$。最小特征值给出 $2\kappa$，相应的特征直线给出子午轴。二重最大特征值给出 $\kappa T$，于是当地球面纤维半径为 $f=1/(\sqrt{2T}-2)$。每项归一化读数若误差至多为 $\epsilon$，则三个特征值各自的误差至多为 $5\epsilon$。令 $\eta=5\epsilon$、$g=\kappa(T-2)$。当 $\eta<\min(2\kappa,g/2)$ 时，以最小特征值的一半估计增益，以最大与最小特征值之比的两倍估计 $T$，两项绝对误差分别至多为 $\eta/2$ 和 $(T+2)\eta/(2\kappa-\eta)$。估计子午轴与真轴夹角的正弦至多为 $\eta/(g-\eta)$。原始数据若满足 $|\widehat D-D|\le d$、$|\widehat\beta-\beta|\le b<\beta$，则归一化误差至多为 $Z(d+|D|b/\beta)/[2(\beta-b)]$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426414338)
+
 #### 腰部斜向出发时的精确带号等价 {#ou-actual-geodesic-one-two-waist-oblique}
 
 在腰部选取定向出发标架，令子午分量 $a_1=\langle e_1,U\rangle$、$a_3=\langle e_3,U\rangle$ 满足
@@ -759,6 +777,115 @@ $$
  \frac{3\kappa |dN_p(e_1)|^2h_0^2}{Z}\,L^6\log(1/L).
 $$
 
+#### 中间段退化且保持原边次序时的分离 {#ou-actual-geodesic-one-two-middle-collapse}
+
+固定定向标架和起步占比 $A\in(0,1)$，并使 $A$ 与 $0,1,1/2$ 保持正距离。归一欧氏三段取 $u=Ae_1$、$v=Be_2$ 和 $w=C(qe_1+\sqrt{1-q^2}e_3)$，其中 $C=1-A-B$。令 $B,q$ 在零附近，并用带号 $B$ 作光滑延拓。$B=q=0$ 时，原边按 $Ae_1,(1-A)e_3$ 的次序排列。考虑此构型附近的实际路径对，并保持两段路径的第一、第二边依该次序。对所有充分小的 $L$ 及正的充分小 $B$，此邻域中具共同终点、等实际长度的两次和一次连接路径，其相对有符号旋转角至少为 $cL^2B$，其中 $c>0$。
+
+为参数化两段，仍取 $M=(1-|d|^2)/2$、$Z=2A_3$ 和 $Z_\perp=Z-(Z\cdot\widehat d)\widehat d$。选取 $s(1-s)=M$ 在 $B=q=0$ 时等于 $A$ 的根，并将对齐的两段面积绕 $\widehat d$ 旋转角 $\tau$。因 $A\ne1/2$ 且极限处 $Z_\perp\ne0$，两段方向公式光滑。沿测地线移动标架，并由终点条件解出两段的分率与两个倾角。欧氏导数可逆，因为长度分率导数是 $e_1-e_3$，其在 $Ae_1+(1-A)e_3$ 上的内积为 $2A-1$，两个倾角导数则张成终点方向的垂面。加上剩余的扭角参数，该图覆盖此处所有同次序的邻近配对路径。将实际相对旋转除以 $L^2$ 再用基点曲率校正，得到关于 $(L,B,q,\tau)$ 的光滑量。
+
+取它在固定极限弦 $d_*=Ae_1+(1-A)e_3$ 垂面上的两个分量。这两个分量对 $(q,\tau)$ 的 Jacobian 在 $L=B=q=\tau=0$ 可逆。$B=0$ 时，对齐面积方向的差为 $\tfrac12AC(\sqrt{1-q^2}-(1-q))$，导数为 $AC/2$。扭转非零的两段面积给出独立的横向方向。故横向方程有唯一光滑解 $(q_*(L,B),\tau_*(L,B))$。在 $B=0$ 且 $q=\tau=0$ 时，去掉零长度中段后，实际三段与两段是按原次序行走的同一路径。于是 $q_*(L,0)=\tau_*(L,0)=0$，旋转差也消失。
+
+该解上的余下轴向分量有因子 $B$。在 $L=B=0$ 处的系数由精确欧氏行列式公式给出，为 $A(1-A)/(2|d_*|)$。具体地，$A_2\cdot d=0$，且 $A_3\cdot d=ABC\sqrt{1-q^2}/2$。在 $L=0$ 的横向零解上，以 $\widehat d_*$ 替代 $\widehat d$ 只增加 $O(B^2)$，因为旋转差和方向差各为 $O(B)$。该系数由连续性严格为正。与腰部反射论证相同，横向分量的一致反演界及轴向分量对 $(q,\tau)$ 的 Lipschitz 界，给出在较小固定邻域内完整校正向量的模至少为 $B$ 的正常数倍。曲率映射可逆，从而得到所述带号角下界。交换两段边序或取 $A=1/2$ 仍需另外分析。
+
+#### 兼有逐段重叠时钟的精确等价 {#ou-actual-geodesic-one-two-all-clock-equivalence}
+
+在任一固定的离腰部正则基点 $p$，存在任意短的一次及两次直角连接诱导测地线路径对，每段均为正长。两条路径具有共同终点、相同实际总长、相同带号旋量输运，以及相同的逐段端点法向重叠负对数之和。在此构造中，三段最短边占比渐近于 $L$ 的一个正常数倍。
+
+使用归一欧氏数据 $u=Ae_1$、$v=Be_2$、$w=C(qe_1+\sqrt{1-q^2}e_3)$、$C=1-A-B$，固定 $A\in(0,1)$ 且 $A\ne1/2$。令 $B,q$ 在零附近。$B=q=0$ 时，设 $C_*=1-A$、$d_*=Ae_1+C_*e_3$、$D=|d_*|$、$h=d_*/D$、$k=(C_*e_1-Ae_3)/D$、$n=e_1\times e_3=-e_2$。退化三段的首边为 $u_*=Ae_1$。选取具有同一定向面积的另一两段长度根，其首边为
+$$
+ X_*=\frac{C_*^2}{D}h+z,\qquad
+ u_*=\frac{A^2}{D}h+z,\qquad z=\frac{AC_*}{D}k.
+$$
+两多边形的定向面积均为 $T_0=(AC_*/2)n$。因 $A\ne C_*$，连接点不同。对邻近的 $B,q$，将对齐的两段面积绕当前欧氏弦扭转角 $\tau$，首段长由在中心等于 $C_*$ 的光滑根给出。
+
+在诱导度量中沿依次平行移动的标架行走。沿用实际两段的第一长度占比和两个附加倾角来匹配实际三段终点。这里两个倾角生成元作用于 $d_*$ 后张成 $h^\perp$。因 $C_*\ne A$，长度分率导数在弦方向上的分量非零，故 $L=0$ 的终点导数可逆。终点映射缩放后光滑经过 $L=0$，法坐标中的几何校正从 $L^2$ 阶开始，因而实际两段的分率与倾角相对欧氏值只需 $O(L^2)$ 修正。两路径的实际总长均为 $L$，连接处精确垂直。暂用带号 $B$ 延拓以求解方程，最后验证其严格为正。
+
+令 $D_{\rm spin}$ 为完整相对旋转向量除以 $L^2$ 再乘以基点曲率逆映射，符号取三段减两段。令 $D_{\rm clock}=(C_3-C_2)/L^2$，其中时钟按实际法向重叠逐段相加。两个量均光滑经过 $L=0$。时钟的光滑性来自单位法向恒等式和每段代价的二次消失。引入安装参数 $\theta$，在 $h,k$ 平面内转动两者并固定 $n$。选取初始实际安装，使子午单位方向 $U$ 满足
+$$
+ \langle U,h\rangle=0,\qquad \langle U,k\rangle\ne0,\qquad
+ \langle U,n\rangle\ne0.
+$$
+在 $\theta=0$ 处，$\langle U,h\rangle$ 对 $\theta$ 的导数为 $\langle U,k\rangle$。把 $D_{\rm spin}$ 分为垂直于安装后 $h$ 的两个分量及沿 $h$ 的一个分量。在 $L=B=q=\tau=\theta=0$，横向分量对 $(q,\tau)$ 的导数可逆。$B=0$ 时三段面积模与对齐两段面积模之差为 $AC_*(\sqrt{1-q^2}-1+q)/2$，其 $q$ 导数非零。扭转非零面积给出另一个独立横向方向。由欧氏行列式，轴向分量的 $B$ 导数为 $AC_* /(2D)>0$。其对 $q,\tau,\theta$ 的导数均为零，因为 $B=0$ 时行列式消失，两个面积都垂直于共同弦，且中心处面积差为零。
+
+设位移向量的法向度量为 $S=(dN_p)^{\mathsf T}dN_p=K_t I+(2-K_t)U\otimes U$。在 $L=B=q=\tau=0$，按 $\tfrac12\langle Sx,x\rangle$ 计算欧氏边 $x$ 所对应的归一重叠时钟。两条路径的两段分别交换弦方向上的分量，并保持垂向偏移 $+z,-z$。所得时钟差为
+$$
+ D_{\rm clock}=\frac{2(A^2-C_*^2)}{D}\langle S h,z\rangle
+ =\frac{2(2-K_t)AC_*(A^2-C_*^2)}{D^2}
+   \langle U,h\rangle\langle U,k\rangle.
+$$
+它在所选安装中为零，且 $\theta$ 导数非零。中心处横向旋量分量对 $\theta$ 的导数为零，因为在每个安装中欧氏面积都相等。依次使用变量 $(B,q,\tau,\theta)$，方程取轴向、两个横向和时钟。Jacobian 为分块下三角阵，对角块分别是 $AC_* /(2D)$、可逆的二维横向导数和非零的时钟导数。隐函数定理给出关于 $L$ 光滑的解，四个条件都精确成立。
+
+还需确定实际中段占比的符号。在中心平面构型，两欧氏三角形的一阶面积矩之差为 $(u_*-X_*)\otimes T_0/3$。用前面联络的三次项得到
+$$
+ \partial_L(h\cdot D_{\rm spin})
+ =\frac{(A-C_*)AC_*}{6D}
+   \langle h,\mathcal R_p^{-1}(\nabla_h\mathcal R)_p n\rangle
+ =\frac{(A-C_*)AC_*}{6D}\frac{\Delta\lambda}{G}\langle U,n\rangle,
+$$
+其中 $G=K_m$、$\Delta=K_t-K_m$、$\lambda=f'/f$。第二个等号来自 $h\perp U$ 及 $\nabla_h U=\lambda h$。由于该轴向方程对其余变量的导数均为零，精确解满足
+$$
+ \frac{B(L)}{L}\longrightarrow
+ -\frac{(A-C_*)\Delta\lambda}{3G}\langle U,n\rangle .
+$$
+取 $\langle U,n\rangle$ 的号与 $(A-C_*)\lambda$ 相反，使极限严格为正。三段首尾边和两段的长度占比都有正极限。故充分小的正 $L$ 下，所有边均正长，四个等式成立。由于首个连接点在首阶就不同，两条路径确为不同路径。单位元附近的共同注册保证带号提升精确相同。
+
+按共同纵坐标的相位规则，匹配的累积时钟使任何带号纵坐标 $\gamma$、任何共同增益对应的总辅助相位逐点相同。这给出在共同端点、实际总长、带号输运和累积重叠这四种观测下的精确等价。证明来自几何。随后把基于 RH 的纵坐标律施加到这一等价类的任一成员，所得终端相位律相同。前面离腰部且 $m$ 为 $L^2$ 阶的另一族具有不同重叠时钟，同一相位读数能够将其分开。
+
+例如取 $A=2/3$、$\langle U,k\rangle=1/\sqrt2$ 及 $\langle U,n\rangle=-\operatorname{sgn}(\lambda)/\sqrt2$，则 $B(L)/L\to\Delta|\lambda|/(9\sqrt2G)$。
+
+终端数据也不足以确定可接的直角方向。在共同终点标架中，三段与两段的入射单位切向分别趋于 $(C_*h-Ak)/D$ 和 $(Ah-C_*k)/D$。夹角余弦极限为 $2AC_*/D^2$，正弦极限为 $|A^2-C_*^2|/D^2>0$。将实际两段的入射切向投影到实际三段入射切向的垂面并归一。沿该方向接一短测地线，三段恰为直角，两段的续接夹角余弦绝对值则趋于 $|A^2-C_*^2|/D^2$，在 $A=2/3$ 时为 $3/5$。同一点的任意两个正长入射段，所有直角续接判定相同当且仅当其入射切线相同，因为判定对应单位切球面上与该线垂直的大圆。
+
+在紧致正则图内，对充分短且各段正长的路径，连续的参考法向重置时钟决定连接数。在从 $s_j$ 开始的一段内，实际弧长为 $s$ 时，此段对累积时钟的贡献为
+$$
+ -\log\langle N(x(s_j)),N(x(s))\rangle.
+$$
+先前各段的贡献为常数。部分代价对本段弧长 $\ell$ 的导数为 $\ell|dN(e)|^2+O(\ell^2)$，其中 $e$ 是起步方向，估计对图及方向一致。形算子的最小奇异值在该图有正下界。因此每个连接处的左导数严格为正、右导数为零，而段内时钟光滑。内部导数跳跃的个数恰为连接数。共同恒定正速下用经过时间参数化也一样。用零曝光为基准的完整 RH 相位读数 $F(\kappa C(s))$ 在这些短路径上决定 $C(s)$。微分精确的小延迟公式得 $F'(x)=[\log x+\gamma_{\rm E}+\log(2\pi)]/(4Z)+O(x)$，故 $F$ 在充分小的正延迟区间严格递减，且在零点连续。
+
+对这里终端精确匹配的路径族，只需共同经过时间中的一个比例即可区分。取固定 $s\in(0,\min(A,C_*))$，则实际弧长为 $sL$ 时两条路径都在第一段内。三段和两段的起始方向分别趋于 $e_1$ 及 $X_*/C_*$，两方向的子午分量趋于 $(C_*/D)\langle U,k\rangle$ 和 $(A/D)\langle U,k\rangle$。故起步部分的时钟差为
+$$
+ C_3(sL)-C_2(sL)
+ =b_s L^2+O(L^3),\qquad
+ b_s=\frac{s^2(2-K_t)(C_*^2-A^2)\langle U,k\rangle^2}{2D^2}\ne0.
+$$
+两条路径使用规定的同一个带号纵坐标。在完整泊松律下，两个途中相位的平均实部比较亏损渐近于 $\kappa|b_s|L^2\log(1/L)/(2Z)$。到达共同全长时，辅助相位对每个纵坐标都相同。
+
+在有定量误差界时，有限均匀网格也能恢复全部连接数。对固定紧致正则图中充分短的每一段，以实际弧长为参数，重置时钟满足 $0<C''\le M$，且段末向下的导数跳跃至少为此段长的 $c$ 倍。这两点来自在零段长处微分光滑的局部段代价，以及 $|dN(e)|^2$ 一致为正的下界。记最短实际段长为 $\ell_{\min}$，选择包含两端点且步长为 $h=L/N\le\ell_{\min}/4$ 的网格。若每个时钟读数误差至多为 $\varepsilon$，且满足
+$$
+ \frac{c\ell_{\min}h}{2}>Mh^2+8\varepsilon,
+$$
+则标记每个实测二阶差分小于 $-4\varepsilon$ 的内部网格点。相连的标记点簇数恰等于直角连接数。
+
+在 $s_i$ 处的二阶差分是把分布意义的二阶导数与帐篷函数 $(h-|s-s_i|)_+$ 积分。正则部分非负且至多为 $Mh^2$。连接处 $s_j$ 贡献其导数跳跃乘以当地帐篷值，再加负号。距离 $h$ 内没有连接的中心，即使二阶差分误差达到 $4\varepsilon$ 也不会标记。离每个连接最近的网格点为内部点，距离至多 $h/2$，故上式保证该点被标记。单个连接最多影响相邻的两个网格点。由 $\ell_{\min}\ge4h$，不同连接的影响区之间留有间隔。
+
+对 $B(L)\sim bL>0$ 的路径族，最短实际段长满足 $\ell_{\min}\sim bL^2$。取充分小的正常数 $\alpha,\epsilon_0$，令网格满足 $h\sim\alpha L^2$、时钟误差至多为 $\epsilon_0 L^4$，即可应用上述判据。同一网格也能从分别对共同零曝光作比较的泊松相位均值恢复连接数。累积时钟满足 $0\le C\le KL^2$，其中 $K$ 只依赖正则图。在固定增益 $\kappa$ 下，精确导数公式在 $0<C\le KL^2$ 上给出 $|\frac{d}{dC}F(\kappa C)|\ge c_\kappa\log(1/L)$。将实测相位均值截入对应区间 $[F(\kappa K L^2),1]$ 后反演。只要均值误差至多为 $L^4\log(1/L)$ 的一个充分小的常数倍，即得到所需的一致时钟误差界。
+
+若完整概率律下的相位均值用独立试验估计，每次试验在所有网格位置共用一个带号纵坐标。对 $K_{\mathrm{grid}}=O(L^{-1})$ 个位置，第 $i$ 个位置的亏损 $Y_i=1-\cos(\kappa\gamma C_i)$ 在 $[0,2]$ 内，且充分小 $L$ 下有一致方差界 $\operatorname{Var}(Y_i)\le2\mathbb E[Y_i]\le V L^2\log(1/L)$。最后一步来自精确小延迟公式和 $C_i\le K L^2$。各位置的目标误差为 $e=a_0L^4\log(1/L)$。由 Bernstein 不等式和并集界，若
+$$
+ n\ge
+ \frac{2(V+2a_0/3)}{a_0^2}\,
+ L^{-6}\frac{\log(2K_{\mathrm{grid}}/\eta)}{\log(1/L)},
+$$
+则任一位置误差超界的总概率至多为 $\eta$。故固定置信度下，$O(L^{-6})$ 次共用纵坐标抽样即充分。这里只需各次试验独立。若每个网格位置独立执行读出操作，则总读出次数为 $K_{\mathrm{grid}}n$。
+
+#### 单次共享纵坐标试验中的连接恢复 {#ou-actual-geodesic-one-two-one-draw}
+
+从谱宽 $1/2$ 的完整泊松律抽取一个带号纵坐标，用于该次试验的全部有序模拟余弦读数，各读数都以同一个零曝光为基准。纵坐标值和路径类别均可以隐藏。固定增益 $\kappa$，令 $q=\kappa|\gamma|$ 为未知正因子。经典 RH 与实际零点的下界给出 $q>10\kappa$。由于 $0\le C(s)\le KL^2$，完整泊松尾界表明 $qKL^2\le\pi/2$ 的概率为 $1-O(L^2\log(1/L))$。在此事件上，对每个网格读数取主值反余弦即得 $qC(s)$。同一次试验中的各读数共用该未知比例，故无误差时可用前述网格判据，直接从二阶差分的符号恢复连接数。 [实际零点频率下界](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_height_gt_ten)
+
+对终端匹配且中间段退化的路径族，每个余弦读数允许足够小常数倍的 $L^6$ 有界误差，单次试验仍能恢复连接数。在同一事件上，直接使用亏损 $Y(s)=1-\cos(qC(s))$。每段内 $0\le Y''\le M_1q^2L^2$，因为 $C'=O(L)$、$C''$ 为正且有界、$0\le\sin(qC)\le qC$。连接处的导数跳落为 $q\sin(qC)J$，其中 $J$ 是 $C'$ 的跳落量。首段占比有正极限，所以各连接处有 $C\ge c_0L^2$。最短实际边长还保证 $J\ge c_1L^2$。利用 $[0,\pi/2]$ 上的 $\sin x\ge2x/\pi$，得 $Y'$ 的跳落至少为 $c_2q^2L^4$。在帐篷核公式中，距连接至多 $h/2$ 的中心有模至少 $c_2q^2L^4h/2$ 的负贡献，正贡献至多 $M_1q^2L^2h^2$。取 $h\sim\alpha L^2$，其中 $\alpha>0$ 充分小，最近中心的真差分至多为 $-c_3q^2L^6$，其中 $c_3>0$。对实测亏损使用原标记及成簇规则，由 $q>10\kappa$ 得到一致容许误差。
+
+#### 两条已校准路径在有界余弦误差下的最优抽样阶 {#ou-actual-geodesic-one-two-cosine-trial-order}
+
+在两条终端精确匹配的路径中以等先验概率选一条，候选路径及固定增益均已校准。选定 $s<\min(A,C_*)$，每次独立抽样在实际弧长 $sL$ 的前缀和全长 $L$ 的终端共用同一个纵坐标。纵坐标隐藏。每个模拟读数允许幅度至多为 $\varepsilon$ 的对抗误差，误差可依赖实际纵坐标。设 $\varepsilon\to0$ 且 $\varepsilon/L^4\to\infty$，令 $H_\varepsilon=\sqrt{\varepsilon}/L^2$。对固定 $0<\eta<1/2$，达到至少 $1-\eta$ 成功概率的极小极大抽样次数为
+$$
+ \Theta_\eta\!\left(\frac{H_\varepsilon}{\log H_\varepsilon}\right).
+$$
+
+下界可用同一批带号纵坐标耦合两个候选。若 $|\gamma|\le cH_\varepsilon$ 且固定 $c>0$ 充分小，则每个实际模拟亏损都属于 $[0,q^2K^2L^4/2]\subset[0,2\varepsilon]$，由 $1-\cos x\le x^2/2$ 即得。在任意询问时刻都可报告两个真值的中点。这次抽样中的全部询问都相同，适应性选择时刻也一样。令 $p=\Pr(|\gamma|>cH_\varepsilon)$，则 $n$ 次抽样后两个被扰动记录的全变差距离至多是 $1-(1-p)^n$。泊松尾界给出 $p\asymp\log H_\varepsilon/H_\varepsilon$，这两个扰动规则下的贝叶斯成功率至多为 $1-(1-p)^n/2$，得到下界。
+
+为证上界，记共同终端时钟为 $C_T$，各路径已校准的前缀比例为 $r_i=C_i(sL)/C_T$。时钟的首项二次型给出 $C_T/L^2\to c_T>0$。显式前缀差表明两个 $r_i\in[0,1]$ 具有不同的极限。令 $\theta=qC_T$。对满足 $\theta\le\pi/2$ 的无混叠试验，真终端和前缀亏损分别为 $T=1-\cos\theta$ 和 $P=1-\cos(r_i\theta)$。实测终端亏损落在 $[D_0\varepsilon,10D_0\varepsilon]$ 时接受该次读数，其中固定 $D_0\ge1$ 取充分大。每次被接受且无混叠的试验满足 $\theta^2=O_{D_0}(\varepsilon)$ 与 $0\le P\le T$。用每个读数的误差上界及实测分母的下界，实测亏损之比与 $P/T$ 相差至多 $2/D_0$。Taylor 展开给出 $P/T=r_i^2+O_{D_0}(\varepsilon)$，故充分小 $L$ 下可按距离最近的平方比例正确分类。
+
+任意满足 $\theta\in[3,4]\sqrt{D_0\varepsilon}$ 的纵坐标都保证两条路径各自的读数被接受，因为真终端亏损从 $(9/2)D_0\varepsilon+O_{D_0}(\varepsilon^2)$ 到 $8D_0\varepsilon+O_{D_0}(\varepsilon^2)$。该区间的概率为 $\asymp\log H_\varepsilon/H_\varepsilon$，由两个渐近于 $H_\varepsilon$ 不同正倍数的端点相减泊松尾数即得。一次抽样满足 $\theta>\pi/2$ 的概率为 $O(L^2\log(1/L))$。在 $O_\eta(H_\varepsilon/\log H_\varepsilon)$ 次抽样中，出现此事件的概率为 $o(1)$。当 $H_\varepsilon\le L^{-1}$ 时，乘积为 $O(L\log(1/L))$，而 $H_\varepsilon>L^{-1}$ 时为 $O(\sqrt{\varepsilon})$。取充分大的试验次数系数，至少出现一次保证接受的试验的概率不低于 $1-\eta/2$。使用第一次接受的读数，并把混叠计入余下的失败额度。上界的每次抽样只需两个记录时刻的读数。
+
 ## 闭合误差转动标架所需的累计角长 {#ou-closed-error-exact-holonomy}
 
 `ARGUED` 考虑已输运门误差的连续旋转模型。以 $u(t)$ 表示实验室角扰动，$R'(t)=[u(t)]_\times R(t)$，$R(0)=I$。要求一阶抵消 $\int_0^1u(t)\,dt=0$，累计角长记为 $L=\int_0^1|u(t)|\,dt$。给定末端主转角 $0<\phi\le\pi$，最短累计角长为
@@ -801,19 +928,3 @@ $$
 两项的差为 $12\pi(\psi_L+\psi_R-2\pi)$。能恢复两侧射影旋转的报告允许各侧独立换号，因此分别用两主角 $\min(\psi_i,2\pi-\psi_i)$。在同一射影报告里，两个相反带符号动作的共同 Frobenius 预算至少是 $\pi\sqrt5$。可为一项动作选两角都至多为 $\pi$ 的提升，另一项则必有一角至少为 $\pi$。提升为 $(i,1)$ 与 $(-i,1)$ 的动作达到该界。对恒等射影报告，带符号动作 $-I$ 的代价为 $2\pi\sqrt3$。若指定双侧提升 $(-1,-1)$，代价为 $2\pi\sqrt6$，所得 $\mathrm{SO}(4)$ 动作回到 $I$。
 
 对算子范数，可以分别共轭两侧以对齐轴，此时两个正交平面的转速大小是 $||u|-|v||/2$ 与 $(|u|+|v|)/2$。给定带符号提升的最短代价为 $[\sqrt{f(\psi_L)}+\sqrt{f(\psi_R)}]/2$。相应的三项符号门槛是 $\pi\sqrt5/2$、$\pi\sqrt3$、$2\pi\sqrt3$。这些长度使用两侧独立控制的角误差与能同时恢复两侧射影旋转的读数。[迹恒等式、范数与符号复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299639771)
-
-## 由等输运路径读出曲率
-
-<a id="mirror-arc-qomega-octarcon-six-curvature-directions"></a>
-
-**观察者能从等端点、等长、等旋量输运的路径对读出当地曲率吗？** `MODEL`  在[等输运路径对的几何构造](#ou-actual-geodesic-one-two-offwaist-equivalence)中，取弧体离腰部的正则点，取两条路径在 $L\to0$ 时共同的极限单位出发方向 $v$，安装一次和两次正交的[等输运短程路径对](https://github.com/the-omega-institute/trureturing-books/pull/7607)。设物理总长为 $L$，三段路径中最短一段占比为 $m$，且 $\beta_v=\lim m/L^2>0$。$L$、半径 $f$ 和曲率均按书中同一固定长度单位取数值。$C_2,C_3$ 分别是两段、三段路径上 $-\log(N_{\rm start}\cdot N_{\rm end})$ 的逐段累加，每到接点便重置参考法向。[谱实验](#ou-actual-geodesic-one-two-rh-phase)在两条完整路径上共用一次带号零点抽样，按解析重数给每个 $\gamma$ 配置以零为中心、宽度 $1/2$ 的权重 $1/[2Z(1/4+\gamma^2)]$，所有安装共用未知增益 $\kappa>0$。记 $D_v$ 为 $1-\mathbb E\cos(\kappa\gamma(C_2-C_3))$ 除以 $L^4\log(1/L)$ 后的极限。路径构造给出累计钟差 $C_2-C_3\sim 2\beta_v |dN_p(v)|^2L^4$。用书中[积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)，可将观测归一化为
-
-$$
-Y(v)=\frac{Z D_v}{2\beta_v}=\kappa\bigl[T-(T-2)(v\cdot U)^2\bigr],\qquad Z=(2+\gamma_{\rm E}-\log(4\pi))/2 .
-$$
-
-其中 $U$ 为单位子午方向，$T=K_t$ 为角向截面曲率。书中定标给出 $|dN_p(U)|^2=2$ 和 $T=(2+1/f)^2/2$。
-
-`ARGUED` 对以 $e_1=v$ 出发的定向标准正交标架，记 $G=K_m=2+1/f\ge4+2\sqrt2$、$\lambda=f'/f\ne0$、$a_1=e_1\cdot U$ 和 $a_3=e_3\cdot U$。[一般标架下的计算](https://github.com/the-omega-institute/trureturing-books/blob/838f1747f96b3892990b1d1c8b71613d9aae4b31/books/omega-unification/zh/appendix-g-closed-gate-errors.md#L694-L713)给出 $\beta_v=c^2/4$，其中 $c=-(G-2)\lambda a_3[1-(1+4/G)a_1^2]/3$。为在给定点同时安装六个标架，先取一组使 $U=(1,-1,0)/\sqrt2$ 的正交坐标轴 $v_1,v_2,v_3$。依次取三根轴及 $12,13,23$ 三个两轴和的平分方向，所得 $a_1^2$ 分别为 $1/2,1/2,0,0,1/4,1/4$。对每个 $v$，沿 $U$ 在 $v^\perp$ 上的投影取 $e_3$，则 $a_3\ge1/\sqrt2$ 且 $1-(1+4/G)a_1^2\ge(G-4)/(2G)>0$。这组安装中的六个方向均满足 $\beta_v\ge(G-2)^2\lambda^2(G-4)^2/(288G^2)>0$。若 $U$ 未知，对预设的六个完整标架施以同一次按 Haar 概率均匀抽取的旋转。对每个标架，旋转后坐标中的例外方向满足 $a_3=0$ 或 $a_1^2=G/(G+4)$，在单位球上只占有限条面积为零的圆。六个标架因而几乎必然都有 $\beta_v>0$，可分别测量各自的 $m/L^2$ 极限来定标。
-
-对称矩阵的对角元为 $M_{ii}=Y(v_i)$，非对角元为 $M_{ij}=Y((v_i+v_j)/\sqrt2)-(M_{ii}+M_{jj})/2$。最小特征值给出 $2\kappa$，相应的特征直线给出子午轴。二重最大特征值给出 $\kappa T$，于是当地球面纤维半径为 $f=1/(\sqrt{2T}-2)$。每项归一化读数若误差至多为 $\epsilon$，则三个特征值各自的误差至多为 $5\epsilon$。令 $\eta=5\epsilon$、$g=\kappa(T-2)$。当 $\eta<\min(2\kappa,g/2)$ 时，以最小特征值的一半估计增益，以最大与最小特征值之比的两倍估计 $T$，两项绝对误差分别至多为 $\eta/2$ 和 $(T+2)\eta/(2\kappa-\eta)$。估计子午轴与真轴夹角的正弦至多为 $\eta/(g-\eta)$。原始数据若满足 $|\widehat D-D|\le d$、$|\widehat\beta-\beta|\le b<\beta$，则归一化误差至多为 $Z(d+|D|b/\beta)/[2(\beta-b)]$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426414338)
