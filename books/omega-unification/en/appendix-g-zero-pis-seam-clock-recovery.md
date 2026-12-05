@@ -157,3 +157,32 @@ Choose the common physical time density $dt/db$ between $1/v_+$ and $\phi'(b)/v_
 For the deep pairs put $D_{\mathrm d}=A-B>C/2$ and choose $0<\delta<\min(C/2,D_{\mathrm d}-C/2)$. Align the first descents by affine correspondence between their height intervals $[1,-A]$ and $[1,-B]$. This has error at most $D_{\mathrm d}$. On the rise from the first trough to the intermediate crest, use the affine height correspondence that takes the one-turn height from $-A$ to $-C/2-\delta$. The error again never exceeds $D_{\mathrm d}$. From that crest to the next occurrence of $-C/2+\delta$ on the final rise, advance the one-turn angular progress at a constant positive rate until its height is $-C/2+\delta$. Throughout this interval the height difference is at most $C/2+\delta<D_{\mathrm d}$. Match the final heights thereafter.
 
 This relative angular progress has positive lower and finite upper bounds on its derivative almost everywhere. At the common initial height and at the aligned first minima, both height derivatives vanish linearly in their respective angular progresses. The local quadratic expansions give finite positive limits for the ratios of derivatives in the affine height alignments. The replay checks that the derivatives on each side of the intermediate join of a first descent, and at the endpoints of the final rising legs, are nonzero. All interior points of the other monotone portions have nonzero derivative. The linear angular alignment over the second excursion also has finite positive slope. Taking any finite speed ratio that contains these slopes and their reciprocals realizes the alignment with some common duration. Thus each deep pair has $D_\lambda=A-B$ for all sufficiently large finite $\lambda$ when the common duration may vary.
+
+### The sharp speed ratio for a single timed height {#ou-zero-pis-native-turn-single-height}
+
+Normalize the lower speed to one and the upper speed to $\lambda$. The two lengths are $L=\alpha+\beta$ and $R=L+\alpha$, with $r=R/L$. Both traversals share a measured duration $T\in[R/\lambda,L]$. A fixed sample fraction $f$ means the physical time $fT$. For any path of length $\ell$, the attainable angular positions at time $t$ form exactly
+$$
+ [\max(t,\ell-\lambda(T-t)),\ \min(\lambda t,\ell-(T-t))].
+$$
+The bounds follow by integrating the speed on either side of the sample. Every point in the interval is attained by using one constant speed on each side.
+
+`CERT` At the fixed fraction $1379/2000$, the one-turn height is strictly below the two-turn height for all matched pairs and clocks exactly for
+$$
+ r\le\lambda<1+\frac{r-1}{1-1379/2000}=2.4504036999526573\ldots.
+$$
+Optimizing the fraction raises the sharp upper boundary to $\lambda_*=2.9094439903007143\ldots$. The fraction $f_*=(\lambda_*-r)/(\lambda_*-1)=0.7641458188232191\ldots$ works across the whole range $r\le\lambda<\lambda_*$. At $\lambda_*$ every fraction admits an equal-height shallow pair. [Matched height traces](#ou-zero-pis-native-turn-height-order)
+
+The exact harmonic profiles at both phases reduce to $(F,F+G)$ and $(J,F+G)$, with 64 pairs each. Here $F$ is the shallow one-turn profile, $J$ the deep one-turn profile, and $G$ is the extra arc from zero to $-C$ and back. Addition here denotes concatenation. Write $H(s)=F(L-s)$ on the final rising branch of $F$, and $d(z)=H^{-1}(G(z))$ for $0\le z\le\alpha$. The function $H$ is decreasing on the relevant heights $[-C,0]$. It has $H''<0$ there, while $G''>0$, since their centers lie respectively below and above that interval. Implicit differentiation gives $d''=(G''-H''(d)(d')^2)/H'(d)<0$. The second derivatives are $H''=-4(H-a)<0$ and $G''=-4(G-c)>0$ for heights in $[-C,0]$, where $a$ and $c$ are the respective harmonic centers. For $N=d-(L+z)d'$, this gives $N'=-(L+z)d''>0$. The derivative of $(L+z)/d(z)$ is $N/d(z)^2$. The unique minimizer $z_*$ of
+$$
+ \kappa_*=\min_{0<z<\alpha}\frac{L+z}{d(z)}
+$$
+is the zero of $d-(L+z)d'$. This expression is strictly increasing and changes sign between zero and $\alpha$. It is already positive at the extra arc's trough, so $z_*<\alpha/2$. The speed boundary satisfies $\lambda_*(\lambda_*-r)=(r-1)\kappa_*$. The replay encloses $z_*$ and checks all harmonic and numerical constants.
+
+For sufficiency, let $f$ range from $f_0=1379/2000$ to $f_*$ and use the boundary band $\lambda_f=1+(r-1)/(1-f)$. At time $fT$ let $x$ and $y$ be the one-turn and two-turn angular progresses. The interval formula yields
+$$
+ x\ge fL/r,\qquad y\ge fL,\qquad x<2.33,\qquad
+ y-x\ge\alpha(1-T/L),\qquad y\le\frac{\lambda_f f}{1-f}(L-x).
+$$
+The coefficient in the last bound is at most $\kappa_*$. For $x\le1.5$ the replay verifies $F(x)<-0.688$ and $J(x)<-0.603$ on the admissible interval. If $y\le L$, then $F(y)\ge F(f_0 L)>-0.644$. For the deep path, $T\le1.5/f$ further gives $y\ge R-1.5(r-f_0)/f_0$ and $F(y)>-0.389$. If $y\ge L$, then $G\ge-C>-0.274$ suffices. For $x\ge1.5$, $J(x)<F(x)$ up to $2.33$ and $F$ is increasing to its endpoint. Thus when $y\le L$ the height order follows from $y\ge x$. In the extra arc, if $F(x)\ge-C$ and $y=L+z$, then $L-x\ge (L+z)/\kappa_*\ge d(z)$. This gives $F(x)\le G(z)$. Shrinking the band to $\lambda<\lambda_f$ makes the two progress bounds strict where equality could occur. This proves strict separation at $f_0$ and at $f_*$ in their claimed ranges.
+
+For necessity, a shallow pair can use $T=L$ and both speeds equal to one up to $fL$. The one-turn path continues at one and the two-turn path finishes at speed $(r-f)/(1-f)$. The heights at the sample agree because the profiles have an identical prefix. This proves the boundary at $f_0$ and covers $f\le f_*$ at $\lambda_*$. For $z\in[z_*,\alpha)$ take equal-height points $x=L-d(z)$ and $y=L+z$. Use pre-sample time $y/\lambda_*$ and remaining time $\min(d(z),\alpha-z)$, each with constant speeds. The pre-sample speed ratio is below $1.67$ by the replay. Concavity of $d$ bounds its ratio to $\alpha-z$ between $0.52$ and $1.23$ on this range, so both post-sample speeds are admissible. The attained fraction is continuous in $z$, equals $f_*$ at $z_*$ and tends to one as $z\to\alpha$. These exact equal-height controls cover all remaining fractions and persist when the speed band is widened.
