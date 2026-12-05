@@ -129,18 +129,20 @@ $$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
 
 固定四列时，概率表可以在二次域上出现。若只固定其中三列，以及第四列到一个中心列的内积，第四列就可沿圆移动。对整个圆给出一个补全公式需要多大的函数域扩张？
 
-::: {.proposition #prop-seven-slot-leaf-family title="第四列沿圆变化时的泛型补全" status="written-proof" proof="pf-seven-slot-leaf-family" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430766488, 7430782966 and 7430896178" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
-在上述平方长 $7884$ 的四列中，任选一根为活动列，再从其余三根中任选一根为中心，保留原有符号的三角形内积与活动列到中心的内积。以 $t$ 有理参数化所得圆。对这十二种选择，最后三条有序射影方向的泛型补全曲线 $W/\mathbf Q(t)$ 都有周期二、指数四。能在函数域上给出补全的最小扩张次数为四，且 $\operatorname{Jac}(W)(\mathbf Q(t))\simeq\mathbf Z/3$。
+::: {.proposition #prop-seven-slot-leaf-family title="第四列沿圆变化时的泛型补全" status="written-proof" proof="pf-seven-slot-leaf-family" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430766488, 7430782966, 7430896178 and 7431090931" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+在上述平方长 $7884$ 的四列中，任选一根为活动列，再从其余三根中任选一根为中心，保留原有符号的三角形内积与活动列到中心的内积。以 $t$ 有理参数化所得圆。反转三角形的内积乘积符号后，带有理点的叶圆仅余活动列与中心标号为 $(1,2),(3,4),(4,3)$ 的三种。对原号十二条圆和这三条反号圆，最后三条有序射影方向的泛型补全曲线 $W/\mathbf Q(t)$ 都有周期二、指数四。能在函数域上给出补全的最小扩张次数为四，且 $\operatorname{Jac}(W)(\mathbf Q(t))\simeq\mathbf Z/3$。
 :::
 
 ::: {.proof #pf-seven-slot-leaf-family}
 设中心为 $u$、活动列原值为 $w$，令 $d=u^{\mathsf T}qw$、$e=w-du$、$h=7q^{-1}(u\times w)/(6\cdot7884)$。以 $v(t)=du+((1-219t^2)e+2th)/(1+219t^2)$ 替换 $w$，得四列矩阵 $V_t$。写 $D=7q^{-1}/3-V_tV_t^{\mathsf T}$、$H=D^{-1}$、$K=q-H$。后三条射影线须两两 $H$-正交，且 $K$ 在各线上为零。给定第一条 $[\ell]$，其正交平面含第二条零线的条件给出两二次曲面
 $$\ell^{\mathsf T}K\ell=0,\qquad y^2=-\ell^{\mathsf T}H\operatorname{adj}(K)H\ell.$$
-这条光滑交线有四次超平面除子。每个圆上都有光滑特化纤维，其每个有理二次除子类的线性系均为非分裂锥。因而这些纤维的指数为四。除子的次数在特化时保持，得到泛型指数四，并由超平面截得四次点。交线到第一条射影线所在锥的二重覆盖给有理的二次除子类，故周期为二。[十二个圆的特化与指数证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430782966)
+这条光滑交线有四次超平面除子。在每个原号圆上都有光滑特化纤维，其每个有理二次除子类的线性系均为非分裂锥。因而这些纤维的指数为四。除子的次数在特化时保持，得到泛型指数四，并由超平面截得四次点。交线到第一条射影线所在锥的二重覆盖给有理的二次除子类，故周期为二。[十二个圆的特化与指数证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430782966)
 
 置 $T=Dq-I$、$z=1+219t^2$、$s=z^2\mathrm{tr}(T^2)/2$、$a=z^2\det(T)/2$。取以上二次曲面束的行列式，就得到 Jacobian 的模型
 $$Y^2+2sXY+8a^2z^2Y=X^3.$$
-$s,a$ 都是四次多项式。六个单根 $az=0$ 给出 $I_6$ 纤维，$s^3-27a^2z^2$ 的十二个单根给出 $I_1$ 纤维，无穷远为良纤维。$(0,0)$ 的切线三重相交，给出三挠。三同源下降的第一像除去此扭点后只能取常数类，因为 $a,z$ 各不可约且无穷远处的赋值为三的倍数。对偶下降的潜在因子 $s^3-27a^2z^2$ 在 $\mathbf Q(\sqrt{-3})$ 上仍不可约，由范数立方条件也只剩常数。每个圆上取一个已验证秩零、扭三的良纤维，随后在 $t=0$ 处的一个有理素数检验赋值，就排除剩余常数类。两像的阶为三与一，故泛型有理秩为零。扭群又单射到该良纤维，得到所述截面群。[椭圆曲面与判别式](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430766488) · [三下降与十二组赋值](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430896178)
+$s,a$ 都是四次多项式。六个单根 $az=0$ 给出 $I_6$ 纤维，$s^3-27a^2z^2$ 的十二个单根给出 $I_1$ 纤维，无穷远为良纤维。$(0,0)$ 的切线三重相交，给出三挠。三同源下降的第一像除去此扭点后只能取常数类，因为 $a,z$ 各不可约且无穷远处的赋值为三的倍数。对偶下降的潜在因子 $s^3-27a^2z^2$ 在 $\mathbf Q(\sqrt{-3})$ 上仍不可约，由范数立方条件也只剩常数。在每个原号圆上取一个已验证秩零、扭三的良纤维，随后在 $t=0$ 处的一个有理素数检验赋值，就排除剩余常数类。两像的阶为三与一，故泛型有理秩为零。扭群又单射到该良纤维，得到所述截面群。[椭圆曲面与判别式](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430766488) · [三下降与十二组赋值](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430896178)
+
+对于反号圆，令 $Q$ 为按中心排首的三锚 Gram。给定中心内积 $d$，叶为有理单位列的条件是中心正交平面的二元型表示 $1-d^2$；十二种选择中九种有有限处障碍，另三种有有理点。以这些点参数化圆，上述行列式模型与水平下降仍然成立。用有限素数处的赋值压缩第一下降的候选，再将三次覆盖约化到三条共轭直线，可排尽所有非平凡常数类。对偶常数类在模七处排除，故截面群仍为三阶。每条反号圆也有第一余线锥不分裂的特化。次数二类的线性系就是该锥，而所有 Jacobian 有理点都可二除，故其他有理二次类的线性系与它同构。由超平面截面得到指数四。[有理叶圆的判定](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430670303) · [反号的三下降与指数](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431090931)
 :::
 
 ## 四面体顶点上的四个根
