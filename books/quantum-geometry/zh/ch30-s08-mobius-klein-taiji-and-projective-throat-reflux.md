@@ -538,7 +538,7 @@ $$
 
 若类质量的某个线性组合恒等于 $b$，用有理正定态趋近各基投影可见所有对角类的系数都是 $b$。对任意非对角类选代表 $(i,j)$，将 $I/8$ 改为 $I/8+t(E_{ij}+E_{ji})$，其中 $0<t<1/8$ 为有理数。纯度和该类未归一化质量都恰增 $2t^2$，故此类系数也是 $b$。归一化给出唯一的仿射约束。[计数、覆盖与曲率](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439633604)
 
-若总叶数 $D$ 已给定，就在上面的单值群表中只保留最小叶数整除 $D$ 且类数至少为 $k$ 的行，再取其中最小曲率代价。没有这样的行时，该叶数无法分辨所需类数。必要性来自陪集覆盖的因子分解，充分性来自[覆盖塔推论](#cor-klein64-cover-towers)。例如要区分十三类，四叶时最少需要 $8\pi$，六叶时只需 $20\pi/3$，五叶时无法实现。
+若总叶数 $D$ 已给定，就在上面的单值群表中只保留最小叶数整除 $D$ 且类数至少为 $k$ 的行，再取其中最小曲率代价。没有这样的行时，该叶数无法分辨所需类数。必要性来自陪集覆盖的因子分解，充分性来自[覆盖塔推论](#cor-klein64-cover-towers)。例如要区分十三类，四叶时最少需要 $8\pi$，六叶时只需 $20\pi/3$，五叶时无法实现。 [由概率支撑判定密度秩](appendix-j.md#thm-klein64-support-rank-covers)
 :::
 
 ::: {.theorem #thm-klein64-even-address-commutant title="一个地址寄存器上的偶置换与全置换" lean="D5/S3/Geometry/UnitQuaternions/AlternatingAddressCommutant.alternating_commutes_iff"}
