@@ -764,12 +764,12 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
-::: {.proposition #prop-ou-uniform-fourth-circle title="同时消去前四阶谐波的共轭对称表" status="written-proof" proof="pf-ou-uniform-fourth-circle" source="Issue #6142, comment 7435175145" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1590"}
+::: {.proposition #prop-ou-uniform-fourth-circle title="同时消去前四阶谐波的共轭对称表" lean="D5/S3/Arith/Congruence/RationalTangentFourMoments/Attainment.four_harmonics_attained"}
 对每个正的 $2304$ 的倍数 $N$，都存在一张 $N$ 项有理单位圆相位表，其中每个相位和它的复共轭出现次数相同。这个多重集同时满足 $\sum_{j=1}^N z_j^k=0$，$1\le k\le4$。
 :::
 
 ::: {.proof #pf-ou-uniform-fourth-circle}
-下表中共轭对的两个点各取所列次数。由共轭性，四阶以内各虚部总和均为零。用 $(a+ib)(x+iy)=(ax-by)+i(ay+bx)$ 逐次乘法并按表加权，零至四阶的实部总和依次为 $(2304,0,0,0,0)$。整张表重复任意正整数次即得全部允许长度。[逐项有理算术复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435175145)
+Lean 构造在半径为五的圆上取十个点，并给每个点赋以下正整数次数，共轭两点各取同一次数。将整数坐标除以五，再按次数重复各相位。零阶总和为 2304，一至四阶的加权整数幂实部与虚部都为零。对各表项等概率取样时，对应分子除以表项数与 $5^k$ 的乘积。将每点次数乘以同一个正整数，即得到表长为 2304 的任意正倍数的构造。
 
 | 相位 | 每点次数 |
 | --- | ---: |
@@ -779,6 +779,8 @@ $$
 | $(3\pm4i)/5$ | $300$ |
 | $(-3\pm4i)/5$ | $225$ |
 | $(-4\pm3i)/5$ | $100$ |
+
+完整证明由 Lean 内核检查。
 :::
 
 因此，若将 Klein64 的每个地址等概率读成一枚有理平面单位旋子，第四谐波的实部一定非零。若所有坐标的最小公共分母为 $D$，其实部均值的绝对值至少为 $D^{-4}$。事实上 $D$ 为奇数，而整数 $D^4\sum_j\operatorname{Re}(z_j^4)$ 模 $128$ 同余于 $64$。若不限制分母，可取两组四次单位根乘以互为共轭的有理旋子，各点重复八次；当前者的转角趋于 $\pi/8$ 时，第四谐波读数可任意接近零。[有限分辨率下的读数](https://github.com/the-omega-institute/trureturing-requests/issues/1590#issuecomment-7435251770)将这个结论用于双侧门时，须指定从门到该平面相位的读数。
