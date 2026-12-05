@@ -562,6 +562,18 @@ $$
 将输出标号分为若干类 $S$ 后，每类的极限质量为 $|S|/64$。相应系数为 $\sum_S(\sum_{x\in S}d_x)^2/(|S|/64)$。柯西不等式的等号要求每类内部的 $d_x$ 全部相同。两坐标的反射各自保留 $d_x$，十六个反射类的系数经区间运算验证两两不同。对大小固定为 $k$ 的一比特正类，系数取决于类内系数之和的平方，故只需检查已排序地址中最大的或最小的 $k$ 项。对互补类交换标记后，检查 $1\le k\le63$ 的上端前缀，恰得上述严格最优划分。随机化编码是确定性编码的混合。由 $v^2/t$ 的联合凸性，随机化也无法提高其系数。[原稿与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/1da951da9440d25d2c786f6fcc7c64cb16fd7cd9/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-renewal-information.md)
 :::
 
+**角分辨率会改变最少查询次数吗？** 固定费耶尔阶数 $M$，把同一对零点标签选定的脉冲用于所有查询。设 $D_{ij}^{M}$ 为直接与分段路径在标签 $(i,j)$ 的概率差乘以 $N(H)/H$ 后的高度极限。两条路径先验等权，比较目标是知道完整标签能取得的一阶优势 $\sum_{ij}|D_{ij}^{M}|/4$。[固定阶数的判决系数](#prop-ou-native-landau-cutoff)
+
+::: {.proposition #prop-ou-fejer-query-transition title="角分辨率决定持续脉冲判别的一阶最少查询次数" status="written-proof" proof="pf-ou-fejer-query-transition" repository="https://github.com/the-omega-institute/trureturing-experiments" source="How many terminal queries attain the complete Landau decision at each angular resolution?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1652"}
+允许观察者以任意记忆和已知中间操作查询终端通道。要达到完整标签的一阶优势，$M=0$ 时最少需要零次正向查询，$1\le M\le101$ 时恰需两次，$M\ge102$ 以及先取高度再取分辨率的极限中均恰需三次。达到这些界的查询均可并行。
+:::
+
+::: {.proof #pf-ou-fejer-query-transition}
+令 $A=\{2,5\}$。按固定阶数的有限调和和式对每个非固定地址作区间运算，$1\le M\le101$ 的正系数地址恰为 $i\in A$ 或 $j\in A$，四个固定地址 $\{3,4\}^2$ 平局。两次并行调用给双侧旋子的每一侧各提供两个量子比特。在每侧的自旋零单态与自旋一向量表示中，制备 $\tfrac12|\mathrm{singlet}\rangle+\tfrac{\sqrt3}{2}|n\rangle$，其中 $n=(-1,1,-1)/\sqrt3$，然后投影回该态。共轭因子上将制备和测量一起取共轭。$A$ 对应的旋转轴为 $\pm n$，回返振幅为一。其他轴 $m$ 满足 $(m\cdot n)^2=1/9$，且旋转角的余弦为 $-1/2$，所以 $n^\top R_m n=-1/3$，回返振幅 $1/4+(3/4)n^\top R_m n$ 为零。两侧只要有一侧回返就判为直接路径。一次调用时，异号标签 $(0,2)$ 与 $(0,0)$ 左门相同，右侧相对门的两个特征值实部均为 $1/2$，任意输入与参考均无法使两输出正交。
+
+到 $M=102$，$A\times\{0,7\}$ 的四个地址改选分段路径。此前的阶数界保证此后各阶及顺序极限的符号分区均与有限记录表相同，故可直接应用[两次自适应查询的秩障碍](#prop-ou-adaptive-pulse-minimum)。三次并行调用读出整个脉冲。允许策略随高度或分辨率改变也得到相同界限。固定查询次数时可将记忆限制在有限个输入输出指标对应的记忆向量的张成空间，因而可行判决向量集紧，线性目标对有限个系数的最优值连续。$M=0$ 时脉冲均匀，两条路径给出同一分布。[推导与低阶符号复算](https://github.com/the-omega-institute/trureturing-experiments/blob/941429c9a56b2347080f3c20a0cd44a707dc06f5/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/fejer-query-transition.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
