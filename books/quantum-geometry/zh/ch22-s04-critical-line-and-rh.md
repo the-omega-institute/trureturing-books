@@ -605,7 +605,6 @@ $$
 
 若每帧独立、等概率地抽取一个有序门，深度 $t$ 的整数 $h_t$ 均匀分布在 $[64^t,2\cdot64^t)$。沿这条路径读到哪一帧以后，连追加零门也遇不到非正余量？令 $E_t$ 表示存在 $k\ge0$ 使 $64^kh_t>5040$ 且 $R(64^kh_t)\le0$，$W$ 为最后发生 $E_t$ 的深度，无此深度时取 $0$，无穷多次发生时取 $\infty$。由 [@conj-riemann-hypothesis] 与 [@thm-robin-of-rh]，任意路径上的 $E_t$ 都为空，因此 $W=0$，且对每个实数 $\lambda$ 有 $\mathbb E[e^{\lambda W}]=1$。对 $3\le t\le64$ 的每个 $h_t$ 和每个 $k\ge0$，余量 $R(64^kh_t)$ 的下界可以算到取等的整数。唯一极小整数是 $m_*=(251\#)(19\#)(7\#)(5\#)(3\#)^2(2\#)^3$，其中 $p\#$ 是截至素数 $p$ 的素数积，其余量约为 $0.090151717104733527$，严格大于 $9/100$。总深度 $t+k\le65$ 时依次找出区间内可能取极小值的位置。更远处用起点的奇部给出统一下界 $0.09248$。在书的 `replay` 目录运行 `python3 robin-cover-seeds.py 64 --ray-minimum` 可复算唯一性。[整数证书与两种帧深表示](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7407511162)
 
-
 **尺子从哪里来。** 罗宾尺子 $e^{\gamma}\ln\ln n$ 的形状与常数，在所钉仓库中也有冻结的依据。格朗沃尔定理（T. H. Gronwall, 1913）的两条包络冻结为 [`gronwall_envelopes`](lean:D5/S3/Weil/GronwallLowerEnvelope.gronwall_envelopes)：对每个实数 $\varepsilon > 0$，
 
 1. 存在 $N$，使一切自然数 $n \ge N$ 都满足 $\dfrac{\sigma(n)}{e^{\gamma}\,n\ln\ln n} \le 1 + \varepsilon$；
@@ -616,9 +615,9 @@ $$
 ::: {.remark #rem-robin-criterion-literature title="罗宾判据"}
 **罗宾判据（G. Robin，1984）。** 正向蕴含由 [@thm-robin-of-rh] 给出，反向蕴含由上文的对称性与 [@thm-off-line-zero-robin-violation] 手工推出。将冻结的 [@conj-riemann-hypothesis] 代入正向蕴含，再除以 $n$，即得到每个 $n>5040$ 上的原不等式 $\sigma(n)/n < e^\gamma\ln\ln n$。
 
-**最大素因子可以有多小？** 固定原胞前缀和一个算术标号。第 $t$ 层中，令 $N_\lambda(t)$ 计数满足 $P^+(q)\le\lambda\ln q$ 且有某个合法端点 $64^kq>5040$、$k\ge0$ 使 $R(64^kq)\le0$ 的父址 $q$，其中 $P^+(q)$ 是最大素因子。若 RH 为真，计数恒为零。若 RH 为假，记 $\Theta$ 为 ζ 函数非平凡零点实部的上确界。当 $0<\lambda<1$ 时，从某层起计数为零。当 $\lambda=1$ 时，指数 $\limsup_{t\to\infty}\ln(1+\ln(1+N_\lambda(t)))/\ln t$ 恰为 $\Theta$，而每个固定 $\lambda>1$ 都给出 $(1+\Theta)/2$。只数父址本身已严格违反不等式，即 $q>5040$ 且 $R(q)<0$，三档结论仍成立。[临界比例的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437833116)
+给定父地址 $q=2^a m$（$m$ 为奇数）和补零帧数 $k\ge0$，只要 $64^kq>5040$，在 $2$ 轴上求和便得 $R(64^kq)=e^\gamma\ln(\ln q+k\ln64)-(2-2^{-(a+6k)})\sigma(m)/m$。这个式子只用父地址和帧数，取有理上下界即可独立复算任一端点。
 
-给出父址 $q$ 和二进制帧数 $k$ 后，可直接用宽度至多 $2^{-p}$ 的有理区间包围合法端点的 $R(64^kq)$，无需展开该整数。记 $b,\ell$ 分别为 $q,k+1$ 的位数。若给出奇部的完整素因数分解，验证分解和计算区间共需 $\operatorname{poly}(b+\ell+p)$ 次位运算。没有分解时，试除给出 $\operatorname{poly}(b+\ell+2^p)$ 的界，对每个固定精度仍为多项式。区间上端严格小于零时，$(q,k)$ 就给出可独立核验的负见证。[压缩端点的误差与复杂度](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437790341)
+§30.12 中互为转置的帧给出 $q=8149$ 或 $8170$。对前者，用上文的余量公式依次代入 $k=0,1,2$，得到余量 $2.87637,2.53065,3.00365$（四舍五入）。对后者，前两项为 $1.97624,2.01614$。由上文零门增量比的严格增长，第一条射线在第 $1$ 帧达到最低，第二条在第 $0$ 帧达到最低。两条射线的每个合法端点都满足本节的严格不等式。 [原胞读数](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-12-1) · [端点的有理区间计算](https://github.com/the-omega-institute/trureturing-experiments/blob/1c15f6653901cfa665ecab9e67a5accb93b29639/experiments/quantum-geometry/replay/robin-two-frame-test.py)
 
 **只取最小公倍数发生变化的端点（手工推导）。** 写 $R(N)=e^\gamma\ln\ln N-\sigma(N)/N$。取素数幂 $q=p^a\ge11$，其中 $p$ 为素数，$a$ 为正整数，令 $L_q=\operatorname{lcm}(1,\ldots,q)$。这些端点从 $L_{11}=27720>5040$ 开始。对 $L_q$，只要能被 $64$ 整除且商仍大于 $5040$，就除以 $64$。写所得分解为 $L_q=64^{j_q}b_q$。在这段零号门路径上，哪一帧最接近违反罗宾不等式？最低点总在最后一帧 $M_q=\min_{0\le k\le j_q}R(64^k b_q)=R(L_q)$。
 
@@ -647,8 +646,6 @@ $$
 固定零门帧数 $k$，截点向右移一步时，分数 $S$ 怎样变化？每遇奇素数的高次幂 $p^a$（$a\ge2$），$S$ 严格上升且 $R$ 严格下降。若截点首次遇到素数 $p\ge13$，则从 $N=64^kL_{p-1}$ 到 $pN$ 的除数比乘以 $1+1/p$。写 $Y=\ln N$，两端相比，$S$ 严格上升恰在 $Y(Y^{1/p}-1)>\ln p$ 时发生。左侧随 $k$ 严格递增。以 $K(p)$ 表示首次严格上升的帧号，例如 $K(97)=2$。在该帧，截点从 $96$ 移到 $97$ 时 $S$ 和 $R$ 同时上升。[素数高次幂的证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400739852) · [素数的临界帧与有理算例](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400902448)
 
 这些帧号随素数增长的速度保留了 ζ 零点的位置。令 $\Theta$ 为所有非平凡零点实部的上确界，则 $\limsup_{p\to\infty}\ln(1+K(p))/\ln p=\Theta$，其中 $p$ 只取素数。其原因是 $K(p)$ 与 $(p-\ln L_{p-1})_+/\ln64$ 只差 $O(\ln p)$。显式公式给出增长上界，反方向由素数误差的单侧界排除相应半平面内的零点。由 [@conj-riemann-hypothesis]，$\Theta=1/2$，故这个增长指数为 $1/2$。以上为手工推导。[增长指数证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400902448)
-
-按幂次选取深度，连续严格负读数的个数也能检验零点位置。固定一个有序前缀 $P$ 和整数 $d\ge2$。取深度 $j^d$ 时与指定带符号终端相符的所有后继地址，再沿各自射线只补零门。此后同一射线在 $(j+288\ell)^d$ 层再次匹配，其中 $\ell=1,2,\ldots$。从 $\ell=0$ 起，只计这些匹配层，令 $L(j)$ 为 Robin 余量连续严格为负的最长读数串长度，无命中则取零。于是 $\limsup_{j\to\infty}\ln(1+L(j))/\ln j=\max\{0,1-d(1-\Theta)\}$，且串长无界当且仅当 $\Theta>1-1/d$。平方层出现任意长串等价于黎曼猜想为假。立方层出现任意长串等价于存在实部严格大于 $2/3$ 的零点。[§30.12 的原胞读数](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md) · [含临界等号的证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7436663079)
 
 下式中的 $q$ 遍历上述素数幂，$N$ 遍历整数。
 

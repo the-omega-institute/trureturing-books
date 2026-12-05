@@ -519,7 +519,15 @@ $$
 = b C_{\mathrm{tie}}\,2\int_{\substack{x,y\ge0\\x+y\le1}}
 e^{x\alpha+y\beta+(1-x-y)\gamma}\,dx\,dy .
 $$
-在加入新率之前，对任意非负谱参数，在阶数 $j<k$ 时相邻余项之差至多为常数乘 $k+1$。归一化后，回退 $j$ 阶的误差至多为常数乘 $j/(k+1)$。新率加入后，权重 $(1-r_k)r_k^j$ 的一阶矩为 $r_k/(1-r_k)$，截断端点的质量也至多为 $1/[k(1-r_k)]$。这两部分误差都趋于零，额外间距则使深度配对的因子多乘一个 $b$。例如 $k\ge1$ 时取 $r_k=1-k^{-1/2}$，并令 $r_0=0$。若 $k(1-r_k)$ 有界，需重新计算截断尺度上的积分。 [移动尾率的临界极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanApproachingTail.threeGapSplitting_approachingTail_critical_limit)
+在加入新率之前，对任意非负谱参数，在阶数 $j<k$ 时相邻余项之差至多为常数乘 $k+1$。归一化后，回退 $j$ 阶的误差至多为常数乘 $j/(k+1)$。新率加入后，权重 $(1-r_k)r_k^j$ 的一阶矩为 $r_k/(1-r_k)$，截断端点的质量也至多为 $1/[k(1-r_k)]$。这两部分误差都趋于零，额外间距则使深度配对的因子多乘一个 $b$。例如 $k\ge1$ 时取 $r_k=1-k^{-1/2}$，并令 $r_0=0$。当 $k(1-r_k)$ 趋于有限值时，四条率同时进入下述临界极限。 [移动尾率的临界极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanApproachingTail.threeGapSplitting_approachingTail_critical_limit)
+
+**第四条率也处于逆截断阶尺度时。** 沿用额外平方间距 $v r_k$ 及其质量 $A_k^+$，设 $0\le r_k\le1$，且 $k(1-r_k)\to\lambda\ge0$。记 $T=\{(x_1,x_2,x_3):x_i\ge0,\;x_1+x_2+x_3\le1\}$，并令 $x_4=1-x_1-x_2-x_3$。则
+$$
+\lim_{k\to\infty}\frac{A_k^+}{k^{d+3}}
+=\frac{b C_{\mathrm{tie}}}{3}\,6\int_T
+e^{x_1\alpha+x_2\beta+x_3\gamma-x_4\lambda}\,dx_1\,dx_2\,dx_3 .
+$$
+第四条率满足 $r_k-e^{-\lambda/k}=o(1/k)$。两条率都在 $[0,1]$ 内，所以 $j\le k$ 时，它们的 $j$ 次幂之差的绝对值至多为 $k|r_k-e^{-\lambda/k}|$，可在整个格点和中统一控制替换误差。四个非负计数之和为 $k$，对应三维格点。坐标体积 $1/6$ 给出归一化因子 $6$。深度配对多贡献一个 $b$，而四重并列将系数分母中的 $2!$ 改为 $3!$。此结论允许指数重合，也允许任意下标处 $r_k=1$。特别地，若恒有 $r_k=1$ 且原三个指数均为零，极限为 $b C_{\mathrm{tie}}/3$。 [第四个间距处于逆截断阶尺度的临界极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit)
 
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
