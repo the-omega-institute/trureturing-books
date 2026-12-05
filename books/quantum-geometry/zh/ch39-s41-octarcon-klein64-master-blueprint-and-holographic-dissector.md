@@ -129,7 +129,7 @@ $$
 y=\log_{64}(tD/H)-a/6.
 $$
 
-在 $N\le t<64N$ 中按 $1/t$ 加权并归一化。对几乎每个方向，当 $N\to\infty$，预测 $K=\max(0,\lceil y\rceil)$ 出错的权重趋零，取整误差 $K-y$ 依分布趋于 $[0,1]$ 上的均匀变量，且在极限中独立于 $(D,a)$。即使每一帧给出的 $D$ 都有至多 $1/128$ 的绝对误差，正确定位最早帧的渐近权重下限仍超过 $99.624\%$。因为 $D\ge1$，误差可能跨过整数的相位区间总长至多为 $\log_{64}(129/127)$。
+在 $N\le t<64N$ 中按 $1/t$ 加权并归一化。对几乎每个方向，当 $N\to\infty$，预测 $K=\max(0,\lceil y\rceil)$ 出错的权重趋零，取整误差 $K-y$ 依分布趋于 $[0,1]$ 上的均匀变量，且在极限中独立于 $(D,a)$。若 $D$ 的绝对误差至多 $1/128$，把每一个允许报告都能找对首帧的深度计为成功，则成功深度的极限权重约为 $99.6854\%$。给定奇部约数比 $D$，可能跨过取整边界的相位长度恰为 $\log_{64}((D+1/128)/(D-1/128))$。[精确权重推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428015232) · [区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/cd99ced411b02f95a47e08fed2b59545f5e58ad3/experiments/quantum-geometry/replay/robin-earliest-frame-readout.py)
 
 在同一个加权窗口内，先把负预测截为零，$K-\max(0,y)$ 的均值就趋于半帧。若保留负预测，稀少的长末零串使 $K-y$ 的窗均值沿几乎每条方向趋于正无穷。[截到零前后的平均误差](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427714436)
 
