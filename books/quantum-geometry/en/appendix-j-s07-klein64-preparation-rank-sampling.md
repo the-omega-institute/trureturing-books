@@ -1,4 +1,4 @@
-# J.6 Sampling preparation ranks in the disk and the ellipse {#sec-klein64-preparation-rank-sampling}
+# J.7 Sampling preparation ranks in the disk and the ellipse {#sec-klein64-preparation-rank-sampling}
 
 Each step of the two-sheet channel multiplies the coherence coordinate by the retention factor and reverses the difference in sheet weights. Give equal weight to points of least common denominator exactly $D$ in the open input disk and map them to the output ellipse. As $D$ grows, the fraction requiring a rank-two input tends to $1/3$. At retention $r=1/2$, sample instead with equal weights directly in the open output ellipse at least common denominator exactly $2^k$. As $k$ grows, this fraction tends to $5/12$ after one step and $17/24$ after two. [The channel formula in §39.11.3](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3)
 

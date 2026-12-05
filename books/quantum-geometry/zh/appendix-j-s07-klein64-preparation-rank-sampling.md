@@ -1,4 +1,4 @@
-# J.6 在圆盘与椭圆中采样制备秩 {#sec-klein64-preparation-rank-sampling}
+# J.7 在圆盘与椭圆中采样制备秩 {#sec-klein64-preparation-rank-sampling}
 
 双叶信道每走一步，就把相干坐标乘以保留率，把两叶的权重差反号。在输入开圆盘中，等权选取最小公分母恰为 $D$ 的点并映到输出椭圆。当 $D$ 趋于无穷时，需要秩二输入的点占 $1/3$。固定保留率 $r=1/2$，直接在输出开椭圆中等权选取最小公分母恰为 $2^k$ 的点。随着 $k$ 增大，这一比例在一步后趋于 $5/12$，在两步后趋于 $17/24$。[§39.11.3 的信道公式](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3)
 
