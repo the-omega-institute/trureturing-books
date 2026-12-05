@@ -296,7 +296,7 @@ $$
 $$
 
 Coordinate permutations make this independent of the choice of $U$. At $w=0$ it is $V_e(L)=\sum_{j=0}^e\binom Lj$. At positive weight it is the Lloyd polynomial in the convention
-$\Lambda_e(L,w)=[z^e](1-z)^{w-1}(1+z)^{L-w}$, obtained by dividing the generating function of the signed counts at each error size by $1-z$. For two flips the contributions at sizes zero, one, and two give
+$\Lambda_e(L,w)=\operatorname{coeff}_{z^e}\bigl((1-z)^{w-1}(1+z)^{L-w}\bigr)$, obtained by dividing the generating function of the signed counts at each error size by $1-z$. For two flips the contributions at sizes zero, one, and two give
 
 $$
 \Lambda_2(L,w)=1+(L-2w)+\frac{(L-2w)^2-L}{2}
