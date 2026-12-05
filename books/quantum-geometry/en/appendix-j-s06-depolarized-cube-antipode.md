@@ -91,3 +91,14 @@ The rational parallel algebra is $\mathbb Q(\sqrt{-2})\oplus M_3(\mathbb Q)$. In
 
 The difference is $E-F_{\max}=((r_1-r_2)^2+r_3^2)/2$. The squared norm of the other three entries is at least $(1-r_3)^2/3$, so $r_3\ge\max(0,1-\sqrt{24E-3})/4$. For $E\le1/6$, setting $r_0=r_1=r_2$ attains equality. For $E\ge1/6$ take $r_3=0,r_1=r_2=x,r_0=1-2x$ and let $x$ range over $[0,1/3]$ to attain the entire boundary. With parallelity promised, the minimum single-copy outcome count falls to $11$. The parallel Hermitian space has real dimension $1+1+9=11$, so the kernel argument and small perturbations of scalar effects from the preceding theorem apply. Two copies still need and suffice with three outcomes, by varying the weight difference of the two lines and their total weight on an open square. [Full proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437315384)
 :::
+
+**Changing the meridian signs.** With the geometric permutations of the word lines fixed, the transport admits eight rational sign lifts. Let $k=0,1,2,3$ count the word positions carrying the cone sign. For each $1/8\le E\le1/2$, the attainable $F$ fill the interval from zero to the endpoint in the table.
+
+| $k$ | Maximum $F$ | Attainable purities at $w=1/2$ |
+|---|---|---|
+| $0$ | The bound above | $[1/3,1]$ |
+| $1$ | $0$ | None |
+| $2$ | $r^2/6$, with $r=(3\pm\sqrt{24E-3})/4$, using the plus sign for $E\le1/6$ and minus thereafter | $1/3$ |
+| $3$ | $(1+\sqrt{8E-1})^2/16$ for $E\le1/4$ and $1/2-E$ thereafter | $1/2$ |
+
+For $k=1$ the scalar blocks have dimensions $2,2,4$, each fixed by spin flip. For $k=2$ they have dimensions $2,3,3$, with the last two exchanged. Their total weight $r$ gives $E=(1-r)^2/2+r^2/6$, and placing it all on one side attains $F=r^2/6$. For $k=3$ the density has form $I_2\otimes(B\oplus aI_2)$. For the eigenvalues $c_1\ge c_2$ of the real part of $B$, set $r=2(c_1+c_2)$ and $d=2(c_1-c_2)$. Then $4E=(1-r)^2+r^2+d^2$ and $4F\le r^2-d^2$. Eliminating $d$ makes this bound convex in $r$. Its maximum occurs at the larger root with $d=0$ in the lower range and at $r=1$ in the upper range. In each case the odd component can decrease continuously to zero. [The eight transports and fixed algebras](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437383445) · [Attainment for all four boundaries](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437417499)
