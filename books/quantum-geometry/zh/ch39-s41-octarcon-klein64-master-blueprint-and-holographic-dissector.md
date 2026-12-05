@@ -171,6 +171,8 @@ $$
 
 内表只收 $D(q)$ 大于层顶有理上界的地址，外表留下 $2D(\mathrm{odd}(q))$ 至少为层底有理下界的地址，其中 $\mathrm{odd}(q)$ 是奇部。若 RH 成立，内表始终为空，外表从某一层起也为空。若 RH 失败，设 $w_t$ 为任一表的三路词典中最长的编号位数，$\Theta$ 为非平凡零点实部的上确界。两表都满足 $\limsup_t\ln(1+w_t)/\ln t=(1+\Theta)/2$。 [两本可计算词典与零点指数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430690806)
 
+若寄存器最后只回答三帧地址是否入表，在全部 $64^3$ 个有序词上，判定含 54 个地址的约数和筛表恰需 84 个状态，判定含 1024 个地址的欧拉函数筛表恰需 150 个状态。即使步号公开，零误差量子记忆也受此下界约束。每张表各用一组 64 个置换门，三个位置复用，就能达到对应下界。若某个共同后缀能使两个前缀得到相反的入表答案，它们的记忆态必须正交。逐步计算这些后缀强制的维数便得下界。回答入表意味着该地址保留作 Robin 余量检验。 [书面证明与有限置换证书](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433214220)
+
 大量小因子与很长的零尾可以同时出现在一条可认证为正的射线上。以同一根方向和固定的初始标号为例，取 $y=\ln(2T)/8$，把 $y<p\le2y$ 的素数相乘得 $P$。对几乎每个方向，每个充分大的整数 $T$ 都有至少 $T^{0.42}$ 个帧深 $t\in[T,2T]$，其地址 $q_t$ 同时含有 $L_y$ 的全部奇因子和至少 $\lceil t^{1/4}\rceil$ 个末尾四进位零，并且与 $P$ 互素。每个补零端点 $n=64^k q_t$ 也与 $P$ 互素。乘回这批缺失素数会把 $D(n)$ 提高到 $D(nP)=D(n)\prod_{p\mid P}(1+1/p)$，而 $\ln\ln(nP)-\ln\ln n=O(\ln T/T)$ 对全部 $k\ge0$ 一致。将 Axler 的约数比上界用于 $nP$，便得到整条射线的最低余量 $m_t>1.2\,\ln t/\ln\ln t$。[同时命中的计数与整射线正余量推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421368802)
 
 顺此进入蓝图前两层几何微观结构（`MODEL` + `手工推导` / `NUM`）：
