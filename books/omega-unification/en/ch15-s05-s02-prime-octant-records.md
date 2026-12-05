@@ -172,6 +172,90 @@ $$
 $$
 At $X=10^{12}$ the remaining prime weight $\sum_{a<p\le b}\log p$ exceeds $267496534$ in each of the 1908 intervals. Every word therefore has a prime starting point. At length 478, 1911 intervals still pass this prime test. The remaining interval contains $1960285590217$, whose primality is verified by trial division through its square root. Thus all 1912 words have a prime starting point. The finite sieve shows where the two kinds of coverage part company. At $X=5000$ the first word containing a higher prime power and no prime has length 457. Its interval contains the integers 6230 through 6245, with $79^2$ as its only prime power. At $X=10000$ the first such word has length 335 and contains the integers 12166 through 12196, with $23^3$ as its only prime power. [Prime and higher-power replay](https://github.com/the-omega-institute/trureturing-experiments/blob/c3b5671f36035538675924a3d240dc5806eabe08/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
+### Does adding prime coordinates preserve the gap on four fixed zeros? {#ou-spin-fixed-pair-prime-extension}
+
+`ARGUED` Fix four positive zero ordinates and the initial prime coordinates. Can further coordinates preserve the gap between two batches and fully adaptive queries? The [complement-pair criterion](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-label-zero-frequencies) reduces this question to opposite readings of two fixed cosines. The following written deduction transfers continuous logarithmic occupancy to prime weight, with an exponentially decaying remainder from the frozen RH Chebyshev bound.
+
+Use the cited model at even width $n\ge4$: append the XOR of the $n-1$ free bits as an even-parity bit, and allow all coordinate-pair comparisons together with the original fixed calibrated read $\alpha(x)=x_0$. A free bit is one when $\cos(\gamma\log p)<0$. Fix a bit rule at exact cosine zeros in advance. Suppose the original four addresses have exactly one balanced partition, their unique complementary pair comes from distinct positive ordinates $a,b$, and the other two addresses have equal calibrated bits. Keep the four ordinates, original free coordinates and calibrated read fixed, add any even number of distinct new prime coordinates, and recompute parity. The extended support has exactly one balanced partition if and only if every new coordinate gives opposite bits to $a,b$.
+
+Indeed, any new complementary pair projects to complementary original free words. Their odd number of coordinates also makes the original parity bits opposite, so this can only be the original unique complementary pair. That pair remains complementary on the new free coordinates exactly when every added bit is opposite. The new free width is still odd, making the recomputed parity bits opposite as well. The retained free words keep all four addresses distinct, and the other two calibrated bits remain equal. The complement-pair criterion proves both directions. With the cited budget notation and shared flip budget $e$, this class has $J-H=\lfloor(e+1)/3\rfloor$. Thus a **positive gap requires $e\ge2$**. At $e=0,1$ the same combinatorial criterion holds without a positive gap.
+
+**Prime weights at fixed frequencies.** For fixed $a,b>0$ with $a\ne b$, put
+
+$$
+D=\{t\ge0:\cos(at)\cos(bt)<0\},\qquad L_D(T)=|D\cap[0,T]|,\qquad w_p=\frac{\log p}{p},
+$$
+
+$$
+S_D(T)=\sum_{\log p\le T}w_p\mathbf1_D(\log p),\qquad W(T)=\sum_{\log p\le T}w_p.
+$$
+
+The preceding [frozen RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and [frozen Chebyshev bound](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le) give constants $c_{a,b},c_{\rm all}$ such that
+
+$$
+\begin{aligned}
+S_D(T)&=L_D(T)+c_{a,b}+O\bigl((1+a+b)(1+T)^2e^{-T/2}\bigr),\\
+W(T)&=T+c_{\rm all}+O\bigl((1+T)^2e^{-T/2}\bigr).
+\end{aligned}
+$$
+
+All frequencies remain fixed as $T\to\infty$, and the implied constants are absolute. To prove this, write $\theta(x)=\sum_{p\le x}\log p$ and $E(x)=\theta(x)-x$. Higher powers contribute $\psi(x)-\theta(x)=\sum_{j=2}^{\lfloor\log x/\log2\rfloor}\theta(x^{1/j})=O(\sqrt x(1+\log x)^2)$: each term is at most $x^{1/j}\log x$, and there are $O(\log x)$ terms. Combine this with the frozen bound and absorb the bounded range $1\le x<5000$ to obtain the same bound for $E(x)$. For $0\le v\le w$, Stieltjes integration by parts gives
+
+$$
+\sum_{v<\log p\le w}w_p-(w-v)
+=\frac{E(e^w)}{e^w}-\frac{E(e^v)}{e^v}
++\int_{e^v}^{e^w}\frac{E(x)}{x^2}\,dx.
+$$
+
+Every interval within $[j,j+1]$ therefore has weight minus length $O((1+j)^2e^{-j/2})$. Changing endpoint inclusion adds at most two prime atoms, each of weight at most $(j+1)e^{-j}$. The two cosines together have at most $2+(a+b)/\pi$ zeros in a unit interval, splitting $D$ into $O(1+a+b)$ intervals. Count each artificial integer boundary once. The block discrepancies are absolutely summable. Define $c_{a,b}$ as their sum. The tail starting at $\lfloor T\rfloor$, together with the partial block containing $T$, gives the stated exponential remainder. Applying the same calculation to the whole nonnegative axis proves the formula for $W$.
+
+Under a fixed bit rule, there may be infinitely many cosine zeros. Replacing strict $D$ by the set $D_\varepsilon$ where the two assigned bits differ adds atoms only at those zeros. Their number per unit interval is still $O(1+a+b)$, so their total added weight converges absolutely, with tail $O((1+a+b)(1+T)e^{-T})$ beyond $T$. Thus $S_{D_\varepsilon}(T)$ has the same formula and continuous occupancy $L_D(T)$, with constant $c_{a,b,\varepsilon}$ and remainder still $O((1+a+b)(1+T)^2e^{-T/2})$.
+
+**Exact density.** Continuous occupancy and normalized prime weight have the same limit:
+
+$$
+\frac{L_D(T)}T\longrightarrow\delta(a,b),\qquad
+\frac{S_D(T)}{W(T)},\ \frac{S_{D_\varepsilon}(T)}{W(T)}\longrightarrow\delta(a,b).
+$$
+
+For irrational $a/b$, $\delta=1/2$. For $a/b=m/n$ in lowest positive terms,
+
+$$
+\delta(a,b)=
+\begin{cases}
+\tfrac12,&m\text{ or }n\text{ is even},\\
+\tfrac12\left(1-\dfrac{(-1)^{(m+n-2)/2}}{mn}\right),&m,n\text{ are odd}.
+\end{cases}
+$$
+
+To prove the formula, let $s(x)=\operatorname{sgn}\cos x$. Away from zeros, $\mathbf1_D(t)=(1-s(at)s(bt))/2$. For irrational ratio the flow on the two-dimensional torus is equidistributed: every nonzero integer character has nonzero frequency $ha+kb$ and hence time average zero. The discontinuity set has Haar measure zero, so the product has mean zero. For rational ratio write $a=mc,b=nc$ and average over the period $2\pi/c$. The $L^2$ cosine coefficients of $s$ are $4(-1)^{(k-1)/2}/(\pi k)$ at positive odd $k$, and zero at even $k$. In the $L^2$ inner product, orthogonality leaves precisely $km=\ell n$, or $k=nr,\ell=mr$. If one of $m,n$ is even, there are no matching odd indices. If both are odd, $\sum_{r\ge1,\ r\text{ odd}}r^{-2}=\pi^2/8$ gives product mean $(-1)^{(m+n-2)/2}/(mn)$, proving the density formula.
+
+For distinct positive frequencies, $2/5\le\delta\le2/3$. The largest negative correlation magnitude is $1/3$, at ratio $3$ or $1/3$. The largest positive correlation is $1/5$, at $5$ or $1/5$, since distinct coprime odd integers cannot have product one and product three gives a negative sign. Thus the density endpoints are attained at general frequency ratios $5$ and $3$, respectively. No such rational relationship is asserted for actual zero ordinates. Writing $L_D(T)=\delta T+R_{\rm cont}(T)$, the continuous remainder is bounded and periodic for rational ratio; for irrational ratio we use only $R_{\rm cont}=o(T)$. The exponential tail controls $S_D-L_D-c_{a,b}$, so $R_{\rm cont}$ must be retained.
+
+**Sampling two distinct new primes.** Take $e\ge2$. Exclude finitely many existing primes, and call an allowed prime good when $\log p\in D_\varepsilon$. Write $W$ for the total allowed weight up to $\log p\le T$, $W_D$ for its good part, and $Q=\sum_{\rm all}w_p^2$, $Q_D=\sum_{\rm good}w_p^2$. When $W^2>Q$, draw twice independently with probabilities $w_p/W$, then condition on distinct draws. The exact probability of preserving the gap is
+
+$$
+\Pr_T(\text{gap preserved}\mid p\ne q)
+=\frac{W_D^2-Q_D}{W^2-Q}\longrightarrow\delta(a,b)^2\in[4/25,4/9].
+$$
+
+The numerator and denominator subtract the diagonal from ordered product weights. Unordered pairs divide both by two and give the same ratio. Finite exclusions change only additive constants: $W\sim T$, $W_D/W\to\delta$, and $\sum_p w_p^2\le\sum_{n\ge2}(\log n)^2/n^2<\infty$, so normalized diagonal terms vanish. For irrational ratio or a reduced ratio with an even entry, the limit is $1/4$. Positive density also supplies infinitely many good primes after the exclusions, allowing any fixed even number of new coordinates for the same four zeros. This probability uses the specified product weights. A deterministic consecutive-prime list must be checked coordinate by coordinate.
+
+**A finite certificate on the original four zeros.** Take `zeros1` rows $1,4,5,8$ with the [original ordering and error convention](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-zero-prefix). Their tabulated ordinates are $14.134725142,30.424876126,32.935061588,43.327073281$, each with error at most $3\cdot10^{-9}$. The original free primes are $(2,3,5)$, calibrated at $p=2$. Including recomputed even parity, the four addresses are $1111,1100,1010,0101$. The complementary pair is $(\gamma_5,\gamma_8)$. The table gives the integers certified by strict enclosures for $k_{i,p}=\lfloor1/2+\gamma_i\log p/\pi\rfloor$; the bit is $k_{i,p}\bmod2$.
+
+| Zero row $i$ | $p=2$ | $p=3$ | $p=5$ | $p=7$ | $p=11$ | $p=17$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 3 | 5 | 7 | 9 | 11 | 13 |
+| 4 | 7 | 11 | 16 | 19 | 23 | 27 |
+| 5 | 7 | 12 | 17 | 20 | 25 | 30 |
+| 8 | 10 | 15 | 22 | 27 | 33 | 39 |
+
+For reproduction, use the cited rational endpoint formula and $\pi$ bracket. The [higher-width certificate's logarithm constants](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-label-width) have lower numerators $1945910149055,2397895272798,2833213344056$ for $\log7,\log11,\log17$, all at denominator $10^{12}$. Add one for each upper numerator. For $u=(p-1)/(p+1)$, take the first $256$ logarithmic-series terms with tail bound $2u^{513}/(513(1-u^2))$. Exact rational comparisons check all constant brackets and all $24$ enclosures in the table, each strictly more than $1/100$ from both endpoints of its unit interval.
+
+At $7,11,17$, the complementary pair gives bits $(0,1),(1,1),(0,1)$, respectively. Adding $7,11$ gives six-bit addresses $111111,110110,101011,010111$. Pair comparisons supply all three balanced partitions, so the gap disappears, with $(F,J,H,K)=(8,8,8,1)$ at $e=2$. Adding $7,17$ gives $111111,110110,101000,010111$, retaining exactly one balanced partition and $(F,J,H,K)=(13,9,8,3)$ at $e=2$. These budgets follow from the cited exact classification. The finite certificate determines readings using the source table's stated order and error.
+
+The same row enclosures put $\gamma_5/\gamma_8$ strictly between $6703/8818$ and $29452/38745$ by integer cross multiplication. The determinant $29452\cdot8818-6703\cdot38745$ equals one. For any rational $m/n$ strictly between the two bounds, the integers $u=29452n-38745m$ and $v=8818m-6703n$ are positive. The determinant identity gives $m=6703u+29452v\ge36155$ and $n=8818u+38745v\ge47563$. The odd-over-odd case therefore differs from $\delta=1/2$ by at most $\varepsilon=1/(2\cdot36155\cdot47563)=1/3439280530$. Every other ratio case gives $\delta=1/2$. In particular the limiting probability of preserving the gap with two distinct weighted draws differs from $1/4$ by at most $\varepsilon(1+\varepsilon)<3\cdot10^{-10}$.
+
 ## Can the recorded words distinguish the two sheets of the spin lift? {#ou-two-turn-prime-spin}
 
 Observe two consecutive turns of the logarithmic clock. Write the phase as $j+u$ with $j\in\{0,1\}$ and $0<u\le1$. Fix the initial sign reference as in §30.8. In the circle subgroup the continuous lift is $q(j+u)=(-1)^j(\cos\pi u+i\sin\pi u)$. The two lifts at the same $u$ have opposite signs. Their conjugation actions agree on every spatial ray. Applying the same sequence of subsequent rotor steps therefore gives identical octant words, however long the record. Here a turn of the clock traces one full spatial rotation from a specified initial lift. [History lift in §30.8](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)
