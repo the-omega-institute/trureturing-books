@@ -157,6 +157,22 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 四个平方类的奇赋值支撑依次为 $\{0,a,b,c\},\{0,-a,-b,-c\}$（前两项可互换）、$\{\pm a\},\{\pm b\}$；这些向量线性无关。所得十六重覆盖有七个二阶分歧点，Riemann–Hurwitz 给出 $2g(Y)-2=16(-2+7/2)=24$。底曲线在这七处已经分歧，故相对四重覆盖无分歧。左乘与 $T$ 交换的保定向正交矩阵给出本征方向上的偶换号群 $V_4$。右乘保定向的带符号置换矩阵给出 $S_4$，在内积上忠实置换上述四根。两种作用交换，交集平凡，阶数 $4\cdot24$ 等于覆盖次数。[定向补全的源证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428923752)
 :::
 
+平方读数抹去了单位列的符号。对平方长 $7884$ 的四根已知列，这会改变补全所需的数域。取保留率 $97/195$，指定这四列的六个非对角平方读数中的任意五个。数域次数均相对于 $\mathbf Q$，槽位保留标号。[五地址的恢复条件](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-partial-address-hasse)
+
+::: {.proposition #prop-seven-slot-completion-fields title="五个读数决定的补全数域次数" status="written-proof" proof="pf-seven-slot-completion-fields" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7429981237" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
+整张概率表的最小定义域次数为二。有一张达到此界的表，$64$ 个有向地址中恰有 $20$ 个无理，实现它的固定态系数生成八阶二面体扩张。固定原来的四列及行列式符号，次数至多二的补全总共只有有限个，而全实循环四次域上的补全在每个实连通分量中稠密。使补全稠密的最小次数上界因此为四。
+:::
+
+::: {.proof #pf-seven-slot-completion-fields}
+奇次实扩域中的表可由行和与对角恢复谱隙，这些至多二次的数必为有理数。五个读数的分支消元只需排除没有有理根的二次式和四次式，它们没有奇次不可约因子。余下的实分支带有非平凡的二挠扭子类或锥曲线类。限制再取核范数等于乘扩张次数，故这些类在奇次扩域中仍非零。[六种删边选择的消元](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429907474)
+
+在该四列的正交补全坐标中，无迹对称矩阵 $K$ 的对角为 $(840,-1764,924)$，上三角非对角元为 $(1191,-127,1210)$。取它的一根零向量 $u=(442,-140,525)$。令 $A=u^\mathsf Tu=490589$，$d=-u^\mathsf T\operatorname{adj}(K)u=497238132889$。$u^\perp$ 中两条零线正交，在 $F=\mathbf Q(\sqrt d)$ 上共轭。把 $u$ 和两线依次放入第五、六、七槽，共轭恰交换末两线。前五槽各自到这两线的平方内积之差依次有符号 $+,-,+,-,-$，故恰有十条无向边、二十个有向读数无理。取一条线的 $F$ 上生成元 $v$，记 $B=v^\mathsf Tv$。两共轭向量的叉积给出 $N_{F/\mathbf Q}(B)=Ad$ 乘有理平方。$A,d$ 互素且平方自由，故 $M=F(\sqrt A,\sqrt B)$ 次数为八。单位化的列落在 $M$，而它们与张满空间的有理锚列的内积又恢复两平方根。共轭将 $\sqrt B$ 送到 $\sqrt{Ad}/\sqrt B$ 的有理倍数，与仅翻转 $\sqrt A$ 的自同构不交换，故群为八阶二面体群。[矩阵、符号与范数计算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429981237)
+
+有理单位列由亏格一曲线 $u^\mathsf TKu=0,\ u^\mathsf Tu=w^2$ 描述。它二重盖住具有有理点的锥曲线，又由各处的补全得到局部点。其雅可比簇 $E_1$ 的二次下降给出秩一、二 Selmer 维数一且无有理二挠，故 $\operatorname{Sha}(E_1)[2]=0$。有理单位列在实单位分量中稠密，换号又交换两个分量。此时 $A=1$，射影方向的障碍保证 $d$ 非平方。写 $N(B)=db^2$，则 $\sqrt B\mapsto b\sqrt d/\sqrt B$ 提升共轭，其平方将 $\sqrt B$ 变号，所以 $F(\sqrt B)$ 为全实循环四次域。每一实单位列在固定定向下局部有四种连续补全，故稠密性提升到每个实分量。[二次下降与四次域构造](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429981237)
+
+上述十六重覆盖的七个惯性元素互异，每个非平凡甲板变换至多固定八点。若亏格十三曲线有亏格零或一的二重商，其对合由 Castelnuovo–Severi 界唯一，且由 Riemann–Hurwitz 有 $28$ 或 $24$ 个不动点。因此它与甲板群交换且不属于甲板群，$(C_2)^4$ 必忠实作用在商上。亏格零与一的几何自同构群所容纳的初等阿贝尔二群秩分别至多二与三。故曲线既非超椭圆也非双椭圆，Harris–Silverman 的定理给出全部次数至多二的点有限。此例是否有个别二次补全仍开放。[Harris–Silverman，推论 3](https://doi.org/10.1090/S0002-9939-1991-1055774-0)
+:::
+
 若要用一个参数同时描述各条曲线，把 $x,y,z$ 乘以 $S/C$，两条方程右端便都成为 $t=S^3/C^2$。下面的次数指相对于函数域 $\mathbf Q(t)$ 的扩张次数。
 
 ::: {.proposition #prop-seven-slot-generic-quartic-degree title="泛型仿射点的最小次数" status="written-proof" proof="pf-seven-slot-generic-quartic-degree" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428809250" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
