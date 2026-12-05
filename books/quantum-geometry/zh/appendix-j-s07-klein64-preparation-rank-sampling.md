@@ -155,6 +155,22 @@ $$
 | 514 | 164,096 | 311,172 | $41024/77793$ |
 | 516 | 116,080 | 278,644 | $29020/69661$ |
 
+::: {.corollary #cor-ch39-klein64-closed-output title="加入椭圆边界时的秩二比例" status="written-proof" proof="pf-ch39-klein64-closed-output" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1540, closed output ellipse" request="https://github.com/the-omega-institute/trureturing-requests/issues/1540"}
+固定正整数深度 $n$ 和有理保留率 $0<r\le1$，记累计保留率为 $r^n=p/q$，其中 $p,q$ 为正整数。在输出椭圆 $(qX/p)^2+Z^2\le1$ 中，对最小共同分母恰为 $D$ 的有理点各取一次。用 $F_D$ 和 $\bar F_D$ 分别表示开椭圆和闭椭圆中最小制备秩为二的点所占比例。当 $pD\ge2q$ 时，
+$$
+0\le F_D-\bar F_D\le\frac{384q^2}{p^2D}.
+$$
+因此，当 $D$ 趋于无穷时，每个开椭圆的子序列极限也适用于闭椭圆。累计保留率为 $1/2$ 时，奇分母、模四余二的分母和四的倍数分别给出 $1/12$、$19/36$ 和 $5/12$，整个序列没有极限。
+:::
+
+::: {.proof #pf-ch39-klein64-closed-output}
+写 $(X,Z)=(a/D,b/D)$。边界上 $(qa)^2+(pb)^2=(pD)^2$，拉回输入的径向余量为零，三个有理补坐标可全取零，故最小制备秩为一。因为 $|a|\le D$，且每个 $a$ 至多对应两个 $b$，精确分母的边界点数 $E$ 满足 $E\le2(2D+1)$。
+
+取 $N=\lfloor pD/(2q)\rfloor$。方块 $1\le a,b\le N$ 落在开椭圆内，因为归一化后的两坐标绝对值均至多为 $1/2$。其中不互素的数对至多有 $N^2\sum_{d=2}^\infty d^{-2}\le3N^2/4$ 个，末步用 $1/4+\int_2^\infty x^{-2}\,dx=3/4$。每对互素分子都给出精确分母 $D$，且 $N\ge pD/(4q)$，故内部点数 $A\ge N^2/4\ge(pD)^2/(64q^2)$。若其中有 $B$ 个秩二点，则两比例之差为 $B/A-B/(A+E)\le E/A$。代入 $E\le6D$ 即得误差界。[书面证明](https://github.com/the-omega-institute/trureturing-requests/issues/1540#issuecomment-7431262296)
+:::
+
+取 $p/q=1/2$、$D=10$。开椭圆里 $108$ 个点中有 $52$ 个需要秩二制备。边界再添四个秩一点，其分子为 $(\pm3,\pm8)$，两处符号独立。秩二比例从 $52/108$ 降到 $52/112$。
+
 ### 二进输出网格作为采样对照
 
 ::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="精确二进输出网格的制备秩二比例" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}

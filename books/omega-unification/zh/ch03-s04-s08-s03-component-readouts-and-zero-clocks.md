@@ -275,6 +275,29 @@ $$
 
 对于已知的有限目录 $u_1,\dots,u_r\in(0,1)$，情形不同。假定互异项目的目标值 $p_j$ 都在 $(0,1)$。令 $\Delta$ 为 $\{0,1,u_1,\dots,u_r\}$ 的最小间距，$s=\min_j\min(p_j,1-p_j)$。若 $m\ge(2/\Delta^2)\log(4/s)$，可用同一仪器逐项精确匹配。取互不相交的计数区间 $|k/m-u_j|<\Delta/2$，记 $A_{ij}$ 为真实值 $u_i$ 时落入区间 $j$ 的二项概率。Hoeffding 界给 $1-A_{ii}\le\eta=2e^{-m\Delta^2/2}\le s/2$，故 $\|I-A\|_\infty\le2\eta$。在区间外令暗概率为零，区间内令其为 $c_j$。解 $Ac=p$，则 $\|c-p\|_\infty\le\eta/(1-2\eta)\le s$，所有 $c_j$ 均在 $[0,1]$。这样可同时判读所有目录项并保持参考态零误报。
 
+**64 个等权地址能精确记录几阶单模矩？** 沿用[有限份输入的占据数测量](#mirror-quarter-hopf-fixed-copy-instrument)。每制备一份输入，独立地从 64 个地址中等概率抽取一个，其中 48 个制备归一化四元数行 $A=(1,1)/\sqrt2$，另 16 个制备 $B=(1,\mathbf i)/\sqrt2$。将两行各展开为八个实坐标，内积为 $\langle A,B\rangle=1/2$。抹去地址后，单份输入的密度算符为 $\rho=(3|A\rangle\langle A|+|B\rangle\langle B|)/4$，二维支撑为 $V=\operatorname{span}\{A,B\}$。这 $n$ 份输入构成乘积态 $\rho^{\otimes n}$。独立于其制备，在对称子空间 $\operatorname{Sym}^n(V)$ 的 $n+1$ 个正交占据模式中等概率选一个，并记录该模式是否命中。将全对称测量概率除以模式数 $n+1$，所得读数是留存率 $R$ 的 $n$ 阶矩，其中 $R$ 均匀分布于 $[(4-\sqrt7)/8,(4+\sqrt7)/8]$。令 $x=8R-4$。均匀目标在这个中心坐标的各阶矩记为 $\mu_j$。
+
+::: {.theorem #thm-ou-klein64-quadrature-exact-degree-seven lean="D5/S3/Quantum/AURICOmega/OctarconQuadrature.sharp_single_mode_degree" title="64 个等权有理地址的精确阶数"}
+对任意非负整数 $j$，令
+
+$$
+\mu_j=\begin{cases}7^{j/2}/(j+1),&j\ \text{为偶数},\\0,&j\ \text{为奇数}.\end{cases}
+$$
+
+存在 64 个有理数 $x_i$，允许重复，各自满足 $x_i^2\le7$，并且对每个 $0\le j\le7$ 都有 $\sum_i x_i^j=64\mu_j$。对于任意 64 个有理数，总有一个 $0\le j\le8$ 使这个等式失效。
+:::
+
+::: {.proof}
+取下表每个整数 $k$ 对应的两个地址 $x=\pm k/45$，保留重数。奇阶矩由对称性相消，直接求和得到零、二、四、六阶幂和依次为 $64,448/3,3136/5,3136$。最大分子满足 $119^2<7\cdot45^2$。若一直精确到八阶，把所有 $x_i$ 通分到最小正公分母 $d$。低阶矩迫使各分子同奇偶，并排除除奇分子、奇分母外的情形。此时每个分子 $a_i$ 都使 $(a_i^2-d^2)^4$ 被 $4096$ 整除，而目标各矩给出的总和为 $349184d^8/45$，其 $2$ 进赋值仅为十。完整证明由 Lean 内核检查。
+:::
+
+~~~text
+5 13 19 19 21 23 23 29 29 33 33 35 53 53 53 61
+61 61 69 71 73 77 79 93 97 97 101 101 107 107 109 119
+~~~
+
+这张表使用自由选取的有理留存标签 $R=1/2+x/8$。若每个地址只允许单段有理圆弧钟速 $R=(1-\nu^2)/(1+\nu^2)$，约分后分母为奇数，每项 $R$ 和 $R^2$ 在模二下同余。目标在 64 个地址上的前两阶幂和 $32$ 与 $55/3$ 的奇偶性不同。因此单段圆弧约束已在二阶造成障碍。[单模归一化与测量约定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7428277214) · [原生钟速的算术条件](https://github.com/the-omega-institute/trureturing-requests/issues/1535) · [输入制备](https://github.com/the-omega-institute/trureturing-books/issues/7637#issuecomment-7427966491)
+
 <a id="mirror-quarter-rest-to-rest-gyro"></a>
 
 **允许每次转弯前停稳，两只等时重逢的真实陀螺还会指向不同方向吗？** `MODEL` 沿用[一段与两段的比较](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-quarter-equal-clock-onboard-turn)，让质点沿无挠矩导轨作纵向加速，弧间换向时速度为零。在静态时空中，$e_0$ 为静止观察者的单位时间向量，$e$ 为按空间弧长归一的大圆切向。以快度 $\eta$ 表示四速度，则
