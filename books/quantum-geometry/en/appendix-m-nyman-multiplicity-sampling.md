@@ -473,9 +473,11 @@ The paired partial sums have the finite limit $A_0-C$ exactly when $d=g=0$. This
 The depth remainder and the averaged exponential remainder for the gaps follow the same reciprocal-product recurrence. After dividing the lists by their respective maxima, each additional unit rate gives a partial sum of the previous list's remainders plus an order-independent correction. Binomial normalization yields both a pointwise limit and a bound at every order. At $bv=1$, the powers of the two maximal rates leave a factor $b^L$ in the product. A constant times $(1+u^2)^{-1}$ dominates the normalized integrand, and its limiting kernel is $bu^2/(1+bu^2)^2$. The integral of this kernel on the positive half-line, multiplied by $4/\pi$, equals $b^{-1/2}$. The depth and the finite gap vector stay fixed as the number of pairs tends to infinity. [Paired limit at the critical radius](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing.finite_gap_series_critical_pairing)
 
 **Finite-order error of the depth remainder.** In a fixed finite list $D$, let the maximal rate $b>0$ occur $d+1$ times, and suppose every entry of the remaining list $T$ lies in $[0,b)$. Set $H=\prod_{t\in T}(1-t/b)^{-1}$, and let $P(D,j,s)$ be the order-$j$ positive remainder of the reciprocal-product recurrence. One constant $C_D\ge0$ bounds the deficit for every integer $j\ge0$ and real spectral argument $s\ge0$.
+
 $$
 0\le H-(1+bs)\frac{P(D,j,s)}{b^j\binom{j+d}{d}}\le\frac{C_D}{j+1}.
 $$
+
 When $d=0$, the same deficit is also bounded by $A\rho^j$, with $A\ge0$ and $0<\rho<1$. The constants depend only on the fixed rates and their multiplicities. The bounds include an empty tail, repeated subcritical rates and every permutation of the list.
 
 Scale the maximal rate to one. For a single unit rate, the coefficients of the tail at zero spectral argument admit a geometric bound with ratio strictly below one. Adding a unit rate sums the preceding binomial-weighted deficits through order $j$, together with an order-zero correction in $[0,1]$. Dividing by the binomial weight at the new multiplicity yields the inverse-linear estimate uniformly in the spectral argument. This bounds the depth factor in the paired integral. [Uniform depth remainder estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformDepthDeficit.normalizedRemainder_uniform_deficit)
