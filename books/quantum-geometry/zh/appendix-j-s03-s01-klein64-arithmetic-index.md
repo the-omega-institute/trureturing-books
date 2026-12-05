@@ -93,10 +93,10 @@ $$S_{\rm group}/\delta=I+v(P-pI),\qquad 0<v<1/p,\qquad c=\frac{1+p(1-p)v^2}{2+(1
 
 一张表可能只公布几个地址。仍取 $c=97/195$，在四个带标号的槽中任选五对。下面给出的读数在每个地方都可补成一张固定态的表，但没有全有理的固定态能够同时给出它们。
 
-::: {.proposition #prop-klein64-partial-address-hasse title="五个地址读数的局部整体反例" status="written-proof" proof="pf-klein64-partial-address-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7429318163" request="https://github.com/the-omega-institute/trureturing-requests/issues/1533"}
+::: {.proposition #prop-klein64-partial-address-hasse title="五个地址读数的局部整体反例" status="written-proof" proof="pf-klein64-partial-address-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7429318163 and 7429741175" request="https://github.com/the-omega-institute/trureturing-requests/issues/1533"}
 按 $12,13,14,23,24,34$ 的顺序令
 $$g=\frac1{7884}(-492,5266,520,5514,1104,1584).$$
-在上述六个有序地址中任取五个，指定 $Y_{ij}=(3/4753)g_{ij}^2$，其余地址自由。存在实现这些读数的实密度固定态，且固定方程在每个 $\mathbf Q_p$ 中都有解。没有整体有理密度固定态实现这些读数。
+在上述六个有序地址中任取五个，指定 $Y_{ij}=(3/4753)g_{ij}^2$，其余地址自由。存在实现这些读数的实密度固定态，且固定方程在每个 $\mathbf Q_p$ 中都有解。没有整体有理密度固定态实现这些读数。若指定的是 $13,14,23,24,34$，则每个实现它们的实固定态，在完整的 $64$ 项概率表中都至少有一个无理数。
 :::
 
 ::: {.proof #pf-klein64-partial-address-hasse}
@@ -105,7 +105,15 @@ $$g=\frac1{7884}(-492,5266,520,5514,1104,1584).$$
 若 $R$ 有理，则全表有理。这五个非零地址把四个槽连在同一非平谱布居组中。上面的分类只留下七槽秩三，$v=7/45$ 或 $7/52$，余槽可空或平。写 $e=0,1$ 区分这两个选择。令 $B=p(1-p)v^2$，由迹一和固定方程得布居 $\delta=1/(7+e(1+B))$。块内概率为 $kG_{ij}^2$，其中 $k=\delta(pv)^2/(1+B)$，且 $G$ 有理。按先 $v$ 后 $e$ 排列，$(3/4753)/k$ 依次为 $1,772/675,4/3,773/507$。后三项均非有理平方，因此一个非零读数便强制 $v=7/45,e=0$。
 
 任一整体候选都可逐列取号，使其单位 Gram 模七全为一。对原四列作相同归一化，五条边的内积就由各自的平方唯一决定。若删去边 $ij$，记另两槽为 $k,l$。四列中任三列均独立，所以可用 $u_k,u_l,u_i$ 作基，在已知有理度量 $q$ 中恢复候选。单位列 $u_j$ 到 $u_k,u_l$ 的两个内积已定，只剩原列与它关于这两列所张平面的镜像。原列已被整体障碍排除。对镜像的四列矩阵 $V'$，余量 $D'=7q^{-1}/3-V'V'^{\mathsf T}$ 必须等于三列矩阵 $W$ 的 $WW^{\mathsf T}$，故其行列式必须是有理平方。若删去 $12$，算得 $\det D'=-186320370432/25$。其余五种删除依序在模 $17,7,5,29,3$ 处给出非平方余数 $5,6,2,8,2$。这些值可将 $u_j$ 换成它在该平面上的正交投影的两倍减去 $u_j$ 后直接复算。[七进取号](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428052020) · [五个读数的反射计算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429318163)
+
+现在略去 $12$，只假设全表有理。仍有上述四种系数 $k$，但 Gram 元可以无理。令 $r=(3/4753)/k$。沿 $13,23,34$ 变换列的符号，使三条边的内积为 $\sqrt r\,g_{ij}$，另两条已知边各有两种取号。记四阶单位 Gram 行列式为 $D(z,h)$，其中 $z=G_{12}$，五条已知边取上述符号且乘 $h$。秩三要求 $D(z,\sqrt r)=0$，而漏读的地址使 $t=z^2$ 有理。对 $h^2-r$（$r=1$ 时直接取 $h=1$）及 $z^2-t$ 依次消元。在 $r\ne1$ 或任一符号改变时，所得多项式在 $17,19$ 中至少一处首系数为单位且无剩余根。余下的 $r=1$ 和原符号给原锚 Gram 与上述镜像，后者的负行列式排除实补全。[四种系数与逐符号的消元计算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429741175)
+
+对原 Gram，后三列的方向必为有理射影点。事实上，若一列 $w$ 到四锚的内积平方都有理，则其坐标属于实多二次域。若存在共轭 $w'\ne\pm w$，则正交的 $w+w',w-w'$ 各垂直于两根锚，因为任意三锚独立。两个法向量正交要求相应的二阶交叉 Gram 子式为零，但三种划分的子式在乘以 $7884^2$ 后为 $2946384,-3646608,-6592992$。因此每个共轭都固定直线 $[w]$。将四锚的余量作有理分解 $D=LL^{\mathsf T}$ 后，$L^{-1}$ 把问题化为找三条两两正交的有理直线，且 $K\propto L^{\mathsf T}qL-I$ 在各线上为零。若第一条为 $[\ell]$，则 $K$ 在 $\ell^\perp$ 上的二元限制有有理零线，故其负行列式为平方。于是下列亏格一曲线须有有理点：
+$$\ell^{\mathsf T}K\ell=0,\qquad h^2=-\ell^{\mathsf T}\operatorname{adj}(K)\ell,\qquad [\ell:h]\in\mathbf P^3.$$
+对这四锚，曲线的二 Selmer 类与另一类的 Cassels–Tate 配对为 $1/2$，因此其在 Jacobian 的 Tate–Shafarevich 群中非零。所需的有理点不存在。[射影方向与曲线](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429604970) · [二下降与配对证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429733922)
 :::
+
+保留率也可以变化。在 $(28\sqrt3-48,1/2)$ 中有稠密的有理保留率，使按相应分支系数缩放的同五个读数仍有逐处解，且每张实固定态的完整表都含无理数。[谱隙的四个同余条件](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429741175)
 
 ## 七槽秩三的对称限制
 
