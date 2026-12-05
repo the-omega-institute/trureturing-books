@@ -341,6 +341,8 @@ $$
 因为 $H''=t^2H$ 而 $C''=-\epsilon^2C$。度量 $dr^2+\epsilon^2 F(r/\epsilon)^2d\theta^2$ 在双曲中心光滑，角向长度在中心以外为正，边界邻域与要求的球面度量吻合。其曲率满足 $K=-F''/(\epsilon^2F)\ge-t^2/\epsilon^2$。令 $t$ 下降到 $t_\epsilon$ 即得下确界。最后，$\sinh t/t$ 在正半轴严格递增，故极限系数是 $\sinh t/t=3/2$ 的正根之平方。[锐界证明与圆盘构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430785513)
 :::
 
+**延拓全部 64 个地址算子的几何代价。** 在[第 39.11 节的平坦地址代数](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)中，绕锥点一周在 $M_8(\mathbb Q)$ 上的作用为二阶。局部次数为 $e$ 的提升容许整个代数穿过中心延拓，当且仅当 $e$ 为偶数。其锥角为 $3\pi e$。取仅在四个顶点分歧的 $D$ 次覆盖，每个顶点上方的局部次数之和为 $D$。若处处容许全部地址算子延拓，每个顶点的提升数至多为 $D/2$。因此按覆盖层数平均的负曲率原子总质量至少为 $12\pi-2\pi(4D/2)/D=8\pi$。在四个顶点均为简单分歧的连通二重覆盖上达到等号。各个提升处的圆盘证明只需改取 $a=3e/2$。此时 $\epsilon^2\max(-K)$ 的最小极限系数为 $8.0567778524\ldots$，即 $\sinh u/u=3$ 的正根之平方；在该二重覆盖上可任意逼近。[平坦延拓与几何代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430837150)
+
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
 
 喉道模型用子午射线表示内外两叶。把四元数 $q=w+x\mathbf i+y\mathbf j+z\mathbf k$ 写成坐标 $(w,x,y,z)$，定义实线性算子 $\mathcal{J}(q)=\overline q\mathbf i$。左乘得到的算子 $\mathcal{J}_L(q)=\mathbf i\overline q=(x,w,z,-y)$ 是 $\mathcal J^{-1}$，保范数，行列式同为 $-1$，在子午平面上作用相同。直接展开右乘可得以下恒等式（`手工推导`）。
