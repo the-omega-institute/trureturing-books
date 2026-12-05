@@ -18666,6 +18666,19 @@
       "line": 85,
       "signature": "theorem exists_fixed_ne_zero_of_pairwise_inner_nonneg {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (S : Set E) (hS : S.Nonempty) (hunit : ∀ s ∈ S, ‖s‖ = 1) (hpos : ∀ s ∈ S, ∀ t ∈ S, 0 ≤ ⟪s, t⟫_ℝ) : ∃ m : E, m ≠ 0 ∧ m ∈ closure (convexHull ℝ S) ∧ (∀ x ∈ closure (convexHull ℝ S), ‖m‖ ≤ ‖x‖) ∧ (∀ x ∈ closure (convexHull ℝ S), ‖m‖ ^ 2 ≤ ⟪x, m⟫_ℝ) ∧ (∀ U : E ≃ₗᵢ[ℝ] E, U '' S ⊆ S → U m = m)"
     },
+    "D5/S3/Quantum/AURICOmega/OctarconQuadrature.sharp_single_mode_degree": {
+      "module": "D5/S3/Quantum/AURICOmega/OctarconQuadrature",
+      "name": "D5.S3.Quantum.AURICOmega.OctarconQuadrature.sharp_single_mode_degree",
+      "kind": "theorem",
+      "statement_id": "sha256:19789b942863f2ee51e2340f64918ff9d8b7269109567b17eb87f95cd855d071",
+      "line": 233,
+      "signature": "theorem sharp_single_mode_degree : (∃ x : Fin 64 → ℚ, (∀ j ≤ 7, (∑ i, x i ^ j) = 64 * target j) ∧ ∀ i, x i ^ 2 ≤ 7) ∧ ¬ (∃ x : Fin 64 → ℚ, ∀ j ≤ 8, (∑ i, x i ^ j) = 64 * target j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.bezout_identity": {
       "module": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon",
       "name": "D5.S3.Quantum.AURICOmega.OmegaArithmeticHorizon.bezout_identity",
