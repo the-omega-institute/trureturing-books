@@ -225,6 +225,16 @@ $$
 
 固定一个标号并要求 $9\mid q_i(t)$，还可让末零数随深度 $t$ 增长。对几乎每个根方向，末 $\lceil\sqrt{t\ln t}\rceil$ 个四进位都是零且满足该整除条件的深度有无穷多个；改为 $\lceil\sqrt t\,\ln t\rceil$ 个末零，两项条件都满足的深度只有有限多个。[增长阈值的级数判据](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7420929781)
 
+这条末零串判据也限制了观察三条射线所需的时间。对同一次方向测量，记 $m_i(t)$ 为第 $i$ 个标号在第 $t$ 帧的地址沿补零射线所取的最低 Robin 余量。三个 $m_i(t)$ 除以 $C\ln(t\ln64)$ 都趋于 $1$，其中 $C=e^\gamma$。要看出它们的差别，记录
+
+$$
+U_i(t)=\frac{C\ln(t\ln64)-m_i(t)}{C\ln\ln t},\qquad i=0,1,2,\quad t\ge3.
+$$
+
+预先给定非减整数窗宽 $1\le w(T)\le T$，观察 $T$ 至 $T+w(T)$ 的所有三元组。对几乎每个根方向，当 $\sum_{T\ge3}w(T)^{-2}$ 收敛时，这些读数与集合 $\{u\in[0,1]^3:\min_i u_i\le8/9\}$ 的 Hausdorff 距离随 $T\to\infty$ 趋零。每个充分晚的窗口都能在给定误差内看到 $(1,1,8/9)$。模九不变量使至少一个地址至多含一个因子 $3$，给出 $8/9$ 的上界。当级数发散时，存在一列窗口，其中三个坐标在整个窗口内同时趋零。在长同角串的入口选定三个余数，可以使三个地址都避开任意预先给定的有限批大于 $3$ 的素数。允许集合包含 $(1,0,0)$，故按最大坐标距离计算的 Hausdorff 距离的上极限恰为 $1$。
+
+取 $w(T)=\lceil T^\beta\rceil$，$0\le\beta\le1$，每个充分晚的窗口能以任意给定精度看到整个集合，当且仅当 $\beta>1/2$。在临界的对数尺度，取 $w(T)=\lceil\sqrt{T\ln T}(\ln\ln T)^a\rceil$（从充分大的 $T$ 开始），相应条件恰为 $a>1/2$。[幂窗证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427144994) · [一般窗宽的级数判据](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427186340) · [三个坐标同时趋零](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427355680)
+
 蓝图的末门还给出一个无条件的算术筛。若写完这帧的整数 $m=64q+g>5040$ 具有非正 Robin 余量，则末门必须为 $21$，且入门偏移 $c=0$。确实，$g\ne0$ 时 $m$ 中因子 $2$ 的指数至多为 $5$；$g=0$ 而 $c\ne0$ 时，前缀最后一次选择的角是 $1$ 或 $2$，其后只可能选中央 $3$，所以 $q$ 中因子 $2$ 的指数至多为 $1$，$m$ 中至多为 $7$。Hertlein 对指数至多 $19$ 的整数已证明 Robin 严格不等式，剩余情形只有从 $c=0$ 写 $111_4$。同一文献界还要求非正端点末尾至少有十个四进零；第一次选角 $0$ 后偏移归零，故末三个完整蓝图帧必为 $21\mid21\mid21$。实际触发严格负停机仍需对端点的余量给出负上界。[Hertlein，定理 1](https://math.colgate.edu/~integers/s71/s71.pdf) · [末门筛的量词与证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410945139)
 
 从哨兵 $1$、偏移 $0$ 开始，重复任意至多五帧的蓝图词。在任意一帧截断，再接任意多个算术零门，每个大于 $5040$ 的端点都严格满足 Robin 不等式。只看原始地址时，可以用末尾的 $21\mid21\mid21$ 缩小范围，四、五帧分别只须考察 $253$ 与 $20{,}161$ 个带起点的词。要证明整条射线上的结论，需要补零后仍然有效的奇因子。[原始端点计数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7411493936) · [短周期的奇素数轨道核验](https://github.com/the-omega-institute/trureturing-experiments/blob/a1f3c66b2a04cd6e06a66bf3ae6d194184de2b1b/experiments/quantum-geometry/replay/robin-blueprint-period-sieve.py)
