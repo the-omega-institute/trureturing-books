@@ -392,6 +392,115 @@ $$
 
 证明从截断谱二阶矩开始。因为 $\gamma^2/(1+\gamma^2)=1-1/(1+\gamma^2)$，有 $\mathbb E_H\gamma^2=2N(H)/Z_H-1\sim H\log H/(\pi Z)$。当 $H=o(n)$，余弦的二阶展开在全部保留纵标上一致，故 $n(1-m_{n,H})\sim3s^2\mathbb E_H\gamma^2/n$。这给出有限 $v$ 的结论。对于 $H\log H/n\to\infty$，只用 $h=\min(H,n/\sqrt{\log n})$ 以下的非负损失；$h=o(n)$ 且 $h\log h/n\to\infty$，这部分已使 $n(1-m_{n,H})\to\infty$。同时 $m_{n,H}\to1$，因为先固定一个有限低频目录再控制其上方的完整谱尾即可。于是 $m_{n,H}^{\,n}\to0$。此界使用投影后逐段独立重抽的机制，故实验上可分别调节可用谱带和观测频率。
 
+<a id="mirror-quarter-short-time-clock-cutoff"></a>
+
+**时延缩短时，四份参考比特能分辨什么？** `MODEL` 沿用[四比特时钟共用实验](#prop-ou-clock-sharing-separable)，第四个时钟复用第三次抽样。可见度 $0<v\le1$ 在整个实验中固定。每次试验独立抽取一个公平隐藏符号，由四个比特共用。记 $P_{\rm joint}$ 为联合测量所能达到的最大成功率，每一种两实验室分割都有协议达到该值。记 $P_{\rm sep}$ 为四个位点采用完全可分测量时的最大成功率。所辨别的标签是时钟的共用方式。
+
+::: {.proposition #prop-ou-short-time-clock-cutoff title="短时二分优势与移动截断边界" status="written-proof" proof="pf-ou-short-time-clock-cutoff" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7434740119 and request #1583, comment 7434784686" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
+前述[四比特判别命题](#prop-ou-clock-sharing-separable)给出 $P_{\rm joint}-P_{\rm sep}=v^4(G-L)/96$。其中 $A,B,C$ 由 $F(t),F(2t),F(3t),F(4t)$ 决定。下文的 $C_H$ 将同一公式应用于重新归一后的截断时钟。
+
+对完整的成对零点钟，正纵标按重数计数，权重为 $2/((1+\gamma^2)Z)$，其中 $Z=\xi'(3/2)/\xi(3/2)$。当 $t\downarrow0$ 时，
+
+$$
+P_{\rm joint}-P_{\rm sep}
+\sim \frac{v^4}{48Z^2}t^2\log^2(1/t).
+$$
+
+任意固定的有限对称正权谱，只要含有至少两个不同绝对值的纵标，就存在充分小的正 $t$ 区间，使 $P_{\rm joint}=P_{\rm sep}$ 恒成立。
+
+对移动截断 $H=H(t)$，保留 $0<\gamma\le H$ 并重新归一。令 $\ell=\log(1/t)$，若 $Ht/\ell\to y\in(0,\infty)$，则第四谐波系数满足
+
+$$
+\frac{C_H}{t}\longrightarrow
+\frac{1}{\pi Zy}-\frac{\log(729/256)}{2Z}.
+$$
+
+写成
+
+$$
+y_* = \frac{2}{\pi\log(729/256)},
+$$
+
+当 $y<y_*$ 时两种最优值相等，当 $y>y_*$ 时联合测量严格占优，两者均在充分小的 $t$ 下成立。在 $y=y_*$ 处，结论取决于 $H(t)$ 的更细尺度。
+:::
+
+::: {.proof #pf-ou-short-time-clock-cutoff}
+沿用[四比特命题](#prop-ou-clock-sharing-separable)的互补字块证明和成功率判据。两个最优成功率相等的充要条件是 $B=0$ 或 $AC\ge0$。
+
+对完整时钟，使用书中[已发表的临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)以及[黎曼--冯·曼戈尔特零点计数](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)。由已发表的宽度一展开，对每个固定正整数 $k$，存在与 $k$ 无关的常数 $b$，使
+
+$$
+1-F(kt)=\alpha kt\left[\log(1/t)+b-\log k\right]
++O\!\left(t^2\log^2(1/t)\right),
+\qquad \alpha=\frac1{2Z}.
+$$
+
+置 $H_0=\alpha t\log(1/t)$。把它代入 $A,B,C$ 并直接展开，得到
+
+$$
+A\sim4H_0^2,\qquad B\sim-2H_0,
+\qquad C\sim-\alpha t\log(729/256).
+$$
+
+$C$ 的 $t\log(1/t)$ 线性项抵消，因为对 $\delta_k=1-F(kt)$，其线性部分为 $-\delta_4-2\delta_1+2\delta_3$。因此当 $t$ 足够小时 $A>0$、$B<0$、$C<0$。定义 $L$ 的凹目标函数在 $r=1$ 处的导数为
+
+$$
+-\frac{A(-B)}{-B-A}+\frac{(-B)(-C)}{-B-C}.
+$$
+
+由于 $A\ll -C\ll -B$，这个导数为正，最大值在 $r=1$ 处取得，且 $G-L=2A$。代入两个成功率公式，便得到
+$v^4t^2\log^2(1/t)/(48Z^2)$ 的渐近差。
+
+对有限对称谱写 $m_j=\mathbb E\Gamma^j$，并令 $V=m_4-m_2^2$。至少两个不同绝对纵标且权重为正时 $V>0$。在零点作余弦级数展开，得到
+
+$$
+A=m_2Vt^6+O(t^8),\qquad
+B=-2Vt^4+O(t^6),\qquad
+C=4Vt^4+O(t^6).
+$$
+
+所以在充分小的区间内 $A>0$、$C>0$。由相等判据，两种最优值在整个区间内完全相等。
+
+最后处理移动截断。定义遗漏尾项
+
+$$
+R_k=\sum_{\gamma>H}\frac{2\cos(kt\gamma)}{Z(1+\gamma^2)},
+\qquad D=R_0,
+$$
+
+则重新归一后的保留谱矩为
+$F_H(kt)=(F(kt)-R_k)/(1-D)$。由带 $O(\log x)$ 余项的黎曼--冯·曼戈尔特公式作分部求和，得到
+
+$$
+D=\frac{\log(H/(2\pi))+1}{\pi ZH}
++O\!\left(\frac{\log H}{H^2}\right).
+$$
+
+对每个固定 $k\ge1$，同样的求和及两次分部积分给出
+
+$$
+R_k=-\frac{\log(H/(2\pi))\sin(ktH)}{\pi Z\,ktH^2}
++O\!\left(\frac{\log H}{t^2H^3}+\frac{\log H}{H^2}+\frac{t\log H}{H}\right).
+$$
+
+$C(c,e,f,g)=g-e^2-2cf+2c^2e$ 在 $(1,1,1,1)$ 处的梯度为 $(2,0,-2,1)$。在 $Ht/\ell\to y$ 的尺度下，这些估计给出
+
+$$
+C_H=C+D-2R_1+2R_3-R_4+o(t/\ell).
+$$
+
+与完整时钟展开结合，便有
+
+$$
+\frac{C_H}{t}\longrightarrow
+\frac{1}{\pi Zy}-\frac{\log(729/256)}{2Z}.
+$$
+
+同一组估计还给出 $A_H\sim t^2\ell^2/Z^2>0$ 与 $B_H\sim-t\ell/Z<0$。因此 $C_H$ 的符号决定相等判据，从而得到阈值 $y_*$。在分界值处，更细的项和振荡边界项可沿子列交替改变符号，详见[移动截断来源](https://github.com/the-omega-institute/trureturing-requests/issues/1583#issuecomment-7434784686)。
+:::
+
+[完整时钟与有限谱的推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434740119) · [移动截断推导](https://github.com/the-omega-institute/trureturing-requests/issues/1583#issuecomment-7434784686)
+
 <a id="mirror-quarter-class-finite-resolution"></a>
 
 **有理正交路径的三个分支，能用有限精度的方向读数分辨吗？** `ARGUED` 从 $p=1$ 标定角度。在[有理正交图](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-rational-quarter-components)中，$K$ 含有约分后公分母为奇数的测站，另两类的公分母都为 $2\bmod4$。若终点的公分母至多为 $B\ge2$，记 $T$ 为不超过 $B$ 且模四余二的最大整数。则从 $1$ 到另外任一类的最近角距恰为
