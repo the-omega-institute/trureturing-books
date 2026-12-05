@@ -940,3 +940,58 @@ $$
 [短原生门字](appendix-a-two-coarsenings-clock-and-frame.md#ou-actual-geodesic-one-two-native-round-obstruction) · [复合端点作用](appendix-a-two-coarsenings-clock-and-frame.md#ou-actual-geodesic-one-two-native-composite-clock) · [原生 Gauss 法向端点](appendix-a-two-coarsenings-clock-and-frame.md#ou-actual-geodesic-one-two-native-gauss-obstruction)
 
 <a id="ou-closed-error-exact-holonomy"></a>[闭合误差转动标架所需的累计角长](appendix-g-frame-and-spinor-rotation-costs.md#ou-closed-error-exact-holonomy) · <a id="ou-bilateral-closed-error-length"></a>[旋子两侧同时闭合的门误差](appendix-g-frame-and-spinor-rotation-costs.md#ou-bilateral-closed-error-length)
+
+#### 临界余弦噪声下的精确单次误判率 {#ou-actual-geodesic-one-two-critical-noise}
+
+`MODEL / ARGUED` 沿用前述两条已校准路径的前缀与终点读数，先验各为一半。每次试验共用一个隐藏的带号纵坐标。记已有钟极限为 $C_i(sL)/L^2\to d_i$ 与 $C_T(L)/L^2\to d_T>0$。重排路线，使 $a_i=\kappa^2d_i^2/2$、$b=\kappa^2d_T^2/2$ 满足 $0\le a_0<a_1\le b$。将互异的实际正纵坐标从小到大记为 $\gamma_j$，设 $x_j=\gamma_j^2$。合并正负号并计入解析重数，原子质量为 $p_j=m_j/[Z(x_j+1/4)]$，其中 $Z=(2+\gamma_{\rm E}-\log(4\pi))/2$。固定一个纵坐标，两个亏量除以 $L^4$ 后趋于 $(a_ix_j,bx_j)$。即使纵坐标标签已失，终点读数仍提供共同的尺度基准。 [临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+设 $c_L=\varepsilon/L^4\to c\in[0,\infty)$。构造二分图，每条路径各对应一份纵坐标原子，顶点 $j$ 的权重为 $p_j$。当
+$$
+ D_{jk}=\max\{|a_0x_j-a_1x_k|,b|x_j-x_k|\}\le 2c
+$$
+时连接左边的 $j$ 和右边的 $k$。这个条件恰好表示极限中的两个方形误差盒相交。当 $c$ 有界时只有有限条边。令 $\Delta=a_1-a_0$，可得 $\Delta x_k\le(1+a_0/b)D_{jk}$ 及 $x_j\le x_k+D_{jk}/b$。图中的边赋予任意大的容量，连接源点或汇点的边以对应的原子质量为容量。记最大流为 $M_{\le}(c)$，改用严格不等式连边时记为 $M_{<}(c)$。
+
+充分小的 $L$ 下，单次极小极大误判率 $R_L$ 介于 $M_{<}(c)/2$ 与 $M_{\le}(c)/2+O(L^2\log(1/L))$ 之间。避开连边阈值时，误判率为 $M_{\le}(c)/2+O(L^2\log(1/L))$。在阈值处，可用有限 $L$ 的精确余弦距离与 $2\varepsilon$ 决定等号边，再对所得的图取最大流，附加误差仍为同一阶。因子 $1/2$ 来自先验。
+
+有限图上的公式由最大流最小割定理给出。最小权顶点覆盖的权重等于最大流。未被覆盖的异类误差盒互不相交，因此确定性解码器可在每个未覆盖盒内给出正确标签，风险至多为被覆盖的质量除以二。反过来，设解码器在报告值 $z$ 上输出路线 1 的概率为 $f(z)$。取盒 $j,k$ 的任意公共点 $z$，两端的条件最坏误判率至少分别为 $f(z)$ 和 $1-f(z)$。用边上的流量乘这一和式下界，再对边求和。由顶点容量约束，两个假设按原子质量加权的条件误判总和至少为最大流。这个论证只要求每个纵坐标和路线可分别选一个合法报告，所以即使解码器使用私有随机性，确定性误报也足以达到相同的极小极大值。
+
+在有限 $L$ 下令 $r_i=C_i(sL)/C_T(L)$、$\theta=\kappa\gamma C_T(L)$。完整泊松律给出 $\theta>\pi/2$ 的概率为 $O(L^2\log(1/L))$。在其余原子上用终点亏量 $T=1-\cos\theta$ 作变量。路线 $i$ 的前缀亏量为 $g_i(T)=1-\cos(r_i\theta)$。当 $\theta>0$ 时，导数为 $r_i\sin(r_i\theta)/\sin\theta$，故 Lipschitz 常数至多为一。又有
+$$
+ g_1(T)-g_0(T)\ge (r_1^2-r_0^2)\theta^2/\pi
+ \ge (2/\pi)(r_1^2-r_0^2)T.
+$$
+两平方比的差有正的统一下界。若路线 0 上终点亏量为 $T$ 的盒与路线 1 上终点亏量为 $T'$ 的盒相交，则 $|T-T'|\le2\varepsilon$ 且 $|g_0(T)-g_1(T')|\le2\varepsilon$。由 Lipschitz 界得到 $g_1(T)-g_0(T)\le4\varepsilon$，从而 $T,T'=O(\varepsilon)$。结合 $1-\cos\theta\ge\theta^2/\pi$ 和 $\varepsilon=O(L^4)$，两个纵坐标都落在固定有界区间。因此未混叠部分的所有可能连边均来自一张固定的有限表。用泰勒极限即可决定表中每个严格不等式。略去的原子最多损失其总质量，保留的原子仍给出最大流下界。 [共享纵坐标及泊松尾界](#ou-actual-geodesic-one-two-one-draw)
+
+首个阈值为 $c_* = \Delta\gamma_1^2/2$，且只有边 $(1,1)$ 达到该值。经认证的区间给出 $x_2>2x_1$。若 $k\ge2$，则 $D_{jk}\ge\Delta x_2/(1+a_0/b)>\Delta x_1$。若 $k=1$、$j\ge2$，则终点差给出 $D_{j1}\ge b(x_2-x_1)>\Delta x_1$。因此 $c_*$ 以下的极限误判率为零。刚超过 $c_*$ 时极限误判率为 $p_1/2$，这个区间至少延续至以上两个距离下界中较小者的一半。在 $c=c_*$ 处，尺度比的极限允许两种结果。最低纵坐标对应的两条路线的精确前缀亏量之差取绝对值、除以 $2L^4$ 后趋于 $c_*$。让归一化误差从该值的上方或下方逼近，就分别保留或去掉第一条边。 [实际首两枚纵坐标的认证](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
+
+独立抽样 $n$ 次时，两列纵坐标可给出同一报告，恰好要求每个坐标都能连成一条冲突边。对这个乘积图仍用有限图的覆盖论证，每列的权重取原始原子质量的乘积。图中略去含至少一个混叠纵坐标的记录，至多带来 $O(nL^2\log(1/L))$ 的附加误差，也允许误报依赖整列纵坐标。避开连边阈值时，记极限乘积图的最大流为 $M_n$。在第一个平台上，唯一的乘积边连接两条纵坐标恒为 $\gamma_1$ 的记录，故 $M_n=p_1^n$，极小极大误判率的主项是 $p_1^n/2$。
+
+极限边集 $E$ 非空时，$M_n$ 的指数衰减率为
+$$
+ \lim_{n\to\infty}-\frac1n\log M_n
+ =\min_{q\,\mathrm{supported\ on}\,E}\max\{D(q_0\|p),D(q_1\|p)\}.
+$$
+这里 $q$ 是支撑在边集上的联合概率表，$q_i$ 是边缘分布，$D(u\|p)=\sum_j u_j\log(u_j/p_j)$ 使用原始泊松权重。按经验分布将各列分组。若两组间有边，其联合经验表支撑在 $E$ 上。对这条边的两列作同一个均匀随机的坐标置换，便可在两组上分别得到均匀的边缘分布。将该耦合乘以较小的组质量即得一股达到这个质量的流。两组之间的任意流量也至多是该质量。组数只按多项式增长，由多项式系数公式，经验分布为 $u$ 的组质量是 $\exp[-nD(u\|p)+O(\log n)]$。用支撑在 $E$ 上的联合经验表逼近最优 $q$，即得公式。此衰减率对应先在固定 $n$ 下取 $L\to0$、再取 $n\to\infty$ 的极限。
+
+#### 超临界尺度下的单次辨别优势主项 {#ou-actual-geodesic-one-two-supercritical-constant}
+
+若 $c_L=\varepsilon/L^4\to\infty$ 而 $\varepsilon\to0$，令 $B_L=2c_L$、$u_*=(1+a_0/b)/\Delta$。仍取这两个读数，单次试验的成功率超过随机猜测的部分满足
+$$
+ \frac12-R_L\sim\frac{1}{8\pi Z\sqrt{u_*}}\,\frac{\log B_L}{\sqrt{B_L}}.
+$$
+
+先在极限图中令 $B=2c$，将右侧坐标记为 $y=x_k/B$，左侧坐标记为 $x=x_j/B$。对角线可匹配所有 $y\le u_0=1/\Delta$ 的原子。由 $x_k$ 的上界，$y>u_*$ 的右侧原子没有边。若 $a_0=0$，两个截点重合。若 $a_0>0$，令 $\alpha=a_1/a_0>1$、$\ell=1/b$、$z_*=u_*-u_0=\ell/(\alpha-1)$。在余下的右侧区间取 $z=y-u_0>0$，并令 $w=x-u_0$。相交条件化为 $\alpha z\le w\le z+\ell$。前缀的一侧不等式要求 $w\ge\alpha z$，因而 $x>y$。另一侧不等式由 $a_0(x-y)\le a_0/b\le1$ 得到。
+
+黎曼–冯·曼戈尔特计数和分部求和给出 $\Pr(|\gamma|>t)=(\log t)/(2\pi Zt)+O(1/t)$。因此在远离零的区间上，将 $\gamma^2/B$ 的分布乘以 $\sqrt B/\log B$，得到密度趋于 $\rho(y)=(8\pi Z)^{-1}y^{-3/2}$ 的测度极限。对 $0\le z\le z_*$，由 $z_*/u_0=a_0/b\le1/\alpha$ 可得
+$$
+ \frac{u_0+\alpha z}{u_0+z}\le\frac{2\alpha}{1+\alpha}\le\sqrt\alpha,
+ \qquad \alpha\rho(u_0+\alpha z)\ge\alpha^{1/4}\rho(u_0+z).
+$$
+固定 $0<\eta<z_*/2$。在 $[\eta,z_* -\eta]$ 上取充分小的正数 $\delta$，使映射 $w=\alpha z+\delta$ 严格位于两条连边边界之间，并保留严格的密度不等式。把区间划成有限个充分短的小段。当 $B$ 足够大，每个右段的质量均可完全匹配到其左侧像。严格边界余量保证两段之间的任意一对都连边，极限密度不等式保证左段质量更大。各左段互不相交且都在 $u_0$ 之上，所以可将这股流加到对角流上。令 $\eta\downarrow0$，即得
+$$
+ 1-M_{\le}(c)\sim \Pr(\gamma^2>B u_*)\sim\frac{1}{4\pi Z\sqrt{u_*}}\,\frac{\log B}{\sqrt B}.
+$$
+
+在联合极限下，同一个 Lipschitz 论证将每对精确冲突的未混叠纵坐标平方都界在 $O(c_L)$ 内。半宽为 $c_L$ 量级的极限图也满足此界。在这个范围内，余弦亏量除以 $L^4c_L$ 后与二次亏量除以 $c_L$ 的差一致趋于零。余弦余项贡献 $O(\varepsilon)$，钟的系数也收敛。此范围的纵坐标在小 $L$ 下均未混叠，因为 $\kappa|\gamma|C_T=O(\sqrt\varepsilon)$。因此有限 $L$ 的未混叠图夹在两个半宽为 $c_L(1\pm o(1))$ 的极限图之间。完整风险与未混叠风险的差至多为混叠概率，其量级为 $o(\log B_L/\sqrt{B_L})$。若 $\sqrt{B_L}\le L^{-1}$，用 $L^2\sqrt{B_L}\le L$。若 $\sqrt{B_L}>L^{-1}$，用 $L^2\sqrt{B_L}=\sqrt{2\varepsilon}\to0$ 和 $\log B_L>2\log(1/L)$。两侧最大流界给出所示优势主项。
+
+记 $q_L=\Pr(\gamma^2>B_Lu_*)$。若 $nq_L\to t\in[0,\infty)$，抽样 $n$ 次的极小极大误判率趋于 $e^{-t}/2$。将 $n$ 个最优的未混叠单次流相乘，可得质量为 $(1-q_L+o(q_L))^n$ 的流。任一乘积流的每个右侧坐标都必须低于较宽比较图的截点，故可匹配质量也至多为 $(1-q_L+o(q_L))^n$。单次混叠概率为 $o(q_L)$，所以 $n$ 次的混叠误差为 $o(1)$。每次采用这两个固定读数时，对目标误判率 $0<\eta<1/2$，最少试验次数渐近于 $\log(1/(2\eta))/q_L$。
