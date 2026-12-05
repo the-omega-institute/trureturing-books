@@ -66,3 +66,5 @@ Choose its lowest eigenvector $w=(1,r)^T$, with $r=(F_{11}-P)/(-F_{12})$. Set $(
 
 These integer enclosures follow by evaluating the displayed matrices with rational intervals. Enclose each square root of a rational endpoint $c/d$ in $[j,j+1]/10^{16}$ with $j=\lfloor\sqrt{\lfloor10^{32}c/d\rfloor}\rfloor$. This gives $2.080428166<r<2.080428167$. The reconstructed Gram attains the upper bound. [Full block certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430368985) · [Independent bounds on the 16-dimensional problem](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430364645)
 :::
+
+This probability has algebraic degree eight over $\mathbb Q$. [Degree-eight certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430405768)

@@ -66,3 +66,5 @@ $$
 
 用有理区间代入上述矩阵即可复核各个整数界。对有理端点 $c/d$ 的平方根，取 $j=\lfloor\sqrt{\lfloor10^{32}c/d\rfloor}\rfloor$，用区间 $[j,j+1]/10^{16}$ 包住它，得到 $2.080428166<r<2.080428167$。由此重建的 Gram 达到上界。 [全体分块证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430368985) · [原十六维问题的独立界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430364645)
 :::
+
+该最优概率在 $\mathbb Q$ 上的代数次数为八。[八次性证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430405768)
