@@ -263,8 +263,58 @@ $$
 至多一个标签活跃时，对贡献最大的标签，$M_i$ 的伪逆范数小于二。将 $M_i h$ 投到 $z$ 再取伪逆，可把这些列逼近为秩一矩阵，残差范数至多为 $2e$。混合各行后只需估计一列。Clebsch–Gordan 归一化及行范数约束给出 $\sqrt{7/2}\|\Pi_3 A\|+\sqrt{9/2}\|\Pi_4 A\|\le1$。对 $h f_i^*$，同一加权和至少为 $5\|h\|/2$，故该列的 $\|h\|\le(1+3e)/(5/2)$。其余七个标签各贡献至多 $1/80$。代入 $C$ 仍小于 $0.0249$。若 $W>10^{-15}$，用 $C\le1$ 即得所述不等式。该不等式对分支取平均后仍成立。$W=0$ 时，两个非零标签使 $z=o$，故可将上式中的 $0.3024$ 换成 $3/10$，得到 $2/81$。只有一个非零标签时，其上界更低。[完整行估计与有理数计算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434612839)
 :::
 
+::: {.theorem #thm-klein64-magnetic-error-floor title="自旋三的磁方向与所有二分割的误报下界" status="written-proof" proof="pf-klein64-magnetic-error-floor" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Spin-three directions and the all-cut error floor" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+在前述七信号模型中，每个八比特二分可分参考态和旋转不变测量均满足 $C\le0.024+135000W$。这一结论也适用于与接收方共享独立制备标签的情形。若每个顶点均有 $C_i\ge1/40$，则 $W\ge1/135000000$。在 $W=0$ 时，平均正确概率满足 $C<0.02114$。
+:::
+
+::: {.proof #pf-klein64-magnetic-error-floor}
+固定一个纯乘积制备分支。沿用前证的互易行 $hf_i^*$ 和七次自旋态 $s_i$，记 $g=280/369$、$t=21/82$、$t'=285/328$、$e^2=56W/g$。所有行的残差平方和至多为 $e^2$。在每个 $J>1/2$ 扇区，实际行在输入与输出耦合的最高自旋上投影为零。理想行的该投影则由乘以归一化七次式再对称化给出，其最小奇异值的平方大于 $1/32$。具体地，取 $n=2J=3,5,\ldots,15$，在基 $(\sqrt2)^jX^{n-j}Y^j$ 上使用对角度量 $D_n(j)=2^j/\binom nj$。未归一七次式的范数平方为 $369/35$，其非零系数为 $v_1=2,v_4=-7/4,v_7=-1/4$。令 $T_{ij}=v_{i-j}$，对各 $T^*D_{n+7}T-(369/1120)D_n$ 作有理消元，主元均为正。因此所有高自旋扇区对 $\sum\|h\|^2$ 的贡献至多为 $32e^2$。[七个有理矩阵与分割谱](https://github.com/the-omega-institute/trureturing-experiments/tree/1b60f1513e796c9d0b89bffad41d5744aab9df7d/experiments/octarcon-magnetic-error-floor)
+
+设 $W\le10^{-8}$，则 $e<0.00086$。当标签的自旋 $1/2$ 行满足 $\sum\|h\|^2\ge1/80$ 时称其为活跃标签。若至多一个活跃，前证的秩一估计给出 $C\le(g/8)[((1+3e)/(5/2))^2+4e^2+7/80+32e^2]<0.024$。否则，令 $D$ 为参考态自旋四方向与立方体八次式 $o$ 的正弦距离。对标签 $i$，映射 $h\mapsto\Pi_4(h\otimes s_i)$ 的像由 $o$ 和垂直于 $o$ 的一个单位互易向量张成。这些互易向量两两内积的模至多为 $b_0=51/81$。八次相干态 Gram 矩阵的非对角绝对行和为 $b_0$，逆矩阵的条件数至多为 $(1+b_0)/(1-b_0)$；对每个二阶主子块，这给出归一化非对角元上界 $b_0$。对于两两内积模至多为 $b_0$ 的单位列与非负权 $l_i$，以向量的逐项绝对值估计加权 Gram 二次型，得最大特征值至多为 $b_0\sum l_i+(1-b_0)\max l_i$。以标签实际自旋四行的范数平方和为权。每个活跃标签的权至少为 $(\sqrt{t/80}-e)^2$，实际自旋四方向到各像空间距离的加权平方和至多为 $e^2$。两个活跃标签即给出 $D\le e/[(\sqrt{t/80}-e)\sqrt{1-b_0}]<0.0254$。
+
+令 $q$ 为两个局部块均处于最高自旋的概率，$p_4$ 为全局自旋四的概率。以两个局部最高自旋为条件，制备为乘积态，与 $o$ 的重叠平方为 $(1-D^2)p_4/q$。对大小 $2,3,4$ 的分割，这个量分别不超过最大 Schmidt 权重 $1/3,1/4,3/10$。令 $c_1=2\sqrt2,c_4=-7,c_7=-2\sqrt2$，其余系数取零。在大小 $k$ 的分割上，归一化八次式的 Schmidt 矩阵元为 $c_{i+j}\sqrt{\binom ki\binom{8-k}j}/[\binom8{i+j}\sqrt{27/10}]$。对单端口分割，以局部自旋态为轴。对称化将七次式的第 $j$ 个 Dicke 系数乘以 $\sqrt{1-j/8}$，故 $q/p_4$ 是实际磁量子数分布在 $0,\ldots,7$ 上对 $(1-j/8)^{-1}$ 的期望。它有三次多项式下界 $L(j)=2(6j/7)-(1-j/8)(6j/7)^2$，在 $0,\ldots,8$ 上其值均在 $[0,96/7]$ 内。八次式在至多三个端口上的对称约化态均为最大混合态，沿任意轴的期望为 $\sum_{j=0}^8L(j)/9=24/7$。迹距给出此分割的 $q/p_4\ge(24-96D)/7$。合并各分割的估计得 $p_4/q<0.33355$。
+
+若 $C\ge0.024$，低自旋行的范数平方和至少为 $L_0=8C/g-32e^2>0.253$。由自旋四行的范数预算，$p_4\ge(9/2)(\sqrt{tL_0}-e)^2>0.2895$，从而 $q>0.8679$。两个局部最高自旋耦合只给出一条自旋三路径，记其磁向量所在直线为 $\xi$。参考态自旋三系数矩阵在 $\xi^\perp$ 上的范数平方至多为 $1-q$。逐行将 $h$ 投影至缺失顶点的自旋态 $\psi_i$。垂直分量的合成范数满足 $s\le(e+D\sqrt{2/9})/\sqrt{t'}<0.014$，因为它在自旋四中的像与 $o$ 垂直，范数平方乘子为 $t'$。所得理想行与实际行的合成偏差至多为 $u=e+s<0.01486$。令 $\lambda_i$ 为标签 $i$ 所有平行系数的范数平方和，$\Lambda=\sum_i\lambda_i\ge L_0-s^2$。将它们在每个标签内作酉合并至一行，单行界给出 $\max\lambda_i\le(1+\sqrt8u)^2m<0.1504$，其中 $m=[\sqrt{(7/2)(1-t)}+\sqrt{(9/2)t}]^{-2}$。
+
+理想磁向量 $\sqrt{7/2}\,\Pi_3(\psi_i\otimes s_i)$ 的范数平方为 $a=(7/2)(1-t)$，非对角内积的模至多为 $b=(7/2)t$。同一加权 Gram 估计给出任一直线外的能量至少为 $(a-b)(\Lambda-\max\lambda_i)>0.174$。在 $\xi^\perp$ 上，实际参考态与行残差却给出上界 $(\sqrt{1-q}+\sqrt{7/2}\,u)^2<0.154$，矛盾。故 $W\le10^{-8}$ 时 $C<0.024$。对误报较大的分支，将所有低自旋行在自旋三和四的实际列范数平方求和。测量为压缩映射，故总和至多为 $\operatorname{tr}(B_3B_3^*)+\operatorname{tr}(B_4B_4^*)\le1$。每个理想行的贡献至少为 $(7/2+t)\|h\|^2$，合成范数的扰动至多为 $\sqrt{9/2}\,e$。加上高自旋行得
+$$
+C\le F(W)=\frac g8\left[\frac{(1+\sqrt{9/2}\,e)^2}{7/2+t}+32e^2\right].
+$$
+由于 $F(0)=5/198>0.024$ 且 $\sqrt W,W$ 的系数非负，$(F(W)-0.024)/W$ 在 $W>0$ 上递减。在 $W=10^{-8}$ 时它小于 $134689$。斜率 $135000$ 的仿射界因而覆盖两个区间，对使用不同读出器的制备分支取平均后仍成立。[合并两个行预算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434984675)
+
+若 $W=0$ 且有两个非零标签，则 $D=0$，精确分割界给出 $p_4/q\le3/10$，并有 $s=u=0$。代入两个能量界，得 $C\le(g/8)[1+(a-b)m]/[(9/2)t/(3/10)+(a-b)]<0.02114$。单标签上界 $C\le(g/8)(2/5)^2$ 更小。[自旋三证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434929602) · [互易行与精确分割界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434612839)
+:::
+
 
 ## 允许任意旋转不变探测器时，误报能降到多少？
+
+::: {.theorem #thm-klein64-tagged-zero-optimum title="共享制备标签时的精确零误报读出" status="written-proof" proof="pf-klein64-tagged-zero-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Exact zero-error readout with a shared preparation label" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+七份相同信号编码一个立方体顶点。八比特二分可分参考态与信号经历同一个未知旋转。接收方可弃权，也可知道与顶点独立的离散制备标签。在零误报条件下，最差顶点的正确报告率最高为 $5/369$。达到此值时，共享标签的 Shannon 熵至少为两比特。两个均匀随机比特足以达到此值。
+:::
+
+::: {.proof #pf-klein64-tagged-zero-optimum}
+一个分支由某一分割上的纯乘积态及旋转不变读出器组成。混合后最差顶点的正确率至多为各分支均匀顶点平均值的最大值。反过来，均匀抽取立方体旋转作用于分支并将旋转记入共享标签，可使各顶点的正确率都等于原分支的平均值。记 $g=280/369$，顶点 $i$ 的正确率写为 $g\lambda_i$。若只有一个报告有正概率，互易行界给出 $\lambda_i\le[\sqrt{(7/2)(1-t)}+\sqrt{(9/2)t}]^{-2}$，其中 $21/82\le t\le285/328$。分母平方大于 $7$，因为 $70t-64t^2-49/4$ 是凹二次式，在两个端点均为正。此分支的平均值严格小于 $g/56$。若至少两个报告有正概率，参考态的自旋四多项式必为立方体八次式，其八个互异线性因子分属于两个局部最高自旋多项式。[互易行与分割归约](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435090623)
+
+令 $k=|A|\le l=|B|$，$d(S)$ 为集合 $S$ 的单位顶点自旋态之积经对称化后的范数平方。记 $T^2=d(A)d(B)/(41/2835)$，$H=9/2+l/(2k)$。选取全局自旋四以及由两个局部最高自旋耦合得到的自旋三作为头两个坐标。标签在 $A$ 或 $B$ 时，报告列的这两个坐标分别为 $T(\sqrt{9/2},\sqrt{l/(2k)})$ 与 $T(\sqrt{9/2},-\sqrt{k/(2l)})$。若端口 $i$ 属于块 $S$，其余分量全在该块的次自旋路径上，范数平方为 $T^2[4(|S|-1)/|S|](d(S-i)/d(S)-1)$。对目标线性因子和其余两因子的乘积取一阶协变式即可导出这些坐标。两个局部最高次多项式互素，故逆坐标变换的合同作用保持矩阵不等式。[坐标推导与范数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435273905)
+
+将头两个坐标投影到 $A$ 中报告列的单位方向，对两个局部次自旋空间各取迹。设局部最高自旋权重为 $a,b$，三项预算和为 $ab+(1-a)b+a(1-b)\le1$。于是 $\sum_iL_i\lambda_i\le1$，其中对 $i\in S$ 有
+$$
+L_i=T^2\left[H_S+\frac{4(|S|-1)}{|S|}\left(\frac{d(S-i)}{d(S)}-1\right)\right],\qquad H_A=H,\quad H_B=16/H.
+$$
+下表涵盖 $k\ge2$ 的全部 119 个无序分割。取 $c(\varnothing)=1$，由 $c(S)=\sum_{i\in S}c(S-i)-\sum_{i<j\in S}[\operatorname{Ham}(i,j)/3]c(S-i-j)$ 计算 $d(S)=c(S)/|S|!$，其中 $\operatorname{Ham}$ 统计顶点二进制坐标不同的位数。$k=4$ 时每对互补集合只取一个代表。
+
+| 较小块的大小 | 分割数 | 最小 $L_i$ | 取到 $7$ 的分割数 |
+|---:|---:|---:|---:|
+| 2 | 28 | $7$ | 4 |
+| 3 | 56 | $1617/205$ | 0 |
+| 4 | 35 | $322/41$ | 0 |
+
+四个例外恰为四对对跖点。其余六个顶点的系数为 $4123/492>7$，故取等时只有两极可报告。在另外 24 个双端口分割中，最小系数为 $3388/369$。对八个等价的单端口分割，用头两个坐标与次自旋的交叉项构造正对偶矩阵。取头部单位向量 $v=(2,1)/\sqrt5$，$d$ 为对跖点次自旋列的三分之一，对偶矩阵的四个分块为 $vv^*,vd^*,dv^*,I$。由 $\|d\|^2=2/7$，其 Schur 补半正定，预算至多为一。单端口顶点及三个非零汉明距离的四类系数分别大于 $7.47,11.93,8.02,8.77$。因此全部 127 个分割都满足 $\sum_i\lambda_i\le1/7$。[单端口对偶与精确内积](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435319565)
+
+均匀抽取四条对跖轴之一。在这对端口及另六个端口上取 $a=3/4,\ b=1$，两极的报告权重各为 $1/14$。它们的次自旋坐标符号相反，交叉项相消。头部矩阵块的最大特征值为 $3/4$，次自旋权重为 $1/4$，故测量可实现。每个顶点落在所选轴上的概率为 $1/4$，其正确报告率为 $g/56=5/369$。
+
+达到最优值时，每个正权重乘积成分的平均值都达到上界，并报告同一条最优轴的两极。固定共享标签也就固定了读出器，制备仍可含未公开的随机性。在其中一个成分上能作出报告的测量行必有非零自旋四重数系数，因为其互易映射的最高自旋投影非零。自旋四重数为一，且每个最优成分的自旋四权重都为正，因此该行在这些成分中都能作出报告。零误报迫使它们报告相同的两极，故共享标签决定所选轴。每条轴的两个顶点所需正确率之和至少为 $2g/56$，选中此轴的分支贡献 $g/7$，因而每条轴的概率至少为 $1/4$。四条轴只能均匀分布，任何决定该轴的离散标签的熵都至少为 $\log_2 4=2$ 比特。[最优性与熵证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435339439)
+:::
 
 ::: {.theorem #thm-klein64-biseparable-detector title="任意旋转不变探测器的顶点误报界" status="written-proof" proof="pf-klein64-biseparable-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Error bounds over all invariant vertex detectors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
 七份相同信号编码八个立方顶点之一。八比特参考态固定、与顶点独立，并且是二分可分态，即各非平凡二分下乘积态的凸组合。制备方不给经典分支标签，双方也没有共享的制备随机变量。信号和参考经历相同的未知旋转。接收方可用任意旋转不变测量，报告一个顶点或放弃。记 $C_i$ 为输入顶点 $i$ 时正确报告的概率，$W$ 为对八个输入均匀平均的每次试验误报概率，包括放弃的试验在分母内。在所有参考态和探测器中，满足每个 $C_i\ge1/40$ 的最小 $W$ 记作 $\tau(1/40)$。则

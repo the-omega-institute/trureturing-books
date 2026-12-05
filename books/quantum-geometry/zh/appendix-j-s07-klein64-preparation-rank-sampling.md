@@ -6,6 +6,36 @@
 
 用 $S(x,z)=\tfrac12\begin{pmatrix}1+z&x\\x&1-z\end{pmatrix}$ 表示两叶的边缘态。取有理保留率 $0<r\le1$ 和整数深度 $n\ge1$。均匀双叶信道丢掉门标签后，输入坐标 $(x,z)$ 给出输出 $(X,Z)=(r^n x,(-1)^n z)$，完整输出矩阵为 $S(X,Z)\otimes I_4/4$。制备秩指给出这个完整输出的实有理半正定迹一输入的最小矩阵秩。把 $S(x,z)$ 嵌入每叶各取同一个基坐标所张成的二维空间，就得到秩至多二的有理输入。秩一是否可行，由 $1-x^2-z^2$ 能否写成三个有理数平方之和决定。正保留率下，给定输出就唯一确定这项余量。[有理纯态可达性与完全退相干](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#prop-ch39-klein64-rational-pure-reachability)
 
+**每叶需要几个有理坐标？** 保持双叶的归一化格拉姆读出，只把每叶的载荷坐标数从四改为正整数 $k$。对输入的载荷坐标取偏迹，得到双叶边缘态 $S(x,z)$，输出仍将坐标缩放为 $(X,Z)=(r^n x,(-1)^n z)$，再写成 $S(X,Z)\otimes I_k/k$。记径向余量为 $\Delta=1-x^2-z^2$。制备像在输入闭圆盘上比较，而旋转提升作用于输出矩阵的整个仿射平面，即同一有理正交矩阵须对平面中所有点实现给定旋转。
+
+::: {.proposition #prop-ch39-klein64-payload-multiplicity title="四个有理载荷坐标的刻画" status="written-proof" proof="pf-ch39-klein64-payload-multiplicity" repository="https://gist.github.com/loning/17648475d4c70b7e8a4d70cd64c2a09d/77a1896655f02c517b7b9a002516bfeee8b4e071" source="Why four payload coordinates distinguish the registered channel" request="https://github.com/the-omega-institute/trureturing-requests/issues/1586"}
+在上述模型的有理闭圆盘内，秩一制备的条件与整平面的旋转提升如下。
+
+| 每叶坐标数 $k$ | 秩一制备条件 | 每个有理旋转都可提升 |
+| --- | --- | --- |
+| $1$ | $\Delta=0$ | 否 |
+| $2$ | $\Delta$ 是一个有理平方 | 是 |
+| $3$ | $\Delta$ 是三个有理平方之和 | 否 |
+| $4$ | $\Delta$ 是三个有理平方之和 | 是 |
+| $k\ge5$ | 每个有理点都可制备 | 当且仅当 $k$ 为偶数 |
+
+三坐标和四坐标的秩一像完全相同，但所有奇数 $k$ 都无法提升整个平面的四分之一转。因此，秩一像与四坐标相同且每个有理旋转都可提升的唯一重数是 $k=4$。
+:::
+
+::: {.proof #pf-ch39-klein64-payload-multiplicity}
+有理秩一输入是非零有理列 $(a,b)$ 的归一化外积。取矩阵的任一非零列即可得到这条有理像线。对 $a,b\in\mathbb Q^k$，令 $L=\|a\|^2+\|b\|^2$。格拉姆读出给出 $x=2a\cdot b/L$、$z=(\|a\|^2-\|b\|^2)/L$，故
+$$
+\Delta=\frac{4}{L^2}\bigl(\|a\|^2\|b\|^2-(a\cdot b)^2\bigr).
+$$
+在 $k=1$ 时括号为零，在 $k=2$ 时它是二维行列式的平方。反过来，若 $z>-1$，分别取 $(a,b)=(1,x/(1+z))$，或取 $a=(1,0)$、$b=(x,s)/(1+z)$，其中 $s^2=\Delta$，代入即可。负极点 $(0,-1)$ 在每个 $k$ 都可取 $a=0$、$b=e_1$。
+
+在 $k=3$ 时，$u=2(a\times b)/L$ 的三个坐标给出 $\Delta=\|u\|^2$。反过来，若 $z>-1$，给定这样的有理 $u$，取非零有理向量 $a\perp u$，令 $b=(xa+u\times a)/(1+z)$。于是 $a\cdot b=x\|a\|^2/(1+z)$，且 $\|b\|^2=(1-z)\|a\|^2/(1+z)$，恢复所求读数。比如在 $(x,z)=(1/2,0)$，取 $u=(1,1,1)/2$、$a=(1,-1,0)$，叉积公式给出 $b=(1,0,-1)$。余量 $3/4$ 是三个 $(1/2)^2$ 之和，却不是有理平方，因而把三、四坐标与一、二坐标区分开来。
+
+在 $k=4$ 时，直接用上文引用的秩一可达性定理。取 $r=1$、深度二，输出坐标就是 $(x,z)$，定理恰给出三平方判据。对 $k\ge5$，由 Lagrange 四平方定理，若 $\Delta=p/q$（$p\ge0,q>0$），将整数 $pq$ 的四平方表示除以 $q^2$，便得 $\Delta=\sum_{j=1}^4 u_j^2$。若 $z>-1$，取 $a=e_1$、$b=(x,u_1,u_2,u_3,u_4,0,\ldots)/(1+z)$ 即可。在 $(x,z)=(0,1/4)$，余量 $15/16$ 是四个平方 $(3/4)^2+(1/2)^2+(1/4)^2+(1/4)^2$，但由下文的整数禁形判据，$15\equiv7\pmod 8$ 排除三个有理平方。由此 $k\ge5$ 的像严格更大。
+
+为检验整个平面的旋转，记 $v=Z+iX$、$B(v)=\begin{pmatrix}Z&X\\X&-Z\end{pmatrix}$。给定有理旋转 $\rho=c+is$（$c^2+s^2=1$），令 $H$ 为复数乘法 $1+\rho$ 的有理矩阵，当 $\rho=-1$ 时改用乘法 $i$。于是 $H^TH=dI_2$，其中 $d=2(1+c)$ 或在 $\rho=-1$ 时为 $1$。直接代入可得 $HB(v)H^{-1}=B(\rho v)$。任何提升除去 $H\otimes I_k$ 后须同时与 $B(1)\otimes I_k$ 和 $B(i)\otimes I_k$ 交换。前者迫使两块之间的非对角块为零，后者迫使两个对角块相等。因此提升必为 $H\otimes C$，正交条件为 $C^TC=d^{-1}I_k$。偶数 $k$ 可用 $k/2$ 个 $H/d$ 作 $C$ 的对角块。奇数 $k$ 时，$(\det C)^2=d^{-k}$ 迫使 $d$ 是有理平方，此时标量矩阵 $C=I_k/\sqrt d$ 即可。四分之一转 $\rho=i$ 给出 $d=2$，故每个奇数 $k$ 都缺少这一整平面的旋转提升。[原始证明](https://gist.github.com/loning/17648475d4c70b7e8a4d70cd64c2a09d/77a1896655f02c517b7b9a002516bfeee8b4e071)
+:::
+
 圆周上的有理点余量为零，制备秩都是一。以下计数取开圆盘及其对应的开椭圆。完全退相干时 $r=0$，可达域缩为闭线段 $X=0, |Z|\le1$，连端点在内的每个有理输出都可由秩一制备。这时制备秩二的点集为空，椭圆上的采样定律只用于 $r>0$。
 
 若 $(x,z)=(a/T,b/T)$，其中 $a,b$ 为整数、$T$ 为正整数，则开圆盘内的余量为 $C/T^2$，其中 $C=T^2-a^2-b^2>0$。制备秩为二恰在 $C=4^j(8m+7)$（$j,m\ge0$）时发生。对其他正整数 $C$，Legendre 三平方定理给出整数平方表示，除以 $T^2$ 即得所需的有理表示。反过来，若 $C/T^2$ 有有理表示，清分母得 $L^2 C$ 是三个整数平方之和，其中 $L$ 是正整数。乘以 $L^2$ 保持禁形，因为 $L=2^t u$ 且 $u$ 为奇数时，$u^2\equiv1\pmod 8$，而 $4^t$ 只改变四的幂次。若禁形是三个整数平方之和，模四迫使三项的底数在每次除以四时都为偶数。除尽四的幂后，三个平方的模八余数 $0,1,4$ 无法加出 $7$。因此这个判据适用于任意共同分母。[Steve Fan, *On Geometric Proofs of Theorems on Sums of Squares*, Theorem 5.1](https://stvfan.github.io/files/expositions/On%20Geometric%20Proofs%20of%20Theorems%20on%20Sums%20of%20Squares.pdf#page=6)

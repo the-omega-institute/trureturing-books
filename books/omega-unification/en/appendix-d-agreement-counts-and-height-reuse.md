@@ -631,7 +631,26 @@ Set $d=\min(L/2,(w-L)/2)$. Take the generator equal to $1$ on $(0,d]$, equal to 
 
 The obstruction gives sharpness for a guarantee uniform over generators subject to an interval-width bound.
 
-The six- and seven-probe floors are negative. A stationary determinantal point process still requires spectral occupation in $[0,1]$ almost everywhere and local trace class.
+For general measurable supports, the reduction depends on how the support meets its period translates.
+
+::: {.theorem #thm-ou-appd-multiband-measurable-support title="Measurable supports for finite multiband probe reduction" lean="D5/S3/Analytic/MomentMinors/MultibandMeasurableSupport.uniform_bounded_patterns_iff_null_period_overlaps"}
+Fix $L>0$ and a Lebesgue-measurable set $S\subseteq\mathbb R$. The two positivity tests in [@thm-ou-appa-multiband-finite-positivity] are equivalent for every nonzero complex $L^2$ generator vanishing almost everywhere outside $S$, every probe count $n\ge1$, every band radius $q\ge0$, and every conjugate-symmetric coefficient sequence supported in $[-q,q]$, exactly when
+$$
+  \lambda\bigl(S\cap(S-jL)\bigr)=0
+  \qquad\text{for every nonzero }j\in\mathbb Z.
+$$
+Here $S-jL=\{x:x+jL\in S\}$ and $\lambda$ denotes Lebesgue measure. The real probes may repeat. The integer sections start at zero, are strictly increasing, and have consecutive gaps at most $q+1$.
+:::
+
+::: {.proof}
+The null overlaps give $H(jL)=0$ for $j\ne0$, so the lattice Gram matrices are the coefficient sections. For real probes $t_i$ and coefficients $v_i$, let $F(x)=\sum_i v_i u(x+t_i)$. For each $i$ and each pair of distinct lattice indices, the set where both sites contribute to $u(x+t_i)$ is null after translation. The union over pairs and probes is countable. Outside that union, the sequence $(F(x+jL))_{j\in\mathbb Z}$ has at most $n$ occupied sites. Its quadratic form uses the transpose of a coefficient section, and the bounded integer tests control that section after padding and shortening gaps. The real quadratic-form density is integrable by the $L^2$ pairing bound. Summing the integrals of its absolute value over the translated periods gives its finite $L^1$ norm, so the sum and integral may be interchanged. Integration over $(0,L]$ gives positivity of the real Gram matrix.
+
+For the converse translate the overlap if necessary so its shift is $h=jL$ with $j>0$. Choose a measurable piece $E$ of finite positive measure in an interval shorter than $h$, with $E$ and $E+h$ contained in $S$ up to null sets. For $u=\boldsymbol{1}_E-\boldsymbol{1}_{E+h}$, the normalized autocorrelation satisfies $H(0)=1$, $H(\pm h)=-1/2$, and $H(\pm2h)=0$. Put $q=j$ and take $a_0=a_q=a_{-q}=1$, with all other coefficients zero. Each increasing integer two-site section is the all-ones matrix at gap $q$ and the identity at the other gaps. At the real probes $(0,h)$, the diagonal is zero and both off-diagonal entries are $1/2$. The quadratic form at $(1,-1)$ equals $-1$.
+:::
+
+The support can be unbounded. For $L=1$, the union of the intervals $(2^{-(j+1)},2^{-j}]+j^2$ over integers $j\ge1$ has pairwise disjoint representatives in one period. The counterexample selects its generator and band radius from the overlap.
+
+The six- and seven-probe floors are negative. A stationary determinantal point process still requires spectral occupation in $[0,1]$ almost everywhere and local trace class. [Determinantal existence criterion, Soshnikov, Theorem 3](https://doi.org/10.1070/RM2000v055n05ABEH000321)
 
 **Error bounds with compact support (NUM).** Truncate at $|p|\le R_N=128N(N+1)$, then normalize and center each occupation. For $|p|\ge R_N$ the first $N$ uniform-convolution factors in $\widehat u$ have modulus at most $1/6$ each. Summing the resulting bounds over successive tail intervals controls the discarded mass and second moment. The mass controls the Gram entries, and both bounds control $D$ through the coalescence formula and bound the phase shift due to centering. At $N=48$ ($R_N=301056$), rational bounds give two- and three-point discrepancies below $10^{-20}$ for every probe tuple and a discrepancy in $D$ below $10^{-10}$ at every lag. The centered kernels still differ by more than $1/4$ at $L$. As $N$ increases, the three input discrepancies tend to zero while the coherent gap stays bounded away from zero. Compact support for each occupation, with no common bound on support size, therefore gives no uniform inverse error bound tending to zero with the input error. These are constructed occupations. Chapter 3 gives Montgomery's own near-origin benchmark for the zero-pair statistic. [Chapter 3 occupation model](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Three-band construction, tail bounds and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
 

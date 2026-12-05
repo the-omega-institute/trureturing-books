@@ -451,6 +451,80 @@ Indeed, central signs move to the front, and $((-1)^z)^{-1}=(-1)^z$. Each token 
 
 Each coordinate-plane comparison is a row of this same binary incidence calculation with two entries equal to one. A simultaneous sign reversal lies in the kernel of all those rows. A TFT triple with three distinct tokens has three entries equal to one, and a simultaneous reversal changes the value of that row.
 
+### Reading a word sign with a coherent reference {#ou-spin-tft-coherent-word-sign}
+
+A three-token parity is observable when the product is supplied together with a reference in a fixed relative phase convention. Let $W_0$ be the unitary reference product for the ordered word, let $\omega=\exp(2\pi i/m)$ for $m\ge2$, and suppose the device implements the word as $W_j=\omega^j W_0$. Ordinary channel calls $\rho\mapsto W_j\rho W_j^\dagger$ are identical for all $j$. Consequently all circuits whose access consists of those channel calls have the same output law, including circuits that choose later calls using earlier outcomes. The extra access considered here is a device implementing $\operatorname{diag}(R,W_j)$ on two coherent paths, with registered reference $R$. Such access is supplied by the device model. [Araújo, Feix, Costa and Brukner, *Quantum circuits cannot control unknown operations*](https://doi.org/10.1088/1367-2630/16/9/093026)
+
+Prepare the path in $(|0\rangle+|1\rangle)/\sqrt2$ and the data in a density matrix $\rho$. After the controlled operation, the path's lower off-diagonal matrix entry is $\operatorname{tr}(\rho R^\dagger W_j)/2$. Suppose path coherence is attenuated by a known real factor $\eta\in(0,1]$. With the two standard Pauli quadratures, the complex mean is
+
+$$
+\mu_j=\langle X\rangle+i\langle Y\rangle=\eta\omega^j\operatorname{tr}(\rho R^\dagger W_0).
+$$
+
+Each quadrature refers to its own ensemble. In the binary case $m=2$, only the real quadrature is needed. When $\eta=1$ and $R=W_0$, a single $X$ outcome returns the sign with certainty.
+
+**Sharp error tolerance.** Suppose $\|R-W_0\|\le\delta$ in operator norm, with $0\le\delta\le2$, and put $\theta=2\arcsin(\delta/2)$. All eigenvalues of $R^\dagger W_0$ lie on the arc $e^{i\phi}$ with $|\phi|\le\theta$, by the chord formula $|1-e^{i\phi}|=2|\sin(\phi/2)|$. In an eigenbasis, $\operatorname{tr}(\rho R^\dagger W_0)$ is a convex combination of these eigenvalues. Thus the possible means lie in rotations by $\omega^j$ of $\eta$ times the convex hull of the same arc.
+
+If $\theta<\pi/m$, the minimum distance between distinct phase sets is $2\eta\sin(\pi/m-\theta)$. To see this, let $\beta\in[2\pi/m,\pi]$ be the shorter angle between the centers of two arcs. Rotate their midpoint angle to zero. The upper arc has imaginary part at least $\sin(\beta/2-\theta)$, since the sine on $[\beta/2-\theta,\beta/2+\theta]\subset[0,\pi]$ has its minimum at the lower endpoint. The lower arc gives the reflected bound, and each projection bound persists under convex combinations. The two facing endpoints attain this distance. It is smallest at $\beta=2\pi/m$. Nearest-set decoding therefore identifies the phase for a complex report of absolute error strictly below $\eta\sin(\pi/m-\theta)$. At equality the midpoint of the two facing endpoints is a common report. Scalar unitary deviations realize these endpoints. When $\theta\ge\pi/m$, keep the registered reference $R$ fixed: the two possible nominal products $W_0=e^{i\pi/m}R$ and $W_0=e^{-i\pi/m}R$ are both allowed, and selecting phases $j=0$ and $j=1$, respectively, gives the very same controlled operation. Thus uniform recovery in this unitary uncertainty class requires $\delta<2\sin(\pi/(2m))$.
+
+For $m=2$ the exact real sign margin is $\eta\cos\theta=\eta(1-\delta^2/2)$ in the positive-margin regime. The binary sharp examples are also available over real even-dimensional rotations. With $R=I$, rotate every real coordinate plane by $\theta$. Its overlap with any real unit input is $\cos\theta$. At the threshold $\theta=\pi/2$, that rotation and its negative are equally close to $I$ and give the same actual operation under opposite sign labels.
+
+**Products of imperfect references.** If the reference for factor $k$ has error at most $\delta_k$, set $\theta_k=2\arcsin(\delta_k/2)$. The product's maximal relative eigenangle is bounded by $\min(\pi,\sum_k\theta_k)$. Indeed, on unit vectors use the spherical angle $\arccos\operatorname{Re}\langle u,v\rangle$. Replace factors one at a time. The angular displacement is bounded by $\theta_k$ per replacement, and common unitary factors preserve the angle. The triangle inequality bounds the full displacement. Test an eigenvector to get the stated relative eigenangle bound. The same argument covers inverse letters, since taking the inverse preserves the unitary norm difference. Scalar phase deviations with a common orientation attain the sum in the positive-margin regime. The phase and report tolerances above consequently apply with $\theta$ replaced by $\sum_k\theta_k$ whenever that sum is less than $\pi/m$.
+
+For three distinct TFT tokens in the binary model, $j$ is the parity of their three lift signs. A controlled product with the registered reference and a real report inside the strict margin supplies this bit on the even address support of the [calibrated comparison theorem](#ou-spin-coordinate-fixed-odd-parity) when the three token signs are the specified address coordinates. The deterministic allowance for erroneous or erased replies in that theorem is a separate property of the reply stream. A stochastic shot model needs its own bound on the probability of exceeding that allowance. A representation reads the central phase it actually carries. In particular, the Spin covering sign maps to the identity in the vector representation, and a three-letter word cancels a uniform twist of order three even with exact phase observations.
+
+**One extra word for the even-fiber TFT design.** In the generic signed-matrix model for $\mathrm{SO}(2k)$ with $k\ge2$, take a finite token set and a finite set of training triples, each consisting of three distinct tokens, with every token occurring in at least one triple. Observe all six ordered signed matrix products of each triple in fixed coordinates. Let $H$ be the binary incidence matrix, with training triples as rows and tokens as columns, $H_{\tau j}=1$ exactly when $j\in\tau$, and put $K=\ker_{\mathbb F_2}H$. A reliable signed read of a word with occurrence row $\nu$ leaves the ambiguity $K\cap\ker\nu$. The [complete derivation below](#ou-spin-tft-affine-fiber-proof) proves that for the full lifted affine design with base dimension $d\ge2$ and positive even fiber length $s$, $K$ is generated by $u(x,a)=a\bmod2$. An existing training triple has fiber labels $a,b,-a-b\bmod s$, which pair to zero with $u$. Instead, fix three distinct base labels and select one token with fiber label $1$ and the other two with fiber label $0$. The occurrence row pairs to one with $u$, so a reliable signed read of that word removes the generic residual ambiguity. The signed-matrix fiber statement and affine center-label classification are due to the TFT project, in its [*Central ambiguity*](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1011) and [*Center labels on an affine design*](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1062). These private source links provide attribution; the argument on this page suffices to check the results used here.
+
+#### The fiber calculation for the TFT application {#ou-spin-tft-affine-fiber-proof}
+
+Here is an independently checked derivation of those TFT results, as a written argument, not formalized in this book. First we show that on an open dense set the observation fiber of any finite training system above is exactly the sign action of $K$, then compute the binary kernel of the full lifted affine design.
+
+**Recovering the rotations up to signs.** Assign each token $j$ a rotation $X_j\in\mathrm{SO}(2k)$. Fix one token and a training triple containing it, and write its rotations as $X,Y,Z$. The six records are $XYZ,XZY,YXZ,YZX,ZXY,ZYX$, all matrices retaining their overall signs in fixed coordinates. Put $U=YZX$ and $V=ZYX$; the records also include $XUX^{-1}=XYZ$ and $XVX^{-1}=XZY$. Any other assignment with identical records satisfies $X'UX'^{-1}=XUX^{-1}$ and $X'VX'^{-1}=XVX^{-1}$, so $X^{-1}X'$ commutes with $U,V$. Their joint real commutant is generically the scalars, as follows.
+
+Every rotation in $\mathrm{SO}(2k)$ is conjugate to a rotation on $k$ mutually orthogonal oriented planes. On the torus of these rotations choose a signed permutation $M$ of the angles with two cycles, of lengths $1$ and $k-1$, each with one sign reversal. An orientation-preserving matrix $P$ realizes $M$ by swapping planes and reflecting one coordinate in each of two planes: swapping two planes of dimension two has positive determinant, as does the product of two reflections. Traversing either signed cycle once negates a coordinate, so neither cycle has a nonzero fixed vector, and $M-I$ is invertible on $\mathbb R^k$. Given any angle vector $w$, take a torus rotation $Y$ of angle vector $(M-I)^{-1}w$. Then $PYP^{-1}Y^{-1}$ has angle vector $w$. Conjugating gives every rotation as a commutator. Hence every prescribed pair $U_0,V_0\in\mathrm{SO}(2k)$ can be realized: choose $Z,Y$ with $ZYZ^{-1}Y^{-1}=V_0U_0^{-1}$, and take $X=(YZ)^{-1}U_0$. Then $YZX=U_0$ and $ZYX=V_0$.
+
+Take $U_0$ with distinct plane angles in $(0,\pi)$. Its complex spectra on different planes are disjoint, so a real matrix in its commutant must be block diagonal, with plane blocks $A_i=a_iI+b_iJ$, where $J$ is the quarter-turn. Choose a skew-symmetric $S$ whose block between successive planes is $B=\operatorname{diag}(1,2)$, with reverse block $-B^\top$ and all other blocks zero. Commuting with $S$ gives $A_iB=BA_{i+1}$. Its diagonal entries give $a_i=a_{i+1}$ and its off-diagonal entries give $2b_i=b_{i+1}$ and $b_i=2b_{i+1}$, hence $b_i=b_{i+1}=0$. Following the successive planes shows that the joint real commutant of $U_0,S$ is exactly $\mathbb RI$.
+
+Write $[A,Q]=AQ-QA$, put $n=2k$, and let $V_0=\exp(\varepsilon S)$. The linear map
+
+$$
+L_\varepsilon:M_n(\mathbb R)\longrightarrow M_n(\mathbb R)^2,
+\qquad A\longmapsto\bigl([A,U_0],\varepsilon^{-1}[A,V_0]\bigr)
+$$
+
+converges as $\varepsilon\to0$ to $A\mapsto([A,U_0],[A,S])$. The limiting map has kernel $\mathbb RI$ and rank $n^2-1=(2k)^2-1$, so a minor of that order is nonzero. This minor stays nonzero for sufficiently small positive $\varepsilon$. Removing the nonzero scaling of the second component leaves the kernel unchanged, and scalars always lie in the kernel. Thus a joint real commutant equal to $\mathbb RI$ occurs for an actual pair of rotations.
+
+In the map $A\mapsto([A,YZX],[A,ZYX])$, choose a minor of order $(2k)^2-1$ that is nonzero at this witness. It is a real analytic function of $X,Y,Z$ and is nonzero somewhere by the realization of every rotation pair. For each token fix one training triple containing it, and regard its chosen minor as a function on the full assignment space. Since the triple contains distinct tokens, its three rotations can be assigned independently, so the function remains nonzero somewhere. On the connected real analytic manifold $\mathrm{SO}(2k)^{\mathcal T}$, the nonzero locus of a real analytic function that is not identically zero is open dense, where $\mathcal T$ is the finite token set. Intersect these loci for all tokens; this finite intersection is still open dense. There each $X_j^{-1}X'_j$ is a scalar rotation, hence $\pm I$. Writing $X'_j=(-1)^{h_j}X_j$, equality of the products in every triple requires the product of its three signs to be positive, exactly $Hh=0$.
+
+Conversely, for every $h\in\ker_{\mathbb F_2}H$, set $X'_j=(-1)^{h_j}X_j$. Since $2k$ is even, $X'_j$ still lies in $\mathrm{SO}(2k)$. Every ordered product of a triple $\tau$ acquires just the central factor $(-1)^{\sum_{j\in\tau}h_j}=1$, so all six records are preserved. Thus on the open dense set above the observation fiber is exactly $\{((-1)^{h_j}X_j)_{j\in\mathcal T}:h\in K\}$; every kernel label is feasible as well as necessary.
+
+**Computing the kernel.** For the full lifted affine design take positive even $s$ and $d\ge1$, with tokens $(x,a)\in\mathbb F_3^d\times\mathbb Z/s\mathbb Z$. For every base affine line with points $x,y,z$, the training triples use all $a,b\in\mathbb Z/s\mathbb Z$ and set the third fiber label to $-a-b$. Here the columns of $H$ are indexed by $(x,a)$; each row has ones at $(x,a),(y,b),(z,-a-b)$ and zeros elsewhere. Thus $h\in K$ exactly when
+
+$$
+h(x,a)+h(y,b)+h(z,-a-b)=0
+\qquad\text{in }\mathbb F_2
+$$
+
+for every base line and all $a,b$. Put $t_x=h(x,0)$ and write $h(x,a)=t_x+v_x(a)$, so $v_x(0)=0$. The equations with $a=b=0$ give $t_x+t_y+t_z=0$ on every base line. Subtract that equation from the full fiber equation. Setting either $a$ or $b$ to zero gives $v_x(a)=v_y(a)=v_z(-a)$. Taking $b=-a$ also gives $v_x(a)=v_y(-a)$. Hence all three functions on that line coincide and are invariant under negation. Every pair of distinct base points lies on a line, so there is one common function $v$. The full fiber equation now gives $v(a+b)=v(a)+v(b)$. The cyclic group is generated by $1$, so $v(a)=b_0(a\bmod2)$, with $b_0=v(1)\in\mathbb F_2$; positive even $s$ makes parity well defined modulo $s$.
+
+If $d\ge2$, every point lies in an affine plane. Summing the three lines in one parallel class gives a total intercept sum of zero on the plane. Summing the four lines through a point $x$ counts every other point once and that point four times. In $\mathbb F_2$ this sum is the plane total plus $t_x$, so $t_x=0$. Thus all intercepts vanish, and
+
+$$
+K=\{h:h(x,a)=b_0(a\bmod2),\ b_0\in\mathbb F_2\}
+=\langle u\rangle,\qquad u(x,a)=a\bmod2.
+$$
+
+For the converse, the three fiber labels sum to zero modulo $s$, and even $s$ makes their parity sum zero. Both labels therefore lie in the kernel, and $u\ne0$, so the kernel has dimension one.
+
+When $d=1$, the base has a single line, whose three points can be labeled $0,1,2$. The same common-slope argument applies, but the intercepts satisfy just $t_0+t_1+t_2=0$. The complete characterization is
+
+$$
+K=\{h:h(x,a)=t_x+b_0(a\bmod2),\quad
+t_0+t_1+t_2=0,\quad t_0,t_1,t_2,b_0\in\mathbb F_2\}.
+$$
+
+Every such label gives zero in each training equation. Two intercepts and one slope are therefore independent choices, giving dimension three; one extra word sign cuts the dimension by at most one and cannot remove all ambiguity. This explains the restriction $d\ge2$ in the one-extra-word conclusion above.
+
 ## Fixed parity packets and the all-q category optimum {#ou-spin7-category-counts}
 
 Fix the digital model as follows. The packet list is chosen before the address and before any answers. Each packet selects a nonzero linear function $\ell_j$ and returns one bit. Repetition is allowed; a known zero function adds no distinction and can be deleted. Every linear function is available through the [pairing protocol](#ou-spin7-one-call); geometric packets also require the [specified shortest-arc resource](#ou-spin7-geometric-packet). Write $x=(a,b)$ for an address and $Lx=(\ell_1(x),\ldots,\ell_n(x))$ for its noiseless answer word. At most $e$ unerased bits may flip and at most $f$ bits may be marked erased. Let $\tau(x)$ be the desired label.
