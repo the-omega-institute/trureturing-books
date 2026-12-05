@@ -579,15 +579,15 @@ $$
 (1-x-r^2)(1-x^2)-((1+r)x+r)^2=0.
 $$
 
-With second-band coefficient $-r$, the largest first-band magnitude in $[0,r]$ for which the consecutive six-site section is positive semidefinite is $x$, with first-band coefficient $-x$. For every $|z|=1$, $S(z)\ge 1-2(x+r)$. For each fixed generator and period, the coefficients $a_1=-x$ and $a_2=-r$ pass all six-probe tests and attain equality at $z=1$.
+For real coefficients $a_1=-x'$ and $a_2=-r$, the largest $x'\in[0,r]$ for which the consecutive six-site section is positive semidefinite is $x$. For every $|z|=1$, $S(z)\ge 1-2(x+r)$. For each fixed generator and period, the coefficients $a_1=-x$ and $a_2=-r$ pass all six-probe tests and attain equality at $z=1$.
 :::
 
 ::: {.proof}
-Set $q=((1+r)x+r)/(1-x^2)$ and $p=xq+r$. The equation for $x$ gives $p=xq+r$, $q=xp+x+r$, and $1=x+(x+r)q+rp$. Thus the positive vector $(p,q,1,1,q,p)$ makes the consecutive quadratic form vanish at the attaining pair. At the doubled sites, the cubic for $r$ gives the corresponding row equalities for $(1-r,(1-r)/r,1,1,(1-r)/r,1-r)$.
+Set $q=((1+r)x+r)/(1-x^2)$ and $p=xq+r$. The equation for $x$ gives $q=xp+x+r$ and $1=x+(x+r)q+rp$. Thus the positive vector $(p,q,1,1,q,p)$ makes the consecutive quadratic form vanish at the attaining pair. At the doubled sites, the cubic for $r$ gives the corresponding row equalities for $(1-r,(1-r)/r,1,1,(1-r)/r,1-r)$.
 
 Write $X=\operatorname{Re}(a_1z)$ and $Y=\operatorname{Re}(a_2z^2)$. Modulating the second vector by $z^2$ gives $Y+r\ge0$. Modulating the first by $z$ gives $A(X+x)+B(Y+r)\ge0$, where $A=2pq+2q+1$ and $B=2p+2q$. The weights satisfy $A>B$ and $A>0$, so $X+Y\ge-(x+r)$. For real coefficients $-x'$ and $-r$ at $z=1$, the consecutive test gives $x'\le x$.
 
-For attainment, it suffices to test the twelve lattice patterns with gaps one or two in which every unit gap has a unit neighbor. The positive vectors above certify the consecutive and doubled-gap patterns. Each of the ten mixed patterns has positive integer weights satisfying $Av\le v$ at the common rational upper bounds $(1/8,14/25)$, with section $I-A$. Decreasing the two band magnitudes to $(x,r)$ preserves all the row inequalities. Gap reduction then gives positivity at every real six-probe tuple. The full proof is checked by the Lean kernel.
+For attainment, it suffices to test the twelve lattice patterns with gaps one or two in which every unit gap has a unit neighbor. The positive vectors above certify the consecutive and doubled-gap patterns. Each of the ten mixed patterns has positive integer weights satisfying $Mv\le v$ at the common rational upper bounds $(1/8,14/25)$, with section $I-M$. Decreasing the two band magnitudes to $(x,r)$ preserves all the row inequalities. Gap reduction then gives positivity at every real six-probe tuple. The full proof is checked by the Lean kernel.
 :::
 
 The six-probe floor is negative. A stationary determinantal point process still requires spectral occupation in $[0,1]$ almost everywhere and local trace class.
