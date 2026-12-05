@@ -6,6 +6,8 @@
 
 本页沿用 [C.7 的原归一化](ch03-s04-poisson-preparations-and-clock-readouts.md)，补全其中心零原律的有效构造、记录和成本论证。以下数学是 `ARGUED` 书面推导；RH 使用 [RH] 的既有冻结声明，经典公式各按下文出处引用。实际随机源的新鲜性、原生校准、参考返回及获取／运行费用的可积性仍各为 `MODEL` 合同。[有限李系数估计](appendix-g-finite-li-phase-access.md)和[条件李评分](appendix-g-conditional-li-history.md)在所述精确范围内使用这个数学来源。
 
+采用固定量子门基的[原生用时专题](appendix-c-fixed-basis-zero-occurrence-sampling.md)以本页的完整实际分布族为依赖，另构造宽度 $b_{\mathrm Q}$ 并给出全 Born 质量与合法条件量子态的论证；本页的普通机宽度 $b_*$ 及八项结论保持各自范围。
+
 记 $\mathbb N_+=\{1,2,\ldots\}$。除 $\log _2$ 和 Shannon 熵采用二为底外，对数均为自然对数。将 $\xi$ 的正零点纵坐标按非降次序、计重数写为 $\gamma_k$；第 2 节证明这个实际序列可有效取得。条目字母表及其带符号高度为
 $$
 \mathcal O=\{-1,+1\}\times\mathbb N_+,
@@ -543,6 +545,8 @@ $$
 ### 7.3 一个可计算宽度上所有普通抽样器的无限均时
 
 <a id="ou-zero-occurrence-native-time"></a>
+
+固定 $H,P_8,\mathrm{CNOT}$ 门基的[完整原生用时论证](appendix-c-fixed-basis-zero-occurrence-sampling.md#ou-fixed-basis-result)使用另构造的 $b_{\mathrm Q}$；那里将有限时质量保留在 $\mathbb Q(\sqrt2)$，并分别计入 Born 质量的有理近似误差，不与下述普通机构造混同。
 
 这里证明主要结论第 8 项。记 $p_b(o)$ 为 (2)，只把宽度的依赖写出来。全部解析输入均来自本页：式 (8)、(10)、(11) 给原归一化、无界不同正高度及逆平方和收敛；§2.4 给实际秩的全区间算法；§3.1 给概率名。以下不使用有效零点渐近尾常数、单重性、根相等或尾部预言机。
 

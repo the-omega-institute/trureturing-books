@@ -16,7 +16,7 @@
 `New.grh` 将模 $q$ 的特征提升到模 $18480q$，使单侧判据适用于假定的右侧零点。在开临界带中，函数方程将左侧零点送到反特征的右侧。取模 $1$ 得到 $\zeta$，经典陈述显式排除平凡零点与 $s=1$。完整证明由 Lean 内核检查。
 :::
 
-[D5 主证明](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH/New/Main.lean) · [单侧判据](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH/New/Endgame/OneSidedCriterion.lean) · [社区版终局](https://github.com/leanprover-community/riemann-hypothesis/blob/ffc851e551c2f7463f01e5715d42fc179fef3274/src/New/Reduction/OneSidedBound.lean)
+[D5 主证明](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH/New/Main.lean) · [单侧判据](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH/New/Endgame/OneSidedCriterion.lean) · [社区版终局](https://github.com/leanprover-community/riemann-hypothesis/blob/ffc851e551c2f7463f01e5715d42fc179fef3274/src/New/Reduction/OneSidedBound.lean) · [紧凑版基线与开放前沿](appendix-i.md#sec-ou-appi-sota)
 
 由 [@thm-ou-ch03-imported-rh]，非平凡零点的实部为 $1/2$。取 $F(x)=\xi(1/2+ix)$，其中 $\xi$ 是整的完成黎曼 $\zeta$ 函数，记 $L=F'/F$。为了比较零点间隙，将 $E=F+iF'$ 所定义的 de Branges 实边界核除以 $F(x)F(y)$ 和一个正的常数，得到 $K(x,y)=[L(x)-L(y)]/(y-x)$。探针避开零点，对角值取 $-L'(x)$。这里用到的临界线结论见 [@thm-ou-ch03-imported-rh]。在一个四根模型中，取 $F(z)=(z^2-1)(z^2-4)$，则 $K(x,y)=\sum_{r\in\{-2,-1,1,2\}}1/((x-r)(y-r))$。行探针 $(-5/6,-2/3,-1/2)$ 位于 $(-1,1)$，列探针 $(3/2,5/3,11/6)$ 位于 $(1,2)$。九个元素的最小值为 $16/35$，九个二阶子式的最小值为 $11727/30800$，三阶行列式却为 $-212232312/24631289375$。根 $1$ 对这块矩阵的贡献逐项为负，单独改变其权重只产生秩一改动。权重取 $1650/38041$ 时三阶行列式恰好为零。若行列用同一组探针，得到的 Gram 矩阵半正定，其主子式均非负。[精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262563115)
 
