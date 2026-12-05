@@ -346,14 +346,22 @@ For every nonnegative integer $H$, all entries of $H\rho$ are integers if and on
 :::
 
 ::: {.theorem #thm-ch39-klein64-coherence-resolution title="Horizontal coherence at a given matrix height" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_output_resolution"}
-Apply the two-sheet channel $n+1$ times to a rational positive semidefinite input of trace one, with effective retention $m=r^{n+1}>0$. Fix a positive integer height cap $H$, and suppose a positive integer $M\le H$ clears every entry of the output matrix $\rho$. If $Hm\le8$, the output has coordinates $(X,Z)$ with $(X/m)^2+Z^2\le1$. For $Hm<8$, $X=0$. If $X\ne0$, then $Hm=8$, $(X,Z)=(\pm m,0)$ and $M=H$. In this case $8\mid H$, $H$ is the least positive clearing multiplier, and for every nonnegative integer $K$, all entries of $K\rho$ are integers if and only if $H\mid K$.
+Fix a rational parameter $r$ and a positive integer depth $d$ with effective retention $m=r^d>0$. Apply the two-sheet channel to a rational positive semidefinite input of trace one. Fix a positive integer height cap $H$, and suppose a positive integer $M\le H$ clears every entry of the output matrix $\rho$. If $Hm\le8$, the output has coordinates $(X,Z)$ with $(X/m)^2+Z^2\le1$. For $Hm<8$, $X=0$. If $X\ne0$, then $Hm=8$, $(X,Z)=(\pm m,0)$ and $M=H$. In this case $8\mid H$, $H$ is the least positive clearing multiplier, and for every nonnegative integer $K$, all entries of $K\rho$ are integers if and only if $H\mid K$.
+:::
+
+::: {.proof #pf-ch39-klein64-coherence-resolution}
+One matrix entry is $X/8$. If $X\ne0$, then $MX/8$ is a nonzero integer. The reachable ellipse gives $|X|\le m$, so $8\le M|X|\le Mm\le Hm$. For $Hm\le8$, equality throughout forces $M=H$, $|X|=m$ and $Z=0$. The diagonal entry at the tip is $1/8$, so $8\mid H$. The nonzero coherence entry has magnitude $1/H$, so precisely the multiples of $H$ clear the matrix. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.corollary #cor-ch39-klein64-coherence-sharp-tips title="Attaining both horizontal tips at the threshold" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_horizontal_tips_sharp"}
 Fix a positive integer $H$ and take retention $m=8/H$. For each choice of $X=\pm m$, the output $(X,0)$ can be reached in one step from a rational positive semidefinite input of trace one and has least positive clearing multiplier $H$ if and only if $8\mid H$.
 :::
 
-One matrix entry is $X/8$. For $X\ne0$, the number $MX/8$ is a nonzero integer, so $8\le M|X|\le Hm$. At $m=1/3$, for example, the cap $H=12$ forces $X=0$. At $H=24$ both tips $(\pm1/3,0)$ are reachable, each with least clearing multiplier $24$.
+::: {.proof #pf-ch39-klein64-coherence-sharp-tips}
+Take rational positive semidefinite trace-one inputs with horizontal coordinate $\pm1$ and vertical coordinate zero. One step gives $(\pm8/H,0)$. The nonzero entries are $1/8$ and a signed $1/H$, so the least positive clearing multiplier is the least common multiple of $8$ and $H$. It equals $H$ if and only if $8\mid H$. The full proof is checked by the Lean kernel.
+:::
+
+At $m=1/3$, for example, the cap $H=12$ forces $X=0$. At $H=24$ both tips $(\pm1/3,0)$ are reachable, each with least clearing multiplier $24$.
 
 The least common denominator of the matrix entries also puts the coherence entry on an integer scale. At fixed retention, which integers can occur on that scale as the matrix height varies?
 
@@ -362,8 +370,6 @@ Fix a positive integer depth $n$ and a rational $r$ with effective retention $r^
 
 Choose either the open or the closed ellipse. For each integer $a$ and each natural number $H$, there is such a pure preparation whose output $(X,Z)$ belongs to the chosen ellipse and whose original $8\times8$ matrix has least positive clearing multiplier $M>H$ with $MX/8=a$ if and only if $-1$ has a square root modulo $(p/\gcd(p,|a|))^2$. This is equivalent to $B\mid |a|$.
 :::
-
-Consequently the possible magnitudes $k=|MX|/8$ are exactly the nonnegative multiples of $B$. Zero occurs, and the least positive value is $B$.
 
 ::: {.proof #pf-ch39-klein64-coherence-numerator}
 The three entry types are $(1+Z)/8$, $(1-Z)/8$, and $X/8$. Multiplying by $M$ gives nonnegative integers $s,t$ for the first two and absolute value $k$ for the third. Thus $d=s+t=M/4$, $Z=(s-t)/d$, and $|X|=2k/d$. By [@prop-ch39-klein64-payload-multiplicity], two-coordinate pure preparation is equivalent to $1-(qX/p)^2-Z^2=w^2$ for some rational $w$. Set $C=pdw/2$. Substitution gives the determinant equation
@@ -375,7 +381,11 @@ $$
 Since $C^2$ is integral, so is $C$. If a prime $\ell\equiv3\pmod 4$ divides a sum of two squares, it divides both bases because $-1$ has no square root modulo $\ell$. If $4$ divides a sum of two squares, both bases are even. Repeatedly dividing out the square of each prime in $B$ gives $B\mid kq$, hence $B\mid k$ since $\gcd(p,q)=1$.
 
 Conversely, suppose $B\mid k$ and put $P=p/B$. At each prime dividing $P$, a square root of $-1$ exists because the prime is $1$ modulo $4$. The derivative $2i$ at any such root is a unit, so the root lifts to all prime powers. The Chinese remainder theorem gives $i^2\equiv-1\pmod{P^2}$, with the condition vacuous for $P=1$. Choose $C>0$ with $C\equiv0\pmod B$ and $C\equiv ikq\pmod{P^2}$. The moduli are coprime, so both congruences can hold and $p^2\mid(kq)^2+C^2$. Take $s=1$, $t=((kq)^2+C^2)/p^2$, $d=1+t$, $X=2k/d$, and $Z=(1-t)/d$. Then $w=2C/(pd)>0$, so the output is in the open ellipse and admits a two-coordinate pure preparation. All entries clear at $4d$, and the first entry type is $1/(4d)$, so $M=4d$ is the least denominator. Its coherence integer is exactly $k$. Increasing $C$ by multiples of $BP^2$ preserves both congruences and makes $M=4(1+t)$ arbitrarily large. Changing the sign of $X$ realizes a negative numerator. [Source proof](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/2a252722ff677356e17167e3e37e23832239c72e#file-numerator-coherence-height-md)
+
+The full proof is checked by the Lean kernel.
 :::
+
+Consequently the possible magnitudes $k=|MX|/8$ are exactly the nonnegative multiples of $B$. Zero occurs, and the least positive value is $B$.
 
 For $m=30/31$, the factor $B$ is $6$. Take $k=6$ and $C=102$. Then $186^2+102^2=30^2\cdot 5\cdot 10$. Setting $s=5$ and $t=10$ gives $(X,Z)=(4/5,-1/3)$ with deficit $(34/75)^2$. The entry types are $5/60,10/60,6/60$, so $\gcd(5,10,6)=1$ makes $60$ their least denominator. Thus $k=6$ occurs at height $60$, whereas $k=1$ is excluded at every height.
 
