@@ -239,7 +239,7 @@ $w$ 和 $M$ 分别是耦合自旋系数平方的和及其按磁量子数加权�
 :::
 
 ::: {.proof #pf-klein64-sixteen-reference-top}
-令 $H$ 为这 49 个地址的单位倒易投影之和。从完整单态预算删去另十五个正项，原来的零误报约束仍成立。记 $D=\bigoplus_{\ell=0}^7(2\ell+1)I$、$g=280/369$。每个满足 $Y_{\ell\ell}\preceq(2\ell+1)I$ 的半正定对偶矩阵都给出 $p\le g^2/\operatorname{tr}(YH)$。令 $V_\ell$ 是 $HD^{1/2}$ 的自旋 $\ell$ 行块，$T_\ell=V_\ell V_\ell^*$。在各块上从 $K_0=I/256$ 开始迭代 $K_{n+1}=K_n(3I-T_\ell K_n^2)/2$。由 $\|T_\ell\|\le15\cdot49^2<256^2$，每个特征值 $t$ 上的 $\sqrt t K_n(t)$ 始终位于 $[0,1]$，也包括 $t=0$。将 $W_\ell=\sqrt{2\ell+1}K_{23}V_\ell$ 逐行叠成 $W$，则 $Y=WW^*$ 对偶可行。删去一个极点时，384 位区间证书将 $\operatorname{tr}(YH)$ 的偶、奇自旋贡献分别夹在 $(302.22,302.23)$ 和 $(610.96,610.97)$，总和超过 912。立方体旋转把结果移至任意 $v$。[对偶构造与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436990615)
+令 $H$ 为这 49 个地址的单位倒易投影之和。从完整单态预算删去另十五个正项，原来的零误报约束仍成立。记 $D=\bigoplus_{\ell=0}^7(2\ell+1)I$、$g=280/369$。每个满足 $Y_{\ell\ell}\preceq(2\ell+1)I$ 的半正定对偶矩阵都给出 $p\le g^2/\operatorname{tr}(YH)$。令 $V_\ell$ 是 $HD^{1/2}$ 的自旋 $\ell$ 行块，$T_\ell=V_\ell V_\ell^*$。在各块上从 $K_0=I/256$ 开始迭代 $K_{n+1}=K_n(3I-T_\ell K_n^2)/2$。由 $\|T_\ell\|\le15\cdot49^2<256^2$，每个特征值 $t$ 上的 $\sqrt t K_n(t)$ 始终位于 $[0,1]$，也包括 $t=0$。将 $W_\ell=\sqrt{2\ell+1}K_{23}V_\ell$ 逐行叠成 $W$，则 $Y=WW^*$ 对偶可行。删去一个极点时，384 位区间证书将 $\operatorname{tr}(YH)$ 的偶、奇自旋贡献分别夹在 $(302.22,302.23)$ 和 $(610.96,610.97)$，总和超过 912。立方体旋转把结果移至任意 $v$。[对偶构造与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436990615) · [49 胞证书程序](https://github.com/the-omega-institute/trureturing-experiments/blob/a2ef38e66e73284b59bd6a2ff4aeedd9e8b922f8/experiments/klein64-tagged-address-readout/omit_vertex.py)
 
 因此避开 $v$ 的某个地址 $(a,b)$ 有成功的自旋一测量行，十六位上更高的总自旋已被排除。固定这一行。对 $\rho$ 支撑中的每个纯向量 $u$，其自旋八多项式 $T_u$ 满足 $cT_u=s_a s_bh_u$，其中 $s_i=O/\ell_i$，$h_u$ 为二次输出旋量。最高信号自旋七、最高参考自旋八及两者耦合到自旋一的重数都为一，故该行对所有 $u$ 给出同一标量 $c$。该行在某个分量上成功，而对应的最高自旋乘积非零，故 $c\ne0$。因 $s_a,s_b$ 都含 $\ell_v$，每个支撑向量均满足 $\ell_v^2\mid T_u$。遍历八个 $v$ 得 $O^2\mid T_u$。至少一个 $T_u$ 非零，且次数恰为十六，固定混态的秩一结论随之成立。两个独立的八位读出器达到上述比较概率。
 :::
@@ -259,7 +259,7 @@ $$
 $$
 同一 $L$ 在每条路径上复用同一个矩阵。最优概率即为 $g^2/t_{\min}$。对必要性，取纯参考分量的系数矩阵 $B_L$，对全部报告行应用收缩不等式，再对各纯分量加权求和，由 $B_LB_L^*$ 得到公共块 $Q_L$。对成功率较高的地址按相同比例削减两个报告扇区，使各地址的保证概率相等。反之，各低自旋的参考重数足以纯化 $Q_L$，自旋八块只需一维。由 Douglas 分解，两组矩阵不等式在两个正交的总自旋扇区分别给出收缩读出。归一化这个公共参考态后，所有概率都除以 $t$。乘积读出器已有 $25/39204$ 的保证，因此将最优问题限制在所述最高自旋线上足以涵盖所有更优方案。
 
-立方体旋转在每个距离类的有序地址上传递。利用凸性取平均，可令两个报告权重只依赖距离类。交换端点和转动三分之一圈，把矩阵按信号自旋奇偶性与磁量子数模三分块。原问题和对偶问题的证书在各块中使用有理系数。384 位区间运算验证全部所需矩阵及共享参考自旋的对偶迹预算均有正 Schur 主元，将最小代价夹在 275.6722643156 和 275.6722962733 之间。取倒数即得所述概率区间。[有限维优化与两侧区间证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437084596)
+立方体旋转在每个距离类的有序地址上传递。利用凸性取平均，可令两个报告权重只依赖距离类。交换端点和转动三分之一圈，把矩阵按信号自旋奇偶性与磁量子数模三分块。原问题和对偶问题的证书在各块中使用有理系数。384 位区间运算验证全部所需矩阵及共享参考自旋的对偶迹预算均有正 Schur 主元，将最小代价夹在 275.6722643156 和 275.6722962733 之间。取倒数即得所述概率区间。[有限维优化与两侧区间证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437084596) · [可重跑的十六位程序与双证书](https://github.com/the-omega-institute/trureturing-experiments/blob/5e4525bb1602d430c3f076f02a4c8d364f7068bf/experiments/klein64-tagged-address-readout/README.md)
 :::
 
 十六位参考给出一个独立的扇区限制。若所有成功报告都处于总自旋零，即使允许任意制备标签，对全部地址所保证的概率也严格小于 $1120/1770093$。两个独立八位读出器可达 $(5/198)^2=25/39204$，高于这条界。因此，达到该乘积率的方案对至少一个地址须使用总自旋一。[十六位单态扇区的对偶证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436608559)
