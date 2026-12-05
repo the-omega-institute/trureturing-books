@@ -92,6 +92,39 @@ $$
 上端 $\gamma=a$ 取 $T_i=S_i$。布居平方和为 $a$ 的任意四元分布给出秩一。对 $d=2,3,4$，选秩 $d$、迹一的正对角 $H$，使 $P=\operatorname{tr}(H^2)>1/(4a)$。将 $\sqrt H$ 用零列补成四列。在右侧乘归一化四阶实 Hadamard 矩阵，各列的平方范数均成为 $1/4$。调整一列符号以取行列式一，再用旋转连续连接到单位阵。各列平方范数的平方和除以 $P$，从 $1/(4P)$ 连续达到 $1$，故可取 $a$。下端要求 $a\le1/2$。秩一时取两种布居，各有两个 $1/4+u$ 与两个 $1/4-u$，两侧互换这两对，$u=\sqrt{a-1/4}/2$。秩二时选迹一的 $H$ 使 $P=1/(4a)$，在其特征基中取沿 $(1,1)$、$(1,-1)$ 的正交投影各两次，记为 $P_i$。令 $S_i=\sqrt H P_i\sqrt H/2$、$T_i=\sqrt H(I-P_i)\sqrt H/2$。各项的迹均为 $1/4$，且 $S_i+T_i=H/2$。按 $P$ 归一化得到 $\alpha=\beta=a$、$\gamma=1/2-a$。这些外积分解给出实际 Gram 态，两侧分别缩放即可取得指定的粗质量比。[端点分类与构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438353650)
 :::
 
+::: {.theorem #thm-klein64-six-mass-stability title="由有误差的六个地址读数估计最大本征值" status="written-proof" proof="pf-klein64-six-mass-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438486537" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+设三组质量 $x,y,z$ 均为正，各组角标相同的份额为 $\alpha,\beta,\gamma$。记 $c=z/(2\sqrt{xy})$、$d=\sqrt{2(1-c)}$。任取 $0<t<1$，令
+$$
+D=\beta-1/4+t^2(\alpha-1/4)-2tc(\gamma-1/4),\qquad
+e=(\sqrt x+\sqrt y)\frac{2\sqrt D+d}{1-t}+\sqrt y\,d .
+$$
+对实现这六个读数的任意密度矩阵，均有 $D\ge0$。若 $e<1$，则其最大本征值至少为 $\sqrt{1-e^2}/(\sqrt{1-e^2}+\sqrt7\,e)$。两侧可交换。取 $t=1/2$，若读数满足 $c\ge1-10^{-6}$ 且 $D\le10^{-6}$，则最大本征值超过 $0.97$。在六读数 $m_0=(7/48,5/48,1/12,1/6,5/24,7/24)$ 附近，若 $\delta=\|m-m_0\|_\infty$，则到最近纯态的迹距离为 $O(\sqrt\delta)$。指数 $1/2$ 为最优。
+:::
+
+::: {.proof #pf-klein64-six-mass-stability}
+取 Gram 分解中两侧各四个行向量的外积，分别缩放每一组，使两组的和 $A=\sum S_i$、$B=\sum T_i$ 具有单位 Hilbert–Schmidt 范数。由此 $\operatorname{tr}(AB)=c$、$\|A-B\|_F=d$。两族在居中前的内积为 $c\gamma$，故四元组 $(T_i-B/4)-t(S_i-A/4)$ 的范数平方为 $D$。其中至少一项范数不超过 $\sqrt D/2$。对该指标，秩至多一的 $T_i$ 到 $tS_i+(1-t)A/4$ 的距离至多为 $\sqrt D/2+d/4$，而后者在算子序下大于等于 $(1-t)A/4$。利用本征值的单调性和 Frobenius 范数下的最佳秩一逼近，$A$ 除最大本征值外的谱尾范数至多为 $(2\sqrt D+d)/(1-t)$。物理谱来自 $H=\sqrt x A+\sqrt y B$ 的迹归一化。$H$ 的 Frobenius 范数为一，到 $(\sqrt x+\sqrt y)A$ 的距离至多为 $\sqrt y\,d$。故其谱尾范数至多为 $e$，维数至多为八使谱尾之和至多为 $\sqrt7\,e$；最大本征值至少为 $\sqrt{1-e^2}$。迹归一化即得所述界。密度矩阵到首本征向量投影的迹距离为 $1-\lambda_{\max}$，对任一候选纯态测量其投影可知这是最小值。数值例中有 $e\le(4+5\sqrt2)/1000$。
+
+六项依次为第一侧、第二侧、跨侧的角标相同和不同质量。在 $m_0$，取 $t=1/2$ 有 $1-c=D=0$。三组质量为正时各函数光滑，故附近 $1-c,D=O(\delta)$。为证明最优性，取 $u=(0,1,-1,0)/\sqrt2$。令 $p_1=3/4-\varepsilon/8$、$q_1=1/2-\varepsilon/16$，并把两侧各自的余量均分到另外三个角。八个二维 Gram 向量分别为 $(\sqrt{p_i},\sqrt\varepsilon\,u_i)$ 与 $(\sqrt{q_i},\sqrt{\varepsilon/8}\,u_i)$。两侧外积之和分别为 $\operatorname{diag}(1,\varepsilon)$、$\operatorname{diag}(1,\varepsilon/8)$，故迹归一化密度矩阵的第二本征值为 $9\varepsilon/(16+9\varepsilon)$。三组质量的分子是 $1+\varepsilon^2$、$1+\varepsilon^2/64$、$2+\varepsilon^2/4$，公分母为 $4+(9\varepsilon/8)^2$。三组同角标质量的分子依次为 $\sum(p_i+\varepsilon u_i^2)^2$、$\sum(q_i+\varepsilon u_i^2/8)^2$、$2\sum(\sqrt{p_iq_i}+\varepsilon u_i^2/\sqrt8)^2$。六个读数的一次项都消失，二次项系数依次为 $(1289,811,-268,-656,-202,-974)/12288$。因此 $\delta=\Theta(\varepsilon^2)$，到最近纯态的迹距离则为 $\Theta(\varepsilon)$。[稳定性界与六读数见证](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438486537)
+:::
+
+::: {.corollary #cor-klein64-six-mass-testing title="检验六质量见证的观测数与副本数" status="written-proof" proof="pf-klein64-six-mass-testing" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438535632" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+区分 $m=m_0$ 与 $1-\lambda_{\max}(\rho)\ge\eta$，要求两种错误的概率各不超过 $0<\xi\le1/4$，其中 $\eta>0$ 充分小。若每次独立按归一化的六个概率返回一个类别，最优样本数为 $\Theta(\eta^{-4}\log(1/\xi))$。若可对独立制备的量子副本做联合测量，最优副本数为 $\Theta(\eta^{-1}\log(1/\xi))$。
+:::
+
+::: {.proof #pf-klein64-six-mass-testing}
+由稳定性界，每个备择态的六概率与 $m_0$ 的最大坐标差均至少为常数乘 $\eta^2$，固定邻域外的备择态也满足此界。以该间距的一半为阈值检验六个经验频率，由 Hoeffding 不等式得到样本上界。在上文的两列见证中取 $\varepsilon=16\eta/[9(1-\eta)]$。因 $m_0$ 各项严格为正，单次观测的相对熵至多为 $\sum_i(m_i-m_{0i})^2/m_{0i}=O(\eta^4)$。独立样本的相对熵相加，而压缩到二元判决仍至少为 $(1-2\xi)\log((1-\xi)/\xi)$，故得下界。
+
+在两个物理副本上，每个类别都包含端点交换后的地址，故六个类别的投影 $P_j$ 与交换算子 $F$ 对易。测量 $P_j(I\pm F)/2$ 同时返回类别和符号。每类中正负两种概率之差给出该类未经归一化的矩阵元模方权重，除以六个差的总和即得 $m_j$。检验时第一次出现负号就拒绝。在纯态原假设下其概率为零；在备择态下，由 $\operatorname{tr}(\rho^2)\le\lambda_{\max}$，每对独立副本出现负号的概率至少为 $\eta/2$。反过来，任选一个原假设纯态 $\psi$，以权重 $\eta$ 混入与之正交的纯态。在 $n$ 个副本中，全为 $\psi$ 的分量权重是 $(1-\eta)^n$，任何测量接受这个备择态的概率都至少为 $(1-\eta)^n(1-\xi)$。由此得到也适用于集体测量的副本数下界。[两种观测模型与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438535632)
+:::
+
+::: {.corollary #cor-klein64-six-mass-boundary-stability title="精确粗质量边界上的线性稳定性" status="written-proof" proof="pf-klein64-six-mass-boundary-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438747589" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+若制备精确满足 $z=2\sqrt{xy}$，则在 $m_0$ 附近最优稳定性界改善为 $O(\delta)$，类别抽样的最优样本数为 $\Theta(\eta^{-2}\log(1/\xi))$。
+:::
+
+::: {.proof #pf-klein64-six-mass-boundary-stability}
+ $A=B=H$。取 $H$ 的首单位本征向量与相应本征值 $h\ge1/2$，记 $k=(1-t)/4$。当 $\sqrt D\le kh/2$，逐项取残差 $T_i-tS_i-kH$ 的首方向对角元，可知第二侧各 Gram 向量的首分量模方至少为第一侧相应值的 $t$ 倍加 $kh/2$。以这些第二侧首分量除残差中连接首方向与正交补的块，对各项取直和范数，共同的谱尾之和 $L$ 满足 $\sqrt L\le\sqrt t\sqrt L+\sqrt{2D/(kh)}$。故 $1-\lambda_{\max}=L/(h+L)=O(D)=O(\delta)$。为达此阶，在上文的两列构造中把布居固定为 $\varepsilon=0$ 时的值，并让两侧第二列都取 $\sqrt\varepsilon\,u$。两侧外积和均为 $\operatorname{diag}(1,\varepsilon)$，六个质量的改变量均为 $O(\varepsilon)$，而第二本征值为 $\varepsilon/(1+\varepsilon)$。沿用经验频率检验与相对熵下界即得所述的样本数阶。[精确边界条件与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438747589)
+:::
+
 ### 逐级角标的可逆乘法
 
 ::: {.theorem #thm-klein64-graded-word-quaternions title="角点三旋确定可逆字乘法的有理代数" status="written-proof" proof="pf-klein64-graded-word-quaternions" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437167785" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
