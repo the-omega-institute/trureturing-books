@@ -274,6 +274,32 @@ $$
 
 对于 $k\to\infty$，取 $L=n/\sqrt k$。把纵标写为 $Ly$ 时，单块核为 $1-\lambda(3sy/\sqrt k)^k$。它局部一致趋于 $1-e^{-3s^2y^2}$，且受 $\min(2,3s^2y^2)$ 控制。用前节的缩放计数及尾界，得 $1-\theta_{n,k}\sim C_s\log(L)/L$。这是趋零量，取 $n/k$ 次幂后的指数主项为 $-C_s\log(n/\sqrt k)/\sqrt k$。在临界尺度上 $\log(n/\sqrt k)\sim\log n$。若 $k=K$ 固定，令 $S_K$ 为 $K$ 个独立均匀取值于 $\{-1,0,1\}$ 的整数之和，$\lambda(x)^K=\mathbb E\cos(x S_K)$。代入中心余弦核的短时式，得 $1-\theta_{n,K}\sim3|s|\mathbb E|S_K|\log n/(2Zn)$。因 $\mathbb E|S_K|>0$，有界块长也给出第一种极限。
 
+<a id="ou-clock-sharing-separable"></a>
+
+**时钟之间的成对关系相同，分处两间实验室的观察者还能读出什么？** `MODEL` 在 [Klein64 参考位实验](#ou-klein64-shared-phase-recovery)中，比较等先验的两种制备。制备 I 以 $1/3$ 的概率让三个位共用一个时钟，其余试验中三次独立抽样。制备 II 每次等概率选一对共用，余下一位独立抽样。任意指定的一对在两种制备下都以 $1/3$ 的概率共用。每次试验另抽一个独立公平的路线符号 $s=\pm1$ 并隐藏。对可见度 $0<v\le1$，各位在给定符号和纵坐标后独立制备，其密度矩阵的对角元均为 $1/2$，右上元为 $sv e^{-it\Gamma}/2$。各独立抽样使用同一个对称谱律。增加第四位时，让它复用第三位的纵坐标，并独立制备其量子态。
+
+::: {.proposition #prop-ou-clock-sharing-separable title="隐藏路线符号后辨别时钟共用的最优正确率" status="written-proof" proof="pf-ou-clock-sharing-separable" source="Issue #6142, comment 7434628734" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
+只用原三个位，最优正确率为 $1/2$。令 $F(t)=\mathbb E\cos(t\Gamma)$，以 $c,e,f,g$ 依次表示 $F(t),F(2t),F(3t),F(4t)$，并置
+$$
+ A=(1-e)(1+e-2c^2),\qquad B=c(2ce-c-f),\qquad C=g-e^2-2cf+2c^2e .
+$$
+四位联合测量的最优正确率为 $1/2+v^4G/96$，其中 $G=|A|+2|B|+|C|$。将四个位任意分给两个非空实验室，允许室内联合测量、室间经典通信，即可达到此值。若测量的每个效应都在四个位上完全可分，最优正确率为 $1/2+v^4 L/96$，其中
+$$
+ L=\max_{-1\le r\le1}\left(\sqrt{A^2+B^2+2ABr}+\sqrt{B^2+C^2+2BCr}\right).
+$$
+选定四个赤道轴逐位测量即可达到 $L$ 对应的正确率。两种最优值相等当且仅当 $B=0$ 或 $AC\ge0$。
+:::
+
+::: {.proof #pf-ou-clock-sharing-separable}
+公平符号平均消去计算基中所有奇汉明距离的矩阵元。距离为零或二时，矩阵元至多涉及两个抽样，其联合律在两种制备下相同。因此原三位的平均态相同。四位之差 $\Delta=\rho_{\rm I}-\rho_{\rm II}$ 仅在互补二进制字之间可能非零。第三、四位指数符号相反时，它们的相位抵消。对余下四对选择使最后两项指数符号均为负的方向。前两项依次取 $++,+-,-+,--$ 时，矩阵元为 $v^4(A,B,B,C)/48$。例如 $++$ 时全共用的相位因子为一，仅共用一对的三项之和为 $e^2+2c^2$，全重抽项为 $c^2e$。每个互补字对形成一个二阶块，两个特征值为该矩阵元及其相反数。等先验正确率 $1/2+\|\Delta\|_1/4$ 遂给出联合上界。
+
+两间实验室可先各自投影到本地字与其补字张成的平面。这保留了所有相关相干项。交换平面编号后，两个逻辑位至多剩下两对互补相干项。其符号分别由两个赤道测量角的和与差匹配。两角可独立选取以实现所需的和与差，然后比较两位结果的乘积，即可在每块达到最优正确率。
+
+现在将完全可分测量的所有效应细分为带正权的秩一乘积效应。单位乘积向量在各互补字对上的振幅乘积具有同一模长，至多为 $1/16$，各单比特取赤道态时可达。四个非零项的相位给出一个可调的整体相位与两个单位复数 $x,y$，相对系数为 $1,x,y,xy$。所有细分效应的迹之和为 $16$，故总变差的相应上界由 $\max_{|x|=|y|=1}|A+B(x+y)+Cxy|$ 给出。具体地，每个单位乘积向量上的 $|\langle\Delta\rangle|$ 至多为该最大值的 $2v^4/(16\cdot48)$ 倍。选择取到最大值的赤道乘积基时，翻转任一读数仅改变总符号，各项均可达界。先对 $y$ 求最大值得 $|A+Bx|+|B+Cx|$，令 $r=\Re x$ 即得 $L$。当 $B\ne0$ 且 $AC<0$ 时，两项取到各自上限所需的 $r$ 互为相反数，其余情形可同时取到。
+:::
+
+`CERT` 对本书经典 RH 输入的全体带符号零点，按 $1/(1+\gamma^2)$ 赋权并归一化。取 $t=\log3$ 得 $A>0,B<0,C>0$，逐位读数达到联合最优值。取 $t=\log5$ 得 $A>0.5711,-B>0.1289,-C>0.1632$。记 $a=|A|, b=|B|, d=|C|$。将两项三角不等式的差分别有理化，在 $AC<0$ 时得 $G-L\ge2\min(ab/(a+b),bd/(b+d))$（此处 $a,b,d>0$）。因此此时两室联合与逐位可分测量的最优正确率之差超过 $0.0015v^4$。计算以区间包住前 $10142$ 对纵坐标，用归一化总质量控制全部遗漏项。这里辨别的是时钟共用方式，比较两条路线的固有时还需独立读数。 [@thm-ou-ch03-imported-rh] [全谱复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434628734)
+
 <a id="mirror-quarter-zero-clock-height-scale"></a>
 
 **同样逐段重抽，有限零点表和完整谱为什么会给出不同的返回率？** `MODEL` 在[频繁分支读出](#mirror-quarter-zero-clock-frequent-observation)中，每次独立抽样只取 $0<\gamma\le H$ 的零点对，并用这段目录自己的权重和 $Z_H$ 归一。令 $\mathbb E_H$ 表示这种抽样，$m_{n,H}=\mathbb E_H\lambda(3s\gamma/n)$。终点返回率为 $(1+2m_{n,H}^{\,n})/3$。总时长 $s\ne0$ 固定。
