@@ -444,3 +444,117 @@ $$
 **一百二十七阶组的证据范围。** 精确幂基积分与直接有理求解，对照另一个承担者不读取主算法大输入的割圆递推、二项倒数、移位矩、Newton 重建与无分数正 LDL 求解，完全匹配全部 $56$ 个分量矩、$269$ 个幂矩、$269$ 个正质量与 $72361$ 个首截止核条目，求解残差为零。独立 $320$ 位 Arb 条件复算逐个重新求全部 $995$ 个原生 Gram 与逆矩阵，包围每个五项预算、两个完整端点和无限尾界；其大输入条件由独立重建另行核对。有限预算复核通过 $6971$ 项区间／分项比较，解析复核通过 $4723$ 条精确断言；严格小数界均与向外二进有理端点比较。这些是手工数学证书，不是 Lean／内核验证。[一百二十七阶推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/7772)。
 
 一阶障碍与两个细化组都不把合成端点当作实际误差下界。先前各组保留各自中点与结论。论证不使用另有的冻结 RH 定理，不否定 Nyman 路线，也不证明增长维数稠密性、独立 RH 证明、零点单重性或 Hecke／Dedekind／Artin GRH。
+
+## 三十个函数：有号倒数与全中心障碍 {#sec-appm-nyman-k30-minimax-obstruction}
+
+二十九函数的一百二十七阶包络在每个可逆截止都受控，但这不保证增加一个方向后仍成功。保持该组所有继承因子，令 $S_{30}=S_{29}\Phi_{30}$，对 $2\le k\le30$ 重新定义 $Q_k=R_kS_{30}/P_k$ 及原生 Gram 矩阵。新的包络仍为正，却宽到任何中心都不能使整个误差集合的平方方向误差小于一。以下是**手工推导，未在 Lean 中形式化**；它约束这个包络，不给出实际矩误差的下界。
+
+**先处理可能为负的展开变量。** 在 $0\le x\le1$ 上，
+
+$$
+\begin{aligned}
+f&=\Phi_{30}=1+x-x^3-x^4-x^5+x^7+x^8,\quad z=1-f,\\
+(\text{degree-eight Bernstein coefficients of }f)&=(1,9/8,5/4,19/14,99/70,19/14,15/14,1/2,1).
+\end{aligned}
+$$
+
+Bernstein 基非负且和为一，因此 $1/2\le f\le99/70$，$-29/70\le z\le1/2$。不能假设 $z\ge0$：例如 $z(1/2)=-75/256$。取
+
+$$
+\begin{aligned}
+h^-&=1+z=2-f\ge41/70>0,\quad h^+=h^-+2z^2,\\
+fh^-&=1-z^2,\quad fh^+-1=(2f-1)z^2\ge0,\quad h^-\le1/f\le h^+.
+\end{aligned}
+$$
+
+将 $H_{127}^{\pm}$ 乘以这两个新因子，得 $H_{30}^{\pm}=H_{127}^{\pm}h^{\pm}$。仍保留三次 $\Phi_{20},\Phi_{21},\Phi_{22},\Phi_{26}$、六十三阶 $P_{23}$、一阶 $\Phi_{24}$、七阶 $\Phi_{25}$、十五阶 $\Phi_{27}$、七阶 $\Phi_{28}$、一百二十七阶 $\Phi_{29}$、所有更早因子及原求积包络。按二十九函数节的积分式，以新 $H_{30}^{\pm},Q$ 重建 $L,U,D=(U-L)/2,m=(U+L)/2,b,\widehat q$，保留雅可比 $4t^3$。$S_{30},Q_k$ 次数为 $277,276$；倒数产品次数为 $6809,7086$，$D,m$ 次数为 $28359$，分量被积式次数至多 $29466$。全部 $58$ 个分量矩重新计算，$28$ 个继承中点坐标全部改变。
+
+令 $\beta_i(x)=\binom{276}{i}x^i(1-x)^{276-i}$、$Q=Z\beta$，重新计算全部 $277$ 个幂矩及正质量，并定义
+
+$$
+\begin{aligned}
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0\quad(0\le i\le276),\quad b=Z\omega,\\
+\mathcal B&=\{Z\eta:|\eta_i|\le\omega_i\},\\
+\mathcal C&=\left\{\int_0^1 4t^3D(t)Q(t^4)\rho(t)\,dt:\rho\text{ measurable},\ |\rho|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+连续性、$D\ge0$ 及 $D(0)>0$ 给出每个质量严格为正。将实际标量偏差在 $D>0$ 处除以 $D$，在 $D=0$ 处置零，得 $q-\widehat q\in\mathcal C\subseteq\mathcal B$；常函数 $\rho=\pm1$ 给出 $\pm b\in\mathcal C$。
+
+**完整误差与最优中心。** 现在原生 Gram 矩阵的维数为 $29$，不能与二十九函数组混用。令
+
+$$
+v_j=((j\bmod k)/k)_{k=2}^{30},\quad
+A_M=\sum_{j=1}^{M-1}\frac{v_jv_j^{\top}}{j(j+1)},\quad A=\lim_M A_M,\quad\mathsf J_M=A_M^{-1}.
+$$
+
+前述行差与余子式符号论证给出首 $29$ 行行列式为 $1/30$，因此恰在正整数 $M\ge30$ 时 $A_M\succ0$。仍用仿射归一化 $\sum_kc_k/k=1$，并非单位 Hilbert 范数。对任意 $y\in\mathbb R^{29}$、$u=\widehat q+e$，保留完整误差
+
+$$
+\begin{aligned}
+\mathcal F_y(e)&=(Ay-u)^{\top}A^{-1}(Ay-u)
+=y^{\top}Ay-2y^{\top}u+u^{\top}A^{-1}u,\\
+\frac{\mathcal F_y(b)+\mathcal F_y(-b)}2
+&=\mathcal F_y(0)+E_\infty,\quad E_\infty=b^{\top}A^{-1}b.
+\end{aligned}
+$$
+
+两个端点的平均使混合项精确抵消，并未从某一个端点丢去混合项。因此 $E_\infty>1$ 已足以排除每个中心的整盒小于一保证。以下正核计算还给出精确最优值。
+
+枚举全部 $435$ 对原生剩余类，周期至多 $870$，用前述保留有限边界项的周期 Abel 证明重新计算
+
+$$
+\begin{aligned}
+\mu_{kl}&=\frac{(k-1)(l-1)}{4kl}+\frac{\gcd(k,l)^2-1}{12kl},\quad
+N=4096,\quad R=\frac{1065242884573831}{11097426740400},\\
+A_\pm&=A_N+\mu/N\pm\frac{R}{N(N+1)}I,\quad A_-\preceq A\preceq A_+,\\
+L_+&=A_+^{-1}\preceq A^{-1}\preceq A_-^{-1}=L_-.
+\end{aligned}
+$$
+
+两端各有 $29$ 个向外认证的正 LDL 枢轴。令 $H_\pm=Z^{\top}L_\pm Z$。与二十九函数节相同的中心化标量极化给出
+
+$$
+(Z^{\top}A^{-1}Z)_{ij}\ge
+\frac{(H_+)_{ij}+(H_-)_{ij}-\sqrt{((H_-)_{ii}-(H_+)_{ii})((H_-)_{jj}-(H_+)_{jj})}}2>1.89132674.
+$$
+
+全部 $76729$ 个有序系数逐项满足此下界；这里不通过对不交换矩阵平方推序。核系数为正，故对每个 $|\eta_i|\le\omega_i$，
+
+$$
+(Z\eta)^{\top}A^{-1}(Z\eta)
+\le\sum_{i,j}(Z^{\top}A^{-1}Z)_{ij}\omega_i\omega_j
+=E_\infty,
+$$
+
+且 $\eta=\pm\omega$ 取等。取 $y_*=A^{-1}\widehat q$，此时 $\mathcal F_{y_*}(e)=e^{\top}A^{-1}e$。与端点平均恒等式合并得
+
+$$
+\min_{y\in\mathbb R^{29}}\max_{e\in\mathcal B}\mathcal F_y(e)
+=\min_{y\in\mathbb R^{29}}\sup_{e\in\mathcal C}\mathcal F_y(e)
+=E_\infty,\qquad1.02769956<E_\infty<1.02774986.
+$$
+
+其他中心满足 $\mathcal F_y(0)>0$，故 $y_*$ 唯一。这个全中心障碍包含所有整数 $M\ge30$ 的截止中心 $\mathsf J_M\widehat q$，无需逐截止扫描；它仍不说明实际矩误差超过一。
+
+**首截止的完整端点。** 令 $y=\mathsf J_{30}\widehat q$、$u=\widehat q\pm b$。使用同一夹逼，
+
+$$
+y^{\top}A_-y-2y^{\top}u+u^{\top}L_+u
+\le\mathcal F_y(\pm b)
+\le y^{\top}A_+y-2y^{\top}u+u^{\top}L_-u.
+$$
+
+| 量 | 严格区间 |
+| --- | --- |
+| $b^{\top}\mathsf J_{30}b$ | $(1.06001982,1.06001983)$ |
+| $\mathcal F_{\mathsf J_{30}\widehat q}(-b)$ | $(1.13673631,1.13688555)$ |
+| $\mathcal F_{\mathsf J_{30}\widehat q}(b)$ | $(0.98103612,0.98137905)$ |
+
+首截止全部 $76729$ 个核系数为正，精确最小值为 $2$；第一行也等于完整绝对系数代价。后两行保留完整混合项，不能用第一行替代。
+
+**细化方向与证据范围。** 对奇数 $r$，令 $h_r^-=\sum_{j=0}^rz^j>0$、$h_r^+=h_r^-+2z^{r+1}$。由于 $r+1$ 为偶数且 $|z|\le1/2$，这两个因子仍包围 $1/f$。对 $s=2r+1$，有 $a=h_s^--h_r^-=z^{r+1}h_r^-\ge0$ 及 $h_r^+-h_s^+=(2f-1)a\ge0$。因此奇数阶包络在有号 $z$ 上仍嵌套，但这并不认证三次或更高阶的数值成功，也不转移改变中点后的完整误差结论。
+
+精确幂基积分与直接有理求解，和独立的割圆递推、二项倒数展开、Newton 重建、移位矩及无分数正 LDL 求解，在全部 $58$ 个分量矩、$277$ 个幂矩、$277$ 个正质量及 $76729$ 个首截止核系数上完全匹配，求解残差为零。独立 $320$ 位区间复算认证每个极限核系数及完整端点、能量夹逼；解析复算通过 $5065$ 条精确断言。严格小数界与原始向外二进有理端点比较。这些是手工数学证书，不是 Lean／内核验证。[推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/7836)。
+
+先前各组保留各自的维数、中点、误差盒及结论，包括二十九函数一百二十七阶的全截止界 $0.99920190$。本节不使用另有的冻结 RH 定理；这个特定包络的障碍不否定 Nyman 路线，也不证明增长维数稠密性、独立 RH 证明、零点单重性或 Hecke／Dedekind／Artin GRH。

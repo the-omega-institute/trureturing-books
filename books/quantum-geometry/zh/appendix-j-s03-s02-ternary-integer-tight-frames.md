@@ -237,8 +237,8 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 
 若只要求四环延拓成全有理概率表，单位列可以含有无理数。两条缺边仍给出有理锚参数，余下需要恢复的是三条有序射影直线。
 
-::: {.proposition #prop-seven-slot-four-cycle-rational-table title="四环能延拓为有理概率表的判据" status="written-proof" proof="pf-seven-slot-four-cycle-rational-table" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430649533, 7430703096, 7430782966 and 7431078170. Issue 7798, comment 7433117461" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
-在同样三个四环中，若所有 $64$ 个读数有理，缺边的有符号 Gram 元 $x,y$ 均有理。三个四环的二十四种比例与符号选择中，两种没有实可行锚，九种虽有实可行弧却没有有理锚落在弧上。十种在实可行弧上有稠密的有理锚，其余三种在弧上有有理锚当且仅当各自的椭圆基曲线秩为四。一个满足正定条件的有理锚产生全有理概率表，当且仅当其射影方向的亏格一纤维有有理点。只有有限多个有理锚在每个完备化都容许三条所需的射影方向，因此也只有有限多个可以延拓为全有理表。在原比例、原符号的三条基上，通用方向扭子的周期为二、指数为四，得到一个方向点的最小函数域扩张次数恰为四。
+::: {.proposition #prop-seven-slot-four-cycle-rational-table title="四环能延拓为有理概率表的判据" status="written-proof" proof="pf-seven-slot-four-cycle-rational-table" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430649533, 7430703096, 7430782966 and 7431078170. Issue 7798, comments 7433117461 and 7434582926" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+在同样三个四环中，若所有 $64$ 个读数有理，缺边的有符号 Gram 元 $x,y$ 均有理。七槽之间的二十一对中至多一对正交，且只能是一根锚与一根余列。因此七乘七子表有 $47$ 或 $49$ 个正读数。三个四环的二十四种比例与符号选择中，两种没有实可行锚，九种虽有实可行弧却没有有理锚落在弧上。十种在实可行弧上有稠密的有理锚，其余三种在弧上有有理锚当且仅当各自的椭圆基曲线秩为四。一个满足正定条件的有理锚产生全有理概率表，当且仅当其射影方向的亏格一纤维有有理点。只有有限多个有理锚在每个完备化都容许三条所需的射影方向，因此也只有有限多个可以延拓为全有理表。在原比例、原符号的三条基上，通用方向扭子的周期为二、指数为四，得到一个方向点的最小函数域扩张次数恰为四。
 :::
 
 ::: {.proof #pf-seven-slot-four-cycle-rational-table}
@@ -249,6 +249,12 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 取有理 $x,y$，把后一对锚除以 $\sqrt r$。此时用有理坐标表示四锚 $a_i$，其度量为 $q$，平方长为 $n_i=1,1,1/r,1/r$。保留 $q$ 及 $D=(7/3)q^{-1}-\sum_i a_i a_i^\mathsf T/n_i$ 均正定的实锚，置 $H=D^{-1}$，$K=q-H$。四锚的平方读数恢复各条射影方向。反之，第一条方向 $\ell$ 的 $H$-正交平面上还有两条 $K$-零线可在有理数上取到，恰当判别式为平方。因此所求纤维在 $\mathbf P^3$ 中为
 $$\ell^\mathsf TK\ell=0,\qquad h^2=-\ell^\mathsf TH\operatorname{adj}(K)H\ell.$$
 这些有理锚的正则性检验保证两二次曲面的交光滑。其有理点给出三条有理方向，按实范数归一便得到全部平方读数有理的补全。到平方内积椭圆商的映射是倍二映射的扭转，故通用周期整除二。原比例、原符号下若有有理截面，真性会使它在已知无有理方向的光滑原纤维处延拓，故周期恰为二。[纤维、Jacobian 与通用周期](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430703096)
+
+零读数会继续限制方向。用物理单位列 $u_i$ 表示四锚，令 $T=7I/3-\sum u_i u_i^\mathsf T$。三根单位余列组成 $Z$ 时有 $T=ZZ^\mathsf T$。在二十四个四环分支上，将基曲线方程分别与 $x=0,y=0,\det T=0,\det(T-I)=0$ 消元，所得一元整式各有一枚素数使其首项非零而无剩余根。因此原锚任意两根均不正交，三根余列之间也没有正交对，因为 $\det(Z^\mathsf TZ-I)$ 是三个非对角内积之积的两倍。
+
+两条混合零边若共用锚 $u_i$，则 $Tu_i$ 沿第三余列，故 $u_i^\mathsf T(T^2-T)u_i=0$。若共用余列 $e$，则它沿另外两锚的叉积，且 $e^\mathsf TT^{-1}e=1$，故这两锚组成的矩阵 $A$ 满足 $\det(A^\mathsf TTA)=\det(T)\det(A^\mathsf TA)$。四个单锚条件与六个双锚条件逐项消元均无有理根。
+
+若两条混合零边不共用槽，以内积对这两根锚及第三根锚给方向取坐标。两条余线分别位于第一、第二坐标平面，即可写成 $(0,m,n)$ 和 $(v,0,w)$。在此图册中仍用 $H$ 表示余列的正交度量、$K$ 表示两度量之差。$H$ 正交给出可取的 $(v,w)=((H_{23}m+H_{33}n),-(H_{12}m+H_{13}n))$。把此式代入第二条线的 $K$ 零条件，与第一条线的 $K$ 零条件取齐次二元结式。即使两个线性式同时为零，结式仍须为零。在各分支及各对锚上，沿基曲线再次消元，除去图册因子后均得十六次整式。图册因子的有理零点仅可能使一对锚平行，与指定读数互异矛盾。各十六次式均有一枚至多为 $59$ 的素数，首项非零且模该素数无根，故不可能有两条混合零边。[零边条件及模素数复算](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7434582926)
 
 为约束锚，置 $g=\det(Dq)$。在每条椭圆基上它有八个单零点和四个二重极点。除去有限组素数 $S$，这些点保持相离，且在零点附近 $q$ 整而酉模，$D$ 整，$Dq$ 的剩余谱简单、剩余秩为二。若 $v_p(g)$ 为正奇数，可整合同分解 $D=D_2\perp[d]$，其中 $D_2$ 酉模，$v_p(d)=2m+1$。在本原方向 $(u,z)$ 上，$q=H$ 迫 $v_p(z)\ge m+1$。三条方向因而约化为平面中三个非零且两两 $D_2^{-1}$-正交的向量。若其中一个各向同性，它也使二元剩余度量 $q_2$ 为零，两种型的协向量都湮灭同一条线，故它是 $D_2 q_2$ 的各向同性本征线，与简单自伴谱矛盾。三个非各向同性的正交向量又不能存在于一个平面中。故每个 $p\notin S$ 的赋值均为偶数，包括二重极点附近的赋值。对有局部解的有理锚，$g$ 只有有限多种平方类 $d$ 可取。相应双覆盖 $z^2=g/d$ 各在八点分歧，亏格为五。Faltings 定理给出有限性。取约分分数的高度 $H(a/b)=\max(|a|,|b|)$。在 $\min(H(x),H(y))\le250000$ 内，两条缺边的投影共给出 $33$ 个带标号候选，其中 $10$ 个在实处排除、$20$ 个由某个素数排除，其余 $3$ 个均为无有理方向点的原锚。此界以外的完整枚举仍开放。[局部归约与二十四组分歧证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431078170)
 
