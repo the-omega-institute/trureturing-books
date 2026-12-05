@@ -215,6 +215,7 @@ $$
 
 ::: {.theorem #thm-ch39-klein64-output-height title="累计输出高度下的秩二比例" status="written-proof" proof="pf-ch39-klein64-output-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, cumulative output height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1565"}
 固定正整数深度 $n$，将累计保留率 $0<r^n=p/q\le1$ 写成既约分数。在输出椭圆上取最小共同分母 $D\le H$ 的全部有理点，每个点计一次。设 $R(H)$ 为其中最小有理制备秩为二的比例。对开椭圆和闭椭圆都有
+
 $$
 \lim_{H\to\infty}R(H)=
 \begin{cases}
@@ -223,6 +224,7 @@ $$
 7/36+1/(18\cdot4^{h-1}),&q\ \text{偶},\quad h=v_2(q).
 \end{cases}
 $$
+
 在累计样本中，$v_2(D)=s$ 的点所占比例趋于 $w_0=4/7$（$s=0$）或 $w_s=3/(7\cdot2^s)$（$s\ge1$）。例如累计保留率 $1/2,1/4,1/8$ 分别给出 $1/4,5/24,19/96$。
 :::
 

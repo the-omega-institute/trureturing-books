@@ -215,6 +215,7 @@ The recurrence gives $F(h,t)=1-7/(6\cdot2^h)$ for $t\ge h$, so $L_h(t)$ is const
 
 ::: {.theorem #thm-ch39-klein64-output-height title="Rank-two fraction at cumulative output height" status="written-proof" proof="pf-ch39-klein64-output-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, cumulative output height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1565"}
 Fix a positive integer depth $n$ and write the cumulative retention $0<r^n=p/q\le1$ in lowest terms. Take all rational points of the output ellipse whose least common denominator satisfies $D\le H$, counting each point once. Let $R(H)$ be the fraction with minimum rational preparation rank two. On both the open and closed ellipses,
+
 $$
 \lim_{H\to\infty}R(H)=
 \begin{cases}
@@ -223,6 +224,7 @@ $$
 7/36+1/(18\cdot4^{h-1}),&q\ \text{even},\quad h=v_2(q).
 \end{cases}
 $$
+
 Among the pooled points, the share with $v_2(D)=s$ tends to $w_0=4/7$ for $s=0$ and $w_s=3/(7\cdot2^s)$ for $s\ge1$. For example, cumulative retentions $1/2,1/4,1/8$ give $1/4,5/24,19/96$, respectively.
 :::
 
