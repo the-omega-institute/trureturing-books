@@ -166,3 +166,30 @@ $$
 $$
 [最优固定参考态与联合测量](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431033137)
 :::
+
+## 出现误报时，怎样检验八体纠缠？
+
+仍取七份相同的立方体顶点信号与八个固定参考比特，十五个比特一起经历未知旋转。每次独立于参考态等概率选择顶点，用已知制备标签核对读出。记 $C,W$ 为正确和错误报告各自占**全部尝试**的比例所对应的总体概率，弃权也计入分母。若参考态可以写成跨某个二分割的乘积态的混合，即使混合的每一项选择不同分割，也称它为二分可分态。
+
+::: {.theorem #thm-klein64-robust-reference title="容许误报的八比特参考态纠缠见证" status="written-proof" proof="pf-klein64-robust-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Error-tolerant eight-qubit reference witness" request="https://github.com/the-omega-institute/trureturing-requests/issues/1555"}
+对下述已校准的旋转不变读出器，每个二分可分参考态满足
+$$
+\sqrt C\ \le\ \sqrt{\frac5{198}\frac{179}{264}}+\frac14\sqrt{150W}.
+$$
+因此 $C\ge1/40$ 且 $W\le1/20000$ 足以认证真正的八体纠缠。
+:::
+
+::: {.proof #pf-klein64-robust-reference}
+记参考总自旋投影为 $P_j$，令 $Q=P_3+P_4$，$T=P_3+P_4/3$。让等距映射 $D_v$ 把一个自由比特放在端口 $v$，并在信号和其余七个参考比特的对称子空间间制备归一化自旋 $7/2$ 单态。测量八个 $\sqrt2\,TD_v$ 的像空间，在其补空间上弃权。这八个映射是相互正交的等距映射。事实上，自由比特取均匀混合时，参考约化态为 $I_2/2\otimes I_8/8$，故 $D_v$ 的自旋四权重为 $9/16$。这一部分不依赖 $v$。自旋三部分沿八个端口中「一个对其余七个」的均值为零方向，归一化后两两内积为 $-1/7$。代入 $T$ 即得所需正交性。输入来自顶点 $i$ 时，收缩单态得到报告 $v$ 的参考效应
+$$
+E_{iv}=\tfrac14 T\bigl(I_v\otimes (|\psi_i^\perp\rangle\langle\psi_i^\perp|)^{\otimes7}\bigr)T .
+$$
+
+写 $\phi=\bigotimes_v\psi_v$，将 $(3P_4+P_3)\phi$ 归一化得到 $\eta$，再记 $P=|\eta\rangle\langle\eta|$。在此态上，读出器无误报，正确率为 $p=5/198$。令 $A=\sum_v E_{vv}/8$，$B=\sum_{i\ne v}E_{iv}/8$。二者都支撑在 $Q$ 上。正确效应中，向量 $h_v\otimes(\psi_v^\perp)^{\otimes7}$ 形成分块 Gram 矩阵，每行非对角块的算子范数之和为 $3(2/3)^3+3(1/3)^3=1$。对角块为恒等，故矩阵范数至多为二，计入平均系数得 $A\le Q/16$。
+
+精确算术给出 $B\ge(Q-P)/150$。一种复算方法是按八位串的重量分块，用九个重量指示向量和各重量 $1,\dots,7$ 上的七个坐标差 $b_j-b_8$ 作为 $Q$ 的 58 列基 $L$。以 $(L^*L)^{-1}L^*BL$ 求特征多项式，零根为单根。其他每个首项为正的因子 $f$ 在作代换 $(-1)^{\deg f}f(1/150-z)$ 后各项系数均为正，故全部非零根大于 $1/150$。对 $\eta$ 的八个单比特分割，Schmidt 权重为 $179/264,85/264$。其余 119 个无序分割中，把振幅按分割排成矩阵 $X$，所得 $\operatorname{tr}[(XX^*)^2]$ 的最大值为 $251641/633600<(179/264)^2$。故所有分割的最大 Schmidt 权重为 $179/264$。[矩阵生成式、全部因子和分割验算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431835203)
+
+令 $F=\langle\eta|\rho|\eta\rangle$。将 $\sqrt A\sqrt\rho$ 按 $P$ 与 $Q-P$ 分解并取 Hilbert–Schmidt 范数，得 $\sqrt C\le\sqrt{pF}+\sqrt{150W}/4$。二分可分态的 $F$ 至多为上述最大 Schmidt 权重，结论随即成立。在 $W=1/20000$ 时，二分可分态的 $C$ 上界小于 $0.023257$。[读出器构造与误报上界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431811556)
+:::
+
+**有限计数。** 对同一个读出器，即使各轮制备随既往记录改变，只要在给定过去后当前顶点仍均匀且独立于参考态，就可以逐次检验「每轮的条件参考态都二分可分」。给正确、错误、弃权分别记分 $1,-50,0$。对上界中的 $\sqrt W$ 配方，得条件平均分至多 $\beta=895/42471$。令 $n_C,n_W$ 表示前 $n$ 次的正确和错误次数，则 $E_n=(101/100)^{n_C}(1/2)^{n_W}/(1+\beta/100)^n$ 是从一出发的非负上鞅：每个乘数的条件均值至多为一。在任意时刻越过 $1/\alpha$ 的概率至多为 $\alpha$。例如，假设一百万次中至少 25,000 次正确、至多 20 次错误，则任意时刻有效的 $p$ 值上界为 $3.14\times10^{-11}$。这里使用了预先固定的记分及乘数。[逐次检验与停止界的证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431846774)
