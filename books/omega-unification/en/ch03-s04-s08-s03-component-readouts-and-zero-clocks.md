@@ -302,10 +302,13 @@ The table allows freely chosen rational retention labels $R=1/2+x/8$. Requiring 
 
 ::: {.theorem #thm-ou-native-circle-radix status="written-proof" proof="pf-ou-native-circle-radix" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comments 7432621902 and 7432558528" request="https://github.com/the-omega-institute/trureturing-requests/issues/1562" title="Exact native-circle moments by address base"}
 Let $X$ be uniform on $I=[(4-\sqrt7)/8,(4+\sqrt7)/8]$. Each equally probable address carries one speed $r_i=C(\nu_i)=(1-\nu_i^2)/(1+\nu_i^2)$, with $\nu_i\in\mathbb Q\cap[0,1]$ and $r_i$ strictly inside $I$. Speeds may repeat. For each integer $d\ge0$, let $\mathcal N_d$ be the set of positive address counts $N$ for which there are speeds satisfying
+
 $$
-\frac1N\sum_{i=1}^N r_i^k=\mathbb E X^k\qquad(0\le k\le d)
+\frac1N\sum_{i=1}^N r_i^k=\mathbb E X^k\qquad(0\le k\le d).
 $$
+
 Let $g_d=\gcd\mathcal N_d$. The first degree at which a prime $p$ divides every admissible count is
+
 $$
 d(p)=
 \begin{cases}
@@ -315,30 +318,39 @@ d(p)=
 \infty,&p\equiv1\pmod4 .
 \end{cases}
 $$
+
 Thus the prime divisors of $g_d$ are exactly the primes with $d(p)\le d$. For an integer base $B\ge2$, some depth $h\ge1$ has $B^h\in\mathcal N_d$ if and only if every prime divisor of $g_d$ divides $B$. When this holds, all sufficiently large depths work.
 :::
 
 ::: {.proof #pf-ou-native-circle-radix}
 Write $X=(4+\sqrt7\,u)/8$ with $u$ uniform on $[-1,1]$. The odd powers of $u$ average to zero, giving
+
 $$
 \mathbb E X^k=\frac1{8^k}\sum_{j=0}^{\lfloor k/2\rfloor}\binom{k}{2j}\frac{4^{\,k-2j}7^j}{2j+1}.
 $$
+
 Degree zero fixes only the total mass, so every positive count works using the interior speed $C(4/7)=33/65$. For a reduced parameter $\nu=a/b$, the speed is $(b^2-a^2)/(b^2+a^2)$. The denominator is odd when $a,b$ have opposite parity. If both are odd, the denominator has exactly one factor of $2$, which cancels. The mean $1/2$ therefore forces an even count at degree one. Modulo $3$, the sum $a^2+b^2$ is a unit, so the second moment $55/192$ forces $3\mid N$. At degree one, $60$ copies of $33/65$ and $4$ of $5/13=C(2/3)$ are strictly inside the interval and have mean $1/2$, with $3\nmid64$.
 
 Let $p\ge7$ and $p\equiv3\pmod4$. Since $-1$ has no square root modulo $p$, $a^2+b^2$ is a unit. Write the circle point as $(r,q)=((b^2-a^2)/(b^2+a^2),2ab/(b^2+a^2))$. After reduction put $z=r+iq\in\mathbb F_{p^2}$ with $i^2=-1$. Since $i^p=-i$, we have $z^p=r-iq=z^{-1}$, so $z^{p+1}=1$ and $r=(z+z^{-1})/2$. For $m=(p+1)/2$, set $H(x)=(x^2-1)U_{m-1}(x)$, where $U_j$ is the Chebyshev polynomial of the second kind. For $z\ne\pm1$,
+
 $$
 U_{m-1}(r)=\frac{z^m-z^{-m}}{z-z^{-1}}=0.
 $$
+
 The factor $x^2-1$ accounts for the two remaining points. The degree of $H$ is $m+1=(p+3)/2$. Up to that degree the target moments have denominators coprime to $p$, since $2j+1\le(p+5)/2<p$ in the moment formula. Exactness at this degree gives $0\equiv N\mathbb E H(X)\pmod p$.
 
 To compute $e_p=\mathbb E H(X)$ modulo $p$, put $t^2=7$, $x_\pm=(4\pm t)/8$, $w=(1+x)/2$ and $v=(x-1)/2$. In characteristic $p$, substituting $x=(z+z^{-1})/2$ and using $(z\pm1)^p=z^p\pm1$ yields $T_m(x)=w^m+v^m$ for the Chebyshev polynomial of the first kind. From $T_m'=mU_{m-1}$ one obtains the antiderivative
+
 $$
 F(x)=8w^{m+1}(w/5-1/3)+8v^{m+1}(v/5+1/3).
 $$
+
 For $p>7$, $e_p=4(F(x_+)-F(x_-))/t$. The two endpoint values of $w$ have product $137/256$, and those of $v$ have product $9/256$. In the four cases $(+,+),(+,-),(-,+),(-,-)$ for the Legendre symbols $(7/p),(137/p)$, the endpoint algebra implies that a zero of $e_p$ requires $p$ to divide $539,481603,19,778181$, respectively. The source gives the expansion for each case. The eligible prime factors, together with $p=7$, are $7,11,19,331,2351,16607$. To check them, use $T_0=1$, $T_1=x$ and $T_{j+1}=2xT_j-T_{j-1}$ in $\mathbb F_p[t]/(t^2-7)$ and compute
+
 $$
 e_p=2[t]\left(\frac{T_{m+2}(x_+)}{m+2}-\frac{2T_m(x_+)}m+\frac{T_{m-2}(x_+)}{m-2}\right),
 $$
+
 where $[t]$ extracts the linear coefficient after reduction by $t^2=7$. This follows from $4H=U_{m+1}-2U_{m-1}+U_{m-3}$ and $T_j'=jU_{j-1}$. Taking the endpoint difference and dividing by $t$ over the rationals before reducing makes the formula valid at $p=7$ as well. The respective residues are $6,8,10,50,55,15328$. Hence $e_p$ is nonzero and $p$ divides $N$. [Four Legendre-symbol cases and recurrence check](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432558528)
 
 To construct positive weights, take the $s$ Gaussian quadrature nodes of the target, the roots of its degree-$s$ orthogonal polynomial. If there were fewer than $s$ sign-changing roots in the interior, multiplying the orthogonal polynomial by the product of their linear factors would give a nonzero polynomial of constant sign on the interval, contradicting orthogonality. The nodes are thus distinct and interior. Polynomial division and orthogonality give exactness through degree $2s-1$. Integrating the square of each Lagrange basis polynomial gives its strictly positive weight. For exactness through $s-1$, the Vandermonde system uniquely determines the weights, and small perturbations of the nodes preserve positivity. Rational nodes give rational weights, which can be cleared to integer multiplicities among equally probable addresses.
@@ -348,9 +360,11 @@ For the inert prime take $s=m+1$. The norm-one circle over $\mathbb F_p$ has $p+
 For a split prime $p\equiv1\pmod4$ and fixed $d\ge1$, take small neighborhoods of the $d+1$ Gaussian nodes. Choose a rational native speed $r_0$ near the first node and set $Y=X-r_0$. Choose an integer $L\ge0$ so that $v_p(r_0)$ and the valuations of $\mathbb E Y^k$ for $1\le k\le d$ are at least $-L$. In the remaining neighborhoods choose speeds $r_j$ with $v_p(r_j)=-a_j$ for integers $L<a_1<\cdots<a_d$. Here $v_p$ is the valuation normalized by $v_p(p)=1$. Lift a square root of $-1$ successively up to modulus $p^{a_j}$. At each step exactly one lift remains a root because the derivative $2\nu$ is a unit. Choose a lift modulo $p^{a_j+1}$ that ceases to be a root. This parameter class gives $v_p(1+\nu^2)=a_j$ and makes $1-\nu^2$ a unit. Arbitrarily large denominators congruent to $1$ modulo $p^{a_j+1}$ allow the numerator to approximate the desired real parameter while staying in the prescribed class.
 
 Put $y_j=r_j-r_0$, so $v_p(y_j)=-a_j$. For $j>0$, the Lagrange basis polynomial is
+
 $$
 \ell_j(Y)=\frac{Y}{y_j}\prod_{\substack{1\le k\le d\\k\ne j}}\frac{1-Y/y_k}{1-y_j/y_k}.
 $$
+
 The numerator factors have coefficients integral at $p$. The scalar denominators have inverses integral at $p$ since $v_p(y_j/y_k)=a_k-a_j\ne0$. Hence $\ell_j$ has zero constant term and coefficients of valuation at least $a_j>L$. The weight $\mathbb E\ell_j(Y)$ has positive valuation, and the remaining weight $1-\sum_{j>0}\mathbb E\ell_j(Y)$ is a unit. All weights are strictly positive and can be cleared with a denominator coprime to $p$. This works at every fixed degree. [Split-prime construction and radix criterion](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432621902)
 
 Positive rational quadrature gives a nonempty $\mathcal N_d$. Concatenating lists adds their moment sums, so $\mathcal N_d\cup\{0\}$ is closed under addition. Choose finitely many admissible counts with gcd $g_d$ and divide them by $g_d$. Fix one of the normalized counts $a$. The nonnegative sums of the normalized counts form a subgroup modulo $a$, since a submonoid of a finite group is a subgroup. Their gcd is one, so they reach every residue. Choose one sum for each residue and add copies of $a$ to cover all sufficiently large integers. It follows that every sufficiently large multiple of $g_d$ is admissible. If all its prime divisors divide $B$, then $g_d\mid B^h$ for all large enough $h$. A missing prime rules out every positive power.
