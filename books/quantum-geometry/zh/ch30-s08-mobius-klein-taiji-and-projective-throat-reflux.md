@@ -633,7 +633,7 @@ $$
 :::
 
 ::: {.corollary #cor-klein64-prime-pair-curvature title="两组二元表示给出的永久曲率界" status="written-proof" proof="pf-klein64-prime-pair-curvature" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434741756" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
-设 $p$ 为奇素数，$f=\operatorname{ord}_p(2)$，$d=p-1-2f>0$ 且 $d^2>8p$。对每个含因子 $p$ 的奇数 $n$，在原 Klein 瓶上正规、保留 $(S_4,V_4)$ 的 $2^k n$ 次覆盖中，只要 $k\ge2f$，每层最小负曲率质量就等于 $5\pi$。例如取 $p=73,89,109,113$，充分指数分别为 $18,22,72,56$。这些例子的最早永久指数仍待确定。
+设 $p$ 为奇素数，$f=\operatorname{ord}_p(2)$，$d=p-1-2f>0$ 且 $d^2>8p$。对每个含因子 $p$ 的奇数 $n$，在原 Klein 瓶上正规、保留 $(S_4,V_4)$ 的 $2^k n$ 次覆盖中，只要 $k\ge2f$，每层最小负曲率质量就等于 $5\pi$。例如取 $p=73,89,109,113$，充分指数分别为 $18,22,72,56$。当奇数部分恰为所列的素数时，下文定理给出这些指数的最小性。
 :::
 
 ::: {.proof #pf-klein64-prime-pair-curvature}
@@ -645,6 +645,26 @@ $$
  (a,z)(b,w)=(a+b,z+w+\bar a b).
 $$
 其中心为 $(0,\mathbb F_q)$。平方映射给出 $(0,a\bar a)$，由域范数满射知中心就是 Frattini 子群。在两份 $B$ 上让 $t$ 分别作用为 $(a,z)\mapsto(\alpha_i a,z)$。取 $x=t$、$y=g t^{-1}$，其中 $g$ 的两个 $a$ 坐标均为一。$y^p$ 落在中心，调整 $g$ 的中心坐标可令 $y^p=1$。$yx$ 的轨道张成 $U_1\oplus U_2$，故 $x,y$ 生成整个半直积。$x^2y^2$ 的两个首坐标分别为 $\alpha_i^2+\alpha_i$，故其平方是联合中心内的一个非零向量。此中心的二元维数为 $f$，将该向量消去后可让剩余维数等于任意 $j=0,\ldots,f-1$。所得外围元恰为二阶。与 $A_i$ 按共同的 $C_p$ 商配对，两边 Frattini 商没有共同单因子，故所得核为直积。连续 $f$ 个指数遂填满相邻 $A_i$ 之间的间隙。奇数倍的提升沿用前述循环群构造。[一般素数的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434741756)
+:::
+
+::: {.theorem #thm-klein64-prime-window title="素数奇部的首段曲率" status="written-proof" proof="pf-klein64-prime-window" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Curvature in the first prime representation interval" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设次数为 $p2^k$，其中 $p\ge5$ 为素数，$f=\operatorname{ord}_p(2)$，且 $f\le k<2f$。在保持 $(S_4,V_4)$ 的原底面正规覆盖中，每层最小负锥曲率质量为 $(6-2/e)\pi$，其中
+$$
+ e=2^{\max(1,k-b-1)},\qquad b=\begin{cases}f&f\text{ 为奇数},\\3f/2&f\text{ 为偶数}.\end{cases}
+$$
+奇数部分恰为 $73,89,109,113$ 时，从此以后每一层都取 $5\pi$ 的首个指数分别为 $18,22,72,56$。
+:::
+
+::: {.proof #pf-klein64-prime-window}
+此次数为四的倍数，保持输运的正规覆盖必须有分歧。两个分歧顶点至少耗费 $6\pi$。单个分歧顶点的指数是外围元 $w=x^2y^2$ 的阶，其中两个交叉帽像 $x,y$ 生成甲板群 $G$。令 $J$ 为所有 Sylow $p$ 子群生成的正规子群。$G/J$ 是循环二群，否则在 Frattini 商上有字符把 $x,y$ 同时送到一，违反定向条件。若此循环商的阶为 $2^s>1$，恰有一个生成元像的指数为奇数，故 $w$ 在商中的阶为 $2^{s-1}$。
+
+由 Burnside 两素数定理，$J$ 可解。它由 $p$ 阶元生成，所以其非平凡阿贝尔化为 $C_p$。写 $J=P\rtimes\langle t\rangle$，则 $P=[P,t]$，因为 $J$ 没有非平凡二群像。当 $P\ne1$ 时，$P/\Phi(P)$ 中的非平凡不可约成分各有 $f$ 维，且没有平凡成分。因 $k<2f$，只能容下一个成分 $V$。又因 $|\Phi(P)|<2^f$，Frattini 自同构准则给出 $t$ 在 $\Phi(P)$ 上作用平凡。因此每个 $u^{-1}u^t$ 都中心化 $\Phi(P)$，故 $\Phi(P)$ 在 $P$ 中中心。令 $A=P_{\rm ab}$，倍乘给出从 $V$ 到平凡模 $2A/4A$ 的满射，迫使 $2A=0$。于是 $\Phi(P)=[P,P]$ 是初等阿贝尔二群，是外平方余不变量 $(\bigwedge^2V)_{C_p}$ 的商。分裂域上的特征标构成单个平方轨道，异号指标配对恰好给出平凡成分。$f$ 为奇数时没有配对，为偶数时有 $f/2$ 对。故 $|P|\le2^b$ 且 $s\ge k-b$，得到所述下界。
+
+当 $f$ 为奇数时，在仿射群 $J=\mathbb F_{2^f}^+\rtimes C_p$ 取 $x=t$、$y=g t^{-1}$，其中 $t$ 乘以 $p$ 阶标量 $\alpha$，$g$ 是平移一。二者生成 $J$ 且 $w$ 平移 $\alpha^2+\alpha\ne0$。只给 $x$ 配上阶为 $2^{k-f}$ 的循环直因子的生成元，$x^p$ 即生成该因子，外围元的阶恰为 $e$。
+
+当 $f$ 为偶数时，取上一推论中的一个范数群 $B$，令 $q=2^{f/2}$。其阶为 $2^b$，中心为 $\mathbb F_q^+$。在 $J=B\rtimes C_p$ 取同样的标记，$g$ 的第一坐标取一。$w$ 的第一坐标非零，平方为非零中心元 $\delta$。用包含 $\delta$ 的子空间取商，留下 $0$ 至 $f/2-1$ 维中心，再给 $x$ 配上阶为一、二或四的循环直因子，即以二阶外围元覆盖 $f$ 至 $b+1$。在 $b+2$ 取 $(J\times C_8)/\langle(\delta,z^4)\rangle$，此时 $(w,z^2)^2=1$，其第一坐标仍非零。更高各层取 $J\times C_{2^{k-b}}$，外围阶为 $2^{k-b-1}$。各构造都由标记对生成，每个二元字符在 $y$ 上为零，且 $p\ge5$ 排除了 $S_3$ 商。单分歧判据保证保全输运及惯性群。
+
+在 $k=2f-1$ 处，奇数 $f\ge5$ 或偶数 $f\ge8$ 给出 $e>2$。若另有从 $k=2f$ 起逐层达到 $5\pi$ 的构造，首个永久指数便是 $2f$。上一推论适用于上述四个素数，其乘法阶分别为 $9,11,36,28$。[首段曲率的上下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435957894)
 :::
 
 对于一般奇素数 $p$，令 $f=\operatorname{ord}_p(2)$。当 $p-1-2f>\sqrt{8p}$ 时，同一方法给出充分界 $k\ge2f$，适用于 $p$ 的所有奇倍数。[一般素数的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433844461)
