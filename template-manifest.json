@@ -8,7 +8,7 @@
       "mode": "100644"
     },
     ".chrono-harness/FILEMAP.json": {
-      "sha256": "f1cbbc62f93fc769d8a4ce61de46c406334bbfb43a12bda523fe206d3a01d8b6",
+      "sha256": "4fa90f4b29a06ac3ffca96de2fd2732dbc447c5ffd9c0660717342acf9b9e2a1",
       "mode": "100644"
     },
     ".chrono-harness/USAGE.md": {
@@ -44,7 +44,7 @@
       "mode": "100644"
     },
     ".chrono-harness/pr-policy.json": {
-      "sha256": "58bf7d02b42338e69781f90cd42c0177873094efcf23f45bf985404af2287330",
+      "sha256": "1cd77b38488c3e352999cead650108657baff3ef378155eb17f4f37f202cd835",
       "mode": "100644"
     },
     ".chrono-harness/projects.json": {
@@ -248,7 +248,7 @@
       "mode": "100644"
     },
     "CONTRIBUTING.md": {
-      "sha256": "d05d214892714402075017469a3c65e097cb58943ab707c9fa6e734b2e19db40",
+      "sha256": "5851d7c430f0eafcf0ffa99b81dbc2773b651d4180be46eca3840cfc1a810149",
       "mode": "100644"
     },
     "docs/ARCHITECTURE.md": {
@@ -284,7 +284,7 @@
       "mode": "100644"
     },
     "docs/UPGRADING.md": {
-      "sha256": "d0e6d9e744ab6172a0ed319315919ce9c1843f3d8cdc669ab4ff3916821e82a2",
+      "sha256": "22335411dc71d3b06ab9eb49f01f564b264dce41fa92c6604c3dce260b6a5b93",
       "mode": "100644"
     },
     "docs/VERIFICATION.md": {
