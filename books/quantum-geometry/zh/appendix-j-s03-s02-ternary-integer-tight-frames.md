@@ -375,6 +375,22 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 
 :::
 
+次数八是椭圆整纤维之外的第一个临界值。一个闭点能否在曲线上连续移动，由其除子类的截面数决定。称 $h^0(\mathcal O(D))=1$ 的闭点为刚性闭点，它是其线性等价类中唯一的有效除子。
+
+::: {.proposition #prop-seven-slot-degree-eight-prym title="八次铅笔与刚性锚的剩余域" status="written-proof" proof="pf-seven-slot-degree-eight-prym" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7437559337 and 7437549455" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+在上述亏格九曲线 $B$ 上固定一个数域。将相差目标坐标变换的映射视为同一支，不经椭圆二覆盖 $p:B\to E'$ 的八次铅笔只有有限多支。除有限例外，八次闭点或者是 $p$ 的整纤维，或者是这些铅笔的纤维，或者是刚性闭点，其类落在某个无分歧商 $q_i:B\to C_i$ 的典范范数纤维的奇分量，即范数为 $K_{C_i}$、截面数为奇数的分量。
+
+若 $B$ 有有理锚，则保留 $z$ 的商 $q_1$ 的奇分量上有无穷多个刚性八次闭点。可选取一列，使两个缺边平方 $x^2,y^2$ 各自生成该点的八次剩余域，且每个剩余域的正规闭包都是与先前所有正规闭包的合成域线性无交的 $S_8$ 扩张。三个原扭转 $b=d=219$ 都满足有理锚条件。
+:::
+
+::: {.proof #pf-seven-slot-degree-eight-prym}
+独立铅笔的两个截面在 $p$ 的一般二点纤维上独立。其推前秩二、次数零，故两截面的楔积处处非零，推前为 $\mathcal O^2$。于是截面数为二，线丛的范数固定。由 Mordell–Lang，无穷多个独立铅笔会在该范数纤维的 $W^1_8$ 中产生正维阿贝尔平移。其维数 $a$ 至少为四，而 Debarre–Fahlaoui 的界给 $2a+2\le8$。对不含完整二纤维的刚性除子，推前有子丛 $\mathcal O$ 和次数零商线丛，一般椭圆扭转无截面。于是 $W_8$ 中只能留下零维或四维平移。后者在 theta 除子的维数界上取等，分类定理给出亏格四的二次商或无分歧二覆盖的奇分量。已知 Klein 四元群的三个商亏格为 $1,5,5$，故只余两个奇分量。[八次闭点分类证明](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7437559337) · [Ciliberto–Mendes Lopes–Pardini，定理 3.1](https://arxiv.org/abs/1307.4771)
+
+令 $H$ 为 $g$ 的四个极点之和，每点计一次，则 $K_{C_1}=r_1^*H$。这四点在 $E'$ 上都由 $\mathbf Q(\sqrt{-1/b})$ 分裂。各选一个提升，其和在共轭下改变四次同一二挠点，故给有理类 $S$。$p^*S$ 有四个截面。若 $P$ 为有理锚，$s$ 为 $q_1$ 的对合，平移 $[P-sP]$ 切换到奇分量，否则有一次线丛沿无分歧二覆盖下沉，次数矛盾。奇分量是正秩绝对单 Prym 的平移，故有理点稠密。$\operatorname{Sym}^8B\to\operatorname{Sym}^8C_1$ 有限，典范线系维数为四，奇分量也四维且每类都有效。因此一般类仅有一个有效除子，其范数遍及一般典范截面。
+
+在一般典范超平面的八个交点上各选一个提升。单相切的超平面交换两对标号，十六标号的点关联簇不可约。沿生成树定号后，普通换位生成 $S_8$，传递性又迫使出现一次带号换位，故总单值群为 $(\mathbf Z/2)^7\rtimes S_8$。奇选择的稳定子在八点上是 $S_8$。可选相容的奇提升，使一个相切惯性仍作换位；换位的共轭生成全群，故奇分量上的正规覆盖没有非平凡无分歧子覆盖。在任何先前所得的合成域上，对同一稠密有理子群应用阿贝尔簇的整纤维定理，便得到下一项线性无交的正规闭包。曲线 $C_1$ 典范嵌入，具有相同 $x^2$ 或 $y^2$ 的点对只成一维族，通过每对的超平面余维二。因此可令两个平方的八个共轭值各自互异。[惯性与正规闭包](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7437549455) · [Corvaja 等，定理 1.4](https://doi.org/10.1112/S0010437X22007746)
+:::
+
 平方读数抹去了单位列的符号。对平方长 $7884$ 的四根已知列，这会改变补全所需的数域。取保留率 $97/195$，指定这四列的六个非对角平方读数中的任意五个。数域次数均相对于 $\mathbf Q$，槽位保留标号。[五地址的恢复条件](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-partial-address-hasse)
 
 ::: {.proposition #prop-seven-slot-completion-fields title="五个读数决定的补全数域次数" status="written-proof" proof="pf-seven-slot-completion-fields" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7429981237 and 7430226085" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
