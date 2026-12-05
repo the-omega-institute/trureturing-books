@@ -288,6 +288,44 @@ For larger $s$, put $x=s/N$ and $H(x)=-x\log x-(1-x)\log(1-x)$. The last binomia
 
 There is thus a pairing with both required properties at each sufficiently large even $N$. Deleting a vertex and applying the four-query suffix proves the adaptive upper bound. The argument gives existence in every sufficiently large odd query dimension. The order-$29$ construction above gives a concrete dimension with the same separation.
 
+## The leading cost for every fixed number of flips {#ou-spin-coordinate-fixed-errors}
+
+Let $Q_e(n,f)$ be the optimum fully adaptive budget on the binary labels modulo simultaneous complement, with $e$ flips and $f$ marked erasures. Each query compares two distinct coordinates. For odd $n$, the even representative of each class gives the Spin address used above. With fixed $e\ge2$,
+
+$$
+Q_e(n,f)=\frac{(e+1)n}{2}+O_e(1)+f .
+$$
+
+This holds on the whole quotient. It also holds when the known support contains one address and its $n$ distinct singleton-cut neighbors. For $e=2$, the preceding cubic-graph constructions prove the estimate. The one-flip optimum on the full quotient is $n-1+\min\{r:2^r\ge n+r\}+f$, by the spanning-path construction above, whose proof works for either parity of $n$.
+
+**Lower bound from a truthful prefix.** Put $C_e=\lceil(e+1)n/2\rceil$ and take $n\ge3$, $e\ge1$. Pad a correct strategy to depth $L$ and follow the truthful replies of a supported address $x_0$ through depth $L-e$. If $L\le e$, either of two supported labels could imitate all replies of the other, so a correct strategy has $L>e$. Any other label reaching this prefix within its budget could give its truthful continuation. The remaining $e$ queries allow $x_0$ to imitate that entire continuation, which would violate unique decoding. Thus each singleton-cut neighbor must differ on at least $e+1$ earlier replies. These differences count incident edges, so $L\ge C_e+e$.
+
+If $(e+1)n$ is even, equality would leave $e+1$ queries after the truthful prefix of depth $C_e-1$. The center would use all but one of its $2^{e+1}$ transcripts. Yet the prefix degree sum is $(e+1)n-2$. There must be either two vertices of degree at most $e$, or one of degree at most $e-1$. The first case gives two distinct singleton neighbors needing at least one transcript each. In the second, one neighbor retains a flip and needs at least two transcripts. Both cases are impossible. Including erasures, the bound is
+
+$$
+Q_e(n,f)\ge C_e+e+\mathbf1_{\{(e+1)n\ {\rm even}\}}+f.
+$$
+
+**A comparison graph for $e\ge3$.** Put $d=e+1$, $k=\lfloor d/2\rfloor$ and let $N>2e$ be even. On the residues modulo $N$, join every vertex to the steps $1,\ldots,k-1,e$ in both directions. If $d$ is odd, add the antipodal matching. These steps are distinct and the resulting simple graph is connected, vertex-transitive and $d$-regular.
+
+Its minimum cut is $d$. Indeed let $\ell$ be the minimum cut size and $A$ a smallest shore of an $\ell$-cut. We have $|A|\le N/2$. If two automorphic translates of $A$ overlap without coinciding, their union is proper and cut submodularity forces their smaller intersection to be another minimum shore. Thus distinct translates are disjoint, and by vertex-transitivity the stabilizer of $A$ is transitive on $A$. Write $s=|A|$ and $b$ for the common external degree. Connectivity gives $b\ge1$ and simplicity gives $d-b\le s-1$. Hence $\ell=sb\ge s-1+b\ge d$. The singleton cut gives the reverse inequality.
+
+For a cut, write $b_i\in\{0,1\}$ for the shore membership at residue $i$ and $u_i=b_i+\cdots+b_{i+e-1}$. The step-$e$ boundary equals the cyclic variation $\sum_i|u_{i+1}-u_i|$. If both colors had a consecutive run of length at least $e$, that variation would be at least $2e$, since the sums attain both $0$ and $e$. The step-one boundary of a nontrivial cut is at least two. Consequently a cut of size at most $2e$ has one color with all runs of length at most $e-1$. There are at most $e$ such runs by the step-one count, so it has a shore of size at most $R=e(e-1)$.
+
+For odd order, start from $N=n-1$ and insert a vertex $x$ on the disjoint cycle edges $(0,1),(2,3),\ldots,(2k-2,2k-1)$, using the same $x$ for all replacements. If $d$ is odd also join $x$ to $2k$. The new neighbor set of $x$ is $\{0,\ldots,e\}$ and the edge count is $C_e$. A cut splitting the old vertices has at least the crossing count of its old restriction, since a replacement path still crosses whenever its old edge crossed. A cut isolating $x$ has size $d$. Thus the minimum cut remains at least $d$, and each cut of size at most $2e$ has a shore of size at most $R+1$ by taking the old small shore and including $x$ if it belongs there. Such a shore is connected, because two components would have disjoint boundaries of total size at least $2d>2e$.
+
+**The second batch costs a bounded number of comparisons.** For $n\ge2e+2$, use the appropriate graph and ask all its edges. Choose any candidate $z$ with discrepancy set $D$ of size at most $e$ in the first word. If an exact match exists, the minimum cut $d$ makes it unique. Otherwise each candidate has at most $e-1$ flips left. Any alternative differs from $z$ along a cut $F$ of size at most $2e$, since both first words are within $e$ mismatches of the report. Moreover $F$ meets $D$. If they were disjoint, the alternative would have at least $d+|D|>e$ mismatches. Its connected small shore therefore lies within distance $R$ of an endpoint of an edge of $D$.
+
+Let $U$ be the union of these radius-$R$ balls, over at most $2e$ endpoint vertices. Project $x$ to residue $0$ in the odd construction. Non-antipodal edges change this residue by a step of absolute value at most $e$. Antipodal steps have net shift either zero or $N/2$ modulo $N$. Hence a ball is contained in two cyclic intervals of radius $eR$, together with possibly $x$, and has at most $4eR+3$ vertices. Compare each vertex of $U$ with a reference outside $U$, or compare every vertex other than a reference if $U$ is the whole graph. Since every candidate has a correction shore inside $U$, these comparisons distinguish the classes. Repeat each comparison $2e-1$ times, sufficient to correct the remaining $e-1$ flips. The second list depends only on the first word and has length at most
+
+$$
+A_e=(2e-1)(8e^3(e-1)+6e).
+$$
+
+Thus $Q_e(n,f)\le C_e+A_e+f$. The finitely many smaller orders can use a star with $2e+1$ repetitions per edge. This proves the claimed leading term without imposing any distribution on the supported labels.
+
+**Fixed lists.** For any $n\ge3$, $e\ge1$, a first and only retained list needs exactly $\lceil(2e+1)n/2\rceil+f$. On the full quotient a fixed graph needs every nontrivial cut to have size at least $2e+1$. Even on a support containing the singleton witnesses, the same bound on every degree is necessary. For odd $n$ start with the three-edge-connected Harary construction above. For even $n$, a spanning cycle and the antipodal matching have minimum cut three, because a shore with just two cycle crossings is a cyclic interval and its smaller side has an antipodal edge leaving it. Add $e-1$ copies of the cycle to either graph. Every cut gains at least $2(e-1)$ and the edge count reaches the lower bound. In both models the exact $f$ term uses same-query retries and the adversary's initial $f$ erasures.
+
 ## Address parity and intrinsic TFT lift signs {#ou-spin7-tft-scope}
 
 The commutator cancels the lift signs of both $U$ and the comparison factor. It reads a linear function of the color address and cannot recover the unknown overall sign above a fixed color. TFT has a different unknown: the fixed lift sign of each indexed token. If $T_j=(-1)^{z_j}T_j^0$, every word, including inverse letters, satisfies

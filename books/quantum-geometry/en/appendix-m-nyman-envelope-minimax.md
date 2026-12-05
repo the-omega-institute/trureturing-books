@@ -192,7 +192,7 @@ Every failure witness is a synthetic endpoint in the common measurable-selection
 
 ## Twenty-nine functions: enclosure width, exact obstruction and reciprocal refinement {#sec-appm-nyman-k29-minimax-obstruction}
 
-The preceding first-cutoff failures can still be repaired at larger cutoffs. The first-order $\Phi_{29}$ enclosure has a stronger obstruction: fix this enclosure, and even a freely chosen center has worst squared error strictly above one. We first prove its exact optimum, then show how an order-sixty-three reciprocal narrows the error set enough to restore a sufficient cutoff. The first-order optimum is
+The preceding first-cutoff failures can still be repaired at larger cutoffs. The first-order $\Phi_{29}$ enclosure has a stronger obstruction: fix this enclosure, and even a freely chosen center has worst squared error strictly above one. We first prove its exact optimum, then compare reciprocals of orders sixty-three and one hundred twenty-seven: the former restores a sufficient cutoff, while the latter bounds the whole-box error below one at every invertible cutoff. The first-order optimum is
 
 $$
 \min_{y\in\mathbb R^{28}}\max_{e\in\mathcal B}\mathcal F_y(e)=E_\infty:=b^{\top}A^{-1}b,\qquad5.69524165<E_\infty<5.69541758.
@@ -382,4 +382,65 @@ For the final inclusion, take old-box coefficients $\delta+\eta$ for any new-box
 
 **Evidence boundary for order sixty-three.** Exact power-basis integration and direct rational solves agree exactly with a separate worker's reconstruction by cyclotomic recursion, binomial reciprocals, Newton interpolation, shifted moments and fraction-free positive LDL, without reading the producer's large inputs. All $56$ component moments, $269$ power moments, $269$ positive masses and $72361$ first-cutoff kernel entries match, with zero solve residuals. Independent bounded analytic review passed $4723$ exact assertions; a separate $320$-bit Arb conditional replay rebuilt native Grams, inverses, endpoints and every ordered tail kernel cost, retaining complete mixed terms. Its large-input conditions are checked separately by the independent reconstruction; exact scalar comparisons support the sharper norm and budget above. These are manual mathematical certificates, not Lean/kernel verification. [Order-sixty-three derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7726).
 
-Neither the first-order obstruction nor the order-sixty-three sufficient bound treats synthetic endpoints as lower bounds on actual error. Earlier groups retain their own midpoints and conclusions. The argument does not use the separate frozen RH theorem, refute the Nyman route or establish growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH.
+**Order-one-hundred-twenty-seven reciprocal: a whole-box guarantee at every invertible cutoff.** Refine the same factor again, keeping $S_{29},Q,Z,A_M,A$ and all inherited reciprocals and quadrature enclosures fixed:
+
+$$
+\begin{aligned}
+h_{127}^-&=\tfrac1{29}\sum_{j=0}^{127}z^j,\quad h_{127}^+=h_{127}^-+z^{128},\quad H_{127}^{\pm}=H_{28,7}^{\pm}h_{127}^{\pm},\\
+fh_{127}^-&=1-z^{128},\quad fh_{127}^+-1=(f-1)z^{128}\ge0,\\
+a&=h_{127}^--h_{63}^-=\tfrac1{29}\sum_{j=64}^{127}z^j\ge0,\quad h_{63}^+-h_{127}^+=(f-1)a\ge0.
+\end{aligned}
+$$
+
+Rebuild $L_{127},U_{127},D_{127},m_{127},b_{127},\widehat q_{127},\omega_{127},\mathcal C_{127},\mathcal B_{127}$ from this section's integral definitions, retaining $4t^3$; set $y_M^{127}=\mathsf J_M\widehat q_{127}$ and define the complete error $\mathcal F_M^{127}$ at this midpoint. The new reciprocal products have degrees $6801,7070$, the half-width and midpoint degree $28295$, and component integrands degree at most $29370$. All $56$ component moments, $269$ power moments and $269$ positive Bernstein masses are recomputed; all $28$ midpoint coordinates change. The pointwise enclosure gives $q-\widehat q_{127}\in\mathcal C_{127}\subseteq\mathcal B_{127}$; the preceding translated-box proof applies to this nesting, giving $\widehat q_{127}+\mathcal B_{127}\subseteq\widehat q_{63}+\mathcal B_{63}$. This does not transfer error conclusions at old centers.
+
+The first-cutoff anchor energy and complete endpoints satisfy
+
+| Quantity | Strict interval |
+| --- | --- |
+| $b_{127}^{\top}\mathsf J_{29}b_{127}$ | $(0.93097995,0.93097996)$ |
+| $\mathcal F_{29}^{127}(-b_{127})$ | $(0.9991270556,0.9992311314)$ |
+| $\mathcal F_{29}^{127}(b_{127})$ | $(0.8499605963,0.8502224997)$ |
+
+The endpoint sandwiches use the positive definite phase bounds at $N=4096$ and retain the complete mixed term. Two subunit endpoints do not prove whole-box control; we bound every box error separately below.
+
+For the new masses define $W_{127}(J)=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\omega_{127,i}\omega_{127,j}$. Set $N=8192$ and $d_M=y_M^{127}-y_N^{127}$. The preceding fixed-reference expansion gives
+
+$$
+\begin{aligned}
+\mathcal F_M^{127}(e)&\le C_M:=W_{127}(\mathsf J_N)+2\sum_i\omega_{127,i}|(Z^{\top}d_M)_i|+d_M^{\top}A_Nd_M\\
+&\quad+\frac{(y_M^{127})^{\top}\mu y_M^{127}}N+\frac{R_N\lVert y_M^{127}\rVert^2}{N(N+1)}
+\quad(29\le M\le1023,\ e\in\mathcal B_{127}).
+\end{aligned}
+$$
+
+The phase row-sum constant $R_N$ comes from periodic Abel summation with its boundary term retained. All $995$ complete five-term budgets are outwardly enclosed; the unique largest sufficient budget occurs at $M=29$, in $(0.9992018921,0.9992018922)$. Every ordered absolute kernel cost and linear mixed cost is retained. This does not identify a largest actual error or assert that an endpoint maximizes the complete quadratic.
+
+For the infinite tail, reset $\mathcal D_0=\mathsf J_{1024}-L_0$ and $c=(\mathsf J_{1024}+L_0)\widehat q_{127}/2$, where $L_0=(A_{16384}+(B/16384)I)^{-1}$. The same scalar polarization argument and row-sum bound give
+
+$$
+\begin{aligned}
+\lVert y_M^{127}\rVert&\le\sqrt{c^{\top}c}+\tfrac12\sqrt{\lVert\mathcal D_0\rVert\widehat q_{127}^{\top}\mathcal D_0\widehat q_{127}}<\nu_{127}:=\frac{34931}{12500},\\
+e^{\top}\mathsf J_Me&\le W_{127}(\mathsf J_{1024})<\alpha_{127}:=\frac{90090813}{100000000}
+\quad(M\ge1024,\ e\in\mathcal B_{127}).
+\end{aligned}
+$$
+
+All $72361$ ordered kernel coefficients are separately certified positive at $\mathsf J_{29},\mathsf J_{8192},\mathsf J_{1024}$ before identifying the corresponding absolute cost with $b_{127}^{\top}Jb_{127}$. Retaining the complete error identity and the same-dimensional periodic constants gives the decreasing scalar majorant for every integer $M\ge1024$ and every $e\in\mathcal B_{127}$:
+
+$$
+\mathcal F_M^{127}(e)<\alpha_{127}+\nu_{127}^2\left(\frac{156}{25M}+\frac{121}{M(M+1)}\right)
+\le\frac{155700812237437}{164000000000000}<0.94939520.
+$$
+
+This controls the entire infinite tail, rather than sampling finitely many cutoffs. Combining it with the finite budgets gives
+
+$$
+\mathcal F_M^{127}(e)<0.99920190<1\qquad(M\ge29,\ M\in\mathbb Z,\ e\in\mathcal B_{127}).
+$$
+
+Membership of the actual moment error gives the same direction guarantee. The new enclosure and midpoint remove their own first-cutoff obstruction; the order-sixty-three failure at the first cutoff and unclassified interval $30\le M\le643$ retain their original midpoint.
+
+**Evidence boundary for order one hundred twenty-seven.** Exact power-basis integration and direct rational solves agree with a separate worker's cyclotomic recursion, binomial reciprocals, shifted moments, Newton reconstruction and fraction-free positive LDL solves, without reading the producer's large inputs. All $56$ component moments, $269$ power moments, $269$ positive masses and $72361$ first-cutoff kernel entries match, with zero solve residuals. An independent $320$-bit Arb conditional replay freshly inverts all $995$ native Grams and encloses each five-term budget, both complete endpoints and the infinite tail; the independent reconstruction separately checks its large-input conditions. Finite-budget review passed $6971$ interval/term comparisons and analytic review passed $4723$ exact assertions; strict decimal bounds are compared with outward dyadic endpoints. These are manual mathematical certificates, not Lean/kernel verification. [Order-one-hundred-twenty-seven derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7772).
+
+Neither the first-order obstruction nor either refined group treats synthetic endpoints as lower bounds on actual error. Earlier groups retain their own midpoints and conclusions. The argument does not use the separate frozen RH theorem, refute the Nyman route or establish growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH.
