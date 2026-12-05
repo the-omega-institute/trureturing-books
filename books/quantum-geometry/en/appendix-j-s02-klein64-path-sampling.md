@@ -277,6 +277,18 @@ All other common eigenspaces split into lines and planes. On a line one axis act
 With arbitrary real entries the exact minimum is two. One obtains two real child levels from the complex parent-only state by replacing each complex entry by its real two-by-two multiplication matrix and then normalizing the trace. With just one real level each pair of orthogonal Gram factors has rank one and spans the common support, which is a real plane. The four differences between the plus and minus factors have a Gram matrix of rank three by the displayed probabilities. They are orthogonal to the common sum in the trace inner product. The symmetric matrices on a real plane orthogonal to one nonzero matrix form a space of dimension two, giving a contradiction.
 :::
 
+::: {.corollary #cor-klein64-tetra-denominator title="Denominator cost of tetrahedral readings" status="written-proof" proof="pf-klein64-tetra-denominator" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Denominator cost of tetrahedral readings" request="https://github.com/the-omega-institute/trureturing-requests/issues/1521"}
+Bound a common denominator of the trace-one joint density matrix by $D$. For one Gaussian-rational child level, or for two real rational levels, the least total variation error from the tetrahedral table is $\Theta(D^{-2})$ as $D\to\infty$.
+:::
+
+::: {.proof #pf-klein64-tetra-denominator}
+If $dY$ has integral entries (Gaussian integral in the complex case), every block reading has a common denominator $S=\operatorname{tr}((dY)^2)\le d^2\le D^2$. Each target coordinate has denominator dividing $48$. The exact obstruction above forces some coordinate to differ by at least $1/(48D^2)$, a lower bound for total variation.
+
+For the upper bound let $\omega=(-1+i\sqrt3)/2$. Take $e_1$ and the three spinors $(1,(1+i)\omega^r)/\sqrt3$ for $r=0,1,2$, together with their orthogonal partners $(-\overline{v_2},\overline{v_1})$. Distinct plus spinors have squared overlap $1/3$. Their eight-vector trace-normalized Gram matrix has the desired reading and can be written $A+\sqrt3 B$ for Gaussian-rational $A,B$. Changing the sign of $\sqrt3$ while fixing $i$ commutes with conjugation, so applying this field automorphism to the Gram factorization gives a positive trace-one matrix $A-\sqrt3 B$ as well. Hence $A+tB$ is a density matrix throughout $|t|\le\sqrt3$. Its normalized readout is Lipschitz in $t$ on this segment, since purity is at least $1/8$.
+
+Write $a+b\sqrt3=(1+\sqrt3)(2+\sqrt3)^j$ for $j\ge0$. Then $a^2-3b^2=-2$, so $a/b$ approaches $\sqrt3$ from below with error $2/[b^2(\sqrt3+a/b)]$. Consecutive denominators grow by a factor less than four. If $L$ clears the fixed coefficients of $A,B$, choose the largest $b$ with $Lb\le D$. This gives $b>D/(4L)$ for sufficiently large $D$. The resulting state stays positive and has readout error $O(D^{-2})$. Realifying it into two child levels preserves the readout and at most doubles the denominator. [One-sided Pell construction](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428207293) · [Real rational bound](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428256273)
+:::
+
 ### One table for three mirrors {#klein64-common-readout-probabilities}
 
 The label agreement test also distinguishes ways of preparing two input registers. We first determine which real density tables each register can represent, then examine the joint reading.

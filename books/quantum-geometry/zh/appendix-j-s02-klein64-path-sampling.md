@@ -277,6 +277,18 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 若允许任意实数条目，最小维数恰为二。把复母态的每个条目换成对应的实二阶乘法矩阵，再归一化其迹，即得两个实子能级的实现。若只有一个实能级，每对正交因子均秩一，它们张成的公共支撑是实平面。由表的条目，四个正负因子之差的 Gram 矩阵秩为三。这四个差均与公共和迹正交，而实平面上与给定非零矩阵迹正交的对称矩阵空间仅有二维，矛盾。
 :::
 
+::: {.corollary #cor-klein64-tetra-denominator title="四面体读数的分母代价" status="written-proof" proof="pf-klein64-tetra-denominator" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Denominator cost of tetrahedral readings" request="https://github.com/the-omega-institute/trureturing-requests/issues/1521"}
+令迹一联合密度矩阵所有条目的公分母至多为 $D$。使用一个高斯有理子能级，或两个实有理子能级时，与四面体表的最小总变差距离在 $D\to\infty$ 时均为 $\Theta(D^{-2})$。
+:::
+
+::: {.proof #pf-klein64-tetra-denominator}
+设 $dY$ 的条目为整数（复情形为高斯整数）。全部胞的概率有公分母 $S=\operatorname{tr}((dY)^2)\le d^2\le D^2$。目标概率的分母均整除 $48$。由上文的精确实现障碍，至少有一个坐标与目标相差 $1/(48D^2)$ 或更多，故总变差距离亦有这个下界。
+
+为达到同阶上界，令 $\omega=(-1+i\sqrt3)/2$。取 $e_1$ 以及三个自旋向量 $(1,(1+i)\omega^r)/\sqrt3$，其中 $r=0,1,2$，再给每个向量 $v$ 配上正交伙伴 $(-\overline{v_2},\overline{v_1})$。异对正号向量的内积模方为 $1/3$，故八个向量归一化到迹一的 Gram 矩阵给出目标表。它可写成 $A+\sqrt3 B$，其中 $A,B$ 具有高斯有理条目。在域中固定 $i$ 并反转 $\sqrt3$ 的符号，该自同构与复共轭可交换。把它作用于 Gram 分解，所得 $A-\sqrt3 B$ 也是正半定的迹一矩阵。因此在整个 $|t|\le\sqrt3$ 段上，$A+tB$ 都是密度矩阵。由于纯度至少为 $1/8$，归一化后的各项读数在这段上是 $t$ 的 Lipschitz 函数。
+
+令 $a+b\sqrt3=(1+\sqrt3)(2+\sqrt3)^j$，其中 $j\ge0$。于是 $a^2-3b^2=-2$，故 $a/b$ 从下方逼近 $\sqrt3$，误差为 $2/[b^2(\sqrt3+a/b)]$。相邻分母之比小于四。取能消去 $A,B$ 全部条目分母的固定整数 $L$，选满足 $Lb\le D$ 的最大 $b$，则当 $D$ 足够大时 $b>D/(4L)$。所得态保持正半定，读数误差为 $O(D^{-2})$。实化到两个子能级保持母胞读数，公分母至多翻倍。[单侧 Pell 逼近构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428207293) · [实有理误差界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428256273)
+:::
+
 ### 让三面镜共读同一张表 {#klein64-common-readout-probabilities}
 
 上述相等检验还可用来比较两个输入寄存器的制备。先确定每个寄存器单独容许哪些实密度表，再看它们合在一起可以产生怎样的读数。
