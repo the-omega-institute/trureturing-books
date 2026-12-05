@@ -732,3 +732,61 @@ $$
  \sum_{L<\gamma\le U} b(\gamma)\sim\frac{\log^2U-\log^2L}{4\pi}\asymp\log K\log\log K.
 $$
 计数余项贡献 $O(\log L/L)$，在渐近主项中用 $1/t$ 代替 $b(t)$ 的误差为 $O(\log L/L^2)$。将 $m^2$ 处的 Landau 估计作用于同一权重，得 $\sum_{L<\gamma\le U} b(\gamma)\cos(2u\gamma)=O_m(\log(U/L)+\log^2(2+L)/L)$，其量级小于正权重和。因此 $\sin^2(u\gamma)$ 的加权和渐近于总量的一半。逐点不等式 $\sin^2 x\le1/4+(3/4)\mathbf1\{|\sin x|\ge1/2\}$ 表明选中子集具有固定正比例的权重。因为 $H\ge K$，Poisson 归一后由此引起的读数增量期望至少为 $c_m\beta\log K\log\log K=c_m\lambda a^2K$。此前证明的扰动上界表明在此精度阶上归一化期望有界。所选区间上的读数变化至多为 $C_m\beta t$，由导数界可知变化的二阶矩为 $O_m(\beta^2K\log K)$。在 $n\sim sK\log K$ 的取样下，其样本均值的方差除以 $a^4K^2$ 后趋于零。因此附加归一化偏差集中且有正下界，沿子序列收敛于正值，移动理想正态标定。更大的预算仍允许同样选择的误差。这证明了指定统计量及对抗性误差模型下的尖锐性。
+
+#### 乾门钟的精确整数倍只能由等钟弧组合 {#ou-native-qian-prime-grid-right-cycle}
+
+在乾门校准下，八个短弧地址动作均固定极限法向 $s=(1+i+j+k)/2$。在 $\operatorname{Im}(\bar s N)$ 坐标图中，它们正是右四元数单位元给出的四面体共轭。其乘积将初始法向送到一个有限轨道，并对一阶导数 $d=(-1,0,1)$ 施加整数正交变换。每个一阶顶点 $z$ 的平方范数为 $2$，故任意两点间的平方弦长至多为 $8$。原乾门位移的一阶项为 $(2,-1,-1)$，平方范数为 $6$。由 $-\log\langle N,N'\rangle=\|N-N'\|^2/2+O(\|N-N'\|^4)$ 及轨道的有限性，轨道中所有与原乾门等钟的弧，其首阶法向弦长平方均为 $6$。
+
+若两条这类弧的一阶位移是 $p,q$，其中间点极限的物理切向点积正比于 $p\cdot q+(M-1)(\sum p_i)(\sum q_i)/3$，其中 $M=15+6\sqrt6$。这是两条弦经逆 Gauss 微分后在中点取测地对数的首阶点积。若整数向量 $p,q$ 的该点积为零，由 $M$ 的无理性即有 $p\cdot q=0$。此时 $\|p+q\|^2=12$，大于任意两点间的平方弦长上界 $8$。候选弧对有限，故正 $\varepsilon$ 充分小时，其实际夹角的绝对余弦有共同正下界。 [原生轨道坐标与逆 Gauss 度量](#ou-native-four-short-tangent-probes)
+
+对最简有理数 $0<\varepsilon=s_0/t_0<1/4$，还可排除在精确整数倍钟中混入较短弧。四面体群共轭置换实部为 $1/2$ 的八个右单位元，所以每个轨道点的候选重叠值与初始点相同。$\bar s Q_\varepsilon$ 的虚部为 $v=(-\varepsilon,-\varepsilon^2,\varepsilon)/(1+\varepsilon^2)$。对轴符号三元组 $u$，重叠为 $1-3\|v\|^2/2+(u\cdot v)^2/2$。代入得到恰好三个值
+$$
+ A=\frac{1-\varepsilon^2}{(1+\varepsilon^2)^2},\qquad
+ B_+=\frac{(1+\varepsilon)(1-\varepsilon+2\varepsilon^2)}{(1+\varepsilon^2)^2},\qquad
+ B_-=\frac{(1-\varepsilon)(1+\varepsilon+2\varepsilon^2)}{(1+\varepsilon^2)^2}.
+$$
+第一个是原乾门重叠。一个总重叠钟为 $j c_\varepsilon$ 的门字必须有 $A^nB_+^{k_+}B_-^{k_-}=A^j$，其中 $n,k_+,k_-$ 是各重叠值的使用次数。若奇素数 $p$ 整除 $t_0$，则它在 $A$ 上的赋值为 $2v_p(t_0)$，在两个 $B_\pm$ 上均为 $v_p(t_0)$。等式迫使 $k_++k_-=2(j-n)$。但在 $0<\varepsilon<1/4$ 上有 $B_+^2>A$ 和 $B_-^2>A$。分别将差乘以 $(1+\varepsilon^2)^4/\varepsilon^2$，所得 $(1+\varepsilon)(1+3\varepsilon-\varepsilon^2+5\varepsilon^3)$ 与 $(1-\varepsilon)(1-3\varepsilon-\varepsilon^2-5\varepsilon^3)$ 均为正。因此只要较短弧的计数为正，所需乘积等式就不成立。
+
+若 $t_0$ 是二的幂，则 $s_0$ 为奇数，$t_0$ 为四的倍数。两个 $f_\pm=t_0^2\mp s_0t_0+2s_0^2$ 均大于二且模四余二，故各有奇素因子。两式相差 $2s_0t_0$。而任一式的奇素因子既不整除 $s_0$ 也不整除 $t_0$，因此不能同时整除两式。同一素因子也不整除 $t_0\pm s_0$，因为在这两个模条件下多项式分别化为 $2s_0^2$ 或 $4s_0^2$。它也不整除 $t_0^2+s_0^2$，因为两式相减会推出 $t_0\equiv\pm s_0$。于是对于 $B_\pm=t_0(t_0\pm s_0)f_\pm/(t_0^2+s_0^2)^2$，该奇素数有正赋值，另外两个重叠值的赋值均为零。比较赋值即迫使相应的 $k_\pm=0$。
+
+因此该轨道上实现乾门钟精确整数倍的门字只包含 $A$ 类等钟弧，且 $n=j$。对充分小的正有理 $\varepsilon$，任意 $j\ge2$ 的这种门字在第一个接点便无法通过实际直角判定。固定增益整数格使用独立且允许反向的参考通道。
+
+#### 乾门轨道内的短弧没有直角接点 {#ou-native-qian-orbit-right-join}
+
+在同一乾门源点，八个短弧地址动作生成的十二点轨道，在充分小的正 $\varepsilon$ 下没有实际直角接点。连续端点可取任意两个不同的轨道点，用其唯一的短诱导测地线相连，也包括由复合门字指定的端点。证明核对实际切向点积的前两个系数。
+
+在 $s$ 处用左平移后的球面坐标 $w=\operatorname{Im}(\bar s N)$，取 $\bar s N$ 的正实部。圆度量在 $w=0$ 处到一阶是欧氏度量。初始坐标为 $(-\varepsilon,-\varepsilon^2,\varepsilon)/(1+\varepsilon^2)$。每个生成元在 $w$ 上精确施加右四面体旋转。因而首阶与二阶的系数对为 $((-1,0,1),(0,-1,0))$ 在两向量上同时施加同一整数旋转所得的轨道。该轨道有十二个元素，首阶向量彼此不同。
+
+记 $S(p)=p_1+p_2+p_3$，$B(p,q)=p\cdot q-S(p)S(q)/3$。置 $D(\lambda)=(1/\sqrt2-\sec\lambda/2)^2$，逆 Gauss 拉回度量为 $g=Dg_{\rm round}+(1/2-D)d\lambda^2$。在 $w=0$ 处 $lambda=\pi/6$，$d\lambda(p)=-S(p)/\sqrt3$，而圆纬度度量给出 $\operatorname{Hess}\lambda(p,q)=-B(p,q)/\sqrt3$。从而
+$$
+\begin{aligned}
+ g_0(p,q)&=(5/6-\sqrt6/3)B(p,q)+S(p)S(q)/6,\\
+ D_zg(p,q)&=\frac{\sqrt6-2}{9}S(z)B(p,q)
+   +\frac{\sqrt6-1}{9}[S(q)B(z,p)+S(p)B(z,q)].
+\end{aligned}
+$$
+由 Levi-Civita 联络坐标式，$\mathcal C(p,q)=g_0(\Gamma_0(p,p),q)=D_pg(p,q)-D_qg(p,p)/2$。 [实际逆 Gauss 度量](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-matched-orthogonal-clocks)
+
+对依次取出的三个轨道点，设 $p,q$ 为首阶系数的相邻差，$p_2,q_2$ 为二阶系数的相邻差，$z$ 为中点的首阶系数。入射速度取中点指向首点的测地对数的负值，出射速度为中点指向末点的测地对数。由测地线方程，基点 $w$ 处坐标位移 $\delta$ 的测地对数为 $\delta+\Gamma_w(\delta,\delta)/2+O(\|\delta\|^3)$。因此实际切向点积为 $\varepsilon^2g_0(p,q)+\varepsilon^3c+O(\varepsilon^4)$，其中
+$$
+ c=g_0(p_2,q)+g_0(p,q_2)+D_zg(p,q)+\tfrac12[\mathcal C(q,p)-\mathcal C(p,q)].
+$$
+最后一项中的减号来自中点处的入射速度。候选有限，故余项界可统一选定。
+
+回放枚举 $12\cdot11^2=1452$ 个有序接点，两段各自的端点不同，并在 $\mathbb Q(\sqrt6)$ 中精确计算这两个系数。二次项为零的共有 144 个。它们的三次项是 $(2-\sqrt6)/9$、$(17-7\sqrt6)/9$、$(19-8\sqrt6)/9$、$(5-2\sqrt6)/3$ 的正负两种取值，各符号的重数依次为 $24,24,12,12$。所有三次项均非零。因此充分小的正 $\varepsilon$ 下，这个轨道内的每个非退化接点的实际切向点积都非零。轨道内遵守精确直角判定的参考路径只能走第一条弧。 [精确系数回放](https://github.com/the-omega-institute/trureturing-experiments/blob/b95aa4a3b9e036e86fec1dce67e85006c71e6e57/experiments/ch39-omega-research/replay/native-qian-orbit-right-join-replay.py)
+
+八个门方向所用的第二种有理校准也有同一结论。其 Cayley 轴 $r=(5,-4,-1)/3$ 与 $(1,1,1)$ 垂直，平方范数为 $14/3$。在原法向的虚部中，Cayley 展开的二次项是 $-\|r\|^2(1,1,1)$，左平移到球面坐标后成为 $(-7/3,-7/3,-7/3)$。首阶项为 $(-3,1,2)$。用这两个向量进行同一轨道计算，又得到十二个不同的首阶顶点。1452 个有序接点中只有六个的二次项为零，六个的三次项都等于 $(17-5\sqrt6)/9>0$。所以路点解码器所用校准的原生轨道也排除了实际直角接点。 [第二种有理校准](#ou-native-eight-short-guard-patterns)
+
+#### 固定横向 Cayley 轴的障碍及变轴反例 {#ou-native-qian-transverse-axis}
+
+令 $n=(1,1,1)$，以任意固定非零实轴 $r\perp n$ 施加 Cayley 共轭，再取同一四面体轨道。对每个这样的轴，充分小的正 $\varepsilon$ 排除轨道内所有实际直角接点。小尺度阈值可以依赖轴方向。
+
+令 $d=(r\times n-n\times(r\times n))/2$，则 $d\perp n$ 且 $\|d\|^2=3\|r\|^2$。在左平移后的球面坐标中，Cayley 公式给出
+$$
+ w=\frac{\varepsilon d-\varepsilon^2\|d\|^2n/6}{1+\varepsilon^2\|d\|^2/3}.
+$$
+写 $d=(x,y,-x-y)$，二阶系数即为 $-(x^2+xy+y^2)n/3$。非零的 $d$ 有十二个不同的首阶轨道点。否则，一个非恒等的四面体旋转会固定 $d$，但这些旋转的轴是坐标轴或符号三元组方向，都与坐标和为零的平面只交于原点。
+
+对 1452 个有序接点，沿用前式的诱导度量与联络。实际切向点积的二次项与三次项是 $\mathbb Q(\sqrt6)$ 上的二元齐次式。代入 $y=1$，合并有理部分和 $\sqrt6$ 部分后，在该数域上求这两个多项式的最大公因式。唯一的非恒定首一结果是 $x^2+x+1$，出现 12 次。它没有实根。$y=0$ 时取 $x=1$，直接核对两个齐次式的最高次系数。任意固定非零实斜率下，至少一个实际系数非零。候选集有限，足以给该固定方向选取共同的正扰动阈值。 [精确多项式回放](https://github.com/the-omega-institute/trureturing-experiments/blob/b95aa4a3b9e036e86fec1dce67e85006c71e6e57/experiments/ch39-omega-research/replay/native-qian-transverse-axes-replay.py)
+
+这个阈值不能对所有方向取成统一常数。取 $d=(x,1,-x-1)$，按恒等变换、循环置换 $(x,y,z)\mapsto(y,z,x)$、绕第一轴半转的顺序取端点。第一步与第二步分别使用原生地址 $1$ 与 $55$。首项为 $Q(x)=(5-2\sqrt6)x(1-x)/3$，而 $x=0$ 处的三次项为 $-(5-2\sqrt6)/9$。实际切向点积除以 $\varepsilon^2$ 后在 $(x,\varepsilon)=(0,0)$ 光滑，且对 $x$ 的导数非零。由隐函数定理有 $x(\varepsilon)=\varepsilon/3+O(\varepsilon^2)$，两条连续的正长度短测地弧便精确正交。将移动轴归一化并把正范数吸收到尺度重参数化中，仍可在任意小尺度得到这个实例。

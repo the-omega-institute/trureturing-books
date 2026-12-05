@@ -275,6 +275,29 @@ Conversely, measure the number $k$ and issue a dark click with probability $e_k$
 
 For a known finite list of distinct $u_1,\dots,u_r\in(0,1)$ with targets $p_j\in(0,1)$, a common instrument can match all entries exactly. Let $\Delta$ be the smallest separation in $\{0,1,u_1,\dots,u_r\}$ and $s=\min_j\min(p_j,1-p_j)$. It suffices that $m\ge(2/\Delta^2)\log(4/s)$. Use disjoint count bins $|k/m-u_j|<\Delta/2$ and let $A_{ij}$ be the probability of bin $j$ under the binomial law at $u_i$. Hoeffding gives $1-A_{ii}\le\eta=2e^{-m\Delta^2/2}\le s/2$, hence $\|I-A\|_\infty\le2\eta$. Assign dark probability zero outside the bins and $c_j$ inside bin $j$. Solving $Ac=p$ gives $\|c-p\|_\infty\le\eta/(1-2\eta)\le s$, so every $c_j$ lies in $[0,1]$. The same instrument matches the full catalogue with zero false positives at the reference.
 
+**How many single-mode moments can 64 equally weighted addresses reproduce?** Use the [occupation-number measurement on a finite number of inputs](#mirror-quarter-hopf-fixed-copy-instrument). For each copy, independently draw one of 64 addresses uniformly. Of these, 48 prepare the normalized quaternion row $A=(1,1)/\sqrt2$ and 16 prepare $B=(1,\mathbf i)/\sqrt2$. Read these rows as eight real coordinates with $\langle A,B\rangle=1/2$. Erasing the address gives the one-copy density operator $\rho=(3|A\rangle\langle A|+|B\rangle\langle B|)/4$ on the two-dimensional support $V=\operatorname{span}\{A,B\}$. On the product state $\rho^{\otimes n}$ so prepared, independently choose one of the $n+1$ orthogonal occupation modes of the symmetric subspace $\operatorname{Sym}^n(V)$ uniformly and record a hit on that mode. Dividing the full symmetric-test probability by the mode count $n+1$ gives the $n$th moment of a retention rate $R$ uniform on $[(4-\sqrt7)/8,(4+\sqrt7)/8]$. Set $x=8R-4$ and write $\mu_j$ for the target moments in this centered coordinate.
+
+::: {.theorem #thm-ou-klein64-quadrature-exact-degree-seven lean="D5/S3/Quantum/AURICOmega/OctarconQuadrature.sharp_single_mode_degree" title="Exact degree for 64 equally weighted rational addresses"}
+For each nonnegative integer $j$, set
+
+$$
+\mu_j=\begin{cases}7^{j/2}/(j+1),&j\ \text{even},\\0,&j\ \text{odd}.\end{cases}
+$$
+
+There exist 64 rational values $x_i$, with repetitions allowed, such that $x_i^2\le7$ for every $i$ and $\sum_i x_i^j=64\mu_j$ for every $0\le j\le7$. For every choice of 64 rational values, at least one of these equalities fails in degrees $0\le j\le8$.
+:::
+
+::: {.proof}
+For each integer $k$ in the table, take both addresses $x=\pm k/45$, retaining every repetition. Reflection cancels the odd moments. Direct summation gives $64,448/3,3136/5,3136$ in degrees zero, two, four and six, and $119^2<7\cdot45^2$ verifies the support. If all moments matched through degree eight, clear the least positive common denominator $d$. The lower moments force uniform numerator parity and eliminate every case except odd numerators with odd denominator. Each $(a_i^2-d^2)^4$ would then be divisible by $4096$, while the target moments give their sum as $349184d^8/45$, of 2-adic valuation ten. The full proof is checked by the Lean kernel.
+:::
+
+~~~text
+5 13 19 19 21 23 23 29 29 33 33 35 53 53 53 61
+61 61 69 71 73 77 79 93 97 97 101 101 107 107 109 119
+~~~
+
+The table allows freely chosen rational retention labels $R=1/2+x/8$. Requiring every address to use a single native arc speed $R=(1-\nu^2)/(1+\nu^2)$ with rational $\nu$ constrains its reduced denominator to be odd. Each such $R$ and $R^2$ has the same residue modulo two. The first two target power sums on 64 addresses, $32$ and $55/3$, have opposite parity, so this geometric restriction already obstructs joint exactness through degree two. [Normalization and measurement convention](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7428277214) · [Arithmetic condition for native clocks](https://github.com/the-omega-institute/trureturing-requests/issues/1535) · [Input preparation](https://github.com/the-omega-institute/trureturing-books/issues/7637#issuecomment-7427966491)
+
 <a id="mirror-quarter-rest-to-rest-gyro"></a>
 
 **When the travelers stop before changing direction, can torque-free gyroscopes still disagree at an equal-clock reunion?** `MODEL` In the [one-leg and two-leg experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-quarter-equal-clock-onboard-turn), apply longitudinal acceleration along each guided route, reaching rest at every change of direction. In the static spacetime let $e_0$ denote the unit time direction of the stationary observers and $e$ the great-circle tangent for unit spatial arclength. At rapidity $\eta$ the four-velocity and longitudinal comoving axis are
