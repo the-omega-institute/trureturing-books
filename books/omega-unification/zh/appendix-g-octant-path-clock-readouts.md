@@ -186,7 +186,7 @@ $L$ 随 $q$ 递增，例如其导数为 $2(1+q)/(1-q)^3-2/(1+q)^3>0$。代入 $p
 **只读几个素数寄存器，哪些组合足以稳定审计延迟？** 让每个寄存器对同一组固定的延迟概率测量 [@prop-ou-prime-delay-audit] 的归一斜率跳。设 $S$ 为所选素数集合，$x$ 为两种制备的概率差，联合读数误差取 $\max_{p\in S}\|T_{p,n}x\|_\infty$。每个有限 $n$ 的单寄存器系统都可以回代。现在问的是，当延迟档数增多时，能否一直使用同一个误差放大上界。
 
 ::: {.proposition #prop-ou-prime-register-selection title="六个素数寄存器中稳定审计所需的极小组合" status="written-proof" proof="pf-ou-prime-register-selection" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1620, comments 7437718405 and 7437828575" request="https://github.com/the-omega-institute/trureturing-requests/issues/1625"}
-在 $\{2,3,5,7,11,13\}$ 的非空子集 $S$ 上，对所有有限档数和任意两个概率制备，存在独立于 $n$ 的 $C$ 使
+在 $\{2,3,5,7,11,13\}$ 的非空子集 $S$ 上，存在一个仅依赖 $S$ 的常数 $C$，使下式对所有有限档数 $n$ 及任意两种概率制备的差 $x$ 同时成立
 
 $$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
 

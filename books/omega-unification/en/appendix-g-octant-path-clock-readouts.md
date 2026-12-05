@@ -186,7 +186,7 @@ Append $n$ entries, each equal to $-\sum_{j\le n}x_j/n$. The new vector has sum 
 **Which prime registers suffice to audit the lag law stably?** Each selected register measures the normalized slope jumps of [@prop-ou-prime-delay-audit] for the same fixed delay probabilities. Let $S$ be the measured set of primes and $x$ the difference of two probability preparations. Measure the joint output error by $\max_{p\in S}\|T_{p,n}x\|_\infty$. A single register permits back substitution for each finite $n$. Here the issue is whether the error bound remains uniform as the number of delays grows.
 
 ::: {.proposition #prop-ou-prime-register-selection title="Minimal stable selections of the six prime registers" status="written-proof" proof="pf-ou-prime-register-selection" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1620, comments 7437718405 and 7437828575" request="https://github.com/the-omega-institute/trureturing-requests/issues/1625"}
-For a nonempty subset $S$ of $\{2,3,5,7,11,13\}$, a constant $C$ independent of $n$ satisfies
+For a nonempty subset $S$ of $\{2,3,5,7,11,13\}$, a single constant $C$ depending only on $S$ satisfies
 
 $$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
 
