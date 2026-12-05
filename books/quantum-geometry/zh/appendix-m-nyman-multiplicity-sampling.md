@@ -529,6 +529,18 @@ e^{x_1\alpha+x_2\beta+x_3\gamma-x_4\lambda}\,dx_1\,dx_2\,dx_3 .
 $$
 第四条率满足 $r_k-e^{-\lambda/k}=o(1/k)$。两条率都在 $[0,1]$ 内，所以 $j\le k$ 时，它们的 $j$ 次幂之差的绝对值至多为 $k|r_k-e^{-\lambda/k}|$，可在整个格点和中统一控制替换误差。四个非负计数之和为 $k$，对应三维格点。坐标体积 $1/6$ 给出归一化因子 $6$。深度配对多贡献一个 $b$，而四重并列将系数分母中的 $2!$ 改为 $3!$。此结论允许指数重合，也允许任意下标处 $r_k=1$。特别地，若恒有 $r_k=1$ 且原三个指数均为零，极限为 $b C_{\mathrm{tie}}/3$。 [第四个间距处于逆截断阶尺度的临界极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit)
 
+**两个极限系数的衔接。** 保持原三个指数固定，记 $T_3(\eta)$ 为指数 $(\alpha,\beta,\eta)$ 的三角形概率平均，$T_4(\delta)$ 为指数 $(\alpha,\beta,\gamma,\delta)$ 的四面体概率平均。沿四面体的第三个坐标从 $0$ 积到 $1-x_1-x_2$，得到
+
+$$
+\frac{\gamma-\delta}{3}\,T_4(\delta)=T_3(\gamma)-T_3(\delta).
+$$
+
+沿该区间对指数函数求导产生因子 $\gamma-\delta$，两端分别给出两个三角形积分的被积函数。这个等式也适用于 $\delta=\gamma$。它是 Genocchi–Hermite 单纯形公式下指数函数的差商递推。 [Carl de Boor，*Divided Differences*（2005），式 (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
+
+令 $\delta=-\lambda$，由于边界 $x_1+x_2=1$ 的面积为零，支配收敛给出 $T_3(-\lambda)\to0$。再用 $\lambda/(\lambda+\gamma)\to1$，得 $\lambda T_4(-\lambda)/3\to T_3(\gamma)$。 [单纯形平均的端点极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit)
+
+**手工推导。** 把有限尺度的质量归一化 $A_k^+/k^{d+3}$ 乘以 $k(1-r_k)$，就得到发散尺度的归一化 $(1-r_k)A_k^+/k^{d+2}$。对每个固定的 $\lambda$，其系数为 $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$，随 $\lambda$ 趋于无穷而趋于 $bC_{\mathrm{tie}}T_3(\gamma)$。这里先对每个固定的 $\lambda$ 取截断阶极限，再令 $\lambda$ 趋于无穷。
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
@@ -764,3 +776,5 @@ $$
 固定任一内点 $s$，令 $t=(2^q-1)(s-1)$ 和 $\tau=\min(t,1-t)/2$。对每个整数 $n\ge2$，取前面的奇偶反例，记它们归一化的一阶矩为 $u=(2^q-1)(s_n-1)\in[0,1]$。保留各反例的比例 $\tau$，剩下的质量来自共同的两点分布，其归一化一阶矩为 $(t-\tau u)/(1-\tau)$。该值在 $[0,1]$ 内，因此混合恰好达到 $s$，两组权重均支撑于 $m\le2n$，且各自的 $q$ 阶矩至多为 $2-(1-t)/2-\tau/(2n)^q$。共同部分在两组权重之差中消去，一阶矩加权距离恰为 $3n\tau/(2n)^q$，整条曲线的差至多为 $2\pi\tau/((2n)^q8^{n-1})$。[固定一阶矩的反例](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.fixed_mean_coefficient_instability)
 
 由于 $\tau$ 对固定的 $q,s$ 为正常数，上下界在每个内点仍给出 $(\log(1/\delta))^{1-q}$ 阶。两个端点各只有一组权重，因而对应类内的逆模为零。这个结论适用于抽象概率权重。实际零点能否实现相应的反例权重仍是开放问题。
+
+[^nyman-de-boor-2005]: Carl de Boor，*Divided Differences*，*Surveys in Approximation Theory* 1（2005），46–69 页。[arXiv:math/0502036v1](https://arxiv.org/abs/math/0502036v1)。
