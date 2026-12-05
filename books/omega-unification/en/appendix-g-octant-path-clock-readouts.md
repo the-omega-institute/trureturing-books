@@ -181,6 +181,35 @@ For the four lower primes, put $\lambda(k)=(-1)^{\Omega(k)}$, counting prime fac
 Append $n$ entries, each equal to $-\sum_{j\le n}x_j/n$. The new vector has sum zero and first entry one. Each appended entry has absolute size $O(n^{-\min(1,\sigma)})$ since the listed intervals avoid one. Their output gains at most the row-sum factor $(1-q)^{-2}$. Extending the original vector by zeros merely extends its output by zeros. Dividing the positive and negative parts of the new vector by their common mass yields two genuine probability laws whose ratio of input to output differences in maximum norm remains unbounded. [Prime-power calibration](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437496788) · [Uniform inverse bound](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437518506) · [Quantitative witnesses and interval replay](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437537987)
 :::
 
+<a id="ou-prime-register-selection"></a>
+
+**Which prime registers suffice to audit the lag law stably?** Each selected register measures the normalized slope jumps of [@prop-ou-prime-delay-audit] for the same fixed delay probabilities. Let $S$ be the measured set of primes and $x$ the difference of two probability preparations. Measure the joint output error by $\max_{p\in S}\|T_{p,n}x\|_\infty$. A single register permits back substitution for each finite $n$. Here the issue is whether the error bound remains uniform as the number of delays grows.
+
+::: {.proposition #prop-ou-prime-register-selection title="Minimal stable selections of the six prime registers" status="written-proof" proof="pf-ou-prime-register-selection" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1620, comments 7437718405 and 7437828575" request="https://github.com/the-omega-institute/trureturing-requests/issues/1625"}
+For a nonempty subset $S$ of $\{2,3,5,7,11,13\}$, a constant $C$ independent of $n$ satisfies
+
+$$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
+
+for every finite number of lags and every pair of probability preparations exactly when $S$ contains at least one of $\{11\},\{13\},\{3,7\},\{5,7\}$. The single-prime result covers the first two. The respective constants $48$ and $20$ work for the last two pairs.
+:::
+
+::: {.proof #pf-ou-prime-register-selection}
+Write $q_p=p^{-1/2}$ and let $U_j$ select input $ij$ in output row $i$, with zero beyond the input length. Set $P=\sum_{j=1}^4 c_jU_j/1000$ and $Q=\sum_{j=1}^4 d_jU_j/1000$. The table gives coefficients for each pair and a bound $D$ on the maximum operator norm of $PT_{p,n}+QT_{s,n}-I$.
+
+| $(p,s)$ | $(c_1,c_2,c_3,c_4)$ | $(d_1,d_2,d_3,d_4)$ | $D$ below |
+| --- | --- | --- | --- |
+| $(3,7)$ | $(-225,118,71,-47)$ | $(1225,-503,-371,133)$ | $0.943874$ |
+| $(5,7)$ | $(-1042,680,262,-513)$ | $(2042,-1292,-512,813)$ | $0.639427$ |
+
+Use $U_jU_m=U_{jm}$ to combine coefficients through product index $80$ before taking absolute values. For each $j$, bound the remainder by $\sum_{m>\lfloor80/j\rfloor}m q_p^{m-1}$ times the absolute filter coefficient at that register. Then $C=(\sum_j(|c_j|+|d_j|))/(1000(1-D))$ is an inverse error bound. Adding a register can only increase the maximum on the right.
+
+Every set avoiding all four displayed selections is contained in $\{2,7\}$ or $\{2,3,5\}$. For each of these maximal sets there is a completely multiplicative function $\chi$ that annihilates every symbol $B_p=\sum_{m\ge1}m q_p^{m-1}\chi(m)$ in the set. For $\{2,7\}$, take the prime coordinates at $2,3,5,7$ centered at $(-0.9741999071,-0.99,-0.99,0.7515936022)$ and vary the first and last coordinates within $10^{-6}$ of their centers. For $\{2,3,5\}$, take the coordinates at $2,3,5,7,11,13,17,19$ centered at $(-0.95742403,-0.99312445,0.05005393,0.52527,-0.99261,-0.83093,-0.99859,-0.99285)$ and vary the first three by the same radius. Set all unlisted prime coordinates to zero. These coordinates specify the mathematical witness carried by the unknown input.
+
+Both interval certificates precondition $B=(B_p)_{p\in S}$ with a dyadic approximation $A$ to its inverse central Jacobian. The map $z\mapsto z-AB(z)$ has maximum-norm Lipschitz constant below $0.000041$ on the two-prime box and $0.000269$ on the three-prime box. Its central displacements are below $5.1\cdot10^{-11}$ and $3.663\cdot10^{-9}$, respectively, so it maps each box into itself. The certificates check $\det A\ne0$, making its fixed point a common zero. After the first $160$ terms, the bounds on each symbol and its coordinate derivatives are $\sum_{m>160}m q_p^{m-1}$ and $\sum_{m>160}m^2 q_p^{m-1}$, respectively.
+
+Both witnesses obey $|\chi(k)|\le k^{-0.0001}$. Truncate $x_j=\chi(j)$ at $n$. By complete multiplicativity each output row equals the negative omitted tail with $jm>n$, bounded by $(1-q_p)^{-2}n^{-0.0001}$, whereas $x_1=1$. Append $n$ equal entries of total mass $-\sum_{j\le n}x_j$. Their maximum absolute size is also $O(n^{-0.0001})$, and all measured outputs still tend to zero. Dividing the positive and negative parts by their common mass yields two probability laws with unbounded error ratio. [Two-register certificates](https://github.com/the-omega-institute/trureturing-requests/issues/1620#issuecomment-7437718405) · [Three-register certificate](https://github.com/the-omega-institute/trureturing-requests/issues/1620#issuecomment-7437828575)
+:::
+
 <a id="ou-octant-gate-tomography"></a>
 
 **How many prime weights can an eight-slot prototile recover?**　`MODEL / ARGUED` Split the eight body-diagonal rays of §38.18 by the product of their three signs. Each group of four forms a real orthonormal basis after normalization. Together with the four coordinate axes they give three mutually unbiased bases. On the four-dimensional encoding above, the eight slots of §30.12 read two bases with half weight each. Of the 64 bilateral gates, 32 preserve all three bases and two groups of 16 cycle them in opposite directions. One octant reading and another on a fresh preparation after a cycling gate reconstruct any real four-dimensional density matrix. The four distinct axis states have identical populations in the first reading. The imaginary antisymmetric part of a complex state is invisible to the real tests.
