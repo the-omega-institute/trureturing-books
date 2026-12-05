@@ -72,6 +72,24 @@ $$
 对 $z=2\sqrt{xy}$ 上的混态，取分两侧的 Gram 行向量。粗质量的 Hilbert–Schmidt 界取等，故两侧的行外积之和成比例。将两族分别缩放为正半定矩阵 $S_i,T_i$，使它们都以 $H$ 为和且 $\operatorname{tr}(H^2)=1$。三个份额依次是 $\sum_i\operatorname{tr}(S_i^2)$、$\sum_i\operatorname{tr}(T_i^2)$ 和 $\sum_i\operatorname{tr}(S_iT_i)$。两组四元组都减去 $H/4$，即得 $|\gamma-1/4|\le rs$；正性还给出 $\gamma\ge0$。因此当纯态区间达到 $L$ 时，它已经给出了这条粗质量边界上全部混态的可达区间。两侧概率平方和都不小于 $1/2$ 时，秩二构造补足所有空隙，混态的可达区间恰为 $[0,U]$。[完整推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438182847)
 :::
 
+::: {.theorem #thm-klein64-mixed-overlap-band title="给定粗余弦的跨侧重叠区间" status="written-proof" proof="pf-klein64-mixed-overlap-band" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439457581" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+设三组质量均为正，粗余弦为 $c=z/(2\sqrt{xy})$。已知两侧的同角份额 $\alpha,\beta\in[1/4,1/2]$，令 $r=\sqrt{1/(2\alpha)-1}$、$s=\sqrt{1/(2\beta)-1}$。若 $|c\sqrt{(1+r^2)(1+s^2)}-1|\le rs$，则跨侧同角份额 $\gamma$ 的全部可达值为
+$$
+\left|\gamma-\tfrac14\right|\le\frac{\sqrt{(\alpha-1/4)(\beta-1/4)}}{c}.
+$$
+区间中每一点的最小密度秩在 $c<1$ 时为二，在 $c=1$ 时为一。例如 $\alpha=\beta=1/3$、$c=1/2$ 给出 $[1/12,5/12]$。
+
+若 $\alpha=\beta=a$，则对所有 $a\in[1/4,1]$、$0<c\le1$，下端点均为 $\max\{0,1/4-(a-1/4)/c\}$。此点的最小秩同上。
+:::
+
+::: {.proof #pf-klein64-mixed-overlap-band}
+将八个 Gram 列分为两侧，把每侧四个列外积分成一组并缩放，使各组之和 $A,B$ 的 Frobenius 范数均为一。两组分别减去均值 $A/4,B/4$ 后的内积是 $c(\gamma-1/4)$，范数平方为 $\alpha-1/4,\beta-1/4$。柯西不等式给出必要界。
+
+反过来，选取长度为 $r,s$ 的布洛赫向量 $n,m$，使 $1+n\cdot m=c\sqrt{(1+r^2)(1+s^2)}$。假设正好保证它们存在。选单位向量 $u$ 同时垂直于二者，再选单位向量 $v\perp m$，使 $u\cdot v$ 取 $[-1,1]$ 中任意指定的值。在两侧各取四个纯量子比特投影，依次使用符号 $+,+,-,-$，其布洛赫向量分别为 $n\pm\sqrt{1-r^2}\,u$ 与 $m\pm\sqrt{1-s^2}\,v$。两投影的内积是 $(1+w\cdot w')/2$。故两侧帧的内积为 $8(1+n\cdot m)$，四个同角配对的内积和为 $2[1+n\cdot m+\sqrt{(1-r^2)(1-s^2)}\,u\cdot v]$。相除便取遍所述区间。分别缩放两侧列可匹配 $x/y$。所得密度秩至多为二。纯态强制 $c=1$，而 $c=1$ 时条件强制 $r=s$，前面的纯态判据实现整个区间。
+
+对称时上式覆盖 $a\le1/2$、$c\ge4a-1$。若 $a\le1/2$、$c\le4a-1$，取四个权重 $(p,p,q,q)$，其和为一、平方和为 $a/(1+c)\in[1/4,1/2]$。将每对等权重分给布洛赫向量 $(h,\pm\sqrt{1-h^2},0)$ 的两个投影，取 $h^2=(1-c)/(1+c)$。另一侧逐项用同权重的对跖投影。同角配对都正交，两侧的加权平均向量互为相反数，长度为 $h$，故粗余弦为 $c$，每侧同角份额为 $2(2p^2+2q^2)/(1+h^2)=a$。若 $a\ge1/2$，两侧分别占用不交的两个角标，各侧布居的平方和取 $a$，侧内列平行，两个方向的重叠模平方取 $c$。这也实现 $\gamma=0$。[重叠区间与端点构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439457581)
+:::
+
 例如 $I_8/8$ 在两个对角类上各给出 $1/2$。上述读出选用正交地址基；十二副本相干编码的物理伴随由其 Gram 矩阵决定。若实验目标是报出具体有序胞，让两个端点各提供七个同受未知旋转的信号。在零误报且每个胞成功率均为正的条件下，$14,15,16$ 个参考量子比特分别至少需要 $36,8,1$ 种接收方可见、独立于输入的制备标签，且都可达到。[完整地址的读出与证明](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-full-ordered-readout)
 
 ::: {.corollary #cor-klein64-overlap-endpoint-ranks title="六类概率在重合度端点确定哪些秩" status="written-proof" proof="pf-klein64-overlap-endpoint-ranks" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438353650" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
