@@ -185,6 +185,34 @@ For even $q$, the reduced numerator $p$ is odd. On $D=3^j$, a forbidden integer 
 
 For example, cumulative retentions $1/5$, $2/5$, and $4/5$ give exact-output-denominator limits $1/3$, $5/12$, and $17/24$, respectively.
 
+::: {.theorem #thm-ch39-klein64-output-spectrum title="All subsequential limits for an even retention denominator" status="written-proof" proof="pf-ch39-klein64-output-spectrum" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, spectrum of exact output denominators" request="https://github.com/the-omega-institute/trureturing-requests/issues/1561"}
+Use the preceding theorem's sampling at exact output denominator $D$. Suppose the cumulative retention $r^n=p/q$ in lowest terms has even denominator $q$, and set $h=v_2(q)$. On both the open and closed output ellipses, the difference between the rank-two fraction and $L_h(v_2(D))$ tends to zero as $D\to\infty$.
+
+To compute these values, put $F(0,t)=1/3$ for $t\ge0$, $F(1,0)=1/12$, and $F(h,0)=1/24$ for $h\ge2$. For $h,t\ge1$,
+$$
+F(h,t)=\tfrac12 F(h-1,t-1)+
+\begin{cases}
+1/4,&h=1,\\
+0,&h\ge2,\ t=1,\\
+1/2,&h\ge2,\ t\ge2.
+\end{cases}
+$$
+Set $L_h(0)=F(h,0)$ and $L_h(t)=(4F(h,t)-F(h,t-1))/3$ for $t\ge1$. The set of all subsequential limits is $\{L_h(0),\ldots,L_h(h+1)\}$. Every $t\ge h+1$ gives the same value $1-7/(6\cdot2^h)$. The set has three distinct elements for $h=1,2$ and $h+2$ for $h\ge3$.
+:::
+
+::: {.proof #pf-ch39-klein64-output-spectrum}
+First allow common factors. For $C=(pD)^2-(qa)^2-(pb)^2>0$, $F(h,t)$ is the density of the forbidden form $4^j(8v+7)$ when $v_2(D)=t$. Odd coefficients are units modulo each fixed power of two, and every residue class has the same share of the ellipse area. The odd-coefficient count in the preceding theorem gives the case $h=0$. For $t=0$ and $h\ge1$, the admissible $b$ have density $1/8$ if $qa\equiv2\bmod4$ (four odd roots modulo $32$). If $4\mid qa$, their density is $\sum_{j\ge2}4/(8\cdot4^j)=1/24$. The two classes of $a$ have equal weight for $h=1$, and all $a$ lie in the latter class for $h\ge2$. For $h,t\ge1$ the even $b$ occupy half the area, and removing the factor four from $C$ reduces $(h,t)$ to $(h-1,t-1)$. For odd $b$ one reads the answer modulo eight. When $h=1$, half the $a$ give residue seven. For $h\ge2$ the residue is always three at $t=1$ and always seven at $t\ge2$. This gives the recurrence. [Row counts and error estimates](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7428967984)
+
+Removing a common odd divisor of the numerators and $D$ preserves $t$ and divides $C$ by a square that preserves the forbidden form. The common leading factor from Möbius inversion cancels in the fraction. For $t>0$ one must also remove the quarter with both numerators even, whose density is $F(h,t-1)$. This gives $L_h(t)$. Summing the row estimates over divisors gives a fraction error tending uniformly to zero as $D$ grows. The preceding boundary corollary transfers the result to the closed ellipse.
+
+The recurrence gives $F(h,t)=1-7/(6\cdot2^h)$ for $t\ge h$, so $L_h(t)$ is constant for $t\ge h+1$. Each listed value occurs along $D=2^t(2j+1)$, which proves the claim about all subsequential limits. Substitution gives the cardinalities for $h=1,2$. For $h\ge3$ the first two values are $1/24,1/72$. Expanding the recurrence gives $1-47/(36\cdot2^t)$ for $2\le t\le h-2$, strictly increasing over that range. The last three classes, in increasing order of value, have $t=h-1,h+1,h$ and values $1-5/(2\cdot2^h)$, $1-7/(6\cdot2^h)$ and $1-5/(18\cdot2^h)$. All exceed the earlier values. [Derivation of the limits and their number](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7430607508)
+:::
+
+| Reduced retention denominator $q$ | $v_2(D)=0$ | $v_2(D)=1$ | $v_2(D)=2$ | $v_2(D)=3$ | $v_2(D)\ge4$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $4$ | $1/24$ | $1/24$ | $67/72$ | $17/24$ | $17/24$ |
+| $8$ | $1/24$ | $1/72$ | $11/16$ | $139/144$ | $41/48$ |
+
 ### Dyadic output grids as a sampling comparison
 
 ::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="Rank-two fraction on the exact dyadic output grid" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}
