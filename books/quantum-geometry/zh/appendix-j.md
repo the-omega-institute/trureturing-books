@@ -114,3 +114,15 @@ $k=0$ 的全局代数已在上文求出。$k=1$ 时其余两个因子为 $\opera
 :::
 
 经标定的子午环在选中的各位置作用同一未知 Pauli 轴。三轴都可能时，要用一程确切辨认子集，闲置辅助系统的最小维数是八。任一非恒等三位 Pauli 字都是两个不同候选子集在两候选轴下的相对算子：取字中出现的轴和另一个轴，用两子集的局部隶属情形表示恒等、第一轴、第二轴或第三轴。正交性迫使探针约化态的 $63$ 个非平凡 Pauli 期望全为零，故它等于 $I_8/8$，纯探针的 Schmidt 秩为八。三个 Bell 对达到此界。无辅助系统时，对同一个固定子午环用新的 $Z$、$X$ 基乘积探针分别走一程，取两次翻转位置的并就能确定子集。[探针成本证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437426631)
+
+::: {.theorem #thm-klein64-global-hamilton-frames title="四元数因子标架的全局输运" status="written-proof" proof="pf-klein64-global-hamilton-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comments 7437770832 and 7438640053" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
+在三个位置各取 $1,i,j,k$ 且角标置换同时作用于三处的上述模型中，把三级字空间分成三个两两正交、非退化、在角点三旋下稳定的二元平面，每个平面给出一个带分次的 Hamilton 因子。无序分解恰有四种。允许所有保三旋、保交换型的线性换字，四种分解上的像是 $A_4$。沿曲面的角标输运，其中两种无序分解在每条闭路后都保持原样，且只有坐标分解中的三个因子都能逐个保持。在角标置换的符号二重覆盖上，四种分解的每个因子都能逐个保持；该覆盖在锥点也无分歧。八种符号提升给出同一标架置换。
+:::
+
+::: {.proof #pf-klein64-global-hamilton-frames}
+写 $\mathbb F_4=\mathbb F_2[\omega]$，令 $\omega x=Tx$，其中 $T$ 是三旋。交换型 $b$ 给出 Hermitian 型 $h(x,y)=b(x,Ty)+\omega b(x,y)$。其域迹为 $b$，且 $h(x,x)=b(x,Tx)$。在三个字位置组成的正交单位基中，向量的范数为非零坐标数的奇偶性。首个单位向量有 $9+27=36$ 种选法，正交补中的第二个有 $6$ 种，第三个有 $3$ 种。因此酉群阶为 $648$。每个无序标架有 $3!\,3^3=162$ 个有序单位基，故共有四个标架。[Hermitian 型及计数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437770832)
+
+记坐标标架为 $\infty$。其余单位直线各有唯一代表 $(1,\omega^a,\omega^b)$。对 $s=0,1,2$，满足 $a+b=s\pmod3$ 的三线两两正交，构成标架 $s$。固定 $\infty$ 的酉矩阵是单项矩阵。置换坐标保持总指数，对角相位的指数 $u,v,w$ 使 $s$ 增加 $u+v+w$；重新归一化首坐标只从总指数减去三的倍数。故稳定子在其余三个标架上恰给出三次循环群。酉群在四个标架上传递，置换像阶为 $12$，从而为 $A_4$；核由三个相位乘积为一的单项矩阵组成，阶为 $54$。
+
+几何输运经 $S_4\to S_3$ 同时置换三个位置的无向轴。轴三旋是公共标量，在所有直线上均平凡。轴换位是域共轭乘公共标量，交换标架 $1,2$ 并固定 $\infty,0$。在标架 $0$ 内，它固定 $(1,1,1)$ 所在直线，交换指数对为 $(1,2)$、$(2,1)$ 的两线。角标置换的符号核固定全部十二条直线，锥点子午环落在 $S_4\to S_3$ 的核中，故对应的二重覆盖可无分歧地延拓。字生成元上的符号保留各条齐次线。[全局作用与覆盖证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438640053)
+:::
