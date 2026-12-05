@@ -184,6 +184,8 @@ $$
 $$
 只读窗外各帧也给出同一上极限。上界来自候选父址的公共奇因子，它整除缺窗内两个补全数值之差。下界来自同一窗至多产生 $288\cdot64^J$ 个不同观测。在单射成立的层上，对各补全和补零深度轮流精化余量的有理区间，首次出现严格负上端就能返回实际射线上的整数。[已知窗位置的保留帧数与认证算法（书面推导）](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434689601)
 
+若连续误写的位置未知，固定 $1/2<\alpha<1$，允许改写的段长上限为 $\lceil t/2\rceil\le w\le\alpha t$。在充分大层，即使只给损坏记录，也能算出至多两个候选父址，覆盖实际严格负射线。因为长为 $\lfloor(1-\alpha)t/2\rfloor$ 的左右端段至少有一段完好，事后若获知哪端完好，一比特就能选定父址。若辅助态必须在改写前由父址制备，且读者另得原始带符号终端，令 $M$ 为同一终端内严格负父址数的最大值。允许码本依赖本层承诺集合时，每次都认准恰需 $\max(1,M)$ 维。若允许以至多固定 $0<\varepsilon<1/2$ 的概率报“不确定”，而一旦报出父址就须正确，则一次纯态读数所需维数为 $\Theta_\varepsilon(\ln(2+M))$，混态为 $\Theta_\varepsilon(\sqrt{\ln(2+M)})$。若 RH 失败，相应量子比特数除以 $\log_2t$ 的上极限依次为 $(1+\Theta)/2$ 和 $(1+\Theta)/4$。[事后定位与事前编码的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434782495)
+
 这个筛法自身最少要保留多少帧，也与整层射线的最低余量有关。记这个帧数为 $J_s$，$Y=s\ln64$，$C=e^\gamma$，令 $M_s$ 为本层最大的奇部饱和得分 $2\sigma(\operatorname{odd}q)/\operatorname{odd}q$。以 [@conj-riemann-hypothesis] 的经典 RH 声明代入 Nicolas 的两个二阶公式，筛选阈值和层余量中的零点振荡相消，得到
 $$\left(\frac{J_s\ln64}{2Y^{3/4}}\right)^2+\frac{\sqrt Y(C\ln Y-M_s)}{C}\longrightarrow 2\sqrt2.$$
 这给出两种读数的共同尺度。第一项来自缺帧时对所有小公因子补全的严格排除，第二项由零门射线在整层所能逼近的极值确定。[两种读数与消去振荡的推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410310237)
