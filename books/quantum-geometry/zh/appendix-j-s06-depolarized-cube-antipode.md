@@ -77,3 +77,28 @@ $$
 
 单副本若不能恢复全部密度矩阵，测量映射的核含某个非零无迹厄米矩阵 $H$。$I/8$ 与足够小的 $I/8+tH$ 给出同一分布，纯度却相差 $t^2\operatorname{tr}(H^2)$。所以结果单纯形至少有 $63$ 维。对 $63$ 个非恒等厄米 Pauli 字 $A_i$，取效应 $(I+\epsilon A_i)/64$ 及 $(I-\epsilon\sum_i A_i)/64$，其中 $0<\epsilon<1/63$，即可恢复全态。对任意有限 $n$，在 $I/8$ 附近取正交归一的无迹偶、奇 Pauli 方向 $A,B$。对小的正 $s,t$，态 $I/8+sA+tB$ 满足 $P=1/8+s^2+t^2$ 与 $Pw=t^2$。这两个量区分一个开方形中的每一点。二结果测量的单个独立概率连续，无法将方形内的一条圆周连续单射到实线。对 $n>2$ 只测前两份即达界。
 :::
+
+::: {.theorem #thm-klein64-parallel-word-readout title="平行字算子的两副本概率边界" status="written-proof" proof="pf-klein64-parallel-word-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437315384" request="https://github.com/the-omega-institute/trureturing-requests/issues/1613"}
+对三级四元数字，用三个无向坐标轴的置换作输运，并在每个四元数因子上采用带符号的角置换自同构。要求密度矩阵绕每一条闭路输运后保持不变。令 $E=P(1-w),F=Pw$。平行态恰好实现
+$$
+\frac18\le E\le\frac12,\qquad 0\le F\le E-\frac{\max(0,1-\sqrt{24E-3})^2}{32}.
+$$
+因此在 $w=1/2$ 时必须有 $P\ge1/3$，且可取等。例如 $|0\rangle\langle0|\otimes I_4/4$ 的纯度为 $1/4$，自旋翻转后的支撑与原支撑正交。两副本测得 $p_{\rm sym}=5/8,\ p_\Omega=0$，即排除了这种平行性。[所用输运与平行算子](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437211297)
+:::
+
+::: {.proof #pf-klein64-parallel-word-readout}
+有理平行算子代数是 $\mathbb Q(\sqrt{-2})\oplus M_3(\mathbb Q)$。在八维复表示中，首项分裂为两条由 $\Theta$ 对换的直线，后三维实重数空间张量一个二维因子。因此平行密度可写成 $a\oplus b\oplus(B\otimes I_2)$，自旋翻转给出 $b\oplus a\oplus(\bar B\otimes I_2)$。用实正交基对角化 $B$ 的实部，写成 $B=\operatorname{diag}(c_1,c_2,c_3)+iK$，其中 $c_1\ge c_2\ge c_3\ge0$，$K$ 实反对称。令 $r_0=a+b,\ r_i=2c_i$，四数之和为一。则 $E=\sum_i r_i^2/2$，$F=(a-b)^2/2+4\sum_{i<j}K_{ij}^2$。在正支撑上，$B\succeq0$ 等价于 $\sum_{i<j}K_{ij}^2/(c_i c_j)\le1$，因为三阶实反对称矩阵只有一对非零奇异值或为零；零对角元使对应行列消失。因此固定 $r$ 时，取 $b=0$ 且仅 $K_{12}=\sqrt{c_1c_2}$ 非零，即达 $F_{\max}=r_0^2/2+r_1r_2$。同时缩小 $a-b$ 与 $K$ 即得所有中间值。
+
+差额为 $E-F_{\max}=((r_1-r_2)^2+r_3^2)/2$。其余三项的平方和至少为 $(1-r_3)^2/3$，故 $r_3\ge\max(0,1-\sqrt{24E-3})/4$。$E\le1/6$ 时令 $r_0=r_1=r_2$ 可取等。$E\ge1/6$ 时取 $r_3=0,r_1=r_2=x,r_0=1-2x$，让 $x$ 遍历 $[0,1/3]$ 即得全部边界。若预先保证平行，单副本的最小结果数降为 $11$：平行厄米空间有 $1+1+9=11$ 个实维数，用上一定理的核方向论证与小扰动效应即可得到必要性与可达性。两副本仍恰需三个结果，可在两条直线的布居差与直线总布居这两个方向上作开方形检验。[完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437315384)
+:::
+
+**改变子午环的符号。** 在逐条字线的几何置换固定后，有理输运共有八种符号提升。令 $k$ 为带有锥符号的字位数，取值 $0,1,2,3$。对每个 $1/8\le E\le1/2$，可达的 $F$ 都从零连续填到下表上端；$k=0$ 由上式给出。
+
+| $k$ | $F$ 的最大值 | $w=1/2$ 时可达的纯度 |
+|---|---|---|
+| $0$ | 本定理的上界 | $[1/3,1]$ |
+| $1$ | $0$ | 无 |
+| $2$ | $r^2/6$，$r=(3\pm\sqrt{24E-3})/4$；$E\le1/6$ 取加号，否则取减号 | $1/3$ |
+| $3$ | $E\le1/4$ 时为 $(1+\sqrt{8E-1})^2/16$，其余为 $1/2-E$ | $1/2$ |
+
+$k=1$ 的标量块维数为 $2,2,4$，自旋翻转固定每块。$k=2$ 的标量块维数为 $2,3,3$，后二者对换；记它们的总权为 $r$，则 $E=(1-r)^2/2+r^2/6$，将其权重全放在一侧可得 $F=r^2/6$。$k=3$ 的密度为 $I_2\otimes(B\oplus aI_2)$。对 $B$ 的实部特征值 $c_1\ge c_2$，令 $r=2(c_1+c_2),d=2(c_1-c_2)$。于是 $4E=(1-r)^2+r^2+d^2$ 且 $4F\le r^2-d^2$。消去 $d$ 后右侧对 $r$ 为凸二次式，低段在 $d=0$ 的较大根取最大值，高段在 $r=1$ 取最大值。两种情况下都可令奇分量连续减小至零。[八种输运与固定代数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437383445) · [四条边界的取等条件](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437417499)
