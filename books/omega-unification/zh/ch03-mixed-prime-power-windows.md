@@ -509,6 +509,20 @@ $$
 控制。该界在 $M\ge4096$ 时小于上述最小差。用八分圈端点正弦值逐阶核算 $1$ 至 $4095$，从 $102$ 起所有符号均吻合。阶数 $101$ 时，$\{2,5\}\times\{0,7\}$ 上的四个差仍为正，下一阶变负。四个平局地址对每个高度都由置换固定。[有限区间证书与重放](https://github.com/the-omega-institute/trureturing-experiments/blob/b27c85642a67d63944b477e0defb9ad6c3bf6380/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-persistent-landau.md)
 :::
 
+**可以用中途控制把三次查询缩短成两次吗？** 在同一份含正负虚部的 20,000 条记录上，两条路径有相同先验概率。实验为每次查询重复使用同一个未知的四维终端通道。观察者可以存储量子态，并按早先的测量结果选择已知的中间操作。[持续脉冲的终端判别](#prop-ou-native-pulse-persistence)
+
+::: {.proposition #prop-ou-adaptive-pulse-minimum title="达到持续脉冲完全标签成功率的最少正向查询次数" status="written-proof" proof="pf-ou-adaptive-pulse-minimum" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Do two adaptive queries recover the exact persistent-pulse route advantage?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1647"}
+在上述实验中，达到 $11293/20000$ 成功率至少需要三次正向查询。三次并行查询即可达到此值。
+:::
+
+::: {.proof #pf-ou-adaptive-pulse-minimum}
+设标签 $i$ 对应门 $T_i$，两条路径在该标签的记录数之差为 $d_i$。要达到完全标签成功率，观察者必须把全部 24 个正差标签与全部 36 个负差标签区分开。把制备纯化，将中途测量的记录保存在辅助系统中。记初态为 $\sum_a |a\rangle|\psi_a\rangle$，中途等距映射把 $|b\rangle|\psi_a\rangle$ 送到 $\sum_c |c\rangle|v_{cba}\rangle$。这些记忆向量的格拉姆矩阵 $X$ 满足 $\operatorname{tr}_c X=I_b\otimes\rho$，其中 $\rho_{aa'}=\langle\psi_a|\psi_{a'}\rangle$，$\operatorname{tr}\rho=1$。
+
+按末次输出 $h$ 排行、按 $(c,b,a)$ 排列，构造矩阵 $J_i[h,cba]=(T_i)_{hc}(T_i)_{ba}$。每一对异号标签的末态必须正交，故 $\sum_h J_i[h,:]XJ_j[h,:]^\top=0$。门矩阵均为实数，可以取 $X,\rho$ 的实部。把各 $J_i$ 展为 256 维向量，正差、负差两组张成空间的维数分别为 22、34，交空间维数为 8。交空间映入两个相互正交的末态空间，所以像为零。将八个基向量各还原成四行，得到 $X$ 的核中的 32 行，秩为 28。令 $N$ 的行构成它们公共零空间的一组基，便有 $X=N^\top YN$，其中 $Y$ 为 36 阶实对称矩阵。
+
+将 864 条异号正交条件、136 条偏迹条件和迹一条件列为线性方程。$Y,\rho$ 共有 676 个实变量。有理消元得到系数秩 358、增广秩 359，故两次查询无法达到此成功率。仅用一次查询的方案也可用一个独立系统补作第二次查询。前述三次并行读出给出上界。[原文与精确整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b141ed5ba1854065279ee0cf95183c5b6b43d347/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/two-query-native-pulse.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
