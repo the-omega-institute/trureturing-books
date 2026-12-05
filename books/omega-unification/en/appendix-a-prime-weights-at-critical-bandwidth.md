@@ -786,3 +786,60 @@ For this bound use the sixth-order remainder $|x|^6/720$ for each cosine and $\c
 Set $\theta=2\gamma\log m$ for a fixed integer $m\ge2$, counting $0<\gamma\le X$ with analytic multiplicity. With the [book's verified classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis), the [explicit formula of Appendix C.1](appendix-c.md) at $x=m^8$ gives $-\Lambda(m)/(2\pi m^4)$ as the limit of the sum of $\cos4\theta$ divided by $X$. The additional height-normalized error of the four-route difference is at most $2N(X)B^2/(15X)$, which tends to zero for $B=1/\log X$. With absolute error at most $\eta$ per coherent reading, the height-normalized measurement error is at most $192\eta N(X)/(XB^4)$. For $B=1/\log X$, the sufficient condition $\eta=o((\log X)^{-5})$ makes this error vanish.
 
 `CERT` At $B=1/4$ and height 284, 128-bit ball arithmetic on the first 128 positive ordinates gives the summed scaled differences divided by 284 as $-0.02942,-0.05601,-0.00105$ for $m=2,4,6$ respectively, rounded to five decimal places. The same endpoint budget thus permits different leading angular harmonics according to the symmetry of the four-route preparation.
+
+## Can six prime references detect a shared clock? {#ou-shared-prime-clock-experiment}
+
+Fix $a>0$. Weight the signed ordinates $|\gamma|>H$ of the actual $\zeta$ zeros by $(a^2+\gamma^2)^{-1}$, counting analytic multiplicity, and normalize to obtain the Poisson high-tail law. For $p_j=2,3,5,7,11,13$, prepare bit $j$ in $(\lvert0\rangle+e^{i\Gamma_j\log p_j}\lvert1\rangle)/\sqrt2$. The shared-clock preparation uses one draw $\Gamma_j=\Gamma$ for all six bits, while the independent preparation redraws from the same law for each bit. The two preparations have equal priors. Each conditional state is a six-qubit product, so both averaged states are fully separable. Sharing refers to the random ordinate driving the reference phases.
+
+::: {.proposition #prop-ou-shared-prime-clock-readout title="Local and collective discrimination of six-prime clocks" status="written-proof" proof="pf-ou-shared-prime-clock-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436162030" request="https://github.com/the-omega-institute/trureturing-requests/issues/1603"}
+Use the preparations above and the book's classical Riemann hypothesis input [@thm-ou-ch03-imported-rh]. Set $L=\log(H/(2\pi))+1$ and $b_j=(\log p_j)/\sqrt{p_j}$. Measure Pauli $X$ on each bit. For any set $S$ of $k=2,\ldots,6$ distinct reference bits, the joint cumulant under the shared preparation is
+
+$$
+-\frac{(k-1)!}{L^k}\prod_{j\in S}b_j+O(H^{-1}),
+$$
+
+so it is strictly negative for sufficiently large $H$. Under independent redraws the joint cumulants vanish exactly. As $H\to\infty$, the optimal collective success probability $P_{\rm joint}$ and the success probability $P_X$ of local $X$ measurements with the optimal classical decision both have the expansion
+
+$$
+\frac12+\frac{C_2}{L^2}+\frac{C_4}{L^4}+\frac{C_6}{L^6}+O(H^{-1}).
+$$
+
+For $x\in\{-1,1\}^6$, write $e_k(x)=\sum_{|S|=k}\prod_{j\in S}b_jx_j$. For $k=2,4,6$, $C_k=256^{-1}\sum_x\operatorname{sign}(e_2(x))e_k(x)$. The three coefficients lie in the respective rational open intervals
+
+$$
+\begin{aligned}
+&(0.3166583167852744,\,0.3166583167852745),\\
+&(-0.0529809744523630,\,-0.0529809744523629),\\
+&(-0.0052902754098362,\,-0.0052902754098361).
+\end{aligned}
+$$
+
+The difference satisfies $0\le P_{\rm joint}-P_X=O(L^2/H^2)$.
+:::
+
+::: {.proof #pf-ou-shared-prime-clock-readout}
+Write $F_H(s)=\mathbb E\cos(s\Gamma)$ for the tail mean. With the classical RH input, use the fixed-frequency Landau tail estimate on this page at power $m=2$. Replacing $\gamma^{-2}$ by $(a^2+\gamma^2)^{-1}$ costs $O_a(H^{-3}\log H)$ in the positive tail, by the pointwise bound $a^2\gamma^{-4}$ and the zero count. Partial summation of the positive zero count with main density $\log(u/(2\pi))/(2\pi)$ gives tail mass $L/(2\pi H)+O_a(H^{-2}\log H)$. The factor $2$ from the two signs cancels upon normalization. Thus at fixed $s\ne0$ we have $F_H(s)=-\Lambda(e^{|s|})e^{-|s|/2}/L+O_{s,a}(H^{-1})$, where $\Lambda$ vanishes outside integer prime powers. [Fixed-frequency Landau tail estimate](#ou-app-prime-pair-signed-tail) · [High-tail calculation and error terms](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436040105)
+
+Given the ordinates, the $X$ outcomes are independent with means $\cos(\Gamma_j\log p_j)$. Each marginal mean is $m_j=F_H(\log p_j)=-b_j/L+O(H^{-1})$. For a shared draw, a product of cosines at two or more distinct primes expands into cosines at frequencies $s=\sum_{j\in S}\pm\log p_j$. By unique factorization, $e^{|s|}$ is neither one nor an integer prime power, so each shared product moment of this kind is $O(H^{-1})$. In the partition formula for the joint cumulant, only the partition into singletons can contribute above that error scale. Its coefficient $(-1)^{k-1}(k-1)!$ times $\prod_{j\in S}m_j$ gives the negative leading term. Independent outcomes have zero mixed cumulants.
+
+In the computational basis, let $T$ mark the bits set to $1$, at address $t_T=\log\prod_{j\in T}p_j$. The $(T,U)$ entry of the shared state $\rho$ is $F_H(t_T-t_U)/64$. Only addresses differing in a single bit $j$ contribute an off-diagonal leading term $-b_j/L$ to $64\rho$. With $X_j$ the bit flip on coordinate $j$, this gives $\rho=(I-\sum_j b_jX_j/L)/64+O(H^{-1})$. Symmetry of the signed tail gives zero sine means, so the independent state is $\sigma=2^{-6}\bigotimes_j(I+m_jX)$.
+
+Write $\delta=\rho-\sigma=D+E$ with $D=\operatorname{diag}_X\delta$ and $E$ the off-diagonal part in the product $X$ basis. This is the Walsh basis on the address cube, indexed by the sign record $x$. Expanding the product for $\sigma$ gives $\|E\|=O(H^{-1})$ in fixed dimension and
+
+$$
+D_{xx}=-\frac1{64}\sum_{k=2}^6(-1)^k e_k(x)L^{-k}+O(H^{-1}).
+$$
+
+For equal priors, the optimal classical decision chooses the preparation more likely to produce $x$. This gives $P_X=1/2+\|D\|_1/4$, where $\|\cdot\|_1$ is the trace norm. A binary collective measurement uses an effect $0\le M\le I$ to decide for the shared preparation and succeeds with probability $1/2+\operatorname{Tr}(M\delta)/2$. The positive spectral projector of $\delta$ maximizes this expression, giving $P_{\rm joint}=1/2+\|\delta\|_1/4$.
+
+The rational replay encloses the $b_j$ and enumerates all $64$ sign records, certifying $\min_x|e_2(x)|>0.0674954$ and the coefficient intervals above. For sufficiently large $H$, the sign of $D_{xx}$ is therefore $-\operatorname{sign}(e_2(x))$ and $|D|\succeq cL^{-2}I$ for some $c>0$. Pairing $x$ with $-x$ after taking absolute values cancels the odd powers and leaves $C_2,C_4,C_6$. [Source proof and full rational replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436162030)
+
+For Hermitian $A$ and positive definite $Y$, apply Hilbert–Schmidt Cauchy–Schwarz to $Y^{1/2}$ and $Y^{-1/2}|A|$, then use $2uv\le u^2+v^2$ to get $2\operatorname{Tr}|A|\le\operatorname{Tr}Y+\operatorname{Tr}(A^2Y^{-1})$. Set $A=D+E$ and $Y=|D|$. The terms linear in $E$ vanish in the trace because $E$ has zero diagonal. Hence
+
+$$
+0\le\|D+E\|_1-\|D\|_1
+\le\tfrac12\operatorname{Tr}(E^2|D|^{-1})=O(L^2/H^2).
+$$
+
+This gives the same expansion in logarithmic powers for both measurements and allows a finite-height advantage for the collective measurement.
+:::
