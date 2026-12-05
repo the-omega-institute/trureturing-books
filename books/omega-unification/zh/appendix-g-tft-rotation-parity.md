@@ -2,6 +2,8 @@
 
 `MODEL / ARGUED` [坐标轴 TFT 奇偶读出](appendix-a-ordered-mark-native-optimum.md#ou-ordered-tft-parity)把隐藏的三符号之积完整送到一个有向球面读数。本页问：改变三个已知轴与角度后，读出损失多少，何时仍保留全部奇偶信息？答案由三个叉乘算子的最大奇异值给出。下面先证明任意轴角下的一次调用最优值与精确保真条件，再在四分之一转角下把任意自适应完整调用实验精确化为四字母独立抽样，给出有限风险及局部渐近常数。全部推导在所述模型内成立，未在本书形式化。
 
+在同一加权素数上读取三个固定频率，可以制备奇偶符号源。在下文的对称假设下，两种假设使用同一符号源，第二种翻转一个固定符号。每次独立使用均匀偶校验掩码，即可制备所需的条件分布并保留乘积。增益为一的有向四分之一转读数恢复该乘积。[素数权下的三符号分布](ch15-s05-s02-prime-octant-records.md#ou-prime-three-phase-parity)
+
 ## 隐藏资源、旋转顺序与有向读数 {#ou-tft-rotation-model}
 
 固定已知单位轴 $a,b,c\in\mathbb R^3$ 及非负的 $SO(3)$ 旋转角 $\alpha,\beta,\gamma$。单位四元数槽为
@@ -34,6 +36,27 @@ q&=\sin\alpha\sin\beta\sin\gamma,\qquad K=J_aJ_bJ_c.
 $$
 
 对单位输入 $v$ 和有向单位分析轴 $m$，二值测量的均值是 $m\cdot A_aA_bA_cv-h\mu q\,m\cdot Kv$。两假设均值的距离为 $2\mu|q\,m\cdot Kv|$。把有向输出改报为无向直线，可能把相反输出认同；保留方向是读出契约的一部分。
+
+## 三路素数相位的偏移如何影响读数？ {#ou-tft-three-phase-offsets}
+
+在[固定频率的素数分布](ch15-s05-s02-prime-octant-records.md#ou-prime-three-phase-parity)中，把相位 $a_j\log p$ 改成 $a_j\log p+\phi_j$。设 $a=(a_1,a_2,a_3)$ 的整关系格由单个本原向量 $u$ 生成。若有偶数分量，则每一种偏移的乘积均值 $C_\phi$ 都为零。若各分量均为奇数，记 $\psi=u\cdot\phi$、$D=\operatorname{dist}(\psi,\pi\mathbb Z)\in[0,\pi/2]$，并令 $C_0=(-1)^{(\sum_j|u_j|-3)/2}/(2|u_1u_2u_3|)$。则
+
+$$
+C_\phi=C_0\,\operatorname{sgn}(\cos\psi)\left(1-\frac{4D^2}{\pi^2}\right).
+$$
+
+特别地，$D=\pi/2$ 时 $C_\phi=0$。每个单位对数区间的变号次数上界和端点原子权重界都与偏移无关，因此素数权到连续时间的比较对所有偏移一致成立。
+
+平移符号函数会给 $v_j$ 处的 Fourier 系数乘上 $e^{iv_j\phi_j}$。三个 Fejér 近似之积作 Haar 积分，只保留 $v=ku$。若有偶数分量，奇频率条件使各项消失。若 $u$ 全奇，则 $|k|^{-3}$ 的界允许去掉 Fejér 系数，并合并正负倍数，得到
+
+$$
+C_\phi=\frac{32C_0}{\pi^3}
+\sum_{\substack{k\ge1\\ k\text{ 为奇数}}}\frac{(-1)^{(k-1)/2}\cos(k\psi)}{k^3}.
+$$
+
+将 $[-\pi/2,\pi/2]$ 上的 $Q(\psi)=1-4\psi^2/\pi^2$ 按 $Q(\psi+\pi)=-Q(\psi)$ 延拓。各接点的函数值和一阶导数相接，因此分布导数满足 $Q''=-(8/\pi^2)\operatorname{sgn}\cos\psi$。分部积分两次并代入余弦符号的系数，得 $Q$ 的奇数余弦系数为 $32(-1)^{(k-1)/2}/(\pi^3 k^3)$。常数项和偶数项为零。系数绝对可和，故逐点得到 Fourier 恒等式，包括各接点。
+
+若全奇向量生成整关系格，则任意两个频率的比均无理，因为有理比会产生含零分量的整关系。因此偏移后，极限分布的各符号对仍均匀。符号词 $x$ 的联合概率为 $(1+C_\phi x_1x_2x_3)/8$。在上面的对称 TFT 检验中，第二种假设翻转一个登记符号，使用增益为一的标定读出。极限最优成功率为 $(1+|C_\phi|)/2$。对 $(1,\sqrt2,1+\sqrt2)$ 且 $|\psi|\le\pi/2$，该值恰为 $3/4-\psi^2/\pi^2$。
 
 ## 三个叉乘的奇异值 {#ou-tft-rotation-singular-values}
 
