@@ -450,6 +450,24 @@ $$
 整个 $V_0$ 属于负空间。对每个 $|k,k\rangle$，$G|k,k\rangle$ 在其他每个陪集上的投影至多沿一条坐标轴，因为固定 $k$ 后各 $j\ne k$ 的 $|k,j\rangle$ 属于不同的平移。$V_2$ 的负空间是一条满支撑直线，$V_8$ 的负空间与一条满支撑直线正交，$V_{10}$ 全正，三者的负空间都不含坐标轴。因此这些投影全为零，$\rho$ 的全部非对角元随之为零。此论证也适用于奇异的候选 $\rho$，从而确定最优态及其施密特秩。[完整复密度矩阵的证明与四块谱证书](https://github.com/the-omega-institute/trureturing-experiments/blob/60b01ce9e200144f1666692c93de79a303dde8de/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/stabilizer-signal-uniqueness.md)
 :::
 
+**隐藏脉冲由素数钟选出时，终点能否辨别两条路线？** 对 $VU=W$ 的正交拼接，把同一脉冲置于直接路线 $WP$ 或分步路线 $VPU$。两条路线的地址乘积相同，在共同零点处积累相同的素数相位。用同一个带符号纵坐标 $\gamma$ 的底数 $2,3$ 时钟选择双侧脉冲的左右旋子，地址保持隐藏。撤去终点共同作用 $W$ 后，两个作用分别是 $P$ 和 $U^\dagger PU$。[均匀隐藏脉冲](appendix-g-prototile-reference-clocks.md#prop-ou-native-pulse-tags)
+
+::: {.proposition #prop-ou-native-prime-clock-click title="共同零点选择的脉冲留下可见的终点概率差" status="written-proof" proof="pf-ou-native-prime-clock-click" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Can a zeta-clock pulse distinguish the native splice when its label is hidden?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1646"}
+制备四维信号与四维参照的归一化最大纠缠态。在双侧算子基的一个因子上投影到 $(e_1+e_2)/\sqrt 2$，另一因子取恒等算子。记所测一侧的直接点击率减去分步点击率为 $\Delta_p$。对 Odlyzko 的零点表 zeros1 中前一万个正纵坐标及其负值等权取样。以 $\lfloor8\gamma\log(p)/(2\pi)\rfloor\bmod 8$ 选取按字典序排列、负号在前的符号三元组。底数 $2$ 的两率依次为 $4571/20000$、$5337/20000$，相差 $-383/10000$。底数 $3$ 的两率为 $4427/20000$、$67/250$，相差 $-933/20000$。
+
+高度实验用阶数 $M$ 的费耶尔和光滑化八个分箱示性函数并抽取脉冲。以 $N(H)$ 表示按重数计入 $0<\gamma\le H$ 的正纵坐标数，各与其负值配对。对 $p\in\{2,3\}$ 有
+$$
+\lim_{M\to\infty}\lim_{H\to\infty}\frac{N(H)}H\Delta_p(H,M)
+=-\frac{\log p}{2\pi^2}\left(\arctan(p^{-1/2})+\arctan(p^{-1})\right)<0 .
+$$
+:::
+
+::: {.proof #pf-ou-native-prime-clock-click}
+在四元数基 $(e_0,e_1,e_2,e_3)=(1,i,j,k)$ 上，十六个算子 $q\mapsto e_iq\bar e_j$ 的归一化贝尔输出正交。若左右单位旋子为 $s,t$，则输出的坐标是 $s_i t_j$。另一侧的模方和为一。写所读旋子为 $(1,x,y,z)/2$，直接点击率为 $(x+y)^2/8=(1+xy)/4$。共轭后的符号依次为 $(-y,z,-x)$，分步点击率为 $(1-yz)/4$，故 $\Delta_p=(\mathbb E[xy]+\mathbb E[yz])/4$。反射非边界纵坐标会同时翻转三个符号并保留两个乘积。表中每个正记录用半径 $3\cdot10^{-9}$ 的区间包围，验证分箱后求和即得有限概率。
+
+按本章的位序，$xy,yz$ 是均值为零的掩码 $3,6$。固定 $M$ 时，对有限傅里叶和的非零谐波逐项使用固定底数兰道定理，再令 $M\to\infty$。置 $r=p^{-1/2}$，两个掩码的泊松平均分别为 $4\arctan(r)/\pi$ 与 $4\arctan(r^2)/\pi$。乘上兰道因子 $-\log p/(2\pi)$ 与投影因子 $1/4$ 即得极限。该观测读取干预后的终点分布。比较沿路固有时还须给出时钟。[已形式化的固定底数兰道定理](appendix-c.md#thm-ou-fixed-base-landau-cutoff) · [两只钟的推导和区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4fe6ee0ee81a514387ae27d05a86f431112aa076/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-prime-clock-click.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
