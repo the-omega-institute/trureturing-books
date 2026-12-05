@@ -179,6 +179,8 @@
 
    每项 $\operatorname{Tr}(M_aW_a)\le 1$，因为 $M_a\le I_8$。在沃尔什基底测量即取等号。若 $\eta>0$，任何只接收捏合态且能精确复原八个输入的量子信道都会使辨识成功率变为 $1$，违反此界。到 $\eta=1$ 时，八个正交输入都给出 $I_8/8$，单次恢复标签的成功率降到 $1/8$。任何只作用于这个输出的后续变换都会接收同一个态。另一方面，可以用随机对角符号翻转实现同一捏合信道，无翻转的概率为 $1-7\eta/8$，其余七种沃尔什符号翻转各占 $\eta/8$。每种翻转平方为恒等，只要保留分支标签，就能对任意输入逐次复原。对视界模型，待检验的是动力学能否让辐射保留足以恢复未知量子态及其参考系纠缠的记录或关联，见 [@prob-appendix-d-time-horizon]。 [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/57a0888f30795ecf93d799a4d9b0f6d21b27a7d9/experiments/quantum-geometry/replay/world_operator_horizon.py)。
 
+   若制备装置固定一个未知的沃尔什标签并反复独立制备，最优判别是逐份读出沃尔什标签，再选出现次数最多的标签。剩余相干 $\delta=1-\eta$ 趋于零时，把误判率压到任意固定的 $0<e<7/8$ 所需的副本数按 $\delta^{-2}$ 增长。完全捏合时，任意份数的最优标签判别率仍为 $1/8$。这一重复制备模型给出的是标签辨识的样本代价。 [有限副本计数与误差界](https://github.com/the-omega-institute/trureturing-experiments/tree/1ab3c6ca5547db250f6724bfb89b92f6b9dbb4c5/experiments/quantum-geometry/world-operator-walsh-copies)。
+
    若观测者只得到一个由翻转标签生成的经典记录，且记录至多取 $m$ 个值，$1\le m\le8$，则这个有限信道对系统与参考系的最优纠缠保真度为 $1-(8-m)\eta/8$。沃尔什翻转在迹内积下彼此正交，所以对每个记录，任何量子恢复的保真度贡献都受该记录与最可能翻转的联合概率所限。施行这个最可能的翻转便达到上界。完全捏合时，保真度为 $m/8$。在这一记录模型里，精确恢复需要八个可区分的记录值。 [记录预算与有理数复算](https://github.com/the-omega-institute/trureturing-experiments/tree/5b6cb9b2532a4bbd145a15a817c115fb143801d0/experiments/quantum-geometry/world-operator-phase-record)。
 
 下表汇总五大量子引力百年死结的传统连续统症结与 `RFOG` 世界算符候选机制：
