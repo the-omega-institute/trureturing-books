@@ -6,7 +6,7 @@
 
 把 $m$ 个整数列 $u_j$ 并成矩阵 $U$。若每列的平方长度都是 $n>0$，各方向接收相同的平方投影总量就意味着 $UU^{\mathsf T}=(mn/3)I_3$。于是三个行向量两两正交且等长。例如四面体的四列 $(\pm1,\pm1,\pm1)$ 取符号乘积为正的四种选择，二阶矩正好是 $4I_3$。加到七列时，障碍已能在模八的行平方和中看见。
 
-::: {.theorem #thm-ternary-integer-frame-cardinalities title="三维标准整数紧标架的槽数" status="written-proof" proof="pf-ternary-integer-frame-cardinalities" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7426221522" request="https://github.com/the-omega-institute/trureturing-requests/issues/1499"}
+::: {.theorem #thm-ternary-integer-frame-cardinalities title="三维标准整数紧标架的槽数" lean="D5/S3/QuantumBounds/Designs/TernaryIntegralFrameLengths.result"}
 对 $m\ge3$，标准欧氏三维空间存在 $m$ 个等长非零整数列组成的紧标架，当且仅当 $m\notin\{5,7,10,13\}$。允许重复列。
 :::
 

@@ -477,3 +477,64 @@ $$
 #### 同一计数一致覆盖有限折叠 {#ou-native-waypoint-original-finite-folding}
 
 当 $h\ge h_->0$、$\ell/\varepsilon\le c_0h^{-2}$，且 $c_0$ 依 $h_-$ 取充分小时，原有十一次读数给出一致的界。取充分大的 $D$，使 $X_0=Dh^2$ 具有充分大的固定下界。每个互异的缩放基线钟 $b_i^0$ 都有一致的正下界和上界。在 $[X_0,2X_0]$ 内，每条基线满足 $\operatorname{dist}(Xb_i^0,\pi\mathbb Z)<3d$ 的集合长度至多为 $(6d/\pi)X_0+O(d)$，由 $O(X_0+1)$ 个区间组成。固定充分小的 $d$ 后，联合可用集合占频带长度的固定正比例，区间数为一致的 $O(X_0)$。在零点纵坐标单位下记 $T=X_0/(\kappa\varepsilon^2)$。可用集合的零点计数主项至少为 $cT\log T$，各区间余项合计 $O(X_0\log T)$，相对大小一致为 $O(\varepsilon^2)$。由泊松权重，可用概率至少为 $c'\log T/T$。固定充分大的 $K$ 后，$KX_0$ 以上的尾部概率小于该下界的一半。相位偏移界 $KX_0(\ell/\varepsilon)\le KDc_0$ 与已知门槛间隔仍适用，沿用同一组十一次读数拟合并投票即可。利用 $|\cos y-\cos y'|\le |y-y'|$ 的中点遮蔽给出匹配的 $\Theta(T/\log T)$ 量级。在 $h$ 的固定正有界区间内，这也等于 $\Theta(H/\log H)$。这一有限折叠读法仅用原生参考钟。
+
+### 用乾门钟的整数倍读取素数幂跳跃 {#ou-native-qian-prime-grid}
+
+沿用终端资料精确相同的路径对。乾门通过的历史记为 $G=1$，停机的历史记为 $G=0$。以固定正增益定义 $a=\kappa c_\varepsilon$，并选取固定素数幂 $m$，记 $u=\log m$。一次试验全程共用一个宽度为 $1/2$ 的带符号泊松零点纵坐标。同一相干参考在延迟 $u$ 的余弦与门控后延迟 $aG$ 的余弦给出统计量 $2\cos(\gamma u)(\cos(\gamma aG)-1)$。由余弦加法公式，通过时该统计量等于以 $u$ 为中心的三点对称差分，拒绝时逐次为零。若参考通道只使用一次乾门重叠，则需用增益 $u/c_\varepsilon\sim u/(3\varepsilon^2)$。
+
+整数延迟格可使用共同的固定增益。另行制备参考通道，沿实际短乾门弧来回行走。两个方向的正重叠钟同为 $c_\varepsilon$。每条参考弧重置法向参考并保留累积相位，走过 $j$ 条弧的参考延迟便为 $ja$。参考通道允许在端点反向，被测历史则按右角门控准许继续一次或停机。记 $j=\lfloor u/a\rfloor$、$v=ja$、$\theta=u/a-j$。共用同一零点纵坐标，读取延迟 $v$、$v+a$ 的参考余弦与延迟 $aG$ 的门控余弦，得到
+$$
+ Y=2[\cos(\gamma v)+\cos(\gamma(v+a))][\cos(\gamma aG)-1].
+$$
+每次试验共三次读数，参考走过至多 $j+1$ 条弧，其中 $j\asymp\varepsilon^{-2}$。两次参考读数取自同一次制备的相邻时刻。 [实际路径的加法钟](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-rh-phase)
+
+通过时，$Y=D_j+D_{j+1}$，其中 $D_k$ 是以 $ka$ 为中心、间距为 $a$ 的 $(1,-2,1)$ 余弦差分。展开后，四个相邻节点 $(v-a,v,v+a,v+2a)$ 上的系数为 $(1,-1,-1,1)$。显式公式给出 $u$ 处导数跳跃 $J_m=\Lambda(m)/(2Z\sqrt m)$。在 $u$ 两侧作泰勒展开，得到一个仿射项、$J_m(s-u)_+$ 与余项 $O((s-u)^2)$。因此 $\mathbb E D_j=J_ma(1-\theta)+O(a^2)$，$\mathbb E D_{j+1}=J_ma\theta+O(a^2)$，对 $\theta$ 一致成立。故 $\mathbb E Y=J_ma+O(a^2)$，不论素数幂落在格间何处。停机时每次试验均有 $Y=0$。 [显式公式与导数跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+取四个节点上和为零的任意固定系数 $d_i$，记单位指标格上的累积阶梯函数为 $W(t)=\sum_{i\le t}d_i$。相应余弦线性组合的方差为
+$$
+ \frac{a\log(1/a)}{4Z}\int W(t)^2\,dt+O(a).
+$$
+余弦积化和差后，一半来自差延迟 $a|i-k|$，另一半来自两个节点的延迟和。延迟和在 $2u$ 的 $O(a)$ 邻域内，而相位均值在此局部 Lipschitz。系数和为零，消去两部分的常数项。$F$ 在零处的尖点给出差延迟部分的系数 $-\sum_{i,k}d_id_k|i-k|/(8Z)$。代入 $|i-k|=\int(\mathbf1_{i\le t}-\mathbf1_{k\le t})^2dt$ 再用 $\sum_i d_i=0$，便得上述积分。统计量均值的平方为 $O(a^2)$。对于 $(1,-1,-1,1)$，$W$ 在三个相邻区间上的值分别为 $1,0,-1$。因此通过时
+$$
+ \operatorname{Var}(Y)=\frac{a\log(1/a)}{2Z}+O(a).
+$$
+当 $n\sim s\log(1/a)/a$ 且 $s>0$ 时，变量一致有界且 $n\operatorname{Var}(Y)\to\infty$，故 $\overline Y/a\Rightarrow\mathcal N(J_m,1/(2Zs))$。方差界也给出，在固定置信度下以固定相对精度估计均值，只需 $O(\log(1/a)/a)$ 次独立试验。
+
+若已校准格间位置 $\theta$，可在四节点上消去常数项和仿射项的差分中进一步降低首阶方差。两个相邻的中心差分张成此空间。它们的累积向量为 $(1,-1,0)$ 与 $(0,1,-1)$，故首阶协方差为 $a\log(1/a)/(4Z)$ 乘以对角元为 $2$、非对角元为 $-1$ 的矩阵。对固定单位跳跃响应最小化该正定二次型，得到 $(D_j,D_{j+1})$ 的权重 $(2-\theta,1+\theta)/[2(1-\theta+\theta^2)]$，首阶方差系数为 $3/[8Z(1-\theta+\theta^2)]$。将两个参考余弦由直接相加改为加权相加，即可以原有三次读数实现。等权相加只需定位整数格，即可保留完整跳跃。
+
+若两个参考读数的加性误差绝对值各至多为 $\alpha$，门控余弦的误差至多为 $\beta$，则无权统计量的均值偏差绝对值至多为
+$$
+ 2\beta\,\mathbb E|\cos(\gamma v)+\cos(\gamma(v+a))|
+ +4\alpha[1-F(aG)]+4\alpha\beta.
+$$
+展开乘积即可得到该界，允许误差依赖零点纵坐标。参考误差乘上门控余弦的亏量，而拒绝时的门控余弦误差也以一阶进入。取足够小的固定倍数，使 $\alpha$ 为 $1/\log(1/a)$ 量级、$\beta$ 为 $a$ 量级，再对理想统计量用方差界、对理想门控余弦亏量的平均用马尔可夫不等式，可在固定置信度下保持固定的相对精度。这里每次试验共用带符号零点纵坐标，并独立制备相干参考通道。
+
+#### 整数格读数的锐截断高度响应 {#ou-native-qian-prime-grid-finite-height}
+
+把取样限制在闭合右端的范围 $0<|\gamma|\le H$。保留所有解析重数，并记截断前的保留质量为 $q_H=\Pr(|\gamma|\le H)$。当 $a\downarrow0$ 且 $aH\to h\in(0,\infty)$ 时，通过路径的均值与方差对格间位置 $\theta$ 一致满足
+$$
+ \frac{\mathbb E_H Y}{a}=J_m C_h(\theta)+o(1),\qquad
+ \frac{\operatorname{Var}_H(Y)}{a\log(1/a)}=V_h+o(1),
+$$
+其中
+$$
+ C_h(\theta)=\frac{2}{\pi}\int_0^h
+ \frac{[\cos(y/2)-\cos(3y/2)]\cos((1/2-\theta)y)}{y^2}\,dy,
+ \qquad
+ V_h=\frac{1}{\pi Z}\int_0^h\frac{[\cos(y/2)-\cos(3y/2)]^2}{y^2}\,dy .
+$$
+拒绝路径在每个 $H$ 下的均值与方差均为零。对每个 $h>0$、$0\le\theta\le1$，均值响应 $C_h(\theta)$ 严格为正。它在 $h\to\infty$ 时一致趋于 $1$，在 $h\downarrow0$ 时为 $2h/\pi+O(h^3)$。方差响应与格间位置无关。
+
+令 $f_\theta(y)=2[\cos(3y/2)-\cos(y/2)]e^{i(1/2-\theta)y}$。通过路径的统计量为 $\Re[e^{iu\gamma}f_\theta(a\gamma)]$，对 $\gamma$ 是偶函数。因此在未除以 $q_H$ 的截断期望中，正纵坐标使用权重 $1/[Z(\gamma^2+1/4)]$。在单个固定频率 $x=m$ 处使用锐截断 Landau 估计和临界线输入，得到
+$$
+ \sum_{0<\gamma\le t}e^{iu\gamma}=-\frac{\Lambda(m)}{2\pi\sqrt m}\,t+O_m(\log^2(2+t)).
+$$
+求和重数与读数的截断一致。写 $f_\theta(y)=y^2 g_\theta(y)$，其中 $g_\theta,g'_\theta$ 在任一固定紧区间上一致有界。用权重 $f_\theta(at)/(t^2+1/4)=a^2g_\theta(at)t^2/(t^2+1/4)$ 分部求和。当 $aH$ 有界时，边界误差为 $O_m(a^2\log^2(2+H))$。积分中，权重导数由 $a^3+a^2t/(t^2+1/4)^2$ 的固定倍数控制，给出同阶误差。在主项中把 $t^2/(t^2+1/4)$ 换成 $1$ 只损失 $O(a^2)$，因为二者之差在正半轴可积。取实部，除以 $Zq_H$，再置 $y=at$，便得主项 $J_m a C_{aH}(\theta)/q_H$。这里 $q_H\to1$。 [右端包含在内的 Landau 和](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+对二阶矩用 $(\Re z)^2=|z|^2/2+\Re(z^2)/2$。第二项以 $m^2$ 和 $f_\theta^2$ 作相同的 Landau 分部求和，贡献一致为 $O(a)$。第一项使用 $y=a\gamma$ 处的正纵坐标泊松测度。除以 $a\log(1/a)$ 后，由 Riemann–von Mangoldt 公式和分部求和，该测度在 $(0,\infty)$ 内的紧频带上收敛到 $dy/(2\pi Z y^2)$。在这一归一化下，$y\le b$ 的贡献随 $b\downarrow0$ 一致趋零。因为 $|f_\theta(y)|^2\le C y^4$，而 $0<\gamma\le b/a$ 的 $\gamma^2$ 之和为 $O((b/a)^3\log(2+b/a))$。极限测度在 $h$ 无原子，故随 $aH$ 移动的截断得到上式积分。均值为 $O(a)$，其平方在该尺度消失。 [实际重叠相位的泊松尺度](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-rh-phase)
+
+为证明正性，置 $P_h(x)=\pi^{-1}\int_0^h(1-\cos(xy))y^{-2}\,dy$。则 $C_h(\theta)$ 恰为 $P_h(1+\theta)-P_h(\theta)+P_h(2-\theta)-P_h(1-\theta)$。对 $x>0$，有 $P_h'(x)=\pi^{-1}\int_0^{hx}(\sin t)/t\,dt>0$。该积分在 $(0,\pi]$ 上为正。超过 $\pi$ 后，连续整半周期积分的绝对值严格递减，负半周期内的最小部分积分在右端取得。故两组差值均为正。又 $P_h(x)$ 以一致误差 $O(1/h)$ 趋于 $|x|/2$，给出全高度极限。在零处展开被积函数则得到小 $h$ 系数。
+
+当 $aH$ 位于正的紧区间内，保留实际截断高度的均值误差可改为 $O_m(a^2\log(1/a))$，方差减去 $a\log(1/a)V_{aH}$ 后的误差为 $O_m(a)$。在高度 $[T,T+1]$ 和实部 $[-1/4,2]$ 内，对 $|m^s\zeta'(s)/\zeta(s)|$ 的水平积分取平均。临界线右侧的局部分式展开在固定宽度的纵坐标带内只有 $O(\log T)$ 总重数，余项也是 $O(\log T)$。每个局部极点在这两个实变量上的积分有固定界，因为 $|s-\rho|^{-1}$ 局部可积。函数方程给出左半部分的同阶估计。取平均所得的高度，在右竖边用 Dirichlet 级数得到主项 $\Lambda(m)T$。左竖边的反射级数只含非零频率 $\log(mn)$，伽马因子的对数导数为 $-\log(t/(2\pi))+O(1/t)$。乘以 $m^{it}$ 再分部积分，左边给出 $O_m(\log T)$。由 $-\zeta'/\zeta$ 的留数符号得到 Landau 和中的负素数项。回到包含右端的原截断只涉及 $O(\log T)$ 个带重数的纵坐标，故改进的余项对每个 $T$ 成立，也适用于前述分部求和。舍去的泊松质量是 $O(\log H/H)$，在该精度下可吸收 $q_H^{-1}-1$。 [局部分式展开界](https://github.com/the-omega-institute/trureturing/blob/289b46ff4159c949e14afa21826daae575084693/D5/S3/Weil/ZetaExplicit/Landau.lean#L521)
+
+为得到更细的方差误差，对 $|f_\theta(at)|^2/(t^2+1/4)$ 直接应用 Riemann–von Mangoldt 公式并分部求和。零点计数余项贡献 $O(a^2\log(1/a))$。零点计数主项的导数在换元后给出 $\log(1/a)+\log(y/(2\pi))$。第二项只贡献 $O(a)$，因为零处 $f_\theta(y)=O(y^2)$。$m^2$ 对应的部分已有 $O_m(a)$ 界。于是保留实际高度 $aH$ 时，方差误差对 $\theta$ 一致成立。

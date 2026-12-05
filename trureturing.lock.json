@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "56a8af8b84137707267625aab75e09df0e84af54",
-  "pinned_at": "2026-12-05T01:47:15Z",
+  "pinned_at": "2026-12-05T02:08:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -33211,6 +33211,19 @@
       "statement_id": "sha256:a2d45f27069aab5859662a990253e1e8f4a44aec98179298418b7b74be2bd495",
       "line": 68,
       "signature": "theorem mixed_state_robertson_uncertainty (rho : DensityState d) (A B : Matrix d d ℂ) (hA : A.IsHermitian) (hB : B.IsHermitian) : let rhoMatrix : Matrix d d ℂ"
+    },
+    "D5/S3/QuantumBounds/Designs/TernaryIntegralFrameLengths.result": {
+      "module": "D5/S3/QuantumBounds/Designs/TernaryIntegralFrameLengths",
+      "name": "D5.S3.QuantumBounds.Designs.TernaryIntegralFrameLengths.result",
+      "kind": "theorem",
+      "statement_id": "sha256:1578904958bbda38f619d5d78268fce5f429b5a679843566634600182858f31b",
+      "line": 340,
+      "signature": "theorem result {m : ℕ} (hm : 3 ≤ m) : (∃ (n : ℕ) (U : Matrix (Fin 3) (Fin m) ℤ), 0 < n ∧ (∀ j, ∑ i, U i j ^ 2 = (n : ℤ)) ∧ (3 : ℤ) • (U * U.transpose) = ((m : ℤ) * (n : ℤ)) • (1 : Matrix (Fin 3) (Fin 3) ℤ)) ↔ m≠5 ∧ m≠7 ∧ m≠10 ∧ m≠13",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumBounds/FubiniStudyRecordTime.fsAngle": {
       "module": "D5/S3/QuantumBounds/FubiniStudyRecordTime",
