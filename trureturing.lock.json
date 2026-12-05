@@ -18009,6 +18009,14 @@
         "propext"
       ]
     },
+    "D5/S3/Observer/Tomography/ToeplitzFlatFloorMultiplicity.toeplitz_flat_floor_multiplicity": {
+      "module": "D5/S3/Observer/Tomography/ToeplitzFlatFloorMultiplicity",
+      "name": "D5.S3.Observer.Tomography.ToeplitzFlatFloorMultiplicity.toeplitz_flat_floor_multiplicity",
+      "kind": "theorem",
+      "statement_id": "sha256:c06698143f1ff99c8fbb6e2730adf89a3e82930a04bb48569eb2c01295ad5637",
+      "line": 37,
+      "signature": "theorem toeplitz_flat_floor_multiplicity (N M : Nat) (omega : Real) (contact : Fin M -> unitary Complex) (weight : Fin M -> {q : Real // 0 < q}) (contacts_lt : M < N + 1) : let analysis : Matrix (Fin M) (Fin (N + 1)) Complex"
+    },
     "D5/S3/Observer/WindowRegister.clockMatrix": {
       "module": "D5/S3/Observer/WindowRegister",
       "name": "D5.S3.Observer.WindowRegister.clockMatrix",

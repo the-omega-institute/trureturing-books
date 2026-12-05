@@ -103,6 +103,26 @@ $$
 
 复算时，用前 10142 个正高度的 $3\cdot10^{-9}$ 区间计算 $F$ 的相应余弦分子，逐项加入前节的遗漏质量界。对每一行直接计算 $a_q=(4+12g-8f-8f^2)/27$、$b_q=(4+4g-8f^2)/27$ 和 $a_q-b_q=8(g-f)/27$，再做行列式及 $K$ 的区间运算。若只用此零表重新归一来标定 $(2,121)$ 的模板，其逆放大倍数小于 $9.765$。比较归一前缀和完整谱的六个纯返回率区间，各项误差小于 $0.00331$；非负混合的每个返回率因而也满足同一界。用这个前缀反演完整谱数据时，各权重误差至多为 $9.765(\delta+0.00331)$。前项来自返回率测量，后项是采用有限校准表的确定性预算。[零点表及全谱尾界](#mirror-quarter-native-zero-clock-three-returns)
 
+<a id="ou-klein64-spectral-visibility"></a>
+
+**对比度也未知时，要读多少个谐波才能辨认路径符号？** `MODEL` 在正整数增益上读取 [Klein64 参考位](#ou-klein64-shared-phase-recovery)。先取单一相位，让满对比度的正路径取 $\theta=\pi/4$，负路径取 $\theta=3\pi/4$。前三个均值同为 $(1/\sqrt2,0,-1/\sqrt2)$，第四个均值分别为 $-1$ 与 $+1$。一般地，记带符号可见度为 $u=s(1-\eta)\in[-1,1]$，其中 $s$ 为输运符号，$\eta$ 为相干损失比例。设各增益使用同一组至多 $m\ge1$ 个相位与同一组正权 $w_\ell$，权重之和为一。第 $k$ 个均值为 $y_k=u\sum_\ell w_\ell\cos(k\theta_\ell)$。零增益能直接读出 $u$，这里仅使用正增益。
+
+::: {.lemma #lem-ou-visibility-flat-floor title="接触点格拉姆矩阵的谱底重数" lean="D5/S3/Observer/Tomography/ToeplitzFlatFloorMultiplicity.toeplitz_flat_floor_multiplicity"}
+取 $M<N+1$ 个单位复接触点 $z_r$、正权 $a_r$ 和实数 $\omega$。以 $0\le j,k\le N$ 编号，元素为 $\omega\delta_{jk}+\sum_r a_r z_r^j\overline{z_r^k}$ 的矩阵等于 $\omega I$ 加上分析矩阵（元素为 $\sqrt{a_r}\,\overline{z_r^j}$）的伴随与自身的乘积。它的最小谱值为 $\omega$，对应特征空间的维数至少为 $N+1-M$。
+:::
+
+::: {.proposition #prop-ou-klein64-spectral-visibility title="由连续谐波恢复带符号可见度" status="written-proof" proof="pf-ou-klein64-spectral-visibility" source="Issue #6142, comment 7433931778" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1573"}
+将对称矩阵 $A$ 的行列从 $0$ 编到 $4m$，令对角元为零，非对角元为 $y_{|i-j|}$。则 $u=-\operatorname{median}\lambda(A)$。若各均值的绝对误差至多为 $\epsilon\ge0$，所有估计方法中最小的最坏绝对误差为 $\min(4m\epsilon,1)$。只给前 $4m-1$ 个正增益时，正负两种单位可见度能产生完全相同的无噪声读数。
+:::
+
+::: {.proof #pf-ou-klein64-spectral-visibility}
+写 $G_{ij}=\sum_\ell w_\ell\cos((i-j)\theta_\ell)$。由余弦差角公式，每个相位贡献两个外积，分别由分量为 $\cos(j\theta_\ell)$ 与 $\sin(j\theta_\ell)$ 的向量给出。因此 $G$ 的秩至多为 $2m$，对角元全为一。由 $A=u(G-I)$，它的 $4m+1$ 个特征值中至少有 $2m+1$ 个等于 $-u$，对 $u=0$ 亦然。加入噪声后，扰动矩阵每行元素的绝对值之和至多为 $4m\epsilon$，其谱范数和中间特征值的位移均受此数控制。若 $4m\epsilon<1$，将恢复值截到 $[-1,1]$ 内。否则直接估计为零。
+
+为证明误差界可达，将除一以外的 $(4m+1)$ 次单位根分为两组，每组 $m$ 对共轭根，在本组内每对权重为 $1/m$。对所有 $1\le k\le4m$，两组根的 $k$ 次幂总和为 $-1$。每对根只取一次余弦，所以第一组取可见度 $+h$、第二组取 $-h$ 时，前者减后者的每个读数都等于 $-h/(2m)$。取 $h=\min(4m\epsilon,1)$，两组读数的中点与两者均相容，任何估计在其中一组上的绝对误差至少为 $h$。考察无噪声情形时，改用 $z^{4m}=-1$ 的全部 $4m$ 个根，依旧分组。对 $1\le k<4m$，它们的幂和为零，故两种相反符号给出相同的读数。
+:::
+
+`ARGUED` 若已知 $|u|\ge v_0>0$ 且 $v_0\le1$，保证辨清符号的精确条件为 $\epsilon<v_0/(4m)$。取等号时，令 $h=v_0$ 即得上述中点歧义。在本书引入的经典 RH 下，固定 $t\ne0$，由兰道公式，到高度 $H$ 为止，正零点纵坐标的每个固定非零谐波之和为 $O_{k,t}(H)$。零点数的量级为 $\Theta(H\log H)$，因此韦尔判据给出相位 $\gamma t$ 模 $2\pi$ 的稠密性。若实验允许从这些相位中选取原子并指定权重，即可任意逼近上述极端配置。对权重已定的无穷[零点谱格拉姆矩阵](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram)，还须控制秩或谱尾。此处测得输运相对于参考位的符号。要比较两条路径的固有时，还需独立的时钟读数。 [@thm-ou-ch03-imported-rh]
+
 <a id="mirror-native-bridge-signed-revival"></a>
 
 **任意多次分支读数都相同，两种传播还能在终点分开吗？** `MODEL` 在[24 个有符号测站](#mirror-quarter-native-bridge-observation)上比较两个作用。一个是双侧门 $Vx=\bar Hx\bar H$，满足 $V^3=I$。另一个是左乘 $Sx=Hx$，满足 $S^3=P$，其中 $P|x\rangle=|-x\rangle$ 对换对跖点。两者都将分支前移一位。对 $Z=V,S$ 分别取哈密顿量 $aA+b(Z+Z^{-1})$。初态位于一个给定分支，每次投影只读分支。
