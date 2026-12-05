@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9ced0e086c63a0012c6c30446d6e7a2e9f2464f9",
-  "pinned_at": "2026-12-05T00:03:07Z",
+  "commit": "547028d49e7aa1885058fcb8d42286a2632d538f",
+  "pinned_at": "2026-12-05T00:36:59Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2294,27 +2294,17 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.higher_gap_recurrence",
       "kind": "theorem",
-      "statement_id": "sha256:78f333b06cffa016ef7b1046e44083eb0b88d972397055a3c4513ce46e864f96",
+      "statement_id": "sha256:c5cdf8c1a049317ff986f433ab5d517ab789310d630760f9d2e7e8321fda5e95",
       "line": 789,
-      "signature": "theorem higher_gap_recurrence (m : ℕ) : let J",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem higher_gap_recurrence (m : ℕ) : let J"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.quartic_quintic_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanHigherGapCorrections.quartic_quintic_correction",
       "kind": "theorem",
-      "statement_id": "sha256:78f333b06cffa016ef7b1046e44083eb0b88d972397055a3c4513ce46e864f96",
+      "statement_id": "sha256:c5cdf8c1a049317ff986f433ab5d517ab789310d630760f9d2e7e8321fda5e95",
       "line": 811,
-      "signature": "theorem quartic_quintic_correction (m : ℕ) : let J",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem quartic_quintic_correction (m : ℕ) : let J"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection.moving_depth_integral_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingDepthResolventCorrection",
@@ -33107,6 +33097,19 @@
       "line": 68,
       "signature": "theorem mixed_state_robertson_uncertainty (rho : DensityState d) (A B : Matrix d d ℂ) (hA : A.IsHermitian) (hB : B.IsHermitian) : let rhoMatrix : Matrix d d ℂ"
     },
+    "D5/S3/QuantumBounds/Designs/TernaryIntegralFrameLengths.result": {
+      "module": "D5/S3/QuantumBounds/Designs/TernaryIntegralFrameLengths",
+      "name": "D5.S3.QuantumBounds.Designs.TernaryIntegralFrameLengths.result",
+      "kind": "theorem",
+      "statement_id": "sha256:1578904958bbda38f619d5d78268fce5f429b5a679843566634600182858f31b",
+      "line": 340,
+      "signature": "theorem result {m : ℕ} (hm : 3 ≤ m) : (∃ (n : ℕ) (U : Matrix (Fin 3) (Fin m) ℤ), 0 < n ∧ (∀ j, ∑ i, U i j ^ 2 = (n : ℤ)) ∧ (3 : ℤ) • (U * U.transpose) = ((m : ℤ) * (n : ℤ)) • (1 : Matrix (Fin 3) (Fin 3) ℤ)) ↔ m≠5 ∧ m≠7 ∧ m≠10 ∧ m≠13",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/QuantumBounds/FubiniStudyRecordTime.fsAngle": {
       "module": "D5/S3/QuantumBounds/FubiniStudyRecordTime",
       "name": "D5.S3.QuantumBounds.FubiniStudyRecordTime.fsAngle",
@@ -34394,14 +34397,9 @@
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonWidth",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonWidth.exists_background",
       "kind": "theorem",
-      "statement_id": "sha256:d96744f2bf78864a921fc562539505674023bd4021ea220d51cb2df6d3fe27e2",
+      "statement_id": "sha256:a4275e52b88c7d1ec1ae56a282baf957750987c72a75bedf7814e73456ced980",
       "line": 551,
-      "signature": "theorem exists_background {η : ℝ} (hη : 0 < η) : ∃ B : ℝ → ℝ, ContDiffOn ℝ ∞ B (Ioo 0 (log 4)) ∧ ∀ t ∈ Ioo 0 (log 4), actualTrace η t = B t + (log 2 / sqrt 2) * clippedRamp η (log 2) t + (log 3 / sqrt 3) * clippedRamp η (log 3) t",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem exists_background {η : ℝ} (hη : 0 < η) : ∃ B : ℝ → ℝ, ContDiffOn ℝ ∞ B (Ioo 0 (log 4)) ∧ ∀ t ∈ Ioo 0 (log 4), actualTrace η t = B t + (log 2 / sqrt 2) * clippedRamp η (log 2) t + (log 3 / sqrt 3) * clippedRamp η (log 3) t"
     },
     "D5/S3/Weil/Mertens/IntegratedExplicit/PrimeAttainedCriticalWidth.prime_tail_zero_liminf_iff_le_critical_width": {
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PrimeAttainedCriticalWidth",
