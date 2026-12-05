@@ -319,7 +319,7 @@ The oscillation of random walks used in item 4 is a literature result, not forma
 
 **Result 6 (manual derivation): the positive region of a root frame.** For a state diagonal in a root frame, with modes $m_1,m_2,m_3$ as above, one beat is $m'=Q(D\,m)$, where $D$ leaves exactly the mode of the current row unshrunk. Say that a state lies in the "positive region" when its largest and smallest eigenvalues add up to more than the middle two; equivalently, all three modes are positive when the vector of the largest eigenvalue is taken as label $0$.
 
-- The positive region is invariant under a beat (for $c>0$): $\mu>0$ implies $Q(\mu)>0$ (for its closed version see item 7 of "Cones of the roots" below, where the cones extend it to all single-sheet states). A state with exactly two nonzero modes has all three modes nonzero with positive product after one beat, and so enters the positive region; a state with a single nonzero mode belongs to the plane family.
+- The positive region is invariant under a beat (for $c>0$): $\mu>0$ implies $Q(\mu)>0$ (for its closed version see item 7 of "Cones of the roots" below, where the cones extend it to all single-sheet states). A state with exactly two nonzero modes has all three modes nonzero with positive product after one beat, and so enters the positive region; a state with a single nonzero mode belongs to the plane family. A state with three nonzero modes of negative product almost surely enters the positive region within finitely many beats for $2^{-3/2}\le c<1$ ([J.5.5](appendix-j-s05-s05-klein64-root-basin.md#sec-klein64-root-basin), "The slice diagonal in a root frame").
 - In the positive region, at every beat and for every current row,
 
   $$
