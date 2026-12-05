@@ -31,6 +31,61 @@ $$
 $$
 At this one time setting, every pair of population return intervals is separated by more than $0.09198$. If the observed frequency differs from its true probability by less than $0.0459$, choosing the nearest interval identifies the preparation. Under ideal projection and independent repetitions, 880 return bits suffice for error probability below $5\%$, since $2\exp(-2\cdot880\cdot0.0459^2)<0.05$. This is a sufficient sample budget. [Complete spectral mass bound](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
 
+<a id="ou-klein64-shared-phase-recovery"></a>
+
+**How many reference bits must share a zero ordinate before the route becomes distinguishable again?** `MODEL` At zero dephasing, prepare the two four-slot halves of the Klein64 state as $(a,sa)$ with $a=(-1,-1,1,0)$ and equally likely route signs $s=\pm1$. After normalization the first-bit factor is $(|0\rangle+s|1\rangle)/\sqrt2$, and the remaining two bits have the same factor $a/\sqrt3$ for both signs. Use the [symmetric width-one signed Poisson law above](#mirror-quarter-native-zero-clock-three-returns) with the critical-line input [@thm-ou-ch03-imported-rh]. Draw an actual zero ordinate $\gamma$, counting multiplicity, independently of $s$. The apparatus adds a relative phase $\gamma t$, giving the first bit $|\psi_s(\gamma,t)\rangle=(|0\rangle+s e^{i\gamma t}|1\rangle)/\sqrt2$. A batch uses one unobserved $\gamma$ and prepares $k$ copies of the bit independently conditional on that draw. [Coherent Klein64 reference preparation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433077285)
+
+Write $F(u)=\mathbb E\cos(u\gamma)$. Symmetry makes the complex phase average equal to $F(u)$. The averaged density matrix entry for binary words $x,y$ is
+
+$$
+(\rho_s^{(k)})_{xy}=2^{-k}s^{|x|-|y|}F((|x|-|y|)t),
+$$
+
+where $|x|$ is Hamming weight. The phase average depends only on the difference in weights, applying the [shared-ordinate Toeplitz Gram rule](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram) with weights as channel indices.
+
+::: {.theorem #thm-ou-klein64-shared-phase-recovery title="Three-copy reference-bit discrimination with a shared symmetric phase" status="written-proof" proof="pf-ou-klein64-shared-phase-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7433140470" request="https://github.com/the-omega-institute/trureturing-requests/issues/1567"}
+For the equal-prior conditional product preparation above, the finite-copy formulas apply to any symmetric probability law for the ordinate. Let $f=F(t)$ and $g=F(3t)$. With one draw shared across the batch, the optimal success probabilities for identifying $s$ from $k$ reference bits are
+
+$$
+\begin{aligned}
+P_1=P_2&=\frac{1+|f|}{2},\\
+P_3&=\frac12+\frac{\sqrt{15f^2+g^2+6|f(f-g)|}}8 .
+\end{aligned}
+$$
+
+At $f=0$, sharing gives $P_3=1/2+|g|/8$, while independent redraws give optimal success $1/2$ for every copy count. If $f=0$ or $g<f<0$, three local Pauli $X$ measurements and the product of their outcomes attain the shared-draw optimum.
+:::
+
+::: {.proof #pf-ou-klein64-shared-phase-recovery}
+Let $\Delta_k=\rho_+^{(k)}-\rho_-^{(k)}$. With equal priors, the effect $E$ for guessing $+$ gives success $1/2+\operatorname{Tr}(E\Delta_k)/2$. Projection onto the positive eigenspace of $\Delta_k$ maximizes this expression. Since $\operatorname{Tr}\Delta_k=0$, this gives the Helstrom formula $P_k=1/2+\|\Delta_k\|_1/4$, where $\|\cdot\|_1$ is the trace norm.
+
+Subtracting the entries leaves only odd weight differences. The preparations are supported on the symmetric subspace, with normalized Dicke basis $|D_j^{(k)}\rangle$ given by the equal-amplitude sums of computational basis vectors of weight $j$. For one bit, $\Delta_1=fX$. For two bits in weight order $0,1,2$, the only entries connect adjacent weights and equal $f/\sqrt2$. The eigenvalues are $0,\pm f$. For three bits, group the even weights $(0,2)$ and odd weights $(1,3)$. The two diagonal blocks vanish, and the block with even rows and odd columns is
+
+$$
+C=\frac14\begin{pmatrix}
+\sqrt3 f & g\\
+3f & \sqrt3 f
+\end{pmatrix}.
+$$
+
+The nonzero eigenvalues of the difference are the nonzero singular values of $C$ and their negatives. The square of the sum of the two singular values is $\operatorname{Tr}(CC^*)+2|\det C|$, yielding $P_3$.
+
+Conditional on $\gamma,s$, one $X$ outcome has mean $s\cos(\gamma t)$. The product of three outcomes then has mean $s(3f+g)/4$ after spectral averaging, by $\cos(3u)=4\cos^3u-3\cos u$. Multiplying the product by $\operatorname{sgn}(3f+g)$ yields a success probability of $1/2+|3f+g|/8$, with either guess allowed at zero mean. For $f=0$ or $g<f<0$, the radicand is exactly $(3f+g)^2$. With independent redraws the averaged state is $[(I+s f X)/2]^{\otimes k}$, which equals $I/2^k$ for both signs at $f=0$. [Source derivation for finite copy counts](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
+:::
+
+`CERT` Use the first $10142$ positive ordinates from Odlyzko's table with radius $3\cdot10^{-9}$ for each entry, and the total-mass enclosure $0.04613592806046257535<Z<0.04613592806046257537$ from the paired $\xi$ product above. Write $w_\gamma=2/(1+\gamma^2)$ and let $Z_n$ be the sum of the tabulated weights. At any real argument, the sum of the absolute values of all omitted cosine numerator terms is at most $\sup Z-\inf Z_n$, since each is bounded by its positive weight. Widen the tabulated numerator interval by this tail bound and divide by the same total-mass enclosure. With these inputs, the Arb calculation gives $F(0.062)>0.0046$ and $F(0.065)<-0.0020$. Evaluating on each of $32$ equal subintervals of $[0.062,0.065]$ gives $F(3t)<-0.16$ throughout. Finite total mass gives uniform convergence of the cosine series and hence continuity of $F$. The intermediate value theorem gives at least one $t_*\in(0.062,0.065)$ with $F(t_*)=0$. At such a root, one or two bits give success $1/2$. With three bits sharing the ordinate, measure $X$ on each and guess the negative of their product to attain the optimum above $0.52$. Independent redraws still yield a maximally mixed state. [Full-spectrum tail bound and root certificate](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470) · [Ordinate table and accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+The same inputs give a fixed rational setting at $t=13/200$. The enclosures are
+
+$$
+\begin{aligned}
+-0.013563 &< F(t) < -0.002008,\\
+-0.189815 &< F(3t) < -0.178260 .
+\end{aligned}
+$$
+
+Thus $g<f<0$. Even a joint measurement on two bits sharing the draw has success below $0.507$. Measuring $X$ on each of three bits and guessing the negative of their product attains the three-copy optimum above $0.523$. The rational endpoint can be set directly. [Full-spectrum certificate at the fixed setting](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
+
 <a id="mirror-quarter-bridge-mixture-two-times"></a>
 
 **How can terminal-component returns estimate the fractions of all three preparations?** `MODEL` In each trial choose one of the [three preparations](#mirror-quarter-native-zero-clock-three-returns) with fixed probabilities $(w_0,w_1,w_2)$. In order these are terminal observation with a retained ordinate, midpoint projection with retention, and midpoint projection with a redraw. Use the same fractions at both durations and the preceding conditional calibrations for spectral draws and projections. For half-duration $t_q=\log(q)/3$ put $f=F(\log q),g=F(\log(q^2))$. The three pure terminal return rates are
