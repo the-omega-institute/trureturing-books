@@ -260,3 +260,17 @@ $$
 
 下界同时约束这枚参考态上的每一种读出。取 $t=23/4$ 和 $\epsilon=10^{-7}$，在 $n=1$ 取 $A$ 的列为 $V_i\overline{\psi_i}$，$e=(1,\ldots,1)/\sqrt8$。令 $Y_1=\epsilon I+(59/50)A(I-ee^*)A^*$，其余扇区令 $Y_n=\epsilon I$。对每个顶点及八个扇区，区间消元给出 $Y_n+tS-(1+t)\sigma_i\succ0$。分别乘报告该顶点的正效应并取迹求和，由每个扇区的效应和至多为 $I$，得到 $C-tW\le\sum_n\operatorname{tr}(Y_n)/8$，其中 $C=\sum_i C_i/8$。代入 $C\ge1/40$ 得 $W\ge0.00202113002409\ldots$。核验程序将八个参考自旋依次与信号自旋 $7/2$ 耦合，使用 256 位球区间复算两个效应和与全部 64 个对偶不等式。[双向证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434231439) · [固定版本核验程序](https://github.com/the-omega-institute/trureturing-experiments/tree/52d0e3a162da10b722d4c22023f9124fd03e7a92/experiments/octarcon-six-two-vertex-detector)
 :::
+
+::: {.corollary #cor-klein64-reference-score-fidelity title="参考态制备误差下的误报下界" status="written-proof" proof="pf-klein64-reference-score-fidelity" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434460848" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+以刚才六加二分块的纯参考态 $|r\rangle$ 为制备目标。实际八比特参考态 $\rho$ 与顶点标签独立，记保真度平方为 $F=\langle r|\rho|r\rangle$。在七份信号、均匀顶点先验和共同未知转动下，若每个顶点的正确报告率至少为 $1/40$，则 $F\ge0.9999$ 时，每种转动不变读出器的平均误报率都大于 $0.0011011$。要做到零误报，必须有 $F\le206713175623/207000000000$。实际参考态可以是混态，也可以跨此分割纠缠。
+:::
+
+::: {.proof #pf-klein64-reference-score-fidelity}
+按正确、错误、弃答的顺序，给三个结果赋分 $h=(1,-t,0)$，其中 $t=23/4$。固定同一读出器，记目标参考态上的结果分布为 $q$，实际参考态上的分布为 $p=(C,W,1-C-W)$。上面的对偶证书给出 $q\cdot h\le b=5351401/400000000$。用同一均匀先验制备信号、读出并按真实标签计分，便得到参考态上的三结果测量。测量后的经典保真度满足 $F\le(\sum_k\sqrt{p_kq_k})^2$。具体地，取内积为 $\sqrt F$ 的两个纯化，把每个测量效应的正平方根分别作用到两边，再用柯西–施瓦茨不等式并求和。
+
+取 $0<\lambda<1/(t+b)$，令 $D_k=1+\lambda(h_k-b)$。由 $\sum q_kD_k\le1$，加权柯西–施瓦茨不等式给出 $F\le\sum p_k/D_k$。记 $c=1/40$，用 $C\ge c$ 及 $D_C>D_A>D_W$ 得
+$$
+W\ge\frac{F-c/D_C-(1-c)/D_A}{1/D_W-1/D_A}.
+$$
+代入 $\lambda=7/200$ 与 $F=0.9999$，右边为 $0.00110110329\ldots$。取 $W=0$ 并令 $\lambda$ 趋于上端点，得到 $F\le(t+b)[c/(1+t)+(1-c)/t]$。这给出陈述中的分数。只使用这条标称得分不等式时，三个结果的经典分布可以取到该端点。物理参考态与读出器能否取到它仍待确定。[端点等号的分布与其他保真度](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434460848)
+:::

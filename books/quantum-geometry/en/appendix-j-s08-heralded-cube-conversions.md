@@ -260,3 +260,17 @@ Then $\operatorname{tr}(E_i\sigma_i)=c_n$. For $Z$ with columns $z_i$, interval 
 
 For a lower bound valid for every measurement on this reference, put $t=23/4$ and $\epsilon=10^{-7}$. In $n=1$ let $A$ have columns $V_i\overline{\psi_i}$ and let $e=(1,\ldots,1)/\sqrt8$. Set $Y_1=\epsilon I+(59/50)A(I-ee^*)A^*$ and $Y_n=\epsilon I$ in the remaining sectors. Interval elimination gives $Y_n+tS-(1+t)\sigma_i\succ0$ at every vertex in all eight sectors. Multiply by each vertex's positive reporting effect, take traces and sum. Since the effects sum to at most $I$ in each sector, $C-tW\le\sum_n\operatorname{tr}(Y_n)/8$ with $C=\sum_i C_i/8$. Substituting $C\ge1/40$ gives $W\ge0.00202113002409\ldots$. The verifier couples the eight reference spins successively to signal spin $7/2$ and uses 256-bit ball arithmetic for the two effect sums and all 64 dual inequalities. [Two-sided proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434231439) · [Fixed verifier](https://github.com/the-omega-institute/trureturing-experiments/tree/52d0e3a162da10b722d4c22023f9124fd03e7a92/experiments/octarcon-six-two-vertex-detector)
 :::
+
+::: {.corollary #cor-klein64-reference-score-fidelity title="A wrong-report bound under preparation error" status="written-proof" proof="pf-klein64-reference-score-fidelity" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434460848" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+Let $|r\rangle$ be the pure six-plus-two reference just constructed. The actual eight-qubit reference $\rho$ is independent of the vertex label and has squared fidelity $F=\langle r|\rho|r\rangle$. With seven signals, a uniform vertex prior and a common unknown rotation, require correct probability at least $1/40$ at every vertex. If $F\ge0.9999$, every invariant detector has mean wrong probability greater than $0.0011011$. Zero wrong probability requires $F\le206713175623/207000000000$. The actual preparation may be mixed or entangled across the cut.
+:::
+
+::: {.proof #pf-klein64-reference-score-fidelity}
+Score a correct report, a wrong report and an abstention by $h=(1,-t,0)$, with $t=23/4$. For the same detector write $q$ for the outcome law on the nominal reference and $p=(C,W,1-C-W)$ for the actual law. The preceding dual certificate gives $q\cdot h\le b=5351401/400000000$. Preparing the signals from the same uniform prior, reading the detector and scoring its answer against the vertex label defines a three-outcome measurement on the reference. The resulting classical fidelity satisfies $F\le(\sum_k\sqrt{p_kq_k})^2$. To see this, take purifications with overlap $\sqrt F$, apply the positive square root of each effect on both sides, use Cauchy–Schwarz and sum.
+
+For $0<\lambda<1/(t+b)$ put $D_k=1+\lambda(h_k-b)$. Since $\sum q_kD_k\le1$, weighted Cauchy–Schwarz gives $F\le\sum p_k/D_k$. Put $c=1/40$. From $C\ge c$ and $D_C>D_A>D_W$ we obtain
+$$
+W\ge\frac{F-c/D_C-(1-c)/D_A}{1/D_W-1/D_A}.
+$$
+At $\lambda=7/200$ and $F=0.9999$ the right side is $0.00110110329\ldots$. For $W=0$, taking the upper limit in $\lambda$ gives $F\le(t+b)[c/(1+t)+(1-c)/t]$, the stated fraction. Three-outcome distributions subject only to this nominal score can attain the endpoint. Its attainment by a physical reference and detector remains open. [Endpoint distributions and other fidelities](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434460848)
+:::
