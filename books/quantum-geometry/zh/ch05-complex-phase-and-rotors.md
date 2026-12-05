@@ -207,6 +207,26 @@ $$
 
 单独一个 $-1$ 是整体符号，按下一节的讨论它不改变任何单路测量读数；只有让转过一整圈的分支与没有转的分支重新相遇（如 [@ex-rotor-two-turns] 末尾的干涉情形），这个符号才成为可以观测的相对相位。
 
+### 消掉前几阶谐波需要多少个有理平面相位因子？ {#sec-qg-dyadic-rational-planar-rule}
+
+设相对平面相位因子 $z=x+iy$ 出现的概率为 $w$，它对第 $k$ 阶谐波的贡献为 $wz^k$。计数使用的单位圆坐标就是 $z$。所有贡献之和为零时，这一阶谐波便被消掉。这里计算互不相同的有理单位相位数，并允许各点具有不同的正权重。
+
+::: {.proposition #prop-qg-dyadic-rational-planar-rule title="消掉二幂阶以内谐波的最小支撑" status="written-proof" proof="pf-qg-dyadic-rational-planar-rule" source="Issue #6142, comment 7435148463" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1589"}
+令 $m=2^a$，其中 $a\ge0$ 为整数。在有理单位圆 $C(\mathbb Q)=\{x+iy:x,y\in\mathbb Q,\ x^2+y^2=1\}$ 上，对所有满足 $M_k=\mathbb E[z^k]=0$（$1\le k\le m$）的有限支撑正概率测度，支撑点数的最小值为 $2m$。有理正权重即可达到这个下界，即使允许任意正实权重，最小值也相同。
+:::
+
+::: {.proof #pf-qg-dyadic-rational-planar-rule}
+$1,z,\ldots,z^m$ 的格拉姆矩阵有矩阵元 $M_{k-j}$。由 $M_0=1$ 及 $M_{-k}=\overline{M_k}$，它是单位矩阵，故支撑点数 $n\ge m+1$。若 $m<n<2m$，设 $P(X)=\prod_{j=1}^n(X-z_j)=\sum_{j=0}^n p_j X^j$。对 $z^{-m}P(z)=0$ 取期望，除常数项外各项的指数绝对值都在 $1$ 与 $m$ 之间，故 $p_m=0$。
+
+将每个点写为 $(A+iB)/D$，其中 $(A,B,D)$ 互素且 $D>0$。在 $A^2+B^2=D^2$ 中看模四的平方数可知，$D$ 为奇数，两个直角边长的整数坐标一奇一偶。在允许奇分母的高斯整数环中模 $1+i$ 约化，每个点在 $\mathbb F_2$ 中都变为 $1$。于是 $P(X)=(1+X)^n=(1+X^m)(1+X)^{n-m}$。因为 $n-m<m$，右边的 $X^m$ 系数为一，与 $p_m=0$ 矛盾。
+
+为达到下界，从全部 $2m$ 次单位根上的等权测度出发，其中包括 $1,-1$。等比求和给出 $M_1=\cdots=M_m=0$。固定两个实点，用稠密的有理参数式 $z(t)=(1-t^2+2it)/(1+t^2)$，将上半圆内的 $m-1$ 个点及其共轭成对作小扰动。在 $m+1$ 个互异实部 $x_j$ 上解方程 $\sum_j W_j T_k(x_j)=\mathbf1_{k=0}$（$0\le k\le m$），其中 $T_k(\cos\theta)=\cos(k\theta)$。多项式 $T_k$ 的次数依次从零到 $m$，故求值矩阵可逆。扰动前，共轭对合并后的权重在端点为 $1/(2m)$，在每个内部横坐标为 $1/m$。解随节点连续变化，所以扰动足够小时仍为正。横坐标取有理数时，解也为有理数。把每个内部权重均分给共轭的两点，实部各阶矩满足方程，虚部逐对抵消。
+:::
+
+当 $m=4$ 时，给 $1,-1$ 各分配 $39/256$，给 $i,-i$ 各分配 $11/144$，再给 $(\pm3\pm4i)/5$ 的四种符号组合各分配 $625/4608$。权重和为一，前四个复矩均为零。当 $m=32$ 时，定理给出的最小带权节点数恰为 $64$。[两项算例的精确有理复算](https://github.com/the-omega-institute/trureturing-experiments/blob/3307644b12088cb7f216a75622a19f007ced919d/experiments/ch39-omega-research/replay/route-readout-certificates/dyadic_planar_phases.py)
+
+改用等权时，即使允许重复选点，$64$ 项也无法消掉第四谐波。事实上，奇数的平方模八为一，因而本原三元组里的偶直角边一定能被四整除。由 $x=A/D$、$y=B/D$ 和 $D$ 为奇数，在奇分母有理数环中有 $\operatorname{Re}(z^4)=1-8x^2y^2\equiv1\pmod{128}$。于是 $64$ 个四次幂的实部之和模 $128$ 为 $64$。这项计算的对象是平面单位相位。Octarcon 的双侧门由一对四元数旋子作用。[Octarcon 门模型](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3)
+
 ## 5.3 全局相位与相对相位：为什么单根线的自转不可见，唯有一组线的夹角才张出面积？ {#sec-global-vs-relative-phase}
 
 在彻底搞懂了“复相位就是二向量平面内的旋转角”之后，困扰无数学生的一道经典难题——**为什么全局相位 $e^{i\alpha}\lvert\psi\rangle$ 在物理上完全不可观测，而叠加态里的相对相位 $\lvert 0\rangle + e^{i\phi}\lvert 1\rangle$ 却能决定干涉条纹的生死？**——便迎刃而解了。
