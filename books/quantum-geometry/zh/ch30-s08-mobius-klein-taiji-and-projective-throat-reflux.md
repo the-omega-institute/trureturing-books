@@ -521,6 +521,24 @@ $$
 两个四面体承载同一个四标号置换作用的两个副本。在地址有序对的每个轨道上，全局矩阵可独立指定一个有理元素。因此全局维数等于四标号有序对轨道数的四倍，即 $(4/|H|)\sum_{g\in H}|\operatorname{Fix}(g)|^2$，得到维数一列。非传递子群要么包含在某个顶点的稳定子群中，要么分别保持两对标号。传递子群的阶为 $4,8,12$ 或 $24$。四阶时为循环群或正则 $V_4$，八阶时为 Sylow 子群，十二阶时为指数二子群。由此穷尽表中各项。全部 64 个算子全局平行需要 24 层，而它们[跨过四个锥点延拓](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)只需两层。[余类覆盖与最小代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431132622)
 :::
 
+::: {.corollary #cor-klein64-curvature-mass-count title="区分选胞概率所需的锥点曲率" status="written-proof" proof="pf-klein64-curvature-mass-count" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439633604" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+在附录 J 的正交地址基中，设 $\rho$ 为八地址上的密度矩阵，读数为 $p_{ab}=|\rho_{ab}|^2/\operatorname{tr}(\rho^2)$。考虑只在原四个锥点处分歧的连通覆盖。把两个端点随输运同时置换以及交换端点所得的读数合为一类，并将其中的有序概率相加。要求至少能区分 $k$ 类时，每叶最小负锥曲率质量如下。
+
+| 所需概率类数 | 每叶最小负锥曲率质量 |
+|---|---|
+| $1\le k\le12$ | $4\pi$ |
+| $13\le k\le20$ | $20\pi/3$ |
+| $21\le k\le36$ | $8\pi$ |
+
+八个地址最多给出 $36$ 个含重复的无序对。给定有 $N$ 类的覆盖，即使限制到有理正定密度矩阵，类质量的仿射维数也恰为 $N-1$。
+:::
+
+::: {.proof #pf-klein64-curvature-mass-count}
+令 $f(g)$ 为剩余单值群 $H$ 的元素 $g$ 固定的四面体角数。八地址上有 $2f(g)$ 个不动点。计入相等端点和被交换的两个端点，$g$ 固定的无序对数为 $2f(g)^2+f(g^2)$。对 $H$ 取平均即得 $N$。按上表的十一行依次得到 $36,24,20,14,10,12,16,13,9,6,6$。结合前述每叶曲率公式，三个下界分别由正则四元群、单个双换位生成的群和平凡群的陪集覆盖达到，叶数分别为 $6,12,24$。
+
+若类质量的某个线性组合恒等于 $b$，用有理正定态趋近各基投影可见所有对角类的系数都是 $b$。对任意非对角类选代表 $(i,j)$，将 $I/8$ 改为 $I/8+t(E_{ij}+E_{ji})$，其中 $0<t<1/8$ 为有理数。纯度和该类未归一化质量都恰增 $2t^2$，故此类系数也是 $b$。归一化给出唯一的仿射约束。[计数、覆盖与曲率](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439633604)
+:::
+
 ::: {.theorem #thm-klein64-even-address-commutant title="一个地址寄存器上的偶置换与全置换" lean="D5/S3/Geometry/UnitQuaternions/AlternatingAddressCommutant.alternating_commutes_iff"}
 以同一方式重标两份四角坐标。八个地址上的有理矩阵与每个偶置换的输运矩阵交换，当且仅当它与全部四角置换的输运矩阵交换。
 :::
