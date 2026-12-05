@@ -831,3 +831,60 @@ $$
 令 $\theta=2\gamma\log m$，其中 $m\ge2$ 是固定整数，按解析重数取 $0<\gamma\le X$。在[书中核验的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)下，[附录 C.1 的显式公式](appendix-c.md)在 $x=m^8$ 给出 $\cos4\theta$ 之和除以 $X$ 的极限 $-\Lambda(m)/(2\pi m^4)$。四路线差分的泰勒截断误差经高度归一化后至多 $2N(X)B^2/(15X)$，取 $B=1/\log X$ 时也趋于零。若每次相干读数的绝对误差不超过 $\eta$，高度归一化的测量误差至多为 $192\eta N(X)/(XB^4)$。取 $B=1/\log X$ 且 $\eta=o((\log X)^{-5})$，这项误差也趋于零。
 
 `CERT` 以 $B=1/4$、高度 284、首 128 个正零点作 128 位球算术验证，$m=2,4,6$ 的四路线差分和各除以 284 后分别为 $-0.02942,-0.05601,-0.00105$（五位小数）。同样的端点预算允许不同的角向谐波成为首个可见项，这里由四条路径的制备对称性决定。
+
+## 六个素数参考位怎样读出共钟？ {#ou-shared-prime-clock-experiment}
+
+固定 $a>0$。在实际 $\zeta$ 零点的带号纵坐标 $|\gamma|>H$ 上，按解析重数以 $(a^2+\gamma^2)^{-1}$ 加权并归一化，得到泊松高尾律。对 $p_j=2,3,5,7,11,13$，把第 $j$ 位制备为 $(\lvert0\rangle+e^{i\Gamma_j\log p_j}\lvert1\rangle)/\sqrt2$。共钟制备的六位使用同一次抽样 $\Gamma_j=\Gamma$，独立制备的六位分别从同一概率律重抽。两种制备先验各半。给定抽样值时状态是六个比特的乘积，两种平均态均完全可分。共用的是驱动参考位的随机纵坐标。
+
+::: {.proposition #prop-ou-shared-prime-clock-readout title="六素数钟的局部与联合判别" status="written-proof" proof="pf-ou-shared-prime-clock-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436162030" request="https://github.com/the-omega-institute/trureturing-requests/issues/1603"}
+采用上面的制备及书中的经典黎曼假设输入 [@thm-ou-ch03-imported-rh]。记 $L=\log(H/(2\pi))+1$、$b_j=(\log p_j)/\sqrt{p_j}$。逐位测量泡利 $X$，对任意 $k=2,\ldots,6$ 个不同参考位组成的集合 $S$，共钟读数的联合累积量为
+
+$$
+-\frac{(k-1)!}{L^k}\prod_{j\in S}b_j+O(H^{-1}),
+$$
+
+故在充分大的 $H$ 时严格为负。独立重抽的联合累积量恒为零。在 $H\to\infty$ 时，任意联合测量的最优成功率 $P_{\rm joint}$ 和逐位测量 $X$ 后作最优经典判决的成功率 $P_X$ 均有展开
+
+$$
+\frac12+\frac{C_2}{L^2}+\frac{C_4}{L^4}+\frac{C_6}{L^6}+O(H^{-1}).
+$$
+
+令 $e_k(x)=\sum_{|S|=k}\prod_{j\in S} b_jx_j$，其中 $x\in\{-1,1\}^6$。对 $k=2,4,6$，$C_k=256^{-1}\sum_x\operatorname{sign}(e_2(x))e_k(x)$。三项依次落在有理开区间
+
+$$
+\begin{aligned}
+&(0.3166583167852744,\,0.3166583167852745),\\
+&(-0.0529809744523630,\,-0.0529809744523629),\\
+&(-0.0052902754098362,\,-0.0052902754098361).
+\end{aligned}
+$$
+
+差值满足 $0\le P_{\rm joint}-P_X=O(L^2/H^2)$。
+:::
+
+::: {.proof #pf-ou-shared-prime-clock-readout}
+记尾律的余弦均值为 $F_H(s)=\mathbb E\cos(s\Gamma)$。由经典 RH 输入，将本页的固定频率兰道尾估计用于次幂 $m=2$。把 $\gamma^{-2}$ 换成 $(a^2+\gamma^2)^{-1}$ 的正尾总误差为 $O_a(H^{-3}\log H)$，这是由逐项差至多 $a^2\gamma^{-4}$ 和零点计数得到的。对正纵坐标的计数作分部求和，主密度 $\log(u/(2\pi))/(2\pi)$ 给出尾质量 $L/(2\pi H)+O_a(H^{-2}\log H)$。正负两侧的因子 $2$ 在归一化时消去。因此对固定的 $s\ne0$，$F_H(s)=-\Lambda(e^{|s|})e^{-|s|/2}/L+O_{s,a}(H^{-1})$，其中 $\Lambda$ 在整数素数幂以外取零。 [固定频率兰道尾估计](#ou-app-prime-pair-signed-tail) · [高尾计算及余项](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436040105)
+
+给定纵坐标，各位的 $X$ 读数条件独立，均值为 $\cos(\Gamma_j\log p_j)$。共钟的单点均值为 $m_j=F_H(\log p_j)=-b_j/L+O(H^{-1})$。两个或更多不同素数的余弦乘积展开为频率 $\sum_{j\in S}\pm\log p_j$ 上的余弦。由唯一分解，$e^{|s|}$ 在这些频率上既不为一也不是整数素数幂，故共钟的多位乘积矩为 $O(H^{-1})$。累积量按集合分拆对乘积矩求和，只有全为单点的分拆能给出超过该误差阶的项，其系数 $(-1)^{k-1}(k-1)!$ 乘以 $\prod_{j\in S}m_j$ 就得到所述负首项。独立制备的读数独立，故混合累积量为零。
+
+在计算基中，用子集 $T$ 标记取值为 $1$ 的比特，对应地址 $t_T=\log\prod_{j\in T}p_j$。共钟态 $\rho$ 的 $(T,U)$ 元为 $F_H(t_T-t_U)/64$。仅当两地址差一个比特 $j$ 时，$64\rho$ 才有 $-b_j/L$ 的非对角首项。记 $X_j$ 为翻转第 $j$ 位的算符，则 $\rho=(I-\sum_j b_jX_j/L)/64+O(H^{-1})$。独立态 $\sigma=2^{-6}\bigotimes_j(I+m_jX)$，因为带号尾律的正弦均值为零。
+
+令 $\delta=\rho-\sigma=D+E$，其中 $D=\operatorname{diag}_X\delta$，$E$ 是在乘积 $X$ 基中的非对角部分。这个基就是地址立方体的 Walsh 基，符号记录为 $x$。逐项展开独立态的乘积，在固定维数下得到 $\|E\|=O(H^{-1})$ 及
+
+$$
+D_{xx}=-\frac1{64}\sum_{k=2}^6(-1)^k e_k(x)L^{-k}+O(H^{-1}).
+$$
+
+等先验下，给定记录 $x$，选择使该记录更可能出现的制备，给出 $P_X=1/2+\|D\|_1/4$，其中 $\|\cdot\|_1$ 是迹范数。任意二元测量用一个效应 $0\le M\le I$ 判共钟，成功率为 $1/2+\operatorname{Tr}(M\delta)/2$。取 $\delta$ 的正谱投影使其最大，得 $P_{\rm joint}=1/2+\|\delta\|_1/4$。
+
+有理复算包围各 $b_j$ 并遍历 $64$ 个符号组，得到 $\min_x|e_2(x)|>0.0674954$ 及上列系数区间。因此在充分大的 $H$ 时，$D_{xx}$ 的符号为 $-\operatorname{sign}(e_2(x))$，且 $|D|\succeq cL^{-2}I$，其中 $c>0$。求绝对值后将 $x$ 与 $-x$ 配对，奇数阶项抵消，留下 $C_2,C_4,C_6$。 [源证明与完整有理复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436162030)
+
+对 Hermitian 矩阵 $A$ 和正定 $Y$，对 $Y^{1/2}$ 与 $Y^{-1/2}|A|$ 用 Hilbert–Schmidt 柯西–施瓦茨不等式，再用 $2uv\le u^2+v^2$，得 $2\operatorname{Tr}|A|\le\operatorname{Tr}Y+\operatorname{Tr}(A^2Y^{-1})$。取 $A=D+E$、$Y=|D|$。因 $E$ 的对角为零，迹中的线性项消失。于是
+
+$$
+0\le\|D+E\|_1-\|D\|_1
+\le\tfrac12\operatorname{Tr}(E^2|D|^{-1})=O(L^2/H^2).
+$$
+
+所以两种判别法有相同的对数幂展开，有限高度仍容许联合测量提高成功率。
+:::
