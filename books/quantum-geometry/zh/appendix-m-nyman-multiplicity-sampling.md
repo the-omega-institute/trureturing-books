@@ -568,7 +568,7 @@ $$
 \right|\le\frac Ck
 $$
 
-对所有 $k\ge1$、$r\in[0,1]$ 及 $s\ge0$ 都成立。
+对所有 $k\ge1$、$r\in[0,1]$ 及 $s\ge0$ 都成立。 [对谱参数一致的误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error)
 
 取 $x=e^{\alpha/k}$，记 $U(n,s)$ 为删去 $x$ 后余下三个率的余项。由递推得到 $(1+sx)R_k(r,s)=R_k(r,0)-sU(k+1,s)$，并有 $0\le sU(k+1,s)\le U(k,0)$。三个率中仍含 $r$，其幂的有限几何和乘 $1+\lambda$ 后至多为 $3k$，所以加权后的三率修正项至多为常数乘 $k^2$。比值 $(1+s)/(1+sx)$ 有界，并且它与一的差在全部 $s$ 上统一受常数乘 $1/k$ 控制。结合零谱参数处的估计便得所述不等式。还原谱参数处的归一化余项时，误差保留一个因子 $1/(1+s)$。这一步只涉及四个率，后续还需接入固定尾部并完成深度积分。
 
