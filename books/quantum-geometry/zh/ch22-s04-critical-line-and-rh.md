@@ -648,12 +648,12 @@ $$
 
 这些帧号随素数增长的速度保留了 ζ 零点的位置。令 $\Theta$ 为所有非平凡零点实部的上确界，则 $\limsup_{p\to\infty}\ln(1+K(p))/\ln p=\Theta$，其中 $p$ 只取素数。其原因是 $K(p)$ 与 $(p-\ln L_{p-1})_+/\ln64$ 只差 $O(\ln p)$。显式公式给出增长上界，反方向由素数误差的单侧界排除相应半平面内的零点。由 [@conj-riemann-hypothesis]，$\Theta=1/2$，故这个增长指数为 $1/2$。以上为手工推导。[增长指数证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400902448)
 
+按幂次选取深度，连续严格负读数的个数也能检验零点位置。固定一个有序前缀 $P$ 和整数 $d\ge2$。取深度 $j^d$ 时与指定带符号终端相符的所有后继地址，再沿各自射线只补零门。此后同一射线在 $(j+288\ell)^d$ 层再次匹配，其中 $\ell=1,2,\ldots$。从 $\ell=0$ 起，只计这些匹配层，令 $L(j)$ 为 Robin 余量连续严格为负的最长读数串长度，无命中则取零。于是 $\limsup_{j\to\infty}\ln(1+L(j))/\ln j=\max\{0,1-d(1-\Theta)\}$，且串长无界当且仅当 $\Theta>1-1/d$。平方层出现任意长串等价于黎曼猜想为假。立方层出现任意长串等价于存在实部严格大于 $2/3$ 的零点。[§30.12 的原胞读数](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md) · [含临界等号的证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7436663079)
+
 下式中的 $q$ 遍历上述素数幂，$N$ 遍历整数。
 
 $$
-\mathrm{RH}
-\quad\Longleftrightarrow\quad (\forall q,\ M_q\ge0)
-\quad\Longleftrightarrow\quad (\forall N>5040,\ R(N)>0).
+\mathrm{RH} \quad\Longleftrightarrow\quad (\forall q,\ M_q\ge0) \quad\Longleftrightarrow\quad (\forall N>5040,\ R(N)>0).
 $$
 
 把 [@conj-riemann-hypothesis] 代入 [@thm-robin-of-rh] 后，每个 $R(64^k b_q)$ 都严格为正，有限段上取到的最小值 $M_q$ 也严格为正。反过来，[@thm-off-line-zero-robin-violation] 将右半带内的零点转为一个负余量的端点 $L_q$，其中 $q$ 是不超过 $\lfloor t\rfloor$ 的最大素数幂。共轭可选取上半平面中的零点，实轴由 [`actual_height_gt_ten`](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_height_gt_ten) 排除。因 $\operatorname{lcm}(1,\ldots,10)=2520$，必有 $q\ge11$。由 [@thm-right-half-strip-rh-forms]，端点的非负性足以推出临界线定位。

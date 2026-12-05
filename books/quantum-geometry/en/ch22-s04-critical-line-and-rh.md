@@ -648,12 +648,12 @@ Fix the number $k$ of zero gates and move the cutoff one step to the right. At e
 
 The growth of these frame counts records the positions of the zeta zeros. Let $\Theta$ be the supremum of the real parts of the nontrivial zeros. Then $\limsup_{p\to\infty}\ln(1+K(p))/\ln p=\Theta$ along the primes. Indeed, $K(p)$ differs from $(p-\ln L_{p-1})_+/\ln64$ by $O(\ln p)$. The explicit formula bounds its growth from above. In the other direction, a one-sided bound on the prime error rules out zeros in the corresponding half-plane. By [@conj-riemann-hypothesis], $\Theta=1/2$, so the growth exponent is $1/2$. [Derivation of the growth exponent](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400902448)
 
+At power depths, the length of a run of negative readings gives another test of the zero locations. Fix an ordered prefix $P$ and an integer $d\ge2$. Among its extensions at depth $j^d$ matching the prescribed signed terminal, follow each address by zero gates. The same ray next matches the reference at depths $(j+288\ell)^d$, $\ell=1,2,\ldots$. Let $L(j)$ be the longest run of strictly negative Robin margins at these matching depths, counting from $\ell=0$, or zero if none starts there. Then $\limsup_{j\to\infty}\ln(1+L(j))/\ln j=\max\{0,1-d(1-\Theta)\}$, and the lengths are unbounded exactly when $\Theta>1-1/d$. Thus arbitrarily long runs at square depths are equivalent to failure of RH. At cube depths they are equivalent to a zero with real part strictly greater than $2/3$. [Prototile readings in §30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md) · [Proof, including the boundary case](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7436663079)
+
 In the equivalence below, $q$ ranges over these prime powers and $N$ over the integers.
 
 $$
-\mathrm{RH}
-\quad\Longleftrightarrow\quad (\forall q,\ M_q\ge0)
-\quad\Longleftrightarrow\quad (\forall N>5040,\ R(N)>0).
+\mathrm{RH} \quad\Longleftrightarrow\quad (\forall q,\ M_q\ge0) \quad\Longleftrightarrow\quad (\forall N>5040,\ R(N)>0).
 $$
 
 Applying [@conj-riemann-hypothesis] to [@thm-robin-of-rh] gives $R(64^k b_q)>0$ throughout each finite segment, so the attained minimum $M_q$ is strictly positive. For the converse in the criterion, [@thm-off-line-zero-robin-violation] turns a zero in the right half-strip into a negative margin at an endpoint $L_q$, where $q$ is the greatest prime power at most $\lfloor t\rfloor$. Conjugation lets us choose a zero in the upper half-plane, with the real axis excluded by [`actual_height_gt_ten`](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_height_gt_ten). Since $\operatorname{lcm}(1,\ldots,10)=2520$, we have $q\ge11$. By [@thm-right-half-strip-rh-forms], nonnegative endpoint margins therefore imply critical-line localization.
