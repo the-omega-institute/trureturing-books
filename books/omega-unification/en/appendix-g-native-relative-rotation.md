@@ -676,3 +676,60 @@ To see this, $1-\cos(a d)$ is strictly increasing for $0\le d\le\pi/a$. A guard 
 On the principal boundary band, the zero count is $O((\delta+1)\log K)$, and the magnitude of the exact score times the probability weight is $O(a^2)$ per ordinate. Thus its contribution to the expected absolute score perturbation is $O(a^2\log K)$. The corresponding bands about the folded interval endpoints have zero count $O((\delta+1)\log(2+j/a))$ and weighted score $O(a^4K^2/j^2)$ per ordinate. Their total is $O(a^4K^2\log(1/a))$. Both boundary contributions are $o(a^2K)$ uniformly in $H\ge K$. This argument allows an ordinate exactly on a threshold and arbitrary ordinate-dependent errors.
 
 Inside any interval retained by the observed indicator, $d(t)\le K+\delta$. The ideal gated deficit has expected value there of size $O(a^2K\log K)$ on the principal interval, by the zero count and $1-\cos(at)\le a^2t^2/2$. The aliases contribute at most $O(a^4K^3\log(1/a))=o(a^2K\log K)$ by the same absolute weight calculation. Expanding the three-reading product gives expected absolute error at most $4\beta+4\alpha\mathbb E_H[(1-\cos(a\gamma))\mathbf1_{\mathrm{observed\ retain}}]+4\alpha\beta$ on the retained set. Including the boundary errors therefore gives $\mathbb E_H|T_{\rm observed}-T|=o(a^2K)$. On rejection the product itself has absolute value at most $4(1+\alpha)\beta=o(a^2K)$. Markov's inequality for the sample average shows that the scaled observed and ideal estimators differ by a term converging to zero in probability, so the same normal limit and exact ideal rejection law yield a robust calibrated separation.
+
+#### One guarded cosine suffices with calibrated precision {#ou-native-qian-prime-grid-one-reading}
+
+The integer-grid reference lags are $ja$ and $(j+1)a$, where $j=\lfloor\log(m)/a\rfloor$. Let $z=\cos(aG\gamma)$ be just the guarded cosine. For the Chebyshev polynomials $T_k(\cos x)=\cos(kx)$ define
+$$
+ F_j(z)=2(z-1)[T_j(z)+T_{j+1}(z)].
+$$
+On admission $F_j(z)$ is exactly the original three-reading score $Y$. On rejection $z=1$ and both scores are zero. This identity is pointwise for each signed ordinate, with the original fixed gain and tested physical continuation. It replaces the separately prepared reference channel by deterministic numerical postprocessing of the single retained guard reading. In particular the effective-cutoff statistic is exactly
+$$
+ F_j(z)\,\mathbf1\{z\ge\cos(aK)\}.
+$$
+For arbitrary actual $H\ge K$ (including unbounded height), $K\to\infty$, $aK\to0$, this one-reading statistic has the same moments and normal limit as the preceding folded-cutoff result. Only the guarded physical leg or halt is needed. The degree $j+1$ of the polynomial grows at order $1/a$; it is used in postprocessing, without extra physical clock lags. The pinned Mathlib dependency already proves the polynomial evaluation identity as `Polynomial.Chebyshev.T_real_cos`. [Chebyshev evaluation](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean#L149)
+
+Suppose the single retained cosine has additive error bounded by $\beta$ and clip the observed value to $[-1,1]$ before evaluating the polynomial and threshold. Write
+$$
+ \delta=\frac{\beta}{a^2K}.
+$$
+A sufficient condition for the same limiting estimator at sample count $n\sim sK\log K$ is
+$$
+ \delta=o\big((\log K\,\log\log K)^{-1}\big).
+$$
+Here $K$ is sufficiently large that both logarithms are positive. This gives a bounded-error guarantee for the one-reading architecture with no reference readings. On rejection the clipped observed score has magnitude at most $4\beta$, so its normalized value tends to zero.
+
+To prove the bound, let $z'$ be the clipped observation. Clipping gives $|z'-z|\le\beta$. On admission write $d=d(t)$ for the distance of $t=|\gamma|$ to the nearest multiple of $2\pi/a$, so $z=\cos(ad)$. The observed indicator can differ from the ideal one only when $|d-K|\le C\delta$, by the threshold argument of the preceding proof. Its contribution to the expected absolute error from the ideal score is $O(a^2\log K+a^4K^2\log(1/a))=o(a^2K)$. On the observed retained set $d\le K+C\delta$, so throughout this set $ad=o(1)$.
+
+The polynomial evaluation error on this set satisfies
+$$
+ |F_j(z')-F_j(z)|\le C_m\big[\beta+\min(a^2d^2,\beta d)\big].
+$$
+Indeed expand the difference as $2(z'-z)[T_j(z')+T_{j+1}(z')]+2(z-1)[T_j(z')-T_j(z)+T_{j+1}(z')-T_{j+1}(z)]$. The first term is bounded by $4\beta$. If $1-z\le2\beta$, the second term is $O(\beta)$ by boundedness of $T_k$ on $[-1,1]$. Otherwise every intermediate value between $z$ and $z'$ has deficit comparable to $1-z\asymp a^2d^2$. For a point $r=\cos x$ on that segment, $|T_k'(r)|=k|\sin(kx)|/\sin x\le Ck/(ad)$, since $x\asymp ad$. Multiplying this derivative bound by $1-z$ gives $Ckad\le C_m d$ for $k=j,j+1$ because $a(j+1)\le \log m+a$. Boundedness also gives the second-term bound $C a^2d^2$. These two bounds prove the displayed minimum. The case $d=0$ is covered by the first case.
+
+For the principal interval $d=t$ put $M=\max(1,\beta/a^2)$, where $M\le K/2$ eventually. Sum $a^2t^2$ for $t\le M$ and $\beta t$ above $M$, with the positive-ordinate Poisson weights under the actual cutoff. Riemann–von Mangoldt gives a contribution bounded by
+$$
+ C_m\big[a^2M\log(2+M)+\beta\log(2+K)(1+\log((K+1)/M))\big].
+$$
+For the first term use $t^2/(t^2+1/4)\le1$ and $N(M)=O(M\log(2+M))$. For the second term use $t/(t^2+1/4)\le1/t$ and partial summation with $N(t)=O(t\log(2+t))$. If $\beta<a^2$, division of this bound by $a^2K$ gives $O(\log^2 K/K)$. If $\beta\ge a^2$, then $M=\delta K$ and the ratio is $O_m(\delta\log K(1+\log(1/\delta)))$. This tends to zero under the displayed precision assumption. In fact the function $r(1+\log(1/r))$ increases for $0<r<1$, and substitution of $r=\varepsilon/(\log K\log\log K)$ for $\varepsilon\to0$ gives the limit directly.
+
+On the folded intervals, use the upper choice $\beta d$ in the minimum. There $d\le K+C\delta$, and the bound for their total Poisson probability is $O(a^2K\log(1/a))$. Their contribution divided by $a^2K$ is therefore $O_m(\delta(aK)^2\log(1/a))$, which tends to zero since $(aK)^2\log(1/a)/\log K\to0$ as proved above. The constant $\beta$ term contributes only $O(\delta)$ after normalization. Together with the threshold-band bound this proves $\mathbb E_H|T_{\rm observed}-T|=o(a^2K)$, uniformly in the actual cutoff and grid offset. Markov's inequality for the sample mean transfers the normal limit of the ideal one-reading estimator to the perturbed one, even for errors depending on the ordinate.
+
+The logarithmic precision order is sharp for uniform preservation of this specific polynomial-and-threshold estimator under arbitrary ordinate-dependent bounded errors. Fix $\lambda>0$ and take the allowed error size
+$$
+ \beta=\lambda a^2K/(\log K\log\log K),\qquad M=\beta/a^2.
+$$
+There exist such errors producing a positive normalized bias bounded away from zero at $n\sim sK\log K$. In particular a uniform guarantee of the same centered normal limit for this estimator requires the little-oh precision condition whenever the error budget has a nonvanishing ratio to the displayed scale.
+
+To see this, restrict the error to the principal band $L<t\le U=K/2$ with $L=C_m M$ for a sufficiently large fixed constant $C_m$. Then $L\to\infty$ and $U/L\to\infty$. Differentiating the polynomial at $z=\cos(at)$ gives
+$$
+ F_j'(\cos(at))=2[\cos(jat)+\cos((j+1)at)]
+ -2\tan(at/2)[j\sin(jat)+(j+1)\sin((j+1)at)].
+$$
+Since $aj=u-\theta a$, uniformly for $t\le K$ this is $-2ut\sin(ut)+O_m(1+at^2)$. On the subset $|\sin(ut)|\ge1/2$ of the specified band, the derivative has magnitude at least $c_m t$ and keeps its sign throughout the segment of cosine values at distance at most $\beta$ from $z$. Indeed the deficit is comparable to $a^2t^2\gg\beta$ there, so the corresponding perturbed quotient $t'=\arccos(z')/a$ has $|t'-t|\le C\beta/(a^2t)=CM/t$. Taking $C_m$ large makes the phase change $u|t'-t|$ small enough, and $at'\to0$ uniformly. Both endpoints stay inside the principal retained interval. Choose the error $+\beta$ or $-\beta$ in the derivative's direction and use zero error elsewhere. The observed score then increases by at least $c_m\beta t$ on the subset and never decreases.
+
+Write $b(t)=t/(t^2+1/4)$. Riemann–von Mangoldt and partial summation give
+$$
+ \sum_{L<\gamma\le U} b(\gamma)\sim\frac{\log^2U-\log^2L}{4\pi}\asymp\log K\log\log K.
+$$
+The counting remainder contributes $O(\log L/L)$ and replacing $b(t)$ by $1/t$ in the main asymptotic costs $O(\log L/L^2)$. Applying Landau at $m^2$ to the same weight gives $\sum_{L<\gamma\le U} b(\gamma)\cos(2u\gamma)=O_m(\log(U/L)+\log^2(2+L)/L)$, which is smaller than the positive weight sum. Thus the weighted sum of $\sin^2(u\gamma)$ is asymptotically half the total. The pointwise inequality $\sin^2 x\le1/4+(3/4)\mathbf1\{|\sin x|\ge1/2\}$ implies that the selected subset carries a fixed positive fraction of the weight. Since $H\ge K$, its resulting expectation of score increase is at least $c_m\beta\log K\log\log K=c_m\lambda a^2K$ after Poisson normalization. The upper error estimate already proved bounds the normalized expectation by a constant at this precision order. On the chosen band the score change is at most $C_m\beta t$ by the derivative estimate, so the second moment of the change is $O_m(\beta^2K\log K)$. With $n\sim sK\log K$, the variance of its sample average divided by $a^4K^2$ tends to zero. The added normalized bias is therefore concentrated and has a positive lower bound. Along a subsequence it converges to a positive value, shifting the ideal Gaussian calibration. Larger budgets allow the same chosen errors. This proves sharpness for the specified statistic and adversarial error model.
