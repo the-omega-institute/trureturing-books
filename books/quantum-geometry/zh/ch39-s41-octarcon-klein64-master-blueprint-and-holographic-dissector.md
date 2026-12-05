@@ -841,7 +841,7 @@ $$
 :::
 
 ::: {.proof #pf-ch39-klein64-output-plane-symmetries}
-把全矩阵写成 $N=(I_8+B\otimes I_4)/8$ 后，纯度只取决于 $Z^2+X^2$。将坐标平面的有理旋转和反射提升到八维，再限制到可达椭圆与原生门群，即得各层的作用。[附录 J.5 的完整证明](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-output-plane-symmetry-proof)
+对全矩阵 $N=S(X,Z)\otimes I_4/4$，纯度为 $(1+Z^2+X^2)/8$。将坐标平面的有理旋转和反射提升到八维，再限制到可达椭圆与原生门群，即得各层的作用。[附录 J.5 的完整证明](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-output-plane-symmetry-proof)
 :::
 
 固定双叶信道的保留因子后，制备方式决定哪些输出能够精确到达。这里的有理纯态是矩阵元素为有理数的秩一正交投影。它可以由非零有理向量生成，归一化后的单位振幅则可能含有根式。例如，两叶首坐标等幅同相时，投影的非零元素都是 $1/2$，单位向量的非零振幅是 $1/\sqrt{2}$。

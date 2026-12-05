@@ -841,7 +841,7 @@ In this equal-weight channel model, discard the gate labels and keep the sheet b
 :::
 
 ::: {.proof #pf-ch39-klein64-output-plane-symmetries}
-Writing the full matrix as $N=(I_8+B\otimes I_4)/8$ makes its purity a function of $Z^2+X^2$. Lifting the rational rotations and reflections to eight dimensions gives the plane action, which can then be restricted to the reachable ellipse and the native gate group. [Full proof in Appendix J.5](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-output-plane-symmetry-proof)
+The full matrix $N=S(X,Z)\otimes I_4/4$ has purity $(1+Z^2+X^2)/8$. Lifting the rational rotations and reflections to eight dimensions gives the plane action, which can then be restricted to the reachable ellipse and the native gate group. [Full proof in Appendix J.5](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-output-plane-symmetry-proof)
 :::
 
 At a fixed retention factor, the preparation determines which outputs the two-sheet channel can reach exactly. A rational pure state here is a rank-one orthogonal projector with rational entries. A nonzero rational vector generates the projector, and its unit normalization may have irrational amplitudes. For example, an equal, in-phase superposition of the first coordinate on each sheet has projector entries $1/2$ wherever they are nonzero, while its nonzero unit amplitudes are $1/\sqrt{2}$.
