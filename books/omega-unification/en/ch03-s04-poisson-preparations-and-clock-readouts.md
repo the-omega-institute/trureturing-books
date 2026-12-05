@@ -9,6 +9,10 @@ $$
  Z_a(u)=\sum_\gamma \frac{a}{a^2+(u-\gamma)^2}
        =\operatorname{Re}\frac{\xi'}{\xi}(1/2+a+iu).
 $$
+<a id="ou-center-zero-effective-source"></a>
+
+**How can the full law centered at zero be sampled exactly?** `ARGUED / MODEL` Set $u=0$ and width $b>0$, retaining both signs and every analytic multiplicity as labels $(\sigma,k)$, with original probabilities $p_{(\sigma,k)}=A_b/(b^2+\gamma_k^2)$ and $A_b=b/Z_b(0)$. [Exact Sampling and Costs of Zero Occurrences](appendix-c-effective-zero-occurrence-sampling.md#ou-zero-occurrence-main) constructs requested-precision rank enclosures and exact fair-bit sampling from the actual $\xi$ function: uniformly relative to any Cauchy name of $b$, and autonomously for computable $b$, with expected bit count between $H(p)$ and $H(p)+7$. Mean rank and absolute height are infinite; [actual costs](appendix-c-effective-zero-occurrence-sampling.md#ou-zero-occurrence-cost-integral) require a separate integrability proof. This result concerns center zero; other centers, geometric couplings and actual random sources below retain their own contracts.
+
 Take $u=\gamma_{11431}$. The central zero's fraction is $1/[aZ_a(u)]$. Its reciprocal is one plus the sum over the other zeros of $a^2/[a^2+(u-\gamma)^2]$, hence increases strictly with $a$. The two adjacent indexed zeros are separated from the center. Evaluating the logarithmic derivative by its zeta and gamma factors and bracketing the half-weight crossing gives $0.486195579875<a<0.486195579878$ at that crossing.
 
 At widths $0.1$, $0.5$ and $1$, respectively, the central fractions are approximately $0.94825$, $0.48888$ and $0.26080$. The nineteen positive ordinates from $11422$ to $11440$ together carry $0.99716$, $0.96348$ and $0.92237$. The denominator includes both signs of every zero, including all heights outside the finite window. Thus a Poisson weighting of the arithmetic shell can favor its central label strongly, with a quantitative resolution cost. The center and the map from each label to a physical observable remain model inputs.

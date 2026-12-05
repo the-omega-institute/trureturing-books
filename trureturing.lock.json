@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "89c4cf3c17d1534c4feba7caaeedc63b9e83877d",
-  "pinned_at": "2026-12-05T01:26:04Z",
+  "pinned_at": "2026-12-05T01:47:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1854,6 +1854,71 @@
       "statement_id": "sha256:581ed9e7dc714d2a0501b4ef30aed3d765e5910c4ad0f89a6cd893136f0f6ffe",
       "line": 511,
       "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.eventually_unique_higher_truncated_gap_root": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.GapAsymptotics.NymanFixedOrderRootDisplacement.eventually_unique_higher_truncated_gap_root",
+      "kind": "theorem",
+      "statement_id": "sha256:e07d52e3814790c5d4c2c949b8cbca1f715db655016a81394cd02c66bd62df33",
+      "line": 438,
+      "signature": "theorem eventually_unique_higher_truncated_gap_root (k r : ℕ) (p q : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) : let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.higher_gap_root_displacement": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.GapAsymptotics.NymanFixedOrderRootDisplacement.higher_gap_root_displacement",
+      "kind": "theorem",
+      "statement_id": "sha256:e07d52e3814790c5d4c2c949b8cbca1f715db655016a81394cd02c66bd62df33",
+      "line": 448,
+      "signature": "theorem higher_gap_root_displacement (k r : ℕ) (hr : 0 < r) (p q z w : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) (hz : ∀ᶠ t in 𝓝[>] (0 : ℝ), z t ∈ Ioo 0 (clusterDepth (q t) 1) ∧ derivative (p t) (q t) k 1 (z t) = 0) (hw : ∀ᶠ t in 𝓝[>] (0 : ℝ), w t ∈ Icc (limitScale k / 2) (3 * limitScale k / 2) ∧ higherTruncatedBalance k r (p t) (q t) (gapScale k (p t) (q t)) (w t) = 0) : let l t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairHalfIntegerMass_formula": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.GapAsymptotics.NymanFixedOrderRootDisplacement.pairHalfIntegerMass_formula",
+      "kind": "theorem",
+      "statement_id": "sha256:e07d52e3814790c5d4c2c949b8cbca1f715db655016a81394cd02c66bd62df33",
+      "line": 102,
+      "signature": "theorem pairHalfIntegerMass_formula {p q : ℝ} (hp : 0 ≤ p) (hpq : p < q) (r : ℕ) : gapHalfIntegerMass r 1 (![p,q] : Fin 2 → ℝ) = 2 * (q ^ (2*r+3) - p ^ (2*r+3)) / (q^2-p^2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairMoment_formula": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.GapAsymptotics.NymanFixedOrderRootDisplacement.pairMoment_formula",
+      "kind": "theorem",
+      "statement_id": "sha256:e07d52e3814790c5d4c2c949b8cbca1f715db655016a81394cd02c66bd62df33",
+      "line": 91,
+      "signature": "theorem pairMoment_formula {p q : ℝ} (hp : 0 ≤ p) (hpq : p < q) (r : ℕ) : gapMoment r 1 (![p,q] : Fin 2 → ℝ) = (q ^ (2*r+2) - p ^ (2*r+2)) / (q^2-p^2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairResidual_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.GapAsymptotics.NymanFixedOrderRootDisplacement.pairResidual_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:e07d52e3814790c5d4c2c949b8cbca1f715db655016a81394cd02c66bd62df33",
+      "line": 182,
+      "signature": "theorem pairResidual_bound (m r : ℕ) (hr : 0 < r) {p q a : ℝ} (ha : 0 < a) (hp : 0 ≤ p) (hpq : p < q) : let gaps : Fin 2 → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

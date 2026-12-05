@@ -745,6 +745,14 @@ $$
 
 Polarize the six ratios. The lowest eigenline still identifies the meridian and the ratio of the largest to the smallest eigenvalue still equals $K_t/2$. A finite spectrum can even consist of one unknown nonzero absolute height. When the ordinate scale is unknown, multiplying all heights by $c>0$ and dividing the gain by $c$ preserves every reading, leaving only their combined scale observable. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426460758)
 
+The reconstruction bound below applies when the six projectors span the symmetric matrices. A singular design leaves some matrices indistinguishable.
+
+<a id="mirror-arc-qomega-octarcon-six-rational-probes"></a>
+
+**MODEL · How much can six rational directions amplify readout errors?** In the [six-direction curvature experiment](#mirror-arc-qomega-octarcon-six-curvature-directions), view each normalized reading as $\operatorname{tr}(P_iM)$ for an unknown symmetric matrix $M$, with $P_i=v_iv_i^\top/\|v_i\|^2$. Measure the six readout errors in Euclidean norm and the linear reconstruction error in Frobenius norm. The worst-case amplification is $1/\sqrt{\lambda_{\min}(G)}$ for the Gram matrix $G_{ij}=\operatorname{tr}(P_iP_j)=\kappa(v_i,v_j)$. Its optimum over real directions is $\sqrt5/2$.
+
+The frame operator of the six measurements has trace six and Rayleigh quotient two along the unit trace direction $I/\sqrt3$. The remaining five traceless directions have mean quotient $4/5$. If the smallest eigenvalue reaches $4/5$, all five have that quotient and positivity forces the coupling to the trace direction to vanish. Every pair of distinct lines then has squared fidelity $1/5$. The six opposite-vertex axes of a regular icosahedron attain this value. For rationally represented directions the normalized Bargmann triple product of any three would be rational, yet its required square is $1/125$. Rational probes can approach the optimum using $(0,1,\pm q),(1,\pm q,0),(\pm q,0,1)$ as $q$ tends to the golden ratio. Already at $q=13/8$ the error amplification is $233/208$, within $0.2\%$ of the real optimum. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426498020)
+
 #### Exact signed equivalence at the waist with an oblique departure {#ou-actual-geodesic-one-two-waist-oblique}
 
 At the waist, choose an oriented starting frame with meridional components $a_1=\langle e_1,U\rangle$ and $a_3=\langle e_3,U\rangle$ satisfying
