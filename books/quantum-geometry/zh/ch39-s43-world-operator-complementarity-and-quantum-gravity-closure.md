@@ -181,7 +181,7 @@
 
    若制备装置固定一个未知的沃尔什标签并反复独立制备，最优判别是逐份读出沃尔什标签，再选出现次数最多的标签。剩余相干 $\delta=1-\eta$ 趋于零时，把误判率压到任意固定的 $0<e<7/8$ 所需的副本数按 $\delta^{-2}$ 增长。完全捏合时，任意份数的最优标签判别率仍为 $1/8$。这一重复制备模型给出的是标签辨识的样本代价。 [有限副本计数与误差界](https://github.com/the-omega-institute/trureturing-experiments/tree/1ab3c6ca5547db250f6724bfb89b92f6b9dbb4c5/experiments/quantum-geometry/world-operator-walsh-copies)。
 
-   若观测者只得到一个由翻转标签生成的经典记录，且记录至多取 $m$ 个值，$1\le m\le8$，则这个有限信道对系统与参考系的最优纠缠保真度为 $1-(8-m)\eta/8$。沃尔什翻转在迹内积下彼此正交，所以对每个记录，任何量子恢复的保真度贡献都受该记录与最可能翻转的联合概率所限。施行这个最可能的翻转便达到上界。完全捏合时，保真度为 $m/8$。在这一记录模型里，精确恢复需要八个可区分的记录值。 [记录预算与有理数复算](https://github.com/the-omega-institute/trureturing-experiments/tree/5b6cb9b2532a4bbd145a15a817c115fb143801d0/experiments/quantum-geometry/world-operator-phase-record)。
+   若观测者只得到一个由翻转标签生成的经典记录，且记录至多取 $m$ 个值，$1\le m\le8$，则这个有限信道对系统与参考系的最优纠缠保真度为 $1-(8-m)\eta/8$。沃尔什翻转在迹内积下彼此正交，所以对每个记录，任何量子恢复的保真度贡献都受该记录与最可能翻转的联合概率所限。施行这个最可能的翻转便达到上界。完全捏合时，保真度为 $m/8$，因此精确恢复需要八个可区分的记录值。 [记录预算与有理数复算](https://github.com/the-omega-institute/trureturing-experiments/tree/5b6cb9b2532a4bbd145a15a817c115fb143801d0/experiments/quantum-geometry/world-operator-phase-record)。
 
 下表汇总五大量子引力百年死结的传统连续统症结与 `RFOG` 世界算符候选机制：
 
