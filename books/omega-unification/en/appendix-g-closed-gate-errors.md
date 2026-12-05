@@ -755,7 +755,7 @@ The frame operator of the six measurements has trace six and Rayleigh quotient t
 
 <a id="mirror-arc-qomega-route-clock-refresh"></a>
 
-**MODEL · When does an accidental refresh mask the path difference?** In the [spectral curvature experiment](#mirror-arc-qomega-spectrum-independent-curvature), use independent signed zero heights on the two routes with probability $q_L$ and one shared draw otherwise. Let $\phi(t)=\mathbb E\cos(t\gamma)$ under a symmetric height law. Write $x=\kappa C_2,\ y=\kappa C_3$. A single long leg on each route gives $x,y\sim bL^2$ with $b=\kappa |dN_p(v)|^2/2$, whereas their accumulated clock difference gives $\delta=x-y\sim aL^4$, $a=2\kappa\beta_v|dN_p(v)|^2>0$. The mixed cosine deficit is exactly
+**MODEL · When does an accidental refresh mask the path difference?** In the [spectral curvature experiment](#mirror-arc-qomega-spectrum-independent-curvature), use independent signed zero heights on the two routes with probability $q_L$ and one shared draw otherwise. Let $\phi(t)=\mathbb E\cos(t\gamma)$ under a symmetric height law. Write $x=\kappa C_2,\ y=\kappa C_3$. A single long leg on each route gives $x,y\sim bL^2$ with $b=\kappa |dN_p(v)|^2/2$, whereas their accumulated clock difference gives $\delta=x-y\sim aL^4$, $a=2\kappa\beta_v|dN_p(v)|^2>0$. `ARGUED` Conditioning on whether the draw is shared and using symmetry of the height law gives the mixed cosine deficit
 
 $$
 D(x,y)=(1-q_L)[1-\phi(\delta)]+q_L[1-\phi(x)\phi(y)] .
@@ -763,7 +763,7 @@ $$
 
 For the centered full Poisson law at width $1/2$, the independent term divided by the shared term is asymptotic to $(b/a)L^{-2}$. Preserving the shared leading coefficient requires and suffices that $q_L=o(L^2)$. For a height law of finite positive second moment the ratio is asymptotic to $(2b^2/a^2)L^{-4}$, so the condition becomes $q_L=o(L^4)$.
 
-Compare each route against itself using the same refresh probability. Subtracting the mean of the two self deficits from the cross deficit leaves exactly $(1-q_L)[1-\phi(\delta)]+q_L[\phi(x)-\phi(y)]^2/2$. The last term is $O(L^8\log^2(1/L))$ for the full spectrum by differentiating the local explicit formula, and $O(L^{12})$ for the finite-moment law by $|\phi'(t)|\le |t|\mathbb E[\gamma^2]$. For fixed $q<1$, the common retention factor $1-q$ cancels in directional ratios of the corrected population deficits. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426651946)
+Compare each route against itself using the same refresh probability. Subtracting the mean of the two self deficits from the cross deficit leaves exactly $(1-q_L)[1-\phi(\delta)]+q_L[\phi(x)-\phi(y)]^2/2$. The last term is $O(L^8\log^2(1/L))$ for the full spectrum by differentiating the local explicit formula, and $O(L^{12})$ for the finite-moment law by $|\phi'(t)|\le |t|\mathbb E[\gamma^2]$. For fixed $q<1$, the common retention factor $1-q$ cancels in the limiting directional ratios of the corrected population deficits as $L\to0$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426651946)
 
 #### Exact signed equivalence at the waist with an oblique departure {#ou-actual-geodesic-one-two-waist-oblique}
 

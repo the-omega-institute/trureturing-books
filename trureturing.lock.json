@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "207bd69d00ab55d919e0cd2841dfc0cb264b9de0",
-  "pinned_at": "2026-12-05T00:46:22Z",
+  "pinned_at": "2026-12-05T01:18:18Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1841,6 +1841,71 @@
       "statement_id": "sha256:581ed9e7dc714d2a0501b4ef30aed3d765e5910c4ad0f89a6cd893136f0f6ffe",
       "line": 511,
       "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.eventually_unique_higher_truncated_gap_root": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.GapAsymptotics.NymanFixedOrderRootDisplacement.eventually_unique_higher_truncated_gap_root",
+      "kind": "theorem",
+      "statement_id": "sha256:e07d52e3814790c5d4c2c949b8cbca1f715db655016a81394cd02c66bd62df33",
+      "line": 438,
+      "signature": "theorem eventually_unique_higher_truncated_gap_root (k r : ℕ) (p q : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) : let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.higher_gap_root_displacement": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.GapAsymptotics.NymanFixedOrderRootDisplacement.higher_gap_root_displacement",
+      "kind": "theorem",
+      "statement_id": "sha256:e07d52e3814790c5d4c2c949b8cbca1f715db655016a81394cd02c66bd62df33",
+      "line": 448,
+      "signature": "theorem higher_gap_root_displacement (k r : ℕ) (hr : 0 < r) (p q z w : ℝ → ℝ) (hq : Tendsto q (𝓝[>] 0) (𝓝 0)) (hpq : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < p t ∧ p t < q t) (hz : ∀ᶠ t in 𝓝[>] (0 : ℝ), z t ∈ Ioo 0 (clusterDepth (q t) 1) ∧ derivative (p t) (q t) k 1 (z t) = 0) (hw : ∀ᶠ t in 𝓝[>] (0 : ℝ), w t ∈ Icc (limitScale k / 2) (3 * limitScale k / 2) ∧ higherTruncatedBalance k r (p t) (q t) (gapScale k (p t) (q t)) (w t) = 0) : let l t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairHalfIntegerMass_formula": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.GapAsymptotics.NymanFixedOrderRootDisplacement.pairHalfIntegerMass_formula",
+      "kind": "theorem",
+      "statement_id": "sha256:e07d52e3814790c5d4c2c949b8cbca1f715db655016a81394cd02c66bd62df33",
+      "line": 102,
+      "signature": "theorem pairHalfIntegerMass_formula {p q : ℝ} (hp : 0 ≤ p) (hpq : p < q) (r : ℕ) : gapHalfIntegerMass r 1 (![p,q] : Fin 2 → ℝ) = 2 * (q ^ (2*r+3) - p ^ (2*r+3)) / (q^2-p^2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairMoment_formula": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.GapAsymptotics.NymanFixedOrderRootDisplacement.pairMoment_formula",
+      "kind": "theorem",
+      "statement_id": "sha256:e07d52e3814790c5d4c2c949b8cbca1f715db655016a81394cd02c66bd62df33",
+      "line": 91,
+      "signature": "theorem pairMoment_formula {p q : ℝ} (hp : 0 ≤ p) (hpq : p < q) (r : ℕ) : gapMoment r 1 (![p,q] : Fin 2 → ℝ) = (q ^ (2*r+2) - p ^ (2*r+2)) / (q^2-p^2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairResidual_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.GapAsymptotics.NymanFixedOrderRootDisplacement.pairResidual_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:e07d52e3814790c5d4c2c949b8cbca1f715db655016a81394cd02c66bd62df33",
+      "line": 182,
+      "signature": "theorem pairResidual_bound (m r : ℕ) (hr : 0 < r) {p q a : ℝ} (ha : 0 < a) (hp : 0 ≤ p) (hpq : p < q) : let gaps : Fin 2 → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -16540,6 +16605,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.card_objects_mod_three": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantSlotSymmetry.card_objects_mod_three",
+      "kind": "theorem",
+      "statement_id": "sha256:e825f73c839b513b93058c9197b8a150dfcb0a469d8ef90c73f9249c34d7306f",
+      "line": 71,
+      "signature": "theorem card_objects_mod_three (I Y : Type*) [Fintype Y] (s : Function.End Y) (e : (I → Digit) ≃ (Y × Y)) (he : ∀ w, e (fun i => rotate (w i)) = Prod.map s s (e w)) : Fintype.card Y ≡ 1 [MOD 3]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.evenEncoder_natural": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantSlotSymmetry.evenEncoder_natural",
+      "kind": "theorem",
+      "statement_id": "sha256:e825f73c839b513b93058c9197b8a150dfcb0a469d8ef90c73f9249c34d7306f",
+      "line": 53,
+      "signature": "theorem evenEncoder_natural (I : Type*) (g : Equiv.Perm (Fin 3)) (w : I → Digit × Digit) : evenEncoder I (fun i => Prod.map (Option.map g) (Option.map g) (w i)) = actSlot (fun v i => Option.map g (v i)) (reverses g) (evenEncoder I w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.literal_transpose_obstruction": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantSlotSymmetry.literal_transpose_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:e825f73c839b513b93058c9197b8a150dfcb0a469d8ef90c73f9249c34d7306f",
+      "line": 106,
+      "signature": "theorem literal_transpose_obstruction (I Y : Type*) [Nonempty I] (e : (I → Digit) ≃ (Y × Y)) (s : Y → Y) (b : Bool) (mirror : ∀ w, e (fun i => reflect (w i)) = (e w).swap) : ¬ ∀ w, e (fun i => rotate (w i)) = actSlot s b (e w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/OctantThirdCornerOverlap.every_budget": {
       "module": "D5/S3/Geometry/UnitQuaternions/OctantThirdCornerOverlap",
       "name": "D5.S3.Geometry.UnitQuaternions.OctantThirdCornerOverlap.every_budget",
@@ -26314,6 +26418,19 @@
       "statement_id": "sha256:645a742c6e7896714552969915b3f0e356a2d17c84ca74f4375ceb0b525a04bb",
       "line": 32,
       "signature": "theorem nonselective_recording_marginal {System Outcome : Type*} [Fintype System] [DecidableEq System] [Fintype Outcome] [DecidableEq Outcome] (projector : Outcome -> Matrix System System ℂ) (projectorSelfAdjoint : forall a, Matrix.conjTranspose (projector a) = projector a) (projectorOrthogonal : forall a b, projector a * projector b = if a = b then projector a else 0) (projectorComplete : ∑ a, projector a = 1) (rho : Matrix System System ℂ) : let recording : Matrix (System × Outcome) System ℂ"
+    },
+    "D5/S3/Quantum/Decoherence/PechukasAssignment.positive_consistent_assignment_iff_product": {
+      "module": "D5/S3/Quantum/Decoherence/PechukasAssignment",
+      "name": "D5.S3.Quantum.Decoherence.PechukasAssignment.positive_consistent_assignment_iff_product",
+      "kind": "theorem",
+      "statement_id": "sha256:3f31ed2c820850e03ad6af9407f2f0535d702c7caafc587bc9aaa33ce1144df9",
+      "line": 135,
+      "signature": "theorem positive_consistent_assignment_iff_product [Nonempty S] (F : Matrix S S ℂ →ₗ[ℂ] Matrix (S × E) (S × E) ℂ) : (∀ ρ, ρ.PosSemidef → ρ.trace = 1 → (F ρ).PosSemidef ∧ partialTraceRight (F ρ) = ρ) ↔ ∃ τ : Matrix E E ℂ, τ.PosSemidef ∧ τ.trace = 1 ∧ ∀ X, F X = X ⊗ₖ τ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect": {
       "module": "D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect",

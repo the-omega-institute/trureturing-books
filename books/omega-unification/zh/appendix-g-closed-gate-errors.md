@@ -755,7 +755,7 @@ $$
 
 <a id="mirror-arc-qomega-route-clock-refresh"></a>
 
-**模型 · 途中换钟会掩盖多短的路径差异？** 在[谱曲率实验](#mirror-arc-qomega-spectrum-independent-curvature)中，设每次比较以概率 $q_L$ 为两条路线独立抽取带号零点高度，其余比较共用一次抽样。记 $\phi(t)=\mathbb E\cos(t\gamma)$，使用对称高度律。设 $x=\kappa C_2,\ y=\kappa C_3$。两条路径均有一条长腿，故 $x,y\sim bL^2$，$b=\kappa |dN_p(v)|^2/2$；累计钟差则为 $\delta=x-y\sim aL^4$，$a=2\kappa\beta_v|dN_p(v)|^2>0$。混合后的余弦亏损恰为
+**模型 · 途中换钟会掩盖多短的路径差异？** 在[谱曲率实验](#mirror-arc-qomega-spectrum-independent-curvature)中，设每次比较以概率 $q_L$ 为两条路线独立抽取带号零点高度，其余比较共用一次抽样。记 $\phi(t)=\mathbb E\cos(t\gamma)$，使用对称高度律。设 $x=\kappa C_2,\ y=\kappa C_3$。两条路径均有一条长腿，故 $x,y\sim bL^2$，$b=\kappa |dN_p(v)|^2/2$；累计钟差则为 $\delta=x-y\sim aL^4$，$a=2\kappa\beta_v|dN_p(v)|^2>0$。`ARGUED` 对是否共用抽样分别取条件期望，再用高度律的对称性，得到混合余弦亏损
 
 $$
 D(x,y)=(1-q_L)[1-\phi(\delta)]+q_L[1-\phi(x)\phi(y)] .
@@ -763,7 +763,7 @@ $$
 
 在以零为中心、宽度 $1/2$ 的全谱泊松律下，独立项与共钟项之比渐近于 $(b/a)L^{-2}$。保持共钟首项系数的充要条件是 $q_L=o(L^2)$。在有限且非零二阶矩的高度律下，该比值渐近于 $(2b^2/a^2)L^{-4}$，所需条件收紧为 $q_L=o(L^4)$。
 
-同样的刷新概率下，把每条路径与自己再比一次。交叉亏损减去两个自比较亏损的平均值，精确剩下 $(1-q_L)[1-\phi(\delta)]+q_L[\phi(x)-\phi(y)]^2/2$。最后一项在全谱律下为 $O(L^8\log^2(1/L))$，在有限二阶矩下为 $O(L^{12})$，这分别由显式公式的导数界和 $|\phi'(t)|\le |t|\mathbb E[\gamma^2]$ 得到。固定 $q<1$ 时，在不同方向上比对经过自比较校正的总体亏损，公共因子 $1-q$ 便约去。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426651946)
+同样的刷新概率下，把每条路径与自己再比一次。交叉亏损减去两个自比较亏损的平均值，精确剩下 $(1-q_L)[1-\phi(\delta)]+q_L[\phi(x)-\phi(y)]^2/2$。最后一项在全谱律下为 $O(L^8\log^2(1/L))$，在有限二阶矩下为 $O(L^{12})$，这分别由显式公式的导数界和 $|\phi'(t)|\le |t|\mathbb E[\gamma^2]$ 得到。固定 $q<1$ 时，比较不同方向上自比较校正后的总体亏损，公共因子 $1-q$ 在 $L\to0$ 的方向比极限中约去。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426651946)
 
 #### 腰部斜向出发时的精确带号等价 {#ou-actual-geodesic-one-two-waist-oblique}
 

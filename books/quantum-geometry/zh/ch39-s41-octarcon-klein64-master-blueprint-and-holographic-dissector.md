@@ -182,6 +182,8 @@ $$
 
 看到第一个非中心子位时，还能给三个标号共同定一个精度预算。若它出现在第 $d$ 个四分子步（从 $1$ 起数），三个读者此前都读 $3$，这一步分别读 $0,1,2$。此后每步的数字差至多为 $2$，整个后缀至多抵消 $(2/3)4^{-d}$ 的归一化地址差。因此在该记录的所有充分大深度，至少两个标号的分离位数不超过 $2d+4$，其中至少一个不超过 $2d+2$。例如首角在第三个子步时，三个读数中最低精度的逐深度上极限为 $7$ 位或 $8$ 位。[三标号的地址间隔与精度界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428858987)
 
+有限前缀还能确定这个上极限 $Z=\limsup_{t\to\infty}\min_i T_i(t)$。把首角读到 $2$ 和 $0$ 的标号分别记为 $H,L$，其归一化无限地址为 $U_H,U_L$。若 $d=1$，取 $\tau=1/2$，否则取 $\tau=4^{-d}$。读满 $n$ 个子步后，两地址的有理前缀区间宽度各为 $4^{-n}$。一旦区间能严格判定 $U_H-e^\tau U_L$ 的符号，每种无限续写都给出同一 $Z$。当 $d\ge2$ 时，正号给出 $2d+1$，负号给出 $2d+2$。例如 $d=1$ 时，首角后接中心给出 $U_H/U_L\le28/19<e^{1/2}$，故 $Z=3$。若头四步均读到同一对角位 $(2,0)$，则 $U_H/U_L\ge426/257>e^{1/2}$，故 $Z=2$。利用两标号共同允许的尾数范围，首角之后还需读取的最坏子步数对 $d=1,2,3,4,5$ 依次为 $40,2,8,13,14$，对 $d\ge6$ 则为 $2d+2$。每个数都能取到。唯一不能靠有限前缀判定的是无限全中心记录，此时 $Z=+\infty$。对每个输入态，条件 Born 平均读步数有限。[有限前缀判据与平均读步数的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429098568) · [最坏读步数的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429191051)
+
 只输出「三个标号中至少一个地址被奇数 $M\ge3$ 整除」，流式读者要记住多少状态？读者必须能在任意整帧结束时回答，计入全部持久记忆。按**当前**偏移 $j=0,1,2$ 排列三个地址余数 $x_j$。蓝图中心使 $x'_j=4x_j+3$，蓝图角 $b\in\{1,2,3\}$ 使 $x'_j=4x_{j-(b-1)}+j$，其中下标取模三、地址取模 $M$。这种排列已记录换标的作用。令 $g=\gcd(M,9)$。同一充分大的深度能达到全部 $M^3/g$ 个相容状态。任取两个不同状态，总有同一段合法蓝图续写使两者输出相反。因此精确经典读者恰需 $M^3/g$ 个状态，零误差量子读者也恰需这么多维。可区分的前缀必须占据正交子空间，而每帧在这些状态上的置换可直接作用于一组正交基。模 $9$ 时是 $81$ 个状态，即 $7$ 个量子比特。取 $M$ 为 $\operatorname{lcm}(1,\ldots,3157846)$ 的奇部时，$\lceil\log_2(M^3/9)\rceil=13\,667\,536$ 个量子比特。[定长区分续写与记忆下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7424273023)。
 
 若终点允许回答「无结论」，三个量子比特就能单侧确证三个余数全部非零。设 $s$ 是公开的四进子步数，取 $r_j=4^{-s}x_j\bmod M$。第 $j$ 个比特存于 $(|0\rangle+e^{2\pi i r_j/M}|1\rangle)/\sqrt2$。蓝图每步只需交换比特的位置并施加已知相位。选定终点后，只测一次 $|---\rangle$，点击概率为 $\prod_{j=0}^2\sin^2(\pi r_j/M)$。只要任一地址被 $M$ 整除，此概率就是零，否则严格为正。大模数时成功概率可以很小。对上述有限窗口所用的 $M$，八个同层前缀和八段等长续写给出零概率与正概率的三角矩阵，所以八维也是下界。 [单侧测量与最小维数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7424642892)。
@@ -260,11 +262,11 @@ $$
 :::
 
 ::: {.proof #pf-klein64-slot-symmetry}
-用 $*$ 记中央子面，用 $1,2,3$ 记三个角。给中央子面的每个边中点贴上原边缺少的顶点号。对留住角 $i$ 的子面，把从 $i$ 通往 $j$ 的边中点贴上 $j$。这样，坐标置换逐位作用在地址上。轮换三个坐标只固定全取中央的一个词。另一方面，保持复合的双射必把恒等箭头置换为恒等箭头。若对象置换为 $\sigma$，唯一的箭头 $i\to j$ 就须变成 $\sigma(i)\to\sigma(j)$；反序时再交换端点。三阶轮换必保持复合，因为它在二阶的顺序符号上作用平凡。若它固定 $f$ 个对象，便固定 $f^2$ 个槽。于是 $f=1$，其余对象三个一组，故 $2^L\equiv1\pmod3$。三级有八个对象，可能的 $f$ 是 $2,5,8$，固定槽最少四个。
+用 $*$ 记中央子面，用 $1,2,3$ 记三个角。给中央子面的每个边中点贴上原边缺少的顶点号。对留住角 $i$ 的子面，把从 $i$ 通往 $j$ 的边中点贴上 $j$。这样，坐标置换逐位作用在地址上。轮换三个坐标只固定全取中央的一个词。另一方面，保持复合的双射必把恒等箭头置换为恒等箭头。若对象置换为 $\sigma$，唯一的箭头 $i\to j$ 就须变成 $\sigma(i)\to\sigma(j)$；反序时再交换端点。三阶轮换必保持复合，因为它在二阶的顺序符号上作用平凡。若它固定 $f$ 个对象，便固定 $f^2$ 个槽。于是 $f=1$，其余对象三个一组，故 $2^L\equiv1\pmod3$。三级有八个对象，可能的 $f$ 是 $2,5,8$，固定槽最少四个。在逐位轮换的符号地址上，Lean 对任意有限对象集与任意端点映射给出[对象数的模三条件](lean:D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.card_objects_mod_three)。
 
-偶深度可以两位一组编码。取对象字母表 $A=\{*,1,2,3\}$。在 $A\times A$ 上同时重排两端，奇置换再反转箭头。相同的两位原样输出。若 $(i,j,k)$ 为循环顺序，把 $(*,i)$ 编成 $(j,k)$，把 $(i,*)$ 编成 $(k,j)$。对两个不同的角 $(i,j)$，令 $k$ 为余下的角。若 $(i,j,k)$ 为循环顺序就输出 $(*,k)$，否则输出 $(k,*)$。这给出十六个槽的双射。偶置换保循环顺序，奇置换倒转它，故各项均满足所需对称性。逐组拼接箭头两端便得到任意偶深度的编号。
+偶深度可以两位一组编码。取对象字母表 $A=\{*,1,2,3\}$。在 $A\times A$ 上同时重排两端，奇置换再反转箭头。相同的两位原样输出。若 $(i,j,k)$ 为循环顺序，把 $(*,i)$ 编成 $(j,k)$，把 $(i,*)$ 编成 $(k,j)$。对两个不同的角 $(i,j)$，令 $k$ 为余下的角。若 $(i,j,k)$ 为循环顺序就输出 $(*,k)$，否则输出 $(k,*)$。这给出十六个槽的双射。偶置换保循环顺序，奇置换倒转它，故各项均满足所需对称性。逐组拼接箭头两端便得到任意偶深度的编号。任取块的位置集合，各组分别编码后再拼成两个端点词，[逐块等变性](lean:D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.evenEncoder_natural)适用于全部六个坐标置换。
 
-最后，单纯的转置 $(i,j)\mapsto(j,i)$ 与同时重排两端以及反转箭头都可交换。若指定一个镜面恰为转置，三个共轭镜面便只能给出同一个变换，两镜面之积就固定全部槽。但相应三阶转动会移动角子面。单个镜面仍可单独取作转置：它在每个不变父面内固定中央和一个角，因此在深度 $L$ 固定 $2^L$ 个面，恰与转置固定的对角槽数相等。其余面和槽都两两交换，可逐对编号。
+最后，单纯的转置 $(i,j)\mapsto(j,i)$ 与同时重排两端以及反转箭头都可交换。若指定一个镜面恰为转置，三个共轭镜面便只能给出同一个变换，两镜面之积就固定全部槽。但相应三阶转动会移动角子面。单个镜面仍可单独取作转置：它在每个不变父面内固定中央和一个角，因此在深度 $L$ 固定 $2^L$ 个面，恰与转置固定的对角槽数相等。其余面和槽都两两交换，可逐对编号。在非空位置集上，[字面转置障碍](lean:D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.literal_transpose_obstruction)直接用全取同一角的词区分两种作用顺序。
 :::
 
 要在同一地址空间中同时计算两端的复合与全部坐标置换，可以明确指定允许的运算。以 $V=M_8(\mathbb Q)$ 的 $64$ 个矩阵单位为地址基，允许左乘 $L_A(X)=AX$ 和右乘 $R_B(X)=XB$。例如，从地址 $(i,j)$ 到地址 $(a,b)$ 的单独跃迁为
@@ -378,6 +380,8 @@ $$
 :::
 
 沿球面闭路展平后，八个象限的坐标可能被重排。若要求密度帧在这些重标号下保持相同，几何读者还能分辨哪些地址？把八个振幅标签取为三个坐标的符号。标架群置换坐标并翻转偶数个符号，所以符号乘积为正的四个标签是一组。用对顶映射为另外四个配上相同的四面体顶点编号。这时每个标架变换对两组施加同一个 $S_4$ 置换。[球面展开与标架群](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7425087033)
+
+若五个比特各自发生独立退极化，误差取决于总自旋的分布。[含噪顶点的最优翻面](appendix-j-s06-depolarized-cube-antipode.md)
 
 ::: {.theorem #thm-klein64-cube-antipode title="立方体八条射线的翻面代价" status="written-proof" proof="pf-klein64-cube-antipode" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Copy cost of reversing the cube rays" request="https://github.com/the-omega-institute/trureturing-requests/issues/1523"}
 把正四面体四个顶点及其对跖点视为 Bloch 球上的八个纯量子比特态。给定其中一个未知态的 $N$ 份相同副本，若完全正、迹不增的成功分支必须精确输出它的对跖态，则最优最坏情形成功率在 $1\le N\le3$ 时为零，在 $N=4$ 时为 $2/3$，在 $N\ge5$ 时为一。若要求在这八个态上实现沿闭路展开八分体所得的任一反向球面等距，成功率相同。
@@ -504,7 +508,7 @@ $$
 
    - **细分后还能读回同一张密度表吗？** 把母地址 $(i,j)$ 的末尾各添一位，四个子地址就是 $(2i+u,2j+v)$，其中 $u,v\in\{0,1\}$。要求细层态经过一次部分迹就能恢复任意未知母态。下面的全态域赋值定理说明新增比特能携带什么信息。
 
-::: {.theorem #thm-klein64-consistent-assignment title="保持所有母态的线性赋值" status="written-proof" proof="pf-klein64-consistent-assignment" doi="10.1103/PhysRevA.81.012313" source="Theorem 1" request="https://github.com/the-omega-institute/trureturing-requests/issues/1460"}
+::: {.theorem #thm-klein64-consistent-assignment title="保持所有母态的线性赋值" lean="D5/S3/Quantum/Decoherence/PechukasAssignment.positive_consistent_assignment_iff_product"}
 设 $S,E$ 为非零有限维复希尔伯特空间。复线性映射 $\Lambda:\mathcal L(S)\to\mathcal L(S\otimes E)$ 在所有密度矩阵 $R$ 上均满足 $\Lambda(R)\succeq0$ 与 $\operatorname{Tr}_E\Lambda(R)=R$，当且仅当存在同一个 $E$ 上的密度矩阵 $\tau$，使每个 $X\in\mathcal L(S)$ 都满足 $\Lambda(X)=X\otimes\tau$。
 :::
 
