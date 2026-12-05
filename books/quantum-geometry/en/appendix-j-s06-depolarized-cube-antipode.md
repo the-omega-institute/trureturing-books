@@ -33,3 +33,25 @@ For order one the ensemble operator is $(I-(r/3)\sigma_1\cdot\sigma_2)/4$. The t
 At $r=0$ all eight preparations give the same input and the optimal worst-case error is $1/2$. At $r=1$ only the spin-$5/2$ block has weight and the error vanishes. The formula between these endpoints assumes five independent preparations.
 
 For example, take the symmetric Dicke state with one excitation relative to $v$. Every one-qubit marginal is $\rho_{3/5,v}$, and its joint state has the fixed error $d_1=2/3$. Five independent preparations with those same marginals have optimum $E(3/5)=681/3125$.
+
+How large a five-qubit error can a given single-qubit error conceal? When only the marginals have been calibrated, the worst case can be found exactly.
+
+::: {.theorem #thm-klein64-correlated-cube title="Optimal worst-case error with fixed marginals" status="written-proof" proof="pf-klein64-correlated-cube" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.6, Reversing cube inputs with fixed marginals" request="https://github.com/the-omega-institute/trureturing-requests/issues/1529"}
+Keep exact calibration at the eight pure vertices and allow any five-qubit density matrix whose single-qubit marginals all equal $(1-q)P_v+qP_{-v}$ for $0\le q\le1/2$ and an unknown vertex $v$. Put $t=5q$. The smallest possible worst-case error over these inputs and vertices, for a trace-preserving channel, is
+$$
+G(t)=\begin{cases}
+3t/4 & 0\le t\le12/11,\\
+(\sqrt{2(4-t)}+\sqrt{t-1})^2/9 & 12/11\le t\le2,\\
+1 & 2\le t\le5/2 .
+\end{cases}
+$$
+One channel attains the bound at every $q$. In particular, joint preparations can force certain failure as soon as the individual error probability reaches $2/5$.
+:::
+
+::: {.proof #pf-klein64-correlated-cube}
+Let $J$ count excitations along $-v$. The marginal condition implies $\mathbb E J=t$. The coefficient columns of the preceding proof give the symmetric-sector wrong-ray effect $F_{ij}=h_i^TC h_j/(\sqrt{\binom5i\binom5j}(1+z^2)^6)$. Reduction by $z^4=4z^2-1$ leaves just one off-diagonal pair $F_{14},F_{41}$, with squared modulus $2/9$. After choosing a phase the block on $j=1,4$ is the rank-one projector onto $u=(\sqrt{2/3},\sqrt{1/3})$. If the weight at $j=4$ is $s$, then $t=1+3s$. Positivity gives a maximum error $(\sqrt{2(1-s)/3}+\sqrt{s/3})^2$, achieved by a pure superposition with aligned phases.
+
+This concave arc peaks at one for $s=1/3$. Write $D=\operatorname{diag}(1,4)$ for $J$ on the block. The top eigenvalue of $D^{-1/2}uu^*D^{-1/2}$ is $2/3+1/12=3/4$, the slope of the tangent from the origin. A vector proportional to $D^{-1}u$ attains equality at $s=1/33$ and $t=12/11$. Join this tangent to the arc up to its peak and continue horizontally to $t=5$. The resulting concave function also majorizes the four diagonal points for $j=0,2,3,5$. Coherence between blocks contributes to neither the excitation count nor the error, so this gives an upper bound throughout the symmetric sector.
+
+On the arc the two excitation numbers differ by three. Their cross term vanishes in every one-qubit marginal, giving the required marginal states. Mixing the tangency state with $j=0$ attains the first segment. Mixing the peak state with $j=5$ attains the last. These inputs force the stated loss on every calibrated channel. To attain the same guarantee on the full space, measure membership in the symmetric sector, use the fixed channel there, and output $I/2$ on the complement. This measurement commutes with $J$. On the complement its excitation spectrum lies in $[1,4]$, where $G\ge1/2$. Concavity applied to the two conditional excitation means gives the bound $G(t)$ for every joint input. [Full boundary and attaining inputs](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428957211)
+:::
