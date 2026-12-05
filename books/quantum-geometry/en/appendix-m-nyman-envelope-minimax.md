@@ -829,23 +829,23 @@ The actual moment error belongs to the new box, so the actual direction satisfie
 
 **Evidence boundary for the inherited-factor refinement.** Independent exact reconstruction completed before reading this group's producer inputs, then exactly matched all $58$ component moments, $277$ power moments, $277$ positive masses and $76729$ first-cutoff kernel coefficients, with zero solve residuals. Independent $320$-bit interval replay used its own reconstructed moments, freshly built native Grams and directly inverted them at all $994$ cutoffs, checking complete budgets, $4970$ individual term intervals and the quantified infinite tail; analytic audit passed $5256$ exact assertions. Every strict decimal bound is compared with original outward dyadic endpoints. These are manual mathematical certificates, not Lean/kernel verification, and do not identify synthetic endpoints with actual moment error. [Derivation and evidence scope for the inherited-factor refinement](https://github.com/the-omega-institute/trureturing-books/issues/8028).
 
-## Thirty-one functions: coherent scalar errors also obstruct every center {#sec-appm-nyman-k31-minimax-obstruction}
+## Thirty-one functions: precision obstructions and the inherited floor {#sec-appm-nyman-k31-minimax-obstruction}
 
-The thirty-function cubic-$\Phi_{24}$ enclosure controls every invertible cutoff, but adding a direction changes both the native Gram geometry and the reciprocal enclosure. Retain cubic $\Phi_{24}$, seventh-order $\Phi_{30}$, order-one-hundred-twenty-seven $\Phi_{29}$, every other inherited factor and both quadrature factors, adding only first-order $\Phi_{31}$. The new optimal worst squared error exceeds one even when all component errors must arise from a single measurable scalar error. This is a **manual derivation, not formalized in Lean**, giving no lower bound on actual moment error.
+The thirty-function cubic-$\Phi_{24}$ enclosure controls every invertible cutoff, but adding a direction changes both the native Gram geometry and the reciprocal enclosure. Retain cubic $\Phi_{24}$, seventh-order $\Phi_{30}$, order-one-hundred-twenty-seven $\Phi_{29}$, every other inherited factor and both quadrature factors, comparing first-order, cubic, seventh-order and fifteenth-order $\Phi_{31}$ enclosures. Each precision increase strictly reduces the optimal worst squared error, but all four values remain above one even when all component errors must arise from a single measurable scalar error. The exact-reciprocal floor below then proves that sufficiently high orders bring the optimal robust error below one. This is a **manual derivation, not formalized in Lean**, giving no lower bound on actual moment error.
 
 **The new direction and complete reconstruction.** For $0\le x\le1$, put
 
 $$
 \begin{aligned}
 f&=\Phi_{31}=P_{31}=\sum_{r=0}^{30}x^r,\quad z=1-f/31\in[0,30/31],\\
-h^-&=(1+z)/31,\quad h^+=h^-+z^2,\\
-fh^-&=1-z^2,\quad fh^+-1=(f-1)z^2\ge0.
+h_r^-&=\frac1{31}\sum_{a=0}^{r}z^a,\quad h_r^+=h_r^-+z^{r+1},\quad r\in\{1,3,7,15\},\\
+fh_r^-&=1-z^{r+1},\quad fh_r^+-1=(f-1)z^{r+1}\ge0.
 \end{aligned}
 $$
 
-Thus $0<h^-\le1/f\le h^+$. Multiply the preceding group's $\widetilde H^{\pm}$ by $h^{\pm}$ to obtain the new $H^{\pm}$, and set $S=S_{31}=S_{30}\Phi_{31}$ and $Q_k=R_kS/P_k$ for $2\le k\le31$. Every quotient remains polynomial. Since $P_4$ already contains $\Phi_2\Phi_4$, no factor is added twice; the signed $\Phi_{30}$ variable remains in $[-29/70,1/2]$. The degrees of $S,Q_k$ are $307,306$, and $S(1)=72201776446800$.
+Thus $0<h_r^-\le1/f\le h_r^+$. Fix $r\in\{1,3,7,15\}$ throughout each argument below; unindexed enclosures, midpoints, error classes and centers belong to that precision. Multiply the preceding group's $\widetilde H^{\pm}$ by $h_r^{\pm}$ to obtain the new $H^{\pm}$, and set $S=S_{31}=S_{30}\Phi_{31}$ and $Q_k=R_kS/P_k$ for $2\le k\le31$. Every quotient remains polynomial. Since $P_4$ already contains $\Phi_2\Phi_4$, no factor is added twice; the signed $\Phi_{30}$ variable remains in $[-29/70,1/2]$. The degrees of $S,Q_k$ are $307,306$, and $S(1)=72201776446800$.
 
-Use the preceding complete integral formulas and Jacobian $4t^3$ with the new $H^{\pm},Q$ to rebuild $L,U,D=(U-L)/2,m=(U+L)/2,b,\widehat q$. The reciprocal products have degrees $6903,7210$, $D,m$ have degree $28855$, and component integrands degree at most $30082$. Recompute all $60$ component moments, $307$ power moments and $307$ Bernstein masses; all $29$ inherited midpoint coordinates change. Specifically, put
+Use the preceding complete integral formulas and Jacobian $4t^3$ with the new $H^{\pm},Q$ to rebuild $L,U,D=(U-L)/2,m=(U+L)/2,b,\widehat q$. The first-order reciprocal products have degrees $6903,7210$, $D,m$ have degree $28855$, and component integrands degree at most $30082$; the cubic values are $6963,7270$, $29095$ and $30322$, respectively; the seventh-order values are $7083,7390$, $29575$ and $30802$; the fifteenth-order values are $7323,7630$, $30535$ and $31762$. All four cases recompute all $60$ component moments, $307$ power moments and $307$ Bernstein masses. Adding the first-order direction changes all $29$ inherited midpoint coordinates; each increase from first-order to cubic, from cubic to seventh-order and from seventh-order to fifteenth-order precision changes all $30$ midpoint coordinates. Specifically, put
 
 $$
 \begin{aligned}
@@ -864,6 +864,33 @@ q-\widehat q\in\mathcal C\subseteq\mathcal B,\qquad\pm b\in\mathcal C.
 $$
 
 Here coherence requires only that one scalar error generate all moments; it does not assert that the endpoints are realizable by actual arithmetic error or independently selectable reciprocal-factor errors.
+
+**Precision comparison in one fixed space.** The factors satisfy
+
+$$
+\begin{aligned}
+h_3^--h_1^-&=z^2(1+z)/31\ge0,\\
+h_1^+-h_3^+&=z^2(1+z)(30/31-z)\ge0,\\
+B_4&=1+z+z^2+z^3,\\
+h_7^--h_3^-&=z^4B_4/31\ge0,\\
+h_3^+-h_7^+&=z^4B_4(30/31-z)\ge0,\\
+B_8&=\sum_{a=0}^{7}z^a,\\
+h_{15}^--h_7^-&=z^8B_8/31\ge0,\\
+h_7^+-h_{15}^+&=z^8B_8(30/31-z)\ge0.
+\end{aligned}
+$$
+
+The single-factor width is multiplied by $z^2\le900/961$ from first-order to cubic precision, by $z^4\le810000/923521$ from cubic to seventh order and by $z^8\le656100000000/852891037441$ from seventh to fifteenth order. These factors do not scale the complete error. Every inherited bound is positive, so $L_1<L_3<L_7<L_{15}$ and $U_{15}<U_7<U_3<U_1$ on $0<t<1$, hence $D_{15}<D_7<D_3<D_1$. Integrating each positive Bernstein weight gives $0<\omega_{15,i}<\omega_{7,i}<\omega_{3,i}<\omega_{1,i}$; the common $Q,Z$ give $\mathcal B_{15}\subseteq\mathcal B_7\subseteq\mathcal B_3\subseteq\mathcal B_1$, and the coherent classes nest too. The midpoints differ, and earlier conclusions keep their earlier midpoint and box.
+
+The absolute moment uncertainty sets also nest. For consecutive precisions $(r,s)=(1,3),(3,7),(7,15)$, pointwise interval nesting gives $|m_s-m_r|+D_s\le D_r$. Put
+
+$$
+\zeta_i=\int_0^1 4t^3(m_s-m_r)\beta_i(t^4)\,dt,\quad
+|\zeta_i|+\omega_{s,i}\le\omega_{r,i},\quad
+\widehat q_s-\widehat q_r=Z\zeta.
+$$
+
+Thus $\widehat q_s+\mathcal B_s\subseteq\widehat q_r+\mathcal B_r$; taking $\epsilon_r=\epsilon_s+m_s-m_r$ also gives $\widehat q_s+\mathcal C_s\subseteq\widehat q_r+\mathcal C_r$. The complete error below depends only on the absolute moment $u=\widehat q+e$, so its worst value cannot increase for any fixed coefficient center $y$. The actual moment $q$ is unchanged, so actual error at fixed $y$ is unchanged; this does not compare actual errors at changed native cutoff centers.
 
 **The native affine target and fresh phases.** Use the preceding real $L^2(0,\infty)$ construction with $\rho_k(u)=\{1/(ku)\}$, $Tc=\sum_{k=1}^{31}c_k\rho_k$, columns $e_k-e_1/k$ for $Z_0$, and $V=TZ_0$. Then $q=V^*\rho_1$, and
 
@@ -905,7 +932,7 @@ $$
 \begin{aligned}
 \mathcal F_y(e)&=h^{\top}Ah-2h^{\top}e+e^{\top}A^{-1}e,\\
 \frac{\mathcal F_y(b)+\mathcal F_y(-b)}2&=h^{\top}Ah+E_\infty,
-\quad E_\infty=b^{\top}A^{-1}b.
+\quad E_\infty=b^{\top}A^{-1}b=:E_{\infty,r}.
 \end{aligned}
 $$
 
@@ -915,24 +942,54 @@ $$
 \begin{aligned}
 \inf_{y\in\mathbb R^{30}}\sup_{e\in\mathcal B}\mathcal F_y(e)
 &=\inf_{y\in\mathbb R^{30}}\sup_{e\in\mathcal C}\mathcal F_y(e)=E_\infty,\\
-5.88021365&<E_\infty<5.88041641.
+5.88021365&<E_{\infty,1}<5.88041641,\\
+4.10086248&<E_{\infty,3}<4.10103229,\\
+2.55608890&<E_{\infty,7}<2.55620905,\\
+1.52296578&<E_{\infty,15}<1.52304295.
 \end{aligned}
 $$
 
-The lower and upper bounds are certified by $b^{\top}L_+b$ and $b^{\top}L_-b$, respectively. Since $\mathcal C\subseteq\mathcal B$ contains both endpoints, the worst case needs no independent error choice for each moment. For every integer $M\ge31$, at least one endpoint satisfies $\mathcal F_{y_M}(\pm b)\ge E_\infty>1$; its sign may depend on the center.
+Each case's lower and upper bounds are certified by its $b^{\top}L_+b$ and $b^{\top}L_-b$, respectively. Since $\mathcal C\subseteq\mathcal B$ contains both endpoints, the worst case needs no independent error choice for each moment. For each of the four precisions and every center $y\in\mathbb R^{30}$, the endpoint average gives $\max\{\mathcal F_y(-b),\mathcal F_y(b)\}\ge(y-y_*)^{\top}A(y-y_*)+E_\infty>1$, including $y_M$ for every integer $M\ge31$; the endpoint sign may depend on the center.
+
+All four precisions share the entrywise strictly positive $H=Z^{\top}A^{-1}Z$. Comparing every term of $E_{\infty,r}=\omega_r^{\top}H\omega_r$, including all mixed terms, gives $E_{\infty,15}<E_{\infty,7}<E_{\infty,3}<E_{\infty,1}$. This strictly improves the optimal enclosure radius in the same space, without comparing actual errors at changed midpoints.
 
 The complete first-cutoff error sandwiches retain every mixed term:
 
-| Quantity | Strict interval |
-| --- | --- |
-| $b^{\top}A_{31}^{-1}b$ | $(6.19311603,6.19311604)$ |
-| $\mathcal F_{y_{31}}(-b)$ | $(6.68229576,6.68283284)$ |
-| $\mathcal F_{y_{31}}(b)$ | $(5.35584260,5.35717379)$ |
+| Quantity | First-order strict interval | Cubic strict interval | Seventh-order strict interval | Fifteenth-order strict interval |
+| --- | --- | --- | --- | --- |
+| $b^{\top}A_{31}^{-1}b$ | $(6.19311603,6.19311604)$ | $(4.26778186,4.26778187)$ | $(2.63920266,2.63920267)$ | $(1.56776971,1.56776972)$ |
+| $\mathcal F_{y_{31}}(-b)$ | $(6.68229576,6.68283284)$ | $(4.55322688,4.55367959)$ | $(2.79760003,2.79793654)$ | $(1.66239677,1.66262905)$ |
+| $\mathcal F_{y_{31}}(b)$ | $(5.35584260,5.35717379)$ | $(3.82582001,3.82693419)$ | $(2.42360306,2.42440636)$ | $(1.45363470,1.45416633)$ |
 
 All $94249$ first-cutoff kernel coefficients are positive too, with exact minimum $2$. The table's anchor energy replaces neither the complete error nor the limiting radius.
 
-**Evidence and scope.** Independent reconstruction using cyclotomic recursion, binomial reciprocal expansion, Newton interpolation, shifted moments and fraction-free positive LDL solves exactly matches all $60$ component moments, $307$ power moments, $307$ positive masses and $94249$ first-cutoff kernel coefficients, with zero linear residuals. Independent outward-interval replay certifies complete endpoint bounds, limiting-energy bounds and positivity of every limiting kernel coefficient; both algorithms share the flint/Arb arithmetic library. These are manual mathematical certificates, not independent Lean-kernel verification.
+**Evidence and scope.** For all four precisions, independent reconstruction using cyclotomic recursion, binomial reciprocal expansion, Newton interpolation, shifted moments and fraction-free positive LDL solves exactly matches all $60$ component moments, $307$ power moments, $307$ positive masses and $94249$ first-cutoff kernel coefficients, with zero linear residuals. The cubic, seventh-order and fifteenth-order computations also exactly confirm that all masses strictly decrease and all midpoint coordinates change at each precision increase. Independent outward-interval replay certifies complete endpoint bounds, limiting-energy bounds and positivity of every limiting kernel coefficient; both algorithms share the flint/Arb arithmetic library. These are manual mathematical certificates, not independent Lean-kernel verification.
 
-This obstruction belongs to the new $S_{31}$ enclosure and does not conflict with the thirty-function squared-error bound $0.99622579$ for every $M\ge30$ in its original box. Increasing dimension changes $S,Q,Z,A,\widehat q,\mathcal B$; no nesting between the two native-dimensional boxes is asserted, and no synthetic endpoint is identified with actual moment error.
+**The inherited floor with an exact reciprocal, and a sufficient finite order.** The first four obstructions do not decide whether further refinement helps: even an exact $\Phi_{31}$ reciprocal retains the other factor widths. Put $S_0=S_{30}$, retain the preceding $\widetilde H^{\pm}$ and $G^{\pm}$, and write $a_+(t)=(1+3t+5t^2+7t^3)G^+(t)\widetilde H^+(t^4)/8$ and $a_-(t)=t(1+t+2t^2)G^-(t)\widetilde H^-(t^4)/2$. The preceding quadrature and reciprocal bounds give $a_+\ge K(t^4)/S_0(t^4)\ge a_-\ge0$; lowercase $a_\pm$ here are distinct from the Gram sandwich matrices $A_\pm$.
+
+For any integer $\ell\ge0$, define $h_\ell^{\pm}$ by the same geometric sums, set $U_\ell=a_+h_\ell^+(t^4)$ and $L_\ell=a_-h_\ell^-(t^4)$, and use the complete integral formulas to define that order's own $D_\ell,m_\ell,\widehat q_\ell,\omega_\ell,\mathcal B_\ell,\mathcal C_\ell$. Write $\bar f=f(t^4)$ and $\bar z=z(t^4)$. The exact floor and width decomposition are
+
+$$
+\begin{aligned}
+D_{\rm f}&=\frac{a_+-a_-}{2\bar f},\quad m_{\rm f}=\frac{a_++a_-}{2\bar f},\quad
+C_0=\frac{a_+(\bar f-1)+a_-}{2\bar f}\ge0,\\
+D_\ell&=D_{\rm f}+C_0\bar z^{\ell+1},\quad
+0\le\bar z\le30/31,\quad D_{\rm f}(0)=1/16.
+\end{aligned}
+$$
+
+Thus $D_\ell$ decreases uniformly to $D_{\rm f}$, rather than to zero. Define $b_{\rm f}=\int_0^1 4t^3D_{\rm f}(t)Q(t^4)\,dt$ and integrate $m_{\rm f}$ in the same way to obtain $\widehat q_{\rm f}$. All $307$ Bernstein masses $\omega_{{\rm f},i}$ defined by $D_{\rm f}$ are positive, with $b_{\rm f}=Z\omega_{\rm f}$. The preceding error-class definitions still give $q-\widehat q_{\rm f}\in\mathcal C_{\rm f}\subseteq\mathcal B_{\rm f}$ and $\pm b_{\rm f}\in\mathcal C_{\rm f}$. Only their integral definitions and positivity are needed; no exact floor mass array is claimed reconstructed.
+
+Direct floor computation first cancels common cyclotomic factors. For $2\le k\le30$, $P_k\mid S_0$, so $Q_k/f=R_kS_0/P_k$ is a degree-$276$ polynomial: $29$ of the $30$ components become exact rational polynomial integrals. Only $k=31$ retains the denominator. For $h=\widetilde H^\pm$, perform rational polynomial division $hQ_{31}=fT+W$, $\deg W<30$, integrating the quotient part exactly first. If the remaining quadrature polynomial is $\kappa(t)=\sum_r\kappa_rt^r$, its degree is at most $15$, so the remainder needs only $J_{j,r}=\int_0^1 4t^{4j+r+3}/P_{31}(t^4)\,dt=[\psi((4j+r+8)/124)-\psi((4j+r+4)/124)]/31$ for $0\le j\le29$ and $0\le r\le15$, where $\psi$ is the digamma function. The identity $1/P_{31}(t^4)=(1-t^4)/(1-t^{124})$ and the digamma difference series prove this formula; retaining the difference before integration avoids subtracting two divergent integrals.
+
+After rational division and exact polynomial integration, $4096$-bit outward intervals enclose the digamma remainder. A second algorithm directly integrates all $30$ unexpanded factored forms by $192$-bit validated quadrature; all component intervals overlap, with numerical radii below $2^{-75}$. Both full numerical paths share one investigator and flint/Arb, with a separate independent bounded proof review; they are not independent kernel replays. Retaining every mixed term, $b_{\rm f}^{\top}L_+b_{\rm f}$ and $b_{\rm f}^{\top}L_-b_{\rm f}$ give the strict lower and upper bounds $0.89756607<E_{\rm f}:=b_{\rm f}^{\top}A^{-1}b_{\rm f}<0.89761121<1$. This calculation rechecks all $465$ native phase pairs, $30$ positive LDL pivots at each end and $94249$ strictly positive limiting-kernel coefficients; it does not merely use the earlier one-sided floor lower bound near $0.122$.
+
+The same positive-kernel and endpoint-average proof gives $\inf_y\sup_{e\in\mathcal B_{\rm f}}\mathcal F_y^{\rm f}(e)=\inf_y\sup_{e\in\mathcal C_{\rm f}}\mathcal F_y^{\rm f}(e)=E_{\rm f}$, with unique optimal center $A^{-1}\widehat q_{\rm f}$. Here $\mathcal F_y^{\rm f}$ uses $\widehat q_{\rm f}$ in the complete error formula; each finite order likewise uses its own midpoint to define $\mathcal F_y^\ell$ and its optimal value $E_\ell=\omega_\ell^{\top}H\omega_\ell$. This compares robust radii without identifying synthetic endpoints with actual moment error.
+
+A sufficient order follows without reconstructing a new finite-order mass array. For every integer $\ell\ge67$, put $c=(30/31)^{52}$. Since $\ell-15\ge52$, the width decomposition gives $D_\ell\le(1-c)D_{\rm f}+cD_{15}$. Integrating against each nonnegative Bernstein weight, then using entrywise positivity of $H$ and the $A^{-1}$ norm triangle inequality, gives $\sqrt{E_\ell}\le(1-c)\sqrt{E_{\rm f}}+c\sqrt{E_{\infty,15}}$. Take the rational numbers $s_{\rm f}=18948469173/20000000000$ and $s_{15}=1234116262757/1000000000000$. Exact rational arithmetic gives $s_{\rm f}^2>0.89761121$, $s_{15}^2>1.52304295$ and $((1-c)s_{\rm f}+cs_{15})^2<0.99906543<1$. Thus each such order has complete squared error bounded by $0.99906543$ at its own optimal center for both error classes.
+
+Even orders are included because $\Phi_{31}$ has $z\ge0$; the inherited signed $\Phi_{30}$ factor retains its original even eighth power. The order $67$ is sufficient, not claimed minimal, and $M=31$ has not been certified. For each fixed $\ell\ge67$, put $h_M=A_M^{-1}\widehat q_\ell-A^{-1}\widehat q_\ell\to0$. Cauchy–Schwarz gives $\sup_{e\in\mathcal B_\ell}\mathcal F_{y_M}^\ell(e)\le(\sqrt{E_\ell}+\sqrt{h_M^{\top}Ah_M})^2$. Hence some cutoff depending on $\ell$ makes every subsequent $M$ robust error less than one; no explicit cutoff or common cutoff for all orders is claimed here. This remains a fixed-dimensional manual mathematical conclusion.
+
+Each obstruction belongs to its own $S_{31}$ enclosure and does not conflict with the thirty-function squared-error bound $0.99622579$ for every $M\ge30$ in its original box. Increasing dimension changes $S,Q,Z,A,\widehat q,\mathcal B$; no nesting between the two native-dimensional boxes is asserted, and no synthetic endpoint is identified with actual moment error.
 
 Earlier groups retain their own dimensions, midpoints, boxes and conclusions, including the twenty-nine-function order-one-hundred-twenty-seven all-cutoff bound $0.99920190$. This section does not use the separate frozen RH theorem. The obstruction for this particular enclosure neither refutes the Nyman route nor establishes growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH.
