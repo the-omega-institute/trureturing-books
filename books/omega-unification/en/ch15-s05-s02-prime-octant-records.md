@@ -300,6 +300,8 @@ On $|t|\le1/2$, $F_m(t)\le\min(m,1/(4mt^2))$. Splitting $\int_{-1/2}^{1/2}|t|F_m
 
 Take $(a_1,a_2,a_3)=(\gamma_1,\gamma_4,\gamma_5)$. The integer centers for $10^9$ times these ordinates are $(h_1,h_2,h_3)=(14134725142,30424876126,32935061588)$, with each error at most three. Enumerate $i=1,3,\ldots,999$ and $j=-999,-997,\ldots,999$. For each pair take an integer $0\le r\le999$ nearest to $(999h_3-h_1i-h_2j)/(2h_3)$ and put $k=2r-999$. Either minimizer gives the same absolute value in a tie. The minimum of the resulting $500000$ integers $|h_1i+h_2j+h_3k|$ is $30560$, attained at $(743,615,-887)$. Simultaneous sign reversal covers negative $i$. The scaled error for the true linear form is at most $3(999+999+999)=8991$, excluding every all-odd relation in this box. With $m=500$, the limiting odd-parity probability is within $3/A_{500}=1500/166667<0.009$ of $1/2$. [Zero table ordering and error convention](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-zero-prefix)
 
+Each input phase can also have a fixed offset. At rank one, the resulting bias depends on a single integer-relation phase. [TFT readout under phase offsets](appendix-g-tft-rotation-parity.md#ou-tft-three-phase-offsets)
+
 ### What are the sharp bounds on the three-sign bias? {#ou-prime-three-phase-sharp-bounds}
 
 For any three distinct positive frequencies, the product mean satisfies $-2/5\le C\le2/3$. Equality at the lower and upper ends occurs precisely at permutations and common positive rescalings of $(1,2,5)$ and $(1,2,3)$, respectively. The weighted prime limit therefore gives odd-parity probability in the sharp interval $[1/6,7/10]$. The proof below uses integer enumeration for the lower bound.
