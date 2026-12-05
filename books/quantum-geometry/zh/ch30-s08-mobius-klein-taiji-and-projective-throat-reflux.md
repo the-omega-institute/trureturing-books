@@ -547,6 +547,8 @@ $$
 
 ::: {.theorem #thm-klein64-support-rank-covers title="用选胞概率的支撑判定密度秩" status="written-proof" proof="pf-klein64-support-rank-covers" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439862778" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
 在正交地址基中只记录哪些无序端点类的质量为正。对只在四个锥点处分歧的连通覆盖，能够由这种记录推出密度秩至少为 $r$ 的最小覆盖次数，当 $r=1,2,\ldots,8$ 时依次为 $1,1,3,4,6,12,24,24$。给定一种可行记录，从其最小秩到正对角类所含的地址总数之间的每个整数秩都能实现。
+
+所需的每叶最小负锥曲率质量，在 $r=1,\ldots,4$ 时为 $4\pi$，在 $r=5,6$ 时为 $20\pi/3$，在 $r=7,8$ 时为 $8\pi$。固定叶数时，按上面单值群表的顺序，各群可迫使的最大秩下界为 $8,6,6,4,3,4,5,4,3,2,2$；只取指数整除叶数且能达到目标秩的行即可。例如秩四在四叶时需要每叶 $8\pi$，六叶时只需 $4\pi$。
 :::
 
 ::: {.proof #pf-klein64-support-rank-covers}
@@ -560,7 +562,9 @@ $$
 
 在六叶非传递四元群覆盖上，把两侧的角 $0,1$ 分别记作 $A,B$，两侧的角 $2,3$ 分别记作 $C,D$。要求 $B,C$ 内部的角对各有正质量；$A,B$ 之间及 $C,D$ 之间的匹配质量为正、错配质量为零；$A,C$、$B,C$、$B,D$ 三组间质量为零，而 $A,D$ 间有正质量。$B,C$ 各有两个非零列，且有跨侧列通过正交性区分这两列，所以各张成一个平面。两个平面互相正交。在四维中，$A$ 必落在 $B$ 平面，$D$ 必落在 $C$ 平面，与 $A,D$ 间的正质量矛盾。五维时可在两个正交平面各取一对互不正交的基向量，给 $A,D$ 取相应对偶基，再给全部对偶列加同一个第五基向量。在十二叶单换位覆盖上，六个正对角轨道且无非对角质量的记录迫使秩至少为六。
 
-非平凡单值群下，每个支撑都可由秩至多六的态实现。在群中选一个素数阶置换，先取所选轨道的全部地址和边。若活动地址至多七个且有非对角边，上述奇异邻接构造即可；纯对角支撑每个正对角轨道只需一个地址。若八个地址全活动，对三循环可在两侧各删去一个被移动的顶点，每个端点对轨道都还留有代表。对对合，若某对互换地址之间的边不在支撑中，就可删除其中一个地址，归结为七地址情形。否则，每个互换对的内部边都须保留。在实对称不变邻接矩阵中，把每对互换地址分解为对称与反对称坐标。两块对应的对角元 $p_i,m_i$ 可独立调整，原对角元和内部边分别是 $(p_i+m_i)/2$、$(p_i-m_i)/2$。选两个不同互换对 $i,j$，正块除 $p_i$ 外的对角取 $L+1$，负块除 $m_j$ 外的对角取 $L$。在每一块，令例外对角元为 $b^TM^{-1}b$，其中 $b$ 是与其余坐标的耦合向量，$M$ 是余下主子矩阵。取足够大的 $L$，两块都半正定且奇异，两例外值均为 $O(1/L)$，所有 $p_k\ne m_k$，故支撑保持且零空间至少二维。平凡单值群可用对角态分别实现最小秩七和八。 [证明与计数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439862778) · [整数见证与复算程序](https://github.com/the-omega-institute/trureturing-experiments/tree/5f9ab447786fe59cb6fc8ca27809ddeb4ee361ed/experiments/klein64-address-supports)
+非平凡单值群下，每个支撑都可由秩至多六的态实现。在群中选一个素数阶置换，先取所选轨道的全部地址和边。若活动地址至多七个且有非对角边，上述奇异邻接构造即可；纯对角支撑每个正对角轨道只需一个地址。若八个地址全活动，对三循环可在两侧各删去一个被移动的顶点，每个端点对轨道都还留有代表。对对合，若某对互换地址之间的边不在支撑中，就可删除其中一个地址，归结为七地址情形。否则，每个互换对的内部边都须保留。在实对称不变邻接矩阵中，把每对互换地址分解为对称与反对称坐标。两块对应的对角元 $p_i,m_i$ 可独立调整，原对角元和内部边分别是 $(p_i+m_i)/2$、$(p_i-m_i)/2$。选两个不同互换对 $i,j$，正块除 $p_i$ 外的对角取 $L+1$，负块除 $m_j$ 外的对角取 $L$。在每一块，令例外对角元为 $b^TM^{-1}b$，其中 $b$ 是与其余坐标的耦合向量，$M$ 是余下主子矩阵。取足够大的 $L$，两块都半正定且奇异，两例外值均为 $O(1/L)$，所有 $p_k\ne m_k$，故支撑保持且零空间至少二维。平凡单值群可用对角态分别实现最小秩七和八。
+
+在 $C_4$ 上，取一个纯态支撑与一个秩至多二的支撑的并，已覆盖全部 $264$ 种记录。$C_3,S_3$ 各有四个对角轨道。对正则 $V_4$，要求两侧分别恰有两种非零角差，跨侧质量全为零。四元群的角标子集只能给出零种、一种或三种非零差，因此两侧各需至少二维，且互相正交。对单个双换位，把四个同步互换对记作 $A,B,C,D$。要求 $B,C,D$ 各有正内部边且三组互相正交，$A$ 与各组之间只有匹配边为正。这就迫使三个互相正交的平面；在三平面各取不正交的基，再把三组对偶基的对应向量相加作为 $A$ 的两列，即可实现。代入各群的曲率代价和覆盖塔定理得到上述最小值。 [证明与计数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439862778) · [整数见证与复算程序](https://github.com/the-omega-institute/trureturing-experiments/tree/5f9ab447786fe59cb6fc8ca27809ddeb4ee361ed/experiments/klein64-address-supports)
 :::
 
 ::: {.theorem #thm-klein64-address-register-recovery title="从地址寄存器恢复输运群" status="written-proof" proof="pf-klein64-address-register-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Recovering holonomy from address registers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
