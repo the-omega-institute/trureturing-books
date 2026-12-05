@@ -318,6 +318,31 @@ Bredon 与 Wood（1969，`文献结果`）给出了 $\mathbb{RP}^3\cong L(2,1)$ 
 
 ---
 
+### 把八分片克莱因瓶的锥点光滑化
+
+[第 39.11 节的八分片配边](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2)在四个顶点各接合了六个直角。单个顶点附近的极坐标度量是 $dr^2+a^2\sin^2 r\,d\theta^2$，其中 $a=3/2$，$\theta$ 的周期为 $2\pi$。把锥尖换成光滑圆盘，需要多大的负曲率？
+
+::: {.theorem #thm-klein64-curvature-cap title="锥点光滑化所需负曲率的锐界" status="written-proof" proof="pf-klein64-curvature-cap" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Smoothing a cone of the eight-octant Klein bottle" request="https://github.com/the-omega-institute/trureturing-requests/issues/1547"}
+取充分小的 $\epsilon$，挖去半径 $\epsilon$ 的开锥盘。任何在边界邻域与原球面度量一致的光滑替代圆盘都满足 $\int K\,dA=2\pi(1-a\cos\epsilon)$，其极限为 $-\pi$。若还要求从一个光滑中心到距离 $\epsilon$ 的整条边界都可使用测地极坐标，则有下确界
+$$
+\inf_{\rm caps}\epsilon^2\max(-K)=t_\epsilon^2,\qquad
+\frac{\sinh t_\epsilon}{t_\epsilon}=\frac{a\sin\epsilon}{\epsilon},\quad t_\epsilon>0.
+$$
+光滑圆盘可以任意逼近此值，等号不能达到。当 $\epsilon\to0$ 时，该无量纲系数趋于 $2.6313096875\ldots$。
+:::
+
+::: {.proof #pf-klein64-curvature-cap}
+边界邻域给出的测地曲率积分为 $2\pi a\cos\epsilon$，圆盘上的高斯–博内公式给出有符号曲率积分。再设圆盘具有上述极坐标且 $K\ge-t^2/\epsilon^2$。以中心单位切圆上的角度为 $\theta$，角向长度密度 $G(r,\theta)$ 满足 $G_{rr}=-KG$、$G(0,\theta)=0$ 和 $G_r(0,\theta)=1$。与常负曲率的初值问题比较，得 $G(\epsilon,\theta)\le\epsilon\sinh(t)/t$。常负曲率解减去 $G$ 等于 $(t^2/\epsilon^2+K)G$ 与正核 $\sinh(tr/\epsilon)/(t/\epsilon)$ 的卷积。因边界邻域有 $K=1$，故在边界处不等式为严格。对 $\theta$ 积分并代入周长 $2\pi a\sin\epsilon$，得到 $t>t_\epsilon$。这里允许圆盘没有旋转对称性。
+
+为证明下界可逼近，固定 $t>t_\epsilon$，令 $x=r/\epsilon$，$H(x)=\sinh(tx)/t$，$C(x)=a\sin(\epsilon x)/\epsilon$，$s=H/C$。此比值在中心趋于 $1/a<1$，在边界大于一。用支撑充分靠近零的对称非负光滑磨光核与 $\min(s,1)$ 卷积，得到光滑凹函数 $\phi$，它在 $1/a$ 附近等于 $s$，在 $s(1)$ 附近等于一。由单调性、凹性及 $\phi(0)=0$ 有 $\phi'\ge0$ 和 $\phi-s\phi'\ge0$。写 $F=C\phi(H/C)$，则
+$$
+F''=\phi'H''+(\phi-s\phi')C''+C\phi''(s)(s')^2\le t^2 F,
+$$
+因为 $H''=t^2H$ 而 $C''=-\epsilon^2C$。度量 $dr^2+\epsilon^2 F(r/\epsilon)^2d\theta^2$ 在双曲中心光滑，角向长度在中心以外为正，边界邻域与要求的球面度量吻合。其曲率满足 $K=-F''/(\epsilon^2F)\ge-t^2/\epsilon^2$。令 $t$ 下降到 $t_\epsilon$ 即得下确界。最后，$\sinh t/t$ 在正半轴严格递增，故极限系数是 $\sinh t/t=3/2$ 的正根之平方。[锐界证明与圆盘构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430785513)
+:::
+
+**延拓全部 64 个地址算子的几何代价。** 在[第 39.11 节的平坦地址代数](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)中，绕锥点一周在 $M_8(\mathbb Q)$ 上的作用为二阶。局部次数为 $e$ 的提升容许整个代数穿过中心延拓，当且仅当 $e$ 为偶数。其锥角为 $3\pi e$。取仅在四个顶点分歧的 $D$ 次覆盖，每个顶点上方的局部次数之和为 $D$。若处处容许全部地址算子延拓，每个顶点的提升数至多为 $D/2$。因此按覆盖层数平均的负曲率原子总质量至少为 $12\pi-2\pi(4D/2)/D=8\pi$。在四个顶点均为简单分歧的连通二重覆盖上达到等号。各个提升处的圆盘证明只需改取 $a=3e/2$。此时 $\epsilon^2\max(-K)$ 的最小极限系数为 $8.0567778524\ldots$，即 $\sinh u/u=3$ 的正根之平方；在该二重覆盖上可任意逼近。[平坦延拓与几何代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430837150)
+
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
 
 喉道模型用子午射线表示内外两叶。把四元数 $q=w+x\mathbf i+y\mathbf j+z\mathbf k$ 写成坐标 $(w,x,y,z)$，定义实线性算子 $\mathcal{J}(q)=\overline q\mathbf i$。左乘得到的算子 $\mathcal{J}_L(q)=\mathbf i\overline q=(x,w,z,-y)$ 是 $\mathcal J^{-1}$，保范数，行列式同为 $-1$，在子午平面上作用相同。直接展开右乘可得以下恒等式（`手工推导`）。
