@@ -327,6 +327,21 @@ $$
 以缺边 $12,34$、原比例、交叉块右下项翻号为例。这支本有稠密的可行有理锚。直接用残差行列式和两个缺边方向的三阶主子式作平方类下降，至多得到 $112$ 组三元组。素数 $2,3,13,19$ 上的射影同余依次排除 $74,32,3,3$ 组，独立地排除了整条弧上的全有理补全。[四张射影图上的同余证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7435271438)
 :::
 
+哪些较低亏格的曲线能够承接这些候选的有理点？只记 $u$、只记 $z$，或只记乘积 $uz$，给出三种遗忘部分坐标的方式。所有通向较低正亏格曲线的映射都来自这三种方式。
+
+::: {.proposition #prop-seven-slot-genus-nine-quotients title="亏格九锚覆盖的商曲线与整数自同态环" status="written-proof" proof="pf-seven-slot-genus-nine-quotients" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comment 7436493807" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+在三个原比例、原符号四环中，令 $B$ 为联立 $u^2=D_1/b$ 与 $z^2=g/d$ 的光滑射影覆盖，$b,d\in\mathbf Q^\times$。在代数闭包上，$B$ 的自同构群由 $u,z$ 的独立换号生成，同构于 $C_2\times C_2$。到亏格一曲线的非常值映射都经只记 $u$ 的商，亏格介于二与八之间的商恰有只记 $z$ 和只记 $uz$ 的两条，均为亏格五，计至目标同构。从 $B$ 到射影直线的非常值映射最低为四次。
+
+Jacobian 在同源意义下分成维数为 $1,4,4$ 的三个因子。它们绝对单且彼此不同源。按这三个因子取坐标，几何自同态环为
+$$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
+:::
+
+::: {.proof #pf-seven-slot-genus-nine-quotients}
+换号群的特征标给出椭圆因子和两个四维因子。后两者分别是两条亏格五商到椭圆锚基的范数映射之核的单位分量。在三个四环上分别取素数对 $(23,31),(17,23),(19,29)$。在每个素数的一至四次剩余域扩张上，计算 $g$ 和 $gD_1$ 的二次特征和就得到两个四维因子的 Frobenius 多项式。两者皆不可约，异根之比及跨因子根之比均非单位根。在任意有限扩张上，它们仍给出两个不同的不可约多项式。Tate 定理与良约化特化将每个因子的几何自同态代数嵌入对应的两个 Frobenius 域。程序逐一求出子域，两个域唯一的非平凡真子域均为四次且判别式不同。椭圆因子的两个常态约化也有不同的虚二次域。因此三个因子的几何自同态代数均为 $\mathbf Q$。[逐点计数、子域与结果式证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7436493807)
+
+换号已生成三个整坐标同奇偶的子环。更大的整数环会含有一个各坐标为零或一的非平凡幂等元。正 Rosati 对合逐一固定三个因子，该幂等元便会把 Jacobian 的主极化分成直积，与 theta 除子不可约矛盾。只给 $z$ 换号有十六个不动点，故 $B$ 不能超椭圆，否则此对合在超椭圆直线上至多固定两点，其上至多有四点。环的八个符号单位中，已知换号占四个。再多一个便会给出在全部微分上作用为负的对合，其商应为亏格零，故已知换号穷尽自同构。椭圆二覆盖有分歧，范数核连通，因而所有椭圆商都经它。其余较低亏格商的 Jacobian 维数只能为四、五或八，Riemann–Hurwitz 排除八，余下只能是对合商。合成椭圆商与二次函数给四次到直线的映射，而三次函数与椭圆二覆盖会由 Castelnuovo–Severi 不等式迫亏格至多为四。
+:::
+
 平方读数抹去了单位列的符号。对平方长 $7884$ 的四根已知列，这会改变补全所需的数域。取保留率 $97/195$，指定这四列的六个非对角平方读数中的任意五个。数域次数均相对于 $\mathbf Q$，槽位保留标号。[五地址的恢复条件](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-partial-address-hasse)
 
 ::: {.proposition #prop-seven-slot-completion-fields title="五个读数决定的补全数域次数" status="written-proof" proof="pf-seven-slot-completion-fields" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7429981237 and 7430226085" request="https://github.com/the-omega-institute/trureturing-requests/issues/1537"}
