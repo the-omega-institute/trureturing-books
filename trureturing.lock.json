@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "63d08100f31ab7d8563971cba7bc4d27c5a48c5f",
-  "pinned_at": "2026-12-05T13:33:27Z",
+  "pinned_at": "2026-12-05T14:03:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18468,6 +18468,32 @@
       "statement_id": "sha256:9e836481bacd3e34dabe5fd9912111b7f5ca9c0841d80801d261f038b9430a10",
       "line": 145,
       "signature": "theorem exists_posSemidef_completion {V : Type u} [Finite V] (G : SimpleGraph V) (hG : G.IsChordal) (A : Matrix V V ℝ) (hA : ∀ C : Set V, G.IsClique C → (A.submatrix (Subtype.val : C → V) Subtype.val).PosSemidef) : ∃ B : Matrix V V ℝ, B.PosSemidef ∧ ∀ i j, i = j ∨ G.Adj i j → B i j = A i j"
+    },
+    "D5/S3/QuadraticForms/CornerCyclicPlane.refinement_add": {
+      "module": "D5/S3/QuadraticForms/CornerCyclicPlane",
+      "name": "D5.S3.QuadraticForms.CornerCyclicPlane.refinement_add",
+      "kind": "theorem",
+      "statement_id": "sha256:cd2fd250aba2de6fbc4edbe03477e34b6a0fdd771b68d0ed6820d152079dd1de",
+      "line": 37,
+      "signature": "theorem refinement_add (halt : B.IsAlt) (hiso : ∀ x y, B (T x) (T y) = B x y) (hthree : ∀ x, T (T (T x)) = x) (hfix : ∀ x, T x = x → x = 0) (x y : V) : refinement B T (x+y) = refinement B T x + refinement B T y + B x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuadraticForms/CornerCyclicPlane.split_plane": {
+      "module": "D5/S3/QuadraticForms/CornerCyclicPlane",
+      "name": "D5.S3.QuadraticForms.CornerCyclicPlane.split_plane",
+      "kind": "theorem",
+      "statement_id": "sha256:cd2fd250aba2de6fbc4edbe03477e34b6a0fdd771b68d0ed6820d152079dd1de",
+      "line": 71,
+      "signature": "theorem split_plane [FiniteDimensional (ZMod 2) V] [Nontrivial V] (halt : B.IsAlt) (hB : B.Nondegenerate) (hiso : ∀ x y, B (T x) (T y) = B x y) (hthree : ∀ x, T (T (T x)) = x) (hfix : ∀ x, T x = x → x = 0) : ∃ x : V, refinement B T x = 1 ∧ let W",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuadraticForms/CycleRankThreePsdCompletion.cycle_rank_three_iff": {
       "module": "D5/S3/QuadraticForms/CycleRankThreePsdCompletion",
