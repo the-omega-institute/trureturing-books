@@ -193,3 +193,26 @@ $$
 :::
 
 **有限计数。** 对同一个读出器，即使各轮制备随既往记录改变，只要在给定过去后当前顶点仍均匀且独立于参考态，就可以逐次检验「每轮的条件参考态都二分可分」。给正确、错误、弃权分别记分 $1,-50,0$。对上界中的 $\sqrt W$ 配方，得条件平均分至多 $\beta=895/42471$。令 $n_C,n_W$ 表示前 $n$ 次的正确和错误次数，则 $E_n=(101/100)^{n_C}(1/2)^{n_W}/(1+\beta/100)^n$ 是从一出发的非负上鞅：每个乘数的条件均值至多为一。在任意时刻越过 $1/\alpha$ 的概率至多为 $\alpha$。例如，假设一百万次中至少 25,000 次正确、至多 20 次错误，则任意时刻有效的 $p$ 值上界为 $3.14\times10^{-11}$。这里使用了预先固定的记分及乘数。[逐次检验与停止界的证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431846774)
+
+## 允许少量误报，正确率能提高到多少？
+
+读出器固定后，还可以选择八个参考量子比特的制备方式。要求零误报时，全部尝试中至多有 $5/198$ 能正确报出顶点。把允许的误报率放宽到约 $0.057\%$，可达到的正确率就从约 $2.525\%$ 提高到 $2.910\%$。下面给出每个误报预算对应的最优制备，优化范围包括所有八比特参考态。
+
+::: {.theorem #thm-klein64-reader-frontier title="已校准立方体读出器的精确成功率曲线" status="written-proof" proof="pf-klein64-reader-frontier" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Exact success curve of the calibrated cube reader" request="https://github.com/the-omega-institute/trureturing-requests/issues/1557"}
+对上述均匀独立的顶点与固定读出器，在 $0\le w\le1$ 上令 $S(w)=\max_{\rho:\operatorname{tr}(B\rho)\le w}\operatorname{tr}(A\rho)$。记 $a=253/7776$、$w_*=11635/1967328$，并令
+$$
+h(t)=\frac{1274828544t^3+117549792t^2+3084480t+21600}
+{1274828544t^4+125089272t^3+3574131t^2+27830t},\qquad m(t)=-h'(t).
+$$
+则 $S(0)=5/198$；当 $w\ge w_*$ 时 $S(w)=a$。当 $t$ 从零趋向无穷时，$w(t)=h(t)/m(t)-t$ 从零严格递增至 $w_*$，且 $S(w(t))=a h(t)^2/m(t)$。每个最优值都可用纯参考态达到。
+:::
+
+::: {.proof #pf-klein64-reader-frontier}
+令 $U=\operatorname{span}\{\eta,A\eta,BA\eta,B^2A\eta\}$，将 $A\eta$ 归一化得到 $u$。在上述 58 列基中做矩阵乘法，这四个向量线性无关，张成 $A,B$ 的公共不变子空间。两算符均自伴，故 $U^\perp$ 也不变。在 $U$ 上，正确效应为 $a|u\rangle\langle u|$，而 $\langle u,Bu\rangle=w_*<1/150$。在 $Q\ominus U$ 上，$A$ 的最大特征值严格小于 $a$，且 $B\ge I/150$。因此对一切 $\lambda\ge0$，$u$ 上的期望 $a-\lambda w_*$ 严格超过该补空间内 $A-\lambda B$ 的所有期望值。在 $Q$ 以外两个效应都为零，$\eta$ 则给出严格正的得分。因此整个参考空间上 $A-\lambda B$ 的最大特征值在 $U$ 中达到。[限制矩阵与补空间的特征值](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432006387)
+
+对 $t>0$ 令 $R=(B|_U+tI)^{-1}$。秩一行列式恒等式给出上式的有理函数 $h=\langle u,Ru\rangle$，且 $m=\langle u,R^2u\rangle$。对 $B|_U+tI$ 定义的内积用柯西–施瓦茨不等式，得 $A|_U\le ah(B|_U+tI)$，在 $Ru$ 上取等。该纯态给出 $C=ah^2/m$ 与 $W=h/m-t$。在 $\lambda=ah>0$ 处的支撑不等式说明，对所有满足 $W\le w(t)$ 的参考态，此值最优。求导得 $w'=2(h\langle u,R^3u\rangle/m^2-1)>0$。这里柯西–施瓦茨不等式严格成立，因为 $|\langle\eta,u\rangle|^2=(5/198)/a$ 严格介于零与一之间，而 $B$ 在 $U$ 中的核由 $\eta$ 张成。令 $t$ 趋于零或正无穷，归一化后的参考态分别趋于 $\eta$ 或 $u$。零误报子空间和 $A$ 的全局最大值给出两个端点。[独立矩计算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432059120)
+:::
+
+对于**二分可分**参考态，同一对效应还给出一个更强的检验。正确报告记一分，错误报告扣四分。令 $P=|\eta\rangle\langle\eta|$。使 $A-4B\le dP$ 成立的最小 $d$ 为 $440/15843$。取此值时，两边之差在 $Q$ 上有一个单零特征值，其余特征值均为正。减小 $d$ 后，在 $[(A-4B)|_Q]^{-1}\eta$ 上的期望变为负值，其中逆算符取在 $Q$ 上。二分可分态与 $P$ 的重叠至多为 $179/264$，因此其平均得分满足
+$$C-4W\le895/47529.$$
+正确率 $C\ge1/40$ 且误报率 $W\le1/650$ 即可见证八比特真正多体纠缠。求二分可分态的最优得分还需要在所有二分切分上优化。[舒尔补证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431961001) · [独立正性证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431979613)
