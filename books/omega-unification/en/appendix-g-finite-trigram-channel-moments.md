@@ -218,3 +218,140 @@ S_m=1-\frac32\left(\frac35\right)^m+\frac34\left(\frac25\right)^m.
 $$
 
 Uniform tie breaking gives the same success probability in every block by target relabeling symmetry, so it also attains the worst-block optimum for these prescribed observations. This is a lower bound for arbitrary $2m$-call strategies and tends to one. For example four calls give success $29/50$. The fixed two-payload construction with the other factor marking stay or change similarly gives a chosen-bit experiment. Under the two bit values the two ten-point supports have intersection six points, because the unchanged branch resolves the bit exactly while each changed-branch nonidentity marker allows two neutral left rays shared by both bits. Its optimal success after $m$ pairs is $1-\tfrac12(3/5)^m$. Both paired strategies have error of order $(3/5)^m$.
+
+## Error exponents for arbitrarily many native calls {#ou-native-all-call-error-exponent}
+
+`MODEL / ARGUED` Let $n\ge1$, $N=n-1$, and use the same uniform hidden parity pair and independent native reset between consecutive ordinary calls. Prepare one maximally entangled ququart and reference in each slot, keep all $n$ outputs, and optimize the joint final measurement. Write $E_n^{\rm Choi}$ for the minimum equal-prior error in this experiment. Then
+
+$$
+\frac{(7/10)^N}{4}\le E_n^{\rm Choi}\le
+\frac{2(7/10)^N+(5/8)^N}{1+2(7/10)^N+(5/8)^N},
+\qquad
+\lim_{n\to\infty}-\frac{\log E_n^{\rm Choi}}n=\log\frac{10}{7}.
+$$
+
+The exponent exceeds the disjoint-pair exponent $\frac12\log(5/3)$ per call. The following proof establishes exact pairwise state overlaps and bounds the optimal joint measurement using those overlaps. Logarithms in this section are natural.
+
+### Exact overlaps and the joint error exponent
+
+Identify each side's four labels with $V=\mathbb F_2^2$. The two orthonormal parity bases on either side have cross Gram matrix $F_{xy}=(-1)^{x\cdot y}/2$ after sign changes and label permutations, which preserve all gate projectors and equality indicators. Let $F_n=F^{\otimes n}$. Each pair of initial labels is uniform on $V^2$, and each of the $N$ subsequent independent increments is uniform on the ten-point set $\{(0,0)\}\cup\{(a,b):a\ne0,\ b\ne0\}$. In the two-sided Choi coordinates used above, let $Q_{00}$ be the coordinate projector on the set of paths $(x,y)\in V^n\times V^n$ such that
+
+$$
+x_i=x_{i+1}\quad\Longleftrightarrow\quad y_i=y_{i+1}\qquad(1\le i<n).
+$$
+
+For $s,t\in\{0,1\}$ put $Q_{st}=(F_n^s\otimes F_n^t)Q_{00}(F_n^s\otimes F_n^t)$. All four conditional output states are $\rho_{st}=Q_{st}/r$ with $r=16\cdot10^N$. For distinct hypotheses $h,k$, the overlaps are
+
+$$
+\frac{\operatorname{tr}(Q_hQ_k)}r=
+\begin{cases}
+(7/10)^N,&\text{one bit differs},\\
+(5/8)^N,&\text{both bits differ}.
+\end{cases}
+$$
+
+For a one-bit change fix the unchanged-side path. If it has $j$ nonzero increments, there are $4\cdot3^j$ compatible paths on the other side. All squared entries of $F_n$ equal $4^{-n}$. There are $\binom Nj4\cdot3^j$ such unchanged-side paths, giving the trace overlap $64\cdot28^N/4^n=16\cdot7^N$. For a two-bit change every squared entry of $F_n\otimes F_n$ equals $16^{-n}$, giving the trace overlap $r^2/16^n$. Dividing by $r$ gives the displayed formulas. Since the states are normalized projections, these are also their exact Chernoff traces $\operatorname{tr}(\rho_h^u\rho_k^{1-u})$ for every $0<u<1$.
+
+For equal-rank projectors $P,Q$ of rank $r$, let $\lambda_j$ be the eigenvalues of $PQP$ on $\operatorname{ran}P$. The principal-angle decomposition into two-dimensional planes, common directions and orthogonal directions gives $\|P-Q\|_1=2\sum_j\sqrt{1-\lambda_j}$. Thus their normalized equal-prior binary error is
+
+$$
+\frac1{2r}\sum_j(1-\sqrt{1-\lambda_j})\ge\frac{\operatorname{tr}(PQ)}{4r}.
+$$
+
+Here $1-\sqrt{1-z}\ge z/2$ for $0\le z\le1$. Revealing the right bit and then asking for the left bit can only decrease the minimum original joint error. In each revealed case the remaining pair differs in one bit, giving $E_n^{\rm Choi}\ge(7/10)^N/4$.
+
+For achievability put $T=\sum_hQ_h$ and use the square-root effects $T^{-1/2}Q_hT^{-1/2}$, extending by arbitrary positive effects that sum to the kernel projector. On the positive spectrum of $T$ the inverse square root is the usual one. The success conditional on $h$ satisfies
+
+$$
+\begin{aligned}
+S_h&=\frac1r\operatorname{tr}[(Q_hT^{-1/2}Q_h)^2]\\
+&\ge\left(\frac{\operatorname{tr}(Q_hT^{-1/2})}r\right)^2
+\ge\frac{r}{\operatorname{tr}(Q_hT)}
+=\frac1{1+2(7/10)^N+(5/8)^N}.
+\end{aligned}
+$$
+
+The first inequality is Cauchy–Schwarz on the rank-$r$ compression. The next is scalar Jensen for the convex function $x^{-1/2}$ with spectral weights $\operatorname{tr}(Q_hF_\lambda)/r$, where $F_\lambda$ are the spectral projections of $T$. The weight at zero is zero because $\ker T$ is orthogonal to every $\operatorname{ran}Q_h$. The upper bound for error follows. Both bounds include $n=1$, when all four states are identical. For $n\to\infty$, the error is bounded above and below by fixed positive multiples of $(7/10)^N$, giving the exponent. The fixed-probe binary decision has exponent $\log(10/7)$ for a one-bit difference and $\log(8/5)$ for a two-bit difference, by the same principal-angle formula and the upper scalar bound $1-\sqrt{1-z}\le z$.
+
+### A common quantum process for arbitrary causal testers
+
+Let $E_n=1-J_n$ be the unrestricted minimum error with arbitrary causal controls and finite quantum memory. Set $p_N=(9/10)^N$, and define
+
+$$
+\lambda_n=1+\frac{b_n}{2^n},\quad b_n=\begin{cases}8,&4\mid n,\\4,&4\nmid n,\end{cases}\qquad
+c_n=\frac{3}{3^N\lambda_n}.
+$$
+
+A normalized common quantum process gives the converse
+
+$$
+E_n\ge p_N(c_n-c_n^2/4)
+=\frac{3}{\lambda_n}(3/10)^N-\frac{9}{4\lambda_n^2}(1/10)^N>0.
+$$
+
+For one side, write $\Pi_s$ for the support projector of all paths in parity basis $s$ having every increment nonzero. Conditional on the event that every reset changes both labels, which has probability $p_N$, the two sides have independent path laws. In the unnormalized one-sided process Choi convention put $A_s=2^n\Pi_s/(4\cdot3^N)$. The true joint process is $W_{st}=4^nQ_{st}/r$ and satisfies $W_{st}\succeq p_N A_s\otimes A_t$.
+
+There are three pair partitions of the label set, $(0,1;2,3),(0,2;1,3),(0,3;1,2)$, with labels identified with the elements of $V$. For each partition $(a,b;c,d)$ form the four real orthonormal vectors $(e_a+e_b),(e_a-e_b),(e_c+e_d),(e_c-e_d)$ divided by $\sqrt2$, numbered $0,1,2,3$. Write $v_{\ell,r}$ for these vectors, where $\ell$ indexes the three partitions, and $\pi$ for the permutation exchanging $0,3$ and $1,2$. The supports of $v_{\ell,r}$ and $v_{\ell,\pi(r)}$ in the coordinate basis are disjoint. They are disjoint in the Fourier basis as well, because $a+b=c+d$ in $V$ and the two relative signs are opposite. Every vector is a real unit quaternion and hence specifies an ordinary unitary gate factor. The normalized Choi vectors of the twelve alternating histories
+
+$$
+w_{\ell,r}=v_{\ell,r}\otimes v_{\ell,\pi(r)}\otimes v_{\ell,r}\otimes\cdots
+$$
+
+lie in both $\operatorname{ran}\Pi_0$ and $\operatorname{ran}\Pi_1$. Set $S_n=\sum_{\ell,r}|w_{\ell,r}\rangle\langle w_{\ell,r}|$ and $C_n=2^n S_n/12$. The latter is a normalized causal process realized by choosing one of these twelve deterministic unitary sequences uniformly. Its tensor product with any of the normalized one-sided processes is a valid joint process, even when measured by a tester entangling the two sides and using feedback.
+
+We compute the frame norm $\|S_n\|=\lambda_n$ from the Gram matrix of these twelve words. The diagonal $4\times4$ blocks are identities. Every cross-frame one-slot inner product equals $\pm1/2$, so the Gram matrix is $I+2^{-n}B_{n\bmod4}$ with zero diagonal blocks in $B$. For residue zero all off-diagonal blocks are all-ones matrices, giving largest eigenvalue $8$. For residue one, if $V_0$ is the $4\times12$ matrix of the three initial frames, $B_1=2(V_0^\top V_0-I)$ and $V_0V_0^\top=3I_4$, giving largest eigenvalue $4$. Residue three applies $\pi$ simultaneously to the rows and columns of $B_1$. For residue two, set $u=(1,-1,-1,1)^\top$ and $v=(1,1,1,1)^\top$. The upper off-diagonal blocks in the displayed partition order are $uu^\top,-vu^\top,vv^\top$, obtained by multiplying the signs of the initial and alternating overlaps. Since $u^\top v=0$ and both squared norms are $4$, these act on three orthogonal pairs of directions with eigenvalues $\pm4$ and leave six zero directions. This gives the formula in every residue class.
+
+Since $S_n\preceq\lambda_n\Pi_s$ for both parities, $A_s\succeq c_nC_n$. In particular $0<c_n\le1$, using the fact that both process operators have the same trace. Write $R_s=A_s-c_nC_n\succeq0$. For any deterministic tester normalization the products $C_n\otimes R_t$ and $R_s\otimes C_n$ have total probability $1-c_n$ by linearity, and $C_n\otimes C_n$ has probability one. Expand the positive all-change branch as
+
+$$
+A_s\otimes A_t=c_n C_n\otimes R_t+c_n R_s\otimes C_n+c_n^2 C_n\otimes C_n+R_s\otimes R_t.
+$$
+
+In the first term the process depends only on the right bit, and the left bit is uniform, so the joint success is at most half the term's mass. The second term has the same property for the right bit, and the third has neither bit, so its joint success is exactly one quarter of its mass. The remaining positive terms contribute nonnegative error. Thus $E_n\ge p_N[c_n(1-c_n)+3c_n^2/4]$, as stated. At $n=1$ this gives $3/4$, the exact single-call error. It excludes perfect discrimination at every finite deterministic call budget, including strategies with a bounded stopping time that can be padded with ignored calls.
+
+Since the maximally entangled probe gives an admissible parallel strategy, $E_n\le E_n^{\rm Choi}$. With $\lambda_n\to1$, the two bounds imply
+
+$$
+\log(10/7)\le\liminf_{n\to\infty}-\frac{\log E_n}{n}\le
+\limsup_{n\to\infty}-\frac{\log E_n}{n}\le\log(10/3).
+$$
+
+The same bounds hold for the fully optimized parallel experiment by inclusion of the three strategy classes. The optimal causal and parallel error exponents within these intervals remain to be determined.
+
+### The same achievable exponent with classical feedback
+
+This exponent is attainable even when the apparatus measures each fresh Choi output immediately. In the native-basis equality table above, accept a candidate parity pair for the current gap exactly when the two equality indicators coincide. A correct candidate is always accepted, a candidate with one wrong bit is accepted with probability $a=7/10$, and a candidate with both wrong bits with probability $b=5/8$. The next equality category has its tabulated distribution conditional on the past and any initial actual label, which follows from the independent reset flag and the uniform new reports on each mismatched side.
+
+Choose a private uniform $R\in\mathbb F_2^2$ and visit the candidates in order $R,R+01,R+10,R+11$. The first call at a new candidate supplies the starting report. Each later call tests the candidate using the previous and current reports. Upon rejection, advance immediately and clear the report. The next call is another setup call. After exactly $n$ calls, output the current candidate, even if it was reached just after the final rejection. The actual candidate cannot be rejected. All calls use fresh maximally entangled ququart probes with local measurements in the chosen native parity bases. Classical memory consists of the translation, candidate cursor and most recent pair of labels or an empty marker.
+
+For $q\in\{a,b\}$ let $C_q=1+G_q$, with $\Pr(G_q=k)=(1-q)q^{k-1}$ for $k\ge1$. This is the number of calls consumed by a wrong candidate, including setup. The conditional distribution of each new test is independent of the preceding reports, including at a random new-candidate start, so successive wrong-candidate lifetimes are independent given the true and initial reference bits. The private translation makes the true candidate's position uniform on four positions. Its predecessor lifetime sums have laws $0,C_a,C_a+C_b,C_b+C_a+C_a$, with independent copies in the sums. The resulting fixed-budget error $e_n^{\rm seq}$ is
+
+$$
+e_n^{\rm seq}=\frac{\Pr(C_a>n)+\Pr(C_a+C_b>n)+\Pr(C_b+C_a+C_a>n)}4.
+$$
+
+If $F_q(z)=(1-q)z^2/(1-qz)$, the probability generating function of $C_q$, summing the tails yields
+
+$$
+\sum_{n\ge0}e_n^{\rm seq}z^n=\frac{3-F_a(z)-F_a(z)F_b(z)-F_a(z)^2F_b(z)}{4(1-z)}.
+$$
+
+The generating function has a double pole at $1/a$ and a simple pole at $1/b$, with pole part $-342675/[24010(1-az)]+3750/[2401(1-az)^2]+1728/[125(1-bz)]$. The remaining polynomial has degree at most two. Extracting coefficients gives $e_0^{\rm seq}=e_1^{\rm seq}=3/4$, $e_2^{\rm seq}=27/40$, and for $n\ge3$,
+
+$$
+e_n^{\rm seq}=\frac{7500n-61035}{4802}(7/10)^n+\frac{1728}{125}(5/8)^n
+\sim\frac{3750}{2401}n(7/10)^n.
+$$
+
+The leading term proves the exponent $\log(10/7)$ per call with a fixed amount of classical memory and no coherent memory between calls. The finite-budget error is the same for each true block and each initial gate label.
+
+### Exact recovery with an unbounded stopping time
+
+The finite-budget converse is compatible with zero error at a finite expected cost. Repeat the disjoint-pair experiment above, keeping the set of hidden blocks compatible with every observation. Stop at the first singleton and report it. Let $\tau$ count pairs until that event. For each true block and integer $m\ge0$,
+
+$$
+\Pr(\tau>m)=3(3/5)^m-2(2/5)^m,
+\qquad \mathbb E[\tau]=\frac{25}{6}.
+$$
+
+Indeed each false block survives $m$ observations with probability $(6/10)^m$, by the twofold support intersection. Any two or all three false blocks survive simultaneously with probability $(4/10)^m$. Inclusion-exclusion gives the tail formula. The tail tends to zero and summing it for $m\ge0$ gives $3/(1-3/5)-2/(1-2/5)=25/6$. The true block always survives, so the terminating decision has zero error with probability one. This strategy uses exactly $25/3$ ordinary calls in expectation. Its memory can be bounded independently of $\tau$ by preparing and measuring one pair at a time and retaining a four-bit mask of compatible blocks. For any deterministic finite cap, the probability of reaching the cap before resolution remains positive.
