@@ -506,6 +506,15 @@ Divide the rates by $v$. For each fixed order shift $i$, the normalized two-rate
 
 For $m=0$, $a=1$, one fixed rate $q_0^2=99/100$, and $\alpha=\beta=-1$, the limit is $A_k/k^2\to100/e$. If a third squared gap stays at $v$ and both exponents are zero, the fixed-gap theorem gives a positive limit after division by $k^{d+2}$.
 
+**When three maximal gaps split on the truncation scale.** At the same critical radius $bv=1$, take three squared gaps $v e^{\alpha/k}$, $v e^{\beta/k}$, and $v e^{\gamma/k}$ with fixed real exponents. The gap vector $p_k$ contains their positive square roots followed by the $N$ fixed gaps $q_i$, each satisfying $q_i^2<v$. Use the earlier fixed-gap constant $C_{\mathrm{tie}}$ with $L=N+3$, $g=2$, and $P_G=\prod_i(1-q_i^2/v)^{-1}$. Then
+$$
+\lim_{k\to\infty}\frac{A_k(a,p_k)}{k^{d+2}}
+= C_{\mathrm{tie}}\, 2\int_{\substack{x,y\ge0\\x+y\le1}}
+e^{x\alpha+y\beta+(1-x-y)\gamma}\,dx\,dy .
+$$
+
+At zero spectral argument, the remainder recurrence gives a homogeneous sum over the triangular lattice. Dividing by $k^2$ turns the lattice sum into the triangle integral in the limit. For any nonnegative spectral argument and remainder order at most $k$, the remainder differs from the homogeneous sum times a one-rate reciprocal factor by a boundary term bounded linearly in the order. Each fixed tail rate then contributes its geometric series factor. The factor $2$ normalizes the coordinate triangle of area $1/2$ to a probability measure. When all three exponents equal $t$, the integral factor is $e^t$. Fixed tail rates may be zero or repeated. A tail rate approaching $v$ with $k$ requires a separate estimate of the geometric convolution. [Critical limit for three moving gaps with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit)
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad

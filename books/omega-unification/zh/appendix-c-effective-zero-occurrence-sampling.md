@@ -469,6 +469,35 @@ $$
 
 式 (1) 的每个标签在 (2) 中都有正质量，故支撑无穷。若公平位查询有确定上限 $D$，最多 $2^D$ 个完整位前缀可供确定程序处理，输出标签只能有限，矛盾。有限字母表中有界长度字符串只有有限个，故单射条目编码不能有确定有限长度上限。普通位／输出机步数若有确定有限上限，就同时限制查询位数和输出符号数，同样矛盾。这是所声明机器模型中的最坏情形结论，与有限期望位数、紧凑长度或几乎必停相容。
 
+<a id="ou-variable-depth-phase-sampling"></a>
+
+**从一个 64 门帧跳到下一帧，需要几次才能精确抽到一枚有理旋子？** 设每次遇到喉道，都重新独立、均匀地抽取六十四个地址中的一个。解码器只能用已读地址决定输出还是再读一帧。这给出了检验重启代价的一种概率模型。沿同一空间方向连续细分时，帧间地址的相关性需要另行测量。[Octarcon 的跨帧读数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435451411)
+
+::: {.proposition #prop-ou-variable-depth-phase-sampling title="用独立均匀地址抽取有理相位的最少平均帧数" status="written-proof" proof="pf-ou-variable-depth-phase-sampling" source="Issue #6142, comment 7435451411" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1591"}
+用独立均匀的六十四元地址作唯一随机源，任何有固定最大帧数的确定性解码器都无法输出第四复矩为零的有理平面单位旋子分布。考虑概率为 $n_i/2304$ 的指定十相位制备，其中重数依次为
+
+$$
+ (358,288,204,204,300,300,225,225,100,100).
+$$
+
+允许依据已读地址停止时，有几乎必然终止的精确解码器。对该制备，所有精确解码器中最小的期望帧数为 $4351/4032$。
+:::
+
+::: {.proof #pf-ou-variable-depth-phase-sampling}
+若最多读 $d$ 帧，可将每个已停止的前缀补到深度 $d$ 并沿用其输出，得到 $64^d$ 个等概率地址。当第四复矩为零时，等权有理圆表的长度须被 $2304$ 整除，而 $9$ 不能整除 $64^d$。[相位表及整除证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435175145)
+
+令 $p_i=n_i/2304$。深度 $d$ 的每个前缀概率都是 $64^{-d}$。至多 $\lfloor64^dp_i\rfloor$ 个前缀可以已经确定输出 $i$，否则该输出超出自己的概率。因此仍需至少 $r_d=64^d-\sum_i\lfloor64^dp_i\rfloor$ 个未定前缀。在每层同时达到下界的方法，是从未定前缀的子节点中再分配 $\lfloor64^{d+1}p_i\rfloor-64\lfloor64^dp_i\rfloor$ 个给 $i$。这些数非负，总和为 $64r_d-r_{d+1}$。于是分配始终可行，分给 $i$ 的概率趋于 $p_i$。因为 $r_d<10$，永不停止的概率为零。
+
+直接取整得到 $r_0=1,r_1=5,r_2=4$。当 $d\ge2$ 时，$64^d$ 模 $256$ 为零，模 $9$ 为一，所以它模 $2304$ 的余数始终相同，$r_d$ 始终为四。按层加总仍需下一帧的概率即得
+
+$$
+ \mathbb E T_{\min}=1+\frac5{64}+\frac4{64^2}\frac{64}{63}
+ =\frac{4351}{4032}.
+$$
+
+这套解码器首帧便能在 $64$ 个地址中确定 $59$ 个，两帧后 $4096$ 个前缀中只余四个要继续读取。
+:::
+
 ## 7. 原律下的成本分离与剩余义务
 
 <a id="ou-zero-occurrence-costs"></a>

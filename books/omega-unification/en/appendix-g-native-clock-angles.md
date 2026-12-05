@@ -625,3 +625,56 @@ At $K_0=-1/6$, form the strict table and add every mask missing either kind of c
 To apply the union to a width just below $K_0$, consider each report containing both kinds of pair. If $|V|\ge100$, the uniform $O(\sqrt\delta)$ error is smaller than the fixed slack from increasing $K_0$ to $-1/8$ for small $\delta$. The mask therefore belongs to the large-$|V|$ table. If $|V|<100$, then $m=O(\delta)$. In this regime the same upper and lower bounds for gates with antipodal mates give $H=2/3+O(\delta)$. The type $A$ limiting coordinates and the type $D$ limiting phase interval are now approached to $O(\delta)$. Smoothness of the type $B$ branches gives the same refinement. The score errors are therefore $O(\delta)$ on this bounded range. At $K=K_0-C\delta$ with a sufficiently large fixed $C$, these errors are absorbed and the mask passes the strict table at $K_0$. Nominal full reports supply the five-query lower bound.
 
 Conversely, choose a finite feasible $(U,V)$ for each mask in the weak table at $K_0$. There are finitely many witnesses. At $K=K_0+C'\delta$ with sufficiently large fixed $C'$, their $O(\delta)$ score errors are absorbed by the increase in $K$. Each mask then has an actual common report, and the single-axis protocol gives the matching six-query upper bound. Monotonicity in $e$ sandwiches the threshold. The cubic coefficient is $4c^3K_0=-2/(9\sqrt3)$.
+
+#### The quartic adaptive threshold {#ou-native-adaptive-quartic}
+
+For each exact axis the expansion improves to
+$$
+ e_*(\delta)=1-\frac43\delta^2-\frac{2}{9\sqrt3}\delta^3
+              -\frac{37}{27}\delta^4+O(\delta^5).
+$$
+Write $h=c\delta$, $P=X/c$, $M=m/c$, and $J=H/c^2$, with $c=1/\sqrt3$. At $e=1-4h^2-(2/3)h^3+Lh^4$, the antipodal pair condition is $J_i+J_j\ge 4+(2/3)h-Lh^2$. The cubic upper table already covers masks lacking either kind of clock pair and those with $|V|\ge100$ for sufficiently small $h$. For the remaining masks, $U$ and $W=|V|$ are bounded. A sequence of feasible reports at a fixed $L$ has a subsequence with a fixed mask, signs $\chi$ and $\operatorname{sgn} V$, and a limiting $(U,W)$ feasible in the weak cubic table at $K_0=-1/6$. Its mask is thus contained in one of the maximal masks of that table.
+
+The upper calculation starts with every such maximal mask and considers its subsets until they are covered by the cubic upper table. It enumerates unions of classes within each signed axis and clock level. Members of a class have identical cubic scores and, for the types appearing in the tight pairs below, identical quartic coefficients for both signs of $X$ and $V$. Completing a class preserves all relevant pair inequalities because every new constraint matches one from a pair of representatives. The resulting finite calculation has 1920 exceptional masks per exact axis. For each choice of signs where a mask admits a closed cubic solution, its feasible set with $W\le100$ is a segment of $U+W=1/3$ starting at $W=0$. The constraints include both $U+W\le1/3$ and $U+W\ge1/3$. These arise from antipodal $A_\sigma,B_-$ with $\sigma\operatorname{sgn}V=-1$ and antipodal $B_-,B_+$, respectively, where the subscripts on $B$ indicate its two cubic offsets. They are the only constraints tight throughout an open segment. The calculation checks the two constraints and the segment by rational inequalities and their vertex intersections. An isolated $W=0$ is excluded as well. At $(U,W)=(1/3,0)$ the only tight pairs are $A,B_-$ or $B_-,B_+$. The $A$ pair of the other sign gives $U-3W\le1/3$, and all these constraints remain feasible along $(dU,dW)=(-1,1)$ in a small neighborhood.
+
+To compute the quartic correction for a tight pair, use the maximizing cap branch of each type $A$ or $B$. Put $z=(a,b,t)/c=z_0+h z_1+h^2 z_2+O(h^3)$. For bounded $U,V$,
+$$
+ P=\chi\left[1+hU-\tfrac12 h^2(U^2+V^2)\right]+O(h^3),
+ \qquad M=\chi(hV-h^2VU)+O(h^3).
+$$
+The cap equation becomes $z\cdot z=3-3h^2+O(h^4)$. Let $\ell(u)=\sigma u_1+\beta u_2+\gamma u_3$ denote the linear clock in the three coordinates of a vector $z$, and let $Q(u,v)$ denote the polarized clock quadratic. With $P_i,M_i$ the coefficients of $h^i$ in the displayed expansions, the linear systems for $z_1,z_2$ are
+$$
+\begin{aligned}
+ (z_1)_1 &= P_1-s(z_0)_2(z_0)_3,
+ & \ell(z_1)&=M_1-Q(z_0,z_0),
+ & z_0\cdot z_1&=0,\\
+ (z_2)_1 &= P_2-s[(z_1)_2(z_0)_3+(z_0)_2(z_1)_3]+\tfrac32\chi,
+ & \ell(z_2)&=M_2-2Q(z_0,z_1),
+ & z_0\cdot z_2&=(-3-z_1\cdot z_1)/2.
+\end{aligned}
+$$
+The cap branch Jacobians are invertible as in the cubic proof. The boundary determines the largest $J$ in each sign branch because at fixed $P,M$ both the cap norm and $J$ increase locally with the absolute transverse coordinate. For $W>0$ the $B$ branch with the greater cubic score dominates in a neighborhood of a fixed positive limiting $W$. The $A$ branch is chosen among those attaining the maximal cubic score. The coefficient $G$ at order $h^2$ in $J$ is $-3-(z_1)_3^2-2(z_0)_3(z_2)_3$. On the critical line the replay gives the following possibilities, taking the appropriate polynomial for each gate and sign.
+$$
+\begin{array}{c|cc}
+\text{Gate type} & G & G\\
+\hline
+ A_\sigma,\ \sigma\operatorname{sgn}V=-1 & -4W-13 & 8W+3\\
+ B_- & W^2-3W-5/2 & W^2+3W+3/2\\
+ B_+ & W^2-4W+7/2 & W^2+2W-9/2
+\end{array}
+$$
+
+Write $Z=(U+W-1/3)/h$. For a limiting positive $W$, combining any pair of the first tight type with any pair of the second, the first counted twice, cancels the terms $-Z$ and $2Z$. The resulting necessary conditions are
+$$
+ 3L+2(G_A+G_{B_-})+(G_{B_-}+G_{B_+})\ge0.
+$$
+The $B_-$ gate can differ between the two pairs. At $W=0$ both $B$ branches must be allowed. Their individual maxima and the corresponding $A$ maximum give a combined value of at most $2(3+3/2)+(3/2+7/2)=14$. This precludes a quartic exception below $L=-37/3$ at that limit. The cancellation applies before taking limits, so it does not require a rate of convergence for $Z$.
+
+Conversely, fix $W>0$ in the interior of a critical segment. The constraints that are strict at order $h$ retain their slack for small $h$. The remaining constraints require $Z$ to be at most $L+\min(G_A+G_{B_-})$ and at least $-(L+\min(G_{B_-}+G_{B_+}))/2$. Strict slack in the combined inequalities therefore gives a common $Z$ and actual preparations with the required accuracy by the cap-branch construction. One may use such a fixed interior $W$ arbitrarily close to either endpoint. The objective for a segment is the maximum of the pointwise minimum of the combined quadratics. Every quadratic has leading coefficient $4$, so on each interval between intersections the minimum is convex and its maximum occurs at an endpoint. All intersections to check are rational because the difference of two such quadratics is affine.
+
+For the upper bound, include every exceptional mask whose best combined value can satisfy the inequalities at a width strictly below $L=-37/3$. The finite computation gives adaptive depth five for the union with the cubic enclosing table, for each exact axis. This computation includes proper subsets of the newly admitted cubic maximal masks, which can have larger feasible $W$ than their parents. For the lower bound, 16 of the 64 newly admitted cubic maximal masks per exact axis admit every $L>-37/3$, using interior $W$ close to $1$. These 16 together with the strict cubic witness table give adaptive depth six. Monotonicity and the strict statements for every fixed $L$ on the two sides establish the expansion. Since $h^4=\delta^4/9$, the coefficient in the original angular variable is $-37/27$.
+
+
+The same tables control the remainder one order further. On the upper side the two opposite bounds on $U+W$ imply $U+W=1/3+O(h)$, uniformly for bounded $L$. Each remaining affine inequality then holds on the critical line with error $O(h)$. Any positive upper endpoint of the corresponding segment is enforced by an affine inequality with nonzero slope. Hence $W$ is within $O(h)$ of that segment, with a common constant because the mask and sign choices are finite. A fixed neighborhood of $W=0$ can be excluded for $L$ near $-37/3$ by using both $B$ branches, continuity and the strict gap between $14$ and $37$. Outside that neighborhood the maximizing branches have uniform Taylor remainders of order $h^3$ in $J$, by smoothness on the bounded parameter range. Substituting the nearest point of the segment changes the combined quartic scores by $O(h)$. Every exceptional mask with limiting lower bound at least $-37/3$ therefore requires $L\ge-37/3-O(h)$. The five-query upper table applies at $L=-37/3-Ch$ with a sufficiently large fixed $C$.
+
+For the lower side, each of the 16 decisive masks has a sign choice attaining its quartic bound at $W=1$. Choose $Z$ to satisfy the weak quartic inequalities there at $L=-37/3$. For small $h$, set $W=1-Ah$ and $U=1/3-W+hZ$. Each additional affine inequality that is tight only at $W=1$ acquires positive slack proportional to $Ah$ in its cubic score. A sufficiently large fixed $A$ absorbs the bounded effects of $hZ$ and the quartic corrections in all these inequalities. The inequalities tight along the whole segment already hold through order $h^2$ at $W=1$. Shifting $W$ by $Ah$ only changes their quartic scores by $O(h)$, and the branch remainders in $J$ are $O(h^3)$. Taking $L=-37/3+C'h$ with a sufficiently large fixed $C'$ gives a common report for each decisive mask. The strictly feasible cubic masks keep their leading slack. Thus the transition differs from the displayed quartic polynomial by $O(h^5)=O(\delta^5)$.
