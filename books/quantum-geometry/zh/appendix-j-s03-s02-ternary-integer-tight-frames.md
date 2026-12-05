@@ -169,6 +169,20 @@ $$\frac{\omega_i(t)-\Delta_i\log\log B}{\sqrt{\Delta_i\log\log B}}\ \Longrightar
 设 $f,c$ 分别为 $\det(DQ),\det(DQ-I)$ 的四次分子。十五组中它们都是相异的不可约四次式。第一锥的四元数类恰在这两个闭点有非平凡留数，两个二次分裂域各给贡献 $1/2$。完整三线在 $f$ 处只允许偶分歧指数，贡献为一。在 $c$ 处，锥分成两条共轭线，方向方程的平方根也在同一二次域分裂。交换两线的元素无法固定重数一分支，因为锥节点的局部方程 $xy=\pi$ 迫以节点为中心的分支重数至少为二。故此处仍贡献 $1/2$。在叶参数分母的零点，剩余矩阵 $-H\operatorname{adj}(K)H$ 给出剩余域上一个一次式的平方，两个分支均已定义。其余纤维有 Galois 保持的重数一分支。将两个常数代入分布定理，再将两个计数除以 $\log\log B$ 取差，即得结论。[十五组留数与纤维的复算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431448502)
 :::
 
+对给定的叶参数，还可以直接判断第一条余线能否取为有理方向。所需的两个变量只是残差在谱值零与一处的行列式。
+
+::: {.proposition #prop-seven-slot-leaf-norm title="叶圆上第一条有理余线的范数判据" status="written-proof" proof="pf-seven-slot-leaf-norm" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7431663119" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+对上述十五条叶圆中的任一条，写 $G=\det(DQ),\ U=\det(DQ-I)$，以 $A$ 表示三个固定锚的帧算子。置
+$$d_*=-\det Q\det((4/3)I-A),\qquad e_*=\det Q\det((7/3)I-A).$$
+存在常数四元数类 $B_0$，使第一余线锥的 Brauer 类为 $B_0+(G/d_*,U/e_*)$。椭圆扭转 $w^2=G/d$ 恰在 $d=d_*$（模有理平方）时消去第一锥的所有留数。十五条这样选出的椭圆曲线分别在一个奇素数处无点。
+:::
+
+::: {.proof #pf-seven-slot-leaf-norm}
+令 $D_0=((7/3)I-A)Q^{-1}$，$K_0=Q-D_0^{-1}$。加入叶列 $v$ 后，$D=D_0-vv^{\mathsf T}$。置 $u=D_0^{-1}v$，$l=G/\det(D_0Q)$。对角块为 $K_0,l$、非对角块为 $u$ 的同一个四元型，分别按两种顺序取 Schur 补，得到 $K\perp\langle l\rangle\simeq K_0\perp\langle m\rangle$，其中 $m=U/\det(D_0Q-I)$。写 $\delta=\det K_0$，比较两边的 Hasse 不变量可得两锥的偶 Clifford 类相差 $(-\delta l,\delta m)=(G/d_*,U/e_*)$，这给出 $B_0=[C(K_0)]$。在 $U=0$ 处，该符号的留数是 $G/d_*$ 的非平凡平方类。每个 $U$ 的四次分子都有伽罗瓦群 $S_4$，其一个根生成的域不含二次子域。因此 $w^2=G/d$ 在 $U=0$ 处消去留数迫 $d/d_*$ 在有理数中已是平方。在 $G=0$ 处的二重分歧自动消去留数。原号叶 $1,2,3,4$ 对应的特殊扭转分别由素数 $43,23,23,5$ 排除。三条反号叶圆依 $(1,2),(3,4),(4,3)$ 分别由 $181,19,241$ 排除，检验覆盖四次齐次式的两个局部坐标图。[留数、常数类与模素数幂的证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431663119)
+:::
+
+具体地，在一个正则有理参数处取 $d$ 为 $G$ 的平方类。若 $B_0$ 的某个分歧处在 $F=\mathbb Q(\sqrt{d/d_*})$ 中分裂，第一条有理余线就已被排除。若每个分歧处在 $F$ 中均不分裂，可写 $B_0=(d/d_*,b_0)$，第一余线有理恰好要求 $U/(e_*b_0)$ 是 $F$ 到 $\mathbb Q$ 的范数。
+
 ## 四面体顶点上的四个根
 
 把 $(x,y,z)$ 分别与立方体的四个角 $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ 作内积，所得四个数记为 $r_1,r_2,r_3,r_4$。这四个角组成一个正四面体，重排顶点给出前述八槽四点作用的同一个置换群。四个根也保留了内积的符号，例如 $x=(r_1+r_2)/2$。[八槽中的四点作用](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-octant-holonomy)
