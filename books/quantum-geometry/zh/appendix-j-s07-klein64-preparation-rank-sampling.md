@@ -186,7 +186,7 @@ $$
 例如，累计保留率依次取 $1/5$、$2/5$、$4/5$，精确输出分母的极限依次为 $1/3$、$5/12$、$17/24$。
 
 ::: {.theorem #thm-ch39-klein64-output-spectrum title="偶数保留率分母时的全部子序列极限" status="written-proof" proof="pf-ch39-klein64-output-spectrum" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, spectrum of exact output denominators" request="https://github.com/the-omega-institute/trureturing-requests/issues/1561"}
-沿用前一定理的精确输出分母采样。设既约累计保留率 $r^n=p/q$ 的分母 $q$ 为偶数，记 $h=v_2(q)$。当 $D\to\infty$ 时，开、闭输出椭圆上的秩二比例都与 $L_h(v_2(D))$ 相差趋于零。
+沿用前一定理的精确输出分母采样。设既约累计保留率 $r^n=p/q$ 的分母 $q$ 为偶数，记 $h=v_2(q)$。当 $D\to\infty$ 时，开、闭输出椭圆上的秩二比例与 $L_h(v_2(D))$ 之差都趋于零。
 
 用下列递推计算这些数。对 $t\ge0$ 置 $F(0,t)=1/3$，另置 $F(1,0)=1/12$、$F(h,0)=1/24$（$h\ge2$）。对 $h,t\ge1$，
 $$
@@ -205,7 +205,7 @@ $$
 
 筛除 $D$ 的公有奇因子时，约去其平方保持禁形，也保持 $t$。相同的 Möbius 主因子在比例中约去。当 $t>0$，还要剔除两个分子都为偶数的四分之一，其密度为 $F(h,t-1)$，由此得到 $L_h(t)$。上述逐行估计经约数求和后给出对 $D$ 一致的趋零比例误差。前述边界推论把同一结论传到闭椭圆。
 
-递推给出 $t\ge h$ 时 $F(h,t)=1-7/(6\cdot2^h)$，因此 $t\ge h+1$ 的 $L_h(t)$ 相同。每个列出的值都由 $D=2^t(2j+1)$ 实现，所以这就是全部聚点。$h=1,2$ 的个数直接代入可得。若 $h\ge3$，前两值是 $1/24,1/72$。对 $2\le t\le h-2$，展开递推得 $1-47/(36\cdot2^t)$，在该范围内严格递增。最后三类按 $t=h-1,h+1,h$ 的顺序递增，依次为 $1-5/2^h$、$1-7/(6\cdot2^h)$、$1-5/(18\cdot2^h)$，都大于更早各类的值。[聚点与个数的推导](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7430607508)
+递推给出 $t\ge h$ 时 $F(h,t)=1-7/(6\cdot2^h)$，因此 $t\ge h+1$ 的 $L_h(t)$ 相同。每个列出的值都由 $D=2^t(2j+1)$ 实现，所以这就是全部聚点。$h=1,2$ 的个数直接代入可得。若 $h\ge3$，前两值是 $1/24,1/72$。对 $2\le t\le h-2$，展开递推得 $1-47/(36\cdot2^t)$，在该范围内严格递增。最后三类按 $t=h-1,h+1,h$ 的顺序递增，依次为 $1-5/(2\cdot2^h)$、$1-7/(6\cdot2^h)$、$1-5/(18\cdot2^h)$，都大于更早各类的值。[聚点与个数的推导](https://github.com/the-omega-institute/trureturing-books/issues/7667#issuecomment-7430607508)
 :::
 
 | 保留率的既约分母 $q$ | $v_2(D)=0$ | $v_2(D)=1$ | $v_2(D)=2$ | $v_2(D)=3$ | $v_2(D)\ge4$ |
