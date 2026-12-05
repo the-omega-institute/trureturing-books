@@ -511,6 +511,23 @@ $$
 
 $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 的相干有符号读数可以标定到什么精度？§38.18 的 24 个带极性原生参考中，每个坐标轴参考至少合并一对读数，每个半单位参考也只能给出两个数值。取 $\mathbf j,\mathbf k$ 两个参考，读数便是平面正方形的四个顶点，欧氏误差小于 $1/\sqrt2$ 时能唯一识别。若允许自由选择单个单位参考，$(\mathbf j+3\mathbf k)/\sqrt{10}$ 给出四个等距标量读数，唯一识别的误差半径为 $1/\sqrt{10}$。任取系数 $0\le a\le b$、$a^2+b^2\le1$，四个数 $\pm a,\pm b$ 的最小间距为 $\min(2a,b-a)$，故这个单参考半径最优。平方强度会把相反切向合并。
 
+**线性读数何时会放大切向误差？** 设待测对象是一张实 $3\times3$ 切向变换矩阵 $A$，它也可以是多条路线输运的平均。组合上面标定出的八分体四分之一圈输运及其坐标循环置换可以实现立方体的 $24$ 个保定向带符号置换 $R$。对三个基切向分别测返回分量并相加，得到 $\operatorname{tr}(RA)$。每个参考的坐标置换有奇偶性。把偶置换对应的十二个旋转排成一组，把奇置换对应的十二个排成另一组。
+
+::: {.proposition #prop-ou-isotropic-loop-trace title="保持全部切向误差范数的十二个参考" status="written-proof" proof="pf-ou-isotropic-loop-trace" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue #1610, comment 7437169755" request="https://github.com/the-omega-institute/trureturing-requests/issues/1611"}
+在 $24$ 个参考上取总和为一的非负权重。对每个实矩阵 $A$，加权读数平方和恰为 $\|A\|_F^2/3$ 的充要条件，是权重为上述两组均匀分布的凸组合。最少需要十二个参考。对任一极端组 $\mathcal T$，原始读数满足
+$$
+\sum_{R\in\mathcal T}\operatorname{tr}(RA)^2=4\|A\|_F^2,\qquad
+A=\frac14\sum_{R\in\mathcal T}\operatorname{tr}(RA)R^\top .
+$$
+原始测量算子的条件数为一。丢失任一读数后条件数为二。丢失两个读数时，恰在两个旋转的无符号坐标置换相同时下降一秩。
+:::
+
+::: {.proof #pf-ou-isotropic-loop-trace}
+把 $R^\top$ 的九个元素排成向量 $v_R$，读数就是它与 $A$ 的对应向量的内积。所需的加权矩阵 $\sum p_Rv_Rv_R^\top$ 为 $I_9/3$。在每个置换所占的三个位置上，有四种允许的符号组合。三处中任意两处已经决定第三处。该位置对的交叉项为零，故三种两两符号乘积的加权和都为零。在这四个符号组合上，这三种乘积与常数列两两正交，因此四个权重相等。
+
+设每个置换的总权重为 $s_\pi$。每个偶置换与每个奇置换恰有一个公共位置，该位置只由这两个置换占据。对角项要求 $s_e+s_o=1/3$，故所有偶置换等权，所有奇置换也等权。反过来，每组的三个置换占据互不相交的三元位置组，每组内四个符号向量的外积之和为 $4I_3$。这给出两条公式及所有凸组合。原始读数的误差向量 $e$ 导致的重构误差至多为 $\|e\|_2/2$。删去一行后正规矩阵为 $4I_9-v_Rv_R^\top$，其中 $\|v_R\|^2=3$，故奇异值为一和二。每个位置组内任意三行张满三维，两行只张成二维，这也决定了两行缺失的后果。[权重分类与逐项复算](https://github.com/the-omega-institute/trureturing-requests/issues/1610#issuecomment-7437169755)
+:::
+
 **持续携带一个切向。** 范数五旋子每拍使相位增加 $\beta$ 圈。当相邻象限为 $(0,1)$ 时走两段路径，其余走直达路径。令 $C_n$ 为前 $n$ 拍绕行的次数，则第 $n$ 次读数为 $H^{C_n}\mathbf j$。每拍绕行的频率是 $\ell=1/2-\beta$。在任意避开边界的轨道上，经过许多拍之后，四种末端切向各占 $1/4$，在任一给定相位区间 $I$ 内各占全部拍的 $|I|/4$。因为到达相位 $y$ 时的绕行指标为 $\mathbf1_{(0,1/2]}(y)-\mathbf1_{(0,\beta]}(y)$，可用四层方格曲面实现计数器。过相位零点时减一，在到达的前半圈加一，绕圈的减一置换连通全部四层。无理斜率流的等分布给出上述联合比例。[方格曲面上的等分布，定理 E](https://arxiv.org/pdf/2106.14001#page=20)
 
 `CERT` **在各个素数幂上复位后重做 $q$ 拍。** 现在每个样本都从同一个切向 $\mathbf j$ 开始，只让样本决定初始相位。在 $X=5000$ 后的第一圈，共 39578 个素数幂。取 $q=17$，绕行次数只能是 2 或 3，分别有 19685 和 19893 个样本。按 $\Lambda(n)/n$ 加权，两个末端切向 $-\mathbf j,-\mathbf k$ 的份额分别为 $0.489738897873\ldots$ 和 $0.510261102126\ldots$。与四向均匀分布的总变差恰为 $1/2$。连续相位下，绕行三次的份额为 $17\ell-2$。取 $X=10^{12}$，冻结的经典 RH 经上文切比雪夫界给出该份额的采样误差小于 $0.005809$。[整数、权重与误差复算](https://github.com/the-omega-institute/trureturing-experiments/blob/925f3012841fc610b16039dc6f53456dadde4ce7/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
