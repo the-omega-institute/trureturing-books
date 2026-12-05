@@ -99,18 +99,24 @@ $$u_j^{\mathsf T}Qu_j=n,\qquad UU^{\mathsf T}=\frac{7n}{3}Q^{-1}.$$
 $$T=\tfrac73I-\sum_{i=1}^4 v_iv_i^{\mathsf T}q.$$
 此算子对 $q$ 自伴且迹为三。写 $S=\operatorname{tr}((T-I)^2)/2$，$C=\det(T-I)/2$。
 
-::: {.proposition #prop-seven-slot-genus-four-completion title="固定四列后的有理补全" status="written-proof" proof="pf-seven-slot-genus-four-completion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428177265" request="https://github.com/the-omega-institute/trureturing-requests/issues/1520"}
+::: {.proposition #prop-seven-slot-genus-four-completion title="固定四列后的有理补全" status="written-proof" proof="pf-seven-slot-genus-four-completion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7428177265 and 7428651118" request="https://github.com/the-omega-institute/trureturing-requests/issues/1520"}
 若 $T$ 正定、谱简单且 $C\ne0$，这四列只有有限多个有理有序三列补全。每个补全的三个带符号内积 $(x,y,z)$ 落在光滑亏格四曲线
 $$x^2+y^2+z^2=S,\qquad xyz=C$$
 的仿射部分。其 Jacobian 在 $\mathbb Q$ 上同源于 $E_0\times E_1^3$，其中
 $$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
-每个仿射有理点给出的 Gram 矩阵都可用一次三次可分代数中的平方检验判定能否补全。任意七槽有理解都可重排成满足上述假设的切片。
+该仿射曲线是否在实数和每个 $\mathbb Q_p$ 上有点，可通过有限次赋值与同余检验判定。每个仿射有理点给出的 Gram 矩阵都可用一次三次可分代数中的平方检验判定能否补全。任意七槽有理解都可重排成满足上述假设的切片。
 :::
 
 ::: {.proof #pf-seven-slot-genus-four-completion}
 令 $X$ 为待补列组成的方阵，$B=X^{\mathsf T}qX$。由 $XX^{\mathsf T}q=T$ 得 $X$ 可逆且 $TX=XB$。$B$ 的对角为一，三个非对角元 $x,y,z$ 给出 $B-I$ 的特征多项式 $t^3-(x^2+y^2+z^2)t-2xyz$。与 $T-I$ 比较系数即得曲线方程。
 
 在射影坐标 $[x:y:z:w]$ 中，两曲面由 $x^2+y^2+z^2=Sw^2$ 与 $xyz=Cw^3$ 给出。简单谱保证 $S^3-27C^2\ne0$。在仿射图中，若两梯度相关，则 $x^2=y^2=z^2$，与判别式矛盾。在无穷远处的六个几何点中，$x,y,z$ 恰有一个为零，两个梯度线性无关。这个光滑 $(2,3)$ 完全交在代数闭包上连通，因而几何整。伴随公式给出典范线丛 $\mathcal O(1)$，次数六，故亏格为四。Faltings 定理给出有理点有限。它本身不给枚举这些点的高度界。[Faltings 定理](https://doi.org/10.1007/BF01388432)
+
+寻找有理内积之前，可以先查曲线在各处是否有仿射点。实处的条件是 $S>0$ 且 $S^3>27C^2$，令 $x=y>0$、$z=C/x^2$ 即得充分性。当 $p\equiv1\pmod4$，光滑无穷远点 $(1:\sqrt{-1}:0:0)$ 附近已有仿射点。其余只须检验 $2$、小于 $67$ 且模四余三的素数，以及 $S,C$ 的既约分子或分母中的惰性素数 $p\equiv3\pmod4$。在这份清单外，模 $p$ 的光滑曲线由亏格四的 Hasse–Weil 界得到仿射点。若模 $p$ 后曲线奇异，缩放可得 $(S,C)=(3,1)$，由 $v^2+w^2=-2$ 的 $p+1$ 个解仍能构造光滑点。两种情形都可提升。清单内的素数由赋值和有限剩余类判定。例如 $S,C$ 若都是二进单位，曲线有二进点当且仅当 $v_2(S^3-27C^2)$ 是至少六的偶数。[逐素充要条件与有限证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428651118)
+
+平方长 $n=204=4\cdot51$ 通过七槽壳的局部检验。取四列 $(1,-5,-2),(8,-4,2),(8,2,4),(13,1,2)$，各列都是 $q$-单位列。$Tq^{-1}$ 正定，行列式为 $168^2$，且 $T$ 的迹为三，故能在实数上补全。令 $(X,Y,Z)=102(x,y,z)$，计算得 $X^2+Y^2+Z^2=12067$、$XYZ=171249$。三进处若最小赋值为负，一项或两项最低平方在模三不能抵消，三项同取负赋值又与乘积整矛盾。因此三数都整。乘积的三进赋值恰为一，迫使两项为单位，平方和应模三余二，而 $12067\equiv1\pmod3$。选定这四列后，三进障碍已排除有理补全。[四列的计算与实补全](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428177265)
+
+平方长 $396$ 上的四列 $(5,7,2),(9,-3,-6),(9,-3,6),(12,0,6)$ 给出另一种障碍。将内积都乘 $-66$，曲线的参数变为 $(3142,11250)$。这条曲线在实处和每个素处都有仿射点，但椭圆商 $E_0$ 的三个有理点均不在仿射像内，故这四列没有有理补全。原度量下的三根补全列可在二进和七进处直接构造。三进处的对应本征线具有不同的范数平方类，阻止了补全。[实际四列的 Hasse 反例](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428816637) · [二进与七进的补全](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428852459)
 
 两个椭圆模型的三次式判别式分别为 $16C^2(S^3-27C^2)$ 与 $4(S^3-27C^2)$，各有一个有理无穷点。取 $u=1/x$，则 $(u,(y-z)/x)$ 与 $(-u,(y+z)/x)$ 均落在 $E_1$。反过来，若 $(u,v),(-u,h)\in E_1$ 且 $u\ne0$，则 $x=1/u$、$y=(h+v)/(2u)$、$z=(h-v)/(2u)$。循环置换三坐标得到三个到 $E_1$ 的映射；$(1/x^2,(y^2-z^2)/x^2)$ 给出到 $E_0$ 的映射。这些映射在光滑射影曲线上延拓。置 $\omega=dx/[2x(y^2-z^2)]$。微分两条曲线方程可知 $\omega$ 在坐标循环下不变。从 $E_0$ 与三个 $E_1$ 拉回 $du/V$，依次得 $-4\omega$、$-2(y+z)\omega$、$-2(z+x)\omega$、$-2(x+y)\omega$。系数是 $1,x,y,z$ 的可逆线性组合，且完全交不含于任何平面，故这四条正则微分线性无关。诱导的 Jacobian 同态在微分上同构，从而给出所述同源。
 
