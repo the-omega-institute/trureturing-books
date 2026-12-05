@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "4617c5fdae542d7956a170e3614374561eac0cec",
-  "pinned_at": "2026-12-05T05:53:02Z",
+  "pinned_at": "2026-12-05T06:21:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2449,6 +2449,32 @@
       "statement_id": "sha256:b5d5d74cf040859a48743cafa10a08d30f3d2cbe33714249683d84839fc808ab",
       "line": 412,
       "signature": "theorem moving_depth_pole_limit (k : ℕ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingRadius.higherRemainderMass_dilate_bounds": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingRadius",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingRadius.higherRemainderMass_dilate_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:236c7d217ea85f78f5a39bf1f3b61a0b1c5f224180abcc8feaa057c3fa243379",
+      "line": 180,
+      "signature": "theorem higherRemainderMass_dilate_bounds (m k n : ℕ) {a c : ℝ} (ha : 0 < a) (hc : 0 < c) (p : Fin (n + 1) → ℝ) : min 1 c⁻¹ * (c ^ 2) ^ k * higherRemainderMass m k n a p ≤ higherRemainderMass m k n a (fun i => c * p i) ∧ higherRemainderMass m k n a (fun i => c * p i) ≤ max 1 c⁻¹ * (c ^ 2) ^ k * higherRemainderMass m k n a p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingRadius.higherRemainderMass_moving_critical_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanMovingRadius",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanMovingRadius.higherRemainderMass_moving_critical_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:236c7d217ea85f78f5a39bf1f3b61a0b1c5f224180abcc8feaa057c3fa243379",
+      "line": 245,
+      "signature": "theorem higherRemainderMass_moving_critical_limit (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) {b v : ℝ} (hcrit : b * v = 1) (d g : ℕ) {depthTail gapTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hgap : (List.ofFn fun i => (p i) ^ 2).Perm (List.replicate (g + 1) v ++ gapTail)) (hdt : ∀ r ∈ depthTail, r < b) (hgt : ∀ r ∈ gapTail, r < v) (u : ℕ → ℝ) (hlim : Tendsto u atTop (𝓝 1)) : let C",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
