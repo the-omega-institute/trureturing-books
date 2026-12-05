@@ -81,3 +81,15 @@ $$\cos A\cos B\cos(A+B)=\tfrac14[1+\cos(2A)+\cos(2B)+\cos(2A+2B)].$$
 **模型 · 要用几次二值检测落实[共同增益扫描](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427387705)？** 在前八对共轭零点的十六个带号高度上，取有序载频 $w=xX-yY$、$\delta=x-y>0$ 且 $0<\delta/x\le0.00034$。上述间隔证书给出最小载频间距大于 $2.4083\delta$，相应的标定矩阵满足 $\|G^{-1}\|_\infty\le2$。在已标定的 $H\ge10.2/\delta$ 范围内，各次独立制备共用同一配对律。每次从 $[0,H]$ 均匀抽取增益 $t$，等概率选择实部或虚部探测器，读出均值等于该分量的二值符号 $B=\pm1$。实部读数记为 $Z=2B$，虚部读数记为 $Z=2iB$。对每个可能配对频率 $w_j$，同一次试验都可更新统计量 $\Re(Ze^{-itw_j})$，其取值介于 $-2$ 与 $2$。期望统计量向量满足 $\mathbb E Y=Gp$，其中 $G_{jk}=\operatorname{sinc}(H(w_j-w_k))$，$p$ 是配对概率向量。
 
 以 $N$ 次独立读数的平均估计 $\mathbb E Y$，再用已知的 $G^{-1}$ 解出 $p$。若 $N\ge\lceil32\log(512/\alpha)/\epsilon^2\rceil$，有界变量集中不等式与 $256$ 项的并集界保证，以至少 $1-\alpha$ 的概率，全部配对概率的绝对误差均不超过 $\epsilon$。在这个模型里，缩短路径会提高所需最大增益；这个试验次数上界对路径长度一致。若真时延与标定中心各相差至多 $e_x,e_y$，且标定矩阵满足前述界，最后的概率误差另加至多 $2Hg_{\max}(e_x+e_y)$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427437562)
+
+<a id="mirror-arc-qomega-ordered-pair-tests"></a>
+
+**模型 · 怎么检验[八对零点实验](#mirror-arc-qomega-eight-zero-pairing)中的路线交换对称性？** 仍以八对带号高度为输入，已知两条路线的边缘分布相同，同时翻号保持联合律。若允许路线次序影响配对，待定参数增至 $113$ 项。$16^2$ 个有序状态经同时翻号归为 $128$ 组，两套已知绝对高度边缘带来 $15$ 个独立约束。先前 $64$ 个对称分量保留在镜面参考读数的平均值中。另有 $49$ 个分量进入镜面参考读数之差。
+
+对 $i<j$，令 $e_{ij},o_{ij}$ 分别表示同号与异号时，先读 $g_i$ 再读 $g_j$ 的概率减去倒序概率（这里用绝对高度标记）。共 $56$ 项；在八个高度节点上，$e_{ij}+o_{ij}$ 各边的流入与流出相等，其中七个条件独立。令 $A_{ij}=g_i+g_j,\ B_{ij}=g_j-g_i$。将参考偏移从 $h$ 反射到 $-h$，可见度差的一半为
+
+$$
+-\sum_{i<j}\bigl[e_{ij}\sin(A_{ij}\delta/2)\sin(B_{ij}h)+o_{ij}\sin(B_{ij}\delta/2)\sin(A_{ij}h)\bigr].
+$$
+
+这 $56$ 个频率互不相同；$\delta$ 充分小且为正时，整个扫描为偶函数恰等价于配对分布可交换。边缘相等使 $h=t\delta$ 下的二阶总项消失。取某对 $e_{ij}=-o_{ij}\ne0$，即可让所有偶读数保持原值，而在 $0<t<1/2$ 的偏置上产生四阶差异。这提供了对抽样次序的检验，两条几何路径的端点、总长和带号输运仍由原构造固定。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426891792)
