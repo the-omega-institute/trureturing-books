@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cfacbf022309edea5aabb7510f903d8114b77c0e",
-  "pinned_at": "2026-12-05T20:15:04Z",
+  "commit": "abf9a321824999dc1caecbe02ed784a646a50f82",
+  "pinned_at": "2026-12-05T21:07:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2470,14 +2470,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error",
       "kind": "theorem",
-      "statement_id": "sha256:b94622ca702f80774f1ea35f06739bee3b84ca013b29eb34d010d1542d848ef8",
+      "statement_id": "sha256:d252e0ed0e88c557e7987fd5dcf0ff16a0bc08abefdedd36a68847523516a799",
       "line": 74,
-      "signature": "theorem fourthGap_uniform_spectral_error (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r s : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → 0 ≤ s → let lam",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem fourthGap_uniform_spectral_error (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r s : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → 0 ≤ s → let lam"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
@@ -2723,6 +2718,19 @@
       "statement_id": "sha256:1339433c8b689f11085fc1bcacb55cfd76dba0ef24f2131f6c655ba946599b89",
       "line": 317,
       "signature": "theorem twoGapSplitting_critical_limit (m : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformCriticalGapMass.critical_mass_uniform_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformCriticalGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformCriticalGapMass.critical_mass_uniform_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:1d22dc0e85e58f2a384dbfe7d863ee42eba7fb17df022379f837b90d31a986bf",
+      "line": 206,
+      "signature": "theorem critical_mass_uniform_bound (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {D : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ D)) (htail : ∀ t ∈ D, t < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j)^2 < v) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → let n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
