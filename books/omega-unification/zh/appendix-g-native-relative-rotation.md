@@ -575,3 +575,61 @@ $$
 当 $aH\to\infty$ 时，置 $f_\theta(y)=2[\cos(3y/2)-\cos(y/2)]e^{i(1/2-\theta)y}$，它及其导数在实线上均一致有界。截掉的均值是 $\gamma>H$ 上 $e^{iu\gamma}f_\theta(a\gamma)/[Z(\gamma^2+1/4)]$ 求和的实部。将 Landau 累积和写成 $-\Lambda(m)t/(2\pi\sqrt m)+R_m(t)$，其中 $R_m(t)=O_m(\log^2(2+t))$。在 $(H,\infty)$ 上分部求和，主项积分为 $O_m(H^{-1})$，余项的边界贡献为 $O_m(H^{-2}\log^2(2+H))$，余项与权重导数相乘的积分为 $O_m((a/H+H^{-2})\log^2(2+H))$。这里利用了 $t\ge H\ge1$ 时权重导数的上界 $C(a/t^2+t^{-3})$。仅由 $aH\to\infty$ 即知总误差为 $o(a)$。除以 $q_H\to1$ 并利用全高度均值，得到第二种均值公式。
 
 截掉的 Poisson 概率质量为 $O(\log H/H)$。令 $h=aH\to\infty$，该质量与 $a\log(1/a)$ 的比值至多为 $(1+\log h/\log(1/a))/h$ 的常数倍，趋于零。由读数有界，条件二阶矩与原二阶矩之差为 $o(a\log(1/a))$，其中已包含除以 $q_H$ 的归一化效果。因此全高度方差及有界行变量中心极限定理同样适用，取样次数为 $n\sim s\log(1/a)/a$，估计量为 $\overline Y/a$。无需给 $h$ 附加发散速率条件。
+
+#### 尖锐截断下相邻差分的最优权重 {#ou-native-qian-prime-grid-optimal-stencil}
+
+采用同三次读数实现的两个读数 $D_j=2\cos(\gamma v)[\cos(aG\gamma)-1]$ 和 $D_{j+1}=2\cos(\gamma(v+a))[\cos(aG\gamma)-1]$。当 $aH\to h\in(0,\infty)$ 时，准入下的均值向量除以 $J_m a$ 后趋于 $c_h=(c_0,c_1)^T$，其中
+$$
+ c_0=\frac{2}{\pi}\int_0^h\frac{(1-\cos y)\cos(\theta y)}{y^2}\,dy,
+ \qquad c_1=c_0\big|_{\theta\mapsto1-\theta}.
+$$
+协方差矩阵除以 $a\log(1/a)$ 后趋于
+$$
+ K_h=\begin{pmatrix} d&e\\ e&d\end{pmatrix},\quad
+ d=\frac{1}{\pi Z}\int_0^h\frac{(1-\cos y)^2}{y^2}\,dy,\quad
+ e=\frac{1}{\pi Z}\int_0^h\frac{(1-\cos y)^2\cos y}{y^2}\,dy.
+$$
+积分取实际高度 $h=aH$ 时，收敛关于网格余位及任意紧致正高度区间一致。均值分别用包络 $-2(1-\cos y)e^{-i\theta y}$ 和 $-2(1-\cos y)e^{i(1-\theta)y}$ 代入有限高度 Landau 计算。混合二阶矩用余弦积化和差公式，差频积在非对角积分中给出 $\cos y$，和频积使用 $m^2$ 处的 Landau 估计，贡献为 $O_m(a)$。对角计算相同，差频取零。均值的乘积均为 $O_m(a^2)$。
+
+两个特征值 $\lambda_\pm=d\pm e$ 严格为正，因为被积函数 $(1-\cos y)^2(1\pm\cos y)/y^2$ 非负且在子区间严格为正，并有 $c_0+c_1=C_h(\theta)>0$。对 $n\sim s\log(1/a)/a$，在具有单位一阶跳跃响应的确定性线性组合中，最小极限方差为 $1/(sQ_h)$，其中
+$$
+ Q_h=c_h^T K_h^{-1}c_h=\frac{(c_0+c_1)^2}{2\lambda_+}+\frac{(c_0-c_1)^2}{2\lambda_-}.
+$$
+使 $w=K_h^{-1}c_h/Q_h$，则估计量 $\overline{w_0D_j+w_1D_{j+1}}/a$ 达到此方差。响应约束为 $w^Tc_h=1$，由正定二次型的 Cauchy–Schwarz 不等式得到最优性。即使余位 $\theta$ 变化，用实际 $h=aH$ 将中心化估计量乘以 $\sqrt{sQ_h}$ 后也收敛于标准正态。任意紧致正高度区间上的权重一致有界，方差渐近式一致成立，故有界行变量满足 Lindeberg 条件。沿余位收敛的任意子序列，估计量本身收敛于均值 $J_m$ 和相应上述方差的正态分布。此选择使用已标定的网格余位，无需增加读数。将无权和按 $C_h(\theta)$ 归一化只使用对称方向。
+
+当 $h\to\infty$ 时，$c_h\to(1-\theta,\theta)^T$ 一致成立，且 $K_h\to(4Z)^{-1}\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$。可由全高度计算得到这些积分，或将三角函数乘积展开为 $1-\cos(ky)$ 再积分。因此权重和方差恢复全高度的最优差分。在同时取 $aH\to\infty$ 的极限时，相同的最优协方差与响应也成立，无需限制增长速率。每个读数的复包络及其导数均有界，上一长高度证明的带符号均值尾界对每个读数给出 $o(a)$，其有界乘积的截断矩误差为 $O(\log H/H)=o(a\log(1/a))$。除以 $q_H$ 的归一化影响同样可忽略。因为全高度极限协方差正定，其逆及最优归一化方差关于余位一致收敛。当 $h\downarrow0$ 时，一致 Taylor 展开给出
+$$
+ c_0+c_1=2h/\pi+O(h^3),\quad c_0-c_1=(1-2\theta)h^3/(6\pi)+O(h^5),
+ \qquad \lambda_+=h^3/(6\pi Z)+O(h^5),\quad \lambda_-=h^5/(40\pi Z)+O(h^7).
+$$
+在有限高度极限实验中，两权重满足
+$$
+ w_0+w_1=\pi/h+O(h),\qquad w_0-w_1=5\pi(1-2\theta)/(9h)+O(h),\qquad
+ Q_h^{-1}=\pi h/(12 Z)+O(h^3).
+$$
+将 $Q_h$ 第二项除以第一项，得到反对称方向的相对信息增益 $\frac{5}{108}(1-2\theta)^2h^2+O(h^4)$。以上展开针对有限高度传递矩阵。对同时取短高度极限，还须控制较小的正弦响应与较小的特征值，证明如下。
+
+令 $H\to\infty$、$aH\to0$，不限制趋零速率。记 $S=D_j+D_{j+1}$、$A=D_j-D_{j+1}$ 及 $u=\log m$。在整个准入区间上关于网格余位的一致展开为
+$$
+ S=-2(a\gamma)^2\cos(u\gamma)+O((a|\gamma|)^3),\qquad
+ A=-(a\gamma)^3\sin(u\gamma)+O((a|\gamma|)^4).
+$$
+短高度计算已给出 $S$ 的均值和方差主项。固定频率的 Landau 估计给出 $A$ 的较强方向性界
+$$
+ |\mathbb E_H A|=O_m(a^4H^3+a^3 H\log^2(2+H)).
+$$
+事实上其复包络为 $-2(1-\cos y)(e^{-i\theta y}-e^{i(1-\theta)y})=iy^3+O(y^4)$，实部为 $O(y^4)$。当 $aH\le1$ 时，将完整包络在 $y=at$ 取值并除以 $t^2+1/4$ 所得权重的导数为 $O(a^3)$。故 Landau 实主项为 $O_m(a^4H^3)$，尖锐截断余项经分部求和贡献 $O_m(a^3 H\log^2(2+H))$，除以 $q_H\to1$ 后仍有此界。
+
+由 Riemann–von Mangoldt 公式，$\sum_{0<\gamma\le H}\gamma^4\sim H^5\log H/(10\pi)$。平方 $A$ 的展开，以 $\gamma^4+O(\gamma^2)$ 代替 $\gamma^6/(\gamma^2+1/4)$，并利用 $m^2$ 处的 Landau 估计控制振荡项，得
+$$
+ \operatorname{Var}_H A\sim\frac{a^6H^5\log H}{20\pi Z}.
+$$
+因为 $aH\to0$，Taylor 余项的平方与交叉项可忽略，以上均值界也使均值平方可忽略。$S,A$ 的混合二阶矩主项使用加权和 $\sum_{0<\gamma\le H}\gamma^3\sin(2u\gamma)$，由 $m^2$ 处 Landau 估计的虚部，绝对值为 $O_m(H^3\log^2(2+H))$。同样替换分母后其余项为 $O(a^6H^5\log H+a^5H^2\log H)$。减去均值积得到
+$$
+ \operatorname{Cov}_H(S,A)=o(a^5H^4\log H).
+$$
+两读数分别除以各自标准差后渐近不相关，且 $\mathbb E_H S/\sqrt{\operatorname{Var}_H S}\sim J_m\sqrt{12Z/(\pi H\log H)}$，而 $A$ 的标准化均值为 $O_m((aH+\log^2(2+H)/H)/\sqrt{H\log H})=o((H\log H)^{-1/2})$。设 $\mu,\Sigma$ 分别为 $(S,A)$ 的实际条件均值向量和协方差矩阵，故二次型最优值满足
+$$
+ \mu^T\Sigma^{-1}\mu\sim\frac{12ZJ_m^2}{\pi H\log H}.
+$$
+沿该极限当 $H$ 充分大时，由渐近不相关性，协方差矩阵正定。每个均值非零的确定性线性组合，其均值平方除以方差均以此精确二次型最优值为上界。无权和 $S$ 达到一阶上界。因此在将均值标定为 $J_m$ 后，最小单次方差渐近于 $\pi H\log H/(12Z)$，即使权重可随截断高度和余位发散，也关于 $\theta$ 一致成立。这证明在所指定的线性读数类中 $H\log H$ 为尖锐取样尺度。拒绝时两个读数仍恒为零。
