@@ -259,6 +259,32 @@ $$
 若另一组权重也达到最优，由对称两点钟律能实现任意 $f(\theta)$。从 $f(0)=1$ 出发，连续性要求 $f(\theta)\ge-1/n$，否则在达到 $-1/2$ 前就已有更坏的条件数。$f$ 在所有非平凡 $n+1$ 次单位根上的平均值为 $-1/n$，故 $f+1/n$ 在每个这样的根上均为零。非负性给出一阶导数也为零。令 $z=e^{i\theta}$，乘 $z^n$ 后的代数多项式次数不超过 $2n$，已有 $n$ 个不同二重根，只能是 $(1+z+\cdots+z^n)^2$ 的常数倍。$f(0)=1$ 确定该常数与全部权重。由上节的固定底数兰道结论，在实际零点钟和 $s\ne0$ 下至少有一个正权相位使模平方严格为正，因而上界是严格的。[权重证明与有理复算](https://github.com/the-omega-institute/trureturing-requests/issues/1616#issuecomment-7437418946)
 :::
 
+<a id="ou-prime-delay-audit"></a>
+
+**不给每次观测保留延迟标签，还能检查各档延迟的抽取概率吗？** 在 [@prop-ou-positive-lag-frame] 的正延迟实验中，令 $a_k$ 为抽取 $ks$ 的概率，$1\le k\le n$。先独立于零点抽取延迟，再测量结果，整次扫描使用同一组概率。以本书冻结的经典黎曼猜想 [@thm-ou-ch03-imported-rh] 为输入，记 $F$ 为全谱、单位宽度、带符号零点钟的归一迹，合并读数为 $G(s)=\sum a_kF(ks)$。取素数 $p$，在 $s_j=\log(p)/j$ 比较 $G(s)$ 与参考钟 $F(js)$ 的右导数减左导数，把两跳之比记为 $Y_j$。两次扫描可带同一个在 $s_j$ 非零的可微增益，各自也可带可微加性背景。
+
+::: {.proposition #prop-ou-prime-delay-audit title="素数幂斜率对延迟概率的识别与一致稳定边界" status="written-proof" proof="pf-ou-prime-delay-audit" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1617, comments 7437496788, 7437518506 and 7437537987" request="https://github.com/the-omega-institute/trureturing-requests/issues/1620"}
+对每个有限 $n\ge1$，任一素数都能通过以下上三角系统唯一恢复全部延迟概率，$q=p^{-1/2}$。
+
+$$Y_j=(T_na)_j=\sum_{m\le n/j}m q^{m-1}a_{jm},\qquad 1\le j\le n.$$
+
+在输入和归一斜率跳都取最大范数时，存在独立于 $n$ 的逆误差界当且仅当 $p\ge11$。这些素数均可取常数 $9.231$，在 $p=13$ 时可取 $4.785$。在 Octarcon 的前六个素数 $2,3,5,7,11,13$ 中，恰有 $11,13$ 满足此条件。即使只比较两种概率制备，前四个素数的一致界仍然失效。这是已校准跳值的误差界，逐次实验估计导数需另给采样模型。
+:::
+
+::: {.proof #pf-ou-prime-delay-audit}
+实际零点钟的 $F'$ 在 $\log h$ 处有跳 $\Lambda(h)/(Z\sqrt h)$，其中 $h$ 为整数素数幂，$Z>0$ 是全谱归一因子。在给定的 $s_j$ 处，第 $k$ 项恰在 $p^{k/j}$ 为整数素数幂时有跳。唯一分解给出 $k=jm$。链式法则引入 $k$，各幂的冯·曼戈尔特权重均为 $\log p$。除以参考跳 $j\log(p)/(Z\sqrt p)$ 即得公式。由于钟迹连续，可微增益在斜率差中成为公共因子，可微背景贡献为零。对角系数为 $1$，由 $j=n$ 递减即可逐项回代。例如三档概率 $(1/2,1/3,1/6)$ 给出 $Y_3=1/6$、$Y_2=1/3$ 和 $Y_1=1/2+2q/3+q^2/2$。[钟迹斜率与归一](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+定义 $(U_m x)_j=x_{jm}$，越界补零。直接的非对角行和界为 $(1-q)^{-2}-1$；它从素数 $13$ 起小于一。要判定 $11$，用 $H=I-2qU_2$ 左乘。由于 $U_kU_l=U_{kl}$，$HT_n-I$ 的 $U_2$ 项相消，奇数 $m\ge3$ 的系数为 $m q^{m-1}$，偶数 $2k\ge4$ 的系数为 $2k(q^{2k-1}-q^k)<0$。将绝对值求和得到
+
+$$L(q)=\frac1{(1+q)^2}-1+\frac{2q}{(1-q)^2},\qquad \|T_n^{-1}\|_\infty\le\frac{1+2q}{1-L(q)}\quad(L(q)<1).$$
+
+$L$ 随 $q$ 递增，例如其导数为 $2(1+q)/(1-q)^3-2/(1+q)^3>0$。代入 $p=11$ 得 $L<0.82634$，代入 $11,13$ 所得逆范数界分别小于 $9.231,4.785$。
+
+对较小的四个素数，令 $\lambda(k)=(-1)^{\Omega(k)}$，其中 $\Omega$ 按重数计素因子，$\lambda(1)=1$。连续函数 $B_p(\sigma)=\sum_{m\ge1} m q^{m-1}\lambda(m)m^{-\sigma}$ 在正半轴有零点。按 $p=2,3,5,7$ 排列，分别可取 $\sigma$ 在 $(1.0953,1.0954)$、$(0.7416,0.7417)$、$(0.3260,0.3261)$、$(0.0610,0.0611)$ 内。用前 $96$ 项作区间计算，尾绝对值用 $q^{96}(97-96q)/(1-q)^2$ 控制，每个区间均左负右正。令 $x_j=\lambda(j)j^{-\sigma}$。完全乘性使无限行和为零，截去的项满足 $jm>n$，故 $\|T_nx\|_\infty\le (1-q)^{-2}n^{-\sigma}$，而 $x_1=1$。
+
+最后补上 $n$ 项，每项取 $-\sum_{j\le n}x_j/n$。新向量总和为零，首项仍为一。补入项的最大绝对值是 $O(n^{-\min(1,\sigma)})$，因为上述各区间均避开 $1$；其输出至多再乘以行和界 $(1-q)^{-2}$。原向量补零延长时输出也只是尾部添零。将总和为零的新向量的正负部分除以共同质量，得到两种真正的概率制备，输入差与输出差之比仍无界。[素数幂读数](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437496788) · [逆误差界](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437518506) · [定量反例与区间复算](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437537987)
+:::
+
 <a id="ou-octant-gate-tomography"></a>
 
 **从八槽原胞能反读多少素数权重？**　`MODEL / ARGUED` 将 §38.18 的八条体对角射线按三个符号的乘积分成两组，每组四条。再加四条坐标轴，得到三个两两互无偏的实正交基。把 §30.12 的八个槽用于上文的四维编码，一次观察覆盖两个基，每个基的权重各为一半。64 个双侧门中，32 个保留三个基，另外两组各 16 个按相反方向循环置换三基。对任意实四维密度矩阵，先按原槽读一次，再在独立制备上加一个循环门读一次，即可重建全矩阵。只读第一组时，四个不同的坐标轴纯态都有完全相同的八个布居。复态的虚反对称部分也超出这些实测量的范围。
