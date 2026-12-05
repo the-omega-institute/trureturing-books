@@ -127,6 +127,22 @@ $$E_0:\ V^2=(Su-1)^2-4C^2u^3,\qquad E_1:\ V^2=Su^2-1-2Cu^3.$$
 最后，对假设的七槽解，可把二进中心槽与来自两个不同水平余类的各一槽留作最后三列。这三列独立。三个内积在七进处均非零，在二进处与中心的两项为偶数，另一项的赋值为 $-1$。于是 $C\ne0$，且内积绝对值不全相等。算术几何平均不等式严格给出 $S^3>27C^2$，故 $T$ 正定且谱简单。有理补全的有限性针对固定的四列，所有四列取值上的有理解存在性仍开放。[三列的二进独立性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427678370) · [七进非零性](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428052020) · [切片证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428177265)
 :::
 
+固定四列时，概率表可以在二次域上出现。若只固定其中三列，以及第四列到一个中心列的内积，第四列就可沿圆移动。对整个圆给出一个补全公式需要多大的函数域扩张？
+
+::: {.proposition #prop-seven-slot-leaf-family title="第四列沿圆变化时的泛型补全" status="written-proof" proof="pf-seven-slot-leaf-family" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7430766488, 7430782966 and 7430896178" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+在上述平方长 $7884$ 的四列中，任选一根为活动列，再从其余三根中任选一根为中心，保留原有符号的三角形内积与活动列到中心的内积。以 $t$ 有理参数化所得圆。对这十二种选择，最后三条有序射影方向的泛型补全曲线 $W/\mathbf Q(t)$ 都有周期二、指数四。能在函数域上给出补全的最小扩张次数为四，且 $\operatorname{Jac}(W)(\mathbf Q(t))\simeq\mathbf Z/3$。
+:::
+
+::: {.proof #pf-seven-slot-leaf-family}
+设中心为 $u$、活动列原值为 $w$，令 $d=u^{\mathsf T}qw$、$e=w-du$、$h=7q^{-1}(u\times w)/(6\cdot7884)$。以 $v(t)=du+((1-219t^2)e+2th)/(1+219t^2)$ 替换 $w$，得四列矩阵 $V_t$。写 $D=7q^{-1}/3-V_tV_t^{\mathsf T}$、$H=D^{-1}$、$K=q-H$。后三条射影线须两两 $H$-正交，且 $K$ 在各线上为零。给定第一条 $[\ell]$，其正交平面含第二条零线的条件给出两二次曲面
+$$\ell^{\mathsf T}K\ell=0,\qquad y^2=-\ell^{\mathsf T}H\operatorname{adj}(K)H\ell.$$
+这条光滑交线有四次超平面除子。每个圆上都有光滑特化纤维，其每个有理二次除子类的线性系均为非分裂锥。因而这些纤维的指数为四。除子的次数在特化时保持，得到泛型指数四，并由超平面截得四次点。交线到第一条射影线所在锥的二重覆盖给有理的二次除子类，故周期为二。[十二个圆的特化与指数证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430782966)
+
+置 $T=Dq-I$、$z=1+219t^2$、$s=z^2\mathrm{tr}(T^2)/2$、$a=z^2\det(T)/2$。取以上二次曲面束的行列式，就得到 Jacobian 的模型
+$$Y^2+2sXY+8a^2z^2Y=X^3.$$
+$s,a$ 都是四次多项式。六个单根 $az=0$ 给出 $I_6$ 纤维，$s^3-27a^2z^2$ 的十二个单根给出 $I_1$ 纤维，无穷远为良纤维。$(0,0)$ 的切线三重相交，给出三挠。三同源下降的第一像除去此扭点后只能取常数类，因为 $a,z$ 各不可约且无穷远处的赋值为三的倍数。对偶下降的潜在因子 $s^3-27a^2z^2$ 在 $\mathbf Q(\sqrt{-3})$ 上仍不可约，由范数立方条件也只剩常数。每个圆上取一个已验证秩零、扭三的良纤维，随后在 $t=0$ 处的一个有理素数检验赋值，就排除剩余常数类。两像的阶为三与一，故泛型有理秩为零。扭群又单射到该良纤维，得到所述截面群。[椭圆曲面与判别式](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430766488) · [三下降与十二组赋值](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7430896178)
+:::
+
 ## 四面体顶点上的四个根
 
 把 $(x,y,z)$ 分别与立方体的四个角 $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ 作内积，所得四个数记为 $r_1,r_2,r_3,r_4$。这四个角组成一个正四面体，重排顶点给出前述八槽四点作用的同一个置换群。四个根也保留了内积的符号，例如 $x=(r_1+r_2)/2$。[八槽中的四点作用](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-octant-holonomy)
