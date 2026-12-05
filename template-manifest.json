@@ -260,7 +260,7 @@
       "mode": "100644"
     },
     "docs/CHANGELOG.md": {
-      "sha256": "103cf526166913c16ff5de5abddf5078a7b4e922fc5fd7a5211afa06ae516c90",
+      "sha256": "1c9049c750ba960abf26510fbeee06d876660da407f9fd53e0a495a56c0b9626",
       "mode": "100644"
     },
     "docs/CONTAINERS.md": {
@@ -284,7 +284,7 @@
       "mode": "100644"
     },
     "docs/UPGRADING.md": {
-      "sha256": "f4f4cf33a76d45f9f1bb5e29705bf5209ec56ce046210f6e00815e8d3f6db6d4",
+      "sha256": "d0e6d9e744ab6172a0ed319315919ce9c1843f3d8cdc669ab4ff3916821e82a2",
       "mode": "100644"
     },
     "docs/VERIFICATION.md": {
@@ -760,7 +760,7 @@
       "mode": "100644"
     },
     "tools/ci/harness_check.py": {
-      "sha256": "e16918dc5b61b3b5228fde3f6a11a3ac0c95d35885c8a5f3156f96e4287d91fd",
+      "sha256": "b46e8763f877bc35caa4aa9995261e046faf2af2b92415a35bc0d94eaaae9b28",
       "mode": "100644"
     },
     "tools/ci/harness_release.py": {
@@ -1236,7 +1236,7 @@
       "mode": "100644"
     },
     "tools/tests/test_harness.py": {
-      "sha256": "6506d082c25e6c02b5b09a06f0bad92f8b735fe3a549794502344bc296520d2b",
+      "sha256": "5092cd629402c25717a297413ffcc4a849f320c7eb283dc61fe1c02175fe71ad",
       "mode": "100644"
     },
     "tools/tests/test_heading_checks.py": {
