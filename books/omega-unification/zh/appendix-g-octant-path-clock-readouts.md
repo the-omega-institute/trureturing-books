@@ -144,6 +144,24 @@ $$
 
 反向读出时，将 64 个归一化权重都当作未知量。每换一套门排序，完整实密度矩阵给九个独立差值，只读八槽给六个。相应的最少排序数是 **7 和 11**。在 $65$ 至 $128$ 的 64 个整数位置，以 $128=2^7$ 标定总尺度。从高度 $16384$ 以下 **17905** 个正零点和显式尾界生成读数，两种仪器均恢复出 17 个非空位置，其中四个合数位置对应 $81\mapsto3,\;121\mapsto11,\;125\mapsto5,\;128\mapsto2$。其余 47 个位置的权重为零。这里的 7 和 11 统计不同排序；一次实验所需的制备次数还取决于测量精度。[门作用、逆矩阵与显式公式区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7395289010)
 
+<a id="ou-singular-route-continuation"></a>
+
+**在两条看起来相同的路后接上同一个转动，还能分清它们吗？** 取[零点控制标架](#ou-zero-controlled-tangent-frame)的一个奇异延迟，记其平均算子为 $M$。在同一副已标定的原生立方切向标架中反复制备实矩阵 $A$。第一组测量读出 $M(A)$。第二组先走 $A$，再接已知旋转 $R$，最后才用同一个随机标架变换整个复合，读出 $M(RA)$。两组采用相同的标架抽样律，每组用全部保定向立方参考的带符号迹重构平均矩阵。若先把读数平均，再从实验台上转动这个平均矩阵，所得 $R M(A)$ 对原读数相同的两条路仍然相同。
+
+::: {.proposition #prop-ou-singular-route-continuation title="奇异延迟处保留观测等价的续接与恢复输运的转动" status="written-proof" proof="pf-ou-singular-route-continuation" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437657228" request="https://github.com/the-omega-institute/trureturing-requests/issues/1622"}
+定义 $A\sim B$ 为 $M(A)=M(B)$。实矩阵 $L$ 对所有这样的矩阵对均满足 $LA\sim LB$ 的充要条件是 $L$ 为标量矩阵。联合读数 $(M(A),M(RA))$ 的剩余核维数，对恒等、半圈、四分之一圈、三分之一圈立方旋转依次为 $3,1,0,0$。
+:::
+
+::: {.proof #pf-ou-singular-route-continuation}
+核中矩阵为
+$$
+ D=\begin{pmatrix}0&a&c\\a&0&b\\c&b&0\end{pmatrix}.
+$$
+记此空间为 $K$，所求条件为 $LK\subset K$。在 $D=E_{ij}+E_{ji}$ 上考察 $LD$，零对角要求 $L_{ij}=L_{ji}=0$。遍历所有不同的 $i,j$，$L$ 只能是对角矩阵。对称性再要求 $L_{ii}=L_{jj}$。标量矩阵显然满足条件。
+
+联合读数的核由 $D\in K$ 且 $RD\in K$ 给出。对按行写为 $(e_1^\top,-e_3^\top,e_2^\top)$ 的四分之一圈，零对角要求 $b=0$，对称性要求 $a=c=-a$。对三根轴的循环置换，$RD$ 的三个对角元依次读出 $a,b,c$ 的一个排列。对坐标半圈 $\operatorname{diag}(1,-1,-1)$，仅 $b$ 自由。对按行写为 $(e_2^\top,e_1^\top,-e_3^\top)$ 的边轴半圈，剩下 $a=0,\ b=-c$。保定向立方换轴保持 $K$，这些代表覆盖全部旋转类。因此同一奇异延迟下，追加一个已标定的四分之一圈就能再读出原先缺失的三个分量。[代表矩阵、核与条件数复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437657228)
+:::
+
 <a id="ou-octant-native-address-controls"></a>
 
 **只改六个地址位，观察者能分清哪些素数权重？**　`MODEL / ARGUED` 把三次四分得到的分支写成六位地址。选择 §38.18 的旋子门之前，允许重排地址位、翻位，以及有限次受控异或（把一位加到另一位，模二计算）。64 个权重归一化后有 63 个独立差值。穷尽允许的观察设置，单靠换位与翻位能读出 50 个；每套设置增至一次受控异或可读出 62 个；增至两次可以读全 63 个。完整的四维实密度读数用 7 套设置即可，只读八槽布居需 11 套。两者均达到相应下界。这里给选门器增添了明确的地址操作。

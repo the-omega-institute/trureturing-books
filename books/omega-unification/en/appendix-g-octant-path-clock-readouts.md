@@ -144,6 +144,24 @@ Starting from the unit quaternion, divide $(x,2x]$ into 64 equal-width bins and 
 
 For inverse readout treat all 64 normalized bin weights as unknown. A full real density matrix supplies nine independent contrasts per gate ordering and a single octant reading supplies six. The respective minimum numbers of orderings are **7 and 11**. On the integer bins 65 through 128 use $128=2^7$ to calibrate the scale. Readings constructed from the **17905** positive zero ordinates below height $16384$ and an explicit tail bound recover all 17 occupied bins by both instruments. The four composite positions give $81\mapsto3,\;121\mapsto11,\;125\mapsto5,\;128\mapsto2$. The other 47 positions carry zero weight. The counts 7 and 11 refer to distinct orderings; the number of state preparations needed in an experiment also depends on measurement precision. [Gate action, inverse matrices and explicit-formula replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7395289010)
 
+<a id="ou-singular-route-continuation"></a>
+
+**Can the same turn appended to two indistinguishable routes reveal a difference?** Fix a singular delay of the [zero-controlled frame](#ou-zero-controlled-tangent-frame) and call its mean operator $M$. Prepare the same real tangent matrix $A$ repeatedly in one calibrated native cube frame. The first set of trials reads $M(A)$. In the second, apply $A$, append the known rotation $R$, and then apply the random frame change to the entire composite to read $M(RA)$. Both sets use the same distribution of frame changes. The signed traces against all proper cube references in each set determine its mean matrix. Rotating the result on the laboratory bench after averaging would give $R M(A)$ and preserve every equality of the original readings.
+
+::: {.proposition #prop-ou-singular-route-continuation title="Continuations preserving an observation and turns recovering transport at singular delay" status="written-proof" proof="pf-ou-singular-route-continuation" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437657228" request="https://github.com/the-omega-institute/trureturing-requests/issues/1622"}
+Write $A\sim B$ when $M(A)=M(B)$. A real matrix $L$ satisfies $LA\sim LB$ for every such pair exactly when $L$ is scalar. The remaining kernel dimension of the joint reading $(M(A),M(RA))$ is $3,1,0,0$ for the identity, a half turn, a quarter turn and a third turn of the cube, respectively.
+:::
+
+::: {.proof #pf-ou-singular-route-continuation}
+The kernel consists of the matrices
+$$
+ D=\begin{pmatrix}0&a&c\\a&0&b\\c&b&0\end{pmatrix}.
+$$
+Call this space $K$. The condition on $L$ is $LK\subset K$. For $D=E_{ij}+E_{ji}$, the zero diagonal of $LD$ requires $L_{ij}=L_{ji}=0$. As $i,j$ range over distinct indices this forces $L$ to be diagonal. Symmetry then requires $L_{ii}=L_{jj}$. Scalar matrices satisfy the condition.
+
+The joint kernel consists of $D\in K$ with $RD\in K$. For the quarter turn with rows $(e_1^\top,-e_3^\top,e_2^\top)$, a zero diagonal requires $b=0$ and symmetry requires $a=c=-a$. For the cyclic permutation of the three axes the diagonal of $RD$ reads $a,b,c$ in some order. The coordinate half turn $\operatorname{diag}(1,-1,-1)$ leaves only $b$ free. For the edge half turn with rows $(e_2^\top,e_1^\top,-e_3^\top)$ the equations are $a=0,\ b=-c$. A proper cube change of axes preserves $K$, and these representatives cover all rotation classes. A single known quarter turn therefore recovers the three missing components at the original singular delay. [Representative matrices, kernel and conditioning calculation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437657228)
+:::
+
 <a id="ou-octant-native-address-controls"></a>
 
 **Which arithmetic weights can an observer distinguish by changing six address bits?** `MODEL / ARGUED` Three four-way splits produce a six-bit branch address. Before selecting the §38.18 rotor, allow wire permutations, bit flips, and a bounded number of controlled XORs, each adding one bit to another modulo two. The 64 normalized weights have 63 independent contrasts. Across all available settings, wire permutations and flips reveal 50. One controlled XOR per setting raises this to 62 and two raise it to 63. Seven settings with full real four-dimensional density readings or eleven with raw eight-slot populations attain the respective lower bounds. The address operations belong to the gate selector in this model.
