@@ -726,11 +726,13 @@ Now increase the height cutoff as $u\downarrow0$. If $Hu\to0$, the cosine expans
 
 **How long must a rational phase table be when its addresses are equally likely?** Each entry stores a planar unit rotor $z=x+iy$ with rational coordinates. Draw an entry, apply its rotor four times and measure both the real and imaginary components. The table cancels the fourth harmonic if both components average to zero. Multiple addresses may store the same rotor.
 
-::: {.proposition #prop-ou-uniform-fourth-circle title="Minimum length of an equal-weight rational phase table" status="written-proof" proof="pf-ou-uniform-fourth-circle" source="Issue #6142, comment 7435175145" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1590"}
-Let $N$ be a positive integer. If $N$ rational unit-circle points, with repetitions allowed, satisfy $\sum_{j=1}^N z_j^4=0$, then $2304\mid N$. Every positive multiple of $2304$ admits a conjugation-invariant list of $N$ points satisfying $\sum_{j=1}^N z_j^k=0$ simultaneously for $1\le k\le4$.
+::: {.proposition #prop-ou-uniform-fourth-divisibility title="A fourth-harmonic divisibility bound" lean="D5/S3/Arith/Congruence/RationalTangentPanel.sharp_panel_size"}
+Take a positive integer radius $r$, a finite family of integer pairs $(a_j,b_j)$ with $a_j^2+b_j^2=r^2$, and natural multiplicities $w_j$. If the real and imaginary parts of $\sum_j w_j(a_j+i b_j)^4$ both vanish, then $2304\mid\sum_j w_j$. At radius $5$, the three sites $(5,0),(3,4),(3,-4)$ with respective multiplicities $1054,625,625$ attain total size $2304$ and have zero real and imaginary fourth-power sums.
 :::
 
-::: {.proof #pf-ou-uniform-fourth-circle}
+::: proof
+For any finite table of rational unit phases, choose a common positive denominator $r$ and write $z_j=(a_j+i b_j)/r$. Multiplying the fourth moment by $r^4$ gives the integer numerator in [@prop-ou-uniform-fourth-divisibility]. Count each entry once, or group repeated entries by their multiplicities. The table length $N$ is then $\sum_j w_j$. The divisibility applies even when the original denominators differ. The three-site witness has first-power numerator $1054\cdot5+2\cdot625\cdot3=9020$. The congruences below also explain what survives in the 64-address readout.
+
 Write each point as $(x,y)=(a/c,b/c)$ with $a^2+b^2=c^2$ and the three integers coprime. If $c$ were even or divisible by $3$, reduction modulo $4$ or $3$, respectively, would give the same common factor in both legs. Hence every denominator is coprime to $6$. Modulo $16$ the odd squares are $1,9$ and the even squares are $0,4$, so the even leg is divisible by $4$. One leg is also divisible by $3$. Put $s=xy/4$, which has odd denominator. Then
 
 $$
@@ -740,6 +742,14 @@ $$
 
 Since $x^2-y^2\equiv1\pmod2$, vanishing of the imaginary sum gives $\sum s\equiv0\pmod2$. The real sum gives $N=128\sum s^2$. Now $s^2\equiv s\pmod2$, so $256\mid N$. Every denominator is invertible modulo $9$ and $\operatorname{Re}(z^4)=1-8x^2y^2\equiv1\pmod9$, giving $9\mid N$. The two divisors together give $2304\mid N$.
 
+The full proof is checked by the Lean kernel.
+:::
+
+::: {.proposition #prop-ou-uniform-fourth-circle title="Conjugation-symmetric tables attaining all four harmonics" status="written-proof" proof="pf-ou-uniform-fourth-circle" source="Issue #6142, comment 7435175145" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1590"}
+Every positive multiple $N$ of $2304$ admits a list of $N$ rational unit-circle points invariant as a multiset under complex conjugation, with equal multiplicities at each phase and its conjugate, satisfying $\sum_{j=1}^N z_j^k=0$ simultaneously for $1\le k\le4$.
+:::
+
+::: {.proof #pf-ou-uniform-fourth-circle}
 For attainment, assign the count shown to each individual point in a conjugate pair. Conjugation cancels the imaginary parts through order four. Successive multiplication by $(a+ib)(x+iy)=(ax-by)+i(ay+bx)$ and summation using the table give the real sums $(2304,0,0,0,0)$ at orders zero through four. Repeating the table yields every permitted length. [Exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435175145)
 
 | Phase | Count per point |
