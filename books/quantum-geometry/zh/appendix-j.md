@@ -61,3 +61,24 @@ $$
 ::: {.proof #pf-klein64-graded-word-holonomy}
 轴置换 $S_4\to S_3$ 的核为偶数次坐标换号组成的 Klein 四元群，包含所有锥点子午环的输运。取 $r=-(1+i+j+k)/2$、$t=j-k$，其共轭给出三旋与带符号换位；令 $R=r^{\otimes3}$、$S=t^{\otimes3}/2$，则 $R^3=1$、$S^2=-2$、$SRS^{-1}=R^{-1}$。在复分裂的八维表示中，$R$ 的 $1,\omega,\omega^2$ 重数为 $2,3,3$，其中 $\omega$ 是本原三次单位根。幂等元 $p=(1+R+R^2)/3$ 与 $1-p$ 的角代数分别为 $\mathbb H$、$M_3(\mathbb H)$。与 $R$ 对易使算子按这两块分解。第一块中 $pS$ 的中心化子为 $\mathbb Q(\sqrt{-2})$。第二块中 $R^2+R+1=0$；$R,S$ 的关系至多张成四维，而 $r,t$ 在 $\mathbb H$ 中实现同一关系并生成该除代数。因此第二块生成的代数为 $\mathbb H$，它在 $M_3(\mathbb H)$ 中的中心化子为 $M_3(\mathbb Q)$。[固定代数与延拓证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437211297)
 :::
+
+::: {.theorem #thm-klein64-word-sign-lifts title="同一角点置换的八种有理符号提升" status="written-proof" proof="pf-klein64-word-sign-lifts" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437383445" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
+保持三级字的六十四条有理直线及几何群 $S_4=K\rtimes S_3$ 对它们的置换，$K\cong V_4$ 是偶数次坐标换号群。按逐条固定字线的代数自同构共轭，作用提升到 $A=\mathbb H_{\mathbb Q}^{\otimes3}$ 的群同态恰有八种，对应三个有标号位置的子集。允许交换位置时由子集大小 $k$ 分类。记 $\mathbb H=\mathbb H_{\mathbb Q}$，三种固定代数如下。
+
+| $k$ | 一个子午环固定的代数 | 越过全部锥点的最大平坦纤维 | 全局平行代数 |
+|---:|---|---|---|
+| $0$ | $M_4(\mathbb H)$ | $M_4(\mathbb H)$ | $\mathbb Q(\sqrt{-2})\oplus M_3(\mathbb Q)$ |
+| $1$ | $M_4(\mathbb Q(i))$ | $M_4(\mathbb Q)$ | $\mathbb Q^3$ |
+| $2$ | $M_2(\mathbb H)^2$ | $\mathbb H^4$ | $\mathbb Q\oplus\mathbb Q(\sqrt{-2})$ |
+| $3$ | $M_4(\mathbb Q(i))$ | $M_4(\mathbb Q)$ | $M_2(\mathbb Q)\oplus\mathbb Q$ |
+:::
+
+::: {.proof #pf-klein64-word-sign-lifts}
+逐条固定字线的自同构恰为 $V=(\mathbb F_2^2)^3$ 的符号特征，故两提升之差是取值于 $V^*$ 的一阶余循环。因 $T-1$ 可逆，可通过特征共轭将三旋 $T$ 上的值调零。镜面反演 $T$，其余循环值必被 $T$ 固定，因而也为零。剩余自由度是 $S_3$ 等变的 $K\to V^*$。$K$ 与三个字位的对偶都是二元域上的自然二维模，其等变自同态只有零和恒等。每一位可选择让 $K$ 通过 $i,j,k$ 的内共轭作用，或让它平凡作用，给出三个独立选择。
+
+子午环的共轭生成 $K$。若 $k$ 为奇数，一条子午环由所选位上同一虚单位的乘积实施，其平方为 $-1$，生成使 $A$ 分裂的子域 $\mathbb Q(i)$，其中心化子为 $M_4(\mathbb Q(i))$。三个等轴元一起生成 $\mathbb H$，中心化子为 $M_4(\mathbb Q)$。若 $k=2$，一个等轴乘积是迹零对合，其两个特征空间给出等秩角代数。两个不同等轴乘积对易，其四个联合投影给出四个四元数角。由此得到前两列。
+
+$k=0$ 的全局代数已在上文求出。$k=1$ 时其余两个因子为 $\operatorname{End}_{\mathbb Q}(\mathbb H)$，作为 $S_3$ 模的 $\mathbb H$ 分为平凡线、符号线和标准二维模，故得 $\mathbb Q^3$。$k=2$ 时四个投影分为大小 $1,3$ 的轨道，其稳定子在剩余四元数中的固定域分别为 $\mathbb Q,\mathbb Q(\sqrt{-2})$。当 $k=3$，置 $I=i^{\otimes3},J=j^{\otimes3},K'=k^{\otimes3}$，它们生成内部四元数。在其中以上文 $r,t$ 的公式取 $r',t'$。$(r')^{-1}R,(t')^{-1}S$ 在四维有理重数模上满足 $S_3$ 的关系。约化迹的乘法给出三旋迹 $1$。在此模的自同态代数上，镜面仅固定位于零或保留轴上、且保留轴出现偶数次的四个可延拓字，符号全正。因此模上的镜面迹绝对值为 $2$；该模分解为两个相同的一维特征与一个标准二维模。这给出表的最后一项。[提升分类和固定代数原证](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437383445)
+:::
+
+经标定的子午环在选中的各位置作用同一未知 Pauli 轴。三轴都可能时，要用一程确切辨认子集，闲置辅助系统的最小维数是八。任一非恒等三位 Pauli 字都是两个不同候选子集在两候选轴下的相对算子：取字中出现的轴和另一个轴，用两子集的局部隶属情形表示恒等、第一轴、第二轴或第三轴。正交性迫使探针约化态的 $63$ 个非平凡 Pauli 期望全为零，故它等于 $I_8/8$，纯探针的 Schmidt 秩为八。三个 Bell 对达到此界。无辅助系统时，对同一个固定子午环用新的 $Z$、$X$ 基乘积探针分别走一程，取两次翻转位置的并就能确定子集。[探针成本证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437426631)
