@@ -172,10 +172,10 @@ $$
 
 现在允许一般的七槽紧标架。保持原谱比例与空第八槽，从平方长 $7884$ 的四锚中保留一个四环的四个平方读数。余下两个读数可以共同生成一个数域，补足三个方向后，整张表只再添一层域扩张。
 
-::: {.proposition #prop-seven-slot-wreath-field title="四环读数的三层数域" status="written-proof" proof="pf-seven-slot-wreath-field" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7437644662, 7437721860 and 7437839174" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-wreath-field title="四环读数的三层数域" status="written-proof" proof="pf-seven-slot-wreath-field" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7437644662, 7437721860, 7437839174 and 7437960041" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 取 $n=8$ 或 $9$。在保留率 $97/195$ 下，三个原四环各容许无穷多张实表，其中 $30$ 个有向地址的读数有理，$4$ 个各自生成同一 $n$ 次域 $K$，另 $30$ 个各自生成同一 $4n$ 次域 $L$。整张表生成的域恰为 $L$，它的全部子域为 $\mathbf Q,K,L$。$L$ 的正规闭包群是 $S_4^n\rtimes S_n$，其中 $S_n$ 置换 $n$ 个四点组。八次锚可使整表至少有八个实嵌入，九次锚可使整表恰有十二个实嵌入。
 
-当缺边为 $12,34$ 时，可以显式给出一张三十六次表。它的单位 Gram 矩阵和固定态系数共同生成 $L$ 上的双二次扩张，在 $\mathbf Q$ 上为 $144$ 次。固定态的六十四个系数中，三十个有理，四个为九次，其余三十个各自生成三个七十二次域之一。
+当缺边为 $12,34$ 时，可以显式给出一张三十六次表。它的单位 Gram 矩阵和固定态系数共同生成 $L$ 上的双二次扩张，在 $\mathbf Q$ 上为 $144$ 次。固定态的六十四个系数中，三十个有理，四个为九次，其余三十个各自生成三个七十二次域之一。 令 $V=(\mathbf Z/2)^2$。系数域的正规闭包群恰为 $V^{36}\rtimes(S_4^9\rtimes S_9)$。系数域共有七个子域，即 $\mathbf Q,K,L$、三个七十二次域及系数域本身。
 :::
 
 ::: {.proof #pf-seven-slot-wreath-field}
@@ -188,6 +188,8 @@ $$
 八个对角、空槽的十四个非对角地址和四条原环边的八个地址共给三十个有理值。两个缺边各计两次。其余十五条边各计两次，每个读数的全部 $4n$ 个共轭互异。轮积中一个点的稳定子有大小 $1,3,4(n-1)$ 的三个轨道。含该点的块大小整除 $4n$，故只能是单点、本组四点或全集。这就确定了整个子域链。 [全群、特化与地址计数](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7437644662)
 
 在九次锚函数上取 $k=-9\cdot10^{-63}$，以 $11/1000<x<12/1000$ 选择实锚。将第一条余线写作 $(t,s,1)$，取方向平面 $w=(1+x)t+(2+2x)s+3+y$ 及 $-7<t<-1$ 的交点。八阶表的第八行列为零，七个有效对角项均为 $675/4753$，其余项是相应单位内积平方的 $3/4753$ 倍。素数 $23,37,919$ 的分解型在九块上产生独立的 $S_4$。模 $163$ 的同一锚给两个方向点，十五个变动边各自的读数均能分开它们。以 $n_5,n_6,n_7$ 记三余线代表的平方长度，它们的积与 $D_1/g=(u/z)^2$ 相差一个平方。两个良剩余位置给非平方位 $(1,1,0)$ 与 $(1,0,1)$，故单位 Gram 域恰为 $L(\sqrt{n_5},\sqrt{n_6})$。三种非平凡平方类各给一个七十二次域。固定第一行符号后，模 $163$ 的三阶 Gram 方程恰容一个签名到逐列换号，故全部系数域相同。 [六十四项表与精确重放](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7437839174)
+
+为看出所有共轭表的符号可独立选取，在 $151,383$ 处分别将 Frobenius 升到 $45,21$ 次幂。它们固定三十六个表的标号，在每个标号给出 $V$ 中的一个符号向量。第一处证书经组内换位生成每个四点组中总和为零的符号，再经组间换位生成九组总和为零的组符号。两处的整体总和分别为 $10,11$，补足最后两维。故独立符号共有七十二维。一个置换块若包含不同表上的符号点，独立符号平移便迫使它包含所涉的整个四点符号纤维。在单个纤维中，块恰由 $V$ 的子群给出，这就列尽了七个子域。 [两个 Frobenius 与完整子域格](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7437960041)
 :::
 
 再多保留一个读数。在六个原值中任选五个，逐个地方都能补全，而实表中无理概率的最小个数也可精确算出。
