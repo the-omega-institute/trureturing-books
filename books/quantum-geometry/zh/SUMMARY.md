@@ -349,6 +349,7 @@
     - [J.5.5 根标架的吸引邻域：显式常数与一个二分](appendix-j-s05-s05-klein64-root-basin.md)
     - [J.5.6 顶点族的长时间：极化的平稳分布与横向失稳](appendix-j-s05-s06-klein64-vertex-family.md)
     - [J.5.7 部分读法：三层归结与各自的充要条件](appendix-j-s05-s07-klein64-partial-readings.md)
+    - [J.5.8 低保留率下的根标架正区：无穷多次回到平谱旁与一个平稳分布](appendix-j-s05-s08-klein64-root-low-retention.md)
   - [J.6 独立退极化下的立方体翻面](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 在圆盘与椭圆中采样制备秩](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 立方体对跖转换的精确成功率](appendix-j-s08-heralded-cube-conversions.md)
