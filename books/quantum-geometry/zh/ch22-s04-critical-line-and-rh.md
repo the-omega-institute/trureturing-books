@@ -515,6 +515,10 @@ $$
 
 也可以只计算一个端点的余量。对整数 $q=2^a m>5040$（$m$ 为奇数），记 $x=\log_{64}q$、$C=e^\gamma$、$B=\lfloor\log_2q\rfloor+1$、$W=63xD(m)/(64C\,2^a)$。细化 $W$ 的有理包围，取有理上界 $W\le V\le(1+1/B)W$，令 $j$ 为满足 $64^j\ge V$ 的最小非负整数。全部极小点都在 $\{j,j+1\}$，且 $R(64^jq)$ 比整条射线的最小余量至多高出 $\delta=C(j+\tfrac12)/[x(x+j+\tfrac12)]$。若这个端点的余量在有理区间 $[\ell,u]$ 内，且 $d\ge\delta$ 是有理数，则最小余量在 $[\ell-d,u]$ 内。$\ell>d$ 证明整条射线严格为正，$u<0$ 给出严格负见证 $64^jq$。例如 $q=3^{292}$ 时可取 $V=63.95$，于是 $j=1$，第 $2$ 帧达到最低点。实际高出的余量约为 $0.00042106960137$，误差界约为 $0.00044046076399$。事先固定任一蓝图前缀和一个初始标号后，对任意 $u\in[0,1]$，仍有 $3$ 的幂使实际误差与 $\delta$ 的比值趋于 $u$。[单端点误差的书面推导与算例](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427842991) · [指定前缀的尖锐性](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427888577)
 
+若要预先指定误差 $2^{-p}$（整数 $p\ge0$），仍只需求一个端点的绝对余量。令 $u=1/(2(x+j)+1)$。两候选间的余量增量除以 $C$ 等于 $2\operatorname{atanh}(u)-W/(x64^j)$。取 $2\operatorname{atanh}(u)$ 的前 $s$ 个奇次幂项，和记作 $T_s$。余项位于 $[0,b_s]$，其中 $b_s=2u^{2s+1}/[(2s+1)(1-u^2)]$。取有理数 $z$ 逼近 $T_s+b_s/2-W/(x64^j)$，误差至多 $b_s/20$。$z\ge0$ 时选 $j$，否则选 $j+1$。即使两帧近乎并列，选出的端点也至多比最低点高 $11Cb_s/20$。
+
+取 $\ell=\lfloor\log_2((B+2+6j)/3)\rfloor$、$s=\max(1,\lceil(p+1)/(2\ell)\rceil)$。由 $u\le2^{-\ell}\le1/4$ 和 $C<2$，上述误差至多为 $h=2^{-(p+1)}$。把所选整数 $n$ 的 $R(n)$ 包入宽度至多 $h$ 的有理区间 $[l,v]$，即可返回 $[l-h,v]$。其下界为正就覆盖整条射线，其上界为负就给出见证 $n$。例如 $q=3^{292}$ 时，幂级数只取一项就能选中第 2 帧。这套步骤允许并列，所需项数只计相邻增量中的幂级数。[余项证明与算例复核](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428542255)
+
 真正的并列受到更强限制（文献结果与手工推导）。所有满足 $N>5040$ 且 $R(64N)=R(N)$ 的不同整数，其奇部乘法独立。因此在固定奇数 $m>1$ 的整族 $N=2^a m^b$（$b\ge1$）中至多一处并列。证明从一组并列整数的有理除数比增量中取公因子 $q>0$，写作 $B_i=q m_i$。因标尺增量随 $N_i$ 严格递减，正整数 $m_i$ 互异。令 $u=\exp(q/e^\gamma)$，即得 $\ln N_i/\ln64=1/(u^{m_i}-1)$。纯二次幂在合法范围内严格递增。其余整数的对数比无理，由格尔丰德–施奈德定理，$u$ 必为超越数。
 
 ::: {.lemma #lem-robin-tie-reciprocal-powers title="一族有理函数的线性无关性" lean="D5/S3/Arith/FunctionField/ReciprocalPowerIndependence.linear_independent_reciprocal_powers"}
