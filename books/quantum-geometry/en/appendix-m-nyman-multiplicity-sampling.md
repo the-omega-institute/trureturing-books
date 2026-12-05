@@ -521,7 +521,15 @@ $$
 = b C_{\mathrm{tie}}\,2\int_{\substack{x,y\ge0\\x+y\le1}}
 e^{x\alpha+y\beta+(1-x-y)\gamma}\,dx\,dy .
 $$
-Before adjoining the extra rate, the difference between adjacent remainder orders is at most a constant times $k+1$ at every nonnegative spectral argument and each order $j<k$. After normalization, shifting the order back by $j$ therefore costs at most a constant times $j/(k+1)$. The weights $(1-r_k)r_k^j$ have first moment $r_k/(1-r_k)$, and the terminal mass is at most $1/[k(1-r_k)]$. Both errors vanish, while the extra gap supplies a factor of $b$ in the depth pairing. For example, take $r_k=1-k^{-1/2}$ for $k\ge1$ and $r_0=0$. Bounded $k(1-r_k)$ requires a separate cutoff-scale integral. [Critical limit with a moving tail rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanApproachingTail.threeGapSplitting_approachingTail_critical_limit)
+Before adjoining the extra rate, the difference between adjacent remainder orders is at most a constant times $k+1$ at every nonnegative spectral argument and each order $j<k$. After normalization, shifting the order back by $j$ therefore costs at most a constant times $j/(k+1)$. The weights $(1-r_k)r_k^j$ have first moment $r_k/(1-r_k)$, and the terminal mass is at most $1/[k(1-r_k)]$. Both errors vanish, while the extra gap supplies a factor of $b$ in the depth pairing. For example, take $r_k=1-k^{-1/2}$ for $k\ge1$ and $r_0=0$. A finite limit of $k(1-r_k)$ gives the four-rate regime below. [Critical limit with a moving tail rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanApproachingTail.threeGapSplitting_approachingTail_critical_limit)
+
+**Four rates on the inverse-cutoff scale.** Take the same extra squared gap $v r_k$ and mass $A_k^+$ with $0\le r_k\le1$ and $k(1-r_k)\to\lambda\ge0$. Write $T=\{(x_1,x_2,x_3):x_i\ge0,\;x_1+x_2+x_3\le1\}$ and $x_4=1-x_1-x_2-x_3$. Then
+$$
+\lim_{k\to\infty}\frac{A_k^+}{k^{d+3}}
+=\frac{b C_{\mathrm{tie}}}{3}\,6\int_T
+e^{x_1\alpha+x_2\beta+x_3\gamma-x_4\lambda}\,dx_1\,dx_2\,dx_3 .
+$$
+The fourth rate has $r_k-e^{-\lambda/k}=o(1/k)$. Both rates belong to $[0,1]$, so for $j\le k$ the difference between their $j$th powers is at most $k|r_k-e^{-\lambda/k}|$. This controls the replacement throughout the lattice sum. The four counts summing to $k$ give a three-dimensional grid, and the coordinate volume $1/6$ accounts for the factor $6$. The new depth factor is $b$, and the four-way tie introduces $3!$ in place of $2!$ in the prefactor. The result allows equal exponents and any index with $r_k=1$. In particular, if $r_k=1$ and the three original exponents are zero, the limit is $b C_{\mathrm{tie}}/3$. [Critical limit with a fourth gap on the inverse-cutoff scale](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit)
 
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$

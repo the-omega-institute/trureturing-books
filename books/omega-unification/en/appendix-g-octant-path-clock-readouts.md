@@ -259,6 +259,61 @@ Taking the expectation at $\theta=\gamma s$ gives $G_p(s)\ge-1/n$. In this range
 If another set of weights also attains the optimum, symmetric two-point clock laws realize every value of $f(\theta)$. Starting from $f(0)=1$, continuity requires $f(\theta)\ge-1/n$ throughout, since a smaller value already gives worse conditioning before reaching $-1/2$. The average of $f$ over the nonidentity roots is $-1/n$. Hence $f+1/n$ vanishes at every one of these roots, and nonnegativity makes its derivative vanish there too. With $z=e^{i\theta}$, multiplication by $z^n$ yields a polynomial of degree at most $2n$ with $n$ distinct double roots. It is a constant multiple of $(1+z+\cdots+z^n)^2$. The value $f(0)=1$ fixes the constant and all the weights. For the actual width-one law at $s\ne0$, the fixed-base Landau result used above gives positive mass to phases where the squared sum is strictly positive. This makes the bound strict. [Weight calculation and rational replay](https://github.com/the-omega-institute/trureturing-requests/issues/1616#issuecomment-7437418946)
 :::
 
+<a id="ou-prime-delay-audit"></a>
+
+**Can the observer audit the delay probabilities after discarding the individual labels?** In the positive-lag experiment of [@prop-ou-positive-lag-frame], let $a_k$ be the probability of selecting $ks$, for $1\le k\le n$. Select the lag independently of the ordinate, before measuring the outcome, using fixed probabilities throughout the scan. With the book's frozen classical Riemann hypothesis [@thm-ou-ch03-imported-rh] as input, let $F$ be the normalized full-spectrum signed zero-clock trace at unit width. The pooled reading is $G(s)=\sum a_kF(ks)$. For a prime $p$, compare the right-minus-left derivative jumps of $G(s)$ and the reference $F(js)$ at $s_j=\log(p)/j$. Write $Y_j$ for their ratio. The scans may share a differentiable gain nonzero at $s_j$, and each may carry a differentiable additive background.
+
+::: {.proposition #prop-ou-prime-delay-audit title="Prime-power slope recovery of lag probabilities and its uniform stability threshold" status="written-proof" proof="pf-ou-prime-delay-audit" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1617, comments 7437496788, 7437518506 and 7437537987" request="https://github.com/the-omega-institute/trureturing-requests/issues/1620"}
+For each finite $n\ge1$, every prime uniquely recovers the lag probabilities by the upper triangular system below, where $q=p^{-1/2}$.
+
+$$Y_j=(T_na)_j=\sum_{m\le n/j}m q^{m-1}a_{jm},\qquad 1\le j\le n.$$
+
+In the maximum norm for both inputs and normalized jump readings, a dimension-independent inverse error bound exists exactly for $p\ge11$. The constant $9.231$ works for every such prime, and $4.785$ works at $p=13$. Of the first six Octarcon primes $2,3,5,7,11,13$, precisely $11$ and $13$ meet the criterion. For the lower four primes uniformity fails even for differences of two probability preparations. The guarantee concerns calibrated jumps. Estimating derivatives from individual trials requires a sampling model.
+:::
+
+::: {.proof #pf-ou-prime-delay-audit}
+The actual zero clock has a jump of $\Lambda(h)/(Z\sqrt h)$ in $F'$ at each integer prime-power position $\log h$, where $Z>0$ normalizes the spectrum. At the chosen $s_j$, the term of index $k$ has a jump exactly when $p^{k/j}$ is an integer prime power. Unique factorization gives $k=jm$. Differentiation contributes a factor $k$, and the von Mangoldt weight at every power is $\log p$. Divide by the reference jump $j\log(p)/(Z\sqrt p)$ to obtain the formula. Continuity of the traces makes the differentiable gain a common factor in the jumps. Differentiable additive backgrounds contribute zero. The diagonal coefficient equals one, so back substitution from $j=n$ recovers every entry. For example, the three-lag law $(1/2,1/3,1/6)$ gives $Y_3=1/6$, $Y_2=1/3$ and $Y_1=1/2+2q/3+q^2/2$. [Clock slopes and normalization](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+Set $(U_mx)_j=x_{jm}$, with zero for indices beyond $n$. The direct off-diagonal row-sum bound $(1-q)^{-2}-1$ falls below one starting at prime $13$. To test $11$, multiply on the left by $H=I-2qU_2$. Because $U_kU_l=U_{kl}$, the $U_2$ term in $HT_n-I$ cancels. Odd $m\ge3$ retain coefficients $m q^{m-1}$. Even indices $2k\ge4$ have coefficients $2k(q^{2k-1}-q^k)<0$. Summing absolute values gives
+
+$$L(q)=\frac1{(1+q)^2}-1+\frac{2q}{(1-q)^2},\qquad \|T_n^{-1}\|_\infty\le\frac{1+2q}{1-L(q)}\quad(L(q)<1).$$
+
+The derivative $2(1+q)/(1-q)^3-2/(1+q)^3$ is positive. At $p=11$, $L<0.82634$, and the inverse norm bounds for $11$ and $13$ are below $9.231$ and $4.785$, respectively.
+
+For the four lower primes, put $\lambda(k)=(-1)^{\Omega(k)}$, counting prime factors with multiplicity, with $\lambda(1)=1$. The continuous function $B_p(\sigma)=\sum_{m\ge1}m q^{m-1}\lambda(m)m^{-\sigma}$ has a positive zero. For $p=2,3,5,7$ respectively one can choose $\sigma$ in $(1.0953,1.0954)$, $(0.7416,0.7417)$, $(0.3260,0.3261)$, $(0.0610,0.0611)$. Interval evaluation of the first $96$ terms with absolute tail at most $q^{96}(97-96q)/(1-q)^2$ gives a negative left endpoint and a positive right endpoint in each interval. Set $x_j=\lambda(j)j^{-\sigma}$. Complete multiplicativity makes each infinite row sum zero. The discarded terms have $jm>n$, giving $\|T_nx\|_\infty\le(1-q)^{-2}n^{-\sigma}$ while $x_1=1$.
+
+Append $n$ entries, each equal to $-\sum_{j\le n}x_j/n$. The new vector has sum zero and first entry one. Each appended entry has absolute size $O(n^{-\min(1,\sigma)})$ since the listed intervals avoid one. Their output gains at most the row-sum factor $(1-q)^{-2}$. Extending the original vector by zeros merely extends its output by zeros. Dividing the positive and negative parts of the new vector by their common mass yields two genuine probability laws whose ratio of input to output differences in maximum norm remains unbounded. [Prime-power calibration](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437496788) · [Uniform inverse bound](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437518506) · [Quantitative witnesses and interval replay](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437537987)
+:::
+
+<a id="ou-prime-register-selection"></a>
+
+**Which prime registers suffice to audit the lag law stably?** Each selected register measures the normalized slope jumps of [@prop-ou-prime-delay-audit] for the same fixed delay probabilities. Let $S$ be the measured set of primes and $x$ the difference of two probability preparations. Measure the joint output error by $\max_{p\in S}\|T_{p,n}x\|_\infty$. A single register permits back substitution for each finite $n$. Here the issue is whether the error bound remains uniform as the number of delays grows.
+
+::: {.proposition #prop-ou-prime-register-selection title="Minimal stable selections of the six prime registers" status="written-proof" proof="pf-ou-prime-register-selection" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1620, comments 7437718405 and 7437828575" request="https://github.com/the-omega-institute/trureturing-requests/issues/1625"}
+For a nonempty subset $S$ of $\{2,3,5,7,11,13\}$, a single constant $C$ depending only on $S$ satisfies
+
+$$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
+
+for every finite number of lags and every pair of probability preparations exactly when $S$ contains at least one of $\{11\},\{13\},\{3,7\},\{5,7\}$. The single-prime result covers the first two. The respective constants $48$ and $20$ work for the last two pairs.
+:::
+
+::: {.proof #pf-ou-prime-register-selection}
+Write $q_p=p^{-1/2}$ and let $U_j$ select input $ij$ in output row $i$, with zero beyond the input length. Set $P=\sum_{j=1}^4 c_jU_j/1000$ and $Q=\sum_{j=1}^4 d_jU_j/1000$. The table gives coefficients for each pair and a bound $D$ on the maximum operator norm of $PT_{p,n}+QT_{s,n}-I$.
+
+| $(p,s)$ | $(c_1,c_2,c_3,c_4)$ | $(d_1,d_2,d_3,d_4)$ | $D$ below |
+| --- | --- | --- | --- |
+| $(3,7)$ | $(-225,118,71,-47)$ | $(1225,-503,-371,133)$ | $0.943874$ |
+| $(5,7)$ | $(-1042,680,262,-513)$ | $(2042,-1292,-512,813)$ | $0.639427$ |
+
+Use $U_jU_m=U_{jm}$ to combine coefficients through product index $80$ before taking absolute values. For each $j$, bound the remainder by $\sum_{m>\lfloor80/j\rfloor}m q_p^{m-1}$ times the absolute filter coefficient at that register. Then $C=(\sum_j(|c_j|+|d_j|))/(1000(1-D))$ is an inverse error bound. Adding a register can only increase the maximum on the right.
+
+Every set avoiding all four displayed selections is contained in $\{2,7\}$ or $\{2,3,5\}$. For each of these maximal sets there is a completely multiplicative function $\chi$ that annihilates every symbol $B_p=\sum_{m\ge1}m q_p^{m-1}\chi(m)$ in the set. For $\{2,7\}$, take the prime coordinates at $2,3,5,7$ centered at $(-0.9741999071,-0.99,-0.99,0.7515936022)$ and vary the first and last coordinates within $10^{-6}$ of their centers. For $\{2,3,5\}$, take the coordinates at $2,3,5,7,11,13,17,19$ centered at $(-0.95742403,-0.99312445,0.05005393,0.52527,-0.99261,-0.83093,-0.99859,-0.99285)$ and vary the first three by the same radius. Set all unlisted prime coordinates to zero. These coordinates specify the mathematical witness carried by the unknown input.
+
+Both interval certificates precondition $B=(B_p)_{p\in S}$ with a dyadic approximation $A$ to its inverse central Jacobian. The map $z\mapsto z-AB(z)$ has maximum-norm Lipschitz constant below $0.000041$ on the two-prime box and $0.000269$ on the three-prime box. Its central displacements are below $5.1\cdot10^{-11}$ and $3.663\cdot10^{-9}$, respectively, so it maps each box into itself. The certificates check $\det A\ne0$, making its fixed point a common zero. After the first $160$ terms, the bounds on each symbol and its coordinate derivatives are $\sum_{m>160}m q_p^{m-1}$ and $\sum_{m>160}m^2 q_p^{m-1}$, respectively.
+
+Both witnesses obey $|\chi(k)|\le k^{-0.0001}$. Truncate $x_j=\chi(j)$ at $n$. By complete multiplicativity each output row equals the negative omitted tail with $jm>n$, bounded by $(1-q_p)^{-2}n^{-0.0001}$, whereas $x_1=1$. Append $n$ equal entries of total mass $-\sum_{j\le n}x_j$. Their maximum absolute size is also $O(n^{-0.0001})$, and all measured outputs still tend to zero. Dividing the positive and negative parts by their common mass yields two probability laws with unbounded error ratio. [Two-register certificates](https://github.com/the-omega-institute/trureturing-requests/issues/1620#issuecomment-7437718405) · [Three-register certificate](https://github.com/the-omega-institute/trureturing-requests/issues/1620#issuecomment-7437828575)
+:::
+
 <a id="ou-octant-gate-tomography"></a>
 
 **How many prime weights can an eight-slot prototile recover?**　`MODEL / ARGUED` Split the eight body-diagonal rays of §38.18 by the product of their three signs. Each group of four forms a real orthonormal basis after normalization. Together with the four coordinate axes they give three mutually unbiased bases. On the four-dimensional encoding above, the eight slots of §30.12 read two bases with half weight each. Of the 64 bilateral gates, 32 preserve all three bases and two groups of 16 cycle them in opposite directions. One octant reading and another on a fresh preparation after a cycling gate reconstruct any real four-dimensional density matrix. The four distinct axis states have identical populations in the first reading. The imaginary antisymmetric part of a complex state is invisible to the real tests.
@@ -274,6 +329,26 @@ For inverse readout treat all 64 normalized bin weights as unknown. A full real 
 With one controlled XOR the sole missing contrast is the total weight at addresses with even bit count minus that at addresses with odd bit count. If each class has an empty bin, nonnegativity fixes this contrast exactly. For the von Mangoldt weights at integers $65$ through $128$, the classes have 25 and 22 empty bins and the contrast is $-0.231656555444\ldots$. In 64 equal bins over $(65536,131072]$ every bin has positive mass. The measured arithmetic contrast is $-0.00939734446\ldots$, while the complete one-XOR data and nonnegativity allow a range of width about $1.82278$. Two fixed XORs followed by four different flip settings directly measure that contrast.
 
 The frozen classical RH controls the same observable through the endpoint remainder of the Chebyshev function. Between successive bins on $(x,2x]$ the parity sign changes 42 times. Summation by parts bounds the actual normalized contrast by $O(x^{-1/2}\log^2 x)$. It tends to zero while the width allowed by the one-XOR measurements and nonnegativity tends to two. [Integer circuits, readouts and endpoint bounds](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7395659465)
+
+<a id="ou-hexagram-depth-inputs"></a>
+
+**If one and two gates can have the same endpoint, how well can an endpoint observer guess which route was taken?** The preceding readout allowed controls on the address bits. Here the word can be replayed while the observer changes the input direction. Compare one step with a specified depth $d\ge2$, giving the two depths equal priors. Draw a gate uniformly from all 64 at each step, independently across steps. Every sampled gate acts as a rational rotor. For an integer implementation, multiply each initial integral probe representative by $4^d$ and retain the resulting scale at each intermediate step. Each elementary matrix has denominator dividing four, so every trigger succeeds through the longer word. Fix that sampled word across all input preparations, which share a calibrated frame. Each reading returns the full projective output line. Thus the observer can change the input while interrogating the same hidden route. Write $T\simeq A_4$ for the twelve projective tetrahedral rotations, $V=\{1,i,j,k\}$ in projective classes, and $S=T\setminus V$ for the eight trigrams.
+
+::: {.proposition #prop-ou-hexagram-depth-inputs title="Endpoint discrimination of one traversal from a longer route" status="written-proof" proof="pf-ou-hexagram-depth-inputs" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Endpoint depth from projective readouts" request="https://github.com/the-omega-institute/trureturing-requests/issues/1626"}
+Put $p=(1+2(-1/2)^d)/3$. One input in $T$ gives optimal success $L_d=1/2+p(2-3p)/4$. Given two native inputs $u,v$, the success is still $L_d$ when $vu^{-1}$ has order three. When $vu^{-1}$ has order two, the optimum rises to $U_d=1-(1-p)^2/2$, the success attainable from the complete endpoint operator. At depth two these values are $9/16$ and $7/8$. A single projective direction with primitive integer representative $(2,1,0,0)$ already attains $U_d$.
+:::
+
+::: {.proof #pf-ou-hexagram-depth-inputs}
+The original derivation and replay are due to loning.
+
+A single side of the endpoint pair $(a,b)$ walks on $T/V\simeq C_3$. One step chooses either nonzero residue with equal probability. The chance $p_d$ of residue zero follows $p_1=0$, $p_{d+1}=(1-p_d)/2$, giving the displayed $p$. Each coset is internally uniform. At depth one both residues are nonzero. At depth $d$ this event has probability $(1-p)^2$, and conditional on the event both depths give the same uniform law on $S^2$. Knowing the two residues therefore attains $U_d$.
+
+Normalize the first input to the identity by multiplying inputs and outputs on the right by $u^{-1}$ and conjugating the right gate factor by $u$. The first output is $h=ab^{-1}$. Within each of $V$ and $S$ the reading is uniform at either depth. Membership in $V$ has probabilities $1/2$ and $p^2+(1-p)^2/2$ respectively. For $0<p\le1/2$ the best rule chooses depth one on $V$, giving $L_d$.
+
+Set $x=vu^{-1}$. The second reading after removal of the known left factor $h$ is $bxb^{-1}$. If $x$ is an involution, this reading identifies the residue of $b$, since $C_3$ cycles the three nonidentity members of $V$. The residue of $h$ then gives the residue of $a$. For $x$ of order three, each fiber of $b\mapsto bxb^{-1}$ is a coset of a three-element centralizer. It contains one element from each residue class. Conditional on $h$ and the residues, the four second readings are equally likely at either depth. This explains why a second native reading can have zero value for inferring depth.
+
+For $q=(2,1,0,0)$, conjugation fixes the $i$-axis, acts on the $j,k$ plane by a rotation with cosine $3/5$ and sine $4/5$, and maps no body-diagonal line to a body-diagonal line. Thus $T\cap q^{-1}Tq=\{1,i\}$. Equal readings $aqb^{-1}=a'qb'^{-1}$ in projective classes imply $b^{-1}b'$ is in this intersection and $a^{-1}a'=q(b^{-1}b')q^{-1}$. Both residues are constant on each output line, which suffices for $U_d$. These probabilities apply to the stated prior. Obtaining the actual gate count for two histories with identical endpoint action requires an observation such as [a midpoint reading](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker). [Likelihoods and exact replay for all pairs of native inputs](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/projective-depth.md)
+:::
 
 <a id="ou-octant-two-frame-memory"></a>
 
