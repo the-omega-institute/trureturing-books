@@ -77,7 +77,7 @@ $$
 :::
 
 ::: {.proof #pf-ou-angular-prime-jump}
-若子胞三根整数顶点列为 $a,b,c$，每列除以自己的坐标和便落在根平面上。子胞与母胞到原点的锥体同高，故归一面积是 $|\det(a,b,c)|/[(\boldsymbol1^\top a)(\boldsymbol1^\top b)(\boldsymbol1^\top c)]$。按四位表合计 $256$ 项，得到 $p'_0=p'_1=p'_2=15187119361/57715257600$、$p'_3=4051299839/19238419200$。用 $J_{gh}$ 加权求和 $z_{gh}^4$ 得零，改用 $p_gp'_h$ 则得 $L$。独立零点钟贡献因子 $F(4t)$。对宽度一的配对零点显式公式，在正素数幂位置的斜率跳跃为 $\Lambda(m)/(Z\sqrt m)$，自变量乘四再给出因子四。[显式公式与跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) [整数面积、相位矩和区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435940303)
+若子胞三根整数顶点列为 $a,b,c$，每列除以自己的坐标和便落在根平面上。以子胞和整个根三角形分别为底、以原点为顶点的两个锥体同高。子胞占整个根三角形的面积比 $J_{gh}$ 因而是 $|\det(a,b,c)|/[(\boldsymbol1^\top a)(\boldsymbol1^\top b)(\boldsymbol1^\top c)]$。按四位表合计 $256$ 项，得到 $p'_0=p'_1=p'_2=15187119361/57715257600$、$p'_3=4051299839/19238419200$。用 $J_{gh}$ 加权求和 $z_{gh}^4$ 得零，改用 $p_gp'_h$ 则得 $L$。独立零点钟贡献因子 $F(4t)$。对宽度一的配对零点显式公式，在正素数幂位置的斜率跳跃为 $\Lambda(m)/(Z\sqrt m)$，自变量乘四再给出因子四。[显式公式与跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) [整数面积、相位矩和区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435940303)
 
 掩码使两种制备的一至三阶矩均为零，保留四阶矩。经 $q$ 次正向查询，给定 $z$ 的纯化输出可写成 $\sum_{j=0}^q z^j v_j$。当 $q\le3$ 时平均密度矩阵逐项相等。当 $q=4$ 时，对所有单位相位展开归一化条件得到 $\sum_j\|v_j\|^2=1$ 与 $\langle v_0,v_4\rangle=0$。两个平均态只在首末项的交叉项上有差异，差的迹范数为 $2|LF(4t)|\|v_0\|\|v_4\|\le |LF(4t)|$。对四位态 $(|0000\rangle+|1111\rangle)/\sqrt2$ 的每一位各查询一次即取到等号，再用等先验的最优二元判别公式。
 :::
