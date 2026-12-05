@@ -377,7 +377,7 @@ $$
 \frac{\prod_j |n_j|^2}{\min_j |n_j|}\,\epsilon^{-2}\log(1/\delta).
 $$
 
-The upper bound uses one fixed set of widths for that mode and independent uniform shifts. The lower bound allows adaptive choices of widths and shifts on arbitrary phase laws. For $H\ge2$ one set of narrow widths estimates the entire box $0<\|n\|_\infty\le H$ with a sharp joint cost $H^5\epsilon^{-2}(\log H+\log(1/\delta))$. On a finite prime window, a bound on the frequency separation turns this readout into a test for a specified relation.
+The upper bound uses one fixed set of widths for that mode and independent uniform shifts. The lower bound allows adaptive choices of widths and shifts on arbitrary phase laws. For $H\ge2$ one set of narrow widths estimates the entire box $0<\|n\|_\infty\le H$ with a sharp joint cost $H^5\epsilon^{-2}(\log H+\log(1/\delta))$. Complete quantum calls obey a [support criterion](#ou-tft-relation-choi-support) that can preserve the fifth-power cost even at some imperfect gains. On a finite prime window, a bound on the frequency separation turns this readout into a test for a specified relation.
 
 ### The observation and its Fourier coefficient {#ou-tft-relation-coefficients}
 
@@ -431,6 +431,104 @@ For integer $H\ge2$, the call bound extends to a simultaneous estimate. Uniforml
 For the upper bound, use the same three widths $\tau_j=\pi/(2H)$ on every call. Concavity of sine gives $\sin(\pi|\ell|/(2H))\ge|\ell|/H$ for $1\le|\ell|\le H$, so $|c_\ell|\ge2/(\pi H)$. The zero coefficient has modulus $1-1/H\ge2/(\pi H)$. Consequently $|A_n|\ge(2/(\pi H))^3$ for the whole box, while $1-b^2=1-(1-1/H)^6\le6/H$. Apply the block estimator to every mode on the same calls. A union bound over the two coordinates and at most $(2H+1)^3-1$ modes gives the stated upper bound.
 
 For the $\log H$ lower bound, use the cosine alternatives above with $n$ ranging over $\{\lceil H/2\rceil,\ldots,H\}^3$, a family of size $M\ge 8$. Each law has exactly one nonzero coefficient among these positive modes, of size $\epsilon/2$. Simultaneous accuracy therefore identifies the chosen index by thresholding at $\epsilon/4$. For the uniform random index $J$ and transcript $D$, Fano's inequality gives $I(J;D)\ge(1-\delta)\log M-\log 2$. The average relative entropy of the transcript laws against the uniform-phase reference is at least $I(J;D)$, by subtracting the relative entropy of their mixture against that reference. For each alternative the per-call bound above is $O(\epsilon^2/H^5)$ because every nonzero index lies between $H/2$ and $H$. Thus the number of calls is at least a constant times $H^5\epsilon^{-2}\log H$. The two-law argument with $n=(H,H,H)$ gives the $\log(1/\delta)$ term. The larger of the two lower bounds is at least half their sum. At a fixed symmetric gain $0<|g|<1$, the same box estimator and alternatives give the corresponding joint order $H^6\epsilon^{-2}(\log H+\log(1/\delta))$ for the binary analyzer. [Scarlett and Cevher, Fano's inequality and the reference-law bound](https://arxiv.org/abs/1901.00555)
+
+### Complete quantum calls and the Choi support criterion {#ou-tft-relation-choi-support}
+
+In the shifted-cut experiment each hidden parity value $\sigma\in\{+1,-1\}$ can instead prepare a known finite-dimensional ordinary quantum channel $\mathcal E_\sigma$. The channels are fixed throughout the experiment. For the TFT model they are the conditional random-unitary channels with fresh uniform even masks. The observer may choose settings using past records, retain arbitrary ancillary systems, and interpose known operations between calls. Each latent phase draw is fresh and hidden. No coherent access to the random sign or to the internal preparation is supplied. Let $J_\pm=(\mathrm{id}\otimes\mathcal E_\pm)(|\Phi\rangle\langle\Phi|)$ be their normalized Choi states, using a maximally entangled state on the input and an equal-dimensional reference.
+
+For integer $H\ge2$, set $L=H^5\epsilon^{-2}(\log H+\log(1/\delta))$, with $0<\epsilon\le1/2$ and $0<\delta\le1/4$. In the same simultaneous estimation problem as above, the minimax number of complete calls is $\Theta(L)$ if $\operatorname{supp}J_+\ne\operatorname{supp}J_-$. If the supports agree and $J_+\ne J_-$, it is $\Theta(HL)$. When $J_+=J_-$, no call carries information about the underlying phase law. The constants may depend on the fixed channels. For a specified mode with all indices nonzero, the corresponding orders are $K^2q^{-1}\epsilon^{-2}\log(1/\delta)$ and $K^2\epsilon^{-2}\log(1/\delta)$.
+
+**Unequal supports.** Some sign $\sigma$ has a nonzero overlap with the kernel of $J_{-\sigma}$. Indeed zero overlap of a positive operator with the other kernel implies support inclusion. Let $P$ be the orthogonal projection onto this kernel and put $\eta=\operatorname{Tr}(PJ_\sigma)>0$. Send half of a maximally entangled state through each channel and test the joint output projection $P$. The resulting event indicator $D$ has conditional mean $\eta(1+\sigma\theta(\phi))/2$, where $\theta(\phi)=\mathbb E[Y\mid\phi]$. Thus for each nonzero modulating index,
+
+$$
+\mathbb E\left[\frac{2\sigma(D-\mathbb ED)e^{-in\cdot\phi}}{\eta A_n}\right]=m_n.
+$$
+
+Its second moment is bounded by $4\mathbb ED/(\eta^2|A_n|^2)=2(1+\sigma b)/(\eta |A_n|^2)$. Choose the narrow widths as above for the individual mode or the whole box, with $b$ having sign $-\sigma$ whenever it is nonzero. If necessary replace one width by its complement $\pi-\tau$: this changes the sign of $c_0$ and preserves the magnitudes of all the nonzero Fourier coefficients. For a single mode $1+\sigma b\le3/q$, and for the box it is at most $3/H$. The block estimator therefore gives the respective call upper bounds. Every ordinary complete call is a known channel applied according to the latent parity, so a direct parity bit simulates the call, including on entangled inputs. Sequential simulation gives the lower bounds from the perfect parity experiment.
+
+**Equal supports.** If $J_+$ and $J_-$ have the same support, they are positive definite on it. In finite dimension there are positive constants $c_+,c_-$ with $J_+\succeq c_+J_-$ and $J_-\succeq c_-J_+$. Choose a fixed $0<g<1$ close enough to one that $(1-g)/(1+g)\le\min(c_+,c_-)$ and define
+
+$$
+\mathcal F_\pm=\frac{(1+g)\mathcal E_\pm-(1-g)\mathcal E_\mp}{2g}.
+$$
+
+Their Choi matrices are positive by these inequalities, and each is trace preserving by linearity. For every signed bias $\theta\in[-1,1]$,
+
+$$
+\frac{1+\theta}2\mathcal E_++\frac{1-\theta}2\mathcal E_-
+=\frac{1+g\theta}2\mathcal F_++\frac{1-g\theta}2\mathcal F_- .
+$$
+
+Consequently an independent binary read of conditional mean $g\theta$ simulates each complete call, preserving any retained quantum systems. Sequential replacement, including classically chosen setting changes, transfers the fixed-gain lower bound to any allowed quantum strategy. If the channels differ, choose a fixed two-outcome measurement on their Choi states with probabilities $d_\pm$ that differ. With a fresh maximally entangled probe on each call, the resulting event indicator $D$ has conditional mean $u+v\theta(\phi)$ with $u=(d_++d_-)/2$ and $v=(d_+-d_-)/2\ne0$. For each nonzero $n$, the estimator $Z_n=(D-(u+vb))e^{-in\cdot\phi}/(vA_n)$ has mean $m_n$. Its second moment is at most $1/(4v^2|A_n|^2)$, giving the stated upper orders at the designed widths. If the two channels coincide, their mixture is fixed at every bias, making the complete transcript independent of the phase law.
+
+**Arbitrary axis geometry.** For angles in $(0,\pi)$, use the pure imaginary quaternions $U=a\tan(\alpha/2)$, $V=-b\tan(\beta/2)$ and $W=c\tan(\gamma/2)$. A common positive normalization makes the four conditional Walsh coefficient vectors, in real quaternion coordinates,
+
+$$
+M_\sigma=[1+\sigma UVW,\ U+\sigma VW,\ V+\sigma UW,\ W+\sigma UV].
+$$
+
+The Choi support is the complex span of their vectorized images. Quaternion unitary vectorization is a fixed complex-linear identification of the four coordinate vectors with an orthonormal Bell basis, so its ranks and equality of spans can be checked over the real coordinates. Collecting both signs gives, by their sums and differences, the span of
+
+$$
+1,\ U,\ V,\ W,\ UV,\ UW,\ VW,\ UVW.
+$$
+
+If two of the axes are nonparallel, this span is all four dimensions: their two imaginary vectors, the imaginary part of their quaternion product, and the scalar direction are linearly independent. Hence the two conditional Choi supports are unequal exactly when at least one of the real determinants $\det M_+$, $\det M_-$ vanishes. If both are nonzero the supports are full. In that case the channels coincide exactly when the triple cross-product term in the rotation formula vanishes.
+
+When the axes are all collinear the conditional supports are at most two-dimensional. Write the three nonzero unsigned half angles as $\theta_j\in(0,\pi/2)$ and absorb orientation signs into the parity label. Conditional sign flips in two coordinates change the angle by $2(\pm\theta_j\pm\theta_k)$. Because both choices occur for each pair at either parity, a one-dimensional support requires $2(\theta_j-\theta_k)$ and $2(\theta_j+\theta_k)$ to be integer multiples of $\pi$. The ranges give $\theta_j=\theta_k=\pi/4$ for every pair. At these quarter turns the two supports are perpendicular lines. At every other interior angle triple both supports are the same two-dimensional span. If any angle sine vanishes, the rotation formula gives coinciding conditional channels, irrespective of axes.
+
+**Pairwise orthogonal axes.** Take $a=i$, $b=-j$, $c=k$ and angles in $(0,\pi)$, with positive tangent parameters $p=\tan(\alpha/2)$, $q=\tan(\beta/2)$ and $r=\tan(\gamma/2)$. In this paragraph these parameters denote the three half-angle tangents. The quaternion word for sign vector $x$ is
+
+$$
+\frac{(1+x_1pi)(1+x_2qj)(1+x_3rk)}
+{\sqrt{(1+p^2)(1+q^2)(1+r^2)}}.
+$$
+
+With $\sigma=x_1x_2x_3$ fixed, the four Walsh functions $1,x_1,x_2,x_3$ are orthonormal on the uniform conditional quartet. Expansion of the numerator gives their coefficient vectors $1-\sigma pqr$, $(p+\sigma qr)i$, $(q-\sigma pr)j$, $(r+\sigma pq)k$. The four vectorized basis quaternions form an orthonormal Bell basis. Averaging the conditional pure Choi states cancels every off-diagonal coefficient, so the conditional Bell letter probabilities are exactly
+
+$$
+\frac{((1-\sigma pqr)^2,(p+\sigma qr)^2,(q-\sigma pr)^2,(r+\sigma pq)^2)}
+{(1+p^2)(1+q^2)(1+r^2)}.
+$$
+
+The complete conditional Choi supports differ exactly when at least one of $pqr=1$, $p=qr$, $q=pr$, $r=pq$ holds. Each zero coefficient belongs to one parity only, since all parameters are positive. Otherwise both supports are full, and the two channels differ since the one-call geometric gain is positive. The supports are disjoint exactly when all four equations hold, equivalently $p=q=r=1$. The same classification holds for the opposite orientation of the axes after reversing the parity label.
+
+For example, take $(p,q,r)=(2,2,1/4)$. The two conditional Bell laws, in the order of the four displayed quaternion coordinates, are $(0,100,36,289)/425$ and $(64,36,100,225)/425$. The scalar Bell letter occurs only for the second parity, with conditional probability $64/425$. Yet the geometric gain is the product of the three angle sines, namely $128/425$, because $\|J_aJ_bJ_c\|=1$ for orthogonal axes [in the rotation model](appendix-g-tft-rotation-parity.md#ou-tft-rotation-one-call). Thus the complete-call finite-box exponent is five even at this fixed gain below one. The criterion concerns the support of the two conditional channels and the information allowed by the full call.
+
+**A sharp detuning scale.** Unequal supports can disappear under an arbitrarily small angle perturbation. For $a=i,b=j,c=k$ take $\gamma=\pi/2$, $\alpha=t+d$, $\beta=t-d$, with $0<t\le\pi/3$ and $|d|\le t/2$. Write
+
+$$
+\nu=\tfrac12\sin^2 d,\qquad \eta=\tfrac12(\sin^2t-\sin^2d)>0,\qquad z=\cos\alpha\cos\beta.
+$$
+
+The Bloch matrix at parity bias $\theta$ is $\operatorname{diag}(0,2\eta\theta,z)$. Its complete experiment is the Bell letter with probabilities
+
+$$
+\left(\frac{1+z+2\eta\theta}{4},\
+\nu+\frac{\eta(1-\theta)}{2},\
+\nu+\frac{\eta(1+\theta)}{2},\
+\frac{1+z-2\eta\theta}{4}\right).
+$$
+
+The conditional channel is the corresponding Pauli mixture, so the letters both simulate the complete call on arbitrary inputs and can be extracted through a Bell probe. At $d=0$ the two conditional supports overlap in two dimensions and each has a unique letter.
+
+For this family the minimax joint box cost, with universal constants uniform in $t,d$, is
+
+$$
+\Theta\left(\left[\frac{H^5}{\eta}+\frac{\nu H^6}{\eta^2}\right]\epsilon^{-2}(\log H+\log(1/\delta))\right).
+$$
+
+For a single mode with all indices nonzero replace the two bracketed terms by $K^2/(\eta q)+\nu K^2/\eta^2$ and the logarithm by $\log(1/\delta)$. For the upper bound keep the third Bell letter as event $D$. Its mean averaged over shifts is $\nu+\eta(1+b)/2$, and $\mathbb E[(D-\mathbb ED)e^{-in\cdot\phi}]=(\eta/2)A_n m_n$. The centered estimator therefore has second moment at most $(4\nu/\eta^2+2(1+b)/\eta)/|A_n|^2$. At the narrow widths $1+b\le3/H$ for the box and $1+b\le3/q$ for a selected mode. The same estimator and union bound give the displayed costs.
+
+For the lower bound the cosine alternative and uniform reference have bias difference $\epsilon A_n\cos(n\cdot\phi)$ at any fixed setting. Under the uniform reference phase law the two middle probabilities are $\nu+\eta(1-b)/2$ and $\nu+\eta(1+b)/2$. The two outer probabilities are at least $\cos^2t/2\ge1/8$. Every probability changes by at most $\eta\epsilon|A_n|/2$. Thus the one-call chi-squared bound is at most a universal constant times
+
+$$
+\epsilon^2 |A_n|^2\min\left(\frac{\eta}{1-b^2},\frac{\eta^2}{\nu}\right),
+$$
+
+where the second entry is omitted when $\nu=0$. For $|b|=1$ the phase response is constant and the divergence is zero. For $|b|<1$, the inequality follows by bounding the two middle reciprocal probabilities separately first by $2/[\eta(1\pm b)]$ and then, for positive $\nu$, by $1/\nu$. The outer contributions obey both bounds because $\eta,\nu\le1/2$. By the earlier cut coefficient estimates this yields a per-call relative entropy at most $C\epsilon^2 K^{-2}\min(\eta q,\eta^2/\nu)$. The adaptive chain rule for the Bell letters, binary testing, and the same Fano family establish the lower bounds. The maximum of the two terms is at least half their sum.
+
+At fixed positive $t$, the change of regime is at $H$ of order $\eta/\nu$ when $\nu>0$, which is asymptotic to $\sin^2t/d^2$ as $d\to0$. At $d=0$ only the fifth-power term remains. In this family the geometric gain is $2\eta$ and stays positive near $d=0$.
 
 ### The finite prime window {#ou-tft-relation-prime-window}
 

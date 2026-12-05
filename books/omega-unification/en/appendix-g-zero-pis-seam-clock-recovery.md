@@ -101,3 +101,59 @@ $$
    \in(1.45035034,1.45035036).
 $$
 At equality the one-turn path must have speed $v_-$ almost everywhere and the two-turn path speed $v_+$ almost everywhere. The replay evaluates their heights at the common fraction $1379/2000$ of total elapsed time. The separation there exceeds $0.6430$ for every shallow pair and $0.9727$ for every deep pair.
+
+## The height gap under a finite speed ratio {#ou-zero-pis-native-turn-speed-band}
+
+Let $\lambda=v_+/v_-$ and minimize the maximum height difference over traversals with the same total elapsed time and both speeds in $[v_-,v_+]$ almost everywhere. The common duration may be chosen in its feasible interval. Write this minimum as an infimum $D_\lambda$. The common-time range is nonempty for $\lambda\ge L_2/L_1$. Here $L_1=\alpha+\beta$ and $L_2=2\alpha+\beta$ are the matched angular lengths. For all 64 shallow pairs,
+$$
+ D_\lambda \ge \frac C2+\frac{0.19677}{\lambda},\qquad
+ D_\lambda = \frac C2+\frac{\alpha m_*}{4\lambda}+O(\lambda^{-2})
+ \quad \text{as }\lambda\to\infty,
+$$
+where the coefficient $\alpha m_*/4$ lies in $(0.24555,0.24557)$. The expansion holds uniformly even when the common duration is prescribed anywhere in $[L_2/v_+,L_1/v_-]$. The constants $B,C$ refer to the first and second trough depths. For every matched pair, if $D_\infty$ is the unrestricted reparametrization distance, then
+$$
+ D_\infty\le D_\lambda\le D_\infty+\frac{4L_2}{1+\lambda}.
+$$
+[Matched height traces](#ou-zero-pis-native-turn-height-order)
+
+`CERT` In each shallow pair the angular-length height of the two-turn route agrees exactly with the one-turn height $f$ on $[0,L_1]$. The replay compares the leg cosines, centers, squared amplitudes, initial heights and signs of the sine coefficients in both cubic fields. The last leg of the common prefix contains its trough, so its final rise to height zero has the center $a_B$ and squared amplitude $b_B^2$ of the $B$ row. Write $G(y)$ for the angular position of height $y$ on that rise. Then
+$$
+ \frac{1}{G'(y)}=2\sqrt{b_B^2-(y-a_B)^2},\qquad
+ m_0=\frac{1}{G'(0)},\qquad m_*=\frac{1}{G'(-C/2)} .
+$$
+After the common prefix the two-turn height descends from zero to $-C$, then rises to zero on the last leg. Its angular distance from the crest to the trough is $d=\alpha/2$. Equal endpoint heights and the unique interior minimum give this midpoint exactly. The replay also checks $a_B<-C$, $B>2C$, $\alpha m_0/4>0.19677$ and $C/2+(\alpha m_0/4)/(L_2/L_1)<C$.
+
+### Lower bounds from the travel between crest and trough
+
+Consider schedules with uniform error at most $D<C$. At the first trough of the two-turn trace the one-turn height is at most $-B+D$. At the later crest it is at least $-D$. Since $B>2C$, this forces the one-turn route onto its final rise by the crest time. Its heights at the crest and second trough times lie in the ordered interval $[-D,-C+D]$. The two-turn route needs at least $d/v_+$ to travel between these events, so the one-turn route advances by at least $d/\lambda$ in angle. Consequently
+$$
+ G(-C+D)-G(-D)\ge \frac{d}{\lambda}.
+$$
+Throughout $[-C,0]$ the rising angular derivative is at least $m_0$. Hence $D\ge C/2+m_0d/(2\lambda)$. The same lower bound holds if $D\ge C$ by the checked inequality at the least feasible ratio.
+
+### An admissible common clock and the sharp first correction
+
+For the upper bound valid for all pairs, start with the monotone angular correspondence attaining $D_\infty$ with pauses allowed. Parametrize it by the sum of the two angular progresses, scaled to $[0,1]$. Then $p_1(t)+p_2(t)=(L_1+L_2)t$, and each $p_i$ has derivative in $[0,L_1+L_2]$ almost everywhere. Also
+$$
+ |p_i(t)-L_i t|\le \frac{L_1L_2}{L_1+L_2}.
+$$
+For instance $p_1-L_1t\le \min\{L_1(1-t),L_2t\}$, and the opposite deviation has the same bound. Set $\varepsilon=(L_1+L_2)/(L_1(1+\lambda))$ and replace each progress by $(1-\varepsilon)p_i(t)+\varepsilon L_i t$. Its derivative lies in $[\varepsilon L_1,\lambda\varepsilon L_1]$ for both routes. Taking duration $\varepsilon L_1/v_-$ gives admissible speeds. Each height is $2$-Lipschitz in angular progress, so the total increase in the error is at most $4L_2/(1+\lambda)$.
+
+For $\lambda\ge8$ let $D$ solve $G(-C+D)-G(-D)=d/\lambda$ in $(C/2,0.18)$. The left side is strictly increasing and at $D=0.18$ exceeds $d/8$, because $G'\ge1/(2b_B)$ and $(0.36-C)/(2b_B)>d/8$. Its derivative at $C/2$ is $2/m_*$. The solution is $C/2+m_*d/(2\lambda)+O(\lambda^{-2})$. It is a lower bound on the speed-constrained distance.
+
+Construct the upper bound with the two-turn angular progress $b$ as parameter and write $\phi(b)$ for the one-turn angular progress. Follow the common prefix identically through its trough. On the rise up to the two-turn crest, map the height affinely from $[-B,0]$ to $[-B,-D]$, then apply $G$. If $b_B$ is the angular position of the prefix trough, this gives $\sin(\phi(b)-b_B)=\sqrt{1-D/B}\sin(b-b_B)$. On that segment the slope is at most one and is greater than $1/8$. The lower bound follows from $\sqrt{1-0.18/B}\cos(\tfrac12\arccos(a_B/b_B))>1/8$.
+
+On the second descent set $\phi(b)=G(-D)+(b-L_1)/\lambda$. At its end $b_0=L_1+d$ this gives $G(-C+D)$. The height difference increases from $-D$ to $D$ between the two endpoints. On the remaining rise of the two-turn height $g(b)$, use
+$$
+ \psi(b)=G((1-D/C)g(b)),\qquad
+ \phi(b)=\max\{\psi(b),G(-C+D)+(b-b_0)/\lambda\}.
+$$
+On this rise write $x=b-b_0\in[0,d]$. Then $g(b)=-C+2b_C\sin^2 x$, where $b_C=(2u+1)/4$. The function $\psi$ is convex because $d<\pi/4$ and $G$ is convex on $[-C,0]$. Using $G'\ge1/(2b_B)$, $\sin x\ge0.9x$ for $x\le0.6$, and $(1-0.18/C)(b_C/b_B)(0.9)^2>1/4$, one gets $\psi(b)-\psi(b_0)\ge x^2/4$. Since $d>1/2$, $\psi$ overtakes the straight line before the endpoint. Where it takes over, its slope is at least $1/\lambda$ by convexity. Its slope is at most $(1-D/C)2b_C/m_0\le b_C/m_0<1$. Hence $\phi'$ lies in $[1/\lambda,1]$ on the full route. The line raises progress by at most $\max_{x\ge0}(x/\lambda-x^2/4)=1/\lambda^2$, adding at most $2/\lambda^2$ to the height error. The unmodified correspondence $\psi$ has height error at most $D$. The replay checks the stated numerical inequalities.
+
+Choose the common physical time density $dt/db$ between $1/v_+$ and $\phi'(b)/v_-$. Both speeds then lie in their band. The integrals of the two endpoint densities are $L_2/v_+$ and $L_1/v_-$. A fixed convex combination realizes any prescribed common duration in this interval with the same relative progress. Thus the optimum lies in $[D,D+2/\lambda^2]$ for $\lambda\ge8$, which gives the asserted first correction uniformly in the duration.
+
+### Deep pairs attain the unrestricted distance at finite speed ratio
+
+For the deep pairs put $D_{\mathrm d}=A-B>C/2$ and choose $0<\delta<\min(C/2,D_{\mathrm d}-C/2)$. Align the first descents by affine correspondence between their height intervals $[1,-A]$ and $[1,-B]$. This has error at most $D_{\mathrm d}$. On the rise from the first trough to the intermediate crest, use the affine height correspondence that takes the one-turn height from $-A$ to $-C/2-\delta$. The error again never exceeds $D_{\mathrm d}$. From that crest to the next occurrence of $-C/2+\delta$ on the final rise, advance the one-turn angular progress at a constant positive rate until its height is $-C/2+\delta$. Throughout this interval the height difference is at most $C/2+\delta<D_{\mathrm d}$. Match the final heights thereafter.
+
+This relative angular progress has positive lower and finite upper bounds on its derivative almost everywhere. At the common initial height and at the aligned first minima, both height derivatives vanish linearly in their respective angular progresses. The local quadratic expansions give finite positive limits for the ratios of derivatives in the affine height alignments. The replay checks that the derivatives on each side of the intermediate join of a first descent, and at the endpoints of the final rising legs, are nonzero. All interior points of the other monotone portions have nonzero derivative. The linear angular alignment over the second excursion also has finite positive slope. Taking any finite speed ratio that contains these slopes and their reciprocals realizes the alignment with some common duration. Thus each deep pair has $D_\lambda=A-B$ for all sufficiently large finite $\lambda$ when the common duration may vary.
