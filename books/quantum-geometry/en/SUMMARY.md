@@ -351,6 +351,7 @@
     - [J.5.7 Partial readings: three levels of reduction and their criteria](appendix-j-s05-s07-klein64-partial-readings.md)
     - [J.5.8 The root-frame positive region at low retention: recurrent visits near the flat spectrum and a stationary law](appendix-j-s05-s08-klein64-root-low-retention.md)
     - [J.5.9 Near the flat spectrum: two-sided one-beat bounds, four regimes of the lower limit, and occupation time](appendix-j-s05-s09-klein64-flat-neighborhood.md)
+    - [J.5.10 The great-hexagon family in the long run: stationary distributions in four invariant blocks and the return to both ends](appendix-j-s05-s10-klein64-great-hexagon-long-time.md)
   - [J.6 Reversing independently depolarized cube vertices](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 Sampling preparation ranks in the disk and the ellipse](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 Exact success rates for heralded cube conversions](appendix-j-s08-heralded-cube-conversions.md)
