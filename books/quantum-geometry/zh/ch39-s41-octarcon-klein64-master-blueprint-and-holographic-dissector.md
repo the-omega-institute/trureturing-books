@@ -109,12 +109,13 @@ $$
 
 沿同一条实测方向，有多少帧在起点就达到射线最低点？例如 $6826=2\cdot3413$ 已是其射线的唯一最低点，而 $5461$ 还要补一个零门才达到最低点（[§22.4 的手算例](ch22-s04-critical-line-and-rh.md#sec-ch22-4)）。固定一种循环标号，记从哨兵 $1$ 写满 $t$ 帧后的地址为 $q_t$。对几乎每个正八分球方向，也对每个固定单比特输入的条件 Born 律几乎处处，同时对所有奇数 $M\ge1$，当 $T\to\infty$ 时有
 $$
-\#\!\left\{t\le T:q_t>5040,\ M\mid q_t,\ R(q_t)=\min_{k\ge0}R(64^kq_t)\right\}
-\sim \frac{4\ln4}{\pi^2 M}\,\frac{T}{\ln T}.
+\#\!\left\{t\le T:q_t>5040,\ M\mid q_t,\ R(q_t)=\min_{k\ge0}R(64^kq_t)\right\} \sim \frac{4\ln4}{\pi^2 M}\,\frac{T}{\ln T}.
 $$
 只计起点为唯一最低点的帧，首项也相同。取 $M=1$，首项系数约为 $0.56184394$。相邻余量差把这类帧夹在两道末零门槛之间，两道门槛都是约 $\ln t/\ln4$ 个连续四进位零。对实测方向逐串计数便得到上式。遇到这样的帧，检验 $R(q_t)$ 的符号就能判断整条射线上是否有严格负余量。[计数的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421733466)。
 
 若每帧独立制备最大混合态 $I_8/8$，64 个门等概率，连续末零出现得较少。记 $N_M(T)$ 为上式所计的帧数。固定奇数 $M\ge1$，对每个奇素数 $p$ 独立取非负整数 $V_p$，其中 $\Pr(V_p=j)=(1-1/p)p^{-j}$。令 $Y=\prod_{p\text{ 为奇素数}}D(p^{V_p})$，令 $E_M$ 表示所有 $p\mid M$ 都满足 $V_p\ge v_p(M)$。沿几乎每条公平门流，$N_M(T)/\ln T$ 趋于 $\frac{32e^\gamma}{63\ln2}\,\mathbb E[\mathbf1_{E_M}/Y]$；其期望也趋于同一常数。要求起点为唯一最低点仍得同一极限。$M=1$ 时常数约为 $1.09296994$，所以把深度上限从 $T$ 改为 $T^2$，累计计数的首项会加倍。在预先指定的深度，记 $P_t$ 为起点极小的概率（$M=1$）。此时 $tP_t=B(\log_2t)+o(1)$，其中 $B$ 是连续的一周期函数，峰谷差大于 $0.13452$，周期均值就是上述累计系数。[公平门的计数证明与 Euler 乘积](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7423129422) · [定深相位的推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7423558074)
+
+在同一公平门协议下，给定带符号终端算子 $G_t=g$ 后，Robin 射线极小余量的平均值是多少？按符号 $(+,-)$ 的字典序将八个 Hurwitz 单位 $(1\pm i\pm j\pm k)/2$ 编为 $s_a$。从哨兵 $1$ 依次写入门 $T_{s_a,s_b}$ 的数字 $8a+b$ 得到 $q$，新门左复合。三帧后有 $640$ 个词给恒等算子，其中 $189$ 个满足 $3\mid q$。对每个奇数 $d>1$、余类 $r$ 和全部 $288$ 个终端 $g$，联合概率 $\Pr(q\equiv r\pmod d,G_t=g)$ 与 $1/(288d)$ 之差的绝对值为 $O(\exp[-ct/(1+\ln d)])$，其中 $c>0$ 为绝对常数。令 $C=e^\gamma$、$h=\ln64$、$m(q)=\min_{k\ge0}R(64^kq)$，则 $\mathbb E[m(q)\mid G_t=g]=C\ln(th)-\pi^2/4+(C/t)[\log_{64}t+P(\log_{64}t)]+o(1/t)$。奇约数给出 $\pi^2/4=2\sum_{d\ {\rm odd}}d^{-2}$。深度 $k$ 取整数，使全部终端共有一个连续的一周期函数 $P$，其峰谷差大于 $0.1534874353$。余项对各终端一致，推导无须假设 RH。[书面混合证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433860315) · [周期修正的推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433898363)
 
 平均要补多少个零帧才能到达最低点？记 $k_t$ 为从 $q_t$ 起首次达到最低点所需的补零帧数，起点已最低时 $k_t=0$。对上述同一组方向与奇数 $M$，
 $$
