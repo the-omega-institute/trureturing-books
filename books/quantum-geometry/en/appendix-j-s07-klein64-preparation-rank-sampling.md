@@ -259,6 +259,7 @@ $$
 \lim_{H\to\infty}\operatorname{Var}_H(P\mid R=i)&=\frac{3m^4-2m^2+3}{3072}.
 \end{aligned}
 $$
+
 :::
 
 ::: {.proof #pf-ch39-klein64-rank-purity-law}
