@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "56a8af8b84137707267625aab75e09df0e84af54",
-  "pinned_at": "2026-12-05T02:08:26Z",
+  "commit": "232b08e8cd0a7ec190e895fe630e80b7e0009fa4",
+  "pinned_at": "2026-12-05T03:39:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1175,6 +1175,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/MomentMinors/FiveBandSevenProbeSharpSymbol.sharp_seven_probe_symbol_floor": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandSevenProbeSharpSymbol",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandSevenProbeSharpSymbol.sharp_seven_probe_symbol_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:838293e1817dec6fe0ff906770f3515c4896afb77ac5b501ed46b40a0a3d3cda",
+      "line": 586,
+      "signature": "theorem sharp_seven_probe_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hw : w < L) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) : let feasible (a : ℤ → ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol.sharp_symbol_floor": {
       "module": "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol",
       "name": "D5.S3.Analytic.MomentMinors.FiveBandSharpSymbol.sharp_symbol_floor",
@@ -2333,7 +2346,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.depth_remainder_expansion",
       "kind": "theorem",
-      "statement_id": "sha256:8f8aef7cbf18def4abd99e1e1355115b938729e735bd36277e889782b04086b2",
+      "statement_id": "sha256:17c45e8140ea8c2bd74f5dfe34a3a86a17a7408a182f7aeac8f865ccb816b921",
       "line": 547,
       "signature": "theorem depth_remainder_expansion (m : ℕ) : let R"
     },
@@ -2341,7 +2354,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_bound",
       "kind": "theorem",
-      "statement_id": "sha256:8f8aef7cbf18def4abd99e1e1355115b938729e735bd36277e889782b04086b2",
+      "statement_id": "sha256:17c45e8140ea8c2bd74f5dfe34a3a86a17a7408a182f7aeac8f865ccb816b921",
       "line": 489,
       "signature": "theorem finite_gap_quadratic_bound (m : ℕ) : let J"
     },
@@ -2349,7 +2362,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapMovingDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapMovingDepth.finite_gap_quadratic_limit",
       "kind": "theorem",
-      "statement_id": "sha256:8f8aef7cbf18def4abd99e1e1355115b938729e735bd36277e889782b04086b2",
+      "statement_id": "sha256:17c45e8140ea8c2bd74f5dfe34a3a86a17a7408a182f7aeac8f865ccb816b921",
       "line": 465,
       "signature": "theorem finite_gap_quadratic_limit (m : ℕ) : let J"
     },
@@ -2357,14 +2370,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapSeries",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteGapSeries.finite_gap_series_convergence",
       "kind": "theorem",
-      "statement_id": "sha256:bb6dae8be8e898c4e456ac2b14164a4e7e79520236c26081de8d0633f1eed984",
+      "statement_id": "sha256:143e839054486515fa124563ce5269f077f726be60f5fea36461a83cd6d75ce2",
       "line": 435,
-      "signature": "theorem finite_gap_series_convergence (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) : let b",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem finite_gap_series_convergence (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) : let b"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
