@@ -76,6 +76,12 @@ $$\cos A\cos B\cos(A+B)=\tfrac14[1+\cos(2A)+\cos(2B)+\cos(2A+2B)].$$
 
 把两条路径固定，仅取 $h_j=j\delta/128$，$0\le j<64$。置 $z_k=\cos(\omega_k\delta/128)$，则第 $k$ 列除以 $c_k$ 后的元素是 $T_j(z_k)-T_{64}(z_k)$。添加节点 $1$ 与行 $T_{64}$ 便得到切比雪夫多项式的范德蒙德行列式；$\delta$ 充分小时各节点不同，各 $c_k$ 非零。故 $64$ 个精确总体均值足以恢复全表，少一个标量读数就在允许域内部留下核方向。在所列网格，按上确界范数从可见度误差到概率误差的放大至多为 $O(\delta^{-128})$。只在 $|h|\le\delta/2$ 取样的任何方案，即使自适应选点，也有 $\Omega(\delta^{-128})$ 的最坏放大。在 $\delta=1/1024$，实际测量矩阵行列式绝对值的常用对数约为 $-14790.65$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426836101)
 
+<a id="mirror-arc-qomega-finite-gain-shots"></a>
+
+**模型 · 要用几次二值检测落实[共同增益扫描](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427387705)？** 在前八对共轭零点的十六个带号高度上，取有序载频 $w=xX-yY$、$\delta=x-y>0$ 且 $0<\delta/x\le0.00034$。上述间隔证书给出最小载频间距大于 $2.4083\delta$，相应的标定矩阵满足 $\|G^{-1}\|_\infty\le2$。在已标定的 $H\ge10.2/\delta$ 范围内，各次独立制备共用同一配对律。每次从 $[0,H]$ 均匀抽取增益 $t$，等概率选择实部或虚部探测器，读出均值等于该分量的二值符号 $B=\pm1$。实部读数记为 $Z=2B$，虚部读数记为 $Z=2iB$。对每个可能配对频率 $w_j$，同一次试验都可更新统计量 $\Re(Ze^{-itw_j})$，其取值介于 $-2$ 与 $2$。期望统计量向量满足 $\mathbb E Y=Gp$，其中 $G_{jk}=\operatorname{sinc}(H(w_j-w_k))$，$p$ 是配对概率向量。
+
+以 $N$ 次独立读数的平均估计 $\mathbb E Y$，再用已知的 $G^{-1}$ 解出 $p$。若 $N\ge\lceil32\log(512/\alpha)/\epsilon^2\rceil$，有界变量集中不等式与 $256$ 项的并集界保证，以至少 $1-\alpha$ 的概率，全部配对概率的绝对误差均不超过 $\epsilon$。在这个模型里，缩短路径会提高所需最大增益；这个试验次数上界对路径长度一致。若真时延与标定中心各相差至多 $e_x,e_y$，且标定矩阵满足前述界，最后的概率误差另加至多 $2Hg_{\max}(e_x+e_y)$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427437562)
+
 <a id="mirror-arc-qomega-ordered-pair-tests"></a>
 
 **模型 · 怎么检验[八对零点实验](#mirror-arc-qomega-eight-zero-pairing)中的路线交换对称性？** 仍以八对带号高度为输入，已知两条路线的边缘分布相同，同时翻号保持联合律。若允许路线次序影响配对，待定参数增至 $113$ 项。$16^2$ 个有序状态经同时翻号归为 $128$ 组，两套已知绝对高度边缘带来 $15$ 个独立约束。先前 $64$ 个对称分量保留在镜面参考读数的平均值中。另有 $49$ 个分量进入镜面参考读数之差。
