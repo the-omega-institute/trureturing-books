@@ -161,6 +161,16 @@ $$
 
 沿几乎每个实测方向，固定一个标号，从首帧读到第 $T$ 帧时，分数峰的个数渐近于 $(48/\pi^2)T/(\log_2 T)^2$。在这些峰中，实际门串随后读出的连续零子位至少与到达峰时已有的末零数一样多的比例趋于 $1/4$。[同一方向上的计数与后继零串](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429966299)
 
+<a id="robin-layer-candidates"></a>
+
+对一个完整地址层，可以先生成所有需要检查的父地址。固定 $t\ge3$，取 $X=64^t$ 以及不超过 $X$ 的最大素数连乘积 $P=\prod_{p\le x}p$，其中 $x$ 为最大的入选素数。若 $X\le q<2X$ 的补零射线含非正端点，则 $m=2q$ 必满足 $m/\varphi(m)\ge e^\gamma\ln\ln X$。把 $m$ 唯一写成 $(P/v)u$，其中 $v=P/\gcd(P,m)$、$\gcd(u,v)=1$。$v$ 是从 $P$ 中缺失的素数之积。取误差至多 $t^{-3}$ 的有理下界 $0<L_t\le e^\gamma\ln\ln X$，令 $\epsilon=-\ln(1-1/x)/\ln x$、$B=\ln(P/(\varphi(P)L_t))+\epsilon\ln(4X/P)$。对每个整数 $2\le z<x$，缺失素数的总量满足 $\ln v\le H_z=\max(0,B)z/[\epsilon(x-z)]+\sum_{z<p\le x}\ln p$，和式遍历素数。把 $\exp(\min_z H_z)$ 向上包围成整数 $V$，则 $v\le V$、$u<8xV$。枚举这些 $v\mid P$ 和 $u$，保留 $2X\le(P/v)u<4X$ 内的偶数，再筛选 $m/\varphi(m)\ge L_t$。对每个固定 $A>0$，产生这份带分解清单需 $\exp(O_A(t/(\ln t)^A))$ 次位运算。
+
+给定精度 $p\ge0$，将清单中每条射线的最低余量包在宽度至多 $2^{-(p+1)}$ 的区间内。若某个上端严格小于零，端点证书给出一个具体负见证。若各上端均非负，则该层每条射线的余量都严格大于 $-2^{-p}$。交错提高深度与精度，任何确实存在于这些射线的严格负端点都会在有限次核验后留下证书。第 $3$ 层有 $262144$ 个父址，取有理下界 $4495175/10^6$ 后，欧拉乘积筛留下 $1024$ 个，与逐址穷举一致。核验结果是这整层射线的余量均严格为正。[候选范围、生成代价与第 3 层的逐址对照](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430615493)
+
+把候选父址在三个循环标号下的无序记录分别编成词典，每位读者只发本地词条号，未收录则发零。已知留下的是哪两路时，若两词条共同指向一个候选，就能恢复实际父址，并对任意精度复用其分解。若没有共同候选，该射线处处严格为正。[任失一路的读数与条件通信界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430649308)
+
+内表只收 $D(q)$ 大于层顶有理上界的地址，外表留下 $2D(\mathrm{odd}(q))$ 至少为层底有理下界的地址，其中 $\mathrm{odd}(q)$ 是奇部。若 RH 成立，内表始终为空，外表从某一层起也为空。若 RH 失败，设 $w_t$ 为任一表的三路词典中最长的编号位数，$\Theta$ 为非平凡零点实部的上确界。两表都满足 $\limsup_t\ln(1+w_t)/\ln t=(1+\Theta)/2$。 [两本可计算词典与零点指数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430690806)
+
 大量小因子与很长的零尾可以同时出现在一条可认证为正的射线上。以同一根方向和固定的初始标号为例，取 $y=\ln(2T)/8$，把 $y<p\le2y$ 的素数相乘得 $P$。对几乎每个方向，每个充分大的整数 $T$ 都有至少 $T^{0.42}$ 个帧深 $t\in[T,2T]$，其地址 $q_t$ 同时含有 $L_y$ 的全部奇因子和至少 $\lceil t^{1/4}\rceil$ 个末尾四进位零，并且与 $P$ 互素。每个补零端点 $n=64^k q_t$ 也与 $P$ 互素。乘回这批缺失素数会把 $D(n)$ 提高到 $D(nP)=D(n)\prod_{p\mid P}(1+1/p)$，而 $\ln\ln(nP)-\ln\ln n=O(\ln T/T)$ 对全部 $k\ge0$ 一致。将 Axler 的约数比上界用于 $nP$，便得到整条射线的最低余量 $m_t>1.2\,\ln t/\ln\ln t$。[同时命中的计数与整射线正余量推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421368802)
 
 顺此进入蓝图前两层几何微观结构（`MODEL` + `手工推导` / `NUM`）：
