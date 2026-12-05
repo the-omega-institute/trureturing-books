@@ -487,6 +487,28 @@ $$
 用有理数求和，八次的成功率位于 $(0.55928054,0.55928055)$，九次位于 $(0.56508428,0.56508430)$。九次时，点击数至多为二就选直接路线，否则选分步路线。增加报告时总可忽略新增报告，故九次是此投影越过固定脉冲上界的最小次数。[有限计数与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ace639dab34b7460cfca8a089baa86da02a0decb/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-pulse-persistence.md)
 :::
 
+**需要多精细的角分辨率才能判定隐藏标号来自哪条路线？** 在复用脉冲实验中，令 $I_i=[i/8,(i+1)/8)$。在同一带符号零点上，用两个分箱示性函数的 $M$ 阶费耶尔和分别独立抽取左右标号，随后固定这对标号供所有调用使用。记直接路线在地址 $(i,j)$ 的概率减去分步路线的概率为 $d_{ij}(H,M)$，其中 $N(H)$ 计入高度 $H$ 以内的正纵坐标及其重数。[固定隐藏脉冲的最优决策](#prop-ou-native-pulse-persistence)
+
+::: {.proposition #prop-ou-native-landau-cutoff title="六十四个原生地址的渐近判决从费耶尔阶数 102 起一致" status="written-proof" proof="pf-ou-native-landau-cutoff" repository="https://github.com/the-omega-institute/trureturing-experiments" source="At which angular resolution does the persistent native-pulse decision stabilize?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1648"}
+设 $r_p=p^{-1/2}$，$m^M_{p,i}$ 是将圆周泊松核第 $k$ 次谐波乘以 $(1-|k|/(M+1))_+$ 后在 $I_i$ 上的质量。以 $\pi_0=(0\,5\,6)(1\,7\,2)$ 表示上一实验的标号置换。固定 $M$ 时有
+$$
+\lim_{H\to\infty}\frac{N(H)}H d_{ij}(H,M)
+=D_2^M(i)+D_3^M(j),\qquad
+D_p^M(i)=-\frac{\log p}{16\pi}\bigl(m^M_{p,i}-m^M_{p,\pi_0^{-1}i}\bigr).
+$$
+再令 $M\to\infty$。在 $j\in\{2,5\}$ 或者 $i\in\{2,5\},\ j\notin\{0,7\}$ 时选择直接路线，在 $\{3,4\}^2$ 上平局，其余地址选择分步路线。这个判决与两万条有限带符号记录的判决逐个一致。以 $N(H)/H$ 缩放的最优成功率超过 $1/2$ 的部分，在该有序极限中位于 $(0.06375412425294,0.06375412425295)$。使所有更高或相等阶数的固定阶高度极限都给出上述判决的最小阶数是 $102$。
+:::
+
+::: {.proof #pf-ou-native-landau-cutoff}
+分箱的常数傅里叶系数是 $1/8$。在固定 $M$ 的有限傅里叶和中，同时含两个非零指数 $a,b$ 的项对应底数 $2^a3^b$ 或其大于一的倒数。由唯一分解，该底数不可能是整数素数幂，故混合项的高度系数为零。单一底数的第 $k\ne0$ 次谐波系数为 $-(\log p)r_p^{|k|}/(2\pi)$，再乘另一侧的 $1/8$，便得上式。公共反射保留偶泊松核。[固定底数兰道定理](appendix-c.md#thm-ou-fixed-base-landau-cutoff)
+
+去掉费耶尔乘子后，泊松核从零到 $i/8$ 的积分是 $\pi^{-1}\arctan(((1+r_p)/(1-r_p))\tan(\pi i/8))$，适用于 $i=1,2,3$。结合反射与半圆质量 $1/2$，区间运算给出 24 个正差、36 个负差与四个固定点平局。非零绝对差的最小值大于 $0.00002348259$，按绝对值求和再除以四得到成功率的系数。费耶尔乘子在第 $k$ 项造成的衰减至多为 $k/(M+1)$。用两个分箱端点正弦增量之差至多为四，全部误差由
+$$
+\frac1{M+1}\sum_{p=2,3}\frac{\log p}{4\pi^2}\frac{r_p}{1-r_p}<\frac{0.080402}{M+1}
+$$
+控制。该界在 $M\ge4096$ 时小于上述最小差。用八分圈端点正弦值逐阶核算 $1$ 至 $4095$，从 $102$ 起所有符号均吻合。阶数 $101$ 时，$\{2,5\}\times\{0,7\}$ 上的四个差仍为正，下一阶变负。四个平局地址对每个高度都由置换固定。[有限区间证书与重放](https://github.com/the-omega-institute/trureturing-experiments/blob/b27c85642a67d63944b477e0defb9ad6c3bf6380/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-persistent-landau.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)

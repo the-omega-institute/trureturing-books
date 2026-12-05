@@ -487,6 +487,28 @@ $$
 Rational summation puts the eight-trial success in $(0.55928054,0.55928055)$ and the nine-trial success in $(0.56508428,0.56508430)$. For nine trials choose the direct route on at most two clicks, and the split route otherwise. An extra report can always be discarded, proving the asserted first crossing for this projector. [Finite counts and replay](https://github.com/the-omega-institute/trureturing-experiments/blob/ace639dab34b7460cfca8a089baa86da02a0decb/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-pulse-persistence.md)
 :::
 
+**How finely must the angle be resolved to decide which route produced a hidden label?** In the persistent-pulse experiment put $I_i=[i/8,(i+1)/8)$. Conditional on the shared signed ordinate, draw the two labels independently using the order-$M$ Fejér sums of the bin indicators. Keep that pair for all calls. Let $d_{ij}(H,M)$ be the direct probability minus the split probability at $(i,j)$, with $N(H)$ counting positive ordinates through $H$ with multiplicity. [Optimal decisions for a persistent pulse](#prop-ou-native-pulse-persistence)
+
+::: {.proposition #prop-ou-native-landau-cutoff title="Agreement of the limiting decisions at all 64 native addresses from Fejér order 102" status="written-proof" proof="pf-ou-native-landau-cutoff" repository="https://github.com/the-omega-institute/trureturing-experiments" source="At which angular resolution does the persistent native-pulse decision stabilize?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1648"}
+Set $r_p=p^{-1/2}$. Write $m^M_{p,i}$ for the mass on $I_i$ of the circle Poisson kernel after its $k$th harmonic is multiplied by $(1-|k|/(M+1))_+$. Let $\pi_0=(0\,5\,6)(1\,7\,2)$ be the label permutation. At fixed $M$,
+$$
+\lim_{H\to\infty}\frac{N(H)}H d_{ij}(H,M)
+=D_2^M(i)+D_3^M(j),\qquad
+D_p^M(i)=-\frac{\log p}{16\pi}\bigl(m^M_{p,i}-m^M_{p,\pi_0^{-1}i}\bigr).
+$$
+Now let $M\to\infty$. Choose the direct route when $j\in\{2,5\}$ or when $i\in\{2,5\}$ and $j\notin\{0,7\}$. The addresses $\{3,4\}^2$ tie. All remaining addresses favor the split route. Each decision agrees with the experiment on 20,000 signed records. The optimal success above $1/2$, scaled by $N(H)/H$, has ordered limit in $(0.06375412425294,0.06375412425295)$. The least order from which all fixed-order height limits give this decision rule is $102$.
+:::
+
+::: {.proof #pf-ou-native-landau-cutoff}
+Each bin has constant Fourier coefficient $1/8$. In the finite Fourier expansion at fixed $M$, a mixed term with two nonzero exponents $a,b$ has base $2^a3^b$ or its reciprocal, whichever exceeds one. Unique factorization rules out an integer prime power. Its height coefficient therefore vanishes. A single-prime harmonic $k\ne0$ contributes $-(\log p)r_p^{|k|}/(2\pi)$ with the opposite bin's constant $1/8$, giving the displayed formula. Common reflection preserves the even Poisson kernel. [Fixed-base Landau theorem](appendix-c.md#thm-ou-fixed-base-landau-cutoff)
+
+After removing the Fejér multiplier, the Poisson integral from zero to $i/8$ is $\pi^{-1}\arctan(((1+r_p)/(1-r_p))\tan(\pi i/8))$ for $i=1,2,3$. Reflection and the half-circle mass $1/2$ give the remaining endpoints. Interval arithmetic gives 24 positive differences, 36 negative differences and four fixed ties, with minimum nonzero absolute difference greater than $0.00002348259$. Summing the absolute differences and dividing by four gives the success coefficient. At frequency $k\ge1$ the lost fraction is at most $k/(M+1)$. The difference of the two bin endpoint sine increments has magnitude at most four. Summing the resulting geometric bounds gives an absolute error of at most
+$$
+\frac1{M+1}\sum_{p=2,3}\frac{\log p}{4\pi^2}\frac{r_p}{1-r_p}<\frac{0.080402}{M+1}.
+$$
+For $M\ge4096$ this is below the minimum sign margin. Using the eighth-turn endpoint sines, interval enumeration for orders $1$ through $4095$ verifies agreement at every order from $102$. At $101$ the four differences on $\{2,5\}\times\{0,7\}$ are still positive and become negative at the next order. The permutation fixes the four ties at every height. [Interval certificate and replay](https://github.com/the-omega-institute/trureturing-experiments/blob/b27c85642a67d63944b477e0defb9ad6c3bf6380/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-persistent-landau.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **With complex readings, how far can one extra reading lower the largest address?** `MODEL` Compare $\zeta$ with $\zeta L(\cdot,\chi)$, where $\chi$ is the primitive cubic character modulo $7$ with $\chi(3)=e^{2\pi i/3}$. The critical-line results supply all signed nontrivial zero ordinates, counted with analytic multiplicity, for each preparation. For each label $n=p^k$, use the spectral test function $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$. Here $\operatorname{sinc}(v)=\sin(v)/v$ with its continuous value at zero. The Fourier transform is a triangular window centered at $\log n$ with half-width $\eta$. Subtract the zero sum from each preparation's own explicit-formula background and retain both complex quadratures. When only the selected address has nonzero window weight, the result is $w_nc_n$, with $w_n=(\log p)/\sqrt n$ and $c_n$ equal to $1$ or $1+\chi(p)^k$, respectively. [Triangular window](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [Classical and Dirichlet critical-line results](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
