@@ -341,11 +341,13 @@ $$
 
 哪些较低亏格的曲线能够承接这些候选的有理点？只记 $u$、只记 $z$，或只记乘积 $uz$，给出三种遗忘部分坐标的方式。所有通向较低正亏格曲线的映射都来自这三种方式。
 
-::: {.proposition #prop-seven-slot-genus-nine-quotients title="亏格九锚覆盖的商曲线与整数自同态环" status="written-proof" proof="pf-seven-slot-genus-nine-quotients" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7436493807, 7436592810, 7436963737, 7436986836 and 7437154496" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-genus-nine-quotients title="亏格九锚覆盖的商曲线与整数自同态环" status="written-proof" proof="pf-seven-slot-genus-nine-quotients" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7436493807, 7436592810, 7436963737, 7436986836, 7437154496, 7437385125 and 7437451410" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 在三个原比例、原符号四环中，令 $B$ 为联立 $u^2=D_1/b$ 与 $z^2=g/d$ 的光滑射影覆盖，$b,d\in\mathbf Q^\times$。在代数闭包上，$B$ 的自同构群由 $u,z$ 的独立换号生成，同构于 $C_2\times C_2$。到亏格一曲线的非常值映射都经只记 $u$ 的商，亏格介于二与八之间的商恰有只记 $z$ 和只记 $uz$ 的两条，均为亏格五，计至目标同构。从 $B$ 到射影直线的非常值映射最低为四次。固定一个数域后，次数小于八的闭点除有限个外都是椭圆商上某个闭点的完整二次纤维。特别地，次数为一、三、五或七的闭点合起来只有有限多个。到射影直线且不经椭圆商的映射，几何最低次数恰为八。
 
 Jacobian 在同源意义下分成维数为 $1,4,4$ 的三个因子。它们绝对单且彼此不同源。按这三个因子取坐标，几何自同态环为
 $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
+
+对每个有理扭转，全 Jacobian、两个亏格五商的 Jacobian 以及三个分歧二覆盖的 Prym，其有理挠子群均为 $\mathbf Z/2$。覆盖上的一个有理锚在每个四维因子上各给一个无穷阶点。因此有有理锚时，Jacobian 的有理秩至少为六，且含一个 Zariski 稠密的有理循环子群。固定 $b=219$ 时，无穷多个正平方类 $d$ 有这样的锚。
 
 椭圆二覆盖上的十六个分歧点按八对排列。它们的 Galois 群为 $W(D_8)=(\mathbf Z/2)^7\rtimes S_8$，允许任意置换八对并在偶数对内换位。取含原锚的扭转 $b=d=219$，九是出现无穷多个闭点的最小奇数次数。在每个原四环上都可取无穷多个九次正定实锚，其数域的正规闭包具有群 $S_9$。
 
@@ -354,6 +356,10 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 
 ::: {.proof #pf-seven-slot-genus-nine-quotients}
 换号群的特征标给出椭圆因子和两个四维因子。后两者分别是两条亏格五商到椭圆锚基的范数映射之核的单位分量。在三个四环上分别取素数对 $(23,31),(17,23),(19,29)$。在每个素数的一至四次剩余域扩张上，计算 $g$ 和 $gD_1$ 的二次特征和就得到两个四维因子的 Frobenius 多项式。两者皆不可约，异根之比及跨因子根之比均非单位根。在任意有限扩张上，它们仍给出两个不同的不可约多项式。Tate 定理与良约化特化将每个因子的几何自同态代数嵌入对应的两个 Frobenius 域。程序逐一求出子域，两个域唯一的非平凡真子域均为四次且判别式不同。椭圆因子的两个常态约化也有不同的虚二次域。因此三个因子的几何自同态代数均为 $\mathbf Q$。[逐点计数、子域与结果式证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7436493807)
+
+这两个四维因子的扭转类分别是 $d$ 和 $bd$。设 $f$ 是未扭转因子良约化的 Frobenius 多项式。不分歧时，有理挠子群的阶整除 $f(1)$ 或 $f(-1)$。分歧时，在局部二次扩张上约化仍对挠点单射，惯性按负号作用而固定剩余域，故挠点约化到有理二挠。三支分别在 $\{23,59\},\{31,59\},\{19,29,41\}$ 取 $\mathrm{lcm}(f(1),f(-1))$ 的最大公因数，两因子均得二。椭圆基的有理二挠点拉回给出等号。设 $Q_i$ 为锚在第 $i$ 个亏格五商的像，$\sigma_i$ 为该商到椭圆基的对合。分歧点次数为八，故 $Q_i\ne\sigma_iQ_i$。若 $[Q_i-\sigma_iQ_i]$ 是挠点，则 $2Q_i\sim2\sigma_iQ_i$ 给出二次函数，与亏格五的椭圆二覆盖的 Castelnuovo–Severi 界矛盾。椭圆因子秩四，两个无穷阶类又分属不同源的绝对单因子，故秩至少六。在三个因子上各取一个无穷阶点，其生成的循环群在积中稠密。固定 $b=219$，椭圆二覆盖上有无穷多个有理点趋近原锚，此处 $g>0$。每个固定的 $d$ 由 Faltings 定理只贡献有限个锚，故出现无穷多个正平方类。 [统一挠界与无穷阶除子](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7437385125)
+
+要把挠界传到全 Jacobian，先对椭圆商的群阶取最大公因数，两条二同源椭圆曲线的有理挠子群均为二阶。全 Jacobian 的有理挠点向两个亏格五商取范数，像属于各自的四维 Prym。无分歧拉回杀去这两个像，故原挠点被换 $z$ 号的对合固定。对其线丛取线性化，十六个分歧点上的符号由 Galois 保持到整体改号。偶数对内换位先迫使每对同号，八对的置换再迫使各对同号。因此线丛从椭圆商下降，其唯一非零有理挠点拉回给出全 Jacobian 的唯一非零有理挠点。它也在八维范数核中。亏格五商的挠点拉回后落在这个椭圆因子内，而无分歧拉回的核也来自椭圆基，故两个亏格五商的有理挠点各自均从椭圆基拉回。 [全图的范数、拉回与分歧点符号](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7437451410)
 
 换号已生成三个整坐标同奇偶的子环。更大的整数环会含有一个各坐标为零或一的非平凡幂等元。正 Rosati 对合逐一固定三个因子，该幂等元便会把 Jacobian 的主极化分成直积，与 theta 除子不可约矛盾。只给 $z$ 换号有十六个不动点，故 $B$ 不能超椭圆，否则此对合在超椭圆直线上至多固定两点，其上至多有四点。环的八个符号单位中，已知换号占四个。再多一个便会给出在全部微分上作用为负的对合，其商应为亏格零，故已知换号穷尽自同构。椭圆二覆盖有分歧，范数核连通，因而所有椭圆商都经它。其余较低亏格商的 Jacobian 维数只能为四、五或八，Riemann–Hurwitz 排除八，余下只能是对合商。合成椭圆商与二次函数给四次到直线的映射，而三次函数与椭圆二覆盖会由 Castelnuovo–Severi 不等式迫亏格至多为四。
 
