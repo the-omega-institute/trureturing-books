@@ -73,6 +73,22 @@ $$
 取最大值处的 $w$，令 $A=e_1e_1^*$、$C=\sqrt M e_1e_1^*$，并取 $B=M e_1e_1^*+ss^*$，其中 $|s_i|^2=(v,w,w,w)$。舒尔补为 $ss^*$，$B$ 的对角平方和为 $\beta$，非对角平方和为 $1-\beta$。当 $\beta<1$ 且 $0<c<M$ 时，记 $q=s/\|s\|$，改取 $C=\sqrt c e_1e_1^*$、$B=c e_1e_1^*+hqq^*$，$h$ 为 $c^2+2ch|q_1|^2+h^2=1$ 的正根。减小 $c$ 会增大 $h$，故对角平方和 $1-h^2(1-\sum|q_i|^4)$ 至多为原来的 $\beta$。将 $q$ 连续变到 $e_1$，同时按此式选取 $h$，终点对角平方和为一，中途必取到 $\beta$。舒尔补始终秩一，整体秩为二。$\beta=1$ 已由第二种情形覆盖。若纯态使 $A$ 对角且跨侧完全同角，则低侧也只占一角，故所述秩均最小。 [完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439387361)
 :::
 
+::: {.theorem #thm-klein64-all-matching-radius title="近均匀布居下全部跨侧同角份额的共同可达半径" status="written-proof" proof="pf-klein64-all-matching-radius" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439512963" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+记 $\alpha=1/4+e_A$、$\beta=1/4+e_B$。令 $R$ 为使所有 $0<c\le r$ 与所有同角份额 $\gamma\in[0,1]$ 都能在给定的两侧份额下实现的最大 $r$。当正数 $e_A,e_B$ 以任意相对速率趋于零时，
+$$
+R=(64/9+o(1))e_Ae_B .
+$$
+只要求 $\gamma=1$ 时，最大粗粒余弦也有相同的首项。
+:::
+
+::: {.proof #pf-klein64-all-matching-radius}
+将主块 $A,B$ 的弗罗贝尼乌斯范数归一，跨块记作 $C$。置 $u=(1,1,1,1)^T/2$、$P=I-uu^*$。对任意复对角阵 $D$，记 $M=PDP$、$S=\sum|D_{ii}|^2$、$T=\sum_{i<j}|D_{ii}D_{jj}|$。有 $\|M\|_F^2=S/2+|\operatorname{tr}D|^2/16$。在 $P$ 的三维像空间上，霍奇对偶将 $Pe_i\wedge Pe_j$ 送到 $\pm(e_k-e_l)/2$，其中 $k,l$ 为补对。故二阶外幂 $\bigwedge^2M$ 经此对应后，在原四坐标表示的 $(k,l)$ 项为 $-D_{ii}D_{jj}/4$。将所有非对角项的平方相加，得 $\|\bigwedge^2 M\|_F\ge(\sum_{i<j}|D_{ii}D_{jj}|^2/8)^{1/2}\ge T/\sqrt{48}$。核范数 $\|\cdot\|_*$ 是奇异值之和，满足 $\|M\|_*^2=\|M\|_F^2+2\|\bigwedge^2M\|_*$。再用 $|\operatorname{tr}D|^2\ge S-2T$，得到 $\|PDP\|_*\ge3\|D\|_F/4$，只有一个非零对角元时取等。
+
+若 $\gamma=1$，$C$ 为对角阵。$A$ 的迹至多为 $\sqrt{1+4e_A}$，最大特征值至少为 $1/\operatorname{tr}A$。故尾部特征值之和为 $O(e_A)$，再由弗罗贝尼乌斯范数归一得到最大特征值为 $1-O(e_A^2)$。于是尾迹至多为 $2e_A+O(e_A^2)$。四个对角元离开均值的平方和至多为 $e_A$，故首特征向量每一项的模都是 $1/2+O(\sqrt{e_A})$。两侧可独立改变坐标相位，使首特征向量均接近 $u$ 且 $C$ 仍对角。记 $P_A,P_B$ 为投到两首特征向量正交补的投影。上段估计给出 $\|P_A C P_B\|_*\ge(3/4-o(1))\sqrt c$。由正性可写 $C=A^{1/2}KB^{1/2}$，其中 $K$ 为压缩算子。Schatten 范数的乘积不等式给出同一核范数至多为 $\sqrt{\operatorname{tr}(P_A A)\operatorname{tr}(P_B B)}$，即得所需上界。
+
+给定 $\gamma$，置 $x=e_1$、$y=(\sqrt\gamma,\sqrt{(1-\gamma)/3},\sqrt{(1-\gamma)/3},\sqrt{(1-\gamma)/3})^T$。对 $l=x,y$ 均有 $\|Pl\|^2\le3/4$。取沿 $Pl$ 的单位向量 $z$，若 $Pl=0$ 则取 $u^\perp$ 中任一单位向量。使用主块 $A_l=(uu^*+hzz^*)/\sqrt{1+h^2}$。其对角平方和为 $(1/4+h/2+h^2\sum|z_i|^4)/(1+h^2)$，故可取 $h=2e+O(e^2)$ 达到给定超额 $e$，误差对所有 $z$ 一致。以所得主块作 $A,B$，令 $C=txy^*$，取 $t^2=1/[(x^*A^+x)(y^*B^+y)]$，其中 $+$ 表示摩尔–彭若斯广义逆。整体分块矩阵为半正定。每个广义逆因子至多为 $(3/4+O(h))/h$，故 $c=t^2\ge(64/9-o(1))e_Ae_B$，对所有 $\gamma$ 一致。实际同角份额恰为 $\gamma$，缩小 $t$ 即可得到每个更小的正 $c$。[完整推导与锐常数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439512963)
+:::
+
 ::: {.theorem #thm-klein64-pure-corner-overlap title="六类地址质量的完整纯态判据" status="written-proof" proof="pf-klein64-pure-corner-overlap" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438182847" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
 对上一定理中均为正的三组质量 $x,y,z$，纯态能实现六类质量，当且仅当 $z=2\sqrt{xy}$ 且跨侧事件中角标相同的比例 $\gamma$ 落入下表。两侧各自四个条件角标概率的平方和为 $\alpha,\beta$，可交换两侧使 $1/4\le\alpha\le\beta\le1$。令 $r=\sqrt{\alpha-1/4}$、$s=\sqrt{\beta-1/4}$、$L=1/4-rs$、$U=1/4+rs$，并对 $t\ge1/2$ 记 $m(t)=(1+\sqrt{2t-1})/2$。
 
