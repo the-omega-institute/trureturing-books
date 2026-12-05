@@ -239,3 +239,24 @@ Couple the polarized carrier to the eighth qubit. Report only upper-hemisphere v
 
 Each correct probability is exactly $1/40$. Summing the probability of a given report over all eight inputs gives $1/(40aD)$. The respective values of $D$ are $927/770-243\sqrt3/1540$ and $99/32-27\sqrt3/32$. Substitution in $W=\tfrac1{80}\sum(1/(aD)-1)$ gives the stated upper bound. [Hemisphere effects and exact probability](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432952930)
 :::
+
+::: {.theorem #thm-klein64-six-two-detector title="Two-sided detector bounds for a fixed six-plus-two reference" status="written-proof" proof="pf-klein64-six-two-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Two-sided detector bounds for a fixed six-plus-two reference" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+Put a pair of antipodal vertices in two reference ports and the remaining six vertices in the other block. In each block of size $m$, apply $3P_{m/2}+P_{m/2-1}$ to the ordered product of its vertex spinors and normalize. Fix the product of these two blocks as the reference. In the seven-signal model above, require correct probability $C_i\ge1/40$ at every vertex. The minimum wrong-report probability per attempt over all rotation-invariant measurements on this reference satisfies
+$$
+0.0020211300<\tau_{6|2}^{\rm fixed}(1/40)<0.002743353745.
+$$
+The right endpoint also bounds the attainable error from above when optimizing over all biseparable references.
+:::
+
+::: {.proof #pf-klein64-six-two-detector}
+Take the antipodal spinors to be $(1,0),(0,1)$. The other six are $(\sqrt{2/3},\omega^s/\sqrt3)$ and $(1/\sqrt3,-\sqrt{2/3}\,\omega^s)$, where $\omega=e^{2\pi i/3}$ and $s=0,1,2$. In total spin $J=n/2$ let $V_i$ be the joint signal-reference coefficient matrix for vertex $i$, with multiplicity rows and columns in descending magnetic weight. An invariant measurement sees $\sigma_i=V_iV_i^*$ on the multiplicity space. Its trace includes the probability of reaching this sector. Compute $S=\sum_i\sigma_i$ separately in each sector.
+
+In $J=1/2$ use the known zero-error reader on this reference and thin individual outcomes to give each vertex correct probability $p=4/397$. Allocate correct probabilities $c_3=9/1000$ and $c_5=1/40-p-c_3$ to $n=3$ and $n=5$. Write $q_i=\psi_i^{\otimes n}$ in normalized Dicke coordinates and set
+$$
+z_i=(S+I/1024)^{-1}V_i\overline{q_i},\qquad
+d_i=z_i^*\sigma_i z_i,\qquad E_i=c_n z_i z_i^*/d_i .
+$$
+Then $\operatorname{tr}(E_i\sigma_i)=c_n$. For $Z$ with columns $z_i$, interval $LDL^*$ elimination on $\operatorname{diag}(d_i/c_n)-Z^*Z$ gives minimum pivots above $14$ and $84$ in the respective sectors. The reporting effects thus leave a positive abstention effect in each sector. The two mean wrong probabilities per attempt lie in $(0.00159432524338,0.00159432524340)$ and $(0.00114902850104,0.00114902850106)$. Abstaining on all other sectors gives exactly $1/40$ correct at every vertex. [Zero-error reader](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431466918)
+
+For a lower bound valid for every measurement on this reference, put $t=23/4$ and $\epsilon=10^{-7}$. In $n=1$ let $A$ have columns $V_i\overline{\psi_i}$ and let $e=(1,\ldots,1)/\sqrt8$. Set $Y_1=\epsilon I+(59/50)A(I-ee^*)A^*$ and $Y_n=\epsilon I$ in the remaining sectors. Interval elimination gives $Y_n+tS-(1+t)\sigma_i\succ0$ at every vertex in all eight sectors. Multiply by each vertex's positive reporting effect, take traces and sum. Since the effects sum to at most $I$ in each sector, $C-tW\le\sum_n\operatorname{tr}(Y_n)/8$ with $C=\sum_i C_i/8$. Substituting $C\ge1/40$ gives $W\ge0.00202113002409\ldots$. The verifier couples the eight reference spins successively to signal spin $7/2$ and uses 256-bit ball arithmetic for the two effect sums and all 64 dual inequalities. [Two-sided proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434231439) · [Fixed verifier](https://github.com/the-omega-institute/trureturing-experiments/tree/52d0e3a162da10b722d4c22023f9124fd03e7a92/experiments/octarcon-six-two-vertex-detector)
+:::

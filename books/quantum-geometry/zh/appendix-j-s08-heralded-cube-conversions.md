@@ -239,3 +239,24 @@ $$
 
 每个输入的正确率恰为 $1/40$。对八个输入求和时，顶点 $v$ 的总报告率为 $1/(40aD)$。两分支的 $D$ 分别为 $927/770-243\sqrt3/1540$ 和 $99/32-27\sqrt3/32$，代入 $W=\tfrac1{80}\sum(1/(aD)-1)$ 即得右端。[半球测量与精确上界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432952930)
 :::
+
+::: {.theorem #thm-klein64-six-two-detector title="固定六加二参考态时的双向误报界" status="written-proof" proof="pf-klein64-six-two-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Two-sided detector bounds for a fixed six-plus-two reference" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+把一对相反顶点分给两个参考端口，其余六个顶点分给另一块。在每个大小为 $m$ 的块上，对相应顶点自旋态的有序乘积施加 $3P_{m/2}+P_{m/2-1}$ 并归一化，取两块的乘积作为固定参考态。在前述七信号模型中，要求每个顶点的正确率 $C_i\ge1/40$，则这枚参考态在所有旋转不变测量上的最小每次误报概率满足
+$$
+0.0020211300<\tau_{6|2}^{\rm fixed}(1/40)<0.002743353745.
+$$
+允许优化所有二分可分参考态时，右端仍是可达误报率的上界。
+:::
+
+::: {.proof #pf-klein64-six-two-detector}
+将那对相反顶点取为 $(1,0),(0,1)$。其余六个自旋态为 $(\sqrt{2/3},\omega^s/\sqrt3)$ 与 $(1/\sqrt3,-\sqrt{2/3}\,\omega^s)$，其中 $\omega=e^{2\pi i/3}$，$s=0,1,2$。在总自旋 $J=n/2$ 上，令 $V_i$ 为顶点 $i$ 的信号与参考态的联合系数矩阵，行标记重数，列按磁量子数递减排列。旋转不变测量在重数空间上看到 $\sigma_i=V_iV_i^*$，其迹包含进入此扇区的概率。下文的 $S=\sum_i\sigma_i$ 在每个扇区分别计算。
+
+在 $J=1/2$ 上采用这枚参考态已有的零错读出，把各正确率以独立舍弃调至 $p=4/397$。在 $n=3,5$ 上分别分配正确概率 $c_3=9/1000$、$c_5=1/40-p-c_3$。取 $q_i=\psi_i^{\otimes n}$ 在归一化 Dicke 基下的坐标，定义
+$$
+z_i=(S+I/1024)^{-1}V_i\overline{q_i},\qquad
+d_i=z_i^*\sigma_i z_i,\qquad E_i=c_n z_i z_i^*/d_i .
+$$
+于是 $\operatorname{tr}(E_i\sigma_i)=c_n$。令 $Z$ 以 $z_i$ 为列。对 $\operatorname{diag}(d_i/c_n)-Z^*Z$ 作区间 $LDL^*$ 消元，两扇区的最小主元分别超过 $14,84$，故各自剩有正的弃权效应。两个扇区每次尝试的平均误报分别介于 $0.00159432524338$ 与 $0.00159432524340$、$0.00114902850104$ 与 $0.00114902850106$ 之间。其余扇区均弃权，每个顶点的总正确率恰为 $1/40$。[零错读出](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431466918)
+
+下界同时约束这枚参考态上的每一种读出。取 $t=23/4$ 和 $\epsilon=10^{-7}$，在 $n=1$ 取 $A$ 的列为 $V_i\overline{\psi_i}$，$e=(1,\ldots,1)/\sqrt8$。令 $Y_1=\epsilon I+(59/50)A(I-ee^*)A^*$，其余扇区令 $Y_n=\epsilon I$。对每个顶点及八个扇区，区间消元给出 $Y_n+tS-(1+t)\sigma_i\succ0$。分别乘报告该顶点的正效应并取迹求和，由每个扇区的效应和至多为 $I$，得到 $C-tW\le\sum_n\operatorname{tr}(Y_n)/8$，其中 $C=\sum_i C_i/8$。代入 $C\ge1/40$ 得 $W\ge0.00202113002409\ldots$。核验程序将八个参考自旋依次与信号自旋 $7/2$ 耦合，使用 256 位球区间复算两个效应和与全部 64 个对偶不等式。[双向证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434231439) · [固定版本核验程序](https://github.com/the-omega-institute/trureturing-experiments/tree/52d0e3a162da10b722d4c22023f9124fd03e7a92/experiments/octarcon-six-two-vertex-detector)
+:::
