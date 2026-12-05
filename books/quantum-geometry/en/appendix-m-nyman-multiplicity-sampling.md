@@ -562,6 +562,18 @@ Let $z=(e^{\alpha/k},e^{\beta/k},e^{\gamma/k},r)$ and write $Z=\sum_i z_i x_i$ o
 
 In the pointwise comparison put $t=\lambda x_4$ and $u=Z-1$. The fourth weight contributes exactly $-t/k$ to $u$. The difference-of-powers bound keeps the decay from the largest base and gives an error bounded by a constant times $e^{-t/2}/k$ for large $k$. The endpoint estimate controls its integral on the scale $1/(1+\lambda)$, and the factorial prefactor contributes a further error of the same order. The lattice estimate is for the zero spectral argument before the depth integral.
 
+**The same comparison at nonzero spectral argument.** Let $R_k(r,s)$ be the order-$k$ positive remainder of the four rates $r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k}$ at spectral argument $s\ge0$, so that $R_k(r,0)/k^3=H_k(r)$. For one constant $C\ge0$ depending only on the three face exponents, the estimate is
+
+$$
+(1+\lambda)\left|
+(1+s)\frac{R_k(r,s)}{k^3}-\frac{T_4(-\lambda)}6
+\right|\le\frac Ck
+$$
+
+for all $k\ge1$, $r\in[0,1]$, and $s\ge0$. [Uniform spectral estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error)
+
+Put $x=e^{\alpha/k}$, and let $U(n,s)$ be the remainder for the three rates left after removing $x$. The recurrence gives $(1+sx)R_k(r,s)=R_k(r,0)-sU(k+1,s)$ with $0\le sU(k+1,s)\le U(k,0)$. The three-rate list retains $r$. The geometric sum of its powers, multiplied by $1+\lambda$, is at most $3k$, so the weighted three-rate correction is bounded by a constant times $k^2$. The ratio $(1+s)/(1+sx)$ is bounded, and its difference from one is bounded by a constant times $1/k$, uniformly in $s$. This yields the estimate from the zero-argument bound. In the unscaled spectral remainder the error therefore carries a factor $1/(1+s)$. The four-rate comparison precedes addition of the fixed tail and depth integration.
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
