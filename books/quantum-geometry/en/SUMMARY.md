@@ -341,6 +341,7 @@
     - [J.5.4 The limit set on the root frames: a Cantor set that remembers the gates](appendix-j-s05-s04-klein64-root-limit-set.md)
     - [J.5.5 The attracting neighbourhood of the root frames: explicit constants and a dichotomy](appendix-j-s05-s05-klein64-root-basin.md)
     - [J.5.6 The vertex families in the long run: the stationary law of the polarization and transverse instability](appendix-j-s05-s06-klein64-vertex-family.md)
+    - [J.5.7 Partial readings: three levels of reduction and their criteria](appendix-j-s05-s07-klein64-partial-readings.md)
   - [J.6 Reversing independently depolarized cube vertices](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 Sampling preparation ranks in the disk and the ellipse](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 Exact success rates for heralded cube conversions](appendix-j-s08-heralded-cube-conversions.md)
