@@ -101,7 +101,7 @@ $$
 
 若要求 $3^{13}7^7\mid N$，要沿同一方向读多远，探测器才可能第一次报 $1$？两个允许门 $0,21$ 都是 $21$ 的倍数，故任何允许前缀的父址都为 $1\pmod{21}$，下一帧只有门 $20,41,62$ 能通过。第一个通过的词在 $33$ 帧前缀后取门 $41$。它的地址不含因子 $11$，所以据 Hertlein 定理 2，所有合法补零端点仍有严格正余量。另两个末门 $62$ 和 $20$ 分别要等到前缀深度 $34$ 和 $35$ 才首次通过。 [首次通过的整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b4c1f85f39cbe0e4eecb386c33beaf6b86e98e33/experiments/quantum-geometry/replay/robin-blueprint-first-sieve-hits.py) · [Hertlein 的整除界](https://arxiv.org/abs/1612.05186)
 
-即使知道四个奇素数的精确指数，也未必知道该补几个零门。两条深度为 $2860$ 的蓝图都以 $2604$ 个中心帧开头，各含 $109$ 个角帧，最后取门 $41$。两地址在 $3,5,7,11$ 处的指数都恰为 $13,8,7,6$。第一条在 $64^2N$ 唯一达到最低余量，介于 $11.8794$ 与 $11.9030$ 之间；第二条在 $64^3N$ 唯一达到最低余量，介于 $11.5019$ 与 $11.5272$ 之间。 [两条完整射线的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/020bdf2babe352c8bc6d7905892292adcf6fdc9a/experiments/quantum-geometry/replay/robin-gate41-two-minima.py)
+即使知道四个奇素数的精确指数，也未必知道该补几个零门。两条深度为 $2860$ 的蓝图都以 $2604$ 个中心帧开头，各含 $109$ 个角帧，最后取门 $41$。两地址在 $3,5,7,11$ 处的指数都恰为 $13,8,7,6$。补零保持五进赋值为 $8$，所以 Axler 定理 3 已保证这两条射线的每个合法端点都有严格正余量。第一条在 $64^2N$ 唯一达到最低余量，介于 $11.8794$ 与 $11.9030$ 之间；第二条在 $64^3N$ 唯一达到最低余量，介于 $11.5019$ 与 $11.5272$ 之间。 [两条完整射线的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/6a5c409b23e2d97e60179ac473832b343769cb2e/experiments/quantum-geometry/replay/robin-gate41-two-minima.py) · [Axler 定理 3](https://link.springer.com/article/10.1007/s11139-022-00683-0)
 
 这种步数差还可以任意大。给定整数 $A\ge1$，设总前缀深度为 $t$，其中末 $s$ 个角／中心帧可任选。若 $2^s/\log\log t\to\infty$，则在充分大的每个深度，无论先写定哪 $t-s$ 帧并指定哪种角数奇偶，总能在末门 $41$ 找到两个延伸。它们保留上述四个精确指数，整条射线的余量都严格为正，唯一最低点的补零步数恰好相差 $A$。 [公平门词的除数比分布与端点比较](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7441790370)
 
