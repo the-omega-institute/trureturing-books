@@ -7,8 +7,7 @@
 `ARGUED` 沿用[门字模型](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)的输运误差向量 $z_j=H_jZ_j$。设 $\sum_jz_j=0$，记 $E=\sum_j|z_j|^2$。相对误差是有序乘积 $\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$。展开乘积及其对数得
 
 $$
-\log(\widehat P P^{-1})=\epsilon^2[B]_\times+O((|\epsilon|\sqrt{mE})^3),
-\qquad B=\frac12\sum_{j>i}z_j\times z_i.
+\log(\widehat P P^{-1})=\epsilon^2[B]_\times+O((|\epsilon|\sqrt{mE})^3), \qquad B=\frac12\sum_{j>i}z_j\times z_i.
 $$
 
 由于 $\sum_j|z_j|\le\sqrt{mE}$，当 $|\epsilon|\sqrt{mE}$ 充分小时余项界一致。以 $p_0=0$ 和 $p_j=\sum_{i\le j}z_i$ 定义顶点，一阶抵消使误差多边形闭合，其有向面积向量为 $-B$。
@@ -61,8 +60,7 @@ $$
 
 取归一化的时序边列 $(u,v,-u,-v)/4$，其中 $u,v$ 为单位轴。将两轴看成纯单位四元数，记 $A=c+su$、$B=c+sv$，其中 $c=\cos(\rho/8)$、$s=\sin(\rho/8)$。带符号的乘积是 $B^{-1}A^{-1}BA$。由 $A^{-1}$ 共轭将 $v$ 围绕 $u$ 旋转角 $-\rho/4$。取 $(c-sv)(c+sA^{-1}vA)$ 的实部，得到
 $$
- \operatorname{Re}(B^{-1}A^{-1}BA)
-     =1-2\sin^4(\rho/8)\bigl(1-(u\cdot v)^2\bigr).
+\operatorname{Re}(B^{-1}A^{-1}BA) =1-2\sin^4(\rho/8)\bigl(1-(u\cdot v)^2\bigr).
 $$
 在给定区间内，$\sin^4(\rho/8)\ge1/2$，故可选菱形的夹角 $\gamma$ 使 $\sin^2\gamma=1/(2\sin^4(\rho/8))$。实部为零，主转角为 $\pi$。在区间内部，正方形的实部严格为负，主转角 $2\arccos|\operatorname{Re}Q|<\pi$。当 $\rho=4\pi$ 时，正方形给出带符号的中心值 $-1$，而 $\gamma=\pi/4$ 给出空间半转。这些闭合误差保持范数、理想门和指定时长。
 
@@ -340,10 +338,7 @@ $$
 
 若独立标架旋转还须保留有向共同闭合弦 $V_0$，两段回返的轴垂直于 $V_0$，三段回返的轴在弦上的归一化分量为实际闭合输运公式中的 $\kappa$。绕 $V_0$ 旋转使垂直投影对齐，得到剩余有符号角距的精确最小值
 $$
- 2\arccos\left(
- \cos(\Omega_2/2)\cos(\Omega_3/2)
- +\sqrt{1-\kappa^2}\sin(\Omega_2/2)\sin(\Omega_3/2)
- \right).
+2\arccos\left( \cos(\Omega_2/2)\cos(\Omega_3/2) +\sqrt{1-\kappa^2}\sin(\Omega_2/2)\sin(\Omega_3/2) \right).
 $$
 它也给出原配准角距的下界。在小尺度上 $\kappa=\kappa_0+O(t^2)$，其中 $\kappa_0=ABC/(\sqrt q\sqrt{A^2+B^2+C^2})$。上述最小角的首项为 $t^2/2$ 乘以
 $$
@@ -575,11 +570,7 @@ $$
 
 欧氏首项可直接求出。未扭转时有 $M=t^2+(g^2-1)t^4+O(t^6)$、$|Z_\perp|=t^2+(2g^2-5)t^4+O(t^6)$。扭转 $\tau t^2$ 使首项方向 $e_3$ 变为 $e_3-\tau t^2e_2+O(t^4)$。由行列式恒等式，$A_3$ 沿 $\widehat d$ 的分量为 $gt^5+O(t^7)$，而 $A_2$ 垂直于 $d$。利用 $\widehat d-e_1=O(t^2)$ 及 $A_3-A_2=O(t^4)$，得到
 $$
- \begin{aligned}
- (D(0,t,g,\tau))_2&=\tfrac12\tau t^4+O(t^5),\\
- (D(0,t,g,\tau))_3&=\tfrac12(g^2-4)t^4+O(t^5),\\
- (D(0,t,g,\tau))_1&=gt^5+O(t^6).
- \end{aligned}
+\begin{aligned} (D(0,t,g,\tau))_2&=\tfrac12\tau t^4+O(t^5),\\ (D(0,t,g,\tau))_3&=\tfrac12(g^2-4)t^4+O(t^5),\\ (D(0,t,g,\tau))_1&=gt^5+O(t^6). \end{aligned}
 $$
 
 下求 $D/t^4$ 的轴向分量在 $L=t=0$、$g=\pm2$、$\tau=0$ 的 $L$ 导数。使用法坐标及径向标架，测地线多边形旋转的 $L^3$ 阶曲率项是曲率的空间线性变化在欧氏扇形多边形上的积分。具体而言，径向规范的曲率联络展开为 $A_j(x)=\tfrac12 x^iR_{ij}(p)+\tfrac13 x^ix^k(\nabla_kR_{ij})(p)+O(|x|^3)$，其中共同符号按回返约定选取。对顶点为 $0,P,Q$ 的三角形，径向两边的联络积分为零。沿 $P$ 至 $Q$ 的有向边，若用线性位置参数 $s$，则 $x\times dx=(P\times Q)\,ds$。曲率的常值项给出向量面积，空间导数在三角形重心取值。有序回返的交换子从 $L^4$ 阶开始，法坐标测地线与标架校正、以及光滑曲面终点匹配校正对旋转的贡献也从 $L^4$ 阶开始。顶点为 $0,P,Q$、向量面积为 $T$ 的定向欧氏三角形的一阶矩为 $(P+Q)\otimes T/3$。
@@ -649,11 +640,7 @@ $$
 $$
 对 $0<\delta<\log2$，用 RH 归一的积分显式公式没有非零的 Mangoldt 折线项。常数项和平凡零点求和给出
 $$
- F(\delta)=
- \frac{e^{-\delta/2}}{2Z}
- \left[e^\delta(1+\gamma_{\rm E}-\delta)-\log(2\pi)+1+
- \frac{e^\delta-1}{2}\log(1-e^{-\delta})-
- \frac{e^\delta+1}{2}\log(1+e^{-\delta})\right].
+F(\delta)= \frac{e^{-\delta/2}}{2Z} \left[e^\delta(1+\gamma_{\rm E}-\delta)-\log(2\pi)+1+ \frac{e^\delta-1}{2}\log(1-e^{-\delta})- \frac{e^\delta+1}{2}\log(1+e^{-\delta})\right].
 $$
 展开得到
 $$
@@ -753,6 +740,18 @@ $$
 
 六项测量的框架算子迹为六，沿单位迹方向 $I/\sqrt3$ 的瑞利商为二。余下五个无迹方向的平均瑞利商为 $4/5$。最小特征值达到 $4/5$ 时，五个方向都取该值，并由半正定性消去与迹方向的交叉项，故异线之间的平方保真度全为 $1/5$。正二十面体的六条对顶点轴达到此值。若方向可用有理向量表示，任取三根，其归一化巴格曼三重积为有理数，而所需平方为 $1/125$，矛盾。取 $(0,1,\pm q),(1,\pm q,0),(\pm q,0,1)$，使有理数 $q$ 趋于黄金比，即可逼近。$q=13/8$ 已给出误差倍率 $233/208$，比实方向最优值高不到 $0.2\%$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426498020)
 
+<a id="mirror-arc-qomega-route-clock-refresh"></a>
+
+**模型 · 途中换钟会掩盖多短的路径差异？** 在[谱曲率实验](#mirror-arc-qomega-spectrum-independent-curvature)中，设每次比较以概率 $q_L$ 为两条路线独立抽取带号零点高度，其余比较共用一次抽样。记 $\phi(t)=\mathbb E\cos(t\gamma)$，使用对称高度律。设 $x=\kappa C_2,\ y=\kappa C_3$。两条路径均有一条长腿，故 $x,y\sim bL^2$，$b=\kappa |dN_p(v)|^2/2$；累计钟差则为 $\delta=x-y\sim aL^4$，$a=2\kappa\beta_v|dN_p(v)|^2>0$。`ARGUED` 对是否共用抽样分别取条件期望，再用高度律的对称性，得到混合余弦亏损
+
+$$
+D(x,y)=(1-q_L)[1-\phi(\delta)]+q_L[1-\phi(x)\phi(y)] .
+$$
+
+在以零为中心、宽度 $1/2$ 的全谱泊松律下，独立项与共钟项之比渐近于 $(b/a)L^{-2}$。保持共钟首项系数的充要条件是 $q_L=o(L^2)$。在有限且非零二阶矩的高度律下，该比值渐近于 $(2b^2/a^2)L^{-4}$，所需条件收紧为 $q_L=o(L^4)$。
+
+同样的刷新概率下，把每条路径与自己再比一次。交叉亏损减去两个自比较亏损的平均值，精确剩下 $(1-q_L)[1-\phi(\delta)]+q_L[\phi(x)-\phi(y)]^2/2$。最后一项在全谱律下为 $O(L^8\log^2(1/L))$，在有限二阶矩下为 $O(L^{12})$，这分别由显式公式的导数界和 $|\phi'(t)|\le |t|\mathbb E[\gamma^2]$ 得到。固定 $q<1$ 时，比较不同方向上自比较校正后的总体亏损，公共因子 $1-q$ 在 $L\to0$ 的方向比极限中约去。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426651946)
+
 <a id="mirror-arc-qomega-coherent-clock-budget"></a>
 
 **模型 · 复走同一对路径时，保留相位值得多少次比较？** 对[等输运路径的谱实验](#mirror-arc-qomega-spectrum-independent-curvature)，设两条路线的标定时延差为 $\delta\sim aL^4>0$。采用理想暗端口，零时延对照从不产生点击。允许在同一轴上用同一带号高度连续积累 $k$ 遍相位，随后以 $p(k\delta)=\mathbb E[1-\cos(k\delta\gamma)]/2$ 的概率点击。各组独立抽取高度，成本为走过的总遍数。
@@ -846,10 +845,7 @@ $$
 
 还需确定实际中段占比的符号。在中心平面构型，两欧氏三角形的一阶面积矩之差为 $(u_*-X_*)\otimes T_0/3$。用前面联络的三次项得到
 $$
- \partial_L(h\cdot D_{\rm spin})
- =\frac{(A-C_*)AC_*}{6D}
-   \langle h,\mathcal R_p^{-1}(\nabla_h\mathcal R)_p n\rangle
- =\frac{(A-C_*)AC_*}{6D}\frac{\Delta\lambda}{G}\langle U,n\rangle,
+\partial_L(h\cdot D_{\rm spin}) =\frac{(A-C_*)AC_*}{6D} \langle h,\mathcal R_p^{-1}(\nabla_h\mathcal R)_p n\rangle =\frac{(A-C_*)AC_*}{6D}\frac{\Delta\lambda}{G}\langle U,n\rangle,
 $$
 其中 $G=K_m$、$\Delta=K_t-K_m$、$\lambda=f'/f$。第二个等号来自 $h\perp U$ 及 $\nabla_h U=\lambda h$。由于该轴向方程对其余变量的导数均为零，精确解满足
 $$
