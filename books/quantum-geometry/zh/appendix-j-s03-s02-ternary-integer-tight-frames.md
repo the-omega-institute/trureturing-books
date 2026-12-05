@@ -339,13 +339,15 @@ $$
 
 哪些较低亏格的曲线能够承接这些候选的有理点？只记 $u$、只记 $z$，或只记乘积 $uz$，给出三种遗忘部分坐标的方式。所有通向较低正亏格曲线的映射都来自这三种方式。
 
-::: {.proposition #prop-seven-slot-genus-nine-quotients title="亏格九锚覆盖的商曲线与整数自同态环" status="written-proof" proof="pf-seven-slot-genus-nine-quotients" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7436493807, 7436592810, 7436963737 and 7436986836" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+::: {.proposition #prop-seven-slot-genus-nine-quotients title="亏格九锚覆盖的商曲线与整数自同态环" status="written-proof" proof="pf-seven-slot-genus-nine-quotients" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7436493807, 7436592810, 7436963737, 7436986836 and 7437154496" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
 在三个原比例、原符号四环中，令 $B$ 为联立 $u^2=D_1/b$ 与 $z^2=g/d$ 的光滑射影覆盖，$b,d\in\mathbf Q^\times$。在代数闭包上，$B$ 的自同构群由 $u,z$ 的独立换号生成，同构于 $C_2\times C_2$。到亏格一曲线的非常值映射都经只记 $u$ 的商，亏格介于二与八之间的商恰有只记 $z$ 和只记 $uz$ 的两条，均为亏格五，计至目标同构。从 $B$ 到射影直线的非常值映射最低为四次。固定一个数域后，次数小于八的闭点除有限个外都是椭圆商上某个闭点的完整二次纤维。特别地，次数为一、三、五或七的闭点合起来只有有限多个。到射影直线且不经椭圆商的映射，几何最低次数恰为八。
 
 Jacobian 在同源意义下分成维数为 $1,4,4$ 的三个因子。它们绝对单且彼此不同源。按这三个因子取坐标，几何自同态环为
 $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 
 椭圆二覆盖上的十六个分歧点按八对排列。它们的 Galois 群为 $W(D_8)=(\mathbf Z/2)^7\rtimes S_8$，允许任意置换八对并在偶数对内换位。取含原锚的扭转 $b=d=219$，九是出现无穷多个闭点的最小奇数次数。在每个原四环上都可取无穷多个九次正定实锚，其数域的正规闭包具有群 $S_9$。
+
+若要求八次函数经行列式商 $C_d$ 拉回，就要在该商上找一个不经椭圆基的四次函数。在全局二余类与地方三余线筛留下的 $20+2+2$ 个扭转中，恰有 $8+2+1$ 个在每个完备化都有这种四次函数，各处可取不同函数。
 :::
 
 ::: {.proof #pf-seven-slot-genus-nine-quotients}
@@ -358,6 +360,8 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 八个基分歧点的群为 $S_8$。各点的两个提升相差 $u$ 的符号，而八个 $D_1/b$ 的积为非零有理平方，故换号总数为偶。三个分支分别在素数 $103,59,41$ 有循环型 $[1,2,5]$，其二次因子上 $D_1/219$ 的范数均非平方。Frobenius 的十次幂只在该二循环的两个标号上换号，所有共轭生成整个偶换号群。改变 $b$ 所引入的常数平方根也被十次幂固定。[分歧域与二挠的计算](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7436963737)
 
 原锚有有理提升。在椭圆二覆盖上记 $v^2=D_2/219$，以 $1,x,y,xy,u,v,uy,vy$ 的线性组合 $s$ 拟合 $z$ 在该点的前七项 Taylor 系数，以 $h$ 表示同一齐次方程的核向量。函数 $(z-s)/h$ 的两个截面共用的极点除子次数至多十六，又有七阶基点。模 $101$ 的纤维有九个不同几何原像，故度数恰为九。剩余纤维中的八循环与换位给出算术群 $S_9$，同一素数处出现的两种判别式符号给出相同的几何群。Hilbert 不可约性与实逼近给出原正定锚附近的九次锚。[九次函数与可分纤维](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7436986836)
+
+在 $C_d$ 的典范模型中，加上坐标 $w=xy$ 得到三个二次方程。秩四二次曲面的一族平面切出四次函数，其两族平面的定义域由四元判别式决定。三个方程的线性组合给一个矩阵网；略去经椭圆基的部分，剩下的秩降轨迹是光滑平面四次曲线。两族平面在这条曲线上给出亏格七的二覆盖，于四个无穷点分歧。在正的局部见证处，曲线的局部锚点还保证对应的二次曲面分裂。逐球检查三个射影坐标图，并对其余大素数使用 Hasse–Weil 界，第一支的十二条和第三支的一条在某一处没有这样的四次函数。 [亏格七参数曲线与逐处证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7437154496)
 
 :::
 
