@@ -515,6 +515,14 @@ $$
 
 At zero spectral argument, the remainder recurrence gives a homogeneous sum over the triangular lattice. Dividing by $k^2$ turns the lattice sum into the triangle integral in the limit. For any nonnegative spectral argument and remainder order at most $k$, the remainder differs from the homogeneous sum times a one-rate reciprocal factor by a boundary term bounded linearly in the order. Each fixed tail rate then contributes its geometric series factor. The factor $2$ normalizes the coordinate triangle of area $1/2$ to a probability measure. When all three exponents equal $t$, the integral factor is $e^t$. Fixed tail rates may be zero or repeated. A tail rate approaching $v$ with $k$ requires a separate estimate of the geometric convolution. [Critical limit for three moving gaps with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit)
 
+**When one additional tail rate varies with the cutoff.** Append a squared gap $v r_k$ to the $N+3$ gaps above, with $0\le r_k<1$ and $k(1-r_k)\to\infty$. Write $A_k^+$ for the mass with this extra gap. Keep the fixed triple-tie constant $C_{\mathrm{tie}}$ for the original $N+3$ gaps. Then
+$$
+\lim_{k\to\infty}\frac{(1-r_k)A_k^+}{k^{d+2}}
+= b C_{\mathrm{tie}}\,2\int_{\substack{x,y\ge0\\x+y\le1}}
+e^{x\alpha+y\beta+(1-x-y)\gamma}\,dx\,dy .
+$$
+Before adjoining the extra rate, the difference between adjacent remainder orders is at most a constant times $k+1$ at every nonnegative spectral argument and each order $j<k$. After normalization, shifting the order back by $j$ therefore costs at most a constant times $j/(k+1)$. The weights $(1-r_k)r_k^j$ have first moment $r_k/(1-r_k)$, and the terminal mass is at most $1/[k(1-r_k)]$. Both errors vanish, while the extra gap supplies a factor of $b$ in the depth pairing. For example, take $r_k=1-k^{-1/2}$ for $k\ge1$ and $r_0=0$. Bounded $k(1-r_k)$ requires a separate cutoff-scale integral. [Critical limit with a moving tail rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanApproachingTail.threeGapSplitting_approachingTail_critical_limit)
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
