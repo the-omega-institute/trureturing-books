@@ -320,6 +320,16 @@ Bredon 与 Wood（1969，`文献结果`）给出了 $\mathbb{RP}^3\cong L(2,1)$ 
 
 沿锥点绕行会改变八个有理地址坐标上的算子。考虑仅在四个顶点分歧的连通覆盖。在填回锥点的覆盖曲面上，保留所有锥点小回路都逐点固定的最大算子纤维。沿曲面上其他闭路输运，纤维中的算子仍可能发生变化。
 
+将地址写成 $(i,c)$，其中 $i$ 选择两个四面体之一，$c$ 是 $V=(\mathbb Z/2)^2$ 中的一个顶点标签。同时重标两份四面体的顶点，对矩阵作共轭就会一起置换行标和列标。
+
+::: {.theorem #thm-klein64-conjugate-translations title="与共轭子午圈可交换的条件" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.all_cones_iff"}
+有理地址矩阵与第一坐标平移子群的每一种重标共轭都可交换，当且仅当它与 $V$ 的每个平移都可交换。
+:::
+
+::: {.theorem #thm-klein64-commutant-coordinates title="三种地址交换代数的坐标" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.flat_coordinates"}
+分别对第一坐标平移、所有平移和所有顶点置换取交换代数，可通过读取代表矩阵元得到有理线性坐标。对每一对有序四面体 $i,j$，三者的顶点代表对依次为 $((0,s),(d,t))$，其中 $s,d,t\in\mathbb Z/2$；$(0,v)$，其中 $v\in V$；以及 $((0,0),(0,0))$ 或 $((0,0),(0,1))$。每种取值映射都是线性同构，分别给出 $32$、$16$、$8$ 个坐标。
+:::
+
 ::: {.theorem #thm-klein64-flat-curvature title="平坦地址纤维及其每层曲率代价" status="written-proof" proof="pf-klein64-flat-curvature" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Flat address fibers and curvature" request="https://github.com/the-omega-institute/trureturing-requests/issues/1550"}
 所有可能的纤维代数如下，矩阵系数域取 $\mathbb Q$。每行都有一个覆盖，同时达到该行的最小次数和最小的每层负角亏总量。
 
@@ -414,6 +424,22 @@ $$
 :::
 
 **延拓全部 64 个地址算子的几何代价。** 在[第 39.11 节的平坦地址代数](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)中，绕锥点一周在 $M_8(\mathbb Q)$ 上的作用为二阶。局部次数为 $e$ 的提升容许整个代数穿过中心延拓，当且仅当 $e$ 为偶数。其锥角为 $3\pi e$。取仅在四个顶点分歧的 $D$ 次覆盖，每个顶点上方的局部次数之和为 $D$。若处处容许全部地址算子延拓，每个顶点的提升数至多为 $D/2$。因此按覆盖层数平均的负曲率原子总质量至少为 $12\pi-2\pi(4D/2)/D=8\pi$。在四个顶点均为简单分歧的连通二重覆盖上达到等号。各个提升处的圆盘证明只需改取 $a=3e/2$。此时 $\epsilon^2\max(-K)$ 的最小极限系数为 $8.0567778524\ldots$，即 $\sinh u/u=3$ 的正根之平方；在该二重覆盖上可任意逼近。[平坦延拓与几何代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430837150)
+
+### 只保留实振幅或布居时，奇偶误判率怎样衰减？
+
+::: {.corollary #cor-klein64-phase-error-rates title="实振幅与角点相位分别未知时的奇偶误判率" status="written-proof" proof="pf-klein64-phase-error-rates" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Comparing phase resources for parity readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
+将同一个归一化四角输入重复制备 $m$ 份。奇、偶两类等先验，各类内部均匀抽取输运，记指定模型下单次判断的最小误判率为 $E_m$。只制备实纯态时，$\lim E_m^{1/m}=16/25$。要求读数在四个角点的相位分别任意改变时保持不变，则 $\lim E_m^{1/m}=13/14$，六份时最优成功率为 $149/288$。这些最优值允许在改变份数时重新选择制备态。
+:::
+
+::: {.proof #pf-klein64-phase-error-rates}
+对实输入，设三个非常值 Hadamard 振幅的绝对值依次为 $u\le v\le w$，取 $s=\min(v-u,w-v)$。固定每条配对线的两个换位，其最大重叠等于一减去另外两个振幅绝对值之差的平方，相应四循环的重叠也不超过该值。故全部奇置换的最大重叠为 $1-s^2$。这三个振幅的平方和至少为 $5s^2$，至多为一。取 Hadamard 坐标 $(0,0,1,2)/\sqrt5$ 即达到最大重叠 $4/5$。将每个偶置换与重叠最坏的奇平移配对，给出误判率下界。把测量投影到偶轨道的张成空间，随着份数增加，各条不同偶射线的 Gram 矩阵趋于恒等，由此得到相同的指数上界。将 $4/5$ 平方得到 $16/25$。
+
+各角相位可独立改变时，对称张量幂中每种占据数只张成一条权直线，因此四个角点的计数已包含判决所需的信息。把四个布居的平方根排序，其最小间距 $s$ 满足 $14s^2\le1$。交换最近的一对。两组分布的 Bhattacharyya 系数（对应概率乘积的平方根之和）为 $B=1-s^2$。当 $m$ 为偶数，两组的二元误判率至少为 $B^m/[2(m+1)]$。按对应概率乘积的平方根归一化后，被交换的两标号等概率。半份样本中这两个计数之差的分布对称，取值至多 $m+1$ 种，故两半相消的概率至少为 $1/(m+1)$。相消时两组似然相等。在所有输运间配对并取平均保留这一下界。奇数 $m$ 可用 $m+1$ 时的下界。反方向，取布居平方根 $(0,1,2,3)/\sqrt{14}$，与任何不同置换的系数都至多为 $13/14$。对其余 23 个似然比较取并集，得到 $23(13/14)^m$ 的误判率上界。[实振幅与相位不变模型的误判率证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433699246)
+
+六份时，计数组 $k$ 在奇、偶两类下的概率差含有行列式 $\det[p_j^{k_i}]$。只有 $(0,1,2,3)$ 的各个排序有贡献。对排好序的布居，最优成功率为 $1/2+30\prod_{i<j}(p_j-p_i)$。取最大值时最小布居必为零，因为减去正的最小值再归一化会增大每个间距。对其余三个根在总和固定下取对数导数，有 $\sum_{j\ne i}(p_i-p_j)^{-1}=6$。令 $P(t)=\prod_j(t-p_j)$，可得 $P''-12P'=-48P/t$。三个正布居是 $t^3-t^2+t/4-1/72$ 的根。该式的判别式为 $1/576$，根的乘积为 $1/72$，故四点 Vandermonde 乘积为 $1/1728$，代入即得 $149/288$。[六份输入的最优计数判决](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433711541)
+:::
+
+在复输入下，前导系数也取决于制备。记最优的最大奇重叠为 $D\simeq0.641348924$。固定达到该值的射线，只优化测量，得到 $E_m\sim2D^{2m}$。若按每个 $m$ 重新优化制备，则 $E_m\sim K D^{2m}$，其中 $K\simeq1.6582514$。它的精确表达式由六个达到上界的重叠函数的梯度给出。[前导系数与制备调整](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433618656)
 
 ### 带标号的四面体能以多高的概率读出奇置换？
 
@@ -587,6 +613,26 @@ $$
 
 若 $k=2f$，取两个不同构的 $f$ 维不可约二元 $C_p$ 模；这样的模有 $(p-1)/f\ge2$ 个。在它们的直和上取仿射作用，用循环指数写两个交叉帽为 $(0,1),(v,-1)$，其中 $v$ 在两个直和项上的分量都非零。两极小多项式互素，故 $v$ 的轨道张成整个直和。两个生成元的平方之积是非零二阶平移，两个交叉帽都是奇阶，另三条子午圈取单位元。这就达到下界。[群分类与取等覆盖](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433013111)
 :::
+
+::: {.theorem #thm-klein64-mersenne-permanent title="梅森奇因子的永久曲率阈值" status="written-proof" proof="pf-klein64-mersenne-permanent" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Earliest permanent curvature floor at a Mersenne odd part" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设 $p=2^f-1$ 为素数，$f\ge5$。对原 Klein 瓶上的正规覆盖，要求完整输运 $S_4$ 和局部惯性群 $V_4$。在次数 $2^kp$，每层最小负曲率质量从 $k=2f$ 起恒为 $5\pi$，且这是最早的永久阈值。例如 $p=31$ 时阈值为 $10$。若 $n$ 是 $p$ 的奇倍数，则 $k\ge 2f$ 时次数 $2^kn$ 也达到 $5\pi$。
+:::
+
+::: {.proof #pf-klein64-mersenne-permanent}
+要在每一档构造一组甲板变换，使唯一非平凡的周边元恰为二阶。取交叉帽生成元 $x,y$，令 $w=x^2y^2$。在 $\Delta=\langle x,y\mid x^p=y^p=w^2=1\rangle$ 中，平方在各个 $p$ 阶循环群内可逆，故这是 $(p,p,2)$ 三角群。将 $x,y$ 送到 $C_p$ 中的 $1,-1$。核 $K$ 对应的球面有 $p$ 个二阶锥点，锥生成元的乘积为一。模二 Frattini 商 $K/(K^2[K,K])$ 因而是维数 $p-1$ 的增广模，$C_p$ 循环置换所有锥点。由于 $2$ 模 $p$ 的阶为 $f$，每个非平凡单模各出现一次，维数都为 $f$。令 $F=\mathbb F_{2^f}$，取 $p$ 阶元 $\alpha$。以乘法 $\alpha,\alpha^{-1}$ 给出的单模 $U,U^*$ 不同构，因为 $f$ 为奇数。
+
+先构造一串二群 $A_i$。在 $K$ 的 pro-$2$ 完备化中取一个词，使其 Frattini 像恰在 $U,U^*$ 两个分量上非零。两个极小多项式互素，所以该向量的循环轨道张成 $U\oplus U^*$。商去该词的 $p$ 个旋转像的闭正规闭包，所得 $A$ 的生成秩为 $d=p-1-2f$。球面表示消去最后一个锥生成元后只需 $p$ 个平方关系，加上这批词至多有 $2p$ 个关系。对 $f\ge5$ 有 $p\ge4f+3$，故 $d^2\ge(p+1)^2/4>8p$。Golod–Shafarevich 不等式给出 $A$ 无限。其下指数二中心列给出共尾的有限商，在每步有限半直积中取主列细分。每个二群主因子都是初等阿贝尔群。正规二群在其上的不动点非零，且不动子空间在整个半直积下不变，故作用经过 $C_p$。于是 $u_i=\log_2|A_i|$ 从零无界上升，每步增加 $1$ 或 $f$。所有 $A_i$ 的 Frattini 商都是 $A$ 的 Frattini 商的商模，它们的单因子均在 $U,U^*$ 以外。[Ershov 的 Golod–Shafarevich 不等式，定理 3.4(a)](https://arxiv.org/pdf/1206.0490#page=13)
+
+再构造连续 $f$ 档的二群 $B_j$。给 $F^3$ 赋予 Heisenberg 乘法
+$$
+(a,b,c)(A,B,C)=(a+A,b+B,c+C+aB).
+$$
+换位子张成整个中心 $(0,0,F)$，Frattini 商为前两个坐标。令 $t$ 在三坐标上分别乘 $\alpha,\alpha^{-1},1$。在半直积中取 $x=t,\ y=(1,1,c)t^{-1}$。其 $p$ 次幂 $y^p$ 在中心，调节 $c$ 可令 $y^p=1$，因为 $p$ 为奇数。$yx$ 的循环轨道张成整个 Frattini 商，故这两个元素生成半直积。$w$ 的前两个坐标为 $\alpha^2+\alpha,\alpha^{-2}+\alpha^{-1}$，所以 $w^2$ 的中心坐标为非零元 $\alpha+\alpha^{-1}$。在中心商去一个包含此元的子空间，可让余下中心的维数取遍 $j=0,\ldots,f-1$。$w$ 在所得商中恰为二阶，二群核 $B_j$ 的阶为 $2^{2f+j}$，其 Frattini 商为 $U\oplus U^*$。
+
+用同一对 $x,y$ 将 $K$ 映入 $A_i\times B_j$。其像满射到两个因子，且在共同的 $x$ 作用下不变。若像为真子群，Goursat 引理给出两个有限二群的非平凡公共商，商同构与 $x$ 可交换。这个公共商有非零 Frattini 商，须同时为两边 Frattini 商的商模，而两边无共同单因子。故核的像是整个直积。得到的甲板群阶为 $2^{u_i+2f+j}p$，$w$ 恰为二阶，两个交叉帽均为奇数阶。由本节的单分歧点判据，此群实现 $5\pi$。各区间 $[2f+u_i,3f-1+u_i]$ 的起点之差至多为 $f$，覆盖所有 $k\ge2f$。前一推论在 $k=2f-1$ 给出严格大于 $5\pi$ 的值，故阈值精确。对 $p\mid n$，将生成元与 $C_n$ 中的 $1,-1$ 配对，提升后的 $y^p$ 生成 $C_n\to C_p$ 的核，周边仍为二阶。[构造与阈值证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433808504) · [奇倍数提升](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432463831)
+:::
+
+对于一般奇素数 $p$，令 $f=\operatorname{ord}_p(2)$。当 $p-1-2f>\sqrt{8p}$ 时，同一方法给出充分界 $k\ge2f$，适用于 $p$ 的所有奇倍数。[一般素数的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433844461)
 
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
 

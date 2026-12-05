@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4617c5fdae542d7956a170e3614374561eac0cec",
-  "pinned_at": "2026-12-05T06:21:40Z",
+  "commit": "d88b530b95e8551898fe614562c01b31faf13202",
+  "pinned_at": "2026-12-05T06:52:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2605,6 +2605,19 @@
       "statement_id": "sha256:5e4923dd1247f9b3cc9adfe3f884f74b72a58e0f6a7b70d348dabba7f743cfdf",
       "line": 117,
       "signature": "theorem singular_first_depth_iff {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) : let D (t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting.twoGapSplitting_critical_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanTwoGapSplitting.twoGapSplitting_critical_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:3f885a4518123890191030ad4619e7d87683aa5273dd74f908f85aab8b87f1a0",
+      "line": 317,
+      "signature": "theorem twoGapSplitting_critical_limit (m : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) : let C",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -16489,6 +16502,32 @@
       "statement_id": "sha256:98f65a8f0e5e7a63a9a87a7589643f1561020e90de23facc3b3a5f54aa06c34c",
       "line": 288,
       "signature": "theorem phaseSq_integerBoundary (n : ℕ) : let h : ℚ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.all_cones_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCommutants.all_cones_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:846b8c5c2764aaae3f3c358b45e88b196f7fc044ec2911a514bff09c6f8d53ef",
+      "line": 120,
+      "signature": "theorem all_cones_iff (A : Operator) : (∀ p : Equiv.Perm Corner, A ∈ fixedAlgebra (markedCone p)) ↔ A ∈ fixedAlgebra normalMove",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.flat_coordinates": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCommutants.flat_coordinates",
+      "kind": "theorem",
+      "statement_id": "sha256:846b8c5c2764aaae3f3c358b45e88b196f7fc044ec2911a514bff09c6f8d53ef",
+      "line": 135,
+      "signature": "theorem flat_coordinates : (∃ e : fixedAlgebra coneMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × (Fin 2 × Fin 2 × Fin 2)) → ℚ), ∀ A i j s t d, e A (i,j,s,t,d) = A.val (i,(0,s)) (j,(d,t))) ∧ (∃ e : fixedAlgebra normalMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Corner) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,0) (j,d)) ∧ (∃ e : fixedAlgebra (id : Equiv.Perm Corner → _) ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Bool) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,(0,0)) (j,if d then (0,0) else (0,1)))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

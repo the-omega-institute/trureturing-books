@@ -86,6 +86,24 @@ $$
 
 Thus $g<f<0$. Even a joint measurement on two bits sharing the draw has success below $0.507$. Measuring $X$ on each of three bits and guessing the negative of their product attains the three-copy optimum above $0.523$. The rational endpoint can be set directly. [Full-spectrum certificate at the fixed setting](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
 
+<a id="ou-klein64-dyadic-route-sign"></a>
+
+**Can real-valued measurements distinguish the two routes at every hidden phase?** `MODEL` In the preceding Klein64 reference-bit experiment, fix the route sign $s\in\{-1,1\}$ and the phase $\theta=\gamma t$ shared within one preparation. We now allow a positive integer gain $k$ to multiply the phase. Reading Pauli $X$ gives $\pm1$ with conditional mean $s\cos(k\theta)$. This gain is part of the measurement model. We first compare the exact conditional means and then give a decision using at most three bits per trial.
+
+::: {.proposition #prop-ou-dyadic-route-sign title="Separation of route signs by real cosine readings" status="written-proof" proof="pf-ou-dyadic-route-sign" source="Issue #6142, comment 7433492871" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1572"}
+Let $K$ be a nonempty finite set of positive integer gains, and let $v_2(k)$ count the factors of two in $k$. The mean vectors $(\cos(k\theta))_{k\in K}$ and their negatives form two sets as $\theta$ varies. The sets intersect exactly when $K$ has at most two distinct values of $v_2(k)$. For $K=\{1,2,4\}$ their distance in the maximum norm is the unique root $r\in[0,1/2]$ of $-4r^4+4r^3+9r^2+r-2=0$.
+:::
+
+::: {.proof #pf-ou-dyadic-route-sign}
+Suppose the positive sign at phase $\theta$ gives the same readings as the negative sign at $\phi$. By the cosine sum formula, for each $k$ at least one of $k(\theta+\phi)$ and $k(\theta-\phi)$ is an odd multiple of $\pi$. Gains using the same bracket have ratios of odd integers, hence the same $v_2$. Conversely, for two valuations $a,b$ take $\theta+\phi=\pi/2^a$ and $\theta-\phi=\pi/2^b$. If only one occurs, use $b=a$.
+
+Put $T(x)=2x^2-1$ and $V(x)=(x,T(x),T(T(x)))$. The distance is the minimum of $\|V(x)+V(y)\|_\infty$ over $[-1,1]^2$. Write $u=x+y$, $v=T(x)+T(y)$. The third coordinate expands to $-2+v^2+8u^2+4vu^2-4u^4$. If all three coordinates have absolute value at most $d\le1/2$, the third is at most $-2+9d^2+4d^3-4d^4$, since $z(2+d-z)$ increases on $0\le z\le d^2$. This upper bound must be at least $-d$. The resulting quartic increases strictly on $[0,1/2]$ and has opposite signs at the endpoints, so $d\ge r$. The pair $x,y=(r\pm\sqrt{2+r-r^2})/2$ lies in $[-1,1]$ and gives the three coordinates $(r,r,-r)$, attaining the bound.
+:::
+
+`ARGUED` Numerically $0.40070306<r<0.40070307$. Choosing the nearer sign curve always succeeds when the absolute error in each mean is strictly below $r/2$. At equality, the midpoint of a closest pair gives an ambiguous reading. For fixed $t\ne0$, the book's frozen classical RH input and Landau's formula bound the phase sum over positive zeros by $O(H)$ at each nonzero integer multiple of $t$. The zero count up to height $H$ grows as $\Theta(H\log H)$. Weyl's criterion gives density on the circle. Thus $r$ is also the infimum distance when each sign's unknown phase ranges over actual zero ordinates. [@thm-ou-ch03-imported-rh]
+
+`ARGUED` There is also a direct way to eliminate the phase. Write the three conditional means as $A=sx$, $B=sT(x)$ and $C=sT(T(x))$. Applying the doubling formula twice gives $4A^2B-2B-C=s$. With probability $4/7$, read three conditionally independent bits at gains $(1,1,2)$ sharing the same phase, and output their product. With probabilities $2/7$ and $1/7$, respectively, read one bit at gain 2 or 4 and reverse its sign. Choose the operation before observing the phase. For each $s,\theta$ the expected output is $s/7$, giving success probability $4/7$. A fresh zero may be drawn between trials. [Criterion and derivation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433492871)
+
 <a id="mirror-quarter-bridge-mixture-two-times"></a>
 
 **How can terminal-component returns estimate the fractions of all three preparations?** `MODEL` In each trial choose one of the [three preparations](#mirror-quarter-native-zero-clock-three-returns) with fixed probabilities $(w_0,w_1,w_2)$. In order these are terminal observation with a retained ordinate, midpoint projection with retention, and midpoint projection with a redraw. Use the same fractions at both durations and the preceding conditional calibrations for spectral draws and projections. For half-duration $t_q=\log(q)/3$ put $f=F(\log q),g=F(\log(q^2))$. The three pure terminal return rates are
@@ -126,6 +144,131 @@ To see sharpness, split the nontrivial $(4m+1)$-st roots of unity into two group
 :::
 
 `ARGUED` If $|u|\ge v_0>0$, the sign is uniformly recoverable precisely for $\epsilon<v_0/(4m)$, with $v_0\le1$. At equality the midpoint construction applies with $h=v_0$. In the book's classical RH setting at fixed $t\ne0$, Landau's formula bounds each fixed nonconstant Fourier sum over the positive zero ordinates through height $H$ by $O_{k,t}(H)$. The zero count grows as $\Theta(H\log H)$, so Weyl's criterion gives dense phases $\gamma t$ modulo $2\pi$. A source free to choose its atoms and weights from these phases can approximate the extremizers. The prescribed infinite [zero-spectrum Gram matrix](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram) requires separate rank or tail control. The observable here measures transport relative to the reference. Comparing the routes' proper times requires an independent clock reading. [@thm-ou-ch03-imported-rh]
+
+**Does the full zero clock preserve the sign of relative transport?** `MODEL`
+Use the [Klein64 reference bit with a shared phase](#thm-ou-klein64-shared-phase-recovery).
+Let $u\in[-1,1]$ be the mean of the route sign $s=\pm1$, the signed visibility of
+the relative transport. Draw the signed zero ordinate $\gamma$ independently of $s$,
+assigning mass $1/((1+\gamma^2)Z)$ to each occurrence, with multiplicity.
+On the critical line, pair conjugate factors in the product for $\xi(1/2+z)$.
+The logarithmic derivative at $z=1$ gives
+
+$$
+Z=\sum_{\gamma}\frac{1}{1+\gamma^2}=\frac{\xi'(3/2)}{\xi(3/2)}.
+$$
+
+At probe time $t$, gain $k$ sets the phase to $kt\gamma$. Write
+$F_k(t)=\mathbb E\cos(kt\gamma)$. The reference-bit Pauli $X$ mean conditional
+on $s,\gamma$ is $s\cos(kt\gamma)$, so the average is $y_k=uF_k(t)$.
+[The book's classical RH input][ou-full-clock-rh]
+
+::: {.proposition #prop-ou-full-clock-transport-sign title="Transport sign and calibration on the full zero clock" status="written-proof" proof="pf-ou-full-clock-transport-sign" source="Issue #6142, comments 7434023840 and 7434047808" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1575"}
+Let $F_k$ be the real cosine moments of a symmetric phase probability law,
+with $F_0=1$. For even $K>0$, set $n=K+1=2q-1$. The normalized Toeplitz Gram
+matrix on indices $0,\ldots,K$ has entries $G_{ab}=F_{|a-b|}$.
+Let $B=u(G-I)$, with zero diagonal and readings $y_{|a-b|}$ off the diagonal.
+If $\widehat u$ is the negative of the median eigenvalue of $B$, then
+
+$$
+\widehat u=u(1-\lambda_q(G)),
+$$
+
+where $\lambda_q$ is counted from the largest eigenvalue. If retaining $j$
+conjugate phase pairs (cosine atoms) leaves mass $\delta$ and $q>2j$, then
+
+$$
+0\le\lambda_q(G)\le\frac{n\delta}{q-2j}.
+$$
+
+For calibration, allow any integer $K\ge1$. If a phase atom has mass at least
+$p\in(0,1]$, then $c=\max_{1\le k\le K}|F_k|$ satisfies the sharp bound
+
+$$
+c\ge\max\!\left(0,\frac{(K+1)p-1}{K}\right).
+$$
+
+If the vector $(F_k)_{k=1}^K$ is known and $c>0$, and each reading has additive
+error of magnitude at most $\varepsilon\ge0$, the minimax absolute error for
+estimating $u\in[-1,1]$ is $\min(1,\varepsilon/c)$.
+:::
+
+::: {.proof #pf-ou-full-clock-transport-sign}
+Subtracting $I$ shifts every eigenvalue of $G$. Multiplication by $u<0$
+reverses their order and leaves the middle index $q$ in place. Thus
+$\widehat u/u=1-\lambda_q(G)$ for either nonzero sign, and the estimate is zero
+when $u=0$.
+
+The conjugate pair at phase $\theta$ contributes
+$\cos((a-b)\theta)=\cos(a\theta)\cos(b\theta)+\sin(a\theta)\sin(b\theta)$.
+This is a sum of two outer products, so it is positive semidefinite and its
+rank is at most two. The retained part has rank at most $2j$. The omitted
+matrix $T$ is positive semidefinite and has $\delta$ on its diagonal, hence
+trace $n\delta$. Rank interlacing gives $\lambda_q(G)\le\lambda_{q-2j}(T)$.
+The latter is bounded by the average of the largest $q-2j$ tail eigenvalues,
+which is at most $n\delta/(q-2j)$. For any countable purely atomic ordinate
+law, fix $j$ and let even $K$ tend to infinity. The bound tends to $2\delta$.
+Then increase $j$ to make $\delta$ arbitrarily small, giving convergence
+uniformly in time. [Full-spectrum reversal and tail bound][ou-full-clock-tail]
+
+Put $n=K+1$ and center the nonnegative Fejér kernel
+$L_n(x)=|\sum_{a=0}^{n-1}e^{iax}|^2/n$ at the atom. Its integral is at least
+$np$ since $L_n(0)=n$. Symmetry makes the Fourier coefficients real.
+Expanding the kernel and applying the triangle inequality bounds its integral
+above by $1+2c\sum_{k=1}^{K}(1-k/n)=1+Kc$. If $p\ge1/n$, put mass $p$ at
+root $1$ and divide the remaining mass equally among the other $n$th roots
+of unity. Each of the first $K$ coefficients is $(np-1)/K$. If $p\le1/n$,
+use the uniform law on all $n$ roots, which makes those coefficients zero.
+Both laws are symmetric under conjugation.
+
+Take a coordinate with $|F_k|=c$. Divide its measured mean by $F_k$ and clip
+to $[-1,1]$ for error at most $\varepsilon/c$. Estimating zero gives error
+at most $1$. Conversely, both $u=\pm m$ with $m=\min(1,\varepsilon/c)$
+admit the same all-zero data. Any estimate must err by at least $m$ for one
+of those values. [Fejér bound and calibration error][ou-clock-calibration]
+:::
+
+`CERT` At $K=4$ and $t=1/8$, the full median $\lambda_3(G)>1.15495$, so the
+exact median estimate reverses the sign of every nonzero $u$. The certificate
+takes the first 10142 positive ordinates and their conjugates, keeping the
+full denominator $Z$. Its first five moments lie within $10^{-5}$ of
+$(99422,-19445,-10809,8489,13036)/10^5$. The corresponding integer Toeplitz
+matrix shifted by $-115500 I$ has leading principal minor signs
+$(+,-,-,+,+,+)$, including the empty minor. Two sign changes give two negative
+eigenvalues, placing the rescaled approximate median above $1.155$. Each
+absolute row error sum is less than $5\cdot10^{-5}$, which bounds the eigenvalue
+error. Adding the omitted positive semidefinite terms can only raise the median.
+[Full-spectrum reversal certificate][ou-full-clock-tail]
+
+`CERT` At $t=4/25$ the same retained part has median below $0.85005$. Adding
+the trace of the omitted matrix still gives less than $0.88$, bounding the
+full median from above. Split $[1/8,4/25]$ into 32 intervals and enclose the
+retained first cosine moment on each. Adding the omitted mass gives an upper
+bound below $-0.13$ on every interval. The finite total mass gives uniform
+convergence of the cosine sums, so the median is continuous in $t$. At some
+interior time, therefore, $\lambda_3(G)=1$ and the median estimate is zero for
+every $u$, while the first gain still has $F_1<-0.13$.
+[Numerical certificate for the vanishing median][ou-clock-blind]
+
+`CERT` The tail bound gives two sufficient gain counts that hold at every
+time. With $K=198$ and $j=15$, the median satisfies $\lambda_q(G)<0.998226$,
+preserving the noiseless sign. With $K=40{,}568$ and $j=4{,}307$,
+$\lambda_q(G)<0.038174$, giving relative bias below $0.038174$ for nonzero
+visibility. [Full-spectrum tail certificate][ou-full-clock-tail]
+
+Known $F_k(t)$ allow the sign and magnitude of visibility to be recovered by
+calibrated division. For example, a reference preparation with known $u=1$
+at the same $t$ calibrates the coefficients. The first positive ordinate
+alone has probability mass greater than $0.10794876$. Coincident phases can
+only increase its atom's mass. The Fejér bound then gives at least one of
+the first nine gains with $|F_k(t)|>0.00883196$ at every time. The bit readings
+estimate the signed visibility of relative transport. Comparing the proper
+times of the two routes requires a clock comparison.
+[First-ordinate mass and nine-gain calibration][ou-clock-calibration]
+
+[ou-full-clock-rh]: ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh
+[ou-full-clock-tail]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434023840
+[ou-clock-calibration]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434047808
+[ou-clock-blind]: https://github.com/the-omega-institute/trureturing-requests/issues/1575#issuecomment-7434113379
 
 <a id="mirror-native-bridge-signed-revival"></a>
 

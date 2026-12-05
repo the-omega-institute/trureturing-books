@@ -86,6 +86,24 @@ $$
 
 于是 $g<f<0$。在这批共用纵标的参考制备中，即使允许对两份作联合测量，成功率也低于 $0.507$。三份只需分别测 $X$，对乘积取反，便以高于 $0.523$ 的成功率达到该三份制备的最优值。这里直接把时长定在区间的有理端点即可。[固定时长的全谱证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433140470)
 
+<a id="ou-klein64-dyadic-route-sign"></a>
+
+**只读实部时，怎样对每个未知相位都辨认出路径符号？** `MODEL` 在前面的 Klein64 参考比特实验中，给定路径符号 $s\in\{-1,1\}$ 和本次共用的相位 $\theta=\gamma t$。现在允许把相位乘以选定的正整数 $k$。读取泡利 $X$ 得到 $\pm1$，其条件均值为 $s\cos(k\theta)$。这一增益是测量模型的设定。我们先比较同一制备下各增益的精确均值，再给出每次至多读三个比特的判别方法。
+
+::: {.proposition #prop-ou-dyadic-route-sign title="实余弦读数的路径符号分离" status="written-proof" proof="pf-ou-dyadic-route-sign" source="Issue #6142, comment 7433492871" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1572"}
+取非空有限正整数增益集 $K$，记 $v_2(k)$ 为 $k$ 含有的因子 $2$ 的个数。令 $M=\{(\cos(k\theta))_{k\in K}:\theta\in\mathbb R\}$。两种符号的均值集合 $M$ 和 $-M$相交，当且仅当 $K$ 中出现至多两个不同的 $v_2(k)$。对 $K=\{1,2,4\}$，两集合在最大范数下的距离为 $r$，其中 $r$ 是 $[0,1/2]$ 内方程 $-4r^4+4r^3+9r^2+r-2=0$ 的唯一根。
+:::
+
+::: {.proof #pf-ou-dyadic-route-sign}
+若正号在相位 $\theta$ 的读数等于负号在 $\phi$ 的读数，余弦和公式说明，每个 $k$ 至少使 $k(\theta+\phi)$、$k(\theta-\phi)$ 之一为 $\pi$ 的奇数倍。乘同一个括号得到奇数倍的增益，两两之比是奇数之比，故其 $v_2$ 相等。反过来，若仅有两个指数 $a,b$，取 $\theta+\phi=\pi/2^a$、$\theta-\phi=\pi/2^b$ 即可。只有一个指数时令 $b=a$。
+
+写 $T(x)=2x^2-1$、$V(x)=(x,T(x),T(T(x)))$。所求距离是 $\|V(x)+V(y)\|_\infty$ 在 $[-1,1]^2$ 上的最小值。令 $u=x+y$、$v=T(x)+T(y)$。第三个坐标展开为 $-2+v^2+8u^2+4vu^2-4u^4$。若三坐标的绝对值均不超过 $d\le1/2$，则第三个坐标至多为 $-2+9d^2+4d^3-4d^4$，因为 $z(2+d-z)$ 在 $0\le z\le d^2$ 上递增。该上界必须至少为 $-d$。所得四次多项式在 $[0,1/2]$ 上严格递增，两端异号，故 $d\ge r$。取 $x,y=(r\pm\sqrt{2+r-r^2})/2$，二者在 $[-1,1]$ 内，三坐标恰为 $(r,r,-r)$，达到下界。
+:::
+
+`ARGUED` 数值上 $0.40070306<r<0.40070307$。若每个均值的绝对测量误差都小于 $r/2$，选择最近的符号曲线总能给出正确答案。最近点之间的中点说明，误差等于 $r/2$ 时可能无法判别。将本书引用的经典 RH 冻结声明和兰道公式用于固定 $t\ne0$，每个非零整数频率在正零点上的相位和为 $O(H)$，而高度 $H$ 以下的零点计数为 $\Theta(H\log H)$。由魏尔判据，正零点的相位在圆周上稠密。因此，即使两种符号各自的未知相位都限于实际零点，均值集合间距离的下确界仍为 $r$。[@thm-ou-ch03-imported-rh]
+
+`ARGUED` 还能直接消去隐藏相位。记三个条件均值为 $A=sx$、$B=sT(x)$、$C=sT(T(x))$，两次使用倍角公式给出 $4A^2B-2B-C=s$。以 $4/7$ 的概率在增益 $(1,1,2)$ 上分别读三个条件独立、共用相位的比特，输出读数乘积。以 $2/7$ 或 $1/7$ 的概率分别选增益 $2$ 或 $4$，读一个比特并将符号反转。每次在观察相位前随机选定操作，因而对每个 $s,\theta$，输出的条件期望都是 $s/7$，答对概率都是 $4/7$。各次实验之间可以重抽零点。[判据与推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7433492871)
+
 <a id="mirror-quarter-bridge-mixture-two-times"></a>
 
 **只看末端分支，怎样估计三种制备各占多少？** `MODEL` 每次试验先用固定概率 $(w_0,w_1,w_2)$ 选择[三种制备](#mirror-quarter-native-zero-clock-three-returns)之一，依次为只测终点且保持纵标、中点投影且保持纵标、中点投影且重抽纵标。两种时长使用同一组概率，给定机制后的谱抽样及投影均沿用前节的标定。对半段时长 $t_q=\log(q)/3$，写 $f=F(\log q),g=F(\log(q^2))$，则三个纯制备的末端返回率分别为
@@ -126,6 +144,120 @@ $$
 :::
 
 `ARGUED` 若已知 $|u|\ge v_0>0$ 且 $v_0\le1$，保证辨清符号的精确条件为 $\epsilon<v_0/(4m)$。取等号时，令 $h=v_0$ 即得上述中点歧义。在本书引入的经典 RH 下，固定 $t\ne0$，由兰道公式，到高度 $H$ 为止，正零点纵坐标的每个固定非零谐波之和为 $O_{k,t}(H)$。零点数的量级为 $\Theta(H\log H)$，因此韦尔判据给出相位 $\gamma t$ 模 $2\pi$ 的稠密性。若实验允许从这些相位中选取原子并指定权重，即可任意逼近上述极端配置。对权重已定的无穷[零点谱格拉姆矩阵](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram)，还须控制秩或谱尾。此处测得输运相对于参考位的符号。要比较两条路径的固有时，还需独立的时钟读数。 [@thm-ou-ch03-imported-rh]
+
+**完整零点钟能保住相对传播的符号吗？** `MODEL` 沿用
+[共用相位的 Klein64 参考比特](#thm-ou-klein64-shared-phase-recovery)。
+令路径符号 $s=\pm1$ 的均值 $u\in[-1,1]$ 表示两种相对传播的有符号可见度。
+独立于 $s$ 抽取带符号的零点纵标 $\gamma$，按重数给每次出现分配质量
+$1/((1+\gamma^2)Z)$。在临界线上，按共轭对写出 $\xi(1/2+z)$ 的乘积，
+在 $z=1$ 取对数导数，得到
+
+$$
+Z=\sum_{\gamma}\frac{1}{1+\gamma^2}=\frac{\xi'(3/2)}{\xi(3/2)}.
+$$
+
+在探测时长 $t$，增益 $k$ 将相位乘为 $kt\gamma$。令
+$F_k(t)=\mathbb E\cos(kt\gamma)$，则参考比特的 Pauli $X$ 条件均值是
+$s\cos(kt\gamma)$，平均读数是 $y_k=uF_k(t)$。[本书采用的经典 RH 结论][ou-full-clock-rh]
+
+::: {.proposition #prop-ou-full-clock-transport-sign title="全谱零点钟的符号与标定" status="written-proof" proof="pf-ou-full-clock-transport-sign" source="Issue #6142, comments 7434023840 and 7434047808" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1575"}
+对任意对称相位概率律，令 $F_k$ 为其实余弦矩，$F_0=1$。
+正偶数 $K$ 给出 $n=K+1=2q-1$。在指标 $0,\ldots,K$ 上，
+归一化 Toeplitz Gram 矩阵为 $G_{ab}=F_{|a-b|}$。
+令 $B=u(G-I)$，即对角线为零、其余项为读数 $y_{|a-b|}$。
+若 $\widehat u$ 是 $B$ 的中位特征值取负，则
+
+$$
+\widehat u=u(1-\lambda_q(G)),
+$$
+
+其中 $\lambda_q$ 从大到小计数。若保留 $j$ 个共轭相位对（余弦原子），
+遗漏质量为 $\delta$，则当 $q>2j$ 时，
+
+$$
+0\le\lambda_q(G)\le\frac{n\delta}{q-2j}.
+$$
+
+标定时可用任意整数 $K\ge1$。若某个相位原子质量至少为 $p\in(0,1]$，
+则 $c=\max_{1\le k\le K}|F_k|$ 满足尖锐下界
+
+$$
+c\ge\max\!\left(0,\frac{(K+1)p-1}{K}\right).
+$$
+
+若向量 $(F_k)_{k=1}^K$ 已知且 $c>0$，每项读数的加性误差绝对值
+至多为 $\varepsilon\ge0$，则估计 $u\in[-1,1]$ 的最坏情形绝对误差
+最小为 $\min(1,\varepsilon/c)$。
+:::
+
+::: {.proof #pf-ou-full-clock-transport-sign}
+减去 $I$ 将 $G$ 的特征值整体平移。$u<0$ 时，乘以 $u$ 反转排序，
+而 $q$ 位于奇数列的中央。故两种非零符号都满足
+$\widehat u/u=1-\lambda_q(G)$，$u=0$ 时估计也为零。
+
+相位 $\theta$ 的一对共轭点贡献
+$\cos((a-b)\theta)=\cos(a\theta)\cos(b\theta)+\sin(a\theta)\sin(b\theta)$。
+这是两个外积之和，因而半正定，秩至多为二。保留部分的秩至多为 $2j$。
+遗漏矩阵 $T$ 半正定，且对角元都是 $\delta$，故迹为 $n\delta$。
+秩扰动的特征值交错给出 $\lambda_q(G)\le\lambda_{q-2j}(T)$。
+后者至多是最大的 $q-2j$ 个特征值的均值，故至多为 $n\delta/(q-2j)$。
+对任意可数纯原子纵标律，固定 $j$，令偶数 $K$ 趋于无穷，右端趋于
+$2\delta$。再增大 $j$ 使 $\delta$ 趋于零，便得到与时长无关的一致收敛。
+[全谱反转与尾界][ou-full-clock-tail]
+
+令 $n=K+1$，把非负 Fejér 核
+$L_n(x)=|\sum_{a=0}^{n-1}e^{iax}|^2/n$ 的中心移到该原子。
+由于 $L_n(0)=n$，其积分至少为 $np$。对称性使傅里叶系数为实数。
+展开核，用三角不等式将积分上界写为
+$1+2c\sum_{k=1}^{K}(1-k/n)=1+Kc$，即得下界。
+若 $p\ge1/n$，在单位根 $1$ 处放质量 $p$，在其余 $n$ 次单位根上
+均分剩余质量，每项前 $K$ 阶系数均为 $(np-1)/K$。
+若 $p\le1/n$，用全部 $n$ 次单位根上的均匀律，前 $K$ 阶系数全为零。
+两种分布都关于共轭对称。
+
+取 $|F_k|=c$ 的坐标，用读数除以 $F_k$ 后截到 $[-1,1]$，误差至多为
+$\varepsilon/c$。恒估为零给出误差上界 $1$。反过来，令
+$m=\min(1,\varepsilon/c)$，则 $u=\pm m$ 都允许观测向量为零。
+任何估计在这两个值中至少对一个误差不小于 $m$。
+[Fejér 下界与标定误差][ou-clock-calibration]
+:::
+
+`CERT` 取 $K=4$、$t=1/8$，全谱中位值 $\lambda_3(G)>1.15495$，
+所以对任意非零 $u$，无误差的中位估计都会反转其符号。
+证书用前 10142 个正纵标及其共轭，保留全谱的归一化分母 $Z$。
+保留矩阵的前五个矩分别距
+$(99422,-19445,-10809,8489,13036)/10^5$ 不到 $10^{-5}$。
+相应整数 Toeplitz 矩阵减去 $115500 I$ 后，顺序主子式的符号为
+$(+,-,-,+,+,+)$，其中含空子式。两次变号给出两个负特征值，
+所以近似矩阵缩放后的中位值大于 $1.155$。
+每行的绝对误差和小于 $5\cdot10^{-5}$，也界定了特征值的扰动。
+补回遗漏的半正定项只会抬高中位值。[全谱反转证书][ou-full-clock-tail]
+
+`CERT` 在 $t=4/25$，同一保留矩阵的中位值低于 $0.85005$，
+加上遗漏矩阵的迹仍小于 $0.88$，故全谱中位值也低于 $0.88$。
+将 $[1/8,4/25]$ 分成 32 个子区间，对各段的首阶保留余弦和作区间包围，
+再加遗漏质量，所得上界均低于 $-0.13$。由于总质量有限，各矩的余弦级数
+一致收敛，故中位值随 $t$ 连续。区间内部必有一点使 $\lambda_3(G)=1$，
+此时所有 $u$ 的中位读数都为零，首阶增益仍满足 $F_1<-0.13$。
+[中位读数消失的数值证书][ou-clock-blind]
+
+`CERT` 余项界给出两组对所有时长都成立的充分增益数。
+$K=198$、$j=15$ 时，$\lambda_q(G)<0.998226$，足以在无误差时保住符号。
+$K=40{,}568$、$j=4{,}307$ 时，$\lambda_q(G)<0.038174$，
+也就是非零可见度的相对偏差小于 $0.038174$。[全谱尾质量证书][ou-full-clock-tail]
+
+已知 $F_k(t)$ 时，可以直接用标定系数的符号和大小恢复可见度。
+例如，在同一 $t$ 用已知 $u=1$ 的参考制备，就能分别标定这些系数。
+首个正纵标单独占有的概率质量大于 $0.10794876$。
+映到相位后，重合只会增加该原子的质量。由 Fejér 界，
+在任意时长，前九个增益至少有一个满足 $|F_k(t)|>0.00883196$。
+相对传播的有符号可见度由这些比特读数估计。比较两条路径的固有时
+需要另行比较时钟。[首纵标质量与九项标定界][ou-clock-calibration]
+
+[ou-full-clock-rh]: ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh
+[ou-full-clock-tail]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434023840
+[ou-clock-calibration]: https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434047808
+[ou-clock-blind]: https://github.com/the-omega-institute/trureturing-requests/issues/1575#issuecomment-7434113379
 
 <a id="mirror-native-bridge-signed-revival"></a>
 
