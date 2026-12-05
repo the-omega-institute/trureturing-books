@@ -288,6 +288,34 @@ $$
 
 ## 允许任意旋转不变探测器时，误报能降到多少？
 
+::: {.theorem #thm-klein64-tagged-zero-optimum title="共享制备标签时的精确零误报读出" status="written-proof" proof="pf-klein64-tagged-zero-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Exact zero-error readout with a shared preparation label" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+七份相同信号编码一个立方体顶点。八比特二分可分参考态与信号经历同一个未知旋转。接收方可弃权，也可知道与顶点独立的离散制备标签。在零误报条件下，最差顶点的正确报告率最高为 $5/369$。达到此值时，共享标签的 Shannon 熵至少为两比特。两个均匀随机比特足以达到此值。
+:::
+
+::: {.proof #pf-klein64-tagged-zero-optimum}
+一个分支由某一分割上的纯乘积态及旋转不变读出器组成。混合后最差顶点的正确率至多为各分支均匀顶点平均值的最大值。反过来，均匀抽取立方体旋转作用于分支并将旋转记入共享标签，可使各顶点的正确率都等于原分支的平均值。记 $g=280/369$，顶点 $i$ 的正确率写为 $g\lambda_i$。若只有一个报告有正概率，互易行界给出 $\lambda_i\le[\sqrt{(7/2)(1-t)}+\sqrt{(9/2)t}]^{-2}$，其中 $21/82\le t\le285/328$。分母平方大于 $7$，因为 $70t-64t^2-49/4$ 是凹二次式，在两个端点均为正。此分支的平均值严格小于 $g/56$。若至少两个报告有正概率，参考态的自旋四多项式必为立方体八次式，其八个互异线性因子分属于两个局部最高自旋多项式。[互易行与分割归约](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435090623)
+
+令 $k=|A|\le l=|B|$，$d(S)$ 为集合 $S$ 的单位顶点自旋态之积经对称化后的范数平方。记 $T^2=d(A)d(B)/(41/2835)$，$H=9/2+l/(2k)$。选取全局自旋四以及由两个局部最高自旋耦合得到的自旋三作为头两个坐标。标签在 $A$ 或 $B$ 时，报告列的这两个坐标分别为 $T(\sqrt{9/2},\sqrt{l/(2k)})$ 与 $T(\sqrt{9/2},-\sqrt{k/(2l)})$。若端口 $i$ 属于块 $S$，其余分量全在该块的次自旋路径上，范数平方为 $T^2[4(|S|-1)/|S|](d(S-i)/d(S)-1)$。对目标线性因子和其余两因子的乘积取一阶协变式即可导出这些坐标。两个局部最高次多项式互素，故逆坐标变换的合同作用保持矩阵不等式。[坐标推导与范数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435273905)
+
+将头两个坐标投影到 $A$ 中报告列的单位方向，对两个局部次自旋空间各取迹。设局部最高自旋权重为 $a,b$，三项预算和为 $ab+(1-a)b+a(1-b)\le1$。于是 $\sum_iL_i\lambda_i\le1$，其中对 $i\in S$ 有
+$$
+L_i=T^2\left[H_S+\frac{4(|S|-1)}{|S|}\left(\frac{d(S-i)}{d(S)}-1\right)\right],\qquad H_A=H,\quad H_B=16/H.
+$$
+下表涵盖 $k\ge2$ 的全部 119 个无序分割。取 $c(\varnothing)=1$，由 $c(S)=\sum_{i\in S}c(S-i)-\sum_{i<j\in S}[\operatorname{Ham}(i,j)/3]c(S-i-j)$ 计算 $d(S)=c(S)/|S|!$，其中 $\operatorname{Ham}$ 统计顶点二进制坐标不同的位数。$k=4$ 时每对互补集合只取一个代表。
+
+| 较小块的大小 | 分割数 | 最小 $L_i$ | 取到 $7$ 的分割数 |
+|---:|---:|---:|---:|
+| 2 | 28 | $7$ | 4 |
+| 3 | 56 | $1617/205$ | 0 |
+| 4 | 35 | $322/41$ | 0 |
+
+四个例外恰为四对对跖点。其余六个顶点的系数为 $4123/492>7$，故取等时只有两极可报告。在另外 24 个双端口分割中，最小系数为 $3388/369$。对八个等价的单端口分割，用头两个坐标与次自旋的交叉项构造正对偶矩阵。取头部单位向量 $v=(2,1)/\sqrt5$，$d$ 为对跖点次自旋列的三分之一，对偶矩阵的四个分块为 $vv^*,vd^*,dv^*,I$。由 $\|d\|^2=2/7$，其 Schur 补半正定，预算至多为一。单端口顶点及三个非零汉明距离的四类系数分别大于 $7.47,11.93,8.02,8.77$。因此全部 127 个分割都满足 $\sum_i\lambda_i\le1/7$。[单端口对偶与精确内积](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435319565)
+
+均匀抽取四条对跖轴之一。在这对端口及另六个端口上取 $a=3/4,\ b=1$，两极的报告权重各为 $1/14$。它们的次自旋坐标符号相反，交叉项相消。头部矩阵块的最大特征值为 $3/4$，次自旋权重为 $1/4$，故测量可实现。每个顶点落在所选轴上的概率为 $1/4$，其正确报告率为 $g/56=5/369$。
+
+达到最优值时，每个正权重乘积成分的平均值都达到上界，并报告同一条最优轴的两极。固定共享标签也就固定了读出器，制备仍可含未公开的随机性。在其中一个成分上能作出报告的测量行必有非零自旋四重数系数，因为其互易映射的最高自旋投影非零。自旋四重数为一，且每个最优成分的自旋四权重都为正，因此该行在这些成分中都能作出报告。零误报迫使它们报告相同的两极，故共享标签决定所选轴。每条轴的两个顶点所需正确率之和至少为 $2g/56$，选中此轴的分支贡献 $g/7$，因而每条轴的概率至少为 $1/4$。四条轴只能均匀分布，任何决定该轴的离散标签的熵都至少为 $\log_2 4=2$ 比特。[最优性与熵证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435339439)
+:::
+
 ::: {.theorem #thm-klein64-biseparable-detector title="任意旋转不变探测器的顶点误报界" status="written-proof" proof="pf-klein64-biseparable-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Error bounds over all invariant vertex detectors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
 七份相同信号编码八个立方顶点之一。八比特参考态固定、与顶点独立，并且是二分可分态，即各非平凡二分下乘积态的凸组合。制备方不给经典分支标签，双方也没有共享的制备随机变量。信号和参考经历相同的未知旋转。接收方可用任意旋转不变测量，报告一个顶点或放弃。记 $C_i$ 为输入顶点 $i$ 时正确报告的概率，$W$ 为对八个输入均匀平均的每次试验误报概率，包括放弃的试验在分母内。在所有参考态和探测器中，满足每个 $C_i\ge1/40$ 的最小 $W$ 记作 $\tau(1/40)$。则
 $$
