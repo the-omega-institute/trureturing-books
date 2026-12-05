@@ -422,7 +422,19 @@ At $t_j=m_jL$, the identities $H(0)=1$ and $H(dL)=0$ for every nonzero integer $
 Pad any smaller set to $n$ sites before taking its principal submatrix. Translate the integer tuple to start at zero and shorten each successive gap greater than $q+1$ to $q+1$. Every pair crossing a shortened gap stays at distance at least $q+1$, where the coefficient is zero. All other pair distances stay fixed. The tested matrix therefore gives a nonnegative quadratic form on each orbit, and integration over one period gives the required positivity.
 :::
 
-For $q=2$ and three probes, the gap tests give an explicit region for the coefficients. Consecutive sites, sites taken every other step, and sites with mixed gaps each impose one constraint.
+For five bands with ordered negative coefficients, a smaller family of integer sections suffices at every probe count.
+
+::: {.theorem #thm-ou-appa-five-band-no-isolated-unit-gap title="Five-band positivity without isolated unit gaps" lean="D5/S3/Analytic/MomentMinors/FiveBandGapCompression.all_probes_posSemidef_iff_no_isolated_unit_gap"}
+With the generator, period and support from [@thm-ou-appa-multiband-finite-positivity], take $q=2$, $a_0=1$, $a_{\pm1}=-x$, and $a_{\pm2}=-r$ for real $0\le x\le r$. For every $n\ge1$, positivity at all real $n$-probe tuples is equivalent to positivity of the integer sections with gaps in $\{1,2\}$ in which each gap of length one has a neighboring gap of length one.
+:::
+
+::: {.proof}
+Keep the unit gaps that belong to a neighboring pair of unit gaps and set the other gaps to two. An entry spanning one gap can only gain weight because $x\le r$. An original nonzero entry spanning two gaps comes from two unit gaps, which are both retained. All entries spanning more gaps vanish. Thus the new section is $I-B$, with $B$ dominating the original nonnegative matrix $A$ entrywise. For each complex vector $c$, the real part of $c^*(I-A)c$ is at least $|c|^\top(I-B)|c|$, where $|c|$ is the vector of coordinate moduli. Hence positivity transfers even when the new section is singular. The bounded lattice test then gives positivity at all real probes, including repeated positions. The full proof is checked by the Lean kernel.
+:::
+
+At six probes this leaves twelve five-gap words. There is one all-two word, ten words with a single unit run of length at least two, and one word with two unit runs. The reduction applies to the specified real coefficients and probe count.
+
+For arbitrary complex coefficients with $q=2$ and three probes, the gap tests give an explicit region. Consecutive sites, sites taken every other step, and sites with mixed gaps each impose one constraint.
 
 ::: {.theorem #thm-ou-appa-five-band-triple-positivity title="Three-probe positivity of a five-band autocorrelation" lean="D5/S3/Analytic/MomentMinors/FiveBandTriplePositivity.three_probes_posSemidef_iff"}
 Use the normalized autocorrelation and strict support width $w<L$ from [@thm-ou-appa-multiband-finite-positivity]. Set $q=2$, $a_0=1$, $a_1=a$, and $a_2=b$ for arbitrary complex $a,b$. Negative indices have conjugate coefficients and the out-of-band coefficients vanish. The matrix is positive semidefinite at every triple of real probes exactly when all three inequalities hold.
