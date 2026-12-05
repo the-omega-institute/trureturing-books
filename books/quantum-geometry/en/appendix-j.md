@@ -7,3 +7,4 @@ In [Section 4.2](ch04-s02-quantum-noise.md), we presented phase damping, amplitu
 - [J.3 Closed frames of the throat beat: classification, instability, and symmetry protection](appendix-j-s03-klein64-closed-frames.md)
 - [J.4 Mixed frames: after realignment, one beat on sixty-four slots](appendix-j-s04-klein64-mixed-frames.md)
 - [J.5 The Beat behind the Two-Sheet Channel: Two Sheets, Twenty-Four Vertices and One Threshold](appendix-j-s05-klein64-two-sheet-beat.md)
+- [J.6 Reversing independently depolarized cube vertices](appendix-j-s06-depolarized-cube-antipode.md)

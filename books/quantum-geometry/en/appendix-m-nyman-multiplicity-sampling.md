@@ -521,32 +521,56 @@ $$
 $$
 At depth $a=1$, the kernel is $(1+s)^{-(m+2)}$, whose signed cubic coefficient is $C_3(1)=\binom{m+4}{3}>0$. Thus the actual zero eventually lies above the quadratic-truncation root in the original coordinate. The comparison applies to the three sampling depths $1,1-p^2,1-q^2$ along any path with $q\to0$ and eventually $0<p<q$, including paths on which $p/q$ has no limit. [Unique quadratic-truncation root](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root) · [Cubic displacement limit](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_root_displacement) · [Upstream Blueprint](https://github.com/the-omega-institute/trureturing/blob/090ab3ae3aa0e1b0279acaa16811ba108acb69b3/Blueprint/D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.md)
 
-**The fourth-order displacement from the cubic truncation.** Keep the derivative order $k$ and $m=k+1$ fixed. Along the same family of three sampling depths, let $q\to0$ with eventually $0<p<q$. At $a=1-x$, subtract the cubic term from the quadratic approximation and define
+**Root displacement at every fixed truncation order.** For the two ordered gaps $0\le p<q$, the moments in the remainder recurrence have explicit divided differences.
 
 $$
-B_{3,\varepsilon}(x)=B_{2,\varepsilon}(x)-N C_3(a)K(p,q),
+h_j=\frac{q^{2j+2}-p^{2j+2}}{q^2-p^2},\qquad
+K_j=2\frac{q^{2j+3}-p^{2j+3}}{q^2-p^2},\qquad j\ge0 .
+$$
+[Integer moment formula](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairMoment_formula) · [Half-integer moment formula](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairHalfIntegerMass_formula)
+
+Induction in the remainder recurrence writes $H_j(u)$ as a divided difference of two rational terms. Taking $u\to\infty$ gives $h_j$. Integrating the two weighted Cauchy tails in the deficit $h_j-H_j(u)$ gives $K_j$. The Cauchy mean value theorem for $x^{2j+3}$ and $x^{2j+2}$ gives $K_j/h_j=(2j+3)\xi/(j+1)$ for some $p<\xi<q$. In particular, $K_j/(q h_j)$ tends to $(2j+3)/(j+1)$ as $p/q\to1$. For every nonnegative integer $m$, positive integer $r$, and $a>0$, this yields
+
+$$
+0\le J_{r+2}(a)-\frac{A_r}{h_r}
+\le C_{r+2}(a)\frac{(2r+3)q}{r+1}.
+$$
+[Relative remainder bound](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairResidual_bound)
+
+Return to the three depths $1,1-p^2,1-q^2$. Fix natural numbers $k$ and $r\ge1$, and put $m=k+1$, $d=k+2$, $N=pq(p+q)$, $\lambda=N^{1/d}$, $c=(2m)^{1/d}$, and $a=1-x$. With the exact pole numerator, set
+
+$$
+B_{2r-1,\varepsilon}(x)=B_\varepsilon(x)
+   +N\sum_{j<r}\bigl[h_jJ_{j+2}(a)-C_{j+2}(a)K_j\bigr],
 \qquad
-F_{3,\varepsilon}(y)=y^d B_{3,\varepsilon}(\lambda y)-\widetilde P_\varepsilon(\lambda y).
+F_{2r-1,\varepsilon}(y)=y^d B_{2r-1,\varepsilon}(\lambda y)
+   -\widetilde P_\varepsilon(\lambda y).
 $$
 
-The pole is retained exactly. On $[c/2,3c/2]$, multiplication by $N$ makes the added term's contribution to the secant slope tend to zero, and the endpoint signs are eventually opposite. The balance $F_{3,\varepsilon}$ therefore eventually has a root $w_{3,\varepsilon}$ in the open band $(c/2,3c/2)$, unique on the closed band. [Unique cubic-truncation root](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.eventually_unique_cubic_gap_root)
+As $\varepsilon\downarrow0$, with $q\to0$ and eventually $0<p<q$, this balance eventually has a root $w^{(r)}_\varepsilon$ in $(c/2,3c/2)$, unique on the closed band. Existence and uniqueness also hold for the empty sum, which gives the earlier two-term approximation. [Fixed-order truncation root](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.eventually_unique_higher_truncated_gap_root)
 
-Put $h_2=p^4+p^2q^2+q^4$. The deficit $h_2-H_2(u)$ is nonnegative, and its half-line integral with prefactor $4/\pi$ equals $K_2=2(q^7-p^7)/(q^2-p^2)$. Since $h_2(q^2-p^2)=q^6-p^6$, the mean value theorem for $x^{7/6}$ gives $K_2/h_2\le 7q/3$. The bound $0\le R_4(a,u^2)\le C_4(a)$ then controls the weighted integral.
+Let $z_\varepsilon$ eventually be a zero of the $k$th residual derivative in $(0,1-q^2)$. Then
 
 $$
-0\le J_4(a)-\frac{A_2}{h_2}\le \frac{7q}{3}C_4(a).
+\frac{z_\varepsilon-\lambda w^{(r)}_\varepsilon}{\lambda N h_r}
+\longrightarrow -\frac{c J_{r+2}(1)}{2d}.
 $$
+[Fixed-order displacement limit](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.higher_gap_root_displacement)
 
-This bound holds when the gap ratio tends to zero, tends to one, or oscillates. Fix $m$ and take $a\to a_0>0$ and $q\to0$ along any common filter with eventually $0\le p<q$. The coefficient $C_4(a)$ is eventually bounded and $J_4(a)\to J_4(a_0)$, so $A_2/h_2\to J_4(a_0)$. [Normalized fourth-order remainder](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.pairFourthResidual_tendsto)
+The finite sum is bounded and uniformly Lipschitz in the depth near one, with constants that can depend on the fixed orders. At the actual zero the integral recurrence leaves the error $-N A_r$ at depth $1-z_\varepsilon$. The relative remainder bound gives $A_r/h_r\to J_{r+2}(1)$ there. The secant slope of the truncated balance between $z_\varepsilon/\lambda$ and $w^{(r)}_\varepsilon$ tends to $2dc^{d-1}$. The gap ratio $p/q$ may oscillate. A truncation order varying with $\varepsilon$ requires estimates uniform in that order.
 
-Return to the three-node path with eventually $0<p<q$. At an eligible actual zero $z_\varepsilon\in(0,1-q^2)$, the cubic approximation minus the exact pole balance is $-N A_2$, with $A_2$ evaluated at depth $a=1-z_\varepsilon$. Both roots tend to $c$ in rescaled coordinates. Multiplication by $(z_\varepsilon/\lambda)^d$ gives the normalized balance limit $-c^d J_4(1)$, while the secant slope tends to $2dc^{d-1}$. Therefore
+**The fourth-order displacement from the cubic truncation.** At $r=2$, the formula gives $B_{3,\varepsilon}(x)=B_{2,\varepsilon}(x)-N C_3(a)K(p,q)$, where $K(p,q)=K_1$. Denote its unique truncation root by $w_{3,\varepsilon}$. Here $h_2=p^4+p^2q^2+q^4$, and the relative remainder bound is $0\le J_4(a)-A_2/h_2\le (7q/3) C_4(a)$. [Unique cubic-truncation root](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.eventually_unique_cubic_gap_root)
+
+Fix $m$ and take $a\to a_0>0$ and $q\to0$ along any common filter with eventually $0\le p<q$. The coefficient $C_4(a)$ is eventually bounded and $J_4(a)\to J_4(a_0)$, so $A_2/h_2\to J_4(a_0)$. [Normalized fourth-order remainder](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.pairFourthResidual_tendsto)
+
+On the three-node path above, set $a=1-z_\varepsilon$ at an eligible actual zero $z_\varepsilon$. This gives
 
 $$
 \frac{z_\varepsilon-\lambda w_{3,\varepsilon}}{\lambda N h_2}
 \longrightarrow -\frac{c J_4(1)}{2d}.
 $$
 
-Here $J_4(1)$ is the half-line mass of the positive fourth-order remainder of $(1+s)^{-(m+2)}$. In the original coordinate, the actual zero eventually lies below the cubic-truncation root $\lambda w_{3,\varepsilon}$. Both zeros refer to the same three sampling depths and fixed derivative order. [Fourth-order displacement limit](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.quartic_gap_root_displacement)
+Here $J_4(1)>0$ because it is the half-line mass of the positive fourth-order remainder of $(1+s)^{-(m+2)}$. In the original coordinate, the actual zero eventually lies below the cubic-truncation root $\lambda w_{3,\varepsilon}$. [Fourth-order displacement limit](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.quartic_gap_root_displacement)
 
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 
