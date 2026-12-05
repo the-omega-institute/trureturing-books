@@ -888,3 +888,72 @@ $$
 
 所以两种判别法有相同的对数幂展开，有限高度仍容许联合测量提高成功率。
 :::
+
+## 移动三相位素数窗口的统一误差界 {#ou-three-phase-prime-window-error}
+
+`ARGUED` 设 $a_j=m_j\omega+n_j\nu>0$，其中 $1\le j\le3$、$m_j,n_j\in\mathbb Z$，且 $\omega>0$。假定 $\alpha=\nu/\omega$ 满足 $\|k\alpha\|\ge\kappa |k|^{-\sigma}$ 对每个 $k\ne0$ 成立，其中 $\kappa>0$、$1\le\sigma<2$，$\|\cdot\|$ 表示到最近整数的距离。对实偏移 $\phi=(\phi_1,\phi_2,\phi_3)$ 及任意函数 $H:\{\pm1\}^3\to[-1,1]$，令
+
+$$
+f_\phi(t)=H\bigl((s(a_jt+\phi_j))_{j=1}^3\bigr),
+\qquad
+C_\phi=\int_{\mathbb T^2}H\bigl((s(m_jx+n_jy+\phi_j))_{j=1}^3\bigr)\,\frac{dx\,dy}{(2\pi)^2}.
+$$
+
+这里 $\mathbb T=\mathbb R/(2\pi\mathbb Z)$，$s(u)=\operatorname{sgn}(\cos u)$ 在零点取预先固定的符号。令 $S_f(B,T)=\sum_{B<\log p\le B+T}(\log p)f_\phi(\log p)/p$，以 $W(B,T)$ 表示 $f_\phi=1$ 时的同一加权和。窗口左端为 $B\ge0$，长度为 $T>0$。存在只依赖频率表示及上述丢番图参数的常数 $K,A>0$，使任意偏移、函数 $H$ 及窗口都满足
+
+$$
+\begin{aligned}
+|S_f(B,T)-C_\phi W(B,T)|&\le K+A(1+B)^2e^{-B/2},\\
+|W(B,T)-T|&\le A(1+B)^2e^{-B/2}.
+\end{aligned}
+$$
+
+当 $W(B,T)>0$ 时，把第一式右端除以 $W(B,T)$ 就得到归一化均值与 $C_\phi$ 的误差界。特别地，随 $T$ 增大，误差对 $B$ 及 $\phi$ 一致为 $O(T^{-1})$。含 $B$ 的项来自素数权重。
+
+对 $|H|\le1$ 取上确界再除以二，得到完整三符号素数分布与环面分布的总变差距离上界 $(K+A(1+B)^2e^{-B/2})/(2W(B,T))$。
+
+**连续窗口。** 取 $L=2\pi/\omega$。将左端平移 $B$ 相当于给偏移加上 $a_jB$，而环面平移保持 $C_\phi$，故连续积分可从零开始。定义
+
+$$
+F(v)=\int_0^L H\bigl((s(a_ju+\phi_j+n_jv))_{j=1}^3\bigr)\,du.
+$$
+
+第 $r$ 个长度为 $L$ 的完整块贡献 $F(2\pi r\alpha)$。在 $[0,L]\times[0,2\pi]$ 内，符号边界为 $u=(\pi/2+\ell\pi-\phi_j-n_jv)/a_j$，其中 $\ell$ 是整数。与该矩形相交的直线条数有一个只依赖频率的上界。加上 $u=0,L$ 两条线。在相邻交点对应的 $v$ 之间，依 $u$ 排列的边界顺序及区间内的符号固定，故 $F$ 仿射。完全重合的直线可视为同一条边界。对每个 $v$，余弦为零的 $u$ 只有有限个，因此支配收敛给出交点及周期接缝处的连续性。斜率和分段数都有一致上界，所以 $F'$ 的全变差一致有界。在各段上分部积分可得 $|\widehat F(k)|\le M/k^2$，其中 $k\ne0$ 且 $M$ 一致选取。对 $F$ 取均值时换元为 $x=\omega u$、$y=\nu u+v$，在模 $2\pi$ 下内层 $v$ 积分覆盖一整圈，因此 $\widehat F(0)=LC_\phi$。
+
+当 $N\le k<2N$ 时，各点 $k\alpha\bmod1$ 以及零点两两的圆周距离至少为 $\kappa/(2N)^\sigma$。将各点到零的距离从小到大记为 $d_1,\ldots,d_N$，零的两侧每向外增加一个最小间距，至多再容纳两点，故 $d_j\ge\kappa j/(2(2N)^\sigma)$。由此 $\sum_{N\le k<2N}\|k\alpha\|^{-1}=O_{\kappa,\sigma}(N^\sigma\log(2N))$。再用 $|1-e^{2\pi ik\alpha}|\ge4\|k\alpha\|$ 按二进区间求和，得到
+
+$$
+\sum_{k\ne0}\frac{|\widehat F(k)|}{|1-e^{2\pi ik\alpha}|}<\infty
+$$
+
+且该和对 $H,\phi$ 一致有界。频率 $k$ 在任意个完整块上的几何级数绝对值至多为 $2/|1-e^{2\pi ik\alpha}|$。绝对收敛和末尾不足一块的误差至多 $2L$，给出一致的连续误差 $|\int_B^{B+T} f_\phi(t)\,dt-C_\phi T|\le K$。
+
+**素数窗口。** 将冻结 RH 的切比雪夫估计用于[对数长度至多为一的区间权重比较](ch15-s05-s02-prime-octant-records.md#ou-spin-fixed-pair-prime-extension)。对非负整数 $j$，在 $[j,j+1]$ 的任何子区间内，素数权重减长度为 $O((1+j)^2e^{-j/2})$，允许任一种端点约定。每个单位区间内三个余弦的零点数至多为一个由 $a$ 决定的常数。按 $f_\phi$ 的常值区间拆分，并单独计入落在边界的素数原子，每个原子权重至多为 $(j+1)e^{-j}$。对 $j\ge\lfloor B\rfloor$ 求和得到 $S_f(B,T)=\int_B^{B+T}f_\phi(t)\,dt+O_a((1+B)^2e^{-B/2})$。取常值一即得 $W$ 的界。即使素数落在右端点或余弦零点，常数仍一致。
+
+也可以直接计算算术误差。对所有 $x\ge1$，有 $|\theta(x)-x|\le8\sqrt x(1+\log x)^2$。在 $x\ge5000$ 时合用冻结的 $\psi(x)$ 界及 $\psi(x)-\theta(x)\le\sqrt x(\log x)^2/\log 2$。在 $x<5000$ 时，用 $|\theta(x)-x|\le x(1+\log x)$ 和 $\sqrt x/(1+\log x)<8$。在 $[j,j+1]$ 的半开子区间内，分部求和给出两个端点项和一项对数长度至多为一的积分，各项至多为 $8(j+2)^2e^{-j/2}$。恢复右端点预定的取值，至多再加 $2(j+1)e^{-j}$。单位区间内的常值段数至多为 $M_a=4+\sum_j\lceil a_j/\pi\rceil$。记 $b=\lfloor B\rfloor$、$q=e^{-1/2}$，置
+
+$$
+P(B)=26(b+2)^2e^{-b/2}\frac{1+q}{(1-q)^3}.
+$$
+
+对各区间求和时用 $b+r+2\le(b+2)(r+1)$ 及 $\sum_{r\ge0}(r+1)^2q^r=(1+q)/(1-q)^3$。于是 $S_f$ 与 $W$ 的未归一化比较误差分别至多为 $M_aP(B)$ 及 $P(B)$。特别地，$T>P(B)$ 时窗口内的素数权重为正。
+
+**有限奇偶实验。** 对 $a=(1,\sqrt2,1+\sqrt2)$，取 $(\omega,\nu)=(1,\sqrt2)$。若 $m$ 是最接近 $k\sqrt2$ 的整数，则 $|2k^2-m^2|\ge1$ 给出 $\|k\sqrt2\|\ge(2\sqrt2|k|+1/2)^{-1}$，故可取 $\sigma=1$。零偏移且 $H(x)=x_1x_2x_3$ 时，[三符号计算](ch15-s05-s02-prime-octant-records.md#ou-prime-three-phase-parity)给出环面均值 $1/2$。均匀的偶校验掩码在每个有素数的有限窗口中保留奇偶，并使所有两两边缘分布严格均匀。第二个假设翻转一个登记符号时，使用增益为一的标定读出，等先验最优成功率为 $(1+|S_f(B,T)/W(B,T)|)/2$。上式给出 $3/4+O(T^{-1})$，对窗口起点一致。
+
+**用零点纵坐标证书给出的有限窗界。** 上面的素数窗比较只用到三个固定正频率。即使整关系格未知，也可以结合有限证书使用此比较。采用[三符号计算](ch15-s05-s02-prime-octant-records.md#ou-prime-three-phase-parity)中的平方 Fejér 核及其归一化常数 $A_m=(2m^2+1)/(3m)$。令 $m\ge2$、$d=2m-2$，并假定
+
+$$
+\Delta\le |k_1a_1+k_2a_2+k_3a_3|
+\quad\text{对每个满足 } |k_j|\le d\text{ 的全奇向量 }k\in\mathbb Z^3,
+\qquad \Delta>0.
+$$
+
+对 $H(x)=x_1x_2x_3$，记 $J_d=(4/\pi)\sum_{1\le k\le d,\,k\ \mathrm{为奇数}}1/k$。则
+
+$$
+\left|\int_B^{B+T} f_\phi(t)\,dt\right|
+\le \frac{6T}{A_m}+4\pi\sum_{j=1}^3\frac1{a_j}
+     +J_d^3\min\{T,2/\Delta\}.
+$$
+
+每个平滑符号的绝对值至多为一，随时间的周期为 $2\pi/a_j$。其与原符号的 $L^1$ 误差在一个周期内平均至多为 $2/A_m$，剩下不到一周期的积分误差至多为 $4\pi/a_j$。逐一替换三个因子即得前两项。平滑乘积只含所述奇频率。由余弦符号的 Fourier 系数及核的概率归一化，其系数绝对值之和至多为 $J_d^3$。每个指数项在窗口内的积分绝对值至多为 $\min\{T,2/\Delta\}$，且与偏移无关。在右端加上 $M_aP(B)$，再除以 $W(B,T)$ 即可约束归一化素数奇偶均值的绝对值。对 $(\gamma_1,\gamma_4,\gamma_5)$，所引计算中的整数区间证书在 $m=500$ 时给出 $\Delta=(30560-8991)/10^9$。因此只用这些实际纵坐标的表列区间和冻结的切比雪夫输入，就能给出有限窗中标定奇偶判别优势的上界。
