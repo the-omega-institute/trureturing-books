@@ -329,8 +329,8 @@ $$
 
 哪些较低亏格的曲线能够承接这些候选的有理点？只记 $u$、只记 $z$，或只记乘积 $uz$，给出三种遗忘部分坐标的方式。所有通向较低正亏格曲线的映射都来自这三种方式。
 
-::: {.proposition #prop-seven-slot-genus-nine-quotients title="亏格九锚覆盖的商曲线与整数自同态环" status="written-proof" proof="pf-seven-slot-genus-nine-quotients" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comment 7436493807" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
-在三个原比例、原符号四环中，令 $B$ 为联立 $u^2=D_1/b$ 与 $z^2=g/d$ 的光滑射影覆盖，$b,d\in\mathbf Q^\times$。在代数闭包上，$B$ 的自同构群由 $u,z$ 的独立换号生成，同构于 $C_2\times C_2$。到亏格一曲线的非常值映射都经只记 $u$ 的商，亏格介于二与八之间的商恰有只记 $z$ 和只记 $uz$ 的两条，均为亏格五，计至目标同构。从 $B$ 到射影直线的非常值映射最低为四次。
+::: {.proposition #prop-seven-slot-genus-nine-quotients title="亏格九锚覆盖的商曲线与整数自同态环" status="written-proof" proof="pf-seven-slot-genus-nine-quotients" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7436493807 and 7436592810" request="https://github.com/the-omega-institute/trureturing-requests/issues/1543"}
+在三个原比例、原符号四环中，令 $B$ 为联立 $u^2=D_1/b$ 与 $z^2=g/d$ 的光滑射影覆盖，$b,d\in\mathbf Q^\times$。在代数闭包上，$B$ 的自同构群由 $u,z$ 的独立换号生成，同构于 $C_2\times C_2$。到亏格一曲线的非常值映射都经只记 $u$ 的商，亏格介于二与八之间的商恰有只记 $z$ 和只记 $uz$ 的两条，均为亏格五，计至目标同构。从 $B$ 到射影直线的非常值映射最低为四次。固定一个数域后，次数小于八的闭点除有限个外都是椭圆商上某个闭点的完整二次纤维。特别地，次数为一、三、五或七的闭点合起来只有有限多个。到射影直线且不经椭圆商的映射，几何最低次数恰为八。
 
 Jacobian 在同源意义下分成维数为 $1,4,4$ 的三个因子。它们绝对单且彼此不同源。按这三个因子取坐标，几何自同态环为
 $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
@@ -340,6 +340,9 @@ $$\{(m,n,k)\in\mathbf Z^3:m\equiv n\equiv k\pmod 2\}.$$
 换号群的特征标给出椭圆因子和两个四维因子。后两者分别是两条亏格五商到椭圆锚基的范数映射之核的单位分量。在三个四环上分别取素数对 $(23,31),(17,23),(19,29)$。在每个素数的一至四次剩余域扩张上，计算 $g$ 和 $gD_1$ 的二次特征和就得到两个四维因子的 Frobenius 多项式。两者皆不可约，异根之比及跨因子根之比均非单位根。在任意有限扩张上，它们仍给出两个不同的不可约多项式。Tate 定理与良约化特化将每个因子的几何自同态代数嵌入对应的两个 Frobenius 域。程序逐一求出子域，两个域唯一的非平凡真子域均为四次且判别式不同。椭圆因子的两个常态约化也有不同的虚二次域。因此三个因子的几何自同态代数均为 $\mathbf Q$。[逐点计数、子域与结果式证书](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7436493807)
 
 换号已生成三个整坐标同奇偶的子环。更大的整数环会含有一个各坐标为零或一的非平凡幂等元。正 Rosati 对合逐一固定三个因子，该幂等元便会把 Jacobian 的主极化分成直积，与 theta 除子不可约矛盾。只给 $z$ 换号有十六个不动点，故 $B$ 不能超椭圆，否则此对合在超椭圆直线上至多固定两点，其上至多有四点。环的八个符号单位中，已知换号占四个。再多一个便会给出在全部微分上作用为负的对合，其商应为亏格零，故已知换号穷尽自同构。椭圆二覆盖有分歧，范数核连通，因而所有椭圆商都经它。其余较低亏格商的 Jacobian 维数只能为四、五或八，Riemann–Hurwitz 排除八，余下只能是对合商。合成椭圆商与二次函数给四次到直线的映射，而三次函数与椭圆二覆盖会由 Castelnuovo–Severi 不等式迫亏格至多为四。
+
+设次数 $m<8$ 的闭点除子 $D$ 不含椭圆二覆盖 $\pi$ 的完整几何纤维。其截面在 $\pi_*\mathcal O_B(D)$ 中无处为零，商线丛的次数由 Euler 特征算得 $m-8<0$。故 $D$ 是其类的唯一有效代表，以椭圆基的任意非平凡零次线丛扭转后均无截面。由 Mordell–Lang，$W_m$ 的有理类落在有限个阿贝尔子簇平移上。Debarre–Fahlaoui 的界将这些子簇的维数限制到 $m/2<4$，唯一可能的正维子簇便是椭圆因子。上述消失结论只留下有限多个孤立类。若 $D$ 含一个完整纤维，取其所有共轭便得到整个 $D$。最后，Castelnuovo–Severi 给独立映射次数下界八。在只记 $z$ 的亏格五商上，$z^2=g/d$ 配方给光滑二次曲面。锚四次方程在其上截出 $(4,4)$ 曲线，换 $z$ 的号交换两族直线。任一族给出的四次映射拉回至 $B$ 即达到八次。 [低次闭点与八次构造](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7436592810)
+
 :::
 
 平方读数抹去了单位列的符号。对平方长 $7884$ 的四根已知列，这会改变补全所需的数域。取保留率 $97/195$，指定这四列的六个非对角平方读数中的任意五个。数域次数均相对于 $\mathbf Q$，槽位保留标号。[五地址的恢复条件](appendix-j-s03-s01-klein64-arithmetic-index.md#prop-klein64-partial-address-hasse)
