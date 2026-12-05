@@ -172,7 +172,7 @@ $$
 $$
 At $X=10^{12}$ the remaining prime weight $\sum_{a<p\le b}\log p$ exceeds $267496534$ in each of the 1908 intervals. Every word therefore has a prime starting point. At length 478, 1911 intervals still pass this prime test. The remaining interval contains $1960285590217$, whose primality is verified by trial division through its square root. Thus all 1912 words have a prime starting point. The finite sieve shows where the two kinds of coverage part company. At $X=5000$ the first word containing a higher prime power and no prime has length 457. Its interval contains the integers 6230 through 6245, with $79^2$ as its only prime power. At $X=10000$ the first such word has length 335 and contains the integers 12166 through 12196, with $23^3$ as its only prime power. [Prime and higher-power replay](https://github.com/the-omega-institute/trureturing-experiments/blob/c3b5671f36035538675924a3d240dc5806eabe08/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
-### Does adding prime coordinates preserve the gap on four fixed zeros? {#ou-spin-fixed-pair-prime-extension}
+## Does adding prime coordinates preserve the gap on four fixed zeros? {#ou-spin-fixed-pair-prime-extension}
 
 `ARGUED` Fix four positive zero ordinates and the initial prime coordinates. Can further coordinates preserve the gap between two batches and fully adaptive queries? The [complement-pair criterion](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-label-zero-frequencies) reduces this question to opposite readings of two fixed cosines. The following written deduction transfers continuous logarithmic occupancy to prime weight, with an exponentially decaying remainder from the frozen RH Chebyshev bound.
 

@@ -172,7 +172,7 @@ $$
 $$
 取 $X=10^{12}$，扣除后上述 1908 个区间各自的素数权重 $\sum_{a<p\le b}\log p$ 仍超过 $267496534$，因此每种记录都有素数起点。长度增至 478 时，其中 1911 个区间仍通过这个素数判据。剩余区间含有整数 $1960285590217$，试除至其平方根可验证它是素数。由此全部 1912 种记录都有素数起点。在有限筛查中，两种起点已经可以辨别。取 $X=5000$，首次出现“有高次素数幂而无素数”的记录长度为 457，区间内的整数为 6230 至 6245，唯一的素数幂是 $79^2$。取 $X=10000$，这种区别首次出现于长度 335，区间内的整数为 12166 至 12196，唯一的素数幂是 $23^3$。[素数与高次幂分别复算](https://github.com/the-omega-institute/trureturing-experiments/blob/c3b5671f36035538675924a3d240dc5806eabe08/experiments/ch39-omega-research/replay/prime-octant-log-clock.py)
 
-### 固定四个零点，增加素数坐标会保留间隙吗？ {#ou-spin-fixed-pair-prime-extension}
+## 固定四个零点，增加素数坐标会保留间隙吗？ {#ou-spin-fixed-pair-prime-extension}
 
 `ARGUED` 固定四个正零点纵坐标以及原来的素数坐标，能否继续增加坐标而保留两批查询与完全自适应查询之间的间隙？[互补对判据](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-label-zero-frequencies) 把问题化为两个固定余弦读数何时相反。下面给出书面推导：冻结 RH 的切比雪夫界把连续对数占据量转为素数权重，并给出指数衰减的余项；这个推导没有新增 Lean 验证结论。
 
