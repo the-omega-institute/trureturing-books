@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "1269b6f505005401d1cda83f1c0fc6bddd0bec65",
-  "pinned_at": "2026-12-05T00:22:08Z",
+  "pinned_at": "2026-12-05T00:42:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1161,6 +1161,19 @@
       "statement_id": "sha256:b2f2faad317ee6a86ed9f21cf78c4319f75057ea5ae9788e9261d5d2114bea42",
       "line": 283,
       "signature": "theorem sharp_four_probe_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) : let r"
+    },
+    "D5/S3/Analytic/MomentMinors/FiveBandGapCompression.all_probes_posSemidef_iff_no_isolated_unit_gap": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandGapCompression",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandGapCompression.all_probes_posSemidef_iff_no_isolated_unit_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf42e40da302956bd60e04ba37e45ac14e3002ee3842f6e090909331de4482d",
+      "line": 231,
+      "signature": "theorem all_probes_posSemidef_iff_no_isolated_unit_gap {n : ℕ} (hn : 0 < n) {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) {x r : ℝ} (hx : 0 ≤ x) (hxr : x ≤ r) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol.sharp_symbol_floor": {
       "module": "D5/S3/Analytic/MomentMinors/FiveBandSharpSymbol",

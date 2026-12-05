@@ -758,6 +758,8 @@ Let $A,B$ be conjugation by $(1-i-j-k)/2$ and $(1-i+j-k)/2$, respectively. Each 
 
 A separate terminal experiment prepares the probe state $[j+k]$ and applies the same gate word to it. Relative to fixed oriented axes, its Hopf readout $h_j(u)=uju^{-1}$ gives $+k$ and $-k$ in the two orders. A detector retaining only the unoriented axis identifies the outputs. Reading $h_j(\pm i)$ on the base state alone gives $-j$ for both paths. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7424182730)
 
+Transport the same marker around both paths and compare its [tangent return and parity](appendix-g-prototile-throat-readouts-part-2.md).
+
 ## Calibration against the Riemann zeros
 
 The [frozen Riemann hypothesis](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) places each nontrivial zero on the critical line. The closed-arc measurement below specifies how those zeros enter the filter.
