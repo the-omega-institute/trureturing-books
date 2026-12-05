@@ -745,6 +745,14 @@ $$
 
 对六个方向的比值作极化，最小特征直线仍给出子午轴，最大、最小特征值之比仍等于 $K_t/2$。有限谱甚至可以只用一个未知的非零绝对高度。若高度单位也未知，同时将高度乘以 $c>0$、将增益除以 $c$ 保留所有读数，因而只凭这组观测能确定二者的乘积尺度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426460758)
 
+以下重建误差界要求六个投影张成全体对称矩阵。设计矩阵奇异时，有些矩阵会产生相同的读数。
+
+<a id="mirror-arc-qomega-octarcon-six-rational-probes"></a>
+
+**模型 · 六根纯有理方向的测量误差能放大多少？** 在[六方向曲率实验](#mirror-arc-qomega-octarcon-six-curvature-directions)中，把每份归一化读数看成对未知对称矩阵 $M$ 的测量 $\operatorname{tr}(P_iM)$，其中 $P_i=v_iv_i^\top/\|v_i\|^2$。用欧氏范数度量六项读数误差，用 Frobenius 范数度量线性重建误差。两个范数之间最坏放大倍率由格拉姆矩阵 $G_{ij}=\operatorname{tr}(P_iP_j)=\kappa(v_i,v_j)$ 的最小特征值决定，等于 $1/\sqrt{\lambda_{\min}(G)}$。实方向的最优倍率为 $\sqrt5/2$。
+
+六项测量的框架算子迹为六，沿单位迹方向 $I/\sqrt3$ 的瑞利商为二。余下五个无迹方向的平均瑞利商为 $4/5$。最小特征值达到 $4/5$ 时，五个方向都取该值，并由半正定性消去与迹方向的交叉项，故异线之间的平方保真度全为 $1/5$。正二十面体的六条对顶点轴达到此值。若方向可用有理向量表示，任取三根，其归一化巴格曼三重积为有理数，而所需平方为 $1/125$，矛盾。取 $(0,1,\pm q),(1,\pm q,0),(\pm q,0,1)$，使有理数 $q$ 趋于黄金比，即可逼近。$q=13/8$ 已给出误差倍率 $233/208$，比实方向最优值高不到 $0.2\%$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426498020)
+
 #### 腰部斜向出发时的精确带号等价 {#ou-actual-geodesic-one-two-waist-oblique}
 
 在腰部选取定向出发标架，令子午分量 $a_1=\langle e_1,U\rangle$、$a_3=\langle e_3,U\rangle$ 满足
