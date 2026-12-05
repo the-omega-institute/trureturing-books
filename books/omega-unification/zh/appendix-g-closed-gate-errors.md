@@ -7,8 +7,7 @@
 `ARGUED` 沿用[门字模型](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)的输运误差向量 $z_j=H_jZ_j$。设 $\sum_jz_j=0$，记 $E=\sum_j|z_j|^2$。相对误差是有序乘积 $\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$。展开乘积及其对数得
 
 $$
-\log(\widehat P P^{-1})=\epsilon^2[B]_\times+O((|\epsilon|\sqrt{mE})^3),
-\qquad B=\frac12\sum_{j>i}z_j\times z_i.
+\log(\widehat P P^{-1})=\epsilon^2[B]_\times+O((|\epsilon|\sqrt{mE})^3), \qquad B=\frac12\sum_{j>i}z_j\times z_i.
 $$
 
 由于 $\sum_j|z_j|\le\sqrt{mE}$，当 $|\epsilon|\sqrt{mE}$ 充分小时余项界一致。以 $p_0=0$ 和 $p_j=\sum_{i\le j}z_i$ 定义顶点，一阶抵消使误差多边形闭合，其有向面积向量为 $-B$。
@@ -61,8 +60,7 @@ $$
 
 取归一化的时序边列 $(u,v,-u,-v)/4$，其中 $u,v$ 为单位轴。将两轴看成纯单位四元数，记 $A=c+su$、$B=c+sv$，其中 $c=\cos(\rho/8)$、$s=\sin(\rho/8)$。带符号的乘积是 $B^{-1}A^{-1}BA$。由 $A^{-1}$ 共轭将 $v$ 围绕 $u$ 旋转角 $-\rho/4$。取 $(c-sv)(c+sA^{-1}vA)$ 的实部，得到
 $$
- \operatorname{Re}(B^{-1}A^{-1}BA)
-     =1-2\sin^4(\rho/8)\bigl(1-(u\cdot v)^2\bigr).
+\operatorname{Re}(B^{-1}A^{-1}BA) =1-2\sin^4(\rho/8)\bigl(1-(u\cdot v)^2\bigr).
 $$
 在给定区间内，$\sin^4(\rho/8)\ge1/2$，故可选菱形的夹角 $\gamma$ 使 $\sin^2\gamma=1/(2\sin^4(\rho/8))$。实部为零，主转角为 $\pi$。在区间内部，正方形的实部严格为负，主转角 $2\arccos|\operatorname{Re}Q|<\pi$。当 $\rho=4\pi$ 时，正方形给出带符号的中心值 $-1$，而 $\gamma=\pi/4$ 给出空间半转。这些闭合误差保持范数、理想门和指定时长。
 
@@ -340,10 +338,7 @@ $$
 
 若独立标架旋转还须保留有向共同闭合弦 $V_0$，两段回返的轴垂直于 $V_0$，三段回返的轴在弦上的归一化分量为实际闭合输运公式中的 $\kappa$。绕 $V_0$ 旋转使垂直投影对齐，得到剩余有符号角距的精确最小值
 $$
- 2\arccos\left(
- \cos(\Omega_2/2)\cos(\Omega_3/2)
- +\sqrt{1-\kappa^2}\sin(\Omega_2/2)\sin(\Omega_3/2)
- \right).
+2\arccos\left( \cos(\Omega_2/2)\cos(\Omega_3/2) +\sqrt{1-\kappa^2}\sin(\Omega_2/2)\sin(\Omega_3/2) \right).
 $$
 它也给出原配准角距的下界。在小尺度上 $\kappa=\kappa_0+O(t^2)$，其中 $\kappa_0=ABC/(\sqrt q\sqrt{A^2+B^2+C^2})$。上述最小角的首项为 $t^2/2$ 乘以
 $$
@@ -575,11 +570,7 @@ $$
 
 欧氏首项可直接求出。未扭转时有 $M=t^2+(g^2-1)t^4+O(t^6)$、$|Z_\perp|=t^2+(2g^2-5)t^4+O(t^6)$。扭转 $\tau t^2$ 使首项方向 $e_3$ 变为 $e_3-\tau t^2e_2+O(t^4)$。由行列式恒等式，$A_3$ 沿 $\widehat d$ 的分量为 $gt^5+O(t^7)$，而 $A_2$ 垂直于 $d$。利用 $\widehat d-e_1=O(t^2)$ 及 $A_3-A_2=O(t^4)$，得到
 $$
- \begin{aligned}
- (D(0,t,g,\tau))_2&=\tfrac12\tau t^4+O(t^5),\\
- (D(0,t,g,\tau))_3&=\tfrac12(g^2-4)t^4+O(t^5),\\
- (D(0,t,g,\tau))_1&=gt^5+O(t^6).
- \end{aligned}
+\begin{aligned} (D(0,t,g,\tau))_2&=\tfrac12\tau t^4+O(t^5),\\ (D(0,t,g,\tau))_3&=\tfrac12(g^2-4)t^4+O(t^5),\\ (D(0,t,g,\tau))_1&=gt^5+O(t^6). \end{aligned}
 $$
 
 下求 $D/t^4$ 的轴向分量在 $L=t=0$、$g=\pm2$、$\tau=0$ 的 $L$ 导数。使用法坐标及径向标架，测地线多边形旋转的 $L^3$ 阶曲率项是曲率的空间线性变化在欧氏扇形多边形上的积分。具体而言，径向规范的曲率联络展开为 $A_j(x)=\tfrac12 x^iR_{ij}(p)+\tfrac13 x^ix^k(\nabla_kR_{ij})(p)+O(|x|^3)$，其中共同符号按回返约定选取。对顶点为 $0,P,Q$ 的三角形，径向两边的联络积分为零。沿 $P$ 至 $Q$ 的有向边，若用线性位置参数 $s$，则 $x\times dx=(P\times Q)\,ds$。曲率的常值项给出向量面积，空间导数在三角形重心取值。有序回返的交换子从 $L^4$ 阶开始，法坐标测地线与标架校正、以及光滑曲面终点匹配校正对旋转的贡献也从 $L^4$ 阶开始。顶点为 $0,P,Q$、向量面积为 $T$ 的定向欧氏三角形的一阶矩为 $(P+Q)\otimes T/3$。
@@ -649,11 +640,7 @@ $$
 $$
 对 $0<\delta<\log2$，用 RH 归一的积分显式公式没有非零的 Mangoldt 折线项。常数项和平凡零点求和给出
 $$
- F(\delta)=
- \frac{e^{-\delta/2}}{2Z}
- \left[e^\delta(1+\gamma_{\rm E}-\delta)-\log(2\pi)+1+
- \frac{e^\delta-1}{2}\log(1-e^{-\delta})-
- \frac{e^\delta+1}{2}\log(1+e^{-\delta})\right].
+F(\delta)= \frac{e^{-\delta/2}}{2Z} \left[e^\delta(1+\gamma_{\rm E}-\delta)-\log(2\pi)+1+ \frac{e^\delta-1}{2}\log(1-e^{-\delta})- \frac{e^\delta+1}{2}\log(1+e^{-\delta})\right].
 $$
 展开得到
 $$
@@ -817,10 +804,7 @@ $$
 
 还需确定实际中段占比的符号。在中心平面构型，两欧氏三角形的一阶面积矩之差为 $(u_*-X_*)\otimes T_0/3$。用前面联络的三次项得到
 $$
- \partial_L(h\cdot D_{\rm spin})
- =\frac{(A-C_*)AC_*}{6D}
-   \langle h,\mathcal R_p^{-1}(\nabla_h\mathcal R)_p n\rangle
- =\frac{(A-C_*)AC_*}{6D}\frac{\Delta\lambda}{G}\langle U,n\rangle,
+\partial_L(h\cdot D_{\rm spin}) =\frac{(A-C_*)AC_*}{6D} \langle h,\mathcal R_p^{-1}(\nabla_h\mathcal R)_p n\rangle =\frac{(A-C_*)AC_*}{6D}\frac{\Delta\lambda}{G}\langle U,n\rangle,
 $$
 其中 $G=K_m$、$\Delta=K_t-K_m$、$\lambda=f'/f$。第二个等号来自 $h\perp U$ 及 $\nabla_h U=\lambda h$。由于该轴向方程对其余变量的导数均为零，精确解满足
 $$

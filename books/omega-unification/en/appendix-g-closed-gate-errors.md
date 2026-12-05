@@ -7,8 +7,7 @@
 `ARGUED` See the [transported error model](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport). Use the transported error vectors $z_j=H_jZ_j$ from the gate-word model. Suppose $\sum_jz_j=0$ and let $E=\sum_j|z_j|^2$. The relative error is the ordered product $\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$. Expanding that product and its logarithm gives
 
 $$
-\log(\widehat P P^{-1})=\epsilon^2[B]_\times+O((|\epsilon|\sqrt{mE})^3),
-\qquad B=\frac12\sum_{j>i}z_j\times z_i.
+\log(\widehat P P^{-1})=\epsilon^2[B]_\times+O((|\epsilon|\sqrt{mE})^3), \qquad B=\frac12\sum_{j>i}z_j\times z_i.
 $$
 
 The remainder is uniform when $|\epsilon|\sqrt{mE}$ is sufficiently small, since $\sum_j|z_j|\le\sqrt{mE}$. With $p_0=0$ and $p_j=\sum_{i\le j}z_i$, the cancellation closes the error polygon. Its vector area is $-B$.
@@ -61,8 +60,7 @@ For four steps the exact optimum changes at finite angular budget. Put $\rho_0=8
 
 Use the normalized chronological edge list $(u,v,-u,-v)/4$ with unit $u,v$. Write $A=c+su$, $B=c+sv$, where $c=\cos(\rho/8)$, $s=\sin(\rho/8)$, and the axes are viewed as pure unit quaternions. The signed product is $B^{-1}A^{-1}BA$. Conjugation by $A^{-1}$ rotates $v$ through angle $-\rho/4$ about $u$. Taking the scalar part of $(c-sv)(c+sA^{-1}vA)$ gives
 $$
- \operatorname{Re}(B^{-1}A^{-1}BA)
-     =1-2\sin^4(\rho/8)\bigl(1-(u\cdot v)^2\bigr).
+\operatorname{Re}(B^{-1}A^{-1}BA) =1-2\sin^4(\rho/8)\bigl(1-(u\cdot v)^2\bigr).
 $$
 On the stated interval $\sin^4(\rho/8)\ge1/2$, so one can choose the rhombus angle $\gamma$ to satisfy $\sin^2\gamma=1/(2\sin^4(\rho/8))$. The scalar part vanishes and the principal angle is $\pi$. In the interior the square has a strictly negative scalar part and principal angle $2\arccos|\operatorname{Re}Q|<\pi$. At $\rho=4\pi$ the square gives the signed central value $-1$, while $\gamma=\pi/4$ gives a spatial half-turn. These closed errors preserve the norms, intended gates and assigned clock durations.
 
@@ -340,10 +338,7 @@ The stipulated four canceling transported errors are an additional model of rout
 
 If independent frame rotations must also preserve the oriented common closing chord $V_0$, the pair axis is perpendicular to $V_0$ and the triple axis has normalized chord component $\kappa$ from the actual closed transport formula. Aligning the perpendicular projections by a rotation about $V_0$ minimizes the remaining angle. The exact minimum signed angle is
 $$
- 2\arccos\left(
- \cos(\Omega_2/2)\cos(\Omega_3/2)
- +\sqrt{1-\kappa^2}\sin(\Omega_2/2)\sin(\Omega_3/2)
- \right).
+2\arccos\left( \cos(\Omega_2/2)\cos(\Omega_3/2) +\sqrt{1-\kappa^2}\sin(\Omega_2/2)\sin(\Omega_3/2) \right).
 $$
 This also bounds the original registered angle from below. At short scales $\kappa=\kappa_0+O(t^2)$ with $\kappa_0=ABC/(\sqrt q\sqrt{A^2+B^2+C^2})$. The leading coefficient of this minimum angle is $t^2/2$ times
 $$
@@ -575,11 +570,7 @@ which is smoothly divisible by $t^4$. Here $\omega_{\mathrm{rel}}$ denotes the f
 
 The leading Euclidean terms are explicit. With the untwisted direction, $M=t^2+(g^2-1)t^4+O(t^6)$ and $|Z_\perp|=t^2+(2g^2-5)t^4+O(t^6)$. Twisting through $\tau t^2$ sends $e_3$ to $e_3-\tau t^2e_2+O(t^4)$ at leading order. The determinant identity gives the component of $A_3$ along $\widehat d$ as $gt^5+O(t^7)$, while $A_2$ is perpendicular to $d$. Since $\widehat d-e_1=O(t^2)$ and $A_3-A_2=O(t^4)$, we obtain
 $$
- \begin{aligned}
- (D(0,t,g,\tau))_2&=\tfrac12\tau t^4+O(t^5),\\
- (D(0,t,g,\tau))_3&=\tfrac12(g^2-4)t^4+O(t^5),\\
- (D(0,t,g,\tau))_1&=gt^5+O(t^6).
- \end{aligned}
+\begin{aligned} (D(0,t,g,\tau))_2&=\tfrac12\tau t^4+O(t^5),\\ (D(0,t,g,\tau))_3&=\tfrac12(g^2-4)t^4+O(t^5),\\ (D(0,t,g,\tau))_1&=gt^5+O(t^6). \end{aligned}
 $$
 
 We next compute the $L$ derivative of the axial component of $D/t^4$ at $L=t=0$, $g=\pm2$, $\tau=0$. In normal coordinates with a radial frame, the cubic-in-$L$ curvature contribution to the rotation of a geodesic polygon is the integral of the linear spatial variation of curvature over its Euclidean polygonal fan. In the radial frame the connection has expansion $A_j(x)=\tfrac12 x^iR_{ij}(p)+\tfrac13 x^ix^k(\nabla_kR_{ij})(p)+O(|x|^3)$. On a triangle with vertices $0,P,Q$, the radial sides contribute zero. On the oriented side from $P$ to $Q$, the vector $x\times dx$ equals $(P\times Q)\,ds$ for the linear position parameter $s$. The constant term in curvature gives the vector area and the spatial derivative is evaluated at the triangle centroid. Commutator contributions to the holonomy begin at order $L^4$. Normal-coordinate geodesic and frame corrections to the polygon also begin at order $L^4$ in the rotation, as do the smooth curved endpoint matching corrections. The first moment of an oriented Euclidean triangle with vertices $0,P,Q$ and vector area $T$ is $(P+Q)\otimes T/3$.
@@ -649,11 +640,7 @@ $$
 $$
 For $0<\delta<\log2$ the RH-normalized integrated explicit formula has no active Mangoldt ramp. The constant term and the summation of the trivial-zero terms give
 $$
- F(\delta)=
- \frac{e^{-\delta/2}}{2Z}
- \left[e^\delta(1+\gamma_{\rm E}-\delta)-\log(2\pi)+1+
- \frac{e^\delta-1}{2}\log(1-e^{-\delta})-
- \frac{e^\delta+1}{2}\log(1+e^{-\delta})\right].
+F(\delta)= \frac{e^{-\delta/2}}{2Z} \left[e^\delta(1+\gamma_{\rm E}-\delta)-\log(2\pi)+1+ \frac{e^\delta-1}{2}\log(1-e^{-\delta})- \frac{e^\delta+1}{2}\log(1+e^{-\delta})\right].
 $$
 The exact expansion is
 $$
@@ -817,10 +804,7 @@ It vanishes at the chosen mounting and its $\theta$ derivative is nonzero. At th
 
 It remains to determine the sign of the actual middle-leg fraction. At the centered planar configuration the first-moment difference between the two Euclidean triangles is $(u_*-X_*)\otimes T_0/3$. The cubic connection term used earlier therefore gives
 $$
- \partial_L (h\cdot D_{\rm spin})
-  =\frac{(A-C_*)AC_*}{6D}
-    \langle h,\mathcal R_p^{-1}(\nabla_h\mathcal R)_p n\rangle
-  =\frac{(A-C_*)AC_*}{6D}\frac{\Delta\lambda}{G}\langle U,n\rangle,
+\partial_L (h\cdot D_{\rm spin}) =\frac{(A-C_*)AC_*}{6D} \langle h,\mathcal R_p^{-1}(\nabla_h\mathcal R)_p n\rangle =\frac{(A-C_*)AC_*}{6D}\frac{\Delta\lambda}{G}\langle U,n\rangle,
 $$
 where $G=K_m$, $\Delta=K_t-K_m$ and $\lambda=f'/f$. The second equality uses $h\perp U$ and $\nabla_h U=\lambda h$. Since the other variable derivatives of this axial row vanish, the exact solution satisfies
 $$
