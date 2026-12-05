@@ -738,4 +738,95 @@ $$
 
 **七阶组的证据范围。** 独立精确重建在读取本组生产输入之前完成，随后逐项匹配全部 $58$ 个分量矩、$277$ 个幂矩、$277$ 个正质量及 $76729$ 个首截止核系数。独立 $320$ 位区间复算使用自己重建的矩，对全部 $994$ 个原生有限 Gram 重新求逆；全部预算及 $4970$ 个分项区间与原计算相交。另行复算检查完整端点、所有极限核符号及无限尾部；有号倒数、原生秩和周期相位审计通过 $5255$ 个精确断言。严格小数界与向外二进有理端点比较。这些支持手工数学论证，仍不是 Lean／内核验证。[七阶推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/7990)。
 
+**细化继承因子：三次 $\Phi_{24}$ 使首截止也受控。** 首截止障碍并不要求继续提高新因子 $\Phi_{30}$ 的阶数。保持其七阶倒数、一百二十七阶 $\Phi_{29}$、七阶 $\Phi_{28}$、十五阶 $\Phi_{27}$、三次 $\Phi_{20},\Phi_{21},\Phi_{22},\Phi_{26}$、六十三阶 $\Phi_{23}$、七阶 $\Phi_{25}$、其余继承因子及两个原求积因子，只把 $\Phi_{24}$ 的倒数由一阶改成三次，已足以使新误差盒在每个可逆截止都满足完整平方误差小于一。这仍是**手工推导，未在 Lean 中形式化**。
+
+在 $0\le x\le1$ 上，令
+
+$$
+\begin{aligned}
+f_{24}&=1-x^4+x^8=\tfrac34+(x^4-\tfrac12)^2,\quad z_{24}=1-f_{24}=x^4(1-x^4)\in[0,1/4],\\
+h_{24,1}^-&=1+z_{24},\quad h_{24,1}^+=h_{24,1}^-+\tfrac43z_{24}^2,\\
+h_{24,3}^-&=1+z_{24}+z_{24}^2+z_{24}^3,\quad h_{24,3}^+=h_{24,3}^-+\tfrac43z_{24}^4,\\
+f_{24}h_{24,3}^-&=1-z_{24}^4,\quad f_{24}h_{24,3}^+-1=\tfrac13z_{24}^4(1-4z_{24})\ge0.
+\end{aligned}
+$$
+
+因此 $0<h_{24,3}^-\le1/f_{24}\le h_{24,3}^+$。取 $a=z_{24}^2(1+z_{24})\ge0$，则 $h_{24,3}^--h_{24,1}^-=a$、$h_{24,1}^+-h_{24,3}^+=(1-4z_{24})a/3\ge0$。新因子宽度等于旧宽度的 $z_{24}^2\le1/16$ 倍；这个十六倍改善只属于该因子，不能当作完整误差的缩放。
+
+以 $\widetilde H^{\pm}$ 表示在 $H_{30,7}^{\pm}$ 的多项式产品中替换上述单个因子后的结果，不引入新的有理商。沿用本节完整积分式重建 $\widetilde L,\widetilde U,\widetilde D,\widetilde m,\widetilde b,\widetilde q,\widetilde\omega,\widetilde{\mathcal C},\widetilde{\mathcal B}$，其中 $\widetilde q$ 是新中点，仍保留 Jacobian $4t^3$。倒数产品次数为 $6873,7150$；$\widetilde D,\widetilde m$ 次数为 $28615$，分量被积式次数至多 $29722$。全部 $58$ 个分量矩、$277$ 个幂矩和 $277$ 个严格正质量重新计算，$29$ 个中点坐标全部改变，仍有
+
+$$
+\widetilde b=Z\widetilde\omega,\qquad
+q-\widetilde q\in\widetilde{\mathcal C}\subseteq\widetilde{\mathcal B},\qquad
+\pm\widetilde b\in\widetilde{\mathcal C}.
+$$
+
+非负产品给出 $\widetilde L\ge L_7$、$\widetilde U\le U_7$，同一平移盒论证给出 $\widetilde q+\widetilde{\mathcal B}\subseteq\widehat q_7+\mathcal B_7$。它不直接转移旧截止中心的误差结论，因为中心也改变了。
+
+令 $\widetilde y_M=\mathsf J_M\widetilde q$，以新中点定义完整平方方向误差
+
+$$
+\widetilde{\mathcal F}_M(e)
+=\widetilde y_M^{\top}A\widetilde y_M
+-2\widetilde y_M^{\top}(\widetilde q+e)
++(\widetilde q+e)^{\top}A^{-1}(\widetilde q+e).
+$$
+
+它仍比较同一实 $L^2(0,\infty)$ 中的两个仿射方向；只有 $e=q-\widetilde q$ 对应实际极小方向。原生 $S_{30},Q,Z,A_M,A$ 不变，故可逆性仍恰为整数 $M\ge30$。首截止核的 $76729$ 个系数全为正、精确最小值为 $2$，且
+
+$$
+0.92604050<\widetilde b^{\top}\mathsf J_{30}\widetilde b<0.92604051.
+$$
+
+这个锚能量本身不证明完整方向误差的上界。
+
+**完整有限预算与无限尾部。** 定义 $\widetilde W(J)=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\widetilde\omega_i\widetilde\omega_j$。取 $N=8192$、$\widetilde d_M=\widetilde y_M-\widetilde y_N$，重算同一五项充分预算
+
+$$
+\begin{aligned}
+\widetilde{\mathcal F}_M(e)&\le\widetilde C_M:=\widetilde W(\mathsf J_N)
++2\sum_i\widetilde\omega_i|(Z^{\top}\widetilde d_M)_i|
++\widetilde d_M^{\top}A_N\widetilde d_M\\
+&\quad+\frac{\widetilde y_M^{\top}\mu\widetilde y_M}{N}
++\frac{R_N\lVert\widetilde y_M\rVert^2}{N(N+1)}
+\qquad(e\in\widetilde{\mathcal B}).
+\end{aligned}
+$$
+
+原生维数与相位不变，重新枚举仍给出上述同一 $R_{8192},U_\mu,R_*$。全部 $76729$ 个有序核绝对代价、线性混合项、Gram 位移及两个尾项都保留。全部 $994$ 个有限预算覆盖 $30\le M\le1023$，其最大值在 $M=30$，并有
+
+$$
+\begin{aligned}
+0.9962257898&<\widetilde C_{30}<0.9962257899,\\
+0.9822486272&<\widetilde C_{31}<0.9822486273,\\
+\widetilde W(\mathsf J_{8192})&<0.89720445.
+\end{aligned}
+$$
+
+这只定位充分预算的最大值，不定位实际误差的极值。对所有 $M\ge1024$，保持同一 $L_0,\mathcal D_0,R_0$，令 $\widetilde y_c=(\mathsf J_{1024}-\mathcal D_0/2)\widetilde q$。标量极化与完整误差中的代数抵消给出
+
+$$
+\begin{aligned}
+\lVert\widetilde y_M\rVert
+&\le\lVert\widetilde y_c\rVert+\tfrac12\sqrt{R_0\widetilde q^{\top}\mathcal D_0\widetilde q}
+<\widetilde\nu:=2.83403000,\\
+\widetilde W(\mathsf J_{1024})&<\widetilde\alpha:=0.89765213,\\
+\widetilde{\mathcal F}_M(e)&\le e^{\top}\mathsf J_Me
++\widetilde y_M^{\top}(A-A_M)\widetilde y_M\\
+&<\widetilde\alpha+\widetilde\nu^2\left(\frac{U_\mu}{M}+\frac{R_*}{M(M+1)}\right)
+<0.94982832\quad(e\in\widetilde{\mathcal B}).
+\end{aligned}
+$$
+
+只在标量预算中使用随 $M$ 递减的倒数；没有对不交换矩阵平方推序，也不声称实际误差单调。有限范围与无限尾部合起来给出
+
+$$
+\widetilde{\mathcal F}_M(e)<0.99622579<1
+\qquad(M\in\mathbb Z,\ M\ge30,\ e\in\widetilde{\mathcal B}).
+$$
+
+实际矩误差属于新误差盒，故实际方向也满足这个上界。先前七阶 $\Phi_{30}$／一阶 $\Phi_{24}$ 组在 $M=30$ 的合成端点平方误差仍大于 $1.00056503$，其原中点与原误差盒未被改写；新结论来自重新计算后的不同输入。
+
+**继承因子细化的证据范围。** 独立精确重建先于读取本组生产输入完成，随后完全匹配全部 $58$ 个分量矩、$277$ 个幂矩、$277$ 个正质量与 $76729$ 个首截止核系数，求解残差为零。独立 $320$ 位区间复算使用自己重建的矩，在全部 $994$ 个截止重新建立原生 Gram 并直接求逆，核对完整预算、$4970$ 个分项区间及量化无限尾界；解析审计通过 $5256$ 个精确断言。所有严格小数界都与原始向外二进有理端点比较。这些是手工数学证书，不是 Lean／内核验证，也不把合成端点认定为实际矩误差。[继承因子细化的推导与证据范围](https://github.com/the-omega-institute/trureturing-books/issues/8028)。
+
 先前各组保留各自的维数、中点、误差盒及结论，包括二十九函数一百二十七阶的全截止界 $0.99920190$。本节不使用另有的冻结 RH 定理；这个特定包络的障碍不否定 Nyman 路线，也不证明增长维数稠密性、独立 RH 证明、零点单重性或 Hecke／Dedekind／Artin GRH。

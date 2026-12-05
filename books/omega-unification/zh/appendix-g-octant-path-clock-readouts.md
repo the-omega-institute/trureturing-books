@@ -222,6 +222,24 @@ $$
 把前一万个正纵坐标各包入半径 $3\cdot10^{-9}$ 的区间，用独立算出的完整归一化总量扣除已列权重，把全部遗漏权重计入余弦误差。在上述四个端点分别得到 $(-.467,-.454),(-.515,-.502),(-.548,-.535),(-.480,-.467)$；绝对一致收敛保证 $F$ 连续。对整段作 $300$ 个等宽区间，用前一千对零点及其余权重作同样包围，得到 $.1644<F(2s)<.4103$。把这个界代回四个增益即得条件数。此处的延迟与条件数针对给定的观测制备。[零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [逐项区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437326403)
 :::
 
+<a id="ou-singular-route-continuation"></a>
+
+**在两条看起来相同的路后接上同一个转动，还能分清它们吗？** 上一段通过把延迟加倍恢复了输运。现在固定原来的延迟，改变第二组实验所走的路。取[零点控制标架](#ou-zero-controlled-tangent-frame)的一个奇异延迟，记其平均算子为 $M$。在同一副已标定的原生立方切向标架中反复制备实矩阵 $A$。第一组测量读出 $M(A)$。第二组先走 $A$，再接已知旋转 $R$，最后才用同一个随机标架变换整个复合，读出 $M(RA)$。两组采用相同的标架抽样律，每组用全部保定向立方参考的带符号迹重构平均矩阵。若先把读数平均，再从实验台上转动这个平均矩阵，所得 $R M(A)$ 对原读数相同的两条路仍然相同。
+
+::: {.proposition #prop-ou-singular-route-continuation title="奇异延迟处保留观测等价的续接与恢复输运的转动" status="written-proof" proof="pf-ou-singular-route-continuation" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437657228" request="https://github.com/the-omega-institute/trureturing-requests/issues/1622"}
+定义 $A\sim B$ 为 $M(A)=M(B)$。实矩阵 $L$ 对所有这样的矩阵对均满足 $LA\sim LB$ 的充要条件是 $L$ 为标量矩阵。联合读数 $(M(A),M(RA))$ 的剩余核维数，对恒等、半圈、四分之一圈、三分之一圈立方旋转依次为 $3,1,0,0$。
+:::
+
+::: {.proof #pf-ou-singular-route-continuation}
+核中矩阵为
+$$
+ D=\begin{pmatrix}0&a&c\\a&0&b\\c&b&0\end{pmatrix}.
+$$
+记此空间为 $K$，所求条件为 $LK\subset K$。在 $D=E_{ij}+E_{ji}$ 上考察 $LD$，零对角要求 $L_{ij}=L_{ji}=0$。遍历所有不同的 $i,j$，$L$ 只能是对角矩阵。对称性再要求 $L_{ii}=L_{jj}$。标量矩阵显然满足条件。
+
+联合读数的核由 $D\in K$ 且 $RD\in K$ 给出。对按行写为 $(e_1^\top,-e_3^\top,e_2^\top)$ 的四分之一圈，零对角要求 $b=0$，对称性要求 $a=c=-a$。对三根轴的循环置换，$RD$ 的三个对角元依次读出 $a,b,c$ 的一个排列。对坐标半圈 $\operatorname{diag}(1,-1,-1)$，仅 $b$ 自由。对按行写为 $(e_2^\top,e_1^\top,-e_3^\top)$ 的边轴半圈，剩下 $a=0,\ b=-c$。保定向立方换轴保持 $K$，这些代表覆盖全部旋转类。因此同一奇异延迟下，追加一个已标定的四分之一圈就能再读出原先缺失的三个分量。[代表矩阵、核与条件数复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437657228)
+:::
+
 <a id="ou-positive-lag-frame"></a>
 
 **若只保留一个平均读数，该怎样选择时延？** 沿用上面的四分之一圈标架实验。同一轮只从 $s,2s,\ldots,ns$ 中选一次延迟，选中 $ks$ 的概率为 $p_k$，独立于零点、切向响应和参考。三个基输入及所有参考均使用相同的制备。把带符号的迹读数合并求均值后，四个增益中的 $F(s)$ 都换成 $G_p(s)=\sum_{k=1}^n p_k F(ks)$。以下最坏情形允许任意对称钟概率律，实际宽度一零点律也在其中。可选的倍数指标为 $1,\ldots,n$。
@@ -241,6 +259,61 @@ $$
 若另一组权重也达到最优，由对称两点钟律能实现任意 $f(\theta)$。从 $f(0)=1$ 出发，连续性要求 $f(\theta)\ge-1/n$，否则在达到 $-1/2$ 前就已有更坏的条件数。$f$ 在所有非平凡 $n+1$ 次单位根上的平均值为 $-1/n$，故 $f+1/n$ 在每个这样的根上均为零。非负性给出一阶导数也为零。令 $z=e^{i\theta}$，乘 $z^n$ 后的代数多项式次数不超过 $2n$，已有 $n$ 个不同二重根，只能是 $(1+z+\cdots+z^n)^2$ 的常数倍。$f(0)=1$ 确定该常数与全部权重。由上节的固定底数兰道结论，在实际零点钟和 $s\ne0$ 下至少有一个正权相位使模平方严格为正，因而上界是严格的。[权重证明与有理复算](https://github.com/the-omega-institute/trureturing-requests/issues/1616#issuecomment-7437418946)
 :::
 
+<a id="ou-prime-delay-audit"></a>
+
+**不给每次观测保留延迟标签，还能检查各档延迟的抽取概率吗？** 在 [@prop-ou-positive-lag-frame] 的正延迟实验中，令 $a_k$ 为抽取 $ks$ 的概率，$1\le k\le n$。先独立于零点抽取延迟，再测量结果，整次扫描使用同一组概率。以本书冻结的经典黎曼猜想 [@thm-ou-ch03-imported-rh] 为输入，记 $F$ 为全谱、单位宽度、带符号零点钟的归一迹，合并读数为 $G(s)=\sum a_kF(ks)$。取素数 $p$，在 $s_j=\log(p)/j$ 比较 $G(s)$ 与参考钟 $F(js)$ 的右导数减左导数，把两跳之比记为 $Y_j$。两次扫描可带同一个在 $s_j$ 非零的可微增益，各自也可带可微加性背景。
+
+::: {.proposition #prop-ou-prime-delay-audit title="素数幂斜率对延迟概率的识别与一致稳定边界" status="written-proof" proof="pf-ou-prime-delay-audit" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1617, comments 7437496788, 7437518506 and 7437537987" request="https://github.com/the-omega-institute/trureturing-requests/issues/1620"}
+对每个有限 $n\ge1$，任一素数都能通过以下上三角系统唯一恢复全部延迟概率，$q=p^{-1/2}$。
+
+$$Y_j=(T_na)_j=\sum_{m\le n/j}m q^{m-1}a_{jm},\qquad 1\le j\le n.$$
+
+在输入和归一斜率跳都取最大范数时，存在独立于 $n$ 的逆误差界当且仅当 $p\ge11$。这些素数均可取常数 $9.231$，在 $p=13$ 时可取 $4.785$。在 Octarcon 的前六个素数 $2,3,5,7,11,13$ 中，恰有 $11,13$ 满足此条件。即使只比较两种概率制备，前四个素数的一致界仍然失效。这是已校准跳值的误差界，逐次实验估计导数需另给采样模型。
+:::
+
+::: {.proof #pf-ou-prime-delay-audit}
+实际零点钟的 $F'$ 在 $\log h$ 处有跳 $\Lambda(h)/(Z\sqrt h)$，其中 $h$ 为整数素数幂，$Z>0$ 是全谱归一因子。在给定的 $s_j$ 处，第 $k$ 项恰在 $p^{k/j}$ 为整数素数幂时有跳。唯一分解给出 $k=jm$。链式法则引入 $k$，各幂的冯·曼戈尔特权重均为 $\log p$。除以参考跳 $j\log(p)/(Z\sqrt p)$ 即得公式。由于钟迹连续，可微增益在斜率差中成为公共因子，可微背景贡献为零。对角系数为 $1$，由 $j=n$ 递减即可逐项回代。例如三档概率 $(1/2,1/3,1/6)$ 给出 $Y_3=1/6$、$Y_2=1/3$ 和 $Y_1=1/2+2q/3+q^2/2$。[钟迹斜率与归一](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+定义 $(U_m x)_j=x_{jm}$，越界补零。直接的非对角行和界为 $(1-q)^{-2}-1$；它从素数 $13$ 起小于一。要判定 $11$，用 $H=I-2qU_2$ 左乘。由于 $U_kU_l=U_{kl}$，$HT_n-I$ 的 $U_2$ 项相消，奇数 $m\ge3$ 的系数为 $m q^{m-1}$，偶数 $2k\ge4$ 的系数为 $2k(q^{2k-1}-q^k)<0$。将绝对值求和得到
+
+$$L(q)=\frac1{(1+q)^2}-1+\frac{2q}{(1-q)^2},\qquad \|T_n^{-1}\|_\infty\le\frac{1+2q}{1-L(q)}\quad(L(q)<1).$$
+
+$L$ 随 $q$ 递增，例如其导数为 $2(1+q)/(1-q)^3-2/(1+q)^3>0$。代入 $p=11$ 得 $L<0.82634$，代入 $11,13$ 所得逆范数界分别小于 $9.231,4.785$。
+
+对较小的四个素数，令 $\lambda(k)=(-1)^{\Omega(k)}$，其中 $\Omega$ 按重数计素因子，$\lambda(1)=1$。连续函数 $B_p(\sigma)=\sum_{m\ge1} m q^{m-1}\lambda(m)m^{-\sigma}$ 在正半轴有零点。按 $p=2,3,5,7$ 排列，分别可取 $\sigma$ 在 $(1.0953,1.0954)$、$(0.7416,0.7417)$、$(0.3260,0.3261)$、$(0.0610,0.0611)$ 内。用前 $96$ 项作区间计算，尾绝对值用 $q^{96}(97-96q)/(1-q)^2$ 控制，每个区间均左负右正。令 $x_j=\lambda(j)j^{-\sigma}$。完全乘性使无限行和为零，截去的项满足 $jm>n$，故 $\|T_nx\|_\infty\le (1-q)^{-2}n^{-\sigma}$，而 $x_1=1$。
+
+最后补上 $n$ 项，每项取 $-\sum_{j\le n}x_j/n$。新向量总和为零，首项仍为一。补入项的最大绝对值是 $O(n^{-\min(1,\sigma)})$，因为上述各区间均避开 $1$；其输出至多再乘以行和界 $(1-q)^{-2}$。原向量补零延长时输出也只是尾部添零。将总和为零的新向量的正负部分除以共同质量，得到两种真正的概率制备，输入差与输出差之比仍无界。[素数幂读数](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437496788) · [逆误差界](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437518506) · [定量反例与区间复算](https://github.com/the-omega-institute/trureturing-requests/issues/1617#issuecomment-7437537987)
+:::
+
+<a id="ou-prime-register-selection"></a>
+
+**只读几个素数寄存器，哪些组合足以稳定审计延迟？** 让每个寄存器对同一组固定的延迟概率测量 [@prop-ou-prime-delay-audit] 的归一斜率跳。设 $S$ 为所选素数集合，$x$ 为两种制备的概率差，联合读数误差取 $\max_{p\in S}\|T_{p,n}x\|_\infty$。每个有限 $n$ 的单寄存器系统都可以回代。现在问的是，当延迟档数增多时，能否一直使用同一个误差放大上界。
+
+::: {.proposition #prop-ou-prime-register-selection title="六个素数寄存器中稳定审计所需的极小组合" status="written-proof" proof="pf-ou-prime-register-selection" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1620, comments 7437718405 and 7437828575" request="https://github.com/the-omega-institute/trureturing-requests/issues/1625"}
+在 $\{2,3,5,7,11,13\}$ 的非空子集 $S$ 上，存在一个仅依赖 $S$ 的常数 $C$，使下式对所有有限档数 $n$ 及任意两种概率制备的差 $x$ 同时成立
+
+$$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
+
+当且仅当 $S$ 包含 $\{11\},\{13\},\{3,7\},\{5,7\}$ 四者之一。前两项的充分性由单素数结论给出。后两对可分别取 $C=48$ 和 $20$。
+:::
+
+::: {.proof #pf-ou-prime-register-selection}
+写 $q_p=p^{-1/2}$，令 $U_j$ 将第 $i$ 个输出对应到第 $ij$ 个输入，越界补零。取 $P=\sum_{j=1}^4 c_jU_j/1000$、$Q=\sum_{j=1}^4 d_jU_j/1000$。下表给出两对寄存器的系数，以及 $PT_{p,n}+QT_{s,n}-I$ 的最大范数上界 $D$。
+
+| $(p,s)$ | $(c_1,c_2,c_3,c_4)$ | $(d_1,d_2,d_3,d_4)$ | $D$ 小于 |
+| --- | --- | --- | --- |
+| $(3,7)$ | $(-225,118,71,-47)$ | $(1225,-503,-371,133)$ | $0.943874$ |
+| $(5,7)$ | $(-1042,680,262,-513)$ | $(2042,-1292,-512,813)$ | $0.639427$ |
+
+利用 $U_jU_m=U_{jm}$，对乘积指标至 $80$ 的各项先合并系数再取绝对值。每个 $j$ 的尾由 $\sum_{m>\lfloor80/j\rfloor}m q_p^{m-1}$ 及相应滤波系数的绝对值控制。于是 $C=(\sum_j(|c_j|+|d_j|))/(1000(1-D))$ 是可用上界。增加寄存器只会增加右端的最大值。
+
+任何不包含上述四种组合的子集，都包含于 $\{2,7\}$ 或 $\{2,3,5\}$。对于这两种集合，可分别构造同一个完全乘性函数 $\chi$ 同时消去集合内的所有级数 $B_p=\sum_{m\ge1}m q_p^{m-1}\chi(m)$。对 $\{2,7\}$，在素数 $2,3,5,7$ 上取坐标 $(-0.9741999071,-0.99,-0.99,0.7515936022)$，首末坐标允许在各自中心的 $10^{-6}$ 半径内调整。对 $\{2,3,5\}$，在 $2,3,5,7,11,13,17,19$ 上取 $(-0.95742403,-0.99312445,0.05005393,0.52527,-0.99261,-0.83093,-0.99859,-0.99285)$，允许调整前三个坐标，半径相同。其余素数坐标取零。这些坐标定义未知输入的数学见证。
+
+两份区间证书用中心雅可比逆的二进有理近似 $A$ 校正 $B=(B_p)_{p\in S}$。两素数盒内 $z\mapsto z-AB(z)$ 的最大范数压缩系数小于 $0.000041$，三素数盒内小于 $0.000269$。中心位移分别小于 $5.1\cdot10^{-11}$、$3.663\cdot10^{-9}$，因此两者均将盒映入自身。证书验证 $\det A\ne0$，故不动点为共同零点。前 $160$ 项以后，用 $\sum_{m>160}m q_p^{m-1}$ 盖住函数尾，逐坐标导数的尾用 $\sum_{m>160}m^2q_p^{m-1}$ 盖住。
+
+两组见证均满足 $|\chi(k)|\le k^{-0.0001}$。截取 $x_j=\chi(j)$ 到第 $n$ 项，完全乘性将每个输出化为 $jm>n$ 的负尾和，大小至多 $(1-q_p)^{-2}n^{-0.0001}$，而 $x_1=1$。在后面平均补入总量 $-\sum_{j\le n}x_j$ 的 $n$ 项，新添的最大绝对值也是 $O(n^{-0.0001})$。所有测量输出仍趋零。将正负两部分按共同质量归一，便得到误差比无界的两种概率制备。[两寄存器证书](https://github.com/the-omega-institute/trureturing-requests/issues/1620#issuecomment-7437718405) · [三寄存器证书](https://github.com/the-omega-institute/trureturing-requests/issues/1620#issuecomment-7437828575)
+:::
+
 <a id="ou-octant-gate-tomography"></a>
 
 **从八槽原胞能反读多少素数权重？**　`MODEL / ARGUED` 将 §38.18 的八条体对角射线按三个符号的乘积分成两组，每组四条。再加四条坐标轴，得到三个两两互无偏的实正交基。把 §30.12 的八个槽用于上文的四维编码，一次观察覆盖两个基，每个基的权重各为一半。64 个双侧门中，32 个保留三个基，另外两组各 16 个按相反方向循环置换三基。对任意实四维密度矩阵，先按原槽读一次，再在独立制备上加一个循环门读一次，即可重建全矩阵。只读第一组时，四个不同的坐标轴纯态都有完全相同的八个布居。复态的虚反对称部分也超出这些实测量的范围。
@@ -256,6 +329,44 @@ $$
 一次受控异或唯一读不出的量是六位的总奇偶差，即地址中有偶数个 1 的总权重减去有奇数个 1 的总权重。若两类中各有一个空槽，则非负性恰好把这个差值钉死。以冯·曼戈尔特权重读 $65$ 至 $128$，两类各有 25 和 22 个空槽，差值为 $-0.231656555444\ldots$。若把 $(65536,131072]$ 等分为同样的 64 槽，每槽都有正权重，差值实算为 $-0.00939734446\ldots$。仅凭一次异或的全套精确读数及非负性，它仍可在宽约 $1.82278$ 的区间内变化。固定做两次异或，再测四套翻位设置，即可直接测出该差值。
 
 冻结的经典 RH 通过切比雪夫函数的端点余项约束同一读数。在 $(x,2x]$ 的 64 个等宽槽内，奇偶符号相邻翻转 42 次，逐项求和给出实际奇偶差 $O(x^{-1/2}\log^2 x)$。因此在大尺度上，真实的算术差趋于零，同时一次异或读数与非负性所允许的区间宽度趋于 2。[整数电路、读数与端点余项的复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7395659465)
+
+<a id="ou-hexagram-depth-inputs"></a>
+
+**一个门和两个门可以有同一端点，只凭端点能以多大把握猜对走了哪条路？** 前一读数允许控制地址位。现在保持门词可复位，只改变输入方向。比较一步与指定的 $d\ge2$ 步，两者先验各半；各步独立地从全部 $64$ 门中等概率抽取一门。每个抽到的门都作为有理旋子作用。若用整数寄存器实现，将每个输入的整数代表先乘 $4^d$，中间各步保持所得尺度。每个基本门矩阵的分母均整除四，因此较长门词的每一步都通过整除触发。同一次实验的各次输入都经过已抽定的同一门词，使用同一副已标定标架，每次记下完整的射影输出方向。这样可以改变输入，继续观察同一条隐藏路线。记 $T\simeq A_4$ 为十二个射影正四面体旋转，$V=\{1,i,j,k\}$ 取射影类，$S=T\setminus V$ 为八个卦旋子。
+
+::: {.proposition #prop-ou-hexagram-depth-inputs title="用端点判别一次通过和较长路线" status="written-proof" proof="pf-ou-hexagram-depth-inputs" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Endpoint depth from projective readouts" request="https://github.com/the-omega-institute/trureturing-requests/issues/1626"}
+令 $p=(1+2(-1/2)^d)/3$。取一个 $T$ 中的输入，最佳猜中率为 $L_d=1/2+p(2-3p)/4$。取两个原生输入 $u,v$，若 $vu^{-1}$ 为三阶元，最佳猜中率仍为 $L_d$；若为二阶元，猜中率升至 $U_d=1-(1-p)^2/2$，达到已知完整端点算子的上限。判别一步与两步时，这两个值为 $9/16$ 和 $7/8$。取一个由互素整数四元组 $(2,1,0,0)$ 表示的射影方向，一次读数便能达到 $U_d$。
+:::
+
+::: {.proof #pf-ou-hexagram-depth-inputs}
+本节的原始推导与复算由 loning 贡献。
+
+端点对 $(a,b)$ 的每一侧都在 $T/V\simeq C_3$ 上行走，单步等概率选取两个非零剩余类。第 $d$ 步剩余类为零的概率满足 $p_1=0$、$p_{d+1}=(1-p_d)/2$，解得上式的 $p$。每一陪集内部均匀。一步时两侧剩余类必均非零，$d$ 步时此事件的概率为 $(1-p)^2$。在该事件下，两种深度在 $S^2$ 上有相同的均匀条件分布。因此只要知道两侧剩余类即可达到 $U_d$。
+
+将输入和输出都右乘 $u^{-1}$ 并用 $u$ 共轭右因子，首个输入便归一为恒等元，读出 $h=ab^{-1}$。在 $V$ 与 $S$ 的各自内部，两种深度的读数都等概率。读到 $h\in V$ 的概率分别为 $1/2$ 和 $p^2+(1-p)^2/2$。因 $0<p\le1/2$，读到 $V$ 时猜一步，其余猜 $d$ 步，得到 $L_d$。
+
+取 $x=vu^{-1}$，第二次读数剥去已知左因子 $h$ 后为 $bxb^{-1}$。若 $x$ 为二阶元，因商群 $C_3$ 循环置换 $V$ 中的三个非恒等元，可从此读数得到 $b$ 的剩余类，再用 $h$ 求出 $a$ 的剩余类。若 $x$ 为三阶元，映射 $b\mapsto bxb^{-1}$ 的每一条纤维都是三阶中心化子的陪集，在每个剩余类中恰取一个元素。给定 $h$ 和两侧剩余类，第二次的四种读数在两种深度下都等概率。于是这次观测对判断步数的增益恰为零。
+
+取 $q=(2,1,0,0)$，其共轭固定 $i$ 轴，在 $j,k$ 平面的旋转余弦为 $3/5$、正弦为 $4/5$；它也不把任何体对角线送到另一条或原来那条体对角线上，故 $T\cap q^{-1}Tq=\{1,i\}$。射影类中 $aqb^{-1}=a'qb'^{-1}$ 蕴含 $b^{-1}b'$ 属于此交集且 $a^{-1}a'=q(b^{-1}b')q^{-1}$。因此同一读数的两侧剩余类相同，足以达到 $U_d$。这些猜中率以指定先验为准。若两段历史具有相同的端点作用，要辨认实际步数，还需要[中点读数](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker)一类的观测。[似然计算与全部原生输入对的精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/projective-depth.md)
+:::
+
+<a id="ou-prime-clock-hexagram-depth"></a>
+
+**同一个黎曼零点能同时产生一道门的左右两个卦吗？** 对正虚部 $\gamma$ 和素数 $r$，读出 $j_r(\gamma)=\lfloor 8\{\gamma\log(r)/(2\pi)\}\rfloor$。三位符号按 $-$ 先于 $+$ 的字典序编号。每一步从高度 $H$ 以内的正虚部中按重数等概率抽取一个，各步独立有放回。变更输入时仍重放原来的门词。同一步的左右标签均来自刚抽到的同一个零点。
+
+::: {.proposition #prop-ou-prime-clock-hexagram-depth title="用同一零点的两个素数相位标定双侧门" status="written-proof" proof="pf-ou-prime-clock-hexagram-depth" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Bilateral gates from two prime clocks" request="https://github.com/the-omega-institute/trureturing-requests/issues/1628"}
+$(j_2,j_3)$ 的分布趋向全部 $64$ 个地址的均匀分布，$(j_2,j_2)$ 的分布趋向八个对角地址的均匀分布。若一步与两步等先验，已知完整射影端点算子的极限最佳猜中率依次为 $7/8$ 和 $3/4$。先输入恒等元，再复位输入射影类 $i$，即可分别达到这两个极限。
+:::
+
+::: {.proof #pf-ou-prime-clock-hexagram-depth}
+本节的原始推导与复算由 loning 贡献。
+
+采用本书的经典 RH [@thm-ou-ch03-imported-rh] 和冻结的定底兰道极限 [@thm-ou-fixed-base-landau-cutoff]。对非零整数对 $(m,n)$，唯一分解给出 $2^m3^n\ne1$。在此数与其倒数中取大于一者作为底数，得到正虚部相位和为 $O_{m,n}(H)$，取倒数只使相位和共轭。按重数计的正虚部数渐近于 $H\log H/(2\pi)$。由 Weyl 判据，两个相位在二维环面上等分布，$64$ 个半开矩形的极限质量均为 $1/64$。两次读同一时钟则只得到八个对角标签。固定深度时，每种读数的似然是门址概率的多项式，最佳猜中率是若干对似然取最大值后的有限和，故也收敛。
+
+独立双侧情形由[前一端点计算](#ou-hexagram-depth-inputs)给出 $7/8$。重复时钟所得门只用一个乘积 $a$ 作共轭。单门在 $T/V$ 中的剩余类非零。两个门的乘积以 $1/2$ 概率落入零类，在非零类上与单门具有相同的条件分布。恒等输入的读数固定，而 $i$ 的像能读出剩余类，故猜中率为 $3/4$。
+
+取前一万个正虚部，底数 $(2,3)$ 与 $(2,2)$ 的完整算子最佳猜中率分别恰为 $0.87499748$ 与 $0.749996$。复算时给每个表列虚部取半径 $3\cdot10^{-9}$ 的区间，核定 $\lfloor4\gamma\log(r)/\pi\rfloor\bmod8$；再按地址次数统计一步输出及两步有序乘积的重数。对每种读数取两种深度中较大的先验加权质量，最后求和。所有区间均能唯一判定标签，复位再输入 $i$ 也达到这两个有限表数值。这里的概率对应从该表有放回独立抽取的实验。[零点数据表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [区间核验与整数计数](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/prime-phase-depth.md)
+:::
 
 <a id="ou-octant-two-frame-memory"></a>
 
