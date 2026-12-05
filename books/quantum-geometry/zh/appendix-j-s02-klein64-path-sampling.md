@@ -35,7 +35,31 @@ $$
 
 备足最小批次，一次成功的机会有多大？以预定强度的两拍为例，三帧共用十份输入。记 $s_j=\|P_j\|_F^2$。在这个最小批次上，每台精确仪器的成功概率都是 $\gamma s_1s_2^2$，常数 $\gamma$ 与输入无关。单槽纯化 $B=E_{00}$ 给出 $s_1=s_2=1$。八槽平坦纯化 $B_0=I/\sqrt8$ 则给出 $s_1=1/8$、$s_2=1/8^3$，故它的成功率只有单槽的 $1/8^7$。[最小批次上的成功概率](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7423397791)
 
-若可保存已成功的帧和读数，就能沿已走到的地址只重试当前制备，直至交付完整记录与末帧。设 $T$ 为总共调用初始纯化源的次数，要求在每个实输入上几乎必然交付。考虑 $B_0$ 附近的小对角扰动，第 $j$ 拍的振幅正比于各对角元的 $2^j$ 次方。沿单位切向将一槽调高、另一槽调低，读数分布的导数放大 $2^j$ 倍，Fisher 信息便放大 $4^j$ 倍。把 $k$ 个地址和末帧的一次读数相加，得到 $\mathbb E_{B_0}T\ge\sum_{j=1}^k4^j+4^k$。沿实际地址路径用先导测量选择滤波器，能在保留率只取 $0,1$ 时达到同一量级。因此在深度 $k$ 的二值反馈树上，最坏输入的最优期望调用数为 $\Theta(4^k)$。允许任意 $c_i\in[0,1]$ 时，去相干保迹使相邻拍的谱因子相消。对一般实纯化，已证的最坏期望界为 $\Omega(4^k)$ 和 $O((2+4\sqrt2)^k)$，最优增长率仍开放。若行边缘 $BB^{\mathsf T}$ 在 $\mathbb F_2^3$ 的八个平移下不变，Walsh 基中的计算对任意保留率都给出 $O(4^k)$，且恒取 $c_i=1$ 即可达到这一最坏量级。[对角灵敏度与下界](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7423588634) · [一般实纯化的上界](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425509870) · [平移不变行边缘的上界](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425452955)
+若可保存已成功的帧和读数，就能沿已走到的地址只重试当前制备，直至交付完整记录与末帧。设 $T$ 为总共调用初始纯化源的次数，要求在每个实输入上几乎必然交付。考虑 $B_0$ 附近的小对角扰动，第 $j$ 拍的振幅正比于各对角元的 $2^j$ 次方。沿单位切向将一槽调高、另一槽调低，读数分布的导数放大 $2^j$ 倍，Fisher 信息便放大 $4^j$ 倍。把 $k$ 个地址和末帧的一次读数相加，得到 $\mathbb E_{B_0}T\ge\sum_{j=1}^k4^j+4^k$。沿实际地址路径用先导测量选择滤波器，能在保留率只取 $0,1$ 时达到同一量级。因此在深度 $k$ 的二值反馈树上，最坏输入的最优期望调用数为 $\Theta(4^k)$。
+
+当各拍可以任取保留率时，先看一个固定的地址前缀。去相干保迹，因此相邻两拍的迹可以配对。每对迹之比由一个平方和控制。
+
+::: {.lemma #lem-klein64-spectral-trace-deficit title="迹差的平方和" lean="D5/S3/QuantumBounds/SpectralTracePrefix.matrix_deficit"}
+
+设 $A$ 是 $d$ 阶实对称矩阵，按重数列出特征值 $\lambda_i$，且 $\lambda_r=1$。令 $M=(1+\sqrt d)/2$。则
+
+$$M\operatorname{tr}(A^2)-\operatorname{tr} A=M\sum_{i\ne r}\left(\lambda_i-\frac{1}{2M}\right)^2.$$
+
+从而 $\operatorname{tr}A\le M\operatorname{tr}(A^2)$，等号成立当且仅当每个 $i\ne r$ 都满足 $\lambda_i=1/(2M)$。
+
+:::
+
+::: {.lemma #lem-klein64-spectral-trace-prefix title="反馈前缀的迹乘积" lean="D5/S3/QuantumBounds/SpectralTracePrefix.matrix_prefix"}
+
+设 $A_1,\ldots,A_j$ 为同阶 $d$ 的实对称矩阵，$j\ge1$。各矩阵的特征值均在 $[0,1]$ 内，且每个矩阵都有特征值 $1$。记 $t_i=\operatorname{tr} A_i$、$u_i=\operatorname{tr}(A_i^2)$。给定 $u_0>0$ 和实数 $\ell_i$，若 $\ell_i t_i=u_{i-1}$ 对 $1\le i\le j$ 成立，则
+
+$$u_0\prod_{i=1}^j\ell_i^{-1}=t_j\prod_{i=1}^{j-1}\frac{t_i}{u_i}\le d\left(\frac{1+\sqrt d}{2}\right)^{j-1}.$$
+
+:::
+
+在反馈回路中取 $x_i=\|P_i\|_{\rm op}$、$A_i=P_i/x_i$（$i\ge1$）、$\ell_i=x_i/x_{i-1}^2$ 和 $u_0=\|B\|_F^2/x_0^2$。首拍保留的是 $BB^{\mathsf T}$ 的迹，所以这个取法也适用于非对称的 $B$。$j=1$ 时中间乘积为空，取值为 $1$。把这个前缀界代入复扰动与极化估计，再沿实际地址重试，便得到期望调用数的书面上界。
+
+对一般实纯化，已证的最坏期望界为 $\Omega(4^k)$ 和 $O((2+4\sqrt2)^k)$，最优增长率仍开放。若行边缘 $BB^{\mathsf T}$ 在 $\mathbb F_2^3$ 的八个平移下不变，Walsh 基中的计算对任意保留率都给出 $O(4^k)$，且恒取 $c_i=1$ 即可达到这一最坏量级。[对角灵敏度与下界](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7423588634) · [一般实纯化的上界](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425509870) · [平移不变行边缘的上界](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425452955)
 
 ## 保留精确的对角读数
 
