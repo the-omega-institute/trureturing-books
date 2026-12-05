@@ -752,6 +752,12 @@ $$
 
 同样的刷新概率下，把每条路径与自己再比一次。交叉亏损减去两个自比较亏损的平均值，精确剩下 $(1-q_L)[1-\phi(\delta)]+q_L[\phi(x)-\phi(y)]^2/2$。最后一项在全谱律下为 $O(L^8\log^2(1/L))$，在有限二阶矩下为 $O(L^{12})$，这分别由显式公式的导数界和 $|\phi'(t)|\le |t|\mathbb E[\gamma^2]$ 得到。固定 $q<1$ 时，比较不同方向上自比较校正后的总体亏损，公共因子 $1-q$ 在 $L\to0$ 的方向比极限中约去。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426651946)
 
+<a id="mirror-arc-qomega-coherent-clock-budget"></a>
+
+**模型 · 复走同一对路径时，保留相位值得多少次比较？** 对[等输运路径的谱实验](#mirror-arc-qomega-spectrum-independent-curvature)，设两条路线的标定时延差为 $\delta\sim aL^4>0$。采用理想暗端口，零时延对照从不产生点击。允许在同一轴上用同一带号高度连续积累 $k$ 遍相位，随后以 $p(k\delta)=\mathbb E[1-\cos(k\delta\gamma)]/2$ 的概率点击。各组独立抽取高度，成本为走过的总遍数。
+
+在居中、宽度 $1/2$ 的全谱泊松律下，要以至少 $1-\eta$ 的固定概率看到一次点击，最低成本渐近为 $8Z\log(1/\eta)/[\delta\log(1/\delta)]$。每遍独立读一次即达到此值。若总成本已限制在此量级，则所有 $k\delta$ 一致趋于零，每组的负对数漏检率至多为 $(1+o(1))k\delta\log(1/\delta)/(8Z)$，把各组相加便得下界。对有有限非零二阶矩的固定高度律，逐遍独立读取需要 $\Theta(\delta^{-2})$ 遍；保留相位的最优成本为 $\Theta(\delta^{-1})$。事实上点击总概率不超过 $\mathbb E[\gamma^2]\delta^2(\sum k)^2/4$，而取固定 $s>0$ 使 $p(s)>0$，每组走最接近 $s/\delta$ 的整数遍，固定组数便能达到所需把握度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426563911)
+
 #### 腰部斜向出发时的精确带号等价 {#ou-actual-geodesic-one-two-waist-oblique}
 
 在腰部选取定向出发标架，令子午分量 $a_1=\langle e_1,U\rangle$、$a_3=\langle e_3,U\rangle$ 满足
