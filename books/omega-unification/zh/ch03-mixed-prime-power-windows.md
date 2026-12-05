@@ -415,7 +415,7 @@ $$
 $$
 \frac12+\frac{5354042867}{5000000000000000}.
 $$
-任何只读这两个位的随机化判别都无法提高这个保证值。在 $c_*=1705/1819$，单次回返对两个深度都服从参数 $1/4$ 的伯努利分布。每次独立重抽射线时，任意多个报告在两个深度的联合分布都相同。若始终沿同一隐藏射线独立重复制备，则有判别规则使成功概率随制备数趋于一。
+任何只读这两个位的随机化判别都无法提高这个保证值。在 $c_*=1705/1819$，单次回返对两个深度都服从参数 $1/4$ 的伯努利分布。在这个相关系数下，每次独立重抽射线使任意多个报告在两个深度的联合分布都相同。在同一相关系数下复用隐藏射线，独立重复制备有判别规则使成功概率随制备数趋于一。
 :::
 
 ::: {.proof #pf-ou-shared-preparation-returns}
@@ -443,11 +443,11 @@ H_c=\begin{pmatrix}m&0&r\\0&m&t\\r&t&m\end{pmatrix},\qquad
 $$
 三个特征值为 $m,m\pm\sqrt{r^2+t^2}$。代入已认证的边缘谱，四块的正负惯性依次为 $(0,3),(2,1),(1,2),(3,0)$。内点处与 $D_p$ 作合同变换保留惯性。两块混合谱的 $r,t$ 均非零，唯一异号特征值 $\lambda$ 与 $m$ 异号。由 $(mp_k-\lambda)z_k=-h_k\sqrt{p_kp_3}\,z_3$（$k=1,2$，$h_1=r,h_2=t$），该特征线上三个坐标均非零。
 
-固定内点 $p$，置 $A_c=D_pH_cD_p$、$E=D_qD_p^{-1}$。将 $A_c$ 写成正负两部之差得到 $\|EA_cE\|_1\le\operatorname{tr}(E|A_c|E)$。右边关于 $q$ 是仿射的，并在 $q=p$ 取等。等号恰在两部变换后支撑正交时成立，即 $A_{c,+}^{1/2}E^2A_{c,-}^{1/2}=0$。对 $c=2$，这迫使对角矩阵 $E^2$ 保持满支撑的负特征线，故 $E^2$ 为标量，概率归一化给出 $q=p$。于是两个不同内点的中点值严格大于它们的平均。边界至多支撑两个字符，其比在 $L$ 中某非零元素上平凡，故两者同属一个二维 Pauli 特征空间。前文界给出边界优势小于 $0.02784147550007781$，而内点 $(7,14,19)/40$ 的值超过 $0.02866518894$。连续性、紧致性与严格凹性给出唯一内点最优概率。[对角概率的完整证明](https://github.com/the-omega-institute/trureturing-experiments/blob/c2873fbf726424e5d91b6080e3ac3ac8aa347132/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/stabilizer-probability-uniqueness.md)
+固定内点 $p$，置 $A_c=D_pH_cD_p$、$E=D_qD_p^{-1}$。将 $A_c$ 写成正负两部之差得到 $\|EA_cE\|_1\le\operatorname{tr}(E|A_c|E)$。右边关于 $q$ 是仿射的，并在 $q=p$ 取等。等号恰在两部变换后支撑正交时成立，即 $A_{c,+}^{1/2}E^2A_{c,-}^{1/2}=0$。对 $c=2$，这迫使对角矩阵 $E^2$ 保持满支撑的负特征线，故 $E^2$ 为标量，概率归一化给出 $q=p$。于是两个不同内点的中点值严格大于它们的平均。边界至多支撑两个字符，其比在 $L$ 中某非零元素上平凡，故两者同属一个二维 Pauli 特征空间。前文界给出边界优势小于 $0.02784147550007781$，而内点 $(7,14,19)/40$ 的值超过 $0.02866518894$。连续性、紧致性与严格凹性给出唯一内点最优概率。[对角概率的完整证明](https://github.com/the-omega-institute/trureturing-experiments/blob/768013a73e5e3312d5eef9635abb661345f05687/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/stabilizer-probability-uniqueness.md)
 
 任意最优密度矩阵 $\rho$ 经 $L$ 平均后仍最优，因此其对角就是上述 $p$。令 $|\Omega\rangle=\sum_{k=1}^3|k,k\rangle$，将带权 Pauli 施于第一因子，得 $J=\sum_g w_g(P_g\otimes I)|\Omega\rangle\langle\Omega|(P_g^\dagger\otimes I)$。写 $A=(I\otimes D_p)J(I\otimes D_p)$，$E=I\otimes(\sqrt{\rho^\top}D_p^{-1})$，$G=E^\dagger E$。四个互相正交的空间 $V_c=\operatorname{span}\{P_c|k\rangle\otimes|k\rangle\}$ 承载 $A$ 的四块 $A_c$，因为每个 $P_c$ 对字符作不同的平移。$|A|$ 也分成这四块，每块作信号偏迹后为对角矩阵。$D_p^{-1}\rho^\top D_p^{-1}$ 对角元均为一，故 $\operatorname{tr}(G|A|)=\|A\|_1$。最优性给出 $\|EAE^\dagger\|_1=\|A\|_1$。再用同一正负支撑等号条件，$G$ 必须保持 $A$ 的负特征空间。
 
-整个 $V_0$ 属于负空间。对每个 $|k,k\rangle$，$G|k,k\rangle$ 在其他每个陪集上的投影至多沿一条坐标轴，因为固定 $k$ 后各 $j\ne k$ 的 $|k,j\rangle$ 属于不同的平移。$V_2$ 的负空间是一条满支撑直线，$V_8$ 的负空间与一条满支撑直线正交，$V_{10}$ 全正，三者的负空间都不含坐标轴。因此这些投影全为零，$\rho$ 的全部非对角元随之为零。此论证也适用于奇异的候选 $\rho$，从而确定最优态及其施密特秩。[完整复密度矩阵的证明与四块谱证书](https://github.com/the-omega-institute/trureturing-experiments/blob/60b01ce9e200144f1666692c93de79a303dde8de/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/stabilizer-signal-uniqueness.md)
+整个 $V_0$ 属于负空间。对每个 $|k,k\rangle$，$G|k,k\rangle$ 在其他每个陪集上的投影至多沿一条坐标轴，因为固定 $k$ 后各 $j\ne k$ 的 $|k,j\rangle$ 属于不同的平移。$V_2$ 的负空间是一条满支撑直线，$V_8$ 的负空间与一条满支撑直线正交，$V_{10}$ 全正，三者的负空间都不含坐标轴。因此这些投影全为零，$\rho$ 的全部非对角元随之为零。此论证也适用于奇异的候选 $\rho$，从而确定最优态及其施密特秩。[完整复密度矩阵的证明与四块谱证书](https://github.com/the-omega-institute/trureturing-experiments/blob/768013a73e5e3312d5eef9635abb661345f05687/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/stabilizer-signal-uniqueness.md)
 :::
 
 <a id="ou-prime-complex-window-address-tradeoff"></a>
