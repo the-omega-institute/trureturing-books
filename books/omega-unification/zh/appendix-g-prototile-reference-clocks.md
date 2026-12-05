@@ -367,6 +367,26 @@ $$b_{uv}=\tfrac{b^4}{8}[(1+u^2x^2)^2+4u^2v^2x^2],\qquad y_{uv}=\tfrac{b^4}{2}uvx
 $$G_{14}=L_{i,-j}T_i,\qquad G_{65}=L_{-j,k}T_{-j},\qquad G_{910}=L_{i,k}T_i.$$
 绕行臂多带一次正四分之一圈的标架转动，恰好抵消球面短弧的相对输运 $L_{i,k}^{-1}L_{-j,k}L_{i,-j}=T_i^{-1}$。若按同一弧速行走，直达和绕行弧长分别为 $\pi/2$ 和 $\pi$。若另以 $\log N$ 为比较钟，两臂计时相同。全表共有 $640$ 条带符号原生作用相等的一步与两步关系，其中 $9$ 条还保留地址乘积，$54$ 条的乘积偏差取正比值或其倒数后为一个素数，余下 $577$ 条的折合比值含有其他因子结构。这里枚举的是门表，具体 FRACTRAN 程序决定可执行的路径。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7411693891)
 
+**端点作用相等时，需要知道多少中途脉冲信息才能分辨路线？** 沿用上文的原生门 $U,V,W$，分别由 $u=(1+i-j-k)/2$、$v=(1-i-j+k)/2$、$w=(1+i-j+k)/2$ 共轭作用，且 $VU=W$。取 $s_a=(1,\pm1,\pm1,\pm1)/2$，按负号在前的字典序编号 $a=0,\ldots,7$。从 $64$ 个双侧脉冲 $P_{ab}:q\mapsto s_a q\bar s_b$ 中等概率抽一个，两条路线先验相等。直达路线在第一道门前放脉冲，分段路线在两道门之间放脉冲，得到 $WP_{ab}$ 与 $VP_{ab}U$。制备先于脉冲信息，终端测量可读取脉冲的一个确定性标签。
+
+::: {.proposition #prop-ou-native-pulse-tags title="辨别两条原生路线所需的最少脉冲标签" status="written-proof" proof="pf-ou-native-pulse-tags" repository="https://github.com/the-omega-institute/trureturing-experiments" source="How much information about an intermediate pulse distinguishes two equal native routes?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1645"}
+完全隐藏均匀脉冲时，两条路线的终端通道相同。给出完整标签，最优成功率为 $31/32$，一组固定的四维最大纠缠输入即可达到。纯输入要达到此值，其信号的约化密度必须为 $I/4$。终端标签取**九个值**恰能保留这一成功率，定长二进制标签需要四位。
+:::
+
+::: {.proof #pf-ou-native-pulse-tags}
+撤销共同的 $W$ 后，两条路线分别给出 $P_x$ 与 $P_{\pi x}$，其中 $x=(a,b)$，$\pi=(0\,5\,6)(1\,7\,2)$ 同时作用在两个编号上并固定 $3,4$。置换保持均匀分布。相对算子 $P_x^\dagger P_{\pi x}$ 的左右两因子分别为 $s_a^{-1}u^{-1}s_a u$ 与 $s_b^{-1}u^{-1}s_bu$。在每侧整数四元数乘法给出四个射影坐标轴 $1,i,j,k$ 各两次。其中四个双侧脉冲透明，其余六十个相对算子都无迹。最大纠缠输入的输出重叠等于相对迹除以四，故最优率为 $(60+4/2)/64$。若纯输入达到此值，它对十五个非恒等双侧坐标算子的期望全为零。这些算子与恒等构成 Hilbert–Schmidt 正交基，故约化信号态为 $I/4$，任一此类纯化给出相同的输出内积。混合制备达到最优时，分解中的每个非零权重纯态都要用同一解码器达到最优。
+
+记 $J_x$ 为最大纠缠输入经 $P_x$ 后的态。同标签的移动脉冲必须满足 $\langle J_x,J_{\pi y}\rangle=\langle J_y,J_{\pi x}\rangle=0$，此条件也足以用投影区分两条输出支撑。四个透明脉冲可任取标签。内积按左右因子分解为 $\langle J_{(a,b)},J_{(c,d)}\rangle=\langle s_a,s_c\rangle\langle s_b,s_d\rangle$。单侧内积为零恰在两个三位符号串的 Hamming 距离等于二时。
+
+令 $F=\{3,4\}$、$M=\{0,1,2,5,6,7\}$。移动脉冲的边界由 $M\times F$ 与 $F\times M$ 两部分组成，各有十二点。以下小表可直接代入上述距离判据核对。一个标签内的两个 $M\times F$ 点必须同属一行 $r$。若该行两点 $(r,3),(r,4)$ 都在此类，则所有相容的 $M\times M$ 点都在第 $r$ 行，所有相容的 $F\times M$ 点都在第 $f(r)$ 行，其中
+$$
+(r,f(r))=(0,3),(1,4),(2,4),(5,3),(6,3),(7,4).
+$$
+互换两坐标也成立，故该类至多容纳一个反向边界点。每个标签最多三个边界点。若八个标签均用足容量，设其中 $r_0$ 类含一对同行边界点，$c_0$ 类含一对同列边界点。计数给出 $2r_0+c_0=r_0+2c_0=12$，即各四类。至多四行、四列无法覆盖 $6\times6$ 内部，至少漏掉四点。
+
+反过来，为六个移动行各设一类，纳入该行八点，依次再加入 $(3,0),(4,0),(4,1),(3,1),(3,2),(4,2)$。最后给 $j=5,6,7$ 各一类，收入 $(3,j),(4,j)$。这九类恰分割六十个移动脉冲，逐对代入内积均满足正交条件。[原始证明、精确枚举与九类解码表](https://github.com/the-omega-institute/trureturing-experiments/blob/12c1d00e9d348e7001c1cfbf68a031c9705b00ed/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-pulse-intervention.md)
+:::
+
 <a id="mirror-arc-qomega-native-splice-rational-clocks"></a>
 
 **原生门 $14,65,910$ 的两条正交路线，能在有理射线处切换速率，同时对齐外钟和内钟吗？** `MODEL` 沿实单位球的短弧运动，令每条正交边长为 $\ell$。把八分弧元的横向分量解释为沿弧速度 $v(r)=2r/(1+r^2)$，以 $c(r)=(1-r^2)/(1+r^2)$ 作为随行钟速。参数取 $0<r<1$ 的有理数。路长 $s$、实验室时间 $T$ 与积分内钟 $\tau$ 满足 $(T+\tau)/s=1/r$、$(T-\tau)/s=r$。直达臂前后半弧分别取 $1/20,3/4$，换速射线为 $[i+k]$。绕行两边分别取 $3/20,1/4$，在 $[-j]$ 换速。逐段相加，两路均有
