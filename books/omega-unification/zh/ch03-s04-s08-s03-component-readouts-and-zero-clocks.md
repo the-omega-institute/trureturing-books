@@ -397,7 +397,7 @@ $$
 **时延缩短时，四份参考比特能分辨什么？** `MODEL` 沿用[四比特时钟共用实验](#prop-ou-clock-sharing-separable)，第四个时钟复用第三次抽样。可见度 $0<v\le1$ 在整个实验中固定。每次试验独立抽取一个公平隐藏符号，由四个比特共用。记 $P_{\rm joint}$ 为联合测量所能达到的最大成功率，每一种两实验室分割都有协议达到该值。记 $P_{\rm sep}$ 为四个位点采用完全可分测量时的最大成功率。所辨别的标签是时钟的共用方式。
 
 ::: {.proposition #prop-ou-short-time-clock-cutoff title="短时二分优势与移动截断边界" status="written-proof" proof="pf-ou-short-time-clock-cutoff" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7434740119 and request #1583, comment 7434784686" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
-前述[四比特判别命题](#prop-ou-clock-sharing-separable)给出 $P_{\rm joint}-P_{\rm sep}=v^4(G-L_{\rm opt})/96$。其中 $A,B,C$ 由 $F(t),F(2t),F(3t),F(4t)$ 决定。下文的 $C_H$ 将同一公式应用于重新归一后的截断时钟。
+前述[四比特判别命题](#prop-ou-clock-sharing-separable)给出 $P_{\rm joint}-P_{\rm sep}=v^4(G-L)/96$。其中 $A,B,C$ 由 $F(t),F(2t),F(3t),F(4t)$ 决定。下文的 $C_H$ 将同一公式应用于重新归一后的截断时钟。
 
 对完整的成对零点钟，正纵标按重数计数，权重为 $2/((1+\gamma^2)Z)$，其中 $Z=\xi'(3/2)/\xi(3/2)$。当 $t\downarrow0$ 时，
 
@@ -442,13 +442,13 @@ A\sim4H_0^2,\qquad B\sim-2H_0,
 \qquad C\sim-\alpha t\log(729/256).
 $$
 
-$C$ 的 $t\log(1/t)$ 线性项抵消，因为对 $\delta_k=1-F(kt)$，其线性部分为 $-\delta_4-2\delta_1+2\delta_3$。因此当 $t$ 足够小时 $A>0$、$B<0$、$C<0$。定义 $L_{\rm opt}$ 的凹目标函数在 $r=1$ 处的导数为
+$C$ 的 $t\log(1/t)$ 线性项抵消，因为对 $\delta_k=1-F(kt)$，其线性部分为 $-\delta_4-2\delta_1+2\delta_3$。因此当 $t$ 足够小时 $A>0$、$B<0$、$C<0$。定义 $L$ 的凹目标函数在 $r=1$ 处的导数为
 
 $$
 -\frac{A(-B)}{-B-A}+\frac{(-B)(-C)}{-B-C}.
 $$
 
-由于 $A\ll -C\ll -B$，这个导数为正，最大值在 $r=1$ 处取得，且 $G-L_{\rm opt}=2A$。代入两个成功率公式，便得到
+由于 $A\ll -C\ll -B$，这个导数为正，最大值在 $r=1$ 处取得，且 $G-L=2A$。代入两个成功率公式，便得到
 $v^4t^2\log^2(1/t)/(48Z^2)$ 的渐近差。
 
 对有限对称谱写 $m_j=\mathbb E\Gamma^j$，并令 $V=m_4-m_2^2$。至少两个不同绝对纵标且权重为正时 $V>0$。在零点作余弦级数展开，得到

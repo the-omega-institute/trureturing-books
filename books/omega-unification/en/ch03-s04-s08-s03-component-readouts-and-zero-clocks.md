@@ -408,7 +408,7 @@ Indeed, $\gamma^2/(1+\gamma^2)=1-1/(1+\gamma^2)$ gives $\mathbb E_H\gamma^2=2N(H
 **How does a short delay change what the four reference bits can distinguish?** `MODEL` Use the [four-bit clock-sharing experiment](#prop-ou-clock-sharing-separable). The fourth clock repeats the third draw. The visibility $0<v\le1$ is fixed throughout the experiment. Each trial draws one independent fair hidden sign shared by all four bits. Write $P_{\rm joint}$ for the maximum success over joint measurements, attainable by a protocol for every partition into two laboratories, and $P_{\rm sep}$ for the maximum with a fully separable POVM across all four bits. The label being inferred is the clock-sharing preparation.
 
 ::: {.proposition #prop-ou-short-time-clock-cutoff title="Short-time bipartite advantage and moving-cutoff boundary" status="written-proof" proof="pf-ou-short-time-clock-cutoff" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7434740119 and request #1583, comment 7434784686" request="https://github.com/the-omega-institute/trureturing-requests/issues/1583"}
-The preceding [four-bit discrimination proposition](#prop-ou-clock-sharing-separable) gives $P_{\rm joint}-P_{\rm sep}=v^4(G-L_{\rm opt})/96$. Its $A,B,C$ depend on $F(t),F(2t),F(3t),F(4t)$. Below, $C_H$ is that same coefficient computed with the normalized retained law.
+The preceding [four-bit discrimination proposition](#prop-ou-clock-sharing-separable) gives $P_{\rm joint}-P_{\rm sep}=v^4(G-L)/96$. Its $A,B,C$ depend on $F(t),F(2t),F(3t),F(4t)$. Below, $C_H$ is that same coefficient computed with the normalized retained law.
 
 For the complete paired zero clock, positive ordinates are counted with multiplicity and have weights
 $2/((1+\gamma^2)Z)$, where
@@ -457,14 +457,14 @@ A\sim4H_0^2,\qquad B\sim-2H_0,
 $$
 
 The coefficient of $t\log(1/t)$ cancels in $C$, because its linear part is
-$-\delta_4-2\delta_1+2\delta_3$ for $\delta_k=1-F(kt)$. Hence $A>0$, $B<0$, and $C<0$ for small $t$. The derivative at $r=1$ of the concave objective defining $L_{\rm opt}$ is
+$-\delta_4-2\delta_1+2\delta_3$ for $\delta_k=1-F(kt)$. Hence $A>0$, $B<0$, and $C<0$ for small $t$. The derivative at $r=1$ of the concave objective defining $L$ is
 
 $$
 -\frac{A(-B)}{-B-A}+\frac{(-B)(-C)}{-B-C}>0
 $$
 
 for sufficiently small $t$, since $A\ll -C\ll -B$. The maximum is therefore at $r=1$, and
-$G-L_{\rm opt}=2A$. Substitution into the two success formulas gives the stated
+$G-L=2A$. Substitution into the two success formulas gives the stated
 $v^4t^2\log^2(1/t)/(48Z^2)$ gap.
 
 For a finite symmetric catalogue write $m_j=\mathbb E\Gamma^j$ and
