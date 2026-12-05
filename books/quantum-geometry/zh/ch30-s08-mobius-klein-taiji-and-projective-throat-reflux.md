@@ -316,6 +316,28 @@ Bredon 与 Wood（1969，`文献结果`）给出了 $\mathbb{RP}^3\cong L(2,1)$ 
 **瓶形浸入的自交与第四坐标嵌入实验卡（`lawson-s3-lift-zero-self-intersection`）。** $\lambda=0$ 时，瓶颈与瓶壁在三维交线上有重合点。沿播放栏将 $\lambda$ 推至 $1$，放大镜以三维位移示意第四坐标 $w=\sin 2u$ 分开两支（`MODEL`）。追踪交线的采样最小高度差约为 $1.698$，网格同桶近碰计数归零。正文的手工推导给出所有 $\lambda\ne0$ 时的光滑嵌入。
 :::
 
+### 各个平坦地址代数需要多少曲率？
+
+沿锥点绕行会改变八个有理地址坐标上的算子。考虑仅在四个顶点分歧的连通覆盖。在填回锥点的覆盖曲面上，保留所有锥点小回路都逐点固定的最大算子纤维。沿曲面上其他闭路输运，纤维中的算子仍可能发生变化。
+
+::: {.theorem #thm-klein64-flat-curvature title="平坦地址纤维及其每层曲率代价" status="written-proof" proof="pf-klein64-flat-curvature" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Flat address fibers and curvature" request="https://github.com/the-omega-institute/trureturing-requests/issues/1550"}
+所有可能的纤维代数如下，矩阵系数域取 $\mathbb Q$。每行都有一个覆盖，同时达到该行的最小次数和最小的每层负角亏总量。
+
+| 纤维代数 | 维数 | 最小覆盖次数 | 每层最小负曲率质量 |
+| --- | ---: | ---: | ---: |
+| $M_2(\mathbb Q)^4$ | 16 | 1 | $4\pi$ |
+| $M_4(\mathbb Q)^2$ | 32 | 6 | $20\pi/3$ |
+| $M_8(\mathbb Q)$ | 64 | 2 | $8\pi$ |
+:::
+
+::: {.proof #pf-klein64-flat-curvature}
+在去掉锥点的覆盖曲面上，记闭路输运在 $S_4$ 中的像为 $H$，各锥点小回路在 $H$ 中生成的正规子群为 $N$。局部次数为 $e$ 的提升小回路作用为某个非恒等双换位的 $e$ 次幂的共轭。因此 $N$ 包含在正规四元群 $V_4$ 中。八个坐标由两个正则 $V_4$ 集合组成。当 $|N|=4,2,1$ 时，有理特征标重数分别为 $(2,2,2,2)$、$(4,4)$ 和 $(8)$，取中心化代数即得表中三行。设覆盖次数为 $D$，顶点 $i$ 的不同提升数为 $L_i$。负角亏总量除以层数等于 $12\pi-(2\pi/D)\sum_i L_i$。原曲面达到首行。末行要求所有局部次数均为偶数，在四个顶点都简单分歧的连通二重覆盖上达到下界。[锥点小回路对地址算子的作用](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)
+
+对中间一行，写 $N=\langle a\rangle$，其中 $a$ 是双换位。因 $H$ 中的元素均与 $a$ 交换，覆盖必先经过与 $C_{S_4}(a)$ 的逆像对应的三重覆盖。三层用 $V_4$ 的三个非恒等元标记，输运以共轭作用于这些标记。底曲面的每个锥点小回路都固定三层，其中恰有一层的提升小回路属于 $\langle a\rangle$：余类 $gC_{S_4}(a)$ 满足此条件当且仅当 $gag^{-1}$ 等于底曲面小回路的像。另两层上方后续的局部次数必须为偶数。写 $D=3m$，则 $m$ 为偶数且 $L_i\le m+2(m/2)=2D/3$，每层负曲率质量至少为 $20\pi/3$。
+
+在中间曲面上取二重覆盖，在八个不相容的提升点简单分歧，在四个相容提升点上无分歧。给上述八个小回路赋二元特征标一，给其余小回路和曲面生成元赋零，满足曲面关系且为满射。八个不相容的小回路在新覆盖上作用为恒等，其余四处仍给出 $\langle a\rangle$。所得覆盖次数为六，每个底顶点的提升数 $L_i=4$。负曲率原子质量为 $40\pi$，面的正曲率质量为 $24\pi$，欧拉示性数为 $-8$。[三档锐界与六重覆盖构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430923522)
+:::
+
 ---
 
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
