@@ -588,6 +588,24 @@ $$
 若 $k=2f$，取两个不同构的 $f$ 维不可约二元 $C_p$ 模；这样的模有 $(p-1)/f\ge2$ 个。在它们的直和上取仿射作用，用循环指数写两个交叉帽为 $(0,1),(v,-1)$，其中 $v$ 在两个直和项上的分量都非零。两极小多项式互素，故 $v$ 的轨道张成整个直和。两个生成元的平方之积是非零二阶平移，两个交叉帽都是奇阶，另三条子午圈取单位元。这就达到下界。[群分类与取等覆盖](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433013111)
 :::
 
+::: {.theorem #thm-klein64-mersenne-permanent title="梅森奇因子的永久曲率阈值" status="written-proof" proof="pf-klein64-mersenne-permanent" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Earliest permanent curvature floor at a Mersenne odd part" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设 $p=2^f-1$ 为素数，$f\ge5$。对原 Klein 瓶上的正规覆盖，要求完整输运 $S_4$ 和局部惯性群 $V_4$。在次数 $2^kp$，每层最小负曲率质量从 $k=2f$ 起恒为 $5\pi$，且这是最早的永久阈值。例如 $p=31$ 时阈值为 $10$。若 $n$ 是 $p$ 的奇倍数，则 $k\ge 2f$ 时次数 $2^kn$ 也达到 $5\pi$。
+:::
+
+::: {.proof #pf-klein64-mersenne-permanent}
+要在每一档构造一组甲板变换，使唯一非平凡的周边元恰为二阶。取交叉帽生成元 $x,y$，令 $w=x^2y^2$。在 $\Delta=\langle x,y\mid x^p=y^p=w^2=1\rangle$ 中，平方在各个 $p$ 阶循环群内可逆，故这是 $(p,p,2)$ 三角群。将 $x,y$ 送到 $C_p$ 中的 $1,-1$。核 $K$ 对应的球面有 $p$ 个二阶锥点，锥生成元的乘积为一。模二 Frattini 商 $K/(K^2[K,K])$ 因而是维数 $p-1$ 的增广模，$C_p$ 循环置换所有锥点。由于 $2$ 模 $p$ 的阶为 $f$，每个非平凡单模各出现一次，维数都为 $f$。令 $F=\mathbb F_{2^f}$，取 $p$ 阶元 $\alpha$。以乘法 $\alpha,\alpha^{-1}$ 给出的单模 $U,U^*$ 不同构，因为 $f$ 为奇数。
+
+先构造一串二群 $A_i$。在 $K$ 的 pro-$2$ 完备化中取一个词，使其 Frattini 像恰在 $U,U^*$ 两个分量上非零。两个极小多项式互素，所以该向量的循环轨道张成 $U\oplus U^*$。商去该词的 $p$ 个旋转像的闭正规闭包，所得 $A$ 的生成秩为 $d=p-1-2f$。球面表示消去最后一个锥生成元后只需 $p$ 个平方关系，加上这批词至多有 $2p$ 个关系。对 $f\ge5$ 有 $p\ge4f+3$，故 $d^2\ge(p+1)^2/4>8p$。Golod–Shafarevich 不等式给出 $A$ 无限。其下指数二中心列给出共尾的有限商，在每步有限半直积中取主列细分。每个二群主因子都是初等阿贝尔群。正规二群在其上的不动点非零，且不动子空间在整个半直积下不变，故作用经过 $C_p$。于是 $u_i=\log_2|A_i|$ 从零无界上升，每步增加 $1$ 或 $f$。所有 $A_i$ 的 Frattini 商都是 $A$ 的 Frattini 商的商模，它们的单因子均在 $U,U^*$ 以外。[Ershov 的 Golod–Shafarevich 不等式，定理 3.4(a)](https://arxiv.org/pdf/1206.0490#page=13)
+
+再构造连续 $f$ 档的二群 $B_j$。给 $F^3$ 赋予 Heisenberg 乘法
+$$
+(a,b,c)(A,B,C)=(a+A,b+B,c+C+aB).
+$$
+换位子张成整个中心 $(0,0,F)$，Frattini 商为前两个坐标。令 $t$ 在三坐标上分别乘 $\alpha,\alpha^{-1},1$。在半直积中取 $x=t,\ y=(1,1,c)t^{-1}$。其 $p$ 次幂 $y^p$ 在中心，调节 $c$ 可令 $y^p=1$，因为 $p$ 为奇数。$yx$ 的循环轨道张成整个 Frattini 商，故这两个元素生成半直积。$w$ 的前两个坐标为 $\alpha^2+\alpha,\alpha^{-2}+\alpha^{-1}$，所以 $w^2$ 的中心坐标为非零元 $\alpha+\alpha^{-1}$。在中心商去一个包含此元的子空间，可让余下中心的维数取遍 $j=0,\ldots,f-1$。$w$ 在所得商中恰为二阶，二群核 $B_j$ 的阶为 $2^{2f+j}$，其 Frattini 商为 $U\oplus U^*$。
+
+用同一对 $x,y$ 将 $K$ 映入 $A_i\times B_j$。其像满射到两个因子，且在共同的 $x$ 作用下不变。若像为真子群，Goursat 引理给出两个有限二群的非平凡公共商，商同构与 $x$ 可交换。这个公共商有非零 Frattini 商，须同时为两边 Frattini 商的商模，而两边无共同单因子。故核的像是整个直积。得到的甲板群阶为 $2^{u_i+2f+j}p$，$w$ 恰为二阶，两个交叉帽均为奇数阶。由本节的单分歧点判据，此群实现 $5\pi$。各区间 $[2f+u_i,3f-1+u_i]$ 的起点之差至多为 $f$，覆盖所有 $k\ge2f$。前一推论在 $k=2f-1$ 给出严格大于 $5\pi$ 的值，故阈值精确。对 $p\mid n$，将生成元与 $C_n$ 中的 $1,-1$ 配对，提升后的 $y^p$ 生成 $C_n\to C_p$ 的核，周边仍为二阶。[构造与阈值证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433808504) · [奇倍数提升](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7432463831)
+:::
+
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
 
 喉道模型用子午射线表示内外两叶。把四元数 $q=w+x\mathbf i+y\mathbf j+z\mathbf k$ 写成坐标 $(w,x,y,z)$，定义实线性算子 $\mathcal{J}(q)=\overline q\mathbf i$。左乘得到的算子 $\mathcal{J}_L(q)=\mathbf i\overline q=(x,w,z,-y)$ 是 $\mathcal J^{-1}$，保范数，行列式同为 $-1$，在子午平面上作用相同。直接展开右乘可得以下恒等式（`手工推导`）。
