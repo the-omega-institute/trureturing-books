@@ -216,5 +216,6 @@
   - [I.3 CM Prime Errors, Explicit Formulas, and Weil Positivity](appendix-b-cm-arithmetic-tests.md)
   - [I.4 CM Weil Localization and Short-Window Obstructions](appendix-b-cm-localization.md)
     - [I.4.1 Complete Mixed Lower Bounds for Five, Seven, and Nine Sectors](appendix-b-cm-five-sector.md)
+      - [I.4.1.1 Exact Endpoints for Complete Eleven-Sector Matching Blocks](appendix-b-cm-endpoints.md)
   - [I.5 CM Cell Schur Certificates and Inverse Bounds](appendix-b-cm-schur-inverses.md)
   - [I.6 CM Multilevel Elimination and Signed Gamma Comparison](appendix-b-cm-multilevel-schur.md)
