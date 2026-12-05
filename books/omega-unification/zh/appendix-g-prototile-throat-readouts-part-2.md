@@ -68,6 +68,14 @@ $$\cos A\cos B\cos(A+B)=\tfrac14[1+\cos(2A)+\cos(2B)+\cos(2A+2B)].$$
 
 这个判据对读数误差有多敏感？取 $\gamma_j\in[0,75000]$，设各行相位至最近整圈的距离都不超过 $\epsilon$ 弧度。若 $\epsilon<6.35926162356\ldots\times10^{-9}$，前两行的整圈数只能是零，故 $|x|,|y|\le\epsilon/\log2$。精确临界值是 $2\pi$ 乘以 $0<\max(|m|,|n|)\le8274$ 时 $m\log_2 3+n\log_2 5$ 到最近整数的最小距离，再除以 $1+\log_2 15$。`CERT` 用区间算术将两列分数部分排序，最近异列邻点给出 $(m,n)=\pm(2791,1312)$。`ARGUED` 在临界值处，前两行误差均朝抵消第三行残差的方向取满，能让 $|x|$ 约为 $25299.63$、$|y|$ 约为 $11892.91$ 的一组三高度同时通过。这个最紧界控制窗口内的任意实高度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7425004826)
 
+<a id="mirror-arc-qomega-eight-zero-pairing"></a>
+
+**模型 · 八对正负零点在两条路上怎样配对？** 对[参考时延可调的等输运路径](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426704044)，选前八个黎曼零点正纵坐标 $g_i$ 及其相反数。假设两路可交换、同时翻号保持联合分布，且单路各绝对高度的边缘概率 $p_i>0$ 已知。需推断的概率有 $64$ 项。八项记录同一绝对高度而符号相反。其余 $2\binom82=56$ 项对每对不同高度记录同号与异号，已把两种路线次序相加。同一高度且同号的概率可用 $p_i$ 消去。独立制备的分布处于允许域内部。Octarcon 密度矩阵的 $8$ 个对角位置和 $56$ 个非对角位置给出相同的计数。这里的自由坐标是固定边缘后的经典抽样概率，两者的对应仅涉及计数。
+
+在扫描中固定两路时延 $x,y$ 和同一份联合分布。在两端使用同一挂钟原点，各路在装置内部将校准后的延迟减去共同参考时延 $r$，再乘本路的带号高度，得到相位 $(x-r)\Gamma_1$ 与 $(y-r)\Gamma_2$。估计者仅见二值探测器符号，其均值为 $V(h)$，负端口概率为 $D(h)/2$。设 $\delta=x-y>0$、$h=r-(x+y)/2$，读取余弦可见度 $V(h)=\mathbb E\cos((\delta/2-h)\Gamma_1+(\delta/2+h)\Gamma_2)=1-D(h)$。从 $V(h)$ 扣除 $\sum p_i\cos(g_i\delta)$ 后，各未知质量的系数均为 $c[\cos(\omega h)-\cos(\omega\delta/2)]$。同一高度异号的 $(\omega,c)$ 为 $(2g_i,1)$；不同高度同号的为 $(g_j-g_i,\cos((g_j+g_i)\delta/2))$；不同高度异号的为 $(g_j+g_i,\cos((g_j-g_i)\delta/2))$。正负零点的区间计算给出这 $64$ 个频率的最小间距大于 $0.05945$。
+
+把两条路径固定，仅取 $h_j=j\delta/128$，$0\le j<64$。置 $z_k=\cos(\omega_k\delta/128)$，则第 $k$ 列除以 $c_k$ 后的元素是 $T_j(z_k)-T_{64}(z_k)$。添加节点 $1$ 与行 $T_{64}$ 便得到切比雪夫多项式的范德蒙德行列式；$\delta$ 充分小时各节点不同，各 $c_k$ 非零。故 $64$ 个精确总体均值足以恢复全表，少一个标量读数就在允许域内部留下核方向。在所列网格，按上确界范数从可见度误差到概率误差的放大至多为 $O(\delta^{-128})$。只在 $|h|\le\delta/2$ 取样的任何方案，即使自适应选点，也有 $\Omega(\delta^{-128})$ 的最坏放大。在 $\delta=1/1024$，实际测量矩阵行列式绝对值的常用对数约为 $-14790.65$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426836101)
+
 <a id="mirror-arc-qomega-finite-gain-shots"></a>
 
 **模型 · 要用几次二值检测落实[共同增益扫描](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427387705)？** 在前八对共轭零点的十六个带号高度上，取有序载频 $w=xX-yY$、$\delta=x-y>0$ 且 $0<\delta/x\le0.00034$。上述间隔证书给出最小载频间距大于 $2.4083\delta$，相应的标定矩阵满足 $\|G^{-1}\|_\infty\le2$。在已标定的 $H\ge10.2/\delta$ 范围内，各次独立制备共用同一配对律。每次从 $[0,H]$ 均匀抽取增益 $t$，等概率选择实部或虚部探测器，读出均值等于该分量的二值符号 $B=\pm1$。实部读数记为 $Z=2B$，虚部读数记为 $Z=2iB$。对每个可能配对频率 $w_j$，同一次试验都可更新统计量 $\Re(Ze^{-itw_j})$，其取值介于 $-2$ 与 $2$。期望统计量向量满足 $\mathbb E Y=Gp$，其中 $G_{jk}=\operatorname{sinc}(H(w_j-w_k))$，$p$ 是配对概率向量。
