@@ -272,6 +272,32 @@ The matrix formula $\rho=S(X,Z)\otimes I_4/4$ gives $T=X^2+Z^2$. Write $(X,Z)=(m
 
 At $m=1/2$, the threshold $P\le5/32$ is equivalent to $T\le1/4$. The disk of radius $1/2$ occupies half the ellipse area, so both ranks have limiting conditional probability $1/2$ at this threshold and limiting conditional mean $21/128$. Through $H=192$ in the open ellipse, the threshold fractions are $1163085/2328357$ for rank one and $387530/772586$ for rank two. These counts pool all heights up to $192$. Conditional probabilities and moments for any single exact denominator require their own counts on that layer.
 
+### Fixing one output purity {#sec-klein64-exact-output-purity}
+
+The cumulative limit assigns probabilities to purity thresholds by measuring areas in the ellipse. Fixing a single purity $P$ selects the rational points on $X^2+Z^2=8P-1$. That circle has area zero, so both ranks give it probability zero in the cumulative limit. To determine the rank at a point, divide its horizontal coordinate by the retention $m$ and then compute the input deficit. One output radius can give different input radii.
+
+::: {.theorem #thm-ch39-klein64-exact-output-purity title="Minimum preparation rank at exact output purity" status="written-proof" proof="pf-ch39-klein64-exact-output-purity" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, exact output purity" request="https://github.com/the-omega-institute/trureturing-requests/issues/1580"}
+At positive integer depth in the equal-weight two-sheet channel, let $m\in(0,1]$ be the rational effective retention and let $P=\operatorname{Tr}(\rho^2)$ be the purity of the full output matrix.
+
+1. At $m=1$, all reachable rational outputs at a given purity have the same minimum rational input-matrix rank. It is one exactly when $2-8P$ is a sum of three rational squares, and two otherwise.
+2. At $m=1/2$, the points $(1/4,0)$ and $(0,1/4)$ are both strictly reachable with purity $17/128$. Their minimum preparation ranks are one and two, respectively.
+3. For $m=p/q<1$ in lowest terms, the purity $P=(1+m^2)/8$ selects the circle $X^2+Z^2=m^2$. The whole circle lies in the closed output ellipse. Its two points of tangency $(\pm m,0)$ have minimum preparation rank one. Every other rational point lies in the open ellipse and has minimum preparation rank two exactly when $q^2-p^2=4^e(8j+7)$ for nonnegative integers $e,j$, and rank one otherwise.
+:::
+
+::: {.proof #pf-ch39-klein64-exact-output-purity}
+The full output purity satisfies $8P-1=X^2+Z^2$. By the [pointwise criterion](#sec-klein64-rank-predicate), for nonnegative input deficit $G=1-X^2/m^2-Z^2$ the minimum preparation rank is one exactly when $G$ is a sum of three rational squares, and two otherwise.
+
+1. At $m=1$, the deficit $G=1-(X^2+Z^2)=2-8P$ is constant at the given purity. The boundary has zero deficit and also satisfies the rank-one criterion.
+2. At $m=1/2$, both points have radius $1/4$, so $P=(1+1/16)/8=17/128$. The horizontal point has input deficit $3/4=3(1/2)^2$, a sum of three rational squares. The vertical point has deficit $15/16$, with $15=8+7$ of the forbidden form in the three-square criterion. Both deficits are positive, so both points lie in the open ellipse.
+3. On $X^2+Z^2=m^2$, substitute $X^2=m^2-Z^2$ to obtain
+   $$
+   G=(m^{-2}-1)Z^2=(q^2-p^2)(Z/p)^2.
+   $$
+   This vanishes at $Z=0$ and is positive for $Z\ne0$, giving the two boundary points and strict reachability everywhere else on the circle. At a rational point with $Z\ne0$, multiplying or dividing the three square roots in a representation by $Z/p$ shows that $G$ is a sum of three rational squares exactly when $q^2-p^2$ is. Apply the three-square criterion to that integer. [Written source proof](https://github.com/the-omega-institute/trureturing-requests/issues/1570#issuecomment-7434438990)
+:::
+
+At $m=3/4$, the tangent circle has purity $(1+9/16)/8=25/128$ and $q^2-p^2=16-9=7$. Every rational point of this purity in the open ellipse requires rank two, including $(0,3/4)$. The closed ellipse adds exactly the two rank-one points $(\pm3/4,0)$.
+
 ### Sampling by the denominators of the density matrix
 
 Given an $8\times8$ output density matrix, find the smallest positive integer that clears the denominators of all 64 entries. This is its matrix-entry height. Two outputs of the same coordinate height can have different matrix heights because different factors cancel in those entries.
