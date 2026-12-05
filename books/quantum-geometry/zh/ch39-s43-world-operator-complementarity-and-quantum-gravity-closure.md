@@ -140,6 +140,18 @@
 第 1 组由块对角幂等迹正交、幺正演化下基捏合对数迹分解及两单位向量内积模方恒等式 $D^2 + V^2 = 1$ 证得。第 2 组展开广义熵导数，结合 $\Theta' \le 0$ 与共终下界排除负膨胀导出 $\Theta \ge 0$ 与 $S_{\mathrm{gen}}$ 单调性，核验缀饰平移下正能量指示投影，并联立 $D = 4$ 四条件证得。第 3 组在纯迹与五维无迹对称子空间上求值 $G(P,P)$、消去本征态全局相位 $e^{-itE}$、核验 $c \neq 1$ 时阿达玛非对角元收缩及共享高度分离求和乘法因式分解。第 4 组由四腿软 Ward 消去与四点旋量括号恒等式分别证得 $\kappa_a = \kappa$，并对零锥二次型极化与缩并比安基恒等式在连通开集上积分常数 $\Lambda$。第 5 组结合半角路径提升、同格点泡利串反对易平方归一、喉道导数代换、$\zeta(s)$ 临界线正性及余弦压缩映射完成。完整证明由 Lean 内核检查。
 :::
 
+雅各布森的论证以局部视界的热流和平衡温度为输入。在有限维模型中，可以先问一个更简单的问题：若把完全捏合态的纯度亏损当作熵读数，它能否给出固定参考态的模能量变化？
+
+::: {.proposition #prop-ch39-world-operator-modular-response title="完全捏合时，纯度亏损的一阶变化不能确定模能量的一阶变化" lean="D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation.result"}
+令 $\eta=1$，取实振幅 $m=(1,2,4,1,1,1,1,1)$。对扰动 $a(t)=m+tv$，令 $p_i(t)=a_i(t)^2/\|a(t)\|^2$、$\rho(t)=\operatorname{diag}(p_i(t))$，并固定 $K=-\log\rho(0)$。不存在对所有实方向 $v$ 均成立的常数 $c$，使 $\operatorname{tr}(\rho(t)K)$ 在 $t=0$ 的导数等于 $1-\operatorname{tr}(\rho(t)^2)$ 在该点导数的 $c$ 倍。
+:::
+
+::: proof
+取 $v=(2,-5/4,1/8,0,0,0,0,0)$。振幅平方和起初为 $26$，其导数为零，故 $26p'(0)=(4,-5,1,0,0,0,0,0)$。与参考概率作内积时，前三项给出 $4-20+16=0$，所以纯度亏损的一阶变化为零。与固定的模能级 $-\log p_i(0)$ 作内积时，共同的 $\log 26$ 抵消，所得导数为 $(5\log4-\log16)/26=3\log4/26>0$。
+:::
+
+这个模能量有直接的读法：在计算基测量每个独立制备的样本，给结果 $i$ 记分 $-\log p_i(0)$，再以样本均值估计模能量。将这个均值解释为视界热流还需要给定物理视界、温度和能量通量。[有理扰动的复算](https://github.com/the-omega-institute/trureturing-experiments/blob/390b256e070216f3f001c700eed98890e800a6d4/experiments/quantum-geometry/replay/world-operator-signed-cut.py)
+
 依托世界算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 与上述三十条蓝绿冻结锚点，困扰二十世纪至今的**五大量子引力百年死结**在同一套八分弧元与 $\mathbb{F}_{64}$ 几何中迎刃而解（`MODEL` + `手工推导` / `NUM`）：
 
 1. **死结一（紫外不可重整发散 $\Lambda_{\mathrm{UV}} \to \infty$）$\Longrightarrow$ $\mathbb{F}_{64}$ 紫外—红外倒数折叠对偶与 $k \ge 3$ 单格喉道截断**：平直微扰引力在两圈出现戈罗夫—萨尼奥蒂不可消除反项，根源在于把动量空间视作无界平直 $\mathbb{R}^3$。在 $\mathbb{F}_{64}$ 中，有理动量 $\mathbf{k} \in \mathbb{Q}^3$ 经希尔伯特 90 映射折叠至 $S^3(\mathbb{Q})$，其距红外原点 $\mathbf{0}$ 与距紫外视界喉道 $\mathfrak{t}_\infty = (-1,0,0,0)$ 的弦距平方满足精确单位分解与倒数对偶：

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b1edf4b472e1324ae84a6850ab7d0a0a1d35a9c9",
-  "pinned_at": "2026-12-05T22:33:35Z",
+  "commit": "17c91bf8d9474f4bfd5ba17d2f27ed678b87e360",
+  "pinned_at": "2026-12-05T23:36:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2624,14 +2624,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit",
       "kind": "theorem",
-      "statement_id": "sha256:4aa9fa2eb124d29dac21764d04580dbc5fc0509f2efb3f22b4c683edc0209c87",
+      "statement_id": "sha256:edb18b5e00803e92fe356f5e4d7c52687cf35a98b1c25c7b98a7f7e8df1c7793",
       "line": 212,
-      "signature": "theorem tetrahedronAverage_endpoint_limit (α β γ : ℝ) : Tendsto (fun lam : ℝ => lam * tetrahedronAverage α β γ (-lam) / 3) atTop (𝓝 (2 * (∫ u in triangle, simplexExp α β γ u)))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem tetrahedronAverage_endpoint_limit (α β γ : ℝ) : Tendsto (fun lam : ℝ => lam * tetrahedronAverage α β γ (-lam) / 3) atTop (𝓝 (2 * (∫ u in triangle, simplexExp α β γ u)))"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass",
@@ -26929,6 +26924,19 @@
       "statement_id": "sha256:01a0e7e8ac0de71132a6312437fa94eb65a1a80f8863ddcaa594cad61bb80991",
       "line": 244,
       "signature": "theorem actual_matrix_spectral_ceiling_strong_klein {n : Type*} [Fintype n] [DecidableEq n] (A B : Matrix n n ℂ) (hA : A.PosSemidef) (hB : B.PosSemidef) (M : ℝ) (hM : 0 < M) (ceilingA : A ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (ceilingB : B ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (support : ∀ v, B *ᵥ v = 0 → A *ᵥ v = 0) : ((A - B)ᴴ * (A - B)).trace.re / (2 * M) ≤ (A * (cfc Real.log A - cfc Real.log B)).trace.re - A.trace.re + B.trace.re"
+    },
+    "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation.result": {
+      "module": "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation",
+      "name": "D5.S3.Quantum.Divergence.TraceEntropy.PurityModularResponseRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:0a8d436802b981223aaf302a440328ca908cc3749cde32432d3946cb2b185491",
+      "line": 90,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Dynamics/CalibratedUnitaryGroup.calibrated_group": {
       "module": "D5/S3/Quantum/Dynamics/CalibratedUnitaryGroup",
