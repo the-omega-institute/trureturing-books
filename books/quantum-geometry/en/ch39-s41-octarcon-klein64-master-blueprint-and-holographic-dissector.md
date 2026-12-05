@@ -818,16 +818,7 @@ Across Tier V, quantum mechanics, general relativity, and non-equilibrium thermo
 
    Choosing an exact-denominator grid in the input disk or directly in the output ellipse can give different frequencies for the minimum preparation rank. The two counts are proved in [Appendix J.7](appendix-j-s07-klein64-preparation-rank-sampling.md#sec-klein64-preparation-rank-sampling).
 
-   Fix a physical retention factor $r=1-\eta\in[0,1]\cap\mathbb{Q}$ and an integer $n\ge1$. An arbitrary rational $8\times8$ matrix $N$ is reachable from a rational positive semidefinite trace-one input after $n$ steps if and only if there are rational $X,Z$ for which the full matrix satisfies $N=S(X,Z)\otimes I_4/4$ and
-
-   $$
-   \begin{cases}
-   (X/r^n)^2+Z^2\le1, & 0<r\le1,\\
-   X=0,\quad Z^2\le1, & r=0.
-   \end{cases}
-   $$
-
-   For positive retention, the reachable coordinates are the rational points in the filled ellipse, including its rational boundary points. With complete dephasing, they are the rational points of the segment on $X=0$, including both endpoints $Z=\pm1$. [`two_sheet_reachability`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability)
+   Fix a physical retention factor $r=1-\eta\in[0,1]\cap\mathbb{Q}$ and an integer $n\ge1$. An arbitrary rational $8\times8$ matrix $N$ is reachable from a rational positive semidefinite trace-one input after $n$ steps if and only if there are rational $X,Z$ with $N=S(X,Z)\otimes I_4/4$ satisfying the coordinate condition for that retention: $(X/r^n)^2+Z^2\le1$ if $r>0$, or $X=0$ and $-1\le Z\le1$ if $r=0$. [`two_sheet_reachability`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability) The [output-plane symmetry proposition](#prop-ch39-klein64-output-plane-symmetries) describes the rational orthogonal transformations that preserve this plane.
 
    For rational rank-one preparations and $r>0$, an output at depth $n$ requires $1-(X/r^n)^2-Z^2$ to be a sum of three rational squares. At $r=0$ every rational point on the segment $X=0$, $-1\le Z\le1$ is reachable. See [@prop-ch39-klein64-rational-pure-reachability]. For $r>0$, sample points of least common denominator exactly $2^k$ in the open input disk and map them to the output ellipse. The fraction of these outputs requiring rank two tends to $1/3$ as $k$ grows. See [@prop-ch39-klein64-preparation-rank-density].
 
@@ -851,6 +842,14 @@ Across Tier V, quantum mechanics, general relativity, and non-equilibrium thermo
 
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="coupled-metric-horizon-and-theta-voucher-flow" height="540"}
 **Coupled metric bending, `1/8` horizon reflux, and $\theta^*$ energy voucher card (`coupled-metric-horizon-and-theta-voucher-flow`).** Activating the convex mesh and Klein throat layers together under a meridian cross-section cut exposes the internal fish-eye throat, `[1:1:1]` corner socket, and $\theta^*$ core: dragging the amber stage handle at coupled parameters $(\eta = 1,\; \nu = 1/2,\; v = 1/4)$ with throat tax $\tau_{\mathrm{tax}} = 1/8$ simultaneously verifies $(\dot{\tau}, R) = (3/5, 4/5)$ ($3^2 + 4^2 = 5^2$), the horizon purity firewall $\mathcal{P}(1) = 1/8 = \varepsilon_{\mathrm{self}}$ with $S_\Omega(1) = 7/8$, and voucher redemption lowering child entropy to $S_{\mathrm{low}} = 7/8 - 1/4 = 5/8$ against parent debit $S_{\mathrm{up}} = 1/4 + 1/8 = 3/8$ with net throat tax $\Delta S_{\mathrm{tot}} = +1/8 > 0$ (blue `LEAN ✓ · Axiom-free` anchors [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) and [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop); green `LEAN ✓` anchors [`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) and [`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)).
+:::
+
+::: {.proposition #prop-ch39-klein64-output-plane-symmetries title="Rational orthogonal symmetries of the two-sheet output plane" status="written-proof" proof="pf-ch39-klein64-output-plane-symmetries" repository="https://gist.github.com/loning/66161d4f118d9eb3afbabf4c2c189c89/90d42e954a9d76ba4321a9fea3d2b104b91878c1" source="§39, equal-weight two-sheet channel" request="https://github.com/the-omega-institute/trureturing-requests/issues/1584"}
+In this equal-weight channel model, discard the gate labels and keep the sheet block order, with quaternion coordinates $(1,i,j,k)$ within each sheet. Use $(Z,X)$ as the coordinate column of the output plane. Two points with rational coordinates lie in the same $O(8,\mathbb Q)$ conjugacy orbit exactly when their full matrix purities $\operatorname{Tr}(N^2)$ are equal. The normalizer $\mathcal N$ of the whole affine plane acts on its coordinates by a split exact sequence $1\to O(4,\mathbb Q)\to\mathcal N\to O(2,\mathbb Q)\to1$, with kernel embedded by $V\mapsto I_2\otimes V$. At fixed $0<r^n<1$, the induced symmetries of the reachable filled ellipse are the four independent coordinate sign changes. The $576$ signed matrices of the native reversible group induce just the identity and $(Z,X)\mapsto(-Z,X)$, with $288$ matrices fixing every point of the plane.
+:::
+
+::: {.proof #pf-ch39-klein64-output-plane-symmetries}
+The full matrix $N=S(X,Z)\otimes I_4/4$ has purity $(1+Z^2+X^2)/8$. Lifting the rational rotations and reflections to eight dimensions gives the plane action, which can then be restricted to the reachable ellipse and the native gate group. [Full proof in Appendix J.5](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-output-plane-symmetry-proof)
 :::
 
 At a fixed retention factor, the preparation determines which outputs the two-sheet channel can reach exactly. A rational pure state here is a rank-one orthogonal projector with rational entries. A nonzero rational vector generates the projector, and its unit normalization may have irrational amplitudes. For example, an equal, in-phase superposition of the first coordinate on each sheet has projector entries $1/2$ wherever they are nonzero, while its nonzero unit amplitudes are $1/\sqrt{2}$.

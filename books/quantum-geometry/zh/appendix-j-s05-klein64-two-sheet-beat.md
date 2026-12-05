@@ -63,6 +63,16 @@ $M\otimes I_4/4$ 的八维纯度是 $(1+s^2+x^2)/8$。只走信道时是 $(s,x)\
 
 **例（有理，可以手验）。** $\eta=\tfrac38$（$c=\tfrac58$）：$x_*=\tfrac45$，闭合帧的纯度是 $\tfrac{41}{200}$。从正文的两叶首坐标等幅同相的纯态出发（$a=g=\tfrac12$，即 $s=0$、$x=1$），$x$ 依次为 $1,\ \tfrac{80}{89},\ \tfrac{8900}{10421},\dots\to\tfrac45$；只走信道时同一个态的纯度是 $(1+c^{2n})/8\to\tfrac18$。失衡的例子：$\eta$ 任意、$x_0=0$、$s_0=\tfrac15$，$\lvert s\rvert$ 依次为 $\tfrac15,\ \tfrac5{13},\ \tfrac{65}{97},\ \tfrac{6305}{6817},\dots$，对应的 $(1-\lvert s\rvert)/(1+\lvert s\rvert)$ 是 $\tfrac23,\ \tfrac49,\ \tfrac{16}{81},\ \tfrac{256}{6561}$。
 
+## 双叶输出平面的正交对称 {#sec-klein64-output-plane-symmetry-proof}
+
+这里证明 [§39.11.3 的输出平面对称命题](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#prop-ch39-klein64-output-plane-symmetries)。沿用该节的叶分块和坐标列 $(Z,X)$。
+
+写 $B=\bigl(\begin{smallmatrix}Z&X\\X&-Z\end{smallmatrix}\bigr)$，则 $N=(I_8+B\otimes I_4)/8$，纯度为 $(1+Z^2+X^2)/8$。共轭固定中心并保持 Frobenius 范数，故平面作用为有理正交变换。核元素与 $B$ 的两个坐标基矩阵分别张量 $I_4$ 后所得的矩阵交换，先得分块对角，再得两块相等。令 $L=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$、$F=\operatorname{diag}(1,-1)$，并取 $K=L\otimes(L\oplus L)$、$P_\pm=(I_8\pm K)/2$。将有理旋转 $R$ 提升为 $P_++(R\otimes I_4)P_-$，将反射 $F$ 提升为 $F\otimes(F\oplus F)$。$R$ 与 $L$ 交换，因此旋转提升保持群乘法。因为 $B\otimes I_4$ 与 $K$ 反交换，旋转提升把 $B$ 送到 $RB$，即在坐标列上施 $R$。反射提升诱导 $F$，且平方为恒等、共轭旋转提升取逆，故两种提升定义一个群截面。
+
+同一非零半径上的两个有理坐标列 $v,w$ 可用有理旋转连接，其余弦和正弦分别为 $v\cdot w/\|v\|^2$ 和 $\det(v,w)/\|v\|^2$。零半径只含中心。严格保留时，椭圆区域内离中心最远的点只有 $(\pm1,0)$，故保持椭圆的正交作用须保持两条坐标轴。四种变号都保持椭圆，也保持制备亏量 $1-Z^2-(X/r^n)^2$。
+
+令 $W$ 交换两叶，沿用上文由双侧门与 $J(q)=\bar q i$ 生成的带符号载荷群 $G$。双侧门保定向并在两叶施同一变换，穿喉的载荷反定向且伴随换叶，因此八维可逆门恰为 $W^{e(g)}\otimes g$，其中 $e(g)$ 是载荷行列式的符号位。这个嵌入保留 $G$ 的 $576$ 个矩阵，整体相反的矩阵诱导相同的共轭。载荷部分固定 $I_4$，所以两个行列式陪集分别给恒等与 $Z$ 变号，退相干收缩另由信道施加。完整纯度的轨道判据另有本地 Lean 内核核验。群截面、椭圆与原生门作用采用书面证明。[书面原文与本地核验记录](https://gist.github.com/loning/66161d4f118d9eb3afbabf4c2c189c89/90d42e954a9d76ba4321a9fea3d2b104b91878c1)
+
 ## 保留标签：二十四个顶点与九个矩阵的方阵 {#保留标签二十四个顶点与本征值的一拍}
 
 **门把二十四胞的顶点互换（手工推导）。** $\pm1,\pm i,\pm j,\pm k,(\pm1\pm i\pm j\pm k)/2$ 这二十四个单位四元数在乘法与共轭下封闭，是二十四胞的顶点；$G_{u,v}$ 把它们映到自身。不计正负号是十二条线：四条轴线（$1,i,j,k$）与八条半整线。$64$ 个 $G_{u,v}$ 两两不同，其中 $32$ 个是带符号的置换矩阵（$u\bar v\in\{\pm1,\pm i,\pm j,\pm k\}$：$u=v$ 的 $8$ 个，加上 $u=\pm iv,\pm jv,\pm kv$ 的各 $8$ 个），其余 $32$ 个的各元都是 $\pm\tfrac12$。从一个轴顶点出发，像是轴顶点的概率是 $\tfrac12$；从一个半整顶点出发，是 $\tfrac14$。所以顶点的类型（轴／半整）自己是一条两个状态的马尔可夫链，平稳分布是 $(\tfrac13,\tfrac23)$。
