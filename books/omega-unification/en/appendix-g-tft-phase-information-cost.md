@@ -922,3 +922,47 @@ x=\sqrt p\,\frac{d_J}{1+d_J},\qquad y=\sqrt p\,\frac{3d_J-2d_T}{1+3d_J-2d_T}.
 $$
 
 This inversion remains well-conditioned throughout the mixing region for fixed $p$. The map $z\mapsto \sqrt p\, z/(1+z)$ has derivative at most $\sqrt p(1+1/\sqrt p)^2$ on $[-1/(1+\sqrt p),1/(\sqrt p-1)]$, the possible range of either normalized drift $u/(1-u)$ or $v/(1-v)$. Both spectra can therefore be recovered stably from the ideal limiting readouts. At the excluded law $R=0$ almost surely the sequence is constant, giving a unit point mass at zero angle in place of the two mean-one densities. The independently resampled closure point $x=y=0$ gives constant kernels and zero drifts.
+
+## The query hierarchy for one shared hidden reset count {#ou-native-shared-count-moment-hierarchy}
+
+`MODEL / ARGUED` Draw one nonnegative integer $R$ in advance per trial as in [the hidden-count experiment](#ou-native-reversal-spectral-mixtures), and use this same count in every interval between $n$ ordinary gate-channel calls. Conditional on the realized $R$, evolve the gate by $P^R$ in each interval, independently given the current gate. The initial gate is uniform within its hidden parity block. Define
+
+$$
+M_k=\mathbb E[5^{-kR}],\qquad N_k=\mathbb E[(-1)^R5^{-kR}]\quad(k\ge1).
+$$
+
+Two laws of $R$ produce identical output statistics for every $n$-call strategy, including coherent memory and adaptive interventions, if and only if their $M_k,N_k$ agree for $1\le k\le n-1$. The criterion includes the one-call case with an empty set of moments. The class of indistinguishable laws strictly decreases with each additional call. All orders together determine the entire law.
+
+### Upper bound and exact moment readouts
+
+For a specified history of $n$ gates in one block, its probability is the initial uniform probability times $n-1$ transition entries. Each entry of $P^R$ is affine in $X=5^{-R}$ and $Y=(-1)^RX$. Their product is a polynomial in $X,Y$ of degree at most $n-1$. Every monomial $X^iY^j$ equals $5^{-(i+j)R}$ times $(-1)^{jR}$. Averaging the history probability therefore requires only the listed moments and normalization. Any strategy's conditional output law given the history is independent of the candidate count law, so matching moments suffice for operational equivalence even with adaptive queries.
+
+For necessity, use $n$ independent maximally entangled label inputs. The joint outputs are $v_{a_1b_1},\ldots,v_{a_nb_n}$. As in the [one-use parity experiment](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-parity-hidden-in-one-query), their fixed isometry to $u_{a_j}\otimes u_{b_j}$ separates the left and right factors. Within each side of the hidden block the label states form an orthonormal basis. For any selected set of adjacent edges on the left factor path, divide it into contiguous runs. Permute the factors of each run by the full cyclic permutation of its incident slots. The expectation of that permutation on the product state equals the product of the inner products around each cycle. It is one exactly when every selected adjacent pair has the same left label, and zero otherwise. Apply an independent permutation for any selected set of right edges. The expectation of the tensor product of these two permutations gives the probability of all specified equalities. Although a permutation need not be Hermitian, its Hermitian part has the same real expectation and is an observable with spectrum in $[-1,1]$.
+
+For each edge let $E$ be its left-label equality indicator and $F$ its right-label equality indicator. Conditional on $R$, each row of the transition matrix has the same equality-category probabilities. Thus the pairs $(E,F)$ across edges are independent given $R$. The means of $E,F$ each equal $(1+3Y)/4$, and the mean of $EF$ equals $(1+9X+6Y)/16$. The linear scores
+
+$$
+\xi=\frac{(4E-1)(4F-1)}9,\qquad \eta=\frac{4E-1}3
+$$
+
+have respective conditional means $X,Y$. By expanding any product of these scores on distinct edges, the expectation becomes a linear combination of probabilities of the equality events just measured by permutations. Hence with $k+1$ calls the products of $k$ scores $\xi$ on successive edges and of $k-1$ scores $\xi$ followed by one $\eta$ give exactly $M_k$ and $N_k$. This is a family of expectation measurements on separately repeated trials. All observables and reference inputs are independent of the hidden parity block and count law. If a listed moment differs, one of these bounded observable expectations differs, and some allowed output statistics differ.
+
+### Strictness and recovery of the count law
+
+Fix $n\ge1$. Use the $n+1$ distinct nodes $t_j=5^{-2j}$ for $0\le j\le n$ and coefficients $w_j=1/\prod_{i\ne j}(t_j-t_i)$. Lagrange interpolation of the monomials $t^k$ and comparison of leading coefficients shows
+
+$$
+\sum_{j=0}^n w_j t_j^k=0\quad(0\le k<n),\qquad \sum_{j=0}^n w_j t_j^n=1.
+$$
+
+The positive and negative coefficients have the same nonzero total magnitude by the constant identity. Normalize each sign part by this total and use the resulting probabilities on the even counts $2j$. The two distributions have disjoint supports. Their unsigned and signed moments coincide through order $n-1$ because all counts are even, but their order-$n$ moments differ. They are indistinguishable with $n$ calls and distinguishable with $n+1$. No finite number of calls fixes the unrestricted distribution in general.
+
+For the full sequence, put $\mu_r=\Pr(R=r)$. The unsigned moments alone determine each probability successively by
+
+$$
+\mu_r=\lim_{k\to\infty}5^{kr}\left(M_k-\sum_{j<r}\mu_j5^{-kj}\right)\qquad (r\ge0).
+$$
+
+Indeed the expression before the limit equals $\mu_r+\sum_{j>r}\mu_j5^{-k(j-r)}$, with the tail bounded by $5^{-k}$. If the lower masses in this formula are already known, a finite moment of order $k$ gives an upper estimate with this same exact error bound. The formula proves uniqueness for every probability law on the nonnegative integers.
+
+If it is known that $R\le B$ almost surely for an integer $B\ge1$, then exactly $1+\lceil B/2\rceil$ calls are necessary and sufficient to identify every such law at population level. To prove it, let $d$ be the largest measured moment order. The even and odd parts of every moment are $(M_k+N_k)/2$ and $(M_k-N_k)/2$. At $B=2m$, there are $m+1$ even nodes and $m$ odd nodes. Orders $1,\ldots,m$ determine the odd masses by an invertible Vandermonde matrix with nonzero nodes. Normalization then gives the even mass at order zero, and orders $0,\ldots,m$ determine the even masses. At $B=2m+1$, each parity has $m+1$ nodes and orders $1,\ldots,m+1$ separately determine all masses. For necessity the largest order strictly below the claimed threshold gives at most $1+2d$ independent linear equations including normalization in $B+1$ coordinates. Since $1+2d<B+1$, there is a nonzero real null direction. Perturb the uniform law on all $B+1$ counts by small opposite multiples of that direction to obtain two distinct valid laws with identical moments. The equivalence theorem makes them indistinguishable at that call count. The case $B=0$ consists of a single known law.
