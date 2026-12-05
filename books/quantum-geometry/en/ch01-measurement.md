@@ -245,7 +245,7 @@ $$
 meaning there exists $d \in \mathbb{C}$ with $Ax = dx$ (which holds automatically at $x = 0$).
 :::
 
-If a unitary matrix $A$ merely preserves the isolated coordinate rays $\{e_i\}_{i \in \iota}$, it can still multiply different coordinate axes by independent phases $e^{i\gamma_i}$, tilting superposition directions. Remarkably, we do not even need to test *all* rays in $\mathbb{C}^\iota$ to lock those phases together: confirming that $A$ preserves every ray in a family of superposition rays whose nonzero supports form a connected overlap graph ([`RaySupportConnected`](lean:D5/S3/Quantum/Foundation/RayPhaseRigidity.RaySupportConnected), meaning any two indices $i, j \in \iota$ are joined by a finite chain of test vectors each simultaneously nonzero on consecutive indices) forces $A$ to be a single global phase multiple of the identity!
+If a unitary matrix $A$ preserves only the coordinate rays $\{e_i\}_{i \in \iota}$, it can still slip an independent phase $e^{i\gamma_i}$ onto each axis, tilting superposition directions. To catch those phase differences, use test rays whose supports link the coordinates into a connected graph ([`RaySupportConnected`](lean:D5/S3/Quantum/Foundation/RayPhaseRigidity.RaySupportConnected)).
 
 ::: {.theorem #thm-ray-phase-rigidity title="Unitary Global-Phase Rigidity from Connected Ray Tests" lean="D5/S3/Quantum/Foundation/RayPhaseRigidity.unitary_phase_of_connected_ray_tests"}
 Let $\iota$ be any finite index type with decidable equality (including the empty type), let $A \in U(\iota, \mathbb{C})$ be a unitary matrix, and let $T \subseteq (\iota \to \mathbb{C})$ be a set of test vectors. Suppose:
@@ -258,7 +258,7 @@ Then there exists a complex scalar $c \in \mathbb{C}$ with $\norm{c} = 1$ such t
 :::
 
 ::: proof
-If $\iota$ is empty, $M_\iota(\mathbb{C})$ is a singleton and $c = 1$ works trivially. When $\iota$ is nonempty, condition 1 implies $Ae_j = d_j e_j$ for each $j \in \iota$, so every off-diagonal entry $A_{ij}$ ($i \neq j$) vanishes and $A$ is diagonal. Next, whenever $x \in T$ satisfies $x_i \neq 0$ and $x_j \neq 0$, condition 2 provides $d \in \mathbb{C}$ with $Ax = dx$; comparing components $i$ and $j$ gives $A_{ii} x_i = d x_i$ and $A_{jj} x_j = d x_j$, and cancelling the nonzero scalars $x_i, x_j$ yields $A_{ii} = d = A_{jj}$. Inducting along the finite overlap chain of condition 3 equates all diagonal entries to a single constant $c$, giving $A = cI$. Finally, unitarity $A^* A = I$ evaluated at any diagonal entry gives $\bar{c}c = 1$, hence $\norm{c} = 1$. The full proof is checked by the Lean kernel.
+Preserving the coordinate rays forces $A$ to be diagonal. If it also preserves a test ray, comparing the nonzero components of its test vector equates the diagonal entries at those coordinates. The overlap chains lock all diagonal entries to a single $c$, and unitarity gives $\norm{c}=1$. For the empty index set, take $c=1$. The full proof is checked by the Lean kernel.
 :::
 
 Notice also the operational economy built into [@thm-ray-phase-rigidity]: no single test vector needs full support across all coordinates, nor do we need a continuum of rays. In an $N$-mode optical network with $N\ge1$, after confirming that the unitary preserves all $N$ coordinate rays, we need only additionally confirm preservation of the rays of $N - 1$ sparse nearest-neighbor superpositions

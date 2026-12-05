@@ -245,7 +245,7 @@ $$
 即存在标量 $d \in \mathbb{C}$ 使得 $Ax = dx$（当 $x = 0$ 时该条件自动成立）。
 :::
 
-倘若一个幺正演化 $A$ 只保持某组孤立的标准基射线 $\{e_i\}_{i \in \iota}$ 不变，它仍然可以在不同坐标轴上偷偷乘以各自不同的相位 $e^{i\gamma_i}$（成为对角相位矩阵），从而改变叠加态的方向。但是，只要我们额外再确认 $A$ 保持一族支撑集交叠连通（[`RaySupportConnected`](lean:D5/S3/Quantum/Foundation/RayPhaseRigidity.RaySupportConnected)，即任意两个坐标下标 $i, j \in \iota$ 都可以通过一串测试向量 $x^{(1)}, \dots, x^{(m)}$ 首尾相连，每一步都有某个测试向量在相邻两个坐标上同时非零）的叠加射线，各坐标上的相位因子便都锁定为同一个全局相位 $c$，这些因子之间的相位差归零！
+倘若一个幺正演化 $A$ 只保持标准基射线 $\{e_i\}_{i \in \iota}$ 不变，它仍然可以在不同坐标轴上偷偷乘以各自不同的相位 $e^{i\gamma_i}$，从而改变叠加态的方向。要揪出这些相位差，就让测试射线把坐标两两扣住，扣成一张连通的网（[`RaySupportConnected`](lean:D5/S3/Quantum/Foundation/RayPhaseRigidity.RaySupportConnected)）。
 
 ::: {.theorem #thm-ray-phase-rigidity title="连通射线检验下的幺正全局相位刚性" lean="D5/S3/Quantum/Foundation/RayPhaseRigidity.unitary_phase_of_connected_ray_tests"}
 设 $\iota$ 为任意有限可判等指标类型（允许 $\iota$ 为空类型），$A \in U(\iota, \mathbb{C})$ 为幺正矩阵，$T \subseteq (\iota \to \mathbb{C})$ 为一族测试向量。若：
@@ -258,7 +258,7 @@ $$
 :::
 
 ::: proof
-当 $\iota$ 为空类型时，$M_\iota(\mathbb{C})$ 仅含唯一矩阵，取 $c = 1$ 即成立。当 $\iota$ 非空时，先由条件 1：对每个 $j \in \iota$，$Ae_j = d_j e_j$ 意味着 $A$ 的第 $j$ 列在一切非对角位置 $i \neq j$ 处均为 $0$，故 $A$ 是对角矩阵。再任取一步支撑重叠：若存在 $x \in T$ 使 $x_i \neq 0$ 且 $x_j \neq 0$，由条件 2 存在 $d \in \mathbb{C}$ 使 $Ax = dx$；比较第 $i$ 个与第 $j$ 个分量得 $A_{ii} x_i = d x_i$ 与 $A_{jj} x_j = d x_j$，消去非零因子 $x_i, x_j$ 即得 $A_{ii} = d = A_{jj}$。沿条件 3 的有限支撑链归纳传递，全体的对角元必彼此相等：对一切 $i \in \iota$ 均有 $A_{ii} = c$，故 $A = cI$。最后由 $A \in U(\iota, \mathbb{C})$ 知 $A^* A = I$，取任一对角元得 $\bar{c}c = 1$，即 $\norm{c} = 1$。完整证明由 Lean 内核检查。
+保持标准基射线迫使 $A$ 为对角矩阵。若它也保持一条测试射线，比较该测试向量的非零分量便知这些坐标的对角元相等。沿支撑链传递，所有对角元锁成同一个 $c$，幺正性给出 $\norm{c}=1$。指标集为空时可取 $c=1$。完整证明由 Lean 内核检查。
 :::
 
 [@thm-ray-phase-rigidity] 的精妙之处还在于它对实验检验资源的极致节约：定理并不要求测试向量一次性铺满所有坐标（全支撑），甚至不需要检验无穷多条连续射线。哪怕在 $N\ge1$ 维多模光学网络里，在已经确认幺正矩阵保持全部 $N$ 条坐标射线之后，只需再确认它保持 $N - 1$ 个最近邻双模叠加态的射线
