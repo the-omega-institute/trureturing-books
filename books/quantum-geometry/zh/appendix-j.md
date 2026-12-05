@@ -116,7 +116,7 @@ $k=0$ 的全局代数已在上文求出。$k=1$ 时其余两个因子为 $\opera
 经标定的子午环在选中的各位置作用同一未知 Pauli 轴。三轴都可能时，要用一程确切辨认子集，闲置辅助系统的最小维数是八。任一非恒等三位 Pauli 字都是两个不同候选子集在两候选轴下的相对算子：取字中出现的轴和另一个轴，用两子集的局部隶属情形表示恒等、第一轴、第二轴或第三轴。正交性迫使探针约化态的 $63$ 个非平凡 Pauli 期望全为零，故它等于 $I_8/8$，纯探针的 Schmidt 秩为八。三个 Bell 对达到此界。无辅助系统时，对同一个固定子午环用新的 $Z$、$X$ 基乘积探针分别走一程，取两次翻转位置的并就能确定子集。[探针成本证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437426631)
 
 ::: {.theorem #thm-klein64-global-hamilton-frames title="四元数因子标架的全局输运" status="written-proof" proof="pf-klein64-global-hamilton-frames" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comments 7437770832 and 7438640053" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
-把三级字空间分成三个两两正交、非退化、在角点三旋下稳定的二元平面，每个平面给出一个带分次的 Hamilton 因子。无序分解恰有四种。允许所有保三旋、保交换型的线性换字，四种分解上的像是 $A_4$。沿曲面的角标输运，其中两种无序分解在每条闭路后都保持原样，且只有坐标分解中的三个因子都能逐个保持。在角标置换的符号二重覆盖上，四种分解的每个因子都能逐个保持；该覆盖在锥点也无分歧。八种符号提升给出同一标架置换。
+在三个位置各取 $1,i,j,k$ 且角标置换同时作用于三处的上述模型中，把三级字空间分成三个两两正交、非退化、在角点三旋下稳定的二元平面，每个平面给出一个带分次的 Hamilton 因子。无序分解恰有四种。允许所有保三旋、保交换型的线性换字，四种分解上的像是 $A_4$。沿曲面的角标输运，其中两种无序分解在每条闭路后都保持原样，且只有坐标分解中的三个因子都能逐个保持。在角标置换的符号二重覆盖上，四种分解的每个因子都能逐个保持；该覆盖在锥点也无分歧。八种符号提升给出同一标架置换。
 :::
 
 ::: {.proof #pf-klein64-global-hamilton-frames}
