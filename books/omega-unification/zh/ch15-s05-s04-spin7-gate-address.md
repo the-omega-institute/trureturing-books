@@ -465,7 +465,7 @@ $$
 
 **尖锐的误差容限。** 设算子范数误差满足 $\|R-W_0\|\le\delta$，其中 $0\le\delta\le2$，令 $\theta=2\arcsin(\delta/2)$。由弦长公式 $|1-e^{i\phi}|=2|\sin(\phi/2)|$，$R^\dagger W_0$ 的全部特征值落在 $|\phi|\le\theta$ 的弧 $e^{i\phi}$ 上。在特征基下，$\operatorname{tr}(\rho R^\dagger W_0)$ 是这些特征值的凸组合。因此各相位下可能的均值都在该弧凸包乘以 $\eta$ 后再旋转 $\omega^j$ 所得的集合内。
 
-若 $\theta<\pi/m$，不同相位集合间的最小距离为 $2\eta\sin(\pi/m-\theta)$。设两个弧的中心相隔较短角 $\beta\in[2\pi/m,\pi]$，把这个角的平分方向旋转到零。上方弧的虚部至少为 $\sin(\beta/2-\theta)$，因为正弦在 $[\beta/2-\theta,\beta/2+\theta]\subset[0,\pi]$ 的最小值取在左端。下方弧给出反向的投影界，两个界在取凸包后仍成立。相向的两个弧端点恰达到所述距离，且距离在 $\beta=2\pi/m$ 最小。故复数报告的绝对误差严格小于 $\eta\sin(\pi/m-\theta)$ 时，按最近集合解码就能识别相位。等号时，两弧相向端点的中点可作为共同报告，标量酉相位偏差能实现这两个端点。若 $\theta\ge\pi/m$，参考 $e^{i\pi/m}R$ 和 $e^{-i\pi/m}R$ 皆允许，分别配 $j=0$ 和 $j=1$ 就给出同一个受控操作。因此在这一类酉参考不确定性下，统一恢复要求 $\delta<2\sin(\pi/(2m))$。
+若 $\theta<\pi/m$，不同相位集合间的最小距离为 $2\eta\sin(\pi/m-\theta)$。设两个弧的中心相隔较短角 $\beta\in[2\pi/m,\pi]$，把这个角的平分方向旋转到零。上方弧的虚部至少为 $\sin(\beta/2-\theta)$，因为正弦在 $[\beta/2-\theta,\beta/2+\theta]\subset[0,\pi]$ 的最小值取在左端。下方弧给出反向的投影界，两个界在取凸包后仍成立。相向的两个弧端点恰达到所述距离，且距离在 $\beta=2\pi/m$ 最小。故复数报告的绝对误差严格小于 $\eta\sin(\pi/m-\theta)$ 时，按最近集合解码就能识别相位。等号时，两弧相向端点的中点可作为共同报告，标量酉相位偏差能实现这两个端点。若 $\theta\ge\pi/m$，固定登记参考 $R$，两个可能的名义乘积 $W_0=e^{i\pi/m}R$ 和 $W_0=e^{-i\pi/m}R$ 皆允许，分别配 $j=0$ 和 $j=1$ 就给出同一个受控操作。因此在这一类酉参考不确定性下，统一恢复要求 $\delta<2\sin(\pi/(2m))$。
 
 当 $m=2$ 时，正裕量范围内的实符号裕量恰为 $\eta\cos\theta=\eta(1-\delta^2/2)$。二元结论也有实偶数维旋转的等号见证。取 $R=I$，在每个实坐标平面上旋转 $\theta$，与任何实单位输入的重叠都是 $\cos\theta$。在阈值 $\theta=\pi/2$ 处，该旋转与其负矩阵到 $I$ 的距离相同，分别取相反的符号标签即可给出同一个实际操作。
 
@@ -473,7 +473,7 @@ $$
 
 对二元模型中的三个互异 TFT token，$j$ 就是三个提升符号的奇偶位。在[校准查询定理](#ou-spin-coordinate-fixed-odd-parity)的偶重地址支持上，若这三个符号对应所指定的地址坐标，带登记参考的受控乘积和落在严格裕量内的实报告就提供了所需校准位。该定理所用的确定性翻转和擦除上限是答复流的另一项条件。若采用随机测量样本，还须估计超出此上限的概率。一个表示读出的是它实际承载的中心相位。Spin 覆盖符号在向量表示中映为恒等元，三字母乘积则在精确相位观测下仍消去一致施加的三阶中心变换。
 
-**偶数纤维的 TFT 设计只需再读一个乘积字。** 在 $k\ge2$ 的 $\mathrm{SO}(2k)$ 通用带符号矩阵模型中，令 $H$ 为已观测三元组的关联矩阵，$K=\ker_{\mathbb F_2}H$。可靠读出出现行 $\nu$ 所给的字符号后，剩余歧义为 $K\cap\ker\nu$。若提升仿射设计的纤维长度 $s$ 为偶数，中心标签分类给出由 $u(x,a)=a\bmod2$ 生成的一维核。任一已有训练三元组的纤维标签为 $a,b,-a-b\bmod s$，与 $u$ 的配对为零。固定三个不同的基底标签，取第一个 token 的纤维标签为 $1$，另两个为 $0$。该字出现行与 $u$ 的配对为一，所以可靠读出这一个字的符号即可消除通用剩余歧义。[TFT 的 *Central ambiguity* 定理](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1011) 与 [*Center labels on an affine design* 命题](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1062)
+**偶数纤维的 TFT 设计只需再读一个乘积字。** 在 $k\ge2$ 的 $\mathrm{SO}(2k)$ 通用带符号矩阵模型中，假设每个 token 都出现在至少一个训练三元组中，并在固定坐标下观测每个训练三元组的全部六个有序带符号矩阵乘积。令 $H$ 为训练三元组的关联矩阵，$K=\ker_{\mathbb F_2}H$。可靠读出出现行 $\nu$ 所给的字符号后，剩余歧义为 $K\cap\ker\nu$。对基底维数 $d\ge2$、纤维长度 $s$ 为偶数的完整提升仿射设计，中心标签分类给出由 $u(x,a)=a\bmod2$ 生成的一维核。任一已有训练三元组的纤维标签为 $a,b,-a-b\bmod s$，与 $u$ 的配对为零。固定三个不同的基底标签，取第一个 token 的纤维标签为 $1$，另两个为 $0$。该字出现行与 $u$ 的配对为一，所以可靠读出这一个字的符号即可消除通用剩余歧义。[TFT 的 *Central ambiguity* 定理](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1011) 与 [*Center labels on an affine design* 命题](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1062)
 
 ## 固定奇偶包与三类辨认的全参数最优值 {#ou-spin7-category-counts}
 
