@@ -243,14 +243,20 @@ $$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
 
 四个根只记内积。若还要恢复三列本身，就要为剩余算子 $T$ 的三个本征方向选择符号。固定三列的行列式以后，可同时翻转其中任意两个方向。
 
-::: {.proposition #prop-seven-slot-oriented-quartic-cover title="定向补全的九十六重覆盖" status="written-proof" proof="pf-seven-slot-oriented-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428923752" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+::: {.proposition #prop-seven-slot-oriented-quartic-cover title="定向补全的九十六重覆盖" status="written-proof" proof="pf-seven-slot-oriented-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428923752. Issue 7798, comment 7438899335" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
 设 $T$ 可逆、自伴且有简单谱，$C\ne0$。在特征零代数闭域上，固定行列式的三列补全曲线 $Y$ 是亏格十三曲线。其到相关系数曲线的映射是无分歧的四重覆盖，到 $L$ 直线的几何甲板群为 $V_4\times S_4$，覆盖次数为 $96$。
+
+对平方长 $7884$ 的原锚，曲线的全部几何自同构正好是这 $96$ 个，有理自同构群为列上的 $S_4$。其 Jacobian 的几何自同态代数为 $\mathbf Q\times M_3(\mathbf Q)^4$，有理自同态代数为 $\mathbf Q\times M_3(\mathbf Q)^2$。使全部几何自同构或全部几何自同态有定义的最小域，均为残差算子的三次特征多项式的分裂域。
 :::
 
 ::: {.proof #pf-seven-slot-oriented-quartic-cover}
 令 $a,b,c$ 为 $f(s)=s^3-Ss-2C$ 的根。以 $x$ 为底坐标，内积曲线开出 $y\pm z$，即 $g_\pm=S-x^2\pm2C/x$ 的平方根。在 $T$ 的本征坐标中，Gram 矩阵减去单位矩阵所得 $B$ 满足 $B_{23}=x$。伴随矩阵表明，$a$ 的谱投影在首个对角位置为 $(a^2-x^2)/f'(a)$。选择该平方根即可从谱投影的第一列恢复单位本征向量；对 $b$ 重复，第三根由定向确定。于是定向补全再开出 $a^2-x^2,b^2-x^2$ 的平方根。
 
 四个平方类的奇赋值支撑依次为 $\{0,a,b,c\},\{0,-a,-b,-c\}$（前两项可互换）、$\{\pm a\},\{\pm b\}$；这些向量线性无关。所得十六重覆盖有七个二阶分歧点，Riemann–Hurwitz 给出 $2g(Y)-2=16(-2+7/2)=24$。底曲线在这七处已经分歧，故相对四重覆盖无分歧。左乘与 $T$ 交换的保定向正交矩阵给出本征方向上的偶换号群 $V_4$。右乘保定向的带符号置换矩阵给出 $S_4$，在内积上忠实置换上述四根。两种作用交换，交集平凡，阶数 $4\cdot24$ 等于覆盖次数。[定向补全的源证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428923752)
+
+在原锚上，忘去归一列的符号给出另一张四重覆盖，底是亏格一的有序射影方向曲线 $W$。其三个非平凡惯性群分别同时翻转一对列，各有四个分支点。把第一方向 $l$ 的圆锥参数化为 $\mathbf P^1$，记 $N$ 为它的平方长，$B$ 为区分另两根线的判别式，略去平方因子。这两个四次式各有四个单根，零点互不相交。令 $E_B,E_N,A$ 分别表示 $z^2=B,N,BN$ 的 Jacobian。每个字符的中间曲线从 $W$ 开出相应列的范数平方根；在该列的圆锥上，这就是双二次覆盖。由三个字符的微分空间可得 $J(Y)\sim_{\mathbf Q}E_B\times E_N^3\times A^3$。残差特征线的三个偶换号在其分裂域上又将 $A$ 分为三条椭圆曲线，由特征根的 $S_3$ 置换。在 $181,457$ 两处的普通约化中，五种椭圆因子各给五个不同的虚二次自同态域，两处的域集也没有交点。这既区别了五种几何同源类型，又排除了复乘。
+
+只有 $E_B$ 在分解中重数为一。因此 $\operatorname{Hom}(J(Y),J(W))$ 秩为一，任一自同构作用于此格都只差一个符号，它下降为 $W$ 的一个自同构，允许平移。保持十二个分支点的平移群阶数至多十二，定原点的部分至多二，再乘四重覆盖的甲板群得到上界 $96$。列的定向带号置换在有理数上定义，特征线的三个非平凡偶换号则由 $S_3$ 置换。由此也可读出这两种自同构群的定义域。[两个四重商、约化证书与自同构证明](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7438899335)
 :::
 
 平方长 $7884$ 的四根锚列共有六条边。去掉两条没有公共端点的边，剩下的四个读数构成一个环。此时锚列本身也能移动。要应用上面的亏格十三纤维，须先确定两条缺边能取多少种锚 Gram 矩阵。
