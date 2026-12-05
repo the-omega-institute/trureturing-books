@@ -286,6 +286,19 @@ $$
 :::
 
 
+::: {.theorem #thm-klein64-noisy-preparation-tag title="制备标签串错时的两种极限" status="written-proof" proof="pf-klein64-noisy-preparation-tag" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7435460162" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+七份相同信号编码一个立方体顶点。制备方可按独立经典标签选择八比特二可分参考态。两组比特经历同一未知转动，接收方只收到该标签经过有限经典信道后的输出。若每个发送标签都有正概率变成每个接收符号，则完全禁止误报时，最优的最坏顶点正确率为 $4/397$。
+
+对四符号对称信道，设每个标签以概率 $\epsilon$ 串错，三个错误符号等概率。记 $S(\epsilon,w)$ 为均匀顶点上的平均误报率至多为 $w$ 时可达的最优最坏顶点正确率。若 $\epsilon\downarrow0$ 且 $w=o(\epsilon)$，则 $S\to4/397$。若 $\epsilon,w\downarrow0$ 且 $w\ge(5/369)\epsilon$，则 $S\to5/369$。
+:::
+
+::: {.proof #pf-klein64-noisy-preparation-tag}
+设标签 $a$ 的先验为 $p_a$，参考态为 $\rho_a$，收到 $m$ 时的读出器为 $E^m$。误报率是非负项之和。信道有全支撑时，零误报要求每个 $E^m$ 在每个正权参考态上都没有误报。若协议在八个顶点上均有正成功率，则把所有读出器等概率混合，在平均参考态 $\bar\rho=\sum_a p_a\rho_a$ 上仍能正确报告每个顶点。逐态判据说明 $Q\bar\rho Q$ 秩为一，其中 $Q$ 投到参考态的自旋三与四。因此 $Q\rho_aQ=s_a Q\bar\rho Q$，其中 $s_a\ge0$ 且 $\sum_a p_a s_a=1$。只有总自旋 $1/2$ 能无误报地给出结论，该扇区只涉及 $Q$。从而在 $\rho_a$ 上，每项正确概率都是在 $\bar\rho$ 上对应概率的 $s_a$ 倍。用概率 $\sum_a p_a P(m\mid a)s_a$ 选择 $E^m$，便在同一枚 $\bar\rho$ 上重现了八项正确概率。无标签最优值 $4/397$ 因此给出上界，忽略标签就可取到。[逐态判据](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431323759) · [全支撑信道证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435428989)
+
+当 $w=o(\epsilon)$ 时，从最优协议中取一个收敛子列。先验、四个二可分参考态与四组读出器均在紧集上。对保有正权的制备标签，每个串错符号的权重为 $p_a\epsilon/3$，故极限中每个制备与读出器的组合都无误报。上段按秩一情形重配读出器的论证再次给出 $4/397$。另一种极限中，选取均匀的对跖轴，旋转同一枚六加二参考态，并按接收轴给两个极点输出重新命名。轴收到正确时，最坏顶点正确率贡献 $(1-\epsilon)5/369$。轴串错时，所有已报告的极点都属于另一轴，平均误报率为 $\epsilon\,5/369$。完美标签的读出器可以模拟此信道；由紧性，其在 $w\downarrow0$ 时的最优值趋于零误报最优值 $5/369$。这给出第二个极限。[两比特制备](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435339439) · [两种极限](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435460162)
+:::
+
+
 ## 允许任意旋转不变探测器时，误报能降到多少？
 
 ::: {.theorem #thm-klein64-tagged-zero-optimum title="共享制备标签时的精确零误报读出" status="written-proof" proof="pf-klein64-tagged-zero-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Exact zero-error readout with a shared preparation label" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
