@@ -1,6 +1,6 @@
 # TFT Prime-Phase Budgets and Sharp Adaptive Risk {#ou-tft-phase-information-cost}
 
-`MODEL / ARGUED` The [growing-prime parity calibration](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration) increases the signal of a complete TFT call by evaluating more prime phases. What error can a fixed total budget achieve if each declared prime coordinate costs one unit? A fixed finite prime set determines the optimal efficiency, and classical adaptation and early stopping cannot improve its asymptotic constant. We give the complete written argument below; these model-internal deductions are not formalized in this book.
+`MODEL / ARGUED` The [growing-prime parity calibration](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration) increases the signal of a complete TFT call by evaluating more prime phases. What error can a fixed total budget achieve if each declared prime coordinate costs one unit? A fixed finite prime set determines the optimal efficiency, and classical adaptation and early stopping cannot improve its asymptotic constant. We give the complete written argument below. A second experiment uses shifted phase cuts to recover integer frequency relations and establishes the number of complete calls required for each frequency range. Both experiments are model-internal written deductions.
 
 ## Preparation Interface and Pathwise Budget {#ou-tft-phase-budget-model}
 
@@ -365,6 +365,118 @@ E_T=\{\gamma\log p\pmod{2\pi}:0<\gamma\le T\},\qquad
 f_T=\mathbf1_{E_T}.
 $$
 
-The finite set $E_T$ has Haar measure zero. Thus $f_T$ has zero Haar mean and $0\le f_T\le1$, yet $\mu_T(f_T)=1$. In the same parity preparation, one single-phase call then distinguishes the hypotheses perfectly. This falsifies an unrestricted extension of this page's $\Theta(\log^2T)$ phase-cost law to all such Borel functions. It also shows why a Haar almost-everywhere equivalence class alone does not determine a zero-sampling mean.
+The finite set $E_T$ has Haar measure zero. Thus $f_T$ has zero Haar mean and $0\le f_T\le1$, yet $\mu_T(f_T)=1$. In the same parity preparation, one single-phase call then distinguishes the hypotheses perfectly. This falsifies an unrestricted extension of the $\Theta(\log^2T)$ phase-cost law above to all such Borel functions. It also shows why a Haar almost-everywhere equivalence class alone does not determine a zero-sampling mean.
 
-The budget throughout this page is a pathwise upper bound. Stopping with only an expected-cost constraint is a separate model. Zero draws, phase precision, Fejér offsets, score computation, hidden control, and gate operations also require separate prices; the sharp constant here counts one evaluation per declared prime coordinate.
+The prime-coordinate budget above is a pathwise upper bound. Stopping with only an expected-cost constraint is a separate model. Zero draws, phase precision, Fejér offsets, score computation, hidden control, and gate operations also require separate prices; the sharp constant here counts one evaluation per declared prime coordinate.
+
+## Integer relations from three shifted phase cuts {#ou-tft-integer-relations}
+
+`MODEL / ARGUED` A half-circle cut can miss an integer relation among three frequencies even when every phase offset is scanned. Allowing the cut widths to vary recovers each relation separately in the population response. For a mode with all three indices nonzero, the number of complete TFT calls needed to detect a perturbation of size $\epsilon$ at risk $\delta$ has order
+
+$$
+\frac{\prod_j |n_j|^2}{\min_j |n_j|}\,\epsilon^{-2}\log(1/\delta).
+$$
+
+The upper bound uses one fixed set of widths for that mode and independent uniform shifts. The lower bound allows adaptive choices of widths and shifts on arbitrary phase laws. For $H\ge2$ one set of narrow widths estimates the entire box $0<\|n\|_\infty\le H$ with a sharp joint cost $H^5\epsilon^{-2}(\log H+\log(1/\delta))$. On a finite prime window, a bound on the frequency separation turns this readout into a test for a specified relation.
+
+### The observation and its Fourier coefficient {#ou-tft-relation-coefficients}
+
+Let $X\in\mathbb T^3$ have any probability law, with $\mathbb T=\mathbb R/(2\pi\mathbb Z)$. For $0<\tau<\pi$, let $s_\tau(u)$ be $+1$ in the interval $|u|<\tau$ modulo $2\pi$ and $-1$ outside it. Either convention at the two endpoints gives the same phase averages. Set $s_0=-1$ and $s_\pi=+1$ everywhere. Choose the widths before drawing the new hidden $X$ and the fresh uniform public shift $\phi$, independently of each other and the past. A complete read returns
+
+$$
+Y=\prod_{j=1}^3 s_{\tau_j}(X_j+\phi_j).
+$$
+
+To supply this bit through the TFT channel, multiply the three raw signs by an independent uniform sign triple of product one. Conditional on $Y$ the resulting signs are uniform over its four compatible triples, so their two-slot marginals are fair. Given $Y$, the ordinary channel can be simulated with the corresponding uniform masks and known geometry. At gain one the directed analyzer retrieves $Y$ exactly. These two operations give the same experiment as direct access to the parity bit, including repeated calls with independent preparations. [Gain-one geometry and directed readout](appendix-g-tft-rotation-parity.md#ou-tft-rotation-perfection)
+
+Put $c_0(\tau)=2\tau/\pi-1$ and $c_\ell(\tau)=2\sin(\ell\tau)/(\pi\ell)$ for $\ell\ne0$, the normalized Fourier coefficients of the interval sign. For each $n\in\mathbb Z^3$ let $A_n=\prod_j c_{n_j}(\tau_j)$, $b=A_0$, and $m_n=\mathbb E e^{i n\cdot X}$. Take $\phi$ uniform and independent of $X$ on each call. For $n\ne0$,
+
+$$
+\mathbb E Y=b,\qquad
+\mathbb E\big[(Y-b)e^{-i n\cdot\phi}\big]=A_n m_n.
+$$
+
+Indeed, for fixed $X$, translate the three integration variables by $X_j$. The interval integrals give the three coefficients and the translation contributes $e^{in\cdot X}$. The constant $b$ drops out at every nonzero mode. All integrands are bounded, so the integration works for discrete prime laws and for singular torus laws.
+
+For a positive frequency vector $a$, take the invariant Haar law of the closure of the trajectory $t\mapsto at\bmod2\pi$. Then $m_n$ is one if $n\cdot a=0$ and zero otherwise. This follows by integrating the character after a translation by $at$, which leaves Haar measure unchanged and multiplies the integral by $e^{itn\cdot a}$. Hence the exact scan with each $\tau_j/\pi$ irrational gives every member of the integer relation lattice. For a specified mode one can instead choose $\tau_j=\pi/(2|n_j|)$ at nonzero indices and $\tau_j=\pi$ at zero indices.
+
+At half-circle widths the coefficient of each nonzero even index vanishes, as does $c_0$. Let $\Lambda=\{n:n\cdot a=0\}$ and $V=\Lambda\cap((1,1,1)+2\mathbb Z^3)$ denote the all-odd relations. The full offset response has nonzero Fourier coefficients precisely on $V$. If $v\in V$, saturation of $\Lambda$ gives $V=v+2\Lambda$: the half-difference of two all-odd relations is integral and is again a relation. Hence $(V-V)/2=\Lambda$. If $V$ is empty the half-circle response vanishes identically. An exact scan therefore either recovers the entire relation lattice or gives a zero response. For example $a=(1,\sqrt2,2+\sqrt2)$ has relation lattice generated by $(2,1,-1)$, and the scan with three half-circle cuts is zero in mean at every shift. In fact every nonempty sign product has zero Haar mean. Its Fourier support requires odd indices on the used coordinates and zero indices elsewhere. The primitive relation and all its nonzero multiples have all three coordinates nonzero and an even first coordinate. To justify the support argument for the discontinuous signs, approximate each by a Fejér mean. All coordinate marginals are uniform and each Fejér mean has modulus at most one. The $L^1$ error of each factor tends to zero, so telescoping gives convergence of each product integral. The full three-sign law thus agrees for every shift with three independent fair signs. Choosing widths $(\pi/4,\pi/2,\pi/2)$ gives a nonzero coefficient for $(2,1,-1)$.
+
+### Sharp call cost for a prescribed mode {#ou-tft-relation-call-cost}
+
+Let each $n_j\ne0$, $q=\min_j |n_j|$, and $K=\prod_j |n_j|$. The estimator
+
+$$
+Z=\frac{(Y-b)e^{-in\cdot\phi}}{A_n}
+$$
+
+has mean $m_n$ and second moment $(1-b^2)/|A_n|^2$ whenever $A_n\ne0$. Its second moment is independent of the phase law because $|e^{-in\cdot\phi}|=1$ and the unconditional mean of $Y$ is $b$. At the widths $\tau_j=\pi/(2|n_j|)$, $|A_n|=(2/\pi)^3/K$ and $1-b^2\le2\sum_j |n_j|^{-1}\le6/q$. Thus either real coordinate of $Z$ has variance at most $6(\pi/2)^6 K^2/q$. Partition independent calls into blocks and take the median of the block averages for each real coordinate. For a block of size at least $8\operatorname{Var}(Z)/\eta^2$, Chebyshev bounds the probability of coordinate error exceeding $\eta$ by $1/8$ when the variance bound is used. The event that the median fails requires at least half the blocks to fail, which has probability at most $2^r(1/8)^{r/2}$ for $r$ blocks. Apply this argument to both coordinates with $\eta=\epsilon/(8\sqrt2)$. Detecting $m_n=0$ versus $|m_n|\ge\epsilon/2$ then takes $O(K^2\epsilon^{-2}q^{-1}\log(1/\delta))$ calls.
+
+For the converse, allow any public settings, adaptation, and any ordinary complete-call protocol with the masks above. Consider the uniform law $P_0$ on $\mathbb T^3$ and the law $P_1$ with density $1+\epsilon\cos(n\cdot x)$ relative to $P_0$, where $0<\epsilon\le1/2$. Their mode means are $0$ and $\epsilon/2$. At any fixed settings, the parity means are $b$ and $b+\epsilon A_n\cos(n\cdot\phi)$. When $|b|=1$ the record is constant under both laws. Otherwise the relative entropy of the second bit law against the first is at most $\epsilon^2|A_n|^2/(1-b^2)$, using $\log u\le u-1$ to bound relative entropy by the chi-squared divergence.
+
+Write $x=\max_j \min(\tau_j,\pi-\tau_j)/\pi\in[0,1/2]$. Then $1-b^2\ge4x(1-x)\ge2x$. In the coordinate that attains $q$, the absolute numerator of its nonzero coefficient is at most $2\min(1,\pi qx)$. Use the bound $2$ in both other coordinates. Since $\min(1,(\pi qx)^2)/x\le\pi q$ for $x>0$, the entropy per call is at most $32\epsilon^2 q/(\pi^5 K^2)$. The relative entropy chain rule gives $N$ times this bound even for adaptive settings, by conditioning on the past and the current setting. The complete-call simulation from parity shows the bound also applies with ancillas. For both errors at most $\delta\le1/4$, the binary decision alone has relative entropy at least $(1-2\delta)\log((1-\delta)/\delta)$. This is bounded below by a positive constant times $\log(1/\delta)$. The resulting lower bound matches the order of the estimator. This converse concerns testing over arbitrary phase laws in the stated parity experiment. There is also a relation-specific bound for ideal orbit Haar laws. Suppose $n$ is primitive, has mixed signs, and all entries are nonzero. Compare full Haar measure with Haar on $\{x:n\cdot x=0\pmod{2\pi}\}$. Both are realized by positive frequency vectors: in the second case choose a positive vector in $n^\perp$ off all the countably many additional rational hyperplanes that cut that plane. The difference between the two parity means at fixed settings is the absolutely convergent sum $\sum_{k\ne0}A_{kn}e^{ikn\cdot\phi}$. Its Fourier coefficients follow from the earlier integral identity. The three coordinate marginals on the subtorus are uniform, so the response is continuous because translating a single interval by $d$ changes membership by normalized measure at most $|d|/\pi$, establishing equality to the series at every shift. The earlier coefficient estimate with $kn$ yields $|A_{kn}|/\sqrt{1-b^2}\le \sqrt{32q/(\pi^5K^2)}\,|k|^{-5/2}$ when $|b|<1$. Summing over $k\ne0$ bounds the relative entropy per call by a universal constant times $q/K^2$, even with adaptive settings. Thus the order $K^2q^{-1}\log(1/\delta)$ is necessary and sufficient for testing these two ideal Haar laws. A nonprimitive relation must first be reduced to its primitive generator.
+
+For a prescribed directed read with a known symmetric gain $0<|g|<1$, let the reported bit $Y_g$ have conditional mean $gY$. The unbiased estimator uses $(Y_g-gb)/(gA_n)$ in place of $(Y-b)/A_n$. Its second moment is
+
+$$
+(1-b^2)/|A_n|^2+(g^{-2}-1)/|A_n|^2.
+$$
+
+Since $|A_n|\le(2/\pi)^3/K$, the second term is bounded below by a positive gain-dependent constant times $K^2$. The same widths attain order $K^2$. For box estimation this changes the variance bound from order $H^5$ to $H^6$ at the fixed gain. For the same cosine alternatives the observed mean contrast is multiplied by $g$, while the reference variance is at least $1-g^2$. The relative entropy per call is thus bounded by a gain-dependent constant times $\epsilon^2/K^2$. The same binary testing argument gives a matching order of calls at fixed gain. These bounds apply to the specified directed binary analyzer.
+
+### Simultaneous estimates from one set of calls {#ou-tft-relation-simultaneous}
+
+For integer $H\ge2$, the call bound extends to a simultaneous estimate. Uniformly over all phase laws, the minimax number of calls to estimate all $m_n$, $0<\|n\|_\infty\le H$, within $\epsilon/8$ in complex modulus with probability at least $1-\delta$ has order $H^5\epsilon^{-2}(\log H+\log(1/\delta))$ for $0<\epsilon\le1/2$ and $0<\delta\le1/4$.
+
+For the upper bound, use the same three widths $\tau_j=\pi/(2H)$ on every call. Concavity of sine gives $\sin(\pi|\ell|/(2H))\ge|\ell|/H$ for $1\le|\ell|\le H$, so $|c_\ell|\ge2/(\pi H)$. The zero coefficient has modulus $1-1/H\ge2/(\pi H)$. Consequently $|A_n|\ge(2/(\pi H))^3$ for the whole box, while $1-b^2=1-(1-1/H)^6\le6/H$. Apply the block estimator to every mode on the same calls. A union bound over the two coordinates and at most $(2H+1)^3-1$ modes gives the stated upper bound.
+
+For the $\log H$ lower bound, use the cosine alternatives above with $n$ ranging over $\{\lceil H/2\rceil,\ldots,H\}^3$, a family of size $M\ge 8$. Each law has exactly one nonzero coefficient among these positive modes, of size $\epsilon/2$. Simultaneous accuracy therefore identifies the chosen index by thresholding at $\epsilon/4$. For the uniform random index $J$ and transcript $D$, Fano's inequality gives $I(J;D)\ge(1-\delta)\log M-\log 2$. The average relative entropy of the transcript laws against the uniform-phase reference is at least $I(J;D)$, by subtracting the relative entropy of their mixture against that reference. For each alternative the per-call bound above is $O(\epsilon^2/H^5)$ because every nonzero index lies between $H/2$ and $H$. Thus the number of calls is at least a constant times $H^5\epsilon^{-2}\log H$. The two-law argument with $n=(H,H,H)$ gives the $\log(1/\delta)$ term. The larger of the two lower bounds is at least half their sum. At a fixed symmetric gain $0<|g|<1$, the same box estimator and alternatives give the corresponding joint order $H^6\epsilon^{-2}(\log H+\log(1/\delta))$ for the binary analyzer. [Scarlett and Cevher, Fano's inequality and the reference-law bound](https://arxiv.org/abs/1901.00555)
+
+### The finite prime window {#ou-tft-relation-prime-window}
+
+Draw a prime with probabilities proportional to $(\log p)/p$ on $B<\log p\le B+T$, and take $X=a\log p\bmod2\pi$. Set $\lambda=n\cdot a$ and $E=B+T$. In every window of positive weight $W$, an exact relation gives $m_n=1$. Conversely, if the window contains two distinct primes and $m_n=1$, equality in the unit-circle average forces both $\lambda\log p$ and $\lambda\log q$ to belong to $2\pi\mathbb Z$. Their log ratio is irrational by unique factorization, so $\lambda=0$. With one prime this population equivalence can fail. To quantify a separated nonzero mode, put
+
+$$
+R(u)=e^{-u}\big(\vartheta(e^u)-e^u\big),\qquad
+r(u)=8(1+u)^2e^{-u/2},\qquad
+I(B)=16\big((B+1)^2+4(B+1)+8\big)e^{-B/2}.
+$$
+
+Here $\vartheta(x)=\sum_{p\le x}\log p$. The frozen RH estimate gives $|R(u)|\le r(u)$ for $u\ge0$, and direct integration gives $I(B)=\int_B^\infty r(u)\,du$. [Prime-weight estimate](appendix-a-prime-weights-at-critical-bandwidth.md#ou-three-phase-prime-window-error)
+
+The weighted prime measure in the log coordinate satisfies $dM=du+dR+R\,du$. Integration by parts against $e^{i\lambda u}$ on $(B,E]$ therefore gives the exact error
+
+$$
+\int_{(B,E]} e^{i\lambda u}\,dM(u)-\int_B^E e^{i\lambda u}\,du
+=e^{i\lambda E}R(E)-e^{i\lambda B}R(B)+(1-i\lambda)\int_B^E e^{i\lambda u}R(u)\,du.
+$$
+
+Let $D_0=r(B)+r(E)+I(B)$ and $D_\lambda=D_0+|\lambda|I(B)$. The half-open convention matches the prime window even at prime endpoints. In particular $|W-T|\le D_0$, and for $T>D_0$,
+
+$$
+\left|m_n-e^{i\lambda(B+T/2)}\operatorname{sinc}(\lambda T/2)\right|
+\le\frac{D_\lambda+D_0}{T-D_0}.
+$$
+
+Here $\operatorname{sinc}(z)=\sin z/z$ with value one at zero. The estimate uses that the continuous mean has modulus at most one. If $|\lambda|T\ge4$ and the last error is at most $1/16$, then a nonzero mode has $|m_n|\le9/16$. An estimate of $m_n$ of complex error at most $1/8$ separates it from an exact relation by the threshold $3/4$.
+
+A separation promise is necessary for uniform finite tests under independent uniform shifts on unrestricted frequency triples. For example compare $a=(1,\sqrt2,2+\sqrt2)$ with $a'=(1,\sqrt2,2+\sqrt2+\xi)$ and the mode $n=(2,1,-1)$. Couple the same prime and shifts at each step. Translating one interval on a circle by $\Delta$ changes at most $2|\Delta|$ of its length, so the conditional probability of different parity bits is at most $|\xi|(B+T)/\pi$ for each call. The bound holds for any widths chosen before the fresh shifts. With $N$ calls the transcript total variation is at most $N|\xi|(B+T)/\pi$, by coupling until the first discrepancy. It tends to zero as the nonrelation approaches the relation.
+
+### All integer modes in a certified box {#ou-tft-relation-ordinate-box}
+
+`CERT` Use Odlyzko rows $1,4,5$ with the stated center error at most $3\cdot10^{-9}$. The scaled centers are $h=(14134725142,30424876126,32935061588)$. For every nonzero $n\in\mathbb Z^3$ with $\|n\|_\infty\le986$, the integer minimum of $|h\cdot n|-3\|n\|_1$ is $18831$, attained at $(550,-170,-79)$ and its negative. Thus the actual triple has $|n\cdot a|\ge18831/10^9$ throughout this box. [Source and row convention](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-zero-prefix)
+
+The finite minimum needs only two tests per pair of first coordinates. Identify $n$ and $-n$. For $(i,j)\ne(0,0)$ choose the representative with $i>0$ or $i=0,j>0$. For real $k\le -(h_1i+h_2j)/h_3$, the margin is strictly decreasing as $k$ increases, and on the other side it is strictly increasing. This follows since $h_3>3$ and $|k|$ has Lipschitz constant one. Check the floor and ceiling of the break point, each clamped to the integer interval $[-986,986]$. For $i=j=0$ the minimum is $h_3-3$. The following integer replay also records the failed enclosure test at height $987$. That failure occurs at $(138,987,-971)$ and means the given intervals permit zero for this linear form.
+
+~~~text
+for H in [986, 987]:
+    best = h3 - 3
+    for i = 0,...,H:
+        for j = (1 if i == 0 else -H),...,H:
+            k0 = floor(-(h1*i + h2*j)/h3)
+            for k in [clip(k0,-H,H), clip(k0+1,-H,H)]:
+                best = min(best, abs(h1*i+h2*j+h3*k)-3*(i+abs(j)+abs(k)))
+    assert best == (18831 if H == 986 else -2278)
+~~~
+
+When $B\ge50$ and $T\ge300000$, all the nonzero modes in the certified box satisfy $|m_n|<0.36$. Indeed $|\lambda|<77000$, $r(u)<4\cdot10^{-7}$ for $u\ge50$ and $I(B)<7\cdot10^{-7}$. The last two estimates follow from monotonicity and $e>19/7$. The continuous mean has modulus at most $2/((18831/10^9)T)\le0.354027$, and the arithmetic error is less than $2\cdot10^{-7}$. The finite certificate fixes the range of integer vectors covered by this conclusion.
