@@ -15,7 +15,11 @@ space and Weyl tensor, and determines all weighted tidal readings, their infimum
 exactly which tensors give the whole coefficient function.
 [H.6](appendix-h-weyl-relative-phases.md#sec-ou-apph-weyl-relative-phases) then determines the smooth relative
 phase of two equal-profile candidates under an additionally stipulated smooth Lorentzian background and source-free
-equation, including type-N freedom, global periods and zero boundaries. These four sections give written arguments (`ARGUED`).
+equation, including type-N freedom, global periods and zero boundaries.
+[H.7](appendix-h-bel-robinson-compatible-metrics.md#sec-ou-apph-bel-robinson-compatible-metrics) turns to the pointwise inverse problem with an unknown background:
+it fixes the identical covariant Bel–Robinson tensor on a labelled real four-space and classifies every compatible metric modulo positive constant scaling alone.
+It gives five metric branches and their complete real Weyl fibres. H.4 and H.5 fix the metric; H.6's smooth background and source-free equation remain separate additional premises.
+H.3–H.7 give written arguments (`ARGUED`). Acquiring H.7's input tensor, identifying actual curvature and supplying an RH-to-geometry bridge require independent inputs.
 Applying the algebraic comparison in H.4 and H.5 to volume requires taking H.3's small-scale limit separately at
 each observer before varying the observer. The book retains **4/4 model witnesses and 0/4 first-principles derivations**.
 
@@ -29,5 +33,6 @@ each observer before varying the observer. The book retains **4/4 model witnesse
 | **H.4** | [The Observer Spectrum of Weighted Weyl Tidal Readings](appendix-h-weyl-observer-spectrum.md) | Six Petrov ranges, all minimizers, boost boundaries, and real electric–magnetic reconstruction | Pointwise algebraic comparison of H.3's coefficient; principal observers and Bel–Robinson density |
 | **H.5** | [Exact Tensor Fibres of the Labelled Weyl Observer Profile](appendix-h-weyl-profile-fibres.md) | Profile extraction, uniform uniqueness proof, two-element, four-element, circle and singleton fibres, and duality phases | The labelled inverse question for H.4; fixed-observer limits under H.3's hypotheses |
 | **H.6** | [Smooth Relative Phases of Source-Free Weyl Candidates](appendix-h-weyl-relative-phases.md) | All-class real annihilator, phase product rule, type-N integrability, global periods and smooth field examples | Smooth field comparison after H.5; Lorentzian background and source-free equation are additional hypotheses |
+| **H.7** | [Lorentz Metrics with a Prescribed Covariant Bel–Robinson Tensor](appendix-h-bel-robinson-compatible-metrics.md) | Intrinsic rank, five complete metric branches, real converses, exact parameters and duality fibres | The inverse-background branch of H.4 and H.5; $T$ and realizability are given, with actual curvature and dynamics requiring separate inputs |
 
 For induced Newton-constant calibration, heat-kernel ultraviolet cancellations, and dark-energy ambiguities, see [Chapter 11](ch11-induced-gravity-and-dark-energy.md) and [Appendix F](appendix-f.md).

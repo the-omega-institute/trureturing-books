@@ -217,6 +217,7 @@
   - [H.4 加权 Weyl 潮汐读数的观察者谱](appendix-h-weyl-observer-spectrum.md)
   - [H.5 带标签 Weyl 观察者剖面的精确张量纤维](appendix-h-weyl-profile-fibres.md)
   - [H.6 无源 Weyl 候选场的光滑相对相位](appendix-h-weyl-relative-phases.md)
+  - [H.7 给定协变 Bel–Robinson 张量的相容洛伦兹度规](appendix-h-bel-robinson-compatible-metrics.md)
 - [附录 I 自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书](appendix-i.md)
   - [I.1 惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
     - [I.1.1 Theta 链的公共前因子与绝对尺度](appendix-i-common-prefactor-composites.md)

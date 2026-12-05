@@ -217,6 +217,7 @@
   - [H.4 The Observer Spectrum of Weighted Weyl Tidal Readings](appendix-h-weyl-observer-spectrum.md)
   - [H.5 Exact Tensor Fibres of the Labelled Weyl Observer Profile](appendix-h-weyl-profile-fibres.md)
   - [H.6 Smooth Relative Phases of Source-Free Weyl Candidates](appendix-h-weyl-relative-phases.md)
+  - [H.7 Lorentz Metrics with a Prescribed Covariant Bel–Robinson Tensor](appendix-h-bel-robinson-compatible-metrics.md)
 - [Appendix I Automorphic Theta Lifts, Hecke Eigenvalue Spectra, and CM Weil Positivity Certificates](appendix-i.md)
   - [I.1 Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
     - [I.1.1 Common prefactors and absolute scales in theta chains](appendix-i-common-prefactor-composites.md)

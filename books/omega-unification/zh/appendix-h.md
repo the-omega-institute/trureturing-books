@@ -12,7 +12,11 @@
 [H.5](appendix-h-weyl-profile-fibres.md#sec-ou-apph-weyl-profile-fibres)保留观察者标签，回答整个系数函数究竟确定哪些张量。
 [H.6](appendix-h-weyl-relative-phases.md#sec-ou-apph-weyl-relative-phases)再在额外给定的光滑洛伦兹背景与无源方程下，
 确定两个同剖面候选场的光滑相对相位，包括 N 型自由、全局周期与零边界。
-这四节采用书面论证（`ARGUED`）；将 H.4、H.5 的代数比较用于体积时，先逐个观察者取 H.3 的小尺度极限，再变化观察者。
+[H.7](appendix-h-bel-robinson-compatible-metrics.md#sec-ou-apph-bel-robinson-compatible-metrics)转向背景未知的点态逆问题：
+在带标签的四维实空间上固定同一个协变 Bel–Robinson 张量，完整分类所有相容度规，且只模正的常数缩放。
+它给出五支度规集合及各自完整实 Weyl 纤维；H.4、H.5 固定度规，H.6 的光滑背景与无源方程则仍是独立的额外前提。
+H.3–H.7 采用书面论证（`ARGUED`）；将 H.4、H.5 的代数比较用于体积时，先逐个观察者取 H.3 的小尺度极限，再变化观察者。
+H.7 的输入张量获取、实际曲率识别及 RH 到几何的桥梁仍须另行提供。
 全书仍保持 **4/4 模型见证、0/4 第一性原理推导**。
 
 ## H.0 分节总览与正文衔接 {#sec-ou-apph-index}
@@ -25,5 +29,6 @@
 | **H.4** | [加权 Weyl 潮汐读数的观察者谱](appendix-h-weyl-observer-spectrum.md) | 六类 Petrov 取值域、全部极小者、推进边界与实电磁重构 | H.3 系数的点态代数比较；主观察者与 Bel–Robinson 密度 |
 | **H.5** | [带标签 Weyl 观察者剖面的精确张量纤维](appendix-h-weyl-profile-fibres.md) | 剖面提取、统一唯一性证明、二元／四元／圆／单点纤维与对偶相位 | H.4 的带标签逆问题；在 H.3 假设下逐观察者取极限 |
 | **H.6** | [无源 Weyl 候选场的光滑相对相位](appendix-h-weyl-relative-phases.md) | 全类型实湮灭子、相位乘积法则、N 型可积性、全局周期与光滑场例 | H.5 的光滑场比较；洛伦兹背景与无源方程为额外假设 |
+| **H.7** | [给定协变 Bel–Robinson 张量的相容洛伦兹度规](appendix-h-bel-robinson-compatible-metrics.md) | 内在秩、五支完整度规分类、实逆向构造、精确参数与对偶纤维 | H.4、H.5 固定背景问题的度规逆向分支；给定 $T$ 及可实现承诺，不导出实际曲率或动力学 |
 
 与引力相关的诱导牛顿常数、热核紫外抵消与暗能量真空歧义，请对照 [第十一章](ch11-induced-gravity-and-dark-energy.md) 与 [附录 F](appendix-f.md)。
