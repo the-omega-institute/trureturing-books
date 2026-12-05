@@ -347,6 +347,30 @@ $$
 
 这里交换坐标轴是仪器的几何设置。即使换遍六种设置，固定边际后仍有 $189-66=123$ 个方向给出完全相同的观测概率。将这种等价解释为路径具有相同的固有时，还需指定计时模型。
 
+#### 六幅独立掩码读数能隐藏多大的相位虚部对比度差？ {#ou-angular-shared-capacity}
+
+接续[六视角联合读数](#ou-angular-cyclic-views)，沿用[四位查表](#ou-nested-phase-address)，在原始坐标中以头三位构成行地址 $g=0,\ldots,63$，以末位 $h=0,\ldots,3$ 为列。制备由非负概率表 $P_{gh}$ 给出，行、列边际为 $p,q$。每次抽取一条位于胞界之外的射线，在六种坐标轴排列下同时读出，条件于该射线，六个端口的掩码指数相互独立，且各自在 $\{0,1,2,3\}$ 上均匀分布，单位为四分之一圈。要求两种制备在这一观测下具有相同的联合直方图。另作一次共用参考的读数，以端口 $0$ 表示原坐标，以端口 $3$ 表示循环坐标 $(y,z,x)$，考察虚部对比度 $M(P)=\mathbb E_P\operatorname{Im}(z_0\overline{z_3})$。
+
+::: {.proposition #prop-ou-angular-shared-capacity title="角向边际固定时共用参考读数的精确差值界" status="written-proof" proof="pf-ou-angular-shared-capacity" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436837987" request="https://github.com/the-omega-institute/trureturing-requests/issues/1606"}
+固定两种非负制备的边际，在掩码直方图相同的所有表对中取最大值。共同直方图可随表对而变。则 $|M(P)-M(Q)|$ 的最大值为 $16T/5$，其中 $T=\min(p_{51},p_{55},p_{59},q_0,q_1,q_2)$。两组格子的行列地址依次为
+
+$$
+D_+=((51,1),(55,2),(59,0)),\qquad D_-=((51,2),(55,0),(59,1)).
+$$
+
+若一端固定为具有上述边际的表 $A$，从 $M(A)$ 出发的一切带号增量恰为 $16t/5$，其中 $-\min_{D_+} A\le t\le\min_{D_-} A$。若边际全正且要求表的每一格严格为正，两端均可选时，上界为不能取到的上确界。固定严格正表 $A$ 时，相应的区间为开区间。
+:::
+
+::: {.proof #pf-ou-angular-shared-capacity}
+先按六端口的原始标签对各行分类。$42$ 行的四列具有相同的标签元组，固定其行质量也就固定了它们对两项观测的贡献。部分掩码类也包含别行的格子，此时先减去这些已知贡献。其余 $22$ 行中，除以下四组外，各格的掩码元组都能单独识别。三对分别为 $\{(51,1),(55,0)\}$、$\{(51,2),(59,0)\}$ 和 $\{(55,2),(59,1)\}$。第四组为 $\{(48,0),(53,1),(58,2),(60,0),(61,1),(62,2)\}$。复核该有限清单时，对每个三角形的三个整数顶点施以同一坐标置换，以无序的本原射线三元组找回四位地址，再按照各端口相差四分之一圈整数倍的等价关系归并六元组。[六视角表与精确寻址](https://github.com/the-omega-institute/trureturing-experiments/blob/02581b08e3b2792e7072093f6d6956199a97e3e2/experiments/ch39-omega-research/replay/route-readout-certificates/angular_six_views.py)
+
+六格组所在的每一行都有另外三格可以单独确定，故第四格的质量差也为零。余下三对的每对质量差之和均为零，所在各行的质量差之和也为零。指定 $(51,1)$ 的质量差为 $t$ 即确定活跃行中的全部差值为 $tW$，其中 $W=1_{D_+}-1_{D_-}$。按所列顺序，两组格子上 $\operatorname{Im}(z_0\overline{z_3})$ 的取值分别为 $(4/5,0,4/5)$ 和 $(-4/5,-4/5,0)$，故对比度增加 $16t/5$。
+
+当 $t\ge0$ 时，两张端点表须分别在 $D_+$、$D_-$ 的每个格子预留 $t$，因而 $t\le T$。反过来，预留这些质量后，两表的剩余行质量 $r_g$ 和列质量 $s_h$ 相同，总质量为 $1-3t$。若剩余总质量为正，在两表的各格填入 $r_gs_h/(1-3t)$。若为零，则各填零。相减恰为 $tW$，所有掩码类的质量差都为零。边际全正且 $t<T$ 时，各格剩余量都为正。达到 $t=T>0$ 时，至少一行或一列把全部质量放进了一个格子。固定端点 $A$ 时，六格的非负条件给出命题中的区间，且 $A+tW$ 实现其中每个值。若要求每格严格为正，两个端点均被排除。
+:::
+
+在均匀平面面积下，三行各重 $1/72$，六个特定格子各重 $1/252$，前三列每列的质量为 $15187119361/57715257600>1/72$。把整数顶点投影到坐标和为一的平面并取三角形面积即可得到这些分数。只固定平面边际时，两种制备的最大对比度差为 $2/45$。固定平面制备本身为一端时，最大差为 $4/315$。若二值探测器给出正结果的条件概率为 $(1+\operatorname{Im}(z_0\overline{z_3}))/2$，则上述两种边界情形下输出总变差分别为 $1/45$、$2/315$。[面积与对比度复算](https://github.com/the-omega-institute/trureturing-experiments/blob/02581b08e3b2792e7072093f6d6956199a97e3e2/experiments/ch39-omega-research/replay/route-readout-certificates/angular_contrast_capacity.py) · [证明来源](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436837987)
+
 ### 参考只能由 64 卦门制备时 {#ou-native-spin-reference}
 
 回到两圈对数钟的实验，下面将带号内积的参照进一步限定为由一枚双侧门制备。
