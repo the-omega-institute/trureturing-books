@@ -425,6 +425,22 @@ $$
 
 **延拓全部 64 个地址算子的几何代价。** 在[第 39.11 节的平坦地址代数](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)中，绕锥点一周在 $M_8(\mathbb Q)$ 上的作用为二阶。局部次数为 $e$ 的提升容许整个代数穿过中心延拓，当且仅当 $e$ 为偶数。其锥角为 $3\pi e$。取仅在四个顶点分歧的 $D$ 次覆盖，每个顶点上方的局部次数之和为 $D$。若处处容许全部地址算子延拓，每个顶点的提升数至多为 $D/2$。因此按覆盖层数平均的负曲率原子总质量至少为 $12\pi-2\pi(4D/2)/D=8\pi$。在四个顶点均为简单分歧的连通二重覆盖上达到等号。各个提升处的圆盘证明只需改取 $a=3e/2$。此时 $\epsilon^2\max(-K)$ 的最小极限系数为 $8.0567778524\ldots$，即 $\sinh u/u=3$ 的正根之平方；在该二重覆盖上可任意逼近。[平坦延拓与几何代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430837150)
 
+### 只保留实振幅或布居时，奇偶误判率怎样衰减？
+
+::: {.corollary #cor-klein64-phase-error-rates title="实振幅与角点相位分别未知时的奇偶误判率" status="written-proof" proof="pf-klein64-phase-error-rates" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Comparing phase resources for parity readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
+将同一个归一化四角输入重复制备 $m$ 份。奇、偶两类等先验，各类内部均匀抽取输运，记指定模型下单次判断的最小误判率为 $E_m$。只制备实纯态时，$\lim E_m^{1/m}=16/25$。要求读数在四个角点的相位分别任意改变时保持不变，则 $\lim E_m^{1/m}=13/14$，六份时最优成功率为 $149/288$。这些最优值允许在改变份数时重新选择制备态。
+:::
+
+::: {.proof #pf-klein64-phase-error-rates}
+对实输入，设三个非常值 Hadamard 振幅的绝对值依次为 $u\le v\le w$，取 $s=\min(v-u,w-v)$。固定每条配对线的两个换位，其最大重叠等于一减去另外两个振幅绝对值之差的平方，相应四循环的重叠也不超过该值。故全部奇置换的最大重叠为 $1-s^2$。这三个振幅的平方和至少为 $5s^2$，至多为一。取 Hadamard 坐标 $(0,0,1,2)/\sqrt5$ 即达到最大重叠 $4/5$。将每个偶置换与重叠最坏的奇平移配对，给出误判率下界。把测量投影到偶轨道的张成空间，随着份数增加，各条不同偶射线的 Gram 矩阵趋于恒等，由此得到相同的指数上界。将 $4/5$ 平方得到 $16/25$。
+
+各角相位可独立改变时，对称张量幂中每种占据数只张成一条权直线，因此四个角点的计数已包含判决所需的信息。把四个布居的平方根排序，其最小间距 $s$ 满足 $14s^2\le1$。交换最近的一对。两组分布的 Bhattacharyya 系数（对应概率乘积的平方根之和）为 $B=1-s^2$。当 $m$ 为偶数，两组的二元误判率至少为 $B^m/[2(m+1)]$。按对应概率乘积的平方根归一化后，被交换的两标号等概率。半份样本中这两个计数之差的分布对称，取值至多 $m+1$ 种，故两半相消的概率至少为 $1/(m+1)$。相消时两组似然相等。在所有输运间配对并取平均保留这一下界。奇数 $m$ 可用 $m+1$ 时的下界。反方向，取布居平方根 $(0,1,2,3)/\sqrt{14}$，与任何不同置换的系数都至多为 $13/14$。对其余 23 个似然比较取并集，得到 $23(13/14)^m$ 的误判率上界。[实振幅与相位不变模型的误判率证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433699246)
+
+六份时，计数组 $k$ 在奇、偶两类下的概率差含有行列式 $\det[p_j^{k_i}]$。只有 $(0,1,2,3)$ 的各个排序有贡献。对排好序的布居，最优成功率为 $1/2+30\prod_{i<j}(p_j-p_i)$。取最大值时最小布居必为零，因为减去正的最小值再归一化会增大每个间距。对其余三个根在总和固定下取对数导数，有 $\sum_{j\ne i}(p_i-p_j)^{-1}=6$。令 $P(t)=\prod_j(t-p_j)$，可得 $P''-12P'=-48P/t$。三个正布居是 $t^3-t^2+t/4-1/72$ 的根。该式的判别式为 $1/576$，根的乘积为 $1/72$，故四点 Vandermonde 乘积为 $1/1728$，代入即得 $149/288$。[六份输入的最优计数判决](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433711541)
+:::
+
+在复输入下，前导系数也取决于制备。记最优的最大奇重叠为 $D\simeq0.641348924$。固定达到该值的射线，只优化测量，得到 $E_m\sim2D^{2m}$。若按每个 $m$ 重新优化制备，则 $E_m\sim K D^{2m}$，其中 $K\simeq1.6582514$。它的精确表达式由六个达到上界的重叠函数的梯度给出。[前导系数与制备调整](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433618656)
+
 ### 带标号的四面体能以多高的概率读出奇置换？
 
 ::: {.theorem #thm-klein64-phase-parity title="相位信息与置换奇偶的读出" status="written-proof" proof="pf-klein64-phase-parity" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Phase information and parity readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
