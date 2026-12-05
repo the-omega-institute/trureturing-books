@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "0400a316c14cdef6b9efd756f2ddab9d91cbbd1e",
-  "pinned_at": "2026-12-05T08:31:45Z",
+  "pinned_at": "2026-12-05T08:58:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18061,6 +18061,14 @@
         "propext"
       ]
     },
+    "D5/S3/Observer/Tomography/ToeplitzFlatFloorMultiplicity.toeplitz_flat_floor_multiplicity": {
+      "module": "D5/S3/Observer/Tomography/ToeplitzFlatFloorMultiplicity",
+      "name": "D5.S3.Observer.Tomography.ToeplitzFlatFloorMultiplicity.toeplitz_flat_floor_multiplicity",
+      "kind": "theorem",
+      "statement_id": "sha256:c06698143f1ff99c8fbb6e2730adf89a3e82930a04bb48569eb2c01295ad5637",
+      "line": 37,
+      "signature": "theorem toeplitz_flat_floor_multiplicity (N M : Nat) (omega : Real) (contact : Fin M -> unitary Complex) (weight : Fin M -> {q : Real // 0 < q}) (contacts_lt : M < N + 1) : let analysis : Matrix (Fin M) (Fin (N + 1)) Complex"
+    },
     "D5/S3/Observer/WindowRegister.clockMatrix": {
       "module": "D5/S3/Observer/WindowRegister",
       "name": "D5.S3.Observer.WindowRegister.clockMatrix",
@@ -33567,6 +33575,32 @@
       "statement_id": "sha256:b919cc130f0ad5f3117a95ca3451790a4c69ea212b51d3de6a6db1ec1cb12b5e",
       "line": 46,
       "signature": "theorem robertson_schrodinger {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (A B : E →ₗ[ℂ] E) (psi : E) (hA : A.IsSymmetric) (hB : B.IsSymmetric) (hpsi : ‖psi‖ = 1) : let u"
+    },
+    "D5/S3/QuantumBounds/SpectralTracePrefix.matrix_deficit": {
+      "module": "D5/S3/QuantumBounds/SpectralTracePrefix",
+      "name": "D5.S3.QuantumBounds.SpectralTracePrefix.matrix_deficit",
+      "kind": "theorem",
+      "statement_id": "sha256:a88c8f7efa2e0ac5b7ff7a7cc61bf79f1662e57927a51d5af9966d4aa4ce6d57",
+      "line": 58,
+      "signature": "theorem matrix_deficit {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsHermitian) (r : ι) (hr : hA.eigenvalues r = 1) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/SpectralTracePrefix.matrix_prefix": {
+      "module": "D5/S3/QuantumBounds/SpectralTracePrefix",
+      "name": "D5.S3.QuantumBounds.SpectralTracePrefix.matrix_prefix",
+      "kind": "theorem",
+      "statement_id": "sha256:a88c8f7efa2e0ac5b7ff7a7cc61bf79f1662e57927a51d5af9966d4aa4ce6d57",
+      "line": 108,
+      "signature": "theorem matrix_prefix {ι : Type*} [Fintype ι] [DecidableEq ι] {k : ℕ} (A : Fin (k + 1) → Matrix ι ι ℝ) (hA : ∀ i, (A i).IsHermitian) (r : Fin (k + 1) → ι) (hr : ∀ i, (hA i).eigenvalues (r i) = 1) (hspec : ∀ i j, (hA i).eigenvalues j ∈ Set.Icc (0 : ℝ) 1) (s₀ : ℝ) (hs₀ : 0 < s₀) (loss : Fin (k + 1) → ℝ) (hfirst : loss 0 * (A 0).trace = s₀) (hstep : ∀ i : Fin k, loss i.succ * (A i.succ).trace = (A i.castSucc ^ 2).trace) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest": {
       "module": "D5/S3/QuantumBounds/TsirelsonTightness",
