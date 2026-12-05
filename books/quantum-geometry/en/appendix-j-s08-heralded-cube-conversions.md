@@ -219,6 +219,26 @@ The same effects give a stronger test for **biseparable** references. Count one 
 $$C-4W\le895/47529.$$
 Thus $C\ge1/40$ and $W\le1/650$ certify genuine eight-qubit entanglement. Determining the optimal biseparable score requires optimizing over bipartitions. [Schur complement proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431961001) · [Independent positivity certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431979613)
 
+### Can the reference preparation and the detector be optimized together?
+
+::: {.theorem #thm-klein64-gram-detector title="Joint optimization of the reference and detector" status="written-proof" proof="pf-klein64-gram-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Joint optimization of the reference and detector" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+Seven copies of a uniformly chosen cube vertex and eight reference qubits undergo the same unknown rotation. Fix a bipartition of the reference, a pure state on its smaller block and a magnetic line for the highest spin of its larger block. One semidefinite program minimizes the unconditional mean wrong probability over all remaining pure preparations of the larger block and all invariant detectors, subject to a prescribed correct probability at each vertex. For a $7|1$ cut each conclusive matrix has order at most 26. A pure $6|2$ preparation and two conclusive total spins realize correct probability $1/40$ at every vertex with mean wrong probability below $0.002291$.
+:::
+
+::: {.proof #pf-klein64-gram-detector}
+On the larger block of $b$ qubits write the spin decomposition as $\bigoplus_j V_j\otimes M_j$. At spin $j=b/2-k$ the multiplicity equals $(2j+1)\binom bk/(b-k+1)$. For $k\ge1$ it is at least $2j+1$. Take a canonical vector $\sum_m|jm\rangle|\overline{jm}\rangle$ in each lower spin, and the chosen unit vector in the highest magnetic line. Applying a multiplicity map $L_j$ to each component gives every allowed pure preparation. Its Gram matrices $X_j=L_j^*L_j$ can be arbitrary positive semidefinite matrices with $\sum_j\operatorname{tr}X_j=1$. The highest-spin Gram matrix is a scalar.
+
+Couple the canonical vectors coherently to the fixed small block and the signal at vertex $i$. In each total spin $K$, trace out its magnetic space to get the positive multiplicity matrix $A_{Ki}$. Put $B_{Ki}=\sum_{v\ne i}A_{Kv}/8$. The multiplicity map $L_K$ is the direct sum of the original maps along the coupling paths, acting as identity on the small block's multiplicity coordinates. For the physical effect $E_{Ki}$ set $T_{Ki}=L_K^*E_{Ki}L_K$. At required correct probability $c$ the program is
+$$
+\min\sum_{K,i}\operatorname{tr}(B_{Ki}T_{Ki}),\qquad
+T_{Ki}\succeq0,\quad\sum_iT_{Ki}\preceq L_K^*L_K,\quad
+\sum_K\operatorname{tr}(A_{Ki}T_{Ki})\ge c.
+$$
+The right-hand budget is block diagonal with copies of $X_j$, so all constraints are linear matrix inequalities. Conversely, factor the $X_j$ and use the pseudoinverse of $L_K$ to realize the effects on its range. Assign the unused probability to abstention. With a spectator qubit there are at most two coupling paths for each of the dimensions $2,4,6,1$, giving the order bound. [Primal and dual programs](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434186977)
+
+For the six-plus-two construction take $(\sqrt6|0,0\rangle+\sqrt{19}|1,0\rangle)/5$ in the two-qubit coupled basis. The independent six-qubit block uses spin two and a spin-three line. Its two Gram matrices have traces $0.5245$ and $0.4755$. Only $K=1/2,3/2$ make reports. Turns of $120^\circ$ about a cube vertex generate the reports on each three-vertex ring. The integer columns in the certificate satisfy the complete Gram budgets by rational positive-pivot elimination. Direct contraction gives all 64 report probabilities. Every raw correct rate $C_i$ exceeds $0.0250748$. Retaining report $i$ with probability $1/(40C_i)$ gives the required eight correct rates and $W=0.00229026723536842359\ldots$. The global optimum over biseparable references is still open. [Construction and certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434297846)
+:::
+
 ## How few wrong reports can an arbitrary invariant detector achieve?
 
 ::: {.theorem #thm-klein64-biseparable-detector title="Error bounds over all invariant vertex detectors" status="written-proof" proof="pf-klein64-biseparable-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Error bounds over all invariant vertex detectors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
