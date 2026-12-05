@@ -1,5 +1,13 @@
 {
   "files": [
+    {"path": "docs/project/native-three-query/verify_marginal.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "docs/project/native-three-query/parallel_certificate.npz","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "docs/project/native-three-query/parallel_probe.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "docs/project/native-three-query/three_call_lower_certificate.npz","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "docs/project/native-three-query/three_call_upper_certificate.npz","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "docs/project/native-three-query/verify_adaptive.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "docs/project/native-three-query/verify_parallel.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "docs/project/native-three-query/verify_pgm.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
     {"path": "books/omega-unification/zh/appendix-c-effective-zero-occurrence-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/omega-unification/en/appendix-c-effective-zero-occurrence-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/omega-unification/zh/appendix-c-fixed-basis-zero-occurrence-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
