@@ -321,6 +321,24 @@ $L$ 随 $q$ 递增，例如其导数为 $2(1+q)/(1-q)^3-2/(1+q)^3>0$。代入 $p
 取 $q=(2,1,0,0)$，其共轭固定 $i$ 轴，在 $j,k$ 平面的旋转余弦为 $3/5$、正弦为 $4/5$；它也不把任何体对角线送到另一条或原来那条体对角线上，故 $T\cap q^{-1}Tq=\{1,i\}$。射影类中 $aqb^{-1}=a'qb'^{-1}$ 蕴含 $b^{-1}b'$ 属于此交集且 $a^{-1}a'=q(b^{-1}b')q^{-1}$。因此同一读数的两侧剩余类相同，足以达到 $U_d$。这些猜中率以指定先验为准。若两段历史具有相同的端点作用，要辨认实际步数，还需要[中点读数](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker)一类的观测。[似然计算与全部原生输入对的精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/projective-depth.md)
 :::
 
+<a id="ou-prime-clock-hexagram-depth"></a>
+
+**同一个黎曼零点能同时产生一道门的左右两个卦吗？** 对正虚部 $\gamma$ 和素数 $r$，读出 $j_r(\gamma)=\lfloor 8\{\gamma\log(r)/(2\pi)\}\rfloor$。三位符号按 $-$ 先于 $+$ 的字典序编号。每一步从高度 $H$ 以内的正虚部中按重数等概率抽取一个，各步独立有放回。变更输入时仍重放原来的门词。同一步的左右标签均来自刚抽到的同一个零点。
+
+::: {.proposition #prop-ou-prime-clock-hexagram-depth title="用同一零点的两个素数相位标定双侧门" status="written-proof" proof="pf-ou-prime-clock-hexagram-depth" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Bilateral gates from two prime clocks" request="https://github.com/the-omega-institute/trureturing-requests/issues/1628"}
+$(j_2,j_3)$ 的分布趋向全部 $64$ 个地址的均匀分布，$(j_2,j_2)$ 的分布趋向八个对角地址的均匀分布。若一步与两步等先验，已知完整射影端点算子的极限最佳猜中率依次为 $7/8$ 和 $3/4$。先输入恒等元，再复位输入射影类 $i$，即可分别达到这两个极限。
+:::
+
+::: {.proof #pf-ou-prime-clock-hexagram-depth}
+本节的原始推导与复算由 loning 贡献。
+
+采用本书的经典 RH [@thm-ou-ch03-imported-rh] 和冻结的定底兰道极限 [@thm-ou-fixed-base-landau-cutoff]。对非零整数对 $(m,n)$，唯一分解给出 $2^m3^n\ne1$。在此数与其倒数中取大于一者作为底数，得到正虚部相位和为 $O_{m,n}(H)$，取倒数只使相位和共轭。按重数计的正虚部数渐近于 $H\log H/(2\pi)$。由 Weyl 判据，两个相位在二维环面上等分布，$64$ 个半开矩形的极限质量均为 $1/64$。两次读同一时钟则只得到八个对角标签。固定深度时，每种读数的似然是门址概率的多项式，最佳猜中率是若干对似然取最大值后的有限和，故也收敛。
+
+独立双侧情形由[前一端点计算](#ou-hexagram-depth-inputs)给出 $7/8$。重复时钟所得门只用一个乘积 $a$ 作共轭。单门在 $T/V$ 中的剩余类非零。两个门的乘积以 $1/2$ 概率落入零类，在非零类上与单门具有相同的条件分布。恒等输入的读数固定，而 $i$ 的像能读出剩余类，故猜中率为 $3/4$。
+
+取前一万个正虚部，底数 $(2,3)$ 与 $(2,2)$ 的完整算子最佳猜中率分别恰为 $0.87499748$ 与 $0.749996$。复算时给每个表列虚部取半径 $3\cdot10^{-9}$ 的区间，核定 $\lfloor4\gamma\log(r)/\pi\rfloor\bmod8$；再按地址次数统计一步输出及两步有序乘积的重数。对每种读数取两种深度中较大的先验加权质量，最后求和。所有区间均能唯一判定标签，复位再输入 $i$ 也达到这两个有限表数值。这里的概率对应从该表有放回独立抽取的实验。[零点数据表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [区间核验与整数计数](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/prime-phase-depth.md)
+:::
+
 <a id="ou-octant-two-frame-memory"></a>
 
 **一次四拍结束后，最后的状态还保留多少父胞信息？**　`MODEL / ARGUED` 连续两帧各选 §38.18 的一枚有理旋子门，第二枚作用在第一枚的输出上。两次选门的联合权重形成 $64\times64$ 表。固定一侧地址，均匀平均另一侧的门，给出的实密度矩阵总是 $I_4/4$。因此只观察终态时，对各自的边际总量有 126 个独立差值不可见。沿用上文每帧至多两次地址受控异或的操作，可以测得其余全部 **3969** 个行列交互差值。若允许一个父地址位控制子地址的选门，终态还能测出子帧的 63 个边际差值。倒过来读取父帧则需要额外的记录或事先编排的反向控制。
