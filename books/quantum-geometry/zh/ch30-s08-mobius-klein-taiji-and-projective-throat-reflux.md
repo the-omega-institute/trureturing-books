@@ -550,6 +550,8 @@ $$
 |---|---:|---|---|
 | 六叶 | $4$ | $\Theta(t^5)$ | $\Theta(t^{-5}\log(1/\xi))$ |
 | 十二叶 | $5$ | $\Theta(t^4)$ | $\Theta(t^{-4}\log(1/\xi))$ |
+
+若可联合测量独立量子副本，六叶与十二叶所需的最优副本数分别为 $\Theta(t^{-5/2}\log(1/\xi))$ 和 $\Theta(t^{-2}\log(1/\xi))$。
 :::
 
 ::: {.proof #pf-klein64-rank-leakage}
@@ -560,6 +562,8 @@ $$
 六叶上界取四个单位向量 $e_0,f_0,e_1,f_1$，相互之间只有 $\langle e_1,f_1\rangle=s$ 非零。令 $B=(e_0,s e_0+s^2 e_1)$、$C=(f_0,s f_0+s^2 f_1)$。取 $a_0=s(1-s^2)e_0-e_1+s f_1$、$d_0=s(1-s^2)f_0-f_1+s e_1$，另两列为零。所需内积均为 $s$ 的同阶量，唯一非零禁边内积为 $s^5$。十二叶取正交基 $e_1,e_2,e_3,f$，三组分别取 $(e_j,\sqrt{s}\,e_j+s f)$，$A$ 的两列取 $\sqrt{s}\sum_j e_j-f$ 与零。所需内积为 $\sqrt{s}$，三个弱列两两内积为 $s^2$。两构造的 Gram 范数在零附近均有正下界，分别选 $s$ 为 $\sqrt{t}$ 与 $t$ 的适当常数倍。
 
 遇到一次禁类即拒绝零泄漏，给出观测次数上界。为匹配下界，对构造中的每条禁边 $(i,j)$，令其正内积为 $w$，向地址 Gram 矩阵加正矩阵 $w(e_i-e_j)(e_i-e_j)^*$。该禁边归零，所需正内积保持原值，预留常数余量可使归一化后的质量均达到 $t$。归一化后两组完整概率的逐项平方根相距 $O(w)$，且零泄漏态与低秩态的概率比在后者的支撑上一致有界，因为对角改变量至多为 $2w$，而原对应对角为六叶的 $\Theta(s^2)$、十二叶的 $\Theta(s)$。由平方差分解，单次相对熵至多为 $O(w^2)$，合并标签后此上界仍成立。独立样本的相对熵相加，二元检验给出表中的下界。 [六叶证明及样本数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7440183380) · [十二叶谱界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7440168451)
+
+设指数 $p$ 为 $5$ 或 $4$，秩上界 $r$ 为 $4$ 或 $5$。将零泄漏态截断到最大的 $r$ 个特征方向并归一化，所得态的迹距等于删去的特征值之和 $d$。若 $d$ 至多为 $t$ 的一个足够小的常数倍，则两组 Frobenius 归一化密度的差为 $O(d)$，截断态的正类质量仍至少为 $t/2$，禁类总质量至多为 $O(d^2)$。由泄漏下界得 $d=\Omega(t^{p/2})$；更大的 $d$ 也满足此下界。固定 $r$ 的单侧谱秩检验和独立重复给出副本数上界。反向，相应补正的零泄漏态是含权重 $1-O(t^{p/2})$ 的低秩态的混合。取 $n$ 个副本，其中纯由低秩态组成的分量权重为该系数的 $n$ 次幂，给出下界。[谱秩检验，定理 1.11](https://arxiv.org/abs/1501.05028) · [副本数完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7440222001)
 :::
 
 ::: {.theorem #thm-klein64-even-address-commutant title="一个地址寄存器上的偶置换与全置换" lean="D5/S3/Geometry/UnitQuaternions/AlternatingAddressCommutant.alternating_commutes_iff"}
