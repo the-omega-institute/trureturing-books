@@ -219,6 +219,26 @@ $$
 $$C-4W\le895/47529.$$
 正确率 $C\ge1/40$ 且误报率 $W\le1/650$ 即可见证八比特真正多体纠缠。求二分可分态的最优得分还需要在所有二分切分上优化。[舒尔补证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431961001) · [独立正性证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431979613)
 
+### 能否同时优化参考态和探测器？
+
+::: {.theorem #thm-klein64-gram-detector title="参考态与探测器的联合优化" status="written-proof" proof="pf-klein64-gram-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Joint optimization of the reference and detector" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}
+从立方体八个顶点中均匀选择一个，将其七份信号与八个参考量子比特一起作同一未知旋转。固定参考的一个二分、小块的纯态及大块最高自旋的一条磁量子态直线。在每个顶点的正确率均达到给定值的条件下，同一个半定规划可在大块所有其余允许的纯态和所有旋转不变探测器上求得最小无条件平均误报率。对 $7|1$ 划分，每个报告矩阵的阶至多为 26。存在一个 $6|2$ 纯乘积参考态，只在两个总自旋扇区报告，使各顶点正确率恰为 $1/40$，平均误报率小于 $0.002291$。
+:::
+
+::: {.proof #pf-klein64-gram-detector}
+把大块的 $b$ 个量子比特分解为 $\bigoplus_j V_j\otimes M_j$。自旋 $j=b/2-k$ 的重数是 $(2j+1)\binom bk/(b-k+1)$，当 $k\ge1$ 时至少为 $2j+1$。在每个较低自旋中取标准向量 $\sum_m|jm\rangle|\overline{jm}\rangle$，在最高自旋取所固定直线上的单位向量。于每个分量的重数空间作用映射 $L_j$，即可得到所有允许的纯态。其 Gram 矩阵 $X_j=L_j^*L_j$ 可取遍满足 $\sum_j\operatorname{tr}X_j=1$ 的半正定矩阵组，最高自旋对应一个标量。
+
+将标准向量的相干直和与固定小块、顶点 $i$ 的信号耦合。在每个总自旋 $K$ 中对磁量子数取偏迹，得到重数空间上的半正定矩阵 $A_{Ki}$。令 $B_{Ki}=\sum_{v\ne i}A_{Kv}/8$。重数映射 $L_K$ 沿各条耦合路径取原映射的直和，在小块的重数指标上取恒等。对物理效应 $E_{Ki}$ 置 $T_{Ki}=L_K^*E_{Ki}L_K$。若所需正确率为 $c$，规划为
+$$
+\min\sum_{K,i}\operatorname{tr}(B_{Ki}T_{Ki}),\qquad
+T_{Ki}\succeq0,\quad\sum_iT_{Ki}\preceq L_K^*L_K,\quad
+\sum_K\operatorname{tr}(A_{Ki}T_{Ki})\ge c.
+$$
+右端上界以 $X_j$ 的副本为对角块，因此各约束都是线性矩阵不等式。反过来，分解 $X_j$，用 $L_K$ 的伪逆在其像空间上实现这些效应，剩余概率归入弃答。若小块只有一个量子比特，维数 $2,4,6,1$ 各自至多贡献两条耦合路径，即得阶数上界。[原始与对偶规划](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434186977)
+
+在六加二构造中，双比特块在耦合基下取 $(\sqrt6|0,0\rangle+\sqrt{19}|1,0\rangle)/5$。独立的六比特块使用自旋二及自旋三的一条直线，两个 Gram 矩阵的迹分别为 $0.5245$ 和 $0.4755$。只在 $K=1/2,3/2$ 时报告。绕立方体一条顶点轴旋转 $120^\circ$ 即生成两个三点环上的各项报告。证书给出的整数列经有理数正主元消元，满足全部 Gram 上界。直接收缩得到 64 个条件报告概率，每个原始正确率 $C_i$ 都大于 $0.0250748$。以概率 $1/(40C_i)$ 保留报告 $i$，可得到要求的八个正确率及 $W=0.00229026723536842359\ldots$。二分可分参考态上的全局最优值仍待求出。[构造与证书](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434297846)
+:::
+
 ## 允许任意旋转不变探测器时，误报能降到多少？
 
 ::: {.theorem #thm-klein64-biseparable-detector title="任意旋转不变探测器的顶点误报界" status="written-proof" proof="pf-klein64-biseparable-detector" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Error bounds over all invariant vertex detectors" request="https://github.com/the-omega-institute/trureturing-requests/issues/1566"}

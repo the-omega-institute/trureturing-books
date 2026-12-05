@@ -352,6 +352,90 @@ If a vertex is isolated, every other degree is at least three, and $\lceil3(n-1)
 
 A cut separating old vertices crosses at least three edges, because each subdivided edge still contributes a crossing if its old endpoints are separated. If no old vertices are separated, one shore contains only subdivision vertices and possibly the leaf. These vertices are independent, contributing two edges per subdivision vertex and one for the leaf. A nonempty even shore therefore contributes at least three. This proves the required even-cut distance. Add three sign reads, and use the same retry and initial-erasure arguments as before. For $n=2$ the address has only the calibrated bit, requiring $1+f$ attempts with no flips and $3+f$ with one flip in either model.
 
+## The exact two-flip budget with a calibrated sign {#ou-spin-coordinate-anchored-fixed-errors}
+
+Let $H_e(n,f)$ be the optimal deterministic fully adaptive budget on the full even-weight address space in the preceding model. For every even $n\ge4$, a fixed calibrated coordinate, and shared integer budgets of $e\ge2$ flips and $f\ge0$ marked erasures,
+
+$$
+\frac{(e+1)n}{2}+1+f
+\le H_e(n,f)
+\le e+1+Q_e(n-1,0)+f.
+$$
+
+Here $Q_e(n-1,0)$ is the [pair-only optimum defined above](#ou-spin-coordinate-fixed-errors), applied to all classes of the odd-length tail modulo common complement. Thus for each fixed $e\ge2$,
+$H_e(n,f)=(e+1)n/2+O_e(1)+f$. For all sufficiently large even $n$, two flips attain the lower bound exactly. If $J_2(n,f)$ denotes the optimum for two fixed batches, this requirement adds one query in the worst case:
+
+$$
+H_2(n,f)=\frac{3n}{2}+1+f,\qquad
+J_2(n,f)=\frac{3n}{2}+2+f.
+$$
+
+A batch fixes the list of queries whose binary replies must be retained. Within a batch, only a marked erasure triggers a retry of the same query, without advancing the list; later query choices do not depend on that batch's binary replies. The entire second list may depend on the complete first reply word. The following arguments are written proofs.
+
+**Lower bound from an odd reply path.** Set $f=0$ and pad the decision tree to its worst-case depth. Pick an odd-weight word $z$ and answer each pair query by $z_i+z_j$ and each calibrated query by $z_0$. For each vertex $i$, the word obtained from $z$ by toggling $i$ has even weight. It and its complement represent two legal addresses. Choose $x^{(i)}$ to be the one whose coordinate $0$ agrees with $z_0$. The $n$ complementary pairs are distinct, since the difference of two singleton changes has weight two, strictly between zero and $n$.
+
+The virtual path has $q$ pair comparisons and $a$ calibrated reads. Let $d_i$ be the degree of $i$ in its comparison multigraph, with multiplicities. The two addresses $x^{(i)}$ and $x^{(i)}+\mathbf1$ disagree with the virtual replies on $d_i$ and $d_i+a$ queries, respectively. At a leaf, at most one address may have at most $e$ disagreements. Hence at most one $d_i$ can be less than $e+1$. If $d_i$ is exceptional, its complementary address must have $d_i+a\ge e+1$. In either case
+
+$$
+2q+a=\sum_i d_i+a\ge(e+1)n.
+$$
+
+If the depth were $(e+1)n/2$, this inequality would force $a=0$ and $d_i=e+1$ at every vertex. Write $uv$ for the last pair queried on the virtual path. Just before it, the distinct legal addresses $x^{(u)}$ and $x^{(v)}$ have each spent exactly $e$ flips. Both answer $uv$ truthfully with the same bit, opposite to the virtual reply. That branch would have to decode two addresses at the last leaf. This proves the additional query in the lower bound.
+
+**Upper bound by charging the actual flips.** Repeat the calibrated read until a bit has appeared $e+1$ times. That bit is truthful. If the other bit occurred $s$ times, the remaining budget is $e-s$. Recover the complement class of the tail using $Q_{e-s}(n-1,0)$ pair reads. The known calibrated bit fixes the tail parity, and because the tail has odd length it selects one representative of the class. For any $j\ge0$, fix one possible first reply of an optimal strategy tolerating $j+1$ flips on the tail. Every label can reach that reply at a cost of at most one flip, so the subtree tolerates at least $j$ flips and $Q_{j+1}(n-1,0)\ge 1+Q_j(n-1,0)$. Consequently $s+Q_{e-s}(n-1,0)\le Q_e(n-1,0)$, giving the bound after the $e+1+s$ calibrated attempts.
+
+Retry a marked erasure on the same query. This adds at most $f$ attempts, and erasing the first $f$ attempts gives the additive lower bound. On a restricted address support, the lower bound holds if the support contains all $n$ complementary pairs from the one odd word $z$. A selector using $n-1$ distinct prime phases for the free bits and the even-parity rule for the last bit has all these witnesses in the full catalogue by the [joint prime-phase law](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3). At a finite zero cutoff, the witness pairs must be checked in the actual support.
+
+### A five-query suffix for two flips {#ou-spin-coordinate-anchored-two-flip-suffix}
+
+Work first without erasures. In the uniform simple regular graph model, Wormald's Theorem 2.12 and its proof with $d=3$, $k=11$ give a positive limiting probability of girth at least eleven together with cyclic edge connectivity at least eleven; Theorem 2.10 gives connectivity with probability tending to one. Hence such a connected simple cubic graph exists at every sufficiently large even order $n$. Cyclic edge connectivity at least eleven means that deleting at most ten edges cannot produce two components both containing cycles. Thus every cut of size at most eight has a forest shore. [Wormald, *Models of random regular graphs*, Section 2.6, Theorems 2.10, 2.12 and the latter's proof](https://users.monash.edu.au/~nwormald/papers/regsurvey.pdf)
+
+Delete four edges whose endpoint sets are pairwise at distance at least ten. Select them successively by avoiding the radius-nine neighborhoods of all previously chosen endpoints. These neighborhoods contain a number of vertices and meet a number of edges bounded independently of $n$, so another edge is always available for sufficiently large $n$. Call the eight resulting degree-two vertices terminals and all other, degree-three vertices ordinary. In the remaining graph any two terminals are at distance at least ten. For the endpoints of the same deleted edge, a path shorter than ten would give a cycle of length less than eleven with that edge.
+
+Ask the $3n/2-4$ remaining edges. Any nontrivial cut of size at most four in this graph has size at most eight before deletion, so one shore still induces a forest. If this shore has $s$ vertices, $c$ components, and $t$ terminals, its boundary after deletion has size $s+2c-t$, by subtracting twice the $s-c$ internal edges from its degree sum $3s-t$. As $t\le8$ and $c\ge1$, we have $s\le10$. No component can contain two terminals, so $t\le c$. For an even shore, $s+c\le4$ and $s\ge2$ force $s=2$. The only possibilities are a terminal and an ordinary neighbor, an ordinary adjacent pair, or two terminal singletons, with boundary sizes three, four, and four. Both shores have the same parity because $n$ is even.
+
+Among the even complementary classes, choose one with the fewest discrepancies $d\le2$. Let $E$ be its discrepancy set. Every alternative class differs across a cut $F$ with even shores and has discrepancy count $d+|F|-2|E\cap F|$. If $d=0$, the cut classification makes the class unique and five sign reads suffice to select its representative.
+
+If $d=1$, an alternative class can only have a size-three cut crossing the discrepancy edge, so it has spent both flips. There is at most one such class. Indeed, its two-vertex shore comprises a terminal and a neighbor, exactly one of which is an endpoint of the discrepancy edge. If the discrepancy edge meets a terminal, only the shore pairing that terminal with its other neighbor is possible by terminal separation and the absence of triangles. Otherwise potential terminal neighbors on opposite endpoints would be at distance at most three, and two terminal neighbors of one endpoint would be at distance two. With no alternative, three calibrated reads suffice. With an alternative present, ask a comparison on which it differs from the first class. A reply matching the first class leaves only its two representatives, distinguished by three sign reads. The opposite reply leaves both classes exhausted, so a repeat of the comparison and one sign read suffice.
+
+If $d=2$, all remaining candidates are exhausted. An alternative must have a size-four cut crossing both discrepancy edges, since a size-three cut crossing both would give a closer class. For disjoint discrepancy edges, there is at most one ordinary adjacent pair crossing both. Two choices of its connecting edge would create a triangle or quadrilateral with the discrepancy edges. There is also at most one pair of terminals, since each discrepancy edge meets at most one terminal. If the discrepancy edges meet at an ordinary vertex, an ordinary adjacent pair crossing both can only consist of that vertex and its third neighbor. The other two endpoints are nonadjacent by the girth bound. No pair of terminals crosses both in this case, since the other endpoints are at distance two. In these cases at most three classes remain and at most two truthful pair comparisons distinguish them.
+
+If the two discrepancy edges meet at a terminal $w$, no ordinary adjacent pair can cross both. Such a pair would have to contain the two other endpoints, which would close a triangle with $w$. The alternative shores are exactly the pairs $\{w,t\}$ for the other seven terminals $t$. For each of three disjoint pairs of those seven terminals, ask the comparison of the two members. After subtracting the chosen class’s prediction, a one leaves only the two alternatives using a member of that pair. One further truthful comparison distinguishes them. Three zeros leave the chosen class and at most one alternative. Hence at most four comparisons distinguish the class in this last case. One truthful sign read then selects the representative in every case with $d=2$.
+
+The suffix costs at most five queries in every case. Its cost plus $3n/2-4$ initial comparisons and up to $f$ retries gives $3n/2+1+f$.
+
+### Two fixed batches need one more comparison {#ou-spin-coordinate-anchored-two-stage}
+
+Let $J_2(n,f)$ be the optimum if the second list is fixed as soon as the first list's entire reply word is known. For every sufficiently large even $n$,
+
+$$
+J_2(n,f)=\frac{3n}{2}+2+f.
+$$
+
+For the upper bound, delete three of the four separated edges in the construction above. The forest argument gives the same three types of small cuts with even shores, now with six terminals. Ask the remaining $3n/2-3$ pair comparisons in the first batch. With no discrepancy, take five calibrated reads in the second batch. With one discrepancy, the chosen class has one flip left and at most one other class is viable with no flips left. Use three calibrated reads and, when there is another class, two copies of a comparison on which the classes differ. Within a class, opposite signs differ on the three calibrated reads. Between classes the pair replies have distance at least two, exceeding the sum of their remaining budgets.
+
+With two discrepancies, all viable labels are exhausted. If the two errors do not meet at a terminal, at most three classes remain. Choose one comparison to split these classes and a second to separate any pair left together. Both can be chosen before their replies. If the errors meet at a terminal $w$, the five alternatives have shores $\{w,t\}$ for the five other terminals. Name these $t_1,\ldots,t_5$, take a reference $r$ outside the terminals, and query $(t_1,t_2),(t_2,t_3),(t_4,r),(t_5,r)$. The five alternatives give reply differences $1000,1100,0100,0010,0001$, respectively, all distinct from each other and from the chosen class's $0000$. In either case a single calibrated read completes the second batch. Thus the second list has length at most five.
+
+For the lower bound set $f=0$, write $C=3n/2$, and suppose the depth is at most $C+1$. Pad each second list to make the total exactly $C+1$. Let $a$ count first-list calibrated reads, and let $r$ be the common second-list length. For any first word obtained truthfully from a legal address, the complementary address differs on exactly $a$ replies. If $a\le2$, the two addresses have remaining budgets $2$ and $2-a$. Their second answer words only differ on calibrated reads, so $r\ge5-a$.
+
+Now feed in the first word from the odd virtual path. Let $b$ count calibrated reads in the resulting second list, with $A=a+b$. Write $d_i$ and $D_i$ for first- and second-list degrees, and $g_i=d_i+D_i$. Complete the odd virtual path. The earlier degree bound gives $\sum_i g_i+A\ge3n$. Since $\sum_i g_i=2(C+1-A)$, we have $A\le2$, hence $a\le2$. Padding makes $r$ the same on every first-word branch, so the preceding bound $r\ge5-a$ from a truthful first word also constrains this branch. Call vertex $i$ viable if $d_i\le2$. Two distinct viable vertices $i,j$ represent aligned addresses with $2-d_i$ and $2-d_j$ flips left. They agree on calibrated reads, and their pair replies differ exactly on the cut of $\{i,j\}$. If their mutual edge occurs $m_{ij}$ times in the second list, the distance between their second answer words is $D_i+D_j-2m_{ij}$. Disjoint remaining error balls therefore require
+
+$$
+g_i+g_j\ge5+2m_{ij}.
+$$
+
+If $A=0$, both representatives of any viable vertex remain indistinguishable, so every first-list degree is at least three. Then $r\le1$, contrary to $r\ge5-a$. If $A=2$, the virtual leaf condition and the degree sum force one vertex of degree one and every other vertex of degree three in the total graph. The degree-one vertex is viable, and the displayed inequality excludes any other viable vertex. The first list then already has at least $\lceil3(n-1)/2\rceil=C-1$ pair comparisons. This is the entire pair budget, so $r=b=2-a$, again impossible.
+
+If $A=1$, every first-list degree is at least two. Indeed if $d_i\le1$, the two representatives of $i$ have remaining budgets $2-d_i$ and $2-d_i-a$. They need at least $5-2d_i-a\ge3-a$ calibrated reads in the second list, but $b=1-a$. The total degree sum is $3n$, so the virtual leaf condition permits either all degrees three or one degree two and one degree four with all others three. A second-list edge between two viable vertices would require the sum of their total degrees to be at least seven. A nonviable vertex of total degree at most three has no second-list edges because it already has first-list degree at least three. Consequently every second-list edge must meet the degree-four vertex, if there is one. This vertex has at most two remaining incidences after the first list. Thus $r\le2+b=3-a$, contrary to $r\ge5-a$.
+
+The lower bound uses the same $n$ complementary witness pairs from one odd word. A truthful first word may be taken from any one of those pairs. Retrying marked erasures within the same batch gives the upper additive term $f$, and first-attempt erasures give its lower counterpart.
+
+### A fixed odd parity can serve as the calibrated bit {#ou-spin-coordinate-fixed-odd-parity}
+
+Replace the fixed coordinate read by a separately supplied read of a known fixed binary function $\alpha(x)$, still counting one query per attempt and sharing the same $e,f$ budgets. The general bounds, asymptotic law and both exact two-flip values above need only that $\alpha$ separates every complementary pair: $\alpha(x+\mathbf1)=1-\alpha(x)$. The virtual path can prescribe either bit and select its matched representatives by $\alpha$. For the odd-tail upper bound, omit any one coordinate; a complementary pair of tails extends by the even-weight condition to precisely two complementary full addresses. The decoded value of $\alpha(x)$ selects one. The cubic-graph constructions already recover the pair class of the full address before selecting the representative.
+
+In particular, fix an odd-sized coordinate set $S$ in advance and separately supply a read of $\alpha(x)=\sum_{i\in S}x_i$. This meets the condition. The fixed three-coordinate parity $x_i+x_j+x_k$ for distinct $i,j,k$ is one example; $S$ stays fixed throughout the strategy. This is the same parity identity that governs three distinct indexed token signs in the TFT calculation below. The identity itself supplies no extra measurement and does not identify intrinsic token lift signs with color-address bits; conjugation alone remains invariant under full-address complement.
+
 ## Address parity and intrinsic TFT lift signs {#ou-spin7-tft-scope}
 
 The commutator cancels the lift signs of both $U$ and the comparison factor. It reads a linear function of the color address and cannot recover the unknown overall sign above a fixed color. TFT has a different unknown: the fixed lift sign of each indexed token. If $T_j=(-1)^{z_j}T_j^0$, every word, including inverse letters, satisfies
