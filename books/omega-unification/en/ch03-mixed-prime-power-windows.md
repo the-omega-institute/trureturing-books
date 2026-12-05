@@ -523,6 +523,27 @@ With final output $h$ indexing rows and $(c,b,a)$ indexing columns, put $J_i[h,c
 Impose the 864 cross-sign equations, the 136 upper-triangular partial-trace conditions and the trace-one condition on the 676 real coefficients of $Y,\rho$. Rational elimination gives coefficient rank 358 and augmented rank 359. Hence two calls cannot attain this success. Any one-call scheme can be padded with a second call on a disposable system. The earlier three-call parallel readout supplies the upper bound. [Original proof and exact integer replay](https://github.com/the-omega-institute/trureturing-experiments/blob/b141ed5ba1854065279ee0cf95183c5b6b43d347/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/two-query-native-pulse.md)
 :::
 
+**Which unsmoothed zero windows give the same route decisions as the ordered height limit?** Use each of the first $n$ positive ordinates and its common reflection once. The same signed record drives both prime clocks. Let $d_{ij}$ be the direct minus split count at an address. Compare the three possible signs, including zero, at all 64 addresses. [Address decisions in the ordered limit](#prop-ou-native-landau-cutoff)
+
+::: {.proposition #prop-ou-native-prefix-signs title="Agreement runs across 100,000 hard-bin prefixes and a reflection-correlation threshold" status="written-proof" proof="pf-ou-native-prefix-signs" repository="https://github.com/the-omega-institute/trureturing-experiments" source="How often does the limiting native route rule survive an unsmoothed zero window?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1650"}
+For the specified Odlyzko zeros1 table, exactly 6,807 prefix lengths $1\le n\le100000$ match the complete ordered-limit sign pattern. They form 30 consecutive runs. The run containing $n=10000$ spans 9,954 to 10,060. The longest spans 13,904 to 16,598 and the last spans 22,824 to 22,828, with endpoints included. At $n=100000$ only $(2,0)$ and $(5,7)$ reverse their signs, each with 55 excess direct records. The equal-prior optimal success for a persistent pulse is $1/2+9539/200000$. Using the limiting decision loses $11/40000$ in success.
+
+Keep all the positive records and the same individual clock marginals. Give the two clocks fair signs with correlation $c\in[-1,1]$, independent of the chosen positive ordinate. Optimal success becomes
+$$
+\frac12+\frac{119}{2500}+\frac{\max(37|c|-18,0)}{200000}.
+$$
+:::
+
+::: {.proof #pf-ou-native-prefix-signs}
+Enclose each positive record by radius $3\cdot10^{-9}$. For each $p=2,3$ certify that $4\gamma\log p/\pi$ has a unique floor at each signed ordinate and that the two floors sum to $-1$. When the address is $z$, increment $d_z$ and decrement $d_{\pi_0 z}$ for the native permutation. After each signed pair, update the signs and the runs of exact agreement. An unexpected zero counts as a sign discrepancy. In a window of $2n$ signed records, deciding against an address with excess $d$ costs $|d|/(4n)$ in success. The two reversals at the final prefix therefore cost $110/400000$.
+
+In that window, opposite reflection signs give differences $d_{7-i,j}$ because the native permutation commutes with sign complementation. In units of $1/(2n)$ the probability difference becomes
+$$
+\frac{d_{ij}+d_{7-i,j}}2+c\,\frac{d_{ij}-d_{7-i,j}}2.
+$$
+On $\{2,5\}\times\{0,7\}$ the common-sign differences are $55,-19,-19,55$ in lexicographic order. Varying the correlation gives $18+37c$ on the diagonal and $18-37c$ on the other two entries. Every other moving label has an intercept strictly greater in absolute value than its slope. The four fixed labels tie for every $c$. Summing absolute count differences and dividing by $8n$ gives the displayed gain over $1/2$. [Replay of the prefixes, final counts and correlation threshold](https://github.com/the-omega-institute/trureturing-experiments/blob/b5ba8169b9118210edf317d4fb57216fb23355b9/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-pulse-prefixes.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **With complex readings, how far can one extra reading lower the largest address?** `MODEL` Compare $\zeta$ with $\zeta L(\cdot,\chi)$, where $\chi$ is the primitive cubic character modulo $7$ with $\chi(3)=e^{2\pi i/3}$. The critical-line results supply all signed nontrivial zero ordinates, counted with analytic multiplicity, for each preparation. For each label $n=p^k$, use the spectral test function $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$. Here $\operatorname{sinc}(v)=\sin(v)/v$ with its continuous value at zero. The Fourier transform is a triangular window centered at $\log n$ with half-width $\eta$. Subtract the zero sum from each preparation's own explicit-formula background and retain both complex quadratures. When only the selected address has nonzero window weight, the result is $w_nc_n$, with $w_n=(\log p)/\sqrt n$ and $c_n$ equal to $1$ or $1+\chi(p)^k$, respectively. [Triangular window](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [Classical and Dirichlet critical-line results](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)

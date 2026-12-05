@@ -523,6 +523,27 @@ $$
 将 864 条异号正交条件、136 条偏迹条件和迹一条件列为线性方程。$Y,\rho$ 共有 676 个实变量。有理消元得到系数秩 358、增广秩 359，故两次查询无法达到此成功率。仅用一次查询的方案也可用一个独立系统补作第二次查询。前述三次并行读出给出上界。[原文与精确整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b141ed5ba1854065279ee0cf95183c5b6b43d347/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/two-query-native-pulse.md)
 :::
 
+**不作费耶尔平滑时，有限零点表的路线判决在哪些窗口与高度极限一致？** 对前 $n$ 条正纵坐标及其公共反射各取一次，以同一条带符号记录驱动两侧素数钟。用 $d_{ij}$ 表示直接与分步两种路线在该地址的计数差。逐个比较全部 64 个差的正、负、零三种符号。[有序极限的地址判决](#prop-ou-native-landau-cutoff)
+
+::: {.proposition #prop-ou-native-prefix-signs title="十万个硬分箱前缀的符号区间与反射相关性阈值" status="written-proof" proof="pf-ou-native-prefix-signs" repository="https://github.com/the-omega-institute/trureturing-experiments" source="How often does the limiting native route rule survive an unsmoothed zero window?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1650"}
+在指定的 Odlyzko zeros1 表中，$1\le n\le100000$ 有 6807 个前缀与有序极限的符号全部一致，组成 30 个连续区间。含 $n=10000$ 的区间为 $9954$ 至 $10060$。最长区间为 $13904$ 至 $16598$，最后一个区间为 $22824$ 至 $22828$，端点均计入。取全部 $100000$ 条正记录时，仅 $(2,0)$ 与 $(5,7)$ 反号，各多出 55 个直接路线记录。等先验下，复用固定脉冲的最优成功率为 $1/2+9539/200000$。采用极限判决使成功率降低 $11/40000$。
+
+现在保留全部正记录与相同的单侧边际，在两个钟上使用独立于所取正记录的一对公平符号，二者相关系数为 $c\in[-1,1]$。最优成功率为
+$$
+\frac12+\frac{119}{2500}+\frac{\max(37|c|-18,0)}{200000}.
+$$
+:::
+
+::: {.proof #pf-ou-native-prefix-signs}
+把每条正记录放在半径 $3\cdot10^{-9}$ 的区间内。对 $p=2,3$ 验证在正纵坐标及其负值处的 $4\gamma\log p/\pi$ 各自能唯一取整，两取整值之和为 $-1$。每读到地址 $z$，将 $d_z$ 加一，将原生置换像处的 $d_{\pi_0z}$ 减一。加入一对记录后更新符号与连续一致区间，便得上述精确计数。符号比较把意外出现的零差也计为不一致。对有 $2n$ 条带符号记录的窗口，误判一个计数差为 $d$ 的地址会损失 $|d|/(4n)$ 的成功率。因此末端两次反号给出 $110/400000$ 的损失。
+
+在末端窗口，反射符号相反时的差为 $d_{7-i,j}$，因为原生置换与逐位取补交换。相关取样使每个地址以 $1/(2n)$ 为单位的概率差变成
+$$
+\frac{d_{ij}+d_{7-i,j}}2+c\,\frac{d_{ij}-d_{7-i,j}}2.
+$$
+在 $\{2,5\}\times\{0,7\}$ 的四个地址上，公共符号给出的差按字典序为 $55,-19,-19,55$。改变相关系数后，对角两点的差为 $18+37c$，另两点为 $18-37c$。其余非固定地址的截距绝对值均严格大于斜率绝对值，四个固定地址对所有 $c$ 均平局。对全部计数差的绝对值求和再除以 $8n$，得到上式中超过 $1/2$ 的部分。[前缀、末端计数与相关阈值的复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b5ba8169b9118210edf317d4fb57216fb23355b9/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/native-pulse-prefixes.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
