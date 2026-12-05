@@ -320,6 +320,16 @@ Bredon 与 Wood（1969，`文献结果`）给出了 $\mathbb{RP}^3\cong L(2,1)$ 
 
 沿锥点绕行会改变八个有理地址坐标上的算子。考虑仅在四个顶点分歧的连通覆盖。在填回锥点的覆盖曲面上，保留所有锥点小回路都逐点固定的最大算子纤维。沿曲面上其他闭路输运，纤维中的算子仍可能发生变化。
 
+将地址写成 $(i,c)$，其中 $i$ 选择两个四面体之一，$c$ 是 $V=(\mathbb Z/2)^2$ 中的一个顶点标签。同时重标两份四面体的顶点，对矩阵作共轭就会一起置换行标和列标。
+
+::: {.theorem #thm-klein64-conjugate-translations title="与共轭子午圈可交换的条件" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.all_cones_iff"}
+有理地址矩阵与第一坐标平移子群的每一种重标共轭都可交换，当且仅当它与 $V$ 的每个平移都可交换。
+:::
+
+::: {.theorem #thm-klein64-commutant-coordinates title="三种地址交换代数的坐标" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.flat_coordinates"}
+分别对第一坐标平移、所有平移和所有顶点置换取交换代数，可通过读取代表矩阵元得到有理线性坐标。对每一对有序四面体 $i,j$，三者的顶点代表对依次为 $((0,s),(d,t))$，其中 $s,d,t\in\mathbb Z/2$；$(0,v)$，其中 $v\in V$；以及 $((0,0),(0,0))$ 或 $((0,0),(0,1))$。每种取值映射都是线性同构，分别给出 $32$、$16$、$8$ 个坐标。
+:::
+
 ::: {.theorem #thm-klein64-flat-curvature title="平坦地址纤维及其每层曲率代价" status="written-proof" proof="pf-klein64-flat-curvature" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Flat address fibers and curvature" request="https://github.com/the-omega-institute/trureturing-requests/issues/1550"}
 所有可能的纤维代数如下，矩阵系数域取 $\mathbb Q$。每行都有一个覆盖，同时达到该行的最小次数和最小的每层负角亏总量。
 
@@ -415,6 +425,22 @@ $$
 
 **延拓全部 64 个地址算子的几何代价。** 在[第 39.11 节的平坦地址代数](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)中，绕锥点一周在 $M_8(\mathbb Q)$ 上的作用为二阶。局部次数为 $e$ 的提升容许整个代数穿过中心延拓，当且仅当 $e$ 为偶数。其锥角为 $3\pi e$。取仅在四个顶点分歧的 $D$ 次覆盖，每个顶点上方的局部次数之和为 $D$。若处处容许全部地址算子延拓，每个顶点的提升数至多为 $D/2$。因此按覆盖层数平均的负曲率原子总质量至少为 $12\pi-2\pi(4D/2)/D=8\pi$。在四个顶点均为简单分歧的连通二重覆盖上达到等号。各个提升处的圆盘证明只需改取 $a=3e/2$。此时 $\epsilon^2\max(-K)$ 的最小极限系数为 $8.0567778524\ldots$，即 $\sinh u/u=3$ 的正根之平方；在该二重覆盖上可任意逼近。[平坦延拓与几何代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430837150)
 
+### 只保留实振幅或布居时，奇偶误判率怎样衰减？
+
+::: {.corollary #cor-klein64-phase-error-rates title="实振幅与角点相位分别未知时的奇偶误判率" status="written-proof" proof="pf-klein64-phase-error-rates" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Comparing phase resources for parity readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
+将同一个归一化四角输入重复制备 $m$ 份。奇、偶两类等先验，各类内部均匀抽取输运，记指定模型下单次判断的最小误判率为 $E_m$。只制备实纯态时，$\lim E_m^{1/m}=16/25$。要求读数在四个角点的相位分别任意改变时保持不变，则 $\lim E_m^{1/m}=13/14$，六份时最优成功率为 $149/288$。这些最优值允许在改变份数时重新选择制备态。
+:::
+
+::: {.proof #pf-klein64-phase-error-rates}
+对实输入，设三个非常值 Hadamard 振幅的绝对值依次为 $u\le v\le w$，取 $s=\min(v-u,w-v)$。固定每条配对线的两个换位，其最大重叠等于一减去另外两个振幅绝对值之差的平方，相应四循环的重叠也不超过该值。故全部奇置换的最大重叠为 $1-s^2$。这三个振幅的平方和至少为 $5s^2$，至多为一。取 Hadamard 坐标 $(0,0,1,2)/\sqrt5$ 即达到最大重叠 $4/5$。将每个偶置换与重叠最坏的奇平移配对，给出误判率下界。把测量投影到偶轨道的张成空间，随着份数增加，各条不同偶射线的 Gram 矩阵趋于恒等，由此得到相同的指数上界。将 $4/5$ 平方得到 $16/25$。
+
+各角相位可独立改变时，对称张量幂中每种占据数只张成一条权直线，因此四个角点的计数已包含判决所需的信息。把四个布居的平方根排序，其最小间距 $s$ 满足 $14s^2\le1$。交换最近的一对。两组分布的 Bhattacharyya 系数（对应概率乘积的平方根之和）为 $B=1-s^2$。当 $m$ 为偶数，两组的二元误判率至少为 $B^m/[2(m+1)]$。按对应概率乘积的平方根归一化后，被交换的两标号等概率。半份样本中这两个计数之差的分布对称，取值至多 $m+1$ 种，故两半相消的概率至少为 $1/(m+1)$。相消时两组似然相等。在所有输运间配对并取平均保留这一下界。奇数 $m$ 可用 $m+1$ 时的下界。反方向，取布居平方根 $(0,1,2,3)/\sqrt{14}$，与任何不同置换的系数都至多为 $13/14$。对其余 23 个似然比较取并集，得到 $23(13/14)^m$ 的误判率上界。[实振幅与相位不变模型的误判率证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433699246)
+
+六份时，计数组 $k$ 在奇、偶两类下的概率差含有行列式 $\det[p_j^{k_i}]$。只有 $(0,1,2,3)$ 的各个排序有贡献。对排好序的布居，最优成功率为 $1/2+30\prod_{i<j}(p_j-p_i)$。取最大值时最小布居必为零，因为减去正的最小值再归一化会增大每个间距。对其余三个根在总和固定下取对数导数，有 $\sum_{j\ne i}(p_i-p_j)^{-1}=6$。令 $P(t)=\prod_j(t-p_j)$，可得 $P''-12P'=-48P/t$。三个正布居是 $t^3-t^2+t/4-1/72$ 的根。该式的判别式为 $1/576$，根的乘积为 $1/72$，故四点 Vandermonde 乘积为 $1/1728$，代入即得 $149/288$。[六份输入的最优计数判决](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433711541)
+:::
+
+在复输入下，前导系数也取决于制备。记最优的最大奇重叠为 $D\simeq0.641348924$。固定达到该值的射线，只优化测量，得到 $E_m\sim2D^{2m}$。若按每个 $m$ 重新优化制备，则 $E_m\sim K D^{2m}$，其中 $K\simeq1.6582514$。它的精确表达式由六个达到上界的重叠函数的梯度给出。[前导系数与制备调整](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433618656)
+
 ### 带标号的四面体能以多高的概率读出奇置换？
 
 ::: {.theorem #thm-klein64-phase-parity title="相位信息与置换奇偶的读出" status="written-proof" proof="pf-klein64-phase-parity" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Phase information and parity readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
@@ -433,6 +459,38 @@ $$
 按角点次序制备 $(0,1,\omega,\omega^2)/\sqrt3$，得到的两个权重为 $1/3$ 与 $0$，故成功率为 $(1+1/3)/2$。达到等号的效应必须在一条特征直线上取一，在另一条上取零。固定 $i$ 而使 $\sqrt3$ 变号的域自同构交换这两条直线，因此 $\mathbb Q(i)$ 上无法取到等号。把最优效应稍移向 $I/2$，再在留出的谱间隙内以高斯有理数逼近矩阵元素，即可任意逼近上确界。[特征直线与最优测量](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433324988)
 
 对归一化的 $z$，把 $\langle z,sz\rangle=1-|z_j-z_k|^2$ 在六个换位 $s=(jk)$ 上平均，得到 $(2+|\sum z_j|^2)/6$。选一个重叠至少为 $1/3$ 的 $s$，将每个偶置换 $g$ 与奇置换 $gs$ 配对。由迹距离的凸性及纯态距离公式，$m$ 份相同输入的误判率至少为 $(1-\sqrt{1-9^{-m}})/2$。要准确读出奇偶，可分别制备两条不同的 Hadamard 射线 $(1,1,-1,-1)/2$、$(1,-1,1,-1)/2$，并在 Hadamard 基下分别测量。两个有序结果确定三种两两配对所受的置换。每个角点换位都交换两种配对，故读出配对置换的符号即得输运的奇偶。[乘积制备与有限份误判下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433345298)
+:::
+
+::: {.theorem #thm-klein64-optimal-parity-exponent title="重复制备四角态的最优渐近误判率" status="written-proof" proof="pf-klein64-optimal-parity-exponent" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Optimal asymptotic error for repeated parity probes" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
+在标准内积的 $\mathbb C^4$ 上，均匀抽取一次角点置换，让它作用在 $m$ 份相同的单位纯态上。记 $E_m$ 为联合测量猜错奇偶的最小概率，输入态也可随 $m$ 优化。设 $c$ 为区间 $(0.1184273103,0.1184273104)$ 内满足 $c(c+2)^3(1-c)^2+(c+1)^2=4c(c+2)^2$ 的唯一实根，则
+$$
+\lim_{m\to\infty}E_m^{1/m}=\delta^2\simeq 0.411328442,\qquad
+\delta=\min_{\|\psi\|=1}\max_{g\in S_4\setminus A_4}|\langle\psi,g\psi\rangle|=\frac{2}{3+c}.
+$$
+:::
+
+::: {.proof #pf-klein64-optimal-parity-exponent}
+固定输入 $\psi$，选使重叠模最大的奇置换 $g$，记其重叠模为 $s$。把每个偶置换 $h$ 与 $hg$ 配对，两种输出在 $m$ 份上的重叠模为 $s^m$。迹距的凸性与两纯态的最小误判公式给出下界 $(1-\sqrt{1-s^{2m}})/2\ge s^{2m}/4$。反向取使 $s=\delta$ 的态，单位球的紧性保证它存在。从它的偶轨道中每条不同的射线各留一个代表。其 $m$ 次张量幂的 Gram 矩阵趋于单位阵，因为不同射线间的重叠模严格小于一。测量时投影到这些代表张量幂张成的空间，偶置换总能判对。当 Gram 矩阵最小特征值至少为 $1/2$ 时，用其逆矩阵计算投影，任一奇输出被误收的概率至多 $2\cdot12\,\delta^{2m}$。两类各占一半，故对充分大的 $m$ 有 $\delta^{2m}/4\le E_m\le 12\delta^{2m}$。[轨道与误判率](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433425344)
+
+可直接制备达到 $\delta$ 的态。在前文的正交归一 Hadamard 基中，令 $b=1/(2+c)$，取
+$$
+\psi=\frac{(\sqrt{bc},\,u,\,\sqrt b,\,i\sqrt c)}{\sqrt{(1+b)(1+c)}},
+\qquad u=\frac{1-c}{2\sqrt b}+i\frac{1-b}{2\sqrt c}.
+$$
+根方程给出 $|u|^2=1$。对任意单位输入，记常数方向的权重为 $a$，其余三个振幅为 $v_i$，$q_i=|v_i|^2$，并对循环指标令 $h_i=\operatorname{Re}(\bar v_jv_k)$。固定第 $i$ 条分拆方向的两个换位在其余两线上同号交换，两个四循环异号交换并翻转固定线。因此这两对置换各自最大的重叠模为
+$$
+a+q_i+2|h_i|,\qquad \sqrt{(a-q_i)^2+4(q_jq_k-h_i^2)}.
+$$
+将上式用于未归一振幅，再除以 $(1+b)(1+c)$。三个换位最大值的分子均为 $D=1+bc$。固定权重 $1,c$ 的四循环也取 $D$，固定权重 $b$ 的四循环的分子平方比 $D^2$ 小 $2(1-b)[1-c(b+2)]>0$。十二个奇置换的最大重叠模于是为 $D/[(1+b)(1+c)]=2/(3+c)$。[代数制备与逐项核算](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433468555)
+
+全局下界用有理区间作计算机辅助书面证明。将三个归一权重排为 $x\le y\le z=1-a-x-y$，相对的三个实内积记为 $r,s,t$。改变振幅符号可令 $r,s\ge0$，所有重叠模的最大值保持不变。三个复振幅视为平面向量，其实 Gram 行列式 $G=xyz+2rst-xr^2-ys^2-zt^2$ 为零。取 $T=641348926/10^9>2/(3+c)$，在质量单纯形上以整数细分，用上面两道重叠界和 Gram 关系排除不可行盒。共核查 51,399 个盒，所有最大重叠不超过 $T$ 的点都满足 $(a,x,y)$ 与 $(33955,71932,286719)/10^6$ 的逐坐标距离至多 $4/10^6$。原 Gram 关系与重叠界还给出 $r,s,t$ 的有理包围区间。
+
+在所得六维盒中，代数态使下列六个函数依次取到 $\delta,\delta,\delta,\delta,\delta^2,\delta^2$：
+$$
+a+x+2r,\quad a+y+2s,\quad a+z+2t,\quad a+z-2t,\quad
+(a-x)^2+4(yz-r^2),\quad (a-z)^2+4(xy-t^2).
+$$
+附上 $G$ 作第七个函数。从代数态的坐标向任一最大重叠相等或更小的点作线段，沿线段平均这七行梯度。所得矩阵乘以端点位移，前六项非正，末项为零。对六维盒中各梯度分量作有理区间估计，逐行删去前六行之一形成的六个有向最大子式全为负。余子式给出七行间的线性关系，故前六项也都为零。又因矩阵满列秩，位移为零，得到全局最优值。固定版本的核验程序可复算根区间、全部细分与余子式符号。[全局证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433519325) · [有理区间核验程序](https://github.com/the-omega-institute/trureturing-experiments/tree/d7f8a99bc94072b6222755f24d8a07031e12305f/experiments/octarcon-parity-rate)
 :::
 
 ### 全局平行的地址算子
