@@ -489,6 +489,15 @@ $$
 
 取指数可得，若 $2k\log c_k+(d+g)\log k\to x\in\mathbb R$，则未归一化的余项趋于 $Ce^x$。共同缩放保持最大平方间距的重数。相对间距变化时，并列最大值的分裂需要单独控制。
 
+**两个最大间距分裂时。** 保持深度固定，只取两个间距坐标。在正截断阶 $k$ 上，令平方间距分别为 $v e^{\alpha/k}$ 和 $v e^{\beta/k}$，其中 $bv=1$，$\alpha,\beta$ 为固定实数。取两者的正平方根组成 $p_k$。令 $C_{\mathrm{tie}}$ 为前文在并列最大值 $(v,v)$ 处的常数，此时 $L=2$、$g=1$、$P_G=1$。则
+
+$$
+\lim_{k\to\infty}\frac{A_k(a,p_k)}{k^{d+1}}
+=C_{\mathrm{tie}}\int_0^1 e^{x\alpha+(1-x)\beta}\,dx .
+$$
+
+当 $\alpha=\beta$ 时，积分因子等于 $e^\alpha$。参数不等时，因子为 $(e^\alpha-e^\beta)/(\alpha-\beta)$。若两率 $r,t$ 不同，谱参数 $s=u^{-2}$ 下的间距余项就是 $z^{k+1}/(1+sz)$ 在 $r,t$ 上的差商。对两个移动率分别使用 $|z(1+sv)/(1+sz)-v|\le |z-v|$，该界对所有 $s\ge0$ 成立。提取 $v^k$ 并利用 $k(r-t)\to v(\alpha-\beta)$ 后，相对于固定重根余项的误差一致趋于零。非负深度余项使这一比较在积分后仍成立。两个参数相等时，可用上面的共同缩放。若还有更小的平方间距，则需要进一步估计。 [两个间距分裂时的临界极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting.twoGapSplitting_critical_limit)
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
