@@ -350,6 +350,8 @@ $$
 
 一次方向测量给出另一种读法。沿一个固定标号记录每层的实际父地址，再为这个父地址计算全部 $64$ 个可能子址的 $X_s=A_t-m(q_s)$ 和 $W_s=A_t-R(q_s)$。方向每层只进入其中一个子胞。对每个固定 Bloch 输入及几乎每条测得的方向，若 $s\ne v$，截至第 $T$ 层的乘积均值在 $T\to\infty$ 时趋于 $6\sum_{d\mid\mathrm{odd}(|s-v|)}d^{-3}$，其中 $\mathrm{odd}$ 表示奇部。例如门 $8,26$ 给出 $1514/243$，门 $1,8$ 给出 $6(1+7^{-3})$。若 $64$ 个通道曾被同一个未知置换打乱，$W_s$ 的均值可识别零门及各非零门的二进尾零数，与零门的 $X$ 乘积均值则确定门号的奇部。这能恢复全部门号，即使每次读数都承受绝对值至多 $2^{-22}$ 的误差。[§39.11 的原胞蓝图](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) · [逐方向校准与误差界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430927825)
 
+若只记录实际走过的门名，从第 $3$ 帧起再独立给出实际地址的有理余量读数，误差至多 $1/1024$，也能作有限证书。读者从哨兵 $1$ 按每张候选表重算实际地址，只在余量的有理区间与读数严格不相容时排除该表，对每个固定 Bloch 输入都几乎必然只剩真表。最短可签的记录恰为 $63$ 帧，而任何可靠读者的签发表时刻 $\tau$ 对每个输入态都有 $\mathbb E[\tau^2]=\infty$。 [实际轨迹上的有限签发](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431078069) · [最短记录与签发时间](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431098676)
+
 在第三张预设实验卡中对比克莱因喉道奇偶穿行下的 $720^\circ$ 玻色相融与 $360^\circ$ 费米泡利排斥：
 
 ::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" preset="klein-throat-parity-boson-fermion-split" height="540"}
