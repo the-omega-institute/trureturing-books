@@ -91,14 +91,18 @@ $$q=1+(1-2p)u-p(1-p)u^2.$$
 
 一个有理例若能避开三循环，其七条槽线在二进处会呈现什么形状？选取适当坐标后，每条线恰好落在 Fano 平面 $\mathbb P^2(\mathbb F_2)$ 的一个不同点上。
 
-::: {.proposition #prop-klein64-seven-slot-stabilizer title="七槽线的 Fano 约化与射影稳定子" status="written-proof" proof="pf-klein64-seven-slot-stabilizer" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7427539946" request="https://github.com/the-omega-institute/trureturing-requests/issues/1496"}
-若 $P\in X(\mathbb Q_2)$，则 $Pe_i$ 张成七条不同的直线。经二进换基并单独缩放一个槽的列代表，它们约化为 $\mathbb F_2^3$ 的全部七个非零向量。若 $P$ 有理，这组实直线在 $\operatorname{PGL}_3(\mathbb R)$ 中的稳定子平凡，因此在 $\operatorname{PGL}_3(\mathbb Q)$ 中也平凡。带符号置换稳定子恰为 $\{I,-I\}$。
+::: {.proposition #prop-klein64-seven-slot-stabilizer title="七槽线的 Fano 约化与射影稳定子" status="written-proof" proof="pf-klein64-seven-slot-stabilizer" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7427678370" request="https://github.com/the-omega-institute/trureturing-requests/issues/1496"}
+若 $P\in X(\mathbb Q_2)$，则 $Pe_i$ 张成七条不同的直线。经二进换基并单独缩放一个槽的列代表，它们约化为 $\mathbb F_2^3$ 的全部七个非零向量。七列的 $35$ 个三元组中至少 $34$ 个线性无关，此界在 $\mathbb Q_2$ 上可达到。若 $P$ 有理，这组实直线在 $\operatorname{PGL}_3(\mathbb R)$ 中的稳定子平凡，因此在 $\operatorname{PGL}_3(\mathbb Q)$ 中也平凡。带符号置换稳定子恰为 $\{I,-I\}$。
 :::
 
 ::: {.proof #pf-klein64-seven-slot-stabilizer}
 取 $d=3/7$。二进格的分解给出中心槽 $j$、$w=Pe_j$ 和其正交补的两个基向量 $u,v$。这两向量的 Gram 为 $2H$，其中 $H$ 是行列式平方类为三的偶幺模二元型。记 $s_i=(u_i,v_i)^{\mathsf T}$。有 $s_j=0$，而其余六个 $s_i$ 模二成三对，分别取 $10,01,11$。投影的对角等式为 $d=w_i^2/d+s_i^{\mathsf T}H^{-1}s_i/2$。后二元二次式模二在三个非零向量处均为一，故 $i\ne j$ 时 $a_i=w_i/d$ 为偶。[二进格与三个对子](appendix-j-s03-s02-ternary-integer-tight-frames.md#prop-seven-slot-adelic-shell)
 
 令 $b_i=a_i/2$（$i\ne j$）。因 $w\cdot w=w_j=d$，有 $\sum_{i\ne j} b_i^2=1/3$。模四可知六个 $b_i$ 中恰有三个奇数。由 $w$ 与 $u,v$ 正交可得 $\sum b_i s_i=0$，所以三对内奇数的个数模二相同，合计为三，必每对一奇一偶。取三行坐标 $w/(2d),u,v$，将中心列乘二。中心约化为 $(1,0,0)$，其余六列在每个非零 $s_i$ 上各取第一坐标零和一。因而约化是完整的 Fano 七点，七条原线两两不同。[Fano 约化](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427539946)
+
+Fano 平面有七条线，故 $35$ 个三元组中有 $28$ 个行列式模二已经非零。含中心的三条 Fano 线各取同对的两根水平向量 $x,x'$。将 $x$ 补为整基 $x,y$，写 $x'=rx+ty$，其中 $r$ 奇、$t$ 偶。令 $f(x)=x^{\mathsf T}H^{-1}x/2$。由 $f(s_i)=d(1-a_i^2)$ 及对子内 $b_i$ 奇偶相异，得 $f(x')/f(x)\equiv5\pmod8$。极化交项在该基下为奇单位，模四展开迫 $4\mid t$；若 $8\mid t$，上式的比又会等于 $r^2\equiv1\pmod8$。故这三个行列式的二进赋值恰为二。
+
+各对水平向量模四只差一个符号。整列换号后，每对有共同余类 $X_g$，并可选 $X_3=-X_1-X_2\pmod4$。由 $\sum b_i s_i=0$，每对两个 $b_i$ 的和模四等于同一奇数 $s$。记每对偶项为 $e_g\bmod4$，由 $\sum b_i^2=1/3\equiv3\pmod8$ 有 $\sum e_g\equiv0\pmod4$。另四条 Fano 线都从每对各取一列，行列式模四为一个奇单位乘所选三项 $b_i$ 之和。三种取两奇一偶的和均为 $2\pmod4$。唯一可能相关的是三项全偶的一组，即三个 $a_i\in4\mathbb Z_2$ 的槽。二进双三角形见证取轴向高度 $0,2/3$，高度零的三列共面，恰好达到这个界。[子式的模四证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427678370) · [二进三角形见证](#prop-klein64-seven-slot-hasse)
 
 先考察实射影等距。若有非恒等的射影等距，排除奇阶后，稳定子在七个标签上必有固定槽。占用轴上的半转与该轴方向的紧帧二阶矩及有理平方和的局部条件矛盾。在固定槽的垂面内，任何非平凡旋转子群都会含有这样的半转，故平面行列式忠实区分射影像。于是只须考察一个镜面反射，其法线上没有槽。法向二阶矩为 $7/3$，每对镜像槽贡献至多二。由此得到两种轨型。[射影像与占用轴](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7424901893)
 
