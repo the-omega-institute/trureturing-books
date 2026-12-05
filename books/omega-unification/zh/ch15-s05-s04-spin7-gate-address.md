@@ -230,7 +230,7 @@ $$
 
 本页的结论逐点作用于已编码地址。既有算术选择器一旦满足其原来所需的出现次数、支持或等分布假设，就可以先给出源地址，再施加这个有限双射；各类的原像保持不变。若只在部分支持上提问，下界所用的地址对必须实际出现，不能自动沿用全 $64$ 地址的最坏情形下界。这里没有增加新的 RH 断言、算术验证或物理硬件实现。
 
-实加型 Pauli 群及其正交几何应归于 Calderbank、Rains、Shor、Sloane 的经典框架：*Quantum Error Correction: A Group-Theoretic Framework*，DOI [10.1103/PhysRevLett.78.405](https://doi.org/10.1103/PhysRevLett.78.405)。本页明确写出适配原生左右六位地址的双曲标记及其限制。
+实加型 Pauli 群及其正交几何应归于 Calderbank、Rains、Shor、Sloane 的经典框架：*Quantum Error Correction and Orthogonal Geometry*，DOI [10.1103/PhysRevLett.78.405](https://doi.org/10.1103/PhysRevLett.78.405)。本页明确写出适配原生左右六位地址的双曲标记及其限制。
 
 Hamming 球下界与校验矩阵方法见 R. W. Hamming，*Error Detecting and Error Correcting Codes*，DOI [10.1002/j.1538-7305.1950.tb00463.x](https://doi.org/10.1002/j.1538-7305.1950.tb00463.x)。线性码长度下界归于 J. H. Griesmer，*A Bound for Error-Correcting Codes*，DOI [10.1147/rd.45.0532](https://doi.org/10.1147/rd.45.0532)。四根构造使用 R. C. Bose 与 D. K. Ray-Chaudhuri 的经典方法，*On a Class of Error Correcting Binary Group Codes*，DOI [10.1016/S0019-9958(60)90287-4](https://doi.org/10.1016/S0019-9958(60)90287-4)。上文已给出本页全部所需的下界和构造证明。
 
