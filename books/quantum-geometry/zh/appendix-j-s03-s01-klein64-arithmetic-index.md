@@ -91,6 +91,22 @@ $$S_{\rm group}/\delta=I+v(P-pI),\qquad 0<v<1/p,\qquad c=\frac{1+p(1-p)v^2}{2+(1
 
 半保留率的非零谱隙都是有理数，故 $50\,609$ 个实分支全都有有理读出。在 $c=97/195$ 时，逐一代入 $2\le m\le8$ 与 $1\le k<m$，只有 $(m,k)=(7,3)$ 通过平方谱隙检验，两个根为 $7/45$ 与 $7/52$。选择七槽支撑有八种方法，余槽可取空或平谱，于是恰有 $32$ 个相干分支和 $255$ 个对角分支有有理地址律。正交基与四面体之间的投影元绝对值为 $3/(7\sqrt3)$，已足以在这 $32$ 个分支上实现有理读出。分支中能否选到有理固定帧仍取决于七槽有理投影。
 
+一张表可能只公布几个地址。仍取 $c=97/195$，在四个带标号的槽中任选五对。下面给出的读数在每个地方都可补成一张固定态的表，但没有全有理的固定态能够同时给出它们。
+
+::: {.proposition #prop-klein64-partial-address-hasse title="五个地址读数的局部整体反例" status="written-proof" proof="pf-klein64-partial-address-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7429318163" request="https://github.com/the-omega-institute/trureturing-requests/issues/1533"}
+按 $12,13,14,23,24,34$ 的顺序令
+$$g=\frac1{7884}(-492,5266,520,5514,1104,1584).$$
+在上述六个有序地址中任取五个，指定 $Y_{ij}=(3/4753)g_{ij}^2$，其余地址自由。存在实现这些读数的实密度固定态，且固定方程在每个 $\mathbf Q_p$ 中都有解。没有整体有理密度固定态实现这些读数。
+:::
+
+::: {.proof #pf-klein64-partial-address-hasse}
+取 $q=\operatorname{diag}(1,7,7)/7884$ 及四列 $(4,32,10),(24,-12,30),(25,14,29),(88,2,-4)$。它们的六个非对角单位内积是 $g$。在实数和每个 $\mathbf Q_p$ 上，均能将它们补成七列紧标架，但在有理数上不能补全。令 $G$ 为某个局部补全的 Gram 矩阵，$p=3/7$，$P=pG$，$v=7/45$。在七个槽上取 $S=(I+v(P-pI))/7,\ R=(I+(v/c)(P-pI))/7$，第八槽补零。上一命题的恒等式给出 $R=S^2/\operatorname{tr}(S^2)$ 和所需读数。实处的 $R$ 半正定且迹为一。[四列的逐处补全与模七十九的整体障碍](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429213835)
+
+若 $R$ 有理，则全表有理。这五个非零地址把四个槽连在同一非平谱布居组中。上面的分类只留下七槽秩三，$v=7/45$ 或 $7/52$，余槽可空或平。写 $e=0,1$ 区分这两个选择。令 $B=p(1-p)v^2$，由迹一和固定方程得布居 $\delta=1/(7+e(1+B))$。块内概率为 $kG_{ij}^2$，其中 $k=\delta(pv)^2/(1+B)$，且 $G$ 有理。按先 $v$ 后 $e$ 排列，$(3/4753)/k$ 依次为 $1,772/675,4/3,773/507$。后三项均非有理平方，因此一个非零读数便强制 $v=7/45,e=0$。
+
+任一整体候选都可逐列取号，使其单位 Gram 模七全为一。对原四列作相同归一化，五条边的内积就由各自的平方唯一决定。若删去边 $ij$，记另两槽为 $k,l$。四列中任三列均独立，所以可用 $u_k,u_l,u_i$ 作基，在已知有理度量 $q$ 中恢复候选。单位列 $u_j$ 到 $u_k,u_l$ 的两个内积已定，只剩原列与它关于这两列所张平面的镜像。原列已被整体障碍排除。对镜像的四列矩阵 $V'$，余量 $D'=7q^{-1}/3-V'V'^{\mathsf T}$ 必须等于三列矩阵 $W$ 的 $WW^{\mathsf T}$，故其行列式必须是有理平方。若删去 $12$，算得 $\det D'=-186320370432/25$。其余五种删除依序在模 $17,7,5,29,3$ 处给出非平方余数 $5,6,2,8,2$。这些值可将 $u_j$ 换成它在该平面上的正交投影的两倍减去 $u_j$ 后直接复算。[七进取号](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428052020) · [五个读数的反射计算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429318163)
+:::
+
 ## 七槽秩三的对称限制
 
 ::: {.proposition #prop-klein64-seven-slot-hasse title="七槽秩三的三循环固定层" status="written-proof" proof="pf-klein64-seven-slot-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7424813453" request="https://github.com/the-omega-institute/trureturing-requests/issues/1483"}
