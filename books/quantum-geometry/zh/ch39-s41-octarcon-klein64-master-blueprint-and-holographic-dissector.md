@@ -435,6 +435,25 @@ $$
 十二份时所有环乘积的相位都为零。再沿生成树定相，因单份内积模方为 $(1+a\cdot b)/2$，Hamming 距离 $0,1,2,3$ 对应的 Gram 元素依次为 $1,64/729,1/729,0$，每行非对角元之和为 $195/729<1$。八个码字定义了 Gram 矩阵为 $G$ 的有理内积空间。在顶点基中，全体有理线性算子构成 $M_8(\mathbb Q)$，伴随为 $A^\sharp=G^{-1}A^TG$。矩阵单位 $E_{uv}$ 把基向量 $v$ 送到 $u$，把其余基向量送到零，因而 $E_{uv}E_{wx}=\delta_{vw}E_{ux}$，且 $\sum_uE_{uu}=I$。Hamming 等距群 $C_2^3\rtimes S_3$ 保持 $G$，共轭作用把 $E_{uv}$ 送到 $E_{gu,gv}$。[构造及证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429100536)
 :::
 
+把一个地址算子沿曲面平行输运，绕过一个锥顶时，它可能与出发时不同。若要在锥顶也定义同一个平坦算子，就要查明哪些算子在这次绕行下保持不变。
+
+::: {.theorem #thm-klein64-cone-address-extension title="穿过锥点的有理地址代数" status="written-proof" proof="pf-klein64-cone-address-extension" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Extension of the rational address algebra across cone points" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+在去掉四个锥顶的八卦限 Klein 瓶上，以球面展开的 $S_4$ 作用平行输运十二副本地址代数 $M_8(\mathbb Q)$。一个锥顶的周线固定一个 $32$ 维算子代数。能作为平坦子局部系统同时穿过四个锥顶的最大代数为 $M_2(\mathbb Q)^4$，维数 $16$。其全局平行截面组成 $M_2(\mathbb Q)^2$，维数 $8$。若要延拓全部 $64$ 维，分支覆盖的最小次数为二。四点都作简单分支时，每个这类二重覆盖的剩余整体和乐群仍为 $S_4$。
+:::
+
+::: {.proof #pf-klein64-cone-address-extension}
+一个 $3\pi$ 锥角使展开标架绕顶点轴转半圈，交换八个地址中的四对。该置换有两个四维特征空间，故与它可交换的代数是 $M_4(\mathbb Q)\oplus M_4(\mathbb Q)$。填入四个顶点会在基本群中杀掉这些周线的正规闭包。半转在四面体上诱导双换位，在展开群中其共轭元生成四元群 $N=V_4$。平坦子局部系统能通过填点延拓，当且仅当这些周线逐点固定其纤维。于是所求最大纤维就是与 $N$ 可交换的全体算子。
+
+将互为对跖的两个四面体按顶点配对。$N$ 在二者上同时作正则置换，每个有理符号特征出现两次。四个二维重数空间给出 $M_2(\mathbb Q)^4$。剩余的 $S_4/N=S_3$ 固定平凡特征，置换另三个特征。坐标置换固定两个互为对跖的基准顶点，因而在配对的两份重数坐标上无需额外换基。全局平行截面恰在后三块取同一个矩阵，给出 $M_2(\mathbb Q)^2$。十二副本的 Gram 矩阵在平凡特征与每个非平凡特征上的限制分别正比于
+$$
+H_0=\begin{pmatrix}732&192\\192&732\end{pmatrix},\qquad
+H_1=\begin{pmatrix}728&-64\\-64&728\end{pmatrix}.
+$$
+事实上，同一四面体内不同顶点的内积为 $1/729$，两四面体间的非对跖内积为 $64/729$。对四个地址取常数向量或符号和即得两式。每块的物理伴随为 $X\mapsto H_i^{-1}X^TH_i$。
+
+取去点 Klein 瓶的表示 $a^2 b^2\mu_1\mu_2\mu_3\mu_4=1$。将四个周线 $\mu_i$ 都送到 $\mathbb Z/2$ 的非零元，$a,b$ 的像可任取。得到四个连通二重覆盖，补点后每个周线映到 $\mu_i^2$，在纤维上作用为恒等。一次覆盖已因一个锥顶的非平凡半转而失败。这四个覆盖子群在 $S_4$ 中的像都是全群，否则指数二迫使其像为 $A_4$，而覆盖特征与符号特征在周线上取值不同。覆盖也不可定向，因为定向二重覆盖的特征在周线上取零。补点曲面的 Euler 示性数为 $2\chi(K)-4=-4$，故不可定向亏格为六。四个新锥角各为 $6\pi$，面内积分曲率 $8\pi$ 与顶点亏量 $-16\pi$ 合为 $2\pi\chi=-8\pi$。[平坦延拓与最小分支覆盖](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429766986)
+:::
+
 这八个线性无关的地址之间仍有非零内积。允许测量回答「无法判定」时，无误识别单个顶点的最优最坏成功率是 $20/27$，无误识别两个独立制备的地址所成的有序对则是 $400/729$。[对偶向量及 Gram 谱](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429121873)
 
 若只指定输出份数 $m=6a+r\ge1$（$0\le r<6$），精确对跖转换的最小输入份数为 $6a+b_r$，其中 $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$。[全部确定性副本转换](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132)
