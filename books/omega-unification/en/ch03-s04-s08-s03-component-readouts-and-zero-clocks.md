@@ -316,7 +316,7 @@ $$
 $$
 A single probe has a reflection ambiguity. A second perpendicular probe only changes the sign of the same doubled-angle cosine. The rational oblique probe measures the missing independent component.
 
-**How many single-mode moments can 64 equally weighted addresses reproduce?** For the Octarcon $48+16$ mixture, choose one symmetric occupation mode uniformly on the two-dimensional support of $n$ copies. Dividing the full symmetric-test probability by the mode count $n+1$ gives the $n$th moment of a retention rate $R$ uniform on $[(4-\sqrt7)/8,(4+\sqrt7)/8]$. Set $x=8R-4$ and write $\mu_j$ for the target moments in this centered coordinate.
+**How many single-mode moments can 64 equally weighted addresses reproduce?** Let $V$ be the two-dimensional support of one copy of the Octarcon $48+16$ mixture. On $n$ copies, choose one of the $n+1$ orthogonal occupation modes of the symmetric subspace $\operatorname{Sym}^n(V)$ uniformly and record a hit on that mode. Dividing the full symmetric-test probability by the mode count $n+1$ gives the $n$th moment of a retention rate $R$ uniform on $[(4-\sqrt7)/8,(4+\sqrt7)/8]$. Set $x=8R-4$ and write $\mu_j$ for the target moments in this centered coordinate.
 
 ::: {.theorem #thm-ou-klein64-quadrature-exact-degree-seven lean="D5/S3/Quantum/AURICOmega/OctarconQuadrature.sharp_single_mode_degree" title="Exact degree for 64 equally weighted rational addresses"}
 For each nonnegative integer $j$, set
