@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "89c4cf3c17d1534c4feba7caaeedc63b9e83877d",
-  "pinned_at": "2026-12-05T00:57:00Z",
+  "pinned_at": "2026-12-05T01:26:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -34392,6 +34392,19 @@
       "statement_id": "sha256:e38f434247e7c71f6f490b6b3df8d71a588a0559577dcf4833436ecc10dcad77",
       "line": 191,
       "signature": "theorem monotone_tail_quadratic_depth_cubic_mass {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1 / 2) : ∃ A : ℝ → ℝ, Monotone A ∧ (∀ t ≥ 1, 0 ≤ A t) ∧ (∀ t ∉ Icc (2 - s) (2 + s), A t = t) ∧ Integrable (fun t => (A t - t) / t ^ 2) ∧ let Q"
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonPrimePowers.classify": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonPrimePowers",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonPrimePowers.classify",
+      "kind": "theorem",
+      "statement_id": "sha256:98fb5bb77728996fc057ae663cf187900aabf5329d4b46ef01c3dfa620523025",
+      "line": 275,
+      "signature": "theorem classify {η : ℝ} (hη : 0 < η) : ContDiffOn ℝ ∞ (fun t => actualTrace η t - primePowerResponse η t) (Ioi 0) ∧ (∀ {t : ℝ}, 0 < t → (DifferentiableAt ℝ (actualTrace η) t ↔ ∀ n : ℕ, IsPrimePow n → t ≠ log n)) ∧ (∀ {n : ℕ}, IsPrimePow n → DifferentiableWithinAt ℝ (actualTrace η) (Iic (log n)) (log n) ∧ DifferentiableWithinAt ℝ (actualTrace η) (Ici (log n)) (log n) ∧ derivWithin (actualTrace η) (Ici (log n)) (log n) - derivWithin (actualTrace η) (Iic (log n)) (log n) = ArithmeticFunction.vonMangoldt n / sqrt n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonWidth.exists_background": {
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonWidth",
