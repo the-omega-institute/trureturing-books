@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "7519c0f7c5d22ac37f9f7d3b0530efe05527ac99",
-  "pinned_at": "2026-12-05T03:56:24Z",
+  "pinned_at": "2026-12-05T04:29:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2076,6 +2076,19 @@
       "statement_id": "sha256:e92221b2a63349bb150735a2ac2b05870f0eec0cb7ffca495c0cce0749f325e6",
       "line": 199,
       "signature": "theorem confluent_fixed_tail (B : Finset ℝ) {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, a < b ∧ b ≤ 1) (hOdd : Odd ((insert a B).card + 1)) : let D (u t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing.finite_gap_series_critical_pairing": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCriticalPairing.finite_gap_series_critical_pairing",
+      "kind": "theorem",
+      "statement_id": "sha256:3bdb367c7db263751a74e8b8c20d45b530c8ba2199d1708d3ab0f6897cf23c21",
+      "line": 659,
+      "signature": "theorem finite_gap_series_critical_pairing (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) {b v : ℝ} (hb : 0 < b) (hcrit : b * v = 1) (d g : ℕ) {depthTail gapTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hgap : (List.ofFn fun i => (p i) ^ 2).Perm (List.replicate (g + 1) v ++ gapTail)) (hdt : ∀ r ∈ depthTail, 0 ≤ r ∧ r < b) (hgt : ∀ r ∈ gapTail, 0 ≤ r ∧ r < v) : let A",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -18665,6 +18678,19 @@
       "statement_id": "sha256:221822377db94bce86876f26fa7aeb13dd1d6d9e0ea2e71a0b22192b966d229e",
       "line": 85,
       "signature": "theorem exists_fixed_ne_zero_of_pairwise_inner_nonneg {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (S : Set E) (hS : S.Nonempty) (hunit : ∀ s ∈ S, ‖s‖ = 1) (hpos : ∀ s ∈ S, ∀ t ∈ S, 0 ≤ ⟪s, t⟫_ℝ) : ∃ m : E, m ≠ 0 ∧ m ∈ closure (convexHull ℝ S) ∧ (∀ x ∈ closure (convexHull ℝ S), ‖m‖ ≤ ‖x‖) ∧ (∀ x ∈ closure (convexHull ℝ S), ‖m‖ ^ 2 ≤ ⟪x, m⟫_ℝ) ∧ (∀ U : E ≃ₗᵢ[ℝ] E, U '' S ⊆ S → U m = m)"
+    },
+    "D5/S3/Quantum/AURICOmega/OctarconQuadrature.sharp_single_mode_degree": {
+      "module": "D5/S3/Quantum/AURICOmega/OctarconQuadrature",
+      "name": "D5.S3.Quantum.AURICOmega.OctarconQuadrature.sharp_single_mode_degree",
+      "kind": "theorem",
+      "statement_id": "sha256:19789b942863f2ee51e2340f64918ff9d8b7269109567b17eb87f95cd855d071",
+      "line": 233,
+      "signature": "theorem sharp_single_mode_degree : (∃ x : Fin 64 → ℚ, (∀ j ≤ 7, (∑ i, x i ^ j) = 64 * target j) ∧ ∀ i, x i ^ 2 ≤ 7) ∧ ¬ (∃ x : Fin 64 → ℚ, ∀ j ≤ 8, (∑ i, x i ^ j) = 64 * target j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.bezout_identity": {
       "module": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon",

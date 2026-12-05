@@ -155,6 +155,22 @@ The following exact counts make the three windows visible before taking limits. 
 | 514 | 164,096 | 311,172 | $41024/77793$ |
 | 516 | 116,080 | 278,644 | $29020/69661$ |
 
+::: {.corollary #cor-ch39-klein64-closed-output title="Rank-two sampling on the closed output ellipse" status="written-proof" proof="pf-ch39-klein64-closed-output" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1540, closed output ellipse" request="https://github.com/the-omega-institute/trureturing-requests/issues/1540"}
+Fix a positive integer depth $n$ and a rational retention factor $0<r\le1$. Write the cumulative retention as $r^n=p/q$ with positive integers $p,q$. In the output ellipse $(qX/p)^2+Z^2\le1$, count each rational point of least common denominator exactly $D$ once. Let $F_D$ and $\bar F_D$ be the fractions of points with minimum preparation rank two in the open and closed ellipses, respectively. When $pD\ge2q$,
+$$
+0\le F_D-\bar F_D\le\frac{384q^2}{p^2D}.
+$$
+Hence every subsequential limit for the open ellipse as $D$ tends to infinity also holds for the closed ellipse. At cumulative retention $1/2$, the limits for odd denominators, denominators congruent to two modulo four, and multiples of four are $1/12$, $19/36$, and $5/12$, respectively. The full sequence has no limit.
+:::
+
+::: {.proof #pf-ch39-klein64-closed-output}
+Write $(X,Z)=(a/D,b/D)$. On the boundary, $(qa)^2+(pb)^2=(pD)^2$. The input has zero radial deficit, so three zero rational coordinates complete it and its minimum preparation rank is one. Since $|a|\le D$ and at most two values of $b$ correspond to each $a$, the boundary count at exact denominator $D$ satisfies $E\le2(2D+1)$.
+
+Set $N=\lfloor pD/(2q)\rfloor$. The square $1\le a,b\le N$ lies inside the open ellipse because each normalized coordinate has absolute value at most $1/2$. At most $N^2\sum_{d=2}^\infty d^{-2}\le3N^2/4$ of these pairs share a common factor, using $1/4+\int_2^\infty x^{-2}\,dx=3/4$. Each coprime pair gives exact denominator $D$, and $N\ge pD/(4q)$, so the interior count satisfies $A\ge N^2/4\ge(pD)^2/(64q^2)$. If $B$ interior points require rank two, the difference in fractions is $B/A-B/(A+E)\le E/A$. Substituting $E\le6D$ gives the bound. [Written proof](https://github.com/the-omega-institute/trureturing-requests/issues/1540#issuecomment-7431262296)
+:::
+
+At $p/q=1/2$ and $D=10$, 52 of the 108 interior points require rank two. The boundary adds four rank-one points with numerators $(\pm3,\pm8)$, with independent signs. The rank-two fraction falls from $52/108$ to $52/112$.
+
 ### Dyadic output grids as a sampling comparison
 
 ::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="Rank-two fraction on the exact dyadic output grid" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}
