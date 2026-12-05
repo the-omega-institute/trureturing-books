@@ -320,6 +320,16 @@ Bredon 与 Wood（1969，`文献结果`）给出了 $\mathbb{RP}^3\cong L(2,1)$ 
 
 沿锥点绕行会改变八个有理地址坐标上的算子。考虑仅在四个顶点分歧的连通覆盖。在填回锥点的覆盖曲面上，保留所有锥点小回路都逐点固定的最大算子纤维。沿曲面上其他闭路输运，纤维中的算子仍可能发生变化。
 
+将地址写成 $(i,c)$，其中 $i$ 选择两个四面体之一，$c$ 是 $V=(\mathbb Z/2)^2$ 中的一个顶点标签。同时重标两份四面体的顶点，对矩阵作共轭就会一起置换行标和列标。
+
+::: {.theorem #thm-klein64-conjugate-translations title="与共轭子午圈可交换的条件" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.all_cones_iff"}
+有理地址矩阵与第一坐标平移子群的每一种重标共轭都可交换，当且仅当它与 $V$ 的每个平移都可交换。
+:::
+
+::: {.theorem #thm-klein64-commutant-coordinates title="三种地址交换代数的坐标" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.flat_coordinates"}
+分别对第一坐标平移、所有平移和所有顶点置换取交换代数，可通过读取代表矩阵元得到有理线性坐标。对每一对有序四面体 $i,j$，三者的顶点代表对依次为 $((0,s),(d,t))$，其中 $s,d,t\in\mathbb Z/2$；$(0,v)$，其中 $v\in V$；以及 $((0,0),(0,0))$ 或 $((0,0),(0,1))$。每种取值映射都是线性同构，分别给出 $32$、$16$、$8$ 个坐标。
+:::
+
 ::: {.theorem #thm-klein64-flat-curvature title="平坦地址纤维及其每层曲率代价" status="written-proof" proof="pf-klein64-flat-curvature" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Flat address fibers and curvature" request="https://github.com/the-omega-institute/trureturing-requests/issues/1550"}
 所有可能的纤维代数如下，矩阵系数域取 $\mathbb Q$。每行都有一个覆盖，同时达到该行的最小次数和最小的每层负角亏总量。
 

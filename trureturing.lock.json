@@ -16495,6 +16495,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.all_cones_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCommutants.all_cones_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:846b8c5c2764aaae3f3c358b45e88b196f7fc044ec2911a514bff09c6f8d53ef",
+      "line": 120,
+      "signature": "theorem all_cones_iff (A : Operator) : (∀ p : Equiv.Perm Corner, A ∈ fixedAlgebra (markedCone p)) ↔ A ∈ fixedAlgebra normalMove",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.flat_coordinates": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCommutants.flat_coordinates",
+      "kind": "theorem",
+      "statement_id": "sha256:846b8c5c2764aaae3f3c358b45e88b196f7fc044ec2911a514bff09c6f8d53ef",
+      "line": 135,
+      "signature": "theorem flat_coordinates : (∃ e : fixedAlgebra coneMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × (Fin 2 × Fin 2 × Fin 2)) → ℚ), ∀ A i j s t d, e A (i,j,s,t,d) = A.val (i,(0,s)) (j,(d,t))) ∧ (∃ e : fixedAlgebra normalMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Corner) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,0) (j,d)) ∧ (∃ e : fixedAlgebra (id : Equiv.Perm Corner → _) ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Bool) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,(0,0)) (j,if d then (0,0) else (0,1)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight.joint_readout_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight",
       "name": "D5.S3.Geometry.UnitQuaternions.HopfBilinearEight.joint_readout_law",

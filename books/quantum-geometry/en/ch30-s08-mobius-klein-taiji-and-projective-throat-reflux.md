@@ -320,6 +320,16 @@ Bredon and Wood (1969, `Literature`) give embedding criteria for $\mathbb{RP}^3\
 
 Transport around a cone can change an operator on the eight rational address coordinates. Consider connected covers branched only over the four vertices. On the completed cover, keep the largest operator fiber on which every peripheral loop acts trivially. Handle loops may still permute that fiber.
 
+Write an address as $(i,c)$, where $i$ selects one of two tetrahedra and $c$ is a corner in $V=(\mathbb Z/2)^2$. Relabel the corners simultaneously in both copies. Conjugating a matrix permutes its row and column labels together.
+
+::: {.theorem #thm-klein64-conjugate-translations title="Commuting with conjugate meridians" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.all_cones_iff"}
+A rational address matrix commutes with every relabelled copy of the first-coordinate translation subgroup if and only if it commutes with every translation of $V$.
+:::
+
+::: {.theorem #thm-klein64-commutant-coordinates title="Coordinates for three address commutants" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.flat_coordinates"}
+The commutants of the first-coordinate translations, all translations and all corner permutations have rational linear coordinates obtained by evaluating representative entries. For each ordered pair of tetrahedra $i,j$, the corner pairs are respectively $((0,s),(d,t))$ with $s,d,t\in\mathbb Z/2$, $(0,v)$ with $v\in V$, and $((0,0),(0,0))$ or $((0,0),(0,1))$. Evaluation is a linear isomorphism in each case, giving $32$, $16$ and $8$ coordinates.
+:::
+
 ::: {.theorem #thm-klein64-flat-curvature title="Flat address fibers and the curvature cost per sheet" status="written-proof" proof="pf-klein64-flat-curvature" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Flat address fibers and curvature" request="https://github.com/the-omega-institute/trureturing-requests/issues/1550"}
 The following are all possible fiber algebras, with matrices taken over $\mathbb Q$. In each row a single cover attains both the minimum degree and the minimum total magnitude of the negative cone defects per sheet.
 
