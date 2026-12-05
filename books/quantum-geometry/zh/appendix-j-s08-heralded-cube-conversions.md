@@ -2,6 +2,8 @@
 
 装置收到同一纯量子比特的 $n$ 份副本，只知道其 Bloch 向量指向立方体的某个顶点。装置可以报告失败；一旦报告成功，就必须输出该顶点的 $m$ 份精确对跖态。在最不利的顶点上，成功率最多能有多大？八份输入、十份输出时答案是 $4/5$。同一个平面计算适用于所有正整数 $n,m$。八个顶点的非正交图及六份可逆编码见[第 39.11 节](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code)。
 
+若只指定输出份数 $m=6a+r\ge1$（$0\le r<6$），精确对跖转换的最小输入份数为 $6a+b_r$，其中 $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$。[全部确定性副本转换](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132)
+
 ::: {.theorem #thm-klein64-heralded-copy-frontier title="立方体对跖转换的最优成功率" status="written-proof" proof="pf-klein64-heralded-copy-frontier" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7429598049" request="https://github.com/the-omega-institute/trureturing-requests/issues/1534"}
 令 $a=\sqrt{2/3}$、$b=1/\sqrt3$、$g=(a^n,b^n)$、$s=n+m$。凸集 $C_k$ 以十二为周期。若 $k\equiv3\pmod6$，取以原点为圆心、半径 $1/\sqrt3$ 的闭圆盘。其余情形令 $c=\cos(k\pi/2)$，对 $\beta=c\pm\sqrt{c^2+3}$ 的两个值，取下列各点的凸包：
 $$
@@ -57,6 +59,8 @@ $$
 :::
 
 ## 从 64 个地址无误读出八类 {#sec-klein64-eight-orbit-readout}
+
+每个顶点有十二份副本时，八个线性无关的地址之间仍有非零内积。允许测量回答「无法判定」时，无误识别单个顶点的最优最坏成功率是 $20/27$，无误识别两个独立制备的地址所成的有序对则是 $400/729$。[对偶向量及 Gram 谱](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429121873) 若只知道两寄存器的标签可同时置换，八类地址读出的最优成功率约为 $0.7219163$。
 
 分别制备[第 39.11 节](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code)的两个十二份码字。每个顶点带有一个四面体符号和一个四元集合中的标签。两寄存器共用一套标签；若标签可以同时作任意置换，能区分的只有两个符号和标签是否相同，共八类。测量可以回答「无法判定」，一旦作答就须在每个输入上判对整个类别。
 
