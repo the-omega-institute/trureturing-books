@@ -118,3 +118,47 @@ Construct $B$ from a candidate triple of inner products. Its characteristic poly
 
 Finally, in any rational seven-slot solution keep the dyadic central slot and one slot from each of two different planar residue classes as the last three columns. They are independent. Their three inner products are nonzero at seven. At two the inner products with the central column are even, and the third has valuation $-1$. Thus $C\ne0$ and the three magnitudes cannot coincide. Strict arithmetic-geometric mean gives $S^3>27C^2$, so $T$ is positive definite with simple spectrum. Finiteness holds for each fixed choice of four columns. Existence over all such choices remains open. [Dyadic independence](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7427678370) · [Nonvanishing at seven](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428052020) · [Slice proof](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428177265)
 :::
+
+## Four roots at the vertices of a tetrahedron
+
+Take the inner products of $(x,y,z)$ with the four cube corners $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$, in that order, and call the results $r_1,r_2,r_3,r_4$. The corners form a regular tetrahedron. Permuting its vertices gives the same four-point action that appears among the eight slots. The roots retain the signs of the correlations. For example, $x=(r_1+r_2)/2$. [The four-point action on the slots](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-octant-holonomy)
+
+::: {.proposition #prop-seven-slot-quartic-cover title="The quartic splitting cover and its full real automorphism group" status="written-proof" proof="pf-seven-slot-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428904496" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+Suppose $S>0,\ C\ne0,\ S^3>27C^2$. Put $L=x^2y^2+y^2z^2+z^2x^2$. The correlation curve over the $L$-line is the degree-$24$ splitting cover of the quartic
+$$s^4-2Ss^2-8Cs+S^2-4L.$$
+Its group $S_4$ acts by permuting the vertices. These $24$ transformations are also all the real algebraic automorphisms of the smooth projective curve.
+:::
+
+::: {.proof #pf-seven-slot-quartic-cover}
+Expanding $\prod_i(s-r_i)$ gives the quartic. Conversely, taking half the sum of $r_1$ with each of the other roots recovers $x,y,z$. The function field is the splitting field, and coordinate permutations and even sign changes already give $24$ permutations of the roots. The three finite critical points are the distinct roots of $s^3-Ss-2C$. Two equal critical values would give a quartic with two double roots. The vanishing cubic coefficient would then force it to be $(s^2-a^2)^2$, contrary to $C\ne0$. The three finite branch values each exchange two roots. Infinity gives a four-cycle.
+
+By adjunction the given embedding is canonical. Its unique quadric is the zero locus of $Q=x^2+y^2+z^2-Sw^2$. The finite group of real automorphisms preserves this Lorentz form projectively and hence acts on the hyperboloid $Q=-1,\ w>0$. Sum any orbit and normalize the resulting future timelike vector to obtain a common fixed point. The even sign changes fix only the $w$-axis there, so each automorphism has a representative $(v,w)\mapsto(Av,w)$ with $A\in O(3)$. Write $p(v)=v_1v_2v_3$. The complete intersection ideal gives
+$$p(Av)-Cw^3=\lambda\bigl(p(v)-Cw^3\bigr)+(b\cdot v+d w)Q.$$
+Comparison of the $w^2v_i,\ wv_i^2,\ w^3$ coefficients gives $b=d=0$ and $\lambda=1$. Thus $A$ preserves the union of the three coordinate planes and is a signed permutation matrix with sign product one. [Proof of the quartic cover](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428904496)
+:::
+
+The four roots record inner products. Recovering the columns also requires signs on the three eigendirections of the remaining operator $T$. Fixing the determinant of the three columns allows any two of those signs to change together.
+
+::: {.proposition #prop-seven-slot-oriented-quartic-cover title="The degree-96 cover of oriented completions" status="written-proof" proof="pf-seven-slot-oriented-quartic-cover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428923752" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+Let $T$ be invertible and self-adjoint with simple spectrum, and let $C\ne0$. Over an algebraically closed field of characteristic zero, the curve $Y$ of three-column completions with a fixed determinant has genus thirteen. Its map to the correlation curve is an unramified cover of degree four. Its map to the $L$-line has degree $96$ and geometric deck group $V_4\times S_4$.
+:::
+
+::: {.proof #pf-seven-slot-oriented-quartic-cover}
+Let $a,b,c$ be the roots of $f(s)=s^3-Ss-2C$. Over the $x$-line the correlation curve adjoins $y\pm z$, the square roots of $g_\pm=S-x^2\pm2C/x$. Use eigencoordinates for $T$ and write $B$ for the Gram matrix minus the identity, with $B_{23}=x$. The adjugate formula gives $(a^2-x^2)/f'(a)$ as the first diagonal entry of the spectral projection for $a$. Choosing its square root recovers a unit eigenvector from the first column of that projection. Repeat for $b$. The orientation determines the third eigenvector. Thus an oriented completion also adjoins the square roots of $a^2-x^2$ and $b^2-x^2$.
+
+The four square classes have odd valuations on $\{0,a,b,c\},\{0,-a,-b,-c\}$ in either order, then on $\{\pm a\},\{\pm b\}$. These four support vectors are independent. The resulting degree-sixteen cover has seven branch points of inertia order two. Riemann–Hurwitz gives $2g(Y)-2=16(-2+7/2)=24$. Each of the seven points already ramifies on the correlation curve, so the relative fourfold cover is unramified. Left multiplication by orientation-preserving isometries commuting with $T$ gives the group $V_4$ of even sign changes on the eigendirections. Right multiplication by orientation-preserving signed permutation matrices gives $S_4$, acting faithfully on the four roots. These actions commute and intersect trivially. Their product has order $4\cdot24$, the degree of the cover. [Proof for oriented completions](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428923752)
+:::
+
+Multiplying $x,y,z$ by $S/C$ makes the right side of both curve equations equal to $t=S^3/C^2$. This one-parameter model also determines how far one must extend its function field to obtain a generic point with affine coordinates.
+
+::: {.proposition #prop-seven-slot-generic-quartic-degree title="Least degree of a generic affine point" status="written-proof" proof="pf-seven-slot-generic-quartic-degree" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7428809250" request="https://github.com/the-omega-institute/trureturing-requests/issues/1528"}
+Let $t$ be an indeterminate over $\mathbf Q$. The smooth projective model of $x^2+y^2+z^2=xyz=t$ has index two over $\mathbf Q(t)$. The least extension degree over which it has an affine point is four.
+:::
+
+::: {.proof #pf-seven-slot-generic-quartic-degree}
+Choose an ordering in which $t<0$. Every odd-degree extension embeds into a real closure for this ordering. The affine equations have no solution there, and the points at infinity require $\sqrt{-1}$. A quadratic constant extension supplies a point at infinity, so the greatest common divisor of the closed point degrees is two.
+
+Write $k=\mathbf Q(t)$. The elliptic factor $E_1:Y^2=X^3+tX^2-4t^2$ has $E_1(k)=0$. Its invariants $c_4=16t^2,\ \Delta=256t^4(t-27)$ give minimal fibers of types $\mathrm{IV},\mathrm I_1,\mathrm I_1^*$ at $0,27,\infty$. The rational elliptic surface has geometric Picard number ten, so the Shioda–Tate formula gives rank $10-2-2-5=1$ over $\overline{\mathbf Q}(t)$. Torsion injects into the component groups of both additive fibers, of relatively prime orders three and four. Complex conjugation negates the nonzero section $(0,2it)$, so the torsion-free rank-one group has no nonzero invariant. [Fibers and ranks of elliptic surfaces](https://arxiv.org/abs/0907.0298)
+
+In a quadratic extension, each of the three cyclic elliptic images of an affine point must sum with its conjugate to zero. Their horizontal coordinates $-2t/x,-2t/y,-2t/z$ all belong to $k$, which would give an affine point over $k$. For a degree-four example, set $z=1$. Then $(x+y)^2=3t-1$ and $(x-y)^2=-t-1$. These square classes have distinct simple zeros, so their square roots generate a biquadratic extension of degree four. [Function-field proof](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7428809250)
+:::
