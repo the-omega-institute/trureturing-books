@@ -82,7 +82,7 @@ class FilemapTests(unittest.TestCase):
                     self.assertEqual(commands[-1][:2], ["node", "tools/node/viz-test.mjs"])
                 self.assertEqual(tests.call_args_list, [call(units), call(browsers, required=True)])
 
-    def test_browser_matrix_ownership_requires_the_managed_workflow_and_exact_pr_tree(self):
+    def test_pr_check_owns_tests_only_for_the_matching_required_linux_pr_check(self):
         repo, base, head, merge = "owner/books", "a" * 40, "b" * 40, "c" * 40
         workflow = ".github/workflows/ci.yml"
         with tempfile.TemporaryDirectory() as directory:
@@ -96,21 +96,73 @@ class FilemapTests(unittest.TestCase):
             policy.write_text('{"required_checks":["Check"]}')
             event = root / "event"
             event.write_text(json.dumps({"pull_request": {"merge_commit_sha": merge, "base": {"repo": {"full_name": repo}},
-                                                         "head": {"sha": head}}}))
+                                                         "head": {"sha": head, "repo": {"full_name": "fork/books"}}}}))
             env = {"CHRONO_CHECK_SOURCE": "ci", "GITHUB_EVENT_NAME": "pull_request", "GITHUB_REPOSITORY": repo,
                    "GITHUB_EVENT_PATH": str(event), "CHRONO_WORKFLOW_REVISION": merge}
             parents = f"{merge} {base} {head}".encode()
-            for outputs, expected in (([parents, b"", b""], merge), ([b"wrong tree"], None),
-                                      ([parents, b"changed workflow"], None), ([parents, b"", b"dirty"], None)):
-                with patch.dict(os.environ, env), patch.object(check.plan, "git", side_effect=outputs):
-                    self.assertEqual(testing.pr_browser_matrix(root, base, repo), expected)
-            with patch.dict(os.environ, env), patch.object(check.plan, "git") as git:
-                (root / workflow).write_text("custom workflow")
-                self.assertIsNone(testing.pr_browser_matrix(root, base, repo))
-                (root / workflow).write_text("managed workflow")
-                policy.write_text('{"required_checks":[]}')
-                self.assertIsNone(testing.pr_browser_matrix(root, base, repo))
-                git.assert_not_called()
+
+            def check_owner(delegated, git_outputs=(), platform="linux", **changes):
+                with (patch.dict(os.environ, {**env, **changes}, clear=True), patch.object(testing.sys, "platform", platform),
+                      patch.object(check.plan, "git", side_effect=git_outputs) as git, patch("builtins.print") as output):
+                    self.assertEqual(testing.pr_check_owns_tests(root, base, repo), delegated)
+                    if delegated:
+                        self.assertEqual(git.call_args_list, [
+                            call(root, "rev-list", "--parents", "-n", "1", "HEAD"),
+                            call(root, "diff", "--name-only", base, merge, "--", workflow, ".chrono-harness/pr-policy.json"),
+                            call(root, "status", "--porcelain", "-z", "--untracked-files=normal"),
+                        ])
+                        self.assertIn(f"{base}..{merge}", output.call_args.args[0])
+                        self.assertIn("Check", output.call_args.args[0])
+                    else:
+                        output.assert_not_called()
+
+            check_owner(True, [parents, b"", b""])
+            check_owner(False, platform="darwin")
+            check_owner(False, [b"wrong parents"])
+            check_owner(False, [parents], CHRONO_WORKFLOW_REVISION=head)
+            check_owner(False, [f"{merge} {base} {base}".encode()])
+            check_owner(False, [f"{merge} {head} {head}".encode()])
+            check_owner(False, GITHUB_REPOSITORY="other/books")
+            check_owner(False, [parents, b"changed workflow or policy"])
+            check_owner(False, [parents, b"", b"dirty"])
+            check_owner(False, GITHUB_EVENT_NAME="push")
+            check_owner(False, GITHUB_EVENT_NAME="workflow_dispatch")
+            check_owner(False, CHRONO_CHECK_SOURCE="local")
+            check_owner(False, GITHUB_EVENT_PATH="")
+            (root / workflow).write_text("custom workflow")
+            check_owner(False)
+            (root / workflow).write_text("managed workflow")
+            policy.write_text('{"required_checks":[]}')
+            check_owner(False)
+            policy.write_text('{"required_checks":"Check"}')
+            check_owner(False)
+
+    def test_native_test_entry_runs_explicit_requests_and_defers_ordinary_pr_tests(self):
+        selected = dict(unit_tests=["unit"], browser_tests=["browser"], suites=["scene"], layer_manifests=["layer"])
+        for request in ("auto", "list", "full", "slow"):
+            args = SimpleNamespace(base="base", list=request == "list", full=request == "full", slow=request == "slow")
+            with (self.subTest(request=request), patch.dict(os.environ, clear=True),
+                  patch.object(testing, "working_changes", return_value=(SimpleNamespace(sha="base"), None, [])),
+                  patch.object(testing.template, "_origin_repo", return_value="owner/books"),
+                  patch.object(check.plan, "impact", return_value=selected) as select,
+                  patch.object(testing, "pr_check_owns_tests", return_value=True) as owns,
+                  patch.object(testing, "check_layer_manifests") as layers,
+                  patch.object(testing, "run_tests") as tests, patch.object(testing.subprocess, "run") as run):
+                self.assertEqual(testing.local(args), 0)
+                if request == "auto":
+                    owns.assert_called_once()
+                    select.assert_not_called()
+                else:
+                    owns.assert_not_called()
+                    select.assert_called_once()
+                if request in ("slow", "full"):
+                    layers.assert_called_once()
+                    self.assertEqual(tests.call_args_list, [call(["unit"]), call(["browser"], required=True)])
+                    self.assertEqual("--slow" in run.call_args.args[0], args.slow)
+                else:
+                    layers.assert_not_called()
+                    tests.assert_not_called()
+                    run.assert_not_called()
 
     def test_manual_harness_recovery_requires_the_open_pull_request_merge_tree(self):
         workflow = (check.ROOT / ".github/workflows/check.yml").read_text()
