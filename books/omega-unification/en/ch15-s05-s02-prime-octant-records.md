@@ -300,6 +300,47 @@ On $|t|\le1/2$, $F_m(t)\le\min(m,1/(4mt^2))$. Splitting $\int_{-1/2}^{1/2}|t|F_m
 
 Take $(a_1,a_2,a_3)=(\gamma_1,\gamma_4,\gamma_5)$. The integer centers for $10^9$ times these ordinates are $(h_1,h_2,h_3)=(14134725142,30424876126,32935061588)$, with each error at most three. Enumerate $i=1,3,\ldots,999$ and $j=-999,-997,\ldots,999$. For each pair take an integer $0\le r\le999$ nearest to $(999h_3-h_1i-h_2j)/(2h_3)$ and put $k=2r-999$. Either minimizer gives the same absolute value in a tie. The minimum of the resulting $500000$ integers $|h_1i+h_2j+h_3k|$ is $30560$, attained at $(743,615,-887)$. Simultaneous sign reversal covers negative $i$. The scaled error for the true linear form is at most $3(999+999+999)=8991$, excluding every all-odd relation in this box. With $m=500$, the limiting odd-parity probability is within $3/A_{500}=1500/166667<0.009$ of $1/2$. [Zero table ordering and error convention](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-zero-prefix)
 
+### What are the sharp bounds on the three-sign bias? {#ou-prime-three-phase-sharp-bounds}
+
+For any three distinct positive frequencies, the product mean satisfies $-2/5\le C\le2/3$. Equality at the lower and upper ends occurs precisely at permutations and common positive rescalings of $(1,2,5)$ and $(1,2,3)$, respectively. The weighted prime limit therefore gives odd-parity probability in the sharp interval $[1/6,7/10]$. The proof below uses integer enumeration for the lower bound.
+
+At relation rank zero, $C=0$. At rank one, $C\le1/2$. A negative value in the rank-one formula requires some odd coefficient of magnitude at least three, so $C\ge-1/6$. For rank two, scale the frequencies to integers of common gcd one. An odd sum gives $C=0$ by the half-turn argument above. Otherwise write the odd frequencies as $a,b$ and the even frequency as $c$.
+
+Write $Y(\theta)=s(a\theta)s(b\theta)s(c\theta)$, $Z(\theta)=Y(\theta+\pi/2)$ and $(A,B)=(a,b)/\gcd(a,b)$. The quarter-turn identity gives, away from cosine and sine zeros,
+
+$$
+YZ=(-1)^{(a+b+c)/2+1}\operatorname{sgn}\sin(2a\theta)\operatorname{sgn}\sin(2b\theta).
+$$
+
+The sine-sign coefficients $4/(\pi j)$ at positive odd $j$ pair at indices $(Br,Ar)$ for odd $r$. By the $L^2$ inner product their mean product is $1/(AB)$. Since $A,B$ are distinct positive odd integers, $AB\ge3$ and $2|C|\le\mathbb E|Y+Z|=1+\mathbb E(YZ)\le4/3$.
+
+For the lower bound let $K=F_{11}^2/(81/11)$ be the squared Fejér kernel defined below and let $q=s*K$ in circle coordinates. Its Fourier factors are $\kappa_j=(11/81)\sum_k f_k f_{j-k}$, where $f_k=(1-|k|/11)_+$. They are nonnegative and decrease weakly with $|j|$. Indeed $f$ is the average of indicators of centered integer intervals of radii $0,\ldots,10$, and each convolution of two such indicators decreases weakly away from zero. The only frequencies of $q$ are odd and have magnitude at most $19$.
+
+Write $P$ for the mean of the product of the three smoothed signs. Each coordinate is uniform and translation by $v\in[-1/2,1/2]$ changes $s$ in $L^1$ by $4|v|$, so $|C-P|\le12\int |v|K(v)\,dv$. The Fourier coefficients of $|v|$ on this interval are $1/4$ at zero and $-1/(\pi^2j^2)$ at odd $j$, by integration on the half intervals. The other coefficients vanish. The explicit convolution gives
+
+$$
+\sum_{j=1,3,\ldots,19}\frac{\kappa_j}{j^2}=\frac{144588189581564}{127013381229735}>\frac{91}{80}.
+$$
+
+Using $\pi<22/7$ gives $|C-P|<1143/4840<6/25$. If the all-odd relations with entries of magnitude at most $19$ span at most one dimension, their Fourier sum is zero or comes from a primitive line with generator $u$. On the line the rank-one series above has the extra factor $\prod_j\kappa_{r|u_j|}$ at odd multiple $r$. Its alternating sum has nonnegative decreasing magnitudes and lies between zero and its first term. A negative prefactor requires some $|u_j|\ge3$. With $\kappa_1=80/81$, $\kappa_3=268/297$ and $\pi>31/10$, this gives $P\ge-16\kappa_1^2\kappa_3/(3\pi^3)>-4/25$. Therefore $C>-2/5$ in this case.
+
+For $C=2/3$, equality in the quarter-turn bound requires $\{a,b\}=\{g,3g\}$ with $g=\gcd(a,b)$ and the positive sign in the quarter-turn identity. Because $\sin x\sin 3x=\sin^2x(3-4\sin^2x)$, the agreement intervals of $Y$ and $Z$ have radius $\pi/(6g)$ about $k\pi/(2g)$, up to finitely many points. Equality forces $Y=+1$ on them because its value near zero is positive. The first even-wave zero gives $c\le3g$. The odd pair has sign $(-1)^k$ on the $k$th interval away from coincident zeros. Each gap must contain a zero of the even factor, and its length $\pi/(6g)$ is shorter than the spacing $\pi/c$, so there is exactly one root per gap, counting boundary roots in the gaps. Thus $2c=4g$ and the primitive triple is $(1,2,3)$.
+
+In the lower case the cross product of the two bounded relations is a nonzero integer multiple of the primitive frequency triple. Every component of the product is even, so the multiplier is even because some frequency is odd. Each component has magnitude at most $2\cdot19^2$. Consequently the largest primitive frequency is at most $361$.
+
+For that finite range, evenness and period $\pi$ reduce the mean of each even-sum triple $n$ to the interval $[0,\pi/2]$. Write $L=\operatorname{lcm}(n_1,n_2,n_3)$ and use integer units $\pi/(2L)$. Starting with sign $+1$, flip at each integer cut $jL/n_i$ for positive odd $j<n_i$. Repeated cuts give zero-length intervals. Reproduction consists of the following comparisons.
+
+~~~text
+for 1 <= a < b < c <= 361 with gcd(a,b,c)=1 and a+b+c even:
+    L = lcm(a,b,c)
+    cuts = sort([j*L/n for n in (a,b,c) for odd 1 <= j < n])
+    ends = [0] + cuts + [L]
+    M = sum((-1)^i * (ends[i+1]-ends[i]) for 0 <= i <= len(cuts))
+    check 5*M >= -2*L and 3*M <= 2*L
+~~~
+
+All $2\,791\,899$ triples pass. The equalities occur only at $(1,2,5)$ and $(1,2,3)$, and $3\,703\,156$ other primitive triples in the range have odd sum and zero mean. In the normalized quarter period, cuts $(1/5,1/2,3/5)$ and $(1/3,1/2)$ give the endpoint values directly.
+
 ## Can the recorded words distinguish the two sheets of the spin lift? {#ou-two-turn-prime-spin}
 
 Observe two consecutive turns of the logarithmic clock. Write the phase as $j+u$ with $j\in\{0,1\}$ and $0<u\le1$. Fix the initial sign reference as in §30.8. In the circle subgroup the continuous lift is $q(j+u)=(-1)^j(\cos\pi u+i\sin\pi u)$. The two lifts at the same $u$ have opposite signs. Their conjugation actions agree on every spatial ray. Applying the same sequence of subsequent rotor steps therefore gives identical octant words, however long the record. Here a turn of the clock traces one full spatial rotation from a specified initial lift. [History lift in §30.8](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)
