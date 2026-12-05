@@ -581,7 +581,7 @@ $$
 \right|\le\frac{C(1+i)}k
 $$
 
-对所有 $k\ge1$、$0\le i\le k$、$r\in[0,1]$ 和 $s\ge0$ 成立。这里 $L\mathbin{+\!\!+}B_k$ 是拼接列表。余项取 $k-i$ 阶，四个变化率仍以 $k$ 为截断阶。
+对满足 $k\ge1$、$0\le i\le k$ 的所有自然数 $k,i$，以及所有 $r\in[0,1]$ 和 $s\ge0$，该界都成立。这里 $L\mathbin{+\!\!+}B_k$ 是拼接列表。余项取 $k-i$ 阶，四个变化率仍以 $k$ 为截断阶。
 
 递推给出相邻阶差的上界，量级为 $k^2/[(1+\lambda)(1+s)]$。三率项保留几何率 $r$，四率项乘上量级为 $1/k$ 的偏移 $|e^{\alpha/k}-1|$。把相邻阶差累加即得到误差中与 $i$ 成正比的一项。每添加一个固定尾率 $t$，递推系数为 $t$，比较值乘上 $1/(1-t)$。零阶倒数乘积提供初值，归纳保留关于阶数平移的仿射误差界。这一估计允许重复尾率、空列表和 $i=k$，控制深度积分前的间距因子。 [带固定尾部的一致估计](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error)
 

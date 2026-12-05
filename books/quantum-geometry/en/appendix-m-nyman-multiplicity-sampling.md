@@ -583,7 +583,7 @@ $$
 \right|\le\frac{C(1+i)}k
 $$
 
-for all $k\ge1$, $0\le i\le k$, $r\in[0,1]$ and $s\ge0$. Here $L\mathbin{+\!\!+}B_k$ is the concatenated list. The order falls from $k$ to $k-i$ while the rates retain the original cutoff.
+for all natural numbers $k,i$ with $k\ge1$ and $0\le i\le k$, and all $r\in[0,1]$ and $s\ge0$. Here $L\mathbin{+\!\!+}B_k$ is the concatenated list. The order falls from $k$ to $k-i$ while the rates retain the original cutoff.
 
 The recurrence gives a single-order increment bounded by a constant times $k^2/[(1+\lambda)(1+s)]$. The three-rate term retains $r$, and the four-rate term gains a factor of order $1/k$ from $|e^{\alpha/k}-1|$. Summing the increments supplies the $i$ contribution. Each fixed tail rate $t$ introduces the recurrence multiplier $t$ and changes the comparison value by $1/(1-t)$. The order-zero reciprocal product starts the induction, which retains the error affine in the shift. The estimate covers repeated tail rates, the empty list and $i=k$. It is a bound on the gap factor before the depth integral. [Uniform estimate with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error)
 
