@@ -102,10 +102,13 @@ class FilemapTests(unittest.TestCase):
                    "GITHUB_EVENT_PATH": str(event), "CHRONO_WORKFLOW_REVISION": merge}
             parents = f"{merge} {base} {head}".encode()
 
-            def check_owner(delegated, git_outputs=(), platform="linux", **changes):
+            def check_owner(delegated, git_outputs=(), platform="linux", ancestor=False, **changes):
                 with (patch.dict(os.environ, {**env, **changes}, clear=True), patch.object(testing.sys, "platform", platform),
+                      patch.object(check.plan, "ancestor", return_value=ancestor) as ancestry,
                       patch.object(check.plan, "git", side_effect=git_outputs) as git, patch("builtins.print") as output):
                     self.assertEqual(testing.pr_check_owns_tests(root, base, repo), delegated)
+                    if ancestor:
+                        ancestry.assert_called_once_with(root, "e" * 40, base)
                     if delegated:
                         self.assertEqual(git.call_args_list, [
                             call(root, "rev-list", "--parents", "-n", "1", "HEAD"),
@@ -118,12 +121,16 @@ class FilemapTests(unittest.TestCase):
                         output.assert_not_called()
 
             check_owner(True, [parents, b"", b""])
-            event.write_text(json.dumps({"pull_request": {**pr, "merge_commit_sha": None}}))
-            check_owner(True, [parents, b"", b""])
-            event.write_text(json.dumps({"pull_request": {**pr, "merge_commit_sha": head}}))
+            for reported_merge in (None, "d" * 40):
+                event.write_text(json.dumps({"pull_request": {**pr, "merge_commit_sha": reported_merge}}))
+                check_owner(True, [parents, b"", b""])
+            event.write_text(json.dumps({"pull_request": {**pr, "merge_commit_sha": "d" * 40,
+                                                          "base": {**pr["base"], "sha": "e" * 40}}}))
+            check_owner(True, [parents, b"", b""], ancestor=True)
             check_owner(False, [parents])
-            event.write_text(json.dumps({"pull_request": {**pr, "merge_commit_sha": None,
-                                                          "base": {**pr["base"], "sha": head}}}))
+            event.write_text(json.dumps({"pull_request": {**pr, "base": {"repo": {"full_name": repo}}}}))
+            check_owner(False, [parents])
+            event.write_text(json.dumps({"pull_request": {**pr, "base": {**pr["base"], "sha": "HEAD^"}}}))
             check_owner(False, [parents])
             event.write_text(json.dumps({"pull_request": pr}))
             check_owner(False, platform="darwin")

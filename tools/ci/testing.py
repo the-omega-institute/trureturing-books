@@ -5,6 +5,7 @@ import ast
 import fnmatch
 import json
 import os
+import re
 from pathlib import Path, PurePosixPath
 import subprocess
 import sys
@@ -256,11 +257,12 @@ def pr_check_owns_tests(root, base, repo):
                 or manifest.files[workflow] != template.file_entry(root / workflow)):
             return False
         parents = plan.git(root, "rev-list", "--parents", "-n", "1", "HEAD").decode().split()
-        # An opened PR can precede GitHub recording its merge SHA in the payload.
-        # In that case the event must identify both parents of the tested revision.
-        event_merge = pr["merge_commit_sha"]
+        # GitHub can report an empty or previous merge_commit_sha in the PR payload.
+        # The CI planner checks the actual merge parents if the target branch advanced.
+        event_base = pr["base"]["sha"]
         if (parents != [revision, base, pr["head"]["sha"]]
-                or (pr["base"]["sha"] != base if event_merge is None else event_merge != revision)
+                or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", event_base)
+                or (event_base != base and not plan.ancestor(root, event_base, base))
                 or plan.git(root, "diff", "--name-only", base, revision, "--", workflow, ".chrono-harness/pr-policy.json")
                 or plan.git(root, "status", "--porcelain", "-z", "--untracked-files=normal")):
             return False
