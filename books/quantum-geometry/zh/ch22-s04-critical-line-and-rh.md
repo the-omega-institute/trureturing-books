@@ -546,7 +546,7 @@ Morrill 与 Platt 的定理 5 已证 $5040<n\le10^{10^{13.11485}}$ 的余量为�
 
 在这一帧长范围内，即使每帧只知道无序槽，也可以把首次最低点估到一帧以内。读出所有相容地址中最小的二进赋值 $a_0$，只需数末尾零帧并看前一非零槽（全零时 $a_0=6t$）。转置该槽至多使赋值改变 $3$。取首个满足 $32(t+j+2)\le2^{a_0}64^j$ 的 $j\ge0$，报告 $\max(0,j-1)$。由上述增量界，所有相容射线的首次最低点都落在 $\max(0,j-2)$ 到 $j$ 之间。首次出现两帧差的最短记录恰有 $43\,962$ 帧。所有较短记录的相容最低点至多相差一帧；到这一长度，已有同一父地址，仅末帧 $\{0,1\}$ 的两个方向便分别给出第 $2$ 与第 $4$ 个追加帧。较短记录的排除用到了两个事实：末个非零槽转置时二进赋值至多相差 $3$，而小于 $2\cdot64^{43961}$ 的奇数的除数比严格小于 $10.788357$。将这两个界代入相邻帧的增量，就能同时排除所有较短记录。[一帧估计式](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7395401881) · [最短记录的证明与显式地址](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7395799015) · [整数复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/9403463037979b584a1bdd30331b23ac304d3377/experiments/quantum-geometry/replay/robin-first-two-frame-gap.py)
 
-沿同一射线，绝对余量和相对余量的最低帧有时能直接判定符号。设 $j$ 为 $R(n)$ 首次最低的帧，$i$ 为 $R(n)/(e^\gamma\ln\ln n)$ 首次最低的帧。若 $i<j$，则 $j=i+1$ 且 $R(64^jb)<0$。若 $i>j$，则整条射线均有严格正余量。例如两帧门 $14,50$ 从哨兵写出 $b=5042$，其绝对余量在第 $0$ 帧最低，相对余量在第 $1$ 帧最低。符号推论来自分母 $e^\gamma\ln\ln n$ 沿射线严格增大：将一个负的最小余量除以更大的分母，会使商升高。两下标相同的射线还需检验绝对符号。[首个极值的次序与时差证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7401326838)
+沿同一射线，绝对余量和相对余量的最低帧有时能直接判定符号。设 $j$ 为 $R(n)$ 首次最低的帧，$i$ 为 $R(n)/(e^\gamma\ln\ln n)$ 首次最低的帧。若 $i<j$，则 $j=i+1$ 且 $R(64^jb)<0$。若 $i>j$，则整条射线均有严格正余量。例如两帧门 $14,50$ 从哨兵写出 $b=5042$，其绝对余量在第 $0$ 帧最低，相对余量在第 $1$ 帧最低。符号推论来自分母 $e^\gamma\ln\ln n$ 沿射线严格增大：将一个负的最小余量除以更大的分母，会使商升高。两下标相同的射线还需检验绝对符号。[首个极值的次序与时差证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7401326838) 对同一深度 $t=3,6,9,\ldots$，将门 $d$ 连写 $t$ 帧，再补零，记归一化 Robin 比值 $\sigma(n)/(ne^\gamma\ln\ln n)$ 首次达到最大值的补零帧数为 $i_d$。差 $i_{63}-i_1$ 只取 $0$ 或 $1$，深度 $X$ 以内两者不同的层至多有 $\log_{64}(X\ln X)+O(1)$ 个。首次分歧的深度约为 $3.52194\times10^{68}$，两门分别在补 $39$、$40$ 帧时达到峰值。在此前每个三的正倍数深度，当层所有奇数父址的首次峰值帧都相同。[阈值与精确首见深度](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7436356773)
 
 若允许两次读数相距多个零门，还可以直接比较两个确定地址。给定 $m>5040$，写 $Y=\ln m$、$e=v_2(m)$，在实数 $Y(Y^{1/(2^{e+1}-1)}-1)/\ln64$ 上方一至三帧内选一个整数 $k$。从 $m$ 到 $64^km$，除数比与 Robin 标尺的比值一定严格下降。若绝对余量也下降，两端都是严格负见证。由 [@conj-riemann-hypothesis] 和 [@thm-robin-of-rh]，两端的余量均为正，这项检验因而不会发出负证书。有限试除并包围剩余素因子的贡献，使每个地址的检验耗时至多为地址位数的一个多项式。例如运行 `python3 experiments/quantum-geometry/replay/robin-two-frame-test.py 5042`会为 $5042$ 选出第 $4$ 帧，此处绝对余量上升（手工推导）。[确定双帧与前缀证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7402270654) · [有限试除界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7402299187)
 
@@ -648,12 +648,12 @@ $$
 
 这些帧号随素数增长的速度保留了 ζ 零点的位置。令 $\Theta$ 为所有非平凡零点实部的上确界，则 $\limsup_{p\to\infty}\ln(1+K(p))/\ln p=\Theta$，其中 $p$ 只取素数。其原因是 $K(p)$ 与 $(p-\ln L_{p-1})_+/\ln64$ 只差 $O(\ln p)$。显式公式给出增长上界，反方向由素数误差的单侧界排除相应半平面内的零点。由 [@conj-riemann-hypothesis]，$\Theta=1/2$，故这个增长指数为 $1/2$。以上为手工推导。[增长指数证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400902448)
 
+按幂次选取深度，连续严格负读数的个数也能检验零点位置。固定一个有序前缀 $P$ 和整数 $d\ge2$。取深度 $j^d$ 时与指定带符号终端相符的所有后继地址，再沿各自射线只补零门。此后同一射线在 $(j+288\ell)^d$ 层再次匹配，其中 $\ell=1,2,\ldots$。从 $\ell=0$ 起，只计这些匹配层，令 $L(j)$ 为 Robin 余量连续严格为负的最长读数串长度，无命中则取零。于是 $\limsup_{j\to\infty}\ln(1+L(j))/\ln j=\max\{0,1-d(1-\Theta)\}$，且串长无界当且仅当 $\Theta>1-1/d$。平方层出现任意长串等价于黎曼猜想为假。立方层出现任意长串等价于存在实部严格大于 $2/3$ 的零点。[§30.12 的原胞读数](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md) · [含临界等号的证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7436663079)
+
 下式中的 $q$ 遍历上述素数幂，$N$ 遍历整数。
 
 $$
-\mathrm{RH}
-\quad\Longleftrightarrow\quad (\forall q,\ M_q\ge0)
-\quad\Longleftrightarrow\quad (\forall N>5040,\ R(N)>0).
+\mathrm{RH} \quad\Longleftrightarrow\quad (\forall q,\ M_q\ge0) \quad\Longleftrightarrow\quad (\forall N>5040,\ R(N)>0).
 $$
 
 把 [@conj-riemann-hypothesis] 代入 [@thm-robin-of-rh] 后，每个 $R(64^k b_q)$ 都严格为正，有限段上取到的最小值 $M_q$ 也严格为正。反过来，[@thm-off-line-zero-robin-violation] 将右半带内的零点转为一个负余量的端点 $L_q$，其中 $q$ 是不超过 $\lfloor t\rfloor$ 的最大素数幂。共轭可选取上半平面中的零点，实轴由 [`actual_height_gt_ten`](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_height_gt_ten) 排除。因 $\operatorname{lcm}(1,\ldots,10)=2520$，必有 $q\ge11$。由 [@thm-right-half-strip-rh-forms]，端点的非负性足以推出临界线定位。

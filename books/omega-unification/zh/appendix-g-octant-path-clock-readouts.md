@@ -60,6 +60,30 @@ $$
 
 在地址 000-120-111 的闭胞内，固定外顶点 $A=(67,14,7), C=(73,15,8)$，以 $w=0$ 嵌入上述算符。沿短大圆弧逐段计时 $s=-g\log\cos\theta$，其中 $g=2\log 2/\log(263/256)$。在这个标定下，累计时延恰为 $\log 2$ 对应全程通过概率 **256/263**。648 段实数路径的最大时延仍低于目标。先从 $A$ 到 $C$，再从 $C$ 经 324 个不同的胞内有理点各往返一次，恰以 649 段达到目标。所有转向点均可用本胞后续有限地址的体对角读出 $[1:1:1]$ 制备。这个结论允许观察者保留端点并返回。地址制备与实际走过的圆弧分别计数。若额外用同一通过率控制等权种子的非选择性去相干，则八个布居各为 $1/8$，非对角元各为 $32/263$，纯度为 $527921/553352$。这个通道选择与逐段筛选的联合概率有不同的观测含义。[整数路径、算符与下界复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7394947306)
 
+<a id="ou-angular-prime-jump"></a>
+
+**同一根射线的前后两次观测能留下怎样的算术信号？** 在根三角形 $x+y+z=1$ 的非负部分按面积均匀取一点。沿射线连续读四个角向数字，中央子胞记作 $3$。前三位组成地址 $g\in\{0,\ldots,63\}$，第四位为 $h\in\{0,1,2,3\}$。记联合面积为 $J_{gh}$，行、列边际分别为 $p_g,p'_h$。与连续读同一射线比较的实验分别独立抽取这两个边际。两种实验使用同一张四位查找表，十个输出依次取相位 $1,-1,i,-i,(3+4i)/5,(3-4i)/5,(-3+4i)/5,(-3-4i)/5,(-4+3i)/5,(-4-3i)/5$。复算使用来源中的中央末位表 `rows`。令 $ab=a+b$、$bc=b+c$、$ca=c+a$，四个子胞依次为 $(a,ab,ca),(ab,b,bc),(ca,bc,c),(bc,ca,ab)$。按行展平后，索引 $4g+h$ 给出相位标签，将对应相位记为 $z_{gh}$。[四位查找表和中央子胞编号](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435940303)
+
+书中经典黎曼猜想定理 [@thm-ou-ch03-imported-rh] 将每个非平凡零点写成 $1/2+i\gamma$。取其带符号纵坐标 $\gamma$。按重数，对每次出现的 $\gamma$ 赋予概率 $1/[Z(1+\gamma^2)]$，其中 $Z=\xi'(3/2)/\xi(3/2)>0$。每次试验都独立于角向地址抽一次 $\Gamma$，全次试验共用这个读数，记 $F(t)=\mathbb E e^{it\Gamma}$。
+
+::: {.proposition #prop-ou-angular-prime-jump title="素数幂处的斜率跳跃区分两种角向观测" status="written-proof" proof="pf-ou-angular-prime-jump" source="Issue #6142, comment 7435940303" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1596"}
+在同一射线和独立抽取边际的实验中，复相位 $z_{gh}e^{it\Gamma}$ 的四阶矩分别为 $0$ 和 $LF(4t)$，其中
+
+$$
+L=-\frac{221140365143}{6575631562500}-i\frac{92140796161}{17177160000000}.
+$$
+
+对于素数幂 $m>1$，在 $t=(\log m)/4$ 处，四阶矩右导数减左导数分别等于 $0$ 和 $4L\Lambda(m)/(Z\sqrt m)$，其中 $\Lambda$ 是冯·曼戈尔特函数。再乘一次试验共享的独立均匀四分之一圈相位 $i^K$，令 $z=i^K z_{gh}e^{it\Gamma}$。对于等先验的两种制备，三次以内正向查询 $\operatorname{diag}(1,z)$ 的最优判别成功率为 $1/2$，四次查询则为 $1/2+|LF(4t)|/4$。查询间允许使用与相位无关的辅助系统和等距操作。
+:::
+
+::: {.proof #pf-ou-angular-prime-jump}
+若子胞三根整数顶点列为 $a,b,c$，每列除以自己的坐标和便落在根平面上。以子胞和整个根三角形分别为底、以原点为顶点的两个锥体同高。子胞占整个根三角形的面积比 $J_{gh}$ 因而是 $|\det(a,b,c)|/[(\boldsymbol1^\top a)(\boldsymbol1^\top b)(\boldsymbol1^\top c)]$。按四位表合计 $256$ 项，得到 $p'_0=p'_1=p'_2=15187119361/57715257600$、$p'_3=4051299839/19238419200$。用 $J_{gh}$ 加权求和 $z_{gh}^4$ 得零，改用 $p_gp'_h$ 则得 $L$。独立零点钟贡献因子 $F(4t)$。对宽度一的配对零点显式公式，在正素数幂位置的斜率跳跃为 $\Lambda(m)/(Z\sqrt m)$，自变量乘四再给出因子四。[显式公式与跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) [整数面积、相位矩和区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435940303)
+
+掩码使两种制备的一至三阶矩均为零，保留四阶矩。经 $q$ 次正向查询，给定 $z$ 的纯化输出可写成 $\sum_{j=0}^q z^j v_j$。当 $q\le3$ 时平均密度矩阵逐项相等。当 $q=4$ 时，对所有单位相位展开归一化条件得到 $\sum_j\|v_j\|^2=1$ 与 $\langle v_0,v_4\rangle=0$。两个平均态只在首末项的交叉项上有差异，差的迹范数为 $2|LF(4t)|\|v_0\|\|v_4\|\le |LF(4t)|$。对四位态 $(|0000\rangle+|1111\rangle)/\sqrt2$ 的每一位各查询一次即取到等号，再用等先验的最优二元判别公式。
+:::
+
+例如 $m=2$ 时，独立抽取边际的实验给出实部跳跃约 $-1.42909712$，$m=4$ 时为前者的 $1/\sqrt2$。该数值对应带符号的矩。固定的正增益同比缩放两个跳跃，可微且导数连续的加性背景在斜率差中抵消。这里测量的是两次角向读取的相关性，要把测量同引力钟速联系起来，还需要给出时钟与路径的物理耦合。
+
 <a id="ou-octant-matched-delay-packet-readout"></a>
 
 **等延迟包态读数。** `MODEL` 取八分球面直达路线 $i\to k$ 与折路 $i\to j\to k$。两路均抵达 $k$，却把初切向 $k$ 分别送到 $-i$ 与 $-j$。在[尖锐 theta 提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)的有限等级窗上，假设有交织的酉 $\mathrm{SU}(2)$ 作用，且含初轴环面权 $\pm1$。用 $L(L^*L)^{-1/2}$ 归一化提升。另假设能在包态的两个因子上分别相干施加相对旋转器及其逆，使两条包线的相对符号在直达时为 $r=+1$、折行时为 $r=-1$。制备两包的振幅分别为 $(1,re^{ia})/\sqrt2$ 和 $(1,e^{ib})/\sqrt2$。固定共同相位参考与正对比增益 $\kappa\le1$。奇 Bell 扇区的两个概率之差为 $\kappa r\cos(a-b)/2$。按同一符号合并偶 Bell 扇区，再增加 $\kappa r\cos(a+b)/2$，故联合包线交换观测的两种概率之差为 $\kappa r\cos a\cos b$。
