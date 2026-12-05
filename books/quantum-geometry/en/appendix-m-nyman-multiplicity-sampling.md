@@ -551,6 +551,16 @@ The factor $\gamma-\delta$ comes from differentiating the exponential along that
 
 With $\delta=-\lambda$, the term $T_3(-\lambda)$ tends to zero by dominated convergence since $x_1+x_2=1$ has area zero. The factor $\lambda/(\lambda+\gamma)$ tends to one, so $\lambda T_4(-\lambda)/3\to T_3(\gamma)$. [Endpoint limit of the simplex average](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit)
 
+For every real $\lambda\ge0$ the endpoint error satisfies
+
+$$
+\left|\frac{\lambda T_4(-\lambda)}3-T_3(\gamma)\right|
+\le \frac{C_e}{1+\lambda},\qquad
+C_e=4e^{|\alpha|+|\beta|}+2|\gamma|e^{|\alpha|+|\beta|+|\gamma|}.
+$$
+
+The multiplicative identity writes the signed difference as $-T_3(-\lambda)-\gamma T_4(-\lambda)/3$, including $\lambda+\gamma=0$. In each integral the factor $e^{-\lambda s}$ integrates along a slack interval of length at most one. Its integral is at most $2/(1+\lambda)$. Bounds on the remaining exponents give the constant above. [Uniform endpoint rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate)
+
 **Hand derivation.** Multiplying the finite-scale mass normalization $A_k^+/k^{d+3}$ by $k(1-r_k)$ gives the divergent-scale normalization $(1-r_k)A_k^+/k^{d+2}$. At each fixed $\lambda$ this gives the coefficient $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$, which tends to $bC_{\mathrm{tie}}T_3(\gamma)$. Here the cutoff limit is taken at each fixed $\lambda$ before sending $\lambda$ to infinity.
 
 **A cutoff-uniform lattice bound.** Fix the three face exponents $\alpha,\beta,\gamma$. For an integer $k\ge1$ and $0\le r\le1$, put $\lambda=k(1-r)$ and write
@@ -608,6 +618,15 @@ $$
 $$
 
 In the depth integral the two estimates use the same $u>0$, with spectral arguments $u^2$ and $v/u^2$ after scaling the gap rates by $v$. After taking out the spectral denominators, multiply the gap error by the bounded depth factor and the depth error by the weighted gap comparison. The depth order is $n+k+1$, so its uniform deficit is bounded by a constant times $1/k$. The relation $bv=1$ cancels the cutoff-dependent powers, and the common kernel has mass $1/\sqrt b$ with the half-line prefactor $4/\pi$. The inequality includes $r=0$ and $r=1$. The fixed tail products include all repeats and have value one for an empty list. [Uniform bound for the integrated mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformCriticalGapMass.critical_mass_uniform_bound)
+
+Write $M_k(r)$ for the normalized mass on the left and put $B=b^{n+1}P_D P_G/(2a^m\sqrt b)$. Multiplying the mass estimate by $\lambda$ bounds the difference from $B\lambda T_4(-\lambda)/3$ by $C/k$. Combining with the endpoint estimate gives
+
+$$
+\left|\lambda M_k(r)-BT_3(\gamma)\right|
+\le\frac{C}{k}+\frac{BC_e}{1+\lambda}.
+$$
+
+The bound holds with the same fixed depth and gap data for all natural $k\ge1$ and real $r\in[0,1]$. If $k(1-r)$ tends to infinity along a sequence, both terms vanish and the scaled mass converges to the triangular coefficient.
 
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
