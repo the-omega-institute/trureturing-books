@@ -189,6 +189,36 @@ $$
 
 二次精度指数本身也是下界。对比恒等设备与前述小相位旋转 $W_t$，两者附加相同纯子态。对任一系统与参考联合探针，设其系统边缘态为 $\rho$，两种联合输出的重叠模为 $|\operatorname{tr}(\rho W_t)|\ge\cos(t/2)$，而另一个输入的行读数已改变 $|\sin t|/2$。前面的乘积迹距离界于是给出 $\Omega(\delta^{-2}\log(1/\alpha))$ 次调用，即使完整参考可读也成立。[参考秩与设置数的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7424785597)
 
+### 一份输入能实现哪些选胞概率转移？ {#sec-klein64-stochastic-readout}
+
+::: {.theorem #thm-klein64-stochastic-readout title="同维读出的随机转移" status="written-proof" proof="pf-klein64-stochastic-readout" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, One-copy stochastic maps on cell readings" request="https://github.com/the-omega-institute/trureturing-requests/issues/1505"}
+固定 $d\ge2$ 维读出基。设完全正、迹不增的线性成功分支 $\Phi$ 输入和输出均为 $d$ 维，每个态的成功概率都为正。令 $K$ 为有序槽上的列随机矩阵，要求对每个密度矩阵 $R$ 都有 $q(\Phi(R))=Kq(R)$，其中 $q_{ij}(X)=|X_{ij}|^2/\operatorname{tr}(X^2)$。这样的设备恰有两类。一类是 $\Phi(X)=pUXU^*$，其中 $0<p\le1$ 且 $U$ 是单项式幺正。另一类是 $\Phi(X)=\operatorname{tr}(FX)\tau$，其中 $0<F\le I$，$\tau$ 是固定密度矩阵。
+:::
+
+::: {.proof #pf-klein64-stochastic-readout}
+记 $P(X)=\operatorname{tr}(X^2)$、$P'(X)=\operatorname{tr}(\Phi(X)^2)$。对输出槽 $a$ 记 $S_a(X)=\sum_bK_{ab}|X_b|^2$。在厄米矩阵的实坐标中，交叉相乘给出四次多项式恒等式 $P|\Phi(X)_a|^2=P'S_a$。齐次性将等式推广到正定锥，因而推广到整个实向量空间。$P$ 是正定二次型，在 $d^2$ 个变量上不可约，因为实一次因子的零集会包含非零向量。若读数随输入改变，至少一个 $S_a$ 不是 $P$ 的倍数。唯一分解遂给出 $P'=cP$，其中 $c>0$。
+
+极化后二者在厄米矩阵上保持同一比例的 Hilbert–Schmidt 内积。复线性延拓给出 $\Phi^\dagger\Phi=c\,\mathrm{id}$。若 $\Phi$ 的 Kraus 算子为 $A_s$，则 $A_s^*A_t$ 是复合分支的 Kraus 算子。恒等信道的 Choi 矩阵秩一，所以每个 $A_s^*A_t$ 都是 $I$ 的标量倍数。取非零的 $A_s$，由输入输出同维可知它正比于某个幺正 $U$，其余算子也都正比于同一个 $U$。对角输入 $X=\operatorname{diag}(x_i)$ 的第 $k$ 个输出对角权重正比于 $(\sum_i|U_{ki}|^2x_i)^2$；由 $P'=cP$，它同时等于只含 $x_i^2$ 项的二次式的常数倍。比较交叉项，每行只得一个非零元素，故 $U$ 为单项式幺正。
+
+若读数恒为 $v$，归一化输出的对角布居正比于 $(\sqrt{v_{ii}})_i$。迹为一确定比例，也确定纯度。归一化成功输出的集合是凸的，因为按各自成功概率的倒数调节输入混合权重就能实现任意输出混合。平方 Hilbert–Schmidt 范数严格凸，故这个等纯度凸集只有一个态 $\tau$。取 $F=\Phi^\dagger(I)$ 即得所述分支。反过来，两种形式都给出所需转移。
+
+$K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正情形，去除共同的基置换后，对角槽固定，每对反向槽上各自作用一个 $\bigl(\begin{smallmatrix}t&1-t\\1-t&t\end{smallmatrix}\bigr)$，其中 $0\le t\le1$。在固定态情形，每个对角列等于 $v=q(\tau)$，每对反向列之和等于 $2v$。这些列条件也充分，因为相反方向总有同一权重。
+:::
+
+::: {.theorem #thm-klein64-finite-copy-child title="有限份输入下随机平移的最小子系统维数" status="written-proof" proof="pf-klein64-finite-copy-child" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Finite-copy child dimension for cyclic shifts" request="https://github.com/the-omega-institute/trureturing-requests/issues/1508"}
+以总和为一的正权重 $w_t$ 混合 $m$ 种不同的循环平移 $(i,j)\mapsto(i+t,j+t)\pmod d$。设备接收 $d\ge2$ 维态的 $N\ge1$ 份相同副本。完全正、迹不增的成功分支输出 $d$ 维母系统与 $h$ 维子系统的联合态 $Y$，按母系统分块，以 $\|Y_{ij}\|_F^2/\operatorname{tr}(Y^2)$ 读出各胞。若要求对每个输入都以正概率成功，并精确给出上述混合，则任意有限的 $N$ 所需的最小 $h$ 都等于 $m$。只要在一个基态和指定的 $2N+1$ 个等模纯态上精确读出目标，就能推出同一下界。
+:::
+
+::: {.proof #pf-klein64-finite-copy-child}
+先用一份输入实现目标。给每种平移保留一个正交的子标签，以概率 $\sqrt{w_t}/\sum_s\sqrt{w_s}$ 施行平移 $t$。正交分量的块范数平方相加，归一化后，各平移恰按 $w_t$ 加权。
+
+证明下界时，令 $v(z)=e_0+z\sum_{i=1}^{d-1}e_i$。取 $z$ 遍历全部 $2N+1$ 次单位根，再取 $z=0$，每次都制备 $v(z)$ 归一化后的纯态。设 $A_a$ 为成功分支的 Kraus 算子，将各个 $A_av(z)^{\otimes N}$ 作为矩阵 $B(z)$ 的列。共同的归一化系数在读数中约去。将 $B$ 按行分成高度为 $h$ 的块 $B_i$，记 $G_i=B_i^* B_i$。联合输出正比于 $BB^*$，第 $(i,j)$ 块在归一化前的范数平方为 $\operatorname{tr}(G_iG_j)$。
+
+每个相位探针的选胞概率均匀，平移后仍然均匀。比较 $(i,i),(j,j),(i,j)$ 三个权重，得到 $\|G_i-G_j\|_F^2=0$。在单位圆上，$G_i-G_j$ 的每个矩阵元都是幂次介于 $-N$ 和 $N$ 之间的 Laurent 多项式。乘上 $z^N$ 后次数至多为 $2N$，在 $2N+1$ 个单位根上为零，故在整个单位圆上为零。于是圆周上 $B^*B=dG_0$ 的秩至多为 $h$。$B(z)$ 的每个 $h+1$ 阶子式都是 $z$ 的普通多项式，也必在零点消失。因此 $B(0)$ 的秩至多为 $h$。另一方面，基态 $e_0$ 的目标读数迫使联合输出成为块对角矩阵，恰有 $m$ 个非零正半定块；它的秩至少为 $m$，且等于 $B(0)$ 的秩。故 $h\ge m$。[有限组相位探针与秩下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7426876142)
+:::
+
+在 Klein64 上，混合两种不同的循环平移要保留一个量子比特，混合全部八种要保留三个。即使用十份输入，只比较一个基态和二十一个相位态的精确概率，也足以推出这个维数下界。
+
 ### 让三面镜共读同一张表 {#klein64-common-readout-probabilities}
 
 上述相等检验还可用来比较两个输入寄存器的制备。先确定每个寄存器单独容许哪些实密度表，再看它们合在一起可以产生怎样的读数。
