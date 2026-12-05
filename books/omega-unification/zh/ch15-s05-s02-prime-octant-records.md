@@ -302,7 +302,7 @@ $$
 
 取 $(a_1,a_2,a_3)=(\gamma_1,\gamma_4,\gamma_5)$。使用原表的 $10^9$ 倍整数中心 $(14134725142,30424876126,32935061588)$，记作 $(h_1,h_2,h_3)$，各中心的误差至多三。固定 $i>0$ 并遍历 $i=1,3,\ldots,999$ 及 $j=-999,-997,\ldots,999$。对每对 $(i,j)$，在 $0\le r\le999$ 的整数中取最接近 $(999h_3-h_1i-h_2j)/(2h_3)$ 的一个，置 $k=2r-999$。两候选同近时给出同一绝对值。比较这 $500000$ 个整数 $|h_1i+h_2j+h_3k|$，最小为 $30560$，在 $(743,615,-887)$ 取到。整体变号覆盖负 $i$。真实线性组合的放大误差至多 $3(999+999+999)=8991$，故排除该范围内的全奇整关系。取 $m=500$，奇校验的极限概率距离 $1/2$ 至多 $3/A_{500}=1500/166667<0.009$。[零点表的行号与误差约定](ch15-s05-s04-spin7-gate-address.md#ou-spin-coordinate-four-zero-prefix)
 
-三路相位还可各自加入固定偏移。秩一情形的乘积偏差仅依赖于一个整关系相位，可用来计算标定误差。[偏移下的 TFT 读数](appendix-g-tft-rotation-parity.md#ou-tft-three-phase-offsets)
+三路相位还可各自加入固定偏移。秩一情形的乘积偏差仅依赖于一个整关系相位，可用来计算标定误差。[偏移下的 TFT 读数](appendix-g-tft-rotation-parity.md#ou-tft-three-phase-offsets) 进一步改变切面宽度并公开移相，可以恢复隐藏相位分布的每个 Fourier 模态，并确定有限指标盒的尖锐调用数。[可移相切面的整数关系](appendix-g-tft-phase-information-cost.md#ou-tft-integer-relations)
 
 ### 三符号乘积的偏差能有多大？ {#ou-prime-three-phase-sharp-bounds}
 
