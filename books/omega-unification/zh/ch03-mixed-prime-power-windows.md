@@ -429,6 +429,27 @@ $$
 在 $c_*$，每次重抽射线使各报告独立且均值同为 $1/4$。复用一条射线时，$11$ 的概率改由条件回返率的二阶矩给出，两步减一步为 $-41717226411968879/33087610000000000000000$。取两个深度的条件回返率集合，其最小跨集距离为 $\delta=1584953/11368750000>0$。将 $n$ 次回返的经验频率判给最近的集合，出错需频率偏离其条件均值至少 $\delta/2$。条件方差至多为 $1/(4n)$，切比雪夫不等式给出对每条射线都成立的误差上界 $1/(n\delta^2)$。[十二条射线的推导及精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/3d448f49132fed0c62eae847b96f65c4cca660e2/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/shared-preparation.md)
 :::
 
+**胜出三维码中的最优量子态是否唯一？** 回到前文的一次调用兰道优势。固定 $L=\{0,1,4,5\}$ 的一个联合本征态，将信号限制到它的三维正交补。去掉哪个本征态可用 Pauli 平移互换。以下把缺失字符平移为平凡字符，其余三条字符按 $1,2,3$ 排列。
+
+::: {.proposition #prop-ou-stabilizer-signal-uniqueness title="固定三维稳定子码中最优约化信号态的唯一性" status="written-proof" proof="pf-ou-stabilizer-signal-uniqueness" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Uniqueness of the full signal state on the winning three-dimensional stabilizer support" request="https://github.com/the-omega-institute/trureturing-requests/issues/1644"}
+每个上述固定三维码中，首阶优势在全体复约化信号密度矩阵上有唯一的最大点。该密度矩阵在稳定子基底上对角，三个对角概率均严格为正。任何最优纯化的施密特秩均为三。四种缺失字符对应的解由 Pauli 平移互相给出。
+:::
+
+::: {.proof #pf-ou-stabilizer-signal-uniqueness}
+沿用前文[稳定子支撑的优势界](#prop-ou-stabilizer-reference-optima)。对角概率 $p$ 的目标为 $F(p)=\sum_c\|D_pH_cD_p\|_1/4$，其中 $D_p=\operatorname{diag}(\sqrt{p_k})$。在陪集代表 $c=0,2,8,10$ 上取 $i=\lfloor c/4\rfloor$、$j=c\bmod4$，写 $a_i=\lambda_{2,i}$、$b_j=\lambda_{3,j}$。权重的 Walsh 变换给出
+$$
+H_c=\begin{pmatrix}m&0&r\\0&m&t\\r&t&m\end{pmatrix},\qquad
+8m=a_i+a_{i+1}+b_j+b_{j+1},\quad 8r=a_i-a_{i+1},\quad 8t=b_j-b_{j+1}.
+$$
+三个特征值为 $m,m\pm\sqrt{r^2+t^2}$。代入已认证的边缘谱，四块的正负惯性依次为 $(0,3),(2,1),(1,2),(3,0)$。内点处与 $D_p$ 作合同变换保留惯性。两块混合谱的 $r,t$ 均非零，唯一异号特征值 $\lambda$ 与 $m$ 异号。由 $(mp_k-\lambda)z_k=-h_k\sqrt{p_kp_3}\,z_3$（$k=1,2$，$h_1=r,h_2=t$），该特征线上三个坐标均非零。
+
+固定内点 $p$，置 $A_c=D_pH_cD_p$、$E=D_qD_p^{-1}$。将 $A_c$ 写成正负两部之差得到 $\|EA_cE\|_1\le\operatorname{tr}(E|A_c|E)$。右边关于 $q$ 是仿射的，并在 $q=p$ 取等。等号恰在两部变换后支撑正交时成立，即 $A_{c,+}^{1/2}E^2A_{c,-}^{1/2}=0$。对 $c=2$，这迫使对角矩阵 $E^2$ 保持满支撑的负特征线，故 $E^2$ 为标量，概率归一化给出 $q=p$。于是两个不同内点的中点值严格大于它们的平均。边界至多支撑两个字符，其比在 $L$ 中某非零元素上平凡，故两者同属一个二维 Pauli 特征空间。前文界给出边界优势小于 $0.02784147550007781$，而内点 $(7,14,19)/40$ 的值超过 $0.02866518894$。连续性、紧致性与严格凹性给出唯一内点最优概率。[对角概率的完整证明](https://github.com/the-omega-institute/trureturing-experiments/blob/c2873fbf726424e5d91b6080e3ac3ac8aa347132/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/stabilizer-probability-uniqueness.md)
+
+任意最优密度矩阵 $\rho$ 经 $L$ 平均后仍最优，因此其对角就是上述 $p$。令 $|\Omega\rangle=\sum_{k=1}^3|k,k\rangle$，将带权 Pauli 施于第一因子，得 $J=\sum_g w_g(P_g\otimes I)|\Omega\rangle\langle\Omega|(P_g^\dagger\otimes I)$。写 $A=(I\otimes D_p)J(I\otimes D_p)$，$E=I\otimes(\sqrt{\rho^\top}D_p^{-1})$，$G=E^\dagger E$。四个互相正交的空间 $V_c=\operatorname{span}\{P_c|k\rangle\otimes|k\rangle\}$ 承载 $A$ 的四块 $A_c$，因为每个 $P_c$ 对字符作不同的平移。$|A|$ 也分成这四块，每块作信号偏迹后为对角矩阵。$D_p^{-1}\rho^\top D_p^{-1}$ 对角元均为一，故 $\operatorname{tr}(G|A|)=\|A\|_1$。最优性给出 $\|EAE^\dagger\|_1=\|A\|_1$。再用同一正负支撑等号条件，$G$ 必须保持 $A$ 的负特征空间。
+
+整个 $V_0$ 属于负空间。对每个 $|k,k\rangle$，$G|k,k\rangle$ 在其他每个陪集上的投影至多沿一条坐标轴，因为固定 $k$ 后各 $j\ne k$ 的 $|k,j\rangle$ 属于不同的平移。$V_2$ 的负空间是一条满支撑直线，$V_8$ 的负空间与一条满支撑直线正交，$V_{10}$ 全正，三者的负空间都不含坐标轴。因此这些投影全为零，$\rho$ 的全部非对角元随之为零。此论证也适用于奇异的候选 $\rho$，从而确定最优态及其施密特秩。[完整复密度矩阵的证明与四块谱证书](https://github.com/the-omega-institute/trureturing-experiments/blob/60b01ce9e200144f1666692c93de79a303dde8de/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/stabilizer-signal-uniqueness.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
