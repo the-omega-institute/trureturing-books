@@ -491,6 +491,15 @@ $$
 
 It follows by exponentiation that if $2k\log c_k+(d+g)\log k\to x\in\mathbb R$, the unnormalized remainder tends to $Ce^x$. The common dilation preserves the multiplicity of the largest squared gap. A change in relative gaps can split that maximum and requires a separate estimate.
 
+**When two largest gaps split.** Keep the depth fixed and take exactly two gap coordinates. At a positive cutoff order $k$, let their squares be $v e^{\alpha/k}$ and $v e^{\beta/k}$, where $bv=1$ and $\alpha,\beta$ are fixed real numbers. Take $p_k$ to be their positive square roots. Write $C_{\mathrm{tie}}$ for the preceding constant at the double maximum $(v,v)$, so that $L=2$, $g=1$, and $P_G=1$. Then
+
+$$
+\lim_{k\to\infty}\frac{A_k(a,p_k)}{k^{d+1}}
+=C_{\mathrm{tie}}\int_0^1 e^{x\alpha+(1-x)\beta}\,dx .
+$$
+
+The factor is $e^\alpha$ when $\alpha=\beta$, and $(e^\alpha-e^\beta)/(\alpha-\beta)$ otherwise. For distinct rates $r,t$, the gap remainder at spectral argument $s=u^{-2}$ is the divided difference of $z^{k+1}/(1+sz)$ at $r,t$. On both moving rates, the bound $|z(1+sv)/(1+sz)-v|\le |z-v|$ holds for every $s\ge0$. After extracting $v^k$ and using $k(r-t)\to v(\alpha-\beta)$, this gives an error tending to zero relative to the fixed double-root remainder, uniformly in $s$. The nonnegative depth remainder preserves this comparison under integration. Equal parameters use the common dilation above. Additional smaller squared gaps require a further estimate. [Critical limit for two splitting gaps](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanTwoGapSplitting.twoGapSplitting_critical_limit)
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
