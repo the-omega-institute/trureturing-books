@@ -633,7 +633,7 @@ $$
 :::
 
 ::: {.corollary #cor-klein64-prime-pair-curvature title="两组二元表示给出的永久曲率界" status="written-proof" proof="pf-klein64-prime-pair-curvature" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7434741756" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
-设 $p$ 为奇素数，$f=\operatorname{ord}_p(2)$，$d=p-1-2f>0$ 且 $d^2>8p$。对每个含因子 $p$ 的奇数 $n$，在原 Klein 瓶上正规、保留 $(S_4,V_4)$ 的 $2^k n$ 次覆盖中，只要 $k\ge2f$，每层最小负曲率质量就等于 $5\pi$。例如取 $p=73,89,109,113$，充分指数分别为 $18,22,72,56$。这些例子的最早永久指数仍待确定。
+设 $p$ 为奇素数，$f=\operatorname{ord}_p(2)$，$d=p-1-2f>0$ 且 $d^2>8p$。对每个含因子 $p$ 的奇数 $n$，在原 Klein 瓶上正规、保留 $(S_4,V_4)$ 的 $2^k n$ 次覆盖中，只要 $k\ge2f$，每层最小负曲率质量就等于 $5\pi$。例如取 $p=73,89,109,113$，充分指数分别为 $18,22,72,56$。当奇数部分恰为所列的素数时，下文定理给出这些指数的最小性。
 :::
 
 ::: {.proof #pf-klein64-prime-pair-curvature}
@@ -647,7 +647,49 @@ $$
 其中心为 $(0,\mathbb F_q)$。平方映射给出 $(0,a\bar a)$，由域范数满射知中心就是 Frattini 子群。在两份 $B$ 上让 $t$ 分别作用为 $(a,z)\mapsto(\alpha_i a,z)$。取 $x=t$、$y=g t^{-1}$，其中 $g$ 的两个 $a$ 坐标均为一。$y^p$ 落在中心，调整 $g$ 的中心坐标可令 $y^p=1$。$yx$ 的轨道张成 $U_1\oplus U_2$，故 $x,y$ 生成整个半直积。$x^2y^2$ 的两个首坐标分别为 $\alpha_i^2+\alpha_i$，故其平方是联合中心内的一个非零向量。此中心的二元维数为 $f$，将该向量消去后可让剩余维数等于任意 $j=0,\ldots,f-1$。所得外围元恰为二阶。与 $A_i$ 按共同的 $C_p$ 商配对，两边 Frattini 商没有共同单因子，故所得核为直积。连续 $f$ 个指数遂填满相邻 $A_i$ 之间的间隙。奇数倍的提升沿用前述循环群构造。[一般素数的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434741756)
 :::
 
+::: {.theorem #thm-klein64-prime-window title="素数奇部的首段曲率" status="written-proof" proof="pf-klein64-prime-window" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Curvature in the first prime representation interval" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设次数为 $p2^k$，其中 $p\ge5$ 为素数，$f=\operatorname{ord}_p(2)$，且 $f\le k<2f$。在保持 $(S_4,V_4)$ 的原底面正规覆盖中，每层最小负锥曲率质量为 $(6-2/e)\pi$，其中
+$$
+ e=2^{\max(1,k-b-1)},\qquad b=\begin{cases}f&f\text{ 为奇数},\\3f/2&f\text{ 为偶数}.\end{cases}
+$$
+奇数部分恰为 $73,89,109,113$ 时，从此以后每一层都取 $5\pi$ 的首个指数分别为 $18,22,72,56$。
+:::
+
+::: {.proof #pf-klein64-prime-window}
+此次数为四的倍数，保持输运的正规覆盖必须有分歧。两个分歧顶点至少耗费 $6\pi$。单个分歧顶点的指数是外围元 $w=x^2y^2$ 的阶，其中两个交叉帽像 $x,y$ 生成甲板群 $G$。令 $J$ 为所有 Sylow $p$ 子群生成的正规子群。$G/J$ 是循环二群，否则在 Frattini 商上有字符把 $x,y$ 同时送到一，违反定向条件。若此循环商的阶为 $2^s>1$，恰有一个生成元像的指数为奇数，故 $w$ 在商中的阶为 $2^{s-1}$。
+
+由 Burnside 两素数定理，$J$ 可解。它由 $p$ 阶元生成，所以其非平凡阿贝尔化为 $C_p$。写 $J=P\rtimes\langle t\rangle$，则 $P=[P,t]$，因为 $J$ 没有非平凡二群像。当 $P\ne1$ 时，$P/\Phi(P)$ 中的非平凡不可约成分各有 $f$ 维，且没有平凡成分。因 $k<2f$，只能容下一个成分 $V$。又因 $|\Phi(P)|<2^f$，Frattini 自同构准则给出 $t$ 在 $\Phi(P)$ 上作用平凡。因此每个 $u^{-1}u^t$ 都中心化 $\Phi(P)$，故 $\Phi(P)$ 在 $P$ 中中心。令 $A=P_{\rm ab}$，倍乘给出从 $V$ 到平凡模 $2A/4A$ 的满射，迫使 $2A=0$。于是 $\Phi(P)=[P,P]$ 是初等阿贝尔二群，是外平方余不变量 $(\bigwedge^2V)_{C_p}$ 的商。分裂域上的特征标构成单个平方轨道，异号指标配对恰好给出平凡成分。$f$ 为奇数时没有配对，为偶数时有 $f/2$ 对。故 $|P|\le2^b$ 且 $s\ge k-b$，得到所述下界。
+
+当 $f$ 为奇数时，在仿射群 $J=\mathbb F_{2^f}^+\rtimes C_p$ 取 $x=t$、$y=g t^{-1}$，其中 $t$ 乘以 $p$ 阶标量 $\alpha$，$g$ 是平移一。二者生成 $J$ 且 $w$ 平移 $\alpha^2+\alpha\ne0$。只给 $x$ 配上阶为 $2^{k-f}$ 的循环直因子的生成元，$x^p$ 即生成该因子，外围元的阶恰为 $e$。
+
+当 $f$ 为偶数时，取上一推论中的一个范数群 $B$，令 $q=2^{f/2}$。其阶为 $2^b$，中心为 $\mathbb F_q^+$。在 $J=B\rtimes C_p$ 取同样的标记，$g$ 的第一坐标取一。$w$ 的第一坐标非零，平方为非零中心元 $\delta$。用包含 $\delta$ 的子空间取商，留下 $0$ 至 $f/2-1$ 维中心，再给 $x$ 配上阶为一、二或四的循环直因子，即以二阶外围元覆盖 $f$ 至 $b+1$。在 $b+2$ 取 $(J\times C_8)/\langle(\delta,z^4)\rangle$，此时 $(w,z^2)^2=1$，其第一坐标仍非零。更高各层取 $J\times C_{2^{k-b}}$，外围阶为 $2^{k-b-1}$。各构造都由标记对生成，每个二元字符在 $y$ 上为零，且 $p\ge5$ 排除了 $S_3$ 商。单分歧判据保证保全输运及惯性群。
+
+在 $k=2f-1$ 处，奇数 $f\ge5$ 或偶数 $f\ge8$ 给出 $e>2$。若另有从 $k=2f$ 起逐层达到 $5\pi$ 的构造，首个永久指数便是 $2f$。上一推论适用于上述四个素数，其乘法阶分别为 $9,11,36,28$。[首段曲率的上下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435957894)
+:::
+
 对于一般奇素数 $p$，令 $f=\operatorname{ord}_p(2)$。当 $p-1-2f>\sqrt{8p}$ 时，同一方法给出充分界 $k\ge2f$，适用于 $p$ 的所有奇倍数。[一般素数的构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433844461)
+
+::: {.theorem #thm-klein64-eleven-permanent title="奇数部分为十一时的永久曲率下界" status="written-proof" proof="pf-klein64-eleven-permanent" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Permanent curvature at odd part eleven" request="https://github.com/the-omega-institute/trureturing-requests/issues/1558"}
+设覆盖在原克莱因瓶上正规，保留完整输运 $H=S_4$ 与局部惯性 $N=V_4$，次数为 $11\cdot2^k$。每层最小负锥曲率质量如下。数值在第 18、19 层回升，第 20 层起永久取 $5\pi$。
+
+| 指数 $k$ | $10\le k\le17$ | $18$ | $19$ | $k\ge20$ |
+|---|---:|---:|---:|---:|
+| 每层最小质量 | $5\pi$ | $11\pi/2$ | $23\pi/4$ | $5\pi$ |
+:::
+
+::: {.proof #pf-klein64-eleven-permanent}
+若只有一个底面顶点分歧、局部次数为 $e$，质量就是 $(6-2/e)\pi$。两个顶点分歧已经用去至少 $6\pi$。设 $G$ 是覆盖变换群，$J$ 是其全部 11 阶子群生成的正规子群。完整输运要求原定向字符不能经 $G$ 分解。若两个交叉帽生成元在 $G/J$ 的 Frattini 商中线性无关，就能把二者都映到非零元而得到这个字符。因此 $G/J$ 为循环群，非平凡时恰有一个交叉帽映到奇数幂。若此商的阶为 $2^s>1$，外围乘积 $x^2y^2$ 的像具有阶 $2^{s-1}$。
+
+当 $k<20$ 时，Burnside 两素数定理给出 $J=P\rtimes C_{11}$，其中二群 $P=[P,C_{11}]$。若 $P$ 非平凡，其 Frattini 商是十维不可约二元表示 $V$，因为 $2$ 在模十一乘法群中阶为十。$C_{11}$ 中心化阶小于 $2^{10}$ 的 $\Phi(P)$，从而 $P=[P,C_{11}]$ 也中心化它。倍乘把 $P$ 的阿贝尔化映入平凡表示，所以该阿贝尔化的指数为二。于是 $\Phi(P)=[P,P]$ 是 $\bigwedge^2V$ 的平凡商，至多五维：十个非零字符配成五对相反字符。因此 $s\ge k-15$，在第 18、19 层分别强制 $e\ge4,8$。
+
+两界都可取等。在 $F=\mathbb F_{1024}$ 上用范数 $u\mapsto u^{33}$ 构造一个 $2^{15}$ 阶二群，其中心是 $E=\mathbb F_{32}$，中心商为 $F$，提升 $u$ 的平方是它的范数。十一阶标量作用保范数。外围元素在中心商非零，平方为某个 $\delta\ne0$。与 $C_8,C_{16}$ 作直积可分别取 $e=4,8$。把中心取商消去 $\delta$，可独立保留零至四个二元维数，再在第一个交叉帽上加阶一、二或四的循环因子，即覆盖 $k=10,\ldots,16$。以 $C_8=\langle z\rangle$ 作中心积、等同 $z^4$ 与 $\delta$，便在 $k=17$ 使外围元素恰为二阶。[群乘法与低层下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435283981)
+
+更高各层用十一位字记录反射的翻号位置及整平移。令 $t$ 循环移动一位，$s_i=t^is_0t^{-i}$。普通构造的翻号字为 $2046$，三个平移字依次为 $1026,96,144$。十一反射之积为恒等，因为每个坐标上的两次平移符号相反。取 $x=t^6,\ y=(t^{-1}s_0)^6$，便有 $x^2y^2=s_0$。取前 $r=1,2,3$ 个块，将平移核除以二所得格记为 $T$，各块的完整坐标格之和记为 $D$。在 $\mathbb F_2[X]/(1+X+\cdots+X^{10})$ 中，交换子坐标的三个子式分别为 $1019,544,36$，数值以二进制系数读出。因此 $T\bmod2D$ 有 $r$ 个十维不可约分量。翻转某一位以外的全部符号，再与原向量相加，给出该位投影的两倍，故 $2D=2T+[V,T]$。平移核没有非零的 $G_0$-不变二元字符，可以和前面的五维中心在共同的符号与循环置换商 $G_0=V\rtimes C_{11}$ 上独立组合。
+
+把 $2D$ 的首块再缩小 $2^m$ 倍，每次增加十一维。每块的下一层还可各取一个坐标和奇偶位。加上前述中心与循环因子提供的零至七个偏移，所得连续指数区间为 $[10+10r+11m,\,10+10r+11m+r+7]$。前两个块数给出 $20$ 至 $28$、$30$ 至 $39$；三个块从 $[40,50]$ 开始，每次向右移十一位，恰好首尾相接。
+
+第 29 层用两对“翻号字、平移字” $(15,3)$、$(63,12)$。它们的二次交换子共享一个十维分量，两行域系数之比为五。再读下一层的坐标和奇偶，三重交换子 $[[s_0,s_1],s_0]$ 与 $[[s_0,s_1],s_3]$ 分别给出 $(1,0)$、$(0,1)$。与五维中心合并后，二进平移子群的阶为 $2^{17}$；再计十维符号群及与 $C_8$ 的中心积，总指数为 $17+10+2=29$，外围平方抵消且外围元素仍非平凡。在上述标记中第二个交叉帽具有奇数阶，定向字符不能经覆盖变换群分解，群阶也排除了 $S_3$ 商，故保留了完整输运。每个 $k\ge20$ 都实现单个二阶分歧，而第 19 层的严格回升确定了最早永久指数。[完整构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435438913) · [整数复算](https://github.com/the-omega-institute/trureturing-experiments/tree/06983ec710552343d5c47937373759761c2592e1/experiments/octarcon-eleven-curvature)
+:::
 
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
 

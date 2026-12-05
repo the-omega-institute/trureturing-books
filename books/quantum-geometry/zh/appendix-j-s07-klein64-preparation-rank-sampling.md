@@ -369,6 +369,26 @@ $$
 
 取 $m=1/2$。输出 $(0,1/3)$ 的非零条目为 $1/6$ 和 $1/12$，故矩阵高度为 $12$。输出 $(0,2/3)$ 的非零条目为 $5/24$ 和 $1/24$，故矩阵高度为 $24$。两点的坐标高度都是 $3$，但矩阵高度截断在 $12$ 时只计入第一点。设矩阵高度上限为 $H$，整个 $4D$ 类在样本中的占比趋于 $4/7$。其中因 $H/8<D\le H/4$ 而新增的点占最终样本的一半，其秩二比例趋于 $1/12$。另一半包含全部 $D\le H/8$ 的输出，其秩二比例趋于 $1/4$。两者取平均得到 $1/6$。
 
+**最小偶数载荷维数的频率。** 在同一批八维输出上施加矩阵条目高度截断 $M\le H$。对每个输出反求输入盘坐标，记 $K$ 为比较族中用有理秩一输入实现该点所需的最小每叶偶数载荷维数。这样可以比较制备所需的坐标数，同时让抽样高度始终由原来的 $8\times8$ 矩阵给出。见 [@prop-ch39-klein64-payload-multiplicity]。
+
+::: {.theorem #thm-ch39-klein64-payload-frequencies title="矩阵条目高度下的最小偶数载荷维数频率" status="written-proof" proof="pf-ch39-klein64-payload-frequencies" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/390ef82e95b78e378e4fb2cae5cc90683e4cce01" source="An exact height law for outputs that need only two payload coordinates" request="https://github.com/the-omega-institute/trureturing-requests/issues/1593"}
+固定有理保留率 $m=p/q\in(0,1]$，在开或闭输出椭圆内将满足 $M\le H$ 的不同有理输出各计一次。按 $K=2,4,6$ 排列，极限比例为 $(0,1-P_2(m),P_2(m))$，其中 $P_2(m)$ 是同一截断下的原信道制备秩二极限比例。全保留时，三个比例为 $(0,3/4,1/4)$。
+
+$K=2$ 的输出数随 $H$ 按 $\Theta_m(H^2)$ 增长。全保留时，开盘与闭盘的这一计数均为 $C_0 H^2/32+O(H\log(2H))$，其中 $C_0=3/(4G)$，$G=1-1/3^2+1/5^2-\cdots$ 是卡塔兰常数。
+:::
+
+::: {.proof #pf-ch39-klein64-payload-frequencies}
+载荷分类把原信道制备秩二的输出恰好归入 $K=6$。其余输出中，反求的输入亏量为有理平方时 $K=2$（含零），否则 $K=4$。因此只需说明平方亏量的计数为二次量级。全体输出的计数为三次量级，秩二比例由前面的矩阵条目高度律给出。见 [@prop-ch39-klein64-payload-multiplicity]及 [@thm-ch39-klein64-matrix-entry-height]。
+
+全保留时，写 $(X,Z)=(a/D,b/D)$，其中 $\gcd(a,b,D)=1$。平方亏量等价于能补上一个整数坐标 $c$，使 $a^2+b^2+c^2=D^2$。在球面方程下，$\gcd(a,b,D)=1$ 等价于三元组本原。模四可知偶数 $D$ 无解，奇数 $D$ 时恰有一个奇坐标。记 $\chi$ 为模四的非主特征，令 $f(D)=D\prod_{\ell\mid D}(1-\chi(\ell)/\ell)$，乘积取遍素因子。本原三平方公式给出 $6f(D)$ 个带符号有序三元组。记赤道 $c=0$ 上的点数为 $4h(D)$。本原二平方公式给出 $h(D)=2^{\omega(D)}$（所有素因子均为 $1\bmod 4$）或 $0$（其余情形），其中 $\omega(D)$ 数不同的素因子。 [Cooper 与 Hirschhorn，定理 1、2](https://doi.org/10.1007/s11139-006-0240-6)
+
+由坐标置换，矩阵高度为 $4D$ 的那一类恰取奇坐标在 $b$ 的三元组，占全部三元组的三分之一、赤道点的一半。其余归入 $8D$。投影到 $(a,b)$ 将 $c$ 与 $-c$ 配对，赤道点各自计一次。因此闭盘两类分别有 $f(D)+h(D)$ 和 $2f(D)+h(D)$ 个输出，开盘则把两处的 $+h(D)$ 改为 $-h(D)$。例如 $D=5$ 的闭盘上，矩阵高度 $20$ 有六个输出，矩阵高度 $40$ 有十个。
+
+展开 $f(D)=\sum_{j\mid D}\mu(j)\chi(j)D/j$，先对每个 $j$ 用 $\sum_{k\le T/j,\ k\text{ 奇}} k=(T/j)^2/4+O(T/j+1)$ 求和，再用 $1/G$ 的欧拉乘积，得 $\sum_{D\le T,\ D\text{ 奇}} f(D)=T^2/(4G)+O(T\log(2T))$。赤道校正的总量至多为 $\sum_{D\le T}\tau(D)=O(T\log(2T))$，其中 $\tau(D)$ 是因数个数。分别取 $T=H/4$ 和 $T=H/8$，主项系数即为 $\bigl(1/4^2+2/8^2\bigr)/(4G)=C_0/32$。
+
+对一般固定保留率 $p/q$，衰减与逆映射分别给出 $D\le qD_{\rm in}$ 和 $D_{\rm in}\le pD$，其中 $D_{\rm in}$ 是输入坐标高度。因 $4D\le M\le8D$，矩阵高度截断下的平方亏量计数夹在两个全保留坐标高度计数之间，截断分别为 $H/(8q)$ 和 $pH/4$。两者均按 $H^2$ 增长，这由对 $f(D)$ 的同一求和式得到。除以三次量级的总输出数，$K=2$ 所占比例便趋于零。 [完整推导](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/390ef82e95b78e378e4fb2cae5cc90683e4cce01)
+:::
+
 ### 二进输出网格作为采样对照
 
 ::: {.proposition #prop-ch39-klein64-dyadic-output-rank title="精确二进输出网格的制备秩二比例" status="written-proof" proof="pf-ch39-klein64-dyadic-output-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, direct dyadic output grid" request="https://github.com/the-omega-institute/trureturing-requests/issues/1532"}
@@ -396,3 +416,34 @@ $$
 :::
 
 同一个输出点的最小制备秩由它的输入原像决定。改变采样坐标，改变的是哪些点获得等权。例如 $r=1/2$、$n=1$ 时，直接在输出网格上选 $a$ 为偶、$b$ 为奇的点，就在输入分子中再给相干坐标添一个因子二，约分后的赋值差至少为二。若先按共同分母在输入圆盘取点，各点的权重随映射一起带到输出，极限仍为 $1/3$。
+
+### 两坐标制备的输出纯度 {#sec-klein64-two-coordinate-purity}
+
+在全保留率 $m=1$ 下，[载荷坐标判据](#prop-ch39-klein64-payload-multiplicity)给出两坐标有理纯制备的条件：$1-X^2-Z^2$ 是有理数的平方，允许为零。把缺少的坐标补成 $Y=\pm\sqrt{1-X^2-Z^2}$，就得到单位球面上的两个点。它们投影到同一个输出 $(X,Z)$，在赤道 $Y=0$ 上则合为一个点。纯度仍由原来八维输出矩阵 $\rho=S(X,Z)\otimes I_4/4$ 计算。
+
+::: {.theorem #thm-ch39-klein64-two-coordinate-purity title="两坐标制备的极限输出纯度" status="written-proof" proof="pf-ch39-klein64-two-coordinate-purity" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d" source="square-purity.md, Direction and purity under either height cutoff" request="https://github.com/the-omega-institute/trureturing-requests/issues/1595"}
+取全保留率 $m=1$。在上述两坐标可制备的输出中，等权抽取矩阵条目高度 $M\le H$ 的不同输出，其中 $M$ 是 $\rho$ 全部条目的最小公分母。无论是否计入圆周，$H\to\infty$ 时，$(X,Z)$ 的分布都弱收敛到单位球面归一化面积在该平面上的投影。对纯度 $P=\operatorname{tr}(\rho^2)=(1+X^2+Z^2)/8$，极限累积分布为
+$$
+\Pr(P\le u)=
+\begin{cases}
+0,& u<1/8,\\
+1-\sqrt{2-8u},&1/8\le u\le1/4,\\
+1,& u>1/4.
+\end{cases}
+$$
+极限均值为 $5/24$，中位数为 $7/32$。
+:::
+
+::: {.proof #pf-ch39-klein64-two-coordinate-purity}
+用互素高斯整数对 $(\alpha,\beta)$ 参数化有理球面，每个点恰有四个相差公共高斯单位的代表。令 $S_0=|\alpha|^2+|\beta|^2$，则
+$$
+(X+iY,Z)=\left(\frac{2\alpha\overline\beta}{S_0},\frac{|\alpha|^2-|\beta|^2}{S_0}\right).
+$$
+[高度参数化](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-scaled-square-height-md)给出约分因子 $\delta$，两范数均为奇数时为 $2$，其余为 $1$。投影的共同分母为 $D=S_0/\delta$，因为若素数整除两个投影分子及分母，球面方程迫使它也整除第三个分子。[矩阵高度公式](#thm-ch39-klein64-matrix-entry-height)给出 $M=cD$，其中 $c=4$ 或 $8$。$\delta$ 和 $c$ 均由高斯整数对模 $4$ 的剩余类确定。因此每个容许的剩余类对应四维球 $S_0\le\delta H/c$。
+
+在每个剩余类内按方向限制四维球，例如只取投影落入某矩形的方向。将球半径缩放为一后，所得半代数区域固定，半径为 $R$ 时的格点数等于体积主项加 $O(1+R^3)$ 的误差。用高斯理想的莫比乌斯反演筛出互素对。公共理想与 $4$ 互素，除以其生成元后，高斯整数对落入一个固定剩余类，保持球面方向，半径缩为 $R/\sqrt{N\mathfrak a}$，其中 $N\mathfrak a$ 是理想范数。范数至多 $v$ 的理想有 $O(v)$ 个，故误差之和为 $O(H^{3/2})$，补足主项级数的尾项为 $O(H)$。主项级数的欧拉乘积 $\prod_{\mathfrak p\nmid 4}(1-(N\mathfrak p)^{-2})$ 为正。各剩余类的主项带有同一个方向体积分数，故归一化后得到四维球的均匀方向。对均匀方向，复平面极坐标给出 $|\alpha|^2/S_0$ 在 $[0,1]$ 上均匀，辐角差独立且均匀。于是 $Z$ 在 $[-1,1]$ 上均匀，且与方位角独立，这正是球面面积分布。赤道面积为零，计数时赤道升点的比例趋于零。其余升点两两投到同一输出，故每个不同输出等权计数仍给出同一投影极限。
+
+按球面对称性，$W=|Y|$ 在 $[0,1]$ 上均匀。对原矩阵求平方的迹得 $P=(2-W^2)/8$，故区间内的分布函数为 $\Pr(W\ge\sqrt{2-8u})$。积分得均值 $(2-1/3)/8=5/24$，取 $W=1/2$ 得中位数 $7/32$。
+
+[原书面证明及局部方向估计](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-square-purity-md) · [固定枚举记录](https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/c241795945fdcb57370aa53e32b02b4442fd779d#file-direction-enumeration-txt)
+:::

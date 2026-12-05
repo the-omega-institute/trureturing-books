@@ -430,6 +430,51 @@ If $A=1$, every first-list degree is at least two. Indeed if $d_i\le1$, the two 
 
 The lower bound uses the same $n$ complementary witness pairs from one odd word. A truthful first word may be taken from any one of those pairs. Retrying marked erasures within the same batch gives the upper additive term $f$, and first-attempt erasures give its lower counterpart.
 
+### The first finite separation in four coordinates {#ou-spin-coordinate-four-zero-prefix}
+
+Take $n=4$ in the exact binary query model above, with calibrated coordinate $x_0$. This subsection gives a written argument and a finite computational certificate, not formalized in this book. At the $i$-th positive zero ordinate $\gamma_i$, take $x_0,x_1,x_2$ from the signs of $\cos(\gamma_i\log p)$ at $p=2,3,5$, with bit one for a negative sign. Set $x_3=x_0+x_1+x_2$ in $\mathbb F_2$. The fourth bit is imposed by even parity rather than taken from a fourth prime phase. Let $S_j$ be the set of addresses occurring among the first $j$ ordinates. The distinct allowed queries on this space are $x_0$, $x_0+x_1$, $x_0+x_2$ and $x_1+x_2$, since comparing $x_3$ to any other coordinate duplicates one of the last three forms. The calibrated repeated read and pair comparisons share a budget of two flips.
+
+The following table gives both exact budgets with no erasures. Each row applies through the index before the next row, and the last row applies at every larger prefix. The displayed words are the three free bits.
+
+| First index | Newly occurring word | Fully adaptive | Two batches |
+| ---: | :---: | ---: | ---: |
+| 1 | 111 | 0 | 0 |
+| 3 | 011 | 5 | 5 |
+| 4 | 110 | 8 | 8 |
+| 5 | 101 | 8 | 8 |
+| 8 | 010 | 9 | 10 |
+| 12 | 001 | 9 | 10 |
+| 17 | 100 | 10 | 10 |
+| 55 | 000 | 10 | 10 |
+
+The first separation is at $\gamma_8$. At $\gamma_{17}$ both budgets have reached their full-support value, and the eighth address appears at $\gamma_{55}$. With at most $f$ marked erasures, add $f$ to both columns on each nonsingleton support. Use the batch convention above: retry the same query after an erasure without advancing the scheduled list or changing queries in response to binary replies within that batch. Retries give the upper bound; an adversary who erases the first $f$ attempts and then retains the original hard no-erasure instance gives the lower bound. A singleton support already specifies the address, so no query is attempted and its budget remains zero; on the full eight-point support both budgets are $10+f$.
+
+**Certifying the zero addresses.** Read the first 55 entries of [Odlyzko's `zeros1` table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1) in their original order, indexed from one, without sorting or deduplication. The [source page](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/index.html) lists the first 100,000 zeros with accuracy $3\cdot10^{-9}$. The certificate takes the source's zero indexing and error bound as trusted inputs; the rational calculations below certify the signs implied by those intervals without re-establishing the zero locations. For a tabulated ordinate $g$, bound $1/2+\gamma\log p/\pi$ using $\gamma\in[g-3\cdot10^{-9},g+3\cdot10^{-9}]$. Use the constant intervals with endpoints $m/10^{12}$ and $(m+1)/10^{12}$ for the respective lower numerators
+$\log 2:693147180559$, $\log 3:1098612288668$, $\log 5:1609437912434$, and $\pi:3141592653589$. For the logarithms these follow by summing the first 48 terms of $2\sum_{\ell\ge0}u^{2\ell+1}/(2\ell+1)$ with $u=(p-1)/(p+1)$, bounding the tail by $2u^{97}/(97(1-u^2))$. For $\pi$ use $16\arctan(1/5)-4\arctan(1/239)$ with 16 alternating terms in each arctangent and the first omitted terms as error bounds. For reproduction, parse each nine-place table decimal exactly as $g_i=h_i/10^9$ with integer $h_i$. Write $m_p,m_\pi$ for the lower numerators of the corresponding logarithm and $\pi$. For every $1\le i\le55$ and $p\in\{2,3,5\}$, the exact rational endpoints are
+
+$$
+\ell_{i,p}=\frac12+\frac{(h_i-3)m_p}{10^9(m_\pi+1)},\qquad
+r_{i,p}=\frac12+\frac{(h_i+3)(m_p+1)}{10^9m_\pi}.
+$$
+
+Set $k_{i,p}=\lfloor\ell_{i,p}\rfloor$ and check by integer cross multiplication that
+
+$$
+k_{i,p}+\frac8{10^4}<\ell_{i,p}\le r_{i,p}<k_{i,p}+1-\frac8{10^4}.
+$$
+
+These 165 endpoint pairs and their integers $k_{i,p}$ constitute the finite sign certificate. All satisfy these strict inequalities and lie in single open unit intervals. Arbitrary-precision integers and rationals suffice for the constant bounds, integer division and comparisons; no floating-point cosine or floor is needed. On each interval, $\cos(\gamma_i\log p)$ has sign $(-1)^{k_{i,p}}$, so $k_{i,p}\bmod2$ is the sign bit. Accumulating the resulting addresses gives $S_j$ and reproduces every address in the prefix, including the table's first appearances.
+
+**Reproducing the exact query counts.** For a support $S$, maintain $b_x\in\{-1,0,1,2\}$ for each three-bit word $x$, where $-1$ means absent and any other value counts its remaining flips. Initialize $b_x=2$ for $x\in S$ and $-1$ elsewhere. For a query $q$ and reply $v$, update to $b'_x=\max(-1,b_x-\mathbf 1_{\{q(x)\ne v\}})$. The adaptive predicate $A_d(b)$ is true if at most one word remains. Otherwise $A_0(b)$ is false, and $A_d(b)$ for $d>0$ is the disjunction over the four queries of the conjunction of $A_{d-1}(b')$ for replies $v=0,1$. This is necessary and sufficient for feasibility at depth at most $d$. The induction starts by stopping with zero or one candidate, while multiple candidates cannot be distinguished with no queries. At the induction step a successful strategy has a first query whose two reply branches both succeed within $d-1$ further queries; conversely the two successful substrategies can be attached to that first query. The remaining budgets record each candidate's discrepancies with the replies exactly, so no other history is needed.
+
+Let $T_L(S)$ denote two-batch feasibility at total length at most $L$. Loop over first lengths $a=0,\ldots,L$ and the nonnegative four-part multiplicities of sum $a$. Arrange the list in the query order given above. For each distinct first word $y$ at distance at most two from a prediction $w_x$ with $x\in S$, set $b_x=2-d_H(y,w_x)$ and discard negative values. Check whether at least one four-part second multiplicity of sum $L-a$ has prediction distance at least $b_x+b_z+1$ for every remaining pair $x\ne z$. The pairwise check is exact because intersecting binary balls would give a common possible report, and distance at most the sum of the radii suffices to construct such a report by splitting the differing coordinates. Accept a first multiplicity, and hence set $T_L(S)$ true, only if the check succeeds for every feasible $y$. Necessity follows because a successful strategy must choose a second list with disjoint error balls for every first reply word. For sufficiency, select a passing second list: each final report then belongs to at most one address. One may fix the order inside a batch since permuting a list permutes its answer coordinates and preserves distances. A shorter allowed second list can be padded to the tested length. For each table row, evaluate $A_L$ and $T_L$ for lengths $0,\ldots,10$ using that row's cumulative support and take their first successful lengths.
+
+Every nonsingleton support has $5\le H_2(S,0)\le J_2(S,0)\le10$, where $H_2(S,0)$ and $J_2(S,0)$ are the adaptive and two-batch optima on this support. For the lower bound five, take any two addresses. If the depth is at most four, pad to four queries, follow the first address truthfully for the first two, then let the second address answer truthfully for the last two. Each address needs at most two flips to produce this same path, so its leaf cannot distinguish them. The upper bound ten follows from the full-support construction below, since restricting support cannot increase the budget. With two addresses, repeating a query that separates them five times also gives the exact value five.
+
+The full-support value ten has the following direct construction. With the pair forms denoted by $u=x_0+x_1$, $v=x_0+x_2$ and $u+v$, the first batch reads the calibrated bit twice, $u$ and $v$ twice each, and $u+v$ once. The four pair answer words have minimum distance three. If the first calibrated bits disagree, each sign spends one flip and at most one pair address matches within the one remaining flip. Three calibrated reads finish. If the calibrated bits agree and the pair word matches exactly, only that pair address survives. The two signs have remaining budgets two and zero, and three calibrated reads distinguish them. Otherwise only the repeated calibrated value is viable, each pair candidate has at most one flip left, and at most one has one left. Ask $u,v,u+v$ once each. The new predictions of different pair addresses have distance two, exceeding the sum of their remaining budgets. This gives the two-batch upper bound with seven first and three second queries.
+
+There is a direct lower bound at $S_{17}$. Among the four words with $x_0=1$, all four values of $(u,v)$ occur. The word $101$ also has its complementary address in the support, with free bits $010$. In a strategy of depth $L$, pad to depth $L$ and follow the truthful path for $101$ for its first $L-2$ queries. Each distinct alternative must disagree on at least three of these replies. Otherwise let that alternative give the truthful last two replies. The center $101$ can copy those replies using at most two flips, leaving both labels possible at the same leaf. The complementary address therefore requires three calibrated reads in the prefix. With $x_0=1$ fixed, the three other values of $(u,v)$ differ from the center on the three two-element subsets of the pair forms. If the form counts are $a,b,c$, this forces $a+b,a+c,b+c\ge3$ and hence $a+b+c\ge5$. The prefix has length at least eight, so $L\ge10$.
+
 ### A fixed odd parity can serve as the calibrated bit {#ou-spin-coordinate-fixed-odd-parity}
 
 Replace the fixed coordinate read by a separately supplied read of a known fixed binary function $\alpha(x)$, still counting one query per attempt and sharing the same $e,f$ budgets. The general bounds, asymptotic law and both exact two-flip values above need only that $\alpha$ separates every complementary pair: $\alpha(x+\mathbf1)=1-\alpha(x)$. The virtual path can prescribe either bit and select its matched representatives by $\alpha$. For the odd-tail upper bound, omit any one coordinate; a complementary pair of tails extends by the even-weight condition to precisely two complementary full addresses. The decoded value of $\alpha(x)$ selects one. The cubic-graph constructions already recover the pair class of the full address before selecting the representative.
@@ -473,7 +518,57 @@ For $m=2$ the exact real sign margin is $\eta\cos\theta=\eta(1-\delta^2/2)$ in t
 
 For three distinct TFT tokens in the binary model, $j$ is the parity of their three lift signs. A controlled product with the registered reference and a real report inside the strict margin supplies this bit on the even address support of the [calibrated comparison theorem](#ou-spin-coordinate-fixed-odd-parity) when the three token signs are the specified address coordinates. The deterministic allowance for erroneous or erased replies in that theorem is a separate property of the reply stream. A stochastic shot model needs its own bound on the probability of exceeding that allowance. A representation reads the central phase it actually carries. In particular, the Spin covering sign maps to the identity in the vector representation, and a three-letter word cancels a uniform twist of order three even with exact phase observations.
 
-**One extra word for the even-fiber TFT design.** In the generic signed-matrix model for $\mathrm{SO}(2k)$ with $k\ge2$, suppose every token occurs in at least one training triple, and observe all six ordered signed matrix products of every training triple in fixed coordinates. Let $H$ be the incidence matrix of the training triples and let $K=\ker_{\mathbb F_2}H$. A reliable signed read of a word with occurrence row $\nu$ leaves the ambiguity $K\cap\ker\nu$. For the full lifted affine design with base dimension $d\ge2$ and even fiber length $s$, the stated center-label classification gives the one-dimensional kernel generated by $u(x,a)=a\bmod2$. An existing training triple has fiber labels $a,b,-a-b\bmod s$, which pair to zero with $u$. Instead, fix three distinct base labels and select one token with fiber label $1$ and the other two with fiber label $0$. The occurrence row pairs to one with $u$, so a reliable signed read of that word removes the generic residual ambiguity. [TFT, *Central ambiguity*](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1011) and [*Center labels on an affine design*](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1062)
+**One extra word for the even-fiber TFT design.** In the generic signed-matrix model for $\mathrm{SO}(2k)$ with $k\ge2$, take a finite token set and a finite set of training triples, each consisting of three distinct tokens, with every token occurring in at least one triple. Observe all six ordered signed matrix products of each triple in fixed coordinates. Let $H$ be the binary incidence matrix, with training triples as rows and tokens as columns, $H_{\tau j}=1$ exactly when $j\in\tau$, and put $K=\ker_{\mathbb F_2}H$. A reliable signed read of a word with occurrence row $\nu$ leaves the ambiguity $K\cap\ker\nu$. The [complete derivation below](#ou-spin-tft-affine-fiber-proof) proves that for the full lifted affine design with base dimension $d\ge2$ and positive even fiber length $s$, $K$ is generated by $u(x,a)=a\bmod2$. An existing training triple has fiber labels $a,b,-a-b\bmod s$, which pair to zero with $u$. Instead, fix three distinct base labels and select one token with fiber label $1$ and the other two with fiber label $0$. The occurrence row pairs to one with $u$, so a reliable signed read of that word removes the generic residual ambiguity. The signed-matrix fiber statement and affine center-label classification are due to the TFT project, in its [*Central ambiguity*](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1011) and [*Center labels on an affine design*](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1062). These private source links provide attribution; the argument on this page suffices to check the results used here.
+
+#### The fiber calculation for the TFT application {#ou-spin-tft-affine-fiber-proof}
+
+Here is an independently checked derivation of those TFT results, as a written argument, not formalized in this book. First we show that on an open dense set the observation fiber of any finite training system above is exactly the sign action of $K$, then compute the binary kernel of the full lifted affine design.
+
+**Recovering the rotations up to signs.** Assign each token $j$ a rotation $X_j\in\mathrm{SO}(2k)$. Fix one token and a training triple containing it, and write its rotations as $X,Y,Z$. The six records are $XYZ,XZY,YXZ,YZX,ZXY,ZYX$, all matrices retaining their overall signs in fixed coordinates. Put $U=YZX$ and $V=ZYX$; the records also include $XUX^{-1}=XYZ$ and $XVX^{-1}=XZY$. Any other assignment with identical records satisfies $X'UX'^{-1}=XUX^{-1}$ and $X'VX'^{-1}=XVX^{-1}$, so $X^{-1}X'$ commutes with $U,V$. Their joint real commutant is generically the scalars, as follows.
+
+Every rotation in $\mathrm{SO}(2k)$ is conjugate to a rotation on $k$ mutually orthogonal oriented planes. On the torus of these rotations choose a signed permutation $M$ of the angles with two cycles, of lengths $1$ and $k-1$, each with one sign reversal. An orientation-preserving matrix $P$ realizes $M$ by swapping planes and reflecting one coordinate in each of two planes: swapping two planes of dimension two has positive determinant, as does the product of two reflections. Traversing either signed cycle once negates a coordinate, so neither cycle has a nonzero fixed vector, and $M-I$ is invertible on $\mathbb R^k$. Given any angle vector $w$, take a torus rotation $Y$ of angle vector $(M-I)^{-1}w$. Then $PYP^{-1}Y^{-1}$ has angle vector $w$. Conjugating gives every rotation as a commutator. Hence every prescribed pair $U_0,V_0\in\mathrm{SO}(2k)$ can be realized: choose $Z,Y$ with $ZYZ^{-1}Y^{-1}=V_0U_0^{-1}$, and take $X=(YZ)^{-1}U_0$. Then $YZX=U_0$ and $ZYX=V_0$.
+
+Take $U_0$ with distinct plane angles in $(0,\pi)$. Its complex spectra on different planes are disjoint, so a real matrix in its commutant must be block diagonal, with plane blocks $A_i=a_iI+b_iJ$, where $J$ is the quarter-turn. Choose a skew-symmetric $S$ whose block between successive planes is $B=\operatorname{diag}(1,2)$, with reverse block $-B^\top$ and all other blocks zero. Commuting with $S$ gives $A_iB=BA_{i+1}$. Its diagonal entries give $a_i=a_{i+1}$ and its off-diagonal entries give $2b_i=b_{i+1}$ and $b_i=2b_{i+1}$, hence $b_i=b_{i+1}=0$. Following the successive planes shows that the joint real commutant of $U_0,S$ is exactly $\mathbb RI$.
+
+Write $[A,Q]=AQ-QA$, put $n=2k$, and let $V_0=\exp(\varepsilon S)$. The linear map
+
+$$
+L_\varepsilon:M_n(\mathbb R)\longrightarrow M_n(\mathbb R)^2,
+\qquad A\longmapsto\bigl([A,U_0],\varepsilon^{-1}[A,V_0]\bigr)
+$$
+
+converges as $\varepsilon\to0$ to $A\mapsto([A,U_0],[A,S])$. The limiting map has kernel $\mathbb RI$ and rank $n^2-1=(2k)^2-1$, so a minor of that order is nonzero. This minor stays nonzero for sufficiently small positive $\varepsilon$. Removing the nonzero scaling of the second component leaves the kernel unchanged, and scalars always lie in the kernel. Thus a joint real commutant equal to $\mathbb RI$ occurs for an actual pair of rotations.
+
+In the map $A\mapsto([A,YZX],[A,ZYX])$, choose a minor of order $(2k)^2-1$ that is nonzero at this witness. It is a real analytic function of $X,Y,Z$ and is nonzero somewhere by the realization of every rotation pair. For each token fix one training triple containing it, and regard its chosen minor as a function on the full assignment space. Since the triple contains distinct tokens, its three rotations can be assigned independently, so the function remains nonzero somewhere. On the connected real analytic manifold $\mathrm{SO}(2k)^{\mathcal T}$, the nonzero locus of a real analytic function that is not identically zero is open dense, where $\mathcal T$ is the finite token set. Intersect these loci for all tokens; this finite intersection is still open dense. There each $X_j^{-1}X'_j$ is a scalar rotation, hence $\pm I$. Writing $X'_j=(-1)^{h_j}X_j$, equality of the products in every triple requires the product of its three signs to be positive, exactly $Hh=0$.
+
+Conversely, for every $h\in\ker_{\mathbb F_2}H$, set $X'_j=(-1)^{h_j}X_j$. Since $2k$ is even, $X'_j$ still lies in $\mathrm{SO}(2k)$. Every ordered product of a triple $\tau$ acquires just the central factor $(-1)^{\sum_{j\in\tau}h_j}=1$, so all six records are preserved. Thus on the open dense set above the observation fiber is exactly $\{((-1)^{h_j}X_j)_{j\in\mathcal T}:h\in K\}$; every kernel label is feasible as well as necessary.
+
+**Computing the kernel.** For the full lifted affine design take positive even $s$ and $d\ge1$, with tokens $(x,a)\in\mathbb F_3^d\times\mathbb Z/s\mathbb Z$. For every base affine line with points $x,y,z$, the training triples use all $a,b\in\mathbb Z/s\mathbb Z$ and set the third fiber label to $-a-b$. Here the columns of $H$ are indexed by $(x,a)$; each row has ones at $(x,a),(y,b),(z,-a-b)$ and zeros elsewhere. Thus $h\in K$ exactly when
+
+$$
+h(x,a)+h(y,b)+h(z,-a-b)=0
+\qquad\text{in }\mathbb F_2
+$$
+
+for every base line and all $a,b$. Put $t_x=h(x,0)$ and write $h(x,a)=t_x+v_x(a)$, so $v_x(0)=0$. The equations with $a=b=0$ give $t_x+t_y+t_z=0$ on every base line. Subtract that equation from the full fiber equation. Setting either $a$ or $b$ to zero gives $v_x(a)=v_y(a)=v_z(-a)$. Taking $b=-a$ also gives $v_x(a)=v_y(-a)$. Hence all three functions on that line coincide and are invariant under negation. Every pair of distinct base points lies on a line, so there is one common function $v$. The full fiber equation now gives $v(a+b)=v(a)+v(b)$. The cyclic group is generated by $1$, so $v(a)=b_0(a\bmod2)$, with $b_0=v(1)\in\mathbb F_2$; positive even $s$ makes parity well defined modulo $s$.
+
+If $d\ge2$, every point lies in an affine plane. Summing the three lines in one parallel class gives a total intercept sum of zero on the plane. Summing the four lines through a point $x$ counts every other point once and that point four times. In $\mathbb F_2$ this sum is the plane total plus $t_x$, so $t_x=0$. Thus all intercepts vanish, and
+
+$$
+K=\{h:h(x,a)=b_0(a\bmod2),\ b_0\in\mathbb F_2\}
+=\langle u\rangle,\qquad u(x,a)=a\bmod2.
+$$
+
+For the converse, the three fiber labels sum to zero modulo $s$, and even $s$ makes their parity sum zero. Both labels therefore lie in the kernel, and $u\ne0$, so the kernel has dimension one.
+
+When $d=1$, the base has a single line, whose three points can be labeled $0,1,2$. The same common-slope argument applies, but the intercepts satisfy just $t_0+t_1+t_2=0$. The complete characterization is
+
+$$
+K=\{h:h(x,a)=t_x+b_0(a\bmod2),\quad
+t_0+t_1+t_2=0,\quad t_0,t_1,t_2,b_0\in\mathbb F_2\}.
+$$
+
+Every such label gives zero in each training equation. Two intercepts and one slope are therefore independent choices, giving dimension three; one extra word sign cuts the dimension by at most one and cannot remove all ambiguity. This explains the restriction $d\ge2$ in the one-extra-word conclusion above.
 
 ## Fixed parity packets and the all-q category optimum {#ou-spin7-category-counts}
 
