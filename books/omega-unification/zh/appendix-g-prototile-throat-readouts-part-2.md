@@ -132,3 +132,13 @@ $$
 <a id="mirror-arc-qomega-shot-aperture-tradeoff"></a>
 
 **模型 · 两条路的钟差变小时，需要重复多少次二值测量？** 对同端点、同长度、同带符号旋量输运的两条 Octarcon 路径，记校准后的延迟为 $x>y>0$，钟差为 $\delta=x-y$。在前八对共轭零点的十六个带号高度上取任意固定的 $16\times16$ 有序联合概率表，两端边缘各自在十六个高度上均匀。每次试验从同一表重新独立抽取一对。每次在增益 $|t|\le H$ 下选实部或虚部，读一个取值 $\pm1$ 的结果，给定此前所有设置与读数及本次设置，其条件均值为所选的 $\mathbb E e^{it(xX-yY)}$ 分量。设 $Hx\ge A_0>0$、$\delta/x$ 足够小且边缘均匀。以置信度 $1-\alpha$ 将每格概率估到绝对误差 $\epsilon$，最坏情形所需的次数为 $\Theta\!\left(\epsilon^{-2}\max\{1,(H\delta)^{-2}\}\log(1/\alpha)\right)$，其中 $0<\epsilon\le1/1024$、$0<\alpha\le1/4$。常数可依赖 $A_0$ 和这八对高度。下界允许根据此前读数选择增益和探测器，上界只需独立随机选设置。在书中[腰环外](https://github.com/the-omega-institute/trureturing-books/pull/7607)和[从腰环斜向出发](https://github.com/the-omega-institute/trureturing-books/pull/7617)的构造中，$x=\Theta(L^2)$，而 $\delta$ 分别为 $\Theta(L^4)$ 和 $\Theta(L^6)$。取 $H$ 与短路径长度 $L$ 的 $L^{-2}$ 成正比，固定精度和置信度时，腰环外需要 $\Theta(L^{-4})$ 次，从腰环斜向出发需要 $\Theta(L^{-8})$ 次。原因在于等延迟时不可见的联合分布扰动，在差分增益 $H\delta$ 的一阶才出现，而二值采样的标准误差按次数的平方根倒数下降。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427583451)
+
+<a id="mirror-arc-qomega-small-aperture-moment-cost"></a>
+
+当[共同增益的最大值](#mirror-arc-qomega-shot-aperture-tradeoff)连第一臂的相位也无法充分展开时，恢复全部联合概率需要多少次独立测量？令 $A=Hx$、$r=(x-y)/x$、$B=Ar$，其中 $0<y<x$，每发选择 $|t|\le H$ 并读取正弦或余弦的一个二值结果。在前八对零点的十六个带号高度上，两路的边缘分布各自已知，对全部十六个高度赋予正概率，且在同时将该路各高度翻号时保持不变。两路的联合分布可以是这两个给定边缘的任意耦合。采用精确标定。对充分小的 $A,r>0$，若要求各格误差至多 $\epsilon$、失败概率至多 $\alpha\le1/4$，在所有可行的联合分布中，最坏情形所需发数的阶为
+$$\Theta\!\left(\frac{\log(1/\alpha)}{\epsilon^2r^2A^{450}}\right)=\Theta\!\left(\frac{\log(1/\alpha)}{\epsilon^2B^2A^{448}}\right).$$
+这里 $\epsilon>0$ 需足够小以容许在给定边缘内扰动，两臂每次均从同一固定联合分布取得新样本。渐近常数和适用邻域尚未给出实用数值。
+
+`CERT` 同时反号下，零边缘扰动的偶、奇部分分别有 $113,112$ 维。反射第二指标，把交换反对称的列除以 $r$。偶块取 $2,4,\ldots,226$ 阶矩，奇块取 $3,5,\ldots,225$ 阶矩。真实零点的区间运算验证，两组归一化矩阵在 $r=0$ 处的极限均可逆。分别选 $d=113,112$ 个增益 $t_j=Hj/d$，范德蒙德矩阵将余弦、正弦的均值误差放大至多 $O(r^{-1}A^{-226})$、$O(r^{-1}A^{-225})$ 倍。此处余弦读数的方差为 $O(A^2)$，于是两种读数达到同一发数阶。
+
+`ARGUED` 对每个已知的小 $r>0$，可在 $112$ 维奇块中选择一个扰动，使 $3$ 至 $223$ 阶的 $111$ 个奇矩同时为零。已知边缘已消去一次矩。其同步可见部分大小为 $O(r)$，因为前 $64$ 个同步奇矩可从互异正频率上恢复该部分。对于整个增益窗口，所得两个备选分布的余弦读数完全相同，正弦均值最多相差 $O(\epsilon r A^{225})$。逐发相对熵上界对所有历史均成立，故自适应选取增益也不能降低上述最坏情形的阶。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427724531)
