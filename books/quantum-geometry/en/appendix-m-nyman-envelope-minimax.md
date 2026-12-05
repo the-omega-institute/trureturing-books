@@ -738,4 +738,95 @@ The unique optimal center is $A^{-1}\widehat q_7$. This refined box's subunit li
 
 **Evidence boundary for the seventh-order group.** Independent exact reconstruction completed before reading this group's producer inputs, then matched all $58$ component moments, $277$ power moments, $277$ positive masses and $76729$ first-cutoff kernel coefficients. Independent $320$-bit interval replay used its own reconstructed moments and freshly inverted every native finite Gram at all $994$ cutoffs; all budgets and $4970$ individual term intervals overlap the original calculations. Separate replay checked complete endpoints, every limiting kernel sign and the infinite tail; the signed-reciprocal, native-rank and periodic-phase audit passed $5255$ exact assertions. Strict decimal bounds are compared with outward dyadic endpoints. These support manual mathematical arguments and remain distinct from Lean/kernel verification. [Seventh-order derivation and evidence scope](https://github.com/the-omega-institute/trureturing-books/issues/7990).
 
+**Refining an inherited factor: cubic $\Phi_{24}$ also controls the first cutoff.** The first-cutoff obstruction does not require another increase in the order for the new factor $\Phi_{30}$. Retain its seventh-order reciprocal, order-127 $\Phi_{29}$, seventh-order $\Phi_{28}$, fifteenth-order $\Phi_{27}$, cubic $\Phi_{20},\Phi_{21},\Phi_{22},\Phi_{26}$, order-63 $\Phi_{23}$, seventh-order $\Phi_{25}$, every other inherited factor and both original quadrature factors. Raising only the $\Phi_{24}$ reciprocal from first to third order already gives complete squared error below one throughout the new box at every invertible cutoff. This remains a **manual derivation, not formalized in Lean**.
+
+For $0\le x\le1$, put
+
+$$
+\begin{aligned}
+f_{24}&=1-x^4+x^8=\tfrac34+(x^4-\tfrac12)^2,\quad z_{24}=1-f_{24}=x^4(1-x^4)\in[0,1/4],\\
+h_{24,1}^-&=1+z_{24},\quad h_{24,1}^+=h_{24,1}^-+\tfrac43z_{24}^2,\\
+h_{24,3}^-&=1+z_{24}+z_{24}^2+z_{24}^3,\quad h_{24,3}^+=h_{24,3}^-+\tfrac43z_{24}^4,\\
+f_{24}h_{24,3}^-&=1-z_{24}^4,\quad f_{24}h_{24,3}^+-1=\tfrac13z_{24}^4(1-4z_{24})\ge0.
+\end{aligned}
+$$
+
+Thus $0<h_{24,3}^-\le1/f_{24}\le h_{24,3}^+$. With $a=z_{24}^2(1+z_{24})\ge0$, we have $h_{24,3}^--h_{24,1}^-=a$ and $h_{24,1}^+-h_{24,3}^+=(1-4z_{24})a/3\ge0$. The new factor width equals $z_{24}^2\le1/16$ times the old width; this factor-sixteen improvement concerns that factor alone and does not scale the complete error.
+
+Write $\widetilde H^{\pm}$ for the result of replacing that single factor in the polynomial product $H_{30,7}^{\pm}$, without introducing a new rational quotient. Rebuild $\widetilde L,\widetilde U,\widetilde D,\widetilde m,\widetilde b,\widetilde q,\widetilde\omega,\widetilde{\mathcal C},\widetilde{\mathcal B}$ using this section's complete integral formulas, where $\widetilde q$ is the new midpoint and the Jacobian remains $4t^3$. The reciprocal product degrees are $6873,7150$; $\widetilde D,\widetilde m$ have degree $28615$, and component integrands have degree at most $29722$. Recompute all $58$ component moments, $277$ power moments and $277$ strictly positive masses; all $29$ midpoint coordinates change. We still have
+
+$$
+\widetilde b=Z\widetilde\omega,\qquad
+q-\widetilde q\in\widetilde{\mathcal C}\subseteq\widetilde{\mathcal B},\qquad
+\pm\widetilde b\in\widetilde{\mathcal C}.
+$$
+
+Nonnegative products give $\widetilde L\ge L_7$ and $\widetilde U\le U_7$; the same translated-box argument gives $\widetilde q+\widetilde{\mathcal B}\subseteq\widehat q_7+\mathcal B_7$. This does not directly transfer the old cutoff-center error bounds, because the center changes too.
+
+Let $\widetilde y_M=\mathsf J_M\widetilde q$ and use the new midpoint to define the complete squared direction error
+
+$$
+\widetilde{\mathcal F}_M(e)
+=\widetilde y_M^{\top}A\widetilde y_M
+-2\widetilde y_M^{\top}(\widetilde q+e)
++(\widetilde q+e)^{\top}A^{-1}(\widetilde q+e).
+$$
+
+It still compares two affine directions in the same real $L^2(0,\infty)$; only $e=q-\widetilde q$ gives the actual minimizing direction. The native $S_{30},Q,Z,A_M,A$ are unchanged, so invertibility still holds exactly at integer $M\ge30$. All $76729$ first-cutoff kernel coefficients are positive, with exact minimum $2$, and
+
+$$
+0.92604050<\widetilde b^{\top}\mathsf J_{30}\widetilde b<0.92604051.
+$$
+
+This anchor energy alone does not prove an upper bound on the complete direction error.
+
+**Complete finite budgets and the infinite tail.** Define $\widetilde W(J)=\sum_{i,j}|(Z^{\top}JZ)_{ij}|\widetilde\omega_i\widetilde\omega_j$. Set $N=8192$ and $\widetilde d_M=\widetilde y_M-\widetilde y_N$, and recompute the same five-term sufficient budget
+
+$$
+\begin{aligned}
+\widetilde{\mathcal F}_M(e)&\le\widetilde C_M:=\widetilde W(\mathsf J_N)
++2\sum_i\widetilde\omega_i|(Z^{\top}\widetilde d_M)_i|
++\widetilde d_M^{\top}A_N\widetilde d_M\\
+&\quad+\frac{\widetilde y_M^{\top}\mu\widetilde y_M}{N}
++\frac{R_N\lVert\widetilde y_M\rVert^2}{N(N+1)}
+\qquad(e\in\widetilde{\mathcal B}).
+\end{aligned}
+$$
+
+The native dimension and phase are unchanged, and fresh enumeration recovers the same $R_{8192},U_\mu,R_*$ above. Retain all $76729$ ordered absolute kernel costs, linear mixed terms, Gram displacement and both tail terms. All $994$ finite budgets cover $30\le M\le1023$; the largest occurs at $M=30$, and
+
+$$
+\begin{aligned}
+0.9962257898&<\widetilde C_{30}<0.9962257899,\\
+0.9822486272&<\widetilde C_{31}<0.9822486273,\\
+\widetilde W(\mathsf J_{8192})&<0.89720445.
+\end{aligned}
+$$
+
+This locates the maximum sufficient budget alone, without locating an extremum of actual error. For every $M\ge1024$, retain the same $L_0,\mathcal D_0,R_0$ and set $\widetilde y_c=(\mathsf J_{1024}-\mathcal D_0/2)\widetilde q$. Scalar polarization and algebraic cancellation in the complete error give
+
+$$
+\begin{aligned}
+\lVert\widetilde y_M\rVert
+&\le\lVert\widetilde y_c\rVert+\tfrac12\sqrt{R_0\widetilde q^{\top}\mathcal D_0\widetilde q}
+<\widetilde\nu:=2.83403000,\\
+\widetilde W(\mathsf J_{1024})&<\widetilde\alpha:=0.89765213,\\
+\widetilde{\mathcal F}_M(e)&\le e^{\top}\mathsf J_Me
++\widetilde y_M^{\top}(A-A_M)\widetilde y_M\\
+&<\widetilde\alpha+\widetilde\nu^2\left(\frac{U_\mu}{M}+\frac{R_*}{M(M+1)}\right)
+<0.94982832\quad(e\in\widetilde{\mathcal B}).
+\end{aligned}
+$$
+
+Only the scalar budget uses reciprocals decreasing with $M$; no order is inferred by squaring noncommuting matrices, and no monotonicity of actual error is claimed. Combining the finite range and infinite tail yields
+
+$$
+\widetilde{\mathcal F}_M(e)<0.99622579<1
+\qquad(M\in\mathbb Z,\ M\ge30,\ e\in\widetilde{\mathcal B}).
+$$
+
+The actual moment error belongs to the new box, so the actual direction satisfies this upper bound too. The preceding seventh-order-$\Phi_{30}$/first-order-$\Phi_{24}$ group still has synthetic endpoint squared error above $1.00056503$ at $M=30$, with its original midpoint and box intact; the new conclusion uses different, freshly computed inputs.
+
+**Evidence boundary for the inherited-factor refinement.** Independent exact reconstruction completed before reading this group's producer inputs, then exactly matched all $58$ component moments, $277$ power moments, $277$ positive masses and $76729$ first-cutoff kernel coefficients, with zero solve residuals. Independent $320$-bit interval replay used its own reconstructed moments, freshly built native Grams and directly inverted them at all $994$ cutoffs, checking complete budgets, $4970$ individual term intervals and the quantified infinite tail; analytic audit passed $5256$ exact assertions. Every strict decimal bound is compared with original outward dyadic endpoints. These are manual mathematical certificates, not Lean/kernel verification, and do not identify synthetic endpoints with actual moment error. [Derivation and evidence scope for the inherited-factor refinement](https://github.com/the-omega-institute/trureturing-books/issues/8028).
+
 Earlier groups retain their own dimensions, midpoints, boxes and conclusions, including the twenty-nine-function order-one-hundred-twenty-seven all-cutoff bound $0.99920190$. This section does not use the separate frozen RH theorem. The obstruction for this particular enclosure neither refutes the Nyman route nor establishes growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH.
