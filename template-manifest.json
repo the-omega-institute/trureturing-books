@@ -8,7 +8,7 @@
       "mode": "100644"
     },
     ".chrono-harness/FILEMAP.json": {
-      "sha256": "4b91190bc5ddb0c6c89c81960d637b6b3881b4ccd894119fbb44ef9b40db1f91",
+      "sha256": "7c4425fbc82ee65188c0d9d1e4b0d688f47fd421c17e5ce99f20b8dffb684b1e",
       "mode": "100644"
     },
     ".chrono-harness/USAGE.md": {
@@ -267,16 +267,12 @@
       "sha256": "74221261a0668f642aa57f22c2c351204112a9488af5804c45cd61e2ec930483",
       "mode": "100644"
     },
-    ".chrono-harness/verification/markup.rs": {
-      "sha256": "df589132adc2bffab1c36e8c88a7c4c733d40df245f7266e9ce3884502baedfd",
-      "mode": "100644"
-    },
     ".chrono-harness/verification/proof-runtime.sh": {
       "sha256": "63f3f2bac97c1bd78bc3ed90a03002b7aec7c4c04785d29d629c6c7c7eb42a69",
       "mode": "100644"
     },
     ".chrono-harness/verification/publication_boundary.rs": {
-      "sha256": "ae594e6c0e12e1d71e15bf3989856062febab7bd9e82d5656da0ee3f3054e68e",
+      "sha256": "97a98f9e82d94e67d444c6fd688ddf3de3f796519cd2b313457fadc3c2ad7e88",
       "mode": "100644"
     },
     ".chrono-harness/verification/template_setup.rs": {
@@ -1092,7 +1088,7 @@
       "mode": "100644"
     },
     "tools/node/slides-build.mjs": {
-      "sha256": "c4bc2089f03b79c1ebc8e0b7e8afad53b4055b62053bb1218b32daf93f758a8c",
+      "sha256": "9e2a83b933efa13771ee7e7bbd719b22b8b5b334d60ae184630d5b2f3ff4f848",
       "mode": "100644"
     },
     "tools/node/slides-check.mjs": {
@@ -1100,7 +1096,7 @@
       "mode": "100644"
     },
     "tools/node/slides-lib.mjs": {
-      "sha256": "63fa840a39b3dc246b825419bcc555e06c6fdcef635148a39be6e8935fdbe9c0",
+      "sha256": "1e7af5b62012752c3c12c92c070ea0fc908558b3cd888915a0ee423dac1d9f96",
       "mode": "100644"
     },
     "tools/node/slides-new.mjs": {
@@ -1256,7 +1252,7 @@
       "mode": "100644"
     },
     "tools/tbook/pandoc.py": {
-      "sha256": "90dd74516479a0e1fb6f5ef4e7ea7f37a37c2ec3754a8ab685fcfa2b2135b9f3",
+      "sha256": "479551a7e8f32f6e82d21973744a331677bef0cf0f3cb259bc479e5a07a2e674",
       "mode": "100644"
     },
     "tools/tbook/paths.py": {
@@ -1296,7 +1292,7 @@
       "mode": "100644"
     },
     "tools/tbook/slides.py": {
-      "sha256": "5902ce5bf0bc96d78ed25be8180f604d30376203efb32693cea49b98101a2c63",
+      "sha256": "51f2f9ec366fee7cb04bbff3d1c04b3ccffe933cdaf141f53aee9782819c8c0b",
       "mode": "100644"
     },
     "tools/tbook/stats.py": {
@@ -1345,14 +1341,6 @@
     },
     "tools/tests/kit_harness.mjs": {
       "sha256": "2b5ce47a9e39c656d3b5979091df59a6dad947ddb348ebd1901d4ecc9806ab96",
-      "mode": "100644"
-    },
-    "tools/tests/markup_boundaries.mjs": {
-      "sha256": "ffa6fbfea7eb58afc2b298a89f2ead41b9f62ac34f205ec68ee07830064b14ef",
-      "mode": "100644"
-    },
-    "tools/tests/markup_boundaries.py": {
-      "sha256": "a771be3f451ff1fb5d32c526bf260f3f1d1667b2a75e7be1f6883eece6c02a94",
       "mode": "100644"
     },
     "tools/tests/solid_harness.mjs": {

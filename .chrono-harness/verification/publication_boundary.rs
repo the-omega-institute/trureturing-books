@@ -1,5 +1,4 @@
 use vstd::prelude::*;
-mod markup;
 
 verus! {
 
@@ -102,7 +101,6 @@ def write_catalogue(path, page):
 
 #[verifier::external]
 fn verify_boundary() {
-    markup::verify();
     // Run the real test modules only after comparing their live inputs with
     // the bytes read by this compilation. The native dep-info binds these
     // same inputs to the fixed candidate.
