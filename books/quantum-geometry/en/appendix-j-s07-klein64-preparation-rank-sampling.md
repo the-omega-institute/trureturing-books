@@ -358,10 +358,12 @@ One matrix entry is $X/8$. For $X\ne0$, the number $MX/8$ is a nonzero integer, 
 The least common denominator of the matrix entries also puts the coherence entry on an integer scale. At fixed retention, which integers can occur on that scale as the matrix height varies?
 
 ::: {.theorem #thm-ch39-klein64-coherence-numerator title="Coherence integers for two-coordinate pure preparations" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceNumerator.coherence_numerator_iff"}
-Fix a reduced retention $m=p/q\in(0,1]$. Let $B$ be the product of the full prime powers in $p$ at $2$ and at all primes congruent to $3$ modulo $4$, with empty product $1$. For an integer $k\ge0$, there is an output $(X,Z)$ admitting a pure preparation with two rational coordinates per sheet whose original $8\times8$ matrix has least entry denominator $M$ and $k=|MX|/8$ if and only if $B\mid k$. The criterion holds in both the open and the closed ellipse. In particular, zero occurs, and the least positive coherence integer is $B$.
+Fix a positive integer depth $n$ and a rational $r$ with effective retention $r^n=m=p/q\in(0,1]$ in lowest terms. Let $B$ be the product of the full prime powers in $p$ at $2$ and at all primes congruent to $3$ modulo $4$, with empty product $1$. Consider rational preparation rows whose combined squared norm is positive. Both rows are supported on the same two fixed payload axes and vanish on the remaining two.
 
-Both preparation rows are supported on the same two fixed payload axes and vanish on the remaining two. Fix a positive depth $n$ and a rational $r$ with $r^n=m$. For each integer $a$ and each natural number $H$, such an output exists in the chosen ellipse with $M>H$ and $MX/8=a$ if and only if $-1$ has a square root modulo $(p/\gcd(p,|a|))^2$. This is equivalent to $B\mid |a|$.
+Choose either the open or the closed ellipse. For each integer $a$ and each natural number $H$, there is such a pure preparation whose output $(X,Z)$ belongs to the chosen ellipse and whose original $8\times8$ matrix has least positive clearing multiplier $M>H$ with $MX/8=a$ if and only if $-1$ has a square root modulo $(p/\gcd(p,|a|))^2$. This is equivalent to $B\mid |a|$.
 :::
+
+Consequently the possible magnitudes $k=|MX|/8$ are exactly the nonnegative multiples of $B$. Zero occurs, and the least positive value is $B$.
 
 ::: {.proof #pf-ch39-klein64-coherence-numerator}
 The three entry types are $(1+Z)/8$, $(1-Z)/8$, and $X/8$. Multiplying by $M$ gives nonnegative integers $s,t$ for the first two and absolute value $k$ for the third. Thus $d=s+t=M/4$, $Z=(s-t)/d$, and $|X|=2k/d$. By [@prop-ch39-klein64-payload-multiplicity], two-coordinate pure preparation is equivalent to $1-(qX/p)^2-Z^2=w^2$ for some rational $w$. Set $C=pdw/2$. Substitution gives the determinant equation
