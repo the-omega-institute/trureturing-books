@@ -93,3 +93,28 @@ $$
 $$
 
 这 $56$ 个频率互不相同；$\delta$ 充分小且为正时，整个扫描为偶函数恰等价于配对分布可交换。边缘相等使 $h=t\delta$ 下的二阶总项消失。取某对 $e_{ij}=-o_{ij}\ne0$，即可让所有偶读数保持原值，而在 $0<t<1/2$ 的偏置上产生四阶差异。这提供了对抽样次序的检验，两条几何路径的端点、总长和带号输运仍由原构造固定。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426891792)
+
+## 角子胞重启后能读出多大的方向概率差？ {#sec-ou-corner-restart-variation}
+
+在闭三角形 $\Delta=\{y_j\ge0,\ \sum_j y_j=1\}$ 上取重心坐标 $y=(y_1,y_2,y_3)$，记均匀平面面积概率为 $\lambda$。重新抽样时，从原分布再取一个方向。继承读数时，保留原来的方向，以它进入指定子胞为条件，再用该子胞的局部坐标表示它。对 $\Delta$ 上的两个分布 $P,Q$，在所有局部博雷尔事件 $E$ 上取 $d_{\mathrm{TV}}(P,Q)=\sup_E|P(E)-Q(E)|$。[四种结果的继承读数](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-prototile-inherited-cut)
+
+::: {.proposition #prop-ou-corner-restart-variation title="连续角子胞重启后的最优方向读数" status="written-proof" proof="pf-ou-corner-restart-variation" source="Issue #1594, comment 7436065631" repository="https://github.com/the-omega-institute/trureturing-requests" request="https://github.com/the-omega-institute/trureturing-requests/issues/1598"}
+在整数边和细分中标记 $e_1$ 角。均匀照明下连续 $n\ge1$ 次选中此角，继承分布相对于 $\lambda$ 的密度为 $j_n(s)=(n+1)^2/(1+ns)^3$，其中 $s=1-y_1$。令 $b=(n+1)^{1/3}$，则角区 $s\le (b+1)/(b^2+b+1)$ 达到全变差
+$$
+V_n=\frac{(b-1)(b+1)^3}{(b^2+b+1)^2},\qquad
+1-V_n=\frac{3b^2+4b+2}{(b^2+b+1)^2}\sim3n^{-2/3}.
+$$
+对相对于 $\lambda$ 归一化的连续照明密度 $w$，若 $w(e_1)>0$，则继承分布与重新抽样分布 $w\lambda$ 的全变差仍趋于一。对中央子胞，若 $w$ 连续且在重心为正，则经过任一固定正次数的中央选择后，继承分布与重新抽样分布相等，当且仅当 $w$ 为常数。
+:::
+
+::: {.proof #pf-ou-corner-restart-variation}
+从标记的角子胞回到母胞坐标，先乘 $I+e_1(0,1,1)$，再按坐标和归一化。附加矩阵的平方为零，因此连续选择 $n$ 次得到 $U_n=I+n e_1(0,1,1)$。在坐标 $(y_2,y_3)$ 中，其射影映射将 $(y_2,y_3)$ 变为 $(y_2,y_3)/(1+ns)$，其中 $s=y_2+y_3$。对这个二元映射求导，平面雅可比行列式为 $(1+ns)^{-3}$。其像在根坐标中是 $s\le1/(n+1)$ 的角区，依相似比所占面积为 $(n+1)^{-2}$。用雅可比行列式除以这个面积份额，即得 $j_n$。
+
+重新抽样落入 $s\le a$ 的概率为 $a^2$。将 $2s j_n(s)$ 积至 $a$，得继承概率 $((n+1)a/(1+na))^2$。密度 $j_n$ 单调下降，在 $a=(b^2-1)/n=(b+1)/(b^2+b+1)$ 处穿过一。对 $j_n-1$ 的正值区域积分使有符号差达到最大，补集给出其相反数。在此角区，继承概率与重新抽样概率的比为 $b^2$。相减并整理得到所列公式及其余量的渐近式。
+
+对照明密度 $w$，以 $C_n$ 表示根坐标中的角区 $s\le1/(n+1)$，记 $p_n=\int_{C_n}w\,d\lambda$。角区直径趋于零。由连续性与 $w(e_1)>0$，有 $p_n\sim w(e_1)/(n+1)^2$。每固定 $m\ge1$，继承后继续 $m$ 次选中此角的概率 $p_{n+m}/p_n\to1$，重新抽样的对应概率为 $p_m$。故全变差的下极限对每个 $m$ 都至少为 $1-p_m$。令 $m$ 增长即得极限为一。若经过固定的 $r\ge1$ 次角选择就能精确重启，对同一局部事件逐次取条件概率将给出 $p_{kr}=p_r^k$，与上述多项式衰减矛盾。
+
+中央子胞的有序列为 $e_2+e_3,e_3+e_1,e_1+e_2$。令 $b_0=(1,1,1)/3$，归一化映射为 $f(y)=b_0-(y-b_0)/2$，平面雅可比为常数。若经过 $r$ 次中央选择后两种分布相同，则存在归一化常数 $c>0$，使 $w(f^r y)=c w(y)$ 几乎处处成立。由连续性及 $\lambda$ 的满支撑，等式处处成立。在 $b_0$ 处代入得到 $c=1$。迭代并使用 $f^{rj}y\to b_0$，得到任意 $y$ 都满足 $w(y)=w(b_0)$。反过来，常数照明由同一雅可比公式给出精确重启。
+:::
+
+当 $n=3$ 时，四种结果的读数给出 $39/100$。若能读取整个局部方向，最优边界为 $s\approx0.506614033$，全变差为 $V_3\approx0.390079297$。当 $n=7$ 时，精确角区 $s\le3/7$ 的继承概率为 $36/49$，重新抽样概率为 $9/49$，故 $V_7=27/49$。上面的显式渐近速率采用均匀平面照明。对于中央子胞，密度正比于 $\lVert y-b_0\rVert^\alpha$（$\alpha>0$）的例子说明了固定点正性条件的作用。这些密度在 $b_0$ 处为零，经过中央重启后仍保有原归一化分布。[证明来源](https://github.com/the-omega-institute/trureturing-requests/issues/1594#issuecomment-7436065631)
