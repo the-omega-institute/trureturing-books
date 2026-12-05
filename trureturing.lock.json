@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7519c0f7c5d22ac37f9f7d3b0530efe05527ac99",
-  "pinned_at": "2026-12-05T04:29:58Z",
+  "commit": "57d937a170613a707b07cf34b49a645f5d17a8d3",
+  "pinned_at": "2026-12-05T05:06:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18626,6 +18626,32 @@
       "statement_id": "sha256:82c1fe8f926f36023cb98789fb9a8d9f1950e832c468d132d53a4e8b6e03ab96",
       "line": 175,
       "signature": "theorem loop_sign_invariant (e f : Bool) (x y u v q : U) : loopWord (liftSign e x) y (liftSign f u) v q = loopWord x y u v q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64MarkedOrbits.signed_marked_orbit_count": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64MarkedOrbits",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64MarkedOrbits.signed_marked_orbit_count",
+      "kind": "theorem",
+      "statement_id": "sha256:53edc1fabf5ca19014bc8983477e8c84d67343f39370ed482141125fa899e15f",
+      "line": 687,
+      "signature": "theorem signed_marked_orbit_count (full : Bool) : signedOrbitCount full = if full then 32 else 44",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64ProjectiveMarkedOrbits.projective_marked_orbit_count": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64ProjectiveMarkedOrbits",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64ProjectiveMarkedOrbits.projective_marked_orbit_count",
+      "kind": "theorem",
+      "statement_id": "sha256:c5bc55e8594a3a1185baa631f75c832b94fe4fe2f9bfc0807d49bd814aaa1e54",
+      "line": 609,
+      "signature": "theorem projective_marked_orbit_count (full : Bool) : projectiveOrbitCount full = if full then 11 else 14",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
