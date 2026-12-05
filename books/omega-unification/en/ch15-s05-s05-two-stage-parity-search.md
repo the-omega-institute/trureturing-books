@@ -1,8 +1,8 @@
 # Parity Reads with Two Lies: All-Dimension Bounds and an Adaptive Separation {#ou-two-liar-parity-search}
 
-After extending the six-bit gate address to $k$ bits, how closely can homogeneous linear parity reads match the two-lie transcript bound? For every $k\ge1$, an explicit two-batch construction uses at most one read above the least integer $L$ satisfying $2^k(1+L+\binom L2)\le2^L$. At $k=78$, deterministic parity strategies require exactly $91$ queries even when each mask may depend on all previous answers, and two batches attain this value; arbitrary Boolean questions have two-batch optimum $90$. With at most $f$ additional marked erasures and retries of the same mask, all these budgets increase by exactly $f$; in particular, the two optima at dimension $78$ are $91+f$ and $90+f$.
+After extending the six-bit gate address to $k$ bits, how closely can homogeneous linear parity reads match the two-lie transcript bound? For every $k\ge1$, an explicit two-batch construction uses at most one read above the least integer $L$ satisfying $2^k(1+L+\binom L2)\le2^L$. At $k=14$, the transcript bound permits $22$ and fully adaptive parity requires exactly $23$. At $k=78$, deterministic parity strategies require exactly $91$ queries even when each mask may depend on all previous answers, and two batches attain this value; arbitrary Boolean questions have two-batch optimum $90$. With at most $f$ additional marked erasures and retries of the same mask, all these budgets increase by exactly $f$; in particular, the two optima at dimension $78$ are $91+f$ and $90+f$.
 
-This page continues the [thirteen adaptive reads for the six-bit address](ch15-s05-s04-spin7-gate-address.md#ou-spin7-adaptive-two-flips). These are **written-proof results, not formalized in this book**; [source PR #7736](https://github.com/the-omega-institute/trureturing-books/pull/7736) records their research provenance. The argument proceeds through transcript counting, disjoint error pairs in Hamming syndromes, and linear selector functions. The adaptive lower bound at dimension $78$ counts directly at the first linearly dependent query; its signed sum is the error-ball Fourier coefficient in the classical Lloyd-polynomial mechanism.
+This page continues the [thirteen adaptive reads for the six-bit address](ch15-s05-s04-spin7-gate-address.md#ou-spin7-adaptive-two-flips). These are **written-proof results, not formalized in this book**; [source PR #7736](https://github.com/the-omega-institute/trureturing-books/pull/7736) records their research provenance. The argument proceeds through transcript counting, disjoint error pairs in Hamming syndromes, and linear selector functions. In the adaptive lower bounds, Lloyd-polynomial values determine how a dependent query splits the remaining transcript capacity.
 
 ## The model, transcript bound, and erasures {#ou-two-liar-model}
 
@@ -284,74 +284,84 @@ $$
 
 Thus even arbitrary adaptive questions cannot save one read. The intervals include $k=27,\ldots,31$ for $r=6$, $k=58,\ldots,67$ for $r=7$, and $k=121,\ldots,149$ for $r=8$.
 
+## Capacity at an adaptive parity prefix {#ou-two-liar-prefix-capacity}
+
+A strategy with feedback may use different query matrices on different branches. The matrix on one reply prefix determines exactly how many address and error-set pairs must fit in the remaining subtree. Comparing the two replies to a dependent query gives a constraint even when the sphere bound has slack.
+
+Let $1\le k<L$, $0\le e\le L$, and pad early stops to depth $L$ as in the transcript bound. For $0\le w\le L$ define the error-ball character sum
+
+$$
+\Lambda_e(L,w)=\sum_{\substack{E\subseteq\{1,\ldots,L\}\\ |E|\le e}}
+(-1)^{|E\cap U|},\qquad |U|=w.
+$$
+
+Coordinate permutations make this independent of the choice of $U$. At $w=0$ it is $V_e(L)=\sum_{j=0}^e\binom Lj$. At positive weight it is the Lloyd polynomial in the convention
+$\Lambda_e(L,w)=[z^e](1-z)^{w-1}(1+z)^{L-w}$, obtained by dividing the generating function of the signed counts at each error size by $1-z$. For two flips the contributions at sizes zero, one, and two give
+
+$$
+\Lambda_2(L,w)=1+(L-2w)+\frac{(L-2w)^2-L}{2}
+=\frac{(L+1-2w)^2-(L-1)}2.
+$$
+
+The size-two sum squares the size-one sum, removes the $L$ diagonal terms, and divides by two. For the polynomial and its use in fixed block coding, see Lloyd, *Binary Block Coding*, §IV. [DOI](https://doi.org/10.1002/j.1538-7305.1957.tb02410.x)
+
+**Prefix formula.** For a length-$a$ reply prefix $y\in\mathbb F_2^a$, let $A_y\in\mathbb F_2^{a\times k}$ be the rows used along that prefix and let $D=(\operatorname{im}A_y)^\perp$. Write $\varepsilon_a(E)$ for the indicator of $E$ restricted to the first $a$ positions. An address and full flip set $(x,E)$ give prefix $y$ exactly when $A_yx=y+\varepsilon_a(E)$. In the reverse direction, equality of the preceding answers forces the corresponding row of $A_y$ at each step, and the equation gives the next reply.
+
+For any $b\in\mathbb F_2^a$, the number of solutions of $A_yx=b$ is
+
+$$
+2^{k-a}\sum_{u\in D}(-1)^{u\cdot b}.
+$$
+
+If $b\in\operatorname{im}A_y$ the sum is $|D|$ and the expression equals the size of the kernel. Otherwise choose $u_0\in D$ with $u_0\cdot b=1$ and pair $u$ with $u+u_0$ to get zero. Summing over all allowed full $E$ gives the prefix occupancy
+
+$$
+W(y)=2^{k-a}\sum_{u\in D}(-1)^{u\cdot y}\Lambda_e(L,|u|).
+$$
+
+Here each $u$ is padded with zeros through position $L$ in the character sum. The first-differing-flip argument gives a distinct transcript for each compatible pair, so $W(y)\le2^{L-a}$. Thus the normalized occupancy $2^{a-k}W(y)$ has the same capacity $2^{L-k}$ at every depth. The count $W(y)$ is the Berlekamp weight for the remaining questions. See Ellis, Ponomarenko, and Yan, *The Rényi–Ulam pathological liar game with a fixed number of lies*, §3. [arXiv](https://arxiv.org/abs/math/0407504v2)
+
+**Independent and dependent queries.** Let $B=2^{a-k}W(y)$ before the next query. Its row is chosen before either reply, so the two children share a query matrix. If the new row is independent, the new dual consists of the old $D$ padded with a zero and both children have normalized occupancy $B$. If the new row is dependent, the new dual is the disjoint union of the padded $D$ and a coset $v+D$ with $v_{a+1}=1$. The old terms contribute $B$ in both children. Every term in the coset has last coordinate one, so the two occupancies are $B+C$ and $B-C$, where
+
+$$
+C=\sum_{u\in v+D}(-1)^{u\cdot (y,0)}\Lambda_e(L,|u|).
+$$
+
+Both capacities require $B+|C|\le2^{L-k}$. In particular, after a prefix reaches full capacity, an independent query keeps both children full and a dependent query must have $C=0$.
+
+At the first dependence the old dual is zero, and the new relation has some weight $w\ge1$. The sibling constraint becomes
+
+$$
+|\Lambda_e(L,w)|\le 2^{L-k}-V_e(L).
+$$
+
+Every depth-$L$ path has a dependence by its $(k+1)$st query. At sphere equality the first relation therefore needs a positive integral weight with $\Lambda_e(L,w)=0$.
+
+## Dimension fourteen requires twenty-three queries {#ou-two-liar-fourteen}
+
+**Written proof.** Against two flips and at most $f$ marked erasures, deterministically recovering a fourteen-bit address requires exactly
+
+$$
+Q_{\mathrm{ad}}^{\mathrm{lin}}(14,f)=Q_2^{\mathrm{lin}}(14,f)=23+f.
+$$
+
+The sphere minimum is $22$ because $V_2(21)=232>2^7$ and $V_2(22)=254<2^8$. The first two linear dependencies force an additional query.
+
+**Lower bound.** With $L=22$ and $e=2$, the normalized capacity is $2^{22-14}=256$ and $V_2(22)=254$. At the first dependence the sole nonzero relation $u$ must satisfy $|\Lambda_2(22,|u|)|\le2$. Consequently $(23-2|u|)^2$ lies between $17$ and $25$. The only odd square in this interval is $25$, which gives $|u|=9$ or $14$ and $\Lambda_2(22,|u|)=2$. Choose the reply for which $u\cdot y=0$. Its normalized occupancy is $254+2=256$, and the relation remains of sign $+1$ along this branch as it is padded by zeros.
+
+Continue along this branch until the second dependence. Each intervening independent query preserves full capacity. A second dependence occurs by query $16$, since sixteen rows on fourteen coordinates have at least two independent relations. There the new coset is $\{v,u+v\}$. For either reply the signs on its two terms agree because $u\cdot y=0$ still holds. The requirement $C=0$ thus gives
+
+$$
+(23-2|v|)^2+(23-2|u+v|)^2=42.
+$$
+
+Both integers must be divisible by $3$ because the squares sum to zero modulo $3$ and have residues $0$ or $1$. Their squares then sum to zero modulo $9$, but $42$ has residue $6$. This rules out depth $22$ and, by padding, every shorter depth.
+
+**Two-batch construction.** Take the nineteen distinct nonzero five-bit check columns corresponding to the integers $1,\ldots,19$. They contain the five coordinate vectors, so the first code has dimension $19-5=14$. For any nonzero syndrome the disjoint error pairs number at most $\lfloor 19/2\rfloor=9$. A four-bit suffix has $2^4-4-1=11$ words available outside the radius-one ball when there is a single-error leader, and $16$ available otherwise. The suffix criterion gives at most $19+4=23$ queries. Retrying after erasures and the adversary's initial $f$ erasures give the stated exact cost.
+
 ## Dimension seventy-eight: fully adaptive parity still needs ninety-one queries {#ou-two-liar-linear-separation}
 
-The two-batch construction here already attains the fully adaptive parity optimum. The obstruction at length $90$ is that sphere equality requires every prefix to be exactly full, whereas the first linearly dependent query creates a nonzero parity imbalance.
-
-**The first-dependent-query obstruction.** More generally, let integers $1\le k<L$ and $0\le e\le L$ be given, and put
-
-$$
-V_e(L)=\sum_{j=0}^{e}\binom Lj.
-$$
-
-For each $1\le w\le L$, fix any set $U\subseteq\{1,\ldots,L\}$ of size $w$ and define the signed sum
-
-$$
-\Lambda_e(L,w)=
-\sum_{\substack{E\subseteq\{1,\ldots,L\}\\|E|\le e}}
-(-1)^{|E\cap U|}.
-$$
-
-Coordinate permutations show that this depends only on $w$, not on the choice of $U$. If $2^kV_e(L)=2^L$ and $\Lambda_e(L,w)\ne0$ at every positive integer weight $1\le w\le L$, no deterministic fully adaptive strategy without erasures can identify every $x\in\mathbb F_2^k$ against at most $e$ flips using at most $L$ homogeneous parity queries.
-
-**Proof.** Suppose such a strategy exists. Pad every early leaf to depth $L$ with homogeneous parity queries and ignore their answers in decoding. Each address $x$ and full flip-position set $E$, with $|E|\le e$, determines a unique transcript. Two different flip sets for the same address give different answers at their first differing position: their earlier histories agree, so the queried mask is the same. Transcript sets for different addresses must also be disjoint. Thus $(x,E)\mapsto\text{transcript}$ is injective. Sphere equality makes it a bijection onto all $2^L$ binary words. In particular, every prefix of length $a$ has exactly $2^{L-a}$ such pairs $(x,E)$.
-
-Fix a full branch and take its first linearly dependent query, at depth $a$. Since $L>k$, dependence occurs by $a=k+1$; the preceding $a-1$ rows are independent. Write $y\in\mathbb F_2^a$ for this branch's answer prefix and $A_y\in\mathbb F_2^{a\times k}$ for the rows chosen along it. Row $j$ depends only on $y_1,\ldots,y_{j-1}$, so even row $a$ is fixed before seeing $y_a$. Hence $\operatorname{rank}A_y=a-1$ and $(\operatorname{im}A_y)^\perp=\{0,u\}$ for a nonzero $u$.
-
-Let $\varepsilon(E)$ be the indicator vector of $E$ in the first $a$ positions. Execution $(x,E)$ has prefix $y$ if and only if
-
-$$
-A_yx=y+\varepsilon(E).
-$$
-
-The forward implication is the answer equation. Conversely, induct on the positions: whenever previous answers agree with $y$, the strategy chooses the corresponding row of $A_y$, and this equation makes the next answer agree as well. This allows full adaptivity in the suffix. The image is the hyperplane defined by $u$, so for each full $E$ the equation is solvable exactly when $u\cdot\varepsilon(E)=u\cdot y$; when solvable it has exactly $2^{k-a+1}$ address solutions.
-
-Pad $u$ by zeros to length $L$, take its support as $U$, and put $w=|u|\ge1$. Among all allowed $E$, the number satisfying this parity condition is
-
-$$
-\frac{V_e(L)+(-1)^{u\cdot y}\Lambda_e(L,w)}2.
-$$
-
-Indeed, the even and odd classes have sum $V_e(L)$ and difference $\Lambda_e(L,w)$. Each compatible pair has a deterministic continuation, and the bijection above makes these continuations distinct. The occupancy of this actual prefix is therefore exactly
-
-$$
-\begin{aligned}
-2^{k-a+1}\frac{V_e(L)+(-1)^{u\cdot y}\Lambda_e(L,w)}2
-&=2^{L-a}+2^{k-a}(-1)^{u\cdot y}\Lambda_e(L,w)\\
-&\ne2^{L-a}.
-\end{aligned}
-$$
-
-This contradicts exact prefix capacity. The calculation uses just the one matrix $A_y$ at the first dependence on this branch; it does not identify query matrices from different branches.
-
-**Specializing to $k=78,e=2,L=90$.** First compute
-
-$$
-V_2(89)=4006>2^{89-78}=2048,\qquad
-V_2(90)=4096=2^{90-78}.
-$$
-
-The sphere minimum is therefore $90$. Counting signs for flip sets of sizes zero, one, and two gives
-
-$$
-\begin{aligned}
-\Lambda_2(L,w)
-&=1+(L-2w)+\frac{(L-2w)^2-L}{2},\\
-\Lambda_2(90,w)&=\frac{(91-2w)^2-89}{2}\ne0.
-\end{aligned}
-$$
-
-The weight-one signed sum is $L-2w$. Its square contains $L$ diagonal terms and counts each unordered two-element set twice, giving the weight-two sum $((L-2w)^2-L)/2$. The final inequality holds for every integer $1\le w\le90$ because $89$ is not an integer square. This signed sum is the radius-two Hamming error ball's unnormalized Fourier coefficient at the nonzero vector obtained by padding $u$, the coefficient in the Lloyd-polynomial mechanism. The first-dependent-query obstruction excludes every fully adaptive parity strategy of length $90$; padding also excludes every shorter strategy.
+The first dependent query already rules out the sphere minimum in this dimension. At $k=78$, the sphere bound fails at $89$ because $V_2(89)=4006>2^{89-78}=2048$ and holds at $90$ with $V_2(90)=4096=2^{90-78}$. At $L=90$ the first relation would require $(91-2w)^2=89$, which has no integral solution. This excludes $90$ queries for fully adaptive parity. Lloyd already excluded a perfect fixed binary block code at this length in Case V of *Binary Block Coding*.
 
 **Attaining $91$ and comparing Boolean questions.** Take any $n=85$ distinct nonzero check columns with $r=7$; full rank is automatic. A retained syndrome has at most $42$ error pairs, and a six-bit suffix has $64-6-1=57$ words outside its radius-one ball. An omitted syndrome has at most $42\le64$ candidates. Thus $85+6=91$ queries suffice, proving
 
