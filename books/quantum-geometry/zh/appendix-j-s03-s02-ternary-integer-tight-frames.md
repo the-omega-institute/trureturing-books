@@ -152,23 +152,29 @@ $s,a$ 都是四次多项式。$az$ 的六个单根给 $I_6$ 纤维，$J=s^3-27a^
 
 把活动列的分母写为 $z=1+kt^2$。原号取上述 $k=219$，反号取来源中各自固定的有理基点与参数。令 $f$ 为 $z^2\det(Dq)$ 的本原整多项式部分（反号用 $Q$ 代替 $q$）。十五个 $f$ 都是无重根四次，其零点与 $z$ 的零点、$Dq$ 的特征值碰撞点均相离。在有限个坏素数以外，若 $p\mid b^4f(a/b)$，则 $D$ 约化为秩二且 $Dq$ 谱单。若行列式赋值为奇，三条本原余线将约化为非退化二平面内三条非零范数的两两正交直线，所以赋值必偶。于是 $f(t)$ 只落在有限多个有理平方类 $d$ 中。扭转 $d y^2=f(t)$ 有亏格一，有有理点时其 Mordell–Weil 格中的典范高度随格点距离的平方增长。由二次映射 $t$ 的高度比较，秩为 $r$ 的扭转至多贡献 $O((1+\log B)^{r/2})$ 个参数。相加即得上界。[秩二约化引理](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431078170)
 
-对原号 $(3,4)$，取本原整四次式 $f$ 的符号使 $\det(Dq)$ 的平方类为 $219f(t)$。秩二约化和结式把正平方自由代表的素因子限制在十六个素数内。在 $2,3,7,11,23,73,331$ 检验扭转的局部点和首条余线锥，$2^{16}$ 个正因子中只留下十六个。相应 Jacobian 的有理扭群均平凡。二下降给出十二个秩区间 $[1,1]$、两个 $[0,2]$、两个 $[0,0]$。秩零的两条若有有理点，双覆盖对合将给出第二个有理点，因为四次式不可约、有理分歧点不存在。这与平凡的有理 Jacobian 群矛盾。余下十四条的秩上界均至多二，代入格点计数便得 $O(1+\log B)$。其中能否补出三条有理方向仍须判定。[行列式的局部筛与十六条秩证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7432130374)
+对原号 $(3,4)$，取本原整四次式 $f$ 的符号使 $\det(Dq)$ 的平方类为 $219f(t)$。秩二约化和结式把正平方自由代表的素因子限制在十六个素数内。在 $2,3,7,11,23,73,331$ 检验扭转的局部点和首条余线锥，$2^{16}$ 个正因子中只留下十六个。相应 Jacobian 的有理扭群均平凡。二下降给出十二条扭转的秩上界为一，另两条的秩上界为二，最后两条的秩为零。秩零的两条若有有理点，双覆盖对合将给出第二个有理点，因为四次式不可约、有理分歧点不存在。这与平凡的有理 Jacobian 群矛盾。十六条行列式曲线在实处及每个素处均有点，故这两条各给出一个非平凡的二挠 Tate–Shafarevich 类。对各自的 Jacobian $J_d$，二 Selmer 群与 Cassels 配对的秩均为二。有理点群平凡，故 $\operatorname{Sha}(J_d)[2]$ 的维数为二，且其中没有可被二除的非零类。因此 $\operatorname{Sha}(J_d)[2^\infty]\simeq(\mathbf Z/2)^2$。余下十四条的秩上界均至多二，代入格点计数便得 $O(1+\log B)$。其中能否补出三条有理方向仍须判定。[行列式的局部筛与十六条秩证书](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7432130374)
 
 在指定坐标下，每族有 $304\,463$ 个高度至多 $500$ 的有限参数和一个无穷点。用结式确定坏素数后，对齐次四次值除尽这些素因子，余数须为平方。有限非零参数仅余 $(\text{活动列},\text{中心},t)=(2,3,1/106)$ 和 $(4,2,-14/25)$。前者的第一余线锥在 $13$ 处无点，后者的方向四次在 $5$ 处无点。十五个无穷点各有局部障碍。其余候选是十二条原号圆上的 $t=0$，都对应同一组原锚，其有序射影余线有整体障碍。[固定坐标、结式与逐项复核](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431192396) · [原锚的有理方向障碍](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7429842181)
 :::
 
 在同一条叶圆上，第一条余线有时能通过一个素数处的检验，另两条却无法同时补进。把参数按高度排列，可以数出这种情形通常会遇到多少个素数。
 
-::: {.proposition #prop-seven-slot-leaf-local-primes title="一条余线与三条余线的素数障碍" status="written-proof" proof="pf-seven-slot-leaf-local-primes" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7431448502" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
+::: {.proposition #prop-seven-slot-leaf-local-primes title="一条余线与三条余线的素数障碍" status="written-proof" proof="pf-seven-slot-leaf-local-primes" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comments 7431448502 and 7432270734" request="https://github.com/the-omega-institute/trureturing-requests/issues/1549"}
 在平方长 $7884$ 的十五条有理叶圆中固定一条。从其高度至多 $B$ 的正则有理参数中均匀取 $t$。以 $\omega_1(t)$ 计第一条余线在 $\mathbb Q_p$ 上不存在的素数，以 $\omega_3(t)$ 计三条有序余线在 $\mathbb Q_p$ 上无法同时补全的素数。令 $\Delta_1=1,\ \Delta_3=3/2$。当 $B\to\infty$ 时，对 $i=1,3$ 各有
 $$\frac{\omega_i(t)-\Delta_i\log\log B}{\sqrt{\Delta_i\log\log B}}\ \Longrightarrow\ N(0,1).$$
 因此，允许第一条余线而阻碍整组三线的素数个数，除以 $\log\log B$ 后依概率趋于 $1/2$。
+
+对每条圆，还存在一个有限素数集，使其外每个 $p$ 都有逐参数判据。令 $f,c$ 为 $\det(DQ),\det(DQ-I)$ 的本原整四次分子。对正则参数 $t=(a:b)\in\mathbf P^1(\mathbf Q_p)$ 取本原整代表，令 $F(a,b)$ 为 $f$ 的四次齐次化。三条方向可同时补全，当且仅当 $v_p(F(a,b))$ 为偶数，且当 $t$ 约化到 $c$ 的一个根时，该处第一锥的两条直线在剩余域分裂。
 :::
 
 ::: {.proof #pf-seven-slot-leaf-local-primes}
 记 $Q$ 为三锚度量，$D$ 为残差，$H=D^{-1}$，$K=Q-H$。第一余线落在锥 $\ell^{\mathsf T}K\ell=0$ 上，三条有序余线再要求 $-\ell^{\mathsf T}H\operatorname{adj}(K)H\ell$ 为平方。Loughran–Sofos 的局部可解性定理把正态分布的常数写成各闭点的贡献之和。每处贡献等于剩余 Galois 群中未固定任何重数一几何分支的元素比例。[Loughran–Sofos 定理 1.2](https://doi.org/10.1007/s00029-021-00645-2)
 
 设 $f,c$ 分别为 $\det(DQ),\det(DQ-I)$ 的四次分子。十五组中它们都是相异的不可约四次式。第一锥的四元数类恰在这两个闭点有非平凡留数，两个二次分裂域各给贡献 $1/2$。完整三线在 $f$ 处只允许偶分歧指数，贡献为一。在 $c$ 处，锥分成两条共轭线，方向方程的平方根也在同一二次域分裂。交换两线的元素无法固定重数一分支，因为锥节点的局部方程 $xy=\pi$ 迫以节点为中心的分支重数至少为二。故此处仍贡献 $1/2$。在叶参数分母的零点，剩余矩阵 $-H\operatorname{adj}(K)H$ 给出剩余域上一个一次式的平方，两个分支均已定义。其余纤维有 Galois 保持的重数一分支。将两个常数代入分布定理，再将两个计数除以 $\log\log B$ 取差，即得结论。[十五组留数与纤维的复算](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7431448502)
+
+在 $f$ 的根圆盘，秩二约化引理排除奇赋值。反过来，在曲面上 $f$ 的零纤维都是二倍光滑纤维，极点阶四。添入 $\sqrt f$ 的正规化因而是有限 étale 二覆盖，在新基曲线 $y^2=f(t)$ 的四个分歧点上，纤维都光滑、几何连通且亏格为一。将这个模型、覆盖对合及四处纤维的光滑性展开到 $\mathbf Z[1/N]$。在其余奇素数处，按单位 $d$ 同时扭转曲面和基曲线是未分歧下降，保留这些光滑纤维。若赋值为偶，选择 $d$ 使参数提升到 $d y^2=f(t)$，再将有限域纤维上的点提升到局部域即可。齐次式 $F$ 在 $b=0$ 也有定义，排除首系数的素因子后，无穷远属于良圆盘。
+
+在 $c$ 的根圆盘，若两线不分裂，第一锥的剩余点只能在 $K$ 的核上，而第二式在核上取非平方值。若两线分裂，则有同时满足两式的光滑剩余点。活动列的分母为零处有分裂的锥分量，$I_1$ 纤维有光滑点，其余良纤维由有限域上的亏格一曲线给点。排除有限多个使这些约化改变的素数，光滑提升即得判据。[重纤维与逐素数证明](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7432270734)
 :::
 
 对给定的叶参数，还可以直接判断第一条余线能否取为有理方向。所需的两个变量只是残差在谱值零与一处的行列式。
