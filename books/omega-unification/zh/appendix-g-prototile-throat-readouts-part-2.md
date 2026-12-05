@@ -1,5 +1,25 @@
 # 汇合处的切向输运与奇偶读数
 
+## 同一标架内的标记能区分两种被隐藏的边轴半转吗？ {#ou-shared-frame-marker}
+
+在[切向输运实验](#mirror-arc-qomega-octarcon-native-return-group)中固定 $i\ne j$，记 $G_+,G_-$ 为绕 $e_i+e_j,e_i-e_j$ 所在直线的半转。两个矩阵在 $ij,ji$ 位置分别同为 $+1$ 或同为 $-1$，在剩余的对角位置取 $-1$，其余位置取零。在[零点时钟控制的切向标架制备](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437326403)中，取宽度一的零点时钟特征函数等于 $-1/2$ 的延迟。此时随机标架 $U$ 以 $1/4$ 概率取恒等矩阵，以各 $1/8$ 的概率取六种有向坐标四分之一转。一次实验完整记录经输运的路径矩阵 $U^\top G_\pm U$。再配上标记 $C$，使 $e_1\mapsto e_2$，$e_2\mapsto e_3$，$e_3\mapsto e_1$。
+
+::: {.proposition #prop-ou-shared-frame-marker title="共用标架的概率等于标记与路径联合读数的总变差" status="written-proof" proof="pf-ou-shared-frame-marker" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue #1616, comment 7437397853" request="https://github.com/the-omega-institute/trureturing-requests/issues/1619"}
+两种半转仅凭整张路径矩阵所得的分布相同。现于每次试验记录有序对 $(V^\top C V,U^\top G_\pm U)$。以概率 $\alpha\in[0,1]$ 选取共享分支，令 $V=U$。分支选择独立于输入和标架抽样。在其余试验中，$U,V$ 按上述标架律独立抽取，允许偶然相等。则完整联合记录的两种分布之间的总变差为 $\alpha$。两矩阵的弗罗贝尼乌斯内积 $B$ 只取 $\pm1$，且有 $\Pr_\pm(B=1)=(1\pm\alpha)/2$。在两个输入等先验时，读取一次 $B$ 的最优判别成功率为 $(1+\alpha)/2$。
+:::
+
+::: {.proof #pf-ou-shared-frame-marker}
+恒等矩阵保留原半转。绕未使用的那根坐标轴作两个方向的四分之一转，各自将边轴两非零坐标的相对符号翻转，交换两个候选半转。其余四转各自通向另外四种边轴半转之一。因此无论输入哪种候选，原来两种候选各有输出质量 $1/4$，另外四种各为 $1/8$。独立重复仅观察路径的实验，两种联合分布仍相同。
+
+在任一带符号坐标置换标架下，$C$ 的共轭矩阵对角为零，每一对无序非对角位置中恰有一个位置非零。经输运的边轴半转则恰有一对对称的非零非对角元，因而 $B$ 只取 $\{-1,1\}$。在共享分支中，同时作正交共轭保持弗罗贝尼乌斯内积，故 $B=\langle C,G_\pm\rangle_F=\pm1$。在独立分支中，固定 $V$。共同的路径分布对每一种边轴及相对符号相反的边轴赋予相等质量，因而其均值矩阵为对角矩阵。它与 $V^\top C V$ 的内积为零，因此给定 $V$ 的二值读数正负等概率。混合两分支即得命题所列正读数概率，两种标量分布的总变差为 $\alpha$。
+
+独立分支的完整联合分布是共同路径律与同一标记律的乘积，在两个输入下相同。以概率 $\alpha$ 混入共享分支，联合总变差至多为 $\alpha$。事件 $B=1$ 达到此界。按标量读数的符号分类，即得等先验时的最优成功率。
+:::
+
+此处共用标架指同一次试验内，标记和路径共用一次随机抽样。在独立分支中，即使 $\alpha=0$，两次抽得的标架也可能偶然一致。同时重新命名三根坐标轴不改变 $B$。[完整联合分布复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4cf5e5427dd0306f12a1e8381dea031c8761da9b/experiments/ch39-omega-research/replay/route-readout-certificates/tangent_shared_marker.py) · [书面证明来源](https://github.com/the-omega-institute/trureturing-requests/issues/1616#issuecomment-7437397853)
+
+若路径响应为实矩阵 $A$，还可在标记与路径确实共用标架时分别实施三种线性读数。扣除其他矩阵分量的已知贡献后，剩余未知数为对称零对角分量的三个元素 $(A_{12},A_{23},A_{31})$。用符号分别为 $(+,+,+),(+,-,-),(-,+,-)$ 的三个对角矩阵对 $C$ 作共轭，每个非对角元因而乘上相应的两个坐标符号。所得系数行为 $(1,1,1),(-1,1,-1),(-1,-1,1)$，行列式为 $4$。三个标量读数即可恢复整个分量，在该三维空间上少于三项线性读数必有非零核。
+
 ## 角子胞重启后能读出多大的方向概率差？ {#sec-ou-corner-restart-variation}
 
 在闭三角形 $\Delta=\{y_j\ge0,\ \sum_j y_j=1\}$ 上取重心坐标 $y=(y_1,y_2,y_3)$，记均匀平面面积概率为 $\lambda$。重新抽样时，从原分布再取一个方向。继承读数时，保留原来的方向，以它进入指定子胞为条件，再用该子胞的局部坐标表示它。对 $\Delta$ 上的两个分布 $P,Q$，在所有局部博雷尔事件 $E$ 上取 $d_{\mathrm{TV}}(P,Q)=\sup_E|P(E)-Q(E)|$。[四种结果的继承读数](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-prototile-inherited-cut)
