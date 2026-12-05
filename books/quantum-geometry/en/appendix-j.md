@@ -74,6 +74,24 @@ For a mixed state on $z=2\sqrt{xy}$, take a Gram factorization by rows on the tw
 
 For example, $I_8/8$ gives mass $1/2$ to each diagonal class. This readout chooses an orthonormal address basis. The twelve-copy coherent encoding uses its Gram matrix for the physical adjoint. To report an individual ordered cell, give each endpoint seven signals under a common unknown rotation. With $14,15,16$ reference qubits, respectively, the minimum numbers of visible, input-independent preparation labels are $36,8,1$ for positive success on every cell with zero wrong reports. [Complete address readout and proof](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-full-ordered-readout)
 
+::: {.corollary #cor-klein64-overlap-endpoint-ranks title="Density ranks at the centred overlap endpoints" status="written-proof" proof="pf-klein64-overlap-endpoint-ranks" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438353650" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+Suppose $x,y>0$ and $z=2\sqrt{xy}$. Let $\alpha,\beta,\gamma$ be the equal-corner shares within the three masses. Set $r=\sqrt{\alpha-1/4}$ and $s=\sqrt{\beta-1/4}$. For physically attainable readings with $|\gamma-1/4|=rs$, the table gives every possible rank of the full density matrix.
+
+| Readings | Possible ranks |
+|---|---|
+| $\min(\alpha,\beta)=1/4$ or $\alpha\ne\beta$ | $1$ |
+| $\alpha=\beta=a>1/4$ and $\gamma=a$ | $1,2,3,4$ |
+| $\alpha=\beta=a>1/4$ and $\gamma=1/2-a$ | $1,2$ |
+
+For example, $x=y=1/4$, $z=1/2$ and $(\alpha,\beta,\gamma)=(1/3,7/12,5/12)$ force the entire state to be pure. Real amplitudes with conditional corner populations $(1/2,1/6,1/6,1/6)$ and $(3/4,1/12,1/12,1/12)$ realize the readings.
+:::
+
+::: {.proof #pf-klein64-overlap-endpoint-ranks}
+Take a Gram representation of the density. Equality in the coarse bound lets us scale the two sets of four column outer products to $\sum_i S_i=\sum_i T_i=H$, with $\operatorname{tr}(H^2)=1$. Each term has rank at most one. The columns span the range of $H$, so its rank equals the rank of the full density and is at most four. The three shares are $\sum_i\operatorname{tr}(S_i^2)$, $\sum_i\operatorname{tr}(T_i^2)$ and $\sum_i\operatorname{tr}(S_iT_i)$. Subtract $H/4$ from each entry and apply Hilbert–Schmidt Cauchy to the resulting four-tuples. If $r=0$, each $S_i=H/4$ forces rank one. The same holds for $s=0$. Otherwise equality gives $T_i=(1-\lambda)H/4+\lambda S_i$ with $\lambda=\pm s/r$. For positive $\lambda\ne1$, exchange the sides if needed to obtain $0<\lambda<1$. Then $T_i$ dominates a positive multiple of $H$, forcing rank one. For negative $\lambda$, a positive multiple of $H$ is a sum of two terms of rank at most one. At rank two, conjugating by $H^{-1/2}$ on the support gives $E_i,F_i$. Since $F_i=(1-\lambda)I/4+\lambda E_i$ has rank at most one, each $E_i$ has one nonzero eigenvalue $(1-\lambda)/(-4\lambda)$. Their traces sum to two, giving $\lambda=-1$.
+
+At the upper endpoint take $T_i=S_i$. A four-component population with squared norm $a$ gives rank one. For $d=2,3,4$ take a positive diagonal $H$ of rank $d$ and trace one with $P=\operatorname{tr}(H^2)>1/(4a)$. Pad $\sqrt H$ to four columns with zeros. Right multiplication by a normalized real Hadamard matrix makes each column's squared norm $1/4$. Adjust one column sign for determinant one and connect this matrix continuously to the identity by rotations. The sum of the fourth powers of the column norms divided by $P$ goes from $1/(4P)$ to $1$, attaining $a$. At the lower endpoint $a\le1/2$. For rank one take two entries $1/4+u$ and two $1/4-u$ in each population, exchanging the pairs between sides, with $u=\sqrt{a-1/4}/2$. For rank two take $H$ of trace one and purity $P=1/(4a)$. In its eigenbasis use the projections onto $(1,1)$ and $(1,-1)$ twice each as $P_i$. Set $S_i=\sqrt H P_i\sqrt H/2$ and $T_i=\sqrt H(I-P_i)\sqrt H/2$. Each has trace $1/4$, and $S_i+T_i=H/2$. Normalization by $P$ gives $\alpha=\beta=a$ and $\gamma=1/2-a$. Each decomposition supplies an actual Gram state, and scaling the two sides sets the prescribed coarse mass ratio. [Endpoint classification and constructions](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438353650)
+:::
+
 ### Multiplying invertible corner words
 
 ::: {.theorem #thm-klein64-graded-word-quaternions title="The corner cycle determines the rational algebra of invertible words" status="written-proof" proof="pf-klein64-graded-word-quaternions" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7437167785" request="https://github.com/the-omega-institute/trureturing-requests/issues/1612"}
