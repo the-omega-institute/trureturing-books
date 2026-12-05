@@ -847,13 +847,8 @@ $$
 
 固定双叶信道的保留因子后，制备方式决定哪些输出能够精确到达。这里的有理纯态是矩阵元素为有理数的秩一正交投影。它可以由非零有理向量生成，归一化后的单位振幅则可能含有根式。例如，两叶首坐标等幅同相时，投影的非零元素都是 $1/2$，单位向量的非零振幅是 $1/\sqrt{2}$。
 
-::: {.proposition #prop-ch39-klein64-rational-pure-reachability title="双叶信道的有理纯态可达域" status="written-proof" proof="pf-ch39-klein64-rational-pure-reachability" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, rational pure-state preparations" request="https://github.com/the-omega-institute/trureturing-requests/issues/1514"}
+::: {.proposition #prop-ch39-klein64-rational-pure-marginal title="有理纯态的双叶边际" status="written-proof" proof="pf-ch39-klein64-rational-pure-reachability" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, rational pure-state preparations" request="https://github.com/the-omega-institute/trureturing-requests/issues/1514"}
 记两叶的二阶边际为 $S(x,z)=\tfrac12\begin{pmatrix}1+z&x\\x&1-z\end{pmatrix}$。对有理数 $x,z$，$S(x,z)$ 是某个有理纯态的部分迹，当且仅当 $1-x^2-z^2$ 是三个有理数的平方和。
-
-设 $r=1-\eta\in\mathbb Q\cap[0,1]$，深度 $n$ 为正整数。有理八阶矩阵 $N$ 是有理纯态经上述均匀双叶信道迭代 $n$ 步的输出，当且仅当存在 $X,Z\in\mathbb Q$，使 $N=S(X,Z)\otimes I_4/4$，且满足相应条件。
-
-- 若 $r>0$，则 $1-(X/r^n)^2-Z^2$ 是三个有理数的平方和。一般有理密度输入可以达到 $(X,Z)=(3r^n/4,0)$，有理纯态无法达到该点。
-- 若 $r=0$，则 $X=0$ 且 $-1\le Z\le1$。整条有理竖直线段均可达。
 :::
 
 ::: {.proof #pf-ch39-klein64-rational-pure-reachability}
@@ -867,20 +862,18 @@ $$
 
 其中 $\operatorname{Im}_j p$ 是虚部的第 $j$ 个坐标。反过来，若 $1-x^2-z^2=b_1^2+b_2^2+b_3^2$ 且 $z>-1$，取 $v=(1+z,0,0,0)$、$w=(x,b_1,b_2,b_3)$。此时 $|w|^2=1-z^2$，所以 $d=2(1+z)$，代回便得到 $S(x,z)$。北极 $(0,1)$ 可取 $v=1,w=0$，南极 $(0,-1)$ 可取 $v=0,w=1$。圆周上的有理点余量为零，均满足三平方条件。
 
-从第一步起，门平均将每个四阶块变成其迹乘以 $I_4/4$，后续操作保持这种标量块结构。每一步换叶使 $z$ 反号，退相干将 $x$ 乘以 $r$，因此第 $n$ 步的全矩阵为
-
-$$
-N=S(r^n x,(-1)^n z)\otimes I_4/4.
-$$
-
-当 $r>0$ 时，由输出坐标唯一恢复 $x=X/r^n$、$z=(-1)^n Z$。输出 $(X,Z)=(3r^n/4,0)$ 对应缩放前的输入坐标 $(x,z)=(3/4,0)$，其差额 $1-x^2-z^2=7/16$ 必须是三个有理数的平方和。若成立，清除分母并约去公因子，便有本原整数解 $A^2+B^2+C^2=7D^2$，其中 $D>0$。若 $D$ 为奇数，三个模八属于 $\{0,1,4\}$ 的平方余数无法相加得到 $7$。若 $D$ 为偶数，等式模四迫使 $A,B,C$ 也全为偶数，与本原性矛盾。一般有理密度输入 $S(3/4,0)\otimes I_4/4$ 的边际正定，特征值为 $7/8$ 与 $1/8$，它经该信道恰好给出所需输出。
-
-当 $r=0$ 时，第 $n$ 步只能得到 $X=0$，而 $Z=(-1)^n z$，由部分迹的公式知 $|Z|\le1$。给定线段上的任一有理 $Z$，令 $z=(-1)^n Z$。若 $z>-1$，取 $v=1$，并选有理四元数 $w$ 使 $|w|^2=(1-z)/(1+z)$，则部分迹的纵坐标恰为 $z$。这样的 $w$ 总存在。把该非负有理数写成 $a/b$，其中 $a\ge0$、$b>0$ 为整数。由拉格朗日四平方定理，把 $ab$ 写成四个整数平方之和，再将这四个整数各除以 $b$，即得 $w$ 的坐标。若 $z=-1$，取 $v=0,w=1$。
-
 [原始书面证明](https://github.com/the-omega-institute/trureturing-books/issues/7637#issuecomment-7427450440)
 :::
 
-**有限分辨率下的制备秩。** 给定可达的输出坐标 $(X,Z)$，最小制备秩是所有能产生整矩阵 $S(X,Z)\otimes I_4/4$ 的有理密度输入的最小矩阵秩。这里的密度输入是有理、半正定、迹一的八阶实矩阵。对圆盘内任一有理输入坐标 $(x,z)$，将 $S(x,z)$ 放在两叶共用的一个叶内槽，即取 $S(x,z)\otimes ee^\top$，其中 $e$ 是四维标准基向量。它的部分迹仍是 $S(x,z)$，故制备秩至多为二。由有理纯态判据 [@prop-ch39-klein64-rational-pure-reachability]，$(x,z)$ 能由秩一有理输入给出，当且仅当径向余量 $1-x^2-z^2$ 是三个有理数的平方和。
+::: {.proposition #prop-ch39-klein64-rational-pure-reachability title="双叶信道的有理纯态可达域" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rank_one_reachability"}
+设 $r\in\mathbb Q$，$n=k+1$，$k$ 为自然数。对有理八阶矩阵 $N$，存在半正定、迹一、秩一的有理输入 $M$，使代数映射 $\operatorname{step}_r$ 迭代 $n$ 步恰好得到 $N$，当且仅当存在 $x,z\in\mathbb Q$，使 $1-x^2-z^2$ 为三个有理数的平方和，并且有整矩阵等式 $N=S(r^n x,(-1)^n z)\otimes I_4/4$。
+:::
+
+在物理信道中，$r=1-\eta\in[0,1]$。当 $r\ne0$ 时，可由输出坐标反解 $x=X/r^n$、$z=(-1)^n Z$，因而余量为 $1-(X/r^n)^2-Z^2$。点 $(X,Z)=(3r^n/4,0)$ 对应输入余量 $7/16$，无法写成三个有理数的平方和。一般有理密度输入能达到这个整矩阵，因此在 $0<r\le1$ 时，有理纯态的输出集合严格包含于一般有理密度输入的输出集合中。 [`strict_mixed_pure`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.strict_mixed_pure)
+
+当 $r=0$ 时，秩一输入恰好给出整条有理线段上的整矩阵 $S(0,Z)\otimes I_4/4$，其中 $Z$ 为有理数且 $-1\le Z\le1$，两个端点均可达。四平方定理可将余量 $1-Z^2$ 的一个平方项分配给被擦去的横坐标。 [`zero_retention_segment`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.zero_retention_segment)
+
+**有限分辨率下的制备秩。** 给定可达的整矩阵，最小制备秩是能产生它的有理密度输入的最小矩阵秩。对任意有理 $r$ 和正整数深度，一般有理密度输入能达到的整矩阵恰好是秩至多为二的有理密度输入能达到的整矩阵。 [`rank_at_most_two_suffices`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rank_at_most_two_suffices) 对圆盘中任一有理输入坐标 $(x,z)$，取 $S(x,z)\otimes ee^\top$，其中 $e$ 为四维标准基向量，即可用秩至多为二的输入实现同一边际。**手工推导。** 迹为一排除了秩零。于是当 $r\ne0$ 时，上述混合输入见证的最小制备秩为二。
 
 例如，输入圆盘中的 $(1/4,0)$ 与 $(1/4,1/4)$ 只差一个坐标的一个网格步长。前者的余量为 $15/16$，需要秩二。后者的余量为 $14/16=(3^2+2^2+1^2)/16$，秩一已足够。缩小网格步长后，任何内部邻域仍同时含有这两类点。
 
