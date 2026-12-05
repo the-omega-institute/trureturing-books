@@ -180,3 +180,19 @@ $$
  [\max(v_1,b-k(u_0-v_1)),\ \min(kv_0,b-(u_1-v_0))].
 $$
 Clip this interval inward at the leg boundaries. Evaluate the heights at the endpoints and quarter points of each clipped leg. For each route, the least upper endpoint and the greatest lower endpoint of these evaluations delimit an inner attainable height interval by continuity. Arb checks that the long inner interval overlaps that of at least one of the two short positions in every rectangle. The 103 rectangles have strict overlap widths greater than $0.00001014587937$. The middle interval reaches above $\alpha/(k-1)$, so the three constructions cover all second queries.
+
+## A near-finish first-reading interval obstructed at speed ratio 6.36
+
+At registered duration \(T=21/25\) and speed ratio \(k=159/25\), every first remaining time \(U\in[0,267/800]\) can be defeated by an exact common first height. For \(3313/10000\le U\le267/800\), the common report is \(h=-27327/100000\). This extends the excluded near-finish interval toward the first time \(U=0.33412\) used by the verified strategy at this duration.
+
+Use the short backward angles \(x=H^{-1}(h)\) and \(z\) on its last and first legs, respectively. The long path can use \(B=\alpha+x\) on the shared prefix or \(E=\alpha-e(x)\) on its extra arc. Indeed \(G(\alpha-u)=G(u)\) and \(G(e(x))=H(x)\). All four first positions fit the launch and finish speed bounds throughout the stated interval.
+
+At a second remaining time \(v\le1/50\), use first positions \(x,E\) and take the second angles \(s=\max(v,e^{-1}(v))\) and \(e(s)\). Both lower reachable endpoints are \(v\) because \(x<E\) and \(E-kU+(k-1)/50<0\). The inverse derivative bound \((e^{-1})'\le v_G/w\) gives \(s-v\le(v_G/w-1)v<x-U\) and \(s\le kv\). The long second angle fits the upper endpoints since \(\max(1/50,e(1/50))<E-U\) and convexity gives \(e(v)/v\le 50e(1/50)<k\) for \(v>0\). At \(v\ge\alpha/(k-1)\), use first positions \(x,B\) and choose \(s=\max(v,x-k(U-v))\), \(\alpha+s\) as in the earlier common-prefix construction.
+
+For \(1/50\le v\le111/500\), use the inward reachable-angle intervals and the continuity argument from the early first-reading obstruction. Each of 3,427 checked rectangles admits a pair of first positions, one per route, with intersecting attainable second heights. Every certified overlap is wider than \(6.67\times10^{-8}\). Since \(111/500>\alpha/(k-1)\), the three cases cover every second query.
+
+The final coincident suffix at ratio 6.35 is also feasible at 6.36. The trough construction at 6.36 applies from \(U=7/25\) through \(U=0.33133\), as checked by the same inequalities for the maximum lag, the reachability bounds, and the prefix cutoff. This overlaps the new interval.
+
+For \(0.45\le U\le T\), take a first report on the common prefix with short backward angle \(x=\max(U+0.02,L-k(T-U))\) and long angle \(B=x+\alpha\). Here \(T+0.02<L\), so \(T-U\le L-x\le k(T-U)\). The inequalities \(0.45+0.02<k(0.45)-2\alpha\) and \(L+2\alpha<kT\) give \(x\le kU-2\alpha\). Thus the remaining-time bounds hold for both positions. After this report the same two positions serve all continuations. At \(v\ge V=\alpha/(k-1)\), choose \(s=\max(v,x-k(U-v))\) and \(\alpha+s\) on the prefix. At \(v\le V\), use \(s=\max(v,e^{-1}(v))\) and \(e(s)\) on the tails. Both lower endpoints are \(v\) since \(B-kU+(k-1)V\le0\). The short upper endpoints hold by the inverse derivative bound and \(s-v\le\max(s-e(s))<0.02\le x-U\). The long upper endpoints hold by \(e(V)<kV\) and \(\max(V,e(V))<\alpha+0.02\le B-U\).
+
+This construction overlaps the previously excluded \([0.3343,0.46918]\). At \(T=0.84\), any two-reading strategy that succeeds at speed ratio \(6.36\) must therefore make its first reading in \((0.33375,0.3343)\). The verified strategy uses \(0.33412\). [Archived replay](https://github.com/the-omega-institute/trureturing-experiments/pull/903/files)
