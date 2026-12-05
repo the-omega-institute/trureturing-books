@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "abf9a321824999dc1caecbe02ed784a646a50f82",
-  "pinned_at": "2026-12-05T21:07:20Z",
+  "commit": "b1edf4b472e1324ae84a6850ab7d0a0a1d35a9c9",
+  "pinned_at": "2026-12-05T22:33:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -27446,6 +27446,19 @@
       "statement_id": "sha256:f1c84f5114a4fbf5bb0f96821cf9a0c6a41b526618660d5e0c8158897fe58e93",
       "line": 669,
       "signature": "theorem result (A₁ A₂ : Matrix (Fin m₁) (Fin n₁) ℂ) (B₁ B₂ : Matrix (Fin m₂) (Fin n₂) ℂ) (hA : LinearIndependent ℂ ![A₁, A₂]) (hB : LinearIndependent ℂ ![B₁, B₂]) : (partialTranspose A₁ A₂ B₁ B₂).rank = 2 * (tensorSum A₁ A₂ B₁ B₂).rank ↔ (vRank A₁ A₂ = 2 * hRank A₁ A₂ ∧ vRank B₁ B₂ = 2 * hRank B₁ B₂) ∨ (hRank A₁ A₂ = 2 * vRank A₁ A₂ ∧ hRank B₁ B₂ = 2 * vRank B₁ B₂)"
+    },
+    "D5/S3/Quantum/Entanglement/Witness/FlatSignPinchingReadoutRefutation.result": {
+      "module": "D5/S3/Quantum/Entanglement/Witness/FlatSignPinchingReadoutRefutation",
+      "name": "D5.S3.Quantum.Entanglement.Witness.FlatSignPinchingReadoutRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:f314bfd7dcc93144cf5f978577e91065610c75d2336d3623a86487589446a3be",
+      "line": 67,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Fermionic/OrderedSlaterFixedFilling.alternating_fixed_filling_compression_twins": {
       "module": "D5/S3/Quantum/Fermionic/OrderedSlaterFixedFilling",

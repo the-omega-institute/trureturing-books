@@ -96,10 +96,25 @@
    \underbrace{\left(\frac{c}{a + b}\,\langle\mathcal{C}\rangle_\eta - 1\right)^2}_{\mathcal{E}_{\mathrm{QM}}(\eta)^2 \;=\; (1 - \eta)^2} \;+\; \underbrace{2\,S_{\mathrm{Bell}}(\eta)}_{\mathcal{K}_{\mathrm{GR}}(\eta) \;=\; \eta(2 - \eta)} \;\equiv\; \mathbf{1}!
    $$
 
-   这行优美至极的恒等式宣告：**量子贝尔非定域纠缠与宏观引力时空曲率并非彼此独立的两种自然力，而是沿着同一段有理毕达哥拉斯圆弧此消彼长的守恒两极**：
+   这条圆关系描述上述贝尔种子随捏合率变化的读数。模型把其中的线性熵解释为曲率预算。取三个捏合率可直接复算。
+
    - **纯量子北极（$\eta = 0$）**：$\mathcal{E}_{\mathrm{QM}}(0)^2 = 1$、$S_{\mathrm{Bell}}(0) = 0$，全部预算驻留于跨卦限贝尔非定域相干；
    - **经典视界交叉点（$(3,4,5)$ 下 $\eta_c = \frac{4}{7}$）**：$\langle\mathcal{C}\rangle_{4/7} = 2$、$\mathcal{E}_{\mathrm{QM}}(\frac{4}{7})^2 = \frac{9}{49}$、$S_{\mathrm{Bell}}(\frac{4}{7}) = \frac{20}{49}$，精确满足 $\frac{9}{49} + \frac{40}{49} \equiv \mathbf{1}$；
-   - **纯引力赤道极（$\eta = 1$）**：$\mathcal{E}_{\mathrm{QM}}(1)^2 = 0$、$2 S_{\mathrm{Bell}}(1) = 1$，微观非定域余量全额凝结为宏观时空曲率熵！
+   - **纯引力赤道极（$\eta = 1$）**：$\mathcal{E}_{\mathrm{QM}}(1)^2 = 0$、$2 S_{\mathrm{Bell}}(1) = 1$，两项读数达到该模型曲线的另一端。
+
+现在换一种制备，只翻转八个等模振幅中最后两个的符号。每个槽位的占用概率都保持 $1/8$。把第一比特看成一个子系统，后两比特看成另一个，这次翻转却能改变两个子系统之间的纠缠。检验时对矩阵做**第一比特的部分转置**：交换行、列索引中的第一比特，保留各自的后两比特。
+
+::: {.proposition #prop-ch39-world-operator-cut-readout title="半捏合时，对角读数和纯度不能确定部分转置的正性" lean="D5/S3/Quantum/Entanglement/Witness/FlatSignPinchingReadoutRefutation.result"}
+对符号制备 $s\in\{-1,1\}^8$ 取 $\eta=1/2$，于是 $\Omega_s=(I+ss^{\mathsf T})/16$。存在两种制备，它们的全部对角元和 $\operatorname{Tr}(\Omega_s^2)$ 分别相同，但第一比特部分转置的二次型在一种制备上对所有有理向量非负，在另一种制备上取到负值。
+:::
+
+::: proof
+取 $s_+=(1,1,1,1,1,1,1,1)$，再取 $s_-=(1,1,1,1,1,1,-1,-1)$。两者纯度都是 $11/32$，曲率预算都是 $21/32$。全正种子的矩阵由一个乘积纯态和 $I/8$ 等权混合而成，因而可分。对 $s_-$，向量 $w=(1,1,-1,-1,-1,-1,-1,-1)$ 给出 $w^{\mathsf T}\Omega_{s_-}^{T_1}w=-3/2$。这一负值见证了第一比特与后两比特之间的纠缠。
+
+完整证明由 Lean 内核检查。
+:::
+
+同一对制备还能用一次控制区分。将上一节的有理门 $(3Z_2+4X_2)/5$ 作用于第二比特，再按计算基测量它。对 $s_+$ 读到零的概率为 $37/50$，对 $s_-$ 为 $1/2$。初始曲率预算相同，门后的概率相差 $6/25$。若把这些占用概率解释为时钟读数，还需要独立标定它们与固有时的关系。[精确矩阵复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f99b85d123bb097e9669b88cf5c2433382cb528e/experiments/quantum-geometry/README.md#entanglement-at-a-fixed-3913-world-operator-budget)
 
 ---
 
@@ -251,10 +266,10 @@ $$
 | 均匀态视界极限 $\mathbf{\Omega}(\boldsymbol{\psi}_{\mathrm{uni}}, 1)$ | $\eta = 1$ | $\mathcal{P}_{\mathrm{QM}}(1) = \mathbf{\frac{1}{8}},\; \mathcal{S}_{\mathrm{GR}}(1) = \mathbf{\frac{7}{8}}$ | 严格正防火墙 $\frac{1}{8} = \varepsilon_{\mathrm{self}} > 0$，触发 `64 → 64` 幺模反弹 |
 :::
 
-我们在第三十九章正文的收束处，对全节三十条冻结锚点、百年量子引力文献脉络与开放前沿作最终四层认识论封账：
+我们在第三十九章正文的收束处，对背景定理和上面的半捏合反例、百年量子引力文献脉络与开放前沿作最终四层认识论封账：
 
-::: {.remark #rem-ch39-world-operator-epistemic-boundary title="第三十九章终极四层认识论审计：三十项蓝绿内核锚点、百年量子引力文献、世界算符模型与三大开放桥（文献结果 / MODEL / OPEN）"}
-1. **第一层——蓝色零公理与绿色通用 Lean 4 内核锚点（`10` 项蓝色 `LEAN ✓ · 无公理` $+$ `20` 项绿色 `LEAN ✓`）**：在本版锁文件解析出的提交下，[@thm-ch39-world-op-omega-axiom-free-anchors] 的十条零公理声明（`axioms = []`）无近似锁定正交三射线余量 $\frac{1}{4}$、二次扩域 $(2\sqrt{2})^2 = 8$、`Jet2` 腰点射流 $\langle\frac{1}{2},-\frac{1}{2},\frac{1}{4}\rangle$ 与 $\eta_{\mathrm{jet}}^3 \equiv 0$、单纯上边缘幂零 $d_2 \circ d_1 \equiv 0$ 与零选择公理二上链正合、赫维茨十二核模方 $4$、引力子偏振计数 $(0, 2, 5)$ 及 FRACTRAN 单步确定性与停机幂等；[@thm-ch39-world-op-wdw-qfc-equivalence-bounce-anchors] 的二十条通用冻结声明锁定有限记录正交捏合与产熵恒等式、零光锥量子膨胀与 QFC $\implies$ GSL、缀饰时钟有效投影、$D = 4$ 大一统唯一维数、德维特超度规洛伦兹号差、本征态定态性、阿达玛指针基与沃尔什矩分解、四腿软定理与旋量螺旋度引力耦合普适性、雅各布森视界爱因斯坦场方程、圆周双覆叠与约当—维格纳同点 CAR、史瓦西喉道反演等距、黎曼 $\zeta$ 函数临界线 $\frac{1}{2}$ 及 Dottie 不动点收敛；
+::: {.remark #rem-ch39-world-operator-epistemic-boundary title="第三十九章终极四层认识论审计：背景定理与部分转置反例、百年量子引力文献、世界算符模型与三大开放桥（文献结果 / MODEL / OPEN）"}
+1. **第一层——蓝色零公理与绿色通用 Lean 4 背景定理（`10` 项蓝色 `LEAN ✓ · 无公理` $+$ `20` 项绿色 `LEAN ✓`）**：在本版锁文件解析出的提交下，[@thm-ch39-world-op-omega-axiom-free-anchors] 的十条零公理声明（`axioms = []`）无近似锁定正交三射线余量 $\frac{1}{4}$、二次扩域 $(2\sqrt{2})^2 = 8$、`Jet2` 腰点射流 $\langle\frac{1}{2},-\frac{1}{2},\frac{1}{4}\rangle$ 与 $\eta_{\mathrm{jet}}^3 \equiv 0$、单纯上边缘幂零 $d_2 \circ d_1 \equiv 0$ 与零选择公理二上链正合、赫维茨十二核模方 $4$、引力子偏振计数 $(0, 2, 5)$ 及 FRACTRAN 单步确定性与停机幂等；[@thm-ch39-world-op-wdw-qfc-equivalence-bounce-anchors] 的二十条通用冻结声明锁定有限记录正交捏合与产熵恒等式、零光锥量子膨胀与 QFC $\implies$ GSL、缀饰时钟有效投影、$D = 4$ 大一统唯一维数、德维特超度规洛伦兹号差、本征态定态性、阿达玛指针基与沃尔什矩分解、四腿软定理与旋量螺旋度引力耦合普适性、雅各布森视界爱因斯坦场方程、圆周双覆叠与约当—维格纳同点 CAR、史瓦西喉道反演等距、黎曼 $\zeta$ 函数临界线 $\frac{1}{2}$ 及 Dottie 不动点收敛；
 
 2. **第二层——百年量子引力外部经典文献与有限有理账本边界（`文献结果` + `手工推导` / `NUM`）**：广义相对论场方程及其“大理石几何 $G_{\mu\nu}$ 对木头物质 $T_{\mu\nu}$”反思见 A. Einstein（*Sitzungsber. Preuss. Akad. Wiss.* 844–847, 1915；*J. Franklin Inst.* **221**, 313–347, 1936）；量子力学算符公设见 P. A. M. Dirac（1930）与 J. von Neumann（1932）；软引力子等效原理普适耦合见 S. Weinberg（*Phys. Rev.* **135**, B1049–B1056, 1964）；惠勒—德维特方程与条件时钟见 B. S. DeWitt（*Phys. Rev.* **160**, 1113–1148, 1967）及 D. N. Page & W. K. Wootters（1983）；两圈微扰引力紫外发散见 M. H. Goroff & A. Sagnotti（*Nucl. Phys. B* **266**, 709–736, 1986）；视界热力学、火墙悖论、热时间假说、克劳修斯视界场方程与量子聚焦猜想（QFC）依次见 Bekenstein—Hawking—Page—AMPS、A. Connes & C. Rovelli（*Class. Quantum Grav.* **11**, 2899–2917, 1994）、T. Jacobson（*Phys. Rev. Lett.* **75**, 1260–1263, 1995）与 R. Bousso, Z. Fisher, S. Leichenauer & A. C. Wall（*Phys. Rev. D* **93**, 064044, 2016），以上归入 **`文献结果`**；而世界算符迹恒等式、无参数纠缠—曲率互补圆与 [@ex-ch39-world-operator-five-impasses-rational-audit] 全部有理对账属 **`手工推导` / `NUM`**；
 
