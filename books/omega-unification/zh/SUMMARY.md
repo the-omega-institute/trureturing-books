@@ -47,6 +47,7 @@
   - [15.5 跨账本投影桥、正交时空律、64 卦模 4 整除门与三大未闭合红线](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
     - [同一个零点制备种子和门址](ch15-s05-s01-one-zero-gate-and-seed.md)
     - [三个切面的观测历史能辨认什么？](ch15-s05-s02-prime-octant-records.md)
+    - [Spin(n) 极小圆弧、Clifford 提升符号与尖锐探针标定](ch15-s05-s03-spin-minimizing-arc-signs.md)
 
 # 终章与附录
 
@@ -62,6 +63,7 @@
 - [附录 C 固定哈尔窗计数的显式常数](appendix-c.md)
   - [C.6 零点实部权重与频率相位抵消](ch03-s02-real-part-weights-and-phase-cancellation.md)
   - [C.7 泊松制备与时钟读数](ch03-s04-poisson-preparations-and-clock-readouts.md)
+    - [零点条目的精确抽样与成本](appendix-c-effective-zero-occurrence-sampling.md)
     - [霍普夫纤维的光学回返](ch03-s04-optical-hopf-fiber-return.md)
     - [从雷达时间与往返固有时恢复静止钟速](ch03-s04-radar-clock-inversion.md)
     - [用重逢读数测量局部钟场](ch03-s04-mirror-clock-resolution.md)

@@ -453,6 +453,12 @@ A_2=\frac{S^2+\sum_i p_i^4}{2}J_{L+2}(a)
 $$
 固定 $a,m,L$，将所有间距乘以实数 $\lambda$ 时，前两项分别按 $|\lambda|^4$ 与 $|\lambda|^5$ 缩放，余项上界按 $|\lambda|^6$ 缩放。同为 $S=2$，$(1,1)$ 与 $(\sqrt2,0)$ 的四次系数分别是 $3J_{L+2}(a)$ 与 $4J_{L+2}(a)$。要把这些积分系数用于实际零点位移，还需要同一深度的极点平衡与相应截断根的比较。[四次与五次修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.quartic_quintic_correction)
 
+**整个间距级数何时收敛。** 令 $v=\max_i p_i^2$，令 $b$ 为核中实际出现的极点尺度的倒数最大值。核有两个单位尺度因子和 $m$ 个尺度为 $a$ 的因子，所以 $m=0$ 时 $b=1$，其余情形 $b=\max(1,1/a)$。按间距次数排列，度数 $2k$ 的项为 $h_kJ_{L+k}(a)$，度数 $2k+1$ 的项为 $-C_{L+k}(a)K_k$。这一排列收敛的充要条件是 $bv<1$。在此范围内级数绝对收敛到 $I_L(a,p)$，非负余项 $A_{k+1}$ 有几何上界。
+
+若 $bv<1$，选取 $b<d<t$ 且 $tv<1$。深度核的正系数生成函数给出 $C_j(a)\le B d^j$。指数矩 $M=\mathbb E e^{tY}$ 有限，并由 $(tY)^k/k!\le e^{tY}$ 给出 $h_k\le Mt^{-k}$。对 $j\ge1$，积分比较给出 $J_j(a)\le2(C_j(a)+C_{j-1}(a))$。用 $0\le h_k-H_k(u)\le h_k$ 及 $u^2(h_k-H_k(u))=H_{k+1}(u)$ 得 $K_k\le2(h_k+h_{k+1})$。两种次数的项与余项都由常数乘 $(d/t)^k$ 控制。对递推求和并令余项趋零，得到原积分。
+
+若 $bv\ge1$，最大逆极点在系数中贡献 $C_j(a)\ge a^{-m}b^j$。一个达到 $v$ 的间距坐标满足 $Y\ge vX_i$，代入单位指数分布的半整数矩得到 $K_k\ge2v^{k+1/2}$。奇数项的绝对值因此至少为 $2a^{-m}b^L\sqrt v\,(bv)^k$，临界点也无法使这些项趋零。公式允许零间距和重复间距。结论适用于逐项级数，应用到实际零点仍需同深度的极点平衡与截断根比较。[有限间距级数的收敛边界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteGapSeries.finite_gap_series_convergence)
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
@@ -513,32 +519,56 @@ $$
 $$
 当 $a=1$ 时，核为 $(1+s)^{-(m+2)}$，带符号的三次系数是 $C_3(1)=\binom{m+4}{3}>0$。因此在原坐标中，实际零点最终位于二次截断根的上方。比较适用于三个采样深度 $1,1-p^2,1-q^2$，以及 $q\to0$ 且最终 $0<p<q$ 的任意路径，包括 $p/q$ 不收敛的路径。[二次截断的唯一根](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.eventually_unique_quadratic_gap_root) · [三次位移极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.cubic_gap_root_displacement) · [上游 Blueprint](https://github.com/the-omega-institute/trureturing/blob/090ab3ae3aa0e1b0279acaa16811ba108acb69b3/Blueprint/D5/S3/Analytic/ShiftedXiPoisson/NymanCubicRootDisplacement.md)
 
-**三次截断后的四次位移。** 继续固定导数阶数 $k$ 和 $m=k+1$，沿同一族三节点深度令 $q\to0$ 且最终 $0<p<q$。取 $a=1-x$，从二次近似中减去三次项，定义
+**任意固定截断阶的零点位移。** 对两段有序间距 $0\le p<q$，余项递推中的矩有显式差商
 
 $$
-B_{3,\varepsilon}(x)=B_{2,\varepsilon}(x)-N C_3(a)K(p,q),
+h_j=\frac{q^{2j+2}-p^{2j+2}}{q^2-p^2},\qquad
+K_j=2\frac{q^{2j+3}-p^{2j+3}}{q^2-p^2},\qquad j\ge0 .
+$$
+[整数矩公式](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairMoment_formula) · [半整数矩公式](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairHalfIntegerMass_formula)
+
+对余项递推作归纳，可把 $H_j(u)$ 写成两个有理项的差商。取 $u\to\infty$ 得到 $h_j$，再对亏量 $h_j-H_j(u)$ 的两个带权柯西尾项积分，得到 $K_j$。对幂函数 $x^{2j+3}$ 与 $x^{2j+2}$ 应用柯西中值定理，得到 $K_j/h_j=(2j+3)\xi/(j+1)$，其中 $p<\xi<q$。所以 $K_j/(q h_j)$ 在 $p/q\to1$ 时趋于 $(2j+3)/(j+1)$。对每个非负整数 $m$、正整数 $r$ 和 $a>0$，得到
+
+$$
+0\le J_{r+2}(a)-\frac{A_r}{h_r}
+\le C_{r+2}(a)\frac{(2r+3)q}{r+1}.
+$$
+[归一化余项界](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.pairResidual_bound)
+
+回到三节点深度 $1,1-p^2,1-q^2$。固定自然数 $k$ 和 $r\ge1$，令 $m=k+1$、$d=k+2$、$N=pq(p+q)$、$\lambda=N^{1/d}$、$c=(2m)^{1/d}$ 和 $a=1-x$。保留精确极点分子，定义
+
+$$
+B_{2r-1,\varepsilon}(x)=B_\varepsilon(x)
+   +N\sum_{j<r}\bigl[h_jJ_{j+2}(a)-C_{j+2}(a)K_j\bigr],
 \qquad
-F_{3,\varepsilon}(y)=y^d B_{3,\varepsilon}(\lambda y)-\widetilde P_\varepsilon(\lambda y).
+F_{2r-1,\varepsilon}(y)=y^d B_{2r-1,\varepsilon}(\lambda y)
+   -\widetilde P_\varepsilon(\lambda y).
 $$
 
-极点项仍取精确值。对 $y\in[c/2,3c/2]$，新增项乘上 $N$ 后对割线斜率的影响趋于零，端点符号最终相反。因此 $F_{3,\varepsilon}$ 最终在开区间 $(c/2,3c/2)$ 内有一根 $w_{3,\varepsilon}$，且在闭区间上唯一。[三次截断的唯一根](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.eventually_unique_cubic_gap_root)
+沿 $\varepsilon\downarrow0$ 取 $q\to0$ 且最终 $0<p<q$，这个平衡函数最终在 $(c/2,3c/2)$ 内有根 $w^{(r)}_\varepsilon$，且在闭区间上唯一。根存在与唯一性的结论也适用于空和，即前面的两项近似。 [固定阶截断根](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.eventually_unique_higher_truncated_gap_root)
 
-令 $h_2=p^4+p^2q^2+q^4$。亏量 $h_2-H_2(u)$ 非负，其正半轴积分乘 $4/\pi$ 等于 $K_2=2(q^7-p^7)/(q^2-p^2)$。因为 $h_2(q^2-p^2)=q^6-p^6$，对 $x^{7/6}$ 应用中值定理给出 $K_2/h_2\le 7q/3$。用 $0\le R_4(a,u^2)\le C_4(a)$ 控制带权积分，得到
+设 $z_\varepsilon$ 最终为残商的 $k$ 阶导数在 $(0,1-q^2)$ 内的零点，则
 
 $$
-0\le J_4(a)-\frac{A_2}{h_2}\le \frac{7q}{3}C_4(a).
+\frac{z_\varepsilon-\lambda w^{(r)}_\varepsilon}{\lambda N h_r}
+\longrightarrow -\frac{c J_{r+2}(1)}{2d}.
 $$
+[固定阶位移极限](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.higher_gap_root_displacement)
 
-这个界在两间距的比例趋于零、趋于一或持续振荡时都成立。固定 $m$，沿任意共同滤子取 $a\to a_0>0$、$q\to0$ 且最终 $0\le p<q$。此时 $C_4(a)$ 最终有界且 $J_4(a)\to J_4(a_0)$，于是 $A_2/h_2\to J_4(a_0)$。[归一化四次余项](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.pairFourthResidual_tendsto)
+有限和在深度一附近有一致的界与 Lipschitz 常数，两者可以依赖固定阶数。在实际零点处，积分递推留下深度 $1-z_\varepsilon$ 的误差 $-N A_r$。相对余项界给出该处的 $A_r/h_r\to J_{r+2}(1)$，而截断平衡函数在 $z_\varepsilon/\lambda$ 和 $w^{(r)}_\varepsilon$ 之间的割线斜率趋于 $2dc^{d-1}$。间距比 $p/q$ 可以振荡。若截断阶数也随 $\varepsilon$ 变化，还需要对该阶数一致的估计。
 
-回到最终 $0<p<q$ 的三节点路径。在合格的实际零点 $z_\varepsilon\in(0,1-q^2)$，三次近似与精确极点平衡之差为 $-N A_2$，其中 $A_2$ 取深度 $a=1-z_\varepsilon$。两根在缩放坐标中都趋于 $c$。乘上 $(z_\varepsilon/\lambda)^d$ 后，归一化的平衡差趋于 $-c^d J_4(1)$，相应割线斜率趋于 $2dc^{d-1}$。因此
+**三次截断后的四次位移。** 取 $r=2$ 时，上式给出 $B_{3,\varepsilon}(x)=B_{2,\varepsilon}(x)-N C_3(a)K(p,q)$，其中 $K(p,q)=K_1$，记对应的唯一截断根为 $w_{3,\varepsilon}$。此时 $h_2=p^4+p^2q^2+q^4$，相对余项界为 $0\le J_4(a)-A_2/h_2\le (7q/3) C_4(a)$。[三次截断的唯一根](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.eventually_unique_cubic_gap_root)
+
+固定 $m$，沿任意共同滤子取 $a\to a_0>0$、$q\to0$ 且最终 $0\le p<q$。此时 $C_4(a)$ 最终有界且 $J_4(a)\to J_4(a_0)$，于是 $A_2/h_2\to J_4(a_0)$。[归一化四次余项](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.pairFourthResidual_tendsto)
+
+沿上述三节点路径，在合格的实际零点 $z_\varepsilon$ 处取 $a=1-z_\varepsilon$，得到
 
 $$
 \frac{z_\varepsilon-\lambda w_{3,\varepsilon}}{\lambda N h_2}
 \longrightarrow -\frac{c J_4(1)}{2d}.
 $$
 
-其中 $J_4(1)$ 是核 $(1+s)^{-(m+2)}$ 的正四阶余项在半轴上的积分质量。故实际零点最终位于原坐标中的三次截断根 $\lambda w_{3,\varepsilon}$ 下方。两个零点对应同一组三节点深度和同一固定导数阶数。[四次位移极限](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.quartic_gap_root_displacement)
+这里 $J_4(1)>0$，因为它是核 $(1+s)^{-(m+2)}$ 的正四阶余项在半轴上的积分质量。因此实际零点最终位于原坐标中的三次截断根 $\lambda w_{3,\varepsilon}$ 下方。[四次位移极限](lean:D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanQuarticRootDisplacement.quartic_gap_root_displacement)
 
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 

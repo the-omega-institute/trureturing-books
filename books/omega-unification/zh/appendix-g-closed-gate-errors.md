@@ -7,8 +7,7 @@
 `ARGUED` 沿用[门字模型](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)的输运误差向量 $z_j=H_jZ_j$。设 $\sum_jz_j=0$，记 $E=\sum_j|z_j|^2$。相对误差是有序乘积 $\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$。展开乘积及其对数得
 
 $$
-\log(\widehat P P^{-1})=\epsilon^2[B]_\times+O((|\epsilon|\sqrt{mE})^3),
-\qquad B=\frac12\sum_{j>i}z_j\times z_i.
+\log(\widehat P P^{-1})=\epsilon^2[B]_\times+O((|\epsilon|\sqrt{mE})^3), \qquad B=\frac12\sum_{j>i}z_j\times z_i.
 $$
 
 由于 $\sum_j|z_j|\le\sqrt{mE}$，当 $|\epsilon|\sqrt{mE}$ 充分小时余项界一致。以 $p_0=0$ 和 $p_j=\sum_{i\le j}z_i$ 定义顶点，一阶抵消使误差多边形闭合，其有向面积向量为 $-B$。
@@ -61,8 +60,7 @@ $$
 
 取归一化的时序边列 $(u,v,-u,-v)/4$，其中 $u,v$ 为单位轴。将两轴看成纯单位四元数，记 $A=c+su$、$B=c+sv$，其中 $c=\cos(\rho/8)$、$s=\sin(\rho/8)$。带符号的乘积是 $B^{-1}A^{-1}BA$。由 $A^{-1}$ 共轭将 $v$ 围绕 $u$ 旋转角 $-\rho/4$。取 $(c-sv)(c+sA^{-1}vA)$ 的实部，得到
 $$
- \operatorname{Re}(B^{-1}A^{-1}BA)
-     =1-2\sin^4(\rho/8)\bigl(1-(u\cdot v)^2\bigr).
+\operatorname{Re}(B^{-1}A^{-1}BA) =1-2\sin^4(\rho/8)\bigl(1-(u\cdot v)^2\bigr).
 $$
 在给定区间内，$\sin^4(\rho/8)\ge1/2$，故可选菱形的夹角 $\gamma$ 使 $\sin^2\gamma=1/(2\sin^4(\rho/8))$。实部为零，主转角为 $\pi$。在区间内部，正方形的实部严格为负，主转角 $2\arccos|\operatorname{Re}Q|<\pi$。当 $\rho=4\pi$ 时，正方形给出带符号的中心值 $-1$，而 $\gamma=\pi/4$ 给出空间半转。这些闭合误差保持范数、理想门和指定时长。
 
@@ -340,10 +338,7 @@ $$
 
 若独立标架旋转还须保留有向共同闭合弦 $V_0$，两段回返的轴垂直于 $V_0$，三段回返的轴在弦上的归一化分量为实际闭合输运公式中的 $\kappa$。绕 $V_0$ 旋转使垂直投影对齐，得到剩余有符号角距的精确最小值
 $$
- 2\arccos\left(
- \cos(\Omega_2/2)\cos(\Omega_3/2)
- +\sqrt{1-\kappa^2}\sin(\Omega_2/2)\sin(\Omega_3/2)
- \right).
+2\arccos\left( \cos(\Omega_2/2)\cos(\Omega_3/2) +\sqrt{1-\kappa^2}\sin(\Omega_2/2)\sin(\Omega_3/2) \right).
 $$
 它也给出原配准角距的下界。在小尺度上 $\kappa=\kappa_0+O(t^2)$，其中 $\kappa_0=ABC/(\sqrt q\sqrt{A^2+B^2+C^2})$。上述最小角的首项为 $t^2/2$ 乘以
 $$
@@ -575,11 +570,7 @@ $$
 
 欧氏首项可直接求出。未扭转时有 $M=t^2+(g^2-1)t^4+O(t^6)$、$|Z_\perp|=t^2+(2g^2-5)t^4+O(t^6)$。扭转 $\tau t^2$ 使首项方向 $e_3$ 变为 $e_3-\tau t^2e_2+O(t^4)$。由行列式恒等式，$A_3$ 沿 $\widehat d$ 的分量为 $gt^5+O(t^7)$，而 $A_2$ 垂直于 $d$。利用 $\widehat d-e_1=O(t^2)$ 及 $A_3-A_2=O(t^4)$，得到
 $$
- \begin{aligned}
- (D(0,t,g,\tau))_2&=\tfrac12\tau t^4+O(t^5),\\
- (D(0,t,g,\tau))_3&=\tfrac12(g^2-4)t^4+O(t^5),\\
- (D(0,t,g,\tau))_1&=gt^5+O(t^6).
- \end{aligned}
+\begin{aligned} (D(0,t,g,\tau))_2&=\tfrac12\tau t^4+O(t^5),\\ (D(0,t,g,\tau))_3&=\tfrac12(g^2-4)t^4+O(t^5),\\ (D(0,t,g,\tau))_1&=gt^5+O(t^6). \end{aligned}
 $$
 
 下求 $D/t^4$ 的轴向分量在 $L=t=0$、$g=\pm2$、$\tau=0$ 的 $L$ 导数。使用法坐标及径向标架，测地线多边形旋转的 $L^3$ 阶曲率项是曲率的空间线性变化在欧氏扇形多边形上的积分。具体而言，径向规范的曲率联络展开为 $A_j(x)=\tfrac12 x^iR_{ij}(p)+\tfrac13 x^ix^k(\nabla_kR_{ij})(p)+O(|x|^3)$，其中共同符号按回返约定选取。对顶点为 $0,P,Q$ 的三角形，径向两边的联络积分为零。沿 $P$ 至 $Q$ 的有向边，若用线性位置参数 $s$，则 $x\times dx=(P\times Q)\,ds$。曲率的常值项给出向量面积，空间导数在三角形重心取值。有序回返的交换子从 $L^4$ 阶开始，法坐标测地线与标架校正、以及光滑曲面终点匹配校正对旋转的贡献也从 $L^4$ 阶开始。顶点为 $0,P,Q$、向量面积为 $T$ 的定向欧氏三角形的一阶矩为 $(P+Q)\otimes T/3$。
@@ -649,11 +640,7 @@ $$
 $$
 对 $0<\delta<\log2$，用 RH 归一的积分显式公式没有非零的 Mangoldt 折线项。常数项和平凡零点求和给出
 $$
- F(\delta)=
- \frac{e^{-\delta/2}}{2Z}
- \left[e^\delta(1+\gamma_{\rm E}-\delta)-\log(2\pi)+1+
- \frac{e^\delta-1}{2}\log(1-e^{-\delta})-
- \frac{e^\delta+1}{2}\log(1+e^{-\delta})\right].
+F(\delta)= \frac{e^{-\delta/2}}{2Z} \left[e^\delta(1+\gamma_{\rm E}-\delta)-\log(2\pi)+1+ \frac{e^\delta-1}{2}\log(1-e^{-\delta})- \frac{e^\delta+1}{2}\log(1+e^{-\delta})\right].
 $$
 展开得到
 $$
@@ -745,6 +732,32 @@ $$
 
 对六个方向的比值作极化，最小特征直线仍给出子午轴，最大、最小特征值之比仍等于 $K_t/2$。有限谱甚至可以只用一个未知的非零绝对高度。若高度单位也未知，同时将高度乘以 $c>0$、将增益除以 $c$ 保留所有读数，因而只凭这组观测能确定二者的乘积尺度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426460758)
 
+以下重建误差界要求六个投影张成全体对称矩阵。设计矩阵奇异时，有些矩阵会产生相同的读数。
+
+<a id="mirror-arc-qomega-octarcon-six-rational-probes"></a>
+
+**模型 · 六根纯有理方向的测量误差能放大多少？** 在[六方向曲率实验](#mirror-arc-qomega-octarcon-six-curvature-directions)中，把每份归一化读数看成对未知对称矩阵 $M$ 的测量 $\operatorname{tr}(P_iM)$，其中 $P_i=v_iv_i^\top/\|v_i\|^2$。用欧氏范数度量六项读数误差，用 Frobenius 范数度量线性重建误差。两个范数之间最坏放大倍率由格拉姆矩阵 $G_{ij}=\operatorname{tr}(P_iP_j)=\kappa(v_i,v_j)$ 的最小特征值决定，等于 $1/\sqrt{\lambda_{\min}(G)}$。实方向的最优倍率为 $\sqrt5/2$。
+
+六项测量的框架算子迹为六，沿单位迹方向 $I/\sqrt3$ 的瑞利商为二。余下五个无迹方向的平均瑞利商为 $4/5$。最小特征值达到 $4/5$ 时，五个方向都取该值，并由半正定性消去与迹方向的交叉项，故异线之间的平方保真度全为 $1/5$。正二十面体的六条对顶点轴达到此值。若方向可用有理向量表示，任取三根，其归一化巴格曼三重积为有理数，而所需平方为 $1/125$，矛盾。取 $(0,1,\pm q),(1,\pm q,0),(\pm q,0,1)$，使有理数 $q$ 趋于黄金比，即可逼近。$q=13/8$ 已给出误差倍率 $233/208$，比实方向最优值高不到 $0.2\%$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426498020)
+
+<a id="mirror-arc-qomega-route-clock-refresh"></a>
+
+**模型 · 途中换钟会掩盖多短的路径差异？** 在[谱曲率实验](#mirror-arc-qomega-spectrum-independent-curvature)中，设每次比较以概率 $q_L$ 为两条路线独立抽取带号零点高度，其余比较共用一次抽样。记 $\phi(t)=\mathbb E\cos(t\gamma)$，使用对称高度律。设 $x=\kappa C_2,\ y=\kappa C_3$。两条路径均有一条长腿，故 $x,y\sim bL^2$，$b=\kappa |dN_p(v)|^2/2$；累计钟差则为 $\delta=x-y\sim aL^4$，$a=2\kappa\beta_v|dN_p(v)|^2>0$。`ARGUED` 对是否共用抽样分别取条件期望，再用高度律的对称性，得到混合余弦亏损
+
+$$
+D(x,y)=(1-q_L)[1-\phi(\delta)]+q_L[1-\phi(x)\phi(y)] .
+$$
+
+在以零为中心、宽度 $1/2$ 的全谱泊松律下，独立项与共钟项之比渐近于 $(b/a)L^{-2}$。保持共钟首项系数的充要条件是 $q_L=o(L^2)$。在有限且非零二阶矩的高度律下，该比值渐近于 $(2b^2/a^2)L^{-4}$，所需条件收紧为 $q_L=o(L^4)$。
+
+同样的刷新概率下，把每条路径与自己再比一次。交叉亏损减去两个自比较亏损的平均值，精确剩下 $(1-q_L)[1-\phi(\delta)]+q_L[\phi(x)-\phi(y)]^2/2$。最后一项在全谱律下为 $O(L^8\log^2(1/L))$，在有限二阶矩下为 $O(L^{12})$，这分别由显式公式的导数界和 $|\phi'(t)|\le |t|\mathbb E[\gamma^2]$ 得到。固定 $q<1$ 时，比较不同方向上自比较校正后的总体亏损，公共因子 $1-q$ 在 $L\to0$ 的方向比极限中约去。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426651946)
+
+<a id="mirror-arc-qomega-coherent-clock-budget"></a>
+
+**模型 · 复走同一对路径时，保留相位值得多少次比较？** 对[等输运路径的谱实验](#mirror-arc-qomega-spectrum-independent-curvature)，设两条路线的标定时延差为 $\delta\sim aL^4>0$。采用理想暗端口，零时延对照从不产生点击。允许在同一轴上用同一带号高度连续积累 $k$ 遍相位，随后以 $p(k\delta)=\mathbb E[1-\cos(k\delta\gamma)]/2$ 的概率点击。各组独立抽取高度，成本为走过的总遍数。
+
+在居中、宽度 $1/2$ 的全谱泊松律下，要以至少 $1-\eta$ 的固定概率看到一次点击，最低成本渐近为 $8Z\log(1/\eta)/[\delta\log(1/\delta)]$。每遍独立读一次即达到此值。若总成本已限制在此量级，则所有 $k\delta$ 一致趋于零，每组的负对数漏检率至多为 $(1+o(1))k\delta\log(1/\delta)/(8Z)$，把各组相加便得下界。对有有限非零二阶矩的固定高度律，逐遍独立读取需要 $\Theta(\delta^{-2})$ 遍；保留相位的最优成本为 $\Theta(\delta^{-1})$。事实上点击总概率不超过 $\mathbb E[\gamma^2]\delta^2(\sum k)^2/4$，而取固定 $s>0$ 使 $p(s)>0$，每组走最接近 $s/\delta$ 的整数遍，固定组数便能达到所需把握度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426563911)
+
 #### 腰部斜向出发时的精确带号等价 {#ou-actual-geodesic-one-two-waist-oblique}
 
 在腰部选取定向出发标架，令子午分量 $a_1=\langle e_1,U\rangle$、$a_3=\langle e_3,U\rangle$ 满足
@@ -832,10 +845,7 @@ $$
 
 还需确定实际中段占比的符号。在中心平面构型，两欧氏三角形的一阶面积矩之差为 $(u_*-X_*)\otimes T_0/3$。用前面联络的三次项得到
 $$
- \partial_L(h\cdot D_{\rm spin})
- =\frac{(A-C_*)AC_*}{6D}
-   \langle h,\mathcal R_p^{-1}(\nabla_h\mathcal R)_p n\rangle
- =\frac{(A-C_*)AC_*}{6D}\frac{\Delta\lambda}{G}\langle U,n\rangle,
+\partial_L(h\cdot D_{\rm spin}) =\frac{(A-C_*)AC_*}{6D} \langle h,\mathcal R_p^{-1}(\nabla_h\mathcal R)_p n\rangle =\frac{(A-C_*)AC_*}{6D}\frac{\Delta\lambda}{G}\langle U,n\rangle,
 $$
 其中 $G=K_m$、$\Delta=K_t-K_m$、$\lambda=f'/f$。第二个等号来自 $h\perp U$ 及 $\nabla_h U=\lambda h$。由于该轴向方程对其余变量的导数均为零，精确解满足
 $$
@@ -901,90 +911,12 @@ $$
 
 任意满足 $\theta\in[3,4]\sqrt{D_0\varepsilon}$ 的纵坐标都保证两条路径各自的读数被接受，因为真终端亏损从 $(9/2)D_0\varepsilon+O_{D_0}(\varepsilon^2)$ 到 $8D_0\varepsilon+O_{D_0}(\varepsilon^2)$。该区间的概率为 $\asymp\log H_\varepsilon/H_\varepsilon$，由两个渐近于 $H_\varepsilon$ 不同正倍数的端点相减泊松尾数即得。一次抽样满足 $\theta>\pi/2$ 的概率为 $O(L^2\log(1/L))$。在 $O_\eta(H_\varepsilon/\log H_\varepsilon)$ 次抽样中，出现此事件的概率为 $o(1)$。当 $H_\varepsilon\le L^{-1}$ 时，乘积为 $O(L\log(1/L))$，而 $H_\varepsilon>L^{-1}$ 时为 $O(\sqrt{\varepsilon})$。取充分大的试验次数系数，至少出现一次保证接受的试验的概率不低于 $1-\eta/2$。使用第一次接受的读数，并把混叠计入余下的失败额度。上界的每次抽样只需两个记录时刻的读数。
 
-#### 原生短词的中间段退化具有终点障碍 {#ou-actual-geodesic-one-two-native-round-obstruction}
+#### 退化中间段的原生实现
 
-使用原有带号单位四元数球面与 64 个原生字母 $G(q)=a q\bar b$。每个字母在当前带号状态和其像之间给出一段球面短测地线。考虑总球面长度 $L\to0$ 的三字母路径族。若中段长度除以 $L$ 趋于零，且首尾两段占比均有正极限，则首尾占比均趋于 $1/2$。记起点至终点的球面距离为 $d_3$，则 $d_3/L$ 的每个极限都属于 $\{0,1/2\}$。特别地，从同一起点出发且总长为 $L$ 的任何两段一次直角连接球面路径，其终点与三字母终点至少相距 $(1/\sqrt2-1/2-o(1))L$。允许带号初值随 $L$ 变化。 [原生字母与带号球面延拓](https://github.com/the-omega-institute/trureturing-books/blob/e321f0ebf47ab05e629b0af04642fda16b2b061b/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-generic-right-continuation)
+<a id="ou-actual-geodesic-one-two-native-round-obstruction"></a>
+<a id="ou-actual-geodesic-one-two-native-composite-clock"></a>
+<a id="ou-actual-geodesic-one-two-native-gauss-obstruction"></a>
 
-因字母表有限且单位球面紧致，可取子列使三个字母固定、带号起点趋于 $q_*$。由 $L\to0$，所有顶点趋于 $q_*$，每个字母由连续性固定 $q_*$。将任一状态写为 $q_*x$，恒等式 $a q_*=q_*b$ 将字母变为 $x\mapsto b x\bar b$。新起点形如 $x=\cos r+\sin r\,v_0$，其中 $r\to0$ 且 $v_0$ 是单位虚矢量。首尾边为正保证 $r\ne0$。依次用各右卦旋转作用于单位二球面，得到 $v_j$。第 $j$ 段的欧氏弦长精确为 $\sin r\,|v_j-v_{j-1}|$，终点的相应弦长为 $\sin r\,|v_3-v_0|$。
-
-三个旋转的旋角绝对值均为 $2\pi/3$，轴为立方体体对角线。若三轴共线，旋转保持球面点到该轴的距离，并在此距离上给出相同的弦长。故原有三段等长，与中段占比趋于零矛盾。其余情况下，$\sum_j |v_j-v_{j-1}|$ 作为单位球面上 $v_0$ 的函数有严格正的最小值，因为若取零，则所有 $v_j=v_0$，三个旋转都有共同固定轴。再取 $v_0$ 收敛的子列，由分母严格为正及中段退化得极限中的 $v_1=v_2$。该点在中间右卦的转轴上，因而是八个单位体对角线之一。
-
-右卦旋转循环置换三个带号坐标，并改变偶数个坐标的符号。它保持按三个坐标乘积之号区分的两个体对角线四面体。因此，极限中的 $v_0,v_1,v_2,v_3$ 都在同一个四面体内。首尾占比为正，故 $v_0,v_3$ 各不等于 $v_1$。四面体中每条非零弦长均为 $\sqrt{8/3}$，所以首尾两段的归一长度相同。若 $v_3=v_0$，归一终点弦长比为零。否则，该比为 $1/2$。短路径中，弦长 $\chi$ 对应的球面长度为 $2\arcsin(\chi/2)=\chi(1+O(L^2))$，故上述比例亦适用于弧长及终点距离。任一子列均可应用此论证。
-
-两段球面路径的段长为 $a,b$，且连接为直角，则球面余弦定理给出 $\cos d_2=\cos a\cos b$。当 $a+b=L$ 充分小时，按分率一致地有 $d_2^2=a^2+b^2+O(L^4)\ge L^2/2-O(L^4)$。由相对共同起点距离的反三角不等式得到所述终点下界。前述实际诱导度量下的等价族，中段占比趋于零、首尾占比有正极限，且实际终点与总长都精确匹配。以每个实际段对应一个原始原生球面段时，终点下界排除了这类短路径。使用额外段、不同实际度量或单独时序寄存器的编码仍待研究。
-
-#### 复合端点门与剩余的时钟障碍 {#ou-actual-geodesic-one-two-native-composite-clock}
-
-现允许每段的端点门由任意多个原始字母相乘，每个完整乘积对应一条球面短弧。假设三段均正长、有两个精确直角连接，并具有相同的中段退化，且存在等总长、同端点并有一个直角连接的两段球面路径。两条路径的各段 $-\log\cos(\ell)$ 之和无法也相等，其中 $\ell$ 为球面段长。
-
-每个复合左右因子都是 Hurwitz 单位，复合端点门仍有限，前述共同固定点缩减适用。正长段排除恒等端点门，因此缩减后的旋转均为非恒等四面体旋转。共轴时，每轴仍只有一种非零旋角绝对值，所以各段等长。可行退化中的中段旋转必须是绕坐标轴的半转，因为前述终点界已排除对角线旋转。半转时，极限中的 $v_1=v_2$ 是六个单位坐标向量之一。两条非零外弦均至少为 $\sqrt2$，而终点弦至多为 $2$，故比例至多为 $1/\sqrt2$。要与一次直角连接路径的下界匹配，必须取到等号。于是极限端点相反，两条外弦长度均为 $\sqrt2$，两条路径的外段占比均趋于 $1/2$。
-
-用保向的带号坐标置换，将中段极限置于 $e_1$、端点极限置于 $e_2,-e_2$。该坐标变换保持由带号循环置换组成的四面体旋转子群。取三个动作固定的子列，中间动作在单位虚矢量上为 $P=\operatorname{diag}(1,-1,-1)$。记第一连接处的当前矢量为 $w=(x,y,z)$，并令 $\delta^2=y^2+z^2$、$\rho=\sin^2r$。初末虚矢量分别为
-$$
- v_0=(\sigma z,x,\sigma y),\qquad
- v_3=(\tau z,-x,-\tau y),\qquad \sigma,\tau\in\{1,-1\}.
-$$
-这涵盖了从第一连接逆向把 $e_1$ 送至 $e_2$，以及半转后把 $e_1$ 送至 $-e_2$ 的所有带号循环置换。记 $p=w\cdot v_0=xy+\sigma z(x+y)$、$q=(Pw)\cdot v_3=xy+\tau z(x+y)$。球面三点构成直角连接，当且仅当非邻接点积等于两个邻接点积之积。代入完整四元数 $\cos r+\sin r\,v_j$，两个条件化为
-$$
- y(x+\sigma z)=\delta^2(1-\rho+\rho p),\qquad
- y(x+\tau z)=\delta^2(1-\rho+\rho q).
-$$
-若 $\sigma\ne\tau$ 且 $z\ne0$，相减得到 $y=\delta^2\rho(x+y)$。再代入第一式，由中段正长保证 $\delta>0$，得到 $\rho x^2=1-\rho$，这在充分小的 $r$ 下不可能。在其余情形 $p=q$，故两条外弧精确等长。
-
-记共同外段长为 $a$，正的中段长为 $b=o(a)$。令 $f(\ell)=-\log\cos\ell$。由凸性，任意总长为 $2a+b$ 的两段路径的对数重叠时钟至少为 $2f(a+b/2)$。三段时钟为 $2f(a)+f(b)$。当路径充分短而 $0<b<a$ 时，平衡两段时钟与三段时钟之差满足
-$$
- 2f(a+b/2)-2f(a)-f(b)
- \ \ge\ b\tan a-b\tan b>0.
-$$
-其首项为 $ab$，在唯一保留下来的复合门退化分支也排除了时钟的同时匹配。上述论证使用复合带号端点之间的球面弧。实际弧体上的诱导度量具有相应的实际段长和法向重叠。
-
-若两段路径可用任意球面弧，端点与长度的条件可以取到。取 $\sigma=\tau=1$，首段旋转取 $A(u_1,u_2,u_3)=(u_2,u_3,u_1)$、末段取 $PA^{-1}P$。三个旋转都可由固定实单位四元数的复合原生门实现。令 $t=\sin r$。两个直角方程相同，在零附近给出 $y$ 关于 $(t^2,z)$ 的光滑函数，其中 $x=\sqrt{1-y^2-z^2}$、$y=(1-t^2)z^2+O(z^3)$。以 $\delta=z\sqrt{1+(y/z)^2}$ 光滑延拓 $y^2+z^2$ 的带号平方根，在 $z>0$ 时为正。外段、中段及端点之间的弧长为
-$$
- a=2\arcsin\!\left(t\sqrt{(1-p)/2}\right),\qquad
- b=2\arcsin(t\delta),\qquad d=2\arcsin\!\left(t\sqrt{1-z^2}\right).
-$$
-总长为 $2a+b$ 的等长两段直角路径要求 $\cos d=\cos^2(a+b/2)$。把 $\cos^2(a+b/2)-\cos d$ 除以 $t^2$，得到关于 $t$ 的光滑偶函数。在 $z=0$ 时其值恰为 $t^2$。在 $t=0$ 时其值为 $2(1-z^2)-[\sqrt{2(1-p)}+\delta]^2$，在 $z=0$ 的导数为 $2-2\sqrt2$。隐函数定理给出 $z=t^2/[2(\sqrt2-1)]+O(t^4)>0$，故 $b\sim t^3/(\sqrt2-1)$，且 $L=2a+b\sim2\sqrt2\,t$。
-
-对端点 $Q_0,Q_3$ 和 $\ell=L/2$，令 $c=Q_0\cdot Q_3=\cos^2\ell$。可取连接点
-$$
- \frac{\cos\ell}{1+c}(Q_0+Q_3)+\sqrt{\frac{1-c}{1+c}}\,u,
-$$
-其中 $u$ 是垂直两个端点的单位矢量。该点的模为一，与各端点的点积都是 $\cos\ell$，给出所需的精确直角连接。该例的时钟差渐近于 $ab\sim L^4/[32\sqrt2(\sqrt2-1)]$。
-
-若两段路径也逐段使用复合原生端点门，则端点与长度已不能同时匹配。在同一固定子列中再固定两段的端点门。由于所有顶点趋于 $q_*$，两个门也固定 $q_*$。在唯一可能的平衡半转极限中，若 $z=0$，精确直角方程迫使接近 $x=1$ 处的 $y=0$，因而中段消失。故 $z\ne0$，且 $\sigma=\tau$。此时 $v_0=(\sigma z,x,\sigma y)$、$v_3=Pv_0$ 精确成立，且 $y=O(z^2)$。记两段连接处的单位虚矢量为 $j$。由于极限两弦长均为 $\sqrt2$、端点趋于 $\pm e_2$，$j$ 的极限是 $\pm e_1,\pm e_3$ 中的一个。连接点由固定四面体旋转从 $v_0$ 得到，故点积 $p_1=v_0\cdot j$、$p_2=v_3\cdot j$ 均为 $O(|z|)$，两段弧长 $\ell_1,\ell_2$ 之差因而是 $O(t|z|)$。
-
-由两段直角的球面余弦定理，若实际总长相同且为 $L=2a+b$，则
-$$
- \frac{\cos^2(L/2)-\cos d}{\rho}
- =\frac{1-\cos(\ell_1-\ell_2)}{2\rho}=O(z^2).
-$$
-对 $z$ 的任一固定符号，三段弧长公式给出
-$$
- \frac{\cos^2(L/2)-\cos d}{\rho}
- =\rho-2(\sqrt2-\sigma\operatorname{sgn}z)|z|
-       +O(\rho|z|+z^2).
-$$
-固定符号后该商关于 $\rho,|z|$ 光滑，在 $z=0$ 处等于 $\rho$，而 $\rho=0$ 处的一次项来自 $p=\sigma z+O(z^2)$ 与 $\delta=|z|+O(|z|^3)$。于是再取符号固定的子列，得 $|z|/\rho\to[2(\sqrt2-\sigma\operatorname{sgn}z)]^{-1}$。将完整四元数代入两段路径的精确直角条件，得到
-$$
- 0=2\sigma z j_1-2z^2+\rho(1-p_1)(1-p_2).
-$$
-除以 $\rho$。若 $j_1\to0$，则末项的极限 $1$ 给出矛盾。剩下 $j_1\to\pm1$ 迫使 $|z|/\rho\to1/2$，与前面的两个可能极限均不相容。因此，即使允许两条路径的每个球面段采用此字母表的任意复合端点门，也排除了共同的短路径中段退化构造。
-
-#### 原生高斯法向端点下的实际弧段障碍 {#ou-actual-geodesic-one-two-native-gauss-obstruction}
-
-将 64 个原生字母的任意复合门施于带号外法向，再在其逆高斯像之间用真实诱导测地线连接。在离腰部正则点附近，若三段均正长且两处连接为直角，则中段占比趋零、首尾占比保有正极限、外段极限方向垂直三项无法同时成立。此结论覆盖前述终端精确等价族，且允许起点随总长变化。
-
-设存在趋向离腰部正则点的一列此类表示。正则带内高斯映射及其逆局部双 Lipschitz，故法向弦趋于零，法向度量中的中段占比也趋于零。同前取复合端点门固定且法向趋于共同固定点 $q_*$ 的子列。若各轴共线，则三段法向弧等长，实际段占比不能退化。取右因子的两条独立定向轴。由 $q_*$ 共轭可将它们送到左因子的对应轴。各轴为带号坐标矢量或单位体对角线，类型及点积保持不变。保向八面体旋转群在每类有序轴对上自由且传递地作用。每类恰有 $24$ 对。第一轴为坐标轴时，可配四条零点积的坐标轴，或每个 $\pm1/\sqrt3$ 值对应的四条体对角线。第一轴为体对角线时，每个 $\pm1/3$ 对应三条体对角线，每个 $\pm1/\sqrt3$ 对应三条坐标轴。固定两条独立定向轴的保向旋转必为恒等。因此由 $q_*$ 共轭得到八面体群元素。
-
-由八面体群的旋角，其四元数提升的实部为 $0,\pm1/2,\pm1/\sqrt2,\pm1$。离腰部的正则带要求 $0<|\Re q_*|<1/\sqrt2$，故 $q_*=a+bw$，其中 $a=\pm1/2$、$b=\sqrt3/2$，$w$ 为单位体对角线。在左平移后的切坐标中，法向子午单位方向为 $-w$，因为 $q_*^{-1}(b-aw)=-w$。由主曲率及在 $|\Re q_*|=1/2$ 处的 $f=(\sqrt6-2)/4$，逆高斯度量为
-$$
- K_t^{-1}\big[I+(M-1)w\otimes w\big],\qquad
- M=K_t/2=(3+\sqrt6)^2 .
-$$
-[正则带上的高斯映射](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
-
-法向轨道论证再次给出两个不退化的极限位移 $u=v_1-v_0$、$v=v_3-v_1$，它们属于同一四面体或坐标八面体的弦。实际端点和测地线都位于正则图中，因此其极限夹角由逆高斯度量决定。在两类轨道中，$u\cdot v$ 和 $(u\cdot w)(v\cdot w)$ 均为有理数。由于 $M$ 无理，实际正交迫使这两个有理量分别为零。四面体中 $u\cdot v$ 为 $-8/3$ 或 $-4/3$。坐标八面体中，只有当 $v_0,v_3$ 位于垂直于 $v_1$ 的坐标轴两端时，该点积才为零。经带号坐标置换，取极限 $v_1=e_1$、$v_0=e_2$、$v_3=-e_2$。因绕 $e_1$ 的半转只改变其余两个分量，正长中段的归一弦方向有单位子列极限 $W\perp e_1$。在坐标 $\operatorname{Im}(q_*^{-1}N)$ 中，精确端点位移等于相应 $v_j$ 之差乘 $\sin r$。由测地线方程，实际段长为 $\ell$ 时，在单位区间参数下的端点速度等于坐标位移加 $O(\ell^2)$。位移的模与 $\ell$ 同阶，故分别除以各段自己的长度可得到极限弦方向，退化中段亦然。两处实际直角要求 $W$ 在逆高斯度量中垂直于 $e_1-e_2$ 和 $-e_1-e_2$，因此垂直于 $e_1,e_2$。因 $W\cdot e_1=0$ 且 $w_1\ne0$，第一个方程给出 $W\cdot w=0$。第二个方程再给出 $W\cdot e_2=0$。由 $w_3\ne0$ 可知 $W=0$，矛盾。
-
-允许对实际段作精确原生细分时，同一障碍仍成立。由于复合端点门只有有限多个，足够短的路径中每个实际使用的门都固定 $q_*$。任何不固定 $q_*$ 的门都有正的极限位移，且在有限集合上一致成立。因此每个原生顶点的高度 $\langle q_*,N\rangle$ 相同，因为固定 $q_*$ 的正交作用保持该内积。在实际弧体上，函数 $1-\langle q_*,N\rangle=\tfrac12|N-q_*|^2$ 在极限基点具有正定 Hessian $(dN)^*dN$，故它在共同邻域中沿充分短的诱导测地线严格凸。每个正长段的两端高度相同，该函数在所有内点的值严格低于端点值。若再作正长细分，就会在这样的内点放置一个原生顶点，与保持的高度矛盾。在固定起点 $p_*$ 时，这还给出已配准路点近似的 $L$ 阶障碍。若候选法向都足够接近 $q_*$，则各门都固定 $q_*$，所有候选法向距 $q_*$ 的距离相同。若前两个候选法向与对应实际顶点的法向弦误差都至多为 $e$，则实际首步的法向弦长至多为 $2e$。实际首步长为 $AL$，其中 $A>0$ 固定。由局部逆高斯估计，存在 $c>0$ 使 $e\ge cL$。
+[短原生门字](appendix-a-two-coarsenings-clock-and-frame.md#ou-actual-geodesic-one-two-native-round-obstruction) · [复合端点作用](appendix-a-two-coarsenings-clock-and-frame.md#ou-actual-geodesic-one-two-native-composite-clock) · [原生 Gauss 法向端点](appendix-a-two-coarsenings-clock-and-frame.md#ou-actual-geodesic-one-two-native-gauss-obstruction)
 
 <a id="ou-closed-error-exact-holonomy"></a>[闭合误差转动标架所需的累计角长](appendix-g-frame-and-spinor-rotation-costs.md#ou-closed-error-exact-holonomy) · <a id="ou-bilateral-closed-error-length"></a>[旋子两侧同时闭合的门误差](appendix-g-frame-and-spinor-rotation-costs.md#ou-bilateral-closed-error-length)

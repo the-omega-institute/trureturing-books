@@ -293,6 +293,30 @@ In the Fourier basis of the signed shift with $S^{65}=-I$, the initial coefficie
 
 `ARGUED` It follows that $0<x_n-u\le(1-u)5^{-n}$. Any reduced $p/q\in[0,1]$ satisfies $|28p^2-24pq-3q^2|\ge1$. Factoring the quadratic at $u$ and using $0<28(p/q+u)-24<32$ gives $|p/q-u|>1/(32q^2)$. An exact record of $x_n$ thus requires a reduced denominator $q_n>\sqrt{5^n/[32(1-u)]}$. The model uses the same $64$ cells every step. Its error contracts each step, and the bit length required for the exact denominator grows at least linearly. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7412696532)
 
+### Ordered clock rates on a native two-step gate
+
+`MODEL` Use [two applications of gate $210$ and one application of gate $143$](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-right-corner-curvature). The endpoint actions agree. To measure the joint law of the two leg rates, prepare the same population on each trial. Both legs and an adjustable reference share one signed zero draw independent of the rates. For the full Poisson zero clock at width $1/2$, normalize the leading small-gain deficit to read $\mathbb E|S-c|$ at reference rate $c$, where $S$ averages the two leg rates with their exposure weights. The readings give population atom masses.
+
+`CERT` The degree-seven moment table uses 64 addresses. Grouping equal rates gives 42 values $(61+2a)/360$, with $a$ in the following integer catalogue.
+
+~~~
+0 5 6 9 11 13 20 21 23 24 25 29 33 42
+43 45 48 49 50 53 57 62 66 69 70 71 74 76
+77 86 90 94 95 96 98 99 106 108 110 113 114 119
+~~~
+
+<a id="mirror-arc-qomega-rational-cuts-one-two-catalogue"></a>
+
+**MODEL · Can finite rational references detect every rate change in the degree-seven frame?** For rates $a<b$, use equal exposures on the two legs and choose $a$ or $b$ with equal probability on the single-step route. At reference $c$, the normalized leading single-step deficit minus the two-step deficit is $T_{ab}(c)=(|a-c|+|b-c|)/2-|(a+b)/2-c|=\max(0,\min(c-a,b-c))$. Let $r_1<\cdots<r_K$ be the known catalogue with neighboring gaps $g_i$. `ARGUED` A strictly positive signal for every unequal pair requires at least one reference in each open gap, and the minimum is $K-1$. For an independent random reference, the best guaranteed signal over unequal pairs is $B_*=(2\sum_i1/g_i)^{-1}$. Assign probability $2B_*/g_i$ to the midpoint of gap $i$. The adjacent pair can give at most $g_i/2$ in that gap, and the triangle of any larger interval dominates one of the adjacent triangles it contains. `CERT` The actual 64-address degree-seven frame has only 42 distinct rates. Its 41 optimal midpoints are rational with denominators dividing 360, and exact arithmetic over all 861 unequal pairs gives minimum signal $7/56972$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7429131658)
+
+<a id="mirror-arc-qomega-two-exposure-cuts"></a>
+
+**MODEL · Can two exposure splits resolve the order of the leg rates?** Two uses of gate $210$ in §38.18 transport every input to the same output as a single use of gate $143$. Hold the two-gate sequence fixed and repeatedly prepare an ordered law $(X,Y)$ on the 42 distinct rates of the seven-moment table. Both legs and the reference share a signed zero independent of the rates. Giving the first leg a fraction $j/64$ of the exposure leaves the effective rate $S_j=(jX+(64-j)Y)/64$. The normalized leading deficit scanned across references $c$ is $\mathbb E|S_j-c|$. Half its slope jump at $s$ is $\Pr(S_j=s)$. `CERT` Equal exposure gives 227 distinct readings and hides reversal of the legs. Across all 63 nontrivial splits in one 64-tick frame, any single split gives at most 1734 readings, so two distinct ordered pairs can produce the same data. Now use $j=5,59$ on separate ensembles. Put the readings from each split on one side of a bipartite graph. Each ordered rate pair joins its two readings, so every vertex mass is the sum of incident edge masses. Integer enumeration gives 1646 isolated edges, 56 paths of two edges and two paths of three edges. `ARGUED` Subtracting from the leaves recovers the probabilities of all $42^2=1764$ ordered pairs. If each projected probability has error at most $\delta$, every recovered edge has error at most $2\delta$. Addresses carrying the same rate remain grouped. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7429245324)
+
+<a id="mirror-arc-qomega-calibrated-ordered-cuts"></a>
+
+`CERT` Even exact calibration of the two separate leg laws can leave pairing information hidden from a single exposure split. In the preceding catalogue write each rate as $(61+2a)/360$. At exposure $5/64$ for the first leg, put equal mass on $(a,b)=(11,5),(49,11),(70,6),(108,0)$ in one population and on $(11,11),(49,5),(70,0),(108,6)$ in the other. They give identical marginal distributions in each coordinate and identical distributions of $5a+59b$. Every reference and gain consequently gives the same visibility in the shared-zero model. This ambiguity occurs at each of the 63 nontrivial one-frame splits. Set $d=(64-j)/\gcd(64,j),\,e=j/\gcd(64,j)$. In the catalogue there are always two different starts $r,s$ with their translates $r+d,s+d$, and two different starts $u,v$ with $u+e,v+e$. `ARGUED` The nonzero coefficients of $(x^r-x^s)(y^u-y^v)(y^e-x^d)$ give signed pair masses whose marginals and projected masses vanish, by substituting $x=1$, $y=1$ or $(x,y)=(z^j,z^{64-j})$, respectively. Add and subtract a sufficiently small rational multiple of this array from the product of the two full-support address-table marginals. The resulting populations retain the separate leg calibrations and the entire single-split readout. The second exposure in the preceding reconstruction resolves this ambiguity. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7429312535)
+
 ## Block competition under dephasing
 
 <a id="mirror-arc-qomega-octarcon-spectral-basin-switch"></a>
