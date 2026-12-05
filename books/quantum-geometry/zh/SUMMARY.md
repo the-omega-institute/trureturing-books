@@ -371,6 +371,7 @@
   - [M.7 Nyman 共享核正性与精确误差能量](appendix-m-nyman-kernel-positivity.md)
   - [M.8 有理 Nyman 方向的完整误差证书](appendix-m-nyman-direction-certificates.md)
     - [有限 Gram 尾部与遗漏单元修复](appendix-m-nyman-finite-gram-tails.md)
+    - [Nyman 包络精度与极小极大障碍](appendix-m-nyman-envelope-minimax.md)
     - [M.8.7 变号 Nyman 核的积分绝对系数证书](appendix-m-nyman-signed-kernel-certificates.md)
     - [正核 Nyman 误差的完整逆夹逼](appendix-m-nyman-positive-kernel-certificates.md)
   - [Nyman 重数权重的恢复与取样](appendix-m-nyman-multiplicity-sampling.md)
