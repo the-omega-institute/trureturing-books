@@ -1,5 +1,34 @@
 # Tangent transport and parity at reunion
 
+## How much of the original direction law survives a corner return? {#sec-ou-corner-restart-variation}
+
+Use barycentric coordinates $y=(y_1,y_2,y_3)$ on the closed triangle $\Delta=\{y_j\ge0,\ \sum_j y_j=1\}$ with uniform planar probability $\lambda$. A fresh reading draws a direction from the original law. An inherited reading retains the same direction, conditions on its reaching the specified child, and expresses it in that child's coordinates. For laws $P,Q$ on $\Delta$, write $d_{\mathrm{TV}}(P,Q)=\sup_E|P(E)-Q(E)|$ over all local Borel events $E$. [The four-outcome inherited reading](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-prototile-inherited-cut)
+
+::: {.proposition #prop-ou-corner-restart-variation title="Optimal directional readout after repeated corner returns" status="written-proof" proof="pf-ou-corner-restart-variation" source="Issue #1594, comment 7436065631" repository="https://github.com/the-omega-institute/trureturing-requests" request="https://github.com/the-omega-institute/trureturing-requests/issues/1598"}
+Mark the $e_1$ corner in the integer edge-sum subdivision. Under uniform illumination, after $n\ge1$ successive marked corner choices the inherited density relative to $\lambda$ is $j_n(s)=(n+1)^2/(1+ns)^3$, with $s=1-y_1$. Put $b=(n+1)^{1/3}$. The cap $s\le (b+1)/(b^2+b+1)$ attains the full variation
+
+$$
+V_n=\frac{(b-1)(b+1)^3}{(b^2+b+1)^2},\qquad
+1-V_n=\frac{3b^2+4b+2}{(b^2+b+1)^2}\sim3n^{-2/3}.
+$$
+
+For a normalized continuous illumination density $w$ relative to $\lambda$ with $w(e_1)>0$, the variation between the inherited law and the fresh law $w\lambda$ still tends to one. For the central child, if $w$ is continuous and positive at the barycenter, equality of the inherited and fresh laws after any fixed positive number of central choices holds exactly when $w$ is constant.
+:::
+
+::: {.proof #pf-ou-corner-restart-variation}
+A marked corner maps local coordinates to parent coordinates by multiplying by $I+e_1(0,1,1)$ and normalizing the coordinate sum. The added matrix has square zero, so after $n$ choices the matrix is $U_n=I+n e_1(0,1,1)$. In coordinates $(y_2,y_3)$ its projective map sends $(y_2,y_3)$ to $(y_2,y_3)/(1+ns)$ for $s=y_2+y_3$. Its planar Jacobian is $(1+ns)^{-3}$ by differentiating this two-variable map. The image is the cap $s\le1/(n+1)$ in root coordinates. Its area fraction is $(n+1)^{-2}$ by similarity. Dividing the Jacobian by that fraction gives $j_n$.
+
+The fresh cap $s\le a$ has probability $a^2$. The inherited probability is $((n+1)a/(1+na))^2$, obtained by integrating $2s j_n(s)$ up to $a$. The density $j_n$ decreases through one at $a=(b^2-1)/n=(b+1)/(b^2+b+1)$. Integrating $j_n-1$ over its positive set maximizes the signed difference, and the complement gives its negative. At this cap the ratio of inherited to fresh cap probabilities is $b^2$. Subtraction gives the displayed formula and its asymptotic complement.
+
+For illumination $w$, write $C_n$ for the root cap $s\le1/(n+1)$ and $p_n=\int_{C_n}w\,d\lambda$. Its diameter tends to zero, so continuity and $w(e_1)>0$ give $p_n\sim w(e_1)/(n+1)^2$. For each fixed $m\ge1$, the inherited chance of another $m$ corner choices is $p_{n+m}/p_n\to1$, while its fresh chance is $p_m$. Thus the lower limit of total variation is at least $1-p_m$ for each $m$. Letting $m$ grow gives one. Exact restart after any fixed $r\ge1$ would instead imply $p_{kr}=p_r^k$ by conditioning successively on the same local event, incompatible with the polynomial decay.
+
+For the central child with ordered columns $e_2+e_3,e_3+e_1,e_1+e_2$, the normalized map is $f(y)=b_0-(y-b_0)/2$, where $b_0=(1,1,1)/3$. Its planar Jacobian is constant. Equality of the laws after $r$ central choices implies $w(f^r y)=c w(y)$ almost everywhere for a normalizing constant $c>0$. Continuity and the full support of $\lambda$ give equality everywhere. Evaluating at $b_0$ gives $c=1$. Iterating then gives $w(y)=w(b_0)$ for every $y$ since $f^{rj}y\to b_0$. Constant illumination has equality by the same Jacobian formula.
+:::
+
+At $n=3$ the four-outcome reading gives $39/100$. Access to the whole local direction places the optimum at $s\approx0.506614033$ and gives $V_3\approx0.390079297$. At $n=7$ the exact cap $s\le3/7$ has inherited probability $36/49$ and fresh probability $9/49$, hence $V_7=27/49$. The explicit rate above uses uniform planar illumination. At the center, densities proportional to $\lVert y-b_0\rVert^\alpha$ for $\alpha>0$ illustrate the importance of positivity at the fixed point. They vanish at $b_0$ and retain their normalized law under central restart. [Source proof](https://github.com/the-omega-institute/trureturing-requests/issues/1594#issuecomment-7436065631)
+
+How much of this difference survives a three-digit readout? Keep uniform illumination and use the chapter's digit $0$ for the marked corner and $3$ for the central child. For a suffix triangle whose three vertices have radial coordinates $s_1,s_2,s_3$, the ratio of its inherited to fresh area is $(n+1)^2/\prod_i(1+ns_i)$. This follows by applying $U_n$ to its three homogeneous columns in the triangle area formula. Among the 63 cells other than $000$, the largest ratio occurs in $003$, with radial coordinates $(1/3,1/4,1/4)$. Its other two siblings have $(1/3,1/3,1/4)$, and every vertex outside their parent has $s\ge1/3$. Thus $000$ alone attains the 64-outcome variation exactly when $(1+n/3)(1+n/4)^2\ge(n+1)^2$, or $n^2\ge37n+56$. The first such integer is $39$. From then on the variation is $((n+1)/(n+4))^2-1/16$, tending to $15/16$. With all local directions observable it tends to one. At $n=3$ and $n=7$, summing the positive cell differences gives $39/100$ and $2563/4655$ respectively. [Finite-resolution proof](https://github.com/the-omega-institute/trureturing-requests/issues/1594#issuecomment-7436145709) · [Exact 64-cell replay](https://github.com/the-omega-institute/trureturing-experiments/blob/afa9b80987a635b781d4e133acc63e2555605e6d/experiments/ch39-omega-research/replay/route-readout-certificates/corner_return_variation.py)
+
 ## Inherited sections and closed arcs
 
 <a id="mirror-arc-qomega-octarcon-native-return-group"></a>
