@@ -451,6 +451,30 @@ $$
 
 每次坐标平面比较都是同一个二元关联计算中恰有两项为一的行。整体取反属于这些行的公共核。由三个不同 token 组成的 TFT 三元式有三项为一，整体取反会改变该行的值。
 
+### 用相干参考读出乘积字的符号 {#ou-spin-tft-coherent-word-sign}
+
+若器件能在固定相对相位约定下同时提供三元乘积与参考支路，三元奇偶位就可以读出。令 $W_0$ 为保持字序的酉参考乘积，$\omega=\exp(2\pi i/m)$，其中 $m\ge2$，设待测字由器件实现为 $W_j=\omega^jW_0$。普通信道调用 $\rho\mapsto W_j\rho W_j^\dagger$ 对各个 $j$ 完全相同。因此凡只靠这些信道调用的电路，即使根据先前答复选择后续调用，输出分布也相同。这里另用的器件能在两条相干路径上实现 $\operatorname{diag}(R,W_j)$，其中 $R$ 为登记参考。[Araújo、Feix、Costa 与 Brukner，*Quantum circuits cannot control unknown operations*](https://doi.org/10.1088/1367-2630/16/9/093026)
+
+将路径制备为 $(|0\rangle+|1\rangle)/\sqrt2$，数据制备为密度矩阵 $\rho$。受控操作后，路径密度矩阵的左下非对角元素为 $\operatorname{tr}(\rho R^\dagger W_j)/2$。假定路径相干性由已知实数 $\eta\in(0,1]$ 衰减，以两个标准 Pauli 正交分量读出的复数均值为
+
+$$
+\mu_j=\langle X\rangle+i\langle Y\rangle=\eta\omega^j\operatorname{tr}(\rho R^\dagger W_0).
+$$
+
+两个分量分别由各自的样本系综给出。在 $m=2$ 的二元情形，只需实分量。若 $\eta=1$ 且 $R=W_0$，一次 $X$ 测量就能确定符号。
+
+**尖锐的误差容限。** 设算子范数误差满足 $\|R-W_0\|\le\delta$，其中 $0\le\delta\le2$，令 $\theta=2\arcsin(\delta/2)$。由弦长公式 $|1-e^{i\phi}|=2|\sin(\phi/2)|$，$R^\dagger W_0$ 的全部特征值落在 $|\phi|\le\theta$ 的弧 $e^{i\phi}$ 上。在特征基下，$\operatorname{tr}(\rho R^\dagger W_0)$ 是这些特征值的凸组合。因此各相位下可能的均值都在该弧凸包乘以 $\eta$ 后再旋转 $\omega^j$ 所得的集合内。
+
+若 $\theta<\pi/m$，不同相位集合间的最小距离为 $2\eta\sin(\pi/m-\theta)$。设两个弧的中心相隔较短角 $\beta\in[2\pi/m,\pi]$，把这个角的平分方向旋转到零。上方弧的虚部至少为 $\sin(\beta/2-\theta)$，因为正弦在 $[\beta/2-\theta,\beta/2+\theta]\subset[0,\pi]$ 的最小值取在左端。下方弧给出反向的投影界，两个界在取凸包后仍成立。相向的两个弧端点恰达到所述距离，且距离在 $\beta=2\pi/m$ 最小。故复数报告的绝对误差严格小于 $\eta\sin(\pi/m-\theta)$ 时，按最近集合解码就能识别相位。等号时，两弧相向端点的中点可作为共同报告，标量酉相位偏差能实现这两个端点。若 $\theta\ge\pi/m$，参考 $e^{i\pi/m}R$ 和 $e^{-i\pi/m}R$ 皆允许，分别配 $j=0$ 和 $j=1$ 就给出同一个受控操作。因此在这一类酉参考不确定性下，统一恢复要求 $\delta<2\sin(\pi/(2m))$。
+
+当 $m=2$ 时，正裕量范围内的实符号裕量恰为 $\eta\cos\theta=\eta(1-\delta^2/2)$。二元结论也有实偶数维旋转的等号见证。取 $R=I$，在每个实坐标平面上旋转 $\theta$，与任何实单位输入的重叠都是 $\cos\theta$。在阈值 $\theta=\pi/2$ 处，该旋转与其负矩阵到 $I$ 的距离相同，分别取相反的符号标签即可给出同一个实际操作。
+
+**多个有误差的参考因子。** 若第 $k$ 个参考因子的误差至多为 $\delta_k$，令 $\theta_k=2\arcsin(\delta_k/2)$。乘积的最大相对特征角至多为 $\min(\pi,\sum_k\theta_k)$。取单位向量的球面角 $\arccos\operatorname{Re}\langle u,v\rangle$，逐一替换因子。每次替换引起的角位移至多为 $\theta_k$，共同的酉因子保持该角，故由三角不等式得到总位移上界。取相对酉算子的特征向量即得所述特征角上界。酉算子取逆保持范数距离，故同一论证涵盖逆元。正裕量范围内，同向的标量相位偏差恰能达到角度之和。因此当 $\sum_k\theta_k<\pi/m$ 时，可在上述相位与报告容限中以 $\sum_k\theta_k$ 代替 $\theta$。
+
+对二元模型中的三个互异 TFT token，$j$ 就是三个提升符号的奇偶位。在[校准查询定理](#ou-spin-coordinate-fixed-odd-parity)的偶重地址支持上，若这三个符号对应所指定的地址坐标，带登记参考的受控乘积和落在严格裕量内的实报告就提供了所需校准位。该定理所用的确定性翻转和擦除上限是答复流的另一项条件。若采用随机测量样本，还须估计超出此上限的概率。一个表示读出的是它实际承载的中心相位。Spin 覆盖符号在向量表示中映为恒等元，三字母乘积则在精确相位观测下仍消去一致施加的三阶中心变换。
+
+**偶数纤维的 TFT 设计只需再读一个乘积字。** 在 $k\ge2$ 的 $\mathrm{SO}(2k)$ 通用带符号矩阵模型中，令 $H$ 为已观测三元组的关联矩阵，$K=\ker_{\mathbb F_2}H$。可靠读出出现行 $\nu$ 所给的字符号后，剩余歧义为 $K\cap\ker\nu$。若提升仿射设计的纤维长度 $s$ 为偶数，中心标签分类给出由 $u(x,a)=a\bmod2$ 生成的一维核。任一已有训练三元组的纤维标签为 $a,b,-a-b\bmod s$，与 $u$ 的配对为零。固定三个不同的基底标签，取第一个 token 的纤维标签为 $1$，另两个为 $0$。该字出现行与 $u$ 的配对为一，所以可靠读出这一个字的符号即可消除通用剩余歧义。[TFT 的 *Central ambiguity* 定理](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1011) 与 [*Center labels on an affine design* 命题](https://github.com/the-omega-institute/ternion-field-transformer/blob/6abbd06218ab7513a2a718014611e74245867369/paper/main.tex#L1062)
+
 ## 固定奇偶包与三类辨认的全参数最优值 {#ou-spin7-category-counts}
 
 现在固定数字模型。包列表在地址选定及任何答案出现之前确定。每包选择一个非零线性函数 $\ell_j$，返回一个位；允许重复函数，已知零函数不增加区分能力，可以删除。可用的任意线性函数由[配对读出协议](#ou-spin7-one-call)提供；若使用几何包，则还须满足[最短弧资源条件](#ou-spin7-geometric-packet)。把地址记为 $x=(a,b)$，无噪声字记为 $Lx=(\ell_1(x),\ldots,\ell_n(x))$。至多 $e$ 个未擦除位可翻转，至多 $f$ 位可被标记擦除，目标标签为 $\tau(x)$。
