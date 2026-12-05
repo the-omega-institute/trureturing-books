@@ -530,6 +530,209 @@ $$
 
 固定正的 $t$ 时，若 $\nu>0$，两种量级的交接发生在 $H$ 为 $\eta/\nu$ 的量级处，当 $d\to0$ 时它渐近等于 $\sin^2t/d^2$。当 $d=0$ 时，只剩五次方项。该参数族的几何增益为 $2\eta$，在 $d=0$ 附近保持为正。
 
+### 有向标架不变量与实际球面接续 {#ou-tft-relation-frame-support}
+
+四元数行列式判据可以仅用三个轴的内积、有向体积和三个弧角表示。对单位轴 $a,b,c$ 和 $0<\alpha,\beta,\gamma<\pi$，记
+
+$$
+r=a\cdot b,\quad s=b\cdot c,\quad z=a\cdot c,\quad d=rs,\quad
+\zeta=z-d,\quad T=a\cdot(b\times c),\quad R=1-r^2,\quad S=1-s^2 .
+$$
+
+Gram 恒等式给出 $T^2+\zeta^2=RS$。记 $p=\sin\alpha\sin\beta\sin\gamma$，定义
+
+$$
+\begin{aligned}
+f_\sigma={}&R\cot^2\gamma+S\cot^2\alpha
+ +(\zeta\csc\beta+d\cot\beta)^2-\cot^2\beta\\
+&-2\sigma T\csc\beta\cot\alpha\cot\gamma .
+\end{aligned}
+$$
+
+三个轴非全共线时，两个条件 Choi 支撑不同当且仅当 $f_+f_-=0$。每个归一化的条件 Choi 态都满足
+
+$$
+\det J_\sigma=\frac{p^4 f_\sigma^2}{256}.
+$$
+
+计算时取有向标准正交坐标，使 $b=e_3$、$a=(u,0,r)$、$c=(v,w,s)$，从而 $u^2=R$、$v^2+w^2=S$、$\zeta=uv$、$T=-uw$。记 $l=\tan(\alpha/2)$、$m=\tan(\beta/2)$、$n=\tan(\gamma/2)$ 和 $N=(1+l^2)(1+m^2)(1+n^2)$。前述判据的四个未归一化四元数坐标列为
+
+$$
+M_\sigma=\begin{pmatrix}
+1-\sigma uwlmn & \sigma smn &-\sigma(rs+uv)ln &\sigma rlm\\
+\sigma(rv+su)lmn&ul+\sigma wmn&-\sigma rwln&vn\\
+\sigma rwlmn&-\sigma vmn&\sigma(rv-su)ln&wn+\sigma ulm\\
+\sigma(rs-uv)lmn&rl&-m+\sigma uwln&sn
+\end{pmatrix}.
+$$
+
+展开行列式，按 $l,m,n$ 的幂合并同类项，再利用 $u^2+r^2=v^2+w^2+s^2=1$，得到
+
+$$
+\begin{aligned}
+\sigma\det M_\sigma={}&l^2m^2R(1-n^2)^2
+ +m^2n^2S(1-l^2)^2\\
+&+l^2n^2\big[(\zeta(1+m^2)+d(1-m^2))^2-(1-m^2)^2\big]\\
+&-\sigma Tlmn(1+m^2)(1-l^2)(1-n^2).
+\end{aligned}
+$$
+
+由半角公式，右端等于 $4l^2m^2n^2 f_\sigma$。Walsh 正交性给出 Bell 基下归一化 Choi 态 $M_\sigma M_\sigma^{\mathsf T}/N$，故 $\det J_\sigma=(\det M_\sigma)^2/N^4$。代入 $p=8lmn/N$ 即得所示恒等式。这个计算也给出了完全以坐标表示的不变量复算。
+
+对实际球面路径，沿用先绕 $c$、再绕 $b$ 逆向、最后绕 $a$ 的时间次序，符号为 $x_j\in\{\pm1\}$。每段沿相应角度的球面极小大圆弧运行，旋转的入射点必须垂直于对应的旋转轴。若 $b,c$ 不平行，第一个中间点必须为
+
+$$
+v_1=\pm\frac{b\times c}{\sqrt S}.
+$$
+
+第二个中间点为 $v_2=R_b(-x_2\beta)v_1$。因此 $v_2\perp a$ 当且仅当
+
+$$
+T\cos\beta+x_2\zeta\sin\beta=0.
+$$
+
+这个条件也充分。取初始点 $R_c(-x_3\gamma)v_1$，末点 $R_a(x_1\alpha)v_2$，三段旋转均沿所需的极小弧。两个接续处切向内积的绝对值分别为 $|s|$ 与 $|r|$，因为每个公共中间点都垂直于相邻的两个轴。
+
+先设 $R,S>0$，且一个符号词有上述实际路径。相容条件及 $T^2+\zeta^2=RS$ 给出 $\xi=T/\sin\beta=\pm\sqrt{RS}$ 和 $\zeta=-x_2\xi\cos\beta$。代入行列式公式得
+
+$$
+f_\sigma=
+\left(\sqrt S\cot\alpha-\sigma\operatorname{sgn}(T)\sqrt R\cot\gamma\right)^2
+-\left[1-(d-x_2\xi)^2\right]\cot^2\beta .
+$$
+
+方括号内非负，可由 $(r,\sqrt R)$ 与 $(s,\pm\sqrt S)$ 的 Cauchy--Schwarz 不等式得到。若恰有一个直角接续，则 $d=0$，方括号内等于 $1-RS=r^2+s^2$。若有两个直角接续，则 $R=S=1$、$d=0$，方括号内为零。此时两个条件 Choi 支撑不同当且仅当
+
+$$
+|\cot\alpha|=|\cot\gamma|,
+\quad\text{即}\quad
+\alpha=\gamma\ \text{或}\ \alpha+\gamma=\pi .
+$$
+
+这个结论使用单个符号词的实际极小弧相容性，针对整个奇偶条件实验。若 $R=0$ 或 $S=0$ 且剩余一对轴不平行，通过选择第一个中间射线或其像垂直于相应轴，总能构造实际相容路径。此边界下行列式表达分别化为 $S(\cot^2\alpha-\cot^2\beta)$ 或 $R(\cot^2\gamma-\cot^2\beta)$。
+
+最后区分每个符号词各自选取探针和共用起点的情况。对于两个直角接续，要求两种中间符号均各自存在实际路径时，有 $T\cos\beta=\zeta\sin\beta=0$。因 $T^2+\zeta^2=1$，三个轴必须两两正交，且 $\beta=\pi/2$。若起点可以依赖于符号词，两端角度仍可任取。若要求单个初始点适用于所有符号词，两个可能的第一个中间点位于同一直线 $b\times c$，而旋转 $R_c(2\gamma)$ 保持该直线。由内点角度条件必有 $\gamma=\pi/2$。反之满足这些条件时，取初始点在 $b$ 的直线上，所有符号词均有两个直角接续。此时支撑不等条件进一步化为 $\alpha=\pi/2$。前一判据使用指定符号词实际路径的存在性，共用起点则要求一个探针适用于所有符号。两个支撑结论均针对每次重新抽取隐藏掩码的普通信道。
+
+### 支撑边界附近的一致调用数 {#ou-tft-relation-soft-support}
+
+固定信道的调用指数还可定量刻画。对两个归一化的单比特 Choi 态，记
+
+$$
+m=\lambda_{\min}(J_++J_-)>0,\qquad
+\lambda_*=\min_{\sigma=\pm1}\lambda_{\min}(J_\sigma),\qquad
+L=\epsilon^{-2}(\log H+\log(1/\delta)).
+$$
+
+若 $\lambda_*\le m/4$，指标盒的极小极大调用数 $N_*$ 满足
+
+$$
+c(H^5+\lambda_*H^6)L\le N_*
+\le C(H^5/m+\lambda_*H^6/m^2)L,
+$$
+
+其中 $c,C>0$ 为普适常数，$H,\epsilon,\delta$ 沿用前述范围。在满足 $m\ge m_0>0$ 的任一参数族上，这两个界给出支撑边界附近一致的调用数量级。
+
+取某个 $J_\sigma$ 对应最小值 $\lambda_*$ 的单位特征向量 $v$。用最大纠缠探针测量到 $v$ 的投影，在该奇偶值下的事件概率为 $\nu=\lambda_*$，在相反奇偶值下至少为 $m-\lambda_*$。两者的差 $\eta$ 至少为 $m/2$。将后一奇偶值标为正后，事件条件均值为 $\nu+\eta(1+\theta)/2$。取窄切面宽度，必要时将其中一个取补宽，使 $1+b\le3/H$。中心化事件估计量的二阶矩至多为 $(4\nu/\eta^2+2(1+b)/\eta)/|A_n|^2$。同时分组估计量给出上界。
+
+证下界时，由 $J_\sigma\preceq I$ 与 $J_\sigma\succeq\lambda_* I$ 得到 $J_+\succeq\lambda_*J_-$ 及其反向不等式。当 $\lambda_*>0$，前面的精确信道模拟可取 $g=(1-\lambda_*)/(1+\lambda_*)$，否则直接取 $g=1$。对余弦备择，模拟符号的单次相对熵至多为
+
+$$
+\frac{\epsilon^2|A_n|^2}{1-b^2+g^{-2}-1},
+\qquad g^{-2}-1=\frac{4\lambda_*}{(1-\lambda_*)^2}.
+$$
+
+由于 $\lambda_*\le1/4$，分母的新增项与 $\lambda_*$ 同阶。前述切面系数界给出单次相对熵上界 $C\epsilon^2K^{-2}\min(q,1/\lambda_*)$，其中 $q=\min_j|n_j|$、$K=\prod_j|n_j|$，$\lambda_*=0$ 时去掉第二项。对正指标的 Fano 备择族，此上界至多为 $\epsilon^2/(H^5+\lambda_*H^6)$ 的常数倍。逐次模拟、自适应链式法则和二元置信检验给出下界。旋转模型中非全共线的轴和内点角度使两个支撑之和为全空间，前文已有证明。靠近支撑边界时，正的 $\lambda_*$ 对应的转折频率截点为 $1/\lambda_*$ 量级。
+
+### 秩、Hopf 纤维与双直角接续的稳定性 {#ou-tft-relation-rank-stability}
+
+在内点角度下，若三个轴非全共线，则 $f_\sigma\ne0$ 时 $J_\sigma$ 的秩为四。若 $f_\sigma=0$，当 $\beta\ne\pi/2$ 时秩为三，当 $\beta=\pi/2$ 时秩为二。此类 Choi 态的秩至少为二。两个支撑不等时，它们的交空间维数为 $\operatorname{rank}J_++\operatorname{rank}J_--4$。秩对 $(2,2)$ 对应交空间为零的两个子空间，其正交性由前述完美奇偶读出条件决定。
+
+为证秩的结论，取固定符号乘积 $\sigma$ 的四个单位四元数词，以符号为 $(+1,\sigma,+1)$ 的词为参照。对四个词施加相同的左右单位四元数乘法保持实张成空间的维数，并将参照变为 $1$。具体地，左乘 $e^{-a\alpha/2}$，右乘 $e^{-c\gamma/2}e^{\sigma b\beta/2}$。记
+
+$$
+A=e^{-a\alpha},\quad B=e^{\sigma b\beta},\quad
+C=e^{-\sigma b\beta/2}e^{-c\gamma}e^{\sigma b\beta/2},
+$$
+
+则四个变换后的词为 $1,X=AB,Y=BC,Z=AC$。若其张成空间维数至多为二，则包含于某个单位虚四元数 $u$ 所生成的 $\operatorname{span}_{\mathbb R}\{1,u\}$。这是复数子代数，故 $B^{-2}=X^{-1}ZY^{-1}$ 也属于其中。若 $\beta\ne\pi/2$，$B^{-2}$ 的虚部非零，迫使 $b$ 和 $B$ 属于该子代数，随后 $A=XB^{-1}$ 和 $C=B^{-1}Y$ 也属于其中。由角度为内点可知 $a,b,c$ 共线，产生矛盾。
+
+当 $\beta=\pi/2$ 时，$B^2=-1$，故 $Z=-XY$。若 $X,Y$ 的虚部线性无关，$XY$ 的虚部有一个非零叉乘分量垂直于两者，四个词于是张成全部四元数空间。若两者虚部线性相关，四个词同属一个复数子代数。秩为一需要 $X,Y$ 均为实数，此时 $A,C$ 的轴都平行于 $b$，再次得到共线。因此在此中间角下，每个行列式为零的态的秩均为二。
+
+中间四分之一转角下的边界可直接由标量判据确定。若 $R>0$，则
+
+$$
+R f_\sigma=(R\cot\gamma-\sigma T\cot\alpha)^2
++\zeta^2(\cot^2\alpha+R).
+$$
+
+取零当且仅当 $\zeta=0$ 且 $R\cot\gamma=\sigma T\cot\alpha$。若 $R=0$、$S>0$，条件为 $\alpha=\pi/2$。$R>0$ 的公式也覆盖 $S=0$。故两个秩均为二当且仅当 $\beta=\pi/2$、$\zeta=0$ 和 $R\cot^2\gamma+S\cot^2\alpha=0$。三个轴非全共线时，可能的秩对为 $(4,4),(4,3),(3,4),(3,3),(4,2),(2,4),(2,2)$。例如，通常的两两正交轴和角度给出两个满秩。前述半角正切 $(2,2,1/4)$ 给出 $(3,4)$，失谐族在 $d=0$ 给出 $(3,3)$。若三轴两两正交、$\beta=\pi/2$ 且 $\alpha=\gamma=t\ne\pi/2$，则秩对在可能的标签互换下为 $(2,4)$。三个四分之一转给出 $(2,2)$。改变一个轴的符号会交换两个奇偶标签。交空间公式由两个支撑之和为全空间得到。
+
+秩二具有直接的 Hopf 几何含义。相对于四个单位四元数代表中的任意一个，其余代表均位于某个单位虚四元数 $u$ 生成的圆子群中。以共同参照 $q_0$ 将各词写为 $q_0e^{\theta_j u}$ 后，各词都将纯态 Bloch 向量 $u$ 送到 $q_0uq_0^{-1}$。这里参照与输入方向可以依赖于固定的奇偶值。反过来，若一个纯态输入经随机酉信道后得到纯态输出，四个酉变换必须将该输入送至同一纯态输出，因为单位 Bloch 向量的凸组合只有在各向量相同时模长才为一。相对四元数因而属于输入向量的稳定子圆。对非全共线的轴，这恰好对应秩二。三球面中这条圆是对应输入和输出方向的 Hopf 纤维。
+
+**四次方的泄漏尺度。** 固定 $t\in(0,\pi)$ 且 $t\ne\pi/2$，令 $\beta$ 取自 $(0,\pi)$ 的某个紧子区间，并取
+
+$$
+a=\sin\beta\,i-\cos\beta\,k,\quad b=j,\quad c=k,
+\qquad\gamma=t,\qquad \alpha=t+\Delta .
+$$
+
+对任一首槽符号 $x_1$，符号词 $x_2=x_3=+1$ 都有两个实际直角接续。取起点 $\cos t\,i-\sin t\,j$ 后，两个中间点为 $i$ 与 $\cos\beta\,i+\sin\beta\,k$。这里起点用于实现指定符号词，信道实验仍使用全部隐藏符号。
+
+记 $h=\sin\beta$、$k_0=\cos\beta$、$x=\sin^2(\Delta/2)$，以及
+
+$$
+L=x+\tfrac12 k_0^2\sin(t+\Delta)\sin t,\qquad
+\eta=\tfrac12 h^2\sin(t+\Delta)\sin t.
+$$
+
+当 $|\Delta|$ 充分小时，关于所选 $\beta$ 紧区间一致地，两个条件 Choi 态的最小特征值为
+
+$$
+\nu=\frac{L-\sqrt{L^2-h^2 x^2}}2.
+$$
+
+为见此，取半角正切 $l=\tan(\alpha/2)$、$m_0=\tan(\beta/2)$、$n=\tan(\gamma/2)$ 及 $N=(1+l^2)(1+m_0^2)(1+n^2)$。在标量与 $i,j,k$ 坐标中，四个 Walsh 列分为 $(1,j)$ 和 $(i,k)$ 两块，分别对应列 $(0,2)$ 和 $(1,3)$。两块分别为
+
+$$
+E_\sigma=\frac1{\sqrt N}
+\begin{pmatrix}
+1+\sigma lm_0nh&\sigma lnk_0\\
+\sigma lm_0nk_0&-m_0-\sigma lnh
+\end{pmatrix},
+\quad
+D_\sigma=\frac1{\sqrt N}
+\begin{pmatrix}
+lh-\sigma m_0n &-\sigma lm_0 k_0\\
+-lk_0 &n-\sigma lm_0h
+\end{pmatrix}.
+$$
+
+其条件 Choi 块为 $D_\sigma D_\sigma^{\mathsf T}$。对 $\sigma=+1$，利用 $h=2m_0/(1+m_0^2)$，平方之前的行列式为 $-m_0(l-n)^2/N=-hx/2$。Choi 块的迹为
+
+$$
+\frac{(1+m_0^2)(l^2+n^2)-4lm_0nh}{N}
+=x+\tfrac12 k_0^2\sin\alpha\sin\gamma=L .
+$$
+
+较小特征值恰为 $\nu$。$\sigma=-1$ 的同一块等于这个块加上 $\eta I$，直接相减两个对角平方项并核对共同的非对角项即可得到。另一块的差方向相反，由同一 Walsh 展开的标量行和 $j$ 行得到。在 $\Delta=0$ 时标量判据给出 $f_+=0$ 和 $f_-=4\cot^2t>0$，因而 $J_-$ 在所选紧区间上一致正定。连续性和块比较使得 $|\Delta|$ 充分小时，$J_-$ 的全部特征值以及 $J_+$ 的第一块特征值均有正的统一下界。故第二块的较小特征值确为两个条件态的最小特征值。
+
+将较小根有理化可得一致的量级
+
+$$
+\nu\asymp\frac{\Delta^4}{\cos^2\beta+\Delta^2},
+$$
+
+其中 $\Delta=0$ 时取零。若 $\Delta\ne0$，有理化公式 $h^2x^2/[2(L+\sqrt{L^2-h^2x^2})]$ 的分母介于 $2L$ 与 $4L$。固定 $\beta\ne\pi/2$ 时，首项为 $\sin^2\beta\,\Delta^4/(32\cos^2\beta\sin^2t)$，而在 $\beta=\pi/2$ 时精确为 $\sin^2(\Delta/2)/2$。
+
+在这里两个条件态之和有一致的最小正特征值，$\nu$ 在 $\Delta=0$ 附近一致地趋小。由谱调用数界，完整指标盒实验的极小极大调用数为
+
+$$
+\left(H^5+H^6\frac{\Delta^4}{\cos^2\beta+\Delta^2}\right)
+\epsilon^{-2}(\log H+\log(1/\delta))
+$$
+
+的量级，常数依赖于 $t$ 和所选角度紧区间，$\Delta=0$ 时商定义为零。固定非四分之一转的中间角时，转折尺度为 $|\Delta|\asymp H^{-1/4}$，中间角为四分之一转时则为 $H^{-1/2}$。两个尺度下，所实现的两次实际直角接续始终存在。
+
 ### 有限素数窗口 {#ou-tft-relation-prime-window}
 
 在 $B<\log p\le B+T$ 内按 $(\log p)/p$ 归一化抽取素数，取 $X=a\log p\bmod2\pi$。记 $\lambda=n\cdot a$、$E=B+T$，总权重记为 $W$。在任意正权重窗口内，精确关系给出 $m_n=1$。反过来，若窗口含两个相异素数且 $m_n=1$，单位圆上凸组合取等迫使 $\lambda\log p$ 与 $\lambda\log q$ 均属于 $2\pi\mathbb Z$。素因子唯一分解保证两对数之比无理，故 $\lambda=0$。若窗口只有一个素数，反向结论可能不成立。对非零模态，记

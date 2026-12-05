@@ -885,6 +885,10 @@ $$
 最后，$[60:21:13:0]$ 的绝对重叠度为 $3873/4210<23/25$，平方范数为 $4210$。枚举此上界以内的互素整数代表，认同坐标置换与变号。这些对称由立方共轭、取逆和左乘 $i$ 生成，其中左乘 $i$ 在变号置换意义下交换实部与第一虚部。将 $F$ 公式的平方范数分母清除，便得到最小范数和命题中的代表，其绝对重叠度同为 $3873/4210$。[整数组合复算](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/global-projective-probe.md)
 :::
 
+<a id="ou-rational-gate-probe-height"></a>
+
+[有限整数高度能把 64 门的角间隔逼近到什么精度？](ch15-s05-rational-hexagram-probe-height.md)
+
 ### 复位后在哪一拍读数，会改变哪些结论？ {#ou-octant-observation-window}
 
 `MODEL / ARGUED` 沿用[同终点两路的平行运输](#ou-octant-transport-memory)，在每个素数幂起点把切向复位为 $\mathbf j$。先走 $L$ 拍，再从随后的 $M$ 拍中等概率抽一拍读数。抽签与起点独立。随着 $M$ 增大，四个方向的概率都趋于 $1/4$，对所有起始相位、等候拍数 $L$ 和初始切向 $H^s\mathbf j$ 一致成立。即使算术样本固定，也能单靠延长观测窗口得到四向均匀分布。[平行运输的定拍复位实验](#ou-octant-transport-memory)在第 $q$ 拍出现的缺向说明，窗口宽度和等候时长是两个不同的实验参数。

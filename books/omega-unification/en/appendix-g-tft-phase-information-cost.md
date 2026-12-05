@@ -530,6 +530,209 @@ where the second entry is omitted when $\nu=0$. For $|b|=1$ the phase response i
 
 At fixed positive $t$, the change of regime is at $H$ of order $\eta/\nu$ when $\nu>0$, which is asymptotic to $\sin^2t/d^2$ as $d\to0$. At $d=0$ only the fifth-power term remains. In this family the geometric gain is $2\eta$ and stays positive near $d=0$.
 
+### Oriented frame invariants and actual spherical joins {#ou-tft-relation-frame-support}
+
+The quaternion determinant test can be expressed solely in the three axis inner products, their orientation, and the three arc angles. For unit axes $a,b,c$ and $0<\alpha,\beta,\gamma<\pi$, set
+
+$$
+r=a\cdot b,\quad s=b\cdot c,\quad z=a\cdot c,\quad d=rs,\quad
+\zeta=z-d,\quad T=a\cdot(b\times c),\quad R=1-r^2,\quad S=1-s^2 .
+$$
+
+The Gram identity gives $T^2+\zeta^2=RS$. Write $p=\sin\alpha\sin\beta\sin\gamma$ and define
+
+$$
+\begin{aligned}
+f_\sigma={}&R\cot^2\gamma+S\cot^2\alpha
+ +(\zeta\csc\beta+d\cot\beta)^2-\cot^2\beta\\
+&-2\sigma T\csc\beta\cot\alpha\cot\gamma .
+\end{aligned}
+$$
+
+For axes which are not all collinear, the two conditional Choi supports differ exactly when $f_+f_-=0$. Each of the two normalized Choi states satisfies
+
+$$
+\det J_\sigma=\frac{p^4 f_\sigma^2}{256}.
+$$
+
+For the calculation, take an oriented orthonormal coordinate frame with $b=e_3$, $a=(u,0,r)$ and $c=(v,w,s)$, so $u^2=R$, $v^2+w^2=S$, $\zeta=uv$, $T=-uw$. Put $l=\tan(\alpha/2)$, $m=\tan(\beta/2)$, $n=\tan(\gamma/2)$ and $N=(1+l^2)(1+m^2)(1+n^2)$. The four unnormalized quaternion columns of the preceding test, in scalar and vector coordinates, are
+
+$$
+M_\sigma=\begin{pmatrix}
+1-\sigma uwlmn & \sigma smn &-\sigma(rs+uv)ln &\sigma rlm\\
+\sigma(rv+su)lmn&ul+\sigma wmn&-\sigma rwln&vn\\
+\sigma rwlmn&-\sigma vmn&\sigma(rv-su)ln&wn+\sigma ulm\\
+\sigma(rs-uv)lmn&rl&-m+\sigma uwln&sn
+\end{pmatrix}.
+$$
+
+Expanding the determinant, collecting by the powers of $l,m,n$, and using $u^2+r^2=v^2+w^2+s^2=1$ gives
+
+$$
+\begin{aligned}
+\sigma\det M_\sigma={}&l^2m^2R(1-n^2)^2
+ +m^2n^2S(1-l^2)^2\\
+&+l^2n^2\big[(\zeta(1+m^2)+d(1-m^2))^2-(1-m^2)^2\big]\\
+&-\sigma Tlmn(1+m^2)(1-l^2)(1-n^2).
+\end{aligned}
+$$
+
+The expression on the right equals $4l^2m^2n^2 f_\sigma$ by the half-angle formulas. Walsh orthogonality gives the normalized Choi state in the Bell basis as $M_\sigma M_\sigma^{\mathsf T}/N$. Thus $\det J_\sigma=(\det M_\sigma)^2/N^4$ and the displayed identity follows from $p=8lmn/N$. This also gives a direct coordinate replay of the invariant without numerical evaluation of angles.
+
+For the actual spherical paths, retain the chronological order $c$, inverse $b$, then $a$. Let the signs be $x_j\in\{\pm1\}$. A path with each rotation following a minor great-circle arc of the specified angle must enter its rotation perpendicular to the corresponding axis. If $b,c$ are nonparallel, its first intermediate point must be
+
+$$
+v_1=\pm\frac{b\times c}{\sqrt S}.
+$$
+
+Its second intermediate point is $v_2=R_b(-x_2\beta)v_1$. Hence $v_2\perp a$ exactly when
+
+$$
+T\cos\beta+x_2\zeta\sin\beta=0.
+$$
+
+This condition suffices: take the initial point to be $R_c(-x_3\gamma)v_1$ and the third endpoint to be $R_a(x_1\alpha)v_2$. All rotations then trace the required minor arcs. At the two joins the absolute tangent inner products are $|s|$ and $|r|$, because the shared endpoints are perpendicular to both adjoining axes.
+
+Assume first $R,S>0$ and that this actual path exists for one word. The compatibility condition and $T^2+\zeta^2=RS$ yield $\xi=T/\sin\beta=\pm\sqrt{RS}$ and $\zeta=-x_2\xi\cos\beta$. Substitution into the determinant gives
+
+$$
+f_\sigma=
+\left(\sqrt S\cot\alpha-\sigma\operatorname{sgn}(T)\sqrt R\cot\gamma\right)^2
+-\left[1-(d-x_2\xi)^2\right]\cot^2\beta .
+$$
+
+The square bracket is nonnegative by Cauchy--Schwarz on $(r,\sqrt R)$ and $(s,\pm\sqrt S)$. For exactly one right join, $d=0$ and the square bracket becomes $1-RS=r^2+s^2$. If both joins are right, $R=S=1$ and $d=0$, so the bracket vanishes. The two conditional Choi supports then differ if and only if
+
+$$
+|\cot\alpha|=|\cot\gamma|,
+\quad\text{equivalently}\quad
+\alpha=\gamma\ \text{or}\ \alpha+\gamma=\pi .
+$$
+
+This conclusion uses compatibility of an individual word's arcs and concerns the full parity-conditioned experiment. If $R=0$ or $S=0$ and the remaining pair is nonparallel, there is an actual compatible path by choosing the first intermediate ray or its image perpendicular to the appropriate axis. In this boundary case the determinant reduces respectively to $S(\cot^2\alpha-\cot^2\beta)$ or $R(\cot^2\gamma-\cot^2\beta)$.
+
+Finally distinguish probes chosen separately for the words from a common starting point. For two right joins, actual paths for both middle signs require $T\cos\beta=\zeta\sin\beta=0$. Since $T^2+\zeta^2=1$, the axes must be pairwise orthogonal and $\beta=\pi/2$. The outer angles may be arbitrary if the starting point can depend on the word. If a single initial point must work for every sign word, the two possible first intermediate points lie on the same line $b\times c$, and the rotation $R_c(2\gamma)$ preserves this line. Its interior-angle condition forces $\gamma=\pi/2$. Conversely, with these conditions choose an initial point on the line $b$ and all sign words have both right joins. The support criterion now reduces to $\alpha=\pi/2$. The first criterion uses the existence of a path for a specified sign word, whereas the common starting point criterion requires one probe for all signs. Both support conclusions refer to the ordinary channel with fresh hidden masks.
+
+### Uniform cost near a support boundary {#ou-tft-relation-soft-support}
+
+The fixed-channel exponent also admits a quantitative form. For two normalized qubit Choi states set
+
+$$
+m=\lambda_{\min}(J_++J_-)>0,\qquad
+\lambda_*=\min_{\sigma=\pm1}\lambda_{\min}(J_\sigma),\qquad
+L=\epsilon^{-2}(\log H+\log(1/\delta)).
+$$
+
+If $\lambda_*\le m/4$, then the minimax box call cost $N_*$ satisfies
+
+$$
+c(H^5+\lambda_*H^6)L\le N_*
+\le C(H^5/m+\lambda_*H^6/m^2)L
+$$
+
+for universal constants $c,C>0$ and the previous ranges of $H,\epsilon,\delta$. On every family with $m\ge m_0>0$ these bounds give the same order uniformly near the support boundary.
+
+Choose a unit eigenvector $v$ of $J_\sigma$ at the minimum $\lambda_*$. The event given by projection onto $v$ on a maximally entangled probe has probability $\nu=\lambda_*$ under that parity and probability at least $m-\lambda_*$ under the opposite parity. Their difference $\eta$ is at least $m/2$. After relabeling the latter parity as positive, the conditional event mean is $\nu+\eta(1+\theta)/2$. Choose the narrow cut widths, complementing one if needed, so $1+b\le3/H$. The centered event estimator has second moment at most $(4\nu/\eta^2+2(1+b)/\eta)/|A_n|^2$. The simultaneous block estimator proves the upper bound.
+
+For the lower bound, $J_\sigma\preceq I$ and $J_\sigma\succeq\lambda_* I$. Thus $J_+\succeq\lambda_*J_-$ and conversely. The earlier exact channel simulation applies with $g=(1-\lambda_*)/(1+\lambda_*)$ if $\lambda_*>0$ and with $g=1$ otherwise. From the cosine alternatives, the one-call relative entropy of the simulated sign is bounded by
+
+$$
+\frac{\epsilon^2|A_n|^2}{1-b^2+g^{-2}-1},
+\qquad g^{-2}-1=\frac{4\lambda_*}{(1-\lambda_*)^2}.
+$$
+
+Since $\lambda_*\le1/4$, the added denominator is comparable to $\lambda_*$. The cut estimates bound the entropy by $C\epsilon^2K^{-2}\min(q,1/\lambda_*)$ for $q=\min_j|n_j|$ and $K=\prod_j|n_j|$, omitting the second entry at $\lambda_*=0$. For the positive Fano family the bound is at most a constant times $\epsilon^2/(H^5+\lambda_*H^6)$. Sequential simulation, the adaptive chain rule and the binary confidence test then give the lower bound. The support of the sum is full for noncollinear axes with interior angles in the rotation model, as established above. For positive $\lambda_*$ near a support boundary, the crossover frequency cutoff is of order $1/\lambda_*$.
+
+### Rank, Hopf fibers, and stability of two right joins {#ou-tft-relation-rank-stability}
+
+For interior angles and axes which are not all collinear, the rank of $J_\sigma$ is four if $f_\sigma\ne0$, three if $f_\sigma=0$ and $\beta\ne\pi/2$, and two if $f_\sigma=0$ and $\beta=\pi/2$. No such state has rank one. In particular, if the two supports are unequal, their intersection has dimension $\operatorname{rank}J_++\operatorname{rank}J_--4$. The rank pair $(2,2)$ gives a zero intersection, with orthogonality governed by the earlier perfect-parity criterion.
+
+To prove the rank statement, use the four unit quaternion words at fixed sign product $\sigma$. Take the word with signs $(+1,\sigma,+1)$ as reference. Multiplication of all four words by the same unit quaternions on the left and right preserves their real spans and places this reference at $1$. Explicitly multiply on the left by $e^{-a\alpha/2}$ and on the right by $e^{-c\gamma/2}e^{\sigma b\beta/2}$. With
+
+$$
+A=e^{-a\alpha},\quad B=e^{\sigma b\beta},\quad
+C=e^{-\sigma b\beta/2}e^{-c\gamma}e^{\sigma b\beta/2},
+$$
+
+the four transformed words are $1,X=AB,Y=BC,Z=AC$. If their span has dimension at most two, it lies in $\operatorname{span}_{\mathbb R}\{1,u\}$ for some unit imaginary quaternion $u$. This is a complex subalgebra, so $B^{-2}=X^{-1}ZY^{-1}$ belongs to it. If $\beta\ne\pi/2$, the imaginary part of $B^{-2}$ is nonzero, which forces $b$ and $B$ into that subalgebra. Then $A=XB^{-1}$ and $C=B^{-1}Y$ belong to it as well. The interior angles force $a,b,c$ to be collinear, a contradiction.
+
+At $\beta=\pi/2$, $B^2=-1$ and $Z=-XY$. If the imaginary parts of $X,Y$ are linearly independent, the imaginary part of $XY$ has a nonzero cross-product component perpendicular to both and the four words span the entire quaternion space. If these imaginary parts are dependent, all four belong to one complex subalgebra. Rank one would require both $X,Y$ real, forcing $A,C$ to have axes parallel to $b$ and again giving collinearity. Hence all determinant-zero states at this middle angle have rank two.
+
+The middle-quarter-turn locus is explicitly determined from the scalar test. If $R>0$, then
+
+$$
+R f_\sigma=(R\cot\gamma-\sigma T\cot\alpha)^2
++\zeta^2(\cot^2\alpha+R).
+$$
+
+It vanishes exactly when $\zeta=0$ and $R\cot\gamma=\sigma T\cot\alpha$. If $R=0$ and $S>0$, the condition is $\alpha=\pi/2$. The formula with $R>0$ also covers $S=0$. Thus both ranks are two exactly when $\beta=\pi/2$, $\zeta=0$ and $R\cot^2\gamma+S\cot^2\alpha=0$. For noncollinear axes, the possible rank pairs are $(4,4),(4,3),(3,4),(3,3),(4,2),(2,4),(2,2)$. For example, all ranks four occur at generic orthogonal axes and angles. The earlier $(2,2,1/4)$ half-angle tangents give the rank pair $(3,4)$, and the detuning family at $d=0$ gives $(3,3)$. With $a,b,c$ pairwise orthogonal, $\beta=\pi/2$ and $\alpha=\gamma=t\ne\pi/2$, the pair is $(2,4)$ up to reversing labels. The three quarter turns give $(2,2)$. Changing one axis sign exchanges the two parity labels. The intersection formula follows from the full combined span.
+
+Rank two has a direct Hopf interpretation. Relative to any one of the four unit quaternion representatives, the other representatives then lie in a circle subgroup generated by some imaginary unit $u$. Writing the words as $q_0e^{\theta_j u}$ with a common reference $q_0$, they all send the pure Bloch vector $u$ to $q_0uq_0^{-1}$. The reference and input direction here may depend on the fixed parity. Conversely, if the channel sends a pure input to a pure output, each of the four unitary terms must send that input to the same pure output, because a convex mixture of unit Bloch vectors has norm one only in this case. The relative quaternions then belong to the stabilizer circle of the input vector. For noncollinear axes this is exactly rank two. The circle in the three-sphere is a Hopf fiber for the corresponding input and output directions.
+
+**A fourth-power leakage scale.** Fix $t\in(0,\pi)$ with $t\ne\pi/2$, take $\beta$ in a compact subinterval of $(0,\pi)$, and set
+
+$$
+a=\sin\beta\,i-\cos\beta\,k,\quad b=j,\quad c=k,
+\qquad\gamma=t,\qquad \alpha=t+\Delta .
+$$
+
+The word with $x_2=x_3=+1$ has two actual right joins for either first-slot sign $x_1$: take the starting point $\cos t\,i-\sin t\,j$, yielding intermediate points $i$ and $\cos\beta\,i+\sin\beta\,k$. The starting point here realizes the specified word. The channel experiment still uses all hidden signs.
+
+Put $h=\sin\beta$, $k_0=\cos\beta$, $x=\sin^2(\Delta/2)$ and
+
+$$
+L=x+\tfrac12 k_0^2\sin(t+\Delta)\sin t,\qquad
+\eta=\tfrac12 h^2\sin(t+\Delta)\sin t.
+$$
+
+For sufficiently small $|\Delta|$, uniformly over the compact interval of $\beta$, the smallest conditional Choi eigenvalue is
+
+$$
+\nu=\frac{L-\sqrt{L^2-h^2 x^2}}2.
+$$
+
+To see this use the half-angle tangents $l=\tan(\alpha/2)$, $m_0=\tan(\beta/2)$, $n=\tan(\gamma/2)$ and $N=(1+l^2)(1+m_0^2)(1+n^2)$. In scalar and $i,j,k$ coordinates the four Walsh columns split into the two blocks on $(1,j)$ and $(i,k)$, using columns $(0,2)$ and $(1,3)$, respectively. The two blocks are
+
+$$
+E_\sigma=\frac1{\sqrt N}
+\begin{pmatrix}
+1+\sigma lm_0nh&\sigma lnk_0\\
+\sigma lm_0nk_0&-m_0-\sigma lnh
+\end{pmatrix},
+\quad
+D_\sigma=\frac1{\sqrt N}
+\begin{pmatrix}
+lh-\sigma m_0n &-\sigma lm_0 k_0\\
+-lk_0 &n-\sigma lm_0h
+\end{pmatrix}.
+$$
+
+Its conditional Choi block is $D_\sigma D_\sigma^{\mathsf T}$. For $\sigma=+1$, its determinant before squaring is $-m_0(l-n)^2/N=-hx/2$, using $h=2m_0/(1+m_0^2)$. The trace of the Choi block is
+
+$$
+\frac{(1+m_0^2)(l^2+n^2)-4lm_0nh}{N}
+=x+\tfrac12 k_0^2\sin\alpha\sin\gamma=L .
+$$
+
+The smaller eigenvalue is exactly $\nu$. The $\sigma=-1$ block exceeds this block by $\eta I$ (subtract the two diagonal squares and note the shared off-diagonal expression). In the other block the difference has the opposite sign, as follows from the scalar and $j$ rows of the same Walsh expansion. At $\Delta=0$ the determinant criterion gives $f_+=0$ and $f_-=4\cot^2t>0$, so $J_-$ is uniformly positive definite on the chosen compact interval. Continuity and the block comparisons bound all eigenvalues of $J_-$ and of the first block of $J_+$ below by a positive constant for small $|\Delta|$. Thus the smaller eigenvalue of the second block really is the least eigenvalue over both parities.
+
+Rationalizing the smaller root shows that its order is
+
+$$
+\nu\asymp\frac{\Delta^4}{\cos^2\beta+\Delta^2}
+$$
+
+uniformly, with value zero at $\Delta=0$. For $\Delta\ne0$ the denominator in the rationalized form $h^2x^2/[2(L+\sqrt{L^2-h^2x^2})]$ lies between $2L$ and $4L$. At a fixed $\beta\ne\pi/2$ its leading term is $\sin^2\beta\,\Delta^4/(32\cos^2\beta\sin^2t)$, whereas at $\beta=\pi/2$ it is exactly $\sin^2(\Delta/2)/2$.
+
+The sum of conditional states has a uniform positive smallest eigenvalue here, and $\nu$ is uniformly small near $\Delta=0$. By the spectral call-cost bound, the complete box experiment has minimax cost of order
+
+$$
+\left(H^5+H^6\frac{\Delta^4}{\cos^2\beta+\Delta^2}\right)
+\epsilon^{-2}(\log H+\log(1/\delta)),
+$$
+
+with constants depending on $t$ and the compact angle interval and with the quotient interpreted as zero at $\Delta=0$. The transition at a fixed nonquarter middle angle has scale $|\Delta|\asymp H^{-1/4}$, while at a middle quarter turn the scale is $H^{-1/2}$. The realized two right joins persist at both scales.
+
 ### The finite prime window {#ou-tft-relation-prime-window}
 
 Draw a prime with probabilities proportional to $(\log p)/p$ on $B<\log p\le B+T$, and take $X=a\log p\bmod2\pi$. Set $\lambda=n\cdot a$ and $E=B+T$. In every window of positive weight $W$, an exact relation gives $m_n=1$. Conversely, if the window contains two distinct primes and $m_n=1$, equality in the unit-circle average forces both $\lambda\log p$ and $\lambda\log q$ to belong to $2\pi\mathbb Z$. Their log ratio is irrational by unique factorization, so $\lambda=0$. With one prime this population equivalence can fail. To quantify a separated nonzero mode, put
