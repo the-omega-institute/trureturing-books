@@ -206,6 +206,34 @@ For $i\ne j$ the exchange signs define a unitary interchanging the two minimum-n
 There are $8,12,12,4$ identical, adjacent, face-diagonal and opposite pairs respectively. Their branch rates $t_M$ are approximately $0.01689923,0.00920923,0.00924211,0.01025378$. Applying the spectral projectors of the total-spin Casimir to the product of the two septics gives rational weights $q_\ell$ in all four classes. [Sharp-rate proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436440914) · [Exact projections and square-root interval calculation](https://github.com/the-omega-institute/trureturing-experiments/tree/71c94a43e70a05debd9bcece77f2fc4a46a414e1/experiments/klein64-tagged-address-readout)
 :::
 
+::: {.theorem #thm-klein64-fifteen-address-rate title="Simultaneous pairings and the diagonal limit with fifteen reference qubits" status="written-proof" proof="pf-klein64-fifteen-address-rate" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7436753196" request="https://github.com/the-omega-institute/trureturing-requests/issues/1601"}
+Send seven copies at each ordered endpoint. Allow fifteen reference qubits and an independent preparation label visible to the reader, with zero wrong reports on all $64$ inputs. Let $p_{15}$ be the optimal worst-cell correct rate. Let $p_{\rm diag}$ optimize the worst rate over just the eight repeated endpoints under the same zero-wrong requirement. Then
+$$
+\frac{19600}{34448733}\le p_{15}\le p_{\rm diag}
+=\frac{(280/369)^2}{8\min\{C(-1),C(1)\}^2}.
+$$
+The lower and upper bounds are about $0.0005689614187$ and $0.0026642134809$, respectively. The proof gives $C$ in radicals. The exact fifteen-qubit optimum for all $64$ cells remains open.
+:::
+
+::: {.proof #pf-klein64-fifteen-address-rate}
+Use the targeted seven-qubit reference $C$ and the universal eight-qubit reference, choosing the target of $C$ uniformly. Write $A,B$ for the ordered signal registers. The conclusive effects of the matching that pairs $C$ with $A$ sum to at most the singlet projector $P_{AC}$, tensored with the identity on the remaining factors. The other matching is bounded by $P_{BC}$. On the symmetric spin spaces each singlet is maximally entangled in dimension $d=8$. Contracting twice in an orthonormal basis gives $P_{AC}P_{BC}P_{AC}=P_{AC}/d^2$, so $\|P_{AC}+P_{BC}\|=1+1/d$. Scale the effects of both matchings by $8/9$, combine effects with the same report, and assign the complement to abstention. Each matching alone succeeds with probability $(35/2952)(5/198)$ on every cell, including a repeated endpoint. Their simultaneous measurement therefore attains $175/328779$, which is $16/9$ times this rate, with zero error.
+
+Eight preparations give the stronger lower bound. Fix an anchor vertex $i$ and the fifteen ordered cells $I$ containing it. Set $a_I=\sqrt2$ on $(i,i)$ and $a_I=1$ elsewhere. Let $h_I$ be the unit spinor of the other endpoint and $f_I$ the tensor product of the two unit reciprocals. On each path $j=\ell\pm1/2$, form $Y_{j\ell}$ with columns $a_I\sqrt{(2j+1)/2}\,\Pi_j(h_I\otimes\Pi_\ell f_I)$. Allocate reference masses $b_j=(24,41,91,131,166,201,223,123)/1000$ in order $j=1/2,\ldots,15/2$. Below the highest spin put $S_j=10^{-4}I+\sum_\ell Y_{j\ell}Y_{j\ell}^*$ and use the reference block $Q_j=b_jS_j/\operatorname{tr}S_j$. In the highest spin take $b_j$ times the line projector onto the common polynomial $O^2/\ell_i$. The ranks fit the fifteen-qubit multiplicities. The minimum-norm preimages have Gram matrix $H=\sum_{j,\ell}Y_{j\ell}^*Q_j^+Y_{j\ell}$. Elimination on $253I-H$ in 192-bit complex ball arithmetic gives fifteen positive pivots, each with lower endpoint above $1.49$. Thus the preimage columns divided by $\sqrt{253}$ form a contraction defining a zero-error measurement. Each off-diagonal cell receives unit strength from two anchors, and each repeated cell receives double strength from its unique anchor. Uniform anchor selection gives rate $(280/369)^2/(4\cdot253)$ on every cell.
+
+For a repeated endpoint $(i,i)$, put $f=\hat s_i\otimes\hat s_i$, the product of the two unit reciprocals. Its squared overlap on the correct input is $(280/369)^2$. Every successful row is proportional to $hf^*$ with spin-half output. The unique highest-spin polynomial of a fixed pure preparation forces all its successful rows for this cell to share one output spinor line. Project them onto the orthogonal complement of the reference contraction's kernel. Their minimum-norm preimages are then parallel, so their strengths combine. Exchange symmetry restricts $f$ to odd spins $\ell=1,3,5,7$. With the vertex as the $z$ axis, write $w_\ell=\|\Pi_\ell f\|^2$ and $M_\ell=\langle\Pi_\ell f,J_z\Pi_\ell f\rangle$. Threefold symmetry kills the transverse moments. For unit $h$ set $t=\langle h,\sigma_z h\rangle$. The projector onto spin $\ell+1/2$ is $(\ell+1+\boldsymbol\sigma\cdot\boldsymbol J)/(2\ell+1)$. Including the row normalization $(2j+1)/2$ gives
+$$
+u_{\ell,+}=\frac{(\ell+1)((\ell+1)w_\ell+tM_\ell)}{2\ell+1},\qquad
+u_{\ell,-}=\frac{\ell(\ell w_\ell-tM_\ell)}{2\ell+1},\qquad
+C(t)=\sum_{\ell}(\sqrt{u_{\ell,+}}+\sqrt{u_{\ell,-}}).
+$$
+The eight reference spins $j=\ell\pm1/2$ are distinct. Write $b_j$ for their reference probabilities and $u_j$ for the corresponding $u_{\ell,\pm}$. A row of unit strength requires squared norm at least $\sum_j u_j/b_j\ge C(t)^2$. Align one multiplicity direction in each spin with its target and allocate $b_j\propto\sqrt{u_j}$ to attain both equalities. Concavity places the minimum of $C$ at an endpoint. In increasing order of odd spin the moments are
+$$
+w=(84/1681,4606/55473,15460/65559,151725/240383),\quad
+M=(-84/1681,-882/18491,-14460/21853,-995925/240383).
+$$
+These are the sums of squared coupled spin coefficients, respectively unweighted and weighted by the magnetic quantum number. They give $C(-1)\approx5.19759$ and $C(1)\approx5.37462$. Each pure preparation can report at most one repeated endpoint. The worst diagonal rate is at most one eighth of the targeted optimum, attained by selecting the eight targeted optimizers uniformly. [Finite sums for the moments and full proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436753196)
+:::
+
 At sixteen reference qubits, a separate bound distinguishes the total-spin sectors. Even with arbitrary preparation labels, a reader reporting only from total spin zero guarantees strictly less than $1120/1770093$ on the worst address. Two independent eight-qubit readers attain $(5/198)^2=25/39204$, which exceeds this bound. Any protocol attaining that product rate must use total spin one for at least one address. [Dual certificate for the sixteen-qubit singlet sector](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436608559)
 
 ## Can wrong reports still certify eight-qubit entanglement?
