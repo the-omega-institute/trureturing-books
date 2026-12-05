@@ -554,9 +554,9 @@ $$
 
 ---
 
-## 30.12.4 物理注意力算符 $\Pi_{\mathcal{A}}$ 祛魅、贝尔—齐雷尔松定量距离校准与第三十章收官交棒 {#sec-ch30-12-4}
+## 30.12.4 物理注意力算符 $\Pi_{\mathcal{A}}$ 祛魅、贝尔—齐雷尔松定量距离校准与折叠空间交棒 {#sec-ch30-12-4}
 
-在将 $\mathcal{Q}_\Omega$ 送入下一章算术临界谱之前，我们必须对两处最易引发哲学误读的物理边界作严格的定量校准：
+在将 $\mathcal{Q}_\Omega$ 送入[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)折叠分辨率空间与下一章算术临界谱之前，我们必须对两处最易引发哲学误读的物理边界作严格的定量校准：
 
 1. **物理算符化注意力 $\Pi_{\mathcal{A}}$ 绝非人类主观意念，跨层抗引力亦绝非凭空空想**：在 [@thm-ch30-prototile-pinching-klein-theta-anchors] 第 1 款 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)（$\mathcal{E}_P \circ \mathcal{E}_P = \mathcal{E}_P$）中，“观察者注意力”被严格定义为任意有限带宽物理子系统之间的耦合选择与幂等正交捏合投影 $\Pi_{\mathcal{A}}$——星际尘埃的热光子散射、晶格声子耦合与实验室探测器读出在毫无人类大脑或主观意识参与时，同样每时每刻都在客观执行 $\mathcal{D}_\eta$ 去相干捏合，而生物神经注意力只是该物理算符在高阶自维持记忆环上的特例；同理，$\lambda_{\mathrm{up}}\Lambda_{k-1}(\theta^*) > \mu_k$ 的跨层抗引力抬升代表真实的跨尺度物理自由能与动量交换（如电磁场、超导相干场或推进功借调高层梯度），绝不意味着主观意念可免除物理做功凭空悬浮；
 2. **从 `64 = 56 + 8` 运动学量子元胞骨架到定量贝尔—齐雷尔松界的精确距离**：在已验证侧，[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)（`LEAN ✓ · 无公理`）在无根号二次扩域 $\mathbb{Q}[\sqrt{2}]$ 内锁定代数平方 $(2\sqrt{2})^2 \approx 8$，[`rayKernel_eq_bornProbability_spinor`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor) 锁定单比特旋量玻恩概率，而 [`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest)（`LEAN ✓`）在标准二量子比特张量积希尔伯特空间 $\mathbb{C}^2 \otimes \mathbb{C}^2$ 上对固定见证算符 $\mathcal{B}_{\mathrm{CHSH}} = \mathrm{CHSHWitness.chshOperator}$ 证出紧上界 $2\sqrt{2}$（超越局域实在界 $2$，但严守无信号框界 $4$）。然而在单枚原胞 $\mathcal{Q}_\Omega$ 上，`64 = 56 + 8` 目前给出的是单胞运动学态空间骨架：**如何在不预设标准张量积公设 $\mathcal{H}_A \otimes \mathcal{H}_B$ 的前提下，纯粹由多枚类空分离 $\mathcal{Q}_\Omega$ 原胞的克莱因穿喉与三元比较动力学原生导出双体非局域 CHSH 紧界 $2\sqrt{2}$，仍属诚实标红的 `OPEN` 课题**：
@@ -592,7 +592,7 @@ $$
 4. **统一模型建构与三大未闭合开放前沿（`MODEL` / `OPEN`）**：五部件基础量子时空原胞 $\mathcal{Q}_\Omega$（[@def-ch30-fundamental-quantum-spacetime-prototile]）属本书 **`MODEL`** 理论综合；以下三项前沿严格保持红色 **`OPEN`**：（i）不预设标准张量积公设 $\mathcal{H}_A \otimes \mathcal{H}_B$ 从多原胞 $\mathcal{Q}_\Omega$ 克莱因／三元动力学原生导出类空双体 CHSH 紧上界 $2\sqrt{2}$ 及带浮雕 `Chair44` 全空间量子元胞自动机拼砖读出；（ii）普朗克常数 $\hbar$ 尺度标定与标准模型三代连续耦合常数零拟合导出（[@prob-ch34-sm-generations-and-couplings]）；（iii）连续统 $3+1$ 维自旋-$2$ 爱因斯坦场方程涌现与黑洞视界幺正性（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
 :::
 
-至此，第三十章十二节从[§30.1](ch34-s26-chord-tunneling-and-pivot-renormalization.md)内割弦隧穿与[§30.3](ch34-s30-arc-body-calculus-and-finite-stokes.md)极小圆弧微积分出发，历经 $\mathcal{B}_\Omega$ 双弧时空腔体、$\mathcal{E}_{1/8}$ 八分球原胞、太极克莱因喉道、`Spectre`/`Chair44` 非周期准晶、分级注意力 $\theta^*$ 时间引力与 $L_{\max}=3$ 五重停机锁，最终在基础量子时空原胞 $\mathcal{Q}_\Omega$（`64 = 56 + 8`）中合拢全章闭环：
+至此，第三十章前十二节从[§30.1](ch34-s26-chord-tunneling-and-pivot-renormalization.md)内割弦隧穿与[§30.3](ch34-s30-arc-body-calculus-and-finite-stokes.md)极小圆弧微积分出发，历经 $\mathcal{B}_\Omega$ 双弧时空腔体、$\mathcal{E}_{1/8}$ 八分球原胞、太极克莱因喉道、`Spectre`/`Chair44` 非周期准晶、分级注意力 $\theta^*$ 时间引力与 $L_{\max}=3$ 五重停机锁，在基础量子时空原胞 $\mathcal{Q}_\Omega$（`64 = 56 + 8`）中铸成固定分辨率量子硬件底座：
 
 $$
 \begin{aligned}
@@ -601,7 +601,7 @@ $$
 \end{aligned}
 $$
 
-而 $\mathcal{Q}_\Omega$ 在 $L_{\max} = 3$ 解锁的连续六素数寄存器 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$，正指向全体素数与黎曼零点的全息对偶（[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]、[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)）——现在，让我们携着这枚自带克莱因奇偶门与同源 $\theta^*$ 脉搏的基础量子原胞，正式跨入 **[第三十一章 极小圆弧体切入黎曼猜想](ch31-arc-calculus-and-riemann-hypothesis.md)**（自[§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md)素数圆弧路径积分直至[§31.10](ch31-s10-positivity-three-generations-and-asymmetric-grh-closure.md)三代正性与非对称闭合链）！启程前，请在下方完整交互实验室中亲手探索 $\mathcal{Q}_\Omega$ 的五重物理机制：
+在携着连续六素数寄存器 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$（指向 [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]、[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)）跨入[第三十一章 极小圆弧体切入黎曼猜想](ch31-arc-calculus-and-riemann-hypothesis.md)之前，我们还须在 **[§30.13 凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$](ch30-s13-cayley-klein-folded-resolution-space-f64.md)** 中回答最后一道空间追问：如何把无界三维线性空间的远场发散误差折回这枚固定 $64$ 胞原胞的分辨率之上？启程前，请在下方完整交互实验室中亲手探索 $\mathcal{Q}_\Omega$ 的五重物理机制：
 
 ::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" height="620"}
 **基础量子时空原胞 $\mathcal{Q}_\Omega$（`64 = 56 + 8`、`Chair44` 插槽、克莱因奇偶门与同源 $\theta^*$ 抗引力）完整交互实验室（`quantum-prototile-chair44-klein-theta-sandbox`）。** 完整三栏暗色实验室（`OMEGA//Q-PROTOTILE`）严格执行五色舞台语义契约——舞台与条带仅使用青色（`7/8` 外层 $56$ 格非对角相融子块／棱柱与球面桥、$1-\eta$ 残余柱、$720^\circ$ 玻色同相融合回路、子原胞 `Chair44`、上拔箭头 $\lambda_{\mathrm{up}}\Lambda_{k-1}$ 与 $\theta^*$ 顶端环、相干竖边 $\rho-\Phi\rho$ 及量子正方形 $(2\sqrt{2})^2 = 8$）、紫色（缺角插槽与球面八分胞的 $8$ 枚对角子块／棱柱、连续六素数寄存器柱 $\{2,3,5,7,11,13\}$、母超原胞 `Superchair44` 与子钟弧 $\dot{\tau}_k = \frac{3}{7}$ 及对角捏合平面 $\Phi\rho$）、品红色（$360^\circ$ 莫比乌斯泡利相消节点 `5 − 5 = 0`、局域负载下拽箭头 $\mu_k = \frac{2}{5}$ 与条带 $F < 0$ 下坠区）、墨色（`Chair44` 线框、$\eta$ 与净力标尺刻度、斜边 $\rho$、边长 $2$ 经典正方形 $S^2 = 4$ 及五部件检视外环 `1..5`）以及琥珀色（当前激活预设卡、激活透镜半段、当前选中环与量标、底部时间轴 `#now` 滑块及舞台可拖手柄 `#stageHandle`，参数按钮激活态统一用青色），而红色严格专用于右侧形式化依据面板 `#basis` 内的三枚未决 `OPEN` 边界徽章（`sec-ch30-spectre-chair44-and-taiji-klein-aperiodic-projection`、`prob-ch34-sm-generations-and-couplings`、`prob-ch34-gravity-dynamics-and-coupling`），蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定八条零公理定理与十二条通用冻结定理。
