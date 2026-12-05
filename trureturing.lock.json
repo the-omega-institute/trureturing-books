@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6ff53d5be1e4dc8d9ac72a2f8ca42909183609f4",
-  "pinned_at": "2026-12-05T18:00:30Z",
+  "commit": "9fd8cef1f692c3c7fa94edf43e8f6e55148532cb",
+  "pinned_at": "2026-12-05T19:15:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -48,7 +48,8 @@
       "kind": "inductive",
       "statement_id": "sha256:cf9edcb1b0afa3e79e62dbc00419cce07094df49bbc47cafd4e7a6158ac052e7",
       "line": 13,
-      "signature": "@[ext] structure GoldenInt where a : ℤ b : ℤ deriving DecidableEq instance : Zero GoldenInt"
+      "signature": "@[ext] structure GoldenInt where a : ℤ b : ℤ deriving DecidableEq instance : Zero GoldenInt",
+      "axioms": []
     },
     "D5/S0/Carrier/Units.isUnit_iff_norm_eq_one_or_neg_one": {
       "module": "D5/S0/Carrier/Units",
@@ -2451,6 +2452,19 @@
       "statement_id": "sha256:5b7ae1a6327f2f0d3eb3a88959d3010430005a7e66131ca151a6c9b4a1d2306e",
       "line": 586,
       "signature": "theorem threeGapSplitting_finiteScaleTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ u ∈ depthTail, u < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) (r : ℕ → ℝ) (hr : ∀ k, 0 ≤ r k) (hr' : ∀ k, r k ≤ 1) {lam : ℝ} (hlam : 0 ≤ lam) (hscale : Tendsto (fun k : ℕ => (k : ℝ) * (1 - r k)) atTop (𝓝 lam)) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error",
+      "kind": "theorem",
+      "statement_id": "sha256:2e1963e70179f8585b557007f41653c524937eeb5d18e82dd424bcaa007e0a9a",
+      "line": 449,
+      "signature": "theorem fourthGap_uniform_fixedTail_error (a b c : ℝ) (L : List ℝ) (hL : ∀ t ∈ L, 0 ≤ t ∧ t < 1) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k i : ℕ) (r s : ℝ), 0 < k → i ≤ k → 0 ≤ r → r ≤ 1 → 0 ≤ s → let lam",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -388,6 +388,8 @@ To characterize the optimal inputs, use the 16 vectors $\operatorname{vec}(T_{u,
 
 If the apparatus reuses the word with probability $\alpha$ and otherwise redraws an independent word at the same depth, the advantage over $1/2$ is $\alpha(U_d-1/2)$. On the redraw branch both channels depolarize independently. If each signal is also independently replaced by $I_4/4$ with probability $\eta$ after the gate, tracing out even one signal leaves a depth-independent output. Only reuse with both signals intact contributes to the advantage, giving $\alpha(1-\eta)^2(U_d-1/2)$.
 
+[Finite Zero Tables and Trigram Gate Moments](appendix-g-finite-trigram-channel-moments.md)
+
 <a id="ou-octant-two-frame-memory"></a>
 
 **How much of the parent cell survives in the final state after a four-beat reset?** `MODEL / ARGUED` Select one rational §38.18 rotor in each of two successive frames and apply the second to the output of the first. The joint distribution of gate choices forms a $64\times64$ table. Holding either address fixed and averaging the other uniformly gives the real density matrix $I_4/4$. Thus the 126 independent marginal contrasts are invisible in the final state. With at most two local address XORs per frame, all **3969** interaction contrasts can be measured. One further parent bit controlling the child gate exposes the 63 child marginal contrasts. Reading the parent distribution requires an additional record or a reverse control programmed in advance.
