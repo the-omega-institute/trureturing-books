@@ -2,6 +2,8 @@
 
 A device receives $n$ identical copies of a pure qubit at an unknown vertex of the Bloch cube. It may report failure. When it reports success, it must return $m$ perfect copies of the antipodal qubit. What is its greatest success probability on the least favorable vertex? For eight inputs and ten outputs the answer is $4/5$. The same two-dimensional calculation works for arbitrary positive integers $n,m$. The underlying graph and the reversible six-copy case appear in [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code).
 
+For a prescribed output count $m=6a+r\ge1$, $0\le r<6$, the least input count for an exact antipodal conversion is $6a+b_r$, where $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$. [All deterministic copy conversions](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132)
+
 ::: {.theorem #thm-klein64-heralded-copy-frontier title="Optimal heralded cube antipode rates" status="written-proof" proof="pf-klein64-heralded-copy-frontier" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7429598049" request="https://github.com/the-omega-institute/trureturing-requests/issues/1534"}
 Put $a=\sqrt{2/3}$, $b=1/\sqrt3$, $g=(a^n,b^n)$, and $s=n+m$. The convex sets $C_k$ repeat with period twelve. If $k\equiv3\pmod6$, take the closed disk of radius $1/\sqrt3$ centered at zero. Otherwise, for both values $\beta=c\pm\sqrt{c^2+3}$ with $c=\cos(k\pi/2)$, take the convex hull of the points
 $$
@@ -57,6 +59,8 @@ The choice $b=(3/185,-1/5,349/555,-1)^T$ gives $Bb=(3/185)\mathbf1$. For the pro
 :::
 
 ## Reading eight classes from 64 addresses {#sec-klein64-eight-orbit-readout}
+
+With twelve copies per vertex, the eight independent addresses have nonzero overlaps. A measurement allowed to return “inconclusive” can identify one vertex without error with optimal worst-case success $20/27$. For an ordered pair of independently prepared addresses the optimum is $400/729$. [Reciprocal states and Gram spectrum](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429121873) When only simultaneous relabeling is known, the optimal eight-class success probability is about $0.7219163$.
 
 Prepare two independent twelve-copy codewords from [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code). Each vertex has a tetrahedral sign and a label in a four-element set. If the two registers share the same unknown permutation of those labels, only the two signs and the equality of the labels can be reported invariantly. There are eight classes. A conclusive measurement must identify the entire class correctly on every input. It may instead return “inconclusive.”
 
