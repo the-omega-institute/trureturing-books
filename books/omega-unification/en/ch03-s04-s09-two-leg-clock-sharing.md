@@ -339,6 +339,16 @@ The difference from width $1/2$ admits two termwise derivatives by summable weig
 
 Each prime's term vanishes through $t=\log p$ and adds $\log p/\sqrt p$ to the right derivative there. For a width-one clock of rate $s$ at common offset $u$, substitute $\eta=1$ and the effective lags $s(T+u)$ and $s(T+u+d)$. The same function $B_1$ is evaluated at both lags for every rate. The formula applies at positive effective lags below $\log 4$. Calibration must supply the background contribution to the observed means. A separation certificate for truncated or sampled data also needs a verified bound on its error relative to the full-spectrum population means.
 
+**What happens at later prime powers?** When the lag passes $\log 4$, the new term comes from $4=2^2$ and adds $\log 2/2$ to the slope. For every $\eta>0$, a smooth background $B_\eta$ on the entire positive half-line satisfies
+$$
+Y_\eta(t)-B_\eta(t)=
+\sum_{q=p^k,\ k\ge 1}\frac{\log p}{\sqrt q}\,
+\frac{\sinh\bigl(\eta(t-\log q)_+\bigr)}{\eta},
+$$
+where $p$ runs over the primes. An upper bound on the lag in a neighborhood gives a finite cutoff on $q$ by exponentiation. The same width comparison applies on every such neighborhood, and the backgrounds agree on overlap because they equal the trace minus the causal sum. On $0<t<\log 4$, only the two terms above contribute.
+
+At positive lags, $Y_\eta$ is differentiable precisely away from the logarithms of prime powers. At $\log q$, both one-sided derivatives exist and the right derivative exceeds the left by $\log p/\sqrt q$. The other terms and the background are differentiable there, and the activating term itself has value zero. These slope formulas describe full-spectrum population means at positive lags with the same conditions on calibration, truncation and sampling. [Prime-power jumps on the positive half-line](lean:D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonPrimePowers.classify)
+
 **Four vertices give the entire swept convex hull.** Keep positive spacing and the two strict first-prime bounds. Suppose the rate set lies in the closed interval from $a$ to $b$ and contains both endpoints. With $A=(X_a(t_0),Y_a(t_0))$, $B=(X_b(t_0),Y_b(t_0))$ and $F=(X_b(t_1),Y_b(t_1))$, the swept convex hull is exactly $\operatorname{conv}\{0,A,B,F\}$. The two rate bounds can coincide, and the time interval can consist of one point.
 
 At any first reading, the segment from zero to $F$ supplies the lower point. To the left of $A$, monotonicity of the response ratio bounds the ordinate by the ray from zero to $A$. Between $A$ and $B$, use the upper point in the initial triangle. To the right of $B$, the fastest rate reaches the same first coordinate as a rate-$s$ response at time $t$ when evaluated at $st/b$. Its second coordinate is at least as large because its second effective time is $st+bd\ge st+sd$. Hyperbolic interpolation puts this fast response in the triangle with vertices $0,B,F$. Each swept response therefore lies on a vertical segment in the four-vertex hull. Conversely, its four generators are drawn from the sweep and the dormant cell.
