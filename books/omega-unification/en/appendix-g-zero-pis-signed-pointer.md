@@ -144,6 +144,23 @@ Under a detector calibration that uses these clock differences as logarithmic wi
 
 In the normalized residual and its first scaled clock derivative, the change for $|e|\le p_0$ is $O_{m,X,Y}((1+\eta)|e|p_0^{m-1})$ on $|y|\le Y$, with $\eta=w(wH)\log(2+H)$. In the main integral at $z=1+p_0u$, differentiate the cosine power with respect to $e$. Its absolute cosine during interpolation is at most a constant times $p_0(1+u)$, so the difference has a factor $|e|p_0^{m-1}$ against integrable exponential moments. In the Stieltjes remainder put $r=(z^2-1)/(2p_0)$, use $z-1\le p_0r$ and $dz/dr=p_0/z$, and differentiate also in $z$. The latter derivative loses at most one cosine power and $dz/dr$ supplies the missing $p_0$. The endpoint change is $O(|e|^m)$. This bounds the remaining weighted integral by the same factor times $\eta$. Taking sufficiently large convergent denominators makes $H|h'-h|=o(p_0)$, with the corresponding growth in the physical length of the return words.
 
+#### The two clocks together recover all six leg counts {#ou-zero-pis-native-two-clock-counts}
+
+For acute literal words starting at the same horizontal seam $p=e^{i\alpha}$, keep the overlap clock and the elapsed time at a common constant speed on the round unit sphere. Their joint readings agree exactly when the words have the same six leg counts in the preceding overlap types. The result holds for every transcendental $t=\tan\alpha$ in $(0,1)$.
+
+`ARGUED` The overlap-clock calculation leaves count differences of the form $(u,-2u,u,-2v,v,v)$ for integers $u,v$. Their arclength changes are $-u\Delta_a-v\Delta_b$, where
+$$
+\begin{aligned}
+\Delta_a&=2\arccos(a_1)-\arccos(a_0)-\arccos(a_2),\\
+\Delta_b&=2\arccos(b_0)-\arccos(b_+)-\arccos(b_-).
+\end{aligned}
+$$
+Each defect is positive. If the leg has clock cost $s=-\log c$, its angle $\arccos(e^{-s})$ is strictly concave in $s>0$, and each count replacement preserves the sum of the two clock costs.
+
+Suppose $u\Delta_a+v\Delta_b=0$ at a transcendental $t_0$. For each overlap $c(t)$, the phase $e^{i\arccos(c(t))}=c(t)+i\sqrt{1-c(t)^2}$ is algebraic over $\mathbb Q(i)(t)$. Thus $F(t)=e^{i(u\Delta_a(t)+v\Delta_b(t))}$ is algebraic over that field. Clear denominators in its irreducible minimal polynomial $P(t,Z)$. The value $F(t_0)=1$ gives $P(t_0,1)=0$. Transcendence implies the polynomial $P(t,1)$ vanishes identically. Irreducibility in $Z$ then gives the factor $Z-1$ as the entire minimal polynomial over $\mathbb Q(i)(t)$. Hence $F=1$ on $(0,1)$. The real exponent is continuous there and takes values in $2\pi\mathbb Z$, so it is constant.
+
+As $t\downarrow0$, the expansions of the three $a$ types give $\Delta_a=\pi/2-(2+\sqrt2)t+O(t^2)$. The $b$ types all tend to $1/2$, and the opposite derivatives of $b_+$ and $b_-$ cancel, so $\Delta_b=O(t^2)$. Constancy forces $u=0$. Since $\Delta_b$ is strictly positive on $(0,1)$ and tends to zero at $0$, it also forces $v=0$. Both clocks therefore fix all six counts. Different gate orders and addresses can still share these counts.
+
 ### Native durations for arbitrary mounting axes {#ou-zero-pis-native-general-frame}
 
 Keep the same two-sided reversible relative call and allow an arbitrary S axis $e$. Here a plane axis has exactly two nonzero coordinates, and a body diagonal has all three coordinates of absolute value $1/\sqrt3$. A nonzero exact target $\exp(txg)$ requires $g$ on an unoriented native orbit line of $f$ and one of the following mountings.
