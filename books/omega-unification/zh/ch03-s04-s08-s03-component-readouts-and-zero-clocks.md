@@ -339,6 +339,47 @@ $$
 
 若 $Z$ 已知，两个绝对值不同且非零的时长足以求回 $c,v$。取 $0<s_1<s_2$，观察比值 $D(s_2)/D(s_1)=I_{s_2}(b)/I_{s_1}(b)$，其中 $b=c\sqrt v$。对 $a_i=3s_i^2$，函数 $(1-e^{-a_2z})/(1-e^{-a_1z})$ 在 $z>0$ 上严格递减，因为其对数导数为 $a_2/(e^{a_2z}-1)-a_1/(e^{a_1z}-1)<0$。积分之比是被积函数之比在 $(0,b)$ 上的正权平均，也随 $b$ 严格下降，端值分别为 $(s_2/s_1)^2$ 和 $s_2/s_1$。测得内点比值便唯一确定 $b$，继而 $\sqrt v=I_{s_1}(b)/(\pi ZD(s_1))$，$c=b/\sqrt v$。这一反演使用已标定的极限返回率。
 
+<a id="ou-five-point-clock-tail"></a>
+
+**零点表之外的概率放在哪里，会改变两间实验室看到的结果吗？** `MODEL` 在 Klein64 的四比特时钟实验中，一次实验的时延为 $t$。记书中宽度为一的配对零点钟为 $F(t)=Z^{-1}\sum_{\gamma>0}2\cos(t\gamma)/(1+\gamma^2)$，其中 $Z=\sum_{\gamma>0}2/(1+\gamma^2)$，重零点按重数计算。实测只用高度 $H$ 以下（含 $H$）的零点，照原权重保留。把余下的概率 $D$ 平分给相位圆上的五次单位根。每点带 $D/5$，五支单位矢量绕一周相加为零，升到二、三、四次幂也一样。因此总概率恰为一，仪器所读的前四个谐波恰等于原表的部分和。五点随本次观测的相位坐标指定。关于同一组三比特怎样共享时钟，用第四比特复用第三个时钟作参照，见[实验与判据](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434628734)。
+
+::: {.proposition #prop-ou-five-point-clock-tail title="配对零点钟的五点补全与截断高度" status="written-proof" proof="pf-ou-five-point-clock-tail" source="Issue #6142, comment 7435058754" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1587"}
+使一至四阶复傅里叶矩同时为零的离散正概率测度，在相位圆上至少需要五个不同点。恰有五个点时，测度是旋转后的正五边形上的均匀分布。对上述补全，记前四个余弦矩为 $c,e,f,g$，依次对应 $t,2t,3t,4t$，令 $C=g-e^2-2cf+2c^2e$。取 $y>0$，按 $H=y\sqrt{\ell}/t$ 截断，$\ell=\log(1/t)$，$\tau=tH$。令
+
+$$
+ P(u)=2\sin u-\tfrac23\sin(3u)+\tfrac14\sin(4u),\qquad
+ y_c=\sqrt{\frac{2\max_{u}P(u)}{\pi\log(729/256)}} .
+$$
+
+当 $t\downarrow0$，有 $C/t=-\log(729/256)/(2Z)+P(\tau)/(\pi Zy^2)+o(1)$。当 $y>y_c$ 时，所有充分小的正时延均有 $C<0$。当 $0<y\le y_c$ 时，正负两种符号均在任意小的正时延出现。在上述等先验、非零可见度的实验中，负号对应两间实验室内允许联合测量时优于四个比特逐个测量，正号对应两者最优成功率相等。
+:::
+
+::: {.proof #pf-ou-five-point-clock-tail}
+将离散测度的不同支点写成 $z_j$，权重写成 $w_j>0$，并置 $V_{rj}=\sqrt{w_j}z_j^r$，$0\le r\le4$。矩条件给出 $VV^*=I_5$，故至少要有五列。恰有五列时矩阵酉，每列模方和给出 $5w_j=1$，列间正交给出 $\sum_{r=0}^4(z_j\overline z_m)^r=0$（$j\ne m$）。所有点的比值都是五次单位根。反向结论由等比和直接得到。
+
+记 $R_k$ 为 $F(kt)$ 中高度超过 $H$ 的尾和，$u=\log(H/(2\pi))$。五点补全后，第 $k$ 个矩为 $F(kt)-R_k$，$1\le k\le4$。用黎曼–冯·曼戈尔特计数公式将零点换成密度 $\log(x/(2\pi))/(2\pi)$。对计数余项 $O(\log x)$ 分部积分，误差为 $O(\log H/H^2+t\log H/H)$。将分母换成 $x^2$ 再对余弦积分分部三次，得到
+
+$$
+ R_k=\frac{t}{\pi Z}\left[-\frac{u\sin(k\tau)}{k\tau^2}
+ +\frac{(2u-1)\cos(k\tau)}{k^2\tau^3}
+ +O\!\left(\frac{u}{\tau^4}\right)\right]+O\!\left(\frac{\log H}{H^2}+\frac{t\log H}{H}\right).
+$$
+
+[全谱钟在零时延的展开](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)给出 $1-F(kt)=kt(\ell+b-\log k)/(2Z)+O(t^2\ell^2)$，其中 $b$ 为常数。代入 $C$ 后，$t\ell$ 项相消，留下 $-t\log(729/256)/(2Z)+O(t^2\ell^2)$。$C$ 在四个全一矩处的梯度为 $(2,0,-2,1)$。令 $Q(u)=2\cos u-\tfrac29\cos(3u)+\tfrac1{16}\cos(4u)$。从全谱矩减去 $R_k$，利用 $u=\ell+\log\tau-\log(2\pi)$，便得更细的展开
+
+$$
+ \frac{C}{t}=-\frac{\log(729/256)}{2Z}
+ +\frac{P(\tau)}{\pi Zy^2}-\frac{2Q(\tau)}{\pi Zy^3\sqrt{\ell}}
+ +O_y\!\left(\frac{\log\ell}{\ell}\right).
+$$
+
+每个模 $2\pi$ 的相位都沿 $\tau=y\sqrt\ell$ 重复出现。在 $y=y_c$ 时须判定极大相位的二阶项。取 $x=\cos\tau$，有 $P'=1+8x(x-1)^2(x+1)$。其导数对 $x$ 为 $8(x-1)(4x^2+x-1)$，故可按单调区间隔离全部根。在 $[-1,1]$ 内二根分别落在 $(-0.967,-0.966)$ 与 $(-0.114,-0.113)$。将两根逐次二分并检查正负两个正弦分支，前一根对应 $|P|<0.18$，后一根的正弦正支对应 $2.7251<\max P<2.7252$，且 $-0.246<Q<-0.245$。故此相位在临界值给出 $C>0$，负的极小相位给出 $C<0$。阈值两侧的符号直接来自首项。
+
+最后，$A=(1-e)(1+e-2c^2)\sim t^2\ell^2/Z^2$，$B=c(2ce-c-f)\sim-t\ell/Z$，因为各 $R_k=O_y(t)$。实验的最优成功率相等当且仅当 $B=0$ 或 $AC\ge0$，这给出所述观测结论。
+:::
+
+`ARGUED` 例如 $y=1$ 时，改变时延能反复得到两种实验结果；$y=3/2$ 时，充分短的时延一律保留全谱的联合测量优势（$y_c\approx1.28756$）。这个例子检验零点表截断和观测切片的误差。用相位结果确定两条圆弧的固有时或平行输运，还需要另行给出相应的读数。
+
 <a id="mirror-quarter-zero-clock-calibration-corners"></a>
 
 **若相干可见度也有误差，哪些素数幂读数能辨认中途发生了什么？** `MODEL` 在[三种零点钟制备](#mirror-quarter-native-zero-clock-three-returns)中依次记权重为 $w_0,w_1,w_2$，总和为一。它们对应整程相干保持、中途测量并保留纵标、中途测量后重抽纵标。扫描 $x=3t$，其中 $t$ 为每个半程的时长。读数为 $Y(x)=V\sum_iw_iP_i(x)+g(x)$，可见度 $V>0$ 固定且未知，背景 $g$ 连续可微。令 $\Delta(x)$ 为 $Y$ 的右导数减左导数。显式公式在 $x=\log m$ 给 $F'$ 的跃变 $J_m=\Lambda(m)/(Z\sqrt m)$。[完整谱中的素数幂斜率](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)

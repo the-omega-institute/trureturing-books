@@ -350,6 +350,47 @@ $$
 
 With known $Z$, two distinct nonzero absolute durations determine $c,v$. Take $0<s_1<s_2$ and measure $D(s_2)/D(s_1)=I_{s_2}(b)/I_{s_1}(b)$ at $b=c\sqrt v$. For $a_i=3s_i^2$, the function $(1-e^{-a_2z})/(1-e^{-a_1z})$ decreases strictly for $z>0$ since its logarithmic derivative is $a_2/(e^{a_2z}-1)-a_1/(e^{a_1z}-1)<0$. The ratio of integrals is a positive weighted average of the integrand ratio on $(0,b)$. It decreases strictly in $b$, with endpoint values $(s_2/s_1)^2$ and $s_2/s_1$. An interior measured ratio therefore fixes $b$ uniquely. Recover $\sqrt v=I_{s_1}(b)/(\pi ZD(s_1))$ and then $c=b/\sqrt v$. This inversion uses calibrated limiting return probabilities.
 
+<a id="ou-five-point-clock-tail"></a>
+
+**Where should a clock put the probability missing from a finite zero table?** `MODEL` Consider a trial of the four-bit Klein64 experiment at delay $t$. The book's paired width-one Poisson clock has $F(t)=Z^{-1}\sum_{\gamma>0}2\cos(t\gamma)/(1+\gamma^2)$ with $Z=\sum_{\gamma>0}2/(1+\gamma^2)$, counting zeros with multiplicity. Keep every ordinate through height $H$ with its original weight. Divide the remaining probability $D$ equally among the fifth roots of unity on the phase circle. The five arrows of weight $D/5$ sum to zero, as do their second, third and fourth harmonics. The completed law has mass one, and its first four harmonics equal the corresponding partial sums. The five phases are specified at the delay of the trial. A fourth reference bit reuses the third clock to distinguish two ways of sharing a clock among the first three bits. [Experiment and optimality criterion](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434628734)
+
+::: {.proposition #prop-ou-five-point-clock-tail title="Five-point completion and the cutoff height of the paired zero clock" status="written-proof" proof="pf-ou-five-point-clock-tail" source="Issue #6142, comment 7435058754" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1587"}
+A discrete positive probability measure on the phase circle with vanishing complex Fourier moments of orders one through four needs at least five distinct points. At equality it is uniform on a rotated regular pentagon. For the completion above, write $c,e,f,g$ for its first four cosine moments at harmonics $t,2t,3t,4t$ and put $C=g-e^2-2cf+2c^2e$. Fix $y>0$ and use the cutoff $H=y\sqrt{\ell}/t$, where $\ell=\log(1/t)$ and $\tau=tH$. Define
+
+$$
+ P(u)=2\sin u-\tfrac23\sin(3u)+\tfrac14\sin(4u),\qquad
+ y_c=\sqrt{\frac{2\max_{u}P(u)}{\pi\log(729/256)}} .
+$$
+
+As $t\downarrow0$, $C/t=-\log(729/256)/(2Z)+P(\tau)/(\pi Zy^2)+o(1)$. For $y>y_c$ all sufficiently small positive delays give $C<0$. For $0<y\le y_c$ both signs occur at arbitrarily small positive delays. In the stated equal-prior experiment with positive visibility, the negative sign gives a strict advantage for two laboratories with joint operations within each lab over individual measurements on four bits. The positive sign gives equal optimal success.
+:::
+
+::: {.proof #pf-ou-five-point-clock-tail}
+Write the distinct support points as $z_j$ with positive weights $w_j$. Set $V_{rj}=\sqrt{w_j}z_j^r$ for $0\le r\le4$. The moment conditions give $VV^*=I_5$, requiring at least five columns. With five columns the matrix is unitary. Column norms give $5w_j=1$ and orthogonality gives $\sum_{r=0}^4(z_j\overline z_m)^r=0$ for $j\ne m$. All pairwise ratios are fifth roots of unity. The geometric sum gives the converse.
+
+Let $R_k$ be the part of $F(kt)$ above height $H$ and put $u=\log(H/(2\pi))$. The completed moment is $F(kt)-R_k$ for $1\le k\le4$. Use the Riemann–von Mangoldt count to replace ordinates by density $\log(x/(2\pi))/(2\pi)$. Integration by parts against the counting remainder $O(\log x)$ costs $O(\log H/H^2+t\log H/H)$. Replace the denominator by $x^2$ and integrate the cosine integral by parts three times to get
+
+$$
+ R_k=\frac{t}{\pi Z}\left[-\frac{u\sin(k\tau)}{k\tau^2}
+ +\frac{(2u-1)\cos(k\tau)}{k^2\tau^3}
+ +O\!\left(\frac{u}{\tau^4}\right)\right]+O\!\left(\frac{\log H}{H^2}+\frac{t\log H}{H}\right).
+$$
+
+The full clock satisfies $1-F(kt)=kt(\ell+b-\log k)/(2Z)+O(t^2\ell^2)$ with $b$ constant. Substitution in $C$ cancels the $t\ell$ terms and leaves $-t\log(729/256)/(2Z)+O(t^2\ell^2)$. The gradient of $C$ at $(1,1,1,1)$ is $(2,0,-2,1)$. Set $Q(u)=2\cos u-\tfrac29\cos(3u)+\tfrac1{16}\cos(4u)$. Subtracting $R_k$ from the full moments and using $u=\ell+\log\tau-\log(2\pi)$ gives the sharper expansion below. [Full-clock expansion at zero delay](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+$$
+ \frac{C}{t}=-\frac{\log(729/256)}{2Z}
+ +\frac{P(\tau)}{\pi Zy^2}-\frac{2Q(\tau)}{\pi Zy^3\sqrt{\ell}}
+ +O_y\!\left(\frac{\log\ell}{\ell}\right).
+$$
+
+Every phase modulo $2\pi$ recurs along $\tau=y\sqrt\ell$. At $y=y_c$ the sign at a maximizing phase depends on the second term from the oscillatory tail. For $x=\cos\tau$, $P'=1+8x(x-1)^2(x+1)$. Its derivative with respect to $x$ is $8(x-1)(4x^2+x-1)$, giving monotone intervals on which to isolate all roots. The two roots in $[-1,1]$ lie in $(-0.967,-0.966)$ and $(-0.114,-0.113)$. Bisecting each interval and checking both sine branches gives $|P|<0.18$ at the first root. The positive sine branch of the second gives $2.7251<\max P<2.7252$ and $-0.246<Q<-0.245$. Thus $C>0$ at the maximizing phase at the threshold, and $C<0$ at the minimizing phase. On either side the leading term decides the stated signs.
+
+Finally $A=(1-e)(1+e-2c^2)\sim t^2\ell^2/Z^2$ and $B=c(2ce-c-f)\sim-t\ell/Z$, since each $R_k=O_y(t)$. Equality of optimal success in the experiment holds exactly when $B=0$ or $AC\ge0$, which gives the claimed readout.
+:::
+
+`ARGUED` For instance, $y=1$ gives both outcomes as the delay shrinks, while $y=3/2$ preserves the full-spectrum advantage for all sufficiently small delays ($y_c\approx1.28756$). This tests the error made by truncating the zero table at a given observation. Identifying proper time or parallel transport along the two arcs would require measurements of those quantities.
+
 <a id="mirror-quarter-zero-clock-calibration-corners"></a>
 
 **With unknown visibility, which prime-power readings distinguish what happened halfway?** `MODEL` Assign weights $w_0,w_1,w_2$ summing to one to the [three zero-clock preparations](#mirror-quarter-native-zero-clock-three-returns) in the order coherent retention, midpoint measurement with retention, and midpoint measurement with redraw. Scan $x=3t$, where $t$ is the duration of either half. The instrument reports $Y(x)=V\sum_iw_iP_i(x)+g(x)$ with fixed unknown visibility $V>0$ and continuously differentiable background $g$. Write $\Delta(x)$ for its right derivative minus its left derivative. At $x=\log m$ the explicit formula gives a jump $J_m=\Lambda(m)/(Z\sqrt m)$ for $F'$. [Full-spectrum prime-power slopes](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
