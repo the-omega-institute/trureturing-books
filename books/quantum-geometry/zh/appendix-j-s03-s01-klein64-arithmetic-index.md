@@ -150,6 +150,22 @@ $$
 若某行 $cb\ne0$，它与配偶的两个单槽内积之积为 $\pm4cb/9$，是 $\sqrt{15}$ 的非零有理倍。否则各线为 $e_i,f_i$，跨平面内积可取 $\pm\sqrt{15}/6$。单槽内积 $\pm2v_i/(3\sqrt{N_i})$ 随后给出每个 $v_i\ne0$ 的 $\sqrt{N_i}$，而 $v_i=0$ 时已有 $\sqrt{N_i}=|u_i|\sqrt{15}$。全部内积都属于所列数域，因为配偶的范数是 $15N_i$。所以任一七槽有理秩三常对角投影的零边图中，匹配数至多为二。取 $u=1$ 和 $v=1,2,4,8$ 得到范数 $16,19,31,79$，其中 $15,19,31,79$ 的平方类独立。固定这些范数的任一平方类 $d$，圆锥 $v^2+15u^2=dz^2$ 具有有理点，过该点的有理直线给出稠密的实参数方向。三对独立选择，便使四种次数各自稠密。[实原像及其生成域](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7434389425)
 :::
 
+若几条零边共用同一槽，紧性限制了其余列能够承担的法向分量。四条零边相交时，只须在一个平面中恢复四条直线。
+
+::: {.proposition #prop-seven-slot-four-orthogonal-neighbors title="四条正交邻线的平面平方类" status="written-proof" proof="pf-seven-slot-four-orthogonal-neighbors" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7798, comments 7434438136 and 7434456611" request="https://github.com/the-omega-institute/trureturing-requests/issues/1581"}
+在三维七槽实单位紧标架中，设带标号的单位列 $s$ 与四个指定槽正交。其平方 Gram 表有理，当且仅当四条邻线相对下述平面首轴的双角可由 $\mathbf Q(\sqrt{-D})$ 中四个范数一、和为 $-2/3$ 的元素表示，其中 $D\in\{2,5,14,35\}$。四个平方类均可达到。每张这样的带标号表恰有 $64$ 个实 Gram 原像，每个原像的条目生成域均含 $\sqrt6$。
+
+在平方长 $7884$ 的算例中，四种允许的谱比例都无法在此构型中保留六个原边读数中的任何一个。因此，若一张七槽全有理表保留其中至少两项，则活跃槽的零边图没有三角形，匹配数至多为二，最大度至多为三。
+:::
+
+::: {.proof #pf-seven-slot-four-orthogonal-neighbors}
+写其余两列为 $as+v,bs+w$，其中 $v,w\perp s$。紧性给出 $a^2+b^2=4/3$ 和 $av+bw=0$，故 $a^2(1-a^2)=b^2(1-b^2)$，进而 $a^2=b^2=2/3$。调整符号后两列为 $\sqrt{2/3}\,s\pm e/\sqrt3$，由此确定平面首轴 $e$。四条邻线 $u_i=(c_i,d_i)$ 的标架算子为 $\operatorname{diag}(5/3,7/3)$。平面外的边给出 $c_i^2/3$，平面内的平方内积则确定每个 $c_id_ic_jd_j$。若平方表有理，由 $\sum c_i^2=5/3$ 知至少一个 $c_id_i$ 非零，因而所有 $c_id_i$ 都在同一个 $\sqrt D\,\mathbf Q$ 中，其中 $D$ 是唯一的正无平方因子整数。四个双角 $z_i=c_i^2-d_i^2+2\mathrm i c_id_i$ 的范数为一，和为 $-2/3$。
+
+若 $3$ 在该虚二次域中不分裂，范数一元在 $3$ 上方的唯一素处均为单位，其和不能为 $-2/3$。故 $D\equiv2\pmod3$。每个奇素数 $p\mid D$ 分歧，剩余共轭为恒等，各 $z_i$ 约化为 $\pm1$。于是 $p\mid 2+3m$，其中 $m\in\{-4,-2,0,2,4\}$，奇素因子只有 $5,7$。合并条件得到所列四类。例如 $D=35$ 时，将共轭对 $(-1\pm\sqrt{-35})/6$ 取两次即可。所引证书逐类给出四元组。反之，取所给 $z_i$ 的半角便恢复平面内的直线，范数与和保证紧性。平面内的平方为 $(1+\operatorname{Re}(z_i\overline z_j))/2$，到平面外两列的平方为 $(1+\operatorname{Re}z_i)/6$。带标号表确定所有 $c_i^2$ 及 $c_id_i$ 的相对符号，故直线配置只差共同正交变换。由前一命题中的秩论证，非零内积连成的图是连通的，七列换号模去整体换号给出 $2^6$ 个 Gram 矩阵，每个都有绝对值为 $\sqrt{2/3}$ 的条目。[四类的显式实现与原像](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7434456611)
+
+两平面方向间的夹角给出 $y=\cos^2\theta$，其双角为范数一元之商，故 $y(1-y)\in D\mathbf Q^2$。非恒定平方读数为 $y$ 或 $y/3$，常数为 $0,1/9,2/3$。对四个谱比例 $r$ 与六个原内积 $g$，以 $y=rg^2,3rg^2$ 逐项代入，所有落在 $[0,1]$ 内的值都不能使 $y(1-y)/D$ 成为有理平方，且 $rg^2$ 不等于上述常数。再应用前两种正交构型的限制，便得零边图的三个界。[二十四组精确平方检验](https://github.com/the-omega-institute/trureturing-books/issues/7798#issuecomment-7434438136)
+:::
+
 现在允许任意紧标架。在六个原值中任选五个，逐个地方都能补全，而实表中无理概率的最小个数也可精确算出。
 
 ::: {.proposition #prop-klein64-partial-address-hasse title="五个地址读数的局部整体反例" status="written-proof" proof="pf-klein64-partial-address-hasse" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7381, comment 7430429070" request="https://github.com/the-omega-institute/trureturing-requests/issues/1533"}
