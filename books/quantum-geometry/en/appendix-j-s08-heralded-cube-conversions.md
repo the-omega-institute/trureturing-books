@@ -36,6 +36,26 @@ Here $g=(16/81,1/81)$. The vertices of $D$ are $(0,1),(\pm2/3,-1/3)$. Before sca
 
 For attainability choose $e=(32/243,-1/243)\in E$ and $d=(112/243,19/243)\in D$. The latter lies on $2d_1+d_2=1$. Direct substitution gives $g=d/5+4e/5$. The two certificates therefore determine the optimal probability exactly.
 
+## Do the two addresses belong to the same tetrahedron?
+
+Write a Klein64 address as an ordered pair of cube vertices $(v,w)$. Send $n$ identical pure qubits at $v$ and $m$ at $w$, all subject to the same arbitrary unknown rotation, with no additional reference system. The product of the two tetrahedral signs is $(-1)^d$, where $d$ is the Hamming distance between the coordinate signs of $v$ and $w$. The two tetrahedra agree at even $d$.
+
+::: {.theorem #thm-klein64-relative-parity title="Reading relative tetrahedral parity without a reference" status="written-proof" proof="pf-klein64-relative-parity" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Relative tetrahedral parity" request="https://github.com/the-omega-institute/trureturing-requests/issues/1545"}
+For every finite $n,m\ge1$, any error-free parity measurement is inconclusive on all 64 addresses. If a decision is compulsory, the optimal worst-case accuracy exceeds $1/2$ exactly when both registers have at least three copies. At $n=m=3$ it is $94/185$. It tends to one as $\min(n,m)$ tends to infinity.
+:::
+
+::: {.proof #pf-klein64-relative-parity}
+The squared spinor overlap is $c=1-d/3$. Average the measurement over the common rotation. The guarantee at the worst input survives averaging. Spins $n/2$ and $m/2$ couple without multiplicity, so an averaged measurement reads total spin $J=(n+m)/2-k$ and then randomizes its answer, with $0\le k\le\min(n,m)$. Whenever $v,w$ are distinct rays, every sector has positive probability. Indeed the equivariant map to this sector contracts $k$ pairs by the alternating determinant and symmetrizes the remaining spinors. It gives $[v,w]^k\operatorname{Sym}(v^{\otimes(n-k)}\otimes w^{\otimes(m-k)})$, which is nonzero. Distances one and two cover opposite parities and both meet every sector. Thus both conclusive effects of an averaged error-free measurement vanish on the signal space. Positivity gives the same conclusion before averaging, since averaging preserves the trace there. [Relative spin measurements](https://doi.org/10.1103/PhysRevA.70.032321)
+
+For a forced decision assign sector $k$ a mean answer $b_k\in[-1,1]$, with $+1$ for even distance. Put the larger register along the quantization axis. In the smaller register of size $s=\min(n,m)$, the number $\ell$ of down spins has probability $\binom{s}{\ell}c^{s-\ell}(1-c)^\ell$. Different $\ell$ have different total magnetic numbers, so they add incoherently in each sector probability. The mean answer is a polynomial in $c$ of degree at most $s$. To beat $1/2$ at each distance it must alternate strictly in sign at $1,2/3,1/3,0$, requiring at least three distinct real roots. Fair guessing attains $1/2$ when $s\le2$.
+
+For three copies in each register the sector probabilities have rows indexed by $d=0,1,2,3$ and columns by $k=0,1,2,3$. The binomial weights above times the squared Clebsch–Gordan coefficients give
+$$
+A=\begin{pmatrix}1&0&0&0\\61/108&37/108&1/12&1/108\\34/135&11/27&4/15&2/27\\1/20&1/4&9/20&1/4\end{pmatrix},\qquad B=\operatorname{diag}(1,-1,1,-1)A.
+$$
+The choice $b=(3/185,-1/5,349/555,-1)^T$ gives $Bb=(3/185)\mathbf1$. For the probability vector $\lambda=(19,63,72,31)^T/185$, one has $\lambda^TB=(0,0,0,-3/185)$. Thus the worst signed bias is at most $3/185$ for any $b$, and the displayed decision attains it. This gives accuracy $(1+3/185)/2=94/185$. Extra copies may be discarded. For convergence, a swap test on a pair has antisymmetric probability $d/6$. The four possible means are $1/6$ apart. Using the nearest mean after $s$ independent tests gives error at most $2\exp(-s/72)$ by Hoeffding's inequality. [Sector probabilities and rational bounds](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430713658)
+:::
+
 ## Reading eight classes from 64 addresses {#sec-klein64-eight-orbit-readout}
 
 Prepare two independent twelve-copy codewords from [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code). Each vertex has a tetrahedral sign and a label in a four-element set. If the two registers share the same unknown permutation of those labels, only the two signs and the equality of the labels can be reported invariantly. There are eight classes. A conclusive measurement must identify the entire class correctly on every input. It may instead return “inconclusive.”
