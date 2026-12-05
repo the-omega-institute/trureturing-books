@@ -531,6 +531,12 @@ e^{x_1\alpha+x_2\beta+x_3\gamma-x_4\lambda}\,dx_1\,dx_2\,dx_3 .
 $$
 The fourth rate has $r_k-e^{-\lambda/k}=o(1/k)$. Both rates belong to $[0,1]$, so for $j\le k$ the difference between their $j$th powers is at most $k|r_k-e^{-\lambda/k}|$. This controls the replacement throughout the lattice sum. The four counts summing to $k$ give a three-dimensional grid, and the coordinate volume $1/6$ accounts for the factor $6$. The new depth factor is $b$, and the four-way tie introduces $3!$ in place of $2!$ in the prefactor. The result allows equal exponents and any index with $r_k=1$. In particular, if $r_k=1$ and the three original exponents are zero, the limit is $b C_{\mathrm{tie}}/3$. [Critical limit with a fourth gap on the inverse-cutoff scale](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit)
 
+**How the two coefficients meet.** Keep the original three exponents fixed. Let $T_3(\eta)$ be the normalized triangle average for $(\alpha,\beta,\eta)$ and $T_4(\delta)$ the normalized tetrahedral average for $(\alpha,\beta,\gamma,\delta)$. Integrating in the third tetrahedral coordinate, from $0$ to $1-x_1-x_2$, gives
+$$
+\frac{\gamma-\delta}{3}\,T_4(\delta)=T_3(\gamma)-T_3(\delta).
+$$
+The factor $\gamma-\delta$ comes from differentiating the exponential along that interval. The two endpoints give the two triangle integrands. This form also holds at $\delta=\gamma$. With $\delta=-\lambda$, the term $T_3(-\lambda)$ tends to zero by dominated convergence since $x_1+x_2=1$ has area zero. The factor $\lambda/(\lambda+\gamma)$ tends to one, so $\lambda T_4(-\lambda)/3\to T_3(\gamma)$. Multiplying the finite-scale mass normalization $A_k^+/k^{d+3}$ by $k(1-r_k)$ gives the divergent-scale normalization $(1-r_k)A_k^+/k^{d+2}$. At each fixed $\lambda$ this gives the coefficient $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$, which tends to $bC_{\mathrm{tie}}T_3(\gamma)$. Here the cutoff limit is taken at each fixed $\lambda$ before sending $\lambda$ to infinity.
+
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad

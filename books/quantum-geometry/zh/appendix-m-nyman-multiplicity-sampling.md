@@ -529,6 +529,12 @@ e^{x_1\alpha+x_2\beta+x_3\gamma-x_4\lambda}\,dx_1\,dx_2\,dx_3 .
 $$
 第四条率满足 $r_k-e^{-\lambda/k}=o(1/k)$。两条率都在 $[0,1]$ 内，所以 $j\le k$ 时，它们的 $j$ 次幂之差的绝对值至多为 $k|r_k-e^{-\lambda/k}|$，可在整个格点和中统一控制替换误差。四个非负计数之和为 $k$，对应三维格点。坐标体积 $1/6$ 给出归一化因子 $6$。深度配对多贡献一个 $b$，而四重并列将系数分母中的 $2!$ 改为 $3!$。此结论允许指数重合，也允许任意下标处 $r_k=1$。特别地，若恒有 $r_k=1$ 且原三个指数均为零，极限为 $b C_{\mathrm{tie}}/3$。 [第四个间距处于逆截断阶尺度的临界极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit)
 
+**两个极限系数的衔接。** 保持原三个指数固定，记 $T_3(\eta)$ 为指数 $(\alpha,\beta,\eta)$ 的三角形概率平均，$T_4(\delta)$ 为指数 $(\alpha,\beta,\gamma,\delta)$ 的四面体概率平均。沿四面体的第三个坐标从 $0$ 积到 $1-x_1-x_2$，得到
+$$
+\frac{\gamma-\delta}{3}\,T_4(\delta)=T_3(\gamma)-T_3(\delta).
+$$
+沿该区间对指数函数求导产生因子 $\gamma-\delta$，两端分别给出两个三角形积分的被积函数。这个等式也适用于 $\delta=\gamma$。令 $\delta=-\lambda$，由于边界 $x_1+x_2=1$ 的面积为零，支配收敛给出 $T_3(-\lambda)\to0$。再用 $\lambda/(\lambda+\gamma)\to1$，得 $\lambda T_4(-\lambda)/3\to T_3(\gamma)$。把有限尺度的质量归一化 $A_k^+/k^{d+3}$ 乘以 $k(1-r_k)$，就得到发散尺度的归一化 $(1-r_k)A_k^+/k^{d+2}$。对每个固定的 $\lambda$，其系数为 $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$，随 $\lambda$ 趋于无穷而趋于 $bC_{\mathrm{tie}}T_3(\gamma)$。这里先对每个固定的 $\lambda$ 取截断阶极限，再令 $\lambda$ 趋于无穷。
+
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
 G_a(s)=(1+s)^{-2}(a+s)^{-m},\qquad
