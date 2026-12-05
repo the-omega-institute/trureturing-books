@@ -567,3 +567,279 @@ D_T\le\frac16\min(r,1-r)^{2m-2},
 $$
 
 every legal fine word occurs in the catalogue, and the exact lower bounds and matching constructions apply to its actual support. This holds for each fixed $m$ at sufficiently large $T$, and also for $m=m_T$ satisfying the same inequality, including equality. Without the support condition, the upper constructions still work pointwise for every actual sample, while lower bounds must be recomputed on the paths that occur. The central sign identity itself has no arithmetic error; the arithmetic input that transfers these worst-case lower bounds to finite height is precisely this interval-support criterion.
+
+## Per-word budgets, arbitrary holds and adaptive calibration {#ou-one-zero-axis-per-word-budgets}
+
+`ARGUED` Every known coarse word has the same fixed budget once noise is allowed: if a nonempty record has $k$ constant runs and $q=2e+f+1\ge2$, then
+
+$$
+\boxed{R(C;e,f)=\left\lceil\frac{(k+1)q}{2}\right\rceil.}
+$$
+
+Here $q\ge2$ means that at least one flip or erasure is allowed; the actual number of errors may still be zero. Keep the model, notation and fixed coherent cut gauge of the [preceding section](#ou-one-zero-axis-interval-signs): $0<r<1$, a known unsigned coarse word, support containing all its legal native paths, and one coherent sign read per nonempty contiguous coarse interval, with repetitions charged separately, at most $e$ flips and $f$ marked erasures. The queries defining $R$ are still fixed before any answers. Write $c_1,\ldots,c_k$ for the compressed run labels and $L_1,\ldots,L_k$ for their positive integer lengths, with neighboring labels distinct. Without noise, $R(C;0,0)\ge\lceil(k+1)/2\rceil$ always holds, but the per-word answer depends on the boundary constraints. Alternating two-axis labels, even with arbitrary holds, satisfy the exact formulas
+
+$$
+\begin{aligned}
+R_{\rm alt}(C;e,f)&=\left\lceil\frac{(k+1)(2e+f+1)}2\right\rceil,\\
+R_{\rm adapt,alt}(C;0,f)&=\left\lceil\log_2(k+1)\right\rceil+f.
+\end{aligned}
+$$
+
+The second line allows deterministic queries to depend on earlier answers and covers no flips and at most $f$ marked erasures. This strengthens the worst-case fixed budget in [Books #7608](https://github.com/the-omega-institute/trureturing-books/pull/7608) to a per-word noisy budget, and extends its alternating two-axis result without holds to arbitrary positive integer run lengths. The proofs below are written arguments given here; their evidence level remains `ARGUED`.
+
+### Legal pairwise differences are exactly the order-convex sets
+
+Each neighboring-run edge has one forbidden bit pair. Choose known bit complements from left to right: after fixing the first complement, the next can always be chosen so that the forbidden pair is $(1,0)$ or $(0,1)$. Denote the transformed bits by $y_i$. Forbidding $(1,0)$ imposes $y_i\le y_{i+1}$, directed as $i\to i+1$; forbidding $(0,1)$ imposes $y_{i+1}\le y_i$, directed as $i+1\to i$. The path has no directed cycle, and its transitive closure defines a partial order on the run positions. The zero sets of legal strings are exactly its order ideals, that is, downward-closed sets.
+
+A set $K$ is order-convex if $x,z\in K$ and $x\le u\le z$ imply $u\in K$. The symmetric difference of two order ideals $I,J$ is order-convex. Comparable endpoints cannot lie on opposite sides $I\setminus J$ and $J\setminus I$: downward closure of the ideal containing the upper endpoint would put the lower endpoint in that ideal too. Thus both endpoints lie on the same side, say $I\setminus J$. Each point between them belongs to $I$ by the upper endpoint, and cannot belong to $J$, since that would put the lower endpoint in $J$. All intermediate points remain in the same difference.
+
+Conversely, for an order-convex $K$, put $I=\mathord\downarrow K$ and $J=I\setminus K$. The set $I$ is an order ideal, and so is $J$: if $z\in J$ and $x\le z$, then $x\in I$; if also $x\in K$, membership $z\in\mathord\downarrow K$ supplies $w\in K$ with $x\le z\le w$. Convexity would force $z\in K$, a contradiction. Hence $x\in J$, and $I\mathbin\triangle J=K$. Known bit complements leave pairwise differences unchanged, giving
+
+$$
+S_C+S_C=\{\mathbf1_K:K\text{ is order-convex in the directed-path order}\}.
+$$
+
+Every interval of run indices is order-convex: the unique directed path between two comparable positions passes through all successive indices between them.
+
+### Singleton-cut lower bounds for each word and the noiseless boundary
+
+Denote the preceding prefix-parity tree by $\mathcal T$, retaining its $k$ edges with run labels $1,\ldots,k$. At each vertex the incident edge labels form a nonempty interval of indices. Indeed, each new vertex first attaches along one run edge. If that run has even length, the vertex remains a leaf. If its length is odd, the vertex becomes active for the next run; successive even-length runs attach leaves there, until an odd-length run departs from it, after which it never returns. The root likewise remains active from the first edge until the first odd-length run departs. Thus incident labels are consecutive at every vertex.
+
+The singleton potential difference at a nonroot vertex has tree-edge derivative equal to the indicator of its incident labels. For the root singleton cut, take its complementary side to keep root potential zero; the tree-edge derivative is the same. Convexity of these intervals supplies a pair of legal paths for every such cut. Every vertex of a successful query multigraph $G$ must therefore have degree at least $q$, counting repeated edges with multiplicity. By the preceding distance criterion,
+
+$$
+2|E(G)|=\sum_{v\in V(\mathcal T)}\deg_G(v)\ge(k+1)q.
+$$
+
+This holds also at $q=1$. For $q\ge2$, $\lceil(k+1)q/2\rceil\ge k$, and the preceding universal construction for all nontrivial cuts attains this lower bound. This proves the opening per-word theorem.
+
+Without noise, the full $k$ reads are necessary and sufficient exactly when the compressed labels have no return, meaning $c_{i-1}\ne c_{i+1}$ at every interior position. To check the direction explicitly, if the two edges forbid opposite values at their shared center, their directions are $i-1\to i\to i+1$ or the reverse: an arrow forbidding $(1,0)$ forbids $1$ at its tail and $0$ at its head. If the forbidden center values coincide, both arrows point into the center or both point out. In the native inverse table, $c_{i-1}=c_{i+1}$ makes the two forbidden center orientations opposite; three distinct labels make them equal. Complementing the center bit preserves this distinction.
+
+Thus no return is equivalent to no directed chain of length two. In that case the order has no strict chain of three distinct elements, every subset is order-convex, and legal differences fill the whole space. A successful query graph must be connected, requiring at least $k$ edges, attained by a spanning tree. If a chain $a\to b\to c$ exists, take $D=\mathbf1_{\{a,c\}}$, which is not order-convex. The unique potential with root zero and tree-edge derivative $D$ is nonconstant, splitting the vertices into nonempty zero and one sides. Choose a query spanning tree on each side, using $k-1$ edges in total. Its kernel consists of zero and $D$, and $D$ is not a legal difference, so all legal paths are distinguished. This proves both directions of the boundary; $k=1,2$ have no interior return and still require $k$ reads.
+
+An exact finite partition formula also describes the noiseless minimum for every word. For $U\subseteq V(\mathcal T)$, let $\partial_{\mathcal T}U$ be the set of run-edge labels crossing this cut. Then
+
+$$
+R(C;0,0)=k+1-\max_{\mathcal P}|\mathcal P|,
+$$
+
+where $\mathcal P$ ranges over vertex partitions such that every nonempty proper union $U$ of blocks has nonconvex $\partial_{\mathcal T}U$. The condition is vacuous for a single block. To prove the formula, the kernel of a query graph consists exactly of potentials constant on each connected component, so its component partition must satisfy this condition; each component needs at least its vertex count minus one edges. Conversely, a spanning tree within every block of an admissible partition attains that count. Every pair of distinct prefix types is realizable by a read interval, so all these edges are available.
+
+### A fixed construction for alternating axes with arbitrary holds
+
+For alternating two-axis labels, known complements make the legal strings $0^t1^{k-t}$, $0\le t\le k$, and their nonzero differences are exactly the indicators of single contiguous run intervals $[a,b]$. Holds change the shape of the prefix tree, but leave this legal difference set unchanged.
+
+Label the root $0$, and for run $j$ label its newly attached vertex $j$. These are vertex labels and do not redefine the starting prefix type $v_j$ in the preceding section. Put
+
+$$
+p_j=\sum_{i<j}L_i\pmod2,\qquad 1\le j\le k+1.
+$$
+
+For the legal difference $\mathbf1_{[a,b]}$, the potential at new vertex $j$ is
+
+$$
+\phi_0=0,\qquad
+\phi_j=
+\begin{cases}
+0,&j<a,\\
+1+p_j+p_a,&a\le j\le b,\\
+p_{b+1}+p_a,&j>b.
+\end{cases}
+$$
+
+This follows term by term because the new vertex's prefix type is the active prefix plus $\mathbf e_j$, and every earlier run contributes its length parity. Order all $N=k+1$ vertices cyclically: root first, then, in increasing $j$, the vertices with $p_j=0$, then, in decreasing $j$, those with $p_j=1$. Every potential-one set above is a nonempty contiguous arc avoiding the root. If $p_{b+1}+p_a=0$, it is just the slice in the parity group $p_j=p_a$ restricted to $[a,b]$. If that value is $1$, all vertices $j>b$ form an arc across the join of the two parity groups, extended along the corresponding group by the slice of $[a,b]$ with $p_j=p_a$. The nonzero tree-edge derivative ensures that the arc is nonempty.
+
+Put $\ell=\lfloor N/2\rfloor$ and choose query edges between positions in this cyclic order as
+
+$$
+(i,i+\ell),\qquad 0\le i<\lceil N/2\rceil.
+$$
+
+These positions lie in $0,\ldots,N-1$, the edges cover every vertex, and each has circular distance $\ell$. The smaller side of any nontrivial contiguous arc cut has at most $\ell$ consecutive vertices and therefore cannot contain both endpoints of a chosen edge. Any vertex on that side has an incident edge, so at least one edge crosses the cut. Thus $\lceil N/2\rceil$ reads detect every nonzero legal difference, attaining the degree lower bound at $q=1$. For $q\ge2$, use the universal construction already proved, completing the fixed-budget formula for arbitrary holds.
+
+### The exact adaptive comparison budget without flips
+
+An alternating word has exactly $k+1$ legal threshold strings. Every deterministic noiseless adaptive binary decision tree has worst-case depth at least $\lceil\log_2(k+1)\rceil$. A singleton coarse-increment interval within run $j$, followed by the known bit complement, returns $y_j=\mathbf1_{\{t<j\}}$. Balanced binary search for the threshold $t$ therefore attains this depth, independently of the hold lengths.
+
+With marked erasures, repeat an erased comparison unchanged. Each erasure costs at most one additional read, giving the upper bound with $f$ added. For the lower bound, an adversary erases the first $f$ answers; stopping before then cannot distinguish all thresholds. The remaining binary decision tree must still distinguish $k+1$ thresholds, requiring at least another $\lceil\log_2(k+1)\rceil$ reads. Thus the addition is exact. Fixed queries, threshold support and permission to adapt jointly determine the distinction between the two budgets; no adaptive formula with flips is asserted here.
+
+### Transfer to finite height using a small set of witness cylinders
+
+The per-word noisy lower bound used just the $k+1$ singleton vertex cuts. For any coarse word, choose a pair of legal fine paths realizing the tree-edge derivative of each cut, using at most two phase cylinders per cut. Let $\lambda>0$ be the smallest Haar length of these selected half-open cylinder intervals. The preceding empty-arc lemma gives directly
+
+$$
+D_T\le\lambda
+\quad\Longrightarrow\quad
+R_T(C;e,f)=\left\lceil\frac{(k+1)q}{2}\right\rceil
+\quad(q\ge2),
+$$
+
+where $R_T$ requires recovery only on paths in the actual finite catalogue conditional on this same coarse word. Each selected witness occurs, preserving the lower bound, and the universal construction supplies the upper bound. Coverage of all remaining legal paths is unnecessary.
+
+For a three-axis cycle of $k\ge3$ runs without holds, with $0<r\le1/2$, there is an explicit choice
+
+$$
+\lambda=\frac16r^2(1-r)^{2k-4}.
+$$
+
+Take the preceding independent-set gauge, whose forbidden pair is $11$. In this gauge $00$ is exactly two third-axis choices; the inverse table gives the complete legal two-decision table
+
+$$
+\begin{array}{c|ccc}
+\text{neighboring gauge bits}&00&01&10\\ \hline
+\text{fine decisions}&TT&RT&TR
+\end{array}
+$$
+
+Here $R$ is a return and $T$ a third-axis choice. The empty independent set gives the all-zero string. For a singleton tree-edge derivative, pair the empty set with that singleton. For two adjacent tree edges, pair the two singleton independent sets. Without holds the prefix tree is a path, so these are exactly the two types of witness needed. Every selected history has at most two returns; all other edges give $TT$. Its cylinder length therefore satisfies
+
+$$
+\frac16r^a(1-r)^{2k-2-a}
+\ge\frac16r^2(1-r)^{2k-4},
+\qquad 0\le a\le2.
+$$
+
+The inequality follows from $r/(1-r)\le1$. For $k\ge3$, a selected interior-singleton history has exactly two returns, so the minimum length is indeed $\lambda$.
+
+For fixed $k,r$, sufficiently large $T$ meets this support condition. In the rare-return limit $r=r_T\to0$, $k=k_T\ge3$ and $k_Tr_T=O(1)$, the factor $(1-r_T)^{2k_T-4}$ is bounded below by a positive constant. The original $D_T=O(1/\log T)$ therefore makes
+
+$$
+r_T^2\log T\longrightarrow\infty
+$$
+
+a sufficient condition. This transfers the sharp budget for $q\ge2$: these witnesses do not imply occurrence of every catalogue path, and do not automatically transfer arbitrary-word noiseless minima or the alternating adaptive lower bound. Those require the corresponding legal-difference or threshold witnesses in the support. The empty word has no unknown orientations and costs zero in both models; the degenerate supports at $r=0,1$ remain subject to the preceding separate treatment.
+
+These budgets sharpen the condition for observation equivalence. In the fixed coherent gauge, interval-sign records attaining distance $q$ recover the fine-axis word within the specified noise budget. For a single target ordered product, the preceding target-parity criterion on the actual observation fiber still applies. Arithmetic enters only through the original frozen RH, Landau estimate and $D_T$ for support transfer; it changes neither the central sign identity nor the observation model.
+
+## The extra cost of prescribed minimum-arc Hopf midpoints {#ou-one-zero-axis-midpoint-budgets}
+
+`MODEL / ARGUED` Restricting coherent interval-sign queries to [one Hopf midpoint on a prescribed minimizing arc](#ou-one-zero-axis-order-bit) has an exact extra cost. Keep $0<r<1$, support containing every legal native path, the known coarse word and the fixed coherent cut gauge, with a calibrated body-diagonal initial direction under one fixed unit Hopf pole. Let $R_{\rm mid}(C;e,f)$ be the minimum number of fixed physical midpoint reads recovering all orientations. Repetitions count separately; the classified signs admit at most $e$ flips and $f$ marked erasures, and $q=2e+f+1$. For $k\ge1$, $N=k+1$ and $q\ge2$,
+
+$$
+\boxed{R_{\rm mid}(C;e,f)=
+\begin{cases}
+2q+1,&k=3,\ q\text{ odd, and }\mathcal E(C),\\
+\lceil Nq/2\rceil,&\text{otherwise},
+\end{cases}}
+$$
+
+where $\mathcal E(C)$ means exactly that $L_2$ is even and $c_1=c_3$, or $L_2$ is odd and $c_1\ne c_3$. Relative to the preceding unrestricted noisy budget, the extra cost is one read in this exception and zero otherwise. A strict increase also occurs without noise: for $(c_1,c_2,c_3)=(a,b,a)$ with all three run lengths even, the cost rises from $2$ to $3$. Recovering just one ordered target product can have a larger cost: the word $C=(i,j,k)$ without holds satisfies, for every $q\ge1$,
+
+$$
+\boxed{T_{\rm mid}(C;e,f)=2q,\qquad T_{\rm interval}(C;e,f)=q.}
+$$
+
+Here $T$ also uses fixed queries and requires only the full signed product of this word. We prove the geometry, query restriction and sharp counts below.
+
+### From coherent lifts to queries between different colors
+
+Fix a pure unit Hopf pole $p$ and normalize the coherent lifts to unit quaternions, retaining $Q_v=P_{uv}Q_u$ and $P_{uv}=(-1)^{b_u+b_v}D_{uv}$. If $[D_{uv}]\ne0$ is nonidentity in $V_4=Q_8/\{\pm1\}\simeq\mathbb F_2^2$, the known ordered reference product $D_{uv}=d$ is an oriented pure unit coordinate quaternion. With $\sigma=(-1)^{b_u+b_v}$ and $n=H_p(Q_u)$, prescribe
+
+$$
+Q_\sigma(t)=(\cos t+\sigma d\sin t)Q_u,
+\quad 0\le t\le\pi/2,\qquad
+H_p(Q_\sigma(\pi/4))=d(n\cdot d)+\sigma\,d\times n.
+$$
+
+Since $d$ is pure, $\langle Q_u,dQ_u\rangle=0$. The two short unit-sphere arcs minimize between the actual lifts $Q_u$ and $\pm dQ_u$, respectively; both project to minimizing projective arcs of length $\pi/2$, with the endpoint lifts selecting the arc. This prescription is independent of any native interpolation between beats. The unknown overall endpoint sign cancels in $H_p(Q_u)$, and $\operatorname{Ad}(B_j)=\operatorname{Ad}(C_j)$, so unsigned rotations track $n$ after one initial calibration. A body diagonal remains a body diagonal, giving candidate midpoints at uniform distance $2\sqrt{2/3}$. For an observation $z$ with $\lVert z-h_\sigma\rVert\le\eta$, $\eta\ge0$, nearest-center classification guarantees strict correctness against every ambient Euclidean error exactly when $\eta<\sqrt{2/3}$. An error smaller than half the separation cannot cross the bisecting hyperplane; at equality the two closed error balls meet at their Euclidean center, and larger errors also preclude a guarantee. For a general direction the separation is $2\sqrt{1-(n\cdot d)^2}$ and the threshold is $\eta<\sqrt{1-(n\cdot d)^2}$, with noiseless blindness at $n=\pm d$. Here $h_\sigma=d(n\cdot d)+\sigma d\times n$.
+
+If $[D_{uv}]=0$, the projective endpoints coincide, their shortest projective arc is constant, and its midpoint carries no sign information. For opposite actual lifts this constant arc cannot lift to a path with the prescribed opposite endpoints. We therefore register midpoint queries only for nonidentity relative classes.
+
+Color a prefix-parity type $a\in\mathbb F_2^k$ by
+
+$$
+\chi(a)=\sum_{j=1}^k a_j[c_j]\in V_4.
+$$
+
+The color difference of two types is exactly their interval's projective product. Choose any actual cuts realizing the two types and order them in time to realize that edge. Thus the permitted query graph is precisely the complete multipartite graph between color classes, with parallel edges for repeated reads; equal-color edges yield no sign read. Retain the preceding creation labels, root $0$ and new vertex $j$ for run $j$, and put $\ell_j=L_j\bmod2$. Their colors are
+
+$$
+w_0=0,\qquad w_j=\sum_{t<j}\ell_t[c_t]+[c_j],\quad 1\le j\le k.
+$$
+
+We have $w_1\ne w_0$ and $w_{j+1}+w_j=(1+\ell_j)[c_j]+[c_{j+1}]\ne0$. If a third vertex exists, $w_2=\ell_1[c_1]+[c_2]\ne0$, so the first three colors are distinct. For even $N$, pair consecutive positions; for odd $N$, take the first three and then pair the rest. Each color occurs at most once in each pair and at most once in the initial triple. Consequently
+
+$$
+\max_\gamma |\{j:0\le j\le k,\ w_j=\gamma\}|\le\lfloor N/2\rfloor,
+\qquad N\ge3\ \Longrightarrow\ \text{at least three color classes}.
+$$
+
+### Noisy counts and a construction with three edges across every cut
+
+The preceding section proves that the tree-edge derivative of every singleton cut is a legal native difference. Every vertex still needs degree at least $q$, giving $|E|\ge\lceil Nq/2\rceil$. Conversely, at least $q$ edges across every nontrivial cut suffice, since the answer distance of a legal difference equals its cut size. For $N=2$, repeat the edge between its two colors $q$ times. Suppose now $N\ge3$. The permitted simple graph has minimum degree $N-\max_\gamma|\{j:w_j=\gamma\}|\ge\lceil N/2\rceil$, meeting every hypothesis of [Dirac's Hamilton cycle theorem](https://doi.org/10.1112/plms/s3-2.1.69): at least three vertices and minimum degree at least $N/2$. Choose a permitted Hamilton cycle. For even $q$, take $q/2$ copies.
+
+For odd $q\ge3$, we need a 3-edge-connected base. Except for $N=4$ with class sizes $(2,1,1)$, we construct one with $\lceil3N/2\rceil$ permitted edges, all degrees $3$ for even $N$, and one degree $4$ with all others $3$ for odd $N$. Adding $(q-3)/2$ Hamilton cycle copies then gives $\lceil Nq/2\rceil$ edges and at least $q$ across every cut.
+
+First let $N=2m$ be even. The nonexceptional $N=4$ case is $K_4$ on four colors. If the largest class has size $m$ and $m\ge3$, alternate it with its complement around cycle positions $0,\ldots,2m-1$. Add the matching $(i,i+\delta)$ for every even position $i$, modulo $2m$, where $\delta=m$ for odd $m$ and $m-1$ for even $m$. Since $\delta$ is odd, these edges join different colors and are distinct from cycle edges. A cut with at least four cycle crossings already suffices. A cut with just two has a side of at most $m$ consecutive vertices. Matching edges have circular distance at least $m-1$, so at most one can be internal to that side; this can happen only for even $m\ge4$, with a side of exactly $m$ vertices and that edge joining its extremes. Some matching edge therefore leaves the side, including for a singleton side. Every cut has at least three edges, as required for this cubic base.
+
+For strict balance, with largest class at most $m-1$, remove one vertex from each of the two largest classes. For $N\ge6$ both classes have size at least two: otherwise at most four classes give a total at most $(m-1)+3<2m$. The remaining $N-2$ vertices retain at least three colors and maximum class size at most $(N-2)/2$, so induction applies. The only profile that reduces to the four-vertex exception is $(2,2,2)$. For that profile use a triangular prism, each triangle containing all three colors and its matching shifted by a nontrivial cyclic permutation. If both triangles are split by a cut, each contributes two crossings; if just one is split, it contributes two and at least one matching edge crosses; separating the whole triangles gives three matching crossings. The prism is therefore 3-edge-connected.
+
+In every other induction case, put $n=N-2$ and use the smaller cubic base. Each insertion color has at most $n/2-1$ old vertices and touches at most $3(n/2-1)$ edges, out of $3n/2$ edges. At least three edges avoid that color. Choose distinct such edges for the two new vertices, subdivide each by its corresponding vertex, and join the new vertices. All new edges join different colors, and all degrees are $3$. A cut with old vertices on both sides retains the old crossings because each old edge is replaced by a path. If all old vertices lie together, a side containing one new vertex has three crossings, and a side containing both has four. This completes the even induction.
+
+For odd sizes, start at $N=3$ with triangle multiplicities $2,2,1$. At $N=5$ a singleton color exists. Use its vertex as a center, arrange the other four on a properly colored four-cycle by placing duplicate colors opposite, and add all four spokes. A split rim gives at least two rim crossings and one spoke; a non-split rim leaves only the center cut. Thus this wheel is 3-edge-connected. For odd $N\ge7$, remove a vertex $x$ from a largest class, whose size is at least two. The remaining even host retains at least three colors and maximum class size at most $(N-1)/2$, so it has the cubic base above. The remaining size of $x$'s color is strictly less than $(N-1)/2$; its incident edges account for less than all $3(N-1)/2$ edges. Choose an edge $uv$ avoiding it, replace $uv$ by $ux,xv$, and add a second $ux$ edge. Now $x$ has degree $3$, $u$ has degree $4$, and all other degrees remain $3$. Cuts splitting old vertices retain at least three crossings, and the cut isolating $x$ has three. This proves the odd construction and its edge count.
+
+### Why the four-vertex exception costs one more read
+
+The color formula shows that for $k=3$ the first three colors are distinct and a repeated color occurs exactly under $\mathcal E(C)$, yielding class sizes $(2,1,1)$. Indeed, if $c_1=c_3$, then $w_3+w_1=\ell_1[c_1]+\ell_2[c_2]$: even middle length makes $w_3$ equal to $w_0$ or $w_1$, and odd middle length gives the fourth color. For three distinct labels, $[c_3]=[c_1]+[c_2]$ reverses this parity condition. The criterion is independent of $L_1,L_3$.
+
+Label the repeated class $A,D$ and the other vertices $B,C$. With only $2q$ edges the degree lower bound forces a $q$-regular graph. The total degree $2q$ at $A,D$ then accounts for every edge, leaving a weighted $K_{2,2}$. Its multiplicities must be $AB=DC=a$ and $AC=DB=q-a$. The two mixed pair cuts have sizes $2a$ and $2(q-a)$; at least one is less than $q$ for odd $q$.
+
+Both cuts are legal differences. If the three run labels are distinct, the preceding section shows that every run subset is convex. If $c_1=c_3$, the only nonconvex derivative is $(1,0,1)$. Choose the linear functional $\lambda:V_4\to\mathbb F_2$ with $\lambda([c_1])=1$ and $\lambda([c_2])=0$. The prefix potential $\lambda\circ\chi$ has tree-edge derivative $(1,0,1)$, so this unique illegal cut keeps the same-colored $A,D$ together. Both mixed cuts separate them and are therefore legal. This proves the extra-read lower bound, also for $q=1$.
+
+For every odd $q=2t+1\ge1$, an explicit upper construction is
+
+$$
+AB=DC=t+1,\qquad AC=DB=t,\qquad BC=1.
+$$
+
+It uses $2q+1$ permitted edges, has degrees $q,q,q+1,q+1$ in the order $A,D,B,C$, and its three pair cut sizes are $2q,q,q+2$. Every nontrivial cut has at least $q$ edges. This also covers all four-vertex boundaries.
+
+### Noiseless partitions, a separating example and exact alternating counts
+
+Without noise, the preceding exact partition formula becomes
+
+$$
+R_{\rm mid}(C;0,0)=N-\max_{\mathcal P}|\mathcal P|,
+$$
+
+where every nonempty proper union $U$ of blocks must still have nonconvex $\partial_{\mathcal T}U$, and each block must additionally be a singleton or contain at least two colors. The latter condition is exactly connectivity of its permitted induced multipartite graph, so each block can be spanned by permitted edges. Conversely, the components of any successful query graph satisfy both conditions and need at least $N-|\mathcal P|$ edges. This proves the formula in both directions. For $c=(a,b,a)$ with all $L_j$ even the colors are $(0,a,b,a)$. Two reads and the singleton degree bound would force a matching, leaving a mixed pair cut with no crossing. That cut is legal by the preceding argument, so recovery fails. Three permitted edges forming a spanning tree suffice. The preceding unrestricted alternating formula gives two reads, establishing a strict separation.
+
+In fact, for alternating two-axis labels with arbitrary holds the noiseless fixed budget is
+
+$$
+\boxed{R_{\rm mid,alt}(C;0,0)=
+\begin{cases}
+3,&k=3,\ L_2\text{ even},\\
+\lceil(k+1)/2\rceil,&\text{all other nonempty cases}.
+\end{cases}}
+$$
+
+To prove this, retain the preceding cumulative parities $p_j=\sum_{i<j}L_i\bmod2$ and circular order: root, new vertices with $p_j=0$ in increasing $j$, then those with $p_j=1$ in decreasing $j$. Each contiguous run difference gives a nonempty arc avoiding the root. Tree-edge derivatives distinguish these $k(k+1)/2$ differences, and there are exactly $k(k+1)/2$ such arcs. Thus the nonzero legal cuts are exactly the arc cuts.
+
+In this coloring argument, write $a,b$ for the two axes' classes in $V_4$. The order has two circular blocks with disjoint palettes $\{a,b\}$ and $\{0,a+b\}$, each alternating internally. Here is a direct check. Between successive occurrences of the same cumulative parity, either one even-length run keeps that parity, changing the color by $a+b$, or an excursion to the other parity has exactly its two boundary runs odd and every intervening run even. Including the endpoint colors again makes the difference $a+b$. The first $p=0$ vertex has color $a$ and the first $p=1$ vertex has color $a+b$; the root has color $0$ and adjoins this end of the reversed group. If there are no $p=1$ vertices, that block consists just of the root. This proves internal alternation and the disjoint palettes.
+
+First let $N=2s$, placing the larger palette block at positions $0,\ldots,M-1$, with $s\le M<2s$. The diameters $(i,i+s)$, $0\le i<s$, form a pairwise crossing matching. If $s$ is odd or $M=s$, all its edges join different colors. Otherwise $s$ is even and the bad diameters have exactly the indices $0,\ldots,M-s-1$. Cover these indices by disjoint consecutive pairs, including the first good index in the last pair if their number is odd, and swap the far endpoints within each pair. These indices exist since $M<2s$. After swapping, distances within one palette block are odd, and cross-palette edges are always permitted. The chord crossing graph is $K_s$ minus a matching, hence connected for $s\ge3$. An arc cut missed by all matching edges would split the matching into two nonempty sets of chords with no crossings between them, contradicting connectivity. Thus $s$ reads suffice. For $N=4$, palette sizes $2,2$ permit the diameter matching; sizes $3,1$ make its unique crossing perfect matching unavailable, while each other matching misses an arc cut. This $3,1$ split occurs exactly when $L_2$ is even, and the four-vertex construction above gives three reads. For $N=2$, one edge suffices directly.
+
+For odd $N\ge7$, delete an endpoint of a largest palette block, apply the even matching to the remaining circle, and reconnect the deleted vertex to an old vertex of a different color. Every arc cut restricts to a nontrivial arc cut of the old circle or has a side consisting just of the new vertex. The old matching detects the former and the new edge detects the latter, using $\lceil N/2\rceil$ reads. For $N=3$, use a two-edge spanning tree. For $N=5$ with palette sizes $3,2$, the same deletion reduces to the balanced four-vertex case. For sizes $4,1$, place the alternating four-vertex block at $0,1,2,3$ and use $(0,3),(1,2),(2,4)$. All are permitted; their components are $\{0,3\}$ and $\{1,2,4\}$, neither an arc, so no arc cut is missed. This covers every odd boundary and attains the singleton degree bound outside the exception.
+
+For adaptive queries with marked erasures only, each preceding one-increment comparison still has nonidentity relative class and is available as a midpoint read. The same threshold binary search and the adversary erasing the first $f$ answers give $R_{\rm mid,adapt,alt}(C;0,f)=\lceil\log_2(k+1)\rceil+f$.
+
+### The exact factor of two for a TFT ordered target
+
+For $C=(i,j,k)$ without holds, $kji=1$, so the full signed literal product is exactly $(-1)^{h_1+h_2+h_3}$. Its first and last prefix types have the same color, making the direct full-interval shortest projective arc constant. The three distinct run labels give the full legal difference set $\mathbb F_2^3$. Each singleton cut at those two endpoints is legal and changes the target, so the target-distance condition forces degree at least $q$ at each endpoint. No permitted edge joins them, and their incident-edge sets are disjoint. At least $2q$ physical reads are necessary. For attainment, choose any prefix type of another color as an intermediate vertex and repeat each of the two permitted edges $q$ times. Their parities sum to the target row; each group has at most $e$ flips and $f$ erasures, so $q=2e+f+1$ decodes both groups. The unrestricted interval oracle instead repeats the target itself $q$ times. Two different target values require distance at least $q$, proving that its budget is exactly $q$.
+
+The same statement holds for the ordered product of one signed token from each run of a three-distinct-run word when $L_2$ is odd. Write $\alpha_j$ for the type of creation vertex $j$. Then $\alpha_0=0$, $\alpha_1=\mathbf e_1$ and $\alpha_3=\ell_1\mathbf e_1+\mathbf e_2+\mathbf e_3$. The repeated-color vertices are $0,3$ if $\ell_1=1$ and $1,3$ if $\ell_1=0$; their type difference is $(1,1,1)$ in both cases. Both endpoint singleton cuts change this target, so the $2q$ lower bound and the intermediate-vertex construction apply unchanged. The corresponding direct interval's known scalar reference sign can differ from the target's known scalar reference sign. Multiplying the decoded result by their ratio corrects this explicitly without changing the read count.
+
+This is the same $\mathbb Z_2$ sign action as in the preceding TFT discussion, with queries restricted to nonidentity relative classes in the $Q_8$ model. All six permutations of three coordinate tokens supply the same occurrence row in TFT's signed observation; here each corresponding pure-central endpoint arc is constant under the minimum-arc observation. The target result uses the actual legal differences and prescribed midpoint observation, without a converse about generic Lie-group fibers.
+
+### Support conditions for transfer through frozen RH
+
+Every upper bound works pointwise. At finite height a lower bound additionally requires its witnesses to occur; neither geometry nor the permitted edges acquire an arithmetic correction. For the nonexceptional noisy formula, retain one legal path pair for each singleton cut, as above. In the odd-$q$ four-vertex exception, add a pair for each of the two mixed pair cuts, at most four more histories. These witnesses also suffice for the noiseless separating example. The target's $2q$ lower bound needs just the two endpoint singleton witness pairs. If $\lambda>0$ is the smallest length of the selected phase cylinders, the frozen classical RH, Landau estimate and empty-arc argument give the sufficient condition $D_T\le\lambda$, including equality, for the corresponding lower bounds. Singleton witnesses alone do not transfer general noiseless partition minima or adaptive threshold lower bounds.
+
+To transfer all the results here at once, use the [preceding full-support condition](#ou-one-zero-axis-interval-signs): with total coarse length $m=\sum_jL_j$,
+
+$$
+D_T\le\frac16\min(r,1-r)^{2m-2}
+$$
+
+ensures that every legal fine history occurs, supporting the partition, alternating and threshold formulas together. Frozen RH supplies the arithmetic input to the existing Landau and discrepancy estimates; support coverage is the additional condition for their finite-height application. The empty word still costs zero. At $r=0,1$, the degenerate supports must be evaluated on their actual legal fibers rather than assigned these full-support lower bounds.

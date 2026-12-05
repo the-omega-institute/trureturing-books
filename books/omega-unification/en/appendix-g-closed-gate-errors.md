@@ -712,6 +712,39 @@ $$
 $$
 Now $T=G^2/2$, $G'=-(G-2)\lambda$ and $\Delta=G(G-2)/2$. Substitution followed by multiplication by $-2/3$ from the same fan moment gives the stated coefficient. The diagonal entries of the scaled implicit-function Jacobian are $1/2$, $g_0$ and this coefficient, with $g_0=\pm2$ chosen as before. The logarithmic overlap clock difference has the same leading term $-2|dN_p(e_1)|^2L^2m$ for triple minus pair. In this frame $|dN_p(e_1)|^2=2a_1^2+T(1-a_1^2)$ from the principal curvatures.
 
+#### Curvature readings from matched paths
+
+The off-waist phase coefficient depends on the departure direction. Six matched-path comparisons recover that dependence and determine the local angular curvature.
+
+<a id="mirror-arc-qomega-octarcon-six-curvature-directions"></a>
+
+**Can equal-endpoint, equal-length paths with equal signed transport reveal local curvature?** `MODEL` In the [equal-transport construction](#ou-actual-geodesic-one-two-offwaist-equivalence), choose a regular point off the waist and mount a [short pair with one and two right joins and equal transport](https://github.com/the-omega-institute/trureturing-books/pull/7607) whose two routes share limiting unit departure direction $v$ as $L\to0$. Write $L$ for the total physical length and $m$ for the shortest leg's fraction of the three-leg route, and take $\beta_v=\lim m/L^2>0$. Express $L$, the radius $f$ and the curvatures numerically in the book's common fixed length units. The totals $C_2,C_3$ sum $-\log(N_{\rm start}\cdot N_{\rm end})$ over the two- and three-leg routes, resetting the reference normal at each join. The [spectral comparison](#ou-actual-geodesic-one-two-rh-phase) shares one signed ordinate draw through both complete routes. Each $\gamma$ counted with multiplicity has zero-centered, width-$1/2$ Poisson weight $1/[2Z(1/4+\gamma^2)]$ and the gain $\kappa>0$ is common to all mountings. Write $D_v$ for the limit of $1-\mathbb E\cos(\kappa\gamma(C_2-C_3))$ divided by $L^4\log(1/L)$. The constructed routes have accumulated clock difference $C_2-C_3\sim 2\beta_v |dN_p(v)|^2L^4$. The book's [integrated explicit formula](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) gives the normalized reading
+
+$$
+Y(v)=\frac{Z D_v}{2\beta_v}=\kappa\bigl[T-(T-2)(v\cdot U)^2\bigr],\qquad Z=(2+\gamma_{\rm E}-\log(4\pi))/2 .
+$$
+
+Here $U$ is the unit meridian and $T=K_t$ is the angular sectional curvature. The book's length calibration gives $|dN_p(U)|^2=2$ and $T=(2+1/f)^2/2$.
+
+`ARGUED` Write $G=K_m=2+1/f\ge4+2\sqrt2$, $\lambda=f'/f\ne0$, $a_1=e_1\cdot U$ and $a_3=e_3\cdot U$ for an oriented orthonormal departure frame with $e_1=v$. The [general-frame calculation](https://github.com/the-omega-institute/trureturing-books/blob/838f1747f96b3892990b1d1c8b71613d9aae4b31/books/omega-unification/en/appendix-g-closed-gate-errors.md#L694-L713) gives $\beta_v=c^2/4$ with $c=-(G-2)\lambda a_3[1-(1+4/G)a_1^2]/3$. To exhibit one simultaneous mounting at the chosen point, use orthonormal axes $v_1,v_2,v_3$ in which $U=(1,-1,0)/\sqrt2$. For the three axes followed by the sum bisectors in the order $12,13,23$, the squared projections are $1/2,1/2,0,0,1/4,1/4$. For each $v$ take $e_3$ along the projection of $U$ onto $v^\perp$. Then $a_3\ge1/\sqrt2$ and $1-(1+4/G)a_1^2\ge(G-4)/(2G)>0$. All six satisfy $\beta_v\ge(G-2)^2\lambda^2(G-4)^2/(288G^2)>0$ in this mounting. When $U$ is unknown, apply a single Haar-uniform rotation to six preset frames at the point. For each frame the bad directions in the rotated coordinates obey $a_3=0$ or $a_1^2=G/(G+4)$, a finite union of circles on the unit sphere of zero area. Almost surely all six frames therefore have positive $\beta_v$. Calibrate each by measuring its own limit $m/L^2$.
+
+Set $M_{ii}=Y(v_i)$ and $M_{ij}=Y((v_i+v_j)/\sqrt2)-(M_{ii}+M_{jj})/2$. The smallest eigenvalue gives $2\kappa$ and its eigenline gives the meridian line. The repeated largest eigenvalue gives $\kappa T$, hence the local spherical fiber radius is $f=1/(\sqrt{2T}-2)$. If each normalized reading has error at most $\epsilon$, all three eigenvalues have errors at most $5\epsilon$ by the matrix row sum bound. Put $\eta=5\epsilon$ and $g=\kappa(T-2)$. For $\eta<\min(2\kappa,g/2)$, estimate the gain by half the lowest eigenvalue and $T$ by twice the highest-to-lowest eigenvalue ratio. Their absolute errors are bounded by $\eta/2$ and $(T+2)\eta/(2\kappa-\eta)$, respectively. The sine of the angle between the recovered and true meridian lines is at most $\eta/(g-\eta)$. If the raw errors satisfy $|\widehat D-D|\le d$ and $|\widehat\beta-\beta|\le b<\beta$, the normalized reading error is at most $Z(d+|D|b/\beta)/[2(\beta-b)]$. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426414338)
+
+Use the off-waist matched mountings with calibrated $\beta_v>0$ for the fourth-order clock differences below.
+
+<a id="mirror-arc-qomega-spectrum-independent-curvature"></a>
+
+**MODEL · Does a change of zero spectrum change the inferred curvature?** In the [six-direction experiment](#mirror-arc-qomega-octarcon-six-curvature-directions), use one fixed spectral law and gain across directions and the same signed ordinate in both equal-length routes. Write the measured deficit as $d_v(L)=\mathbb E[1-\cos(\kappa\gamma(C_2-C_3))]$ and put $Q(v)=|dN_p(v)|^2$. Fix a reference direction $w$. The book's full Poisson law at width $1/2$ gives a leading deficit $s\log(1/s)/(4Z)$ at small positive delay $s$. Any fixed height law with a finite, positive second moment gives the leading term $s^2\mathbb E[\gamma^2]/2$ by dominated convergence using $1-\cos y\le y^2/2$. Since the path delay scales as $L^4$, doubling the route length makes $d_w(2L)/d_w(L)$ tend to $16$ in the full Poisson experiment and $256$ in the finite-moment experiment.
+
+For these two designs set $\alpha=\log(\lim d_w(2L)/d_w(L))/\log16$. The directional ratios are
+
+$$
+\frac{Q(v)}{Q(w)}=\frac{\beta_w}{\beta_v}
+\left(\lim_{L\to0}\frac{d_v(L)}{d_w(L)}\right)^{1/\alpha}.
+$$
+
+Polarize the six ratios. The lowest eigenline still identifies the meridian and the ratio of the largest to the smallest eigenvalue still equals $K_t/2$. A finite spectrum can even consist of one unknown nonzero absolute height. When the ordinate scale is unknown, multiplying all heights by $c>0$ and dividing the gain by $c$ preserves every reading, leaving only their combined scale observable. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426460758)
+
 #### Exact signed equivalence at the waist with an oblique departure {#ou-actual-geodesic-one-two-waist-oblique}
 
 At the waist, choose an oriented starting frame with meridional components $a_1=\langle e_1,U\rangle$ and $a_3=\langle e_3,U\rangle$ satisfying
@@ -759,45 +792,199 @@ $$
  \frac{3\kappa |dN_p(e_1)|^2 h_0^2}{Z}\,L^6\log(1/L).
 $$
 
-## The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
+#### Separation near a collapsed middle leg with the same leg order {#ou-actual-geodesic-one-two-middle-collapse}
 
-`ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is
+Fix an oriented frame and an initial fraction $A\in(0,1)$ bounded away from $0,1,1/2$. In the normalized Euclidean triple put $u=Ae_1$, $v=Be_2$, and $w=C(qe_1+\sqrt{1-q^2}e_3)$ with $C=1-A-B$. Take $B,q$ near zero, allowing signed $B$ in the smooth extension. The ordered collapsed configuration at $B=q=0$ is $Ae_1,(1-A)e_3$. Consider actual path pairs near that same configuration, with the first and second legs of the pair in that order. For all sufficiently small $L$ and positive sufficiently small $B$, the two-join and one-join paths with equal endpoints and physical lengths in this neighborhood have relative signed rotation angle at least $cL^2 B$, with $c>0$.
 
+To parametrize the candidate pairs, as above set $M=(1-|d|^2)/2$, $Z=2A_3$, $Z_\perp=Z-(Z\cdot\widehat d)\widehat d$. Use the root of $s(1-s)=M$ that equals $A$ at $B=q=0$, and rotate the aligned pair area about $\widehat d$ by angle $\tau$. The pair direction formula is smooth since $A\ne1/2$ and $Z_\perp\ne0$ at the limiting configuration. Transport the geodesic frame and solve the endpoint equations for the pair fraction and two frame tilts. The Euclidean derivative is invertible: the length-fraction derivative is $e_1-e_3$, whose projection on $Ae_1+(1-A)e_3$ is $2A-1$, and the tilt derivatives span the plane perpendicular to the endpoint direction. Together with the remaining twist parameter this chart includes all nearby ordered pairs. The actual signed rotation difference divided by $L^2$ and corrected by the base curvature is then smooth in $(L,B,q,\tau)$.
+
+Use its two transverse components perpendicular to the *fixed* limiting chord $d_*=Ae_1+(1-A)e_3$. Their Jacobian in $(q,\tau)$ at $L=B=q=\tau=0$ is invertible. At $B=0$, the comparator gap is $\tfrac12 AC(\sqrt{1-q^2}-(1-q))$ in the aligned positive area direction, giving derivative $AC/2$. Twisting the nonzero pair area gives an independent transverse direction. Thus the transverse equations have a unique smooth solution $(q_*(L,B),\tau_*(L,B))$. At $B=0$ the original triple and pair with $q=\tau=0$ are the identical ordered actual path, with the zero middle motion removed, so $q_*(L,0)=\tau_*(L,0)=0$ and its rotation difference also vanishes.
+
+The remaining axial component on this solution is divisible by $B$. Its coefficient at $L=B=0$ is $A(1-A)/(2|d_*|)$, from the exact Euclidean determinant formula. In fact $A_2\cdot d=0$ and $A_3\cdot d=ABC\sqrt{1-q^2}/2$. Replacing $\widehat d$ by $\widehat d_*$ costs $O(B^2)$ along the transverse solution at $L=0$, since both the rotation difference and the change of the direction are $O(B)$ there. The coefficient stays strictly positive by continuity. A uniform inverse bound for the two transverse components and a Lipschitz bound for the axial component in $(q,\tau)$ imply that the norm of the full corrected vector is at least a positive constant times $B$ throughout a smaller fixed neighborhood, as in the waist reflection argument. Invertibility of the curvature map gives the claimed signed angle. The opposite leg ordering and the balanced split $A=1/2$ require separate arguments.
+
+#### Exact equivalence including the additive overlap clock {#ou-actual-geodesic-one-two-all-clock-equivalence}
+
+At every fixed regular base $p$ off the waist there are arbitrarily short induced-geodesic route pairs with one and two right joins, each leg positive. The routes have common endpoints, equal physical total length, equal signed spin transport and equal accumulated negative-log endpoint-normal overlap. In this construction the minimum triple fraction is asymptotic to a positive constant times $L$.
+
+Use normalized Euclidean data $u=Ae_1$, $v=Be_2$, $w=C(qe_1+\sqrt{1-q^2}e_3)$, $C=1-A-B$, with $A\in(0,1)$ fixed and $A\ne1/2$. The parameters $B,q$ are near zero. At $B=q=0$ write $C_*=1-A$, $d_*=Ae_1+C_*e_3$, $D=|d_*|$, $h=d_*/D$, $k=(C_*e_1-Ae_3)/D$ and $n=e_1\times e_3=-e_2$. At collapse the triple has first displacement $u_*=Ae_1$. Choose the Euclidean pair with the same oriented area and the *other* length root, so its first displacement is
 $$
-L_{\min}(\phi)=\sqrt{\phi(4\pi+\phi)}.
+ X_*=\frac{C_*^2}{D}h+z,\qquad
+ u_*=\frac{A^2}{D}h+z,\qquad z=\frac{AC_*}{D}k.
+$$
+Both polygons have oriented area $T_0=(AC_*/2)n$, and their joining points differ since $A\ne C_*$. For nearby $B,q$, rotate the aligned pair area through angle $\tau$ about its current Euclidean chord and choose its first length by the smooth root equaling $C_*$ at the center.
+
+Develop both paths along successively parallel-transported frames in the induced metric. The actual pair uses its first length fraction and two additional frame tilts to match the actual triple endpoint, as before. Here the two tilt generators are chosen so their action on $d_*$ spans $h^\perp$. The fraction derivative has nonzero chord component since $C_*\ne A$, and the tilt derivatives span the perpendicular plane, giving an invertible endpoint derivative at $L=0$. The scaled endpoint maps extend smoothly through $L=0$, and their geometric corrections start at order $L^2$ in normal coordinates. Thus the pair fraction and tilts change from their Euclidean values by $O(L^2)$. Both paths have length $L$ and exact right joins. We initially extend smoothly through signed $B=0$ to solve the equations and establish positivity afterward.
+
+Let $D_{\rm spin}$ denote the relative full rotation vector divided by $L^2$ and corrected by the inverse base curvature operator, with sign triple minus pair. Let $D_{\rm clock}=(C_3-C_2)/L^2$ use the actual additive normal-overlap clock. These functions are smooth through $L=0$. For the clock this follows from the unit-normal identity and the quadratic vanishing of each leg cost. Vary a mounting parameter $\theta$ that rotates $h,k$ in their plane and fixes $n$. Choose their initial physical mounting so the meridian unit vector $U$ satisfies
+$$
+ \langle U,h\rangle=0,\qquad \langle U,k\rangle\ne0,\qquad
+ \langle U,n\rangle\ne0 .
+$$
+The derivative of $\langle U,h\rangle$ with respect to $\theta$ at zero is $\langle U,k\rangle$. Resolve $D_{\rm spin}$ into two components transverse to the mounted $h$ and one along it. The transverse derivative in $(q,\tau)$ is invertible at $L=B=q=\tau=\theta=0$. At $B=0$ the triple area magnitude minus the aligned pair magnitude is $AC_*(\sqrt{1-q^2}-1+q)/2$ and hence has nonzero $q$ derivative, while the twist rotates the nonzero area into the independent transverse direction. The axial component has $B$ derivative $AC_* /(2D)>0$ from the Euclidean determinant. Its derivatives in $q,\tau,\theta$ vanish there: at $B=0$ the determinant vanishes and both Euclidean areas are perpendicular to the common chord, with zero area difference at the centered parameters.
+
+Let $S=(dN_p)^{\mathsf T} dN_p=K_t I+(2-K_t)U\otimes U$ be the normal metric on displacement vectors. At $L=B=q=\tau=0$ use $\tfrac12\langle Sx,x\rangle$ for the scaled log-overlap of each Euclidean leg $x$. In the chord decomposition the two paths interchange the chord components of their first and second legs and keep the perpendicular offsets $+z,-z$. Their resulting clock difference is
+$$
+ D_{\rm clock}=\frac{2(A^2-C_*^2)}{D}\langle S h,z\rangle
+ =\frac{2(2-K_t)AC_*(A^2-C_*^2)}{D^2}
+    \langle U,h\rangle\langle U,k\rangle.
+$$
+It vanishes at the chosen mounting and its $\theta$ derivative is nonzero. At the center the transverse spin derivatives in $\theta$ vanish because the Euclidean areas coincide identically for every mounting. In the variable order $(B,q,\tau,\theta)$, use the axial equation, the two transverse equations and the clock equation in that order. The Jacobian is block lower triangular with diagonal blocks $AC_* /(2D)$, the invertible two-dimensional transverse derivative, and the nonzero clock derivative. The implicit function theorem makes all four conditions hold exactly as smooth functions of $L$.
+
+It remains to determine the sign of the actual middle-leg fraction. At the centered planar configuration the first-moment difference between the two Euclidean triangles is $(u_*-X_*)\otimes T_0/3$. The cubic connection term used earlier therefore gives
+$$
+ \partial_L (h\cdot D_{\rm spin})
+  =\frac{(A-C_*)AC_*}{6D}
+    \langle h,\mathcal R_p^{-1}(\nabla_h\mathcal R)_p n\rangle
+  =\frac{(A-C_*)AC_*}{6D}\frac{\Delta\lambda}{G}\langle U,n\rangle,
+$$
+where $G=K_m$, $\Delta=K_t-K_m$ and $\lambda=f'/f$. The second equality uses $h\perp U$ and $\nabla_h U=\lambda h$. Since the other variable derivatives of this axial row vanish, the exact solution satisfies
+$$
+ \frac{B(L)}{L}\longrightarrow
+ -\frac{(A-C_*)\Delta\lambda}{3G}\langle U,n\rangle .
+$$
+Choose the sign of $\langle U,n\rangle$ opposite that of $(A-C_*)\lambda$. This makes the limit positive. The outer triple and both pair fractions have positive limits. For every sufficiently small positive $L$, all lengths are therefore positive and the four equality conditions hold. The paths are distinct because their first joining vertices differ at leading order. Near-identity registration ensures equality of the signed lifts.
+
+Under the common-ordinate phase rule, the matched clocks give pointwise equality of the total auxiliary phases for every signed ordinate $\gamma$ and every common gain. This identifies an exact equivalence for the combined endpoint, physical length, signed transport and accumulated overlap observables. Its proof is geometric. The RH-based ordinate law can be applied afterward to either member of this class and gives the same terminal phase law. The earlier off-waist family with $m$ of order $L^2$ has unequal clocks and is separated by that same phase observation.
+
+For example take $A=2/3$, $\langle U,k\rangle=1/\sqrt2$ and $\langle U,n\rangle=-\operatorname{sgn}(\lambda)/\sqrt2$. Then $B(L)/L\to\Delta|\lambda|/(9\sqrt2G)$.
+
+The terminal tuple does not determine the set of right continuations. In the common endpoint frame the incoming unit tangents of the triple and pair tend respectively to $(C_*h-Ak)/D$ and $(Ah-C_*k)/D$. Their mutual angle has limiting cosine $2AC_*/D^2$ and sine $|A^2-C_*^2|/D^2>0$. Project the actual pair tangent onto the plane orthogonal to the actual triple tangent and normalize. A short geodesic in that direction gives an exact right continuation for the triple, while the absolute continuation cosine for the pair tends to $|A^2-C_*^2|/D^2$, equal to $3/5$ for $A=2/3$. For any two positive incoming legs at the same point, all right-continuation predicates coincide precisely when their incoming tangent lines coincide, because those predicates are membership in the great circle perpendicular to the line.
+
+The continuous reset clock determines the number of joins on sufficiently short positive-leg routes in a compact regular patch. At a physical arclength $s$ within a leg that started at $s_j$, its contribution to the accumulated clock is
+$$
+ -\log\langle N(x(s_j)),N(x(s))\rangle.
+$$
+Previous legs contribute constants. The derivative of the partial cost with respect to its own arclength $\ell$ is $\ell|dN(e)|^2+O(\ell^2)$, uniformly on the patch and for all initial directions $e$. The shape operator has a positive lower singular value there. Hence at each join the left derivative is strictly positive and the right derivative is zero, whereas the clock is smooth inside a leg. The number of interior derivative jumps is exactly the number of joins. The result also holds for elapsed time at a common constant positive speed. For the full RH phase readout against the zero-exposure reference, $F(\kappa C(s))$ determines $C(s)$ on these short paths. Indeed $F$ is strictly decreasing on a small positive interval, since differentiation of the exact small-delay formula gives $F'(x)=[\log x+\gamma_{\rm E}+\log(2\pi)]/(4Z)+O(x)$. It extends continuously at zero.
+
+A single common elapsed fraction distinguishes the exact terminal-matched family constructed here. Fix $s\in(0,\min(A,C_*))$ so both first legs are active at physical arclength $sL$. The triple's initial direction and the pair's initial direction tend to $e_1$ and $X_*/C_*$. Their meridional components tend to $(C_*/D)\langle U,k\rangle$ and $(A/D)\langle U,k\rangle$. The initial partial-clock difference is therefore
+$$
+ C_3(sL)-C_2(sL)
+ =b_s L^2+O(L^3),\qquad
+ b_s=\frac{s^2(2-K_t)(C_*^2-A^2)\langle U,k\rangle^2}{2D^2}\ne0.
+$$
+Both paths use the prescribed common signed ordinate. The mean real comparison of the two prefix phases has deficit asymptotic to $\kappa|b_s|L^2\log(1/L)/(2Z)$ under the full Poisson law. At the full terminal length their auxiliary phases agree for each ordinate.
+
+A finite uniform grid can recover all join counts under a quantitative noise bound. On each sufficiently short leg of a fixed compact regular patch, the reset clock has $0<C''\le M$ in the physical arclength parameter, and the downward derivative jump at its end is at least $c$ times the leg length. Both assertions follow by differentiating the smooth local leg cost at zero and using the uniform positive lower bound on $|dN(e)|^2$. Denote the minimum physical leg length by $\ell_{\min}$, and choose a grid of spacing $h=L/N\le\ell_{\min}/4$, including both endpoints. If each clock reading has error at most $\varepsilon$ and
+$$
+ \frac{c\ell_{\min}h}{2}>Mh^2+8\varepsilon,
+$$
+flag every interior grid point whose measured second difference is less than $-4\varepsilon$. The number of contiguous clusters of flagged points is exactly the number of right joins.
+
+Indeed a second difference at $s_i$ integrates the distributional second derivative against the tent $(h-|s-s_i|)_+$. The regular part is nonnegative and at most $Mh^2$. A join at $s_j$ contributes minus its derivative jump times the tent value there. A center with no join within distance $h$ cannot be flagged, even with second-difference error at most $4\varepsilon$. The nearest grid point to each join is interior and is within $h/2$, so the displayed condition guarantees a flag there. A single join affects at most two consecutive grid points. The spacing between distinct joins leaves a gap between their affected sets, by $\ell_{\min}\ge4h$.
+
+For the family with $B(L)\sim b L>0$, the minimum physical length is $\ell_{\min}\sim bL^2$. A grid with $h\sim \alpha L^2$ and clock error at most $\epsilon_0 L^4$ satisfies the criterion for sufficiently small positive constants $\alpha,\epsilon_0$. The same count can be recovered from separate common-zero-reference Poisson phase means on that grid. The cumulative clock obeys $0\le C\le K L^2$ for a patch constant $K$. At fixed gain $\kappa$ the exact derivative formula gives $|\frac{d}{dC}F(\kappa C)|\ge c_\kappa\log(1/L)$ on $0<C\le KL^2$. Clip measured phase means to the corresponding interval $[F(\kappa K L^2),1]$ before inverting. A uniform phase error bounded by a sufficiently small constant times $L^4\log(1/L)$ then gives the required uniform clock error.
+
+Suppose the full-law means are estimated from independent trials, with a single signed ordinate shared by all grid locations in each trial. For $K_{\mathrm{grid}}=O(L^{-1})$ locations, the ordinate's deficit $Y_i=1-\cos(\kappa\gamma C_i)$ lies in $[0,2]$ and has $\operatorname{Var}(Y_i)\le 2\mathbb E[Y_i]\le V L^2\log(1/L)$ uniformly at small $L$. The last inequality follows from the exact small-delay formula and $C_i\le K L^2$. With target error $e=a_0L^4\log(1/L)$ at each location, Bernstein's inequality and a union bound give a sufficient common trial count
+$$
+ n\ge
+ \frac{2(V+2a_0/3)}{a_0^2}\,
+ L^{-6}\frac{\log(2K_{\mathrm{grid}}/\eta)}{\log(1/L)}
+$$
+for joint failure probability at most $\eta$. Thus at fixed confidence $O(L^{-6})$ shared ordinate draws suffice. Independence is used across trials. The count of individual grid evaluations is $K_{\mathrm{grid}}n$ if each location is read separately.
+
+#### Join recovery within one shared ordinate trial {#ou-actual-geodesic-one-two-one-draw}
+
+Sample one signed ordinate from the full width-$1/2$ Poisson law and keep it through all ordered analog cosine readings. Each reading is against the same zero-exposure reference. The values of the ordinate and the route label can both be erased. Write $q=\kappa|\gamma|$ for the unknown positive factor at fixed gain $\kappa$. The classical RH input and the bound for each actual zero give $q>10\kappa$. Since $0\le C(s)\le K L^2$, the event $qK L^2\le\pi/2$ has probability $1-O(L^2\log(1/L))$ by the full Poisson tail. On that event the principal inverse cosine returns $qC(s)$ at every grid point. Its unknown scale is the same throughout the trial, so the signs of its noiseless second differences recover the joins by the preceding grid criterion. [Actual zero frequency bound](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_height_gt_ten)
+
+For the terminal-matched middle-leg family, a single trial also recovers the join count with sufficiently small constant times $L^6$ bounded error in each cosine. Use the raw deficit $Y(s)=1-\cos(qC(s))$ on the same event. On each smooth leg $0\le Y''\le M_1 q^2 L^2$, since $C'=O(L)$, $C''$ is positive and bounded, and $0\le\sin(qC)\le qC$. The derivative drop at a join is $q\sin(qC)J$, where $J$ is the drop in $C'$. Each join has $C\ge c_0L^2$ from the first physical leg, whose fraction has a positive limit. Also $J\ge c_1 L^2$ from the physical minimum leg length. The inequality $\sin x\ge 2x/\pi$ on $[0,\pi/2]$ gives a drop at least $c_2 q^2 L^4$ in $Y'$. In the tent formula a center at distance at most $h/2$ from a join has a negative contribution of magnitude at least $c_2 q^2 L^4h/2$, and the positive contribution is at most $M_1 q^2 L^2h^2$. Choose $h\sim\alpha L^2$ with sufficiently small $\alpha>0$. The nearest-center difference is then at most $-c_3q^2L^6$ for a fixed $c_3>0$. The original flagging and clustering rule applies directly to the measured deficits, using $q>10\kappa$ for the uniform error tolerance.
+
+#### Sharp trial order with bounded cosine errors for the two calibrated paths {#ou-actual-geodesic-one-two-cosine-trial-order}
+
+Consider the binary experiment in which one of the two exact terminal-matched paths is chosen with equal prior probabilities. The candidate paths and the fixed gain are calibrated. Each independent draw is shared between the ordered prefix at physical length $sL$ and the terminal reading at length $L$, for one fixed $s<\min(A,C_*)$. The ordinate is hidden. Allow adversarial analog errors of magnitude at most $\varepsilon$ on each reading, possibly depending on the actual ordinate. Suppose $\varepsilon\to0$ and $\varepsilon/L^4\to\infty$, and put $H_\varepsilon=\sqrt{\varepsilon}/L^2$. Then the minimax number of draws for success probability at least $1-\eta$, for fixed $0<\eta<1/2$, is
+$$
+ \Theta_\eta\!\left(\frac{H_\varepsilon}{\log H_\varepsilon}\right).
 $$
 
-Reparameterize by arc length so that minimizing $L$ is equivalent to minimizing the energy $\frac12\int_0^1|u|^2\,dt$. A bounded-energy sequence has weakly convergent controls and uniformly convergent rotations along a subsequence. Its integral equation and endpoint constraints pass to the limit. For a nonidentity terminal rotation, the derivatives of the joint constraints $\int u=0$ and $R(1)$ are onto. Otherwise a nonzero endpoint multiplier would give a constant vector of the form $R(t)R(1)^{-1}b$. Then $u(t)$ lies on its fixed axis and the zero integral forces $R(1)=I$.
+To see necessity, couple the two hypotheses by the same signed ordinates. For $|\gamma|\le cH_\varepsilon$ with a sufficiently small fixed $c>0$, every true analog deficit lies in $[0,q^2K^2 L^4/2]\subset[0,2\varepsilon]$, by $1-\cos x\le x^2/2$. The adversary can report the midpoint of the two true deficits at every requested time. All queries in that draw then agree, even if their times are chosen adaptively. With $p=\Pr(|\gamma|>cH_\varepsilon)$, the total variation distance between the two corrupted records is at most $1-(1-p)^n$ after $n$ draws. The Poisson tail gives $p\asymp\log H_\varepsilon/H_\varepsilon$. Bayes success under these two corruption rules is at most $1-(1-p)^n/2$, giving the lower bound.
 
-The energy multiplier therefore has the form $u=p+R(t)w$ for constant $p,w$. Differentiating gives $u'=p\times u$. A nontrivial closed control must lie perpendicular to $p$ and complete $k$ revolutions, with $|p|=2\pi k$ and $k\ge1$. In this case
+For sufficiency let $C_T$ be the common terminal clock and $r_i=C_i(sL)/C_T$ the respective calibrated prefix ratios. The leading quadratic clock form gives $C_T/L^2\to c_T>0$. The explicit prefix clock gap gives two distinct limits for $r_i\in[0,1]$. Write $\theta=qC_T$. In a draw without aliasing, $\theta\le\pi/2$, the true terminal and prefix deficits are $T=1-\cos\theta$ and $P=1-\cos(r_i\theta)$. Accept a draw when its measured terminal deficit lies in $[D_0\varepsilon,10D_0\varepsilon]$, with a sufficiently large fixed $D_0\ge1$. At any such unaliased draw $\theta^2=O_{D_0}(\varepsilon)$ and $0\le P\le T$. The measured ratio differs from $P/T$ by at most $2/D_0$ using the individual error bounds and the measured denominator lower bound. Taylor expansion gives $P/T=r_i^2+O_{D_0}(\varepsilon)$. Thus classification by the nearest of the two squared ratios is correct on every unaliased accepted draw for sufficiently small $L$.
 
+Every ordinate with $\theta\in[3,4]\sqrt{D_0\varepsilon}$ guarantees acceptance for either path, since the true terminal deficit is between $(9/2)D_0\varepsilon+O_{D_0}(\varepsilon^2)$ and $8D_0\varepsilon+O_{D_0}(\varepsilon^2)$. Its probability is $\asymp\log H_\varepsilon/H_\varepsilon$ by subtracting Poisson tails at positive multiples of $H_\varepsilon$, whose normalized endpoints tend to distinct constants. A draw with $\theta>\pi/2$ has probability $O(L^2\log(1/L))$. Over $O_\eta(H_\varepsilon/\log H_\varepsilon)$ draws this latter probability is $o(1)$. Indeed for $H_\varepsilon\le L^{-1}$ the product is $O(L\log(1/L))$, and for $H_\varepsilon>L^{-1}$ it is $O(\sqrt\varepsilon)$. With a sufficiently large constant in the trial count, a guaranteed accepted draw occurs with probability at least $1-\eta/2$. Use the first accepted draw and charge aliased draws to the remaining failure allowance. The upper procedure needs two time-addressed readings per draw.
+
+#### Native short words cannot realize the matched collapsed middle leg {#ou-actual-geodesic-one-two-native-round-obstruction}
+
+Use the original signed unit quaternion sphere and the 64 native letters $G(q)=a q\bar b$. Each letter supplies one minor round geodesic leg between the current signed state and its image. Consider a sequence of three-letter routes with total round length $L\to0$. Suppose the middle length divided by $L$ tends to zero and both outer length fractions have positive limits. Then both outer fractions tend to $1/2$. If $d_3$ is the round distance from the start to the endpoint, every limit of $d_3/L$ belongs to $\{0,1/2\}$. In particular any two-leg round route from the same start with one right join and total length $L$ has its endpoint at distance at least $(1/\sqrt2-1/2-o(1))L$ from the three-letter endpoint. This applies to every signed starting state, including preparations varying with $L$. [Native letters and signed round continuations](https://github.com/the-omega-institute/trureturing-books/blob/e321f0ebf47ab05e629b0af04642fda16b2b061b/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-generic-right-continuation)
+
+To prove the claim, pass to a subsequence on which the three letters are fixed and the starting unit quaternions tend to $q_*$, using the finite alphabet and compactness. All vertices tend to $q_*$ since $L\to0$. By continuity, each letter fixes $q_*$. Writing any state as $q_*x$, the identity $a q_*=q_* b$ transforms the letter into $x\mapsto b x\bar b$. The new starting state has the form $x=\cos r+\sin r\,v_0$, with $r\to0$ and $v_0$ a unit imaginary vector. Positive outer lengths imply $r\ne0$. The sequence $v_j$ is obtained by applying the right trigrams as tetrahedral rotations on the unit two-sphere. The Euclidean chord length of the $j$th leg is exactly $\sin r\,|v_j-v_{j-1}|$. The endpoint chord is $\sin r\,|v_3-v_0|$.
+
+Each of the three rotations has absolute angle $2\pi/3$ and its axis is a body diagonal. If all axes share a line, every rotation preserves the distance to this axis and displaces a vector by the same chord length at that distance. All three original leg lengths are then equal, incompatible with the middle fraction tending to zero. Otherwise the function $\sum_j |v_j-v_{j-1}|$ has a positive minimum over $v_0$ on the sphere. A zero would make $v_j=v_0$ for every $j$, hence give a common fixed axis for all three rotations. On a further subsequence $v_0$ converges, and the positive denominator and middle collapse imply $v_1=v_2$ in the limit. This point lies on the axis of the middle trigram and is one of the eight unit body diagonals.
+
+A trigram rotation cyclically permutes the three signed coordinates with an even number of sign changes. It preserves each of the two tetrahedra of body diagonals, classified by the sign of the product of the coordinates. Thus the limiting $v_0,v_1,v_2,v_3$ lie in one tetrahedron. The two outer fractions are positive, so $v_0$ and $v_3$ each differ from $v_1$. Every nonzero chord in the tetrahedron has length $\sqrt{8/3}$. The two outer normalized lengths are therefore equal. The endpoint normalized chord ratio is zero if $v_3=v_0$, and $1/2$ otherwise. Since a round arc of chord $\chi$ has length $2\arcsin(\chi/2)=\chi(1+O(L^2))$ on the short routes, the same ratios hold for lengths and endpoint distances. Every subsequence admits this argument.
+
+For a two-leg round route with lengths $a,b$ and a right join, the spherical cosine law gives $\cos d_2=\cos a\cos b$. For $a+b=L$ small it yields $d_2^2=a^2+b^2+O(L^4)\ge L^2/2-O(L^4)$, uniformly in the split. The reverse triangle inequality for distances to the common start proves the endpoint gap. In the actual induced-metric equality family above, the middle fraction tends to zero, the outer fractions have positive limits, and the physical endpoint and length match exactly. An implementation using one original native round arc per physical leg would have to reproduce this short limiting shape, which the gap rules out. The endpoint obstruction leaves open encodings using extra legs, different physical metrics or a separate timing register.
+
+#### Composite endpoint actions and the remaining clock obstruction {#ou-actual-geodesic-one-two-native-composite-clock}
+
+Now allow each leg endpoint action to be a product of any number of the original letters, and take one minor round arc per full product. Suppose the three positive legs have the same collapse and exact right joins, and admit a two-leg round path with equal length and common endpoints, with a right join. The two routes cannot also have the same sum of $-\log\cos(\ell)$ over their respective round leg lengths $\ell$.
+
+Every composite left or right factor is a Hurwitz unit, so the set of composite endpoint actions remains finite. The common fixed-point reduction still applies. Since a positive leg excludes the identity endpoint action, the rotating factors in the reduced coordinates belong to the nonidentity tetrahedral rotations. A common axis again makes all leg lengths equal, since the group has only one nonzero angle magnitude on each axis. The middle rotation of any surviving collapse must be a half-turn about a coordinate axis. The diagonal rotations are excluded by the endpoint bound above. At a half-turn, the limiting $v_1=v_2$ belongs to the six coordinate-axis unit vectors. The two nonzero outer chords are each at least $\sqrt2$, while the endpoint chord is at most $2$. The ratio is thus at most $1/\sqrt2$. To match the lower bound for a two-leg right path, equality is required, forcing opposite limiting endpoints and both outer chord lengths $\sqrt2$. Both paths then have outer limiting fractions $1/2$.
+
+Use signed oriented coordinate permutations to put the middle limit at $e_1$ and endpoint limits at $e_2,-e_2$. Such coordinate changes preserve the tetrahedral rotation subgroup of signed cyclic permutations. In the fixed three-action subsequence let the middle action be $P=\operatorname{diag}(1,-1,-1)$ on the unit imaginary vectors. Write the current vector at the first join as $w=(x,y,z)$ and put $\delta^2=y^2+z^2$ and $\rho=\sin^2 r$. The start and terminal imaginary vectors are respectively
 $$
-R(t)=\exp(t[p]_\times)\exp(t[u(0)-p]_\times).
+ v_0=(\sigma z,x,\sigma y),\qquad
+ v_3=(\tau z,-x,-\tau y),\qquad \sigma,\tau\in\{1,-1\}.
 $$
-
-Its terminal rotation has unfolded angle $\sqrt{L^2+4\pi^2k^2}$. To have principal angle $\phi$, the smallest unfolded angle exceeding $2\pi k$ is $2\pi k+\phi$. Minimizing over $k$ gives the bound and a one-revolution control attains it. Conjugating the solution sets the prescribed axis. This argument also bounds every piecewise constant gate-error control. The small-budget maximum angle has leading coefficient $1/(4\pi)$ in $L^2$.
-
-The signed spinor equation $Q'=uQ/2$ has the same constraint derivative argument and rotating minimizers, now with $Q(1)=(-1)^k\exp((u(0)-p)/2)$. For signed angle $\psi=2\arccos\operatorname{Re}Q(1)\in(0,2\pi]$, the minimum length is $\sqrt{\psi(4\pi+\psi)}$. In particular, $Q(1)=-1$ first becomes possible at $L=2\pi\sqrt3$. The two signs yield identical Hopf readings on every axis, while the signed spinor comparison distinguishes them. [The native gate error model](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)
-
-For a regular polygon of $m\ge3$ equal perturbations and total length $L$, put $A=\exp(p/(2m))$ and $B=\exp(u(0)/(2m))$, where $|p|=2\pi$. The signed product telescopes to $A^m(A^{-1}B)^m$. Perpendicular axes give $\operatorname{Re}(A^{-1}B)=\cos(\pi/m)\cos(L/(2m))$. At fixed $L$, write $S=\sqrt{4\pi^2+L^2}$. The unfolded angle, measured from the full turn, is
-
+These exhaust the signed cyclic permutations carrying $e_1$ to $e_2$ before the join in reverse, and $e_1$ to $-e_2$ after the half-turn. Put $p=w\cdot v_0=xy+\sigma z(x+y)$ and $q=(Pw)\cdot v_3=xy+\tau z(x+y)$. For three points on $S^3$ a right join is equivalent to the nonadjacent dot product being the product of the adjacent dot products. Substitute the full quaternions $\cos r+\sin r\,v_j$. The two conditions become
 $$
-2m\arccos\!\left(\cos(\pi/m)\cos(L/(2m))\right)-2\pi
-=S-2\pi-\frac{\pi^2L^2}{6Sm^2}+O_L(m^{-4}).
+ y(x+\sigma z)=\delta^2(1-\rho+\rho p),\qquad
+ y(x+\tau z)=\delta^2(1-\rho+\rho q).
 $$
+If $\sigma\ne\tau$ and $z\ne0$, subtraction gives $y=\delta^2\rho(x+y)$. Substitution into the first equation gives $\rho x^2=1-\rho$, using $\delta>0$ from positivity of the middle leg. This is impossible for small $r$. In the remaining cases $p=q$, so the outer arc lengths coincide exactly.
 
-The signed and projective principal angles use their respective branches. The correction describes the convergence of this polygon family. [Independent review and quaternion replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298475679)
-
-## Closed errors on both sides of a spinor {#ou-bilateral-closed-error-length}
-
-`ARGUED` Let $H(x)=Q_LxQ_R^{-1}$ be a signed bilateral action on the unit quaternions. In the continuous error model let $\dot Q_L=uQ_L/2$ and $\dot Q_R=vQ_R/2$ start at one, with $\int u=\int v=0$ separately. The angular velocity of $H$ is $(L_u-R_v)/2$, where $L_u,R_v$ act by multiplication. The left and right skew matrices are Frobenius-orthogonal since $\operatorname{tr}(L_uR_v)=4\operatorname{Re}(u)\operatorname{Re}(v)=0$. Their norms before dividing by two are $2|u|$ and $2|v|$. The Frobenius length of an allowed control is therefore $\int\sqrt{|u|^2+|v|^2}$.
-
-For a prescribed signed lift let $\psi_L,\psi_R\in[0,2\pi]$ be the angles $2\arccos\operatorname{Re}Q_L,2\arccos\operatorname{Re}Q_R$, and put $f(x)=x(4\pi+x)$. The one-side closed-error law gives cost $\sqrt{f(\psi)}$. The integral triangle inequality makes the bilateral cost at least $\sqrt{f(\psi_L)+f(\psi_R)}$. Running the two one-side minimizers at constant speeds over the same interval attains it. For a signed $\mathrm{SO}(4)$ action minimize over the two simultaneous-sign lifts, which gives
-
+Write their common length as $a$ and the positive middle length as $b=o(a)$. Any two-leg path of total length $2a+b$ has log-overlap clock at least $2f(a+b/2)$ by convexity, where $f(\ell)=-\log\cos\ell$. The three-leg clock is $2f(a)+f(b)$. Their difference from the balanced two-leg clock satisfies
 $$
-\min\big\{f(\psi_L)+f(\psi_R),\ f(2\pi-\psi_L)+f(2\pi-\psi_R)\big\}
+ 2f(a+b/2)-2f(a)-f(b)
+ \ \ge\ b\tan a-b\tan b>0
 $$
+for sufficiently short paths, because $0<b<a$. Its leading term is $ab$. This excludes simultaneous clock matching on the only surviving short composite branch. The argument operates on round arcs between composite signed endpoints. Transport on the actual arc body's induced metric uses its separate physical length and normal overlap.
 
-as the squared cost. The two entries differ by $12\pi(\psi_L+\psi_R-2\pi)$. A report recovering both projective factors allows independent sign changes and instead uses the two principal angles $\min(\psi_i,2\pi-\psi_i)$. For any such report, the two opposite signed actions have common Frobenius budget at least $\pi\sqrt5$. One action has a lift with both angles at most $\pi$, and the other must use an angle at least $\pi$ in one factor. The actions with lifts $(i,1)$ and $(-i,1)$ attain the bound. For the projective identity, reaching the signed action $-I$ costs $2\pi\sqrt3$. Prescribing the double lift $(-1,-1)$ costs $2\pi\sqrt6$ and returns to $I$ in $\mathrm{SO}(4)$.
+The endpoint and length condition by itself is attained if the two-leg path can use arbitrary round arcs. To see this, take $\sigma=\tau=1$ and choose the first cyclic rotation $A(u_1,u_2,u_3)=(u_2,u_3,u_1)$ and the last rotation $PA^{-1}P$. All three rotations are realized by composite native actions fixing the real unit quaternion. Put $t=\sin r$. The two right equations coincide and solve for $y$ as a smooth function of $(t^2,z)$ near zero, with $x=\sqrt{1-y^2-z^2}$ and $y=(1-t^2)z^2+O(z^3)$. Extend the signed square root of $y^2+z^2$ smoothly by $\delta=z\sqrt{1+(y/z)^2}$, positive when $z>0$. The outer, middle and endpoint arc lengths are
+$$
+ a=2\arcsin\!\left(t\sqrt{(1-p)/2}\right),\qquad
+ b=2\arcsin(t\delta),\qquad d=2\arcsin\!\left(t\sqrt{1-z^2}\right).
+$$
+An equal-length two-leg right path of total length $2a+b$ requires $\cos d=\cos^2(a+b/2)$. The difference divided by $t^2$, with sign $\cos^2(a+b/2)-\cos d$, is smooth and even in $t$. At $z=0$ it is exactly $t^2$. At $t=0$ it is $2(1-z^2)-[\sqrt{2(1-p)}+\delta]^2$, with derivative $2-2\sqrt2$ at $z=0$. The implicit function theorem gives $z=t^2/[2(\sqrt2-1)]+O(t^4)>0$. Thus $b\sim t^3/(\sqrt2-1)$ and $L=2a+b\sim2\sqrt2\,t$.
 
-Using the operator norm, independent conjugations align the two axes. The two orthogonal planes then rotate at rates $||u|-|v||/2$ and $(|u|+|v|)/2$ in magnitude. The minimum cost of the signed lift is $[\sqrt{f(\psi_L)}+\sqrt{f(\psi_R)}]/2$. The corresponding three sign thresholds are $\pi\sqrt5/2$, $\pi\sqrt3$, and $2\pi\sqrt3$. These costs use independently controllable angular errors and the observation contract that recovers both projective factors. [Trace, norm, and sign checks](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299639771)
+For endpoints $Q_0,Q_3$ and $\ell=L/2$, let $c=Q_0\cdot Q_3=\cos^2\ell$. A joining point is
+$$
+ \frac{\cos\ell}{1+c}(Q_0+Q_3)+\sqrt{\frac{1-c}{1+c}}\,u,
+$$
+where $u$ is a unit vector orthogonal to both endpoints. It has unit norm and has dot product $\cos\ell$ with each endpoint, giving the required exact right join. The clock gap in this example is asymptotic to $ab\sim L^4/[32\sqrt2(\sqrt2-1)]$.
+
+If the two-leg route also uses a composite native endpoint action on each leg, even the endpoint and length equality is impossible. To prove this, use the same fixed subsequence, now fixing the two pair actions as well. They also fix $q_*$ because their endpoints converge there. In the only possible balanced half-turn limit, $z=0$ in the exact right equations gives $y=0$ near $x=1$, which would make the middle leg vanish. Thus $z\ne0$ and $\sigma=\tau$. With $v_0=(\sigma z,x,\sigma y)$ one has $v_3=Pv_0$ exactly and $y=O(z^2)$. Let $j$ be the pair's joining vector on the imaginary unit sphere. Its limit is one of $\pm e_1,\pm e_3$, since the pair's limiting two chords both have length $\sqrt2$ and its endpoints tend to $\pm e_2$. The join is a fixed tetrahedral rotation of $v_0$, so the dot products $p_1=v_0\cdot j$, $p_2=v_3\cdot j$ are $O(|z|)$. The pair lengths $\ell_1,\ell_2$ consequently differ by $O(t|z|)$, using their chord formulas near the same nonzero limiting chord.
+
+By the two-leg spherical right law the equal total $L=2a+b$ would give
+$$
+ \frac{\cos^2(L/2)-\cos d}{\rho}
+ =\frac{1-\cos(\ell_1-\ell_2)}{2\rho}=O(z^2).
+$$
+On either sign of $z$, the three-leg length formulas from the same endpoint calculation give
+$$
+ \frac{\cos^2(L/2)-\cos d}{\rho}
+ =\rho-2(\sqrt2-\sigma\operatorname{sgn}z)|z|
+        +O(\rho|z|+z^2).
+$$
+Indeed the quotient is smooth in $\rho$ and $|z|$ for fixed sign, equals $\rho$ at $z=0$, and its linear term at $\rho=0$ follows from $p=\sigma z+O(z^2)$ and $\delta=|z|+O(|z|^3)$. Hence, after fixing the sign along a subsequence, $|z|/\rho\to[2(\sqrt2-\sigma\operatorname{sgn}z)]^{-1}$. The exact pair right equation, with the full quaternions substituted, is
+$$
+ 0=2\sigma z j_1-2z^2+\rho(1-p_1)(1-p_2).
+$$
+After division by $\rho$, the cases $j_1\to0$ contradict the limit $1$ of the last term. The remaining cases $j_1\to\pm1$ require $|z|/\rho\to1/2$, incompatible with either of the preceding limits. This excludes the joint short middle-collapse construction even when each physical round leg can use an arbitrary composite endpoint action from this alphabet.
+
+#### The obstruction for actual arcs with native Gauss-normal endpoints {#ou-actual-geodesic-one-two-native-gauss-obstruction}
+
+Apply any composite of the 64 letters to signed outward normals, and join the inverse Gauss images by true induced geodesics. Near an off-waist regular point, a short three-leg family with positive legs and two right joins cannot have a collapsing physical middle fraction, two positive outer limiting fractions, and perpendicular limiting outer directions. This covers the exact terminal-equivalent family above and allows the starting point to vary with total length.
+
+Suppose such a representation exists along a sequence tending to an off-waist regular point of the body. The Gauss map and its inverse on the regular belt are locally bi-Lipschitz. Thus the normal chords shrink, and the middle fraction tends to zero in the normal metric as well. Pass to fixed composite endpoint actions and to the common fixed normal $q_*$ as before. Common axes would give three equal normal lengths, so their physical fractions could not collapse. Take two independent oriented axes of the right factors. Conjugation by $q_*$ takes them to the corresponding axes of the left factors. Both axes are signed coordinate vectors or signed unit body diagonals, with the type and dot product preserved. The proper octahedral rotation group acts freely and transitively on each such ordered pair class. The size of each class is $24$: a first coordinate vector has four coordinate vectors at dot zero or four body diagonals at each of the two signs of $1/\sqrt3$. A first body diagonal has three body diagonals at each sign of $1/3$ or three coordinate vectors at each sign of $1/\sqrt3$. Fixing two independent oriented vectors forces a proper rotation to be the identity. Therefore conjugation by $q_*$ is octahedral.
+
+The real parts of its quaternion lifts are $0,\pm1/2,\pm1/\sqrt2,\pm1$, from the rotation angles of the octahedral group. The off-waist regular belt imposes $0<|\Re q_*|<1/\sqrt2$, hence $q_*=a+bw$ with $a=\pm1/2$, $b=\sqrt3/2$ and $w$ a unit body diagonal. In the left-translated tangent coordinates the normal meridional unit direction is $-w$, since $q_*^{-1}(b-aw)=-w$. The inverse Gauss metric there is
+$$
+ K_t^{-1}\big[I+(M-1)w\otimes w\big],\qquad
+ M=K_t/2=(3+\sqrt6)^2 ,
+$$
+by the principal curvatures and $f=(\sqrt6-2)/4$ at $|\Re q_*|=1/2$. [Gauss map on the regular belt](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+The normal orbit argument again makes the two positive limiting displacement vectors $u=v_1-v_0$ and $v=v_3-v_1$ chords of one tetrahedron or one coordinate octahedron. Their physical limiting angle is governed by the inverse Gauss metric, since the actual endpoints and geodesics lie in a regular chart. Both $u\cdot v$ and $(u\cdot w)(v\cdot w)$ are rational in either orbit. Since $M$ is irrational, physical orthogonality forces both rational terms to vanish individually. In the tetrahedron $u\cdot v$ is $-8/3$ or $-4/3$. In the coordinate octahedron it can vanish only when $v_0,v_3$ are antipodal on a coordinate line perpendicular to $v_1$. After a signed coordinate permutation take $v_1=e_1$ in the limit and $v_0=e_2$, $v_3=-e_2$. The normalized positive middle chord has a unit subsequential limit $W\perp e_1$ because a half-turn about $e_1$ changes only the other two components. Use the chart $\operatorname{Im}(q_*^{-1}N)$, in which the exact endpoint differences are $\sin r$ times the differences of the corresponding $v_j$. A geodesic of physical length $\ell$ in this chart has endpoint velocity in unit-interval parametrization equal to its coordinate displacement plus $O(\ell^2)$, by the coordinate geodesic equation. The displacement has norm comparable to $\ell$, so division by each leg's own length gives the limiting chord direction even for the collapsing middle leg. The two physical right joins require $W$ to be orthogonal in the inverse Gauss metric to $e_1-e_2$ and $-e_1-e_2$, hence to $e_1$ and $e_2$. The equation for $e_1$ gives $W\cdot w=0$ since $W\cdot e_1=0$ and $w_1\ne0$. The equation for $e_2$ then gives $W\cdot e_2=0$. Since $w_3\ne0$, this forces $W=0$, a contradiction.
+
+The same obstruction applies if exact native subdivisions of a physical leg are allowed. Finiteness of the composite endpoint actions implies that every action used on the shrinking path fixes $q_*$ for sufficiently small members. An action not fixing $q_*$ has a positive limiting displacement, uniformly over the finite set. Thus every native vertex has the same height $\langle q_*,N\rangle$, since orthogonal actions fixing $q_*$ preserve that inner product. On the physical body the function $1-\langle q_*,N\rangle=\tfrac12|N-q_*|^2$ has positive definite Hessian $(dN)^*dN$ at the limiting base. It is strictly convex along sufficiently short induced geodesics in a common neighborhood. Along each positive leg with equal-height ends, the value of this function at every interior point is strictly below the endpoint value. An extra positive subdivision would place a native vertex at such an interior point, contradicting its preserved height. At a fixed starting point $p_*$ this also gives an order-$L$ obstruction for registered waypoint approximation. If all the candidate normals are sufficiently close to $q_*$, every used action fixes $q_*$, so all candidate normals have the same distance to $q_*$. If the first two candidates both match the corresponding actual vertices to normal-chord error at most $e$, then the true first step has normal-chord length at most $2e$. The actual first step has physical length $AL$ with $A>0$ fixed. The local inverse Gauss estimate therefore forces $e\ge cL$ for some $c>0$.
+
+<a id="ou-closed-error-exact-holonomy"></a>[The length needed for a closed error to rotate the frame](appendix-g-frame-and-spinor-rotation-costs.md#ou-closed-error-exact-holonomy) · <a id="ou-bilateral-closed-error-length"></a>[Closed errors on both sides of a spinor](appendix-g-frame-and-spinor-rotation-costs.md#ou-bilateral-closed-error-length)
