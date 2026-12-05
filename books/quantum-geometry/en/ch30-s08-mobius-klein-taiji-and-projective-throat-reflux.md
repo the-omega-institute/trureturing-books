@@ -435,6 +435,38 @@ In corner order the input $(0,1,\omega,\omega^2)/\sqrt3$ gives weights $1/3,0$, 
 For a normalized $z$, averaging $\langle z,sz\rangle=1-|z_j-z_k|^2$ over the six transpositions $s=(jk)$ gives $(2+|\sum z_j|^2)/6$. Choose $s$ with overlap at least $1/3$. Pair each even $g$ with $gs$. Convexity of trace distance and the pure-state distance formula give error at least $(1-\sqrt{1-9^{-m}})/2$ for $m$ identical inputs. To read parity exactly, prepare the two different Hadamard rays $(1,1,-1,-1)/2$ and $(1,-1,1,-1)/2$ and measure each register in the Hadamard basis. The two ordered outcomes identify the induced permutation of all three pair partitions. Every corner transposition swaps two partitions, so their permutation reports the transport sign. [Product preparation and finite-copy error](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433345298)
 :::
 
+::: {.theorem #thm-klein64-optimal-parity-exponent title="Optimal asymptotic error for repeated four-corner probes" status="written-proof" proof="pf-klein64-optimal-parity-exponent" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Optimal asymptotic error for repeated parity probes" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
+Draw one corner permutation uniformly and apply it to $m$ copies of the same unit pure state in $\mathbb C^4$ with the standard inner product. Let $E_m$ be the minimum probability of guessing the wrong parity, optimized over joint measurements and over the input state for each $m$. Let $c$ be the unique real root in $(0.1184273103,0.1184273104)$ of $c(c+2)^3(1-c)^2+(c+1)^2=4c(c+2)^2$. Then
+$$
+\lim_{m\to\infty}E_m^{1/m}=\delta^2\simeq 0.411328442,\qquad
+\delta=\min_{\|\psi\|=1}\max_{g\in S_4\setminus A_4}|\langle\psi,g\psi\rangle|=\frac{2}{3+c}.
+$$
+:::
+
+::: {.proof #pf-klein64-optimal-parity-exponent}
+Fix an input $\psi$ and choose an odd permutation $g$ attaining its largest overlap magnitude $s$. Pair each even $h$ with $hg$. The two outputs have overlap magnitude $s^m$ on $m$ copies. Convexity of trace distance and the minimum error formula for two pure states give the lower bound $(1-\sqrt{1-s^{2m}})/2\ge s^{2m}/4$. Conversely, compactness of the unit sphere gives a state with $s=\delta$. Keep one representative of each distinct ray in its even orbit. The Gram matrix of their $m$-fold tensor powers tends to the identity since distinct rays have overlap magnitude strictly below one. Project onto the span of these tensor powers. This accepts every even output. Once the least Gram eigenvalue is at least $1/2$, the projection formula with the inverse Gram matrix bounds the false acceptance probability of any odd output by $2\cdot12\,\delta^{2m}$. Each parity has prior $1/2$, hence $\delta^{2m}/4\le E_m\le 12\delta^{2m}$ for all sufficiently large $m$. [Orbit and error bounds](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433425344)
+
+An explicit probe attains $\delta$. In the orthonormal Hadamard basis used above, set $b=1/(2+c)$ and take
+$$
+\psi=\frac{(\sqrt{bc},\,u,\,\sqrt b,\,i\sqrt c)}{\sqrt{(1+b)(1+c)}},
+\qquad u=\frac{1-c}{2\sqrt b}+i\frac{1-b}{2\sqrt c}.
+$$
+The root equation gives $|u|^2=1$. For a general unit input let $a$ be the weight on the constant direction, $v_i$ the other three amplitudes, $q_i=|v_i|^2$, and $h_i=\operatorname{Re}(\bar v_jv_k)$ for cyclic indices. For each partition line $i$, two transpositions exchange the other lines with equal signs. Two four-cycles exchange them with opposite signs and negate line $i$. The largest overlap magnitudes for these two pairs are respectively
+$$
+a+q_i+2|h_i|,\qquad \sqrt{(a-q_i)^2+4(q_jq_k-h_i^2)}.
+$$
+Apply the formulas to the unnormalized amplitudes, then divide by $(1+b)(1+c)$. All three transposition maxima have numerator $D=1+bc$. The four-cycles fixing the lines of weights $1,c$ also attain $D$. For weight $b$ their squared numerator falls short of $D^2$ by $2(1-b)[1-c(b+2)]>0$. Across all twelve odd permutations the maximum is therefore $D/[(1+b)(1+c)]=2/(3+c)$. [Algebraic probe and overlap calculation](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433468555)
+
+The global lower bound has a computer-assisted written proof using rational intervals. Order the three normalized weights as $x\le y\le z=1-a-x-y$ and call their opposite real inner products $r,s,t$. Changing amplitude signs preserves the maximum overlap and allows $r,s\ge0$. The three complex amplitudes are planar vectors, so their real Gram determinant $G=xyz+2rst-xr^2-ys^2-zt^2$ vanishes. At $T=641348926/10^9>2/(3+c)$, subdivide the mass simplex with integer arithmetic, discarding boxes excluded by the two overlap bounds or the Gram relation. Checking 51,399 boxes encloses every point of maximum overlap at most $T$ within coordinatewise distance $4/10^6$ of $(33955,71932,286719)/10^6$ in $(a,x,y)$. The original Gram relation and overlap bounds also enclose $r,s,t$ in rational intervals.
+
+Inside the resulting six-dimensional box the algebraic probe attains $\delta,\delta,\delta,\delta,\delta^2,\delta^2$ on the following functions, in order,
+$$
+a+x+2r,\quad a+y+2s,\quad a+z+2t,\quad a+z-2t,\quad
+(a-x)^2+4(yz-r^2),\quad (a-z)^2+4(xy-t^2).
+$$
+Append $G$ as a seventh function. Average the seven gradient rows along the segment from the algebraic probe's coordinates to any point of equal or smaller maximum overlap. The matrix times the displacement gives six nonpositive differences followed by zero. Rational interval bounds on the gradient entries show that the six signed maximal minors obtained by deleting each of the first six rows in turn are all negative. The cofactor relation among the rows therefore forces all six differences to vanish. Full column rank gives zero displacement and proves the global optimum. The fixed verifier reproduces the root enclosure, subdivision and cofactor signs. [Global proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7433519325) · [Rational interval verifier](https://github.com/the-omega-institute/trureturing-experiments/tree/d7f8a99bc94072b6222755f24d8a07031e12305f/experiments/octarcon-parity-rate)
+:::
+
 ### Global parallel address operators
 
 Fix a subgroup $H$ of the tetrahedral permutation group $S_4$. A parallel operator must return to its original value along every loop of the covering surface. This requirement includes loops around handles as well as loops around punctures.
