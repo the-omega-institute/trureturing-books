@@ -16487,6 +16487,19 @@
       "line": 120,
       "signature": "theorem unit_perpendicular_pair (a b : Space) : ∃ n : Space, ‖n‖ = 1 ∧ ⟪a, n⟫_ℝ = 0 ∧ ⟪b, n⟫_ℝ = 0"
     },
+    "D5/S3/Geometry/UnitQuaternions/AlternatingAddressCommutant.alternating_commutes_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/AlternatingAddressCommutant",
+      "name": "D5.S3.Geometry.UnitQuaternions.AlternatingAddressCommutant.alternating_commutes_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:15a345a11dc67053c89f6eec8523d197203b927aa0a1f37055c2cdfe6868c15e",
+      "line": 39,
+      "signature": "theorem alternating_commutes_iff (A : Operator) : A ∈ fixedAlgebra (fun q : alternatingGroup Corner => (q : Equiv.Perm Corner)) ↔ ∀ p : Equiv.Perm Corner, (transport p).permMatrix ℚ * A = A * (transport p).permMatrix ℚ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity.frame_recovery": {
       "module": "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity",
       "name": "D5.S3.Geometry.UnitQuaternions.BlindAxisFidelity.frame_recovery",

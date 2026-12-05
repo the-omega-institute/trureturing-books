@@ -521,6 +521,10 @@ $$
 两个四面体承载同一个四标号置换作用的两个副本。在地址有序对的每个轨道上，全局矩阵可独立指定一个有理元素。因此全局维数等于四标号有序对轨道数的四倍，即 $(4/|H|)\sum_{g\in H}|\operatorname{Fix}(g)|^2$，得到维数一列。非传递子群要么包含在某个顶点的稳定子群中，要么分别保持两对标号。传递子群的阶为 $4,8,12$ 或 $24$。四阶时为循环群或正则 $V_4$，八阶时为 Sylow 子群，十二阶时为指数二子群。由此穷尽表中各项。全部 64 个算子全局平行需要 24 层，而它们[跨过四个锥点延拓](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-cone-address-extension)只需两层。[余类覆盖与最小代价](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7431132622)
 :::
 
+::: {.theorem #thm-klein64-even-address-commutant title="一个地址寄存器上的偶置换与全置换" lean="D5/S3/Geometry/UnitQuaternions/AlternatingAddressCommutant.alternating_commutes_iff"}
+以同一方式重标两份四角坐标。八个地址上的有理矩阵与每个偶置换的输运矩阵交换，当且仅当它与全部四角置换的输运矩阵交换。
+:::
+
 ::: {.theorem #thm-klein64-address-register-recovery title="从地址寄存器恢复输运群" status="written-proof" proof="pf-klein64-address-register-recovery" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 30.8, Recovering holonomy from address registers" request="https://github.com/the-omega-institute/trureturing-requests/issues/1568"}
 记四个角标的空间为 $U=\mathbb Q^4$，两个对跖配对的四面体合成 $W=U\oplus U$。角标置换在两个直和项上作相同的置换。上表十一类子群给出十种有理代数 $\operatorname{End}_H(W)$ 的同构类型，仅 $A_4$ 与 $S_4$ 同型。在已标记的角标基底中，该代数在 $S_4$ 共轭作用下的逐点稳定子就是 $H$，唯一例外是 $A_4$ 的稳定子扩大为 $S_4$。若两个寄存器同步经历同一置换，$\operatorname{End}_H(W^{\otimes 2})$ 的逐点稳定子总是恰好等于 $H$。
 

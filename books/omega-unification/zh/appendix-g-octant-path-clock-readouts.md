@@ -86,7 +86,7 @@ $$
 
 <a id="ou-angular-clock-mixture"></a>
 
-**同一个角向信号能否分清“共用零点”“使用其共轭”和“另抽零点”？** 使用[四位角向查找表](ch15-s05-s02-prime-octant-records.md#ou-nested-phase-address)，用同一条射线分别在原坐标和循环坐标 $(y,z,x)$ 下读出 $z_0,z_3$。两种制备的 $256$ 个胞概率相差 $\epsilon W$。$W$ 仅在地址 $51,55,59$ 的三行分别取 $(0,1,-1,0),(-1,0,1,0),(1,-1,0,0)$，四列按末位排序。取非零 $\epsilon$ 使两表都非负。使用共用相位基准，逐项相加给出 $\mathbb E(z_0\overline{z_3})$ 的增量 $i\delta$，其中 $\delta=16\epsilon/5$。[六个胞的相位值与符号](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436566197)
+**同一个角向信号能否分清“共用零点”“使用其共轭”和“另抽零点”？** 使用[四位角向查找表](ch15-s05-s02-prime-octant-records.md#ou-nested-phase-address)，用同一条射线分别在原坐标和循环坐标 $(y,z,x)$ 下读出 $z_0,z_3$。两种制备都在第四层角向子胞的内部抽取射线，边界的概率为零。两种制备的 $256$ 个胞概率相差 $\epsilon W$。$W$ 仅在地址 $51,55,59$ 的三行分别取 $(0,1,-1,0),(-1,0,1,0),(1,-1,0,0)$，四列按末位排序。取非零 $\epsilon$ 使两表都非负。使用共用相位基准，逐项相加给出 $\mathbb E(z_0\overline{z_3})$ 的增量 $i\delta$，其中 $\delta=16\epsilon/5$。[六个胞的相位值与符号](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436566197)
 
 沿用[宽度一的零点钟](#ou-angular-prime-jump)。书中经典 RH 定理 [@thm-ou-ch03-imported-rh] 给出临界线上的带符号纵坐标，制备按重数赋予每次出现概率 $1/[Z(1+\gamma^2)]$。记 $F(t)=\mathbb E e^{it\Gamma}$。两种角向制备均先以固定概率 $d,c,r$ 独立于角向地址选择钟分支，其中 $r=1-d-c$。在每个正概率分支内，独立于角向地址，从上述完整带符号零点律抽取 $\Gamma_1$。直接分支令 $\Gamma_2=\Gamma_1$，共轭分支令 $\Gamma_2=-\Gamma_1$，重抽分支从同一分布再独立抽取 $\Gamma_2$，允许偶然重合或互为相反数。带符号延迟 $(u,v)$ 在相对相位中引入因子 $e^{iu\Gamma_1-iv\Gamma_2}$。
 
