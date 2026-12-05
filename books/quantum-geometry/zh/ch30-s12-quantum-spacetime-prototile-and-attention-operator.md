@@ -346,6 +346,10 @@ $$
 
 在原胞中怎样用这个引理？固定 $M\ge1$ 且 $\gcd(M,42)=1$，取 $X=64^t$。在 $X\le h<2X$ 中，满足 $M\mid A$ 的父地址构成步长 $M$ 的一列，每个地址的六十四进制首位都是哨兵 $1$。写 $B=2m$，则 $m=32h+21$ 为奇数，且 $2m\equiv21\pmod M$。因此这些 $m$ 构成与步长 $32M$ 互素的等差列。取 $Y=64X+21$，记项数为 $N$。当 $t$ 增大时，$N$ 与 $X/M$ 相差至多 $1$，而 $\sum_{d\le Y}1/d\le1+\ln Y$。又因 $d\ge3$ 时 $1/d^2<1/(d(d-1))$，平方倒数之和至多 $7/4$。因此对充分大的 $t$，引理给出同一个父地址，使 $D(B)=\tfrac32D(m)<3$，而由 $M\mid A$ 得 $D(A)\ge D(M)$。从这一步比较两条零门射线的极小深度，还需用 [§22.4](ch22-s04-critical-line-and-rh.md#ex-robin-5040-threshold) 的逐帧增量。[极小深度差的手工推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7392631939)
 
+同一个深度 $t-1$ 的父地址 $b$ 有 $64$ 个可能的子地址 $q_s=64b+s$。取 $S=\{1,8,57,26\}$，记 $m(q)$ 为从 $q$ 补零所得整条射线的最低 Robin 余量，$A_t=e^\gamma\ln(t\ln64)$。在任意给定的有限前缀内选择同一个 $b$，四条射线中最高的余量最低点可以降到哪里？当 $t\to\infty$，有 $A_t-\min_b\max_{s\in S}m(q_s)\sim(505856\,A_t/25725)^{1/4}$。四个门差共有的奇素因子决定常数，其余小素数可用中国剩余定理分配到四个子地址。[四胞首项的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430850779)
+
+一次方向测量给出另一种读法。沿一个固定标号记录每层的实际父地址，再为这个父地址计算全部 $64$ 个可能子址的 $X_s=A_t-m(q_s)$ 和 $W_s=A_t-R(q_s)$。方向每层只进入其中一个子胞。对每个固定 Bloch 输入及几乎每条测得的方向，若 $s\ne v$，截至第 $T$ 层的乘积均值在 $T\to\infty$ 时趋于 $6\sum_{d\mid\mathrm{odd}(|s-v|)}d^{-3}$，其中 $\mathrm{odd}$ 表示奇部。例如门 $8,26$ 给出 $56/9$，门 $1,8$ 给出 $6(1+7^{-3})$。若 $64$ 个通道曾被同一个未知置换打乱，$W_s$ 的均值可识别零门及各非零门的二进尾零数，与零门的 $X$ 乘积均值则确定门号的奇部。这能恢复全部门号，即使每次读数都承受绝对值至多 $2^{-22}$ 的误差。[§39.11 的原胞蓝图](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) · [逐方向校准与误差界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430927825)
+
 在第三张预设实验卡中对比克莱因喉道奇偶穿行下的 $720^\circ$ 玻色相融与 $360^\circ$ 费米泡利排斥：
 
 ::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" preset="klein-throat-parity-boson-fermion-split" height="540"}
