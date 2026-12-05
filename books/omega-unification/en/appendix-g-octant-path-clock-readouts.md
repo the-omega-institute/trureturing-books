@@ -116,7 +116,7 @@ Use the first ten thousand positive ordinates with their $3\cdot10^{-9}$ error b
 
 <a id="ou-height-dependent-angular-clock"></a>
 
-**What can the two ports read when branch probabilities depend on zero height?** Use the same-ray angular instrument of [@prop-ou-angular-clock-mixture]. Perturb the probabilities on the six signed cells of the four-digit lookup so that the two angular preparations differ by $i\delta$ in the mean of $z_0\overline{z_3}$, with $\delta\ne0$ and a common phase reference at the ports. The clock preparation is independent of the geometric address. Delays $(u,v)$ multiply the relative phase by $e^{i(u\Gamma_1-v\Gamma_2)}$. Use one fixed nonzero gain across settings and the same additive offset for the two preparations at each setting. Subtract their imaginary-quadrature population means and divide by the nonzero zero-delay contrast to obtain the calibrated reading $Y(u,v)$. [Six-cell angular contrast](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436566197)
+**What can the two ports read when branch probabilities depend on zero height?** Use the same-ray angular instrument of [@prop-ou-angular-clock-mixture]. Both angular preparations sample the interiors of the level-four cells, assigning zero probability to boundary rays. Perturb the probabilities on the six signed cells of the four-digit lookup so that the two angular preparations differ by $i\delta$ in the mean of $z_0\overline{z_3}$, with $\delta\ne0$ and a common phase reference at the ports. The clock preparation is independent of the geometric address. Delays $(u,v)$ multiply the relative phase by $e^{i(u\Gamma_1-v\Gamma_2)}$. Use one fixed nonzero gain across settings and the same additive offset for the two preparations at each setting. Subtract their imaginary-quadrature population means and divide by the nonzero zero-delay contrast to obtain the calibrated reading $Y(u,v)$. [Six-cell angular contrast](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436566197)
 
 Take the book’s frozen classical Riemann hypothesis theorem [@thm-ou-ch03-imported-rh] as input. Write $0<\gamma_1<\gamma_2<\dots$ for the distinct positive zero heights and $m_k$ for the multiplicity at $\gamma_k$. The full signed width-one zero law assigns half the pair mass $w_k=2m_k/[Z(1+\gamma_k^2)]$ to each sign, with $Z=\xi'(3/2)/\xi(3/2)$ normalizing the full spectrum so that $\sum_k w_k=1$. For a draw $\Gamma$ from this law, write $F(t)=\mathbb E\cos(t\Gamma)=\sum_k w_k\cos(t\gamma_k)$.
 
@@ -125,13 +125,13 @@ Draw $\Gamma_1$ from the full law. Given $|\Gamma_1|=\gamma_k$, set the second c
 ::: {.proposition #prop-ou-height-dependent-angular-clock title="Height-dependent zero-clock preparations and diagonal readouts" status="written-proof" proof="pf-ou-height-dependent-angular-clock" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436945249" request="https://github.com/the-omega-institute/trureturing-requests/issues/1607"}
 1. The clocks have the same signed marginal law if and only if $r_k=r$ for $w_k$-almost every height, that is, at every distinct height of positive mass. The split $d_k+c_k=1-r$ is then arbitrary at each height.
 2. Under that equal-marginal condition, changing the direct–conjugate split on finitely many actual zero pairs adds only a finite trigonometric polynomial to $Y$ along any affine delay scan. The slope jumps agree at every position where the one-sided slopes exist, so every finite collection of jump coordinates agrees. At $r=0$, changing the split at the distinct heights reached by the first $10\,000$ positive ordinates counted with multiplicity lets the two values of $d$ differ by more than $0.99416$.
-3. Whenever $\Delta_a=1+F(2a)-2F(a)^2=2\operatorname{Var}(\cos(a\Gamma))>0$, the diagonal settings $(a,a)$ and $(a,-a)$ recover the redraw fraction exactly.
+3. Suppose the two clocks have equal signed marginals. Whenever $\Delta_a=1+F(2a)-2F(a)^2=2\operatorname{Var}(\cos(a\Gamma))>0$, the diagonal settings $(a,a)$ and $(a,-a)$ recover the redraw fraction exactly.
 
    $$
    r=\frac{1+F(2a)-Y(a,a)-Y(a,-a)}{\Delta_a}.
    $$
 
-   At $a=(\log 2)/3$, $\Delta_a>1.0940$. Set $B(t)=Y(t/2,t/2)-rF(t/2)^2$. For every $T>0$, its normalized triangular average $M_T=\frac{2}{T}\int_0^T (1-t/T)B(t)\,dt$ satisfies
+   At $a=(\log 2)/3$, $\Delta_a>1.0940$. Under the same equal-marginal assumption, let $B(t)=Y(t/2,t/2)-rF(t/2)^2$. For every $T>0$, its normalized triangular average $M_T=\frac{2}{T}\int_0^T (1-t/T)B(t)\,dt$ satisfies
 
    $$
    0\le M_T-d\le c\min\!\left(1,\frac{4}{(\gamma_1T)^2}\right).

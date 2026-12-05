@@ -116,7 +116,7 @@ $$
 
 <a id="ou-height-dependent-angular-clock"></a>
 
-**分支概率随零点高度变化时，双端口能读出什么？** 沿用 [@prop-ou-angular-clock-mixture] 的同射线角向双端口。对四位查表的六个带符号单元作概率扰动，使两个角向制备的 $z_0\overline{z_3}$ 均值之差为 $i\delta$，其中 $\delta\ne0$，两端口共用相位参考。钟的制备独立于几何地址。延迟 $(u,v)$ 引入相对相位因子 $e^{i(u\Gamma_1-v\Gamma_2)}$。各设置共用一个固定的非零增益，同一设置的两种角向制备共用加性偏置。取两种制备的虚部总体均值之差，再除以非零的零延迟对比值，读出标定量 $Y(u,v)$。 [角向对比的六单元构造](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436566197)
+**分支概率随零点高度变化时，双端口能读出什么？** 沿用 [@prop-ou-angular-clock-mixture] 的同射线角向双端口。两种角向制备均在第四层胞的内部取样，边界射线概率为零。对四位查表的六个带符号单元作概率扰动，使两个角向制备的 $z_0\overline{z_3}$ 均值之差为 $i\delta$，其中 $\delta\ne0$，两端口共用相位参考。钟的制备独立于几何地址。延迟 $(u,v)$ 引入相对相位因子 $e^{i(u\Gamma_1-v\Gamma_2)}$。各设置共用一个固定的非零增益，同一设置的两种角向制备共用加性偏置。取两种制备的虚部总体均值之差，再除以非零的零延迟对比值，读出标定量 $Y(u,v)$。 [角向对比的六单元构造](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436566197)
 
 以书中已冻结的经典黎曼猜想 [@thm-ou-ch03-imported-rh] 为输入。设 $0<\gamma_1<\gamma_2<\dots$ 为零点的不同正高度，$m_k$ 为 $\gamma_k$ 处的重数。宽度一的完整带符号零点律在 $\pm\gamma_k$ 各放一半的配对质量 $w_k=2m_k/[Z(1+\gamma_k^2)]$，其中 $Z=\xi'(3/2)/\xi(3/2)$ 为全谱归一化常数，故 $\sum_k w_k=1$。记 $\Gamma$ 为从此律所抽的纵坐标，$F(t)=\mathbb E\cos(t\Gamma)=\sum_k w_k\cos(t\gamma_k)$。
 
@@ -125,13 +125,13 @@ $$
 ::: {.proposition #prop-ou-height-dependent-angular-clock title="高度依赖的零点钟制备与对角读数" status="written-proof" proof="pf-ou-height-dependent-angular-clock" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436945249" request="https://github.com/the-omega-institute/trureturing-requests/issues/1607"}
 1. 两只钟的带符号边缘律相同，当且仅当 $r_k=r$ 对权重 $w_k$ 几乎处处成立，即在每个正质量的不同高度上成立。此时各高度可任意分配 $d_k+c_k=1-r$。
 2. 在上述等边缘条件下，只在有限个实际零点共轭对的高度改变直接与共轭的分配，沿任意仿射延迟扫描只会给 $Y$ 加上有限三角多项式。故凡两侧斜率存在之处，斜率跳跃均相同，任取有限个跳跃坐标所得读数也相同。在 $r=0$ 时，改变按重数计的前 $10\,000$ 个正纵坐标所及的不同高度，可使两个制备的 $d$ 相差超过 $0.99416$。
-3. 当 $\Delta_a=1+F(2a)-2F(a)^2=2\operatorname{Var}(\cos(a\Gamma))>0$ 时，两种对角设置 $(a,a)$ 与 $(a,-a)$ 精确给出重抽率
+3. 假定两只钟的带符号边缘律相同。当 $\Delta_a=1+F(2a)-2F(a)^2=2\operatorname{Var}(\cos(a\Gamma))>0$ 时，两种对角设置 $(a,a)$ 与 $(a,-a)$ 精确给出重抽率
 
    $$
    r=\frac{1+F(2a)-Y(a,a)-Y(a,-a)}{\Delta_a}.
    $$
 
-   取 $a=(\log 2)/3$ 时，$\Delta_a>1.0940$。令 $B(t)=Y(t/2,t/2)-rF(t/2)^2$。对任意 $T>0$，其归一化三角窗平均 $M_T=\frac{2}{T}\int_0^T (1-t/T)B(t)\,dt$ 满足
+   在同一等边缘条件下，取 $a=(\log 2)/3$ 时，$\Delta_a>1.0940$。令 $B(t)=Y(t/2,t/2)-rF(t/2)^2$。对任意 $T>0$，其归一化三角窗平均 $M_T=\frac{2}{T}\int_0^T (1-t/T)B(t)\,dt$ 满足
 
    $$
    0\le M_T-d\le c\min\!\left(1,\frac{4}{(\gamma_1T)^2}\right).
