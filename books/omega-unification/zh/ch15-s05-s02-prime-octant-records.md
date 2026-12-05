@@ -772,6 +772,30 @@ $$
 最后在 $[-\lfloor\sqrt N\rfloor,\lfloor\sqrt N\rfloor]^4$ 枚举平方范数为 $N$ 的互素整数四元组，认同相反号。对每组用整数 Hamilton 乘法计算 $(1,\boldsymbol\epsilon)q(1,-\boldsymbol\delta)$，两组三分量符号独立取遍。$N=1,\ldots,7$ 时每个输入所得射线数依次为 $12,12,48,12,32,48,48$；$N=8$ 无互素代表。$N=9$ 的有理单位输入 $(2,2,1,0)/3$ 给出 $64$ 条射线，两条不同输出间最大的平方保真度为 $289/324$。这里最小化的是输入方向的互素代表范数。[中点处范数 $18$ 的实验](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker)另要求实际整数载荷通过全部整除门并能识别空拍；要在整数寄存器上实施本段的射影测试，可先将代表乘四以清除门矩阵的分母。[群论证明与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437830448)
 :::
 
+<a id="ou-optimal-hexagram-line-gap"></a>
+
+**观察者量取输出方向要精确到什么程度？** 保留前文全部 $64$ 个候选地址，对一个已标定输入施加所选有理旋子，在同一标架中读出整条四元数射影直线。两条直线取单位代表，以 $\arccos|\langle u,v\rangle|$ 计角。两个不同标签若给出同一输出，其夹角为零。读数角误差严格小于最近两条输出线夹角的一半时，取最近者就能唯一译码。达到半角时，最近一对的中点与两种标签都相容。
+
+::: {.proposition #prop-ou-optimal-hexagram-line-gap title="六十四个双侧门输出方向的最优角分离" status="written-proof" proof="pf-ou-optimal-hexagram-line-gap" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Sharp angular resolution of a projective probe" request="https://github.com/the-omega-institute/trureturing-requests/issues/1631"}
+取遍实射影输入，所能达到的最大最小夹角为 $\Delta_*=\arccos((18+\sqrt5)/22)$，约 $23.10003^\circ$。一个取等输入为 $[22:1+3\sqrt5:7-\sqrt5:0]$。有理输入可逼近 $\Delta_*$，每个有理输入的最小夹角都严格较小。若要求不同标签之间最大的绝对重叠度至多为 $23/25$，则合格方向的互素整数代表最小平方范数为 $2105$，可取 $[30:30:17:4]$。
+:::
+
+::: {.proof #pf-ou-optimal-hexagram-line-gap}
+本节的原始推导与复算由 loning 贡献。
+
+沿用前文的正四面体群 $T$ 和卦旋子集 $S$。每个 $k\in T$ 均可写成某对 $a,a'\in S$ 的 $a^{-1}a'$，因为模 $V$ 总有一个非零剩余类，乘 $k$ 后仍然非零。左右两侧可独立选择。求最大绝对重叠度 $F(q)$ 因此只需比较 $u$ 与 $qv q^{-1}$ 的单位代表，取遍 $(u,v)\in T^2\setminus\{(1,1)\}$。记 $R$ 为 $q$ 诱导的旋转。比较纯坐标轴与体对角方向，可得 $F$ 是下列四者的最大值：$1/2$、$R$ 各项绝对值的最大值、各行或各列绝对值之和的最大值的一半，以及 $(1+\max_{\epsilon,\delta\in\{\pm1\}^3}\epsilon^\top R\delta)/4$。
+
+在 $R$ 任一侧乘立方旋转都保持这个最大值，输入取逆则转置 $R$ 并交换两因子。乘以距离最近的立方旋转的逆，使恒等元成为最近者之一。写 $q=[1:x:y:z]$，由立方共轭及取逆可令 $x\ge y\ge z\ge0$。分别与 $[1:1:0:0]$ 和 $[1:1:1:1]$ 比较，得到 $x\le\sqrt2-1$ 及 $x+y+z\le1$。
+
+取 $N=1+x^2+y^2+z^2$，$t=(18+\sqrt5)/22$。第一根轴的对角元和两组体对角方向给出 $NF\ge\max(U,V_0,W)$，其中
+$$
+U=1+x^2-y^2-z^2,\qquad V_0=1+xy+xz+yz,\qquad W=(1+(x-y)^2+2(x+y)-z^2)/2 .
+$$
+在所给输入处，三者均等于 $tN$，其余各对代入后给出 $F=t$。[整数区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/global-projective-probe.md)将 $[0,1/2]^3$ 对分，排除允许区域外的 $686$ 个方盒，在 $3775$ 个方盒内证明 $F\ge0.919822>t$，剩余 $55$ 盒到所给输入的最大坐标距离小于 $1/1000$。在该输入处，对每个指向允许侧的单位最大范数方向，$U-tN,V_0-tN,W-tN$ 中至少一个的方向导数达到 $1531/8000$。证书用有理区间检验这些方向所在的五个面。位移范数为 $s$ 时二次余项至多 $6s^2$，故凡 $0<s<1/1000$，至少一项严格为正。这也证明约化区域内取等点唯一。约化保持射影坐标的有理性，而有理方向稠密。
+
+最后，$[60:21:13:0]$ 的绝对重叠度为 $3873/4210<23/25$，平方范数为 $4210$。枚举此上界以内的互素整数代表，认同坐标置换与变号。这些对称由立方共轭、取逆和左乘 $i$ 生成，其中左乘 $i$ 在变号置换意义下交换实部与第一虚部。将 $F$ 公式的平方范数分母清除，便得到最小范数和命题中的代表，其绝对重叠度同为 $3873/4210$。[整数组合复算](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/global-projective-probe.md)
+:::
+
 ### 复位后在哪一拍读数，会改变哪些结论？ {#ou-octant-observation-window}
 
 `MODEL / ARGUED` 沿用[同终点两路的平行运输](#ou-octant-transport-memory)，在每个素数幂起点把切向复位为 $\mathbf j$。先走 $L$ 拍，再从随后的 $M$ 拍中等概率抽一拍读数。抽签与起点独立。随着 $M$ 增大，四个方向的概率都趋于 $1/4$，对所有起始相位、等候拍数 $L$ 和初始切向 $H^s\mathbf j$ 一致成立。即使算术样本固定，也能单靠延长观测窗口得到四向均匀分布。[平行运输的定拍复位实验](#ou-octant-transport-memory)在第 $q$ 拍出现的缺向说明，窗口宽度和等候时长是两个不同的实验参数。
