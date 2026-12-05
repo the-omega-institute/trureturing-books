@@ -758,6 +758,18 @@ $$
 
 在居中、宽度 $1/2$ 的全谱泊松律下，要以至少 $1-\eta$ 的固定概率看到一次点击，最低成本渐近为 $8Z\log(1/\eta)/[\delta\log(1/\delta)]$。每遍独立读一次即达到此值。若总成本已限制在此量级，则所有 $k\delta$ 一致趋于零，每组的负对数漏检率至多为 $(1+o(1))k\delta\log(1/\delta)/(8Z)$，把各组相加便得下界。对有有限非零二阶矩的固定高度律，逐遍独立读取需要 $\Theta(\delta^{-2})$ 遍；保留相位的最优成本为 $\Theta(\delta^{-1})$。事实上点击总概率不超过 $\mathbb E[\gamma^2]\delta^2(\sum k)^2/4$，而取固定 $s>0$ 使 $p(s)>0$，每组走最接近 $s/\delta$ 的整数遍，固定组数便能达到所需把握度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426563911)
 
+<a id="mirror-arc-qomega-waist-common-scale"></a>
+
+**模型 · 腰部和离腰部能用同一把钟尺吗？** 在[离腰部的构造](#ou-actual-geodesic-one-two-offwaist-equivalence)中，三段路线的最短腿长占比 $m$ 与 $L^2$ 同阶；在[腰部斜向构造](#ou-actual-geodesic-one-two-waist-oblique)中，$m$ 与 $L^4$ 同阶。两处均有端点、总长和带号旋量输运相同的一次与两次正交路径。采用书中固定长度单位，直接量取 $s=L^2m$。两组已构造的路径都满足 $C_2-C_3=2Q(v)s+O(s(L+m))$，其中 $Q(v)=|dN_p(v)|^2$。以同一带号高度覆盖两条路径，记 $D$ 为余弦亏损。对以零为中心、宽度 $1/2$ 的全谱泊松律，
+
+$$
+\lim_{L\to0}\frac{2ZD}{s\log(1/s)}=\kappa Q(v),\qquad Z=(2+\gamma_{\rm E}-\log(4\pi))/2 .
+$$
+
+固定对称谱律若有有限非零二阶矩 $M_2$，则 $\sqrt{2D/M_2}/(2s)$ 趋于同一值。这样无需先拟合最短腿的幂次，就可在各自容许的安装方向间比较局部法向变化。
+
+沿用[偶发换钟实验](#mirror-arc-qomega-route-clock-refresh)。若 $m\sim\beta L^k$，离腰时 $k=2$，腰部斜向时 $k=4$。各路径的原始时延都渐近于 $\kappa Q(v)L^2/2$。独立重抽两高度与共钟的亏损之比，在全谱律下渐近于 $1/[(k+2)m]$，有限二阶矩时渐近于 $1/(8m^2)$。保持共钟首项系数分别要求刷新概率为 $o(m)$、$o(m^2)$；对腰部斜向构造，以总长表示就是 $o(L^4)$、$o(L^8)$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426928793)
+
 #### 腰部斜向出发时的精确带号等价 {#ou-actual-geodesic-one-two-waist-oblique}
 
 在腰部选取定向出发标架，令子午分量 $a_1=\langle e_1,U\rangle$、$a_3=\langle e_3,U\rangle$ 满足

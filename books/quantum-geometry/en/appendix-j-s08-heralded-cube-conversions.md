@@ -2,6 +2,8 @@
 
 A device receives $n$ identical copies of a pure qubit at an unknown vertex of the Bloch cube. It may report failure. When it reports success, it must return $m$ perfect copies of the antipodal qubit. What is its greatest success probability on the least favorable vertex? For eight inputs and ten outputs the answer is $4/5$. The same two-dimensional calculation works for arbitrary positive integers $n,m$. The underlying graph and the reversible six-copy case appear in [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code).
 
+For a prescribed output count $m=6a+r\ge1$, $0\le r<6$, the least input count for an exact antipodal conversion is $6a+b_r$, where $(b_0,\ldots,b_5)=(0,5,6,6,6,6)$. [All deterministic copy conversions](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429154132)
+
 ::: {.theorem #thm-klein64-heralded-copy-frontier title="Optimal heralded cube antipode rates" status="written-proof" proof="pf-klein64-heralded-copy-frontier" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7429598049" request="https://github.com/the-omega-institute/trureturing-requests/issues/1534"}
 Put $a=\sqrt{2/3}$, $b=1/\sqrt3$, $g=(a^n,b^n)$, and $s=n+m$. The convex sets $C_k$ repeat with period twelve. If $k\equiv3\pmod6$, take the closed disk of radius $1/\sqrt3$ centered at zero. Otherwise, for both values $\beta=c\pm\sqrt{c^2+3}$ with $c=\cos(k\pi/2)$, take the convex hull of the points
 $$
@@ -35,3 +37,116 @@ For two polygons it suffices to test the outward edge normals of $D$ and $E$. If
 Here $g=(16/81,1/81)$. The vertices of $D$ are $(0,1),(\pm2/3,-1/3)$. Before scaling, $C_{18}$ has vertices $(\pm1,-1),(\pm1/3,1/3)$. In direction $w=(2,1)$ the supports are $h_D(w)=1$, $h_E(w)=7/27$, and $w\cdot g=11/27$. The support inequality gives $p\le(1-11/27)/(1-7/27)=4/5$.
 
 For attainability choose $e=(32/243,-1/243)\in E$ and $d=(112/243,19/243)\in D$. The latter lies on $2d_1+d_2=1$. Direct substitution gives $g=d/5+4e/5$. The two certificates therefore determine the optimal probability exactly.
+
+## Do the two addresses belong to the same tetrahedron?
+
+Write a Klein64 address as an ordered pair of cube vertices $(v,w)$. Send $n$ identical pure qubits at $v$ and $m$ at $w$, all subject to the same arbitrary unknown rotation, with no additional reference system. The product of the two tetrahedral signs is $(-1)^d$, where $d$ is the Hamming distance between the coordinate signs of $v$ and $w$. The two tetrahedra agree at even $d$.
+
+::: {.theorem #thm-klein64-relative-parity title="Reading relative tetrahedral parity without a reference" status="written-proof" proof="pf-klein64-relative-parity" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, Relative tetrahedral parity" request="https://github.com/the-omega-institute/trureturing-requests/issues/1545"}
+For every finite $n,m\ge1$, any error-free parity measurement is inconclusive on all 64 addresses. If a decision is compulsory, the optimal worst-case accuracy exceeds $1/2$ exactly when both registers have at least three copies. At $n=m=3$ it is $94/185$. It tends to one as $\min(n,m)$ tends to infinity.
+:::
+
+::: {.proof #pf-klein64-relative-parity}
+The squared spinor overlap is $c=1-d/3$. Average the measurement over the common rotation. The guarantee at the worst input survives averaging. Spins $n/2$ and $m/2$ couple without multiplicity, so an averaged measurement reads total spin $J=(n+m)/2-k$ and then randomizes its answer, with $0\le k\le\min(n,m)$. Whenever $v,w$ are distinct rays, every sector has positive probability. Indeed the equivariant map to this sector contracts $k$ pairs by the alternating determinant and symmetrizes the remaining spinors. It gives $[v,w]^k\operatorname{Sym}(v^{\otimes(n-k)}\otimes w^{\otimes(m-k)})$, which is nonzero. Distances one and two cover opposite parities and both meet every sector. Thus both conclusive effects of an averaged error-free measurement vanish on the signal space. Positivity gives the same conclusion before averaging, since averaging preserves the trace there. [Relative spin measurements](https://doi.org/10.1103/PhysRevA.70.032321)
+
+For a forced decision assign sector $k$ a mean answer $b_k\in[-1,1]$, with $+1$ for even distance. Put the larger register along the quantization axis. In the smaller register of size $s=\min(n,m)$, the number $\ell$ of down spins has probability $\binom{s}{\ell}c^{s-\ell}(1-c)^\ell$. Different $\ell$ have different total magnetic numbers, so they add incoherently in each sector probability. The mean answer is a polynomial in $c$ of degree at most $s$. To beat $1/2$ at each distance it must alternate strictly in sign at $1,2/3,1/3,0$, requiring at least three distinct real roots. Fair guessing attains $1/2$ when $s\le2$.
+
+For three copies in each register the sector probabilities have rows indexed by $d=0,1,2,3$ and columns by $k=0,1,2,3$. The binomial weights above times the squared Clebsch–Gordan coefficients give
+$$
+A=\begin{pmatrix}1&0&0&0\\61/108&37/108&1/12&1/108\\34/135&11/27&4/15&2/27\\1/20&1/4&9/20&1/4\end{pmatrix},\qquad B=\operatorname{diag}(1,-1,1,-1)A.
+$$
+The choice $b=(3/185,-1/5,349/555,-1)^T$ gives $Bb=(3/185)\mathbf1$. For the probability vector $\lambda=(19,63,72,31)^T/185$, one has $\lambda^TB=(0,0,0,-3/185)$. Thus the worst signed bias is at most $3/185$ for any $b$, and the displayed decision attains it. This gives accuracy $(1+3/185)/2=94/185$. Extra copies may be discarded. For convergence, a swap test on a pair has antisymmetric probability $d/6$. The four possible means are $1/6$ apart. Using the nearest mean after $s$ independent tests gives error at most $2\exp(-s/72)$ by Hoeffding's inequality. [Sector probabilities and rational bounds](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430713658)
+:::
+
+## Reading eight classes from 64 addresses {#sec-klein64-eight-orbit-readout}
+
+With twelve copies per vertex, the eight independent addresses have nonzero overlaps. A measurement allowed to return “inconclusive” can identify one vertex without error with optimal worst-case success $20/27$. For an ordered pair of independently prepared addresses the optimum is $400/729$. [Reciprocal states and Gram spectrum](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429121873) When only simultaneous relabeling is known, the optimal eight-class success probability is about $0.7219163$.
+
+Prepare two independent twelve-copy codewords from [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#thm-klein64-reversible-cube-code). Each vertex has a tetrahedral sign and a label in a four-element set. If the two registers share the same unknown permutation of those labels, only the two signs and the equality of the labels can be reported invariantly. There are eight classes. A conclusive measurement must identify the entire class correctly on every input. It may instead return “inconclusive.”
+
+::: {.theorem #thm-klein64-eight-orbit-optimum title="Exact unambiguous readout of eight address classes" status="written-proof" proof="pf-klein64-eight-orbit-optimum" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7430368985" request="https://github.com/the-omega-institute/trureturing-requests/issues/1539"}
+The optimal worst-case conclusive probability is the smaller eigenvalue $P$ of the real symmetric $2\times2$ matrix $F$ below. It satisfies $0.721916300268<P<0.721916300269$.
+:::
+
+::: {.proof #pf-klein64-eight-orbit-optimum}
+Within each sign set, the twelve-copy one-register Gram has diagonal one and off-diagonal $b=1/729$. Between opposite sign sets it has zero on equal labels and $a=64/729$ elsewhere. Average the successful output Gram over independent sign flips in the two registers. It then has the same $16\times16$ positive block $S$ for each sign pair, with zero entries between equal and unequal labels. Fourier transformation on the signs turns positivity of the failure Gram into $S\preceq H_e\otimes H_f$ for $e,f=\pm1$, where $H_e=(1-b)I+b\mathbf 1\mathbf 1^T+ea(\mathbf 1\mathbf 1^T-I)$. Conversely, positive success and failure Grams factor into vectors. Attaching distinct orthogonal flags and extending the isometry gives a measurement on the original 64 codewords.
+
+Average further under simultaneous label permutations and register exchange. The four equal pairs carry a constant line and the standard three-dimensional representation. The six symmetric unequal pairs carry constant, standard and two-dimensional components. The six antisymmetric unequal pairs carry standard and alternating-standard three-dimensional components. Thus the success eigenvalues are $A,B$ on the equal and unequal constant lines and $C,D,E$ on the equal, symmetric unequal and antisymmetric unequal standard copies. The two remaining components can take the maximum $M=u_+^2$. The probabilities on equal and unequal inputs are $(A+3C)/4$ and $(B+3D+3E+5M)/12$. Here $(l_+,l_-,u_+,u_-)=(924,540,664,792)/729$ are the constant and standard eigenvalues of $H_\pm$.
+
+Put $h=(l_eu_f+u_el_f)/2$, $z=(l_eu_f-u_el_f)/2$. Changing from the tensor basis to these class components gives the constant and standard upper bounds
+$$
+U=\tfrac12\begin{pmatrix}1&\sqrt3\\\sqrt3&-1\end{pmatrix},\quad W=\begin{pmatrix}1/\sqrt2&1/\sqrt2&0\\1/\sqrt2&-1/\sqrt2&0\\0&0&1\end{pmatrix},\quad T_{ef}=U^T\operatorname{diag}(l_el_f,u_eu_f)U,\quad N_{ef}=W^T\begin{pmatrix}h&0&z\\0&u_eu_f&0\\z&0&h\end{pmatrix}W.
+$$
+
+With $J=\operatorname{diag}(1/2,1/(2\sqrt3))$ and $K=\left(\begin{smallmatrix}\sqrt3/2&0\\0&1/2\\0&-1/2\end{smallmatrix}\right)$, set $F=J^TT_{--}J+K^TN_{+-}K+\operatorname{diag}(0,5M/12)$. For any unit $w=(x,y)^T$, test the two positive residuals on $Jw$ and $Kw$. Their bounds give $x^2 q_{\rm eq}+y^2 q_{\rm neq}\le w^TFw$. Minimizing yields the upper bound $P$.
+
+Choose its lowest eigenvector $w=(1,r)^T$, with $r=(F_{11}-P)/(-F_{12})$. Set $(A,B)=(T_{--}Jw)/(Jw)$ and $(C,D,E)=(N_{+-}Kw)/(Kw)$ by coordinatewise division. The eigenvector equation gives $q_{\rm eq}=q_{\rm neq}=P$. To check feasibility in all 64 inputs, the table gives the floors of $10^4$ times the successive leading principal minors after subtracting these diagonal success matrices. Each final zero holds exactly because the corresponding matrix annihilates $Jw$ or $Kw$. All proper leading minors are positive, so the Schur complements give positive semidefinite failure blocks. Exchanging the signs conjugates the standard block by $\operatorname{diag}(1,1,-1)$. The success eigenvalues are all positive, as their floors after multiplication by $10^4$ are $6938,4789,7312,7745,5708$.
+
+| $ef$ | $T_{ef}$ | $N_{ef}$ |
+| --- | --- | --- |
+| $++$ | 3299, 1948 | 2607, 303, 177 |
+| $+-$ | 2829, 1332 | 2764, 641, 0 |
+| $--$ | 3285, 0 | 2612, 217, 50 |
+
+These integer enclosures follow by evaluating the displayed matrices with rational intervals. Enclose each square root of a rational endpoint $c/d$ in $[j,j+1]/10^{16}$ with $j=\lfloor\sqrt{\lfloor10^{32}c/d\rfloor}\rfloor$. This gives $2.080428166<r<2.080428167$. The reconstructed Gram attains the upper bound. [Full block certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430368985) · [Independent bounds on the 16-dimensional problem](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430364645)
+:::
+
+This probability has algebraic degree eight over $\mathbb Q$. [Degree-eight certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430405768)
+
+## Reading the sign with a finite quantum reference
+
+Partition the eight cube vertices into two regular tetrahedra by the product of their coordinate signs. A sender prepares $n$ copies of a pure qubit at one vertex and transmits $r$ reference qubits prepared independently of the vertex. The receiver holds no ancillary system pre-entangled with the reference. Both groups undergo the same arbitrary unknown rotation $U\in SU(2)$. The receiver may report either sign or an inconclusive outcome. An incorrect sign must have probability zero at every vertex and orientation. Success is measured at the least favorable vertex and orientation.
+
+::: {.theorem #thm-klein64-quantum-reference title="Tetrahedral signs in an unknown orientation" status="written-proof" proof="pf-klein64-quantum-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.8, A finite reference for the tetrahedral sign" request="https://github.com/the-omega-institute/trureturing-requests/issues/1542"}
+If a shared signal-independent classical random label can select the reference preparation, positive success is possible exactly when $n\ge4$ and $r\ge4$. At $r=4$ and $n\ge4$ the optimal probability is
+$$
+p_{n,4}=\frac{n-3}{6(n+1)}.
+$$
+If each run uses a single fixed reference state with no external preparation label, positive success is possible exactly when $n\ge4$ and $r\ge6$. At $(n,r)=(4,6)$ the optimal worst-case success probability is $1/30$.
+:::
+
+::: {.proof #pf-klein64-quantum-reference}
+Fix one conclusive sign. Write $F$ for its four forbidden vertices and $\psi_i$ for their unit spinors. Choose a row $\langle M|$ of the square root of the corresponding effect and a pure component $\eta$ of the reference. For a two-component vector $y$ and a complex two-by-two matrix $g$, the amplitude $f(y,g)=\langle M,y^{\otimes n}\otimes g^{\otimes r}\eta\rangle$ is polynomial of bidegree $(n,r)$. Zero error gives $f(g\psi_i,g)=0$ on $SU(2)$ for each $i\in F$. Its Zariski closure is $SL_2(\mathbb C)$ because the complex span of $\mathfrak{su}(2)$ is $\mathfrak{sl}_2(\mathbb C)$ and the latter group is connected. Homogeneity extends the identity to all invertible $g$. On the hypersurface $[y,g\psi_i]=\det(y,g\psi_i)=0$, invertible $g$ form a dense subset on which $y$ is proportional to $g\psi_i$. This determinant is irreducible, and different forbidden rays give nonassociate factors. Hence
+$$
+f(y,g)=Q_F(y,g)h(y,g),\qquad Q_F(y,g)=\prod_{i\in F}[y,g\psi_i].
+$$
+A nonzero amplitude requires $n,r\ge4$. Zero error is a sum of nonnegative probabilities, so the argument applies to each positive-weight component of a mixed state. For continuous classical randomization take a common full-measure set of labels on a countable dense set of rotations, then use continuity.
+
+Let $s_F=\operatorname{Sym}(\bigotimes_{i\in F}\psi_i)$, using the average over permutations. At $g=u\alpha^T$ the left side becomes $\langle M,y^{\otimes n}\otimes u^{\otimes r}\rangle(\alpha^T)^{\otimes r}\eta$ and the right side contains $[y,u]^4\prod_i(\alpha^T\psi_i)$. For $r=4,5$, the remaining factor $h$ is at most linear in the entries of $g$. A nonzero such $h$ cannot vanish on every rank-one matrix, since these matrices span the matrix space. A row that succeeds on one component therefore has a nonzero measurement factor on the left. Fix $y,u$ where that factor is nonzero. For every pure component the reference polynomial $(\alpha^T)^{\otimes r}\eta$ is divisible by the forbidden quartic, including when the polynomial is zero. If one fixed preparation can report both signs, each component polynomial is divisible by two coprime quartics, and at least one polynomial is nonzero on a successful component. Their product has degree eight, excluding $r=4,5$.
+
+At $r=4$ we have $h=h(y)$. Separating variables in the rank-one identity forces the symmetric reference component of each successful input to be proportional to $s_F$. The row restricted to symmetric signal and reference tensors has polynomial proportional to $[y,u]^4h(y)$. These polynomials form the total spin $J=(n-4)/2$ subspace $W$. Multiplication by the fourth power of the invariant determinant embeds the degree $n-4$ binary forms equivariantly, and this spin occurs once in the tensor product. Polarizing in $u$ and evaluating on $g^{\otimes4}s_F$ recovers the full polynomial $Q_F(y,g)h(y)$ with the coefficient already determined on rank-one matrices. Thus only the two projected components contribute to a successful amplitude. The sum of row effects is at most the identity, so the compressed effect is bounded by the orthogonal projector $P_W$. Measuring $P_W$ with the unit reference $s_F/\|s_F\|$ attains that bound. [Optimal four-reference rate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430576838)
+
+Choose the desired vertex as quantization axis. The signal has magnetic number $j=n/2$. Only the $m=-2$ reference component can enter $J=j-2$. Rotational invariance gives the partial trace $\operatorname{tr}_{\rm ref}P_W=(n-3)I/(n+1)$, hence the acceptance coefficient on that component is $(n-3)/(n+1)$. For the forbidden unit Bloch vectors $v_i$ the spin-two coherent-state resolution with uniform sphere probability gives
+$$
+\|s_F\|^2=\frac5{16}\int_{S^2}\prod_i(1+x\cdot v_i)\,d\mu(x)=\frac19.
+$$
+The quadratic and quartic terms in the product have means $-2/3$ and $1/45$, and the odd terms average to zero. The squared brackets between the desired vertex and the forbidden spinors are $1,1/3,1/3,1/3$. The normalized reference therefore has weight $(1/27)/(1/9)=1/3$ at $m=-2$. Each classical branch can report only one sign. Choosing which sign to test with equal probability attains the formula, and averaging the two classes equally gives the matching upper bound. At $n=4$ the projector is the spin-two singlet test and the probability is $1/30$. [Normalization at the threshold](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430513660)
+
+Six reference qubits contain spin two with multiplicity $\binom61-\binom60=5$. Rotations act trivially on the multiplicity space. Pair two orthogonal multiplicity vectors with the two normalized quartic references and prepare their equal-amplitude superposition as one fixed pure state. The receiver reads the invariant multiplicity label and performs the corresponding singlet test on the spin-two factor and four signal copies. This gives $1/30$ on every vertex and orientation. Extra qubits may be discarded. [Fixed-reference obstruction and construction](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430534801)
+
+For the matching upper bound average the POVM over common rotations and bound the uniform vertex average on each pure token component $\eta$. A multiplicity row of a conclusive effect in total spin $J$ then acts on the four-copy signal space $V_2$ as a map $L:V_2\to V_J$. The four forbidden spinors to the fourth power span a hyperplane. Thus $L=hf^*$ for the unit normal $f$ to that hyperplane. The two sign lines carry the nontrivial one-dimensional characters in $V_2|_{A_4}=1'\oplus1''\oplus3$. Each allowed vertex has squared overlap $1/3$ with its sign normal.
+
+Write $\eta_j$ for the spin-$j$ component of the reference and $c_j$ for the corresponding part of the row. Clebsch–Gordan orthogonality gives $\|\Pi_jL\|_{HS}^2=(2J+1)\|(I\otimes\langle c_j|)\eta_j\|^2/(2j+1)$. The coefficient follows by summing squared norms over a spin-$j$ basis, which gives the projector rank $2J+1$. The highest-spin projection of $hf^*$ is the product of its two binary forms and is nonzero for a nonzero row. The six-qubit token has maximum spin three, so only $J=0,1$ contribute. Spin-zero rows consume at least $5\sum\|h\|^2$ of the token weight on the two orthogonal character lines of its spin-two sector.
+
+For $J=1$ the spin-three component has multiplicity one. Its sextic must be divisible by the forbidden quartic. The two quartics are coprime, so only one sign contributes and all its quadratic factors $h$ are proportional. Combine its rows into a single row $c$ of norm at most one, preserving the sum of squared effective norms. The restriction of $V_1$ to $A_4$ is irreducible. Therefore $\|\Pi_j(hf^*)\|^2_{HS}=(2j+1)\|h\|^2/15$ for $j=1,2,3$, by taking the partial trace of the spin-$j$ projector. The $j=2$ projection lies in the three-dimensional tetrahedral component, orthogonal to the spin-zero rows' two character lines. If $p_1,p_3$ are the token weights at spins one and three and $p_{2,3}$ is its weight on that three-dimensional component, Cauchy–Schwarz gives
+$$
+\sqrt5\,\|h\|=\sum_{j=1}^3\|(I\otimes\langle c_j|)\eta_j\|\le\sqrt{p_1+p_{2,3}+p_3}.
+$$
+The spin-zero and spin-one budgets accordingly give $5\sum\|h\|^2\le1$. Each row succeeds on four of eight vertices with squared overlap $1/3$, so the vertex average is at most $1/30$. The same bound holds on mixed tokens by positivity and averaging. [Sharp fixed-token upper bound](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430669634)
+:::
+
+::: {.corollary #cor-klein64-full-vertex-reference title="Identifying the full vertex with a finite reference" status="written-proof" proof="pf-klein64-full-vertex-reference" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7430674315" request="https://github.com/the-omega-institute/trureturing-requests/issues/1544"}
+For error-free identification of the actual cube vertex under a common unknown rotation, a known independent reference-preparation label permits positive worst-case success exactly for $n\ge7$ signals and $r\ge7$ reference qubits. At $r=7$ the optimum is $35(n-6)/(369(n+1))$. With a single fixed token the positivity threshold is $n\ge7$, $r\ge8$. The eight-port protocol below attains $(n-6)/(729(n+1))$ at $r=8$.
+:::
+
+::: {.proof #pf-klein64-full-vertex-reference}
+Each reported vertex $v$ has seven forbidden rays. Their seven distinct determinant factors divide its conclusive amplitude, so $n,r\ge7$. At $r=7$ the remaining factor depends only on the signal spinor. The preceding rank-one and polarization argument forces the symmetric reference component into the line of $s_v=\operatorname{Sym}(\bigotimes_{i\ne v}\psi_i)$ and the successful row into the minimum total spin $(n-7)/2$. One fixed preparation can test at most one vertex at $r=7$. Two active reports would require the nonzero degree-seven reference polynomial of a successful component to vanish at all eight roots.
+
+Choose $v$ as the north pole. The south pole and the two triples spaced by $120^\circ$ give the reference polynomial
+$$
+\frac{Y(2\sqrt2X^3+Y^3)(X^3-2\sqrt2Y^3)}{27}=\frac{2\sqrt2X^6Y-7X^3Y^4-2\sqrt2Y^7}{27}.
+$$
+Using $\|X^{7-k}Y^k\|^2=1/\binom7k$ gives $\|s_v\|^2=(8/7+49/35+8)/729=41/2835$. Its squared extreme coefficient before normalization is $8/729$, hence its normalized weight is $280/369$. The partial trace of the minimum-spin projector supplies the factor $(n-6)/(n+1)$. A labeled preparation tests one vertex. Uniformly choosing among the eight attains the worst-case upper bound from their average, giving the stated optimum and $35/2952$ at $n=7$.
+
+For a fixed token, send the ordered product of all eight vertex spinors. The receiver guesses $v$ uniformly, discards its reference port and projects the other seven onto their symmetric power. This step succeeds with probability $41/2835$ and prepares $s_v/\|s_v\|$. The minimum-spin test then gives the stated achievable rate and never reports a wrong vertex. [Seven-ray proof and resource bounds](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7430674315)
+:::

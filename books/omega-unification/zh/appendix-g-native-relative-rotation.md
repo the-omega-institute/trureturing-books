@@ -575,3 +575,160 @@ $$
 当 $aH\to\infty$ 时，置 $f_\theta(y)=2[\cos(3y/2)-\cos(y/2)]e^{i(1/2-\theta)y}$，它及其导数在实线上均一致有界。截掉的均值是 $\gamma>H$ 上 $e^{iu\gamma}f_\theta(a\gamma)/[Z(\gamma^2+1/4)]$ 求和的实部。将 Landau 累积和写成 $-\Lambda(m)t/(2\pi\sqrt m)+R_m(t)$，其中 $R_m(t)=O_m(\log^2(2+t))$。在 $(H,\infty)$ 上分部求和，主项积分为 $O_m(H^{-1})$，余项的边界贡献为 $O_m(H^{-2}\log^2(2+H))$，余项与权重导数相乘的积分为 $O_m((a/H+H^{-2})\log^2(2+H))$。这里利用了 $t\ge H\ge1$ 时权重导数的上界 $C(a/t^2+t^{-3})$。仅由 $aH\to\infty$ 即知总误差为 $o(a)$。除以 $q_H\to1$ 并利用全高度均值，得到第二种均值公式。
 
 截掉的 Poisson 概率质量为 $O(\log H/H)$。令 $h=aH\to\infty$，该质量与 $a\log(1/a)$ 的比值至多为 $(1+\log h/\log(1/a))/h$ 的常数倍，趋于零。由读数有界，条件二阶矩与原二阶矩之差为 $o(a\log(1/a))$，其中已包含除以 $q_H$ 的归一化效果。因此全高度方差及有界行变量中心极限定理同样适用，取样次数为 $n\sim s\log(1/a)/a$，估计量为 $\overline Y/a$。无需给 $h$ 附加发散速率条件。
+
+#### 尖锐截断下相邻差分的最优权重 {#ou-native-qian-prime-grid-optimal-stencil}
+
+采用同三次读数实现的两个读数 $D_j=2\cos(\gamma v)[\cos(aG\gamma)-1]$ 和 $D_{j+1}=2\cos(\gamma(v+a))[\cos(aG\gamma)-1]$。当 $aH\to h\in(0,\infty)$ 时，准入下的均值向量除以 $J_m a$ 后趋于 $c_h=(c_0,c_1)^T$，其中
+$$
+ c_0=\frac{2}{\pi}\int_0^h\frac{(1-\cos y)\cos(\theta y)}{y^2}\,dy,
+ \qquad c_1=c_0\big|_{\theta\mapsto1-\theta}.
+$$
+协方差矩阵除以 $a\log(1/a)$ 后趋于
+$$
+ K_h=\begin{pmatrix} d&e\\ e&d\end{pmatrix},\quad
+ d=\frac{1}{\pi Z}\int_0^h\frac{(1-\cos y)^2}{y^2}\,dy,\quad
+ e=\frac{1}{\pi Z}\int_0^h\frac{(1-\cos y)^2\cos y}{y^2}\,dy.
+$$
+积分取实际高度 $h=aH$ 时，收敛关于网格余位及任意紧致正高度区间一致。均值分别用包络 $-2(1-\cos y)e^{-i\theta y}$ 和 $-2(1-\cos y)e^{i(1-\theta)y}$ 代入有限高度 Landau 计算。混合二阶矩用余弦积化和差公式，差频积在非对角积分中给出 $\cos y$，和频积使用 $m^2$ 处的 Landau 估计，贡献为 $O_m(a)$。对角计算相同，差频取零。均值的乘积均为 $O_m(a^2)$。
+
+两个特征值 $\lambda_\pm=d\pm e$ 严格为正，因为被积函数 $(1-\cos y)^2(1\pm\cos y)/y^2$ 非负且在子区间严格为正，并有 $c_0+c_1=C_h(\theta)>0$。对 $n\sim s\log(1/a)/a$，在具有单位一阶跳跃响应的确定性线性组合中，最小极限方差为 $1/(sQ_h)$，其中
+$$
+ Q_h=c_h^T K_h^{-1}c_h=\frac{(c_0+c_1)^2}{2\lambda_+}+\frac{(c_0-c_1)^2}{2\lambda_-}.
+$$
+使 $w=K_h^{-1}c_h/Q_h$，则估计量 $\overline{w_0D_j+w_1D_{j+1}}/a$ 达到此方差。响应约束为 $w^Tc_h=1$，由正定二次型的 Cauchy–Schwarz 不等式得到最优性。即使余位 $\theta$ 变化，用实际 $h=aH$ 将中心化估计量乘以 $\sqrt{sQ_h}$ 后也收敛于标准正态。任意紧致正高度区间上的权重一致有界，方差渐近式一致成立，故有界行变量满足 Lindeberg 条件。沿余位收敛的任意子序列，估计量本身收敛于均值 $J_m$ 和相应上述方差的正态分布。此选择使用已标定的网格余位，无需增加读数。将无权和按 $C_h(\theta)$ 归一化只使用对称方向。
+
+当 $h\to\infty$ 时，$c_h\to(1-\theta,\theta)^T$ 一致成立，且 $K_h\to(4Z)^{-1}\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$。可由全高度计算得到这些积分，或将三角函数乘积展开为 $1-\cos(ky)$ 再积分。因此权重和方差恢复全高度的最优差分。在同时取 $aH\to\infty$ 的极限时，相同的最优协方差与响应也成立，无需限制增长速率。每个读数的复包络及其导数均有界，上一长高度证明的带符号均值尾界对每个读数给出 $o(a)$，其有界乘积的截断矩误差为 $O(\log H/H)=o(a\log(1/a))$。除以 $q_H$ 的归一化影响同样可忽略。因为全高度极限协方差正定，其逆及最优归一化方差关于余位一致收敛。当 $h\downarrow0$ 时，一致 Taylor 展开给出
+$$
+ c_0+c_1=2h/\pi+O(h^3),\quad c_0-c_1=(1-2\theta)h^3/(6\pi)+O(h^5),
+ \qquad \lambda_+=h^3/(6\pi Z)+O(h^5),\quad \lambda_-=h^5/(40\pi Z)+O(h^7).
+$$
+在有限高度极限实验中，两权重满足
+$$
+ w_0+w_1=\pi/h+O(h),\qquad w_0-w_1=5\pi(1-2\theta)/(9h)+O(h),\qquad
+ Q_h^{-1}=\pi h/(12 Z)+O(h^3).
+$$
+将 $Q_h$ 第二项除以第一项，得到反对称方向的相对信息增益 $\frac{5}{108}(1-2\theta)^2h^2+O(h^4)$。以上展开针对有限高度传递矩阵。对同时取短高度极限，还须控制较小的正弦响应与较小的特征值，证明如下。
+
+令 $H\to\infty$、$aH\to0$，不限制趋零速率。记 $S=D_j+D_{j+1}$、$A=D_j-D_{j+1}$ 及 $u=\log m$。在整个准入区间上关于网格余位的一致展开为
+$$
+ S=-2(a\gamma)^2\cos(u\gamma)+O((a|\gamma|)^3),\qquad
+ A=-(a\gamma)^3\sin(u\gamma)+O((a|\gamma|)^4).
+$$
+短高度计算已给出 $S$ 的均值和方差主项。固定频率的 Landau 估计给出 $A$ 的较强方向性界
+$$
+ |\mathbb E_H A|=O_m(a^4H^3+a^3 H\log^2(2+H)).
+$$
+事实上其复包络为 $-2(1-\cos y)(e^{-i\theta y}-e^{i(1-\theta)y})=iy^3+O(y^4)$，实部为 $O(y^4)$。当 $aH\le1$ 时，将完整包络在 $y=at$ 取值并除以 $t^2+1/4$ 所得权重的导数为 $O(a^3)$。故 Landau 实主项为 $O_m(a^4H^3)$，尖锐截断余项经分部求和贡献 $O_m(a^3 H\log^2(2+H))$，除以 $q_H\to1$ 后仍有此界。
+
+由 Riemann–von Mangoldt 公式，$\sum_{0<\gamma\le H}\gamma^4\sim H^5\log H/(10\pi)$。平方 $A$ 的展开，以 $\gamma^4+O(\gamma^2)$ 代替 $\gamma^6/(\gamma^2+1/4)$，并利用 $m^2$ 处的 Landau 估计控制振荡项，得
+$$
+ \operatorname{Var}_H A\sim\frac{a^6H^5\log H}{20\pi Z}.
+$$
+因为 $aH\to0$，Taylor 余项的平方与交叉项可忽略，以上均值界也使均值平方可忽略。$S,A$ 的混合二阶矩主项使用加权和 $\sum_{0<\gamma\le H}\gamma^3\sin(2u\gamma)$，由 $m^2$ 处 Landau 估计的虚部，绝对值为 $O_m(H^3\log^2(2+H))$。同样替换分母后其余项为 $O(a^6H^5\log H+a^5H^2\log H)$。减去均值积得到
+$$
+ \operatorname{Cov}_H(S,A)=o(a^5H^4\log H).
+$$
+两读数分别除以各自标准差后渐近不相关，且 $\mathbb E_H S/\sqrt{\operatorname{Var}_H S}\sim J_m\sqrt{12Z/(\pi H\log H)}$，而 $A$ 的标准化均值为 $O_m((aH+\log^2(2+H)/H)/\sqrt{H\log H})=o((H\log H)^{-1/2})$。设 $\mu,\Sigma$ 分别为 $(S,A)$ 的实际条件均值向量和协方差矩阵，故二次型最优值满足
+$$
+ \mu^T\Sigma^{-1}\mu\sim\frac{12ZJ_m^2}{\pi H\log H}.
+$$
+沿该极限当 $H$ 充分大时，由渐近不相关性，协方差矩阵正定。每个均值非零的确定性线性组合，其均值平方除以方差均以此精确二次型最优值为上界。无权和 $S$ 达到一阶上界。因此在将均值标定为 $J_m$ 后，最小单次方差渐近于 $\pi H\log H/(12Z)$，即使权重可随截断高度和余位发散，也关于 $\theta$ 一致成立。这证明在所指定的线性读数类中 $H\log H$ 为尖锐取样尺度。拒绝时两个读数仍恒为零。
+
+#### 从同一守卫读数取得更小的有效截断 {#ou-native-qian-prime-grid-virtual-cutoff}
+
+短高度的尖锐线性界针对两个差分的确定性线性组合。原始守卫余弦还允许进行非线性筛选。沿用同一固定增益、三次读数的构造，令 $K\to\infty$、$aK\to0$，实际含端点的截断 $H\ge K$ 任意，亦可取 $H=\infty$。定义
+$$
+ T=Y\,\mathbf 1\{\cos(aG\gamma)\ge\cos(aK)\}.
+$$
+无需直接读取纵坐标，示性函数使用已保留的守卫余弦。在实际截断的条件带符号 Poisson 分布下，准入读数关于网格余位一致满足
+$$
+ \mathbb E_H T\sim\frac{2J_m}{\pi}a^2K,\qquad
+ \operatorname{Var}_H(T)\sim\frac{a^4K^3\log K}{3\pi Z}.
+$$
+拒绝时读数恒为零。特别地，独立取样 $n\sim sK\log K$ 次给出 $\pi\overline T/(2a^2K)\Rightarrow\mathcal N(J_m,\pi/(12Zs))$。当 $K/H\to0$ 时，同样三次原始读数的非线性统计量达到较小截断的取样尺度，增益和实际受守卫的几何续接均维持原构造。
+
+准入时保留零点附近的区间 $0<|\gamma|\le K$，还保留 $2\pi/a$ 的非零整数倍附近的折叠区间。正半轴上记 $I_j=[2\pi j/a-K,2\pi j/a+K]\cap(0,H]$，其中 $j\ge1$。$H=\infty$ 时置 $q_H=1$。一般 $H\ge K$ 时，主区间贡献 $K$ 处的短截止一阶矩和二阶矩乘以 $q_K/q_H\to1$。
+
+对折叠区间置 $f_\theta(y)=-2(1-\cos y)(e^{-i\theta y}+e^{i(1-\theta)y})$，故准入读数为 $\Re(e^{iu\gamma}f_\theta(a\gamma))$。在每个 $2\pi j$ 处包络均有二重零点。在整个 $I_j$ 上有 $|f_\theta(at)|\le C a^2K^2$、$|f'_\theta(at)|\le C aK$，且 $t\asymp j/a$。故权重 $w(t)=f_\theta(at)/(t^2+1/4)$ 满足
+$$
+ \sup_{I_j}|w|\le C a^4K^2/j^2,\qquad
+ \int_{I_j}|w'|\le C a^4K^2/j^2.
+$$
+实际截止截断区间时同样成立。在每个闭区间或被截断的区间上使用固定 $m$ 处的尖锐 Landau 估计并分部求和。主项积分为 $O_m(a^4K^3/j^2)$，包含两端点项的余项为 $O_m(a^4K^2\log^2(2+j/a)/j^2)$。若零点恰在左端点，则累积和使用左极限，仍满足相同的余项界。对所有 $j\ge1$ 求和、取实部并除以 $Zq_H$，折叠区间的均值和为
+$$
+ O_m(a^4K^3+a^4K^2\log^2(1/a))=o(a^2K).
+$$
+这里仅使用 $aK\to0$ 及 $a\log^2(1/a)\to0$，无需给 $aH$ 指定极限。
+
+对二阶矩，Riemann–von Mangoldt 公式将 $I_j$ 内含重数的纵坐标数控制在 $C(K+1)\log(2+j/a)$。此处正纵坐标的 Poisson 权重为 $O(a^2/j^2)$，读数平方为 $O(a^4K^4)$。求和得折叠二阶矩总量 $O(a^6K^5\log(1/a))$，与主区间二阶矩的比值量级为
+$$
+ (aK)^2\frac{\log(1/a)}{\log K}\longrightarrow0.
+$$
+若 $\log K\ge\frac12\log(1/a)$，则对数比有界，否则 $(aK)^2\le a$ 且 $a\log(1/a)/\log K\to0$。均值平方仍可忽略，故得所述两矩。在所有保留区间上 $|T|\le Ca^2K^2$，所述取样次数下中心化行和的标准差量级为 $a^2K^2\log K$。由有界行变量的 Lindeberg 条件得到正态极限。
+
+还可处理有界读数误差。设两个参考余弦的加性误差界为 $\alpha=o(1/\log K)$，守卫余弦的误差界为 $\beta=o(a^2K)$。用观测值计算相同的乘积和示性函数。准入时示性函数发生变化必有正纵坐标 $t$ 到 $(2\pi/a)\mathbb Z$ 的距离 $d(t)$ 满足
+$$
+ |d(t)-K|\le C\beta/(a^2K)=:\delta=o(1).
+$$
+因为 $1-\cos(a d)$ 在 $0\le d\le\pi/a$ 上严格递增，守卫判定的歧义意味着其值与 $1-\cos(aK)$ 相差至多 $\beta=o(a^2K^2)$。当 $aK$ 充分小时，必有 $K/2\le d\le2K$，该区间导数以正的常数乘 $a^2K$ 为下界，故得上式。
+
+主区间边界带的零点计数为 $O((\delta+1)\log K)$，每个纵坐标的精确读数绝对值乘概率权重为 $O(a^2)$，故对绝对读数扰动的期望贡献为 $O(a^2\log K)$。折叠区间端点附近对应边界带的零点计数为 $O((\delta+1)\log(2+j/a))$，每个纵坐标的加权读数为 $O(a^4K^2/j^2)$。总量为 $O(a^4K^2\log(1/a))$。两种边界贡献均为 $o(a^2K)$，关于 $H\ge K$ 一致成立。该论证允许纵坐标恰在阈值处以及任意依赖纵坐标的误差。
+
+在观测示性函数保留的任意区间内，$d(t)\le K+\delta$。其中理想守卫亏损的期望在主区间的量级为 $O(a^2K\log K)$，由零点计数和 $1-\cos(at)\le a^2t^2/2$ 得到。由同样的绝对权重计算，折叠区间贡献至多为 $O(a^4K^3\log(1/a))=o(a^2K\log K)$。展开三次读数的乘积，在保留集上绝对误差的期望至多为 $4\beta+4\alpha\mathbb E_H[(1-\cos(a\gamma))\mathbf1_{\mathrm{observed\ retain}}]+4\alpha\beta$。计入边界误差，得 $\mathbb E_H|T_{\rm observed}-T|=o(a^2K)$。拒绝时乘积本身的绝对值至多为 $4(1+\alpha)\beta=o(a^2K)$。对样本均值使用 Markov 不等式，可知标定后的观测估计量与理想估计量之差依概率趋零，故相同的正态极限和理想拒绝律给出稳健的标定区分。
+
+#### 有标定精度时一次守卫余弦读数已足够 {#ou-native-qian-prime-grid-one-reading}
+
+整数网格的两个参考时滞为 $ja$ 和 $(j+1)a$，其中 $j=\lfloor\log(m)/a\rfloor$。记只保留的守卫余弦为 $z=\cos(aG\gamma)$。对 Chebyshev 多项式 $T_k(\cos x)=\cos(kx)$，定义
+$$
+ F_j(z)=2(z-1)[T_j(z)+T_{j+1}(z)].
+$$
+准入时 $F_j(z)$ 准确等于原三次读数的 $Y$。拒绝时 $z=1$，两个读数均为零。该恒等式对每个带符号纵坐标逐点成立，沿用原固定增益和实际测试的几何续接。由单次保留的守卫读数确定性数值后处理可代替单独制备的参考通道。特别地，有效截止统计量恰为
+$$
+ F_j(z)\,\mathbf1\{z\ge\cos(aK)\}.
+$$
+任意实际 $H\ge K$（包括无界高度）、$K\to\infty$、$aK\to0$ 下，该单读数统计量具有此前折叠截止结果的相同两矩及正态极限。物理操作仅需受守卫的单腿或停机。多项式次数 $j+1$ 按 $1/a$ 的量级增长，计算在后处理中进行，无需额外物理时钟时滞。 已锁定的 Mathlib 依赖中 `Polynomial.Chebyshev.T_real_cos` 已证明多项式求值恒等式。 [Chebyshev 求值](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Basic.lean#L149)
+
+设唯一保留的余弦读数具有有界加性误差 $\beta$，先将观测值截到 $[-1,1]$ 再计算多项式与阈值。记
+$$
+ \delta=\frac{\beta}{a^2K}.
+$$
+在 $n\sim sK\log K$ 的取样尺度下，保持同一极限估计量的充分条件为
+$$
+ \delta=o\big((\log K\,\log\log K)^{-1}\big).
+$$
+令 $K$ 充分大以使两对数为正。这给出无需参考读数的单读数构造的有界误差保证。拒绝时截过的观测读数绝对值至多为 $4\beta$，其归一化值趋零。
+
+为证明该界，记 $z'$ 为截过的观测值，则 $|z'-z|\le\beta$。准入时记 $d=d(t)$ 为 $t=|\gamma|$ 与 $2\pi/a$ 的最近整数倍的距离，故 $z=\cos(ad)$。依上一证明的阈值论证，观测示性函数发生改变必有 $|d-K|\le C\delta$，由理想读数带来的绝对误差期望贡献为 $O(a^2\log K+a^4K^2\log(1/a))=o(a^2K)$。在观测保留集上 $d\le K+C\delta$，因此该集合中 $ad=o(1)$。
+
+在此集合中的多项式求值扰动满足
+$$
+ |F_j(z')-F_j(z)|\le C_m\big[\beta+\min(a^2d^2,\beta d)\big].
+$$
+事实上可将差展开为 $2(z'-z)[T_j(z')+T_{j+1}(z')]+2(z-1)[T_j(z')-T_j(z)+T_{j+1}(z')-T_{j+1}(z)]$。第一项至多为 $4\beta$。若 $1-z\le2\beta$，因 $T_k$ 在 $[-1,1]$ 上有界，第二项为 $O(\beta)$。否则 $z$ 与 $z'$ 之间所有中间值的亏损与 $1-z\asymp a^2d^2$ 同阶。对该线段上一点 $r=\cos x$，因 $x\asymp ad$，有 $|T_k'(r)|=k|\sin(kx)|/\sin x\le Ck/(ad)$。此导数界乘以 $1-z$ 得到 $Ckad\le C_m d$，其中 $k=j,j+1$，因为 $a(j+1)\le\log m+a$。有界性也给出第二项的上界 $C a^2d^2$。二界合并即为所示最小值。$d=0$ 已包含在第一种情况。
+
+对主区间 $d=t$ 置 $M=\max(1,\beta/a^2)$，最终有 $M\le K/2$。在 $t\le M$ 上求和 $a^2t^2$，在 $M$ 之上求和 $\beta t$，均使用实际截止下的正纵坐标 Poisson 权重。Riemann–von Mangoldt 公式给出的贡献上界为
+$$
+ C_m\big[a^2M\log(2+M)+\beta\log(2+K)(1+\log((K+1)/M))\big].
+$$
+第一项使用 $t^2/(t^2+1/4)\le1$ 及 $N(M)=O(M\log(2+M))$，第二项利用 $t/(t^2+1/4)\le1/t$ 与 $N(t)=O(t\log(2+t))$ 分部求和。若 $\beta<a^2$，该界除以 $a^2K$ 得 $O(\log^2 K/K)$。若 $\beta\ge a^2$，则 $M=\delta K$，此比值为 $O_m(\delta\log K(1+\log(1/\delta)))$，在所给精度假设下趋于零。函数 $r(1+\log(1/r))$ 在 $0<r<1$ 上递增，将 $r=\varepsilon/(\log K\log\log K)$、$\varepsilon\to0$ 代入即可验证此极限。
+
+对折叠区间选取最小值中的上界 $\beta d$。此处 $d\le K+C\delta$，其 Poisson 概率总量为 $O(a^2K\log(1/a))$。故贡献除以 $a^2K$ 得 $O_m(\delta(aK)^2\log(1/a))$，由已证明的 $(aK)^2\log(1/a)/\log K\to0$ 知其趋零。常数 $\beta$ 项归一后仅贡献 $O(\delta)$。加上阈值边界带的界即得 $\mathbb E_H|T_{\rm observed}-T|=o(a^2K)$，关于实际截断及网格余位一致成立。对样本均值使用 Markov 不等式，即使误差依赖纵坐标，也可将理想单读数估计量的正态极限传递到扰动后的估计量。
+
+对于上述特定多项式与阈值统计量，在任意依赖纵坐标的有界误差下保持相同中心化极限的统一保证中，此对数精度阶是尖锐的。固定 $\lambda>0$，取允许误差大小
+$$
+ \beta=\lambda a^2K/(\log K\log\log K),\qquad M=\beta/a^2.
+$$
+存在这样的误差，使 $n\sim sK\log K$ 时归一化偏差为正且有正下界。因此，当误差预算与上述尺度之比不趋零时，不能统一保证该统计量的相同中心化正态极限。
+
+为证明此结果，将误差限制在主区间 $L<t\le U=K/2$ 中，其中 $L=C_m M$，$C_m$ 为充分大的固定常数。此时 $L\to\infty$ 且 $U/L\to\infty$。在 $z=\cos(at)$ 对多项式求导给出
+$$
+ F_j'(\cos(at))=2[\cos(jat)+\cos((j+1)at)]
+ -2\tan(at/2)[j\sin(jat)+(j+1)\sin((j+1)at)].
+$$
+由于 $aj=u-\theta a$，当 $t\le K$ 时一致等于 $-2ut\sin(ut)+O_m(1+at^2)$。在指定区间中满足 $|\sin(ut)|\ge1/2$ 的子集上，导数绝对值至少为 $c_m t$，且在距 $z$ 至多 $\beta$ 的余弦值线段上符号不变。事实上此时亏损与 $a^2t^2\gg\beta$ 同阶，故对应的扰动商 $t'=\arccos(z')/a$ 满足 $|t'-t|\le C\beta/(a^2t)=CM/t$。取 $C_m$ 足够大可使相位改变量 $u|t'-t|$ 足够小，且 $at'\to0$ 一致成立。两端点均留在主保留区间内。选择沿导数方向的误差 $+\beta$ 或 $-\beta$，其他处取零误差。则观测读数在该子集增加至少 $c_m\beta t$，其他处不减少。
+
+记 $b(t)=t/(t^2+1/4)$。由 Riemann–von Mangoldt 公式及分部求和，
+$$
+ \sum_{L<\gamma\le U} b(\gamma)\sim\frac{\log^2U-\log^2L}{4\pi}\asymp\log K\log\log K.
+$$
+计数余项贡献 $O(\log L/L)$，在渐近主项中用 $1/t$ 代替 $b(t)$ 的误差为 $O(\log L/L^2)$。将 $m^2$ 处的 Landau 估计作用于同一权重，得 $\sum_{L<\gamma\le U} b(\gamma)\cos(2u\gamma)=O_m(\log(U/L)+\log^2(2+L)/L)$，其量级小于正权重和。因此 $\sin^2(u\gamma)$ 的加权和渐近于总量的一半。逐点不等式 $\sin^2 x\le1/4+(3/4)\mathbf1\{|\sin x|\ge1/2\}$ 表明选中子集具有固定正比例的权重。因为 $H\ge K$，Poisson 归一后由此引起的读数增量期望至少为 $c_m\beta\log K\log\log K=c_m\lambda a^2K$。此前证明的扰动上界表明在此精度阶上归一化期望有界。所选区间上的读数变化至多为 $C_m\beta t$，由导数界可知变化的二阶矩为 $O_m(\beta^2K\log K)$。在 $n\sim sK\log K$ 的取样下，其样本均值的方差除以 $a^4K^2$ 后趋于零。因此附加归一化偏差集中且有正下界，沿子序列收敛于正值，移动理想正态标定。更大的预算仍允许同样选择的误差。这证明了指定统计量及对抗性误差模型下的尖锐性。

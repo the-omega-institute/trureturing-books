@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cb683137a625560b606a1db45bded8f88d7bfbd4",
-  "pinned_at": "2026-12-05T02:38:11Z",
+  "commit": "cd42766b4bb24279318e6ffed9c55feebc128a01",
+  "pinned_at": "2026-12-05T03:20:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1182,6 +1182,19 @@
       "statement_id": "sha256:d34fc5ab46829b55e9931697927757823208f5402b7dbd603956c3975a4b0a73",
       "line": 52,
       "signature": "theorem sharp_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ x : ℝ, x ∉ Set.Icc b (b + w) → u x = 0) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/MomentMinors/FiveBandSixProbeSharpSymbol.sharp_six_probe_symbol_floor": {
+      "module": "D5/S3/Analytic/MomentMinors/FiveBandSixProbeSharpSymbol",
+      "name": "D5.S3.Analytic.MomentMinors.FiveBandSixProbeSharpSymbol.sharp_six_probe_symbol_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:a40b04158ccc335ee4499fe44ba9ce283d641ee7ad131010f623d75a26420037",
+      "line": 530,
+      "signature": "theorem sharp_six_probe_symbol_floor {u : ℝ → ℂ} (hu : MemLp u 2 volume) (hU : 0 < normalization u) {L w b : ℝ} (hL : 0 < L) (hw : w < L) (hsupp : ∀ᵐ y : ℝ, y ∉ Set.Icc b (b + w) → u y = 0) : let feasible (a : ℤ → ℂ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -32088,6 +32101,32 @@
       "statement_id": "sha256:7d9b5d2da3264553d2abfeacadcdd5fcfae6898abe391bb4f991c279b5f8babb",
       "line": 86,
       "signature": "theorem exists_real_rephasing_iff_triple_products_real {N : ℕ} (G : Matrix (Fin N) (Fin N) ℂ) (hG : G.IsHermitian) (i₀ : Fin N) (hne : ∀ j, G i₀ j ≠ 0) : (∃ θ : Fin N → ℝ, ∀ i j, (Complex.exp (θ i * I) * G i j * Complex.exp (-(θ j) * I)).im = 0) ↔ ∀ i j k, (G i j * G j k * G k i).im = 0"
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeInstruments.five_copy_channel": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeInstruments",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeInstruments.Five.five_copy_channel",
+      "kind": "theorem",
+      "statement_id": "sha256:d73d74fb426a138dfd28ca8f3bb0a0e06e0f8dcb491f49ed4dd587988e52c745",
+      "line": 188,
+      "signature": "theorem five_copy_channel : ∃ channel : QuantumChannel (Fin 6) (Fin 2), (∀ X : Matrix (Fin 6) (Fin 6) ℂ, CStarMatrix.ofMatrix.symm (channel.toCompletelyPositiveMap (CStarMatrix.ofMatrix X)) = action X) ∧ ∀ (z : ℂ) (u : ℝ) (_ : 0 < u) (_ : conj z * z = (u : ℂ)) (_ : z^4 = (u : ℂ)^2) (_ : 1 + u^2 = 4*u) (c : ℂ), let v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeInstruments.four_copy_instrument": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeInstruments",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeInstruments.Four.four_copy_instrument",
+      "kind": "theorem",
+      "statement_id": "sha256:d73d74fb426a138dfd28ca8f3bb0a0e06e0f8dcb491f49ed4dd587988e52c745",
+      "line": 69,
+      "signature": "theorem four_copy_instrument : (∑ r, (success r).conjTranspose * success r) + (∑ r, (failure r).conjTranspose * failure r) = 1 ∧ ∀ (z : ℂ) (u : ℝ) (_ : 0 < u) (_ : conj z * z = (u : ℂ)) (_ : z^4 = (u : ℂ)^2) (_ : 1 + u^2 = 4*u), PhyslibLeaf.MatrixMap.of_kraus success success (input z u) = (2/3 : ℂ) • target z u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/PureState/NoCloningInnerProductCriterion.no_cloning_inner_product_criterion": {
       "module": "D5/S3/Quantum/PureState/NoCloningInnerProductCriterion",
