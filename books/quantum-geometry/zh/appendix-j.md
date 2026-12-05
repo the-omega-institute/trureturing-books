@@ -99,7 +99,7 @@ $$
 :::
 
 ::: {.proof #pf-klein64-graded-word-quaternions}
-每个 $u_x^2$ 都是非零标量，故互换两基元的因子为符号 $(-1)^{b(x,y)}$。结合律使 $b$ 成为交替双线性型；其根空间中的齐次元为中心元，所以 $b$ 非退化。平方的有理平方类在 $T$ 轨道上相同。又 $x+Tx=T^2x$，故乘积平方公式给出 $[u_x^2]=[(-1)^{b(x,Tx)}]$。令 $q(x)=b(x,Tx)$。由于 $T$ 保 $b$ 且 $T+T^{-1}=I$，$q$ 的极化为 $b$。每个非零、非退化、$T$ 稳定的空间都含 $q(x)=1$ 的向量。于是 $\langle x,Tx\rangle$ 非退化，其三个非零字都可用有理数缩放到平方为 $-1$。两生成元反交换，给出 Hamilton 四元数因子。正交补 $T$ 稳定，与之对应的齐次元和此因子对易。两子代数的张量基逐一乘到不同字线上，因此乘法给出同构，递归即得结论。
+每个 $u_x^2$ 都是非零标量，故互换两基元的因子为符号 $(-1)^{b(x,y)}$。结合律使 $b$ 成为交替双线性型；其根空间中的齐次元为中心元，所以 $b$ 非退化。平方的有理平方类在 $T$ 轨道上相同。又 $x+Tx=T^2x$，故乘积平方公式给出 $[u_x^2]=[(-1)^{b(x,Tx)}]$。令 $q(x)=b(x,Tx)$。由于 $T$ 保 $b$ 且 $T+T^{-1}=I$，[$q$ 的极化为 $b$](lean:D5/S3/QuadraticForms/CornerCyclicPlane.refinement_add)。每个非零、非退化、$T$ 稳定的空间都含 $q(x)=1$ 的向量。于是 $\langle x,Tx\rangle$ 非退化，其三个非零字都可用有理数缩放到平方为 $-1$。两生成元反交换，给出 Hamilton 四元数因子。[正交补 $T$ 稳定](lean:D5/S3/QuadraticForms/CornerCyclicPlane.split_plane)，与之对应的齐次元和此因子对易。两子代数的张量基逐一乘到不同字线上，因此乘法给出同构，递归即得结论。
 
 在模型的一位取 $1,i,j,k$。置换三虚单位时，对奇置换再同时乘 $-1$，就得到提升整个角点 $S_3$ 的代数自同构。张量字含偶数个虚单位时平方为正；三级有 $28$ 条正平方线（含单位）及 $36$ 条负平方线。四元数范数在 $\mathbb Q$ 上各向异性，且 $\mathbb H\otimes\mathbb H^{\mathrm{op}}\cong\operatorname{End}_{\mathbb Q}(\mathbb H)$，四元数共轭识别相反代数。故三重张量是 $M_4(\mathbb H)$。在 $\mathbb Q(i)$ 上，用 $\operatorname{diag}(i,-i)$ 和 $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ 即可分裂一个四元数因子。[有理分类证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437167785)
 :::
