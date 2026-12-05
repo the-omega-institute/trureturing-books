@@ -415,7 +415,7 @@ Give the two depths equal prior probabilities. Guess one step if the bits agree 
 $$
 \frac12+\frac{5354042867}{5000000000000000}.
 $$
-This is the largest guarantee among all randomized rules using only the two bits. At $c_*=1705/1819$, one return is Bernoulli with parameter $1/4$ at either depth. Redrawing the hidden ray independently on every trial gives the same joint law at both depths for any number of reports. Repeated independent preparations along one shared hidden ray admit a rule whose success probability tends to one.
+This is the largest guarantee among all randomized rules using only the two bits. At $c_*=1705/1819$, one return is Bernoulli with parameter $1/4$ at either depth. At this same correlation, independently redrawn rays give the same joint law at both depths for any number of reports. If the ray is instead shared at this correlation, repeated fresh preparations admit a rule whose success probability tends to one.
 :::
 
 ::: {.proof #pf-ou-shared-preparation-returns}
