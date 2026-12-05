@@ -330,10 +330,10 @@ $$
 
 ### 按密度矩阵条目的分母采样
 
-若给定的是一个 $8\times8$ 输出密度矩阵，可以用一个整数清除全部 64 个条目的分母。这个整数的最小值就是矩阵条目高度。即使两个输出的坐标高度相同，分母中的因子也可能约去不同的次数。
+若给定的是一个 $8\times8$ 输出密度矩阵，可以用正整数清除全部 64 个条目的分母。这些正整数的最小值就是矩阵条目高度。即使两个输出的坐标高度相同，分母中的因子也可能约去不同的次数。
 
-::: {.theorem #thm-ch39-klein64-matrix-entry-height title="累积矩阵条目高度下的制备秩二比例" status="written-proof" proof="pf-ch39-klein64-matrix-entry-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, matrix-entry height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1571"}
-在均匀双叶信道中固定正整数深度，设约分后的累积保留率为 $m=p/q\in(0,1]$。对有理输出 $(X,Z)=(a/D,b/D)$，取 $D>0$ 且 $\gcd(a,b,D)=1$。其密度矩阵的最小共同分母为
+::: {.theorem #thm-ch39-klein64-matrix-clearing title="有理输出矩阵的清分母判据" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64MatrixEntryHeight.exact_height"}
+把有理输出坐标写成 $(X,Z)=(a/D,b/D)$，其中 $D>0$ 且 $\gcd(a,b,D)=1$。记双叶输出密度矩阵为 $\rho$。清除其全部 64 个条目分母的最小正整数为
 
 $$
 M=\begin{cases}
@@ -341,6 +341,12 @@ M=\begin{cases}
 8D,&\text{其余情形}.
 \end{cases}
 $$
+
+对每个非负整数 $H$，$H\rho$ 的全部条目均为整数，当且仅当 $M$ 整除 $H$。这也包括 $H=0$。
+:::
+
+::: {.theorem #thm-ch39-klein64-matrix-entry-height title="累积矩阵条目高度下的制备秩二比例" status="written-proof" proof="pf-ch39-klein64-matrix-entry-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, matrix-entry height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1571"}
+在均匀双叶信道中固定正整数深度，设约分后的累积保留率为 $m=p/q\in(0,1]$。
 
 对开输出椭圆或闭输出椭圆，将所有 $M\le H$ 的有理输出各计一次。最小有理输入矩阵制备秩为二的比例在 $H\to\infty$ 时趋于
 

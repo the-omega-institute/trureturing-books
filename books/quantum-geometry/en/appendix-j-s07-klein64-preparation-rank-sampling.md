@@ -332,8 +332,8 @@ At $m=3/4$, the tangent circle has purity $(1+9/16)/8=25/128$ and $q^2-p^2=16-9=
 
 Given an $8\times8$ output density matrix, find the smallest positive integer that clears the denominators of all 64 entries. This is its matrix-entry height. Two outputs of the same coordinate height can have different matrix heights because different factors cancel in those entries.
 
-::: {.theorem #thm-ch39-klein64-matrix-entry-height title="Rank-two fraction at cumulative matrix-entry height" status="written-proof" proof="pf-ch39-klein64-matrix-entry-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, matrix-entry height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1571"}
-Fix a positive integer depth in the equal-weight two-sheet channel and write the effective retention as $m=p/q\in(0,1]$ in lowest terms. For rational output coordinates $(X,Z)=(a/D,b/D)$, take $D>0$ and $\gcd(a,b,D)=1$. The least common denominator of the density matrix entries is
+::: {.theorem #thm-ch39-klein64-matrix-clearing title="Clearing all entries of the rational output matrix" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64MatrixEntryHeight.exact_height"}
+Write the rational output coordinates as $(X,Z)=(a/D,b/D)$ with $D>0$ and $\gcd(a,b,D)=1$. Let $\rho$ be the two-sheet output density matrix. The least positive integer that clears all 64 of its entries is
 
 $$
 M=\begin{cases}
@@ -341,6 +341,12 @@ M=\begin{cases}
 8D,&\text{otherwise}.
 \end{cases}
 $$
+
+For every nonnegative integer $H$, all entries of $H\rho$ are integers if and only if $M$ divides $H$. This includes $H=0$.
+:::
+
+::: {.theorem #thm-ch39-klein64-matrix-entry-height title="Rank-two fraction at cumulative matrix-entry height" status="written-proof" proof="pf-ch39-klein64-matrix-entry-height" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.7, matrix-entry height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1571"}
+Fix a positive integer depth in the equal-weight two-sheet channel and write the effective retention as $m=p/q\in(0,1]$ in lowest terms.
 
 On either the open or the closed output ellipse, count each rational output with $M\le H$ once. As $H\to\infty$, the fraction with minimum rational input-matrix preparation rank two tends to
 
