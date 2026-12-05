@@ -245,6 +245,24 @@ $K=40{,}568$、$j=4{,}307$ 时，$\lambda_q(G)<0.038174$，
 
 两次并行调用还可完全区分。令 $|\pm\rangle=(|1\rangle\pm|-1\rangle)/\sqrt2$，制备 $(|++\rangle+|+-\rangle+|--\rangle)/\sqrt3$。两个探针各自在同一初始分支。忽略已知公共相位，三项在两种演化下的相对相位为 $1,\omega,\omega^2$，所以两输出的内积为零。这个检验要求保留对跖点的相干性，并在终点联合测量两个探针。
 
+<a id="ou-klein64-resonant-phase-readout"></a>
+
+**三次读数能消去同一随机相位，同时保留输运符号吗？** `MODEL` 在 [Klein64 参考位实验](#ou-klein64-shared-phase-recovery)中，令两条路线的符号 $s=\pm1$ 等可能，可见度大小为 $0\le v\le1$。每次试验共用一个隐藏相位 $\theta$，在给定 $s,\theta$ 时独立制备各参考位。正整数增益 $k$ 在试验前选定，该位沿泡利 $X,Y$ 轴的读数均值分别为 $sv\cos(k\theta)$、$sv\sin(k\theta)$，沿 $Z$ 轴的均值为零。先想象增益 $1,1,2$ 的三个钟面。前两根指针的角度相加，恰好追上第三根指针。怎样用每根指针一次二值读数检验这个关系？
+
+::: {.proposition #prop-ou-klein64-resonant-phase-readout title="共用相位的三参考位共振判别" status="written-proof" proof="pf-ou-klein64-resonant-phase-readout" source="Issue #6142, comment 7434243963" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1577"}
+固定三个正整数增益。允许任意联合测量，先对两种符号的正确率取平均，再取所有相位中的下确界。若重排后 $c=a+b$，这个最坏正确率的最大值为 $1/2+v^3/8$。其余三元组以及任何一个或两个正增益的最大值均为 $1/2$。
+:::
+
+::: {.proof #pf-ou-klein64-resonant-phase-readout}
+若 $c=a+b$，按增益 $(a,b,c)$ 的次序，等概率选择 $XXX,XYY,YXY,YYX$ 四组测量轴中的一组。将三个正负读数相乘，选中最后一组时再反号，用结果猜 $s$。展开 $\Re[e^{ia\theta}e^{ib\theta}e^{-ic\theta}]=1$ 即得这四个带符号的乘积项。因此对每个相位，输出的条件均值均为 $sv^3/4$，判断正确的概率为 $1/2+v^3/8$。
+
+任一测量的最坏正确率至多为它在均匀相位下的均值。对 $d\le3$ 个参考位和计算基二进制字 $x$，记 $q(x)=\sum_j k_jx_j$。均匀相位平均后，密度矩阵只保留 $q(x)=q(y)$ 的元素，值为 $2^{-d}(sv)^{d_H(x,y)}$，其中 $d_H$ 是汉明距离。只有奇距离能区分符号。距离一会改变正增益之和。距离三要求两个互补子集的增益和相等，即一项等于其余两项之和。按 $c=a+b$ 排序时，仅有无序字对 $110,001$ 满足条件。两种符号的平均密度矩阵之差仅在这对非对角位置取 $v^3/4$，迹范数为 $v^3/2$。由等先验二元判别公式得到上述上界。其余情形的平均态相同，公平猜测达到上界 $1/2$。
+:::
+
+`ARGUED` 现在保留增益 $1,1,2$ 和四组测量轴，允许三个相位分别取 $\theta_1,\theta_2,\theta_3$。乘积输出的条件均值变为 $sv^3\cos(\theta_1+\theta_2-2\theta_3)/4$。在本书的经典 RH 输入下，按 $1/(1+\gamma^2)$ 给每个带符号零点纵坐标赋权并归一化，令 $F(t)=\mathbb E\cos(t\gamma)$。每一组共用一次抽样，各组相互独立。三个位全共用、仅前两位共用、仅第三位与其中一位共用，以及三位全部重抽，对应的均值依次为 $sv^3/4$ 乘以 $1,\ F(2t)^2,\ F(t)^2,\ F(t)^2F(2t)$。 [@thm-ou-ch03-imported-rh]
+
+`CERT` 在校准试验中记录所制备的符号 $s$，以 $s$ 乘以带符号的乘积输出作为分数，并取 $v>0$。该分数的均值为上述条件均值再乘以 $s$。若重新公平抽取符号并隐藏标签，单看乘积的正负始终等可能。取 $t=1/8$。使用前 $10142$ 对纵坐标的公布误差，以 $\xi'(3/2)/\xi(3/2)$ 归一化，并以遗漏的总权重夹住余下的每个余弦和，得 $-0.004566<F(t)^2F(2t)<-0.003608$。因此三次独立重抽的平均分数为负，全共用的平均分数为正。若全共用与全重抽的试验占比分别为 $q,1-q$，记 $B=F(t)^2F(2t)$，平均分数在 $q_*=-B/(1-B)$ 过零，且 $0.00359<q_*<0.00455$。这个读数可以检验参考位是否共用一个零点。比较两条路径经历的固有时，还需时钟读数。[零点区间与复算程序](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7434243963)
+
 <a id="mirror-quarter-zero-clock-frequent-observation"></a>
 
 **在固定总时长内越来越频繁地读出分支，两种零点钟是否都会回到出发分支？** `MODEL` 沿用[双侧卦门与零点钟](#mirror-quarter-native-zero-clock-three-returns)。总时长为 $s\ne0$，分为 $n$ 个等时段，各段末端作理想分支投影。给每个正纵标及其负伴以概率 $2/[Z(1+\gamma^2)]$，按重数计，$Z$ 为全部配对权之和。令 $\lambda(x)=(1+2\cos x)/3$。给定纵标时，转移矩阵在零和子空间的特征值为 $\lambda(3s\gamma/n)$。整程保留同一次抽样与逐段独立重抽的返回率分别为
