@@ -831,14 +831,13 @@ $$
 
 ## 三十一个函数：精度障碍与继承误差底限 {#sec-appm-nyman-k31-minimax-obstruction}
 
-三十函数的三次 $\Phi_{24}$ 包络在每个可逆截止都受控，但增加方向同时改变原生 Gram 几何和倒数包络。保留三次 $\Phi_{24}$、七阶 $\Phi_{30}$、一百二十七阶 $\Phi_{29}$、其余全部继承因子及两个求积因子，比较加入一阶、三次、七阶或十五阶 $\Phi_{31}$ 的四个包络。提高精度逐次严格缩小最优最坏平方误差，但四者仍超过一，即使所有分量误差必须来自同一个可测标量误差也如此。精确倒数底限则使最优稳健误差低于一，并在其自己的首截止中心控制整个误差盒；连续性由此保证充分高的有限阶也能通过首截止检验。以下是**手工推导，未在 Lean 中形式化**，不提供实际矩误差的下界。
+三十函数的三次 $\Phi_{24}$ 包络在每个可逆截止都受控，但增加方向同时改变原生 Gram 几何和倒数包络。保留三次 $\Phi_{24}$、七阶 $\Phi_{30}$、一百二十七阶 $\Phi_{29}$、其余全部继承因子及两个求积因子，比较加入一阶、三次、七阶或十五阶 $\Phi_{31}$ 的四个包络。提高精度逐次严格缩小最优最坏平方误差，但四者仍超过一，即使所有分量误差必须来自同一个可测标量误差也如此。精确倒数底限则使最优稳健误差低于一，并在每个原生截止中心控制整个误差盒；量化其收敛后，同一个整数阶 $\ell\ge126$ 在自己的中点及每个整数截止 $M\ge31$ 的规定中心都满足完整平方误差小于 $0.99991167$。以下是**手工推导，未在 Lean 中形式化**，不提供实际矩误差的下界。 对固定的 $\Phi_{31}$ 阶数 $126$，加入一阶 $\Phi_{32}$ 后也可从新中点控制每个 $M\ge32$，完整平方误差小于 $0.99694143$；[原生维数扩展与统一截止控制](appendix-m-nyman-uniform-cutoffs.md)给出独立重建及完整论证。
 
 **新方向与完整重建。** 对 $0\le x\le1$ 令
 
 $$
 \begin{aligned}
-f&=\Phi_{31}=P_{31}=\sum_{r=0}^{30}x^r,\quad z=1-f/31\in[0,30/31],\\
-h_r^-&=\frac1{31}\sum_{a=0}^{r}z^a,\quad h_r^+=h_r^-+z^{r+1},\quad r\in\{1,3,7,15\},\\
+f&=\Phi_{31}=P_{31}=\sum_{r=0}^{30}x^r,\quad z=1-f/31\in[0,30/31],\\ h_r^-&=\frac1{31}\sum_{a=0}^{r}z^a,\quad h_r^+=h_r^-+z^{r+1},\quad r\in\{1,3,7,15\},\\
 fh_r^-&=1-z^{r+1},\quad fh_r^+-1=(f-1)z^{r+1}\ge0.
 \end{aligned}
 $$
@@ -849,46 +848,27 @@ $$
 
 $$
 \begin{aligned}
-\beta_i(x)&=\binom{306}{i}x^i(1-x)^{306-i},\quad Q=Z\beta,\\
-\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0\quad(0\le i\le306),\quad b=Z\omega,\\
-\mathcal B&=\{Z\eta:|\eta_i|\le\omega_i\},\\
-\mathcal C&=\left\{\int_0^1 4t^3\epsilon(t)Q(t^4)\,dt:
-\epsilon\text{ real measurable},\ |\epsilon|\le D\text{ a.e.}\right\}.
+\beta_i(x)&=\binom{306}{i}x^i(1-x)^{306-i},\quad Q=Z\beta,\\ \omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0\quad(0\le i\le306),\quad b=Z\omega,\\
+\mathcal B&=\{Z\eta:|\eta_i|\le\omega_i\}.
 \end{aligned}
 $$
 
-这里 $\mathcal C$ 中的函数为实可测函数，不等式按几乎处处理解。质量为正，因为 $D\ge0$、$D(0)>0$ 且每个 $\beta_i$ 在开区间内为正。对共同标量误差取 $\eta_i=\int_0^1 4t^3\epsilon(t)\beta_i(t^4)\,dt$，即得 $|\eta_i|\le\omega_i$。标量包络和选择 $\epsilon=\pm D$ 因而给出
-
-$$
-q-\widehat q\in\mathcal C\subseteq\mathcal B,\qquad\pm b\in\mathcal C.
-$$
+沿用前面共同标量类 $\mathcal C$ 的积分定义，代入本组 $D,Q$：$\epsilon$ 为实可测函数，$|\epsilon|\le D$ 几乎处处成立。质量为正，因为 $D\ge0$、$D(0)>0$ 且每个 $\beta_i$ 在开区间内为正。取 $\eta_i=\int_0^1 4t^3\epsilon(t)\beta_i(t^4)\,dt$ 即得 $|\eta_i|\le\omega_i$，故仍有 $q-\widehat q\in\mathcal C\subseteq\mathcal B$；选择 $\epsilon=\pm D$ 实现 $\pm b\in\mathcal C$。
 
 这里的相干性只要求同一个标量误差生成全部矩，并不声称端点可由实际算术误差或独立可选的倒数因子误差实现。
 
-**同维精度比较。** 因子本身满足
+**同维精度比较。** 对 $r\in\{1,3,7\}$，用同一个几何和式比较相邻精度：
 
 $$
 \begin{aligned}
-h_3^--h_1^-&=z^2(1+z)/31\ge0,\\
-h_1^+-h_3^+&=z^2(1+z)(30/31-z)\ge0,\\
-B_4&=1+z+z^2+z^3,\\
-h_7^--h_3^-&=z^4B_4/31\ge0,\\
-h_3^+-h_7^+&=z^4B_4(30/31-z)\ge0,\\
-B_8&=\sum_{a=0}^{7}z^a,\\
-h_{15}^--h_7^-&=z^8B_8/31\ge0,\\
-h_7^+-h_{15}^+&=z^8B_8(30/31-z)\ge0.
+B_r&=\sum_{a=0}^{r}z^a,\\ h_{2r+1}^--h_r^-&=z^{r+1}B_r/31\ge0,\\
+h_r^+-h_{2r+1}^+&=z^{r+1}B_r(30/31-z)\ge0.
 \end{aligned}
 $$
 
 从一阶到三次，单因子宽度乘以 $z^2\le900/961$；从三次到七阶则乘以 $z^4\le810000/923521$；从七阶到十五阶乘以 $z^8\le656100000000/852891037441$。这些不是完整误差的缩放因子。全部继承界为正，故在 $0<t<1$ 上 $L_1<L_3<L_7<L_{15}$、$U_{15}<U_7<U_3<U_1$，从而 $D_{15}<D_7<D_3<D_1$。对每个正 Bernstein 权积分，得 $0<\omega_{15,i}<\omega_{7,i}<\omega_{3,i}<\omega_{1,i}$；共同的 $Q,Z$ 给出 $\mathcal B_{15}\subseteq\mathcal B_7\subseteq\mathcal B_3\subseteq\mathcal B_1$，且相干类也相互包含。中点改变，前面的结论继续使用原中点与原盒。
 
-绝对矩不确定性集合也相互包含。对相邻精度 $(r,s)=(1,3),(3,7),(7,15)$，点态区间包含给出 $|m_s-m_r|+D_s\le D_r$。令
-
-$$
-\zeta_i=\int_0^1 4t^3(m_s-m_r)\beta_i(t^4)\,dt,\quad
-|\zeta_i|+\omega_{s,i}\le\omega_{r,i},\quad
-\widehat q_s-\widehat q_r=Z\zeta.
-$$
+绝对矩不确定性集合也相互包含。对相邻精度 $(r,s)=(1,3),(3,7),(7,15)$，点态区间包含给出 $|m_s-m_r|+D_s\le D_r$。以非负 Bernstein 权重积分，令 $\zeta_i=\int_0^1 4t^3(m_s-m_r)\beta_i(t^4)\,dt$，即得 $|\zeta_i|+\omega_{s,i}\le\omega_{r,i}$ 及 $\widehat q_s-\widehat q_r=Z\zeta$。
 
 因此 $\widehat q_s+\mathcal B_s\subseteq\widehat q_r+\mathcal B_r$；取 $\epsilon_r=\epsilon_s+m_s-m_r$，也得 $\widehat q_s+\mathcal C_s\subseteq\widehat q_r+\mathcal C_r$。后面的完整误差只依赖绝对矩 $u=\widehat q+e$，故任一固定系数中心 $y$ 的最坏完整误差不会增大。实际矩 $q$ 未变，所以固定 $y$ 的实际误差不变；这不比较改变后的原生截止中心处的实际误差。
 
@@ -909,31 +889,19 @@ $$
 
 $$
 \begin{aligned}
-N&=4096,\quad R_N=\frac{9393635437006177}{92830855431600},\\
-A_\pm&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,\quad A_-\preceq A\preceq A_+,\\
+N&=4096,\quad R_N=\frac{9393635437006177}{92830855431600},\\ A_\pm&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,\quad A_-\preceq A\preceq A_+,\\
 L_+&=A_+^{-1}\preceq A^{-1}\preceq A_-^{-1}=L_-.
 \end{aligned}
 $$
 
-两个夹逼矩阵各有 $30$ 个经外向区间认证为正的 LDL 枢轴。这里使用新维数、新相位的常数，不代入三十函数的常数。令 $H_\pm=Z^{\top}L_\pm Z$；前面的中心化逆区间标量极化给出全部 $94249$ 个有序系数的严格下界：
+两个夹逼矩阵各有 $30$ 个经外向区间认证为正的 LDL 枢轴。这里使用新维数、新相位的常数，不代入三十函数的常数。将 $H_\pm=Z^{\top}L_\pm Z$ 代入前面的中心化逆区间标量极化公式，逐个包围全部 $94249$ 个有序系数，得到 $(Z^{\top}A^{-1}Z)_{ij}>1.89192374$；对角不确定性与每个混合项均保留。
 
-$$
-(Z^{\top}A^{-1}Z)_{ij}
-\ge\frac{(H_+)_{ij}+(H_-)_{ij}
--\sqrt{((H_-)_{ii}-(H_+)_{ii})((H_-)_{jj}-(H_+)_{jj})}}2
->1.89192374.
-$$
-
-**同一个最优半径控制两类误差。** 逐项正性保留全部对角项和混合项，给出 $e^{\top}A^{-1}e\le b^{\top}A^{-1}b$，对每个 $e\in\mathcal B$ 都成立，且在 $\pm b$ 取等。记 $E_\infty=b^{\top}A^{-1}b=:E_{\infty,r}$、$y_*=A^{-1}\widehat q$、$h=y-y_*$；复用前面的精确配方，$\mathcal F_y(e)=h^{\top}Ah-2h^{\top}e+e^{\top}A^{-1}e$，两端点平均为 $h^{\top}Ah+E_\infty$。因此同一个 minimax 论证给出唯一最优中心 $y_*$，而且
+**同一个最优半径控制两类误差。** 逐项正性保留全部对角项和混合项，给出 $e^{\top}A^{-1}e\le b^{\top}A^{-1}b$，对每个 $e\in\mathcal B$ 都成立，且在 $\pm b$ 取等。记 $E_\infty=b^{\top}A^{-1}b=:E_{\infty,r}$、$y_*=A^{-1}\widehat q$、$h=y-y_*$；复用前面的精确配方，$\mathcal F_y(e)=h^{\top}Ah-2h^{\top}e+e^{\top}A^{-1}e$，两端点平均为 $h^{\top}Ah+E_\infty$。因此两类误差有相同的唯一最优中心 $y_*$ 和最优值 $E_\infty$，而且
 
 $$
 \begin{aligned}
-\inf_{y\in\mathbb R^{30}}\sup_{e\in\mathcal B}\mathcal F_y(e)
-&=\inf_{y\in\mathbb R^{30}}\sup_{e\in\mathcal C}\mathcal F_y(e)=E_\infty,\\
-5.88021365&<E_{\infty,1}<5.88041641,\\
-4.10086248&<E_{\infty,3}<4.10103229,\\
-2.55608890&<E_{\infty,7}<2.55620905,\\
-1.52296578&<E_{\infty,15}<1.52304295.
+5.88021365&<E_{\infty,1}<5.88041641,\\ 4.10086248&<E_{\infty,3}<4.10103229,\\
+2.55608890&<E_{\infty,7}<2.55620905,\\ 1.52296578&<E_{\infty,15}<1.52304295.
 \end{aligned}
 $$
 
@@ -982,11 +950,46 @@ $$
 
 这次完整首截止认证重算全部 $60$ 个底限分量矩。独立重建以 $256$ 位验证求积获得全部分量，逐一与多项式除法／digamma 路径的区间相交，并独立重建原生相位、全部 $94249$ 个核符号下界及 $307$ 个位移符号下界。两条路径仍共用 flint/Arb；这是独立重建与手工证明审阅，不是独立数值内核或 Lean 验收，也未重建底限质量数组。
 
-有限阶的首截止可再由连续性定性推出。令 $L_{\rm f}=a_-/\bar f$、$U_{\rm f}=a_+/\bar f$，则 $L_\ell=L_{\rm f}(1-\bar z^{\ell+1})$、$U_\ell=U_{\rm f}(1+(\bar f-1)\bar z^{\ell+1})$ 一致收敛到各自底限。因此本阶自己的 $\widehat q_\ell,b_\ell,y_{31,\ell}=A_{31}^{-1}\widehat q_\ell$ 收敛到上述量，有限个系数 $g_{\ell,i}=z_i^{\top}(A_{31}^{-1}-A^{-1})\widehat q_\ell$ 的严格正性最终保持，负端点完整误差最终仍小于一。于是存在整数 $\ell_0$，使每个 $\ell\ge\ell_0$ 在自己的首截止中心对整个误差盒及相干类均通过检验；这里不提供显式或最小阶数，也不由 $M=31$ 推断每个更大截止。
+**底限覆盖全部原生截止。** 对每个整数 $31\le M\le511$，令 $J_M=A_M^{-1}$、$y_{M,{\rm f}}=J_M\widehat q_{\rm f}$，在上述极化公式中将 $y_{\rm f}$ 换为 $y_{M,{\rm f}}$。全部 $481\cdot307=147667$ 个位移系数下界严格为正，故同一个逐项论证给出整盒最大值 $\mathcal F_{y_{M,{\rm f}}}^{\rm f}(-b_{\rm f})$。逐截止直接包围 $y_{M,{\rm f}}^{\top}A_+y_{M,{\rm f}}-2y_{M,{\rm f}}^{\top}u_-+u_-^{\top}L_-u_-$，全部严格小于 $0.98880399$；这张有限表的最大上界在 $M=31$。这不假定完整误差随 $M$ 单调。
+
+无限尾段取 $T=512$。对每个 $M\ge T$，自伴正算子 $B_M=A^{1/2}(J_M-A^{-1})A^{1/2}$ 满足 $0\preceq B_M\preceq B_T$，故其最大特征值至多为 $\operatorname{Tr}B_T\le\tau_T:=\operatorname{Tr}(A_+J_T)-30$。对单个算子作谱演算，$B_M^2\preceq\tau_TB_M$；合同变换与逆序关系给出
+
+$$
+\|V(J_M-A^{-1})\widehat q_{\rm f}\|^2 \le\tau_T\widehat q_{\rm f}^{\top}(J_M-A^{-1})\widehat q_{\rm f} \le\tau_T\widehat q_{\rm f}^{\top}(J_T-L_+)\widehat q_{\rm f}.
+$$
+
+外向区间认证 $\tau_T<1.117504$、$\widehat q_{\rm f}^{\top}(J_T-L_+)\widehat q_{\rm f}<0.00175718$。正核又给出每个 $e\in\mathcal B_{\rm f}$ 的 $\|VA^{-1}e\|^2\le b_{\rm f}^{\top}L_-b_{\rm f}<0.89761121$。精确有理数满足 $(0.044314)^2>1.117504\cdot0.00175718$、$(0.947424)^2>0.89761121$，所以完整残差向量的三角不等式给出 $\mathcal F_{y_{M,{\rm f}}}^{\rm f}(e)<(0.044314+0.947424)^2=0.983544260644<0.98355<0.98880399$。合并有限段与无限尾段，底限整盒界 $0.98880399$ 对每个整数 $M\ge31$ 成立；尾段不需要位移符号或最大端点判断。
+
+这一延伸复用已接受的全部底限分量矩、正核和周期尾常数。原生 Gram 的公共分母求和与秩一求逆更新，同逐胞外向求和、逐截止重新求逆的独立计算相容；全部 $481$ 个完整端点上界区间相交，全部位移符号及尾界标量均通过复核。两者共用 flint/Arb，不声称重新积分矩、重建质量数组或独立内核验证。
+
+**全部截止共用的显式充分阶数。** 令 $L_{\rm f}=a_-/\bar f$、$U_{\rm f}=a_+/\bar f$。几何和式给出 $L_\ell=L_{\rm f}(1-\bar z^{\ell+1})$、$U_\ell=U_{\rm f}(1+(\bar f-1)\bar z^{\ell+1})$。于是 $\Delta D_\ell:=D_\ell-D_{\rm f}=\bar z^{\ell+1}((\bar f-1)U_{\rm f}+L_{\rm f})/2$，而 $\Delta m_\ell:=m_\ell-m_{\rm f}=\bar z^{\ell+1}((\bar f-1)U_{\rm f}-L_{\rm f})/2$。因两底限非负，对每个整数 $\ell\ge67$，有 $|\Delta m_\ell|\le\Delta D_\ell\le c_\ell(D_{67}-D_{\rm f})$，其中 $c_\ell=(30/31)^{\ell-67}$；$\bar z=0$ 时单独成立。
+
+定义 $\nu_i=\int_0^1 4t^3(D_{67}-D_{\rm f})\beta_i(t^4)\,dt\ge0$、$d=Z\nu=b_{67}-b_{\rm f}$。对任意 $e_\ell=Z\eta_\ell\in\mathcal B_\ell$，逐坐标将 $\eta_\ell$ 截到 $[-\omega_{{\rm f},i},\omega_{{\rm f},i}]$ 内，得到 $e_{\rm f}=Z\eta_{\rm f}\in\mathcal B_{\rm f}$。质量差界与中点差的积分式说明 $\delta e=e_\ell-e_{\rm f}$、$\delta q=\widehat q_\ell-\widehat q_{\rm f}$ 都属于同一个差盒 $\{Z\xi:|\xi_i|\le c_\ell\nu_i\}$。不要求 $Z$ 的条目为正；$H=Z^{\top}A^{-1}Z$ 的逐项正性给出
+
+$$
+\|Z\xi\|_{A^{-1}}^2 =\sum_{i,j}H_{ij}\xi_i\xi_j \le c_\ell^2d^{\top}A^{-1}d \le c_\ell^2d^{\top}L_-d.
+$$
+
+中点改变也改变规定中心。任取整数 $M\ge31$，记 $J=J_M=A_M^{-1}$；以原生 $N=4096$ 的夹逼重新计算，$\frac{11}{2}A_{31}-A_+$ 的全部 $30$ 个向外 LDL 枢轴为正。因此 $A_M\preceq A\preceq A_+\prec\frac{11}{2}A_{31}\preceq\frac{11}{2}A_M$。对单个自伴算子 $\mathsf T=A^{1/2}JA^{1/2}$ 作谱演算，其谱包含于 $[1,11/2]$，从而
+
+$$
+(J-A^{-1})A(J-A^{-1}) =A^{-1/2}(\mathsf T-I)^2A^{-1/2} \preceq\frac{81}{4}A^{-1}.
+$$
+
+这不是对两个不交换矩阵的不等式平方。令 $y_\ell=J\widehat q_\ell$、$r_\ell(e)=V[(J-A^{-1})\widehat q_\ell-A^{-1}e]$，则 $\mathcal F_{y_\ell}^{\ell}(e)=\|r_\ell(e)\|^2$，且 $r_\ell(e_\ell)=r_{\rm f}(e_{\rm f})+V(J-A^{-1})\delta q-VA^{-1}\delta e$。对整个向量用三角不等式，连同底限整盒界得到 $\sqrt{\mathcal F_{y_\ell}^{\ell}(e_\ell)}<\sqrt{0.98880399}+\frac{11}{2}c_\ell\sqrt{d^{\top}L_-d}$；系数 $11/2=9/2+1$ 同时计入中点位移与误差盒增长，完整二次式的所有混合项均受控。
+
+取 $s=99438624/10^8$、$w=70088469/10^{10}$。$384$ 位向外运算给出 $w^2>d^{\top}L_-d$；另一条 $256$ 位计算逐项直接累加原生 Gram，复核相对 Gram 的正枢轴并得到相容区间。两者复用已接受的底限与六十七阶矩向量，共用 flint/Arb，不声称重建新质量数组或独立数值内核。精确有理算术给出 $s^2>0.98880399$ 及
+
+$$
+\left(s+\frac{11}{2}\left(\frac{30}{31}\right)^{59}w\right)^2
+<\frac{99991167}{10^8}<1.
+$$
+
+因此每个整数 $\ell\ge126$ 在自己的中点和每个整数 $M\ge31$ 的规定中心 $y_\ell=J_M\widehat q_\ell$ 都有 $\sup_{e\in\mathcal C_\ell}\mathcal F_{y_\ell}^{\ell}(e)\le\sup_{e\in\mathcal B_\ell}\mathcal F_{y_\ell}^{\ell}(e)<0.99991167$，也覆盖实际矩误差。此为所有截止共用的充分阶数，不是最小阶数；$125$ 未通过上述充分上界检验不构成其障碍。偶数阶也包括在内，继承的有号 $\Phi_{30}$ 因子未变；不声称有限阶负端点仍是最大值。
 
 还可不重建新的有限阶质量数组而得到一个充分阶数。对每个整数 $\ell\ge67$，令 $c=(30/31)^{52}$；因为 $\ell-15\ge52$，宽度分解给出 $D_\ell\le(1-c)D_{\rm f}+cD_{15}$。逐个非负 Bernstein 权重积分，再利用 $H$ 逐项为正和 $A^{-1}$ 范数的三角不等式，得 $\sqrt{E_\ell}\le(1-c)\sqrt{E_{\rm f}}+c\sqrt{E_{\infty,15}}$。取有理数 $s_{\rm f}=18948469173/20000000000$、$s_{15}=1234116262757/1000000000000$；精确有理算术给出 $s_{\rm f}^2>0.89761121$、$s_{15}^2>1.52304295$ 及 $((1-c)s_{\rm f}+cs_{15})^2<0.99906543<1$，故每个这样的阶数在自己的最优中心、对两种误差类都有完整平方误差上界 $0.99906543$。
 
-此结论包括偶数阶，因为 $\Phi_{31}$ 的 $z\ge0$；继承的有号 $\Phi_{30}$ 因子仍保持原偶数八次幂。$67$ 是最优中心处的充分阶数，不声称最小；首截止中心需要另算。对每个固定 $\ell\ge67$，令 $h_M=A_M^{-1}\widehat q_\ell-A^{-1}\widehat q_\ell\to0$；由 Cauchy–Schwarz，$\sup_{e\in\mathcal B_\ell}\mathcal F_{y_M}^\ell(e)\le(\sqrt{E_\ell}+\sqrt{h_M^{\top}Ah_M})^2$，所以存在一个依赖于 $\ell$ 的截止，此后全部 $M$ 的稳健误差小于一；这里不提供显式截止，也不声称所有阶共用一个截止。这仍是固定维数的手工数学结论。
+此结论包括偶数阶，因为 $\Phi_{31}$ 的 $z\ge0$；继承的有号 $\Phi_{30}$ 因子仍保持原偶数八次幂。$67$ 是最优中心处的充分阶数，不声称最小；首截止中心需要另算。对每个固定 $\ell\ge67$，令 $h_M=A_M^{-1}\widehat q_\ell-A^{-1}\widehat q_\ell\to0$；由 Cauchy–Schwarz，$\sup_{e\in\mathcal B_\ell}\mathcal F_{y_M}^\ell(e)\le(\sqrt{E_\ell}+\sqrt{h_M^{\top}Ah_M})^2$，所以存在一个依赖于 $\ell$ 的截止，此后全部 $M$ 的稳健误差小于一。这条极限论证不提供 $67\le\ell<126$ 的显式截止；前面的统一证书已对全部 $\ell\ge126$ 给出 $M\ge31$。这仍是固定维数的手工数学结论。
 
 **六十七阶的首截止障碍。** 取 $h_{67}^-=\sum_{a=0}^{67}z^a/31$、$h_{67}^+=h_{67}^-+z^{68}$，保留全部继承因子，按上面的完整积分式重建本阶自己的中点和误差类。倒数产品次数为 $8883,9190$，$D_{67},m_{67}$ 次数为 $36775$，分量被积式次数至多 $38002$。重新计算全部 $60$ 个分量矩、$307$ 个正 Bernstein 质量及 $94249$ 个有序首截止加权核绝对代价；全部分量矩与另一条未展开因式求积路径的区间相容。这两条数值路径共用 flint/Arb；独立的有界证明审阅核对了全部分量矩、原生相位、端点和完整二次式，但未独立重建质量及核数组。这是手工数学证据，不是 Lean 验证。
 

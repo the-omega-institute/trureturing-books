@@ -538,3 +538,116 @@ $$
 - 没有同时对所有 $n,t$ 的一致断言，不从量子生产者返回推出新鲜经典抽样，也不从逻辑操作数推出物理运行时间或硬件加速。
 
 实际原生张量端口、相位固定的联合耦合／联合 READ、参考获取与维护、条件经典随机性及无界高度记录获取，仍是已有来源中明确的 `MODEL` 义务。尚无装置证明本页的实际历史校准或全记忆时域比较；这些有限统计结果与记忆边界并不以该物理实例化已经完成为前提。
+
+## 双相位源的 Li 与素数窗口联合估计 {#ou-li-clock-stopped-scalar-optimum}
+
+`MODEL / ARGUED` 在 [标量素数窗口实验](ch03-s04-s09-s01-prime-jump-calibration.md#ou-prime-jump-stopped-scalar-optimum) 中固定 $n\ge1$，再供应同一出现项的新鲜纯 Cayley 副本。目标条件均值为 $a_n(o)g_h(\gamma_o)$，其中 $a_n(o)=d_n(o)/p_o$、$d_n(o)=1-\cos(n\theta_o)$、$g_h=2\cos(s\gamma)(\cos(h\gamma)-1)/h$、$h=s/k$。两种副本类型由可自适应的经典控制选择。取 Cayley 副本相对于时钟副本的任意固定正价格 $\rho$，记 $C_\rho=C_{\rm clock}+\rho C_{\rm Cayley}$、$V=\operatorname{Var}_p W$。在允许任意有限方差数值分数及几乎必然停止的条件下，最优值满足
+$$
+\frac4{\pi^2}\le\liminf_{h\downarrow0}\frac{4h^2\inf C_\rho V}{n^4s^2\log^2(1/h)}\le\limsup_{h\downarrow0}\frac{4h^2\inf C_\rho V}{n^4s^2\log^2(1/h)}\le1.
+$$
+
+### 光滑 Li 修正与嵌套测量标记
+
+记 $c_n=n^2/(2A)$、$\delta=b^2-1/4$，使用有限 Fejér 恒等式，系数为 $\alpha_0=n+2\delta$、$\alpha_j=2(n-j)$（$1\le j<n$）、$\alpha_n=-2\delta$：
+$$
+a_n=\frac{\alpha_0+\sum_{j=1}^n\alpha_j\cos(j\theta)}{2A}
+=c_n+q_C R(\theta),\qquad q_C=\frac{1-\cos\theta}{2},
+$$
+其中 $R(\theta)=-A^{-1}\sum_{j=1}^n\alpha_jF_j(\theta)$、$F_j(\theta)=|\sum_{l=0}^{j-1}e^{il\theta}|^2$。第二个等式来自 $1-\cos(j\theta)=(1-\cos\theta)F_j(\theta)$ 及 $\sum_{j=0}^n\alpha_j=n^2$。故 $a_n=c_n+O((1+\gamma^2)^{-1})$，且
+$$
+L_n(t)=\sum_od_n(o)e^{it\gamma_o}=c_n F_b(t)+G_n(t)
+$$
+中的 $G_n$ 是偶的实 $C^2$ 函数。事实上 $G_n(t)=\mathbb E_p[(a_n-c_n)e^{it\gamma_o}]$，而 $|1-\cos(j\theta)|\le j^2/[2(\gamma^2+1/4)]$ 由支配收敛给出 $\|G_n''\|_\infty\le\sum_j|\alpha_j|j^2/(4A)$。因此 $L_n'$ 在 $s=\log m$ 的正素数幂跳跃为 $n^2\Lambda(m)/(2\sqrt m)$，且 $\lambda_n-L_n(h)=c_nD(h)+O(h^2)$。所求分数均值 $\Delta_h L_n(s)$ 与孤立跳跃之差为 $O(h)$。更精确地，在 $F_b''$ 的光滑分支绝对值界为 $M_F$ 的孤立窗口上，误差至多为 $h(c_n M_F+\|G_n''\|_\infty)$。这是测度值二阶导数的三角卷积。
+
+先在时钟副本上测量 $X$，负标记概率为 $q_h=(1-\cos(h\gamma))/2$。正结果立即返回零。在负分支上，若 $R=0$ 则取 $Y=c_n$。否则在一个新鲜 Cayley 副本上测量 $X$，负标记概率为 $q_C$。其正结果取 $Y=c_n$，负结果取 $Y=c_n+Z$，其中 $Z$ 为条件均值 $R$ 的独立有界标量。此 $Z$ 可显式构造。展开 $R=r_0+\sum_{l=1}^{n-1}r_l\cos(l\theta)$，用任意固定正权重 $w_l$（和为一）选一个非零谐波，通过停止 Cayley 游走制备选定谐波，再返回 $Z=r_0+r_l X_l/w_l$。若余项恒定则取 $Z=r_0$。[本征探测器](appendix-g-finite-li-phase-access.md) 可在指定正增益 $g$ 下以 $(U-1/2)/g$ 替换 $X_l$。余项的期望额外 Cayley 计数为固定常数 $c_R=\sum_l w_l l^2$，而在固定 $n,b$ 与抽选律时，其条件分数平方一致有界。
+
+若 $Y=0$ 则返回零。否则用新鲜副本制备第 $k$ 时钟谐波，测量 $X_k$，返回 $W=-4YX_k/h$。条件独立性给出 $\mathbb E[W\mid o]=a_n(o)g_h(\gamma_o)$。在零分数处补入隐含的独立读出保持此分数律。条件系数矩满足 $\mathbb E[Y\mid o]=a_n$ 及 $\mathbb E[Y^2\mid o]=c_n^2+q_C K(o)$，其中 $K=2c_nR+\mathbb E[Z^2\mid o]$ 有界。由 $q_hq_C\le h^2/16$，实际二阶矩为 $8c_n^2D(h)/h^2+O(1)$。总均值有界，故 $V$ 也满足同一估计。
+
+时钟计数为 $1+k^2\mathbb E_p[q_h\Pr(Y\ne0\mid o)]$。因 Cayley 正标记上有 $Y=c_n>0$，它与 $1+k^2D(h)/2$ 的差不超过 $k^2\mathbb E_p q_hq_C\le s^2/16$。若余项存在，Cayley 计数为 $D(h)/2+c_R\mathbb E_p q_hq_C=D(h)/2+O(h^2)$。本征版本仅在双负标记分支请求其固定自旋探针，速率为 $O(h^2)$。若 $R=0$，Cayley 与本征探针均无需供应。所有原始批次均计入，包括零分数批次。由 Poisson 尖点得到
+$$
+C_\rho V\sim A^2c_n^2s^2h^{-2}\log^2(1/h)=\tfrac14n^4s^2h^{-2}\log^2(1/h).
+$$
+这在如下标量组合类中达到精确最优前导常数：先测量时钟标记，正结果返回零，其后制备条件无偏的实系数 $Y$，仅当 $Y\ne0$ 时以标准新鲜副本制备第 $k$ 时钟谐波。事实上对 $u_o=\Pr(Y\ne0\mid o)$ 与 $m_o=\mathbb E[Y^2\mid o]$ 有 $a_n(o)^2\le u_om_o$。加权 Cauchy–Schwarz 给出 $(C_{\rm clock}-1)\mathbb E W^2\ge(16k^2/h^2)(\mathbb E_p q_h a_n)^2=(4k^2/h^2)[\lambda_n-L_n(h)]^2$。在素数窗口逆界的高位配对上使用 Jensen 不等式得 $\mathbb E W^2\gtrsim h^{-1}\log(1/h)$，故它与 $V$ 的比对允许协议均匀趋于一。这证明受限类逆界前导常数。
+
+### 固定源价格下的非受限逆界
+
+在停止根保真度证明的每个继续步骤上保留源类型标记。若 $c_{r,o}$ 为源 $r$ 的条件期望计数，则末端亏损由 $\sum_r(1-|\langle\psi_{r,o},\psi_{r,o'}\rangle|)\sqrt{c_{r,o}c_{r,o'}}$ 控制，这是先对每种类型的步骤求和再使用 Cauchy–Schwarz。对固定正或负壳 $a\le h|\gamma|\le d$，同号的两个高度 $x,y$ 满足 $|\theta_x-\theta_y|\le h^2|x-y|/a^2$。故对每个固定 $\rho>0$ 及充分小的 $h$，时钟和 Cayley 的重叠亏损分别由 $h^2(x-y)^2/8$ 与 $\rho h^2(x-y)^2/8$ 控制。跨类型使用 Cauchy–Schwarz 即给出同单时钟逆界相同的中心数值分数界，此处条件成本为 $c_{\rm clock,o}+\rho c_{\rm Cayley,o}$。
+
+在该壳上，由有限余弦公式及 $\theta'(\gamma)=-1/(\gamma^2+1/4)$，有 $a_n=c_n+O(h^2)$ 与 $a_n'=O(h^3)$。$a_ng_h$ 的导数以前述 $g_h$ 的主导导数乘 $c_n$，加上均匀低阶项。因此对实际正负零点使用同一互不相交配对及 Riemann 和论证，得到下界常数 $4A^2c_n^2s^2/\pi^2$。与嵌套分数结合即证明所列双边界。超出指定组合类的精确最优前导常数仍待确定。
+
+## Cayley 标量均值的尖锐对数可积条件 {#ou-cayley-scalar-logarithmic-threshold}
+
+`MODEL / ARGUED` 保持原有符号出现项律 $p_o=A/(b^2+\gamma_o^2)$，仅供应同一出现项的新鲜独立纯 Cayley 副本。记 $x_o=(1-\cos\theta_o)/2=1/(4\gamma_o^2+1)$、$q_o=1-x_o$。相位无关的停止数值分数协议须在每个出现项实现所求条件均值，且几乎必然停止。对于在 $0\le q<1$ 收敛的实级数 $f(q)=a_0+\sum_{n\ge1}a_nq^n$，若系数最终同号，同时具有有限原律平均副本成本 $C$ 与有限分数方差 $V$ 的协议存在，当且仅当
+$$
+\sum_{n\ge1}|a_n|\log(n+2)<\infty.
+$$
+对于任意符号的系数，该条件充分。
+
+### 精确生存抽选
+
+对供应的独立副本重复测量 $X$，负结果概率为 $x_o$。令 $U_n=\mathbb E_p q_o^n$、$U_0=1$、$K_n=\sum_{j=0}^{n-1}U_j$。零点计数给出
+$$
+U_n=O(\log(n+2)/\sqrt n),\qquad K_n=O(\sqrt n\log(n+2)).
+$$
+事实上由二进壳求和，$|\gamma|>G$ 的原律质量为 $O(\log(2+G)/G)$。取 $G=\sqrt n$，把剩余大于一的高度分为二进壳 $G/2^{j+1}<|\gamma|\le G/2^j$。每个质量至多 $O(2^j\log(n+2)/\sqrt n)$，且 $q_o^n\le\exp(-n x_o)\le\exp(-4^j/5)$。有界高度的贡献指数小。先对 $j$ 求和得 $U_n$ 界，再对 $n$ 求和得 $K_n$ 界。
+
+令 $B=\sum_{n\ge1}|a_n|$。若 $B=0$，返回 $a_0$。否则以概率 $|a_n|/B$ 抽选 $n\ge1$，再以概率 $1/\sqrt n$ 独立激活，未激活时返回 $a_0$。激活后测量至首次负结果或 $n$ 个副本，以先到者为准。令 $I_n$ 指示 $n$ 次均为正结果。返回 $a_0+B\operatorname{sgn}(a_n)\sqrt n I_n$。由于在选中 $n$ 时激活并生存的概率为 $q_o^n/\sqrt n$，其条件均值恰为 $f(q_o)$，增量的一阶绝对矩条件界为 $B$。实际原律成本与二阶矩为
+$$
+C=B^{-1}\sum_n |a_n|K_n/\sqrt n,\qquad
+\mathbb E_p(Y-a_0)^2=B\sum_n|a_n|\sqrt n U_n .
+$$
+所列对数条件使两者有限。每次选中的整数几乎必然有限，未激活与提前负结果的分支均作为原始批次计入。
+
+### 同号系数的逆界
+
+由 [中心分数配对不等式](ch03-s04-s09-s01-prime-jump-calibration.md#ou-prime-jump-stopped-scalar-optimum)，互不相交的出现项对满足 $\sum 2w|f(q_o)-f(q_{o'})|/|\theta_o-\theta_{o'}|\le\sqrt{CV}$，其中 $w=\min(p_o,p_{o'})$。由余项为 $O(\log H)$ 的 Riemann–von Mangoldt 公式，对充分大的固定宽度 $L$，充分高时的每个半开区间 $[H,H+L)$ 至少包含 $c_L\log H$ 个出现项。固定光滑计数增量 $L\log H/(2\pi)$ 超过两个端点余项。在互不相交的块 $[H,H+2L)$（$H=2Lk$）内跨两个半区间配对出现项。两端点高度不同，同高度的重数均处于同一半区间。每对满足 $w\gtrsim H^{-2}$，且 Cayley 相角间隔至多 $|\gamma_o-\gamma_{o'}|/(H^2+1/4)$。
+
+设 $a_n=\sigma b_n$，其中固定 $\sigma=\pm1$、$b_n\ge0$。每对的候选均值差的绝对值为各单项式差的非负和。在整个块中 $q'(\gamma)=8\gamma/(4\gamma^2+1)^2\gtrsim H^{-3}$，且 $n\le H^2$ 时 $q(\gamma)^{n-1}\ge3/4$。故绝对斜率至少为某正固定常数乘 $H^{-3}\sum_{n\le H^2}n b_n$。不相交配对不等式迫使
+$$
+\sum_{H=2Lk\ge H_0}\frac{\log H}{H^3}\sum_{n\le H^2}n b_n<\infty.
+$$
+各项非负。用 Tonelli 互换求和后，对充分大的 $n$，$\sqrt n\le H\le2\sqrt n$ 的块贡献至少为某正固定常数乘 $b_n\log n$。这证明必要性。有限系数前缀是 $q$ 的多项式，可在预定有限数量 $X$ 位上取相应生存指标的线性组合，得到有界精确分数。从任一候选协议减去此有限分数保持矩有限，得到最终同号的结论。
+
+### 正幂混合的精确条件
+
+对于 $(0,1]$ 上的有限正测度 $\mu$，考虑均值 $c+\sigma\int x_o^t\,d\mu(t)$。其有限成本、有限方差的条件恰为
+$$
+\int_{(0,1]}\frac{d\mu(t)}t<\infty .
+$$
+对 $0<t\le1$，二项系数 $c_n(t)=(-1)^{n+1}\binom tn$ 非负、和为一，且 $x^t=1-\sum_{n\ge1}c_n(t)(1-x)^n$。当 $t<1$ 时，由有限二项式恒等式，第 $N$ 项后的剩余概率为 $\prod_{j=1}^N(1-t/j)\to0$。调和数 $H_n=\sum_{j=1}^n1/j$ 满足 $H_n=\int_0^1(1-q^n)/(1-q)\,dq$。非负 Tonelli 因而给出 $\sum_n c_n(t)H_n=\int_0^1(1-q)^{t-1}dq=1/t$。对 $\mu$ 积分系数得同号生存级数，其对数条件等价于所列逆矩。$t=0$ 的质量为常数贡献。
+
+特别地，$f_a(x)=a\int_0^1t^{a-1}x^t dt$ 在此类中可精确求解，当且仅当 $a>1$。写 $L_x=\log(1/x)$，变量替换 $u=L_xt$ 得 $f_a(x)\sim\Gamma(a+1)L_x^{-a}$。对每个 $a>0$，该族具有公共尾极限零及有限总变差。临界混合 $a=1$ 因逆矩发散而排除。密度为 $t^{a-1}[\log(e/t)]^{-r}$、$a>0$ 时，精确条件为 $a>1$ 或 $a=1$ 且 $r>1$，这是逆矩积分中变量替换 $u=\log(e/t)$ 所得。所述标量制备计数相位副本并采用固定理想随机抽选。
+
+## 由两个固定出现项源取得多个 Green 带宽 {#ou-green-fixed-source-bandwidths}
+
+`MODEL / ARGUED` 令 $g_{\beta,h}$、$W_0,K,d$ 与 $\mathcal H_{\beta,h}$ 为 [精确 Green 窗口](ch03-s04-s09-s01-prime-jump-calibration.md#ou-prime-jump-exact-stopped-green) 中的量。在原出现项律中，固定正带宽 $\beta$ 的比为
+$$
+r_\beta(\gamma)=\frac{b^2+\gamma^2}{\beta^2+\gamma^2}
+=1+xR_\beta(x),\qquad R_\beta(x)=\frac{4(b^2-\beta^2)}{1+(4\beta^2-1)x},
+$$
+其中 $x=(1-\cos\theta)/2$。其未归一化迹 $\widetilde F_\beta(t)=\mathbb E_p[r_\beta\cos(t\gamma)]$ 满足宽度为 $\beta$、原系数为 $A$ 的显式公式，因为 $p_o r_\beta=A/(\beta^2+\gamma_o^2)$。故
+$$
+\mathcal H_{\beta,h}\widetilde F_\beta(s)+A\int K(u)B(s+u)du
+=A\sum_m\frac{\Lambda(m)}{\sqrt m}K(\log m-s).
+$$
+这使已有多宽度指数矩反演能在同一原出现项律下测量。[多宽度反演](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
+
+为构造 $R_\beta$ 的有界系数分数，令 $M=\max(1,4\beta^2)$、$m=\min(1,4\beta^2)$、$\eta=1-m/M$。分母等于 $M(1-\eta v)$，其中 $\beta\ge1/2$ 时 $v=1-x$，否则 $v=x$。按律 $(1-\eta)\eta^N$ 独立抽选 $N\ge0$。在 $N$ 个新鲜 Cayley $X$ 位上，令 $J$ 指示所有结果均为有利结果，$v=1-x$ 时有利指正，$v=x$ 时指负，空积为一。分数 $Z_\beta=4(b^2-\beta^2)J/m$ 的绝对值界为 $4|b^2-\beta^2|/m$，由几何求和知均值为 $R_\beta(x)$，每个出现项的平均 Cayley 成本为 $M/m-1$。此比因而无需另行供应零点分布或另一归一化常数。$\beta=b$ 时使用常系数一。
+
+对一般系数 $a(\gamma)=c+xR$，$c>0$ 已知，设有同一出现项的新鲜有界分数 $Z_R$ 实现 $R$，且 $|Z_R|\le M_R$、逐点平均成本至多 $L_R$。前述构造提供预解式修正，[有限 Li 修正](#ou-li-clock-stopped-scalar-optimum) 提供另一实例。先做概率 $r=(1-\cos(h\gamma)+d)/(2+d)$ 的 Green 接受检验，拒绝时返回零。接受时测量一个新鲜 Cayley $X$ 位，其负指标 $I$ 概率为 $x$。取 $Y=c+IZ_R$，仅在 $I=1$ 时制备余项。若 $Y=0$ 返回零，否则用新鲜副本标准制备第 $k$ 时钟谐波，返回 $W=-2(2+d)YX_k/W_0$。其条件均值为 $a g_{\beta,h}$。因条件系数二阶矩为 $c^2+x(2cR+\mathbb E_o Z_R^2)$，故 $h=s/k\downarrow0$ 时分数二阶矩为 $4(2+d)c^2[D(h)+d]/W_0^2+O(1)$，此处由 Cayley 关系有 $\mathbb E_p[(1-\cos(h\gamma)+d)x]\le h^2/8+d=O(h^2)$。时钟计数为 $1+k^2[D(h)+d]/(2+d)+O(1)$，因 Cayley 正结果总给出 $Y=c$。Cayley 计数至多为 $(D(h)+d)/(2+d)+L_R\mathbb E_p[rx]=O(h\log(1/h))$。常数余项及 $R=0$ 的情形可省略相应未用的请求。
+
+这些 Li 与预解式系数的 Green 总均值有界，由尖点得每个固定正相对价格下的前导方差与平均副本乘积 $A^2c^2s^2h^{-2}\log^2(1/h)$。这个前导常数在先测 Green 标记、再产生无偏实系数并使用标准新鲜谐波制备的组合类内最优。事实上若 $u_o=\Pr(Y\ne0\mid o)$、$v_o=\mathbb E_oY^2$，则 $a(o)^2\le u_ov_o$，且
+$$
+(C_{\rm clock}-1)\mathbb E W^2\ge
+\frac{4(2+d)^2 k^2}{W_0^2}(\mathbb E_p r a)^2.
+$$
+由余项有界，$\mathbb E_p r a=c[D(h)+d]/(2+d)+O(h^2)$。高位符号分离的配对上，条件均值平方在总质量为 $h\log(1/h)$ 同阶的集合中有正固定倍数的 $h^{-2}$ 下界，故减去有界总均值的平方的相对影响渐近可忽略。得到匹配的受限常数。对任意固定正相对价格的非受限双源标量协议，前述中心配对论证给出同一归一化下界常数 $4/\pi^2$，因为固定重标壳上有 $a=c+O(h^2)$、$a'=O(h^3)$，且 Green 导数具有相同主导项。
+
+### 光滑余项的有界成本读出
+
+对于加权 Li 迹 $L_n=c_nF_b+G_n$，精确 Green 修正除了加上乘 $c_n$ 的已知阿基米德背景积分，还需减去 $\mathcal H_{b,h}G_n(s)$。余项等于 $\mathbb E_p[xR_n g_{b,h}]$，其中 $R_n$ 是有限 Li 余项，也等于 $\int K(u)(G_n''-b^2G_n)(s+u)du$。由 $C^2$ 界，固定 $n,b,s$ 时其为 $O(h)$。直接测量时，先取 Green 接受标记，再取 Cayley 负标记。只有两者均出现时才制备 $Z_R$，且仅其非零时用第 $k$ 谐波并返回 $-2(2+d)Z_RX_k/W_0$，其余返回零。精确均值是余项，分数平方矩至多 $4(2+d)^2M_R^2\mathbb E_p(rx)/W_0^2=O(1)$，时钟成本至多 $1+k^2\mathbb E_p(rx)=O(1)$，Cayley 计数有同前所述的上界。由此在原律下分离全部 Li 修正。最终原子泛函为
+$$
+\mathcal H_{b,h}L_n(s)-\mathcal H_{b,h}G_n(s)+Ac_n\int K(u)B(s+u)du
+=\frac{n^2}{2}\sum_m\frac{\Lambda(m)}{\sqrt m}K(\log m-s).
+$$
+若仅需修正后的原子泛函，将单时钟 Green 分数乘 $c_n$ 即直接供应此读出。

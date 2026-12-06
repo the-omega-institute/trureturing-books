@@ -561,6 +561,15 @@ $$
 
 The multiplicative identity writes the signed difference as $-T_3(-\lambda)-\gamma T_4(-\lambda)/3$, including $\lambda+\gamma=0$. In each integral the factor $e^{-\lambda s}$ integrates along a slack interval of length at most one. Its integral is at most $2/(1+\lambda)$. Bounds on the remaining exponents give the constant above. [Uniform endpoint rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate)
 
+The endpoint error also has a signed first correction. Write
+$E(\lambda)=\lambda T_4(-\lambda)/3-T_3(\gamma)$ and
+$L(\alpha,\beta)=\int_0^1 e^{t\alpha+(1-t)\beta}\,dt$. For each fixed real triple of face exponents there is one $C_2\ge0$ such that for all real $\lambda\ge0$,
+$$
+\left|E(\lambda)+\frac{2L(\alpha,\beta)+\gamma T_3(\gamma)}{1+\lambda}\right|
+\le\frac{C_2}{(1+\lambda)^2}.
+$$
+Integrating one coordinate of the triangle gives $(\beta+\lambda)T_3(-\lambda)/2=L(\alpha,\beta)-L(\alpha,-\lambda)$. Together with the tetrahedral identity this determines the correction, and the same slack-interval bound controls the remaining segment integral. The two multiplicative identities include $\beta+\lambda=0$ and $\gamma+\lambda=0$. If all three fixed exponents vanish, then $L=T_3(0)=1$ and the signed correction is $-2/(1+\lambda)$. [Signed first correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order)
+
 **Hand derivation.** Multiplying the finite-scale mass normalization $A_k^+/k^{d+3}$ by $k(1-r_k)$ gives the divergent-scale normalization $(1-r_k)A_k^+/k^{d+2}$. At each fixed $\lambda$ this gives the coefficient $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$, which tends to $bC_{\mathrm{tie}}T_3(\gamma)$. Here the cutoff limit is taken at each fixed $\lambda$ before sending $\lambda$ to infinity.
 
 **A cutoff-uniform lattice bound.** Fix the three face exponents $\alpha,\beta,\gamma$. For an integer $k\ge1$ and $0\le r\le1$, put $\lambda=k(1-r)$ and write
@@ -582,6 +591,25 @@ Let $z=(e^{\alpha/k},e^{\beta/k},e^{\gamma/k},r)$ and write $Z=\sum_i z_i x_i$ o
 
 In the pointwise comparison put $t=\lambda x_4$ and $u=Z-1$. The fourth weight contributes exactly $-t/k$ to $u$. The difference-of-powers bound keeps the decay from the largest base and gives an error bounded by a constant times $e^{-t/2}/k$ for large $k$. The endpoint estimate controls its integral on the scale $1/(1+\lambda)$, and the factorial prefactor contributes a further error of the same order. The lattice estimate is for the zero spectral argument before the depth integral.
 
+The zero-spectrum lattice sum has a signed correction throughout $0\le r<1$. Fix the face exponents $\alpha,\beta,\gamma$. Write $L(a,b)=\int_0^1 e^{ta+(1-t)b}\,dt$ and set
+$$
+A=\tfrac12 T_3(\gamma),\qquad
+S=L(\alpha,\beta)+L(\beta,\gamma)+L(\gamma,\alpha),\qquad
+D=L(\alpha,\beta)+\gamma A .
+$$
+There is a constant $C\ge0$ depending only on the exponents such that for every integer $k\ge1$ and $0\le r<1$,
+$$
+\left|\lambda H_k(r)-A-\frac{S/2-rD/(1-r)}{k}\right|
+\le \frac{C}{k^2(1-r)^2},\qquad \lambda=k(1-r).
+$$
+The fourth count $j$ leaves a triangle of side $1-j/k$. The three edge integrals of the unit triangle give the half-weight sum $S/2$. Replacing the edge integrals on the slice by their unit-triangle values contributes to the remainder. The derivative at side length one of the exponential integral over the triangle is $D$. Under the geometric weights $(1-r)r^j$, the expected value of $j$ is $r/(1-r)$, which gives the signed shift. Keeping the factor $1-r$ in the second moment gives the inverse-square bound in $\lambda$. The estimate includes $r=0$ and coincident exponents. At $\alpha=\beta=\gamma=0$ the coefficient is $3/2-r/(1-r)$. [Signed cutoff correction of the lattice sum](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction)
+
+For $\lambda>0$, the continuous expansion gives $\lambda T_4(-\lambda)/6=A-D/\lambda+O(\lambda^{-2})$. Combining the two expansions gives
+$$
+\lambda\bigl(H_k(r)-T_4(-\lambda)/6\bigr)=\frac{S/2+D}{k}+O(\lambda^{-2}),
+$$
+with an error constant depending only on the exponents. On each fixed interval $0\le r\le R<1$ this is an inverse-square cutoff error. For moving rates, the bound gives an error smaller than $1/k$ when $\lambda/\sqrt{k}\to\infty$. The spectral, fixed-tail and depth terms still enter the integrated mass.
+
 **The same comparison at nonzero spectral argument.** Let $R_k(r,s)$ be the order-$k$ positive remainder of the four rates $r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k}$ at spectral argument $s\ge0$, so that $R_k(r,0)/k^3=H_k(r)$. For one constant $C\ge0$ depending only on the three face exponents, the estimate is
 
 $$
@@ -593,6 +621,16 @@ $$
 for all $k\ge1$, $r\in[0,1]$, and $s\ge0$. [Uniform spectral estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error)
 
 Put $x=e^{\alpha/k}$, and let $U(n,s)$ be the remainder for the three rates left after removing $x$. The recurrence gives $(1+sx)R_k(r,s)=R_k(r,0)-sU(k+1,s)$ with $0\le sU(k+1,s)\le U(k,0)$. The three-rate list retains $r$. The geometric sum of its powers, multiplied by $1+\lambda$, is at most $3k$, so the weighted three-rate correction is bounded by a constant times $k^2$. The ratio $(1+s)/(1+sx)$ is bounded, and its difference from one is bounded by a constant times $1/k$, uniformly in $s$. This yields the estimate from the zero-argument bound. In the unscaled spectral remainder the error therefore carries a factor $1/(1+s)$. The four-rate comparison precedes addition of the fixed tail and depth integration.
+
+The signed correction also holds uniformly over the full spectral range. With the same $A,S,D,L,\lambda$, write $q=s/(1+s)$. For all integers $k\ge1$, $0\le r<1$, and $s\ge0$, one constant depending only on the three exponents gives
+$$
+\left|\frac{(1-r)(1+s)}{k^2}R_k(r,s)
+ - A-\frac{S/2-rD/(1-r)-q\bigl(\alpha A+L(\beta,\gamma)\bigr)}{k}\right|
+ \le \frac{C}{\lambda^2}.
+$$
+Remove $e^{\alpha/k}$ in the exact resolvent recurrence. The remaining three rates have leading normalized value $L(\beta,\gamma)$ at order $k+1$, with error bounded by a constant times $1/\lambda$. This follows from the two-rate divided difference and the first moment of the geometric weights across the shifts. Expanding $e^{\alpha/k}$ supplies the term $\alpha A$. Both terms carry the factor $q$, which stays bounded as $s$ grows. Setting $s=0$ recovers the lattice expansion. [Signed spectral correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction)
+
+In the weighted lattice-minus-continuum comparison, the correction becomes $[S/2+D-q(\alpha A+L(\beta,\gamma))]/k$ with the same $O(\lambda^{-2})$ error. At zero face exponents and $r=0$, the correction in the normalized remainder is $(3/2-q)/k$ and the residual is $(1+s)^{-2}/k^2$. The fixed-tail and depth factors remain to be expanded to the same order before identifying the integrated correction.
 
 **Fixed tail rates and shifted order.** Keep the cutoff $k$ in all four moving rates and write $B_k=(r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k})$. Let $L$ be any fixed finite list of rates in $[0,1)$, and put $H_L=\prod_{t\in L}(1-t)^{-1}$. If $P(D,n,s)$ denotes the order-$n$ positive remainder for the list $D$, then for one $C\ge0$ depending on $L,\alpha,\beta,\gamma$,
 
@@ -627,6 +665,14 @@ $$
 $$
 
 The bound holds with the same fixed depth and gap data for all natural $k\ge1$ and real $r\in[0,1]$. If $k(1-r)$ tends to infinity along a sequence, both terms vanish and the scaled mass converges to the triangular coefficient.
+
+Keeping the signed correction in the comparison further gives
+$$
+\left|\lambda M_k(r)-BT_3(\gamma)
++\frac{B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)}{1+\lambda}\right|
+\le\frac Ck+\frac{BC_2}{(1+\lambda)^2}
+$$
+under the same fixed depth and gap conditions. If $\lambda\to\infty$ and $(1+\lambda)/k\to0$, multiplication by $1+\lambda$ makes both error terms vanish. The scaled signed error $(1+\lambda)(\lambda M_k(r)-BT_3(\gamma))$ then tends to $-B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)$. At fixed $r<1$, the first term $C/k$ becomes an order-one error after that multiplication. Resolving the coefficient there requires finer information about the finite-cutoff mass.
 
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$

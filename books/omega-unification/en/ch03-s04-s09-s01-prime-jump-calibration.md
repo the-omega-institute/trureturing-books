@@ -909,3 +909,79 @@ Changing the ratio of leg durations can separate ordered rates on a finite catal
 ## C.9.7.8 At which weights is recovery from the prime-power reading stable? {#jump-mangoldt-probe-stability}
 
 [At which weights is recovery from the prime-power reading stable?](ch03-s04-s09-prime-power-local-recovery.md#prime-local-mangoldt-probe-stability)
+
+## Optimal stopped scalar estimation of a prime-window jump {#ou-prime-jump-stopped-scalar-optimum}
+
+`MODEL / ARGUED` Use the original signed occurrence law $p_o=A/(b^2+\gamma_o^2)$, $b>0$, and its real characteristic function $F_b(t)=\sum_op_o e^{it\gamma_o}$. Fix $s>0$ and set $h=s/k$ for integers $k\to\infty$. The only occurrence-bearing information supplied to the processor is fresh independent pure base-clock copies $(|0\rangle+e^{ih\gamma_o}|1\rangle)/\sqrt2$ at the same retained occurrence. A stopped scalar protocol returns a numerical score $Y$, potentially unbounded, with finite variance and exact conditional mean
+$$
+g_h(\gamma_o)=2\cos(s\gamma_o)(\cos(h\gamma_o)-1)/h.
+$$
+Write $C=\mathbb E_p T$ for its average input copy count, $V=\operatorname{Var}_p Y$. For almost-surely finite stopping at every actual occurrence,
+$$
+\frac4{\pi^2}\le\liminf_{h\downarrow0}\frac{h^2\inf CV}{A^2s^2\log^2(1/h)}\le\limsup_{h\downarrow0}\frac{h^2\inf CV}{A^2s^2\log^2(1/h)}\le1.
+$$
+The aggregate mean equals $\Delta_h F_b(s)=[F_b(s+h)+F_b(s-h)-2F_b(s)]/h$. In particular at $s=\log m$ it tends to $A\Lambda(m)/\sqrt m$. The local smooth-branch formula makes the mean bounded as $h\downarrow0$ for every fixed $s>0$. [Explicit-formula slope jump](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+### A scalar protocol with deferred harmonic preparation
+
+First measure $X_1$ on one supplied clock copy. If the outcome is $+1$, return zero immediately. Otherwise prepare the exact $k$th harmonic from fresh copies at the same occurrence by the [stopped harmonic walk](appendix-g-finite-trigram-channel-moments.md#ou-hopf-circle-joint-harmonics) with pointwise mean $k^2$, measure its $X_k$, and return $-4 X_k/h$. The conditional probability of reaching this branch is $[1-\cos(h\gamma_o)]/2$. This procedure has exactly the same conditional score law as preparing both independent pure harmonics before reading $2X_k(X_1-1)/h$. Its mean and second moment are
+$$
+\mathbb E_pY=\Delta_h F_b(s),\quad
+\mathbb E_pY^2=8D(h)/h^2,\quad C=1+k^2D(h)/2,
+$$
+where $D(h)=1-F_b(h)$. The original full law obeys the [Poisson cusp](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp), $D(h)\sim(A/2)h\log(1/h)$. Hence
+$$
+CV\sim A^2s^2h^{-2}\log^2(1/h).
+$$
+Joint pure-output preparation instead has sharp mean $k^2+1$ and the same score variance. The scalar protocol saves the expensive harmonic on the zero-score branch. All original batches count, including those giving zero.
+
+### Converse on the actual zero phases
+
+Let $t_o=\mathbb E_oT$, $m_o=\mathbb E_o(Y-\mathbb E_pY)^2$, and let $Q_o$ be the conditional score law. The averaged centered moments equal $V$. Assume both $C,V$ are finite. For two occurrences with base-clock angles $\phi,\phi'$, the [stopped root fidelity estimate](appendix-g-finite-trigram-channel-moments.md#ou-hopf-stopped-scalar-li) gives
+$$
+1-\mathcal F(Q_o,Q_{o'})\le(1-|\cos((\phi-\phi')/2)|)\sqrt{t_ot_{o'}}\le(\phi-\phi')^2(t_o+t_{o'})/16 .
+$$
+It uses the stop/continue flag at every finite horizon and sums the fidelity deficits allocated to continuing branches. By Cauchy–Schwarz applied to $(\sqrt{dQ_o}-\sqrt{dQ_{o'}})(\sqrt{dQ_o}+\sqrt{dQ_{o'}})(Y-\mathbb E_pY)$ under a dominating measure,
+$$
+|g_h(\gamma_o)-g_h(\gamma_{o'})|\le2\sqrt{(m_o+m_{o'})(1-\mathcal F(Q_o,Q_{o'}))}.
+$$
+For any collection of disjoint occurrence pairs, put $w=\min(p_o,p_{o'})$ for each pair. Summing the previous two inequalities with weights and using Cauchy–Schwarz gives
+$$
+\sum_{\text{pairs}}2w\frac{|g_h(\gamma_o)-g_h(\gamma_{o'})|}{h|\gamma_o-\gamma_{o'}|}\le\sqrt{CV}.
+$$
+
+Under the frozen RH input, the argument remainder in the Riemann–von Mangoldt formula is $O(\log H/\log\log H)$ at high height $H$, including one-sided limits. Thus each interval of fixed positive width in $[1/h,2/h]$ has $\Theta(\log(1/h))$ positive occurrences uniformly, counting multiplicities. [RH argument remainder and multiplicities](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-target-heights)
+
+For the sharp-order constant, fix $0<a<d<\infty$ and an even integer $J\ge8$. In every complete period $P=2\pi/s$ contained in $[a/h,d/h]$, divide into $J$ consecutive cells of length $P/J$, then each cell into two half-open subintervals of width $\ell=P/(2J)$. Pair as many distinct occurrences as possible across the halves of each cell. The uniform counting estimate holds on this range too, giving $(1+o(1))\ell\log(1/h)/(2\pi)$ pairs in every cell. The endpoint convention assigns all multiplicities at one height to one half. Repeat for the reflected negative ordinates.
+
+Let $\beta_j=\min_{[2\pi j/J,2\pi(j+1)/J]}|\sin x|$ and $\alpha_J=J^{-1}\sum_j\beta_j$. The sign of $\sin(s\gamma)$ is constant within each cell. For paired heights $x<y$ in cell $j$, integration of the derivative of the target gives
+$$
+\frac{|g_h(y)-g_h(x)|}{y-x}\ge\frac{2s}{h}\beta_j\min_{\rm cell}(1-\cos(h\gamma))-2 .
+$$
+The term $-2$ bounds the derivative of the low-frequency factor. Uniformly over the cells, $w=(1+o(1))Ah^2/u^2$ when $u$ is $h$ times a representative height. The low-frequency factor differs from its cell minimum by $O(hP)$. The combined negative term contributes at most $O(\log(1/h))$, because the total original mass in these ranges is $O(h\log(1/h))$. For the positive periods the weighted sum in the converse is bounded below using their pair multiplicities and the Riemann sum $h\sum_r f(hrP)\to P^{-1}\int_a^d f(u)\,du$. Including both signs gives
+$$
+\liminf_{h\downarrow0}\frac{h\sqrt{CV}}{\log(1/h)}
+\ge\frac{2As\alpha_J}{\pi}\int_a^d\frac{1-\cos u}{u^2}\,du .
+$$
+The finite-sum lower bound is uniform in the allowed protocol because its right side only uses target values and counts. Take even $J\to\infty$ to obtain $\alpha_J\to2/\pi$, then $a\downarrow0,d\uparrow\infty$ to obtain the integral $\pi/2$. This gives the stated lower constant $4/\pi^2$. The upper protocol attains the stated upper constant one. The exact optimal leading constant remains open.
+
+### Exact Green-window scalar calibration {#ou-prime-jump-exact-stopped-green}
+
+Keep the clock-only resource contract, with $h=s/k<s$. For a bandwidth $\beta>0$ put $W(x)=\sinh(\beta(h-|x|))/\beta$ on $|x|\le h$ and zero elsewhere, $W_0=W(0)$, $K=W/W_0$ and $d=\cosh(\beta h)-1$. Define the normalized Green contrast $\mathcal H_{\beta,h}F(s)=[F(s+h)+F(s-h)-2(1+d)F(s)]/W_0$. The distributional identity $(\partial^2-\beta^2)W=\delta_{-h}+\delta_h-2(1+d)\delta_0$ follows from the derivative jumps at the endpoints and center. For $\beta=b$ the [explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) yields
+$$
+\mathcal H_{b,h}F_b(s)+A\int_{-h}^h K(x)B(s+x)\,dx
+=A\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}K(\log m-s),
+$$
+where $B(t)=2\cosh(t/2)-e^{-t/2}/(1-e^{-2t})$. At a sole centered atom the right side is exactly its coefficient, including finite nonzero $h$. Endpoint atoms have zero weight.
+
+The occurrencewise clock score target is $g_{\beta,h}(\gamma)=2\cos(s\gamma)[\cos(h\gamma)-(1+d)]/W_0$. On one base-clock copy the effect $[(1+d)I-X]/(2+d)$ has eigenvalues $d/(2+d),1$ and probability $r_o=[1-\cos(h\gamma_o)+d]/(2+d)$. On rejection return zero. On acceptance prepare the exact $k$th harmonic using the stopped walk, read $X_k$, and return $Z=-2(2+d)X_k/W_0$. The conditional mean is $g_{\beta,h}$. Its actual second moment and cost are
+$$
+\mathbb E_p Z^2=\frac{4(2+d)[D(h)+d]}{W_0^2},\qquad C=1+\frac{k^2[D(h)+d]}{2+d}.
+$$
+A known mixture of an automatic acceptance, of probability $d/(2+d)$, and an $X$ negative-outcome test, chosen with probability $2/(2+d)$, realizes the same acceptance and score laws, while saving $d/(2+d)$ expected clock copies. The deterministic archimedean integral added to every batch changes only the mean.
+
+For fixed $b,\beta,s$ as $h=s/k\downarrow0$, $W_0=h+O(h^3)$ and $d=O(h^2)$. The aggregate mean is bounded by the finite Green identity for $\beta=b$. For other fixed $\beta$, the change in contrast from $\beta=b$ is $O(h)$ times a bounded trace plus an $O(h^2)$ scaling. The product $CV$ of the explicit estimator is asymptotic to $A^2s^2h^{-2}\log^2(1/h)$. The preceding centered-pair converse gives the same normalized lower constant $4/\pi^2$ for the exact Green target. Indeed its derivative divided by $h$ is
+$$
+\frac{2s}{hW_0}(1-\cos(h\gamma)+d)\sin(s\gamma)-\frac{2}{W_0}\sin(h\gamma)\cos(s\gamma),
+$$
+so on every fixed rescaled shell the earlier leading derivative is unchanged up to a relative factor $1+O(h^2)$ and a uniformly $O(1)$ additive term. Apply the same disjoint sign-cell matching and limits. This proves sharp order with the same two-sided leading-constant bracket for the exact isolated-atom estimator. At a fixed isolated window, a uniform absolute error bound $\varepsilon$ on each of the three trace values gives exact worst-case amplification $2b\coth(bh/2)\varepsilon$ for the corrected coefficient. Alternating endpoint and center errors attain it.

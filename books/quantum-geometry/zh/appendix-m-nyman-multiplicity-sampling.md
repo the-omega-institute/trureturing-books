@@ -559,6 +559,15 @@ $$
 
 乘法恒等式把有符号差写成 $-T_3(-\lambda)-\gamma T_4(-\lambda)/3$，也包含 $\lambda+\gamma=0$。在两个积分中，因子 $e^{-\lambda s}$ 都沿长度至多为一的松弛坐标区间积分，积分上界为 $2/(1+\lambda)$。再对其余指数取界，即得上面的常数。 [端点的一致误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate)
 
+端点误差还有一个带符号的首项修正。记
+$E(\lambda)=\lambda T_4(-\lambda)/3-T_3(\gamma)$，
+$L(\alpha,\beta)=\int_0^1 e^{t\alpha+(1-t)\beta}\,dt$。固定三个实面指数后，存在同一个常数 $C_2\ge0$，使所有实数 $\lambda\ge0$ 满足
+$$
+\left|E(\lambda)+\frac{2L(\alpha,\beta)+\gamma T_3(\gamma)}{1+\lambda}\right|
+\le\frac{C_2}{(1+\lambda)^2}.
+$$
+对三角形的一个坐标积分得到 $(\beta+\lambda)T_3(-\lambda)/2=L(\alpha,\beta)-L(\alpha,-\lambda)$。它与四面体恒等式共同确定修正项，剩余线段积分仍由同一个松弛区间估计控制。两个乘法恒等式都允许指数重合，分别涵盖 $\beta+\lambda=0$ 和 $\gamma+\lambda=0$。若三个固定指数均为零，则 $L=T_3(0)=1$，带符号的修正为 $-2/(1+\lambda)$。 [带符号的首项修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order)
+
 **手工推导。** 把有限尺度的质量归一化 $A_k^+/k^{d+3}$ 乘以 $k(1-r_k)$，就得到发散尺度的归一化 $(1-r_k)A_k^+/k^{d+2}$。对每个固定的 $\lambda$，其系数为 $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$，随 $\lambda$ 趋于无穷而趋于 $bC_{\mathrm{tie}}T_3(\gamma)$。这里先对每个固定的 $\lambda$ 取截断阶极限，再令 $\lambda$ 趋于无穷。
 
 **对截断阶一致的格点误差。** 固定三个面指数 $\alpha,\beta,\gamma$。对整数 $k\ge1$ 和 $0\le r\le1$，令 $\lambda=k(1-r)$，并记
@@ -580,6 +589,25 @@ $$
 
 作点态比较时，令 $t=\lambda x_4$、$u=Z-1$。第四个权重对 $u$ 的贡献恰为 $-t/k$。幂差界保留较大底数的衰减，对充分大的 $k$ 给出常数乘 $e^{-t/2}/k$ 的误差。端点估计把积分控制在 $1/(1+\lambda)$ 尺度，阶乘前因子也只增加同阶误差。这个格点界用于深度积分前的零谱参数处。
 
+零谱参数处的格点和在 $0\le r<1$ 上具有带符号的修正。固定面指数 $\alpha,\beta,\gamma$，记 $L(a,b)=\int_0^1 e^{ta+(1-t)b}\,dt$，并令
+$$
+A=\tfrac12 T_3(\gamma),\qquad
+S=L(\alpha,\beta)+L(\beta,\gamma)+L(\gamma,\alpha),\qquad
+D=L(\alpha,\beta)+\gamma A .
+$$
+存在只依赖三个指数的常数 $C\ge0$，使所有整数 $k\ge1$ 和 $0\le r<1$ 满足
+$$
+\left|\lambda H_k(r)-A-\frac{S/2-rD/(1-r)}{k}\right|
+\le \frac{C}{k^2(1-r)^2},\qquad \lambda=k(1-r).
+$$
+第四计数 $j$ 留下边长 $1-j/k$ 的三角形。按格点坐标计量，单位三角形三条边的半权积分给出 $S/2$。用单位三角形的边积分代替切片的边积分，所产生的误差计入余项。三角形上指数函数的积分关于边长在一处的导数为 $D$。几何权重下 $j$ 的均值为 $r/(1-r)$，由此得到带符号位移。在二阶矩中保留因子 $1-r$，就得到按 $\lambda$ 反平方衰减的界。该界包括 $r=0$ 和面指数重合。三个面指数均为零时，系数为 $3/2-r/(1-r)$。 [格点和的带符号截断修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction)
+
+当 $\lambda>0$ 时，连续端点展开给出 $\lambda T_4(-\lambda)/6=A-D/\lambda+O(\lambda^{-2})$。合用两个展开得到
+$$
+\lambda\bigl(H_k(r)-T_4(-\lambda)/6\bigr)=\frac{S/2+D}{k}+O(\lambda^{-2}),
+$$
+其中误差常数只依赖三个指数。在每个固定区间 $0\le r\le R<1$ 内，误差随截断阶按反平方衰减。若第四率随 $k$ 变化，且 $\lambda/\sqrt{k}\to\infty$，该界保证误差为 $o(1/k)$。积分质量还需要谱因子、固定尾部与深度的修正。
+
 **任意非负谱参数下的比较。** 令 $R_k(r,s)$ 为四个率 $r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k}$ 在谱参数 $s\ge0$ 处的 $k$ 阶正余项，于是 $R_k(r,0)/k^3=H_k(r)$。存在仅依赖三个面指数的常数 $C\ge0$，使得
 
 $$
@@ -591,6 +619,16 @@ $$
 对所有 $k\ge1$、$r\in[0,1]$ 及 $s\ge0$ 都成立。 [对谱参数一致的误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error)
 
 取 $x=e^{\alpha/k}$，记 $U(n,s)$ 为删去 $x$ 后余下三个率的余项。由递推得到 $(1+sx)R_k(r,s)=R_k(r,0)-sU(k+1,s)$，并有 $0\le sU(k+1,s)\le U(k,0)$。三个率中仍含 $r$，其幂的有限几何和乘 $1+\lambda$ 后至多为 $3k$，所以加权后的三率修正项至多为常数乘 $k^2$。比值 $(1+s)/(1+sx)$ 有界，并且它与一的差在全部 $s$ 上统一受常数乘 $1/k$ 控制。结合零谱参数处的估计便得所述不等式。还原谱参数处的归一化余项时，误差保留一个因子 $1/(1+s)$。这一步只涉及四个率，后续还需接入固定尾部并完成深度积分。
+
+带符号的修正在全谱参数范围内也成立。沿用 $A,S,D,L,\lambda$，令 $q=s/(1+s)$。存在仅依赖三个指数的常数 $C$，使任意整数 $k\ge1$、$0\le r<1$ 和 $s\ge0$ 满足
+$$
+\left|\frac{(1-r)(1+s)}{k^2}R_k(r,s)
+ - A-\frac{S/2-rD/(1-r)-q\bigl(\alpha A+L(\beta,\gamma)\bigr)}{k}\right|
+ \le \frac{C}{\lambda^2}.
+$$
+在精确预解递推中删去 $e^{\alpha/k}$。余下三率在 $k+1$ 阶的归一化首项为 $L(\beta,\gamma)$，误差至多为常数乘 $1/\lambda$。这一估计来自两率差商和几何权重的一阶矩对阶数平移的控制。展开 $e^{\alpha/k}$ 得到 $\alpha A$ 项。两项均乘上随 $s$ 增长仍有界的 $q$。取 $s=0$ 即回到格点展开。 [带符号的谱修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction)
+
+加权的格点与连续之差的修正为 $[S/2+D-q(\alpha A+L(\beta,\gamma))]/k$，误差仍为 $O(\lambda^{-2})$。当面指数全为零且 $r=0$ 时，归一化余项的修正为 $(3/2-q)/k$，扣除该项后的余量为 $(1+s)^{-2}/k^2$。积分修正还需把固定尾部与深度因子展开到同一阶。
 
 **固定尾部与阶数平移。** 四个变化率都保留原截断阶 $k$，记 $B_k=(r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k})$。取任意固定的有限列表 $L$，每个率均在 $[0,1)$，并记 $H_L=\prod_{t\in L}(1-t)^{-1}$。以 $P(D,n,s)$ 表示列表 $D$ 在谱参数 $s$ 处的 $n$ 阶正余项。存在只依赖 $L,\alpha,\beta,\gamma$ 的 $C\ge0$，使
 
@@ -625,6 +663,14 @@ $$
 $$
 
 深度和间距的固定数据沿用上式。不等式对所有自然数 $k\ge1$ 和实数 $r\in[0,1]$ 成立。沿 $k(1-r)$ 趋于无穷大的序列，两项误差同时趋于零，加权质量收敛到三角系数。
+
+比较值保留带符号的首项修正后，在相同的固定深度和间距条件下可得
+$$
+\left|\lambda M_k(r)-BT_3(\gamma)
++\frac{B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)}{1+\lambda}\right|
+\le\frac Ck+\frac{BC_2}{(1+\lambda)^2}.
+$$
+若 $\lambda\to\infty$ 且 $(1+\lambda)/k\to0$，乘以 $1+\lambda$ 后两项误差均趋于零，带符号的偏差 $(1+\lambda)(\lambda M_k(r)-BT_3(\gamma))$ 收敛到 $-B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)$。若 $r<1$ 固定，第一项 $C/k$ 乘以 $1+\lambda$ 后仍给出常数量级的误差界。要辨认该范围的系数，需要细化有限截断质量估计。
 
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$

@@ -15,7 +15,7 @@
           "tool": "sh",
           "argv": [
             "-ec",
-            "mkdir -p .chrono-harness/state\nstage=.chrono-harness/state/native-three-query-env\ntrap 'rm -rf -- \"$stage\"' EXIT\npython3 -m venv --clear \"$stage\"\n\"$stage/bin/python\" -m pip --isolated install --disable-pip-version-check --no-cache-dir --only-binary=:all: \"numpy==2.2.6; python_version < '3.12'\" \"numpy==2.5.4; python_version >= '3.12'\" sympy==1.14.0 mpmath==1.3.0\ntrap - EXIT"
+            "mkdir -p .chrono-harness/state\nstage=.chrono-harness/state/native-three-query-env\ntrap 'rm -rf -- \"$stage\"' EXIT\npython3 -m venv --clear \"$stage\"\n\"$stage/bin/python\" -m pip --isolated install --disable-pip-version-check --no-cache-dir --only-binary=:all: --require-hashes -r docs/project/native-three-query/requirements.txt\ntrap - EXIT"
           ]
         }
       }
@@ -42,6 +42,16 @@
       "from": "script:native-three-query-model",
       "kind": "test-execution",
       "to": "test:native-three-query"
+    },
+    {
+      "from": "tool:sh",
+      "kind": "test-execution",
+      "to": "test:native-three-query"
+    },
+    {
+      "from": "tool:python3",
+      "kind": "test-execution",
+      "to": "test:native-three-query"
     }
   ],
   "execution_plans": {
@@ -66,6 +76,7 @@
     ]
   },
   "files": [
+    {"path":"docs/project/native-three-query/requirements.txt","owner":"native-three-query-model","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
     {"path":"docs/project/native-three-query/verify_marginal.py","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
     {"path":"docs/project/native-three-query/parallel_certificate.npz","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_parallel.py"}],"verification":{"role":"data","roots":[]}},
     {"path":"docs/project/native-three-query/parallel_probe.py","owner":"native-three-query-model","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_parallel.py"}],"verification":{"role":"data","roots":[]}},
@@ -722,6 +733,8 @@
     {"path": "books/quantum-geometry/en/appendix-j-s05-s10-klein64-great-hexagon-long-time.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-j-s05-s11-klein64-common-face.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-j-s05-s12-klein64-two-spinors.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/quantum-geometry/en/appendix-j-s05-s13-klein64-lead-constant.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/quantum-geometry/en/appendix-j-s05-s14-klein64-swap-symmetric-class.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-j-s06-depolarized-cube-antipode.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-j-s07-klein64-preparation-rank-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-j-s08-heralded-cube-conversions.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
@@ -730,6 +743,7 @@
     {"path": "books/quantum-geometry/en/appendix-l-s01-forest-cycle-counting.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-l.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-m-nyman-envelope-minimax.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/quantum-geometry/en/appendix-m-nyman-uniform-cutoffs.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-m-nyman-finite-gram-tails.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-m-nyman-gram-certificates.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-m-nyman-multiplicity-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
@@ -2088,6 +2102,8 @@
     {"path": "books/quantum-geometry/zh/appendix-j-s05-s10-klein64-great-hexagon-long-time.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-j-s05-s11-klein64-common-face.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-j-s05-s12-klein64-two-spinors.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/quantum-geometry/zh/appendix-j-s05-s13-klein64-lead-constant.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/quantum-geometry/zh/appendix-j-s05-s14-klein64-swap-symmetric-class.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-j-s06-depolarized-cube-antipode.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-j-s07-klein64-preparation-rank-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-j-s08-heralded-cube-conversions.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
@@ -2096,6 +2112,7 @@
     {"path": "books/quantum-geometry/zh/appendix-l-s01-forest-cycle-counting.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-l.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-m-nyman-envelope-minimax.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/quantum-geometry/zh/appendix-m-nyman-uniform-cutoffs.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-m-nyman-finite-gram-tails.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-m-nyman-gram-certificates.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-m-nyman-multiplicity-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},

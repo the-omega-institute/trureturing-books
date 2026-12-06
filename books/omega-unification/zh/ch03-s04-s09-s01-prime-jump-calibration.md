@@ -907,3 +907,79 @@ $$
 ## C.9.7.8 从素数幂读数恢复路径时，反演在哪个权重下稳定？ {#jump-mangoldt-probe-stability}
 
 [从素数幂读数恢复路径时，反演在哪个权重下稳定？](ch03-s04-s09-prime-power-local-recovery.md#prime-local-mangoldt-probe-stability)
+
+## 素数幂窗口跳跃的最优停止标量估计 {#ou-prime-jump-stopped-scalar-optimum}
+
+`MODEL / ARGUED` 采用原有符号出现项律 $p_o=A/(b^2+\gamma_o^2)$、$b>0$，及其实特征函数 $F_b(t)=\sum_op_o e^{it\gamma_o}$。固定 $s>0$，对整数 $k\to\infty$ 令 $h=s/k$。处理者唯一携带出现项信息的供应为同一保留出现项的新鲜独立纯基时钟副本 $(|0\rangle+e^{ih\gamma_o}|1\rangle)/\sqrt2$。停止标量协议返回数值分数 $Y$，允许无界，但方差有限且条件均值精确满足
+$$
+g_h(\gamma_o)=2\cos(s\gamma_o)(\cos(h\gamma_o)-1)/h.
+$$
+记 $C=\mathbb E_p T$ 为平均输入副本计数，$V=\operatorname{Var}_p Y$。在每个实际出现项上几乎必然有限停止的条件下，
+$$
+\frac4{\pi^2}\le\liminf_{h\downarrow0}\frac{h^2\inf CV}{A^2s^2\log^2(1/h)}\le\limsup_{h\downarrow0}\frac{h^2\inf CV}{A^2s^2\log^2(1/h)}\le1.
+$$
+总均值为 $\Delta_h F_b(s)=[F_b(s+h)+F_b(s-h)-2F_b(s)]/h$。特别地，$s=\log m$ 处趋于 $A\Lambda(m)/\sqrt m$。对每个固定 $s>0$，局部光滑分支公式保证 $h\downarrow0$ 时均值有界。[显式公式的斜率跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+### 推迟谐波制备的标量协议
+
+先测量一个供应时钟副本的 $X_1$。若结果为 $+1$，立即返回零；否则在同一出现项上用新鲜副本通过 [停止谐波游走](appendix-g-finite-trigram-channel-moments.md#ou-hopf-circle-joint-harmonics) 精确制备第 $k$ 谐波，其逐点平均成本为 $k^2$，测量其 $X_k$，并返回 $-4 X_k/h$。达到该分支的条件概率为 $[1-\cos(h\gamma_o)]/2$。这与事先制备两个独立纯谐波再读出 $2X_k(X_1-1)/h$ 的条件分数律完全相同。其均值、二阶矩与成本为
+$$
+\mathbb E_pY=\Delta_h F_b(s),\quad
+\mathbb E_pY^2=8D(h)/h^2,\quad C=1+k^2D(h)/2,
+$$
+其中 $D(h)=1-F_b(h)$。原完整律的 [Poisson 尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) 满足 $D(h)\sim(A/2)h\log(1/h)$。故
+$$
+CV\sim A^2s^2h^{-2}\log^2(1/h).
+$$
+联合纯输出制备的尖锐平均成本为 $k^2+1$，分数方差相同。标量协议在零分数分支节省高成本谐波。所有原始批次均计入，包括返回零的批次。
+
+### 实际零点相位上的逆界
+
+令 $t_o=\mathbb E_oT$、$m_o=\mathbb E_o(Y-\mathbb E_pY)^2$，并以 $Q_o$ 表示条件分数律。中心矩的平均即为 $V$。设 $C,V$ 均有限。对于基时钟角为 $\phi,\phi'$ 的两个出现项，[停止根保真度估计](appendix-g-finite-trigram-channel-moments.md#ou-hopf-stopped-scalar-li) 给出
+$$
+1-\mathcal F(Q_o,Q_{o'})\le(1-|\cos((\phi-\phi')/2)|)\sqrt{t_ot_{o'}}\le(\phi-\phi')^2(t_o+t_{o'})/16 .
+$$
+它在每个有限视界保留停止与继续标记，并对继续分支产生的保真度亏损求和。在支配测度下，对 $(\sqrt{dQ_o}-\sqrt{dQ_{o'}})(\sqrt{dQ_o}+\sqrt{dQ_{o'}})(Y-\mathbb E_pY)$ 应用 Cauchy–Schwarz 不等式，
+$$
+|g_h(\gamma_o)-g_h(\gamma_{o'})|\le2\sqrt{(m_o+m_{o'})(1-\mathcal F(Q_o,Q_{o'}))}.
+$$
+对任意互不相交的出现项对，每对令 $w=\min(p_o,p_{o'})$。将前两式加权求和并使用 Cauchy–Schwarz 得
+$$
+\sum_{\text{pairs}}2w\frac{|g_h(\gamma_o)-g_h(\gamma_{o'})|}{h|\gamma_o-\gamma_{o'}|}\le\sqrt{CV}.
+$$
+
+在冻结 RH 输入下，高位 $H$ 的 Riemann–von Mangoldt 公式中的辐角余项为 $O(\log H/\log\log H)$，包括单侧极限。故 $[1/h,2/h]$ 中每个固定正宽区间的正出现项数均匀为 $\Theta(\log(1/h))$，计入重数。[RH 辐角余项与重数](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-target-heights)
+
+为得到前导下界，固定 $0<a<d<\infty$ 及偶整数 $J\ge8$。将 $[a/h,d/h]$ 内的每个完整周期 $P=2\pi/s$ 分为 $J$ 个长度 $P/J$ 的连续小区间，再把每个分为两个宽度 $\ell=P/(2J)$ 的半开子区间。在每个小区间的两半之间尽可能多地配对不同出现项。此范围同样满足统一计数估计，故每个小区间有 $(1+o(1))\ell\log(1/h)/(2\pi)$ 个配对。端点约定使同高度的所有重数均归于同一半区间。对反射的负零点重复此过程。
+
+令 $\beta_j=\min_{[2\pi j/J,2\pi(j+1)/J]}|\sin x|$，$\alpha_J=J^{-1}\sum_j\beta_j$。在每个小区间内 $\sin(s\gamma)$ 符号恒定。第 $j$ 个小区间内配对高度 $x<y$，积分目标的导数得到
+$$
+\frac{|g_h(y)-g_h(x)|}{y-x}\ge\frac{2s}{h}\beta_j\min_{\rm cell}(1-\cos(h\gamma))-2 .
+$$
+其中 $-2$ 控制低频因子的导数。在所有小区间上均匀有 $w=(1+o(1))Ah^2/u^2$，$u$ 为代表高度乘以 $h$。低频因子与其小区间最小值之差为 $O(hP)$。负项共贡献至多 $O(\log(1/h))$，因为这些范围的原始质量为 $O(h\log(1/h))$。对正高度周期的逆界加权和，使用其配对重数及 Riemann 和 $h\sum_r f(hrP)\to P^{-1}\int_a^d f(u)\,du$ 得到下界。计入正负两侧后有
+$$
+\liminf_{h\downarrow0}\frac{h\sqrt{CV}}{\log(1/h)}
+\ge\frac{2As\alpha_J}{\pi}\int_a^d\frac{1-\cos u}{u^2}\,du .
+$$
+有限和的下界对允许的协议均匀成立，因为其右侧仅使用目标值与计数。令偶数 $J\to\infty$ 得 $\alpha_J\to2/\pi$，再令 $a\downarrow0,d\uparrow\infty$，得到积分 $\pi/2$。由此得所述前导下界常数 $4/\pi^2$。上界协议达到所述上界常数一。精确最优前导常数仍待确定。
+
+### 精确 Green 窗口的停止标量校准 {#ou-prime-jump-exact-stopped-green}
+
+保持仅供应时钟的资源契约，取 $h=s/k<s$。对带宽 $\beta>0$，在 $|x|\le h$ 上令 $W(x)=\sinh(\beta(h-|x|))/\beta$、其余处为零，$W_0=W(0)$、$K=W/W_0$、$d=\cosh(\beta h)-1$。定义归一化 Green 对比 $\mathcal H_{\beta,h}F(s)=[F(s+h)+F(s-h)-2(1+d)F(s)]/W_0$。由端点及中心处的导数跳跃，得到分布恒等式 $(\partial^2-\beta^2)W=\delta_{-h}+\delta_h-2(1+d)\delta_0$。当 $\beta=b$ 时，[显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) 给出
+$$
+\mathcal H_{b,h}F_b(s)+A\int_{-h}^h K(x)B(s+x)\,dx
+=A\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}K(\log m-s),
+$$
+其中 $B(t)=2\cosh(t/2)-e^{-t/2}/(1-e^{-2t})$。当窗口仅有中心原子时，右侧恰为其系数，对有限非零 $h$ 也成立。端点原子的权重为零。
+
+出现项逐点时钟分数目标为 $g_{\beta,h}(\gamma)=2\cos(s\gamma)[\cos(h\gamma)-(1+d)]/W_0$。在一个基时钟副本上，效应 $[(1+d)I-X]/(2+d)$ 的特征值为 $d/(2+d),1$，概率为 $r_o=[1-\cos(h\gamma_o)+d]/(2+d)$。拒绝时返回零；接受时用停止游走精确制备第 $k$ 谐波，测量 $X_k$，返回 $Z=-2(2+d)X_k/W_0$。条件均值为 $g_{\beta,h}$，实际二阶矩与成本为
+$$
+\mathbb E_p Z^2=\frac{4(2+d)[D(h)+d]}{W_0^2},\qquad C=1+\frac{k^2[D(h)+d]}{2+d}.
+$$
+以概率 $d/(2+d)$ 自动接受，并以概率 $2/(2+d)$ 选择 $X$ 负结果检验，这一已知混合实现相同接受律和分数律，同时节省 $d/(2+d)$ 的期望时钟副本。确定性的阿基米德背景积分加入每个批次，仅改变均值。
+
+固定 $b,\beta,s$，当 $h=s/k\downarrow0$ 时，$W_0=h+O(h^3)$、$d=O(h^2)$。$\beta=b$ 时有限 Green 恒等式保证总均值有界。对其它固定 $\beta$，与 $\beta=b$ 的对比之差为有界迹乘 $O(h)$ 加上 $O(h^2)$ 缩放。显式估计的 $CV$ 渐近为 $A^2s^2h^{-2}\log^2(1/h)$。前述中心配对逆界对精确 Green 目标给出同一归一化下界常数 $4/\pi^2$。事实上其导数除以 $h$ 为
+$$
+\frac{2s}{hW_0}(1-\cos(h\gamma)+d)\sin(s\gamma)-\frac{2}{W_0}\sin(h\gamma)\cos(s\gamma),
+$$
+故在每个固定重标壳上，之前的主导导数仅有 $1+O(h^2)$ 相对因子与统一 $O(1)$ 加项的改变。应用相同的互不相交符号小区间匹配及极限，便以相同前导常数双边界证明精确孤立原子估计的尖锐阶。在固定孤立窗口，三个迹值各有统一绝对误差界 $\varepsilon$ 时，修正后系数的精确最坏误差放大为 $2b\coth(bh/2)\varepsilon$。端点与中心的交替误差符号达到此值。

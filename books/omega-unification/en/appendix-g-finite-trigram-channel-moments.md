@@ -464,3 +464,527 @@ $$
 $$
 
 To prove this identity, write each $Q_h=F_h^{\otimes n}Q_{00}F_h^{\otimes n}$ with $F_h=f_h$. Inside the cyclic trace, adjacent Fourier factors combine into $f_{h_j+h_{j+1}}^{\otimes n}$. Expand in the coordinate basis of the $\ell$ copies of the retained path set. At each time slot the product of the $\ell$ cyclic Fourier entries is $\nu(z)/L$. From one slot to the next all $\ell$ increments must belong to $\mathcal A$, giving $E[z,w]$. The initial site weight and the successive transition-site weights sum to the displayed matrix product. The matrix order $16^\ell$ is fixed independently of $n$, with at most $10^\ell$ nonzero entries in each row. For fixed $\ell$ the numerator is therefore computable using $O(n160^\ell)$ signed integer additions on integers of $O(\ell n)$ bits. By the characteristic polynomial of $T$, the sequence also satisfies a constant-order linear recurrence. Every fixed-degree polynomial trace in the four noncommuting projectors has this property, while the full tester constraints retain their dependence on the number of slots.
+
+## Physical recovery of a Hopf base point {#ou-hopf-physical-recovery}
+
+`MODEL / ARGUED` Fix a complex dimension $d\ge2$. A normalized real vector $q=(a,b)\in\mathbb R^{2d}$ encodes the pure complex state $\psi=a+ib\in\mathbb C^d$ and its Hopf base point $\tau_q=|\psi\rangle\langle\psi|$. Regard $q$ itself as a ket of a $2d$-dimensional complex quantum system. From $k\ge1$ identical copies of this input, allow any completely positive trace-preserving channel $\mathcal E$ to a $d$-dimensional system. With $D(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1$, the exact uniform approximation error is
+
+$$
+\inf_{\mathcal E}\sup_{q\in S^{2d-1}}D\bigl(\mathcal E((|q\rangle\langle q|)^{\otimes k}),\tau_q\bigr)
+=\frac{d-1}{2^k(k+d)}.
+$$
+
+The maximum uniform pure-target fidelity $\inf_q\operatorname{tr}(\mathcal E((|q\rangle\langle q|)^{\otimes k})\tau_q)$ is one minus this number. In addition, among instruments that report either the exact target on success or a heralded failure, the largest guaranteed success probability is $1-2^{-k}$. For the quaternion Hopf map to a pure qubit these formulas give $1/[2^k(k+2)]$ and $1-2^{-k}$, respectively.
+
+### Fiber averaging and the conjugate component
+
+The unitary on $\mathbb C^{2d}$ given by $(a,b)\mapsto(a+ib,a-ib)/\sqrt2$ sends the real input to $2^{-1/2}(\psi\oplus\bar\psi)$. The two summands lie in orthogonal $d$-dimensional subspaces. Multiplying $\psi$ by a phase $e^{i\theta}$ preserves $\tau_q$ and multiplies the two components by opposite phases. For $k$ copies the uniform average over this fiber phase cancels all cross terms between components with different numbers of ordinary (first-summand) factors. In particular the all-conjugate block has weight $2^{-k}$ and normalized state $(\tau_q^\top)^{\otimes k}$. The other positive blocks have total weight $1-2^{-k}$. The supremum error of any channel is at least its error averaged over the fibers and the uniformly distributed pure base points. Equivalently, a uniform fidelity guarantee is bounded by that average fidelity.
+
+Denote $M_k=\binom{k+d-1}{d-1}$ and the symmetric projection on $k$ copies by $P_k$. For the all-conjugate block the input belongs to the $M_k$-dimensional symmetric subspace. If $J$ is the unnormalized Choi matrix of a channel from this subspace to $\mathbb C^d$, its average target fidelity equals
+
+$$
+\int \operatorname{tr}\big[J(|\psi\rangle\langle\psi|^{\otimes k}\otimes |\psi\rangle\langle\psi|)\big]\,d\psi
+=\frac{\operatorname{tr}(J P_{k+1})}{M_{k+1}}
+\le\frac{M_k}{M_{k+1}}=\frac{k+1}{k+d}.
+$$
+
+The transpose on the Choi input turns the conjugate copies into the ordinary copies in this expression. Here the Haar integral of a tensor power of a pure-state projector equals $P_j/M_j$ by unitary invariance and irreducibility of the symmetric power, or by integrating monomials in the occupation-number basis. The bound uses $J\succeq0$ and $\operatorname{tr}J=M_k$. On all other blocks the fidelity is at most their total trace. Consequently the average fidelity is at most $1-2^{-k}(d-1)/(k+d)$. Since a pure target satisfies $D(\rho,\tau)\ge1-\operatorname{tr}(\rho\tau)$, some input incurs at least the stated error.
+
+### Attainment and exact heralded success
+
+Measure the two summands on each copy. If any ordinary component is obtained, return it as the target state. Otherwise the $k$ conjugate copies are in the symmetric subspace. On that subspace use the measurement-and-preparation channel
+
+$$
+\mathcal T_k(\rho)=M_k\int\langle\bar\phi^{\otimes k},\rho\bar\phi^{\otimes k}\rangle\,|\phi\rangle\langle\phi|\,d\phi.
+$$
+
+The Haar projector identity makes it trace preserving there, and it extends to the orthogonal input complement by a fixed preparation. For conjugate input $\bar\psi^{\otimes k}$ its target fidelity is $M_k/M_{k+1}$. Covariance under the stabilizer of $\psi$ makes its output $(k\tau_q+I_d)/(k+d)$. Thus the overall output is
+
+$$
+\left(1-\frac{d}{2^k(k+d)}\right)\tau_q+\frac{I_d}{2^k(k+d)}.
+$$
+
+Its trace distance and fidelity attain both uniform bounds. This channel works for every real unit input.
+
+For heralded exact recovery, the same summand measurement already succeeds whenever at least one ordinary component is present. For the converse, suppose the success branch of an arbitrary instrument has output $p(q)\tau_q$ on every input. After fiber averaging, every positive contribution must still be supported on the one-dimensional target ray because their sum is. In particular the all-conjugate branch is exact. Restrict its trace-nonincreasing map to the symmetric input subspace with positive Choi matrix $J_s$. Its mean success probability is $\operatorname{tr}J_s/M_k$, whereas its mean target fidelity is at most $\operatorname{tr}J_s/M_{k+1}$ by the preceding argument. Exactness equates these two quantities, and $M_{k+1}>M_k$ forces $J_s=0$. Therefore the mean success probability over the real inputs is at most $1-2^{-k}$, bounding the worst-input guarantee. The constructive instrument attains this probability for each input. In fact the upper bound holds pointwise for every exact instrument. For each success Kraus operator in the direct-sum coordinates write its components on $(z\oplus w)^{\otimes k}$ as homogeneous complex polynomials $P_j(z,w)$ of degree $k$. Exactness implies $z_iP_j-z_jP_i=0$ when $w=\bar z$ on the unit sphere, and hence for all realified inputs by homogeneity. Since $(z,w)=(a+ib,a-ib)$ is an invertible complex-linear change of variables, this is a polynomial identity in the independent complex variables $z,w$. For $d\ge2$, divisibility by the distinct coordinate variables gives $P_j=z_j f$ with one common homogeneous polynomial $f$. Every success Kraus operator therefore vanishes on pure powers from the all-conjugate subspace, which span its symmetric power. On the symmetric input space the success effect is bounded above by the orthogonal complement of this subspace, so its expectation is at most $1-2^{-k}$ for every real input. When $d=1$ the target is constant and the error is zero with certainty.
+
+For the real unit quaternion $q=w+xi+yj+zk$, take $\psi=(w-ix,z-iy)$ and Pauli axes $(\sigma_i,\sigma_j,\sigma_k)=(Z,X,Y)$. Its three Bloch components are $(w^2+x^2-y^2-z^2,2(wz+xy),2(xz-wy))$, exactly the coordinates of $qi\bar q$. The preceding real-coordinate identification is a fixed orthogonal coordinate change, so the theorem applies directly to this Hopf projection. A different fixed imaginary axis follows by a known quaternion frame rotation. The result concerns identical preparations of a real quaternion state. An ordinary native gate with unobserved changes in its history supplies a different statistical experiment.
+
+### A single coordinate Hopf axis on the native rotor promise
+
+Write the three Bloch axes as $(\sigma_i,\sigma_j,\sigma_k)=(X,Y,Z)$ in this subsection, which differs from the preceding notation by a fixed output rotation. The native rotor $u_a=(1+a_1i+a_2j+a_3k)/2$ satisfies $H_i(u_a)=a_3j$ for positive sign product and $H_i(u_a)=-a_2k$ for negative sign product, by quaternion multiplication. Its $i$ component is zero. Let $A_j=X\otimes X$ and $A_k=-X\otimes Z$ in the input quaternion-coordinate order $(w,x,y,z)$. Their expectations are $2(xy+wz)$ and $2(xz-wy)$. These two real symmetric involutions anticommute. The assignment of the output $Y,Z,X$ to $A_j,A_k,-iA_jA_k=I\otimes Y$ extends to a unital matrix $*$-homomorphism. Its trace-dual $\Gamma_i$ is a CPTP map, implemented by an input basis change followed by partial trace. The $I\otimes Y$ expectation is zero on real kets. Thus $\Gamma_i$ gives exactly the pure Hopf output on every one of the eight native rotors.
+
+This channel is uniquely determined on the whole input matrix algebra by its native outputs. In the positive native basis the desired $Y$ expectation is always $+1$ or $-1$. A Hermitian contraction attaining either bound on a unit vector has that vector as an eigenvector, by positivity of $I\mp A$. The four orthonormal vectors force the adjoint's $Y$ image to equal $A_j$. The negative basis forces the $Z$ image to equal $A_k$. A unital CP map sending a unitary to a unitary is multiplicative on it. In a Stinespring form $\Phi(O)=V^\dagger(O\otimes I)V$, the identity $\Phi(O^\dagger O)-\Phi(O)^\dagger\Phi(O)=0$ gives $(O\otimes I)V=V\Phi(O)$ by the squared norm of the difference. Applying this to both forced images fixes the $X$ image and the map.
+
+No single channel on one native rotor can have both $H_i$ and $H_j$ pure qubit marginals, even when its output includes additional systems. For $H_i$, the $k$-component image under the adjoint must be $A_k=-X\otimes Z$. For $H_j$, the corresponding image is $B=I\otimes X$, since its real expectation is $2(yz+wx)$ and it is forced by the positive native basis. The two output observables on different marginals commute. Their adjoint images are unitary, so multiplicativity as just proved forces the images to commute too. Yet $A_kB=-BA_k$. Any pair of distinct coordinate Hopf axes has the same obstruction by cyclic relabeling. Classically both nonparallel Hopf readings determine a quaternion ray, since the relative quaternion must commute with both axes and hence be $\pm1$. The obstruction concerns physical simultaneous extraction from one copy.
+
+On the full real unit quaternion sphere the one-copy obstruction also rules out an exact heralded output of two axis states with positive success probability. For an oriented unit imaginary axis $u$, a fixed spinor representation provides a real-linear isometry $V_u$ from quaternion coordinates to the complex two-dimensional ket space, with ray equal to the Hopf output. If an exact success branch outputs both pure states, each of its Kraus operators $A$ has $Aq$ proportional to $V_uq\otimes V_vq$ for every real $q$, by positivity and purity of both marginals. If $A$ is nonzero choose a real $q$ with $Aq\ne0$. The real vectors $r$ for which $Ar=0$, $V_ur$ is complex-collinear with $V_uq$, or $V_vr$ is complex-collinear with $V_vq$ form a finite union of proper real linear subspaces. Choose $r$ outside it. Then $A(q+r)=Aq+Ar$ has tensor rank two, since both factors of the two nonzero product vectors are linearly independent. Exactness on the normalized real $q+r$ requires tensor rank at most one. This contradiction proves $A=0$, and hence the success branch vanishes. Extra output systems can first be traced out. Two separately supplied copies, each used in the one-axis heralding construction, give an exact pair with success $1/4$.
+
+### Exact loss of two-call native information
+
+Apply $\Gamma_i$ separately to each factor of the fresh-Choi output in each slot of the native reversal experiment. Conditional on a parity, the four labels give two copies of each antipodal Hopf eigenstate. For two calls put $Z_+=\sigma_j\otimes\sigma_j$ and $Z_-=\sigma_k\otimes\sigma_k$ on a side. A same-label pair has density $R_s=(I+Z_s)/4$, while a label change gives $C_s=(I-Z_s/3)/4$ by summing the twelve ordered unequal pairs. The stay and change branches have weights $1/10$ and $9/10$ and factor between the two sides conditioned on that branch. Hence the compressed process state is
+
+$$
+\rho^H_{st}=\frac1{16}\left[I-\frac{Z_s\otimes I+I\otimes Z_t}{5}+\frac{Z_s\otimes Z_t}{5}\right].
+$$
+
+The $Z_+$ and $Z_-$ commute and have all four joint eigenvalue pairs in $\{\pm1\}^2$. Thus the four hypotheses commute in the product of their Bell bases. For eigenvalue pairs $a,b$ their likelihood is $[1-(a_s+b_t)/5+a_s b_t/5]/16$, equal to $1/10$ if $a_s=b_t=-1$ and $1/20$ otherwise. Nine outcomes admit a hypothesis of likelihood $1/10$ and the other seven have maximum $1/20$. The exact optimal joint success is $5/16$. For the specified left bit, averaging the right bit gives a difference of likelihoods $(a_+-a_-)(b_++b_--2)/160$. Its absolute sum is $4\cdot8/160=1/5$. The optimal binary success is $11/20$.
+
+For the uncompressed fresh-Choi data let $P_s$ be the rank-four projector onto $\{|u_a\rangle^{\otimes2}:s(a)=s\}$. The conditional state is $[I-P_s\otimes I-I\otimes P_t+2P_s\otimes P_t]/160$. The cross Gram matrix of the two retained-vector bases is the all-ones matrix divided by four, since each original overlap is $\pm1/2$. Thus $P_+,P_-$ have a one-dimensional common range and mutually orthogonal three-dimensional exclusive ranges. Their joint eigenvalue categories $(1,1),(1,0),(0,1),(0,0)$ have dimensions $1,3,3,9$. A joint eigendirection has positive likelihood $1/160$ for hypothesis $(s,t)$ exactly when the two selected projector eigenvalues agree. All directions admit a compatible hypothesis except common on one side and neither on the other, of total dimension 18. The optimal joint score is $(256-18)/(4\cdot160)=119/320$. The difference for a specified left bit is $(P_+-P_-)\otimes(P_++P_--I)/160$ and its trace norm is $6\cdot10/160=3/8$, giving the score $19/32$. Discarding the right side leaves the state $(3I-2P_s)/40$ and score $23/40$.
+
+| Two-call experiment | Joint score | Specified-bit score |
+|---|---:|---:|
+| Coordinate-axis Hopf compression | $5/16$ | $11/20$ |
+| Fresh Choi data | $119/320$ | $19/32$ |
+| Unrestricted ordinary native calls | $2/5$ | $7/10$ |
+
+The unrestricted values are the two-call optima established above and in the [native two-query theorem](appendix-g-tft-phase-information-cost.md#ou-native-reversal-two-query-risk). All rows use the same hidden prior and one reset. A recovery channel from the compressed experiment to the uncompressed fresh Choi family would preserve the availability of its optimal measurements and is impossible by either strict score inequality.
+
+### All-call exponent after Hopf compression
+
+For $n$ calls put $N=n-1$. On either side a changed native label keeps its Hopf sign with probability $1/3$ and flips it with probability $2/3$. Thus the two Hopf sign increments are independent across gaps and have joint law $q_{00}=q_{01}=q_{10}=1/5$, $q_{11}=2/5$, obtained by adding the common stay branch of probability $1/10$ to the changed branch. The initial signs are uniform. In each parity's product axis basis the compressed state has path eigenvalues $p(x,y)=\tfrac14\prod_{j=1}^N q_{x_j+x_{j+1},y_j+y_{j+1}}$ for binary paths $x,y$. It is full rank, with at most $n$ distinct eigenvalues. Since the minimum eigenvalue is $1/(4\cdot5^N)$, the four states all dominate $(4/5)^N I/4^n$ and incur joint error at least $3(4/5)^N/4$.
+
+For two hypotheses differing in one bit, the unchanged side has the same basis and every squared cross overlap on the changed side is $2^{-n}$. If both bits differ it is $4^{-n}$ for the full path bases. For $0<u<1$ summing the initial bits and the independent increments gives the exact Chernoff traces $c_1(u)^N$ and $c_2(u)^N$, where
+
+$$
+c_1(u)=\frac12\sum_b\left(\sum_a q_{ab}^{u}\right)\left(\sum_a q_{ab}^{1-u}\right),\qquad
+c_2(u)=\frac14\left(\sum_{a,b}q_{ab}^{u}\right)\left(\sum_{a,b}q_{ab}^{1-u}\right).
+$$
+
+Both functions are log-convex sums of positive exponential terms and are symmetric under $u\mapsto1-u$. Their minima occur at $1/2$, giving $c_1=(7+2\sqrt2)/10$ and $c_2=(11+6\sqrt2)/20<c_1$.
+
+Let $e_n^H$ be the optimal equal-prior joint error for these compressed Choi states. Its exact exponent is
+
+$$
+\lim_{n\to\infty}-\frac{\log e_n^H}{n}=-\log\frac{7+2\sqrt2}{10}.
+$$
+
+For the converse, consider a one-bit pair with spectral bases $e_i,f_j$ and eigenvalues $p_i,r_j$. Define classical laws $P_{ij}=p_i|\langle e_i,f_j\rangle|^2$ and $R_{ij}=r_j|\langle e_i,f_j\rangle|^2$. For a binary effect $B$ guessing the first state, split $\langle e_i,f_j\rangle$ using $B$ and $I-B$. The inequality $|z+w|^2\le2(|z|^2+|w|^2)$ and $\min(p_i,r_j)\le p_i,r_j$ give $\sum\min(P,R)\le2[\operatorname{tr}(\rho_2 B^2)+\operatorname{tr}(\rho_1(I-B)^2)]\le4e_{\rm bin}$. In the path coordinates these classical laws factor into identical initial distributions and $N$ independent increment-site distributions $P(a,a',b)=q_{ab}/2$ and $R(a,a',b)=q_{a'b}/2$. The normalized tilted law $\sqrt{PR}/c_1$ is symmetric under exchanging $a,a'$, so its log-likelihood ratio has mean zero and bounded variance. For $N$ sites, Chebyshev's inequality bounds its sum in absolute value by $O(\sqrt N)$ with probability at least $1/2$. Therefore $\sum\min(P^{\otimes N},R^{\otimes N})\ge\tfrac12 c_1^N\exp(-O(\sqrt N))$. Revealing the unchanged bit and asking for the other bit gives the same exponent bound for the original joint error.
+
+For achievability apply the nonasymptotic multiple-state discrimination bound of Ke Li, Theorem 2, to the four prior-weighted compressed states. If each has at most $n$ distinct eigenvalues, the bound on optimal error is $90n^2$ times the sum over pairs of their spectral overlap terms weighted by the smaller eigenvalue. Each term of this sum is bounded above by the overlap weighted by the geometric mean of the two eigenvalues, including the prior factor $1/4$. Hence $e_n^H\le(90n^2/4)(4c_1^N+2c_2^N)$. Together the two bounds give the stated exponent. [Multiple-state discrimination bound](https://doi.org/10.1214/16-AOS1436)
+
+The loss of information from this physical Hopf map persists in the exponent. The uncompressed fresh-Choi exponent above is $\log(10/7)$, while the compressed exponent is strictly smaller since $c_1>7/10$.
+
+### Equal Hopf endpoints and distinct physical transport
+
+The norm-preserving algebra identification of the quaternions with the even Clifford algebra sends $(i,j,k)$ to $(-e_2e_3,-e_3e_1,-e_1e_2)$. Its complex-linear extension is a unitary between the four-dimensional amplitude spaces. Conjugating each payload wire, preparation, control and effect by that fixed unitary preserves every circuit probability for each gate history. This follows from cancellation of adjacent inverse factors and cyclicity of trace, so averaging the same history law also preserves every causal tester probability.
+
+For a bilateral gate $G(q)=Lq\bar R$ and a fixed imaginary axis $i$, its base reading obeys $H_i(G(q))=L H_{\bar R i R}(q)\bar L$. Consequently this gate descends to a map of the fixed single-axis Hopf quotient exactly when $\bar R iR=\pm i$. Indeed a right fiber rotation of $q$ must leave the new axis invariant, which requires that axis to commute with $i$. This is not a condition on the full native channel equality. For example, $u=(1+i+j+k)/2$ cycles $i,j,k$. The equal-base inputs $1,i$ have different base readings after $q\mapsto u q\bar u$, because the outputs are $1,j$ with base readings $i,-i$. Thus the quotient cannot represent this native action without an additional transported axis record.
+
+At the octant endpoint, the direct arc $i\to k$ has lift $D=(1-j)/\sqrt2$ and the two orthogonal arcs $i\to j\to k$ have lift $W=(1+i)(1+k)/2$. Both send the Bloch vector $i$ to $k$, but $D^{-1}W=(1+i)/\sqrt2$. A transverse input $j$ gives outputs with Bloch vectors $j$ and $-i$, hence fidelity $1/2$, trace distance $1/\sqrt2$, and equal-prior optimal decision success $(1+1/\sqrt2)/2$. This is also the full one-use unitary-channel optimum, since the relative spinor has eigenvalues $e^{\pm i\pi/4}$ and every purified probe gives its overlap as a convex combination of these eigenvalues. The minimum possible overlap modulus is $1/\sqrt2$, attained by the transverse probe. Equal endpoints of the geometric routes are therefore compatible with distinct transport on the full physical input space.
+
+## Minimal-copy recovery of multiple Hopf axes {#ou-hopf-multiaxis-recovery}
+
+`MODEL / ARGUED` Fix oriented unit imaginary quaternion axes $u_1,\ldots,u_m$ with $m\ge1$. For a real unit quaternion $q$ supplied as a ket in $\mathbb C^4$, write $V_jq$ for the pure spinor whose ray encodes the Hopf reading along $u_j$. In a fixed matrix representation $Q(q)$ of the quaternion, choose a unit spinor $\chi_j$ for $u_j$ and take $V_jq=Q(q)\chi_j$. Extend $V_j$ complex-linearly to the input amplitudes. The target is the joint pure state with vector $F(q)=\bigotimes_{j=1}^m V_jq$, or the same vector together with a retained copy of the entire rotor $q$. We ask for exact heralded success on the continuous real unit-sphere promise.
+
+Without rotor retention, no exact success branch is possible with fewer than $m$ copies. At $m$ copies the exact optimum is
+
+$$
+p_m=\|B_m\|^{-2},\qquad B_m=\left(\bigotimes_{j=1}^m V_j\right)P_{\mathrm{sym}}^{(m)},
+$$
+
+where $P_{\mathrm{sym}}^{(m)}$ projects onto the symmetric $m$-copy input subspace. If the rotor must also be an output, replace $m$ by $m+1$ in the threshold and insert $I_4$ as the retained factor in the tensor product defining $B_{m+1}$. Both optima are achieved uniformly by the scaled single Kraus operator $B/\|B\|$. These formulas include repeated or opposite axes.
+
+### Exact success and the polynomial degree threshold
+
+Each coordinate polynomial of $F$ is homogeneous of degree equal to the number of target factors, denoted by $h$. Its coordinate polynomials have greatest common divisor one. Indeed each linear target factor has at least two independent coordinates, and an irreducible polynomial dividing every product chosen from the factors must divide every coordinate of at least one factor. This also holds for the additional rotor factor.
+
+For $k$ inputs, every exact success Kraus operator $A$ has output $f_A(q)=Aq^{\otimes k}$, a homogeneous polynomial vector of degree $k$. Since the output is a positive sum and the target is pure, $f_A(q)$ must be collinear with $F(q)$ for every real unit $q$. Pairwise vanishing of the two-vector minors extends by homogeneity to all real $q$, and hence to complex polynomial identities. In the rational function field this implies $f_A=gF$ for some rational function $g$. In lowest terms the denominator of $g$ divides all coordinates of $F$ and is therefore constant. Thus $g$ is a polynomial, necessarily homogeneous of degree $k-h$ or zero. If $k<h$ it must vanish. If $k=h$, every nonzero success Kraus operator is a scalar multiple of $B_h$ on the symmetric input space, because pure powers span that space. The probability of the success event equals the sum $\lambda$ of the squared scalar coefficients, as $\|F(q)\|=1$ for real unit $q$. Trace nonincrease is equivalent on this subspace to $\lambda B_h^\dagger B_h\preceq I$. This proves the threshold and equality formula. Extra output systems can be traced out before applying the argument.
+
+### Two axes at two copies
+
+For two axes put $c=u_1\cdot u_2$, and choose their spinors in a common frame as $(1,0)$ and $(\alpha,\beta)$, with $\alpha^2=t=(1+c)/2$, $\beta^2=1-t$ and nonnegative coefficients. Under matrix vectorization $\mathbb C^4\simeq\mathbb C^2_L\otimes\mathbb C^2_R$, the axis map is $V_\chi=\sqrt2(I_L\otimes\langle\bar\chi|)$. Hence, writing $V=V_{u_1}$ and $W=V_{-u_1}$, we have $VV^\dagger=WW^\dagger=2I$, $VW^\dagger=0$ and $V_{u_2}=\alpha V+\beta W$. Expanding the two-copy symmetric projection as half the sum of identity and swap gives
+
+$$
+B_2B_2^\dagger=2I+2t S,
+$$
+
+where $S$ swaps the output qubits. Its eigenvalues on the symmetric and antisymmetric spaces are $3+c$ and $1-c$. Therefore the exact success probability is $1/(3+c)$. The parallel, perpendicular and antiparallel cases give $1/4,1/3,1/2$. The threshold proof gives zero success from one copy, even with heralding.
+
+### Two requested axes from three copies
+
+Write $r=\sqrt{(1+c)/2}$, $d=(1+r)/2$, $e=(1-r)/2$. For two requested pure qubits and no retained rotor, the maximum uniform success probability from three copies is
+
+$$
+P_3^*(r)=
+\begin{cases}
+3/[4(1+r^3)],&0\le r\le1/2,\\
+3(1+3r+4r^2)/[4(1+r)^2(1+r+r^2)],&1/2\le r\le1.
+\end{cases}
+$$
+
+For the proof, each exact Kraus vector has the multiplier $\ell_j q$ by the degree lemma. The resulting success effect has the form $P_{\rm sym}^{(3)}(V_1^\dagger V_1\otimes V_2^\dagger V_2\otimes H)P_{\rm sym}^{(3)}$, where $H=\sum_j\ell_j^\dagger\ell_j\succeq0$, and its physical success probability is $q^\dagger Hq$. Averaging under the transitive left quaternion action (compensated by the same rotation of the two output spinors) preserves exactness and cannot reduce the worst-case probability. The averaged $H$ is $I_L\otimes h_R$. Consequently the probability is constant and equals $\operatorname{tr}(h_R)/2$, since real unit quaternion inputs are maximally entangled between $L$ and $R$. Choose the two right spinors as $(\sqrt d,\sqrt e)$ and $(\sqrt d,-\sqrt e)$. The right rotation $iZ=\operatorname{diag}(i,-i)$ exchanges their rays, with the output swap compensating this exchange. Averaging this symmetry gives $h_R=\operatorname{diag}(a,b)$ with $a,b\ge0$.
+
+Let $p_1,p_2$ be the two spinor projections. After reordering input left and right qubits, the success effect is the restriction of $I_{L^{\otimes3}}\otimes M$ to the paired symmetric subspace, where $U_\pi$ permutes the three right slots and
+
+$$
+M=\frac46\sum_{\pi\in S_3} U_\pi(p_1\otimes p_2\otimes h_R)U_\pi^\dagger .
+$$
+
+The restriction has the same distinct eigenvalues as $M$. Indeed the three-qubit permutation representation has a four-dimensional trivial multiplicity space and a two-dimensional standard multiplicity space, with no alternating representation. Both representations occur on the left as well; the paired invariant subspace contains the trivial product and the unique invariant of standard tensor standard for each pair of multiplicity directions. Thus every eigenvalue of each multiplicity block of $M$ is retained.
+
+On the symmetric right block the matrix is $4a|v_0\rangle\langle v_0|+4b|v_1\rangle\langle v_1|$, with $v_0=dD_0-eD_2/\sqrt3$ and $v_1=dD_1/\sqrt3-eD_3$, where $D_j$ is the normalized symmetric three-qubit vector with $j$ ones. The vectors are orthogonal. On the standard block, $Z^{\otimes3}$ separates occupations one and two. The trace of the unsymmetrized operator $4p_1\otimes p_2\otimes h_R$ in those occupation spaces is $8de\,a+4d^2b$ and $4e^2a+8de\,b$, respectively. Subtract the corresponding symmetric diagonal entries $4bd^2/3$ and $4ae^2/3$ and divide by two. The four potentially nonzero eigenvalues of $M$ are therefore
+
+$$
+4a(d^2+e^2/3),\quad 4b(d^2/3+e^2),\quad
+4de\,a+4d^2b/3,\quad 4e^2a/3+4de\,b .
+$$
+
+The final two each occur twice. They must all be at most one. Put $A=3/[4(3d^2+e^2)]$, $B=3/[4(d^2+3e^2)]$. The first two inequalities are $a\le A$, $b\le B$. In this rectangle the fourth is redundant, since one minus its value at $(A,B)$ is $3d(d-e)^3/[(3d^2+e^2)(d^2+3e^2)]\ge0$. The third at $(A,B)$ exceeds one by $3e(d-e)^3/[(3d^2+e^2)(d^2+3e^2)]$. Its boundary line has slope $-3e/d$. Maximizing $(a+b)/2$ therefore selects $(a,b)=(3e/[4d(d^2+3e^2)],B)$ for $r\le1/2$, and $(a,b)=(A,3(3d^2+e^2-3de)/[4d^2(3d^2+e^2)])$ for $r\ge1/2$. At the common endpoint both choices are optimal. Substitution gives the displayed formula. To attain it take the four success Kraus operators $\sqrt{h_j}(V_1\otimes V_2\otimes\langle i,j|)P_{\rm sym}^{(3)}$ for $i,j\in\{0,1\}$, $h_0=a$, $h_1=b$. The complementary effect completes an instrument. Opposite, $120^\circ$-separated and identical axes give $3/4,2/3,1/2$, respectively.
+
+### Retaining the full rotor and two axes at three copies
+
+For $B_3=(I_4\otimes V_{u_1}\otimes V_{u_2})P_{\mathrm{sym}}^{(3)}$, reorder the output as three left spins and the retained first right spin. Write $a=(1,0)$, $b=(\alpha,\beta)$, $P_a=aa^\dagger$, $P_b=bb^\dagger$. Let $S_{ij}$ swap left factors $i,j$ and set $C=S_{12}S_{13}$. Contracting the six input permutations of the three-copy symmetrizer against the two right spinors gives
+
+$$
+B_3B_3^\dagger=\frac23\bigl[I\otimes I+S_{12}\otimes P_a+S_{13}\otimes P_b+tS_{23}\otimes I+\alpha C\otimes ab^\dagger+\alpha C^\dagger\otimes ba^\dagger\bigr].
+$$
+
+In this contraction the identity contributes $I$, the three transpositions contribute $P_a,P_b,tI$, and the two cycles contribute $\alpha ab^\dagger$ and its adjoint. The permutation representation of the three left spins contains four trivial representations and two standard two-dimensional representations, as is seen by separating computational basis strings by weight. In a trivial representation the remaining two-dimensional matrix before the scaling $2/3$ is $\begin{pmatrix}2+4t&2\alpha\beta\\2\alpha\beta&2\end{pmatrix}$. Its scaled eigenvalues are $\lambda_\pm=2(3+c\pm\sqrt{2(1+c)})/3$.
+
+In each standard representation use
+
+$$
+S_{12}=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+S_{13}=\begin{pmatrix}-1/2&\sqrt3/2\\\sqrt3/2&1/2\end{pmatrix},\quad
+S_{23}=\begin{pmatrix}-1/2&-\sqrt3/2\\-\sqrt3/2&1/2\end{pmatrix}.
+$$
+
+Substituting these in the four-dimensional block and using $\alpha^2=t$, $\beta^2=1-t$ gives characteristic polynomial $x^2[x^2-4(2-t)x/3+4(1-t)(4-t)/9]$. Thus its two remaining eigenvalues are $\mu_\pm=(3-c\pm\sqrt{2(1+c)})/3$. Since $\lambda_+-\mu_+=[3(1+c)+\sqrt{2(1+c)}]/3\ge0$ for $-1\le c\le1$, the exact first-threshold optimum is
+
+$$
+p_3^{\rm retain}=\frac{3}{2(3+c+\sqrt{2(1+c)})}.
+$$
+
+For $c=1,-1,0$ it is respectively $1/4,3/4,3/[2(3+\sqrt2)]$. The polynomial threshold excludes all smaller copy counts.
+
+### Permutation spectrum for general axis sets
+
+For $m$ axes without retention let $G$ be the Gram matrix of the spinors $\bar\chi_1,\ldots,\bar\chi_m$. Write $U_\pi$ for the output-qubit permutation placing input slot $i$ into slot $\pi(i)$, and $f_\pi=\langle\bigotimes_i\bar\chi_i,U_\pi\bigotimes_i\bar\chi_i\rangle$. Expanding the input symmetrizer under the same left-right vectorization gives
+
+$$
+B_mB_m^\dagger=\frac{2^m}{m!}\sum_{\pi\in S_m} f_\pi U_\pi.
+$$
+
+Here $f_\pi=\prod_iG_{i,\pi^{-1}(i)}$ with the usual conjugate-linear first inner product. In particular its eigenvalue on the fully symmetric output space is $2^m\operatorname{per}(G)/m!$. The norm can instead come from other permutation representations.
+
+### Three distinct or repeated axes at the copy threshold
+
+For three arbitrary axes the symmetric output eigenvalue of the permutation sum is always maximal, giving
+
+$$
+p_3=\frac{3}{6+2\|u_1+u_2+u_3\|^2}.
+$$
+
+To prove this, put $a=|G_{12}|^2$, $b=|G_{23}|^2$, $f=|G_{31}|^2$, $s=a+b+f$, and $z=G_{12}G_{23}G_{31}$. The rank-at-most-two condition gives $\operatorname{Re}z=(s-1)/2$. Hence $\operatorname{per}(G)=2s$, and the spinor overlap formula gives $s=(3+\|u_1+u_2+u_3\|^2)/4\ge3/4$. On the standard two-dimensional permutation representation the three transpositions are traceless reflections at mutual angle $120^\circ$, while the two cycles are rotations by $\pm120^\circ$. Their weighted sum with the identity has eigenvalues $1-\operatorname{Re}z\pm\sqrt{\Delta}$, where $\Delta=a^2+b^2+f^2-ab-bf-fa+3(\operatorname{Im}z)^2$. Indeed the traceless reflection sum squares to $(a^2+b^2+f^2-ab-bf-fa)I$, the imaginary cycle difference squares to $3(\operatorname{Im}z)^2 I$, and these terms anticommute by the reflection-cycle matrices displayed above.
+
+The symmetric eigenvalue dominates if $(5s-3)/2\ge\sqrt{\Delta}$. The left side is positive and its squared difference from $\Delta$ is $3E$, where
+
+$$
+E=2s(s-1)+(1-a)(1-b)(1-f).
+$$
+
+For $s\ge1$ this is nonnegative, with equality exactly at $\{a,b,f\}=\{1,0,0\}$. For $3/4\le s<1$, set $h=1-s$ and $x=\sqrt a$. From $abf=|z|^2\ge h^2/4$ and $b+f=1-h-a$, we have $a>0$ and $x(1-h-x^2)\ge h$, or $h\le x(1-x)$. Expanding $E$ and using $bf\ge h^2/(4a)$ yields
+
+$$
+E\ge F_a(h)=a(1-a)-(1+a)h+(7a+1)h^2/(4a).
+$$
+
+For $a<1/2$ the discriminant is $4a(2a-1)<0$. At $a=1/2$ the sole root $h=1/3$ lies outside $h\le1/4$. For $a>1/2$ the derivative satisfies $F_a'(h)\le(1-a-8a^2)/(8a)<0$ on $0\le h\le1/4$, and $F_a(x(1-x))=(1-x)^2(7x^2-4x+1)/4>0$. This proves strict dominance for $s<1$. Rescaling the largest eigenvalue $2s$ by $2^3/3!$ and inverting gives the claimed optimum. The greatest probability over all triples is $1/2$ for three axes with zero sum (the planar trine), the least is $1/8$ for three coincident axes, and orthogonal triples give $1/4$.
+
+### Five-axis permanent counterexample
+
+For a concrete five-axis example use the rank-two permanent-on-top counterexample of Hoang Anh Tran. Let $H=\mathbf1\mathbf1^\dagger+vv^\dagger$ with $v=\sqrt2(i,-1,-i,1,0)^\top$, and normalize its Gram vectors to unit spinors. The Gram $G$ obtained this way divides each permutation product for $H$ by $3^4=81$. In the unnormalized sum $M_H=\sum_\pi(\prod_iH_{i,\pi^{-1}(i)}) U_\pi$, each fixed Hamming-weight subspace is invariant. Its characteristic polynomials are
+
+| Weight | Characteristic polynomial |
+|---|---|
+| 0, 5 | $x-504$ |
+| 1, 4 | $(x-504)(x-384)(x-320)(x-240)(x-160)$ |
+| 2, 3 | $x^3(x-512)(x-504)(x-448)(x-384)(x-320)(x-240)(x-160)$ |
+
+For an exact replay, index the weight-$k$ basis by $k$-subsets $S$ of $\{1,\ldots,5\}$. For every permutation $\pi$ add $\prod_i H_{i,\pi^{-1}(i)}$ at matrix position $(\pi(S),S)$, then form the determinants $\det(xI-M_H)$ of the resulting blocks of sizes at most ten. This gives the listed integer polynomials. Equivalently one can conjugate all permutation weights, which replaces the matrices by their complex conjugates and retains the spectra. The symmetric-sector eigenvalue is $\operatorname{per}(H)=504$, whereas the weight-two and weight-three blocks have eigenvalue $512$. Consequently
+
+$$
+\|B_5\|^2=\frac{2^5}{5!}\frac{512}{81}=\frac{2048}{1215},\qquad p_5=\frac{1215}{2048}.
+$$
+
+The value from the symmetric sector alone would be $135/224>p_5$. Thus the known rank-two permanent counterexample produces a strict operational difference for the exact five-axis state recovery problem. [Tran, permanent-on-top counterexample](https://doi.org/10.7153/mia-2022-25-01)
+
+The physical output-retention and classical-coordinate tasks also differ. A POVM on a finite-dimensional symmetric input space has a finite scalar trace measure, with at most countably many atoms. Every input distribution is dominated by that measure because $\operatorname{tr}(\rho M(A))\le\operatorname{tr}M(A)$. The full rotor ray varies over the uncountable space $\mathbb{RP}^3$, so no finite-copy POVM can guarantee a positive probability of reporting its exact classical coordinate for all $q$. The retained quantum rotor in the preceding theorem is a pure output system and satisfies a different requirement.
+
+### Antipodal quotas at every copy count
+
+Fix one axis $u$, and demand $a$ outputs along $u$ and $b$ along $-u$ with $a,b\ge0$ and $a+b\ge1$. For $k$ input copies the exact optimal probability is
+
+$$
+p_{a,b}(k)=2^{-k}\sum_{r=a}^{k-b}\binom kr,
+$$
+
+with empty sums zero. In the spinor basis of $u$, the real quaternion input decomposes into two orthogonal summands, each of squared norm $1/2$. Their normalized component rays give respectively $V_uq,V_{-u}q$. Denote the independent complexified linear coordinates of these components by $z,w$. The target polynomial has degree $a$ in $z$ and $b$ in $w$. By the polynomial factorization above, each exact success Kraus polynomial has no monomials with either $z$ degree below $a$ or $w$ degree below $b$. Its linear map therefore annihilates the corresponding sectors of the symmetric input space. The success effect is bounded by the projection onto the remaining sectors, whose weight on the real input is exactly the binomial sum. Measuring each summand separately and keeping enough copies of both output types attains the bound for every input.
+
+The same protocol is optimal for expected-copy cost with an unbounded stopping time. For any sequential exact protocol, stopping by $k$ is an exact $k$-copy success operation after padding unused inputs. Its stopping tail is bounded below by $1-p_{a,b}(k)$, and the quota protocol attains every one of these bounds at once. For one target the optimal expected cost is 2, for two equal-axis targets it is 4, and for two antipodal targets it is 3, by summing the respective tails $2^{-k}$, $(k+1)2^{-k}$, and $2^{1-k}$ for $k\ge1$ with initial tail one. All finite quotas terminate almost surely with finite mean. For two arbitrary axes with $g=(1+u\cdot v)/2$, a constructive expected-copy bound is $3+\sqrt g$. On each fresh input, use either of two success Kraus operators $\sqrt{t/2}V_u,\sqrt{t/2}V_v$ with $t=1/(1+\sqrt g)$. Their total effect is bounded by identity, since the sum of the two spinor projections has largest eigenvalue $1+\sqrt g$. Each success type has probability $t/2$. Repeat until a first target appears, taking mean $1/t$ copies, and obtain the remaining target using the single-axis filter with mean 2.
+
+For general distinct axes ($r=|\langle\chi_1,\chi_2\rangle|<1$), write $P_k^*(r)$ for the optimal worst-input exact pair success. For every $k\ge3$,
+
+$$
+2^{1-k}\le1-P_k^*(r)\le [k+5-8P_3^*(r)]\,2^{-k}.
+$$
+
+In particular the exact failure exponent is $\lim_{k\to\infty}-k^{-1}\log(1-P_k^*(r))=\log2$. For the converse, every success Kraus operator annihilates $K_i=\operatorname{Sym}^k(\ker V_i)$ by the degree factorization. Each kernel is the left qubit tensored with one right spinor orthogonal to $\bar\chi_i$. Choose phases of these two orthogonal-complement spinors so their overlap is $r$. The corresponding isometries $C,D$ from $\operatorname{Sym}^k(\mathbb C^2)$ into the input have $C^\dagger D=r^k I$. Put $s=r^k<1$, $a=C^\dagger q^{\otimes k}$, $b=D^\dagger q^{\otimes k}$. Maximal entanglement gives $\|a\|^2=\|b\|^2=2^{-k}$ and $\operatorname{Re}\langle a,b\rangle=2^{-k}s$. The projection onto $K_1+K_2$ is $[C\ D]\begin{pmatrix}I&sI\\sI&I\end{pmatrix}^{-1}[C\ D]^\dagger$. Its expectation on the physical input is $(\|a\|^2+\|b\|^2-2s\operatorname{Re}\langle a,b\rangle)/(1-s^2)=2^{1-k}$. The success effect is bounded above by the complementary projection, proving the pointwise lower bound on failure.
+
+To obtain the upper bound on failure, use the three-copy optimum as a base. With $k\ge4$, measure the first input to extract axis one with probability $1/2$. On success obtain axis two from the remaining $k-1$ copies with probability $1-2^{-(k-1)}$. On failure run the recursive pair procedure on the remaining copies. Its success probabilities satisfy $A_k=(1-2^{-(k-1)})/2+A_{k-1}/2$ with $A_3=P_3^*(r)$. Multiplying the failure recurrence by $2^k$ gives the upper bound. At $r=0$ the antipodal quota attains the converse for all positive $k$, and at $r=1$ the identical-axis quota gives $1-P_k^*(1)=(k+1)2^{-k}$, with the same exponent.
+
+The no-error classical-coordinate limitation also holds for every finite stopping time, and pointwise. For any nonconstant continuous sign-invariant coordinate $g(q)$ and any claimed exact report $y$, the effect $M(\{y\})$ of a no-error POVM annihilates all real pure powers $q^{\otimes k}$ for which $g(q)\ne y$, by positivity. This set contains a nonempty open subset of the real sphere. Pure powers from any such open set span the complex symmetric input space, since an annihilating functional is a homogeneous polynomial vanishing on an open real cone. Therefore each exact-report effect is zero on the accessible space. For a protocol stopping at an arbitrary finite count $k$, the event of stopping at that count together with its report defines a sub-POVM on the first $k$ copies, and the preceding argument applies to it. Countable summation over $k$ gives zero probability of exact classical finite termination at every input. In contrast, the quota protocols give pure quantum outputs with almost surely finite termination.
+
+## Joint harmonic recovery on a known Hopf circle {#ou-hopf-circle-joint-harmonics}
+
+`MODEL / ARGUED` Fix an oriented unit imaginary quaternion $a$. The supplied pure phase state $\psi(\theta)=(|0\rangle+e^{i\theta}|1\rangle)/\sqrt2$, with a common calibrated reference, is equivalent up to a fixed unitary and a scalar phase to the real quaternion circle $q_a(\theta)=\cos(\theta/2)+a\sin(\theta/2)$. Indeed the unitary $2^{-1/2}\begin{pmatrix}1&1\\i&-i\end{pmatrix}$ sends $\psi(\theta)$ to $e^{i\theta/2}(\cos(\theta/2),\sin(\theta/2))^\top$. The input can be restricted to the [actual RH phase support](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-finite-phase-access) with one occurrence retained throughout a run.
+
+For each requested axis $u_i$ and integer harmonic $h_i$, the ray of the spinor representing $q_a(h_i\theta)u_i\overline{q_a(h_i\theta)}$ has coordinates $\sqrt{1-t_i}|0\rangle+\sqrt{t_i}e^{ih_i\theta}|1\rangle$ after a known basis choice and known relative phase correction, where $t_i=(1-a\cdot u_i)/2$. This follows by diagonalizing the spin representation of rotations about $a$, whose two half-angle eigenvalues have relative phase $e^{ih_i\theta}$. A negative harmonic is changed to a positive one by a fixed $X$ and $t_i\mapsto1-t_i$. Remove factors of constant ray, which occur at $h_i=0$ or $t_i\in\{0,1\}$ and can be prepared freely. For the remaining $m$ factors let $h_i\ge1$, $0<t_i<1$, and put $D=\sum_i h_i$. Denote the target by $F(z)=\bigotimes_i(\sqrt{1-t_i}|0\rangle+\sqrt{t_i}z^{h_i}|1\rangle)$, $z=e^{i\theta}$.
+
+If $m=0$ all outputs are fixed and no copies are needed. Otherwise the first nonzero heralded exact recovery occurs at $D$ identical input copies. If $p_k=2^{-N}\binom Nk$ and
+$$
+Q(x)=\prod_{i=1}^m(1-t_i+t_ix^{h_i})=\sum_{s=0}^D q_s x^s,
+$$
+then the exact first-threshold success probability is
+$$
+P_D=\min_{s:q_s>0}\frac{2^{-D}\binom Ds}{q_s}.
+$$
+For general $N\ge D$ the greatest equal success or full-circle worst-phase success is the finite linear program
+$$
+\max_{w\ge0}\ \sum_{b=0}^{N-D}w_b,\qquad
+\sum_{b=0}^{N-D}w_bq_{k-b}\le p_k\quad(0\le k\le N),
+$$
+where $q_s=0$ outside its range. These probabilities apply even if exactness and equal success are imposed only on the actual zero phases.
+
+### Primitive degree and the exact capacity constraints
+
+Expand $F(z)=\sum_{s=0}^D z^s f_s$, in which $f_s$ are pairwise orthogonal because the output binary strings of differing total harmonic charge are disjoint. Their squared norms equal $q_s$. On the symmetric input space the supplied state is $\sum_{k=0}^N\sqrt{p_k}z^kD_k$. Every exact successful Kraus output is a polynomial with degree at most $N$. Collinearity minors vanish identically by the infinite zero-phase support. Using the nonzero constant all-zero target coordinate gives a polynomial multiplier $g_\nu$ so each successful output has the form $g_\nu(z)F(z)$. The all-one target coordinate is a nonzero monomial of degree $D$, hence $\deg g_\nu\le N-D$. This proves the degree lower bound.
+
+Let $g_\nu(z)=\sum_{b=0}^{N-D} c_{\nu,b}z^b$, let $H_{bc}=\sum_\nu\overline{c_{\nu,b}}c_{\nu,c}$, and let $S_s$ embed coefficient slot $b$ into input charge $b+s$. Its success function and effect are
+$$
+s_H(\theta)=v(z)^\dagger H v(z),\qquad
+E_H=\operatorname{diag}(p)^{-1/2}\left(\sum_{s=0}^D q_s S_s H S_s^\dagger\right)\operatorname{diag}(p)^{-1/2},
+$$
+where $v(z)=(1,z,\ldots,z^{N-D})^\top$. The effect formula follows by comparing coefficients, $A_\nu D_k=p_k^{-1/2}\sum_{b+s=k}c_{\nu,b}f_s$, and using orthogonality of the $f_s$. Thus $H\succeq0,E_H\preceq I$ are necessary and sufficient. Factorization of $H$ realizes every feasible matrix by these Kraus operators. Setting the diagonal entries $w_b=H_{bb}$, the effect inequalities imply the convolution constraints, while the circle average of $s_H$ is $\sum_b w_b$. Any constant success identity on the actual infinite support extends to the circle. Conversely a feasible diagonal $H$ achieves that constant as a valid success instrument, with Kraus maps $K_bD_k=\sqrt{w_b/p_k}f_{k-b}$. Extending by zero on the input nonsymmetric complement and adding a complementary failure effect completes the instrument. At $N=D$ there is just one scalar $w_0$, which gives the stated formula. In general the actual-support minimax without equal success is exactly the optimization over $H\succeq0,E_H\preceq I$ with $v(z_o)^\dagger H v(z_o)\ge P$ for every actual occurrence. These inequalities are retained on their prescribed support.
+
+When all $m$ targets are equatorial ($t_i=1/2$), the threshold probability simplifies to $2^{m-D}$. In this case $2^mq_s$ counts subsets of the harmonic blocks whose total length is $s$. Partition a $D$-element set into blocks of lengths $h_i$. Sending a chosen subset of blocks to its union injects these choices into the $s$-element subsets, giving $2^mq_s\le\binom Ds$ with equality at $s=0,D$. Thus requesting both the first and second harmonic needs three input copies and succeeds optimally with probability $1/2$ at that threshold. Retaining an additional known-circle rotor copy appends the first-harmonic equatorial factor. Two transverse orthogonal axes at the first harmonic have $D=2$ and probability one at two copies.
+
+For arbitrary target latitudes, exact deterministic recovery with finitely many copies is possible precisely when all active factors have $h_i=1$ and $t_i=1/2$ and $N\ge m$. Indeed if the optimum is one, summing all capacity inequalities makes each an equality. Thus $((1+x)/2)^N=Q(x)\sum_b w_bx^b$, so every complex root of each nonconstant factor in $Q$ must be $-1$. This forces the stated harmonic and latitude. The converse keeps the appropriate number of inputs and uses known local basis rotations. Probability one at every actual phase also extends as a polynomial identity.
+
+For two nonconstant latitude factors of a common harmonic $j$ whose axial components are $c,-c$, their first-threshold optimum follows by substituting the three charges of $Q$:
+$$
+P_{2j}(c)=\frac{2^{2-2j}}{\max\{1-c^2,\,2(1+c^2)/\binom{2j}{j}\}}.
+$$
+The smaller denominator over $0\le c^2<1$ is attained at the unique intersection $c^2=(\binom{2j}{j}-2)/(\binom{2j}{j}+2)$, and the probability there is $(\binom{2j}{j}+2)/2^{2j}$.
+
+For three active first-harmonic axes with axial components $c_i=a\cdot u_i$ and $\sum_i c_i=0$, the formula is
+$$
+P_3=\frac1{1+(c_1^2+c_2^2+c_3^2)/6+|c_1c_2c_3|}.
+$$
+To see this put $e_2=\sum_{i<j} c_ic_j=-\sum_i c_i^2/2$ and $e_3=c_1c_2c_3$. The four normalized charge ratios $8q_k/\binom3k$, in order, are $1+e_2+e_3$, $1-e_2/3-e_3$, $1-e_2/3+e_3$, $1+e_2-e_3$. Since $e_2\le0$, the larger middle ratio is maximal. In particular, for three mutually orthogonal axes and $a=(u_1-u_2)/\sqrt2$, the components are $(1/\sqrt2,-1/\sqrt2,0)$, giving $6/7$. On the full quaternion sphere the corresponding three-axis optimum is $1/4$ by the preceding theorem. This comparison quantifies the effect of supplying the known-circle promise.
+
+The first-threshold ratio and the uniform convolution condition specialize the known number-shift and stochastic covariant transformation criteria. [Gour and Spekkens](https://doi.org/10.1088/1367-2630/10/3/033023) · [Marvian and Spekkens](https://doi.org/10.1088/1367-2630/15/3/033001)
+
+### Sharp angular and finite-budget examples
+
+For two prescribed axes $u,v$ with $\gamma=u\cdot v$ and positive harmonics $h,k$, optimize the circle axis $a$ with both factors active. Put $D=h+k$, $B=\binom Dh$, $L=(1-\gamma)/2$, and
+$$
+(M_0,y_0)=
+\begin{cases}
+(4/(B+2),(B-2)/(B+2)),&h=k,\\
+(4B/(B+1)^2,((B-1)/(B+1))^2),&h\ne k.
+\end{cases}
+$$
+The maximum first-threshold probability is $2^{2-D}/\max(M_0,1-L)$, attained when $a\cdot u=-a\cdot v=\sqrt{\min(L,y_0)}$. For the proof let $c_1=a\cdot u,c_2=a\cdot v$, and $M=4\max_s q_s/\binom Ds$. The larger endpoint ratio is $1+c_1c_2+|c_1+c_2|$, at least $1-L$ because $c_1c_2\ge-L$ by the minimum eigenvalue of $(uv^\top+vu^\top)/2$. If $h=k$, the three charge masses sum to one, giving $M\ge4/(B+2)$. If $h\ne k$, divide the four masses $q_0,q_h,q_k,q_D$ by $M/4$ to obtain $A,B_1,B_2,C$ with $A,C\le1$, $B_1,B_2\le B$, and $AC=B_1B_2$. Thus $B_1+B_2\le B+1/B$: when $B_1\le1/B$ this follows from $B_2\le B$, and otherwise maximize $x+1/x$ on $[1/B,B]$. Consequently $4/M\le B+2+1/B$, giving $M\ge M_0$. At opposite axial components of squared magnitude $y$, the largest ratio is $\max(1-y,2(1+y)/B)$ for equal harmonics and $\max(1-y,(1+\sqrt y)^2/B)$ for different harmonics. Every $0\le y\le L$ is attained by mixing the normalized $u-v$ direction with a perpendicular to their plane, with the coincident and antipodal cases obtained directly by the same axial component requirement. The decreasing and increasing terms cross at $y_0$, proving the bound and its attainment.
+
+For three mutually orthogonal axes at first harmonic, with all factors active, the global angular optimum is
+$$
+\max_a P_3=\frac6{7-v_0},\qquad 3v_0^3-32v_0^2+87v_0-6=0,\quad 0<v_0<1/9.
+$$
+It lies between $0.8659004314$ and $0.8659004315$. Write $c_i=a\cdot u_i$, so $\sum_i c_i^2=1$, and set $s=\sum_i c_i$, $p=c_1c_2c_3$. Reversing all signs permits $s\ge0$. Expansion of $Q$ gives the largest normalized charge ratio
+$$
+M=\max\big((1+s^2)/2+|s+p|,\ (7-s^2)/6+|s/3-p|\big).
+$$
+The probability is $1/M$. By taking the average and the triangle inequality, $M\ge(5+s^2+4s)/6$. Thus for $s\ge s_c=\sqrt6-2$ we have $M\ge7/6$. For $0\le s\le s_c$, the maximal feasible product is
+$$
+p_{\max}(s)=\frac{5s^3-9s+\sqrt2(3-s^2)^{3/2}}{54}.
+$$
+Indeed the constrained maximum on the sphere and sum plane is attained, the two constraint gradients are independent, and subtracting the Lagrange multiplier equations forces two components equal. The larger of the two product values is obtained at $((s+2d)/3,(s-d)/3,(s-d)/3)$, where $d=\sqrt{(3-s^2)/2}$. The displayed function is strictly decreasing on $[0,s_c]$, as differentiation shows, and $p_{\max}(0)>0$, $p_{\max}(1/3)<1/9$. There is a unique $s_0\in(0,1/3)$ with $p_{\max}(s_0)=s_0/3$. For $s\le s_0$ the middle ratio is at least $(7-s_0^2)/6$. For $s_0<s<s_c$ it is bounded below by $(7-s^2)/6+s/3-p_{\max}(s)$, which strictly increases there. At $s=s_0$ and the maximizing product, the outer ratio is strictly smaller than the middle one because $s_0<1/3<\sqrt2-1$. This proves the optimum, with $v_0=s_0^2$ giving the cubic after squaring $p_{\max}(s_0)=s_0/3$. The cubic is strictly increasing on $(0,1/9)$, and rational endpoint substitution certifies the decimal interval. The maximizing triple has all components of magnitude less than one. Orienting $a$ exactly along one of the prescribed axes makes that factor constant and leaves two equatorial factors requiring only two copies. The angular optimum above treats all three active factors.
+
+For the joint equatorial first and second harmonics, the exact equal-success probability at all budgets $N\ge3$ is
+$$
+P_N=1-2^{-\lfloor(N-1)/2\rfloor}.
+$$
+Here $Q(x)=(1+x+x^2+x^3)/4$. For any residue $r$ modulo four, sum the capacity inequalities over $k\equiv r$, giving $P_N\le4\sum_{k\equiv r}p_k$ because every block of four consecutive charges contributes each residue once. For $N\ge1$ the root-of-unity filter gives $\sum_{k\equiv r}p_k=1/4+2^{-N/2-1}\cos(N\pi/4-r\pi/2)$. Its minimum over $r$ yields the asserted bound. Keeping one input intact and using the remaining $N-1$ in the second-harmonic stopped walk attains it, because the fair walk exits $(-2,2)$ in each next two-step block with probability one half conditional on still being at zero. The degree bound handles $N<3$.
+
+### Optimal expected cost for equatorial joint outputs
+
+For a protocol allowed to stop at an unbounded number $T$ of consumed copies, with exact joint output and almost-sure termination at every actual occurrence, the following pointwise bound holds:
+$$
+\mathbb E_\theta T\ \ge\ \max\left(D,\sum_{i=1}^m 4t_i(1-t_i)h_i^2\right).
+$$
+For equatorial factors equality is attained at each phase, and the exact optimal expected cost is $\sum_i h_i^2$. In particular the joint first and second harmonics cost five copies in expectation, and producing the second harmonic alone costs four. This remains optimal under the variable-success actual-support objective, even though finite-budget success can improve there.
+
+Use root fidelity $\mathcal F(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$, which is multiplicative on product states, nondecreasing under common quantum channels, and for ensembles with classical orthogonal flags equals the sum of their branch fidelities weighted by square roots of branch probabilities. Fix two phases $\theta,\theta+\delta$ in the complete circle and truncate the stopping protocol after $N$ inputs. Include its stop or continue status as an orthogonal classical flag throughout the calculation. At stage $k$, appending a single independent phase copy only to the continue branch multiplies that branch fidelity by $|\cos(\delta/2)|$. Its weighted fidelity before appending is at most $\sqrt{\Pr_\theta(T>k)\Pr_{\theta+\delta}(T>k)}$ by the upper bound one on normalized-state fidelity. Subsequent phase-independent processing cannot decrease total fidelity. For continuous classical histories the two flagged blocks are represented by operator-valued measures, and their fidelity is the integral of the subnormalized branch fidelities with respect to a common dominating measure. Starting with fixed memory, iteration gives for the complete memory states at stage $N$
+$$
+1-\mathcal F_N\le(1-|\cos(\delta/2)|)\sum_{k=0}^{N-1}\sqrt{\Pr_\theta(T>k)\Pr_{\theta+\delta}(T>k)}.
+$$
+The finite success event $T\le N$ pulls back to a trace-nonincreasing CP map on $N$ inputs by padding every earlier stop with unused inputs. After discarding other output systems, purity of the terminal target implies the unnormalized identity $\Lambda_N(\rho_\theta^{\otimes N})=s_N(\theta)|F(z)\rangle\langle F(z)|$ on the actual support. Both sides have matrix entries that are finite Laurent polynomials, hence the identity holds on the whole circle. At a zero of $s_N$, the formula gives a zero output. Writing $s_N(\theta)=\Pr_\theta(T\le N)$, the final stop/continue flag and pure stop output therefore give, by discarding the failure state and using fidelity monotonicity,
+$$
+1-\mathcal F_N\ge\sqrt{s_N(\theta)s_N(\theta+\delta)}
+\bigl(1-|\langle F(e^{i\theta}),F(e^{i(\theta+\delta)})\rangle|\bigr).
+$$
+Indeed the remaining failure contribution to root fidelity is at most $\sqrt{(1-s_N(\theta))(1-s_N(\theta+\delta))}$, and the sum of this bound and $\sqrt{s_N(\theta)s_N(\theta+\delta)}$ without the target overlap is at most one. No termination beyond the actual support is required. Divide by $1-|\cos(\delta/2)|$ and let $\delta\to0$. The finite-stage probabilities are continuous trigonometric polynomials, and the overlap of factor $i$ has squared modulus $1-4t_i(1-t_i)\sin^2(h_i\delta/2)$, so the ratio of fidelity deficits tends to $\sum_i4t_i(1-t_i)h_i^2$. This gives
+$$
+s_N(\theta)\sum_i4t_i(1-t_i)h_i^2\le\sum_{k=0}^{N-1}\Pr_\theta(T>k).
+$$
+The primitive degree also forces $T\ge D$ almost surely. At each actual phase, almost-sure termination makes $s_N\to1$. The increasing tail sum tends to $\mathbb E_\theta T$, proving the bound even for unbounded mean. For each equatorial factor the [optimal stopped harmonic walk](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-exact-harmonic-preparation) attains mean $h_i^2$. Running them consecutively with fresh same-occurrence inputs and retaining the completed pure outputs attains the sum.
+
+The fidelity accounting uses standard probability-weighted postselection information identities. [Combes, Ferrie, Jiang and Caves](https://doi.org/10.1103/PhysRevA.89.052117)
+
+### Unequal latitudes and charge centering
+
+A complex root $\zeta$ of $Q$ bounds the full-circle mean failure probability at budget $N$ by
+$$
+1-\bar P_N\ \ge\ \left(\frac{|1+\zeta|}{2\max(1,|\zeta|)}\right)^N.
+$$
+Indeed for any feasible success operation its diagonal weights form $W(x)=\sum_b w_bx^b$ and the residual polynomial $R(x)=((1+x)/2)^N-Q(x)W(x)$ has nonnegative coefficients and coefficient sum $1-\bar P_N$. Evaluation at $\zeta$ and the triangle inequality give the bound. It also holds below the degree threshold with $W=0$.
+
+For a single active first-harmonic latitude, write $A=\max(t,1-t)$, $c=|1-2t|$. Reflect charge if necessary and use the root $-A/(1-A)$. This gives the exact equal-success law and full-circle optimal expected cost
+$$
+P_N=1-\left(\frac c{1+c}\right)^N\quad(N\ge1),\qquad
+C_{\rm wc}=1+c.
+$$
+The one-copy diagonal successful filter $\operatorname{diag}(\sqrt{(1-t)/A},\sqrt{t/A})$ produces the target with probability $1/(2A)$, so independent retries attain the formula at every budget and the geometric mean cost $2A$. The upper bound on each finite-stage circle-average success also bounds the circle-average expected stopping cost below by the sum of its lower tail bounds. In particular, the exact cost of a tilted first-harmonic Hopf reading on the known circle is $1+|a\cdot u|$ in this full-circle problem. For active axes this approaches two near a pole, where the target becomes constant and can be prepared for zero copies. The local variance bound $1-(a\cdot u)^2$ tends to zero near that pole.
+
+For a single harmonic $h$ at any latitude, put $A=1-t\ge B=t$ after reflecting charge and define $P_\ell=p_{r+\ell h}$ on one residue path. Its capacities are $A w_\ell+B w_{\ell-1}\le P_\ell$. An optimal allocation is obtained successively from the left, taking $w_{-1}=0$ and $w_\ell=\min((P_\ell-Bw_{\ell-1})/A,P_{\ell+1}/B)$ for every edge. To justify this, increase the first currently unfixed edge to its allowed maximum. The increase $\Delta$ requires reducing the following edge by at most $(B/A)\Delta$ while keeping that edge nonnegative, and all later constraints are relaxed by this reduction. Thus the objective cannot decrease. Induction fixes every edge. This is a finite-budget formula for arbitrary active latitude.
+
+The local variance bound may have a strict gap even when it exceeds the degree threshold. For $t=1/4,h=2$, the exact equal-success probabilities at budgets two, three and four are $1/3,2/3,2/3$. The greedy capacities above give these values. Summing the corresponding initial tails proves $C_{\rm wc}\ge10/3$, whereas the local bound is three. An exact recycling protocol attains cost four. On two inputs use a successful map $D_0\mapsto|0\rangle,D_1\mapsto0,D_2\mapsto|1\rangle/\sqrt3$ and a complementary map $D_0\mapsto0,D_1\mapsto|0\rangle,D_2\mapsto\sqrt{2/3}|1\rangle$. Their squared effects sum to identity. The former produces the required state with probability $1/3$. The latter leaves a first-harmonic state of the same latitude with probability $2/3$. One more fresh input and the CNOT walk step produce the second harmonic or a constant ray, each with probability one half. Reset on the constant outcome. A cycle costs $8/3$ copies in expectation and succeeds with probability $2/3$, giving total mean four.
+
+More generally, set $\mu=\sum_i t_i h_i$ and $\sigma^2=\sum_i t_i(1-t_i)h_i^2$. Full-circle almost-sure stopping admits a stronger averaged lower bound. Let $w_{n,b}$ be the squared coefficient norms of the purified stopping amplitudes at step $n$, so $\sum_{n,b} w_{n,b}=1$ and the circle-average copy cost is $\bar C=\sum_{n,b}n w_{n,b}$. Then
+$$
+\bar C\ \ge\ 4\sigma^2+4\sum_{n,b} w_{n,b}(b+\mu-n/2)^2
+\ \ge\ 4\sigma^2+4\operatorname{dist}(\mu,\tfrac12\mathbb Z)^2.
+$$
+Use the centered input $e^{-i\theta/2}\psi(\theta)$, whose inner product with its derivative vanishes and whose squared derivative norm is $1/4$. Purify the phase-independent instruments and keep the recorded branches orthogonal. The total squared derivative norm is unchanged by a common isometry and increases by exactly $\Pr_\theta(T>k)/4$ when appending the centered copy on continuing branches. The environment-valued amplitude of a stopped branch at step $n$ factors as $e^{-i\mu\theta}F(z)$ tensored with $g_n(z)e^{i(\mu-n/2)\theta}$, with $g_n$ a vector polynomial of degree at most $n-D$. The centered target has derivative squared norm $\sigma^2$ and zero derivative inner product, so the stopped derivative energy splits into $\sigma^2$ times its probability plus the environment derivative energy. All continuing energy is nonnegative. Integrating the inequality at a finite horizon and using Fourier orthogonality for the environment multiplier gives the first bound after monotone summation in the horizon. Since $b$ and $n$ are integers, its lattice term gives the second. Attainment of $4\sigma^2$ in the full-circle problem requires $\mu\in\tfrac12\mathbb Z$ and each nonzero $w_{n,b}$ to have $b=n/2-\mu$ with $0\le b\le n-D$. These constraints depend on both the charge center and the primitive degree.
+
+## Exact uniform-charge synthesis {#ou-hopf-uniform-charge-synthesis}
+
+`MODEL / ARGUED` For an integer $m\ge1$, define the pure finite-charge target
+$$
+\eta_m(\theta)=m^{-1/2}\sum_{k=0}^{m-1}e^{ik\theta}|k\rangle,
+$$
+with mutually orthogonal charge vectors. From the same-occurrence equatorial copies, its exact optimal pointwise expected copy cost on the actual RH support is
+$$
+\inf\mathbb E_\theta T=\frac{m^2-1}{3}.
+$$
+There is a single stopped protocol which simultaneously attains every finite-budget uniform-success optimum and this cost. At budget $N$, with $B_N$ binomial $(N,1/2)$, the optimum is
+$$
+P_N=m\min_{r\bmod m}\Pr(B_N\equiv r\pmod m).
+$$
+The finite-budget optimum here is for constant success on the actual support or for the full-circle worst case. The pointwise expected-cost conclusion also allows variable success on the actual support.
+
+For the converse, the primitive polynomial argument applies with $D=m-1$ and charge probabilities $q_k=1/m$ for $0\le k\le D$. Every stopped finite success map is exact on the entire circle by the same Laurent-polynomial identity. Each shifted copy of the uniform charge distribution contributes equal mass to every residue modulo $m$. Summing the capacity constraints over one residue gives $P_N\le m\Pr(B_N\equiv r)$ for every $r$. For the expected-cost bound, the overlap deficit in the preceding stopped-fidelity proof is $1-|\langle\eta_m(\theta),\eta_m(\theta+\delta)\rangle|=\tfrac12 V\delta^2+o(\delta^2)$, where the variance of the uniform charge is $V=(m^2-1)/12$. For any finite $N$ the proof gives $s_N(\theta)4V\le\mathbb E_\theta\min(T,N)$. Almost-sure termination at an actual phase gives the stated lower bound.
+
+To attain both bounds, the case $m=1$ uses the known constant state. Otherwise first use $D$ copies. Center the charge at $D/2$ and use the known Dicke basis to obtain the vector with coefficients $\sqrt{r_x}e^{ix\theta}$ for $x=-D/2,-D/2+1,\ldots,D/2$, where $r_x=2^{-D}\binom D{x+D/2}$. The $r_x$ are symmetric and unimodal. On the continuing branch use the unnormalized masses $r_x$ at each subsequent test. Let $a=\min_x r_x$, the common endpoint mass of the interval. A charge-diagonal filter multiplies the coefficient at $x$ by $\sqrt{a/r_x}$ when $r_x>0$ and by zero otherwise. Its successful output has mass $ma$ and the exact uniform-charge ray. The complementary filter leaves masses $r_x-a$, still symmetric and unimodal, with endpoints zero.
+
+On failure append two fresh centered input copies. Compress every total-charge sector to one known vector. Within a sector all amplitudes have the same phase factor $e^{ix\theta}$, and their remaining coefficient vector is known from the preceding diagonal masses. A fixed isometry on the occupied vector of each sector therefore realizes the compression. The resulting masses are the convolution of the residual with the two-copy charge law $(1/4,1/2,1/4)$ at charges $-1,0,1$. They are again supported in the original $m$-site interval and are symmetric unimodal. Indeed a symmetric unimodal nonnegative sequence is a nonnegative sum of centered interval indicators, whose convolutions are symmetric unimodal by their overlap counts. The same test can be repeated. For a normalized conditional continuing state the filter ratios remain the same.
+
+After each test the continuing mass is supported strictly inside the original interval. It is dominated by the mass of the two-copy lazy walk killed at the endpoints, since the filter deletes all endpoint mass and can delete interior mass as well. In any block of $m$ two-copy increments the path of all positive increments exits the interior with probability at least $4^{-m}$. This proves a geometric tail bound for the continuing mass and almost-sure termination.
+
+At a budget $N$ equal to a test time, the active charge distribution misses at least one residue modulo $m$. Between tests, one extra copy enlarges its support to at most $m-1$ consecutive charge sites, again missing a residue. The original binomial charge distribution at $N$ is the sum of this active residual and all earlier success distributions convolved with their unused input charge distributions. This follows inductively from the mass splitting by each charge filter and the independent input convolutions, expressing all charges in the same uncentered $N$-copy lattice. Each successful uniform interval remains uniform modulo $m$ under further convolution. Thus every residue has mass at least $P_N/m$, and a missing active residue has mass exactly $P_N/m$. This is equality in the residue bound at every budget. Below $D$ the input itself misses a residue and success is zero.
+
+Finally track the centered second moment of the active unnormalized masses. The initial $D$ copies contribute $D/4$. Each appended centered copy increases the moment by one quarter times the active probability, since the fresh charge has mean zero and variance $1/4$. Each successful filter removes $V$ times its success probability. Consequently at a test horizon $N$,
+$$
+\frac14\mathbb E_\theta\min(T,N)=V\Pr_\theta(T\le N)+\sum_x x^2 r_x^{\rm rem}(N),
+$$
+where $r^{\rm rem}$ is the residual active mass after that test. Its second moment tends to zero by bounded charge support and the geometric mass bound. The limit proves $\mathbb E_\theta T=4V$. All filters and sector compressions use the known masses at the relevant deterministic test index. Only the supplied independent phase copies carry the unknown phase. At powers of two the same mean is also attained by independently producing the binary harmonics $1,2,\ldots,m/2$ and using their binary charge basis, because their squared orders sum to $(m^2-1)/3$.
+
+## Sharp stopped scalar Li estimation {#ou-hopf-stopped-scalar-li}
+
+`MODEL / ARGUED` Keep the same signed full occurrence law $p_o=A/(b^2+\gamma_o^2)$, the Cayley phase $\theta_o$, and same-occurrence independent pure input copies. Processing has no occurrence label or other phase-bearing input. It may return a numerical score after an almost-surely finite number $T$ of copies. Define $C=\mathbb E_p T$, $V=\operatorname{Var}_p(Y)$, and require occurrencewise exactness $\mathbb E[Y\mid o]=d_n(o)/p_o$. For fixed $b,A$ and $n\to\infty$, the optimal order of $CV$ in this scalar class is
+$$
+\inf CV=\Theta(n^4\log^2 n).
+$$
+The upper bound is achieved by a bounded numerical score without an unknown arithmetic parameter. The lower bound also allows unbounded scores of finite variance. This class uses direct phase-copy measurements. The one-selected-harmonic native-bit lottery [has its own allocation theorem](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-li-copy-allocation).
+
+### Sequential nested Fourier-prefix tests
+
+Write $F_j(\theta)=|\sum_{k=0}^{j-1}e^{ik\theta}|^2$, $\delta=b^2-1/4$, and $d_j=1-\cos(j\theta)$. The finite Fejér identity gives $d_n(o)/p_o=(F_n(\theta_o)+2\delta d_n(\theta_o))/(2A)$. Let $M=2^m$ be the least power of two at least $n$. In its binary charge basis put $u_n=n^{-1/2}\sum_{j=0}^{n-1}|j\rangle$. For $0\le l\le m$ let $P_l$ denote the orthogonal projector onto the Schmidt support of $u_n$ on the first $l$ low bits, with $P_0=1$ and $P_m=|u_n\rangle\langle u_n|$. For $l<m$, set $k=2^l$ and $r=n\bmod k$. When $r=0$ the support is spanned by the uniform vector on $[0,k)$. Otherwise it is spanned by the two uniform vectors on $[0,r)$ and $[r,k)$, as follows by grouping the low-bit indices under each high-bit block.
+
+At each $l=0,\ldots,m-1$, prepare $\psi(2^l\theta)$ by the exact stopped harmonic walk, append it as the next high bit, and test $P_{l+1}$. A rejection returns $B=0$ and ends the batch immediately. Acceptance of all tests returns $B=1$. Since the supports satisfy $\operatorname{ran}P_{l+1}\subseteq\operatorname{ran}P_l\otimes\mathbb C^2$, the consecutive success projections compose to the last one. Preparing all factors would give the uniform charge state $\eta_M(\theta)$, hence the actual sequential probability is
+$$
+\Pr(B=1\mid\theta)=|\langle u_n,\eta_M(\theta)\rangle|^2=\frac{F_n(\theta)}{Mn}.
+$$
+Earlier rejections require no later harmonic preparations. The conditional mean copy count is $C_{\rm main}(\theta)=\sum_{l=0}^{m-1}4^l s_l(\theta)$, where $s_0=1$ and for $1\le l<m$ the survival probability $s_l$ is $F_k/k^2$ when $r=0$, or $F_r/(kr)+F_{k-r}/(k(k-r))$ when $r>0$. This follows by taking the squared overlap with each disjoint uniform interval vector. Fresh independent copies at the same occurrence and the phase-independent mean $4^l$ for the next harmonic give the cost identity by summing over reached stages.
+
+For $\delta=0$, return $Y=Mn B/(2A)$. Then $\mathbb E Y=\lambda_n$, and $V=Mn\lambda_n/(2A)-\lambda_n^2$ by $B^2=B$. When $\delta\ne0$ and $n\ge2$, choose independently of the occurrence a correction branch with probability $q=1/n$. In the main branch return $Y=Mn B/[2A(1-q)]$. In the correction branch prepare $\psi(n\theta)$, measure $X$ and return $Y=2\delta D/(Aq)$, where $D$ is the indicator of a minus result. Retain all outcomes. The conditional mean is exactly $(F_n+2\delta d_n)/(2A)$. With $\mu_j=\mathbb E_pF_j$ and $\nu_n=\mathbb E_p d_n$, the moments and costs are
+$$
+C=(1-q)\mathbb E_p C_{\rm main}+qn^2,\qquad
+V=\frac{Mn\mu_n}{4A^2(1-q)}+\frac{2\delta^2\nu_n}{A^2q}-\lambda_n^2.
+$$
+For $n=1$ the main score is the known constant $1/(2A)$ and the correction can be added directly using one copy.
+
+The zero count gives $\lambda_j=\Theta(j\log j)$ as $j\to\infty$. For the upper bound, split at height $j$, using $d_j\le\min(2,j^2/[2(\gamma^2+1/4)])$ and count the dyadic shells above $j$. For the lower bound the interval $\gamma\in[j,2j]$ contains $\Theta(j\log j)$ occurrences with $d_j$ bounded below by a positive constant. Since $\mu_j=2A\lambda_j-2\delta\nu_j$ and $\nu_j\le2$, $\mu_j$ has the same order. The survival formulas give $\mathbb E_p s_l=O(\log(2+k)/k)$ and hence $\mathbb E_p C_{\rm main}=O(n\log n)$. At the penultimate prefix at least one interval has length at least $k/2$ with $k=M/2$, proving the matching lower bound. Thus $C=\Theta(n\log n)$ and $V=\Theta(n^3\log n)$ by the literal second moments, since $\lambda_n^2=O(n^2\log^2 n)$. For fixed $n$ the conditional cost is at most $(M^2-1)/3+n^2$ and the numerical score is bounded, so the original full-law moments follow by dominated convergence. There is no change of occurrence weights.
+
+### An expected-copy lower bound on the actual phases
+
+For any allowed stopped scalar procedure, let $C_\theta=\mathbb E_\theta T$ and let $Q_\theta$ be its final score law. The two-phase stopped-fidelity argument used above, retaining the stop/continue flag at every finite horizon, gives for any two actual phases
+$$
+1-\mathcal F(Q_\theta,Q_\phi)\le (1-|\cos((\theta-\phi)/2)|)\sqrt{C_\theta C_\phi}.
+$$
+Indeed sum the fidelity deficit allocated to the continuing branches, bounded at step $k$ by $(1-|\cos((\theta-\phi)/2)|)\sqrt{\Pr_\theta(T>k)\Pr_\phi(T>k)}$. The common processing increases fidelity. Then use Cauchy–Schwarz on the tail sums. As $N\to\infty$, the stopped subprobability laws increase to the terminal score laws and the continuing mass tends to zero at both phases, so their flagged fidelities converge to the displayed classical fidelity.
+
+Put $S_\theta=\mathbb E_\theta[(Y-\lambda_n)^2]$. For densities $a,b$ of the two score laws relative to a common dominating measure, write their mean difference as the integral of $(y-\lambda_n)(\sqrt a-\sqrt b)(\sqrt a+\sqrt b)$. Cauchy–Schwarz and $(\sqrt a+\sqrt b)^2\le2(a+b)$ give
+$$
+|f_n(\theta)-f_n(\phi)|^2\le4(S_\theta+S_\phi)(1-\mathcal F(Q_\theta,Q_\phi)),
+$$
+where $f_n=d_n/p_o$ on the actual support.
+
+Choose the two groups of positive actual phases $n\theta\in[1/2,1]$ and $n\phi\in[2\pi-1/4,2\pi+1/4]$. The zero count and the inverse-square original weights give each group mass $\Theta(\log n/n)$, using $\gamma=1/[2\tan(\theta/2)]$. Write $m_n$ for the smaller mass. Uniformly on those fixed intervals, $F_n(x/n)/n^2\to(\sin(x/2)/(x/2))^2$. These limiting ranges are separated by a positive gap, and the bounded correction $2\delta d_n$ does not affect that separation. Thus any two occurrences from opposite groups have $|f_n(\theta)-f_n(\phi)|\ge c n^2$ for some $c>0$ and all large $n$, while $|\theta-\phi|\le7/n$. By Markov's inequality each group contains an occurrence with both $C_\theta\le4C/m_n$ and $S_\theta\le4V/m_n$, since the two bad sets have total mass at most $m_n/2$. Substituting these two occurrences into the inequalities above and using $1-\cos(x/2)\le x^2/8$ gives
+$$
+c^2 n^4\le\frac{784 CV}{m_n^2 n^2}.
+$$
+Since $m_n=\Theta(\log n/n)$, this proves the claimed lower order. It uses only actual phase pairs and the stipulated occurrencewise score means. The construction and converse account for supplied-copy counts, while the processing apparatus, phase source preparation and its physical time are separate resources. For independently supplied complete batches the mean has variance $V/L$ for $L$ batches. At fixed RMS tolerance the leading expected copy order is therefore $O(n^4\log^2 n)$ with the stated estimator.
+
+## Exact phase recovery through ordered coordinate projections {#ou-native-ordered-code-projections}
+
+`MODEL / ARGUED` Let $Jv=(v,v)/\sqrt2$ embed the phase-bearing two-dimensional code in the quaternion coordinate order $(w,x,y,z)$. The actual signed critical-line source can be represented in this code by $v_\gamma=(s,\gamma)/\sqrt{s^2+\gamma^2}$, with $s=1/2$. The fixed unitary $2^{-1/2}\begin{pmatrix}-i&1\\i&1\end{pmatrix}$ maps $v_\gamma$ to the Cayley phase state up to the scalar $(\gamma-is)/\sqrt{\gamma^2+s^2}$. The phase family has infinitely many distinct rays. The promised input can therefore be either supplied in this code or obtained by a fixed unitary encoding of the supplied phase state.
+
+A specified contraction $A$ on the physical amplitude space, including a sequence of selected projectors and fixed gates, permits exact heralded restoration of the original code state with maximum total probability
+$$
+p_{\rm rec}=\lambda_{\min}(J^\dagger A^\dagger AJ).
+$$
+For every recovery Kraus operator $K_\nu$ with its output expressed in code coordinates, purity requires $K_\nu AJ$ to send every promised line into itself. A nonscalar two-dimensional matrix has at most two eigenlines, so $K_\nu AJ=c_\nu I$ and the total success is constant $p=\sum_\nu |c_\nu|^2$. Trace-nonincreasingness gives $pI\preceq J^\dagger A^\dagger AJ$. If the latter is positive definite, the filter $\sqrt{p_{\rm rec}}(AJ)^+$, with the Moore–Penrose inverse, attains the bound. If it is singular, no nonzero exact success is possible. For a recorded instrument $(A_r)_r$ the corresponding total optimum is $\sum_r\lambda_{\min}(J^\dagger A_r^\dagger A_rJ)$, attained by its separate recovery filters. In particular a binary projective measurement after a known unitary $G$ has total recovery probability $1-(\lambda_{\max}(M)-\lambda_{\min}(M))$, where $M=J^\dagger G^\dagger PGJ$ is the first compressed effect.
+
+Use the [64 bilateral native rotors](../../quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) $G(q)=Lq\bar R$, with left signs $\alpha$ and right signs $\beta$, each in $\{\pm1\}^3$. Here let $P=\operatorname{diag}(I_2,0_2)$ and $Q=JJ^\dagger=\tfrac12\begin{pmatrix}I&I\\I&I\end{pmatrix}$. Each is an orthogonal projector. Their two-outcome measurements retain either the range or the complementary range. Over the 64 known addresses the compressed effects have the exact distribution
+$$
+\begin{array}{c|c|c}
+\text{first projector}&\text{compressed effect}&\text{number of addresses}\\ \hline
+P&I/2&32\\
+P& (I\pm X)/2,\ (I\pm Z)/2&8\ \text{each}\\
+Q& (I\pm X)/2,\ (I\pm Z)/2&16\ \text{each}
+\end{array}
+$$
+with $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $Z=\operatorname{diag}(1,-1)$. The scalar $P$ class is exactly $\beta_1\beta_2\beta_3=+1$. An integer replay is as follows. For the two code columns take $j_0=(1,0,1,0)$ and $j_1=(0,1,0,1)$. For each of the eight left and eight right triples form the columns of the integer matrix $C$ by multiplying the quaternions
+$$
+C_j=\tfrac14(1,\alpha_1,\alpha_2,\alpha_3)\,j_j\,(1,-\beta_1,-\beta_2,-\beta_3).
+$$
+They give $GJ=C/\sqrt2$. Write the first two rows as $U$ and the last two as $V$. The two compressed effects are $U^\top U/2$ and $(U+V)^\top(U+V)/4$. Substitution of the sign triples gives the displayed table. On the scalar $P$ class, $U,V$ are signed permutation matrices and $U^\top V$ is one of $X,-X,Z,-Z$, each at eight addresses.
+
+With both outcome records retained, the first $P$ measurement preserves the phase deterministically on the 32 scalar addresses and has zero exact recovery probability on the remaining ones. A further $Q$ measurement still permits deterministic restoration on the scalar class. Its four recorded branches are scaled isometries of probability $1/4$, because $P$ and its complement each meet the two $Q$ ranges by the same squared overlap $1/2$. If $Q$ is measured first, every recorded branch has rank at most one by the table, so a later $P$ readout cannot restore the pure phase at any of the 64 addresses.
+
+Even in the scalar class, if one measures $P$ first and erases its outcome before the second measurement, exact restoration from the two measured projections has probability zero. With the second $Q$ outcome retained, the two erased histories share the same output plane. In its natural coordinates their two Kraus matrices are $U/2$ and $V/2$ up to a sign. The matrices are invertible and $U^\top V$ is a nonscalar Pauli matrix. Purity of an exact recovered state on the infinitely many distinct input lines forces any successful recovery Kraus $K$ to satisfy $KU=cI$ and $KV=dI$. If one scalar is nonzero then $K$ is invertible and $V$ is proportional to $U$, contradicting the table. If both vanish then so does $K$ on this output plane. This conclusion applies to both second outcomes. The erased channel on each good address can equivalently be decoded to the dephasing map $\rho\mapsto(\rho+W\rho W^\dagger)/2$, $W=U^\top V$. It retains the observable along its Pauli axis while losing the perpendicular Bloch components.
+
+The known circle $q_a(\theta)=\cos(\theta/2)+a\sin(\theta/2)$ has heap continuation $[q_a(\theta),1,q_a(\theta)]=q_a(2\theta)$. Under the pure-copy interpretation, retaining both first- and second-harmonic states needs at least three copies, has exact first-threshold success $1/2$, and has optimal mean cost five. These follow from the [joint harmonic theorem](appendix-g-finite-trigram-channel-moments.md#ou-hopf-circle-joint-harmonics). The phase recovery calculation identifies the projected preparation conditions under which that theorem can be applied after a native gate and the costs of its rejected source preparations.
+
+### Optimal recovery along a minimal arc of code planes {#ou-native-code-plane-arc-optimality}
+
+Let $E_0,F$ be equally dimensional subspaces, with largest principal angle $\Theta\in[0,\pi/2]$. Require exact recovery on all of a two-dimensional code's promised rays as above, or on all rays in the higher-dimensional version. Among sequences of $m\ge1$ selected orthogonal projections with last range $F$, with no intervening unitary transport, the greatest uniform probability of exact recovery of the original pure code is
+$$
+p_m=\cos^{2m}(\Theta/m).
+$$
+For the upper bound choose a unit principal vector in $E_0$ at angle $\Theta$ from $F$. Normalize its successive projection images, or assign success zero if an image vanishes. If the angles between successive normalized vectors are $\alpha_j=\arccos\|P_jx_{j-1}\|$, their sum is at least $\Theta$ by the projective angular triangle inequality. The squared norm of the projected vector is $\prod_j\cos^2\alpha_j$, at most $\cos^{2m}(\Theta/m)$ by concavity of $\log\cos$ and its monotonicity. This bounds the worst squared norm and thus the uniform exact recovery probability. To attain it, choose principal vectors of the two subspaces with angles $\theta_i$, and interpolate on their mutually orthogonal principal planes at fractions $j/m$ along the short arcs. Each successive projection multiplies the $i$th transported coordinate by $\cos(\theta_i/m)$. The final Gram eigenvalues are $\cos^{2m}(\theta_i/m)$ and their minimum attains the bound. Zero angles use a fixed common vector, and the case $m=1,\Theta=\pi/2$ has zero success.
+
+Here all 64 $GE_0$ with $E_0=\operatorname{ran}J$ have largest angle $\pi/2$ from $E_0$, by the rank-one $Q$ table. With last range $E_0$, two selected projections therefore have optimum $1/4$. The specified $P,Q$ achieves this for the 32 scalar addresses. The other 32 require a different intermediate plane for equality, which the principal-plane construction supplies if the projector can be freely chosen. This is a sharp projection-transport extension of the orthogonal-endpoint circular midpoint calculation. More generally each switch between a $P$-type outcome and a $Q$-type outcome multiplies the prefix Gram by $1/2$; adjacent identical outcomes leave it unchanged and opposite outcomes of the same type annihilate it. The first measurement thus determines the rank of any nonzero such path.
