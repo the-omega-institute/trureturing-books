@@ -60,6 +60,17 @@ g \;=\; \frac{-da^2 + g_{S^3}}{\sin^2 a} \;=\; -ds^2 + \cosh^2 s\; g_{S^3} \qqua
 $$
 
 scale factor $\cosh s$, sectional curvature $1$ and Ricci tensor $3g$, i.e. $\Lambda = 3$ in units of the radius of $S^3$; inclusion of caps is exactly the causal order: $C_\xi \subseteq C_\eta$ if and only if $\eta$ lies in the causal future of $\xi$, i.e. $t_\xi \le t_\eta$ and $\lvert v_\eta - v_\xi\rvert^2 \le (t_\eta - t_\xi)^2$ (the same declaration, `LEAN ✓`; the metric, the scale factor, the curvature and the Ricci tensor are not part of it). The description of balls in a sphere by de Sitter space, with nesting as causal order, is classical (Möbius geometry, see U. Hertrich-Jeromin, *Introduction to Möbius Differential Geometry*, Cambridge, 2003; in the kinematic-space literature, B. Czech, L. Lamprou, S. McCandlish & J. Sully, *JHEP* **10**, 175, 2015; J. de Boer, F. M. Haehl, M. P. Heller & R. C. Myers, *JHEP* **08**, 162, 2016). That physical events are these dichotomies is a `MODEL` hypothesis; the magnitude of $\Lambda$ requires converting the radius of $S^3$ into a physical length, which the structure does not supply; the dynamics of the metric and its coupling to matter remain `OPEN`.
+
+**Which metrics does inclusion fix (`ARGUED`)?** Write $g_0$ for the displayed metric and fix the labelled manifold $M=S^3\times(0,\pi)$, signature $(-+++)$ and future direction of increasing $a$. On the whole $M$, the relation $J_h^+$ defined by future causal curves equals cap inclusion if and only if $h=\Omega^2g_0$ for an arbitrary smooth positive function $\Omega$, without symmetry, boundedness or endpoint-extension conditions. On every nonempty connected open $U\subset M$, including domains with holes, the metrics with the same pointwise future cones as $g_0|_U$ and zero Ricci tensor are exactly
+
+$$
+h=\frac{-da^2+g_{S^3}}{D^2},\qquad
+D=c\sin a+d\cos a+b\cdot n>0,\qquad
+|b|^2=c^2+d^2,\quad(c,d,b)\ne0.
+$$
+
+Here $c,d\in\mathbb R$ and $b\in\mathbb R^4$. The positive-denominator coefficients are unique on $U$, with $\Omega=\sin a/D$ and no quotient by homothety or relabelling. Every compatible metric has actual Weyl tensor zero, and every Ricci-flat one has actual Riemann tensor zero; $g_0$ itself is a nonflat example with zero Weyl tensor. The set $\{D>0\}$ has one maximal positive component for $c\ge0$ and two for $c<0$, and never covers all of $M$. The local condition concerns pointwise cones; it cannot be replaced by ambient cap inclusion restricted to a noncausally convex $U$. The [complete argument in E.6.1–E.6.8](appendix-e-s06-spacetime-gauge-and-thermodynamics.md#sec-appe-cap-setting) gives every native reconstruction hypothesis, the passage from order to curves and cones, the actual curvature calculation, parameter recovery, and all positive-domain, zero, vertex, endpoint and empty-domain cases. This written metric argument does not enlarge the kernel-verified scope of `cap_causal_order`. Physical events, acquisition, units, tidal identification, matter and dynamics, and native/RH scale selection remain `MODEL/OPEN`, with **4/4 model witnesses and 0/4 first-principles bridges**.
+
 :::
 
 ## 39.2.2 Tiers 3 and 4: Parallel Ternion Bundles for Four-Force Unification (AF-GUT) and Arithmetic Critical-Line Spectra {#sec-ch39-25-2}
