@@ -624,19 +624,25 @@ $$
 Thus $k^2(1+\lambda)E_k(\lambda)$ tends to $11/6$ at $\lambda=0$ and $3$ at $\lambda=k$.
 
 **The full-scale signed correction for tails of fixed length.** Use the same $I,L$. Removing $e^{\alpha/k}$ leaves three rates and the triangle integral in coordinate area
+
 $$
 F=\int_{x,y\ge0,\,x+y\le1}e^{\beta x+\gamma y-\lambda(1-x-y)}\,dx\,dy.
 $$
+
 Fix the three face exponents, a list length $\ell$, and a margin $\delta>0$. Let $T$ be any length-$\ell$ list of tail rates with $0\le t\le1-\delta$. The four moving rates retain the original $k$. Write $P_j^T(s)$ for the order-$j$ positive remainder after prepending $T$ to these four rates, and set
+
 $$
 M_T=\prod_{t\in T}(1-t)^{-1},\qquad
 \mu_T=\sum_{t\in T}\frac{t}{1-t},\qquad H=\alpha I+F,\qquad q=\frac{s}{1+s}.
 $$
+
 One constant $C\ge0$ depends only on the three face exponents, $\ell$, and $\delta$. For every such $T$, integers $k\ge1$ and $0\le i\le k$, and real $0\le\lambda\le k$ and $s\ge0$,
+
 $$
 (1+\lambda)\left|\frac{(1+s)P^T_{k-i}(s)}{k^3}
 -M_T\left[I+\frac{L-(q+i+\mu_T)H}{k}\right]\right|\le \frac{C(1+i)^2}{k^2}.
 $$
+
 The empty tail with $i=0$ gives the [uniform signed spectral correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction) for the four moving rates. The shift contributes $-iH/k$. For each added tail rate $t$, the recurrence multiplies the comparison by the geometric mass $(1-t)^{-1}$ and includes the mean $t/(1-t)$ in the first-order correction. The bound $M_T\le\delta^{-\ell}$ lets the induction on length control the error constant before choosing the list. At $i=k$, the remainder is the order-zero reciprocal product. The bound applies to the gap remainder before the depth integral and allows zero and repeated tail rates. A nonempty tail requires $\delta\le1$. An empty tail allows any $\delta>0$. [Full-scale correction with fixed-length tails](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapFixedTailCorrection.fourthGap_uniform_fixed_tail_signed_correction)
 
 The zero-spectrum lattice sum has a signed correction throughout $0\le r<1$. Fix the face exponents $\alpha,\beta,\gamma$. Write $L(a,b)=\int_0^1 e^{ta+(1-t)b}\,dt$ and set

@@ -622,19 +622,25 @@ $$
 因此 $k^2(1+\lambda)E_k(\lambda)$ 在这两个端点分别趋于 $11/6$ 和 $3$。
 
 **固定长度尾率族的全尺度有符号修正。** 沿用上段的 $I,L$。去掉 $e^{\alpha/k}$ 后，余下三率给出坐标三角形面积积分
+
 $$
 F=\int_{x,y\ge0,\,x+y\le1}e^{\beta x+\gamma y-\lambda(1-x-y)}\,dx\,dy.
 $$
+
 固定三个面指数、列表长度 $\ell$ 和距离下界 $\delta>0$。令 $T$ 为任意长度为 $\ell$ 的尾率列表，其中 $0\le t\le 1-\delta$。四个移动率仍按原来的 $k$ 计算。记 $P_j^T(s)$ 为把 $T$ 放在这四率之前所得的 $j$ 阶正余项，并设
+
 $$
 M_T=\prod_{t\in T}(1-t)^{-1},\qquad
 \mu_T=\sum_{t\in T}\frac{t}{1-t},\qquad H=\alpha I+F,\qquad q=\frac{s}{1+s}.
 $$
+
 存在一个只依赖三个面指数、$\ell$ 与 $\delta$ 的常数 $C\ge0$，使每个这样的 $T$、整数 $k\ge1$、$0\le i\le k$、实数 $0\le\lambda\le k$ 和 $s\ge0$ 都满足
+
 $$
 (1+\lambda)\left|\frac{(1+s)P^T_{k-i}(s)}{k^3}
 -M_T\left[I+\frac{L-(q+i+\mu_T)H}{k}\right]\right|\le \frac{C(1+i)^2}{k^2}.
 $$
+
 空尾且 $i=0$ 给出四率的[全尺度有符号谱修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction)。移位引入 $-iH/k$。递推每加入一个尾率 $t$，比较值就乘上几何质量 $(1-t)^{-1}$，并在一阶修正中计入均值 $t/(1-t)$。由 $M_T\le\delta^{-\ell}$，长度归纳可在选取列表前统一控制误差常数。余项为零阶时使用倒数乘积，因此也覆盖 $i=k$。此界适用于深度积分前的间距余项，允许零尾率和重复尾率。非空尾要求 $\delta\le1$，空尾允许任意 $\delta>0$。[带固定长度尾率的全尺度修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapFixedTailCorrection.fourthGap_uniform_fixed_tail_signed_correction)
 
 零谱参数处的格点和在 $0\le r<1$ 上具有带符号的修正。固定面指数 $\alpha,\beta,\gamma$，记 $L(a,b)=\int_0^1 e^{ta+(1-t)b}\,dt$，并令
