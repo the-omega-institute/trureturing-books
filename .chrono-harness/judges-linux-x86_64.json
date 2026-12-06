@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "status": "active",
-  "migration_validator": "registration",
+  "migration_validator": "workflow",
   "judges": [
     {
       "id": "registration",
       "executable": ".chrono-harness/bin/chrono-judge-registration",
-      "sha256": "82dd524b1458380344f3ad5300c2808439135413d4dfd5b6166125618452536f",
+      "sha256": "955965f6d9219c6a87a35258523de053e3e7a0f60f9ddbcf270978ef4d728e6f",
       "argv": [
         "--protocol",
         "chrono-judge/v1"
@@ -16,7 +16,7 @@
       "modes": [
         "evaluate"
       ],
-      "version": "0.1.35"
+      "version": "0.1.38"
     },
     {
       "id": "filemap",
