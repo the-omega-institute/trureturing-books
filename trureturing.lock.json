@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0e9021eca8bed137670a5f84742ef3ba323a5d97",
-  "pinned_at": "2026-12-06T09:25:36Z",
+  "commit": "0da862f062a83cd7423caea6c1e6420b45310b97",
+  "pinned_at": "2026-12-06T10:14:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1624,27 +1624,17 @@
       "module": "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation",
       "name": "D5.S3.Analytic.SeriesInequalities.OccilBernsteinDegreeElevation.degree_elevation",
       "kind": "theorem",
-      "statement_id": "sha256:b25c1dfc7769b440ceace9953e5c0f9ea3f47b4acfe6ee1ee88cd4483c6e7258",
+      "statement_id": "sha256:796ff70d809d106c8249ff0b873ee92d0efe13d46c02fd3f1b9383f1d6f7a3f8",
       "line": 50,
-      "signature": "theorem degree_elevation (n d : ℕ) (f : ℝ → ℝ) : B n f = realization (n + d) (fun k => elevate n d (fun i => f ((i : ℝ) / n)) k)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem degree_elevation (n d : ℕ) (f : ℝ → ℝ) : B n f = realization (n + d) (fun k => elevate n d (fun i => f ((i : ℝ) / n)) k)"
     },
     "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation.factorial_moments": {
       "module": "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation",
       "name": "D5.S3.Analytic.SeriesInequalities.OccilBernsteinDegreeElevation.factorial_moments",
       "kind": "theorem",
-      "statement_id": "sha256:b25c1dfc7769b440ceace9953e5c0f9ea3f47b4acfe6ee1ee88cd4483c6e7258",
-      "line": 159,
-      "signature": "theorem factorial_moments (n d k : ℕ) (hk : k ≤ n + d) (hdegree : 2 ≤ n + d) : elevate n d (fun _ => 1) k = 1 ∧ elevate n d (fun i => i) k = (n : ℝ) * k / ((n : ℝ) + d) ∧ elevate n d (fun i => (i : ℝ) * ((i : ℝ) - 1)) k = (n : ℝ) * ((n : ℝ) - 1) * k * ((k : ℝ) - 1) / (((n : ℝ) + d) * ((n : ℝ) + d - 1))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:796ff70d809d106c8249ff0b873ee92d0efe13d46c02fd3f1b9383f1d6f7a3f8",
+      "line": 160,
+      "signature": "theorem factorial_moments (n d k : ℕ) (hk : k ≤ n + d) (hdegree : 2 ≤ n + d) : elevate n d (fun _ => 1) k = 1 ∧ elevate n d (fun i => i) k = (n : ℝ) * k / ((n : ℝ) + d) ∧ elevate n d (fun i => (i : ℝ) * ((i : ℝ) - 1)) k = (n : ℝ) * ((n : ℝ) - 1) * k * ((k : ℝ) - 1) / (((n : ℝ) + d) * ((n : ℝ) + d - 1))"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments.actual_multiplicity_moment": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments",
@@ -2123,7 +2113,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction",
       "kind": "theorem",
-      "statement_id": "sha256:3316c34b7fc0b13bf86b7e6ebf375e551e917f73ed7312a8e129f5f8223e6eb3",
+      "statement_id": "sha256:fd7d753aebce62af1519aa033e661cecaf5bd1317557629655d6c84dafc42de4",
       "line": 355,
       "signature": "theorem fourthGap_bounded_lattice_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam : ℝ), 0 < k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → let r",
       "axioms": [
@@ -2519,7 +2509,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction",
       "kind": "theorem",
-      "statement_id": "sha256:d2d15c167f821d1a0ef40fe9852c4e0ea7c557b1c76916b7c73d49dcba874a75",
+      "statement_id": "sha256:d2ff81c9c64ff22a5a26a906223bea95d10a7e6e5898a88154aa70e1661f7d88",
       "line": 648,
       "signature": "theorem fourthGap_spectral_first_correction (a b c : ℝ) : let A",
       "axioms": [
@@ -2853,7 +2843,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGap.fourthGap_uniform_lattice_error",
       "kind": "theorem",
-      "statement_id": "sha256:dcd59ef9a1d1ad3f6e21d08eb198d95e921652a6a6cd615b33fa11639a18c0c7",
+      "statement_id": "sha256:60f436b3098cc9c51efb0d09db335fbaff28140cbcb45a2a72345a9511312f0b",
       "line": 683,
       "signature": "theorem fourthGap_uniform_lattice_error (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → let lam",
       "axioms": [
@@ -32795,6 +32785,19 @@
       "statement_id": "sha256:42ba56d5b8575da07680acbbca28a7a21034919bf603297ad4d56f5b01bf88b5",
       "line": 216,
       "signature": "theorem qutrit_reversible_partial_pinching (η : ℝ) (hlo : 0 ≤ η) (hhi : η ≤ 1) : star (pinchPhase η) * pinchPhase η = 1 ∧ (controlled (pinchPhase η))ᴴ * controlled (pinchPhase η) = 1 ∧ (∀ ρ : System, partialTraceLeft (encoded (pinchPhase η) ρ) = dephase η ρ) ∧ ∀ ρ : System, partialTraceLeft ((controlled (pinchPhase η))ᴴ * encoded (pinchPhase η) ρ * controlled (pinchPhase η)) = ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/PairedRecordDimension.visibility_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PairedRecordDimension",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PairedRecordDimension.visibility_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2ece0ce398ab6fcf56d8b322e4beccf82700571b074f708651c679ea8eba26a2",
+      "line": 265,
+      "signature": "theorem visibility_iff (d : ℕ) (s t : ℝ) : Realizable d s t ↔ Allowed d s t",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
