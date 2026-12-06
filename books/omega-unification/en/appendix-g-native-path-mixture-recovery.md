@@ -548,3 +548,25 @@ $$
 When the categorical distributions are exact, the bound becomes $(50/37)\eta$. At $w\le 10^{-5}$ the two full-law coefficients improve to $30$ and $15/8$, respectively.
 
 [Two critical-line cosine readouts replay](https://github.com/the-omega-institute/trureturing-experiments/blob/763bbe3f5d543995ff9a4e339b774a8ab2eab4f8/experiments/ch39-omega-research/replay/acute-heap-orbit-two-zero-readouts.py)
+
+## Spectral recovery of the complete acute orbit law
+
+In the registered native model, let $d=(p\cdot U,U\cdot V,V\cdot r,p\cdot V,U\cdot r)$ be the ordered integer overlap vector. At fixed endpoints this is all the variable Gram information of the ordered four-point path. The exact enumeration checks that each occurring vector $d$ has a unique oriented volume. Hence these five signed inner products classify the full round $SO(4)$ orbit on the finite path support, and the $O(4)$ and $SO(4)$ classes coincide on this support. Every choice of four of these coordinates fails to distinguish some pair of classes at some registered terminal. The largest support has 537 classes.
+
+For $k\in\mathbb Z^5$ use the joint phase $\exp(2\pi \mathrm i k\cdot d/621)$. This is the product of the five phases at angular frequencies $2\pi\cdot310 k_j/621$ on the normalized contacts $d_j/310$. Each five-factor joint reading must use the same underlying path. To generate a common frame, take $0\le j<448$ and $0\le h<5$. Let $k_h$ be the first four bytes of the SHA-256 digest of the string acute-so4-orbit:0:$j$:$h$, interpreted as an unsigned big-endian integer, reduced modulo 621 and reduced further by 310.
+
+The 448-row complex phase operator has gain greater than $11/50$ after dividing the Euclidean norm of its rows by $\sqrt{448}$. The replay rounds the two quadratures to denominator $2^{23}$ and uses Arb to check the individual error bound $2^{-23}$. In the real matrix stacking both quadratures, the exact normalized Gram residual of the proposed triangular factor at scale $2^{40}$ has row sums in absolute value below $2^{-18}$. The imposed diagonal shift is at least $(11/50)^2+2^{-16}$. Subtracting the rounding perturbation $\sqrt{2\cdot537}\,2^{-23}$ yields the ideal gain.
+
+Under the frozen RH input and the explicit zero count, move each nonzero target coordinate to a signed scaled ordinate within $G=50w$. At $w\le1/50000$, every nonzero target divided by $w$ lies above the first positive ordinate in magnitude. A zero target is the constant factor. Since $|d_j/310|\le1$, every joint complex entry changes by at most $5G$. Thus the normalized operator changes by at most $5\sqrt{537}\,G$, and its actual gain is greater than $1/10$.
+
+Let $\delta_O$ be the RMS complex discrepancy of these orbit readings, $\delta_U,\delta_V$ those of the two state frames, and $\eta$ the Euclidean discrepancy of the two unsigned real cosine readings. The stacked categorical error is at most
+$$
+\epsilon=\sqrt{100\delta_O^2+164^2(\delta_U^2+\delta_V^2)}.
+$$
+Together the three spectral blocks give the full path-law inequality
+$$
+\|p-p'\|_2\le\min\!\left(59\sqrt{\epsilon^2+\eta^2},\ 2\sqrt{256\epsilon^2+\eta^2}\right).
+$$
+The largest angular target is below $3767$, from the state frame. The orbit coordinates have maximum target below $973$, and the two cosine targets are below $72$. A common ordinate cutoff of $3767/w+50$ suffices, which equals $188{,}350{,}050$ at $w=1/50000$.
+
+[Exact joint spectral orbit-law replay](https://github.com/the-omega-institute/trureturing-experiments/blob/ee89200f5aef289c374036bb497e0b90042865a9/experiments/ch39-omega-research/replay/acute-heap-orbit-spectral-law.py)
