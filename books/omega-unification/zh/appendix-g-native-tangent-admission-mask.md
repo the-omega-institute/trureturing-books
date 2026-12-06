@@ -286,3 +286,29 @@ $$
  (n+1)b_{n+1}=c(n+1/2)b_n+dn b_{n-1}.
 $$
 同时 $a_0=1$、$a_{n+1}=a_n(1-1/(2n+2))$。由 $|b_n(c)|\le a_n\le1$，前 $N$ 项之后的正尾和至多为 $c^{N+1}/[(1-c)(1-c^2)]$。用十四对计算所用的 $\sqrt6$ 有理区间和向外取整网格可复算上述区间。各对在尾和上界小于 $10^{-10}$ 时停止，二十八对均在 $4096$ 项之前达到此精度。将各对区间相加即得所示包围。
+
+### 相位成本的算术预解式 {#ou-native-joint-phase-price-resolvent}
+
+仍取单位价格，且每个出现项的条件切向服从各向同性分布。记 $\Delta_n$ 为联合任务与单独切向任务的最优截断期望成本之差，截断值为 $n$。记 $G=\sum_{i<j}C(|\langle V_i,V_j\rangle|)$。宽度 $1/2$ 的带符号出现项律下，相位的平均成本为
+$$
+ M=\frac{\mathcal L(1/\sqrt2)+\mathcal L(1+1/\sqrt2)}{\sqrt2\,\mathcal L(1)},
+ \qquad \mathcal L(s)=\frac{\xi'(s)}{\xi(s)} .
+$$
+有限预算下的差由它给出。
+$$
+ \Delta_n=M-\frac{m\sqrt{\pi}\,M}{2\sqrt n}+\frac{GM}{n}+o(n^{-1}).
+$$
+
+按总预算定理，$\Delta_n=\mathbb E[\min(J+K,n)-\min(K,n)]$。取平均前，方括号内的量等于 $\sum_{j=0}^{J-1}\mathbf 1_{\{K+j<n\}}$。给定出现项，它相对于 $\mathbb E J=1/(1-r)$ 的亏差为 $\sum_{j\ge0}r^j\overline F_{n-1-j}$，其中 $\overline F_k=\mathbb E_T F_k(T)$，对 $k<0$ 取 $\overline F_k=1$。由于 $r\le1/2$，几何权的第一矩在出现项上有一致上界。代入两项展开式，并在 $j=n/2$ 处分开求和，得到所示公式，其中 $M=\mathbb E[1/(1-r)]$。成本单位是一份请求的接受对或一份切向副本。
+
+为求 $M$，使用完整带符号出现项律 $p_o=A/(\gamma_o^2+1/4)$，其中 $A=1/(2\mathcal L(1))$。由冻结的临界线输入，对实数 $a>0$，按解析重数计有 $\mathcal L(1/2+a)=\sum_o a/(\gamma_o^2+a^2)$。成对的两个实求值点均无零点。该式由 Hadamard 乘积在 $1/2+a$ 与 $1/2-a$ 的对数导数之差及函数方程得到。取 $a=1/2$ 即得上述归一化。[带符号出现项律](appendix-g-conditional-li-history.md#conditional-li-score) · [成对归一化预解式](lean:D5/S3/Zeros/Resolvent/XiNormalizedResolvent.xi_reading_normalized_resolvent_hasSum)
+
+设 $\alpha=(\sqrt2-1)/2$、$\beta=(\sqrt2+1)/2$。因为 $u_o=\gamma_o/(\gamma_o^2+1/4)$，$M=\sum_o 2p_o/(1+u_o^2)$ 的求和项为
+$$
+ \frac{2A(\gamma_o^2+1/4)}
+      {(\gamma_o^2+\alpha^2)(\gamma_o^2+\beta^2)}
+ =
+ \sqrt2 A\left(\frac{\alpha}{\gamma_o^2+\alpha^2}
+               +\frac{\beta}{\gamma_o^2+\beta^2}\right).
+$$
+这些级数绝对收敛。代入两个预解式的值即得 $M$。
