@@ -104,13 +104,13 @@ $$
 $$
 On $0<x<1$, the affine factors $x$, $1-x$, and $1-tx$ are all positive. Their negative logarithms are convex. Each reciprocal product is the exponential of a nonnegative weighted sum of these negative logarithms. The exponential is increasing and convex, and the coefficients are nonnegative, so every displayed term is convex. The second derivative of $1/x^2$ is $6/x^4>0$, giving strict convexity of the sum even at $t=1$, where the last term vanishes. A minimum is attained, and every minimizer has $y=1$, so there is exactly one minimizing ordered pair. [Strict convexity and the unique optimal design](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
 
-**How the optimal ratio varies with scale.** Let $x_t$ be the inner ratio of the unique optimal design at scale $t$. For $0<s<t\le1$, one has $x_s<x_t$. With $F(t,x)=(1+\sqrt{1-tx})/[x^2(1-x)]-t/(4x)$ the normalized cost at $y=1$, rationalization gives
+**Determining the optimal inner ratio.** For the three original readings with a common absolute error bound, let $x_t$ denote the unique optimal inner ratio at scale $0<t\le1$. It satisfies $2/3<x_t<5/7$. At any test ratio $r\in[2/3,5/7]$, set $u=1-r$ and $A=u^2-10u+4$, and define
+
 $$
-F(t,x)-F(s,x)
-=-(t-s)\left(\frac{1}{x(1-x)\bigl(\sqrt{1-sx}+\sqrt{1-tx}\bigr)}+\frac{1}{4x}\right).
+S(r)=\frac{4u}{A+\sqrt{A^2-8u^3}},\qquad T(r)=\frac{1-S(r)^2}{r}.
 $$
 
-On $2/3<x<1$, the sum $R=\sqrt{1-sx}+\sqrt{1-tx}$ satisfies $0<R\le2$ and $R'\le0$. The derivative of the expression in parentheses is positive because $4(2x-1)>(1-x)^2R$. The cost difference therefore strictly decreases on the interval containing both minimizers. The minimizing inequalities rule out $x_s>x_t$. Equal ratios would make both cost derivatives vanish there, although their difference has negative derivative. This orders the optimal designs for the same common absolute error bound on the three original readings, including at $t=1$. An exact formula for $x_t$ remains open. [Strict ordering by scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
+Then $r<x_t$ exactly when $T(r)<t$, and $r=x_t$ exactly when $T(r)=t$. With $s=\sqrt{1-tr}$, the derivative of the normalized cost has the sign of $As-2u-u^2s^2$. Its root in $[0,1]$ is $S(r)$, and strict convexity translates the derivative sign and its zero into comparisons with the optimum. This gives a comparison rule for bisection at any desired precision. If $0<v<t\le1$, then $T(x_v)=v<t$, so $x_v<x_t$. [Exact threshold for the optimum](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold.original_cost_threshold) · [Strict scale order](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
 
 The same three readings can have different accuracies. Let $\alpha,\beta,\gamma$ bound the absolute errors of the original readings at depths $0,tx,ty$, respectively. Allow the error vector to range over the Cartesian product of these three intervals and measure the absolute error in each weight after linear inversion. The following expression gives the largest such error multiplied by the normalization factor $\pi t^3$.
 
