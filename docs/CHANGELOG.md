@@ -2,6 +2,15 @@
 
 本文件记录 trureturing-books-template 的版本变化，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。下游升级时请阅读跨越的所有版本，处理标为“需要手动操作”的条目。
 
+## [Unreleased]
+
+## [1.38.5] - 2026-12-06
+
+- 普通 macOS 书库操作按项目要求接受 Python 3.11 及更高版本。模板检查显示实际解释器和版本，出版测试按现有入口选择并运行具体套件。原生证明的精确重放继续核对登记的运行时摘要。
+- macOS 原生检查从所选 Python 定位 Homebrew 安装前缀，核对同一发行物的程序、标准库与依赖摘要。使用不同前缀的已登记工具时，证明和书库检查均从本机解析实际路径。
+- 原生证明通过选定的 Xcode 查找 macOS SDK、clang 和 ld。移动同一份 Xcode 后可继续核对 41 个 SDK 成员及两个编译工具的内容，并能检出 SDK 文件或链接变化。
+- 独立文件检查为选中的 Python 单元测试和浏览器测试安装 mdBook，使 HTML 构建缓存用例能在分片中运行。
+
 ## [1.38.4] - 2026-12-06
 
 - 原生文件检查收集各单元的执行报告时，分别核对平台直接登记的测试和 Registration 从书库 FILEMAP 分配的测试。书库可在 FILEMAP 登记自有测试，并按本次改动选择执行。
