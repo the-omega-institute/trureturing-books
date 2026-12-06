@@ -655,3 +655,24 @@ $$
    =\frac{2^{k-1}}{k}\sum_{j=1}^k(-1)^{j-1}v_jq_0(y_j).
 $$
 To check the second equality, the node polynomial is $2^{1-k}T_k$, for $T_k$ the Chebyshev polynomial of the first kind. Its derivative at $y_j$ is $2^{1-k}k(-1)^{j-1}/v_j$. Cauchy–Schwarz gives $k^{-1}\sum_j(v_jq_0(y_j))^2\ge 2^{2-2k}$, with equality for $2^{1-k}U_{k-1}$. The square of the conversion factor $2^{2-k}$ then gives the normalized mean-square lower bound $2^{6-4k}$. Restoring $2P_*$ and the spectral scale proves the claim. The same upper-bound argument also covers designs whose sampling law depends on $X$.
+
+### Signed spectrum with an unknown common phase frame {#ou-native-signed-observer-frame}
+
+Suppose an unknown fixed qubit unitary acts on all decoded phase states before measurement. The total success curve and two orthogonal Pauli readings still recover the split of every squared spectral mass up to a common reflection of the signs, provided the limiting decoded Bloch axis has a nonzero component normal to the two measured axes. The condition is sharp for recovery across the entire class of admissible signed laws and unknown frames.
+
+Let $n,m$ be the images in the observer's Bloch coordinates of the decoded computational axis and the decoded Pauli $X$ axis. They are unit and orthogonal. On the two axes, measured in separate trials at the same width, the conditional success reading is the projection onto their plane $E$ of
+$$
+ \frac{1-v(z)}{1+v(z)}n+\frac{2t(z)}{1+v(z)}m,
+ \qquad z=b^2,
+$$
+where $v=R_1$ and $t$ is the odd signed-resolvent ratio for the law. This follows from the success matrix with diagonal entries $1,v$ and off-diagonal entry $t$, divided by its trace $1+v$. The sum of the success outcomes gives the common total probability. By the even inverse, this determines $v$, the total squared spectrum up to scale, and the tangent factor $P_*$.
+
+Both $v(z)$ and $t(z)$ tend to zero as $z\to\infty$. In fact, under the width law the mass in every bounded set of $x$ tends to zero because $zS_\mu(z)\to\infty$, whereas $z/(x+z)\le1$. The coefficients $u_x^2$ and $u_x$ are bounded and tend to zero at large $x$. The odd weights are bounded in magnitude by the total weights, which gives the same bound for $t$. Thus exact data on any open interval determine $n_E$, the projection of $n$ onto $E$, by analytic continuation along positive widths and this limit.
+
+Subtract the known $n_E$ component and multiply the residual by $(1+v)/2$. Its curve is $t(z)m_E$. If $n$ has nonzero normal component, $m_E$ cannot vanish by orthogonality. A vanishing residual then says the split is symmetric. Otherwise choose a unit vector $e$ in the direction line of the residual. Put $m_E=\lambda e$, allowing a sign for $\lambda$. Orthogonality and unit norm give
+$$
+ |\lambda|=\left(1+\frac{(n_E\cdot e)^2}{1-\|n_E\|^2}\right)^{-1/2}.
+$$
+Indeed the normal components obey $n_\perp m_\perp=-\lambda(n_E\cdot e)$, with $n_\perp^2=1-\|n_E\|^2$. Recover $t$ up to the corresponding global sign, then apply the residue formula for the signed weights. Changing $m$ to $-m$ and reflecting all signs preserves the data. The frame change is a rotation by $\pi$ about $n$ and can be implemented by a fixed qubit unitary.
+
+When $n$ lies in $E$, choose $m$ normal to $E$. All odd ratios then give the same two readings as the symmetric split with that even law. With just one measured axis, the projection of $m$ on it can likewise be zero for any limiting reading of $n$, by choosing a unit $m$ perpendicular to both $n$ and the measured axis. Hence a single fixed Pauli reading cannot resolve the signed law over the full frame class.
