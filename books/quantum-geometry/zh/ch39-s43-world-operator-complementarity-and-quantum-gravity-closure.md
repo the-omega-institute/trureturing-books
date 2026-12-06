@@ -212,6 +212,8 @@
 
    若观测者只得到一个由翻转标签生成的经典记录，且记录至多取 $m$ 个值，$1\le m\le8$，则这个有限信道对系统与参考系的最优纠缠保真度为 $1-(8-m)\eta/8$。沃尔什翻转在迹内积下彼此正交，所以对每个记录，任何量子恢复的保真度贡献都受该记录与最可能翻转的联合概率所限。施行这个最可能的翻转便达到上界。完全捏合时，保真度为 $m/8$，因此精确恢复需要八个可区分的记录值。 [记录预算与有理数复算](https://github.com/the-omega-institute/trureturing-experiments/tree/5b6cb9b2532a4bbd145a15a817c115fb143801d0/experiments/quantum-geometry/world-operator-phase-record)。
 
+   若允许保留量子寄存器并联合解码，八维部分捏合可以用三能级系统可逆地实现。寄存器初始为 $I_3/3$，计算基底的八个状态分别控制八个 Hesse 射线上的相位旋转。只读系统时得到同一个捏合信道，保有联合输出时施加逆算符即可恢复原态及其与参考系的关联。参见[可逆三能级捏合的冻结定理](lean:D5/S3/Quantum/Measurement/Dephasing/HesseQutritReversiblePinching.qutrit_reversible_partial_pinching)。对任何实现该边缘信道且存在量子左逆的扩展，若寄存器维数为 $m$，纯输入的联合输出秩至多为 $m$，约化后的秩至多为 $m^2$。均匀相干输入在 $0<\eta\le1$ 时约化秩为 $8$，所以 $m\ge3$。$\eta=0$ 时，保留一维寄存器即可。辐射是否提供这种联合解码所需的关联，仍由视界动力学决定。 [三维寄存器的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/543617da092d47d141b0e0d4e9779baf545350dd/experiments/quantum-geometry/world-operator-qutrit-record)。
+
 下表汇总五大量子引力百年死结的传统连续统症结与 `RFOG` 世界算符候选机制：
 
 | 百年量子引力死结 | 传统连续统二元框架症结 | `RFOG` 世界算符与 $\mathbb{F}_{64}$ 消解机制 | 关键有理判据与冻结锚点 |
