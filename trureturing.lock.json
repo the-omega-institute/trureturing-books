@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "b49cd7ebf7d35353e4a1736b32a1d4e9c9721db7",
-  "pinned_at": "2026-12-05T23:49:28Z",
+  "pinned_at": "2026-12-06T00:31:37Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -26940,6 +26940,19 @@
       "statement_id": "sha256:01a0e7e8ac0de71132a6312437fa94eb65a1a80f8863ddcaa594cad61bb80991",
       "line": 244,
       "signature": "theorem actual_matrix_spectral_ceiling_strong_klein {n : Type*} [Fintype n] [DecidableEq n] (A B : Matrix n n ℂ) (hA : A.PosSemidef) (hB : B.PosSemidef) (M : ℝ) (hM : 0 < M) (ceilingA : A ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (ceilingB : B ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (support : ∀ v, B *ᵥ v = 0 → A *ᵥ v = 0) : ((A - B)ᴴ * (A - B)).trace.re / (2 * M) ≤ (A * (cfc Real.log A - cfc Real.log B)).trace.re - A.trace.re + B.trace.re"
+    },
+    "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation.result": {
+      "module": "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation",
+      "name": "D5.S3.Quantum.Divergence.TraceEntropy.PurityModularResponseRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:0a8d436802b981223aaf302a440328ca908cc3749cde32432d3946cb2b185491",
+      "line": 90,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Dynamics/CalibratedUnitaryGroup.calibrated_group": {
       "module": "D5/S3/Quantum/Dynamics/CalibratedUnitaryGroup",
