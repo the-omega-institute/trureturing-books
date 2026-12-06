@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cf9d195ed48e1e8ade87ac1bed33451ede4737a8",
-  "pinned_at": "2026-12-06T07:30:43Z",
+  "commit": "d1ee9d99cc16588978cd50c1f9f46d8150f25558",
+  "pinned_at": "2026-12-06T08:53:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -728,7 +728,12 @@
       "kind": "theorem",
       "statement_id": "sha256:072706fdc38d68c71dd04ac461b5f728248c44a55179226a3925e895ae875a22",
       "line": 39,
-      "signature": "theorem minkowski_model_set_spec (window : Set ℝ) (y : ℝ) (label : JointCoordinates) : Function.Injective minkowskiEmbedding ∧ (goldenLattice : Set (ℝ × ℝ)) = Set.range minkowskiEmbedding ∧ (y ∈ modelSet window ↔ ∃ x : GoldenInt, embedding x = y ∧ embedding (conj x) ∈ window) ∧ ((y, label) ∈ labeledModelSet window ↔ ∃ (x : GoldenInt) (n : ℕ), embedding x = y ∧ embedding (conj x) ∈ window ∧ jointCoordinates x n = label)"
+      "signature": "theorem minkowski_model_set_spec (window : Set ℝ) (y : ℝ) (label : JointCoordinates) : Function.Injective minkowskiEmbedding ∧ (goldenLattice : Set (ℝ × ℝ)) = Set.range minkowskiEmbedding ∧ (y ∈ modelSet window ↔ ∃ x : GoldenInt, embedding x = y ∧ embedding (conj x) ∈ window) ∧ ((y, label) ∈ labeledModelSet window ↔ ∃ (x : GoldenInt) (n : ℕ), embedding x = y ∧ embedding (conj x) ∈ window ∧ jointCoordinates x n = label)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Solenoid/ComplexPowerSolenoidDecomposition.logarithmicCharge_eq_zero_iff": {
       "module": "D5/S1/Solenoid/ComplexPowerSolenoidDecomposition",
@@ -2835,7 +2840,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGap.fourthGap_uniform_lattice_error",
       "kind": "theorem",
-      "statement_id": "sha256:db46be72649569b8362651a2f63b8fff1f66e20bd287f597bdb7946f3f82ac1a",
+      "statement_id": "sha256:dcd59ef9a1d1ad3f6e21d08eb198d95e921652a6a6cd615b33fa11639a18c0c7",
       "line": 683,
       "signature": "theorem fourthGap_uniform_lattice_error (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → let lam",
       "axioms": [
@@ -20928,7 +20933,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rank_at_most_two_suffices",
       "kind": "theorem",
-      "statement_id": "sha256:7fad028fce373752a01b276fe1f5960cf61c2bdb28187cb35803c7b7e2068c59",
+      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
       "line": 341,
       "signature": "theorem rank_at_most_two_suffices (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank ≤ 2 ∧ (step r)^[k+1] M = N",
       "axioms": [
@@ -20941,7 +20946,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rank_one_reachability",
       "kind": "theorem",
-      "statement_id": "sha256:7fad028fce373752a01b276fe1f5960cf61c2bdb28187cb35803c7b7e2068c59",
+      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
       "line": 265,
       "signature": "theorem rank_one_reachability (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ x z : ℚ, (∃ i j l : ℚ, x^2 + z^2 + i^2 + j^2 + l^2 = 1) ∧ N = output (r^(k+1)*x) ((-1:ℚ)^(k+1)*z)",
       "axioms": [
@@ -20954,7 +20959,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.strict_mixed_pure",
       "kind": "theorem",
-      "statement_id": "sha256:7fad028fce373752a01b276fe1f5960cf61c2bdb28187cb35803c7b7e2068c59",
+      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
       "line": 280,
       "signature": "theorem strict_mixed_pure (r : ℚ) (hr : r ≠ 0) (k : ℕ) : let N",
       "axioms": [
@@ -20967,7 +20972,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.zero_retention_segment",
       "kind": "theorem",
-      "statement_id": "sha256:7fad028fce373752a01b276fe1f5960cf61c2bdb28187cb35803c7b7e2068c59",
+      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
       "line": 305,
       "signature": "theorem zero_retention_segment (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank = 1 ∧ (step 0)^[k+1] M = N) ↔ ∃ Z : ℚ, Z^2 ≤ 1 ∧ N = output 0 Z",
       "axioms": [
@@ -32605,27 +32610,33 @@
       "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
       "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_attained",
       "kind": "theorem",
-      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
-      "line": 371,
-      "signature": "theorem walsh_clock_channel_attained (a : Label) (η : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) : attainingError a η = gap η",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:e7a7c164d6eab5dad356a2f31de59b2cf2490f11ef7c9bb4044bb7ec491cd917",
+      "line": 374,
+      "signature": "theorem walsh_clock_channel_attained (a : Label) (η : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) : attainingError a η = gap η"
     },
     "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap.walsh_clock_channel_lower": {
       "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
       "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_lower",
       "kind": "theorem",
-      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
-      "line": 191,
-      "signature": "theorem walsh_clock_channel_lower (η : ℝ) (hη : η ≤ 1) (Φ : Op →ₗ[ℂ] Op) (hpos : ∀ A : Op, A.PosSemidef → (Φ A).PosSemidef) : gap η * (trace (Φ 1)).re ≤ weightedError η Φ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:e7a7c164d6eab5dad356a2f31de59b2cf2490f11ef7c9bb4044bb7ec491cd917",
+      "line": 194,
+      "signature": "theorem walsh_clock_channel_lower (η : ℝ) (hη : η ≤ 1) (Φ : Op →ₗ[ℂ] Op) (hpos : ∀ A : Op, A.PosSemidef → (Φ A).PosSemidef) : gap η * (trace (Φ 1)).re ≤ weightedError η Φ"
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError.walsh_marked_clock_attained": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshMarkedClockError.walsh_marked_clock_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:488aad07ece8f16a859c7597c46d89ec904a415a1010762889c26367b1c1490b",
+      "line": 571,
+      "signature": "theorem walsh_marked_clock_attained (η k : ℝ) (hη₀ : 0 < η) (hη₁ : η < 1) (hk₀ : 0 ≤ k) : (∀ m : Spin, ∃ C : QuantumChannel Label (Option Label), ∀ (A : Op) y z, CStarMatrix.ofMatrix.symm (C.toCompletelyPositiveMap (CStarMatrix.ofMatrix A)) (some y) (some z) = attainingBranch η k m A y z) ∧ 0 < attainingWeight η k ∧ (∀ a : Label, (trace (markedOutput η k (attainingBranch η k) a)).re = attainingWeight η k) ∧ attainingError η k = fun _ => attainingWeight η k * markedGap η k"
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError.walsh_marked_clock_lower": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshMarkedClockError.walsh_marked_clock_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:488aad07ece8f16a859c7597c46d89ec904a415a1010762889c26367b1c1490b",
+      "line": 267,
+      "signature": "theorem walsh_marked_clock_lower (rates : ℝ × ℝ) (hη₀ : 0 < rates.1) (hη₁ : rates.1 < 1) (hk₀ : 0 ≤ rates.2) (hk₁ : rates.2 ≤ 1) (Φ : Spin → Branch) (hpos : ∀ m (A : Op), A.PosSemidef → (Φ m A).PosSemidef) : markedGap rates.1 rates.2 * (∑ a, (trace (markedOutput rates.1 rates.2 Φ a)).re) ≤ weightedMarkedError rates.1 rates.2 Φ"
     },
     "D5/S3/Quantum/Measurement/FactorWidth/FiveCyclePosteriorFactorWidth.cycle_moment_width_exactly_three": {
       "module": "D5/S3/Quantum/Measurement/FactorWidth/FiveCyclePosteriorFactorWidth",
