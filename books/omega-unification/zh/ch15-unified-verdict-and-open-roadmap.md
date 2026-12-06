@@ -200,11 +200,31 @@
 
 **平直周期 $A_4^*$ 雷吉长波检验（ARGUED / NUM）。** 第 10.3.3 节取四维斜基的平直欧氏格拉姆矩阵 $g=I-J/5$，其中 $J$ 的各项均为 $1$，故胞体积为 $1/\sqrt{5}$。零动量处五个非度量模的块可逆，归一化行列式为 $-81/16$。消去此块后的两导数展开在所列动量探针上与爱因斯坦–希尔伯特顶点相合。平直背景的顶点位移给出四个线性化规范零模。在四个基格方向的特征标均为 $-1$ 时（有限周期盒须在四个方向上均为偶周期），按胞体积归一化的平方边长 Hessian 去掉四条基边对应的行列后，主子式为 $30375/4$。在一般动量处，四条基边上的位移读数线性独立，故秩至多为 $11$。该非零子式是有限傅里叶符号的一个取值，因而在连续动量环面 $(S^1)^4$ 的一个开稠密集上秩恰为 $11$。连续相互作用的洛伦兹测度仍是第四问的开放条件。[第 10.3.3 节](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-a4star-3graviton-and-unimodular) · [Dittrich–Höhn，§4](https://arxiv.org/abs/0912.1817)
 
-**固有时小因果菱形的潮汐体积（手工推导）。** 取同一条单位速类时测地线上两端点的 Alexandrov 区间，$\tau$ 是完整端点固有时，平直体积 $V_0=\pi\tau^4/24$。用中点的随动正交标架，$E_{ij}=C_{i0j0}$，$B_{ij}=\tfrac12\epsilon_{jkl}C_{i0kl}$，以 $E^2=E_{ij}E_{ij}$、$B^2=B_{ij}B_{ij}$ 记平方范数。对常剖面真空平面波 $-2\,\mathrm du\,\mathrm dv+\mathrm dx^2+\mathrm dy^2+\kappa(x^2-y^2)\,\mathrm du^2$，取 $\kappa>0$，端点在 $x=y=0$、$u=v$ 的轴测地线上，令 $L=\tau/\sqrt{2}$。在 $u-u_{\mathrm{past}}=s$ 的截面，从任一端点出发，横向 Jacobi 解沿 $x$ 方向用 $\sinh$，沿 $y$ 方向用 $\sin$。对容许的 $v$ 区间和横向椭圆积分，体积读数相对平直截面的四阶因子为 $1+\kappa^2[L^4-s^4-(L-s)^4]/180$。再按平直截面权重 $s(L-s)$ 积分，得到 $V/V_0=1+\tau^4 E^2/504+O(\tau^8)$，这里 $E^2=B^2=\kappa^2/2$。因此若用 $c_E E^2+c_B B^2$ 表示真空四阶项，该见证读出 $c_E+c_B=1/504$。[Harte–Drivas，式 (3.41)、(3.90)–(3.93)](https://arxiv.org/pdf/1202.0540#page=16)
+**固有时小因果菱形的潮汐体积（`ARGUED`，光滑真空连续统输入为 `MODEL`）。**
+固定光滑、已赋时间定向的四维 $(-+++)$ 洛伦兹度规，假设中点 $p$ 的邻域内 $\operatorname{Ric}=0$，并固定未来单位类时向量 $u$。
+在充分小、相对紧、因果凸的正规凸邻域内，取端点 $p_\pm=\exp_p(\pm\tau u/2)$；$\tau$ 是完整端点固有时，$V_0=\pi\tau^4/24$。
+在中点正交标架 $e_0=u$ 中，定义 $E_{ij}=C_{i0j0}$、$B_{ij}=\tfrac12\epsilon_{jkl}C_{i0kl}$，$\epsilon_{123}=1$。
+以 $E^2=\sum_{ij}E_{ij}^2$、$B^2=\sum_{ij}B_{ij}^2$ 记平方范数，则
 
-史瓦西外部的径向自由落体可把电系数单独读出。选中点为径向转折点，面积半径为 $r_0>2M$，两端点处于同一空间位置，面积半径为 $r_{\mathrm{tip}}=r_0-M\tau^2/(8r_0^2)-M^2\tau^4/(192r_0^5)+O(\tau^6)$。用 $f=1-2M/r$ 把度规写成光学形式，半坐标时长 $h$ 给出以该端点位置为球心、半径不超过 $h$ 的光学球。四体积是加权球体积对球半径从 $0$ 到 $h$ 的积分的两倍，球内体积权为 $f^2$。展开光学球的 Jacobi 行列式与权重，再沿径向测地线用 $\mathrm dt/\mathrm d\sigma=\sqrt{f(r_0)}/f(r)$ 换回固有时参数 $\sigma$，相对体积的二阶项抵消，四阶项为 $17M^2\tau^4/(1680r_0^6)$。该随动标架有 $B^2=0$、$E^2=6M^2/r_0^6$，所以读出 $c_E=17/10080$。若一般四维真空在此规范下的四阶项确为这两个 Weyl 平方范数的线性组合，两种背景合起来给出 $c_B=1/3360$。 [光学球展开与复算代码](https://github.com/the-omega-institute/trureturing-books/issues/2491#issuecomment-7244311629)
+$$
+\frac{V(\tau)}{V_0(\tau)}
+=1+\tau^4\left(\frac{17}{10080}E^2+\frac{1}{3360}B^2\right)+O(\tau^6).
+$$
 
-同一归一化代入 Wang 式 (79)（$d=4$、$\ell=\tau/2$、$H^2=2B^2$、四维时空 Weyl 张量的全空间分量 $D_{ijkl}=C_{ijkl}$ 满足 $D^2=4E^2$）给出 $127/75600$ 和 $1/1680$。其电系数比史瓦西读数小 $1/151200$，系数之和比轴向波读数大 $11/37800$。两个背景的读数分别成立，一般真空公式与文献差异仍待厘清。[Wang，§II 式 (1)](https://arxiv.org/pdf/1904.01034#page=2) · [式 (79)](https://arxiv.org/pdf/1904.01034#page=12) · [Berthiere–Gibbons–Solodukhin，§§4、5.1.3 的光学度规与径向固有时](https://arxiv.org/pdf/1507.03619)
+[附录 H.3](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-vacuum-causal-diamond)给出完整书面推导。
+先对真实移动空锥、锥顶及拼接边缘建立光滑体积泛函，再由度规射流、真空散度恒等式和整个 $O(3)$ 的不变性排除导数标量及混合宇称项，证明四阶项只能为 $c_EE^2+c_BB^2$。
+常剖面真空平面波在 $E^2=B^2=\kappa^2/2$ 时给出 $c_E+c_B=1/504$；史瓦西转折点的移动端点光学球计算给出 $c_E=17/10080$，从而 $c_B=1/3360$。
+两种精确计算、$L_{\mathrm w}=\tau/\sqrt2$ 的波归一化，以及史瓦西端点半径的位移，分别见 [H.3.4](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-diamond-plane-wave) 与 [H.3.5](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-diamond-schwarzschild)。
+
+同一 ACD 端点和完整固有时规范下，Wang（2019，arXiv:1904.01034v2，式 (79)）给出 $127E^2/75600+B^2/1680$。
+[H.3.7 的逐式比较](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-diamond-wang-comparison)先核实 $\ell=\tau/2$、$H^2=2B^2$、$D^2=4E^2$，再把差异定位到式 (77) 电混合项的洛伦兹升指标符号，以及从式 (74)、(77) 到式 (79) 的最终磁系数二倍因子。
+电系数差为 $1/151200$，两系数之和差为 $11/37800$；这两处差异不能由时长或标架换算消去。
+[Wang（2019），§II 式 (1)、§III、§VI 式 (73)–(79)](https://arxiv.org/abs/1904.01034v2)；完整书目与其他原始来源的实际支持范围见 [H.3.8](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-diamond-sources)。
+
+这里的余项针对固定度规、邻域、点和观察者，不声称对所有度规一致或给出收敛级数。
+四阶极限非负，且恰在 $C(p)=0$ 时为零；$C(p)\ne0$ 时充分小的菱形体积严格大于平直值。
+点态曲率为零只给出相对 $O(\tau^6)$，邻域平直才保证精确平直体积，见 [H.3.6](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-diamond-remainder)。
+这是给定真空连续统的局部一致性基准，不推导连续统、真空方程或引力耦合，因而不改变第四问及全书 **4/4 模型见证、0/4 第一性原理推导** 的边界。
 
 **静态相对熵与慢时钟。** 对无质量和有质量标量真空作比较时，首先要固定共同的空边界辛代数和两个态的识别映射。四维闵氏菱形已有一个独立例子。Brunetti–Moretti 用依赖质量的 Goursat 映射由同一个边界态拉回各自由标量的体真空。若采用六支柱检验中不同的协方差比较，维数 $d=4,5$ 与 $d\ge6$ 的分界以及矢量、潮汐通道的延伸仍需逐通道核对。对该比较所设的静态分解 $T=A_\pm^{1/4}M_\pm A_\pm^{1/4}$，$M_\pm$ 属 Hilbert–Schmidt 类。定量的 Araki 相对熵上界还须给出 $A_\pm$、态对与一致正强制常数，并证明相应的静态熵不等式。[Brunetti–Moretti，定理 4.2.3](https://arxiv.org/pdf/1009.4990v1#page=18)
 

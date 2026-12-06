@@ -60,6 +60,17 @@ g \;=\; \frac{-da^2 + g_{S^3}}{\sin^2 a} \;=\; -ds^2 + \cosh^2 s\; g_{S^3} \qqua
 $$
 
 标度因子为 $\cosh s$，截面曲率为 $1$，里奇张量为 $3g$，即以 $S^3$ 的半径为单位 $\Lambda = 3$；球冠的包含关系恰为因果序：$C_\xi \subseteq C_\eta$ 当且仅当 $\eta$ 位于 $\xi$ 的因果未来，即 $t_\xi \le t_\eta$ 且 $\lvert v_\eta - v_\xi\rvert^2 \le (t_\eta - t_\xi)^2$（同一声明，`LEAN ✓`；度规、标度因子、曲率与里奇张量不在该声明中）。以 de Sitter 空间描述球面上的球、以包含为因果序，是经典的结论（默比乌斯几何，见 U. Hertrich-Jeromin, *Introduction to Möbius Differential Geometry*, Cambridge, 2003；运动学空间文献见 B. Czech, L. Lamprou, S. McCandlish & J. Sully, *JHEP* **10**, 175, 2015；J. de Boer, F. M. Haehl, M. P. Heller & R. C. Myers, *JHEP* **08**, 162, 2016）。物理事件就是这些构型二分，这一点是 `MODEL` 假设；$\Lambda$ 的数值大小需要把 $S^3$ 的半径换算成物理长度，本结构不提供这个长度；度规的动力学及其与物质的耦合保持 `OPEN`。
+
+**包含序固定哪些度规（`ARGUED`）？** 记上式为 $g_0$，固定标签流形 $M=S^3\times(0,\pi)$、签名 $(-+++)$ 及 $a$ 增大的未来方向。在整个 $M$ 上，以未来因果曲线定义的 $J_h^+$ 等于球冠包含序，当且仅当 $h=\Omega^2g_0$，其中 $\Omega$ 是任意光滑正函数，无需对称、有界或端点延拓条件。对任意非空连通开集 $U\subset M$（允许有孔），逐点未来锥与 $g_0|_U$ 相同且里奇平坦的度规恰为
+
+$$
+h=\frac{-da^2+g_{S^3}}{D^2},\qquad
+D=c\sin a+d\cos a+b\cdot n>0,\qquad
+|b|^2=c^2+d^2,\quad(c,d,b)\ne0.
+$$
+
+$c,d\in\mathbb R$、$b\in\mathbb R^4$。正分母系数在 $U$ 上唯一，$\Omega=\sin a/D$，不对整体位似或重标号取商。所有相容度规的实际外尔张量为零，里奇平坦者的实际黎曼张量也为零；上面的 $g_0$ 本身是外尔为零而不平坦的例子。$\{D>0\}$ 在 $c\ge0$ 时有一个最大正分支，在 $c<0$ 时有两个，均不覆盖整个 $M$。这里局部条件是逐点光锥，不能用环境包含序在非因果凸 $U$ 上的限制代替。[E.6.1–E.6.8 的完整论证](appendix-e-s06-spacetime-gauge-and-thermodynamics.md#sec-appe-cap-setting) 给出全部原生重构假设、序到曲线与光锥的推导、实际曲率计算、参数恢复和所有正域、零点、顶点、端点及空域情形。这是书面度规论证，不扩充 `cap_causal_order` 的内核验证范围；物理事件、采集、单位、潮汐识别、物质与动力学及 native/RH 标度选择仍为 `MODEL/OPEN`，账目保持 **4/4 模型见证、0/4 第一性原理桥梁**。
+
 :::
 
 ## 39.2.2 第三阶与第四阶推导：平行三元场丛四大力大统一（AF-GUT）与算术临界谱机制 {#sec-ch39-25-2}
