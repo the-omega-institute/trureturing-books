@@ -565,3 +565,53 @@ This follows by averaging the rank-one decoded phase states, with the flag proba
 Use root fidelity $F(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$. For the normalized success blocks its square equals $(1+v^2+2\sqrt{v(v-t^2)})/(1+v)^2$. Indeed for a positive two-by-two matrix the square of the trace of its square root is its trace plus twice the square root of its determinant. The deficit from one in this square is at most $2t^2/(1+v)^2$, by $1-\sqrt{1-y}\le y$ for $0\le y\le1$. Root fidelity of block diagonal states with a common block decomposition sums the block contributions. Thus the fidelity deficit of the full output is at most $P_*t^2$ at every width.
 
 Let $\eta=\sup_b P_*t(b)^2$. Before a new trial, the observer's choice of width and retained memory is a common quantum instrument, so it cannot decrease fidelity. With the chosen width stored as a classical label, appending the new trial output multiplies each labeled block's fidelity contribution by its conditional output fidelity, which is at least $1-\eta$. The same block formula for classical outcomes with a density is an integral of the contributions against a common dominating measure. Discarding the width label also cannot decrease fidelity. Starting with the same memory under both hypotheses, induction gives fidelity at least $(1-\eta)^N$ after $N$ trials. The trace distance is at most $\sqrt{2N\eta}$ by the fidelity–trace-distance inequality. Two errors at most $1/4$ require trace distance at least $1/2$, so $N\ge1/(8\eta)$. Here $\eta\sim4P_*d^2/[X^2(\log X)^2]$ by the all-width signal estimate. The observer can attain the matching order by measuring each decoded qubit in the registered Pauli basis and using the preceding fixed-width test. [Watrous, Theorem 3.33](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf)
+
+### Cancellation between nearby signed spectral changes {#ou-native-signed-cluster-trials}
+
+Fix a number $k\ge1$ of distinct squared ordinates $x_1<\cdots<x_k$ with $x_i/X\to1$ as $X\to\infty$. Keep the even zeta law and compare its symmetric split with an alternative whose only signed changes are $d_i$ at these atoms. There are choices of the $d_i$ for which the signal decays as an inverse product of $k$ resolvent denominators. For these choices the best bandwidth is asymptotic to $\sqrt{X/(2k-1)}$.
+
+In fact take a nonzero real $c=c_X$ and choose
+$$
+ u_{x_i}d_i=\frac{c}{\prod_{j\ne i}(x_j-x_i)} .
+$$
+The magnitudes can always be made admissible by decreasing $|c|$ so that $|d_i|\le\mu(\{x_i\})$ for every $i$. With $z=b^2$, partial fractions give the change in the signed resolvent ratio as
+$$
+ t(z)=\frac{1}{S_\mu(z)}\sum_{i=1}^k\frac{u_{x_i}d_i}{x_i+z}
+     =\frac{c}{S_\mu(z)\prod_{i=1}^k(x_i+z)} .
+$$
+Indeed both rational functions before division by $S_\mu$ have the same residues at $-x_i$ and tend to zero at infinity. The signed outcome probability difference is $P_*t(z)$.
+
+For $z=rX$ with $r$ in a compact positive interval, the denominator in $t$ divided by $X^{k-1/2}\log X$ tends uniformly to $(1+r)^k/(4\sqrt r)$. Its unique minimum is at $r=1/(2k-1)$. For $z\le X/K$ the denominator is at least $S_\mu(X/K)\prod_i x_i$, with normalized lower limit $\sqrt K/4$ as $X\to\infty$ for fixed $K$. For $z\ge KX$ it is at least $z^k S_\mu(z)$, with normalized lower limit at least $K^{k-1/2}/4$ uniformly there. Taking $K$ large enough forces any asymptotically maximizing widths into a compact positive interval of $z/X$. Uniform convergence and the unique minimum then give the stated bandwidth and
+$$
+ \sup_{z>0}|t(z)|\sim
+ \frac{4|c|}{X^{k-1/2}\log X}\,
+ \frac{(2k-1)^{k-1/2}}{(2k)^k} .
+$$
+
+The two output laws still have equal success probability $q$, between $P_*/2$ and $P_*$. The classical trial lower bound applies with the changed difference $P_*t(z)$, and the same empirical-mean upper bound applies at $z=X/(2k-1)$. The coherent-output lower bound also applies because the alternative still changes only the off-diagonal entries of the success block, with normalized off-diagonal value $t(z)/(1+R_1(z))$. Thus, for the two specified hypotheses and both error probabilities at most $1/4$, the necessary and sufficient trial order in either experiment is $X^{2k-1}(\log X)^2/(P_*c^2)$.
+
+If $x_1=X$ and each $x_i-X$ for $i>1$ is comparable to a scale $h=o(X)$, fixing the first signed change to be $d$ gives $c=d\,u_X\prod_{j>1}(x_j-X)$. When the resulting changes are admissible, the trial order is $X^{2k}(\log X)^2/(P_*d^2h^{2k-2})$ for fixed $k$. The formula for $k=1$ uses the empty product and gives the isolated-ordinate result.
+
+### Detection with an unknown signed change inside a known cluster {#ou-native-signed-cluster-minimax}
+
+Let $k\ge2$ be fixed. Suppose the even zeta law and the target cluster $x_i=X+h\lambda_i$ are known. Assume $h>0$, $h=o(X)$, and $0=\lambda_1<\cdots<\lambda_k\le L$ with successive gaps bounded below by a fixed $\ell>0$. The alternative may change the sign split only at these cluster atoms, using nonnegative real weights. Require $\max_i|d_i|\ge d$ for a known $0<d\le\min_i\mu(\{x_i\})$. To attain both errors at most $1/4$ uniformly over that alternative class, the necessary and sufficient trial order is
+$$
+ \frac{X^{2k}(\log X)^2}{P_*d^2h^{2k-2}} .
+$$
+The lower bound applies to adaptive choices of positive widths with the filtered coherent output. The upper bound uses $k$ fixed widths and signed classical outcomes.
+
+For the lower bound, use the cancellation alternative of the preceding section and scale its changes to have maximum absolute value $d$. This is admissible by the upper bound on $d$. Since all pair separations in the fixed cluster are comparable to $h$ and $u_{x_i}\sim X^{-1/2}$ uniformly, its numerator $c$ has magnitude comparable to $dh^{k-1}/\sqrt X$. The trial lower bound for that specified pair is therefore the displayed order.
+
+To show that every alternative is detectable, write $a_i=u_{x_i}d_i$, $\epsilon=h/X$, and fix $k$ distinct positive numbers $r_j$ independent of $X$. Put $y=1+z/X$ and
+$$
+ B(y)=\prod_i(y+\epsilon\lambda_i),\qquad
+ A(y)=B(y)\sum_i\frac{a_i}{y+\epsilon\lambda_i} .
+$$
+Then $A$ has degree at most $k-1$ and
+$$
+ A(1+r_j)=B(1+r_j)X S_\mu(r_jX)t(r_jX),\qquad
+ A(-\epsilon\lambda_i)=a_i\epsilon^{k-1}\prod_{j\ne i}(\lambda_j-\lambda_i).
+$$
+The first identity uses the signed resolvent and the second follows by evaluation. Interpolation at the fixed points $1+r_j$ bounds $|A(-\epsilon\lambda_i)|$ by a constant times the largest sampled $|A(1+r_j)|$, uniformly for all these $\lambda_i$ as $\epsilon\to0$. The factors $B(1+r_j)$ are bounded and the product of gaps in the second identity is bounded below. Also $S_\mu(r_jX)$ is comparable to $\log X/\sqrt X$ and $\max_i|a_i|$ is at least a constant times $d/\sqrt X$. Combining the bounds, some width with $b_j^2=r_jX$ has $|t(r_jX)|\ge c_0 d h^{k-1}/(X^k\log X)$, for a positive constant $c_0$ depending only on the fixed design and cluster bounds.
+
+Take the same number of independent trials at each of those widths. Under either hypothesis, the outcomes have variance at most $P_*$, and under the null all signed means are zero. Under every alternative, at least one absolute signed mean is at least $P_*c_0dh^{k-1}/(X^k\log X)$. Reject the null when any sample mean has magnitude above half that value. Chebyshev's inequality and a union bound over the fixed $k$ widths give the stated upper order, including both signs of every change.
