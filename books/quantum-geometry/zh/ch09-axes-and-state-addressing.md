@@ -250,6 +250,28 @@ $$
    当 $x \in \mathrm{UnitSphere}$（$\norm{x} = 1$）时，这给出 $2\langle x, a_i\rangle_{\mathbb{R}}^2 \ge 2M^2 \ge 6\norm{x}^2 = 6 > 5$，故 $x \in \operatorname{color}(i)$。完整证明由 Lean 内核检查。
 :::
 
+六轴构造留出了多大的覆盖余量？把上述整数 $2$ 换成实参数 $r\ge 1$，沿用循环排列 $(1,\pm r,0),(0,1,\pm r),(\pm r,0,1)$。设 $u_i(r)$ 为这六根轴分别除以 $\sqrt{1+r^2}$ 后的单位向量。
+
+::: {.theorem #thm-cyclic-six-axis-margin title="循环六轴的精确覆盖余量" lean="D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.score_isGreatest D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.exact_margin D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.golden_ratio_optimum D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.strict_cap_cover_iff"}
+令 $m(r)=\min_{x\in S^2}\max_i\langle x,u_i(r)\rangle^2$，$\varphi=(1+\sqrt5)/2$，$N=r^2+(r-1)^2$。则
+$$
+m(r)=\min\left\{\frac{(1+r)^2}{3(1+r^2)},\frac{r^4}{(1+r^2)N}\right\}.
+$$
+当 $1\le r<\varphi$，最坏方向恰为 $(r,r-1,0)/\sqrt N$ 的独立坐标变号及循环轮换。当 $r>\varphi$，最坏方向恰为八个带符号对角方向 $(\pm1,\pm1,\pm1)/\sqrt3$。
+在 $r=\varphi$ 两类方向都取到下界。$m(r)$ 在 $[1,\varphi]$ 上严格递增，在 $[\varphi,\infty)$ 上严格递减，最大值为 $(5+2\sqrt5)/15$。
+六对严格 $45^\circ$ 对跖球冠覆盖整个球面，当且仅当 $1<r<2+\sqrt3$。
+:::
+
+::: proof
+取绝对坐标 $(a,b,c)$。符号配对给出 $M=\max(a+rb,b+rc,c+ra)$，于是最大的归一化投影平方为 $M^2/(1+r^2)$。
+按 $M$ 缩放可把问题化为三条线性约束都不超过 1 的非负三元组的最大平方范数。利用循环对称性，可假设 $c$ 最小。
+将每个坐标减去 $c$，把原三元组写成空间对角点 $(1,1,1)/(1+r)$ 与可行平面点的凸组合。平方范数的严格凸性保证只有端点可能取到最大值。
+在 $c=0$ 的平面，约束为 $0\le a\le1/r$ 与 $0\le b\le(1-a)/r$。沿此上边界平方范数是严格凸二次函数，最大值为 $N/r^4$，在 $r=1$ 两个端点并列。
+因此三维区域的两个可能最大平方范数为 $3/(1+r)^2$ 与 $N/r^4$。取其倒数并除以 $1+r^2$，再比较两支，得到上述结论。完整证明由 Lean 内核检查。
+:::
+
+代入本章的 $r=2$ 得 $m(2)=3/5$，比严格覆盖所需的阈值 $1/2$ 多 $1/10$。最坏方向是带符号的八个对角方向。黄金比例对应经典正二十面体的六根对跖轴，本定理同时给出整个连续参数族的覆盖余量。
+
 既然 6 块无正交对的开集已经够用，能不能再省一点，只用 5 块甚至 4 块开集就把球面盖住？下面的推论借助球面不可缩（布劳威尔型）拓扑阻碍，给出了斩钉截铁的否定回答：**6 是绝对不可逾越的拓扑下界**。
 
 在 Lean 模块 `SphereOrthogonalityCover` 中，对单位球面子集 $U \subseteq S^2$，谓词 `OrthogonalityFree U` 定义为
