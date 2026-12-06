@@ -966,3 +966,21 @@ $$
 I(r)=r-(1-r)\log(1-r)-2\sqrt{r(1-r)}\arcsin\sqrt r .
 $$
 该积分为 $I(r)=\int_{1-r}^1 L_r(y)\,dy/y$，对 $r>0$ 严格为正，连续延拓给出 $I(1)=1$。计算使用 $\int_{1-r}^1\sqrt{(1-y)/y}\,dy=\arcsin\sqrt r-\sqrt{r(1-r)}$。故 $\liminf_{\gamma_o\to+\infty}x\mathbb E_oT\ge I(r)$，且 $r\downarrow0$ 时 $I(r)=r^2/6+O(r^3)$。在 $r=1$ 时精确求和给出 $\mathbb E_o T\ge1/x$。原完整律 $p_o=A/(b^2+\gamma_o^2)$ 满足 $p_o/x\to4A$，所以其平均副本计数无穷。单视界界源于标准双纯输入检验几何。积分界给出停止硬币任务的逆界，各视界能否同时达到界仍待确定。
+
+### 有限成本、有限方差的 Cayley 标量记录具有唯一尾部极限 {#ou-cayley-scalar-tail-variation}
+
+保持原有符号出现项律 $p_o=A/(b^2+\gamma_o^2)$，仅供应同一出现项的独立纯 Cayley 副本。相位无关的标量协议在每个实际输入上几乎必然停止，返回实数分数，条件均值为 $f(\gamma_o)$、总体方差 $V<\infty$、平均副本计数 $C<\infty$。设 $0<\gamma_1<\gamma_2<\cdots$ 为不同正零点高度，在每个符号处选一个出现项。则序列 $f(\pm\gamma_j)$ 各有有限总变差，而且均趋于同一极限。
+
+证明令 $C_o=\mathbb E_oT$、$S_o=\mathbb E_o(Y-\mathbb E_pY)^2$。[素数窗口逆界](ch03-s04-s09-s01-prime-jump-calibration.md#ou-prime-jump-stopped-scalar-optimum) 的停止保真度及中心分数不等式同样适用这些 Cayley 输入。对任意互不相交的出现项对，令 $w=\min(p_o,p_{o'})$，得到
+$$
+\sum 2w\frac{|f(\gamma_o)-f(\gamma_{o'})|}{|\theta_o-\theta_{o'}|}\le \sqrt{C_E V_E},
+$$
+其中 $C_E,V_E$ 为仅在这些端点上计算的副本和中心分数预算。可数个互不相交对由单调极限得到。同相位的重复出现项具有相同条件律，故只选一个代表仅减小各预算。
+
+余项为 $O(\log H)$ 的 Riemann–von Mangoldt 公式给出不同正零点间距的最终上界 $D$。事实上固定充分大的 $D$ 使光滑计数增量 $D\log H/(2\pi)$ 超过两个余项界。记 $d_j=\gamma_{j+1}-\gamma_j$、$\delta_j=\theta_j-\theta_{j+1}>0$。Cayley 导数为 $-1/(\gamma^2+1/4)$，故 $\delta_j\le d_j/(\gamma_j^2+1/4)$。对所有充分大的 $j$，因 $d_j\le D$，有 $\min(p_j,p_{j+1})/\delta_j\ge A/(2d_j)$。把相邻对按奇偶拆成两个匹配。每个满足前一界，使用 $j\ge J$ 的正侧尾部预算 $C_J^+,V_J^+$，从而
+$$
+\sum_{j\ge J}\frac{|f(\gamma_{j+1})-f(\gamma_j)|}{d_j}\le\frac2A\sqrt{C_J^+V_J^+}.
+$$
+间距有界，故总变差有限且收敛。反射得到负侧版本。最后把 $+\gamma_j$ 与 $-\gamma_j$ 配对。其相位差为 $2\theta_j$，所以 $\sum_j p_j|f(\gamma_j)-f(-\gamma_j)|/\theta_j\le\sqrt{CV}$。此处 $p_j/\theta_j\sim A/\gamma_j$，同一有界间距给出 $\gamma_j=O(j)$。若两极限不同，级数发散。因此两极限相同。
+
+由定频 Landau 与 Weyl 判据，任意连续非恒定周期目标在实际正零点高度上的尾部聚点值包括整个目标值域。它不能由同时具有有限 $C,V$ 的 Cayley 标量协议精确实现为均值，即使允许无界分数。更一般地，若目标乘以趋于非零常数的系数且结果尾部不收敛，同样排除。对值域为 $[a_-,a_+]$ 的连续实周期目标，由公共极限知同时有限两矩的条件均值统一近似至少需要误差 $(a_+-a_-)/2$，常数中点分数达到此值。

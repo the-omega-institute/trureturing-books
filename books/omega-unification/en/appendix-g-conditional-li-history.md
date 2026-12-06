@@ -708,3 +708,39 @@ Boundary cases are as follows.
 * No assertion is uniform over all $n,t$, no unconditional fresh classical sampling is inferred from a quantum producer certificate, and no physical runtime or hardware speedup is inferred from logical operation counts.
 
 The actual native tensor port, phase-fixed joint coupling or joint READ, reference acquisition and maintenance, conditional classical randomness, and unbounded-height record acquisition remain explicit physical `MODEL` obligations of the existing source. No supplied apparatus establishes the actual-history calibration or the complete all-memory comparison over this horizon. The finite statistical results and memory boundaries do not assume that physical instantiation has been completed.
+
+## Joint Li and prime-window estimates with two phase sources {#ou-li-clock-stopped-scalar-optimum}
+
+`MODEL / ARGUED` In the [scalar prime-window experiment](ch03-s04-s09-s01-prime-jump-calibration.md#ou-prime-jump-stopped-scalar-optimum), fix $n\ge1$ and additionally supply fresh same-occurrence pure Cayley copies. The desired conditional mean is $a_n(o)g_h(\gamma_o)$, with $a_n(o)=d_n(o)/p_o$, $d_n(o)=1-\cos(n\theta_o)$, and $g_h=2\cos(s\gamma)(\cos(h\gamma)-1)/h$, $h=s/k$. The two copy types are selected by classical possibly adaptive controls. At any fixed positive price $\rho$ for a Cayley copy relative to a clock copy, write $C_\rho=C_{\rm clock}+\rho C_{\rm Cayley}$ and $V=\operatorname{Var}_p W$. The optimum, permitting arbitrary finite-variance numerical scores and almost-sure stopping, satisfies
+$$
+\frac4{\pi^2}\le\liminf_{h\downarrow0}\frac{4h^2\inf C_\rho V}{n^4s^2\log^2(1/h)}\le\limsup_{h\downarrow0}\frac{4h^2\inf C_\rho V}{n^4s^2\log^2(1/h)}\le1.
+$$
+
+### The smooth Li correction and a nested measured flag
+
+Write $c_n=n^2/(2A)$, $\delta=b^2-1/4$, and use the finite Fejér identity with $\alpha_0=n+2\delta$, $\alpha_j=2(n-j)$ for $1\le j<n$, $\alpha_n=-2\delta$:
+$$
+a_n=\frac{\alpha_0+\sum_{j=1}^n\alpha_j\cos(j\theta)}{2A}
+=c_n+q_C R(\theta),\qquad q_C=\frac{1-\cos\theta}{2},
+$$
+where $R(\theta)=-A^{-1}\sum_{j=1}^n\alpha_jF_j(\theta)$ and $F_j(\theta)=|\sum_{l=0}^{j-1}e^{il\theta}|^2$. The second equality uses $1-\cos(j\theta)=(1-\cos\theta)F_j(\theta)$ and $\sum_{j=0}^n\alpha_j=n^2$. Thus $a_n=c_n+O((1+\gamma^2)^{-1})$ and
+$$
+L_n(t)=\sum_od_n(o)e^{it\gamma_o}=c_n F_b(t)+G_n(t)
+$$
+with $G_n$ even, real and $C^2$. Indeed $G_n(t)=\mathbb E_p[(a_n-c_n)e^{it\gamma_o}]$ and $|1-\cos(j\theta)|\le j^2/[2(\gamma^2+1/4)]$ imply $\|G_n''\|_\infty\le\sum_j|\alpha_j|j^2/(4A)$ by dominated convergence. The positive prime-power jump of $L_n'$ at $s=\log m$ is consequently $n^2\Lambda(m)/(2\sqrt m)$, and $\lambda_n-L_n(h)=c_nD(h)+O(h^2)$. The mean $\Delta_h L_n(s)$ of the desired score differs from the isolated jump by $O(h)$. More precisely the error is bounded by $h(c_n M_F+\|G_n''\|_\infty)$ on an isolated window where the smooth branch of $F_b''$ has absolute bound $M_F$. This follows from triangular convolution of the measure-valued second derivative.
+
+First measure $X$ on a clock copy, with negative-flag probability $q_h=(1-\cos(h\gamma))/2$. Return zero on its positive outcome. On the negative branch, if $R=0$ take $Y=c_n$. Otherwise measure $X$ on a fresh Cayley copy, with negative-flag probability $q_C$. On its positive outcome take $Y=c_n$ while on its negative outcome take $Y=c_n+Z$, where $Z$ is a bounded independent scalar with conditional mean $R$. Such a $Z$ is explicit. Expand $R=r_0+\sum_{l=1}^{n-1}r_l\cos(l\theta)$, select one nonzero harmonic with any fixed positive lottery weights $w_l$ summing to one, prepare the selected harmonic by the stopped Cayley walk, and use $Z=r_0+r_l X_l/w_l$ at that selection. For a constant residual use $Z=r_0$. A [native detector](appendix-g-finite-li-phase-access.md) can replace $X_l$ with $(U-1/2)/g$ at its specified positive gain $g$. The expected extra Cayley count of this residual is a fixed constant $c_R=\sum_l w_l l^2$, and its conditional squared score is uniformly bounded for fixed $n,b$ and lottery.
+
+If $Y=0$ return zero. Otherwise prepare the $k$th clock harmonic with fresh copies, measure $X_k$, return $W=-4YX_k/h$. Conditional independence gives $\mathbb E[W\mid o]=a_n(o)g_h(\gamma_o)$. Inserting latent independent readings where the score is zero leaves this law unchanged. The conditional coefficient moments satisfy $\mathbb E[Y\mid o]=a_n$ and $\mathbb E[Y^2\mid o]=c_n^2+q_C K(o)$ for bounded $K=2c_nR+\mathbb E[Z^2\mid o]$. Since $q_hq_C\le h^2/16$, the literal second moment is $8c_n^2D(h)/h^2+O(1)$. The aggregate mean is bounded, giving the same estimate for $V$.
+
+The clock count is $1+k^2\mathbb E_p[q_h\Pr(Y\ne0\mid o)]$. Its difference from $1+k^2D(h)/2$ is bounded by $k^2\mathbb E_p q_hq_C\le s^2/16$, because $Y=c_n>0$ on the positive Cayley flag. If the residual is present, the Cayley count is $D(h)/2+c_R\mathbb E_p q_hq_C=D(h)/2+O(h^2)$. The native version requests its fixed spin probes only on the doubly negative branch, at rate $O(h^2)$. If $R=0$ neither Cayley nor native probes are used. All original batches, including zeros, count. The Poisson cusp therefore gives
+$$
+C_\rho V\sim A^2c_n^2s^2h^{-2}\log^2(1/h)=\tfrac14n^4s^2h^{-2}\log^2(1/h).
+$$
+This attains the exact leading constant within the scalar composition that measures the clock flag first, returns zero on its positive result, then produces a real conditionally unbiased coefficient $Y$ and prepares the standard fresh-copy $k$th clock harmonic only when $Y\ne0$. Indeed for $u_o=\Pr(Y\ne0\mid o)$ and $m_o=\mathbb E[Y^2\mid o]$ one has $a_n(o)^2\le u_om_o$. Weighted Cauchy–Schwarz gives $(C_{\rm clock}-1)\mathbb E W^2\ge(16k^2/h^2)(\mathbb E_p q_h a_n)^2=(4k^2/h^2)[\lambda_n-L_n(h)]^2$. Jensen on the high-ordinate pairs of the prime-window converse gives $\mathbb E W^2\gtrsim h^{-1}\log(1/h)$, so its ratio to $V$ tends to one uniformly. This proves the restricted lower constant.
+
+### The unrestricted lower bound at fixed source prices
+
+Retain the source-type flag at each continuing step in the stopped root-fidelity proof. If $c_{r,o}$ denotes the conditional expected count for source $r$, the terminal deficit is bounded by $\sum_r(1-|\langle\psi_{r,o},\psi_{r,o'}\rangle|)\sqrt{c_{r,o}c_{r,o'}}$, summing first over steps of each type and applying Cauchy–Schwarz. On a fixed positive or negative shell $a\le h|\gamma|\le d$, two heights $x,y$ of the same sign satisfy $|\theta_x-\theta_y|\le h^2|x-y|/a^2$. Thus for each fixed $\rho>0$ and sufficiently small $h$ the clock and Cayley overlap deficits are bounded respectively by $h^2(x-y)^2/8$ and $\rho h^2(x-y)^2/8$. Cauchy–Schwarz over the types then gives the same centered numerical-score bound as the clock-only converse with conditional cost $c_{\rm clock,o}+\rho c_{\rm Cayley,o}$.
+
+On that shell $a_n=c_n+O(h^2)$ and $a_n'=O(h^3)$ by its finite cosine formula and $\theta'(\gamma)=-1/(\gamma^2+1/4)$. The derivative of $a_ng_h$ has $c_n$ times the leading derivative of $g_h$, with uniformly lower-order terms. The same disjoint pairing and Riemann-sum argument on both signs of the actual ordinates therefore gives the lower constant $4A^2c_n^2s^2/\pi^2$. Together with the nested score this proves the displayed bracket. Exact optimal leading constants outside the stated composition remain open.
