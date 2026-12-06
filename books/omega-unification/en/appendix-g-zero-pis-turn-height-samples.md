@@ -384,3 +384,80 @@ A one-turn path has two Hopf circle arcs. An affine image of it lies in a union 
 For four samples let \(K\) be their tetrahedron. Its minimum projection width equals the radius of the largest ball centered at the origin in \(K-K\). It is attained on a facet normal of \(K-K\). A supporting face of \(K-K\) is the difference of the two opposite supporting faces of \(K\). A two-dimensional supporting face therefore has a normal among the four face normals of \(K\) or the three cross products of opposite edges. For each of these seven unnormalized axes the projection range equals the absolute scalar triple product of three edges from a common vertex. The minimum width is that determinant divided by the largest of the seven axis lengths. A coplanar quartet contributes the lower bound zero.
 
 For each group take the largest verified tetrahedron half width contained in it, with zero for groups of fewer than four points. For each partition of the 16 samples take the larger bound of its two groups. The replay evaluates the minimum over partitions, fixing the first point's label to eliminate label exchange. Its smallest lower bound over the 16 distinct two-turn routes is greater than \(0.05573\). Thus at least one sample is farther than \(0.05573\) from any union of two affine planes. The samples use the native quaternion great-circle interpolation and Arb bounds rounded outwards. [Archived spatial replays](https://github.com/the-omega-institute/trureturing-experiments/pull/921)
+
+### What a linear observation can hide
+
+Every native matched pair remains separated after orthographic observation in two dimensions. The viewing directions and the orthonormal bases on the two sensors can even be chosen independently, with the sphere center as their common origin. The directed distance from the projected two-turn image to the projected one-turn image is greater than \(4.88\times10^{-6}\). For a common rank-two linear observation, multiply this lower bound by its smaller nonzero singular value. The native scalar height observation gives exactly the same unparametrized interval for 64 of the 128 pairs.
+
+An orthographic sensor can be written as a spatial orthogonal map followed by projection \(P\) to a fixed plane. Work in those rotated coordinates and let \(R\) reflect across that plane. For any \(x,y\) on the unit sphere, with \(d=\|Px-Py\|\),
+$$
+\min\{\|x-y\|^2,\|x-Ry\|^2\}
+=d^2+\left(\sqrt{1-\|Px\|^2}-\sqrt{1-\|Py\|^2}\right)^2
+\le d^2+2d.
+$$
+The last inequality follows from \((\sqrt a-\sqrt b)^2\le |a-b|\). Thus a projected error at most \(d\) lifts to spatial error at most \(E=\sqrt{d^2+2d}\) from one of the two one-turn circles or one of their reflections.
+
+Write a circle's plane as \(n\cdot x=h\) with unit normal \(n\). Its absolute latitude \(|h|\) is invariant under all these orthogonal maps. For every matched pair at least one two-turn arc has an absolute latitude separated from both one-turn latitudes by a gap \(g>0.148\). On that arc take nine equally spaced samples. If all nine have projected error at most \(d\), at least three are within \(E\) of the same one of the four lifted planes.
+
+Let \(r\) be the radius of the selected arc and \(\ell\) the round quaternion angle of its leg. Its Hopf sweep is \(2\ell<\pi\). Any three of the nine samples form a triangle of minimum width at least \(2w\), with \(w=r\sin^2(\ell/8)\). The longest chord connects the first and last of the three points. The altitude to this chord is \(2r\sin(a/2)\sin(b/2)\) for the adjacent angular gaps \(a,b\), both at least \(\ell/4\). The shortest altitude equals the minimum projection width. The three samples in a strip of width \(2E\) force the angle \(\theta\in[0,\pi/2]\) between the two unoriented plane normals to satisfy \(w\sin\theta\le E\). Orient the normals to have nonnegative dot product. Their difference has norm at most \(\sqrt2\sin\theta\). The plane equations at a sample now give \(g\le E+\sqrt2 E/w\). The replay bounds \(gw/(w+\sqrt2)\) from below for each pair and substitutes this lower bound for \(E=\sqrt{d^2+2d}\). The resulting uniform bound on \(d\) exceeds \(4.88\times10^{-6}\). A common rank-two observation factors through an orthogonal projection on the orthogonal complement of its kernel, with the remaining linear factor bounded below by the smaller nonzero singular value.
+
+A sharper latitude estimate improves the directed separation to (0.0000102247). Write a sample as (x=hn+rv), with (v) perpendicular to (n) and both (n,v) unit, choosing the sign of (n) so that (hge0). Orient the strip normal to make angle (	hetain[0,pi/2]) with (n). Its dot product with (x) differs from (h) by at most (h(1-cos	heta)+rsin	heta). Consequently, for (E<w) the latitude gap obeys
+$$
+gle E+hleft(1-sqrt{1-(E/w)^2}
+ight)+rE/w .
+$$
+At projected distance (0.0000102247), the independent Arb replay finds one witness leg per pair with (E<w) and the right side strictly smaller than (g). The smallest strict margin exceeds (2.09	imes10^{-7}). [Improved latitude replay](https://github.com/the-omega-institute/trureturing-experiments/pull/938)
+
+For the scalar height, both paths start at height one and lie on the sphere, so their maxima are one. Their images are intervals by continuity. For each route the minima on the second leg occur at its interior minimizing phase, and the other legs stay strictly above. The replay checks these phase and full-arc inequalities with outward intervals. It reduces the constant and the squared amplitude of each active harmonic in its cubic phase field. Exactly 64 pairs have equal active invariants and therefore equal minima. The remaining 64 have disjoint minimum enclosures.
+
+The infimum of the uniform height discrepancy over increasing retimings is also explicit. Write \(m_1\) and \(m_2\) for the one-turn and two-turn global minima and \(b<0\) for the last local minimum of the two-turn trace. The derivative signs give the ordered turning heights \((1,m_1,0)\) and \((1,m_2,0,b,0)\), with strict monotonicity between consecutive entries. Every retiming has error at least \(|m_1-m_2|\) by comparing ranges. At the three consecutive two-turn heights \(m_2,0,b\), the middle value of the retimed one-turn trace is bounded above by the maximum of its two neighboring values. An error bound \(e\) therefore obeys \(-e\le b+e\), or \(e\ge -b/2\).
+
+For the matching upper bound interpolate linearly in height from the two-turn initial descent \(1\) to \(m_2\) onto the one-turn descent \(1\) to \(m_1\). On the next ascent match the heights linearly from \(m_2\) to \(b/2\) onto \(m_1\) to \(b/2\). Both minima are strictly below \(b/2\). Hold the one-turn height at \(b/2\) until the final two-turn ascent reaches that value. Then match heights exactly up to zero. This is a continuous nondecreasing retiming with error at most \(\max(|m_1-m_2|,-b/2)\). On normalized time \([0,1]\), convex combinations of this retiming with an arbitrarily small positive multiple of the identity give increasing homeomorphisms converging uniformly. Thus the infimum is exactly the same maximum.
+
+In terms of the cubic root \(u\) from the endpoint-frame computation, the replay gives
+$$
+ m_2=-\frac{6u^2+u+2+\sqrt{34-16u-30u^2}}{11},\qquad b=\frac{2u^2-u-1}{4}.
+$$
+For the 64 pairs with equal ranges the error is \((1+u-2u^2)/8\), in \((0.13665058,0.13665060)\). For the other 64, \(m_1=(2u^2-5u+1)/8-\sqrt{(26u^2+19u+15)/32}\), and the error \(m_2-m_1\) lies in \((0.23691490,0.23691494)\).
+
+The ordered-excursion test in “Sample lower and upper bounds” also works with a bound on the sampling gaps and no registered total duration. Sample chronologically over the complete route, including both endpoints, with consecutive sampling gaps at most \(\tau\) and absolute height error at most \(\eta\). Let the speed in round quaternion angle be at most \(k\). The Hopf image has speed at most \(2k\), so each exact turning height has a sample within value error \(k\tau+\eta\). The three turning times at heights \(m_2,0,b\) are separated by at least \(-b/(2k)\), so their nearest sample times are in order when \(2k\tau<-b\). Choose two turns if some chronologically ordered triple of reports \(y_i,y_j,y_l\) satisfies \(y_j-\max(y_i,y_l)>2\eta\). The one-turn trace permits no such triple. The two-turn trace produces one whenever \(2k\tau+4\eta<-b\). For example, \(k\tau\le0.10\) and \(\eta\le0.018\) suffice across all pairs. [Cubic phase and interval replay](https://github.com/the-omega-institute/trureturing-experiments/pull/927)
+
+### The common continuous height quotient
+
+Let \(m_*<m_2<b<0\), where \(m_*\) is the lower of the two possible one-turn minima. Consider a single continuous calibration \(F:[m_*,1]\to M\) into a metric space, used for both turns and all matched pairs. After applying \(F\), the infimum of the uniform trace discrepancy over increasing retimings is zero for all 128 pairs if and only if \(F\) is constant on each of \([m_*,m_2]\) and \([b,0]\).
+
+To prove necessity, for any two disjoint closed observation sets separated by positive distance, record the largest number of alternating visits, with successive times strictly increasing. This is finite by uniform continuity. Increasing time changes preserve it. Zero infimal discrepancy also preserves it in both directions. If one trace visits the two sets at an alternating list of fixed times, take uniform approximations by reparametrizations of the other trace. Extract a convergent subsequence of the finitely many corresponding times. Closedness gives the same alternating visits in the limit, and successive times cannot coincide since their images lie in disjoint sets. Use inverse reparametrizations for the reverse inequality.
+
+An inserted nonconstant loop at an observation value \(z\) strictly increases this count for suitable sets. Choose the sets by the distance from \(z\), one at distance at most \(a\) and the other at distance at least \(c\), with \(0<a<c\) and the loop reaching distance greater than \(c\). The ordered sequence of visited sets has finitely many changes. When a path is split at a value in the first set, the numbers of changes before and after the split add. The loop starts and ends in the first set and contributes at least two additional changes.
+
+The 64 equal-range pairs have the same initial descent and ascent in height, followed on the two-turn trace by the loop \(0\to b\to0\). Hence zero discrepancy requires \(F\) constant on \([b,0]\). With this interval collapsed, the last loop can be absorbed by changing the duration of the preceding constant-height observation on the ascent. In the other 64 pairs the one-turn trace inserts the loop \(m_2\to m_*\to m_2\) into the same base descent and ascent. The same count now forces \(F\) constant on \([m_*,m_2]\).
+
+For sufficiency the calibrated loops are constant. The base descent and ascent match exactly by their height parameters. Inserting a constant observation is a continuous nondecreasing reparametrization of this base trace with the same endpoints. Those reparametrizations can be approximated uniformly by increasing homeomorphisms by adding arbitrarily small positive weight to the identity. Composition and inversion of the resulting homeomorphisms show that any two such traces have infimal uniform discrepancy zero.
+
+The most informative common quotient of the scalar height therefore collapses exactly the two closed intervals. It has a continuous nondecreasing representative
+$$
+Q(x)=
+\begin{cases}
+m_2,&m_*\le x\le m_2,\\
+x,&m_2\le x\le b,\\
+b,&b\le x\le 0,\\
+b+x,&0\le x\le1.
+\end{cases}
+$$
+Every admissible continuous calibration factors through \(Q\). Zero discrepancy is preserved under concatenation of matched traces by joining their retimings at the common cut. This gives a composable equivalence of scalar observations in the native matched family. Its two collapsed intervals are fixed by the cubic phase reductions above.
+
+### The quotient loses terminal overlap information
+
+At the final junction \(W\) of every matched two-turn path and at its terminal point \(N_e\), the native height equals zero. Both points therefore have the same observation under every function of height, including \(Q\). The terminal chord \(m(N)=(1-N\cdot N_e)/2\) takes the value zero at \(N_e\). Substituting the raw quaternion squared-norm normalization into the Hopf map and reducing in the cubic phase field gives
+$$
+m(W)=\frac{1\pm(2u^2+u)}2.
+$$
+Each sign occurs in 64 matched pairs. The smaller chord exceeds \(0.17051645\).
+
+The terminal projective log overlap is \(\tau_{\rm H}(N)=-\tfrac12\log(1-m(N))\). A reconstruction that factors pointwise through height must report the same value at \(W\) and \(N_e\). Its maximum absolute error at those two points is at least half the true gap, which is greater than \(0.04673800\) in every pair. This rules out retaining that clock through the scalar quotient. In a model identifying the RH-calibrated spectral register with this log overlap, the same lower bound applies to any such scalar reconstruction. The conditional transfer uses the identification of the two clocks described in the terminal-overlap calculation.
+
+Keeping the chord as a second coordinate separates the paths again. The directed distance from the two-turn image to the one-turn image under \(N\mapsto(Q(h(N)),m(N))\) exceeds \(0.015\) for every native pair, in the Euclidean norm on the two coordinates. For each pair the replay takes four points at fractions \(1/8,1/4,3/8,1/2\) of the first two-turn swing. Some such point has \(h>0.3\) and distance greater than \(0.2497\) to both the first one-turn circle plane and its reflection across the ordered endpoint plane. The one-turn final leg has height at most zero since its initial derivative is negative, its final height is zero and its angular sweep is less than \(\pi\).
+
+An output point within \(0.015\) of this witness would also have positive height, since \(Q(x)=b+x\) for \(x>0\) and \(Q(x)\le b\) otherwise. On positive heights the orthographic distance in the endpoint frame is at most twice the output distance, because \(h\) is a projection coordinate and \(N_e\cdot N=1-2m\) is the other. A projected distance \(d\le0.03\) would lift to a spatial distance at most \(\sqrt{0.03^2+0.06}<0.2497\) from the first one-turn arc or its reflection. This contradicts the two plane distances. The replay checks that log overlap is finite on both paths. The chord as a function of log overlap is \(2\)-Lipschitz, so using log overlap in the second coordinate gives a directed lower bound of \(0.0075\).
+
+With observation order retained, the chord alone separates all pairs under arbitrary increasing retiming. For 96 of the 128 pairs the two chord maxima differ by more than \(0.035\). The replay computes each maximum from junction values and the interior stationary points of the leg harmonics. The final leg decreases to zero by the acute terminal rotation formula. For the remaining 32 pairs, the one-turn chord increases to one peak and then decreases. The two-turn chord has three ordered readings, with the middle value more than \(0.1366\) below each of the two others. At those same three times the retimed one-turn chord has middle value at least the smaller of its two other values. This forces a uniform discrepancy greater than \(0.0683\) in those pairs. In particular, the common lower bound on the infimal chord discrepancy is \(0.035\), and the corresponding log-overlap bound is \(0.0175\). Any observation that retains the ordered log-overlap channel has this obstruction regardless of its scalar height calibration. [Archived terminal-overlap replay](https://github.com/the-omega-institute/trureturing-experiments/pull/934)

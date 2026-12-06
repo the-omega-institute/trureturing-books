@@ -218,3 +218,249 @@ S_m=1-\frac32\left(\frac35\right)^m+\frac34\left(\frac25\right)^m.
 $$
 
 Uniform tie breaking gives the same success probability in every block by target relabeling symmetry, so it also attains the worst-block optimum for these prescribed observations. This is a lower bound for arbitrary $2m$-call strategies and tends to one. For example four calls give success $29/50$. The fixed two-payload construction with the other factor marking stay or change similarly gives a chosen-bit experiment. Under the two bit values the two ten-point supports have intersection six points, because the unchanged branch resolves the bit exactly while each changed-branch nonidentity marker allows two neutral left rays shared by both bits. Its optimal success after $m$ pairs is $1-\tfrac12(3/5)^m$. Both paired strategies have error of order $(3/5)^m$.
+
+## Error exponents for arbitrarily many native calls {#ou-native-all-call-error-exponent}
+
+`MODEL / ARGUED` Let $n\ge1$, $N=n-1$, and use the same uniform hidden parity pair and independent native reset between consecutive ordinary calls. Prepare one maximally entangled ququart and reference in each slot, keep all $n$ outputs, and optimize the joint final measurement. Write $E_n^{\rm Choi}$ for the minimum equal-prior error in this experiment. Then
+
+$$
+\frac{(7/10)^N}{4}\le E_n^{\rm Choi}\le
+\frac{2(7/10)^N+(5/8)^N}{1+2(7/10)^N+(5/8)^N},
+\qquad
+\lim_{n\to\infty}-\frac{\log E_n^{\rm Choi}}n=\log\frac{10}{7}.
+$$
+
+The exponent exceeds the disjoint-pair exponent $\frac12\log(5/3)$ per call. The following proof establishes exact pairwise state overlaps and bounds the optimal joint measurement using those overlaps. Logarithms in this section are natural.
+
+### Exact overlaps and the joint error exponent
+
+Identify each side's four labels with $V=\mathbb F_2^2$. The two orthonormal parity bases on either side have cross Gram matrix $F_{xy}=(-1)^{x\cdot y}/2$ after sign changes and label permutations, which preserve all gate projectors and equality indicators. Let $F_n=F^{\otimes n}$. Each pair of initial labels is uniform on $V^2$, and each of the $N$ subsequent independent increments is uniform on the ten-point set $\{(0,0)\}\cup\{(a,b):a\ne0,\ b\ne0\}$. In the two-sided Choi coordinates used above, let $Q_{00}$ be the coordinate projector on the set of paths $(x,y)\in V^n\times V^n$ such that
+
+$$
+x_i=x_{i+1}\quad\Longleftrightarrow\quad y_i=y_{i+1}\qquad(1\le i<n).
+$$
+
+For $s,t\in\{0,1\}$ put $Q_{st}=(F_n^s\otimes F_n^t)Q_{00}(F_n^s\otimes F_n^t)$. All four conditional output states are $\rho_{st}=Q_{st}/r$ with $r=16\cdot10^N$. For distinct hypotheses $h,k$, the overlaps are
+
+$$
+\frac{\operatorname{tr}(Q_hQ_k)}r=
+\begin{cases}
+(7/10)^N,&\text{one bit differs},\\
+(5/8)^N,&\text{both bits differ}.
+\end{cases}
+$$
+
+For a one-bit change fix the unchanged-side path. If it has $j$ nonzero increments, there are $4\cdot3^j$ compatible paths on the other side. All squared entries of $F_n$ equal $4^{-n}$. There are $\binom Nj4\cdot3^j$ such unchanged-side paths, giving the trace overlap $64\cdot28^N/4^n=16\cdot7^N$. For a two-bit change every squared entry of $F_n\otimes F_n$ equals $16^{-n}$, giving the trace overlap $r^2/16^n$. Dividing by $r$ gives the displayed formulas. Since the states are normalized projections, these are also their exact Chernoff traces $\operatorname{tr}(\rho_h^u\rho_k^{1-u})$ for every $0<u<1$.
+
+For equal-rank projectors $P,Q$ of rank $r$, let $\lambda_j$ be the eigenvalues of $PQP$ on $\operatorname{ran}P$. The principal-angle decomposition into two-dimensional planes, common directions and orthogonal directions gives $\|P-Q\|_1=2\sum_j\sqrt{1-\lambda_j}$. Thus their normalized equal-prior binary error is
+
+$$
+\frac1{2r}\sum_j(1-\sqrt{1-\lambda_j})\ge\frac{\operatorname{tr}(PQ)}{4r}.
+$$
+
+Here $1-\sqrt{1-z}\ge z/2$ for $0\le z\le1$. Revealing the right bit and then asking for the left bit can only decrease the minimum original joint error. In each revealed case the remaining pair differs in one bit, giving $E_n^{\rm Choi}\ge(7/10)^N/4$.
+
+For achievability put $T=\sum_hQ_h$ and use the square-root effects $T^{-1/2}Q_hT^{-1/2}$, extending by arbitrary positive effects that sum to the kernel projector. On the positive spectrum of $T$ the inverse square root is the usual one. The success conditional on $h$ satisfies
+
+$$
+\begin{aligned}
+S_h&=\frac1r\operatorname{tr}[(Q_hT^{-1/2}Q_h)^2]\\
+&\ge\left(\frac{\operatorname{tr}(Q_hT^{-1/2})}r\right)^2
+\ge\frac{r}{\operatorname{tr}(Q_hT)}
+=\frac1{1+2(7/10)^N+(5/8)^N}.
+\end{aligned}
+$$
+
+The first inequality is Cauchy–Schwarz on the rank-$r$ compression. The next is scalar Jensen for the convex function $x^{-1/2}$ with spectral weights $\operatorname{tr}(Q_hF_\lambda)/r$, where $F_\lambda$ are the spectral projections of $T$. The weight at zero is zero because $\ker T$ is orthogonal to every $\operatorname{ran}Q_h$. The upper bound for error follows. Both bounds include $n=1$, when all four states are identical. For $n\to\infty$, the error is bounded above and below by fixed positive multiples of $(7/10)^N$, giving the exponent. The fixed-probe binary decision has exponent $\log(10/7)$ for a one-bit difference and $\log(8/5)$ for a two-bit difference, by the same principal-angle formula and the upper scalar bound $1-\sqrt{1-z}\le z$.
+
+### A common quantum process for arbitrary causal testers
+
+Let $E_n=1-J_n$ be the unrestricted minimum error with arbitrary causal controls and finite quantum memory. Set $p_N=(9/10)^N$, and define
+
+$$
+\lambda_n=1+\frac{b_n}{2^n},\quad b_n=\begin{cases}8,&4\mid n,\\4,&4\nmid n,\end{cases}\qquad
+c_n=\frac{3}{3^N\lambda_n}.
+$$
+
+A normalized common quantum process gives the converse
+
+$$
+E_n\ge p_N(c_n-c_n^2/4)
+=\frac{3}{\lambda_n}(3/10)^N-\frac{9}{4\lambda_n^2}(1/10)^N>0.
+$$
+
+For one side, write $\Pi_s$ for the support projector of all paths in parity basis $s$ having every increment nonzero. Conditional on the event that every reset changes both labels, which has probability $p_N$, the two sides have independent path laws. In the unnormalized one-sided process Choi convention put $A_s=2^n\Pi_s/(4\cdot3^N)$. The true joint process is $W_{st}=4^nQ_{st}/r$ and satisfies $W_{st}\succeq p_N A_s\otimes A_t$.
+
+There are three pair partitions of the label set, $(0,1;2,3),(0,2;1,3),(0,3;1,2)$, with labels identified with the elements of $V$. For each partition $(a,b;c,d)$ form the four real orthonormal vectors $(e_a+e_b),(e_a-e_b),(e_c+e_d),(e_c-e_d)$ divided by $\sqrt2$, numbered $0,1,2,3$. Write $v_{\ell,r}$ for these vectors, where $\ell$ indexes the three partitions, and $\pi$ for the permutation exchanging $0,3$ and $1,2$. The supports of $v_{\ell,r}$ and $v_{\ell,\pi(r)}$ in the coordinate basis are disjoint. They are disjoint in the Fourier basis as well, because $a+b=c+d$ in $V$ and the two relative signs are opposite. Every vector is a real unit quaternion and hence specifies an ordinary unitary gate factor. The normalized Choi vectors of the twelve alternating histories
+
+$$
+w_{\ell,r}=v_{\ell,r}\otimes v_{\ell,\pi(r)}\otimes v_{\ell,r}\otimes\cdots
+$$
+
+lie in both $\operatorname{ran}\Pi_0$ and $\operatorname{ran}\Pi_1$. Set $S_n=\sum_{\ell,r}|w_{\ell,r}\rangle\langle w_{\ell,r}|$ and $C_n=2^n S_n/12$. The latter is a normalized causal process realized by choosing one of these twelve deterministic unitary sequences uniformly. Its tensor product with any of the normalized one-sided processes is a valid joint process, even when measured by a tester entangling the two sides and using feedback.
+
+We compute the frame norm $\|S_n\|=\lambda_n$ from the Gram matrix of these twelve words. The diagonal $4\times4$ blocks are identities. Every cross-frame one-slot inner product equals $\pm1/2$, so the Gram matrix is $I+2^{-n}B_{n\bmod4}$ with zero diagonal blocks in $B$. For residue zero all off-diagonal blocks are all-ones matrices, giving largest eigenvalue $8$. For residue one, if $V_0$ is the $4\times12$ matrix of the three initial frames, $B_1=2(V_0^\top V_0-I)$ and $V_0V_0^\top=3I_4$, giving largest eigenvalue $4$. Residue three applies $\pi$ simultaneously to the rows and columns of $B_1$. For residue two, set $u=(1,-1,-1,1)^\top$ and $v=(1,1,1,1)^\top$. The upper off-diagonal blocks in the displayed partition order are $uu^\top,-vu^\top,vv^\top$, obtained by multiplying the signs of the initial and alternating overlaps. Since $u^\top v=0$ and both squared norms are $4$, these act on three orthogonal pairs of directions with eigenvalues $\pm4$ and leave six zero directions. This gives the formula in every residue class.
+
+Since $S_n\preceq\lambda_n\Pi_s$ for both parities, $A_s\succeq c_nC_n$. In particular $0<c_n\le1$, using the fact that both process operators have the same trace. Write $R_s=A_s-c_nC_n\succeq0$. For any deterministic tester normalization the products $C_n\otimes R_t$ and $R_s\otimes C_n$ have total probability $1-c_n$ by linearity, and $C_n\otimes C_n$ has probability one. Expand the positive all-change branch as
+
+$$
+A_s\otimes A_t=c_n C_n\otimes R_t+c_n R_s\otimes C_n+c_n^2 C_n\otimes C_n+R_s\otimes R_t.
+$$
+
+In the first term the process depends only on the right bit, and the left bit is uniform, so the joint success is at most half the term's mass. The second term has the same property for the right bit, and the third has neither bit, so its joint success is exactly one quarter of its mass. The remaining positive terms contribute nonnegative error. Thus $E_n\ge p_N[c_n(1-c_n)+3c_n^2/4]$, as stated. At $n=1$ this gives $3/4$, the exact single-call error. It excludes perfect discrimination at every finite deterministic call budget, including strategies with a bounded stopping time that can be padded with ignored calls.
+
+Since the maximally entangled probe gives an admissible parallel strategy, $E_n\le E_n^{\rm Choi}$. With $\lambda_n\to1$, the two bounds imply
+
+$$
+\log(10/7)\le\liminf_{n\to\infty}-\frac{\log E_n}{n}\le
+\limsup_{n\to\infty}-\frac{\log E_n}{n}\le\log(10/3).
+$$
+
+The same bounds hold for the fully optimized parallel experiment by inclusion of the three strategy classes. The optimal causal and parallel error exponents within these intervals remain to be determined.
+
+### The same achievable exponent with classical feedback
+
+This exponent is attainable even when the apparatus measures each fresh Choi output immediately. In the native-basis equality table above, accept a candidate parity pair for the current gap exactly when the two equality indicators coincide. A correct candidate is always accepted, a candidate with one wrong bit is accepted with probability $a=7/10$, and a candidate with both wrong bits with probability $b=5/8$. The next equality category has its tabulated distribution conditional on the past and any initial actual label, which follows from the independent reset flag and the uniform new reports on each mismatched side.
+
+Choose a private uniform $R\in\mathbb F_2^2$ and visit the candidates in order $R,R+01,R+10,R+11$. The first call at a new candidate supplies the starting report. Each later call tests the candidate using the previous and current reports. Upon rejection, advance immediately and clear the report. The next call is another setup call. After exactly $n$ calls, output the current candidate, even if it was reached just after the final rejection. The actual candidate cannot be rejected. All calls use fresh maximally entangled ququart probes with local measurements in the chosen native parity bases. Classical memory consists of the translation, candidate cursor and most recent pair of labels or an empty marker.
+
+For $q\in\{a,b\}$ let $C_q=1+G_q$, with $\Pr(G_q=k)=(1-q)q^{k-1}$ for $k\ge1$. This is the number of calls consumed by a wrong candidate, including setup. The conditional distribution of each new test is independent of the preceding reports, including at a random new-candidate start, so successive wrong-candidate lifetimes are independent given the true and initial reference bits. The private translation makes the true candidate's position uniform on four positions. Its predecessor lifetime sums have laws $0,C_a,C_a+C_b,C_b+C_a+C_a$, with independent copies in the sums. The resulting fixed-budget error $e_n^{\rm seq}$ is
+
+$$
+e_n^{\rm seq}=\frac{\Pr(C_a>n)+\Pr(C_a+C_b>n)+\Pr(C_b+C_a+C_a>n)}4.
+$$
+
+If $F_q(z)=(1-q)z^2/(1-qz)$, the probability generating function of $C_q$, summing the tails yields
+
+$$
+\sum_{n\ge0}e_n^{\rm seq}z^n=\frac{3-F_a(z)-F_a(z)F_b(z)-F_a(z)^2F_b(z)}{4(1-z)}.
+$$
+
+The generating function has a double pole at $1/a$ and a simple pole at $1/b$, with pole part $-342675/[24010(1-az)]+3750/[2401(1-az)^2]+1728/[125(1-bz)]$. The remaining polynomial has degree at most two. Extracting coefficients gives $e_0^{\rm seq}=e_1^{\rm seq}=3/4$, $e_2^{\rm seq}=27/40$, and for $n\ge3$,
+
+$$
+e_n^{\rm seq}=\frac{7500n-61035}{4802}(7/10)^n+\frac{1728}{125}(5/8)^n
+\sim\frac{3750}{2401}n(7/10)^n.
+$$
+
+The leading term proves the exponent $\log(10/7)$ per call with a fixed amount of classical memory and no coherent memory between calls. The finite-budget error is the same for each true block and each initial gate label.
+
+### Exact recovery with an unbounded stopping time
+
+The finite-budget converse is compatible with zero error at a finite expected cost. Repeat the disjoint-pair experiment above, keeping the set of hidden blocks compatible with every observation. Stop at the first singleton and report it. Let $\tau$ count pairs until that event. For each true block and integer $m\ge0$,
+
+$$
+\Pr(\tau>m)=3(3/5)^m-2(2/5)^m,
+\qquad \mathbb E[\tau]=\frac{25}{6}.
+$$
+
+Indeed each false block survives $m$ observations with probability $(6/10)^m$, by the twofold support intersection. Any two or all three false blocks survive simultaneously with probability $(4/10)^m$. Inclusion-exclusion gives the tail formula. The tail tends to zero and summing it for $m\ge0$ gives $3/(1-3/5)-2/(1-2/5)=25/6$. The true block always survives, so the terminating decision has zero error with probability one. This strategy uses exactly $25/3$ ordinary calls in expectation. Its memory can be bounded independently of $\tau$ by preparing and measuring one pair at a time and retaining a four-bit mask of compatible blocks. For any deterministic finite cap, the probability of reaching the cap before resolution remains positive.
+
+## Physical Clifford reduction of the native tester cones {#ou-native-clifford-tester-reduction}
+
+`MODEL / ARGUED` Retain the $n$-call native model above. The bilateral gate is unitarily equivalent to two spin gates with quaternion coordinates $q_0 I-i(q_1X+q_2Y+q_3Z)$. On each side the two parity bases are the projective Pauli cosets of $C=(I-i(X+Y+Z))/2$ and $C^\dagger$. In the physical Choi space, collective input and output Pauli actions on each side and common Clifford conjugations give an exact symmetry reduction of the causal and parallel tester optimization. The reduced affine tester constraints are the transforms of their physical constraints.
+
+Multiplying every gate in a one-sided history by a fixed Pauli on the left or right permutes its labels within a parity basis and preserves all reset equalities. Conjugating every gate by a fixed Clifford permutes the three unsigned coordinate axes. The parity of this permutation determines whether the native sign product is preserved or reversed, because the signed axis permutation is orientation preserving. Each such action on the Choi operator arises from known one-wire input and output unitaries in every slot, so it preserves positivity, all recursive partial-trace equations of ordinary causal testers, and parallel input-state normalization. Averaging a tester over these actions, with the report labels permuted along with the hidden bits, preserves its score. An individual effect with report $00$ needs only be invariant under the subgroup fixing $00$. The other effects are obtained by conjugations flipping the respective bits. An upper dual operator can be averaged over the full group when the objective and all four domination constraints are invariant.
+
+### Odd call count
+
+For odd $n$, put $D=2^{n-1}$ and $d=D^2$. On the physical spin space of one wire history the collective $X^{\otimes n}$ and $Z^{\otimes n}$ anticommute. Pair eigenvectors of the latter by the former to obtain a unitary identification with $\mathbb C^2\otimes\mathbb C^D$, under which the collective matrices become $X\otimes I_D$ and $Z\otimes I_D$. Also $Y^{\otimes n}$ becomes $(-1)^{(n-1)/2}Y\otimes I_D$. Averaging over collective Paulis separately on input and output retains only the identity on the two-dimensional factors, leaving one side's Choi multiplicity space of dimension $d$.
+
+For a one-qubit Clifford $g$, write $g_\epsilon=g$ if $n\equiv1\pmod4$ and $g_\epsilon=\bar g$ if $n\equiv3\pmod4$. Its tensor power in the chosen coordinates equals $g_\epsilon\otimes R(g)$, because their conjugation actions on $X\otimes I_D$, $Z\otimes I_D$ agree. The residual factor $R(g)$ is unitary and obeys the representation product law. The collective Paulis have scalar residual factors, and scalar phases cancel on $R(g)\otimes\overline{R(g)}$. Consequently this Choi multiplicity representation descends to the six unsigned-axis permutations, $S_3$.
+
+Use the identity, $C$, and $S=\operatorname{diag}(1,i)$ as representatives of the identity, three-cycle and transposition conjugacy classes. Their trace magnitudes are $2,1,\sqrt2$. Taking traces of the tensor factorization gives the character $(d,1,D)$ on these three classes. The trivial, sign and standard characters on them are $(1,1,1)$, $(1,1,-1)$ and $(2,-1,0)$. Their multiplicities are therefore
+
+$$
+m=\left(\frac{d+2+3D}{6},\frac{d+2-3D}{6},\frac{d-1}{3}\right).
+$$
+
+A fully invariant two-sided operator is described by nine Hermitian multiplicity matrices of orders $m_i m_j$, each tensored with identity on the corresponding product of irreducible representation spaces. A seed effect or a seed dominance residual commutes with the two independent cyclic subgroups of order three. The one-sided charge multiplicities are
+
+$$
+a=\left(\frac{d+2}{3},\frac{d-1}{3},\frac{d-1}{3}\right),
+$$
+
+by the restricted character $(d,1,1)$. Thus there are nine possible seed positivity blocks of orders $a_i a_j$. Zero-size blocks are omitted. At $n=1$ only the scalar remains. At $n=3$ these vectors are $(5,1,5)$ and $(6,5,5)$, giving largest blocks of orders $25$ and $36$ respectively.
+
+The gauge identification can be chosen as the real permutation of computational basis vectors
+
+$$
+|g,z_1,\ldots,z_{n-1}\rangle\longmapsto |g+z_1,\ldots,g+z_{n-1},g+\sum_i z_i\rangle,
+$$
+
+with binary additions. Its inverse uses $g$ equal to the sum of all physical bits. A reduced Pauli with binary $X,Z$ exponents $u,v\in\mathbb F_2^{n-1}$ and identity on the gauge decodes to physical exponents $(u,\sum_i u_i)$ and $(v+(\sum_i v_i)\mathbf1,\sum_i v_i)$, respectively. This follows by applying the coordinate map to bit translations and pulling characters back by its inverse. Decode each of the four physical spin rails this way. For a causal tester with effects $T_{st}=(I_{16}/4)\otimes M_{st}$ in these coordinates, the reduced sum $M_*=\sum_{st} M_{st}$ has trace $d$. Its Pauli coefficients vanish precisely at the decoded strings forbidden by the recursive normalization, namely those whose last nonidentity output factor $B_j$ has all later input and output factors equal to identity. All strings with identity on the gauge exhaust the remaining coefficients, and the gauge-dependent coefficients already vanish. Thus these conditions are equivalent to the recursive affine constraints by the same partial-trace argument used for three calls. Positivity of the effects makes their sum and the recursive marginals positive, so the ordinary tester realization applies. For the parallel tester the reduced condition instead has the exact form $M_*=I_{\text{retained output}}\otimes\sigma$ with $\sigma\succeq0$ and $\operatorname{tr}\sigma=1$. The physical input density is $(I_4/4)\otimes\sigma$.
+
+For a parallel input density the residual one-wire representation may be computed with the same representatives. The matrices $R(C)$ and $R(S)$ obey $R(C)^3=I$ and $R(S)^2=I$ because $C^3=-I$ and $S^2=Z$. Their conjugacy relation holds up to a scalar since the projective Pauli quotient is $S_3$, and $\operatorname{tr}R(C)=1$ forces that scalar to be one. The character is $(D,1,\eta\sqrt D)$ where $\eta=(-1)^{\lfloor(n+1)/4\rfloor}$, obtained from $\operatorname{tr}R(S)=(1+i)^n/\operatorname{tr}S_\epsilon$. The corresponding input multiplicities are $(D+2+3\eta\sqrt D)/6$, $(D+2-3\eta\sqrt D)/6$ and $(D-1)/3$. Their two-sided products give the density blocks.
+
+### Even call count
+
+For even $n\ge2$, put $D=2^{n-2}$, $d=D^2$, and $\varepsilon=(-1)^{n/2}$. The collective $X,Z$ commute. Their simultaneous eigenspaces each have dimension $D$, by the rank formula for $(I+xX^{\otimes n})(I+zZ^{\otimes n})/4$ and the zero traces of the nonidentity product Paulis. The three axis eigenvalues $(x,y,z)$ are signs of product $\varepsilon$, since $(XZ)^{\otimes n}=\varepsilon Y^{\otimes n}$. Conjugation by a Clifford permutes the triple without signs, since $n$ is even. There is one fixed triple $f=(\varepsilon,\varepsilon,\varepsilon)$ and an orbit of three other triples, each distinguished by the one axis whose eigenvalue is $\varepsilon$.
+
+The independent physical Pauli averages on input and output decompose a one-sided Choi operator into blocks indexed by ordered pairs of these sectors, each of dimension $d$. The simultaneous Clifford permutation action on ordered pairs has five orbits. The orbit representatives are $(f,f),(f,b),(b,f),(b,b),(b,c)$ with $b,c$ distinct nonfixed sectors. Their sizes are $1,3,3,3,6$ and their stabilizers are $S_3,C_2,C_2,C_2,\{1\}$. Within each orbit the operator is determined by its representative, which must commute with the representative's stabilizer.
+
+The restricted trace on a sector with signs $(x,y,z)$ is
+
+$$
+\operatorname{tr}(P_{xyz}g^{\otimes n})=\tfrac14\big[(\operatorname{tr}g)^n+x(\operatorname{tr}Xg)^n+y(\operatorname{tr}Yg)^n+z(\operatorname{tr}Zg)^n\big].
+$$
+
+This follows by expanding the sector projector. For $C$ the scalar trace is $1$ and the three other traces are $-i$, so the trace on $f$ is $1$. For the transposition $S$ the scalar and $Z$ traces are $1+i,1-i$, while the other two vanish. At $f$ and the nonfixed sector distinguished by $Z$ the trace is $(1+i)^n/2$, of modulus $\sqrt D$. These two sectors are fixed by $S$. On the corresponding Choi ordered pairs the representation traces multiply with complex conjugation on the input factor. On $(f,f)$ the resulting $S_3$ character is $(d,1,D)$ as above. On each of the three $C_2$ orbit representatives the two traces are $(d,D)$ using the same choice of $S$. The square of this action is the identity on the pair block because both $Z$ eigenvalues equal $\varepsilon$. At $(f,f)$ every collective Pauli scalar cancels between input and output, giving the actual quotient representation.
+
+The one-sided full invariant algebra thus has the following multiplicity block orders.
+
+| Orbit | Multiplicity orders |
+|---|---|
+| $(f,f)$ | $(d+2+3D)/6$, $(d+2-3D)/6$, $(d-1)/3$ |
+| $(f,b),(b,f),(b,b)$ | $(d+D)/2$, $(d-D)/2$ for each |
+| $(b,c)$, $b\ne c$ | $d$ |
+
+For a seed operator invariant under the three-cycles, the fixed pair $(f,f)$ has charge orders $(d+2)/3,(d-1)/3,(d-1)/3$. The remaining pairs form five orbits of size three with trivial stabilizers and each contributes one block of order $d$. The two-sided block orders are the pairwise products of these one-sided lists. In both the full and seed reductions the greatest possible order is $d^2=16^{n-2}$. The physical causal equations continue to constrain the collection of these blocks together.
+
+The parallel input density can also be reduced using the four wire sectors. The fixed-sector three-cycle matrix $C_f$ satisfies $C_f^3=I$ and has trace one. Rescaling the transposition generator by $i^{-n/2}$ gives an involution of trace $\sqrt D$. The conjugacy relation follows from the trace-one three-cycle as in the odd case. Hence the fixed-sector multiplicities are $(D+2+3\sqrt D)/6$, $(D+2-3\sqrt D)/6$ and $(D-1)/3$. The nonfixed orbit has an involution with multiplicities $(D+\sqrt D)/2,(D-\sqrt D)/2$. All orbit blocks are related by the physical Clifford action. At $n=2$ the four wire sectors are one-dimensional, in contrast with the odd-call tensor-factor decomposition.
+
+### Temporal Fourier form and exact sector ranks
+
+Let $V=\mathbb F_2^2$ label the gate bases as above, and use all temporal matrix operations in $\mathbb F_2$. For $m\ge0$ let $D_m$ be the $m\times(m+1)$ incidence matrix $(D_m x)_j=x_j+x_{j+1}$, and $A_m=D_mD_m^\top$, the adjacency matrix of a path. The equations $A_m v=0$ force the even coordinates to vanish and all odd coordinates to agree, with the last equation forcing the odd coordinates to vanish exactly when $m$ is even. For even $m$ the inverse $B_m=A_m^{-1}$ satisfies
+
+$$
+(B_m)_{ij}=\begin{cases}1,&i\text{ odd},\ j\text{ even},\ i<j,\text{ or the transposed case},\\0,&\text{otherwise}.\end{cases}
+$$
+
+Direct multiplication gives $A_mB_m=I$. Define $U_m[d,e]=2^{-m}(-1)^{\sum_{ij}(B_m)_{ij}d_i\cdot e_j}$ on $V^m$ for even $m$, including the scalar $U_0=1$. Thus $U_m$ is a Fourier involution for a nondegenerate alternating temporal form.
+
+For odd $n$, take $m=n-1$ and coordinates $g=\sum_i x_i$, $d=D_m x$. Their inverse is $x_i=g+\sum_{j\text{ even}}d_j+\sum_{j<i}d_j$ on each side. The row Gram matrix of the coordinate transformation equals $\operatorname{diag}(1,A_m)$, so the Fourier kernel in these coordinates factors exactly as $F\otimes U_m$. The support $Q_{00}$ depends only on the increments, and its reduced projector $\Pi$ has rank $10^m$. Let $\Pi_{st}=(U_m^s\otimes U_m^t)\Pi(U_m^s\otimes U_m^t)$. After grouping the two $g$ registers, $Q_{st}=I_{16}\otimes\Pi_{st}$ and $W_{st}=4^nQ_{st}/(16\cdot10^m)$. For $n=3$ this is precisely the two-increment Fourier swap.
+
+For even $n$, take $m=n-2$ and retain the two charge coordinates $g=\sum_{i<n}x_i$, $c=\sum_i x_i$ with the first $m$ increments $d$. Write $\eta(d)=\sum_{j\text{ odd}}d_j$. The inverse on $i<n$ is the same as the odd formula, while $x_n=c+g$. In particular the last increment is $c+\eta(d)$. The row Gram matrix on $(g,c)$ is $\begin{pmatrix}1&1\\1&0\end{pmatrix}$ and is orthogonal to the increment rows, whose Gram matrix is $A_m$. Its inverse on $(g,c)$ is $\begin{pmatrix}0&1\\1&1\end{pmatrix}$. Thus after Fourier transforming the $g$ register and denoting its coordinate by $p$, a parity change sends
+
+$$
+|p,c\rangle\otimes |v\rangle\longmapsto(-1)^{p\cdot c}|c,p\rangle\otimes U_m|v\rangle.
+$$
+
+This identity follows by summing the two $g$ Fourier characters in the kernel. All four projectors share the 256 sectors $(p_L,c_L,p_R,c_R)\in V^4$, each of dimension $16^m$. In such a sector define $a_0=c_L,a_1=p_L,b_0=c_R,b_1=p_R$. The block of $Q_{st}$ is the conjugate by $U_m^s\otimes U_m^t$ of the coordinate projector on increments $(d,e)$ satisfying $(d_j,e_j)\in\mathcal A$ for $1\le j\le m$ and $(a_s+\eta(d),b_t+\eta(e))\in\mathcal A$, where $\mathcal A=\{(0,0)\}\cup\{(u,v):u,v\ne0\}$. The phases on the charge coordinates cancel in conjugation.
+
+Write $k=n/2$, $q=5^{-k}$, and $\alpha(a)=3$ at $a=0$ and $-1$ otherwise. The exact rank of this block is
+
+$$
+R(a_s,b_t)=\frac{10^{n-1}}{16}\left[1+(-1)^k q(\alpha(a_s)+\alpha(b_t))+q\alpha(a_s)\alpha(b_t)\right].
+$$
+
+Indeed the $k-1$ even-numbered gaps can be chosen in $10^{k-1}$ ways. The remaining $k$ odd-numbered gap increments, including the last one, must sum to $(a_s,b_t)$. Uniform increments on $\mathcal A$ have Fourier eigenvalues $1,-1/5,1/5$ for a character trivial on both, nontrivial on just one, or nontrivial on both factors. Fourier inversion on $V^2$ gives the displayed $k$-fold convolution count. If $k$ is even, the rank at $(0,0)$ is $10^{n-1}(1+15q)/16$, with all other ranks $10^{n-1}(1-q)/16$. If $k$ is odd, the ten pairs in $\mathcal A$ have rank $10^{n-1}(1+3q)/16$, and the other six have rank $10^{n-1}(1-5q)/16$. The latter vanish only at $n=2$. Summing over the sectors gives $16\cdot10^{n-1}$. These are the exact support ranks of the Choi projectors, with the process eigenvalues obtained by the factor $4^n/(16\cdot10^{n-1})$.
+
+The temporal Fourier changes above transform process operators across all time slots. The physical symmetry reduction separately ensures that the original tester normalization is preserved. In particular, arbitrary independent permutations of the nonzero increment labels cannot be substituted for the allowed physical wire symmetries.
+
+### Fixed-degree trace moments by a finite transfer matrix
+
+For any fixed length $\ell\ge1$ and cyclic word of hypotheses $h_1,\ldots,h_\ell$, put $h_{\ell+1}=h_1$, $\delta_j=h_j+h_{j+1}$ and $f_{st}=F^s\otimes F^t$. For $z=(z^1,\ldots,z^\ell)\in(V^2)^\ell$ with $z^{\ell+1}=z^1$ define
+
+$$
+L=2^{\sum_j|\delta_j|},\qquad \nu(z)=L\prod_{j=1}^\ell f_{\delta_j}[z^j,z^{j+1}],\qquad
+E[z,w]=\prod_{j=1}^\ell\mathbf1_{\mathcal A}(w^j+z^j).
+$$
+
+Here $|\delta_j|$ is the number of its nonzero bits. The integer $\nu(z)$ belongs to $\{0,1,-1\}$. Put $T=E\operatorname{diag}(\nu)$ and let $\mathbf1$ be the all-ones column. Then for every $n\ge1$,
+
+$$
+\operatorname{tr}(Q_{h_1}\cdots Q_{h_\ell})=L^{-n}\nu^\top T^{n-1}\mathbf1.
+$$
+
+To prove this identity, write each $Q_h=F_h^{\otimes n}Q_{00}F_h^{\otimes n}$ with $F_h=f_h$. Inside the cyclic trace, adjacent Fourier factors combine into $f_{h_j+h_{j+1}}^{\otimes n}$. Expand in the coordinate basis of the $\ell$ copies of the retained path set. At each time slot the product of the $\ell$ cyclic Fourier entries is $\nu(z)/L$. From one slot to the next all $\ell$ increments must belong to $\mathcal A$, giving $E[z,w]$. The initial site weight and the successive transition-site weights sum to the displayed matrix product. The matrix order $16^\ell$ is fixed independently of $n$, with at most $10^\ell$ nonzero entries in each row. For fixed $\ell$ the numerator is therefore computable using $O(n160^\ell)$ signed integer additions on integers of $O(\ell n)$ bits. By the characteristic polynomial of $T$, the sequence also satisfies a constant-order linear recurrence. Every fixed-degree polynomial trace in the four noncommuting projectors has this property, while the full tester constraints retain their dependence on the number of slots.

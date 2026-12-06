@@ -798,3 +798,73 @@ $$
  e_*(\delta)=1-4h^2-\tfrac23h^3-\tfrac{37}3h^4+\tfrac{260}9h^5
  +\tfrac{56087}{405}h^6-\tfrac{225817}{405}h^7-\tfrac{2631436}{8505}h^8+O(h^9).
 $$
+
+### Composable information in the squared projective overlap
+
+`ARGUED` Use the rational projective circle from `Omega.Projective.Circle` at the pinned OmegaMath revision. Write a nonzero coordinate pair as \(z=q+ip\) and identify common nonzero rational scalings. The group is \(G=\mathbb Q(i)^\times/\mathbb Q^\times\). Its composition is the pinned `Coordinates.mul`. The pinned `kappa` reads \(q^2/(p^2+q^2)\). Thus the two pairs \((1,2)\) and \((-1,2)\) both read \(4/5\). Composing each with \((1,2)\) gives \((4,3)\) and \((0,5)\), with overlaps \(9/25\) and \(1\). Both compositions have finite log overlap, and their difference is \(\log(5/3)\). [Pinned coordinate product](https://github.com/the-omega-institute/omegamath/blob/c64650600c048fead65474535c97ea3586d63c28/src/OmegaMath/Projective/Circle/Identity.lean#L22-L32) · [Pinned overlap and Cayley composition](https://github.com/the-omega-institute/omegamath/blob/c64650600c048fead65474535c97ea3586d63c28/src/OmegaMath/Projective/Circle.lean#L212)
+
+The largest group-valued quotient determined by the overlap is the rational norm square class
+$$
+ \nu([z])=[|z|^2]\in\mathbb Q_{>0}^\times/\mathbb Q_{>0}^{\times2}.
+$$
+The norm is multiplicative and changing the representative multiplies it by a rational square. For \(q\ne0\), the overlap determines \(\nu\) through \(p^2+q^2=q^2/\kappa\). For \(q=0\), the norm is already a square.
+
+To prove universality, let a group homomorphism have values determined by \(\kappa\). It identifies each \([z]\) with \([\bar z]=[z]^{-1}\), so it kills \(G^2\). This subgroup is exactly the kernel of the norm class. If the norm of \(z\) is a square, rescale by a rational so that \(u\bar u=1\). The class of \(u=-1\) is the identity. Otherwise \(w=1+u\) satisfies \(w/\bar w=u\), hence \([w]^2=[u]\). Conversely the norm of every square is a square. The first isomorphism theorem gives the asserted factorization. The same conclusion applies to any multiplicative target in which the image is a group.
+
+The norm classes are precisely the finite products of the classes of \(2\) and primes \(p\equiv1\pmod4\). For a prime \(p\equiv3\pmod4\), divisibility of an integral sum of two squares forces both coordinates divisible by \(p\), so its valuation is even. Each allowable prime is itself a norm by \(2=1^2+1^2\) and the sum-of-two-squares theorem. The parity choices are independent by unique factorization in \(\mathbb Q\).
+
+The squares are dense in the rational projective circle in its real topology. Indeed rational points are dense in the real projective circle and squaring is continuous and surjective on the real circle. Therefore every continuous group-valued overlap quotient with Hausdorff target is constant. Each norm-class fiber is a coset of the dense square subgroup and is itself dense. For any positive absolute overlap error, two distinct norm classes admit a common reported overlap. Thus the prime parities are available for exact rational states and have no uniform positive-noise recovery margin from overlap alone.
+
+If the primitive integer coordinates satisfy \(\max(|p|,|q|)\le B\), the least overlap gap \(d_B\) between different norm classes is
+$$
+ d_1=\tfrac12,\qquad d_2=\tfrac15,\qquad
+ d_B=\frac{2B-1}{(B^2+1)((B-1)^2+1)}\quad(B\ge3).
+$$
+For the upper bound at \(B\ge3\), use \((p,q)=(1,B)\) and \((1,B-1)\). The product of their norms is \((B(B-1)+1)^2+1\), which lies strictly between consecutive squares, so the classes differ. Direct enumeration gives the values through \(B=3\). For \(B=2\), an endpoint overlaps closest to a point of norm class \([5]\).
+
+For \(B\ge4\), split the overlaps at \(1/2\), which itself occurs. Swapping coordinates preserves gaps and norm classes. A pair spanning the split has gap equal to the sum of the two gaps to \(1/2\). It therefore suffices to bound distinct overlaps for nonnegative slopes \(p/q,r/s\le1\). A pair containing slope zero has gap at least \(1/(B^2+1)\). For equal denominators \(q=s\), the sine of the angular difference is at least \(1/(2q)\) by the determinant bound, and the sine of the sum is at least \(2q/(q^2+1)\). Their product, the overlap gap, is again at least \(1/(B^2+1)\).
+
+For distinct denominators and positive slopes, put \(a=p/q\), \(b=r/s\). The gap is at least
+$$
+\frac{a+b}{qs(1+a^2)(1+b^2)},
+$$
+since the absolute determinant is at least one. On \([1/q,1]\times[1/s,1]\) this expression has its minimum at a corner. In each coordinate its derivative can only change from positive to negative. If one denominator equals one, the corner bound is at least \(1/(2B)\). For distinct \(q,s\ge2\), either mixed corner is at least the corner \((1/q,1/s)\). After taking the difference for \((1/q,1)\), the sign is that of \((s-1)((q-1)s-q-1)\), which is nonnegative, and the other case exchanges \(q,s\). The corner \((1/q,1/s)\) gives \((q+s)/((q^2+1)(s^2+1))\), decreasing in both denominators and hence minimized at \(B,B-1\). The remaining corner \((1,1)\) gives \(1/(2qs)\ge1/(2B(B-1))\). This is at least the claimed \(d_B\) when \(B\ge4\), since with \(A=B(B-1)\) one has \((A+1)^2+1-2A(2B-1)=A(B-1)(B-4)+2\ge0\). This completes the lower bound.
+
+The sharp uniform error threshold under this finite prior is \(d_B/2\sim B^{-3}\), with strict inequality required for unique recovery of the norm class.
+
+For the native bilateral gates, the phase circle \(\mathbb C_i\) gives one exact restriction on these parity classes. A gate word acts as \(z\mapsto lz\bar r\) for signed Hurwitz units \(l,r\). If it maps all of \(\mathbb C_i\) into itself, then \(l\bar r=\lambda\in\mathbb C_i\) by evaluation at one. Evaluation at \(i\) gives \(ri\bar r=\pm i\). A Hurwitz half-unit sends the \(i\)-axis to the \(j\)- or \(k\)-axis. Hence \(r\) belongs to the eight coordinate units and \(\lambda\in\{\pm1,\pm i\}\). The induced map is \(\lambda z\) or \(\lambda\bar z\), so it preserves the rational norm class. Projectively all four possibilities occur. Taking two gates with a common right factor produces pure left action by a quotient of half-units, and conversely for the right action. The quotients realize \(i\) and \(j\), since for each coordinate unit there is a half-unit with negative corresponding coordinate whose product with that unit is again a half-unit of positive real part. The signed Hurwitz group is finite, so inverses are realized by repeated gates. This argument concerns words preserving the entire phase circle. [Pinned bilateral gate definition](https://github.com/the-omega-institute/trureturing-books/blob/7be698fa4c787419811eff87d031ac4851e9fb87/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+On words preserving this circle, the overlap changes only by \(\kappa\mapsto1-\kappa\) or stays fixed, so the sign ambiguity survives those continuations. A single native probe outside this stabilizer recovers the missing sine coordinate. Take \(l=(1-i-j-k)/2\) and \(r=(1-i-j+k)/2\). The \(i\) component of the normalized Hopf vector of \(lz\bar r\) is \(2pq/(p^2+q^2)\), by quaternion multiplication. Together with \(2\kappa-1\), it recovers the full signed Cayley point, which composes by the pinned circle law. One added scalar is necessary because \(z\) and \(\bar z\) can have distinct signed Cayley points at the same overlap. The probe requires access to a common registered \(i\)-axis after the bilateral gate.
+
+The generators with odd prime index are the split primes of \(\mathbb Q(i)\). Their weighted count satisfies
+$$
+2\sum_{p\le x,\ p\equiv1\pmod4}\log p
+=\sum_{2<p\le x}\log p+\sum_{2<p\le x}\chi_{-4}(p)\log p,
+$$
+where \(\chi_{-4}\) is the nontrivial character modulo four. The pinned ordinary Riemann hypothesis controls the first sum through the ordinary prime explicit formula. A square-root estimate for the second sum requires a separate twisted estimate, for example from the explicit formula for \(L(s,\chi_{-4})\) under its Riemann hypothesis. This locates the analytic input needed to count the parity generators quantitatively.
+
+### Recovering bounded norm parity from two Hopf clocks
+
+`MODEL / ARGUED` Let \((p,q)\) be a primitive nonzero integer pair with \(\max(|p|,|q|)\le B\), identified up to common sign. Write \(N=p^2+q^2\). The unknown is its rational norm square class \([N]\). Assume the compensated signed Gaussian zero-tail instrument accepts the normalized projective log overlap as the registered intercept, with unit gain and zero offset. At base carrier \(z\ge10^8\), \(0<d\le10^{-8}\), use the linked registration prior and carrier range \([z,1.008z]\). Assume the same relative coefficient, timing and amplitude budgets as in the joint registration theorem. [Gaussian joint registration](appendix-h-gaussian-clock-joint-registration.md) · [Normalized Hopf log overlap](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-haar-logarithmic-radial-clock)
+
+Conjugate the unit spinor \((q+pi)/\sqrt N\) by the native bilateral gate with both halves \(u=(1+i+j+k)/2\). Its output is \((q+pj)/\sqrt N\). The Hopf vector is \(Xi-Yk\), where \(X=(q^2-p^2)/N\) and \(Y=2pq/N\). Thus one reference with Hopf vector \(i\) realizes the original scalar squared overlap \(\kappa=q^2/N\). For two signed readings, instead use the fixed reference Hopf directions \((3i+4j)/5\) and \((4j-3k)/5\). Each direction \(n\) has the normalized rational-coordinate lift of \(1-ni\), since \((1-ni)i=n(1-ni)\). The registered overlaps are \((1+3X/5)/2\) and \((1+3Y/5)/2\). They lie in \([1/5,4/5]\), so both normalized log clocks lie in \([0,1]\), including when \(q=0\). [Pinned bilateral gate definition](https://github.com/the-omega-institute/trureturing-books/blob/7be698fa4c787419811eff87d031ac4851e9fb87/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3) · [Hopf ray kernel](https://github.com/the-omega-institute/trureturing/blob/5ef7a34f156e56f54923e48f88e534425e390ed3/D5/S3/Quantum/AURICOmega/QuaternionRayKernel.lean#L84-L88)
+
+For \(B\ge3\), put \(N_B=B^2+(B-1)^2\). The minimum Euclidean distance of distinct norm classes in the signed Cayley circle is
+$$
+ D_B=\frac{2}{\sqrt{N_BN_{B-1}}}.
+$$
+The chord between primitive pairs \((p,q),(r,s)\) has length \(2|ps-qr|/\sqrt{(p^2+q^2)(r^2+s^2)}\). The closest rays are adjacent in projective angular order. Swapping the two coordinates and changing signs reduces one adjacent sector to the Farey sequence of order \(B\) on \([0,1]\). These symmetries preserve the norm class. Neighboring fractions have determinant one and distinct denominators, apart from the endpoints at order one. The largest product of their norms is \(N_BN_{B-1}\). Indeed, fractions strictly between zero and one with denominator \(q\) have norm at most \(q^2+(q-1)^2\). Each endpoint has norm at most two. The two fractions \((B-2)/(B-1)\) and \((B-1)/B\) attain the largest product. The norms of determinant-one neighbors multiply to \((pr+qs)^2+1\), so their classes differ. For \(B=1,2\) the corresponding squared distances are \(2\) and \(2/5\).
+
+On each signed coordinate \(v\in[-1,1]\), the clock \(f(v)=-\tfrac12\log((1+3v/5)/2)\) has derivative magnitude between \(3/16\) and \(3/4\). The Euclidean separation of the two-clock catalogue is therefore at least \(3D_B/16\). Recover each intercept to error less than \(0.027/z\) by the existing joint spectral calibration. The nearest two-clock catalogue value then has the correct norm class whenever
+$$
+ 2\sqrt2\,(0.027)/z < 3D_B/16.
+$$
+This gives a carrier of order \(B^2\). If the gain and additive offset are common but unknown, a third run at the known zero log overlap anchors the offset. Using the same gain estimate clipped to \([0.99,1.01]\), each clock error is then less than \((0.054+0.0453)/(0.99z)\). The order is unchanged.
+
+A matching lower order holds for these two fixed clocks in the same timing model. The determinant-one extremizers differ in each registered intercept by at most \(3D_B/4\). At every carrier \(W\le1.008z\), timing errors of half the corresponding difference and opposite signs align the effective arguments exactly if \(3D_B/4\le 2/[500(1.008z+1)]\). This gives a common report in both acquisitions at all nominal settings, even with exact coefficients and amplitudes and adaptive selection. A reference with zero log overlap has the same true value for both classes and leaves the collision intact.
+
+For comparison, the single untilted reference has minimum gap in finite log overlap, for \(B\ge4\),
+$$
+ g_B=\tfrac12\log\frac{1+(B-1)^{-2}}{1+B^{-2}}\sim B^{-3}.
+$$
+Among two finite overlaps strictly below one, the larger is at most \(B^2/(B^2+1)\). Their absolute difference is at least the previously proved \(d_B\), so their logarithmic ratio is minimized by the pair \((1,B)\), \((1,B-1)\). Its classes differ. A pair involving overlap one has log gap at least \(\tfrac12\log(1+B^{-2})\), which exceeds \(g_B\) for \(B\ge4\), since \((B/(B-1))^2<2\). Both minimizing log clocks lie in the registered range. The same timing cancellation gives a carrier lower bound of order \(B^3\), and the intercept estimate recovers the finite class above that order. The paired protocol improves the order by retaining both signed phase coordinates. It uses the physical identification of each measured Hopf log overlap with its Gaussian register. [Exact gate and separation replay](https://github.com/the-omega-institute/trureturing-experiments/pull/942)
