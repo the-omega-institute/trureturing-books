@@ -789,3 +789,30 @@ For $z=rX$ on compact positive $r$ intervals, $v(z)\sim4C_1/(\sqrt z\log z)$ uni
 For the parallel value, the same fractional-linear change of variables turns the limiting problem into minimizing the supremum of a monic polynomial of degree $k-1$ with continuous weight $W(y)=2^{2-k}\sqrt{1-y^2}\sqrt{K_g((1+y)/(1-y))}$ on $[-1,1]$. It is positive inside and zero at the endpoints. Interpolation at fixed interior points bounds the coefficients on each bounded sublevel set and gives a positive minimum. Its weighted extrema alternate at $k$ interior points. For $k=1$ an interior maximizer suffices. Otherwise the two signs on the compact extremal set, separated by a positive distance, can be grouped into fewer than $k$ consecutive alternating runs. A polynomial with one root in each gap between runs, and a suitable overall sign, has degree at most $k-2$ and agrees in sign with the minimizer on the extremal set. Subtracting a small positive multiple reduces the maximum by compactness and contradicts minimality.
 
 Let $y_j$ be $k$ such points, $D_j=\prod_{i\ne j}(y_j-y_i)$, and $h_j=(W(y_j)|D_j|)^{-1}$. The leading-coefficient interpolation identity for the minimizing monic polynomial gives $\sum_j h_j=1/\sqrt{J_g}$, because the signs of its extremal values agree with those of $D_j$. For any monic competitor the same identity and weighted Cauchy–Schwarz give a mean square at least $J_g$ with probabilities proportional to $h_j$. This proves the parallel limiting scalar design. For the finite-$X$ lower bound, these $k$ fixed scaled points give bounded coefficients for each near-minimizer, and every subsequential limit satisfies $|p(-1)|=1$ as in the coalescing-cluster proof. The limiting extremal polynomial, scaled to the finite-$X$ constraint, gives a matching whole-axis upper bound by the uniform tails. Thus $J_{X,\parallel}\to J_g$, completing the joint limit.
+
+### The critical angular design for a single signed ordinate {#ou-native-signed-joint-angular-one}
+
+For a single atom, put $h=16C_1/g$. The parallel part of the critical-angle design has a unique limiting width $b_\parallel\sim s_h\sqrt X$, where $s_h$ is the root in $(1,\sqrt3)$ of
+$$
+ 2s_h^3+h s_h^2-2s_h-3h=0 .
+$$
+The perpendicular part uses $b_\perp\sim\sqrt X$. In the joint optimum the parallel information coefficient is $J_g=16s_h^3/[(s_h+h)(1+s_h^2)^2]$, and the parallel shot fraction is $4/(4+J_g)$.
+
+For $k=1$, the normalized numerator in the definition of $J_g$ has constant absolute value one. With $s=\sqrt r$, the expression to maximize is $16s^3/[(s+h)(1+s^2)^2]$. Its logarithmic derivative has the sign of $-(2s^3+h s^2-2s-3h)$ for $s>0$. The polynomial is negative for $0<s\le1$, positive for $s\ge\sqrt3$, and strictly increasing on $[1,\sqrt3]$. This gives the unique maximum and the formula for $J_g$. The perpendicular coefficient is $J_\infty=4$ by the unweighted design. Substitution into the joint allocation gives the displayed fraction.
+
+As $g\to\infty$, one has $h\to0$, $s_h\to1$ and $J_g\to4$. As $g\downarrow0$, division of the cubic by $h$ gives $s_h\to\sqrt3$ and $J_g\sim3\sqrt3 g/(16C_1)$ by evaluating its expression. These limits quantify how the parallel width and allocation change along the critical-angle family.
+
+### Endpoints of the critical-angle design {#ou-native-signed-joint-angular-limits}
+
+The parallel coefficient $J_g$ is strictly increasing and continuous for $g>0$. It tends to $J_\infty$ as $g\to\infty$. At the other endpoint it satisfies
+$$
+ \frac{J_g}{g}\longrightarrow
+ J_{\mathrm{edge}}
+ =\inf_{\deg p\le k-1,\ |p(-1)|=1}\sup_{r>0}
+   \frac{\sqrt r}{16C_1}w(r)^2p(r)^2,
+ \qquad 0<J_{\mathrm{edge}}<\infty.
+$$
+
+For strictness, take an extremal polynomial for the larger of two positive values of $g$. Its squared weighted maximum for the smaller value is attained at a positive finite $r$, since its weighted tails vanish. Writing $g_1<g_2$ and denoting the larger-parameter extremizer by $p_{g_2}$, this point gives $J_{g_1}\le K_{g_1}(r)w(r)^2p_{g_2}(r)^2<K_{g_2}(r)w(r)^2p_{g_2}(r)^2\le J_{g_2}$.
+
+On compact positive intervals, the weights $\sqrt{K_g}w$ depend continuously on $g$, and approach $w$ as $g\to\infty$. Their tails against bounded coefficient polynomials are controlled by those of $w$. For $g\downarrow0$, use $K_g(r)/g\le \sqrt r/(16C_1)$. Against bounded coefficient polynomials the limiting amplitude weight has size $O(r^{3/4})$ near zero and $O(r^{-1/4})$ at infinity. This bounds both normalized tails uniformly, and on compact positive intervals $\sqrt{K_g/g}\,w$ converges to $r^{1/4}w/(4\sqrt{C_1})$. In all three limits, bounded normalized objective values bound the polynomial coefficients by interpolation at $k$ fixed positive points, where the limiting weight is positive. The constraint $|p(-1)|=1$ passes to subsequential limits. This gives a lower bound by the limiting optimum, and use of a fixed limiting extremizer gives the matching upper bound. The same interpolation bound and a constant competitor give positivity and finiteness of $J_{\mathrm{edge}}$.
