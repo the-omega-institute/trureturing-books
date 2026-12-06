@@ -110,7 +110,7 @@ $$
 S(r)=\frac{4u}{A+\sqrt{A^2-8u^3}},\qquad T(r)=\frac{1-S(r)^2}{r}.
 $$
 
-$r<x_t$ 当且仅当 $T(r)<t$，而 $r=x_t$ 当且仅当 $T(r)=t$。设 $s=\sqrt{1-tr}$，归一化代价的导数与 $As-2u-u^2s^2$ 同号。此二次式在 $[0,1]$ 中的根是 $S(r)$，严格凸性把导数的符号和零点对应到最优比例。由此可以用二分法把 $x_t$ 夹在任意给定精度的区间内。若 $0<v<t\le1$，则 $T(x_v)=v<t$，故 $x_v<x_t$。[最优内比例的精确阈值](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold.original_cost_threshold) · [严格单调性](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
+$r<x_t$ 当且仅当 $T(r)<t$，而 $r=x_t$ 当且仅当 $T(r)=t$。设 $s=\sqrt{1-tr}$，归一化代价的导数与 $As-2u-u^2s^2$ 同号。此二次式在 $[0,1]$ 中的根是 $S(r)$，严格凸性把导数的符号和零点对应到最优比例。由此可以用二分法把 $x_t$ 夹在任意给定精度的区间内。若 $0<v<t\le1$，则 $T(x_v)=v<t$，故 $x_v<x_t$。[最优内比例的精确阈值](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold.original_cost_threshold) · [严格单调性](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered) 单位尺度的位移 $q(t)=(x_t-2/3)/t$ 在 $(0,1]$ 上严格递增，在零处的右极限是 $5/324$。因此每个允许的正尺度都满足 $x_t>2/3+(5/324)t$，而 $5/324$ 是一致线性下界的最大系数。在最优比例处，用驻点多项式在 $s=1$ 的值减去它在驻点的值，再将 $1-s$ 有理化，得到 $q(t)=x_t(4-10u-u^2s)/[12(1+s)]$，其中 $u=1-x_t$，$s=\sqrt{1-tx_t}$。随尺度增加，分子增加，正分母减小。$q$ 的一致有界性给出 $x_t\to2/3$，代入 $q$ 的表达式即得极限。[最优比例的锐利位移界](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingSlope.original_minimizer_sharp_slope)
 
 同一组三点也可以有不同的读数精度。分别用 $\alpha,\beta,\gamma$ 约束深度 $0,tx,ty$ 处原始读数的绝对误差。让误差向量遍历这三个区间的笛卡尔积，考察线性反演后每个权重的绝对误差。下式给出其中的最大值，乘上了归一化因子 $\pi t^3$。
 
