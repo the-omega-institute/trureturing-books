@@ -93,6 +93,8 @@ The local assertion concerns cones on $U$. It does not replace them by the ambie
 
 The proof proceeds from cap inclusion to cones, from cones to a positive scale, and then from the conformal Ricci equation to a constant ambient vector. The last step proves continuation on arbitrary connected open sets without a simple-connectivity assumption.
 
+The symmetry selection of a metric is treated completely in [E.6.10 Native Comparison Symmetries, Cap Inclusion Order, and Invariant Metrics](appendix-e-s06-s10-native-and-cap-order-symmetries.md). The symmetries of the native operation and reading have spatial image $SO(4)$, whereas all abstract automorphisms of bare cap inclusion form $O^+(1,4)$, without an initial regularity assumption. Their exact invariant factors are, respectively, an arbitrary smooth positive function $\omega(a)$ and a unique positive constant $L$. Requiring every bare-order symmetry to be an isometry of the chosen metric is an extra selection assumption; it does not select a physical scale from the native axioms or arithmetic/RH input.
+
 ## E.6.2 From cap inclusion to the curve-defined causal order {#sec-appe-cap-curves}
 
 The published [cap theorem and its inclusion lemma][cap-source] have hypotheses $n,m\in S^3$ and $a,A\in(0,\pi)$; their conclusion is

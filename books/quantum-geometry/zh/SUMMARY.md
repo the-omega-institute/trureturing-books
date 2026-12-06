@@ -301,6 +301,7 @@
   - [E.4 度规几何、平行四边形极化与格拉姆—球面曲率](appendix-e-s04-metric-and-gram-curvature.md)
   - [E.5 量子力学五大公设的逐条桥接与反例审计](appendix-e-s05-quantum-postulates.md)
   - [E.6 时空光锥、内生与外源规范和乐、离散路径乘积与平稳作用量、去相干热力学及付费比较](appendix-e-s06-spacetime-gauge-and-thermodynamics.md)
+    - [E.6.10 原生比较对称、球冠包含序与不变度规](appendix-e-s06-s10-native-and-cap-order-symmetries.md)
   - [E.7 九大中间假设（H1–H9）全景审计与进一步处理总表](appendix-e-s07-intermediate-hypotheses-audit.md)
   - [E.8 第三点冗余与对合正性：用极小圆弧体微积分归约 H2 与 H3，并改写 H5–H7 的输入](appendix-e-s08-third-point-redundancy.md)
     - [E.8.1 比较势、格拉姆正性与曲率](appendix-e-s08-s01-potential-and-positivity.md)
