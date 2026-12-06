@@ -491,3 +491,43 @@ $$
 因此几何商的稳定界只依赖轨道总质量和状态边缘。无向矩确定剩余循环坐标。
 
 [无向联络矩复跑](https://github.com/the-omega-institute/trureturing-experiments/blob/15947812a8c0f56ecd8c594bee40639e81bc54fa/experiments/ch39-omega-research/replay/acute-heap-orbit-contact-moments.py) · [几何商复跑](https://github.com/the-omega-institute/trureturing-experiments/blob/15947812a8c0f56ecd8c594bee40639e81bc54fa/experiments/ch39-omega-research/replay/acute-heap-orbit-quotient-stability.py)
+
+## 同一轨道内连接两条路径的端点稳定子转角
+
+令 $q_0,q_3$ 为固定整数端点，$N=310$ 为共同平方范数，$e=\langle q_0,q_3\rangle$。在 64 个原生终点的锐角路径中，有 96 个圆球 $SO(4)$ 轨道类各含两条路径。每个这样的类都满足 $0<e<N$。端点张成平面 $E=\operatorname{span}(q_0,q_3)$。固定两个端点、将两条路径相联的唯一保向等距在 $E^\perp$ 上的主转角为
+$$
+\phi=\pi-\arccos(e/N).
+$$
+
+精确复跑验证，对每一对有变化的对应中间状态 $x,y$，令 $p$ 为第一状态所对应的终点 $q_3$ 或第二状态所对应的起点 $q_0$，令 $q$ 为另一端点。两状态具有相同的端点内积 $a=\langle x,p\rangle=\langle y,p\rangle$、$b=\langle x,q\rangle=\langle y,q\rangle$，且 $\langle x,y\rangle=b$。可能的两支为
+$$
+\begin{aligned}
+a=-N/2&:\quad b=N/2-e,\\
+a=+N/2&:\quad (b-N/2)^2=e(N-e).
+\end{aligned}
+$$
+同一个类中所有变化的状态具有共同的符号。负支有 72 类，正支有 24 类。不变的中间状态等于对应的端点 $p$。
+
+相同的端点内积意味着 $x,y$ 在 $E$ 上具有相同正交投影。对端点的二阶 Gram 矩阵求逆，得到投影的平方范数
+$$
+P=\frac{N(a^2+b^2)-2eab}{N^2-e^2}.
+$$
+在任一支代入条件，均有 $P=N(b+e)/(N+e)$。至少一个中间状态变化，因此它在补平面上的分量非零。保向稳定子在补平面上的作用为旋转，且该非零分量唯一确定旋转。余弦等于
+$$
+\frac{b-P}{N-P}=-\frac eN.
+$$
+两条路径已知属于同一完整圆球轨道，故同一旋转连接整个有序路径。上式给出主转角，有向转角的符号取决于补平面的定向及比较顺序。
+
+该转角还给出一个精确失明的观察轴。令 $\nu$ 为沿 $\operatorname{Im}(\bar q_0q_3)$ 的单位虚四元数。右乘 $\nu$ 保持 $E$ 与 $E^\perp$，且在补平面上为四分之一转，与每个端点稳定子旋转可交换。因此以此轴观察时，两条配对路径的 $\langle U\nu,V\rangle$ 及其全部矩相等。前述固定轴证书使用能区分剩余循环的轴。
+
+将起点归一化为 $p=q_0/\sqrt N$，取 $z=\exp(\nu\phi/2)$，其中按定向补平面选择有向转角。端点旋转可写为 $F(x)=pz\bar p\,x\bar z$。它逐点固定 $p\,\operatorname{span}(1,\nu)$，在其正交补上通过四元数共轭转过 $\phi$。因此中腿相对四元数的虚部 $\chi=\operatorname{Im}(\bar U V)$ 通过 $z$ 共轭旋转。对任一单位虚观察轴 $n$，两条路径的无向联络矩相同，当且仅当
+$$
+n\cdot(\chi-\chi')=0 \quad\text{或}\quad n\cdot(\chi+\chi')=0.
+$$
+复跑验证每个成对类均满足 $\|\chi\|=\|\chi'\|$、$\chi'\ne\pm\chi$。因此两个例外大圆不同，且法向量正交。三个坐标轴 $i,j,k$ 各自在 96 对中的 12 对上落入例外大圆。
+
+混合分布也具有对应结论。在每个一维或二维剩余循环空间上，无向联络矩的矩阵元素是关于 $n$ 的二次、四次多项式。由 $i$ 轴满秩，可选在 $i$ 处非零的最大秩子式，在球面上给出非零解析函数。其零集无内点且球面测度为零，故存在一个共同的开稠密满测度轴集合，可恢复全部 64 个终点的路径分布。进一步，对每条路径有 $|t_n-t_i|\le\|n-i\|_2$，且 $|u|,|v|\le1$ 时两个偶次幂之差不超过 $k|u-v|$，其中 $k=2,4$。剩余循环的列支撑至多十二，由此可用 $\sqrt{240}\|n-i\|_2$ 界定算子扰动。当 $\|n-i\|_2\le1/2000$ 时，增益仍大于 $1/120$。由端点给定的轴在成对轨道类上仍给出相同联络值。
+
+还可以取一根能严格区分每一对路径的共用轴。取 $n=(7,-8,0)/\sqrt{113}$，96 对路径的归一化联络平方之差的绝对值均大于 $1/41$。在同一轴上，两个矩限制于剩余循环空间的增益在全部终点均大于 $1/63$。复跑使用公分母 $310^2\cdot113$ 比较联络平方，并用上述一列和两列的有理下界核验矩增益。
+
+[端点转角与观察轴精确复跑](https://github.com/the-omega-institute/trureturing-experiments/blob/196d62bbcfcdc9fb680543fe9870932f1115f7df/experiments/ch39-omega-research/replay/acute-heap-orbit-pair-angle.py)
