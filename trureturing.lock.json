@@ -13135,6 +13135,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/NestedShell/MassCurvature.exterior_curvature": {
+      "module": "D5/S3/Geometry/Lorentz/NestedShell/MassCurvature",
+      "name": "D5.S3.Geometry.Lorentz.NestedShell.MassCurvature.exterior_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:36f74d116220c9ccc475a02130456c1edf637d8d187761d9e173446a35f0ea3a",
+      "line": 208,
+      "signature": "theorem exterior_curvature (c : ℝ) (i : Stack) (ho : Ordered c i) (hp : PositiveOuterRoots c i) : deriv (deriv (exterior c i)) 0 ≤ 0 ∧ (deriv (deriv (exterior c i)) 0 = 0 ↔ ¬Active i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/PenroseCarterCausalCompactification4D.causal_angular_displacement": {
       "module": "D5/S3/Geometry/Lorentz/PenroseCarterCausalCompactification4D",
       "name": "D5.S3.Geometry.Lorentz.PenroseCarterCausalCompactification4D.causal_angular_displacement",
