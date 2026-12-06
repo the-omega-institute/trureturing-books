@@ -1,7 +1,9 @@
 {
   "owners": [
     "native-three-query-model",
-    "native-three-query"
+    "native-three-query",
+    "native-three-query-replay-model",
+    "native-three-query-replay"
   ],
   "scripts": [
     {
@@ -35,6 +37,62 @@
           ]
         }
       }
+    },
+    {
+      "id": "native-three-query-replay-model",
+      "language": "sh",
+      "path": "docs/project/native-three-query/replay.sh",
+      "test_script": "native-three-query-replay",
+      "actions": {
+        "prepare": {
+          "operation": "prepare.native-three-query-replay",
+          "tool": "sh",
+          "argv": [
+            "-ec",
+            "mkdir -p .chrono-harness/state/native-three-query"
+          ]
+        },
+        "verify": {
+          "operation": "verify.native-three-query-replay",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link=.chrono-harness/state/native-three-query/verify.native-three-query-replay.rlib,dep-info=.chrono-harness/state/native-three-query/verify.native-three-query-replay.rlib.d",
+            "docs/project/native-three-query/replay_boundary.rs",
+            "-o",
+            ".chrono-harness/state/native-three-query/verify.native-three-query-replay.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.11.29.f823b28",
+            "commit": "f823b28ad5034dfc7cd88674241558cf543682e0"
+          }
+        }
+      }
+    },
+    {
+      "id": "native-three-query-replay",
+      "language": "sh",
+      "path": "docs/project/native-three-query/observe_replay.sh",
+      "tests_for": "native-three-query-replay-model",
+      "actions": {
+        "execute": {
+          "operation": "exercise.native-three-query-replay",
+          "tool": "sh",
+          "argv": [
+            ".chrono-harness/verification/proof-runtime.sh",
+            "filemap-inventory",
+            "-ec",
+            "stage=$(mktemp -d)\ntrap 'rm -rf -- \"$stage\"' EXIT\nverus --no-cheating --no-external-by-default --compile --edition=2021 -o \"$stage/check\" docs/project/native-three-query/replay_boundary.rs\n\"$stage/check\""
+          ]
+        }
+      }
     }
   ],
   "project_edges": [
@@ -57,6 +115,101 @@
       "from": "file:.chrono-harness/ci/book-runtime-image",
       "kind": "test-execution",
       "to": "test:native-three-query"
+    },
+    {
+      "from": "script:native-three-query-replay-model",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "environment:PATH",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "environment:RUSTUP_HOME",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "environment:RUSTUP_TOOLCHAIN",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "tool:sh",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "tool:verus",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "input:verus",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "input:verus-backend",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "input:verus-builtin-macros",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "input:verus-builtin-rlib",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "input:verus-solver",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "input:verus-state-machine-macros",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "input:verus-vstd-proof",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "input:verus-vstd-rlib",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "file:.chrono-harness/verification/proof-runtime.sh",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "file:.chrono-harness/verification/ubuntu-proof-runtime.json",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "file:.chrono-harness/verification/macos-runtime.json",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "file:.chrono-harness/verification/ubuntu-proof-runtime.py",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
+    },
+    {
+      "from": "file:.chrono-harness/verification/macos-runtime.py",
+      "kind": "test-execution",
+      "to": "test:native-three-query-replay"
     }
   ],
   "test_input_closure": {
@@ -69,6 +222,26 @@
           "tool:sh",
           "environment:PATH"
         ]
+      },
+      {
+        "id": "native-three-query-replay-toolchain",
+        "consumer": "test:native-three-query-replay",
+        "kind": "verus-source-and-mock-shell-observations",
+        "inputs": [
+          "environment:PATH",
+          "environment:RUSTUP_HOME",
+          "environment:RUSTUP_TOOLCHAIN",
+          "tool:sh",
+          "tool:verus",
+          "input:verus",
+          "input:verus-backend",
+          "input:verus-builtin-macros",
+          "input:verus-builtin-rlib",
+          "input:verus-solver",
+          "input:verus-state-machine-macros",
+          "input:verus-vstd-proof",
+          "input:verus-vstd-rlib"
+        ]
       }
     ],
     "coverage": {
@@ -79,6 +252,12 @@
           "domains": [
             "python-wheel-installation",
             "host-python-and-native-libraries"
+          ]
+        },
+        {
+          "consumer": "test:native-three-query-replay",
+          "domains": [
+            "source-proof-and-command-observations"
           ]
         }
       ],
@@ -100,6 +279,15 @@
             "native-three-query-runtime"
           ],
           "reason": "The registered verifier runs all four certificate programs in the digest-pinned, read-only publication image. Python, its standard library, the native loader and system libraries come from that image. A fresh isolated environment contains only the locked wheels, and verification has networking disabled."
+        },
+        {
+          "consumer": "test:native-three-query-replay",
+          "domain": "source-proof-and-command-observations",
+          "state": "bound",
+          "bindings": [
+            "native-three-query-replay-toolchain"
+          ],
+          "reason": "The Verus operation retains SHA-256 dep-info for the implementation and the command observer. The observation executable uses the existing filemap-inventory native proof environment and a mock container engine."
         }
       ]
     }
@@ -112,21 +300,37 @@
       ],
       "timeout_seconds": 600,
       "output_limit_bytes": 2097152
+    },
+    "test:native-three-query-replay": {
+      "operations": [
+        "prepare.native-three-query-replay",
+        "verify.native-three-query-replay",
+        "exercise.native-three-query-replay"
+      ],
+      "timeout_seconds": 300,
+      "output_limit_bytes": 2097152
     }
   },
   "test_costs": [
     {
       "test": "native-three-query",
       "cost": "unmeasured"
+    },
+    {
+      "test": "native-three-query-replay",
+      "cost": "unmeasured"
     }
   ],
   "unit_tests": {
     "book": [
-      "test:native-three-query"
+      "test:native-three-query",
+      "test:native-three-query-replay"
     ]
   },
   "files": [
-    {"path":"docs/project/native-three-query/replay.sh","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:native-three-query"}]},
+    {"path":"docs/project/native-three-query/replay.sh","owner":"native-three-query-replay-model","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:native-three-query-replay"},{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"program","roots":[{"path":"docs/project/native-three-query/replay_boundary.rs","operation":"verify.native-three-query-replay"}]}},
+    {"path":"docs/project/native-three-query/observe_replay.sh","owner":"native-three-query-replay","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:native-three-query-replay"}],"verification":{"role":"specification","roots":[{"path":"docs/project/native-three-query/replay_boundary.rs","operation":"verify.native-three-query-replay"}]}},
+    {"path":"docs/project/native-three-query/replay_boundary.rs","owner":"native-three-query-replay-model","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:native-three-query-replay"}],"verification":{"role":"specification","roots":[{"path":"docs/project/native-three-query/replay_boundary.rs","operation":"verify.native-three-query-replay"}]}},
     {"path":"docs/project/native-three-query/requirements.txt","owner":"native-three-query-model","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
     {"path":"docs/project/native-three-query/verify_marginal.py","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
     {"path":"docs/project/native-three-query/parallel_certificate.npz","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_parallel.py"}],"verification":{"role":"data","roots":[]}},
