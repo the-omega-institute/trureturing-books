@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "7192bc834f343549fb755ecae26cb6d53601baf7",
-  "pinned_at": "2026-12-06T22:25:14Z",
+  "pinned_at": "2026-12-06T22:16:52Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1833,6 +1833,19 @@
       "statement_id": "sha256:c38a990828e2bdcf35ded3c92e07d42abcd3a1a376fa12dabe8513dc80c9a173",
       "line": 146,
       "signature": "theorem three_anchored_optima_strictly_ordered {s t : ℝ} (hs : 0 < s) (hst : s < t) (ht : t ≤ 1) {z w : ℝ × ℝ} (hz : 0 < z.1 ∧ z.1 < z.2 ∧ z.2 ≤ 1) (hw : 0 < w.1 ∧ w.1 < w.2 ∧ w.2 ≤ 1) : let costS (p : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingSlope.original_minimizer_sharp_slope": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingSlope",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingSlope.original_minimizer_sharp_slope",
+      "kind": "theorem",
+      "statement_id": "sha256:1f486a187f29dedd5ec823d73eab619ca4f497081824b3fca2e8b0f9cc547acc",
+      "line": 207,
+      "signature": "theorem original_minimizer_sharp_slope (z : ℝ → ℝ × ℝ) (hz : ∀ t ∈ Ioc (0 : ℝ) 1, z t ∈ legalRatios ∧ IsMinOn (fun p : ℝ × ℝ => threeDesignCost t p.1 p.2) legalRatios (z t)) : let q",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
