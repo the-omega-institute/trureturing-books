@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f613fcbca5c7b550b2905629a14cca5af9f18681",
-  "pinned_at": "2026-12-06T14:43:45Z",
+  "commit": "e326083413d2fbfcb30b1f961866f8723c231651",
+  "pinned_at": "2026-12-06T15:44:23Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2126,14 +2126,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction",
       "kind": "theorem",
-      "statement_id": "sha256:d0899818ccee69485fe03a0eaa012b649635096f533c1423b42bb37c2c0677a7",
+      "statement_id": "sha256:ed966a1d2b36ac5b8e5f9819e5a391c7261fad14706ab1d3e214684cbde795ca",
       "line": 529,
-      "signature": "theorem fourthGap_bounded_spectral_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam s : ℝ), 0 < k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → 0 ≤ s → let r",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem fourthGap_bounded_spectral_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam s : ℝ), 0 < k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → 0 ≤ s → let r"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass.critical_mass_bounded_signed_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass",
@@ -2736,7 +2731,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate",
       "kind": "theorem",
-      "statement_id": "sha256:2834643f1a99b59c812023c3376eee295d8685faeee433c7516e62ff44a268c2",
+      "statement_id": "sha256:f75dfdc0bdc2df39de9b87c66d504a98592a0fa36d80738810de507723cf73c8",
       "line": 265,
       "signature": "theorem tetrahedronAverage_endpoint_rate (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u)| ≤ C / (1 + lam)"
     },
@@ -2744,7 +2739,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order",
       "kind": "theorem",
-      "statement_id": "sha256:2834643f1a99b59c812023c3376eee295d8685faeee433c7516e62ff44a268c2",
+      "statement_id": "sha256:f75dfdc0bdc2df39de9b87c66d504a98592a0fa36d80738810de507723cf73c8",
       "line": 365,
       "signature": "theorem tetrahedronAverage_endpoint_second_order (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u) + (2 * (∫ t in Icc (0 : ℝ) 1, Real.exp (t * α + (1 - t) * β)) + γ * (2 * (∫ u in triangle, simplexExp α β γ u))) / (1 + lam)| ≤ C / (1 + lam)^2"
     },
@@ -2882,14 +2877,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction",
       "kind": "theorem",
-      "statement_id": "sha256:15695aa3343ea75b119bd678c05c935e82c5669d735e84437e9e31964329d309",
+      "statement_id": "sha256:34139eae7d60eef2d493d16387b7ad5d801fd7453ef3270f7903f3e96e0256ac",
       "line": 466,
-      "signature": "theorem fourthGap_uniform_lattice_signed_correction (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam : ℝ), 0 < k → 0 ≤ lam → lam ≤ (k : ℝ) → let r",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem fourthGap_uniform_lattice_signed_correction (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam : ℝ), 0 < k → 0 ≤ lam → lam ≤ (k : ℝ) → let r"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold.fixed_last_depth_classification": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold",
@@ -14294,6 +14284,19 @@
       "statement_id": "sha256:9ad6e65daef2080eaf0b99d2886895ed3130ebd3313a2d3104e56d4ac4fa6d1d",
       "line": 54,
       "signature": "theorem weyl_spinor_null_screen (C : WeylNullScreen.Weyl4) (z : ℂ) : weylSpinorForm (spinorOfWeyl C) ![z, 1] ![z, 1] ![z, 1] ![z, 1] = WeylNullScreen.complexTide C.val (some z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/PlaneWaves/PlaneWaveMetricCalibration.invariant_iff": {
+      "module": "D5/S3/Geometry/Lorentz/PlaneWaves/PlaneWaveMetricCalibration",
+      "name": "D5.S3.Geometry.Lorentz.PlaneWaves.PlaneWaveMetricCalibration.invariant_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:74da8809bd01a3eb0aa59f5fdbae25728b8cdafc04599e3d4c64ff36acade2d4",
+      "line": 137,
+      "signature": "theorem invariant_iff (S : Form) (a b c d : ℝ) (hS : Sᵀ = S) (hdet : a * d - b * c ≠ 0) : ((nullRotation a b)ᵀ * S * nullRotation a b = S ∧ (nullRotation c d)ᵀ * S * nullRotation c d = S) ↔ S = compatibleForm (-(S 0 3)) (nullMetricOffset S)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
