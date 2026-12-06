@@ -621,6 +621,19 @@ E_k(0)=\frac{11}{6k^2}+\frac1{k^3},\qquad E_k(k)=\frac3{k^3}-e^{-k}\left(\frac1{
 $$
 因此 $k^2(1+\lambda)E_k(\lambda)$ 在这两个端点分别趋于 $11/6$ 和 $3$。
 
+**两个独立尺度的格点修正。** 再加入一个线性率，取五率 $[1-\lambda/k,e^{\alpha/k},e^{\beta/k},e^{\gamma/k},1-\rho/k]$，其中 $k\ge1$，$0\le\lambda,\rho\le k$。在四维坐标单纯形 $T_4^{\mathrm{coord}}$ 上，用 $h_1,h_2$ 对应两条线性率，用 $x,y,z$ 对应三个指数率，其中 $z$ 由坐标和为一确定。令 $Z$ 为五率的重心加权和，$A=\alpha x+\beta y+\gamma z-\lambda h_1-\rho h_2$，$Q=(\alpha^2x+\beta^2y+\gamma^2z-A^2)/2$。
+
+设 $P_k$ 为这五率在零谱参数下的 $k$ 阶正余项，$I=\int_{T_4^{\mathrm{coord}}}e^A$，$L=\int_{T_4^{\mathrm{coord}}}e^A(10+Q)$，$N_k=(k+1)(k+2)(k+3)(k+4)/k^4$。记 $R=N_kZ^k-e^A(1+(10+Q)/k)$，$W=e^{-(\lambda h_1+
+ho h_2)/2}$，各积分均用坐标体积。存在仅依赖三个固定指数的 $C\ge0$，使得
+
+$$
+\left|P_k/k^4-I-L/k\right| \le
+\int_{T_4^{\mathrm{coord}}}|R| \le \frac C{k^2}\int_{T_4^{\mathrm{coord}}}W
+\le \frac{16C}{k^2(1+\lambda)(1+\rho)}.
+$$
+
+逐点估计把两条线性率合成有效尺度，同时保留 $e^{-\lambda h_1/2}e^{-\rho h_2/2}$。用包含单纯形的坐标单位盒积分，得到两个独立的分母因子。该界涵盖两率同时为零或一，也涵盖重合率，适用范围是深度积分前的零谱参数。[两个尺度的有符号格点修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanTwoScaleSignedLatticeCorrection.twoScale_signed_lattice_correction)
+
 **固定长度尾率族的全尺度有符号修正。** 沿用上段的 $I,L$。去掉 $e^{\alpha/k}$ 后，余下三率给出坐标三角形面积积分
 
 $$
