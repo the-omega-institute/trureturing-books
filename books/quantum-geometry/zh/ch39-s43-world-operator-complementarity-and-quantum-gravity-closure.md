@@ -202,6 +202,8 @@
 
    这种比较可以使用同起点、同终点的未来类时路径。在曲率映射 $R_p\colon\Lambda^2T_pM\to\mathfrak{so}(T_pM)$ 可逆的事件附近，选一条具有三段不同速度的短参考路径，再用六个保持端点的局部变分改变它。输运对这些变分的一阶响应趋于六个独立双矢量的曲率像。逆函数定理于是给出恒等元附近可精确实现的相对旋量输运。非平直史瓦西外部满足这个条件。以同一条参考路径与另外两条类时路径分别比较，就能实现上述两条足够小的零旋转。这里输入的是给定真空度规的 Levi-Civita 联络，从有限世界算符导出该联络仍是开放问题。 [类时路径与史瓦西曲率复算](https://github.com/the-omega-institute/trureturing-experiments/tree/b400d4c7b48f7737af446bc666652d685d7d5bb1/experiments/quantum-geometry/timelike-relative-holonomy)
 
+   回到八维世界算符，令两条闭路只作用于二分量旋量，并在其余四维因子上取恒等。即使允许全空间采用任意正定钟标记，最小偏差仍等于二分量旋量的下界。固定任一非零附加向量就得到一张保持不变的二维平面，每张平面都须满足同一个取等条件。复极化恒等式随即给出全空间的取等形式 $h_\ast\otimes G$，其中 $h_\ast$ 是上述二分量钟，$G$ 是任意正定内积。一个有理算例中的相关项在所有实附加方向上都不可见，却会让一个复方向的参数从 $9/4$ 升到 $225/64$。 [八维共享钟复算](https://github.com/the-omega-institute/trureturing-experiments/tree/c0fa74ba498cedae11fb14cfd72f7bd4ca479f91/experiments/quantum-geometry/spectator-clock-defect)
+
 4. **死结四（爱因斯坦“大理石对木头”二元论：几何 $G_{\mu\nu}$ 对比物质 $T_{\mu\nu}$）$\Longrightarrow$ 太极—克莱因（$\chi = 0$）喉道奇偶绕数同源分化**：在欧拉示性数 $\chi = 0$ 的不可定向克莱因喉道上，几何场与费米物质源并非异质拼接，而是同一旋量双覆叠（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)）的奇偶穿喉自旋门：
 
    $$
