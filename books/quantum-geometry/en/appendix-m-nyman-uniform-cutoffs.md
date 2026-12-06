@@ -743,8 +743,121 @@ $$
 \end{aligned}
 $$
 
-The absolute cost strictly exceeds the coherent cutoff energy because the cutoff kernel has $1268$ negative entries. Both quantities omit the center displacement and mixed terms in the complete error, so their subunit values do not certify the whole-box guarantee at $M=34$. For this fixed enclosure, $J_M\to\Lambda$ and compactness of the error box ensure eventual success at sufficiently large cutoffs. No explicit sufficient cutoff or minimum reciprocal order is certified here, and cutoff-error monotonicity is not used.
+The absolute cost strictly exceeds the coherent cutoff energy because the cutoff kernel has $1268$ negative entries. Both quantities omit the center displacement and mixed terms in the complete error, so their subunit values do not certify the whole-box guarantee at $M=34$. For this fixed enclosure, $J_M\to\Lambda$ and compactness of the error box ensure eventual success at sufficiently large cutoffs. Retaining the same midpoint, every mass, and all mixed terms determines the least sufficient integer cutoff as $83$ below.
+
+**From finite endpoints to the sharp cutoff.** For each invertible cutoff, put $y_M^{(3)}=J_M\widehat q^{(3)}$ and write $\mathcal F_M^{(3)}=\mathcal F_{y_M^{(3)}}^{(3)}$. With the preceding $C_0,\Delta$ and the new midpoint, the component bounds are
+
+$$
+\begin{aligned}
+(g_M^{(3)})_i
+&=z_i^{\top}(J_M-\Lambda)\widehat q^{(3)}\\
+&\ge z_i^{\top}(y_M^{(3)}-C_0\widehat q^{(3)})
+-\tfrac12\sqrt{(z_i^{\top}\Delta z_i)
+((\widehat q^{(3)})^{\top}\Delta\widehat q^{(3)})}>0\\
+&\hspace{2em}(34\le M\le2047,\ 0\le i\le358).
+\end{aligned}
+$$
+
+This retains all $723026$ displacement signs across $2014$ cutoffs. The same signed-star cut bound maximizes the quadratic term at the coherent endpoints, while the negative endpoint maximizes the linear term. Therefore
+
+$$
+\max_{e\in\mathcal B_{34}^{(3)}}\mathcal F_M^{(3)}(e)
+=\sup_{e\in\mathcal C_{34}^{(3)}}\mathcal F_M^{(3)}(e)
+=\mathcal F_M^{(3)}(-b^{(3)})\qquad(34\le M\le2047).
+$$
+
+Using $y=y_M^{(3)}$, the same $u^{(3)}$, and the complete endpoint quadratic gives
+
+| Cutoff range | Strict rational bound |
+| --- | --- |
+| $34\le M\le81$ | $\mathcal F_M^{(3)}(-b^{(3)})>1.00012466$ |
+| $M=82$ | $1.00000943<\mathcal F_{82}^{(3)}(-b^{(3)})<1.00001883$ |
+| $83\le M\le2047$ | $\mathcal F_M^{(3)}(-b^{(3)})<0.99983418$ |
+
+All cutoffs except $82$ use the original $N=4096$ bounds. Among $34\le M\le81$, the smallest computed lower bound occurs at $81$; among $83\le M\le2047$, the largest upper bound occurs at $83$. In particular,
+
+$$
+0.99967627<\mathcal F_{83}^{(3)}(-b^{(3)})<0.99983418.
+$$
+
+The original enclosure at $82$ crosses one and cannot decide success or failure. Rebuild the native Gram and every phase prefix only for this boundary, taking
+
+$$
+\begin{aligned}
+N&=16384,&R_N&=\frac{386099293846670711}{3080609128396800},\\
+A_{\pm,N}&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I.
+\end{aligned}
+$$
+
+Each new endpoint has $33$ positive LDL pivots. The same Abel argument gives $A_{-,N}\preceq A\preceq A_{+,N}$. Replace $A_-,A_+,\Lambda_+,\Lambda_-$ in the complete endpoint expression by these new endpoints and their inverses, retaining the original $y_{82}^{(3)},u^{(3)}$, to obtain the table's interval strictly above one. This excludes $82$ without treating an overlapping interval as an obstruction. The finite table also demonstrates nonmonotonicity:
+
+$$
+\mathcal F_{35}^{(3)}(-b^{(3)})<1.03801938
+<1.03816552<\mathcal F_{36}^{(3)}(-b^{(3)}).
+$$
+
+**One self-adjoint operator controls the entire infinite tail.** Set $T=2048$. For every $M\ge T$, inverse order gives $\Lambda\preceq J_M\preceq J_T$. Define
+
+$$
+\begin{aligned}
+B_M&=A^{1/2}(J_M-\Lambda)A^{1/2},&0&\preceq B_M\preceq B_T,\\
+\tau&=\operatorname{Tr}(A_+J_T)-33,&
+\operatorname{Tr}(B_T)&\le\tau.
+\end{aligned}
+$$
+
+Every eigenvalue of the single positive self-adjoint operator $B_M$ is at most $\tau$, so $B_M^2\preceq\tau B_M$. No inequality between two noncommuting matrices is squared. For $r=A^{-1/2}\widehat q^{(3)}$,
+
+$$
+\begin{aligned}
+\lVert V(J_M-\Lambda)\widehat q^{(3)}\rVert^2
+&=r^{\top}B_M^2r\\
+&\le\tau(\widehat q^{(3)})^{\top}(J_M-\Lambda)\widehat q^{(3)}\\
+&\le\tau(\widehat q^{(3)})^{\top}(J_T-\Lambda_+)\widehat q^{(3)}.
+\end{aligned}
+$$
+
+Here $A_+,\Lambda_\pm$ still use the original $N=4096$ bounds. Outward arithmetic supplies strict rational witnesses
+
+$$
+\begin{aligned}
+\tau&<\frac{1012748189}{2500000000},\\
+(\widehat q^{(3)})^{\top}(J_T-\Lambda_+)\widehat q^{(3)}
+&<\frac{1797773}{3906250000},\\
+(b^{(3)})^{\top}\Lambda_-b^{(3)}&<\frac{1944137777}{2000000000}.
+\end{aligned}
+$$
+
+Choose $h=1066739/78125000$ and $w=4929677699/5000000000$. Exact comparisons show that $h^2$ exceeds the product of the first two bounds and $w^2$ exceeds the third. The star-cut proof bounds $\lVert V\Lambda e\rVert^2\le(b^{(3)})^{\top}\Lambda_-b^{(3)}$ throughout the box. The full-vector triangle inequality controls every mixed term, giving
+
+$$
+\mathcal F_M^{(3)}(e)<(h+w)^2
+=\frac{999179766264860401}{1000000000000000000}
+<0.99917977<0.99983418<1
+\quad(M\ge2048,\ e\in\mathcal B_{34}^{(3)}).
+$$
+
+Combining the finite table and infinite tail yields, for every integer $M\ge34$,
+
+$$
+\begin{aligned}
+\max_{e\in\mathcal B_{34}^{(3)}}\mathcal F_M^{(3)}(e)<1
+&\quad\Longleftrightarrow\quad M\ge83,\\
+\sup_{e\in\mathcal C_{34}^{(3)}}\mathcal F_M^{(3)}(e)<1
+&\quad\Longleftrightarrow\quad M\ge83.
+\end{aligned}
+$$
+
+For every $M\ge83$, the complete squared direction error is uniformly below $0.99983418$, including at the actual moment error. Every smaller invertible cutoff has a coherent negative endpoint in the same scalar class whose complete error exceeds $1.00000943$. Thus $83$ is the least sufficient integer cutoff for this fixed enclosure, the prescribed centers, and the two robust guarantees. The tail requires no displacement signs, maximizing endpoint, or cutoff-error monotonicity. The actual direction error still differs from the full approximation residual:
+
+$$
+\lVert\rho_1-Vy_M^{(3)}\rVert^2
+=\lVert\rho_1-V\Lambda q\rVert^2
++\mathcal F_M^{(3)}(q-\widehat q^{(3)}).
+$$
 
 **Evidence and scope.** Each enclosure's exact rational reconstruction retains every factor, moment, mass, and all $128881$ ordered weighted cutoff-kernel costs. For each enclosure, a second algorithm run by the same calculator reconstructs all $66$ component moments by integrating unexpanded factors before reading producer outputs, then checks phases, inverse bounds, signs, and complete endpoints. All $359$ masses are reconstructed by finite differences from the respective producer power moments; independent integration of every mass is not claimed. Every ordered cost is separately reconstructed exactly. The cubic producer's matrix bounds use $384$-bit outward balls; the star-cut replay uses $256$-bit outward balls and charges every negative and unresolved sign. A separate independent logical and rational-arithmetic review checks the star witnesses, complete endpoints, and analytic argument, without reintegrating all S34 inputs. The numerical paths share flint/Arb and are neither independent numerical kernels nor Lean replays. Strict decimal bounds are compared as exact rational numbers.
 
-The results concern the two fixed S34 enclosures and their respective midpoints. Synthetic endpoints do not lower-bound the actual arithmetic error. Neither the first-order every-center obstruction nor the cubic first-cutoff obstruction refutes the Nyman route or proves growing-dimensional density, an independent RH proof, zero simplicity, or Hecke/Dedekind/Artin GRH. The cubic thirty-three-function enclosure and its least sufficient cutoff $55$, together with all preceding bounds, retain their own inputs and scope.
+Larger cutoffs reuse these reconstructed exact moments and masses. One path uses $384$-bit outward balls and exact Gram inverse updates. A second algorithm run by the same calculator uses $512$-bit native cell accumulation and fresh inverses at every cutoff, recomputing every finite endpoint, displacement sign, and star liability. The boundary at $82$ is separately checked with an exact common-denominator rational Gram and fresh phase bounds. An independent reader audits the analytic argument, finite table, and rational witnesses without reintegrating all inputs or supplying an independent numerical kernel. The sharp cutoff remains a **manual derivation, not formalized in Lean**.
+
+The results concern the two fixed S34 enclosures and their respective midpoints. Synthetic endpoints do not lower-bound the actual arithmetic error. The first-order every-center obstruction, cubic first-cutoff obstruction, and least sufficient cutoff $83$ do not determine the minimum reciprocal order, refute the Nyman route, or prove growing-dimensional density, an independent RH proof, zero simplicity, or Hecke/Dedekind/Artin GRH. The cubic thirty-three-function enclosure and its least sufficient cutoff $55$, together with all preceding bounds, retain their own inputs and scope.
