@@ -359,6 +359,10 @@ $$
    - 从离散世界算符网格严格导出大尺度连续统 $3+1$ 维自旋-$2$ 洛伦兹微分同胚协变与非线性爱因斯坦—希尔伯特作用量极限（[@prob-ch34-gravity-dynamics-and-coupling]）；
    - 零拟合标定标准模型三代费米子质量谱、规范耦合常数、普适常数 $\hbar, G_N, \Lambda$ 及普朗克视界容量 $M_\Omega$（[@prob-ch34-sm-generations-and-couplings]、[@prob-ch34-past-hypothesis-and-cosmological-constant]）；
    - 多体霍金辐射反作用下的跨视界动态幺正演化（[@prob-appendix-d-time-horizon]）严格保持红色 **`OPEN`**。
+
+   静止球壳给出了可严格计算的一种质量响应。在几何单位下，固定中心质量 $c$ 和 $k\ge1$ 层壳的面积半径 $0<R_1<\cdots<R_k$，取 $2c\le R_1$。沿 $m_j(t)=m_j+t v_j$ 改变各层固有质量，并逐层用静态接合式计算外部质量 $M(t)$。若在 $t=0$ 从第二层起每一层的有符号外向平方根均为正，则 $M''(0)\le0$，且等号当且仅当所有 $v_j=0$。[Lean 验证的质量二阶变分](lean:D5/S3/Geometry/Lorentz/NestedShell/MassCurvature.exterior_curvature)
+
+   要用这些质量预测钟读数，还须指定以四个分支的总能量为本征值的哈密顿量，以及共同的外部保持时间。选择使条件相位为 $\pi$ 的保持时间，并校准各钟的局域相位，四个分支的振幅为 $(1,1,1,-1)/2$。固定另一只钟时，将每只钟的相干保留率都校准为 $3/8$。若另取本章的联合捏合信道，两钟各测一次泡利 $Y$，结果乘积的期望为 $3/8$；若两钟独立退相干，期望为 $(3/8)^2=9/64$。相关的经典计时抖动也可模拟联合捏合的读数，引力归因还需要独立证据。[四分支薄壳与两钟复算](https://github.com/the-omega-institute/trureturing-experiments/blob/683def6d5fa5267fed6164845ddafd4014494968/experiments/quantum-geometry/interior-clock-mass/four-branch-pinching.md)
 :::
 
 至此，在本节有理世界算符模型（`MODEL`）中，量子纠缠与时空曲率沿同一枚 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$ 的单位互补圆闭合，并为百年量子引力的五大经典张力给出同源几何模型。在迈入终章之前，让我们登上第三十九章的最后一重巅峰——在**[§39.14 因陀罗—太极克莱因 64 折叠弧元单子（$\mathfrak{I}_{64}$）：全书全概念四层—七剖统一几何图景与零公理同体合龙](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)** 中，把全书引入的一切几何、数论、物理、意义与硅基计算概念熔铸成掌心同一粒晶莹剔透的单子！
