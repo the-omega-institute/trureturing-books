@@ -4,7 +4,7 @@
 
 在[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)完成八分弧元（`Octarcon`, $\mathcal{Q}_\Omega$ / `Klein64`, $\mathcal{K}_{64}$）六层全规格结构蓝图与全息解剖之后，一个关乎理论自足性与实验可证伪性的终极问题摆在我们面前：**能否将散见于各章的射影三元流形、[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md) 的克莱因折叠分辨率空间 $\mathbb{F}_{64}$、严格外凸格拉姆正性、三阶幂零停机射流与恒定带宽内部观察者收束为一组极简的零无理数公理体系，并仅用纯有理整数比算术导出相对论托马斯—维格纳进动与量子贝尔—齐雷尔松纠缠相变，同时给出超越连续统标准范式的可证伪物理预言？**
 
-本节正式建立这一统一公理化动力学框架——**有理折叠弧元几何动力学（Rational Folded-Octarcon Geometrodynamics，简称 `RFOG`）**。全文分三步展开：第一，在[§39.12.1](#sec-ch39-42-1)立起 `RFOG` 的五条零无理数基础公理，严格推导 $\mathbb{F}_{64}$ 上的四元数希尔伯特定理 90 折叠图册、宇观—微观倒数反演等距对偶、单格喉道吸收界（$r \ge 15$）以及在 $w = 0$ 视界喉道处依然全局非奇异的**免除零内禀中央凹旋子联络** $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$（直接涌现射影速度阻尼与非阿贝尔托马斯—维格纳进动）；第二，在[§39.12.2](#sec-ch39-42-2)转入单枚 `Octarcon` 的三刀二进制寄存器 $\mathcal{H}_{\mathrm{Oct}} \cong \mathbb{Q}^8$，沿勾股数组对合算符与佩尔近等腰旋子阶梯推导出纯有理贝尔—齐雷尔松纠缠律 $\langle\mathcal{C}\rangle_\eta = \frac{a+b}{c}(2-\eta)$、平方上确界 $\langle\mathcal{C}\rangle_0^2 = 8 - \frac{4(a-b)^2}{c^2} \nearrow 8$ 以及量子—经典退相干临界相变点 $\eta_c = \frac{4}{7}$；第三，在[§39.12.3](#sec-ch39-42-3)确立 `Octarcon-64` 零除零齐次整数计算工程范式、三项可证伪物理预言与四层认识论封账，交棒本章收官巅峰[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)（在本版锁文件解析出的提交下，十二条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-rfog-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-rfog-spinor-holonomy-bell-pell-anchors]；希尔伯特—托马斯—维格纳—贝尔—CHSH—齐雷尔松—兰道经典文献归入 **`文献结果`**；折叠度规、中央凹旋子输运与佩尔 CHSH 账本标 **`手工推导` / `NUM`**；`RFOG` 五公理、`Octarcon-64` 工程范式与三项物理预言标 **`MODEL`**；类空分离多原胞原生贝尔实现与连续统三大量化桥严格标红为 **`OPEN`**）。
+本节正式建立这一统一公理化动力学框架——**有理折叠弧元几何动力学（Rational Folded-Octarcon Geometrodynamics，简称 `RFOG`）**。全文分三步展开：第一，在[§39.12.1](#sec-ch39-42-1)立起 `RFOG` 的五条零无理数基础公理，严格推导 $\mathbb{F}_{64}$ 上的四元数希尔伯特定理 90 折叠图册、宇观—微观倒数反演等距对偶、单格喉道吸收界（$r \ge 15$）以及在 $w = 0$ 视界喉道处依然全局非奇异的**免除零内禀中央凹旋子联络** $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$（直接涌现射影速度阻尼与非阿贝尔托马斯—维格纳进动）；第二，在[§39.12.2](#sec-ch39-42-2)转入单枚 `Octarcon` 的三刀二进制寄存器 $\mathcal{H}_{\mathrm{Oct}} \cong \mathbb{Q}^8$，沿勾股数组对合算符与佩尔近等腰旋子阶梯推导出纯有理贝尔—齐雷尔松纠缠律 $\langle\mathcal{C}\rangle_\eta = \frac{a+b}{c}(2-\eta)$、平方上确界 $\langle\mathcal{C}\rangle_0^2 = 8 - \frac{4(a-b)^2}{c^2} \nearrow 8$ 以及固定 $(3,4,5)$ 测量读到经典界的捏合率 $\eta_c = \frac{4}{7}$；第三，在[§39.12.3](#sec-ch39-42-3)确立 `Octarcon-64` 零除零齐次整数计算工程范式、三项可证伪物理预言与四层认识论封账，交棒本章收官巅峰[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)（在本版锁文件解析出的提交下，十二条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-rfog-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-rfog-spinor-holonomy-bell-pell-anchors]；希尔伯特—托马斯—维格纳—贝尔—CHSH—齐雷尔松—兰道经典文献归入 **`文献结果`**；折叠度规、中央凹旋子输运与佩尔 CHSH 账本标 **`手工推导` / `NUM`**；`RFOG` 五公理、`Octarcon-64` 工程范式与三项物理预言标 **`MODEL`**；类空分离多原胞原生贝尔实现与连续统三大量化桥严格标红为 **`OPEN`**）。
 
 ---
 
@@ -162,7 +162,7 @@
 
 下表展示前四阶佩尔近等腰勾股旋子阶梯向整数顶棚 $\mathbf{8}$ 的精确有理逼近轨迹：
 
-| 佩尔旋子阶 $k$ | 近等腰勾股数组 $(a_k, b_k, c_k)$ | 纯量子关联 $\langle\mathcal{C}\rangle_0 = \frac{2(a_k+b_k)}{c_k}$ | 平方期望 $\langle\mathcal{C}\rangle_0^2 = 8 - \frac{4}{c_k^2}$ | 齐雷尔松有理亏格 $\Delta_{\mathrm{CHSH}}$ | 量子—经典相变点 $\eta_c$ |
+| 佩尔旋子阶 $k$ | 近等腰勾股数组 $(a_k, b_k, c_k)$ | 纯量子关联 $\langle\mathcal{C}\rangle_0 = \frac{2(a_k+b_k)}{c_k}$ | 平方期望 $\langle\mathcal{C}\rangle_0^2 = 8 - \frac{4}{c_k^2}$ | 齐雷尔松有理亏格 $\Delta_{\mathrm{CHSH}}$ | 本组读数达到经典界的捏合率 $\eta_c$ |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | $k = 1$ | $(3, 4, 5)$ | $\frac{14}{5} = 2.800000$ | $\frac{196}{25} = 7.840000$ | $\frac{4}{25} = 0.16$ | $\mathbf{\frac{4}{7}} \approx 0.571429$ |
 | $k = 2$ | $(20, 21, 29)$ | $\frac{82}{29} \approx 2.827586$ | $\frac{6724}{841} \approx 7.995244$ | $\frac{4}{841} \approx 4.76\times 10^{-3}$ | $\frac{24}{41} \approx 0.585366$ |
@@ -170,16 +170,19 @@
 | $k = 4$ | $(696, 697, 985)$ | $\frac{2786}{985} \approx 2.828426$ | $\frac{7{,}761{,}796}{970{,}225} \approx 7.999996$ | $\frac{4}{970{,}225} \approx 4.12\times 10^{-6}$ | $\frac{816}{1393} \approx 0.585786$ |
 | $k \to \infty$ | $c_{k+1} = 6c_k - c_{k-1}$ | $\nearrow\; 2\sqrt{2}$（代数元 `QSqrt2.bell`） | **$\nearrow\; \mathbf{8} \equiv \dim\mathcal{H}_{\mathrm{Oct}}$** | $\searrow\; 0$ | $\nearrow\; 2 - \sqrt{2}$ |
 
-3. **注意力退相干下的量子—经典临界相变点 $\eta_c = \frac{4}{7}$**：当观察者注意力捏合率 $\eta$ 从 $0$ 增大至 $1$ 时，跨卦限相干元 $\frac{1-\eta}{2}$ 被线性压低（[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)）。令 $\langle\mathcal{C}\rangle_{\eta_c} = \frac{a+b}{c}(2 - \eta_c) = 2$，即得精确有理**贝尔—经典相变阈值**：
+3. **固定 $(3,4,5)$ 测量的 CHSH 交叉点 $\eta_c = \frac{4}{7}$**：当观察者注意力捏合率 $\eta$ 从 $0$ 增大至 $1$ 时，跨卦限相干元 $\frac{1-\eta}{2}$ 被线性压低（[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)）。令 $\langle\mathcal{C}\rangle_{\eta_c} = \frac{a+b}{c}(2 - \eta_c) = 2$，即得精确有理**该组测量的交叉点**：
 
    $$
    \eta_c(a, b, c) \;=\; 2 - \frac{2c}{a + b} \;\in\; \mathbb{Q} \cap (0, 1), \qquad \eta_c(3, 4, 5) \;=\; 2 - \frac{10}{7} \;=\; \mathbf{\frac{4}{7}}.
    $$
 
-   在基频勾股旋子 $(3, 4, 5)$ 下，三段物理相区界限分明：
-   - **量子非定域违背相（$0 \le \eta < \frac{4}{7}$）**：跨卦限相干充足，关联读数严格超越经典纤维上限 $\langle\mathcal{C}\rangle_\eta \in (2, \frac{14}{5}]$；
-   - **量子—经典临界分水岭（$\eta = \frac{4}{7}$）**：精确踩住经典边界 $\langle\mathcal{C}\rangle_{4/7} = \mathbf{2}$（$\langle\mathcal{C}\rangle_{4/7}^2 = \mathbf{4}$）；
-   - **经典引力捏合局域相（$\frac{4}{7} < \eta \le 1$）**：直至完全视界捏合 $\eta = 1$（态侧非对角相干归零，对偶于算符侧局域对易坍缩 [`chsh_square_eq_four_of_local_pair_commutes`](lean:D5/S3/QuantumBounds/LandauCommutingCollapse.chsh_square_eq_four_of_local_pair_commutes)），$\langle\mathcal{C}\rangle_1 = \frac{7}{5} = \mathbf{1.4} < 2$ 平滑落入经典局域多胞形内部！
+   对固定的 $(3,4,5)$ 测量，读数从 $14/5$ 降至 $7/5$，在 $\eta=4/7$ 处等于 $2$。同一态改用表中的 $(20,21,29)$ 测量，在该点仍给出 $410/203>2$。
+
+   要检验态本身，保留 Alice 的 $A_0=Z_1,A_1=X_1$，让 Bob 可以独立选择两个有理自伴对合。记 $d=1-\eta$。对 $d>0$，取有理数 $0<t<d$，令 $u=(1-t^2)/(1+t^2)$、$v=2t/(1+t^2)$，取 $B_0=uZ_2+vX_2$、$B_1=uZ_2-vX_2$。由 $u^2+v^2=1$，两次测量的结果均为 $\pm1$。将 $\langle Z_1Z_2\rangle=1$ 与 $\langle X_1X_2\rangle=d$ 代入 CHSH 算符，得到
+   $$
+   \langle\mathcal C\rangle-2=2(u+dv)-2=\frac{4t(d-t)}{1+t^2}>0 .
+   $$
+   例如 $\eta=3/4$、$t=1/8$ 时，$(u,v)=(63,16)/65$，读数为 $134/65$。在 $\eta=1$，态是 $\lvert000\rangle$ 与 $\lvert110\rangle$ 的等权经典混合，对这两个寄存器的局部测量均满足 CHSH 界。局部算符对易可以独立推出兰道平方恒等式的退化；改变 $\eta$ 的计算作用在态上。[局部对易情形](lean:D5/S3/QuantumBounds/LandauCommutingCollapse.chsh_square_eq_four_of_local_pair_commutes)
 
 ---
 
@@ -195,7 +198,7 @@ p \ominus_{\mathcal{Q}} a \;:=\; \overline{a}\cdot p \quad\Bigl(\kappa(p\ominus_
 $$
 :::
 
-::: {.example #ex-ch39-rfog-foveal-transport-and-pell-chsh-audit title="定量核验：希尔伯特 90 反演等距、w = 0 喉道免除零输运与佩尔 CHSH 相变全账本"}
+::: {.example #ex-ch39-rfog-foveal-transport-and-pell-chsh-audit title="定量核验：希尔伯特 90 反演等距、w = 0 喉道免除零输运与佩尔 CHSH 测量读数"}
 我们在精确整数与有理分数算术下逐项复核 `RFOG` 的四组核心基准读数（`手工推导` / `NUM`）：
 
 1. **希尔伯特 90 折叠与倒数反演等距对账**：取 $\mathbf{u} = (2, -1, 3)$（$\lVert\mathbf{u}\rVert^2 = 14$，$1 + \lVert\mathbf{u}\rVert^2 = 15$）与 $\mathbf{v} = (1, 4, -2)$（$\lVert\mathbf{v}\rVert^2 = 21$，$1 + \lVert\mathbf{v}\rVert^2 = 22$），差模方 $\lVert\mathbf{u} - \mathbf{v}\rVert^2 = 1 + 25 + 25 = 51$。对比原图卡与倒数反演 $\mathcal{I}(\mathbf{u}) = \mathbf{u}/\lVert\mathbf{u}\rVert^2$：
@@ -225,12 +228,12 @@ $$
 | :---: | :---: | :---: | :---: | :---: |
 | $\eta = 0$（纯量子端） | $\frac{1}{8}$ | $1$ | $0$ | $\mathbf{1 + 0 = 1}$ |
 | $\eta = \frac{1}{3}$（弱去相干） | $\frac{1}{12}$ | $\mathbf{\frac{37}{72}}$ | $\mathbf{\frac{35}{72}}$ | $\mathbf{\frac{37}{72} + \frac{35}{72} = 1}$ |
-| $\eta = \frac{4}{7}$（贝尔相变站） | $\frac{3}{56}$ | $\mathbf{\frac{2}{7}}$ | $\mathbf{\frac{5}{7}}$ | $\mathbf{\frac{2}{7} + \frac{5}{7} = 1}$ |
+| $\eta = \frac{4}{7}$（$(3,4,5)$ 读数为 $2$） | $\frac{3}{56}$ | $\mathbf{\frac{2}{7}}$ | $\mathbf{\frac{5}{7}}$ | $\mathbf{\frac{2}{7} + \frac{5}{7} = 1}$ |
 | $\eta = 1$（视界防火墙） | $0$ | $\mathbf{\frac{1}{8}} = \varepsilon_{\mathrm{self}}$ | $\mathbf{\frac{7}{8}}$ | $\mathbf{\frac{1}{8} + \frac{7}{8} = 1}$ |
 
-4. **佩尔勾股旋子 CHSH 阶梯与 $\eta_c = \frac{4}{7}$ 相变三档对账**：对比首两阶佩尔勾股数组 $(3,4,5)$ 与 $(20,21,29)$ 在 $\eta \in \{0, \frac{4}{7}, 1\}$ 的有理读数：
+4. **佩尔勾股旋子 CHSH 阶梯与 $\eta_c = \frac{4}{7}$ 三档读数对账**：对比首两阶佩尔勾股数组 $(3,4,5)$ 与 $(20,21,29)$ 在 $\eta \in \{0, \frac{4}{7}, 1\}$ 的有理读数：
 
-| 勾股旋子阶 $(a,b,c)$ | 纯量子端 $\eta = 0$（$\langle\mathcal{C}\rangle_0,\; \langle\mathcal{C}\rangle_0^2$） | 齐雷尔松有理亏格 $8 - \langle\mathcal{C}\rangle_0^2$ | 相变站 $\eta = \frac{4}{7}$（$\langle\mathcal{C}\rangle_{4/7}$） | 视界端 $\eta = 1$（$\langle\mathcal{C}\rangle_1$） |
+| 勾股旋子阶 $(a,b,c)$ | 纯量子端 $\eta = 0$（$\langle\mathcal{C}\rangle_0,\; \langle\mathcal{C}\rangle_0^2$） | 齐雷尔松有理亏格 $8 - \langle\mathcal{C}\rangle_0^2$ | $(3,4,5)$ 交叉点 $\eta = \frac{4}{7}$（$\langle\mathcal{C}\rangle_{4/7}$） | 视界端 $\eta = 1$（$\langle\mathcal{C}\rangle_1$） |
 | :--- | :---: | :---: | :---: | :---: |
 | **首阶 $(3, 4, 5)$** | $\mathbf{\frac{14}{5}} = 2.8,\;\; \mathbf{\frac{196}{25}} = 7.84 > 4$ | $\frac{4}{25} = 0.16$ | **$\mathbf{2}$（经典临界点 $\langle\mathcal{C}\rangle^2 = 4$）** | $\mathbf{\frac{7}{5}} = 1.4 < 2$ |
 | **二阶 $(20, 21, 29)$** | $\mathbf{\frac{82}{29}} \approx 2.8276,\;\; \mathbf{\frac{6724}{841}} \approx 7.9952$ | $\frac{4}{841} \approx 0.00476$ | $\frac{410}{203} > 2$（自身阈值 $\eta_c = \frac{24}{41}$） | $\mathbf{\frac{41}{29}} \approx 1.4138 < 2$ |
