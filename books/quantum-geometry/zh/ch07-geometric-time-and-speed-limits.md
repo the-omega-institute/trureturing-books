@@ -65,7 +65,7 @@ $$
 :::
 
 ::: proof
-首先在证明内部导出生成元 $G$ 的反自伴性：对双线性复合映射 $t \mapsto U(t)^* U(t)$ 在 $t = 0$ 处求导，由 $U(0) = 1$ 及乘积导数法则，其导数为 $G^* \cdot 1 + 1^* \cdot G = G^* + G$；另一方面因 $U(t)^* U(t) = 1$ 为常值映射，其在 $t = 0$ 处导数为 $0$，由导数唯一性得 $G^* + G = 0$，即 $G^* = -G$。由此计算校准哈密顿量 $H_{\mathrm{op}} = (i\hbar)G$ 的伴随：因 $\hbar \in \mathbb{R}$，有 $H_{\mathrm{op}}^* = \overline{i\hbar}\,G^* = (-i\hbar)(-G) = (i\hbar)G = H_{\mathrm{op}}$，证得结论 1。接着由单参数群性质 $U(t + s) = U(t)U(s)$ 将 $s = 0$ 处的导数 $G$ 平移至任意时刻 $t$，结合巴拿赫代数上常微分方程初值问题 $f'(t) = G f(t),\, f(0) = 1$ 解的唯一性，得 $U(t) = \exp(t G)$。注意到 $\hbar \neq 0$ 时 $\bigl(-\frac{it}{\hbar}\bigr)(i\hbar) = -i^2 t = t$，故 $\bigl(-\frac{it}{\hbar}\bigr)H_{\mathrm{op}} = t G$，代入即得结论 2 与结论 3。完整证明由 Lean 内核检查。
+对 $U(t)^* U(t) = 1$ 在 $t = 0$ 求导得 $G^* = -G$，从而对任意非零实数 $\hbar$，$H_{\mathrm{op}} = (i\hbar)G$ 自伴。由单参数群加法律将 $t = 0$ 处的导数平移至任意时刻 $t$，结合初值问题唯一性即得 $U(t) = \exp(tG) = \exp((-it/\hbar)H_{\mathrm{op}})$ 与全局薛定谔微分方程。完整证明由 Lean 内核检查。
 :::
 
 接下来，如果我们在二维量子面积 $U(t) = e^{-itH}$（取自然单位 $\hbar = 1$，Lean 中定义为 [`hamiltonianPropagator`](lean:D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow.hamiltonianPropagator)）连续旋转的过程中，架起一把固定的一维幂等投影尺 $P$（满足 $P^2 = P = P^*$），那么演化密度矩阵 $\rho_t := e^{-itH}\rho e^{itH}$（[`evolvedDensity`](lean:D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow.evolvedDensity)）在这把尺子上的**粒子通过概率** $p(t) := \operatorname{Re}\Tr(\rho_t P)$（[`projectionProbability`](lean:D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow.projectionProbability)）是如何随时间流动的？
@@ -85,13 +85,7 @@ $$
 :::
 
 ::: proof
-对结论 1，因 $\rho$ 为密度态且 $e^{-itH}$ 幺正，$\rho_t$ 仍为合法密度态，结合星投影条件 $P^2 = P = P^*$ 及[第二章](ch02-born-rule.md)玻恩概率实值定理，知 $\Tr(\rho_t P)$ 恒为实数。对结论 2，由生成元 [`hamiltonianGenerator`](lean:D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow.hamiltonianGenerator) $-iH$ 对 $\rho_t = e^{-itH}\rho e^{itH}$ 求导，得冯·诺依曼方程 $\frac{d}{dt}\rho_t = -i(H\rho_t - \rho_t H)$；乘以常矩阵 $P$ 后取迹，利用迹的线性性与循环交换律 $\Tr(H\rho_t P) = \Tr(\rho_t P H)$，化简得
-
-$$
-\frac{d}{dt}\Tr(\rho_t P) = -i\Tr\bigl((H\rho_t - \rho_t H)P\bigr) = i\Tr\bigl(\rho_t(HP - PH)\bigr).
-$$
-
-又因 $\rho_t^* = \rho_t, H^* = H, P^* = P$，取复共轭验证知 $i\Tr(\rho_t(HP - PH))$ 等于其自身共轭，故为纯实数，实部算子 $\operatorname{Re}$ 保持其值不变。最后，若 $HP - PH = 0$，则导数 $p'(t)$ 在 $\mathbb{R}$ 上恒等于 $0$，故 $p(t) = p(0)$ 处处守恒（结论 3）。完整证明由 Lean 内核检查。
+幺正演化保持 $\rho_t$ 为合法密度态，配合星投影条件及[第二章](ch02-born-rule.md)玻恩实值定理即得结论 1。以生成元 [`hamiltonianGenerator`](lean:D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow.hamiltonianGenerator) $-iH$ 对 $\rho_t$ 求导并利用迹的循环性，给出 $\frac{d}{dt}\Tr(\rho_t P) = i\Tr\bigl(\rho_t(HP - PH)\bigr)$；由 $\rho_t, H, P$ 各自自伴可知该量恒为纯实数（结论 2），且当 $HP - PH = 0$ 时 $p'(t) \equiv 0$ 从而 $p(t) = p(0)$（结论 3）。完整证明由 Lean 内核检查。
 :::
 
 特别地，如果初态 $\psi$ 本身就是哈密顿量 $H$ 的能量本征态（$H\psi = E\psi$），那么在 Lean 模块 `Quantum/Dynamics/EnergyEigenstateStationarity` 中，定理 [`energy_eigenstate_stationary`](lean:D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_stationary) 与 [`energy_eigenstate_variance_zero`](lean:D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_variance_zero) 严格证明了：它的能量涨落方差恒为零，演化态 $\psi(t) = e^{-itE/\hbar}\psi$ 仅仅在原方向线上乘了一个不可见的全局相位，其秩一密度矩阵与一切可观测量的期望值在所有时刻 $t$ 纹丝不动！**没有非零的对易子外积面积 $[H, P] \neq 0$，就没有一维投影线上可见的经典时间流逝！**
@@ -139,13 +133,7 @@ $$
 :::
 
 ::: proof
-因 $\langle m_0, m_1\rangle_{\mathbb{C}} = 0$，有 $\theta_{\mathrm{FS}}(m_0, m_1) = \arccos 0 = \frac{\pi}{2}$。对单位向量三元组 $(m_0, a, m_1)$ 调用富比尼—施图迪球面三角不等式 [`fs_angle_triangle`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.fs_angle_triangle)，并利用内积模长的对称性 $\theta_{\mathrm{FS}}(m_0, a) = \theta_{\mathrm{FS}}(a, m_0)$，得
-
-$$
-\frac{\pi}{2} = \theta_{\mathrm{FS}}(m_0, m_1) \le \theta_{\mathrm{FS}}(a, m_0) + \theta_{\mathrm{FS}}(a, m_1) \le \frac{\mathrm{energy}\cdot\tau}{\hbar} + \frac{\mathrm{energy}\cdot\tau}{\hbar} = \frac{2\cdot\mathrm{energy}\cdot\tau}{\hbar}.
-$$
-
-因 $\mathrm{energy} > 0$ 且 $\hbar > 0$，两边同乘 $\frac{\hbar}{2\cdot\mathrm{energy}} > 0$ 即得 $\tau \ge \frac{\pi\hbar}{4\cdot\mathrm{energy}}$。对指标族情形，每一步 $i \in \mathrm{Fin}\,N$ 均由单步定理给出 $\tau(i) \ge \frac{\pi\hbar}{4\cdot\mathrm{energy}}$；对 $N$ 步求和得 $N \cdot \frac{\pi\hbar}{4\cdot\mathrm{energy}} \le \sum_{i \in \mathrm{Fin}\,N} \tau(i) \le T$，两边同乘 $\frac{4\cdot\mathrm{energy}}{\pi\hbar} > 0$ 遂得 [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound)：$N \le \frac{4\cdot\mathrm{energy}\cdot T}{\pi\hbar}$。完整证明由 Lean 内核检查。
+正交条件给出 $\theta_{\mathrm{FS}}(m_0, m_1) = \frac{\pi}{2}$，经锚定态 $a$ 应用球面三角不等式 [`fs_angle_triangle`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.fs_angle_triangle) 得 $\frac{\pi}{2} \le \frac{2\cdot\mathrm{energy}\cdot\tau}{\hbar}$，整理即得单步下界 $\tau \ge \frac{\pi\hbar}{4\cdot\mathrm{energy}}$。对 $N$ 步逐项求和并结合 $\sum_{i \in \mathrm{Fin}\,N} \tau(i) \le T$，立即给出 [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound)。完整证明由 Lean 内核检查。
 :::
 
 [@thm-fubini-study-record-time] 把“经典时间”与“量子时间”的转换关系刻画为一条有条件的几何约束：两段从共同锚态出发的路，各受 $\mathrm{energy}/\hbar$ 的速度界限制，合起来才跨得过正交墙。这里的 $\mathrm{energy}>0$ 是上界参数，不自动等于某个系统的实际能量；只有把制备与演化接上，才能把这幅“正交筹码”的图景用于具体时钟。
@@ -295,7 +283,7 @@ $$
 :::
 
 ::: proof
-结论 1：零次监测的历史就是 $v$ 本身，范数平方为 $1$。结论 2：把向量 $U\bigl(\operatorname{monitoredHistory}\ U\ v\ n\bigr)$ 沿 $\mathbb{C}v$ 及其正交补作勾股分解（`Submodule.norm_sq_eq_add_norm_sq_starProjection`）。$U$ 是等距，左端的范数平方等于 $s_n$；沿 $\mathbb{C}v$ 的分量由一维投影公式（`Submodule.starProjection_singleton`）与 $\lVert v\rVert = 1$ 认出是返回振幅，范数平方为 $p_{n+1}$；正交补上的分量正是下一步的监测历史，范数平方为 $s_{n+1}$。结论 3 把结论 2 对 $n = 0, \dots, N - 1$ 求和，右端逐项相消（`Finset.sum_range_sub'`），再代入 $s_0 = 1$。完整证明由 Lean 内核检查。
+零步历史即单位向量 $v$，故 $s_0 = 1$；把 $U\bigl(\operatorname{monitoredHistory}\,U\,v\,n\bigr)$ 沿 $\mathbb{C}v$ 及其正交补作勾股分解，利用 $U$ 的等距性与 $\lVert v\rVert = 1$ 即得 $p_{n+1} = s_n - s_{n+1}$；对该差分从 $0$ 到 $N - 1$ 望远镜求和便得结论 3。完整证明由 Lean 内核检查。
 :::
 
 [@prop-monitored-return-conservation] 说的是概率一分不少：前 $N$ 步里首次返回的概率，加上至今没有返回的概率，恰好是 $1$。它不依赖 $U$ 是什么，也不依赖空间的维数。把它用到 [@ex-zeno-strobe-freezing] 的那只旋转比特上，会得到一个与芝诺冻结正好相对的结论。
@@ -325,13 +313,7 @@ $$
 :::
 
 ::: proof
-若 $x\in K$，则 $Bx=0$，所以 $Ax=Ux$；把点击历史向前移一步又给出 $Ax\in K$。故 $U$ 保持 $K$。$U|_K$ 是有限维空间上的单射，因而满射，$U^{-1}$ 也保持 $K$。对任意 $x\in K$，可写成 $x=Uy$、$y\in K$，由 $By=P_vUy=0$ 得 $x\perp v$。再沿 $U^{-1}$ 迭代，便有 $x\perp U^nv$ 对每个 $n\ge0$ 成立。$x$ 同时属于这些向量张成的 $C$，只能为零：
-
-$$
-K=\{0\}.
-$$
-
-这段推导不要求 $v$ 是单位向量；$v=0$ 时 $C=\{0\}$。若不限制到实际循环空间，结论会失效：取 $U=I$、$v=e_1$，与 $e_1$ 正交的非零向量永远不会点击。这里讨论的是循环空间内的可观测性，还没有计算返回概率的无穷和。完整证明由 Lean 内核检查。
+对任意 $x\in K$，$Bx=0$ 迫使 $Ax=Ux\in K$，故有限维单射 $U|_K$ 可逆且 $U^{-1}$ 也保持 $K$。由此沿 $U^{-1}$ 迭代即得 $x\perp U^nv$ 对一切 $n\ge0$ 成立，从而与它们的张成空间 $C$ 正交，只能 $x=0$（不要求 $\norm v=1$，但去掉循环空间限制则结论对 $U=I$ 失效）。完整证明由 Lean 内核检查。
 :::
 
 ::: {.proposition #rem-monitored-cyclic-power-contraction title="实际循环监测算子的严格幂收缩" lean="D5/S3/QuantumChannels/ProjectionDiagnostics/CyclicMonitoredPowerBound.cyclic_power_contraction"}
@@ -345,28 +327,7 @@ $$
 :::
 
 ::: proof
-记 $d=\dim_{\mathbb C}C\ge1$。对 $x\in C$，投影的勾股分解与 $U$ 的等距性给出
-
-$$
-\norm{Ax}^2+\norm{Bx}^2=\norm{x}^2.
-$$
-
-令 $K_m=\bigcap_{j=0}^{m-1}\ker(BA^j)$，其中 $K_0=C$。若某一步 $K_m=K_{m+1}$，把历史向前移一步可知 $A$ 保持 $K_m$，从而它已是永久暗空间。上一段证明这个空间为零。因此只要 $K_m\ne\{0\}$，它的维数就必须严格下降；至多 $d$ 步便有 $K_d=\{0\}$。
-
-对任意单位向量 $x\in C$，有限守恒式于是给出
-
-$$
-\norm{A^d x}^2
-=1-\sum_{j=0}^{d-1}\norm{BA^j x}^2<1.
-$$
-
-有限维单位球面紧致，连续函数 $x\mapsto\norm{A^dx}$ 能取到最大值，所以这个最大值也严格小于一。取 $N=d$、$q=\norm{A^d}_{\mathrm{op}}$，得到
-
-$$
-N\ge1,\qquad 0\le q<1,\qquad \norm{A^N}_{\mathrm{op}}\le q.
-$$
-
-紧致性在这里把“每个方向都有损失”变成“所有方向共享一个严格损失界”。形式证明通过正交坐标把 $A,B$ 化为保守的单通道矩阵系统，复用无暗空间的有限步收缩估计，取同样的 $N=d$ 与 $q=\norm{A^d}_{\mathrm{op}}$。完整证明由 Lean 内核检查。
+记 $d=\dim_{\mathbb C}C\ge1$、$K_m=\bigcap_{j=0}^{m-1}\ker(BA^j)$。若某步 $K_m=K_{m+1}$，则 $A$ 保持 $K_m$，由 [@rem-monitored-cyclic-observability] 知其必为零；故 $K_m$ 维数严格递减直至 $K_d=\{0\}$。对每个单位向量 $x\in C$，由有限守恒式得 $\norm{A^dx}^2 = 1 - \sum_{j=0}^{d-1}\norm{BA^jx}^2 < 1$；有限维单位球面紧致性于是给出 $N=d$ 与 $q=\norm{A^d}_{\mathrm{op}}<1$。完整证明由 Lean 内核检查。
 :::
 
 这个界可以依赖于 $U,v$，并未给出对所有系统统一的收缩常数。下面给出有限维监测返回的完整均值结论，其文献来源是 Grünbaum、Velázquez、Werner 与 Werner，*Recurrence for discrete time unitary evolutions*，[arXiv:1202.3903v3](https://arxiv.org/abs/1202.3903v3)，Theorem 2。
@@ -392,27 +353,7 @@ $$
 :::
 
 ::: proof
-在 $C$ 上记 $W=U|_C$、$A=T|_C$。有限维性使单射 $W$ 满射，故 $W$ 仍幺正。单位向量条件给出 $I_C-AA^*=\lvert v\rangle\langle v\rvert$；逐项共轭并相消可得
-
-$$
-\sum_{n=0}^{H-1}\lvert A^nv\rangle\langle A^nv\rvert
-=I_C-A^H(A^H)^*.
-$$
-
-取迹，再对 [@prop-monitored-return-conservation] 的 $p_{n+1}=s_n-s_{n+1}$ 作有限分部求和，得到
-
-$$
-\begin{aligned}
-\sum_{n=0}^{H-1}s_n
-&=\dim_{\mathbb C}C-\operatorname{Re}\Tr\bigl(A^H(A^H)^*\bigr),\\
-\sum_{n=0}^{H-1}(n+1)p_{n+1}
-&=\sum_{n=0}^{H-1}s_n-Hs_H.
-\end{aligned}
-$$
-
-由 [@rem-monitored-cyclic-power-contraction]，沿共尾时刻 $H=kN$ 有 $\norm{A^{kN}}_{\mathrm{op}}\le q^k$ 及 $s_{kN}\le q^{2k}$，其中 $0\le q<1$。迹余项趋于零，$kN s_{kN}$ 也由 $kq^{2k}\to0$ 趋于零。非负项部分和单调，把这条共尾子列的极限提升为整个级数的和，得到加权和为 $\dim_{\mathbb C}C$。有限概率守恒与同一生存尾界给出总返回概率为 $1$。
-
-最后对循环酉算子 $W$ 取正交归一本征基。每个基向量与 $v$ 的内积非零，否则它就是 [@rem-monitored-cyclic-observability] 排除的永久暗态。两个基向量若有相同本征值，就能取一个非零线性组合使其与 $v$ 正交，产生同样矛盾，故这些本征值两两不同。反过来，环境空间中任何占据本征向量投影到 $C$ 后仍非零；这个投影保持其与 $v$ 的内积并与 $U$ 交换，因而得到同一本征值的循环本征向量。在上述本征基中展开，便认出它的本征值。于是 $S$ 恰为这些两两不同的循环本征值的集合，有限且基数为 $\dim_{\mathbb C}C$。完整证明由 Lean 内核检查。
+在 $C$ 上令 $W=U|_C$、$A=T|_C$，由 $I_C-AA^*=\lvert v\rangle\langle v\rvert$ 逐项共轭相消并取迹，再对 [@prop-monitored-return-conservation] 做有限分部求和，得 $\sum_{n=0}^{H-1}s_n=\dim_{\mathbb C}C-\operatorname{Re}\Tr\bigl(A^H(A^H)^*\bigr)$ 与 $\sum_{n=0}^{H-1}(n+1)p_{n+1}=\sum_{n=0}^{H-1}s_n-Hs_H$。由 [@rem-monitored-cyclic-power-contraction] 的几何衰减令 $H\to\infty$，余项归零，遂得总返回概率为 $1$ 且平均返回时间为 $\dim_{\mathbb C}C$。最后取 $W$ 的正交归一本征基：由 [@rem-monitored-cyclic-observability] 每个基向量均与 $v$ 非正交且本征值两两不同，它们恰好构成占据谱 $S$，故 $\#S=\dim_{\mathbb C}C$。完整证明由 Lean 内核检查。
 :::
 
 这里验证的是有限维酉演化下纯态的逐步投影返回协议。无限维的谱测度与绕数表述、一般量子仪器，以及物理时钟或速度界的解释均不属于这条定理。
@@ -461,60 +402,7 @@ $$
 :::
 
 ::: proof
-**先找真正可达的空间。** $C$ 包含 $v$，且每个 $L_a$ 都保持 $C$。令 $J_a=(I-P)L_a$，则 $\mathcal F(X)=\sum_aJ_aXJ_a^*$。由所有 $J$ 词作用于 $v$ 张成的空间也恰是 $C$：$J_ax=L_ax-PL_ax$，两项都在 $C$ 中；反过来，这个监测词空间包含 $v$，而 $L_ax=J_ax+PL_ax$，其中 $PL_ax\in\mathbb Cv$，故它也被每个 $L_a$ 保持。对词长归纳便得到两个方向的包含。这一步没有把未监测轨道换成另一份可达空间；它证明两者相等。
-
-**有限轨道在每个相关方向上都有正质量。** 每个 $\rho_n$ 都半正定。若一个向量落在有限和 $\sum_{n=0}^{\ell}\rho_n$ 的核里，正性迫使它与所有长度不超过 $\ell$ 的监测词向量正交，反之亦然。因此这份有限和的支撑恰为这些词向量的张成空间。有限维性使这串递增空间在某个 $\ell$ 达到 $C$。于是
-
-$$
-R=\sum_{n=0}^{\ell}\rho_n
-$$
-
-的支撑是 $C$；其二次型在 $C$ 的单位球面上严格为正。由紧致性可取 $\mu>0$，使 $\operatorname{Re}\langle x,Rx\rangle\ge\mu\norm x^2$ 对 $x\in C$ 成立。沿 $C\oplus C^\perp$ 分解，把它延拓到整个 $H$，得到算子序中的 $R\ge\mu\Pi_C$。这正是内核证明所用的有限可达轨道正下界。
-
-**望远镜求和消去余项。** 由 $P\Pi_C=\Pi_CP=P$ 和假设 $\mathcal E(\Pi_C)=\Pi_C$，
-
-$$
-\begin{aligned}
-\mathcal F(\Pi_C)&=\Pi_C-P,\\
-\sum_{n=0}^{N-1}\rho_n&=\Pi_C-\mathcal F^{[N]}(\Pi_C).
-\end{aligned}
-$$
-
-取 $\nu=\min(\mu,1/2)>0$、$b=\ell+1$、$q=1-\nu\in[0,1)$，有限正下界给出 $\mathcal F^{[b]}(\Pi_C)\le q\Pi_C$。$\mathcal F$ 保持正性与算子序，且 $\mathcal F(\Pi_C)\le\Pi_C$，故
-
-$$
-0\le\mathcal F^{[N]}(\Pi_C)
-\le q^{\lfloor N/b\rfloor}\Pi_C.
-$$
-
-余项因而几何趋零。这也排除了 $C$ 内非零、不再流失的正质量：若 $D\ge0$ 支撑于 $C$ 且 $\mathcal F(D)=D$，则某个 $c\ge0$ 满足 $D\le c\Pi_C$，进而 $D\le c\mathcal F^{[N]}(\Pi_C)\to0$，只能 $D=0$。此外 $0\le P\le\Pi_C$ 给出 $0\le\rho_N\le\mathcal F^{[N]}(\Pi_C)$，同一个几何上界保证绝对可和。因此望远镜恒等式得到的不只是沿自然数部分和的极限，而是第 1 项的算子 `HasSum`。
-
-**从占据算子到首次返回统计。** 令 $s_n=\operatorname{Re}\Tr(\rho_n)$。Kraus 完备式与迹的循环性给出 $\Tr\mathcal E(X)=\Tr X$。又由 $(I-P)^2=I-P$，
-
-$$
-\begin{aligned}
-s_{n+1}&=s_n-\operatorname{Re}\Tr\bigl(P\mathcal E(\rho_n)\bigr),\\
-p_{n+1}&=s_n-s_{n+1}\ge0.
-\end{aligned}
-$$
-
-非负性来自 $P\mathcal E(\rho_n)P\ge0$，其迹等于上式中的迹。对算子级数取迹，正交投影的迹就是复维数，故
-
-$$
-\sum_{n=0}^{\infty}s_n=\operatorname{Re}\Tr\Pi_C=\dim_{\mathbb C}C.
-$$
-
-特别地 $s_n\to0$；以 $s_0=\Tr P=1$ 对差分求和，得到总返回概率 $1$。最后，对非负双重族（当 $i\le j$ 时取 $p_{j+1}$，否则取零）交换求和：每行之和是 $s_i$，每列之和是 $(j+1)p_{j+1}$，所以
-
-$$
-\begin{aligned}
-\sum_{j=0}^{\infty}(j+1)p_{j+1}
-&=\sum_{i=0}^{\infty}\sum_{j=i}^{\infty}p_{j+1},\\
-&=\sum_{i=0}^{\infty}s_i=\dim_{\mathbb C}C.
-\end{aligned}
-$$
-
-形式证明先在正交坐标中完成上述正性、收缩及级数论证，再把结果送回原始空间 $H$。正交坐标逐个交织 $L_a$，把秩一算子的支撑映为初始直线，并由词归纳把原始 $C$ 精确映为矩阵可达空间；等距性同时搬运真正的正交投影。坐标表示保持乘法、伴随与迹，因而逐项保持 $\mathcal E$、$\mathcal F$、$\rho_n$ 和 $p_{n+1}$；逆坐标的连续线性映射搬运算子 `HasSum`，复维数也保持不变。这给出原始载体上的四项结论。完整证明由 Lean 内核检查。
+对词长归纳可知监测算子 $J_a=(I-P)L_a$ 生成的可达空间与原 Kraus 词张成的相关空间 $C$ 一致，故有限维下存在有限和 $R=\sum_{n=0}^{\ell}\rho_n$ 支撑于整个 $C$；紧致性给出算子下界 $R\ge\mu\Pi_C$（$\mu>0$）。结合保恒等条件 $\mathcal E(\Pi_C)=\Pi_C$，望远镜恒等式 $\sum_{n=0}^{N-1}\rho_n=\Pi_C-\mathcal F^{[N]}(\Pi_C)$ 中的余项 $\mathcal F^{[N]}(\Pi_C)$ 几何衰减至零，遂得算子级数 $\sum_{n=0}^{\infty}\rho_n=\Pi_C$。对级数取迹给出 $\sum_{n=0}^{\infty}s_n=\dim_{\mathbb C}C$，其中 $s_n=\operatorname{Re}\Tr(\rho_n)$ 满足 $p_{n+1}=s_n-s_{n+1}\ge0$；由此得总返回概率 $\sum_{n=0}^{\infty}p_{n+1}=s_0=1$，再对非负二重级数交换求和次序即得 $\sum_{j=0}^{\infty}(j+1)p_{j+1}=\sum_{i=0}^{\infty}s_i=\dim_{\mathbb C}C$。完整证明由 Lean 内核检查。
 :::
 
 这里的附加条件是保相关空间的恒等算子：$\mathcal E(\Pi_C)=\Pi_C$。CPTP 的归一化约束是 $\sum_aL_a^*L_a=I$，它并不推出 $\sum_aL_a\Pi_CL_a^*=\Pi_C$；而 $\Pi_C$ 在 $C^\perp$ 上为零，也无须要求 $\mathcal E(I)=I$。定理没有另加伴随不变性、不可约性、本原性或返回必然性；返回概率为 $1$ 是结论。$\rho_n$ 保留了前 $n$ 次未返回的检测，因此 $p_{n+1}$ 是第 $n+1$ 次检测的首次返回概率，不能用未监测的重叠概率替换。
@@ -623,7 +511,7 @@ $$
 :::
 
 ::: proof
-按定义展开左端不等式：$0 < \Delta E_{\mathrm{pass}} - \frac{\Delta S}{\beta}$ 等价于 $\frac{\Delta S}{\beta} < \Delta E_{\mathrm{pass}}$。因题设 $\beta > 0$ 且 $\Delta E_{\mathrm{pass}} > 0$，在不等式 $\frac{\Delta S}{\beta} < \Delta E_{\mathrm{pass}}$ 两端同乘正数 $\frac{\beta}{\Delta E_{\mathrm{pass}}} > 0$ 不改变不等号方向，这当且仅当 $\frac{\Delta S}{\Delta E_{\mathrm{pass}}} < \beta$，即 $\beta_c(\Delta S, \Delta E_{\mathrm{pass}}) < \beta$。同理，由同一线性重排可知在临界点处 $D_{\mathrm{freeze}} = 0 \iff \beta = \beta_c$，在高温区 $D_{\mathrm{freeze}} < 0 \iff \beta < \beta_c$。完整证明由 Lean 内核检查。
+因 $\beta > 0$ 且 $\Delta E_{\mathrm{pass}} > 0$，将 $0 < \Delta E_{\mathrm{pass}} - \frac{\Delta S}{\beta}$ 移项并同乘正数 $\frac{\beta}{\Delta E_{\mathrm{pass}}}$ 即等价于 $\beta_c(\Delta S, \Delta E_{\mathrm{pass}}) < \beta$（同理可得 $D_{\mathrm{freeze}} = 0 \iff \beta = \beta_c$ 与 $D_{\mathrm{freeze}} < 0 \iff \beta < \beta_c$）。完整证明由 Lean 内核检查。
 :::
 
 ::: {.remark #rem-qsl-zeno-literature title="Mandelstam–Tamm、Margolus–Levitin 动力学速度极限与 Misra–Sudarshan 芝诺定理（文献结果，未在本书形式化）"}
