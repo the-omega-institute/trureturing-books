@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e326083413d2fbfcb30b1f961866f8723c231651",
-  "pinned_at": "2026-12-06T15:44:23Z",
+  "commit": "eab48622b0ac2b78660568646f5a9b0ff0c8fdb2",
+  "pinned_at": "2026-12-06T16:18:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2113,14 +2113,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapFixedTailCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapFixedTailCorrection.fourthGap_bounded_fixed_tail_signed_correction",
       "kind": "theorem",
-      "statement_id": "sha256:c95a9d1cc08e9aecd541dabf8d20c6c38d2505ab0689ce058ca89908bc58e601",
+      "statement_id": "sha256:de7ce11e4e6ad9c826f56ec6d778df1f227d4cc0f29c4e4f3e52a7878d45c8ac",
       "line": 339,
-      "signature": "theorem fourthGap_bounded_fixed_tail_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k i : ℕ) (lam s : ℝ), 0 < k → i ≤ k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → 0 ≤ s → let r",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem fourthGap_bounded_fixed_tail_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k i : ℕ) (lam s : ℝ), 0 < k → i ≤ k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → 0 ≤ s → let r"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection",
@@ -2504,14 +2499,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction",
       "kind": "theorem",
-      "statement_id": "sha256:5d3908492809195567ac5f91d4a420d5363d757b0d9799a0c254ee157fa6adb7",
+      "statement_id": "sha256:09ed4ff45b297feae21464e01cf255647a47b919c363bb04dd263422e5a0bc25",
       "line": 586,
-      "signature": "theorem fourthGap_fixed_tail_first_correction (a b c : ℝ) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : let A",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem fourthGap_fixed_tail_first_correction (a b c : ℝ) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : let A"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection",
@@ -18980,6 +18970,19 @@
       "statement_id": "sha256:d262113575d5c2b34079d92c043ec0b832cc8457866f21cdbfcc5bfd7e51e791",
       "line": 105,
       "signature": "theorem gramRankLE_iff_hasFeatureRank {M : Type*} (C : TernaryComparison M) (r : ℕ) : C.GramRankLE r ↔ C.HasFeatureRank r"
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation.result": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.DescentRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:efcd298882926eae9a3f3e5b449b24bf1f1aa2d0554fda539de4e4a2ff2818ce",
+      "line": 51,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff": {
       "module": "D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap",
