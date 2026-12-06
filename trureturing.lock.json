@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "eab48622b0ac2b78660568646f5a9b0ff0c8fdb2",
-  "pinned_at": "2026-12-06T16:18:40Z",
+  "commit": "46bbd843033374cae00b19a22dbc0019be955ee7",
+  "pinned_at": "2026-12-06T17:26:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2109,35 +2109,6 @@
         "propext"
       ]
     },
-    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapFixedTailCorrection.fourthGap_bounded_fixed_tail_signed_correction": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapFixedTailCorrection",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapFixedTailCorrection.fourthGap_bounded_fixed_tail_signed_correction",
-      "kind": "theorem",
-      "statement_id": "sha256:de7ce11e4e6ad9c826f56ec6d778df1f227d4cc0f29c4e4f3e52a7878d45c8ac",
-      "line": 339,
-      "signature": "theorem fourthGap_bounded_fixed_tail_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k i : ℕ) (lam s : ℝ), 0 < k → i ≤ k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → 0 ≤ s → let r"
-    },
-    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction",
-      "kind": "theorem",
-      "statement_id": "sha256:ed966a1d2b36ac5b8e5f9819e5a391c7261fad14706ab1d3e214684cbde795ca",
-      "line": 529,
-      "signature": "theorem fourthGap_bounded_spectral_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam s : ℝ), 0 < k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → 0 ≤ s → let r"
-    },
-    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass.critical_mass_bounded_signed_correction": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedSignedCriticalGapMass.critical_mass_bounded_signed_correction",
-      "kind": "theorem",
-      "statement_id": "sha256:d352254d464684accb6cda066a1b2b9b6ea4f437f9f2228d53bdebb616f1d082",
-      "line": 39,
-      "signature": "theorem critical_mass_bounded_signed_correction (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {D : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ D)) (htail : ∀ t ∈ D, t < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) (Λ : ℝ) (hΛ : 0 ≤ Λ) : let exponents : Fin 3 → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence.singular_grid_coalescence": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCoalescence.singular_grid_coalescence",
@@ -2863,6 +2834,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapFixedTailCorrection.fourthGap_uniform_fixed_tail_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapFixedTailCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapFixedTailCorrection.fourthGap_uniform_fixed_tail_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:ca3e3802c97ccc8085c3db26be531f081be3b67ee385713294f8aacf038698f6",
+      "line": 167,
+      "signature": "theorem fourthGap_uniform_fixed_tail_signed_correction (a : Fin 3 → ℝ) (δ : ℝ) (hδ : 0 < δ) (length : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : List ℝ), T.length = length → (∀ t ∈ T, 0 ≤ t ∧ t ≤ 1 - δ) → ∀ (k i : ℕ) (lam s : ℝ), 0 < k → i ≤ k → 0 ≤ lam → lam ≤ k → 0 ≤ s → let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction",
@@ -2870,6 +2854,27 @@
       "statement_id": "sha256:34139eae7d60eef2d493d16387b7ad5d801fd7453ef3270f7903f3e96e0256ac",
       "line": 466,
       "signature": "theorem fourthGap_uniform_lattice_signed_correction (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam : ℝ), 0 < k → 0 ≤ lam → lam ≤ (k : ℝ) → let r"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:bad06f1d33ab1ae5e649cbd177fcf98ef10f44a1175aa047183e6ec7e5179e95",
+      "line": 482,
+      "signature": "theorem fourthGap_uniform_spectral_signed_correction (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam s : ℝ), 0 < k → 0 ≤ lam → lam ≤ k → 0 ≤ s → let r"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformSignedCriticalGapMass.critical_mass_uniform_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformSignedCriticalGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformSignedCriticalGapMass.critical_mass_uniform_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:5f30557d6417aad472ca6de485e6dcfff8999946f721026987cd176c4ac3fa71",
+      "line": 40,
+      "signature": "theorem critical_mass_uniform_signed_correction (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {D : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ D)) (htail : ∀ t ∈ D, t < b) (α β γ δ : ℝ) (hδ : 0 < δ) : let exponents : Fin 3 → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold.fixed_last_depth_classification": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold",
@@ -16000,118 +16005,73 @@
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.curvature_ricci_split",
       "kind": "def",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 201,
-      "signature": "noncomputable def curvature_ricci_split : AlgebraicCurvature4 ≃ₗ[ℝ] (Weyl4 × TracelessRicci4 × ℝ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "noncomputable def curvature_ricci_split : AlgebraicCurvature4 ≃ₗ[ℝ] (Weyl4 × TracelessRicci4 × ℝ)"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.finrank_algebraicCurvature4": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.finrank_algebraicCurvature4",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 492,
-      "signature": "theorem finrank_algebraicCurvature4 : Module.finrank ℝ AlgebraicCurvature4 = 20",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem finrank_algebraicCurvature4 : Module.finrank ℝ AlgebraicCurvature4 = 20"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.finrank_tracelessRicci4": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.finrank_tracelessRicci4",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 259,
-      "signature": "theorem finrank_tracelessRicci4 : finrank ℝ TracelessRicci4 = 9",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem finrank_tracelessRicci4 : finrank ℝ TracelessRicci4 = 9"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.finrank_weyl4": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.finrank_weyl4",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 489,
-      "signature": "theorem finrank_weyl4 : Module.finrank ℝ Weyl4 = 10",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem finrank_weyl4 : Module.finrank ℝ Weyl4 = 10"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.null_tidal_ricci_invariance": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.null_tidal_ricci_invariance",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
-      "line": 556,
-      "signature": "theorem null_tidal_ricci_invariance (R : AlgebraicCurvature4) (r : FutureNullRay) : let k",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
+      "line": 558,
+      "signature": "theorem null_tidal_ricci_invariance (R : AlgebraicCurvature4) (r : FutureNullRay) : let k"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.weyl_electric_magnetic_equiv": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.weyl_electric_magnetic_equiv",
       "kind": "def",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 146,
-      "signature": "noncomputable def weyl_electric_magnetic_equiv : Weyl4 ≃ₗ[ℝ] (STF3 ℝ × STF3 ℝ) where toFun C",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "noncomputable def weyl_electric_magnetic_equiv : Weyl4 ≃ₗ[ℝ] (STF3 ℝ × STF3 ℝ) where toFun C"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.weyl_null_screen_sampling": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.weyl_null_screen_sampling",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
-      "line": 644,
-      "signature": "theorem weyl_null_screen_sampling {N : ℕ} (ray : Fin N → FutureNullRay) (hr : Function.Injective ray) : finrank ℝ (LinearMap.range (nullTidalSample ray)) = min 10 (2 * N) ∧ finrank ℝ (LinearMap.ker (nullTidalSample ray)) = max 0 (10 - 2 * N)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
+      "line": 646,
+      "signature": "theorem weyl_null_screen_sampling {N : ℕ} (ray : Fin N → FutureNullRay) (hr : Function.Injective ray) : finrank ℝ (LinearMap.range (nullTidalSample ray)) = min 10 (2 * N) ∧ finrank ℝ (LinearMap.ker (nullTidalSample ray)) = max 0 (10 - 2 * N)"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.weyl_null_screen_vanishing": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.weyl_null_screen_vanishing",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
-      "line": 688,
-      "signature": "theorem weyl_null_screen_vanishing {N : ℕ} (ray : Fin N → FutureNullRay) (hN : N ≤ 4) : nullTidalSample ray (vanishingWeyl ray hN) = 0 ∧ vanishingWeyl ray hN ≠ 0",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
+      "line": 690,
+      "signature": "theorem weyl_null_screen_vanishing {N : ℕ} (ray : Fin N → FutureNullRay) (hN : N ≤ 4) : nullTidalSample ray (vanishingWeyl ray hN) = 0 ∧ vanishingWeyl ray hN ≠ 0"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.weyl_null_screen_zero": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.weyl_null_screen_zero",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
-      "line": 679,
-      "signature": "theorem weyl_null_screen_zero (ray : Fin 5 → FutureNullRay) (hr : Function.Injective ray) (C : Weyl4) : nullTidalSample ray C = 0 ↔ C = 0",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
+      "line": 681,
+      "signature": "theorem weyl_null_screen_zero (ray : Fin 5 → FutureNullRay) (hr : Function.Injective ray) (C : Weyl4) : nullTidalSample ray C = 0 ↔ C = 0"
     },
     "D5/S3/Geometry/Orthogonality/RationalHalfFidelity.characterization": {
       "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelity",
