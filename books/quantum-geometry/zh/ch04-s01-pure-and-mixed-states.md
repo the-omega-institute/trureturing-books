@@ -54,29 +54,7 @@ $$
 
 ## 4.1.1 从正交记录到一般信道的 Stinespring 扩张 {#sec-ch04-channel-dilations}
 
-[@thm-nonselective-marginal] 是为一族正交投影亲手搭出来的等距记录扩张。一般完全正映射的 Stinespring 扩张则是表示压缩 $\varphi(a)=V^{\dagger}\pi(a)V$，其中 $V$ 未必等距；它的一般 C\*-代数形式已经冻结在所钉仓库里。这里用的是海森堡图景：映射 $\varphi$ 作用在可观测量上，而不是作用在态上。
-
-::: {.theorem #thm-stinespring-dilation title="Stinespring 扩张定理：完全正映射是某个表示被夹在 V† 与 V 之间" lean="D5/S3/HilbertOperators/Stinespring.stinespring_dilation"}
-设 $A$ 为含幺复 C\*-代数，带有与星运算相容的偏序（`[CStarAlgebra A]`、`[PartialOrder A]`、`[StarOrderedRing A]`），$H$ 为复希尔伯特空间（`[NormedAddCommGroup H]`、`[InnerProductSpace ℂ H]`、`[CompleteSpace H]`），$\varphi : A \to B(H)$ 为完全正映射（`φ : A →CP (H →L[ℂ] H)`），其中 $B(H)$ 表示 $H$ 上的有界线性算子。则存在
-
-- 一个复希尔伯特空间 $K$，
-- 一个保幺的 \*-代数同态 $\pi : A \to B(K)$（`π : A →⋆ₐ[ℂ] (K →L[ℂ] K)`），
-- 一个有界线性算子 $V : H \to K$，
-
-使得对一切 $a \in A$ 与 $x \in H$，
-
-$$
-\varphi(a)\,x \;=\; V^{\dagger}\,\pi(a)\,V\,x ,
-$$
-
-其中 $V^{\dagger}$ 是 $V$ 的伴随。
-:::
-
-::: proof
-构造与 GNS 构造同型。在取值于 $H$ 的有限支撑函数空间（即形式和 $\sum_i a_i \otimes x_i$）上定义半双线性型 $\bigl\langle \sum_i a_i \otimes x_i,\ \sum_j b_j \otimes y_j \bigr\rangle = \sum_{i,j} \langle x_i,\ \varphi(a_i^{*} b_j)\,y_j\rangle$。完全正性恰好保证这个型半正定（`cp_gram_sum_nonneg`）。商去零向量并完备化，得到希尔伯特空间 $K$。$A$ 在形式和上的左乘 $a \cdot (b \otimes y) = ab \otimes y$ 关于这个型有界，延拓到 $K$ 上给出 $\pi(a)$；逐条验证它保持加法、数乘、乘法、单位元与星运算，于是 $\pi$ 是 \*-代数同态。算子 $V$ 把 $x$ 送到 $1 \otimes x$ 的等价类，同样有界。最后由内积恒等式 $\langle x,\ V^{\dagger}\pi(a)V y\rangle = \langle 1 \otimes x,\ a \otimes y\rangle = \langle x,\ \varphi(a)\,y\rangle$ 得到结论（`stinespringV_inner_rep`）。完整证明由 Lean 内核检查。
-:::
-
-在 [@thm-stinespring-dilation] 中取 $a = 1$，由 $\pi(1) = 1$ 立得 $\varphi(1) = V^{\dagger}V$：$V$ 是等距当且仅当 $\varphi$ 保单位（一行手工推导）。在有限维态—可观测量对偶下，$\varphi$ 保单位对应态映射保迹。
+[@thm-nonselective-marginal] 为一族正交投影构造了等距记录扩张。先从这一块和的另一面入手，在可观测量上直接做一次表示压缩 $\varphi(a)=V^{\dagger}\pi(a)V$。
 
 ::: {.example #ex-pinching-stinespring-by-hand title="单比特计算基捏合的 Stinespring 扩张：手算核对"}
 取 $A = M_2(\mathbb{C})$，$H = \mathbb{C}^2$，$\varphi$ 为计算基捏合在可观测量上的作用：
@@ -94,7 +72,7 @@ $$
 即 $V^{\dagger}\pi(a)V = \operatorname{diag}(a_{00}, a_{11}) = \varphi(a)$。又 $V^{\dagger}V = I_2$，与 $\varphi(I_2) = I_2$ 相符。这里的 $V$ 正是 [@thm-nonselective-marginal] 中把分支标签抄进记录寄存器的那个等距：第二个因子 $\mathbb{C}^2$ 就是记录。非对角元 $a_{01}$、$a_{10}$ 并没有消失，它们留在 $a \otimes I_2$ 里，只是被 $V$ 夹掉了。
 :::
 
-把每个 Kraus 分支放进一个正交的环境格子，便能把一般有限矩阵信道写成“先等距嵌入，再忽略环境”。下面采用环境在前、输出系统在后的张量次序；偏迹对第一个因子求和。
+延续[第三章的有限 Kraus 仪器](ch03-projectors-and-duality.md#sec-ch03-kraus-instrument)（[@thm-kraus-born-marginal]），把每个 Kraus 分支放进一个正交的环境格子，便能把一般有限矩阵信道写成“先等距嵌入，再忽略环境”。下面采用环境在前、输出系统在后的张量次序；偏迹对第一个因子求和。
 
 ::: {.theorem #thm-finite-channel-stinespring title="任意有限矩阵信道的 Kraus 表示与等距偏迹扩张" lean="D5/S3/Quantum/Entanglement/FiniteSectorPhysicalConstruction.channel_kraus_stinespring"}
 设 $A,B$ 为任意有限可判等坐标类型，$\mathcal E:M_A(\mathbb C)\to M_B(\mathbb C)$ 为完全正保迹信道，令 $I=B\times A$。则下列两项成立：
@@ -121,6 +99,30 @@ $$
 ::: proof
 完全正性使按输出—输入坐标 $B\times A$ 排列的 Choi 矩阵为半正定；谱分解的向量重新排列为矩形 Kraus 矩阵。把保迹条件作用于每个输入矩阵单位，得到 $\sum_kK_k^\dagger K_k=I_A$。堆叠这些分支，取 $V_{(k,p),r}=(K_k)_{p,r}$，其伴随乘积正是该和，故 $V$ 等距。对环境指标 $k$ 求和，$VXV^\dagger$ 的偏迹逐项成为 $\sum_kK_kXK_k^\dagger$；矩阵单位上的恒等式由线性延伸至所有复矩阵。完整证明由 Lean 内核检查。
 :::
+
+有限矩阵信道可以借助环境偏迹实现。再进入一般 C\*-代数的海森堡图景，让完全正映射 $\varphi$ 作用在可观测量上，用表示压缩 $\varphi(a)=V^{\dagger}\pi(a)V$ 给出 Stinespring 扩张。这里 $V$ 未必等距，一般形式已在所钉仓库冻结。
+
+::: {.theorem #thm-stinespring-dilation title="Stinespring 扩张定理：完全正映射是某个表示被夹在 V† 与 V 之间" lean="D5/S3/HilbertOperators/Stinespring.stinespring_dilation"}
+设 $A$ 为含幺复 C\*-代数，带有与星运算相容的偏序（`[CStarAlgebra A]`、`[PartialOrder A]`、`[StarOrderedRing A]`），$H$ 为复希尔伯特空间（`[NormedAddCommGroup H]`、`[InnerProductSpace ℂ H]`、`[CompleteSpace H]`），$\varphi : A \to B(H)$ 为完全正映射（`φ : A →CP (H →L[ℂ] H)`），其中 $B(H)$ 表示 $H$ 上的有界线性算子。则存在
+
+- 一个复希尔伯特空间 $K$，
+- 一个保幺的 \*-代数同态 $\pi : A \to B(K)$（`π : A →⋆ₐ[ℂ] (K →L[ℂ] K)`），
+- 一个有界线性算子 $V : H \to K$，
+
+使得对一切 $a \in A$ 与 $x \in H$，
+
+$$
+\varphi(a)\,x \;=\; V^{\dagger}\,\pi(a)\,V\,x ,
+$$
+
+其中 $V^{\dagger}$ 是 $V$ 的伴随。
+:::
+
+::: proof
+构造与 GNS 构造同型。在取值于 $H$ 的有限支撑函数空间（即形式和 $\sum_i a_i \otimes x_i$）上定义半双线性型 $\bigl\langle \sum_i a_i \otimes x_i,\ \sum_j b_j \otimes y_j \bigr\rangle = \sum_{i,j} \langle x_i,\ \varphi(a_i^{*} b_j)\,y_j\rangle$。完全正性恰好保证这个型半正定（`cp_gram_sum_nonneg`）。商去零向量并完备化，得到希尔伯特空间 $K$。$A$ 在形式和上的左乘 $a \cdot (b \otimes y) = ab \otimes y$ 关于这个型有界，延拓到 $K$ 上给出 $\pi(a)$；逐条验证它保持加法、数乘、乘法、单位元与星运算，于是 $\pi$ 是 \*-代数同态。算子 $V$ 把 $x$ 送到 $1 \otimes x$ 的等价类，同样有界。最后由内积恒等式 $\langle x,\ V^{\dagger}\pi(a)V y\rangle = \langle 1 \otimes x,\ a \otimes y\rangle = \langle x,\ \varphi(a)\,y\rangle$ 得到结论（`stinespringV_inner_rep`）。完整证明由 Lean 内核检查。
+:::
+
+在 [@thm-stinespring-dilation] 中取 $a = 1$，由 $\pi(1) = 1$ 立得 $\varphi(1) = V^{\dagger}V$：$V$ 是等距当且仅当 $\varphi$ 保单位（一行手工推导）。在有限维态—可观测量对偶下，$\varphi$ 保单位对应态映射保迹。
 
 ::: {.remark #rem-stinespring-literature title="极小扩张、幺正延拓与微观热浴欠定性（文献结果，未在本书形式化）"}
 **文献结果，未在本书形式化。** [@thm-finite-channel-stinespring] 给出任意有限矩阵 CPTP 信道的等距偏迹扩张及 $dd'$ 环境维数界。以下更强结论沿用经典 Stinespring 扩张理论文献（W. F. Stinespring, *Positive functions on $C^*$-algebras*, Proc. Amer. Math. Soc. **6**, 211–216, 1955）。此处取 $d,d'>0$，并在文献陈述中交换前一定理的两个因子，采用输出在前、环境在后的次序 $\mathcal H_{\mathrm S'}\otimes\mathcal H_{\mathrm E}$：

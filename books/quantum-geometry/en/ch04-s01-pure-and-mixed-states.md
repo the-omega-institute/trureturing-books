@@ -54,29 +54,7 @@ In the orthogonal-record model of [@thm-nonselective-marginal], the interference
 
 ## 4.1.1 From Orthogonal Records to Stinespring Dilations of Channels {#sec-ch04-channel-dilations}
 
-[@thm-nonselective-marginal] is an isometric recording dilation built by hand for one family of orthogonal projections. For a general completely positive map, Stinespring's dilation instead gives a representation compression $\varphi(a)=V^{\dagger}\pi(a)V$, where $V$ need not be an isometry; its general C\*-algebraic form is frozen in the pinned repository. The setting is the Heisenberg picture: the map $\varphi$ acts on observables rather than on states.
-
-::: {.theorem #thm-stinespring-dilation title="Stinespring's Dilation Theorem: A Completely Positive Map Is a Representation Sandwiched between V† and V" lean="D5/S3/HilbertOperators/Stinespring.stinespring_dilation"}
-Let $A$ be a unital complex C\*-algebra with a partial order compatible with the star operation (`[CStarAlgebra A]`, `[PartialOrder A]`, `[StarOrderedRing A]`), let $H$ be a complex Hilbert space (`[NormedAddCommGroup H]`, `[InnerProductSpace ℂ H]`, `[CompleteSpace H]`), and let $\varphi : A \to B(H)$ be a completely positive map (`φ : A →CP (H →L[ℂ] H)`), where $B(H)$ denotes the bounded linear operators on $H$. Then there exist
-
-- a complex Hilbert space $K$,
-- a unital \*-algebra homomorphism $\pi : A \to B(K)$ (`π : A →⋆ₐ[ℂ] (K →L[ℂ] K)`),
-- a bounded linear operator $V : H \to K$,
-
-such that for all $a \in A$ and $x \in H$,
-
-$$
-\varphi(a)\,x \;=\; V^{\dagger}\,\pi(a)\,V\,x ,
-$$
-
-where $V^{\dagger}$ is the adjoint of $V$.
-:::
-
-::: proof
-The construction is of the same type as the GNS construction. On the space of finitely supported $H$-valued functions (formal sums $\sum_i a_i \otimes x_i$) define the sesquilinear form $\bigl\langle \sum_i a_i \otimes x_i,\ \sum_j b_j \otimes y_j \bigr\rangle = \sum_{i,j} \langle x_i,\ \varphi(a_i^{*} b_j)\,y_j\rangle$. Complete positivity is exactly what makes this form positive semidefinite (`cp_gram_sum_nonneg`). Quotienting by null vectors and completing yields the Hilbert space $K$. Left multiplication of $A$ on formal sums, $a \cdot (b \otimes y) = ab \otimes y$, is bounded for this form and extends to $K$ as $\pi(a)$; checking in turn that it respects addition, scalar multiplication, products, the unit, and the star shows that $\pi$ is a \*-algebra homomorphism. The operator $V$ sends $x$ to the class of $1 \otimes x$ and is bounded as well. The conclusion follows from the inner-product identity $\langle x,\ V^{\dagger}\pi(a)V y\rangle = \langle 1 \otimes x,\ a \otimes y\rangle = \langle x,\ \varphi(a)\,y\rangle$ (`stinespringV_inner_rep`). The full proof is checked by the Lean kernel.
-:::
-
-Taking $a = 1$ in [@thm-stinespring-dilation] and using $\pi(1) = 1$ gives $\varphi(1) = V^{\dagger}V$ at once: $V$ is an isometry if and only if $\varphi$ is unital (a one-line manual derivation). Under finite-dimensional state–observable duality, unitality of $\varphi$ corresponds to trace preservation of the state map.
+[@thm-nonselective-marginal] constructs an isometric recording dilation for a family of orthogonal projections. Start from the other side of that block sum, with a direct representation compression $\varphi(a)=V^{\dagger}\pi(a)V$ on observables.
 
 ::: {.example #ex-pinching-stinespring-by-hand title="The Stinespring Dilation of Computational-Basis Pinching on a Qubit, Checked by Hand"}
 Take $A = M_2(\mathbb{C})$, $H = \mathbb{C}^2$, and let $\varphi$ be the action of computational-basis pinching on observables:
@@ -94,7 +72,7 @@ $$
 so $V^{\dagger}\pi(a)V = \operatorname{diag}(a_{00}, a_{11}) = \varphi(a)$. Moreover $V^{\dagger}V = I_2$, in agreement with $\varphi(I_2) = I_2$. This $V$ is exactly the isometry of [@thm-nonselective-marginal] that copies the branch label into the record register: the second factor $\mathbb{C}^2$ is the record. The off-diagonal entries $a_{01}$ and $a_{10}$ have not disappeared; they are still inside $a \otimes I_2$ and are merely sandwiched away by $V$.
 :::
 
-Place each Kraus branch in an orthogonal environment slot, and a general finite matrix channel becomes an isometric embedding followed by forgetting the environment. We use environment-first tensor order below, so the partial trace sums over the first factor.
+Following [the finite Kraus instrument of Chapter 3](ch03-projectors-and-duality.md#sec-ch03-kraus-instrument) ([@thm-kraus-born-marginal]), place each Kraus branch in an orthogonal environment slot, and a general finite matrix channel becomes an isometric embedding followed by forgetting the environment. We use environment-first tensor order below, so the partial trace sums over the first factor.
 
 ::: {.theorem #thm-finite-channel-stinespring title="Kraus Representation and Isometric Partial-Trace Dilation of Every Finite Matrix Channel" lean="D5/S3/Quantum/Entanglement/FiniteSectorPhysicalConstruction.channel_kraus_stinespring"}
 Let $A,B$ be arbitrary finite coordinate types with decidable equality, let $\mathcal E:M_A(\mathbb C)\to M_B(\mathbb C)$ be a completely positive trace-preserving channel, and put $I=B\times A$. Both of the following hold:
@@ -121,6 +99,30 @@ Here $\Tr_I$ traces out the environment factor $\mathbb C^I$. If $|A|=d$ and $|B
 ::: proof
 Complete positivity makes the Choi matrix, ordered by output–input coordinates $B\times A$, positive semidefinite. Reshaping the vectors of its spectral decomposition gives rectangular Kraus matrices. Applying trace preservation to every input matrix unit yields $\sum_kK_k^\dagger K_k=I_A$. Stack the branches as $V_{(k,p),r}=(K_k)_{p,r}$: its adjoint product is exactly this sum, so $V$ is isometric. Summing the environment index $k$ in $VXV^\dagger$ gives $\sum_kK_kXK_k^\dagger$ entry by entry. The matrix-unit identity extends by linearity to every complex matrix. The full proof is checked by the Lean kernel.
 :::
+
+A finite matrix channel admits a partial-trace dilation. In the general C\*-algebraic Heisenberg picture, the completely positive map $\varphi$ on observables has a Stinespring representation compression $\varphi(a)=V^{\dagger}\pi(a)V$. Here $V$ need not be an isometry. The general form is frozen in the pinned repository.
+
+::: {.theorem #thm-stinespring-dilation title="Stinespring's Dilation Theorem: A Completely Positive Map Is a Representation Sandwiched between V† and V" lean="D5/S3/HilbertOperators/Stinespring.stinespring_dilation"}
+Let $A$ be a unital complex C\*-algebra with a partial order compatible with the star operation (`[CStarAlgebra A]`, `[PartialOrder A]`, `[StarOrderedRing A]`), let $H$ be a complex Hilbert space (`[NormedAddCommGroup H]`, `[InnerProductSpace ℂ H]`, `[CompleteSpace H]`), and let $\varphi : A \to B(H)$ be a completely positive map (`φ : A →CP (H →L[ℂ] H)`), where $B(H)$ denotes the bounded linear operators on $H$. Then there exist
+
+- a complex Hilbert space $K$,
+- a unital \*-algebra homomorphism $\pi : A \to B(K)$ (`π : A →⋆ₐ[ℂ] (K →L[ℂ] K)`),
+- a bounded linear operator $V : H \to K$,
+
+such that for all $a \in A$ and $x \in H$,
+
+$$
+\varphi(a)\,x \;=\; V^{\dagger}\,\pi(a)\,V\,x ,
+$$
+
+where $V^{\dagger}$ is the adjoint of $V$.
+:::
+
+::: proof
+The construction is of the same type as the GNS construction. On the space of finitely supported $H$-valued functions (formal sums $\sum_i a_i \otimes x_i$) define the sesquilinear form $\bigl\langle \sum_i a_i \otimes x_i,\ \sum_j b_j \otimes y_j \bigr\rangle = \sum_{i,j} \langle x_i,\ \varphi(a_i^{*} b_j)\,y_j\rangle$. Complete positivity is exactly what makes this form positive semidefinite (`cp_gram_sum_nonneg`). Quotienting by null vectors and completing yields the Hilbert space $K$. Left multiplication of $A$ on formal sums, $a \cdot (b \otimes y) = ab \otimes y$, is bounded for this form and extends to $K$ as $\pi(a)$; checking in turn that it respects addition, scalar multiplication, products, the unit, and the star shows that $\pi$ is a \*-algebra homomorphism. The operator $V$ sends $x$ to the class of $1 \otimes x$ and is bounded as well. The conclusion follows from the inner-product identity $\langle x,\ V^{\dagger}\pi(a)V y\rangle = \langle 1 \otimes x,\ a \otimes y\rangle = \langle x,\ \varphi(a)\,y\rangle$ (`stinespringV_inner_rep`). The full proof is checked by the Lean kernel.
+:::
+
+Taking $a = 1$ in [@thm-stinespring-dilation] and using $\pi(1) = 1$ gives $\varphi(1) = V^{\dagger}V$ at once: $V$ is an isometry if and only if $\varphi$ is unital (a one-line manual derivation). Under finite-dimensional state–observable duality, unitality of $\varphi$ corresponds to trace preservation of the state map.
 
 ::: {.remark #rem-stinespring-literature title="Minimal Dilations, Unitary Extensions, and Microscopic Bath Underdetermination (Literature Result, Not Formalized in This Book)"}
 **Literature result, not formalized in this book.** [@thm-finite-channel-stinespring] gives an isometric partial-trace dilation of every finite matrix CPTP channel with an environment of dimension $dd'$. The stronger conclusions below remain part of the classical Stinespring dilation literature (W. F. Stinespring, *Positive functions on $C^*$-algebras*, Proc. Amer. Math. Soc. **6**, 211–216, 1955). Here $d,d'>0$, and the literature statements use output-first order $\mathcal H_{\mathrm S'}\otimes\mathcal H_{\mathrm E}$, obtained by swapping the two factors of the preceding dilation:
