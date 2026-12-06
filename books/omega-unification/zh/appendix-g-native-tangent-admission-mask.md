@@ -832,3 +832,45 @@ $$
 再沿 $e$ 作新的试验。成功且为负的概率为 $q(1-\lambda)/2=O(P_*\gamma_0^2)$。把这种结果的频率乘以 $-2/q$ 再加一可估计 $\lambda$，方差为 $O(\gamma_0^2/(NP_*))$。同量级试验使误差至多为 $\epsilon\gamma_0^2$ 的一个小常数倍，且成功概率至少为 $7/8$。把均值估计截在 $[-1,1]$，以一减去其平方。平方函数在这个区间是 $2$-Lipschitz 的，所以选好上述常数即得相对误差 $\epsilon$，总失败概率至多为 $1/4$。
 
 对下界，取对称分配和两个标架，使 $\gamma_1^2=\gamma_0^2$、$\gamma_2^2=(1+4\epsilon)\gamma_0^2$。允许的相对误差区间相隔 $2\epsilon(1-2\epsilon)\gamma_0^2>0$。令两根 Bloch 轴的平面投影同向，且都在 $E$ 的同一侧。两轴夹角 $\arcsin\gamma_2-\arcsin\gamma_1$ 的量级至多为 $O(\epsilon\gamma_0)$ 的角度。在任一带宽，条件成功态具有相同特征值。将相应的量子位旋转施于纯化态的一侧，给出重叠 $\cos(\vartheta/2)$，其中 $\vartheta$ 是两根 Bloch 轴之间的角度。由 $u_x=\sqrt{x}/(x+1/4)\le1$ 可知 $v\le1$，故 $q\le P_*$。结合共同的失败块可知整次试验的根保真度与一之差在所有带宽上一致为 $O(P_*\epsilon^2\gamma_0^2)$。沿用[带符号检验中的自适应保真度论证](#ou-native-signed-coherent-trials)，以两类误差均不超过 $1/4$ 区分两个标架，至少需要 $1/(P_*\epsilon^2\gamma_0^2)$ 量级的试验。
+
+### 平面相位读数的最优检验次数 {#ou-native-signed-observer-planar-trials}
+
+在[聚并谱簇模型](#ou-native-signed-cluster-chebyshev)中，固定簇大小 $k$，已知偶部谱、成功因子 $P_*>0$ 和检测阈值 $d$。要区分对称的符号分配与仅在簇中改动、且 $\max_i|d_i|\ge d$ 的分配，令
+$$
+ A_X=\frac{dD_{\min}}{X^{k-1/2}\log X},\qquad
+ \nu_X=\frac{1}{\sqrt X\log X}.
+$$
+相位标架未知，其法分量 $\gamma=|n_\perp|$ 满足 $\gamma\in[\gamma_0,2\gamma_0]$，其中 $0<2\gamma_0\le1/2$ 已知。若每次可依据此前的经典记录选择任意正带宽及固定平面 $E$ 内的 Pauli 方向，则将两类错误都控制在 $1/4$ 所需的最优试验次数为
+$$
+ \Theta\!\left(\frac{1}{P_*A_X^2}\left(1+\frac{\nu_X}{\gamma_0^2}\right)\right).
+$$
+量级界随 $X\to\infty$ 对 $\gamma_0$ 一致。若允许三维 Pauli 方向，则任意未知标架只需 $\Theta(1/(P_*A_X^2))$ 次，包括 $\gamma=0$。后一量级的下界也适用于自适应选择经典带宽、保留量子位并作集体测量的方案。
+
+**平面上界。** 写 $a=n_E$、$q=P_*(1+v)/2$、$\alpha=(1-v)/(1+v)$、$\beta=2t/(1+v)$。条件于成功，平面上的均值向量为 $\alpha a+\beta m_E$。由正性得 $t^2\le v$。选足够大的预试验带宽使 $v\le c\gamma_0^2$，其中 $c$ 是固定小常数，则均值向量与 $a$ 的距离至多 $2v+2\sqrt v$。两条正交轴上分别用独立试验，把失败记为零、成功记为 $\pm1$，以样本均值除以已知的 $q$ 估计条件均值，方差至多 $1/(Nq)$。由 $q\ge P_*/2$ 和 $\|a\|\ge\sqrt3/2$，Chebyshev 不等式给出一条与 $a$ 的方向夹角为 $O(\gamma_0)$ 的有向单位轴 $e$。这需要 $O(1/(P_*\gamma_0^2))$ 次试验，失败概率至多 $1/8$。
+
+取 $k$ 档 Chebyshev 带宽，对应平方带宽 $z_j$，再取一档参考值 $z_0$ 使 $v(z_0)\le c_0\min(\gamma_0^2,A_X^2)$，其中 $c_0$ 足够小。这样的有限带宽由 $v(z)\to0$ 保证。沿 $f=e$ 或 $e^\perp$，把 $z_j$ 处的条件均值减去参考均值乘以 $\alpha(z_j)/\alpha(z_0)$，所得为
+$$
+ \left(\beta(z_j)-\frac{\alpha(z_j)}{\alpha(z_0)}\beta(z_0)\right)(f\cdot m_E).
+$$
+对称分配下此差为零。每个备择在某个 $z_j$ 都有 $|t(z_j)|\gtrsim A_X$，而 $|t(z_0)|\le\sqrt{v(z_0)}$，故该点的括号因子绝对值至少为 $A_X$ 的一个固定正倍数。在真实平行及垂直坐标中可写 $m_E=(\gamma u_1,u_2)$、$\|u\|=1$。这是因为 $n^\perp$ 的一条单位基向量在 $E$ 内且垂直于 $a$，另一条投影到 $a$ 的方向，投影长度恰为 $\gamma$。从 $u$ 到 $(e\cdot m_E/\gamma_0,e^\perp\cdot m_E)$ 的矩阵，因预估夹角为 $O(\gamma_0)$ 而各元素一致有界，其行列式的绝对值为 $\gamma/\gamma_0\ge1$。逆矩阵范数于是有界。因此两坐标中，至少有一个经缩放的均值差绝对值不小于 $A_X$ 的某个固定倍数。
+
+在这些 $z_j$，由[偶部比值的渐近式](#ou-native-signed-joint-angular-crossover)得 $v=O(\nu_X)$。预试验成功时，$1-e\cdot a=O(\gamma_0^2)$ 且 $|e\cdot m_E|=O(\gamma_0)$。因此沿 $e$ 的条件均值 $\mu_e$ 在各档都满足 $1-\mu_e=O(v+\gamma_0^2+\gamma_0\sqrt v)=O(\nu_X+\gamma_0^2)$，参考档也成立。设 $F_-$ 为成功且为负的样本频率，估计量 $1-2F_-/q$ 的方差为 $O((\nu_X+\gamma_0^2)/(NP_*))$。沿 $e^\perp$ 用通常的有符号估计，方差为 $O(1/(NP_*))$。用独立的新试验，以 Chebyshev 不等式和并集界把各估计的联合失败概率控制在 $1/8$，两方向的精度分别取 $\gamma_0 A_X$ 和 $A_X$ 的足够小固定倍数。参考项系数有界，以保证分离量的一半为阈值作检验，即得上界。由 $d\le\mu(\{x_i\})\le(x_i+X)S_\mu(X)=O(\sqrt X\log X)$ 及 $D_{\min}=O(X^{k-3/2})$，有 $A_X^2/\nu_X=O(\log X/\sqrt X)=o(1)$，故主试验次数吸收了预试验开销。
+
+**平面下界。** 两种分配使用同一标架，取 $\gamma=\gamma_0$ 并使 $m_E$ 与 $a$ 平行且长度为 $\gamma_0$。令备择为容许的 Chebyshev 位移，则所有带宽均有 $|t|=O(A_X)$。测量方向与 $a$ 的夹角余弦为 $c_e$ 时，条件均值从 $\alpha\|a\|c_e$ 变为 $\alpha\|a\|c_e+\beta\gamma_0 c_e$。把两个成功概率 $q(1\pm\mu_e)/2$ 代入卡方散度可得
+$$
+ \frac{2P_*t^2}{1+v}\,
+ \frac{\gamma_0^2 c_e^2}{1-\alpha^2(1-\gamma_0^2)c_e^2}.
+$$
+分子和分母之比在 $|c_e|=1$ 取最大值。由 $0\le v\le1$、$\gamma_0\le1/4$ 及 $1-\alpha^2=4v/(1+v)^2$，此时分母有下界 $c(v+\gamma_0^2)$，其中 $c>0$ 固定。
+
+令 $S_2(z)=\int u_x^2/(x+z)\,d\mu(x)$，则 $v=S_2/S_\mu$。取任一正质量原子即得 $S_2(z)\gtrsim(1+z)^{-1}$。归一化的 Chebyshev 多项式系数有界，且 $\prod_i(r+x_i/X)\gtrsim(1+r)^k$，其中 $r=z/X$。将 $t=A_X w_X(r)p(r)$ 代入，得到
+$$
+ \frac{t(z)^2}{v(z)}
+ \lesssim A_X^2\frac{(\log X)^2}{X}\,
+ \frac{1+z}{S_\mu(z)(1+z/X)^2}.
+$$
+对 $z\le X$，用 $S_\mu(z)\ge S_\mu(X)\gtrsim\log X/\sqrt X$ 及 $1+z\le2X$。对 $z\ge X$，用 $S_\mu(z)\gtrsim\log z/\sqrt z$ 及 $(1+z/X)^2\ge(z/X)^2$。两段均给出 $t^2/v=O(A_X^2/\nu_X)$。再用 $t^2=O(A_X^2)$，得 $t^2/(v+\gamma_0^2)\lesssim A_X^2/(\nu_X+\gamma_0^2)$，对带宽一致成立。
+
+从备择到零假设的 KL 散度至多为卡方散度。在给定同一历史时，两种分配使用相同的动作选择规律，故 KL 散度的链式法则把每次试验的上界相加。由 Pinsker 不等式及两类错误均至多 $1/4$ 所必需的总变差至少 $1/2$，得所述下界。若 $\gamma=0$，可取 $m_E=0$，使两种分配在所有带宽和所有平面方向上观测完全相同。
+
+**三维读数。** 在相同的 $k$ 档与参考档测量三条固定正交轴，选参考档使 $\sqrt{v(z_0)}$ 至多为 $A_X$ 的足够小固定倍数。作相同的参考相减后，所得向量沿完整的单位向量 $m$。某个 $z_j$ 处其范数至少为 $A_X$ 的固定倍数，三个坐标中至少一个的绝对值不小于该范数除以 $\sqrt3$。通常的有符号估计即给出 $O(1/(P_*A_X^2))$ 次的上界。全带宽上 $|t|=O(A_X)$ 的 Chebyshev 位移与[自适应量子保真度下界](#ou-native-signed-coherent-trials)给出相同量级的下界。
