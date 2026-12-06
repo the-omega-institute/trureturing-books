@@ -38,14 +38,14 @@ $$
 
 <a id="spinor-ou-native-ternary-descent"></a>
 
-`ARGUED` 原始坐标圆关系 $x^{-1}y\in K$ 虽被原生门保持，却不是堆同余：$r=(1+2i+2j)/3$ 把 $i\in K$ 共轭为 $(i+8j+4k)/9\notin K$。已有正规包为 $N=\{q\in G\cap\mathbb Z_{(2)}^4:q\bmod4\in Q_8\bmod4\}=\langle\!\langle K\rangle\!\rangle_G$，且 $G/N\simeq A_4$；标架下降到固定商恰当的条件是 $N_h=\Phi_h(N)=N$。
+`ARGUED` 在有符号有理范数一 Hamilton 群 $G$ 上，令 $K$ 由三个有理坐标圆生成，$Q_8=\{\pm1,\pm i,\pm j,\pm k\}$。原始关系 $x^{-1}y\in K$ 虽被原生门保持，却不是堆同余：$r=(1+2i+2j)/3$ 满足 $r^{-1}ir=(i+8j+4k)/9\notin K$，而 $i\in K$。已有正规包为 $N=\{q\in G\cap\mathbb Z_{(2)}^4:q\bmod4\in Q_8\bmod4\}=\langle\!\langle K\rangle\!\rangle_G$，且 $G/N\simeq A_4$；记 $\Phi_h(q)=hqh^{-1}$（$h\ne0$），标架下降到固定商的条件恰为 $N_h=\Phi_h(N)=N$。
 
-`ARGUED` 保留标架时使用协变十二类 $G/N_h$，同时迁移门与参考。若要求一个堆同余粗化全部标架关系，则给出 C78 的 $G/R\simeq C_3$，每条十二类纤维合并四类。这是记录要求，不是物理选择原则。
-`ARGUED` 已接受的 [C79 精细结果](appendix-a-rational-observer-frames.md#ou-rational-frame-c79-joint-record) 与此相反：$M=\bigcap_hN_h=N\cap N'=\{q\in G\cap\mathbb Z_{(2)}^4:q\bmod4=\pm1\}$，且 $G/M\cong(E\oplus E)\rtimes C_3\cong A_4\mathop{\times}_{C_3}A_4$ 有 $48$ 个有理类。两个坐标 $qN,qN'$ 已确定全部 $qN_h$；各自纤维为四，投到 $G/R$ 的纤维为十六。
+`ARGUED` 保留标架时使用协变十二类 $G/N_h$，同时迁移门与参考。若要求一个堆同余粗化全部标架关系，则给出 $G/R\simeq C_3$，其中 $R=G\cap\mathbb Z_{(2)}^4$，每条十二类纤维合并四类。这是记录要求，不是物理选择原则。
+`ARGUED` [联合细化的完整证明](appendix-a-rational-observer-frames.md#ou-rational-frame-c79-joint-record) 与此相反：置 $h_0=1+i+j$、$N'=\Phi_{h_0}(N)$、$E=(\mathbb Z/2\mathbb Z)^2$，则 $M=\bigcap_hN_h=N\cap N'=\{q\in G\cap\mathbb Z_{(2)}^4:q\bmod4=\pm1\}$，且 $G/M\cong(E\oplus E)\rtimes C_3\cong A_4\mathop{\times}_{C_3}A_4$ 有 $48$ 个有理类，是最粗共同堆细化。两个坐标 $qN,qN'$ 已确定全部 $qN_h$；各自纤维为四，投到 $G/R$ 的纤维为十六。
 
-对不变字典 $u_\sigma=(1+\sigma_1i+\sigma_2j+\sigma_3k)/2$，$64$ 个标签在 $G/M$ 上均不同；有符号群阶为 $288$，作用核为二，忠实像为阶 $144$ 的 $A_4\times A_4$。词相等正是左右累计因子各自只差中心符号；轨道大小为 $12,36$，单步输出数分别为 $12,16$。
+对不变字典 $u_\sigma=(1+\sigma_1i+\sigma_2j+\sigma_3k)/2$，$64$ 个标签在 $G/M$ 上诱导的变换互异；有符号群阶为 $288$，作用核为二，忠实像为阶 $144$ 的 $A_4\times A_4$。词相等正是左右累计因子各自独立地只差中心符号，后一个字母在两侧都左乘累计因子；轨道大小为 $12,36$，单步输出数分别为 $12,16$（四个输出各带八标签、另八个各带四标签；或十六个各带四标签）。
 
-倾斜 $G/N'$ 商有同样忠实的射影作用；对全部不同射影原生词作用，堆商至少需要 $12$ 类，而 $48$ 只用于保留全部标架坐标。$30030=(u,u)$ 与 $2310=(u,v)$ 的两种次序在两个记录上都不同，现有 $A_4\times C_3$ 三十六类算子账本则丢掉右轴向区别。完整[十二参考记录](#spinor-ou-twelve-reference-composition)与 D.7 的缝合、符号假设仍保持各自载体和边界。
+倾斜 $G/N'$ 商有同样忠实的射影作用；对全部不同射影原生词作用，堆商至少需要 $12$ 类，而 $48$ 只用于保留全部标架坐标。令 $u=u_{+++}$、$v=u_{++-}$；地址 $30030=(u,u)$ 与 $2310=(u,v)$ 的两种次序在两个记录上都不同，现有 $A_4\times C_3$ 三十六类算子账本则丢掉右轴向区别。完整[十二参考记录](#spinor-ou-twelve-reference-composition)与 D.7 的缝合、符号假设仍保持各自载体和边界。
 
 `MODEL` 取正交直线 $j,k$ 为两条等时腰球路线迁移后的方向。下引素数窗口证书应用临界线定理 [@thm-ou-ch03-imported-rh] 标定前两个正零点纵坐标的区间并确定其次序。模型取这两个纵坐标为时钟设置，对任一路线施加同一平面转角 $\gamma\log3$。在每个纵坐标重复制备，保留四次共轭作用 $1,g,jg,ajg$ 的标签，其中 $a=e^{i\pi/3}$，$g\in\{1,a,a^2,j,aj,a^2j\}$ 表示按中心符号取商后的共轭作用。以第一读头为基准，偏角 $\alpha=0,\pi/8$ 的两个读头给出 $F_\alpha(\phi)=1/2+|\sin(2(\phi-\alpha))|/2$，由此解出探测坐标中的相位 $4\phi\bmod2\pi$。两条正交直线在每次曝光的读数都相同。每种候选拟合可为每轮试验另选一个安装偏角，同轮四次曝光共用。每次曝光解出的相位允许至多 $\varepsilon$ 圈的圆周误差。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [前两个正零点纵坐标的包络](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
