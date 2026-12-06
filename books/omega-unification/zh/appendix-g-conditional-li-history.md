@@ -538,3 +538,39 @@ $$
 - 没有同时对所有 $n,t$ 的一致断言，不从量子生产者返回推出新鲜经典抽样，也不从逻辑操作数推出物理运行时间或硬件加速。
 
 实际原生张量端口、相位固定的联合耦合／联合 READ、参考获取与维护、条件经典随机性及无界高度记录获取，仍是已有来源中明确的 `MODEL` 义务。尚无装置证明本页的实际历史校准或全记忆时域比较；这些有限统计结果与记忆边界并不以该物理实例化已经完成为前提。
+
+## 双相位源的 Li 与素数窗口联合估计 {#ou-li-clock-stopped-scalar-optimum}
+
+`MODEL / ARGUED` 在 [标量素数窗口实验](ch03-s04-s09-s01-prime-jump-calibration.md#ou-prime-jump-stopped-scalar-optimum) 中固定 $n\ge1$，再供应同一出现项的新鲜纯 Cayley 副本。目标条件均值为 $a_n(o)g_h(\gamma_o)$，其中 $a_n(o)=d_n(o)/p_o$、$d_n(o)=1-\cos(n\theta_o)$、$g_h=2\cos(s\gamma)(\cos(h\gamma)-1)/h$、$h=s/k$。两种副本类型由可自适应的经典控制选择。取 Cayley 副本相对于时钟副本的任意固定正价格 $\rho$，记 $C_\rho=C_{\rm clock}+\rho C_{\rm Cayley}$、$V=\operatorname{Var}_p W$。在允许任意有限方差数值分数及几乎必然停止的条件下，最优值满足
+$$
+\frac4{\pi^2}\le\liminf_{h\downarrow0}\frac{4h^2\inf C_\rho V}{n^4s^2\log^2(1/h)}\le\limsup_{h\downarrow0}\frac{4h^2\inf C_\rho V}{n^4s^2\log^2(1/h)}\le1.
+$$
+
+### 光滑 Li 修正与嵌套测量标记
+
+记 $c_n=n^2/(2A)$、$\delta=b^2-1/4$，使用有限 Fejér 恒等式，系数为 $\alpha_0=n+2\delta$、$\alpha_j=2(n-j)$（$1\le j<n$）、$\alpha_n=-2\delta$：
+$$
+a_n=\frac{\alpha_0+\sum_{j=1}^n\alpha_j\cos(j\theta)}{2A}
+=c_n+q_C R(\theta),\qquad q_C=\frac{1-\cos\theta}{2},
+$$
+其中 $R(\theta)=-A^{-1}\sum_{j=1}^n\alpha_jF_j(\theta)$、$F_j(\theta)=|\sum_{l=0}^{j-1}e^{il\theta}|^2$。第二个等式来自 $1-\cos(j\theta)=(1-\cos\theta)F_j(\theta)$ 及 $\sum_{j=0}^n\alpha_j=n^2$。故 $a_n=c_n+O((1+\gamma^2)^{-1})$，且
+$$
+L_n(t)=\sum_od_n(o)e^{it\gamma_o}=c_n F_b(t)+G_n(t)
+$$
+中的 $G_n$ 是偶的实 $C^2$ 函数。事实上 $G_n(t)=\mathbb E_p[(a_n-c_n)e^{it\gamma_o}]$，而 $|1-\cos(j\theta)|\le j^2/[2(\gamma^2+1/4)]$ 由支配收敛给出 $\|G_n''\|_\infty\le\sum_j|\alpha_j|j^2/(4A)$。因此 $L_n'$ 在 $s=\log m$ 的正素数幂跳跃为 $n^2\Lambda(m)/(2\sqrt m)$，且 $\lambda_n-L_n(h)=c_nD(h)+O(h^2)$。所求分数均值 $\Delta_h L_n(s)$ 与孤立跳跃之差为 $O(h)$。更精确地，在 $F_b''$ 的光滑分支绝对值界为 $M_F$ 的孤立窗口上，误差至多为 $h(c_n M_F+\|G_n''\|_\infty)$。这是测度值二阶导数的三角卷积。
+
+先在时钟副本上测量 $X$，负标记概率为 $q_h=(1-\cos(h\gamma))/2$。正结果立即返回零。在负分支上，若 $R=0$ 则取 $Y=c_n$。否则在一个新鲜 Cayley 副本上测量 $X$，负标记概率为 $q_C$。其正结果取 $Y=c_n$，负结果取 $Y=c_n+Z$，其中 $Z$ 为条件均值 $R$ 的独立有界标量。此 $Z$ 可显式构造。展开 $R=r_0+\sum_{l=1}^{n-1}r_l\cos(l\theta)$，用任意固定正权重 $w_l$（和为一）选一个非零谐波，通过停止 Cayley 游走制备选定谐波，再返回 $Z=r_0+r_l X_l/w_l$。若余项恒定则取 $Z=r_0$。[本征探测器](appendix-g-finite-li-phase-access.md) 可在指定正增益 $g$ 下以 $(U-1/2)/g$ 替换 $X_l$。余项的期望额外 Cayley 计数为固定常数 $c_R=\sum_l w_l l^2$，而在固定 $n,b$ 与抽选律时，其条件分数平方一致有界。
+
+若 $Y=0$ 则返回零。否则用新鲜副本制备第 $k$ 时钟谐波，测量 $X_k$，返回 $W=-4YX_k/h$。条件独立性给出 $\mathbb E[W\mid o]=a_n(o)g_h(\gamma_o)$。在零分数处补入隐含的独立读出保持此分数律。条件系数矩满足 $\mathbb E[Y\mid o]=a_n$ 及 $\mathbb E[Y^2\mid o]=c_n^2+q_C K(o)$，其中 $K=2c_nR+\mathbb E[Z^2\mid o]$ 有界。由 $q_hq_C\le h^2/16$，实际二阶矩为 $8c_n^2D(h)/h^2+O(1)$。总均值有界，故 $V$ 也满足同一估计。
+
+时钟计数为 $1+k^2\mathbb E_p[q_h\Pr(Y\ne0\mid o)]$。因 Cayley 正标记上有 $Y=c_n>0$，它与 $1+k^2D(h)/2$ 的差不超过 $k^2\mathbb E_p q_hq_C\le s^2/16$。若余项存在，Cayley 计数为 $D(h)/2+c_R\mathbb E_p q_hq_C=D(h)/2+O(h^2)$。本征版本仅在双负标记分支请求其固定自旋探针，速率为 $O(h^2)$。若 $R=0$，Cayley 与本征探针均无需供应。所有原始批次均计入，包括零分数批次。由 Poisson 尖点得到
+$$
+C_\rho V\sim A^2c_n^2s^2h^{-2}\log^2(1/h)=\tfrac14n^4s^2h^{-2}\log^2(1/h).
+$$
+这在如下标量组合类中达到精确最优前导常数：先测量时钟标记，正结果返回零，其后制备条件无偏的实系数 $Y$，仅当 $Y\ne0$ 时以标准新鲜副本制备第 $k$ 时钟谐波。事实上对 $u_o=\Pr(Y\ne0\mid o)$ 与 $m_o=\mathbb E[Y^2\mid o]$ 有 $a_n(o)^2\le u_om_o$。加权 Cauchy–Schwarz 给出 $(C_{\rm clock}-1)\mathbb E W^2\ge(16k^2/h^2)(\mathbb E_p q_h a_n)^2=(4k^2/h^2)[\lambda_n-L_n(h)]^2$。在素数窗口逆界的高位配对上使用 Jensen 不等式得 $\mathbb E W^2\gtrsim h^{-1}\log(1/h)$，故它与 $V$ 的比对允许协议均匀趋于一。这证明受限类逆界前导常数。
+
+### 固定源价格下的非受限逆界
+
+在停止根保真度证明的每个继续步骤上保留源类型标记。若 $c_{r,o}$ 为源 $r$ 的条件期望计数，则末端亏损由 $\sum_r(1-|\langle\psi_{r,o},\psi_{r,o'}\rangle|)\sqrt{c_{r,o}c_{r,o'}}$ 控制，这是先对每种类型的步骤求和再使用 Cauchy–Schwarz。对固定正或负壳 $a\le h|\gamma|\le d$，同号的两个高度 $x,y$ 满足 $|\theta_x-\theta_y|\le h^2|x-y|/a^2$。故对每个固定 $\rho>0$ 及充分小的 $h$，时钟和 Cayley 的重叠亏损分别由 $h^2(x-y)^2/8$ 与 $\rho h^2(x-y)^2/8$ 控制。跨类型使用 Cauchy–Schwarz 即给出同单时钟逆界相同的中心数值分数界，此处条件成本为 $c_{\rm clock,o}+\rho c_{\rm Cayley,o}$。
+
+在该壳上，由有限余弦公式及 $\theta'(\gamma)=-1/(\gamma^2+1/4)$，有 $a_n=c_n+O(h^2)$ 与 $a_n'=O(h^3)$。$a_ng_h$ 的导数以前述 $g_h$ 的主导导数乘 $c_n$，加上均匀低阶项。因此对实际正负零点使用同一互不相交配对及 Riemann 和论证，得到下界常数 $4A^2c_n^2s^2/\pi^2$。与嵌套分数结合即证明所列双边界。超出指定组合类的精确最优前导常数仍待确定。
