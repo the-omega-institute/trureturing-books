@@ -751,3 +751,41 @@ $$
 Because the selected direction is recorded with the same probability under both hypotheses, averaging this expression gives the divergence of the joint record.
 
 Put $C=I_E-aa^{\mathsf T}$ and $D=I_E-\alpha^2aa^{\mathsf T}$. The angular metric of the preceding section gives $m_E=C^{1/2}u$ for a unit $u\in E$. Every unit $u$ occurs because the resulting $m_E$ lifts uniquely to the unit $m\perp n$ by its normal component. If $w_e=C^{1/2}e/(e^{\mathsf T}De)^{1/2}$, the frame-dependent part of the average divergence is $u^{\mathsf T}Mu$ for $M=\mathbb E_e[w_ew_e^{\mathsf T}]$. The matrix $K=C^{1/2}D^{-1}C^{1/2}$ has eigenvalues $\kappa,1$ in the parallel and perpendicular directions. The identity $w_e^{\mathsf T}K^{-1}w_e=1$ gives $\operatorname{tr}(K^{-1}M)=1$. Therefore the smallest eigenvalue of $M$ is at most $1/\operatorname{tr}(K^{-1})=\kappa/(1+\kappa)$. With the stated two-point probabilities, the two diagonal entries of $M$ are both $\kappa/(1+\kappa)$, attaining the bound.
+
+### Joint design of bandwidth and observation direction {#ou-native-signed-joint-width-angle-design}
+
+Keep the coalescing-cluster model and let the calibrated phase plane have a fixed $\gamma>0$. The signed changes and the decoded direction within the unknown frame are both adversarial. At each shot the observer draws and records a positive width and a Pauli direction in the plane. The best worst-case average one-trial chi-squared divergence, from the alternative to the symmetric law, satisfies
+$$
+ \sup_{\nu}\inf_{\substack{\max_i|d_i|\ge d\\ m\perp n,\ \|m\|=1}}
+ \int\chi^2_{b,e}\,d\nu(b,e)
+ \sim\frac{2^{6-4k}P_*d^2D_{\min}^2}{X^{2k-1}(\log X)^2}.
+$$
+Here widths and directions may be dependent in the design. Equal allocation to the $k$ Chebyshev widths, with equal allocation to the two axes parallel and perpendicular to $a=n_E$ at each width, attains the value asymptotically. When $a=0$ any orthogonal pair in the plane suffices.
+
+For the upper bound, choose the least-favorable Chebyshev displacement from the width-only design. In the angular formula write $m_E=C^{1/2}u$ for a unit $u$, and average the resulting divergence over a uniform $u$ in the plane. With $w_e=C^{1/2}e/(e^{\mathsf T}De)^{1/2}$, this replaces $(u\cdot w_e)^2$ by $\|w_e\|^2/2\le1/2$, since $C\preceq D$. The smallest value over $u$ is at most that average, for any joint design. Also $2P_*/(1+v)\le2P_*$. The Chebyshev displacement has normalized maximum amplitude $2^{3-2k}+o(1)$ on the whole positive axis. Combining gives the upper coefficient $P_* (2^{3-2k})^2$ on the squared spectral scale.
+
+For the lower bound, at each Chebyshev width let $M_j$ be the angular matrix of the equal two-axis design. Its eigenvalues are $1/2$ and $\kappa_j/2$, where $\kappa_j$ uses $v$ at that width. Each selected squared width is a fixed positive multiple of $X$, so $v\to0$ and $\kappa_j\to1$ at all $k$ widths. Thus each $M_j\succeq (1-o(1))I_E/2$ uniformly over the common unknown direction. The mean square of the normalized signed ratios at those widths is at least $2^{6-4k}+o(1)$ by the Chebyshev quadratic design result. Restoring the squared spectral scale and $2P_*/(1+v)$ proves the lower bound with the same constant.
+
+### Joint design near an edge-on phase frame {#ou-native-signed-joint-angular-crossover}
+
+Suppose the calibrated normal projection shrinks with the cluster scale, with $\gamma_X^2\sqrt X\log X\to g\in(0,\infty)$. Let $C_1=\int u_x^2\,d\mu(x)$, $A_X=dD_{\min}/(X^{k-1/2}\log X)$, and define
+$$
+ \begin{aligned}
+ w(r)&=\frac{4\sqrt r}{(1+r)^k}, & K_g(r)&=\frac{g\sqrt r}{g\sqrt r+16C_1},\\
+ J_g&=\inf_{\deg p\le k-1,\ |p(-1)|=1}\sup_{r>0} K_g(r)w(r)^2p(r)^2,
+ & J_\infty&=2^{6-4k}.
+ \end{aligned}
+$$
+The asymptotically optimal worst-case divergence in the joint design of widths and Pauli directions is
+$$
+ 2P_*A_X^2\left(\frac{J_g J_\infty}{J_g+J_\infty}+o(1)\right).
+$$
+The limiting fraction of shots parallel to the projected computational axis is $J_\infty/(J_g+J_\infty)$. The remaining shots can use the unweighted Chebyshev widths perpendicular to the axis. Parallel measurements use the weighted polynomial problem defining $J_g$.
+
+At each width reflect the chosen plane direction across the projected computational axis and average with the original design. The two designs have the same minimax value by reflecting the unknown direction, and averaging preserves or raises that value. The angular covariance matrix at each width is then diagonal. For a unit $e$ with coordinates $e_\parallel,e_\perp$, its reflection-averaged squared components in the angular matrix are $\kappa\lambda,1-\lambda$, where $\lambda=D_{\parallel\parallel}e_\parallel^2/(e^{\mathsf T}De)$. They can be produced by the parallel and perpendicular directions with probabilities $\lambda,1-\lambda$. Thus it suffices to allocate shots between two scalar width designs. For a fixed signed displacement the worst common angular direction takes the smaller of the two integrated diagonal entries. Taking the infimum over displacements commutes with this minimum. If the optimal normalized scalar values in the two directions are $J_{X,\parallel},J_{X,\perp}$, allocating a fraction $\pi$ in parallel gives the optimal value $\min(\pi J_{X,\parallel},(1-\pi)J_{X,\perp})$. Maximizing over $\pi$ gives the stated harmonic combination once the scalar limits are known.
+
+For $z=rX$ on compact positive $r$ intervals, $v(z)\sim4C_1/(\sqrt z\log z)$ uniformly by dominated convergence in $z\int u_x^2/(x+z)\,d\mu(x)$ and the resolvent asymptotic. Since $1-\alpha^2=4v/(1+v)^2$, the finite-width $\kappa$ tends uniformly there to $K_g(r)$. The perpendicular weight $w_X/\sqrt{1+v}$ tends to $w$, and the parallel weight adds $\sqrt\kappa$. Both keep the tail control for bounded polynomial coefficients proved for $w_X$. The perpendicular scalar value tends to $J_\infty$.
+
+For the parallel value, the same fractional-linear change of variables turns the limiting problem into minimizing the supremum of a monic polynomial of degree $k-1$ with continuous weight $W(y)=2^{2-k}\sqrt{1-y^2}\sqrt{K_g((1+y)/(1-y))}$ on $[-1,1]$. It is positive inside and zero at the endpoints. Interpolation at fixed interior points bounds the coefficients on each bounded sublevel set and gives a positive minimum. Its weighted extrema alternate at $k$ interior points. For $k=1$ an interior maximizer suffices. Otherwise the two signs on the compact extremal set, separated by a positive distance, can be grouped into fewer than $k$ consecutive alternating runs. A polynomial with one root in each gap between runs, and a suitable overall sign, has degree at most $k-2$ and agrees in sign with the minimizer on the extremal set. Subtracting a small positive multiple reduces the maximum by compactness and contradicts minimality.
+
+Let $y_j$ be $k$ such points, $D_j=\prod_{i\ne j}(y_j-y_i)$, and $h_j=(W(y_j)|D_j|)^{-1}$. The leading-coefficient interpolation identity for the minimizing monic polynomial gives $\sum_j h_j=1/\sqrt{J_g}$, because the signs of its extremal values agree with those of $D_j$. For any monic competitor the same identity and weighted Cauchy–Schwarz give a mean square at least $J_g$ with probabilities proportional to $h_j$. This proves the parallel limiting scalar design. For the finite-$X$ lower bound, these $k$ fixed scaled points give bounded coefficients for each near-minimizer, and every subsequential limit satisfies $|p(-1)|=1$ as in the coalescing-cluster proof. The limiting extremal polynomial, scaled to the finite-$X$ constraint, gives a matching whole-axis upper bound by the uniform tails. Thus $J_{X,\parallel}\to J_g$, completing the joint limit.
