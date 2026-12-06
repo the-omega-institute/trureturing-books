@@ -876,3 +876,75 @@ Perfect sharing is essential for this nonnegative zero-limit score construction.
 ### Exclusive classical tags control the positive-output boundary
 
 At a good native $X$ address let the first fair history bit $B$ be hidden by a classical finite tag $t$ with $k_{tb}=\Pr(t\mid B=b)$ independent of the occurrence. Put $m_t=(k_{t0}+k_{t1})/2$ and $\lambda_t=(k_{t0}-k_{t1})/(k_{t0}+k_{t1})$ when $m_t>0$. The tagged decoded state is the direct sum of these weighted two-history mixtures. Its limiting support is the full qubit on each ambiguous tag ($|\lambda_t|<1$), and a pure coordinate ray on each exclusive tag ($|\lambda_t|=1$). Thus its leakage is $h x$, where $h=\sum_{|\lambda_t|=1}m_t$. The support theorem gives $\Pr(Y>0)\le h x\mathbb E T$. If $h=0$ all nonnegative zero-limit scores vanish. If $h>0$, wait for an exclusive tag, undo its known flip and measure the rare-event bit $x$, with expected raw count $1/h$ per useful bit. The inverse-square criterion is therefore exact for positive mixtures, with lower bound $C\mathbb E_pY^2\ge h^{-1}(\mathbb E_p[f_\mu(x)/\sqrt x])^2$. At a native $Z$ address both hidden histories approach the same reference ray, so leakage is $x$ for every tag channel and the coordinate bit supplies the positive mixture construction directly.
+
+## Tagged Bloch information and exact resource prices {#ou-tagged-bloch-resource-gram}
+
+`MODEL / ARGUED` A source use $i$ with classical tag $t$ supplies the qubit with Bloch vector $A_{it}r$, where $r\in\mathbb R^3$, $\|r\|\le1$, and the known tag masses $m_{it}>0$ sum to one independently of $r$. The matrices are known unital qubit maps. Different uses are independent conditional on the shared input $r$. Require an exact signed scalar mean $a_0+a^{\mathsf T}r$ on the entire ball. Define
+$$
+G_i=\sum_t m_{it}A_{it}^{\mathsf T}A_{it},\qquad H=\sum_iG_i,\qquad
+\Phi_a(H)=\begin{cases}a^{\mathsf T}H^+a,&a\in\operatorname{ran}H,\\+\infty,&\text{otherwise}.\end{cases}
+$$
+For any fixed finite list of uses, the minimum worst-input variance, allowing collective measurements and arbitrary independent initial ancillas, is exactly $\Phi_a(H)$. The attaining score uses individual calibrated spectral measurements. The zero target coefficient needs only the constant $a_0$. A direction in $\ker H$ vanishes under every positive-mass conditional map, so opposite sufficiently small displacements in that direction prove the range condition.
+
+At the maximally mixed input the joint classical-quantum density $\tau_0$ is faithful on its declared tag support. Its derivative along $v$ is $(\tau_0L_v+L_v\tau_0)/2$, where $L_v=\sum_i(A_{i,t_i}v)\cdot\sigma_i$ on a tag string. Independence and the Pauli square identity give $\operatorname{Tr}(\tau_0 L_v^2)=v^{\mathsf T}Hv$. For the centered numerical score $Y-a_0$, its POVM first and second moment operators $B,D$ satisfy $D\ge B^2$ by the operator Schwarz inequality (or by dilation to a projective measurement). Differentiating the exact mean gives $a^{\mathsf T}v=\operatorname{Re}\operatorname{Tr}(\tau_0 B L_v)$. Thus
+$$
+(a^{\mathsf T}v)^2\le\operatorname{Var}_0(Y)\,v^{\mathsf T}Hv .
+$$
+Finite variance at zero and its faithful finite-dimensional density justify these moment operations. Take $v=H^+a$ when feasible. At each use measure $(A_{it}v)\cdot\sigma$ and sum the outcomes, adding $a_0$ once. The mean is exactly the target and the variance is
+$$
+a^{\mathsf T}H^+a-\sum_i(r^{\mathsf T}G_iv)^2 .
+$$
+Equality at the mixed input completes the minimax proof, including singular Grams.
+
+### Price allocation with addressed source choices
+
+Let finitely many types $j$ have Grams $G_j$ and positive known per-use prices $d_j$. For a fixed deterministic schedule at budget $B$, the exact risk is the minimum of $\Phi_a(\sum_j n_jG_j)$ over nonnegative integer counts with $\sum_jd_jn_j\le B$. For the continuous price allocation put $F_j=G_j/d_j$ and
+$$
+\Gamma_a=\min_{w_j\ge0,\ \sum_jw_j=1}\Phi_a\left(\sum_jw_jF_j\right)
+=\sup_v\left(2a^{\mathsf T}v-\max_jv^{\mathsf T}F_jv\right).
+$$
+For nonzero $a$ in the span of the ranges of the $F_j$, the function $2a^{\mathsf T}v-\max_jv^{\mathsf T}F_jv$ has a maximizer on that span by coercivity. Its subgradient condition yields $a=\sum_jw_jF_jv$ with $w$ supported on the maximizing types. Writing $M=\sum_jw_jF_j$, this gives $Mv=a$ and $\Phi_a(M)=a^{\mathsf T}v=\max_jv^{\mathsf T}F_jv$. The variational identity $\Phi_a(M')=\sup_v(2a^{\mathsf T}v-v^{\mathsf T}M'v)$ for positive semidefinite $M'$ proves the matching lower bound for every allocation. For nonzero feasible $a$, optimizing the scale of $v$ gives the ratio form $\Gamma_a=\sup_{v:\max_jv^{\mathsf T}F_jv>0}(a^{\mathsf T}v)^2/\max_jv^{\mathsf T}F_jv$. For $a=0$ the primal and the displayed variational dual both equal zero. For $a$ outside the span, the primal is infinite, and scaling a direction in the common kernel with nonzero inner product with $a$ makes the variational dual infinite. In particular these values include the all-zero-Gram design.
+
+With a uniform expected-price bound $\sup_r\mathbb E_r C\le B$ for $B>0$, the optimal minimax variance is exactly $\Gamma_a/B$, including finite-horizon protocols that choose the next address from their classical observations, retain finite-dimensional quantum memory, and perform joint measurements. To prove the adaptive lower bound consider directional information
+$$
+\mathcal I_v(\tau)=\sup_{L=L^\dagger}\{2\operatorname{Tr}(\partial_v\tau\,L)-\operatorname{Tr}(\tau L^2)\}
+$$
+at zero. A common parameter-independent channel contracts this information by the operator Schwarz inequality for its unital adjoint. At a classical history with subnormalized memory $\tau_h$, appending the independently prepared source of type $j$ adds $\operatorname{Tr}(\tau_h)v^{\mathsf T}G_jv$ to the information. Indeed its zero-mean directional logarithmic derivative adds to the memory derivative, with vanishing cross term. The formula holds blockwise for classical histories, with integration for continuous outcomes. Padding stopped histories with null uses and applying contraction at each step gives final information at most $\mathbb E_0 \sum_k v^{\mathsf T}G_{J_k}v$. In a finite horizon the source factors are locally bounded above and below by $(1\pm\|r\|)$ times their densities at zero, so finite-variance score differentiation follows by domination, preserved by the common instruments. Cauchy–Schwarz for the classical output hence gives
+$$
+(a^{\mathsf T}v)^2\le \operatorname{Var}_0(Y)\,\mathbb E_0 C\,\max_j v^{\mathsf T}F_jv .
+$$
+Taking the directional supremum proves the bound.
+
+For attainment use an optimal allocation $w$, put $S=\sum_jw_j/d_j$, $p_j=w_j/(d_j S)$ and $\bar d=1/S$. Take $N=\lceil B/\bar d\rceil$ independent potential slots, each active with probability $q=B/(N\bar d)$. An active slot chooses $j$ with probability $p_j$ and records the address and its tag. An inactive slot can be represented by a fixed independent dummy qubit and an output of zero increment with no source use. Its enlarged-label information is $q\sum_jp_jG_j$. The fixed-list theorem applied to all $N$ slots attains risk $\Gamma_a/B$ with expected price $B$ at every input. The prices here count the declared source units and projections. The score measurements and independent ideal random draws are supplied operations. With a fixed equal price $d$ and $N$ allowed uses, independent randomized addresses attain the same continuous optimum $\Gamma_a/(Nd)$ with a hard count cap, since one can take $q=1$. For unequal prices the realized cost of the expected-price construction can exceed the budget. A hard-budget gap occurs for the tagless $X$ and $Z$ dephasing channels, with prices one and two and target $r_x+r_z$ at budget two. Every hard-budget protocol can be padded to two $X$ signs with probability $p$ or one $Z$ sign with probability $1-p$, the initial address chosen independently of the input. The states within each branch commute, so conditioning on the full signs and averaging over the two $X$ indices cannot increase the loss. Unbiasedness over the ball forces the branch means to be $c_X+r_x/p$ and $c_Z+r_z/(1-p)$, with $pc_X+(1-p)c_Z=0$. The three binomial probabilities for the two $X$ signs form a basis of degree-at-most-two polynomials, so the symmetric score is uniquely $c_X+(X_1+X_2)/(2p)$, and the $Z$ score is $c_Z+Z/(1-p)$. Averaging under sign reversal of input and output removes the constants without increasing worst variance. The resulting variance is
+$$
+\frac1{2p}+\frac1{1-p}+\frac{r_x^2}{2p}-(r_x+r_z)^2 .
+$$
+Writing $b=1/(2p)$, the maximum of the final quadratic on the unit disk equals its positive largest eigenvalue $(b-2+\sqrt{b^2+4})/2\ge(\sqrt{17}-3)/4$. Since the minimum of the first two terms is $3/2+\sqrt2=\Gamma_a/2$, the exact hard-budget optimum is strictly above the expected-price optimum. Every deterministic allocation at this budget is unidentifiable.
+
+### Exclusive records and calibrated actual-law variance
+
+For an independently hidden fair Pauli flip $W\in\{X,Z\}$ with a classical tag, write $m_t$ and $\lambda_t$ for its masses and posterior differences as in the preceding construction. The Gram has eigenvalue one along $W$ and transverse eigenvalues $M_2=\sum_t m_t\lambda_t^2$. The exclusive mass $h=\sum_{|\lambda_t|=1}m_t$ gives optimal exact pure-ray recovery probability $1-(1-h)^N$ from at most $N$ fresh calls, and least mean count $1/h$ for almost-sure recovery when $h>0$. At each actual Cayley occurrence the two hidden output rays are distinct. Given any tag string with no exclusive tag, the product state is positive definite. The support of any success CP map on these inputs equals the span of its Kraus ranges independently of the occurrence. Requiring distinct pure target rays therefore forces this map to vanish. On the first exclusive tag the known flip can be undone. Padding finite stops proves the cap bound, and summing its failure probabilities proves the mean-count converse, including the impossibility when $h=0$. In the native two-slot instrument, a fair binary noisy tag with visibilities $\pm\sqrt{M_2}$ and a tag revealing the bit with probability $M_2$ have the same Gram for $0<M_2<1$. Their exclusive masses are respectively zero and $M_2$.
+
+The original signed-zero law gives a second exact optimization on one raw copy. In its real Cayley frame write $r_o=(u_o,0,z_o)$, $z_o=2x_o-1$. Sign pairing gives $\bar r=(0,0,\zeta)$, $\zeta=\mathbb E_p z_o\in(-1,0)$ since the certified bound $|\gamma_o|>1$ gives $x_o<1/5$. The exact scalar $\zeta$ is a calibration datum: certified finite-prefix masses compute a name, since the omitted contribution to $\mathbb E_p x_o$ is bounded by omitted probability. Suppose the supplied maps on the real plane have factors $(u,z)\mapsto(\alpha_t u,\beta_t z)$ and known tag masses $m_t$. Under the exact occurrencewise mean $a_0+a_xu_o+a_zz_o$, the least literal variance under the original law is
+$$
+V_*=\frac{a_x^2}{J_x}+\frac{a_z^2}{J_z},\qquad
+J_x=\sum_t m_t\alpha_t^2,\qquad J_z=\sum_t\frac{m_t\beta_t^2}{1-\zeta^2\beta_t^2}.
+$$
+A vanishing denominator permits only the corresponding zero coefficient, whose term is omitted. To prove this, subtract the global mean $a_0+\zeta a_z$. The centered first moment operator at tag $t$ is $B_t=c_t I+b_{tx}X+b_{ty}Y+b_{tz}Z$. Both signs of $u_o$ and infinitely many distinct $z_o$ make the affine coefficient constraints exact:
+$$
+\sum_t m_tc_t=-\zeta a_z,\qquad
+\sum_t m_t\alpha_t b_{tx}=a_x,\qquad
+\sum_t m_t\beta_t b_{tz}=a_z.
+$$
+With $k_t=c_t+\zeta\beta_t b_{tz}$ and $\rho_{\mathrm{avg},t}$ the average output state at tag $t$, the moment lower bound $\sum_t m_t\operatorname{Tr}(\rho_{\mathrm{avg},t} B_t^2)$ becomes the sum of $m_t[k_t^2+b_{tx}^2+b_{ty}^2+(1-\zeta^2\beta_t^2)b_{tz}^2]$. The constraint on $k$ is zero average. Choose $k=b_y=0$ and minimize the two remaining squares by weighted Cauchy–Schwarz. The minimizing coefficients are $b_{tx}=a_x\alpha_t/J_x$ and $b_{tz}=a_z\beta_t/[(1-\zeta^2\beta_t^2)J_z]$ on active components. Measuring $B_t$ itself and adding back the global mean attains the literal variance. The variance includes variation of the target over the original occurrences.
+
+For native $X$ one has $(\alpha_t,\beta_t)=(1,\lambda_t)$ and for $Z$ one has $(\lambda_t,1)$. On target $z_o$, the two equal-Gram $X$ tag channels just described have literal variances $1/M_2-\zeta^2$ and $(1-\zeta^2)/M_2$ respectively. They differ strictly by $\zeta^2(1/M_2-1)>0$. These same channels have different exclusive masses and hence different [nonnegative-score thresholds](#ou-native-common-erasure-positive). Independent repeated batches with fresh occurrences reduce variance by their count. Repeated copies of a single occurrence retain the between-occurrence variance.
+
+For two pure Cayley copies at one occurrence, write $\eta=\mathbb E_p z_o^2$. The exact two-copy minimum is
+$$
+V_2=a_x^2(1-\eta/2)+a_z^2((1+\eta)/2-\zeta^2)
+=\tfrac12(V_1+\operatorname{Var}_p(a_xu_o+a_zz_o)),
+$$
+where $V_1=a_x^2+(1-\zeta^2)a_z^2$. To verify the converse, compress the centered-by-$a_0$ first moment operator to the real symmetric subspace in Bell coordinates $(\Phi_+,\Phi_-,\Psi_+)$. The input vector there is $(1,z_o,u_o)/\sqrt2$. Complex conjugation averaging preserves the first moments and cannot increase the second-moment quadratic form. The affine mean at both signs and infinitely many distinct $z_o$, using $u_o^2+z_o^2=1$, forces the real symmetric matrix to have diagonal $(-k,k,k)$ and off-diagonal entries $B_{01}=a_z$, $B_{02}=a_x$, $B_{12}=0$. Squaring it and averaging gives the second moment $k^2+a_x^2(1-\eta/2)+a_z^2(1+\eta)/2$. Subtract the squared mean $\zeta^2a_z^2$ and minimize at $k=0$. This is attained by averaging two individual measurements of $a_xX+a_zZ$.
+
+For native applications each independently addressed complete or partially retained two-projection call has the declared raw-copy plus two-slot price. The uniform finite-schedule and expected-price theorems require an addressed source selector. The fixed integer-word compiler in the arc-body transport appendix implements a distinct finite scheduling contract with its guard-prime resources. The immutable first-enabled list has the stated period obstruction. [Native projection prices](appendix-g-native-relative-rotation.md#ou-native-projection-price) · [Ordered integer execution](appendix-a-arc-body-transport.md)
