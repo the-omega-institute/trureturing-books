@@ -2,11 +2,11 @@
 
 [J.5](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-two-sheet-beat) 结论 8 第 3 条的前两个充分条件说“领先足够多必胜”：较轻一份的权重与较重一份的最大本征值之比 $u_0$ 小于 $u_*=\tfrac1{16}(1-c)(1+7c)$，或 $c<\sqrt{4/7}$ 而两份的权重之比大于 $r_Q(c)$，较轻一份就对每一条门序列按几何级数消失。最好的常数记为 $r_{\mathrm{best}}(c)$，即使“权重之比大于 $r$ 的一份对每一条门序列都胜出”成立的 $r$ 的下确界。没有跨叶相干时答案是 $4$（结论 7 第 4 条）：一份平方之后的迹的相对大小由 $\operatorname{Tr}\sigma^2$ 决定，它在 $\tfrac14$（铺满四个槽）与 $1$（集中在一个槽）之间，所以一拍至多把领先的对数往回拉 $\ln4$，而领先的对数每拍翻倍。带跨叶相干时，单靠这两个条件与 $R_3$ 的例子，只能把 $r_{\mathrm{best}}(c)$ 夹在 $\max\bigl(4,R_3(c)\bigr)$ 与 $\min\bigl(r_Q(c),\,64/((1-c)(1+7c))\bigr)$ 之间，$c=0.6$ 时是 $[5,\ 8.465]$。相干到底把所需的领先抬高了多少？
 
-答案分两侧。下界：对每个 $0<c\le1$，$r_{\mathrm{best}}(c)\ge\varrho_1(c)=\tfrac12\bigl(3c^2+\sqrt{9c^4+27c^2+64}\bigr)>4$，所以跨叶相干对每个 $c>0$ 都抬高了所需的领先；多拍的证书在若干个 $c$ 上给出更大的下界，例如 $r_{\mathrm{best}}(0.6)\ge6.0013$；两拍的闭式下界 $r_{\mathrm{best}}(c)\ge\underline\varrho(c)=4+\tfrac{75}{32}c^2+\tfrac{39975}{8192}c^4+\tfrac{225}{64}c^5-10c^6$ 对每个 $0<c\le1$ 成立；$c\to1^-$ 时下极限不小于 $19$。这些下界都来自一个对称的五槽族与它里面的一个陷阱区域。同一个族里还有一个第一份胜出的前向不变区域：族内只用带符号置换的门时，$U<\tfrac15$（第 8 节的 $U$）的态第一份胜出，$\tfrac15$ 锐利；这只是族内的结论，不给出 $r_{\mathrm{best}}$ 的上界。上界：$0<c\le\tfrac1{10}$ 时 $r_{\mathrm{best}}(c)\le4+\tfrac{75}{32}c^2+\tfrac{21}2c^4$，与两拍的下界合起来，$(r_{\mathrm{best}}(c)-4-\tfrac{75}{32}c^2)/c^4$ 在 $0<c\le\tfrac1{10}$ 上夹在 $\tfrac{39975}{8192}$ 与 $\tfrac{21}2$ 之间，所以 $r_{\mathrm{best}}(c)=4+\tfrac{75}{32}c^2+O(c^4)$，余项不是 $o(c^4)$；它与一个比较系统合起来，在 $0<c\le0.44$ 上给出严格小于 $r_Q(c)$ 的上界，例如 $r_{\mathrm{best}}(0.3)\le4.30537$。一个最大本征值势与它的加细对每个 $0<c<1$ 给出小于 $19$ 的上界：$c\ge\sqrt{4/7}$ 时 J.5 的上界随 $c\to1$ 发散，而 $0<c\le0.9$ 时一致地 $r_{\mathrm{best}}(c)\le16.8$，例如 $r_{\mathrm{best}}(0.9)\le16.7222$。两侧合起来，$c\to1^-$ 时 $r_{\mathrm{best}}(c)\to19$，更准地是 $r_{\mathrm{best}}(c)=19-24(1-c)\log_2\tfrac1{1-c}+O(1-c)$（[J.5.15](appendix-j-s05-s15-klein64-rate-near-one.md#sec-klein64-rate-near-one)）。用 $u$ 说，最好的门槛对每个 $c$ 都不超过 $\tfrac14$，$c\to1^-$ 时它趋于 $\tfrac15$。精确值仍只有猜想：它等于五槽族的临界比，这个比在数值上随 $c\to1$ 趋于 $19$。
+答案分两侧。下界：对每个 $0<c\le1$，$r_{\mathrm{best}}(c)\ge\varrho_1(c)=\tfrac12\bigl(3c^2+\sqrt{9c^4+27c^2+64}\bigr)>4$，所以跨叶相干对每个 $c>0$ 都抬高了所需的领先；多拍的证书在若干个 $c$ 上给出更大的下界，例如 $r_{\mathrm{best}}(0.6)\ge6.0013$；两拍的闭式下界 $r_{\mathrm{best}}(c)\ge\underline\varrho(c)=4+\tfrac{75}{32}c^2+\tfrac{39975}{8192}c^4+\tfrac{225}{64}c^5-10c^6$ 对每个 $0<c\le1$ 成立；$c\to1^-$ 时下极限不小于 $19$。这些下界都来自一个对称的五槽族与它里面的一个陷阱区域。同一个族里还有一个第一份胜出的前向不变区域：族内只用带符号置换的门时，$U<\tfrac15$（第 8 节的 $U$）的态第一份胜出，$\tfrac15$ 锐利；这只是族内的结论，不给出 $r_{\mathrm{best}}$ 的上界。上界：$0<c\le\tfrac1{10}$ 时 $r_{\mathrm{best}}(c)\le\overline\varrho(c)=4+\tfrac{75}{32}c^2+\tfrac{39975}{8192}c^4+\tfrac{225}{64}c^5+86.4c^6$，与两拍的下界合起来，$r_{\mathrm{best}}(c)-\bigl(4+\tfrac{75}{32}c^2+\tfrac{39975}{8192}c^4+\tfrac{225}{64}c^5\bigr)$ 在 $0<c\le\tfrac1{10}$ 上夹在 $-10c^6$ 与 $86.4c^6$ 之间，所以 $r_{\mathrm{best}}(c)$ 到 $c^5$ 为止的展开已经定出，与族的临界比的相同；它与一个比较系统合起来，在 $0<c\le0.44$ 上给出严格小于 $r_Q(c)$ 的上界，例如 $r_{\mathrm{best}}(0.3)\le4.30537$。一个最大本征值势与它的加细对每个 $0<c<1$ 给出小于 $19$ 的上界：$c\ge\sqrt{4/7}$ 时 J.5 的上界随 $c\to1$ 发散，而 $0<c\le0.9$ 时一致地 $r_{\mathrm{best}}(c)\le16.8$，例如 $r_{\mathrm{best}}(0.9)\le16.7222$。两侧合起来，$c\to1^-$ 时 $r_{\mathrm{best}}(c)\to19$，更准地是 $r_{\mathrm{best}}(c)=19-24(1-c)\log_2\tfrac1{1-c}+O(1-c)$（[J.5.15](appendix-j-s05-s15-klein64-rate-near-one.md#sec-klein64-rate-near-one)）。用 $u$ 说，最好的门槛对每个 $c$ 都不超过 $\tfrac14$，$c\to1^-$ 时它趋于 $\tfrac15$。精确值仍只有猜想：它等于五槽族的临界比，这个比在数值上随 $c\to1$ 趋于 $19$。
 
 | $c$ | $\varrho_1(c)$ | 证书的下界 | 本页的上界 | 仅由 J.5 得到的下界 $\max(4,R_3)$ | 仅由 J.5 得到的上界 |
 | --- | --- | --- | --- | --- | --- |
-| $0.1$ | $4.02346$ | $4.0239526$ | $4.0244875$ | $4$ | $4.04769$ |
+| $0.1$ | $4.02346$ | $4.0239526$ | $4.0240471$ | $4$ | $4.04769$ |
 | $0.2$ | $4.09406$ | $4.102488\ldots$ | $4.10926$ | $4$ | $4.20123$ |
 | $0.3$ | $4.21247$ | $4.262311\ldots$ | $4.30537$ | $4$ | $4.49852$ |
 | $0.4$ | $4.37976$ | $4.565550\ldots$ | $4.7604$ | $4$ | $5.03311$ |
@@ -18,9 +18,9 @@
 
 “证书的下界”是第 3 节第一张表的初始比（$c=0.1$ 一格是那里两拍进入 $\mathfrak T$ 的有理证书），“本页的上界”是这一点上的上界：$c=0.1$ 来自第 6 节，$0.2\le c\le0.5$ 来自第 7 节的比较系统，$c=0.7,\ 0.8,\ 0.9$ 来自第 8 节的两量论证（向上舍入）；“—”表示本页没有比 J.5 更好的上界；$\varrho_1$ 与仅由 J.5 得到的两列是四舍五入到六位有效数字的取值。仅由 J.5 得到的上界指 J.5 结论 8 第 3 条前两个条件给出的 $\min\bigl(r_Q(c),\,64/((1-c)(1+7c))\bigr)$，$c\ge\sqrt{4/7}$ 时只有第二项；那里的第三个条件来自本页第 8 节。
 
-证据。第 1 节（含两条线、$\mathcal G_1$、$\mathcal G_2$ 与 $\hat\varrho$）、第 2 节的一拍下界、第 4、6 节，第 8 节的定理 U、推论与各条一拍界，第 5 节的两个上界与第 3 节的最后一条是手工推导，用到的 J.5 的结论是结论 8 第 1、2 条、第 3 条的前两个条件与第 4 条证明里的八维随动坐标（第 3 节另用第 3 条两份对调之后的形式）、结论 7 第 3 条，以及「两种接法」「门在方阵上的作用」「随动坐标里的一拍」。第 2 节的两拍下界与交点的唯一性、第 3 节的两张证书表、第 7 节的比较系统与第 8 节的证书（合表与“对每个 $0<c<1$，$r_{\mathrm{best}}(c)<19$”）是计算机辅助的证明，依赖分别写在那里。族的临界比与它的小 $c$ 形式展开、临界轨道的去向、$c\to1$ 时的数值、第 8 节的门槛与势的检验以及族内外的搜索只是数值（`NUM`），在第 9 节；第 8 节末“方法的极限”也只是数值。“精确值等于族的临界比”是猜想（第 10 节）。全部结论都由 J.5 保留门标签的接法（`MODEL`）出发；“为什么”的几段标为解释。
+证据。第 1 节（含两条线、$\mathcal G_1$、$\mathcal G_2$ 与 $\hat\varrho$）、第 2 节的一拍下界、第 4、6 节，第 8 节的定理 U、推论与各条一拍界，第 5 节的两个上界与第 3 节的最后一条是手工推导，用到的 J.5 的结论是结论 8 第 1、2 条、第 3 条的前两个条件与第 4 条证明里的八维随动坐标（第 3 节另用第 3 条两份对调之后的形式）、结论 7 第 3 条，以及「两种接法」「门在方阵上的作用」「随动坐标里的一拍」。第 2 节的两拍下界与交点的唯一性、第 3 节的两张证书表、第 7 节的比较系统与第 8 节的证书（合表与“对每个 $0<c<1$，$r_{\mathrm{best}}(c)<19$”）是计算机辅助的证明，依赖分别写在那里。族的临界比的数值与它的小 $c$ 形式展开中 $c^6$ 及以后的各项、临界轨道的去向、$c\to1$ 时的数值、第 8 节的门槛与势的检验以及族内外的搜索只是数值（`NUM`），在第 9 节；第 8 节末“方法的极限”也只是数值。第 6 节两侧合起来的夹逼与族的临界比到 $c^5$ 为止的展开，上界一侧是手工推导，下界一侧依赖第 2 节的计算机辅助的证明。“精确值等于族的临界比”是猜想（第 10 节）。全部结论都由 J.5 保留门标签的接法（`MODEL`）出发；“为什么”的几段标为解释。
 
-**记号。** 沿用 J.5：$c=1-\eta$；$D_\eta$；$\Theta(R)=R^2/\operatorname{Tr}R^2$；门、带符号置换的门与半整型的门（「门在方阵上的作用」）；随动坐标与当拍的行（「随动坐标里的一拍」）；结论 8 的 $A,D,B$（跟着换叶走，第一份是起初的 $A$）、$u=\operatorname{Tr}D/\lambda_{\max}(A)$ 与初值 $u_0$、$u_*$、$\sigma_A,\sigma_D$、$x=\operatorname{Tr}\sigma_A^2$、$y=\operatorname{Tr}\sigma_D^2$、$x_\lambda$、$r_Q(c)$、$r_{\mathrm{best}}(c)$ 与 $R_3(c)$；“胜出”指较轻一份的权重趋于零（结论 7 第 3 条）。本页另引入的记号只在本页有效：$4\times4$ 全一矩阵 $J_4$，全一向量 $\mathbf 1$；五槽族的参数 $a,b,g,\delta$ 与 $h=a+b$（J.5 里 $a$ 是第一叶的权重、$b$ 用作行号、$h$ 是半整顶点；这里的 $g$ 恰是跨叶块的迹，与 J.5 的 $g$ 一致）；陷阱区域 $\mathfrak T$ 与它的证明里的 $P_\mp$、$\tilde b$；比 $q=\delta/h$ 与增量 $\varphi(q)$；闭式下界 $\varrho_1(c)$、证书的初始比 $\varrho_0$ 与族的临界比 $\varrho_{\mathrm{crit}}(c)$（这里的 $\varrho$ 与 J.5「从顶点到根的通道」的极化 $\varrho$ 无关）；第 1 节的 $\Upsilon,x,x_\pm,d,\chi,W,W_c,\lambda_W,\lambda_W^-,\upsilon,\mathcal G_1,\mathcal G_2,\mathcal G,\varpi,\hat q,\bar q,n_0,\hat x,x^*,z^*,\mathcal Z,\Xi_n,V_n,L(x),\mathfrak r_0,\mathfrak r,\zeta,a_c,X,X_0,\hat h,\hat\varrho(c)$（这里的 $d$ 与第 8 节的 $d_i,d_j,d_{\max}$ 无关；这里的 $x=b/h$ 与 J.5 的 $x=\operatorname{Tr}\sigma_A^2$ 无关，后者只在第 3、6、7 节出现）、第 2 节的 $\delta_*,\underline\varrho(c),Q_g,Q_\delta,\kappa$；第 6、7 节的 $r,s,\lambda,\beta,M,N_1,\nu,m,\Psi_r,\underline x,\mathfrak w,\Omega,\Phi,\underline N_1,s_Q$、第 6 节的二次式 $k_c$ 与 $\mathfrak w_0,H,s_*,\lambda_*,C,\mathfrak a$，以及第 7 节的 $p,p_m,\varkappa,\mathcal S_n,\underline r_n,\varkappa_n,r_{\mathrm{cmp}}(c)$；第 4、5 节的 $\lambda=a+4b$（那里不一定是 $\lambda_{\max}(A)$）、$\theta$、$R$、$F$，第 8 节的 $\Lambda,v,\Pi_1,\Pi_2,\gamma_\alpha,\hat v_\alpha,U,U',\tau(r),\varsigma,\vartheta_c,\omega_c,U_c(c),S(c),d_j,\pi_j,\Sigma_2,\Sigma_v,\gamma^*,\mu(r),\hat U_c(r),r_{\mathrm{pot}}(c),U_{\mathrm{best}}(c),T_1,\mathcal L,\mathfrak e_0,\mathfrak e_1,\mathfrak e_2,\mathcal N,\mathcal U_1,\mathcal U_2,\gamma_{\max},u_{\mathrm{lo}},c_a,c_b,d_{\max},\Delta,\mathfrak d,\mathfrak d^*,\mathfrak k,r_{\mathrm{fam}},\mathfrak t$ 与那里证明中的 $\rho_\perp,P_\perp,E,t,\Pi',\ell,w,\epsilon,f_2,\xi_2$，第 9 节的 $\varrho_2(c)$，第 10 节的 $r_{\mathrm{as}}(c)$；五格等幅的纯态 $\psi=(\mathbf 1,\ e_1)$（这些记号在本页取本页的含义，与 J.5 中同名的局部记号无关）。
+**记号。** 沿用 J.5：$c=1-\eta$；$D_\eta$；$\Theta(R)=R^2/\operatorname{Tr}R^2$；门、带符号置换的门与半整型的门（「门在方阵上的作用」）；随动坐标与当拍的行（「随动坐标里的一拍」）；结论 8 的 $A,D,B$（跟着换叶走，第一份是起初的 $A$）、$u=\operatorname{Tr}D/\lambda_{\max}(A)$ 与初值 $u_0$、$u_*$、$\sigma_A,\sigma_D$、$x=\operatorname{Tr}\sigma_A^2$、$y=\operatorname{Tr}\sigma_D^2$、$x_\lambda$、$r_Q(c)$、$r_{\mathrm{best}}(c)$ 与 $R_3(c)$；“胜出”指较轻一份的权重趋于零（结论 7 第 3 条）。本页另引入的记号只在本页有效：$4\times4$ 全一矩阵 $J_4$，全一向量 $\mathbf 1$；五槽族的参数 $a,b,g,\delta$ 与 $h=a+b$（J.5 里 $a$ 是第一叶的权重、$b$ 用作行号、$h$ 是半整顶点；这里的 $g$ 恰是跨叶块的迹，与 J.5 的 $g$ 一致）；陷阱区域 $\mathfrak T$ 与它的证明里的 $P_\mp$、$\tilde b$；比 $q=\delta/h$ 与增量 $\varphi(q)$；闭式下界 $\varrho_1(c)$、证书的初始比 $\varrho_0$ 与族的临界比 $\varrho_{\mathrm{crit}}(c)$（这里的 $\varrho$ 与 J.5「从顶点到根的通道」的极化 $\varrho$ 无关）；第 1 节的 $\Upsilon,x,x_\pm,d,\chi,W,W_c,\lambda_W,\lambda_W^-,\upsilon,\mathcal G_1,\mathcal G_2,\mathcal G,\varpi,\hat q,\bar q,n_0,\hat x,x^*,z^*,\mathcal Z,\Xi_n,V_n,L(x),\mathfrak r_0,\mathfrak r,\zeta,a_c,X,X_0,\hat h,\hat\varrho(c)$（这里的 $d$ 与第 8 节的 $d_i,d_j,d_{\max}$ 无关；这里的 $x=b/h$ 与 J.5 的 $x=\operatorname{Tr}\sigma_A^2$ 无关，后者只在第 3、6、7 节出现）、第 2 节的 $\delta_*,\underline\varrho(c),Q_g,Q_\delta,\kappa$；第 6、7 节的 $r,s,\lambda,\beta,M,N_1,\nu,m,\Psi_r,\underline x,\mathfrak w,\Omega,\Phi,\underline N_1,s_Q$、第 6 节的二次式 $k_c$ 与 $\overline\varrho(c),s_*,\mathfrak a,\Omega^\sharp,\hat\lambda,\hat m,\mathbf f,\sigma_{\mathbf f},\underline\sigma_{\mathbf f},\sigma_*,\beta_{\mathbf f},\underline\beta_{\mathbf f},p_{\mathbf f},\lambda_2,\iota,\mathcal E_\iota,\Phi^\sharp,\mathcal T,\mathcal F_\iota,\varepsilon,\lambda_*,\check\lambda,\bar s,\mathcal Q,\mathcal V,\mathcal J,\mathfrak a_c,\mathfrak w_0,\mathfrak w_*,H,H_0,H_1,H_2,\mathfrak g,\mathfrak g_0,\mathfrak g_\lambda,\mathfrak g_m,\mathfrak h_\iota,\mathfrak G,\omega_*,\mathcal C_0,\mathcal C_1,\mathcal C_2,\mathcal D_1,\mathcal D_2$（这里的 $\mathcal T$ 与陷阱区域 $\mathfrak T$ 无关），以及第 7 节的 $p,p_m,\varkappa,\mathcal S_n,\underline r_n,\varkappa_n,r_{\mathrm{cmp}}(c)$；第 4、5 节的 $\lambda=a+4b$（那里不一定是 $\lambda_{\max}(A)$）、$\theta$、$R$、$F$，第 8 节的 $\Lambda,v,\Pi_1,\Pi_2,\gamma_\alpha,\hat v_\alpha,U,U',\tau(r),\varsigma,\vartheta_c,\omega_c,U_c(c),S(c),d_j,\pi_j,\Sigma_2,\Sigma_v,\gamma^*,\mu(r),\hat U_c(r),r_{\mathrm{pot}}(c),U_{\mathrm{best}}(c),T_1,\mathcal L,\mathfrak e_0,\mathfrak e_1,\mathfrak e_2,\mathcal N,\mathcal U_1,\mathcal U_2,\gamma_{\max},u_{\mathrm{lo}},c_a,c_b,d_{\max},\Delta,\mathfrak d,\mathfrak d^*,\mathfrak k,r_{\mathrm{fam}},\mathfrak t$ 与那里证明中的 $\rho_\perp,P_\perp,E,t,\Pi',\ell,w,\epsilon,f_2,\xi_2$，第 9 节的 $\varrho_2(c)$，第 10 节的 $r_{\mathrm{as}}(c)$；五格等幅的纯态 $\psi=(\mathbf 1,\ e_1)$（这些记号在本页取本页的含义，与 J.5 中同名的局部记号无关）。
 
 ## 对称的五槽族与陷阱区域
 
@@ -172,7 +172,7 @@ $$
 r_{\mathrm{best}}(c)\ \ge\ \underline\varrho(c)=4+\tfrac{75}{32}c^2+\tfrac{39975}{8192}c^4+\tfrac{225}{64}c^5-10c^6,
 $$
 
-所以 $0<c\le\tfrac{45}{128}$ 时 $r_{\mathrm{best}}(c)\ge4+\tfrac{75}{32}c^2+\tfrac{39975}{8192}c^4$（那里 $\tfrac{225}{64}c^5\ge10c^6$）。两拍把 $\varrho_1$ 的 $c^4$ 系数 $\tfrac{1575}{8192}$ 提到 $\tfrac{39975}{8192}=\tfrac{1575}{8192}+\tfrac{75}{16}$，并添上 $c^5$ 项；到 $c^5$ 为止的各项与族的临界比的形式展开相同（第 9 节）。取 $h=1$、$b=\tfrac38$（$a=\tfrac58$，$a+4b=\tfrac{17}8$）、相干取满 $g^2=\tfrac{17}{32}\delta$、$\delta=4/\underline\varrho(c)$：$0<c\le1$ 时 $\underline\varrho(c)>4$，所以 $0<\delta<1$，这是一个态，权重之比是 $\underline\varrho(c)$；只用带符号置换的门时它至多两拍进入 $\mathfrak T$，由第 1 节即得下界。在第 3 节表里的各个 $c$ 上，那里的证书都不低于它（$c=\tfrac1{10}$ 时是 $4.0239526$ 对 $4.0239506$，$c=\tfrac3{10}$ 时是 $4.262311$ 对 $4.2517165$）；它的用处是对每个 $c$ 成立，并给出 $\liminf_{c\to0^+}\bigl(r_{\mathrm{best}}(c)-4-\tfrac{75}{32}c^2\bigr)/c^4\ge\tfrac{39975}{8192}$。
+所以 $0<c\le\tfrac{45}{128}$ 时 $r_{\mathrm{best}}(c)\ge4+\tfrac{75}{32}c^2+\tfrac{39975}{8192}c^4$（那里 $\tfrac{225}{64}c^5\ge10c^6$）。两拍把 $\varrho_1$ 的 $c^4$ 系数 $\tfrac{1575}{8192}$ 提到 $\tfrac{39975}{8192}=\tfrac{1575}{8192}+\tfrac{75}{16}$，并添上 $c^5$ 项；到 $c^5$ 为止的各项与第 6 节的上界 $\overline\varrho(c)$ 相同，与族的临界比的形式展开（第 9 节）也相同。取 $h=1$、$b=\tfrac38$（$a=\tfrac58$，$a+4b=\tfrac{17}8$）、相干取满 $g^2=\tfrac{17}{32}\delta$、$\delta=4/\underline\varrho(c)$：$0<c\le1$ 时 $\underline\varrho(c)>4$，所以 $0<\delta<1$，这是一个态，权重之比是 $\underline\varrho(c)$；只用带符号置换的门时它至多两拍进入 $\mathfrak T$，由第 1 节即得下界。在第 3 节表里的各个 $c$ 上，那里的证书都不低于它（$c=\tfrac1{10}$ 时是 $4.0239526$ 对 $4.0239506$，$c=\tfrac3{10}$ 时是 $4.262311$ 对 $4.2517165$）；它的用处是对每个 $c$ 成立，并与第 6 节的上界合起来定出 $r_{\mathrm{best}}(c)$ 到 $c^5$ 为止的展开。
 
 证明。由第 1 节的一拍，第一拍之后 $h_1=1+\tfrac{27}{64}c^2+c^2g^2$，$b_1=c\bigl(\tfrac34+\tfrac9{32}c+cg^2\bigr)$，$g_1^2=c^2g^2\bigl(1+\tfrac98c+\delta\bigr)^2$，$\delta_1=\delta^2+4c^2g^2$；第二拍之后 $h_2=h_1^2+3c^2b_1^2+c^2g_1^2$，$b_2=c\bigl(2h_1b_1+2cb_1^2+cg_1^2\bigr)$，$g_2^2=c^2g_1^2(h_1+3cb_1+\delta_1)^2$，$\delta_2=\delta_1^2+4c^2g_1^2$。$g$、$g_1$、$g_2$ 与 $b_1$、$b_2$ 都为正，所以第二拍之后在 $\mathfrak T$ 里当且仅当 $g_2^2-b_2^2\ge0$ 且 $\delta_2-h_2=\delta_1^2-h_1^2+3c^2(g_1^2-b_1^2)\ge0$。代入 $g^2=\tfrac{17}{32}\delta$，两者都是 $(c,\delta)$ 的有理系数多项式；再代入 $\delta=4/\underline\varrho(c)$ 并乘以 $\underline\varrho(c)>0$ 的适当次幂，前者成为 $c^4Q_g(c)$，后者成为 $c^6Q_\delta(c)$：$Q_g$ 是 $50$ 次的，$Q_g(0)=102400$；$Q_\delta$ 是 $24$ 次的，$Q_\delta(0)=\tfrac{2382685}{4096}$。sympy 的精确实根隔离与斯图姆序列计数给出：$Q_\delta$ 在 $(0,1]$ 里没有根（最小的正根是 $1.156\ldots$），$Q_g$ 没有正根，所以两者在 $(0,1]$ 上都为正。$0<c\le\tfrac14$ 上另有初等的核对：常数项大于其余系数的绝对值按 $c^k$ 加权之和（对 $Q_\delta$ 到 $c\le0.258$，对 $Q_g$ 到 $c\le0.285$ 都成立），所用的系数来自上面的展开。
 
@@ -241,32 +241,36 @@ $$
 
 | $c$ | 仅由 J.5 得到的上界 | 本页的上界 | 仅由 J.5 得到的下界 $\max(u_*,1/r_Q)$ | 加上第 6、7、8 节 |
 | --- | --- | --- | --- | --- |
-| $0.1$ | $1$ | $\tfrac14$ | $0.24705\ldots$ | $0.24847\ldots$ |
+| $0.1$ | $1$ | $\tfrac14$ | $0.24705\ldots$ | $0.24850\ldots$ |
 | $0.3$ | $1$ | $\tfrac14$ | $0.22229\ldots$ | $0.23226\ldots$ |
 | $0.5$ | $0.667$ | $\tfrac14$ | $0.16515\ldots$ | $0.16762\ldots$ |
 | $0.6$ | $0.545$ | $\tfrac14$ | $0.13$ | $0.16157\ldots$ |
 | $0.8$ | $0.449$ | $\tfrac14$ | $0.0825$ | $0.18257\ldots$ |
 | $0.9$ | $0.384$ | $\tfrac14$ | $0.045625$ | $0.19166\ldots$ |
 
-仅由 J.5 得到的上界：$c<6\sqrt2-8$ 时是对称的永远等权的族给出的 $1$，在其余四个 $c$ 是 $R_3$ 的闭合帧的 $u$。最后一列：$\lambda_{\max}(A)\le\operatorname{Tr}A$ 给出 $u\ge\operatorname{Tr}D/\operatorname{Tr}A$，所以 $u_0$ 小于本页上界的倒数就推出权重之比大于这个上界，于是胜出；$c=0.1$ 一行用第 6 节的 $4.0244875$（手工推导），$c=0.3,\ 0.5$ 两行用第 7 节的 $r_{\mathrm{cmp}}(c)$，带着那里的计算机辅助的证明。$c=0.6,\ 0.8,\ 0.9$ 的三行是第 8 节的 $U_c(c)$（截断）：$U_0\le u_0<U_c(c)$ 推出第一份胜出。
+仅由 J.5 得到的上界：$c<6\sqrt2-8$ 时是对称的永远等权的族给出的 $1$，在其余四个 $c$ 是 $R_3$ 的闭合帧的 $u$。最后一列：$\lambda_{\max}(A)\le\operatorname{Tr}A$ 给出 $u\ge\operatorname{Tr}D/\operatorname{Tr}A$，所以 $u_0$ 小于本页上界的倒数就推出权重之比大于这个上界，于是胜出；$c=0.1$ 一行用第 6 节的 $\overline\varrho(0.1)=4.0240470\ldots$（手工推导），$c=0.3,\ 0.5$ 两行用第 7 节的 $r_{\mathrm{cmp}}(c)$，带着那里的计算机辅助的证明。$c=0.6,\ 0.8,\ 0.9$ 的三行是第 8 节的 $U_c(c)$（截断）：$U_0\le u_0<U_c(c)$ 推出第一份胜出。
 
 ## 上界：小保留率
 
-**结论（手工推导）。** 设 $0<c\le\tfrac1{10}$。权重之比大于 $4+\tfrac{75}{32}c^2+\tfrac{21}2c^4$ 的一份对每一条门序列都胜出，所以
+**结论（手工推导）。** 设 $0<c\le\tfrac1{10}$。权重之比大于
 
 $$
-r_{\mathrm{best}}(c)\ \le\ 4+\tfrac{75}{32}c^2+\tfrac{21}2c^4\qquad\bigl(0<c\le\tfrac1{10}\bigr).
+\overline\varrho(c)=4+\tfrac{75}{32}c^2+\tfrac{39975}{8192}c^4+\tfrac{225}{64}c^5+86.4\,c^6
 $$
 
-$c=\tfrac1{10}$ 时右端是 $4.0244875$，比第 7 节在这一点的 $4.02459$ 小，而 $r_Q(0.1)=4.04769$；在 $0<c\le\tfrac1{10}$ 上它处处小于 $r_Q(c)$，因为下面的常数 (ii) 给出 $r_Q(c)-4>\tfrac{75}{16}c^2$（$r_Q$ 的二次项正好是这里的两倍），而 $\tfrac{75}{32}+\tfrac{21}2c^2<\tfrac{75}{16}$。与第 2 节的两拍下界 $\underline\varrho(c)$（计算机辅助的证明，$0<c\le1$）合起来，$0<c\le\tfrac1{10}$ 时
+的一份对每一条门序列都胜出，所以 $r_{\mathrm{best}}(c)\le\overline\varrho(c)$。证明里的恒等式另用计算机代数核对；「第一拍」的各个常数另用精确有理数在 $c$、$\varepsilon$（$\varepsilon=\tfrac s4$，见「第一拍」）的有理网格上逐条核对，并有覆盖整个参数盒 $0\le c\le\tfrac1{10}$、$0\le\varepsilon\le\tfrac1{80}$ 的精确的伯恩斯坦证书；证明本身不依赖这些核对。$c=\tfrac1{10}$ 时 $\overline\varrho=\tfrac{41206241611}{10240000000}=4.0240470\ldots$，比第 7 节在这一点的 $4.02459$ 小，而 $r_Q(0.1)=4.04769$；在 $0<c\le\tfrac1{10}$ 上它处处小于 $r_Q(c)$，因为下面的常数 (ii) 给出 $r_Q(c)-4>\tfrac{75}{16}c^2$（$r_Q$ 的二次项正好是这里的两倍），而 $\tfrac{75}{32}+\tfrac{39975}{8192}c^2+\tfrac{225}{64}c^3+86.4c^4\le2.405<\tfrac{75}{16}$。
+
+**与两拍下界合起来（上界一侧手工推导，下界一侧是第 2 节的计算机辅助的证明）。** $0<c\le\tfrac1{10}$ 时
 
 $$
-\tfrac{39975}{8192}+\tfrac{225}{64}c-10c^2\ \le\ \frac{r_{\mathrm{best}}(c)-4-\tfrac{75}{32}c^2}{c^4}\ \le\ \tfrac{21}2,
+-10c^6\ \le\ r_{\mathrm{best}}(c)-\Bigl(4+\tfrac{75}{32}c^2+\tfrac{39975}{8192}c^4+\tfrac{225}{64}c^5\Bigr)\ \le\ 86.4\,c^6 .
 $$
 
-所以 $r_{\mathrm{best}}(c)=4+\tfrac{75}{32}c^2+O(c^4)$，余项不是 $o(c^4)$。本节末的极限形式把右端压到 $\tfrac{53799}{8192}$：$c\to0^+$ 时中间这个比的下极限不小于 $\tfrac{39975}{8192}=4.8797\ldots$，上极限不超过 $\tfrac{53799}{8192}=6.5672\ldots$；两者之间的精确值没有求出（第 10 节）。
+所以 $r_{\mathrm{best}}(c)$ 到 $c^5$ 为止的展开已经定出：$r_{\mathrm{best}}(c)=4+\tfrac{75}{32}c^2+\tfrac{39975}{8192}c^4+\tfrac{225}{64}c^5+O(c^6)$，$c^4$、$c^5$ 的系数分别是 $\tfrac{39975}{8192}$ 与 $\tfrac{225}{64}$；余项除以 $c^6$ 只知道夹在 $-10$ 与 $86.4$ 之间（第 10 节）。$c=\tfrac1{10}$ 时，连同第 3 节的证书，$4.0239526\le r_{\mathrm{best}}\le4.0240471$。
 
-**记号与一拍的界。** 以 $\operatorname{Tr}D=1$ 归一（权重之比与下面各量都与整体的正因子无关）。记 $r=\operatorname{Tr}A$，$s=r-4$，$\lambda=\lambda_{\max}(A)$，$\beta=\operatorname{Tr}(BB^{\!\top})$；门 $G$ 之后记 $M=GAG^{\!\top}$，$m=\max_iM_{ii}$，$\sigma_A=D_\eta(M)$，$\sigma_D$、$x$、$y$ 同 J.5 结论 8；对角元的最大值不小于平均值、不超过最大本征值，所以 $\tfrac r4\le m\le\lambda$。一拍之后（跟着换叶，未归一）第一份的迹是 $N_1=x+c^2\beta$，第二份的是 $y+c^2\beta$，跨叶块是 $B_1=c(\sigma_A\tilde B+\tilde B\sigma_D)$，$\tilde B=GBG^{\!\top}$（结论 8 第 1 条的证明）。以 $\operatorname{Tr}D=1$ 重新归一之后
+**族的临界比（左边由定义得出；右边用本节的上界与第 2 节的计算机辅助的证明）。** $0<c\le\tfrac1{10}$ 时 $0\le r_{\mathrm{best}}(c)-\varrho_{\mathrm{crit}}(c)\le96.4\,c^6$，所以 $\varrho_{\mathrm{crit}}(c)$ 到 $c^5$ 为止的展开与 $r_{\mathrm{best}}(c)$ 的相同：第 9 节形式展开里到 $c^5$ 为止的各项由此得到证明，$c^6$ 及以后的系数仍只是形式展开。左边：$r_{\mathrm{best}}$ 是下确界，能用的 $r$ 向上封闭，所以比值大于 $r_{\mathrm{best}}(c)$ 的态对每一条门序列都胜出，全用带符号置换的门的序列也在其中，于是五槽族里第一份不胜出的态的比值都不超过 $r_{\mathrm{best}}(c)$。右边：第 2 节「两拍进入」用的态（$h=1$、$b=\tfrac38$、$g^2=\tfrac{17}{32}\delta$、$\delta=4/\underline\varrho(c)$，半正定的第三个条件取等）在五槽族里，只用带符号置换的门时第一份不胜出，所以 $\varrho_{\mathrm{crit}}(c)\ge\underline\varrho(c)$；而 $\overline\varrho(c)-\underline\varrho(c)=96.4c^6$。
+
+**记号与一拍的界。** 以 $\operatorname{Tr}D=1$ 归一（权重之比与下面各量都与整体的正因子无关）。记 $r=\operatorname{Tr}A$，$s=r-4$，$\lambda=\lambda_{\max}(A)$，$\beta=\operatorname{Tr}(BB^{\!\top})$；门 $G$ 之后记 $M=GAG^{\!\top}$，$m=\max_iM_{ii}$，$\sigma_A=D_\eta(M)$，$\sigma_D$、$x$、$y$ 同 J.5 结论 8；对角元的最大值不小于平均值、不超过最大本征值，所以 $\tfrac r4\le m\le\lambda$；记 $\hat\lambda=\lambda-\tfrac r4$、$\hat m=m-\tfrac r4$，于是 $0\le\hat m\le\hat\lambda\le\tfrac34r$。一拍之后（跟着换叶，未归一）第一份的迹是 $N_1=x+c^2\beta$，第二份的是 $y+c^2\beta$，跨叶块是 $B_1=c(\sigma_A\tilde B+\tilde B\sigma_D)$，$\tilde B=GBG^{\!\top}$（结论 8 第 1 条的证明）。以 $\operatorname{Tr}D=1$ 重新归一之后
 
 $$
 r'=N_1\,\nu,\qquad \beta'=\lVert B_1\rVert_{\mathrm F}^2\,\nu^2,\qquad \nu=\frac1{y+c^2\beta}.
@@ -281,8 +285,9 @@ $$
 5. (e) $c<\sqrt{4/7}$ 时，权重之比大于 $r_Q(c)$ 的一份此后对每一条门序列都胜出，而且比值每拍至少乘以一个固定的大于一的数（结论 8 第 3 条第二个条件）。
 6. (f) $x\ge\underline x=c^2\Psi_r(\lambda)+(1-c^2)\Psi_r(m)$，$\Psi_r(t)=t^2+\tfrac13(r-t)^2=\tfrac14r^2+\tfrac43(t-\tfrac r4)^2$：结论 8 第 1 条的证明里 $x=c^2\operatorname{Tr}M^2+(1-c^2)\sum_iM_{ii}^2$；$M$ 的本征值和为 $r$、最大为 $\lambda$，其余三个的平方和不小于 $\tfrac13(r-\lambda)^2$，对角元同理。(f) 加强了 (a)。
 7. (g) $\lambda_{\max}(\sigma_A)\le c\lambda+(1-c)m\le\lambda$：$\sigma_A=cM+(1-c)\operatorname{diag}M$，$\lambda_{\max}$ 次可加，$\lambda_{\max}(\operatorname{diag}M)=m$。
+8. (h) 设 $\lambda>\tfrac r2$，$\mathbf f$ 是 $M$ 的属于 $\lambda$ 的单位本征向量，$\beta_{\mathbf f}=\mathbf f^{\!\top}\tilde B\tilde B^{\!\top}\mathbf f$。则 $\beta_{\mathbf f}\ge\underline\beta_{\mathbf f}=\lambda(\beta-r+\lambda)_+/(2\lambda-r)$，$(\cdot)_+=\max(\cdot,0)$ 是正部。证明：门之后的态仍半正定，所以 $\tilde B=M^{1/2}K\tilde D^{1/2}$，$\lVert K\rVert\le1$，$\tilde D=GDG^{\!\top}$（第 3 节「第二叶确实胜出」用到的同一写法）。记 $p_{\mathbf f}=\mathbf f^{\!\top}K\tilde DK^{\!\top}\mathbf f\ge0$。由 $M^{1/2}\mathbf f=\sqrt\lambda\,\mathbf f$，$\beta_{\mathbf f}=\lambda p_{\mathbf f}$；又 $\operatorname{Tr}(K\tilde DK^{\!\top})\le\operatorname{Tr}\tilde D=1$，记 $\lambda_2$ 为 $M$ 的第二大本征值，则 $\beta=\operatorname{Tr}(MK\tilde DK^{\!\top})\le\lambda p_{\mathbf f}+\lambda_2(1-p_{\mathbf f})$。$M$ 的其余三个本征值非负、和为 $r-\lambda$，所以 $\lambda_2\le r-\lambda<\lambda$，于是 $p_{\mathbf f}\ge(\beta-\lambda_2)/(\lambda-\lambda_2)$；右边对 $\lambda_2$ 不增（导数是 $(\beta-\lambda)/(\lambda-\lambda_2)^2\le0$，由 (b)），代入 $\lambda_2=r-\lambda$，再与 $p_{\mathbf f}\ge0$ 合起来即得。门槛的 $c^5$ 系数能取 $\tfrac{225}{64}$ 靠的就是这一条：不用它时，「第一拍」的论证在 $\lambda$ 接近 $\lambda_*=\tfrac r4+\tfrac98$ 处只给出 $\tfrac{429}{64}$（见那里的常数表）。
 
-**常数。** 设 $0<c\le\tfrac1{10}$。(i) $r_Q(c)\le4.05$：$r_Q$ 是 $k_c(r)=(12-21c^2)r^2-(48-30c^2)r-9c^2$ 的正根，$\partial k_c/\partial(c^2)=-3(r-1)(7r-3)<0$（$r\ge4$），所以 $r_Q$ 随 $c$ 递增，而 $c^2=\tfrac1{100}$ 时 $k_c(4.05)=\tfrac{4419}{40000}>0$。(ii) $r_Q(c)-4>\tfrac{75}{16}c^2$：$k_c(4+t)=t(48+12t-138c^2-21c^2t)-225c^2$，在 $t=\tfrac{75}{16}c^2$ 处等于 $-\tfrac{225}{256}c^4(436+525c^2)<0$。(iii) 凡 $r\le r_Q(c)$ 处都有 $\beta\le\lambda\le r\le4.05$，所以 $\mathfrak w\le\lambda+1\le5.05$，$c^2\mathfrak w^2\le0.255025$。
+**常数。** 设 $0<c\le\tfrac1{10}$。(i) $r_Q(c)\le4.05$：$r_Q$ 是 $k_c(r)=(12-21c^2)r^2-(48-30c^2)r-9c^2$ 的正根，$\partial k_c/\partial(c^2)=-3(r-1)(7r-3)<0$（$r\ge4$），所以 $r_Q$ 随 $c$ 递增，而 $c^2=\tfrac1{100}$ 时 $k_c(4.05)=\tfrac{4419}{40000}>0$。(ii) $s_Q=r_Q(c)-4>\tfrac{75}{16}c^2$：$k_c(4+t)=t(48+12t-138c^2-21c^2t)-225c^2$，在 $t=\tfrac{75}{16}c^2$ 处等于 $-\tfrac{225}{256}c^4(436+525c^2)<0$。(iii) 凡 $r\le r_Q(c)$ 处都有 $\beta\le\lambda\le r\le4.05$，所以 $\mathfrak w\le\lambda+1\le5.05$，$c^2\mathfrak w^2\le0.255025$。
 
 **势函数。** 记 $\Omega=s-2c^2\beta$。由 (d)(f)，
 
@@ -290,36 +295,125 @@ $$
 \Omega'=r'-4-2c^2\beta'\ \ge\ \Phi(\nu)=\underline N_1\,\nu-4-2c^4\mathfrak w^2\beta\,\nu^2,\qquad \underline N_1=\underline x+c^2\beta .
 $$
 
-$\Phi$ 是 $\nu$ 的凹函数。由 (c)，$\nu\ge\nu_{\mathrm{lo}}=1/(1+c^2\beta)$。若一拍之后 $r'\le r_Q(c)$，则 $\underline N_1\nu\le r'\le r_Q(c)$，即 $\nu\le\nu_{\mathrm{hi}}=r_Q(c)/\underline N_1$。所以：要么 $r'>r_Q(c)$，要么 $r'\le r_Q(c)$ 而 $\nu\in[\nu_{\mathrm{lo}},\nu_{\mathrm{hi}}]$；特别地，$\nu_{\mathrm{lo}}>\nu_{\mathrm{hi}}$ 时必有 $r'>r_Q(c)$。只在 $r'\le r_Q(c)$ 的情形用到 $\Omega'\ge\Phi(\nu)\ge\min\{\Phi(\nu_{\mathrm{lo}}),\Phi(\nu_{\mathrm{hi}})\}$（凹函数在区间上的最小值在端点取到），所以下面两条都只需在两个端点估计 $\Phi$。
-
-**第一拍。** 记 $s_*=\tfrac{75}{32}c^2+\tfrac{21}2c^4$，设 $4+s_*<r\le r_Q(c)$。则一拍之后 $r'>r_Q(c)$，或者 $r'\le r_Q(c)$ 且 $\Omega'>0$。证明。端点 $\nu_{\mathrm{lo}}$：用 $\tfrac14r^2-4=2s+\tfrac14s^2$，
+$\Phi$ 是 $\nu$ 的凹函数。由 (c)，$\nu\ge\nu_{\mathrm{lo}}=1/(1+c^2\beta)$。若一拍之后 $r'\le r_Q(c)$，则 $\underline N_1\nu\le r'\le r_Q(c)$，即 $\nu\le\nu_{\mathrm{hi}}=r_Q(c)/\underline N_1$。所以：要么 $r'>r_Q(c)$，要么 $r'\le r_Q(c)$ 而 $\nu\in[\nu_{\mathrm{lo}},\nu_{\mathrm{hi}}]$；特别地，$\nu_{\mathrm{lo}}>\nu_{\mathrm{hi}}$ 时必有 $r'>r_Q(c)$。只在 $r'\le r_Q(c)$ 的情形用到 $\Omega'\ge\Phi(\nu)\ge\min\{\Phi(\nu_{\mathrm{lo}}),\Phi(\nu_{\mathrm{hi}})\}$（凹函数在区间上的最小值在端点取到），所以「第二拍」与「此后每拍」都只需在两个端点估计 $\Phi$；「第一拍」对与它同形的 $\Phi^\sharp$ 做同样的事。端点 $\nu_{\mathrm{lo}}$ 处，用 (f) 的 $\underline x$ 与 $\tfrac14r^2-4=2s+\tfrac14s^2$，
 
 $$
-(1+c^2\beta)\,\Phi(\nu_{\mathrm{lo}})=2s+\tfrac14s^2+\tfrac43c^2\bigl(\lambda-\tfrac r4\bigr)^2+\tfrac43(1-c^2)\bigl(m-\tfrac r4\bigr)^2-3c^2\beta-\frac{2c^4\mathfrak w^2\beta}{1+c^2\beta}.
+(1+c^2\beta)\,\Phi(\nu_{\mathrm{lo}})=2s+\tfrac14s^2+\tfrac43c^2\hat\lambda^2+\tfrac43(1-c^2)\hat m^2-3c^2\beta-\frac{2c^4\mathfrak w^2\beta}{1+c^2\beta}.
 $$
 
-右边对 $\beta$ 递减，由 (b) 取 $\beta=\lambda$，再去掉末项的分母。记 $\lambda_*=\tfrac r4+\tfrac98$；由 $\tfrac43(\lambda-\tfrac r4)^2-3\lambda=\tfrac43(\lambda-\lambda_*)^2-\tfrac34r-\tfrac{27}{16}$ 与 $\tfrac34r+\tfrac{27}{16}=\tfrac{75}{16}+\tfrac34s$，右边不小于
+**证明的结构。** 另记 $\mathfrak a=\tfrac32+\tfrac{11}2c^2$ 与 $\Omega^\sharp=s-\mathfrak ac^2\beta+\tfrac23c^2\hat\lambda^2$。证明分三段交接：「第一拍」把“比值超过 $\overline\varrho(c)$”换成 $\Omega^\sharp>0$，「第二拍」把 $\Omega^\sharp>0$ 换成 $\Omega>0$，此后 $\Omega$ 每拍至少乘以 $1.9$（「此后每拍」）；每一段的另一个出口都是比值越过 $r_Q(c)$，交给 (e)。门槛 $\overline\varrho(c)$ 只在第一段用到；第二段与此后各段只要求比值不超过 $r_Q(c)$ 与相应的势为正。为什么要有 $\Omega^\sharp$（解释）：第一拍之后较重一份必然不平，$\hat\lambda'$ 不小；这份不平经 (f) 在下一拍给出 $\tfrac43c^2\hat\lambda'^2$ 的增益，而上式要压过的是 $2\Omega$ 量级的量，所以 $\Omega^\sharp$ 把这份增益的一半 $\tfrac23c^2\hat\lambda^2$ 预先记进势里；$\beta$ 的系数取 $\mathfrak a$，使 $2\Omega^\sharp$ 里的 $-2\mathfrak ac^2\beta$ 足以盖住上式里的 $-3c^2\beta$ 与 $-2c^4\mathfrak w^2\beta$（见「第二拍」）；$\mathfrak a$ 比 $\Omega$ 里的 $2$ 小，第一拍因此容易达到。
+
+**第一拍。** 记 $s_*=\overline\varrho(c)-4$，设 $4+s_*<r\le r_Q(c)$。则一拍之后 $r'>r_Q(c)$，或者 $r'\le r_Q(c)$ 且 $\Omega^{\sharp\prime}>0$。证明的路线：先把 $\Omega^{\sharp\prime}$ 压成 $\nu$ 的一个凹函数（第一至三步），在端点 $\nu_{\mathrm{hi}}$ 直接估计（第四步）；在端点 $\nu_{\mathrm{lo}}$ 取 $\beta=\lambda$，换坐标，分别估计损失与增益，配方，代入常数（第五至十步），最后收尾。
+
+第一步（最大本征值的下界）。记 $\mathbf f$ 为 $M$ 的属于 $\lambda$ 的单位本征向量，$\sigma_{\mathbf f}=\mathbf f^{\!\top}\sigma_A\mathbf f$，$\beta_{\mathbf f}$ 同 (h)。一拍之后（以 $\operatorname{Tr}D=1$ 重新归一）第一份是 $A'=\nu(\sigma_A^2+c^2\tilde B\tilde B^{\!\top})$，所以 $\lambda'\ge\mathbf f^{\!\top}A'\mathbf f\ge\nu(\sigma_{\mathbf f}^2+c^2\beta_{\mathbf f})$（$\lVert\sigma_A\mathbf f\rVert\ge\sigma_{\mathbf f}$）；又 $r'=\nu(x+c^2\beta)$，$\hat\lambda'=\lambda'-\tfrac{r'}4\ge0$。把这些与 (d) 代入 $\Omega^{\sharp\prime}=r'-4-\mathfrak ac^2\beta'+\tfrac23c^2\hat\lambda'^2$：
 
 $$
-2s+\tfrac14s\,(s-3c^2)-\tfrac{75}{16}c^2+\tfrac43c^2(\lambda-\lambda_*)^2+\tfrac43(1-c^2)\bigl(m-\tfrac r4\bigr)^2-2c^4\mathfrak w^2\lambda .
+\Omega^{\sharp\prime}\ \ge\ \mathcal T(x)=\nu(x+c^2\beta)-4-\mathfrak ac^4\mathfrak w^2\beta\,\nu^2+\tfrac23c^2\nu^2\Bigl(\sigma_{\mathbf f}^2+c^2\beta_{\mathbf f}-\tfrac14(x+c^2\beta)\Bigr)_+^2 .
 $$
 
-逐项估计，用 $c^2\le\tfrac1{100}$、(iii) 与 $\tfrac r4\le1.0125$。记 $\mathfrak w_0=1+\tfrac r4+c(\lambda-\tfrac r4)$，于是 $\mathfrak w=\mathfrak w_0+(1-c)(m-\tfrac r4)$；再记 $H(\lambda)=\mathfrak w_0^2\lambda$。
+第二步（对 $x$ 单调）。把 $x$ 看成自变量，其余的量固定。由 $\sigma_D\succeq0$、$\operatorname{Tr}\sigma_D=1$ 得 $y\ge\tfrac14$，$\nu\le4$；由 (g)(b)，$0\le\sigma_{\mathbf f}\le\lambda$、$\beta_{\mathbf f}\le\beta\le\lambda$，括号不超过 $\lambda^2+c^2\lambda\le16.45$。所以 $\mathcal T'(x)\ge\nu\bigl(1-\tfrac13c^2\cdot4\cdot16.45\bigr)>0$，由 (f)，$\Omega^{\sharp\prime}\ge\mathcal T(\underline x)$。
 
-1. 含 $m$ 的项。$\mathfrak w^2\le(1+c^2)\mathfrak w_0^2+(1+c^{-2})(1-c)^2(m-\tfrac r4)^2$，而 $2c^4(1+c^{-2})\lambda=2c^2(1+c^2)\lambda\le0.082<1.32\le\tfrac43(1-c^2)$，所以含 $(m-\tfrac r4)^2$ 的项合起来非负，末项只剩 $-2c^4(1+c^2)H(\lambda)$。
-2. 含 $\lambda$ 的项。$\mathfrak w_0\le1+\tfrac r4+\tfrac34cr\le2.31625$，所以 $H'(\lambda)=2c\mathfrak w_0\lambda+\mathfrak w_0^2\le7.2412<7.25$，$H(\lambda)\le H(\lambda_*)+7.25(\lambda-\lambda_*)_+$；由配方 $\tfrac43t^2-14.5c^2(1+c^2)\,t\ge-\tfrac3{16}\cdot14.5^2c^4(1+c^2)^2$（$t=(\lambda-\lambda_*)_+$），$\tfrac43c^2(\lambda-\lambda_*)^2-2c^4(1+c^2)H(\lambda)\ge-2c^4(1+c^2)H(\lambda_*)-\tfrac3{16}\cdot14.5^2(1+c^2)^2c^6$，末项不小于 $-0.4022\,c^4$。
-3. $H(\lambda_*)=(1+\tfrac r4+\tfrac98c)^2(\tfrac r4+\tfrac98)\le2.125^2\times2.1375<9.65215$，所以 $2c^4(1+c^2)H(\lambda_*)\le2.02\times9.65215\,c^4<19.4974\,c^4$。
-4. 含 $s$ 的项。$s\mapsto2s+\tfrac14s(s-3c^2)$ 在 $s\ge0$ 上递增（导数不小于 $2-\tfrac34c^2$）。在 $s=s_*$ 处 $2s_*-\tfrac{75}{16}c^2=21c^4$；而 $0<s_*\le2.44875\,c^2$、$s_*-3c^2\ge-\tfrac{21}{32}c^2$，所以 $\tfrac14s_*(s_*-3c^2)\ge-\tfrac14\times2.44875\times\tfrac{21}{32}c^4>-0.40175\,c^4$。
+第三步（两个下界）。$\mathbf f^{\!\top}M\mathbf f=\lambda$，$M$ 的对角元之和是 $r$、最大是 $m$，所以 $\sigma_{\mathbf f}=c\lambda+(1-c)\sum_i(\mathbf f)_i^2M_{ii}\ge c\lambda+(1-c)(r-3m)=\underline\sigma_{\mathbf f}=\tfrac r4+c\hat\lambda-3(1-c)\hat m$；$\sigma_{\mathbf f}\ge0$，所以 $\sigma_{\mathbf f}^2\ge(\underline\sigma_{\mathbf f})_+^2$。记 $\iota\in\{0,1\}$；$\iota=1$ 只在 $\lambda>\tfrac r2$ 时用，那时由 (h)，$\beta_{\mathbf f}\ge\underline\beta_{\mathbf f}$。增益项随 $\nu$ 增大，由 (c) 把它的 $\nu^2$ 换成 $\nu_{\mathrm{lo}}^2$。于是
 
-合计：$s>s_*$ 时右边大于 $(21-0.40175-19.4974-0.4022)c^4>0.698\,c^4>0$。端点 $\nu_{\mathrm{hi}}$（区间不空时）：$\Phi(\nu_{\mathrm{hi}})=r_Q(c)-4-2c^4\mathfrak w^2\beta\,r_Q(c)^2/\underline N_1^2$；$\underline N_1\ge\tfrac14r^2\ge4$，所以减项不超过 $2\times5.05^2\times4.05\times(4.05/4)^2c^4<211.767\,c^4$，用 $c^2\le\tfrac1{100}$，它小于 $2.118\,c^2<\tfrac{75}{16}c^2<r_Q(c)-4$。
+$$
+\Omega^{\sharp\prime}\ \ge\ \Phi^\sharp(\nu)=\underline N_1\,\nu-4-\mathfrak ac^4\mathfrak w^2\beta\,\nu^2+\tfrac23c^2\nu_{\mathrm{lo}}^2\,\mathcal E_{\iota+}^2,\qquad \mathcal E_\iota=(\underline\sigma_{\mathbf f})_+^2+\iota c^2\underline\beta_{\mathbf f}-\tfrac14(\underline x+c^2\beta),
+$$
 
-**此后每拍。** 设 $r\le r_Q(c)$ 且 $\Omega>0$。则一拍之后 $r'>r_Q(c)$，或者 $r'\le r_Q(c)$ 且 $\Omega'\ge1.9\,\Omega$。证明。$\Omega>0$ 推出 $s>2c^2\beta\ge0$。端点 $\nu_{\mathrm{lo}}$：去掉非负的 $\tfrac14s^2$、$\tfrac43c^2(\lambda-\tfrac r4)^2$ 与 $\tfrac43(1-c^2)(m-\tfrac r4)^2$，并用 $\tfrac{3c^2\beta}{1+c^2\beta}\le3c^2\beta$ 与 $\tfrac{2c^4\mathfrak w^2\beta}{(1+c^2\beta)^2}\le2c^4\mathfrak w^2\beta$，
+$\mathcal E_{\iota+}$ 是 $\mathcal E_\iota$ 的正部。$\Phi^\sharp$ 是 $\nu$ 的凹函数，同「势函数」，$r'\le r_Q(c)$ 时只需在 $\nu_{\mathrm{lo}}$、$\nu_{\mathrm{hi}}$ 两个端点估计它。
+
+第四步（端点 $\nu_{\mathrm{hi}}$）。$s>0$，所以 $\underline N_1\ge\tfrac14r^2\ge4$，$\nu_{\mathrm{hi}}\le\tfrac14r_Q(c)$。去掉非负的增益项，由 (i)(iii) 与 $\mathfrak a\le1.555$，$\Phi^\sharp(\nu_{\mathrm{hi}})\ge s_Q-\mathfrak ac^4\mathfrak w^2\beta\,r_Q(c)^2/16\ge s_Q-1.555\times25.5025\times4.05\times(4.05/4)^2c^4>s_Q-164.7c^4\ge s_Q-1.647c^2$，由 (ii) 它为正。
+
+第五步（端点 $\nu_{\mathrm{lo}}$：取 $\beta=\lambda$）。
+
+$$
+(1+c^2\beta)\,\Phi^\sharp(\nu_{\mathrm{lo}})=\underline x-4-3c^2\beta-\frac{\mathfrak ac^4\mathfrak w^2\beta}{1+c^2\beta}+\frac{\tfrac23c^2\mathcal E_{\iota+}^2}{1+c^2\beta}=:\mathcal F_\iota(\beta).
+$$
+
+下面把 $\beta$ 当作自由变量、其余各量固定，证明 $\mathcal F_\iota(\beta)\ge\mathcal F_\iota(\lambda)$；实际的 $\beta$ 不超过 $\lambda$（由 (b)），所以此后只需在 $\beta=\lambda$ 处估计。分两种情形：情形 (I) 是 $\lambda\ge\tfrac r2+\tfrac1{128}$，取 $\iota=1$；情形 (II) 是其余，取 $\iota=0$。$\underline x$、$\underline\sigma_{\mathbf f}$、$\mathfrak w$ 都与 $\beta$ 无关，所以 $\mathcal F_0$ 的每一项对 $\beta$ 不增，由 (b) 可取 $\beta=\lambda$。情形 (I) 里 $\underline\beta_{\mathbf f}$ 随 $\beta$ 增大，要另行比较。这时 $\lambda/(2\lambda-r)\le64\lambda\le259.2$，由 $(\beta-r+\lambda)_+\ge\beta-r+\lambda$，
+
+$$
+\mathcal E_1(\beta)-\mathcal E_1(\lambda)=c^2\lambda\,\frac{(\beta-r+\lambda)_+-(2\lambda-r)}{2\lambda-r}+\tfrac14c^2(\lambda-\beta)\ \ge\ -c^2(\lambda-\beta)\Bigl(\frac\lambda{2\lambda-r}-\tfrac14\Bigr).
+$$
+
+又 $\underline\sigma_{\mathbf f}\le\tfrac r4+c\hat\lambda$、$\underline x\ge\tfrac14r^2+\tfrac43c^2\hat\lambda^2$，所以 $\mathcal E_1(\lambda)\le\tfrac r2c\hat\lambda+\tfrac23c^2\hat\lambda^2+\tfrac34c^2\lambda\le(6.151+0.6151+0.3038)c\le7.07c$。$z\mapsto z_+^2$ 凸而不减，所以 $z_+^2\ge z_{0+}^2+2z_{0+}(z-z_0)$；取 $z_0=\mathcal E_1(\lambda)$、$z=\mathcal E_1(\beta)$，先用 $z_+^2\ge0$，再除以较大的 $1+c^2\lambda$：
+
+$$
+\frac{\mathcal E_1(\beta)_+^2}{1+c^2\beta}\ \ge\ \frac{\mathcal E_1(\lambda)_+^2}{1+c^2\lambda}-2\,\mathcal E_1(\lambda)_+\,c^2(\lambda-\beta)\Bigl(\frac\lambda{2\lambda-r}-\tfrac14\Bigr).
+$$
+
+其余两项里 $-3c^2\beta=-3c^2\lambda+3c^2(\lambda-\beta)$，而 $-\mathfrak ac^4\mathfrak w^2\beta/(1+c^2\beta)$ 对 $\beta$ 递减。合起来 $\mathcal F_1(\beta)-\mathcal F_1(\lambda)\ge c^2(\lambda-\beta)\bigl(3-\tfrac43c^2\cdot7.07c\cdot259.2\bigr)\ge c^2(\lambda-\beta)(3-2.444)\ge0$。所以两种情形都可以取 $\beta=\lambda$，这时 $\underline\beta_{\mathbf f}=\lambda$。
+
+第六步（换坐标）。记 $\varepsilon=\tfrac s4\in(0,\tfrac1{80}]$，$\check\lambda=\lambda-\lambda_*$，其中 $\lambda_*=\tfrac r4+\tfrac98=\tfrac{17}8+\varepsilon$；$\tfrac r4\le\lambda\le r$ 给出 $\check\lambda\in[-\tfrac98,\tfrac{153}{80}]$，又 $\hat m\in[0,3.0375]$。记 $\bar s=s-\tfrac{75}{32}c^2$，于是 $\varepsilon=\tfrac{75}{128}c^2+\tfrac14\bar s$。由恒等式
+
+$$
+\underline x-4-3c^2\lambda=2\bar s-\tfrac{1575}{4096}c^4+\tfrac{27}{64}c^2\bar s+\tfrac14\bar s^2+\tfrac43c^2\check\lambda^2+\tfrac43(1-c^2)\hat m^2,
+$$
+
+$\mathcal F_\iota(\lambda)=\bigl[2\bar s-\tfrac{1575}{4096}c^4+\tfrac{27}{64}c^2\bar s+\tfrac14\bar s^2\bigr]+\mathcal Q$，其中 $\mathcal Q=\tfrac43c^2\check\lambda^2+\tfrac43(1-c^2)\hat m^2-\mathcal V+\mathcal J$，$\mathcal V=\mathfrak ac^4\mathfrak w^2\lambda/(1+c^2\lambda)$ 是损失，$\mathcal J=\tfrac23c^2\mathcal E_{\iota+}^2/(1+c^2\lambda)$ 是增益。$\varepsilon$ 与 $\bar s$ 都只是 $s$ 的换写：$\varepsilon$ 把常数放进有界的参数盒，$\bar s$ 是 $s$ 超出 $\tfrac{75}{32}c^2$ 的部分，收尾在 $\bar s$ 上比较。
+
+第七步（损失）。$\mathfrak w=\mathfrak w_0+(1-c)\hat m$，$\mathfrak w_0=1+\tfrac r4+c\hat\lambda=\mathfrak w_*+c\check\lambda$，$\mathfrak w_*=2+\varepsilon+\tfrac98c$。由 $2\mathfrak w_0(1-c)\hat m\le c^2\mathfrak w_0^2+c^{-2}(1-c)^2\hat m^2$，$\mathfrak w^2\le(1+c^2)\mathfrak w_0^2+(1+c^{-2})(1-c)^2\hat m^2$，再用 $\lambda\le4.05$ 与 $c^2(1-c)^2\le0.0081$：$\mathcal V\le\mathfrak a_cc^4H+0.0516\,\hat m^2$，其中 $\mathfrak a_c=\mathfrak a(1+c^2)=\tfrac32+7c^2+\tfrac{11}2c^4\le\tfrac32+7.055c^2\le1.57055$，$\hat m^2$ 的系数 $\mathfrak a_cc^2(1-c)^2\lambda\le1.57055\times0.0081\times4.05<0.0516$，$H=\mathfrak w_0^2\lambda$。展开 $H=H_0+H_1\check\lambda+(2c\mathfrak w_*+c^2\lambda_*)\check\lambda^2+c^2\check\lambda^3$，$H_0=\mathfrak w_*^2\lambda_*$，$H_1=\mathfrak w_*^2+2c\mathfrak w_*\lambda_*$；由 $\check\lambda\le\tfrac{153}{80}$，$c^2\check\lambda^3\le\tfrac{153}{80}c^2\check\lambda^2$，所以 $H\le H_0+H_1\check\lambda+H_2\check\lambda^2$，$H_2=2c\mathfrak w_*+c^2(\lambda_*+\tfrac{153}{80})$。
+
+第八步（增益）。记 $\sigma_*=1+\varepsilon+\tfrac98c$，即 $\underline\sigma_{\mathbf f}$ 在 $\check\lambda=\hat m=0$ 处的值。恒等式（$\beta=\underline\beta_{\mathbf f}=\lambda$）
+
+$$
+2\sigma_*\underline\sigma_{\mathbf f}-\sigma_*^2+\iota c^2\lambda-\tfrac14(\underline x+c^2\lambda)=\mathfrak g=\mathfrak g_0+\mathfrak g_\lambda\check\lambda-\tfrac13c^2\check\lambda^2-\mathfrak g_m\hat m-\tfrac13(1-c^2)\hat m^2,
+$$
+
+其中 $\mathfrak g_0=\tfrac c{16}\bigl(36+36\varepsilon+(5+34\iota)c+(16\iota-4)c\varepsilon\bigr)>0$，$\mathfrak g_\lambda=2c(1+\varepsilon)+(\tfrac54+\iota)c^2$，$\mathfrak g_m=6(1-c)\sigma_*$。两次凸切线：$z\mapsto z_+^2$ 在 $\sigma_*>0$ 处的切线给出 $(\underline\sigma_{\mathbf f})_+^2\ge2\sigma_*\underline\sigma_{\mathbf f}-\sigma_*^2$，所以 $\mathcal E_\iota\ge\mathfrak g$；在 $\mathfrak g_0>0$ 处的切线给出 $\mathcal E_{\iota+}^2\ge2\mathfrak g_0\mathcal E_\iota-\mathfrak g_0^2\ge2\mathfrak g_0\mathfrak g-\mathfrak g_0^2=\mathfrak G$。两次都不要求 $\mathcal E_\iota$ 或 $\mathfrak G$ 为正；两条切线在 $\check\lambda=\hat m=0$ 处都取等，所以损失只出现在离开这一形状之后。再由 $\tfrac1{1+c^2\lambda}\ge1-c^2\lambda=\omega_*-c^2\check\lambda>0$，$\omega_*=1-c^2\lambda_*$，得 $\mathcal J\ge\tfrac23c^2(\omega_*-c^2\check\lambda)\mathfrak G$。右边是 $(\check\lambda,\hat m)$ 的多项式，含 $\check\lambda$ 的奇次交叉项有三个，系数依次是 $\check\lambda^3$ 的 $\tfrac49c^6\mathfrak g_0$、$\check\lambda\hat m$ 的 $\tfrac43c^4\mathfrak g_0\mathfrak g_m$ 与 $\check\lambda\hat m^2$ 的 $\tfrac49c^4(1-c^2)\mathfrak g_0$，都非负；由 $\check\lambda\ge-\tfrac98$ 与 $\hat m\ge0$，$\check\lambda^3\ge-\tfrac98\check\lambda^2$，$\check\lambda\hat m\ge-\tfrac98\hat m$，$\check\lambda\hat m^2\ge-\tfrac98\hat m^2$。
+
+第九步（配方）。把这三处放缩代入，再加上第七步的 $-\mathfrak a_cc^4(H_0+H_1\check\lambda+H_2\check\lambda^2)-0.0516\,\hat m^2$ 与 $\mathcal Q$ 里的 $\tfrac43c^2\check\lambda^2+\tfrac43(1-c^2)\hat m^2$，得到 $\mathcal Q\ge\mathcal C_0+\mathcal C_1\check\lambda+\mathcal C_2\check\lambda^2-\mathcal D_1\hat m+\mathcal D_2\hat m^2$，
+
+$$
+\begin{aligned}
+\mathcal C_0&=\tfrac23c^2\omega_*\mathfrak g_0^2-\mathfrak a_cc^4H_0,\\
+\mathcal C_1&=\tfrac23c^2\bigl(2\omega_*\mathfrak g_0\mathfrak g_\lambda-c^2\mathfrak g_0^2\bigr)-\mathfrak a_cc^4H_1,\\
+\mathcal C_2&=\tfrac43c^2-\tfrac23c^2\bigl(\tfrac23\omega_*\mathfrak g_0c^2+2c^2\mathfrak g_0\mathfrak g_\lambda+\tfrac34c^4\mathfrak g_0\bigr)-\mathfrak a_cc^4H_2,\\
+\mathcal D_1&=\tfrac23c^2\mathfrak g_0\mathfrak g_m\bigl(2\omega_*+\tfrac94c^2\bigr),\\
+\mathcal D_2&=\tfrac43(1-c^2)-0.0516-\tfrac23c^2\mathfrak g_0(1-c^2)\bigl(\tfrac23\omega_*+\tfrac34c^2\bigr).
+\end{aligned}
+$$
+
+下表给出 $\mathcal C_2,\mathcal D_2>0$，所以在全体实数上配方，$\mathcal Q\ge\mathcal C_0-\mathcal C_1^2/(4\mathcal C_2)-\mathcal D_1^2/(4\mathcal D_2)$。
+
+第十步（常数）。$0<c\le\tfrac1{10}$，$0<\varepsilon\le\tfrac1{80}$，每一步都向不利的方向舍入。两种情形共用的量：$\mathfrak g_m\le6.1425$，$\omega_*\ge0.978625$；$\partial H_0/\partial\varepsilon=2\mathfrak w_*\lambda_*+\mathfrak w_*^2\le2\times2.125\times2.1375+2.125^2=13.6$，所以 $H_0\le\tfrac{17}8(2+\tfrac98c)^2+13.6\varepsilon$，$H_0\le2.125^2\times2.1375<9.6521485$，且 $\tfrac32H_0\le12.75+\tfrac{459}{32}c+4.0341797c^2+20.4\varepsilon$；$4\le H_1\le5.4240625$；$H_2\le4.25c+4.05c^2\le4.655c$。写 $\mathfrak g_0=\tfrac94c(1+\varepsilon)+\mathfrak h_\iota c^2$，$\mathfrak h_0=\tfrac5{16}-\tfrac\varepsilon4\ge0.309375$，$\mathfrak h_1=\tfrac{39}{16}+\tfrac34\varepsilon\ge\tfrac{39}{16}$；由 $(1+\varepsilon)^2\ge1+2\varepsilon$、$(1+\varepsilon)\mathfrak h_0\ge\tfrac5{16}$，得到表中 $\mathfrak g_0^2$ 的下界。其余常数如下。
+
+| 量 | 情形 (I)（$\iota=1$） | 情形 (II)（$\iota=0$） |
+| --- | --- | --- |
+| $\mathfrak g_0/c\le$ | $2.5228125$ | $2.309375$ |
+| $\mathfrak g_\lambda/c\le$ | $2.25$ | $2.15$ |
+| $\mathfrak g_0^2\ge$ | $\tfrac{81}{16}(1+2\varepsilon)c^2+\tfrac{351}{32}c^3+(\tfrac{39}{16})^2c^4$ | $\tfrac{81}{16}(1+2\varepsilon)c^2+\tfrac{45}{32}c^3+0.309375^2c^4$ |
+| $\tfrac23c^4\lambda_*\mathfrak g_0^2\le$ | $9.0696c^6$ | $7.6c^6$ |
+| $\mathcal C_0\ge$ | $-\tfrac{75}8c^4-\tfrac{225}{32}c^5-77.24c^6-13.65\varepsilon c^4$ | $-\tfrac{75}8c^4-\tfrac{429}{32}c^5-79.67c^6-13.65\varepsilon c^4$ |
+| $\mathcal C_1\ge$ | $(5.87175-0.042431-8.518762)c^4\ge-2.6895c^4$ | $(5.87175-0.035556-8.518762)c^4\ge-2.6826c^4$ |
+| $\mathcal C_1\le$ | $(\tfrac43\times2.5228125\times2.25-6)c^4<1.57c^4$ | $(\tfrac43\times2.309375\times2.15-6)c^4<0.63c^4$ |
+| $\lvert\mathcal C_1\rvert\le$ | $2.691c^4$ | $2.684c^4$ |
+| $\mathcal C_2\ge$ | $(\tfrac43-0.0018908-0.0073110)c^2\ge1.3241c^2$ | $(\tfrac43-0.0017-0.0073110)c^2\ge1.3243c^2$ |
+| $\mathcal D_1\le$ | $20.8955c^3$ | $19.1268c^3$ |
+| $\mathcal D_2\ge$ | $1.32-0.0516-0.0011339\ge1.2672$ | $1.32-0.0516-0.001038\ge1.2673$ |
+| $\mathcal C_1^2/(4\mathcal C_2)\le$ | $1.3673c^6$ | $1.3600c^6$ |
+| $\mathcal D_1^2/(4\mathcal D_2)\le$ | $86.140c^6$ | $72.169c^6$ |
+
+表中各行的来由。$\mathfrak g_0/c$、$\mathfrak g_\lambda/c$ 对 $c$、$\varepsilon$ 都递增，取 $c=\tfrac1{10}$、$\varepsilon=\tfrac1{80}$（情形 (II) 的 $\mathfrak g_0/c$ 另用 $\mathfrak h_0\le\tfrac5{16}$）。$\mathcal C_0$：把 $\omega_*$ 拆成 $1-c^2\lambda_*$；$\tfrac23c^2\mathfrak g_0^2$ 用表中的下界，给出 $\tfrac{27}8(1+2\varepsilon)c^4$、$\tfrac{117}{16}c^5$ 或 $\tfrac{15}{16}c^5$，以及 $\tfrac23(\tfrac{39}{16})^2c^6\ge3.9609c^6$ 或 $\tfrac23\times0.309375^2c^6\ge0.0638c^6$；$\tfrac23c^4\lambda_*\mathfrak g_0^2$ 用 $\lambda_*\le2.1375$ 与 $\mathfrak g_0/c$ 的上界；$\mathfrak a_cc^4H_0\le\tfrac32c^4H_0+7.055\times9.6521485\,c^6\le\tfrac32c^4H_0+68.096c^6$。合起来，$c^4$ 项是 $\tfrac{27}8-12.75=-\tfrac{75}8$，$\varepsilon c^4$ 项是 $\tfrac{27}4-20.4=-13.65$，$c^5$ 项是 $\tfrac{117}{16}-\tfrac{459}{32}=-\tfrac{225}{32}$ 或 $\tfrac{15}{16}-\tfrac{459}{32}=-\tfrac{429}{32}$，$c^6$ 项是 $9.0696+4.0341797+68.096-3.9609\le77.24$ 或 $7.6+4.0341797+68.096-0.0638\le79.67$。$\mathcal C_1$ 的下界的三项依次来自 $\tfrac43c^2\omega_*\mathfrak g_0\mathfrak g_\lambda\ge\tfrac43\times0.978625\times\tfrac94\times2\,c^4$（$\mathfrak g_0\ge\tfrac94c$，$\mathfrak g_\lambda\ge2c$）、$\tfrac23c^4\mathfrak g_0^2$ 的上界与 $\mathfrak a_cH_1\le1.57055\times5.4240625$；上界用 $\omega_*\le1$ 与 $\mathfrak a_cH_1\ge\tfrac32\times4$。$\mathcal C_2$：括号不超过 $\bigl(\tfrac23\mathfrak g_0/c+0.2\,(\mathfrak g_0/c)(\mathfrak g_\lambda/c)+0.0075\,\mathfrak g_0/c\bigr)c^3$，乘以 $\tfrac23c^2$ 再用 $c^3\le10^{-3}$ 得 $0.0018908c^2$ 或 $0.0017c^2$；$\mathfrak a_cc^4H_2\le1.57055\times4.655\,c^5\le0.0073110c^2$。$\mathcal D_1$：$2\omega_*+\tfrac94c^2\le2.0225$，乘积是 $\tfrac23\times(\mathfrak g_0/c)\times6.1425\times2.0225$。$\mathcal D_2$：$\tfrac43(1-c^2)\ge1.32$，末项不超过 $\tfrac23\times0.01\times(0.1\,\mathfrak g_0/c)\times(\tfrac23+0.0075)$。
+
+收尾。$-13.65\varepsilon c^4=-13.65\times\tfrac{75}{128}c^6-3.4125c^4\bar s\ge-7.9981c^6-3.4125c^4\bar s$，而 $\bar s>0$、$\tfrac{27}{64}-3.4125c^2>0$，所以方括号里的 $\tfrac{27}{64}c^2\bar s+\tfrac14\bar s^2$ 足以抵掉 $-3.4125c^4\bar s$；又 $-\tfrac{1575}{4096}-\tfrac{75}8=-\tfrac{39975}{4096}$。情形 (I)：$\mathcal F_1(\lambda)\ge2\bar s-\tfrac{39975}{4096}c^4-\tfrac{225}{32}c^5-(77.24+1.3673+86.140+7.9981)c^6=2\bar s-\tfrac{39975}{4096}c^4-\tfrac{225}{32}c^5-172.7454c^6$，而 $s>s_*$ 给出 $2\bar s>\tfrac{39975}{4096}c^4+\tfrac{225}{32}c^5+172.8c^6$，所以 $\mathcal F_1(\lambda)>0$。情形 (II)：$\lambda<\tfrac r2+\tfrac1{128}$ 给出 $\check\lambda<\varepsilon-\tfrac{15}{128}\le-\tfrac{67}{640}$；$\mathcal C_2\check\lambda^2+\mathcal C_1\check\lambda$ 的顶点在 $\lvert\check\lambda\rvert\le\tfrac{2.684}{2\times1.3243}c^2\le0.01014<\tfrac{67}{640}$，所以在 $\check\lambda\le-\tfrac{67}{640}$ 上它不小于在 $-\tfrac{67}{640}$ 处的值，不小于 $1.3243(\tfrac{67}{640})^2c^2-2.684\times\tfrac{67}{640}c^4\ge0.014513c^2-0.28099c^4$；于是 $\mathcal F_0(\lambda)>-\tfrac{204}{32}c^5+(172.8-79.67-72.169-7.9981)c^6+0.014513c^2-0.28099c^4\ge c^2(0.014513-0.0028099-0.006375)>0$。在情形 (II) 里 $\check\lambda$ 离开零，$\mathcal C_2\check\lambda^2$ 给出 $c^2$ 量级的余量，所以那里较大的 $c^5$ 系数 $\tfrac{429}{32}$ 无害。两种情形都有 $\mathcal F_\iota(\lambda)>0$，即 $\Phi^\sharp(\nu_{\mathrm{lo}})>0$；与第四步合起来，$r'\le r_Q(c)$ 时 $\Omega^{\sharp\prime}\ge\Phi^\sharp(\nu)>0$。
+
+**第二拍。** 设 $r\le r_Q(c)$ 且 $\Omega^\sharp>0$。则一拍之后 $r'>r_Q(c)$，或者 $r'\le r_Q(c)$ 且 $\Omega'>0$。证明。由「势函数」，只需两个端点上 $\Phi>0$。端点 $\nu_{\mathrm{lo}}$：在「势函数」末的式子里去掉末项的分母，再减去 $2\Omega^\sharp=2s-(3+11c^2)c^2\beta+\tfrac43c^2\hat\lambda^2$，得到
+
+$$
+(1+c^2\beta)\,\Phi(\nu_{\mathrm{lo}})\ \ge\ 2\Omega^\sharp+\tfrac14s^2+\tfrac43(1-c^2)\hat m^2+2c^4\beta\bigl(\tfrac{11}2-\mathfrak w^2\bigr).
+$$
+
+同「第一拍」第七步拆分 $\mathfrak w^2$。由 (i)，$\tfrac r4\le1.0125$，$\hat\lambda\le\tfrac34r\le3.0375$，所以 $(1+c^2)\mathfrak w_0^2\le1.01\times(2.0125+0.30375)^2=1.01\times2.31625^2<5.4187<\tfrac{11}2$；$\hat m^2$ 一项的系数是 $2c^4\beta(1+c^{-2})(1-c)^2=2c^2(1+c^2)(1-c)^2\beta$，$c^2(1-c)^2$ 在 $[0,\tfrac12]$ 上递增，$\beta\le4.05$，所以它不超过 $2\times0.0081\times1.01\times4.05<0.0663<1.32\le\tfrac43(1-c^2)$。所以 $(1+c^2\beta)\Phi(\nu_{\mathrm{lo}})\ge2\Omega^\sharp>0$。端点 $\nu_{\mathrm{hi}}$（区间不空时）：$\Omega^\sharp>0$ 与 $\mathfrak a\beta\ge0$ 给出 $s>-\tfrac23c^2\hat\lambda^2\ge-\tfrac23\times0.01\times3.0375^2>-0.0616$，于是 $r>3.9384$，$\underline N_1\ge\tfrac14r^2>3.877$；由 (iii)，$\Phi(\nu_{\mathrm{hi}})=s_Q-2c^4\mathfrak w^2\beta\,r_Q(c)^2/\underline N_1^2\ge s_Q-2\times25.5025\times4.05\times(4.05/3.877)^2c^4>s_Q-225.5c^4\ge s_Q-2.255c^2$，由 (ii) 它为正。
+
+**$\tfrac{11}2$ 不能换成 $5$（手工推导，所用的数另用精确有理数核对）。** 把 $\Omega^\sharp$ 里 $\mathfrak a$ 的 $\tfrac{11}2$ 换成 $5$，「第二拍」就不成立。取 $c=\tfrac1{10}$ 与五槽族里 $a=0$、$b=h=\tfrac\lambda4$、$\delta=1$、$g=\tfrac12\sqrt\lambda$ 的纯态，即 $A=\tfrac\lambda4J_4$、$D=e_1e_1^{\!\top}$、$B=\tfrac12\sqrt\lambda\,\mathbf 1e_1^{\!\top}$，$\lambda=\tfrac{2001}{500}$（所以 $r=\beta=\lambda$，$\hat m=0$），门取单位矩阵。这时 $r\le r_Q(c)$，换成 $5$ 之后的势是 $2.90\ldots\times10^{-5}>0$；由第 1 节的一拍（$g$ 只以 $g^2$ 出现，全是有理运算），一拍之后 $r'=\tfrac{416414103}{104002000}=4.003904\ldots\le r_Q(c)$，而 $\Omega'=-1.197\ldots\times10^{-5}<0$。用 $\tfrac{11}2$ 时同一个态的 $\Omega^\sharp<0$，不满足前提。这个态里 $\hat m=0$、$s$ 很小，换成 $5$ 之后上式里起作用的只剩 $2c^4\beta(5-\mathfrak w^2)$，而这里 $\mathfrak w^2$ 约为 $5.29$，它为负（解释）。这一方法里 $\tfrac{11}2$ 还可以略降：把拆分的权重 $1+c^2$ 换成 $1.0065$（$1+c^{-2}$ 相应换成 $1+\tfrac1{0.0065}$），$5.4$ 也够；只用 $\mathfrak w_0\le2.31625$ 时它不能低于 $2.31625^2=5.365\ldots$。降下来的好处只是 $\mathcal C_0$ 的 $c^6$ 项改善约 $1$，所以取 $\tfrac{11}2$。
+
+**此后每拍。** 设 $r\le r_Q(c)$ 且 $\Omega>0$。则一拍之后 $r'>r_Q(c)$，或者 $r'\le r_Q(c)$ 且 $\Omega'\ge1.9\,\Omega$。证明。$\Omega>0$ 推出 $s>2c^2\beta\ge0$。端点 $\nu_{\mathrm{lo}}$：去掉「势函数」末的式子里非负的 $\tfrac14s^2$、$\tfrac43c^2\hat\lambda^2$ 与 $\tfrac43(1-c^2)\hat m^2$，并用 $\tfrac{3c^2\beta}{1+c^2\beta}\le3c^2\beta$ 与 $\tfrac{2c^4\mathfrak w^2\beta}{(1+c^2\beta)^2}\le2c^4\mathfrak w^2\beta$，
 
 $$
 \Phi(\nu_{\mathrm{lo}})-1.9\,\Omega\ \ge\ s\Bigl(\frac2{1+c^2\beta}-1.9\Bigr)+c^2\beta\bigl(3.8-3-2c^2\mathfrak w^2\bigr)\ \ge\ 0,
 $$
 
-因为 $\tfrac2{1+c^2\beta}\ge\tfrac2{1.0405}>1.922$，$c^2\mathfrak w^2\le0.255025$：两个括号分别不小于 $0.022$ 与 $0.2899$。端点 $\nu_{\mathrm{hi}}$（只在 $\nu_{\mathrm{lo}}\le\nu_{\mathrm{hi}}$ 时出现）：区间不空即 $\underline N_1\le r_Q(c)(1+c^2\beta)$，而 $\underline N_1\ge4+2s+c^2\beta$，所以 $s\le\tfrac12s_Q+\tfrac12(r_Q(c)-1)c^2\beta$，$s_Q=r_Q(c)-4$；于是
+因为 $\tfrac2{1+c^2\beta}\ge\tfrac2{1.0405}>1.922$，$c^2\mathfrak w^2\le0.255025$：两个括号分别不小于 $0.022$ 与 $0.2899$。端点 $\nu_{\mathrm{hi}}$（只在 $\nu_{\mathrm{lo}}\le\nu_{\mathrm{hi}}$ 时出现）：区间不空即 $\underline N_1\le r_Q(c)(1+c^2\beta)$，而 $\underline N_1\ge4+2s+c^2\beta$，所以 $s\le\tfrac12s_Q+\tfrac12(r_Q(c)-1)c^2\beta$；于是
 
 $$
 \Phi(\nu_{\mathrm{hi}})-1.9\,\Omega\ \ge\ 0.05\,s_Q+c^2\beta\Bigl(3.8-0.95\bigl(r_Q(c)-1\bigr)-2c^2\mathfrak w^2\,\frac{r_Q(c)^2}{16}\Bigr)\ \ge\ 0,
@@ -327,9 +421,7 @@ $$
 
 括号里不小于 $3.8-2.8975-0.5229>0$。
 
-**完成。** 设初始的权重之比 $r_0>4+s_*$。$r_0>r_Q(c)$ 时由 (e) 胜出。否则由「第一拍」，一拍之后或者越过 $r_Q(c)$，或者 $r_1\le r_Q(c)$、$\Omega_1>0$；此后只要 $r_n\le r_Q(c)$，由「此后每拍」有 $\Omega_n\ge1.9^{\,n-1}\Omega_1$，而 $\Omega_n\le s_n\le s_Q$，所以至多 $1+\log(s_Q/\Omega_1)/\log1.9$ 拍内有某个 $r_n>r_Q(c)$，从那一拍起由 (e) 胜出：较轻一份的权重 $1/(1+r_n)$ 按几何级数趋于零。每一步对每一个门都成立，所以结论对每一条门序列成立。
-
-**极限形式（手工推导）。** 对每个 $C>\tfrac{53799}{8192}$，$c$ 足够小时，权重之比大于 $4+\tfrac{75}{32}c^2+Cc^4$ 的一份对每一条门序列都胜出；所以 $\limsup_{c\to0^+}\bigl(r_{\mathrm{best}}(c)-4-\tfrac{75}{32}c^2\bigr)/c^4\le\tfrac{53799}{8192}$。这一形式只给出“$c$ 足够小”的存在，没有给出 $c$ 的显式范围。证明同上，把势换成 $s-\mathfrak a c^2\beta$（$\mathfrak a>\tfrac32$），把「此后每拍」的因子 $1.9$ 换成 $\tfrac3\mathfrak a$ 与 $2$ 之间的一个固定的数：$c\to0$ 时两个端点的括号分别趋于 $2$ 减这个数、这个数乘 $\mathfrak a$ 减 $3$，以及 $1$ 减这个数的一半、这个数乘 $\mathfrak a-\tfrac32$，都为正；第一拍的门槛里 $c^4$ 的系数趋于 $\tfrac{1575}{8192}+\tfrac{17}4\mathfrak a$，主项来自 $\lambda$ 取 $\lambda_*\to\tfrac{17}8$、$\mathfrak w\to2$ 处的 $\mathfrak a c^4\mathfrak w^2\lambda\to\tfrac{17}2\mathfrak a c^4$ 与 $\tfrac14s(s-3c^2)\to-\tfrac{1575}{4096}c^4$。令 $\mathfrak a\downarrow\tfrac32$，得 $\tfrac{1575}{8192}+\tfrac{51}8=\tfrac{53799}{8192}$。上面的 $\tfrac{21}2$ 是 $\mathfrak a=2$、因子取 $1.9$ 而带显式范围的版本。
+**完成。** 设初始的权重之比 $r_0>4+s_*=\overline\varrho(c)$。$r_0>r_Q(c)$ 时由 (e) 胜出。否则由「第一拍」，$r_1>r_Q(c)$，或者 $r_1\le r_Q(c)$ 且 $\Omega^\sharp_1>0$；后者由「第二拍」，$r_2>r_Q(c)$，或者 $r_2\le r_Q(c)$ 且 $\Omega_2>0$；后者由「此后每拍」，只要 $r_n\le r_Q(c)$，就有 $\Omega_n\ge1.9^{\,n-2}\Omega_2$，而 $\Omega_n\le s_n\le s_Q$，所以至多 $2+\log(s_Q/\Omega_2)/\log1.9$ 拍内有某个 $r_n>r_Q(c)$，从那一拍起由 (e) 胜出：较轻一份的权重 $1/(1+r_n)$ 按几何级数趋于零。每一步对每一个 $4\times4$ 正交矩阵 $G$ 都成立，所以结论对每一条门序列成立。
 
 ## 上界：比较系统
 
@@ -355,7 +447,7 @@ $$
 | $0.4$ | $4.565550\ldots$ | $4.7604$ | $5.03311$ |
 | $0.5$ | $5.125502\ldots$ | $5.96562$ | $6.05505$ |
 
-$c=0.1$ 时这一列不如第 6 节的 $4.0244875$；$c=0.6$ 时同样的网格不比 $r_Q$ 好。在宽 $0.01$ 的 $c$ 的区间上（$r$ 分 $100$ 格，$p$、$p_m$ 各分 $120$ 格；每一行的界对区间里的每个 $c$ 都成立）：
+$c=0.1$ 时这一列不如第 6 节的 $4.0240471$；$c=0.6$ 时同样的网格不比 $r_Q$ 好。在宽 $0.01$ 的 $c$ 的区间上（$r$ 分 $100$ 格，$p$、$p_m$ 各分 $120$ 格；每一行的界对区间里的每个 $c$ 都成立）：
 
 | $c$ 的区间 | $r_{\mathrm{cmp}}$ | $r_Q$（左端） | $c$ 的区间 | $r_{\mathrm{cmp}}$ | $r_Q$（左端） |
 | --- | --- | --- | --- | --- | --- |
@@ -378,7 +470,7 @@ $c=0.1$ 时这一列不如第 6 节的 $4.0244875$；$c=0.6$ 时同样的网格�
 | $[0.24,0.25]$ | $4.21970$ | $4.29943$ | $[0.42,0.43]$ | $5.13421$ | $5.18518$ |
 | $[0.25,0.26]$ | $4.24172$ | $4.32795$ | $[0.43,0.44]$ | $5.24415$ | $5.26898$ |
 
-$r_Q$ 随 $c$ 递增，所以每一行的 $r_{\mathrm{cmp}}<r_Q(\text{左端})$ 推出区间里的每个 $c$ 都有 $r_{\mathrm{cmp}}<r_Q(c)$。与上一节合起来：**在 $0<c\le0.44$ 上，$r_{\mathrm{best}}(c)$ 严格小于 $r_Q(c)$**，$0<c\le0.1$ 用 $4+\tfrac{75}{32}c^2+\tfrac{21}2c^4$（在 $[0.08,0.1]$ 上它也小于上表前两行），$0.1\le c\le0.44$ 用上表。$[0.05,0.08]$ 的三个区间上这个网格给出的数大于 $r_Q$，$[0.44,0.45]$ 上是 $5.37110$，也大于 $r_Q(0.44)=5.35859$。
+$r_Q$ 随 $c$ 递增，所以每一行的 $r_{\mathrm{cmp}}<r_Q(\text{左端})$ 推出区间里的每个 $c$ 都有 $r_{\mathrm{cmp}}<r_Q(c)$。与上一节合起来：**在 $0<c\le0.44$ 上，$r_{\mathrm{best}}(c)$ 严格小于 $r_Q(c)$**，$0<c\le0.1$ 用 $\overline\varrho(c)$（在 $[0.08,0.1]$ 上它也小于上表前两行），$0.1\le c\le0.44$ 用上表。$[0.05,0.08]$ 的三个区间上这个网格给出的数大于 $r_Q$，$[0.44,0.45]$ 上是 $5.37110$，也大于 $r_Q(0.44)=5.35859$。
 
 **为什么在 $c\approx\tfrac12$ 及以上失效（解释）。** 这一段是解释，不是证明。一拍的各条界在五槽族上同时取等：$D$ 是当拍标架的纯顶点（$y=1$、$\lambda_{\max}(\sigma_D)=1$），$M$ 的谱与对角元都是一大三等，$B$ 的列沿 $A$ 的最大本征向量、相干取满。所以单拍的估计在这个族上是紧的，比较系统与真值的差距看来来自多拍。类只记 $(r,\varkappa)$ 两个数，对手每拍可以重新选 $A$ 的形状，而实际的形状由上一拍决定。相干的收缩率在 $A$ 平坦、$r\approx4$ 处约为 $c^2(1+4/r)^2\approx4c^2$；$c\ge\tfrac12$ 时它不小于一，$\varkappa$ 的上界不再下降，比较系统大致退化成逐拍单调的论证，也就是 $r_Q$。因此我们预期加细网格的改进有限：$c=0.5$ 时网格 $100\times120$、$100\times240$、$200\times240$ 给出 $6.049$、$6.001$、$5.966$。
 
@@ -532,13 +624,13 @@ $c=0.9$ 时在一般的八维态上对 $64$ 个参数爬山：权重之比为 $1
   | $0.95$ | $14.253034199$ | $-0.03635$ | $6.2450192$ |
 
 - 临界轨道的去向在 $c=\tfrac49$ 切换，与第 1 节对称线上的不动点一致。$c=0.3,\ 0.43$ 时临界轨道趋于平的五槽态 $I_5/5$（$c<\tfrac49$ 时对称线上没有别的不动点）；$c=0.45,\ 0.47,\ 0.49,\ 0.6,\ 0.9$ 时趋于五槽等幅块 $x_+$，$x_+=0.50603,\ 0.64467,\ 0.72112,\ 0.90369,\ 0.99753$，即临界轨道在 $x_+$ 的稳定流形上（$\tfrac49<c<\tfrac12$ 时另一个不动点 $x_-$ 不是它的去向）。两者都在 $\mathfrak T$ 的边界上，权重之比都是 $4$。临界轨道趋于哪里只是数值（八十位有效数字的迭代；$c=0.9$ 来自另写的双精度程序）。
-- 小 $c$（形式展开，计算机代数，有理系数精确）：
+- 小 $c$（到 $c^5$ 为止已由第 6 节证明，下界一侧依赖第 2 节的计算机辅助的证明；$c^6$ 及以后是形式展开，计算机代数，有理系数精确）：
 
   $$
   \varrho_{\mathrm{crit}}(c)=4+\tfrac{75}{32}c^2+\tfrac{39975}{8192}c^4+\tfrac{225}{64}c^5+\tfrac{2031075}{1048576}c^6+\tfrac{1575}{16384}c^7+\cdots
   $$
 
-  它依赖三条没有证明的假设。(a) 上确界在相干取满处取到：形式上临界比随相干增大，$c=0.3,\ 0.6$ 时两拍的数值也是如此。(b) 小 $c$ 时临界轨道趋于 $I_5/5$：$I_5/5$ 是一拍的不动点，线性化的乘子是 $2c,\ 2c,\ 2$（手工推导），$c<\tfrac12$ 时它是鞍点；轨道趋于它只是数值（$c=0.1$，以及上一条的 $c=0.3,\ 0.43$）。(c) 临界比由 $I_5/5$ 的稳定流形给出：不用流形、直接迭代一拍、以进入 $\mathfrak T$ 与权重之比超过 $r_Q(c)$ 为两侧判据的二分，在 $c=0.01$ 与级数之差小于 $10^{-18}$；沿 $\delta$ 分界是否只穿过一次、有没有别的不变集给出更大的比值，都没有证明。到 $c^5$ 为止的各项与第 2 节两拍的闭式下界相同；同样的形式计算给出两拍的上确界 $\varrho_2(c)$（五槽族里至多两拍进入 $\mathfrak T$ 的态的权重之比的上确界）的 $c^6$ 系数 $-\tfrac{7799325}{1048576}$，与上式相差 $\tfrac{75}8$，差来自第三拍。继续算到 $c^9$ 得到的 $c^8$、$c^9$ 两项（约 $33.81$ 与 $21.09$）只算过一次，唯一的旁证是下表：高精度数值（(c) 的程序）的余项对级数的预测。
+  $c^6$ 及以后的各项依赖三条没有证明的假设。(a) 上确界在相干取满处取到：形式上临界比随相干增大，$c=0.3,\ 0.6$ 时两拍的数值也是如此。(b) 小 $c$ 时临界轨道趋于 $I_5/5$：$I_5/5$ 是一拍的不动点，线性化的乘子是 $2c,\ 2c,\ 2$（手工推导），$c<\tfrac12$ 时它是鞍点；轨道趋于它只是数值（$c=0.1$，以及上一条的 $c=0.3,\ 0.43$）。(c) 临界比由 $I_5/5$ 的稳定流形给出：不用流形、直接迭代一拍、以进入 $\mathfrak T$ 与权重之比超过 $r_Q(c)$ 为两侧判据的二分，在 $c=0.01$ 与级数之差小于 $10^{-18}$；沿 $\delta$ 分界是否只穿过一次、有没有别的不变集给出更大的比值，都没有证明。到 $c^5$ 为止的各项与第 2 节两拍的闭式下界、第 6 节的上界都相同，所以由第 6 节的夹逼得到证明；$c^6$ 的系数 $\tfrac{2031075}{1048576}=1.937\ldots$ 落在那里已证的区间 $[-10,\,86.4]$ 里；同样的形式计算给出两拍的上确界 $\varrho_2(c)$（五槽族里至多两拍进入 $\mathfrak T$ 的态的权重之比的上确界）的 $c^6$ 系数 $-\tfrac{7799325}{1048576}$，与上式相差 $\tfrac{75}8$，差来自第三拍。继续算到 $c^9$ 得到的 $c^8$、$c^9$ 两项（约 $33.81$ 与 $21.09$）只算过一次，唯一的旁证是下表：高精度数值（(c) 的程序）的余项对级数的预测。
 
   | $c$ | $\varrho_{\mathrm{crit}}$ | $(\varrho_{\mathrm{crit}}-4-\tfrac{75}{32}c^2-\tfrac{39975}{8192}c^4-\tfrac{225}{64}c^5)/c^6$ | 级数到 $c^9$ 的预测 |
   | --- | --- | --- | --- |
@@ -559,13 +651,13 @@ $c=0.9$ 时在一般的八维态上对 $64$ 个参数爬山：权重之比为 $1
 - $u$：$c=0.3,\ 0.5$ 时，在五槽族里对 $b$ 的格点（步长 $0.02$，最优点附近细化到 $0.001$）求有限拍进入 $\mathfrak T$ 的临界 $\delta$，再取 $u=\delta/\lambda_{\max}(A)$ 的下确界，数值上是 $\tfrac14$，在 $b=h$ 处取到。这只关于五槽族与带符号置换的门，不给出最好门槛的下界。
 - $c\ge\tfrac12$ 时 $\mathfrak T$ 内部的态：$c=0.6,\ 0.8,\ 0.9,\ 0.95$ 的样本里 $q=\delta/h$ 确有下降；四万个内部的样本（其中有 $\delta-h$ 小到 $10^{-9}$、相干取满的态）全部是第二份胜出，没有未分出的。
 - 族外的搜索，没有找到更大的临界比。第一叶任意、第二叶只在 $e_1$、跨叶块只在第一列的态，在只用带符号置换的门时组成一个十五维的不变子空间；在 $c=0.3,\ 0.6$ 上用 Nelder–Mead 单纯形法各从六个起点（三个在族的最优点附近、三个随机）各迭代一百五十次，局部最大值都低于族的临界比（最好的是 $4.256$ 对 $4.263$、$5.978$ 对 $6.002$）。在 $c=0.3,\ 0.6,\ 0.8$ 上从族的最优形状出发，前 $k\le3$ 拍枚举全部 $3^k$ 条行序列，再接三种固定行之一，共 $117$ 种，没有一种的临界比超过全用轴行的序列。别的对称族与更长的前缀没有搜索。 允许换行的一般的八维态（三种行，行序列取前缀加一种固定行），胜负只用定理 U 的证书判定：$c=0.6$ 时从族的最优形状出发，对态与行序列局部爬山 $17157$ 次，$c=0.8$ 时 $7804$ 次，都没有超过起点 $6.0019198$ 与 $9.0428155$；$c=0.6$ 的全局随机搜索最好只到 $5.3496$。权重之比大于 $19$ 的一般的态（$c=0.5,\ 0.7,\ 0.9$ 各 $6.3\times10^5$ 到 $7.1\times10^5$ 个，对手每拍贪心地选行、一直用轴行或随机选行）没有反例，但这些态一拍之后就满足定理 U 的条件，这项检验很弱。第 1 节的 $\mathcal G_1$ 不能照搬到一般的态：它的自然推广，即对最大本征向量 $v$ 要求 $\rho_{ii}\ge\rho_{jj}$ 且 $\lvert v_i\rvert\ge\lvert v_j\rvert$ 的锥，并不前向不变，逐项非负的态 $28772$ 次一拍里违反 $82$ 次，带符号的态 $26058$ 次里违反 $437$ 次。
-- 上界一侧的检验：(a) 到 (g) 的各条界在十万个随机的态与门（带符号置换、半整型与随机的正交矩阵）上没有违反，最小余量在 $-3.4\times10^{-13}$ 以上（负值只是取等处的舍入）；第 6 节的「第一拍」「此后每拍」：$c=0.02,\ 0.05,\ 0.08,\ 0.1$ 各 $6000$ 个满足假设的态（五槽族里随机取参数、随机、近纯三类），各配 $20$ 个矩阵（$15$ 个带符号置换、$2$ 个半整型、$3$ 个随机正交），共 $48$ 万对，没有违反，一拍之后比值不超过 $r_Q$ 的对里 $\Omega'/c^4$ 的最小值是 $3.0895$，$\Omega>0$ 的 $141720$ 对里 $(\Omega'-1.9\Omega)/\Omega$ 的最小值是 $2.2523$；「第一拍」里的标量不等式另用计算机代数精确核对：把各常数保留为 $c$ 的多项式，所得下界除以 $c^4$ 在 $[0,\tfrac1{10}]$ 上没有根，在 $c=\tfrac1{10}$ 处是 $0.76304\ldots$；$c=0.1$ 到 $0.4$ 各九十条轨道逐拍落在第 7 节的类里，没有违反。
+- 上界一侧的检验：(a) 到 (g) 的各条界在十万个随机的态与门（带符号置换、半整型与随机的正交矩阵）上没有违反，最小余量在 $-3.4\times10^{-13}$ 以上（负值只是取等处的舍入）；第 6 节的「此后每拍」：$c=0.02,\ 0.05,\ 0.08,\ 0.1$ 各 $6000$ 个比值不超过 $r_Q$ 的态（五槽族里随机取参数、随机、近纯三类），各配 $20$ 个矩阵（$15$ 个带符号置换、$2$ 个半整型、$3$ 个随机正交），共 $48$ 万对，其中 $\Omega>0$ 的 $141720$ 对没有违反，这些样本上 $(\Omega'-1.9\Omega)/\Omega$ 的最小值是 $2.2523$，这个数只反映抽样：$A=\tfrac r4I_4$、$B=0$、$D=e_1e_1^{\!\top}$、门取单位阵时 $\Omega'/\Omega=2+\tfrac s4$（手工推导），所以 $1.9$ 不能换成大于 $2$ 的数；「第一拍」：$c=0.1,\ 0.08,\ 0.05$ 与 $[0.003,0.1]$ 上均匀随机的 $c$，共 $30000$ 个比值在 $\overline\varrho(c)$ 与 $r_Q(c)$ 之间的态（五槽族里取参数并加小扰动、随机两类），各配 $4$ 个矩阵（单位阵、$2$ 个半整型、$1$ 个随机正交），共 $12$ 万拍，没有违反，一拍之后比值不超过 $r_Q$ 的拍里 $\Omega^{\sharp\prime}/c^6$ 的最小值是 $134.6$；「第一拍」的 $\Omega^{\sharp\prime}\ge\Phi^\sharp(\nu)$ 在情形 (I) 的 $32488$ 个样本上、(h) 在 $40000$ 个随机的态与门上都没有违反，最小余量在 $-1.7\times10^{-14}$ 以上（负值只是取等处的舍入）；$c=0.1$ 到 $0.4$ 各九十条轨道逐拍落在第 7 节的类里，没有违反。
 - 第 8 节的检验：$c=0.1,\ 0.3,\ 0.5,\ 0.7,\ 0.9,\ 0.99$ 各约两万个 $U<\tfrac15$ 的随机态，配随机的八格，$U'/U-\vartheta_c(U)$ 的最大值都是负的，最大的是 $c=0.99$ 时的 $-2.3\times10^{-4}$。在固定的 $U$ 上爬山最大化一拍的 $U'/U$：一拍就使 $U$ 下降的真实门槛落在 $U_c(c)$ 与五槽族的纯态上 $U'/U=1$ 的根之间，例如 $c=0.1$ 时是 $0.078727$ 与 $0.081903$，相差不到 $0.0032$，$c$ 更大时更接近。 加细的一拍界与 (N1)(N2)(N3)：$4\times10^5$ 个态（随机秩、近简并、五槽形状加扰动、$T_1$ 接近 $4$、$v$ 集中在一格五类；一半配随机的按份分开的八格），$c$ 在 $(0.01,0.99)$ 或 $(0.9,0.9999)$ 里随机，或取 $0.5,\ 0.9$；(N1)、(N2)、(N3) 的 $\gamma_2\le U$ 与 $T_1$ 的上界、一拍界（$2.1\times10^5$ 次）的最大违反量依次是 $-2.3\times10^{-7}$、$-1.0\times10^{-5}$、$1.7\times10^{-15}$（舍入）、$-3.0\times10^{-9}$、$-9.6\times10^{-9}$。多用最大对角元的一拍界另用 $2.4\times10^5$ 个态（再加上第 8 节末那个族加扰动一类），各成分的违反量不超过 $1.6\times10^{-15}$，总的界在 $1.7\times10^5$ 次一拍检验里最大是 $-2.6\times10^{-7}$。两量论证：在权重之比恰为 $r$ 的一般的态上爬山，最大化“一拍之后 $U'\ge U_c$ 且权重之比低于 $r$”的违反量，$c=0.9$、$r=16.7222$ 时最大是 $-0.015$，$c=0.8$、$r=15.1152$ 时 $-0.038$，$c=0.7$、$r=14.4128$ 时 $-0.15$，都没有违反；$c=0.9$、$r=15.8$ 时是 $-0.005$；作为对照，$c=0.9$、$r=15$ 时找到违反（$+0.003$），说明这个搜索能找到违反。
 - 门槛附近的反例搜索，没有找到反例。胜负都用定理 U 判定：第一份胜出用 $U_n<U_c(c)$，第二份胜出用两份对调之后的 $\operatorname{Tr}A/\Lambda<U_c(c)$。五槽族、固定的轴行：$c=0.2,\ 0.3,\ \dots,\ 0.9,\ 0.95$ 各约 $4.77\times10^4$ 个 $U<\tfrac15$ 的随机态，至多两万拍，全部证得第一份胜出，没有平局。一般的八维态：四类态（随机低秩、近纯、扰动的五格等幅纯态、最大本征向量加第一份里的填充），缩放到 $U_0=\tfrac15(1-10^{-x})$，$1\le x\le4$；七种行策略（三种固定行、周期 $3$、以 $\tfrac12$ 的概率留在原行的马尔可夫链、每拍贪心地取使 $U'$ 或 $\operatorname{Tr}D'$ 最大的行）；$c=0.2,\ 0.3,\ \dots,\ 0.8$ 各 $120$ 到 $200$ 个态、三千拍，$c=0.9$ 用 $120$ 个态、两万拍；全部证得第一份胜出。这是随机加贪心的搜索，不是优化搜索，证据弱。其中五槽族内只用带符号置换的门的部分由第 1 节证明。
 
 ## 尚未证明的部分
 
-- 精确值。猜想 $r_{\mathrm{best}}(c)=\varrho_{\mathrm{crit}}(c)$，即五槽族是极值族。支持它的是：一拍的各条界在这个族上同时取等；$c\le0.2$ 时第 7 节的上界与 $\varrho_{\mathrm{crit}}$ 只差不到 $0.2\%$；族外的搜索没有找到更大的（第 9 节）；$1-c$ 足够小时两者之差已证不超过 $227(1-c)$（[J.5.15](appendix-j-s05-s15-klein64-rate-near-one.md#sec-klein64-rate-near-one)「尚未证明的部分」第一条）。证明缺一个“降到族里”的保序映射：对每个态 $\rho$ 指定族里的一个态，它的权重之比不大于 $\rho$ 的、相干不小于 $\rho$ 的，并且对每个门，$\rho$ 一拍之后的像仍不比族里那个态一拍之后的像更有利于第一份。第 7 节的解释说明了只记 $(r,\varkappa)$ 两个数为什么难以做到这一点。连余项的 $c^4$ 系数也只知道下极限不小于 $\tfrac{39975}{8192}$、上极限不超过 $\tfrac{53799}{8192}$（第 2、6 节）；两者减去 $\tfrac{1575}{8192}$ 之后相差因子 $\tfrac{25}{34}$。一种解释（不是证明）：第 6 节的势只记 $s$ 与 $\beta$，丢了 $\lambda-\tfrac r4$，因而漏掉了界 (a) 在第二拍的回扣；在势里再加一项 $c^2(\lambda-\tfrac r4)^2$ 的两拍论证形式上给出 $\tfrac{39975}{8192}$，还没有写成证明。
+- 精确值。猜想 $r_{\mathrm{best}}(c)=\varrho_{\mathrm{crit}}(c)$，即五槽族是极值族。支持它的是：一拍的各条界在这个族上同时取等；$c\le0.2$ 时第 7 节的上界与 $\varrho_{\mathrm{crit}}$ 只差不到 $0.2\%$；族外的搜索没有找到更大的（第 9 节）；$1-c$ 足够小时两者之差已证不超过 $227(1-c)$（[J.5.15](appendix-j-s05-s15-klein64-rate-near-one.md#sec-klein64-rate-near-one)「尚未证明的部分」第一条），$0<c\le\tfrac1{10}$ 时不超过 $96.4c^6$（第 6 节）。证明缺一个“降到族里”的保序映射：对每个态 $\rho$ 指定族里的一个态，它的权重之比不大于 $\rho$ 的、相干不小于 $\rho$ 的，并且对每个门，$\rho$ 一拍之后的像仍不比族里那个态一拍之后的像更有利于第一份。第 7 节的解释说明了只记 $(r,\varkappa)$ 两个数为什么难以做到这一点。展开中 $c^4$、$c^5$ 的系数已经定出（第 6 节）；余项除以 $c^6$ 只知道在 $-10$ 与 $86.4$ 之间，猜想的值是 $\tfrac{2031075}{1048576}$（第 9 节）。
 - $c$ 接近 $1$ 时上下界之间的差距。$\lim_{c\to1^-}r_{\mathrm{best}}(c)=19$ 已证，对每个 $c<1$ 也有 $r_{\mathrm{best}}(c)<19$，但在每个固定的 $c<1$ 上，第 8 节的上界与族的临界比仍差得远：$c=0.9,\ 0.95,\ 0.99$ 时分别是 $16.7222$ 对 $11.9071$、$18.0266$ 对 $14.2530$、$18.8861$ 对 $17.4489$（临界比是 `NUM`）。差距来自只看一拍或几拍的最坏情形估计，而族的临界比是多拍的真实轨道（解释）：定理 U 的门槛 $U_c(c)$ 比 $\tfrac15$ 小约 $\tfrac{0.16(1-c)}{1+c}$（$c\to1$ 时是 $\tfrac2{25}(1-c)$）；只看一拍的论证证不到低于 $r_{\mathrm{fam}}(c)$ 的数（$c=0.9$ 时 $17.495$），两量论证在 $c=0.9$ 的极限约在 $15.3$ 与 $15.8$ 之间（第 8 节，`NUM`）。要更低，需要多拍的比较系统或同时跟踪 $(U,\gamma_2)$ 的势，都还没有做。$c\to1$ 时本页的一拍界证到 $19-9.9(1-c)$（$1-c\le\tfrac1{200}$），加细的一拍界接近 $19-10(1-c)$，系数 $10$ 只是数值；多拍的论证得到 $r_{\mathrm{best}}(c)=19-24(1-c)\log_2\tfrac1{1-c}+O(1-c)$，其中 $O(1-c)$ 项的精确值没有求出（[J.5.15](appendix-j-s05-s15-klein64-rate-near-one.md#sec-klein64-rate-near-one)）。
 - $0.44<c<1$ 的上界：$0.44<c<0.68$ 时一致的上界仍是 $r_Q(c)$（$c=0.5$ 只有一个点上的改进），比较系统在那里为什么失效见第 7 节的解释；两量论证在所列的点上从 $c$ 介于 $0.67$ 与 $0.68$ 之间起比 $r_Q$ 好，$0.68\le c\le0.9$ 时一致地不超过 $16.8$，$0<1-c\le\tfrac1{10}$ 时是 $19-8(1-c)$（第 8 节）；它们仍比族的临界比大得多（上一条）。
 - $\tfrac12\le c<1$ 时，五槽族里 $\mathfrak T$ 内部的态是否沿全用带符号置换的门序列第二份必胜，只有数值。
