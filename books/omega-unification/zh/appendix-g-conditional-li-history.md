@@ -731,10 +731,9 @@ $$
 设有限种类型 $j$ 具有 Gram $G_j$ 与已知正单次价格 $d_j$。预算 $B$ 下固定确定调用表的精确风险是对满足 $\sum_jd_jn_j\le B$ 的非负整数计数取 $\Phi_a(\sum_j n_jG_j)$ 的最小值。对连续价格分配令 $F_j=G_j/d_j$，并定义
 $$
 \Gamma_a=\min_{w_j\ge0,\ \sum_jw_j=1}\Phi_a\left(\sum_jw_jF_j\right)
-=\sup_{v:\max_jv^{\mathsf T}F_jv>0}
-\frac{(a^{\mathsf T}v)^2}{\max_jv^{\mathsf T}F_jv}.
+=\sup_v\left(2a^{\mathsf T}v-\max_jv^{\mathsf T}F_jv\right).
 $$
-对处于各 $F_j$ 值域张成空间的非零 $a$，函数 $2a^{\mathsf T}v-\max_jv^{\mathsf T}F_jv$ 由强制性在该空间上取得最大值。其次梯度条件给出 $a=\sum_jw_jF_jv$，其中 $w$ 支撑于达到最大值的类型。写 $M=\sum_jw_jF_j$，则 $Mv=a$ 且 $\Phi_a(M)=a^{\mathsf T}v=\max_jv^{\mathsf T}F_jv$。对半正定 $M'$，变分恒等式 $\Phi_a(M')=\sup_v(2a^{\mathsf T}v-v^{\mathsf T}M'v)$ 给出每种分配的匹配下界。优化 $v$ 的尺度得到比值形式。零系数时置 $\Gamma_a=0$，张成空间外的非零系数不可行。
+对处于各 $F_j$ 值域张成空间的非零 $a$，函数 $2a^{\mathsf T}v-\max_jv^{\mathsf T}F_jv$ 由强制性在该空间上取得最大值。其次梯度条件给出 $a=\sum_jw_jF_jv$，其中 $w$ 支撑于达到最大值的类型。写 $M=\sum_jw_jF_j$，则 $Mv=a$ 且 $\Phi_a(M)=a^{\mathsf T}v=\max_jv^{\mathsf T}F_jv$。对半正定 $M'$，变分恒等式 $\Phi_a(M')=\sup_v(2a^{\mathsf T}v-v^{\mathsf T}M'v)$ 给出每种分配的匹配下界。对非零可行 $a$，优化 $v$ 的尺度得到比值形式 $\Gamma_a=\sup_{v:\max_jv^{\mathsf T}F_jv>0}(a^{\mathsf T}v)^2/\max_jv^{\mathsf T}F_jv$。当 $a=0$ 时原问题及所显示的变分对偶均为零。当 $a$ 位于张成空间外时原问题为无穷，沿公共核中与 $a$ 内积非零的方向缩放使变分对偶为无穷。特别地，这些值包括全零 Gram 的设计。
 
 在 $B>0$ 的一致期望价格界 $\sup_r\mathbb E_r C\le B$ 下，最优极小极大方差恰为 $\Gamma_a/B$，包括依经典观测选择下一地址、保留有限维量子记忆且执行联合测量的有限时域协议。证明自适应下界时考虑零输入处方向信息
 $$
