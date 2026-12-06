@@ -32601,6 +32601,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap.walsh_clock_channel_attained": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
+      "line": 371,
+      "signature": "theorem walsh_clock_channel_attained (a : Label) (η : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) : attainingError a η = gap η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap.walsh_clock_channel_lower": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
+      "line": 191,
+      "signature": "theorem walsh_clock_channel_lower (η : ℝ) (hη : η ≤ 1) (Φ : Op →ₗ[ℂ] Op) (hpos : ∀ A : Op, A.PosSemidef → (Φ A).PosSemidef) : gap η * (trace (Φ 1)).re ≤ weightedError η Φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Measurement/FactorWidth/FiveCyclePosteriorFactorWidth.cycle_moment_width_exactly_three": {
       "module": "D5/S3/Quantum/Measurement/FactorWidth/FiveCyclePosteriorFactorWidth",
       "name": "D5.S3.Quantum.Measurement.FactorWidth.FiveCyclePosteriorFactorWidth.cycle_moment_width_exactly_three",
