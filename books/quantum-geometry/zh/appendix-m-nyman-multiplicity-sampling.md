@@ -549,6 +549,16 @@ $$
 
 令 $\delta=-\lambda$，由于边界 $x_1+x_2=1$ 的面积为零，支配收敛给出 $T_3(-\lambda)\to0$。再用 $\lambda/(\lambda+\gamma)\to1$，得 $\lambda T_4(-\lambda)/3\to T_3(\gamma)$。 [单纯形平均的端点极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit)
 
+对所有实数 $\lambda\ge0$，端点误差满足
+
+$$
+\left|\frac{\lambda T_4(-\lambda)}3-T_3(\gamma)\right|
+\le \frac{C_e}{1+\lambda},\qquad
+C_e=4e^{|\alpha|+|\beta|}+2|\gamma|e^{|\alpha|+|\beta|+|\gamma|}.
+$$
+
+乘法恒等式把有符号差写成 $-T_3(-\lambda)-\gamma T_4(-\lambda)/3$，也包含 $\lambda+\gamma=0$。在两个积分中，因子 $e^{-\lambda s}$ 都沿长度至多为一的松弛坐标区间积分，积分上界为 $2/(1+\lambda)$。再对其余指数取界，即得上面的常数。 [端点的一致误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate)
+
 **手工推导。** 把有限尺度的质量归一化 $A_k^+/k^{d+3}$ 乘以 $k(1-r_k)$，就得到发散尺度的归一化 $(1-r_k)A_k^+/k^{d+2}$。对每个固定的 $\lambda$，其系数为 $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$，随 $\lambda$ 趋于无穷而趋于 $bC_{\mathrm{tie}}T_3(\gamma)$。这里先对每个固定的 $\lambda$ 取截断阶极限，再令 $\lambda$ 趋于无穷。
 
 **对截断阶一致的格点误差。** 固定三个面指数 $\alpha,\beta,\gamma$。对整数 $k\ge1$ 和 $0\le r\le1$，令 $\lambda=k(1-r)$，并记
@@ -606,6 +616,15 @@ $$
 $$
 
 两个估计用深度积分中的同一个 $u>0$。深度侧的谱参数为 $u^2$，将间距率除以 $v$ 后，间距侧的谱参数为 $v/u^2$。提取各自的谱分母后，用有界的深度因子乘间距误差，再用加权的间距比较值乘深度误差。深度余项取 $n+k+1$ 阶，它的一致误差受常数乘 $1/k$ 控制。临界关系 $bv=1$ 消去依赖截断阶的率幂，共同核在正半轴的积分乘以 $4/\pi$ 等于 $1/\sqrt b$。不等式包含 $r=0$ 和 $r=1$。固定尾部乘积保留重数，空列表的乘积为一。 [积分质量的一致误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformCriticalGapMass.critical_mass_uniform_bound)
+
+记 $M_k(r)$ 为左侧的归一化质量，并令 $B=b^{n+1}P_D P_G/(2a^m\sqrt b)$。将质量估计乘以 $\lambda$，可知结果与 $B\lambda T_4(-\lambda)/3$ 的差至多为 $C/k$。与端点估计合用得到
+
+$$
+\left|\lambda M_k(r)-BT_3(\gamma)\right|
+\le\frac{C}{k}+\frac{BC_e}{1+\lambda}.
+$$
+
+深度和间距的固定数据沿用上式。不等式对所有自然数 $k\ge1$ 和实数 $r\in[0,1]$ 成立。沿 $k(1-r)$ 趋于无穷大的序列，两项误差同时趋于零，加权质量收敛到三角系数。
 
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$

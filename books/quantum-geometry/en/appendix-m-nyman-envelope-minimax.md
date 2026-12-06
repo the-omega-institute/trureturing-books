@@ -831,7 +831,7 @@ The actual moment error belongs to the new box, so the actual direction satisfie
 
 ## Thirty-one functions: precision obstructions and the inherited floor {#sec-appm-nyman-k31-minimax-obstruction}
 
-The thirty-function cubic-$\Phi_{24}$ enclosure controls every invertible cutoff, but adding a direction changes both the native Gram geometry and the reciprocal enclosure. Retain cubic $\Phi_{24}$, seventh-order $\Phi_{30}$, order-one-hundred-twenty-seven $\Phi_{29}$, every other inherited factor and both quadrature factors, comparing first-order, cubic, seventh-order and fifteenth-order $\Phi_{31}$ enclosures. Each precision increase strictly reduces the optimal worst squared error, but all four values remain above one even when all component errors must arise from a single measurable scalar error. The exact-reciprocal floor below then proves that sufficiently high orders bring the optimal robust error below one. This is a **manual derivation, not formalized in Lean**, giving no lower bound on actual moment error.
+The thirty-function cubic-$\Phi_{24}$ enclosure controls every invertible cutoff, but adding a direction changes both the native Gram geometry and the reciprocal enclosure. Retain cubic $\Phi_{24}$, seventh-order $\Phi_{30}$, order-one-hundred-twenty-seven $\Phi_{29}$, every other inherited factor and both quadrature factors, comparing first-order, cubic, seventh-order and fifteenth-order $\Phi_{31}$ enclosures. Each precision increase strictly reduces the optimal worst squared error, but all four values remain above one even when all component errors must arise from a single measurable scalar error. The exact-reciprocal floor brings the optimal robust error below one and controls the whole error box at its own first-cutoff center; continuity then makes sufficiently high finite orders pass that cutoff too. This is a **manual derivation, not formalized in Lean**, giving no lower bound on actual moment error.
 
 **The new direction and complete reconstruction.** For $0\le x\le1$, put
 
@@ -924,19 +924,7 @@ $$
 >1.89192374.
 $$
 
-This step retains diagonal uncertainty without squaring an inequality between noncommuting matrices.
-
-**The same optimal radius for both error classes.** Entrywise positivity retains all diagonal and mixed terms, giving $e^{\top}A^{-1}e\le b^{\top}A^{-1}b$ for every $e\in\mathcal B$, with equality at $\pm b$. For $y_*=A^{-1}\widehat q$ and $h=y-y_*$, exact square completion gives
-
-$$
-\begin{aligned}
-\mathcal F_y(e)&=h^{\top}Ah-2h^{\top}e+e^{\top}A^{-1}e,\\
-\frac{\mathcal F_y(b)+\mathcal F_y(-b)}2&=h^{\top}Ah+E_\infty,
-\quad E_\infty=b^{\top}A^{-1}b=:E_{\infty,r}.
-\end{aligned}
-$$
-
-The preceding minimax argument therefore gives the unique optimal center $y_*$ and
+**The same optimal radius for both error classes.** Entrywise positivity retains all diagonal and mixed terms, giving $e^{\top}A^{-1}e\le b^{\top}A^{-1}b$ for every $e\in\mathcal B$, with equality at $\pm b$. Write $E_\infty=b^{\top}A^{-1}b=:E_{\infty,r}$, $y_*=A^{-1}\widehat q$ and $h=y-y_*$. The preceding square completion gives $\mathcal F_y(e)=h^{\top}Ah-2h^{\top}e+e^{\top}A^{-1}e$, whose endpoint average is $h^{\top}Ah+E_\infty$. Thus the same minimax argument gives the unique optimal center $y_*$ and
 
 $$
 \begin{aligned}
@@ -985,6 +973,16 @@ Direct floor computation first cancels common cyclotomic factors. For $2\le k\le
 After rational division and exact polynomial integration, $4096$-bit outward intervals enclose the digamma remainder. A second algorithm directly integrates all $30$ unexpanded factored forms by $192$-bit validated quadrature; all component intervals overlap, with numerical radii below $2^{-75}$. Both full numerical paths share one investigator and flint/Arb, with a separate independent bounded proof review; they are not independent kernel replays. Retaining every mixed term, $b_{\rm f}^{\top}L_+b_{\rm f}$ and $b_{\rm f}^{\top}L_-b_{\rm f}$ give the strict lower and upper bounds $0.89756607<E_{\rm f}:=b_{\rm f}^{\top}A^{-1}b_{\rm f}<0.89761121<1$. This calculation rechecks all $465$ native phase pairs, $30$ positive LDL pivots at each end and $94249$ strictly positive limiting-kernel coefficients; it does not merely use the earlier one-sided floor lower bound near $0.122$.
 
 The same positive-kernel and endpoint-average proof gives $\inf_y\sup_{e\in\mathcal B_{\rm f}}\mathcal F_y^{\rm f}(e)=\inf_y\sup_{e\in\mathcal C_{\rm f}}\mathcal F_y^{\rm f}(e)=E_{\rm f}$, with unique optimal center $A^{-1}\widehat q_{\rm f}$. Here $\mathcal F_y^{\rm f}$ uses $\widehat q_{\rm f}$ in the complete error formula; each finite order likewise uses its own midpoint to define $\mathcal F_y^\ell$ and its optimal value $E_\ell=\omega_\ell^{\top}H\omega_\ell$. This compares robust radii without identifying synthetic endpoints with actual moment error.
+
+**The floor's own first-cutoff center.** Put $y_{\rm f}=A_{31}^{-1}\widehat q_{\rm f}$ and $u_\pm=\widehat q_{\rm f}\pm b_{\rm f}$. In the complete quadratic $\mathcal F_{y_{\rm f}}^{\rm f}(\pm b_{\rm f})=y_{\rm f}^{\top}Ay_{\rm f}-2y_{\rm f}^{\top}u_\pm+u_\pm^{\top}A^{-1}u_\pm$, use $A_-,L_+$ for the lower bound and $A_+,L_-$ for the upper bound. This gives $0.98866030<\mathcal F_{y_{\rm f}}^{\rm f}(-b_{\rm f})<0.98880399<1$ and $0.85300828<\mathcal F_{y_{\rm f}}^{\rm f}(b_{\rm f})<0.85332610$. Center displacement and every mixed term remain present; the two subunit endpoints need the following sign argument to control the whole box.
+
+Write $h_{\rm f}=y_{\rm f}-A^{-1}\widehat q_{\rm f}$ and $g=Z^{\top}h_{\rm f}$, with $z_i$ column $i$ of $Z$. All $307$ displacement coefficients are strictly positive too: put $\Delta=L_--L_+\succeq0$, $c_i=z_i^{\top}(y_{\rm f}-(L_++L_-)\widehat q_{\rm f}/2)$ and $r_i=\sqrt{(z_i^{\top}\Delta z_i)(\widehat q_{\rm f}^{\top}\Delta\widehat q_{\rm f})}/2$. Centered scalar polarization gives $|g_i-c_i|\le r_i$, and outward intervals certify $c_i-r_i>0.02786$ for every coordinate. This allows singular $\Delta$: with $T=\Delta/2$ and $E=A^{-1}-(L_++L_-)/2$, we have $-T\preceq E\preceq T$; $E$ vanishes on $\ker T$, and $T^{-1/2}ET^{-1/2}$ is a self-adjoint contraction on its orthogonal complement, so Cauchy--Schwarz gives the bilinear bound. Both this bound and the preceding kernel bound retain diagonal uncertainty without squaring inequalities between noncommuting matrices.
+
+For $|\eta_i|\le\omega_{{\rm f},i}$, the complete error expands as $\mathcal F_{y_{\rm f}}^{\rm f}(Z\eta)=h_{\rm f}^{\top}Ah_{\rm f}-2\sum_i g_i\eta_i+\sum_{i,j}H_{ij}\eta_i\eta_j$. Since $g_i>0$ and $H_{ij}>1.89192374>0$, each linear term is at most $2g_i\omega_{{\rm f},i}$ and each ordered quadratic term at most $H_{ij}\omega_{{\rm f},i}\omega_{{\rm f},j}$; the single choice $\eta=-\omega_{\rm f}$ attains all bounds simultaneously. The coherent scalar error $\epsilon=-D_{\rm f}$ also realizes $-b_{\rm f}\in\mathcal C_{\rm f}$, so $\sup_{e\in\mathcal B_{\rm f}}\mathcal F_{y_{\rm f}}^{\rm f}(e)=\sup_{e\in\mathcal C_{\rm f}}\mathcal F_{y_{\rm f}}^{\rm f}(e)=\mathcal F_{y_{\rm f}}^{\rm f}(-b_{\rm f})<0.98880399$. The actual moment error shares this upper bound; the strict lower bound concerns the synthetic worst case alone.
+
+This complete first-cutoff certificate recomputes all $60$ floor component moments. Independent reconstruction acquires every component by $256$-bit validated quadrature, overlapping every polynomial-division/digamma interval, and independently reconstructs native phases, all $94249$ kernel sign bounds and all $307$ displacement sign bounds. Both paths still use flint/Arb; this is independent reconstruction and manual proof review, not an independent numerical kernel or Lean acceptance, and no floor mass array was reconstructed.
+
+Continuity now supplies a qualitative finite-order first-cutoff conclusion. Set $L_{\rm f}=a_-/\bar f$ and $U_{\rm f}=a_+/\bar f$. Then $L_\ell=L_{\rm f}(1-\bar z^{\ell+1})$ and $U_\ell=U_{\rm f}(1+(\bar f-1)\bar z^{\ell+1})$ converge uniformly to their floors. Hence each order's own $\widehat q_\ell,b_\ell,y_{31,\ell}=A_{31}^{-1}\widehat q_\ell$ converges to the corresponding floor quantity; strict positivity of the finite list $g_{\ell,i}=z_i^{\top}(A_{31}^{-1}-A^{-1})\widehat q_\ell$ eventually persists, and the complete negative-endpoint error eventually stays below one. Thus some integer $\ell_0$ makes every $\ell\ge\ell_0$ pass the whole-box and coherent-class test at its own first-cutoff center. No explicit or minimal order is supplied, and $M=31$ success does not certify every larger cutoff.
 
 A sufficient order follows without reconstructing a new finite-order mass array. For every integer $\ell\ge67$, put $c=(30/31)^{52}$. Since $\ell-15\ge52$, the width decomposition gives $D_\ell\le(1-c)D_{\rm f}+cD_{15}$. Integrating against each nonnegative Bernstein weight, then using entrywise positivity of $H$ and the $A^{-1}$ norm triangle inequality, gives $\sqrt{E_\ell}\le(1-c)\sqrt{E_{\rm f}}+c\sqrt{E_{\infty,15}}$. Take the rational numbers $s_{\rm f}=18948469173/20000000000$ and $s_{15}=1234116262757/1000000000000$. Exact rational arithmetic gives $s_{\rm f}^2>0.89761121$, $s_{15}^2>1.52304295$ and $((1-c)s_{\rm f}+cs_{15})^2<0.99906543<1$. Thus each such order has complete squared error bounded by $0.99906543$ at its own optimal center for both error classes.
 
