@@ -89,13 +89,7 @@ $$
 
 如果进一步假定：在测量发生之前，系统肚子里早就揣着一张“全能属性账本” $\chi$，给每一个复矩阵 $A$ 都预先写好了一个确定的复数值 $\chi(A)$，并且在所有矩阵上保持单位元、加法、复数数乘与乘法（包括非对易矩阵的乘积）——会发生什么？
 
-答案不是哲学争辩，而是三行小学生都能算明白、足以否定这种全局代数账本的矩阵代数。在单量子比特的 $2\times 2$ 复矩阵代数 $M_2(\mathbb{C})$（Lean 中记作 [`QubitMatrix`](lean:D5/S3/Quantum/FiniteDimensional.QubitMatrix)）中，考察最基本的两道正交快门——泡利翻转矩阵 $X$ 与相位判别矩阵 $Z$：
-
-$$
-X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
-$$
-
-让我们先核实这对 Weyl 生成元自身的五条代数性质。
+答案就在三行小学生都能算明白的矩阵代数里。在单量子比特的 $2\times 2$ 复矩阵代数 $M_2(\mathbb{C})$（Lean 中记作 [`QubitMatrix`](lean:D5/S3/Quantum/FiniteDimensional.QubitMatrix)）中，先看两道基本的正交快门——泡利翻转矩阵 $X$ 与相位判别矩阵 $Z$。这对 Weyl 生成元有五条代数性质。
 
 ::: {.lemma #lem-qubit-weyl-star title="单比特泡利 X 与 Z 的反对易、自伴与对合性" lean="D5/S3/Quantum/FiniteDimensional.qubit_weyl_star"}
 对 $2\times 2$ 复矩阵 $X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ 与 $Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$，记 $A^*$ 为共轭转置、$I$ 为 $2\times 2$ 单位矩阵，则同时成立：
@@ -144,7 +138,7 @@ $$
 
 [@thm-qubit-no-character] 刻画了一条锋利的代数边界：**非对易几何动作不可能被压缩成一张保持所有矩阵加法、复数数乘与乘法的保单位静态数值表。** 这一全局代数同态要求强于仅对相容可观测量施加赋值规则；它不排除所有隐变量模型，也不单独推出本章的本体论诠释。
 
-也许有人会退一步问：就算不能给*所有*矩阵同时赋确定值，能不能至少找到一个特殊的量子态向量 $\psi \neq 0$，让它在 $X$ 快门和 $Z$ 快门下同时拥有确定的固有刻度 $x$ 与 $z$？下面的推论把这最后一丝侥幸也彻底封死。
+现在把目光从整张矩阵账本拉回单个量子态。能不能找到一个特殊的态向量 $\psi \neq 0$，让它在 $X$ 快门和 $Z$ 快门下同时拥有确定的读数 $x$ 与 $z$？这一次，只需考察同一对快门的两个本征方程。
 
 ::: {.corollary #cor-pauli-no-common-eigenvector title="泡利 X 与 Z 无非零公共特征向量" lean="D5/S3/Quantum/QubitWitnesses.pauli_observables_have_no_common_eigenvector"}
 设 $\psi = (\psi_0, \psi_1) \in \mathbb{C}^2$，$x, z \in \mathbb{C}$。若 $X\psi = x\psi$ 且 $Z\psi = z\psi$，则必有 $\psi = 0$。
@@ -160,7 +154,7 @@ $$
 若 $\psi_0 \neq 0$，则由第二式知 $\psi_1 \neq 0$（否则 $\psi_0 = x \cdot 0 = 0$），并由第三式消去非零因子 $\psi_0$ 得 $z = 1$。将 $z = 1$ 代入第四式得 $-\psi_1 = \psi_1$，即 $\psi_1 = 0$，矛盾！故必有 $\psi_0 = 0$；再代回第一式立得 $\psi_1 = x \cdot 0 = 0$，所以 $\psi = 0$。完整证明由 Lean 内核检查。
 :::
 
-在几何上，[@cor-pauli-no-common-eigenvector] 的图像透明得令人微笑：对非零纯态，$Z$ 特征态对应布洛赫球面的南北极（$\pm\vv{e}_3$），而 $X$ 特征态对应东西极（$\pm\vv{e}_1$），两组极点没有交集。线性方程仅容许的 $\psi=0$ 是希尔伯特空间中的零向量，没有纯态布洛赫像；它不是布洛赫球心的最大混合态。这里无非零公共特征向量的结论刻画的是两种理想测量的互不相容性。
+借用[下一节 §1.3](#sec-ch01-3) 将建立的布洛赫球图像，[@cor-pauli-no-common-eigenvector] 的结论透明得令人微笑：对非零纯态，$Z$ 特征态对应布洛赫球面的南北极（$\pm\vv{e}_3$），而 $X$ 特征态对应东西极（$\pm\vv{e}_1$），两组极点没有交集。线性方程仅容许的 $\psi=0$ 是希尔伯特空间中的零向量，没有纯态布洛赫像；它不是布洛赫球心的最大混合态。这里无非零公共特征向量的结论刻画的是两种理想测量的互不相容性。
 
 两条结论连起来看，就是一张答卷从全局到单个态的两次落空：
 

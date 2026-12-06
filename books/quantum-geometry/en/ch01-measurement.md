@@ -89,13 +89,7 @@ When you **measure** (*liáng*) a continuous wheel through a one-dimensional bin
 
 Suppose we make the further assumption that prior to measurement the system carries an omniscient hidden ledger $\chi$ assigning a definite complex value $\chi(A)$ to every complex matrix $A$, preserving the identity, addition, complex scalar multiplication, and multiplication on all matrices, including products of noncommuting matrices. What happens then?
 
-No philosophical debate is needed to test that hypothesis — three lines of $2\times 2$ matrix arithmetic shatter it completely. Inside the qubit matrix algebra $M_2(\mathbb{C})$ ([`QubitMatrix`](lean:D5/S3/Quantum/FiniteDimensional.QubitMatrix) in Lean), examine the two fundamental orthogonal shutters, the Pauli bit-flip matrix $X$ and phase-flip matrix $Z$:
-
-$$
-X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
-$$
-
-Let us first record the five exact algebraic properties of this Weyl pair.
+Three lines of matrix arithmetic are enough to test that hypothesis. Inside the qubit matrix algebra $M_2(\mathbb{C})$ ([`QubitMatrix`](lean:D5/S3/Quantum/FiniteDimensional.QubitMatrix) in Lean), consider two fundamental orthogonal shutters, the Pauli bit-flip matrix $X$ and phase-flip matrix $Z$. This Weyl pair has five exact algebraic properties.
 
 ::: {.lemma #lem-qubit-weyl-star title="Anticommutation, Self-Adjointness, and Involution of Pauli X and Z" lean="D5/S3/Quantum/FiniteDimensional.qubit_weyl_star"}
 For the $2\times 2$ complex matrices $X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$, writing $A^*$ for the conjugate transpose and $I$ for the $2\times 2$ identity matrix, all five identities hold:
@@ -144,7 +138,7 @@ In either case ($\chi(X) = 0$ or $\chi(Z) = 0$), substitution yields the contrad
 
 [@thm-qubit-no-character] marks a sharp algebraic boundary: **noncommuting geometric actions cannot be compressed into a unital static numerical table preserving addition, complex scalar multiplication, and multiplication on all matrices.** This global algebra-homomorphism requirement is stronger than imposing valuation rules only on compatible observables; it neither excludes all hidden-variable models nor independently establishes the chapter's ontological interpretation.
 
-One might still ask for a weaker refuge: even if no global valuation assigns numbers to *all* matrices at once, could a nonzero state vector $\psi \neq 0$ simultaneously possess a definite $X$-reading $x$ and a definite $Z$-reading $z$? The next corollary closes that door too.
+Now turn from the entire matrix ledger to an individual quantum state. Could a nonzero state vector $\psi \neq 0$ simultaneously have a definite $X$-reading $x$ and a definite $Z$-reading $z$? This time we need only examine the two eigenvalue equations for the same pair of shutters.
 
 ::: {.corollary #cor-pauli-no-common-eigenvector title="Pauli X and Z Share No Nonzero Common Eigenvector" lean="D5/S3/Quantum/QubitWitnesses.pauli_observables_have_no_common_eigenvector"}
 Let $\psi = (\psi_0, \psi_1) \in \mathbb{C}^2$ and $x, z \in \mathbb{C}$. If $X\psi = x\psi$ and $Z\psi = z\psi$, then $\psi = 0$.
@@ -160,7 +154,7 @@ $$
 Suppose $\psi_0 \neq 0$. Then the second equation forces $\psi_1 \neq 0$ (otherwise $\psi_0 = x \cdot 0 = 0$), while cancelling $\psi_0 \neq 0$ in the third equation gives $z = 1$. Substituting $z = 1$ into the fourth equation yields $-\psi_1 = \psi_1$, hence $\psi_1 = 0$, a contradiction. Therefore $\psi_0 = 0$, and the first equation immediately gives $\psi_1 = x \cdot 0 = 0$, so $\psi = 0$. The full proof is checked by the Lean kernel.
 :::
 
-Geometrically, [@cor-pauli-no-common-eigenvector] is transparent: for nonzero pure states, the $Z$ eigenstates correspond to the north and south Bloch poles ($\pm\vv{e}_3$), while the $X$ eigenstates correspond to the east and west poles ($\pm\vv{e}_1$). These pairs have no point in common. The sole solution $\psi=0$ of the linear equations is the Hilbert-space zero vector, which has no pure-state Bloch image; it is not the maximally mixed state at the Bloch-ball origin. The absence of a nonzero common eigenvector expresses the incompatibility of these two ideal measurements.
+Anticipating the Bloch sphere developed in [the next section, §1.3](#sec-ch01-3), the conclusion of [@cor-pauli-no-common-eigenvector] is transparent: for nonzero pure states, the $Z$ eigenstates correspond to the north and south Bloch poles ($\pm\vv{e}_3$), while the $X$ eigenstates correspond to the east and west poles ($\pm\vv{e}_1$). These pairs have no point in common. The sole solution $\psi=0$ of the linear equations is the Hilbert-space zero vector, which has no pure-state Bloch image; it is not the maximally mixed state at the Bloch-ball origin. The absence of a nonzero common eigenvector expresses the incompatibility of these two ideal measurements.
 
 Read together, the two results sink an answer sheet twice, first for all matrices at once and then for a single state:
 
