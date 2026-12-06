@@ -462,11 +462,13 @@ $$
 
 ## 3.3 经典线性时间的真面目 {#sec-ch03-3}
 
-既然单次幂等投影 $P^2 = P$ 在操作上给出了“可重复确认的事件”，那么实验室记录本上一格接一格推进的**一维条件记录次序**（$\tau_1 \to \tau_2 \to \tau_3$）又是怎样运作的？
+幂等投影 $P^2 = P$ 给出一次可复核的事件。把几次测量一格格写进实验室记录本时，上一格留下的条件态就是下一格的起点。
 
-在纯粹孤立的球面内部，幺正演化只是可逆刚体旋转：把球往左转 $30^\circ$ 再往右转 $30^\circ$，一切原样复原，本身并不挑选特殊的离散刻度。离散记录刻度（tick）之所以在操作层面显现，是因为观察者在时刻 $\tau_1$ 施加记录测量 $P^{(1)}$，**按所保留的某个非零结果分支 $k_1$ 进行条件化**，并将归一化后的幸存态作为下一刻 $\tau_2$ 继续测量的前提态！（需要严格区分**操作层面的条件记录次序**与**热力学时间之箭**：本节刻画的是给定保留经典读数后的串行条件态更新次序，而非底层的动力学不可逆性——事实上，下一章将严格证明系统与记录寄存器的联合耦合在全局上完全幺正可逆，而擦除或丢弃环境记录所导致的真正热力学不可逆性与熵增，则须由第二部第八章的兰道尔擦除原理来确立。）
+在时刻 $\tau_1$ 施行完备正交记录测量 $P^{(1)}$。若保留结果 $k_1$，且这个分支的玻恩权重非零，就按吕德斯规则压缩并归一化。时刻 $\tau_2$ 的测量用所得条件态计算新的分支权重。这样，$\rho \xrightarrow{k_1} \rho_{|k_1} \xrightarrow{k_2} (\rho_{|k_1})_{|k_2} \to \cdots$ 便给出了**条件记录次序**。测量的定义和权重见 [@def-record-measurement] 与 [@thm-born-probability-skeleton]。
 
-要让这样一串离散历史脚印 $\rho \xrightarrow{k_1} \rho_{|k_1} \xrightarrow{k_2} (\rho_{|k_1})_{|k_2} \to \cdots$ 能够一步接一步合法地走下去，数学上必须担保一件事：只要第 $k$ 个分支发生的概率权重不为零，经吕德斯投影压缩并重新归一化后的条件态 $\operatorname{conditionalState}(P, \rho, k) = \operatorname{recordWeight}(P, \rho, k)^{-1} P_k \rho P_k$，本身必须依然是一个合法的半正定迹一量子态！
+孤立球面的幺正旋转可以原路折返。在受控拷贝模型里，能相干控制系统和记录寄存器时，可以用伴随门倒转联合演化。联合倒转与记录重置时的热和熵收支分别见 [§4.1.2](ch04-s01-pure-and-mixed-states.md#sec-ch04-local-loss-global-recovery) 和 [§8.2](ch08-erasure-and-time-arrows.md#sec-landauer-principle-geometry)。
+
+这条更新链能一步接一步走下去，靠的是每个非零权重分支的条件态都仍然半正定、迹为一。
 
 ::: {.theorem #thm-conditional-state-valid title="非零记录分支条件态的合法性" lean="D5/S3/Observer/Conditioning.conditionalState_isState"}
 设 $n$ 与 $\kappa$ 为有限指标类型（其中 $n$ 具可判等性），$P : \kappa \to M_n(\mathbb{C})$ 满足 `IsRecordMeasurement P`，$\rho \in M_n(\mathbb{C})$ 半正定且 $\Tr(\rho) = 1$。若某个结果分支 $k \in \kappa$ 的记录权重满足 $\operatorname{recordWeight}(P, \rho, k) \neq 0$，则条件更新态
