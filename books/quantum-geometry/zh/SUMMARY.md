@@ -354,6 +354,7 @@
     - [J.5.10 大六边形族的长时间：四个不变块里的平稳分布与两端的往返](appendix-j-s05-s10-klein64-great-hexagon-long-time.md)
     - [J.5.11 两个根的锥的公共面：十五个不变块与法向的排斥](appendix-j-s05-s11-klein64-common-face.md)
     - [J.5.12 单叶是一对旋量：纠缠、贝尔读数与闭合帧的端点](appendix-j-s05-s12-klein64-two-spinors.md)
+    - [J.5.13 带跨叶相干时的领先常数：陷阱区域、闭式下界与比较系统](appendix-j-s05-s13-klein64-lead-constant.md)
   - [J.6 独立退极化下的立方体翻面](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 在圆盘与椭圆中采样制备秩](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 立方体对跖转换的精确成功率](appendix-j-s08-heralded-cube-conversions.md)

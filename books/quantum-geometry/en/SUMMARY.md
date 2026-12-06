@@ -354,6 +354,7 @@
     - [J.5.10 The great-hexagon family in the long run: stationary distributions in four invariant blocks and the return to both ends](appendix-j-s05-s10-klein64-great-hexagon-long-time.md)
     - [J.5.11 The common face of two root cones: fifteen invariant blocks and the normal repulsion](appendix-j-s05-s11-klein64-common-face.md)
     - [J.5.12 A sheet is a pair of spinors: entanglement, Bell readings, and the endpoint of the closed-frame branch](appendix-j-s05-s12-klein64-two-spinors.md)
+    - [J.5.13 The lead constant with cross-sheet coherence: a trapping region, a closed-form lower bound and a comparison system](appendix-j-s05-s13-klein64-lead-constant.md)
   - [J.6 Reversing independently depolarized cube vertices](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 Sampling preparation ranks in the disk and the ellipse](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 Exact success rates for heralded cube conversions](appendix-j-s08-heralded-cube-conversions.md)
