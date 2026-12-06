@@ -278,7 +278,9 @@ def local(args):
     root = Path(__file__).resolve().parents[2]
     old, current, changed = working_changes(root, args.base)
     repo = template._origin_repo(root)
-    if not (args.list or args.full or args.slow) and pr_check_owns_tests(root, old.sha, repo):
+    from ci import file_shards
+    if not (args.list or args.full or args.slow) and (
+            pr_check_owns_tests(root, old.sha, repo) or file_shards.owns(root, old.sha, repo)):
         return 0
     selected = plan.impact(current, old, changed, full=args.full, repo=repo)
     print(json.dumps(dict(paths=changed, **selected), ensure_ascii=False, indent=2), flush=True)
@@ -295,6 +297,11 @@ def local(args):
         if browser:
             subprocess.run(["./node_modules/.bin/playwright", "install", "--with-deps", "chromium"],
                            cwd=root, check=True)
+    if sys.platform == "darwin" and os.environ.pop("TBOOK_MACOS_REGISTERED", None) == "1":
+        import runpy
+        runtime = runpy.run_path(str(root / ".chrono-harness/verification/macos-book-runtime.py"))
+        runtime["verify_selected"](python_tests=selected["unit_tests"], browser_tests=bool(browser_tests),
+                                   node_tests=bool(suites))
     check_layer_manifests(root, selected["layer_manifests"])
     run_tests(selected["unit_tests"])
     run_tests(browser_tests, required=True)
