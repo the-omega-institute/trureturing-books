@@ -842,3 +842,29 @@ $$
 =\sum_{2<p\le x}\log p+\sum_{2<p\le x}\chi_{-4}(p)\log p,
 $$
 where \(\chi_{-4}\) is the nontrivial character modulo four. The pinned ordinary Riemann hypothesis controls the first sum through the ordinary prime explicit formula. A square-root estimate for the second sum requires a separate twisted estimate, for example from the explicit formula for \(L(s,\chi_{-4})\) under its Riemann hypothesis. This locates the analytic input needed to count the parity generators quantitatively.
+
+### Recovering bounded norm parity from two Hopf clocks
+
+`MODEL / ARGUED` Let \((p,q)\) be a primitive nonzero integer pair with \(\max(|p|,|q|)\le B\), identified up to common sign. Write \(N=p^2+q^2\). The unknown is its rational norm square class \([N]\). Assume the compensated signed Gaussian zero-tail instrument accepts the normalized projective log overlap as the registered intercept, with unit gain and zero offset. At base carrier \(z\ge10^8\), \(0<d\le10^{-8}\), use the linked registration prior and carrier range \([z,1.008z]\). Assume the same relative coefficient, timing and amplitude budgets as in the joint registration theorem. [Gaussian joint registration](appendix-h-gaussian-clock-joint-registration.md) · [Normalized Hopf log overlap](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-haar-logarithmic-radial-clock)
+
+Conjugate the unit spinor \((q+pi)/\sqrt N\) by the native bilateral gate with both halves \(u=(1+i+j+k)/2\). Its output is \((q+pj)/\sqrt N\). The Hopf vector is \(Xi-Yk\), where \(X=(q^2-p^2)/N\) and \(Y=2pq/N\). Thus one reference with Hopf vector \(i\) realizes the original scalar squared overlap \(\kappa=q^2/N\). For two signed readings, instead use the fixed reference Hopf directions \((3i+4j)/5\) and \((4j-3k)/5\). Each direction \(n\) has the normalized rational-coordinate lift of \(1-ni\), since \((1-ni)i=n(1-ni)\). The registered overlaps are \((1+3X/5)/2\) and \((1+3Y/5)/2\). They lie in \([1/5,4/5]\), so both normalized log clocks lie in \([0,1]\), including when \(q=0\). [Pinned bilateral gate definition](https://github.com/the-omega-institute/trureturing-books/blob/7be698fa4c787419811eff87d031ac4851e9fb87/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3) · [Hopf ray kernel](https://github.com/the-omega-institute/trureturing/blob/5ef7a34f156e56f54923e48f88e534425e390ed3/D5/S3/Quantum/AURICOmega/QuaternionRayKernel.lean#L84-L88)
+
+For \(B\ge3\), put \(N_B=B^2+(B-1)^2\). The minimum Euclidean distance of distinct norm classes in the signed Cayley circle is
+$$
+ D_B=\frac{2}{\sqrt{N_BN_{B-1}}}.
+$$
+The chord between primitive pairs \((p,q),(r,s)\) has length \(2|ps-qr|/\sqrt{(p^2+q^2)(r^2+s^2)}\). The closest rays are adjacent in projective angular order. Swapping the two coordinates and changing signs reduces one adjacent sector to the Farey sequence of order \(B\) on \([0,1]\). These symmetries preserve the norm class. Neighboring fractions have determinant one and distinct denominators, apart from the endpoints at order one. The largest product of their norms is \(N_BN_{B-1}\). Indeed, fractions strictly between zero and one with denominator \(q\) have norm at most \(q^2+(q-1)^2\). Each endpoint has norm at most two. The two fractions \((B-2)/(B-1)\) and \((B-1)/B\) attain the largest product. The norms of determinant-one neighbors multiply to \((pr+qs)^2+1\), so their classes differ. For \(B=1,2\) the corresponding squared distances are \(2\) and \(2/5\).
+
+On each signed coordinate \(v\in[-1,1]\), the clock \(f(v)=-\tfrac12\log((1+3v/5)/2)\) has derivative magnitude between \(3/16\) and \(3/4\). The Euclidean separation of the two-clock catalogue is therefore at least \(3D_B/16\). Recover each intercept to error less than \(0.027/z\) by the existing joint spectral calibration. The nearest two-clock catalogue value then has the correct norm class whenever
+$$
+ 2\sqrt2\,(0.027)/z < 3D_B/16.
+$$
+This gives a carrier of order \(B^2\). If the gain and additive offset are common but unknown, a third run at the known zero log overlap anchors the offset. Using the same gain estimate clipped to \([0.99,1.01]\), each clock error is then less than \((0.054+0.0453)/(0.99z)\). The order is unchanged.
+
+A matching lower order holds for these two fixed clocks in the same timing model. The determinant-one extremizers differ in each registered intercept by at most \(3D_B/4\). At every carrier \(W\le1.008z\), timing errors of half the corresponding difference and opposite signs align the effective arguments exactly if \(3D_B/4\le 2/[500(1.008z+1)]\). This gives a common report in both acquisitions at all nominal settings, even with exact coefficients and amplitudes and adaptive selection. A reference with zero log overlap has the same true value for both classes and leaves the collision intact.
+
+For comparison, the single untilted reference has minimum gap in finite log overlap, for \(B\ge4\),
+$$
+ g_B=\tfrac12\log\frac{1+(B-1)^{-2}}{1+B^{-2}}\sim B^{-3}.
+$$
+Among two finite overlaps strictly below one, the larger is at most \(B^2/(B^2+1)\). Their absolute difference is at least the previously proved \(d_B\), so their logarithmic ratio is minimized by the pair \((1,B)\), \((1,B-1)\). Its classes differ. A pair involving overlap one has log gap at least \(\tfrac12\log(1+B^{-2})\), which exceeds \(g_B\) for \(B\ge4\), since \((B/(B-1))^2<2\). Both minimizing log clocks lie in the registered range. The same timing cancellation gives a carrier lower bound of order \(B^3\), and the intercept estimate recovers the finite class above that order. The paired protocol improves the order by retaining both signed phase coordinates. It uses the physical identification of each measured Hopf log overlap with its Gaussian register. [Exact gate and separation replay](https://github.com/the-omega-institute/trureturing-experiments/pull/942)
