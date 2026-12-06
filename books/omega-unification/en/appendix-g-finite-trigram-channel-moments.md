@@ -947,3 +947,44 @@ $$
 c^2 n^4\le\frac{784 CV}{m_n^2 n^2}.
 $$
 Since $m_n=\Theta(\log n/n)$, this proves the claimed lower order. It uses only actual phase pairs and the stipulated occurrencewise score means. The construction and converse account for supplied-copy counts, while the processing apparatus, phase source preparation and its physical time are separate resources. For independently supplied complete batches the mean has variance $V/L$ for $L$ batches. At fixed RMS tolerance the leading expected copy order is therefore $O(n^4\log^2 n)$ with the stated estimator.
+
+## Exact phase recovery through ordered coordinate projections {#ou-native-ordered-code-projections}
+
+`MODEL / ARGUED` Let $Jv=(v,v)/\sqrt2$ embed the phase-bearing two-dimensional code in the quaternion coordinate order $(w,x,y,z)$. The actual signed critical-line source can be represented in this code by $v_\gamma=(s,\gamma)/\sqrt{s^2+\gamma^2}$, with $s=1/2$. The fixed unitary $2^{-1/2}\begin{pmatrix}-i&1\\i&1\end{pmatrix}$ maps $v_\gamma$ to the Cayley phase state up to the scalar $(\gamma-is)/\sqrt{\gamma^2+s^2}$. The phase family has infinitely many distinct rays. The promised input can therefore be either supplied in this code or obtained by a fixed unitary encoding of the supplied phase state.
+
+A specified contraction $A$ on the physical amplitude space, including a sequence of selected projectors and fixed gates, permits exact heralded restoration of the original code state with maximum total probability
+$$
+p_{\rm rec}=\lambda_{\min}(J^\dagger A^\dagger AJ).
+$$
+For every recovery Kraus operator $K_\nu$ with its output expressed in code coordinates, purity requires $K_\nu AJ$ to send every promised line into itself. A nonscalar two-dimensional matrix has at most two eigenlines, so $K_\nu AJ=c_\nu I$ and the total success is constant $p=\sum_\nu |c_\nu|^2$. Trace-nonincreasingness gives $pI\preceq J^\dagger A^\dagger AJ$. If the latter is positive definite, the filter $\sqrt{p_{\rm rec}}(AJ)^+$, with the Moore–Penrose inverse, attains the bound. If it is singular, no nonzero exact success is possible. For a recorded instrument $(A_r)_r$ the corresponding total optimum is $\sum_r\lambda_{\min}(J^\dagger A_r^\dagger A_rJ)$, attained by its separate recovery filters. In particular a binary projective measurement after a known unitary $G$ has total recovery probability $1-(\lambda_{\max}(M)-\lambda_{\min}(M))$, where $M=J^\dagger G^\dagger PGJ$ is the first compressed effect.
+
+Use the [64 bilateral native rotors](../../quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) $G(q)=Lq\bar R$, with left signs $\alpha$ and right signs $\beta$, each in $\{\pm1\}^3$. Here let $P=\operatorname{diag}(I_2,0_2)$ and $Q=JJ^\dagger=\tfrac12\begin{pmatrix}I&I\\I&I\end{pmatrix}$. Each is an orthogonal projector. Their two-outcome measurements retain either the range or the complementary range. Over the 64 known addresses the compressed effects have the exact distribution
+$$
+\begin{array}{c|c|c}
+\text{first projector}&\text{compressed effect}&\text{number of addresses}\\ \hline
+P&I/2&32\\
+P& (I\pm X)/2,\ (I\pm Z)/2&8\ \text{each}\\
+Q& (I\pm X)/2,\ (I\pm Z)/2&16\ \text{each}
+\end{array}
+$$
+with $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $Z=\operatorname{diag}(1,-1)$. The scalar $P$ class is exactly $\beta_1\beta_2\beta_3=+1$. An integer replay is as follows. For the two code columns take $j_0=(1,0,1,0)$ and $j_1=(0,1,0,1)$. For each of the eight left and eight right triples form the columns of the integer matrix $C$ by multiplying the quaternions
+$$
+C_j=\tfrac14(1,\alpha_1,\alpha_2,\alpha_3)\,j_j\,(1,-\beta_1,-\beta_2,-\beta_3).
+$$
+They give $GJ=C/\sqrt2$. Write the first two rows as $U$ and the last two as $V$. The two compressed effects are $U^\top U/2$ and $(U+V)^\top(U+V)/4$. Substitution of the sign triples gives the displayed table. On the scalar $P$ class, $U,V$ are signed permutation matrices and $U^\top V$ is one of $X,-X,Z,-Z$, each at eight addresses.
+
+With both outcome records retained, the first $P$ measurement preserves the phase deterministically on the 32 scalar addresses and has zero exact recovery probability on the remaining ones. A further $Q$ measurement still permits deterministic restoration on the scalar class. Its four recorded branches are scaled isometries of probability $1/4$, because $P$ and its complement each meet the two $Q$ ranges by the same squared overlap $1/2$. If $Q$ is measured first, every recorded branch has rank at most one by the table, so a later $P$ readout cannot restore the pure phase at any of the 64 addresses.
+
+Even in the scalar class, if one measures $P$ first and erases its outcome before the second measurement, exact restoration from the two measured projections has probability zero. With the second $Q$ outcome retained, the two erased histories share the same output plane. In its natural coordinates their two Kraus matrices are $U/2$ and $V/2$ up to a sign. The matrices are invertible and $U^\top V$ is a nonscalar Pauli matrix. Purity of an exact recovered state on the infinitely many distinct input lines forces any successful recovery Kraus $K$ to satisfy $KU=cI$ and $KV=dI$. If one scalar is nonzero then $K$ is invertible and $V$ is proportional to $U$, contradicting the table. If both vanish then so does $K$ on this output plane. This conclusion applies to both second outcomes. The erased channel on each good address can equivalently be decoded to the dephasing map $\rho\mapsto(\rho+W\rho W^\dagger)/2$, $W=U^\top V$. It retains the observable along its Pauli axis while losing the perpendicular Bloch components.
+
+The known circle $q_a(\theta)=\cos(\theta/2)+a\sin(\theta/2)$ has heap continuation $[q_a(\theta),1,q_a(\theta)]=q_a(2\theta)$. Under the pure-copy interpretation, retaining both first- and second-harmonic states needs at least three copies, has exact first-threshold success $1/2$, and has optimal mean cost five. These follow from the [joint harmonic theorem](appendix-g-finite-trigram-channel-moments.md#ou-hopf-circle-joint-harmonics). The phase recovery calculation identifies the projected preparation conditions under which that theorem can be applied after a native gate and the costs of its rejected source preparations.
+
+### Optimal recovery along a minimal arc of code planes {#ou-native-code-plane-arc-optimality}
+
+Let $E_0,F$ be equally dimensional subspaces, with largest principal angle $\Theta\in[0,\pi/2]$. Require exact recovery on all of a two-dimensional code's promised rays as above, or on all rays in the higher-dimensional version. Among sequences of $m\ge1$ selected orthogonal projections with last range $F$, with no intervening unitary transport, the greatest uniform probability of exact recovery of the original pure code is
+$$
+p_m=\cos^{2m}(\Theta/m).
+$$
+For the upper bound choose a unit principal vector in $E_0$ at angle $\Theta$ from $F$. Normalize its successive projection images, or assign success zero if an image vanishes. If the angles between successive normalized vectors are $\alpha_j=\arccos\|P_jx_{j-1}\|$, their sum is at least $\Theta$ by the projective angular triangle inequality. The squared norm of the projected vector is $\prod_j\cos^2\alpha_j$, at most $\cos^{2m}(\Theta/m)$ by concavity of $\log\cos$ and its monotonicity. This bounds the worst squared norm and thus the uniform exact recovery probability. To attain it, choose principal vectors of the two subspaces with angles $\theta_i$, and interpolate on their mutually orthogonal principal planes at fractions $j/m$ along the short arcs. Each successive projection multiplies the $i$th transported coordinate by $\cos(\theta_i/m)$. The final Gram eigenvalues are $\cos^{2m}(\theta_i/m)$ and their minimum attains the bound. Zero angles use a fixed common vector, and the case $m=1,\Theta=\pi/2$ has zero success.
+
+Here all 64 $GE_0$ with $E_0=\operatorname{ran}J$ have largest angle $\pi/2$ from $E_0$, by the rank-one $Q$ table. With last range $E_0$, two selected projections therefore have optimum $1/4$. The specified $P,Q$ achieves this for the 32 scalar addresses. The other 32 require a different intermediate plane for equality, which the principal-plane construction supplies if the projector can be freely chosen. This is a sharp projection-transport extension of the orthogonal-endpoint circular midpoint calculation. More generally each switch between a $P$-type outcome and a $Q$-type outcome multiplies the prefix Gram by $1/2$; adjacent identical outcomes leave it unchanged and opposite outcomes of the same type annihilate it. The first measurement thus determines the rank of any nonzero such path.
