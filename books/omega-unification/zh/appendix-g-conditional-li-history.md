@@ -651,3 +651,58 @@ $$
 =\frac{n^2}{2}\sum_m\frac{\Lambda(m)}{\sqrt m}K(\log m-s).
 $$
 若仅需修正后的原子泛函，将单时钟 Green 分数乘 $c_n$ 即直接供应此读出。
+
+## 极限量子支撑处的正标量成本 {#ou-positive-score-support-leakage}
+
+`MODEL / ARGUED` 设有限维源对每个保留出现项供应 $\rho_o$ 的独立副本。设一列实际输入满足迹范数收敛 $\rho_{o_j}\to\rho_*$。记 $S$ 为 $\rho_*$ 的支撑上的正交投影、$\varepsilon_o=\operatorname{Tr}[(I-S)\rho_o]$。参数无关的自适应程序返回非负分数 $Y$，精确条件均值为 $f_o$，在每个实际输入上几乎必然停止。若 $f_{o_j}\to0$，则
+$$
+\Pr_o(Y>0)\le \varepsilon_o\mathbb E_oT,\qquad
+C\mathbb E_pY^2\ge\left(\sum_{o:\varepsilon_o>0} p_o\frac{f_o}{\sqrt{\varepsilon_o}}\right)^2 ,
+$$
+其中 $C=\mathbb E_pT$，零泄漏项具有 $f_o=0$。零泄漏时，即使期望计数无穷，正分数概率亦为零。固定上限 $N$ 的尖锐概率界为 $1-(1-\varepsilon_o)^N$。
+
+证明时，有限事件 $T\le N,Y\ge1/m$ 对应 $N$ 输入单位上的正效应，未用副本补齐。在收敛的实际输入列上其概率至多为 $mf_{o_j}$，故在极限为零。由正性，效应湮灭 $S^{\otimes N}$，所以对支撑在 $S$ 内的任一参考源，其概率为零。固定上限界来自对 $m$ 的并也湮灭此支撑。对于零与一之间的正泄漏，将实际态纯化为 $|a\rangle$，取参考纯化 $|b\rangle=(S\otimes I)|a\rangle/\sqrt{1-\varepsilon_o}$。其边缘态支撑在 $S$ 上，与 $a$ 的重叠平方为 $1-\varepsilon_o$。此参考是针对每个实际出现项的分析选择。
+
+纯化固定初始记忆，在分析中保留丢弃的环境。在实际与参考次归一化向量为 $s_h,r_h$ 的经典历史处，取势 $v_h=|\langle r_h,s_h\rangle|^2/\|r_h\|^2$，若参考质量为零则取零。它介于零与实际质量之间。共同仪器经等距扩张使子历史内积和等于父历史内积，参考质量和等于父历史参考质量。Cauchy–Schwarz 证明子历史势和至少为父历史势。对连续经典结果，使用相对于共同支配测度的密度以及积分 Cauchy–Schwarz 不等式。共同信道在分析中保留纯化，并具有同一观测结果。在继续历史处，新输入使势乘 $1-\varepsilon_o$，损失至多为 $\varepsilon_o$ 乘其实际质量。
+
+从势一开始并保留已停止历史，视界 $N$ 的总势至少为 $1-\varepsilon_o\mathbb E_o\min(T,N)$。由于事件 $T\le N,Y\ge1/m$ 对应的历史参考质量为零，总势至多为 $1-\Pr_o(T\le N,Y\ge1/m)$。取两个单调极限得到第一个不等式。若 $\varepsilon_o=0$，事件效应直接给出零概率。若 $\varepsilon_o=1$，正结果至少需一次查询，因为零查询概率与态无关且为零。对正输出事件应用 Cauchy–Schwarz 得 $f_o^2\le\varepsilon_o\mathbb E_oT\mathbb E_oY^2$，再对原律求和应用 Cauchy–Schwarz 得乘积界。在每个输入上测量 $\{S,I-S\}$、首次泄漏时返回一，可在任意固定上限达到概率界。无需假定参考输入上停止。
+
+### 非负幂混合分数的精确逆平方矩
+
+对于原有符号零点律，稀有事件概率 $x_o=1/(4\gamma_o^2+1)$ 是纯 Cayley 载体相对于其极限纯射线的泄漏。它也是解码擦除 $Z$ 输入相对于其极限坐标射线的泄漏。对于 $(0,1]$ 上有限正测度 $\mu$ 及零基线目标
+$$
+f_\mu(x)=\int_{(0,1]} x^t d\mu(t),
+$$
+在任一源上，允许任意自适应量子处理，同时具有有限原律平均输入计数和二阶矩的非负精确数值分数存在，当且仅当 $\int t^{-2}d\mu(t)<\infty$。
+
+必要性由前述界要求 $\mathbb E_p[f_\mu(x)/\sqrt x]<\infty$。在 $0<t\le1$ 上一致有 $\mathbb E_p x^{t-1/2}\asymp t^{-2}$。事实上二进带 $H\le|\gamma|<2H$ 的计数为 $H\log H$ 同阶，原权重为 $H^{-2}$ 同阶，$x$ 为 $H^{-2}$ 同阶。对充分大 $k$ 的 $H=2^k$，带贡献求和一致可比于 $\sum_k k2^{-2kt}\asymp t^{-2}$。有限初始项一致有界。Tonelli 给出逆平方矩条件。
+
+充分性使用每个副本概率为 $x$ 的泄漏位。令 $M=\mu((0,1])$、$b_k=\int(1-t)_k/k!\,d\mu(t)$，其中 $(v)_k$ 为上升阶乘。若 $M=0$ 返回零。否则抽取独立整数上限 $N$，尾概率 $s_k=\Pr(N>k)=b_k/(M\sqrt{k+1})$，$k\ge0$，它们非增，从一开始并趋于零。测试至首次泄漏或上限。在第 $k+1$ 次泄漏时返回 $M\sqrt{k+1}$，否则为零。二项展开给出 $x\sum_{k\ge0}(1-t)_k(1-x)^k/k!=x^t$，Tonelli 证明精确条件均值。对每个固定 $k$，$U_k=\mathbb E_p(1-x)^k=O(\log(k+2)/\sqrt{k+1})$，且 $D_k=\mathbb E_p[x(1-x)^k]=O(\log(k+2)/(k+1)^{3/2})$，由 [生存抽选](#ou-cayley-scalar-logarithmic-threshold) 的尾部估计及 $x e^{-kx}\le O((k+1)^{-1}e^{-kx/2})$ 得到。因此 $C=\sum_k s_kU_k$ 与 $\mathbb E_pY^2=\sum_k b_k^2D_k/s_k$ （略去零尾项）均由 $\sum_k b_k\log(k+2)/(k+1)$ 的常数倍控制。对于 $0<t\le1/2$，由 $0\le y\le1/2$ 上的对数界 $-y-y^2\le\log(1-y)\le-y$，乘积 $\prod_{j=1}^k(1-t/j)$ 一致可比于 $(k+1)^{-t}$。因此此乘积的加权和由积分 $\log x/x^{1+t}$ 知为 $t^{-2}$ 同阶。对于 $1/2\le t\le1$，由单调性一致有限。Tonelli 证明在逆平方矩条件下收敛。上限几乎必然有限，完整原出现项律保留。对数族 $a\int_0^1 t^{a-1}x^t dt$ 的非负分数阈值为 $a>2$。有符号分数的已证阈值为 $a>1$。
+
+## 共同记录本征对中的非负标量信息 {#ou-native-common-erasure-positive}
+
+`MODEL / ARGUED` 使用 [有序本征仪器](appendix-g-native-relative-rotation.md#ou-native-erased-scalar-trichotomy) 的固定已知良好 $X$ 型门址。令 $P_\gamma=|v_\gamma\rangle\langle v_\gamma|$。设生产者供应独立成对的输入，每对的两个原纯输入处于同一出现项，并共享一个公平的隐藏首次历史位。经已知解码器与擦除后，对态为
+$$
+\Omega_\gamma=\tfrac12(P_\gamma\otimes P_\gamma+XP_\gamma X\otimes XP_\gamma X).
+$$
+每对为一个计数源单位。在归一化 Bell 基底 $\Phi_\pm=(|00\rangle\pm|11\rangle)/\sqrt2$、$\Psi_\pm=(|01\rangle\pm|10\rangle)/\sqrt2$ 中，它等于
+$$
+\Omega_\gamma=\tfrac12(|\Phi_+\rangle+u|\Psi_+\rangle)(\langle\Phi_+|+u\langle\Psi_+|)+\tfrac12(1-u^2)|\Phi_-\rangle\langle\Phi_-|.
+$$
+故极限支撑为同坐标子空间 $\operatorname{span}\{|00\rangle,|11\rangle\}$，泄漏为 $r=u^2/2=2x(1-x)$，恰是测量两个坐标位的异同不匹配概率。[支撑泄漏定理](appendix-g-conditional-li-history.md#ou-positive-score-support-leakage) 即使允许对独立对的任意自适应量子使用，也给出 $\Pr(Y>0)\le r\mathbb E T$。
+
+因此任何非负精确均值 $f_\mu(x)=\int_{(0,1]}x^t d\mu(t)$ 均满足 $C\mathbb E_pY^2\ge(\mathbb E_p[f_\mu(x)/\sqrt r])^2$。因实际支撑上 $r\asymp x$，逆平方矩条件 $\int t^{-2}d\mu(t)<\infty$ 必要。对于原目标 $x^t$，它也充分，构造如下。
+
+当 $M=\mu((0,1])>0$ 时按律 $\mu/M$ 抽取 $t$。前述支撑定理对 $r^t$ 的停止稀有位程序使用上限尾概率 $(1-t)_k/[k!\sqrt{k+1}]$，返回均值 $r^t$ 的非负分数 $Z_t$。由 $r\asymp x$ 时同一二进计数估计，原律计数与二阶矩均在 $0<t\le1$ 上一致为 $O(t^{-2})$。对乘法修正，本征标量证明中的 theta 积分界也排除 $|\gamma|\le2$：该矩形上 $|z(z-1)|\le5$，故 $|\xi(z)-1/2|<5/45$。于是 $|u|<8/17$、$r<32/289$。令 $C_0(z)=2/(1+\sqrt{1-4z})$，即 Catalan 数生成函数。则 $x=(r/2)C_0(r/2)$。对于 $C_0(z)^t=\sum_{n\ge0}d_n(t)z^n$，恒等式 $z(\log C_0)'=((1-4z)^{-1/2}-1)/2$ 表明 $\log C_0$ 系数非负且常数项为零。指数展开给出 $0\le d_n(t)\le d_n(1)\le4^n$，对 $0<t\le1$ 一致成立。
+
+独立以概率 $2^{-n-1}$ 取 $L=n\ge0$，用新不匹配位直到首次失败或 $n$ 次成功。令 $J_n$ 指示全部成功，含空积。分数 $D_t=2^{1-t}d_L(t)J_L$ 非负，均值为 $2^{-t}C_0(r/2)^t$，平均额外对计数至多一，由几何求和得二阶矩至多 $2/(1-8\cdot32/289)=578/33$。条件于 $t,o$ 使用独立流，乘积 $MZ_tD_t$ 具有所求精确条件均值，且逆平方矩有限时原律两矩有限。零测度无需输入。
+
+有符号输出时，共同对具有精确逆一次矩判据。固定 $t$，对不匹配位应用有符号生存彩票，正权 $c_n(t)=(-1)^{n+1}\binom tn$ 之和为一。抽到 $n$ 后以概率 $1/\sqrt n$ 启用，启用时返回 $W_t=1-\sqrt n I_n$，其中 $I_n$ 指示连续 $n$ 次不发生不匹配（首次不匹配即停止）。否则返回一。于是 $\mathbb E_o W_t=r^t$。写 $U_n^{(r)}=\mathbb E_p(1-r)^n$、$K_n^{(r)}=\sum_{j<n}U_j^{(r)}$。由 $r\asymp x$ 的同一生存界得 $\sqrt n U_n^{(r)},K_n^{(r)}/\sqrt n=O(\log(n+2))$。故原律下的对计数 $\sum_n c_n(t) K_n^{(r)}/\sqrt n$ 与二阶矩（至多 $2+2\sum_n c_n(t)\sqrt n U_n^{(r)}$）均由 $\sum_n c_n(t)H_n=1/t$ 在 $t$ 上一致为 $O(1/t)$。按 $\mu/M$ 抽取 $t$ 后，独立乘积 $MW_tD_t$ 的条件均值为 $f_\mu(x)$，由条件于 $o,t$ 的 $D_t^2$ 一致矩界可知 $\int t^{-1}d\mu(t)<\infty$ 时计数及二阶矩均有限。必要性来自纯 Cayley 的逆一次矩判据，因为每个独立共同对可由两个纯输入施加一个共同公平翻转来模拟。
+
+实际本征仪器在生产者可暂时访问两个首次结果记录时可产生共享源。运行两个有序仪器，仅当两个首次结果相同时接受该对，擦除其共同值并保留已知末态平面解码器。每个首次位独立于出现项且公平，故接受概率为 $1/2$。每次尝试均计两槽时，每个接受对耗费四个原纯输入及八个投影槽。此相等检验与暂时记录访问属于供应的生产者契约。
+
+对此非负零尾极限分数构造，完美共享至关重要。在插值 $\Omega_{\kappa,\gamma}=\kappa\Omega_\gamma+(1-\kappa)\mathcal D_X(P_\gamma)^{\otimes2}$ 中，$0\le\kappa<1$ 时极限态正定，其零泄漏排除任一某处为正的非负零尾极限目标。$\kappa=1$ 时精确正混合阈值为上述逆平方矩条件。完美共享源的纯恢复仍不可能。对任意固定有限对数，纯成功映射与 $v_\gamma$ 的共线条件利用各保留分支的纯积振幅，是 $\gamma$ 的有理多项式恒等式。消去分母并利用无限不同实际高度，使恒等式对所有实 $\gamma$ 成立。然而在 $\gamma$ 与 $1/(4\gamma)$ 处对态相同，因为 $Xv_\gamma$ 是后者的射线。一般 $\gamma$ 下目标纯输出不同，故成功输出只能在一般点消失，从而恒等消失。补齐每个有限停止并取可数并，即得到实际出现项上的所述障碍。
+
+### 独占经典标记控制正输出边界
+
+在良好本征 $X$ 门址中，设首次公平历史位 $B$ 由经典有限标记 $t$ 隐藏，$k_{tb}=\Pr(t\mid B=b)$ 与出现项无关。令 $m_t=(k_{t0}+k_{t1})/2$，当 $m_t>0$ 时令 $\lambda_t=(k_{t0}-k_{t1})/(k_{t0}+k_{t1})$。带标记的解码态为这些加权双历史混合的直和。其极限支撑在每个歧义标记（$|\lambda_t|<1$）上为全部量子位，在每个独占标记（$|\lambda_t|=1$）上为纯坐标射线。故泄漏为 $h x$，其中 $h=\sum_{|\lambda_t|=1}m_t$。支撑定理给出 $\Pr(Y>0)\le h x\mathbb E T$。若 $h=0$，非负零尾极限分数均消失。若 $h>0$，等待独占标记，反转其已知翻转并测量稀有事件位 $x$，每个有效位的平均原始计数为 $1/h$。由此正混合的逆平方矩判据为精确条件，下界为 $C\mathbb E_pY^2\ge h^{-1}(\mathbb E_p[f_\mu(x)/\sqrt x])^2$。在本征 $Z$ 门址上，两个隐藏历史趋于同一参考射线，故任一标记信道的泄漏均为 $x$，坐标位直接供应正混合构造。
