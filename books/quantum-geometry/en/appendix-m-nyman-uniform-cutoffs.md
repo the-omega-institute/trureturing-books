@@ -878,17 +878,26 @@ f(x)&\ge\frac{1874}{5313}>\frac13.
 \end{aligned}
 $$
 
-Here $[p]_{i,24}$ denotes the degree-$24$ Bernstein coefficient of $p$; all coefficients are positive, with the minimum at $i=19$. The basis is nonnegative and sums to one, proving the lower bound. Thus $C=2$ is invalid, whereas $c=1,C=3$ is valid. With $z=1-f\in[0,2/3]$, the new first-order endpoints satisfy
+Here $[p]_{i,24}$ denotes the degree-$24$ Bernstein coefficient of $p$; all coefficients are positive, with the minimum at $i=19$. The basis is nonnegative and sums to one, proving the lower bound. Thus $C=2$ is invalid, whereas $c=1,C=3$ is valid. With $z=1-f\in[0,2/3]$, define both orders $\ell\in\{1,3\}$ by
 
 $$
 \begin{aligned}
-h^-&=1+z,&h^+&=1+z+3z^2,\\
-fh^-&=1-z^2,&fh^+-1&=(3f-1)z^2\ge0,\\
-0<h^-&\le1/f\le h^+.
+h_\ell^-&=\sum_{j=0}^\ell z^j,&h_\ell^+&=h_\ell^-+3z^{\ell+1},\\
+fh_\ell^-&=1-z^{\ell+1},&fh_\ell^+-1&=(3f-1)z^{\ell+1}\ge0,\\
+0<h_\ell^-&\le1/f\le h_\ell^+.
 \end{aligned}
 $$
 
-Retain every factor of the cubic S34 enclosure: order $126$ for $\Phi_{31}$, order $1$ for $\Phi_{32}$, order $3$ for $\Phi_{33},\Phi_{34}$, the signed $\Phi_{30}$ variable with its even eighth-power remainder, and both quadrature factors. Multiply only by the new $h^\pm$. Redefine all objects below in the thirty-five-function space, using its own midpoint:
+The cubic endpoints tighten the first-order endpoints because
+
+$$
+\begin{aligned}
+h_3^--h_1^-&=z^2(1+z)\ge0,\\
+h_3^+-h_1^+&=z^2(3z-2)(1+z)\le0.
+\end{aligned}
+$$
+
+Retain every factor of the cubic S34 enclosure: order $126$ for $\Phi_{31}$, order $1$ for $\Phi_{32}$, order $3$ for $\Phi_{33},\Phi_{34}$, the signed $\Phi_{30}$ variable with its even eighth-power remainder, and both quadrature factors. Multiply the reciprocal products $H^\pm$ only by the new $h_\ell^\pm$. Reconstruct all objects below separately for each order, suppressing order superscripts and using each enclosure's own midpoint:
 
 $$
 \begin{aligned}
@@ -901,7 +910,14 @@ m&=(U+L)/2,&D&=(U-L)/2,\\
 \end{aligned}
 $$
 
-Every quotient is polynomial, with $\deg S=383$, $\deg Q_k=382$ and $S(1)=144403552893600$. The degrees of $H^-,H^+$ are $10801,11184$, and the largest component integrand degree is $46282$. Positive products give $L\le K(t^4)/S(t^4)\le U$; continuity, $D(0)=1/16$ and interior Bernstein positivity prove positivity of every mass. Reconstruction retains the $4t^3$ Jacobian, all $68$ component moments and all $383$ masses.
+Every quotient is polynomial, with $\deg S=383$, $\deg Q_k=382$ and $S(1)=144403552893600$. The degrees are listed below; the cubic midpoint and half-width both have degree $44943$.
+
+| $\ell$ | $\deg H^-$ | $\deg H^+$ | Largest component integrand degree |
+| --- | --- | --- | --- |
+| $1$ | $10801$ | $11184$ | $46282$ |
+| $3$ | $10849$ | $11232$ | $46474$ |
+
+Positive products give $L\le K(t^4)/S(t^4)\le U$; continuity, $D(0)=1/16$ and interior Bernstein positivity prove positivity of every mass. Each reconstruction retains the $4t^3$ Jacobian, all $68$ component moments and all $383$ masses. Positivity of the unchanged factors transfers endpoint nesting to $L_3\ge L_1$, $U_3\le U_1$ and $D_3\le D_1$, but the midpoint also changes; complete cutoff-error monotonicity does not follow.
 
 As before, let $\mathcal B_{35}=\{Z\eta:|\eta_i|\le\omega_i\}$ and let $\mathcal C_{35}$ consist of the integrals $\int_0^1 4t^3\epsilon(t)Q(t^4)\,dt$ with real measurable $|\epsilon|\le D$. Nonnegative weights and $\epsilon=\pm D$ give $q-\widehat q\in\mathcal C_{35}\subseteq\mathcal B_{35}$ and $\pm b\in\mathcal C_{35}$. The actual target remains $q=V^*\rho_1=\int_0^1QK/S$, where $V=(\rho_k-\rho_1/k)_{k=2}^{35}$ lies in real $L^2(0,\infty)$; the constraint remains $\sum_kc_k/k=1$.
 
@@ -916,13 +932,20 @@ A_-&\preceq A\preceq A_+,&
 \end{aligned}
 $$
 
-Retain the Abel boundary term until the limit; $34$ positive LDL pivots at each endpoint justify inverse order. Among all $146689$ ordered intervals for $H=Z^\top\Lambda Z$, $146471$ are strictly positive, $204$ strictly negative and $14$ unresolved. Use outward lower bounds from the preceding centered bilinear formula, symmetrizing them by $\max(\ell_{ij},\ell_{ji})$. This remains a lower bound, decreases liabilities and increases hub-edge lower bounds. With zero-based hub $h=355$, all $382$ nonhub rows satisfy
+Retain the Abel boundary term until the limit; $34$ positive LDL pivots at each endpoint justify inverse order. Among all $146689$ ordered intervals for $H=Z^\top\Lambda Z$, $146471$ are strictly positive, $204$ strictly negative and $14$ unresolved. Use outward lower bounds from the preceding centered bilinear formula, symmetrizing them by $\max(\ell_{ij},\ell_{ji})$. This remains a lower bound, decreases liabilities and increases hub-edge lower bounds. For each enclosure, use the zero-based hub $h$ and liability ratio $r$ listed below; all $382$ nonhub rows satisfy
 
 $$
 \ell_{ih}>0,\qquad
 \sum_j\max(0,-\ell_{ij})\omega_j
-<\frac{83}{1000}\ell_{ih}\omega_h\qquad(i\ne h).
+<r\ell_{ih}\omega_h\qquad(i\ne h).
 $$
+
+| $\ell$ | $h$ | $r$ |
+| --- | --- | --- |
+| $1$ | $355$ | $83/1000$ |
+| $3$ | $348$ | $91/1000$ |
+
+The largest outward upper bound for the cubic liability ratio is below $0.090459325$.
 
 All $218$ negative or unresolved ordered entries are charged. The preceding star-cut inequality $\delta_{ij}\le\delta_{ih}+\delta_{jh}$ and separate convexity give $\max_{e\in\mathcal B_{35}}e^\top\Lambda e=b^\top\Lambda b$; the same endpoints belong to the scalar class. With $\mathcal F_y$ denoting the complete error in this dimension at this midpoint,
 
@@ -931,26 +954,31 @@ $$
 \frac{\mathcal F_y(b)+\mathcal F_y(-b)}2
 &=\lVert V(y-\Lambda\widehat q)\rVert^2+b^\top\Lambda b,\\
 \min_{y\in\mathbb R^{34}}\max_{e\in\mathcal B_{35}}\mathcal F_y(e)
-&=\min_{y\in\mathbb R^{34}}\sup_{e\in\mathcal C_{35}}\mathcal F_y(e)=b^\top\Lambda b,\\
-1.17133850&<b^\top\Lambda b<1.17143737.
+&=\min_{y\in\mathbb R^{34}}\sup_{e\in\mathcal C_{35}}\mathcal F_y(e)=b^\top\Lambda b.
 \end{aligned}
 $$
 
-The interval follows from $b^\top\Lambda_+b$ and $b^\top\Lambda_-b$. The unique optimal center is $\Lambda\widehat q$. The coherent-pair identity alone excludes a uniform squared-error bound below one at every center, hence at every invertible cutoff $M\ge35$, without assuming cutoff-error monotonicity.
+The minimax intervals below follow from each enclosure's $b^\top\Lambda_+b$ and $b^\top\Lambda_-b$. Each unique optimal center is its own $\Lambda\widehat q$. Both lower bounds exceed one, so the coherent-pair identity alone excludes a uniform squared-error bound below one at every center, hence at every invertible cutoff $M\ge35$, without assuming cutoff-error monotonicity.
 
-At the first cutoff, recertify positivity of all $383$ components of $g=Z^\top(J_{35}-\Lambda)\widehat q$. Keeping the complete linear term gives $\mathcal F_{35}(Z\eta)\le\mathcal F_{35}(0)+2g^\top\omega+b^\top\Lambda b=\mathcal F_{35}(-b)$. With $y=J_{35}\widehat q$ and $u=\widehat q-b$, sandwich the endpoint by $y^\top A_\pm y-2y^\top u+u^\top\Lambda_\mp u$ to obtain
+At the first cutoff, recertify positivity of all $383$ components of $g=Z^\top(J_{35}-\Lambda)\widehat q$ separately for each enclosure. Keeping the complete linear term gives $\mathcal F_{35}(Z\eta)\le\mathcal F_{35}(0)+2g^\top\omega+b^\top\Lambda b=\mathcal F_{35}(-b)$. With $y=J_{35}\widehat q$ and $u=\widehat q-b$, sandwich the endpoint by $y^\top A_\pm y-2y^\top u+u^\top\Lambda_\mp u$. The complete maximum and absolute width cost are
 
 $$
 \begin{aligned}
-1.24855626&<\max_{e\in\mathcal B_{35}}\mathcal F_{35}(e)
-=\sup_{e\in\mathcal C_{35}}\mathcal F_{35}(e)<1.24877323,\\
-1.12704408&<\mathcal F_{35}(b)<1.12763974,\qquad
-0.01646166<\mathcal F_{35}(0)<0.01676911,\\
-1.19761929&<b^\top J_{35}b<1.19761930,\\
-1.19763509&<\sum_{i,j}|(Z^\top J_{35}Z)_{ij}|\omega_i\omega_j<1.19763510.
+\max_{e\in\mathcal B_{35}}\mathcal F_{35}(e)
+&=\sup_{e\in\mathcal C_{35}}\mathcal F_{35}(e)=\mathcal F_{35}(-b),\\
+C_{35}^{\mathrm{abs}}&=\sum_{i,j}|(Z^\top J_{35}Z)_{ij}|\omega_i\omega_j.
 \end{aligned}
 $$
 
-The cutoff kernel has $1500$ negative entries and no zeros, so the last two quantities differ; both also differ from complete displaced-center error and minimax energy. Exact rational reconstruction retains every moment, mass and all $146689$ ordered weighted costs. A second algorithm first reconstructs $68$ components by validated integration of unexpanded factors, then rebuilds the native Gram, phases, signs and star liabilities. All masses are reconstructed from producer power moments by integer finite differences, and all ordered costs are separately replayed. Independent logical and rational-arithmetic review checks the endpoint polynomial, analytic argument and certificate. The numerical paths share flint/Arb; they are not independent numerical kernels and do not independently integrate all masses.
+| Strict open interval for | $\ell=1$ | $\ell=3$ |
+| --- | --- | --- |
+| $b^\top\Lambda b$ | $(1.17133850,1.17143737)$ | $(1.02208252,1.02216927)$ |
+| $\mathcal F_{35}(-b)$ | $(1.24855626,1.24877323)$ | $(1.09049381,1.09068123)$ |
+| $\mathcal F_{35}(b)$ | $(1.12704408,1.12763974)$ | $(0.98314206,0.98365978)$ |
+| $\mathcal F_{35}(0)$ | $(0.01646166,0.01676911)$ | $(0.01473541,0.01500124)$ |
+| $b^\top J_{35}b$ | $(1.19761929,1.19761930)$ | $(1.04468162,1.04468163)$ |
+| $C_{35}^{\mathrm{abs}}$ | $(1.19763509,1.19763510)$ | $(1.04469079,1.04469080)$ |
 
-This obstruction concerns only the fixed first-order $c=1,C=3$ enclosure. Synthetic endpoints do not determine the size of the actual error; the actual residual remains $\lVert\rho_1-Vy_M\rVert^2=\lVert\rho_1-V\Lambda q\rVert^2+\mathcal F_M(q-\widehat q)$. The result does not decide whether a tighter reciprocal order succeeds, prove growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH. Earlier dimensions, midpoints and cutoff certificates retain their own scopes.
+The cubic positive endpoint below one cannot certify the whole error class. The cutoff kernel has $1500$ negative entries and no zeros, so the last two quantities differ; both also differ from complete displaced-center error and minimax energy. Each exact rational reconstruction retains every moment, mass and all $146689$ ordered weighted costs. A second algorithm first reconstructs $68$ components by validated integration of unexpanded factors, then rebuilds the native Gram, phases, signs and star liabilities. All masses are reconstructed from producer power moments by integer finite differences, and all ordered costs are separately replayed. Independent logical and rational-arithmetic review checks the endpoint polynomial, analytic argument and certificate. The numerical paths share flint/Arb; they are not independent numerical kernels and do not independently integrate all masses.
+
+These obstructions concern the fixed first-order and cubic $c=1,C=3$ enclosures separately. Synthetic endpoints do not determine the size of the actual error; the actual residual remains $\lVert\rho_1-Vy_M\rVert^2=\lVert\rho_1-V\Lambda q\rVert^2+\mathcal F_M(q-\widehat q)$. The result does not decide whether a higher reciprocal order succeeds, prove growing-dimensional density, an independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH. Earlier dimensions, midpoints and cutoff certificates retain their own scopes.

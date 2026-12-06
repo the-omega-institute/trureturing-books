@@ -874,3 +874,107 @@ For $z\le X$, use $S_\mu(z)\ge S_\mu(X)\gtrsim\log X/\sqrt X$ and $1+z\le 2X$. F
 In the alternative-to-null direction the conditional KL divergence is bounded by chi-squared divergence. The action kernel conditioned on the same history is common to both hypotheses, so by the chain rule the total KL is at most the number of trials times this uniform per-action bound. Pinsker's inequality and the needed total variation of $1/2$ give the matching lower order. At $\gamma=0$, choosing $m_E=0$ gives exact equality directly.
 
 **Three-dimensional readout.** Take three fixed orthogonal Pauli axes at the same $k$ Chebyshev widths and at a reference width with $\sqrt{v(z_0)}$ a sufficiently small multiple of $A_X$. The same subtraction now reveals a residual vector parallel to the full unit $m$ and of norm at least a constant times $A_X$ at some $j$. At least one of the three coordinates is separated by that norm divided by $\sqrt3$. The signed-outcome variance bound and a union bound give $O(1/(P_*A_X^2))$ trials, without a pilot. The uniform $O(A_X)$ Chebyshev displacement and the [adaptive coherent root-fidelity bound](#ou-native-signed-coherent-trials) imply the lower order even with quantum memory and a collective final measurement.
+
+### Trial counts with a fixed menu of planar directions {#ou-native-signed-observer-planar-menu}
+
+Fix the preceding coalescing-spectrum experiment. Before observing the unknown frame, declare a deterministic menu of at most $M$ projective Pauli directions in $E$. Each trial uses a positive width and one direction from the menu, both selectable from the preceding classical record. For every integer $M\ge2$, the best menu gives minimax trial count
+$$
+ \Theta\!\left(\frac{1}{P_*A_X^2}\left(1+\frac{\nu_X+M^{-2}}{\gamma_0^2}\right)\right).
+$$
+The constants are uniform in $M$ and in $0<2\gamma_0\le1/2$. A single deterministic direction admits an unknown frame for which the two hypotheses give identical observations.
+
+**Lower bound.** Projective angles have period $\pi$. A menu of at most $M$ directions leaves a gap of length at least $\pi/M$. Choose the true direction of $a$ at its midpoint, set $\gamma=\gamma_0$, and take $m_E$ parallel to $a$ with length $\gamma_0$. Then $1-c_e^2\gtrsim M^{-2}$ for every menu direction, where $c_e$ is the cosine with $a$. In the preceding planar divergence formula the denominator is
+$$
+ 1-c_e^2+c_e^2\bigl[1-\alpha^2(1-\gamma_0^2)\bigr]
+ \gtrsim M^{-2}+v+\gamma_0^2 .
+$$
+For $c_e^2\ge1/2$ the two terms give the claimed bound. For $c_e^2<1/2$ the first term exceeds $1/2$ and $M^{-2}+v+\gamma_0^2$ is bounded. The same all-width estimates for $t^2$ and $t^2/v$ now bound each divergence by $O(P_*A_X^2\gamma_0^2/(\nu_X+M^{-2}+\gamma_0^2))$. The adaptive KL argument gives the lower order. For one direction, a unit $m$ perpendicular to both that direction and $n$ makes every observed signed residual zero.
+
+**Upper bound.** Use the largest even integer $M'\le M$ of equally spaced projective directions. The menu contains orthogonal pairs, so the pilot gives an oriented unit $\hat a$ within $O(\gamma_0)$ of the direction of $a$. Choose the nearest menu axis $e$ oriented toward $\hat a$ and take its perpendicular $e^\perp$ from the same menu. The angle from $e$ to $\hat a$ is $O(M^{-1})$. In particular, $1-e\cdot a=O(\gamma_0^2+M^{-2})$ and $|e\cdot m_E|=O(\gamma_0+M^{-1})$. At the Chebyshev and reference widths, positivity gives $t^2\le v$ and $v=O(\nu_X)$. Thus $1-\mu_e=O(\nu_X+\gamma_0^2+M^{-2})$, since $(\gamma_0+M^{-1})\sqrt v=O(\gamma_0^2+M^{-2}+v)$. Count negative successes along $e$ and use ordinary signed outcomes on independently sampled trials along $e^\perp$. The variance bounds are $O((\nu_X+\gamma_0^2+M^{-2})/(NP_*))$ and $O(1/(NP_*))$, respectively.
+
+Rotate these two mean estimates into the $(\hat a,\hat a^\perp)$ coordinates. In the first coordinate the coefficient of the noisier estimate is the sine of the menu rounding angle, of order at most $M^{-1}$. Independence therefore preserves the first variance order, and the second variance remains $O(1/(NP_*))$. Reference subtraction and the scaled determinant bound apply in the pilot coordinates. The scaled residuals separate the hypotheses at precisions proportional to $\gamma_0 A_X$ and $A_X$. The pilot cost is absorbed because $A_X^2=o(\nu_X)$. Combining this with the fresh-data bound at the two precisions gives the stated order.
+
+### Trial counts for general positive spectra {#ou-native-signed-observer-positive-resolvent}
+
+Let $\mu$ be a fixed known positive discrete measure on $(0,\infty)$ with infinite total mass and $\int(1+x)^{-1}\,d\mu(x)<\infty$. Keep the same preparation coefficient $u_x=\sqrt{x}/(x+1/4)$. Fix $k$ and distinct squared ordinates $x_i\in[cX,CX]$ with $0<c<C<\infty$ fixed. The alternative changes only the split into nonnegative real weights at those ordinates, with $\max_i|d_i|\ge d$ and $0<d\le\min_i\mu(\{x_i\})$. Define
+$$
+ S(z)=\int\frac{d\mu(x)}{x+z},\quad S_2(z)=\int\frac{u_x^2\,d\mu(x)}{x+z},\quad
+ B_X=\frac{dD_{\min}}{X^k S(X)},\quad \lambda_X=\frac{1}{XS(X)}.
+$$
+Here $D_{\min}$ is the minimum of $u_{x_i}\prod_{j\ne i}|x_j-x_i|$. The planar, fixed-menu and unrestricted trial-count orders hold with $(A_X,\nu_X)$ replaced by $(B_X,\lambda_X)$. Constants may depend on the fixed measure, $k,c,C$, and fixed sampling nodes. In particular, the planar order is $\Theta((1+\lambda_X/\gamma_0^2)/(P_*B_X^2))$. The zeta spectrum yields $B_X\asymp A_X$ and $\lambda_X\asymp\nu_X$ through its resolvent asymptotic.
+
+Choose any $k$ distinct fixed positive nodes $r_j$. The signed ratio at width squared $z$, with $r=z/X$, satisfies
+$$
+ t(z)=B_X\frac{S(X)}{S(z)}
+       \frac{p(r)}{\prod_i(r+x_i/X)},\qquad
+ p(r)=\frac{N(Xr)}{dD_{\min}},
+$$
+where $N$ is the numerator polynomial of degree at most $k-1$. The residue identity $|N(-x_i)|=D_i|d_i|$ shows $|p(-x_i/X)|\ge1$ for some $i$. On $[-C,-c]$, the Lagrange interpolation formula bounds $|p|$ by a fixed multiple of $\max_j|p(r_j)|$. Pointwise comparison of the kernels bounds $S(r_jX)/S(X)$ between $\min(1,1/r_j)$ and $\max(1,1/r_j)$. The factors $r_j+x_i/X$ are bounded above and below. Hence some $|t(r_jX)|\gtrsim B_X$.
+
+For a lower-bound alternative choose $p\equiv1$. Evaluating at $-x_i/X$ gives $|d_i|=dD_{\min}/D_i$, so the maximum is exactly $d$ and every signed split is admissible. A fixed positive atom gives $S_2(z)\gtrsim(1+z)^{-1}$. Since $v=S_2/S$, the same representation yields
+$$
+ |t(z)|\lesssim B_X\frac{S(X)}{S(z)(1+z/X)},\qquad
+ \frac{t(z)^2}{v(z)}
+ \lesssim B_X^2 S(X)^2\frac{1+z}{S(z)(1+z/X)^2}.
+$$
+Use $S(z)\ge S(X)$ for $z\le X$, and $zS(z)\ge XS(X)$ for $z\ge X$. The latter follows because $z/(x+z)$ increases with $z$. In the first range $1+z\le2X$ for $X\ge1$. In the second, $(1+z/X)^2\ge(z/X)^2$ and $1+z\le2z$. Thus $|t|=O(B_X)$ and $t^2/v=O(B_X^2/\lambda_X)$ over all widths.
+
+Finally $u_x^2\lesssim(1+x)^{-1}$ gives $C_1=\int u_x^2\,d\mu(x)<\infty$. At the selected widths $v(r_jX)\le C_1/(r_jXS(r_jX))=O(\lambda_X)$. Also $zS(z)\to\infty$ by monotone convergence, so $v(z)\to0$ and the pilot and reference can be taken at finite positive widths. The bounds $d\le(x_i+X)S(X)$ and $D_{\min}=O(X^{k-3/2})$ give $B_X=O(X^{-1/2})$. Hence $B_X^2/\lambda_X=O(S(X))=o(1)$ by dominated convergence. These are exactly the width and signal estimates in the preceding proofs. They give the stated trial orders with the new scales.
+
+### Trial-optimal tests with $k+1$ cluster-scale widths {#ou-native-signed-observer-cluster-widths}
+
+For the even zeta law and a known coalescing $k$-point cluster, the preceding planar, fixed-direction-menu, and three-dimensional trial orders are attainable using only $k+1$ deterministic widths $b_j=\sqrt{r_jX}$, where the positive $r_j$ are fixed. In the planar model with any declared set of at most $k$ widths, for sufficiently large $X$ and every admissible $d>0$ there is exact indistinguishability, even if the magnitude of the normal component is known.
+
+**Sufficiency.** Write $z=rX$, let $s(z)=\alpha(z)a+\beta(z)m_E$ be the conditional mean vector, and use the positive-spectrum normalization $B_X=dD_{\min}/(X^kS_\mu(X))$. Set
+$$
+ F_X(r)=\frac{S_\mu(rX)}{S_\mu(X)}\prod_i(r+x_i/X),\qquad
+ H_X(r)=(1-v(rX))F_X(r).
+$$
+The signed numerator identity gives
+$$
+ (1+v(rX))F_X(r)s(rX)=H_X(r)a+2B_Xp(r)m_E,
+ \qquad \deg p\le k-1.
+$$
+For the null take $p=0$. In three dimensions use $n,m$ in place of $a,m_E$.
+
+At fixed $r>0$, $v(rX)\to0$ and the even resolvent ratio tends to $r^{-1/2}$, so $H_X(r)\to H(r)=(1+r)^k/\sqrt r$. Choose $k$ distinct positive nodes and interpolate $H$ on them by a polynomial of degree at most $k-1$. As $r\downarrow0$, $H$ diverges while the interpolant stays bounded, so one more fixed positive node separates the two. At these $k+1$ nodes the matrix with first column $H_X$ and remaining columns $1,r,\ldots,r^{k-1}$ has an invertible limit. Its inverse and the measurement multipliers $(1+v)F_X$ are bounded.
+
+The first inverse row gives $a$ exactly at population means. Applying this row to estimates in two orthogonal directions gives a pilot direction within $O(\gamma_0)$ of the direction of $a$ in $O(1/(P_*\gamma_0^2))$ trials, with failure probability at most $1/8$. The other rows recover $2B_Xp_\ell m_E$, with $p_\ell$ the monomial coefficients. Under any allowed alternative, some $|p(-x_i/X)|\ge1$, so at least one coefficient has magnitude bounded below by a positive constant. In the pilot coordinates, the planar projection therefore yields a gap of order $\gamma_0B_X$ parallel to the pilot or $B_X$ perpendicular to it.
+
+At these selected widths $v=O(\nu_X)$. The parallel variance from counting negative successes is $O((\nu_X+\gamma_0^2)/(NP_*))$, and the perpendicular variance is $O(1/(NP_*))$. The bounded inverse rows preserve these variance orders because the number of sampled widths is fixed. The earlier threshold and pilot-overhead arguments give the planar result. For the fixed menu, rotate the two menu estimates into the pilot coordinates before applying the inverse, as in the preceding menu proof. In three dimensions the coefficient vector contains the full unit $m$, so three fixed orthogonal directions attain the three-dimensional order without a pilot. The earlier lower bounds already allowed every positive width. This replaces the large-width pilot and reference for cluster detection.
+
+**Obstruction.** At a prescribed nonempty set of at most $k$ widths, let $q$ be the interpolating polynomial for the positive values $H_X(r)$, of degree at most $k-1$. It is nonzero. Thus
+$$
+ L=\max_i(D_{\min}/D_i)|q(-x_i/X)|>0.
+$$
+The choice $p=q/L$ has maximum signed change exactly $d$, and is admissible when $d\le\min_i\mu(\{x_i\})$. On the specified widths the multiplied mean equals $H_X(r)(a+\tau m_E)$ with $\tau=2B_X/L$. There is a constant $\eta>0$ with $1-v(z)\ge\eta$ over $z>0$. Indeed $v$ is continuous down to zero by inverse-square summability, is strictly less than one because $u_x^2<1$ at some positive-mass atom, and tends to zero at infinity. For any legal split supported on the cluster, the positive resolvent weights give $|t(z)|\le\max_i u_{x_i}=O(X^{-1/2})$ at every width. At any declared node the construction gives $t(z)=\tau(1-v(z))/2$. Thus $0<\tau\le 2\max_i u_{x_i}/\eta<1$ for large $X$, uniformly in the width set and in the admissible threshold $d$.
+
+Take any fixed $\gamma\in(0,1/2]$ and $a=(\sqrt{1-\gamma^2},0)$ in plane coordinates. Set $m_E=(\gamma u_1,u_2)$ with $u_1^2+u_2^2=1$. To make $a+\tau m_E$ have the same norm as $a$, solve
+$$
+ 2\sqrt{1-\gamma^2}\,\gamma u_1+\tau(\gamma^2u_1^2+1-u_1^2)=0 .
+$$
+The continuous left side is positive at $0$ and negative at $-1$, so there is a solution in $(-1,0)$. This is an allowed projection of a unit $m\perp n$. Lift $a+\tau m_E$ to a unit null-frame axis with the same unsigned normal component $\gamma$. Under that frame the null has the same conditional mean vector at each declared width. The success probabilities also coincide, so every in-plane action has the same outcome law under the two hypotheses. Classical adaptive choices among the declared widths preserve this equality.
+
+### A positive spectrum with an exact penalty for a fixed width band {#ou-native-signed-observer-lacunary-band}
+
+Let $X_n=2^{n^3}$ and put mass $w_n=2^{n^2}$ at $X_n$, for $n\ge1$. This positive spectrum has infinite mass and finite weighted resolvent integral. In the one-atom test at $X_n$ with threshold $d_n=w_n$, fix a known normal magnitude $\gamma\in(0,1/2]$ and an unknown planar frame. On every fixed band of squared widths $r_-X_n\le z\le r_+X_n$ with $0<r_-<r_+<\infty$, the planar minimax trial order for two errors at most $1/4$ is
+$$
+ \Theta\!\left(\frac{2^{4n}}{P_*B_n^2}\right),
+ \qquad B_n=\frac{w_n u_{X_n}}{X_n S(X_n)}\asymp X_n^{-1/2}.
+$$
+The lower bound allows adaptive classical choices anywhere in the band. The arbitrary-width order for this fixed normal magnitude is $\Theta(1/(P_*B_n^2))$, by the general positive-spectrum theorem.
+
+**Lower bound.** Uniformly on the band, $S(z)$ is dominated by $w_n/(X_n+z)$. Relative to this term, the lower tail is $O(w_{n-1}/w_n)=O(2^{-2n})$, since $\sum_{i<n}w_i\le2w_{n-1}$. The upper tail is $O((X_n/w_n)\sum_{i>n}w_i/X_i)=O(2^{-3n^2-n})$, using the consecutive gaps of the exponents $i^2-i^3$. Also $v(z)=O(1/w_n)$ by the fixed-scale positive-spectrum bound. For the admissible change $d_n=w_n$, this gives $t(z)=u_{X_n}(1+O(2^{-2n}))$ uniformly.
+
+Choose any reference $z_0$ in the band and put $\tau=2t(z_0)/(1-v(z_0))$. The preceding equal-normal construction gives $a_0=a+\tau m_E$ with $\|a_0\|=\|a\|$, since $0<\tau<1$ for large $n$. The null uses $a_0$. At every band width the difference of conditional mean vectors is
+$$
+ \left[\frac{2t(z)-\tau(1-v(z))}{1+v(z)}\right]m_E=O(B_n2^{-2n}).
+$$
+For any planar direction the null conditional mean has squared magnitude at most $1-\gamma^2$. The two hypotheses share success probability $q$. For conditional means $\mu_1,\mu_0$, the one-trial chi-squared divergence is $q(\mu_1-\mu_0)^2/(1-\mu_0^2)$, hence $O(P_*B_n^2 2^{-4n})$. The adaptive KL chain rule gives the stated lower order.
+
+**Upper bound.** Take distinct fixed $r_1,r_2$ in the band. For one target atom the nuisance column is
+$$
+ H_n(r)=\frac{1}{X_nS(X_n)}
+ \sum_i w_i(1-u_{X_i}^2)\frac{1+r}{r+X_i/X_n}.
+$$
+In the difference of the two values the $i=n$ term cancels. The $i=n-1$ term is asymptotic to $2(w_{n-1}/w_n)(1/r_1-1/r_2)$, since $X_nS(X_n)\sim w_n/2$, $u_{X_{n-1}}\to0$ and $X_{n-1}/X_n\to0$. The smaller indices have total normalized mass $O(w_{n-2}/w_n)=o(w_{n-1}/w_n)$. The larger indices are negligible by the same upper-tail bound. Thus $|H_n(r_1)-H_n(r_2)|\asymp 2^{-2n}$ and $H_n(r_2)\to2$. Write the multiplied readings as $y_j=H_n(r_j)a+2B_np\,m_E$, with $p$ constant. The difference $y_1-[H_n(r_1)/H_n(r_2)]y_2$ is zero under the null and has norm at least a constant times $B_n2^{-2n}$ under each alternative, since $|p|\ge1$ and $\|m_E\|\ge\gamma$. Two orthogonal Pauli directions at each node and the signed-outcome variance bound give the upper order.
