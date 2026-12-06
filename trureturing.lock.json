@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b7515a5e395950e82b4ba154afdf84ae5b92eab4",
-  "pinned_at": "2026-12-06T06:33:58Z",
+  "commit": "4674ec143807d489518b58da1919d6944ee70b1d",
+  "pinned_at": "2026-12-06T06:19:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2144,9 +2144,14 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCriticalPairing.finite_gap_series_critical_pairing",
       "kind": "theorem",
-      "statement_id": "sha256:3a101d6c5edd874f3a7606107c6a45dd98fe13b2f4631ab861405055cc393bc5",
+      "statement_id": "sha256:e239210678df7350bd83ce5595805e7177547f93c8b613558fdd325d66b23746",
       "line": 685,
-      "signature": "theorem finite_gap_series_critical_pairing (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) {b v : ℝ} (hb : 0 < b) (hcrit : b * v = 1) (d g : ℕ) {depthTail gapTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hgap : (List.ofFn fun i => (p i) ^ 2).Perm (List.replicate (g + 1) v ++ gapTail)) (hdt : ∀ r ∈ depthTail, 0 ≤ r ∧ r < b) (hgt : ∀ r ∈ gapTail, 0 ≤ r ∧ r < v) : let A"
+      "signature": "theorem finite_gap_series_critical_pairing (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) {b v : ℝ} (hb : 0 < b) (hcrit : b * v = 1) (d g : ℕ) {depthTail gapTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hgap : (List.ofFn fun i => (p i) ^ 2).Perm (List.replicate (g + 1) v ++ gapTail)) (hdt : ∀ r ∈ depthTail, 0 ≤ r ∧ r < b) (hgt : ∀ r ∈ gapTail, 0 ≤ r ∧ r < v) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_bound": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
@@ -2659,6 +2664,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedDepthDeficit.normalizedRemainder_signed_deficit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedDepthDeficit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSignedDepthDeficit.normalizedRemainder_signed_deficit",
+      "kind": "theorem",
+      "statement_id": "sha256:0fbaf095615d0352d5cc7a2a82b3ae0c11e44bc3fac46556ffa85ba2926dfa00",
+      "line": 292,
+      "signature": "theorem normalizedRemainder_signed_deficit {tail : List ℝ} {b : ℝ} (hb : 0 < b) (ht : ∀ r ∈ tail, 0 ≤ r ∧ r < b) (d : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (D : List ℝ), D.Perm (List.replicate (d + 2) b ++ tail) → ∀ (n : ℕ) (s : ℝ), 0 ≤ s → let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit",
@@ -2791,7 +2809,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformDepthDeficit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformDepthDeficit.normalizedRemainder_uniform_deficit",
       "kind": "theorem",
-      "statement_id": "sha256:672c212c033573d76b175c763b4fce958ee97667ade245652391bb6743ba3df2",
+      "statement_id": "sha256:6435c1a288cb190cb95b21fbc91e44785cfeaf1bf401f053473e3ceb7b0e492a",
       "line": 240,
       "signature": "theorem normalizedRemainder_uniform_deficit {tail : List ℝ} {b : ℝ} (hb : 0 < b) (ht : ∀ r ∈ tail, 0 ≤ r ∧ r < b) (d : ℕ) : ∃ C A ρ : ℝ, 0 ≤ C ∧ 0 ≤ A ∧ 0 < ρ ∧ ρ < 1 ∧ ∀ (D : List ℝ), D.Perm (List.replicate (d + 1) b ++ tail) → ∀ (n : ℕ) (s : ℝ), 0 ≤ s → let E",
       "axioms": [
@@ -32564,32 +32582,6 @@
       "statement_id": "sha256:42ba56d5b8575da07680acbbca28a7a21034919bf603297ad4d56f5b01bf88b5",
       "line": 216,
       "signature": "theorem qutrit_reversible_partial_pinching (η : ℝ) (hlo : 0 ≤ η) (hhi : η ≤ 1) : star (pinchPhase η) * pinchPhase η = 1 ∧ (controlled (pinchPhase η))ᴴ * controlled (pinchPhase η) = 1 ∧ (∀ ρ : System, partialTraceLeft (encoded (pinchPhase η) ρ) = dephase η ρ) ∧ ∀ ρ : System, partialTraceLeft ((controlled (pinchPhase η))ᴴ * encoded (pinchPhase η) ρ * controlled (pinchPhase η)) = ρ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap.walsh_clock_channel_attained": {
-      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
-      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_attained",
-      "kind": "theorem",
-      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
-      "line": 371,
-      "signature": "theorem walsh_clock_channel_attained (a : Label) (η : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) : attainingError a η = gap η",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap.walsh_clock_channel_lower": {
-      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
-      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_lower",
-      "kind": "theorem",
-      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
-      "line": 191,
-      "signature": "theorem walsh_clock_channel_lower (η : ℝ) (hη : η ≤ 1) (Φ : Op →ₗ[ℂ] Op) (hpos : ∀ A : Op, A.PosSemidef → (Φ A).PosSemidef) : gap η * (trace (Φ 1)).re ≤ weightedError η Φ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -482,6 +482,15 @@ When $d=0$, the same deficit is also bounded by $A\rho^j$, with $A\ge0$ and $0<\
 
 Scale the maximal rate to one. For a single unit rate, the coefficients of the tail at zero spectral argument admit a geometric bound with ratio strictly below one. Adding a unit rate sums the preceding binomial-weighted deficits through order $j$, together with an order-zero correction in $[0,1]$. Dividing by the binomial weight at the new multiplicity yields the inverse-linear estimate uniformly in the spectral argument. This bounds the depth factor in the paired integral. [Uniform depth remainder estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformDepthDeficit.normalizedRemainder_uniform_deficit)
 
+When $d\ge 1$, the deficit has a signed first correction. Put $\mu_D=\sum_{t\in T}(t/b)/(1-t/b)$ and $q_D=bs/(1+bs)$. The same range of $j$ and $s$ admits one constant $C$ such that
+
+$$
+\left|H-(1+bs)\frac{P(D,j,s)}{b^j\binom{j+d}{d}}-H(\mu_D+q_D)\frac{d}{j+d}\right|
+\le \frac{C}{(j+1)^2}.
+$$
+
+The omitted zero-spectral tails have total mass $H(1+\mu_D)$ when summed over all starting orders. Summing the coefficients at $s$ and including the order-zero boundary for the second maximal rate leaves $H(\mu_D+q_D)$. Further prefix sums raise the binomial degree, and the ratio of adjacent binomial weights is $d/(j+d)$. With an empty tail and two maximal rates the formula is exact at every order. In the paired integral the depth term therefore enters with a minus sign in the normalized remainder, using $s=u^2$ and $j=n+k+1$. [Signed depth remainder estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSignedDepthDeficit.normalizedRemainder_signed_deficit)
+
 **When the radius moves with the truncation order.** Write $A_k(a,p)$ to display the depth and gap parameters. Keep $a>0$ fixed and multiply every gap by $c>0$. For every $k\ge 0$,
 
 $$
