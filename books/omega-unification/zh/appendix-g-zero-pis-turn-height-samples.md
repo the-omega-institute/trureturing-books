@@ -618,3 +618,19 @@ $$
 对公共门 \(G(q)=Lq\bar R\)，有 \(H_i(G(q))=L H_{\bar R i R}(q)\bar L\)。每个字面右因子在此将 \(i\) 转到 \(\pm j,\pm k\) 之一。原读数与下一读数因此给出四元数共轭下两个独立坐标轴的像。定向叉积确定第三个像，从而确定射影射线。纤维内一个公共合法地址即可借下一读数区分所有射线，因此标签的取值数至少等于最大纤维大小。按纤维内射线编号达到此下界，并可在同一锐角轨道上迭代更新。
 
 八重纤维的障碍也有一个整数实例。把种子斜率取为有理的 \(3/8\) 与 \(5/11\)，对应四个载荷 \((12,\pm32,0,0),(32,\pm12,0,0)\) 和四个载荷 \((20,\pm44,0,0),(44,\pm20,0,0)\)。八者初始 Hopf 方向都是 \(i\)。按复演中的地址次序，地址 0 对八者都合法，对应库地址 63。记无标签载荷为 \(P\)，带标签初态为 \(S=3P\)。单位门因子 \(L,R\) 在整数复演中用 \(2L,2R\) 表示。在带标签状态上的两条规则为 \(S\mapsto(5/6)(2L)S=(5/3)LS\) 和 \(S\mapsto S\overline{(2R)}/10=S\bar R/5\)。中间带标签状态因而是 \(5LP\)，无标签末态是 \(LP\bar R\)。每步有且仅有所需规则可执行，输出在这个双规则程序中没有下一步。去掉标签后，各弧点保持范数平方，相邻余弦均为 \(1/2\)。八个末端 Hopf 方向互不相同。这个公共手性整数词在两种有理种子的输入族上实现了三比特下界。 [轨道复演](https://github.com/the-omega-institute/trureturing-experiments/blob/613850de1853757ad99678ee5fe7e100b8ac6d31/experiments/ch39-omega-research/replay/native-seam-two-height/native-seam-hopf-phase-tag.py) · [整数词复演](https://github.com/the-omega-institute/trureturing-experiments/blob/613850de1853757ad99678ee5fe7e100b8ac6d31/experiments/ch39-omega-research/replay/native-seam-two-height/native-seam-hopf-phase-tag-integer.py)
+
+### 公共锐角探针及其误差半径
+
+`MODEL / ARGUED` 沿用严格锐角轨道和定向 Hopf 输入。登记输入方向后，从固定地址表中选择一个探针。相位已知时，要覆盖所有输入方向，地址表恰需两项，\(0,5\) 在任一相位均可用。两相位均有可能时恰需四项，例如 \(0,12,20,24\)。复演对每条纤维取合法地址集的精确交集。所列地址表与每个交集相交，而任何更小的表都漏掉至少一个交集。
+
+给定精确输入方向，执行选定的门后读取一次定向向量。相位已知时，欧氏误差严格小于 \(\sqrt{1-4u^2}\) 即可恢复射线。相位未知时对应半径为 \(\sqrt{4u-3/2}\)。两值约为 \(0.658967\) 和 \(0.06591\)。同一纤维内的两个单位旋子相差右乘 \(a+bi\)，其中 \(a^2+b^2=1\)。每个字面门探测一条垂直于 \(i\) 的轴，故输出距离平方为 \(4b^2\)，与所选合法地址无关。用未归一化代表元 \(P,Q\) 写为
+$$
+4\left(1-\frac{\langle P,Q\rangle^2}{N(P)N(Q)}\right).
+$$
+两类输入的精确最小值分别为 \(4-16u^2\) 和 \(16u-6\)。误差严格小于最小距离的一半时，最近向量解码成立。达到一半时，最近一对的欧氏中点是歧义报告。这里允许报告落在环境欧氏空间中。不同输入方向的最小距离平方也是 \(16u-6\)，故输入误差严格小于 \(\sqrt{4u-3/2}\) 时，可以先找回登记方向，再选择公共合法探针。
+
+### 一次有界对数重叠采集
+
+`MODEL / ARGUED` 确定输入方向和公共门后，每个候选输出都垂直于 \(n=L H_i(q)\bar L\)。在该平面内取单位向量 \(v\)，登记参考方向 \(r=(\sqrt3/2)n+v/2\)。对任一候选 \(Y\)，重叠 \(\kappa=(1+r\cdot Y)/2\) 都在 \([1/4,3/4]\) 内，所以对数重叠钟 \(\tau=-\tfrac12\log\kappa\) 在 \(\tfrac12\log(4/3)\) 与 \(\log2\) 之间。
+
+在输出平面内模 \(\pi\) 等距取 32 个备选方向 \(v\)。对任一不同候选对，满足 \(|v\cdot(Y-Y')|<\|Y-Y'\|\sin(\pi/64)\) 的开区间长为 \(\pi/32\)，故至多排除一个网格方向。候选对至多 28 个，至少保留一个方向。该方向的带符号读数 \(r\cdot Y\) 最小间隔不小于 \(\tfrac12\sqrt{16u-6}\sin(\pi/64)>0.0032\)，一次足够精确的对数重叠采集即可确定相位。当补偿后的 Gaussian 谱采集把该 \(\tau\) 登记为截距时，小于 \(0.027/z\) 的截距误差，经 \(2e^{-2\tau}-1\) 在 \(\tau\ge0\) 上的导数界，转为小于 \(0.108/z\) 的带符号读数误差。\(z\ge10^8\) 时小于间隔的一半。这一步在公共门后只需一个登记参考，并沿用 Gaussian 校准的谱与时钟假设。[Gaussian 截距细化](appendix-h-gaussian-clock-joint-registration.md) [固定修订复演](https://github.com/the-omega-institute/trureturing-experiments/blob/a7cbd2b4ef40db98feae14de5cf836a796500059/experiments/ch39-omega-research/replay/native-seam-two-height/native-seam-hopf-phase-probe.py)

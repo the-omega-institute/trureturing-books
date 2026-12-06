@@ -962,3 +962,24 @@ $$
 \ge\frac{2As\alpha_J}{\pi}\int_a^d\frac{1-\cos u}{u^2}\,du .
 $$
 有限和的下界对允许的协议均匀成立，因为其右侧仅使用目标值与计数。令偶数 $J\to\infty$ 得 $\alpha_J\to2/\pi$，再令 $a\downarrow0,d\uparrow\infty$，得到积分 $\pi/2$。由此得所述前导下界常数 $4/\pi^2$。上界协议达到所述上界常数一。精确最优前导常数仍待确定。
+
+### 精确 Green 窗口的停止标量校准 {#ou-prime-jump-exact-stopped-green}
+
+保持仅供应时钟的资源契约，取 $h=s/k<s$。对带宽 $\beta>0$，在 $|x|\le h$ 上令 $W(x)=\sinh(\beta(h-|x|))/\beta$、其余处为零，$W_0=W(0)$、$K=W/W_0$、$d=\cosh(\beta h)-1$。定义归一化 Green 对比 $\mathcal H_{\beta,h}F(s)=[F(s+h)+F(s-h)-2(1+d)F(s)]/W_0$。由端点及中心处的导数跳跃，得到分布恒等式 $(\partial^2-\beta^2)W=\delta_{-h}+\delta_h-2(1+d)\delta_0$。当 $\beta=b$ 时，[显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) 给出
+$$
+\mathcal H_{b,h}F_b(s)+A\int_{-h}^h K(x)B(s+x)\,dx
+=A\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}K(\log m-s),
+$$
+其中 $B(t)=2\cosh(t/2)-e^{-t/2}/(1-e^{-2t})$。当窗口仅有中心原子时，右侧恰为其系数，对有限非零 $h$ 也成立。端点原子的权重为零。
+
+出现项逐点时钟分数目标为 $g_{\beta,h}(\gamma)=2\cos(s\gamma)[\cos(h\gamma)-(1+d)]/W_0$。在一个基时钟副本上，效应 $[(1+d)I-X]/(2+d)$ 的特征值为 $d/(2+d),1$，概率为 $r_o=[1-\cos(h\gamma_o)+d]/(2+d)$。拒绝时返回零；接受时用停止游走精确制备第 $k$ 谐波，测量 $X_k$，返回 $Z=-2(2+d)X_k/W_0$。条件均值为 $g_{\beta,h}$，实际二阶矩与成本为
+$$
+\mathbb E_p Z^2=\frac{4(2+d)[D(h)+d]}{W_0^2},\qquad C=1+\frac{k^2[D(h)+d]}{2+d}.
+$$
+以概率 $d/(2+d)$ 自动接受，并以概率 $2/(2+d)$ 选择 $X$ 负结果检验，这一已知混合实现相同接受律和分数律，同时节省 $d/(2+d)$ 的期望时钟副本。确定性的阿基米德背景积分加入每个批次，仅改变均值。
+
+固定 $b,\beta,s$，当 $h=s/k\downarrow0$ 时，$W_0=h+O(h^3)$、$d=O(h^2)$。$\beta=b$ 时有限 Green 恒等式保证总均值有界。对其它固定 $\beta$，与 $\beta=b$ 的对比之差为有界迹乘 $O(h)$ 加上 $O(h^2)$ 缩放。显式估计的 $CV$ 渐近为 $A^2s^2h^{-2}\log^2(1/h)$。前述中心配对逆界对精确 Green 目标给出同一归一化下界常数 $4/\pi^2$。事实上其导数除以 $h$ 为
+$$
+\frac{2s}{hW_0}(1-\cos(h\gamma)+d)\sin(s\gamma)-\frac{2}{W_0}\sin(h\gamma)\cos(s\gamma),
+$$
+故在每个固定重标壳上，之前的主导导数仅有 $1+O(h^2)$ 相对因子与统一 $O(1)$ 加项的改变。应用相同的互不相交符号小区间匹配及极限，便以相同前导常数双边界证明精确孤立原子估计的尖锐阶。在固定孤立窗口，三个迹值各有统一绝对误差界 $\varepsilon$ 时，修正后系数的精确最坏误差放大为 $2b\coth(bh/2)\varepsilon$。端点与中心的交替误差符号达到此值。
