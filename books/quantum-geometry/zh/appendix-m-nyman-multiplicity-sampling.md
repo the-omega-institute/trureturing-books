@@ -621,28 +621,21 @@ E_k(0)=\frac{11}{6k^2}+\frac1{k^3},\qquad E_k(k)=\frac3{k^3}-e^{-k}\left(\frac1{
 $$
 因此 $k^2(1+\lambda)E_k(\lambda)$ 在这两个端点分别趋于 $11/6$ 和 $3$。
 
-**非负谱参数下的有符号修正。** 固定 $\Lambda\ge0$，取 $k\ge1$ 和 $0\le\lambda\le\min(\Lambda,k)$，沿用上段的 $I$ 与 $L$。消去 $e^{\alpha/k}$ 后得到三角形面的积分
+**固定长度尾率族的全尺度有符号修正。** 沿用上段的 $I,L$。去掉 $e^{\alpha/k}$ 后，余下三率给出坐标三角形面积积分
 $$
 F=\int_{x,y\ge0,\,x+y\le1}e^{\beta x+\gamma y-\lambda(1-x-y)}\,dx\,dy.
 $$
-对 $s\ge0$，令 $q=s/(1+s)$，$P_k(s)$ 表示原四率的正余项。则
-$$
-\left|\frac{(1+s)P_k(s)}{k^3}
--I-\frac{L-q(\alpha I+F)}{k}\right|\le\frac{C}{k^2},
-$$
-其中 $C$ 只依赖 $\alpha,\beta,\gamma,\Lambda$。第一次预解式递推消去 $\alpha$ 对应的率，在 $k+1$ 阶取保留的三率余项。第二次递推在 $k+2$ 阶取保留的两率余项。各指数率的分母仍为原来的 $k$。$\alpha I$ 项来自前因子 $1+q(e^{\alpha/k}-1)$ 的展开，$F$ 使用总面积为 $1/2$ 的坐标面积。四率均为一时，有符号系数为 $1-q/2$。该估计用于深度核积分前的间距余项。[有界尺度的有符号谱修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction)
-
-**固定尾率与截断阶数平移。** 令 $T$ 为 $[0,1)$ 中固定的有限率列表，用 $P_j^T(s)$ 表示把 $T$ 放在上述四率之前所得的 $j$ 阶余项。记
+固定三个面指数、列表长度 $\ell$ 和距离下界 $\delta>0$。令 $T$ 为任意长度为 $\ell$ 的尾率列表，其中 $0\le t\le 1-\delta$。四个移动率仍按原来的 $k$ 计算。记 $P_j^T(s)$ 为把 $T$ 放在这四率之前所得的 $j$ 阶正余项，并设
 $$
 M_T=\prod_{t\in T}(1-t)^{-1},\qquad
-\mu_T=\sum_{t\in T}\frac{t}{1-t},\qquad H=\alpha I+F.
+\mu_T=\sum_{t\in T}\frac{t}{1-t},\qquad H=\alpha I+F,\qquad q=\frac{s}{1+s}.
 $$
-对每个整数 $0\le i\le k$，在同一 $k,\lambda,s$ 范围内，
+存在一个只依赖三个面指数、$\ell$ 与 $\delta$ 的常数 $C\ge0$，使每个这样的 $T$、整数 $k\ge1$、$0\le i\le k$、实数 $0\le\lambda\le k$ 和 $s\ge0$ 都满足
 $$
-\left|\frac{(1+s)P^T_{k-i}(s)}{k^3}
+(1+\lambda)\left|\frac{(1+s)P^T_{k-i}(s)}{k^3}
 -M_T\left[I+\frac{L-(q+i+\mu_T)H}{k}\right]\right|\le \frac{C(1+i)^2}{k^2}.
 $$
-常数依赖于 $T$、固定的三个指数和上界 $\Lambda$。各率及归一化分母仍采用原来的 $k$。两次预解式递推给出截断二阶差分乘以 $1+s$ 后的 $O(k)$ 界。对差分求和得到修正项 $-iH/k$ 和关于 $i$ 的二次误差。每个尾率的几何权重总质量为 $(1-t)^{-1}$，归一化均值为 $t/(1-t)$，合起来给出因子 $M_T$ 与修正项 $-\mu_T H/k$。该界包括 $\lambda=0$，当 $i$ 有界时，误差是截断阶数平方的倒数。平移增大时，因子 $(1+i)^2$ 给出误差界随之增大的幅度。[固定尾率的有界尺度有符号修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapFixedTailCorrection.fourthGap_bounded_fixed_tail_signed_correction)
+空尾且 $i=0$ 给出四率的[全尺度有符号谱修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction)。移位引入 $-iH/k$。递推每加入一个尾率 $t$，比较值就乘上几何质量 $(1-t)^{-1}$，并在一阶修正中计入均值 $t/(1-t)$。由 $M_T\le\delta^{-\ell}$，长度归纳可在选取列表前统一控制误差常数。余项为零阶时使用倒数乘积，因此也覆盖 $i=k$。此界适用于深度积分前的间距余项，允许零尾率和重复尾率。非空尾要求 $\delta\le1$，空尾允许任意 $\delta>0$。[带固定长度尾率的全尺度修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapFixedTailCorrection.fourthGap_uniform_fixed_tail_signed_correction)
 
 零谱参数处的格点和在 $0\le r<1$ 上具有带符号的修正。固定面指数 $\alpha,\beta,\gamma$，记 $L(a,b)=\int_0^1 e^{ta+(1-t)b}\,dt$，并令
 $$
