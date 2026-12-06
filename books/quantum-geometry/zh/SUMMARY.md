@@ -361,6 +361,7 @@
     - [J.5.15 保留率趋于一：逼近 $19$ 的速率与随机门下的典型行为](appendix-j-s05-s15-klein64-rate-near-one.md)
     - [J.5.16 低秩的态：逼近 $5k-1$ 的速率与纯态的门槛](appendix-j-s05-s16-klein64-low-rank.md)
     - [J.5.17 扩展的五槽族：三个标架下 $U$ 的门槛恰为 $\tfrac15$](appendix-j-s05-s17-klein64-extended-family.md)
+    - [J.5.18 五槽族里轨道的去向：象限定理与拍数上界](appendix-j-s05-s18-klein64-family-orbits.md)
   - [J.6 独立退极化下的立方体翻面](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 在圆盘与椭圆中采样制备秩](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 立方体对跖转换的精确成功率](appendix-j-s08-heralded-cube-conversions.md)

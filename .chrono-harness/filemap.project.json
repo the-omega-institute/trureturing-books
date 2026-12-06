@@ -1,133 +1,19 @@
 {
-  "owners": [
-    "native-three-query-model",
-    "native-three-query"
-  ],
-  "scripts": [
+  "retirements": [
     {
-      "id": "native-three-query-model",
-      "language": "python",
-      "path": "docs/project/native-three-query/parallel_probe.py",
-      "test_script": "native-three-query",
-      "actions": {
-        "prepare": {
-          "operation": "prepare.native-three-query",
-          "tool": "sh",
-          "argv": [
-            "-ec",
-            "mkdir -p .chrono-harness/state\nstage=.chrono-harness/state/native-three-query-env\ntrap 'rm -rf -- \"$stage\"' EXIT\npython3 -m venv --clear \"$stage\"\n\"$stage/bin/python\" -m pip --isolated install --disable-pip-version-check --no-cache-dir --only-binary=:all: --require-hashes -r docs/project/native-three-query/requirements.txt\ntrap - EXIT"
-          ]
-        }
-      }
-    },
-    {
+      "kind": "test",
       "id": "native-three-query",
-      "language": "python",
-      "path": "docs/project/native-three-query/verify_parallel.py",
-      "tests_for": "native-three-query-model",
-      "actions": {
-        "execute": {
-          "operation": "test.native-three-query",
-          "tool": "sh",
-          "argv": [
-            "-ec",
-            "stage=.chrono-harness/state/native-three-query-env\ntrap 'rm -rf -- \"$stage\"' EXIT\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1\nfor checker in verify_adaptive.py verify_parallel.py verify_pgm.py verify_marginal.py; do\n    \"$stage/bin/python\" -B \"docs/project/native-three-query/$checker\"\ndone"
-          ]
-        }
-      }
-    }
-  ],
-  "project_edges": [
-    {
-      "from": "script:native-three-query-model",
-      "kind": "test-execution",
-      "to": "test:native-three-query"
+      "replacement": null,
+      "reason": "The experiment repository owns the four verifiers, integer witnesses, and numerical runtime. Readers use the fixed experiment record at https://github.com/the-omega-institute/trureturing-experiments/tree/e6606f0e74b4c7425a37fca59476602c5a12f8b3/experiments/ch39-omega-research/replay/native-three-query."
     },
     {
-      "from": "tool:sh",
-      "kind": "test-execution",
-      "to": "test:native-three-query"
-    },
-    {
-      "from": "tool:python3",
-      "kind": "test-execution",
-      "to": "test:native-three-query"
+      "kind": "script",
+      "id": "native-three-query-model",
+      "replacement": null,
+      "reason": "The experiment repository owns the four verifiers, integer witnesses, and numerical runtime. Readers use the fixed experiment record at https://github.com/the-omega-institute/trureturing-experiments/tree/e6606f0e74b4c7425a37fca59476602c5a12f8b3/experiments/ch39-omega-research/replay/native-three-query."
     }
   ],
-  "test_input_closure": {
-    "bindings": [
-      {
-        "id": "native-three-query-python",
-        "consumer": "test:native-three-query",
-        "kind": "hash-checked-python-replay",
-        "inputs": [
-          "tool:sh",
-          "tool:python3"
-        ]
-      }
-    ],
-    "coverage": {
-      "schema": "chrono-input-coverage/v1",
-      "required": [
-        {
-          "consumer": "test:native-three-query",
-          "domains": [
-            "python-wheel-installation",
-            "host-python-and-native-libraries"
-          ]
-        }
-      ],
-      "rows": [
-        {
-          "consumer": "test:native-three-query",
-          "domain": "python-wheel-installation",
-          "state": "bound",
-          "bindings": [
-            "native-three-query-python"
-          ],
-          "reason": "The registered shell starts Python and pip verifies the selected wheels against the Git-tracked native-three-query requirements file."
-        },
-        {
-          "consumer": "test:native-three-query",
-          "domain": "host-python-and-native-libraries",
-          "state": "unresolved",
-          "bindings": [],
-          "reason": "The native three-query check uses the host Python standard library, venv and pip, and system libraries loaded by NumPy. Their contents have not been verified for this operation."
-        }
-      ]
-    }
-  },
-  "execution_plans": {
-    "test:native-three-query": {
-      "operations": [
-        "prepare.native-three-query",
-        "test.native-three-query"
-      ],
-      "timeout_seconds": 600,
-      "output_limit_bytes": 2097152
-    }
-  },
-  "test_costs": [
-    {
-      "test": "native-three-query",
-      "cost": "unmeasured"
-    }
-  ],
-  "unit_tests": {
-    "book": [
-      "test:native-three-query"
-    ]
-  },
   "files": [
-    {"path":"docs/project/native-three-query/requirements.txt","owner":"native-three-query-model","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
-    {"path":"docs/project/native-three-query/verify_marginal.py","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
-    {"path":"docs/project/native-three-query/parallel_certificate.npz","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_parallel.py"}],"verification":{"role":"data","roots":[]}},
-    {"path":"docs/project/native-three-query/parallel_probe.py","owner":"native-three-query-model","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_parallel.py"}],"verification":{"role":"data","roots":[]}},
-    {"path":"docs/project/native-three-query/three_call_lower_certificate.npz","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_adaptive.py"}],"verification":{"role":"data","roots":[]}},
-    {"path":"docs/project/native-three-query/three_call_upper_certificate.npz","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_adaptive.py"}],"verification":{"role":"data","roots":[]}},
-    {"path":"docs/project/native-three-query/verify_adaptive.py","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
-    {"path":"docs/project/native-three-query/verify_parallel.py","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
-    {"path":"docs/project/native-three-query/verify_pgm.py","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
     {"path": "books/omega-unification/zh/appendix-c-effective-zero-occurrence-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/omega-unification/en/appendix-c-effective-zero-occurrence-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/omega-unification/zh/appendix-c-fixed-basis-zero-occurrence-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
@@ -780,6 +666,7 @@
     {"path": "books/quantum-geometry/en/appendix-j-s05-s15-klein64-rate-near-one.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-j-s05-s16-klein64-low-rank.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-j-s05-s17-klein64-extended-family.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/quantum-geometry/en/appendix-j-s05-s18-klein64-family-orbits.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-j-s06-depolarized-cube-antipode.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-j-s07-klein64-preparation-rank-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-j-s08-heralded-cube-conversions.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
@@ -2151,6 +2038,7 @@
     {"path": "books/quantum-geometry/zh/appendix-j-s05-s15-klein64-rate-near-one.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-j-s05-s16-klein64-low-rank.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-j-s05-s17-klein64-extended-family.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/quantum-geometry/zh/appendix-j-s05-s18-klein64-family-orbits.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-j-s06-depolarized-cube-antipode.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-j-s07-klein64-preparation-rank-sampling.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-j-s08-heralded-cube-conversions.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},

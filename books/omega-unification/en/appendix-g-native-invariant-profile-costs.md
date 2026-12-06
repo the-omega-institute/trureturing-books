@@ -953,6 +953,8 @@ To see this, regard the successful maps on the tag input as linear maps on $\ope
 
 The normalized vector $\Pi T^{\otimes k}$, when nonzero, can serve as a fixed virtual input in a phase-only optimization at the designated occurrence. The output is still exact at every occurrence because the real tangent powers span the possible tag space, and the common phase line is preserved under their linear combinations. This gives the claimed upper bound at the same phase cap. Independently projecting the real tag onto $\Pi$ and running an optimal phase instrument realizes the bound, or approaches it when the phase optimum is a supremum. The zero admission result also holds for almost-sure finite stopping with an unbounded supply of tangent copies. For the event of admission by a finite request horizon, pad with unused copies to that horizon. The resulting aggregate CP map has the same polynomial annihilation. Exhausting the horizons gives zero admission probability.
 
+The [finite-address extension](appendix-g-native-tangent-admission-mask.md#ou-native-tangent-mask-permanent) gives the sharp copy threshold for the full mask.
+
 ## Exact binary survival and finite coherent advantages {#ou-native-bell-binary-survival}
 
 In the full common-history pair put $h=u^2$ and $f_n=(1-h)^n$ for $n\ge1$. The Bell outcomes $\Phi_+,\Psi_+,\Phi_-$ have probabilities $1/2,h/2,(1-h)/2$ respectively. Retry on $\Phi_+$, count $\Psi_+$ as leakage and $\Phi_-$ as nonleakage. Each decisive result is a Bernoulli($h$) trial at conditional mean count two. Stop at the first leakage returning zero, or after $n$ nonleakages returning one. This exact binary score has
