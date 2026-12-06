@@ -982,6 +982,6 @@ The relative entropy of a single sign is at most its chi-squared divergence $(u-
 
 For the positive Mellin mixture, compare each occurrence in $[H,2H)$ with any occurrence in $[3H,4H)$ for large $H=2^k$. Their mean-sign difference is $O(H^{-1})$. For $0<t\le1$, $x(2H)^t-x(3H)^t\gtrsim t H^{-2t}$ uniformly, by the rational formula for $x$ and the fact that their ratio is uniformly below one. Since the first band's original mass is of order $\log H/H$, the one-sided count bound forces
 $$
-\sum_{k\ {m large}} k2^k\left(\int t2^{-2kt}d\mu(t)\right)^2<\infty
+\sum_{k\ {\rm large}} k2^k\left(\int t2^{-2kt}d\mu(t)\right)^2<\infty
 $$
 for finite original-law cost with bounded scores. No comparator cost is counted, so comparators may be reused. Tonelli shows that this necessary condition fails if $\mu$ has positive mass below $t=1/4$ or an atom at $t=1/4$, since the nonnegative kernel $\sum_k k2^{k(1-2(t+s))}$ diverges for $t+s\le1/2$. In particular every logarithmic mixture $f_a$, $a>0$, is excluded from bounded-score finite-cost production even when $a>1$ permits finite variance and expected cost with unbounded signed outputs. The pure power $x^{1/8}$ exhibits the same separation.
