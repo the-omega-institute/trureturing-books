@@ -94,6 +94,93 @@ Indeed $\mathbb E M^2\le(1+b_0p^2)^m$ and $1-\mathbb E M=1-h^m\le m(p/q)^2$. Sin
 
 For $f_n=(1-u^2)^n$ take $m=2n,p=x$, using $(1-2x)^2=1-u^2$. This supplies pure and Z-erased scores with attained leading product $A^2\log^2 n/(2\pi)$. Take $m=n,p=r$ to attain $A^2\log^2 n/(4\pi)$ per accepted pair, using mismatch bits alone. The X-erased source also has order $\Theta(\log^2 n)$ by the factorial score and reverse-indexed [checkpoint construction](appendix-g-native-relative-rotation.md#ou-native-erased-x-survival-cone) together with (3). For $(1-x)^n$, direct capped Z survival attains $A^2\log^2 n/(2\pi)$. The upper coefficients for the displayed protocols and the lower coefficient (3) leave a leading-constant interval for the optimum.
 
+## Exact leading coefficient for stopped rare-bit scores {#ou-rare-bit-survival-exact-leading-cost}
+
+**MODEL / ARGUED** For the same signed arithmetic law write $w_o=A/(b^2+\gamma_o^2)$ for the occurrence mass and $p_o$ for the conditional leakage probability of a counted independent bit. Suppose $0<p_o<1$ and $p_o=h(|\gamma_o|)$, with $h$ eventually strictly decreasing and $h(t)=\kappa/t^2+O(t^{-4})$, $\kappa>0$. A single parameter-independent causal algorithm at any fixed target scale is allowed arbitrary private randomness, an almost-sure finite stopping time and a real numerical output. It must have exact conditional mean at every occurrence. No occurrence label is supplied. Define
+
+$$
+U_k=\sum_o w_o(1-p_o)^k,\qquad K_k=\sum_{j=0}^{k-1}U_j,\qquad
+D=\frac{A}{4\pi\sqrt\kappa},\qquad G=2\pi D^2=\frac{A^2}{8\pi\kappa},
+$$
+
+with $U_0=1$ and $K_0=0$. The exact unrestricted signed-score leading optimum for this bit interface is $G\log^2 M$ for direct survival $(1-p_o)^M$. The same conclusion holds for the survival targets of the preceding section, with their respective scales and source units. The proof below gives a uniform lower bound over all admissible stopped algorithms, using the original discrete occurrence law alone.
+
+### A finite-sum inequality on all-zero histories
+
+Include the entire independent private randomness in a seed. On the hypothetical all-zero bit history this seed specifies a count $J$ and terminal score $Y_0$, with $J$ initially allowed to be infinite. Let $C=\mathbb E_w T$, $S=\mathbb E_wY^2$ and $V=\operatorname{Var}_wY$ be finite. The survival asymptotic above yields $U_k\sim D\sqrt\pi\log k/\sqrt k$, $K_k\sim2D\sqrt\pi\sqrt k\log k$. In particular $K_kU_k\sim G\log^2 k$ and, for a positive constant $c$, $U_k\ge c/(1+\sqrt k)$ and $K_k\ge c\sqrt k$ for $k\ge1$.
+
+For every actual $p$ the expected number of requests before or at the first one, stopped by $J$, is $\mathbb E_R\sum_{j<J}(1-p)^j$, where $R$ denotes the seed law. It is bounded by the full count. Summing over occurrences gives $C\ge\mathbb E_R K_J$. Thus $J<\infty$ almost surely and $\mathbb E_R\sqrt J<\infty$. The all-zero terminal contribution similarly gives $S\ge\mathbb E_R[Y_0^2 U_J]$. Cauchy–Schwarz with the bound on $U_J$ shows $\mathbb E_R|Y_0|<\infty$, including seeds with $J=0$.
+
+If the exact target has boundary value $a$ as $p_o\to0$, then $\mathbb E_RY_0=a$. To prove this solely from actual-input exactness, note that $\sum_{p_o<\epsilon}w_o/\sqrt{p_o}=\infty$ for every $\epsilon>0$, by partial summation of the zero count and $w_o/\sqrt{p_o}\sim A/(\sqrt\kappa|\gamma_o|)$. Finiteness of $S$ therefore supplies a sequence of actual $p_o\to0$ along which $\sqrt{p_o}\mathbb E_oY^2\to0$. The probability of ever requesting a one is $\mathbb E_R[1-(1-p_o)^J]\le\sqrt{p_o}\mathbb E_R\sqrt J$ because $1-(1-p)^j\le\min(1,jp)\le\sqrt{jp}$. The mean contribution from these histories tends to zero along the selected sequence by Cauchy–Schwarz. The all-zero history mean $\mathbb E_R[Y_0(1-p_o)^J]$ tends by dominated convergence to $\mathbb E_RY_0$. Exactness on the sequence proves the boundary identity.
+
+Define for any $p\in(0,1)$
+
+$$
+H(p)=\sup_{k\ge1}\frac{[1-(1-p)^k]^2}{K_kU_k}.
+$$
+
+For any finite subset $\mathcal B$ of actual occurrences put
+
+$$
+L_{\mathcal B}=\sum_{o\in\mathcal B}\frac{w_o|a-f_o|}{\sqrt{p_o}},
+\qquad W_{\mathcal B}=\sum_{o\in\mathcal B}\frac{w_o\sqrt{H(p_o)}}{\sqrt{p_o}}.
+$$
+
+Then every exact finite-cost finite-variance algorithm satisfies
+
+$$
+CV\ \ge\ \left(\frac{L_{\mathcal B}}{1+W_{\mathcal B}}\right)^2.
+\tag{R1}
+$$
+
+To see this, center by the actual global mean $\mu=\mathbb E_wY$, setting $Z=Y-\mu$, $Z_0=Y_0-\mu$ and $v_o=\mathbb E_oZ^2$. The preceding positive contributions give $C\ge\mathbb E_R K_J$ and $V\ge\mathbb E_R[Z_0^2 U_J]$. Hence $\Delta(p)=\mathbb E_R[Z_0(1-(1-p)^J)]$ satisfies $|\Delta(p)|^2\le CV H(p)$ by Cauchy–Schwarz, omitting the zero-count terms. Let $E$ be the event that at least one one has been requested before stopping, and $e_o=\mathbb E_o[Z\mathbf1_E]$. Causality and independent bits give $\Pr_o(E)\le p_o \mathbb E_oT$ by bounding it with the expected number of ones. Consequently
+
+$$
+\sum_o w_o\frac{|e_o|}{\sqrt{p_o}}\le
+\sum_o w_o\sqrt{v_o\mathbb E_oT}\le\sqrt{CV}.
+$$
+
+The exact mean is $f_o-\mu=\mathbb E_R[Z_0(1-p_o)^J]+e_o$. Using $\mathbb E_RZ_0=a-\mu$ gives $\Delta(p_o)=a-f_o+e_o$. Multiplication of the resulting absolute value bound by $w_o/\sqrt{p_o}$ and summation over $\mathcal B$ prove (R1).
+
+### Sharp small-probability kernel and asymptotic optimum
+
+The survival count implies
+
+$$
+H(p)\sim\frac1{G\log^2(1/p)}\qquad(p\downarrow0).
+\tag{R2}
+$$
+
+Indeed $\inf_{k\ge1}K_kU_k>0$. For any fixed $0<\delta<1$ and $k\le p^{-(1-\delta)}$, the numerator of the defining ratio is at most $p^{2\delta}$. For larger $k$, $K_kU_k\ge(G-o(1))(1-\delta)^2\log^2(1/p)$ uniformly and the numerator is at most one. This gives the upper asymptotic after $\delta\downarrow0$. Taking $k=\lceil\log(1/p)/p\rceil$ proves the matching lower asymptotic, since $(1-p)^k\le p$ and $\log k/\log(1/p)\to1$.
+
+Consider any family of exact targets $f_{M,o}$ whose zero-limit value is one at each fixed $M$ and which tend uniformly to zero on actual bands $M^{-\beta}\le p_o\le M^{-\alpha}$ for every fixed $0<\alpha<\beta<1$. Let $R(M)$ be the infimum of the original $CV$ over its exact stopped algorithms. Then
+
+$$
+\liminf_{M\to\infty}\frac{R(M)}{\log^2 M}\ge G .
+\tag{R3}
+$$
+
+For the finite band $\mathcal B_M$ above, partial summation gives
+
+$$
+T_M=\sum_{o\in\mathcal B_M}\frac{w_o}{\sqrt{p_o}}
+\sim\frac{D}{2}(\beta^2-\alpha^2)\log^2 M.
+$$
+
+Indeed the absolute-height endpoints are $\sqrt\kappa M^{\alpha/2}(1+o(1))$ and $\sqrt\kappa M^{\beta/2}(1+o(1))$. On this band $w_o/\sqrt{p_o}\sim A/(\sqrt\kappa|\gamma_o|)$ uniformly. Integrating against the smooth signed count density $\log(t/(2\pi))/\pi$ gives the displayed coefficient, and its $O(\log H)$ count remainder contributes a lower-order term by partial summation, including endpoints. Thus $T_M/\log M\to\infty$. The target condition gives $L_{\mathcal B_M}=(1-o(1))T_M$, and (R2) gives $W_{\mathcal B_M}\le(1+o(1))T_M/(\sqrt G\,\alpha\log M)$. Inserting into (R1) yields $\liminf\sqrt{R(M)}/\log M\ge\sqrt G\,\alpha$ because every error term is independent of the algorithm. Take $\alpha\uparrow1$ with $\alpha<\beta<1$ to obtain (R3).
+
+For direct survival $(1-p)^M$ the upper bound is $K_MU_M(1-U_M)$ by capped survival, hence (R3) is exact. In the X/Z coordinate notation above, the targets $(1-x)^n$ and $(1-u^2)^n=(1-2x)^{2n}$ from Z-erased access satisfy the band condition with $M=n$ and $M=4n$ respectively. The mismatch target $(1-u^2)^n=(1-2r)^n$ has $M=2n$. Their values lie between zero and $e^{-Mp_o}$. The exact upper-score constructions of the preceding section attain their respective leading coefficients and $\log M/\log n\to1$. Thus, writing each infimum in its own counted interface units,
+
+$$
+\begin{aligned}
+R_Z(n;(1-x)^n)&\sim \frac{A^2}{2\pi}\log^2 n,\\
+R_Z(n;(1-u^2)^n)&\sim \frac{A^2}{2\pi}\log^2 n,\\
+R_{\mathrm{mismatch}}(n;(1-u^2)^n)&\sim \frac{A^2}{4\pi}\log^2 n .
+\end{aligned}
+$$
+
+Arbitrary operations on the commuting decoded Z-erased states are included, since sampling their basis bits and supplying the sampled basis states exactly simulates their density operators on each independent request. The full quantum pure-copy and common-history pair optima still have their distinct bounds from the preceding sections. The new leading constants concern the commuting or explicitly measured bit interfaces.
+
 ## Equal and unequal end values of smooth scaled profiles {#ou-scaled-phase-profile-costs}
 
 Let $0<\beta\le1$, $F\in C^{1,\beta}(\mathbb R)$ be real and constant with values $c_+,c_-$ outside some bounded interval on the positive and negative sides. Suppose $F$ is nonconstant and consider the exact mean $F(L/\gamma_o)$ for $L\to\infty$ under the same original law. On pure, X-erased and full common-history pair sources,

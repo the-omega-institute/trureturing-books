@@ -94,6 +94,93 @@ $$
 
 对 $f_n=(1-u^2)^n$ 取 $m=2n,p=x$，利用 $(1-2x)^2=1-u^2$。纯及 Z 擦除分数由此达到主导乘积 $A^2\log^2 n/(2\pi)$。取 $m=n,p=r$，仅用不匹配位即达到每接受对 $A^2\log^2 n/(4\pi)$。X 擦除源也由阶乘分数及反向指标[检查点构造](appendix-g-native-relative-rotation.md#ou-native-erased-x-survival-cone)结合 (3) 得阶 $\Theta(\log^2 n)$。对 $(1-x)^n$，直接上限 Z 生存达到 $A^2\log^2 n/(2\pi)$。显示协议的上界系数及下界系数 (3) 给出最优值主导常数的区间。
 
+## 停止稀有位评分的精确主导系数 {#ou-rare-bit-survival-exact-leading-cost}
+
+**MODEL / ARGUED** 对同一有符号算术律，以 $w_o=A/(b^2+\gamma_o^2)$ 表示出现项质量，以 $p_o$ 表示计数独立位的条件泄漏概率。设 $0<p_o<1$、$p_o=h(|\gamma_o|)$，其中 $h$ 最终严格递减且 $h(t)=\kappa/t^2+O(t^{-4})$、$\kappa>0$。任意固定目标尺度上，同一个参数无关因果算法允许任意私有随机性、几乎必然有限的停止时刻及实数值输出，且必须在每个出现项上具有精确条件均值。不供应出现项标签。定义
+
+$$
+U_k=\sum_o w_o(1-p_o)^k,\qquad K_k=\sum_{j=0}^{k-1}U_j,\qquad
+D=\frac{A}{4\pi\sqrt\kappa},\qquad G=2\pi D^2=\frac{A^2}{8\pi\kappa},
+$$
+
+其中 $U_0=1$、$K_0=0$。对直接生存 $(1-p_o)^M$，该位接口无额外有符号分数限制的精确主导最优值为 $G\log^2 M$。上节生存目标以各自尺度与源单位也满足同一结论。以下证明仅用原离散出现项律给出全部可行停止算法的一致下界。
+
+### 全零历史上的有限和不等式
+
+将全部独立私有随机性包含于种子中。在假设的全零位历史上，此种子规定计数 $J$ 及终端分数 $Y_0$，起初允许 $J$ 为无穷。令 $C=\mathbb E_w T$、$S=\mathbb E_wY^2$、$V=\operatorname{Var}_wY$ 有限。上述生存渐近式给出 $U_k\sim D\sqrt\pi\log k/\sqrt k$、$K_k\sim2D\sqrt\pi\sqrt k\log k$。特别地 $K_kU_k\sim G\log^2 k$，且存在正常数 $c$，使 $k\ge1$ 时 $U_k\ge c/(1+\sqrt k)$、$K_k\ge c\sqrt k$。
+
+对每个实际 $p$，至首次一位（包括该位）且以 $J$ 为上限时的期望调用数为 $\mathbb E_R\sum_{j<J}(1-p)^j$，其中 $R$ 为种子律。它不超过全部计数。对出现项求和得 $C\ge\mathbb E_R K_J$。故 $J<\infty$ 几乎必然且 $\mathbb E_R\sqrt J<\infty$。全零终端贡献同样给出 $S\ge\mathbb E_R[Y_0^2 U_J]$。与 $U_J$ 的界应用 Cauchy–Schwarz 得 $\mathbb E_R|Y_0|<\infty$，包括 $J=0$ 的种子。
+
+若精确目标在 $p_o\to0$ 时的边界值为 $a$，则 $\mathbb E_RY_0=a$。为仅从实际输入精确性证明此式，由零点计数的部分求和及 $w_o/\sqrt{p_o}\sim A/(\sqrt\kappa|\gamma_o|)$，任意 $\epsilon>0$ 均有 $\sum_{p_o<\epsilon}w_o/\sqrt{p_o}=\infty$。因此 $S$ 有限供应一列实际 $p_o\to0$，沿其有 $\sqrt{p_o}\mathbb E_oY^2\to0$。至少观测到一个取值为一的位的概率为 $\mathbb E_R[1-(1-p_o)^J]\le\sqrt{p_o}\mathbb E_R\sqrt J$，因为 $1-(1-p)^j\le\min(1,jp)\le\sqrt{jp}$。由 Cauchy–Schwarz，这些历史的均值贡献沿所选序列趋于零。全零历史均值 $\mathbb E_R[Y_0(1-p_o)^J]$ 由支配收敛趋于 $\mathbb E_RY_0$。序列上的精确性证明边界恒等式。
+
+对任意 $p\in(0,1)$ 定义
+
+$$
+H(p)=\sup_{k\ge1}\frac{[1-(1-p)^k]^2}{K_kU_k}.
+$$
+
+对任意实际出现项有限子集 $\mathcal B$ 置
+
+$$
+L_{\mathcal B}=\sum_{o\in\mathcal B}\frac{w_o|a-f_o|}{\sqrt{p_o}},
+\qquad W_{\mathcal B}=\sum_{o\in\mathcal B}\frac{w_o\sqrt{H(p_o)}}{\sqrt{p_o}}.
+$$
+
+则每个精确有限成本有限方差算法满足
+
+$$
+CV\ \ge\ \left(\frac{L_{\mathcal B}}{1+W_{\mathcal B}}\right)^2.
+\tag{R1}
+$$
+
+为证此式，以实际整体均值 $\mu=\mathbb E_wY$ 中心化，令 $Z=Y-\mu$、$Z_0=Y_0-\mu$、$v_o=\mathbb E_oZ^2$。前述正贡献给出 $C\ge\mathbb E_R K_J$、$V\ge\mathbb E_R[Z_0^2 U_J]$。故由 Cauchy–Schwarz，$\Delta(p)=\mathbb E_R[Z_0(1-(1-p)^J)]$ 满足 $|\Delta(p)|^2\le CV H(p)$，其中省略零计数项。令 $E$ 为停止前至少观测到一个取值为一的位的事件，$e_o=\mathbb E_o[Z\mathbf1_E]$。因果性与独立位通过期望一位数给出 $\Pr_o(E)\le p_o\mathbb E_oT$。从而
+
+$$
+\sum_o w_o\frac{|e_o|}{\sqrt{p_o}}\le
+\sum_o w_o\sqrt{v_o\mathbb E_oT}\le\sqrt{CV}.
+$$
+
+精确均值为 $f_o-\mu=\mathbb E_R[Z_0(1-p_o)^J]+e_o$。由 $\mathbb E_RZ_0=a-\mu$ 得 $\Delta(p_o)=a-f_o+e_o$。将所得绝对值界乘以 $w_o/\sqrt{p_o}$ 并在 $\mathcal B$ 上求和即证 (R1)。
+
+### 尖锐小概率核与渐近最优值
+
+生存计数推出
+
+$$
+H(p)\sim\frac1{G\log^2(1/p)}\qquad(p\downarrow0).
+\tag{R2}
+$$
+
+事实上 $\inf_{k\ge1}K_kU_k>0$。任取固定 $0<\delta<1$，对 $k\le p^{-(1-\delta)}$，定义比值的分子至多为 $p^{2\delta}$。对更大的 $k$ 则一致有 $K_kU_k\ge(G-o(1))(1-\delta)^2\log^2(1/p)$，且分子至多为一。令 $\delta\downarrow0$ 得渐近上界。取 $k=\lceil\log(1/p)/p\rceil$ 得匹配渐近下界，因为 $(1-p)^k\le p$ 且 $\log k/\log(1/p)\to1$。
+
+考察任意精确目标族 $f_{M,o}$，其中每个固定 $M$ 的零极限值为一，且对每个固定 $0<\alpha<\beta<1$，在实际带 $M^{-\beta}\le p_o\le M^{-\alpha}$ 上一致趋于零。令 $R(M)$ 为其精确停止算法的原 $CV$ 下确界。则
+
+$$
+\liminf_{M\to\infty}\frac{R(M)}{\log^2 M}\ge G .
+\tag{R3}
+$$
+
+对上述有限带 $\mathcal B_M$，部分求和给出
+
+$$
+T_M=\sum_{o\in\mathcal B_M}\frac{w_o}{\sqrt{p_o}}
+\sim\frac{D}{2}(\beta^2-\alpha^2)\log^2 M.
+$$
+
+绝对高度端点为 $\sqrt\kappa M^{\alpha/2}(1+o(1))$ 及 $\sqrt\kappa M^{\beta/2}(1+o(1))$。此带上一致有 $w_o/\sqrt{p_o}\sim A/(\sqrt\kappa|\gamma_o|)$。对光滑有符号计数密度 $\log(t/(2\pi))/\pi$ 积分得显示的系数，其 $O(\log H)$ 计数余项由部分求和贡献低阶项，包括端点。故 $T_M/\log M\to\infty$。目标条件给出 $L_{\mathcal B_M}=(1-o(1))T_M$，而 (R2) 给出 $W_{\mathcal B_M}\le(1+o(1))T_M/(\sqrt G\,\alpha\log M)$。代入 (R1) 得 $\liminf\sqrt{R(M)}/\log M\ge\sqrt G\,\alpha$，因为每个误差项均独立于算法。取 $\alpha\uparrow1$ 且 $\alpha<\beta<1$ 得 (R3)。
+
+对直接生存 $(1-p)^M$，上限生存的上界为 $K_MU_M(1-U_M)$，故 (R3) 精确。采用前述 X/Z 坐标记号，Z 擦除访问下目标 $(1-x)^n$ 及 $(1-u^2)^n=(1-2x)^{2n}$ 分别以 $M=n$、$M=4n$ 满足带条件。不匹配目标 $(1-u^2)^n=(1-2r)^n$ 取 $M=2n$。其值介于零与 $e^{-Mp_o}$ 之间。上节精确上界分数构造达到各自主导系数，且 $\log M/\log n\to1$。因此按各接口自身的计数单位书写下确界，
+
+$$
+\begin{aligned}
+R_Z(n;(1-x)^n)&\sim \frac{A^2}{2\pi}\log^2 n,\\
+R_Z(n;(1-u^2)^n)&\sim \frac{A^2}{2\pi}\log^2 n,\\
+R_{\mathrm{mismatch}}(n;(1-u^2)^n)&\sim \frac{A^2}{4\pi}\log^2 n .
+\end{aligned}
+$$
+
+这里涵盖在对易解码 Z 擦除态上的任意操作，因为每次独立调用时抽取其基位并供应所抽取的基态可精确模拟其密度算子。完整量子纯副本及共同历史对的最优值仍具有前述各自下、上界。新的主导常数针对对易或显式测位的接口。
+
 ## 光滑尺度轮廓的相同与不同端值 {#ou-scaled-phase-profile-costs}
 
 设 $0<\beta\le1$，实 $F\in C^{1,\beta}(\mathbb R)$ 在某有界区间之外的正、负两侧分别为常数 $c_+,c_-$。设 $F$ 非常数，考察同一原律下 $L\to\infty$ 时的精确均值 $F(L/\gamma_o)$。在纯、X 擦除及完整共同历史对源上，
