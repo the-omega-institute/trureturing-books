@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1043ced7d6f3f152def4a30c711ff1c2e83b1254",
-  "pinned_at": "2026-12-06T12:26:27Z",
+  "commit": "c90bdeb373cf1c9de391e9229e187491328ec998",
+  "pinned_at": "2026-12-06T12:59:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -32902,6 +32902,19 @@
       "statement_id": "sha256:28234e99ccae75036be060d04303a3ce9520c342b76ab9b4486ce63555a9f7a8",
       "line": 127,
       "signature": "theorem accepting_effects_iff {d : ℕ} (U : Op d) (L : ℝ) (A : Op d) (hA : A.PosSemidef) (hcover : (A + U * A * U).PosDef) (hL : 1 ≤ L) (hU : Uᴴ = U) (hUU : U * U = 1) : BalancedAcceptance A (U * A * U) L ↔ ¬ (L • A - U * A * U).PosDef",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshSideClockProjective.feasible_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshSideClockProjective",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshSideClockProjective.feasible_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4b4079d0e0886fd4dc57942a0a4cc573d0844758a41972bbda4056d5e7db680f",
+      "line": 258,
+      "signature": "theorem feasible_iff {d : ℕ} (L : ℝ) (B A : Op d) (hA : A.PosDef) (hB : B.PosDef) (hL : 1 ≤ L) : BalancedAcceptance A B L ↔ SpectralWidth L (relativeEigenvalues A B)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
