@@ -116,6 +116,8 @@
 
 同一对制备还能用一次控制区分。将上一节的有理门 $(3Z_2+4X_2)/5$ 作用于第二比特，再按计算基测量它。对 $s_+$ 读到零的概率为 $37/50$，对 $s_-$ 为 $1/2$。初始曲率预算相同，门后的概率相差 $6/25$。若把这些占用概率解释为时钟读数，还需要独立标定它们与固有时的关系。[精确矩阵复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f99b85d123bb097e9669b88cf5c2433382cb528e/experiments/quantum-geometry/README.md#entanglement-at-a-fixed-3913-world-operator-budget)
 
+物质波干涉实验中，还要分清哪一个物体走了两条路径。Overstreet 等人让铷原子波包分束，在局域放置的 1.25 kg 钨环附近测量相位。将大分束干涉仪的相移减去两台小分束干涉仪给出的中点相移估计，在钨环的两个位移 $R_x=4.31$ cm 和 $8.95$ cm 处，分别得到 $-125\pm24$ mrad 和 $-182\pm28$ mrad。这些相位来自原子两臂的干涉。在本节的双路径模型中，若引力源每次都占据一条确定路径，源态在两条路径之间的非对角元始终为零，捏合就没有可衰减的源相干项。要测量源的相干性，还须把源制备在两条路径的叠加态中，再做能分辨相位的读出。[论文图 2](https://doi.org/10.1126/science.abl7152) · [原始数据](https://doi.org/10.7910/DVN/O9IS7Y) · [相位复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba88ccc4cb5b9c62971641154128cc61a4a4bb49/experiments/quantum-geometry/replay/world-operator-gravity-phase-data.py)
+
 ---
 
 ## 39.13.2 五大百年量子引力死结的同源几何消解 {#sec-ch39-43-2}
@@ -211,6 +213,8 @@
    若制备装置固定一个未知的沃尔什标签并反复独立制备，最优判别是逐份读出沃尔什标签，再选出现次数最多的标签。剩余相干 $\delta=1-\eta$ 趋于零时，把误判率压到任意固定的 $0<e<7/8$ 所需的副本数按 $\delta^{-2}$ 增长。完全捏合时，任意份数的最优标签判别率仍为 $1/8$。这一重复制备模型给出的是标签辨识的样本代价。 [有限副本计数与误差界](https://github.com/the-omega-institute/trureturing-experiments/tree/1ab3c6ca5547db250f6724bfb89b92f6b9dbb4c5/experiments/quantum-geometry/world-operator-walsh-copies)。
 
    若观测者只得到一个由翻转标签生成的经典记录，且记录至多取 $m$ 个值，$1\le m\le8$，则这个有限信道对系统与参考系的最优纠缠保真度为 $1-(8-m)\eta/8$。沃尔什翻转在迹内积下彼此正交，所以对每个记录，任何量子恢复的保真度贡献都受该记录与最可能翻转的联合概率所限。施行这个最可能的翻转便达到上界。完全捏合时，保真度为 $m/8$，因此精确恢复需要八个可区分的记录值。 [记录预算与有理数复算](https://github.com/the-omega-institute/trureturing-experiments/tree/5b6cb9b2532a4bbd145a15a817c115fb143801d0/experiments/quantum-geometry/world-operator-phase-record)。
+
+   若允许保留量子寄存器并联合解码，八维部分捏合可以用三能级系统可逆地实现。寄存器初始为 $I_3/3$，计算基底的八个状态分别控制八个 Hesse 射线上的相位旋转。只读系统时得到同一个捏合信道，保有联合输出时施加逆算符即可恢复原态及其与参考系的关联。参见[可逆三能级捏合的冻结定理](lean:D5/S3/Quantum/Measurement/Dephasing/HesseQutritReversiblePinching.qutrit_reversible_partial_pinching)。对任何实现该边缘信道且存在量子左逆的扩展，若寄存器维数为 $m$，纯输入的联合输出秩至多为 $m$，约化后的秩至多为 $m^2$。均匀相干输入在 $0<\eta\le1$ 时约化秩为 $8$，所以 $m\ge3$。$\eta=0$ 时，保留一维寄存器即可。辐射是否提供这种联合解码所需的关联，仍由视界动力学决定。 [三维寄存器的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/543617da092d47d141b0e0d4e9779baf545350dd/experiments/quantum-geometry/world-operator-qutrit-record)。
 
 下表汇总五大量子引力百年死结的传统连续统症结与 `RFOG` 世界算符候选机制：
 

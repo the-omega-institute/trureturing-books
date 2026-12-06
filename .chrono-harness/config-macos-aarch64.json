@@ -1266,7 +1266,8 @@
       "The fresh installer uses the selected host Python runtime and its standard library to install and execute the locked wheels.",
       "The template command starts through the selected tbook Python environment.",
       "The compiled projection runs site publication tests in the selected Python environment.",
-      "The inventory replay runs Node and Python to exercise the installed publication planner on the selected checkout."
+      "The inventory replay runs Node and Python to exercise the installed publication planner on the selected checkout.",
+      "The native three-query check uses the host Python standard library, venv and pip, and system libraries loaded by NumPy. Their contents have not been verified for this operation."
     ],
     "bindings": [
       {
@@ -1846,6 +1847,15 @@
         "inputs": [
           "input:copier-replay-wheels"
         ]
+      },
+      {
+        "id": "native-three-query-python",
+        "consumer": "test:native-three-query",
+        "kind": "hash-checked-python-replay",
+        "inputs": [
+          "tool:sh",
+          "tool:python3"
+        ]
       }
     ],
     "scope": "selected-tests",
@@ -1956,6 +1966,13 @@
             "copier-install-toolchain",
             "execution-environment",
             "copier-installer-wheels"
+          ]
+        },
+        {
+          "consumer": "test:native-three-query",
+          "domains": [
+            "python-wheel-installation",
+            "host-python-and-native-libraries"
           ]
         }
       ],
@@ -2184,6 +2201,22 @@
             "copier-installer-wheels"
           ],
           "reason": "Pip verifies each permitted binary distribution against the registered lock."
+        },
+        {
+          "consumer": "test:native-three-query",
+          "domain": "python-wheel-installation",
+          "state": "bound",
+          "bindings": [
+            "native-three-query-python"
+          ],
+          "reason": "The registered shell starts Python and pip verifies the selected wheels against the Git-tracked native-three-query requirements file."
+        },
+        {
+          "consumer": "test:native-three-query",
+          "domain": "host-python-and-native-libraries",
+          "state": "unresolved",
+          "bindings": [],
+          "reason": "The native three-query check uses the host Python standard library, venv and pip, and system libraries loaded by NumPy. Their contents have not been verified for this operation."
         }
       ]
     }
