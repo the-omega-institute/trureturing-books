@@ -49,6 +49,401 @@ $$
 
 `ARGUED` 令 $G$ 为有理单位四元数群，$K$ 为三条有理坐标圆生成的子群，观测类为 $gK$。如果只保留那些能逐槽替换的原有等价，最终还能把哪些有理状态视作同一个？单位元的等价类须是包含于 $K$ 的正规子群，最大的一个是所有共轭的交 $\bigcap_{g\in G}gKg^{-1}$。这里它恰为 $\{1,-1\}$。取其中元素 $x$，设最小公分母为 $D$。分别用 $r=(1+2i+2j)/3$ 和 $s=(1+2i+2k)/3$ 反复共轭。取任一 $t=r,s$，则 $t^{-n}xt^n$ 的坐标分母整除 $D3^{2n}$，而每项属于 $K$，分母与 3 互素。因此分母都整除 $D$。单位球上这样的格点有限，某两个共轭相等，于是 $x$ 与 $t$ 的某个正幂交换。为查这个幂的轴，置 $U_n=3^n(t^n+t^{-n})$。由 $t+t^{-1}=2/3$，有 $U_0=U_1=2$、$U_{n+2}=2U_{n+1}-9U_n$，故 $n\ge1$ 时 $U_n\equiv2^n\pmod3$。正幂若为实数就只能是 $\pm1$，这将使 $3\mid U_n$。所以两个幂分别保有 $i+j$ 和 $i+k$ 方向的非零虚部。与两者都交换的 $x$ 只能是实数，因为四元数交换要求虚部叉积为零。反过来，中心符号确实属于 $K$。在商 $G/\{\pm1\}$ 中把 $x$ 与 $-x$ 视为同一类，得到原观测等价中最粗的可替换细化。 [核的计算与有理数例子](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366483900)
 
+### 合并哪些有理观测类，才能定义三元输运？ {#ou-rational-coordinate-circle-normal-closure}
+
+`ARGUED` 若允许合并原有的观测类，三坐标圆的最小正规包恰由奇分母与模四条件刻画，商群为 $A_4$。这给出 [D.7 的三元下降问题](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent)的最细可复合粗化。证明先计算二进局部群，再用 Segev–Seitz 证明的 Margulis–Platonov 定理回到抽象有理群，最后用有理代表元覆盖全部十二类。以下是书面推导，未在本书形式化；所引文献定理只承担明确写出的正规子群步骤。
+
+#### 有符号载体与精确结论 {#ou-rational-circle-closure-statement}
+
+令
+
+$$
+D=(-1,-1)_{\mathbb Q}
+ =\mathbb Q\langle i,j\rangle/(i^2=j^2=-1,\ ij=-ji),
+\qquad k=ij.
+$$
+
+对 $q=a+bi+cj+dk$，记
+
+$$
+\bar q=a-bi-cj-dk,\qquad
+\nu(q)=q\bar q=a^2+b^2+c^2+d^2.
+$$
+
+由 $\overline{qr}=\bar r\bar q$ 及 $r\bar r=\nu(r)$ 为标量，有 $\nu(qr)=q(r\bar r)\bar q=\nu(q)\nu(r)$。因此范数一元素的逆是 $\bar q$。取
+
+$$
+G=\mathrm{SL}_1(D)(\mathbb Q)=\{q\in D:\nu(q)=1\},\qquad
+T_e=\{a+be:a,b\in\mathbb Q,\ a^2+b^2=1\}
+\quad(e=i,j,k),
+$$
+
+并令 $K=\langle T_i,T_j,T_k\rangle$。这里保留符号，起初 $q,-q$ 是不同元素。令 $M=\langle\!\langle K\rangle\!\rangle_G$ 为抽象正规包，即 $K$ 元素及其逆的共轭所成的有限乘积群；此定义不取任何拓扑闭包。
+
+记 $\mathbb Z_{(2)}=\{a/b:a,b\in\mathbb Z,\ b\text{ 为奇数}\}$，模四约化用奇分母在 $\mathbb Z/4\mathbb Z$ 中的逆。定义
+
+$$
+Q_8=\{\pm1,\pm i,\pm j,\pm k\},\qquad
+N=\{q\in G:q\in\mathbb Z_{(2)}^4,\ q\bmod4\in Q_8\bmod4\}.
+\tag{C1}
+$$
+
+要证明的精确结论为
+
+$$
+M=N,\qquad G/N\simeq V_4\rtimes C_3\simeq A_4,
+\tag{C2}
+$$
+
+其中 $C_3$ 的生成元循环置换 $V_4$ 的三个非单位元，且有理点已经满射到全部十二类。令
+
+$$
+u=\frac{1+i+j+k}{2},\qquad c=uN.
+\tag{C3}
+$$
+
+原生卦旋子和双侧门沿用如下定义：
+
+$$
+u_\sigma=\frac{1+\sigma_1i+\sigma_2j+\sigma_3k}{2},\qquad
+H_{\sigma,\tau}(q)=u_\sigma q u_\tau^{-1},
+\qquad \sigma,\tau\in\{\pm1\}^3.
+\tag{C4}
+$$
+
+八卦各有四枚落在 $c,c^{-1}$ 中。64 个标签在商上只给出四个不同的映射
+
+$$
+F_{a,b}(x)=c^a x c^{-b},\qquad a,b\in\{1,-1\},
+\tag{C5}
+$$
+
+每个映射恰有十六个标签。这些映射生成忠实的 $C_3\times C_3$ 作用，轨道大小为三和九。下文分别证明群的分类与这个特定控制作用，避免把整个非交换堆与原生门的次序混为一谈。
+
+#### 所用正规子群定理及其假设 {#ou-rational-circle-closure-mp}
+
+所用 Margulis–Platonov 结论如下。设 $F$ 为代数数域，$D_F$ 为其上的有限维中心除代数，$\mathbf G=\mathrm{SL}_{1,D_F}$。令 $S$ 是使 $\mathbf G$ 在 $F_v$ 上各向异性的非阿基米德位的有限集合，并取对角映射
+
+$$
+\delta:\mathbf G(F)\longrightarrow\prod_{v\in S}\mathbf G(F_v).
+$$
+
+每个非中心抽象正规子群 $L\triangleleft\mathbf G(F)$ 都等于 $\delta^{-1}(W)$，其中 $W$ 是该乘积的开正规子群；$S$ 为空时目标取平凡群。这里不要求 $L$ 有限指数。出处为 Yoav Segev 与 Gary M. Seitz，*Anisotropic groups of type $A_n$ and the commuting graph of finite simple groups*，*Pacific Journal of Mathematics* **202**(1)（2002），125–225 页：[10.2140/pjm.2002.202.125](https://doi.org/10.2140/pjm.2002.202.125)。完整 MP 陈述在第 125 页，定理 2 在第 126 页证明 $\mathrm{SL}_{1,D_F}$ 情形。[出版社原文](https://msp.org/pjm/2002/202-1/pjm-v202-n1-p07-s.pdf)
+
+在这里 $F=\mathbb Q$。$D$ 中与 $i,j$ 都交换的元素只能为标量，故其中心为 $\mathbb Q$，维数为四。非零有理四元数的范数为正，逆为 $\bar q/\nu(q)$，故 $D$ 是次数二的除代数。它在代数闭包上为二阶矩阵代数，范数一代数群因而是 $\mathrm{SL}_2$ 的内形式，即绝对几乎单、单连通的 $A_1$ 型群。
+
+局部各向异性位也须核对。在 $2$ 处，若非零四平方向量的和为零，可缩放成二进整坐标且至少一项为奇。模四迫使四项全奇，平方和却模八余四，矛盾。因此范数在 $\mathbb Q_2$ 上各向异性，$D\otimes\mathbb Q_2$ 为除代数。
+
+对奇素数 $p$，平方剩余集合 $\{x^2\}$ 与 $\{-1-y^2\}$ 各有 $(p+1)/2$ 个元素，必相交。解 $x^2+y^2=-1\bmod p$ 中至少一坐标非零，相应导数 $2x$ 或 $2y$ 为单位。固定另一变量，记所得多项式为 $f$。若 $f(x_n)\equiv0\bmod p^n$，唯一选择数位 $a_n\bmod p$ 使 $f(x_n)/p^n+f'(x_n)a_n\equiv0\bmod p$，置 $x_{n+1}=x_n+p^na_n$。导数仍为单位，Taylor 展开给出 $f(x_{n+1})\equiv0\bmod p^{n+1}$。逐次差的 $p$ 进范数至多 $p^{-n}$，故在完备环 $\mathbb Z_p$ 中收敛，由多项式连续性得到精确的 $x^2+y^2=-1$。此时矩阵
+
+$$
+i\longmapsto\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+j\longmapsto\begin{pmatrix}x&y\\y&-x\end{pmatrix}
+$$
+
+满足 $i^2=j^2=-I$、$ij=-ji$。$I$ 为标量，$i$ 为非零斜对称矩阵，而 $j,ij$ 在对称迹零矩阵中的系数行列式为 $-(x^2+y^2)=1$，故这四个矩阵线性无关。因此 $D\otimes\mathbb Q_p\simeq M_2(\mathbb Q_p)$，范数一群是各向同性的 $\mathrm{SL}_2(\mathbb Q_p)$。
+
+次数二除代数与范数一群各向异性的对应不要求剩余特征为奇。分裂代数给出 $\mathrm{SL}_2$ 的对角分裂环面。反过来，在这里所用的无限零特征域上，若范数一群含非平凡分裂环面，它在分裂后的二维表示上有非零、互为相反数的两个权。可取一个域上点，使两特征值为 $t,t^{-1}\in F$，且 $t\ne\pm1$。约化特征恒等式 $(q-t)(q-t^{-1})=0$ 在除代数中迫使 $q=t$ 或 $t^{-1}$，其范数分别为 $t^2,t^{-2}$，均非一，矛盾。这说明 $2$ 处的群确实各向异性。实位也由正范数给出各向异性，但定理的集合只含非阿基米德位。因此
+
+$$
+S=\{2\}.
+\tag{C6}
+$$
+
+$M$ 按定义正规，且含有不与 $j\in G$ 交换的 $i$，所以非中心。上述定理遂给出
+
+$$
+M=G\cap W\quad\text{其中 }W\triangleleft G_2\text{ 为开正规子群},\qquad
+G_2=\{q\in D\otimes\mathbb Q_2:\nu(q)=1\}.
+\tag{C7}
+$$
+
+拓扑群的开子群也是闭的，因为补集是其余开陪集之并。这个闭性将把下面的局部逼近转成抽象有理群中的包含关系。
+
+#### 二进局部子群 {#ou-rational-circle-closure-local}
+
+在 $D\otimes\mathbb Q_2$ 中，取 $\mathcal L=\mathbb Z_2[1,i,j,k]$，令
+
+$$
+H_2=G_2\cap\mathcal L,\qquad
+J_2=\{q\in H_2:q\bmod4\in Q_8\bmod4\}.
+\tag{C8}
+$$
+
+$\mathcal L$ 对乘法和共轭封闭，故 $H_2$ 为子群，且为闭集。模四同余也是闭条件，故 $J_2$ 闭。下标表示局部群，并非模二约化。
+
+##### 整坐标群的三个陪集
+
+每个 $q\in G_2$ 或属于 $H_2$，或可写成
+
+$$
+q=(a+bi+cj+dk)/2,\qquad a,b,c,d\in\mathbb Z_2\text{ 全奇}.
+\tag{C9}
+$$
+
+若 $q$ 非整，取使 $2^mq$ 为整的最小正整数 $m$。四坐标平方和为 $2^{2m}$，且至少一坐标奇。模四迫使全部奇，模八的平方和为四，因此 $m=1$。这也排除了更低的负坐标赋值。
+
+令 $v=i+j+k$，则 $v^2=-3$，所以 $\nu(u)=1$ 且
+
+$$
+u^2=(-1+i+j+k)/2,\qquad u^3=-1.
+\tag{C10}
+$$
+
+直接相乘得 $uiu^{-1}=j$、$uju^{-1}=k$、$uku^{-1}=i$，故 $u$ 正规化 $H_2$。对 (C9) 中的 $q$，$u^{-1}q$ 以四为公分母的四个分子为
+
+$$
+a+b+c+d,\quad b-a+c-d,\quad c-a+d-b,\quad d-a+b-c.
+$$
+
+它们模四相同，因为各项与首项之差为两个奇数之和的负二倍。$uq$ 的分子为
+
+$$
+a-b-c-d,\quad a+b+d-c,\quad a+c+b-d,\quad a+d+c-b,
+$$
+
+也彼此模四相同。两列首项均为偶数，和为 $2a\equiv2\bmod4$，故恰有一整列被四整除。于是 $u^{-1}q,uq$ 恰有一个属于 $H_2$。由 $u^{-1}=-u^2$ 和 $-1\in H_2$，得到
+
+$$
+G_2=H_2\ \sqcup\ uH_2\ \sqcup\ u^2H_2.
+\tag{C11}
+$$
+
+$u,u^2$ 均非整，且 $u^{-1}u^2=u\notin H_2$，故三陪集互异。结合正规化，$H_2\triangleleft G_2$，指数为三。这是[有理象限路径三类计算](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-rational-quarter-path-three-classes)在局部群上的对应计算。
+
+##### $H_2$ 内的四类
+
+记约化映射为 $\rho_4:\mathcal L\to\mathcal L/4\mathcal L$；$\bar q$ 仍只表示四元数共轭。取
+
+$$
+\mathcal B=\{1,\ 1+2(i+j),\ 1+2(j+k),\ 1+2(k+i)\}
+\subset\mathcal L/4\mathcal L.
+\tag{C12}
+$$
+
+乘法中的交叉项都含因子四，故乘积就是三个二倍虚坐标系数的模二相加。于是 $\mathcal B$ 为四元群，与下列加法群相同：
+
+$$
+E=\{(\epsilon_i,\epsilon_j,\epsilon_k)\in\mathbb F_2^3:
+\epsilon_i+\epsilon_j+\epsilon_k=0\}.
+\tag{C13}
+$$
+
+坐标单位共轭只改变虚坐标的符号，而模四有 $2=-2$，所以 $\mathcal B$ 与 $Q_8\bmod4$ 交换，两者交集为 $\{1\}$。
+
+对 $h\in H_2$，范数方程模四说明恰有一个奇坐标。唯一选择一个 $Q_8$ 元素左乘，使该坐标成为标量且模四余一，其余坐标为偶。再模八，三个虚坐标中模四余二的恰有零个或两个。因此
+
+$$
+\rho_4(h)\in(Q_8\bmod4)\mathcal B.
+\tag{C14}
+$$
+
+两群交换且交集平凡，故分解唯一，$Q_8\bmod4$ 在 $H_2$ 的约化像中正规，因而 $J_2\triangleleft H_2$。
+
+四个 $\mathcal B$ 因子都有有理提升。取
+
+$$
+w=\frac{-1+2j-2k}{3}.
+\tag{C15}
+$$
+
+其范数为 $(1+4+4)/9=1$，且 $3^{-1}=3\bmod4$ 给出余数 $1+2(j+k)$。共轭 $uwu^{-1},u^2wu^{-2}$ 给出另两个非零余数。因此
+
+$$
+H_2/J_2\simeq\mathcal B\simeq E\simeq V_4.
+\tag{C16}
+$$
+
+$u$ 的共轭保持 $Q_8\bmod4$ 并循环 $\mathcal B$ 的三个非单位元，故正规化 $J_2$。由 (C11)，$J_2\triangleleft G_2$。商中的 $uJ_2$ 由 (C10) 为三阶，非整性保证其非平凡，故给出 (C16) 的补群。因此
+
+$$
+G_2/J_2\simeq E\rtimes_\alpha\mathbb Z/3\mathbb Z,\qquad
+\alpha(\epsilon_i,\epsilon_j,\epsilon_k)=(\epsilon_k,\epsilon_i,\epsilon_j),
+\tag{C17}
+$$
+
+其乘法为
+
+$$
+(v,t)(z,s)=(v+\alpha^t z,t+s).
+\tag{C18}
+$$
+
+这是十二元群 $A_4$：依次将 $wJ_2,uwu^{-1}J_2,u^2wu^{-2}J_2$ 映到 $(12)(34),(13)(24),(14)(23)$，将 $uJ_2$ 映到 $(234)$。后者的共轭按同一次序循环这三个双换位，因而给出上述半直积的同构。
+
+##### 三坐标圆群的精确局部闭包 {#ou-rational-circle-closure-approximation}
+
+先证 $K\subset J_2$。对有理坐标圆元素，清分母得到本原整数式 $A^2+B^2=C^2$、$C>0$。若 $C$ 为偶，模四迫使 $A,B$ 全偶，矛盾。因此 $C$ 为奇，$A,B$ 恰有一个奇；模八又迫使偶坐标被四整除。故模四余数为 $\pm1,\pm e$ 之一。这包括零坐标和极点 $\pm1,\pm e$。全部生成元及其有限乘积的余数均在 $Q_8\bmod4$，所以属于 $J_2$。
+
+再给每个 $x\in J_2$ 构造 $K$ 中的有限词逼近。取 $g_2\in Q_8\subset K$ 使 $g_2\equiv x\bmod4$。归纳设 $r\ge2$、$g_r\in K$ 且 $g_r\equiv x\bmod2^r$，则
+
+$$
+g_r^{-1}x=1+2^r z,\qquad z\in\mathcal L.
+$$
+
+范数一条件给出
+
+$$
+\operatorname{Re}z=-2^{r-1}\nu(z).
+\tag{C19}
+$$
+
+因此标量下一数位为零，三个虚部数位则可任取。对 $e=i,j,k$，置 $t_r=2^{r-1}$，取有理圆元素
+
+$$
+C_{e,r}=\frac{1-t_r^2+2t_r e}{1+t_r^2}\in T_e.
+$$
+
+恒等式 $(1-t^2)^2+4t^2=(1+t^2)^2$ 给出其范数一，分母为奇，且
+
+$$
+C_{e,r}\equiv1+2^r e\pmod{2^{r+1}}.
+\tag{C20}
+$$
+
+实部与一之差为 $-2t_r^2/(1+t_r^2)$，赋值 $2r-1\ge r+1$；虚部为 $2^r/(1+2^{2r-2})\equiv2^r\bmod2^{r+1}$。初始 $r=2$ 也满足这些界，标量差的赋值为三。
+
+选择 $\epsilon_e\in\{0,1\}$ 匹配 $z\bmod2$ 的三个虚部数位，置
+
+$$
+g_{r+1}=g_r C_{i,r}^{\epsilon_i}C_{j,r}^{\epsilon_j}C_{k,r}^{\epsilon_k}.
+$$
+
+两个修正项的交叉积赋值至少为 $2r\ge r+1$，由 (C19)–(C20) 得 $g_{r+1}\equiv x\bmod2^{r+1}$。每个 $g_r$ 都是三坐标圆中的有限有理词，且 $x-g_r\in2^r\mathcal L$。最大坐标二进范数下的误差至多为 $2^{-r}$，故 $g_r\to x$。$J_2$ 闭且含 $K$，所以
+
+$$
+\overline K^{\,G_2}=J_2.
+\tag{C21}
+$$
+
+这一序列只证明局部闭包；它不把无限词当作 $K$ 的元素，也不要求有理点的极限仍有理。
+
+#### 两个全局包含关系与有理满射 {#ou-rational-circle-closure-global}
+
+由 $\mathbb Q\cap\mathbb Z_2=\mathbb Z_{(2)}$ 且模四约化一致，$G\cap J_2$ 恰为 (C1) 的 $N$。$J_2\triangleleft G_2$ 给出 $N\triangleleft G$，又有 $K\subset N$，由正规包的最小性得
+
+$$
+M\subseteq N.
+\tag{C22}
+$$
+
+反向用 (C7)：闭子群 $W$ 含 $M$，故含 $K$ 及其 (C21) 中的局部闭包 $J_2$。因此
+
+$$
+N=G\cap J_2\subseteq G\cap W=M.
+\tag{C23}
+$$
+
+这证明抽象有理群中的 $M=N$。同余逼近本身只给出 (C21)，此处的全局反向包含确实还用到了 MP 定理。
+
+限制局部商映射得到单射 $G/N\hookrightarrow G_2/J_2$。四个有理范数一代表元 $1,w,uwu^{-1},u^2wu^{-2}$ 已给出 $E$ 的全部元素。将它们分别右乘 $1,u,u^2$，得到 $E\times\mathbb Z/3\mathbb Z$ 中每一对 $(v,t)$ 的有理代表元。不同的 $t$ 由 (C11) 区分，同一 $t$ 的不同 $v$ 由 (C16) 区分。因此有理商已经满射，(C2) 成立。
+
+商映射也可显式读出。对 $q\in G$，唯一选择 $t\in\{0,1,2\}$ 使 $h=qu^{-t}\in H_2$，唯一分解 $\rho_4(h)=ab$，其中 $a\in Q_8\bmod4$、$b\in\mathcal B$，再把 $b$ 对应为 $v\in E$。于是 $qN\mapsto(v,t)$，乘法由 $u$ 的共轭给出 (C18)。这不仅是十二个标签，也规定了类的乘法。
+
+抽象等式保证 $N$ 元素是有限个坐标圆元素的共轭之积；证明没有给出词长上界或分解算法。逐位局部逼近本身不产生这一有限表达式。
+
+#### 泛性质、正规核与更大的纯单位群 {#ou-rational-circle-closure-universal}
+
+在 $G$ 上取堆运算 $[x,y,z]=xy^{-1}z$。堆是满足三元消去与结合恒等式的结构，这里各恒等式直接来自群运算。堆同余指使三个槽的运算都与等价代表元无关的等价关系。
+
+令 $L$ 为某个堆同余中的单位元类。由 $[a,1,b]=ab$、$[1,a,1]=a^{-1}$，$L$ 是子群。若 $a\sim1$，先得到 $ga\sim g$，再用 $[ga,g,1]$ 得 $gag^{-1}\sim1$，故 $L\triangleleft G$。若 $x\sim y$，则 $[1,x,y]=x^{-1}y\sim1$；反过来由 $[x,1,x^{-1}y]=y\sim[x,1,1]=x$ 得原等价。每类恰是 $xL$。每个正规子群反过来也由商群运算给出堆同余。
+
+[原生观测类](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent)为 $qK$，所以同余粗化原观测恰在 $K\subseteq L$ 时成立。此时 $N\subseteq L$。因而 $G/N$ 是原生关系的**最细可三元复合粗化**，而 $qN\mapsto qL$ 是与商映射交换、保持堆运算的唯一因子映射。更一般地，任何在各 $qK$ 上恒定的堆映射都唯一经过 $G/N$：用 $1$ 的像作为临时原点，将其变为群同态，其核就是含 $K$ 的正规子群。
+
+上面的[正规核计算](#ou-rational-coordinate-circle-normal-core)给出的是相反方向：$\operatorname{core}_G(K)=\{1,-1\}$ 是包含于 $K$ 的最大正规子群，提供最粗的可三元复合**细化**。自然满射为
+
+$$
+G/\{\pm1\}\longrightarrow G/K\longrightarrow G/N.
+$$
+
+中间的 $G/K$ 是承载原生门作用的观测集合，不承载不受限制的堆运算。已有不正规见证 $r=(1+2i+2j)/3$ 满足 $r^{-1}ir=(i+8j+4k)/9\notin K$，因为 $K$ 中分母都与三互素；该共轭却由正规性属于 $N$。所以 $K\subsetneq N$。
+
+另用 $R$ 表示由**全部**有理纯虚范数一四元数生成的群，以免与所引章节局部的 $K$ 混用。[三类标签](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-rational-quarter-path-three-classes)及[有理象限连通分支](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-rational-quarter-components)已给出 $R=G\cap H_2$、指数为三；其步允许任意有理纯单位，不限于三个坐标圆。这里 $w=((i+2j+2k)/3)i$ 为两个纯单位的乘积，故 $w\in R$，但 (C15) 的模四余数不在 $Q_8\bmod4$，所以 $w\notin N$。又有 $u\notin R$。因此
+
+$$
+K\subsetneq N\subsetneq R\subsetneq G,\qquad
+G/R\simeq C_3,\qquad R/N\simeq V_4.
+$$
+
+$R$ 的识别沿用该处的书面证明，(C2) 的证明不依赖它。分母与三互素的子群、模 $3^n$ 有限像、一般有理射线和实数完成载体也各有自己的定义，均不替代这里的 $G,K,N$。[D.7 的载体比较](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent)
+
+#### 原生门在十二类上的实际作用 {#ou-rational-circle-closure-native-action}
+
+沿用[原生卦旋子与 Hurwitz 群](https://github.com/the-omega-institute/trureturing-books/blob/8634470f75e67e59592e372cb20e6600b242f4ad/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)的定义。$u$ 正规化 $Q_8$、$u^3=-1\in Q_8$，且三陪集互异，所以
+
+$$
+\mathcal H=\langle Q_8,u\rangle=Q_8\sqcup Q_8u\sqcup Q_8u^2
+$$
+
+恰有 24 个元素，即八个轴向单位和十六个半整数单位。已有的 $\mathcal H/Q_8\simeq C_3$ 在此给出商作用：另十六个元素非整，故 $\mathcal H\cap N=Q_8$，其像恰为 $C=\langle c\rangle$，$c$ 为三阶。
+
+$Q_8u$ 中实部为正的四枚卦旋子是
+
+$$
+u,\quad -iu=\frac{1-i+j-k}{2},\quad
+-ju=\frac{1-i-j+k}{2},\quad -ku=\frac{1+i-j-k}{2}.
+$$
+
+它们的符号乘积 $\sigma_1\sigma_2\sigma_3=+1$，像为 $c$。取逆同时反转三个虚部符号，恰给出其余四卦，符号乘积为负、像为 $c^{-1}$。左、右各从指定类的四枚中选一枚，每个 $(a,b)$ 恰有十六个标签。$N$ 正规保证 (C4) 在商上良定义，诱导 (C5)。
+
+对任意 $r,s\in\mathbb Z/3\mathbb Z$，写 $F_{r,s}(x)=c^rxc^{-s}$。复合律为
+
+$$
+F_{r,s}\circ F_{t,z}=F_{r+t,s+z}.
+\tag{C24}
+$$
+
+在 (C18) 的坐标上，作用为
+
+$$
+F_{r,s}(v,t)=(\alpha^r v,t+r-s).
+\tag{C25}
+$$
+
+$v=0$ 时，三个 $C$ 元素构成传递轨道。$v\ne0$ 时，三个 $\alpha^r v$ 互异且遍历 $E\setminus\{0\}$，固定 $r$ 后改变 $s$ 又遍历第二坐标。因此另九个元素为一轨道，任意两点之间恰有一个 $(r,s)$，从而作用忠实。四个 (C5) 互异，且 $(1,1),(1,-1)$ 的行列式为 $-2=1\bmod3$，已生成 $(\mathbb Z/3\mathbb Z)^2$。这证明全部映射、标签与轨道计数。
+
+整个商堆仍非交换。对非零 $v=wN\in E$，有
+
+$$
+[c,1,v]=cv\ne vc=[v,1,c],
+$$
+
+因为 $\alpha v\ne v$。这给出法则 III 中次序敏感的存在性子句。但 (C24) 说明这些特定原生**变换**彼此交换。像依次为 $(a_j,b_j)$ 的词只作用为 $F_{\sum a_j,\sum b_j}$，和取模三，与词序无关。从 $1N$ 出发只能留在 $C$，末态为 $c^{\sum a_j-\sum b_j}$；九点轨道也由同一变换恒等式丢失词序。这项抹序已经来自已有 Hurwitz/$Q_8$ 计算：消去 $Q_8$ 后，两侧原生因子各落在同一循环子群。整个 $A_4$ 的非交换输入不恢复这些算子丢掉的次序。
+
+#### 读数、稠密纤维与有序缝合的边界 {#ou-rational-circle-closure-readouts}
+
+分类给出 [D.7 的三元下降](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent)所需的全局粗化及其确切信息损失。若要保留更多信息，正规核则给出相反方向的细化。这个十二元算术商不同于十二条射影 Hurwitz 射线：在 24 个 Hurwitz 单位上，它只留下三个类。
+
+原有有符号核为
+
+$$
+\kappa_\Omega(q,r)=\frac{1+\operatorname{Re}(\bar q r)}2.
+$$
+
+它不下降到 $G/N$。因为 $i\in T_i\subset N$，$1N=iN$，但 $\kappa_\Omega(1,1)=1$、$\kappa_\Omega(1,i)=1/2$；任何只依赖两个商类的函数都必须给出相同读数。因此不能从这个商继承原核的忠实保真、Gram 模型或秩五特征重构。另选核是额外的数据与论证义务。
+
+每个纤维在实弦拓扑下稠密。对每个坐标轴，参数式
+
+$$
+C_e(t)=\frac{1-t^2+2te}{1+t^2},\qquad t\in\mathbb Q,
+$$
+
+稠密覆盖实坐标圆：实参数连续覆盖除 $-1$ 外的圆，有理参数逼近任意实参数，而 $-1$ 本身在 $T_e$ 中。实坐标圆生成 $S^3$。具体写 $q=a+bj$，$a,b\in\mathbb C_i$、$|a|^2+|b|^2=1$，选 $\beta\in[0,\pi/2]$ 使 $\cos\beta=|a|$、$\sin\beta=|b|$，再选 $\alpha+\gamma,\alpha-\gamma$ 为非零 $a,b$ 的相位，则
+
+$$
+q=e^{i\alpha}(\cos\beta+j\sin\beta)e^{i\gamma}.
+$$
+
+$a$ 或 $b$ 为零时其相位任取，同式仍成立。分别用有理圆因子逼近这三个因子，有限乘法连续性给出 $K$ 在 $S^3$ 中稠密。因此每个 $qN\supset qK$ 都在 $S^3$ 及子空间 $G$ 中稠密。
+
+若 $f:G\to Y$ 在实弦拓扑下连续，$Y$ 为度量空间，且 $f$ 在各 $qN$ 上恒定，固定一个纤维，对任意 $y\in G$ 选其中收敛到 $y$ 的序列。常值像收敛到 $f(y)$，极限唯一，故 $f$ 全局恒定。两个稠密纤维的积也稠密，同理可证任何经过 $(G/N)^2$ 的连续两点读数恒定。异类之间的实弦距因而没有一致的正下界。这使用已有的实稠密性，未给出物理噪声估计。
+
+有序缝合仍使用[完整十二参考观测](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition)及必要的中心符号信息。十二参考记录在 $D^\times/\mathbb Q^\times$ 上单射，可以解码、按射影次序相乘、再编码。限制在有理范数一旋子时，其类为中心符号对。一般有理射线未必有有理范数一代表，故两种载体不等同。完整 Hopf 旋转读数仍识别 $P,-P$；D.7 中严格高于 $1/2$ 的有符号标量比较，或在区间上从单位元固定的连续提升，才在各自假设下给出所需符号。
+
+D.7 的有序缝合论证要求完整的有序区间读数、双不变弦距，以及对所有子区间成立的 $Lh^q$ 缺陷界，$q>1$。极限取在完备的实单位旋子球或对应提升对上，而非不完备的有理群中。其加细误差至多 $2^q\zeta(q)Lh\delta^{q-1}$，正因 $q>1$ 才趋于零。十二元不连续算术标签不提供这些假设；此处不交换取商与缝合极限，缝合后的实极限也未必有理。
+
+上述代数不使用 RH 或零点取样。已引用的 RH 定理仍承担其原有算术步骤，制备、度量和钟的物理标定各须自己的输入。堆的非交换性也不提供完整法则 III 的极小性、秩五重构、物理尺度、耦合常数或代数到物理的选择原则。
+
 ### 两个有理旋转能到达多少个观测类？ {#ou-rational-coordinate-circle-free-orbits}
 
 `ARGUED` 以三条有理坐标圆生成的子群 $K$ 为单位类的稳定子，在有理单位四元数群 $G$ 的类 $gK$ 上逐次左乘。从任一个观测类起步，只给两种旋转及其逆，走 $n$ 步以内能到几个不同的类？选择 $a=(1+2i+2j)/3$、$b=(1+2i-2j)/3$，答案在每个起点都是 $2\cdot3^n-1$。把两个相邻的互逆旋转删去后，每条剩下的路径都有不同的终点。可从分母看出这一点。将 $a,a^{-1},b,b^{-1}$ 的四元数分子模 $3$，用满足四元数关系的矩阵 $i\mapsto\left(\begin{smallmatrix}0&1\\2&0\end{smallmatrix}\right)$、$j\mapsto\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$ 表示。四个分子的像直线分别由 $(1,2),(1,0),(1,1),(0,1)$ 张成，每个的核是其逆字母的像。相邻字母不互逆时，秩一矩阵的乘积一直保有首字母的像和末字母的核。故每个长度 $m$ 的约化字至少有一个分子不被 $3$ 整除，最小公分母恰为 $3^m$。

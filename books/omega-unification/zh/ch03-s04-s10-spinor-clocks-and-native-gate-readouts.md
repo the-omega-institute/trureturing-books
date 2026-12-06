@@ -1,8 +1,6 @@
 # D.7 旋子时钟与原生门读数 {#spinor-ou-order-erased-spinor-gap}
 
-同一个只读时钟的旋子能同时拟合两种次序吗？
-
-`ARGUED` 在[原生正交方向的连续标定](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-native-orthogonal-turn-clock)中，沿坐标轴 $i,j$ 分别走正的急旋子角 $a,b$。从单位元出发，改变两腿次序得到 $Q_\pm=e^{ia}e^{jb},e^{jb}e^{ia}$。两者实部都是 $C=\cos a\cos b$，因此从单位元取直弧都得到时钟 $h=-\log C$。进一步要求一个抹去次序的直达预测同时逼近这两个**带符号端点**，并且预测的实部也等于 $C$。所有这种预测的最小最大弦差是
+`ARGUED` 同一个只读时钟的旋子能同时拟合两种次序吗？ 在[原生正交方向的连续标定](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-native-orthogonal-turn-clock)中，沿坐标轴 $i,j$ 分别走正的急旋子角 $a,b$。从单位元出发，改变两腿次序得到 $Q_\pm=e^{ia}e^{jb},e^{jb}e^{ia}$。两者实部都是 $C=\cos a\cos b$，因此从单位元取直弧都得到时钟 $h=-\log C$。进一步要求一个抹去次序的直达预测同时逼近这两个**带符号端点**，并且预测的实部也等于 $C$。所有这种预测的最小最大弦差是
 
 $$
 d_* = r\sqrt{\frac{2S}{S+\rho}},\qquad
@@ -44,6 +42,10 @@ $$
 
 在此不受分母限制的 $G$ 中，$K$ 并不正规。坐标圆的本原方程 $A^2+B^2=C^2$ 模 $3$ 表明每个生成元的坐标分母都与 $3$ 互素。该性质在四元数乘法下保持，所以所有 $K$ 元素均如此。取 $r=(1+2i+2j)/3$，$N(r)=1$，且 $r^{-1}ir=(i+8j+4k)/9\notin K$。由于 $i\in K$，有 $1\sim i$，但 $[1,1,r]=r$ 与 $[i,1,r]=ir$ 不等价：其相对旋子正是上式。因此把一个输入换成等价代表元，就改变了输出类。有序缝合不能修复这个代数歧义；在这样的类上，连待比较的乘积都尚未定义。具有恰好这些整行类、又在全部左右平移下不变的保真度也不存在，否则上述正规性判据会迫使 $K$ 正规。 在全部三元替换下仍可保留的等价恰为同时辨认一对中心符号。 [正规核的两个旋转检验](appendix-a-rational-arc-clock-classification.md#ou-rational-coordinate-circle-normal-core)
 
+若改为允许原观测类合并，[全局分类的书面证明](appendix-a-rational-arc-clock-classification.md#ou-rational-coordinate-circle-normal-closure)给出精确答案。以 $\mathbb Z_{(2)}$ 表示奇分母有理数，令 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$，则 $N=\{q\in G\cap\mathbb Z_{(2)}^4:q\bmod4\in Q_8\bmod4\}=\langle\!\langle K\rangle\!\rangle_G$，且 $G/N\simeq A_4$。证明包含所用 Margulis–Platonov 定理的适用条件、二进闭包计算、[两个抽象全局包含关系及十二个有理代表元](appendix-a-rational-arc-clock-classification.md#ou-rational-circle-closure-global)。其[泛性质](appendix-a-rational-arc-clock-classification.md#ou-rational-circle-closure-universal)说明这是使 $xy^{-1}z$ 与代表元无关的最细粗化。这个十二元算术商不同于下文保留的十二条射影 Hurwitz 射线：24 个带符号 Hurwitz 单位在此只有三个像。
+
+[原生门的实际作用](appendix-a-rational-arc-clock-classification.md#ou-rational-circle-closure-native-action)比整个非交换 $A_4$ 堆更受限制。令 $u=(1+i+j+k)/2$、$c=uN$，四卦的像为 $c$，另四卦为 $c^{-1}$。64 个标签只给出四个映射 $F_{a,b}(x)=c^axc^{-b}$，$a,b\in\{1,-1\}$，每个映射对应十六个标签；它们生成忠实的 $C_3\times C_3$ 作用，轨道大小为三和九。这些变换彼此交换，在两个轨道上都抹去原生词序；从 $1N$ 出发只能留在 $\langle c\rangle$。这沿用已有 Hurwitz/$Q_8$ 商的事实，不提供有序原生控制。原有有符号核 $\kappa_\Omega(q,r)=(1+\operatorname{Re}(\bar q r))/2$ 也不下降：$1N=iN$，但 $\kappa_\Omega(1,1)=1$、$\kappa_\Omega(1,i)=1/2$。[实拓扑中的稠密纤维](appendix-a-rational-arc-clock-classification.md#ou-rational-circle-closure-readouts)排除了非恒定的连续商读数及实弦距的一致正下界。因此完整的[十二参考记录](#spinor-ou-twelve-reference-composition)与此粗化仍须区分，带符号输运还须解出符号；有序缝合仍要求完整有序区间读数、所有子区间上的 $Lh^q$ 缺陷界（$q>1$），并在完备实载体上使用双不变弦距。
+
 `MODEL` 取正交直线 $j,k$ 为两条等时腰球路线迁移后的方向。下引素数窗口证书应用临界线定理 [@thm-ou-ch03-imported-rh] 标定前两个正零点纵坐标的区间并确定其次序。模型取这两个纵坐标为时钟设置，对任一路线施加同一平面转角 $\gamma\log3$。在每个纵坐标重复制备，保留四次共轭作用 $1,g,jg,ajg$ 的标签，其中 $a=e^{i\pi/3}$，$g\in\{1,a,a^2,j,aj,a^2j\}$ 表示按中心符号取商后的共轭作用。以第一读头为基准，偏角 $\alpha=0,\pi/8$ 的两个读头给出 $F_\alpha(\phi)=1/2+|\sin(2(\phi-\alpha))|/2$，由此解出探测坐标中的相位 $4\phi\bmod2\pi$。两条正交直线在每次曝光的读数都相同。每种候选拟合可为每轮试验另选一个安装偏角，同轮四次曝光共用。每次曝光解出的相位允许至多 $\varepsilon$ 圈的圆周误差。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [前两个正零点纵坐标的包络](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
 `ARGUED` 定下试验配对和相对定向后，把四个相位差放到单位圆周上。两份拟合可以共报，当且仅当四个相位差落在一段长度至多 $4\varepsilon$ 的弧内。用相对安装偏角把弧居中，再逐项取中点即可。记 $\theta_i=4\gamma_i\log3/\pi\bmod1$。比较 $1$ 与 $a^2j$ 时，交换第二种拟合的两轮，两轮都保持正相对定向。减去理想基准相位差后，两组相位差可以分别写成 $(0,\theta_2-2/3,2/3-\theta_1,2/3-\theta_1)$ 与 $(0,\theta_1-2/3,2/3-\theta_2,2/3-\theta_2)$。两组都落在长为 $2/3-\theta_2$ 的弧内。
@@ -60,7 +62,7 @@ $$
 \mathcal T(F(x),F(y),F(z))=F(xy^{-1}z).
 $$
 
-换用代表元 $ax,by,cz$，其中 $a,b,c\in\mathbb Q^\times$，只会把输出乘以 $ac/b$，所以该运算无歧义。它通过反演投影、计算射影乘积、重新编码实现，不是对十二个数逐项作乘法。这一完整射影观测没有上述 $qK$ 商的代表元障碍。
+换用代表元 $ax,by,cz$，其中 $a,b,c\in\mathbb Q^\times$，只会把输出乘以 $ac/b$，所以该运算无歧义。它通过反演投影、计算射影乘积、重新编码实现，不是对十二个数逐项作乘法。这一完整射影观测没有上述 $qK$ 商的代表元障碍。 这里的复合恢复的是射影端点。平方比较始终识别 $q$ 与 $-q$，不能替代下文带符号输运的符号检验。同一射影端点的不同路径仍须沿途的钟或姿态读数。
 
 `ARGUED` 在原生端点上，[锐参考预算](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-sharp-native-reference-budget)给出何时能精确解码 Hurwitz 单位群 $H$ 的射影群 $H/\{\pm1\}$，再以 $xy^{-1}z$ 精确复合。任意非空固定精确观测子集的记录类能承载这一三元运算，当且仅当记录映射单射。充分性由解码给出。若不同 $x,y$ 记录相同，选一条已测参考 $s$，左乘 $sx^{-1}$ 会把它们送到 $s$ 与 $sx^{-1}y\ne s$。前者对 $s$ 的保真度唯一等于 $1$，所以输出记录不同，与运算能下降到记录类矛盾。只保留端点时钟已有具体歧义。取 $u=(1+i+j+k)/2$，则 $u,u^{-1}$ 的 $|\operatorname{Re}|$ 都为 $1/2$，时钟均为 $\log2$。原生地址 $30$ 的 $q\mapsto uqu$ 取 $L=u,R=u^{-1}$，把两者分别送到 $-1,u$，对参考 $1$ 的保真度成为 $1,1/4$。[D.6 的 Bell 过程实现](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)提供这些平方比较的制备与控制契约。
 
@@ -93,8 +95,6 @@ $$
 设第 $j$ 个输入的真实表和所选可行射影拟合表都在同一报告的均方根误差半径 $\varepsilon_j$ 内。可行指拟合表确实属于 $F(\mathcal P)$；任意带噪十二元组未必如此。三角不等式先给出每个输入的 $d_F$ 误差至多 $2\varepsilon_j$，再由复合界得到输出表误差至多 $2\sum_{j=1}^3\varepsilon_j$；共同半径 $\varepsilon$ 时为 $6\varepsilon$。这是已有报告误差界下的确定性保证，不提供可行拟合的存在性、采样置信度或额外输出测量的误差。标定与制备误差也须计入报告预算。
 
 对两个指定的不同候选射线，闭均方根误差球恰在 $2\varepsilon<d_F(x,y)$ 时不相交，等号时两张表的中点同时兼容。正交射线达到最大距离 $D/\sqrt6$，相同射线给出零距离；上面的输出误差也可用这个直径截断。射线 $[1+ti]$ 在非零有理数 $t\to0$ 时趋于 $[1]$，所以不存在区分全部不同输入的统一正误差半径。
-
-这里的复合恢复的是射影端点。平方比较始终识别 $q$ 与 $-q$，不能替代下文带符号输运的符号检验。同一射影端点的不同路径仍须沿途的钟或姿态读数。以下说明重新抽样后仍能复合的均值，以及必须另外保留的联合信息。
 
 **随机射线的均值与纯度。** `ARGUED` 设每个参考使用同一个与参考无关的经典随机射线律 $\mu$，记 $\rho=\mathbb E P_X$。期望只涉及有界投影，适用于 $\mathcal P$ 上任意概率律。沿用[比较器的两种归一化](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)，Bell 取 $B=A,G=D$，Pauli 均值取 $B=A+D/3,G=2D/3$。写 $m_r=B+G p_r$、$p_r=r^{\mathsf T}\rho r$。已有第四矩恒等式及 $\sum_r p_r=3$ 给出
 
