@@ -269,7 +269,7 @@
   - [39.10 广义相对论与量子力学在基础量子原胞 Q_Ω 上的几何大一统：64 = 56 + 8 双投影、纯度—曲率主恒等式与零奇点克莱因视界](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)
   - [39.11 八分弧元（Octarcon, $\mathcal{Q}_\Omega$）与克莱因 64 胞（Klein64）全规格蓝图：六层无外几何—量子—引力合龙、四维定名谱系与全息解剖](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)
   - [39.12 有理折叠弧元几何动力学（RFOG）：五公理基底、希尔伯特 90 旋子联络与有理贝尔—齐雷尔松纠缠律](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)
-  - [39.13 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、纠缠—曲率毕达哥拉斯互补律与量子引力五大死结闭合](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)
+  - [39.13 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、纠缠—曲率互补圆与量子引力模型](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)
   - [39.14 因陀罗—太极克莱因 64 折叠弧元单子（$\mathfrak{I}_{64}$）：全书全概念四层—七剖统一几何图景与零公理同体合龙](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)
 
 # 终章与附录

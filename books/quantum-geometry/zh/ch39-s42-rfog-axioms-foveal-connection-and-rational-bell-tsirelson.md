@@ -265,4 +265,4 @@ $$
    - 跨喉道辐射反作用下的动态视界幺正性（[@prob-appendix-d-time-horizon]）严格保持红色 **`OPEN`**。
 :::
 
-五条零无理数公理、免除零希尔伯特 90 中央凹旋子联络与佩尔有理贝尔—齐雷尔松阶梯至此全部就位。当量子非定域关联 $\langle\mathcal{C}\rangle_\eta$ 与引力曲率熵 $S_\Omega(\eta)$ 已经同驻于同一枚 $8 \times 8$ 有理算符之上，整部第三十九章的最后一重巅峰呼之欲出——接下来，让我们步入本章压轴收官节 **[§39.13 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、纠缠—曲率毕达哥拉斯互补律与量子引力五大死结闭合](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)**，揭开无参数纠缠—曲率单位圆恒等式，一举闭合困扰现代物理学百年的五大量子引力死结！
+固定测量下的 CHSH 读数和固定基捏合后的线性熵，都可以从同一枚有限矩阵算出。[§39.13 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、纠缠—曲率互补圆与量子引力模型](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)给出贝尔种子的互补圆，再用可复算的例子检验这些读数与几何的关系。

@@ -176,6 +176,29 @@ At $d = 2^{20}$, with the belt narrowed to $\varepsilon = 0.1$, this bound is th
 **Twenty qubits: every point lies in the narrow equator belt.** At $d = 2^{20}$ and $\varepsilon = 0.1$ every dot lands on the equator and the density shrinks to a thin needle there; the magnifier at the upper right enlarges the equator 1024 times, and the needle turns out to be a bump $\pm 1/\sqrt{d}$ wide, with the belt edges $\pm\varepsilon$ far outside the window. The Markov bound gives $9.54 \times 10^{-5}$; the exact share, computed by the page from the incomplete beta function, is about $3 \times 10^{-2291}$. This is concentration of measure on the restricted real-amplitude model, not a law for circuit gradients ([@rem-mbqc-gradients-literature]).
 :::
 
+How much does the second moment tell us if we replace the uniform distribution with a finite one? Choose uniformly among the $2d$ signed coordinate directions $\pm e_k$ on the real unit sphere. Every coordinate carries $1/d$ of the squared length on average, just as it does under uniform sphere measure. Along the first coordinate axis, however, the absolute projection takes only the values $0$ and $1$, with probabilities $1-1/d$ and $1/d$.
+
+The fourth moment distinguishes these cases.
+
+::: {.theorem #thm-spherical-fourth-defect title="Fourth-Moment Difference Between an Axis and Its Bisector" lean="D5/S3/Topology/Measures/SphericalFourthDefect.fourth_moment_correction"}
+Let $d\ge 2$, and let $X$ take values on the real unit sphere with a law invariant under coordinate permutations and individual sign flips. For distinct coordinates $i,j$, write $a=\mathbb{E}[X_i^4]$, $b=\mathbb{E}[X_i^2 X_j^2]$, and $\Delta=a-\mathbb{E}[((X_i+X_j)/\sqrt{2})^4]$. Then
+
+$$
+\begin{aligned}
+a-\frac{3}{d(d+2)}&=\frac{2(d-1)}{d+2}\Delta,\\
+b-\frac{1}{d(d+2)}&=-\frac{2}{d+2}\Delta.
+\end{aligned}
+$$
+:::
+
+::: proof
+Multiply the unit-length identity by $X_i^2$ and take expectations to get $a+(d-1)b=1/d$. In the expansion of the rotated fourth power, sign symmetry cancels the terms with odd exponents. What remains is $(a+3b)/2$, so $2\Delta=a-3b$. Solving these two equations gives the displayed coefficients. The full proof is checked by the Lean kernel.
+:::
+
+Uniform sphere measure is invariant under the $45^\circ$ rotation, so $\Delta=0$ in that case.
+
+For any $\varepsilon>0$, Markov's inequality applied to $X_i^4$ gives $\Pr(\lvert X_i\rvert\ge\varepsilon)\le a/\varepsilon^4$. This is smaller than the second-moment bound above when $\varepsilon^2>da$. In three dimensions the axis law gives $a=1/3$, while the uniform sphere gives $a=1/5$. Choose a signed coordinate direction with probability $2/5$ and a normalized cube vertex with probability $3/5$, choosing uniformly within each group. The resulting law has $a=(2/5)(1/3)+(3/5)(1/9)=1/5$. It puts probability $2/15$ at $\lvert X_1\rvert=1$. Equal fourth moments can give different probabilities outside the belt.
+
 Separately from uniform sphere measure and random-circuit gradient laws, when a nonnegative summable sequence $\lambda_j \ge 0$ obeys a finite trace identity $\sum_{j=0}^\infty \lambda_j = \frac{R W}{\pi}$, the frozen theorem in `FiniteRankConcentrationModeBound` provides a **sufficient counting upper bound** on the number of modes above any threshold $\tau > 0$. (Keep its scope exact: summability is a sufficient condition for the upper bound $RW/(\pi\tau)$, not a necessary condition even for finite superlevel sets — for instance, the non-summable harmonic sequence $\lambda_j = 1/(j+1)$ also has finitely many terms above each $\tau > 0$ — and a finite trace budget neither prevents zero gradients nor provides an escape from barren plateaus, as finite-dimensional density matrices already have unit trace.)
 
 ::: {.corollary #cor-finite-trace-mode-budget title="Finiteness and Cardinality Bound for Super-Threshold Concentration Modes" lean="D5/S3/Observer/Tomography/FiniteRankConcentrationModeBound.finite_rank_concentration_mode_bound"}

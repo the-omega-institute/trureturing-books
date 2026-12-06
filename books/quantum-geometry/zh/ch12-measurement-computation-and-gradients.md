@@ -206,6 +206,29 @@ $$
 **二十个量子比特：所有的点都在赤道窄带里。** $d = 2^{20}$、$\varepsilon = 0.1$：圆上的点全落在赤道上，密度缩成赤道上的一根细针；右上角的放大镜把赤道附近放大 1024 倍，针原来是一个宽 $\pm 1/\sqrt{d}$ 的鼓包，带边 $\pm\varepsilon$ 远在窗外。马尔可夫上界给出 $9.54 \times 10^{-5}$，页面用不完全贝塔函数算出的精确份额约为 $3 \times 10^{-2291}$。这是受限实振幅模型上的测度集中，不是电路梯度定律（[@rem-mbqc-gradients-literature]）。
 :::
 
+把均匀分布换成一个有限分布，二阶矩还能留下多少信息？在实单位球面上等概率取 $2d$ 个带符号的坐标轴方向 $\pm e_k$。每个坐标平均承担 $1/d$ 的平方长度，和均匀球面相同。沿第一坐标轴丈量时，投影绝对值却只有 $0$ 和 $1$，两者的概率分别为 $1-1/d$ 和 $1/d$。
+
+四阶矩能分辨这两种情形。
+
+::: {.theorem #thm-spherical-fourth-defect title="坐标轴与平分线的四阶矩差" lean="D5/S3/Topology/Measures/SphericalFourthDefect.fourth_moment_correction"}
+设 $d\ge 2$，$X$ 在实单位球面上取值，其概率分布在坐标换位和逐坐标变号下不变。选取不同的坐标 $i,j$，记 $a=\mathbb{E}[X_i^4]$、$b=\mathbb{E}[X_i^2 X_j^2]$，并令 $\Delta=a-\mathbb{E}[((X_i+X_j)/\sqrt{2})^4]$。那么
+
+$$
+\begin{aligned}
+a-\frac{3}{d(d+2)}&=\frac{2(d-1)}{d+2}\Delta,\\
+b-\frac{1}{d(d+2)}&=-\frac{2}{d+2}\Delta.
+\end{aligned}
+$$
+:::
+
+::: proof
+把单位长度恒等式乘以 $X_i^2$ 后取期望，得到 $a+(d-1)b=1/d$。展开旋转后的四次幂，变号对称性使含奇次幂的项相消，留下 $(a+3b)/2$，所以 $2\Delta=a-3b$。联立这两式便得到上面的系数。完整证明由 Lean 内核检查。
+:::
+
+均匀球面在这次 $45^\circ$ 旋转下保持分布，因而 $\Delta=0$。
+
+对 $X_i^4$ 使用马尔可夫不等式，对任意 $\varepsilon>0$ 得 $\Pr(\lvert X_i\rvert\ge\varepsilon)\le a/\varepsilon^4$。对照前面的二阶矩界，当 $\varepsilon^2>da$ 时，四阶矩给出的上界更小。以三维为例，坐标轴分布的 $a=1/3$，而均匀球面的 $a=1/5$。若以概率 $2/5$ 取带符号的坐标轴方向、以概率 $3/5$ 取归一化立方体的顶点，两组方向内均匀取样，便又得到 $a=(2/5)(1/3)+(3/5)(1/9)=1/5$。这个有限分布在 $\lvert X_1\rvert=1$ 处有 $2/15$ 的概率质量。相同的四阶矩可以对应不同的带外概率。
+
 与上述均匀球面测度集中和随机电路梯度定律**完全独立**，在算子层析与时频集中分析中还有另一类常被对比的数学问题：**当一个非负实数列 $\lambda : \mathbb{N} \to \mathbb{R}$ 可和且满足有限迹恒等式 $\sum_{j=0}^\infty \lambda_j = \frac{R W}{\pi}$ 时，如何从上界控制它超过给定阈值 $\tau > 0$ 的模式个数？** 在 Lean 模块 `FiniteRankConcentrationModeBound` 中，下面的冻结推论给出了这一**充分计数上界**：任何超过正阈值 $\tau > 0$ 的超水平集 $S_\tau = \{j \in \mathbb{N} \mid \tau \le \lambda_j\}$ 必然是有限集，且其基数受显式上界 $\frac{R W}{\pi \tau}$ 控制。（请务必注意边界：该定理只是一个关于非负可和序列的**充分计数上界**，既不是超水平集有限的必要条件——例如不可和的调和序列 $\lambda_j = \frac{1}{j+1}$ 总和发散，但对每个正阈值 $\tau > 0$ 同样只有有限项满足 $\lambda_j \ge \tau$——也不提供逃离贫瘠高原或保证电路梯度非零的机制，因为有限维密度矩阵天然迹为 $1$，且有限迹预算丝毫不能阻止常数目标函数的梯度恒为零。）
 
 ::: {.corollary #cor-finite-trace-mode-budget title="有限迹集中数列的超阈值模式有限性与基数上界" lean="D5/S3/Observer/Tomography/FiniteRankConcentrationModeBound.finite_rank_concentration_mode_bound"}
