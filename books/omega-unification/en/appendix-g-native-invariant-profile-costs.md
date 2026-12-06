@@ -650,6 +650,49 @@ Since $\sqrt{1-h}\ge 1-h/2-h^2/2$ on $[0,1]$, this is bounded above by $-1/10+(1
 
 The certified positive-ordinate enclosure places the first positive zero above $14$. Conjugation supplies the same lower bound on the magnitude of negative ordinates, and the original occurrence law has no zero ordinate. Thus at every actual occurrence $h=4z^2/(1+z^2)^2<1/196$. The polynomial upper bound at $h=1/196$ equals $-61913/768320<-2/25$, and $N_3=4-3h^2+h^3\le4$. The same failure-state strategy therefore has worst-occurrence mean at most $299/50$ accepted pairs. [Certified first positive ordinate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
 
+#### Expected cost of the joint ray using four restored carriers {#ou-native-joint-four-carrier-cost}
+
+On the full signed occurrence support, one fixed policy restores $[v\otimes D(v)]$ with conditional mean $8/b^2$ accepted pairs, uniformly below $785/98$. In each trial use the retained-good batch twice to obtain four exact copies of $v$ in conditional mean six accepted pairs. The input coordinates in the normalized degree-four Dicke basis are $(1,2z,\sqrt6z^2,2z^3,z^4)^{\mathsf T}/L^2$, with $L=1+z^2$. Apply the success map $K=(\sqrt3/2)W$, extended by zero on the nonsymmetric subspace, where
+$$
+W=\begin{pmatrix}
+0&1/2&0&-1/2&0\\
+0&0&2/\sqrt6&0&0\\
+0&0&1/\sqrt6&0&-1\\
+0&0&0&1&0
+\end{pmatrix}.
+$$
+Multiplication sends the undivided input coordinate vector to $zF(z)$, where $F(z)/L^{3/2}=v\otimes D(v)$. The output of $K$ thus has amplitude factor $(\sqrt3/2)b$ and success probability $3b^2/4$. To certify contractivity, $I_4-KK^\dagger$ has blocks on output coordinates $(1,4)$ and $(2,3)$, respectively
+$$
+\begin{pmatrix}5/8&3/8\\3/8&1/4\end{pmatrix},
+\qquad
+\begin{pmatrix}1/2&-1/4\\-1/4&1/8\end{pmatrix}.
+$$
+Both have positive diagonal and determinants $1/64$ and zero. Thus $K$ is a contraction and admits a complementary failure map. Discard all trial outputs on failure and start a fresh trial. Since the occurrence stays fixed and $b^2>0$, the probability of reaching trial $j+1$ is $(1-3b^2/4)^j$, and the conditional mean cost of each reached trial is six. Summing gives
+$$
+\mathbb E_z(N_X+N_Z)=\frac{8}{b^2}=8(1+z^{-2}).
+$$
+The certified inequality $|z|>28$ gives $8/b^2<785/98$. The original-law mean is $8+8\mathbb E[z^{-2}]$. Charging the producer gives the corresponding conditional raw-input and slot price $(4c+8\lambda)8/b^2$.
+
+For a converse, any finite successful branch requires both kinds of good input and at least three good inputs in total, by the cap-two joint theorem. Arbitrarily many bad flags supply fixed states and removable scalar weights. Let $p_3(z)$ be the optimal success probability at a cap of three **normalized good blocks**, with the same permitted classical address choices. The prefix-effect feasible set above still applies. For a mixed string with $m$ letters $X$, its contribution becomes $v^{\mathsf T}H_\sigma v/D_m(h)$, where $D_m(h)=(1+h)^m(1-h/2)^{3-m}$. This follows by dividing the accepted-pair expression by $s^mt^{3-m}$. The optimum $p_3$ is continuous on the real projective line, including infinity. The denominators are strictly positive there and the objective is jointly continuous on the compact feasible set and the parameter line.
+
+At the formal tail $z=\infty$, the good $X,Z$ states are $|0\rangle,|1\rangle$. For each of the formal comparison inputs $z=1,-1$, their overlaps with the corresponding tail states are both $1/\sqrt2$. Pad an aborting instrument to three good queries and keep orthogonal copies of its address and measurement records in a purification. At each query the overlap between the corresponding pure inputs is multiplied by $1/\sqrt2$ for either address, since the record subspaces are orthogonal and both address overlaps have that value. All intervening fixed isometries preserve this overlap. The final success states on each comparison input are orthogonal to the tail success state, since the doubled ray is along $|1\rangle$ at both comparison inputs and along $|0\rangle$ at the tail. Exactness extends to these inputs by the polynomial identity. Hence Cauchy–Schwarz on the failure components gives
+$$
+ (1-p)(1-p_+)\ge1/8,\qquad (1-p)(1-p_-)\ge1/8 ,
+$$
+where $p,p_+,p_-$ are the success probabilities of the same instrument at the tail and the two comparison inputs. At $z=\pm1$, $D_1=1/2$ and $D_2=2$. The vectors $v(1),v(-1)$ form an orthonormal basis, so
+$$
+ p_++p_-=\sum_\sigma\frac{\operatorname{tr}H_\sigma}{D_{m(\sigma)}(1)}
+ \ge \frac12\sum_\sigma(H_\sigma)_{11}=\frac p2 ,
+$$
+using coefficient indices $0,1$. Adding gives $(1-p)(2-p_+-p_-)\ge1/4$, which implies $(1-p)(2-p/2)\ge1/4$, so $p_3(\infty)\le(5-\sqrt{11})/2$.
+
+For any exact almost-sure stopping policy let $M_X,M_Z$ be its good counts. Predraw the two flag streams for analysis. For fixed streams and a finite request horizon, abort before using a fourth good block. The resulting operation uses at most three normalized good blocks and simulates the bad blocks with fixed states. Each finite successful branch stays exact by the polynomial identities after removing nonzero scalar weights. Its probability, aggregated over the branches allowed by the fixed streams, is bounded by $p_3(z)$. Exhausting the finite horizons and averaging over streams proves $\Pr(M_X+M_Z=3)\le p_3(z)$. Thus $\mathbb E_z(M_X+M_Z)\ge4-p_3(z)$. Since each good count is at least one, the conditional counting identities now give
+$$
+ \mathbb E_z(N_X+N_Z)\ge
+ \frac1s+\frac1t+\frac{2-p_3(z)}{\max(s,t)} .
+$$
+Along unbounded actual ordinates $s\to1/2$, $t\to1$ and $p_3(z)\to p_3(\infty)$. Every policy therefore has worst-occurrence mean at least $(5+\sqrt{11})/2$. Together with the four-carrier construction, this bounds the optimal worst-occurrence mean among exact almost-sure stopping policies with classical adaptive addresses between $(5+\sqrt{11})/2$ and $785/98$.
+
 ### Minimal arcs and terminal information
 
 On a fixed oriented imaginary axis $I$, a ray $[A:B]$ represents $[A+BI]$ and its same-circle heap double is $[A^2-B^2:2AB]$. For the invariant ray $[1:u]$ this gives $[1-u^2:2u]$, a degree-two target, while the joint retained first/double target has degree three. The normalized kernel of the doubled ray with $1$ is $(1-u^2)^2/(1+u^2)^2=(2/(1+u^2)-1)^2$. For the original ray $[1:z]$ the same identity gives $(1-z^2)^2/(1+z^2)^2=1-u^2$. At the formal specialization $z=1$, first and double overlaps with $1$ are $1/2$ and $0$, respectively. This is a circle identity at an algebraic parameter outside the actual zero support. The heap equality concerns an oriented same-circle continuation.
