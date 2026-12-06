@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "72a2ccc304b3c35ec557a36f9fddb745cdd4a27b",
-  "pinned_at": "2026-12-06T21:39:27Z",
+  "commit": "7192bc834f343549fb755ecae26cb6d53601baf7",
+  "pinned_at": "2026-12-06T22:25:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1822,14 +1822,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingRatioThreshold.original_cost_threshold",
       "kind": "theorem",
-      "statement_id": "sha256:4e41480274d2152fae034a3b5d3cfb2f1671eb41db28c39baf705c736c43a6bb",
-      "line": 255,
-      "signature": "theorem original_cost_threshold {t : ℝ} (ht : t ∈ Ioc 0 1) {z : ℝ × ℝ} (hz : z ∈ legalRatios) (hmin : IsMinOn (fun z : ℝ × ℝ => threeDesignCost t z.1 z.2) legalRatios z) : z.2 = 1 ∧ z.1 ∈ Ioo (2/3) (5/7) ∧ ∀ r ∈ Icc (2/3 : ℝ) (5/7), let comparisonScale",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:21fee96335deb83908f800f72a67737c1001ebcb5a294f8e68fb37ed94c02dcf",
+      "line": 256,
+      "signature": "theorem original_cost_threshold {t : ℝ} (ht : t ∈ Ioc 0 1) {z : ℝ × ℝ} (hz : z ∈ legalRatios) (hmin : IsMinOn (fun z : ℝ × ℝ => threeDesignCost t z.1 z.2) legalRatios z) : z.2 = 1 ∧ z.1 ∈ Ioo (2/3) (5/7) ∧ ∀ r ∈ Icc (2/3 : ℝ) (5/7), let comparisonScale"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder",
@@ -1890,7 +1885,12 @@
       "kind": "theorem",
       "statement_id": "sha256:5f25952d478888179f54c42a6e353032d1477644766dcfe2412fa088fc38af32",
       "line": 154,
-      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)"
+      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
@@ -16889,6 +16889,71 @@
       "statement_id": "sha256:846b8c5c2764aaae3f3c358b45e88b196f7fc044ec2911a514bff09c6f8d53ef",
       "line": 135,
       "signature": "theorem flat_coordinates : (∃ e : fixedAlgebra coneMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × (Fin 2 × Fin 2 × Fin 2)) → ℚ), ∀ A i j s t d, e A (i,j,s,t,d) = A.val (i,(0,s)) (j,(d,t))) ∧ (∃ e : fixedAlgebra normalMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Corner) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,0) (j,d)) ∧ (∃ e : fixedAlgebra (id : Equiv.Perm Corner → _) ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Bool) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,(0,0)) (j,if d then (0,0) else (0,1)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.finite_readout_counts": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.finite_readout_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 217,
+      "signature": "theorem finite_readout_counts : (rotations.map (transcript trace fourReferences)).eraseDups.length = 24 ∧ (rotationClasses.map fun c => maxLeaves 2 (bucket c identity rotations)) = [1, 5, 3, 6, 5] ∧ fiberCounts trace = (18, 3) ∧ fiberCounts id = (18, 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.full_class_readout": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.full_class_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 340,
+      "signature": "theorem full_class_readout : (rotations.all fun a => rotations.all fun b => conjugate a b == (rotationClass a == rotationClass b)) = true",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.physical_class_readout": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.physical_class_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 202,
+      "signature": "theorem physical_class_readout : properActions.length = 24 ∧ (properActions.map induced).eraseDups.length = 24 ∧ (rotations.all fun g => compose g (inverse g) == identity && compose (inverse g) g == identity) = true ∧ (properActions.all fun a => rotations.contains (induced a)) = true ∧ (properActions.all fun a => trace (rotationClass (induced a)) == axisTrace a) = true ∧ (properActions.all fun a => properActions.all fun b => induced (mulAction a b) == compose (induced a) (induced b)) = true ∧ induced ⟨[0, 2, 1], [1, -1, 1]⟩ = x ∧ induced ⟨[2, 1, 0], [1, 1, -1]⟩ = y ∧ induced ⟨[1, 0, 2], [-1, 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.three_query_optimum": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.three_query_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 321,
+      "signature": "theorem three_query_optimum : (∀ strategy : Strategy 3, occupied rotations strategy ≤ 20) ∧ ∃ strategy : Strategy 3, occupied rotations strategy = 20",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantLoopOrder.shortest_references": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantLoopOrder",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantLoopOrder.shortest_references",
+      "kind": "theorem",
+      "statement_id": "sha256:7d0a7078113ae5e7024ad3d89262d67a201898657e48b4b645963e995d1e730e",
+      "line": 36,
+      "signature": "theorem shortest_references : (∀ r ∈ ([1, x, x.transpose, y, y.transpose] : List TangentMatrix), SameReadout (r * (x * y)) (r * (y * x))) ∧ (let r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

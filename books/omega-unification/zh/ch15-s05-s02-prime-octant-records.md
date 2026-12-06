@@ -739,7 +739,7 @@ $$
 
 **两个闭环各走一次，能从终端切向读出先后吗？** 把上面的三段闭环记作 $X$。它在有序切基 $(\mathbf i,\mathbf j,\mathbf k)$ 上的作用是 $(\mathbf i,\mathbf k,-\mathbf j)$。循环置换坐标得到闭环 $Y$、$Z$，分别固定第二、第三根轴。采用右因子先作用的列向量约定，比较程序 $P=XY$ 和 $Q=YX$。二者都有相同的起终点与分段集合，在每段耗时与执行顺序无关的标定下总耗时也相同。观察者只记录最终的切空间变换，并允许三根轴在保持定向的条件下同时换名、变号。因此读数是该变换在立方体旋转群中的共轭类。附加的参考闭环与被测程序共用同一副标架。
 
-::: {.proposition #prop-ou-closed-loop-order title="辨认两个八分体闭环执行次序的最短参考路径" status="written-proof" proof="pf-ou-closed-loop-order" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437080636" request="https://github.com/the-omega-institute/trureturing-requests/issues/1610"}
+::: {.proposition #prop-ou-closed-loop-order title="辨认两个八分体闭环执行次序的最短参考路径" lean="D5/S3/Geometry/UnitQuaternions/Holonomy/OctantLoopOrder.shortest_references"}
 若可附加的参考闭环仅有 $X,Y$ 及其逆，区分 $P,Q$ 最少需要两个参考闭环。若还能使用 $Z$，最少需要一个。
 :::
 
@@ -751,27 +751,22 @@ RQ=I,\qquad RP=\begin{pmatrix}0&-1&0\\0&0&1\\-1&0&0\end{pmatrix}.
 $$
 
 后一个矩阵把三根坐标轴依次送到另外的轴，三次作用回到原标架。它的迹为零，恒等变换的迹为三。若使用第三个闭环，一个参考已给出 $\operatorname{tr}(ZP)=-1$ 与 $\operatorname{tr}(ZQ)=1$。迹在标架变换下不变，所述下界均达到。[闭环矩阵与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437080636)
+
+完整证明由 Lean 内核检查。
 :::
 
 $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 的相干有符号读数可以标定到什么精度？§38.18 的 24 个带极性原生参考中，每个坐标轴参考至少合并一对读数，每个半单位参考也只能给出两个数值。取 $\mathbf j,\mathbf k$ 两个参考，读数便是平面正方形的四个顶点，欧氏误差小于 $1/\sqrt2$ 时能唯一识别。若允许自由选择单个单位参考，$(\mathbf j+3\mathbf k)/\sqrt{10}$ 给出四个等距标量读数，唯一识别的误差半径为 $1/\sqrt{10}$。任取系数 $0\le a\le b$、$a^2+b^2\le1$，四个数 $\pm a,\pm b$ 的最小间距为 $\min(2a,b-a)$，故这个单参考半径最优。平方强度会把相反切向合并。
 
 **要读几次才能辨认整个切向变换？** **MODEL.** 每次让标记切向走过同一个未知闭环程序。它在三根原生坐标轴上施加一个保持定向的带符号置换 $g$。从这 24 个保持定向的立方体旋转中任选已知参考 $R$，在同一副标架中接上它，仪器读出 $\operatorname{tr}(Rg)$，或读出 $Rg$ 在立方体旋转群中的整个共轭类。一次实验只取得一个精确的终端读数，参考路径可以含多个转动。要恢复的是原生标架中的变换 $g$，允许多个路径词实现同一变换。记绕第一、第二、第三轴正转四分之一圈的操作为 $X,Y,Z$，乘积的右因子先作用。
 
-::: {.proposition #prop-ou-four-trace-octant-transport title="四次终端读数辨认八分体的原生切向变换" status="written-proof" proof="pf-ou-four-trace-octant-transport" repository="https://github.com/the-omega-institute/trureturing-books" source="Chapter 15, Four terminal readings identify a native octant transport" request="https://github.com/the-omega-institute/trureturing-requests/issues/1615"}
+::: {.proposition #prop-ou-four-trace-octant-transport title="四次终端读数辨认八分体的原生切向变换" lean="D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.physical_class_readout D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.full_class_readout D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.finite_readout_counts D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.three_query_optimum"}
 依次取四个固定参考 $I,X,Y,XY$，它们的迹读数能辨认全部 24 种切向变换。若各变换等概率出现，三次实验允许自适应选择任意参考旋转，即使每次读出完整共轭类，最大猜对概率也只有 $5/6$。若参考只能取 $I,X^{\pm1},Y^{\pm1},Z^{\pm1}$，两种仪器各自都留下恰好三对无法区分的变换。
 :::
 
 ::: {.proof #pf-ou-four-trace-octant-transport}
-**ARGUED.** 跟踪旋转如何交换立方体的四条无向体对角线。依次用 $(1,1,1),(1,1,-1),(1,-1,1),(1,-1,-1)$ 为代表向量，将四条直线编号为 $0,1,2,3$。24 个旋转忠实地作用为置换群 $S_4$。$X,Y,Z$ 将四个编号依次送到 $(2,0,3,1),(1,2,3,0),(3,2,0,1)$。置换的循环型给出完整共轭类。恒等变换的迹为三，两类半转的迹都为负一，转三分之一圈的迹为零，转四分之一圈的迹为一。对全部 24 个置换 $g$，逐一取 $Rg$ 的循环型并换成相应的迹。依次读 $I,X,Y,XY$，所得不同前缀数依次为 $4,9,16,24$。例如 $g=I$ 时读出 $(3,1,1,0)$。
+立方体的 24 种保定向旋转忠实地置换四条无向体对角线。循环型给出共轭类，也确定迹。枚举 $Rg$ 的读数得到四条固定参考的 24 个不同记录，以及单轴参考下的 18 个单点和三个二元组。把首条参考乘进未知旋转并重新编号后续参考，可把第一次读数设为恒等参考。按五个共轭类分别优化后两次的读数，得到 $1+5+3+6+5=20$ 片可达叶。每片叶猜一个代表可达成功率 $20/24$。这项有限重构与决策树计数由 loning（2026）贡献。
 
-对非空候选集 $S$，记再读 $d$ 次完整共轭类能得到的最多不同记录数为 $B_d(S)$，则 $B_0(S)=1$。令 $S_{R,c}=\{g\in S:\operatorname{type}(Rg)=c\}$。每个已读到的类都可以单独选择下一参考，故 $B_d(S)=\max_R\sum_{c:S_{R,c}\ne\varnothing}B_{d-1}(S_{R,c})$。将未知变换重新记为 $R_1g$，后续参考换为 $RR_1^{-1}$，首个参考就可取 $I$。把全部 24 个置换代入递推，得到余下两次实验的记录数。
-
-| 首次读到的循环型 | $1^4$ | $2\,1^2$ | $2^2$ | $3\,1$ | $4$ |
-| --- | --- | --- | --- | --- | --- |
-| 可能的变换数 | 1 | 6 | 3 | 8 | 6 |
-| 再读两次最多能区分的记录数 | 1 | 5 | 3 | 6 | 5 |
-
-每个不同记录最多猜对一个变换。在最优树的每片叶上选一个代表便达到上界，24 种情形共能猜对 20 种。最后，同时取空参考和六个单轴参考，两种读法都把 24 个置换分成 18 个单点和三个二元组。每个二元组对应一对坐标 $i<j$，成员是分别绕 $\mathbb R(e_i+e_j)$ 与 $\mathbb R(e_i-e_j)$ 的两个半转，其中 $e_i$ 表示第 $i$ 根坐标轴的单位向量。反复或自适应选取这七个参考，同组两个变换的读数始终相同。这项有限重构与决策树计数由 loning（2026）贡献。
+完整证明由 Lean 内核检查。
 :::
 
 **线性读数何时会放大切向误差？** 前一项识别单个原生旋转，这里让未知量取遍实响应矩阵，以包含多条路径的平均。 设待测对象是一张实 $3\times3$ 切向变换矩阵 $A$，它也可以是多条路线输运的平均。组合上面标定出的八分体四分之一圈输运及其坐标循环置换可以实现立方体的 $24$ 个保定向带符号置换 $R$。在同一副已标定的保定向正交立方标架 $(e_1,e_2,e_3)$ 中逐个制备基切向。每次经同一 $A$ 后追加已知闭环 $R$，再测带符号重叠 $\langle e_i,RAe_i\rangle$。如果 $A$ 是路线平均，各输入与参考设置使用相同的混合概率。三次重叠相加给出 $\operatorname{tr}(RA)$。所有量作同一正交换基时，迹与弗罗贝尼乌斯范数保持不变。参考置换的奇偶性依据这副已标定的立方轴。把偶置换对应的十二个旋转排成一组，把奇置换对应的十二个排成另一组。
