@@ -358,6 +358,7 @@
     - [J.5.12 单叶是一对旋量：纠缠、贝尔读数与闭合帧的端点](appendix-j-s05-s12-klein64-two-spinors.md)
     - [J.5.13 带跨叶相干时的领先常数：陷阱区域、闭式下界与比较系统](appendix-j-s05-s13-klein64-lead-constant.md)
     - [J.5.14 换叶对称类里的两块系统：闭合帧是鞍点与类里态的去向](appendix-j-s05-s14-klein64-swap-symmetric-class.md)
+    - [J.5.15 保留率趋于一：逼近 $19$ 的速率与随机门下的典型行为](appendix-j-s05-s15-klein64-rate-near-one.md)
   - [J.6 独立退极化下的立方体翻面](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 在圆盘与椭圆中采样制备秩](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 立方体对跖转换的精确成功率](appendix-j-s08-heralded-cube-conversions.md)
