@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "e867cff4bfe1d3f084b7d7461d4bf0f88cc1d2ce",
-  "pinned_at": "2026-12-06T20:29:30Z",
+  "pinned_at": "2026-12-06T20:39:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2789,6 +2789,19 @@
       "statement_id": "sha256:1339433c8b689f11085fc1bcacb55cfd76dba0ef24f2131f6c655ba946599b89",
       "line": 317,
       "signature": "theorem twoGapSplitting_critical_limit (m : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoScaleSignedLatticeCorrection.twoScale_signed_lattice_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoScaleSignedLatticeCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanTwoScaleSignedLatticeCorrection.twoScale_signed_lattice_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:701cfb080deaf930a3b5694b10e7229e3c1ee00058928daff02bd44e3d9e5605",
+      "line": 288,
+      "signature": "theorem twoScale_signed_lattice_correction (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam rho : ℝ), 0 < k → 0 ≤ lam → lam ≤ k → 0 ≤ rho → rho ≤ k → let I",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -5815,6 +5828,14 @@
       "statement_id": "sha256:999acbc1e39948b9a6b618db6c68456d43c6e1e375891ed83476172b52f5af32",
       "line": 496,
       "signature": "theorem compatible_cycle_card [Finite C] (s d : C → Bool) (hb : inventory s d false true = inventory s d true false) : Nat.card (Compatible s d) = if Nat.card C = 0 then 0 else if 0 < inventory s d false true then inventory s d false true * (Nat.card (Side s false) - 1).factorial * (Nat.card (Side s true) - 1).factorial else if inventory s d false false = 0 ∨ inventory s d true true = 0 then (Nat.card C - 1).factorial else 0"
+    },
+    "D5/S3/Combinatorics/Graph/LinearForests/CycleLiftQuotient.reversal_quotient_and_added_edges": {
+      "module": "D5/S3/Combinatorics/Graph/LinearForests/CycleLiftQuotient",
+      "name": "D5.S3.Combinatorics.Graph.LinearForests.CycleLiftQuotient.reversal_quotient_and_added_edges",
+      "kind": "theorem",
+      "statement_id": "sha256:d1bd86629bb1d9130ddf9140358b211023d360cde2f997fc189f8a4e741e25a0",
+      "line": 53,
+      "signature": "theorem reversal_quotient_and_added_edges (hn : 3 ≤ Fintype.card V) (F : SimpleGraph V) : (∀ (a : Lift F) x y, (forget hn a).1.Adj x y ↔ a.σ x = y ∨ a.σ y = x) ∧ (∀ (a : Lift F) x y, a.E x y ↔ F.Adj x y ∧ a.σ x = y) ∧ Function.Surjective (forget hn (F"
     },
     "D5/S3/Combinatorics/Graph/LinearForests/DirectedForestCompletion.directed_forest_completion": {
       "module": "D5/S3/Combinatorics/Graph/LinearForests/DirectedForestCompletion",
@@ -10965,6 +10986,19 @@
       "statement_id": "sha256:9e17c7ee033a765c0a89cfcf5bc2a8108b03ebcf7afb9bf2441dfe7350c1645e",
       "line": 182,
       "signature": "theorem alexandrov_diamond_flat_volume (τ : ℝ) (hτ : 0 ≤ τ) : (∫ t in (-τ / 2)..(τ / 2), (4 * Real.pi / 3) * (τ / 2 - |t|)^3) = (Real.pi / 24) * τ^4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/CenteredEinsteinCauchy.centered_einstein_cauchy": {
+      "module": "D5/S3/Geometry/Lorentz/CenteredEinsteinCauchy",
+      "name": "D5.S3.Geometry.Lorentz.CenteredEinsteinCauchy.centered_einstein_cauchy",
+      "kind": "theorem",
+      "statement_id": "sha256:a5598dba34631678fc4579d24d2a2a531e4e310b45307a6dcb255d174ad26427",
+      "line": 242,
+      "signature": "theorem centered_einstein_cauchy (D : Fin 3 → ℂ) (step : ℂ) (T K : ℤ → Tensor (Fin 3) ℂ) (n : ℤ) (ν : Option (Fin 3)) : (∀ (t : ℂ) (H : Tensor (Fin 3) ℂ), (∀ μ j, H μ j = H j μ) → einsteinSymbol t D H none none = spatialLaplace D * H none none + ∑ j, D j * spatialDivergence D H (some j)) ∧ ((∀ j : Fin 4, K (j.val : ℤ) = initialImage D step (T 1) (T 2) j) → (∀ r μ j, waveResidual (waveCoefficient D step) (fun t => K t μ j) r = step ^ 2 * spatialLaplace D * T r μ j) → (∀ r j, gaugeNumerator D step T r j = 0) → K (n + 1) none ν - K (n - 1) none ν = step * spatialDivergence D (K n) ν)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
