@@ -668,6 +668,32 @@ In part 1, setting period $H := 2\pi/|t|$ packs at least $T/(8H)$ full periods i
 
 Notice how cleanly the upstream pieces fit (`ARGUED / EXT-LEAN`): inside `trureturing@dev`, combining [@thm-ou-ch03-landau-vertical] with the horizontal top-edge bound already establishes the inclusive uniform Landau envelope (`actual_cutoff_landau_envelope`) under RH, automatically discharging the Landau hypothesis required in parts 2 and 3 of [@thm-ou-ch03-harmonic-collision-limit], while Alpöge's external proof (`EXT-LEAN`) discharges `RiemannHypothesis`. The global analytic highway from the critical line to the Gaussian harmonic collision limit is therefore fully paved.
 
+### 3.3.1 Gaussian-tail perturbations and continuous readout width {#sec-ou-gaussian-tail-window-width}
+
+The Gaussian-tail model poses a related question about readout. As the continuous observation window widens, how much mean-square error can a coefficient perturbation of fixed squared norm produce? In the model, the scaled positive frequency offset $r$ above the cutoff has limiting weight $e^{-r}\,dr$ for $r\ge0$. The mode of frequency $r/2$ contributes the phase difference $r(x-y)/2$ between readout points $x,y$. Averaging its phase factor gives the covariance kernel $(1-i(x-y)/2)^{-1}$.
+
+Let $P_A$ be the integral operator with this kernel on complex $L^2([-A,A],dx/(2A))$, using the probability measure $dy/(2A)$ in the integral. Write $L(A)=\|P_A\|$. For every $0<A<B$,
+
+$$
+\frac{A}{B}L(A)<L(B)<L(A).
+$$
+
+The limiting worst-case squared gain therefore decreases strictly as the half-width increases, with the ratio $L(B)/L(A)$ strictly above $A/B$. For the Gaussian tail of the zeros counted with analytic multiplicity, take the cutoff height $H\to\infty$, $vH^2\to\infty$, and $vH\log(2+H)\to0$, where $v$ is the Gaussian parameter. At each fixed half-width, the positive and negative frequencies give a normalized squared gain of $L(A)/2$ in this limit.
+
+To compare widths, rescale both windows to $[-1,1]$ with measure $du/2$. For a unit vector $f$ write $F_f(s)=\int_{-1}^1 f(u)e^{-isu}\,du/2$. Cauchy–Schwarz gives $|F_f|\le1$, and Plancherel gives $\int_{\mathbb R}|F_f(s)|^2\,ds=\pi$. Let $p_A(s)=(2/A)e^{-2s/A}$ for $s>0$, and zero for $s\le0$. The exponential integral for the kernel and Fubini's theorem give the quadratic form
+
+$$
+q_A(f)=\int_0^\infty p_A(s)|F_f(s)|^2\,ds.
+$$
+
+The form is nonnegative, and its supremum over unit vectors is $L(A)$. Testing the constant vector gives $L(A)>0$.
+
+Put $c=A/B$. Integration gives $p_B=cp_A+(1-c)(p_A*p_B)$. For $t\ge0$ put $h_f(t)=\int_0^\infty p_A(s)|F_f(s+t)|^2\,ds$. Modulation preserves the norm of $f$, so $h_f(t)\le L(A)$. Tonelli and Plancherel give $\int_0^\infty h_f(t)\,dt\le\pi$. Take $R>\pi/L(A)$. The deficit of the convolution term from $L(A)$ is at least $p_B(R)(RL(A)-\pi)$, a positive bound uniform in the unit vector. The strict decrease thus survives taking the supremum.
+
+For the other inequality, choose $0<2\delta<A L(A)$. On $s\ge\delta$ the weight $B p_B(s)$ is at least $e^{2\delta(1/A-1/B)}$ times $A p_A(s)$. The bound $|F_f|\le1$ limits the contribution of $[0,\delta]$ to $Aq_A(f)$ to $2\delta$. With $k=e^{2\delta(1/A-1/B)}-1$, this gives $Bq_B(f)\ge(1+k)Aq_A(f)-2k\delta$. Taking the supremum gives $BL(B)>AL(A)$.
+
+As $A\downarrow0$, the rescaled kernel converges uniformly to the constant $1$, so $L(A)\to1$. As $A\to\infty$, Plancherel gives $AL(A)\le2\pi$. Modulating a fixed unit vector by $e^{i\sqrt A u}$ shifts its frequencies by $\sqrt A$. Shifting back in the integral and applying dominated convergence gives $AL(A)\to2\pi$. The normalized squared gain of a wide window is therefore asymptotic to $\pi/A$.
+
 ## 3.4 Finite Candidate Zero Windows: Zero #11431 and the Triple-Window Hits #8236 and #8359 {#sec-ou-3-4}
 
 Now shift the microscope from $T \to \infty$ asymptotics down to the **concrete finite zero windows** actually sampled by the 19-point Behrend shell across Volumes II through V. Two landmarks stand out—the 19-zero window centered on **zero #11431**, and the earliest triple-window survivors **zeros #8236 and #8359**. Certified $160$-bit Arb ball arithmetic (`CERT`) makes both their strengths and their exact limits transparent.
