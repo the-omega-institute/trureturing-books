@@ -122,7 +122,7 @@ $$
 \end{aligned}
 $$
 
-对应区间约为 $[0.55064167,0.55070616]$ 与 $[0.56745286,0.56875]$。 复算代码与整数见证位于 `docs/project/native-three-query`。在该目录运行 `python3 verify_adaptive.py`、`python3 verify_parallel.py`、`python3 verify_pgm.py` 及 `python3 verify_marginal.py`，需 NumPy，最后一个程序还需 SymPy。两区间严格分离，因此三次自适应调用策略的最优正确率高于任意并行策略。由上述已知符号共轭，同样的界也适用于最大最坏块正确率。两个最优值均落在有限区间内。[整数见证及可复算验证程序](https://github.com/the-omega-institute/trureturing-books/tree/bd5db90f92645a5a5fea96f0d50635aec0cc06fd/docs/project/native-three-query)
+对应区间约为 $[0.55064167,0.55070616]$ 与 $[0.56745286,0.56875]$。 两区间严格分离，因此三次自适应调用策略的最优正确率高于任意并行策略。由上述已知符号共轭，同样的界也适用于最大最坏块正确率。两个最优值均落在有限区间内。[整数见证及可复算验证程序](https://github.com/the-omega-institute/trureturing-experiments/tree/e6606f0e74b4c7425a37fca59476602c5a12f8b3/experiments/ch39-omega-research/replay/native-three-query)
 
 **自适应证书。** 使用固定物理双自旋基，取 $U(q)=q_0I+i(q_1X+q_2Y+q_3Z)$，相对于前述自旋构造的约定，它重标记每个已知奇偶符号。各槽中按行向量化的归一化单侧 Choi 基由下列四元数列 $Q_+/2$ 指定，相反基为 $Q_+H/2$，其中 $H$ 为四阶 Walsh 变换。标量符号在投影中消去。
 
