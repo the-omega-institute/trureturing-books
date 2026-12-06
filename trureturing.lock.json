@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "6664615cbc29380b8fc5b4a003dfe150a6db27c5",
-  "pinned_at": "2026-12-06T14:59:47Z",
+  "pinned_at": "2026-12-06T15:24:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -32897,6 +32897,19 @@
       "statement_id": "sha256:488aad07ece8f16a859c7597c46d89ec904a415a1010762889c26367b1c1490b",
       "line": 267,
       "signature": "theorem walsh_marked_clock_lower (rates : ℝ × ℝ) (hη₀ : 0 < rates.1) (hη₁ : rates.1 < 1) (hk₀ : 0 ≤ rates.2) (hk₁ : rates.2 ≤ 1) (Φ : Spin → Branch) (hpos : ∀ m (A : Op), A.PosSemidef → (Φ m A).PosSemidef) : markedGap rates.1 rates.2 * (∑ a, (trace (markedOutput rates.1 rates.2 Φ a)).re) ≤ weightedMarkedError rates.1 rates.2 Φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshRetainedFailureCapacity.retained_failure_threshold": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshRetainedFailureCapacity",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshRetainedFailureCapacity.retained_failure_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:30ddf592203038ee9ef2060263efb20a40f5ea13e172e8e7f0041a13f2ec5e4e",
+      "line": 276,
+      "signature": "theorem retained_failure_threshold {N : ℕ} {a : Fin (N + 1) → Type} {d : ℕ} [∀ m, Fintype (a m)] [∀ m, DecidableEq (a m)] (A B : (m : Fin (N + 1)) → Matrix (a m) (a m) ℂ) (p t : ℝ) (f g : Fin d → ℂ) (hA : ∀ m, (A m).PosSemidef) (hAt : ∀ m, (A m).trace = 1) (hB : ∀ m, (B m).PosDef) (hf : star f ⬝ᵥ f = 1) (hg : star g ⬝ᵥ g = 1) (hp : 0 ≤ p) (hp₁ : p ≤ 1) (ht₀ : 0 ≤ t) : FlaggedConclusive (fun m => A m ⊗ₖ rankOneDensity (repeatedVector (m : ℕ) f)) (fun m => B m ⊗ₖ rankOneDensity (repeatedVector (m : ℕ) g)) (fun m => flagWeight N p m) t ↔ t ≤ jointCapacity N p (failureOverlap f g)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
