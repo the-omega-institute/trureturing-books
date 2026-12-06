@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e867cff4bfe1d3f084b7d7461d4bf0f88cc1d2ce",
-  "pinned_at": "2026-12-06T21:05:02Z",
+  "commit": "89a002aae5da83f07c01ef8b48d7c2db0430a0f3",
+  "pinned_at": "2026-12-06T21:34:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -934,6 +934,19 @@
       "statement_id": "sha256:f11c048d09045d9921a1dedb612046edd93de287e291bd20862b73855d983861",
       "line": 147,
       "signature": "theorem uniform_log_squared : ∃ C : ℝ, 0 < C ∧ ∀ s m : ℕ, |(signedWordSum (factor W s m) : ℝ)| ≤ C * (Real.log (m+2))^2"
+    },
+    "D5/S3/Algebra/ScalarLatticeJacobi.jacobiLaurent_eq_zero_iff": {
+      "module": "D5/S3/Algebra/ScalarLatticeJacobi",
+      "name": "D5.S3.Algebra.ScalarLatticeJacobi.jacobiLaurent_eq_zero_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:6ec81522934948f2ff7407c962ebe7282998a1efdd0bbb4af29295aa2a6daa22",
+      "line": 197,
+      "signature": "theorem jacobiLaurent_eq_zero_iff [IsDomain K] [CharZero K] (b : (ℤ × ℤ) →₀ K) (hanti : ∀ i j, b (i, j) = -b (j, i)) : jacobiLaurent b = 0 ↔ b = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Asymptotics/AccumulatedSagittaPhases.accumulated_sagitta_bounds": {
       "module": "D5/S3/Analytic/Asymptotics/AccumulatedSagittaPhases",
