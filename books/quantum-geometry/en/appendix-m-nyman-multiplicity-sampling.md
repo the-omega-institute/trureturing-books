@@ -645,6 +645,16 @@ for all natural numbers $k,i$ with $k\ge1$ and $0\le i\le k$, and all $r\in[0,1]
 
 The recurrence gives a single-order increment bounded by a constant times $k^2/[(1+\lambda)(1+s)]$. The three-rate term retains $r$, and the four-rate term gains a factor of order $1/k$ from $|e^{\alpha/k}-1|$. Summing the increments supplies the $i$ contribution. Each fixed tail rate $t$ introduces the recurrence multiplier $t$ and changes the comparison value by $1/(1-t)$. The order-zero reciprocal product starts the induction, which retains the error affine in the shift. The estimate covers repeated tail rates, the empty list and $i=k$. It is a bound on the gap factor before the depth integral. [Uniform estimate with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error)
 
+For the signed term, keep the same cutoff and write $T$ for the fixed tail. Its geometric mass is $M=\prod_{t\in T}(1-t)^{-1}$ and its normalized first count moment is $\mu=\sum_{t\in T}t/(1-t)$, with repetitions counted in both expressions. Using the preceding triangular integral and segment integrals, let $H=\alpha A+L(\beta,\gamma)$ and $B=S/2-rD/(1-r)-sH/(1+s)$. For $k\ge1$, $0\le i\le k$, $0\le r<1$, and $s\ge0$,
+$$
+\left|\frac{(1-r)(1+s)}{k^2}P(T\mathbin{+\!\!+}B_k,k-i,s)
+-M\left(A+\frac{B-(i+\mu)H}{k}\right)\right|
+\le \frac{C(1+i)^2}{[k(1-r)]^2}.
+$$
+The same constant $C$ applies throughout this range for fixed $T,\alpha,\beta,\gamma$. [Signed correction with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction)
+
+At $s=1$ the resolvent recurrence gives the forward order increment from the difference between the normalized remainders at $s=0$ and $s=1$. A second order difference bound transfers the increment to all $s\ge0$ and controls the sum back to order $k-i$. Each tail rate multiplies the affine comparison by $(1-t)^{-1}$ and increases its delay by $t/(1-t)$. For example, at zero face exponents and $r=s=i=0$, the tails $(1/2)$ and $(1/4,1/3)$ both give $M=2$. Their first coefficients are $1$ and $4/3$, respectively. The depth factor in the integrated mass still needs its own signed expansion.
+
 **The finite-cutoff critical mass.** For each integer $k\ge1$ and $r\in[0,1]$, let $A_k^+(r)$ be the mass with moving squared gaps $v e^{\alpha/k}$, $v e^{\beta/k}$, $v e^{\gamma/k}$ and $vr$. Put $\lambda=k(1-r)$ and set $n=N+3$. Fix natural numbers $m,N,d$ and a depth parameter $a>0$. The depth list consists of two unit rates and $m$ copies of $a^{-1}$, with $d+1$ copies of its maximum $b$. The gap scale $v$ satisfies $bv=1$, and the $N$ fixed gap coordinates satisfy $q_j^2<v$. Use the depth product $P_D$ and the fixed gap product $P_G=\prod_j(1-q_j^2/v)^{-1}$. One constant $C\ge0$ depending only on these fixed data and the three face exponents satisfies
 
 $$
