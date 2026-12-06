@@ -611,6 +611,17 @@ $$
 $$
 两个积分都取四面体坐标体积。首项积分等于 $T_4(-\lambda)/6$。精确幂积分中的仿射底数与 $\exp(A/k+(B-A^2/2)/k^2)$ 相差一致的 $O(k^{-3})$，取 $k$ 次幂后误差为 $O(k^{-2})$。前因子 $(k+1)(k+2)(k+3)/k^3$ 给出首项修正中的常数 $6$。四率均为一时，比较值为 $1/6+1/k$，精确余差为 $11/(6k^2)+1/k^3$。该估计包括 $r=1$，适用于零谱参数下的间距因子。[有界尺度的有符号格点修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction)
 
+**非负谱参数下的有符号修正。** 仍取 $k\ge1$ 和 $0\le\lambda\le\min(\Lambda,k)$。以上一段的坐标体积积分定义 $I=\int e^A\,dx$ 与 $L=\int e^A(6+B-A^2/2)\,dx$。消去 $e^{\alpha/k}$ 后得到三角形面的积分
+$$
+F=\int_{x,y\ge0,\,x+y\le1}e^{\beta x+\gamma y-\lambda(1-x-y)}\,dx\,dy.
+$$
+对 $s\ge0$，令 $q=s/(1+s)$，$P_k(s)$ 表示原四率的正余项。则
+$$
+\left|\frac{(1+s)P_k(s)}{k^3}
+-I-\frac{L-q(\alpha I+F)}{k}\right|\le\frac{C}{k^2},
+$$
+其中 $C$ 只依赖 $\alpha,\beta,\gamma,\Lambda$。第一次预解式递推消去 $\alpha$ 对应的率，在 $k+1$ 阶取保留的三率余项。第二次递推在 $k+2$ 阶取保留的两率余项。各指数率的分母仍为原来的 $k$。$\alpha I$ 项来自前因子 $1+q(e^{\alpha/k}-1)$ 的展开，$F$ 使用总面积为 $1/2$ 的坐标面积。四率均为一时，有符号系数为 $1-q/2$。该估计用于深度核积分前的间距余项。[有界尺度的有符号谱修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction)
+
 零谱参数处的格点和在 $0\le r<1$ 上具有带符号的修正。固定面指数 $\alpha,\beta,\gamma$，记 $L(a,b)=\int_0^1 e^{ta+(1-t)b}\,dt$，并令
 $$
 A=\tfrac12 T_3(\gamma),\qquad
