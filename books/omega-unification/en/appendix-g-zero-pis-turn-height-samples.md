@@ -583,3 +583,28 @@ For these three levels the odd inert-place supports are, respectively, the degre
 The choice of a common-terminal axis is forced. For each matched pair the exact terminal relation is \(q_\ell=q_s(\sigma i)\), where \(\sigma=\pm1\). For any imaginary unit \(e=e_\parallel+e_\perp\) decomposed relative to \(i\), conjugation by \(\sigma i\) sends \(e\) to \(e_\parallel-e_\perp\). Consequently \(\|H_e(q_\ell)-H_e(q_s)\|=2\|e_\perp\|\). Keeping equal projected endpoints forces \(e=\pm i\), and negating the axis leaves the chord and pilot height unchanged because the reference directions also negate. [Exact terminal-relation replay](https://github.com/the-omega-institute/trureturing-experiments/blob/f939551832f38e6e5f9b80d7ca4777ed9d88cafb/experiments/ch39-omega-research/replay/native-seam-two-height/native-seam-marked-phase-continuation.py)
 
 The merged report groups also allow a height error of \(0.0369\) at the same forward chord budget. The smallest gap between ranges assigned to different levels in the original table is \(0.053950\), between rows 2 and 3. Those ranges already include a height error of \(0.01\). Enlarging each side by \(0.0269\) preserves positive separation. [Pinned replay](https://github.com/the-omega-institute/trureturing-experiments/blob/8a90c660d541023cb4e917c9e5319081c0a7f383/experiments/ch39-omega-research/replay/native-seam-two-height/native-seam-prime-23-hopf-three-levels.py)
+
+### A forward pilot with a larger height margin
+
+`MODEL / ARGUED` Keep the three exact target levels and the same maximum chord error \(0.001\). Use \(m=0.318\) for the first forward pilot. The possible true heights at this trigger are enclosed by the following bands. The row numbers still select levels by the pairs \((1,2)\), \((3,5)\), and \((4,6)\).
+
+| Row | True pilot height |
+| --- | --- |
+| 1 | \([-0.927062,-0.925397]\) |
+| 2 | \([-0.891398,-0.889513]\) |
+| 3 | \([-0.709682,-0.708825]\) |
+| 4 | \([0.922020,0.923883]\) |
+| 5 | \([-0.273087,-0.272922]\) |
+| 6 | \([-0.528751,-0.526890]\) |
+
+The distance between bands assigned different levels exceeds \(0.179\). Hence a height error of \(0.0895\) still allows a unique target selection. The replay uses 8,192 closed angular cells on each leg. It retains the cells that can meet \([0.317,0.319]\) up to the first cell entirely below \(0.317\). All 128 pairs satisfy the bounds. The pilot chord is above every exact target, and chords before the final leg exceed \(0.031\). The selected cut therefore still occurs on the final leg. The original time-grid bounds also apply because they keep the accepted true chord within the pilot and target error windows.
+
+The already registered terminal direction permits a height error of \(0.1075\). When that direction is one of \(\pm j,\pm k\), only rows 2, 5, and 6 occur. Otherwise only rows 1, 3, and 4 occur. The replay checks this partition by exact reduction in both phases. Within either case the distance between bands for different levels exceeds \(0.215\). The strengthened decoder uses the same exact terminal reference required for the chord and still takes one height reading. [Pinned replay](https://github.com/the-omega-institute/trureturing-experiments/blob/43ca8215c670099dabf83a64bae447db1358e4ec/experiments/ch39-omega-research/replay/native-seam-two-height/native-seam-prime-23-hopf-three-level-pilot.py)
+
+### Sharp height errors at the fixed forward pilot
+
+Fix \(m=159/500\) with chord error \(1/1000\). Treat the continuous chord report as a stopping channel and provide the decoder one height report at its first crossing. The radius is \(R_U=0.090032669272182866\ldots\) without a terminal label and \(R_C=0.107965628604537720\ldots\) with the registered terminal class. Correct selection for every allowed error requires \(\eta<R_U\) or \(\eta<R_C\), respectively.
+
+For each row, use the increasing projective parameter \(s\) on an acute leg from \(P\) to \(Q\), with \(V=(1-s)P+sQ\) and terminal spinor \(W\). The chord numerator is the sum of the squared \(j,k\) components of \(\bar W V\), divided by \(N(W)^2\). The height numerator is the \(i\) component of \(Vi\bar V\), divided by \(N(W)\). The common denominator is \(N(V)/N(W)>0\). Reducing the quadratics for all 128 pairings in the field \(x^3+x^2+4x-4=0\), \(0.752<x<0.754\), gives the same six profiles in both phases. The first stop lies on legs \(2,2,2,1,3,2\), respectively. On each stop leg let \(s_+\) and \(s_-\) be the roots at chord \(319/1000\) and \(317/1000\), respectively. Quadratic positivity excludes earlier legs, and the derivative signs give strict chord decrease and monotone height on \([s_+,s_-]\). Every point of this interval can be the first stop, by adding the constant chord bias \(m-c(s)\). Thus the feasible true height interval \([L_i,U_i]\) has the two exact endpoint heights on row \(i\).
+
+The smallest distance between intervals assigned different levels is \(L_3-U_2\). Restricting to a common terminal class changes it to \(L_3-U_1\). Halving the distances gives \(R_U\) and \(R_C\), since height error expands each interval by \(\eta\) at both ends. At equality use row 3 at true chord \(319/1000\) and row 2 or row 1 at \(317/1000\). Opposite constant chord biases make these the respective first stops. The two height reports can coincide at their midpoint. Rows 1 and 3 can share the same phase and exact terminal direction, so using that full direction still gives \(R_C\). The decoder here receives the height at the pilot and any specified terminal label. The preceding trace and the trigger timestamp belong to a larger observation model.
