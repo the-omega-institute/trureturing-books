@@ -333,6 +333,10 @@ $$
 
 3. **第三层——世界算符本体合一与五大死结几何消解（`MODEL`）**：将 $8 \times 8$ 有理算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 诠释为量子态与时空度规的共同物理本体（[@def-ch39-world-operator-and-complementarity-circle]）并以 $\mathbb{F}_{64}$ 折叠、沃尔什指针切片、共动旋子联络、克莱因奇偶绕数与 $\frac{1}{8}$ 纯度底线讨论五个模型机制，属本书核心 **`MODEL`** 物理诠释架构；
 
+   取两个槽位作钟的基态和激发态，其余六个振幅置零。每次掷公平硬币，A 组从 $(2,1),(1,-2)$ 中选一个整数种子，B 组从 $(2,-1),(1,2)$ 中选一个。各向量除以 $\sqrt{5}$ 后，每组的两个非对角元贡献分别为 $+2/5$ 和 $-2/5$，对角元的均值都是 $1/2$。两组钟态因此都是 $I_2/2$。若薄壳、相位参考及后续读出能接触的控制记录也给出相同的联合输入，同一线性演化下，任一钟读出结果的概率差为零。
+
+   若薄壳每次按所制备纯态的平均激发能受力，两种激发概率 $1/5$ 与 $4/5$ 会给钟积累不同相位。在薄壳第 3 号径向势阱的谐振子模型中，取无量纲耦合平方 $g^2=0.34410369$，一个径向周期后，调节拉姆齐读出相位，两组同一结果的最大概率差为 $(4/5)|\sin(6\pi g^2/5)|\approx0.770253$。这个条件预测用到了另给的薄壳材料律和施力规则。把读数归因于引力还须独立排除其他耦合。若远端对纠缠伙伴选择测量基也能制备这两个系综，并在类空间隔的本地立即触发同一施力规则，远端选择就会改变本地统计，违反无信号原理。[薄壳计算](https://github.com/the-omega-institute/trureturing-experiments/blob/1a155f237a56a23caae0fa391351a575a5b7365e/experiments/quantum-geometry/interior-clock-mass/same-density.md) · [Simon、Bužek 与 Gisin](https://doi.org/10.1103/PhysRevLett.87.170405)
+
 4. **第四层——三大红色未闭合开放问题（`OPEN`）**：
    - 从离散世界算符网格严格导出大尺度连续统 $3+1$ 维自旋-$2$ 洛伦兹微分同胚协变与非线性爱因斯坦—希尔伯特作用量极限（[@prob-ch34-gravity-dynamics-and-coupling]）；
    - 零拟合标定标准模型三代费米子质量谱、规范耦合常数、普适常数 $\hbar, G_N, \Lambda$ 及普朗克视界容量 $M_\Omega$（[@prob-ch34-sm-generations-and-couplings]、[@prob-ch34-past-hypothesis-and-cosmological-constant]）；
