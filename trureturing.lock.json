@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "72a2ccc304b3c35ec557a36f9fddb745cdd4a27b",
-  "pinned_at": "2026-12-06T21:39:27Z",
+  "commit": "8a35121282187d8cf6a30c8f4492fc2b997a0b66",
+  "pinned_at": "2026-12-06T22:31:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1019,6 +1019,19 @@
       "statement_id": "sha256:e44b59bbf668d138e0346f714453db557953d8d141bfe82c2d55abc936a8154e",
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
+    },
+    "D5/S3/Analytic/Fourier/CauchyWindowOperator.physical_window_operator_strict_comparison": {
+      "module": "D5/S3/Analytic/Fourier/CauchyWindowOperator",
+      "name": "D5.S3.Analytic.Fourier.CauchyWindowOperator.physical_window_operator_strict_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:9e6f50c9da0bd0935a3fe97d4bc4734ccf31f342a6b2e1767bcc3009649f5707",
+      "line": 115,
+      "signature": "theorem physical_window_operator_strict_comparison {A B : ℝ} (hA : 0 < A) (hAB : A < B) : (A / B) * ‖physicalOperator hA‖ < ‖physicalOperator (hA.trans hAB)‖ ∧ ‖physicalOperator (hA.trans hAB)‖ < ‖physicalOperator hA‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Fourier/PositiveDefinite/Closure.cos": {
       "module": "D5/S3/Analytic/Fourier/PositiveDefinite/Closure",

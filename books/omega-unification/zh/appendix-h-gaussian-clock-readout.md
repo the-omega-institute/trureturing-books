@@ -31,6 +31,38 @@ $$
 $$
 有限 $H$ 的协方差核使用 $\beta=v$，中心相位在 $T_HT_H^*$ 中相消。由 $x-y$ 上特征函数的一致收敛，归一化协方差在算子范数中等于两项调制之和的一半，加上趋零误差。若 $M_z$ 表示乘以 $e^{izx}$，则两项为 $M_z\mathcal P_A M_z^*$ 与 $M_{-z}\overline{\mathcal P_A}M_{-z}^*$。该核是秩一傅里叶核对 $e^{-r}\,dr$ 的积分，连续且为正，所以 $\mathcal P_A$ 及其平方根均紧。把两项写成平方根行算子与其伴随之积。交换乘法顺序后，对角块为 $\mathcal P_A$ 和 $\overline{\mathcal P_A}$，非对角块 $\mathcal P_A^{1/2}M_{-2z}\overline{\mathcal P_A}^{1/2}$ 的范数趋零。傅里叶衰减给出 $M_{-2z}$ 弱收敛到零，两侧紧因子可在范数中用有限秩算子近似。块算子范数遂趋于 $\|\mathcal P_A\|$。按正负号作共轭配对得到复 Hilbert 算子的实形式，因此实输出子空间具有同一范数。
 
+### 3.3.1 高斯尾部扰动与连续读出窗宽 {#sec-ou-gaussian-tail-window-width}
+
+高斯尾部模型给出了一个与碰撞计数相邻的问题。连续读出窗越宽，固定平方范数的系数扰动最多能造成多大的均方误差？模型中，截尾点以上的正频率偏移缩放为 $r$ 后，极限权重是 $e^{-r}\,dr$，其中 $r\ge0$。频率 $r/2$ 在读出点 $x,y$ 的相位差为 $r(x-y)/2$。对该相位差取平均得到协方差核 $(1-i(x-y)/2)^{-1}$。
+
+::: {.theorem #thm-ou-gaussian-tail-window-width title="归一化高斯尾部扰动算子的严格窗宽比较" lean="D5/S3/Analytic/Fourier/CauchyWindowOperator.physical_window_operator_strict_comparison"}
+对每个 $A>0$，令 $P_A$ 为核 $(1-i(x-y)/2)^{-1}$ 在复希尔伯特空间 $L^2([-A,A],dx/(2A))$ 上的积分算子，积分使用概率测度 $dy/(2A)$。记 $L(A)=\|P_A\|$。对任意 $0<A<B$，
+
+$$
+\frac{A}{B}L(A)<L(B)<L(A).
+$$
+:::
+
+::: proof
+为比较两个不同的窗，把读出区间都缩放到 $[-1,1]$ 并使用测度 $du/2$。对单位向量 $f$，记 $F_f(s)=\int_{-1}^1 f(u)e^{-isu}\,du/2$。柯西–施瓦茨不等式给出 $|F_f|\le1$，Plancherel 恒等式给出 $\int_{\mathbb R}|F_f(s)|^2\,ds=\pi$。令 $p_A(s)=(2/A)e^{-2s/A}$（$s>0$），并在 $s\le0$ 时取零。由核的指数积分表示和 Fubini 定理，$P_A$ 的二次型为
+
+$$
+q_A(f)=\int_0^\infty p_A(s)|F_f(s)|^2\,ds.
+$$
+
+这个二次型非负，其在单位球面上的上确界就是 $L(A)$。常值向量给出 $L(A)>0$。
+
+令 $c=A/B$。直接积分可得 $p_B=cp_A+(1-c)(p_A*p_B)$。对 $t\ge0$ 记 $h_f(t)=\int_0^\infty p_A(s)|F_f(s+t)|^2\,ds$。相位调制保留 $f$ 的范数，故 $h_f(t)\le L(A)$。另一方面，Tonelli 定理和 Plancherel 恒等式给出 $\int_0^\infty h_f(t)\,dt\le\pi$。取 $R>\pi/L(A)$，则卷积项相对于 $L(A)$ 的亏损至少为 $p_B(R)(RL(A)-\pi)$，对所有单位向量都是同一个正下界，取上确界后仍得严格下降。
+
+比较另一侧时，取 $0<2\delta<A L(A)$。在 $s\ge\delta$，权重 $B p_B(s)$ 至少是 $A p_A(s)$ 的 $e^{2\delta(1/A-1/B)}$ 倍。由 $|F_f|\le1$，区间 $[0,\delta]$ 对 $Aq_A(f)$ 的贡献至多 $2\delta$。写 $k=e^{2\delta(1/A-1/B)}-1$，便有 $Bq_B(f)\ge(1+k)Aq_A(f)-2k\delta$。取上确界得到 $BL(B)>AL(A)$。
+
+完整证明由 Lean 内核检查。
+:::
+
+增加半宽会严格降低极限最坏扰动的平方增益，而两窗增益之比 $L(B)/L(A)$ 严格大于 $A/B$。应用到带解析重数的高斯零点尾部时，令截尾高度 $H\to\infty$、$vH^2\to\infty$、$vH\log(2+H)\to0$，其中 $v$ 是高斯窗参数。对每个固定半宽，正负频率在这个极限中给出的归一化平方增益是 $L(A)/2$。
+
+当 $A\downarrow0$，缩放后的核一致趋于常数 $1$，所以 $L(A)\to1$。当 $A\to\infty$，Plancherel 恒等式给出 $AL(A)\le2\pi$。用 $e^{i\sqrt A u}$ 调制一个固定的单位向量，频率随之平移 $\sqrt A$。平移回原积分变量再用控制收敛定理，得到 $AL(A)\to2\pi$。因此宽窗模型的归一化平方增益以 $\pi/A$ 为渐近首项。
+
 ## 匹配几何钟差的校准读法
 
 共终点的一转和二转有重叠钟差 $K\log\rho$。取对数钟输入的增益为 $z/(HK\log\rho)$，并将一转的中心登记为零。二转在缩放窗口的中心便为一。在 $A=1$ 时，两者归一化平方能量的极限分别是 $\pi/8$ 和 $\arctan(2)/4$。区间复演核验了差值大于 $0.115$。这是在校准对数钟区间上对带符号尾项进行的能量比较。[精确的重叠钟差](appendix-g-zero-pis-signed-pointer.md#ou-zero-pis-literal-seam-turns)
