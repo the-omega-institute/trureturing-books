@@ -620,6 +620,16 @@ $$
 
 取 $x=e^{\alpha/k}$，记 $U(n,s)$ 为删去 $x$ 后余下三个率的余项。由递推得到 $(1+sx)R_k(r,s)=R_k(r,0)-sU(k+1,s)$，并有 $0\le sU(k+1,s)\le U(k,0)$。三个率中仍含 $r$，其幂的有限几何和乘 $1+\lambda$ 后至多为 $3k$，所以加权后的三率修正项至多为常数乘 $k^2$。比值 $(1+s)/(1+sx)$ 有界，并且它与一的差在全部 $s$ 上统一受常数乘 $1/k$ 控制。结合零谱参数处的估计便得所述不等式。还原谱参数处的归一化余项时，误差保留一个因子 $1/(1+s)$。这一步只涉及四个率，后续还需接入固定尾部并完成深度积分。
 
+带符号的修正在全谱参数范围内也成立。沿用 $A,S,D,L,\lambda$，令 $q=s/(1+s)$。存在仅依赖三个指数的常数 $C$，使任意整数 $k\ge1$、$0\le r<1$ 和 $s\ge0$ 满足
+$$
+\left|\frac{(1-r)(1+s)}{k^2}R_k(r,s)
+ - A-\frac{S/2-rD/(1-r)-q\bigl(\alpha A+L(\beta,\gamma)\bigr)}{k}\right|
+ \le \frac{C}{\lambda^2}.
+$$
+在精确预解递推中删去 $e^{\alpha/k}$。余下三率在 $k+1$ 阶的归一化首项为 $L(\beta,\gamma)$，误差至多为常数乘 $1/\lambda$。这一估计来自两率差商和几何权重的一阶矩对阶数平移的控制。展开 $e^{\alpha/k}$ 得到 $\alpha A$ 项。两项均乘上随 $s$ 增长仍有界的 $q$。取 $s=0$ 即回到格点展开。 [带符号的谱修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction)
+
+加权的格点与连续之差的修正为 $[S/2+D-q(\alpha A+L(\beta,\gamma))]/k$，误差仍为 $O(\lambda^{-2})$。当面指数全为零且 $r=0$ 时，归一化余项的修正为 $(3/2-q)/k$，扣除该项后的余量为 $(1+s)^{-2}/k^2$。积分修正还需把固定尾部与深度因子展开到同一阶。
+
 **固定尾部与阶数平移。** 四个变化率都保留原截断阶 $k$，记 $B_k=(r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k})$。取任意固定的有限列表 $L$，每个率均在 $[0,1)$，并记 $H_L=\prod_{t\in L}(1-t)^{-1}$。以 $P(D,n,s)$ 表示列表 $D$ 在谱参数 $s$ 处的 $n$ 阶正余项。存在只依赖 $L,\alpha,\beta,\gamma$ 的 $C\ge0$，使
 
 $$

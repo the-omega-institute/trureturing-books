@@ -622,6 +622,16 @@ for all $k\ge1$, $r\in[0,1]$, and $s\ge0$. [Uniform spectral estimate](lean:D5/S
 
 Put $x=e^{\alpha/k}$, and let $U(n,s)$ be the remainder for the three rates left after removing $x$. The recurrence gives $(1+sx)R_k(r,s)=R_k(r,0)-sU(k+1,s)$ with $0\le sU(k+1,s)\le U(k,0)$. The three-rate list retains $r$. The geometric sum of its powers, multiplied by $1+\lambda$, is at most $3k$, so the weighted three-rate correction is bounded by a constant times $k^2$. The ratio $(1+s)/(1+sx)$ is bounded, and its difference from one is bounded by a constant times $1/k$, uniformly in $s$. This yields the estimate from the zero-argument bound. In the unscaled spectral remainder the error therefore carries a factor $1/(1+s)$. The four-rate comparison precedes addition of the fixed tail and depth integration.
 
+The signed correction also holds uniformly over the full spectral range. With the same $A,S,D,L,\lambda$, write $q=s/(1+s)$. For all integers $k\ge1$, $0\le r<1$, and $s\ge0$, one constant depending only on the three exponents gives
+$$
+\left|\frac{(1-r)(1+s)}{k^2}R_k(r,s)
+ - A-\frac{S/2-rD/(1-r)-q\bigl(\alpha A+L(\beta,\gamma)\bigr)}{k}\right|
+ \le \frac{C}{\lambda^2}.
+$$
+Remove $e^{\alpha/k}$ in the exact resolvent recurrence. The remaining three rates have leading normalized value $L(\beta,\gamma)$ at order $k+1$, with error bounded by a constant times $1/\lambda$. This follows from the two-rate divided difference and the first moment of the geometric weights across the shifts. Expanding $e^{\alpha/k}$ supplies the term $\alpha A$. Both terms carry the factor $q$, which stays bounded as $s$ grows. Setting $s=0$ recovers the lattice expansion. [Signed spectral correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction)
+
+In the weighted lattice-minus-continuum comparison, the correction becomes $[S/2+D-q(\alpha A+L(\beta,\gamma))]/k$ with the same $O(\lambda^{-2})$ error. At zero face exponents and $r=0$, the correction in the normalized remainder is $(3/2-q)/k$ and the residual is $(1+s)^{-2}/k^2$. The fixed-tail and depth factors remain to be expanded to the same order before identifying the integrated correction.
+
 **Fixed tail rates and shifted order.** Keep the cutoff $k$ in all four moving rates and write $B_k=(r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k})$. Let $L$ be any fixed finite list of rates in $[0,1)$, and put $H_L=\prod_{t\in L}(1-t)^{-1}$. If $P(D,n,s)$ denotes the order-$n$ positive remainder for the list $D$, then for one $C\ge0$ depending on $L,\alpha,\beta,\gamma$,
 
 $$
