@@ -286,3 +286,65 @@ $$
  (n+1)b_{n+1}=c(n+1/2)b_n+dn b_{n-1}.
 $$
 Also $a_0=1$ and $a_{n+1}=a_n(1-1/(2n+2))$. Since $|b_n(c)|\le a_n\le1$, the remaining positive sum after $N$ terms is at most $c^{N+1}/[(1-c)(1-c^2)]$. To obtain the stated interval, use the rational $\sqrt6$ bracket and the outward grids of the fourteen-pair calculation. For each pair stop as soon as that tail bound is below $10^{-10}$, which occurs before $4096$ terms for all twenty-eight pairs. Adding their intervals gives the stated enclosure.
+
+### The phase price as an arithmetic resolvent {#ou-native-joint-phase-price-resolvent}
+
+Keep unit prices and isotropic tangents conditional on every occurrence. Let $\Delta_n$ be the difference between the optimal expected spends truncated at $n$ for the joint task and for the tangent task alone. Write $G=\sum_{i<j}C(|\langle V_i,V_j\rangle|)$. The phase price under the width-$1/2$ signed occurrence law is the scalar
+$$
+ M=\frac{\mathcal L(1/\sqrt2)+\mathcal L(1+1/\sqrt2)}{\sqrt2\,\mathcal L(1)},
+ \qquad \mathcal L(s)=\frac{\xi'(s)}{\xi(s)} .
+$$
+It controls the finite-budget difference through
+$$
+ \Delta_n=M-\frac{m\sqrt{\pi}\,M}{2\sqrt n}+\frac{GM}{n}+o(n^{-1}).
+$$
+
+By the total-budget theorem, $\Delta_n=\mathbb E[\min(J+K,n)-\min(K,n)]$. The summand before averaging is $\sum_{j=0}^{J-1}\mathbf 1_{\{K+j<n\}}$. Conditional on the occurrence, the deficiency relative to $\mathbb E J=1/(1-r)$ is $\sum_{j\ge0}r^j\overline F_{n-1-j}$, where $\overline F_k=\mathbb E_T F_k(T)$ and $\overline F_k=1$ for $k<0$. The geometric weights have a bounded first moment uniformly over the occurrence law, since $r\le1/2$. Inserting the two-term expansion and splitting the sum at $j=n/2$ gives the displayed formula with $M=\mathbb E[1/(1-r)]$. All units are requested accepted pairs or tangent copies.
+
+To evaluate $M$, use the full signed law $p_o=A/(\gamma_o^2+1/4)$, with $A=1/(2\mathcal L(1))$. The frozen critical-line input gives $\mathcal L(1/2+a)=\sum_o a/(\gamma_o^2+a^2)$ for real $a>0$, with analytic multiplicities. Both real evaluation points in the paired resolvent are zero-free. The identity follows by subtracting the logarithmic derivatives of the Hadamard product at $1/2+a$ and $1/2-a$, and using the functional equation. At $a=1/2$ it gives the stated normalization. [Signed occurrence law](appendix-g-conditional-li-history.md#conditional-li-score) · [Paired normalized resolvent](lean:D5/S3/Zeros/Resolvent/XiNormalizedResolvent.xi_reading_normalized_resolvent_hasSum)
+
+Let $\alpha=(\sqrt2-1)/2$ and $\beta=(\sqrt2+1)/2$. Since $u_o=\gamma_o/(\gamma_o^2+1/4)$, the summand of $M=\sum_o 2p_o/(1+u_o^2)$ is
+$$
+ \frac{2A(\gamma_o^2+1/4)}
+      {(\gamma_o^2+\alpha^2)(\gamma_o^2+\beta^2)}
+ =
+ \sqrt2 A\left(\frac{\alpha}{\gamma_o^2+\alpha^2}
+               +\frac{\beta}{\gamma_o^2+\beta^2}\right).
+$$
+The series are absolutely convergent. Substituting the two resolvent values yields $M$.
+
+### Varying the arithmetic bandwidth {#ou-native-phase-price-by-bandwidth}
+
+For the signed occurrence law of width $b>0$, write $S(b)=\mathcal L(1/2+b)/b$ and $p_b(o)=1/[S(b)(\gamma_o^2+b^2)]$. Keep the same Cayley carrier $u_o=\gamma_o/(\gamma_o^2+1/4)$. The mean phase price $M_b=\mathbb E_{p_b}[2/(1+u_o^2)]$ is strictly increasing with $b$. It tends to two, and
+$$
+ (2-M_b)b\log b\longrightarrow
+ \frac{4\bigl(\beta\mathcal L(1/2+\beta)-\alpha\mathcal L(1/2+\alpha)\bigr)}
+      {\beta^2-\alpha^2},
+ \qquad \alpha=\frac{\sqrt2-1}{2},\quad \beta=\frac{\sqrt2+1}{2}.
+$$
+The truncated budget expansion holds at each $b$ with $M$ replaced by $M_b$, since the conditional remainder was uniform over the entire signed support.
+
+For an exact formula at all widths put
+$$
+ D_b(c)=
+ \begin{cases}
+  [S(b)-S(c)]/(c^2-b^2), & c\ne b,\\
+  -S'(b)/(2b), & c=b.
+ \end{cases}
+ \qquad
+ 2-M_b=\frac{2}{S(b)}
+       \frac{\beta^2D_b(\beta)-\alpha^2D_b(\alpha)}
+            {\beta^2-\alpha^2}.
+$$
+Indeed, $S(a)=\sum_o(\gamma_o^2+a^2)^{-1}$ by the same resolvent. Subtract its two summands and divide to get $D_b(c)=\sum_o[(\gamma_o^2+b^2)(\gamma_o^2+c^2)]^{-1}$. Termwise differentiation at $c=b$ is justified by uniform summability on compact positive width intervals. The deficit function
+$$
+ g(\gamma)=\frac{u^2}{1+u^2}
+ =\frac{\gamma^2}{(\gamma^2+\alpha^2)(\gamma^2+\beta^2)}
+ =\frac{\beta^2/(\gamma^2+\beta^2)-\alpha^2/(\gamma^2+\alpha^2)}
+        {\beta^2-\alpha^2}
+$$
+gives the exact formula after averaging $2g$.
+
+For $b'>b$, the likelihood ratio $p_{b'}(o)/p_b(o)$ is a positive constant times $(\gamma_o^2+b^2)/(\gamma_o^2+b'^2)$, strictly increasing in $|\gamma_o|$. The phase price is also strictly increasing in $|\gamma_o|$ on the actual support $|\gamma_o|>1/2$, since $|u|$ decreases there. Their covariance under $p_b$ is positive, by the independent two-copy formula for covariance and the presence of distinct ordinates of positive mass. This proves strict monotonicity.
+
+Finally, $\sum_o g(\gamma_o)<\infty$ by the same zero count that gives $S(b)<\infty$. Dominated convergence gives $\sum_o b^2g(\gamma_o)/(\gamma_o^2+b^2)\to\sum_o g(\gamma_o)$. For real $s\to+\infty$, Stirling's formula and the absolutely convergent Euler-product logarithmic derivative give $\mathcal L(s)\sim\tfrac12\log s$. Substitute this and the partial fraction identity into $2-M_b=2b\,\sum_o g(\gamma_o)/(\gamma_o^2+b^2)/\mathcal L(1/2+b)$ to obtain the limit above.

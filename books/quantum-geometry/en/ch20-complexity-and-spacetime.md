@@ -47,31 +47,12 @@ where $N / (\kappa + 1)$ denotes natural-number integer division ($\lfloor N / (
 :::
 
 ::: proof
-In [`OpenIntegrableCircuitMinDepth.result`](lean:D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth.result), all $N + 1$ gates of $\operatorname{circuit}(N, S)$ (the right-boundary gate $\operatorname{K1}$ at $k = 0$, the bulk two-site gates $\operatorname{U}(k)$ at $1 \le k \le N - 1$, and the left-boundary gate $\operatorname{KN}$ at $k = N$) are indexed by $\{0, 1, \dots, N\}$ via $\operatorname{pathGate}(N, k)$ and ordered according to $\operatorname{pathOrder}(N, S)$ (indices $k \notin S$ in decreasing order followed by indices $k \in S$ in increasing order; `circuit_eq_pathOrder`). Because consecutive path indices $k$ and $k + 1$ ($0 \le k < N$) always share site $k + 1$ (`adjacent_overlap`), the gate list runs in $L$ layers (`RunsIn N (circuit N S) L`) if and only if there exists a path-layer assignment $g : \{0, \dots, N\} \to \{0, \dots, L - 1\}$ such that for every step $0 \le k < N$, $g(k) < g(k + 1)$ when $k + 1 \in S$ and $g(k + 1) < g(k)$ when $k + 1 \notin S$ (`runsIn_iff_pathLayers`).
+Index all $N + 1$ gates of $\operatorname{circuit}(N, S)$ spatially by $0, 1, \dots, N$ ($\operatorname{K1}$ at $k = 0$, $\operatorname{U}(k)$ at $1 \le k \le N - 1$, and $\operatorname{KN}$ at $k = N$). Consecutive indices $k$ and $k + 1$ always share site $k + 1$, so the gate list fits in $L$ parallel layers if and only if there is a layer map $g : \{0, \dots, N\} \to \{0, \dots, L - 1\}$ with $g(k) < g(k + 1)$ whenever $k + 1 \in S$ and $g(k + 1) < g(k)$ whenever $k + 1 \notin S$.
 
-The lower and upper bounds then follow in two steps:
+1. **Lower bound**: Removing the $\kappa$ ascending edges ($k + 1 \in S$) from the path on $N + 1$ gates leaves $\kappa + 1$ nonempty vertex blocks (including singletons where removed edges meet or touch an endpoint). Every block is strictly decreasing in layer index, so its gates require distinct layers; by the pigeonhole principle, the largest block has at least $\lceil (N + 1)/(\kappa + 1)\rceil = \lfloor N/(\kappa + 1)\rfloor + 1$ gates, forcing $L \ge \lfloor N/(\kappa + 1)\rfloor + 1$ for every configuration $|S| = \kappa$.
+2. **Upper bound**: Put $q = \lfloor N/(\kappa + 1)\rfloor$. Under $2\kappa \le N$, recursively placing $\kappa$ split points balances the path into $\kappa + 1$ blocks of length at most $q + 1$, each assigned strictly decreasing layers inside $\{0, \dots, q\}$, yielding a valid schedule in $q + 1$ layers.
 
-1. **Strict inequality and integer-division lower bound (`pathLayers_lower` and `depth_lower`)**: Induction on $n \in \{0, \dots, N\}$ establishes the layer-accounting invariant
-
-$$
-n + g(n) \le \bigl|S \cap \{1, \dots, n\}\bigr| \cdot L + g(0).
-$$
-
-(When $n + 1 \notin S$, $g(n + 1) < g(n)$ gives $g(n + 1) + 1 \le g(n)$, preserving the right-hand side; when $n + 1 \in S$, $g(n + 1) < L$ gives $g(n + 1) + 1 \le L + g(n)$, incrementing $|S \cap \{1, \dots, n+1\}|$ by $1$ and adding $L$ to the right-hand side.) Evaluating at $n = N$ with $|S| = \kappa$, $g(N) \ge 0$, and $g(0) < L$ yields the strict inequality
-
-$$
-N \le N + g(N) \le \kappa L + g(0) < \kappa L + L = (\kappa + 1)L.
-$$
-
-Geometrically, removing exactly the $\kappa$ ascending edges $(k, k + 1)$ with $k + 1 \in S$ from the path on $N + 1$ gates leaves $\kappa + 1$ nonempty vertex blocks, including singleton blocks where removed edges meet or touch an endpoint. Every retained internal edge satisfies $g(k + 1) < g(k)$, so the gates within each block require distinct layers. The largest block contains at least $\lceil (N + 1)/(\kappa + 1)\rceil = \lfloor N/(\kappa + 1)\rfloor + 1$ gates and therefore requires at least that many layers. This gives a lower bound for every configuration; equality is supplied by the specific configurations and valid layer schedules constructed below.
-
-2. **Explicit upper bound via recursive split placement (`exists_pathLayers`)**: Fixing $q = \lfloor N / (\kappa + 1)\rfloor$, `exists_pathLayers` recurses on the remaining split count $k$ (and current remaining prefix length $n$ satisfying $2k \le n \le (k + 1)q + k$): at $k = 0$ it takes $S = \emptyset$ and $g(i) = n - i < q + 1$; at the successor step $k = j + 1$, it sets
-
-$$
-d = \min(q,\, n - 2j - 1), \qquad M = n - d - 1,
-$$
-
-recurses on prefix length $M$ with $j$ remaining splits to obtain $(S_0, g_0)$ (with $g_0(M) = 0$), inserts the split point $M + 1$ into $S_0$ ($S = S_0 \cup \{M + 1\}$), and defines $g(i) = g_0(i)$ for $i \le M$ and $g(i) = n - i \le d \le q$ for $i > M$. (For instance, at $N = 5, \kappa = 2, q = 1$: the outer step $j = 1, n = 5$ sets $d = \min(1, 5 - 2 - 1) = 1, M = 3$ and inserts $M + 1 = 4$; the inner step $j = 0, n = 3$ sets $d = \min(1, 3 - 0 - 1) = 1, M = 1$ and inserts $M + 1 = 2$, yielding $S = \{2, 4\}$ and the valid two-layer assignment $g = [1, 0, 1, 0, 1, 0] < 2$.) Instantiating this recursion at $n = N$ and $k = \kappa$ constructs a valid layer assignment strictly below $q + 1 = \lfloor N / (\kappa + 1)\rfloor + 1$, proving $\operatorname{minDepth}(N, \kappa) = \lfloor N / (\kappa + 1)\rfloor + 1$. The full proof is checked by the Lean kernel.
+Matching lower and upper bounds give $\operatorname{minDepth}(N, \kappa) = \lfloor N/(\kappa + 1)\rfloor + 1$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.viz src="complexity-growth" preset="floor" height="500"}
@@ -238,27 +219,21 @@ $$
 :::
 
 ::: proof
-In [`ReflectionDiagonalCNOTLowerBound.result`](lean:D5/S3/Quantum/Magic/ReflectionDiagonalCNOTLowerBound.result) and its helper counting module `D5.S3.Quantum.Magic.ReflectionDiagonalParityCounting`, the proof proceeds in four exact $\mathbb{F}_2$-parity tracking steps:
+The argument tracks $\mathbb{F}_2$-parity labels across four steps:
 
-1. **Explicit reflection-symmetric hard phase witness (`hardTheta` and `hardTheta_reflection`)**: On $m = 2n$ qubits, define the explicit phase function
+1. **Explicit reflection-symmetric hard phase witness**: On $m = 2n$ qubits, set
+   $$
+   \theta_{\mathrm{hard}}(x) = \begin{cases} \pi/2, & \text{if } x = 0^{2n} \text{ or } x = 1^{2n}, \\ 0, & \text{otherwise}. \end{cases}
+   $$
+   Bitwise negation swaps $0^{2n}$ and $1^{2n}$, so $\theta_{\mathrm{hard}}(\neg x) = \theta_{\mathrm{hard}}(x)$.
+2. **Terminal wire-parity restoration**: Each wire begins with its unit odd-weight parity vector $e_q \in \mathbb{F}_2^{2n}$; each $\mathrm{CNOT}(t, c)$ updates wire $t$ to $l_t \oplus l_c$, while $R_z$ injects a phase along the wire's current label. Because the circuit matrix equals a nonzero scalar multiple of a diagonal unitary, the terminal wire labels must return to the identity basis $I_{2n}$, bringing the number of even-weight wires back to $0$.
+3. **Walsh–Hadamard characters and even-parity outputs**: For every nonzero even-weight vector $v \in \mathbb{F}_2^{2n} \setminus \{0\}$, the multiplicative character $\chi_v(f) = \prod_x f(x)^{(-1)^{v \cdot x}}$ evaluates to $1$ on global scalars and on any $R_z$ rotation along a label $w \neq v$, but equals $i \cdot i = -1 \neq 1$ on $\exp(i\theta_{\mathrm{hard}})$. Every one of the $2^{2n-1} - 1$ nonzero even-weight vectors must therefore appear as an $R_z$ wire label; since initial labels all have odd weight, each must be produced by at least one $\mathrm{CNOT}$ step with an even-weight output, accounting for at least $2^{2n-1} - 1$ even-output $\mathrm{CNOT}$ steps.
+4. **Birth-and-return balance**: Call an odd-plus-odd $\mathrm{CNOT}$ producing an even label an even-birth step, and an even-plus-odd $\mathrm{CNOT}$ restoring an odd label an odd-return step. Every even output lies in the $\mathbb{F}_2$-linear span of the even-birth outputs; spanning the $(2n - 1)$-dimensional even-weight subspace requires at least $2n - 1$ even-birth steps. Since the count of even-weight wires starts and ends at $0$, each birth must be offset by a return, giving at least $2n - 1$ odd-return steps. Even-output steps (producing even weight) and odd-return steps (producing odd weight) are disjoint, so
+   $$
+   \operatorname{cnotCount}(\mathit{circuit}) \ge (2^{2n-1} - 1) + (2n - 1) = 2^{2n-1} + 2n - 2.
+   $$
 
-$$
-\theta_{\mathrm{hard}}(x) = \begin{cases} \pi/2, & \text{if } x = 0^{2n} \text{ or } x = 1^{2n}, \\ 0, & \text{otherwise}. \end{cases}
-$$
-
-Because bitwise negation $\neg$ swaps $0^{2n}$ and $1^{2n}$, $\theta_{\mathrm{hard}}(\neg x) = \theta_{\mathrm{hard}}(x)$ holds identically.
-
-2. **Diagonal unitarity forces terminal wire-parity restoration (`diagonal_forces_identity`)**: Each wire $q \in \operatorname{Fin}(2n)$ starts with the unit odd-weight parity vector $e_q \in \mathbb{F}_2^{2n}$ (Hamming weight $1$). Each $\operatorname{CNOT}(t, c)$ updates target wire $t$ to $l_t \oplus l_c$, while each $R_z(q, \varphi)$ injects a phase $\exp(\mp i\varphi/2)$ along the current parity label $l_q$. Because $\operatorname{circuitMatrix}(\mathit{circuit})$ equals a nonzero scalar multiple $c$ of the diagonal matrix $\operatorname{diag}(e^{i\theta_{\mathrm{hard}}(x)})$, the terminal wire-parity matrix `wireLabels circuit` must return to the identity matrix $I_{2n}$ — every wire ends back in its single-qubit odd-weight state, and the count `evenWires` of wires carrying even-weight parities returns to $0$.
-
-3. **Walsh–Hadamard character test and $2^{2n-1} - 1$ even-parity outputs (`hard_character` and `even_output_count`)**: For every nonzero even-weight parity vector $v \in \mathbb{F}_2^{2n} \setminus \{0\}$ ($\bigoplus_{j=0}^{2n-1} v_j = \mathrm{false}$), define the multiplicative character $\chi_v(f) = \prod_{x \in \operatorname{Qubits}(2n)} f(x)^{(-1)^{v \cdot x}}$. On any global scalar $c \neq 0$ (`character_global`) and on any single-qubit rotation $R_z(q, \varphi)$ along a parity label $w \neq v$ (`character_factor`), $\chi_v$ evaluates to $1$; on the target diagonal $\exp(i\theta_{\mathrm{hard}})$, however, both $0^{2n}$ and $1^{2n}$ have inner product $\mathrm{false}$ with $v$, giving $\chi_v(\exp(i\theta_{\mathrm{hard}})) = i \cdot i = -1 \neq 1$ (`hard_character`). Hence all $2^{2n-1} - 1$ nonzero even-weight parities must appear among the rotation wire labels (`rotation_labels`), and since all initial wire labels have odd weight, every nonzero even parity must appear in the list `evenOutputs` of even-weight $\mathrm{CNOT}$ step outputs (`rotation_outputs`), forcing its list length to satisfy $|\operatorname{evenOutputs}| \ge 2^{2n-1} - 1$ (`even_output_count`).
-
-4. **Parity birth-and-return balance (`ReflectionDiagonalParityCounting.count_bound`)**: Classify $\mathrm{CNOT}$ steps across the circuit (counted with step multiplicity) by how they change `evenWires`: every $\mathrm{CNOT}$ step whose target wire $l_t$ and control wire $l_c$ both carry odd-weight parities — so that their sum $l_t \oplus l_c$ has even weight and increments `evenWires` by $1$ — is recorded in the **even-birth list** `births`; every $\mathrm{CNOT}$ step whose target wire $l_t$ is even-weight and whose control wire $l_c$ is odd-weight — restoring an odd-weight label on the target wire and decrementing `evenWires` by $1$ — is counted in `returns`. Because all even outputs lie in the $\mathbb{F}_2$-linear span `listSpan births` (`span_outputs`), covering all $2^{2n-1}$ even parities forces the list length $|\operatorname{births}| \ge 2n - 1$ (`birth_count`). Since `evenWires` starts at $0$ and returns to $0$ at the end of the circuit (Step 2), the step-by-step balance inequality (`return_balance`: $|\operatorname{births}| \le \operatorname{evenWires}(\mathit{ls}) + \operatorname{returns}$) forces $\operatorname{returns} \ge |\operatorname{births}| \ge 2n - 1$. Because steps counted in `evenOutputs` produce even-weight labels while steps counted in `returns` produce odd-weight labels, the two sets of $\mathrm{CNOT}$ steps are strictly disjoint (`disjoint_counts`), yielding
-
-$$
-\operatorname{cnotCount}(\mathit{circuit}) \ge |\operatorname{evenOutputs}| + \operatorname{returns} \ge (2^{2n-1} - 1) + (2n - 1) = 2^{2n-1} + 2n - 2.
-$$
-
-(For example, at $n = 1$ on $2n = 2$ qubits, bitwise negation has two reflection orbits, $\{00, 11\}$ and $\{01, 10\}$. The number of nonzero even parity labels is $2^1 - 1 = 1$: the sole label $11$ corresponds to $z_0 \oplus z_1$. At least $1$ even-birth $\mathrm{CNOT}$ step in `evenOutputs` is required to generate $z_0 \oplus z_1$ for the $R_z$ phase rotation and at least $2(1) - 1 = 1$ odd-return $\mathrm{CNOT}$ step in `returns` to restore the single-wire parities $[z_0, z_1]$, totaling at least $1 + 1 = 2$ $\mathrm{CNOT}$ gates.) The full proof is checked by the Lean kernel.
+(For $n = 1$, the lone nonzero even label $z_0 \oplus z_1$ needs at least $1$ even-birth $\mathrm{CNOT}$ and $1$ odd-return $\mathrm{CNOT}$, totaling $2$.) The full proof is checked by the Lean kernel.
 :::
 
 ::: {.figure src="ch20-parity-labels"}
@@ -300,7 +275,7 @@ $$
 :::
 
 ::: proof
-By induction on $m$, `traversals n 0` is `.nil` of length $0$, and each successor step appends two edges via `.concat`, increasing the walk length by $2$ so that `traversals n m` has length $2m$. Setting $m = n + 2$ and applying `.copy` (which preserves walk length) gives $(\operatorname{circuit}(n)).\mathrm{length} = 2(n + 2)$. The full proof is checked by the Lean kernel.
+By induction on the stage count $m$, the empty walk has length $0$ and each stage appends one cross-edge and one horizontal edge, adding $2$ to the length for a total of $2m$. Setting $m = n + 2$ closes the loop back to the start with length $2(n + 2)$. The full proof is checked by the Lean kernel.
 :::
 
 Keep the distinction crystal clear: `circuit n` in [@cor-even-cycle-length] is a graph-theoretic closed walk on `evenCycleGraph n`, unrelated to quantum gate lists, and its linear symbolic length $2(n+2)$ in the graph parameter $n$ does not prove linear growth of black-hole complexity in physical time $t$. Let us compare the numerical values of these bounds alongside the toy schematic curves from Panel I of our chapter figure.
@@ -359,7 +334,7 @@ This sets up a deeper ontological and complexity-theoretic question: if the Gram
 
 - **[Chapter 25](ch29-timeless-causality-and-gram-space.md)** unites Chapter 10's Gram elliptope ($\det G \ge 0$) with literature notes on timeless constraints and conditional-time slicing (in Chapter 25's `remark` boxes), showing why sequential gate depth $L$ can be read as the minimum number of local rotations required for a finite observer to align its measurement frame step by step via positive-semidefinite matrix completion ($G_{M+1} \succeq 0$);
 - **[Chapter 26](ch30-fields-lines-eth-and-navier-stokes.md)** places the global static field model beside finite-observer $\mathrm{P} \neq \mathrm{NP}$ ([@conj-p-neq-np]) and the dictum *"$\mathrm{P}$ is a curl-free guiding field; $\mathrm{NP}$ is a zero-cross-section witness thread"*, examining literature discussions on tensor-network rank reduction in fine-grained complexity, cosmic crossover scales, and three-dimensional fluid advection closure obstructions on a single Clifford field canvas;
-- **[Chapter 27](ch31-quantum-fairness.md)** and **[Chapter 28](ch32-unified-field-and-meta-unification.md)** synthesize pairwise reciprocity, complementary Pythagoras, no-cloning, complexity horizons, and compact-torus ergodicity into a five-tier abolition of geometric privilege (`MODEL`), culminating in the zero-background *Orthogonal Self-Referential Unified Field* and meta-unification across foundational programs.
+- **[Chapter 27](ch31-quantum-fairness.md)** and **[Chapter 28](ch32-unified-field-and-meta-unification.md)** synthesize pairwise reciprocity, complementary Pythagoras, no-cloning, complexity horizons, and compact-torus ergodicity into an interpretive five-tier abolition of geometric privilege, culminating in the zero-background *Orthogonal Self-Referential Unified Field* and meta-unification across foundational programs.
 
 > Carve what is proved into the green ledger of the kernel, credit the classics in open literature remarks, and mark the unproven frontier with a red `OPEN` beacon — that is the pact between geometric intuition and formal rigor.
 

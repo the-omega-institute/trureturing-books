@@ -286,3 +286,65 @@ $$
  (n+1)b_{n+1}=c(n+1/2)b_n+dn b_{n-1}.
 $$
 同时 $a_0=1$、$a_{n+1}=a_n(1-1/(2n+2))$。由 $|b_n(c)|\le a_n\le1$，前 $N$ 项之后的正尾和至多为 $c^{N+1}/[(1-c)(1-c^2)]$。用十四对计算所用的 $\sqrt6$ 有理区间和向外取整网格可复算上述区间。各对在尾和上界小于 $10^{-10}$ 时停止，二十八对均在 $4096$ 项之前达到此精度。将各对区间相加即得所示包围。
+
+### 相位成本的算术预解式 {#ou-native-joint-phase-price-resolvent}
+
+仍取单位价格，且每个出现项的条件切向服从各向同性分布。记 $\Delta_n$ 为联合任务与单独切向任务的最优截断期望成本之差，截断值为 $n$。记 $G=\sum_{i<j}C(|\langle V_i,V_j\rangle|)$。宽度 $1/2$ 的带符号出现项律下，相位的平均成本为
+$$
+ M=\frac{\mathcal L(1/\sqrt2)+\mathcal L(1+1/\sqrt2)}{\sqrt2\,\mathcal L(1)},
+ \qquad \mathcal L(s)=\frac{\xi'(s)}{\xi(s)} .
+$$
+有限预算下的差由它给出。
+$$
+ \Delta_n=M-\frac{m\sqrt{\pi}\,M}{2\sqrt n}+\frac{GM}{n}+o(n^{-1}).
+$$
+
+按总预算定理，$\Delta_n=\mathbb E[\min(J+K,n)-\min(K,n)]$。取平均前，方括号内的量等于 $\sum_{j=0}^{J-1}\mathbf 1_{\{K+j<n\}}$。给定出现项，它相对于 $\mathbb E J=1/(1-r)$ 的亏差为 $\sum_{j\ge0}r^j\overline F_{n-1-j}$，其中 $\overline F_k=\mathbb E_T F_k(T)$，对 $k<0$ 取 $\overline F_k=1$。由于 $r\le1/2$，几何权的第一矩在出现项上有一致上界。代入两项展开式，并在 $j=n/2$ 处分开求和，得到所示公式，其中 $M=\mathbb E[1/(1-r)]$。成本单位是一份请求的接受对或一份切向副本。
+
+为求 $M$，使用完整带符号出现项律 $p_o=A/(\gamma_o^2+1/4)$，其中 $A=1/(2\mathcal L(1))$。由冻结的临界线输入，对实数 $a>0$，按解析重数计有 $\mathcal L(1/2+a)=\sum_o a/(\gamma_o^2+a^2)$。成对的两个实求值点均无零点。该式由 Hadamard 乘积在 $1/2+a$ 与 $1/2-a$ 的对数导数之差及函数方程得到。取 $a=1/2$ 即得上述归一化。[带符号出现项律](appendix-g-conditional-li-history.md#conditional-li-score) · [成对归一化预解式](lean:D5/S3/Zeros/Resolvent/XiNormalizedResolvent.xi_reading_normalized_resolvent_hasSum)
+
+设 $\alpha=(\sqrt2-1)/2$、$\beta=(\sqrt2+1)/2$。因为 $u_o=\gamma_o/(\gamma_o^2+1/4)$，$M=\sum_o 2p_o/(1+u_o^2)$ 的求和项为
+$$
+ \frac{2A(\gamma_o^2+1/4)}
+      {(\gamma_o^2+\alpha^2)(\gamma_o^2+\beta^2)}
+ =
+ \sqrt2 A\left(\frac{\alpha}{\gamma_o^2+\alpha^2}
+               +\frac{\beta}{\gamma_o^2+\beta^2}\right).
+$$
+这些级数绝对收敛。代入两个预解式的值即得 $M$。
+
+### 改变算术带宽 {#ou-native-phase-price-by-bandwidth}
+
+对宽度 $b>0$ 的带符号出现项律，记 $S(b)=\mathcal L(1/2+b)/b$、$p_b(o)=1/[S(b)(\gamma_o^2+b^2)]$。保持同一 Cayley 载体 $u_o=\gamma_o/(\gamma_o^2+1/4)$。平均相位成本 $M_b=\mathbb E_{p_b}[2/(1+u_o^2)]$ 随 $b$ 严格增加。它趋于二，且
+$$
+ (2-M_b)b\log b\longrightarrow
+ \frac{4\bigl(\beta\mathcal L(1/2+\beta)-\alpha\mathcal L(1/2+\alpha)\bigr)}
+      {\beta^2-\alpha^2},
+ \qquad \alpha=\frac{\sqrt2-1}{2},\quad \beta=\frac{\sqrt2+1}{2}.
+$$
+条件余项在整个带符号支撑上一致，因此每个 $b$ 的截断预算展开式只需将 $M$ 换为 $M_b$。
+
+对所有宽度的精确公式如下。
+$$
+ D_b(c)=
+ \begin{cases}
+  [S(b)-S(c)]/(c^2-b^2), & c\ne b,\\
+  -S'(b)/(2b), & c=b.
+ \end{cases}
+ \qquad
+ 2-M_b=\frac{2}{S(b)}
+       \frac{\beta^2D_b(\beta)-\alpha^2D_b(\alpha)}
+            {\beta^2-\alpha^2}.
+$$
+由同一个预解式，$S(a)=\sum_o(\gamma_o^2+a^2)^{-1}$。将两式逐项作差并相除，得到 $D_b(c)=\sum_o[(\gamma_o^2+b^2)(\gamma_o^2+c^2)]^{-1}$。在正宽度的任意紧区间内，导数级数一致可和，故在 $c=b$ 时可逐项求导。亏差函数
+$$
+ g(\gamma)=\frac{u^2}{1+u^2}
+ =\frac{\gamma^2}{(\gamma^2+\alpha^2)(\gamma^2+\beta^2)}
+ =\frac{\beta^2/(\gamma^2+\beta^2)-\alpha^2/(\gamma^2+\alpha^2)}
+        {\beta^2-\alpha^2}
+$$
+的两倍按出现项律取平均，即得上述公式。
+
+若 $b'>b$，似然比 $p_{b'}(o)/p_b(o)$ 是正的常数乘以 $(\gamma_o^2+b^2)/(\gamma_o^2+b'^2)$，随 $|\gamma_o|$ 严格增加。实际支撑上 $|\gamma_o|>1/2$，且 $|u|$ 随 $|\gamma_o|$ 下降，故相位成本也随 $|\gamma_o|$ 严格增加。由协方差的独立双样本公式及具有正质量的不同高度，这两个函数在 $p_b$ 下的协方差为正，得到严格单调性。
+
+最后，给出 $S(b)<\infty$ 的同一零点计数也保证 $\sum_o g(\gamma_o)<\infty$。控制收敛给出 $\sum_o b^2g(\gamma_o)/(\gamma_o^2+b^2)\to\sum_o g(\gamma_o)$。当实数 $s\to+\infty$ 时，Stirling 公式与绝对收敛的 Euler 乘积对数导数给出 $\mathcal L(s)\sim\tfrac12\log s$。把这一渐近式与部分分式恒等式代入 $2-M_b=2b\,\sum_o g(\gamma_o)/(\gamma_o^2+b^2)/\mathcal L(1/2+b)$，得到上述极限。

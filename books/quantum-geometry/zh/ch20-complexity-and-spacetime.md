@@ -47,31 +47,12 @@ $$
 :::
 
 ::: proof
-在源码 [`OpenIntegrableCircuitMinDepth.result`](lean:D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth.result) 中，$\operatorname{circuit}(N, S)$ 的全部 $N + 1$ 道门（即 $k = 0$ 处的右边界门 $\operatorname{K1}$、$1 \le k \le N - 1$ 处的内部双格点门 $\operatorname{U}(k)$ 以及 $k = N$ 处的左边界门 $\operatorname{KN}$）通过映射 $\operatorname{pathGate}(N, k)$ 统一编码为下标集合 $\{0, 1, \dots, N\}$，并按列表 $\operatorname{pathOrder}(N, S)$（先将 $k \notin S$ 的下标按递减排列，再将 $k \in S$ 的下标按递增排列）依次执行（`circuit_eq_pathOrder`）。由于相邻下标 $k$ 与 $k + 1$（$0 \le k < N$）对应的两道门必共用格点 $k + 1$（`adjacent_overlap`），列表在 $L$ 层内可并行运行（`RunsIn N (circuit N S) L`）当且仅当存在单链层分配函数 $g : \{0, \dots, N\} \to \{0, \dots, L - 1\}$，使得对每个跃迁步 $0 \le k < N$：当 $k + 1 \in S$ 时满足正向递增 $g(k) < g(k + 1)$，当 $k + 1 \notin S$ 时满足反向递减 $g(k + 1) < g(k)$（`runsIn_iff_pathLayers`）。
+将 $\operatorname{circuit}(N, S)$ 的全部 $N + 1$ 道门按空间位置编号为 $0, 1, \dots, N$（$k = 0$ 为 $\operatorname{K1}$，$1 \le k \le N - 1$ 为 $\operatorname{U}(k)$，$k = N$ 为 $\operatorname{KN}$）。相邻编号 $k$ 与 $k + 1$ 必共用格点 $k + 1$，因此列表可在 $L$ 层内并行运行，当且仅当存在层分配 $g : \{0, \dots, N\} \to \{0, \dots, L - 1\}$，在每个跃迁步 $0 \le k < N$ 上满足：当 $k + 1 \in S$ 时递增 $g(k) < g(k + 1)$，当 $k + 1 \notin S$ 时递减 $g(k + 1) < g(k)$。
 
-据此，下界与上界分两步锁死：
+1. **下界**：从 $N + 1$ 道门组成的路径上删去恰好 $\kappa$ 条上升边（$k + 1 \in S$），剩下 $\kappa + 1$ 个非空顶点块（含相邻或端点删边形成的单门块）。每块内部的门满足严格递减层序，必须分占不同层；由鸽巢原理，最大块至少含 $\lceil (N + 1)/(\kappa + 1)\rceil = \lfloor N/(\kappa + 1)\rfloor + 1$ 道门，故对一切 $|S| = \kappa$ 均有 $L \ge \lfloor N/(\kappa + 1)\rfloor + 1$。
+2. **上界**：记 $q = \lfloor N/(\kappa + 1)\rfloor$。在前提 $2\kappa \le N$ 下，可通过递归选取 $\kappa$ 个分割点把路径均匀切分为 $\kappa + 1$ 段，使每段长度均不超过 $q + 1$ 并在各段内赋予单调递减层号 $0, 1, \dots, q$，从而构造出取值严格小于 $q + 1$ 的合法层调度。
 
-1. **严格不等式与整除下界（`pathLayers_lower` 与 `depth_lower`）**：对 $n \in \{0, \dots, N\}$ 归纳证明层序守恒不等式
-
-$$
-n + g(n) \le \bigl|S \cap \{1, \dots, n\}\bigr| \cdot L + g(0).
-$$
-
-（当 $n + 1 \notin S$ 时，由 $g(n + 1) < g(n)$ 得 $g(n + 1) + 1 \le g(n)$，右端不变；当 $n + 1 \in S$ 时，由 $g(n + 1) < L$ 得 $g(n + 1) + 1 \le L + g(n)$，右端随 $|S \cap \{1, \dots, n+1\}|$ 增加 $1$ 而恰好增加 $L$。）取 $n = N$，代入 $|S| = \kappa$、$g(N) \ge 0$ 以及 $g(0) < L$，立得严格不等式
-
-$$
-N \le N + g(N) \le \kappa L + g(0) < \kappa L + L = (\kappa + 1)L.
-$$
-
-直观而言，在 $N + 1$ 道门组成的路径上，删去恰好 $\kappa$ 条上升边 $(k, k + 1)$（即 $k + 1 \in S$），就留下 $\kappa + 1$ 个非空顶点块；删边相邻或位于路径端点时形成的单门块也计入。每块保留的内部边都满足 $g(k + 1) < g(k)$，因此同一块中的门必须分占不同层。最大的块至少含 $\lceil (N + 1)/(\kappa + 1)\rceil = \lfloor N/(\kappa + 1)\rfloor + 1$ 道门，故至少需要这么多层。这是对任意配置成立的下界；等号由下面的特定配置及其合法层调度实现。
-
-2. **递归分割的显式上界构造（`exists_pathLayers`）**：固定 $q = \lfloor N / (\kappa + 1)\rfloor$，源码在 `exists_pathLayers` 中对剩余分割点数 $k$（及当前剩余前缀长度 $n$，满足 $2k \le n \le (k + 1)q + k$）作递归构造：当 $k = 0$ 时取 $S = \emptyset$ 与单调层函数 $g(i) = n - i < q + 1$；当 $k = j + 1$ 时，令当前步跨度为
-
-$$
-d = \min(q,\, n - 2j - 1), \qquad M = n - d - 1,
-$$
-
-先对前缀长度 $M$ 与剩余分割数 $j$ 递归取得 $(S_0, g_0)$（满足 $g_0(M) = 0$），再将分割点 $M + 1$ 并入 $S_0$（即 $S = S_0 \cup \{M + 1\}$），并定义分段层函数 $g(i) = g_0(i)$（当 $i \le M$）与 $g(i) = n - i \le d \le q$（当 $i > M$）。（例如当 $N = 5, \kappa = 2, q = 1$ 时：外层 $j = 1, n = 5$ 取 $d = \min(1, 5 - 2 - 1) = 1, M = 3$ 并插入分割点 $M + 1 = 4$；内层 $j = 0, n = 3$ 取 $d = \min(1, 3 - 0 - 1) = 1, M = 1$ 并插入分割点 $M + 1 = 2$，得到 $S = \{2, 4\}$ 与合法二层分配 $g = [1, 0, 1, 0, 1, 0] < 2$。）在 $n = N, k = \kappa$ 处实例化该递归，即得取值严格小于 $q + 1 = \lfloor N / (\kappa + 1)\rfloor + 1$ 的合法层分配，证得 $\operatorname{minDepth}(N, \kappa) = \lfloor N / (\kappa + 1)\rfloor + 1$。完整证明由 Lean 内核检查。
+上下界重合，即得 $\operatorname{minDepth}(N, \kappa) = \lfloor N/(\kappa + 1)\rfloor + 1$。完整证明由 Lean 内核检查。
 :::
 
 ::: {.viz src="complexity-growth" preset="floor" height="500"}
@@ -238,27 +219,21 @@ $$
 :::
 
 ::: proof
-源码 [`ReflectionDiagonalCNOTLowerBound.result`](lean:D5/S3/Quantum/Magic/ReflectionDiagonalCNOTLowerBound.result) 及其辅助计数模块 `D5.S3.Quantum.Magic.ReflectionDiagonalParityCounting` 通过四步精确的 $\mathbb{F}_2$-奇偶校验追踪（parity tracking）完成证明：
+证明按四步 $\mathbb{F}_2$-奇偶标签追踪展开：
 
-1. **显式反射对称硬相位证人（`hardTheta` 与 `hardTheta_reflection`）**：在 $m = 2n$ 个比特上显式取相位函数
+1. **显式反射对称硬相位证人**：在 $m = 2n$ 个比特上取
+   $$
+   \theta_{\mathrm{hard}}(x) = \begin{cases} \pi/2, & \text{若 } x = 0^{2n} \text{ 或 } x = 1^{2n}, \\ 0, & \text{其他情况}. \end{cases}
+   $$
+   逐位取反互换 $0^{2n}$ 与 $1^{2n}$，故 $\theta_{\mathrm{hard}}(\neg x) = \theta_{\mathrm{hard}}(x)$。
+2. **末尾奇偶复原**：每根导线起初携带汉明权重为 $1$ 的单位奇偶向量 $e_q \in \mathbb{F}_2^{2n}$；每个 $\mathrm{CNOT}(t, c)$ 将目标导线标签更新为 $l_t \oplus l_c$，而 $R_z$ 仅沿当前导线标签注入相位。因总矩阵与对角酉矩阵成非零标量倍，终点处全部导线标签必须复原为单位基 $I_{2n}$，偶权重导线数归零。
+3. **Walsh–Hadamard 特征标与偶权重输出计数**：对每个非零偶权重向量 $v \in \mathbb{F}_2^{2n} \setminus \{0\}$，乘性特征标 $\chi_v(f) = \prod_x f(x)^{(-1)^{v \cdot x}}$ 在全局标量与任意 $w \neq v$ 方向的 $R_z$ 门上恒为 $1$，而在 $\exp(i\theta_{\mathrm{hard}})$ 上取值为 $i \cdot i = -1 \neq 1$。于是全部 $2^{2n-1} - 1$ 个非零偶权重标签都必须在某步 $R_z$ 旋转时出现于导线上；由于初始导线均为奇权重，每个此类标签都必须由至少一个输出偶权重标签的 $\mathrm{CNOT}$ 步产生，贡献至少 $2^{2n-1} - 1$ 个偶输出 $\mathrm{CNOT}$ 步。
+4. **偶诞生与奇复原的收支平衡**：将“奇 $\oplus$ 奇 $\to$ 偶”的 $\mathrm{CNOT}$ 步记为偶诞生步，将“偶 $\oplus$ 奇 $\to$ 奇”的 $\mathrm{CNOT}$ 步记为奇复原步。任意时刻所有偶输出都落在偶诞生步所生向量的 $\mathbb{F}_2$-线性张成内；要覆盖维度为 $2n - 1$ 的全部偶权重子空间，至少需要 $2n - 1$ 个偶诞生步。因偶权重导线数从 $0$ 出发并在终点归零，每次偶诞生都必须由至少一次奇复原抵消，故奇复原步不少于 $2n - 1$。偶输出 $\mathrm{CNOT}$ 步（输出偶权重）与奇复原 $\mathrm{CNOT}$ 步（输出奇权重）严格不交，相加即得
+   $$
+   \operatorname{cnotCount}(\mathit{circuit}) \ge (2^{2n-1} - 1) + (2n - 1) = 2^{2n-1} + 2n - 2.
+   $$
 
-$$
-\theta_{\mathrm{hard}}(x) = \begin{cases} \pi/2, & \text{若 } x = 0^{2n} \text{ 或 } x = 1^{2n}, \\ 0, & \text{其他情况}. \end{cases}
-$$
-
-由于逐位取反算子 $\neg$ 互换全零串 $0^{2n}$ 与全一串 $1^{2n}$，必有 $\theta_{\mathrm{hard}}(\neg x) = \theta_{\mathrm{hard}}(x)$。
-
-2. **对角酉算子强制末尾导线奇偶复原（`diagonal_forces_identity`）**：每根导线 $q \in \operatorname{Fin}(2n)$ 在电路起点携带汉明权重为 $1$（奇权重）的单位奇偶向量 $e_q \in \mathbb{F}_2^{2n}$。每个 $\operatorname{CNOT}(t, c)$ 将目标导线 $t$ 的奇偶标签更新为 $l_t \oplus l_c$，而每个单比特门 $R_z(q, \varphi)$ 仅沿当前导线标签 $l_q$ 注入相位因子 $\exp(\mp i\varphi/2)$。由于整个电路矩阵等于对角矩阵 $\operatorname{diag}(e^{i\theta_{\mathrm{hard}}(x)})$ 的非零标量倍 $c$，源码证明电路走完最后一步时，所有导线的奇偶标签矩阵 `wireLabels circuit` 必须精确复原为单位矩阵 $I_{2n}$——即每一根导线在终点都必须退回单比特奇权重态，偶权重导线数 `evenWires` 必须归零！
-
-3. **Walsh–Hadamard 特征标判据与 $2^{2n-1} - 1$ 个偶奇偶输出（`hard_character` 与 `even_output_count`）**：对每个非零偶汉明权重向量 $v \in \mathbb{F}_2^{2n} \setminus \{0\}$（满足 $\bigoplus_{j=0}^{2n-1} v_j = \mathrm{false}$），定义乘性特征标 $\chi_v(f) = \prod_{x \in \operatorname{Qubits}(2n)} f(x)^{(-1)^{v \cdot x}}$。任何全局标量 $c \neq 0$（`character_global`）以及方向 $w \neq v$ 的单比特 $R_z$ 门（`character_factor`）对 $\chi_v$ 的贡献恒为 $1$；而在目标对角元 $e^{i\theta_{\mathrm{hard}}(x)}$ 上，由于 $0^{2n}$ 与 $1^{2n}$ 对偶权重向量 $v$ 的内积均为 $\mathrm{false}$，特征标取值为 $\chi_v(\exp(i\theta_{\mathrm{hard}})) = i \cdot i = -1 \neq 1$（`hard_character`）。因此，全部 $2^{2n-1} - 1$ 个非零偶奇偶向量都必须在某步 $R_z$ 旋转时出现在导线上（`rotation_labels`）；又因初始导线均为奇权重，每一个非零偶向量都必须出现在记录电路各 $\mathrm{CNOT}$ 步偶权重输出的列表 `evenOutputs` 之中（`rotation_outputs`），从而其列表长度满足 $|\operatorname{evenOutputs}| \ge 2^{2n-1} - 1$（`even_output_count`）。
-
-4. **偶奇偶诞生与奇复原的收支平衡（`ReflectionDiagonalParityCounting.count_bound`）**：按电路各步 $\mathrm{CNOT}$ 门对偶权重导线数 `evenWires` 的改变（按步计重数）定义两类不相交事件：当某步 $\mathrm{CNOT}$ 的目标导线 $l_t$ 与控制导线 $l_c$ 均为奇权重、相加生成偶权重输出 $l_t \oplus l_c$ 时，记入**偶诞生列表** `births`（使 `evenWires` 加 $1$）；当某步 $\mathrm{CNOT}$ 的目标导线 $l_t$ 为偶权重而控制导线 $l_c$ 为奇权重、相加使目标导线恢复奇权重标签时，计为一次**奇复原步** `returns`（产出奇权重输出并使 `evenWires` 减 $1$）。由于任意时刻所有偶输出都落在 `births` 的 $\mathbb{F}_2$-线性张成集合 `listSpan births` 内（`span_outputs`），要覆盖全部 $2^{2n-1}$ 个偶奇偶向量，列表长度必须满足 $|\operatorname{births}| \ge 2n - 1$（`birth_count`）。同时，由于 `evenWires` 从初态 $0$ 出发并在电路终点必须归零（第 2 步），逐步收支平衡不等式（`return_balance`：$|\operatorname{births}| \le \operatorname{evenWires}(\mathit{ls}) + \operatorname{returns}$）强制要求每一次偶诞生步都必须由至少一次奇复原步来抵消，故 $\operatorname{returns} \ge |\operatorname{births}| \ge 2n - 1$。因为 `evenOutputs` 中统计的 $\mathrm{CNOT}$ 步总是输出偶权重标签，而 `returns` 中统计的 $\mathrm{CNOT}$ 步总是输出奇权重标签，两类 $\mathrm{CNOT}$ 步在同一电路列表中严格不交（`disjoint_counts`），相加即得精确下界
-
-$$
-\operatorname{cnotCount}(\mathit{circuit}) \ge |\operatorname{evenOutputs}| + \operatorname{returns} \ge (2^{2n-1} - 1) + (2n - 1) = 2^{2n-1} + 2n - 2.
-$$
-
-（例如当 $n = 1$ 即 $2n = 2$ 比特时，逐位取反有两个反射轨道 $\{00, 11\}$ 与 $\{01, 10\}$；非零偶奇偶标签则有 $2^1 - 1 = 1$ 个，即 $11$，对应 $z_0 \oplus z_1$。至少需要 $1$ 个偶诞生 $\mathrm{CNOT}$ 步在 `evenOutputs` 中生成 $z_0 \oplus z_1$ 供 $R_z$ 门注入相位，随后还必须至少再用 $2(1) - 1 = 1$ 个奇复原 $\mathrm{CNOT}$ 步在 `returns` 中把导线标签拆回单比特奇偶 $[z_0, z_1]$，合计至少 $1 + 1 = 2$ 个 $\mathrm{CNOT}$ 门。）完整证明由 Lean 内核检查。
+（例如 $n = 1$ 时仅有一个非零偶标签 $z_0 \oplus z_1$，至少需 $1$ 个偶诞生 $\mathrm{CNOT}$ 与 $1$ 个奇复原 $\mathrm{CNOT}$，合计 $2$ 个。）完整证明由 Lean 内核检查。
 :::
 
 ::: {.figure src="ch20-parity-labels"}
@@ -300,7 +275,7 @@ $$
 :::
 
 ::: proof
-在递归定义 `traversals n m` 中，$m = 0$ 时为空行走 `.nil`（长度为 $0$）；每当 $m$ 增加 $1$ 时，行走通过两次 `.concat` 依次追加两条相邻边 $\operatorname{inl}(m) \to \operatorname{inr}(m+1)$ 与 $\operatorname{inr}(m+1) \to \operatorname{inl}(m+1)$，长度精确增加 $2$。对 $m$ 归纳即知 `traversals n m` 的长度为 $2m$；取 $m = n + 2$ 并经由不改变长度的端点重写 `.copy` 得到 `circuit n`，其长度恰为 $2(n + 2)$。完整证明由 Lean 内核检查。
+对步数 $m$ 归纳：起点处行走长度为 $0$，每增加一轮就依次追加交叉边与水平边这两条相邻边，故 $m$ 轮后长度为 $2m$。取 $m = n + 2$ 并闭合回到起点，即得步长 $2(n + 2)$。完整证明由 Lean 内核检查。
 :::
 
 把 [@cor-even-cycle-length] 与前面的定理放在一起对比，是对抗“符号望文生义”最好的清醒剂：`circuit_length` 中的 `circuit n` 是图上的闭合路径而非量子电路，其步长 $2(n+2)$ 随图规模参数 $n$ 呈一阶线性关系，但这一组合步长与黑洞内部复杂度随物理时间 $t$ 的演化毫无瓜葛！让我们在下面的算例中把这两类组合序列与示意图中的玩具曲线一并列出。
@@ -361,7 +336,7 @@ $$
 
 - **[第二十五章](ch29-timeless-causality-and-gram-space.md)** 将把第十章的格拉姆椭圆体（$\det G \ge 0$）与无时间约束及条件时间切片文献背景（见第二十五章 `remark` 文献注记）合拢，阐明为什么可以把顺序门深度 $L$ 读作有限观察者沿半正定矩阵补全（$G_{M+1} \succeq 0$）在静态时间场中一步步选点对齐晶面所需的最小旋转步数；
 - **[第二十六章](ch30-fields-lines-eth-and-navier-stokes.md)** 将进一步在“全局静态场模型 vs. 场内有限观察者 $\mathrm{P}\neq\mathrm{NP}$（[@conj-p-neq-np]）”以及“$\mathrm{P}$ 是无旋引导场、$\mathrm{NP}$ 是零横截面一维见证丝”的几何框架下，结合专门文献注记审视细粒度复杂性中的张量网络秩约分讨论、宇宙尺度对照与三维流体平流闭合障碍；
-- **[第二十七章](ch31-quantum-fairness.md)** 与 **[第二十八章](ch32-unified-field-and-meta-unification.md)** 则把两子互易、互补勾股、不可克隆、正交视界与环面遍历升华为消除几何特权的五重公平体系（`MODEL`），并在零外部背景的《正交自指统一场》诠释纲领中完成跨领域统一理论的元统一合拢。
+- **[第二十七章](ch31-quantum-fairness.md)** 与 **[第二十八章](ch32-unified-field-and-meta-unification.md)** 则把两子互易、互补勾股、不可克隆、正交视界与环面遍历升华为消除几何特权的五重公平诠释体系，并在零外部背景的《正交自指统一场》诠释纲领中完成跨领域统一理论的元统一合拢。
 
 > 把已证的定理刻进绿色的内核基石，把前人的经典结果归入透明的文献账册，把未知的深渊诚实地标上红色的开放界碑——这才是几何直觉与形式化理性并肩前行时最庄严的诚实。
 

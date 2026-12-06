@@ -12,19 +12,36 @@ $$
 **截断余弦的不动点越来越近，却每一个都差一点。** 横轴是偶次泰勒多项式的次数 $0, 2, \dots, 10$；竖线是它在 $\theta^*$ 附近的不动点 $q$ 与 $\theta^*$ 的差，纵轴按绝对值取对数刻度，青色朝上表示 $q > \theta^*$，品红朝下表示 $q < \theta^*$。差从 $0.26$ 缩到 $3.3 \times 10^{-11}$，符号交替，没有一根落到中线上。这些 $q$ 都是有理系数多项式的根，因而是代数数；它们永远不等于 $\theta^*$ 来自下面文献注记第 2 条的超越性（文献结果，未在本书形式化），图中的差是数值结果。
 :::
 
-下面的文献说明集中记录围绕 $\cos\theta = \theta$ 与偶维球面连续自映射的四项经典定理。
+先从已由 Lean 4 内核形式化验证的余弦迭代全局收敛定理出发：它在全实轴上一次性锁定了唯一不动点、全局收敛、从第 $2$ 步起的几何误差界，以及不命中不动点时的渐近有号误差比。
 
-::: {.remark #rem-banach-dottie-hairy-ball-literature title="巴拿赫压缩映射、Dottie 数的超越性、泰勒余项界与偶维球面不动点/对跖点定理（文献结果，未在本书形式化）"}
-**文献结果，未在本书形式化。** 围绕余弦自指方程 $\cos\theta = \theta$ 与高维球面自映射，以下四项中，余弦定性动力学可由本章端点 [@thm-dottie-rational-inverse-endpoint] 与现成实分析结果推出，完整参数、严格性例外和推导见 [@ex-ch33-mutual-cosine-monotonic-lock]；超越性、数值及其余拓扑推广仍按各自文献边界陈述：
+::: {.theorem #thm-dottie-iterate-tendsto title="余弦迭代的唯一不动点、全局收敛与渐近误差比" lean="D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"}
+存在实数 $\theta^* \in (0, 1)$，满足以下四项性质：
 
-1. **紧区间 $[0, 1]$ 上的巴拿赫压缩映射原理与全局收敛（Banach Contraction Principle）**：
-   [@thm-finite-contracting-updates-stabilize] 用有限性与集合筛除保证有限步稳定；这里用完备性与度量压缩保证唯一性和渐近收敛，两者的前提与结论不同。余弦函数将全实轴映入 $[-1, 1]$，并将 $[-1, 1]$ 映入紧不变子区间 $[0, 1]$（因 $\cos([-1, 1]) = [\cos 1, 1] \subset [0.54, 1] \subset [0, 1]$）。在 $[0, 1]$ 上，由微分中值定理，对任意 $x, y \in [0, 1]$ 有
-
+1. **全实轴唯一不动点**：对任意实数 $t \in \mathbb{R}$，$\cos t = t \iff t = \theta^*$；
+2. **全局收敛**：对任意实初值 $x \in \mathbb{R}$，Picard 迭代序列 $\cos^{[n]}(x)$ 在 $n \to \infty$ 时收敛于 $\theta^*$；
+3. **自第 $2$ 步起的几何误差界**：对任意 $x \in \mathbb{R}$ 与任意 $n \in \mathbb{N}$，
    $$
-   |\cos x - \cos y| \;\le\; (\sin 1)\,|x - y|, \qquad \sin 1 \approx 0.84147098 < 1.
+   \lvert \cos^{[n+2]}(x) - \theta^* \rvert \;\le\; (\sin 1)^n\,(1 - \theta^*)\,;
    $$
+4. **渐近有号误差比**：若轨道始终不命中不动点（即对一切 $n \in \mathbb{N}$ 有 $\cos^{[n]}(x) \neq \theta^*$），则
+   $$
+   \lim_{n \to \infty} \frac{\cos^{[n+1]}(x) - \theta^*}{\cos^{[n]}(x) - \theta^*} \;=\; -\sin\theta^*.
+   $$
+:::
 
-   因此 $\cos$ 在完备度量空间 $[0, 1]$ 上是 Lipschitz 常数严格小于 $1$ 的巴拿赫压缩映射，存在**唯一的实不动点** $\theta^* \approx 0.73908513321516\dots$（Dottie 数），且对任意实初值 $\theta_0 \in \mathbb{R}$，Picard 迭代序列 $\theta_{k+1} = \cos\theta_k$ 均收敛于 $\theta^*$；从第二步进入 $[0,1]$ 后，对 $k\ge2$ 有几何界 $|\theta_k-\theta^*|\le(\sin1)^{k-2}|\theta_2-\theta^*|$。这里的 $\sin 1$ 是整个区间上的最坏常数；不动点处的渐近压缩率是 $\lvert\cos'\theta^*\rvert = \sin\theta^* \approx 0.6736$（数值核对见 [@ex-dottie-rate-newton-rational]）。（同理，镜像算子 $-\cos\theta$ 在 $[-1, 0]$ 上以同一压缩率 $\sin 1 < 1$ 收敛于镜像方程 $\cos\theta = -\theta$ 的唯一实根 $-\theta^* \approx -0.7390851332\dots$。）
+::: proof
+对任意实初值 $x$，第一步落入 $[-1, 1]$，自第二步起恒停留在不变紧区间 $[\cos 1, 1] \subset [0, 1]$ 内。在 $[0, 1]$ 上 $|\cos' t| = \sin t \le \sin 1 < 1$，由微分中值定理知 $\cos$ 为常数 $\sin 1$ 的严格压缩映射，由此一次性锁定全实轴唯一不动点 $\theta^* \in (0, 1)$、全局收敛与自第 $2$ 步起的几何误差界。若轨道永不命中 $\theta^*$，则在 $\theta^*$ 处对 $\cos$ 求导即得渐近有号误差比 $\cos'(\theta^*) = -\sin\theta^*$。完整证明由 Lean 内核检查。
+:::
+
+由全实轴唯一性可知，这里的 $\theta^*$ 与下文 [@thm-dottie-rational-inverse-endpoint] 刻画的唯一正实不动点为同一个数。进一步，因为 $\cos$ 在不变区间 $[0, 1]$ 上严格递减（从而是单射），从任意非不动点区间初值 $\theta_0 \in [0, 1] \setminus \{\theta^*\}$ 出发的轨道在一切有限步都不会命中 $\theta^*$，且严格一左一右交替夹逼 $\theta^*$，直接满足 [@thm-dottie-iterate-tendsto] 第 4 项的不命中前提；相反，从正不动点 $\theta^*$ 出发轨道静止，而从区间外的偶函数镜像点 $-\theta^*$ 出发一步即达 $\cos(-\theta^*) = \theta^*$。
+
+下面的文献说明补充记录围绕 $\cos\theta = \theta$ 的经典超越数论、泰勒余项界与偶维球面不动点/对跖点定理。
+
+::: {.remark #rem-banach-dottie-hairy-ball-literature title="巴拿赫压缩映射背景、Dottie 数的超越性、泰勒余项界与偶维球面不动点/对跖点定理（文献结果，未在本书形式化）"}
+**文献结果，未在本书形式化。** 余弦迭代在全实轴上的存在唯一性、全局收敛与渐近误差比已由 [@thm-dottie-iterate-tendsto] 形式化；以下四项分别补充经典巴拿赫压缩框架与镜像根、超越数论、泰勒余项界及球面拓扑背景：
+
+1. **紧区间 $[0, 1]$ 上的巴拿赫压缩视角与镜像不动点（Banach Contraction Principle）**：
+   [@thm-finite-contracting-updates-stabilize] 用有限性与集合筛除保证有限步稳定；[@thm-dottie-iterate-tendsto] 则对应完备度量空间 $[0, 1]$ 上以 $\sin 1 \approx 0.84147098 < 1$ 为最坏 Lipschitz 常数的巴拿赫压缩原理，其中 $\theta^* \approx 0.73908513321516\dots$（Dottie 数），不动点处的渐近压缩率模长为 $\lvert\cos'\theta^*\rvert = \sin\theta^* \approx 0.6736$（数值核对见 [@ex-dottie-rate-newton-rational]）。同理，镜像算子 $-\cos\theta$ 在 $[-1, 0]$ 上以同一压缩率 $\sin 1 < 1$ 收敛于镜像方程 $\cos\theta = -\theta$ 的唯一实根 $-\theta^* \approx -0.7390851332\dots$。
 2. **Dottie 数 $\theta^*$ 的超越性与非零代数读数残差 $|\cos q - q| > 0$（Lindemann–Weierstrass 定理）**：
    为什么 $\theta^*$ 不可能像黄金比 $\varphi = \frac{1+\sqrt{5}}{2}$ 那样是某个整系数多项式方程的代数根？假设存在非零代数数 $q \in \overline{\mathbb{Q}} \setminus \{0\}$ 满足 $\cos q = q$。由欧拉公式 $\cos q = \frac{e^{iq} + e^{-iq}}{2}$，记 $u = e^{iq}$，则 $\frac{u + u^{-1}}{2} = q$ 意味着 $u = e^{iq}$ 满足代数数系数二次方程
 
@@ -48,7 +65,7 @@ $$
 :::
 
 ::: {.viz src="fixed-point-convergence" preset="far" height="500"}
-**换个起点，同一个终点。** 从很远的 $x_0 = 3$ 出发，墨色的蛛网第一步就落进 $[-1, 1]$，此后一圈圈绕向白圈标出的不动点 $\theta^* \approx 0.739$，琥珀色的点是当前这一步：终点与起点无关；“任何有限步都不命中”须另保留非不动点区间初值条件，不能由全局收敛推出，$-\theta^*$ 一步即达（完整定性推导见 [@ex-ch33-mutual-cosine-monotonic-lock]）。
+**换个起点，同一个终点。** 从很远的 $x_0 = 3$ 出发，墨色的蛛网第一步就落进 $[-1, 1]$，此后一圈圈绕向白圈标出的不动点 $\theta^* \approx 0.739$，琥珀色的点是当前这一步：终点与起点无关（[@thm-dottie-iterate-tendsto]）；“任何有限步都不命中”须另保留非不动点区间初值条件，不能由全局收敛推出，$-\theta^*$ 一步即达。
 :::
 
 更进一步，围绕 [@rem-banach-dottie-hairy-ball-literature] 所记录的数论背景，作者在手稿中曾追问：*“超越数之间的关系？$\pi$ 是 $\theta$ 的一个投影？$\theta$ 是终极超越数？”* 这一关于 Dottie 数 $\theta^*$ 与圆周率 $\pi$ 之间代数独立性的深刻追问，在数论中直接通向尚未解决的**沙努埃尔猜想（Schanuel's Conjecture）**。我们按第三层认识论规范（`OPEN`）将其记录如下。
@@ -61,8 +78,8 @@ $$
 
 让我们用一个具体的数值手算算例，把本章中**离散集合收缩**（[@thm-finite-contracting-updates-stabilize]）、**代数黄金不动点**（[@cor-golden-fixed-point-unique]）与 **Dottie 余弦自指螺旋**（[@rem-banach-dottie-hairy-ball-literature]）三条收敛轨道放在同一张桌面上对比。
 
-::: {.example #ex-dottie-and-golden-iterations title="三类自指迭代的显式手算对比：有限集合筛除、黄金连分数与 Dottie 余弦螺旋（含文献说明，未在本书形式化）"}
-**文献结果，未在本书形式化。** 本例第 1、2 项具体验算本章经内核验证的 [@thm-finite-contracting-updates-stabilize] 与 [@cor-golden-fixed-point-unique]；第 3 项的定性收敛是端点与现成实分析结果的应用（完整推导见 [@ex-ch33-mutual-cosine-monotonic-lock]），所列小数与残差仍是独立数值算例。
+::: {.example #ex-dottie-and-golden-iterations title="三类自指迭代的显式手算对比：有限集合筛除、黄金连分数与 Dottie 余弦螺旋"}
+本例第 1、2、3 项分别对应本章经内核验证的 [@thm-finite-contracting-updates-stabilize]、[@cor-golden-fixed-point-unique] 与 [@thm-dottie-iterate-tendsto]；所列十进制小数与残差为独立数值算例。
 
 从同一个初始刻度 $1$（或三元初始候选集）出发，观察三种不同维度的自指算子如何各自锁定自己的不动点：
 
@@ -80,7 +97,7 @@ $$
    $$
 
    收敛可直接从已知恒等式 $1+1/\varphi=\varphi$ 得到：$|x_{k+1}-\varphi|=|x_k-\varphi|/(\varphi x_k)$。这里 $x_k\ge1$，故误差每步至多乘以 $1/\varphi<1$。一般正初值从第一步起也满足 $x_k>1$，同一估计给出收敛。这是手工推导，未在本书形式化；[@cor-golden-fixed-point-unique] 本身只刻画不动点。每个有限步仍为有理数（当 $x_0=1$），并不等于无理数 $\varphi$；极限的代数性来自不动点方程，不能仅由有限步使用有理加除推出。
-3. **二维旋转投影余弦自指（$\theta_{k+1} = \cos\theta_k$，定性收敛为既有结果的应用，数值另计；见 [@ex-ch33-mutual-cosine-monotonic-lock]）**：同样从弧度 $\theta_0 = 1$ 出发，连续按下余弦键：
+3. **二维旋转投影余弦自指（$\theta_{k+1} = \cos\theta_k$，全局收敛见 [@thm-dottie-iterate-tendsto]，数值另计）**：同样从弧度 $\theta_0 = 1$ 出发，连续按下余弦键：
 
    $$
    \begin{aligned}
@@ -132,7 +149,7 @@ $$
 
 对于 $m = 1$，$\widetilde{F}_1(x) = -x^2 - 2x + 2$ 给出精确二次根 $q_1 = \sqrt{3} - 1$；对于 $m = 2, 3, 4, 5, 6$，去分母整多项式 $\widetilde{F}_m(x)$ 的系数最大公约数均为 $1$（本身即本原多项式，如 $\widetilde{F}_2(x) = x^4 - 12x^2 - 24x + 24$ 与 $\widetilde{F}_3(x) = -x^6 + 30x^4 - 360x^2 - 720x + 720$）。对 $m \ge 1$，若存在不整除首项系数的素数 $p$ 使 $\widetilde{F}_m \bmod p$ 在多项式环 $\mathbb{F}_p[x]$ 中不可约，则 $\widetilde{F}_m$ 在 $\mathbb{Q}[x]$ 中不可约，从而 $q_m$ 的精确代数次数为 $2m$（绝非有理数）。
 
-下表汇总 $m = 0, \dots, 6$ 的根值、误差与比值 $\rho_m$，并对 $1 \le m \le 6$ 列出拉宾判据证得多项式模其不可约的素数 $p$（$m = 0$ 为线性情形，不列素数；对 $m = 1, \dots, 5$，模 $p$ 不可约性与有理异号隔离区间均由无显式导入的独立 Lean 辅助校验核实，而 $m = 6$ 由 Python 核验）：
+下表汇总 $m = 0, \dots, 6$ 的根值、误差与比值 $\rho_m$，并对 $1 \le m \le 6$ 列出拉宾判据证得多项式模其不可约的素数 $p$（$m = 0$ 为线性情形，不列素数；各阶模 $p$ 不可约性与有理异号隔离区间均已独立核验）：
 
 | $m$ | 次数 / 素数 | $q_m$ | $q_m - \theta^*$ | $\rho_m$ |
 | ---: | :--- | ---: | ---: | ---: |
@@ -146,7 +163,7 @@ $$
 
 ### 24.4.1.2 纯有理算术下的不变区间与收缩上界认证 {#sec-ch24-4-1-2-purely-rational-contraction}
 
-在 [@rem-banach-dottie-hairy-ball-literature] 第 1 条中，把巴拿赫压缩映射原理（S. Banach，*Sur les opérations dans les ensembles abstraits et leur application aux équations intégrales*，1922，§2, Théorème 6, p. 160，[10.4064/fm-3-1-133-181](https://doi.org/10.4064/fm-3-1-133-181)）应用于余弦函数时，不变区间 $[\cos 1, 1]$ 的左端点 $\cos 1$ 与 $[0, 1]$ 上的利普希茨常数 $\sin 1$（四舍五入为 $0.841471$）本身均是超越数。同样，`trureturing` 库中的定理 [`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto) 从任意实初值出发，证得自第 $2$ 步起以 $\sin 1$ 为公比、$1 - \theta^*$ 为前因子的几何误差界，并给出渐近有号误差比 $-\sin\theta^*$（在轨道始终不经过 $\theta^*$ 时）。仅凭有限多项式 $C_2, C_4, C_6, S_5$ 的有理估值，即可完全在 $\mathbb{Q}$ 内认证不变区间与利普希茨上界，并在收窄后的子区间上严格优于 $[0, 1]$ 上的上界 $\sin 1$。
+在 [@thm-dottie-iterate-tendsto] 与巴拿赫压缩映射原理（S. Banach，*Sur les opérations dans les ensembles abstraits et leur application aux équations intégrales*，1922，§2, Théorème 6, p. 160，[10.4064/fm-3-1-133-181](https://doi.org/10.4064/fm-3-1-133-181)）中，不变区间 $[\cos 1, 1]$ 的左端点 $\cos 1$ 与 $[0, 1]$ 上的利普希茨常数 $\sin 1$（四舍五入为 $0.841471$）本身均是超越数。仅凭有限多项式 $C_2, C_4, C_6, S_5$ 的有理估值，即可完全在 $\mathbb{Q}$ 内认证不变区间与利普希茨上界，并在收窄后的子区间上严格优于 $[0, 1]$ 上的上界 $\sin 1$。
 
 对任意满足 $0 \le a < b \le 1$ 的有理端点，因 $\cos$ 在 $[0, 1]$ 上递减且交错截断给出双边夹逼，对一切 $x \in [a, b]$ 恒有 $C_6(b) \le \cos b \le \cos x \le \cos a \le C_4(a)$（其中 $a = 0$ 时右端取等，而在 $b = 1$ 处亦可用更简的 $C_2(1) = \frac{1}{2} < \cos 1$）。于是两条纯有理不等式 $C_6(b) \ge a$ 与 $C_4(a) \le b$ 足以认证 $\cos([a, b]) \subseteq [a, b]$。同时，因 $S_5'(x) = C_4(x) = 1 - \frac{x^2}{2} + \frac{x^4}{24} > 0$ 在 $[0, 1]$ 上恒正，对一切 $x \in [a, b]$ 均有 $0 \le \sin x \le S_5(x) \le S_5(b)$，直接给出纯有理利普希茨上界 $\kappa = S_5(b) \in \mathbb{Q}$：
 
@@ -197,7 +214,7 @@ a_{2n} &= \prod_{j=1}^{n} 2(2j - 1)(4j - 3), \qquad
 \end{aligned}
 $$
 
-下表按 $(\det = +1, \det = -1)$ 配对汇总 $B_1$ 至 $B_6$ 全部 $50362$ 个带号置换矩阵的精确特征值分类（其中 $B_1$ 至 $B_4$ 全部 $442$ 个矩阵的行列式与特征值判别均由无显式导入的独立 Lean 辅助校验穷举核实）：
+下表按 $(\det = +1, \det = -1)$ 配对汇总 $B_1$ 至 $B_6$ 全部 $50362$ 个带号置换矩阵的精确特征值分类：
 
 | $m$ | $\lvert B_m\rvert$ | 同时含 $\pm 1$ | 仅含 $+1$ | 仅含 $-1$ | 皆无 | 皆无占比 |
 | ---: | ---: | :---: | :---: | :---: | :---: | ---: |
@@ -229,11 +246,6 @@ $$
 
 尽管 [§24.4.1.1](#sec-ch24-4-1-1-taylor-truncation-fixed-points) 的偶次泰勒族可将逼近误差压低至任意给定正容差（且上文计算的两个对角帕德模型在对比 $q_1$ 与 $q_3$ 时显著降低了低次误差），由林德曼定理（F. Lindemann，*Ueber die Zahl π*，1882，pp. 213–225，[10.1007/BF01446522](https://doi.org/10.1007/BF01446522)；系统表述见 A. Baker，*Transcendental Number Theory*，1975，Chapter 1，[10.1017/CBO9780511565977](https://doi.org/10.1017/CBO9780511565977)；Dottie 数综述见 S. R. Kaplan，*The Dottie Number*，2007，pp. 73–74，[10.1080/0025570X.2007.11953455](https://doi.org/10.1080/0025570X.2007.11953455)），$\theta^*$ 仍是超越数；又因 $\theta^* = \frac{1 - (t^*)^2}{1 + (t^*)^2}$ 是 $t^*$ 的有理函数，半角斜率 $t^*$ 亦必超越。于是任何非恒等、带有理系数的有限次多项式或有理替代算子（在极点外）都将实不动点锁在有界次数的代数数内，而精确不动点 $\theta^*$ 逃逸出一切有限代数次数，却始终被递增阶次的纯有理异号区间严密夹逼。
 
-**证据边界与配套档案（`ARGUED` / `NUM`）。** 上述偶次泰勒截断根的存在唯一性、严格交替包络与误差比极限、纯有理不变区间与 $S_5$ 利普希茨上界认证、有理正交群互反特征方程与超八面体群 $B_m$ 负偶循环指数生成函数，以及帕德与凯莱不动点多项式的单调隔离和 $t^*$ 超越推论均由本小节书面论证（`ARGUED`）确立。经典分析、超越数论、帕德逼近与考克斯特群背景援引上列文献；[§24.4.1.2](#sec-ch24-4-1-2-purely-rational-contraction) 所引 `trureturing` 声明 [`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto) 则形式化了自第 $2$ 步起以 $\sin 1$ 为公比的实初值几何界，以及渐近比 $-\sin\theta^*$（针对始终不经过不动点 $\theta^*$ 的轨道）。
-
-配套的计算复核证据分为 Python 数值核验与独立 Lean 辅助校验两部分，均不计入本书所钉 `trureturing` 账本的定理计数。其中，Python 脚本生成了 $147$ 组在 $256$ 位与 $320$ 位工作精度下严格嵌套的 Arb 区间包络、十条整多项式的模素数拉宾不可约证书，以及 $B_1$ 至 $B_6$ 全部 $50362$ 个带号置换矩阵的穷举分类表。上述全部结果连同独立 Lean 辅助校验均作为 `NUM` 证据存于[议题 #1220](https://github.com/the-omega-institute/trureturing-books/issues/1220) 关联的[实验仓固定提交中的校验档案](https://github.com/the-omega-institute/trureturing-experiments/tree/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/dottie-taylor-octahedral)：
-
-- `cycle20_dottie_taylor_octahedral_check`（[`dottie_taylor_octahedral_check.lean`](https://github.com/the-omega-institute/trureturing-experiments/blob/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/dottie-taylor-octahedral/dottie_taylor_octahedral_check.lean)）：无显式导入的独立 Lean 辅助声明，核验中区间与窄区间的有理压缩证书、九条多项式不可约与隔离证书及 $B_1$ 至 $B_4$ 全部 $442$ 个矩阵；
-- [`SHA256SUMS`](https://github.com/the-omega-institute/trureturing-experiments/blob/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/dottie-taylor-octahedral/SHA256SUMS)：SHA-256 为 `3ce7349ee4cf92ebc27b3a00f09e9dd63162f741d1e48a568606bfc906281d47`。
+**证据边界说明。** §24.4.1 中的偶次泰勒截断根存在唯一性、严格交替包络与误差比极限、纯有理不变区间与 $S_5$ 利普希茨上界认证、有理正交群互反特征方程与超八面体群 $B_m$ 负偶循环指数生成函数，以及帕德与凯莱不动点多项式的单调隔离和 $t^*$ 超越推论均由本小节书面推导确立（经典分析、超越数论、帕德逼近与考克斯特群背景援引上列文献，余弦迭代的全局收敛与几何误差界见冻结定理 [@thm-dottie-iterate-tendsto]；高精度区间包络、模素数拉宾证书与 $B_1$–$B_6$ 穷举表为独立计算复核，不计入冻结定理数）。
 
 至此有限代数框架与纯有理压缩认证皆已收束；关于迭代在 $\theta^*$ 附近的真实局部收缩率、牛顿二次加速及连分数渐近分数的残差宽度，将在 [§24.5](ch24-s05-convergence-and-acceleration.md#sec-ch24-5) 进一步展开。

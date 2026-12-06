@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "46bbd843033374cae00b19a22dbc0019be955ee7",
-  "pinned_at": "2026-12-06T17:26:04Z",
+  "commit": "1890d102d9396fa9f15a429923656629c0ff1b3e",
+  "pinned_at": "2026-12-06T18:09:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15610,6 +15610,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D.sixteen_timelike_ricci_design": {
+      "module": "D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D",
+      "name": "D5.S3.Geometry.Lorentz.TimelikeRicciDesign4D.sixteen_timelike_ricci_design",
+      "kind": "theorem",
+      "statement_id": "sha256:ad9d9809e07b93d31fa10cae689a1867c9c0f866e76328b5a98de7b87f03e3e4",
+      "line": 389,
+      "signature": "theorem sixteen_timelike_ricci_design (R S : AlgebraicCurvature4) : (∀ n : Fin 16, futureTimelike (fun i => (firstEndpoint n i : ℝ)) ∧ futureTimelike (fun i => (secondEndpoint n i : ℝ)) ∧ futureTimelike (fun i => (secondEndpoint n i : ℝ) - (firstEndpoint n i : ℝ))) ∧ (sectionalCoefficient R = sectionalCoefficient S → ricci R = ricci S)"
     },
     "D5/S3/Geometry/Lorentz/UnifiedCornerBF4D.area_boost_pair": {
       "module": "D5/S3/Geometry/Lorentz/UnifiedCornerBF4D",
