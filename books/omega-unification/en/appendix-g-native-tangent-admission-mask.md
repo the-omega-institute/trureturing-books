@@ -954,3 +954,27 @@ $$
  2\sqrt{1-\gamma^2}\,\gamma u_1+\tau(\gamma^2u_1^2+1-u_1^2)=0 .
 $$
 The continuous left side is positive at $0$ and negative at $-1$, so there is a solution in $(-1,0)$. This is an allowed projection of a unit $m\perp n$. Lift $a+\tau m_E$ to a unit null-frame axis with the same unsigned normal component $\gamma$. Under that frame the null has the same conditional mean vector at each declared width. The success probabilities also coincide, so every in-plane action has the same outcome law under the two hypotheses. Classical adaptive choices among the declared widths preserve this equality.
+
+### A positive spectrum with an exact penalty for a fixed width band {#ou-native-signed-observer-lacunary-band}
+
+Let $X_n=2^{n^3}$ and put mass $w_n=2^{n^2}$ at $X_n$, for $n\ge1$. This positive spectrum has infinite mass and finite weighted resolvent integral. In the one-atom test at $X_n$ with threshold $d_n=w_n$, fix a known normal magnitude $\gamma\in(0,1/2]$ and an unknown planar frame. On every fixed band of squared widths $r_-X_n\le z\le r_+X_n$ with $0<r_-<r_+<\infty$, the planar minimax trial order for two errors at most $1/4$ is
+$$
+ \Theta\!\left(\frac{2^{4n}}{P_*B_n^2}\right),
+ \qquad B_n=\frac{w_n u_{X_n}}{X_n S(X_n)}\asymp X_n^{-1/2}.
+$$
+The lower bound allows adaptive classical choices anywhere in the band. The arbitrary-width order for this fixed normal magnitude is $\Theta(1/(P_*B_n^2))$, by the general positive-spectrum theorem.
+
+**Lower bound.** Uniformly on the band, $S(z)$ is dominated by $w_n/(X_n+z)$. Relative to this term, the lower tail is $O(w_{n-1}/w_n)=O(2^{-2n})$, since $\sum_{i<n}w_i\le2w_{n-1}$. The upper tail is $O((X_n/w_n)\sum_{i>n}w_i/X_i)=O(2^{-3n^2-n})$, using the consecutive gaps of the exponents $i^2-i^3$. Also $v(z)=O(1/w_n)$ by the fixed-scale positive-spectrum bound. For the admissible change $d_n=w_n$, this gives $t(z)=u_{X_n}(1+O(2^{-2n}))$ uniformly.
+
+Choose any reference $z_0$ in the band and put $\tau=2t(z_0)/(1-v(z_0))$. The preceding equal-normal construction gives $a_0=a+\tau m_E$ with $\|a_0\|=\|a\|$, since $0<\tau<1$ for large $n$. The null uses $a_0$. At every band width the difference of conditional mean vectors is
+$$
+ \left[\frac{2t(z)-\tau(1-v(z))}{1+v(z)}\right]m_E=O(B_n2^{-2n}).
+$$
+For any planar direction the null conditional mean has squared magnitude at most $1-\gamma^2$. The two hypotheses share success probability $q$. For conditional means $\mu_1,\mu_0$, the one-trial chi-squared divergence is $q(\mu_1-\mu_0)^2/(1-\mu_0^2)$, hence $O(P_*B_n^2 2^{-4n})$. The adaptive KL chain rule gives the stated lower order.
+
+**Upper bound.** Take distinct fixed $r_1,r_2$ in the band. For one target atom the nuisance column is
+$$
+ H_n(r)=\frac{1}{X_nS(X_n)}
+ \sum_i w_i(1-u_{X_i}^2)\frac{1+r}{r+X_i/X_n}.
+$$
+In the difference of the two values the $i=n$ term cancels. The $i=n-1$ term is asymptotic to $2(w_{n-1}/w_n)(1/r_1-1/r_2)$, since $X_nS(X_n)\sim w_n/2$, $u_{X_{n-1}}\to0$ and $X_{n-1}/X_n\to0$. The smaller indices have total normalized mass $O(w_{n-2}/w_n)=o(w_{n-1}/w_n)$. The larger indices are negligible by the same upper-tail bound. Thus $|H_n(r_1)-H_n(r_2)|\asymp 2^{-2n}$ and $H_n(r_2)\to2$. Write the multiplied readings as $y_j=H_n(r_j)a+2B_np\,m_E$, with $p$ constant. The difference $y_1-[H_n(r_1)/H_n(r_2)]y_2$ is zero under the null and has norm at least a constant times $B_n2^{-2n}$ under each alternative, since $|p|\ge1$ and $\|m_E\|\ge\gamma$. Two orthogonal Pauli directions at each node and the signed-outcome variance bound give the upper order.
