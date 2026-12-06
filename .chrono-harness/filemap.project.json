@@ -15,7 +15,7 @@
           "tool": "sh",
           "argv": [
             "-ec",
-            "mkdir -p .chrono-harness/state\nstage=.chrono-harness/state/native-three-query-env\ntrap 'rm -rf -- \"$stage\"' EXIT\npython3 -m venv --clear \"$stage\"\n\"$stage/bin/python\" -m pip --isolated install --disable-pip-version-check --no-cache-dir --only-binary=:all: \"numpy==2.2.6; python_version < '3.12'\" \"numpy==2.5.4; python_version >= '3.12'\" sympy==1.14.0 mpmath==1.3.0\ntrap - EXIT"
+            "mkdir -p .chrono-harness/state\nstage=.chrono-harness/state/native-three-query-env\ntrap 'rm -rf -- \"$stage\"' EXIT\npython3 -m venv --clear \"$stage\"\n\"$stage/bin/python\" -m pip --isolated install --disable-pip-version-check --no-cache-dir --only-binary=:all: --require-hashes -r docs/project/native-three-query/requirements.txt\ntrap - EXIT"
           ]
         }
       }
@@ -42,6 +42,16 @@
       "from": "script:native-three-query-model",
       "kind": "test-execution",
       "to": "test:native-three-query"
+    },
+    {
+      "from": "tool:sh",
+      "kind": "test-execution",
+      "to": "test:native-three-query"
+    },
+    {
+      "from": "tool:python3",
+      "kind": "test-execution",
+      "to": "test:native-three-query"
     }
   ],
   "execution_plans": {
@@ -66,6 +76,7 @@
     ]
   },
   "files": [
+    {"path":"docs/project/native-three-query/requirements.txt","owner":"native-three-query-model","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
     {"path":"docs/project/native-three-query/verify_marginal.py","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
     {"path":"docs/project/native-three-query/parallel_certificate.npz","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_parallel.py"}],"verification":{"role":"data","roots":[]}},
     {"path":"docs/project/native-three-query/parallel_probe.py","owner":"native-three-query-model","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_parallel.py"}],"verification":{"role":"data","roots":[]}},
