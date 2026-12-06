@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9a12ecfdbdc4a5dd38c5f121a576c0e1b88624e6",
-  "pinned_at": "2026-12-06T18:16:25Z",
+  "commit": "4ec3d7b002601d048d0b4251d1ffa455a4f53651",
+  "pinned_at": "2026-12-06T18:48:49Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -10960,6 +10960,19 @@
       "statement_id": "sha256:9e17c7ee033a765c0a89cfcf5bc2a8108b03ebcf7afb9bf2441dfe7350c1645e",
       "line": 182,
       "signature": "theorem alexandrov_diamond_flat_volume (τ : ℝ) (hτ : 0 ≤ τ) : (∫ t in (-τ / 2)..(τ / 2), (4 * Real.pi / 3) * (τ / 2 - |t|)^3) = (Real.pi / 24) * τ^4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/CenteredMasslessCFL.strict_massless_centered_triad": {
+      "module": "D5/S3/Geometry/Lorentz/CenteredMasslessCFL",
+      "name": "D5.S3.Geometry.Lorentz.CenteredMasslessCFL.strict_massless_centered_triad",
+      "kind": "theorem",
+      "statement_id": "sha256:57a3de8a50384ecd72d2f12c5be1f39732070919980ce7d6c0e7afba3a0f0a13",
+      "line": 104,
+      "signature": "theorem strict_massless_centered_triad (weight : Fin 3 → ℝ) (positive : ∀ i, 0 < weight i) (strict : ∑ i, weight i < 1) (p₀ q₀ : ℝ) (p q : Fin 3 → ℝ) (hp : OnShell weight p₀ p) (hq : OnShell weight q₀ q) (hr : OnShell weight (p₀ + q₀) (fun i => p i + q i)) : CenteredZero p₀ p ∨ CenteredZero q₀ q ∨ (Real.sin (p₀ + q₀) = 0 ∧ ∀ i, Real.sin (p i + q i) = 0)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
