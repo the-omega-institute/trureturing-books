@@ -150,6 +150,12 @@
 
 离散场方程也需要检验哪些守恒应力可以作为源。给定四维周期网格和中心差分的线性化 Einstein 算子，非类光的离散动量允许任意守恒对称应力。若动量非零且为类光，源在二维横向屏幕上的无迹部分还须为零。四周期网格上的同一个零性模态可以给出可解和不可解的两种守恒应力。该判据针对要求时空各方向均周期的给定算子。 [周期离散应力源的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/71ef4c6d93dfd09392914227b339a3a742475a78/experiments/quantum-geometry/periodic-spin2-source)
 
+固定空间周期而把时间改为无穷离散轴，零过去数据允许对每个满足同一离散守恒式的应力构造延迟解。两条时间奇偶子序列分别决定脉冲后的尾部。同一个横向无迹脉冲在步长 $1/2$ 时留下有界振荡，在步长 $1$ 时留下交替的线性增长。这一屏幕读数在空间周期的规范变换下不变。 [延迟响应与脉冲尾部复算](https://github.com/the-omega-institute/trureturing-experiments/tree/2915037872d06b0d93e3dc380c27f81d688d6d7c/experiments/quantum-geometry/retarded-spin2-source)
+
+离散自由标量方程本身可以给出精确守恒的对称应力。把两个场因子向相反方向移位，再对有限 Hermitian 矩阵值的场取对称乘积，得到可在给定态中读出的局部应力。一个八周期例中，两种态有相同的单模应力和平均应力。减去共同平均值后，第一种态有周期度规解，第二种态的交叉项在非零类光模态产生屏幕差，傅里叶系数为 $1/8$，排除了周期解。 [自由标量应力的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/c84f0320f34dcf3fc436a7611ab696a9b17d95de/experiments/quantum-geometry/scalar-spin2-source)
+
+设时间步长为 $\tau$，空间步长为 $a_i$。在 $\sum_i(\tau/a_i)^2<1$ 时，无质量标量应力的每个非零类光系数都为零，周期解只要求中心差分协向量为零的模态没有源。等号处的八周期算例给出屏幕差的傅里叶系数 $1/9$。正质量 $m$ 的同类源在 $\sum_i(\tau/a_i)^2+\tau^2m^2\le1$ 时仍在所有非零类光模态消失。场方程、应力配对和耦合在这里都作为模型输入。 [步长界及其等号算例](https://github.com/the-omega-institute/trureturing-experiments/tree/02948ab78ad7b03b0c49bdf61c7cc7b5872df253/experiments/quantum-geometry/scalar-spin2-cfl)
+
 雅各布森的论证以局部视界的热流和平衡温度为输入。在有限维模型中，可以先问一个更简单的问题：若把完全捏合态的纯度亏损当作熵读数，它能否给出固定参考态的模能量变化？
 
 ::: {.proposition #prop-ch39-world-operator-modular-response title="完全捏合时，纯度亏损的一阶变化不能确定模能量的一阶变化" lean="D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation.result"}
