@@ -88,3 +88,25 @@ For $k=1$, the definition gives exactly
 $\beta_X=(H_{\max}-H_{\min})/(H_{\max}+H_{\min})$ by equating
 the errors at $H_{\min}$ and $H_{\max}$ in the approximation to the constant one.
 The [lacunary example](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-lacunary-band) evaluates this gap explicitly.
+
+## Exact recovery from a fixed band
+
+In the known positive-spectrum experiment, $k+1$ suitably chosen deterministic widths in any fixed nontrivial positive scale band recover the entire vector of signed cluster offsets up to a common sign whenever $\gamma>0$. The statement applies to exact two-direction planar readings and requires no positive detection threshold. Conversely, for large $X$, each declared deterministic set of at most $k$ positive widths admits an exact planar ambiguity between the symmetric split and an admissible alternative at every allowed threshold $d>0$. The two frames can have the same prescribed $\gamma\in(0,1/2]$.
+
+At $k+1$ unisolvent nodes for $H_X,1,r,\ldots,r^{k-1}$, the inverse evaluation matrix recovers $a=n_E$ and every coefficient vector of $2B_Xp(r)m_E$. Here $d$ may be any fixed positive reference normalization for exact recovery. The observations themselves determine $\gamma^2=1-\|a\|^2$. If all coefficient vectors vanish, then $p=0$ because $\gamma>0$ guarantees $m_E\ne0$. Otherwise choose either unit orientation $e$ of their common line. The missing normal components are linked by $n\cdot m=0$, so
+$$
+ \|m_E\|=\left(1+\frac{(a\cdot e)^2}{\gamma^2}\right)^{-1/2}.
+$$
+Projecting each coefficient vector onto $e$ and dividing by $2B_X\|m_E\|$ gives the scalar polynomial up to a common sign. The signed change at $x_i$ is $dD_{\min}p(-x_i/X)/(u_{x_i}\prod_{j\ne i}(x_j-x_i))$. Reversing $m$ while reversing all signed changes gives the same observations, so the common sign ambiguity is attained.
+
+For the converse the fixed spectrum has $1-\sup_{z>0}v(z)>0$. At infinity $v\to0$. At zero, if $S(0)=\int x^{-1}\,d\mu(x)$ is finite, dominated convergence gives $v(0)<1$ because some mass lies away from the unique point $x=1/4$ where $u_x^2=1$. If $S(0)=\infty$, then $S(z)\to\infty$ as $z\downarrow0$, whereas $S_2(z)\le\int(x+1/4)^{-2}\,d\mu(x)\le16\int(1+x)^{-1}\,d\mu(x)$. Thus $v$ tends to zero in this case. Continuity and strict $v<1$ at positive $z$ give the gap. Interpolate $H_X$ at the declared widths by a polynomial of degree at most $k-1$, and normalize it to $\mathcal L_X(p)=1$. At each declared width the legal alternative satisfies $t(z)=\tau(1-v(z))/2$ for one $\tau>0$. Its positive resolvent weights give $|t(z)|\le\max_i u_{x_i}=O(X^{-1/2})$, so the uniform gap gives $\tau<1$ for large $X$, independently of the declared width set and admissible $d$. The equal-normal frame construction matches all planar observations at those widths. [Construction with a common normal magnitude](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cluster-widths)
+
+## The fixed-band parameter for zeta spectra
+
+For a coalescing zeta cluster and a fixed positive band $K$, let $H(r)=(1+r)^k/\sqrt r$. Then
+$$
+ \beta_X\longrightarrow
+ \inf_{\deg p\le k-1,\ |p(-1)|=1}\inf_{\lambda\in\mathbb R}
+       \|p-\lambda H\|_{\infty,K}>0 .
+$$
+The zeta resolvent asymptotic gives $S(rX)/S(X)\to r^{-1/2}$ uniformly on $K$, and $v(rX)\to0$ there, so $H_X\to H$ uniformly. In addition, $\mathcal L_X(p)\to|p(-1)|$ uniformly on bounded coefficient sets. For the latter, all evaluation points converge to $-1$, all the weights are at most one, and one weight equals one. Since $H$ is not a polynomial of degree at most $k-1$ on $K$, the limiting norm on coefficient pairs is positive definite. Uniform convergence of the norms on the coefficient unit sphere bounds every family of normalized minimizers with bounded objective. A subsequential limit satisfies $|p(-1)|=1$ and gives the lower limit. For the upper limit, divide a minimizing pair for the limiting problem by $\mathcal L_X(p)\to1$. The limiting norm and the closed constraint also make the limiting value strictly positive.
