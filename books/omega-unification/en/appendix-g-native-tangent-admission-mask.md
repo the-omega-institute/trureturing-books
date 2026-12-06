@@ -716,3 +716,38 @@ $$
  \sum_{x>L}\frac{w_x(1-u_x^2)}{x+z},
 $$
 and the reading along $e_2$ is zero. On $0<b\le B$ the transform satisfies $S_\mu(z)\ge S_\mu(B^2)>0$. The zeta zero count gives $\sum_{x>L}w_x/x=O((\log L)/\sqrt L)$ by dyadic summation. Since $\sin\theta\sim L^{-1/2}$, the displayed reading is uniformly $O((\log L)/L)$ there. At every fixed atom the signed weight difference instead has magnitude asymptotic to $w_x(1-u_x^2)/(2u_x\sqrt L)>0$. The total success curve again agrees exactly. This gives the stated quantitative ambiguity for bounded-bandwidth observations.
+
+### The bandwidth that exposes a calibration cutoff {#ou-native-signed-observer-cutoff-scale}
+
+Use the infinite-zeta example of two different frames and sign splits from the preceding section. Write $D_L(b)$ for the difference of their conditional means on the first Pauli axis, taking $\theta=\arctan u_L$. This difference is nonnegative and increases with bandwidth. For fixed $r>0$,
+$$
+ \sqrt L\,D_L(\sqrt{rL})\longrightarrow \frac{2}{\pi}\arctan\sqrt r .
+$$
+Consequently the same limit gives the maximum discrepancy with bandwidth at most $\sqrt{rL}$. The limit varies from zero to one as $r$ varies from zero to infinity.
+
+Indeed $D_L(b)/\sin\theta$ is the expectation of $\mathbf 1_{x>L}(1-u_x^2)/(1+u_x^2)$ under the weights proportional to $w_x(1+u_x^2)/(x+b^2)$. This function of $x$ is nondecreasing since $u_x$ decreases on the support. The likelihood ratio from a smaller width to a larger width increases in $x$, giving monotonicity by the two-copy covariance identity.
+
+For the limit, the signed square-counting function satisfies $N(y)\sim\sqrt y\log y/(2\pi)$ by the Riemann–von Mangoldt formula with both signs counted. Thus $\mu(L\,ds)/(\sqrt L\log L)$ converges on bounded positive intervals to $(4\pi)^{-1}s^{-1/2}\,ds$. To use the kernel $(s+r)^{-1}$ on $s>1$, first integrate over $(1,A]$ for $A>1$, where the limiting measure has no atoms at the endpoints. Beyond $A$, the integral is bounded by a constant times $(1+\log A)/\sqrt A$, uniformly for large $L$, by the counting bound and dyadic summation. On $x>L$ the factor $1-u_x^2$ tends uniformly to one. These bounds give
+$$
+ \frac{\sqrt L}{\log L}\sum_{x>L}\frac{w_x(1-u_x^2)}{x+rL}
+ \longrightarrow \frac1{4\pi}\int_1^\infty\frac{s^{-1/2}\,ds}{s+r}
+ =\frac{\arctan\sqrt r}{2\pi\sqrt r}.
+$$
+Also $(\sqrt L/\log L)S_\mu(rL)\to1/(4\sqrt r)$ by the real-axis resolvent asymptotic, $v(rL)\to0$, and $\sqrt L\sin\theta\to1$. Substitution into the conditional mean in the preceding section gives the claimed limit.
+
+### Optimal Pauli directions in a calibrated plane {#ou-native-signed-observer-angular-design}
+
+Fix one width in the unknown-frame model. Suppose the projected decoded computational axis $a=n_E$ has been calibrated and $\gamma^2=1-\|a\|^2>0$. The observer may randomize the Pauli direction within $E$ and records the selected direction as part of the outcome. Compare a symmetric split with a specified nonzero signed ratio $t$ at this width. The phase frame may put the decoded Pauli $X$ axis at any unit $m\perp n$. An optimal design maximizing the worst-case one-trial chi-squared divergence uses the direction parallel to $a$ with probability $1/(1+\kappa)$ and its perpendicular with probability $\kappa/(1+\kappa)$, where
+$$
+ \alpha=\frac{1-v}{1+v},\qquad
+ \kappa=\frac{\gamma^2}{1-\alpha^2(1-\gamma^2)} ,\qquad v=R_1(b^2).
+$$
+Its worst-case divergence is $[2P_*t^2/(1+v)]\kappa/(1+\kappa)$. When $a=0$, use any orthogonal pair with equal probabilities. For every fixed $\gamma>0$, the factor $\kappa/(1+\kappa)$ tends to $1/2$ as $v$ tends to zero.
+
+At a unit direction $e\in E$, the common success probability is $q=P_*(1+v)/2$. The conditional null mean is $\alpha(e\cdot a)$, and the alternative adds $2t(e\cdot m_E)/(1+v)$. The failure probability agrees exactly. Computing the chi-squared divergence on the two success outcomes gives
+$$
+ \frac{2P_*t^2}{1+v}\frac{(e\cdot m_E)^2}{1-\alpha^2(e\cdot a)^2}.
+$$
+Because the selected direction is recorded with the same probability under both hypotheses, averaging this expression gives the divergence of the joint record.
+
+Put $C=I_E-aa^{\mathsf T}$ and $D=I_E-\alpha^2aa^{\mathsf T}$. The angular metric of the preceding section gives $m_E=C^{1/2}u$ for a unit $u\in E$. Every unit $u$ occurs because the resulting $m_E$ lifts uniquely to the unit $m\perp n$ by its normal component. If $w_e=C^{1/2}e/(e^{\mathsf T}De)^{1/2}$, the frame-dependent part of the average divergence is $u^{\mathsf T}Mu$ for $M=\mathbb E_e[w_ew_e^{\mathsf T}]$. The matrix $K=C^{1/2}D^{-1}C^{1/2}$ has eigenvalues $\kappa,1$ in the parallel and perpendicular directions. The identity $w_e^{\mathsf T}K^{-1}w_e=1$ gives $\operatorname{tr}(K^{-1}M)=1$. Therefore the smallest eigenvalue of $M$ is at most $1/\operatorname{tr}(K^{-1})=\kappa/(1+\kappa)$. With the stated two-point probabilities, the two diagonal entries of $M$ are both $\kappa/(1+\kappa)$, attaining the bound.

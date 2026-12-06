@@ -716,3 +716,38 @@ $$
  \sum_{x>L}\frac{w_x(1-u_x^2)}{x+z},
 $$
 沿 $e_2$ 的读数为零。在 $0<b\le B$ 时，$S_\mu(z)\ge S_\mu(B^2)>0$。利用 zeta 零点计数作二进分层求和，得 $\sum_{x>L}w_x/x=O((\log L)/\sqrt L)$。因 $\sin\theta\sim L^{-1/2}$，上述读数在此带宽域上一致为 $O((\log L)/L)$。而在任一固定原子处，符号权重差的幅度渐近等于 $w_x(1-u_x^2)/(2u_x\sqrt L)>0$。总成功曲线仍完全相同。由此得到有界带宽读数下的定量歧义。
+
+### 读出标架校准截断所需的带宽 {#ou-native-signed-observer-cutoff-scale}
+
+沿用上节无限 zeta 零点谱中标架和符号分配均不同的两种构造。取 $\theta=\arctan u_L$，记 $D_L(b)$ 为两种构造在第一条 Pauli 轴上条件均值之差。这个差非负且随带宽增加。对固定比值 $r>0$，有
+$$
+ \sqrt L\,D_L(\sqrt{rL})\longrightarrow \frac{2}{\pi}\arctan\sqrt r .
+$$
+因此带宽至多为 $\sqrt{rL}$ 时的最大差异也给出同一极限。随着 $r$ 从零增至无穷，该极限从零增至一。
+
+事实上，$D_L(b)/\sin\theta$ 是 $\mathbf 1_{x>L}(1-u_x^2)/(1+u_x^2)$ 在与 $w_x(1+u_x^2)/(x+b^2)$ 成比例的权重下的均值。因 $u_x$ 在支撑上递减，此函数随 $x$ 不减。从较小带宽到较大带宽的似然比随 $x$ 增加，由两份独立拷贝的协方差恒等式得单调性。
+
+为取极限，按正负两号计数的平方纵坐标计数函数由 Riemann–von Mangoldt 公式满足 $N(y)\sim\sqrt y\log y/(2\pi)$。故 $\mu(L\,ds)/(\sqrt L\log L)$ 在有界正区间上趋向 $(4\pi)^{-1}s^{-1/2}\,ds$。对 $s>1$ 上的核 $(s+r)^{-1}$，先在 $A>1$ 时对 $(1,A]$ 积分，极限测度在两端都无原子。由计数界与二进分层求和，$A$ 以后的积分在充分大的 $L$ 下一致至多是常数乘 $(1+\log A)/\sqrt A$。在 $x>L$ 上，因子 $1-u_x^2$ 一致趋于一。于是
+$$
+ \frac{\sqrt L}{\log L}\sum_{x>L}\frac{w_x(1-u_x^2)}{x+rL}
+ \longrightarrow \frac1{4\pi}\int_1^\infty\frac{s^{-1/2}\,ds}{s+r}
+ =\frac{\arctan\sqrt r}{2\pi\sqrt r}.
+$$
+实轴预解式渐近给出 $(\sqrt L/\log L)S_\mu(rL)\to1/(4\sqrt r)$，另有 $v(rL)\to0$ 和 $\sqrt L\sin\theta\to1$。代回上节的条件均值公式即得所述极限。
+
+### 已校准平面内的最优 Pauli 测量方向 {#ou-native-signed-observer-angular-design}
+
+在未知标架模型中固定一档带宽。设解码计算轴的投影 $a=n_E$ 已校准，且 $\gamma^2=1-\|a\|^2>0$。观察者可在 $E$ 内随机选择 Pauli 测量方向，并把所选方向记入结果。比较对称分配与该带宽下具有指定非零符号比值 $t$ 的备择。标架可以把解码 Pauli $X$ 轴置于任一单位方向 $m\perp n$。最大化最坏情形下单次卡方散度的一种设计，以概率 $1/(1+\kappa)$ 选择与 $a$ 平行的方向，以概率 $\kappa/(1+\kappa)$ 选择其垂直方向，其中
+$$
+ \alpha=\frac{1-v}{1+v},\qquad
+ \kappa=\frac{\gamma^2}{1-\alpha^2(1-\gamma^2)} ,\qquad v=R_1(b^2).
+$$
+其最坏卡方散度为 $[2P_*t^2/(1+v)]\kappa/(1+\kappa)$。当 $a=0$，任取一对正交方向并等概率测量。对任一固定 $\gamma>0$，因子 $\kappa/(1+\kappa)$ 随 $v$ 趋于零而趋于 $1/2$。
+
+在单位方向 $e\in E$ 上，两种假设的共同成功率为 $q=P_*(1+v)/2$。原假设成功条件下的均值为 $\alpha(e\cdot a)$，备择把它增加 $2t(e\cdot m_E)/(1+v)$。失败概率完全相同。计算两个成功结果的卡方散度得到
+$$
+ \frac{2P_*t^2}{1+v}\frac{(e\cdot m_E)^2}{1-\alpha^2(e\cdot a)^2}.
+$$
+由于所选方向在两种假设下按同一概率入记录，对该式作平均即得联合记录的散度。
+
+置 $C=I_E-aa^{\mathsf T}$ 与 $D=I_E-\alpha^2aa^{\mathsf T}$。由上节的角度度量，$m_E=C^{1/2}u$，其中 $u\in E$ 为单位向量。每个单位 $u$ 都能实现，因为所得 $m_E$ 由其法分量唯一提升为与 $n$ 垂直的单位 $m$。令 $w_e=C^{1/2}e/(e^{\mathsf T}De)^{1/2}$，则平均散度中依赖标架的因子为 $u^{\mathsf T}Mu$，其中 $M=\mathbb E_e[w_ew_e^{\mathsf T}]$。矩阵 $K=C^{1/2}D^{-1}C^{1/2}$ 沿平行与垂直方向分别有特征值 $\kappa,1$。由 $w_e^{\mathsf T}K^{-1}w_e=1$，得 $\operatorname{tr}(K^{-1}M)=1$。所以 $M$ 的最小特征值至多为 $1/\operatorname{tr}(K^{-1})=\kappa/(1+\kappa)$。按所述概率择两条轴，$M$ 两个对角元均为 $\kappa/(1+\kappa)$，达到该界。
