@@ -198,6 +198,10 @@
 
    点上的协变性允许时钟标记随态输运。回到同一基点时，两次标定之间的偏差可以从平面波的零旋转读出。在已标定的零旋量标架中，令闭路的旋量提升为 $S=I+zE_{12}$，其中 $z$ 是两个有符号屏幕分量组成的复数。行列式为一的正定内积 $h$ 沿同一闭路输运 $k$ 次后变为 $h_k=(S^{-k})^\dagger hS^{-k}$。相对矩阵 $h^{-1}h_k$ 的行列式为一，迹为 $2+q$，其中 $q=h_{11}^2 k^2|z|^2$。同一旋量的相对平方范数偏差最大为 $(q+\sqrt{q^2+4q})/2$，因此 $kz\ne0$ 时每个正定钟标记都会改变。在此标架中若 $h$ 的条件数至多为 $K$，这一最大偏差的最小值由 $q=k^2|z|^2/K$ 给出，由 $h=\operatorname{diag}(K^{-1/2},K^{1/2})$ 取到。这里的 $q$ 也是对应单位类时时钟输运前后的洛伦兹平方位移。 [闭路钟标记复算](https://github.com/the-omega-institute/trureturing-experiments/tree/8d985097e84d5a33eb1880c014bb6e86e8dab6fd/experiments/quantum-geometry/null-holonomy-clock)
 
+   若两条闭路的零旋转具有不同的固定零方向，共用一只钟会产生与标定上限无关的下界。设两旋量输运为 $S_1=I+A$ 与 $S_2=I+B$。沿各自的固定旋量选基，可写 $A=aE_{12}$、$B=bE_{21}$。若 $h=\bigl(\begin{smallmatrix}u&w\\\overline w&v\end{smallmatrix}\bigr)$，两次比较的参数分别为 $q_1=|a|^2u^2/\det h$ 与 $q_2=|b|^2v^2/\det h$。由于 $\det h=uv-|w|^2$，$\max(q_1,q_2)\ge\sqrt{q_1q_2}\ge|\operatorname{Tr}(AB)|$。唯一的取等内积（相差正的整体倍数视为同一标定）为 $\operatorname{diag}(|b|,|a|)$。两条闭路若共享固定零方向，则可让钟方向趋近这一零方向，把两个偏差同时压向零。 [双闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/974b46abf108c1f6efb3c6b1b038fc4b872efcc0/experiments/quantum-geometry/shared-null-holonomy-clock)
+
+   这种比较可以使用同起点、同终点的未来类时路径。在曲率映射 $R_p\colon\Lambda^2T_pM\to\mathfrak{so}(T_pM)$ 可逆的事件附近，选一条具有三段不同速度的短参考路径，再用六个保持端点的局部变分改变它。输运对这些变分的一阶响应趋于六个独立双矢量的曲率像。逆函数定理于是给出恒等元附近可精确实现的相对旋量输运。非平直史瓦西外部满足这个条件。以同一条参考路径与另外两条类时路径分别比较，就能实现上述两条足够小的零旋转。这里输入的是给定真空度规的 Levi-Civita 联络，从有限世界算符导出该联络仍是开放问题。 [类时路径与史瓦西曲率复算](https://github.com/the-omega-institute/trureturing-experiments/tree/b400d4c7b48f7737af446bc666652d685d7d5bb1/experiments/quantum-geometry/timelike-relative-holonomy)
+
 4. **死结四（爱因斯坦“大理石对木头”二元论：几何 $G_{\mu\nu}$ 对比物质 $T_{\mu\nu}$）$\Longrightarrow$ 太极—克莱因（$\chi = 0$）喉道奇偶绕数同源分化**：在欧拉示性数 $\chi = 0$ 的不可定向克莱因喉道上，几何场与费米物质源并非异质拼接，而是同一旋量双覆叠（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)）的奇偶穿喉自旋门：
 
    $$
