@@ -55,19 +55,21 @@ preview_branch = "main"
 [ci.source_admission]
 files_only_fragments = true
 registered_visualizations = true
+cited_figures = true
 host_paths = [
   "LICENSE", "README.md", "PROJECT.md", "site.toml", "trureturing.lock.json",
   "template.toml", "template-manifest.json", ".chrono-harness/filemap.*.json",
   "docs/project/WORKFLOW.md", "publishing/compact-pages.mjs",
   "skills/local-*/SKILL.md", "skills/local-*/agents/openai.yaml", "skills/local-*/references/*.md",
   "skills/local-omega-migration/omega_inventory.py",
-  "books/*/book.toml", "books/*/.gitignore", "books/*/zh/*.md", "books/*/en/*.md",
-  "books/*/assets/.gitkeep", "books/*/assets/*.png", "books/*/assets/*.jpg", "books/*/assets/*.jpeg",
-  "books/*/assets/*.svg", "books/*/assets/*.webp", "books/*/assets/*.avif", "books/*/assets/*.gif",
+  "books/*/book.toml", "books/*/.gitignore", "books/*/zh/**/*.md", "books/*/en/**/*.md",
+  "books/*/assets/.gitkeep", "books/*/assets/**/*.png", "books/*/assets/**/*.jpg", "books/*/assets/**/*.jpeg",
+  "books/*/assets/**/*.svg", "books/*/assets/**/*.webp", "books/*/assets/**/*.avif", "books/*/assets/**/*.gif",
   "books/*/figures/*.py", "books/*/viz/visualizations.json",
   "books/*/viz/*/*.html", "books/*/viz/*/*.js", "books/*/viz/*/*.css", "books/*/viz/*/*.png",
   "books/*/viz/tests/*.mjs", "books/*/viz/tests/dependencies.json", "books/*/viz/tests/execution-parts.json",
   "books/*/films/*/film.json", "books/*/films/*/script.json", "books/*/films/*/*.js", "books/*/films/*/poster.jpg",
   "books/*/slides/*/*.md", "books/*/slides/*/*.css", "books/*/slides/*/*.toml", "books/*/slides/*/*.tex",
-  "static/**", "i18n/**",
+  "books/omega-unification/films/two-quaternion-clocks/data/zeros.json",
+  "static/**/*.svg", "static/**/*.png", "static/**/*.jpg", "static/**/*.webp", "static/**/*.ico", "i18n/*.toml",
 ]
