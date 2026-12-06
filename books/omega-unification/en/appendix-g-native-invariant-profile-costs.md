@@ -1,0 +1,334 @@
+# Invariant Recovery and Scaled Scalar Costs under Common History {#ou-native-invariant-profile}
+
+A common hidden history preserves an exact pure invariant and a signed phase coordinate even when the original phase ray cannot be restored. This appendix proves the optimal recovery probability for that invariant, a stronger discrete-arithmetic variance–cost lower bound, and a change of logarithmic order for smooth scaled scalar targets. Use the signed arithmetic preparation in [Conditional Li Scores](appendix-g-conditional-li-history.md#conditional-li-score), including all analytic multiplicities and the given classical RH input.
+
+## The recoverable pure invariant of a common-history pair {#ou-common-pair-invariant-ray}
+
+**MODEL / ARGUED** Put $x=(4\gamma^2+1)^{-1}$, $u=\gamma/(\gamma^2+1/4)=\sin\theta$, $\theta=2\arctan(1/(2\gamma))$. The pair of decoded real Cayley carriers with a shared fair erased $X$ history is
+
+$$
+\Omega_u=\tfrac12(|\Phi_+\rangle+u|\Psi_+\rangle)(\langle\Phi_+|+u\langle\Psi_+|)
++\tfrac12(1-u^2)|\Phi_-\rangle\langle\Phi_-|.
+$$
+
+Each counted request supplies a fresh independent pair at the retained occurrence. This is the [common-record producer](appendix-g-conditional-li-history.md#ou-native-common-erasure-positive). The computational-coordinate mismatch bit alone has probability $r=u^2/2$.
+
+For the pure output $\chi_u=(|0\rangle+u|1\rangle)/\sqrt{1+u^2}$, the maximum probability of exact success by $N$ requests, simultaneously at every occurrence, is
+
+$$
+1-\left(\frac{1-u^2}{2}\right)^N .
+$$
+
+For almost-sure exact recovery the minimum conditional mean count is $2/(1+u^2)$. Indeed, project onto $\operatorname{span}\{\Phi_+,\Psi_+\}$ and decode its two orthonormal vectors to the computational basis. The probability of this outcome is $(1+u^2)/2$ and its normalized ray is precisely $\chi_u$. The other outcome is the fixed ray $\Phi_-$. Retry independently.
+
+For the converse, write $t_u=(1-u^2)/2$. The $N$-pair density contains the positive summand $t_u^N|\Phi_-^{\otimes N}\rangle\langle\Phi_-^{\otimes N}|$. A fixed success CP map must send this fixed input into every promised target ray, by positivity and the exact pure-output constraint. Since $t_u>0$ at every actual occurrence and there are distinct target rays, this output is zero. The corresponding success effect is bounded by the orthogonal complement of this fixed line, giving the probability bound. Padding unused requests includes all protocols stopping by $N$. Summing the failure probabilities for all $N\ge0$ yields the mean-count bound. The original-law optimum is therefore $2\mathbb E_p(1+u^2)^{-1}$.
+
+For one raw input price $c>0$ and projection-slot price $\lambda\ge0$, the native equality-test producer charges both slots for each of two instruments in an attempt, and accepts with probability $1/2$. Its price per accepted pair in conditional expectation is $4c+8\lambda$. The optimal composed conditional price is $(8c+16\lambda)/(1+u^2)$ by conditioning on each reached request. The same argument converts the original-law average, with arbitrary fresh consumer operations.
+
+A mismatch stream, at every actual occurrence, has $0<r<1$ and its $N$-bit density is strictly positive definite. A fixed success CP map on such inputs has output support equal to the span of its Kraus ranges, independently of the input. Requiring distinct pure output rays forces this support to be zero. Padding finite stopping events and taking their countable union rules out any nonconstant pure-output family, including $\chi_u$, from mismatch-only access. The full pair also supplies the bounded one-pair scalar observable $B=|\Phi_+\rangle\langle\Psi_+|+|\Psi_+\rangle\langle\Phi_+|$, with $\mathbb E_u B=u$ and $\mathbb E_u B^2=(1+u^2)/2$. Reflected zero occurrences have the same mismatch law and opposite $u$, so mismatch-only scores cannot have mean $u$ at every occurrence.
+
+The full pair still has the rational alias $\gamma\mapsto 1/(4\gamma)$ of the original ray. For each finite $N$ its density has rational entries in $\gamma$. An exact CP-map output collinear with the original ray or the equatorial target $(|0\rangle+e^{ih\theta}|1\rangle)/\sqrt2$ for a nonzero integer $h$ gives rational collinearity identities, since $e^{i\theta}=(\gamma+i/2)/(\gamma-i/2)$. Infinitely many actual distinct heights make these identities hold after clearing denominators for all real nonzero $\gamma$. The aliased input density is identical while $\theta$ changes to $\pi-\theta$ modulo $2\pi$. Both proposed targets differ from their aliased targets for generic $\gamma$. The positive success output must vanish on an open set and hence identically. The same padding argument rules out finite-stopping exact recovery. The ray $\chi_u$ is invariant under this alias and has the explicitly optimal construction above.
+
+## A probability-weighted discrete phase converse {#ou-weighted-phase-comparison}
+
+Let a parameter-independent algorithm return an occurrencewise exact numerical score of mean $f_o$, stop almost surely, and have finite original-law mean count $C$ and variance $V$. Write $C_o=\mathbb E_oT$, $S_o=\mathbb E_o(Y-\mathbb E_pY)^2$ for pure Cayley input. For any finite graph of unordered distinct-phase occurrence pairs choose weights $\ell_{ij}\ge0$ with $\sum_j\ell_{ij}\le p_i$ at each vertex. Then
+
+$$
+\sum_{\{i,j\}}\frac{2\ell_{ij}|f_i-f_j|}{|\theta_i-\theta_j|}\ \le\ \sqrt{CV}.
+\tag{1}
+$$
+
+For two actual inputs, retain the stop and continuation flags at each finite horizon. Appending one fresh input on a continuing branch loses at most $(1-q)\sqrt{\Pr_i(T>k)\Pr_j(T>k)}$ in root fidelity, where $q=|\cos((\theta_i-\theta_j)/2)|$. Common processing can only increase fidelity. Sum over $k$ and use Cauchy–Schwarz to bound total loss by $(1-q)\sqrt{C_i C_j}$. At a finite horizon use the centered score clipped at magnitude $M$, with centered value zero if the algorithm has yet to stop. This is common postprocessing and its centered second moment is at most $S_i$ at each input. For classical score distributions with root fidelity $F$ the difference of means is bounded by $2\sqrt{(S_i+S_j)(1-F)}$, by applying Cauchy–Schwarz to the difference and sum of square-root densities. The finite scores converge in $L^2$ at the actual inputs as horizon and $M$ increase. Since $1-q\le|\theta_i-\theta_j|^2/8$ and $\sqrt{C_iC_j}\le(C_i+C_j)/2$, the mean difference is at most $|\theta_i-\theta_j|\sqrt{(C_i+C_j)(S_i+S_j)}/2$. Multiply by $2\ell_{ij}/|\theta_i-\theta_j|$ and sum. The endpoint constraints and a second Cauchy–Schwarz give (1). This also recovers the disjoint-pair converse. One pure input simulates a single erased carrier, and two pure inputs simulate a common-history pair. Thus (1) holds with the corresponding $\sqrt{CV}$ or $\sqrt{2CV}$ on the right in those units.
+
+On positive heights, for fixed $0<a<d<\infty$, the rescaled weighted phase measure
+
+$$
+\frac{L}{\log L}\sum_{\gamma_o>0}p_o\,\delta_{L\theta_o}\ \longrightarrow\ \frac A{2\pi}\,dz
+\tag{2}
+$$
+
+on $[a,d]$ follows from the discrete Riemann–von Mangoldt count $N_+(H)=H(\log(H/(2\pi))-1)/(2\pi)+O(\log H)$. In a fixed phase interval the corresponding height is $\gamma=L/z+O(1/L)$ uniformly. Partial summation of $p=A/(b^2+\gamma^2)$ against the smooth count gives the stated limit, with the counting remainder contributing $O(\log L/L^2)$ before rescaling, including endpoint jumps. The negative heights give the reflected limit. For any two disjoint equal-length bins in this compact scale, a finite matrix of edge weights can use the smaller total bin mass exactly: successively exhaust the remaining probability capacities at their constituent occurrences. The contribution to (1) is at least twice that smaller mass times $L$ times the infimum absolute secant slope in the scaled coordinate. Refining fixed bin partitions after the limit $L\to\infty$ yields integral bounds without assuming a continuous input law.
+
+### Improved coefficient for a single survival power
+
+For $f_n=(1-u^2)^n$ let $R(n)$ denote the infimum of $CV$ over exact stopped signed scores in pure-copy units. The same theorem applies to $(1-x)^n$. Then
+
+$$
+\liminf_{n\to\infty}\frac{R(n)}{\log^2 n}\ \ge\ \frac{A^2 B^2}{4\pi^2},\qquad
+B=e^{-4}+\int_0^1\frac{e^{-(1-s)^2}-e^{-(1+s)^2}}s\,ds .
+\tag{3}
+$$
+
+For $f_n$ use $L=\sqrt n$, so that the exact profile $\cos^{2n}(z/\sqrt n)$ converges in $C^1$ on compacts to $G(z)=e^{-z^2}$. In one sign of (2), match bins in $[\epsilon,1-\eta]$ to their equal-length reflected bins under $z\mapsto2-z$ in $[1+\eta,2-\epsilon]$. Refinement yields a contribution divided by $\log n$ at least $A/(4\pi)$ times $\int_\epsilon^{1-\eta}[G(z)-G(2-z)]/(1-z)\,dz$. Independently match adjacent halves of bins in $[2,M]$ to obtain $A/(4\pi)\int_2^M|G'(z)|\,dz$. These bin families are disjoint. Repeat on negative heights. The secant has a continuous diagonal limit, and the omitted tail variation is $e^{-M^2}$. Taking the compact endpoints to their limits gives $\liminf\sqrt{R(n)}/\log n\ge A B/(2\pi)$. All bounds precede taking the infimum over algorithms. For $(1-x)^n$ use $L=\sqrt n/2$ in (2) and the profile $\cos^{2n}(z/\sqrt n)$ again. The same coefficient follows since $\log L/\log n\to1/2$.
+
+For a finite arithmetic certificate, write $E_m(v)=\sum_{j=0}^m(-v)^j/j!$, with odd truncations below $e^{-v}$ for $v\ge0$. On $0\le s\le1$, $E_7(s^2)>0$, and the first seven terms of $\sinh(2s)/s$ are positive. They give
+
+$$
+B\ge 2 E_{11}(1)\sum_{j=0}^7\sum_{k=0}^6
+\frac{(-1)^j2^{2k+1}}{j!(2k+1)!(2j+2k+1)}+E_{25}(4)
+=\frac{508210665105626980925069}{383808722388708396780000}>\frac{331}{250}.
+$$
+
+In particular the coefficient in (3) is strictly greater than the coefficient $A^2/(4\pi^2)$ from local comparisons. The integral is finite, with integrand limit $4/e$ at zero. Formula (3) is a lower benchmark for the optimum. In full-pair or mismatch-bit units divide it by two, and in single erased-copy units use the same coefficient as for pure copies.
+
+### Attained upper coefficients on the same target
+
+For a leakage probability $0<h(\gamma)\le1$ with $h(\gamma)=\kappa/\gamma^2+O(\gamma^{-4})$, $\kappa>0$, on the actual heights, let $U_m(h)=\mathbb E_p(1-h)^m$, $K_m(h)=\sum_{j<m}U_j(h)$. The count used in (2), now with $|\gamma|/\sqrt m$ in a fixed compact shell, gives
+
+$$
+U_m(h)\sim \frac{A}{4\sqrt{\pi\kappa}}\frac{\log m}{\sqrt m},\qquad
+K_m(h)\sim \frac{A}{2\sqrt{\pi\kappa}}\sqrt m\log m.
+$$
+
+The signed counted shell density after normalization by $\sqrt m/\log m$ tends to $A t^{-2}/(2\pi)$. Integrate $e^{-\kappa/t^2}t^{-2}$ to obtain $\sqrt\pi/(2\sqrt\kappa)$. The normalized upper tail is $O(1/d)$ above $d$ in the limit, the lower dyadic shells are bounded by a summable sequence proportional to $2^j e^{-c4^j}$, and fixed low heights contribute exponentially little. This justifies shell exhaustion. The same dyadic estimate gives $\mathbb E_p[h^2e^{-am h}]=O(\log m/m^{5/2})$ for fixed $a>0$. Summation of the survival asymptotic proves the count asymptotic.
+
+For actual Z-coordinate rare bits use $p=x\le1/17$, and for mismatch bits of common pairs use $p=r<32/289$. These bounds follow from $|\gamma|>2$ in the [native scalar proof](appendix-g-conditional-li-history.md#ou-native-common-erasure-positive). Write $q=1-p$, $h=1-(p/q)^2$. Draw $K=k\ge2$ of probability $2^{-(k-1)}$. Test independent rare bits until first failure or $k$ successes. Return $D=(k-1)2^{k-1}$ on complete success and zero otherwise. Summing the geometric series gives $\mathbb E D=(p/q)^2$, $\mathbb E D^2=2p^2(1+2p)/(1-2p)^3$, and expected count $(2+p)/(2-p)$.
+
+First perform at most $2m$ survival tests on fresh $q$ bits, stopping at the first leakage and returning zero. On full survival draw an independent activation bit of probability $a_m=m^{-1/2}$. On nonactivation return one. Otherwise independently generate $m$ copies of $1-D$, form their product $M$, and return $1+(M-1)/a_m$. Its mean at the given occurrence is exactly $q^{2m}h^m=(1-2p)^m$. Its second moment is $q^{2m}[2h^m-1+\mathbb E(M-1)^2/a_m]$. On the two actual ranges of $p$ above, $\mathbb E D^2\le b_0p^2$ with $b_0=4,6$ respectively, and
+
+$$
+\mathbb E(M-1)^2\le b_0mp^2 e^{b_0mp^2}+2m(p/q)^2 .
+$$
+
+Indeed $\mathbb E M^2\le(1+b_0p^2)^m$ and $1-\mathbb E M=1-h^m\le m(p/q)^2$. Since $b_0p<2$ uniformly on both ranges, multiplying by $q^{2m}$ and averaging gives the second-moment correction divided by $a_m$ of order $O(\log m/m)$. Also the term from $1-h^m$ is negligible compared with $U_{2m}(p)$. The extra count is $O(a_m m U_{2m}(p))=O(\log m)$. Thus $C\sim K_{2m}(p)$ and $V\sim U_{2m}(p)$, since the squared global mean is lower order. All streams are conditional on the original occurrence.
+
+For $f_n=(1-u^2)^n$ take $m=2n,p=x$, using $(1-2x)^2=1-u^2$. This supplies pure and Z-erased scores with attained leading product $A^2\log^2 n/(2\pi)$. Take $m=n,p=r$ to attain $A^2\log^2 n/(4\pi)$ per accepted pair, using mismatch bits alone. The X-erased source also has order $\Theta(\log^2 n)$ by the factorial score and reverse-indexed [checkpoint construction](appendix-g-native-relative-rotation.md#ou-native-erased-x-survival-cone) together with (3). For $(1-x)^n$, direct capped Z survival attains $A^2\log^2 n/(2\pi)$. The upper coefficients for the displayed protocols and the lower coefficient (3) leave a leading-constant interval for the optimum.
+
+## Exact leading coefficient for stopped rare-bit scores {#ou-rare-bit-survival-exact-leading-cost}
+
+**MODEL / ARGUED** For the same signed arithmetic law write $w_o=A/(b^2+\gamma_o^2)$ for the occurrence mass and $p_o$ for the conditional leakage probability of a counted independent bit. Suppose $0<p_o<1$ and $p_o=h(|\gamma_o|)$, with $h$ eventually strictly decreasing and $h(t)=\kappa/t^2+O(t^{-4})$, $\kappa>0$. A single parameter-independent causal algorithm at any fixed target scale is allowed arbitrary private randomness, an almost-sure finite stopping time and a real numerical output. It must have exact conditional mean at every occurrence. No occurrence label is supplied. Define
+
+$$
+U_k=\sum_o w_o(1-p_o)^k,\qquad K_k=\sum_{j=0}^{k-1}U_j,\qquad
+D=\frac{A}{4\pi\sqrt\kappa},\qquad G=2\pi D^2=\frac{A^2}{8\pi\kappa},
+$$
+
+with $U_0=1$ and $K_0=0$. The exact unrestricted signed-score leading optimum for this bit interface is $G\log^2 M$ for direct survival $(1-p_o)^M$. The same conclusion holds for the survival targets of the preceding section, with their respective scales and source units. The proof below gives a uniform lower bound over all admissible stopped algorithms, using the original discrete occurrence law alone.
+
+### A finite-sum inequality on all-zero histories
+
+Include the entire independent private randomness in a seed. On the hypothetical all-zero bit history this seed specifies a count $J$ and terminal score $Y_0$, with $J$ initially allowed to be infinite. Let $C=\mathbb E_w T$, $S=\mathbb E_wY^2$ and $V=\operatorname{Var}_wY$ be finite. The survival asymptotic above yields $U_k\sim D\sqrt\pi\log k/\sqrt k$, $K_k\sim2D\sqrt\pi\sqrt k\log k$. In particular $K_kU_k\sim G\log^2 k$ and, for a positive constant $c$, $U_k\ge c/(1+\sqrt k)$ and $K_k\ge c\sqrt k$ for $k\ge1$.
+
+For every actual $p$ the expected number of requests before or at the first one, stopped by $J$, is $\mathbb E_R\sum_{j<J}(1-p)^j$, where $R$ denotes the seed law. It is bounded by the full count. Summing over occurrences gives $C\ge\mathbb E_R K_J$. Thus $J<\infty$ almost surely and $\mathbb E_R\sqrt J<\infty$. The all-zero terminal contribution similarly gives $S\ge\mathbb E_R[Y_0^2 U_J]$. Cauchy–Schwarz with the bound on $U_J$ shows $\mathbb E_R|Y_0|<\infty$, including seeds with $J=0$.
+
+If the exact target has boundary value $a$ as $p_o\to0$, then $\mathbb E_RY_0=a$. To prove this solely from actual-input exactness, note that $\sum_{p_o<\epsilon}w_o/\sqrt{p_o}=\infty$ for every $\epsilon>0$, by partial summation of the zero count and $w_o/\sqrt{p_o}\sim A/(\sqrt\kappa|\gamma_o|)$. Finiteness of $S$ therefore supplies a sequence of actual $p_o\to0$ along which $\sqrt{p_o}\mathbb E_oY^2\to0$. The probability of ever requesting a one is $\mathbb E_R[1-(1-p_o)^J]\le\sqrt{p_o}\mathbb E_R\sqrt J$ because $1-(1-p)^j\le\min(1,jp)\le\sqrt{jp}$. The mean contribution from these histories tends to zero along the selected sequence by Cauchy–Schwarz. The all-zero history mean $\mathbb E_R[Y_0(1-p_o)^J]$ tends by dominated convergence to $\mathbb E_RY_0$. Exactness on the sequence proves the boundary identity.
+
+Define for any $p\in(0,1)$
+
+$$
+H(p)=\sup_{k\ge1}\frac{[1-(1-p)^k]^2}{K_kU_k}.
+$$
+
+For any finite subset $\mathcal B$ of actual occurrences put
+
+$$
+L_{\mathcal B}=\sum_{o\in\mathcal B}\frac{w_o|a-f_o|}{\sqrt{p_o}},
+\qquad W_{\mathcal B}=\sum_{o\in\mathcal B}\frac{w_o\sqrt{H(p_o)}}{\sqrt{p_o}}.
+$$
+
+Then every exact finite-cost finite-variance algorithm satisfies
+
+$$
+CV\ \ge\ \left(\frac{L_{\mathcal B}}{1+W_{\mathcal B}}\right)^2.
+\tag{R1}
+$$
+
+To see this, center by the actual global mean $\mu=\mathbb E_wY$, setting $Z=Y-\mu$, $Z_0=Y_0-\mu$ and $v_o=\mathbb E_oZ^2$. The preceding positive contributions give $C\ge\mathbb E_R K_J$ and $V\ge\mathbb E_R[Z_0^2 U_J]$. Hence $\Delta(p)=\mathbb E_R[Z_0(1-(1-p)^J)]$ satisfies $|\Delta(p)|^2\le CV H(p)$ by Cauchy–Schwarz, omitting the zero-count terms. Let $E$ be the event that at least one one has been requested before stopping, and $e_o=\mathbb E_o[Z\mathbf1_E]$. Causality and independent bits give $\Pr_o(E)\le p_o \mathbb E_oT$ by bounding it with the expected number of ones. Consequently
+
+$$
+\sum_o w_o\frac{|e_o|}{\sqrt{p_o}}\le
+\sum_o w_o\sqrt{v_o\mathbb E_oT}\le\sqrt{CV}.
+$$
+
+The exact mean is $f_o-\mu=\mathbb E_R[Z_0(1-p_o)^J]+e_o$. Using $\mathbb E_RZ_0=a-\mu$ gives $\Delta(p_o)=a-f_o+e_o$. Multiplication of the resulting absolute value bound by $w_o/\sqrt{p_o}$ and summation over $\mathcal B$ prove (R1).
+
+### Sharp small-probability kernel and asymptotic optimum
+
+The survival count implies
+
+$$
+H(p)\sim\frac1{G\log^2(1/p)}\qquad(p\downarrow0).
+\tag{R2}
+$$
+
+Indeed $\inf_{k\ge1}K_kU_k>0$. For any fixed $0<\delta<1$ and $k\le p^{-(1-\delta)}$, the numerator of the defining ratio is at most $p^{2\delta}$. For larger $k$, $K_kU_k\ge(G-o(1))(1-\delta)^2\log^2(1/p)$ uniformly and the numerator is at most one. This gives the upper asymptotic after $\delta\downarrow0$. Taking $k=\lceil\log(1/p)/p\rceil$ proves the matching lower asymptotic, since $(1-p)^k\le p$ and $\log k/\log(1/p)\to1$.
+
+Consider any family of exact targets $f_{M,o}$ whose zero-limit value is one at each fixed $M$ and which tend uniformly to zero on actual bands $M^{-\beta}\le p_o\le M^{-\alpha}$ for every fixed $0<\alpha<\beta<1$. Let $R(M)$ be the infimum of the original $CV$ over its exact stopped algorithms. Then
+
+$$
+\liminf_{M\to\infty}\frac{R(M)}{\log^2 M}\ge G .
+\tag{R3}
+$$
+
+For the finite band $\mathcal B_M$ above, partial summation gives
+
+$$
+T_M=\sum_{o\in\mathcal B_M}\frac{w_o}{\sqrt{p_o}}
+\sim\frac{D}{2}(\beta^2-\alpha^2)\log^2 M.
+$$
+
+Indeed the absolute-height endpoints are $\sqrt\kappa M^{\alpha/2}(1+o(1))$ and $\sqrt\kappa M^{\beta/2}(1+o(1))$. On this band $w_o/\sqrt{p_o}\sim A/(\sqrt\kappa|\gamma_o|)$ uniformly. Integrating against the smooth signed count density $\log(t/(2\pi))/\pi$ gives the displayed coefficient, and its $O(\log H)$ count remainder contributes a lower-order term by partial summation, including endpoints. Thus $T_M/\log M\to\infty$. The target condition gives $L_{\mathcal B_M}=(1-o(1))T_M$, and (R2) gives $W_{\mathcal B_M}\le(1+o(1))T_M/(\sqrt G\,\alpha\log M)$. Inserting into (R1) yields $\liminf\sqrt{R(M)}/\log M\ge\sqrt G\,\alpha$ because every error term is independent of the algorithm. Take $\alpha\uparrow1$ with $\alpha<\beta<1$ to obtain (R3).
+
+For direct survival $(1-p)^M$ the upper bound is $K_MU_M(1-U_M)$ by capped survival, hence (R3) is exact. In the X/Z coordinate notation above, the targets $(1-x)^n$ and $(1-u^2)^n=(1-2x)^{2n}$ from Z-erased access satisfy the band condition with $M=n$ and $M=4n$ respectively. The mismatch target $(1-u^2)^n=(1-2r)^n$ has $M=2n$. Their values lie between zero and $e^{-Mp_o}$. The exact upper-score constructions of the preceding section attain their respective leading coefficients and $\log M/\log n\to1$. Thus, writing each infimum in its own counted interface units,
+
+$$
+\begin{aligned}
+R_Z(n;(1-x)^n)&\sim \frac{A^2}{2\pi}\log^2 n,\\
+R_Z(n;(1-u^2)^n)&\sim \frac{A^2}{2\pi}\log^2 n,\\
+R_{\mathrm{mismatch}}(n;(1-u^2)^n)&\sim \frac{A^2}{4\pi}\log^2 n .
+\end{aligned}
+$$
+
+Arbitrary operations on the commuting decoded Z-erased states are included, since sampling their basis bits and supplying the sampled basis states exactly simulates their density operators on each independent request. The full quantum pure-copy and common-history pair optima still have their distinct bounds from the preceding sections. The new leading constants concern the commuting or explicitly measured bit interfaces.
+
+## Equal and unequal end values of smooth scaled profiles {#ou-scaled-phase-profile-costs}
+
+Let $0<\beta\le1$, $F\in C^{1,\beta}(\mathbb R)$ be real and constant with values $c_+,c_-$ outside some bounded interval on the positive and negative sides. Suppose $F$ is nonconstant and consider the exact mean $F(L/\gamma_o)$ for $L\to\infty$ under the same original law. On pure, X-erased and full common-history pair sources,
+
+$$
+\inf CV=\begin{cases}
+\Theta(\log^2 L),&c_+=c_-,\\
+\Theta(\log^4 L),&c_+\ne c_- .
+\end{cases}
+\tag{4}
+$$
+
+The estimates allow signed numerical scores. The reference limit is $F(0)$, and one may subtract it at zero cost. The actual-law variation lower constant in the equal-end case is
+
+$$
+\liminf\frac{\inf CV}{\log^2 L}\ge\frac{A^2}{4\pi^2}
+\left(\int_{\mathbb R}|F'(s)|\,ds\right)^2
+$$
+
+in pure-copy units. In the unequal-end case the lower constant for $\log^4 L$ is $A^2|c_+-c_-|^2/(16\pi^2)$. Both transfer to X with the same coefficient and to pairs with half the coefficient.
+
+For the first lower bound, in (2) the actual profile is $F(2L\tan(z/(2L)))$, converging in $C^1$ on compact shells to $F(z)$. Match adjacent half-bins and refine, giving $A/(2\pi)$ times the local variation after dividing (1) by $\log L$. Exhaust the two half-lines. For unequal ends, pair every positive occurrence with its negative counterpart for $\gamma\le L/K$ with a fixed sufficiently large $K>0$ where the ends are constant. The contribution per pair is $p_\gamma |c_+-c_-|/\theta_\gamma$. Partial summation of the positive zero count gives $\sum_{0<\gamma\le L/K}p_\gamma/\theta_\gamma\sim A\log^2 L/(4\pi)$. Squaring (1) proves the second bound.
+
+### Exact localized numerical score
+
+For a $C^{1,\beta}$ profile $H$ supported in $[-K,K]$ with norm at most $D$, construct an exact signed score for $H(\ell/\gamma)$ at scale $\ell\ge1$ on a stream of independent signs of mean $u$. Its original-law cost and second moment satisfy
+
+$$
+C=O(\ell\log(\ell+2)),\qquad \mathbb E_pY^2=O(D^2\log(\ell+2)/\ell).
+\tag{5}
+$$
+
+The fixed-law constants may depend on $\beta,K$. Indeed $1/\gamma=2u/(1+\sqrt{1-u^2})$ on the actual branch. For large $\ell$ set $g_\ell(u)=H(2\ell u/(1+\sqrt{1-u^2}))$, extending by zero outside its support within $|u|\le K/\ell$ and then to the sign-mean interval $[-1,1]$. Its derivative has $\beta$-Hölder seminorm $O(D\ell^{1+\beta})$. Choose a power of two $m_0$ between $\ell^2$ and $2\ell^2$, $m_k=2^km_0$. With sample means of independent signs form $A_0=g_\ell(M_{m_0})$. For $k\ge1$ let $M,N$ be the two half means of $m_k$ signs and $A_k=g_\ell((M+N)/2)-(g_\ell(M)+g_\ell(N))/2$. The sum of their conditional expectations telescopes to $g_\ell(u)$. Choose level $k$ of probability $\pi_k=(1-2^{-s})2^{-sk}$ with $1<s<1+\beta$.
+
+At the early dyadic checkpoints $t_j=2^j<m_0$ let $J$ be the largest index and $S_t$ the signed partial sum. Use one independent uniform variable and retain a path only while that variable is at most the running minimum of $a_j=\min(1,(J-j+2)^2e^{-c S_{t_j}^2/t_j})$, with $c=1/1024$. If a path survives, finish the selected $m_k$ signs and divide $A_k$ by the final retention value $a=\min_j a_j$ and by $\pi_k$. On rejection return zero. With an empty checkpoint set take $a=1$. Since a latent full path survives with probability $a$, this is the exact telescoping estimator.
+
+For $k\ge1$ the Hölder remainder bounds $|A_k|\le O(D\ell^{1+\beta}|M-N|^{1+\beta})$. Subgaussian moments of the half-mean difference yield $\mathbb E|A_k|^q=O(D^q2^{-q(1+\beta)k/2})$ for every fixed $q$. For $|u|>2K/\ell$, a nonzero $A_k$ requires at least one of the half or full means to lie within $K/\ell$ of zero, with probability at most $6e^{-m_k u^2/16}$. Combining this with the eighth moment gives $\mathbb E A_k^4=O(D^4 2^{-2(1+\beta)k}e^{-m_k u^2/32})$. At $k=0$ use the bounded score and the same localization. On $|u|\le 2K/\ell$ the same bound with $m_0$ in the exponential follows by adjusting a constant.
+
+For each checkpoint the bounded-sign moment inequality is $\mathbb E e^{dS_t^2/t}\le(1-2d)^{-1/2}e^{dtu^2/(1-2d)}$ for $0<d<1/2$, by Gaussian integration of the centered sign moment generating bound. Since $1/a\le1+\sum_j (J-j+2)^{-2}e^{c S_{t_j}^2/t_j}$, Cauchy–Schwarz with the fourth moment above yields
+
+$$
+\mathbb E_u(A_k^2/a)=O(D^2 2^{-(1+\beta)k}e^{-a_0 m_0u^2})
+$$
+
+for some $a_0>0$. Here $c/(1-4c)=1/1020<1/64$ and $\sum_j(J-j+2)^{-2}$ is uniformly bounded. For the inner region the positive exponential factors are uniformly bounded. The discrete law gives $\Pr_p(|u|\le z)=O(z\log(e/z))$ and thus $\mathbb E_p e^{-a_0 m_0u^2}=O(\log(\ell+2)/\ell)$. Summation after division by $\pi_k$ proves the second moment in (5), since $s<1+\beta$. The conditional first-moment telescoping is absolutely summable by the Hölder remainder.
+
+For the count, Hoeffding bounds $\mathbb E_u a_j\le\min(1,3(J-j+2)^2e^{-c t_ju^2/4})$. Splitting the original law at $|u|$ of order $\sqrt{\log(J-j+2)/t_j}$ and into doubling shells gives $\mathbb E_p a_j=O(\min(1,t_j^{-1/2}\log(t_j+2)\sqrt{\log(J-j+2)}))$. The cost to reach $m_0$ is at most one plus the sum of $t_j$ times these continuation bounds. Reverse the index at the largest $j$, using the convergent sum $\sum_{i\ge0}2^{-i/2}\sqrt{\log(i+2)}$. This costs $O(\ell\log(\ell+2))$. The probability of passing the last checkpoint is $O(\log(\ell+2)/\ell)$, hence the additional cost to reach $m_k$ is $O(2^k\ell\log(\ell+2))$. The level distribution sums these costs because $s>1$. For bounded $\ell$ a fixed smooth $C^{1,\beta}$ extension on $[-1,1]$ and the same antithetic levels without checkpoints give uniform finite count and second moment, using the Hölder remainder and geometric level probabilities. This completes (5).
+
+If the ends of $F$ agree, apply (5) to $H=F-c_+$ at scale $L$ and add $c_+$. If they differ write $J=\lfloor\log_2 L\rfloor$, $a=L/2^J\in[1,2)$ and $D_F(v)=F(v)-F(v/2)$, which is compactly supported. The exact identity
+
+$$
+F(L/\gamma)=F(a/\gamma)+\sum_{j=1}^J D_F(a2^j/\gamma)
+$$
+
+has a base term with uniformly finite cost and second moment from the unlocalized antithetic construction. For term $j\ge1$ use (5), giving count $O(2^j(j+1))$ and second moment $O(2^{-j}(j+1))$. Choose a term with probability proportional to $2^{-j}$ and divide its estimator by that probability. Both original-law moments are $O(\sum_{j=0}^J(j+1))=O(\log^2 L)$, which proves the upper bound. A pure carrier or an X-erased carrier supplies a sign of mean $u$ by measuring $X$. A full common-history pair supplies the same sign on its first member. This proves all source statements in (4), with the simulation converse already given.
+
+### Boundaries of the regularity and source conditions
+
+For $0<a\le1$, a continuous even bounded profile with $F(0)=0$ and $F(s)=(\log(1/|s|))^{-a}$ near zero has no exact pure-copy estimator with finite $CV$ at any fixed $L>0$. In dyadic separated shells $H=4^j$, pair occurrences in $[H,5H/4]$ and $[7H/4,2H]$. Each contains $\Theta(H\log H)$ occurrences. Each pair has phase gap $\Theta(1/H)$, weight $\Theta(H^{-2})$ and target difference bounded below by a positive multiple of $(\log H)^{-a-1}$. Their contribution in (1) is at least a constant times $(\log H)^{-a}$ per shell. A finite truncation can grow without bound as the number of shells increases. The obstruction transfers by simulation to erased copies and common-history pairs.
+
+For the discontinuous even step $F(s)=\mathbf1_{\{|s|\ge1\}}$, take dyadic bands at distance $d$ from height $L$ on either side, $[L-2d,L-d)$ and $(L+d,L+2d]$, where $d$ runs over sufficiently large fixed-base doubling scales up to $L/8$. The count in each band is bounded below by a constant times $d\log L$ from the counting remainder. Each paired target difference is one and the ratio of minimum weight to phase separation is at least a constant times $1/d$. Each disjoint ring contributes order $\log L$, and there are order $\log L$ rings. Thus (1) gives $\Omega(\log^4 L)$ even with equal end values. This is a lower bound for that step target.
+
+Finally Z-erased and mismatch-only sources are invariant under $\gamma\mapsto-\gamma$. Their occurrencewise exact targets must agree on each reflected pair, so the unequal-end case in (4) is inaccessible there. For the even survival powers their exact upper constructions were supplied above. These restrictions depend on the retained physical record and the original arithmetic occurrence law.
+
+## Exact classification of pure invariant rays {#ou-native-rational-invariant-classification}
+
+**MODEL / ARGUED** Keep the independent common-history source above, with $u$ varying over the actual signed zero occurrences. Fix a finite-dimensional target Hilbert space and require a parameter-independent quantum procedure to return its exact pure ray upon heralded success. The attainable families with positive success at every occurrence are exactly the rational projective functions of $u$. They are also exactly the families attainable by almost-sure finite-stopping recovery. For a nonzero primitive polynomial representative $P(u)=\sum_{j=0}^d p_j u^j$, where the coordinate polynomials have greatest common divisor one and $p_d\ne0$, the minimum cap allowing positive exact success at every occurrence is $d$ supplied $\chi_u$ carriers or $d$ common-history pairs. Constant rays have $d=0$ and require no input.
+
+To prove the classification, write the unnormalized symmetric input vector of $N$ extracted carriers as
+
+$$
+V_N(u)=\sum_{j=0}^N\sqrt{\binom Nj}u^j|D_j^N\rangle,\qquad
+|\chi_u\rangle^{\otimes N}=\frac{V_N(u)}{(1+u^2)^{N/2}},
+$$
+
+where $D_j^N$ are normalized Dicke vectors. Every fixed success Kraus operator maps $V_N(u)$ to a polynomial vector of degree at most $N$. For pairs, first dephase in the good and bad flag blocks of the common-history density. This leaves the input unchanged. A pattern with $k$ good flags has polynomial input $V_k(u)$ in its good factors and fixed bad factors. Its restricted Kraus outputs have degree at most $k$. At every actual occurrence all successful polynomial vectors are collinear by positivity of the output and its required purity, including when some outputs are zero. Their pairwise wedge products vanish on infinitely many distinct $u$, so each wedge component vanishes identically. Take one nonzero output and divide by the greatest common divisor of its coordinates to get $P$. Every remaining output equals $H(u)P(u)$ over the rational function field. Since the primitive coordinates admit polynomial Bézout coefficients summing to one, $H$ is polynomial. Nonzero outputs of degree at most $k$ therefore require $k\ge d$. Positive success everywhere forces the target to be $[P(u)]$ everywhere, since $P$ has no common finite zero. Success by any finite horizon of an adaptive procedure is a CP map on the padded input. Its polynomial outputs have the same wedge identities with every other horizon. If finite-stopping success is almost sure, at least one such nonzero output exists, and at each promised occurrence some horizon succeeds with positive probability. Thus the same $P$ describes the whole target.
+
+For sufficiency and the optimum at the minimum cap, define $B_P|D_j^d\rangle=p_j/\sqrt{\binom dj}$ and $\varepsilon=\|B_P\|_{\mathrm{op}}^{-2}$. The success contraction $\sqrt{\varepsilon}B_P$ maps the $d$ extracted copies to the required ray. Its exact success probabilities for the two minimum caps are respectively
+
+$$
+q_{\chi,d}(u)=\frac{\varepsilon\|P(u)\|^2}{(1+u^2)^d},\qquad
+q_{\mathrm{pair},d}(u)=\frac{\varepsilon\|P(u)\|^2}{2^d}.
+$$
+
+Indeed for $d$ pairs require all $d$ good flags and use the contraction. At cap $d$ every nonzero polynomial multiplier is constant, so all successful Kraus restrictions on the symmetric subspace are scalar multiples of $B_P$. Their squared scalar coefficients sum to at most $\varepsilon$ by trace nonincrease. This proves both simultaneous optima. Repeating independent $d$-carrier blocks gives mean extracted count $d/q_{\chi,d}(u)$ and, by the exact extraction cost, mean pair count $d/[s(u)q_{\chi,d}(u)]$, where $s(u)=(1+u^2)/2$. The primitive polynomial has no common zero, so $q_{\chi,d}$ has a positive minimum on the compact interval $[-8/17,8/17]$ containing the actual support. This proves the uniform finite-mean construction.
+
+### Complete finite-cap probability profiles
+
+Use formal independent variables $z,w$, and let $\overline P(z)$ conjugate the coefficients. Set $G_P(z,w)=\overline P(z)^{\mathsf T}P(w)$ and $D_N=\operatorname{diag}(\binom N0,\ldots,\binom NN)$. For a kernel $K(z,w)$ of bidegrees at most $N$ let $[K]_N$ be its coefficient matrix indexed by powers $0,\ldots,N$. At cap $N\ge d$, all feasible extracted-carrier success probabilities have the form
+
+$$
+q_{\chi,N}(u)=\frac{\|P(u)\|^2 H(u,u)}{(1+u^2)^N},
+\qquad [H]_{N-d}\succeq0,\quad D_N-[G_PH]_N\succeq0 ,
+$$
+
+where $H$ has bidegrees at most $N-d$. In fact positive semidefiniteness of its coefficients is equivalent to $H(z,w)=\sum_\ell\overline{h_\ell}(z)h_\ell(w)$ for polynomial multipliers $h_\ell$ of degree at most $N-d$. The success output Gram kernel is $G_PH$, and the input Gram kernel is $(1+zw)^N$. Conjugating the coefficient inequality by $D_N^{-1/2}$ gives precisely $I-\sum_\ell A_\ell^\dagger A_\ell\succeq0$ for the Kraus maps sending the input coefficients into those of $h_\ell P$. This proves necessity and sufficiency, including a trace-preserving completion by a failure outcome.
+
+For $N$ full pairs the complete class is
+
+$$
+q_{\mathrm{pair},N}(u)=2^{-N}\|P(u)\|^2
+\sum_{k=d}^N\binom Nk(1-u^2)^{N-k}H_k(u,u),
+$$
+
+with independent feasible kernels $H_k$ as above at cap $k$. For a fixed pattern of $k$ good flags the unnormalized good vector projector is weighted by $2^{-N}(1-u^2)^{N-k}$. Averaging the feasible kernels over the equally weighted flag patterns of size $k$ preserves their coefficient constraints. Conversely measuring flags and applying the corresponding $k$-carrier map realizes the expression. This is a finite semidefinite description of all success profiles, with any one choice of kernels valid at every occurrence.
+
+In particular every exact degree-$d$ protocol satisfies
+
+$$
+q_{\mathrm{pair},N}(u)\le\Pr\{\operatorname{Bin}(N,s(u))\ge d\},\qquad
+\mathbb E_u T_{\mathrm{pair}}\ge\frac d{s(u)}
+$$
+
+for almost-sure recovery in the mean bound. The cap follows because all sectors with fewer than $d$ good flags have zero success. Summing the corresponding failure tails gives the negative-binomial mean bound. For the target $\chi_u^{\otimes d}$ or an isometric image of its symmetric subspace, retaining the first $d$ good flags attains both simultaneously. General rational targets need a further contraction. For example $P(u)=(1,u^2)$ has $d=2$, $\|B_P\|_{\mathrm{op}}=1$, and its minimum-cap pair probability $(1+u^4)/4$ is strictly below $s(u)^2$ when $u\ne0$.
+
+Deterministic exact output on all actual inputs from extracted carriers with any finite cap $N$ is possible precisely when $d\le N$ and $G_P(z,w)=c(1+zw)^d$ for a constant $c>0$. If failure probability is zero, its positive effect annihilates all $V_N(u)$. These span the symmetric subspace by the polynomial root criterion, so the coefficient contraction above is equality and $(1+zw)^N=G_PH$. Unique factorization and the irreducibility of $1+zw$ in $\mathbb C[z,w]$ force $G_P=c(1+zw)^d$, using the nonzero highest-degree coefficient $\|p_d\|^2$. Conversely the coefficient identities $\langle p_i,p_j\rangle=c\binom di\delta_{ij}$ make $B_P/\sqrt c$ an isometry on the symmetric $d$-carrier subspace. Discarding the extra inputs then supplies the deterministic target. In particular a nonconstant qubit target is deterministically obtainable at a finite extracted-carrier cap exactly when it is a fixed unitary image of $\chi_u$. Full pairs have no deterministic finite-cap recovery of a nonconstant target, because their strictly positive all-bad probability already excludes success.
+
+This rational classification is the fixed field of the original phase alias. Put $z=2\gamma$, so $u=2z/(1+z^2)$ and the alias sends $z$ to $1/z$. The extension $\mathbb C(z)/\mathbb C(u)$ has degree two because $uz^2-2z+u=0$ and the alias is nontrivial. Every field element is $a(u)+zb(u)$, and the alias replaces $z$ by $2/u-z$. Thus an invariant rational function is precisely a member of $\mathbb C(u)$. A rational projective target in $\gamma$ is reachable exactly when its coordinate ratios are invariant under $\gamma\mapsto1/(4\gamma)$, since equality on infinitely many actual heights implies the rational identity. The original ray and nonzero original-phase harmonics fail this condition as proved above. General invariant functions may fail rationality. For example $[1:\sqrt{1-u^2}]$ with the positive branch on the actual support cannot be attained, because a rational square agreeing with $1-u^2$ on infinitely many $u$ would have odd-order zeros at $\pm1$. This obstruction remains valid for almost-sure variable-count recovery.
+
+## Exact binary survival and finite coherent advantages {#ou-native-bell-binary-survival}
+
+In the full common-history pair put $h=u^2$ and $f_n=(1-h)^n$ for $n\ge1$. The Bell outcomes $\Phi_+,\Psi_+,\Phi_-$ have probabilities $1/2,h/2,(1-h)/2$ respectively. Retry on $\Phi_+$, count $\Psi_+$ as leakage and $\Phi_-$ as nonleakage. Each decisive result is a Bernoulli($h$) trial at conditional mean count two. Stop at the first leakage returning zero, or after $n$ nonleakages returning one. This exact binary score has
+
+$$
+\mathbb E_uY=f_n,\qquad \mathbb E_uT=2\sum_{j=0}^{n-1}(1-h)^j=\frac{2(1-f_n)}h .
+$$
+
+Its conditional mean count is optimal among all exact $[0,1]$-valued almost-surely stopped scores, allowing joint and adaptive quantum operations. The limiting pair support at $u=0$ is $\operatorname{span}\{\Phi_+,\Phi_-\}$ and actual leakage outside it is $h/2$. Apply the [support-leakage bound](appendix-g-conditional-li-history.md#ou-positive-score-support-leakage) to $1-Y\ge0$, whose conditional mean tends to zero. Then $1-f_n\le\Pr(1-Y>0)\le(h/2)\mathbb E_uT$. This gives the matching lower cost pointwise.
+
+Mismatch-only access cannot attain this count at any actual occurrence. A positive value of $1-Y$ has zero probability on finite all-zero histories, by the same zero-limit condition, so $0\le1-Y\le\mathbf1_{\{M\ge1\}}\le M$, where $M$ counts observed mismatch bits. The mean of $M$ is $r\mathbb E_uT$, $r=h/2$. Equality requires $1-Y=\mathbf1_{\{M\ge1\}}=M$ almost surely. All finite histories have positive probability at every actual $r$, so the same equality constraints hold there. They require stopping on the first mismatch, with score zero there and score one at any earlier cap. Along the all-zero history the cap $K$ depends on private randomness alone and may initially be infinite. Exactness gives $\mathbb E(1-r)^K=(1-2r)^n$ at all actual $r$. As actual $r$ decreases to zero, monotone convergence gives first $\Pr(K<\infty)=1$ and then, by dividing the failure probability by $r$, $\mathbb EK=2n$. Convexity now gives $\mathbb E(1-r)^K\ge(1-r)^{2n}>(1-2r)^n$ for $0<r<1/2$, a contradiction. This proves strict nonattainment for each mismatch protocol. The question of a uniform gap between infima remains open.
+
+Neither interface permits an exact $[0,1]$ score for $f_n$ with any fixed finite cap $N$. For full pairs the mean of such a score is $\operatorname{Tr}(E\Omega_u^{\otimes N})$ with $0\le E\le I$. Its polynomial in $u$ agrees with $(1-u^2)^n$ at infinitely many actual $u$, hence everywhere. At $u=0$ the value one forces $E$ to be identity on the limiting support tensor power. At $u=1$ the input is the $N$-fold pure vector $((\Phi_++\Psi_+)/\sqrt2)^{\otimes N}$ with squared projection $2^{-N}$ onto that support. Its score expectation is at least $2^{-N}$, contradicting $f_n(1)=0$. Mismatch access is a measurement of the full pair, so the same impossibility applies. Unbounded numerical scores allow finite caps, for example score $2^n$ if all $n$ outcomes are $\Phi_-$ and zero otherwise.
+
+For the exact binary protocol, $C=2K_n(h)$ and $V=U_n(h)(1-U_n(h))$. The survival asymptotic above gives its attained leading product $A^2\log^2 n/(4\pi)$ per accepted pair, equal to the earlier signed mismatch benchmark. The native equality-test producer charges $4c+8\lambda$ in expected price per accepted pair. Its attained price–variance coefficient is $(c+2\lambda)A^2/\pi$, twice that of the direct native Z-erased benchmark on the same target. The optimum over signed scores and over all producer architectures remains a separate question.
+
+The full-pair information is strictly stronger in some finite even tasks. For one pair and target $1-u^2$, let $\eta=\mathbb E_pu^2\in(0,1)$ be supplied as a calibration value. The least literal variance is $2\eta(1-\eta)$. Indeed a POVM first-moment operator $M$ has second-moment operator at least $M^2$, and measuring $M$ attains this lower bound. On the occupied Bell basis $(\Phi_+,\Psi_+,\Phi_-)$, the affine constraints from the exact polynomial mean are $M_{00}+M_{--}=2$, $\operatorname{Re}M_{01}=0$, and $M_{11}-M_{--}=-2$. The signed original-law mean state has diagonal $(1/2,\eta/2,(1-\eta)/2)$. Off-diagonal entries only add nonnegative weighted squares. With $M_{--}=a$ the other diagonal entries are $2-a,a-2$, so the second moment is $(1+\eta)(2-a)^2/2+(1-\eta)a^2/2$. Minimize at $a=1+\eta$ and subtract $(1-\eta)^2$. A single mismatch bit instead forces conditional scores $+1,-1$ by exactness on infinitely many $r$, with variance at least $2\eta-\eta^2$. The full pair saves exactly $\eta^2$ at the same count.
+
+There is also a coherent two-pair advantage for discriminating magnitudes when an unknown fair sign is held common across the two calls. Let
+
+$$
+Q_h=\tfrac12(\Omega_{\sqrt h}^{\otimes2}+\Omega_{-\sqrt h}^{\otimes2}),\qquad
+D(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1.
+$$
+
+Against the limiting reference $Q_0$, the full source has
+
+$$
+D(Q_h,Q_0)=\frac h8(\sqrt{4+h^2}+8-3h),
+$$
+
+whereas two mismatch bits have distance $h-h^2/4$. To compute the full trace norm, separate the orthogonal good/bad flag sectors. In the two-good sector, common-sign averaging leaves the even block difference $\frac14\begin{pmatrix}0&h\\h&h^2\end{pmatrix}$ of trace norm $h\sqrt{4+h^2}/4$ and odd block $h/4$ times the two-by-two all-ones matrix of norm $h/2$. Each one-good block has diagonal difference $(-h/4,h(1-h)/4)$, giving total norm $h(2-h)/2$ across the two such blocks. The two-bad block has norm $h(2-h)/4$. Summing and dividing by two proves the formula. Mismatch distance is its probability of any mismatch, since the reference produces an all-zero string. Their difference $h(\sqrt{4+h^2}-h)/8$ is strictly positive for $h>0$. By continuity it persists when $Q_0$ is replaced by $Q_{h'}$ for sufficiently small positive actual $h'$ at a fixed actual $h>0$. The equal-prior optimal success probability is $(1+D)/2$ by the positive spectral projector of the trace-zero difference. Independently redrawing the hidden sign on every call removes the even-sector off-diagonal term and changes the joint experiment.

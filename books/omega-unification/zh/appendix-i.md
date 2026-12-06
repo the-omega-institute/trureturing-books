@@ -12,7 +12,7 @@
 
 [紧凑版导读](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md#2-folders-and-reading-order)按三项输入组织证明：短形式、足够多的形式，以及整形式必须长。Brox 的固定模数素数定理路线（11 月 26 日）简化解析终局；Rubinstein 的 v1.5 纲要（11 月 27 日，§6）报告把 $18480$ 换为 $1680$ 的重编译。[第三章的接口比较](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)区分这两项工作，并保留 $d=839,p=11$ 对直接替换的障碍。纲要与外部重编译报告提供来源，不会自动改变本书钉版的参数、冻结签名或公理审计。
 
-**引用卡片。** 公共 SOTA 基线是 11 月 25 日的 `grh-compact` 快照：它是需要超越的紧凑源码，而不是更早的 175,187 模块发行版。绿色结论的范围更窄且必须逐字理解：本书所钉冻结 GID 认证经典 $\zeta$ 的 RH 与狄利克雷 GRH，同时保留上文的开临界带和主特征限定。Brox 的固定模数路线与 Rubinstein 的 $18480\to1680$ 报告是简化方向，不是替代性的冻结证明；$d=839,p=11$ 的分裂障碍仍待解决。一般 Dedekind／Hecke／Artin GRH、零点单重性与对关联、独立谱构造，以及独立完整的人类可读证明，仍为 `OPEN`。
+**引用卡片。** 公共 SOTA 基线是 11 月 25 日的 `grh-compact` 快照：它是需要超越的紧凑源码，而不是更早的 175,187 模块发行版。三个绿色锚点是[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)、[狄利克雷右半平面不消失](lean:D5/S3/Zeros/GRH.LFunction_ne_zero_of_half_lt_re)与[狄利克雷临界线零点](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)。每个链接都指向所钉 `trureturing@dev` 修订中的冻结定理 GID；`LEAN ✓` 只适用于该声明及其精确量词。Brox 的固定模数路线与 Rubinstein 的 $18480\to1680$ 报告是简化方向，不是替代性的冻结证明；$d=839,p=11$ 的分裂障碍仍待解决。一般 Dedekind／Hecke／Artin GRH、零点单重性与对关联、独立谱构造，以及独立完整的人类可读证明，仍为 `OPEN`。
 
 | 对象 | 现有结论 | 仍需完成的义务 |
 | --- | --- | --- |

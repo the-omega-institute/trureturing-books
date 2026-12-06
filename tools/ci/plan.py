@@ -44,6 +44,7 @@ CACHE_WORKFLOW_TESTS = SHARED_WORKFLOW_TESTS | {"test_ci_cache_store.CacheTransf
 SCOPED_WORKFLOW_TESTS = {
     BUILD_CACHE_ACTION: CACHE_WORKFLOW_TESTS,
     HARNESS_TOOLS_ACTION: {"test_harness.FilemapTests"},
+    ".chrono-harness/config-macos-aarch64.json": {"test_harness.XcodeRegistrationTests"},
     ".github/workflows/lean-verify.yml": SHARED_WORKFLOW_TESTS,
     ".github/workflows/release.yml": CACHE_WORKFLOW_TESTS | {"test_hide.ReleasePlanTests"},
     ".github/workflows/template-release.yml": CACHE_WORKFLOW_TESTS,
@@ -381,7 +382,7 @@ def _harness_maintenance(path):
         ".config/mise/conf.d/.gitignore", ".config/mise/conf.d/books.toml", ".config/mise/conf.d/chrono-harness.toml",
         ".config/mise/conf.d/selected-chrono-harness.toml", ".config/mise/conf.d/template-bootstrap.toml",
         ".github/dependabot.yml", ".github/roadmap.cjs", ".github/workflows/check.yml",
-        ".github/workflows/file-checks.yml",
+        ".github/workflows/file-checks.yml", ".github/workflows/native-file-checks.yml",
         ".github/workflows/dependabot-auto-merge.yml", ".github/workflows/issue-roadmap.yml",
         ".github/workflows/stable-dependencies.yml",
     }

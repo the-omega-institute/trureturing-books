@@ -10,7 +10,10 @@ import tempfile
 
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
-from ci import plan, testing
+from tbook import require_python
+require_python()
+
+from ci import file_shards, plan, testing
 from tbook import template
 
 ROOT = TOOLS.parent
@@ -183,8 +186,11 @@ def fixed_book_command(root, base, candidate, repo, command):
         fetch = ["git", "-C", str(source), "fetch", "--quiet", "--no-tags", "--update-shallow"]
         # Give the transfer a common commit before asking for the candidate.
         # Only Git objects and the two explicit refs enter the container.
-        subprocess.run([*fetch, "--depth=1", str(root), f"{base}:refs/heads/base"], check=True)
-        subprocess.run([*fetch, str(root), f"{candidate}:refs/heads/book"], check=True)
+        # The host checkout may be a partial clone. Let its upload-pack
+        # obtain missing objects before the offline container receives the refs.
+        fetch_env = {**os.environ, "GIT_NO_LAZY_FETCH": "0"}
+        subprocess.run([*fetch, "--depth=1", str(root), f"{base}:refs/heads/base"], check=True, env=fetch_env)
+        subprocess.run([*fetch, str(root), f"{candidate}:refs/heads/book"], check=True, env=fetch_env)
         subprocess.run([
             "/usr/bin/docker", "run", "--rm", "--init", "--read-only", "--network", "none",
             "--tmpfs", "/tmp:exec", "--tmpfs", "/root:exec",
@@ -225,7 +231,7 @@ def main():
         repo = template._origin_repo(ROOT)
         if args.book_action == "test":
             # The fixed Linux runtime receives only Git objects and command arguments.
-            if testing.pr_check_owns_tests(ROOT, args.base, repo):
+            if testing.pr_check_owns_tests(ROOT, args.base, repo) or file_shards.owns(ROOT, args.base, repo):
                 return
             command = ["./tbook", "test", "--base", args.base]
         elif args.book_action == "inspect":
@@ -239,6 +245,13 @@ def main():
             command = ["node", "--", args.suite]
         if sys.platform.startswith("linux"):
             fixed_book_command(ROOT, args.base, head, repo, command)
+        elif sys.platform == "darwin":
+            # Ordinary book checks select Python through the same tbook launcher as authors.
+            # The native proof operations have their own registered replay entry.
+            env = dict(os.environ, TBOOK_NATIVE_BOOK_CHECK="1")
+            env.pop("TBOOK_MACOS_RUNTIME_PREFIX", None)
+            env.pop("TBOOK_MACOS_VERIFIED_WHEELS", None)
+            subprocess.run(command, cwd=ROOT, env=env, check=True)
         else:
             subprocess.run(command, cwd=ROOT, check=True)
         return

@@ -651,3 +651,130 @@ $$
 =\frac{n^2}{2}\sum_m\frac{\Lambda(m)}{\sqrt m}K(\log m-s).
 $$
 若仅需修正后的原子泛函，将单时钟 Green 分数乘 $c_n$ 即直接供应此读出。
+
+## 极限量子支撑处的正标量成本 {#ou-positive-score-support-leakage}
+
+`MODEL / ARGUED` 设有限维源对每个保留出现项供应 $\rho_o$ 的独立副本。设一列实际输入满足迹范数收敛 $\rho_{o_j}\to\rho_*$。记 $S$ 为 $\rho_*$ 的支撑上的正交投影、$\varepsilon_o=\operatorname{Tr}[(I-S)\rho_o]$。参数无关的自适应程序返回非负分数 $Y$，精确条件均值为 $f_o$，在每个实际输入上几乎必然停止。若 $f_{o_j}\to0$，则
+$$
+\Pr_o(Y>0)\le \varepsilon_o\mathbb E_oT,\qquad
+C\mathbb E_pY^2\ge\left(\sum_{o:\varepsilon_o>0} p_o\frac{f_o}{\sqrt{\varepsilon_o}}\right)^2 ,
+$$
+其中 $C=\mathbb E_pT$，零泄漏项具有 $f_o=0$。零泄漏时，即使期望计数无穷，正分数概率亦为零。固定上限 $N$ 的尖锐概率界为 $1-(1-\varepsilon_o)^N$。
+
+证明时，有限事件 $T\le N,Y\ge1/m$ 对应 $N$ 输入单位上的正效应，未用副本补齐。在收敛的实际输入列上其概率至多为 $mf_{o_j}$，故在极限为零。由正性，效应湮灭 $S^{\otimes N}$，所以对支撑在 $S$ 内的任一参考源，其概率为零。固定上限界来自对 $m$ 的并也湮灭此支撑。对于零与一之间的正泄漏，将实际态纯化为 $|a\rangle$，取参考纯化 $|b\rangle=(S\otimes I)|a\rangle/\sqrt{1-\varepsilon_o}$。其边缘态支撑在 $S$ 上，与 $a$ 的重叠平方为 $1-\varepsilon_o$。此参考是针对每个实际出现项的分析选择。
+
+纯化固定初始记忆，在分析中保留丢弃的环境。在实际与参考次归一化向量为 $s_h,r_h$ 的经典历史处，取势 $v_h=|\langle r_h,s_h\rangle|^2/\|r_h\|^2$，若参考质量为零则取零。它介于零与实际质量之间。共同仪器经等距扩张使子历史内积和等于父历史内积，参考质量和等于父历史参考质量。Cauchy–Schwarz 证明子历史势和至少为父历史势。对连续经典结果，使用相对于共同支配测度的密度以及积分 Cauchy–Schwarz 不等式。共同信道在分析中保留纯化，并具有同一观测结果。在继续历史处，新输入使势乘 $1-\varepsilon_o$，损失至多为 $\varepsilon_o$ 乘其实际质量。
+
+从势一开始并保留已停止历史，视界 $N$ 的总势至少为 $1-\varepsilon_o\mathbb E_o\min(T,N)$。由于事件 $T\le N,Y\ge1/m$ 对应的历史参考质量为零，总势至多为 $1-\Pr_o(T\le N,Y\ge1/m)$。取两个单调极限得到第一个不等式。若 $\varepsilon_o=0$，事件效应直接给出零概率。若 $\varepsilon_o=1$，正结果至少需一次查询，因为零查询概率与态无关且为零。对正输出事件应用 Cauchy–Schwarz 得 $f_o^2\le\varepsilon_o\mathbb E_oT\mathbb E_oY^2$，再对原律求和应用 Cauchy–Schwarz 得乘积界。在每个输入上测量 $\{S,I-S\}$、首次泄漏时返回一，可在任意固定上限达到概率界。无需假定参考输入上停止。
+
+### 非负幂混合分数的精确逆平方矩
+
+对于原有符号零点律，稀有事件概率 $x_o=1/(4\gamma_o^2+1)$ 是纯 Cayley 载体相对于其极限纯射线的泄漏。它也是解码擦除 $Z$ 输入相对于其极限坐标射线的泄漏。对于 $(0,1]$ 上有限正测度 $\mu$ 及零基线目标
+$$
+f_\mu(x)=\int_{(0,1]} x^t d\mu(t),
+$$
+在任一源上，允许任意自适应量子处理，同时具有有限原律平均输入计数和二阶矩的非负精确数值分数存在，当且仅当 $\int t^{-2}d\mu(t)<\infty$。
+
+必要性由前述界要求 $\mathbb E_p[f_\mu(x)/\sqrt x]<\infty$。在 $0<t\le1$ 上一致有 $\mathbb E_p x^{t-1/2}\asymp t^{-2}$。事实上二进带 $H\le|\gamma|<2H$ 的计数为 $H\log H$ 同阶，原权重为 $H^{-2}$ 同阶，$x$ 为 $H^{-2}$ 同阶。对充分大 $k$ 的 $H=2^k$，带贡献求和一致可比于 $\sum_k k2^{-2kt}\asymp t^{-2}$。有限初始项一致有界。Tonelli 给出逆平方矩条件。
+
+充分性使用每个副本概率为 $x$ 的泄漏位。令 $M=\mu((0,1])$、$b_k=\int(1-t)_k/k!\,d\mu(t)$，其中 $(v)_k$ 为上升阶乘。若 $M=0$ 返回零。否则抽取独立整数上限 $N$，尾概率 $s_k=\Pr(N>k)=b_k/(M\sqrt{k+1})$，$k\ge0$，它们非增，从一开始并趋于零。测试至首次泄漏或上限。在第 $k+1$ 次泄漏时返回 $M\sqrt{k+1}$，否则为零。二项展开给出 $x\sum_{k\ge0}(1-t)_k(1-x)^k/k!=x^t$，Tonelli 证明精确条件均值。对每个固定 $k$，$U_k=\mathbb E_p(1-x)^k=O(\log(k+2)/\sqrt{k+1})$，且 $D_k=\mathbb E_p[x(1-x)^k]=O(\log(k+2)/(k+1)^{3/2})$，由 [生存抽选](#ou-cayley-scalar-logarithmic-threshold) 的尾部估计及 $x e^{-kx}\le O((k+1)^{-1}e^{-kx/2})$ 得到。因此 $C=\sum_k s_kU_k$ 与 $\mathbb E_pY^2=\sum_k b_k^2D_k/s_k$ （略去零尾项）均由 $\sum_k b_k\log(k+2)/(k+1)$ 的常数倍控制。对于 $0<t\le1/2$，由 $0\le y\le1/2$ 上的对数界 $-y-y^2\le\log(1-y)\le-y$，乘积 $\prod_{j=1}^k(1-t/j)$ 一致可比于 $(k+1)^{-t}$。因此此乘积的加权和由积分 $\log x/x^{1+t}$ 知为 $t^{-2}$ 同阶。对于 $1/2\le t\le1$，由单调性一致有限。Tonelli 证明在逆平方矩条件下收敛。上限几乎必然有限，完整原出现项律保留。对数族 $a\int_0^1 t^{a-1}x^t dt$ 的非负分数阈值为 $a>2$。有符号分数的已证阈值为 $a>1$。
+
+## 共同记录本征对中的非负标量信息 {#ou-native-common-erasure-positive}
+
+`MODEL / ARGUED` 使用 [有序本征仪器](appendix-g-native-relative-rotation.md#ou-native-erased-scalar-trichotomy) 的固定已知良好 $X$ 型门址。令 $P_\gamma=|v_\gamma\rangle\langle v_\gamma|$。设生产者供应独立成对的输入，每对的两个原纯输入处于同一出现项，并共享一个公平的隐藏首次历史位。经已知解码器与擦除后，对态为
+$$
+\Omega_\gamma=\tfrac12(P_\gamma\otimes P_\gamma+XP_\gamma X\otimes XP_\gamma X).
+$$
+每对为一个计数源单位。在归一化 Bell 基底 $\Phi_\pm=(|00\rangle\pm|11\rangle)/\sqrt2$、$\Psi_\pm=(|01\rangle\pm|10\rangle)/\sqrt2$ 中，它等于
+$$
+\Omega_\gamma=\tfrac12(|\Phi_+\rangle+u|\Psi_+\rangle)(\langle\Phi_+|+u\langle\Psi_+|)+\tfrac12(1-u^2)|\Phi_-\rangle\langle\Phi_-|.
+$$
+故极限支撑为同坐标子空间 $\operatorname{span}\{|00\rangle,|11\rangle\}$，泄漏为 $r=u^2/2=2x(1-x)$，恰是测量两个坐标位的异同不匹配概率。[支撑泄漏定理](appendix-g-conditional-li-history.md#ou-positive-score-support-leakage) 即使允许对独立对的任意自适应量子使用，也给出 $\Pr(Y>0)\le r\mathbb E T$。
+
+因此任何非负精确均值 $f_\mu(x)=\int_{(0,1]}x^t d\mu(t)$ 均满足 $C\mathbb E_pY^2\ge(\mathbb E_p[f_\mu(x)/\sqrt r])^2$。因实际支撑上 $r\asymp x$，逆平方矩条件 $\int t^{-2}d\mu(t)<\infty$ 必要。对于原目标 $x^t$，它也充分，构造如下。
+
+当 $M=\mu((0,1])>0$ 时按律 $\mu/M$ 抽取 $t$。前述支撑定理对 $r^t$ 的停止稀有位程序使用上限尾概率 $(1-t)_k/[k!\sqrt{k+1}]$，返回均值 $r^t$ 的非负分数 $Z_t$。由 $r\asymp x$ 时同一二进计数估计，原律计数与二阶矩均在 $0<t\le1$ 上一致为 $O(t^{-2})$。对乘法修正，本征标量证明中的 theta 积分界也排除 $|\gamma|\le2$：该矩形上 $|z(z-1)|\le5$，故 $|\xi(z)-1/2|<5/45$。于是 $|u|<8/17$、$r<32/289$。令 $C_0(z)=2/(1+\sqrt{1-4z})$，即 Catalan 数生成函数。则 $x=(r/2)C_0(r/2)$。对于 $C_0(z)^t=\sum_{n\ge0}d_n(t)z^n$，恒等式 $z(\log C_0)'=((1-4z)^{-1/2}-1)/2$ 表明 $\log C_0$ 系数非负且常数项为零。指数展开给出 $0\le d_n(t)\le d_n(1)\le4^n$，对 $0<t\le1$ 一致成立。
+
+独立以概率 $2^{-n-1}$ 取 $L=n\ge0$，用新不匹配位直到首次失败或 $n$ 次成功。令 $J_n$ 指示全部成功，含空积。分数 $D_t=2^{1-t}d_L(t)J_L$ 非负，均值为 $2^{-t}C_0(r/2)^t$，平均额外对计数至多一，由几何求和得二阶矩至多 $2/(1-8\cdot32/289)=578/33$。条件于 $t,o$ 使用独立流，乘积 $MZ_tD_t$ 具有所求精确条件均值，且逆平方矩有限时原律两矩有限。零测度无需输入。
+
+有符号输出时，共同对具有精确逆一次矩判据。固定 $t$，对不匹配位应用有符号生存彩票，正权 $c_n(t)=(-1)^{n+1}\binom tn$ 之和为一。抽到 $n$ 后以概率 $1/\sqrt n$ 启用，启用时返回 $W_t=1-\sqrt n I_n$，其中 $I_n$ 指示连续 $n$ 次不发生不匹配（首次不匹配即停止）。否则返回一。于是 $\mathbb E_o W_t=r^t$。写 $U_n^{(r)}=\mathbb E_p(1-r)^n$、$K_n^{(r)}=\sum_{j<n}U_j^{(r)}$。由 $r\asymp x$ 的同一生存界得 $\sqrt n U_n^{(r)},K_n^{(r)}/\sqrt n=O(\log(n+2))$。故原律下的对计数 $\sum_n c_n(t) K_n^{(r)}/\sqrt n$ 与二阶矩（至多 $2+2\sum_n c_n(t)\sqrt n U_n^{(r)}$）均由 $\sum_n c_n(t)H_n=1/t$ 在 $t$ 上一致为 $O(1/t)$。按 $\mu/M$ 抽取 $t$ 后，独立乘积 $MW_tD_t$ 的条件均值为 $f_\mu(x)$，由条件于 $o,t$ 的 $D_t^2$ 一致矩界可知 $\int t^{-1}d\mu(t)<\infty$ 时计数及二阶矩均有限。必要性来自纯 Cayley 的逆一次矩判据，因为每个独立共同对可由两个纯输入施加一个共同公平翻转来模拟。
+
+实际本征仪器在生产者可暂时访问两个首次结果记录时可产生共享源。运行两个有序仪器，仅当两个首次结果相同时接受该对，擦除其共同值并保留已知末态平面解码器。每个首次位独立于出现项且公平，故接受概率为 $1/2$。每次尝试均计两槽时，每个接受对耗费四个原纯输入及八个投影槽。此相等检验与暂时记录访问属于供应的生产者契约。
+
+对此非负零尾极限分数构造，完美共享至关重要。在插值 $\Omega_{\kappa,\gamma}=\kappa\Omega_\gamma+(1-\kappa)\mathcal D_X(P_\gamma)^{\otimes2}$ 中，$0\le\kappa<1$ 时极限态正定，其零泄漏排除任一某处为正的非负零尾极限目标。$\kappa=1$ 时精确正混合阈值为上述逆平方矩条件。完美共享源的纯恢复仍不可能。对任意固定有限对数，纯成功映射与 $v_\gamma$ 的共线条件利用各保留分支的纯积振幅，是 $\gamma$ 的有理多项式恒等式。消去分母并利用无限不同实际高度，使恒等式对所有实 $\gamma$ 成立。然而在 $\gamma$ 与 $1/(4\gamma)$ 处对态相同，因为 $Xv_\gamma$ 是后者的射线。一般 $\gamma$ 下目标纯输出不同，故成功输出只能在一般点消失，从而恒等消失。补齐每个有限停止并取可数并，即得到实际出现项上的所述障碍。
+
+### 独占经典标记控制正输出边界
+
+在良好本征 $X$ 门址中，设首次公平历史位 $B$ 由经典有限标记 $t$ 隐藏，$k_{tb}=\Pr(t\mid B=b)$ 与出现项无关。令 $m_t=(k_{t0}+k_{t1})/2$，当 $m_t>0$ 时令 $\lambda_t=(k_{t0}-k_{t1})/(k_{t0}+k_{t1})$。带标记的解码态为这些加权双历史混合的直和。其极限支撑在每个歧义标记（$|\lambda_t|<1$）上为全部量子位，在每个独占标记（$|\lambda_t|=1$）上为纯坐标射线。故泄漏为 $h x$，其中 $h=\sum_{|\lambda_t|=1}m_t$。支撑定理给出 $\Pr(Y>0)\le h x\mathbb E T$。若 $h=0$，非负零尾极限分数均消失。若 $h>0$，等待独占标记，反转其已知翻转并测量稀有事件位 $x$，每个有效位的平均原始计数为 $1/h$。由此正混合的逆平方矩判据为精确条件，下界为 $C\mathbb E_pY^2\ge h^{-1}(\mathbb E_p[f_\mu(x)/\sqrt x])^2$。在本征 $Z$ 门址上，两个隐藏历史趋于同一参考射线，故任一标记信道的泄漏均为 $x$，坐标位直接供应正混合构造。
+
+## 带标签的 Bloch 信息与精确资源价格 {#ou-tagged-bloch-resource-gram}
+
+`MODEL / ARGUED` 第 $i$ 次源调用在经典标签 $t$ 下供应 Bloch 向量为 $A_{it}r$ 的量子位，其中 $r\in\mathbb R^3$、$\|r\|\le1$，已知标签质量 $m_{it}>0$ 之和为一且独立于 $r$。矩阵为已知保幺量子位映射。各调用在给定共同输入 $r$ 时独立。要求在整个球上精确有符号标量均值 $a_0+a^{\mathsf T}r$。定义
+$$
+G_i=\sum_t m_{it}A_{it}^{\mathsf T}A_{it},\qquad H=\sum_iG_i,\qquad
+\Phi_a(H)=\begin{cases}a^{\mathsf T}H^+a,&a\in\operatorname{ran}H,\\+\infty,&\text{其他情形}.\end{cases}
+$$
+对任意固定有限调用列表，允许联合测量及任意独立初始辅助系统时，最小最坏输入方差恰为 $\Phi_a(H)$。达到该值的分数仅使用各自校准的谱测量。零目标系数仅需常数 $a_0$。$\ker H$ 中的方向经每个正质量条件映射均消失，沿该方向取充分小的相反位移即证值域条件。
+
+在极大混合输入处，联合经典—量子密度 $\tau_0$ 在给定标签支撑上严格正定。其沿 $v$ 的导数为 $(\tau_0L_v+L_v\tau_0)/2$，其中在标签串上 $L_v=\sum_i(A_{i,t_i}v)\cdot\sigma_i$。独立性与 Pauli 平方恒等式给出 $\operatorname{Tr}(\tau_0 L_v^2)=v^{\mathsf T}Hv$。对中心化数值分数 $Y-a_0$，其 POVM 一阶与二阶矩算子 $B,D$ 由算子 Schwarz 不等式（亦可用投影测量扩张）满足 $D\ge B^2$。对精确均值微分给出 $a^{\mathsf T}v=\operatorname{Re}\operatorname{Tr}(\tau_0 B L_v)$。于是
+$$
+(a^{\mathsf T}v)^2\le\operatorname{Var}_0(Y)\,v^{\mathsf T}Hv .
+$$
+零输入处方差有限，且其有限维密度严格正定，保证上述矩运算。可行时取 $v=H^+a$。每次调用测量 $(A_{it}v)\cdot\sigma$ 并将结果求和，最后加一次 $a_0$。均值恰为目标，方差为
+$$
+a^{\mathsf T}H^+a-\sum_i(r^{\mathsf T}G_iv)^2 .
+$$
+极大混合输入处取等，证明含奇异 Gram 的极小极大定理。
+
+### 可寻址源选择下的价格分配
+
+设有限种类型 $j$ 具有 Gram $G_j$ 与已知正单次价格 $d_j$。预算 $B$ 下固定确定调用表的精确风险是对满足 $\sum_jd_jn_j\le B$ 的非负整数计数取 $\Phi_a(\sum_j n_jG_j)$ 的最小值。对连续价格分配令 $F_j=G_j/d_j$，并定义
+$$
+\Gamma_a=\min_{w_j\ge0,\ \sum_jw_j=1}\Phi_a\left(\sum_jw_jF_j\right)
+=\sup_v\left(2a^{\mathsf T}v-\max_jv^{\mathsf T}F_jv\right).
+$$
+对处于各 $F_j$ 值域张成空间的非零 $a$，函数 $2a^{\mathsf T}v-\max_jv^{\mathsf T}F_jv$ 由强制性在该空间上取得最大值。其次梯度条件给出 $a=\sum_jw_jF_jv$，其中 $w$ 支撑于达到最大值的类型。写 $M=\sum_jw_jF_j$，则 $Mv=a$ 且 $\Phi_a(M)=a^{\mathsf T}v=\max_jv^{\mathsf T}F_jv$。对半正定 $M'$，变分恒等式 $\Phi_a(M')=\sup_v(2a^{\mathsf T}v-v^{\mathsf T}M'v)$ 给出每种分配的匹配下界。对非零可行 $a$，优化 $v$ 的尺度得到比值形式 $\Gamma_a=\sup_{v:\max_jv^{\mathsf T}F_jv>0}(a^{\mathsf T}v)^2/\max_jv^{\mathsf T}F_jv$。当 $a=0$ 时原问题及所显示的变分对偶均为零。当 $a$ 位于张成空间外时原问题为无穷，沿公共核中与 $a$ 内积非零的方向缩放使变分对偶为无穷。特别地，这些值包括全零 Gram 的设计。
+
+在 $B>0$ 的一致期望价格界 $\sup_r\mathbb E_r C\le B$ 下，最优极小极大方差恰为 $\Gamma_a/B$，包括依经典观测选择下一地址、保留有限维量子记忆且执行联合测量的有限时域协议。证明自适应下界时考虑零输入处方向信息
+$$
+\mathcal I_v(\tau)=\sup_{L=L^\dagger}\{2\operatorname{Tr}(\partial_v\tau\,L)-\operatorname{Tr}(\tau L^2)\}.
+$$
+公共的参数无关信道由其保幺伴随的算子 Schwarz 不等式收缩该信息。在经典历史处，设次归一化记忆为 $\tau_h$，局部密度支配保证其方向导数位于其支撑上。接入独立制备的类型 $j$ 源使信息增加 $\operatorname{Tr}(\tau_h)v^{\mathsf T}G_jv$。这是因为其零均值方向对数导数与记忆导数相加，交叉项消失。公式对经典历史逐块成立，连续结果时积分。用空调用填充已停止历史并逐步应用收缩，最终信息至多为 $\mathbb E_0 \sum_k v^{\mathsf T}G_{J_k}v$。有限时域内各源因子在局部被其零输入密度乘以 $(1\pm\|r\|)$ 的上下界控制，故有限方差分数的微分可由支配关系推出，且公共仪器保留该关系。对经典输出应用 Cauchy–Schwarz 得
+$$
+(a^{\mathsf T}v)^2\le \operatorname{Var}_0(Y)\,\mathbb E_0 C\,\max_j v^{\mathsf T}F_jv .
+$$
+对方向取上确界即得下界。
+
+为达到此界，使用最优分配 $w$，置 $S=\sum_jw_j/d_j$、$p_j=w_j/(d_j S)$、$\bar d=1/S$。取 $N=\lceil B/\bar d\rceil$ 个独立潜在槽，各以概率 $q=B/(N\bar d)$ 启用。启用槽以概率 $p_j$ 选择 $j$ 并记录地址及标签。未启用槽可表示为固定独立占位量子位并输出零增量，不调用源。其扩展标签信息为 $q\sum_jp_jG_j$。对全体 $N$ 槽应用固定列表定理，以每个输入上期望价格 $B$ 达到风险 $\Gamma_a/B$。价格计入已声明的源单位及投影。分数测量及独立理想随机抽取属于供应操作。共同价格 $d$ 下允许 $N$ 次调用时，可取 $q=1$，独立随机地址在硬计数上限下也达到连续最优值 $\Gamma_a/(Nd)$。不同价格时，期望价格构造的实际成本可能超过预算。无标签的 $X,Z$ 退相干信道价格分别为一、二，预算二下目标为 $r_x+r_z$，存在硬预算缺口。任意硬预算协议均可填充为以概率 $p$ 读取两个 $X$ 符号，或以概率 $1-p$ 读取一个 $Z$ 符号，初始地址独立于输入选择。各分支内状态对易，故条件于完整符号并对两个 $X$ 指标平均不增大损失。整个 Bloch 球上的无偏性迫使分支均值为 $c_X+r_x/p$ 及 $c_Z+r_z/(1-p)$，且 $pc_X+(1-p)c_Z=0$。两个 $X$ 符号的三个二项概率构成至多二次多项式的基，故对称分数唯一为 $c_X+(X_1+X_2)/(2p)$，而 $Z$ 分数为 $c_Z+Z/(1-p)$。在输入与输出符号反转下取平均消去常数且不增大最坏方差。所得方差为
+$$
+\frac1{2p}+\frac1{1-p}+\frac{r_x^2}{2p}-(r_x+r_z)^2 .
+$$
+写 $b=1/(2p)$，末尾二次型在单位圆盘上的最大值为其正的最大特征值 $(b-2+\sqrt{b^2+4})/2\ge(\sqrt{17}-3)/4$。前两项最小值为 $3/2+\sqrt2=\Gamma_a/2$，故精确硬预算最优值严格大于期望价格最优值。此预算下每个确定分配均不可识别目标。
+
+### 排他记录与校准的原律方差
+
+对由经典标签独立隐藏的公平 Pauli 翻转 $W\in\{X,Z\}$，按前述构造用 $m_t,\lambda_t$ 表示标签质量与后验差。Gram 沿 $W$ 特征值为一，横向特征值为 $M_2=\sum_t m_t\lambda_t^2$。排他质量 $h=\sum_{|\lambda_t|=1}m_t$ 给出至多 $N$ 次新调用的最优精确纯射线恢复概率 $1-(1-h)^N$，且 $h>0$ 时几乎必然恢复的最小平均计数为 $1/h$。每个实际 Cayley 出现项对应两个不同隐输出射线。给定不含排他标签的任意标签串，乘积态严格正定。其上任何成功 CP 映射的输出支撑独立于出现项，等于其 Kraus 算子值域的张成空间。要求不同纯目标射线因而迫使该映射为零。首次出现排他标签时可撤销已知翻转。通过填充有限停止证明上限界，求和失败概率证明平均计数下界，包括 $h=0$ 时的不可行性。在本征两槽仪器上，对 $0<M_2<1$，具有能见度 $\pm\sqrt{M_2}$ 的对称二元噪声标签与以概率 $M_2$ 揭示该位的标签有相同 Gram，排他质量分别为零与 $M_2$。
+
+原有符号零点律给出单个原副本上的第二个精确优化。在实 Cayley 标架中写 $r_o=(u_o,0,z_o)$、$z_o=2x_o-1$。符号配对给出 $\bar r=(0,0,\zeta)$、$\zeta=\mathbb E_p z_o\in(-1,0)$，因为已认证的界 $|\gamma_o|>1$ 给出 $x_o<1/5$。精确标量 $\zeta$ 为校准数据，其名称可由已认证的有限前缀质量计算，因为 $\mathbb E_p x_o$ 的省略贡献不超过省略概率。设在实平面上的供应映射为 $(u,z)\mapsto(\alpha_t u,\beta_t z)$，并有已知标签质量 $m_t$。要求逐出现项精确均值 $a_0+a_xu_o+a_zz_o$ 时，原律下的最小实际数值方差恰为
+$$
+V_*=\frac{a_x^2}{J_x}+\frac{a_z^2}{J_z},\qquad
+J_x=\sum_t m_t\alpha_t^2,\qquad J_z=\sum_t\frac{m_t\beta_t^2}{1-\zeta^2\beta_t^2}.
+$$
+分母为零时仅允许对应系数为零，并省略该项。证明时减去整体均值 $a_0+\zeta a_z$。标签 $t$ 处中心化一阶矩算子为 $B_t=c_t I+b_{tx}X+b_{ty}Y+b_{tz}Z$。$u_o$ 的双符号及无限多个不同 $z_o$ 使仿射系数约束精确为
+$$
+\sum_t m_tc_t=-\zeta a_z,\qquad
+\sum_t m_t\alpha_t b_{tx}=a_x,\qquad
+\sum_t m_t\beta_t b_{tz}=a_z.
+$$
+令 $k_t=c_t+\zeta\beta_t b_{tz}$，$\rho_{\mathrm{avg},t}$ 为标签 $t$ 的平均输出态，矩下界 $\sum_t m_t\operatorname{Tr}(\rho_{\mathrm{avg},t} B_t^2)$ 成为 $m_t[k_t^2+b_{tx}^2+b_{ty}^2+(1-\zeta^2\beta_t^2)b_{tz}^2]$ 的和。$k$ 的约束为零均值。取 $k=b_y=0$，以加权 Cauchy–Schwarz 最小化剩余两平方。在有效分量上最优系数为 $b_{tx}=a_x\alpha_t/J_x$、$b_{tz}=a_z\beta_t/[(1-\zeta^2\beta_t^2)J_z]$。测量 $B_t$ 自身并加回整体均值达到该实际方差。方差包含原出现项间的目标变化。
+
+本征 $X$ 有 $(\alpha_t,\beta_t)=(1,\lambda_t)$，本征 $Z$ 有 $(\lambda_t,1)$。对目标 $z_o$，前述相同 Gram 的两个 $X$ 标签信道分别具有实际方差 $1/M_2-\zeta^2$ 与 $(1-\zeta^2)/M_2$。其差严格为 $\zeta^2(1/M_2-1)>0$。这两个信道还具有不同排他质量及相应不同的[非负分数阈值](#ou-native-common-erasure-positive)。独立重抽出现项的重复批次使平均分数方差按批次数下降。同一出现项的重复副本保留出现项间方差。
+
+对同一出现项的两个纯 Cayley 副本，写 $\eta=\mathbb E_p z_o^2$。精确双副本最小值为
+$$
+V_2=a_x^2(1-\eta/2)+a_z^2((1+\eta)/2-\zeta^2)
+=\tfrac12(V_1+\operatorname{Var}_p(a_xu_o+a_zz_o)),
+$$
+其中 $V_1=a_x^2+(1-\zeta^2)a_z^2$。为验证下界，将减去 $a_0$ 的一阶矩算子压缩到 Bell 坐标 $(\Phi_+,\Phi_-,\Psi_+)$ 的实对称子空间。输入向量为 $(1,z_o,u_o)/\sqrt2$。与复共轭取平均保留一阶矩且不增大二阶矩二次型。利用 $u_o^2+z_o^2=1$，双符号与无限多个不同 $z_o$ 上的仿射均值迫使实对称矩阵对角元为 $(-k,k,k)$，非对角元为 $B_{01}=a_z$、$B_{02}=a_x$、$B_{12}=0$。平方后取平均得二阶矩 $k^2+a_x^2(1-\eta/2)+a_z^2(1+\eta)/2$。减去均值平方 $\zeta^2a_z^2$ 并取最优 $k=0$。对 $a_xX+a_zZ$ 的两次单独测量取平均即达到此值。
+
+在本征应用中，每次独立寻址的完全或部分保留双投影调用具有已声明的原副本加两槽价格。一致有限调用表与期望价格定理需要可寻址的源选择器。圆弧体输运附录中的固定整数词编译器以其守卫素数资源实现另一种有限调用表契约。不可变的首个启用列表具有已述周期障碍。[本征投影价格](appendix-g-native-relative-rotation.md#ou-native-projection-price) · [有序整数执行](appendix-a-arc-body-transport.md)

@@ -100,6 +100,12 @@ fn release_allowed(cancelled: bool, verified: bool, built: bool, ci_passed: bool
     !cancelled && verified && built && (ci_passed || ci_skipped && prior_ci)
 }
 
+fn supported_python(major: u32, minor: u32) -> (supported: bool)
+    ensures supported == (major > 3 || (major == 3 && minor >= 11)),
+{
+    major > 3 || (major == 3 && minor >= 11)
+}
+
 fn expectations() {
     let accepted = inventory(true, false, false);
     assert(accepted is Accept);
@@ -140,23 +146,38 @@ fn main() {
         ("package.json", include_bytes!("../../package.json").as_slice()),
         ("package-lock.json", include_bytes!("../../package-lock.json").as_slice()),
         ("tools/container/Dockerfile", recipe.as_bytes()),
-        ("tools/ci/resolve-toolchain.sh", include_bytes!("../../tools/ci/resolve-toolchain.sh").as_slice()),
         ("tools/container/prepare.py", include_bytes!("../../tools/container/prepare.py").as_slice()),
         (".github/actions/harness-tools/action.yml", include_bytes!("../../.github/actions/harness-tools/action.yml").as_slice()),
         (".github/actions/setup/action.yml", include_bytes!("../../.github/actions/setup/action.yml").as_slice()),
         (".github/workflows/check.yml", include_bytes!("../../.github/workflows/check.yml").as_slice()),
         (".github/workflows/toolchain-image.yml", include_bytes!("../../.github/workflows/toolchain-image.yml").as_slice()),
         (".github/workflows/ci.yml", include_bytes!("../../.github/workflows/ci.yml").as_slice()),
+        (".github/workflows/pages.yml", include_bytes!("../../.github/workflows/pages.yml").as_slice()),
+        ("tools/ci/resolve-toolchain.sh", include_bytes!("../../tools/ci/resolve-toolchain.sh").as_slice()),
         (".github/workflows/template-release.yml", include_bytes!("../../.github/workflows/template-release.yml").as_slice()),
         (".github/workflows/release.yml", include_bytes!("../../.github/workflows/release.yml").as_slice()),
         (".chrono-harness/verification/check.sh", include_bytes!("check.sh").as_slice()),
         (".chrono-harness/verification/proof-runtime.sh", include_bytes!("proof-runtime.sh").as_slice()),
         (".chrono-harness/verification/ubuntu-proof-runtime.py", include_bytes!("ubuntu-proof-runtime.py").as_slice()),
+        (".chrono-harness/verification/macos-runtime.py", include_bytes!("macos-runtime.py").as_slice()),
+        (".chrono-harness/verification/macos-book-runtime.py", include_bytes!("macos-book-runtime.py").as_slice()),
+        (".github/workflows/book-exports.yml", include_bytes!("../../.github/workflows/book-exports.yml").as_slice()),
+        ("tools/ci/book_exports.py", include_bytes!("../../tools/ci/book_exports.py").as_slice()),
+        ("tools/tests/test_ci_book_exports.py", include_bytes!("../../tools/tests/test_ci_book_exports.py").as_slice()),
+        ("tools/ci/file_shards.py", include_bytes!("../../tools/ci/file_shards.py").as_slice()),
+        ("tools/tests/test_file_shards.py", include_bytes!("../../tools/tests/test_file_shards.py").as_slice()),
+        ("tools/tbook/__init__.py", include_bytes!("../../tools/tbook/__init__.py").as_slice()),
+        ("tools/tbook/__main__.py", include_bytes!("../../tools/tbook/__main__.py").as_slice()),
+        ("tools/tbook/doctor.py", include_bytes!("../../tools/tbook/doctor.py").as_slice()),
         ("tools/ci/harness_check.py", include_bytes!("../../tools/ci/harness_check.py").as_slice()),
         ("tools/ci/run.py", include_bytes!("../../tools/ci/run.py").as_slice()),
         ("tools/tests/test_ci_transport.py", include_bytes!("../../tools/tests/test_ci_transport.py").as_slice()),
         ("tools/ci/plan.py", include_bytes!("../../tools/ci/plan.py").as_slice()),
         ("tools/tests/test_ci_performance.py", include_bytes!("../../tools/tests/test_ci_performance.py").as_slice()),
+        ("tools/tbook/github.py", include_bytes!("../../tools/tbook/github.py").as_slice()),
+        ("tools/tbook/lean.py", include_bytes!("../../tools/tbook/lean.py").as_slice()),
+        ("tools/tbook/requests.py", include_bytes!("../../tools/tbook/requests.py").as_slice()),
+        ("tools/tests/test_github.py", include_bytes!("../../tools/tests/test_github.py").as_slice()),
         ("tools/ci/testing.py", include_bytes!("../../tools/ci/testing.py").as_slice()),
         ("tools/tests/test_harness.py", include_bytes!("../../tools/tests/test_harness.py").as_slice()),
         ("tools/tests/test_verification.py", include_bytes!("../../tools/tests/test_verification.py").as_slice()),
@@ -164,6 +185,9 @@ fn main() {
         assert_eq!(std::fs::read(path).expect(path).as_slice(), compiled, "{path} changed since compilation");
     }
     let mut expected = Vec::new();
+    for (major, minor) in [(2, 99), (3, 10), (3, 11), (3, 13), (4, 0)] {
+        expected.push(format!("python {major}.{minor} {}", supported_python(major, minor)));
+    }
     for required in [false, true] {
         for extra_file in [false, true] {
             for extra_row in [false, true] {
@@ -217,7 +241,7 @@ fn main() {
     assert_eq!(String::from_utf8(result.stdout).unwrap().lines().collect::<Vec<_>>(), expected);
     let impact = std::process::Command::new("python3")
         .args(["-B", "-m", "unittest", "test_ci_performance.AffectedPlanTest.test_collaboration_ownership_additions_do_not_select_publication_outputs",
-            "test_ci_performance.PostBuildSelectionTest", "test_ci_transport.BrowserShardTests",
+            "test_ci_performance.PostBuildSelectionTest", "test_ci_transport.BrowserShardTests", "test_file_shards", "test_ci_book_exports",
             "test_template.NoBooksTests.test_release_plan_skips_only_the_current_repository_layer_version",
             "test_verification.ExportRegressionWorkflowTests"])
         .env("PYTHONPATH", "tools:tools/tests")
@@ -225,7 +249,7 @@ fn main() {
     assert!(impact.status.success(), "{}", String::from_utf8_lossy(&impact.stderr));
     let toolchain = std::process::Command::new("python3")
         .args(["-B", "-m", "unittest",
-            "test_harness.ProofRuntimeTests",
+            "test_github.EvidenceRequestsTest", "test_harness.ProofRuntimeTests",
             "test_verification.BuildCacheWorkflowTests.test_pr_toolchain_uses_a_published_digest_and_falls_back_for_missing_inputs",
             "test_verification.BuildCacheWorkflowTests.test_image_build_prepares_stills_for_the_example_tests",
             "test_verification.BuildCacheWorkflowTests.test_pdf_and_epub_jobs_see_the_same_system_fonts",
