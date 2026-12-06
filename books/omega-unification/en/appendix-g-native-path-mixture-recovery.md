@@ -292,3 +292,70 @@ $$
 provided the denominator is positive. This bound is uniform over the terminal gates. It accommodates finite errors in the base scalar and state laws in addition to the ten supplementary phase pairs.
 
 The exact enumeration and certificates can be reproduced with the [archived experiment](https://github.com/the-omega-institute/trureturing-experiments/blob/9f4ba4b9b707ee7530a70cfba3db32313bc6c610/experiments/ch39-omega-research/replay/acute-ordered-clock-equivalence.py).
+
+## Finite spectral recovery of the base laws of the acute path model
+
+`MODEL / ARGUED` Continue with the signed terminal gate, the integer probe $(1,2,4,17)$, and the acute three-step preparation above. Each path carries signed intermediate states $U,V$ and three clock coordinates $\tau_i=\log(310/d_i)$. In addition to the ten joint phase pairs that recover the residual path correlations, the three categorical base laws can themselves be recovered from finite phase observations.
+
+### Information-minimal observations of either state marginal
+
+For each prefix slot, exact enumeration gives 2 terminal gates whose marginal support has cardinality 42, 16 with cardinality 43, and 46 with cardinality 44. The calibrated label $b(q)=|\langle(37,50,-39,-33),q\rangle|$ is injective on every such support, with values strictly between zero and 1402. Across both slots the enumeration yields 83 distinct label sets.
+
+Take the scalar coordinate $b/\sqrt{6479\cdot310}$ and the Fourier spacing $2\pi\sqrt{6479\cdot310}/1402$. A common set of 22 positive frequency indices is
+$$
+9,41,67,72,73,138,139,163,216,277,328,334,405,415,418,424,429,470,492,532,573,593.
+$$
+For every support, the real matrix consisting of the exact mass row and the 44 phase quadrature rows has least singular value greater than $3/50$. In the replay, Arb bounds each phase quantization error below $1/S$ at $S=2^{18}$. If $B$ is the integer Gram numerator and $C$ is the proposed integer triangular factor at $Q=2^{32}$, exact integer arithmetic checks that the absolute row sums of
+$$
+(Q^2/S^2)B-CC^{\mathsf T}-Q^2 I/256
+$$
+are below $Q^2/2^{20}$. Subtracting the Frobenius perturbation bound $44/S$ from the certified quantized gain gives the stated $3/50$. Every isolated marginal probability law on its support is realizable by choosing at least one admissible path per state. The largest support then has 43 free real parameters when mass is known, so at least 22 complex phase observations are required. The displayed construction attains this minimum for either marginal in isolation.
+
+### Finite observations of the complete ordered clock law
+
+Across all terminals the ordered clock support has between 305 and 479 categories. The maximum support consequently requires at least 239 complex observations when its mass is known. This follows because every probability law on that support can be realized by choosing a path in each clock category. The positive scalar coordinate
+$$
+t=(10\tau_1+7\tau_2+9\tau_3)/26
+$$
+separates all categories within each terminal support. Exact integer sorting of $d_1^{10}d_2^7d_3^9$, followed by outward logarithm bounds, gives a minimum separation greater than $3.9\cdot10^{-7}$. Since $0<t<\log310$, the Fourier nodes $e^{i\pi t/\log310}$ are distinct. Known mass and the positive frequencies $j\pi/\log310$, $1\le j\le239$, give a consecutive Vandermonde system using conjugate observations. Thus 239 common nominal scalar phase observations suffice for exact recovery. This count concerns the isolated law and the ideal frequencies.
+
+A separate finite construction gives a quantitative bound without the small scalar separation. Use the actual three clock coordinates jointly on each path. Take 384 frequency triples $f_i$ indexed by $0\le i<384$. Read the first six successive four-byte big-endian integers of SHA-256 of the ASCII string `omega-acute-clock-0-` followed by the decimal index $i$. Reduce them modulo 401 to obtain $v_0,\ldots,v_5$. Set $f_i=(v_0-v_3,v_1-v_4,v_2-v_5)$, so every coordinate is in $[-400,400]$.
+
+The real and imaginary rows of $\exp(i f_i\cdot\tau)$, normalized by $1/\sqrt{384}$, have least singular value greater than $1/5$ on every one of the 64 clock supports. Indeed, Arb checks both quadratures at integer scale $S=2^{20}$ for all 9490 clock triples occurring anywhere in the model. For each support, let $B$ be the unnormalized integer Gram numerator. A proposed integer factor $C$, with $Q=2^{36}$, satisfies the exact residual bound
+$$
+\max_i\sum_j\left|\left((Q^2/S^2)B-CC^{\mathsf T}-16Q^2I\right)_{ij}\right|<Q^2/128.
+$$
+The certified normalized phase gain is therefore greater than
+$$
+\sqrt{(16-1/128)/384}-\sqrt{958}/2^{20}>1/5.
+$$
+The factor proposal may use floating point. The residual, Gram, and outward quantization checks supply the proof. This construction measures the joint phase of the three coordinates on the same path.
+
+### Moving all phase measurements to scaled zero ordinates
+
+Retain the earlier finite-gap hypothesis for scaled signed ordinates. Let $G=H_{\rm gap}w$ bound the displacement of each target frequency, with all required frequencies available in the registered cutoff. If $\delta_U,\delta_V$ are the empirical root mean square complex phase discrepancies of either marginal, its categorical Euclidean discrepancy is bounded by
+$$
+\frac{\sqrt{22}\,\delta_U}{3/50-\sqrt{968}G},\qquad
+\frac{\sqrt{22}\,\delta_V}{3/50-\sqrt{968}G}
+$$
+respectively, for positive denominators. The mass row has zero discrepancy. For the 384 joint clock observations with RMS complex discrepancy $\delta_C$, the ordered clock-law discrepancy is at most
+$$
+\frac{\delta_C}{1/5-3\log(310/27)\sqrt{479}G}.
+$$
+Here the exact model enumeration gives $d_i\ge27$, and the derivative bound follows from $|\tau_i|\le\log(310/27)$. For $H_{\rm gap}=100$, $w\le1/500000$, the denominator exceeds $4/25$.
+
+Finally use the earlier combined noisy-law certificate with ideal unnormalized gain greater than $1/1000$, and denote by $\delta_J$ the RMS complex discrepancy of the ten supplementary joint state-phase pairs. When $H_{\rm gap}=100$ and $w\le1/40000000$, the two marginal bounds are each below $79$ times their RMS error, the clock bound is below $51/10$ times its RMS error, and the combined denominator exceeds $1/1600$. If $p,p'$ are two probability laws on admissible paths with the same registered terminal, then
+$$
+\|p-p'\|_2\le1600\sqrt{79^2(\delta_U^2+\delta_V^2)+(51/10)^2\delta_C^2+10\delta_J^2}.
+$$
+All four errors may thus be specified directly through finite phase observations. The conclusion is a quantitative equivalence and separation theorem for this native signed-state and logarithmic-clock model, conditional on the stated availability of scaled zero ordinates. It uses the common phase grid as a measurement mechanism for the geometric logarithmic clock and the transported frame history.
+
+### Weighting the measured base laws increases the admissible ordinate displacement
+
+The same ten joint state-phase pairs also admit a stronger weighted certificate. Write $D$ for the incidence matrix of the three base laws and $P$ for the unnormalized realified joint phases. For all 64 targets, the ideal least singular value of $[32D;P]$ exceeds $0.033$, and that of $[64D;P]$ exceeds $0.037$. The replay forms the exact integer Gram numerator of each weighted matrix with phase scale $S=2^{22}$ and factor scale $Q=2^{40}$. It verifies the absolute residual row sums below $Q^2/2^{20}$, with diagonal offsets $9Q^2/8192$ and $23Q^2/16384$ respectively. The resulting singular lower bounds include the phase quantization perturbation. For $H_{\rm gap}=100$ and $w\le1/500000$, the actual gain at weight 64 exceeds $1/140$. For stacked base-law Euclidean error $\epsilon$ this gives
+$$
+\|p-p'\|_2\le140\sqrt{64^2\epsilon^2+10\delta_J^2}.
+$$
+The weighting acts on the supplied error norm as well as the ideal gain. It extends the available ordinate displacement for the simultaneous noisy-law observation map.
+
+[state marginals](https://github.com/the-omega-institute/trureturing-experiments/blob/396a75f92ef6cd19b9fc5891defa222830c0975a/experiments/ch39-omega-research/replay/acute-state-marginal-phase-recovery.py) · [ordered clock phase frame](https://github.com/the-omega-institute/trureturing-experiments/blob/396a75f92ef6cd19b9fc5891defa222830c0975a/experiments/ch39-omega-research/replay/acute-ordered-clock-phase-frame.py) · [weighted joint phases](https://github.com/the-omega-institute/trureturing-experiments/blob/396a75f92ef6cd19b9fc5891defa222830c0975a/experiments/ch39-omega-research/replay/acute-weighted-joint-phase-recovery.py)
