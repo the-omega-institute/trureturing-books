@@ -300,6 +300,12 @@ $$
 | 八个沃尔什相位态的视界极限 | $\eta=1$ | $\rho_a=I_8/8$，$\mathcal{P}_{\mathrm{QM}}(1)=1/8$ | 外部单次读出最多以 $1/8$ 的概率辨识相位标签 |
 :::
 
+下面的解说短片将从 $\mathbb{F}_{64}$ 凯莱折叠空间、四元数中央凹重定心与有理贝尔阶梯，一路走通 $8 \times 8$ 世界算符 $\mathbf{\Omega}$ 的互补圆与五大死结消解模型：
+
+::: {.film src="folded-octarcon-world-operator"}
+**折叠八分弧元与世界算符（2 分 40 秒）。** 平直外推越往远场误差越剧：在 $r = 1, 4, 16$ 处平方杠杆间距暴涨至 $\frac{1}{4}, 4, 64$，`IEEE 754 binary64` 双精度浮点下 $(10^{20} + 1) - 10^{20} = 0$。改用凯莱折叠后，有理射影圆在非零极点 $[p : 0] \mapsto (-1, 0)$ 免除零闭合（[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）；远场点对 $(16,0,0)$ 与 $(1000,0,0)$ 的归一化折叠平方弦距仅为 $\frac{968256}{257000257} < \frac{1}{8}$，落入同一喉道仓，而腰点二阶射流 $\langle\frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）、八分原胞三射线格拉姆行列式 $\frac{1}{4}$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）与 $(2\sqrt{2})^2 = 8$（[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)）均由本版锁文件解析提交下的零公理 `OmegaMath` 内核验证。免除法四元数重定心完整保真重叠读数，毕达哥拉斯旋子沿有理贝尔阶梯 $\frac{14}{5}, \frac{82}{29}, \frac{478}{169}$（平方 $8 - \frac{4}{c^2}$）逼近固定典范两量子比特 CHSH 见证算符在半正定单位迹密度态上的紧最大值 $2\sqrt{2}$（[`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest)）。一枚 $8 \times 8$ 算符包含 $8$ 个对角槽与 $56$ 座非对角桥；完备正交记录测量的未读映射在 $\eta = 1$ 处构成正交幂等投影（[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)），而开区间 $0 < \eta < 1$ 的非幂等桥幅缩放插值模型在均匀种子上导出纯度 $\frac{1}{8} + \frac{7}{8}(1 - \eta)^2$ 与 $(1 - \eta)^2 + \eta(2 - \eta) = 1$（`手工推导`）；不在零光锥上的非零类空／类时闵氏向量（$q(x), q(y) \neq 0$）的共形反演距离律（[`conformalInv_diff_normSq`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq)）与 $M, r > 0$ 下 $R_{\mathrm{areal}} \ge 2M$ 的史瓦西喉道对合（[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）锚定喉道对称。片中世界算符、沃尔什时钟与穿喉反弹、`u64` 槽位掩码／编址格式及中央凹注意力树标为紫色 `MODEL`（含 $(3,4,5)$ 旋子阈值 $\eta_c^{(3,4,5)} = \frac{4}{7}$ 的手工推导），连续统爱因斯坦场方程、视界幺正性与大规模 `Octarcon-Transformer` 训练保持红色 `OPEN`。英语旁白，附中英文字幕。
+:::
+
 我们在第三十九章正文的收束处，对背景定理和上面的半捏合反例、百年量子引力文献脉络与开放前沿作最终四层认识论封账：
 
 ::: {.remark #rem-ch39-world-operator-epistemic-boundary title="第三十九章终极四层认识论审计：背景定理与部分转置反例、百年量子引力文献、世界算符模型与三大开放桥（文献结果 / MODEL / OPEN）"}
