@@ -269,7 +269,7 @@
   - [39.10 Geometric Grand Unification of General Relativity and Quantum Mechanics on the Quantum Prototile Q_Ω: 64 = 56 + 8 Dual Projection, the Purity–Curvature Master Identity, and the Singularity-Free Klein Horizon](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)
   - [39.11 Master Blueprint of the Octarcon ($\mathcal{Q}_\Omega$ / Klein64): Six-Tier Boundaryless Geometry–Quantum–Gravity Closure, Four-Context Nomenclature, and Holographic Dissection](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)
   - [39.12 Rational Folded-Octarcon Geometrodynamics (RFOG): Five-Axiom Foundation, Hilbert-90 Spinor Connection, and the Rational Bell–Tsirelson Law](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)
-  - [39.13 The $8 \times 8$ Rational World Operator $\mathbf{\Omega}$, Entanglement–Curvature Pythagorean Complementarity, and Dissolving Five Quantum-Gravity Impasses](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)
+  - [39.13 The $8 \times 8$ Rational World Operator $\mathbf{\Omega}$, the Entanglement–Curvature Circle, and Quantum-Gravity Models](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)
   - [39.14 The Indra–Taiji Klein-64 Folded-Octarcon Monad ($\mathfrak{I}_{64}$): Four-Tier Seven-Organ Complete Geometric Picture and Zero-Axiom Monadic Synthesis](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)
 
 # Coda and Appendices
