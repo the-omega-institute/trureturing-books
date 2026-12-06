@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e867cff4bfe1d3f084b7d7461d4bf0f88cc1d2ce",
-  "pinned_at": "2026-12-06T21:05:02Z",
+  "commit": "cc6fb426b8b2647fb19320eb1397e963b1fb87ee",
+  "pinned_at": "2026-12-06T21:57:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1875,14 +1875,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:e18a2711c03149f527a1ba648a8889b2e530a73cbb826ff651f6a3123ce5cc34",
+      "statement_id": "sha256:5f25952d478888179f54c42a6e353032d1477644766dcfe2412fa088fc38af32",
       "line": 154,
-      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
@@ -16881,6 +16876,71 @@
       "statement_id": "sha256:846b8c5c2764aaae3f3c358b45e88b196f7fc044ec2911a514bff09c6f8d53ef",
       "line": 135,
       "signature": "theorem flat_coordinates : (∃ e : fixedAlgebra coneMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × (Fin 2 × Fin 2 × Fin 2)) → ℚ), ∀ A i j s t d, e A (i,j,s,t,d) = A.val (i,(0,s)) (j,(d,t))) ∧ (∃ e : fixedAlgebra normalMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Corner) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,0) (j,d)) ∧ (∃ e : fixedAlgebra (id : Equiv.Perm Corner → _) ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Bool) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,(0,0)) (j,if d then (0,0) else (0,1)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.finite_readout_counts": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.finite_readout_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 217,
+      "signature": "theorem finite_readout_counts : (rotations.map (transcript trace fourReferences)).eraseDups.length = 24 ∧ (rotationClasses.map fun c => maxLeaves 2 (bucket c identity rotations)) = [1, 5, 3, 6, 5] ∧ fiberCounts trace = (18, 3) ∧ fiberCounts id = (18, 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.full_class_readout": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.full_class_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 340,
+      "signature": "theorem full_class_readout : (rotations.all fun a => rotations.all fun b => conjugate a b == (rotationClass a == rotationClass b)) = true",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.physical_class_readout": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.physical_class_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 202,
+      "signature": "theorem physical_class_readout : properActions.length = 24 ∧ (properActions.map induced).eraseDups.length = 24 ∧ (rotations.all fun g => compose g (inverse g) == identity && compose (inverse g) g == identity) = true ∧ (properActions.all fun a => rotations.contains (induced a)) = true ∧ (properActions.all fun a => trace (rotationClass (induced a)) == axisTrace a) = true ∧ (properActions.all fun a => properActions.all fun b => induced (mulAction a b) == compose (induced a) (induced b)) = true ∧ induced ⟨[0, 2, 1], [1, -1, 1]⟩ = x ∧ induced ⟨[2, 1, 0], [1, 1, -1]⟩ = y ∧ induced ⟨[1, 0, 2], [-1, 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.three_query_optimum": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.three_query_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 321,
+      "signature": "theorem three_query_optimum : (∀ strategy : Strategy 3, occupied rotations strategy ≤ 20) ∧ ∃ strategy : Strategy 3, occupied rotations strategy = 20",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantLoopOrder.shortest_references": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantLoopOrder",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantLoopOrder.shortest_references",
+      "kind": "theorem",
+      "statement_id": "sha256:7d0a7078113ae5e7024ad3d89262d67a201898657e48b4b645963e995d1e730e",
+      "line": 36,
+      "signature": "theorem shortest_references : (∀ r ∈ ([1, x, x.transpose, y, y.transpose] : List TangentMatrix), SameReadout (r * (x * y)) (r * (y * x))) ∧ (let r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
