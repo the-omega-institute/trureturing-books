@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f10bac97debc8b936e658b9a406164b7d64cc736",
-  "pinned_at": "2026-12-06T16:21:41Z",
+  "commit": "eab48622b0ac2b78660568646f5a9b0ff0c8fdb2",
+  "pinned_at": "2026-12-06T16:18:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18975,6 +18975,19 @@
       "statement_id": "sha256:d262113575d5c2b34079d92c043ec0b832cc8457866f21cdbfcc5bfd7e51e791",
       "line": 105,
       "signature": "theorem gramRankLE_iff_hasFeatureRank {M : Type*} (C : TernaryComparison M) (r : ℕ) : C.GramRankLE r ↔ C.HasFeatureRank r"
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation.result": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.DescentRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:efcd298882926eae9a3f3e5b449b24bf1f1aa2d0554fda539de4e4a2ff2818ce",
+      "line": 51,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff": {
       "module": "D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap",
