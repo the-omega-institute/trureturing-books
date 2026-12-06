@@ -816,3 +816,61 @@ $$
 For strictness, take an extremal polynomial for the larger of two positive values of $g$. Its squared weighted maximum for the smaller value is attained at a positive finite $r$, since its weighted tails vanish. Writing $g_1<g_2$ and denoting the larger-parameter extremizer by $p_{g_2}$, this point gives $J_{g_1}\le K_{g_1}(r)w(r)^2p_{g_2}(r)^2<K_{g_2}(r)w(r)^2p_{g_2}(r)^2\le J_{g_2}$.
 
 On compact positive intervals, the weights $\sqrt{K_g}w$ depend continuously on $g$, and approach $w$ as $g\to\infty$. Their tails against bounded coefficient polynomials are controlled by those of $w$. For $g\downarrow0$, use $K_g(r)/g\le \sqrt r/(16C_1)$. Against bounded coefficient polynomials the limiting amplitude weight has size $O(r^{3/4})$ near zero and $O(r^{-1/4})$ at infinity. This bounds both normalized tails uniformly, and on compact positive intervals $\sqrt{K_g/g}\,w$ converges to $r^{1/4}w/(4\sqrt{C_1})$. In all three limits, bounded normalized objective values bound the polynomial coefficients by interpolation at $k$ fixed positive points, where the limiting weight is positive. The constraint $|p(-1)|=1$ passes to subsequential limits. This gives a lower bound by the limiting optimum, and use of a fixed limiting extremizer gives the matching upper bound. The same interpolation bound and a constant competitor give positivity and finiteness of $J_{\mathrm{edge}}$.
+
+### Trial cost of calibrating a small normal component {#ou-native-signed-observer-calibration-trials}
+
+Write $a=n_E$ for the planar projection and $\gamma=\sqrt{1-\|a\|^2}$ for the magnitude of the normal component. Suppose $P_*>0$ and the even spectrum are known, and $\gamma_0\le\gamma\le2\gamma_0\le1/2$ for a known $\gamma_0>0$. The phase frame and admissible signed split are unknown. For $0<\epsilon\le1/8$, estimating $\gamma^2$ to relative error $\epsilon$ with failure probability at most $1/4$ takes order
+$$
+ \frac{1}{P_*\gamma_0^2\epsilon^2}
+$$
+trials. The upper bound uses Pauli directions in the plane. The lower bound permits adaptive classical choices of widths and the full filtered qubit with quantum memory.
+
+Choose a sufficiently large known width so that $v$ is at most a small constant times $\epsilon^2\gamma_0^4$. Positivity of the success state gives $t^2\le v$, so its projected conditional Bloch vector differs from $a$ by at most $2v+2\sqrt v$. This is at most a small constant times $\epsilon\gamma_0^2$ at the chosen width. The success probability $q=P_*(1+v)/2$ is known. Encode the two Pauli outcomes as $+1,-1$ and failures as zero. Dividing their empirical mean by $q$ estimates a conditional mean, with variance at most $1/(Nq)$ for $N$ trials.
+
+First use two fixed orthogonal directions and that variance bound to estimate the direction of $a$ to angular error at most a small constant times $\epsilon\gamma_0$, with probability at least $7/8$. Here $\|a\|\ge\sqrt3/2$, so Euclidean error of that order implies the same angular error. Chebyshev's inequality and a union bound give the desired probability with order $1/(P_*\gamma_0^2\epsilon^2)$ trials. Denote the resulting direction by $e$. Conditional on a successful first estimate, the conditional mean $\lambda$ along $e$ differs from $\|a\|$ by $O(\epsilon\gamma_0^2)$ with an arbitrarily small constant, using the squared angular error and the width bias. Hence $1-\lambda=O(\gamma_0^2)$.
+
+Now measure in direction $e$ on fresh trials. A negative successful outcome has probability $q(1-\lambda)/2=O(P_*\gamma_0^2)$. Its empirical frequency estimates $\lambda$ after multiplication by $-2/q$ and addition of one, with variance $O(\gamma_0^2/(NP_*))$. The same order of trials makes its error at most a small constant times $\epsilon\gamma_0^2$ with probability at least $7/8$. Clip the mean estimate to $[-1,1]$ and subtract its square from one. Since squaring on that interval is $2$-Lipschitz, the resulting estimate attains relative error $\epsilon$ by choosing the constants above, and the total failure probability is at most $1/4$.
+
+For the lower bound use symmetric splits and take two frames with $\gamma_1^2=\gamma_0^2$ and $\gamma_2^2=(1+4\epsilon)\gamma_0^2$. The gap between the allowed relative-error intervals is $2\epsilon(1-2\epsilon)\gamma_0^2>0$. Choose the Bloch axes with the same planar direction and on the same side of $E$. Their angle is $\arcsin\gamma_2-\arcsin\gamma_1$, which is $O(\epsilon\gamma_0)$ since $\gamma_2\le1/2$. At every width the conditional success states share their eigenvalues. Applying the corresponding qubit rotation to one factor of a purification gives overlap $\cos(\vartheta/2)$, where $\vartheta$ is the angle between the Bloch axes. The common failure block and $q\le P_*$, which follows from $u_x=\sqrt{x}/(x+1/4)\le1$ and hence $v\le1$, therefore bound the full one-trial root fidelity deficit by $O(P_*\epsilon^2\gamma_0^2)$ uniformly over widths. The [adaptive fidelity argument for signed detection](#ou-native-signed-coherent-trials) implies that distinguishing the two frames with both errors at most $1/4$ needs order at least $1/(P_*\epsilon^2\gamma_0^2)$ trials.
+
+### Optimal trial counts for planar phase readings {#ou-native-signed-observer-planar-trials}
+
+Fix the [coalescing cluster](#ou-native-signed-cluster-chebyshev), the known even zeta spectrum, the known success factor $P_*>0$, and the detection threshold $d$ of the cluster Chebyshev theorem. Write
+$$
+ A_X=\frac{dD_{\min}}{X^{k-1/2}\log X},
+ \qquad \nu_X=(\sqrt X\log X)^{-1}.
+$$
+In the planar experiment the unknown frame satisfies $\gamma=|n_\perp|\in[\gamma_0,2\gamma_0]$, $0<2\gamma_0\le1/2$. Widths and Pauli directions in the fixed plane $E$ may be chosen adaptively from the preceding classical record. For symmetric versus admissible cluster-supported signed splits with $\max_i|d_i|\ge d$, both errors at most $1/4$ require and can be achieved with
+$$
+ \Theta\!\left(\frac{1}{P_*A_X^2}\left(1+\frac{\nu_X}{\gamma_0^2}\right)\right)
+$$
+trials, uniformly in $\gamma_0$ as $X\to\infty$ for fixed $k$. Allowing arbitrary Pauli directions in three dimensions gives $\Theta(1/(P_*A_X^2))$ uniformly in the frame, including $\gamma=0$. The latter lower bound allows adaptive classical widths, retained qubits, and a final collective measurement. In the planar model at $\gamma=0$, the worst-case frame permits exact observational equality at all widths and directions even for nonzero signed displacements.
+
+**Planar upper bound.** Let $v$ and $t$ be the even and signed resolvent ratios, $q=P_*(1+v)/2$, $\alpha=(1-v)/(1+v)$ and $\beta=2t/(1+v)$. The conditional in-plane mean vector is $\alpha a+\beta m_E$ with $a=n_E$. Positivity gives $t^2\le v$. At a pilot width with $v\le c\gamma_0^2$ for a small fixed $c$, the mean vector differs from $a$ by at most $2v+2\sqrt v$. Since $\|a\|\ge\sqrt3/2$ and $q\ge P_*/2$, sampling two orthogonal axes to error of order $\gamma_0$ takes $O(1/(P_*\gamma_0^2))$ trials. Using independent signed outcomes with failure encoded as zero, the variance of each mean estimator is at most $1/(Nq)$. Chebyshev's inequality gives an estimated axis $e$ within $O(\gamma_0)$ of the direction of $a$, with failure probability at most $1/8$.
+
+Use the $k$ fixed Chebyshev widths and a large reference width $z_0$ where $v(z_0)\lesssim\min(\gamma_0^2,A_X^2)$, choosing the coefficient of $A_X^2$ arbitrarily small. Such widths exist since $v(z)\to0$. At every selected width $z_j$ the conditional mean along a direction $f$ minus $\alpha(z_j)/\alpha(z_0)$ times its reference mean is $[\beta(z_j)-\alpha(z_j)\beta(z_0)/\alpha(z_0)] f\cdot m_E$. The scalar factor vanishes under the null and is bounded below in absolute value by a fixed multiple of $A_X$ at some $j$ under every alternative, by the Chebyshev bound and $|t(z_0)|\le\sqrt{v(z_0)}$.
+
+In the true frame coordinates $m_E=(\gamma u_1,u_2)$ for some unit $u$. Indeed, the basis of $n^\perp$ consisting of the unit perpendicular direction in $E$ and its complement projects onto axes of length one and $\gamma$, respectively. The map to $(e\cdot m_E/\gamma_0,e^\perp\cdot m_E)$ has bounded entries and determinant of absolute value $\gamma/\gamma_0\ge1$, because the intervening rotation is through $O(\gamma_0)$. Its inverse has bounded norm. Thus one of the two scaled residuals has magnitude at least a constant times $A_X$.
+
+At the Chebyshev widths $v=O(\nu_X)$ by the [even-resolvent asymptotic](#ou-native-signed-joint-angular-crossover). With the pilot good, $1-e\cdot a=O(\gamma_0^2)$ and $|e\cdot m_E|=O(\gamma_0)$. Hence at every sampling width, including the reference, $1-\mu_e=O(v+\gamma_0^2+\gamma_0\sqrt v) =O(\nu_X+\gamma_0^2)$. Writing $F_-$ for the frequency of negative successes, the estimator $1-2F_-/q$ has variance $O((\nu_X+\gamma_0^2)/(NP_*))$ for the conditional mean along $e$. The ordinary perpendicular signed mean has variance $O(1/(NP_*))$. For the fixed number of widths and both directions, use fresh trials so, conditional on the pilot, a union bound gives error at most $1/8$ at precisions proportional to $\gamma_0 A_X$ and $A_X$, respectively. The scalar reference coefficients are bounded. Reject the null when an estimated magnitude exceeds half its guaranteed separation, choosing the individual mean accuracies so each residual error is less than that threshold.
+
+The resulting main cost absorbs the pilot uniformly. In fact $d\lesssim\sqrt X\log X$ by $d\le\mu(\{x_i\})\le(x_i+X)S_\mu(X)$, and $D_{\min}\lesssim X^{k-3/2}$ by the gap and $u_x$ bounds. Thus $A_X^2/\nu_X=O((\log X)/\sqrt X)=o(1)$.
+
+**Planar lower bound.** Use the same frame under both hypotheses and choose $m_E$ parallel to $a$ with length $\gamma_0$. Let the signed alternative be the admissible Chebyshev displacement. Its $|t(z)|=O(A_X)$ uniformly. For a planar direction whose angle with $a$ has cosine $c_e$, the one-trial chi-squared divergence from the symmetric law is
+$$
+ \frac{2P_*t(z)^2}{1+v(z)}
+ \frac{\gamma_0^2 c_e^2}{1-\alpha(z)^2(1-\gamma_0^2)c_e^2}.
+$$
+Indeed the two successful probabilities are $q(1\pm\mu_e)/2$, and the failure probability agrees. This expression is maximized at $|c_e|=1$. Since $0\le v\le1$ and $\gamma_0\le1/4$, the denominator there is bounded below by a constant times $v(z)+\gamma_0^2$. This gives the bound $O(P_*\gamma_0^2t(z)^2/(v(z)+\gamma_0^2))$ for every action.
+
+Write $S_2(z)=\sum_x u_x^2\mu(\{x\})/(x+z)$, so $v=S_2/S_\mu$. A single positive atom implies $S_2(z)\gtrsim(1+z)^{-1}$. The normalized Chebyshev polynomial has bounded coefficients and $\prod_i(r+x_i/X)\gtrsim(1+r)^k$, with $r=z/X$. Substituting $t=A_X w_X(r)p(r)$ gives
+$$
+ \frac{t(z)^2}{v(z)}
+ \lesssim A_X^2\frac{(\log X)^2}{X}
+ \frac{1+z}{S_\mu(z)(1+z/X)^2}.
+$$
+For $z\le X$, use $S_\mu(z)\ge S_\mu(X)\gtrsim\log X/\sqrt X$ and $1+z\le 2X$. For $z\ge X$, use $S_\mu(z)\gtrsim\log z/\sqrt z$ and $(1+z/X)^2\ge(z/X)^2$. Both cases give $O(A_X^2/\nu_X)$. Together with $t^2=O(A_X^2)$ this gives $t(z)^2/(v(z)+\gamma_0^2)\lesssim A_X^2/(\nu_X+\gamma_0^2)$ uniformly in widths.
+
+In the alternative-to-null direction the conditional KL divergence is bounded by chi-squared divergence. The action kernel conditioned on the same history is common to both hypotheses, so by the chain rule the total KL is at most the number of trials times this uniform per-action bound. Pinsker's inequality and the needed total variation of $1/2$ give the matching lower order. At $\gamma=0$, choosing $m_E=0$ gives exact equality directly.
+
+**Three-dimensional readout.** Take three fixed orthogonal Pauli axes at the same $k$ Chebyshev widths and at a reference width with $\sqrt{v(z_0)}$ a sufficiently small multiple of $A_X$. The same subtraction now reveals a residual vector parallel to the full unit $m$ and of norm at least a constant times $A_X$ at some $j$. At least one of the three coordinates is separated by that norm divided by $\sqrt3$. The signed-outcome variance bound and a union bound give $O(1/(P_*A_X^2))$ trials, without a pilot. The uniform $O(A_X)$ Chebyshev displacement and the [adaptive coherent root-fidelity bound](#ou-native-signed-coherent-trials) imply the lower order even with quantum memory and a collective final measurement.
