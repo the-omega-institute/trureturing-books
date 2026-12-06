@@ -13,58 +13,29 @@ $$
 \end{aligned}
 $$
 
-The six constructors of `AmplificationGate` are `.source`, `.sourceAdjoint`, `.coin`, `.coinAdjoint`, `.initializedReflection`, and `.goodReflection`, mapped by `gateMatrix` to $\mathrm{coinLift}(C)$, $\mathrm{coinLift}(C)^*$, $\mathrm{coinRotation}(q)$, $\mathrm{coinRotation}(q)^*$, $2 K K^* - I_{2l}$ ($K = \mathrm{coinEmbed}(J)$), and $I_{2l} - 2\,\mathrm{coinGood}(P)$. `evaluateWord J C P q w` maps `gateMatrix` over $w$ and takes `List.prod` (rightmost gate acts first); `reflectionBlock` is `[.coin, .source, .initializedReflection, .sourceAdjoint, .coinAdjoint, .goodReflection]`; `amplificationWord 0` is `[.coin, .source]` and `amplificationWord (n+1)` prepends `reflectionBlock` on the left; and `sourceQueries w` counts occurrences of `.source` plus `.sourceAdjoint` (with $w = [\mathrm{.source}]$ when $p = 1$).
+In this $2l$-dimensional lifted space, six elementary gates — the lifted source $C_{\mathrm{lift}}$, its adjoint $C_{\mathrm{lift}}^*$, the coin rotation $R(q)$, its adjoint $R(q)^*$, the reflection $2KK^* - I_{2l}$ about $K = \mathrm{coinEmbed}(J)$, and the target reflection $I_{2l} - 2P_{\mathrm{good}}$ — assemble each reflection block and the $n$-step amplification word $w$ (reducing to the single gate $C_{\mathrm{lift}}$ when $p = 1$, rather than $2n + 1$). Let $\mathrm{sourceQueries}(w)$ count occurrences of the source and its adjoint in $w$:
 
 ::: {.corollary #cor-exact-source-query-count title="Exact Coherent Amplitude Amplification and Source-Query Upper Bound" lean="D5/S3/Quantum/Recovery/CoherentUniformAmplification.exact_coherent_amplification"}
-Let $s, l$ be finite index types with decidable equality, and let $J \in M_{l \times s}(\mathbb{C})$, $C, P \in M_{l \times l}(\mathbb{C})$, and $p \in \mathbb{R}$ satisfy
+Let $s, l$ be finite index sets, and let $J \in M_{l \times s}(\mathbb{C})$, $C, P \in M_{l \times l}(\mathbb{C})$, and $p \in (0, 1]$ satisfy $J^* J = I_s$, $C^* C = I_l$, $P^* = P = P^2$, and $(PCJ)^*(PCJ) = p I_s$. Set
 
 $$
-J^* J = 1, \quad C^* C = 1, \quad P^* = P, \quad P^2 = P, \quad
-\bigl(P(CJ)\bigr)^*\bigl(P(CJ)\bigr) = (p : \mathbb{C}) \bullet (1 : M_s(\mathbb{C})), \quad 0 < p \le 1.
+n := \Bigl\lceil \frac{\pi}{4\arcsin\sqrt{p}} - \frac{1}{2} \Bigr\rceil_+, \qquad
+r := \sin^2\Bigl(\frac{\pi}{4n + 2}\Bigr), \qquad
+q := \frac{r}{p},
 $$
 
-Let
+and let $V = U_w\,\mathrm{coinEmbed}(J)$ be the output of the resulting amplification word $w$. Then:
 
-$$
-\begin{aligned}
-n &:= \Bigl\lceil \frac{\pi}{4\arcsin(\sqrt{p})} - \frac{1}{2} \Bigr\rceil_+, &\qquad
-r &:= \sin^2\Bigl(\frac{\pi}{4(n : \mathbb{R}) + 2}\Bigr), \qquad q := \frac{r}{p}, \\
-w &:= \text{if } p = 1 \text{ then } [\mathrm{AmplificationGate.source}] \text{ else } \mathrm{amplificationWord}(n), \\
-V &:= \mathrm{evaluateWord}(J, C, P, q, w) \cdot \mathrm{coinEmbed}(J).
-\end{aligned}
-$$
-
-Then all six clauses hold:
-
-1. **Exact target hit**: $V = \mathrm{coinEmbed}\bigl(\mathrm{success}(CJ, P, p)\bigr)$;
-2. **Zero failure block**: $\bigl(1 - \mathrm{coinGood}(P)\bigr) V = 0$;
-3. **Kronecker reference identity**: for every type $z$ and matrix $R \in M_z(\mathbb{C})$,
-
+1. **Exact target hit with zero failure block**: $V = \mathrm{coinEmbed}\bigl(\mathrm{success}(CJ, P, p)\bigr)$, $(I_{2l} - P_{\mathrm{good}})V = 0$, and $V \otimes_{\mathrm{K}} R = \mathrm{coinEmbed}(\mathrm{success}(CJ, P, p)) \otimes_{\mathrm{K}} R$ for every reference matrix $R$;
+2. **Word unitarity and explicit source-query bound**: $U_w^* U_w = I_{2l}$ and
    $$
-   V \otimes_{\mathrm{K}} R = \mathrm{coinEmbed}\bigl(\mathrm{success}(CJ, P, p)\bigr) \otimes_{\mathrm{K}} R;
+   \mathrm{sourceQueries}(w) \le \frac{\pi/2 + 2}{\sqrt{p}};
    $$
-
-4. **Source-query upper bound**:
-
-   $$
-   \bigl(\mathrm{sourceQueries}(w) : \mathbb{R}\bigr) \le \frac{\pi/2 + 2}{\sqrt{p}};
-   $$
-
-5. **Unitarity of the evaluated word**: $\bigl(\mathrm{evaluateWord}(J, C, P, q, w)\bigr)^* \cdot \mathrm{evaluateWord}(J, C, P, q, w) = 1$;
-6. **Branch parameters**: if $p = 1$, then $\mathrm{sourceQueries}(w) = 1$; otherwise ($0 < p < 1$),
-
-   $$
-   \begin{aligned}
-   &0 < r \;\land\; r \le p \;\land\; r < 1 \;\land\; 0 < q \;\land\; q \le 1 \\
-   &\land\; \bigl(2(n : \mathbb{R}) + 1\bigr)\arcsin(\sqrt{r}) = \frac{\pi}{2} \;\land\; \mathrm{sourceQueries}(w) = 2n + 1 \\
-   &\land\; \bigl(\mathrm{coinRotation}(q)\bigr)^* \mathrm{coinRotation}(q) = 1 \\
-   &\land\; \mathrm{success}\Bigl(\bigl(\mathrm{coinRotation}(q)\cdot\mathrm{coinLift}(C)\bigr)\cdot\mathrm{coinEmbed}(J),\, \mathrm{coinGood}(P),\, r\Bigr) = \mathrm{coinEmbed}\bigl(\mathrm{success}(CJ, P, p)\bigr).
-   \end{aligned}
-   $$
+3. **Branch parameters**: when $p = 1$, $\mathrm{sourceQueries}(w) = 1$; when $0 < p < 1$, we have $0 < r \le p < 1$, $0 < q \le 1$, unitarity of $R(q)$, $(2n + 1)\arcsin\sqrt{r} = \frac{\pi}{2}$, $\mathrm{sourceQueries}(w) = 2n + 1$, and the modified preparation's normalized success block equals $\mathrm{coinEmbed}(\mathrm{success}(CJ, P, p))$.
 :::
 
 ::: proof
-When $p = 1$, $w = [\mathrm{.source}]$ uses $1$ source query and $\mathrm{coinLift}(C)\cdot\mathrm{coinEmbed}(J) = \mathrm{coinEmbed}(\mathrm{success}(CJ, P, 1))$. When $0 < p < 1$, choosing $n = \lceil \frac{\pi}{4\arcsin\sqrt{p}} - \frac{1}{2}\rceil_+$ ensures $0 < r = \sin^2(\frac{\pi}{4n+2}) \le p < 1$ and $0 < q = r/p \le 1$. The modified preparation $U_q = (\mathrm{coinRotation}(q)\cdot\mathrm{coinLift}(C))\cdot\mathrm{coinEmbed}(J)$ has success Gram matrix $q p I_s = r I_s$ and normalized success block $\mathrm{coinEmbed}(\mathrm{success}(CJ, P, p))$. Since $(2n + 1)\arcsin(\sqrt{r}) = \frac{\pi}{2}$, applying [@thm-grover-uniform-rotation] to $U_q$ at step $n$ gives $\sin(\pi/2) = 1$ and $\cos(\pi/2) = 0$, proving $V = \mathrm{coinEmbed}(\mathrm{success}(CJ, P, p))$ and $(1 - \mathrm{coinGood}(P))V = 0$. Finally, $\mathrm{amplificationWord}(n)$ contains $1 + 2n$ occurrences of `.source` and `.sourceAdjoint`, and $n < \frac{\pi}{4\arcsin\sqrt{p}} + \frac{1}{2}$ with $\arcsin\sqrt{p} \ge \sqrt{p}$ bounds $2n + 1 \le \frac{\pi/2 + 2}{\sqrt{p}}$. The full proof is checked by the Lean kernel.
+When $p = 1$, a single application of $C_{\mathrm{lift}}$ satisfies all clauses ($1 \le \pi/2 + 2$). When $0 < p < 1$, the ceiling choice of $n$ ensures $0 < r = \sin^2(\frac{\pi}{4n+2}) \le p < 1$ and unitarity of $R(q)$; the modified preparation has success Gram matrix $qpI_s = rI_s$ and the same success block, and $(2n+1)\arcsin\sqrt{r} = \frac{\pi}{2}$ lets [@thm-grover-uniform-rotation] zero out the failure block at step $n$. The word makes $2n + 1$ source queries, and $n < \frac{\pi}{4\arcsin\sqrt{p}} + \frac{1}{2}$ with $\arcsin\sqrt{p} \ge \sqrt{p}$ gives $2n + 1 \le \frac{\pi/2 + 2}{\sqrt{p}}$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.figure src="ch16-slowed-steps"}
@@ -118,13 +89,7 @@ Each row satisfies $0 < q \le 1$, $(2n+1)\arcsin\sqrt{r} = \pi/2$, and $2n + 1 \
 3. **Scaling of the group commutator**: In $\exp(A)\exp(B)\exp(-A)\exp(-B) = \exp([A, B] + O(\norm{A}^3 + \norm{B}^3))$, choosing $A, B = O(\sqrt{\varepsilon})$ produces a correction $[A, B]$ of order $O(\varepsilon)$ with residual $O(\varepsilon^{3/2})$ (one must never misstate the commutator as linear in an $O(\varepsilon)$ step).
 4. **Nonzero worst-case finite-$L$ residual**: The Solovay–Kitaev theorem is an asymptotic scaling theorem as $\varepsilon \to 0$; while discrete gate words already belonging to $\mathcal{W}_{\le L}$ (such as $I, H, T$) trivially have zero error at depth $L$, the worst-case covering radius across the continuous group or sphere remains strictly positive ($\varepsilon_L > 0$) at every finite word length $L < \infty$, so worst-case target gates outside $\mathcal{W}_{\le L}$ always incur a nonzero compilation residual; nor does the theorem equate the single-state $S^2$ covering radius $\varepsilon_L$ with full $\mathrm{SU}(2)/\mathrm{PU}(2)$ operator compilation.
 
-**Optimal Bloch-sphere coverage along one gate sequence (`manual derivation`, using `Literature`).** From any Bloch ray there is an infinite sequence of $\{H,T\}$ gates whose rays at steps $1$ through $N$ have directional correlation deficit $\varepsilon_N=\max_{v\in S^2}(1-\max_{1\le j\le N}\langle v,u_j\rangle)=O(N^{-1})$. The angular covering radius is $\arccos(1-\varepsilon_N)=\Theta(N^{-1/2})$. Caps of area $2\pi\varepsilon_N$ centered at the visited rays must cover area $4\pi$, so $\varepsilon_N\ge2/N$ even if inverse gates are allowed.
-
-In the rotation representation, $T$ and $HTH^{-1}$ rotate around the $z$ and $x$ axes through $\pi/4$. The product of their standard spin lifts has trace $2\cos^2(\pi/8)=1+\sqrt2/2$. Its quadratic field norm is $1/2$, so the trace cannot be an algebraic integer and the product has infinite order. Its powers are dense in the rotations about its axis, which has nonzero $x,z$ components. Conjugating by $T$ gives rotations about a second, nonparallel axis. Their generators and Lie bracket span the rotation Lie algebra, so the closure of the lifts $iH,e^{-i\pi/8}T$ is $\mathrm{SU}(2)$. Their entries are algebraic, so the Bourgain–Gamburd spectral gap applies (Literature, [paper](https://arxiv.org/abs/1108.6264)). The orbit map pushes Haar probability to uniform sphere probability $\mu$. The symmetric average of the gates and their inverses, averaged equally with identity, gives a positive self-adjoint Markov operator $P$ with norm at most $\rho<1$ on mean-zero functions.
-
-For an angular target cap of radius $0<r\le1/2$, let $B_k$ be the union of preimages by words of length at most $k$. If $b=\mu(B_k)$, support of $P1_{B_k}$ in $B_{k+1}$ and Cauchy–Schwarz give $b^2\le\mu(B_{k+1})[b^2+\rho^2 b(1-b)]$. Hence $\mu(B_k)\ge\min(1/2,cr^2\lambda^k)$ with $\lambda=2/(1+\rho^2)>1$ and $c>0$. A stationary walk with $L$ positions avoids a set of area $b$ with probability at most $\exp(-(1-\rho)b(L-1))$. For functions supported in its complement the squared mean is at most $(1-b)$ times the squared norm, so the compression of $P$ has norm at most $1-(1-\rho)b$. There is also a word of length $O(\log(1/r))$ from any start into any target cap. Use two caps of radius $r/3$ and equal area $b'\asymp r^2$ about start and target. The $k$-step transfer inner product is at least $(b')^2-\rho^k b'>0$ when $\rho^k<b'$, giving a word that sends the starting center within $2r/3$ of the target.
-
-Use an angular $r$-net with $O(r^{-2})$ targets and $L=\lceil r^{-2}\rceil$ stationary reference positions. The expected shortest detour from any of those positions to each target cap is bounded. The probability of needing more than $k$ steps is at most $\exp(-c_1\lambda^k)$ until the preimages cover half the area, then at most $\exp(-c_2L)$, and the detour length is at most $O(\log(1/r))$. Summing expectations gives a reference path with total detour length $O(r^{-2})$. Delete its identity steps and insert each detour and its reverse inverse at the corresponding reference position. Steer the actual start within $r$ of the reference start. Isometries keep the discrepancy at most $r$ throughout, so the word covers the sphere to angular radius $3r$. On rays $H^2=I$ and $T^8=I$, so replacing every $T^{-1}$ with $T^7$ gives a word at most $7$ times as long. First apply $HH$ to count the starting ray, then concatenate stages of radius $r=2^{-j}$ for $j\ge1$, padding each with $HH$ to at least $4^j$ steps. At the end of stage $j$ the deficit is at most $1-\cos(3\cdot2^{-j})=O(4^{-j})$. Until the next stage ends the total length is $O(4^{j+1})$ and the deficit can only decrease, giving the bound for all prefixes. Every step of the resulting sequence is an actual $H$ or $T$ gate. See Paper I's *Coverage along one gate sequence*.
+5. **Optimal Bloch-sphere coverage along one $\{H, T\}$ sequence (hand derivation using spectral-gap literature)**: From any Bloch ray, there exists an infinite forward $\{H, T\}$ gate sequence whose first $N$ visited rays achieve directional correlation deficit $\varepsilon_N = \max_{v \in S^2}(1 - \max_{1 \le j \le N}\langle v, u_j\rangle) = O(N^{-1})$ (angular covering radius $\Theta(N^{-1/2})$), matching the cap-area lower bound $\varepsilon_N \ge 2/N$ up to constants. The algebraic lifts $iH$ and $e^{-i\pi/8}T$ generate a dense subgroup of $\mathrm{SU}(2)$ with a Bourgain–Gamburd spectral gap $\rho < 1$ on $S^2$ ([arXiv:1108.6264](https://arxiv.org/abs/1108.6264)), enabling dyadic stages at radius $r = 2^{-j}$ built from $O(r^{-2})$ reference walks and short detours (eliminating inverses via $H^2 = I$ and $T^{-1} = T^7$) so every prefix satisfies the optimal scaling.
 :::
 
 ::: {.viz src="gate-word-polytope" preset="shrink" height="500"}

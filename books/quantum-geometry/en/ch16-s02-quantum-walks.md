@@ -44,15 +44,15 @@ The next lemma (whose source header is `theorem result : claim`) proves that for
 
 
 ::: {.lemma #lemma-symmetric-coin-walk title="The Symmetric Coin Maximizes Multi-Mode Geometric Entanglement in the Cycle Hadamard Walk" lean="D5/S3/Quantum/Walks/SymmetricCoinMaximalWalkEntanglement.result"}
-Unfolding `claim` in the declaration `theorem result : claim`: for every $p \in \mathbb{N}$ with $1 \le p$ (supplying `NeZero p`), every step count $n \in \mathbb{N}$, and every coin spinor $c : \mathrm{Fin}\,2 \to \mathbb{C}$ satisfying `UnitSpinor c`,
+For every cycle length $p \ge 1$, every step count $n \in \mathbb{N}$, and every unit coin spinor $c \in \mathbb{C}^2$ ($|c_0|^2 + |c_1|^2 = 1$), the circularly polarized symmetric coin $c_* = (1/\sqrt{2},\, i/\sqrt{2})$ maximizes single-excitation multi-mode geometric entanglement:
 
 $$
-\mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, c)\bigr) \le \mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, \mathrm{cStar})\bigr).
+\mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, c)\bigr) \le \mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, c_*)\bigr).
 $$
 :::
 
 ::: proof
-In `SymmetricCoinMaximalWalkEntanglement`, `walk_linearity` and `walk_reflection` establish `walk_pair_probabilities`: for every site $x \in \mathrm{ZMod}\,p$ and every unit coin $c$, the mirror mode pair $(0, x)$ and $(1, -x)$ has fixed total probability $|\mathrm{walkState}(p, n, c)(0, x)|^2 + |\mathrm{walkState}(p, n, c)(1, -x)|^2 = a^2 + b^2$, while the circularly polarized coin $\mathrm{cStar} = (1/\sqrt{2}, i/\sqrt{2})$ equalizes the two weights to $(a^2 + b^2)/2$. Applying the fixed-sum pair-balancing lemmas `pair_balancing` and `pair_average_le` across all pairs $((0, x), (1, -x))$ proves $\mathrm{gMax}\bigl(\mathrm{walkState}(p, n, \mathrm{cStar})\bigr) \le \mathrm{gMax}\bigl(\mathrm{walkState}(p, n, c)\bigr)$, and subtracting from $1$ yields $\mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, c)\bigr) \le \mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, \mathrm{cStar})\bigr)$. The full proof is checked by the Lean kernel.
+By linearity and real reflection symmetry of the walk, the mirror mode pair $(0, x)$ and $(1, -x)$ carries a fixed total occupation probability across all unit coins $c$, while $c_*$ splits every mirror pair into two equal weights. Applying fixed-sum pair balancing across all pairs shows that $c_*$ minimizes the maximum product-state overlap $\mathrm{gMax}$ and hence maximizes $1 - \mathrm{gMax}$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.viz src="walk-spreading" preset="coin" height="500"}
@@ -68,7 +68,7 @@ Two strict boundaries apply to [@lemma-symmetric-coin-walk]:
 :::
 
 ::: {.remark #rem-qsvt-walks-literature title="Full QSVT Realizability and the Glued-Trees Separation (Literature Result, Not Formalized in This Book)"}
-**Literature result, not formalized in this book.** This note records the full literature statements for QSVT and quantum walks. The sufficiency direction of Theorem 3 in the rotation convention, and signed-circle factorization of the same completion, are formalized separately below in [@thm-polynomial-phase-synthesis] and [@thm-signed-circle-phase-factorization]. The full iff characterization, real-part circuits, and query semantics stated here retain their literature status; complex-polynomial lifting on arbitrary raw projected unitaries is treated separately in [@thm-projected-unitary-polynomial-lifting] and [@thm-native-phase-projected-lifting]. Haah's complete ordered Laurent-loop factorization appears separately in [@thm-haah-laurent-factorization].
+**Literature result, not formalized in this book.** This note records the full literature statements for QSVT and quantum walks. The sufficiency direction of Theorem 3 in the rotation convention, signed-circle factorization of the same completion, and complex-polynomial lifting on arbitrary raw projected unitaries are formalized separately in [Appendix L](appendix-l.md) ([@thm-polynomial-phase-synthesis], [@thm-signed-circle-phase-factorization], [@thm-projected-unitary-polynomial-lifting], and [@thm-native-phase-projected-lifting]); Haah's ordered Laurent-loop factorization appears below in [@thm-haah-laurent-factorization]. The full iff characterization, real-part circuits, and query semantics stated here retain their literature status.
 
 1. **Quantum Singular Value Transformation (QSVT): complex unitary completion versus real-polynomial extraction** (A. Gilyén, Y. Su, G. H. Low, and N. Wiebe, *Quantum singular value transformation and beyond: exponential improvements for quantum matrix arithmetics*, Proc. 51st ACM STOC, 193–204, 2019, [10.1145/3313276.3316366](https://doi.org/10.1145/3313276.3316366), Theorem 3 and Theorem 17 / Corollary 18): Given a block encoding $\tilde{\Pi} U \Pi = A$ ($\norm{A}_{\mathrm{op}} \le 1$), the literature distinguishes two levels of polynomial realizability:
    - **Direct two-dimensional complex QSP (Theorem 3)**: A pair of complex polynomials $(P_{\mathrm{c}}, Q_{\mathrm{c}}) \in \mathbb{C}[x]^2$ is realized directly as the matrix entries of a single phase-modulated sequence $U_{\Phi}(x)$ if and only if $\deg(P_{\mathrm{c}}) \le d$, $\deg(Q_{\mathrm{c}}) \le d - 1$, $P_{\mathrm{c}}$ has parity $d \bmod 2$, $Q_{\mathrm{c}}$ has opposite parity $(d - 1) \bmod 2$, and $|P_{\mathrm{c}}(x)|^2 + (1 - x^2)|Q_{\mathrm{c}}(x)|^2 = 1$ for all $x \in [-1, 1]$.
@@ -101,30 +101,7 @@ Factors appear from left to right in increasing order of $k$, and equality is co
 :::
 
 ::: proof
-**Why can the last factor be peeled off?** Haah's Definition 1 defines the coefficient adjoint as $F^{\dagger}(t)=\sum_j C_j^{\dagger}t^j$, without reversing exponents. Thus on the unit circle $F(\eta)^*=F^{\dagger}(\eta^{-1})$, generally not $F^{\dagger}(\eta)$. The infinitely many circle values promote unitarity and determinant relations to Laurent identities: multiply each entry by a sufficiently large power of $t$, and an ordinary polynomial vanishing at infinitely many points has all coefficients zero. For $n>0$, comparison of the extreme coefficients gives
-
-$$
-\begin{aligned}
-\det C_n&=\det C_{-n}=0,\\
-C_{-n}^{\dagger}C_n&=0,\qquad C_nC_{-n}^{\dagger}=0.
-\end{aligned}
-$$
-
-Every nonzero endpoint matrix therefore has rank one. The paper uses these relations to select the unique terminal projector $P$ satisfying $C_n(I-P)=0$ and $C_{-n}P=0$. In the branch $n>0$ and $C_n\ne0$, projection onto the row space of $C_n$ gives
-
-$$
-P=P_n=\frac{C_n^{\dagger}C_n}{\Tr(C_n^{\dagger}C_n)}.
-$$
-
-The denominator is strictly positive in this branch; the constant case does not use this formula. If the nonzero negative endpoint is used instead, the paper's parallel argument selects the complementary projector from the row space of $C_{-n}$, satisfying the same two cancellation conditions. The original disjunction therefore needs no additional positive-endpoint assumption.
-
-Set $G(t)=F(t)\bigl(t^{-1}P+t(I-P)\bigr)=F(t)E_P(t)^{-1}$. With coefficients outside the support understood to be zero, multiplication gives the update
-
-$$
-G_j=C_{j+1}P+C_{j-1}(I-P).
-$$
-
-The two cancellation conditions remove the $t^{n+1}$ and $t^{-n-1}$ terms, and parity reduces the degree bound to $n-1$; the circle values remain in $\mathrm{SU}(2)$. The degree is exactly $n-1$: a smaller degree would contradict the actual degree $n$ of $F$ through $F=GE_P$ and $\deg F\le\deg G+1$. Induction on $G\in\mathcal{E}_{n-1}$ then reconstructs the list by appending $P_n=P$ on the right. In any decomposition of length exactly $n$, the terminal projector must satisfy those same endpoint cancellation conditions and is uniquely determined by a nonzero endpoint. Repeated peeling establishes uniqueness of the entire ordered list and residual constant. The full proof is checked by the Lean kernel.
+Writing the coefficient adjoint $F^\dagger(t) = \sum_j C_j^\dagger t^j$, unit-circle values satisfy $F(\eta)^* = F^\dagger(\eta^{-1})$, and the infinitely many $\mathrm{SU}(2)$ values promote unitarity and determinant relations to coefficientwise Laurent identities. For $n > 0$, extreme coefficients obey $\det C_n = \det C_{-n} = 0$ and $C_{-n}^\dagger C_n = C_n C_{-n}^\dagger = 0$, so any nonzero endpoint has rank one and uniquely determines a rank-one orthogonal projector $P$ satisfying $C_n(I - P) = 0$ and $C_{-n}P = 0$ ($P = C_n^\dagger C_n / \Tr(C_n^\dagger C_n)$ when $C_n \neq 0$, or the complementary projector from $C_{-n}$'s row space when $C_{-n} \neq 0$). Setting $G(t) = F(t)E_P(t)^{-1}$ updates coefficients by $G_j = C_{j+1}P + C_{j-1}(I - P)$; cancellation removes $t^{\pm(n+1)}$ while preserving unit-circle $\mathrm{SU}(2)$ values, giving $G \in \mathcal{E}_{n-1}$ of actual degree $n - 1$. Induction on $n$ gives existence, and because the terminal projector of any length-$n$ factorization must obey the same endpoint cancellations, repeated peeling gives uniqueness of both the ordered list and $E_0$. The full proof is checked by the Lean kernel.
 :::
 
 For example, expansion using $P(I-P)=0$ gives $E_P(t)E_{I-P}(t)=I$: artificially padded lists do not have the stated uniqueness.
