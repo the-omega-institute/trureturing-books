@@ -665,3 +665,19 @@ The first-failure classification fixes the same four pairs on this patch. Each o
 The weight $w$ changes by at most $4\varepsilon$ as well, by bounding each of its two inner-product changes by $2\varepsilon$. For the two actual frequencies $\theta'_1,\theta'_2$, the change in the realified phase matrix before volume weighting is at most $8\varepsilon\sqrt{(\theta'_1)^2+(\theta'_2)^2}$. Each diagonal volume factor has magnitude at least $129/1000-4\varepsilon$. Inserting $\varepsilon=1/22000$ and the same $G\le 1/1000$ in these bounds proves gain greater than $16/125$ uniformly on the patch.
 
 [Critical-line orientation replay](https://github.com/the-omega-institute/trureturing-experiments/blob/b6647ef7775edb39885ab7f3b7c81804ba8d9314/experiments/ch39-omega-research/replay/acute-heap-orbit-first-failure-spectral.py)
+
+## The closest orientation failure outside the first quadric
+
+For the registered probe $\hat p=(1,2,4,17)/\sqrt{310}$, consider only strictly acute native three-gate paths. Outside the first failure quadric $q^{\mathsf T}Bq=0$, the closest probe where the unsigned Gram law loses orientation is a single algebraic point. Its chordal distance is $0.0205745913644\ldots$. Terminals 23 and 40 each have one Gram class with two opposite orientations there. Their normalized oriented volumes are approximately $\pm0.243621730925$.
+
+On the closed chordal ball of radius $R=21/1000$, the replay bounds each adjacent overlap below zero whenever the tangent-gradient estimate certifies that it cannot reach zero from its negative registered value. It then screens the remaining route pairs using the same estimate for overlap differences and discards pairs with identically equal volume polynomials. The survivors give 80 pairs on 13 systems of homogeneous quadratics. Three of those systems contain $q^{\mathsf T}Bq$. For nine others, a linear combination of the quadratics has a certified nonzero value throughout the ball. To check this, apply the same sphere estimate with $\|S\|_2$ bounded by the maximum absolute row sum of the symmetric matrix of the combination. The final system has four route pairs.
+
+Every point of the ball has positive fourth coordinate. In the chart $(a,b,z,1)$ the ball implies $1/5<z<27/100$. Exact lexicographic elimination gives the basis $296a+P(z),888b+Q(z),F(z)$, where
+$$
+F(z)=z^8-14z^7+40z^6+110z^5-66z^4-50z^3-8z^2+2z+1.
+$$
+The replay lists both coordinate polynomials $P,Q$ and verifies the entire basis against the three original quadratics. Sturm root counting gives exactly one root in that interval. Its rational isolation interval is $(0.255752488558956,0.255752488558959)$. Taking $(a,b,z)=(-P(z)/296,-Q(z)/888,z)$ and normalizing gives the claimed probe. A ball-arithmetic enclosure certifies that it is inside the screening ball and has $q^{\mathsf T}Bq<0$. Two of the four route pairs are excluded by a strictly negative adjacent overlap. The others are strictly acute with opposite volume signs. Any closer failure outside the first quadric would lie in the screening ball, where this is the only such point.
+
+With the unsigned Gram law fixed, the residual dimension is one at each of the two terminals. The expectation of signed volume recovers this single mass difference with gain greater than $243/1000$. The same gain is obtained by using the complex expectation of signed volume times $e^{i\theta w}$ at either of the preceding critical-line ordinates, since the two paths have a common $w$ and the phase has unit modulus.
+
+[Exact elimination and oriented-route replay](https://github.com/the-omega-institute/trureturing-experiments/blob/976f4ac6be8ad37dc4251de686360d2284051aba/experiments/ch39-omega-research/replay/acute-heap-orbit-next-failure.py)
