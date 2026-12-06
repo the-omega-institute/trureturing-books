@@ -638,3 +638,30 @@ $$
 A unit vector on the quadric has squared norm $1/2$ in each eigenspace. Aligning its two components with those of $p$ gives the maximizing cosine, since the squared norm imbalance of the normalized $p$ is $8/(310\sqrt6)$ in magnitude.
 
 [Exact first-failure replay](https://github.com/the-omega-institute/trureturing-experiments/blob/897caad1570eb7c452067fb862ee67a49c0436c1/experiments/ch39-omega-research/replay/acute-heap-orbit-first-failure.py)
+
+## Two critical-line ordinates recover the first lost orientations
+
+At the closest failure probe, fix the terminal and the unsigned Gram law. For terminals 3, 19, 44 and 60, exactly four Gram classes split into two opposite orientations, with two acute routes in each such class. All other Gram classes have a single orientation. With unit probe $x$ and ordered route $(x,U,V,r)$, put $w=\langle x,V\rangle-\langle U,r\rangle$ and $D=\det(x,U,V,r)$. The exact field replay reduces all Gram numerators modulo $\lambda^2-465\lambda+6$, where $\lambda=6t$. The four split classes have $w=-1,-1/2,1/2,1$. Their volume magnitudes share a value $v$ within each terminal, with $v>129/1000$ in all four cases.
+
+In the four classes write $\delta_j=m_{j,+}-m_{j,-}$ for the signed excess. With the unsigned totals fixed, flipping mass between the two orientations in each class gives four independent directions. This remains true after supplying any statistics that depend only on the Gram labels. At any fixed law with positive masses on both orientations in all four classes, fewer than four scalar linear expectations leave a nonzero perturbation with the same observations. Conversely, the real expectations of $D$ times
+$$
+1,\qquad \frac{7w-4w^3}{3},\qquad \frac{8w^2-5}{3},\qquad 4w^3-3w
+$$
+act on $\delta$ by $v$ times a four-by-four Hadamard matrix, up to contributions fixed by the Gram law. The gain is $2v$. This is optimal for four such multipliers bounded in magnitude by one on the four split classes, since the squared Frobenius norm of any resulting matrix is at most $16v^2$. The multipliers can be clipped to $[-1,1]$ on the rest of the catalogue without changing this gain.
+
+Two complex readings suffice. Consider the expectations of $D e^{i\theta w}$ at ideal angles $2\pi/3$ and $4\pi/3$. On the four nodes the cosine rows are mutually orthogonal with norm $1$, the sine rows are mutually orthogonal with norm $\sqrt3$, and even rows are orthogonal to odd rows. The least real singular value on $\delta$ is $v$. If both angles have errors at most $G$, the Frobenius norm of the perturbation is at most $vG\sqrt{2\sum_j w_j^2}=vG\sqrt5$. Thus the gain remains at least $v(1-\sqrt5 G)$.
+
+For the frozen RH input and the registered zero-gap bound of $100$, both angles can be replaced by scaled positive critical-line ordinates at every width $s\le1/50000$ with $G\le50s$. At the width $1/50000$ itself the replay additionally encloses positive Hardy $Z$ at $104719.5$ and $209439.5$ and negative Hardy $Z$ at $104720$ and $209440$. Each interval therefore contains a critical-line ordinate, and either interval gives displacement less than $1/50000$ at its corresponding angle. In both cases the gain exceeds $16/125$. With an exact Gram law and joint Euclidean reading error $\eta$, the error in the signed excess vector is at most $(125/16)\eta$. Two complex observations attain the lower bound within this class of observations.
+
+Adding the exact marginal of the first prefix state leaves only the two positive $w$ nodes unknown. Adding the exact marginal of the second leaves only the two negative nodes. The replay checks both incidence matrices by exact row reduction. On either two-node support the columns of a single ideal complex readout have normalized real inner product $\cos(\theta/2)=\pm1/2$. Either ordinate therefore suffices with gain at least $v(1/\sqrt2-G\sqrt5/2)>9/100$. The two-dimensional residual requires at least two real scalars. With both prefix marginals, all four signed excesses are already determined.
+
+The same two-ordinate gain extends across the full certified patch of the failure quadric. Let $x_*$ be the first failure point, $\hat p=p/\|p\|$, $\rho_*=\|x_*-\hat p\|$, and $R=0.005268$. For any unit $x$ on the quadric with $\|x-\hat p\|\le R$, use $A=I-tB$. Since $Ax_*=\hat p/(\hat p\cdot x_*)$ and both $A$ norms are one, expansion of $(x-x_*)^{\mathsf T}A(x-x_*)$ gives
+$$
+\|x-x_*\|^2\le
+\frac{R^2-\rho_*^2}{(1-t\sqrt6)(1-\rho_*^2/2)} < (1/22000)^2.
+$$
+The first-failure classification fixes the same four pairs on this patch. Each overlap difference of a listed pair vanishes identically on the quadric. Each of the listed determinants keeps its sign because changing the unit probe by $\varepsilon$ changes the determinant by at most $4\varepsilon$, by multilinearity and unit column norms. Any additional opposite-sign coincidence would contradict the same exact gradient exclusion used on the entire ball.
+
+The weight $w$ changes by at most $4\varepsilon$ as well, by bounding each of its two inner-product changes by $2\varepsilon$. For the two actual frequencies $\theta'_1,\theta'_2$, the change in the realified phase matrix before volume weighting is at most $8\varepsilon\sqrt{(\theta'_1)^2+(\theta'_2)^2}$. Each diagonal volume factor has magnitude at least $129/1000-4\varepsilon$. Inserting $\varepsilon=1/22000$ and the same $G\le 1/1000$ in these bounds proves gain greater than $16/125$ uniformly on the patch.
+
+[Critical-line orientation replay](https://github.com/the-omega-institute/trureturing-experiments/blob/b6647ef7775edb39885ab7f3b7c81804ba8d9314/experiments/ch39-omega-research/replay/acute-heap-orbit-first-failure-spectral.py)

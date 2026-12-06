@@ -142,6 +142,29 @@ By closed-interval $C^1$ regularity of $x$ on compact $[0, T]$ and continuity of
 
 Note the mathematical contract of [@thm-riemannian-gradient-dissipation]: endpoints need not have two-sided derivatives for the arbitrary total extension $x : \mathbb{R} \to M$, and the theorem makes no claim of asymptotic convergence, global optimality, or geodesic shortest paths.
 
+The dissipation identity above controls the continuous flow. Step 3 of [@ex-cluster-shift-and-gradient] uses a discrete update. Its allowed step sizes follow from the normalized map.
+
+::: {.theorem #thm-spherical-height-fixed-step title="Fixed-Step Descent and Two-Cycles for Spherical Height" lean="D5/S3/Geometry/Riemannian/SphericalHeightRetraction.universal_descent_iff D5/S3/Geometry/Riemannian/SphericalHeightRetraction.height_comparison D5/S3/Geometry/Riemannian/SphericalHeightRetraction.two_cycle_iff D5/S3/Geometry/Riemannian/SphericalHeightRetraction.critical_two_cycle D5/S3/Geometry/Riemannian/SphericalHeightRetraction.step_fixed_iff D5/S3/Geometry/Riemannian/SphericalHeightRetraction.step_geometry"}
+Take a unit height axis $p$ in a real inner-product space. For each unit $x$, put $t=\langle p,x\rangle$ and let $F_\eta(x)$ be the normalization of $(1+\eta t)x-\eta p$.
+When a unit direction perpendicular to $p$ exists, the positive steps that strictly decrease height at every nonpolar point are exactly $0<\eta\le 2$. Both poles $p,-p$ are fixed.
+When no perpendicular unit direction exists, the unit sphere consists of the poles, so the universal nonpolar condition holds vacuously.
+
+For $\eta>2$ put
+$$
+c=-\frac{1+\sqrt{1+2\eta^2}}{2\eta}.
+$$
+At a nonpolar point the height rises if $t<c$, falls if $t>c$, and stays equal exactly at $t=c$. The points with $t=c$ form all genuine two-cycles.
+For every unit $u$ perpendicular to $p$, the map exchanges $cp+\sqrt{1-c^2}\,u$ and $cp-\sqrt{1-c^2}\,u$.
+:::
+
+::: proof
+Put $q=1-t^2$ and $d=\sqrt{1+\eta^2q}$. The tangent increment is perpendicular to $x$, so the raw norm is $d$ and the new height is $(t-\eta q)/d$.
+The height drop is $\eta q(d+1+\eta t)/(d(d+1))$. For $0<\eta\le 2$ and $-1<t<1$, the factor $d+1+\eta t$ is positive.
+For $\eta>2$ this factor increases strictly on negative heights and vanishes at $c$. On that latitude the step reverses the component perpendicular to $p$.
+Conversely, when two points exchange, symmetry of their mutual inner product forces the same normalization factor at both points. The two height equations then give equal heights, so every genuine two-cycle lies at $c$.
+The full proof is checked by the Lean kernel.
+:::
+
 ## 12.4 Equator Concentration and Conditions for Barren Plateaus {#sec-equator-concentration-limits}
 
 When we scale from a single qubit to $n$ qubits with dimension $d = 2^n$, why do high-dimensional state spaces become overwhelmingly orthogonal to any fixed measurement axis (Panel III of Figure 12; [@rem-sphere-equator-markov-literature])?
