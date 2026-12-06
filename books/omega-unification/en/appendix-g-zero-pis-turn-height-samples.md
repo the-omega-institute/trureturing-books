@@ -554,3 +554,57 @@ At speed at most \(k\) the forward rule also works on a time grid beginning at l
 The actual trigger can have the opposite parity. In the first phase, take the registered two-turn final endpoints \(P=(2,-2,-2,2)+u(-2,-2,-2,-2)\) and \(W=(2,2,-2,2)+u(2,-2,2,2)\). Along this final leg, \(m(P+\lambda W)=(1/2-u/2-u^2)/(1+2u\lambda+\lambda^2)\). The ideal odd cut has \(\lambda_*=(u+2)/(1-2u)\). At \(\lambda=115/12\) the chord is larger by about \(1.458\times10^{-6}\), while the norm is a unit since \(115/12\equiv0\pmod{23}\) and \(N(P)\equiv11\pmod{23}\). A continuous chord report biased downward by the difference and clipped at zero can trigger at that even point within the allowed error budget.
 
 For both the forward and backward cut tables, the whole signature at odd places where \(-1\) is nonsquare is supported at the degree-one places above \(11\) and \(23\). The rows of either table have signatures \((1,0),(1,0),(0,1),(0,0),(0,1),(0,0)\) in that order. To check the support, use the integral generator \(x=2u\), with minimal polynomial \(x^3+x^2+4x-4\). Write each \(1-m\) as \(n(x)/D\) with integral numerator polynomial and positive integer denominator. A place over an odd prime outside the prime divisors of \(D\operatorname{Norm}_{K/\mathbb Q}n(x)\) has valuation zero. Factoring these twelve resultants and denominators gives only \(11,23\) among primes congruent to three modulo four. At each of those primes the cubic splits into a linear factor and an irreducible quadratic and has nonzero discriminant. The degree-two place has \(-1\) square in its residue field. Evaluation at the simple roots \(x=3\bmod 11\) and \(x=4\bmod 23\) gives a unit numerator in every row, with denominator valuation zero or one as indicated. Therefore among these odd inert places, the one above \(23\) alone separates the two-turn cuts from all one-turn cuts in either table. [Pinned replay](https://github.com/the-omega-institute/trureturing-experiments/blob/bda56f25fca646a58159668b8d4123b7057a239b/experiments/ch39-omega-research/replay/native-seam-two-height/native-seam-prime-23-hopf-forward.py)
+
+### Three exact chord levels are necessary and sufficient
+
+`MODEL / ARGUED` Keep the forward pilot and allow its height report to select a target from a fixed catalogue. Require the ideal first target crossing on each registered final leg to be a \(K\)-rational ray with the prescribed parity at the place above \(23\). The smallest catalogue has three levels. The original six report bands can be kept, with rows \((1,2)\), \((3,5)\), and \((4,6)\) selecting common levels near \(0.01413454\), \(0.003679292\), and \(0.01355045\), respectively. The middle level is odd. The other two are even.
+
+For the construction, let \(a_i\) denote the cosine between the equal-norm final-leg endpoints \(P,W\) of row \(i\), and let \(C_i=m(P)\) and \(B_i=1-a_i^2\). The \(j,k\) coordinates of \(\bar W(P+\lambda W)\) are independent of \(\lambda\). The squared norm of \(P+\lambda W\), relative to the endpoint norm, is \((\lambda+a_i)^2+B_i\). Thus an exact shared target \(m>0\) requires
+$$
+z_i^2=C_i/m-B_i,\qquad z_i=\lambda+a_i.
+$$
+All six \((C_i,B_i)\) are fixed in \(K\) across the two phases. For each paired row \((i,j)\), put \(r=C_j/C_i\) and \(d=rB_i-B_j\). Sharing a level is equivalent to \(z_j^2-rz_i^2=d\).
+
+Write \(x=2u\). For rows \((1,2)\) a point on this conic is \((-2x,(x^2+x)/2+1)\). Intersect with the line of slope \(5/3\) through that point and take the other intersection. For \((4,6)\) use the point \(((1-x^2)/2,(x^2+3)/2)\) and slope \(-8/3\). For \((3,5)\), \(r=s^2\) with \(s=(x^2+3x+6)/4\) and \(d=x^2+x+2\). Take \(z_5-sz_3=1/9\) and \(z_5+sz_3=9d\). In each case choose positive signs for the resulting \(z_i\). The exact replay checks \(z_i-a_i>0\), equality of the levels on the paired rows, and the norm parity on every registered path. All three levels are in \((0.00169,0.024)\), so the forward pilot and sampling margins still apply.
+
+For necessity, a common even level would in particular serve rows 1, 4, and 6. Work in the embedding \(K\hookrightarrow\mathbb Q_2\) given by the simple root \(x\equiv7\pmod {32}\) of \(x^3+x^2+4x-4\). The relevant coefficients are
+$$
+\begin{array}{c|cc}
+i & C_i & B_i\\\hline
+1 & 1-x^2/2 & 1-x^2/4\\
+4 & (1-x^2)/2 & (-x^2+2x+3)/4\\
+6 & (x+1)/2 & (-x^2+2x+3)/4
+\end{array}
+$$
+Their valuations are \((-1,-2)\), \((3,3)\), and \((2,3)\), with \(4B_1\equiv3\pmod8\). Put \(T=1/m\) and \(n=v_2(T)\). If \(n\ge1\), row 4 gives an odd valuation 3. At \(n=0\), row 1 gives \(4(C_1T-B_1)\equiv3\) or \(7\pmod8\), neither a square. At \(n=-1\), row 6 gives valuation 1. For \(n\le-2\), rows 1 and 6 give valuations \(n-1\) and \(n+2\), so one is odd. Hence at least two even levels are required. At the place above \(23\), every terminal norm is a unit. By the fixed-overlap identity the parity of a cut is prescribed by \(v_{23}(1-m)\), so an odd level cannot serve an even row. This gives the lower bound of three.
+
+For these three levels the odd inert-place supports are, respectively, the degree-one place above \(11\), the degree-one place above \(23\), and the empty set. To check this, factor the integer denominator times the resultant of the reduced numerator of \(1-m\) with \(x^3+x^2+4x-4\). The only rational primes congruent to three modulo four are respectively \(11\), \(23\), and none. The same simple-root checks as in the preceding section give exponent \(-1\) at the degree-one place. Thus the smaller catalogue retains the distinction between the primes and makes \(23\) the unique odd inert place that separates all one-turn cuts from all two-turn cuts.
+
+The choice of a common-terminal axis is forced. For each matched pair the exact terminal relation is \(q_\ell=q_s(\sigma i)\), where \(\sigma=\pm1\). For any imaginary unit \(e=e_\parallel+e_\perp\) decomposed relative to \(i\), conjugation by \(\sigma i\) sends \(e\) to \(e_\parallel-e_\perp\). Consequently \(\|H_e(q_\ell)-H_e(q_s)\|=2\|e_\perp\|\). Keeping equal projected endpoints forces \(e=\pm i\), and negating the axis leaves the chord and pilot height unchanged because the reference directions also negate. [Exact terminal-relation replay](https://github.com/the-omega-institute/trureturing-experiments/blob/f939551832f38e6e5f9b80d7ca4777ed9d88cafb/experiments/ch39-omega-research/replay/native-seam-two-height/native-seam-marked-phase-continuation.py)
+
+The merged report groups also allow a height error of \(0.0369\) at the same forward chord budget. The smallest gap between ranges assigned to different levels in the original table is \(0.053950\), between rows 2 and 3. Those ranges already include a height error of \(0.01\). Enlarging each side by \(0.0269\) preserves positive separation. [Pinned replay](https://github.com/the-omega-institute/trureturing-experiments/blob/8a90c660d541023cb4e917c9e5319081c0a7f383/experiments/ch39-omega-research/replay/native-seam-two-height/native-seam-prime-23-hopf-three-levels.py)
+
+### A forward pilot with a larger height margin
+
+`MODEL / ARGUED` Keep the three exact target levels and the same maximum chord error \(0.001\). Use \(m=0.318\) for the first forward pilot. The possible true heights at this trigger are enclosed by the following bands. The row numbers still select levels by the pairs \((1,2)\), \((3,5)\), and \((4,6)\).
+
+| Row | True pilot height |
+| --- | --- |
+| 1 | \([-0.927062,-0.925397]\) |
+| 2 | \([-0.891398,-0.889513]\) |
+| 3 | \([-0.709682,-0.708825]\) |
+| 4 | \([0.922020,0.923883]\) |
+| 5 | \([-0.273087,-0.272922]\) |
+| 6 | \([-0.528751,-0.526890]\) |
+
+The distance between bands assigned different levels exceeds \(0.179\). Hence a height error of \(0.0895\) still allows a unique target selection. The replay uses 8,192 closed angular cells on each leg. It retains the cells that can meet \([0.317,0.319]\) up to the first cell entirely below \(0.317\). All 128 pairs satisfy the bounds. The pilot chord is above every exact target, and chords before the final leg exceed \(0.031\). The selected cut therefore still occurs on the final leg. The original time-grid bounds also apply because they keep the accepted true chord within the pilot and target error windows.
+
+The already registered terminal direction permits a height error of \(0.1075\). When that direction is one of \(\pm j,\pm k\), only rows 2, 5, and 6 occur. Otherwise only rows 1, 3, and 4 occur. The replay checks this partition by exact reduction in both phases. Within either case the distance between bands for different levels exceeds \(0.215\). The strengthened decoder uses the same exact terminal reference required for the chord and still takes one height reading. [Pinned replay](https://github.com/the-omega-institute/trureturing-experiments/blob/43ca8215c670099dabf83a64bae447db1358e4ec/experiments/ch39-omega-research/replay/native-seam-two-height/native-seam-prime-23-hopf-three-level-pilot.py)
+
+### Sharp height errors at the fixed forward pilot
+
+Fix \(m=159/500\) with chord error \(1/1000\). Treat the continuous chord report as a stopping channel and provide the decoder one height report at its first crossing. The radius is \(R_U=0.090032669272182866\ldots\) without a terminal label and \(R_C=0.107965628604537720\ldots\) with the registered terminal class. Correct selection for every allowed error requires \(\eta<R_U\) or \(\eta<R_C\), respectively.
+
+For each row, use the increasing projective parameter \(s\) on an acute leg from \(P\) to \(Q\), with \(V=(1-s)P+sQ\) and terminal spinor \(W\). The chord numerator is the sum of the squared \(j,k\) components of \(\bar W V\), divided by \(N(W)^2\). The height numerator is the \(i\) component of \(Vi\bar V\), divided by \(N(W)\). The common denominator is \(N(V)/N(W)>0\). Reducing the quadratics for all 128 pairings in the field \(x^3+x^2+4x-4=0\), \(0.752<x<0.754\), gives the same six profiles in both phases. The first stop lies on legs \(2,2,2,1,3,2\), respectively. On each stop leg let \(s_+\) and \(s_-\) be the roots at chord \(319/1000\) and \(317/1000\), respectively. Quadratic positivity excludes earlier legs, and the derivative signs give strict chord decrease and monotone height on \([s_+,s_-]\). Every point of this interval can be the first stop, by adding the constant chord bias \(m-c(s)\). Thus the feasible true height interval \([L_i,U_i]\) has the two exact endpoint heights on row \(i\).
+
+The smallest distance between intervals assigned different levels is \(L_3-U_2\). Restricting to a common terminal class changes it to \(L_3-U_1\). Halving the distances gives \(R_U\) and \(R_C\), since height error expands each interval by \(\eta\) at both ends. At equality use row 3 at true chord \(319/1000\) and row 2 or row 1 at \(317/1000\). Opposite constant chord biases make these the respective first stops. The two height reports can coincide at their midpoint. Rows 1 and 3 can share the same phase and exact terminal direction, so using that full direction still gives \(R_C\). The decoder here receives the height at the pilot and any specified terminal label. The preceding trace and the trigger timestamp belong to a larger observation model.
