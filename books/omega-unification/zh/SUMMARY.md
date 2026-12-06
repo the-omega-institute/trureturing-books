@@ -159,6 +159,7 @@
         - [条件李评分与复用记忆](appendix-g-conditional-li-history.md)
         - [共同历史下的不变量恢复与尺度标量成本](appendix-g-native-invariant-profile-costs.md)
         - [指定门址准入掩码的带旗精确读取](appendix-g-native-tangent-admission-mask.md)
+        - [固定带宽区间内的平面检验](appendix-g-native-phase-band-quotient.md)
         - [双侧原胞寄存器的观测设置](appendix-g-prototile-observer-readouts.md)
         - [参照标架、记忆与有理时钟](appendix-g-prototile-reference-clocks.md)
     - [由原生横向探针恢复轴向预算](appendix-a-native-calibration-inversion.md)
