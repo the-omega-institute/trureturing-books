@@ -120,6 +120,8 @@
 
 设想把同一球形薄壳相干地制备在八个平衡半径上。各分支从外部测得的引力质量相同。选好半径，使中心钟相对无穷远参考钟的八种速率等间隔。在忽略钟反作用的探针近似下，选取八个等间距钟能级，并校准保持时间 $T$，使相邻半径上八个能级的相对相位因子遍历八次单位根。把钟制备在能量叠加态中，基态概率取 $9/16$，其余每级各取 $1/16$。经过 $T$ 后，略去钟，薄壳态的每个非对角元都减半（$\eta=1/2$）。若相邻两半径的初始条纹可见度为 $1$，保留同一只钟至 $8T$，相位重新对齐，可见度回到 $1$。若每隔 $T$ 换一只独立制备的钟，可见度则为 $(1/2)^8=1/256$。固定或逐次重抽一个经典能量标签，也能重现这两种壳条纹。检验壳与钟是否纠缠，还须相干重合薄壳分支，并在两组互补基下测量壳与钟的关联。[薄壳模型与有限钟复算](https://github.com/the-omega-institute/trureturing-experiments/blob/12f85d72b0e4e9f679aceecc80a73eaaa4ddec37/experiments/quantum-geometry/world-operator-shell-clock.md)
 
+一只被动的八能级钟还可以放在经典运动的球壳中心。设外部质量固定，壳在每格做两次相同的径向运动。格首、格中和格末，壳都回到同一半径并瞬时静止。由中心发出的光脉冲若在这三个事件穿过壳，到同一静止外部接收器的传播延迟相同。用这些脉冲比较内外钟，并扣除静止壳的参考相位。若每格独立抽取一次运动振幅，用它控制两个半格，则格末七种能隙的归一化拉姆齐相干均可为 $3/8$。在半格测第二能隙，双倍能隙与一半相位累积恰好抵消，读数仍为 $3/8$。同样通过格末校准的均匀指数捏合模型给出 $\sqrt{3/8}\approx0.6124$。薄壳的表面压强可以直接指定。对预先选定的有限格数，同一个势中的正则壳面标量场也可产生相同的整格与半格相位，初始场值编码抽中的整个有限序列。球对称模型把这些初态的概率作为输入。算例的静止红移因子 $17/28$ 对应紧致度 $2GM/(c^2R_0)=495/784$。要把钟读数归因于这类强引力源，还须独立标定壳的运动。[控压薄壳与钟相位](https://github.com/the-omega-institute/trureturing-experiments/blob/dff363cc65225c78b202384f443fbc3ce41f038a/experiments/quantum-geometry/interior-clock-mass/timed-shell.md) · [正则标量壳](https://github.com/the-omega-institute/trureturing-experiments/blob/4f25df56fe8fa35afaf599feef010f21b6f0cb4e/experiments/quantum-geometry/interior-clock-mass/scalar-shell.md)
+
 ---
 
 ## 39.13.2 五大百年量子引力死结的同源几何消解 {#sec-ch39-43-2}
