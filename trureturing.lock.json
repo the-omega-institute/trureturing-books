@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6aea5721c0641d57934536d107cdb3f51a423717",
-  "pinned_at": "2026-12-06T19:28:39Z",
+  "commit": "7451b5a8ec69dbc00492691f277e745f8da90f09",
+  "pinned_at": "2026-12-06T20:08:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2789,6 +2789,19 @@
       "statement_id": "sha256:1339433c8b689f11085fc1bcacb55cfd76dba0ef24f2131f6c655ba946599b89",
       "line": 317,
       "signature": "theorem twoGapSplitting_critical_limit (m : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoScaleSignedLatticeCorrection.twoScale_signed_lattice_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanTwoScaleSignedLatticeCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanTwoScaleSignedLatticeCorrection.twoScale_signed_lattice_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:701cfb080deaf930a3b5694b10e7229e3c1ee00058928daff02bd44e3d9e5605",
+      "line": 288,
+      "signature": "theorem twoScale_signed_lattice_correction (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam rho : ℝ), 0 < k → 0 ≤ lam → lam ≤ k → 0 ≤ rho → rho ≤ k → let I",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
