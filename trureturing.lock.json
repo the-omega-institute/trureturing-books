@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ca539bf4031a2d34ac3b34555417b78e3c027417",
-  "pinned_at": "2026-12-06T04:23:20Z",
+  "commit": "4674ec143807d489518b58da1919d6944ee70b1d",
+  "pinned_at": "2026-12-06T06:19:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2144,9 +2144,14 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCriticalPairing.finite_gap_series_critical_pairing",
       "kind": "theorem",
-      "statement_id": "sha256:3a101d6c5edd874f3a7606107c6a45dd98fe13b2f4631ab861405055cc393bc5",
+      "statement_id": "sha256:e239210678df7350bd83ce5595805e7177547f93c8b613558fdd325d66b23746",
       "line": 685,
-      "signature": "theorem finite_gap_series_critical_pairing (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) {b v : ℝ} (hb : 0 < b) (hcrit : b * v = 1) (d g : ℕ) {depthTail gapTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hgap : (List.ofFn fun i => (p i) ^ 2).Perm (List.replicate (g + 1) v ++ gapTail)) (hdt : ∀ r ∈ depthTail, 0 ≤ r ∧ r < b) (hgt : ∀ r ∈ gapTail, 0 ≤ r ∧ r < v) : let A"
+      "signature": "theorem finite_gap_series_critical_pairing (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) {b v : ℝ} (hb : 0 < b) (hcrit : b * v = 1) (d g : ℕ) {depthTail gapTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hgap : (List.ofFn fun i => (p i) ^ 2).Perm (List.replicate (g + 1) v ++ gapTail)) (hdt : ∀ r ∈ depthTail, 0 ≤ r ∧ r < b) (hgt : ∀ r ∈ gapTail, 0 ≤ r ∧ r < v) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect.cubicGapMass_bound": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCubicGapDefect",
@@ -2466,6 +2471,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:770b8f2d9b47f7a00af5820311e0c2c26badc9d0dba0a6652278b60ed80ce85e",
+      "line": 586,
+      "signature": "theorem fourthGap_fixed_tail_first_correction (a b c : ℝ) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction",
@@ -2483,7 +2501,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction",
       "kind": "theorem",
-      "statement_id": "sha256:a8a91fb3c3e70fa8f3b12fd70427eab4ad19bc8679c03878fa2c7c26b0e5f518",
+      "statement_id": "sha256:d2d15c167f821d1a0ef40fe9852c4e0ea7c557b1c76916b7c73d49dcba874a75",
       "line": 648,
       "signature": "theorem fourthGap_spectral_first_correction (a b c : ℝ) : let A",
       "axioms": [
@@ -2646,6 +2664,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedDepthDeficit.normalizedRemainder_signed_deficit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedDepthDeficit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSignedDepthDeficit.normalizedRemainder_signed_deficit",
+      "kind": "theorem",
+      "statement_id": "sha256:0fbaf095615d0352d5cc7a2a82b3ae0c11e44bc3fac46556ffa85ba2926dfa00",
+      "line": 292,
+      "signature": "theorem normalizedRemainder_signed_deficit {tail : List ℝ} {b : ℝ} (hb : 0 < b) (ht : ∀ r ∈ tail, 0 ≤ r ∧ r < b) (d : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (D : List ℝ), D.Perm (List.replicate (d + 2) b ++ tail) → ∀ (n : ℕ) (s : ℝ), 0 ≤ s → let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit",
@@ -2778,7 +2809,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformDepthDeficit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformDepthDeficit.normalizedRemainder_uniform_deficit",
       "kind": "theorem",
-      "statement_id": "sha256:672c212c033573d76b175c763b4fce958ee97667ade245652391bb6743ba3df2",
+      "statement_id": "sha256:6435c1a288cb190cb95b21fbc91e44785cfeaf1bf401f053473e3ceb7b0e492a",
       "line": 240,
       "signature": "theorem normalizedRemainder_uniform_deficit {tail : List ℝ} {b : ℝ} (hb : 0 < b) (ht : ∀ r ∈ tail, 0 ≤ r ∧ r < b) (d : ℕ) : ∃ C A ρ : ℝ, 0 ≤ C ∧ 0 ≤ A ∧ 0 < ρ ∧ ρ < 1 ∧ ∀ (D : List ℝ), D.Perm (List.replicate (d + 1) b ++ tail) → ∀ (n : ℕ) (s : ℝ), 0 ≤ s → let E",
       "axioms": [

@@ -480,6 +480,15 @@ $$
 
 把最大率缩放为一。只有一个单位率时，零谱参数处的尾部系数可以用一个公比严格小于一的几何级数控制。再加入单位率时，把前一重数下各阶的差按二项式权重累加到第 $j$ 阶，并计入介于零和一之间的零阶修正。最后除以本重数的二项式权重，得到对全谱参数一致的逆线性界。这个估计控制配对积分中的深度因子。 [深度余项的一致误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformDepthDeficit.normalizedRemainder_uniform_deficit)
 
+当 $d\ge 1$ 时，亏损有一个有符号首项。令 $\mu_D=\sum_{t\in T}(t/b)/(1-t/b)$、$q_D=bs/(1+bs)$。存在一个常数 $C$，使相同范围内的所有 $j$ 和 $s$ 满足
+
+$$
+\left|H-(1+bs)\frac{P(D,j,s)}{b^j\binom{j+d}{d}}-H(\mu_D+q_D)\frac{d}{j+d}\right|
+\le \frac{C}{(j+1)^2}.
+$$
+
+把零谱参数下各个起始阶以后的尾部质量求和，得到 $H(1+\mu_D)$。再扣除谱参数 $s$ 下的系数和，并加上第二个最大率带来的零阶边界项，剩下 $H(\mu_D+q_D)$。继续取前缀和会提高二项式权重的次数，相邻次数的权重比为 $d/(j+d)$。空尾且最大率出现两次时，各阶的公式都精确成立。因此在配对积分的归一化深度余项中，该首项带负号，其中 $s=u^2$、$j=n+k+1$。 [深度余项的有符号首项](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSignedDepthDeficit.normalizedRemainder_signed_deficit)
+
 **随截断阶数移动的半径。** 用 $A_k(a,p)$ 标明余项的深度和间距参数。固定 $a>0$，把所有间距同时乘以 $c>0$。对每个 $k\ge 0$，有
 
 $$
@@ -642,6 +651,16 @@ $$
 对满足 $k\ge1$、$0\le i\le k$ 的所有自然数 $k,i$，以及所有 $r\in[0,1]$ 和 $s\ge0$，该界都成立。这里 $L\mathbin{+\!\!+}B_k$ 是拼接列表。余项取 $k-i$ 阶，四个变化率仍以 $k$ 为截断阶。
 
 递推给出相邻阶差的上界，量级为 $k^2/[(1+\lambda)(1+s)]$。三率项保留几何率 $r$，四率项乘上量级为 $1/k$ 的偏移 $|e^{\alpha/k}-1|$。把相邻阶差累加即得到误差中与 $i$ 成正比的一项。每添加一个固定尾率 $t$，递推系数为 $t$，比较值乘上 $1/(1-t)$。零阶倒数乘积提供初值，归纳保留关于阶数平移的仿射误差界。这一估计允许重复尾率、空列表和 $i=k$，控制深度积分前的间距因子。 [带固定尾部的一致估计](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error)
+
+计算有符号首项时，仍用同一个截断阶，记固定尾部为 $T$。它的几何总质量为 $M=\prod_{t\in T}(1-t)^{-1}$，归一化计数一阶矩为 $\mu=\sum_{t\in T}t/(1-t)$，两式都保留重数。沿用前面的三角形与线段积分，令 $H=\alpha A+L(\beta,\gamma)$、$B=S/2-rD/(1-r)-sH/(1+s)$。当 $k\ge1$、$0\le i\le k$、$0\le r<1$、$s\ge0$ 时，
+$$
+\left|\frac{(1-r)(1+s)}{k^2}P(T\mathbin{+\!\!+}B_k,k-i,s)
+-M\left(A+\frac{B-(i+\mu)H}{k}\right)\right|
+\le \frac{C(1+i)^2}{[k(1-r)]^2}.
+$$
+固定 $T,\alpha,\beta,\gamma$ 后，同一个常数 $C$ 适用于整个范围。 [固定尾部的有符号首项](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction)
+
+由谱递推，$s=1$ 时的向前阶差可从 $s=0$ 和 $s=1$ 两个归一化余项之差读出。二阶差界将阶差推广到所有 $s\ge0$，并控制累加回 $k-i$ 阶的误差。每个尾率将仿射比较式乘以 $(1-t)^{-1}$，并把阶数延迟增加 $t/(1-t)$。例如，面指数全为零且 $r=s=i=0$ 时，尾部 $(1/2)$ 和 $(1/4,1/3)$ 都有 $M=2$，其首项修正系数分别为 $1$ 和 $4/3$。积分质量的有符号展开还需要深度因子本身的展开。
 
 **临界半径上的有限截断质量。** 对每个整数 $k\ge1$ 和 $r\in[0,1]$，记 $A_k^+(r)$ 为四个变化平方间距取 $v e^{\alpha/k}$、$v e^{\beta/k}$、$v e^{\gamma/k}$ 和 $vr$ 时的质量。令 $\lambda=k(1-r)$、$n=N+3$。固定自然数 $m,N,d$ 和深度参数 $a>0$。深度率列表由两个单位率和 $m$ 个 $a^{-1}$ 组成，最大率 $b$ 出现 $d+1$ 次。间距尺度 $v$ 满足临界关系 $bv=1$，其余 $N$ 个固定间距满足 $q_j^2<v$。取前述深度乘积 $P_D$ 和固定间距乘积 $P_G=\prod_j(1-q_j^2/v)^{-1}$。存在只依赖这些固定数据和三个面指数的 $C\ge0$，使
 

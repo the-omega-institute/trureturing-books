@@ -4,8 +4,8 @@
   "enforcement": "enabled",
   "runner": {
     "path": ".chrono-harness/bin/chrono-harness",
-    "version": "0.1.36",
-    "sha256": "23e8643e58db6dfa31088c1200f91c309c11e3502616e8f59afb00c28cecec61"
+    "version": "0.1.39",
+    "sha256": "4e1b9961da191f0b27612fa00e38ec6b52a3755c919641d174fe410dbc907fb3"
   },
   "registries": {
     "judges": ".chrono-harness/judges-linux-x86_64.json",
@@ -19,7 +19,7 @@
       ".chrono-harness/bin/chrono-harness",
       "check"
     ],
-    "profile": ".chrono-harness/ci/check.json",
+    "profile": ".chrono-harness/config.json",
     "inputs": {
       "local": {
         "operation": "prepare.check.local",
@@ -70,6 +70,7 @@
       "GITHUB_EVENT_NAME",
       "GITHUB_EVENT_PATH",
       "CHRONO_WORKFLOW_REVISION",
+      "GITHUB_WORKFLOW_REF",
       "GITHUB_REPOSITORY",
       "PANDOC",
       "TBOOK_PYTHON",
@@ -98,7 +99,7 @@
         "id": "installed-registration",
         "location": ".chrono-harness/bin/chrono-judge-registration",
         "presence": "present",
-        "sha256": "34e214b02ca3446309eeea74d9600b12b9a535286ef7742148a144274e56f99f"
+        "sha256": "000d239e98fa75f1a0f5124aad621a0c0627e4b2baefd251dc869d3977f1be89"
       },
       {
         "id": "installed-filemap",
@@ -110,7 +111,7 @@
         "id": "installed-projects",
         "location": ".chrono-harness/bin/chrono-judge-projects",
         "presence": "present",
-        "sha256": "fa233bef640332c2e87a346e04fb7e213b91eb3e9cad2b17a87cae28a1b3611c"
+        "sha256": "7d18968b673b2ba6e0f23ebe06f3ea292b5bc4afd2b4a8bcf873a170065bd7cd"
       },
       {
         "id": "installed-routes",
@@ -134,19 +135,19 @@
         "id": "installed-workflow",
         "location": ".chrono-harness/bin/chrono-judge-workflow",
         "presence": "present",
-        "sha256": "3b1a6c07c64ea01c7ef184d03e24b1d25916a3546d12043bb87d644687840f43"
+        "sha256": "29489a902f3534cf7d83273450c7841d3cca00ea84691035f1e7fbcee398e65f"
       },
       {
         "id": "installed-inputs",
         "location": ".chrono-harness/bin/chrono-inputs",
         "presence": "present",
-        "sha256": "0bf060c7fffcfc875110a2f86154c40e2101849f6fcbfbab8e449344abdb8c47"
+        "sha256": "66107e5d1385e79fa4680358d9a01320779d8ce357c12b1ad0f73bebe8930e07"
       },
       {
         "id": "installed-harness",
         "location": ".chrono-harness/bin/chrono-harness",
         "presence": "present",
-        "sha256": "23e8643e58db6dfa31088c1200f91c309c11e3502616e8f59afb00c28cecec61"
+        "sha256": "4e1b9961da191f0b27612fa00e38ec6b52a3755c919641d174fe410dbc907fb3"
       },
       {
         "id": "installed-worktree",
@@ -158,7 +159,7 @@
         "id": "installed-ci",
         "location": ".chrono-harness/bin/chrono-ci",
         "presence": "present",
-        "sha256": "9449a26f426afa1e6e28d8ccb22dce255978294a02fa9621dfc7502c67047bd0"
+        "sha256": "943a0e2050f784224e70d3552f145fc9ba0232588340723e2ff2c452dca88923"
       },
       {
         "id": "installed-judge-ci",
@@ -658,9 +659,7 @@
   },
   "input_closure": {
     "status": "incomplete",
-    "unresolved": [
-      "The native three-query check uses the host Python standard library, venv and pip, and system libraries loaded by NumPy. Their contents have not been verified for this operation."
-    ],
+    "unresolved": [],
     "bindings": [
       {
         "id": "execute-registration",
@@ -760,6 +759,7 @@
           "environment:GITHUB_EVENT_NAME",
           "environment:GITHUB_EVENT_PATH",
           "environment:CHRONO_WORKFLOW_REVISION",
+          "environment:GITHUB_WORKFLOW_REF",
           "environment:GITHUB_REPOSITORY",
           "environment:PANDOC",
           "environment:TBOOK_PYTHON",
@@ -794,6 +794,7 @@
           "environment:GITHUB_EVENT_NAME",
           "environment:GITHUB_EVENT_PATH",
           "environment:CHRONO_WORKFLOW_REVISION",
+          "environment:GITHUB_WORKFLOW_REF",
           "environment:GITHUB_REPOSITORY",
           "environment:CHRONO_CI_DETECTION",
           "environment:CHRONO_CI_NEEDS",
@@ -1133,15 +1134,6 @@
         "inputs": [
           "input:ubuntu-native-proof-runtime"
         ]
-      },
-      {
-        "id": "native-three-query-python",
-        "consumer": "test:native-three-query",
-        "kind": "hash-checked-python-replay",
-        "inputs": [
-          "tool:sh",
-          "tool:python3"
-        ]
       }
     ],
     "scope": "selected-tests",
@@ -1252,13 +1244,6 @@
             "copier-install-toolchain",
             "execution-environment",
             "copier-installer-wheels"
-          ]
-        },
-        {
-          "consumer": "test:native-three-query",
-          "domains": [
-            "python-wheel-installation",
-            "host-python-and-native-libraries"
           ]
         }
       ],
@@ -1496,22 +1481,6 @@
             "copier-installer-wheels"
           ],
           "reason": "Pip verifies each permitted binary distribution against the registered lock."
-        },
-        {
-          "consumer": "test:native-three-query",
-          "domain": "python-wheel-installation",
-          "state": "bound",
-          "bindings": [
-            "native-three-query-python"
-          ],
-          "reason": "The registered shell starts Python and pip verifies the selected wheels against the Git-tracked native-three-query requirements file."
-        },
-        {
-          "consumer": "test:native-three-query",
-          "domain": "host-python-and-native-libraries",
-          "state": "unresolved",
-          "bindings": [],
-          "reason": "The native three-query check uses the host Python standard library, venv and pip, and system libraries loaded by NumPy. Their contents have not been verified for this operation."
         }
       ]
     }
@@ -1551,7 +1520,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-registration 0.1.31"
+      "expected_version": "chrono-judge-registration 0.1.34"
     },
     {
       "id": "chrono-judge-mixed",
@@ -1569,7 +1538,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-projects 0.1.19"
+      "expected_version": "chrono-judge-projects 0.1.23"
     },
     {
       "id": "chrono-judge-routes",
@@ -1596,7 +1565,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-harness 0.1.36"
+      "expected_version": "chrono-harness 0.1.39"
     },
     {
       "id": "sh",
@@ -1624,7 +1593,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-ci 0.1.19"
+      "expected_version": "chrono-ci 0.1.20"
     },
     {
       "id": "verus",
@@ -1660,7 +1629,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-workflow 0.1.14"
+      "expected_version": "chrono-judge-workflow 0.1.15"
     },
     {
       "id": "chrono-inputs",
@@ -1669,7 +1638,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-inputs 0.1.11"
+      "expected_version": "chrono-inputs 0.1.14"
     },
     {
       "id": "python3",
