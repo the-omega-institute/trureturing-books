@@ -74,20 +74,6 @@ $$
 
 请看性质 3 的证明里发生了什么：仅仅因为锐利判别快门满足“再看一眼还是它自己”的幂等律 $P = P^2 = P P^*$，原本看似不对称的单侧乘积 $\rho P$，在迹的循环移位下瞬间化作了完全对称的正定压缩 $P \rho P^*$！锐利投影测量之所以永远不会算出负数或虚数，正源于这把提问尺子 $P$ 自伴幂等的三明治正定结构。
 
-不妨亲手试两个反例，看清 [@thm-born-probability-skeleton] 性质 3 为何在锐利投影层面上同时要求 $P^* = P$ 与 $P^2 = P$ 这两条充分条件：
-
-- **撤掉自伴性（$P^* \neq P$）**：取幂等但非正交的斜切矩阵 $Q = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}$（满足 $Q^2 = Q$，但 $Q^* \neq Q$），用正 $Y$ 纯态 $\rho_{+Y} = \frac{1}{2}\begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}$ 去配对，迹当场冒出虚数偏离：
-
-  $$
-  \Tr(\rho_{+Y} Q) = \frac{1 + i}{2} \notin \mathbb{R}!
-  $$
-
-- **撤掉幂等性而失去正半定性（$P^2 \neq P$）**：取自伴但不幂等的泡利反射算子 $Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$（满足 $Z^* = Z$，但 $Z^2 = I \neq Z$），用南极纯态 $\rho_1 = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$ 去配对，迹立刻跌入负数区间：
-
-  $$
-  \Tr(\rho_1 Z) = -1 < 0!
-  $$
-
 ::: {.remark #rem-povm-effect-converse-literature title="效应界、投影极点与所选仪器的重复性"}
 对有限维复方阵 $E$，所有密度态 $\rho$ 都给出实概率 $\Tr(\rho E)\in[0,1]$，当且仅当 $0\le E\le I$。效应区间的极点恰是自伴幂等投影。对完备的正交投影测量，非零权重的结果经吕德斯更新后，用同一仪器立即重测必得原结果。[效应界、投影极点与测后重复性的论证](#sec-ch02-effect-bounds-and-repeatability)
 :::
@@ -347,6 +333,20 @@ $$
 $$
 
 左边要求**复迹本身是实数且落在闭区间内**，右边要求 $E$ 与 $I-E$ 都正半定；不预先假设 $E$ 自伴。也不要求维数非零：空坐标空间没有迹为 $1$ 的密度矩阵，左边真空成立，右边两个矩阵都是唯一的空矩阵，均正半定。例如在 $n>0$ 时，无偏抛币效应 $E = \frac{1}{2}I$ 虽不幂等，$E^2 = \frac{1}{4}I \neq E$，仍对每个密度态给出 $\Tr(\rho E) = \frac{1}{2}$（另见 [@rem-gleason-literature]）。
+
+回看 [@thm-born-probability-skeleton] 的锐利投影条件，不妨亲手试两个反例。任意舍去一条条件，迹配对便可能越出概率的范围。
+
+- **撤掉自伴性（$P^* \neq P$）**：取幂等但非正交的斜切矩阵 $Q = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}$（满足 $Q^2 = Q$，但 $Q^* \neq Q$），用正 $Y$ 纯态 $\rho_{+Y} = \frac{1}{2}\begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}$ 去配对，迹当场冒出虚数偏离：
+
+  $$
+  \Tr(\rho_{+Y} Q) = \frac{1 + i}{2} \notin \mathbb{R}!
+  $$
+
+- **撤掉幂等性而失去正半定性（$P^2 \neq P$）**：取自伴但不幂等的泡利反射算子 $Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$（满足 $Z^* = Z$，但 $Z^2 = I \neq Z$），用南极纯态 $\rho_1 = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$ 去配对，迹立刻跌入负数区间：
+
+  $$
+  \Tr(\rho_1 Z) = -1 < 0!
+  $$
 
 从效应界到概率界，对 $\rho,E$ 与 $\rho,I-E$ 分别应用原有的 [`Matrix.PosSemidef.trace_mul_nonneg`](lean:D5/S3/Quantum/QuantumChannels/PositiveFilterTransposeRefutation.Matrix.PosSemidef.trace_mul_nonneg)。它给出实际复迹的非负性，后一个迹是 $1-\Tr(\rho E)$，所以同时得到实性与上下界。这个声明的源码注明其 Physlib 来源及适配方式。
 

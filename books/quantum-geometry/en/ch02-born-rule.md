@@ -74,20 +74,6 @@ Because $\rho$ is positive semidefinite, $\langle v, P \rho P^* v\rangle = \lang
 
 Watch how property 3 works under the hood: simply because a sharp shutter obeys the idempotent law $P = P^2 = P P^*$ ("asking the same question twice gives the same answer"), the seemingly asymmetric one-sided product $\rho P$ cycles inside the trace into the symmetric positive compression $P \rho P^*$! Sharp projective measurements yield real, nonnegative probabilities directly from this self-adjoint idempotent sandwich structure.
 
-Two quick $2\times 2$ counterexamples illustrate why property 3 of [@thm-born-probability-skeleton] requires both $P^* = P$ and $P^2 = P$ as sufficient conditions for sharp projectors:
-
-- **Drop self-adjointness ($P^* \neq P$)**: Take the oblique idempotent $Q = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}$ ($Q^2 = Q$, $Q^* \neq Q$) against the $+Y$ state $\rho_{+Y} = \frac{1}{2}\begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}$; the trace immediately acquires a nonzero imaginary part:
-
-  $$
-  \Tr(\rho_{+Y} Q) = \frac{1 + i}{2} \notin \mathbb{R}!
-  $$
-
-- **Drop idempotence without maintaining positivity ($P^2 \neq P$)**: Take the self-adjoint Pauli reflection $Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ ($Z^* = Z$, $Z^2 = I \neq Z$) against the south-pole state $\rho_1 = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$; the trace plunges below zero:
-
-  $$
-  \Tr(\rho_1 Z) = -1 < 0!
-  $$
-
 ::: {.remark #rem-povm-effect-converse-literature title="Effect Bounds, Extreme Projections, and Repeatability of a Chosen Instrument"}
 A finite complex square matrix $E$ gives a real probability $\Tr(\rho E)\in[0,1]$ for every density matrix $\rho$ exactly when $0\le E\le I$. The extreme points of the effect interval are precisely the self-adjoint idempotent projections. In a complete orthogonal projective measurement, an outcome of nonzero weight recurs with certainty when the same instrument immediately repeats the measurement after the Lüders update. [Effect bounds, extreme projections, and repeatability](#sec-ch02-effect-bounds-and-repeatability)
 :::
@@ -347,6 +333,20 @@ $$
 $$
 
 The left side requires **the complex trace itself to be real and in the closed interval**; the right side requires both $E$ and $I-E$ to be positive semidefinite. Hermiticity of $E$ is not a premise. Nor must the dimension be nonzero: an empty coordinate space has no density matrix of trace $1$, making the left side vacuous, while both matrices on the right are the unique empty matrix and are positive semidefinite. For example, when $n>0$, the fair-coin effect $E = \frac{1}{2}I$ is not idempotent, since $E^2 = \frac{1}{4}I \neq E$, yet gives $\Tr(\rho E) = \frac{1}{2}$ for every density state (see also [@rem-gleason-literature]).
+
+Recall the sharp-projector conditions in [@thm-born-probability-skeleton]. Two quick $2\times 2$ counterexamples show how dropping either condition alone can let the trace pairing stray outside the probability range.
+
+- **Drop self-adjointness ($P^* \neq P$)**: Take the oblique idempotent $Q = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}$ ($Q^2 = Q$, $Q^* \neq Q$) against the $+Y$ state $\rho_{+Y} = \frac{1}{2}\begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}$; the trace immediately acquires a nonzero imaginary part:
+
+  $$
+  \Tr(\rho_{+Y} Q) = \frac{1 + i}{2} \notin \mathbb{R}!
+  $$
+
+- **Drop idempotence without maintaining positivity ($P^2 \neq P$)**: Take the self-adjoint Pauli reflection $Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ ($Z^* = Z$, $Z^2 = I \neq Z$) against the south-pole state $\rho_1 = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$; the trace plunges below zero:
+
+  $$
+  \Tr(\rho_1 Z) = -1 < 0!
+  $$
 
 From effect bounds to probability bounds, apply the original [`Matrix.PosSemidef.trace_mul_nonneg`](lean:D5/S3/Quantum/QuantumChannels/PositiveFilterTransposeRefutation.Matrix.PosSemidef.trace_mul_nonneg) to $\rho,E$ and to $\rho,I-E$. It gives nonnegativity of the actual complex traces. The latter trace equals $1-\Tr(\rho E)$, yielding reality and both bounds. The declaration's source records its Physlib provenance and adaptations.
 
