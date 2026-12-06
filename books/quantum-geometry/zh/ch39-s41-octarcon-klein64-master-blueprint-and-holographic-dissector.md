@@ -844,13 +844,15 @@ $$
 **耦合度规弯曲、视界 $\frac{1}{8}$ 无奇点回流与 $\theta^*$ 能量借用凭证实验卡（`coupled-metric-horizon-and-theta-voucher-flow`）。** 三维舞台联动开启外凸网格与克莱因喉道图层并施加子午剖切面，剖开展示内部鱼眼喉口、`[1:1:1]` 角插槽与 $\theta^*$ 本源核：拖动舞台琥珀色手柄在耦合参数 $(\eta = 1,\; \nu = 1/2,\; v = 1/4)$ 与穿喉税 $\tau_{\mathrm{tax}} = 1/8$ 下，同屏读出路径圆守恒 $(\dot{\tau}, R) = (3/5, 4/5)$（$3^2 + 4^2 = 5^2$）、视界纯度防火墙 $\mathcal{P}(1) = 1/8 = \varepsilon_{\mathrm{self}}$ 与饱和熵 $S_\Omega(1) = 7/8$，以及凭证冲减后子层熵 $S_{\mathrm{low}} = 7/8 - 1/4 = 5/8$、母层记账 $S_{\mathrm{up}} = 1/4 + 1/8 = 3/8$ 与净穿喉税 $\Delta S_{\mathrm{tot}} = +1/8 > 0$（蓝色 `LEAN ✓ · 无公理` 锚定 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 与 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)，绿色 `LEAN ✓` 锚定 [`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) 与 [`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）。
 :::
 
-::: {.proposition #prop-ch39-klein64-output-plane-symmetries title="双叶输出平面的有理正交对称" status="written-proof" proof="pf-ch39-klein64-output-plane-symmetries" repository="https://gist.github.com/loning/66161d4f118d9eb3afbabf4c2c189c89/90d42e954a9d76ba4321a9fea3d2b104b91878c1" source="§39, equal-weight two-sheet channel" request="https://github.com/the-omega-institute/trureturing-requests/issues/1584"}
-对上述舍弃门标签的等权信道（MODEL），按叶分块，每叶沿用四元数坐标 $(1,i,j,k)$，输出平面的坐标列按 $(Z,X)$ 排列。两个有理坐标点的全矩阵纯度 $\operatorname{Tr}(N^2)$ 相等，当且仅当它们在 $O(8,\mathbb Q)$ 的共轭下同轨。保持整个仿射平面的正规化子 $\mathcal N$ 在坐标上的作用给出分裂正合列 $1\to O(4,\mathbb Q)\to\mathcal N\to O(2,\mathbb Q)\to1$，核由 $V\mapsto I_2\otimes V$ 嵌入。固定 $0<r^n<1$ 时，保持可达椭圆区域的作用恰为四种独立坐标变号。原生可逆门的 $576$ 个带符号矩阵只诱导恒等与 $(Z,X)\mapsto(-Z,X)$，其中 $288$ 个逐点固定平面。
+::: {.proposition #prop-ch39-klein64-output-plane-symmetries title="双叶输出平面的有理正交对称" lean="D5/S3/Quantum/AURICOmega/OutputPlane/Klein64OutputPlaneNormalizer.output_plane_split"}
+按叶分块，每叶沿用四元数坐标 $(1,i,j,k)$。对有理数 $X,Z$，记 $N(Z,X)=S(X,Z)\otimes I_4/4$，输出平面的坐标列按 $(Z,X)$ 排列。令 $\mathcal N$ 为 $O(8,\mathbb Q)$ 中共轭把每个 $N(Z,X)$ 都映为这个平面上某一点的矩阵所成的子群。则 $Q\in O(8,\mathbb Q)$ 属于 $\mathcal N$，当且仅当它的共轭把整个平面映成这个平面本身。每个 $Q\in\mathcal N$ 在坐标列上作用为一个有理正交矩阵 $A_Q\in O(2,\mathbb Q)$，即 $Q\,N(Z,X)\,Q^\top=N(Z',X')$，其中 $(Z',X')^\top=A_Q(Z,X)^\top$。同态 $Q\mapsto A_Q$ 有一个群同态截面，其核恰是单射 $V\mapsto I_2\otimes V$（$V\in O(4,\mathbb Q)$）的像。因此 $1\to O(4,\mathbb Q)\to\mathcal N\to O(2,\mathbb Q)\to1$ 是分裂正合列。
 :::
 
 ::: {.proof #pf-ch39-klein64-output-plane-symmetries}
-对全矩阵 $N=S(X,Z)\otimes I_4/4$，纯度为 $(1+Z^2+X^2)/8$。将坐标平面的有理旋转和反射提升到八维，再限制到可达椭圆与原生门群，即得各层的作用。[附录 J.5 的完整证明](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-output-plane-symmetry-proof)
+平面上的点是中心 $I_8/8$ 加上 $\bigl(\begin{smallmatrix}Z&X\\X&-Z\end{smallmatrix}\bigr)\otimes I_4/8$。$\mathcal N$ 的元素固定中心，把平面的两个方向矩阵送进它们张成的空间，像的坐标给出 $A_Q$；共轭保持 Frobenius 内积，所以 $A_Q$ 正交。截面把有理旋转与坐标反射分别提升到八维。核的元素与两个方向矩阵都交换，因而形如 $I_2\otimes V$。各步写在[附录 J.5](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-output-plane-symmetry-proof)。完整证明由 Lean 内核检查。
 :::
+
+**同轨、可达椭圆与原生门。** 两个有理坐标点在 $O(8,\mathbb Q)$ 的共轭下同轨，当且仅当 $Z^2+X^2$ 相等，也就是全矩阵纯度 $\operatorname{Tr}(N^2)=(1+Z^2+X^2)/8$ 相等。对每叶任意个载荷坐标，冻结定理 [`sheetOutput_similar_iff`](lean:D5/S3/Quantum/AURICOmega/OutputPlane/Klein64PayloadRotationLift.sheetOutput_similar_iff) 给出两个输出有理正交相似的判据；每叶四个坐标时其中的偶数条件成立，判据只剩半径相等，这一代入与纯度公式是手工推导。同一模块的 [`liftsRotation_iff`](lean:D5/S3/Quantum/AURICOmega/OutputPlane/Klein64PayloadRotationLift.liftsRotation_iff) 说明，每叶坐标数为偶数时，每个有理旋转都由同一个有理正交矩阵在整个平面上实现。对上述舍弃门标签的等权信道（MODEL），固定 $0<r^n<1$ 时，保持可达椭圆区域的作用恰为四种独立坐标变号。原生可逆门的 $576$ 个带符号矩阵只诱导恒等与 $(Z,X)\mapsto(-Z,X)$，其中 $288$ 个逐点固定平面。这两条是手工推导，未经 Lean 检查，[证明见附录 J.5](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-output-plane-symmetry-proof)。
 
 固定双叶信道的保留因子后，制备方式决定哪些输出能够精确到达。这里的有理纯态是矩阵元素为有理数的秩一正交投影。它可以由非零有理向量生成，归一化后的单位振幅则可能含有根式。例如，两叶首坐标等幅同相时，投影的非零元素都是 $1/2$，单位向量的非零振幅是 $1/\sqrt{2}$。
 
@@ -880,7 +882,7 @@ $$
 
 当 $r=0$ 时，秩一输入恰好给出整条有理线段上的整矩阵 $S(0,Z)\otimes I_4/4$，其中 $Z$ 为有理数且 $-1\le Z\le1$，两个端点均可达。四平方定理可将余量 $1-Z^2$ 的一个平方项分配给被擦去的横坐标。 [`zero_retention_segment`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.zero_retention_segment)
 
-**有限分辨率下的制备秩。** 给定可达的整矩阵，最小制备秩是能产生它的有理密度输入的最小矩阵秩。对任意有理 $r$ 和正整数深度，一般有理密度输入能达到的整矩阵恰好是秩至多为二的有理密度输入能达到的整矩阵。 [`rank_at_most_two_suffices`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rank_at_most_two_suffices) 对圆盘中任一有理输入坐标 $(x,z)$，取 $S(x,z)\otimes ee^\top$，其中 $e$ 为四维标准基向量，即可用秩至多为二的输入实现同一边际。**手工推导。** 迹为一排除了秩零。于是当 $r\ne0$ 时，上述混合输入见证的最小制备秩为二。
+**有限分辨率下的制备秩。** 给定可达的整矩阵，最小制备秩是能产生它的有理密度输入的最小矩阵秩。对任意有理 $r$ 和正整数深度，一般有理密度输入能达到的整矩阵恰好是秩至多为二的有理密度输入能达到的整矩阵。 [`rank_at_most_two_suffices`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rank_at_most_two_suffices) 对圆盘中任一有理输入坐标 $(x,z)$，取 $S(x,z)\otimes ee^\top$，其中 $e$ 为四维标准基向量，即可用秩至多为二的输入实现同一边际。**手工推导。** 迹为一排除了秩零，有理矩阵的这一步是冻结定理 [`PureMatrix.rank_positive`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.PureMatrix.rank_positive)。于是当 $r\ne0$ 时，上述混合输入见证的最小制备秩为二。
 
 例如，输入圆盘中的 $(1/4,0)$ 与 $(1/4,1/4)$ 只差一个坐标的一个网格步长。前者的余量为 $15/16$，需要秩二。后者的余量为 $14/16=(3^2+2^2+1^2)/16$，秩一已足够。缩小网格步长后，任何内部邻域仍同时含有这两类点。
 
