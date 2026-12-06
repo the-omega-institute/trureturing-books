@@ -253,12 +253,12 @@ $$
 六轴构造留出了多大的覆盖余量？把上述整数 $2$ 换成实参数 $r\ge 1$，沿用循环排列 $(1,\pm r,0),(0,1,\pm r),(\pm r,0,1)$。设 $u_i(r)$ 为这六根轴分别除以 $\sqrt{1+r^2}$ 后的单位向量。
 
 ::: {.theorem #thm-cyclic-six-axis-margin title="循环六轴的精确覆盖余量" lean="D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.score_isGreatest D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.exact_margin D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.golden_ratio_optimum D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.strict_cap_cover_iff"}
-令 $m(r)=\min_{x\in S^2}\max_i\langle x,u_i(r)\rangle^2$，$\varphi=(1+\sqrt5)/2$，$N=r^2+(r-1)^2$。则
+对 $r\ge1$，令 $m(r)=\min_{x\in S^2}\max_i\langle x,u_i(r)\rangle^2$，$\varphi=(1+\sqrt5)/2$，$N=r^2+(r-1)^2$。则
 $$
 m(r)=\min\left\{\frac{(1+r)^2}{3(1+r^2)},\frac{r^4}{(1+r^2)N}\right\}.
 $$
 当 $1\le r<\varphi$，最坏方向恰为 $(r,r-1,0)/\sqrt N$ 的独立坐标变号及循环轮换。当 $r>\varphi$，最坏方向恰为八个带符号对角方向 $(\pm1,\pm1,\pm1)/\sqrt3$。
-在 $r=\varphi$ 两类方向都取到下界。$m(r)$ 在 $[1,\varphi]$ 上严格递增，在 $[\varphi,\infty)$ 上严格递减，最大值为 $(5+2\sqrt5)/15$。
+在 $r=\varphi$，最小化方向恰为这两类方向的并集，且两类都取到下界。$m(r)$ 在 $[1,\varphi]$ 上严格递增，在 $[\varphi,\infty)$ 上严格递减，最大值为 $(5+2\sqrt5)/15$。
 六对严格 $45^\circ$ 对跖球冠覆盖整个球面，当且仅当 $1<r<2+\sqrt3$。
 :::
 

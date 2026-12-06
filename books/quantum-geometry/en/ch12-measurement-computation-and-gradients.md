@@ -162,7 +162,7 @@ Put $q=1-t^2$ and $d=\sqrt{1+\eta^2q}$. The tangent increment is perpendicular t
 The height drop is $\eta q(d+1+\eta t)/(d(d+1))$. For $0<\eta\le 2$ and $-1<t<1$, the factor $d+1+\eta t$ is positive.
 For $\eta>2$ this factor increases strictly on negative heights and vanishes at $c$. On that latitude the step reverses the component perpendicular to $p$.
 Conversely, when two points exchange, symmetry of their mutual inner product forces the same normalization factor at both points. The two height equations then give equal heights, so every genuine two-cycle lies at $c$.
-The Lean kernel checked the full proof.
+The full proof is checked by the Lean kernel.
 :::
 
 ## 12.4 Equator Concentration and Conditions for Barren Plateaus {#sec-equator-concentration-limits}

@@ -250,13 +250,13 @@ For the six subsets $\operatorname{color} : \operatorname{Fin} 6 \to \mathcal{P}
 How much margin does the six-axis construction leave? Replace the integer $2$ by a real parameter $r\ge1$, keeping the cyclic pattern $(1,\pm r,0),(0,1,\pm r),(\pm r,0,1)$. Let $u_i(r)$ be the six axes divided by their common length $\sqrt{1+r^2}$.
 
 ::: {.theorem #thm-cyclic-six-axis-margin title="Exact Covering Margin of the Cyclic Six Axes" lean="D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.score_isGreatest D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.exact_margin D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.golden_ratio_optimum D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.strict_cap_cover_iff"}
-Let $m(r)=\min_{x\in S^2}\max_i\langle x,u_i(r)\rangle^2$, $\varphi=(1+\sqrt5)/2$, and $N=r^2+(r-1)^2$. Then
+For $r\ge1$, let $m(r)=\min_{x\in S^2}\max_i\langle x,u_i(r)\rangle^2$, $\varphi=(1+\sqrt5)/2$, and $N=r^2+(r-1)^2$. Then
 $$
 m(r)=\min\left\{\frac{(1+r)^2}{3(1+r^2)},\frac{r^4}{(1+r^2)N}\right\}.
 $$
 For $1\le r<\varphi$, the worst directions are precisely the independent coordinate sign changes and cyclic shifts of $(r,r-1,0)/\sqrt N$.
 For $r>\varphi$, they are precisely the eight signed diagonals $(\pm1,\pm1,\pm1)/\sqrt3$.
-At $r=\varphi$ both families attain the bound. The margin increases strictly on $[1,\varphi]$, decreases strictly on $[\varphi,\infty)$, and attains the maximum $(5+2\sqrt5)/15$.
+At $r=\varphi$, the minimizers are exactly the union of these two families, and both attain the bound. The margin increases strictly on $[1,\varphi]$, decreases strictly on $[\varphi,\infty)$, and attains the maximum $(5+2\sqrt5)/15$.
 The six strict $45^\circ$ antipodal cap pairs cover the entire sphere exactly when $1<r<2+\sqrt3$.
 :::
 
@@ -265,7 +265,7 @@ Use absolute coordinates $(a,b,c)$. Maximizing over the pairs of signs gives $M=
 Scaling by $M$ reduces the problem to finding the largest squared norm of a nonnegative triple on which all three linear forms are at most 1. By cyclic symmetry we may take $c$ to be the least coordinate.
 Subtracting $c$ from each coordinate writes the original triple as a convex combination of the diagonal point $(1,1,1)/(1+r)$ and a feasible point in the plane $c=0$. Strict convexity of the squared norm excludes an interior point of this segment from equality.
 On the plane, $0\le a\le1/r$ and $0\le b\le(1-a)/r$. The squared norm along the upper boundary is a strictly convex quadratic, whose maximum is $N/r^4$. Its two endpoints tie at $r=1$.
-The two possible maximal squared norms of the original region are thus $3/(1+r)^2$ and $N/r^4$. Taking the reciprocal of the larger value, dividing by $1+r^2$, and comparing the branches gives the result. The Lean kernel checked the complete proof.
+The two possible maximal squared norms of the original region are thus $3/(1+r)^2$ and $N/r^4$. Taking the reciprocal of the larger value, dividing by $1+r^2$, and comparing the branches gives the result. The full proof is checked by the Lean kernel.
 :::
 
 For the chapter's $r=2$, this gives $m(2)=3/5$, a surplus of $1/10$ over the strict covering threshold $1/2$. Its worst directions are the eight signed diagonals. The golden ratio gives the classical six pairs of antipodal icosahedral axes. The theorem describes the covering margin over the entire continuous family.
