@@ -633,9 +633,9 @@ Fix the three face exponents, a list length $\ell$, and a margin $\delta>0$. Let
 
 $$
 \begin{aligned}
-M_T&=\prod_{t\in T}(1-t)^{-1}, &
+M_T&=\prod_{t\in T}(1-t)^{-1},\\
 \mu_T&=\sum_{t\in T}\frac{t}{1-t},\\
-H&=\alpha I+F, &
+H&=\alpha I+F,\\
 q&=\frac{s}{1+s}.
 \end{aligned}
 $$
