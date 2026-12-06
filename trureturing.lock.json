@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "eab48622b0ac2b78660568646f5a9b0ff0c8fdb2",
-  "pinned_at": "2026-12-06T16:18:40Z",
+  "commit": "1b583733559bc7e652024f950132142f57a01d3e",
+  "pinned_at": "2026-12-06T17:20:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15606,6 +15606,14 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D.sixteen_timelike_ricci_design": {
+      "module": "D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D",
+      "name": "D5.S3.Geometry.Lorentz.TimelikeRicciDesign4D.sixteen_timelike_ricci_design",
+      "kind": "theorem",
+      "statement_id": "sha256:ad9d9809e07b93d31fa10cae689a1867c9c0f866e76328b5a98de7b87f03e3e4",
+      "line": 389,
+      "signature": "theorem sixteen_timelike_ricci_design (R S : AlgebraicCurvature4) : (∀ n : Fin 16, futureTimelike (fun i => (firstEndpoint n i : ℝ)) ∧ futureTimelike (fun i => (secondEndpoint n i : ℝ)) ∧ futureTimelike (fun i => (secondEndpoint n i : ℝ) - (firstEndpoint n i : ℝ))) ∧ (sectionalCoefficient R = sectionalCoefficient S → ricci R = ricci S)"
+    },
     "D5/S3/Geometry/Lorentz/UnifiedCornerBF4D.area_boost_pair": {
       "module": "D5/S3/Geometry/Lorentz/UnifiedCornerBF4D",
       "name": "D5.S3.Geometry.Lorentz.UnifiedCornerBF4D.area_boost_pair",
@@ -16000,118 +16008,73 @@
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.curvature_ricci_split",
       "kind": "def",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 201,
-      "signature": "noncomputable def curvature_ricci_split : AlgebraicCurvature4 ≃ₗ[ℝ] (Weyl4 × TracelessRicci4 × ℝ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "noncomputable def curvature_ricci_split : AlgebraicCurvature4 ≃ₗ[ℝ] (Weyl4 × TracelessRicci4 × ℝ)"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.finrank_algebraicCurvature4": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.finrank_algebraicCurvature4",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 492,
-      "signature": "theorem finrank_algebraicCurvature4 : Module.finrank ℝ AlgebraicCurvature4 = 20",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem finrank_algebraicCurvature4 : Module.finrank ℝ AlgebraicCurvature4 = 20"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.finrank_tracelessRicci4": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.finrank_tracelessRicci4",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 259,
-      "signature": "theorem finrank_tracelessRicci4 : finrank ℝ TracelessRicci4 = 9",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem finrank_tracelessRicci4 : finrank ℝ TracelessRicci4 = 9"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.finrank_weyl4": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.finrank_weyl4",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 489,
-      "signature": "theorem finrank_weyl4 : Module.finrank ℝ Weyl4 = 10",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem finrank_weyl4 : Module.finrank ℝ Weyl4 = 10"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.null_tidal_ricci_invariance": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.null_tidal_ricci_invariance",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
-      "line": 556,
-      "signature": "theorem null_tidal_ricci_invariance (R : AlgebraicCurvature4) (r : FutureNullRay) : let k",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
+      "line": 558,
+      "signature": "theorem null_tidal_ricci_invariance (R : AlgebraicCurvature4) (r : FutureNullRay) : let k"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.weyl_electric_magnetic_equiv": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.weyl_electric_magnetic_equiv",
       "kind": "def",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 146,
-      "signature": "noncomputable def weyl_electric_magnetic_equiv : Weyl4 ≃ₗ[ℝ] (STF3 ℝ × STF3 ℝ) where toFun C",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "noncomputable def weyl_electric_magnetic_equiv : Weyl4 ≃ₗ[ℝ] (STF3 ℝ × STF3 ℝ) where toFun C"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.weyl_null_screen_sampling": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.weyl_null_screen_sampling",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
-      "line": 644,
-      "signature": "theorem weyl_null_screen_sampling {N : ℕ} (ray : Fin N → FutureNullRay) (hr : Function.Injective ray) : finrank ℝ (LinearMap.range (nullTidalSample ray)) = min 10 (2 * N) ∧ finrank ℝ (LinearMap.ker (nullTidalSample ray)) = max 0 (10 - 2 * N)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
+      "line": 646,
+      "signature": "theorem weyl_null_screen_sampling {N : ℕ} (ray : Fin N → FutureNullRay) (hr : Function.Injective ray) : finrank ℝ (LinearMap.range (nullTidalSample ray)) = min 10 (2 * N) ∧ finrank ℝ (LinearMap.ker (nullTidalSample ray)) = max 0 (10 - 2 * N)"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.weyl_null_screen_vanishing": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.weyl_null_screen_vanishing",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
-      "line": 688,
-      "signature": "theorem weyl_null_screen_vanishing {N : ℕ} (ray : Fin N → FutureNullRay) (hN : N ≤ 4) : nullTidalSample ray (vanishingWeyl ray hN) = 0 ∧ vanishingWeyl ray hN ≠ 0",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
+      "line": 690,
+      "signature": "theorem weyl_null_screen_vanishing {N : ℕ} (ray : Fin N → FutureNullRay) (hN : N ≤ 4) : nullTidalSample ray (vanishingWeyl ray hN) = 0 ∧ vanishingWeyl ray hN ≠ 0"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.weyl_null_screen_zero": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.weyl_null_screen_zero",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
-      "line": 679,
-      "signature": "theorem weyl_null_screen_zero (ray : Fin 5 → FutureNullRay) (hr : Function.Injective ray) (C : Weyl4) : nullTidalSample ray C = 0 ↔ C = 0",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
+      "line": 681,
+      "signature": "theorem weyl_null_screen_zero (ray : Fin 5 → FutureNullRay) (hr : Function.Injective ray) (C : Weyl4) : nullTidalSample ray C = 0 ↔ C = 0"
     },
     "D5/S3/Geometry/Orthogonality/RationalHalfFidelity.characterization": {
       "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelity",
