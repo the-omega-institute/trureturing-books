@@ -615,3 +615,43 @@ $$
 The first identity uses the signed resolvent and the second follows by evaluation. Interpolation at the fixed points $1+r_j$ bounds $|A(-\epsilon\lambda_i)|$ by a constant times the largest sampled $|A(1+r_j)|$, uniformly for all these $\lambda_i$ as $\epsilon\to0$. The factors $B(1+r_j)$ are bounded and the product of gaps in the second identity is bounded below. Also $S_\mu(r_jX)$ is comparable to $\log X/\sqrt X$ and $\max_i|a_i|$ is at least a constant times $d/\sqrt X$. Combining the bounds, some width with $b_j^2=r_jX$ has $|t(r_jX)|\ge c_0 d h^{k-1}/(X^k\log X)$, for a positive constant $c_0$ depending only on the fixed design and cluster bounds.
 
 Take the same number of independent trials at each of those widths. Under either hypothesis, the outcomes have variance at most $P_*$, and under the null all signed means are zero. Under every alternative, at least one absolute signed mean is at least $P_*c_0dh^{k-1}/(X^k\log X)$. Reject the null when any sample mean has magnitude above half that value. Chebyshev's inequality and a union bound over the fixed $k$ widths give the stated upper order, including both signs of every change.
+
+### The sharp weakest signal in a coalescing cluster {#ou-native-signed-cluster-chebyshev}
+
+Fix $k\ge1$ and let the distinct cluster positions satisfy $x_i/X\to1$ as $X\to\infty$. Keep the even zeta law and allow nonnegative real signed weights. Define
+$$
+ D_i=u_{x_i}\prod_{j\ne i}|x_j-x_i|,\qquad D_{\min}=\min_i D_i,
+$$
+and take a known $0<d\le\min_i\mu(\{x_i\})$. Among changes supported on the cluster with $\max_i|d_i|\ge d$, the smallest possible maximum absolute signed-resolvent signal over all widths is
+$$
+ (1+o(1))\,\frac{2^{3-2k}dD_{\min}}{X^{k-1/2}\log X}.
+$$
+For the difference of observed outcome probabilities, multiply this expression by $P_*$. The same asymptotic minimum is already forced by the $k$ widths with $b_j^2/X=(1+\cos\theta_j)/(1-\cos\theta_j)$, where $\theta_j=(2j-1)\pi/(2k)$ for $1\le j\le k$.
+
+By scaling toward the symmetric null, it suffices to take $\max_i|d_i|=d$. Write the signed ratio as $t(z)=N(z)/(S_\mu(z)\prod_i(z+x_i))$, where $N$ has degree at most $k-1$. Evaluating its defining partial fraction polynomial gives $|N(-x_i)|=D_i|d_i|$. Conversely every such polynomial gives the signed changes by this evaluation with the signed products of gaps, and these changes are admissible if their maximum is $d$. Set $p(r)=N(Xr)/(dD_{\min})$ and $w_X(r)=\log X/[\sqrt X S_\mu(Xr)\prod_i(r+x_i/X)]$. The normalized optimization is over polynomials with
+$$
+ \max_i\frac{D_{\min}}{D_i}|p(-x_i/X)|=1,\qquad
+ \text{objective }\sup_{r>0}w_X(r)|p(r)|.
+$$
+
+On compact positive $r$ intervals, $w_X(r)$ converges uniformly to $w(r)=4\sqrt r/(1+r)^k$. For polynomials with bounded coefficients the weighted tails are uniformly small. For $r\le1/K$, monotonicity of $S_\mu$ and $x_i/X\to1$ give a limiting upper bound $O(K^{-1/2})$. For $r\ge K$, use $S_\mu(Xr)\ge(1-o(1))\log(Xr)/(4\sqrt{Xr})$ uniformly there and $|p(r)|=O(r^{k-1})$ to obtain the same upper bound. The constraint for a fixed $p$ with $|p(-1)|=1$ approaches one, since all the evaluation points tend to $-1$, all weight ratios are at most one, and at least one equals one. Rescaling such a polynomial gives an admissible upper bound. Conversely, a bounded objective even at the $k$ specified widths bounds all polynomial coefficients by interpolation. Every subsequential limit then has $|p(-1)|=1$ by the same evaluation argument. It suffices to solve the limiting extremal problem with that constraint, both on the full axis and at the $k$ specified points.
+
+Use $y=(r-1)/(r+1)$ and $q(y)=(1-y)^{k-1}p((1+y)/(1-y))$. This gives a polynomial whose leading coefficient is $(-1)^{k-1}p(-1)$ and $w(r)|p(r)|=2^{2-k}\sqrt{1-y^2}|q(y)|$. After fixing the overall sign, take the monic polynomial $q_*(y)=2^{1-k}U_{k-1}(y)$, with $U_j$ the Chebyshev polynomial of the second kind. Since $\sin\theta\,U_{k-1}(\cos\theta)=\sin(k\theta)$, its weighted maximum is $2^{1-k}$. The values alternate at the $k$ points $y_j=\cos\theta_j$. A monic competitor smaller at all those points would differ from $q_*$ by a polynomial of degree at most $k-2$ with at least $k-1$ sign changes. This is impossible, including the constant case $k=1$. Multiplying by $2^{2-k}$ gives the sharp factor $2^{3-2k}$.
+
+### Equal allocation at the Chebyshev widths {#ou-native-signed-cluster-optimal-design}
+
+In the same coalescing-cluster model, let a width design be a probability law $\nu$ on positive widths. Write $q(b)$ for the common success probability and $\delta(b)=P_*t(b^2)$ for the signed signal. The one-trial chi-squared divergence from the symmetric output law at width $b$ is $\delta(b)^2/q(b)$. The largest worst-case average divergence over width designs has the asymptotic value
+$$
+ \sup_\nu\inf_{\max_i|d_i|\ge d}\int\frac{\delta(b)^2}{q(b)}\,d\nu(b)
+ \sim \frac{2^{7-4k}P_*d^2D_{\min}^2}{X^{2k-1}(\log X)^2}.
+$$
+The competing displacements are admissible and supported on the known cluster. The equal design on the $k$ widths of the preceding section attains this value asymptotically.
+
+For the upper bound, use the admissible Chebyshev polynomial of the preceding proof to choose one displacement. Its maximum normalized amplitude is $2^{3-2k}+o(1)$ on the whole positive axis. Since $q(b)\ge P_*/2$ for every $b$, the displayed quantity is at most $2P_*$ times the square of that displacement's maximum signed-resolvent amplitude. This gives the stated upper coefficient.
+
+For the equal design, normalize the numerator polynomial as in the preceding section. At each chosen width $q(b_j)\to P_*/2$, and $w_X(r_j)\to w(r_j)>0$. A sequence of bounded normalized mean-square objectives therefore has bounded polynomial coefficients by interpolation at the $k$ fixed points. Every subsequential limit has $|p(-1)|=1$. As before, the change of variables gives a monic $q_0(y)$ after fixing an overall sign. At the nodes $y_j=\cos\theta_j$, set $v_j=\sin\theta_j$. The leading coefficient from the Lagrange interpolation formula satisfies
+$$
+ 1=\sum_{j=1}^k\frac{q_0(y_j)}{\prod_{\ell\ne j}(y_j-y_\ell)}
+   =\frac{2^{k-1}}{k}\sum_{j=1}^k(-1)^{j-1}v_jq_0(y_j).
+$$
+To check the second equality, the node polynomial is $2^{1-k}T_k$, for $T_k$ the Chebyshev polynomial of the first kind. Its derivative at $y_j$ is $2^{1-k}k(-1)^{j-1}/v_j$. Cauchy–Schwarz gives $k^{-1}\sum_j(v_jq_0(y_j))^2\ge 2^{2-2k}$, with equality for $2^{1-k}U_{k-1}$. The square of the conversion factor $2^{2-k}$ then gives the normalized mean-square lower bound $2^{6-4k}$. Restoring $2P_*$ and the spectral scale proves the claim. The same upper-bound argument also covers designs whose sampling law depends on $X$.
