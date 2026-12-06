@@ -156,6 +156,10 @@
 
 设时间步长为 $\tau$，空间步长为 $a_i$。在 $\sum_i(\tau/a_i)^2<1$ 时，无质量标量应力的每个非零类光系数都为零，周期解只要求中心差分协向量为零的模态没有源。等号处的八周期算例给出屏幕差的傅里叶系数 $1/9$。正质量 $m$ 的同类源在 $\sum_i(\tau/a_i)^2+\tau^2m^2\le1$ 时仍在所有非零类光模态消失。场方程、应力配对和耦合在这里都作为模型输入。 [步长界及其等号算例](https://github.com/the-omega-institute/trureturing-experiments/tree/02948ab78ad7b03b0c49bdf61c7cc7b5872df253/experiments/quantum-geometry/scalar-spin2-cfl)
 
+类光系数消失以后，还要控制接近类光时的响应。对严格满足步长界的无质量标量模型，一对物理频率有界的傅里叶模态在网格加密时给出有界的空间和电型无迹潮汐曲率。固定的共线输入使两种曲率随步长平方衰减。若两输入的方向差和步长同阶，周期算例中的曲率仍可趋于正值。 [近类光潮汐曲率的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/b0070d000ccf5e41c66d53e6d99cbb55d41495ef/experiments/quantum-geometry/scalar-near-null-tidal)
+
+从可解的非类光模态取一个线性潮汐读数，再给两种量子源态标定钟相位 $\pm a$。若模型用源期望值直接指定一个确定相位，在所有端点标定的量子通道中，单份源的最优最坏迹距离为 $(1-\cos a)/2$。对 $N$ 份独立制备，最优误差的首项为 $a^2/(4N)$。若局域均值相同、两两协方差至多为 $\lambda$，最优误差量级为 $a^2(1/N+\lambda)$。两份源且 $0<a\le\pi/2$ 时，精确值为 $(1+\lambda)(1-\cos a)/4$。这些结论以给定的潮汐读数和端点相位标定为前提。 [均值源与钟相位复算](https://github.com/the-omega-institute/trureturing-experiments/tree/00b11560744867399d35ccfc1f63526ca6717e0f/experiments/quantum-geometry/mean-source-phase)
+
 雅各布森的论证以局部视界的热流和平衡温度为输入。在有限维模型中，可以先问一个更简单的问题：若把完全捏合态的纯度亏损当作熵读数，它能否给出固定参考态的模能量变化？
 
 ::: {.proposition #prop-ch39-world-operator-modular-response title="完全捏合时，纯度亏损的一阶变化不能确定模能量的一阶变化" lean="D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation.result"}
@@ -210,7 +214,7 @@
 
    带标定的测地间隔可以提供这样的边数据。在凸正规邻域中，令 $\sigma(x,y)$ 为带符号的测地间隔平方的一半。把混合导数 $-d_xd_y\sigma$ 的第一个指标抬高，再取洛伦兹极分解的等距因子，就得到从 $y$ 到 $x$ 的协变输运近似。交换端点会得到其逆。对仿射步长 $h$ 的短边，误差从五阶开始，首项是 $h^5[K_0,K_1]/720$，其中 $K_0$ 是平行标架中的测地偏离算子，$K_1$ 是沿边方向的导数。偏振随相位变化的真空平面波可使这一项非零。用标记切向量在两端各取正负探针，最多 64 次精确间隔读数即可保留小闭路输运的二阶曲率项。此构造以探针位置和测地间隔为输入。 [区间边输运的证明与有理复算](https://github.com/the-omega-institute/trureturing-experiments/tree/2f43144a406588d5fe62b5043aa85fb0f80c5a42/experiments/quantum-geometry/geodesic-interval-edge)
 
-   即使已知完整的带标记联络，两条独立的零旋转方向仍容许度规族 $\alpha g+\beta\,du^2$，其中 $\alpha>0$。两个带标记的仿射测地钟可补足这两个参数，只要两只钟的固有时平方对参数的读数线性独立。有理例中两种度规的全部输运和第一只钟完全一致，第二只钟的固有时分别为 $2$ 与 $3$。两种度规可经改变标记的坐标变换互换。 [带标记度规与两只钟的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/0ba7aa20ac01eeb201942c244b9066c3cccb4d9b/experiments/quantum-geometry/parallel-clock-calibration)
+   即使已知完整的带标记联络，两条独立的零旋转方向仍容许度规族 $\alpha g+\beta\,du^2$，其中 $\alpha>0$。[有限标架内的不变形式分类](lean:D5/S3/Geometry/Lorentz/PlaneWaves/PlaneWaveMetricCalibration.invariant_iff) 对实对称形式也包含退化情形。两个带标记的仿射测地钟可补足这两个参数，只要两只钟的固有时平方对参数的读数线性独立。有理例中两种度规的全部输运和第一只钟完全一致，第二只钟的固有时分别为 $2$ 与 $3$。两种度规可经改变标记的坐标变换互换。 [带标记度规与两只钟的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/0ba7aa20ac01eeb201942c244b9066c3cccb4d9b/experiments/quantum-geometry/parallel-clock-calibration)
 
    若两只钟在参考度规下均为单位类时，且快度至多为 $R$，沿零协向量给出的空间轴作相反的最大助推，可使平方时读数的零方向灵敏度取到两个端点 $L,H$。每次平方时的绝对误差至多为 $\varepsilon$ 时，$\alpha$ 与 $\beta$ 的最坏误差分别为 $(H+L)\varepsilon/(H-L)$ 与 $2\varepsilon/(H-L)$。只要先验包含相应的两组可行参数，即使自适应选取更多钟也能得到完全相同的记录，因此这两个界都是最优的。 [快度限制下的两钟复算](https://github.com/the-omega-institute/trureturing-experiments/tree/0c487af7e29c09a040105aff1e5afa600017f277/experiments/quantum-geometry/rapidity-clock-calibration)
 
