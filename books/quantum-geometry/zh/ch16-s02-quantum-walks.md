@@ -44,15 +44,15 @@ $$
 
 
 ::: {.lemma #lemma-symmetric-coin-walk title="循环图 Hadamard 量子游走中对称硬币最大化多模几何纠缠引理" lean="D5/S3/Quantum/Walks/SymmetricCoinMaximalWalkEntanglement.result"}
-源码声明 `theorem result : claim` 中的命题 `claim` 完整展开如下：对任意自然数 $p \in \mathbb{N}$（满足 $1 \le p$，由此赋予 `NeZero p`）、任意步数 $n \in \mathbb{N}$ 以及任意硬币旋量 $c : \mathrm{Fin}\,2 \to \mathbb{C}$，若 $c$ 满足单位归一化条件 `UnitSpinor c`，则恒有
+对任意圈长 $p \ge 1$、任意步数 $n \in \mathbb{N}$ 以及任意单位硬币旋量 $c \in \mathbb{C}^2$（$|c_0|^2 + |c_1|^2 = 1$），圆偏振对称硬币 $c_* = (1/\sqrt{2},\, i/\sqrt{2})$ 恒最大化单激发多模几何纠缠：
 
 $$
-\mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, c)\bigr) \le \mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, \mathrm{cStar})\bigr).
+\mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, c)\bigr) \le \mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, c_*)\bigr).
 $$
 :::
 
 ::: proof
-在源码模块 `SymmetricCoinMaximalWalkEntanglement` 中，首先由线性分解引理 `walk_linearity` 与实反射对称引理 `walk_reflection` 推出 `walk_pair_probabilities`：对任意位置 $x \in \mathrm{ZMod}\,p$ 与任意单位硬币 $c$，镜像配对模式 $(0, x)$ 与 $(1, -x)$ 的占据概率之和保持定值 $|\mathrm{walkState}(p, n, c)(0, x)|^2 + |\mathrm{walkState}(p, n, c)(1, -x)|^2 = a^2 + b^2$，而正交对称硬币 $\mathrm{cStar} = (1/\sqrt{2}, i/\sqrt{2})$ 使每一对镜像模式的概率恰好均分为 $(a^2 + b^2)/2$。随后源码通过固定和配对均衡引理 `pair_balancing` 与有限集归纳引理 `pair_average_le`（逐对作用于 $((0, x), (1, -x))$，利用在两项和固定时相等分配最大化乘积并最小化 $\mathrm{gMax}$），证明 $\mathrm{gMax}\bigl(\mathrm{walkState}(p, n, \mathrm{cStar})\bigr) \le \mathrm{gMax}\bigl(\mathrm{walkState}(p, n, c)\bigr)$，两边同被 $1$ 相减即得 $\mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, c)\bigr) \le \mathrm{geometricEntanglement}\bigl(\mathrm{walkState}(p, n, \mathrm{cStar})\bigr)$。完整证明由 Lean 内核检查。
+由游走的线性性与实反射对称性，对每个位置 $x \in \mathbb{Z}_p$ 及任意单位硬币 $c$，镜像模式对 $(0, x)$ 与 $(1, -x)$ 的占据概率之和保持不变，而圆偏振硬币 $c_*$ 恰好将每对镜像模式的概率严格均分。对所有镜像对应用固定和均衡不等式，即知 $c_*$ 最小化最大乘积态重叠 $\mathrm{gMax}$，从而最大化 $1 - \mathrm{gMax}$。完整证明由 Lean 内核检查。
 :::
 
 ::: {.viz src="walk-spreading" preset="coin" height="500"}
@@ -68,7 +68,7 @@ $$
 :::
 
 ::: {.remark #rem-qsvt-walks-literature title="完整 QSVT 可实现性与黏合树加速（文献结果，未在本书形式化）"}
-**文献结果，未在本书形式化。** 这里登记完整 QSVT 与图游走的文献结论。Theorem 3 在旋转约定下的充分性，以及同一补全的有符号圆分解，已在下文 [@thm-polynomial-phase-synthesis]、[@thm-signed-circle-phase-factorization] 中单独形式化；以下完整充要刻画、实部电路与查询语义仍按文献边界陈述；任意原始投影酉算子的复多项式提升另见 [@thm-projected-unitary-polynomial-lifting]、[@thm-native-phase-projected-lifting]。Haah 的完整 Laurent 环有序分解另见 [@thm-haah-laurent-factorization]。
+**文献结果，未在本书形式化。** 这里登记完整 QSVT 与图游走的文献结论。Theorem 3 在旋转约定下的充分性与同一补全的有符号圆分解、以及原始投影酉算子的复多项式提升，已在[附录 L](appendix-l.md) 的 [@thm-polynomial-phase-synthesis]、[@thm-signed-circle-phase-factorization]、[@thm-projected-unitary-polynomial-lifting] 与 [@thm-native-phase-projected-lifting] 中单独形式化；Haah 的完整 Laurent 环有序分解见下文 [@thm-haah-laurent-factorization]；以下完整充要刻画、实部电路与查询语义仍按文献边界陈述。
 
 1. **量子奇异值变换（QSVT）的复幺正补全与实目标多项式提取定理**（A. Gilyén, Y. Su, G. H. Low, and N. Wiebe, *Quantum singular value transformation and beyond: exponential improvements for quantum matrix arithmetics*, Proc. 51st ACM STOC, 193–204, 2019, [10.1145/3313276.3316366](https://doi.org/10.1145/3313276.3316366)，Theorem 3 与 Theorem 17 / Corollary 18）：设矩阵 $A$ 通过块编码（block encoding）嵌入幺正算子 $U$ 的投影块 $\tilde{\Pi} U \Pi = A$（$\norm{A}_{\mathrm{op}} \le 1$）。文献严格区分两层可实现性定理：
    - **直接二维复多项式量子信号处理（QSP，Theorem 3）**：复多项式对 $(P_{\mathrm{c}}, Q_{\mathrm{c}}) \in \mathbb{C}[x]^2$ 能直接作为单一交替相位序列算子 $U_{\Phi}(x)$ 的二维矩阵元实现，当且仅当 $\deg(P_{\mathrm{c}}) \le d$、$\deg(Q_{\mathrm{c}}) \le d - 1$，$P_{\mathrm{c}}$ 具有确定奇偶性 $d \bmod 2$，$Q_{\mathrm{c}}$ 具有相反奇偶性 $(d-1) \bmod 2$，且在一切 $x \in [-1, 1]$ 上满足复模方幺正归一恒等式 $|P_{\mathrm{c}}(x)|^2 + (1 - x^2)|Q_{\mathrm{c}}(x)|^2 = 1$。
@@ -101,30 +101,7 @@ $$
 :::
 
 ::: proof
-**为何能从末端剥去一个因子？** Haah 的 Definition 1 把系数取伴随定义为 $F^{\dagger}(t)=\sum_j C_j^{\dagger}t^j$；它不反转指数。因此在单位圆上应写 $F(\eta)^*=F^{\dagger}(\eta^{-1})$，一般不能写成 $F^{\dagger}(\eta)$。圆上无穷多个取值把幺正与行列式关系提升为 Laurent 恒等式：对每个矩阵元乘以足够高的 $t$ 次幂后，普通多项式在无穷多个点为零，故各系数为零。对于 $n>0$，比较极端系数得到
-
-$$
-\begin{aligned}
-\det C_n&=\det C_{-n}=0,\\
-C_{-n}^{\dagger}C_n&=0,\qquad C_nC_{-n}^{\dagger}=0.
-\end{aligned}
-$$
-
-非零的端点矩阵于是秩为一。文献利用这些关系选出唯一的末端投影 $P$，满足 $C_n(I-P)=0$ 与 $C_{-n}P=0$。在 $n>0$ 且 $C_n\ne0$ 的分支，投影到 $C_n$ 的行空间便给出
-
-$$
-P=P_n=\frac{C_n^{\dagger}C_n}{\Tr(C_n^{\dagger}C_n)}.
-$$
-
-分母在这个分支严格为正；常数情形不使用此式。若选用非零的负端点，文献的平行论证从 $C_{-n}$ 的行空间选出互补投影，同样满足两条消去条件；无需把原假设中的“或”改成额外的正端点假设。
-
-令 $G(t)=F(t)\bigl(t^{-1}P+t(I-P)\bigr)=F(t)E_P(t)^{-1}$。把支撑外的 $C_j$ 约定为零，乘法的系数更新是
-
-$$
-G_j=C_{j+1}P+C_{j-1}(I-P).
-$$
-
-两条消去条件使 $t^{n+1}$ 与 $t^{-n-1}$ 项消失，奇偶支撑再把次数上界降至 $n-1$；单位圆上的 $\mathrm{SU}(2)$ 性质仍保留。次数恰为 $n-1$：否则由 $F=GE_P$、$\deg F\le\deg G+1$ 会与 $F$ 的实际次数 $n$ 矛盾。这样可对 $G\in\mathcal{E}_{n-1}$ 归纳，再在右侧接回 $P_n=P$。任一长度恰为 $n$ 的分解，其末端投影都必须满足同样的端点消去条件，因而被非零端点唯一确定；逐步剥离便得到整个有序列表及剩余常矩阵的唯一性。完整证明由 Lean 内核检查。
+记系数伴随 $F^\dagger(t) = \sum_j C_j^\dagger t^j$，在单位圆上有 $F(\eta)^* = F^\dagger(\eta^{-1})$。圆上无穷多点的 $\mathrm{SU}(2)$ 关系提升为逐系数 Laurent 恒等式；对 $n > 0$ 比较两端极值项得 $\det C_n = \det C_{-n} = 0$ 且 $C_{-n}^\dagger C_n = C_n C_{-n}^\dagger = 0$，故非零端点矩阵秩为一。据此可唯一选出秩一正交投影 $P$ 满足 $C_n(I - P) = 0$ 与 $C_{-n}P = 0$（在 $C_n \neq 0$ 时 $P = C_n^\dagger C_n / \Tr(C_n^\dagger C_n)$；在 $C_{-n} \neq 0$ 时由其行空间给出互补投影）。令 $G(t) = F(t) E_P(t)^{-1}$，其系数更新为 $G_j = C_{j+1}P + C_{j-1}(I - P)$；两条消去条件删去 $t^{\pm(n+1)}$ 项并保持单位圆 $\mathrm{SU}(2)$ 性质，使 $G \in \mathcal{E}_{n-1}$ 实际次数恰为 $n - 1$。对 $n$ 归纳即得存在性；又因任何恰长 $n$ 分解的末端投影都必满足同一端点消去条件而被唯一锁定，逐层剥离立得全列表与 $E_0$ 的唯一性。完整证明由 Lean 内核检查。
 :::
 
 例如直接展开并用 $P(I-P)=0$ 得 $E_P(t)E_{I-P}(t)=I$：人为补长的列表不具有上述唯一性。
