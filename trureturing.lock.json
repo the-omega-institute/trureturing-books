@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e867cff4bfe1d3f084b7d7461d4bf0f88cc1d2ce",
-  "pinned_at": "2026-12-06T21:05:02Z",
+  "commit": "2a442bd90b205bb50b0ee7bf2ab720a95f337a23",
+  "pinned_at": "2026-12-06T22:03:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1875,7 +1875,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:e18a2711c03149f527a1ba648a8889b2e530a73cbb826ff651f6a3123ce5cc34",
+      "statement_id": "sha256:5f25952d478888179f54c42a6e353032d1477644766dcfe2412fa088fc38af32",
       "line": 154,
       "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -19019,6 +19019,19 @@
       "statement_id": "sha256:0e9daa2e419ea73bb2975bc61253dc4e1345b728599e3fccfdeec76f661ba3b6",
       "line": 317,
       "signature": "theorem signed_transport_spec (a b c : ℍ[ℝ]) (ha : Quaternion.normSq a = 1) (hb : Quaternion.normSq b = 1) (hc : Quaternion.normSq c = 1) (hx : -1 < gramDot a b) (hy : -1 < gramDot b c) (hz : -1 < gramDot a c) : let b'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/SkewPhaseChannel.skewMap_spec": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/SkewPhaseChannel",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.SkewPhaseChannel.skewMap_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:d6ea8a4b604007b49357d48351d17c242e2d505399803f94b14ec62499ba542c",
+      "line": 185,
+      "signature": "theorem skewMap_spec (c w : ℝ) (A : Matrix (Fin 2) (Fin 2) ℂ) : ((skewMap c w).IsCompletelyPositive ↔ -1/3 ≤ c ∧ c ≤ 1 ∧ 4*w^2 ≤ (1-c)*(1+3*c)) ∧ (skewMap c w A).trace = A.trace ∧ bloch (skewMap c w A) = WithLp.toLp 2 ![c * (bloch A) 0 - w * (bloch A) 1, w * (bloch A) 0 + c * (bloch A) 1, c * (bloch A) 2]",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
