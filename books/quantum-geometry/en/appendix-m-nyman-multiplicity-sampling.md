@@ -591,6 +591,25 @@ Let $z=(e^{\alpha/k},e^{\beta/k},e^{\gamma/k},r)$ and write $Z=\sum_i z_i x_i$ o
 
 In the pointwise comparison put $t=\lambda x_4$ and $u=Z-1$. The fourth weight contributes exactly $-t/k$ to $u$. The difference-of-powers bound keeps the decay from the largest base and gives an error bounded by a constant times $e^{-t/2}/k$ for large $k$. The endpoint estimate controls its integral on the scale $1/(1+\lambda)$, and the factorial prefactor contributes a further error of the same order. The lattice estimate is for the zero spectral argument before the depth integral.
 
+The zero-spectrum lattice sum has a signed correction throughout $0\le r<1$. Fix the face exponents $\alpha,\beta,\gamma$. Write $L(a,b)=\int_0^1 e^{ta+(1-t)b}\,dt$ and set
+$$
+A=\tfrac12 T_3(\gamma),\qquad
+S=L(\alpha,\beta)+L(\beta,\gamma)+L(\gamma,\alpha),\qquad
+D=L(\alpha,\beta)+\gamma A .
+$$
+There is a constant $C\ge0$ depending only on the exponents such that for every integer $k\ge1$ and $0\le r<1$,
+$$
+\left|\lambda H_k(r)-A-\frac{S/2-rD/(1-r)}{k}\right|
+\le \frac{C}{k^2(1-r)^2},\qquad \lambda=k(1-r).
+$$
+The fourth count $j$ leaves a triangle of side $1-j/k$. The three edge integrals of the unit triangle give the half-weight sum $S/2$. Replacing the edge integrals on the slice by their unit-triangle values contributes to the remainder. The derivative at side length one of the exponential integral over the triangle is $D$. Under the geometric weights $(1-r)r^j$, the expected value of $j$ is $r/(1-r)$, which gives the signed shift. Keeping the factor $1-r$ in the second moment gives the inverse-square bound in $\lambda$. The estimate includes $r=0$ and coincident exponents. At $\alpha=\beta=\gamma=0$ the coefficient is $3/2-r/(1-r)$. [Signed cutoff correction of the lattice sum](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction)
+
+For $\lambda>0$, the continuous expansion gives $\lambda T_4(-\lambda)/6=A-D/\lambda+O(\lambda^{-2})$. Combining the two expansions gives
+$$
+\lambda\bigl(H_k(r)-T_4(-\lambda)/6\bigr)=\frac{S/2+D}{k}+O(\lambda^{-2}),
+$$
+with an error constant depending only on the exponents. On each fixed interval $0\le r\le R<1$ this is an inverse-square cutoff error. For moving rates, the bound gives an error smaller than $1/k$ when $\lambda/\sqrt{k}\to\infty$. The spectral, fixed-tail and depth terms still enter the integrated mass.
+
 **The same comparison at nonzero spectral argument.** Let $R_k(r,s)$ be the order-$k$ positive remainder of the four rates $r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k}$ at spectral argument $s\ge0$, so that $R_k(r,0)/k^3=H_k(r)$. For one constant $C\ge0$ depending only on the three face exponents, the estimate is
 
 $$

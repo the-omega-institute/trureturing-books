@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3c99e5e2198eb0c4b7335cfe23bd20e4c7c87720",
-  "pinned_at": "2026-12-06T01:18:03Z",
+  "commit": "508fc5fb73db869db9272d8da14cd64e93f116ab",
+  "pinned_at": "2026-12-06T02:06:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2466,6 +2466,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:ba33432386bb09ad37eccdb121a54527e4cc6c0d36b74f52e470a2aa99db85f9",
+      "line": 852,
+      "signature": "theorem fourthGap_lattice_first_correction (α β γ : ℝ) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error",
@@ -2632,7 +2645,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate",
       "kind": "theorem",
-      "statement_id": "sha256:79d4617f83678b37235f9e436bff021e58db86c5a78e5c3a49234c4853c00bcb",
+      "statement_id": "sha256:2834643f1a99b59c812023c3376eee295d8685faeee433c7516e62ff44a268c2",
       "line": 265,
       "signature": "theorem tetrahedronAverage_endpoint_rate (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u)| ≤ C / (1 + lam)"
     },
@@ -2640,7 +2653,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order",
       "kind": "theorem",
-      "statement_id": "sha256:79d4617f83678b37235f9e436bff021e58db86c5a78e5c3a49234c4853c00bcb",
+      "statement_id": "sha256:2834643f1a99b59c812023c3376eee295d8685faeee433c7516e62ff44a268c2",
       "line": 365,
       "signature": "theorem tetrahedronAverage_endpoint_second_order (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u) + (2 * (∫ t in Icc (0 : ℝ) 1, Real.exp (t * α + (1 - t) * β)) + γ * (2 * (∫ u in triangle, simplexExp α β γ u))) / (1 + lam)| ≤ C / (1 + lam)^2"
     },
@@ -2687,14 +2700,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:b2af3a6a932b32299e8a09bc3614b0a2db8acdcf0196598326095cadf8e6364f",
+      "statement_id": "sha256:7596f7d5b7d5da085b89032b24deda8a373d69bd1d1b580e2df731a7498e4887",
       "line": 731,
-      "signature": "theorem threeGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem threeGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold",
