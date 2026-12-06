@@ -367,6 +367,8 @@ $$
 
 $R$ 的识别沿用该处的书面证明，(C2) 的证明不依赖它。分母与三互素的子群、模 $3^n$ 有限像、一般有理射线和实数完成载体也各有自己的定义，均不替代这里的 $G,K,N$。[D.7 的载体比较](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent)
 
+改变有理观测标架时，固定的十二类分割未必保持。[有理观测标架与共同堆商](appendix-a-rational-observer-frames.md#ou-rational-observer-frames)给出全部非零有理共轭下的协变商族，并证明：若要求一个堆同余同时粗化所有标架分割，最细者恰为这里的 $G/R\simeq C_3$；逐点标架不变还须另加要求。
+
 #### 原生门在十二类上的实际作用 {#ou-rational-circle-closure-native-action}
 
 沿用[原生卦旋子与 Hurwitz 群](https://github.com/the-omega-institute/trureturing-books/blob/8634470f75e67e59592e372cb20e6600b242f4ad/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)的定义。$u$ 正规化 $Q_8$、$u^3=-1\in Q_8$，且三陪集互异，所以
