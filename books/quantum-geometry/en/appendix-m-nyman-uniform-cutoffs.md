@@ -4,6 +4,8 @@ The [envelope precision comparison](appendix-m-nyman-envelope-minimax.md#sec-app
 
 Adding $\Phi_{33}$ next raises the optimal robust squared error of the first-order reciprocal enclosure above $1.14379593$: no center controls the entire error class below one. The [thirty-three-function comparison](#sec-appm-nyman-s33-envelope) explains why increasing dimension preserves neither the old midpoint nor entrywise cutoff-kernel positivity; positivity of the actual inverse kernel still determines the exact minimax value.
 
+[Cubic refinement](#sec-appm-nyman-s33-cubic-cutoff) lowers that optimal value below $0.96210327$, while the complete worst squared error at the first-cutoff center still exceeds $1.03820563$. An enclosure fine enough at the optimal center therefore need not make the current cutoff center accurate enough; with this cubic enclosure fixed, convergence controls all sufficiently large cutoffs.
+
 ## From the new factor to the actual correlation moments {#sec-appm-nyman-s32-envelope}
 
 Put $P_k(x)=1+x+\cdots+x^{k-1}$ and $R_k(x)=\sum_{j=1}^{k-1}(j/k)x^{j-1}$, and take
@@ -343,4 +345,167 @@ Every diagonal, mixed and center-displacement term is retained. No maximizing en
 
 **Evidence and scope.** Exact rational reconstruction and outward interval arithmetic cover every moment, mass, ordered weighted kernel cost, actual inverse-kernel sign and first-cutoff displacement. Before reading producer outputs, independent replay reconstructs all $64$ component moments by integrating unexpanded factors, then independently checks every sign and complete endpoint interval. The $343$ masses are reconstructed from producer width power moments by a finite-difference triangle; independent mass integration is not claimed. Both paths share flint/Arb, so they are not independent numerical kernels or Lean verification. This is a **manual derivation, not formalized in Lean**.
 
-The obstruction concerns fixed $\Phi_{31}$ order $126$, $\Phi_{32}$ order $1$ and $\Phi_{33}$ order $1$, $c=1,C=3$; it is not a lower bound on actual arithmetic error. A finer $\Phi_{33}$ reciprocal requires its own reconstructed midpoint and error class; no sufficient order is given here. The thirty-two-function all-cutoff bound $0.99694143$ and every preceding bound retain their own validity. No nesting of error boxes across dimensions, failure of the route, growing-dimensional density, independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH follows from this obstruction.
+The obstruction concerns fixed $\Phi_{31}$ order $126$, $\Phi_{32}$ order $1$ and $\Phi_{33}$ order $1$, $c=1,C=3$; it is not a lower bound on actual arithmetic error. A finer $\Phi_{33}$ reciprocal requires its own reconstructed midpoint and error class; the cubic refinement below supplies them before testing its prescribed cutoff center. The thirty-two-function all-cutoff bound $0.99694143$ and every preceding bound retain their own validity. No nesting of error boxes across dimensions, failure of the route, growing-dimensional density, independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH follows from this obstruction.
+
+## Cubic refinement: repairing the optimal center still leaves a first-cutoff obstruction {#sec-appm-nyman-s33-cubic-cutoff}
+
+The first-order obstruction comes from the width of the entire error class. Raise only the $\Phi_{33}$ reciprocal order from $1$ to $3$, retaining $c=1,C=3$, $\Phi_{31}$ order $126$, $\Phi_{32}$ order $1$, every inherited factor and both quadrature factors. Write $z=z_{33}\in[0,2/3]$. The new endpoints are
+
+$$
+\begin{aligned}
+h_{33,3}^-&=1+z+z^2+z^3,&h_{33,3}^+&=h_{33,3}^-+3z^4,\\
+\Phi_{33}h_{33,3}^-&=1-z^4,&
+\Phi_{33}h_{33,3}^+-1&=(3\Phi_{33}-1)z^4\ge0,\\
+h_{33,3}^--h_{33}^-&=z^2(1+z)\ge0,&
+h_{33}^+-h_{33,3}^+&=z^2(1+z)(2-3z)\ge0.
+\end{aligned}
+$$
+
+Thus the positive reciprocal endpoints nest on the whole interval. Multiplication by the other positive factors also nests the scalar enclosures; it does not preserve the midpoint or transfer the old center's complete error.
+
+Use superscript $(3)$ for the new products and their redefined $L,U,m,D,\widehat q,b,\omega,\mathcal B,\mathcal C$. The native geometry $S,Q,V,A,Z,\Lambda,J_M$ is unchanged; $H^{-,(3)},H^{+,(3)}$ now have degrees $10729,11072$, the degrees of $m^{(3)},D^{(3)}$ are $44303$, and the largest component integrand degree is $45674$. Retain the full Jacobian and reconstruct
+
+$$
+\begin{aligned}
+\widehat q^{(3)}&=\int_0^1 4t^3m^{(3)}(t)Q(t^4)\,dt,&
+b^{(3)}&=\int_0^1 4t^3D^{(3)}(t)Q(t^4)\,dt,\\
+\omega_i^{(3)}&=\int_0^1 4t^3D^{(3)}(t)\beta_i(t^4)\,dt>0,&
+b^{(3)}&=Z\omega^{(3)}.
+\end{aligned}
+$$
+
+This includes all $64$ component moments, $343$ midpoint and width power moments each, and $343$ positive masses; continuity of $D^{(3)}$ and $D^{(3)}(0)=1/16$ make every mass strictly positive. Define the new classes by $\mathcal B_{33}^{(3)}=\{Z\eta:|\eta_i|\le\omega_i^{(3)}\}$ and the integral image $\mathcal C_{33}^{(3)}$ of a common measurable scalar error $|\epsilon|\le D^{(3)}$. Thus $q-\widehat q^{(3)}\in\mathcal C_{33}^{(3)}\subseteq\mathcal B_{33}^{(3)}$, and both $\pm b^{(3)}$ arise from the common scalar error $\epsilon=\pm D^{(3)}$.
+
+**Exact repair at the optimal center.** Let $\mathcal F_y^{(3)}$ be the complete error formula with $\widehat q$ replaced by $\widehat q^{(3)}$. The actual inverse kernel $H=Z^{\top}\Lambda Z$ is unchanged, with all $117649$ entries still strictly above $1.89739364$. The preceding positive-kernel estimate and endpoint-average identity give
+
+$$
+\begin{aligned}
+\min_y\max_{e\in\mathcal B_{33}^{(3)}}\mathcal F_y^{(3)}(e)
+&=\min_y\sup_{e\in\mathcal C_{33}^{(3)}}\mathcal F_y^{(3)}(e)
+=E^{(3)}:=(b^{(3)})^{\top}\Lambda b^{(3)},\\
+0.96202522&<E^{(3)}<0.96210327<1.
+\end{aligned}
+$$
+
+The unique optimal center is $y_*^{(3)}=\Lambda\widehat q^{(3)}$. Both coherent endpoints attain the bound there; every other center strictly increases their average by $\lVert V(y-y_*^{(3)})\rVert^2$. The numerical enclosure bounds the energy using $\Lambda_+\preceq\Lambda\preceq\Lambda_-$.
+
+**The prescribed first-cutoff center is still obstructed.** Put $y_M^{(3)}=J_M\widehat q^{(3)}$ and $\mathcal F_M^{(3)}=\mathcal F_{y_M^{(3)}}^{(3)}$. Recompute all $117649$ ordered weighted absolute costs; the cutoff kernel still has $688$ negative entries, so their sum remains strictly greater than $(b^{(3)})^{\top}J_{33}b^{(3)}$. The maximizing endpoint instead uses the actual inverse kernel $H$ and the new displacement coefficients
+
+$$
+\begin{aligned}
+g_i^{(3)}&=z_i^{\top}(J_{33}-\Lambda)\widehat q^{(3)},\\
+g_i^{(3)}&\ge z_i^{\top}\left(J_{33}-\frac{\Lambda_++\Lambda_-}{2}\right)\widehat q^{(3)}
+-\frac{\sqrt{d_i(\widehat q^{(3)})^{\top}\Delta\widehat q^{(3)}}}{2}>0.
+\end{aligned}
+$$
+
+Here $\Delta,d_i$ retain their definitions in the inverse-interval polarization formula; all $343$ strict signs are checked afresh. Consequently, the complete expansion
+
+$$
+\mathcal F_{33}^{(3)}(Z\eta)=\mathcal F_{33}^{(3)}(0)
+-2(g^{(3)})^{\top}\eta+\eta^{\top}H\eta
+\le\mathcal F_{33}^{(3)}(-b^{(3)})
+$$
+
+attains equality at $\eta=-\omega^{(3)}$. This endpoint belongs to the common scalar class. Put $u_\pm^{(3)}=\widehat q^{(3)}\pm b^{(3)}$. Retain the complete center displacement and mixed terms, evaluating the lower expression $(y_{33}^{(3)})^{\top}A_-y_{33}^{(3)}-2(y_{33}^{(3)})^{\top}u_\pm^{(3)}+(u_\pm^{(3)})^{\top}\Lambda_+u_\pm^{(3)}$ and upper expression $(y_{33}^{(3)})^{\top}A_+y_{33}^{(3)}-2(y_{33}^{(3)})^{\top}u_\pm^{(3)}+(u_\pm^{(3)})^{\top}\Lambda_-u_\pm^{(3)}$. This gives
+
+$$
+\begin{aligned}
+\max_{e\in\mathcal B_{33}^{(3)}}\mathcal F_{33}^{(3)}(e)
+&=\sup_{e\in\mathcal C_{33}^{(3)}}\mathcal F_{33}^{(3)}(e)
+=\mathcal F_{33}^{(3)}(-b^{(3)}),\\
+1.03820563&<\mathcal F_{33}^{(3)}(-b^{(3)})<1.03840999,\\
+0.92158051&<\mathcal F_{33}^{(3)}(b^{(3)})<0.92208069.
+\end{aligned}
+$$
+
+The positive coherent endpoint lies below one, but the maximum over the whole box and common scalar class exceeds one. Repairing the optimal center and repairing the current cutoff center are different conclusions.
+
+**The least sufficient cutoff for the fixed cubic enclosure.** In finite dimensions, $A_M\to A\succ0$ implies $J_M\to\Lambda$. Put $d_M=\lVert V(J_M-\Lambda)\widehat q^{(3)}\rVert^2\to0$. The positive-kernel bound gives $\lVert V\Lambda e\rVert^2\le E^{(3)}$ throughout the box, so the triangle inequality yields
+
+$$
+\sup_{e\in\mathcal B_{33}^{(3)}}\mathcal F_M^{(3)}(e)
+\le\left(\sqrt{d_M}+\sqrt{E^{(3)}}\right)^2.
+$$
+
+Since $E^{(3)}<1$, this first proves eventual success qualitatively. Retaining the same midpoint, every mass and every mixed term determines the least sufficient integer cutoff: exactly $55$.
+
+First consider the finite range $33\le M\le2047$. Put $g_{M,i}^{(3)}=z_i^{\top}(J_M-\Lambda)\widehat q^{(3)}$. The same native $N=4096$ Gram enclosure and centered polarization give, entry by entry,
+
+$$
+g_{M,i}^{(3)}\ge z_i^{\top}\left(y_M^{(3)}-
+\frac{\Lambda_++\Lambda_-}{2}\widehat q^{(3)}\right)
+-\frac12\sqrt{d_i(\widehat q^{(3)})^{\top}\Delta\widehat q^{(3)}}>0.
+$$
+
+All $691145$ signs at all $2015$ cutoffs are positive. Together with entrywise positivity of the actual inverse kernel $H$, this makes $\eta=-\omega^{(3)}$ attain the bounds on both the linear and quadratic terms of the complete expansion. Hence
+
+$$
+\max_{e\in\mathcal B_{33}^{(3)}}\mathcal F_M^{(3)}(e)
+=\sup_{e\in\mathcal C_{33}^{(3)}}\mathcal F_M^{(3)}(e)
+=\mathcal F_M^{(3)}(-b^{(3)})
+\quad(33\le M\le2047).
+$$
+
+Replace $y_{33}^{(3)}$ by $y_M^{(3)}$ in the preceding complete endpoint bounds and evaluate each finite row. Every negative-endpoint lower bound for $33\le M\le54$ strictly exceeds $1.00183012$; every whole-box upper bound for $55\le M\le2047$ is strictly below $0.99947485$. In particular,
+
+$$
+\begin{aligned}
+1.00183012&<\mathcal F_{54}^{(3)}(-b^{(3)})<1.00198590,\\
+0.99932503&<\mathcal F_{55}^{(3)}(-b^{(3)})<0.99947485.
+\end{aligned}
+$$
+
+These finite decimals are exact rational bounds. The largest computed upper bound occurs at $55$, but adjacent intervals may overlap, so this does not identify the exact maximizing cutoff. Nor may cutoff monotonicity be assumed: already
+
+$$
+\mathcal F_{35}^{(3)}(-b^{(3)})<1.02835417
+<1.02857328<\mathcal F_{36}^{(3)}(-b^{(3)}).
+$$
+
+For the infinite tail, take $T=2048$. Define $B_M=A^{1/2}(J_M-\Lambda)A^{1/2}$. Inverse order gives $0\preceq B_M\preceq B_T$, with $\operatorname{Tr}(B_T)\le\tau:=\operatorname{Tr}(A_+J_T)-32$. Spectral calculus for this single positive self-adjoint operator gives $B_M^2\preceq\tau B_M$. Substituting $r=A^{-1/2}\widehat q^{(3)}$ yields
+
+$$
+\begin{aligned}
+d_M&=r^{\top}B_M^2r
+\le\tau(\widehat q^{(3)})^{\top}(J_M-\Lambda)\widehat q^{(3)}\\
+&\le\tau(\widehat q^{(3)})^{\top}(J_T-\Lambda_+)\widehat q^{(3)}.
+\end{aligned}
+$$
+
+No order inequality between noncommuting matrices is squared. Outward computation gives
+
+$$
+\begin{aligned}
+\tau&<\frac{3718887719}{10^{10}},\\
+(\widehat q^{(3)})^{\top}(J_T-\Lambda_+)\widehat q^{(3)}
+&<\frac{471018237}{10^{12}},\\
+(b^{(3)})^{\top}\Lambda_-b^{(3)}&<\frac{601314543}{625000000}.
+\end{aligned}
+$$
+
+Take $h=66175221/(5\cdot10^9)$ and $w=4904343149/(5\cdot10^9)$. Exact rational comparisons show that $h^2$ exceeds the product of the first two bounds and $w^2$ exceeds the third. The positive-kernel bound controls the width energy throughout the box, and the full-vector triangle inequality retains every mixed term. Therefore
+
+$$
+\mathcal F_M^{(3)}(e)<(h+w)^2
+=\frac{247060528665074569}{250000000000000000}
+<0.98824212<0.99947485
+\quad(M\ge2048,\ e\in\mathcal B_{33}^{(3)}).
+$$
+
+Combining the finite table and infinite tail gives, for every integer $M\ge33$,
+
+$$
+\begin{aligned}
+\max_{e\in\mathcal B_{33}^{(3)}}\mathcal F_M^{(3)}(e)<1
+&\quad\Longleftrightarrow\quad M\ge55,\\
+\sup_{e\in\mathcal C_{33}^{(3)}}\mathcal F_M^{(3)}(e)<1
+&\quad\Longleftrightarrow\quad M\ge55.
+\end{aligned}
+$$
+
+At every $M\ge55$, the complete squared error is uniformly below $0.99947485$, including the actual moment error. At every smaller invertible cutoff, the coherent negative endpoint belongs to the same scalar class. Thus $55$ is the least sufficient cutoff for both prescribed robust guarantees. The tail requires no displacement signs, maximizing endpoint or error monotonicity.
+
+These are **manual derivations, not formalized in Lean**. Independent review of the cubic enclosure first reconstructs all $64$ component moments by integrating unexpanded factors, then checks the native geometry, inverse-kernel and new displacement signs, every ordered weighted cost and complete first-endpoint bounds; the $343$ masses are reconstructed from producer power moments by finite differences, without independent integration. Larger cutoffs reuse these exact moments and masses: one path uses $384$-bit outward balls and exact Gram inverse updates, while a second algorithm by the same researcher uses $512$-bit native cell accumulation and a fresh inverse at every cutoff, rechecking all $1024$ phase sums, $117649$ actual-kernel signs, $691145$ displacement signs and finite endpoint rows. A separate independent logical and transcription review reconstructs neither Grams nor moments. The numerical paths share flint/Arb and are not independent numerical kernels or Lean replay.
+
+Minimality concerns only these two error guarantees for the fixed cubic enclosure and prescribed cutoff centers; synthetic endpoints are not lower bounds on actual arithmetic error. No minimum sufficient order, growing-dimensional density, independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH is claimed. The preceding first-order obstruction and all lower-dimensional bounds retain their own midpoints and scope.
