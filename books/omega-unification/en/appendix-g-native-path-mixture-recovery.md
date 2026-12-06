@@ -491,3 +491,44 @@ $$
 This quotient estimate depends only on orbit totals and state marginals. The unsigned moments determine the remaining cycle coordinates.
 
 [Unsigned contact moments](https://github.com/the-omega-institute/trureturing-experiments/blob/15947812a8c0f56ecd8c594bee40639e81bc54fa/experiments/ch39-omega-research/replay/acute-heap-orbit-contact-moments.py) · [Quotient stability](https://github.com/the-omega-institute/trureturing-experiments/blob/15947812a8c0f56ecd8c594bee40639e81bc54fa/experiments/ch39-omega-research/replay/acute-heap-orbit-quotient-stability.py)
+
+## The endpoint rotation relating two paths in the same orbit
+
+Let $q_0,q_3$ be the fixed integer endpoints, $N=310$ their common squared norm, and $e=\langle q_0,q_3\rangle$. Among the acute paths at the 64 native terminals, 96 round $SO(4)$ orbit classes contain two paths. In every such class $0<e<N$, the span $E=\operatorname{span}(q_0,q_3)$ is a plane, and the unique path-matching isometry fixing $q_0,q_3$ has principal rotation angle
+$$
+\phi=\pi-\arccos(e/N)
+$$
+on $E^\perp$.
+
+The exact replay verifies the following dot-product relations for each pair of corresponding middle states $x,y$ that move. Write $p$ for the endpoint assigned to that middle state, namely $q_3$ for the first state and $q_0$ for the second, and write $q$ for the other endpoint. Then $x$ and $y$ have common endpoint dot products $a=\langle x,p\rangle=\langle y,p\rangle$ and $b=\langle x,q\rangle=\langle y,q\rangle$. Moreover $\langle x,y\rangle=b$, and the two possibilities are
+$$
+\begin{aligned}
+a=-N/2&:\quad b=N/2-e,\\
+a=+N/2&:\quad (b-N/2)^2=e(N-e).
+\end{aligned}
+$$
+On each class the sign is common to all moving states. There are 72 negative and 24 positive classes. A state that does not move equals its corresponding endpoint $p$.
+
+The equal endpoint dot products imply that $x,y$ have the same orthogonal projection onto $E$. Inverting the two-by-two endpoint Gram matrix gives its squared norm
+$$
+P=\frac{N(a^2+b^2)-2eab}{N^2-e^2}.
+$$
+For either displayed branch, substitution gives $P=N(b+e)/(N+e)$. At least one middle state moves, so its orthogonal component is nonzero. In the oriented stabilizer the only remaining action is a rotation of $E^\perp$, uniquely determined by that component. Its cosine is
+$$
+\frac{b-P}{N-P}=-\frac eN.
+$$
+Since the full round orbit identifies the two paths, the same rotation carries the whole ordered path. The formula gives the principal angle. Its signed value depends on the orientation and direction chosen for the comparison.
+
+This path rotation gives an exact example of a blind observation axis. Choose the unit imaginary quaternion $\nu$ along $\operatorname{Im}(\bar q_0q_3)$. Right multiplication by $\nu$ preserves $E$ and $E^\perp$. On the latter plane it is a quarter-turn, so it commutes with every endpoint stabilizer rotation. Thus $\langle U\nu,V\rangle$ and all its moments agree between the paired paths when observed along this axis. The fixed-axis moment certificates above use an axis that separates the residual cycles.
+
+For a unit-normalized initial point $p=q_0/\sqrt N$, let $z=\exp(\nu\phi/2)$ with the signed angle chosen in the oriented complement. The lift of the endpoint rotation can be written $F(x)=pz\bar p\,x\bar z$. On $p\,\operatorname{span}(1,\nu)$ this fixes every vector, and on its complement quaternion conjugation rotates by $\phi$. Consequently the imaginary part $\chi=\operatorname{Im}(\bar U V)$ of the relative middle quaternion rotates by conjugation by $z$. For any unit imaginary observation axis $n$, the two paths give the same unsigned contact moments exactly when
+$$
+n\cdot(\chi-\chi')=0 \quad\text{or}\quad n\cdot(\chi+\chi')=0.
+$$
+The replay checks $\|\chi\|=\|\chi'\|$ and $\chi'\ne\pm\chi$ in every paired class. The two exceptional great circles are consequently distinct and have orthogonal normals. Each of $i,j,k$ lies on these circles for exactly 12 of the 96 pairs.
+
+The same distinction persists at the level of mixtures. On each residual one- or two-dimensional cycle space the unsigned moment entries are polynomials of degrees two and four in $n$. A maximal rank minor that is nonzero at $i$ restricts to a nonzero polynomial on the sphere. Each such analytic zero set has empty interior and surface measure zero, so a common open dense full-measure set of axes works for all 64 terminals. A quantitative neighborhood follows from $|t_n-t_i|\le\|n-i\|_2$ on every path and $\bigl||u|^k-|v|^k\bigr|\le k|u-v|$ for $|u|,|v|\le1$ and $k=2,4$. The twelve-column bound for the residual support gives an operator perturbation of at most $\sqrt{240}\|n-i\|_2$. Thus $\|n-i\|_2\le1/2000$ retains gain greater than $1/120$. For a terminal with two paths in a class, the axis determined by its endpoints still has identical contact values throughout each orbit class.
+
+There is also a common axis with strict separation on every individual pair. For $n=(7,-8,0)/\sqrt{113}$ the minimum difference in squared normalized contact values exceeds $1/41$ among all 96 pairs. At this same axis, the two moments restricted to the residual cycle space have least gain greater than $1/63$ at all terminals. The replay compares the squared contact numerators using common denominator $310^2\cdot113$ and certifies the moment gain with the one- and two-column rational estimates above.
+
+[Exact endpoint rotation and observation-axis replay](https://github.com/the-omega-institute/trureturing-experiments/blob/196d62bbcfcdc9fb680543fe9870932f1115f7df/experiments/ch39-omega-research/replay/acute-heap-orbit-pair-angle.py)
