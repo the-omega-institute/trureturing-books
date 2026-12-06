@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "65c55ceda82c9537374b7175b54f19b6e7d47a8d",
-  "pinned_at": "2026-12-06T08:36:13Z",
+  "commit": "85e62d1ac1917b23ed1920b131aafa2331385df5",
+  "pinned_at": "2026-12-06T09:41:52Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -728,7 +728,12 @@
       "kind": "theorem",
       "statement_id": "sha256:072706fdc38d68c71dd04ac461b5f728248c44a55179226a3925e895ae875a22",
       "line": 39,
-      "signature": "theorem minkowski_model_set_spec (window : Set ℝ) (y : ℝ) (label : JointCoordinates) : Function.Injective minkowskiEmbedding ∧ (goldenLattice : Set (ℝ × ℝ)) = Set.range minkowskiEmbedding ∧ (y ∈ modelSet window ↔ ∃ x : GoldenInt, embedding x = y ∧ embedding (conj x) ∈ window) ∧ ((y, label) ∈ labeledModelSet window ↔ ∃ (x : GoldenInt) (n : ℕ), embedding x = y ∧ embedding (conj x) ∈ window ∧ jointCoordinates x n = label)"
+      "signature": "theorem minkowski_model_set_spec (window : Set ℝ) (y : ℝ) (label : JointCoordinates) : Function.Injective minkowskiEmbedding ∧ (goldenLattice : Set (ℝ × ℝ)) = Set.range minkowskiEmbedding ∧ (y ∈ modelSet window ↔ ∃ x : GoldenInt, embedding x = y ∧ embedding (conj x) ∈ window) ∧ ((y, label) ∈ labeledModelSet window ↔ ∃ (x : GoldenInt) (n : ℕ), embedding x = y ∧ embedding (conj x) ∈ window ∧ jointCoordinates x n = label)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Solenoid/ComplexPowerSolenoidDecomposition.logarithmicCharge_eq_zero_iff": {
       "module": "D5/S1/Solenoid/ComplexPowerSolenoidDecomposition",
@@ -2118,9 +2123,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction",
       "kind": "theorem",
-      "statement_id": "sha256:3316c34b7fc0b13bf86b7e6ebf375e551e917f73ed7312a8e129f5f8223e6eb3",
+      "statement_id": "sha256:fd7d753aebce62af1519aa033e661cecaf5bd1317557629655d6c84dafc42de4",
       "line": 355,
       "signature": "theorem fourthGap_bounded_lattice_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam : ℝ), 0 < k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:c8cac295006591f2e6aff5e15fd2ccbcfa2ccbec5226af509932e1c21788255c",
+      "line": 529,
+      "signature": "theorem fourthGap_bounded_spectral_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam s : ℝ), 0 < k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → 0 ≤ s → let r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2514,7 +2532,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction",
       "kind": "theorem",
-      "statement_id": "sha256:d2d15c167f821d1a0ef40fe9852c4e0ea7c557b1c76916b7c73d49dcba874a75",
+      "statement_id": "sha256:d2ff81c9c64ff22a5a26a906223bea95d10a7e6e5898a88154aa70e1661f7d88",
       "line": 648,
       "signature": "theorem fourthGap_spectral_first_correction (a b c : ℝ) : let A",
       "axioms": [
@@ -2848,7 +2866,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGap.fourthGap_uniform_lattice_error",
       "kind": "theorem",
-      "statement_id": "sha256:dcd59ef9a1d1ad3f6e21d08eb198d95e921652a6a6cd615b33fa11639a18c0c7",
+      "statement_id": "sha256:60f436b3098cc9c51efb0d09db335fbaff28140cbcb45a2a72345a9511312f0b",
       "line": 683,
       "signature": "theorem fourthGap_uniform_lattice_error (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → let lam",
       "axioms": [
@@ -32618,8 +32636,8 @@
       "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
       "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_attained",
       "kind": "theorem",
-      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
-      "line": 371,
+      "statement_id": "sha256:e7a7c164d6eab5dad356a2f31de59b2cf2490f11ef7c9bb4044bb7ec491cd917",
+      "line": 374,
       "signature": "theorem walsh_clock_channel_attained (a : Label) (η : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) : attainingError a η = gap η",
       "axioms": [
         "Classical.choice",
@@ -32631,8 +32649,8 @@
       "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
       "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_lower",
       "kind": "theorem",
-      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
-      "line": 191,
+      "statement_id": "sha256:e7a7c164d6eab5dad356a2f31de59b2cf2490f11ef7c9bb4044bb7ec491cd917",
+      "line": 194,
       "signature": "theorem walsh_clock_channel_lower (η : ℝ) (hη : η ≤ 1) (Φ : Op →ₗ[ℂ] Op) (hpos : ∀ A : Op, A.PosSemidef → (Φ A).PosSemidef) : gap η * (trace (Φ 1)).re ≤ weightedError η Φ",
       "axioms": [
         "Classical.choice",
