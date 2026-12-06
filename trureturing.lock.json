@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "f10bac97debc8b936e658b9a406164b7d64cc736",
-  "pinned_at": "2026-12-06T15:55:14Z",
+  "pinned_at": "2026-12-06T16:21:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14279,6 +14279,19 @@
       "statement_id": "sha256:9ad6e65daef2080eaf0b99d2886895ed3130ebd3313a2d3104e56d4ac4fa6d1d",
       "line": 54,
       "signature": "theorem weyl_spinor_null_screen (C : WeylNullScreen.Weyl4) (z : ℂ) : weylSpinorForm (spinorOfWeyl C) ![z, 1] ![z, 1] ![z, 1] ![z, 1] = WeylNullScreen.complexTide C.val (some z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/PlaneWaves/PlaneWaveMetricCalibration.invariant_iff": {
+      "module": "D5/S3/Geometry/Lorentz/PlaneWaves/PlaneWaveMetricCalibration",
+      "name": "D5.S3.Geometry.Lorentz.PlaneWaves.PlaneWaveMetricCalibration.invariant_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:74da8809bd01a3eb0aa59f5fdbae25728b8cdafc04599e3d4c64ff36acade2d4",
+      "line": 137,
+      "signature": "theorem invariant_iff (S : Form) (a b c d : ℝ) (hS : Sᵀ = S) (hdet : a * d - b * c ≠ 0) : ((nullRotation a b)ᵀ * S * nullRotation a b = S ∧ (nullRotation c d)ᵀ * S * nullRotation c d = S) ↔ S = compatibleForm (-(S 0 3)) (nullMetricOffset S)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
