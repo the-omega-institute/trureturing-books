@@ -300,6 +300,410 @@ Deterministic exact output on all actual inputs from extracted carriers with any
 
 This rational classification is the fixed field of the original phase alias. Put $z=2\gamma$, so $u=2z/(1+z^2)$ and the alias sends $z$ to $1/z$. The extension $\mathbb C(z)/\mathbb C(u)$ has degree two because $uz^2-2z+u=0$ and the alias is nontrivial. Every field element is $a(u)+zb(u)$, and the alias replaces $z$ by $2/u-z$. Thus an invariant rational function is precisely a member of $\mathbb C(u)$. A rational projective target in $\gamma$ is reachable exactly when its coordinate ratios are invariant under $\gamma\mapsto1/(4\gamma)$, since equality on infinitely many actual heights implies the rational identity. The original ray and nonzero original-phase harmonics fail this condition as proved above. General invariant functions may fail rationality. For example $[1:\sqrt{1-u^2}]$ with the positive branch on the actual support cannot be attained, because a rational square agreeing with $1-u^2$ on infinitely many $u$ would have odd-order zeros at $\pm1$. This obstruction remains valid for almost-sure variable-count recovery.
 
+## Exact expected-count optimization for invariant rays {#ou-native-invariant-expected-count}
+
+For a nonconstant primitive polynomial target $P(u)$ of degree $d$, let $L(u)=1+u^2$, $K(z,w)=1+zw$ and $G(z,w)=\overline P(z)^{\mathsf T}P(w)$, conjugating coefficients in the first factor. The finite-cap description above extends to the complete expected-count optimization, including protocols that retain quantum memory from unsuccessful histories.
+
+### Compatible positive kernels for stopping
+
+For extracted-carrier access, all exact stopping policies are described by coefficient-positive kernels $R_0=1$, $R_n,H_n$ satisfying
+
+$$
+K R_{n-1}=G H_n+R_n,\qquad
+\deg_{\mathrm{bi}} R_n\le n,\quad
+\deg_{\mathrm{bi}} H_n\le n-d,
+$$
+
+where $H_n=0$ for $n<d$. Coefficient-positive means that the Hermitian matrix of coefficients of the bivariate polynomial is positive semidefinite. Write $c_n(u)=R_n(u,u)/L(u)^n$. These are the continuation probabilities, and stopping exactly at $n$ has probability $\|P(u)\|^2H_n(u,u)/L(u)^n$. Almost-sure recovery at every promised $u$ is equivalent to $c_n(u)\to0$. Its expected count is $\sum_{n\ge0}c_n(u)$.
+
+For necessity purify every instrument in the analysis, including discarded environments, and keep orthogonal history flags. After $n$ consumed carriers the unnormalized continuation vector, multiplied by $L(u)^{n/2}$, is a vector polynomial of degree at most $n$ with Gram kernel $R_n$. Appending the next unnormalized input multiplies the kernel by $K$. Each success Kraus vector has the form $P h$ with polynomial $h$ of degree at most $n-d$, by the primitive polynomial argument above. The aggregate kernel of these scalar multipliers is $H_n$. Orthogonal stop and continuation flags give the recurrence. Conversely factor the positive kernels as vector-polynomial Grams. Both sides of the recurrence express the Gram kernels of, respectively, the previous continuation vector tensored with $(1,u)$, and the direct sum of the target times its multiplier vector with the new continuation vector. Equality gives an isometry between their spans: every linear combination has the same norm on both sides. Extend it with a fixed ancilla to an instrument and read the flag. This constructs exactly the compatible policy. The probability and mean-count formulas follow by normalizing each kernel and summing continuation probabilities. Only finite-dimensional factorizations are needed at each step because the polynomial degree is finite.
+
+For full-pair access index a binary tree by good/bad flag strings $\sigma$. Reading these orthogonal flags leaves the input density unchanged. Write $k(\sigma),b(\sigma)$ for their two counts, set $R_{\emptyset}=1$, and require coefficient-positive kernels on the two edges out of each continuing node:
+
+$$
+K R_\sigma=G H_{\sigma g}+R_{\sigma g},\qquad
+R_\sigma=G H_{\sigma b}+R_{\sigma b}.
+$$
+
+Here $g,b$ denote the next good and bad flags. For each resulting string the bidegree of its continuation kernel is at most its good count $k$, and that of its success multiplier at most $k-d$, with zero success kernel when $k<d$. At node $\sigma$ the continuation probability is $2^{-|\sigma|}(1-u^2)^{b(\sigma)}R_\sigma(u,u)$. A good input appends $(1,u)$ with its unnormalized factor $1/\sqrt2$, while a bad input contributes only a fixed vector and scalar $\sqrt{1-u^2}/\sqrt2$. Stripping those scalar weights gives exactly the two recurrences, and their diagonal probabilities sum to the preceding continuation probability because $(L+1-u^2)/2=1$. The polynomial purity and Gram isometry arguments prove necessity and sufficiency branchwise. The expected pair count is the sum of all continuing node probabilities. Almost-sure recovery holds if their total at depth $N$ tends to zero at every promised input.
+
+These descriptions give finite semidefinite approximations to the exact infimum of the expected count, either pointwise at any promised $u$ or averaged over its original law. At depth $N$ minimize the sum of continuation probabilities through depth $N-1$, plus the depth-$N$ continuation probability times the independent fallback cost. Use the earlier repeated minimum-cap construction, of cost $C_{0,\chi}=d/q_{\chi,d}(u)$ or $C_{0,\mathrm{pair}}=d/[s(u)q_{\chi,d}(u)]$. For the tree sum the depth-$N$ masses. The objective is linear in the kernel coefficients, including when averaged over the known law. Every feasible point defines an exact complete policy by discarding continuation memory at the cutoff and using that fallback. Its infinite expected count is the displayed objective. The fallback is uniformly bounded on the compact actual support. For any exact finite-mean policy, truncation gives cost $\mathbb E_u\min(T,N)+C_0(u)\Pr_u(T>N)$, which tends to its mean. For the law average use monotone convergence of the first term and dominated convergence of the second. Taking near-optimal policies proves convergence of the finite semidefinite minima to the unrestricted infimum. The pair tree retains the information in bad flags when choosing future operations.
+
+### Local derivative energy and an exact harmonic class
+
+Set
+
+$$
+g_P(u)=\frac{\|P'(u)\|^2}{\|P(u)\|^2}
+-\frac{|\langle P(u),P'(u)\rangle|^2}{\|P(u)\|^4}.
+$$
+
+At every promised input any almost-sure exact recovery obeys the conditional mean bounds
+
+$$
+C_\chi(u)\ge\max\{d+1-q_{\chi,d}(u),\,L(u)^2g_P(u)\},\qquad
+C_{\mathrm{pair}}(u)\ge
+\max\{[d+1-q_{\chi,d}(u)]/s(u),\,2(1-u^2)g_P(u)\}.
+$$
+
+The extracted count cannot be below $d$, and success by $d$ has probability at most $q_{\chi,d}$. For pairs let $M_g$ be the number of observed good flags by success. It is at least $d$. Predraw the flag stream through the $(d+1)$st good flag. Conditional on a fixed such finite string, success before its last good flag is a fixed CP map using at most $d$ supplied invariant carriers, with all other inputs fixed. The probability of each finite flag string is positive throughout the promised support, so the exact purity identities still apply to that conditional map. Its success probability is at most $q_{\chi,d}$. Adaptation to prior outcomes does not change this cap bound. Averaging over strings gives $\Pr(M_g=d)\le q_{\chi,d}$, hence $\mathbb E M_g\ge d+1-q_{\chi,d}$. Since each requested flag is independently good with probability $s$ at the retained occurrence, $\mathbb E M_g=s\mathbb E T$ by conditioning and nonnegative summation.
+
+For the derivative bound the normalized input $(1,u)/\sqrt L$ has derivative perpendicular to itself of squared norm $1/L^2$. At any finite horizon use the purified protocol retaining its orthogonal history flags. Appending a fresh input on the continuing subspace increases the total squared derivative norm by exactly the continuation mass times $1/L^2$, since the cross term vanishes. Parameter-independent isometries preserve that norm. On each stopped branch exact pure output contributes target-perpendicular derivative energy equal to its mass times $g_P$. Such exact finite-horizon identities extend locally off the actual support by the polynomial wedge argument, without assuming eventual stopping there. The finite inequality is $\Pr_u(T\le N)g_P(u)\le\mathbb E_u\min(T,N)/L^2$. Send $N$ to infinity using almost-sure success at the actual input. For pairs purify the input as
+$[(|\Phi_+\rangle+u|\Psi_+\rangle)|g\rangle+\sqrt{1-u^2}|\Phi_-\rangle|b\rangle]/\sqrt2$.
+Its normalized derivative is perpendicular with squared norm $1/[2(1-u^2)]$. The same finite-horizon argument proves the stated pair bound.
+
+Let $M$ be an invertible real $2$-by-$2$ matrix with singular values $\sigma_1\ge\sigma_2>0$, $y=M(1,u)^{\mathsf T}$ and $\alpha=\arg(y_0+\mathrm i y_1)$ modulo $\pi$. For the joint real-angle target $\bigotimes_j[\cos(h_j\alpha):\sin(h_j\alpha)]$, where each $h_j$ is a positive integer, set $S_h=\sum_jh_j^2$. Its primitive polynomial vector is obtained by tensoring the real and imaginary parts of $(y_0+\mathrm i y_1)^{h_j}$, with the real coefficients continued polynomially. The two conjugate linear forms are independent because $M$ is invertible; their powers have no common finite zero. The tensor degree is $\sum_jh_j$. The derivative metric is $S_h(\det M)^2/\|y\|^4$ since $\alpha'=\det M/\|y\|^2$. Thus
+
+$$
+C_\chi(u)\ge S_h(\det M)^2L^2/\|y\|^4,\qquad
+C_{\chi,\mathrm{constructed}}(u)=S_h\sigma_1^2 L/\|y\|^2 .
+$$
+
+For the construction first obtain the normalized ray $[y]$ by the repeated contraction $M/\sigma_1$, at mean input count $\sigma_1^2 L/\|y\|^2$. Convert to an equatorial carrier by the fixed unitary $2^{-1/2}\begin{pmatrix}1&\mathrm i\\1&-\mathrm i\end{pmatrix}$. An equatorial accumulator of integer harmonic $k$, initially zero, undergoes a CNOT with a fresh carrier and measurement of the latter. The two equally probable results give exponent $k+1$ or $k-1$. Stop at the first hit of $\pm h_j$ and correct the negative hit by a fixed $X$. The fair walk has mean hitting time $h_j^2$ from zero, as given by $m(k)=h_j^2-k^2$ with zero endpoint values and the one-step recursion. A block of $2h_j$ steps has a uniformly positive chance of exit, so the mean recursion is justified. Convert back and use fresh streams for all factors. Conditioning at each reached image-copy request proves the upper count.
+
+On a minimum right-singular input ray, where $\|y\|^2=\sigma_2^2L$, these bounds coincide at $S_h(\sigma_1/\sigma_2)^2$. The constructed count is at most this number throughout the real projective line, including the ray at infinity. Consequently it is the exact worst-input mean optimum for the entire real-projective promise, and also for the actual support if the minimum-singular ray lies in that support. The pointwise lower and upper bounds above hold without requiring that ray.
+
+In particular for $M=I$ and $h=3$, $P_3(u)=(1-3u^2,3u-u^3)$ is primitive of degree three. Its minimum-cap coefficient map has rows $(1,0,-\sqrt3,0)$ and $(0,\sqrt3,0,-1)$, giving $BB^\dagger=4I$. Since $\|P_3(u)\|^2=L^3$, its cap-three probability is $1/4$ at every input. Repeating independent full three-carrier blocks has mean count twelve. One can instead abort a three-cap trial after two steps if the walk has returned to zero. This preserves the optimal cap success probability $1/4$, yet the trial mean is $2+1/2=5/2$, giving mean count ten by independent retries. The derivative bound and fair harmonic walk above instead give the exact pointwise optimum nine. This demonstrates the need for compatible sequential stopping constraints in general expected-count optimization.
+
+## Operational degree on the Clifford–Hopf body {#ou-native-body-operational-degree}
+
+**MODEL / ARGUED** The invariant coordinate $u=2z/(1+z^2)$ for $z=2\gamma$ identifies the two sheets of $z\mapsto1/z$. Its amplitude lift $\chi_u=[1:u]$ can be placed on the real quaternion meridian $[1+uj]$. The degree classification above gives a resource theorem for fixed body operations, separately retained Hopf spinors and prescribed native gate words.
+
+Let $P(u)$ be a primitive polynomial vector of degree $d$. A fixed full-space unitary preserves this degree and every attainable finite-cap probability profile. The inverse unitary rules out a new common polynomial divisor and a disappearance of the leading coefficient. Conjugation transports preparations, effects and every intermediate quantum operation with identical probabilities. In particular the quaternion identification $1\mapsto1$, $(i,j,k)\mapsto(-e_2e_3,-e_3e_1,-e_1e_2)$ for Clifford generators $e_r^2=1$ preserves their multiplication table and gives a unitary on the complex amplitude spaces. This is the full body-instrument equivalence used below. [Quaternion–Clifford identification](appendix-g-finite-trigram-channel-moments.md)
+
+For a selected word of fixed native orthogonal gates and fixed orthogonal projectors with constant product $T$, suppose $F=TP$ is not identically zero. On successful inputs the primitive representative of the target is obtained by dividing its nonzero polynomial coordinates by their greatest common divisor. Its degree is
+
+$$
+d_{\mathrm{out}}=\max_i\deg F_i-\deg\gcd_{i:F_i\ne0}F_i\ \le d.
+$$
+
+An invertible constant gate preserves degree exactly. A zero of the entire unnormalized vector is a failure of that selected path even when the primitive continuation has a well-defined value there. Conditional normalization has no effect on the projective degree. If separately retained pure outputs have primitive representatives $P_1,\ldots,P_m$ of degrees $d_1,\ldots,d_m$, their joint tensor target has primitive degree $\sum_j d_j$. Indeed its highest coefficient is the nonzero tensor of the highest coefficients. At each finite complex parameter, every factor has a nonzero coordinate, so some tensor coordinate is nonzero and the tensor coordinates have no common polynomial divisor. Its exact minimum cap in supplied invariant carriers or common-history pairs is consequently $\sum_j d_j$. A fresh invariant carrier raises this degree by at most one, followed by any fixed linear operation.
+
+### Hopf quotient and two retained axes
+
+Represent a real quaternion by
+
+$$
+Q(a+bi+cj+dk)=
+\begin{pmatrix}
+a+\mathrm i b&c+\mathrm i d\\
+-c+\mathrm i d&a-\mathrm i b
+\end{pmatrix}.
+$$
+
+Its directed $i$-Hopf spinor has vector $V_i P=(a+\mathrm i b,-c+\mathrm i d)^{\mathsf T}$. For real coordinates, $Q(P)Q(P)^\dagger=\|P\|^2 I_2$. Thus $\|V_iP\|^2=\|P\|^2$. The complex-linear map $V_i:\mathbb C^4\to\mathbb C^2$ obeys $V_i V_i^\dagger=2I_2$. The heralded contraction $V_i/\sqrt2$ is a rank-two orthogonal projection followed by decoding, with success probability $1/2$ on every normalized real quaternion ket. The output degree is at most $d$. The classical directed Hopf vector $Pi\overline P/\|P\|^2$ has rational coordinates with numerator and denominator degrees at most $2d$.
+
+A bilateral unit gate $q\mapsto a q\bar b$ descends to a map of the fixed directed $i$-Hopf quotient exactly when $\bar b i b=\pm i$. In fact its $i$ reading is $a(q\,\bar b i b\,\bar q)\bar a$. Inputs in a common $i$ fiber are $q\exp(it)$. Constancy on every such fiber is equivalent to $\exp(it)\bar b i b\exp(-it)=\bar b i b$ for every real $t$. A unit imaginary quaternion commutes with $i$ exactly when it is $\pm i$. The condition is therefore necessary and sufficient. A more general gate transports the chosen fiber axis.
+
+For two nonparallel directed Hopf axes, the ordered frame determines the projective body: if $q$ and $q'$ have equal $i$ and $k$ readings, then $\bar q q'$ commutes with $i$ and $k$, so it is real with unit norm, hence $\pm1$. Yet returning both pure spinors as separate systems has a different exact cap. In the meridian $q(u)=(1+uj)/\sqrt{1+u^2}$ the $i$-spinor and $k$-spinor are respectively $[1:-u]$ and $[1+u:1-u]$, using the $+1$ eigenvector of the corresponding Pauli axis in the matrix representation. Their joint polynomial representative is
+
+$$
+P_{ik}(u)=(1+u,\,1-u,\,-u-u^2,\,-u+u^2).
+$$
+
+The first two coordinates have greatest common divisor one and the last two have a nonzero quadratic coefficient. The degree-two theorem proves zero exact success on either single input unit, including arbitrary heralding. Two supplied invariant carriers suffice deterministically, by performing a Pauli $Z$ on the first and a Hadamard on the second. On common-history pairs retain the first two good flags. This realizes the sharp simultaneous cap probability $\Pr(\operatorname{Bin}(N,s(u))\ge2)$ and mean $2/s(u)=4/(1+u^2)$ accepted pairs, with $s(u)=(1+u^2)/2$. The exact converse follows from the degree-sum lower bound for each successful flag history. The projective body itself needs one supplied carrier or $1/s(u)$ mean pairs. This quantifies the pure-output resource cost of the geometrically complete two-axis frame.
+
+### A native sequence of orthogonal windows
+
+Use the computational basis ordered as $(1,i,j,k)$ for two supplied invariant qubits. Their unnormalized vector is $(1,u,u,u^2)$. The native bilateral gate $R(q)=Uq\overline U$ with $U=(1+i+j+k)/2$ cycles $i\mapsto j\mapsto k\mapsto i$. Apply in order the selected orthogonal projectors
+
+$$
+\Pi_1=\operatorname{diag}(1,1,0,1),\quad
+\Pi_2=\operatorname{diag}(1,0,1,1),\quad
+\Pi_3=\operatorname{diag}(1,1,1,0).
+$$
+
+They give unnormalized vectors $P_1=(1,u^2,0,u)$ after $\Pi_1R$, $P_2=(1,0,0,u)$ after $\Pi_2$, and $P_3=(1,0,0,0)$ after $\Pi_3$. Their primitive degrees are respectively two, one and zero. Each projector represents its own complete binary instrument and only the indicated result is retained. The possible cheaper direct preparations of $P_2$ and $P_3$ follow from the minimum cap theorem.
+
+Put $S=1+u^2+u^4$. The target $[P_1]$ has minimum-cap success $S/(1+u^2)^2$ per two supplied carriers and $S/4$ per two common-history pairs. Its $i$-Hopf spinor $Z=(1+\mathrm i u^2,\mathrm i u)$ is primitive of degree two, because a common zero would force $u=0$ and its first coordinate would then equal one. Its corresponding oriented Hopf vector has coordinates $(1-u^2+u^4,2u,2u^3)/S$ in $(i,j,k)$. The degree-two coefficient map of $P_1$ in the normalized Dicke basis has mutually orthogonal columns with norms $1,1/\sqrt2,1$, hence norm one. For $Z$ its coefficient map satisfies $B_Z B_Z^\dagger=\operatorname{diag}(2,1/2)$, so its squared norm is two. The exact minimum-cap spinor successes are therefore $S/[2(1+u^2)^2]$ and $S/8$ in the same respective units. The displayed path $\Pi_1R$ attains the body bound and the additional contraction $V_i/\sqrt2$ attains the spinor bound.
+
+In repeated two-pair trials that always purchase and read both pairs, the mean accepted-pair counts for these body and spinor targets are $8/S$ and $16/S$. Both flag measurements are charged each trial. The native rotor $R$ and the selected $\Pi_1$ slot are reached with probability $s(u)^2=(1+u^2)^2/4$ in each trial, hence have mean counts $(1+u^2)^2/S$ for the body and twice that for the spinor. The extra spinor filter is reached with probability $S/4$ per trial and has mean count two. These are attained repetition costs. For the equality-test pair producer the raw-input and native-slot component is obtained by multiplying pair counts by its conditional expected price $4c+8\lambda$.
+
+### Addressed arithmetic execution
+
+The quaternion matrices in this example are members of the native gate dictionary. The addressed quantum model supplies the fixed gate matrices and the specified orthogonal windows with their retained flags. The ordered integer execution of a prescribed rotor word has a separate exact guard contract. For example take $G_0(q)=Uq\overline U$ and $G_1(q)=Uq\overline V$ with $V=(1+i+j-k)/2$ and integer numerator maps $B_i=4G_i$. The native addresses are 30030 and 2310 respectively. Using the four guard primes $17,19,23,29$, the prescribed two-letter word has tags $c_0=361$, $c_1=667$, $c_2=1$ and rules
+
+$$
+Q\mapsto \frac{667 B_0Q}{1444},\qquad Q\mapsto\frac{B_1 Q}{2668}.
+$$
+
+On integer seed $(5776,0,0,0)$ the first rule alone is enabled and gives $(10672,0,0,0)$. The second rule alone is then enabled and gives $(8,8,-8,8)$. Both rules are blocked there. This is the two-letter case of the existing guarded-word compiler, whose original gate denominators are both four and coprime to the guard primes and whose nonterminal tag supports alternate. In the literal untagged first-enabled list with letters $G_0,G_1$ and denominator-cleared seed $(16,0,0,0)$, $G_0$ is enabled and fixes the seed forever. Thus the addressed rotor sequence requires scheduling information beyond denominator clearing. The compiler acts on specified integer data, and the quantum windows in the preceding construction are additional instrument operations with their own Born probabilities. [Ordered integer execution and guard tags](appendix-a-arc-body-transport.md)
+
+## Complementary native pairs recover the original phase field {#ou-native-complementary-pure-fields}
+
+**MODEL / ARGUED** Retain one unknown actual occurrence throughout each run. In the real coordinate basis put $z=2\gamma$, $v=(a,b)=(1,z)/\sqrt{1+z^2}$, $u=2ab$ and $h=u^2$. Supply two selectable independent common-history pair sources
+$\Omega_W=(P\otimes P+WPW^\dagger\otimes WPW^\dagger)/2$, for $P=vv^\dagger$ and $W=X,Z$. The address choice is classical, and fixed consumer instruments and known decoders are supplied. In the ordered native code projection model a good $X$-type or $Z$-type address, after erasing the fair first record and retaining the final decoder, supplies the corresponding single dephased carrier. Comparing the two fair first records before their erasure gives the required common pair with probability $1/2$, independently of the occurrence. For example the right signs $(-1,-1,+1)$ with left signs $(-1,-1,+1)$ or $(-1,-1,-1)$ give respectively $W=X$ and $W=-Z$ in the good ordered instrument. [Native ordered projections and erased-record types](appendix-g-native-relative-rotation.md#ou-native-erased-scalar-trichotomy)
+
+The $X$ pair has the good Bell-block vector $(1,u)/\sqrt2$ and a fixed bad ray, with good probability $s=(1+h)/2$. The $Z$ pair has a good block in $\operatorname{span}\{|00\rangle,|11\rangle\}$ with decoded unnormalized vector $(a^2,b^2)$ and probability $t=a^4+b^4=1-h/2$. Its bad block is the fixed ray $\Psi_+$ of probability $h/2$. This follows by expanding $v\otimes v$ and $Zv\otimes Zv$. The respective pure invariants are $[1:u]$ and $[1:z^2]$. The two aliases are $z\mapsto1/z$ and $z\mapsto-z$. Algebraically their joint field contains $z=u(1+z^2)/2$.
+
+The following sharp cap theorem gives the operational meaning of that identity. From one $X$ and one $Z$ accepted pair, the original ray $[v]$ can be restored with probability $1/2$, simultaneously at every occurrence. The same-circle doubled ray $D(v)=(a^2-b^2,2ab)$ can instead be restored with probability $1/4$. For each target these probabilities are optimal among all protocols using at most two accepted pairs, including adaptive classical address choice. Neither target can be recovered with positive success using one pair. The joint pure target $v\otimes D(v)$ has exact minimum positive-success cap three, with the explicit probability $1/16$ at that cap.
+
+### Cap-two recovery and optimality
+
+Reading the good/bad flags leaves both input density operators unchanged. By positivity, every nonzero success output in a sector belongs to the specified pure target line. Finite-sector entries have rational-polynomial dependence on $z$ after clearing scalar denominators. Their pure collinearity identities hold at all actual occurrences and hence identically by the infinite-root argument. Two $X$ pairs retain the reciprocal alias and two $Z$ pairs retain the sign alias. Each of the three target rays changes under both aliases for generic $z$. Thus any such sector must have identically zero success. The same argument excludes one-source success and mixed sectors where either flag is bad, since the other good block retains one alias and a bad block supplies only a fixed ray with alias-invariant weight. It suffices to study the mixed all-good sector.
+
+In the decoded ordered basis it has unnormalized physical vector $w/\sqrt2$ where $w=(a^2,b^2,ua^2,ub^2)$, equivalently
+
+$$
+\frac{C(z)}{\sqrt2(1+z^2)^2},\qquad
+C(z)=(1+z^2,\ z^2+z^4,\ 2z,\ 2z^3).
+$$
+
+These four polynomial coordinates are independent. Their span consists exactly of degree-at-most-four polynomials whose even coefficients satisfy $c_2=c_0+c_4$, with unrestricted odd coefficients. A successful Kraus map has polynomial output in this span, and purity forces each such output to be a polynomial multiple of the primitive target.
+
+For the target $(1,z)$ that multiplier initially has degree at most three. Write its coefficients as $h_0,h_1,h_2,h_3$. Applying the even-coefficient condition to the multiplier and to its product by $z$ gives $h_2=h_0$ and $h_3=h_1$. The only resulting Kraus maps are
+
+$$
+K_{\alpha,\beta}=
+\begin{pmatrix}
+\alpha&0&\beta/2&\beta/2\\
+0&\beta&\alpha/2&\alpha/2
+\end{pmatrix}.
+$$
+
+Their outputs on the unnormalized physical vector are $(\alpha a+\beta b)v/\sqrt2$. For real inputs and real target, average the success operation with its conjugate, which preserves its success probabilities and contraction constraints. The summed Gram of the coefficient rows $(\alpha,\beta)$ can then be taken as a real positive semidefinite matrix $H$. The summed effect on the subspace spanned by the first two coordinate vectors and the normalized sum of the last two is
+
+$$
+E=
+\begin{pmatrix}
+H_{00}&0&H_{01}/\sqrt2\\
+0&H_{11}&H_{01}/\sqrt2\\
+H_{01}/\sqrt2&H_{01}/\sqrt2&(H_{00}+H_{11})/2
+\end{pmatrix}.
+$$
+
+It vanishes on the difference of the last two coordinates. With $m=(H_{00}+H_{11})/2$ and $\delta=(H_{00}-H_{11})/2$, its eigenvalues are $m$ and $m\pm\sqrt{\delta^2+H_{01}^2}$, by the sum/difference change of basis in the first two coordinates. They consist of $m$ and the eigenvalues of $H$. Thus $E\le I$ is equivalent to $H\le I$, giving success probability $v^{\mathsf T}Hv/2\le1/2$. Take the two maps $K_{1,0}$ and $K_{0,1}$, whose squared effects sum to a projection, to attain $1/2$ exactly.
+
+For the doubled target $(1-z^2,2z)$, a multiplier has form $A+Bz+Cz^2$. Applying the even-coefficient condition to both coordinates forces $C=A$ and $B=0$. Every nonzero map is therefore proportional to $L_D$, whose rows are $(1,-1,0,0)$ and $(0,0,1,1)$. Its squared operator norm is two, so the optimal contraction is $L_D/\sqrt2$. Since $L_D w=D(v)$ is unit, its success on $w/\sqrt2$ is $1/4$.
+
+The joint target has primitive vector $F(z)=(1-z^2,2z,z-z^3,2z^2)$. At cap two its successful polynomial output must have the form $(A+Bz)F(z)$. On the first coordinate the even-coefficient condition forces $-A=A$, and on the second it forces $2B=0$. Thus every success map vanishes. For cap three first use the original-ray module with probability $1/2$, and only on success request an additional $X$ pair. Keep its good flag and apply the contraction $M/2$, where
+
+$$
+M=\begin{pmatrix}
+1&0&0&-1\\
+0&1&0&0\\
+0&1&-1&0\\
+0&0&0&1
+\end{pmatrix}.
+$$
+
+On input $v\otimes(1,u)$ the unscaled matrix $M$ outputs $v\otimes D(v)$ by $a-bu=a(a^2-b^2)$ and $au-b=b(a^2-b^2)$. Its squared norm is $(3+\sqrt5)/2<4$ by diagonalizing the two two-dimensional blocks of $M^\dagger M$. On the normalized good input the success probability is $1/[4(1+h)]$. The total is $(1/2)s/[4(1+h)]=1/16$, proving the threshold.
+
+For adaptive cap-two protocols, condition on the occurrence-independent initial address. After $X$ all successful branches must choose $Z$, as the single-type alias argument excludes the others. The collection of $X$-then-$Z$ successful branches defines a trace-nonincreasing map on the mixed product, even with an interim measurement before selecting $Z$. The effect bounds above apply. The reversed address order is the swapped product. A randomized initial address is a convex combination. This proves the stated cap optima with classical adaptive access.
+
+### Measurement-conditioned source choice for the joint ray {#ou-native-complementary-adaptive-joint}
+
+For the joint pure ray $[v\otimes D(v)]$, conditioning the third address on a measurement of the first two good blocks improves the exact success probability over every fixed allocation at every actual occurrence. With a cap of three accepted pairs, every fixed allocation, including a parameter-independent mixture, has success at most $2/(7+\sqrt{17})<9/50$. A single adaptive instrument has success $25b^2/132>9/50$ on the actual support.
+
+Put $L=1+z^2$. Write $c_X=(L,2z)^{\mathsf T}$ and $c_Z=(1,z^2)^{\mathsf T}$ for the polynomial numerators of the good inputs. For an address string $\sigma$ with $m$ letters $X$, the physical unnormalized all-good vector is $C_\sigma/(2^{m/2}L^3)$, where $C_\sigma$ is the ordered product of the three $c$ vectors. The target is $F=(1-z^2,2z,z-z^3,2z^2)^{\mathsf T}$ and $\|F\|^2=L^3$. Success requires three good flags and both addresses. Any bad flag supplies a fixed ray with a scalar weight. Removing that weight leaves at most two good inputs. A mixed two-good product has a zero success map by the cap-two multiplier calculation, while a single-type remainder retains an alias. All-one-type strings retain an alias. If the addresses depend only on flags and independent private randomness, fixing the private seed fixes the address string on the all-good branch. Hence those protocols have exactly the convex hull of fixed-string success profiles.
+
+#### The fixed-allocation bound
+
+For the $XZZ$ product, the even coordinate span is $L$ times the polynomials in $z^2$ of degree at most two. The odd coordinates span $z,z^3,z^5$. Polynomial purity and primitivity of $F$ express every successful polynomial vector as $g(z)F(z)$ with $\deg g\le3$. The even coordinates must vanish at the roots of $L$. At either root the even part of $g(1-z^2)$ is twice the even part of $g$, and the even part of $2zg$ is $2z$ times its odd part. Both parts of $g$ are therefore divisible by $L$, so $g=L(\alpha+\beta z)$.
+
+In the three-qubit tensor order, the following maps produce $LF$ and $zLF$ respectively.
+$$
+U_0=\begin{pmatrix}
+1&-1/2&-1/2&0&0&0&0&0\\
+0&0&0&0&1&1/2&1/2&0\\
+0&0&0&0&1/2&0&0&-1/2\\
+0&1&1&0&0&0&0&0
+\end{pmatrix},
+\qquad
+U_1=\begin{pmatrix}
+0&0&0&0&1/2&0&0&-1/2\\
+0&1&1&0&0&0&0&0\\
+0&1/2&1/2&-1&0&0&0&0\\
+0&0&0&0&0&1/2&1/2&1
+\end{pmatrix}.
+$$
+The two repeated-coordinate relations in $C_{XZZ}$ are equality of its second and third coordinates and equality of its sixth and seventh. The six-dimensional curve span is exactly their common subspace. Both $U_i$ vanish on its orthogonal complement, so on that span every success map is $\alpha U_0+\beta U_1$.
+
+On the all-good input the success map has input dimension eight and output dimension four, so it has a finite Kraus list. At a fixed $z$, rotate the successful Kraus list by a unitary so that the scalar evaluations $\alpha_\ell+\beta_\ell z$ are concentrated in one map. That map is a contraction and has the full original success probability at this $z$. Compress its input to the curve span, take a scalar phase so that the evaluation is real, and average the map with its complex conjugate. These operations preserve the evaluation and contractivity, so real $\alpha,\beta$ suffice for a pointwise upper bound. If both vanish, success is zero. Otherwise write $S=\alpha^2+\beta^2$ and $r=4\alpha^2\beta^2/S^2$. For $K=\alpha U_0+\beta U_1$, direct expansion gives
+$$
+4\det(\lambda I-KK^{\mathsf T}/S)
+ =4\lambda^4-22\lambda^3+(38-5r)\lambda^2+(-23+7r)\lambda+4-r-r^2 .
+$$
+At $r=0$ the largest root is $\lambda_0=(7+\sqrt{17})/4$, as follows from the two $2$-by-$2$ blocks of $U_0U_0^{\mathsf T}$. At this $\lambda_0$, the displayed polynomial for any $r>0$ has value $r(-5\lambda_0^2+7\lambda_0-1)-r^2<0$ since $\lambda_0>2$. Its positive leading coefficient gives a larger real root. Thus $\|K\|^2\ge S\lambda_0$, including $r=0$. The physical success of the contraction is
+$$
+\frac{(\alpha+\beta z)^2}{2L}\le\frac{S}{2}\le\frac1{2\lambda_0}.
+$$
+The bound also applies to $XXZ$. Conjugate each source qubit by a fixed Hadamard to interchange the two addresses and send $v$ to $Hv$, with parameter $(1-z)/(1+z)$. The target transforms by $H\otimes X$ because $D(Hv)=X D(v)$. The polynomial identities for a fixed product hold on the whole real projective line, so the $XZZ$ bound applies to the transformed parameter. Permuting the three supplied blocks does not change a fixed allocation's achievable profiles. This proves the stated bound for any mixture.
+
+#### An adaptive instrument with strict improvement
+
+Request $X$ then $Z$, aborting on any bad flag. On the two retained good qubits use the two positive square-root Kraus operators for
+$$
+T_X=\operatorname{diag}(1/8,0,1/4,1/4),\qquad T_Z=I-T_X .
+$$
+The outcome chooses the third address. Abort on a bad third flag. For a good third flag the two paths have the following combined success maps on the three good inputs.
+$$
+\frac{A}{\sqrt{11}},\quad
+A=\begin{pmatrix}
+1&0&0&0&0&-1/2&0&-1/2\\
+0&0&0&0&1&0&0&0\\
+0&0&0&0&1/2&0&-1/2&0\\
+0&0&0&0&0&1/2&0&1/2
+\end{pmatrix},
+\qquad
+\frac{B}{\sqrt3},\quad
+B=\begin{pmatrix}
+1&-7/15&-8/15&0&0&0&0&0\\
+0&0&0&0&1&1/2&1/2&0\\
+0&0&0&0&1/2&0&0&-1/2\\
+0&14/15&16/15&0&0&0&0&0
+\end{pmatrix}.
+$$
+These are realizable in chronological order. On the support of the prefix effect append the inverse prefix square root to the corresponding terminal map. For $X$ use the inverse on its support, since $A$ vanishes on the kernel of $T_X\otimes I$. The row Gram of the resulting unscaled $X$ map has blocks $\left(\begin{smallmatrix}10&-2\\-2&2\end{smallmatrix}\right)$ and $\left(\begin{smallmatrix}4&2\\2&2\end{smallmatrix}\right)$, on output coordinates $(1,4)$ and $(2,3)$. Their largest eigenvalues are $6+2\sqrt5<11$ and $3+\sqrt5<11$. For $Z$ the blocks are $\left(\begin{smallmatrix}176/105&-16/15\\-16/15&32/15\end{smallmatrix}\right)$ and $\left(\begin{smallmatrix}2&2/3\\2/3&2/3\end{smallmatrix}\right)$. Subtracting either block from $3I$ gives positive diagonal entries and determinants $1/105$ and $17/9$. Hence both scaled terminal maps are contractions. The two success maps compose to the displayed actions, and failure effects complete the instruments.
+
+The polynomial identities $AC_{XZX}=BC_{XZZ}=LF$ give unconditional successes $a^2/44$ and $a^2/6$, respectively. To favor the actual large-$|z|$ branch, transform the entire fixed instrument by the reciprocal symmetry. This leaves the $X$ good ray unchanged, swaps the computational coordinates of the $Z$ good ray and changes the target by $X\otimes Z$, up to an overall phase. Implement the swaps on each good $Z$ block and apply $X\otimes Z$ to the successful output. This gives the success $25b^2/132$. On $|z|\ge5$ it is at least $625/3432>9/50$. The certified first positive ordinate exceeds $14$, and the occurrence law pairs positive and negative ordinates. Since $z=2\gamma$, every actual $|z|$ exceeds $28$. The improvement holds on each actual occurrence and thus also for its original-law average. [Certified low ordinates](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+#### The exact set of adaptive success profiles
+
+The shared prefix effects give a finite semidefinite description of every exact success profile at cap three. Use $C_\sigma$ and $F$ as above. A successful Kraus map on a mixed string $\sigma$ obeys
+$$
+ K C_\sigma=L(\alpha+\beta z)F .
+$$
+For $XZZ$ this is the preceding multiplier condition. For $XXZ$, the even coordinates span all even polynomials through degree six. Indeed the four even coordinates $L^2,z^2L^2,4z^2,4z^4$ are independent by their constant and leading terms. The odd coordinates span $zL,z^3L$. Thus at each root of $L$ the odd parts of $g(1-z^2)$ and $2zg$ vanish. They are $(1-z^2)g_{\rm odd}$ and $2zg_{\rm even}$, respectively, so both parts of $g$ are divisible by $L$. Conversely both vector polynomials $LF,zLF$ have all coordinates in the relevant spans for either string. Permuting the input factors covers the other mixed strings.
+
+For every mixed $\sigma$, take two real matrices $S_{\sigma,0}, S_{\sigma,1}$ whose outputs on $C_\sigma$ are $LF,zLF$. Solving these coefficient identities gives the matrices on the six-dimensional span of $C_\sigma$. Extend them by zero on its orthogonal complement. Complete the basis by eight maps $S_{\sigma,2},\ldots,S_{\sigma,9}$ that vanish on this span and form a basis of the maps from its two-dimensional orthogonal complement to the four-dimensional output. Keeping those maps allows the terminal effects to obey bounds set by a prefix rather than by the full identity.
+
+Let $\pi_q$ be the probability of the initial address $q\in\{X,Z\}$. Write $R_{qr}\succeq0$ for the effect on the first good qubit of choosing the second address $r$, including the factor $\pi_q$. Write $T_{qrs}\succeq0$ for the effect on the first two good qubits of choosing the third address $s$, including the earlier addresses. For a mixed string $\sigma=qrs$ take a Hermitian coefficient Gram matrix $J_\sigma\succeq0$ in its ten-map basis, with leading $2$-by-$2$ block $H_\sigma$. Set
+$$
+ E_\sigma=\sum_{i,j=0}^9 (J_\sigma)_{ij}S_{\sigma,i}^\dagger S_{\sigma,j}.
+$$
+Use zero success effects for the all-one-type strings. The constraints are
+$$
+ \pi_X+\pi_Z=1,\quad \pi_q\ge0,\qquad
+ \sum_r R_{qr}\preceq\pi_q I_2,\qquad
+ \sum_s T_{qrs}\preceq R_{qr}\otimes I_2,\qquad
+ E_{qrs}\preceq T_{qrs}\otimes I_2 .
+$$
+The success probability on the physical input is $v^{\mathsf T}Mv$ with
+$$
+ M=\sum_{\sigma\ {\rm mixed}}2^{-m(\sigma)} H_\sigma,
+$$
+where $m(\sigma)$ counts $X$ addresses. Factoring $J_\sigma$ gives coefficients of success Kraus maps, so this formula follows from the multiplier and the physical normalization. Only the real part of $M$ contributes on real $v$.
+
+For necessity, keep the orthogonal good/bad flags and collect every successful operation with the same address string. Pull the effect of the second-address choice back to the first good input and the third-address choice back to the first two good inputs. Completeness of the instruments, including possible aborts, gives the two sum constraints. The pulled-back success effect for a string is bounded by the third-address effect tensored with the newly supplied qubit identity. Exact polynomial purity puts each success matrix in the indicated basis, giving its positive coefficient Gram. This description allows measurements and quantum memory between requests.
+
+For sufficiency, choose $q$ with probability $\pi_q$ and, on a first good input, take the decision Kraus operators $\sqrt{R_{qr}/\pi_q}$, omitting any address with $\pi_q=0$. After the second good input, choose $s$ with operators $\sqrt{T_{qrs}}((\sqrt{R_{qr}})^+\otimes I_2)$, where $+$ is the inverse on the support and zero on the kernel. On a good third input use $K_\ell((\sqrt{T_{qrs}})^+\otimes I_2)$ for the success matrices $K_\ell$ from $J_{qrs}$. The PSD bounds force each pulled-back effect to vanish on the kernel of its prefix effect. They also bound the sum of the displayed effects by the identity on the reached support, by conjugating the inequalities with the inverse prefix square root. Failure effects complete the instruments. Let $P_R,P_T$ be the support projectors of $R_{qr},T_{qrs}$. The kernel bounds give $\sqrt{T_{qrs}}(P_R\otimes I_2)=\sqrt{T_{qrs}}$ and $K_\ell(P_T\otimes I_2)=K_\ell$. Hence the composed operator conditional on the first address is $K_\ell/\sqrt{\pi_q}$. The initial draw of probability $\pi_q$ gives the full branch operator $K_\ell$. This proves realizability of every feasible profile.
+
+The feasible set is compact. The prefix bounds imply $E_\sigma\preceq I_8$. For each linearly independent map basis the trace of $E_\sigma$ bounds the trace of $J_\sigma$ from below by a positive constant times that trace, using the least eigenvalue of its Hilbert–Schmidt Gram matrix. All prefix variables and all $J_\sigma$ are therefore bounded, and the constraints are closed.
+
+For a designated occurrence $z_0$, maximizing $v(z_0)^{\mathsf T}Mv(z_0)$ gives its exact optimal probability. For a fixed distribution over occurrences the objective is $\operatorname{tr}(M\mathbb E[vv^{\mathsf T}])$. Each feasible point specifies one instrument fixed across occurrences. Both objectives are linear, and their maximizing instruments can depend on the designated occurrence or law.
+
+### Reachable field and explicit expected prices
+
+Every finite-dimensional pure output family attainable with positive success at every occurrence from these two selectable sources, or by almost-sure finite-stopping recovery, is a rational projective function of $z$. Indeed finite product sectors are generated by polynomial vectors in $z$ up to nonzero scalar normalizations, and every fixed success Kraus map gives a polynomial vector. All their wedge components vanish at the infinite promised set, even across finite stopping horizons, yielding one primitive representative as above. Conversely first obtain fresh restored $v$ copies by independent retries of the proved original-ray module. For any primitive degree-$d$ representative in $z$, the symmetric Dicke coefficient map from $d$ such carriers, scaled to a contraction, gives exact positive success. The ratio $\|P(z)\|^2/(1+z^2)^d$ is bounded below by a positive constant on the real projective line, including infinity by its nonzero leading coefficient. Repetitions have uniformly finite mean. This proves the complete reachable pure field $\mathbb C(z)$.
+
+In an $X$-first cycle abort on its bad flag, otherwise request $Z$. The mean pair count per cycle is $1+s$, and its success probability is $1/2$ for the original target and $1/4$ for the doubled target. Independent repetition at the same occurrence therefore costs $3+h$ or $6+2h$ accepted pairs in conditional expectation. These are achieved stopping counts. Multiplying by $4c+8\lambda$ gives the raw-input and producer-slot price. Every counted request uses the accepted-pair interface, whose own equality-test retries may use an unbounded number of raw inputs. For the joint target the cap-three protocol, with both early aborts, costs $1+s+1/2$ pairs per cycle, success $1/16$, hence mean $32+8h$. Alternatively restoring five original pure carriers in conditional expectation and using the known-circle joint first/second harmonic procedure gives an achieved mean $15+5h$ pairs. [Joint harmonic resource theorem](appendix-g-finite-trigram-channel-moments.md#ou-hopf-circle-joint-harmonics)
+
+### Expected counts when good blocks are retained {#ou-native-complementary-retained-good-count}
+
+A single policy recovers two copies of the original ray in exactly three accepted pairs in conditional expectation at every actual occurrence. Three is the optimal worst-occurrence mean for either one or two original copies. For the doubled ray a single policy has mean six at every occurrence. Preserving the failure state gives a uniform mean at most $299/50$ over the actual occurrences.
+
+First collect one good $X$ block and then one good $Z$ block. Keep the $X$ block through the bad $Z$ flags. Independence at the retained occurrence gives the collection cost
+$$
+B(h)=\frac1s+\frac1t=\frac6{(1+h)(2-h)}.
+$$
+In the mixed all-good coordinates $w=(a^2,b^2,ua^2,ub^2)$, apply the map
+$$
+T=\begin{pmatrix}
+1&0&0&0\\
+0&0&1/2&1/2\\
+0&0&1/2&1/2\\
+0&1&0&0
+\end{pmatrix}.
+$$
+Its effect $T^\dagger T$ is the orthogonal projection onto the span of the first two input coordinates and the sum of the last two. Since $u/2=ab$, one has $Tw=v\otimes v$. The physical unnormalized two-pair good-sector vector is $w/\sqrt2$, so the success probability conditional on having collected both blocks is $1/(2st)$. For the doubled ray use the preceding filter $L_D/\sqrt2$, whose conditional probability is $1/(4st)$. Restart after filter failure. Renewal gives respective means $2(s+t)=3$ and $4(s+t)=6$. All waiting times have finite mean and each completed collection has positive success probability. Discard one output copy for the single-ray task.
+
+Any finite success branch for either target, including the two-copy ray, must contain a good flag of both types. If there is no good $Z$ flag, all sector density operators retain the reciprocal alias. If there is no good $X$ flag, they retain the sign alias. Each target changes as a projective ray under each alias at generic $z$. For each finite branch, purity and clearing denominators extend the collinearity identities on actual occurrences to polynomial identities. The corresponding alias then forces zero probability on that branch. Thus at almost-sure successful stopping the good counts $M_X,M_Z$ are each at least one. With total requested counts $N_X,N_Z$, conditional independence gives $\mathbb E M_X=s\mathbb E N_X$ and $\mathbb E M_Z=t\mathbb E N_Z$ by summing the good-flag probability at each reached request. Hence the conditional count is at least $B(h)$. Along the unbounded actual ordinate sequence $h\to0$ and $B(h)\to3$, so every such policy has worst-occurrence mean at least three. The uniform construction attains it.
+
+The pointwise lower bound can also charge the need for an extra good block. For analysis pre-draw independent streams of flags for the two source types. With any fixed streams, abort before using a second good block of either type. The exact success operation uses at most one normalized good block of each type, and every bad block is fixed. Every finite flag prefix has positive probability throughout the promised support. Its successful restrictions remain exact by their polynomial identities. With the two normalized good inputs provided in advance, the truncated operations constitute one trace-nonincreasing map, using a finite horizon followed by monotone exhaustion if necessary. The cap-two proof bounds its success by $q=1/(2st)$ for one original copy and $q=1/(4st)$ for the doubled ray. The same first bound holds for two originals by discarding one, and is attained by $T$. Averaging over the streams now gives $\Pr(M_X=M_Z=1)\le q$. Thus $\mathbb E[(M_X-1)+(M_Z-1)]\ge1-q$. Each extra good block costs at least $1/\max(s,t)$ in the expected-count identity. Consequently
+$$
+\mathbb E(N_X+N_Z)\ \ge\ B(h)+\frac{1-q}{\max(s,t)}.
+$$
+In particular, the optimal worst-occurrence mean for the doubled ray is at least $7/2$, the limit of this lower bound as $h\to0$. These units count accepted pairs. The corresponding raw-input and producer-slot component is the count times the conditional producer price $4c+8\lambda$.
+
+#### A doubled-ray protocol that uses the failure state
+
+Write $d=a^2-b^2$, so $d^2=1-h$ and $d<0$ on the actual support. Decode a good $Z$ block by a Hadamard to $(1,d)/\sqrt{2-h}$. After the first good $X$ and $Z$ blocks, the unnormalized input in their tensor basis is $(1,d,u,ud)$. Select the second and third coordinates to output $\sqrt\alpha(d,u)$, with $\alpha=1/4$. Keep the complementary Kraus state given by the filter $F=\operatorname{diag}(1,\sqrt{1-\alpha},\sqrt{1-\alpha},1)$. On failure collect another good $Z$ block.
+
+For the expanded input use the tensor product of the $X$ basis and the normalized Dicke basis of the two $Z$ blocks. The unnormalized vector is $(1,\sqrt2d,d^2,u,\sqrt2ud,ud^2)$. On it the following maps output $(d,u)$ and $d(d,u)$, respectively:
+$$
+A_0=\begin{pmatrix}0&1/\sqrt2&0&0&0&0\\0&0&0&1&0&0\end{pmatrix},
+\qquad
+A_1=\begin{pmatrix}0&0&1&0&0&0\\0&0&0&0&1/\sqrt2&0\end{pmatrix}.
+$$
+The early success effect padded by the extra $Z$ input compresses to $\alpha(A_0^\dagger A_0+A_1^\dagger A_1)$. Add the late success effect $y(A_0-A_1)^\dagger(A_0-A_1)$, with $y=21/40$. The sum has two zero directions and two blocks with the same spectrum, one with diagonal $(x/2,x)$ and the other with the diagonal reversed, both with off-diagonal $-y/\sqrt2$ and $x=\alpha+y=31/40$. The identity $(1-x)(1-x/2)-y^2/2=0$ gives eigenvalues $1$ and $13/80$ for each block. The sum is therefore bounded by the identity. On the image of the expanded input space under $F\otimes I$, the map sending $(F\otimes I)\xi$ to $\sqrt y(A_0-A_1)\xi$ is well defined because $F$ is invertible. The effect bound makes it contractive. Extend it by zero on the orthogonal complement and complete it to a filter. If that filter fails, start the independent six-pair recovery.
+
+Put $N_2=(1+h)(2-h)$ and $N_3=(1+h)(2-h)^2$. The early success probability after collecting the first two good inputs is $q_2=\alpha/N_2$. The total success probability by the third good input, conditional on the first two, is $q_3=q_2+y(1-d)^2/N_3$. Including the fallback, the mean count is
+$$
+C_{\rm mem}=B(h)+\frac{1-q_2}{t}+6(1-q_3).
+$$
+As actual $h\to0$, the probabilities tend to $1/8$ and $13/20$, so the cost tends to $239/40$. The exact difference $N_3(C_{\rm mem}-6)$ equals
+$$
+\frac{31}5+\frac{13}{20}h-2h^2-\frac{63}{10}\sqrt{1-h}.
+$$
+Since $\sqrt{1-h}\ge 1-h/2-h^2/2$ on $[0,1]$, this is bounded above by $-1/10+(19/5)h+(23/20)h^2$. The upper bound is increasing on $[0,1/40]$ and ends at $-137/32000$. The new count is therefore strictly below six for $0<h\le1/40$. The unrestricted doubled-ray optimum remains open.
+
+The certified positive-ordinate enclosure places the first positive zero above $14$. Conjugation supplies the same lower bound on the magnitude of negative ordinates, and the original occurrence law has no zero ordinate. Thus at every actual occurrence $h=4z^2/(1+z^2)^2<1/196$. The polynomial upper bound at $h=1/196$ equals $-61913/768320<-2/25$, and $N_3=4-3h^2+h^3\le4$. The same failure-state strategy therefore has worst-occurrence mean at most $299/50$ accepted pairs. [Certified first positive ordinate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+### Minimal arcs and terminal information
+
+On a fixed oriented imaginary axis $I$, a ray $[A:B]$ represents $[A+BI]$ and its same-circle heap double is $[A^2-B^2:2AB]$. For the invariant ray $[1:u]$ this gives $[1-u^2:2u]$, a degree-two target, while the joint retained first/double target has degree three. The normalized kernel of the doubled ray with $1$ is $(1-u^2)^2/(1+u^2)^2=(2/(1+u^2)-1)^2$. For the original ray $[1:z]$ the same identity gives $(1-z^2)^2/(1+z^2)^2=1-u^2$. At the formal specialization $z=1$, first and double overlaps with $1$ are $1/2$ and $0$, respectively. This is a circle identity at an algebraic parameter outside the actual zero support. The heap equality concerns an oriented same-circle continuation.
+
+Use the upper circular meridian of the minimal arc body with causal coordinate $T$, transverse coordinate $W$ and slope $m\in[0,1]$:
+
+$$
+(T-\tfrac12)^2+(W+\tfrac12)^2=\tfrac12,\qquad
+T=\frac{1-m}{1+m^2},\quad W=\frac{m(1-m)}{1+m^2}.
+$$
+
+The explicit labelled-point amplitude encoding $[1:T:W]=[1+m^2:1-m:m(1-m)]$ is available from the invariant source whenever $m$ is rational in $u$ and takes values on this arc. Conversely when $T\ne0$ the ratio $W/T$ recovers $m$, so this pure amplitude encoding forces $m$ to be rational in the source field. For example $m=(1+u)/2$ lies strictly between zero and one throughout the actual support. Its primitive vector is $(u^2+2u+5,2-2u,1-u^2)$, of degree two, so its exact minimum positive-success cap is two extracted carriers or two $X$ pairs. The squared Frobenius norm of its symmetric coefficient map is $36$, so scaling the map by $1/6$ gives a legitimate contraction and two-pair success $\|P_{\mathrm{arc}}(u)\|^2/144>0$. [Rational Cayley meridian](https://github.com/the-omega-institute/trureturing-books/blob/6dc954bad953333ee9e535d79dfe9dc8ed5da71a/books/quantum-geometry/en/ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)
+
+The X alias and the meridian reflection $m\mapsto(1-m)/(1+m)$ have distinct fixed-point structures over $\mathbb Q$. No nonconstant rational map $f\in\mathbb Q(z)$ intertwines $f(1/z)=(1-f(z))/(1+f(z))$. Evaluating the projective rational map at the fixed point $z=1$ would give a rational projective fixed point of the meridian reflection. Its finite fixed points are $-1\pm\sqrt2$, and infinity is sent to $-1$. Over $\mathbb R$ the calibrated rational map $f(z)=z/(z+\sqrt2)$ does intertwine the involutions. The reachable field above uses complex coefficients and already permits such fixed calibrations.
+
+Finally suppose two physical histories have the same retained terminal tuple of endpoint, physical length, registered signed spin transport and accumulated overlap clock. If every supplied native source and terminal decoder depends only on that tuple, the actual occurrence and the selected address, every parameter-independent source-only protocol has the same output, stopping and success laws on both histories. At each request their density operators agree, and applying a common instrument gives identical output records and conditional memory states. Induction over requests and finite-horizon exhaustion for almost-sure stopping prove the assertion. It applies to the complementary source field and any recovered first or doubled ray. The existing actual short one-join and two-join routes with equal terminal tuple have a separating Qian continuation, address $30030$, which is exactly right after the two-join route and has nonzero incoming-outgoing cosine after the one-join route. Thus exact recovery of the complete original phase field does not decide that differing continuation bit under the stipulated terminal-source contract. The incoming tangent line, or the admission mask for a fixed finite addressed alphabet, provides the relevant additional state as proved in the native continuation theorem. [Equal terminal tuple](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence) · [Native continuation equivalence](appendix-g-native-relative-rotation.md#ou-native-qian-continuation-equivalence)
+
+### Sharp meridian preparation with an incoming-tangent tag {#ou-native-meridian-incoming-tangent-tag}
+
+Use the upper-meridian amplitude ray with $m=(1+u)/2$ from the preceding section, and write $P_{\rm arc}(u)=(u^2+2u+5,2-2u,1-u^2)$ and $S(u)=\|P_{\rm arc}(u)\|^2$. With a cap of two accepted pairs, the optimal exact success probability is
+
+$$
+q_{\rm arc}(u)=\frac{S(u)}{4\Lambda},\qquad
+\Lambda=\lambda_{\max}
+\begin{pmatrix}28&8&4\\8&6&2\\4&2&2\end{pmatrix}.
+$$
+
+This optimum is simultaneous in the actual occurrence and permits adaptive classical selection of either native source. Two extracted invariant carriers have corresponding optimum $S(u)/[\Lambda(1+u^2)^2]$.
+
+To see why complementary access adds no success at this cap, put $D=1+z^2$. The primitive representative in $z$ is $Q=D^2P_{\rm arc}(2z/D)=A(D^2,2zD,4z^2)^{\mathsf T}$ with constant matrix $A$ whose columns are the three coefficients of $P_{\rm arc}$. Its determinant is $16$. The three arguments of $A$ have no common complex zero, and $Q$ has degree four. In a mixed all-good sector every successful polynomial output has degree at most four, so its multiplier of $Q$ is constant. Its third coordinate $(1-z^2)^2$ violates the mixed input span condition $c_2=c_0+c_4$. Thus every mixed all-good success restriction vanishes. A sector with one good block has input degree at most two after removing its scalar weight, and cannot supply the target. The two-$Z$ source has the sign alias, whereas $P_{\rm arc}(u)$ and $P_{\rm arc}(-u)$ describe different rays for actual $u\ne0$: their equal nonzero third coordinates fix the proportionality and their second coordinates differ. Therefore all success at cap two lies in the two-$X$ all-good sector, also under classical adaptive address selection by the same padded CP-map argument as above.
+
+In the normalized Dicke basis the target coefficient map is
+
+$$
+B=
+\begin{pmatrix}
+5&\sqrt2&1\\
+2&-\sqrt2&0\\
+1&0&-1
+\end{pmatrix}.
+$$
+
+Each successful Kraus restriction is a constant multiple of $B$. Since $BB^\dagger$ is the displayed matrix, the sum of the squared constants is at most $1/\Lambda$. The filter $B/\sqrt\Lambda$ attains the bound. Its eigenvalue $\Lambda$ is the largest root of $\lambda^3-36\lambda^2+152\lambda-128=0$, lying in $(31,32)$. This improves the Frobenius-norm construction by the factor $36/\Lambda$.
+
+Now take the two fixed terminal-matched physical histories from the preceding section, indexed by their distinct Qian admission bits $j=0,1$. In addition to the common occurrence sources, supply one known normalized pure tag $\tau_j$ encoding the history, with $\kappa=\langle\tau_0,\tau_1\rangle$. The tag is independent of the occurrence conditional on the history. Require a heralded joint output $[P_{\rm arc}(u)]\otimes[j]$. The complete success region at cap two is $q_j(u)=q_{\rm arc}(u)r_j$, with constants $0\le r_j\le1$ satisfying
+
+$$
+(1-r_0)(1-r_1)\ge|\kappa|^2 .
+$$
+
+For each fixed tag, the same sector converse applies. In the two-$X$ all-good sector each success restriction $K_\ell$ sends $V_2(u)\otimes\tau_j$ to $c_{\ell j}P_{\rm arc}(u)\otimes|j\rangle$ with constant $c_{\ell j}$ and $V_2(u)=(1,\sqrt2\,u,u^2)^{\mathsf T}$. These inputs span the Dicke space in their first factor. For independent tags this forces $K_\ell=B\otimes D_\ell$ on the tag span, where $D_\ell\tau_j=c_{\ell j}|j\rangle$. Stack the $D_\ell$ into a map $E$ with an orthogonal Kraus register. Trace nonincrease is precisely $\Lambda E^\dagger E\le I$. With $r_j=\Lambda\|E\tau_j\|^2$, the input tag Gram matrix minus the success Gram matrix has diagonal $1-r_j$ and unchanged off-diagonal $\kappa$. Its positivity gives the inequality. For dependent tags linearity already forces zero success, as does the inequality. Conversely whenever the inequality holds, the map $\tau_j\mapsto\sqrt{r_j}|j\rangle$ is a contraction on their span. Apply it together with $B/\sqrt\Lambda$ to realize both rates. The best common rate is $q_{\rm arc}(u)(1-|\kappa|)$, attained when both $r_j$ equal $1-|\kappa|$.
+
+An exact supplied classical admission bit has orthogonal tags and leaves the arc success rate $q_{\rm arc}$ attainable. Identical tags give zero joint success. If the tag is a single normalized incoming-tangent ket in the common registered frame, the overlap for the calibrated short-route witness tends to $4/5$. In the orthonormal frame of the geometric construction the two directions tend to $(C_*h-Ak)/\sqrt{A^2+C_*^2}$ and $(Ah-C_*k)/\sqrt{A^2+C_*^2}$ with $A=2/3$, $C_*=1/3$, so the limiting absolute overlap is $2AC_* /(A^2+C_*^2)$. The best common joint success then tends to $q_{\rm arc}(u)/5$ at a fixed occurrence. This is the heralded conversion for the two specified history tags. The source of the tag is part of the experiment. [Actual matched trajectories](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence) · [Qian continued right-join test](appendix-g-native-relative-rotation.md#ou-native-qian-physical-right-guard)
+
 ## Exact binary survival and finite coherent advantages {#ou-native-bell-binary-survival}
 
 In the full common-history pair put $h=u^2$ and $f_n=(1-h)^n$ for $n\ge1$. The Bell outcomes $\Phi_+,\Psi_+,\Phi_-$ have probabilities $1/2,h/2,(1-h)/2$ respectively. Retry on $\Phi_+$, count $\Psi_+$ as leakage and $\Phi_-$ as nonleakage. Each decisive result is a Bernoulli($h$) trial at conditional mean count two. Stop at the first leakage returning zero, or after $n$ nonleakages returning one. This exact binary score has

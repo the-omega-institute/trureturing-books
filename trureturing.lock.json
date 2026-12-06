@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0da862f062a83cd7423caea6c1e6420b45310b97",
-  "pinned_at": "2026-12-06T10:14:42Z",
+  "commit": "1043ced7d6f3f152def4a30c711ff1c2e83b1254",
+  "pinned_at": "2026-12-06T12:26:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2122,6 +2122,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapFixedTailCorrection.fourthGap_bounded_fixed_tail_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapFixedTailCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapFixedTailCorrection.fourthGap_bounded_fixed_tail_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:c95a9d1cc08e9aecd541dabf8d20c6c38d2505ab0689ce058ca89908bc58e601",
+      "line": 339,
+      "signature": "theorem fourthGap_bounded_fixed_tail_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k i : ℕ) (lam s : ℝ), 0 < k → i ≤ k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → 0 ≤ s → let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:d0899818ccee69485fe03a0eaa012b649635096f533c1423b42bb37c2c0677a7",
+      "line": 529,
+      "signature": "theorem fourthGap_bounded_spectral_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam s : ℝ), 0 < k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → 0 ≤ s → let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence.singular_grid_coalescence": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCoalescence.singular_grid_coalescence",
@@ -2483,7 +2509,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction",
       "kind": "theorem",
-      "statement_id": "sha256:770b8f2d9b47f7a00af5820311e0c2c26badc9d0dba0a6652278b60ed80ce85e",
+      "statement_id": "sha256:5d3908492809195567ac5f91d4a420d5363d757b0d9799a0c254ee157fa6adb7",
       "line": 586,
       "signature": "theorem fourthGap_fixed_tail_first_correction (a b c : ℝ) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : let A",
       "axioms": [
@@ -2676,7 +2702,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedCriticalGapMass",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSignedCriticalGapMass.critical_mass_signed_correction",
       "kind": "theorem",
-      "statement_id": "sha256:84ddbcecea9e34feea46deaab449e568cb6b757f24687ca0877771454a38ab73",
+      "statement_id": "sha256:121cdd6e6504cd4ecedab92eea3aa6cbc191ad3e077287e0a53991d6edd78e6b",
       "line": 233,
       "signature": "theorem critical_mass_signed_correction (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {D : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ D)) (htail : ∀ t ∈ D, t < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let A",
       "axioms": [
@@ -8149,6 +8175,19 @@
       "statement_id": "sha256:21cfbcef33510168535c20f012b8dedf1af2c2703064bedec1e4717ddfffc433",
       "line": 73,
       "signature": "theorem landauer_strict_iff (beta heat entropyChange mutualInfo divergence : Real) (hbalance : beta * heat = -entropyChange + mutualInfo + divergence) (hmutualInfo : 0 <= mutualInfo) (hdivergence : 0 <= divergence) : -entropyChange < beta * heat ↔ 0 < mutualInfo + divergence"
+    },
+    "D5/S3/Entropy/Thermodynamics/ThreeBinUnitaryWork.three_bin_bound": {
+      "module": "D5/S3/Entropy/Thermodynamics/ThreeBinUnitaryWork",
+      "name": "D5.S3.Entropy.Thermodynamics.ThreeBinUnitaryWork.three_bin_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:58a7f6b883eeabfe2b388cbfd62e5dd9181fb7d271f241f1cccc936e9447badc",
+      "line": 295,
+      "signature": "theorem three_bin_bound (t : ℝ × ℝ × ℝ) (realized : ∃ U : Drive, bins g U = t) : Consistent g t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_mean_failure_le": {
       "module": "D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling",
@@ -32850,6 +32889,19 @@
       "statement_id": "sha256:488aad07ece8f16a859c7597c46d89ec904a415a1010762889c26367b1c1490b",
       "line": 267,
       "signature": "theorem walsh_marked_clock_lower (rates : ℝ × ℝ) (hη₀ : 0 < rates.1) (hη₁ : rates.1 < 1) (hk₀ : 0 ≤ rates.2) (hk₁ : rates.2 ≤ 1) (Φ : Spin → Branch) (hpos : ∀ m (A : Op), A.PosSemidef → (Φ m A).PosSemidef) : markedGap rates.1 rates.2 * (∑ a, (trace (markedOutput rates.1 rates.2 Φ a)).re) ≤ weightedMarkedError rates.1 rates.2 Φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshSideClockEffect.accepting_effects_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshSideClockEffect",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshSideClockEffect.accepting_effects_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:28234e99ccae75036be060d04303a3ce9520c342b76ab9b4486ce63555a9f7a8",
+      "line": 127,
+      "signature": "theorem accepting_effects_iff {d : ℕ} (U : Op d) (L : ℝ) (A : Op d) (hA : A.PosSemidef) (hcover : (A + U * A * U).PosDef) (hL : 1 ≤ L) (hU : Uᴴ = U) (hUU : U * U = 1) : BalancedAcceptance A (U * A * U) L ↔ ¬ (L • A - U * A * U).PosDef",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

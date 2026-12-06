@@ -65,7 +65,7 @@ Then for every nonzero real calibration constant $\hbar \in \mathbb{R}$ ($\hbar 
 :::
 
 ::: proof
-First derive skew-adjointness of the generator $G$ inside the proof: differentiate the bilinear product $t \mapsto U(t)^* U(t)$ at $t = 0$. Using $U(0) = 1$ and the product rule gives derivative $G^* \cdot 1 + 1^* \cdot G = G^* + G$, while differentiating the constant map $U(t)^* U(t) = 1$ gives $0$, so uniqueness of derivatives forces $G^* + G = 0$, i.e., $G^* = -G$. Taking the adjoint of $H_{\mathrm{op}} = (i\hbar)G$ for real $\hbar$ then yields $H_{\mathrm{op}}^* = \overline{i\hbar}\,G^* = (-i\hbar)(-G) = (i\hbar)G = H_{\mathrm{op}}$ (claim 1). Next, translating the derivative $G$ at $s = 0$ via $U(t + s) = U(t)U(s)$ and invoking uniqueness of the Banach-algebra initial-value problem $f'(t) = G f(t),\, f(0) = 1$ gives $U(t) = \exp(t G)$. Since $\hbar \neq 0$ implies $\bigl(-\frac{it}{\hbar}\bigr)(i\hbar) = -i^2 t = t$, we have $\bigl(-\frac{it}{\hbar}\bigr)H_{\mathrm{op}} = t G$, establishing claims 2 and 3. The full proof is checked by the Lean kernel.
+Differentiating $U(t)^* U(t) = 1$ at $t = 0$ forces $G^* = -G$, making $H_{\mathrm{op}} = (i\hbar)G$ self-adjoint for every nonzero real $\hbar$. Translating the derivative at $0$ via the one-parameter group law $U(t + s) = U(t)U(s)$ and invoking uniqueness for the initial-value problem gives $U(t) = \exp(tG) = \exp((-it/\hbar)H_{\mathrm{op}})$ and the global Schrödinger differential law. The full proof is checked by the Lean kernel.
 :::
 
 Now suppose that while the two-dimensional rotor $U(t) = e^{-itH}$ ($\hbar = 1$, [`hamiltonianPropagator`](lean:D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow.hamiltonianPropagator)) turns continuously, an observer monitors a fixed one-dimensional idempotent line $P$ ($P^2 = P = P^*$). How does the **particle detection probability** $p(t) := \operatorname{Re}\operatorname{bornProbability}(\rho_t, P)$ ([`projectionProbability`](lean:D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow.projectionProbability)) of the evolved density matrix $\rho_t := e^{-itH}\rho e^{itH}$ ([`evolvedDensity`](lean:D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow.evolvedDensity)) change with time?
@@ -85,13 +85,7 @@ Let $n$ be a finite index type with decidable equality, let $H, P \in M_n(\mathb
 :::
 
 ::: proof
-For claim 1, unitarity of $e^{-itH}$ preserves the density-state axioms on $\rho_t$, so $P^2 = P = P^*$ and the Born reality theorem of [Chapter 2](ch02-born-rule.md) ensure that $\Tr(\rho_t P)$ is real. For claim 2, differentiating $\rho_t = e^{-itH}\rho e^{itH}$ via [`hamiltonianGenerator`](lean:D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow.hamiltonianGenerator) $-iH$ yields $\frac{d}{dt}\rho_t = -i(H\rho_t - \rho_t H)$; multiplying by $P$ and applying trace linearity and cyclicity $\Tr(H\rho_t P) = \Tr(\rho_t P H)$ gives
-
-$$
-\frac{d}{dt}\Tr(\rho_t P) = -i\Tr\bigl((H\rho_t - \rho_t H)P\bigr) = i\Tr\bigl(\rho_t(HP - PH)\bigr).
-$$
-
-Conjugate symmetry of $\rho_t, H, P$ implies that $i\Tr(\rho_t(HP - PH))$ equals its own complex conjugate and is therefore real. Finally, if $HP - PH = 0$, then $p'(t) = 0$ for all $t \in \mathbb{R}$, so $p(t) = p(0)$ is constant (claim 3). The full proof is checked by the Lean kernel.
+Unitarity preserves the density-state axioms on $\rho_t$, so the star-projection condition and the Born reality theorem of [Chapter 2](ch02-born-rule.md) give claim 1. Differentiating $\rho_t$ via [`hamiltonianGenerator`](lean:D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow.hamiltonianGenerator) $-iH$ and applying trace cyclicity yields $\frac{d}{dt}\Tr(\rho_t P) = i\Tr\bigl(\rho_t(HP - PH)\bigr)$; self-adjointness of $\rho_t, H, P$ makes this derivative purely real (claim 2), and when $HP - PH = 0$ we get $p'(t) \equiv 0$, hence $p(t) = p(0)$ (claim 3). The full proof is checked by the Lean kernel.
 :::
 
 In particular, when $\psi$ is an energy eigenstate ($H\psi = E\psi$), theorems [`energy_eigenstate_stationary`](lean:D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_stationary) and [`energy_eigenstate_variance_zero`](lean:D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_variance_zero) in `Quantum/Dynamics/EnergyEigenstateStationarity` prove that its energy variance vanishes and $\psi(t) = e^{-itE/\hbar}\psi$ acquires only an unobservable global phase, leaving its rank-one projector and all expectation values stationary for all $t \in \mathbb{R}$! **Without a nonzero commutator bivector area $[H, P] \neq 0$, no classical tick can ever register along the line $P$!**
@@ -139,13 +133,7 @@ $$
 :::
 
 ::: proof
-Since $\langle m_0, m_1\rangle_{\mathbb{C}} = 0$, we have $\theta_{\mathrm{FS}}(m_0, m_1) = \arccos 0 = \frac{\pi}{2}$. Applying the spherical triangle inequality [`fs_angle_triangle`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.fs_angle_triangle) to the unit triple $(m_0, a, m_1)$ and using symmetry $\theta_{\mathrm{FS}}(m_0, a) = \theta_{\mathrm{FS}}(a, m_0)$ gives
-
-$$
-\frac{\pi}{2} = \theta_{\mathrm{FS}}(m_0, m_1) \le \theta_{\mathrm{FS}}(a, m_0) + \theta_{\mathrm{FS}}(a, m_1) \le \frac{\mathrm{energy}\cdot\tau}{\hbar} + \frac{\mathrm{energy}\cdot\tau}{\hbar} = \frac{2\cdot\mathrm{energy}\cdot\tau}{\hbar}.
-$$
-
-Since $\mathrm{energy} > 0$ and $\hbar > 0$, multiplying both sides by $\frac{\hbar}{2\cdot\mathrm{energy}} > 0$ yields $\tau \ge \frac{\pi\hbar}{4\cdot\mathrm{energy}}$. For the indexed family, each step $i \in \mathrm{Fin}\,N$ obeys $\tau(i) \ge \frac{\pi\hbar}{4\cdot\mathrm{energy}}$ by the single-step bound; summing over $i \in \mathrm{Fin}\,N$ gives $N \cdot \frac{\pi\hbar}{4\cdot\mathrm{energy}} \le \sum_{i \in \mathrm{Fin}\,N} \tau(i) \le T$, and multiplying by $\frac{4\cdot\mathrm{energy}}{\pi\hbar} > 0$ yields [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound): $N \le \frac{4\cdot\mathrm{energy}\cdot T}{\pi\hbar}$. The full proof is checked by the Lean kernel.
+Orthogonality gives $\theta_{\mathrm{FS}}(m_0, m_1) = \frac{\pi}{2}$, and applying the spherical triangle inequality [`fs_angle_triangle`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.fs_angle_triangle) through the anchor $a$ yields $\frac{\pi}{2} \le \frac{2\cdot\mathrm{energy}\cdot\tau}{\hbar}$, hence $\tau \ge \frac{\pi\hbar}{4\cdot\mathrm{energy}}$. Summing this single-step bound over $N$ steps under $\sum_{i \in \mathrm{Fin}\,N} \tau(i) \le T$ immediately gives [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound). The full proof is checked by the Lean kernel.
 :::
 
 [@thm-fubini-study-record-time] expresses the conversion between “classical time” and “quantum time” as a conditional geometric constraint: two legs from a common anchor, each limited by a speed bound $\mathrm{energy}/\hbar$, must together span the orthogonal wall. Here $\mathrm{energy}>0$ is an upper-bound parameter, with no automatic identification as a system's actual energy. The preparation and evolution must be specified before this picture of “orthogonal tokens” can describe a concrete clock.
@@ -295,7 +283,7 @@ With the notation of [@def-monitored-return], let $\lVert v\rVert = 1$ (`hv`). T
 :::
 
 ::: proof
-Claim 1: the history after zero probes is $v$ itself, of squared norm $1$. Claim 2: decompose the vector $U\bigl(\operatorname{monitoredHistory}\ U\ v\ n\bigr)$ along $\mathbb{C}v$ and its orthogonal complement by Pythagoras (`Submodule.norm_sq_eq_add_norm_sq_starProjection`). $U$ is an isometry, so the squared norm on the left equals $s_n$; the component along $\mathbb{C}v$ is identified, through the formula for a rank-one projection (`Submodule.starProjection_singleton`) and $\lVert v\rVert = 1$, as the return amplitude, of squared norm $p_{n+1}$; the component in the orthogonal complement is exactly the next monitored history, of squared norm $s_{n+1}$. Claim 3 sums claim 2 over $n = 0, \dots, N - 1$; the right-hand side telescopes (`Finset.sum_range_sub'`), and $s_0 = 1$ is inserted. The full proof is checked by the Lean kernel.
+Zero probes leave the unit vector $v$ unchanged, so $s_0 = 1$. Decomposing $U\bigl(\operatorname{monitoredHistory}\,U\,v\,n\bigr)$ orthogonally along $\mathbb{C}v$ and $(\mathbb{C}v)^\perp$ using isometry of $U$ and $\lVert v\rVert = 1$ yields $p_{n+1} = s_n - s_{n+1}$, whose telescoping sum from $0$ to $N - 1$ gives claim 3. The full proof is checked by the Lean kernel.
 :::
 
 [@prop-monitored-return-conservation] says that no probability is lost: the probability of a first return within the first $N$ steps, plus the probability of no return so far, is exactly $1$. It does not depend on what $U$ is, nor on the dimension of the space. Applied to the rotating qubit of [@ex-zeno-strobe-freezing], it leads to a conclusion that stands exactly opposite to Zeno freezing.
@@ -325,13 +313,7 @@ $$
 :::
 
 ::: proof
-For $x\in K$, the equation $Bx=0$ gives $Ax=Ux$. Shifting the click history by one step also gives $Ax\in K$, so $U$ preserves $K$. The restriction $U|_K$ is injective on a finite-dimensional space and hence surjective; therefore $U^{-1}$ preserves $K$ too. Write any $x\in K$ as $x=Uy$ with $y\in K$. Since $By=P_vUy=0$, we have $x\perp v$. Iterating backwards under $U$ now gives $x\perp U^nv$ for every $n\ge0$. Yet $x$ belongs to their span $C$, so
-
-$$
-K=\{0\}.
-$$
-
-No unit-vector assumption is needed: when $v=0$, the cyclic space is zero. Omitting the cyclic restriction would make the conclusion false. With $U=I$ and $v=e_1$, any nonzero vector orthogonal to $e_1$ never clicks. This argument establishes observability within the cyclic space; it does not yet compute an infinite return-probability sum. The full proof is checked by the Lean kernel.
+For any $x\in K$, $Bx=0$ forces $Ax=Ux\in K$, so the finite-dimensional injective map $U|_K$ is invertible and $U^{-1}$ also preserves $K$. Iterating $U^{-1}$ shows that $x\perp U^nv$ for all $n\ge0$, hence $x\perp C$, forcing $x=0$ (no unit-norm assumption is needed, though dropping the restriction to $C$ fails for $U=I$). The full proof is checked by the Lean kernel.
 :::
 
 ::: {.proposition #rem-monitored-cyclic-power-contraction title="Strict power contraction of the actual cyclic monitored operator" lean="D5/S3/QuantumChannels/ProjectionDiagnostics/CyclicMonitoredPowerBound.cyclic_power_contraction"}
@@ -345,28 +327,7 @@ where the norm is the operator norm on $C\to C$.
 :::
 
 ::: proof
-Let $d=\dim_{\mathbb C}C\ge1$. Orthogonal projection and the isometry of $U$ give, for $x\in C$,
-
-$$
-\norm{Ax}^2+\norm{Bx}^2=\norm{x}^2.
-$$
-
-Set $K_m=\bigcap_{j=0}^{m-1}\ker(BA^j)$, with $K_0=C$. If $K_m=K_{m+1}$ at any step, shifting the history shows that $A$ preserves $K_m$, so it is already the permanent dark space. The preceding argument makes that space zero. Thus its dimension must decrease strictly whenever $K_m\ne\{0\}$, and $K_d=\{0\}$ after at most $d$ steps.
-
-For each unit vector $x\in C$, finite conservation therefore gives
-
-$$
-\norm{A^d x}^2
-=1-\sum_{j=0}^{d-1}\norm{BA^j x}^2<1.
-$$
-
-The unit sphere is compact in finite dimension, so the continuous function $x\mapsto\norm{A^dx}$ attains its maximum, which is still strictly below one. Choosing $N=d$ and $q=\norm{A^d}_{\mathrm{op}}$ yields
-
-$$
-N\ge1,\qquad 0\le q<1,\qquad \norm{A^N}_{\mathrm{op}}\le q.
-$$
-
-Compactness turns a loss in every direction into one strict loss bound shared by all directions. The formal proof expresses $A,B$ in orthonormal coordinates as a conservative single-channel matrix system and reuses the finite-step contraction estimate for zero dark space, choosing the same $N=d$ and $q=\norm{A^d}_{\mathrm{op}}$. The full proof is checked by the Lean kernel.
+Let $d=\dim_{\mathbb C}C\ge1$ and $K_m=\bigcap_{j=0}^{m-1}\ker(BA^j)$. If $K_m=K_{m+1}$ at any step, $A$ preserves $K_m$, which must then be zero by [@rem-monitored-cyclic-observability]; hence the dimension strictly drops until $K_d=\{0\}$. Finite conservation then gives $\norm{A^dx}^2 = 1 - \sum_{j=0}^{d-1}\norm{BA^jx}^2 < 1$ for every unit vector $x\in C$, and compactness of the finite-dimensional unit sphere yields $N=d$ with $q=\norm{A^d}_{\mathrm{op}}<1$. The full proof is checked by the Lean kernel.
 :::
 
 The bound may depend on $U,v$; it is not a uniform constant across all systems. The complete finite-dimensional monitored mean law follows below. Its literature source is Grünbaum, Velázquez, Werner and Werner, *Recurrence for discrete time unitary evolutions*, [arXiv:1202.3903v3](https://arxiv.org/abs/1202.3903v3), Theorem 2.
@@ -392,27 +353,7 @@ The last two conclusions correspond to `HasSum` in Lean. Certain return is a con
 :::
 
 ::: proof
-On $C$, write $W=U|_C$ and $A=T|_C$. Finite dimension makes the injective restriction $W$ surjective, so it is still unitary. The unit-vector assumption gives $I_C-AA^*=\lvert v\rangle\langle v\rvert$. Conjugating term by term and telescoping yields
-
-$$
-\sum_{n=0}^{H-1}\lvert A^nv\rangle\langle A^nv\rvert
-=I_C-A^H(A^H)^*.
-$$
-
-Take the trace, then apply finite summation by parts to $p_{n+1}=s_n-s_{n+1}$ from [@prop-monitored-return-conservation]:
-
-$$
-\begin{aligned}
-\sum_{n=0}^{H-1}s_n
-&=\dim_{\mathbb C}C-\operatorname{Re}\Tr\bigl(A^H(A^H)^*\bigr),\\
-\sum_{n=0}^{H-1}(n+1)p_{n+1}
-&=\sum_{n=0}^{H-1}s_n-Hs_H.
-\end{aligned}
-$$
-
-By [@rem-monitored-cyclic-power-contraction], along the cofinal horizons $H=kN$ we have $\norm{A^{kN}}_{\mathrm{op}}\le q^k$ and $s_{kN}\le q^{2k}$, where $0\le q<1$. The trace remainder tends to zero, and so does $kN s_{kN}$, using $kq^{2k}\to0$. Monotonicity of the nonnegative partial sums extends this cofinal limit to the whole series, giving weighted sum $\dim_{\mathbb C}C$. Finite probability conservation and the same survival-tail bound give total return probability $1$.
-
-Finally choose an orthonormal eigenbasis of the cyclic unitary $W$. Each basis vector has nonzero overlap with $v$, since otherwise it would be a permanent dark state excluded by [@rem-monitored-cyclic-observability]. Two basis vectors with the same eigenvalue would admit a nonzero linear combination orthogonal to $v$, giving the same contradiction. Their eigenvalues are therefore distinct. Conversely, every occupied ambient eigenvector projects to a nonzero vector in $C$: this projection preserves its overlap with $v$ and commutes with $U$, yielding a cyclic eigenvector with the same eigenvalue. Expansion in the chosen eigenbasis identifies that eigenvalue. Thus $S$ is exactly the set of these distinct cyclic eigenvalues, finite with cardinality $\dim_{\mathbb C}C$. The full proof is checked by the Lean kernel.
+Write $W=U|_C$ and $A=T|_C$ on $C$. Telescoping $I_C-AA^*=\lvert v\rangle\langle v\rvert$, taking traces, and applying finite summation by parts to [@prop-monitored-return-conservation] yields $\sum_{n=0}^{H-1}s_n=\dim_{\mathbb C}C-\operatorname{Re}\Tr\bigl(A^H(A^H)^*\bigr)$ and $\sum_{n=0}^{H-1}(n+1)p_{n+1}=\sum_{n=0}^{H-1}s_n-Hs_H$. Letting $H\to\infty$ with the geometric decay of [@rem-monitored-cyclic-power-contraction] sends the remainders to zero, giving total return probability $1$ and mean return time $\dim_{\mathbb C}C$. Finally, an orthonormal eigenbasis of the cyclic unitary $W$ has strictly distinct eigenvalues (each non-orthogonal to $v$ by [@rem-monitored-cyclic-observability]), which match the occupied spectrum $S$, so $\#S=\dim_{\mathbb C}C$. The full proof is checked by the Lean kernel.
 :::
 
 This theorem concerns the stepwise pure-state projection-return protocol under finite-dimensional unitary evolution. Infinite-dimensional spectral-measure and winding formulations, general quantum instruments, and physical clock or speed-limit interpretations lie outside its scope.
@@ -461,60 +402,7 @@ Conclusion 1 uses the norm topology on the finite-dimensional operator space; co
 :::
 
 ::: proof
-**Identify the actual reachable space.** The space $C$ contains $v$ and is preserved by every $L_a$. Put $J_a=(I-P)L_a$, so $\mathcal F(X)=\sum_aJ_aXJ_a^*$. The span of all $J$ words applied to $v$ is also exactly $C$: in $J_ax=L_ax-PL_ax$, both terms belong to $C$. Conversely, the monitored-word space contains $v$, and $L_ax=J_ax+PL_ax$ with $PL_ax\in\mathbb Cv$, so every $L_a$ preserves it too. Induction on word length proves both inclusions. This establishes equality with the original reachable space.
-
-**A finite orbit carries positive mass in every relevant direction.** Each $\rho_n$ is positive semidefinite. If a vector lies in the kernel of $\sum_{n=0}^{\ell}\rho_n$, positivity forces it to be orthogonal to every monitored-word vector of length at most $\ell$, and conversely. Thus the support of this finite sum is exactly the span of those vectors. Finite dimension makes these increasing spaces reach $C$ at some $\ell$. Hence
-
-$$
-R=\sum_{n=0}^{\ell}\rho_n
-$$
-
-has support $C$, and its quadratic form is strictly positive on the unit sphere of $C$. Compactness supplies $\mu>0$ with $\operatorname{Re}\langle x,Rx\rangle\ge\mu\norm x^2$ for $x\in C$. Orthogonal decomposition along $C\oplus C^\perp$ extends this to the operator inequality $R\ge\mu\Pi_C$ on all of $H$. This is the finite faithful-orbit bound used in the kernel proof.
-
-**Telescope and remove the residual.** Since $P\Pi_C=\Pi_CP=P$ and $\mathcal E(\Pi_C)=\Pi_C$,
-
-$$
-\begin{aligned}
-\mathcal F(\Pi_C)&=\Pi_C-P,\\
-\sum_{n=0}^{N-1}\rho_n&=\Pi_C-\mathcal F^{[N]}(\Pi_C).
-\end{aligned}
-$$
-
-Take $\nu=\min(\mu,1/2)>0$, $b=\ell+1$, and $q=1-\nu\in[0,1)$. The finite lower bound gives $\mathcal F^{[b]}(\Pi_C)\le q\Pi_C$. The map $\mathcal F$ preserves positivity and operator order, and $\mathcal F(\Pi_C)\le\Pi_C$, so
-
-$$
-0\le\mathcal F^{[N]}(\Pi_C)
-\le q^{\lfloor N/b\rfloor}\Pi_C.
-$$
-
-The residual therefore decays geometrically. This also excludes nonzero invariant positive mass inside $C$: if $D\ge0$ is supported in $C$ and $\mathcal F(D)=D$, then $D\le c\Pi_C$ for some $c\ge0$, whence $D\le c\mathcal F^{[N]}(\Pi_C)\to0$ and $D=0$. Moreover, $0\le P\le\Pi_C$ implies $0\le\rho_N\le\mathcal F^{[N]}(\Pi_C)$, so the same geometric bound gives absolute summability. The telescoping identity consequently yields the operator `HasSum` in conclusion 1.
-
-**Pass from occupation operators to first-return statistics.** Set $s_n=\operatorname{Re}\Tr(\rho_n)$. Kraus completeness and cyclicity of trace give $\Tr\mathcal E(X)=\Tr X$. Since $(I-P)^2=I-P$,
-
-$$
-\begin{aligned}
-s_{n+1}&=s_n-\operatorname{Re}\Tr\bigl(P\mathcal E(\rho_n)\bigr),\\
-p_{n+1}&=s_n-s_{n+1}\ge0.
-\end{aligned}
-$$
-
-Nonnegativity follows from $P\mathcal E(\rho_n)P\ge0$, whose trace equals the trace above. Taking the trace of the operator series, and using the fact that an orthogonal projection has trace equal to its complex rank, gives
-
-$$
-\sum_{n=0}^{\infty}s_n=\operatorname{Re}\Tr\Pi_C=\dim_{\mathbb C}C.
-$$
-
-In particular, $s_n\to0$. Telescoping the differences with $s_0=\Tr P=1$ gives total return probability one. Finally interchange the sums of the nonnegative double family that equals $p_{j+1}$ when $i\le j$ and zero otherwise. Its row sums are $s_i$, and its column sums are $(j+1)p_{j+1}$, so
-
-$$
-\begin{aligned}
-\sum_{j=0}^{\infty}(j+1)p_{j+1}
-&=\sum_{i=0}^{\infty}\sum_{j=i}^{\infty}p_{j+1},\\
-&=\sum_{i=0}^{\infty}s_i=\dim_{\mathbb C}C.
-\end{aligned}
-$$
-
-The formal proof establishes these positivity, contraction and series arguments in orthonormal coordinates, then transports them back to the original space $H$. Coordinates intertwine each $L_a$, send the support of the rank-one operator to the initial line, and identify the image of the original $C$ with the matrix reachable space by induction on words. The isometry also transports the actual orthogonal projection. Matrix representation preserves multiplication, adjoints and trace, hence each of $\mathcal E$, $\mathcal F$, $\rho_n$ and $p_{n+1}$. The inverse continuous linear coordinate map transports the operator `HasSum`, and complex dimension is preserved. This yields all four conclusions on the original carrier. The full proof is checked by the Lean kernel.
+Induction on word length shows that the monitored Kraus operators $J_a=(I-P)L_a$ span the same relevant space $C$ as the unmonitored Kraus words, so in finite dimension a finite sum $R=\sum_{n=0}^{\ell}\rho_n$ has full support $C$ and obeys $R\ge\mu\Pi_C$ ($\mu>0$) by compactness. Together with $\mathcal E(\Pi_C)=\Pi_C$, the telescoping identity $\sum_{n=0}^{N-1}\rho_n=\Pi_C-\mathcal F^{[N]}(\Pi_C)$ has geometrically decaying residual $\mathcal F^{[N]}(\Pi_C)\to0$, yielding the operator sum $\sum_{n=0}^{\infty}\rho_n=\Pi_C$. Taking traces gives $\sum_{n=0}^{\infty}s_n=\dim_{\mathbb C}C$, where $s_n=\operatorname{Re}\Tr(\rho_n)$ satisfies $p_{n+1}=s_n-s_{n+1}\ge0$; hence $\sum_{n=0}^{\infty}p_{n+1}=s_0=1$, and interchanging the nonnegative double sum yields $\sum_{j=0}^{\infty}(j+1)p_{j+1}=\sum_{i=0}^{\infty}s_i=\dim_{\mathbb C}C$. The full proof is checked by the Lean kernel.
 :::
 
 The extra condition preserves the identity on the relevant space: $\mathcal E(\Pi_C)=\Pi_C$. The CPTP normalization $\sum_aL_a^*L_a=I$ does not imply $\sum_aL_a\Pi_CL_a^*=\Pi_C$. Since $\Pi_C$ vanishes on $C^\perp$, global unitality $\mathcal E(I)=I$ is not required either. The theorem adds no assumption of adjoint invariance, irreducibility, primitivity or certain return; total return probability one is a conclusion. The state $\rho_n$ includes all preceding $n$ no-return measurements, so $p_{n+1}$ is the first-return probability at detection $n+1$. Unmonitored overlap probabilities cannot replace it.
@@ -621,7 +509,7 @@ $$
 :::
 
 ::: proof
-By definition, $0 < \Delta E_{\mathrm{pass}} - \frac{\Delta S}{\beta}$ holds if and only if $\frac{\Delta S}{\beta} < \Delta E_{\mathrm{pass}}$. Since $\beta > 0$ and $\Delta E_{\mathrm{pass}} > 0$, multiplying both sides by $\frac{\beta}{\Delta E_{\mathrm{pass}}} > 0$ preserves the strict inequality and shows that $\frac{\Delta S}{\beta} < \Delta E_{\mathrm{pass}}$ holds if and only if $\frac{\Delta S}{\Delta E_{\mathrm{pass}}} < \beta$, i.e., $\beta_c(\Delta S, \Delta E_{\mathrm{pass}}) < \beta$. By the same rearrangement, $D_{\mathrm{freeze}} = 0 \iff \beta = \beta_c$ and $D_{\mathrm{freeze}} < 0 \iff \beta < \beta_c$. The full proof is checked by the Lean kernel.
+Since $\beta > 0$ and $\Delta E_{\mathrm{pass}} > 0$, rearranging $0 < \Delta E_{\mathrm{pass}} - \frac{\Delta S}{\beta}$ and multiplying by $\frac{\beta}{\Delta E_{\mathrm{pass}}} > 0$ gives the equivalence $\beta_c(\Delta S, \Delta E_{\mathrm{pass}}) < \beta$ (and analogously $D_{\mathrm{freeze}} = 0 \iff \beta = \beta_c$ and $D_{\mathrm{freeze}} < 0 \iff \beta < \beta_c$). The full proof is checked by the Lean kernel.
 :::
 
 ::: {.remark #rem-qsl-zeno-literature title="Mandelstam–Tamm, Margolus–Levitin Dynamical Speed Limits, and the Misra–Sudarshan Zeno Theorem (Literature Result, Not Formalized in This Book)"}

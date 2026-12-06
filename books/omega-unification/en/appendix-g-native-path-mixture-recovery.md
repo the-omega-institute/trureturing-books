@@ -292,3 +292,259 @@ $$
 provided the denominator is positive. This bound is uniform over the terminal gates. It accommodates finite errors in the base scalar and state laws in addition to the ten supplementary phase pairs.
 
 The exact enumeration and certificates can be reproduced with the [archived experiment](https://github.com/the-omega-institute/trureturing-experiments/blob/9f4ba4b9b707ee7530a70cfba3db32313bc6c610/experiments/ch39-omega-research/replay/acute-ordered-clock-equivalence.py).
+
+## Finite spectral recovery of the base laws of the acute path model
+
+`MODEL / ARGUED` Continue with the signed terminal gate, the integer probe $(1,2,4,17)$, and the acute three-step preparation above. Each path carries signed intermediate states $U,V$ and three clock coordinates $\tau_i=\log(310/d_i)$. In addition to the ten joint phase pairs that recover the residual path correlations, the three categorical base laws can themselves be recovered from finite phase observations.
+
+### Information-minimal observations of either state marginal
+
+For each prefix slot, exact enumeration gives 2 terminal gates whose marginal support has cardinality 42, 16 with cardinality 43, and 46 with cardinality 44. The calibrated label $b(q)=|\langle(37,50,-39,-33),q\rangle|$ is injective on every such support, with values strictly between zero and 1402. Across both slots the enumeration yields 83 distinct label sets.
+
+Take the scalar coordinate $b/\sqrt{6479\cdot310}$ and the Fourier spacing $2\pi\sqrt{6479\cdot310}/1402$. A common set of 22 positive frequency indices is
+$$
+9,41,67,72,73,138,139,163,216,277,328,334,405,415,418,424,429,470,492,532,573,593.
+$$
+For every support, the real matrix consisting of the exact mass row and the 44 phase quadrature rows has least singular value greater than $3/50$. In the replay, Arb bounds each phase quantization error below $1/S$ at $S=2^{18}$. If $B$ is the integer Gram numerator and $C$ is the proposed integer triangular factor at $Q=2^{32}$, exact integer arithmetic checks that the absolute row sums of
+$$
+(Q^2/S^2)B-CC^{\mathsf T}-Q^2 I/256
+$$
+are below $Q^2/2^{20}$. Subtracting the Frobenius perturbation bound $44/S$ from the certified quantized gain gives the stated $3/50$. Every isolated marginal probability law on its support is realizable by choosing at least one admissible path per state. The largest support then has 43 free real parameters when mass is known, so at least 22 complex phase observations are required. The displayed construction attains this minimum for either marginal in isolation.
+
+### Finite observations of the complete ordered clock law
+
+Across all terminals the ordered clock support has between 305 and 479 categories. The maximum support consequently requires at least 239 complex observations when its mass is known. This follows because every probability law on that support can be realized by choosing a path in each clock category. The positive scalar coordinate
+$$
+t=(10\tau_1+7\tau_2+9\tau_3)/26
+$$
+separates all categories within each terminal support. Exact integer sorting of $d_1^{10}d_2^7d_3^9$, followed by outward logarithm bounds, gives a minimum separation greater than $3.9\cdot10^{-7}$. Since $0<t<\log310$, the Fourier nodes $e^{i\pi t/\log310}$ are distinct. Known mass and the positive frequencies $j\pi/\log310$, $1\le j\le239$, give a consecutive Vandermonde system using conjugate observations. Thus 239 common nominal scalar phase observations suffice for exact recovery. This count concerns the isolated law and the ideal frequencies.
+
+A separate finite construction gives a quantitative bound without the small scalar separation. Use the actual three clock coordinates jointly on each path. Take 384 frequency triples $f_i$ indexed by $0\le i<384$. Read the first six successive four-byte big-endian integers of SHA-256 of the ASCII string `omega-acute-clock-0-` followed by the decimal index $i$. Reduce them modulo 401 to obtain $v_0,\ldots,v_5$. Set $f_i=(v_0-v_3,v_1-v_4,v_2-v_5)$, so every coordinate is in $[-400,400]$.
+
+The real and imaginary rows of $\exp(i f_i\cdot\tau)$, normalized by $1/\sqrt{384}$, have least singular value greater than $1/5$ on every one of the 64 clock supports. Indeed, Arb checks both quadratures at integer scale $S=2^{20}$ for all 9490 clock triples occurring anywhere in the model. For each support, let $B$ be the unnormalized integer Gram numerator. A proposed integer factor $C$, with $Q=2^{36}$, satisfies the exact residual bound
+$$
+\max_i\sum_j\left|\left((Q^2/S^2)B-CC^{\mathsf T}-16Q^2I\right)_{ij}\right|<Q^2/128.
+$$
+The certified normalized phase gain is therefore greater than
+$$
+\sqrt{(16-1/128)/384}-\sqrt{958}/2^{20}>1/5.
+$$
+The factor proposal may use floating point. The residual, Gram, and outward quantization checks supply the proof. This construction measures the joint phase of the three coordinates on the same path.
+
+### Moving all phase measurements to scaled zero ordinates
+
+Retain the earlier finite-gap hypothesis for scaled signed ordinates. Let $G=H_{\rm gap}w$ bound the displacement of each target frequency, with all required frequencies available in the registered cutoff. If $\delta_U,\delta_V$ are the empirical root mean square complex phase discrepancies of either marginal, its categorical Euclidean discrepancy is bounded by
+$$
+\frac{\sqrt{22}\,\delta_U}{3/50-\sqrt{968}G},\qquad
+\frac{\sqrt{22}\,\delta_V}{3/50-\sqrt{968}G}
+$$
+respectively, for positive denominators. The mass row has zero discrepancy. For the 384 joint clock observations with RMS complex discrepancy $\delta_C$, the ordered clock-law discrepancy is at most
+$$
+\frac{\delta_C}{1/5-3\log(310/27)\sqrt{479}G}.
+$$
+Here the exact model enumeration gives $d_i\ge27$, and the derivative bound follows from $|\tau_i|\le\log(310/27)$. For $H_{\rm gap}=100$, $w\le1/500000$, the denominator exceeds $4/25$.
+
+Finally use the earlier combined noisy-law certificate with ideal unnormalized gain greater than $1/1000$, and denote by $\delta_J$ the RMS complex discrepancy of the ten supplementary joint state-phase pairs. When $H_{\rm gap}=100$ and $w\le1/40000000$, the two marginal bounds are each below $79$ times their RMS error, the clock bound is below $51/10$ times its RMS error, and the combined denominator exceeds $1/1600$. If $p,p'$ are two probability laws on admissible paths with the same registered terminal, then
+$$
+\|p-p'\|_2\le1600\sqrt{79^2(\delta_U^2+\delta_V^2)+(51/10)^2\delta_C^2+10\delta_J^2}.
+$$
+All four errors may thus be specified directly through finite phase observations. The conclusion is a quantitative equivalence and separation theorem for this native signed-state and logarithmic-clock model, conditional on the stated availability of scaled zero ordinates. It uses the common phase grid as a measurement mechanism for the geometric logarithmic clock and the transported frame history.
+
+### Weighting the measured base laws increases the admissible ordinate displacement
+
+The same ten joint state-phase pairs also admit a stronger weighted certificate. Write $D$ for the incidence matrix of the three base laws and $P$ for the unnormalized realified joint phases. For all 64 targets, the ideal least singular value of $[32D;P]$ exceeds $0.033$, and that of $[64D;P]$ exceeds $0.037$. The replay forms the exact integer Gram numerator of each weighted matrix with phase scale $S=2^{22}$ and factor scale $Q=2^{40}$. It verifies the absolute residual row sums below $Q^2/2^{20}$, with diagonal offsets $9Q^2/8192$ and $23Q^2/16384$ respectively. The resulting singular lower bounds include the phase quantization perturbation. For $H_{\rm gap}=100$ and $w\le1/500000$, the actual gain at weight 64 exceeds $1/140$. For stacked base-law Euclidean error $\epsilon$ this gives
+$$
+\|p-p'\|_2\le140\sqrt{64^2\epsilon^2+10\delta_J^2}.
+$$
+The weighting acts on the supplied error norm as well as the ideal gain. It extends the available ordinate displacement for the simultaneous noisy-law observation map.
+
+[state marginals](https://github.com/the-omega-institute/trureturing-experiments/blob/396a75f92ef6cd19b9fc5891defa222830c0975a/experiments/ch39-omega-research/replay/acute-state-marginal-phase-recovery.py) · [ordered clock phase frame](https://github.com/the-omega-institute/trureturing-experiments/blob/396a75f92ef6cd19b9fc5891defa222830c0975a/experiments/ch39-omega-research/replay/acute-ordered-clock-phase-frame.py) · [weighted joint phases](https://github.com/the-omega-institute/trureturing-experiments/blob/396a75f92ef6cd19b9fc5891defa222830c0975a/experiments/ch39-omega-research/replay/acute-weighted-joint-phase-recovery.py)
+
+## Intrinsic heap equivalence and directional recovery of the same path fibres
+
+`MODEL / ARGUED` Use the previous acute three-step native preparation, with integer probe $z=(1,2,4,17)$, squared norm 310, intermediate states $U,V$, and fixed signed endpoint $e$. Divide each state by $\sqrt{310}$ when treating it as a point of the unit quaternion sphere. This permits a comparison between the source-free geometry of an ordered path and the information observed from an installed Hopf axis.
+
+### The complete source-free path orbit
+
+On the unit quaternions take the heap operation $[a,b,c]=ab^{-1}c$ and the round metric. The simultaneous isometries of this heap are exactly the orientation-preserving round isometries, the group $SO(4)$. For one direction, every simultaneous left and right multiplication $q\mapsto a q b^{-1}$ preserves the heap and metric. These transformations give all of $SO(4)$ by the unit-quaternion double cover. Conversely, a round isometry extends to an orthogonal linear map on $\mathbb R^4$ by preservation of inner products. If its orientation is negative then it is a left-right multiplication composed with quaternion conjugation. Conjugation reverses multiplication order and does not preserve the heap, as witnessed by $[i,1,j]=k$ while $[-i,1,-j]=k$ and $\bar k=-k$. An orientation-reversing isometry therefore fails to preserve the heap.
+
+For two ordered quadruples, equality of their full Gram matrices gives an isometry between their spans. If the span is deficient, a choice of orientation on the orthogonal complement extends it to an element of $SO(4)$. If the span has dimension four, equality of their oriented determinants gives the positive orientation of the unique extension. Consequently, the complete equivalence class of the ordered path $(z,U,V,e)$ under heap isometries fixing $z,e$ is determined by its Gram matrix and signed four-volume. In our integer normalization a complete class label is
+$$
+(d_1,d_2,d_3,\ \langle z,V\rangle,\ \langle U,e\rangle,\ \det(z,U,V,e)).
+$$
+The remaining Gram entries are fixed by the normalization and endpoint. The first three entries are precisely the overlaps encoded by the logarithmic clocks. This is the complete ambient heap-isometry equivalence; in particular only the paths' ordered four vertices enter the class.
+
+Even knowing the full distribution of this complete class together with both intermediate signed-state marginals need not recover the path mixture. Exact enumeration and rational rank over all 64 registered terminal gates give residual kernel dimensions
+$$
+\begin{array}{c|rrr}
+\dim\ker&0&1&2\\
+\text{terminals}&36&24&4.
+\end{array}
+$$
+Retaining the complete Gram class alone in this calculation gives the same histogram, so the oriented four-volume gives no further resolution. The law of the four-volume alone also leaves the original kernel of the three base laws unchanged, as verified by equality of the exact ranks. The kernel basis of the full class and marginal observations in the replay consists of 32 six-edge cycles, with coefficients of magnitude one and zero four-volume on every supported path.
+
+A minimum-support example for terminal 0 uses the gate words
+$$
+\begin{aligned}
+A&=\{(0,56,7),(7,0,56),(56,7,0)\},\\
+B&=\{(0,7,56),(7,56,0),(56,0,7)\}.
+\end{aligned}
+$$
+Put mass $1/3$ on each word within each mixture. The signed state marginals coincide, and each mixture has the same three class labels. Written as (ordered clock numerators, two remaining dot products, signed volume), these are
+$$
+((111,44,44),-155,310,0),\quad
+((44,111,44),-155,-155,0),\quad
+((44,44,111),310,-155,0).
+$$
+Their path mixtures differ. The support size of six is minimal among all nonzero differences preserving these observations over the 64 terminals. Indeed, a difference preserving both marginals has degree at least two at each incident vertex of its simple bipartite support graph. A nonzero support of size at most five must be a four-edge rectangle with alternating signs and equal magnitudes. All such rectangles in the reduced base support were enumerated exactly, and their opposite diagonals always have unequal full-class multisets. This excludes every smaller difference.
+
+### From one installed Hopf axis to two
+
+Let $h_1(q)=q i\bar q/310$ and $h_2(q)=q j\bar q/310$ be the three-component Hopf directions for the integer states $q$. When the only supplied laws are the full ordered clock law and both state marginals, the nine joint moments of $h_1(U)\otimes h_1(V)$ still leave a residual kernel of dimension as large as ten. Exact ranks give the histogram
+$$
+\{0:20,3:2,4:12,5:12,6:2,7:6,8:6,10:4\}.
+$$
+The sixteen signed bilinear state moments leave maximum dimension nine, with histogram $\{0:20,2:2,3:12,4:12,5:2,6:6,7:6,9:4\}$. Adjoining all mixed degree-three monomials in the state coordinates suffices to remove that residual ambiguity.
+
+For a directed geometric observation, use instead the two orthogonal axes. Concatenate $h_1(q),h_2(q)$ to a six-component vector $H(q)$. Index the 36 cross components $H_a(U)H_b(V)$ by $6a+b$ with $0\le a,b<6$. The 19 components
+$$
+1,2,5,6,7,10,11,14,16,21,23,24,26,27,29,30,32,33,34
+$$
+are an information-minimal supplement to the three base laws. All 64 exact stacked ranks are full, and the normalized coordinates have least gain greater than $1/40$ on the original base kernel when the nineteen rows are unnormalized. For the exact certificate let $B$ be an integer basis of the residual kernel and $C$ the selected unnormalized integer Hopf cross components applied to $B$, with each cross component scaled by $310^2$. On every nonzero kernel exact rational positive-pivot elimination verifies
+$$
+1600 C^{\mathsf T} C-310^4 B^{\mathsf T} B\succ0.
+$$
+Thus if the base laws agree and the nineteen real moment differences have stacked Euclidean norm at most $\eta$, the path difference in Euclidean norm is at most $40\eta$. Four terminals have original residual dimension 19, so fewer than 19 real linear observations cannot distinguish all residual probability mixtures.
+
+When the complete intrinsic heap-orbit law is also available, the required directional information is smaller. Its residual maximum dimension is two. On each of the three fixed imaginary coordinate axes $i,j,k$, any two distinct components of the corresponding nine joint Hopf moments suffice on every terminal. The replay verifies all 108 choices by the exact rank of their restrictions to the full-class kernel. This is also information-minimal since four terminals have dimension two. These conclusions compare observation protocols using the same path preparation. Intrinsic path shape describes the source-free equivalence class, while calibrated joint directions distinguish the remaining couplings between successive observed states. The specific $i$-axis pair with components $(x,z)$ and $(z,x)$ also has a least gain greater than $7/50$ on this smaller kernel. The exact cycle basis has squared norm six per column and disjoint supports when there are two columns. The one-column squared gain is its moment-column squared length divided by $6\cdot310^4$. For two columns, the determinant squared divided by their Frobenius norm squared and $6\cdot310^4$ gives a lower bound. The minimum of these rational bounds is greater than $(7/50)^2$. This gives path defect at most $(50/7)\eta$ when the complete class and state laws agree and the two moment errors have Euclidean norm $\eta$. The ambient round comparison and heap are the structures used in the orbit calculation. A specified Berger metric or fixed fibre connection in the S-arc model would further restrict the permitted isometries.
+
+[heap orbit replay](https://github.com/the-omega-institute/trureturing-experiments/blob/a69bebe2ae64da8b318473d2e732940e3e37d723/experiments/ch39-omega-research/replay/acute-heap-orbit-recovery.py) · [Hopf moment replay](https://github.com/the-omega-institute/trureturing-experiments/blob/a69bebe2ae64da8b318473d2e732940e3e37d723/experiments/ch39-omega-research/replay/acute-hopf-cross-moment-recovery.py)
+
+## Fixed Hopf connection and spectral recovery from the middle leg
+
+`MODEL / ARGUED` Fix an imaginary quaternion unit $\nu\in\{i,j,k\}$ and write $Jq=q\nu$, $\alpha_q(v)=\langle v,Jq\rangle$ on the round unit sphere. A round heap isometry $F\in SO(4)$ preserves the contact form exactly when $FJ=JF$. Indeed $F^{-1}JFq$ and $Jq$ are tangent to the sphere at $q$, so equality of the forms on that tangent space is equivalent to equality of these vectors. The centralizer is $U(2)$. A map preserving the unoriented fibre lines satisfies $FJq=\pm JFq$, with a single global sign by continuity. The group is $U(2)\rtimes C_2$, since complex conjugation in complex dimension two preserves real orientation. Within the round heap isometries, the Berger metric $a^2g_{\rm round}+(b^2-a^2)\alpha\otimes\alpha$, with $a,b>0$ and $a\ne b$, has this same preservation group.
+
+The Hermitian inner product is $h(x,y)=\langle x,y\rangle+\mathrm i\langle Jx,y\rangle$. Equality of the ordered Hermitian Gram matrices gives a unitary isometry of the complex spans, which extends by an isometry of the complements. This classifies ordered quadruples under $U(2)$. For the unsigned fibre group, identify each Gram matrix with its simultaneous conjugate. In the registered acute model use the squared norm $N=310$ and fix both endpoints individually. The exact minimum endpoint Gram determinant numerators are $1690,2610,1690$ for axes $i,j,k$, with denominator $N^2$. The minimum absolute imaginary numerator is $3$ for each axis, with denominator $N$. Thus the endpoints span the complex two-space and have a nonreal pairing. A unitary map fixing them is the identity. An antiunitary map fixing them would conjugate their nonreal pairing. Hence the full Hopf orbit label is injective on the paths of every terminal, with either fibre convention.
+
+On integer coordinates the middle leg has dot numerator $d_2=U\cdot V$ and contact numerator $b_2=\langle U\nu,V\rangle$. For its normalized endpoints $x,y$, put $\theta=\arccos(d_2/N)$ and $\eta=(y-x\cos\theta)/\sin\theta$. On the unit-speed short arc $x\cos s+\eta\sin s$, skew-symmetry of $J$ gives $\alpha(\dot\gamma)=b_2/(N\sin\theta)$ throughout, so the connection integral is $\theta b_2/(N\sin\theta)$. The joint law of middle length and absolute connection integral therefore determines the law of $(d_2,|b_2|)$.
+
+The ordered clock law, both signed state marginals and this joint middle-leg law determine the path law. The exact replay eliminates each path using a categorical row with one surviving column and builds an integer left inverse by substitution. The squared operator norm is at most $504$ on $i$ and $1500$ on $j,k$, by the minimum of the squared Frobenius norm and the product of the maximum absolute row and column sums. These constants give Euclidean path error at most $\sqrt{504}$ or $\sqrt{1500}$ times the stacked categorical error. The marginal law of $|b_2|$ with the same base laws can leave a residual dimension of five.
+
+### Ten scalar contact phases
+
+For the signed coordinate $b_2/N$ take frequencies $2\pi Nk/621$ at the indices
+$$
+19,26,27,124,138,171,197,221,259,277.
+$$
+Across all 64 terminals and three axes, the ten complex phases have normalized gain greater than $1/20$ on the kernel of the base incidence matrix $D$. The maximum residual dimension is 19, so ten complex measurements attain the information lower bound. Arb checks the quadrature quantization error below $1/S$ at $S=2^{22}$. For an integer kernel basis $B$ and integer phase rows applied to it, denoted by $C$, rational positive-pivot elimination checks $380C^{\mathsf T}C-10S^2B^{\mathsf T}B\succ0$. The normalized true gain exceeds $1/\sqrt{380}-\sqrt{228}/S>1/20$.
+
+For noisy base laws the full map $[32D;P]$ with unnormalized phase quadratures has gain greater than $3/20$. For each terminal and axis, the quantized Gram numerator $M$ and proposed integer triangular factor $L$ at $Q=2^{40}$ have exact absolute residual row sums below $Q^2/2^{20}$ in
+$$
+(Q^2/S^2)M-LL^{\mathsf T}-371Q^2I/16384.
+$$
+Its Gram lower bound gives the claimed gain after subtracting the phase quantization bound $\sqrt{10800}/S$.
+
+Assume the registered cutoff contains signed scaled zero ordinates within $G=H_{\rm gap}w$ of each target. With stacked base-law error $\epsilon$ and RMS complex contact phase error $\delta_B$, the path-law difference $c$ satisfies
+$$
+\|c\|_2\le\frac{\sqrt{32^2\epsilon^2+10\delta_B^2}}{3/20-\sqrt{5400}G}
+$$
+when the denominator is positive. The perturbation bound uses $|b_2|/N\le1$. At $H_{\rm gap}=100$ and $w\le1/100000$ the denominator exceeds $1/14$. The previous finite base-law readouts at the same width give $\epsilon\le\sqrt{164^2(\delta_U^2+\delta_V^2)+26^2\delta_C^2}$. With exact base laws the bound is $\|c\|_2\le\delta_B/(1/20-\sqrt{114}G)$ for a positive denominator. These estimates concern the registered finite path model and the stated availability of scaled ordinates.
+
+For a theoretical cutoff use the explicit zero-count estimate $|N_+(t)-M(t)|\le B(t)$ for $t\ge e$, where $M(t)=t\log(t/(2\pi e))/(2\pi)$ and $B(t)=0.1038\log t+0.2573\log\log t+9.3675$. The lower bound $M(t+100)-M(t)-B(t+100)-B(t)$ exceeds $9$ at $t=e$. Its derivative is at least $100/[2\pi(t+100)]-0.3611/t-0.3611/(t+100)>0$ for $t\ge e$. Indeed, after multiplication by $t(t+100)$ the last expression is affine with positive slope and is positive at $e$. Also $M(100)-B(100)>10$, so at least one positive ordinate is within distance $100$ of every target in $[0,e]$. Reflection covers negative targets. All ideal targets in the state, clock and contact readouts have absolute value below $3767$. The largest state target is $2\pi\sqrt{6479\cdot310}\,593/1402<3767$, the clock coordinates have magnitude at most $400$, and the contact targets are below $869$. Therefore an all-zero cutoff at height $3767/w+100$ provides the required grid with $H_{\rm gap}=100$. At $w=10^{-5}$ the sufficient height is below $377000000$. The frozen RH input places these ordinates on the critical line. [Explicit zero-count bound](https://arxiv.org/abs/2107.06506)
+
+[contact phase replay](https://github.com/the-omega-institute/trureturing-experiments/blob/a69bebe2ae64da8b318473d2e732940e3e37d723/experiments/ch39-omega-research/replay/acute-hopf-contact-phase-recovery.py)
+
+## Two unsigned contact moments with noisy orbit readings
+
+For a registered acute terminal, let $p$ be its probability vector on paths. Write $O$ for the incidence matrix of complete round $SO(4)$ orbits of the four path points, and $L$ for the stacked incidence matrices of the two signed state marginals. Thus $A=[O;L]$ maps path probabilities to the three categorical distributions. Work at fixed registered category labels. For the fixed Hopf axis $i$, put $t=\langle Ui,V\rangle/310$ on integer middle-leg states and write $M$ for the two rows $t^2,t^4$. Both moments are invariant under reversal of the fibre direction.
+
+With exact categorical readings, the kernel of $A$ has dimension at most two. Each nonzero residual column is an alternating six-edge cycle of coefficients $\pm 1$, with disjoint supports when there are two columns. The basis $B_0$ therefore satisfies $B_0^{\mathsf T}B_0=6I$. For a one-column basis the squared moment gain is $\|MB_0\|_2^2/6$. For two columns it is at least $\det(MB_0)^2/(6\|MB_0\|_F^2)$, by bounding the larger squared singular value by the squared Frobenius norm. The exact minimum lower bound over the 64 terminals is $432/1428125>(1/60)^2$. Two real measurements are necessary for a uniform supplement since four terminal kernels have dimension two.
+
+### Simultaneous stability of the path law
+
+The full maps $[A;M]$ and $[16A;M]$ have smallest singular values greater than $1/230$ and $1/63$, respectively, on every terminal. For a weight $a\in\{1,16\}$, set $D=310^4$ and $P=DM$, which is an integer matrix with rows $310^2\langle Ui,V\rangle^2$ and $\langle Ui,V\rangle^4$. The corresponding integer Gram numerator is $H=(aD)^2 A^{\mathsf T}A+P^{\mathsf T}P$. Let $S=2^{40}$ and use a floating-point factorization to propose an integer lower triangular matrix $C$ at scale $S$. For $\kappa=230$ or $63$, respectively, let $s=\lceil S^2/\kappa^2\rceil/S^2+2^{-22}$. The exact replay verifies that every absolute row sum of
+$$
+H/D^2-CC^{\mathsf T}/S^2-sI
+$$
+is strictly less than $2^{-23}$. Symmetry bounds the operator norm by the largest absolute row sum. The Gram eigenvalues therefore exceed $s-2^{-23}>1/\kappa^2$.
+
+For two path laws write $x=p-p'$, $\epsilon=\|Ax\|_2$, and $\eta=\|Mx\|_2$. Both certificates apply, giving
+$$
+\|x\|_2\le\min\!\left(230\sqrt{\epsilon^2+\eta^2},\ 63\sqrt{256\epsilon^2+\eta^2}\right).
+$$
+
+### Stability of the geometric quotient
+
+Only 96 of the 27,216 orbit classes across all terminals contain two paths, and the remaining 27,120 are singletons. A terminal has at most six paired classes. Let $Q$ split each orbit total uniformly over the columns in its class, and let $B$ assign coefficients $+1,-1$ to the two columns of each pair. Then $OQ=I$, $\ker O=\operatorname{im}B$, $B^{\mathsf T}B=2I$, and $\operatorname{im}Q\perp\operatorname{im}B$. Put $W=LB$, $G=W^{\mathsf T}W$. The exact small-block identity $G(G-2I)(G-6I)=0$ gives
+$$
+W^+=\frac{13G-2G^2}{36}W^{\mathsf T}.
+$$
+Indeed the polynomial in front of $W^{\mathsf T}$ has values $0,1/2,1/6$ at the three possible eigenvalues. For $o=Ox$ and $\ell=Lx$, the orthogonal projection onto $(\ker A)^\perp$ is
+$$
+r=Qo+B\,W^+(\ell-LQo).
+$$
+It has the same categorical readings as $x$ and is orthogonal to the residual cycle space. The replay bounds $\|W^+LQ\|_F^2\le 8$ for every terminal. Together with $\|Q\|_2\le 1$, orthogonality of the two lifts, and $\|W^+\|_2\le 1/\sqrt{2}$, this gives
+$$
+\|r\|_2\le \sqrt{17}\|o\|_2+\|\ell\|_2
+       \le\sqrt{18}\sqrt{\|o\|_2^2+\|\ell\|_2^2}.
+$$
+This quotient estimate depends only on orbit totals and state marginals. The unsigned moments determine the remaining cycle coordinates.
+
+[Unsigned contact moments](https://github.com/the-omega-institute/trureturing-experiments/blob/15947812a8c0f56ecd8c594bee40639e81bc54fa/experiments/ch39-omega-research/replay/acute-heap-orbit-contact-moments.py) · [Quotient stability](https://github.com/the-omega-institute/trureturing-experiments/blob/15947812a8c0f56ecd8c594bee40639e81bc54fa/experiments/ch39-omega-research/replay/acute-heap-orbit-quotient-stability.py)
+
+## The endpoint rotation relating two paths in the same orbit
+
+Let $q_0,q_3$ be the fixed integer endpoints, $N=310$ their common squared norm, and $e=\langle q_0,q_3\rangle$. Among the acute paths at the 64 native terminals, 96 round $SO(4)$ orbit classes contain two paths. In every such class $0<e<N$, the span $E=\operatorname{span}(q_0,q_3)$ is a plane, and the unique path-matching isometry fixing $q_0,q_3$ has principal rotation angle
+$$
+\phi=\pi-\arccos(e/N)
+$$
+on $E^\perp$.
+
+The exact replay verifies the following dot-product relations for each pair of corresponding middle states $x,y$ that move. Write $p$ for the endpoint assigned to that middle state, namely $q_3$ for the first state and $q_0$ for the second, and write $q$ for the other endpoint. Then $x$ and $y$ have common endpoint dot products $a=\langle x,p\rangle=\langle y,p\rangle$ and $b=\langle x,q\rangle=\langle y,q\rangle$. Moreover $\langle x,y\rangle=b$, and the two possibilities are
+$$
+\begin{aligned}
+a=-N/2&:\quad b=N/2-e,\\
+a=+N/2&:\quad (b-N/2)^2=e(N-e).
+\end{aligned}
+$$
+On each class the sign is common to all moving states. There are 72 negative and 24 positive classes. A state that does not move equals its corresponding endpoint $p$.
+
+The equal endpoint dot products imply that $x,y$ have the same orthogonal projection onto $E$. Inverting the two-by-two endpoint Gram matrix gives its squared norm
+$$
+P=\frac{N(a^2+b^2)-2eab}{N^2-e^2}.
+$$
+For either displayed branch, substitution gives $P=N(b+e)/(N+e)$. At least one middle state moves, so its orthogonal component is nonzero. In the oriented stabilizer the only remaining action is a rotation of $E^\perp$, uniquely determined by that component. Its cosine is
+$$
+\frac{b-P}{N-P}=-\frac eN.
+$$
+Since the full round orbit identifies the two paths, the same rotation carries the whole ordered path. The formula gives the principal angle. Its signed value depends on the orientation and direction chosen for the comparison.
+
+This path rotation gives an exact example of a blind observation axis. Choose the unit imaginary quaternion $\nu$ along $\operatorname{Im}(\bar q_0q_3)$. Right multiplication by $\nu$ preserves $E$ and $E^\perp$. On the latter plane it is a quarter-turn, so it commutes with every endpoint stabilizer rotation. Thus $\langle U\nu,V\rangle$ and all its moments agree between the paired paths when observed along this axis. The fixed-axis moment certificates above use an axis that separates the residual cycles.
+
+For a unit-normalized initial point $p=q_0/\sqrt N$, let $z=\exp(\nu\phi/2)$ with the signed angle chosen in the oriented complement. The lift of the endpoint rotation can be written $F(x)=pz\bar p\,x\bar z$. On $p\,\operatorname{span}(1,\nu)$ this fixes every vector, and on its complement quaternion conjugation rotates by $\phi$. Consequently the imaginary part $\chi=\operatorname{Im}(\bar U V)$ of the relative middle quaternion rotates by conjugation by $z$. For any unit imaginary observation axis $n$, the two paths give the same unsigned contact moments exactly when
+$$
+n\cdot(\chi-\chi')=0 \quad\text{or}\quad n\cdot(\chi+\chi')=0.
+$$
+The replay checks $\|\chi\|=\|\chi'\|$ and $\chi'\ne\pm\chi$ in every paired class. The two exceptional great circles are consequently distinct and have orthogonal normals. Each of $i,j,k$ lies on these circles for exactly 12 of the 96 pairs.
+
+The same distinction persists at the level of mixtures. On each residual one- or two-dimensional cycle space the unsigned moment entries are polynomials of degrees two and four in $n$. A maximal rank minor that is nonzero at $i$ restricts to a nonzero polynomial on the sphere. Each such analytic zero set has empty interior and surface measure zero, so a common open dense full-measure set of axes works for all 64 terminals. A quantitative neighborhood follows from $|t_n-t_i|\le\|n-i\|_2$ on every path and $\bigl||u|^k-|v|^k\bigr|\le k|u-v|$ for $|u|,|v|\le1$ and $k=2,4$. The twelve-column bound for the residual support gives an operator perturbation of at most $\sqrt{240}\|n-i\|_2$. Thus $\|n-i\|_2\le1/2000$ retains gain greater than $1/120$. For a terminal with two paths in a class, the axis determined by its endpoints still has identical contact values throughout each orbit class.
+
+There is also a common axis with strict separation on every individual pair. For $n=(7,-8,0)/\sqrt{113}$ the minimum difference in squared normalized contact values exceeds $1/41$ among all 96 pairs. At this same axis, the two moments restricted to the residual cycle space have least gain greater than $1/63$ at all terminals. The replay compares the squared contact numerators using common denominator $310^2\cdot113$ and certifies the moment gain with the one- and two-column rational estimates above.
+
+[Exact endpoint rotation and observation-axis replay](https://github.com/the-omega-institute/trureturing-experiments/blob/196d62bbcfcdc9fb680543fe9870932f1115f7df/experiments/ch39-omega-research/replay/acute-heap-orbit-pair-angle.py)
+
+## Two critical-line cosine observations for unsigned contact
+
+Keep the full round orbit law and two signed state marginals with incidence matrix $A$. Use the fixed Hopf axis $i$ and normalized middle contact $t=\langle Ui,V\rangle/310$. Two real cosine expectations, at target angular frequencies $248/5$ and $356/5$, separate the remaining path directions. These observables are invariant under fibre reversal.
+
+On the zero space of $A$, the ideal two-row observation matrix $C$ has gain greater than $3/4$ on all registered terminals. Only paired orbit classes can support this space. Its cycle basis $B$ satisfies $B^{\mathsf T}B=6I$. The interval replay uses Arb to verify positivity of $(CB)^{\mathsf T}(CB)-6(3/4)^2I$, using the one or two leading principal minors. Since the residual dimension reaches two, this attains the lower bound on the number of real linear observations.
+
+With noisy categorical readings the full maps $[A;C]$ and $[16A;C]$ have ideal gain greater than $1/20$ and $11/20$, respectively. Round the entries of $C$ at denominator $2^{26}$, with each error less than $2^{-26}$ certified by Arb. The integer Gram replay checks the absolute residual row sums of a proposed triangular factor at scale $2^{40}$. Its certified squared gain exceeds the desired squared threshold by $3\cdot2^{-21}$ before removing quantization. The actual gain bounds follow after subtracting the quantization operator norm at most $\sqrt{2m}\,2^{-26}$, where $m\le540$ is the path count per terminal.
+
+Under the frozen RH input and the explicit zero count used above, each unscaled target lies above the first positive ordinate. The two flanking ordinates are at most $100$ apart, so at least one is within $50$. Moving to the scaled ordinate therefore costs at most $G=50w$. It suffices to retain ordinates through height $(356/5)/w+50$. At $w=1/50000$ this is $3{,}560{,}050$. Each cosine row changes by at most $G$ per path since $|t|\le1$. The perturbation norm is at most $\sqrt{1080}\,G$ on the full space, and at most $\sqrt{24}\,G$ on the kernel because its support has at most twelve paths. Thus for $w\le 1/50000$, with categorical Euclidean error $\epsilon$ and actual two-cosine Euclidean error $\eta$, the path-law difference satisfies
+$$
+\|p-p'\|_2\le\min\!\left(59\sqrt{\epsilon^2+\eta^2},\ 2\sqrt{256\epsilon^2+\eta^2}\right).
+$$
+When the categorical distributions are exact, the bound becomes $(50/37)\eta$. At $w\le 10^{-5}$ the two full-law coefficients improve to $30$ and $15/8$, respectively.
+
+[Two critical-line cosine readouts replay](https://github.com/the-omega-institute/trureturing-experiments/blob/763bbe3f5d543995ff9a4e339b774a8ab2eab4f8/experiments/ch39-omega-research/replay/acute-heap-orbit-two-zero-readouts.py)
