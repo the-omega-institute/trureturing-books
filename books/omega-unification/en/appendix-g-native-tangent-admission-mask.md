@@ -348,3 +348,94 @@ gives the exact formula after averaging $2g$.
 For $b'>b$, the likelihood ratio $p_{b'}(o)/p_b(o)$ is a positive constant times $(\gamma_o^2+b^2)/(\gamma_o^2+b'^2)$, strictly increasing in $|\gamma_o|$. The phase price is also strictly increasing in $|\gamma_o|$ on the actual support $|\gamma_o|>1/2$, since $|u|$ decreases there. Their covariance under $p_b$ is positive, by the independent two-copy formula for covariance and the presence of distinct ordinates of positive mass. This proves strict monotonicity.
 
 Finally, $\sum_o g(\gamma_o)<\infty$ by the same zero count that gives $S(b)<\infty$. Dominated convergence gives $\sum_o b^2g(\gamma_o)/(\gamma_o^2+b^2)\to\sum_o g(\gamma_o)$. For real $s\to+\infty$, Stirling's formula and the absolutely convergent Euler-product logarithmic derivative give $\mathcal L(s)\sim\tfrac12\log s$. Substitute this and the partial fraction identity into $2-M_b=2b\,\sum_o g(\gamma_o)/(\gamma_o^2+b^2)/\mathcal L(1/2+b)$ to obtain the limit above.
+
+### Recovering the zero spectrum from the mean-price curve {#ou-native-phase-price-inverse-spectrum}
+
+Exact mean prices on any open interval of positive bandwidths determine every squared ordinate and its relative multiplicity. One known simple ordinate fixes the common scale for the zeta occurrence law. The mean price is even in the ordinate, so the arithmetic symmetry supplies the two signs. The recovery uses the entire exact curve on the interval. For general positive spectral weights, any prescribed finite list of widths admits distinct spectra with the same prices. Even uniform accuracy across all widths allows an additional sufficiently high ordinate in the zeta spectral model.
+
+Write $z=b^2$, $x=\gamma^2$, $A=\alpha^2$, $B=\beta^2$ and $a=1/4=\sqrt{AB}$. Let $\mu$ be any nonzero positive atomic measure supported in $(a,\infty)$ with no finite accumulation of atom positions and $\int x^{-1}\,d\mu(x)<\infty$. For the signed zero law the atom at $x$ sums the multiplicities of both signs. Set
+$$
+ S_\mu(z)=\int\frac{d\mu(x)}{x+z},\qquad
+ R_\mu(z)=\frac{\int g(x)(x+z)^{-1}\,d\mu(x)}{S_\mu(z)},
+ \qquad g(x)=\frac{x}{(x+A)(x+B)} .
+$$
+The observed mean is $2(1-R_\mu(z))$ for $z>0$. Both integrals are meromorphic, with simple poles and locally uniform convergence away from those poles. In fact on any compact subset, the large-$x$ terms are bounded by a constant times $x^{-1}$ and the remaining sum is finite. Put $H(z)=(A-z)(B-z)R_\mu(z)+z$. The identity
+$$
+ (A-z)(B-z)g(x)+z=\frac{(x+z)(AB+zx)}{(x+A)(x+B)}
+$$
+gives $H(z)S_\mu(z)=Cz+D$, where
+$$
+ C=\int \frac{x\,d\mu(x)}{(x+A)(x+B)}>0,
+ \qquad D=AB\int \frac{d\mu(x)}{(x+A)(x+B)}>0.
+$$
+
+Since $D/C$ is the mean of $AB/x$ under the finite measure with density $g(x)/C$ relative to $\mu$, the zero $-D/C$ lies strictly between $-a$ and $0$. The denominator $S_\mu$ is finite and positive on that interval. At a point $-x<-a$, the numerator $C(-x)+D$ is nonzero, so the zeros of $H$ there are exactly the simple poles of $S_\mu$. Exact data on an open interval identify $H$ by the meromorphic identity theorem. With $v=D/C$ read from the unique zero in $(-a,0)$, the residue of $(z+v)/H(z)=S_\mu(z)/C$ at $-x$ is $\mu(\{x\})/C$. This recovers the support and relative weights. In the signed zeta case the first positive ordinate is simple, so its squared atom has weight two. [First-ordinate certificate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+For $N$ prescribed positive points $z_j$, take $N+2$ distinct positions $x_i>a$ and start with positive weights $w_i$. Preserve the observed ratios $R_j=R_\mu(z_j)$ and the total weight by perturbing the weights by $\epsilon d_i$, with $d\ne0$ satisfying
+$$
+ \sum_i d_i=0,\qquad
+ \sum_i d_i\frac{g(x_i)-R_j}{x_i+z_j}=0\quad(1\le j\le N).
+$$
+There are at most $N+1$ independent linear constraints, so such a vector exists. Its coordinates sum to zero, so it has both signs. Small nonzero $\epsilon$ changes the relative weights while keeping all atoms. Taking $\epsilon=\min_{d_i<0}w_i/(-d_i)$ removes at least one atom and leaves all weights nonnegative and their total positive. In both cases the equal ratios follow on multiplying by their positive denominators.
+
+For a high unused position $X$, add a weight-two atom to the signed zeta measure and write $M_{\mu}(z)=2(1-R_\mu(z))$. The exact price change is
+$$
+ M_{\mu+2\delta_X}(z)-M_\mu(z)
+ =\frac{4(R_\mu(z)-g(X))}{(X+z)S_\mu(z)+2}.
+$$
+This is uniformly $O(X^{-1})$ for $z\ge0$. Indeed $g(X)\le X^{-1}$ and $(X+z)S_\mu(z)\ge w_0$ for $X\ge x_0$, where $w_0$ is the weight of any fixed atom $x_0$. Also $R_\mu/S_\mu$ is bounded on $[0,\infty)$: it is continuous on compact intervals, and for large $z$ the numerator in $R_\mu$ is at most $C/z$ while $S_\mu(z)\sim(\log z)/(4\sqrt z)$ by the real-axis asymptotic above. At any fixed width the price change is asymptotic to $4R_\mu(z)/(X S_\mu(z))>0$. Thus even observing the whole curve with uniform error can hide a symmetric pair with ordinate magnitude $\sqrt X$, at a cost signal of order $X^{-1}$.
+
+### Reading prime powers on the positive real axis {#ou-native-phase-price-prime-powers}
+
+For the signed zeta law, the mean phase price at large positive widths also determines the von Mangoldt weights. The prime $2$ gives the leading price difference once the gamma factor and two constants from the price curve are calibrated. Let $s=1/2+b>1$ and define
+$$
+ E(s)=\sum_{n\ge2}\frac{\Lambda(n)}{n^s},\qquad
+ S_\Gamma(b)=\frac{1}{b}\left(\frac1s+\frac1{s-1}-\frac12\log\pi+rac12\psi(s/2)\right),
+$$
+where $\psi=\Gamma'/\Gamma$ and $\Lambda(p^j)=\log p$ for primes $p$ and $j\ge1$, with $\Lambda(n)=0$ otherwise. The logarithmic derivative of the completed zeta function and the absolutely convergent Euler product give $S_\mu(b^2)=S_\Gamma(b)-E(s)/b$. [Euler product for zeta](https://dlmf.nist.gov/25.2.E6)
+
+From the mean price form $H(b^2)$ as above and compute
+$$
+ C=\frac14\lim_{b\to\infty}(2-M_b)b\log b,
+ \qquad
+ D=\lim_{b\to\infty}\bigl(H(b^2)S_\Gamma(b)-Cb^2\bigr).
+$$
+The first formula is the bandwidth limit. For the second, subtract $Cb^2+D$ and use $H(b^2)E(s)/b$. Since $S_\mu(b^2)\sim(\log b)/(2b)$ and $H(b^2)=(Cb^2+D)/S_\mu(b^2)$, this term tends to zero: $E(s)=O(2^{-s})$ by $\Lambda(n)\le\log n$ and summability at $s=2$. Thus exact observations on any sufficiently large real tail give
+$$
+ E(s)=b\left(S_\Gamma(b)-\frac{Cb^2+D}{H(b^2)}\right).
+$$
+For each $n\ge2$ in ascending order, recover $\Lambda(n)$ as the limit of $n^s(E(s)-\sum_{2\le k<n}\Lambda(k)k^{-s})$ as $s\to\infty$. For $k>n$ the terms $\Lambda(k)(n/k)^s$ tend to zero and, for $s\ge2$, are dominated by the summable $n^2\log k/k^2$.
+
+For a price comparison, put $P(z)=(A-z)(B-z)$ and define the calibrated baseline $M_\Gamma(b)=2[1-((Cb^2+D)/S_\Gamma(b)-b^2)/P(b^2)]$ at sufficiently large $b$. Then
+$$
+ M_\Gamma(b)-M_b
+ =\frac{2(Cb^2+D)E(s)}{b\,P(b^2)S_\mu(b^2)S_\Gamma(b)}
+ \sim \frac{8C\log 2}{b(\log b)^2}\,2^{-b-1/2}.
+$$
+The identity follows from the two resolvents' difference $E(s)/b$. For the equivalent, $P(b^2)\sim b^4$, both resolvents are asymptotic to $(\log b)/(2b)$, and $E(s)=(\log2)2^{-s}+O(3^{-s})$ by summing the terms $n\ge3$ with the same summable majorant at $s=2$. The exponential scale refers to this comparison with $C$ and $D$ held at the values obtained from the full price curve.
+
+### The first joint success curve resolves a three-rotation invariant and the zero spectrum {#ou-native-triple-and-zero-spectrum}
+
+Take three distinct guard lines, isotropic conditional tangents, and the native $X$ phase supply. A phase pair and a tangent copy each have unit price. Let $Q(b)$ be the optimal probability of joint success by total price four, averaged over the signed occurrence law at width $b$. Given the three pair overlaps, exact $Q(b)$ on any open interval of positive widths determines both the trace of the ordered three-half-turn product and the entire zero spectrum with relative multiplicities. The assumptions on the spectral measure are those of the inverse-spectrum section, with infinite total mass. Zeta's first positive zero again calibrates the common scale.
+
+Let $s_2=\sum_{i<j}|\langle V_i,V_j\rangle|^2$, $B_3=\operatorname{tr}(P_1P_2P_3)$, and let $P_*$ be the isotropic mean tangent success probability at three copies. Then
+$$
+ P_* = \frac{2}{35}\frac{1+2s_2+8B_3}{1+s_2+2B_3}.
+$$
+To compute the numerator, write a standard three-dimensional Gaussian as its length times its uniform direction. Its length is independent of direction and has sixth moment $3\cdot5\cdot7=105$. In the expectation of the product of the three squared Gaussian projections, Wick pairings give one contribution $1$ from pairing within all three squares, two for each squared pair overlap, and eight for the three-cycle. Divide by $105$ to obtain the isotropic moment, and multiply by $3!/(1+s_2+2B_3)$ from the exact three-copy tangent test.
+
+With $x=\gamma^2$, $z=b^2$ and $a=1/4$, put $g_1(x)=x/(x+a)^2$ and $R_1(z)=\int g_1(x)(x+z)^{-1}\,d\mu(x)/S_\mu(z)$. By the total-budget result, the only path to success at price four is phase success on the first pair and tangent success on the third copy. Independence at each occurrence gives
+$$
+ Q(b)=\frac{P_*}{2}\bigl(1+R_1(b^2)\bigr).
+$$
+The curve is analytic for positive widths. Exact interval data identify it on all positive widths. Moreover $zS_\mu(z)\to\infty$ by monotone convergence because the total measure is infinite, whereas $z\int g_1(x)(x+z)^{-1}\,d\mu(x)\le\int g_1\,d\mu<\infty$. Hence $P_*=2\lim_{b\to\infty}Q(b)$. If $Y=35P_*/2$, then
+$$
+ B_3=\frac{Y(1+s_2)-1-2s_2}{8-2Y},
+ \qquad
+ \operatorname{tr}(R_1^{\rm rot}R_2^{\rm rot}R_3^{\rm rot})=3-4s_2+8B_3,
+$$
+where $R_i^{\rm rot}=2P_i-I$. The first denominator is positive since $8-2Y=(6+4s_2)/(1+s_2+2B_3)$ and the Gram permanent in this expression is positive. These rotations can equally be represented by conjugation with unit pure quaternions along the three lines. The product lift has scalar part $-\det(V_1,V_2,V_3)$, whose sign depends on the lifts, and the rotation trace is $4\det(V_1,V_2,V_3)^2-1$.
+
+Now $R_1(z)$ is known. Define $H_1(z)=(a-z)^2R_1(z)+z$. The identity $(a-z)^2g_1(x)+z=(x+z)(a^2+zx)/(x+a)^2$ gives $H_1(z)S_\mu(z)=C_1z+D_1$, with $C_1=\int g_1\,d\mu>0$ and $D_1=a^2\int(x+a)^{-2}\,d\mu>0$. Their ratio $D_1/C_1$ is the mean of $a^2/x$ under the probability measure with density $g_1/C_1$ relative to $\mu$, so it lies in $(0,a)$. The same pole-and-residue argument applies: the zero of $H_1$ on $(-a,0)$ gives $-D_1/C_1$, the zeros on $(-\infty,-a)$ are minus the squared ordinates, and the residues of $(z+D_1/C_1)/H_1(z)$ give the weights up to common scale.
+
+For the two triples with all pair magnitudes $1/3$ and $B_3=\pm1/27$, the isotropic tangent probabilities are $53/665$ and $37/595$. At every width their joint probabilities have ratio $901/703$ under the same occurrence law. The separation remains after the input tangent has been averaged and all three pair overlaps have agreed.
