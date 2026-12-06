@@ -533,3 +533,35 @@ $$
  {P_*u_{x_i}\prod_{k\ne i}|x_k-x_i|}.
 $$
 This is the exact worst case for the unconstrained linear estimate under independent bounded readout errors, since the signs of the errors can align the summands for coordinate $i$. The even spectrum and $P_*$ are held fixed in this bound.
+
+### The trial count for a high signed asymmetry {#ou-native-signed-asymmetry-trials}
+
+Consider repeated signed first-success experiments. Each trial returns $Y=+1,-1$, or $0$, with $0$ denoting failure at the fixed budget. The positive bandwidth can be chosen from all previous trial outcomes. Compare the symmetric zeta split with an alternative that changes the signed weight difference at the specified squared ordinate $X$ by a known admissible nonzero amount $d$ and keeps all the total weights. For either hypothesis, each chosen width supplies a fresh independent preparation. To make both error probabilities at most $1/4$, the necessary and sufficient order of the number of trials as $X\to\infty$ is
+$$
+ \frac{X^2(\log X)^2}{P_*d^2}.
+$$
+
+At a width $b$, let $q=Q_+(b)+Q_-(b)$ and denote by $\delta$ the change in $Q_+(b)-Q_-(b)$. The two outcome laws on $(+1,-1,0)$ are $(q/2,q/2,1-q)$ and $((q+\delta)/2,(q-\delta)/2,1-q)$. Their relative entropy, in the direction from the alternative to the symmetric law, is at most the chi-squared divergence $\delta^2/q$. The same bound applies conditional on any past transcript and on the next selected width. The chain rule shows that $N$ trials have total relative entropy at most $N\sup_b\delta^2/q$, including when the width policy has independent randomization.
+
+The success probability satisfies $q\ge P_*/2$ at every width. At $b=\sqrt X$, the ratio $R_1(X)$ tends to zero, so $q\sim P_*/2$. The sharp all-width signal estimate and the matching signal at $b=\sqrt X$ therefore give
+$$
+ \sup_{b>0}\frac{\delta^2}{q}\sim\frac{8P_*d^2}{X^2(\log X)^2}.
+$$
+If both testing errors are at most $1/4$, the decision event forces total variation at least $1/2$ between the transcript laws. Pinsker's inequality then requires entropy at least $1/2$, yielding the lower bound on $N$.
+
+For the upper bound, fix $b=\sqrt X$ throughout and choose the alternative when $\delta\overline Y\ge\delta^2/2$, with $\overline Y$ the sample mean. Under either hypothesis, $\mathbb E Y^2=q$, so the variance of the empirical mean is at most $q/N$. Chebyshev's inequality bounds each error by $4q/(N\delta^2)$. Thus $N=\lceil16q/\delta^2\rceil$ suffices, and the matching order follows.
+
+### Retaining the decoded qubits preserves the trial-complexity order {#ou-native-signed-coherent-trials}
+
+Allow the observer to retain the successful decoded qubits from the first-success experiment in quantum memory. Each trial returns only the failure flag or the decoded phase qubit after passing both tests. The observer can choose each width using a measurement on the memory, keep the remaining memory, and make a final collective measurement. The number of trials needed to distinguish the two signed laws with both errors at most $1/4$ still has order $X^2(\log X)^2/(P_*d^2)$.
+
+At a width $b$, put $v=R_1(b^2)$ and let $t=d\,u_X/[(X+b^2)S_\mu(b^2)]$. The symmetric and alternative output states agree on the failure block. Their unnormalized success blocks are
+$$
+ \frac{P_*}{2}\begin{pmatrix}1&0\\0&v\end{pmatrix},\qquad
+ \frac{P_*}{2}\begin{pmatrix}1&t\\t&v\end{pmatrix}.
+$$
+This follows by averaging the rank-one decoded phase states, with the flag probability canceling their normalization as in the signed readout. The trace of either block is $q=P_*(1+v)/2$. Positivity gives $t^2\le v$.
+
+Use root fidelity $F(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$. For the normalized success blocks its square equals $(1+v^2+2\sqrt{v(v-t^2)})/(1+v)^2$. Indeed for a positive two-by-two matrix the square of the trace of its square root is its trace plus twice the square root of its determinant. The deficit from one in this square is at most $2t^2/(1+v)^2$, by $1-\sqrt{1-y}\le y$ for $0\le y\le1$. Root fidelity of block diagonal states with a common block decomposition sums the block contributions. Thus the fidelity deficit of the full output is at most $P_*t^2$ at every width.
+
+Let $\eta=\sup_b P_*t(b)^2$. Before a new trial, the observer's choice of width and retained memory is a common quantum instrument, so it cannot decrease fidelity. With the chosen width stored as a classical label, appending the new trial output multiplies each labeled block's fidelity contribution by its conditional output fidelity, which is at least $1-\eta$. The same block formula for classical outcomes with a density is an integral of the contributions against a common dominating measure. Discarding the width label also cannot decrease fidelity. Starting with the same memory under both hypotheses, induction gives fidelity at least $(1-\eta)^N$ after $N$ trials. The trace distance is at most $\sqrt{2N\eta}$ by the fidelity–trace-distance inequality. Two errors at most $1/4$ require trace distance at least $1/2$, so $N\ge1/(8\eta)$. Here $\eta\sim4P_*d^2/[X^2(\log X)^2]$ by the all-width signal estimate. The observer can attain the matching order by measuring each decoded qubit in the registered Pauli basis and using the preceding fixed-width test. [Watrous, Theorem 3.33](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf)
