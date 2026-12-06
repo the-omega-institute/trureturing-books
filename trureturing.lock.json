@@ -1020,6 +1020,19 @@
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
     },
+    "D5/S3/Analytic/Fourier/CauchyWindowOperator.physical_window_operator_strict_comparison": {
+      "module": "D5/S3/Analytic/Fourier/CauchyWindowOperator",
+      "name": "D5.S3.Analytic.Fourier.CauchyWindowOperator.physical_window_operator_strict_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:9e6f50c9da0bd0935a3fe97d4bc4734ccf31f342a6b2e1767bcc3009649f5707",
+      "line": 115,
+      "signature": "theorem physical_window_operator_strict_comparison {A B : ℝ} (hA : 0 < A) (hAB : A < B) : (A / B) * ‖physicalOperator hA‖ < ‖physicalOperator (hA.trans hAB)‖ ∧ ‖physicalOperator (hA.trans hAB)‖ < ‖physicalOperator hA‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/PositiveDefinite/Closure.cos": {
       "module": "D5/S3/Analytic/Fourier/PositiveDefinite/Closure",
       "name": "D5.S3.Analytic.Fourier.PositiveDefinite.Closure.cos",
