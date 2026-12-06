@@ -948,3 +948,40 @@ $$
 At $\Theta=\pi/2$, two selected steps have $R_2=4c+8\lambda$ and three have $R_3=(64/27)c+(64/9)\lambda$, strictly improving both charged components. On the good native addresses complete records instead permit deterministic recovery at $c+2\lambda$, and partial record channels with $\eta>0$ at $(c+2\lambda)/\eta$. The expression $R_m$ assumes all selected-path slots are charged. If rejected attempts immediately stop, the realized expected slot count depends on the prefix probabilities. Here the quoted native complete-record and partial-record prices charge the two slots as specified.
 
 Supplying each exact restored input through a fixed independent retry module of success probability $p$ and $m$ charged slots multiplies any downstream mean useful-input count $C$ by $(c+\lambda m)/p$ in expected price. This follows by conditioning on each reached input request and summing their nonnegative expected costs. The exact joint first and second harmonic preparation thus has mean price $5(c+\lambda m)/p$ in this composition by the [known-circle theorem](appendix-g-finite-trigram-channel-moments.md#ou-hopf-circle-joint-harmonics). On the erased $Z$ addresses the scalar survival-bit procedure uses the supplied erased carrier directly.
+
+### Sharp survival coefficients and power mixtures after X erasure {#ou-native-erased-x-survival-cone}
+
+The logarithmic threshold extends to the entire eventually one-sign survival series. For $q=1-u^2$ and a real series $F(q)=a_0+\sum_{n\ge1}a_nq^n$ converging at every $0\le q<1$, exact numerical means with finite original-law copy count and variance on the erased $X$ inputs exist if and only if $\sum_n|a_n|\log(n+2)<\infty$ when the coefficients eventually have one sign. The condition is sufficient for arbitrary signs.
+
+To remove the extra logarithm in the preceding stopping bound, keep its factorial-moment statistic $A_n$ and shared uniform variable. Let $J$ be the largest checkpoint index with $2^J<4n$, known from the chosen $n$. Replace only the checkpoint continuation bound by
+$$
+a_j=\min(1,(J-j+2)^2e^{-cS_{t_j}^2/t_j}),\qquad 0\le j\le J.
+$$
+The same minimum $r_j$ and the same terminal score $A_n/r$ give exact mean $q^n$. The summable inverse weights $\sum_{j=0}^J(J-j+2)^{-2}$ again give $\mathbb E_u Z_n^2=O(e^{-13nu^2/30})$, hence $v_n=O(\log(n+2)/\sqrt n)$. The continuation probability now obeys $\mathbb E_u a_j\le\min(1,3(J-j+2)^2e^{-t_j u^2/256})$. Splitting the occurrence law at $|u|=\sqrt{256\log(3(J-j+2)^2)/t_j}$ and summing doubling shells gives $\mathbb E_p a_j=O(\min(1,t_j^{-1/2}\log(t_j+2)\sqrt{\log(J-j+2)}))$. Consequently the expected consumed count obeys
+$$
+c_n\le1+O\left(\sum_{j=0}^J2^{j/2}\log(2^j+2)\sqrt{\log(J-j+2)}\right)=O(\sqrt n\log(n+2)).
+$$
+The last bound uses $2^J<4n$ and the convergent sum $\sum_{k\ge0}2^{-k/2}\sqrt{\log(k+2)}$. This choice puts the larger inverse-probability allowances at the less expensive early checkpoints.
+
+If any coefficients are nonzero, choose $n$ independently with probabilities $w_n$ proportional to $|a_n|/\sqrt n$ and return $a_0+a_nZ_n/w_n$. The conditional absolute sum is at most $\sum_n|a_n|$ because $Z_n\ge0$ and $\mathbb E_uZ_n=q^n$. Both $\sum_n w_nc_n$ and $\sum_n a_n^2v_n/w_n$ are finite by the displayed coefficient condition. The integer $n$ is finite almost surely and each term has a finite cap. Finite full-law moments imply finite conditional moments at each positive-mass occurrence. Constant targets need zero copies.
+
+For the converse, any erased-input score can be simulated from the pure Cayley input and thus satisfies the same centered disjoint-pair inequality in the Cayley angle. On sufficiently large positive height $H$, $q(\gamma)=1-u(\gamma)^2$ has $q'(\gamma)=2\gamma(\gamma^2-1/4)/(\gamma^2+1/4)^3\asymp H^{-3}$ on a fixed-width interval $[H,H+2L]$. Also $q(\gamma)^{n-1}$ is bounded below by a positive constant uniformly for $n\le H^2$ at sufficiently large $H$. For same-sign coefficients, each paired target slope across the two halves is thus at least a constant times $H^{-3}\sum_{n\le H^2}n|a_n|$. The actual occurrence count and weights in the [pure-input coefficient converse](appendix-g-conditional-li-history.md#ou-cayley-scalar-logarithmic-threshold) force the finite nonnegative sum $\sum_H H^{-3}\log H\sum_{n\le H^2}n|a_n|$. Interchanging sums and retaining $\sqrt n\le H\le2\sqrt n$ proves the required logarithmic summability. A finite prefix is a polynomial in $u$ and may be subtracted with a bounded finite-copy score.
+
+For a finite positive measure $\mu$ on $(0,1]$, the exact same inverse-moment condition as on pure and $Z$-erased inputs now holds on $X$-erased inputs for
+$$
+f(x)=c+\sigma\int_{(0,1]}x^t d\mu(t),\qquad
+\int_{(0,1]}t^{-1}d\mu(t)<\infty,
+$$
+where $\sigma=\pm1$. Indeed $x(u)^t=4^{-t}|u|^{2t}$ plus the preceding uniformly $C^2$ residual on $|u|\le4/5$. Integrating those residuals against the finite measure preserves the $C^2$ bound and the antithetic score supplies the exact mean. The singular term has the one-sign survival expansion with coefficients $b_n=\int4^{-t}c_n(t)d\mu(t)$ and $\sum_n b_n H_n=\int4^{-t}t^{-1}d\mu(t)$ by the harmonic-number identity. The exact condition follows by applying the sharpened criterion for sufficiency and the pure-input power-mixture converse for necessity. All three source interfaces share this finite-moment criterion, while the erased $X$ interface has the preceding obstruction to nonnegative scores.
+
+For bounded numerical outputs there is a stronger lower bound. If the score range has width $D>0$, then two actual sign means $u,v$ with finite conditional expected count $C_u$ obey
+$$
+C_u\ge\frac{2(1-v^2)|F(u)-F(v)|^2}{D^2(u-v)^2}.
+$$
+The relative entropy of a single sign is at most its chi-squared divergence $(u-v)^2/(1-v^2)$. For the complete stopped transcript the log likelihood ratio is a sum of bounded increments over the requested signs, so Wald summation gives relative entropy $C_u$ times the single-sign entropy. Parameter-independent randomness and stopping add no likelihood factor. Postprocessing cannot increase relative entropy, and Pinsker's inequality bounds the squared total variation by half the entropy. The absolute mean difference of a score in an interval of width $D$ is bounded by $D$ times the total variation. This proves the claim on the actual inputs.
+
+For the positive Mellin mixture, compare each occurrence in $[H,2H)$ with any occurrence in $[3H,4H)$ for large $H=2^k$. Their mean-sign difference is $O(H^{-1})$. For $0<t\le1$, $x(2H)^t-x(3H)^t\gtrsim t H^{-2t}$ uniformly, by the rational formula for $x$ and the fact that their ratio is uniformly below one. Since the first band's original mass is of order $\log H/H$, the one-sided count bound forces
+$$
+\sum_{k\ {m large}} k2^k\left(\int t2^{-2kt}d\mu(t)\right)^2<\infty
+$$
+for finite original-law cost with bounded scores. No comparator cost is counted, so comparators may be reused. Tonelli shows that this necessary condition fails if $\mu$ has positive mass below $t=1/4$ or an atom at $t=1/4$, since the nonnegative kernel $\sum_k k2^{k(1-2(t+s))}$ diverges for $t+s\le1/2$. In particular every logarithmic mixture $f_a$, $a>0$, is excluded from bounded-score finite-cost production even when $a>1$ permits finite variance and expected cost with unbounded signed outputs. The pure power $x^{1/8}$ exhibits the same separation.
