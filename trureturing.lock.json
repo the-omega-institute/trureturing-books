@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "92c40adf76a5db876f5ffca63c83e43217313c2e",
-  "pinned_at": "2026-12-06T05:02:57Z",
+  "commit": "b7515a5e395950e82b4ba154afdf84ae5b92eab4",
+  "pinned_at": "2026-12-06T06:33:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -32564,6 +32564,32 @@
       "statement_id": "sha256:42ba56d5b8575da07680acbbca28a7a21034919bf603297ad4d56f5b01bf88b5",
       "line": 216,
       "signature": "theorem qutrit_reversible_partial_pinching (η : ℝ) (hlo : 0 ≤ η) (hhi : η ≤ 1) : star (pinchPhase η) * pinchPhase η = 1 ∧ (controlled (pinchPhase η))ᴴ * controlled (pinchPhase η) = 1 ∧ (∀ ρ : System, partialTraceLeft (encoded (pinchPhase η) ρ) = dephase η ρ) ∧ ∀ ρ : System, partialTraceLeft ((controlled (pinchPhase η))ᴴ * encoded (pinchPhase η) ρ * controlled (pinchPhase η)) = ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap.walsh_clock_channel_attained": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
+      "line": 371,
+      "signature": "theorem walsh_clock_channel_attained (a : Label) (η : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) : attainingError a η = gap η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap.walsh_clock_channel_lower": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
+      "line": 191,
+      "signature": "theorem walsh_clock_channel_lower (η : ℝ) (hη : η ≤ 1) (Φ : Op →ₗ[ℂ] Op) (hpos : ∀ A : Op, A.PosSemidef → (Φ A).PosSemidef) : gap η * (trace (Φ 1)).re ≤ weightedError η Φ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
