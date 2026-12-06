@@ -354,7 +354,7 @@ $$
 \ln\frac{\delta_n}{\alpha_n}(p_{\bar\vartheta})-\ln\frac{\delta_n}{\alpha_n}(p)=\int_0^{\bar\vartheta}(\Delta_1+\Delta_2)_n\,\mathrm d\vartheta\ \ge\ \bar\vartheta\Bigl(\tfrac32\Bigr)^{n-n_0}\min_{0\le\vartheta\le\bar\vartheta}(\Delta_1+\Delta_2)_{n_0}\to\infty,
 $$
 
-而两端的 $\delta_n/\alpha_n=q_n/(1+3b_n)$ 都趋于 $1$，矛盾。所以 $p_{\bar\vartheta}$ 的轨道某一拍 $b\ge0$，以下同 (a)：$\varrho(p_{\bar\vartheta})\le\varrho_{\mathfrak T}$；令 $\bar\vartheta\to0$。(c) 由约化，$\varrho_{\mathrm{crit}}=\max\bigl(\varrho_{\mathfrak T},\sup_{\mathcal C\cup\mathcal C_-}\varrho,\sup_{\mathcal R_-}\varrho\bigr)=\varrho_{\mathfrak T}$。∎
+而两端的 $\delta_n/\alpha_n=q_n/(1+3b_n)$ 都趋于 $1$，矛盾。所以 $p_{\bar\vartheta}$ 的轨道某一拍 $b\ge0$，以下同 (a)：$\varrho(p_{\bar\vartheta})\le\varrho_{\mathfrak T}$；令 $\bar\vartheta\to0$。(c) 由约化，$\varrho_{\mathrm{crit}}=\max\bigl(\varrho_{\mathfrak T},\sup_{\mathcal C\cup\mathcal C_-}\varrho,\sup_{\mathcal R_-}\varrho\bigr)=\varrho_{\mathfrak T}$。∎ 同一等式对每个 $k\ge2$ 的 $k+1$ 槽族成立（[J.5.19](appendix-j-s05-s19-klein64-k-slot-family.md#sec-klein64-k-slot-family) 第 5 节；那里的证明另用到佩龙—弗罗贝尼乌斯定理）。
 
 **推论（手工推导）。** 设 $0<c<1$，只用带符号置换的门。(i) 对每个 $g>0$ 的半正定的态与每个 $n$，固定 $h,b,g$ 时 $\partial q_n/\partial\delta_0\ge0$。(ii) 固定 $(h,b,g)$，$g>0$，记 $\delta_{\min}=4g^2/(h+3b)$ 为半正定允许的最小的 $\delta$。第一份胜出的 $\delta$ 构成从 $\delta_{\min}$ 起的区间（可以是空的）；某一拍进入 $\mathfrak T$ 而那时不在两条线上的 $\delta$ 构成一个向上无界的非空区间。$0\le b<h$ 时两者之间至多有一个 $\delta$：有 $\delta_{\mathrm{crit}}\in[\delta_{\min},\infty)$，使 $\delta<\delta_{\mathrm{crit}}$ 的态第一份胜出，$\delta>\delta_{\mathrm{crit}}$ 的态进入 $\mathfrak T$ 而那时不在两条线上；$\delta_{\mathrm{crit}}>\delta_{\min}$ 时，$\delta=\delta_{\mathrm{crit}}$ 的态属象限定理第三种，或在对称线上（那时 $b=g$，$\delta_{\mathrm{crit}}=h$）。“至多一个”一句另用到佩龙—弗罗贝尼乌斯定理（文献结果，未在本书形式化）。(iii) 由 $\varrho_{\mathfrak T}\le r_{\mathrm{as}}$（J.5.13 第 10 节，用到那里第 3 节陷阱定理的定性结论，它的手工证明在 J.5.19 第 4 节），$r_{\mathrm{as}}(c)\ge\varrho_{\mathrm{crit}}(c)$。
 
@@ -403,5 +403,4 @@ $$
 ## 尚未证明的部分
 
 - $\tfrac49\le c\le\tfrac12$ 时象限定理第三种的极限是 $x_+$、$x_-$ 还是 $I_5/5$；数值上，J.5.13 第 9 节的临界轨道在 $c=0.45,\ 0.47,\ 0.49$ 上收敛到 $x_+$，$c=0.46$ 时从别的初态出发也有收敛到 $I_5/5$ 的第三种轨道（`NUM`，第 9 节）。
-- 一般的 $k$：第 8 节的等式只对五槽族写出；对 [J.5.19](appendix-j-s05-s19-klein64-k-slot-family.md#sec-klein64-k-slot-family) 里一般的 $k$，同样的等式没有写出。
 - 一般的态的门槛：J.5.17 第 9 节的猜想与问题仍然成立；第 7 节说明 $\mathcal K$ 在族外不前向不变，所以那里需要的不是 $\mathcal K$ 本身，而是一个在去相干下也保持、并且推出第一份胜出的条件。第 6 节的倍率在 $c=\tfrac12,\ \tfrac23$ 上离线上不动点 $x_+$ 的佩龙根约差 $5.1$ 与 $3.2$ 倍（`NUM`），对这个势函数能否改进没有证明。
