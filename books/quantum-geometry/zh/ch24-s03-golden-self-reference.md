@@ -288,7 +288,7 @@ $$
 
 **证据边界与配套档案（`ARGUED` / `NUM`）。** 上述矩阵幂与卡西尼—多卡涅恒等式、误差闭式与倒数共轭分支移位对偶、平衡三元分类计数、幺模唯一性与椭圆阶证明、二次范数屏障与渐近常数比较，以及切比雪夫与五次展开度恒等式，均由本小节书面论证（`ARGUED`）确立。经典背景取自上列文献，而单步残差、交比线性化、统一赫尔维茨下界与斐波那契渐近极限见 §24.3.1.1 与 §24.3.1.3 所引五条 `trureturing` 声明。
 
-配套有限穷举、双工作精度 Arb 区间包络与独立 Lean 辅助校验（不计入本书所钉 `trureturing` 账本的定理计数）均作为 `NUM` 证据由 `loning` 存于 [Issue #1190](https://github.com/the-omega-institute/trureturing-books/issues/1190) 关联的[固化校验档案](https://gist.github.com/loning/855b1541c06856ebc2014216057f1d30/e0d93c62fe5b39598858cf8b7948bcdf176f9f6e)：
+配套有限穷举、双工作精度 Arb 区间包络与独立 Lean 辅助校验（不计入本书所钉 `trureturing` 账本的定理计数）均作为 `NUM` 证据存于 [Issue #1190](https://github.com/the-omega-institute/trureturing-books/issues/1190) 关联的[实验仓固定提交中的校验档案](https://github.com/the-omega-institute/trureturing-experiments/tree/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/golden-self-reference)：
 
-- `cycle19_golden_self_reference_check`（[`golden_self_reference_check.lean`](https://gist.githubusercontent.com/loning/855b1541c06856ebc2014216057f1d30/raw/e0d93c62fe5b39598858cf8b7948bcdf176f9f6e/golden_self_reference_check.lean)）：无显式导入的独立 Lean 辅助声明；
-- [`SHA256SUMS`](https://gist.githubusercontent.com/loning/855b1541c06856ebc2014216057f1d30/raw/e0d93c62fe5b39598858cf8b7948bcdf176f9f6e/SHA256SUMS)：SHA-256 为 `5f112bb611452a3aea5f1da0277e05a9b8f507dbc85376ba4733f0054f6d8302`。
+- `cycle19_golden_self_reference_check`（[`golden_self_reference_check.lean`](https://github.com/the-omega-institute/trureturing-experiments/blob/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/golden-self-reference/golden_self_reference_check.lean)）：无显式导入的独立 Lean 辅助声明；
+- [`SHA256SUMS`](https://github.com/the-omega-institute/trureturing-experiments/blob/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/golden-self-reference/SHA256SUMS)：SHA-256 为 `5f112bb611452a3aea5f1da0277e05a9b8f507dbc85376ba4733f0054f6d8302`。
