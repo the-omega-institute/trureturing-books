@@ -831,14 +831,13 @@ The actual moment error belongs to the new box, so the actual direction satisfie
 
 ## Thirty-one functions: precision obstructions and the inherited floor {#sec-appm-nyman-k31-minimax-obstruction}
 
-The thirty-function cubic-$\Phi_{24}$ enclosure controls every invertible cutoff, but adding a direction changes both the native Gram geometry and the reciprocal enclosure. Retain cubic $\Phi_{24}$, seventh-order $\Phi_{30}$, order-one-hundred-twenty-seven $\Phi_{29}$, every other inherited factor and both quadrature factors, comparing first-order, cubic, seventh-order and fifteenth-order $\Phi_{31}$ enclosures. Each precision increase strictly reduces the optimal worst squared error, but all four values remain above one even when all component errors must arise from a single measurable scalar error. The exact-reciprocal floor brings the optimal robust error below one and controls the whole error box at its own first-cutoff center; quantifying convergence then bounds the complete squared error below $0.99991167$ for every integer order $\ell\ge126$ at its own first-cutoff center. This is a **manual derivation, not formalized in Lean**, giving no lower bound on actual moment error.
+The thirty-function cubic-$\Phi_{24}$ enclosure controls every invertible cutoff, but adding a direction changes both the native Gram geometry and the reciprocal enclosure. Retain cubic $\Phi_{24}$, seventh-order $\Phi_{30}$, order-one-hundred-twenty-seven $\Phi_{29}$, every other inherited factor and both quadrature factors, comparing first-order, cubic, seventh-order and fifteenth-order $\Phi_{31}$ enclosures. Each precision increase strictly reduces the optimal worst squared error, but all four values remain above one even when all component errors must arise from a single measurable scalar error. The exact-reciprocal floor brings the optimal robust error below one and controls the whole error box at every native cutoff center; quantifying convergence then bounds the complete squared error below $0.99991167$ for the same integer order $\ell\ge126$, at its own midpoint and prescribed center for every integer cutoff $M\ge31$. This is a **manual derivation, not formalized in Lean**, giving no lower bound on actual moment error.
 
 **The new direction and complete reconstruction.** For $0\le x\le1$, put
 
 $$
 \begin{aligned}
-f&=\Phi_{31}=P_{31}=\sum_{r=0}^{30}x^r,\quad z=1-f/31\in[0,30/31],\\
-h_r^-&=\frac1{31}\sum_{a=0}^{r}z^a,\quad h_r^+=h_r^-+z^{r+1},\quad r\in\{1,3,7,15\},\\
+f&=\Phi_{31}=P_{31}=\sum_{r=0}^{30}x^r,\quad z=1-f/31\in[0,30/31],\\ h_r^-&=\frac1{31}\sum_{a=0}^{r}z^a,\quad h_r^+=h_r^-+z^{r+1},\quad r\in\{1,3,7,15\},\\
 fh_r^-&=1-z^{r+1},\quad fh_r^+-1=(f-1)z^{r+1}\ge0.
 \end{aligned}
 $$
@@ -849,8 +848,7 @@ Use the preceding complete integral formulas and Jacobian $4t^3$ with the new $H
 
 $$
 \begin{aligned}
-\beta_i(x)&=\binom{306}{i}x^i(1-x)^{306-i},\quad Q=Z\beta,\\
-\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0\quad(0\le i\le306),\quad b=Z\omega,\\
+\beta_i(x)&=\binom{306}{i}x^i(1-x)^{306-i},\quad Q=Z\beta,\\ \omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0\quad(0\le i\le306),\quad b=Z\omega,\\
 \mathcal B&=\{Z\eta:|\eta_i|\le\omega_i\}.
 \end{aligned}
 $$
@@ -863,8 +861,7 @@ Here coherence requires only that one scalar error generate all moments; it does
 
 $$
 \begin{aligned}
-B_r&=\sum_{a=0}^{r}z^a,\\
-h_{2r+1}^--h_r^-&=z^{r+1}B_r/31\ge0,\\
+B_r&=\sum_{a=0}^{r}z^a,\\ h_{2r+1}^--h_r^-&=z^{r+1}B_r/31\ge0,\\
 h_r^+-h_{2r+1}^+&=z^{r+1}B_r(30/31-z)\ge0.
 \end{aligned}
 $$
@@ -892,8 +889,7 @@ Re-enumerate all $465$ native unordered pairs, with periods at most $930$. Retai
 
 $$
 \begin{aligned}
-N&=4096,\quad R_N=\frac{9393635437006177}{92830855431600},\\
-A_\pm&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,\quad A_-\preceq A\preceq A_+,\\
+N&=4096,\quad R_N=\frac{9393635437006177}{92830855431600},\\ A_\pm&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,\quad A_-\preceq A\preceq A_+,\\
 L_+&=A_+^{-1}\preceq A^{-1}\preceq A_-^{-1}=L_-.
 \end{aligned}
 $$
@@ -904,10 +900,8 @@ Each sandwich matrix has $30$ outward-certified positive LDL pivots. These const
 
 $$
 \begin{aligned}
-5.88021365&<E_{\infty,1}<5.88041641,\\
-4.10086248&<E_{\infty,3}<4.10103229,\\
-2.55608890&<E_{\infty,7}<2.55620905,\\
-1.52296578&<E_{\infty,15}<1.52304295.
+5.88021365&<E_{\infty,1}<5.88041641,\\ 4.10086248&<E_{\infty,3}<4.10103229,\\
+2.55608890&<E_{\infty,7}<2.55620905,\\ 1.52296578&<E_{\infty,15}<1.52304295.
 \end{aligned}
 $$
 
@@ -956,23 +950,30 @@ For $|\eta_i|\le\omega_{{\rm f},i}$, the complete error expands as $\mathcal F_{
 
 This complete first-cutoff certificate recomputes all $60$ floor component moments. Independent reconstruction acquires every component by $256$-bit validated quadrature, overlapping every polynomial-division/digamma interval, and independently reconstructs native phases, all $94249$ kernel sign bounds and all $307$ displacement sign bounds. Both paths still use flint/Arb; this is independent reconstruction and manual proof review, not an independent numerical kernel or Lean acceptance, and no floor mass array was reconstructed.
 
-**An explicit sufficient order at the first cutoff.** Put $L_{\rm f}=a_-/\bar f$ and $U_{\rm f}=a_+/\bar f$. Geometric sums give $L_\ell=L_{\rm f}(1-\bar z^{\ell+1})$ and $U_\ell=U_{\rm f}(1+(\bar f-1)\bar z^{\ell+1})$. Thus $\Delta D_\ell:=D_\ell-D_{\rm f}=\bar z^{\ell+1}((\bar f-1)U_{\rm f}+L_{\rm f})/2$, while $\Delta m_\ell:=m_\ell-m_{\rm f}=\bar z^{\ell+1}((\bar f-1)U_{\rm f}-L_{\rm f})/2$. Both floor endpoints are nonnegative, so for every integer $\ell\ge67$, we have $|\Delta m_\ell|\le\Delta D_\ell\le c_\ell(D_{67}-D_{\rm f})$, where $c_\ell=(30/31)^{\ell-67}$; the case $\bar z=0$ holds separately.
+**The floor covers every native cutoff.** For each integer $31\le M\le511$, put $J_M=A_M^{-1}$ and $y_{M,{\rm f}}=J_M\widehat q_{\rm f}$, substituting $y_{M,{\rm f}}$ for $y_{\rm f}$ in the polarization formula above. All $481\cdot307=147667$ displacement-coefficient lower bounds are strictly positive, so the same entrywise argument gives whole-box maximum $\mathcal F_{y_{M,{\rm f}}}^{\rm f}(-b_{\rm f})$. Directly enclose $y_{M,{\rm f}}^{\top}A_+y_{M,{\rm f}}-2y_{M,{\rm f}}^{\top}u_-+u_-^{\top}L_-u_-$ at every cutoff: all are strictly below $0.98880399$, with the largest upper bound in this finite table at $M=31$. This assumes no monotonicity of the complete error in $M$.
+
+For the infinite tail take $T=512$. For every $M\ge T$, the positive self-adjoint operator $B_M=A^{1/2}(J_M-A^{-1})A^{1/2}$ satisfies $0\preceq B_M\preceq B_T$. Its largest eigenvalue is therefore at most $\operatorname{Tr}B_T\le\tau_T:=\operatorname{Tr}(A_+J_T)-30$. Spectral calculus for this single operator gives $B_M^2\preceq\tau_TB_M$; congruence and inverse order give
+
+$$
+\|V(J_M-A^{-1})\widehat q_{\rm f}\|^2 \le\tau_T\widehat q_{\rm f}^{\top}(J_M-A^{-1})\widehat q_{\rm f} \le\tau_T\widehat q_{\rm f}^{\top}(J_T-L_+)\widehat q_{\rm f}.
+$$
+
+Outward intervals certify $\tau_T<1.117504$ and $\widehat q_{\rm f}^{\top}(J_T-L_+)\widehat q_{\rm f}<0.00175718$. The positive kernel also gives $\|VA^{-1}e\|^2\le b_{\rm f}^{\top}L_-b_{\rm f}<0.89761121$ for every $e\in\mathcal B_{\rm f}$. Exact rationals satisfy $(0.044314)^2>1.117504\cdot0.00175718$ and $(0.947424)^2>0.89761121$, so the triangle inequality for the complete residual vector gives $\mathcal F_{y_{M,{\rm f}}}^{\rm f}(e)<(0.044314+0.947424)^2=0.983544260644<0.98355<0.98880399$. Combining the finite prefix and infinite tail proves the floor whole-box bound $0.98880399$ for every integer $M\ge31$; no tail displacement signs or maximizing endpoint are needed.
+
+This extension reuses all accepted floor component moments, the positive kernel and the periodic-tail constant. Common-denominator native Gram sums and rank-one inverse updates agree with independent per-cell outward accumulation and fresh inversion at every cutoff: all $481$ complete endpoint upper intervals overlap, and all displacement signs and tail scalars pass review. Both methods use flint/Arb; no fresh moment integration, mass-array reconstruction or independent kernel verification is claimed.
+
+**An explicit sufficient order shared by every cutoff.** Put $L_{\rm f}=a_-/\bar f$ and $U_{\rm f}=a_+/\bar f$. Geometric sums give $L_\ell=L_{\rm f}(1-\bar z^{\ell+1})$ and $U_\ell=U_{\rm f}(1+(\bar f-1)\bar z^{\ell+1})$. Thus $\Delta D_\ell:=D_\ell-D_{\rm f}=\bar z^{\ell+1}((\bar f-1)U_{\rm f}+L_{\rm f})/2$, while $\Delta m_\ell:=m_\ell-m_{\rm f}=\bar z^{\ell+1}((\bar f-1)U_{\rm f}-L_{\rm f})/2$. Both floor endpoints are nonnegative, so for every integer $\ell\ge67$, we have $|\Delta m_\ell|\le\Delta D_\ell\le c_\ell(D_{67}-D_{\rm f})$, where $c_\ell=(30/31)^{\ell-67}$; the case $\bar z=0$ holds separately.
 
 Define $\nu_i=\int_0^1 4t^3(D_{67}-D_{\rm f})\beta_i(t^4)\,dt\ge0$ and $d=Z\nu=b_{67}-b_{\rm f}$. For any $e_\ell=Z\eta_\ell\in\mathcal B_\ell$, clip each coordinate of $\eta_\ell$ to $[-\omega_{{\rm f},i},\omega_{{\rm f},i}]$, obtaining $e_{\rm f}=Z\eta_{\rm f}\in\mathcal B_{\rm f}$. The mass-difference bound and the midpoint-difference integral put both $\delta e=e_\ell-e_{\rm f}$ and $\delta q=\widehat q_\ell-\widehat q_{\rm f}$ in the same difference box $\{Z\xi:|\xi_i|\le c_\ell\nu_i\}$. No positivity of the entries of $Z$ is required; entrywise positivity of $H=Z^{\top}A^{-1}Z$ gives
 
 $$
-\|Z\xi\|_{A^{-1}}^2
-=\sum_{i,j}H_{ij}\xi_i\xi_j
-\le c_\ell^2d^{\top}A^{-1}d
-\le c_\ell^2d^{\top}L_-d.
+\|Z\xi\|_{A^{-1}}^2 =\sum_{i,j}H_{ij}\xi_i\xi_j \le c_\ell^2d^{\top}A^{-1}d \le c_\ell^2d^{\top}L_-d.
 $$
 
-Changing the midpoint changes the prescribed center too. Write $J=A_{31}^{-1}$. Recalculation with the native $N=4096$ sandwich gives positive outward LDL pivots for all $30$ pivots of $\frac{11}{2}A_{31}-A_+$. Hence $A_{31}\preceq A\preceq A_+\prec\frac{11}{2}A_{31}$. Spectral calculus for the single self-adjoint operator $\mathsf T=A^{1/2}JA^{1/2}$, whose spectrum lies in $[1,11/2]$, gives
+Changing the midpoint changes the prescribed center too. Fix any integer $M\ge31$ and write $J=J_M=A_M^{-1}$. Recalculation with the native $N=4096$ sandwich gives positive outward LDL pivots for all $30$ pivots of $\frac{11}{2}A_{31}-A_+$. Hence $A_M\preceq A\preceq A_+\prec\frac{11}{2}A_{31}\preceq\frac{11}{2}A_M$. Spectral calculus for the single self-adjoint operator $\mathsf T=A^{1/2}JA^{1/2}$, whose spectrum lies in $[1,11/2]$, gives
 
 $$
-(J-A^{-1})A(J-A^{-1})
-=A^{-1/2}(\mathsf T-I)^2A^{-1/2}
-\preceq\frac{81}{4}A^{-1}.
+(J-A^{-1})A(J-A^{-1}) =A^{-1/2}(\mathsf T-I)^2A^{-1/2} \preceq\frac{81}{4}A^{-1}.
 $$
 
 This does not square an inequality between two noncommuting matrices. Put $y_\ell=J\widehat q_\ell$ and $r_\ell(e)=V[(J-A^{-1})\widehat q_\ell-A^{-1}e]$. Then $\mathcal F_{y_\ell}^{\ell}(e)=\|r_\ell(e)\|^2$ and $r_\ell(e_\ell)=r_{\rm f}(e_{\rm f})+V(J-A^{-1})\delta q-VA^{-1}\delta e$. Apply the triangle inequality to the entire vector and use the floor whole-box bound to obtain $\sqrt{\mathcal F_{y_\ell}^{\ell}(e_\ell)}<\sqrt{0.98880399}+\frac{11}{2}c_\ell\sqrt{d^{\top}L_-d}$. The coefficient $11/2=9/2+1$ includes both midpoint displacement and error-box growth, controlling every mixed term in the complete quadratic.
@@ -984,11 +985,11 @@ $$
 <\frac{99991167}{10^8}<1.
 $$
 
-Consequently every integer $\ell\ge126$ at its own $M=31$ center satisfies $\sup_{e\in\mathcal C_\ell}\mathcal F_{y_\ell}^{\ell}(e)\le\sup_{e\in\mathcal B_\ell}\mathcal F_{y_\ell}^{\ell}(e)<0.99991167$, covering actual moment error too. This order is sufficient, not minimal; failure of $125$ in this sufficient upper test is no obstruction for that order. Even orders are included, and the inherited signed $\Phi_{30}$ factor is unchanged. No finite-order negative-endpoint maximizer or success at every larger cutoff follows from this first-cutoff bound.
+Consequently every integer $\ell\ge126$, at its own midpoint and prescribed center $y_\ell=J_M\widehat q_\ell$ for every integer $M\ge31$, satisfies $\sup_{e\in\mathcal C_\ell}\mathcal F_{y_\ell}^{\ell}(e)\le\sup_{e\in\mathcal B_\ell}\mathcal F_{y_\ell}^{\ell}(e)<0.99991167$, covering actual moment error too. This order is sufficient uniformly over all cutoffs, not minimal; failure of $125$ in this sufficient upper test is no obstruction for that order. Even orders are included, and the inherited signed $\Phi_{30}$ factor is unchanged. No finite-order negative-endpoint maximizer is asserted.
 
 A sufficient order follows without reconstructing a new finite-order mass array. For every integer $\ell\ge67$, put $c=(30/31)^{52}$. Since $\ell-15\ge52$, the width decomposition gives $D_\ell\le(1-c)D_{\rm f}+cD_{15}$. Integrating against each nonnegative Bernstein weight, then using entrywise positivity of $H$ and the $A^{-1}$ norm triangle inequality, gives $\sqrt{E_\ell}\le(1-c)\sqrt{E_{\rm f}}+c\sqrt{E_{\infty,15}}$. Take the rational numbers $s_{\rm f}=18948469173/20000000000$ and $s_{15}=1234116262757/1000000000000$. Exact rational arithmetic gives $s_{\rm f}^2>0.89761121$, $s_{15}^2>1.52304295$ and $((1-c)s_{\rm f}+cs_{15})^2<0.99906543<1$. Thus each such order has complete squared error bounded by $0.99906543$ at its own optimal center for both error classes.
 
-Even orders are included because $\Phi_{31}$ has $z\ge0$; the inherited signed $\Phi_{30}$ factor retains its original even eighth power. The order $67$ is sufficient at the optimal center, not claimed minimal; the first-cutoff center needs a separate calculation. For each fixed $\ell\ge67$, put $h_M=A_M^{-1}\widehat q_\ell-A^{-1}\widehat q_\ell\to0$. Cauchy–Schwarz gives $\sup_{e\in\mathcal B_\ell}\mathcal F_{y_M}^\ell(e)\le(\sqrt{E_\ell}+\sqrt{h_M^{\top}Ah_M})^2$. Hence some cutoff depending on $\ell$ makes every subsequent $M$ robust error less than one; no explicit cutoff or common cutoff for all orders is claimed here. This remains a fixed-dimensional manual mathematical conclusion.
+Even orders are included because $\Phi_{31}$ has $z\ge0$; the inherited signed $\Phi_{30}$ factor retains its original even eighth power. The order $67$ is sufficient at the optimal center, not claimed minimal; the first-cutoff center needs a separate calculation. For each fixed $\ell\ge67$, put $h_M=A_M^{-1}\widehat q_\ell-A^{-1}\widehat q_\ell\to0$. Cauchy–Schwarz gives $\sup_{e\in\mathcal B_\ell}\mathcal F_{y_M}^\ell(e)\le(\sqrt{E_\ell}+\sqrt{h_M^{\top}Ah_M})^2$. Hence some cutoff depending on $\ell$ makes every subsequent $M$ robust error less than one. This limiting argument gives no explicit cutoff for $67\le\ell<126$; the preceding uniform certificate already gives $M\ge31$ for all $\ell\ge126$. This remains a fixed-dimensional manual mathematical conclusion.
 
 **The order-67 first-cutoff obstruction.** Take $h_{67}^-=\sum_{a=0}^{67}z^a/31$ and $h_{67}^+=h_{67}^-+z^{68}$, retain every inherited factor, and use the complete integral formulas above to reconstruct this order's own midpoint and error classes. The reciprocal-product degrees are $8883,9190$, the degrees of $D_{67},m_{67}$ are $36775$, and component integrands have degree at most $38002$. Recompute all $60$ component moments, $307$ positive Bernstein masses and $94249$ ordered absolute weighted first-cutoff kernel costs; all component moments agree with intervals from a second quadrature path using unexpanded factors. Both numerical paths share flint/Arb. An independent bounded proof review checked all component moments, native phases, endpoints and the complete quadratic, but did not independently reconstruct the mass and kernel arrays. This is manual mathematical evidence, not Lean verification.
 
