@@ -831,7 +831,7 @@ The actual moment error belongs to the new box, so the actual direction satisfie
 
 ## Thirty-one functions: precision obstructions and the inherited floor {#sec-appm-nyman-k31-minimax-obstruction}
 
-The thirty-function cubic-$\Phi_{24}$ enclosure controls every invertible cutoff, but adding a direction changes both the native Gram geometry and the reciprocal enclosure. Retain cubic $\Phi_{24}$, seventh-order $\Phi_{30}$, order-one-hundred-twenty-seven $\Phi_{29}$, every other inherited factor and both quadrature factors, comparing first-order, cubic, seventh-order and fifteenth-order $\Phi_{31}$ enclosures. Each precision increase strictly reduces the optimal worst squared error, but all four values remain above one even when all component errors must arise from a single measurable scalar error. The exact-reciprocal floor brings the optimal robust error below one and controls the whole error box at its own first-cutoff center; continuity then makes sufficiently high finite orders pass that cutoff too. This is a **manual derivation, not formalized in Lean**, giving no lower bound on actual moment error.
+The thirty-function cubic-$\Phi_{24}$ enclosure controls every invertible cutoff, but adding a direction changes both the native Gram geometry and the reciprocal enclosure. Retain cubic $\Phi_{24}$, seventh-order $\Phi_{30}$, order-one-hundred-twenty-seven $\Phi_{29}$, every other inherited factor and both quadrature factors, comparing first-order, cubic, seventh-order and fifteenth-order $\Phi_{31}$ enclosures. Each precision increase strictly reduces the optimal worst squared error, but all four values remain above one even when all component errors must arise from a single measurable scalar error. The exact-reciprocal floor brings the optimal robust error below one and controls the whole error box at its own first-cutoff center; quantifying convergence then bounds the complete squared error below $0.99991167$ for every integer order $\ell\ge126$ at its own first-cutoff center. This is a **manual derivation, not formalized in Lean**, giving no lower bound on actual moment error.
 
 **The new direction and complete reconstruction.** For $0\le x\le1$, put
 
@@ -851,44 +851,27 @@ $$
 \begin{aligned}
 \beta_i(x)&=\binom{306}{i}x^i(1-x)^{306-i},\quad Q=Z\beta,\\
 \omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0\quad(0\le i\le306),\quad b=Z\omega,\\
-\mathcal B&=\{Z\eta:|\eta_i|\le\omega_i\},\\
-\mathcal C&=\left\{\int_0^1 4t^3\epsilon(t)Q(t^4)\,dt:
-\epsilon\text{ real measurable},\ |\epsilon|\le D\text{ a.e.}\right\}.
+\mathcal B&=\{Z\eta:|\eta_i|\le\omega_i\}.
 \end{aligned}
 $$
 
-The functions in $\mathcal C$ are real and measurable, with the bound understood almost everywhere. The masses are positive because $D\ge0$, $D(0)>0$ and each $\beta_i$ is positive in the open interval. For a common scalar error, taking $\eta_i=\int_0^1 4t^3\epsilon(t)\beta_i(t^4)\,dt$ gives $|\eta_i|\le\omega_i$. The scalar enclosure and the choices $\epsilon=\pm D$ therefore give
-
-$$
-q-\widehat q\in\mathcal C\subseteq\mathcal B,\qquad\pm b\in\mathcal C.
-$$
+Use the preceding integral definition of the common scalar class $\mathcal C$, substituting this group's $D,Q$: $\epsilon$ is real and measurable, with $|\epsilon|\le D$ almost everywhere. The masses are positive because $D\ge0$, $D(0)>0$ and each $\beta_i$ is positive in the open interval. Taking $\eta_i=\int_0^1 4t^3\epsilon(t)\beta_i(t^4)\,dt$ gives $|\eta_i|\le\omega_i$, hence again $q-\widehat q\in\mathcal C\subseteq\mathcal B$; choosing $\epsilon=\pm D$ realizes $\pm b\in\mathcal C$.
 
 Here coherence requires only that one scalar error generate all moments; it does not assert that the endpoints are realizable by actual arithmetic error or independently selectable reciprocal-factor errors.
 
-**Precision comparison in one fixed space.** The factors satisfy
+**Precision comparison in one fixed space.** For $r\in\{1,3,7\}$, one geometric-sum identity compares consecutive precisions:
 
 $$
 \begin{aligned}
-h_3^--h_1^-&=z^2(1+z)/31\ge0,\\
-h_1^+-h_3^+&=z^2(1+z)(30/31-z)\ge0,\\
-B_4&=1+z+z^2+z^3,\\
-h_7^--h_3^-&=z^4B_4/31\ge0,\\
-h_3^+-h_7^+&=z^4B_4(30/31-z)\ge0,\\
-B_8&=\sum_{a=0}^{7}z^a,\\
-h_{15}^--h_7^-&=z^8B_8/31\ge0,\\
-h_7^+-h_{15}^+&=z^8B_8(30/31-z)\ge0.
+B_r&=\sum_{a=0}^{r}z^a,\\
+h_{2r+1}^--h_r^-&=z^{r+1}B_r/31\ge0,\\
+h_r^+-h_{2r+1}^+&=z^{r+1}B_r(30/31-z)\ge0.
 \end{aligned}
 $$
 
 The single-factor width is multiplied by $z^2\le900/961$ from first-order to cubic precision, by $z^4\le810000/923521$ from cubic to seventh order and by $z^8\le656100000000/852891037441$ from seventh to fifteenth order. These factors do not scale the complete error. Every inherited bound is positive, so $L_1<L_3<L_7<L_{15}$ and $U_{15}<U_7<U_3<U_1$ on $0<t<1$, hence $D_{15}<D_7<D_3<D_1$. Integrating each positive Bernstein weight gives $0<\omega_{15,i}<\omega_{7,i}<\omega_{3,i}<\omega_{1,i}$; the common $Q,Z$ give $\mathcal B_{15}\subseteq\mathcal B_7\subseteq\mathcal B_3\subseteq\mathcal B_1$, and the coherent classes nest too. The midpoints differ, and earlier conclusions keep their earlier midpoint and box.
 
-The absolute moment uncertainty sets also nest. For consecutive precisions $(r,s)=(1,3),(3,7),(7,15)$, pointwise interval nesting gives $|m_s-m_r|+D_s\le D_r$. Put
-
-$$
-\zeta_i=\int_0^1 4t^3(m_s-m_r)\beta_i(t^4)\,dt,\quad
-|\zeta_i|+\omega_{s,i}\le\omega_{r,i},\quad
-\widehat q_s-\widehat q_r=Z\zeta.
-$$
+The absolute moment uncertainty sets also nest. For consecutive precisions $(r,s)=(1,3),(3,7),(7,15)$, pointwise interval nesting gives $|m_s-m_r|+D_s\le D_r$. Integrating against nonnegative Bernstein weights and setting $\zeta_i=\int_0^1 4t^3(m_s-m_r)\beta_i(t^4)\,dt$ gives $|\zeta_i|+\omega_{s,i}\le\omega_{r,i}$ and $\widehat q_s-\widehat q_r=Z\zeta$.
 
 Thus $\widehat q_s+\mathcal B_s\subseteq\widehat q_r+\mathcal B_r$; taking $\epsilon_r=\epsilon_s+m_s-m_r$ also gives $\widehat q_s+\mathcal C_s\subseteq\widehat q_r+\mathcal C_r$. The complete error below depends only on the absolute moment $u=\widehat q+e$, so its worst value cannot increase for any fixed coefficient center $y$. The actual moment $q$ is unchanged, so actual error at fixed $y$ is unchanged; this does not compare actual errors at changed native cutoff centers.
 
@@ -915,21 +898,12 @@ L_+&=A_+^{-1}\preceq A^{-1}\preceq A_-^{-1}=L_-.
 \end{aligned}
 $$
 
-Each sandwich matrix has $30$ LDL pivots certified positive by outward intervals. These constants use the new dimension and phases; no thirty-function constant is substituted. Put $H_\pm=Z^{\top}L_\pm Z$; the preceding scalar polarization of the centered inverse interval gives a strict lower bound for all $94249$ ordered coefficients:
+Each sandwich matrix has $30$ outward-certified positive LDL pivots. These constants use the fresh dimension and native phases, not the thirty-function constants. Substituting $H_\pm=Z^{\top}L_\pm Z$ into the preceding centered inverse-interval scalar polarization formula encloses all $94249$ ordered coefficients individually, giving $(Z^{\top}A^{-1}Z)_{ij}>1.89192374$ with diagonal uncertainty and every mixed term retained.
 
-$$
-(Z^{\top}A^{-1}Z)_{ij}
-\ge\frac{(H_+)_{ij}+(H_-)_{ij}
--\sqrt{((H_-)_{ii}-(H_+)_{ii})((H_-)_{jj}-(H_+)_{jj})}}2
->1.89192374.
-$$
-
-**The same optimal radius for both error classes.** Entrywise positivity retains all diagonal and mixed terms, giving $e^{\top}A^{-1}e\le b^{\top}A^{-1}b$ for every $e\in\mathcal B$, with equality at $\pm b$. Write $E_\infty=b^{\top}A^{-1}b=:E_{\infty,r}$, $y_*=A^{-1}\widehat q$ and $h=y-y_*$. The preceding square completion gives $\mathcal F_y(e)=h^{\top}Ah-2h^{\top}e+e^{\top}A^{-1}e$, whose endpoint average is $h^{\top}Ah+E_\infty$. Thus the same minimax argument gives the unique optimal center $y_*$ and
+**The same optimal radius for both error classes.** Entrywise positivity retains all diagonal and mixed terms, giving $e^{\top}A^{-1}e\le b^{\top}A^{-1}b$ for every $e\in\mathcal B$, with equality at $\pm b$. Write $E_\infty=b^{\top}A^{-1}b=:E_{\infty,r}$, $y_*=A^{-1}\widehat q$ and $h=y-y_*$. The preceding square completion gives $\mathcal F_y(e)=h^{\top}Ah-2h^{\top}e+e^{\top}A^{-1}e$, whose endpoint average is $h^{\top}Ah+E_\infty$. Thus both error classes have the same unique optimal center $y_*$ and optimal value $E_\infty$, with
 
 $$
 \begin{aligned}
-\inf_{y\in\mathbb R^{30}}\sup_{e\in\mathcal B}\mathcal F_y(e)
-&=\inf_{y\in\mathbb R^{30}}\sup_{e\in\mathcal C}\mathcal F_y(e)=E_\infty,\\
 5.88021365&<E_{\infty,1}<5.88041641,\\
 4.10086248&<E_{\infty,3}<4.10103229,\\
 2.55608890&<E_{\infty,7}<2.55620905,\\
@@ -982,7 +956,35 @@ For $|\eta_i|\le\omega_{{\rm f},i}$, the complete error expands as $\mathcal F_{
 
 This complete first-cutoff certificate recomputes all $60$ floor component moments. Independent reconstruction acquires every component by $256$-bit validated quadrature, overlapping every polynomial-division/digamma interval, and independently reconstructs native phases, all $94249$ kernel sign bounds and all $307$ displacement sign bounds. Both paths still use flint/Arb; this is independent reconstruction and manual proof review, not an independent numerical kernel or Lean acceptance, and no floor mass array was reconstructed.
 
-Continuity now supplies a qualitative finite-order first-cutoff conclusion. Set $L_{\rm f}=a_-/\bar f$ and $U_{\rm f}=a_+/\bar f$. Then $L_\ell=L_{\rm f}(1-\bar z^{\ell+1})$ and $U_\ell=U_{\rm f}(1+(\bar f-1)\bar z^{\ell+1})$ converge uniformly to their floors. Hence each order's own $\widehat q_\ell,b_\ell,y_{31,\ell}=A_{31}^{-1}\widehat q_\ell$ converges to the corresponding floor quantity; strict positivity of the finite list $g_{\ell,i}=z_i^{\top}(A_{31}^{-1}-A^{-1})\widehat q_\ell$ eventually persists, and the complete negative-endpoint error eventually stays below one. Thus some integer $\ell_0$ makes every $\ell\ge\ell_0$ pass the whole-box and coherent-class test at its own first-cutoff center. No explicit or minimal order is supplied, and $M=31$ success does not certify every larger cutoff.
+**An explicit sufficient order at the first cutoff.** Put $L_{\rm f}=a_-/\bar f$ and $U_{\rm f}=a_+/\bar f$. Geometric sums give $L_\ell=L_{\rm f}(1-\bar z^{\ell+1})$ and $U_\ell=U_{\rm f}(1+(\bar f-1)\bar z^{\ell+1})$. Thus $\Delta D_\ell:=D_\ell-D_{\rm f}=\bar z^{\ell+1}((\bar f-1)U_{\rm f}+L_{\rm f})/2$, while $\Delta m_\ell:=m_\ell-m_{\rm f}=\bar z^{\ell+1}((\bar f-1)U_{\rm f}-L_{\rm f})/2$. Both floor endpoints are nonnegative, so for every integer $\ell\ge67$, we have $|\Delta m_\ell|\le\Delta D_\ell\le c_\ell(D_{67}-D_{\rm f})$, where $c_\ell=(30/31)^{\ell-67}$; the case $\bar z=0$ holds separately.
+
+Define $\nu_i=\int_0^1 4t^3(D_{67}-D_{\rm f})\beta_i(t^4)\,dt\ge0$ and $d=Z\nu=b_{67}-b_{\rm f}$. For any $e_\ell=Z\eta_\ell\in\mathcal B_\ell$, clip each coordinate of $\eta_\ell$ to $[-\omega_{{\rm f},i},\omega_{{\rm f},i}]$, obtaining $e_{\rm f}=Z\eta_{\rm f}\in\mathcal B_{\rm f}$. The mass-difference bound and the midpoint-difference integral put both $\delta e=e_\ell-e_{\rm f}$ and $\delta q=\widehat q_\ell-\widehat q_{\rm f}$ in the same difference box $\{Z\xi:|\xi_i|\le c_\ell\nu_i\}$. No positivity of the entries of $Z$ is required; entrywise positivity of $H=Z^{\top}A^{-1}Z$ gives
+
+$$
+\|Z\xi\|_{A^{-1}}^2
+=\sum_{i,j}H_{ij}\xi_i\xi_j
+\le c_\ell^2d^{\top}A^{-1}d
+\le c_\ell^2d^{\top}L_-d.
+$$
+
+Changing the midpoint changes the prescribed center too. Write $J=A_{31}^{-1}$. Recalculation with the native $N=4096$ sandwich gives positive outward LDL pivots for all $30$ pivots of $\frac{11}{2}A_{31}-A_+$. Hence $A_{31}\preceq A\preceq A_+\prec\frac{11}{2}A_{31}$. Spectral calculus for the single self-adjoint operator $\mathsf T=A^{1/2}JA^{1/2}$, whose spectrum lies in $[1,11/2]$, gives
+
+$$
+(J-A^{-1})A(J-A^{-1})
+=A^{-1/2}(\mathsf T-I)^2A^{-1/2}
+\preceq\frac{81}{4}A^{-1}.
+$$
+
+This does not square an inequality between two noncommuting matrices. Put $y_\ell=J\widehat q_\ell$ and $r_\ell(e)=V[(J-A^{-1})\widehat q_\ell-A^{-1}e]$. Then $\mathcal F_{y_\ell}^{\ell}(e)=\|r_\ell(e)\|^2$ and $r_\ell(e_\ell)=r_{\rm f}(e_{\rm f})+V(J-A^{-1})\delta q-VA^{-1}\delta e$. Apply the triangle inequality to the entire vector and use the floor whole-box bound to obtain $\sqrt{\mathcal F_{y_\ell}^{\ell}(e_\ell)}<\sqrt{0.98880399}+\frac{11}{2}c_\ell\sqrt{d^{\top}L_-d}$. The coefficient $11/2=9/2+1$ includes both midpoint displacement and error-box growth, controlling every mixed term in the complete quadratic.
+
+Take $s=99438624/10^8$ and $w=70088469/10^{10}$. Outward arithmetic at $384$ bits gives $w^2>d^{\top}L_-d$; a second calculation at $256$ bits sums native Gram entries directly, rechecks the positive relative Gram pivots and obtains compatible intervals. Both reuse the accepted floor and order-67 moment vectors and share flint/Arb; no new mass array or independent numerical kernel is claimed. Exact rational arithmetic gives $s^2>0.98880399$ and
+
+$$
+\left(s+\frac{11}{2}\left(\frac{30}{31}\right)^{59}w\right)^2
+<\frac{99991167}{10^8}<1.
+$$
+
+Consequently every integer $\ell\ge126$ at its own $M=31$ center satisfies $\sup_{e\in\mathcal C_\ell}\mathcal F_{y_\ell}^{\ell}(e)\le\sup_{e\in\mathcal B_\ell}\mathcal F_{y_\ell}^{\ell}(e)<0.99991167$, covering actual moment error too. This order is sufficient, not minimal; failure of $125$ in this sufficient upper test is no obstruction for that order. Even orders are included, and the inherited signed $\Phi_{30}$ factor is unchanged. No finite-order negative-endpoint maximizer or success at every larger cutoff follows from this first-cutoff bound.
 
 A sufficient order follows without reconstructing a new finite-order mass array. For every integer $\ell\ge67$, put $c=(30/31)^{52}$. Since $\ell-15\ge52$, the width decomposition gives $D_\ell\le(1-c)D_{\rm f}+cD_{15}$. Integrating against each nonnegative Bernstein weight, then using entrywise positivity of $H$ and the $A^{-1}$ norm triangle inequality, gives $\sqrt{E_\ell}\le(1-c)\sqrt{E_{\rm f}}+c\sqrt{E_{\infty,15}}$. Take the rational numbers $s_{\rm f}=18948469173/20000000000$ and $s_{15}=1234116262757/1000000000000$. Exact rational arithmetic gives $s_{\rm f}^2>0.89761121$, $s_{15}^2>1.52304295$ and $((1-c)s_{\rm f}+cs_{15})^2<0.99906543<1$. Thus each such order has complete squared error bounded by $0.99906543$ at its own optimal center for both error classes.
 
