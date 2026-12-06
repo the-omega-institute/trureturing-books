@@ -2,7 +2,7 @@
 
 Applying [@prop-finite-character-cancellation] to an arbitrary function $f : \mathrm{ZMod}\,m \to \mathbb{C}$ yields the **finite Poisson summation formula**.
 
-Be careful to note the exact Fourier convention used by Mathlib's `ZMod.dft` in the source file: `ZMod.dft f` is the **unnormalized, negative-exponent** discrete Fourier transform
+Before turning to the geometric reading of the finite Poisson summation formula ([@cor-finite-poisson-period], stated and proved formally in [Appendix K.1](ch15-s04-s01-phase-sampling.md)), note the Fourier convention of Mathlib's `ZMod.dft`: `ZMod.dft f` is the **unnormalized, negative-exponent** discrete Fourier transform
 
 $$
 (\mathrm{ZMod.dft}\,f)(k) = \sum_{x \in \mathrm{ZMod}\,m} \exp\Bigl(-\frac{2\pi i x k}{m}\Bigr)\,f(x) = \sum_{x \in \mathrm{ZMod}\,m} \mathrm{character}(-k)(x)\,f(x).
