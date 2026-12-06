@@ -1,0 +1,304 @@
+# J.5.19 一般的 $k+1$ 槽族：门槛 $\tfrac1{k+1}$ 与八格的 $7+1$ 分法 {#sec-klein64-k-slot-family}
+
+[J.5.13](appendix-j-s05-s13-klein64-lead-constant.md#sec-klein64-lead-constant) 第 1 节的五槽族是第一份四格、第二份一格的态。本页把第一份的四格换成 $k$ 格（$k\ge2$），一拍仍是“在格的基下以保留率 $c$ 去相干，再平方”，得到一个 $(k+1)$ 格的族（第 1 节）。$k\le4$ 时这个族放得进 J.5 的两份模型；$k\ge5$ 时它不在 J.5 的 $4+4$ 分法里，只是同一种一拍作用在 $k+1$ 格上，$k=7$ 是八格按 $7+1$ 分，所以 $k=7$ 的结论不是 J.5 两份模型的结论。[J.5.18](appendix-j-s05-s18-klein64-family-orbits.md#sec-klein64-family-orbits) 的四个象限、象限定理、存在定理与进入定理对每个 $k\ge2$ 成立，证明只换几个常数；第三种轨道的权重之比趋于 $k$（第 2 节）。门槛是 $\tfrac1{k+1}$：块 $W$ 的最大本征值是单根、它的单位本征向量在第二份上的权重小于 $\tfrac1{k+1}$ 而 $d\ge0$ 时，或第二份的那一格小于整个态最大本征值的 $\tfrac1{k+1}$ 时，第一份胜出；两种说法里 $\tfrac1{k+1}$ 都不能改大（第 3 节）。陷阱区域 $\mathfrak T$ 对每个 $k$ 前向不变；陷阱定理在 $c<1/\sqrt k$ 时有手工证明，$k=2,3,4,5,7$ 时对每个 $0<c<1$ 有计算机辅助的证明，而 $k\ge20$ 时 J.5.13 那一族势函数在某段 $c$ 上对任何常数都不够用（第 4 节）。对称线上的鞍结点保留率是 $c_{\mathrm{sn}}(k)=2\sqrt k/(\sqrt k+1)^2$，那里的二重不动点对每个 $k$ 都恰是最大本征值占全迹一半的态（第 5 节）。$k=7$ 时，八格的 $7+1$ 分法里的几个量与第 39 章八格图像里的量有代数上的对应（第 6 节）。在 J.5 的三个顶点标架里都保持“若干格等幅”形状的方向只有 $1$、$2$、$4$ 格三种（第 7 节）。
+
+证据。第 1 节，第 2 节（象限定理与进入定理里“第二份胜出”一句除外），第 3 节，第 4 节的前向不变、$c<1/\sqrt k$ 的证明、化简与“大 $k$”一段，第 5 节除乘子表以外的各条，是手工推导；其中的恒等式（一拍、(E1) 至 (E6)、特征多项式、$J$ 的写法、$\chi$ 与权重的式子、引理 L 的解、$\Upsilon$ 与 $c_{\mathrm{sn}}$、横向块的三个行列式、$\mathfrak T$ 上的递推与 $\delta'-qh'$ 的式子）另以 $k$ 为符号用 sympy 核对，一拍公式另对 $k=2,\dots,8$ 用显式矩阵平方核对，存在定理的四个见证态对每个 $k\ge2$、$0<c<1$ 的正性也以符号化简核对。第 4 节 $k=2,3,5,7$ 的陷阱定理是计算机辅助的证明，由两套各自独立写成的程序分别证出，只用精确的有理数；不是形式验证，程序不在书库里。$k=4$ 的陷阱定理是 J.5.13 第 3 节的结论。由陷阱定理推出的“第二份胜出”（象限定理第二种、进入定理）对 $k=2,3,4,5,7$ 与每个 $0<c<1$、对每个 $k$ 与 $0<c<1/\sqrt k$ 成立，其余情形只证到进入 $\mathfrak T$。第 4 节越界的反例、改坏的常数的反例、$k=12$ 与 $k=20,30,100$ 的阻碍是精确计算（精确的有理运算）；第 7 节是精确的有限枚举。第 4 节的坏区间、第 5 节表里的小数与第 8 节全部只是数值（`NUM`）。第 6 节与第 7 节末段是解释。$k\le4$ 时本页的结论都由 J.5 保留门标签的接法（`MODEL`）出发，读作只用带符号置换的门；$k\ge5$ 时它们只是关于这个一拍的陈述。第 9 节是没有证明的部分；其中 $b<0$ 一条里关于命题 C3 的两类例外的陈述是手工推导，乘子的两条不等式由符号计算给出（以 $k$ 为符号），另用到稳定流形定理。
+
+**记号。** 沿用 J.5，含义不变：$c=1-\eta$，三个顶点标架（轴标架、偶的半整标架、奇的半整标架）与三个根标架。沿用 J.5.13，含义不变：第 1 节的 $a,b,g,\delta$、$h=a+b$、$q=\delta/h$、$d=h-\delta$、块 $W$ 与 $\lambda_W\ge\lambda_W^-$、单位本征向量 $(\upsilon_1,\upsilon_2)$（取 $\upsilon_1,\upsilon_2\ge0$）、对称线与翻转的对称线、$x=b/h$ 与 $\Upsilon$、$x_\pm$、$\mathcal G_1,\mathcal G_2,\mathcal G$、陷阱区域 $\mathfrak T=\{\delta\ge h,\ g\ge\lvert b\rvert\}$、(ii) 的七步、$\varpi$、$V$ 与 $L(x)$；第 3 节的 $\mathfrak s=\delta-h$、$\mathfrak n=g^2-b^2$、$\mathfrak P$、$\kappa_{\mathfrak T}$、$\mathfrak m$、$\bar{\mathfrak m}$、$\mathfrak R$ 与 $\varphi$；第 8 节的 $\Lambda=\lambda_{\max}(\rho)$ 与 $U=\operatorname{Tr}D/\Lambda$（这个族里 $\operatorname{Tr}D=\delta$）。沿用 J.5.18，含义不变：四个象限 $\mathrm I$ 至 $\mathrm{IV}$ 与 $\operatorname{int}\mathrm I,\operatorname{int}\mathrm{III}$，$\xi=\chi/g$，$\omega=(b-g)/\mathfrak s$，引理 Q0 至 Q4、引理 L、引理 R，B1 至 B5，$\mathcal B_{\mathrm I},\mathcal B_{\mathrm{III}},\mathcal C,\mathcal S_{\mathrm{II}},\mathcal S_{\mathrm{IV}}$，$\Phi_{\mathrm{lo}}=d/\delta$ 与 $m_{\mathrm{lo}}$，$J$ 与 $\psi$。随 $k$ 改的：$J_k$ 是 $k$ 阶全一矩阵，$\mathbf 1=\mathbf 1_k$，平的态（角点）是 $I_{k+1}/(k+1)$，$\alpha=h+(k-1)b$，$\chi=d+(k-1)(b-g)$，$J=\operatorname{diag}(I_k,-k)$，$\psi=(\mathbf 1;1)$，$m_{\mathrm{lo}}=\tfrac{2(1-c^2)}{1+kc^2}$，$\kappa_{\mathfrak T}$ 与 $\mathfrak m$ 的式子见第 4 节，块 $W$、$\Upsilon$、$x_\pm$、$V$、$L(x)$、$\varphi$ 与第 4 节的 $P_\mp$ 的式子也含 $k$，见各节；$k=4$ 时都回到原来的含义。“第一份胜出”指沿轨道 $q_n\to0$，“第二份胜出”指 $q_n\to\infty$；两份的权重之比是 $kh/\delta=k/q$。撇号表示一拍之后（未归一）的值，下标 $n$ 表示第 $n$ 拍。本页的 $k$ 是第一份的格数。本页另引入的记号只在本页有效，与 J.5、J.5.13、J.5.18 的同名字母无关：$K=h+(k-1)cb+\delta$，第 3 节的 $\bar h_k$，第 4 节的 $\mathfrak q_1,\mathfrak q_2$、$\kappa_{\mathrm{lo}},\kappa_{\mathrm{hi}}$、$Z_k$、$Y_k$，第 5 节的 $M$ 与 $c_{\mathrm{sn}}(k)$，第 6 节的混合参数 $\nu$，第 7 节的格数 $m$，第 9 节的 $b_-$ 与 $q^*$。J.5.18 第 4 节的 $k_1,k_2,k_3$ 与第 6 节的其余势函数本页不用。
+
+## 族、一拍与两个量
+
+**族与一拍（定义）。** 设 $k\ge2$。考虑 $(k+1)$ 格的实对称态
+
+$$
+\rho=\begin{pmatrix}A&B\\ B^{\!\top}&D\end{pmatrix},\qquad A=aI_k+bJ_k,\qquad B=g\,\mathbf 1,\qquad D=\delta .
+$$
+
+一拍是在格的基下以保留率 $c$ 去相干（非对角元乘以 $c$），再平方。族在一拍下封闭，不归一时
+
+$$
+h'=h^2+(k-1)c^2b^2+c^2g^2,\qquad b'=c\bigl(2hb+(k-2)cb^2+cg^2\bigr),\qquad g'=cg\bigl(h+(k-1)cb+\delta\bigr),\qquad \delta'=\delta^2+kc^2g^2 .
+$$
+
+一拍对 $(h,b,g,\delta)$ 二次齐次，归一与否不改 $q$，也不改两份的权重之比 $kh/\delta$。把第二份那一格变号可设 $g\ge0$。$k=4$ 就是 J.5.13 第 1 节的五槽族与它的一拍。
+
+**这个族在哪里（解释）。** J.5 的态是两份各四格的 $8\times8$ 矩阵，J.5.13 的五槽族用第一份的四格与第二份的一格，由 J.5 的两份接法与带符号置换的门得到。$k\le4$ 时，把第一份放在四格中的 $k$ 格上、其余的格取零，就是两份模型里的态；零格在去相干与平方下都保持为零，所以本页的一拍就是那里轴标架的一拍。$k\ge5$ 时第一份放不进四格，这个族不在 J.5 的 $4+4$ 分法里：它只是同一种一拍作用在 $k+1$ 格上、按 $k$ 格与一格分份。$k=7$ 时是八格按 $7+1$ 分，与 J.5 的 $4+4$ 不同；本页 $k=7$ 的结论不是 J.5 两份模型的结论。
+
+**半正定（手工推导）。** 特征多项式是 $(a-x)^{k-1}\bigl((\alpha-x)(\delta-x)-kg^2\bigr)$：在 $\mathbf 1^\perp$ 上（$k-1$ 维）$\rho$ 是 $a$，在 $\mathbf 1/\sqrt k$ 与第二份那一格张成的平面上是块
+
+$$
+W=\begin{pmatrix}\alpha&\sqrt k\,g\\ \sqrt k\,g&\delta\end{pmatrix},\qquad \alpha=h+(k-1)b .
+$$
+
+所以 $\rho\succeq0$ 当且仅当 $b\le h$（即 $a\ge0$）、$\alpha\ge0$、$\delta\ge0$ 与 $kg^2\le\alpha\delta$。$\delta\ge0$ 不能省：$\alpha=0$ 时 $kg^2\le\alpha\delta$ 只给出 $g=0$，不管 $\delta$ 的符号。下面常用的推论：$-\tfrac1{k-1}h\le b\le h$；$\alpha\le kh$，所以 $g^2\le h\delta$，$2g\le h+\delta$，且 $\delta\le h$ 时 $g\le h$。
+
+**正性（手工推导）。** 记 $K=h+(k-1)cb+\delta$，于是 $g'=cgK$。设 $0<c<1$、态不是零。$b\ge0$ 时 $K\ge h+\delta>0$（$h=\delta=0$ 迫使零态）；$b<0$ 时 $h+(k-1)cb=\alpha+(k-1)(1-c)\lvert b\rvert>0$。所以 $K>0$，$g>0$ 推出 $g'>0$。$c=1$ 时 $K=\alpha+\delta\ge0$，$K=0$ 恰在 $\alpha=\delta=g=0$ 时出现（例如 $h=1$、$b=-\tfrac1{k-1}$、$g=\delta=0$）；这样的态 $\chi=0$，一拍之后 $d'=h'>0$。$g>0$ 时半正定给出 $\alpha,\delta>0$，对 $c=1$ 也有 $K>0$。
+
+**两个量与四个象限。** 记 $d=h-\delta$ 与 $\chi=d+(k-1)(b-g)=\alpha-\delta-(k-1)g$。四个象限 $\mathrm I$ 至 $\mathrm{IV}$ 与 $\operatorname{int}\mathrm I,\operatorname{int}\mathrm{III}$ 照 J.5.18 第 1 节按 $(d,\chi)$ 的符号定义，$\mathrm I=\mathcal G_1$。对称线是 $\delta=h$、$b=g$（$d=\chi=0$，含角点），半正定要求 $-\tfrac1k\le x\le1$（取 $g\ge0$ 时是 $0\le x\le1$）；翻转的对称线是 $\delta=h$、$b=-g$，那里 $\chi=-2(k-1)g$，半正定要求 $-\tfrac1k\le x\le0$。取 $g\ge0$ 时 $\mathrm I\cap\mathrm{III}$ 恰是对称线，线外的态恰在一个象限里。$\tfrac1k\operatorname{Tr}A=h$，所以 $d\ge0$ 就是第一份的每一格不轻于第二份那一格。
+
+**$\chi$ 与最大本征向量的权重（手工推导）。** $\upsilon_2^2$ 是块 $W$ 属于 $\lambda_W$ 的单位本征向量在第二份上的权重。由
+
+$$
+\bigl\langle(1,-\sqrt k),\,W(\sqrt k,1)\bigr\rangle=\sqrt k\,\chi=(\lambda_W-\lambda_W^-)\,(\upsilon_1-\sqrt k\,\upsilon_2)(\sqrt k\,\upsilon_1+\upsilon_2),
+$$
+
+只要 $\lambda_W>\lambda_W^-$，$\chi\ge0$ 就等价于 $\upsilon_2^2\le\tfrac1{k+1}$。$\lambda_W=\lambda_W^-$ 恰在 $g=0$、$\alpha=\delta$ 时出现，那时 $\chi=0$，而本征向量不唯一。
+
+**用 $J$ 写（手工推导）。** 记 $J=\operatorname{diag}(I_k,-k)$，$\psi=(\mathbf 1;1)$，则
+
+$$
+d=\tfrac1k\operatorname{Tr}(\rho J),\qquad \chi=\tfrac1k\,\psi^{\!\top}\rho J\psi=\tfrac1{2k}\,\psi^{\!\top}(\rho J+J\rho)\psi,\qquad \psi^{\!\top}J\psi=0 .
+$$
+
+所以 $d\ge0$ 是 $\rho$ 在 $J$ 下的迹非负，$\chi\ge0$ 是同一个量沿 $J$ 的迷向向量 $\psi$ 取值非负。$k=4$ 时这里的 $J$、$\psi$ 是 J.5.18 第 7 节 (c) 的那两个限制在五格上。
+
+**恒等式（手工推导）。** 由上面的一拍：
+
+- (E1) $d'=(h+\delta)d+(k-1)c^2(b^2-g^2)=\bigl(h+\delta-c^2(b+g)\bigr)d+c^2(b+g)\chi$。
+- (E2) $\chi'=K\bigl(d+(k-1)c(b-g)\bigr)=K\bigl((1-c)d+c\chi\bigr)$。
+- (E3) $g>0$ 时，$\xi'=\xi+\dfrac{1-c}{c}\cdot\dfrac dg$。
+- (E4) $\mathfrak s'=(h+\delta)\mathfrak s-(k-1)c^2(b-g)(b+g)$，$(b-g)'=c\bigl[(b-g)\bigl(2h+(k-2)cb-cg\bigr)-g\,\mathfrak s\bigr]$。
+- (E5) $a'=h'-b'=(h-cb)^2$；$b<0$ 时它是 $(h+c\lvert b\rvert)^2$，$g$ 消掉。
+- (E6) 在 $d=-(k-1)c(b-g)$ 上（即 $\chi'=0$ 的态上），$d'=(k-1)c(b-g)\bigl(c(b+g)-(h+\delta)\bigr)$。
+
+(E3) 是 (E2) 除以 $g'=cgK$；其余是直接展开。把 (E1) 的第二种写法与 (E2) 合起来，
+
+$$
+\begin{pmatrix}d'\\ \chi'\end{pmatrix}=V\begin{pmatrix}d\\ \chi\end{pmatrix},\qquad V=\begin{pmatrix}h+\delta-c^2(b+g)&c^2(b+g)\\ (1-c)K&cK\end{pmatrix}.
+$$
+
+## 象限定理对每个 $k$ 成立
+
+J.5.18 第 1 至 4 节的证明只用到上一节的恒等式、半正定的三条推论（$b\le h$，$2g\le h+\delta$，$\delta\le h$ 时 $g\le h$）与正性；这些对每个 $k\ge2$ 成立，所以那里的论证逐步适用，只有下表的常数随 $k$ 改。用到 $k\ge2$ 的地方只有 Q0（$k=1$ 时 $(k-2)cb^2<0$）与 $\alpha\le kh$。
+
+| 位置 | $k=4$（J.5.18） | 一般的 $k$ |
+| --- | --- | --- |
+| Q0 的 $b'$ | $c(2hb+2cb^2+cg^2)$ | $c\bigl(2hb+(k-2)cb^2+cg^2\bigr)$ |
+| Q3、Q4 里 $b-g$ 的系数 | $3$ 与 $\tfrac13$ | $k-1$ 与 $\tfrac1{k-1}$ |
+| $\Upsilon$ 的定义域 | $[-\tfrac14,1]$ | $[-\tfrac1k,1]$ |
+| 引理 L 的端点 | $b=-\tfrac13$ | $b=-\tfrac1{k-1}$ |
+| 第三象限里 $\omega$ 的范围 | $(0,\tfrac13]$ | $(0,\tfrac1{k-1}]$ |
+| B3 的推论 | $g<2(1+c)\,\omega h$ | $g<\bigl(2+(k-2)c\bigr)\omega h$ |
+| B4 的分母 | $1+4c^2$ | $1+kc^2$ |
+| B5 的分母 | $1+3c^2b^2+c^2g^2$ | $1+(k-1)c^2b^2+c^2g^2$ |
+| 进入定理 (i) 的分界 | $q-1\ge6$，分母不超过 $4.002$，倍数不小于 $1.739$ | $q-1\ge2k$，分母不超过 $k+0.002$，倍数大于 $2$ |
+| 第三种轨道的权重之比的极限 | $4$ | $k$ |
+
+**引理 Q0 至 Q4（手工推导）。** 陈述与 J.5.18 第 1、2 节相同。Q0：$b\ge0$ 推出 $b'\ge0$，再设 $g>0$ 则 $b'\ge c^2g^2>0$，所以 $b\ge0$ 一直保持。Q3 (a) 的关键一步是 $\chi'\ge0$ 即 $(k-1)(b-g)\ge-d/c$，于是 $\lvert\chi\rvert\le\tfrac{1-c}cd$，常数与 $k$ 无关；(b) 对称，$\mathrm{IV}$ 里 $(k-1)(b-g)=\chi-d>\lvert d\rvert$。Q4 里 $g-b=(d-\chi)/(k-1)$，留在 $\mathrm{II}$ 要求 $(k-1)c^2(g_n^2-b_n^2)<(h_n+\delta_n)d_n$，同样压出 $g_n\to0$；收敛到不动点用的 $\Upsilon$ 见第 5 节，它在 $[-\tfrac1k,1]$ 上严格增，不动点只有有限个。
+
+**引理 L（手工推导）。** 设 $0<c<1$。不在对称线上的态一拍之后也不在对称线上。证明同 J.5.18：$\chi'=0$、$d'=0$、$b\ne g$ 推出 $c(b+g)=h+\delta$；以 $h=1$ 归一，两式解出 $g=\dfrac{2+(k-2)cb}{kc}$、$\delta=\dfrac{(2-k)+2(k-1)cb}{k}$，而 $2g\le1+\delta$ 要求 $2-c+cb\bigl((k-2)-(k-1)c\bigr)\le0$。左边对 $b$ 线性，在 $b=1$ 处是 $(1-c)\bigl(2+(k-1)c\bigr)>0$，在 $b=-\tfrac1{k-1}$ 处是 $\dfrac{(k-1)c^2-(2k-3)c+2(k-1)}{k-1}$；分子的判别式是 $(2k-3)^2-8(k-1)^2=-4k^2+4k+1<0$，所以它恒正，左边在 $[-\tfrac1{k-1},1]$ 上为正，矛盾。∎ $c=1$ 时取等只在 $b=1$，那时 $g=\delta=1$，态在对称线上。
+
+**引理 R（一拍；手工推导）。** 设 $0<c<1$。(a) 对任意 $b$，$\mathrm I$ 里不在对称线上的态一拍进入 $\operatorname{int}\mathrm I$。(b) $b\ge0$ 时，$\mathrm{III}$ 里不在对称线上的态一拍进入 $\operatorname{int}\mathrm{III}$。
+
+证明 (a)。$(d,\chi)\ne(0,0)$ 与 $c<1$ 给出 $(1-c)d+c\chi>0$，由 (E2) 与正性 $\chi'>0$。$\lvert b\rvert\ge g$ 时，(E1) 第一种写法给出 $d'\ge(h+\delta)d$：$d>0$ 时已为正；$d=0$ 时 $\chi>0$ 给出 $b>g\ge0$，$d'=(k-1)c^2(b^2-g^2)>0$。$g>\lvert b\rvert$ 时，$\chi\ge0$ 给出 $d\ge(k-1)(g-b)>0$，又 $0<b+g<2g\le h+\delta$，由 (E1) 第二种写法 $d'\ge(1-c^2)(h+\delta)d>0$。证明 (b)。同理 $\chi'<0$。$\mathrm{III}$ 里 $h\le\delta$，$b\le h\le\tfrac12(h+\delta)$，$g\le\tfrac12(h+\delta)$，所以 (E1) 第二种写法第一项的系数不小于 $(1-c^2)(h+\delta)>0$：$d<0$ 时两项一负一非正，$d'<0$；$d=0$ 时 $\chi<0$，而 $b+g=0$ 会给出 $\chi=0$，所以 $b+g>0$，$d'=c^2(b+g)\chi<0$。∎
+
+**象限定理（手工推导；第二种里“第二份胜出”一句依赖第 4 节）。** 设 $k\ge2$、$0<c<1$，态 $b\ge0$、$g>0$、不在对称线上，只用本页的一拍。轨道恰属下面三种之一。
+
+1. 某一拍进入 $\mathrm I$，那时不在对称线上；此后第一份胜出（第 3 节）。
+2. 某一拍进入 $\mathrm{III}$，那时不在两条线上；此后在有限拍内进入 $\mathfrak T$，那时也不在两条线上。$k=2,3,4,5,7$ 而 $0<c<1$ 时，以及每个 $k$ 而 $0<c<1/\sqrt k$ 时，此后第二份胜出（第 4 节的陷阱定理）；其余情形只证到此后 $\delta\ge h$，第一份不胜出。
+3. 永远停在 $\mathrm{II}$，或永远停在 $\mathrm{IV}$。这时归一的态收敛到对称线上的一点 $(1,x^*,x^*,1)$，$\Upsilon(x^*)=x^*$，轨道永不落到线上；$q_n\to1$，权重之比趋于 $k$，两份都不胜出。极限：$\tfrac12<c<1$ 时是 $x_+$；$0<c<c_{\mathrm{sn}}(k)$ 时是角点（第 5 节）；$c_{\mathrm{sn}}(k)\le c\le\tfrac12$ 时没有证明。
+
+证明同 J.5.18 第 2 节：由 Q0、正性与引理 L，$b_n\ge0$、$g_n>0$，轨道永不落到两条线上；Q1、Q2 使 $\mathrm I$ 与 $\mathrm{III}\cap\{b\ge0\}$ 吸收，Q3 排除 $\mathrm{II}$、$\mathrm{IV}$ 之间的一拍互跳；第三种是 Q4，第二种是下面的进入定理。权重之比是 $k/q$。∎
+
+**存在定理（手工推导；见证态的正性另以符号化简核对）。** 对每个 $k\ge2$ 与每个 $0<c<1$，族里有 $b\ge0$、$g>0$ 的态永远停在 $\mathrm{II}$，也有 $b\ge0$、$g>0$ 的态永远停在 $\mathrm{IV}$。
+
+证明照 J.5.18 第 3 节。以 $h=1$ 归一，$\mathcal S_{\mathrm{II}}=\{0\le b\le1,\ g>0,\ kg^2\le(1+(k-1)b)\delta,\ \delta<1,\ \chi<0\}$ 与把 $\delta<1$、$\chi<0$ 换成 $\delta>1$、$\chi>0$ 的 $\mathcal S_{\mathrm{IV}}$ 都凸；$\mathcal B_{\mathrm I}$、$\mathcal B_{\mathrm{III}}$ 在其中相对开，由 Q1、Q2 与引理 L 不交。只需每个集合里各有一拍进入 $\operatorname{int}\mathrm I$ 与一拍进入 $\operatorname{int}\mathrm{III}$ 的态。J.5.18 的见证态不能照搬：第一个相干取满（$4g^2=\delta$），$k>4$ 时违反半正定 $kg^2\le\alpha\delta$，而且它的 $g$ 是无理数；第四个的 $b-g=\tfrac1{600}c(1+c)$ 不随 $k$ 缩小，$k\ge7$ 时 $(1-c)d+c\chi>0$，一拍进不了 $\operatorname{int}\mathrm{III}$（$k=2$、$c>\tfrac15$ 时它甚至不在 $\mathrm{IV}$ 里）；下面四个是随 $k$ 取的有理态（$h=1$）。
+
+| 见证态 | $(b,g,\delta)$ | 所在象限 | 一拍之后 |
+| --- | --- | --- | --- |
+| 第一个 | $\bigl(0,\ \tfrac1{2k},\ 1-\tfrac{c^2}{16k^2}\bigr)$ | $\mathrm{II}$ | $\operatorname{int}\mathrm{III}$ |
+| 第二个 | $\bigl(0,\ \tfrac1{4k},\ 1-\tfrac{(k-1)(1+c)}{8k}\bigr)$ | $\mathrm{II}$ | $\operatorname{int}\mathrm I$ |
+| 第三个 | $\bigl(\tfrac12,\ \tfrac14,\ 1+\tfrac{c^2}{32}\bigr)$ | $\mathrm{IV}$ | $\operatorname{int}\mathrm I$ |
+| 第四个 | $\bigl(\tfrac{c^2}{100k}+\tfrac{(1+c)c}{200k(k-1)},\ \tfrac{c^2}{100k},\ 1+\tfrac{c^2}{100k}\bigr)$ | $\mathrm{IV}$ | $\operatorname{int}\mathrm{III}$ |
+
+第一个：$\chi=\tfrac{c^2}{16k^2}-\tfrac{k-1}{2k}<0$，$(1-c)d+c\chi=\tfrac{c^2}{16k^2}-\tfrac{(k-1)c}{2k}<0$，$d'\le\tfrac{c^2}{8k^2}-\tfrac{(k-1)c^2}{4k^2}=\tfrac{c^2(3-2k)}{8k^2}<0$。第二个：$d=\tfrac{(k-1)(1+c)}{8k}$，$\chi=-\tfrac{(k-1)(1-c)}{8k}<0$，$(1-c)d+c\chi=\tfrac{(k-1)(1-c)}{8k}>0$，$d'>0$。第三个：$d=-\tfrac{c^2}{32}$，$\chi>0$，$(1-c)d+c\chi>0$，$d'=c^2\bigl(\tfrac{3(k-1)}{16}-\tfrac1{32}(2+\tfrac{c^2}{32})\bigr)>0$。第四个：$d=-\tfrac{c^2}{100k}$，$\chi=\tfrac{(1-c)c}{200k}>0$，$(1-c)d+c\chi=-\tfrac{(1-c)c^2}{200k}<0$，$d'<0$。半正定的余量、象限与一拍之后的符号，另以 $k-2\ge0$ 与 $c/(1-c)>0$ 为变量化简：每个因子的系数都为正，所以对每个 $k\ge2$、$0<c<1$ 成立。连通集不能被两个不交的非空相对开集覆盖，所以 $\mathcal S_{\mathrm{II}}$ 里有既不在 $\mathcal B_{\mathrm I}$ 也不在 $\mathcal B_{\mathrm{III}}$ 的态，由象限定理与 Q3 它永远停在 $\mathrm{II}$；$\mathrm{IV}$ 同理。∎ J.5.18 的第三个见证态取 $\delta=1+\tfrac{c^2}8$，$k=2$ 时 $d'=c^2\bigl(\tfrac3{16}-\tfrac14-\tfrac{c^2}{64}\bigr)<0$，不进入 $\operatorname{int}\mathrm I$，所以这里改成 $\tfrac{c^2}{32}$。
+
+**进入定理（手工推导；“第二份胜出”依赖第 4 节）。** 设 $0<c<1$，态 $b\ge0$，在 $\mathrm{III}$ 里而不在对称线上。(i) $g>0$ 时，轨道在有限拍内进入 $\mathfrak T$，那时不在两条线上；此后第二份胜出的范围同象限定理第二种。(ii) $g=0$ 时，除非 $b=0$（那时已在 $\mathfrak T$ 里），轨道永不进入 $\mathfrak T$，但 $q_n\to\infty$，第二份胜出。
+
+证明照 J.5.18 第 4 节，B1 至 B5 换成上表的常数。B2 的 $\omega'\le c\,\omega$ 用 $\omega\le\tfrac1{k-1}$：代入 $b=g+\omega\mathfrak s$ 后要比较的左边是 $\omega\mathfrak s\bigl[(k-2)c\omega+(k-1)c^2\omega^2\bigr]+g\bigl[(k-3)c\omega+2(k-1)c^2\omega^2-1\bigr]$，第一个括号不超过 $\tfrac{c(k-2+c)}{k-1}<1$，第二个对 $\omega$ 凸，两端是 $-1$ 与 $\tfrac{(k-3)c+2c^2-(k-1)}{k-1}<0$。(i) 的末段：$q-1\ge2k$ 时 B5 的分子不小于 $q-1+0.96$、分母不超过 $k+0.002$，倍数不小于 $\tfrac{2k+0.96}{k+0.002}>2$；$q-1\le2k$ 时 $b\le g+2k\omega\to0$，倍数趋于 $2$。分界取 $2k$ 在 $k=4$ 时比 J.5.18 的 $6$ 大，两者都可以。(ii)：$q'=q^2/\bigl(1+(k-1)c^2b^2\bigr)$，$\mathrm{III}$ 里 $q\ge1+(k-1)b$，以下同 J.5.18。∎
+
+## 门槛 $\tfrac1{k+1}$
+
+**$\mathcal G_1$ 里线外的态第一份胜出（手工推导）。** 设 $0<c<1$。$\mathcal G_1=\mathrm I$ 里不在对称线上的态（$b$ 可正可负）第一份胜出。证明照 J.5.13 第 1 节 (ii) 的七步，改动如下。第二步：$\varpi=\upsilon_2/\upsilon_1=\sqrt k\,g/(\lambda_W-\delta)$；去相干之后的块是 $W_c=cW+(1-c)\operatorname{diag}(h,\delta)$，由瑞利商，$\lambda_{W_c}-\delta\ge c(\lambda_W-\delta)+(1-c)\upsilon_1^2d$，而 $\mathcal G_1$ 里 $\upsilon_1^2\ge\tfrac k{k+1}$、$\lambda_W-\delta\le\alpha\le kh$，所以 $\varpi'\le\varpi/\bigl(1+(1-c)(1-q)/((k+1)c)\bigr)$。第三步：$\sqrt k\,g\le kh\varpi$，$q'\le q^2+k^2c^2\varpi^2$。第五步：紧集是 $[-\tfrac1{k-1},1]\times[0,1]\times[0,1]$，极限点上 $d=0$、$b-g=\chi/(k-1)\ge0$，而 $0=d'=(k-1)c^2(b+g)(b-g)$ 给出 $b=g$。第六步用第 5 节的 $\Upsilon$。第七步：$V$ 趋于 $L(x^*)/(1+kc^2x^{*2})$，其中
+
+$$
+L(x)=\begin{pmatrix}2-2c^2x&2c^2x\\ (1-c)\bigl(2+(k-1)cx\bigr)&c\bigl(2+(k-1)cx\bigr)\end{pmatrix};
+$$
+
+不动点上 $1+kc^2x^2=c\bigl(2+(k-1)cx\bigr)$，而 $\det\bigl(c(2+(k-1)cx)I-L(x)\bigr)=-2c^2x(1-c)\bigl(2+(k-1)cx\bigr)<0$（$x>0$），所以佩龙根大于 $1$；$x^*=0$ 时 $d$ 的倍数趋于 $2$。∎
+
+**每拍的倍率（手工推导）。** 设 $(k+2)c^2<1$。$\mathcal G_1$ 里 $d>0$、$\delta>0$ 的态有 $\Phi_{\mathrm{lo}}'\ge m_{\mathrm{lo}}\Phi_{\mathrm{lo}}$，$m_{\mathrm{lo}}=\tfrac{2(1-c^2)}{1+kc^2}>1$。证明（$h=1$）：$b+g\ge0$ 时 (E1) 第二种写法与 $\chi\ge0$ 给出 $d'\ge(1+\delta-2c^2)d$；$b+g<0$ 时 $\lvert b\rvert>g$，第一种写法给出 $d'\ge(1+\delta)d$；$g^2\le\delta$ 给出 $\delta'\le\delta(\delta+kc^2)$。比值 $\tfrac{1+\delta-2c^2}{\delta+kc^2}$ 对 $\delta$ 的导数与 $(k+2)c^2-1$ 同号，在 $0<\delta\le1$ 上最小值在 $\delta=1$ 取到，就是 $m_{\mathrm{lo}}$，而 $m_{\mathrm{lo}}>1$ 恰是 $(k+2)c^2<1$。由 $\Phi_{\mathrm{lo}}=(1-q)/q$，$q_n\le1/(1+m_{\mathrm{lo}}^n\Phi_{\mathrm{lo},0})$；$d=0$ 的态先走一拍；$\delta=0$ 时 $q$ 恒为零。$k=4$ 时这是 J.5.18 第 6 节第一段的倍率；$k=7$ 时条件是 $c<\tfrac13$，例如 $c=\tfrac3{10}$ 时 $m_{\mathrm{lo}}=\tfrac{182}{163}$。J.5.18 那里的判据 $u<u_*$ 属于 J.5 的两份模型，一般的 $k$ 不用它。
+
+**$\mathcal G_2$（手工推导）。** J.5.13 第 1 节的 $\mathcal G_2=\{b\le0,\ \delta\le h,\ g^2\le\lvert b\rvert(a-\delta)\}$ 就是 $\{\delta\le h\}\cap\{aI_2\succeq W\}$（$aI_2-W$ 的对角元是 $-kb$ 与 $a-\delta$，行列式是 $k\bigl(\lvert b\rvert(a-\delta)-g^2\bigr)$），对每个 $k\ge2$、$0<c\le1$ 前向不变：去相干之后 $W_c\preceq(h-cb)I_2$，平方之后 $W'\preceq a'I_2$；$b^2-g^2\ge-\lvert b\rvert d$ 给出 $d'\ge\bigl(h+\delta-(k-1)c^2\lvert b\rvert\bigr)d\ge0$。以 $h=1$、$b=-\beta$ 读，$\delta'-qh'=-q(1-q)+c^2\bigl(g^2(k-q)-(k-1)\beta^2q\bigr)$；$q\le k\beta$ 时用半正定 $g^2\le(1-(k-1)\beta)q/k$，$q>k\beta$ 时用 $\mathcal G_2$ 的条件，两种都给出 $\delta'-qh'\le-(1-c^2)q(1-q)$。又 $h'\le\bar h_k=1+\tfrac1{k-1}+\tfrac1k\le\tfrac52$，所以
+
+$$
+q'\le q-\frac{(1-c^2)\,q(1-q)}{\bar h_k},
+$$
+
+$q_n\to0$，第一份胜出。$k=4$ 时 J.5.13 用的是 $h'<2$。
+
+**门槛定理，块的说法（手工推导）。** 设 $k\ge2$、$0<c<1$。若块 $W$ 的最大本征值是单根，它的单位本征向量在第二份上的权重 $\upsilon_2^2<\tfrac1{k+1}$，且 $d\ge0$，则第一份胜出。证明：由第 1 节，$\chi>0$，态在 $\mathcal G_1$ 里而不在两条线上（对称线上 $\chi=0$，翻转的线上 $\chi\le0$），由本节第一段第一份胜出。∎
+
+**单根的要求与 $\tfrac1{k+1}$ 都不能放宽（手工推导）。** 单根的要求：$g=0$、$\alpha=\delta$ 时 $W=\delta I_2$，可以取权重为零的本征向量；$d=0$ 时这就是角点 $I_{k+1}/(k+1)$，它在对称线上，两份都不胜出。所以这一条应读作“每个最大本征向量的权重都小于 $\tfrac1{k+1}$”。$\tfrac1{k+1}$ 不能改大：对称线上 $b>0$ 的态有 $W(\sqrt k,1)^{\!\top}=(h+kb)(\sqrt k,1)^{\!\top}$，另一个本征值是 $a<h+kb$，所以最大本征值是单根，权重恰是 $\tfrac1{k+1}$，$d=0$，权重之比恒为 $k$。$\tfrac12<c<1$ 时即使另要求 $d>0$ 也不能改大：存在定理里永远停在 $\mathrm{II}$ 的轨道有 $d_n>0$、$\chi_n<0$，权重大于 $\tfrac1{k+1}$；由引理 Q4 与角点在 $c>\tfrac12$ 时排斥（第 5 节），归一的态收敛到对称线上的 $(1,x_+,x_+,1)$，$x_+>0$，那里最大本征值是单根、权重是 $\tfrac1{k+1}$，由连续性权重趋于 $\tfrac1{k+1}$；这些态都不胜出，所以对每个 $t>\tfrac1{k+1}$ 都有 $d>0$、权重小于 $t$ 而不胜出的态。$c\le\tfrac12$ 时这一加强没有证明：第三种轨道的极限可能是角点，那里 $W$ 的两个本征值相等。
+
+**门槛定理，$U$ 的说法（手工推导）。** 设 $k\ge2$、$0<c<1$，$U=\delta/\Lambda$。$U<\tfrac1{k+1}$ 推出第一份胜出，$\tfrac1{k+1}$ 不能改大。证明：$\Lambda=\max(a,\lambda_W)$。(i) $\lambda_W\ge a$：$(k+1)\delta<\lambda_W\le\alpha+\delta$，所以 $k\delta<\alpha\le kh$，$d>0$，且 $\alpha\ne\delta$，$\lambda_W>\lambda_W^-$；由 J.5.18 第 7 节 (a)（证明只用分块与半正定，对任何格数成立），每个最大本征向量在第二份上的权重不超过 $\delta/\Lambda=U<\tfrac1{k+1}$，由块的说法第一份胜出。(ii) $a>\lambda_W$：$W\preceq aI_2$ 给出 $b\le0$，$\alpha\ge0$ 给出 $\lvert b\rvert\le a/k$，所以 $h\ge\tfrac{k-1}ka$；$\delta<\tfrac a{k+1}\le\tfrac{k-1}ka\le h$（用到 $k\le k^2-1$），所以 $q<1$，态在 $\mathcal G_2$ 里，$q_n\to0$。$\delta=0$ 时 $q$ 恒为零。锐利：$\psi\psi^{\!\top}/(k+1)$ 有 $U=\tfrac1{k+1}$，在对称线上，两份都不胜出。∎
+
+## 陷阱区域
+
+**陷阱区域前向不变（手工推导）。** $\mathfrak T$ 对每个 $k\ge2$、$0<c\le1$ 前向不变。以 $h=1$ 读，$\delta'-h'=\delta^2-1+(k-1)c^2(g^2-b^2)\ge0$；又 $g'\mp b'=c\,P_\mp$，
+
+$$
+P_-=g(1+\delta)-2b-c(g-b)\bigl(g-(k-2)b\bigr),\qquad P_+=g(1+\delta)+2b+c(g+b)\bigl(g+(k-2)b\bigr),
+$$
+
+二者对 $c$ 仿射，只需看 $c=0$ 与 $c=1$。$c=0$ 时都不小于 $2(g-\lvert b\rvert)\ge0$。$c=1$ 时：$b\ge0$ 而 $g\le1$，$P_-\ge(g-b)\bigl(2-g+(k-2)b\bigr)\ge0$；$b\ge0$ 而 $g>1$，由 $\delta\ge g^2$，$P_-\ge(1-b)\bigl(1+(k-2)b\bigr)\ge0$；$b=-\beta<0$ 时 $\delta\ge\max(1,kg^2)\ge g$，$P_-=g\bigl(1-(k-1)\beta\bigr)+\beta\bigl(2-(k-2)\beta\bigr)+g(\delta-g)\ge0$。$P_+$ 在 $b\ge0$ 时各项非负；$b=-\beta<0$ 而 $g\ge(k-2)\beta$ 时各因子非负，$\beta\le g<(k-2)\beta$ 时 $P_+\ge(g-\beta)\bigl(2-(k-3)\beta\bigr)\ge\tfrac{k+1}{k-1}(g-\beta)\ge0$。$k=4$ 时这是 J.5.13 第 1 节的证明。
+
+**陷阱定理（陈述）。** 设 $0<c<1$，态在 $\mathfrak T$ 里而不在两条线上（包括 $\delta=h$ 而 $g>\lvert b\rvert$ 的边界点），只用本页的一拍。第二份胜出。下面对每个 $k$ 与 $0<c<1/\sqrt k$ 给出手工证明，对 $k=2,3,5,7$ 与每个 $0<c<1$ 给出计算机辅助的证明（$k=4$ 是 J.5.13 第 3 节）；其余情形没有证明。
+
+**$c<1/\sqrt k$ 的证明（手工推导）。** 以 $h=1$ 读，$q=\delta$，
+
+$$
+\delta'-q\,h'=(\delta-1)(\delta-kc^2g^2)+(k-1)c^2\delta\,(g^2-b^2).
+$$
+
+$\mathfrak T$ 里第二项非负；$g^2\le\delta$ 给出 $\delta-kc^2g^2\ge\delta(1-kc^2)$，$b^2\le g^2\le\delta$ 给出 $h'\le1+kc^2\delta$，所以 $q'-q\ge\varphi(q)=\dfrac{(q-1)q(1-kc^2)}{1+kc^2q}$。$kc^2<1$ 时 $\varphi$ 在 $q>1$ 上为正、在 $q\ge1$ 上递增（导数的分子是 $(1-kc^2)(kc^2q^2+2q-1)$），$q$ 不减，所以 $q_n\to\infty$；$\delta=h$ 的边界点一拍之后 $\mathfrak s'=(k-1)c^2\mathfrak n>0$。$k=4$ 时这是 J.5.13 第 3 节 $c<\tfrac12$ 的证明。
+
+**越界（精确计算）。** $kc^2=1$ 时 $\varphi\equiv0$，这条论证不给出增量；$kc^2>1$ 时 $q$ 确实可以下降：$(b,g,\delta)=(1,1,1+t)$、$0<t<kc^2-1$ 时 $q'-q$ 的分子是 $t(1+t-kc^2)<0$。例如 $k=7$、$c=\tfrac12$、$(1,1,\tfrac32)$：$q=\tfrac32$，$q'=\tfrac{16}{11}$。所以 $c\ge1/\sqrt k$ 时要用势函数 $\mathfrak P$，不能只看 $q$。
+
+**$k=7$ 的陷阱定理（计算机辅助的证明）。** 设 $0<c<1$。取 J.5.13 第 3 节的 $\mathfrak P=\mathfrak s/h+\kappa_{\mathfrak T}(c)\,\mathfrak n/h^2$，常数换成
+
+$$
+\begin{aligned}
+\kappa_{\mathfrak T}(c)&=\tfrac34(k-1)c^2,\quad \mathfrak m(c)=\tfrac{13}{12}\qquad\bigl(0<c\le\tfrac12\bigr),\\
+\kappa_{\mathfrak T}(c)&=\tfrac{k-1}4(4c-c^2-1),\quad \mathfrak m(c)=1+\tfrac16\eta\qquad\bigl(\tfrac12\le c<1\bigr),
+\end{aligned}
+$$
+
+$k=7$ 时 $\kappa_{\mathfrak T}=\tfrac92c^2$ 与 $\tfrac32(4c-c^2-1)$，两段在 $c=\tfrac12$ 相接（$\kappa_{\mathfrak T}=\tfrac98$，$\mathfrak m=\tfrac{13}{12}$）。$k=7$ 时 $\mathfrak T$ 里每个 $h>0$ 的态一拍之后 $\mathfrak P'\ge\mathfrak m(c)\,\mathfrak P$。$\mathfrak T$ 里 $0\le\mathfrak P\le(1+\kappa_{\mathfrak T})q-1$，$\mathfrak P=0$ 恰在两条线上，所以线外的态 $q_n\ge(\mathfrak m^n\mathfrak P_0+1)/(1+\kappa_{\mathfrak T})\to\infty$，第二份胜出。
+
+**化简（手工推导）。** 与 J.5.13 第 3 节相同，只换常数。半正定写成 $k\mathfrak n\le\bigl(1+(k-1)b\bigr)\mathfrak s+(1-b)(1+kb)$，它给出 $\mathfrak n\le\tfrac1k\bigl(1+(k-1)b\bigr)q-b^2\le q$（两者之差是 $\tfrac{k-1}k(1-b)q+b^2$），所以 $\mathfrak P\le(1+\kappa_{\mathfrak T})q-1$。以 $h=1$ 读，
+
+$$
+\mathfrak s'=\mathfrak s(\mathfrak s+2)+(k-1)c^2\mathfrak n,\qquad \mathfrak n'=c^2\Bigl(\mathfrak n\bigl((2+(k-1)cb)(2+(k-3)cb)-c^2\mathfrak n\bigr)+g^2\mathfrak s\bigl(2(2+(k-1)cb)+\mathfrak s\bigr)\Bigr).
+$$
+
+$\mathfrak R=h'^2(\mathfrak P'-\mathfrak m\mathfrak P)$ 对 $\mathfrak s$ 是二次的，$\mathfrak s^2$ 的系数 $h'+\kappa_{\mathfrak T}c^2g^2>0$，所以只需在端点上证 $\mathfrak R\ge0$ 与 $\partial_{\mathfrak s}\mathfrak R\ge0$。三片：第一片 $-\tfrac1k\le b\le1$、$0\le k\mathfrak n\le(1-b)(1+kb)$、端点 $\mathfrak s=0$；第二片 $-\tfrac1k\le b\le1$、半正定取等、$\mathfrak s\ge0$；窄条 $-\tfrac1{k-1}<b<-\tfrac1k$、半正定取等。两段 $c$、三片、每片两条，共十二个多项式不等式。
+
+**证书（计算机辅助的证明）。** 十二个多项式不等式由两套各自独立写成的程序分别证出。第一套把有界的变量换成 $[0,\infty)$ 上的变量（$c=\tfrac w{2(1+w)}$ 或 $\eta=\tfrac w{2(1+w)}$，$b=1-\tfrac{(k+1)v}{k(1+v)}$，窄条 $b=-\tfrac1k-\tfrac v{k(k-1)(1+v)}$，第一片 $k\mathfrak n=\tfrac z{1+z}(1-b)(1+kb)$），乘上在区域上恒正的分母，得到的十二个多项式有 $75$ 到 $204$ 项；其中十一个的系数全非负，第十二个（$\tfrac12\le c<1$ 段第一片的 $\partial_{\mathfrak s}\mathfrak R$）有两个负系数，把 $v$ 在 $1$ 处劈开之后两块的系数全非负（乘以 $(1+v)^2$ 之后系数也全非负）。第二套直接由一拍构造多项式，用 $[0,1]^3$ 上的线性参数展开成 Bernstein 系数（精确分数），不够时在中点用 de Casteljau 二分：十一个不需要二分，同一个第十二个需要三片叶子。两套都在随机的有理点上核对换元前后相等。依赖：上面的手工化简（递推、凸性与三片覆盖），以及程序正确实现了所述算法；算术只用精确的有理数，不用浮点，不是形式验证，程序不在书库里。
+
+**改坏的常数（精确计算）。** 把 $\mathfrak m$ 加大、把 $\kappa_{\mathfrak T}$ 乘以 $3$ 或除以 $10$，两套程序都不再证出；下表每一行有一个精确的有理反例态（$k=7$，$h=1$），一拍之后真的违反不等式，所以拒绝不是方法太弱造成的。
+
+| 改法 | $c$ | 反例态 $(b,g,\delta)$ | 一拍的 $\mathfrak P'/(\mathfrak m\mathfrak P)$（向上舍入） |
+| --- | --- | --- | --- |
+| $\mathfrak m=1+\tfrac14\eta$ | $\tfrac12$ | $(1,1,1+10^{-8})$ | $0.97705$ |
+| $\mathfrak m=1+\tfrac14\eta$ | $\tfrac35$ | $(1,1,1+10^{-8})$ | $0.97803$ |
+| $\mathfrak m=\tfrac{23}{20}$ | $\tfrac12$ | $(1,1,1+10^{-8})$ | $0.95581$ |
+| $\kappa_{\mathfrak T}$ 乘以 $3$ | $\tfrac9{10}$ | $(\tfrac{99999}{10^5},\tfrac{999991}{10^6},1)$ | $0.83112$ |
+| $\kappa_{\mathfrak T}$ 除以 $10$ | $\tfrac9{10}$ | $(1,1,1+10^{-8})$ | $0.36610$ |
+| $\kappa_{\mathfrak T}$ 乘以 $3$ | $\tfrac25$ | $(\tfrac{99999}{10^5},\tfrac{999991}{10^6},1)$ | $0.71405$ |
+| $\kappa_{\mathfrak T}$ 除以 $10$ | $\tfrac25$ | $(1,1,1+10^{-8})$ | $0.89165$ |
+
+**其余的 $k$（计算机辅助的证明；精确计算）。** 同一组式子（同样的 $\tfrac{13}{12}$ 与 $\tfrac16$）对 $k=2,3,5$ 也由两套程序证出；$k=4$ 用 J.5.13 第 3 节的常数，两套程序也都证出。$k=12$ 用这组式子不成立：$c=\tfrac12$ 时下面的 $\mathfrak q_1=\tfrac{1007}{1024}<1$；别的常数没有试。
+
+**这一族势函数的极限（精确计算）。** 把 $\kappa_{\mathfrak T}$ 换成任意正数 $\kappa$，沿 J.5.13 第 3 节“常数能有多好”的两条逼近 $\psi$ 的路径，一拍的比值 $\mathfrak P'/\mathfrak P$ 的极限是
+
+$$
+\mathfrak q_1(\kappa)=\frac{2Z_k+\kappa c^2\bigl(4+2(k-1)c\bigr)}{Z_k^2},\qquad \mathfrak q_2(\kappa)=\frac{(k-1)c^2Z_k/\kappa+c^2\bigl(2+(k-3)c\bigr)\bigl(2+(k-1)c\bigr)}{Z_k^2},\qquad Z_k=1+kc^2,
+$$
+
+前者随 $\kappa$ 增，后者随 $\kappa$ 减。两者相等时的值是 $\bar{\mathfrak m}(c)=1+\tfrac2{k+1}\eta+O(\eta^2)$（$k=4$ 时与 J.5.13 相同，$k=7$ 时是 $1+\tfrac14\eta+\tfrac1{32}\eta^2+O(\eta^3)$），所以 $\mathfrak m$ 的一阶系数不能超过 $\tfrac2{k+1}$，$k=7$ 时本页取的 $\tfrac16$ 小于这个上限 $\tfrac14$。$\mathfrak q_1\ge1$ 当且仅当 $\kappa\ge\kappa_{\mathrm{lo}}=\dfrac{Z_k(kc^2-1)}{c^2(4+2(k-1)c)}$；记 $Y_k=1+(2k-4)c^2-4(k-2)c^3+(4k-3)c^4$，$Y_k>0$ 时 $\mathfrak q_2\ge1$ 当且仅当 $\kappa\le\kappa_{\mathrm{hi}}=(k-1)c^2Z_k/Y_k$。$\kappa_{\mathrm{lo}}>\kappa_{\mathrm{hi}}$ 的 $c$ 上，这一族里每个势函数都在 $\mathfrak T$ 里有一拍之后变小的态，更谈不上乘以大于 $1$ 的倍率。精确的例子：
+
+- $k=20$、$c=\tfrac{17}{50}$：$Y_{20}=\tfrac{21004317}{6250000}>0$，$\kappa_{\mathrm{lo}}=\tfrac{30176}{13583}>\kappa_{\mathrm{hi}}=\tfrac{5051720}{2333813}$；对 $\kappa=\tfrac1{10},1,2,3,10,1000$、$\kappa_{\mathrm{lo}}$、$\kappa_{\mathrm{hi}}$ 与两者的中点，各有 $\mathfrak T$ 里精确的有理态一拍之后 $\mathfrak P'<\mathfrak P$（例如 $\kappa=1$ 时态 $(1,1,\tfrac{101}{100})$ 的比值小于 $0.7854$）。
+- $k=30$、$c=\tfrac3{10}$：$\kappa_{\mathrm{lo}}=\tfrac{3145}{963}>\kappa_{\mathrm{hi}}=\tfrac{96570}{39637}$。
+- $k=100$、$c=\tfrac14$：$\kappa_{\mathrm{lo}}=\tfrac{1218}{107}>\kappa_{\mathrm{hi}}=\tfrac{11484}{2221}$。
+
+**大 $k$（手工推导）。** $Y_k>0$ 时 $\kappa_{\mathrm{lo}}-\kappa_{\mathrm{hi}}$ 与 $(kc^2-1)Y_k-(k-1)c^4\bigl(4+2(k-1)c\bigr)$ 同号，后者作为 $k$ 的多项式首项是 $2k^2c^4(1-2c)(1-c)$。所以对每个固定的 $0<c<\tfrac12$，$k$ 足够大时 $\kappa_{\mathrm{lo}}>\kappa_{\mathrm{hi}}$，这一族势函数在那个 $c$ 上失效。取 $c=\tfrac{17}{50}$ 可以对每个 $k\ge20$ 直接看出：这时 $Y_k=\tfrac{199121k}{1562500}+\tfrac{5074637}{6250000}>0$，上面的式子乘以 $15625000000$ 等于 $88198176k^2-1075878507k-11993368200$，它在 $k=20$ 处为正、在 $k\ge20$ 上递增，所以对每个 $k\ge20$，$c=\tfrac{17}{50}$ 处 $\kappa_{\mathrm{lo}}>\kappa_{\mathrm{hi}}$；$k\ge9$ 时 $\tfrac{17}{50}>1/\sqrt k$，这个 $c$ 在手工证明的范围之外。
+
+**说明。** 这只排除了 J.5.13 那一族势函数，不说明陷阱定理在那里不成立。两条路径的极限只是必要条件：$k\le19$ 时它们不构成阻碍（第 8 节），但这也不保证那一族可用。除 $k=2,3,4,5,7$ 以外，$c\ge1/\sqrt k$ 的陷阱定理都没有证明（第 9 节）。
+
+## 对称线上的不动点与鞍结点
+
+**线上的映射（手工推导）。** 对称线与翻转的对称线在一拍下不变。以 $h=1$ 归一，它们上的态由 $x=b/h$ 定（翻转的线上 $g=-b$），一拍是
+
+$$
+\Upsilon(x)=\frac{cx\bigl(2+(k-1)cx\bigr)}{1+kc^2x^2},\qquad \Upsilon'(x)=\frac{2c(1-cx)(1+kcx)}{(1+kc^2x^2)^2},
+$$
+
+定义域是 $[-\tfrac1k,1]$（翻转的线是 $[-\tfrac1k,0]$），在那里 $1+kcx\ge1-c>0$，$\Upsilon$ 严格增。非零不动点满足 $kc^2x^2-(k-1)c^2x+(1-2c)=0$，
+
+$$
+x_\pm=\frac{(k-1)c\pm\sqrt{(k-1)^2c^2+8kc-4k}}{2kc}.
+$$
+
+$c=\tfrac12$ 时两个根是 $0$ 与 $\tfrac{k-1}k$，$c=1$ 时是 $1$ 与 $-\tfrac1k$。
+
+**鞍结点（手工推导）。** 非零不动点存在当且仅当 $(k-1)^2c^2+8kc-4k\ge0$，即 $c\ge c_{\mathrm{sn}}(k)=\dfrac{2\sqrt k}{(\sqrt k+1)^2}$；$\tfrac12-c_{\mathrm{sn}}(k)=\dfrac{(\sqrt k-1)^2}{2(\sqrt k+1)^2}>0$。例如 $c_{\mathrm{sn}}(4)=\tfrac49$，$c_{\mathrm{sn}}(7)=\tfrac{4\sqrt7-7}9=0.398111\ldots$。$c_{\mathrm{sn}}(k)<c<\tfrac12$ 时 $0<x_-<x_+$；$\tfrac12<c<1$ 时 $x_-$ 落在翻转的线上，$-\tfrac1k<x_-<0$（二次式在 $-\tfrac1k$ 处是 $(1-c)^2>0$，在 $0$ 处是 $1-2c<0$）。$c=c_{\mathrm{sn}}(k)$ 时二重根是 $x=\tfrac{k-1}{2k}$。对称线上 $x\ge0$ 的态最大本征值是 $h+kb$，占全迹的 $\Lambda/\operatorname{Tr}\rho=\tfrac{1+kx}{k+1}$，在二重根处恰是 $\tfrac12$：对每个 $k$，鞍结点处的二重不动点都是最大本征值占全迹一半的态。
+
+**角点（手工推导）。** 角点处归一的一拍在 $(b,g,\delta)$ 里的雅可比矩阵是 $\operatorname{diag}(2c,2c,2)$，与 $k$ 无关：沿线的乘子是 $\Upsilon'(0)=2c$，横向的两个是 $2c$ 与 $2$。所以 $\tfrac12<c<1$ 时角点排斥，$g>0$ 的轨道不收敛到它，第三种轨道的极限是 $(0,1]$ 上唯一的非零不动点 $x_+$；$0<c<c_{\mathrm{sn}}(k)$ 时 $[0,1]$ 上只有不动点 $0$，极限是角点。
+
+**横向的乘子（手工推导）。** $d$、$\chi$ 在对称线上为零，$(d',\chi')=V(d,\chi)$（第 1 节），所以不动点 $x\ne0$ 处横向的线性化是 $M=L(x)/(1+kc^2x^2)$，$L(x)$ 见第 3 节。在不动点上
+
+$$
+\det(I-M)=-\frac{2x(1-c)}{2+(k-1)cx},\qquad \det L(x)=2c(1-cx)\bigl(2+(k-1)cx\bigr),\qquad \det M=\frac{2-2cx}{c\bigl(2+(k-1)cx\bigr)}.
+$$
+
+对称线上的 $x_\pm>0$：$\det(I-M)<0$，所以 $M$ 的两个本征值是实数、分在 $1$ 的两侧，又 $\det L(x)>0$，两个都为正；一个大于 $1$、一个小于 $1$，对每个 $k$ 都是横向的鞍点。翻转的线上的 $x_-<0$（$\tfrac12<c<1$）：$\det(I-M)>0$，$\det M>1$，迹为正。本征值是复数时，模的平方是 $\det M>1$；是实数时，积与和都为正，两个都为正，又在 $1$ 的同侧而积大于 $1$，所以两个都大于 $1$。所以那里横向排斥。
+
+**$k=7$ 的乘子（`NUM`）。** 下表的小数是精确值截断到六位；翻转的线上的点那一栏写“—”，那里最大本征值不是 $h+kb$。横向的乘子另用完整的 $3\times3$ 雅可比矩阵的本征值核对，一致。
+
+| $c$ | 不动点 | $x$ | $\Lambda/\operatorname{Tr}\rho$ | 沿线 $\Upsilon'$ | 横向乘子 |
+| --- | --- | --- | --- | --- | --- |
+| $\tfrac3{10}$ | 角点 | $0$ | $\tfrac18$ | $0.6$ | $0.6$，$2$ |
+| $\tfrac9{20}$ | 角点 | $0$ | $\tfrac18$ | $0.9$ | $0.9$，$2$ |
+| $\tfrac9{20}$ | $x_+=\tfrac{27+\sqrt{449}}{63}$ | $0.764914$ | $0.794300$ | $0.601299$ | $0.505433$，$1.418496$ |
+| $\tfrac9{20}$ | $x_-=\tfrac{27-\sqrt{449}}{63}$ | $0.092228$ | $0.205699$ | $1.086894$ | $0.954206$，$1.985058$ |
+| $\tfrac12$ | 角点 | $0$ | $\tfrac18$ | $1$ | $1$，$2$ |
+| $\tfrac12$ | $x_+=\tfrac67$ | $0.857142$ | $\tfrac78$ | $\tfrac7{16}$ | $0.383408$，$1.304091$ |
+| $\tfrac35$ | 角点 | $0$ | $\tfrac18$ | $1.2$ | $1.2$，$2$ |
+| $\tfrac35$ | $x_+=\tfrac{9+2\sqrt{29}}{21}$ | $0.941444$ | $0.948763$ | $0.247408$ | $0.227890$，$1.181001$ |
+| $\tfrac35$ | $x_-=\tfrac{9-2\sqrt{29}}{21}$（翻转的线） | $-0.084301$ | — | $0.785924$ | $1.040397$，$1.984044$ |
+| $\tfrac9{10}$ | 角点 | $0$ | $\tfrac18$ | $1.8$ | $1.8$，$2$ |
+| $\tfrac9{10}$ | $x_+=\tfrac{27+\sqrt{1289}}{63}$ | $0.998454$ | $0.998647$ | $0.030063$ | $0.029656$，$1.027841$ |
+| $\tfrac9{10}$ | $x_-=\tfrac{27-\sqrt{1289}}{63}$（翻转的线） | $-0.141311$ | — | $0.179658$ | $1.023341$，$1.978882$ |
+
+## $k=7$：八格的 $7+1$ 分法与第 39 章的量
+
+**这只是代数上的对应（解释）。** 下表左列是本页的量在 $k=7$ 时的值或式子，中列是第 39 章 [§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md#sec-ch39-indra-taiji-klein64-monad-complete-geometric-picture)上式子相同或取值相同的量，右列是它所在的小节。本页的结论不依赖第 39 章，这些对应也不给第 39 章的任何断言增加证据层级。$k=7$ 的族不在 J.5 的两份接法里（第 1 节），所以这里的八格是本页的 $7+1$ 分法，不是 J.5 的 $4+4$。表中以 $\operatorname{Tr}\rho=7h+\delta=1$ 归一；$\nu$ 是对称线上的混合参数，与 J.5 的 $\eta=1-c$ 无关。
+
+| 本页（$k=7$） | 第 39 章 | 小节 |
+| --- | --- | --- |
+| $J=\operatorname{diag}(I_7,-7)=I_8-8e_8e_8^{\!\top}$，$\operatorname{Tr}J=0$：八格按 $7+1$ 分 | 器官 4 的 `7 + 1 = 8` 破缺躯干 | [§39.14.2](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md#sec-ch39-44-2) |
+| $\mathfrak s=\delta-h=\tfrac{8\delta-1}7$，所以 $\max(0,\mathfrak s)=\hat g(\delta)$ | $\hat g(\kappa)=\max\bigl(0,\tfrac{8\kappa-1}7\bigr)$ | [§39.14.2](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md#sec-ch39-44-2) |
+| 对称线上 $x\ge0$ 时 $x=\tfrac{8\Lambda-1}7=\hat g(\Lambda)$ | 同一个 $\hat g$ | [§39.14.2](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md#sec-ch39-44-2) |
+| 对称线上的态 $\rho=(1-\nu)\tfrac18\psi\psi^{\!\top}+\nu\tfrac18I_8$（$0\le\nu\le1$，$x=1-\nu$）的本征值是 $1-\tfrac78\nu$（单根）与 $\tfrac\nu8$（七重） | $\lambda_{\min}\bigl(\mathbf\Omega_{\mathrm{uni}}(\eta)\bigr)=\tfrac\eta8$（$\eta\in(0,1]$），$\eta=\tfrac13$ 时 $\tfrac1{24}$ | [§39.14.2](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md#sec-ch39-44-2)，[§39.14.3](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md#sec-ch39-44-3) |
+| 角点 $\nu=1$：$\rho=I_8/8$，$\operatorname{Tr}\rho^2=\tfrac18$，$1-\operatorname{Tr}\rho^2=\tfrac78$ | $\eta=1$ 时 $\mathcal P_{\min}=\tfrac18$、$S_{\max}=\tfrac78$，底板 $\mathcal P(1)=\tfrac18$ | [§39.14.2](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md#sec-ch39-44-2)，[§39.14.3](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md#sec-ch39-44-3) |
+| 鞍结点的二重不动点 $x=\tfrac37$（$\nu=\tfrac47$）：$\Lambda=\tfrac12=1-\Lambda$ | 自对偶核 $\kappa^*=1-\kappa^*=\tfrac12$ | [§39.14.1](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md#sec-ch39-44-1)，[§39.14.3](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md#sec-ch39-44-3) |
+
+第二、三行是同一个仿射式 $t\mapsto\tfrac{8t-1}7$ 用在两个不同的量上：它把 $\tfrac18$（平的八格态每一格的值）送到 $0$，把 $1$ 送到 $1$。第四至六行都在本页的对称线上，第三种轨道收敛到的正是这条线上的点（第 2 节），而 $k=7$ 的鞍结点出现在 $c=c_{\mathrm{sn}}(7)=0.398111\ldots$。表里的每一项都是代数恒等或取值相同；第 39 章那些量的定义与证据以那一页为准。
+
+## 三个顶点标架里的等幅向量
+
+**三个标架里的等幅向量（精确枚举）。** 在 J.5 的一叶（四维）里，轴标架、偶的半整标架与奇的半整标架是三个正交标架。称单位向量在某个标架里“$m$ 格等幅”，若它在那个标架里恰有 $m$ 个坐标不为零且绝对值相等。逐个精确核对：
+
+- (i) 二十四个顶点向量（三个顶点标架的成员）各在自己的标架里 $1$ 格等幅，在另两个标架里 $4$ 格等幅。
+- (ii) 二十四个根向量 $(\pm e_a\pm e_b)/\sqrt2$（三个根标架的成员）在三个标架里都是 $2$ 格等幅。
+- (iii) 在轴标架里 $m$ 格等幅的单位向量共 $8+24+32+16=80$ 个（$m=1,2,3,4$）；其中在另两个标架里也各自“若干格等幅、其余为零”的恰好 $48$ 个，即 $m=1,2,4$ 的全部 $8+24+16$ 个。$m=3$ 的 $32$ 个都不是：它们与 $\tfrac12(\pm1,\pm1,\pm1,\pm1)$ 的内积是 $\pm\tfrac1{2\sqrt3}$ 或 $\pm\tfrac3{2\sqrt3}$，都不为零，而一个标架里四个坐标都不为零时，等幅要求每个坐标的平方是 $\tfrac14$。若要求三个标架里的 $m$ 相同，只剩 (ii) 的 $24$ 个。
+
+**对本页的意义（解释）。** 本页的族把第一份的方向 $\mathbf 1/\sqrt k$ 放在轴标架的 $k$ 格上。放进 J.5 的两份模型（$k\le4$）并且在三个顶点标架里都保持“若干格等幅”形状的，按 (iii) 只有 $k=1,2,4$ 三种，对应的门槛 $\tfrac1{k+1}$ 是 $\tfrac12$、$\tfrac13$、$\tfrac15$；$k=1$ 不在本页的定理里（它们要求 $k\ge2$），$k=3$ 的方向在另两个标架里不再是等幅的。这只是形状的计数：本页的定理只管轴标架的一拍，不说其余标架的一拍对这些族做什么。
+
+## 数值（`NUM`）
+
+- 一拍的不等式（第 1 至 4 节）：$k=2,3,5,7,12$ 上偏向边界的精确有理数抽样（$b=0,1$，$b\to-\tfrac1{k-1}$，$b=-\tfrac1k$，$d=0$，$\chi=0$，相干取满，$g=\lvert b\rvert$ 附近，$\psi$ 附近，按象限、$\mathfrak T$ 与 $\mathcal G_2$ 定向生成；$c$ 取到 $10^{-9}$ 与 $1-10^{-9}$、$\tfrac12$ 附近、$1/\sqrt k$ 与 $1/\sqrt{k+2}$ 附近），每个 $k$ 主跑六十万个态：Q0 至 Q4 里的不等式、引理 L、B1 至 B4、$\mathfrak T$ 与 $\mathcal G_2$ 的前向不变、$\varphi$ 的界、$m_{\mathrm{lo}}$ 的倍率、$\mathcal G_2$ 里 $q$ 的界、“$U<\tfrac1{k+1}$ 推出在 $\mathcal G$ 里、$d>0$、不在两条线上”、四个见证态，以及 $k=2,3,5,7$ 的 $\mathfrak P'\ge\mathfrak m\mathfrak P$，都没有违反。改坏的版本（去掉 Q2 的 $b\ge0$，把 $U<\tfrac1{k+1}$ 换成 $U<\tfrac1k$，把 $m_{\mathrm{lo}}$ 加上 $\tfrac12$，把引理 L 换成“$\chi'=0$ 推出 $d'>0$”等）在每个 $k$ 上都被发现。这是精确运算，但仍是抽样。
+- 另一组各自写成的精确抽样，$k=2,3,4,7,12,50$，两个种子：每条不等式在每个 $k$ 上至少触发 $20859$ 次，没有违反（含一拍版本的引理 R）；$\mathfrak P'\ge\mathfrak m\mathfrak P$ 在 $k=12$ 与 $k=50$ 上分别有 $4784$ 与 $17529$ 次违反，与第 4 节一致（那里没有声称）。把 $\mathfrak m$ 改成 $1+2.4\eta/(k+1)$（超过 $\bar{\mathfrak m}$ 的一阶系数）在 $k=2,3,7$ 上分别有 $394$、$337$、$637$ 次违反。第三组较小的抽样（$k=2,3,4,7,12$，每个 $k$ 四千个偏向边界的态）也没有违反。
+- 存在定理的见证态：$k=2,3,4,7,12,50$ 上各取 $85000$ 个有理的 $c$（含 $10^{-9}$ 与 $1-10^{-9}$），四个见证态都满足所称的性质。
+- 横向的乘子：$k=2,3,4,5,7,12,50,200$ 上 $2022$ 个不动点，与第 5 节的论证一致（$x>0$ 处一个大于 $1$、一个小于 $1$，翻转的线上两个都大于 $1$）。
+- 第 4 节的坏区间：在 $[1/\sqrt k,1)$ 上取两万个 $c$ 的浮点扫描，$k\le19$ 时没有 $\kappa_{\mathrm{lo}}>\kappa_{\mathrm{hi}}$ 的点；$k=20$ 时那样的 $c$ 约在 $[0.3060,0.3762]$ 里，$k=40$ 时约在 $[0.1770,0.4593]$ 里，$k=60$ 与 $k=100$ 也有。
+
+## 尚未证明的部分
+
+- 一般 $k$ 的 $b<0$ 的轨道：J.5.18 第 5 节的命题 C1、C2 没有推广。命题 C3 的两类例外对每个 $k\ge2$ 与 $\tfrac12<c<1$ 同样存在（手工推导，乘子的两条不等式由符号计算给出，另用到稳定流形定理，那是文献结果）：一类是翻转的对称线上的态；另一类来自 $g=0$ 的面上的不动点 $(b,g,q)=(b_-,0,q^*)$（$h=1$），$b_-$ 是 $(k-1)c^2b^2-(k-2)c^2b+(1-2c)=0$ 的负根，$-\tfrac1{k-1}<b_-<0$（左边在 $b=-\tfrac1{k-1}$ 处是 $(1-c)^2$，在 $b=0$ 处是 $1-2c<0$），$q^*=1+(k-1)c^2b_-^2>1$，归一的一拍在这一点的三个乘子是两个在 $(0,1)$ 里的数与 $2$；它的二维局部稳定曲面上 $g>0$ 的态 $b_n<0$、$q_n\to q^*$，两份都不胜出。除这两类以外，$b$ 一直为负的轨道的去向没有证明。
+- $c_{\mathrm{sn}}(k)\le c\le\tfrac12$ 时象限定理第三种的极限是角点还是 $x_\pm$；同一范围里块的说法的门槛在另要求 $d>0$ 时能否改大。
+- $c\ge1/\sqrt k$ 的陷阱定理：$k=6$ 与 $8\le k\le19$ 没有试；$k=12$ 用本页的常数不成立，别的常数没有试；$k\ge20$ 时这一族势函数在某段 $c$ 上不够用，需要别的势函数（例如跨多拍的），没有找到。在这些情形，象限定理第二种与进入定理里的“第二份胜出”只证到进入 $\mathfrak T$。
+- 门槛以下的拍数：$k\ne4$ 而 $(k+2)c^2\ge1$ 时（$k=7$ 是 $c\ge\tfrac13$）没有每拍的倍率，J.5.18 第 6 节另两段势函数与它们的证书没有推广；J.5.18 第 4 节进入 $\mathfrak T$ 的拍数显式上界也没有推广。
+- 族外的态：一般的 $(k+1)$ 格态的门槛没有处理，J.5.17 第 9 节的问题在这里同样存在；第 7 节只数了形状，没有研究其余标架的一拍。
+- J.5.13 第 10 节的 $\varrho_{\mathfrak T}=\varrho_{\mathrm{crit}}$ 在一般 $k$ 上的对应问题。
