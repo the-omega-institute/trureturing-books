@@ -245,6 +245,10 @@
 
    两个相距四分之一圈的四元数相位等权时，所得平均与均匀制备相同。原三角形取权重 $3/4$ 和 $1/4$ 时，对同一射线换用两个相差四分之一圈的相位原点，平均读数的距离平方变为 $64/289$。逐拍套用均匀平均信道时，在模型中为每一拍重新制备条件相位。[相位偏差复算](https://github.com/the-omega-institute/trureturing-experiments/blob/1741e09ae9d7dd318a579d2ba5bb45397fa803b6/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
 
+   若模型允许相位分布随输入射线变化，去掉左端旋转后，输入 Bloch 向量 $r$ 的所有相位读数都在圆心 $cr$、半径 $\sqrt{1-c^2}$ 的切向圆上。若平均读数对 $r$ 是仿射的，径向恒等式 $r\cdot M(r)=c$ 强制它具有形式 $M(r)=cr+a\times r$。比较 $r$ 与 $-r$ 先排除平移项，再由二次型恒定得到线性部分的对称分量为 $cI$。可以用均匀相位读数和指向 $a\times r$ 的圆周读数混合实现这个平均。后者的权重为 $|a\times r|/\sqrt{1-c^2}$，因此对所有射线可行的条件是 $|a|\le\sqrt{1-c^2}$。偏移为零时完全均匀取相位。半径为零时只能取 $a=0$。 [制备规则的推导](https://github.com/the-omega-institute/trureturing-books/issues/8449#issuecomment-7463794362)
+
+   沿非零的 $a$ 选取第三个 Bloch 轴。若 $a=0$，第三轴可任取。记 $w=|a|$，则统一的线性单比特映射把 $(x,y,z)$ 送到 $(cx-wy,wx+cy,cz)$。Lean 验证了它保持迹，并且完全正当且仅当 $-1/3\le c\le1$ 且 $4w^2\le(1-c)(1+3c)$。例如 $c=0$ 时，$w=1/2$ 恰在边界，$w=3/5$ 仍把 Bloch 球映入自身，但其归一化 Choi 矩阵有特征值 $-1/20$。 [冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/SkewPhaseChannel.skewMap_spec) · [六组有理复算](https://github.com/the-omega-institute/trureturing-experiments/blob/034348ffe944299c6f7ac8ea787ea890588e8bdd/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
+
    [@thm-ch34-vacuum-ppwave-weyl-focusing-and-diamond-volume] 的真空平面波提供可区分的对照。对书中的 Brinkmann 度规，取波幅 $A=3/7$，沿 $u,x$ 边长为 $2/5,5/6$ 的定向矩形平行移动，得到零方向旋转，系数为 $s=A(2/5)(5/6)=1/7$。把波幅换成 $-3/7$，系数变为 $-1/7$，平直情形 $A=0$ 给出恒等输运。模型还需从世界算符的网络数据给出一条边规则，在同一取向约定下重现这三种读数。 [有理闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/7d4944ab66d7c02c05ac657fead5b417bb08b12b/experiments/quantum-geometry/world-operator-loop-holonomy)。
 
    若闭路输运只保留洛伦兹共轭类，屏幕半转就会互换上述正负系数。有理洛伦兹助推还能把非零零旋转共轭到一列趋向恒等变换的矩阵。因此，任何连续的共轭不变标量在这一族闭路上都读取平直值。标定观察者的单位时钟向量 $T$ 和有向屏幕轴 $X$ 后，$g(X,(H-I)T)$ 才记录这一方向的有符号分量。这里 $H$ 是同一基点的闭路输运。候选边规则还须在两个端点独立换框时保持协变。 [带标架的闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/14ce1d41e7a9b8e83a7eb87d82bec1043808bd4b/experiments/quantum-geometry/world-operator-holonomy-markings)。

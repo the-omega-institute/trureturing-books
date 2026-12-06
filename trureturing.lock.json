@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "7192bc834f343549fb755ecae26cb6d53601baf7",
-  "pinned_at": "2026-12-06T22:16:52Z",
+  "pinned_at": "2026-12-06T23:23:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19040,6 +19040,19 @@
       "statement_id": "sha256:0e9daa2e419ea73bb2975bc61253dc4e1345b728599e3fccfdeec76f661ba3b6",
       "line": 317,
       "signature": "theorem signed_transport_spec (a b c : ℍ[ℝ]) (ha : Quaternion.normSq a = 1) (hb : Quaternion.normSq b = 1) (hc : Quaternion.normSq c = 1) (hx : -1 < gramDot a b) (hy : -1 < gramDot b c) (hz : -1 < gramDot a c) : let b'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/SkewPhaseChannel.skewMap_spec": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/SkewPhaseChannel",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.SkewPhaseChannel.skewMap_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:d6ea8a4b604007b49357d48351d17c242e2d505399803f94b14ec62499ba542c",
+      "line": 185,
+      "signature": "theorem skewMap_spec (c w : ℝ) (A : Matrix (Fin 2) (Fin 2) ℂ) : ((skewMap c w).IsCompletelyPositive ↔ -1/3 ≤ c ∧ c ≤ 1 ∧ 4*w^2 ≤ (1-c)*(1+3*c)) ∧ (skewMap c w A).trace = A.trace ∧ bloch (skewMap c w A) = WithLp.toLp 2 ![c * (bloch A) 0 - w * (bloch A) 1, w * (bloch A) 0 + c * (bloch A) 1, c * (bloch A) 2]",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
