@@ -920,3 +920,37 @@ $$
 Use $S(z)\ge S(X)$ for $z\le X$, and $zS(z)\ge XS(X)$ for $z\ge X$. The latter follows because $z/(x+z)$ increases with $z$. In the first range $1+z\le2X$ for $X\ge1$. In the second, $(1+z/X)^2\ge(z/X)^2$ and $1+z\le2z$. Thus $|t|=O(B_X)$ and $t^2/v=O(B_X^2/\lambda_X)$ over all widths.
 
 Finally $u_x^2\lesssim(1+x)^{-1}$ gives $C_1=\int u_x^2\,d\mu(x)<\infty$. At the selected widths $v(r_jX)\le C_1/(r_jXS(r_jX))=O(\lambda_X)$. Also $zS(z)\to\infty$ by monotone convergence, so $v(z)\to0$ and the pilot and reference can be taken at finite positive widths. The bounds $d\le(x_i+X)S(X)$ and $D_{\min}=O(X^{k-3/2})$ give $B_X=O(X^{-1/2})$. Hence $B_X^2/\lambda_X=O(S(X))=o(1)$ by dominated convergence. These are exactly the width and signal estimates in the preceding proofs. They give the stated trial orders with the new scales.
+
+### Trial-optimal tests with $k+1$ cluster-scale widths {#ou-native-signed-observer-cluster-widths}
+
+For the even zeta law and a known coalescing $k$-point cluster, the preceding planar, fixed-direction-menu, and three-dimensional trial orders are attainable using only $k+1$ deterministic widths $b_j=\sqrt{r_jX}$, where the positive $r_j$ are fixed. In the planar model with any declared set of at most $k$ widths, for sufficiently large $X$ and every admissible $d>0$ there is exact indistinguishability, even if the magnitude of the normal component is known.
+
+**Sufficiency.** Write $z=rX$, let $s(z)=\alpha(z)a+\beta(z)m_E$ be the conditional mean vector, and use the positive-spectrum normalization $B_X=dD_{\min}/(X^kS_\mu(X))$. Set
+$$
+ F_X(r)=\frac{S_\mu(rX)}{S_\mu(X)}\prod_i(r+x_i/X),\qquad
+ H_X(r)=(1-v(rX))F_X(r).
+$$
+The signed numerator identity gives
+$$
+ (1+v(rX))F_X(r)s(rX)=H_X(r)a+2B_Xp(r)m_E,
+ \qquad \deg p\le k-1.
+$$
+For the null take $p=0$. In three dimensions use $n,m$ in place of $a,m_E$.
+
+At fixed $r>0$, $v(rX)\to0$ and the even resolvent ratio tends to $r^{-1/2}$, so $H_X(r)\to H(r)=(1+r)^k/\sqrt r$. Choose $k$ distinct positive nodes and interpolate $H$ on them by a polynomial of degree at most $k-1$. As $r\downarrow0$, $H$ diverges while the interpolant stays bounded, so one more fixed positive node separates the two. At these $k+1$ nodes the matrix with first column $H_X$ and remaining columns $1,r,\ldots,r^{k-1}$ has an invertible limit. Its inverse and the measurement multipliers $(1+v)F_X$ are bounded.
+
+The first inverse row gives $a$ exactly at population means. Applying this row to estimates in two orthogonal directions gives a pilot direction within $O(\gamma_0)$ of the direction of $a$ in $O(1/(P_*\gamma_0^2))$ trials, with failure probability at most $1/8$. The other rows recover $2B_Xp_\ell m_E$, with $p_\ell$ the monomial coefficients. Under any allowed alternative, some $|p(-x_i/X)|\ge1$, so at least one coefficient has magnitude bounded below by a positive constant. In the pilot coordinates, the planar projection therefore yields a gap of order $\gamma_0B_X$ parallel to the pilot or $B_X$ perpendicular to it.
+
+At these selected widths $v=O(\nu_X)$. The parallel variance from counting negative successes is $O((\nu_X+\gamma_0^2)/(NP_*))$, and the perpendicular variance is $O(1/(NP_*))$. The bounded inverse rows preserve these variance orders because the number of sampled widths is fixed. The earlier threshold and pilot-overhead arguments give the planar result. For the fixed menu, rotate the two menu estimates into the pilot coordinates before applying the inverse, as in the preceding menu proof. In three dimensions the coefficient vector contains the full unit $m$, so three fixed orthogonal directions attain the three-dimensional order without a pilot. The earlier lower bounds already allowed every positive width. This replaces the large-width pilot and reference for cluster detection.
+
+**Obstruction.** At a prescribed nonempty set of at most $k$ widths, let $q$ be the interpolating polynomial for the positive values $H_X(r)$, of degree at most $k-1$. It is nonzero. Thus
+$$
+ L=\max_i(D_{\min}/D_i)|q(-x_i/X)|>0.
+$$
+The choice $p=q/L$ has maximum signed change exactly $d$, and is admissible when $d\le\min_i\mu(\{x_i\})$. On the specified widths the multiplied mean equals $H_X(r)(a+\tau m_E)$ with $\tau=2B_X/L$. There is a constant $\eta>0$ with $1-v(z)\ge\eta$ over $z>0$. Indeed $v$ is continuous down to zero by inverse-square summability, is strictly less than one because $u_x^2<1$ at some positive-mass atom, and tends to zero at infinity. For any legal split supported on the cluster, the positive resolvent weights give $|t(z)|\le\max_i u_{x_i}=O(X^{-1/2})$ at every width. At any declared node the construction gives $t(z)=\tau(1-v(z))/2$. Thus $0<\tau\le 2\max_i u_{x_i}/\eta<1$ for large $X$, uniformly in the width set and in the admissible threshold $d$.
+
+Take any fixed $\gamma\in(0,1/2]$ and $a=(\sqrt{1-\gamma^2},0)$ in plane coordinates. Set $m_E=(\gamma u_1,u_2)$ with $u_1^2+u_2^2=1$. To make $a+\tau m_E$ have the same norm as $a$, solve
+$$
+ 2\sqrt{1-\gamma^2}\,\gamma u_1+\tau(\gamma^2u_1^2+1-u_1^2)=0 .
+$$
+The continuous left side is positive at $0$ and negative at $-1$, so there is a solution in $(-1,0)$. This is an allowed projection of a unit $m\perp n$. Lift $a+\tau m_E$ to a unit null-frame axis with the same unsigned normal component $\gamma$. Under that frame the null has the same conditional mean vector at each declared width. The success probabilities also coincide, so every in-plane action has the same outcome law under the two hypotheses. Classical adaptive choices among the declared widths preserve this equality.

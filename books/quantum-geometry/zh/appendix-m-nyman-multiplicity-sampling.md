@@ -104,13 +104,13 @@ $$
 $$
 在 $0<x<1$ 内，$x$、$1-x$ 和 $1-tx$ 都为正。这些仿射函数的负对数是凸的。式中的每个倒数乘积，都可写成这些负对数的非负加权和再取指数。指数函数单调递增且为凸函数，各项系数均非负，因此上式各项均为凸函数。$1/x^2$ 的二阶导数为 $6/x^4>0$，所以全式严格凸，哪怕在最后一项为零的 $t=1$ 也成立。既然最小值能取得，且每个最优设计都满足 $y=1$，就恰有一个最优有序比例对。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
 
-**最优内比例怎样随尺度变化。** 记尺度 $t$ 下唯一最优设计的内比例为 $x_t$。若 $0<s<t\le1$，则 $x_s<x_t$。记 $y=1$ 时的归一化代价为 $F(t,x)=(1+\sqrt{1-tx})/[x^2(1-x)]-t/(4x)$。将根式差有理化，得到
+**如何确定最优内比例。** 对三个原始读数共用同一绝对误差上界的设计，设 $x_t$ 为尺度 $0<t\le1$ 的唯一最优内比例。有 $2/3<x_t<5/7$。对任意试验比例 $r\in[2/3,5/7]$，令 $u=1-r$、$A=u^2-10u+4$，并定义
+
 $$
-F(t,x)-F(s,x)
-=-(t-s)\left(\frac{1}{x(1-x)\bigl(\sqrt{1-sx}+\sqrt{1-tx}\bigr)}+\frac{1}{4x}\right).
+S(r)=\frac{4u}{A+\sqrt{A^2-8u^3}},\qquad T(r)=\frac{1-S(r)^2}{r}.
 $$
 
-在 $2/3<x<1$ 内，令 $R=\sqrt{1-sx}+\sqrt{1-tx}$，则 $0<R\le2$ 且 $R'\le0$。由 $4(2x-1)>(1-x)^2R$ 可知括号内表达式的导数为正。因此代价差在包含两个最优内比例的区间严格递减。两组最优性不等式排除了 $x_s>x_t$。若两个比例相等，两条代价曲线的导数都须在该点为零，而代价差的导数严格为负。这个结论适用于三个原始读数共用绝对误差上界的设计问题，且包含端点 $t=1$。$x_t$ 的精确公式仍待确定。[最优内比例的严格单调性](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
+$r<x_t$ 当且仅当 $T(r)<t$，而 $r=x_t$ 当且仅当 $T(r)=t$。设 $s=\sqrt{1-tr}$，归一化代价的导数与 $As-2u-u^2s^2$ 同号。此二次式在 $[0,1]$ 中的根是 $S(r)$，严格凸性把导数的符号和零点对应到最优比例。由此可以用二分法把 $x_t$ 夹在任意给定精度的区间内。若 $0<v<t\le1$，则 $T(x_v)=v<t$，故 $x_v<x_t$。[最优内比例的精确阈值](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold.original_cost_threshold) · [严格单调性](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
 
 同一组三点也可以有不同的读数精度。分别用 $\alpha,\beta,\gamma$ 约束深度 $0,tx,ty$ 处原始读数的绝对误差。让误差向量遍历这三个区间的笛卡尔积，考察线性反演后每个权重的绝对误差。下式给出其中的最大值，乘上了归一化因子 $\pi t^3$。
 

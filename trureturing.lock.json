@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "2a442bd90b205bb50b0ee7bf2ab720a95f337a23",
-  "pinned_at": "2026-12-06T22:03:11Z",
+  "pinned_at": "2026-12-06T22:29:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1812,6 +1812,19 @@
       "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
       "line": 895,
       "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold.original_cost_threshold": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingRatioThreshold.original_cost_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:4e41480274d2152fae034a3b5d3cfb2f1671eb41db28c39baf705c736c43a6bb",
+      "line": 255,
+      "signature": "theorem original_cost_threshold {t : ℝ} (ht : t ∈ Ioc 0 1) {z : ℝ × ℝ} (hz : z ∈ legalRatios) (hmin : IsMinOn (fun z : ℝ × ℝ => threeDesignCost t z.1 z.2) legalRatios z) : z.2 = 1 ∧ z.1 ∈ Ioo (2/3) (5/7) ∧ ∀ r ∈ Icc (2/3 : ℝ) (5/7), let comparisonScale",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
