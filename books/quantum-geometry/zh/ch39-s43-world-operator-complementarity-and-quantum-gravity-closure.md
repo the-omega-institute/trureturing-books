@@ -158,6 +158,12 @@
 
 同一平直空间环面也限制了完整应力源。每个时刻，线性化方程的 $0\nu$ 分量在空间均值上恒为零。对于满足全局步长界的有限谐波自由标量，平均能量是若干非负算符平方的加权和。若应力期望非零，平均能量就为正，任意时间边界下都无法求得完整线性响应。此前减去共同均值的算例使用了投影后的源。作为独立的连续模型，平直空间切片的均匀膨胀解在初始能量密度 $\rho_0>0$ 时满足 $6H_0^2=16\pi G\rho_0$。 [空间平均约束与均匀解](https://github.com/the-omega-institute/trureturing-experiments/tree/e96cdb9f2b06579f7c2ef69c1d7e1dfd4e69a00b/experiments/quantum-geometry/scalar-zero-mode-energy)
 
+换成无限空间格点后，静态源可以把通量送到无穷远。在等距立方网格上，给定有限支撑的静态能量密度，中心差分把 Poisson 方程分成八个奇偶子格。各子格的粗网格通量恰为该子格细网格质量的八倍。逐点潮汐曲率的对角与混合分量读取不同子格的质量。对相邻八点取平均，远场首项就由总质量决定。 [静态通量与潮汐复算](https://github.com/the-omega-institute/trureturing-experiments/tree/88a2f0b86fdca13a2e1215d0e6c4bc7569b37715/experiments/quantum-geometry/open-static-parity)
+
+自由标量能否自己维持这样的静态源？在三维无限格点上，四片平方可和的初值使点分应力在空间一致趋零，步长稳定界取等号时也成立。各时空奇偶扇区仍分别守恒总能量，初值在给定态中可见时相应能量为正。因此自由局域场无法维持非零的静态应力。 [自由标量的扩散与能量复算](https://github.com/the-omega-institute/trureturing-experiments/tree/8c0d26a76d0e2d2a3bc97378e2f790e2d5145f96/experiments/quantum-geometry/open-scalar-local-decay)
+
+应力即使随时间变化，也能在无限空间中驱动线性度规。假定应力守恒，且在每个时刻具有有限空间支撑，可以用四片初值构造所有整数时刻的空间衰减解。这适用于初值具有有限空间支撑的自由标量所产生的完整点分应力。度规在各时刻都平方可和的充要条件，是每个时空奇偶扇区的总能量均为零。若某个扇区带有净能量，约束方程迫使度规在任意规范下都保留 $1/r$ 量级的尾部。 [开格点初值约束与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/9a7d3ad7c542a6201d433299a72c36879cf3533b/experiments/quantum-geometry/open-cauchy-constraint)
+
 类光系数消失以后，还要控制接近类光时的响应。对严格满足步长界的无质量标量模型，一对物理频率有界的傅里叶模态在网格加密时给出有界的空间和电型无迹潮汐曲率。固定的共线输入使两种曲率随步长平方衰减。若两输入的方向差和步长同阶，周期算例中的曲率仍可趋于正值。 [近类光潮汐曲率的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/b0070d000ccf5e41c66d53e6d99cbb55d41495ef/experiments/quantum-geometry/scalar-near-null-tidal)
 
 从可解的非类光模态取一个线性潮汐读数，再给两种量子源态标定钟相位 $\pm a$。若模型用源期望值直接指定一个确定相位，在所有端点标定的量子通道中，单份源的最优最坏迹距离为 $(1-\cos a)/2$。对 $N$ 份独立制备，最优误差的首项为 $a^2/(4N)$。若局域均值相同、两两协方差至多为 $\lambda$，最优误差量级为 $a^2(1/N+\lambda)$。当 $1/N$ 和 $\lambda$ 一起趋零时，首项为 $a^2(1/N+\lambda)/4$，两者的相对大小可任意变化。[弱相关下的误差界](https://github.com/the-omega-institute/trureturing-experiments/tree/79799b39d3c02cca5db123fae18ae970088c5c3a/experiments/quantum-geometry/mean-source-asymptotic)两份源且 $0<a\le\pi/2$ 时，精确值为 $(1+\lambda)(1-\cos a)/4$。这些结论以给定的潮汐读数和端点相位标定为前提。 [均值源与钟相位复算](https://github.com/the-omega-institute/trureturing-experiments/tree/00b11560744867399d35ccfc1f63526ca6717e0f/experiments/quantum-geometry/mean-source-phase)
