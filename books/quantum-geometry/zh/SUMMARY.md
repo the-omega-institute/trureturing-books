@@ -180,6 +180,7 @@
   - [33.8 万力归弧：极小圆弧体胞内规范三力、胞间主频引力与普朗克能标对账](ch39-s09-unified-arc-forces-and-planck-convergence.md)
   - [33.9 极小圆弧场大统一理论（AF-GUT）：同心四场圆弧联络、温伯格角 3/8 跑动与主频爱因斯坦收口](ch39-s11-af-gut-arc-field-grand-unification.md)
   - [33.10 均匀各向同性三维场本体与观察者观测切面显影：哈尔全单态、莫尔拍频与现代宇宙学四谜重审](ch39-s12-uniform-field-and-observer-slice.md)
+  - [33.11 量子力学为何严格两两干涉：索尔金三阶相消（I₃ ≡ 0）、8 × 8 双端共轭握手、无超光速信令锁与“1-单形边传波 vs 胞内 3x³ = 1 体成物”合龙](ch33-s11-pairwise-interference-sorkin-zero-and-edge-bulk-duality.md)
 
 # 第九部 互照与破执·场内观察者、记忆指针、本体 QRAM 与测地智能
 
