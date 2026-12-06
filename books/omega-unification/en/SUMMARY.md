@@ -140,6 +140,7 @@
       - [Segmented Octant Clocks and Prime Readouts](appendix-g-octant-path-clock-readouts.md)
         - [Finite Zero Tables and Trigram Gate Moments](appendix-g-finite-trigram-channel-moments.md)
       - [Exact Calibration at the S-Arc Junction](appendix-g-s-arc-junction-calibration.md)
+      - [Recovering Native Path Mixtures from Clocks and Phases](appendix-g-native-path-mixture-recovery.md)
     - [G.8.2 Stability of native population calibration](appendix-a-native-population-stability.md)
       - [Paired Tolerance on the Full Observer Quotient](appendix-a-native-observer-normalizer.md)
       - [Prime residues for the observer quotient](appendix-a-native-observer-prime-residues.md)
