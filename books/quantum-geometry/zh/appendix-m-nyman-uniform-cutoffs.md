@@ -2,6 +2,8 @@
 
 [包络精度比较](appendix-m-nyman-envelope-minimax.md#sec-appm-nyman-k31-minimax-obstruction)在固定的三十一函数空间中控制了全部截止。增加一个函数却同时改变割圆产品、矩向量和 Gram 几何，不能直接沿用旧中点。本页完整处理三十二函数空间：固定 $\Phi_{31}$ 的倒数阶数为 $126$，对新因子 $\Phi_{32}$ 使用一阶倒数，保留全部继承因子。新的完整平方方向误差在每个整数 $M\ge32$ 都严格小于 $0.99694143$。以下是**手工推导，未在 Lean 中形式化**。
 
+再增加 $\Phi_{33}$ 时，一阶倒数包络的最优稳健平方误差却超过 $1.14379593$，任何中心都无法把整个误差类控制在一以内。[三十三函数比较](#sec-appm-nyman-s33-envelope)说明为什么维数增加既不保留旧中点，也不保留截止核的逐项正性；实际逆核的正性则仍能确定精确极小极大值。
+
 ## 从新增因子到实际相关矩 {#sec-appm-nyman-s32-envelope}
 
 令 $P_k(x)=1+x+\cdots+x^{k-1}$、$R_k(x)=\sum_{j=1}^{k-1}(j/k)x^{j-1}$，并取
@@ -204,3 +206,141 @@ $$
 
 这个证书只覆盖固定的 $\Phi_{31}$ 阶数 $126$ 与 $\Phi_{32}$ 阶数 $1$。更高阶会改变中点，不能自动转移本结论；也没有跨维数误差盒嵌套、最小阶数、增长维数稠密性、独立 RH 证明、零点单重性或 Hecke／Dedekind／Artin GRH 的结论。原有三十一函数证书和全部较低维数的中点特定界继续保留各自的输入与适用范围。
 
+## 三十三函数：新增宽度改变可达门槛 {#sec-appm-nyman-s33-envelope}
+
+保留上表全部因子、$\Phi_{31}$ 阶数 $126$、$\Phi_{32}$ 阶数 $1$ 和两个求积因子，只加入 $\Phi_{33}$ 的一阶倒数，参数为 $c=1,C=3$。本节重新定义 $S,Q,V,A,\widehat q,b,Z,\omega$，均指三十三函数构造；不将三十二函数的中点或误差盒代入。精确恒等式
+
+$$
+(1+x+x^2)\Phi_{33}(x)=1+x^{11}+x^{22}
+$$
+
+在 $0\le x\le1$ 上给出 $1/3\le\Phi_{33}(x)\le1$：分子至少为 $1$，分母至多为 $3$，且 $x^{11}\le x$、$x^{22}\le x^2$。因此
+
+$$
+\begin{aligned}
+z_{33}&=1-\Phi_{33}\in[0,2/3],&
+h_{33}^-&=1+z_{33},&
+h_{33}^+&=1+z_{33}+3z_{33}^2,\\
+\Phi_{33}h_{33}^-&=1-z_{33}^2,&
+\Phi_{33}h_{33}^+-1&=(3\Phi_{33}-1)z_{33}^2\ge0.
+\end{aligned}
+$$
+
+这些是整个区间上的解析界。全部倒数因子为正，继承的有符号 $\Phi_{30}$ 变量与八次余项保持原样。取
+
+$$
+S=S_{32}\Phi_{33}=\prod_{d=2}^{33}\Phi_d,\qquad
+Q_k=R_kS/P_k\quad(2\le k\le33).
+$$
+
+每个商仍为多项式，$\deg S=343$、$\deg Q_k=342$，$S(1)=144403552893600$。完整倒数产品 $H^-,H^+$ 的次数为 $10689,11032$。用本节的产品重新定义 $L=k_-H^-(t^4)$、$U=k_+H^+(t^4)$、$m=(U+L)/2$、$D=(U-L)/2$；上面的凸性与求积论证给出 $L\le K(t^4)/S(t^4)\le U$，且 $D\ge0,D(0)=1/16$。$m,D$ 次数为 $44143$，最大分量被积式次数为 $45514$。
+
+在同一个实 $L^2(0,\infty)$ 中，$V$ 现在有 $32$ 列 $\rho_k-\rho_1/k$。相同的单元积分、正留数级数与 Tonelli 论证逐列给出实际目标
+
+$$
+\begin{aligned}
+q&=V^*\rho_1=\int_0^1Q(x)K(x)/S(x)\,dx,\\
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,&
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,\\
+\beta_i(x)&=\binom{342}{i}x^i(1-x)^{342-i},&
+Q&=Z\beta,\\
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0
+\quad(0\le i\le342),&b&=Z\omega.
+\end{aligned}
+$$
+
+重建全部 $64$ 个分量矩、中点与宽度各 $343$ 个幂矩及 $343$ 个正质量，保留 $4t^3$ 雅可比。精确中间卷积与二项式变换给出 $b=Z\omega$ 的零残差。令
+
+$$
+\begin{aligned}
+\mathcal B_{33}&=\{Z\eta:|\eta_i|\le\omega_i\},\\
+\mathcal C_{33}&=\left\{\int_0^1 4t^3\epsilon(t)Q(t^4)\,dt:
+\epsilon\text{ real measurable},\ |\epsilon|\le D\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+非负 Bernstein 基和上述夹逼证明 $q-\widehat q\in\mathcal C_{33}\subseteq\mathcal B_{33}$；连续性及 $D(0)>0$ 证明所有质量严格为正。相干误差 $\epsilon=\pm D$ 实现 $\pm b\in\mathcal C_{33}$。它们是允许的合成包络误差，不是实际矩误差，也不要求各倒数因子的误差能够独立选取。
+
+## 截止核变号，实际逆核仍确定精确阻碍 {#sec-appm-nyman-s33-minimax}
+
+令 $v_j=((j\bmod k)/k)_{k=2}^{33}$，$A_M=\sum_{j=1}^{M-1}v_jv_j^{\top}/[j(j+1)]$，$A=V^*V=\lim_M A_M$。首 $32$ 行留数矩阵的行列式为 $+1/33$，故正整数截止恰在 $M\ge33$ 时正定。记 $\Lambda=A^{-1}$、$J_M=A_M^{-1}$、$y_M=J_M\widehat q$。方向仍采用仿射算术归一化 $\sum_kc_k/k=1$。对任意中心 $y\in\mathbb R^{32}$，保留完整平方方向误差
+
+$$
+\begin{aligned}
+\mathcal F_y(e)&=y^{\top}Ay-2y^{\top}(\widehat q+e)
++(\widehat q+e)^{\top}\Lambda(\widehat q+e)\\
+&=\lVert V(y-\Lambda\widehat q-\Lambda e)\rVert^2.
+\end{aligned}
+$$
+
+只有 $e=q-\widehat q$ 时，参照方向才是实际仿射极小方向；不能用单独的宽度能量替代这个完整式。
+
+在 $N=4096$ 重算全部 $528$ 个无序留数对和 $1024$ 个有序终端零和检查，最大对周期为 $1056$。保留有限 Abel 恒等式的边界项，再取终端极限；逐项相位界和对称绝对行和给出
+
+$$
+\begin{aligned}
+R_N&=\frac{18224868917093819}{146695672780800},&
+A_\pm&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,\\
+A_-&\preceq A\preceq A_+,&
+\Lambda_+&=A_+^{-1}\preceq\Lambda\preceq A_-^{-1}=\Lambda_-.
+\end{aligned}
+$$
+
+这里 $\mu$ 使用本维数相同的留数均值公式；两端各有 $32$ 个正的外向 LDL 枢轴。首截止的 $117649$ 个有序核系数 $(Z^{\top}J_{33}Z)_{ij}$ 中恰有 $688$ 个负值，没有零值。因此
+
+$$
+\sum_{i,j}|(Z^{\top}J_{33}Z)_{ij}|\omega_i\omega_j
+>b^{\top}J_{33}b.
+$$
+
+三十二函数的截止核正性不能跨维数继承，绝对加权代价也不能在这里换成相干能量。实际逆核却有不同的符号。令 $\Delta=\Lambda_--\Lambda_+\succeq0$、$d_i=z_i^{\top}\Delta z_i$，其中 $z_i$ 是 $Z$ 的列。对全部 $117649$ 个有序项，中心化逆区间极化给出
+
+$$
+H_{ij}:=(Z^{\top}\Lambda Z)_{ij}
+\ge\frac{z_i^{\top}(\Lambda_++\Lambda_-)z_j-\sqrt{d_id_j}}2
+>1.89739364>0.
+$$
+
+不假设 $Z$ 逐项为正。取 $y_*=\Lambda\widehat q$，则
+$\mathcal F_{y_*}(Z\eta)=\eta^{\top}H\eta\le\omega^{\top}H\omega=b^{\top}\Lambda b$，两个相干端点都取等。而对任何中心，
+
+$$
+\frac{\mathcal F_y(b)+\mathcal F_y(-b)}2
+=\lVert V(y-\Lambda\widehat q)\rVert^2+b^{\top}\Lambda b.
+$$
+
+$A$ 正定，故两类误差具有同一个唯一极小极大中心 $y_*$。完整结论是
+
+$$
+\begin{aligned}
+\min_y\max_{e\in\mathcal B_{33}}\mathcal F_y(e)
+&=\min_y\sup_{e\in\mathcal C_{33}}\mathcal F_y(e)
+=E_{33}:=b^{\top}\Lambda b,\\
+1.14379593&<E_{33}<1.14388741.
+\end{aligned}
+$$
+
+数值夹逼来自 $b^{\top}\Lambda_+b\le E_{33}\le b^{\top}\Lambda_-b$。因此每个中心，包括每个整数 $M\ge33$ 的规定中心 $y_M$，都有至少一个相干端点使完整平方误差超过 $1$。增加截止不能修复在最优中心已经存在的包络阻碍。
+
+**首截止的完整最坏误差。** 在 $M=33$，全部 $343$ 个位移系数 $g_i=z_i^{\top}(J_{33}-\Lambda)\widehat q$ 的中心化极化下界超过 $0.01918022$。完整展开的线性项为 $-2g^{\top}\eta$，二次项为 $\eta^{\top}H\eta$，另有中心位移常数；每项均在 $\eta=-\omega$ 达到上界。故
+
+$$
+\max_{e\in\mathcal B_{33}}\mathcal F_{y_{33}}(e)
+=\sup_{e\in\mathcal C_{33}}\mathcal F_{y_{33}}(e)
+=\mathcal F_{y_{33}}(-b).
+$$
+
+令 $u_\pm=\widehat q\pm b$。完整的下、上界分别为 $y_{33}^{\top}A_-y_{33}-2y_{33}^{\top}u_\pm+u_\pm^{\top}\Lambda_+u_\pm$ 和 $y_{33}^{\top}A_+y_{33}-2y_{33}^{\top}u_\pm+u_\pm^{\top}\Lambda_-u_\pm$，给出
+
+$$
+\begin{aligned}
+1.23310702&<\mathcal F_{y_{33}}(-b)<1.23334902,\\
+1.09572233&<\mathcal F_{y_{33}}(b)<1.09631313.
+\end{aligned}
+$$
+
+保留了所有对角项、混合项和中心位移项；没有断言更大截止的最大化端点或误差单调性。
+
+**证据与适用范围。** 精确有理重建与外向区间运算覆盖全部矩、质量、有序加权核代价、实际逆核符号和首截止位移。独立复算在读取生产输出前以未展开因式积分重建全部 $64$ 个分量矩，再独立检查全部符号和完整端点区间；$343$ 个质量从生产宽度幂矩经有限差分三角形重建，不声称独立积分质量。两条路径共用 flint/Arb，不能当作独立数值内核或 Lean 验证。以上是**手工推导，未在 Lean 中形式化**。
+
+阻碍针对固定的 $\Phi_{31}$ 阶数 $126$、$\Phi_{32}$ 阶数 $1$ 和 $\Phi_{33}$ 阶数 $1$、$c=1,C=3$；它不是实际算术误差的下界。更精细的 $\Phi_{33}$ 倒数需要重建自己的中点和误差类，本节没有给出充分阶数。三十二函数的全截止界 $0.99694143$ 及所有先前界各自保持成立；不假设跨维数误差盒嵌套，也不从本阻碍推得路线失效、增长维数稠密性、独立 RH 证明、零点单重性或 Hecke／Dedekind／Artin GRH。
