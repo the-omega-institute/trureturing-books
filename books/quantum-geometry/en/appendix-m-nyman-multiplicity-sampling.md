@@ -733,7 +733,7 @@ $$
 \le\frac{C}{k^2(1+\lambda)} .
 $$
 
-The same $C$ bounds the absolute error integrated over $u>0$ before cancellation. Compare the exact gap–depth product divided by $k^3\binom{j+d}{d}$ with
+The integral of the pointwise absolute error over $u>0$ satisfies the same bound $C/[k^2(1+\lambda)]$. The normalized scalar mass uses $4/\pi$ times the signed integral of the exact normalized density. Compare the exact gap–depth product divided by $k^3\binom{j+d}{d}$ with
 $(Z+Bp)p(1-p)$, where $p=(1+bu^2)^{-1}$, $Z=cP_DP_G[I+(L-\mu_GH)/k-I(\mu_D+1)w]$, and $B=cP_DP_G[-H/k+Iw]$.
 After factoring the common kernel $p(1-p)$, the gap bounds retain the factor $(1+\lambda)^{-1}$ in both the main term and the correction. The fixed margin bounds the gap mass and mean uniformly. Integrating the kernel gives $\pi/(4\sqrt b)$ and averaging $p$ against it gives $1/4$, with complementary mean $3/4$ for the depth factor. The estimate covers $r=0$ and $r=1$. The depth correction vanishes at $d=0$. [Uniform signed critical mass and integrated absolute error](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformSignedCriticalGapMass.critical_mass_uniform_signed_correction)
 
