@@ -978,3 +978,5 @@ $$
  \sum_i w_i(1-u_{X_i}^2)\frac{1+r}{r+X_i/X_n}.
 $$
 两点作差时，$i=n$ 项抵消。因 $X_nS(X_n)\sim w_n/2$、$u_{X_{n-1}}\to0$ 及 $X_{n-1}/X_n\to0$，$i=n-1$ 项的差渐近于 $2(w_{n-1}/w_n)(1/r_1-1/r_2)$。更小指标的总归一化质量为 $O(w_{n-2}/w_n)=o(w_{n-1}/w_n)$，更大指标由上述尾界可知同样可忽略。故 $|H_n(r_1)-H_n(r_2)|\asymp2^{-2n}$，且 $H_n(r_2)\to2$。乘上已知因子的读数为 $y_j=H_n(r_j)a+2B_np\,m_E$，其中 $p$ 是常数。差 $y_1-[H_n(r_1)/H_n(r_2)]y_2$ 在零假设下为零，在任一备择下的范数至少为 $B_n2^{-2n}$ 的一个固定正倍数，因为 $|p|\ge1$ 且 $\|m_E\|\ge\gamma$。在两点各用两条正交 Pauli 方向，按有符号估计的方差界即得上界。
+
+[一般正谱的固定带宽商范数量级](appendix-g-native-phase-band-quotient.md#ou-native-signed-observer-band-quotient)

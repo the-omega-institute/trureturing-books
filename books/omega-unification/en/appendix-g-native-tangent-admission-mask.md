@@ -978,3 +978,5 @@ $$
  \sum_i w_i(1-u_{X_i}^2)\frac{1+r}{r+X_i/X_n}.
 $$
 In the difference of the two values the $i=n$ term cancels. The $i=n-1$ term is asymptotic to $2(w_{n-1}/w_n)(1/r_1-1/r_2)$, since $X_nS(X_n)\sim w_n/2$, $u_{X_{n-1}}\to0$ and $X_{n-1}/X_n\to0$. The smaller indices have total normalized mass $O(w_{n-2}/w_n)=o(w_{n-1}/w_n)$. The larger indices are negligible by the same upper-tail bound. Thus $|H_n(r_1)-H_n(r_2)|\asymp 2^{-2n}$ and $H_n(r_2)\to2$. Write the multiplied readings as $y_j=H_n(r_j)a+2B_np\,m_E$, with $p$ constant. The difference $y_1-[H_n(r_1)/H_n(r_2)]y_2$ is zero under the null and has norm at least a constant times $B_n2^{-2n}$ under each alternative, since $|p|\ge1$ and $\|m_E\|\ge\gamma$. Two orthogonal Pauli directions at each node and the signed-outcome variance bound give the upper order.
+
+[The fixed-band quotient rate for general positive spectra](appendix-g-native-phase-band-quotient.md#ou-native-signed-observer-band-quotient)
