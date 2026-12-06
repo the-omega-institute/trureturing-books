@@ -244,6 +244,54 @@ The proof is the [preceding appendix](appendix-b-cm-five-sector.md)'s telescopin
 
 A dual obstruction is $y\ge0,y\ne0$ with $M^{\mathsf T}y\ge\Theta y$; multiplying any strict row inequality by $y$ gives a contradiction. This excludes the comparison certificate only. In dimension three, $R=3I-J$ and $Q^2=R$ have $\|Q\|^2=3$, while $M=2|R^2|$ has row sums $24$. At $H=0,r=9/5$, $\theta=2r^4<24$ excludes even weak weights by their minimum coordinate, although $3<r^2$. No negative native CM vector follows.
 
+**Two retained actions can exclude every positive weight.** The energy identity also gives a negative certificate without solving the full matrix. Let the index set be finite and nonempty, let $M$ be real symmetric and entrywise nonnegative, and take $H_i\ge0$, $P>0$, retaining $r\ge0$ and $d_i(r)=2r^2-H_i\ge0$. Put $u=\mathbf1$ and fix a second positive vector $v$; suppose the complete actions $b=Mu$, $c=Mv$ are retained. Symmetry requires $\sum_i c_i=\sum_i v_i b_i$; this consistency identity alone does not verify the actions. With $V=[u,v]$, every positive weak comparison witness forces $V^{\mathsf T}L(r)V$ to be positive semidefinite.
+
+For integral $M,H,v,P$ with $P>0$, $v_i>0$, take nonnegative integer $n$, positive integer $e$ and $r=n/e$, and define $z_i=2n^2-H_i e^2\ge0$. Clearing denominators by the positive factor $2P^2e^4$ gives the integer matrix
+
+$$
+\begin{aligned}
+G&:=2P^2e^4V^{\mathsf T}L(n/e)V
+   =\begin{pmatrix}A&B\\B&C\end{pmatrix},\\
+A&=\sum_i z_i^2-2P^2e^4\sum_i b_i,\\
+B&=\sum_i z_i^2v_i-2P^2e^4\sum_i c_i,\\
+C&=\sum_i z_i^2v_i^2-2P^2e^4\sum_i v_i c_i.
+\end{aligned}
+$$
+
+Direct expansion proves the three formulas. Positive semidefiniteness is exactly $A\ge0,C\ge0,AC-B^2\ge0$. Failure supplies an explicit integer negative direction: if $A<0$, take $(1,0)$; if $C<0$, take $(0,1)$; otherwise, if $A>0,AC-B^2<0$, take $(-B,A)$, with energy $A(AC-B^2)<0$; if $A=0,B\ne0$, take $(-(C+1),2B)$, with energy $-4B^2<0$. These branches cover every failure, while $A=B=0,C\ge0$ must remain accepted. For the chosen coefficients $(a,\beta)$, the vector $x=au+\beta v$ has strictly negative $L$ energy, hence $x\ne0$ even when the columns are dependent. The vector $x$ need not be positive. The preceding energy identity therefore excludes **every positive weak comparison weight** at this radius; zero energy alone gives no such exclusion. General real data give real coefficients; rational data require denominator clearing before asserting integer directions.
+
+Above the sign boundary $r^2\ge\max_i H_i/2$, every $r_2>r_1$ makes $L(r_2)-L(r_1)$ a positive definite diagonal matrix. The finite-dimensional positive semidefinite cone is closed, and sufficiently large diagonal entries make $L(r)$ positive definite. Thus weak feasible radii form a closed upper ray with least element $r_{\rm cmp}$. If compression rejects $r_-$ and an original positive weight admits $r_+$, then
+
+$$
+r_-<r_{\rm cmp}\le r_+,\qquad
+0\le\frac{r_+-r_{\rm cmp}}D<\frac{r_+-r_-}D.
+$$
+
+This bounds improvement of the comparison supplier, rather than lower-bounding the actual $Q$ norm. Evaluation needs only nine moments $\sum_i v_i^jH_i^k$ ($0\le j,k\le2$) and three $M$ bilinear moments; bisection with a fixed denominator needs no further native matrix action. The first accepted two-probe threshold is at least either one-probe threshold, but passing compression is only necessary.
+
+A counterexample preserves the CM scalar form. Let $J$ be the all-ones matrix, $v=(1,2,3)$, $q=(1,-2,1)$, $M_0=4J$ and $M_1=4J+2qq^{\mathsf T}$. Both matrices are real symmetric and nonnegative, with the same $Mu=(12,12,12)$ and $Mv=(24,24,24)$. Take $P=1,r=2,H=(2,4,2)$; the sign guards hold and $\Theta=\operatorname{diag}(18,8,18)$. Both unscaled compressions equal $\left(\begin{smallmatrix}8&16\\16&68\end{smallmatrix}\right)$, with determinant $288>0$, yet the second diagonal entry of $\Theta-M_1$ is $-4$. Conversely, weighted Cauchy--Schwarz and $4\sum_i1/\theta_i=17/18$ give
+
+$$
+x^{\mathsf T}(\Theta-M_0)x
+=\sum_i\theta_i x_i^2-4\left(\sum_i x_i\right)^2
+\ge\frac1{18}\sum_i\theta_i x_i^2>0\quad(x\ne0).
+$$
+
+Thus identical complete actions do not determine full feasibility. These are abstract supplier matrices, without a claimed realization by the fixed native CM truncation.
+
+For all $90112$ retained rows on $1089\le p\le1104$, exact postprocessing with denominator $1024$ computes each carrier's rejected radius, original admitted radius and negative-vector energy. All sixteen two-probe thresholds strictly improve the stronger one-probe threshold. Fix each stored $L_p$, $\delta_{11}$ and one complete crossing debit. Let $F_{\rm cmp}$ be the band floor obtained by using each carrier's least weak feasible radius. Then
+
+$$
+\begin{aligned}
+\frac{154035303691019}{21504000000000}
+&\le F_{\rm cmp}<\frac{89437807019098603}{11010048000000000}<\frac{17}2,\\
+0\le F_{\rm cmp}-\frac{154035303691019}{21504000000000}
+&<\frac{257748883}{268435456}.
+\end{aligned}
+$$
+
+The admitted bound and strict cap are minimized separately over all carriers; both minima happen to be at $p=1102$, which cannot be assumed in general. Rechoosing positive weights for these fixed comparison suppliers therefore cannot reach $17/2$. This does not cap the true Gamma diagonal, true CM energy, better analytic suppliers or the continuous target, and supplies no negative native $Q$ vector. These fully debited floors cannot be added. The global Gamma weighted domain and every historical endpoint remain intact. The [complete postprocessor, exact diagnostics and proof](https://github.com/the-omega-institute/trureturing-experiments/tree/2e91ffe0c9439cf01b3686b8e0b593e52f906bf8/experiments/cm-eleven-sector/two-action-barrier) retain direct row-energy verification of every negative direction, $67696$ exact assertions on $1800$ small matrices, and a separate full-small-matrix grid check ($160$ matrices, $480$ roots, $640$ assertions). These support finite arithmetic and a manual argument (`ARGUED`), without Lean verification, an independent complete native replay or a native optimal-weight solve.
+
 Later polynomial actions require new complete matrix actions. Let $J$ be the all-ones matrix, $v=(1,-2,1)$, $w=(1,2,3)$ and $M_\pm=4J\pm vv^{\mathsf T}$. These symmetric nonnegative matrices have the same $M_\pm\mathbf1=12\mathbf1$ and $M_\pm w=24\mathbf1$. For $\Theta=\operatorname{diag}(1,2,3)$ their $(\Theta^{-1}M_\pm)^2\mathbf1$ nevertheless differ by $8\Theta^{-1}v$. Saved row totals and one weighted action do not determine higher degrees.
 
 **The same weights can improve the paired gate.** Take $D=P=1$, $R=\left(\begin{smallmatrix}1&2\\2&4\end{smallmatrix}\right)$, $U=\operatorname{diag}(1/2,0)$ and $Q=(R+U)^{1/2}$. Then $M=\left(\begin{smallmatrix}10&20\\20&40\end{smallmatrix}\right)$, $H=(1,0)$ and the diagonal rule gives $w=(3,5)$, with $Mw=(130,260)$. At $r=7/3$, $d=(89/9,98/9)$ passes the weighted paired gate. Unit weights fail since $(98/9)^2<120$; taking the common weighted ratio $52$ and common residue $1$ fails since $(89/9)^2<104$. This is an abstract Hermitian example, not a native CM carrier. Retain the unit fallback: the [diagonal-weight counterexample](appendix-b-cm-five-sector.md) has unweighted maximum $8$ and diagonal-weight maximum $10$; at $H=0,r=29/20$ only the unit witness passes.
