@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e326083413d2fbfcb30b1f961866f8723c231651",
-  "pinned_at": "2026-12-06T15:44:23Z",
+  "commit": "f10bac97debc8b936e658b9a406164b7d64cc736",
+  "pinned_at": "2026-12-06T16:21:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2109,27 +2109,6 @@
         "propext"
       ]
     },
-    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapFixedTailCorrection.fourthGap_bounded_fixed_tail_signed_correction": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapFixedTailCorrection",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapFixedTailCorrection.fourthGap_bounded_fixed_tail_signed_correction",
-      "kind": "theorem",
-      "statement_id": "sha256:c95a9d1cc08e9aecd541dabf8d20c6c38d2505ab0689ce058ca89908bc58e601",
-      "line": 339,
-      "signature": "theorem fourthGap_bounded_fixed_tail_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k i : ℕ) (lam s : ℝ), 0 < k → i ≤ k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → 0 ≤ s → let r",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction",
-      "kind": "theorem",
-      "statement_id": "sha256:ed966a1d2b36ac5b8e5f9819e5a391c7261fad14706ab1d3e214684cbde795ca",
-      "line": 529,
-      "signature": "theorem fourthGap_bounded_spectral_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam s : ℝ), 0 < k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → 0 ≤ s → let r"
-    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass.critical_mass_bounded_signed_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedSignedCriticalGapMass.critical_mass_bounded_signed_correction",
@@ -2504,14 +2483,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction",
       "kind": "theorem",
-      "statement_id": "sha256:5d3908492809195567ac5f91d4a420d5363d757b0d9799a0c254ee157fa6adb7",
+      "statement_id": "sha256:09ed4ff45b297feae21464e01cf255647a47b919c363bb04dd263422e5a0bc25",
       "line": 586,
-      "signature": "theorem fourthGap_fixed_tail_first_correction (a b c : ℝ) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : let A",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem fourthGap_fixed_tail_first_correction (a b c : ℝ) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : let A"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection",
@@ -2873,6 +2847,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapFixedTailCorrection.fourthGap_uniform_fixed_tail_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapFixedTailCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapFixedTailCorrection.fourthGap_uniform_fixed_tail_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:ca3e3802c97ccc8085c3db26be531f081be3b67ee385713294f8aacf038698f6",
+      "line": 167,
+      "signature": "theorem fourthGap_uniform_fixed_tail_signed_correction (a : Fin 3 → ℝ) (δ : ℝ) (hδ : 0 < δ) (length : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : List ℝ), T.length = length → (∀ t ∈ T, 0 ≤ t ∧ t ≤ 1 - δ) → ∀ (k i : ℕ) (lam s : ℝ), 0 < k → i ≤ k → 0 ≤ lam → lam ≤ k → 0 ≤ s → let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction",
@@ -2880,6 +2867,14 @@
       "statement_id": "sha256:34139eae7d60eef2d493d16387b7ad5d801fd7453ef3270f7903f3e96e0256ac",
       "line": 466,
       "signature": "theorem fourthGap_uniform_lattice_signed_correction (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam : ℝ), 0 < k → 0 ≤ lam → lam ≤ (k : ℝ) → let r"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:bad06f1d33ab1ae5e649cbd177fcf98ef10f44a1175aa047183e6ec7e5179e95",
+      "line": 482,
+      "signature": "theorem fourthGap_uniform_spectral_signed_correction (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam s : ℝ), 0 < k → 0 ≤ lam → lam ≤ k → 0 ≤ s → let r"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold.fixed_last_depth_classification": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold",
