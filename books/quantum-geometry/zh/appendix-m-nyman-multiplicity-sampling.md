@@ -598,6 +598,19 @@ $$
 
 作点态比较时，令 $t=\lambda x_4$、$u=Z-1$。第四个权重对 $u$ 的贡献恰为 $-t/k$。幂差界保留较大底数的衰减，对充分大的 $k$ 给出常数乘 $e^{-t/2}/k$ 的误差。端点估计把积分控制在 $1/(1+\lambda)$ 尺度，阶乘前因子也只增加同阶误差。这个格点界用于深度积分前的零谱参数处。
 
+**有界第四间距尺度上的有符号格点修正。** 固定上界 $\Lambda\ge0$，取 $k\ge1$ 和 $0\le\lambda\le\min(\Lambda,k)$。沿用第四率 $r=1-\lambda/k$ 和三个指数率。对四面体坐标 $(x_1,x_2,x_3)$，令 $h=1-x_1-x_2-x_3$，并记
+$$
+A=\alpha x_1+\beta x_2+\gamma x_3-\lambda h,
+\qquad B=\tfrac12(\alpha^2x_1+\beta^2x_2+\gamma^2x_3).
+$$
+零谱参数下的正余项记为 $P_k$。存在仅依赖三个指数与 $\Lambda$ 的常数 $C$，使
+$$
+\left|\frac{P_k}{k^3}
+-\int e^A\,dx
+-\frac1k\int e^A(6+B-A^2/2)\,dx\right|\le\frac C{k^2},
+$$
+两个积分都取四面体坐标体积。首项积分等于 $T_4(-\lambda)/6$。精确幂积分中的仿射底数与 $\exp(A/k+(B-A^2/2)/k^2)$ 相差一致的 $O(k^{-3})$，取 $k$ 次幂后误差为 $O(k^{-2})$。前因子 $(k+1)(k+2)(k+3)/k^3$ 给出首项修正中的常数 $6$。四率均为一时，比较值为 $1/6+1/k$，精确余差为 $11/(6k^2)+1/k^3$。该估计包括 $r=1$，适用于零谱参数下的间距因子。[有界尺度的有符号格点修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction)
+
 零谱参数处的格点和在 $0\le r<1$ 上具有带符号的修正。固定面指数 $\alpha,\beta,\gamma$，记 $L(a,b)=\int_0^1 e^{ta+(1-t)b}\,dt$，并令
 $$
 A=\tfrac12 T_3(\gamma),\qquad
