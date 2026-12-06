@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "508fc5fb73db869db9272d8da14cd64e93f116ab",
-  "pinned_at": "2026-12-06T02:06:15Z",
+  "commit": "a5ec62f4bd0fe9710315c168f871a11c80b401c5",
+  "pinned_at": "2026-12-06T03:05:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -32460,6 +32460,32 @@
       "statement_id": "sha256:321cfd4072bc24c4b5cd7da3ab28b7f9bd01e92602b2efbc23079d595a1c30a5",
       "line": 39,
       "signature": "def scalarB (t : ℝ) (a : EuclideanSpace ℝ (Fin 3)) : Matrix (Fin 2) (Fin 2) ℂ"
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/FixedPinchingBoostDefect.boost_pinching_trace_norm_attained": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/FixedPinchingBoostDefect",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.FixedPinchingBoostDefect.boost_pinching_trace_norm_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:2e22e617243b8b3ebc30940827b828ce5291ae33cbf2b2d70967d4fc25cd6e76",
+      "line": 301,
+      "signature": "theorem boost_pinching_trace_norm_attained (a b η : ℝ) (hba : b < a) (hb : 0 ≤ b) (hη : 0 ≤ η) : traceNorm (filtered a b flip8 (dephase η density8) - dephase η (filtered a b flip8 density8)) = η * (2 * a * b / (a ^ 2 + b ^ 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/FixedPinchingBoostDefect.boost_pinching_trace_norm_lower": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/FixedPinchingBoostDefect",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.FixedPinchingBoostDefect.boost_pinching_trace_norm_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:2e22e617243b8b3ebc30940827b828ce5291ae33cbf2b2d70967d4fc25cd6e76",
+      "line": 168,
+      "signature": "theorem boost_pinching_trace_norm_lower (a b η : ℝ) (hba : b < a) (hb : 0 ≤ b) (hη : 0 ≤ η) (hη' : η ≤ 1) (X ρ : Op d) (hXh : Xᴴ = X) (hX : X * X = 1) (hdiag : ∀ i, X i i = 0) (hρ : ρ.PosSemidef) (htr : (trace ρ).re = 1) : η * (2*a*b/(a ^ 2 + b ^ 2)) ≤ traceNorm (filtered a b X (dephase η ρ) - dephase η (filtered a b X ρ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success": {
       "module": "D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination",
