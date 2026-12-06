@@ -118,6 +118,8 @@
 
 物质波干涉实验中，还要分清哪一个物体走了两条路径。Overstreet 等人让铷原子波包分束，在局域放置的 1.25 kg 钨环附近测量相位。将大分束干涉仪的相移减去两台小分束干涉仪给出的中点相移估计，在钨环的两个位移 $R_x=4.31$ cm 和 $8.95$ cm 处，分别得到 $-125\pm24$ mrad 和 $-182\pm28$ mrad。这些相位来自原子两臂的干涉。在本节的双路径模型中，若引力源每次都占据一条确定路径，源态在两条路径之间的非对角元始终为零，捏合就没有可衰减的源相干项。要测量源的相干性，还须把源制备在两条路径的叠加态中，再做能分辨相位的读出。[论文图 2](https://doi.org/10.1126/science.abl7152) · [原始数据](https://doi.org/10.7910/DVN/O9IS7Y) · [相位复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba88ccc4cb5b9c62971641154128cc61a4a4bb49/experiments/quantum-geometry/replay/world-operator-gravity-phase-data.py)
 
+设想把同一球形薄壳相干地制备在八个平衡半径上。各分支从外部测得的引力质量相同。选好半径，使中心钟相对无穷远参考钟的八种速率等间隔。在忽略钟反作用的探针近似下，选取八个等间距钟能级，并校准保持时间 $T$，使相邻半径上八个能级的相对相位因子遍历八次单位根。把钟制备在能量叠加态中，基态概率取 $9/16$，其余每级各取 $1/16$。经过 $T$ 后，略去钟，薄壳态的每个非对角元都减半（$\eta=1/2$）。若相邻两半径的初始条纹可见度为 $1$，保留同一只钟至 $8T$，相位重新对齐，可见度回到 $1$。若每隔 $T$ 换一只独立制备的钟，可见度则为 $(1/2)^8=1/256$。固定或逐次重抽一个经典能量标签，也能重现这两种壳条纹。检验壳与钟是否纠缠，还须相干重合薄壳分支，并在两组互补基下测量壳与钟的关联。[薄壳模型与有限钟复算](https://github.com/the-omega-institute/trureturing-experiments/blob/12f85d72b0e4e9f679aceecc80a73eaaa4ddec37/experiments/quantum-geometry/world-operator-shell-clock.md)
+
 ---
 
 ## 39.13.2 五大百年量子引力死结的同源几何消解 {#sec-ch39-43-2}
