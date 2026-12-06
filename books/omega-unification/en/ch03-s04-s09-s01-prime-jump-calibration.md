@@ -964,3 +964,24 @@ $$
 \ge\frac{2As\alpha_J}{\pi}\int_a^d\frac{1-\cos u}{u^2}\,du .
 $$
 The finite-sum lower bound is uniform in the allowed protocol because its right side only uses target values and counts. Take even $J\to\infty$ to obtain $\alpha_J\to2/\pi$, then $a\downarrow0,d\uparrow\infty$ to obtain the integral $\pi/2$. This gives the stated lower constant $4/\pi^2$. The upper protocol attains the stated upper constant one. The exact optimal leading constant remains open.
+
+### Exact Green-window scalar calibration {#ou-prime-jump-exact-stopped-green}
+
+Keep the clock-only resource contract, with $h=s/k<s$. For a bandwidth $\beta>0$ put $W(x)=\sinh(\beta(h-|x|))/\beta$ on $|x|\le h$ and zero elsewhere, $W_0=W(0)$, $K=W/W_0$ and $d=\cosh(\beta h)-1$. Define the normalized Green contrast $\mathcal H_{\beta,h}F(s)=[F(s+h)+F(s-h)-2(1+d)F(s)]/W_0$. The distributional identity $(\partial^2-\beta^2)W=\delta_{-h}+\delta_h-2(1+d)\delta_0$ follows from the derivative jumps at the endpoints and center. For $\beta=b$ the [explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) yields
+$$
+\mathcal H_{b,h}F_b(s)+A\int_{-h}^h K(x)B(s+x)\,dx
+=A\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}K(\log m-s),
+$$
+where $B(t)=2\cosh(t/2)-e^{-t/2}/(1-e^{-2t})$. At a sole centered atom the right side is exactly its coefficient, including finite nonzero $h$. Endpoint atoms have zero weight.
+
+The occurrencewise clock score target is $g_{\beta,h}(\gamma)=2\cos(s\gamma)[\cos(h\gamma)-(1+d)]/W_0$. On one base-clock copy the effect $[(1+d)I-X]/(2+d)$ has eigenvalues $d/(2+d),1$ and probability $r_o=[1-\cos(h\gamma_o)+d]/(2+d)$. On rejection return zero. On acceptance prepare the exact $k$th harmonic using the stopped walk, read $X_k$, and return $Z=-2(2+d)X_k/W_0$. The conditional mean is $g_{\beta,h}$. Its actual second moment and cost are
+$$
+\mathbb E_p Z^2=\frac{4(2+d)[D(h)+d]}{W_0^2},\qquad C=1+\frac{k^2[D(h)+d]}{2+d}.
+$$
+A known mixture of an automatic acceptance, of probability $d/(2+d)$, and an $X$ negative-outcome test, chosen with probability $2/(2+d)$, realizes the same acceptance and score laws, while saving $d/(2+d)$ expected clock copies. The deterministic archimedean integral added to every batch changes only the mean.
+
+For fixed $b,\beta,s$ as $h=s/k\downarrow0$, $W_0=h+O(h^3)$ and $d=O(h^2)$. The aggregate mean is bounded by the finite Green identity for $\beta=b$. For other fixed $\beta$, the change in contrast from $\beta=b$ is $O(h)$ times a bounded trace plus an $O(h^2)$ scaling. The product $CV$ of the explicit estimator is asymptotic to $A^2s^2h^{-2}\log^2(1/h)$. The preceding centered-pair converse gives the same normalized lower constant $4/\pi^2$ for the exact Green target. Indeed its derivative divided by $h$ is
+$$
+\frac{2s}{hW_0}(1-\cos(h\gamma)+d)\sin(s\gamma)-\frac{2}{W_0}\sin(h\gamma)\cos(s\gamma),
+$$
+so on every fixed rescaled shell the earlier leading derivative is unchanged up to a relative factor $1+O(h^2)$ and a uniformly $O(1)$ additive term. Apply the same disjoint sign-cell matching and limits. This proves sharp order with the same two-sided leading-constant bracket for the exact isolated-atom estimator. At a fixed isolated window, a uniform absolute error bound $\varepsilon$ on each of the three trace values gives exact worst-case amplification $2b\coth(bh/2)\varepsilon$ for the corrected coefficient. Alternating endpoint and center errors attain it.
