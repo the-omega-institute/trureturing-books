@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4ec3d7b002601d048d0b4251d1ffa455a4f53651",
-  "pinned_at": "2026-12-06T18:48:49Z",
+  "commit": "976a4b3967cf542d78f1b570da797f3bf8db4488",
+  "pinned_at": "2026-12-06T19:37:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -10965,6 +10965,19 @@
       "statement_id": "sha256:9e17c7ee033a765c0a89cfcf5bc2a8108b03ebcf7afb9bf2441dfe7350c1645e",
       "line": 182,
       "signature": "theorem alexandrov_diamond_flat_volume (τ : ℝ) (hτ : 0 ≤ τ) : (∫ t in (-τ / 2)..(τ / 2), (4 * Real.pi / 3) * (τ / 2 - |t|)^3) = (Real.pi / 24) * τ^4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/CenteredEinsteinCauchy.centered_einstein_cauchy": {
+      "module": "D5/S3/Geometry/Lorentz/CenteredEinsteinCauchy",
+      "name": "D5.S3.Geometry.Lorentz.CenteredEinsteinCauchy.centered_einstein_cauchy",
+      "kind": "theorem",
+      "statement_id": "sha256:a5598dba34631678fc4579d24d2a2a531e4e310b45307a6dcb255d174ad26427",
+      "line": 242,
+      "signature": "theorem centered_einstein_cauchy (D : Fin 3 → ℂ) (step : ℂ) (T K : ℤ → Tensor (Fin 3) ℂ) (n : ℤ) (ν : Option (Fin 3)) : (∀ (t : ℂ) (H : Tensor (Fin 3) ℂ), (∀ μ j, H μ j = H j μ) → einsteinSymbol t D H none none = spatialLaplace D * H none none + ∑ j, D j * spatialDivergence D H (some j)) ∧ ((∀ j : Fin 4, K (j.val : ℤ) = initialImage D step (T 1) (T 2) j) → (∀ r μ j, waveResidual (waveCoefficient D step) (fun t => K t μ j) r = step ^ 2 * spatialLaplace D * T r μ j) → (∀ r j, gaugeNumerator D step T r j = 0) → K (n + 1) none ν - K (n - 1) none ν = step * spatialDivergence D (K n) ν)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
