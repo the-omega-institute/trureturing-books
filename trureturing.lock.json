@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "49a53161bb58a6c6296e88a9740addd3b1a6fac5",
-  "pinned_at": "2026-12-06T03:51:30Z",
+  "commit": "ca539bf4031a2d34ac3b34555417b78e3c027417",
+  "pinned_at": "2026-12-06T04:23:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15295,6 +15295,32 @@
       "statement_id": "sha256:cfd6dad6be1f8c677af92b93d6f4f54747b4201312aa715d98318c7d1624c56c",
       "line": 165,
       "signature": "theorem timePotential_hasDerivAt {M L r : ℝ} (hr : r ≠ 0) : HasDerivAt (timePotential M L) ((M * r ^ 2 - L ^ 2 * (r - 3 * M)) / r ^ 4) r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/SharedNullHolonomyClock.null_shear_clock_pencil": {
+      "module": "D5/S3/Geometry/Lorentz/SharedNullHolonomyClock",
+      "name": "D5.S3.Geometry.Lorentz.SharedNullHolonomyClock.null_shear_clock_pencil",
+      "kind": "theorem",
+      "statement_id": "sha256:c931e699fb355aecdab5116457179c03fc7c2882766af23c803e4939d52b1f23",
+      "line": 41,
+      "signature": "theorem null_shear_clock_pencil (upper : Bool) (z w : ℂ) (u v : ℝ) (t : ℂ) : clockPencil (inverseShear upper z) (clock u v w) t = (clockDet u v w : ℂ) * (t ^ 2 - 2 * t + 1) - ((‖z‖ ^ 2 * (if upper then u else v) ^ 2 : ℝ) : ℂ) * t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/SharedNullHolonomyClock.shared_clock_minimum": {
+      "module": "D5/S3/Geometry/Lorentz/SharedNullHolonomyClock",
+      "name": "D5.S3.Geometry.Lorentz.SharedNullHolonomyClock.shared_clock_minimum",
+      "kind": "theorem",
+      "statement_id": "sha256:c931e699fb355aecdab5116457179c03fc7c2882766af23c803e4939d52b1f23",
+      "line": 69,
+      "signature": "theorem shared_clock_minimum (a b : ℂ) (u v : ℝ) (w : ℂ) (ha : a ≠ 0) (hb : b ≠ 0) (hu : 0 < u) (hv : 0 < v) (hD : 0 < clockDet u v w) : ‖a‖ * ‖b‖ ≤ sharedClockParameter a b w u v ∧ (sharedClockParameter a b w u v = ‖a‖ * ‖b‖ ↔ w = 0 ∧ ‖a‖ * u = ‖b‖ * v)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
