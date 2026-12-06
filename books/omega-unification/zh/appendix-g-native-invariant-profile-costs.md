@@ -514,6 +514,43 @@ X 混叠与子午线反射 $m\mapsto(1-m)/(1+m)$ 在 $\mathbb Q$ 上具有不同
 
 最后设两物理历史具有相同保留末态元组，包括端点、物理长度、注册有符号自旋输运及累积重叠钟。若每个供应本征源及末解码器仅依赖该元组、实际出现项及选定地址，则任意参数无关仅源协议在两历史上具有相同输出、停止与成功律。每次调用其密度算子相同，应用共同仪器给出相同输出记录及条件记忆态。对调用归纳并在几乎必然停止时穷尽有限时域，即证此断言。它适用于互补源域及任意恢复首或双倍射线。既有末态元组相同的实际短一接及二接路径具有分离的乾继续，地址 $30030$，在二接路径后严格为直角，在一接路径后具有非零入出角余弦。因此在规定末态源契约下，即使完整原相位域精确恢复，仍不能判定该不同继续位。入切线或固定有限地址字母表的准入掩码提供相关附加状态，如本征继续定理所证。[相同末态元组](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence) · [本征继续等价性](appendix-g-native-relative-rotation.md#ou-native-qian-continuation-equivalence)
 
+### 含入切线标签的尖锐子午线制备 {#ou-native-meridian-incoming-tangent-tag}
+
+采用前文 $m=(1+u)/2$ 的上子午线振幅射线，写 $P_{\rm arc}(u)=(u^2+2u+5,2-2u,1-u^2)$ 及 $S(u)=\|P_{\rm arc}(u)\|^2$。在两个接受对的上限下，最优精确成功概率为
+
+$$
+q_{\rm arc}(u)=\frac{S(u)}{4\Lambda},\qquad
+\Lambda=\lambda_{\max}
+\begin{pmatrix}28&8&4\\8&6&2\\4&2&2\end{pmatrix}.
+$$
+
+此最优值在各实际出现项上同时达到，且允许自适应经典选择任一本征源。两个提取不变量载体的对应最优值为 $S(u)/[\Lambda(1+u^2)^2]$。
+
+为看出互补访问在此上限下的限制，置 $D=1+z^2$。关于 $z$ 的本原代表为 $Q=D^2P_{\rm arc}(2z/D)=A(D^2,2zD,4z^2)^{\mathsf T}$，其中常系数矩阵 $A$ 的列为 $P_{\rm arc}$ 的三个系数，行列式为 $16$。$A$ 的三个向量自变量无公共复零点，且 $Q$ 为四次。混合全好扇区中每个成功多项式输出至多四次，故其 $Q$ 乘子为常数。其第三坐标 $(1-z^2)^2$ 违反混合输入的张成空间条件 $c_2=c_0+c_4$。故所有混合全好成功限制消失。仅有一个好块的扇区去除标量权后输入至多二次，不能供应目标。双 $Z$ 源具符号混叠，而对实际 $u\ne0$，$P_{\rm arc}(u)$ 及 $P_{\rm arc}(-u)$ 描述不同射线，因为相等非零的第三坐标固定比例而第二坐标不同。因此上限二的成功仅来自双 $X$ 全好扇区，由上文的填充 CP 映射论证也涵盖自适应经典地址选择。
+
+在归一化 Dicke 基下目标系数映射为
+
+$$
+B=
+\begin{pmatrix}
+5&\sqrt2&1\\
+2&-\sqrt2&0\\
+1&0&-1
+\end{pmatrix}.
+$$
+
+每个成功 Kraus 限制均为 $B$ 的常数倍。因 $BB^\dagger$ 为显示矩阵，各常数平方和至多 $1/\Lambda$。过滤器 $B/\sqrt\Lambda$ 达到此界。特征值 $\Lambda$ 为 $\lambda^3-36\lambda^2+152\lambda-128=0$ 的最大根，位于 $(31,32)$。相对 Frobenius 范数构造提高的因子为 $36/\Lambda$。
+
+现在取上节两条固定且末态匹配的物理历史，以其不同的乾准入位 $j=0,1$ 为指标。在共同出现项源之外，供应编码历史的一个已知归一化纯标签 $\tau_j$，置 $\kappa=\langle\tau_0,\tau_1\rangle$。条件于历史，标签独立于出现项。要求有成功标记的联合输出 $[P_{\rm arc}(u)]\otimes[j]$。上限二的完整成功域为 $q_j(u)=q_{\rm arc}(u)r_j$，其中常数 $0\le r_j\le1$ 满足
+
+$$
+(1-r_0)(1-r_1)\ge|\kappa|^2 .
+$$
+
+对每个固定标签同一扇区下界适用。在双 $X$ 全好扇区，每个成功 Kraus 限制 $K_\ell$ 将 $V_2(u)\otimes\tau_j$ 映为 $c_{\ell j}P_{\rm arc}(u)\otimes|j\rangle$，其中 $c_{\ell j}$ 为常数且 $V_2(u)=(1,\sqrt2\,u,u^2)^{\mathsf T}$。这些输入在第一因子上张成 Dicke 空间。标签线性独立时，这迫使 $K_\ell=B\otimes D_\ell$，其中 $D_\ell\tau_j=c_{\ell j}|j\rangle$。以正交 Kraus 寄存器叠放 $D_\ell$ 得映射 $E$。迹不增大恰为 $\Lambda E^\dagger E\le I$。置 $r_j=\Lambda\|E\tau_j\|^2$，则输入标签 Gram 矩阵减去成功 Gram 矩阵的对角为 $1-r_j$，非对角仍为 $\kappa$。其正性给出该不等式。标签线性相关时，线性性直接迫使零成功，该不等式也给出同一结论。反之满足不等式时，$\tau_j\mapsto\sqrt{r_j}|j\rangle$ 为其张成空间上的收缩。将其与 $B/\sqrt\Lambda$ 一同应用实现两个成功率。最优共同成功率为 $q_{\rm arc}(u)(1-|\kappa|)$，两个 $r_j$ 均取 $1-|\kappa|$ 时达到。
+
+供应精确经典准入位时标签正交，子午线成功率 $q_{\rm arc}$ 仍可达到。相同标签的联合成功率为零。若标签为共同注册标架中单个归一化入切线 ket，则校准短路见证的重叠趋于 $4/5$。在几何构造的正交归一标架中，两方向趋于 $(C_*h-Ak)/\sqrt{A^2+C_*^2}$ 及 $(Ah-C_*k)/\sqrt{A^2+C_*^2}$，其中 $A=2/3$、$C_*=1/3$，故极限绝对重叠为 $2AC_* /(A^2+C_*^2)$。固定出现项的最优共同联合成功率于是趋于 $q_{\rm arc}(u)/5$。这是对两个指定历史标签的有成功标记转换，标签的供应属于该实验。[实际匹配路径](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence) · [乾的后续直角检验](appendix-g-native-relative-rotation.md#ou-native-qian-physical-right-guard)
+
 ## 精确二元生存与有限相干优势 {#ou-native-bell-binary-survival}
 
 完整共同历史对中置 $h=u^2$、$f_n=(1-h)^n$，$n\ge1$。Bell 结果 $\Phi_+,\Psi_+,\Phi_-$ 的概率分别为 $1/2,h/2,(1-h)/2$。$\Phi_+$ 时重试，$\Psi_+$ 计为泄漏，$\Phi_-$ 计为不泄漏。每个决定性结果为 Bernoulli($h$) 试验，条件平均计数二。首次泄漏时停止并返回零，或 $n$ 次不泄漏后返回一。此精确二元分数满足

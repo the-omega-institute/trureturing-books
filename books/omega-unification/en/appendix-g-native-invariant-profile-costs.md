@@ -514,6 +514,43 @@ The X alias and the meridian reflection $m\mapsto(1-m)/(1+m)$ have distinct fixe
 
 Finally suppose two physical histories have the same retained terminal tuple of endpoint, physical length, registered signed spin transport and accumulated overlap clock. If every supplied native source and terminal decoder depends only on that tuple, the actual occurrence and the selected address, every parameter-independent source-only protocol has the same output, stopping and success laws on both histories. At each request their density operators agree, and applying a common instrument gives identical output records and conditional memory states. Induction over requests and finite-horizon exhaustion for almost-sure stopping prove the assertion. It applies to the complementary source field and any recovered first or doubled ray. The existing actual short one-join and two-join routes with equal terminal tuple have a separating Qian continuation, address $30030$, which is exactly right after the two-join route and has nonzero incoming-outgoing cosine after the one-join route. Thus exact recovery of the complete original phase field does not decide that differing continuation bit under the stipulated terminal-source contract. The incoming tangent line, or the admission mask for a fixed finite addressed alphabet, provides the relevant additional state as proved in the native continuation theorem. [Equal terminal tuple](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence) · [Native continuation equivalence](appendix-g-native-relative-rotation.md#ou-native-qian-continuation-equivalence)
 
+### Sharp meridian preparation with an incoming-tangent tag {#ou-native-meridian-incoming-tangent-tag}
+
+Use the upper-meridian amplitude ray with $m=(1+u)/2$ from the preceding section, and write $P_{\rm arc}(u)=(u^2+2u+5,2-2u,1-u^2)$ and $S(u)=\|P_{\rm arc}(u)\|^2$. With a cap of two accepted pairs, the optimal exact success probability is
+
+$$
+q_{\rm arc}(u)=\frac{S(u)}{4\Lambda},\qquad
+\Lambda=\lambda_{\max}
+\begin{pmatrix}28&8&4\\8&6&2\\4&2&2\end{pmatrix}.
+$$
+
+This optimum is simultaneous in the actual occurrence and permits adaptive classical selection of either native source. Two extracted invariant carriers have corresponding optimum $S(u)/[\Lambda(1+u^2)^2]$.
+
+To see why complementary access adds no success at this cap, put $D=1+z^2$. The primitive representative in $z$ is $Q=D^2P_{\rm arc}(2z/D)=A(D^2,2zD,4z^2)^{\mathsf T}$ with constant matrix $A$ whose columns are the three coefficients of $P_{\rm arc}$. Its determinant is $16$. The three arguments of $A$ have no common complex zero, and $Q$ has degree four. In a mixed all-good sector every successful polynomial output has degree at most four, so its multiplier of $Q$ is constant. Its third coordinate $(1-z^2)^2$ violates the mixed input span condition $c_2=c_0+c_4$. Thus every mixed all-good success restriction vanishes. A sector with one good block has input degree at most two after removing its scalar weight, and cannot supply the target. The two-$Z$ source has the sign alias, whereas $P_{\rm arc}(u)$ and $P_{\rm arc}(-u)$ describe different rays for actual $u\ne0$: their equal nonzero third coordinates fix the proportionality and their second coordinates differ. Therefore all success at cap two lies in the two-$X$ all-good sector, also under classical adaptive address selection by the same padded CP-map argument as above.
+
+In the normalized Dicke basis the target coefficient map is
+
+$$
+B=
+\begin{pmatrix}
+5&\sqrt2&1\\
+2&-\sqrt2&0\\
+1&0&-1
+\end{pmatrix}.
+$$
+
+Each successful Kraus restriction is a constant multiple of $B$. Since $BB^\dagger$ is the displayed matrix, the sum of the squared constants is at most $1/\Lambda$. The filter $B/\sqrt\Lambda$ attains the bound. Its eigenvalue $\Lambda$ is the largest root of $\lambda^3-36\lambda^2+152\lambda-128=0$, lying in $(31,32)$. This improves the Frobenius-norm construction by the factor $36/\Lambda$.
+
+Now take the two fixed terminal-matched physical histories from the preceding section, indexed by their distinct Qian admission bits $j=0,1$. In addition to the common occurrence sources, supply one known normalized pure tag $\tau_j$ encoding the history, with $\kappa=\langle\tau_0,\tau_1\rangle$. The tag is independent of the occurrence conditional on the history. Require a heralded joint output $[P_{\rm arc}(u)]\otimes[j]$. The complete success region at cap two is $q_j(u)=q_{\rm arc}(u)r_j$, with constants $0\le r_j\le1$ satisfying
+
+$$
+(1-r_0)(1-r_1)\ge|\kappa|^2 .
+$$
+
+For each fixed tag, the same sector converse applies. In the two-$X$ all-good sector each success restriction $K_\ell$ sends $V_2(u)\otimes\tau_j$ to $c_{\ell j}P_{\rm arc}(u)\otimes|j\rangle$ with constant $c_{\ell j}$ and $V_2(u)=(1,\sqrt2\,u,u^2)^{\mathsf T}$. These inputs span the Dicke space in their first factor. For independent tags this forces $K_\ell=B\otimes D_\ell$ on the tag span, where $D_\ell\tau_j=c_{\ell j}|j\rangle$. Stack the $D_\ell$ into a map $E$ with an orthogonal Kraus register. Trace nonincrease is precisely $\Lambda E^\dagger E\le I$. With $r_j=\Lambda\|E\tau_j\|^2$, the input tag Gram matrix minus the success Gram matrix has diagonal $1-r_j$ and unchanged off-diagonal $\kappa$. Its positivity gives the inequality. For dependent tags linearity already forces zero success, as does the inequality. Conversely whenever the inequality holds, the map $\tau_j\mapsto\sqrt{r_j}|j\rangle$ is a contraction on their span. Apply it together with $B/\sqrt\Lambda$ to realize both rates. The best common rate is $q_{\rm arc}(u)(1-|\kappa|)$, attained when both $r_j$ equal $1-|\kappa|$.
+
+An exact supplied classical admission bit has orthogonal tags and leaves the arc success rate $q_{\rm arc}$ attainable. Identical tags give zero joint success. If the tag is a single normalized incoming-tangent ket in the common registered frame, the overlap for the calibrated short-route witness tends to $4/5$. In the orthonormal frame of the geometric construction the two directions tend to $(C_*h-Ak)/\sqrt{A^2+C_*^2}$ and $(Ah-C_*k)/\sqrt{A^2+C_*^2}$ with $A=2/3$, $C_*=1/3$, so the limiting absolute overlap is $2AC_* /(A^2+C_*^2)$. The best common joint success then tends to $q_{\rm arc}(u)/5$ at a fixed occurrence. This is the heralded conversion for the two specified history tags. The source of the tag is part of the experiment. [Actual matched trajectories](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence) · [Qian continued right-join test](appendix-g-native-relative-rotation.md#ou-native-qian-physical-right-guard)
+
 ## Exact binary survival and finite coherent advantages {#ou-native-bell-binary-survival}
 
 In the full common-history pair put $h=u^2$ and $f_n=(1-h)^n$ for $n\ge1$. The Bell outcomes $\Phi_+,\Psi_+,\Phi_-$ have probabilities $1/2,h/2,(1-h)/2$ respectively. Retry on $\Phi_+$, count $\Psi_+$ as leakage and $\Phi_-$ as nonleakage. Each decisive result is a Bernoulli($h$) trial at conditional mean count two. Stop at the first leakage returning zero, or after $n$ nonleakages returning one. This exact binary score has
