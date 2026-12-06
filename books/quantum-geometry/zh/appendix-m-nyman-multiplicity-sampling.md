@@ -598,20 +598,30 @@ $$
 
 作点态比较时，令 $t=\lambda x_4$、$u=Z-1$。第四个权重对 $u$ 的贡献恰为 $-t/k$。幂差界保留较大底数的衰减，对充分大的 $k$ 给出常数乘 $e^{-t/2}/k$ 的误差。端点估计把积分控制在 $1/(1+\lambda)$ 尺度，阶乘前因子也只增加同阶误差。这个格点界用于深度积分前的零谱参数处。
 
-**有界第四间距尺度上的有符号格点修正。** 固定上界 $\Lambda\ge0$，取 $k\ge1$ 和 $0\le\lambda\le\min(\Lambda,k)$。沿用第四率 $r=1-\lambda/k$ 和三个指数率。对四面体坐标 $(x_1,x_2,x_3)$，令 $h=1-x_1-x_2-x_3$，并记
+**整个第四间距范围内的有符号格点修正。** 沿用上述各率。对整数 $k\ge1$ 和实数 $0\le\lambda\le k$，令 $r=1-\lambda/k$。在坐标四面体 $T$ 上记 $h=1-x_1-x_2-x_3$，并令
 $$
 A=\alpha x_1+\beta x_2+\gamma x_3-\lambda h,
 \qquad B=\tfrac12(\alpha^2x_1+\beta^2x_2+\gamma^2x_3).
 $$
-零谱参数下的正余项记为 $P_k$。存在仅依赖三个指数与 $\Lambda$ 的常数 $C$，使
+记 $I=\int_T e^A\,dx$、$L=\int_T e^A(6+B-A^2/2)\,dx$。设 $P_k$ 为零谱参数下的正余项，则存在仅依赖 $\alpha,\beta,\gamma$ 的常数 $C\ge0$，使
 $$
-\left|\frac{P_k}{k^3}
--\int e^A\,dx
--\frac1k\int e^A(6+B-A^2/2)\,dx\right|\le\frac C{k^2},
+(1+\lambda)\left|\frac{P_k}{k^3}-I-\frac{L}{k}\right|\le\frac{C}{k^2}.
 $$
-两个积分都取四面体坐标体积。首项积分等于 $T_4(-\lambda)/6$。精确幂积分中的仿射底数与 $\exp(A/k+(B-A^2/2)/k^2)$ 相差一致的 $O(k^{-3})$，取 $k$ 次幂后误差为 $O(k^{-2})$。前因子 $(k+1)(k+2)(k+3)/k^3$ 给出首项修正中的常数 $6$。四率均为一时，比较值为 $1/6+1/k$，精确余差为 $11/(6k^2)+1/k^3$。该估计包括 $r=1$，适用于零谱参数下的间距因子。[有界尺度的有符号格点修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction)
+记 $Z=x_1e^{\alpha/k}+x_2e^{\beta/k}+x_3e^{\gamma/k}+hr$，并令 $N_k=(k+1)(k+2)(k+3)/k^3$。同一个常数还满足
+$$
+(1+\lambda)\int_T
+\left|N_kZ^k-e^A\left(1+\frac{6+B-A^2/2}{k}\right)\right|\,dx
+\le\frac{C}{k^2}.
+$$
+首项 $I$ 等于 $T_4(-\lambda)/6$。将 $Z$ 与 $e^{A/k}$ 比较，取 $k$ 次幂后得到修正系数 $B-A^2/2$，借助两底数的共同上界保留随 $\lambda h$ 的指数衰减。归一化因子给出 $6/k$。一半衰减吸收 $\lambda h$ 的多项式，另一半积分至多为常数乘 $(1+\lambda)^{-1}$。再用精确的单纯形积分表示和积分三角不等式得到标量界。[全范围的有符号格点修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction)
 
-**非负谱参数下的有符号修正。** 仍取 $k\ge1$ 和 $0\le\lambda\le\min(\Lambda,k)$。以上一段的坐标体积积分定义 $I=\int e^A\,dx$ 与 $L=\int e^A(6+B-A^2/2)\,dx$。消去 $e^{\alpha/k}$ 后得到三角形面的积分
+当面指数均为零时，按余量密度 $(1-h)^2/2$ 积分，并分别用 $P_k=\binom{k+3}{3}$ 与 $P_k=\binom{k+2}{2}$，得到余差 $E_k(\lambda)=P_k/k^3-I-L/k$ 的两个端点值。
+$$
+E_k(0)=\frac{11}{6k^2}+\frac1{k^3},\qquad E_k(k)=\frac3{k^3}-e^{-k}\left(\frac1{2k^2}+\frac2{k^3}\right).
+$$
+因此 $k^2(1+\lambda)E_k(\lambda)$ 在这两个端点分别趋于 $11/6$ 和 $3$。
+
+**非负谱参数下的有符号修正。** 固定 $\Lambda\ge0$，取 $k\ge1$ 和 $0\le\lambda\le\min(\Lambda,k)$，沿用上段的 $I$ 与 $L$。消去 $e^{\alpha/k}$ 后得到三角形面的积分
 $$
 F=\int_{x,y\ge0,\,x+y\le1}e^{\beta x+\gamma y-\lambda(1-x-y)}\,dx\,dy.
 $$
