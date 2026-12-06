@@ -593,6 +593,109 @@ The feasible set is compact. The prefix bounds imply $E_\sigma\preceq I_8$. For 
 
 For a designated occurrence $z_0$, maximizing $v(z_0)^{\mathsf T}Mv(z_0)$ gives its exact optimal probability. For a fixed distribution over occurrences the objective is $\operatorname{tr}(M\mathbb E[vv^{\mathsf T}])$. Each feasible point specifies one instrument fixed across occurrences. Both objectives are linear, and their maximizing instruments can depend on the designated occurrence or law.
 
+#### Tail-optimal joint preparation with three accepted pairs {#ou-native-joint-tail-sdp-bracket}
+
+Let $\tau_\infty$ be the limit of the optimal success probability for the joint ray at cap three along actual $|z|\to\infty$. The accepted-pair objective is jointly continuous on the compact feasible profile set and the real projective parameter line. Its maximum is therefore continuous and $\tau_\infty$ equals the maximum at the formal point $z=\infty$. The exact optimum is the isolated algebraic value below, approximately $0.2087107370324$. It is obtained by a protocol with a fixed $X,Z$ prefix.
+
+**Reduction to two prefix blocks.** All success uses three good inputs and both address types. For any original first address, request $X$ then $Z$ once each, aborting on a bad flag. Keep any good input not yet required in memory. Simulate the first decision using the designated first input. If the second address differs from the first, use the stored input and choose the third address as in the original protocol. If the second address repeats the first, request the repeated type third. The other type is forced at the final logical request on success, and can be supplied from memory after the repeated input. Branches that would choose the same type three times may abort. The reordering preserves the physical success profile because the source factors are independent and every successful branch has all three flags good. This reduction is for the three-request success probability.
+
+Reciprocity interchanges the tail and $z=0$. At $z=0$ only the constant multiplier coefficient contributes to success. Under sign reversal the good $X$ coordinate changes by $\operatorname{diag}(1,-1)$, the good $Z$ input stays fixed, and the target is conjugated by $\operatorname{diag}(1,-1,-1,1)$. Average the two instruments and use the sum and difference of their success maps. The even maps have multiplier $\alpha L$ and the odd maps have multiplier $\beta zL$. Dropping the odd maps leaves the origin probability unchanged. Mixing with the conjugate instrument preserves the probability on real inputs. Pairing conjugate Kraus maps into their real and imaginary parts gives real terminal maps and real prefix effects. The two terminal Kraus lists can then be rotated separately so that just one map per address has nonzero $\alpha$. Dropping the other maps leaves two real terminal maps with multipliers $\sqrt{x}L,\sqrt{y}L$, for third address $X,Z$. The history effect for third address $X$ is block diagonal with blocks $P,Q$, symmetric $2$-by-$2$ matrices with $P$ and $Q$ on the even and odd states of the first good $X$ qubit, respectively. The complementary effect for third address $Z$ has blocks $I-P,I-Q$. Prefix slack can be assigned to this complementary branch.
+
+Define the following matrices and linear map:
+$$
+ D=\begin{pmatrix}1&0&-1/2&-1/2\\0&0&1/2&1/2\end{pmatrix},\qquad
+ G=\begin{pmatrix}5/4&-1/4\\-1/4&1/4\end{pmatrix},
+$$
+$$
+ G_e=\begin{pmatrix}1&-1&0\\-1&5&0\\0&0&0\end{pmatrix},\quad
+ G_o=\begin{pmatrix}5/4&1&-1/4\\1&1&0\\-1/4&0&1/4\end{pmatrix},\quad
+ \Phi\begin{pmatrix}a&b\\b&c\end{pmatrix}
+ =\begin{pmatrix}a&b&0\\b&a+c&b\\0&b&c\end{pmatrix}.
+$$
+Then $\tau_\infty$ is the maximum of $x/4+y/2$ over $x,y\ge0$ and the four inequalities
+$$
+ \operatorname{diag}(P,Q)\succeq xD^{\mathsf T}D,\quad
+ P+Q\succeq xG,\quad
+ \Phi(I-P)\succeq yG_e,\quad
+ \Phi(I-Q)\succeq yG_o .
+$$
+
+To see the four conditions, use the computational order $(000,010,101,111)$ for the even part of $XZX$. The source polynomials in that order are linearly independent, and the even output rows of the multiplier $\sqrt{x}L$ are exactly $\sqrt{x}D$. The odd order $(001,011,100,110)$ has equal pairs of coordinate polynomials. Its vector is $\binom{I_2}{I_2}f$ for a two-coordinate polynomial $f$, and the coefficient map on $f$ is $\sqrt{x}\left(\begin{smallmatrix}1&0\\1/2&-1/2\end{smallmatrix}\right)$, with unscaled Gram $G$. On either $XZZ$ parity the source polynomials have the embedding matrix $B=\left(\begin{smallmatrix}1&0&0\\0&1&0\\0&1&0\\0&0&1\end{smallmatrix}\right)$. The even and odd coefficient maps for multiplier $L$ on this three-dimensional representation have rows $(1,-1,0),(0,2,0)$ and $(1,1,0),(1/2,0,-1/2)$, respectively. Their Grams are $G_e,G_o$, and $B^{\mathsf T}(A\otimes I)B=\Phi(A)$.
+
+An interpolation $KB=V$ with effect $K^{\mathsf T}K\preceq A$ exists exactly when $V^{\mathsf T}V\preceq B^{\mathsf T}AB$ for $A\succeq0$. Necessity follows by compression. For sufficiency the rule $A^{1/2}Br\mapsto Vr$ is a well-defined contraction, which can be extended by zero and composed with $A^{1/2}$. This proves that each parity compression can be realized on its full input. The inequalities give $P,Q\succeq0$ directly. They also give $I-P,I-Q\succeq0$, since $\Phi(A)\succeq0$ implies $A\succeq0$ by testing on $t=(r_0^2,r_0r_1,r_1^2)^{\mathsf T}$. Then $Bt=r\otimes r$ and $t^{\mathsf T}\Phi(A)t=(r^{\mathsf T}Ar)\|r\|^2$. The prefix square-root instrument and the terminal support inverses then give the ordered implementation proved above.
+
+#### The exact algebraic tail optimum {#ou-native-joint-tail-algebraic-optimum}
+
+The limiting optimal probability $\tau_\infty$ is algebraic. The polynomial system and rational box below specify it uniquely and give
+$$
+ 0.2087107370316<\tau_\infty<0.2087107370332.
+$$
+An instrument obtained from the same root succeeds with probability $\tau_\infty b^2$ at each actual occurrence.
+
+Use the reduced problem above. Set $P=\operatorname{diag}(a_0,0)$ and $Q=\left(\begin{smallmatrix}p&q\\q&r\end{smallmatrix}\right)$. Let $A,B,E,O$ be the four slack matrices in their displayed order, with the identically zero second row and column removed from the first and the last row and column removed from the third. The omitted coordinate in the third slack has value one and is uncoupled. Put $\theta=(a_0,p,q,r,x,y)$, $g=x/4+y/2$ and $\Delta=(\det A,\det B,\det E,\det O)$. The ten polynomial equations in $(\theta,\ell)$ are
+$$
+ \mathcal F(\theta,\ell)=(\Delta,\,\nabla_\theta(g+\ell\cdot\Delta))=0.
+$$
+Take the closed box of radius $\delta=10^{-12}$ in the maximum norm about the exact rational center
+$$
+\begin{aligned}
+ c=(\,&0.4818593584344285,\ 0.3557595584656708,\ 0.2923510832814142,\\
+ &0.4062031929128308,\ 0.3258520116014636,\ 0.2544954682640806,\\
+ &3.425235176446933,\ 0.0005829268101385,\ 0.2032134735337309,\ 0.0649187974430589\,).
+\end{aligned}
+$$
+Let $J$ be the Jacobian of $\mathcal F$ and $M=J(c)^{-1}$. Exact rational arithmetic gives the following bounds:
+$$
+ \|M\|_\infty<874,\qquad
+ \|M\mathcal F(c)\|_\infty<10^{-14},\qquad
+ \sup_{\xi\ {\rm in\ box}}\max_i\sum_{j,k}
+ |\partial_j\partial_k\mathcal F_i(\xi)|<100 .
+$$
+For the last bound, expand all ten components of $\mathcal F$ into monomials. For a coefficient $d_\alpha$ of $\xi^\alpha$, add
+$|d_\alpha|\alpha_j(\alpha_k-\mathbf1_{\{j=k\}})\prod_m(|c_m|+\delta)^{\alpha_m-\mathbf1_{\{m=j\}}-\mathbf1_{\{m=k\}}}$ for each nonzero second derivative. The maximum of the ten sums is less than $78$. The first two tests use rational inversion of $J(c)$ and its product with $\mathcal F(c)$. The derivative of $\xi\mapsto\xi-M\mathcal F(\xi)$ has maximum norm below $87400\delta<10^{-7}$ on the box. The center displacement is below $10^{-14}$, so the map carries the box into itself and is a contraction. Its unique fixed point is the stated polynomial root. Since the equations and the box have rational coefficients and the real solution is unique, quantifier elimination over the real algebraic numbers gives algebraic coordinates.
+
+At this root, $x,y$ and the four coordinates of $\ell$ are positive by the box. The proper leading principal minors of $A,B,E,O$ are all greater than $1/1000$ on the box. For any polynomial $f$ in these tests one can bound its displacement from $c$ by $\delta\sum_\alpha |d_\alpha|\sum_j\alpha_j\prod_m(|c_m|+\delta)^{\alpha_m-\mathbf1_{\{m=j\}}}$, summing only indices with $\alpha_j>0$. Since their determinants vanish, all four slacks are positive semidefinite and have corank one after the indicated deletions. This proves primal feasibility. The objective evaluated on the box gives the decimal interval.
+
+For the lift use the trace adjoint of $\Phi$.
+$$
+ \Phi^*(H)=\begin{pmatrix}
+ H_{00}+H_{11}&H_{01}+H_{12}\\
+ H_{10}+H_{21}&H_{11}+H_{22}
+ \end{pmatrix}.
+$$
+
+It remains to prove optimality in the full reduced problem with unrestricted $P$. Write $U_*=\ell_1\operatorname{adj}A$, $V=\ell_2\operatorname{adj}B$, $W=\ell_3\operatorname{diag}(\operatorname{adj}E,0)$ and $Y=\ell_4\operatorname{adj}O$. These are positive semidefinite, and each pairs to zero with its corresponding slack after the deletions. Let $H=\Phi^*(W)-V$. The same first-derivative bound on the box gives
+$$
+ (U_*)_{00}>1/1000,\qquad
+ H_{11}(U_*)_{00}-H_{01}^2>1/1000 .
+$$
+In the first full slack restore its deleted coordinate last. In that order lift the first dual matrix to
+$$
+ U=\begin{pmatrix}
+ U_* & H_{01}U_*e_0/(U_*)_{00}\\
+ H_{01}e_0^{\mathsf T}U_* /(U_*)_{00} & H_{11}
+ \end{pmatrix},
+\qquad e_0=(1,0,0)^{\mathsf T}.
+$$
+It is positive semidefinite. Indeed $U_*$ has rank one, and subtracting the rank-one matrix with column factor
+$\bigl(U_*e_0/\sqrt{(U_*)_{00}},\, H_{01}/\sqrt{(U_*)_{00}}\bigr)^{\mathsf T}$ leaves a nonnegative last diagonal entry. The lifted matrix still pairs to zero with the first slack at the root.
+
+In original coordinate order, $\nabla_\theta(g+\ell\cdot\Delta)=0$ sets the coefficients of the three entries of $Q$, the first diagonal entry of $P$, and $x,y$ to zero in the sum of the objective and the four slack pairings. This uses $\mathrm d(\det A)=\operatorname{tr}(\operatorname{adj}A\,\mathrm dA)$ and the same identity for the other slacks. The two restored entries of $U$ set the remaining coefficients of $P$ to zero, since those require the corresponding entries of the top block of $U$ to equal $H$. Writing $U_{PP},U_{QQ}$ for the two diagonal blocks in original order, these identities are
+$$
+ U_{PP}+V=\Phi^*(W),\quad U_{QQ}+V=\Phi^*(Y),\quad
+ \operatorname{tr}(UD^{\mathsf T}D+VG)=1/4,\quad
+ \operatorname{tr}(WG_e+YG_o)=1/2.
+$$
+The affine sum is therefore constant on the full variable space. At the root it equals the root objective because the slack pairings all vanish. At every feasible point it is at least the objective, by positivity of all dual matrices. Thus the root objective is the global maximum. The interpolation construction realizes its origin-oriented profile, and reciprocity gives the claimed actual profile.
+
+**A rational instrument close to the optimum.** Take
+$$
+ P=\frac{\operatorname{diag}(48185936,0)}{10^8},\quad
+ Q=\frac1{10^8}\begin{pmatrix}35575956&29235108\\29235108&40620320\end{pmatrix},
+ \qquad x=\frac{325852010}{10^9},\quad y=\frac{254495465}{10^9}.
+$$
+The first slack has a zero second row and column. Deleting it leaves a positive-definite matrix, and the other three slacks are positive definite, as verified by their leading principal minors. The objective is $41742147/200000000$. The interpolation construction followed by reciprocity gives success $(41742147/200000000)b^2$ on actual inputs.
+
 ### Reachable field and explicit expected prices
 
 Every finite-dimensional pure output family attainable with positive success at every occurrence from these two selectable sources, or by almost-sure finite-stopping recovery, is a rational projective function of $z$. Indeed finite product sectors are generated by polynomial vectors in $z$ up to nonzero scalar normalizations, and every fixed success Kraus map gives a polynomial vector. All their wedge components vanish at the infinite promised set, even across finite stopping horizons, yielding one primitive representative as above. Conversely first obtain fresh restored $v$ copies by independent retries of the proved original-ray module. For any primitive degree-$d$ representative in $z$, the symmetric Dicke coefficient map from $d$ such carriers, scaled to a contraction, gives exact positive success. The ratio $\|P(z)\|^2/(1+z^2)^d$ is bounded below by a positive constant on the real projective line, including infinity by its nonzero leading coefficient. Repetitions have uniformly finite mean. This proves the complete reachable pure field $\mathbb C(z)$.
