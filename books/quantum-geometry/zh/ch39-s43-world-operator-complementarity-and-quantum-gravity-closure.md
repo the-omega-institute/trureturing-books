@@ -204,6 +204,10 @@
 
    回到八维世界算符，令两条闭路只作用于二分量旋量，并在其余四维因子上取恒等。即使允许全空间采用任意正定钟标记，最小偏差仍等于二分量旋量的下界。固定任一非零附加向量就得到一张保持不变的二维平面，每张平面都须满足同一个取等条件。复极化恒等式随即给出全空间的取等形式 $h_\ast\otimes G$，其中 $h_\ast$ 是上述二分量钟，$G$ 是任意正定内积。一个有理算例中的相关项在所有实附加方向上都不可见，却会让一个复方向的参数从 $9/4$ 升到 $225/64$。 [八维共享钟复算](https://github.com/the-omega-institute/trureturing-experiments/tree/c0fa74ba498cedae11fb14cfd72f7bd4ca479f91/experiments/quantum-geometry/spectator-clock-defect)
 
+   能否直接从世界算符的约化态选出一只钟？记二分量自旋约化态为 $\sigma$，要求钟内积行列式为一，并随归一化的 $\mathrm{SL}(2,\mathbb C)$ 合同作用协变。满秩时，$I_2/2$ 的 $\mathrm{SU}(2)$ 对称性迫使该态的钟内积为 $I_2$；由满秩态之间的换框可得唯一规则 $h(\sigma)=\sqrt{\det\sigma}\,\sigma^{-1}$。此时 $\sigma h(\sigma)$ 与恒等成正比，任意秩一自旋探测结果的概率都是 $1/2$。如果为每个态重新选择内积，联合读数还可能依赖混合前后的标定方式。算例中的两个输入对同一附加结果都给出 $1/2$，等权混合给出 $4/5$。
+
+   当 $\sigma$ 降为秩一时，固定该自旋射线的非平凡零旋转也固定这一纯自旋态与任意附加态的直积。正定内积无法在该零旋转下保持不变。因此，对全部状态定义正定协变钟的障碍，在允许规则读取整个八维态时依然存在。沿 $\sigma_t=\operatorname{diag}(t^2,1)/(1+t^2)$ 接近秩一，满秩规则产生的条件数为 $t^2$。 [从约化态选钟的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/f6f11959bacf9cac23c2dd6e34ae474445547755/experiments/quantum-geometry/state-selected-spin-clock)
+
 4. **死结四（爱因斯坦“大理石对木头”二元论：几何 $G_{\mu\nu}$ 对比物质 $T_{\mu\nu}$）$\Longrightarrow$ 太极—克莱因（$\chi = 0$）喉道奇偶绕数同源分化**：在欧拉示性数 $\chi = 0$ 的不可定向克莱因喉道上，几何场与费米物质源并非异质拼接，而是同一旋量双覆叠（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)）的奇偶穿喉自旋门：
 
    $$
