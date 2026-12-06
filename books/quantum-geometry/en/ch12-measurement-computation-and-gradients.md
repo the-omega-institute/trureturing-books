@@ -21,24 +21,18 @@ At the end of [Chapter 11](ch11-pulses-and-virtual-z.md), we saw a striking reve
 
 In the standard circuit model, computation is pictured as unitary gates pushing a state vector forward in time, while measurement merely reads out the final answer at the end. In **one-way quantum computing (MBQC)** (for the literature result, see [@rem-mbqc-gradients-literature]), **the sequence of measurements itself drives the computation**.
 
-We begin with the foundational trace-conservation law for projective record measurements in the Lean module `Conditioning`. For a finite decidable index type $n$ and a finite outcome type $\kappa$ (`DecidableEq kappa` is omitted from this theorem), a family $P : \kappa \to M_n(\mathbb{C})$ satisfies `IsRecordMeasurement P` when each $P_k$ is self-adjoint ($P_k^* = P_k$), idempotent ($P_k^2 = P_k$), pairwise orthogonal ($P_k P_l = 0$ for $k \neq l$), and complete ($\sum_k P_k = I$). For any complex matrix $\rho \in M_n(\mathbb{C})$, the outcome weight is $\operatorname{recordWeight}(P, \rho, k) = \operatorname{bornProbability}(\rho, P_k) = \Tr(\rho P_k)$.
+We begin with the foundational trace-conservation law for projective record measurements. For finite index sets $n$ and $\kappa$, a family $P : \kappa \to M_n(\mathbb{C})$ is a **record measurement** when each $P_k$ is self-adjoint ($P_k^* = P_k$) and idempotent ($P_k^2 = P_k$), distinct projectors are orthogonal ($P_k P_l = 0$ for $k \neq l$), and $\sum_k P_k = I$. For any complex matrix $\rho \in M_n(\mathbb{C})$, the branch weight of outcome $k$ is $w_k(P, \rho) = \Tr(\rho P_k)$.
 
 ::: {.lemma #lemma-measurement-branch-sum title="Sum of Record-Measurement Branch Weights Equals the Matrix Trace" lean="D5/S3/Observer/Conditioning.recordWeight_sum"}
-Let $n$ be a finite index type with decidable equality, let $\kappa$ be a finite index type, and let $P : \kappa \to M_n(\mathbb{C})$ satisfy $\operatorname{IsRecordMeasurement}(P)$. Then for every complex matrix $\rho \in M_n(\mathbb{C})$,
+Let $n$ and $\kappa$ be finite index sets, and let $P : \kappa \to M_n(\mathbb{C})$ be a record measurement. Then for every complex matrix $\rho \in M_n(\mathbb{C})$,
 
 $$
-\sum_{k \in \kappa} \operatorname{recordWeight}(P, \rho, k) = \Tr(\rho).
+\sum_{k \in \kappa} \Tr(\rho P_k) = \Tr(\rho).
 $$
 :::
 
 ::: proof
-Expanding $\operatorname{recordWeight}(P, \rho, k) = \Tr(\rho P_k)$ and using linearity of the matrix trace together with completeness $\sum_{k \in \kappa} P_k = I$ gives
-
-$$
-\sum_{k \in \kappa} \Tr(\rho P_k) = \Tr\Bigl(\rho \sum_{k \in \kappa} P_k\Bigr) = \Tr(\rho I) = \Tr(\rho).
-$$
-
-The full proof is checked by the Lean kernel.
+By linearity of the trace and completeness $\sum_k P_k = I$, $\sum_k \Tr(\rho P_k) = \Tr(\rho \sum_k P_k) = \Tr(\rho)$. The full proof is checked by the Lean kernel.
 :::
 
 Note the mathematical contract of [@lemma-measurement-branch-sum]: it holds for an arbitrary complex matrix $\rho \in M_n(\mathbb{C})$ (weights are complex until positivity and unit trace of $\rho$ are supplied separately, at which point the branch weights sum to $1$), and it certifies branch-weight conservation rather than cluster-state preparation or MBQC universality.
@@ -61,38 +55,21 @@ Now watch how measuring one qubit of a two-qubit link turns the observer's chose
 
 ## 12.2 Pauli Angles and Exact Parameter Shift {#sec-pauli-parameter-shift}
 
-How does a measurement probability change as a Hamiltonian generator $H$ acts for real time $t \in \mathbb{R}$? In the Lean module `ProjectionProbabilityFlow` (cross-referencing Chapter 7's [@prop-projection-probability-flow]), for a finite decidable type $n$, a density state $\rho \in \mathrm{DensityState}\,n$, a Hermitian matrix $H \in M_n(\mathbb{C})$, and a star projection $P \in M_n(\mathbb{C})$ (`IsStarProjection P`, meaning $P^* = P$ and $P^2 = P$), define the evolved density $\rho_t = \operatorname{evolvedDensity}(H, \rho, t) = e^{-itH}\rho e^{itH}$ and real readout $\operatorname{projectionProbability}(H, \rho, P, t) = \operatorname{Re}\bigl(\operatorname{bornProbability}(\rho_t, P)\bigr)$.
+How does a measurement probability change as a Hamiltonian generator $H$ acts for real time $t \in \mathbb{R}$? Returning to [@prop-projection-probability-flow] from [Chapter 7](ch07-geometric-time-and-speed-limits.md) as the infinitesimal starting point for parameter gradients, let $\rho$ be a finite-dimensional density state, let $H$ be Hermitian generating $\rho_t = e^{-itH}\rho e^{itH}$, let $P$ be an orthogonal projector ($P^* = P = P^2$), and set $p(t) = \operatorname{Re}\Tr(\rho_t P)$.
 
 ::: {.proposition #prop-measurement-gradient-flow title="Commutator Derivative and Conservation of Projection Probability Flow" lean="D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow.projection_probability_flow"}
-Let $n$ be a finite index type with decidable equality, let $H, P \in M_n(\mathbb{C})$, and let $\rho \in \mathrm{DensityState}\,n$. If $H$ is Hermitian (`H.IsHermitian`) and $P$ is a star projection (`IsStarProjection P`), then all three properties hold:
+Let $n$ be a finite index set, let $\rho$ be an $n \times n$ complex density state, let $H \in M_n(\mathbb{C})$ be Hermitian, and let $P \in M_n(\mathbb{C})$ be an orthogonal projector ($P^* = P = P^2$). Then for every $t \in \mathbb{R}$:
 
-1. **Coercion equality with complex Born trace**: For every $t \in \mathbb{R}$,
-
+1. $p(t) = \Tr(\rho_t P)$ is purely real;
+2. $p(t)$ is differentiable with purely real commutator derivative
    $$
-   \bigl(\operatorname{projectionProbability}(H, \rho, P, t) : \mathbb{C}\bigr) = \operatorname{bornProbability}(\rho_t, P);
+   \frac{dp}{dt}(t) = i\,\Tr\bigl(\rho_t\,(H P - P H)\bigr) \in \mathbb{R};
    $$
-
-2. **Exact commutator derivative and realness**: For every $t \in \mathbb{R}$, $\operatorname{projectionProbability}(H, \rho, P)$ has derivative at $t$ equal to
-
-   $$
-   \operatorname{Re}\Bigl(i\,\Tr\bigl(\rho_t\,(H P - P H)\bigr)\Bigr),
-   $$
-
-   and this complex trace expression is purely real:
-
-   $$
-   \Bigl(\operatorname{Re}\bigl(i\,\Tr(\rho_t\,(H P - P H))\bigr) : \mathbb{C}\Bigr) = i\,\Tr\bigl(\rho_t\,(H P - P H)\bigr);
-   $$
-
-3. **Conservation under commutation**: If $H P - P H = 0$, then for every $t \in \mathbb{R}$,
-
-   $$
-   \operatorname{projectionProbability}(H, \rho, P, t) = \operatorname{projectionProbability}(H, \rho, P, 0).
-   $$
+3. If $H P = P H$, then $p(t) = p(0)$ for every $t \in \mathbb{R}$.
 :::
 
 ::: proof
-Positivity and Hermiticity of $\rho_t$ and $P$ ensure that $\Tr(\rho_t P)$ is real, establishing claim 1. Differentiating $\rho_t = e^{-itH}\rho e^{itH}$ gives $\frac{d}{dt}\rho_t = -i(H\rho_t - \rho_t H)$; multiplying by $P$, taking the trace, and cycling $\Tr(H\rho_t P) = \Tr(\rho_t PH)$ yields $\frac{d}{dt}\Tr(\rho_t P) = i\Tr(\rho_t(HP - PH))$, which is purely real since $i(HP - PH)$ and $\rho_t$ are Hermitian. When $HP - PH = 0$, the derivative vanishes for all $t \in \mathbb{R}$, so the probability remains constant. The full proof is checked by the Lean kernel.
+This restates [@prop-projection-probability-flow] from [Chapter 7](ch07-geometric-time-and-speed-limits.md) in the parameter-gradient setting. The full proof is checked by the Lean kernel.
 :::
 
 When a circuit parameter $\theta$ enters a single occurrence of an involutory Pauli rotation, the classical two-sample shift formula paired with [@prop-measurement-gradient-flow] is recorded below (Panel II of Figure 12; [@rem-parameter-shift-rule-literature]).
@@ -137,42 +114,30 @@ The curve and the shots come together in the full lab below: the smaller $h$, th
 
 ## 12.3 Riemannian Gradients and Dissipation {#sec-riemannian-natural-gradient}
 
-Once gradients are evaluated on a curved state manifold $M$, steepest descent follows the intrinsic **Riemannian gradient** rather than Euclidean coordinate differences. In the Lean module `GradientDissipation`, let $E$ be a finite-dimensional real inner-product space and let $M$ be a Hausdorff (`T2Space M`), connected (`ConnectedSpace M`) smooth manifold modeled on $\mathbb{I} = \mathcal{I}(\mathbb{R}, E)$ (with $\mathrm{IR} = \mathcal{I}(\mathbb{R}, \mathbb{R})$) and equipped with a continuous Riemannian tangent-bundle structure (`RiemannianBundle`, `IsContinuousRiemannianBundle`). At $p \in M$, the Riesz gradient of $V : M \to \mathbb{R}$ is
-
-$$
-\operatorname{actualGradient}(V, p) = \bigl(\operatorname{toDual}_{\mathbb{R}}(T_p M)\bigr)^{-1}\bigl(\operatorname{mfderiv}_{\mathbb{I},\mathrm{IR}}\,V\,p\bigr).
-$$
-
-The next frozen theorem proves that for any $C^1$ potential $V$ and any $C^1$ curve $x$ on $[0, T]$ ($T > 0$) whose closed-interval within-derivative (continuous on $[0, T]$, corresponding in coordinates to `ContinuousOn (fun t => derivWithin x (Set.Icc 0 T) t) (Set.Icc 0 T)`) equals $-\operatorname{actualGradient}(V, x(t))$, the full-derivative speed and squared speed are interval-integrable and the potential drop $V(x(0)) - V(x(T))$ equals the integrated squared speed.
+Once gradients are evaluated on a curved state manifold $M$, steepest descent follows the intrinsic **Riemannian gradient** rather than Euclidean coordinate differences. Let $M$ be a Hausdorff connected smooth manifold modeled on a finite-dimensional real inner-product space $E$ with a continuous Riemannian tangent-bundle metric. At $p \in M$, the Riesz Riemannian gradient $\operatorname{grad} V(p) \in T_p M$ of a $C^1$ potential $V : M \to \mathbb{R}$ is uniquely defined by $\langle \operatorname{grad} V(p), v\rangle_{T_p M} = dV_p(v)$ for all $v \in T_p M$. The next frozen theorem proves that for any $C^1$ curve $x : \mathbb{R} \to M$ on $[0, T]$ ($T > 0$) whose closed-interval within-derivative $\dot{x}_{\mathrm{within}}(t)$ equals $-\operatorname{grad} V(x(t))$, the full speed $\norm{\dot{x}(t)}$ and squared speed are Lebesgue interval-integrable and the potential drop $V(x(0)) - V(x(T))$ equals the integrated squared speed.
 
 ::: {.figure src="ch12-dissipation"}
 **The potential drops by exactly the area under the squared speed.** The downhill gradient flow of $V(\vv{r}) = r_z$ on the unit sphere, starting at $\vv{r} = (\frac{\sqrt{3}}{2}, 0, \frac{1}{2})$ (the amber point): the ink curve is $V$, the magenta area is the area $1.46$ under $\lvert\dot{\vv{r}}\rvert^2$ over $[0, 2.5]$, and the magenta bar on the right is the drop $V(x(0)) - V(x(T))$, also $1.46$. This is a numerical check of [@thm-riemannian-gradient-dissipation] on the flow of step 3 of [@ex-cluster-shift-and-gradient].
 :::
 
 ::: {.theorem #thm-riemannian-gradient-dissipation title="Riemannian Gradient-Flow Speed Integrability and Exact Energy Dissipation" lean="D5/S3/Geometry/Riemannian/GradientDissipation.S2_dissipation"}
-Let $E$ be a finite-dimensional real inner-product space, and let $M$ be a Hausdorff connected smooth manifold modeled on $E$ with a continuous Riemannian tangent bundle. For real $T > 0$, a $C^1$ potential $V : M \to \mathbb{R}$ (`ContMDiff 𝕀 IR 1 V`), and a $C^1$ curve $x : \mathbb{R} \to M$ on $[0, T]$ (`ContMDiffOn IR 𝕀 1 x (Icc 0 T)`), suppose that at every $t \in [0, T]$ the closed-interval within-derivative satisfies
+Let $M$ be a Hausdorff connected smooth manifold modeled on a finite-dimensional real inner-product space $E$ with a continuous Riemannian tangent-bundle metric, let $T > 0$, let $V : M \to \mathbb{R}$ be a $C^1$ potential, and let $x : \mathbb{R} \to M$ be a $C^1$ curve on $[0, T]$. Suppose that at every $t \in [0, T]$ the closed-interval within-derivative satisfies
 
 $$
-\operatorname{mfderivWithin}_{\mathrm{IR},\mathbb{I}}\,x\,[0, T]\,t\,1 = -\operatorname{actualGradient}\bigl(V, x(t)\bigr).
+\dot{x}_{\mathrm{within}}(t) = -\operatorname{grad} V\bigl(x(t)\bigr).
 $$
 
-Then all three conclusions hold:
+Then:
 
-1. $t \mapsto \norm{\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1}$ is interval-integrable on $[0, T]$ with respect to Lebesgue `volume`;
-2. $t \mapsto \norm{\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1}^2$ is interval-integrable on $[0, T]$ with respect to Lebesgue `volume`;
-3. The potential difference across $[0, T]$ satisfies
-
+1. Both $t \mapsto \norm{\dot{x}(t)}$ and $t \mapsto \norm{\dot{x}(t)}^2$ are Lebesgue interval-integrable on $[0, T]$;
+2. The potential drop across $[0, T]$ equals the integrated squared speed:
    $$
-   V\bigl(x(0)\bigr) - V\bigl(x(T)\bigr) = \int_0^T \norm{\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1}^2\,dt.
+   V\bigl(x(0)\bigr) - V\bigl(x(T)\bigr) = \int_0^T \norm{\dot{x}(t)}^2\,dt.
    $$
 :::
 
 ::: proof
-The frozen proof (`S2_dissipation`) proceeds in three steps without assuming that the arbitrary total extension $x : \mathbb{R} \to M$ has a continuous full derivative at the endpoints $0$ and $T$:
-
-1. **Closed-interval continuity of the within-interval speed (`within_velocity_norm_continuous`)**: From `hx : ContMDiffOn IR 𝕀 1 x (Set.Icc 0 T)` (whose 1D coordinate counterpart is `ContinuousOn (fun t => derivWithin x (Set.Icc 0 T) t) (Set.Icc 0 T)`) and the continuous Riemannian bundle metric, the within-interval speed $t \mapsto \norm{\operatorname{mfderivWithin}_{\mathrm{IR},\mathbb{I}}\,x\,[0, T]\,t\,1}$ and its square are continuous on the compact closed interval $[0, T]$ (`ContinuousOn ... (Set.Icc 0 T)`), hence `IntervalIntegrable` on $[0, T]$.
-2. **Transfer of integrability to the full speed via interior agreement (`within_velocity_eq_velocity`)**: On the open interior $t \in (0, T)$, $[0, T]$ is a neighborhood of $t$, so `mfderivWithin` agrees with the full derivative `mfderiv`: $\operatorname{mfderivWithin}_{\mathrm{IR},\mathbb{I}}\,x\,[0, T]\,t\,1 = \operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1$. Because the two endpoints have Lebesgue measure zero, `IntervalIntegrable.congr_uIoo` transfers interval integrability on $[0, T]$ to $t \mapsto \norm{\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1}$ and its square (claims 1 and 2).
-3. **Interior chain rule and fundamental theorem of calculus**: The composite $V \circ x$ is continuous on the closed interval $[0, T]$ (`ContinuousOn (V ∘ x) (Set.Icc 0 T)`), while at every interior point $t \in (0, T)$ the curve $x$ is differentiable with $\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1 = -\operatorname{actualGradient}(V, x(t))$, so the chain rule and Riesz pairing (`actual_gradient_flow_chain_rule`) give $\frac{d}{dt}(V \circ x)(t) = -\norm{\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1}^2$ for all $t \in (0, T)$. Applying `intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le` over $[0, T]$ yields $V(x(0)) - V(x(T)) = \int_0^T \norm{\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1}^2\,dt$. The full proof is checked by the Lean kernel.
+By closed-interval $C^1$ regularity of $x$ on compact $[0, T]$ and continuity of the Riemannian metric, the within-interval speed $\norm{\dot{x}_{\mathrm{within}}(t)}$ and its square are continuous and hence interval-integrable on $[0, T]$; on the open interior $(0, T)$ the within-derivative agrees pointwise with the full manifold derivative $\dot{x}(t)$, and since the two endpoints have Lebesgue measure zero, both $\norm{\dot{x}(t)}$ and $\norm{\dot{x}(t)}^2$ are interval-integrable on $[0, T]$ (claim 1). On $(0, T)$, the chain rule and Riesz duality give $\frac{d}{dt}V(x(t)) = \langle \operatorname{grad} V(x(t)), \dot{x}(t)\rangle = -\norm{\dot{x}(t)}^2$, so continuity of $V \circ x$ on $[0, T]$ and the fundamental theorem of calculus yield claim 2. The full proof is checked by the Lean kernel.
 :::
 
 Note the mathematical contract of [@thm-riemannian-gradient-dissipation]: endpoints need not have two-sided derivatives for the arbitrary total extension $x : \mathbb{R} \to M$, and the theorem makes no claim of asymptotic convergence, global optimality, or geodesic shortest paths.
@@ -214,22 +179,15 @@ At $d = 2^{20}$, with the belt narrowed to $\varepsilon = 0.1$, this bound is th
 Separately from uniform sphere measure and random-circuit gradient laws, when a nonnegative summable sequence $\lambda_j \ge 0$ obeys a finite trace identity $\sum_{j=0}^\infty \lambda_j = \frac{R W}{\pi}$, the frozen theorem in `FiniteRankConcentrationModeBound` provides a **sufficient counting upper bound** on the number of modes above any threshold $\tau > 0$. (Keep its scope exact: summability is a sufficient condition for the upper bound $RW/(\pi\tau)$, not a necessary condition even for finite superlevel sets — for instance, the non-summable harmonic sequence $\lambda_j = 1/(j+1)$ also has finitely many terms above each $\tau > 0$ — and a finite trace budget neither prevents zero gradients nor provides an escape from barren plateaus, as finite-dimensional density matrices already have unit trace.)
 
 ::: {.corollary #cor-finite-trace-mode-budget title="Finiteness and Cardinality Bound for Super-Threshold Concentration Modes" lean="D5/S3/Observer/Tomography/FiniteRankConcentrationModeBound.finite_rank_concentration_mode_bound"}
-Let $\lambda = \operatorname{concentrationEigenvalue} : \mathbb{N} \to \mathbb{R}$ be a real sequence, and let $R = \operatorname{intervalRadius}$, $W = \operatorname{frequencyMeasure}$, and $\tau = \operatorname{threshold}$ be real numbers such that:
-
-1. For all $j \in \mathbb{N}$, $0 \le \lambda_j$;
-2. $\operatorname{Summable}(\lambda)$;
-3. $\sum_{j=0}^\infty \lambda_j = \frac{R \cdot W}{\pi}$;
-4. $0 < \tau$.
-
-Then the superlevel set $S_\tau = \{j \in \mathbb{N} \mid \tau \le \lambda_j\}$ is finite (`Set.Finite`), and its cardinality satisfies
+Let $\lambda : \mathbb{N} \to \mathbb{R}$ and $R, W, \tau \in \mathbb{R}$ satisfy $\lambda_j \ge 0$ for all $j \in \mathbb{N}$, summability with $\sum_{j=0}^\infty \lambda_j = \frac{R W}{\pi}$, and $\tau > 0$. Then the superlevel set $S_\tau = \{j \in \mathbb{N} \mid \tau \le \lambda_j\}$ is finite, and
 
 $$
-\bigl(\operatorname{ncard}(S_\tau) : \mathbb{R}\bigr) \le \frac{R \cdot W}{\pi \cdot \tau}.
+|S_\tau| \le \frac{R W}{\pi \tau}.
 $$
 :::
 
 ::: proof
-Summability of $\lambda$ with $\tau > 0$ implies that only finitely many indices $j \in \mathbb{N}$ can satisfy $\tau \le \lambda_j$. Summing $\tau \le \lambda_j$ over the finite set $S_\tau$ gives $\operatorname{ncard}(S_\tau)\,\tau \le \sum_{j \in S_\tau} \lambda_j \le \sum_{j=0}^\infty \lambda_j = \frac{R W}{\pi}$, and dividing by $\tau > 0$ yields the stated bound. The full proof is checked by the Lean kernel.
+Summability of nonnegative $\lambda$ forces $\lambda_j \to 0$, so only finitely many indices satisfy $\tau \le \lambda_j$; summing over $S_\tau$ gives $|S_\tau|\,\tau \le \sum_{j \in S_\tau} \lambda_j \le \sum_{j=0}^\infty \lambda_j = \frac{RW}{\pi}$, and dividing by $\tau$ yields the bound. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.viz src="eth-horizon-crossover" preset="geometric" height="500"}

@@ -21,24 +21,18 @@
 
 在传统的电路模型里，“计算”被想象成一排排幺正逻辑门像流水线工人一样推着量子态往前走，而“测量”只是剧终落幕时抄写答案的被动读数。单向量子计算（MBQC；文献背景见 [@rem-mbqc-gradients-literature]）颠覆了这一图景：**测量本身即可充当驱动演化的引擎！**
 
-为了看清测量如何驱动状态演化，我们首先在 Lean 模块 `Conditioning` 中核实记录测量（`IsRecordMeasurement P`）最基础的代数守恒律。设 $n$ 为有限可判等指标类型，$\kappa$ 为有限结果指标类型（本定理中无需假设 $\kappa$ 上的可判等实例 `DecidableEq kappa`）。一族矩阵 $P : \kappa \to M_n(\mathbb{C})$ 称为**记录测量**，若其满足四条性质：自伴（$\forall k,\; P_k^* = P_k$）、幂等（$\forall k,\; P_k^2 = P_k$）、两两正交（$\forall k \neq l,\; P_k P_l = 0$）以及完备性（$\sum_k P_k = I$）。对任意复方阵 $\rho \in M_n(\mathbb{C})$ 与结果 $k \in \kappa$，其记录权重定义为 $\operatorname{recordWeight}(P, \rho, k) = \operatorname{bornProbability}(\rho, P_k) = \Tr(\rho P_k)$。
+为了看清测量如何驱动状态演化，我们首先核实记录测量的最基础迹守恒律。设 $n, \kappa$ 为有限指标集，一族矩阵 $P : \kappa \to M_n(\mathbb{C})$ 称为**记录测量**，若每个 $P_k$ 自伴（$P_k^* = P_k$）、幂等（$P_k^2 = P_k$），两两正交（$k \neq l$ 时 $P_k P_l = 0$）且完备（$\sum_k P_k = I$）。对任意复方阵 $\rho \in M_n(\mathbb{C})$，结果 $k$ 的记录权重定义为 $w_k(P, \rho) = \Tr(\rho P_k)$。
 
 ::: {.lemma #lemma-measurement-branch-sum title="记录测量各分支权重的总迹守恒恒等式" lean="D5/S3/Observer/Conditioning.recordWeight_sum"}
-设 $n$ 为具有可判等性的有限指标类型，$\kappa$ 为有限指标类型，$P : \kappa \to M_n(\mathbb{C})$ 满足记录测量条件 $\operatorname{IsRecordMeasurement}(P)$。则对任意复方阵 $\rho \in M_n(\mathbb{C})$，所有分支记录权重之和恒等于 $\rho$ 的迹：
+设 $n, \kappa$ 为有限指标集，$P : \kappa \to M_n(\mathbb{C})$ 为记录测量。则对任意复方阵 $\rho \in M_n(\mathbb{C})$，
 
 $$
-\sum_{k \in \kappa} \operatorname{recordWeight}(P, \rho, k) = \Tr(\rho).
+\sum_{k \in \kappa} \Tr(\rho P_k) = \Tr(\rho).
 $$
 :::
 
 ::: proof
-展开 $\operatorname{recordWeight}(P, \rho, k) = \Tr(\rho P_k)$，利用矩阵迹的有限线性可加性与矩阵乘法对有限求和的左分配律，结合记录测量的完备性条件 $\sum_{k \in \kappa} P_k = I$，得
-
-$$
-\sum_{k \in \kappa} \Tr(\rho P_k) = \Tr\Bigl(\rho \sum_{k \in \kappa} P_k\Bigr) = \Tr(\rho I) = \Tr(\rho).
-$$
-
-完整证明由 Lean 内核检查。
+由迹的线性性与完备性 $\sum_k P_k = I$，得 $\sum_k \Tr(\rho P_k) = \Tr(\rho \sum_k P_k) = \Tr(\rho)$。完整证明由 Lean 内核检查。
 :::
 
 请注意 [@lemma-measurement-branch-sum] 的精确范围：它对任意复方阵 $\rho \in M_n(\mathbb{C})$ 均成立（未单独假定 $\rho$ 半正定或迹为 $1$，故一般情形下 $\operatorname{recordWeight}$ 为复数；当 $\rho$ 为迹一正态时，各分支概率之和即为 $1$），它给出的是正交完备测量分支的迹守恒，本身并不直接证明簇态制备或 MBQC 通用性。
@@ -81,42 +75,21 @@ $$
 
 如果说 MBQC 把计算还原成了测量轴的角度选定，那么在现代变分量子算法（VQE、QAOA）与量子机器学习中，核心问题则是：**当电路里有一扇角度为 $t$（或 $\theta$）的旋转门时，如何通过实验测量精确求出目标期望值关于该角度的导数？**
 
-让我们先从任意有限维度的连续时间量子动力学出发，写出投影测量概率随时间参数 $t \in \mathbb{R}$ 演化的**精确无穷小导数定理**。在 Lean 模块 `ProjectionProbabilityFlow` 中（本命题与第二部第七章的 [@prop-projection-probability-flow] 形成跨部呼应），设 $n$ 为有限可判等指标类型，$\rho \in \mathrm{DensityState}\,n$ 为正半定迹一状态，厄米哈密顿量 $H \in M_n(\mathbb{C})$ 生成幺正传播子 $U(t) = \exp(-itH)$，演化后密度矩阵为 $\rho_t = \operatorname{evolvedDensity}(H, \rho, t) = U(t)\rho U(t)^*$，而在自伴幂等投影算子 $P \in M_n(\mathbb{C})$（`IsStarProjection P`，即 $P^* = P$ 且 $P^2 = P$）上的实投影概率定义为
-
-$$
-\operatorname{projectionProbability}(H, \rho, P, t) = \operatorname{Re}\bigl(\operatorname{bornProbability}(\rho_t, P)\bigr) = \operatorname{Re}\Tr(\rho_t P).
-$$
+让我们先回到[第七章](ch07-geometric-time-and-speed-limits.md)已证的连续时间投影概率流（[@prop-projection-probability-flow]），将其作为本章参数梯度分析的精确无穷小起点重申如下：设 $\rho \in M_n(\mathbb{C})$ 为有限维密度态，厄米哈密顿量 $H$ 生成幺正演化 $\rho_t = e^{-itH}\rho e^{itH}$，$P$ 为正交投影算子（$P^* = P = P^2$），记实投影概率为 $p(t) = \operatorname{Re}\Tr(\rho_t P)$。
 
 ::: {.proposition #prop-measurement-gradient-flow title="厄米生成元下投影测量概率的精确对易子导数与守恒律" lean="D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow.projection_probability_flow"}
-设 $n$ 为具有可判等性的有限指标类型，$H, P \in M_n(\mathbb{C})$ 为复方阵，$\rho \in \mathrm{DensityState}\,n$ 为密度状态。若 $H$ 为厄米矩阵（`H.IsHermitian`）且 $P$ 为星投影算子（`IsStarProjection P`），则同时成立以下三条结论：
+设 $n$ 为有限指标集，$\rho$ 为 $n \times n$ 复密度态，$H \in M_n(\mathbb{C})$ 为厄米矩阵，$P \in M_n(\mathbb{C})$ 为正交投影算子（$P^* = P = P^2$）。则对一切 $t \in \mathbb{R}$：
 
-1. **实部与复玻恩迹一致**：对一切 $t \in \mathbb{R}$，将实数 $\operatorname{projectionProbability}(H, \rho, P, t)$ 嵌入 $\mathbb{C}$ 后恒等于复玻恩迹 $\operatorname{bornProbability}(\rho_t, P)$；
-2. **精确对易子导数与纯实性**：对一切 $t \in \mathbb{R}$，函数 $t \mapsto \operatorname{projectionProbability}(H, \rho, P, t)$ 在 $t$ 处可导，其导数为
-
+1. $p(t) = \Tr(\rho_t P)$ 恒为实数；
+2. $p(t)$ 处处可导，其导数恰为纯实对易子期望
    $$
-   \frac{d}{dt}\operatorname{projectionProbability}(H, \rho, P, t)
-   = \operatorname{Re}\Bigl(i\,\Tr\bigl(\rho_t\,(H P - P H)\bigr)\Bigr),
+   \frac{dp}{dt}(t) = i\,\Tr\bigl(\rho_t\,(H P - P H)\bigr) \in \mathbb{R};
    $$
-
-   且括号内的复迹表达式本身恒为实数：
-
-   $$
-   \Bigl(\operatorname{Re}\bigl(i\,\Tr(\rho_t\,(H P - P H))\bigr) : \mathbb{C}\Bigr) = i\,\Tr\bigl(\rho_t\,(H P - P H)\bigr);
-   $$
-
-3. **对易守恒**：若 $H P - P H = 0$，则对一切 $t \in \mathbb{R}$，$\operatorname{projectionProbability}(H, \rho, P, t) = \operatorname{projectionProbability}(H, \rho, P, 0)$。
+3. 若 $H P = P H$，则对一切 $t \in \mathbb{R}$ 恒有 $p(t) = p(0)$。
 :::
 
 ::: proof
-1. 因 $\rho_t$ 与 $P$ 均为厄米矩阵且满足非负性，迹 $\Tr(\rho_t P)$ 的虚部恒为 $0$，故其实部强制转回 $\mathbb{C}$ 后等于自身。
-2. 对 $\rho_t = e^{-itH}\rho e^{itH}$ 求导，由矩阵指数导数得 $\frac{d}{dt}\rho_t = -i(H\rho_t - \rho_t H)$。乘以 $P$ 后取迹并利用迹的循环交换律 $\Tr(H\rho_t P) = \Tr(\rho_t P H)$，得
-
-   $$
-   \frac{d}{dt}\Tr(\rho_t P) = -i\,\Tr(H\rho_t P - \rho_t H P) = i\,\Tr\bigl(\rho_t(HP - PH)\bigr).
-   $$
-
-   又因 $H, P, \rho_t$ 均自伴，$(HP - PH)^* = PH - HP = -(HP - PH)$ 为斜厄米矩阵，乘以 $i$ 后与自伴矩阵 $\rho_t$ 配对的迹恒为实数。
-3. 当 $HP - PH = 0$ 时，导数在 $\mathbb{R}$ 上恒等于 $0$，故函数恒等于初值。完整证明由 Lean 内核检查。
+此即[第七章](ch07-geometric-time-and-speed-limits.md) [@prop-projection-probability-flow] 在参数梯度语境下的直接调用。完整证明由 Lean 内核检查。
 :::
 
 当电路中的参数仅出现在单扇对合泡利旋转门中时，[@prop-measurement-gradient-flow] 的无穷小导数与有限移位两采样公式之间的文献关系汇总如下（图 12 中栏；[@rem-parameter-shift-rule-literature]）。
@@ -163,51 +136,30 @@ $$
 
 拿到了参数关于目标函数 $V$ 的导数之后，下一步就是顺着下坡方向更新量子态或电路参数。然而，在弯曲的球面 $S^2$ 或一般的黎曼流形 $M$ 上，“最陡的下坡方向”并不是欧氏坐标差，而是由流形自身的切空间内积度量通过里斯（Riesz）对偶诱导出的**内蕴黎曼梯度（Riemannian / natural gradient）**！
 
-在 Lean 模块 `GradientDissipation` 中，设 $E$ 为有限维实内积模型空间，$M$ 为以 $E$ 为局部模型（记模型规范为 $\mathbb{I} = \mathcal{I}(\mathbb{R}, E)$，实轴模型为 $\mathrm{IR} = \mathcal{I}(\mathbb{R}, \mathbb{R})$）的豪斯多夫（`T2Space M`）、连通（`ConnectedSpace M`）光滑流形，并在切丛上配备连续黎曼度量结构（`RiemannianBundle`、`IsContinuousRiemannianBundle`）。对光滑势函数 $V : M \to \mathbb{R}$ 与点 $p \in M$，其**真实里斯黎曼梯度**定义为流形微分 $\operatorname{mfderiv}_{\mathbb{I},\mathrm{IR}}\,V\,p$ 在切空间内积对偶映射下的原像：
-
-$$
-\operatorname{actualGradient}(V, p) = \bigl(\operatorname{toDual}_{\mathbb{R}}(T_p M)\bigr)^{-1}\bigl(\operatorname{mfderiv}_{\mathbb{I},\mathrm{IR}}\,V\,p\bigr) \in T_p M.
-$$
-
-下面的冻结定理严格证明：只要一条定义在闭区间 $[0, T]$（$T > 0$）上的区间 $C^1$ 曲线 $x : \mathbb{R} \to M$（其闭区间内导数在 $[0, T]$ 上连续，对应局部坐标下的 `ContinuousOn (fun t => derivWithin x (Set.Icc 0 T) t) (Set.Icc 0 T)`）在区间内部及端点的**区间内流形导数（within-derivative）**处处满足负梯度流方程 $\dot{x}_{\mathrm{within}}(t) = -\operatorname{actualGradient}(V, x(t))$，那么全流形导数速率及其平方在 $[0, T]$ 上均可积，且势函数从初态 $x(0)$ 到末态 $x(T)$ 的总耗散降落量**精确等于速率平方沿时间的积分**！
+设 $M$ 为建模于有限维实内积空间 $E$ 上的豪斯多夫连通光滑流形，并在切丛上配备连续黎曼度量。对 $C^1$ 势函数 $V : M \to \mathbb{R}$ 与点 $p \in M$，其**里斯黎曼梯度** $\operatorname{grad} V(p) \in T_p M$ 由内积对偶关系 $\langle \operatorname{grad} V(p), v\rangle_{T_p M} = dV_p(v)$（$\forall v \in T_p M$）唯一确定。下面的冻结定理严格证明：只要定义在闭区间 $[0, T]$（$T > 0$）上的 $C^1$ 曲线 $x : \mathbb{R} \to M$ 在闭区间内的区间内切速度 $\dot{x}_{\mathrm{within}}(t)$ 处处满足负梯度流方程 $-\operatorname{grad} V(x(t))$，那么全流形切速度模长 $\norm{\dot{x}(t)}$ 及其平方均在 $[0, T]$ 上勒贝格可积，且势能总降落量精确等于速率平方的时间积分！
 
 ::: {.figure src="ch12-dissipation"}
 **势能降了多少，就是速率平方曲线下的面积。** 单位球面上 $V(\vv{r}) = r_z$ 的负梯度流，从 $\vv{r} = (\frac{\sqrt{3}}{2}, 0, \frac{1}{2})$ 出发（琥珀色的点）：墨色的曲线是 $V$，品红的面积是 $\lvert\dot{\vv{r}}\rvert^2$ 曲线下 $[0, 2.5]$ 上的面积 $1.46$；右边品红的竖条是降落 $V(x(0)) - V(x(T))$，也是 $1.46$。这是 [@thm-riemannian-gradient-dissipation] 在 [@ex-cluster-shift-and-gradient] 第 3 步那条流上的数值核对。
 :::
 
 ::: {.theorem #thm-riemannian-gradient-dissipation title="黎曼流形负梯度流的速度平方可积性与精确能量耗散恒等式" lean="D5/S3/Geometry/Riemannian/GradientDissipation.S2_dissipation"}
-设 $E$ 为有限维实内积空间，$M$ 为建模于 $E$ 上的豪斯多夫连通光滑流形并配备连续黎曼切丛度量。设实数 $T > 0$，$V : M \to \mathbb{R}$ 为 $C^1$ 势函数（`ContMDiff 𝕀 IR 1 V`），$x : \mathbb{R} \to M$ 在闭区间 $[0, T]$ 上为 $C^1$ 曲线（`ContMDiffOn IR 𝕀 1 x (Icc 0 T)`）。若对一切 $t \in [0, T]$，闭区间内的流形切速度满足负梯度流条件：
+设 $M$ 为建模于有限维实内积空间 $E$ 上的豪斯多夫连通光滑流形并配备连续黎曼切丛度量，$T > 0$，$V : M \to \mathbb{R}$ 为 $C^1$ 势函数，$x : \mathbb{R} \to M$ 在闭区间 $[0, T]$ 上为 $C^1$ 曲线。若对一切 $t \in [0, T]$，闭区间内的流形切速度满足负梯度流方程
 
 $$
-\operatorname{mfderivWithin}_{\mathrm{IR},\mathbb{I}}\,x\,[0, T]\,t\,1 = -\operatorname{actualGradient}\bigl(V, x(t)\bigr),
+\dot{x}_{\mathrm{within}}(t) = -\operatorname{grad} V\bigl(x(t)\bigr),
 $$
 
-则同时成立以下三条结论：
+则同时成立：
 
-1. 速率函数 $t \mapsto \norm{\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1}$ 在 $[0, T]$ 上关于勒贝格测度区间可积；
-2. 速率平方函数 $t \mapsto \norm{\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1}^2$ 在 $[0, T]$ 上关于勒贝格测度区间可积；
-3. 势函数在 $[0, T]$ 两端的精确耗散差等于速率平方的区间积分：
-
+1. 全切速度范数 $t \mapsto \norm{\dot{x}(t)}$ 及其平方 $t \mapsto \norm{\dot{x}(t)}^2$ 在 $[0, T]$ 上均勒贝格区间可积；
+2. 势函数在 $[0, T]$ 两端的精确耗散差满足
    $$
-   V\bigl(x(0)\bigr) - V\bigl(x(T)\bigr) = \int_0^T \norm{\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1}^2\,dt.
+   V\bigl(x(0)\bigr) - V\bigl(x(T)\bigr) = \int_0^T \norm{\dot{x}(t)}^2\,dt.
    $$
 :::
 
 ::: proof
-证明严格遵循源码 `S2_dissipation` 的三步结构，绝不假定任意全延拓曲线 $x : \mathbb{R} \to M$ 的全导数在端点 $0, T$ 处连续（因为 $x$ 在 $[0, T]$ 外部的任意延拓在端点处无需存在双侧导数）：
-
-1. **闭区间内速率在紧集 $[0, T]$ 上的连续性与可积性（`within_velocity_norm_continuous`）**：由 `hx : ContMDiffOn IR 𝕀 1 x (Set.Icc 0 T)`（对应一维切映射限制在闭区间 $[0, T]$ 上的连续性 `ContinuousOn (fun t => derivWithin x (Set.Icc 0 T) t) (Set.Icc 0 T)`）及连续黎曼切丛度量，闭区间内切速度的范数 $t \mapsto \norm{\operatorname{mfderivWithin}_{\mathrm{IR},\mathbb{I}}\,x\,[0, T]\,t\,1}$ 及其平方在紧闭区间 $[0, T]$ 上连续（`ContinuousOn ... (Set.Icc 0 T)`），从而关于勒贝格测度在 $[0, T]$ 上区间可积（`IntervalIntegrable`）。
-2. **由开区间内部一致性转移至全导数速率可积（`within_velocity_eq_velocity`）**：在开区间内部 $t \in (0, T)$，闭区间 $[0, T]$ 是 $t$ 的邻域，故区间内导数与全导数严格相等：$\operatorname{mfderivWithin}_{\mathrm{IR},\mathbb{I}}\,x\,[0, T]\,t\,1 = \operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1$。由于开区间 $(0, T)$ 外的两个端点勒贝格测度为零，由 `IntervalIntegrable.congr_uIoo` 立即推出全导数速率 $t \mapsto \norm{\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1}$ 及其平方在 $[0, T]$ 上同样区间可积（结论 1 与结论 2）。
-3. **开区间链式法则与微积分基本定理**：复合函数 $V \circ x$ 在闭区间 $[0, T]$ 上连续（`ContinuousOn (V ∘ x) (Set.Icc 0 T)`）；而在开区间内部 $t \in (0, T)$，$x$ 在 $t$ 处流形可微且全导数满足 $\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1 = -\operatorname{actualGradient}(V, x(t))$。由链式法则与里斯对偶配对（`actual_gradient_flow_chain_rule`），对任意 $t \in (0, T)$ 有
-   $$
-   \begin{aligned}
-   &\frac{d}{dt} V\bigl(x(t)\bigr) \\
-   &= \bigl(\operatorname{mfderiv}_{\mathbb{I},\mathrm{IR}}\,V\,x(t)\bigr)\bigl(\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1\bigr) \\
-   &= \bigl\langle \operatorname{actualGradient}(V, x(t)),\, \operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1\bigr\rangle_{T_{x(t)}M} \\
-   &= -\norm{\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1}^2.
-   \end{aligned}
-   $$
-   结合 $[0, T]$ 上的端点连续性、$(0, T)$ 内的导数公式与已证的速率平方区间可积性，应用微积分基本定理（`intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le`）即得 $V(x(0)) - V(x(T)) = \int_0^T \norm{\operatorname{mfderiv}_{\mathrm{IR},\mathbb{I}}\,x\,t\,1}^2\,dt$。完整证明由 Lean 内核检查。
+由 $x$ 在紧闭区间 $[0, T]$ 上的区间内 $C^1$ 性与黎曼度量的连续性，区间内速率 $\norm{\dot{x}_{\mathrm{within}}(t)}$ 及其平方在 $[0, T]$ 上连续、因而区间可积；在开区间 $(0, T)$ 内，区间内导数与全流形导数 $\dot{x}(t)$ 逐点一致，而端点 $\{0, T\}$ 勒贝格测度为零，故全速率及其平方在 $[0, T]$ 上同样可积（结论 1）。在 $(0, T)$ 内由链式法则与里斯对偶得 $\frac{d}{dt}V(x(t)) = \langle \operatorname{grad} V(x(t)), \dot{x}(t)\rangle = -\norm{\dot{x}(t)}^2$，结合 $V \circ x$ 在 $[0, T]$ 上的连续性应用微积分基本定理即得结论 2。完整证明由 Lean 内核检查。
 :::
 
 请注意 [@thm-riemannian-gradient-dissipation] 的精确契约：定理假设闭区间内导数满足负里斯梯度方程（不要求曲线在 $[0, T]$ 外部的任意延拓在端点处具有双侧导数），并给出有限时间区间 $[0, T]$ 上的精确耗散积分等式；它**不单独断言**当 $T \to \infty$ 时收敛到全局极小值，也**不断言**负梯度流轨迹本身是测地线。
@@ -257,28 +209,15 @@ $$
 与上述均匀球面测度集中和随机电路梯度定律**完全独立**，在算子层析与时频集中分析中还有另一类常被对比的数学问题：**当一个非负实数列 $\lambda : \mathbb{N} \to \mathbb{R}$ 可和且满足有限迹恒等式 $\sum_{j=0}^\infty \lambda_j = \frac{R W}{\pi}$ 时，如何从上界控制它超过给定阈值 $\tau > 0$ 的模式个数？** 在 Lean 模块 `FiniteRankConcentrationModeBound` 中，下面的冻结推论给出了这一**充分计数上界**：任何超过正阈值 $\tau > 0$ 的超水平集 $S_\tau = \{j \in \mathbb{N} \mid \tau \le \lambda_j\}$ 必然是有限集，且其基数受显式上界 $\frac{R W}{\pi \tau}$ 控制。（请务必注意边界：该定理只是一个关于非负可和序列的**充分计数上界**，既不是超水平集有限的必要条件——例如不可和的调和序列 $\lambda_j = \frac{1}{j+1}$ 总和发散，但对每个正阈值 $\tau > 0$ 同样只有有限项满足 $\lambda_j \ge \tau$——也不提供逃离贫瘠高原或保证电路梯度非零的机制，因为有限维密度矩阵天然迹为 $1$，且有限迹预算丝毫不能阻止常数目标函数的梯度恒为零。）
 
 ::: {.corollary #cor-finite-trace-mode-budget title="有限迹集中数列的超阈值模式有限性与基数上界" lean="D5/S3/Observer/Tomography/FiniteRankConcentrationModeBound.finite_rank_concentration_mode_bound"}
-设 $\lambda = \operatorname{concentrationEigenvalue} : \mathbb{N} \to \mathbb{R}$ 为实数列，$R = \operatorname{intervalRadius}$、$W = \operatorname{frequencyMeasure}$、$\tau = \operatorname{threshold}$ 为实数。若满足：
-
-1. **非负性**：对一切 $j \in \mathbb{N}$，$0 \le \lambda_j$；
-2. **可和性**：$\operatorname{Summable}(\lambda)$；
-3. **迹预算等式**：$\sum_{j=0}^\infty \lambda_j = \frac{R \cdot W}{\pi}$；
-4. **正阈值条件**：$0 < \tau$；
-
-则超阈值模式集合 $S_\tau = \{j \in \mathbb{N} \mid \tau \le \lambda_j\}$ 必为有限集（`Set.Finite`），且其元素个数满足
+设实数列 $\lambda : \mathbb{N} \to \mathbb{R}$ 与实数 $R, W, \tau$ 满足：对一切 $j \in \mathbb{N}$ 有 $\lambda_j \ge 0$，$\lambda$ 可和且 $\sum_{j=0}^\infty \lambda_j = \frac{R W}{\pi}$，以及 $\tau > 0$。则超阈值模式集合 $S_\tau = \{j \in \mathbb{N} \mid \tau \le \lambda_j\}$ 为有限集，且
 
 $$
-\bigl(\operatorname{ncard}(S_\tau) : \mathbb{R}\bigr) \le \frac{R \cdot W}{\pi \cdot \tau}.
+|S_\tau| \le \frac{R W}{\pi \tau}.
 $$
 :::
 
 ::: proof
-因 $\lambda$ 非负可和且 $\tau > 0$，若 $S_\tau = \{j \mid \tau \le \lambda_j\}$ 为无穷集，则级数尾项无法趋于 $0$，与 $\operatorname{Summable}(\lambda)$ 矛盾，故 $S_\tau$ 必为有限集。在有限集 $S_\tau$ 上对不等式 $\tau \le \lambda_j$ 求和，并利用非负项级数有限部分和不超过全级数和，得
-
-$$
-\operatorname{ncard}(S_\tau) \cdot \tau = \sum_{j \in S_\tau} \tau \le \sum_{j \in S_\tau} \lambda_j \le \sum_{j=0}^\infty \lambda_j = \frac{R \cdot W}{\pi}.
-$$
-
-两边同除以正数 $\tau > 0$，即得 $\operatorname{ncard}(S_\tau) \le \frac{R W}{\pi \tau}$。完整证明由 Lean 内核检查。
+由非负可和性知 $\lambda_j \to 0$，故对任意 $\tau > 0$ 仅有有限个下标满足 $\tau \le \lambda_j$；在 $S_\tau$ 上求和得 $|S_\tau|\,\tau \le \sum_{j \in S_\tau}\lambda_j \le \sum_{j=0}^\infty \lambda_j = \frac{RW}{\pi}$，除以 $\tau$ 即得上界。完整证明由 Lean 内核检查。
 :::
 
 ::: {.viz src="eth-horizon-crossover" preset="geometric" height="500"}
