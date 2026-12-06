@@ -32882,6 +32882,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshSideClockEffect.accepting_effects_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshSideClockEffect",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshSideClockEffect.accepting_effects_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:28234e99ccae75036be060d04303a3ce9520c342b76ab9b4486ce63555a9f7a8",
+      "line": 127,
+      "signature": "theorem accepting_effects_iff {d : ℕ} (U : Op d) (L : ℝ) (A : Op d) (hA : A.PosSemidef) (hcover : (A + U * A * U).PosDef) (hL : 1 ≤ L) (hU : Uᴴ = U) (hUU : U * U = 1) : BalancedAcceptance A (U * A * U) L ↔ ¬ (L • A - U * A * U).PosDef",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Measurement/FactorWidth/FiveCyclePosteriorFactorWidth.cycle_moment_width_exactly_three": {
       "module": "D5/S3/Quantum/Measurement/FactorWidth/FiveCyclePosteriorFactorWidth",
       "name": "D5.S3.Quantum.Measurement.FactorWidth.FiveCyclePosteriorFactorWidth.cycle_moment_width_exactly_three",
