@@ -79,46 +79,7 @@ The quantifiers include the case where the Hermitian coefficient kernel is zero;
 :::
 
 ::: proof
-Write
-
-$$
-\Phi_X(T)=S^*(T\otimes I_a)S=\sum_{r,s}T_{rs}X_r^*X_s,
-$$
-
-as in [compression](lean:D5/S3/Quantum/Algebra/CommonCoefficientPlane.compression) and [compression_eq_sum](lean:D5/S3/Quantum/Algebra/CommonCoefficientPlane.compression_eq_sum). Two product-rank lower bounds give $\operatorname{rank}\Phi_X(T)\ge a\operatorname{rank}T-2(3a-b)$. If $\Phi_X(T)=0$ and $\operatorname{rank}T=3$, then $2b\le3a$, a contradiction. Thus every coefficient-kernel matrix has rank at most $2$. If $T$ is positive semidefinite, write $T=C^*C$. Taking the trace of $\Phi_X(T)=0$ gives a zero sum of squared matrix norms, so each row of $C$ gives $\sum_r C_{jr}X_r=0$; independence forces $C=0$. Apply the same argument to $-T$. Every nonzero Hermitian kernel form therefore has one positive, one negative, and one zero eigenvalue.
-
-If the Hermitian kernel is zero, any complex two-plane works. Otherwise, put one nonzero kernel form into $\operatorname{diag}(1,-1,0)$ by an invertible adjoint congruence and change the coefficients of $X$ accordingly; independence and stack injectivity are preserved. Work temporarily in these coordinates. Equal column Grams $X_0^*X_0=X_1^*X_1$ give $X_1=UX_0$ for a unitary $U$ on the codomain $\mathbb C^a$. Set
-
-$$
-\begin{aligned}
-D&=\operatorname{range}X_0,& E&=X_2(\ker X_0),\\
-r&=\dim D,&s&=\dim E.
-\end{aligned}
-$$
-
-Stack injectivity makes $X_2$ injective on $\ker X_0$, so $r+s=b$. Since $r,s\le a$ and $3a<2b$, we have $2r>a$. For every Hermitian kernel form $Q$, pairing on $\ker X_0$ first gives $Q_{22}=0$, and pairing between arbitrary input vectors gives
-
-$$
-(Q_{20}I_a+Q_{21}U)D\perp E.
-$$
-
-If some $Q$ has a nonzero cross pair, put $K=Q_{20}I_a+Q_{21}U$. The preceding relation yields $\dim\ker(K|_D)\ge r+s-a=b-a$, hence
-
-$$
-\dim\bigl(\ker(K|_D)\cap E\bigr)\ge b+s-2a\ge2b-3a>0.
-$$
-
-Choose a nonzero $v$ in that intersection. Then $Q_{21}\ne0$ and $Uv=wv$, where $w=-Q_{20}/Q_{21}$ and $|w|=1$. Pairing this same $v\in D\cap E$ in the cross relation for every kernel form gives the common relation $Q_{20}+wQ_{21}=0$. A preimage of $v$ under $X_0$ gives the remaining equality $(1,w,0)^*Q(1,w,0)=0$.
-
-If all cross pairs vanish, set
-
-$$
-A(Q)=(Q_{00}+Q_{11})I_a+Q_{01}U+Q_{10}U^*.
-$$
-
-The identities $X_0^*A(Q)X_0=0$ and $2r>a$ make every $A(Q)$ singular. Diagonalize the same $U$ once. The diagonal entries are finitely many real-linear functionals on the real vector space of Hermitian kernel forms. Their kernels cover that space; a real vector space cannot be covered by finitely many proper linear subspaces, so one fixed diagonal entry vanishes on the entire kernel. Its unitary eigenvalue supplies one common unit phase $w$, again with $(1,w,0)^*Q(1,w,0)=0$ for every $Q$.
-
-In either branch, all four basis pairings on $L=\operatorname{span}_{\mathbb C}\{(0,0,1),(1,w,0)\}$ vanish, using $Q_{22}=0$, the cross relation, its conjugate, and the final quadratic relation. Sesquilinearity then gives the full $u^*Qv=0$ for all $u,v\in L$. Invertible coefficient congruence transports this common plane back to the original coordinates, preserving complex dimension and the full pairing. The full proof is checked by the Lean kernel.
+Write $\Phi_X(T) = S^*(T\otimes I_a)S = \sum_{r,s} T_{rs}X_r^*X_s$ (see [compression](lean:D5/S3/Quantum/Algebra/CommonCoefficientPlane.compression) and [compression_eq_sum](lean:D5/S3/Quantum/Algebra/CommonCoefficientPlane.compression_eq_sum)). Rank lower bounds under $3a < 2b$ cap every kernel element at rank $2$, while linear independence rules out nonzero semidefinite forms, so every nonzero Hermitian kernel element has signature $(1,1,1)$. A zero kernel is trivial; otherwise, congruence puts one nonzero kernel element into $\operatorname{diag}(1,-1,0)$ so $X_1 = UX_0$ with $U$ unitary, and splitting on whether any cross entry is nonzero (dimension counting yields a shared eigenvector of $U$) or all vanish (a real vector space cannot be covered by finitely many proper subspaces, fixing a common unit phase $w$) produces the neutral plane $L = \operatorname{span}_{\mathbb C}\{(0,0,1),(1,w,0)\}$, which congruence transports back to the original basis. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-bridge-native-rectangular-bound title="A native rectangular dimension bound for three tensor summands" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeRectangularBound.bound"}
@@ -150,93 +111,7 @@ The original triples need not be independent, whitened, or normalized. There are
 :::
 
 ::: proof
-If $c=0$, the conclusion is $0\le d$. Assume $c>0$ below; the strict threshold gives $b>0$. If $a=0$ or $d=0$, every column of $F$ is zero, contradicting $F^*F=\lambda I_{bc}$; $b=0$ violates the threshold. Thus no zero-dimensional case has been silently removed. In the stronger range $2a<b$, [@thm-bridge-scalar-gram-obstruction] below already gives the stronger conclusion $3c\le d$. We explain the general mechanism for $2c\le d$.
-
-Express the same $F$ as an exact tensor sum with the fewest terms, $\sum_{r<k}A_r^{(0)}\otimes D_r$, where $0\le k\le3$. A dependence on either factor side lets us solve for one factor and absorb its term into the others, reducing the width. Both factor families in a minimal decomposition are therefore complex-linearly independent. Set $A_r=A_r^{(0)}/\sqrt\lambda$, obtaining
-
-$$
-\widehat F=\frac{F}{\sqrt\lambda}=\sum_{r<k}A_r\otimes D_r,\qquad \widehat F^*\widehat F=I_{bc}.
-$$
-
-Independence and normalization have been derived from the original premise.
-
-For $c>0$, independence of the right factors makes the normalized Hilbert–Schmidt Gram
-
-$$
-H_{rs}=\frac1c\Tr(D_r^*D_s)
-$$
-
-positive definite: $z^*Hz=c^{-1}\|\sum_r z_rD_r\|_{\mathrm{HS}}^2>0$ for nonzero $z$. Hence $H=B^*B$ for an invertible $B$. Apply paired coefficient whitening:
-
-$$
-\begin{aligned}
-X_r&=\sum_sB_{rs}A_s,\\
-Y_r&=\sum_s(B^{-T})_{rs}D_s,\\
-B^{-T}&=(B^T)^{-1}.
-\end{aligned}
-$$
-
-The inverse transpose is required by the bilinear coefficient pairing of the tensor sum: $B^TB^{-T}=I_k$ ensures $\sum_rX_r\otimes Y_r=\widehat F$. This preserves the normalized contraction and factor independence. Taking the partial trace of $\widehat F^*\widehat F=I_b\otimes I_c$ over the second factor and dividing by $c$ gives
-
-$$
-\begin{aligned}
-\sum_{r,s}H_{rs}A_r^*A_s&=I_b,\\
-\sum_rX_r^*X_r&=I_b.
-\end{aligned}
-$$
-
-The coefficient-first stack $S:\mathbb C^b\to\mathbb C^k\otimes\mathbb C^a$ therefore satisfies $S^*S=I_b$, so it is injective and $b\le ka$. Widths $k=0,1$ both contradict $b>a$.
-
-For the remaining widths $k=2,3$, define the compression and the Gram defect for each pair of right indices:
-
-$$
-\begin{aligned}
-\Phi_X(T)&=S^*(T\otimes I_a)S
-=\sum_{r,s}T_{rs}X_r^*X_s,\\
-(G_{\ell m})_{rs}&=(Y_r^*Y_s)_{\ell m},\\
-R_{\ell m}&=G_{\ell m}-\delta_{\ell m}I_k
-\qquad(0\le\ell,m<c).
-\end{aligned}
-$$
-
-Here $\delta$ is the Kronecker symbol: every complex right-Gram defect has the form $R=G-\delta I$. Expand $\widehat F^*\widehat F=I_{bc}$, take the $(\ell,m)$ entry in the second factor, and subtract $\delta_{\ell m}\sum_rX_r^*X_r$. This gives $\Phi_X(R_{\ell m})=0$.
-
-For $k=2$, $\operatorname{rank}S=b$. Two product-rank lower bounds give
-
-$$
-\operatorname{rank}\Phi_X(T)\ge a\operatorname{rank}T-2(2a-b).
-$$
-
-A nonzero $T$ with zero compression would have $\operatorname{rank}T\ge1$, forcing $2b\le3a$, a contradiction. Thus the compression kernel is zero, every $R_{\ell m}=0$, and $Y_r^*Y_s=\delta_{rs}I_c$. For $c=1$, $Y_0,Y_1$ are two orthogonal unit vectors in $\mathbb C^d$. For general $c$, the maps $Y_0,Y_1:\mathbb C^c\to\mathbb C^d$ are isometries with mutually orthogonal $c$-dimensional ranges. Their concatenation $[\,Y_0\ Y_1\,]$ has $2c$ orthonormal columns, hence $2c\le d$.
-
-For $k=3$, we have derived the independence and stack injectivity required by [@thm-bridge-common-coefficient-plane]. Its common plane $L$ works for the entire Hermitian compression kernel, including a zero kernel. A complex defect $R=G-\delta I_3$ need not be Hermitian, and blocks with $\ell\ne m$ cannot be omitted. Since $\Phi_X(R^*)=\Phi_X(R)^*$, both Hermitian parts
-
-$$
-\begin{aligned}
-R_{\mathrm R}&=\frac{R+R^*}{2},\\
-R_{\mathrm I}&=\frac{R-R^*}{2i},\\
-R&=R_{\mathrm R}+iR_{\mathrm I}.
-\end{aligned}
-$$
-
-lie in the kernel. The same $L$ annihilates the full pairings of both parts of every block, so $u^*R_{\ell m}v=0$ for all $\ell,m$ and $u,v\in L$. These are Hermitian parts formed using the adjoint, not entrywise real and imaginary parts.
-
-Choose an orthonormal basis matrix $V\in M_{3\times2}(\mathbb C)$ for $L$ and set
-
-$$
-W=[\,Y_0\ Y_1\ Y_2\,],\qquad C=V\otimes I_c.
-$$
-
-All the block relations, together with $V^*V=I_2$, give
-
-$$
-\begin{aligned}
-(WC)^*(WC)&=I_{2c},\\
-2c&=\operatorname{rank}(WC)\le d.
-\end{aligned}
-$$
-
-For $c=1$, the two columns of $WC$ are orthogonal unit vectors; for general $c$, its two groups of columns span mutually orthogonal $c$-dimensional ranges. This conclusion uses every block of the tensor Gram, rather than following from the ambient inequality $bc\le ad$ alone. Minimal decomposition, whitening, stacking, and compression are proof auxiliaries; the original rows $(a,d)$ and columns $(b,c)$ of $F$ remain fixed. The full proof is checked by the Lean kernel.
+The case $c = 0$ is immediate; for $c > 0$ (where [@thm-bridge-scalar-gram-obstruction] already gives the stronger $3c \le d$ when $2a < b$), write $F/\sqrt{\lambda}$ as a minimal tensor sum $\sum_{r<k} A_r \otimes D_r$ ($k \le 3$) with linearly independent factors on each side, and whiten via the normalized Hilbert–Schmidt Gram $H_{rs} = c^{-1}\Tr(D_r^*D_s)$ and its inverse transpose so the left stack $S$ satisfies $S^*S = I_b$ (ruling out $k \le 1$). Expanding the isometry identity places every right-Gram defect $R_{\ell m} = G_{\ell m} - \delta_{\ell m}I_k$ and both of its Hermitian parts into the compression kernel $\Phi_X(T) = 0$. For $k = 2$, $3a < 2b$ forces a zero kernel and two orthogonal right ranges, giving $2c \le d$; for $k = 3$, [@thm-bridge-common-coefficient-plane] supplies a common neutral two-plane $L$ with orthonormal basis $V \in M_{3\times 2}(\mathbb C)$, so setting $W = [Y_0\ Y_1\ Y_2]$ and $C = V\otimes I_c$ yields $(WC)^*(WC) = I_{2c}$ and hence $2c \le d$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-bridge-scalar-gram-obstruction title="A scalar-Gram obstruction for width-three bridge flows" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/RestrictedFlatSpectrum.obstruction"}
@@ -250,67 +125,7 @@ then $d\ge3c$. No additional assumption $a>0$, ordering condition, or quadratic 
 :::
 
 ::: {.proof #pf-bridge-scalar-gram-obstruction}
-Stack the three matrices $M_r$ vertically to form the auxiliary map
-
-$$
-V:\mathbb C^b\longrightarrow\mathbb C^3\otimes\mathbb C^a,\qquad Vx=\sum_{r=0}^2e_r\otimes M_rx.
-$$
-
-If $Vx=0$, then every $M_rx=0$, so $F(x\otimes y)=0$. Choose nonzero $y\in\mathbb C^c$. The identity $F^*F=\lambda I_{bc}$ gives $\lambda\|x\|^2\|y\|^2=0$, hence $x=0$. Thus $W=\operatorname{range}V$ has dimension $b$.
-
-Fix any nonzero coefficient direction $z=(z_0,z_1,z_2)\in\mathbb C^3$. The subspace $z\otimes\mathbb C^a$ has dimension $a$ inside an ambient space of dimension $3a$. Since $b+a>3a$, we have $W\cap(z\otimes\mathbb C^a)\ne\{0\}$. There are therefore nonzero $x,u$ with $Vx=z\otimes u$, meaning $M_rx=z_ru$ for every $r$.
-
-This makes the nine matrices $M_r^*M_s$ linearly independent. Indeed, suppose a complex coefficient matrix $T=(t_{rs})$ satisfies $\sum_{r,s}t_{rs}M_r^*M_s=0$. Pairing with the chosen $x$ on both sides gives
-
-$$
-0=\sum_{r,s}t_{rs}\langle M_rx,M_sx\rangle =\|u\|^2z^*Tz.
-$$
-
-Thus $z^*Tz=0$ for every $z$, including $z=0$. Substituting $e_r$, then $e_r+e_s$ and $e_r+i e_s$ for $r\ne s$, yields
-
-$$
-t_{rr}=0,\qquad t_{rs}+t_{sr}=0,\qquad it_{rs}-it_{sr}=0.
-$$
-
-Hence every $t_{rs}=0$. Both real and imaginary directions matter here; testing only real vectors $z$ would not suffice.
-
-Next expand the original column Gram identity:
-
-$$
-\sum_{r,s}(M_r^*M_s)\otimes(N_r^*N_s) =\lambda I_b\otimes I_c.
-$$
-
-Since $c>0$, fix a coordinate $k$ and define $H_{rs}=(N_r^*N_s)_{kk}$. Let $\delta_{ij}$ denote the Kronecker delta. For any $i,j$, take the $(i,j)$ matrix entry in the second tensor factor, then subtract $\delta_{ij}$ times the corresponding $(k,k)$ equation. This gives
-
-$$
-\sum_{r,s}\bigl((N_r^*N_s)_{ij}-\delta_{ij}H_{rs}\bigr)M_r^*M_s=0.
-$$
-
-Linear independence of the nine matrices $M_r^*M_s$ forces every coefficient to vanish. Thus all cross Grams are scalar matrices: $N_r^*N_s=H_{rs}I_c$. The $(k,k)$ equation can also be written using the vertical stack $V$ as
-
-$$
-V^*(H\otimes I_a)V=\lambda I_b.
-$$
-
-Since $\lambda>0$, the right side has rank $b$. The rank of the product cannot exceed that of its middle factor, so
-
-$$
-b\le\operatorname{rank}(H\otimes I_a) =a\operatorname{rank}H.
-$$
-
-The $3\times3$ matrix $H$ has rank at most $3$. Rank at most $2$ would imply $b\le2a$, contradicting the hypothesis. Therefore $\operatorname{rank}H=3$. Finally, concatenate horizontally:
-
-$$
-C=[\,N_0\ N_1\ N_2\,]\in M_{d\times3c}(\mathbb C).
-$$
-
-Its Gram matrix is $C^*C=H\otimes I_c$, giving
-
-$$
-3c=c\operatorname{rank}H =\operatorname{rank}(C^*C) \le\operatorname{rank}C\le d.
-$$
-
-The auxiliary stack and concatenation serve only the proof; the original three summands and row–column grouping remain unchanged. The full proof is checked by the Lean kernel.
+Stacking $Vx = \sum_{r=0}^2 e_r \otimes M_rx$ is injective because $F^*F = \lambda I_{bc}$ and $c > 0$, so $\dim\operatorname{range}V = b$; since $b + a > 3a$, every nonzero $z \in \mathbb C^3$ meets $\operatorname{range}V \cap (z\otimes \mathbb C^a)$ nontrivially, which forces any vanishing linear combination $\sum_{r,s} t_{rs} M_r^*M_s = 0$ to have $z^*Tz = 0$ for all complex $z$ and makes the nine matrices $M_r^*M_s$ linearly independent. Expanding $\sum_{r,s}(M_r^*M_s)\otimes(N_r^*N_s) = \lambda I_b\otimes I_c$ then forces every cross Gram to be scalar, $N_r^*N_s = H_{rs}I_c$, and $V^*(H\otimes I_a)V = \lambda I_b$ with $b > 2a$ forces $\operatorname{rank}H = 3$. Concatenating $C = [N_0\ N_1\ N_2]$ gives $C^*C = H\otimes I_c$ and hence $3c = \operatorname{rank}(C^*C) \le \operatorname{rank}C \le d$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.example #ex-bridge-two-five-flat-spectrum title="Rank ten without a flat spectrum: $(2,5,2,5)$"}
@@ -410,69 +225,7 @@ Moreover, there are row and column maps $r:T_+\to X\times Y$ and $s:T_+\to Y\tim
 :::
 
 ::: {.proof #pf-bridge-rectangular-partition}
-First expand the tensor sum in coordinates:
-
-$$
-U_{(i,k),(j,l)}= \sum_{u\in T}(A_u)_{ij}\overline{(A_u)_{lk}}.
-$$
-
-For an input basis index $(j,l)\in Y\times X$, choose its unique block with $l\in I_t$ and $j\in J_t$. A nonzero $u$-summand requires $j\in J_u$ and $l\in I_u$ from the supports of its two factors, so unique coverage forces $u=t$. The remaining summand equals $1$ exactly when $i=\phi_t(j)$ and $k=\phi_t^{-1}(l)$, and vanishes otherwise. Thus each input is routed as
-
-$$
-(j,l)\longmapsto\bigl(\phi_t(j),\phi_t^{-1}(l)\bigr).
-$$
-
-Call this route $\rho$. The output $(i,k)$ stays in the same rectangle $I_t\times J_t$, so unique coverage recovers $t$. Its inverse is
-
-$$
-\rho^{-1}(i,k)=\bigl(\phi_t^{-1}(i),\phi_t(k)\bigr),
-$$
-
-and both compositions are the identity. Hence $U_{w,p}=\delta_{w,\rho(p)}$. For $p,q\in Y\times X$ and $w,z\in X\times Y$, direct calculation gives
-
-$$
-\begin{aligned}
-(U^*U)_{p,q}
-&=\sum_{w\in X\times Y}\overline{U_{w,p}}U_{w,q}\\
-&=\delta_{\rho(p),\rho(q)}=\delta_{p,q},\\
-(UU^*)_{w,z}
-&=\sum_{p\in Y\times X}U_{w,p}\overline{U_{z,p}}\\
-&=\delta_{\rho^{-1}(w),\rho^{-1}(z)}=\delta_{w,z}.
-\end{aligned}
-$$
-
-These are the two Gram identities on the original input and output spaces.
-
-For each nonempty block choose $j_t\in J_t$ and set $i_t=\phi_t(j_t)$. Unique coverage gives
-
-$$
-(A_u)_{i_tj_t}=\delta_{ut}.
-$$
-
-The following actual submatrix of the realignment is therefore an identity:
-
-$$
-\begin{aligned}
-\mathcal R(U)_{(i_t,j_t),(j_s,i_s)}
-&=\sum_u(A_u)_{i_tj_t}\overline{(A_u)_{i_sj_s}}\\
-&=\delta_{ts}.
-\end{aligned}
-$$
-
-The row map is $r(t)=(i_t,j_t)$ and the column map is $s(t)=(j_t,i_t)$. Representatives from distinct blocks are distinct, so both maps are injective. This supplies an actual identity submatrix and gives $\operatorname{rank}\mathcal R(U)\ge|T_+|$. Empty blocks give zero matrices, so dropping them preserves $U$ and supplies an actual decomposition with $|T_+|$ terms.
-
-Finally, any decomposition $U=\sum_{r\in R}M_r\otimes N_r$ gives a factorization $\mathcal R(U)=BC$, where
-
-$$
-\begin{aligned}
-B_{(i,j),r}&=(M_r)_{ij},\\
-C_{r,(k,l)}&=(N_r)_{kl}.
-\end{aligned}
-$$
-
-Here $C$ uses the entries of $N_r$ directly, without conjugation. Hence $\operatorname{rank}\mathcal R(U)\le\operatorname{rank}B\le|R|$. Applied to the nonempty-block decomposition, this gives the matching rank upper bound; applied to arbitrary complex factors, it gives the minimum term count.
-
-If $J_t$ is empty, its bijection makes $I_t$ empty as well, and $A_t=0$. If $X$ or $Y$ is empty, all blocks are empty, $T_+$ is empty, and $U$ is the unique map between two zero-dimensional spaces; both Gram identities are identities of empty square matrices. Conversely, if $T_+$ is empty (in particular, if $T$ is empty), unique coverage forces $X\times Y$ to be empty. The realignment rank is then $0$, the identity submatrix and the achieved decomposition of width $0$ are empty, and the lower bound reads $0\le|R|$. The full proof is checked by the Lean kernel.
+Unique coverage of $X\times Y$ by the rectangles $I_t\times J_t$ routes each input $(j, l)$ through a single block via the bijection $(j, l) \mapsto (\phi_t(j), \phi_t^{-1}(l))$, making $U$ a permutation matrix with $U^*U = I_{Y\times X}$ and $UU^* = I_{X\times Y}$. Picking one representative $(i_t, j_t)$ with $i_t = \phi_t(j_t)$ from each nonempty block $t \in T_+$ extracts a $|T_+|\times|T_+|$ identity submatrix of the realignment $\mathcal R(U)$, giving $\operatorname{rank}\mathcal R(U) \ge |T_+|$ while dropping empty blocks gives a $|T_+|$-term decomposition. Conversely, any $|R|$-term decomposition factors $\mathcal R(U) = BC$ through an $|R|$-dimensional space, so $|T_+| = \operatorname{rank}\mathcal R(U) \le |R|$ (including empty index sets and empty blocks). The full proof is checked by the Lean kernel.
 :::
 
 The exact width concerns this constructed operator $U$: it needs precisely $|T_+|$ product terms. Whether another unitary with the same local dimensions admits fewer terms is a separate question. No physical swap is composed with the operator to transfer the result to a different local operator-Schmidt partition.
