@@ -230,3 +230,59 @@ $$
 Here $\mathbb E_T$ averages the tangent instrument's outcomes at the fixed input $T$. The exact tail is $r^n+(1-r)\sum_{j=1}^n r^{j-1}F_{n-j}(T)$. For $\alpha>r$, divide by $\alpha^n$ and use the geometric majorant and $F_k(T)\sim\nu\alpha^k$. For $\alpha=r$, divide by $(1-r)nr^{n-1}$ and take the Cesàro mean of $F_k(T)/r^k$. For $\alpha<r$, condition on $K$. Then the tail divided by $r^n$ is $\mathbb E_T[r^{-K}\mathbf 1_{\{K\le n\}}]+r^{-n}\Pr(K>n)$ and tends to the stated finite moment. If a single aligned guard gives $\alpha=0$, then $K=1$, which is covered by this last case.
 
 If the conditional tangent is isotropic at each occurrence, the joint failure under unit prices is $m\sqrt{\pi}/(2\sqrt n)+O(n^{-1})$, uniformly over the arithmetic support. In the tail sum, $j>n/2$ contributes an exponentially small amount since $r\le1/2$. For $j\le n/2$, the isotropic remainder of $F_{n-j}$ is $O(n^{-1})$ and the difference between $(n-j)^{-1/2}$ and $n^{-1/2}$ is $O(jn^{-3/2})$. The mean of $J$ is uniformly bounded by two. Averaging over the full signed occurrence law preserves this coefficient, which is $4\sqrt\pi$ for the eight gates.
+
+## The pair-angle correction for isotropic tangents {#ou-native-isotropic-guard-angle-correction}
+
+Assume each three of the departure directions are linearly independent. Thus each line where guard planes meet belongs to precisely two of them. This holds for the eight calibrated directions at sufficiently small positive $\varepsilon$. If $T$ is an isotropic real unit tangent, the optimal failure after $k$ tangent copies satisfies
+$$
+ \mathbb E_T F_k(T)
+ =\frac{m\sqrt{\pi}}{2\sqrt{k}}
+   -\frac{1}{k}\sum_{i<j} C\bigl(|\langle V_i,V_j\rangle|\bigr)
+   +o(k^{-1}).
+$$
+For $0\le c<1$, take real centered normal variables $X,Y$ with variances $1/2$ and covariance $c/2$. With $a_n=\mathbb E X^{2n}/n!$ and $b_n(c)=\mathbb E(X^nY^n)/n!$, the pair coefficient is
+$$
+ C(c)=\frac12+\sum_{n\ge1}
+              \frac{c^n b_n(c)-c^{2n}a_n}{1-c^{2n}} .
+$$
+It equals $1/2$ for orthogonal guards and is strictly larger for nonorthogonal distinct guard lines. The same two coefficients hold for the total-price tail when the phase and tangent prices are both one in the [joint $X$-source model](#ou-native-joint-invariant-total-budget), uniformly at each signed occurrence before averaging over those occurrences.
+
+Use the plane projections $P_{i,k}$ and $S_k=\sum_i P_{i,k}$ on the symmetric input space from the stopping theorem. For $v=T^{\otimes k}$, the difference between $F_k(T)$ and the sum of the individual plane probabilities is $\langle v,(E_k-S_k)v\rangle$. Its absolute value is bounded by
+$$
+ C_0\sum_{i\ne j}\|\operatorname{proj}_{H_j}\operatorname{proj}_{H_i}T\|^k
+$$
+for large $k$, by the uniform inverse bound for $S_k$ on its range. For the pair $i,j$, choose a real unit vector $l$ on $L=H_i\cap H_j$ and real unit vectors $w_i,w_j$ in the respective planes perpendicular to $l$, with $\langle w_i,w_j\rangle=c\ge0$. Here $c=|\langle V_i,V_j\rangle|$. As in the first-order bound, the double projection norm is at most $\sqrt{1-(1-c^2)(1-|\langle l,T\rangle|^2)}$. Hence the integral of the difference away from fixed small disjoint caps around the pair intersections $\pm l$ is exponentially small. In the cap at $l$ write
+$$
+ T_k(y)=\sqrt{1-|y|^2/k}\,l+\frac{y}{\sqrt{k}},\qquad y\in L^\perp,\quad |y|<\delta\sqrt{k}
+$$
+with fixed small $\delta>0$. The normalized area element in these coordinates is $(4\pi k)^{-1}(1-|y|^2/k)^{-1/2}\,dy$. On this cap the difference has an integrable Gaussian majorant in $y$ independent of $k$. The pair at $l$ gives the bound $C_0 e^{-(1-c^2)|y|^2/2}$, and all other pairs give $O(e^{-c_1 k})$ for some $c_1>0$ since their intersection lines miss the cap. The latter terms also have a Gaussian majorant since $|y|^2\le\delta^2 k$.
+
+For a fixed $y$, the limiting difference in this cap comes entirely from the pair $i,j$. To see this, let $E_{ij,k}$ project onto their two-plane sum of symmetric powers. Its range is contained in the range of $E_k$. The inverse bound for $S_k$ gives
+$$
+ \|(E_k-E_{ij,k})v\|
+ \le C_0\sum_{h\ne i,j}\|P_{h,k}(I-E_{ij,k})v\|.
+$$
+Indeed $S_k$ kills the kernel of $E_k$, and $P_{i,k},P_{j,k}$ kill the range of $I-E_{ij,k}$. Each $P_{h,k}v$ tends to zero because $l\notin H_h$. For $P_{h,k}E_{ij,k}v$, use the pair modes with $n$ transverse factors from the stopping theorem. Modes with different $n$ are mutually orthogonal, including across the two planes. The positive eigenvalues of each mode Gram matrix are at least $1-c$. The squared paired coefficients of $v=T_k(y)^{\otimes k}$ at mode $n$ in plane $s=i,j$ are bounded by $|\langle w_s,y\rangle|^{2n}/n!$. The high-mode part of $E_{ij,k}v$ therefore has norm uniformly small as the cutoff tends to infinity. For any fixed $n$, each mode vector has $k-n$ factors $l$. Its projection into the symmetric power of $H_h$ has norm at most $\sqrt{\binom{k}{n}}\,\|\operatorname{proj}_{H_h}l\|^{k-n}$, which tends to zero. The two steps give $P_{h,k}E_{ij,k}v\to0$ and prove the claimed reduction.
+
+In the mode $n$, the two normalized overlap coefficients tend to
+$$
+ b_{s,n}(y)=e^{-|y|^2/2}\frac{\langle w_s,y\rangle^n}{\sqrt{n!}},
+ \qquad s=i,j .
+$$
+This follows from the binomial coefficient of the normalized mode. At $n=0$ both modes span the same line, so the limit of the pair-union probability minus the sum of the two probabilities has contribution $-e^{-|y|^2}$. For $n\ge1$ the Gram matrix has diagonal entries one and off-diagonal entries $c^n$. Subtracting the sum of the two squared overlaps from the quadratic form of its inverse gives
+$$
+ \frac{c^{2n}\bigl(b_{i,n}(y)^2+b_{j,n}(y)^2\bigr)-2c^n b_{i,n}(y)b_{j,n}(y)}
+      {1-c^{2n}}.
+$$
+The same factorial tail bound justifies passing through the mode sum at fixed $y$. Each squared coefficient integrates over $L^\perp$ to $\pi a_n$, and the product integrates to $\pi b_n(c)$. The integral of the absolute values summed over $n\ge1$ is finite because $a_n=\binom{2n}{n}/4^n\le1$, the mixed integral of the absolute product is at most $\pi a_n$ by Cauchy–Schwarz, and $c<1$.
+
+Dominated convergence in the two caps at $\pm l$ now gives the contribution $-C(c)/k+o(k^{-1})$. The two caps have the same limit because $F_k(-T)=F_k(T)$. Each individual plane integral is $\sqrt{\pi}/(2\sqrt{k})+O(k^{-3/2})$, giving the displayed expansion after adding all pairs. Wick pairings express $b_n(c)/a_n$ as a convex combination of powers of $c$ with nonnegative exponents at most $n$, so $b_n(c)\ge c^n a_n$. For $n=2$ the inequality is strict when $0<c<1$ because one pairing has no cross factor. This proves the stated comparison of $C(c)$.
+
+For the joint budget, insert the expansion in the convolution. The phase law has $r\le1/2$. For $j\le n/2$, replacing $(n-j)^{-1/2}$ by $n^{-1/2}$ costs $O(jn^{-3/2})$, and replacing $(n-j)^{-1}$ by $n^{-1}$ costs $O(jn^{-2})$. The weighted sums of $j$ are bounded uniformly. Also the isotropic $o(k^{-1})$ remainder is $o(n^{-1})$ uniformly for $k\ge n/2$. Terms with $j>n/2$, including the all-bad phase tail, are exponentially small. This preserves both coefficients across the signed occurrence support.
+
+For the eight gates, let $\varepsilon$ tend to zero in the coefficient after taking the large-budget limit at fixed calibration. The limiting sum of the twenty-eight coefficients is in $(22.2764,22.2765)$. Use $c=|Q_{ij}|/\sqrt{Q_{ii}Q_{jj}}$ from the rank-three calculation. These numbers are strictly below one, and the defining series is locally uniformly convergent there. For a finite interval check, set $d=(1-c^2)/4$. The planar Gaussian integral gives $\sum_{n\ge0}b_n(c)t^n=(1-ct-dt^2)^{-1/2}$ near zero, so
+$$
+ b_0=1,\qquad b_1=c/2,\qquad
+ (n+1)b_{n+1}=c(n+1/2)b_n+dn b_{n-1}.
+$$
+Also $a_0=1$ and $a_{n+1}=a_n(1-1/(2n+2))$. Since $|b_n(c)|\le a_n\le1$, the remaining positive sum after $N$ terms is at most $c^{N+1}/[(1-c)(1-c^2)]$. To obtain the stated interval, use the rational $\sqrt6$ bracket and the outward grids of the fourteen-pair calculation. For each pair stop as soon as that tail bound is below $10^{-10}$, which occurs before $4096$ terms for all twenty-eight pairs. Adding their intervals gives the stated enclosure.
