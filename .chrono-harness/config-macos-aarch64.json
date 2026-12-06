@@ -4,8 +4,8 @@
   "enforcement": "enabled",
   "runner": {
     "path": ".chrono-harness/bin/chrono-harness",
-    "version": "0.1.36",
-    "sha256": "a5ccfc082b0ca0a2af22a056b6578d16f91887c6b0ad07dd6d38af83e8940caf"
+    "version": "0.1.38",
+    "sha256": "1294e29ed7f8866cda905b36f09e819543ddbe7b105e5fb1e9ffe2f11d0fa22f"
   },
   "registries": {
     "judges": ".chrono-harness/judges-macos-aarch64.json",
@@ -19,7 +19,7 @@
       ".chrono-harness/bin/chrono-harness",
       "check"
     ],
-    "profile": ".chrono-harness/ci/check.json",
+    "profile": ".chrono-harness/config.json",
     "inputs": {
       "local": {
         "operation": "prepare.check.local",
@@ -70,11 +70,13 @@
       "GITHUB_EVENT_NAME",
       "GITHUB_EVENT_PATH",
       "CHRONO_WORKFLOW_REVISION",
+      "GITHUB_WORKFLOW_REF",
       "GITHUB_REPOSITORY",
       "PANDOC",
       "TBOOK_PYTHON",
       "JAVA_HOME",
       "PLAYWRIGHT_BROWSERS_PATH",
+      "PW_CHROMIUM_PATH",
       "RUSTUP_TOOLCHAIN",
       "DEVELOPER_DIR",
       "SDKROOT",
@@ -98,7 +100,7 @@
         "id": "installed-registration",
         "location": ".chrono-harness/bin/chrono-judge-registration",
         "presence": "present",
-        "sha256": "ab27ccf36596f775be8498282a39a4bb70de75f09f332304271948428bb27d34"
+        "sha256": "3c862c4d735d2886f2db91f3fc2a7c3bc763e6816d3ed26e22d988920e54bf8c"
       },
       {
         "id": "installed-filemap",
@@ -110,7 +112,7 @@
         "id": "installed-projects",
         "location": ".chrono-harness/bin/chrono-judge-projects",
         "presence": "present",
-        "sha256": "09fcdc743fe85430974fb455fce41d8fa5ffb1d55364f97cd08936781474fa71"
+        "sha256": "0e3bdf92071dd09ab45f3989745a2f729afdbae117e5ebc097a255c65cd98acd"
       },
       {
         "id": "installed-routes",
@@ -134,19 +136,19 @@
         "id": "installed-workflow",
         "location": ".chrono-harness/bin/chrono-judge-workflow",
         "presence": "present",
-        "sha256": "7df0cf8e9841eb3f2ffb03d73969b76e41e7159f673c4edec5b12e2ba3ddd2bb"
+        "sha256": "d16572686518bb393d4dd3c46ec69ded2e13f6f8b869d964d58adda0ca0e63dc"
       },
       {
         "id": "installed-inputs",
         "location": ".chrono-harness/bin/chrono-inputs",
         "presence": "present",
-        "sha256": "d5f8274ef622fded3c342368204b5e36641ac6e3a655c1e8d66f04899fb1cd63"
+        "sha256": "889c4514f0fa64aae0514d9ffeefcdb24f3a04e9fa04f3b96bdc339e143fa9fa"
       },
       {
         "id": "installed-harness",
         "location": ".chrono-harness/bin/chrono-harness",
         "presence": "present",
-        "sha256": "a5ccfc082b0ca0a2af22a056b6578d16f91887c6b0ad07dd6d38af83e8940caf"
+        "sha256": "1294e29ed7f8866cda905b36f09e819543ddbe7b105e5fb1e9ffe2f11d0fa22f"
       },
       {
         "id": "installed-worktree",
@@ -158,7 +160,7 @@
         "id": "installed-ci",
         "location": ".chrono-harness/bin/chrono-ci",
         "presence": "present",
-        "sha256": "26721a8e2f0de2244fa9830cabbd88c496faa4c3673d7b8d780a7bcda9c02942"
+        "sha256": "cc135d8e2631b7820e3bd3de3f0369129ce65d2bc5cbe5d2ba2d20b9a31b0544"
       },
       {
         "id": "installed-judge-ci",
@@ -1250,6 +1252,18 @@
         "location": "/bin/mkdir",
         "presence": "present",
         "sha256": "cbdc89d258f93cc9f18abbdaa3a938b3d7cbc2fcd4167c8dda0718d979f84997"
+      },
+      {
+        "id": "macos-publication-runtime",
+        "location": ".chrono-harness/verification/macos-runtime.json",
+        "presence": "present",
+        "sha256": "04d0581fbc87a841a9d588757565738e0b370f602f2d5467f9507c96317612e0"
+      },
+      {
+        "id": "macos-book-runtime",
+        "location": ".chrono-harness/verification/macos-book-runtime.json",
+        "presence": "present",
+        "sha256": "44888af9d08cf8fd45a735ba7b2e522d1919444c381098d8be61d016d1a23348"
       }
     ],
     "credential_environment": [
@@ -1261,13 +1275,7 @@
   },
   "input_closure": {
     "status": "incomplete",
-    "unresolved": [
-      "The selected tbook suite can use the Python environment, Node packages, Chromium, publishing binaries and fonts. Its suite-specific runtime inputs are not yet bound.",
-      "The fresh installer uses the selected host Python runtime and its standard library to install and execute the locked wheels.",
-      "The template command starts through the selected tbook Python environment.",
-      "The compiled projection runs site publication tests in the selected Python environment.",
-      "The inventory replay runs Node and Python to exercise the installed publication planner on the selected checkout."
-    ],
+    "unresolved": [],
     "bindings": [
       {
         "id": "execute-registration",
@@ -1367,6 +1375,7 @@
           "environment:GITHUB_EVENT_NAME",
           "environment:GITHUB_EVENT_PATH",
           "environment:CHRONO_WORKFLOW_REVISION",
+          "environment:GITHUB_WORKFLOW_REF",
           "environment:GITHUB_REPOSITORY",
           "environment:PANDOC",
           "environment:TBOOK_PYTHON",
@@ -1401,6 +1410,7 @@
           "environment:GITHUB_EVENT_NAME",
           "environment:GITHUB_EVENT_PATH",
           "environment:CHRONO_WORKFLOW_REVISION",
+          "environment:GITHUB_WORKFLOW_REF",
           "environment:GITHUB_REPOSITORY",
           "environment:CHRONO_CI_DETECTION",
           "environment:CHRONO_CI_NEEDS",
@@ -1846,6 +1856,58 @@
         "inputs": [
           "input:copier-replay-wheels"
         ]
+      },
+      {
+        "id": "copier-install-macos-runtime",
+        "consumer": "test:copier-install",
+        "kind": "verified-native-publication-runtime",
+        "inputs": [
+          "input:macos-publication-runtime"
+        ]
+      },
+      {
+        "id": "template-manifest-macos-runtime",
+        "consumer": "test:template-manifest",
+        "kind": "verified-native-publication-runtime",
+        "inputs": [
+          "input:macos-publication-runtime"
+        ]
+      },
+      {
+        "id": "harness-projections-macos-runtime",
+        "consumer": "test:harness-projections",
+        "kind": "verified-native-publication-runtime",
+        "inputs": [
+          "input:macos-publication-runtime"
+        ]
+      },
+      {
+        "id": "filemap-inventory-macos-runtime",
+        "consumer": "test:filemap-inventory",
+        "kind": "verified-native-publication-runtime",
+        "inputs": [
+          "input:macos-publication-runtime"
+        ]
+      },
+      {
+        "id": "tbook-book-macos-runtime",
+        "consumer": "test:tbook",
+        "kind": "verified-selected-book-runtime",
+        "inputs": [
+          "input:macos-publication-runtime",
+          "input:macos-book-runtime",
+          "environment:PW_CHROMIUM_PATH"
+        ]
+      },
+      {
+        "id": "template-manifest-book-macos-runtime",
+        "consumer": "test:template-manifest",
+        "kind": "verified-selected-book-runtime",
+        "inputs": [
+          "input:macos-publication-runtime",
+          "input:macos-book-runtime",
+          "environment:PW_CHROMIUM_PATH"
+        ]
       }
     ],
     "scope": "selected-tests",
@@ -1947,6 +2009,7 @@
           "consumer": "test:template-manifest",
           "domains": [
             "template-manifest-runtime",
+            "template-manifest-inspection-runtime",
             "execution-environment"
           ]
         },
@@ -2134,23 +2197,38 @@
         {
           "consumer": "test:tbook",
           "domain": "execution-environment",
-          "state": "unresolved",
-          "bindings": [],
-          "reason": "The selected tbook suite can use the Python environment, Node packages, Chromium, publishing binaries and fonts. Its suite-specific runtime inputs are not yet bound."
+          "state": "bound",
+          "bindings": [
+            "tbook-book-macos-runtime"
+          ],
+          "reason": "test.tbook validates each selected native book test against its registered runtime inputs."
         },
         {
           "consumer": "test:copier-install",
           "domain": "execution-environment",
-          "state": "unresolved",
-          "bindings": [],
-          "reason": "The fresh installer uses the selected host Python runtime and its standard library to install and execute the locked wheels."
+          "state": "bound",
+          "bindings": [
+            "copier-install-macos-runtime"
+          ],
+          "reason": "The selected native operation verifies Apple, Python and its process dependencies before execution."
+        },
+        {
+          "consumer": "test:template-manifest",
+          "domain": "template-manifest-inspection-runtime",
+          "state": "bound",
+          "bindings": [
+            "template-manifest-macos-runtime"
+          ],
+          "reason": "inspect.installed-templates verifies Apple, the selected tools and its private Python environment before reading the template."
         },
         {
           "consumer": "test:template-manifest",
           "domain": "execution-environment",
-          "state": "unresolved",
-          "bindings": [],
-          "reason": "The template command starts through the selected tbook Python environment."
+          "state": "bound",
+          "bindings": [
+            "template-manifest-book-macos-runtime"
+          ],
+          "reason": "test.tbook validates each selected native book test against its registered runtime inputs."
         },
         {
           "consumer": "test:setup-proof",
@@ -2165,16 +2243,20 @@
         {
           "consumer": "test:harness-projections",
           "domain": "execution-environment",
-          "state": "unresolved",
-          "bindings": [],
-          "reason": "The compiled projection runs site publication tests in the selected Python environment."
+          "state": "bound",
+          "bindings": [
+            "harness-projections-macos-runtime"
+          ],
+          "reason": "The selected native operation verifies Apple, Python and its process dependencies before execution."
         },
         {
           "consumer": "test:filemap-inventory",
           "domain": "execution-environment",
-          "state": "unresolved",
-          "bindings": [],
-          "reason": "The inventory replay runs Node and Python to exercise the installed publication planner on the selected checkout."
+          "state": "bound",
+          "bindings": [
+            "filemap-inventory-macos-runtime"
+          ],
+          "reason": "The selected native operation verifies Apple, Python and its process dependencies before execution."
         },
         {
           "consumer": "test:copier-install",
@@ -2223,7 +2305,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-registration 0.1.31"
+      "expected_version": "chrono-judge-registration 0.1.32"
     },
     {
       "id": "chrono-judge-mixed",
@@ -2241,7 +2323,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-projects 0.1.19"
+      "expected_version": "chrono-judge-projects 0.1.22"
     },
     {
       "id": "chrono-judge-routes",
@@ -2268,7 +2350,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-harness 0.1.36"
+      "expected_version": "chrono-harness 0.1.38"
     },
     {
       "id": "sh",
@@ -2295,7 +2377,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-ci 0.1.19"
+      "expected_version": "chrono-ci 0.1.20"
     },
     {
       "id": "verus",
@@ -2331,7 +2413,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-workflow 0.1.14"
+      "expected_version": "chrono-judge-workflow 0.1.15"
     },
     {
       "id": "chrono-inputs",
@@ -2340,7 +2422,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-inputs 0.1.11"
+      "expected_version": "chrono-inputs 0.1.14"
     },
     {
       "id": "python3",
