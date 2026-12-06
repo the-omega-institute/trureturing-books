@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6aea5721c0641d57934536d107cdb3f51a423717",
-  "pinned_at": "2026-12-06T19:28:39Z",
+  "commit": "e867cff4bfe1d3f084b7d7461d4bf0f88cc1d2ce",
+  "pinned_at": "2026-12-06T20:29:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -34642,6 +34642,19 @@
       "statement_id": "sha256:fad24a9e18eeca4a661f7138d38739c972792bcdc79899d8dc9dc19e62079744",
       "line": 21,
       "signature": "theorem exists_exact_moment_repair (moment : ℝ → Fin 5 → ℝ) (hContinuous : ContinuousWithinAt moment (Ioc 0 1) 0) (basisNode : Fin 5 → Ioc (0 : ℝ) 1) (basis : Module.Basis (Fin 5) ℝ (Fin 5 → ℝ)) (hBasis : ∀ j, basis j = moment (basisNode j)) (weight : ℝ) {ε : ℝ} (hε : 0 < ε) : ∃ (x : Ioc (0 : ℝ) 1) (correction : Fin 5 → ℝ), weight • moment x + (∑ j, correction j • moment (basisNode j)) = weight • moment 0 ∧ (∑ j, |correction j|) < ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthDefect.fourth_moment_correction": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthDefect",
+      "name": "D5.S3.Topology.Measures.SphericalFourthDefect.fourth_moment_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:6ef01c8425d34312ad250663f615f7ce5f3af062d6df1b16c7889e7ef5e77fc1",
+      "line": 36,
+      "signature": "theorem fourth_moment_correction {d : ℕ} (μ : Measure (Fin d → ℝ)) [IsProbabilityMeasure μ] (hsphere : ∀ᵐ x ∂μ, (∑ k, (x k) ^ 2) = 1) (hperm : ∀ σ : Equiv.Perm (Fin d), μ.map (fun (x : Fin d → ℝ) k => x (σ k)) = μ) (hflip : ∀ k : Fin d, μ.map (fun (x : Fin d → ℝ) l => if l = k then -x l else x l) = μ) (i j : Fin d) (hij : i ≠ j) : let a",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
