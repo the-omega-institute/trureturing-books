@@ -593,6 +593,136 @@ The feasible set is compact. The prefix bounds imply $E_\sigma\preceq I_8$. For 
 
 For a designated occurrence $z_0$, maximizing $v(z_0)^{\mathsf T}Mv(z_0)$ gives its exact optimal probability. For a fixed distribution over occurrences the objective is $\operatorname{tr}(M\mathbb E[vv^{\mathsf T}])$. Each feasible point specifies one instrument fixed across occurrences. Both objectives are linear, and their maximizing instruments can depend on the designated occurrence or law.
 
+#### Tail-optimal joint preparation with three accepted pairs {#ou-native-joint-tail-sdp-bracket}
+
+Let $\tau_\infty$ be the limit of the optimal success probability for the joint ray at cap three along actual $|z|\to\infty$. The accepted-pair objective is jointly continuous on the compact feasible profile set and the real projective parameter line. Its maximum is therefore continuous and $\tau_\infty$ equals the maximum at the formal point $z=\infty$. The exact optimum is the isolated algebraic value below, approximately $0.2087107370324$. It is obtained by a protocol with a fixed $X,Z$ prefix.
+
+**Reduction to two prefix blocks.** All success uses three good inputs and both address types. For any original first address, request $X$ then $Z$ once each, aborting on a bad flag. Keep any good input not yet required in memory. Simulate the first decision using the designated first input. If the second address differs from the first, use the stored input and choose the third address as in the original protocol. If the second address repeats the first, request the repeated type third. The other type is forced at the final logical request on success, and can be supplied from memory after the repeated input. Branches that would choose the same type three times may abort. The reordering preserves the physical success profile because the source factors are independent and every successful branch has all three flags good. This reduction is for the three-request success probability.
+
+Reciprocity interchanges the tail and $z=0$. At $z=0$ only the constant multiplier coefficient contributes to success. Under sign reversal the good $X$ coordinate changes by $\operatorname{diag}(1,-1)$, the good $Z$ input stays fixed, and the target is conjugated by $\operatorname{diag}(1,-1,-1,1)$. Average the two instruments and use the sum and difference of their success maps. The even maps have multiplier $\alpha L$ and the odd maps have multiplier $\beta zL$. Dropping the odd maps leaves the origin probability unchanged. Mixing with the conjugate instrument preserves the probability on real inputs. Pairing conjugate Kraus maps into their real and imaginary parts gives real terminal maps and real prefix effects. The two terminal Kraus lists can then be rotated separately so that just one map per address has nonzero $\alpha$. Dropping the other maps leaves two real terminal maps with multipliers $\sqrt{x}L,\sqrt{y}L$, for third address $X,Z$. The history effect for third address $X$ is block diagonal with blocks $P,Q$, symmetric $2$-by-$2$ matrices with $P$ and $Q$ on the even and odd states of the first good $X$ qubit, respectively. The complementary effect for third address $Z$ has blocks $I-P,I-Q$. Prefix slack can be assigned to this complementary branch.
+
+Define the following matrices and linear map:
+$$
+ D=\begin{pmatrix}1&0&-1/2&-1/2\\0&0&1/2&1/2\end{pmatrix},\qquad
+ G=\begin{pmatrix}5/4&-1/4\\-1/4&1/4\end{pmatrix},
+$$
+$$
+ G_e=\begin{pmatrix}1&-1&0\\-1&5&0\\0&0&0\end{pmatrix},\quad
+ G_o=\begin{pmatrix}5/4&1&-1/4\\1&1&0\\-1/4&0&1/4\end{pmatrix},\quad
+ \Phi\begin{pmatrix}a&b\\b&c\end{pmatrix}
+ =\begin{pmatrix}a&b&0\\b&a+c&b\\0&b&c\end{pmatrix}.
+$$
+Then $\tau_\infty$ is the maximum of $x/4+y/2$ over $x,y\ge0$ and the four inequalities
+$$
+ \operatorname{diag}(P,Q)\succeq xD^{\mathsf T}D,\quad
+ P+Q\succeq xG,\quad
+ \Phi(I-P)\succeq yG_e,\quad
+ \Phi(I-Q)\succeq yG_o .
+$$
+
+To see the four conditions, use the computational order $(000,010,101,111)$ for the even part of $XZX$. The source polynomials in that order are linearly independent, and the even output rows of the multiplier $\sqrt{x}L$ are exactly $\sqrt{x}D$. The odd order $(001,011,100,110)$ has equal pairs of coordinate polynomials. Its vector is $\binom{I_2}{I_2}f$ for a two-coordinate polynomial $f$, and the coefficient map on $f$ is $\sqrt{x}\left(\begin{smallmatrix}1&0\\1/2&-1/2\end{smallmatrix}\right)$, with unscaled Gram $G$. On either $XZZ$ parity the source polynomials have the embedding matrix $B=\left(\begin{smallmatrix}1&0&0\\0&1&0\\0&1&0\\0&0&1\end{smallmatrix}\right)$. The even and odd coefficient maps for multiplier $L$ on this three-dimensional representation have rows $(1,-1,0),(0,2,0)$ and $(1,1,0),(1/2,0,-1/2)$, respectively. Their Grams are $G_e,G_o$, and $B^{\mathsf T}(A\otimes I)B=\Phi(A)$.
+
+An interpolation $KB=V$ with effect $K^{\mathsf T}K\preceq A$ exists exactly when $V^{\mathsf T}V\preceq B^{\mathsf T}AB$ for $A\succeq0$. Necessity follows by compression. For sufficiency the rule $A^{1/2}Br\mapsto Vr$ is a well-defined contraction, which can be extended by zero and composed with $A^{1/2}$. This proves that each parity compression can be realized on its full input. The inequalities give $P,Q\succeq0$ directly. They also give $I-P,I-Q\succeq0$, since $\Phi(A)\succeq0$ implies $A\succeq0$ by testing on $t=(r_0^2,r_0r_1,r_1^2)^{\mathsf T}$. Then $Bt=r\otimes r$ and $t^{\mathsf T}\Phi(A)t=(r^{\mathsf T}Ar)\|r\|^2$. The prefix square-root instrument and the terminal support inverses then give the ordered implementation proved above.
+
+#### The exact algebraic tail optimum {#ou-native-joint-tail-algebraic-optimum}
+
+The limiting optimal probability $\tau_\infty$ is algebraic. The polynomial system and rational box below specify it uniquely and give
+$$
+ 0.2087107370316<\tau_\infty<0.2087107370332.
+$$
+An instrument obtained from the same root succeeds with probability $\tau_\infty b^2$ at each actual occurrence.
+
+Use the reduced problem above. Set $P=\operatorname{diag}(a_0,0)$ and $Q=\left(\begin{smallmatrix}p&q\\q&r\end{smallmatrix}\right)$. Let $A,B,E,O$ be the four slack matrices in their displayed order, with the identically zero second row and column removed from the first and the last row and column removed from the third. The omitted coordinate in the third slack has value one and is uncoupled. Put $\theta=(a_0,p,q,r,x,y)$, $g=x/4+y/2$ and $\Delta=(\det A,\det B,\det E,\det O)$. The ten polynomial equations in $(\theta,\ell)$ are
+$$
+ \mathcal F(\theta,\ell)=(\Delta,\,\nabla_\theta(g+\ell\cdot\Delta))=0.
+$$
+Take the closed box of radius $\delta=10^{-12}$ in the maximum norm about the exact rational center
+$$
+\begin{aligned}
+ c=(\,&0.4818593584344285,\ 0.3557595584656708,\ 0.2923510832814142,\\
+ &0.4062031929128308,\ 0.3258520116014636,\ 0.2544954682640806,\\
+ &3.425235176446933,\ 0.0005829268101385,\ 0.2032134735337309,\ 0.0649187974430589\,).
+\end{aligned}
+$$
+Let $J$ be the Jacobian of $\mathcal F$ and $M=J(c)^{-1}$. Exact rational arithmetic gives the following bounds:
+$$
+ \|M\|_\infty<874,\qquad
+ \|M\mathcal F(c)\|_\infty<10^{-14},\qquad
+ \sup_{\xi\ {\rm in\ box}}\max_i\sum_{j,k}
+ |\partial_j\partial_k\mathcal F_i(\xi)|<100 .
+$$
+For the last bound, expand all ten components of $\mathcal F$ into monomials. For a coefficient $d_\alpha$ of $\xi^\alpha$, add
+$|d_\alpha|\alpha_j(\alpha_k-\mathbf1_{\{j=k\}})\prod_m(|c_m|+\delta)^{\alpha_m-\mathbf1_{\{m=j\}}-\mathbf1_{\{m=k\}}}$ for each nonzero second derivative. The maximum of the ten sums is less than $78$. The first two tests use rational inversion of $J(c)$ and its product with $\mathcal F(c)$. The derivative of $\xi\mapsto\xi-M\mathcal F(\xi)$ has maximum norm below $87400\delta<10^{-7}$ on the box. The center displacement is below $10^{-14}$, so the map carries the box into itself and is a contraction. Its unique fixed point is the stated polynomial root. Since the equations and the box have rational coefficients and the real solution is unique, quantifier elimination over the real algebraic numbers gives algebraic coordinates.
+
+At this root, $x,y$ and the four coordinates of $\ell$ are positive by the box. The proper leading principal minors of $A,B,E,O$ are all greater than $1/1000$ on the box. For any polynomial $f$ in these tests one can bound its displacement from $c$ by $\delta\sum_\alpha |d_\alpha|\sum_j\alpha_j\prod_m(|c_m|+\delta)^{\alpha_m-\mathbf1_{\{m=j\}}}$, summing only indices with $\alpha_j>0$. Since their determinants vanish, all four slacks are positive semidefinite and have corank one after the indicated deletions. This proves primal feasibility. The objective evaluated on the box gives the decimal interval.
+
+For the lift use the trace adjoint of $\Phi$.
+$$
+ \Phi^*(H)=\begin{pmatrix}
+ H_{00}+H_{11}&H_{01}+H_{12}\\
+ H_{10}+H_{21}&H_{11}+H_{22}
+ \end{pmatrix}.
+$$
+
+It remains to prove optimality in the full reduced problem with unrestricted $P$. Write $U_*=\ell_1\operatorname{adj}A$, $V=\ell_2\operatorname{adj}B$, $W=\ell_3\operatorname{diag}(\operatorname{adj}E,0)$ and $Y=\ell_4\operatorname{adj}O$. These are positive semidefinite, and each pairs to zero with its corresponding slack after the deletions. Let $H=\Phi^*(W)-V$. The same first-derivative bound on the box gives
+$$
+ (U_*)_{00}>1/1000,\qquad
+ H_{11}(U_*)_{00}-H_{01}^2>1/1000 .
+$$
+In the first full slack restore its deleted coordinate last. In that order lift the first dual matrix to
+$$
+ U=\begin{pmatrix}
+ U_* & H_{01}U_*e_0/(U_*)_{00}\\
+ H_{01}e_0^{\mathsf T}U_* /(U_*)_{00} & H_{11}
+ \end{pmatrix},
+\qquad e_0=(1,0,0)^{\mathsf T}.
+$$
+It is positive semidefinite. Indeed $U_*$ has rank one, and subtracting the rank-one matrix with column factor
+$\bigl(U_*e_0/\sqrt{(U_*)_{00}},\, H_{01}/\sqrt{(U_*)_{00}}\bigr)^{\mathsf T}$ leaves a nonnegative last diagonal entry. The lifted matrix still pairs to zero with the first slack at the root.
+
+In original coordinate order, $\nabla_\theta(g+\ell\cdot\Delta)=0$ sets the coefficients of the three entries of $Q$, the first diagonal entry of $P$, and $x,y$ to zero in the sum of the objective and the four slack pairings. This uses $\mathrm d(\det A)=\operatorname{tr}(\operatorname{adj}A\,\mathrm dA)$ and the same identity for the other slacks. The two restored entries of $U$ set the remaining coefficients of $P$ to zero, since those require the corresponding entries of the top block of $U$ to equal $H$. Writing $U_{PP},U_{QQ}$ for the two diagonal blocks in original order, these identities are
+$$
+ U_{PP}+V=\Phi^*(W),\quad U_{QQ}+V=\Phi^*(Y),\quad
+ \operatorname{tr}(UD^{\mathsf T}D+VG)=1/4,\quad
+ \operatorname{tr}(WG_e+YG_o)=1/2.
+$$
+The affine sum is therefore constant on the full variable space. At the root it equals the root objective because the slack pairings all vanish. At every feasible point it is at least the objective, by positivity of all dual matrices. Thus the root objective is the global maximum. The interpolation construction realizes its origin-oriented profile, and reciprocity gives the claimed actual profile.
+
+**A rational instrument close to the optimum.** Take
+$$
+ P=\frac{\operatorname{diag}(48185936,0)}{10^8},\quad
+ Q=\frac1{10^8}\begin{pmatrix}35575956&29235108\\29235108&40620320\end{pmatrix},
+ \qquad x=\frac{325852010}{10^9},\quad y=\frac{254495465}{10^9}.
+$$
+The first slack has a zero second row and column. Deleting it leaves a positive-definite matrix, and the other three slacks are positive definite, as verified by their leading principal minors. The objective is $41742147/200000000$. The interpolation construction followed by reciprocity gives success $(41742147/200000000)b^2$ on actual inputs.
+
+#### Stability of the optimal tail profile {#ou-native-joint-tail-optimal-profile-stability}
+
+The exact dual also controls finite occurrences. Let $q_3^*(z)$ be the supremum of the joint success probability at three accepted pairs. Then
+$$
+ \tau_\infty b^2\ \le\ q_3^*(z)\ \le\ \tau_\infty(b^2+10a^2).
+$$
+At the formal tail the maximizing probability profile is unique, and the finite-ordinate optimum differs from its value by at most $10\tau_\infty/(1+z^2)$.
+
+Work first in the origin orientation. For any realized profile $v^{\mathsf T}Mv$, reorder the prefix as above and average the instrument with its sign transform and complex conjugate. This preserves the two diagonal entries of $M$. Rotate each pair of sign-related Kraus maps into even and odd maps, retaining both. For the $XZX$ path, denote the sums of squared multiplier coefficients by $x$ for the even maps with multiplier $\alpha L$ and $\tilde x$ for the odd maps with multiplier $\beta zL$. For $XZZ$ use $y,\tilde y$. Thus $M_{00}=x/4+y/2$ and $M_{11}=\tilde x/4+\tilde y/2$. Discarding the odd maps produces the four slack matrices from the reduced problem. The full instrument bounds each of those slacks below by the effect of its odd maps on the same input subspace.
+
+For the $XZX$ even input order $(000,010,101,111)$, the two odd output rows of the unscaled $\beta$ map are $(0,0,1/2,1/2)$ and $(0,-1,1/2,1/2)$. In particular their squared norm on the second input coordinate is one. The lifted dual matrix $U$ dominates $\sigma$ times the projection onto that coordinate, where $\sigma=H_{11}-H_{01}^2/(U_*)_{00}$. The first slack therefore contributes at least $\sigma\tilde x$ to the dual gap. For the $XZZ$ even input span, the two odd output coefficient rows on the three compressed coordinates are $(0,2,0)$ and $(0,1,-1)$. The matrix $W$ vanishes on the last coordinate, so the trace of its product with this unscaled effect is $5W_{11}$. The third slack contributes at least $5W_{11}\tilde y$. Both row calculations follow by matching coefficients of $zLF$ in the same polynomial bases as in the reduced SDP.
+
+The rational box tests in the exact proof give $(U_*)_{00}<104/1000$ and $H_{11}(U_*)_{00}-H_{01}^2>28/10000$, hence $4\sigma>1/10$. The box also gives $\ell_3>1/5$ and $E_{00}>1/4$, so $10W_{11}=10\ell_3 E_{00}>1/2$. Since the other dual slack pairings are nonnegative, every profile satisfies
+$$
+ M_{00}+\tfrac1{10}M_{11}\ \le\ \tau_\infty .
+$$
+In particular, $M_{00}=\tau_\infty$ forces $M_{11}=0$. Positivity of $M$ forces its off-diagonal entries to be zero. The exact instrument already realizes this diagonal profile, so the maximizing profile at the origin is unique. Reciprocity gives the corresponding tail assertion.
+
+For the quantitative bound, put $J=\operatorname{diag}(1,1/10)$. The positive matrix $J^{1/2}MJ^{1/2}$ has trace at most $\tau_\infty$, so its largest eigenvalue is at most that number. Testing on $J^{-1/2}v$ gives $q_3^*(z)\le\tau_\infty(a^2+10b^2)$ in the origin orientation. Conjugating by reciprocity gives the displayed bound in the tail orientation. Its lower side comes from the exact attaining tail instrument.
+
+The same dual inequality gives an exact finite-occurrence result. In the tail orientation it reads $M_{11}+M_{00}/10\le\tau_\infty$. At the two signed occurrences with a fixed $|z|$, the equal-weight mean of their success probabilities is $a^2M_{00}+b^2M_{11}$, since their off-diagonal contributions cancel. If $z^2>10$, this is bounded above by
+$$
+ \tau_\infty b^2-(b^2/10-a^2)M_{00}\ \le\ \tau_\infty b^2 .
+$$
+The smaller of the two success probabilities is bounded by their mean. The exact tail instrument attains the displayed upper bound on both signs. It is therefore simultaneously optimal for the equal-weight mean over the two signs and the worse-sign probability at every actual $|z|$, since the certified support has $|z|>28$. At equality $M_{00}=0$, hence $M_{11}=\tau_\infty$ and $M_{01}=0$. The same profile maximizes the arithmetic-law average for any sign-symmetric occurrence law on this support, giving optimum $\tau_\infty\mathbb E[b^2]$.
+For the worst-occurrence objective over the whole signed support, let $\gamma_1$ be the first positive ordinate. The minimum of $b^2=z^2/(1+z^2)$ is attained at $|z|=2\gamma_1$, so the exact minimax success is $\tau_\infty\,4\gamma_1^2/(1+4\gamma_1^2)$.
+
 ### Reachable field and explicit expected prices
 
 Every finite-dimensional pure output family attainable with positive success at every occurrence from these two selectable sources, or by almost-sure finite-stopping recovery, is a rational projective function of $z$. Indeed finite product sectors are generated by polynomial vectors in $z$ up to nonzero scalar normalizations, and every fixed success Kraus map gives a polynomial vector. All their wedge components vanish at the infinite promised set, even across finite stopping horizons, yielding one primitive representative as above. Conversely first obtain fresh restored $v$ copies by independent retries of the proved original-ray module. For any primitive degree-$d$ representative in $z$, the symmetric Dicke coefficient map from $d$ such carriers, scaled to a contraction, gives exact positive success. The ratio $\|P(z)\|^2/(1+z^2)^d$ is bounded below by a positive constant on the real projective line, including infinity by its nonzero leading coefficient. Repetitions have uniformly finite mean. This proves the complete reachable pure field $\mathbb C(z)$.
@@ -649,6 +779,94 @@ $$
 Since $\sqrt{1-h}\ge 1-h/2-h^2/2$ on $[0,1]$, this is bounded above by $-1/10+(19/5)h+(23/20)h^2$. The upper bound is increasing on $[0,1/40]$ and ends at $-137/32000$. The new count is therefore strictly below six for $0<h\le1/40$. The unrestricted doubled-ray optimum remains open.
 
 The certified positive-ordinate enclosure places the first positive zero above $14$. Conjugation supplies the same lower bound on the magnitude of negative ordinates, and the original occurrence law has no zero ordinate. Thus at every actual occurrence $h=4z^2/(1+z^2)^2<1/196$. The polynomial upper bound at $h=1/196$ equals $-61913/768320<-2/25$, and $N_3=4-3h^2+h^3\le4$. The same failure-state strategy therefore has worst-occurrence mean at most $299/50$ accepted pairs. [Certified first positive ordinate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+#### Expected cost of the joint ray using four restored carriers {#ou-native-joint-four-carrier-cost}
+
+On the full signed occurrence support, one fixed policy restores $[v\otimes D(v)]$ with conditional mean $8/b^2$ accepted pairs, uniformly below $785/98$. In each trial use the retained-good batch twice to obtain four exact copies of $v$ in conditional mean six accepted pairs. The input coordinates in the normalized degree-four Dicke basis are $(1,2z,\sqrt6z^2,2z^3,z^4)^{\mathsf T}/L^2$, with $L=1+z^2$. Apply the success map $K=(\sqrt3/2)W$, extended by zero on the nonsymmetric subspace, where
+$$
+W=\begin{pmatrix}
+0&1/2&0&-1/2&0\\
+0&0&2/\sqrt6&0&0\\
+0&0&1/\sqrt6&0&-1\\
+0&0&0&1&0
+\end{pmatrix}.
+$$
+Multiplication sends the undivided input coordinate vector to $zF(z)$, where $F(z)/L^{3/2}=v\otimes D(v)$. The output of $K$ thus has amplitude factor $(\sqrt3/2)b$ and success probability $3b^2/4$. To certify contractivity, $I_4-KK^\dagger$ has blocks on output coordinates $(1,4)$ and $(2,3)$, respectively
+$$
+\begin{pmatrix}5/8&3/8\\3/8&1/4\end{pmatrix},
+\qquad
+\begin{pmatrix}1/2&-1/4\\-1/4&1/8\end{pmatrix}.
+$$
+Both have positive diagonal and determinants $1/64$ and zero. Thus $K$ is a contraction and admits a complementary failure map. Discard all trial outputs on failure and start a fresh trial. Since the occurrence stays fixed and $b^2>0$, the probability of reaching trial $j+1$ is $(1-3b^2/4)^j$, and the conditional mean cost of each reached trial is six. Summing gives
+$$
+\mathbb E_z(N_X+N_Z)=\frac{8}{b^2}=8(1+z^{-2}).
+$$
+The certified inequality $|z|>28$ gives $8/b^2<785/98$. The original-law mean is $8+8\mathbb E[z^{-2}]$. Charging the producer gives the corresponding conditional raw-input and slot price $(4c+8\lambda)8/b^2$.
+
+For a converse, any finite successful branch requires both kinds of good input and at least three good inputs in total, by the cap-two joint theorem. Arbitrarily many bad flags supply fixed states and removable scalar weights. Let $p_3(z)$ be the optimal success probability at a cap of three **normalized good blocks**, with the same permitted classical address choices. The prefix-effect feasible set above still applies. For a mixed string with $m$ letters $X$, its contribution becomes $v^{\mathsf T}H_\sigma v/D_m(h)$, where $D_m(h)=(1+h)^m(1-h/2)^{3-m}$. This follows by dividing the accepted-pair expression by $s^mt^{3-m}$. The optimum $p_3$ is continuous on the real projective line, including infinity. The denominators are strictly positive there and the objective is jointly continuous on the compact feasible set and the parameter line.
+
+At the formal tail $z=\infty$, the good $X,Z$ states are $|0\rangle,|1\rangle$. For each of the formal comparison inputs $z=1,-1$, their overlaps with the corresponding tail states are both $1/\sqrt2$. Pad an aborting instrument to three good queries and keep orthogonal copies of its address and measurement records in a purification. At each query the overlap between the corresponding pure inputs is multiplied by $1/\sqrt2$ for either address, since the record subspaces are orthogonal and both address overlaps have that value. All intervening fixed isometries preserve this overlap. The final success states on each comparison input are orthogonal to the tail success state, since the doubled ray is along $|1\rangle$ at both comparison inputs and along $|0\rangle$ at the tail. Exactness extends to these inputs by the polynomial identity. Hence Cauchy–Schwarz on the failure components gives
+$$
+ (1-p)(1-p_+)\ge1/8,\qquad (1-p)(1-p_-)\ge1/8 ,
+$$
+where $p,p_+,p_-$ are the success probabilities of the same instrument at the tail and the two comparison inputs. At $z=\pm1$, $D_1=1/2$ and $D_2=2$. The vectors $v(1),v(-1)$ form an orthonormal basis, so
+$$
+ p_++p_-=\sum_\sigma\frac{\operatorname{tr}H_\sigma}{D_{m(\sigma)}(1)}
+ \ge \frac12\sum_\sigma(H_\sigma)_{11}=\frac p2 ,
+$$
+using coefficient indices $0,1$. Adding gives $(1-p)(2-p_+-p_-)\ge1/4$, which implies $(1-p)(2-p/2)\ge1/4$, so $p_3(\infty)\le(5-\sqrt{11})/2$.
+
+For any exact almost-sure stopping policy let $M_X,M_Z$ be its good counts. Predraw the two flag streams for analysis. For fixed streams and a finite request horizon, abort before using a fourth good block. The resulting operation uses at most three normalized good blocks and simulates the bad blocks with fixed states. Each finite successful branch stays exact by the polynomial identities after removing nonzero scalar weights. Its probability, aggregated over the branches allowed by the fixed streams, is bounded by $p_3(z)$. Exhausting the finite horizons and averaging over streams proves $\Pr(M_X+M_Z=3)\le p_3(z)$. Thus $\mathbb E_z(M_X+M_Z)\ge4-p_3(z)$. Since each good count is at least one, the conditional counting identities now give
+$$
+ \mathbb E_z(N_X+N_Z)\ge
+ \frac1s+\frac1t+\frac{2-p_3(z)}{\max(s,t)} .
+$$
+Along unbounded actual ordinates $s\to1/2$, $t\to1$ and $p_3(z)\to p_3(\infty)$. Every policy therefore has worst-occurrence mean at least $(5+\sqrt{11})/2$. Together with the four-carrier construction, this bounds the optimal worst-occurrence mean among exact almost-sure stopping policies with classical adaptive addresses between $(5+\sqrt{11})/2$ and $785/98$.
+
+#### Sharper bounds from weighted good-block counts {#ou-native-joint-weighted-stopping}
+
+The optimal worst-occurrence mean among exact almost-sure stopping policies with classical adaptive addresses lies between $(131+5\sqrt{17})/32$ and $31/4$ accepted pairs. The upper bound uses the rational instrument from the tail section while waiting for good blocks. The lower bound distinguishes the first two attainable weights of a successful stopping path.
+
+For the upper bound, use the rational $P,Q,x,y$ above and the reciprocal instrument. Request $X$ until a good flag, then request $Z$ until a good flag, keeping the first block. Measure the two good blocks to select the third address and wait for a good flag at that address while keeping the prefix state. Apply the corresponding terminal filter. Restart only on its failure. All good-block waiting times have their ordinary geometric means at the retained occurrence. For $e=a^2$, $J=1+h$, and $P=\operatorname{diag}(a_0,0)$, put $Q=\left(\begin{smallmatrix}p&q\\q&r\end{smallmatrix}\right)$. The third address is $X$ with probability
+$$
+ \rho=\frac{a_0(1-e)^2+h[p(1-e)^2+2qe(1-e)+re^2]}{Jt}.
+$$
+This is the effect $\operatorname{diag}(P,Q)$ on the normalized good product with coordinates $(1,u)/\sqrt J$ and $(1-e,e)/\sqrt t$. The total success probability conditional on this good-block procedure is
+$$
+ q_{\rm good}=(1-e)\left[\frac{x}{J^2t}+\frac{y}{Jt^2}\right].
+$$
+Indeed the two accepted-pair branch probabilities were $xb^2/4$ and $yb^2/2$, and waiting for good blocks divides them by $s^2t$ and $st^2$, respectively. Each cycle has mean cost $2/J+2/t+\rho(2/J-1/t)$. Because $q_{\rm good}>0$, independent cycles terminate almost surely and their total mean is the ratio of this cost to $q_{\rm good}$.
+
+Using $h=4e(1-e)$ and the displayed rational coefficients, the ratio is $32 f(e)/D_0(e)$, where
+$$
+\begin{aligned}
+ D_0(e)&=(1-e)[116069495+73255568e(1-e)],\\
+ f(e)&=28011621+53777779e-232925800e^2+202990251e^3\\
+ &\quad+312330637e^4-503732368e^5+164547880e^6 .
+\end{aligned}
+$$
+The numerator of the bound $31/4$ is $31D_0-128f$, which expands as
+$$
+12666857-8210787449e+25272657184e^2-23711829520e^3
+-39978321536e^4+64477743104e^5-21062128640e^6.
+$$
+On the actual support $0<e<1/785$. Dropping the positive nonconstant terms, using $e\le1/785$ in the negative linear term and $e^k\le1/785^2$ for each remaining negative term gives a lower bound $1275413527664/616225>0$. This proves the uniform estimate. The conditional producer price is the resulting count times $4c+8\lambda$.
+
+For the lower bound, let $J_g=2M_X+M_Z$. The cap-two obstruction gives $J_g\ge4$ on every exact successful path. Fix the two predrawn flag streams and a finite original request horizon. Simulate the exact operation, aborting before consuming a good block that would make $J_g>5$. Bad blocks are supplied as fixed rays. Also abort any unfinished branch before a fifth good query. Five good blocks of total weight at most five would all be $Z$, and a branch without a good $X$ block has zero exact success. The resulting operation uses at most four normalized good blocks. Its finite branches remain exact on the actual support and thus also at the polynomial comparison points of the good-block argument above.
+
+At the formal tail let $r_4$ and $p_5$ be its probabilities of success with $J_g=4$ and $J_g\le5$, respectively. Weight four requires exactly one good $X$ and two good $Z$ blocks. They can be supplied in advance and used on demand, so this success operation is a contraction on the fixed good $XZZ$ input. The fixed-allocation bound divided by $st^2$ gives at the tail
+$$
+ r_4\le a_*=\frac4{7+\sqrt{17}}.
+$$
+The coefficient Gram for weight-four success gives probability $v^{\mathsf T}Hv/D_1(h)$ on the normalized good product. At the tail this is $H_{11}=r_4$. At the two comparison points $z=1,-1$, the vectors $v$ form an orthonormal basis and $D_1=1/2$. Hence the equal-weight average success probability at those points, including all successes through weight five, is at least $\operatorname{tr}H\ge r_4$.
+
+Pad all paths to four good queries. The final purified overlap with either comparison point is $1/4$ by the equal-address overlap calculation. Success outputs are orthogonal between the tail and either point. Average the two failure Gram matrices and use the comparison mean bound to obtain
+$$
+ \begin{pmatrix}1-p_5&1/4\\1/4&1-r_4\end{pmatrix}\succeq0 .
+$$
+In particular $p_5+r_4\le 1+r_4-1/[16(1-r_4)]$. The right side is increasing for $0\le r_4\le a_*<3/4$, so this sum is at most $\eta=(61-5\sqrt{17})/32$.
+
+The normalized good states converge in trace distance to their respective tail states. Their distances are $\sqrt{h/(1+h)}$ and $1/\sqrt{1+z^4}$. Let $\epsilon_z$ be the larger distance. Replacing one of four supplied good blocks at a time bounds the change of either event probability by $4\epsilon_z$, uniformly over classical address decisions and retained memory. Thus the actual sum of the two event probabilities is bounded by $\eta+8\epsilon_z$, independently of fixed flag streams and the finite horizon. Exhaust the horizons monotonically and average over the actual flag law. Since $J_g\ge6-\mathbf1_{\{J_g=4\}}-\mathbf1_{\{J_g\le5\}}$ at success, we obtain $\mathbb E_z J_g\ge6-\eta-8\epsilon_z$. The weighting identities give $\mathbb E_z(N_X+N_Z)\ge\mathbb E_z J_g/(1+h)$. Along actual unbounded ordinates $h,\epsilon_z\to0$, yielding the stated lower bound.
 
 ### Minimal arcs and terminal information
 

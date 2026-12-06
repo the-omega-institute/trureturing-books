@@ -598,20 +598,30 @@ $$
 
 作点态比较时，令 $t=\lambda x_4$、$u=Z-1$。第四个权重对 $u$ 的贡献恰为 $-t/k$。幂差界保留较大底数的衰减，对充分大的 $k$ 给出常数乘 $e^{-t/2}/k$ 的误差。端点估计把积分控制在 $1/(1+\lambda)$ 尺度，阶乘前因子也只增加同阶误差。这个格点界用于深度积分前的零谱参数处。
 
-**有界第四间距尺度上的有符号格点修正。** 固定上界 $\Lambda\ge0$，取 $k\ge1$ 和 $0\le\lambda\le\min(\Lambda,k)$。沿用第四率 $r=1-\lambda/k$ 和三个指数率。对四面体坐标 $(x_1,x_2,x_3)$，令 $h=1-x_1-x_2-x_3$，并记
+**整个第四间距范围内的有符号格点修正。** 沿用上述各率。对整数 $k\ge1$ 和实数 $0\le\lambda\le k$，令 $r=1-\lambda/k$。在坐标四面体 $T$ 上记 $h=1-x_1-x_2-x_3$，并令
 $$
 A=\alpha x_1+\beta x_2+\gamma x_3-\lambda h,
 \qquad B=\tfrac12(\alpha^2x_1+\beta^2x_2+\gamma^2x_3).
 $$
-零谱参数下的正余项记为 $P_k$。存在仅依赖三个指数与 $\Lambda$ 的常数 $C$，使
+记 $I=\int_T e^A\,dx$、$L=\int_T e^A(6+B-A^2/2)\,dx$。设 $P_k$ 为零谱参数下的正余项，则存在仅依赖 $\alpha,\beta,\gamma$ 的常数 $C\ge0$，使
 $$
-\left|\frac{P_k}{k^3}
--\int e^A\,dx
--\frac1k\int e^A(6+B-A^2/2)\,dx\right|\le\frac C{k^2},
+(1+\lambda)\left|\frac{P_k}{k^3}-I-\frac{L}{k}\right|\le\frac{C}{k^2}.
 $$
-两个积分都取四面体坐标体积。首项积分等于 $T_4(-\lambda)/6$。精确幂积分中的仿射底数与 $\exp(A/k+(B-A^2/2)/k^2)$ 相差一致的 $O(k^{-3})$，取 $k$ 次幂后误差为 $O(k^{-2})$。前因子 $(k+1)(k+2)(k+3)/k^3$ 给出首项修正中的常数 $6$。四率均为一时，比较值为 $1/6+1/k$，精确余差为 $11/(6k^2)+1/k^3$。该估计包括 $r=1$，适用于零谱参数下的间距因子。[有界尺度的有符号格点修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction)
+记 $Z=x_1e^{\alpha/k}+x_2e^{\beta/k}+x_3e^{\gamma/k}+hr$，并令 $N_k=(k+1)(k+2)(k+3)/k^3$。同一个常数还满足
+$$
+(1+\lambda)\int_T
+\left|N_kZ^k-e^A\left(1+\frac{6+B-A^2/2}{k}\right)\right|\,dx
+\le\frac{C}{k^2}.
+$$
+首项 $I$ 等于 $T_4(-\lambda)/6$。将 $Z$ 与 $e^{A/k}$ 比较，取 $k$ 次幂后得到修正系数 $B-A^2/2$，借助两底数的共同上界保留随 $\lambda h$ 的指数衰减。归一化因子给出 $6/k$。一半衰减吸收 $\lambda h$ 的多项式，另一半积分至多为常数乘 $(1+\lambda)^{-1}$。再用精确的单纯形积分表示和积分三角不等式得到标量界。[全范围的有符号格点修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction)
 
-**非负谱参数下的有符号修正。** 仍取 $k\ge1$ 和 $0\le\lambda\le\min(\Lambda,k)$。以上一段的坐标体积积分定义 $I=\int e^A\,dx$ 与 $L=\int e^A(6+B-A^2/2)\,dx$。消去 $e^{\alpha/k}$ 后得到三角形面的积分
+当面指数均为零时，按余量密度 $(1-h)^2/2$ 积分，并分别用 $P_k=\binom{k+3}{3}$ 与 $P_k=\binom{k+2}{2}$，得到余差 $E_k(\lambda)=P_k/k^3-I-L/k$ 的两个端点值。
+$$
+E_k(0)=\frac{11}{6k^2}+\frac1{k^3},\qquad E_k(k)=\frac3{k^3}-e^{-k}\left(\frac1{2k^2}+\frac2{k^3}\right).
+$$
+因此 $k^2(1+\lambda)E_k(\lambda)$ 在这两个端点分别趋于 $11/6$ 和 $3$。
+
+**非负谱参数下的有符号修正。** 固定 $\Lambda\ge0$，取 $k\ge1$ 和 $0\le\lambda\le\min(\Lambda,k)$，沿用上段的 $I$ 与 $L$。消去 $e^{\alpha/k}$ 后得到三角形面的积分
 $$
 F=\int_{x,y\ge0,\,x+y\le1}e^{\beta x+\gamma y-\lambda(1-x-y)}\,dx\,dy.
 $$
@@ -727,6 +737,14 @@ $$
 $$
 若 $\lambda\to\infty$ 且 $(1+\lambda)/k\to0$，乘以 $1+\lambda$ 后两项误差均趋于零，带符号的偏差 $(1+\lambda)(\lambda M_k(r)-BT_3(\gamma))$ 收敛到 $-B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)$。若 $r<1$ 固定，第一项 $C/k$ 乘以 $1+\lambda$ 后仍给出常数量级的误差界。下文的临界质量修正给出固定 $r$ 时的系数。
 
+**有界尺度的有符号临界质量。** 保持上述深度与间距数据，设最大深度率出现 $d+1$ 次。记 $D$ 为严格小于最大深度率 $b$ 的深度率列表。归一化尾率的几何计数均值为 $\mu_D=\sum_{t\in D}(t/b)/(1-t/b)$ 与 $\mu_G=\sum_i(q_i^2/v)/(1-q_i^2/v)$，重复率逐一计入。记 $j=n+k+1$、$K=b^{n+1}P_D P_G/(a^m\sqrt b)$，沿用上文有界尺度的坐标积分 $I,L,F$，令 $H=\alpha I+F$。固定上界 $\Lambda\ge0$ 后，存在同一个常数 $C\ge0$，对每个 $k\ge1$ 及 $0\le\lambda\le\min(\Lambda,k)$，令 $r=1-\lambda/k$，都有
+$$
+\left|\frac{A_k^+(r)}{k^3\binom{j+d}{d}}
+-K\left[I+\frac{L-(\mu_G+1/4)H_\lambda}{k}-I(\mu_D+3/4)\frac{d}{j+d}\right]\right|
+\le\frac{C}{k^2}.
+$$
+将深度与间距估计取在同一个 $u>0$ 上。令 $p=(1+bu^2)^{-1}$，共同核为 $p(1-p)$，间距与深度的谱分数分别是 $p$ 与 $1-p$，在归一化核下的均值分别为 $1/4$ 与 $3/4$。四面体与三角形面的积分在固定的 $\lambda$ 区间内一致有界，因此两个一阶修正的乘积可由同一可积核乘 $C/k^2$ 控制。这一估计包含 $r=1$，且 $d=0$ 时深度修正项为零。[有界尺度的有符号临界质量](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass.critical_mass_bounded_signed_correction)
+
 **临界质量的有符号修正。** 沿用上述临界质量和固定数据，设最大深度率的重数为 $d+1$，其中 $d\ge0$。令 $j=n+k+1$，并记 $\mu_D=\sum_{t<b}(t/b)/(1-t/b)$、$\mu_G=\sum_i(q_i^2/v)/(1-q_i^2/v)$ 为深度尾部与间距尾部的几何计数均值，求和均保留重数。令 $K=b^{n+1}P_D P_G/(a^m\sqrt b)$，沿用上文的三角形积分 $A$、边积分和 $S$ 以及 $D,H$。存在仅依赖固定数据的常数 $C\ge0$，对每个整数 $k\ge1$ 和每个 $0\le r<1$ 都有
 
 $$
@@ -736,7 +754,7 @@ $$
 
 两侧取同一个 $u>0$，深度侧的谱分数为 $bu^2/(1+bu^2)$，间距侧为 $(v/u^2)/(1+v/u^2)$。由 $bv=1$，两个分数之和为一。令 $p=(1+bu^2)^{-1}$，共同的积分核为 $p-p^2$，乘上间距侧谱分数即得 $p^2-p^3$。半轴积分之比 $\int_0^\infty(p^2-p^3)\,du/\int_0^\infty(p-p^2)\,du$ 等于 $1/4$，因此深度侧的积分权重为 $3/4$。先将两侧有符号估计相乘，再积分。两个首项修正分别为 $O(1/\lambda)$ 和 $O(1/k)$。由于 $\lambda\le k$，其乘积由常数乘 $1/\lambda^2$ 控制。[有符号临界质量估计](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSignedCriticalGapMass.critical_mass_signed_correction) · [欧拉贝塔积分](https://dlmf.nist.gov/5.12.E3)
 
-固定 $r<1$ 时，误差为 $O(k^{-2})$。若 $r$ 随 $k$ 变化，误差界由 $\lambda=k(1-r)$ 决定，且在 $\lambda\to\infty$ 时趋于零。最大深度率仅出现一次时 $d=0$，深度亏损随 $j$ 几何衰减，因而公式中的深度修正项为零。端点 $r=1$ 适用上文的统一质量界。
+固定 $r<1$ 时，误差为 $O(k^{-2})$。若 $r$ 随 $k$ 变化，误差界由 $\lambda=k(1-r)$ 决定，且在 $\lambda\to\infty$ 时趋于零。最大深度率仅出现一次时 $d=0$，深度亏损随 $j$ 几何衰减，因而公式中的深度修正项为零。在端点 $r=1$，有界尺度的估计给出相应的有符号修正。
 
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$

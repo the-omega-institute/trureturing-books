@@ -600,20 +600,30 @@ Let $z=(e^{\alpha/k},e^{\beta/k},e^{\gamma/k},r)$ and write $Z=\sum_i z_i x_i$ o
 
 In the pointwise comparison put $t=\lambda x_4$ and $u=Z-1$. The fourth weight contributes exactly $-t/k$ to $u$. The difference-of-powers bound keeps the decay from the largest base and gives an error bounded by a constant times $e^{-t/2}/k$ for large $k$. The endpoint estimate controls its integral on the scale $1/(1+\lambda)$, and the factorial prefactor contributes a further error of the same order. The lattice estimate is for the zero spectral argument before the depth integral.
 
-**The signed lattice correction on bounded fourth-gap scales.** Fix a bound $\Lambda\ge0$, and take $0\le\lambda\le\min(\Lambda,k)$ with $k\ge1$. Keep the same rate $r=1-\lambda/k$ and the three exponential rates. For tetrahedral coordinates $(x_1,x_2,x_3)$ let $h=1-x_1-x_2-x_3$ and put
+**The signed lattice correction across the full fourth-gap range.** For the same rates, let $k\ge1$ and take real $0\le\lambda\le k$, with $r=1-\lambda/k$. On the coordinate tetrahedron $T$, put $h=1-x_1-x_2-x_3$ and
 $$
 A=\alpha x_1+\beta x_2+\gamma x_3-\lambda h,
 \qquad B=\tfrac12(\alpha^2x_1+\beta^2x_2+\gamma^2x_3).
 $$
-With $P_k$ the positive remainder at spectral argument zero, one constant $C$ depending only on the three exponents and $\Lambda$ satisfies
+Write $I=\int_T e^A\,dx$ and $L=\int_T e^A(6+B-A^2/2)\,dx$. If $P_k$ is the positive remainder at zero spectral argument, a constant $C\ge0$ depending only on $\alpha,\beta,\gamma$ satisfies
 $$
-\left|\frac{P_k}{k^3}
--\int e^A\,dx
--\frac1k\int e^A(6+B-A^2/2)\,dx\right|\le\frac C{k^2},
+(1+\lambda)\left|\frac{P_k}{k^3}-I-\frac{L}{k}\right|\le\frac{C}{k^2}.
 $$
-where both integrals use coordinate volume on the tetrahedron. The first integral is $T_4(-\lambda)/6$. The affine base in the exact power integral agrees with $\exp(A/k+(B-A^2/2)/k^2)$ up to a uniform $O(k^{-3})$ error. Taking the $k$-th power gives a uniform $O(k^{-2})$ error. The prefactor $(k+1)(k+2)(k+3)/k^3$ supplies the $6$ in the first correction. At four unit rates the comparison is $1/6+1/k$ and the exact residual is $11/(6k^2)+1/k^3$. This estimate covers $r=1$ and concerns the gap factor at zero spectral argument. [Signed bounded-scale lattice correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction)
+With $Z=x_1e^{\alpha/k}+x_2e^{\beta/k}+x_3e^{\gamma/k}+hr$ and $N_k=(k+1)(k+2)(k+3)/k^3$, the same constant satisfies
+$$
+(1+\lambda)\int_T
+\left|N_kZ^k-e^A\left(1+\frac{6+B-A^2/2}{k}\right)\right|\,dx
+\le\frac{C}{k^2}.
+$$
+The first integral $I$ equals $T_4(-\lambda)/6$. Comparing $Z$ with $e^{A/k}$ gives the correction $B-A^2/2$ after taking the $k$th power, with the exponential decay in $\lambda h$ retained by a common upper bound on the two bases. The normalization gives $6/k$. Half the decay absorbs the polynomial in $\lambda h$ and the other half integrates to at most a constant times $(1+\lambda)^{-1}$. The exact simplex identity and the integral triangle inequality give the scalar bound. [Uniform signed lattice correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction)
 
-**The signed correction for nonnegative spectral arguments.** Keep the same bounded range $k\ge1$ and $0\le\lambda\le\min(\Lambda,k)$. Let $I=\int e^A\,dx$ and $L=\int e^A(6+B-A^2/2)\,dx$ with the coordinate volume above. Removing $e^{\alpha/k}$ leaves the triangular face integral
+For zero face exponents, integrate against the slack density $(1-h)^2/2$ and use $P_k=\binom{k+3}{3}$ and $P_k=\binom{k+2}{2}$ at the respective endpoints. The residual $E_k(\lambda)=P_k/k^3-I-L/k$ is then
+$$
+E_k(0)=\frac{11}{6k^2}+\frac1{k^3},\qquad E_k(k)=\frac3{k^3}-e^{-k}\left(\frac1{2k^2}+\frac2{k^3}\right).
+$$
+Thus $k^2(1+\lambda)E_k(\lambda)$ tends to $11/6$ at $\lambda=0$ and $3$ at $\lambda=k$.
+
+**The signed correction for nonnegative spectral arguments.** Fix $\Lambda\ge0$ and take $k\ge1$ and $0\le\lambda\le\min(\Lambda,k)$, with $I$ and $L$ as above. Removing $e^{\alpha/k}$ leaves the triangular face integral
 $$
 F=\int_{x,y\ge0,\,x+y\le1}e^{\beta x+\gamma y-\lambda(1-x-y)}\,dx\,dy.
 $$
@@ -729,6 +739,14 @@ $$
 $$
 under the same fixed depth and gap conditions. If $\lambda\to\infty$ and $(1+\lambda)/k\to0$, multiplication by $1+\lambda$ makes both error terms vanish. The scaled signed error $(1+\lambda)(\lambda M_k(r)-BT_3(\gamma))$ then tends to $-B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)$. At fixed $r<1$, the first term $C/k$ becomes an order-one error after that multiplication. The signed mass estimate below gives the coefficient at fixed $r$.
 
+**The signed critical mass at bounded scale.** Keep the same depth and gap data, with $d+1$ copies of the largest depth rate. Let $D$ be the list of depth rates strictly below the maximum $b$. Write $\mu_D=\sum_{t\in D}(t/b)/(1-t/b)$ and $\mu_G=\sum_i(q_i^2/v)/(1-q_i^2/v)$, with repetitions counted. Put $j=n+k+1$ and $K=b^{n+1}P_D P_G/(a^m\sqrt b)$. Use the bounded-scale coordinate integrals $I,L,F$ above and write $H=\alpha I+F$. For fixed $\Lambda\ge0$, one constant $C\ge0$ works for every $k\ge1$ and $0\le\lambda\le\min(\Lambda,k)$, with $r=1-\lambda/k$:
+$$
+\left|\frac{A_k^+(r)}{k^3\binom{j+d}{d}}
+-K\left[I+\frac{L-(\mu_G+1/4)H_\lambda}{k}-I(\mu_D+3/4)\frac{d}{j+d}\right]\right|
+\le\frac{C}{k^2}.
+$$
+The signed depth and gap estimates use the same $u>0$. With $p=(1+bu^2)^{-1}$, the common kernel is $p(1-p)$, and the gap and depth fractions are $p$ and $1-p$. Their means under the normalized kernel are $1/4$ and $3/4$. The tetrahedron and face integrals are bounded throughout the fixed $\lambda$ interval. This bounds the product of the two first-order corrections by a multiple of the integrable kernel divided by $k^2$. The estimate includes $r=1$, and the depth correction vanishes when $d=0$. [Signed bounded-scale critical mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass.critical_mass_bounded_signed_correction)
+
 **The signed correction to the critical mass.** Keep the same critical mass and fixed data, with a maximal depth rate of multiplicity $d+1$ for $d\ge0$. Let $j=n+k+1$, and let $\mu_D=\sum_{t<b}(t/b)/(1-t/b)$ and $\mu_G=\sum_i(q_i^2/v)/(1-q_i^2/v)$ be the geometric count means of the depth and gap tails, with all repetitions counted. Set $K=b^{n+1}P_D P_G/(a^m\sqrt b)$ and use the triangle integral $A$, edge sum $S$, and terms $D,H$ above. For every integer $k\ge1$ and every $0\le r<1$, one constant $C\ge0$ for the fixed data satisfies
 
 $$
@@ -738,7 +756,7 @@ $$
 
 For the same $u>0$ in both factors, the depth fraction is $bu^2/(1+bu^2)$ and the gap fraction is $(v/u^2)/(1+v/u^2)$. They sum to one because $bv=1$. Write $p=(1+bu^2)^{-1}$. The common kernel is $p-p^2$, and multiplying it by the gap fraction gives $p^2-p^3$. The half-line moment ratio $\int_0^\infty(p^2-p^3)\,du/\int_0^\infty(p-p^2)\,du$ is $1/4$, so the corresponding depth ratio is $3/4$. Multiply the signed estimates before integrating. The two first corrections are $O(1/\lambda)$ and $O(1/k)$, and their product is bounded by a constant times $1/\lambda^2$ since $\lambda\le k$. [Signed critical mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSignedCriticalGapMass.critical_mass_signed_correction) · [Euler’s beta integral](https://dlmf.nist.gov/5.12.E3)
 
-For fixed $r<1$ the error is $O(k^{-2})$. When $r$ varies the estimate uses $\lambda=k(1-r)$, and it controls the error asymptotically if $\lambda\to\infty$. When the maximal depth rate occurs once, $d=0$ and the depth deficit decays geometrically in $j$, so the depth correction vanishes. The uniform mass bound above covers the endpoint $r=1$.
+For fixed $r<1$ the error is $O(k^{-2})$. When $r$ varies the estimate uses $\lambda=k(1-r)$, and it controls the error asymptotically if $\lambda\to\infty$. When the maximal depth rate occurs once, $d=0$ and the depth deficit decays geometrically in $j$, so the depth correction vanishes. At $r=1$ the bounded-scale estimate gives the signed correction.
 
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$

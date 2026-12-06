@@ -180,7 +180,7 @@ $$
    $$
    纯幺正旋转保持本征谱不变而等熵：$S(\rho_H) = S(\rho_0) = 0$，纯度保持 $\Tr(\rho_H^2) = 1$，撑开横向副对角相干元 $\rho_{01} = \rho_{10} = \frac{1}{2}$。
 2. **阶段 A（保单位计算基捏合抹除相干面积 $\rho_H \mapsto \Pi(\rho_H) = \frac{1}{2}I_2$，已由 Lean 形式化）**：
-   - **希尔伯特—施密特相干质量账单（[@cor-pinching-pythagorean]）**：总范数平方 $\langle\rho_H, \rho_H\rangle_{\mathrm{HS}} = 1$ 被正交拆分为对角粒子部分 $\langle\Pi(\rho_H), \Pi(\rho_H)\rangle_{\mathrm{HS}} = (\frac{1}{2})^2 + (\frac{1}{2})^2 = \frac{1}{2}$ 与被抹除的副对角波动相干质量 $|\rho_{01}|^2 + |\rho_{10}|^2 = (\frac{1}{2})^2 + (\frac{1}{2})^2 = \frac{1}{2}$；
+   - **希尔伯特—施密特相干质量账单（[@thm-pinching-pythagorean]）**：总范数平方 $\langle\rho_H, \rho_H\rangle_{\mathrm{HS}} = 1$ 被正交拆分为对角粒子部分 $\langle\Pi(\rho_H), \Pi(\rho_H)\rangle_{\mathrm{HS}} = (\frac{1}{2})^2 + (\frac{1}{2})^2 = \frac{1}{2}$ 与被抹除的副对角波动相干质量 $|\rho_{01}|^2 + |\rho_{10}|^2 = (\frac{1}{2})^2 + (\frac{1}{2})^2 = \frac{1}{2}$；
    - **系统冯·诺依曼相对熵增账单（[@thm-dual-account-full] 与 [@thm-entropy-production-coherence-deletion]）**：保单位捏合删去相干面积，使**系统自身**的无量纲冯·诺依曼熵增加
      $$
      \Delta S_{\mathrm{pinch}} = S\bigl(\Pi(\rho_H)\bigr) - S(\rho_0) = D\Bigl(\lvert +\rangle\langle +\rvert \,\Big\|\, \frac{1}{2}I_2\Bigr) = \ln 2 \approx 0.693147\text{ nats} = 1\text{ bit}.
@@ -425,7 +425,7 @@ Reeb–Wolf 的定理 3（[arXiv:1306.4352v3](https://arxiv.org/abs/1306.4352v3)
 至此，第二部《展翼·从线到面》的四章画卷已经全部展开。通过第五至第八章中经 Lean 4 内核逐一验证的形式化定理、引理、命题与推论，加上本书的手算与几何读法，我们彻底打通了二维有向面积的几何脉络：
 
 - **第五章**拆穿了虚数单位 $i$ 的神秘伪装，从平衡幺正和 $S = A + B$ 出发严格导出反自伴相对复结构 $J := 2AB^*$ 的平方律 $J^2 = -I$（[@thm-balanced-sum-skew-adjoint]、[@lemma-skew-adjoint-unitary-square]、[@thm-relative-complex-structure-square]）与相位锁定实分解（[@prop-phase-locked-overlap]），并以圆的二重覆盖定理（[@thm-circle-double-cover-history-lift]）说明“转一整圈旋子变号”是拓扑事实，将全部单比特量子门还原为三维布洛赫球上的克利福德旋子 $R(\theta) = \cos(\theta/2) - \vv{B}\sin(\theta/2)$；
-- **第六章**用几何积 $\vv{A}\vv{B} = \vv{A}\cdot\vv{B} + \vv{A}\wedge\vv{B}$ 终结了波粒二象性的百年割裂，以拉格朗日—格拉姆恒等式（[@thm-lagrange-gram-identity]）、罗伯逊—薛定谔四项守恒律（[@thm-robertson-schrodinger]）及其混合态不等式（[@thm-mixed-state-robertson]）、纯态记录互补圆 $D^2 + V^2 = 1$（[@thm-record-coherence-complementarity]）与捏合勾股分解（[@cor-pinching-pythagorean]）将教科书五大公设熔铸为一炉，并配以实时交互实验室 `ORTHO//QUBIT`；
+- **第六章**用几何积 $\vv{A}\vv{B} = \vv{A}\cdot\vv{B} + \vv{A}\wedge\vv{B}$ 终结了波粒二象性的百年割裂，以拉格朗日—格拉姆恒等式（[@thm-lagrange-gram-identity]）、罗伯逊—薛定谔四项守恒律（[@thm-robertson-schrodinger]）及其混合态不等式（[@thm-mixed-state-robertson]）、纯态记录互补圆 $D^2 + V^2 = 1$（[@thm-record-coherence-complementarity]）与捏合勾股分解（[@thm-pinching-pythagorean]）将教科书五大公设熔铸为一炉，并配以实时交互实验室 `ORTHO//QUBIT`；
 - **第七章**揭示了“线是经典时间，面积是量子时间”的时间二象性，证明单参数幺正群（有界生成元情形）满足哈密顿量自伴性、指数生成律与无穷小导数方程（[@thm-calibrated-unitary-group]），投影概率流由对易子面积驱动（[@prop-projection-probability-flow]），翻越 $90^\circ$ 正交墙受富比尼—施图迪速度极限约束（[@thm-fubini-study-record-time]），频闪监测下首次返回概率与留存概率逐步守恒（[@prop-monitored-return-conservation]），并给出高频投影抽检的芝诺效应以及作为标量自由能记账判据的临界逆温阈值（[@thm-decoherence-freeze-critical]）；
 - **第八章**算清了将二维面积压扁成一维线的信息与热力学账单，证明相互无偏捏合的相对熵与熵增恒为 $\ln d - S(\rho)$（[@thm-dual-account-full]），量子信道下相对熵单调不增（[@thm-channel-data-processing]），计算基捏合的单步与累积熵产生恒等于相干擦除相对熵（[@thm-entropy-production-coherence-deletion]），由热浴平衡与幺正平衡推出热量—熵—信息恒等式及兰道尔下界的取等判据（[@prop-landauer-identity-from-balances]、[@cor-landauer-bound-saturation]），局部不可逆源于环境记录访问缺陷（[@thm-reduced-irreversibility-access-defect]），在共轭重叠逆转模型中，漏掉唯一一份未逆转的环境副本即阻断相干时间反演（[@prop-surviving-copy-blocks-reversal]），并在非负素指数账本上确立了非零生成步的对数长度严格增长律（[@thm-ledger-generation-arrow]）。
 

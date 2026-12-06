@@ -548,3 +548,53 @@ $$
 When the categorical distributions are exact, the bound becomes $(50/37)\eta$. At $w\le 10^{-5}$ the two full-law coefficients improve to $30$ and $15/8$, respectively.
 
 [Two critical-line cosine readouts replay](https://github.com/the-omega-institute/trureturing-experiments/blob/763bbe3f5d543995ff9a4e339b774a8ab2eab4f8/experiments/ch39-omega-research/replay/acute-heap-orbit-two-zero-readouts.py)
+
+## Spectral recovery of the complete acute orbit law
+
+In the registered native model, let $d=(p\cdot U,U\cdot V,V\cdot r,p\cdot V,U\cdot r)$ be the ordered integer overlap vector. At fixed endpoints this is all the variable Gram information of the ordered four-point path. The exact enumeration checks that each occurring vector $d$ has a unique oriented volume. Hence these five signed inner products classify the full round $SO(4)$ orbit on the finite path support, and the $O(4)$ and $SO(4)$ classes coincide on this support. Every choice of four of these coordinates fails to distinguish some pair of classes at some registered terminal. The largest support has 537 classes.
+
+For $k\in\mathbb Z^5$ use the joint phase $\exp(2\pi \mathrm i k\cdot d/621)$. This is the product of the five phases at angular frequencies $2\pi\cdot310 k_j/621$ on the normalized contacts $d_j/310$. Each five-factor joint reading must use the same underlying path. To generate a common frame, take $0\le j<448$ and $0\le h<5$. Let $k_h$ be the first four bytes of the SHA-256 digest of the string acute-so4-orbit:0:$j$:$h$, interpreted as an unsigned big-endian integer, reduced modulo 621 and reduced further by 310.
+
+The 448-row complex phase operator has gain greater than $11/50$ after dividing the Euclidean norm of its rows by $\sqrt{448}$. The replay rounds the two quadratures to denominator $2^{23}$ and uses Arb to check the individual error bound $2^{-23}$. In the real matrix stacking both quadratures, the exact normalized Gram residual of the proposed triangular factor at scale $2^{40}$ has row sums in absolute value below $2^{-18}$. The imposed diagonal shift is at least $(11/50)^2+2^{-16}$. Subtracting the rounding perturbation $\sqrt{2\cdot537}\,2^{-23}$ yields the ideal gain.
+
+Under the frozen RH input and the explicit zero count, move each nonzero target coordinate to a signed scaled ordinate within $G=50w$. At $w\le1/50000$, every nonzero target divided by $w$ lies above the first positive ordinate in magnitude. A zero target is the constant factor. Since $|d_j/310|\le1$, every joint complex entry changes by at most $5G$. Thus the normalized operator changes by at most $5\sqrt{537}\,G$, and its actual gain is greater than $1/10$.
+
+Let $\delta_O$ be the RMS complex discrepancy of these orbit readings, $\delta_U,\delta_V$ those of the two state frames, and $\eta$ the Euclidean discrepancy of the two unsigned real cosine readings. The stacked categorical error is at most
+$$
+\epsilon=\sqrt{100\delta_O^2+164^2(\delta_U^2+\delta_V^2)}.
+$$
+Together the three spectral blocks give the full path-law inequality
+$$
+\|p-p'\|_2\le\min\!\left(59\sqrt{\epsilon^2+\eta^2},\ 2\sqrt{256\epsilon^2+\eta^2}\right).
+$$
+The largest angular target is below $3767$, from the state frame. The orbit coordinates have maximum target below $973$, and the two cosine targets are below $72$. A common ordinate cutoff of $3767/w+50$ suffices, which equals $188{,}350{,}050$ at $w=1/50000$.
+
+[Exact joint spectral orbit-law replay](https://github.com/the-omega-institute/trureturing-experiments/blob/ee89200f5aef289c374036bb497e0b90042865a9/experiments/ch39-omega-research/replay/acute-heap-orbit-spectral-law.py)
+
+## Probe dependence of orbit orientation
+
+For a terminal gate $g:x\mapsto a x\bar b$, let $h:x\mapsto a x b$ be its companion. Both $a$ and $b$ have real part $1/2$. Put $Jx=\hat a x$, $Kx=x\hat b$, where $\hat a,\hat b$ are their unit imaginary directions. The commuting orthogonal complex structures $J,K$ give a decomposition into the two orthogonal planes $Jx=Kx$ and $Jx=-Kx$. The planes have dimension two because, on the quaternion space, $JK$ is a traceless involution. On one plane $g$ is the identity and $h$ rotates by $2\pi/3$. On the other, the roles exchange. In particular $g,h$ commute, $h^3=I$ and $(g-I)(h-I)=0$.
+
+Consider the three pairs of words obtained by putting $g$ in one fixed slot and exchanging $h,h^{-1}$ in the other two. For a unit probe $x$, put $d=x\cdot gx$ and $c=1/2-d$. The companion overlaps equal $c$ for either sign. The adjacent overlaps are the three arrangements $(d,c,c),(c,d,c),(c,c,d)$. The two cross overlaps in those three cases are respectively $(-1/2,1),(-1/2,-1/2),(1,-1/2)$. These values follow by applying $g,h$ separately on the two planes. If $g$ occupies the middle slot, the four points lie in a space of dimension at most three because $gh^{\pm1}x=gx+h^{\pm1}x-x$. In the other two cases one endpoint repeats. Hence the oriented volume is identically zero in all six paths.
+
+These are all the pairs of distinct words with identical overlap polynomials at fixed terminal. The replay enumerates $78{,}336$ words and finds $77{,}952$ singleton polynomial classes and 192 paired classes. It compares five homogeneous quadratics and the homogeneous quartic volume exactly. For this purpose evaluate at $4(1,M,M^5,M^{25})$ with $M=2^{24}$. The monomials of a fixed degree at most four have distinct exponents of $M$. The magnitude of each coefficient in a difference of quartic volumes is at most $48\cdot16^4<M$, with a smaller bound for a difference of overlap quadratics. Successive reduction modulo $M$ proves that vanishing on this probe is equivalent to polynomial vanishing. It follows that on an open dense set of probes, which has full spherical measure, equality of the five inner products implies equality of oriented volume. The exceptional set is contained in a finite union of zero sets of nonzero quadratic differences.
+
+### A uniform orientation neighborhood and a conditioning obstruction
+
+At the normalized registered probe $x_*=(1,2,4,17)/\sqrt{310}$, the replay also compares all words, including those outside the strict acute domain. In addition to the 192 universal pairs, 24 accidental pairs coincide in their Gram readings. The two volume polynomials agree identically for each of these 24 pairs. All other pairs differ by at least $1/310$ in an overlap coordinate at $x_*$. Because the normalized overlap of two orthogonal images is $2$-Lipschitz in the chordal probe distance, the difference for a pair of words is $4$-Lipschitz. Throughout the chordal ball $\|x-x_*\|_2<1/1240$, equal five-coordinate readings therefore imply equality of oriented volume even after changes in acute admissibility.
+
+The conditioning of exact orbit probabilities has a different boundary. At terminal 12, consider words $(13,15,50)$ and $(50,9,13)$, with gate indices starting at zero as in the replay. They are strictly acute at $x_*$. Perturb the unnormalized probe to $q(t)=(1+t,2,4,17)$. The difference of their normalized overlap vectors is
+$$
+\frac{23t+t^2}{310+2t+t^2}(0,0,0,1,-1)
+$$
+up to the order in which the paths are subtracted. For small nonzero $t$, the two paths thus lie in distinct classes. If every observed Fourier coordinate frequency has magnitude at most $K$, the complex discrepancy between the two pure-class readings in every row is at most $2K|23t+t^2|/(310+2t+t^2)$. Their class probability vectors differ by $\sqrt2$ in Euclidean norm. Any inverse bound for these exact class probabilities from a uniformly bounded Fourier band must therefore diverge at least on the order of $1/|t|$ as the collision is approached.
+
+### Strictly acute probes with opposite orientations
+
+For the two native words $(2,21,41)$ and $(2,37,25)$ at terminal 1, take $q=(t,t,0,1)$ normalized by $\sqrt{1+2t^2}$. The three adjacent overlaps are
+$$
+\frac{(1+4t,1-2t,1+2t)}{2(1+2t^2)}
+$$
+and the two cross overlaps both vanish. For $-1/4<t<1/2$ all three adjacent overlaps lie in $(0,1)$. The normalized oriented volumes are $\pm(2t-1)/(2(1+2t^2))$, which are nonzero on this interval. A second example uses the positive probe $(1,1,1,1)/2$ and words $(2,49,11)$ and $(2,31,37)$ at the same terminal. Its three adjacent overlaps and the endpoint overlap are $1/2$, the five-coordinate vectors agree, and the oriented volumes are $-1/2,+1/2$.
+
+[Exact probe-rigidity replay](https://github.com/the-omega-institute/trureturing-experiments/blob/9aeef1888302364ccd49190f24839b52c8e2c6da/experiments/ch39-omega-research/replay/acute-heap-orbit-probe-rigidity.py)

@@ -176,32 +176,23 @@ Before turning to global Gram reconstruction, let us enforce a crucial operation
 In quantum measurement theory, a binary qubit instrument is specified by Kraus operators $K_b \in M_2(\mathbb{C})$ ($b \in \mathrm{Bool}$). Its static POVM effects are $E_b = K_b^* K_b$ (summing to $I$), whereas its post-measurement branch update on state $\rho$ is $\rho \mapsto K_b \rho K_b^*$. If we left-multiply each Kraus operator by a unitary such as Pauli $X$, the static effects $L_b^* L_b = K_b^* X^* X K_b = K_b^* K_b$ remain completely unchanged — yet the post-measurement state is flipped! The following frozen proposition gives a hypothesis-free counterexample where two instruments have identical static effects for every outcome, but produce two-step joint Born weights $0$ and $1$.
 
 ::: {.proposition #prop-static-sequential-separation title="Separation of Two-Step Sequential Joint Laws Under Identical Static Effects" lean="D5/S3/Quantum/Measurement/StaticEffectSequentialSeparation.same_effects_different_two_step_joint_law"}
-In $\mathrm{QubitMatrix} = M_2(\mathbb{C})$, let $P_0 = \operatorname{basisZeroDensity} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ and $X = \operatorname{qubitX} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. Define two $\mathrm{Bool}$-indexed instruments
+In $M_2(\mathbb{C})$, let $P_0 = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ and $X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. Define two $\{\mathrm{true}, \mathrm{false}\}$-indexed instruments
 
 $$
-\begin{aligned}
-\operatorname{projectiveKraus}(\mathrm{outcome}) &= \begin{cases} I - P_0, & \mathrm{outcome} = \mathrm{true}, \\ P_0, & \mathrm{outcome} = \mathrm{false}, \end{cases} \\
-\operatorname{flippedKraus}(\mathrm{outcome}) &= X \cdot \operatorname{projectiveKraus}(\mathrm{outcome}),
-\end{aligned}
+K(\mathrm{outcome}) = \begin{cases} I - P_0, & \mathrm{outcome} = \mathrm{true}, \\ P_0, & \mathrm{outcome} = \mathrm{false}, \end{cases}
+\qquad
+L(\mathrm{outcome}) = X \cdot K(\mathrm{outcome}),
 $$
 
-along with $\operatorname{effect}(K, b) = K(b)^* K(b)$, $\operatorname{branch}(K, b, \rho) = K(b)\rho K(b)^*$, and $\operatorname{secondEffect} = I - P_0$. Then all five statements hold:
+with effects $E(M, b) = M(b)^* M(b)$, branch updates $\mathcal{B}(M, b, \rho) = M(b)\rho M(b)^*$, and second-step effect $F = I - P_0$. Then:
 
-1. For every $\mathrm{outcome} \in \mathrm{Bool}$, $\operatorname{effect}(\operatorname{projectiveKraus}, \mathrm{outcome}) = \operatorname{effect}(\operatorname{flippedKraus}, \mathrm{outcome})$;
-2. $\sum_{\mathrm{outcome}} \operatorname{effect}(\operatorname{projectiveKraus}, \mathrm{outcome}) = I$;
-3. $\sum_{\mathrm{outcome}} \operatorname{effect}(\operatorname{flippedKraus}, \mathrm{outcome}) = I$;
-4. $\operatorname{bornProbability}\bigl(\operatorname{branch}(\operatorname{projectiveKraus}, \mathrm{false}, P_0),\, \operatorname{secondEffect}\bigr) = 0$;
-5. $\operatorname{bornProbability}\bigl(\operatorname{branch}(\operatorname{flippedKraus}, \mathrm{false}, P_0),\, \operatorname{secondEffect}\bigr) = 1$.
+1. For every $b \in \{\mathrm{true}, \mathrm{false}\}$, $E(K, b) = E(L, b)$;
+2. $\sum_b E(K, b) = I$ and $\sum_b E(L, b) = I$;
+3. $\Tr\bigl(\mathcal{B}(K, \mathrm{false}, P_0)\,F\bigr) = 0$, whereas $\Tr\bigl(\mathcal{B}(L, \mathrm{false}, P_0)\,F\bigr) = 1$.
 :::
 
 ::: proof
-Since $X^* = X$ and $X^2 = I$, every outcome $b \in \mathrm{Bool}$ satisfies
-
-$$
-\operatorname{flippedKraus}(b)^* \operatorname{flippedKraus}(b) = K_b^* X^* X K_b = K_b^* K_b,
-$$
-
-establishing conjuncts 1–3. For the initial state $P_0$ and first outcome $\mathrm{false}$, the projective instrument leaves the branch state $P_0 P_0 P_0^* = P_0$, whose product with $\operatorname{secondEffect} = I - P_0$ has trace $0$; the flipped instrument sends $P_0$ to $X P_0 X = I - P_0$, whose product with $I - P_0$ equals $I - P_0$ and has trace $1$. The full proof is checked by the Lean kernel.
+Since $X^* = X$ and $X^2 = I$, we have $L_b^* L_b = K_b^* X^* X K_b = K_b^* K_b$ and both effect families sum to $(I - P_0) + P_0 = I$. Starting at $P_0$ with first outcome $\mathrm{false}$, $K_{\mathrm{false}} = P_0$ leaves $P_0$ orthogonal to $F = I - P_0$ (trace $0$), whereas $L_{\mathrm{false}} = X P_0$ flips it to $I - P_0$ (trace $1$). The full proof is checked by the Lean kernel.
 :::
 
 ::: {.figure src="ch10-same-effect-two-exits"}
@@ -267,13 +258,13 @@ Whenever a second $m \times n$ matrix $B \in \mathbb{C}^{m \times n}$ has the ex
 :::
 
 ::: {.theorem #thm-gram-unitary-reconstruction title="Ambient Unitary Reconstruction from Equal Complex Gram Matrices" lean="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq"}
-Let $m$ be a finite index type with decidable equality (`Fintype m`, `DecidableEq m`) and let $n$ be any finite index type (`Finite n`). For any two complex matrices $B, A \in M_{m \times n}(\mathbb{C})$, if their complex Gram matrices are equal,
+Let $m$ and $n$ be finite index sets. For any two complex matrices $B, A \in M_{m \times n}(\mathbb{C})$, if their complex Gram matrices are equal,
 
 $$
 B^* B = A^* A,
 $$
 
-then there exists an ambient unitary matrix $U \in \operatorname{unitaryGroup}(m, \mathbb{C})$ such that
+then there exists an ambient unitary matrix $U \in U(m)$ such that
 
 $$
 B = U A.
@@ -281,7 +272,7 @@ $$
 :::
 
 ::: proof
-The equality $B^* B = A^* A$ implies $\norm{Bv}^2 = v^* B^* B v = v^* A^* A v = \norm{Av}^2$ for every column coefficient vector $v \in \mathbb{C}^n$. Hence the linear assignment $Av \mapsto Bv$ is a well-defined linear isometry from the column space $\operatorname{range}(A) \subseteq \mathbb{C}^m$ onto $\operatorname{range}(B) \subseteq \mathbb{C}^m$. Because $\mathbb{C}^m$ is finite-dimensional, the orthogonal complements $\operatorname{range}(A)^\perp$ and $\operatorname{range}(B)^\perp$ have equal dimension and admit a linear isometry between them; combining the two orthogonal summands yields a unitary matrix $U \in U(m)$ satisfying $B = UA$. The full proof is checked by the Lean kernel.
+Because $B^* B = A^* A$ implies $\norm{Bv}^2 = \norm{Av}^2$ for every $v \in \mathbb{C}^n$, the map $Av \mapsto Bv$ is a well-defined linear isometry from $\operatorname{range}(A)$ onto the equidimensional subspace $\operatorname{range}(B)$ in finite-dimensional $\mathbb{C}^m$; extending it by a linear isometry between their orthogonal complements yields $U \in U(m)$ with $B = UA$. The full proof is checked by the Lean kernel.
 :::
 
 Note the precise mathematical contract of [@thm-gram-unitary-reconstruction]:
@@ -299,14 +290,14 @@ Let us pause to appreciate why [@thm-gram-unitary-reconstruction] resolves the a
 Moreover, for any family of normalized vectors $\norm{\operatorname{record}(i)} = 1$ in an inner-product space over $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$, unit overlap $\langle \operatorname{record}(i), \operatorname{record}(j)\rangle_{\mathbb{K}} = 1$ characterizes literal equality of records and defines an equivalence relation.
 
 ::: {.lemma #lemma-unit-gram-equality title="Unit-Overlap Characterization of Equality for Normalized Records" lean="D5/S3/Quantum/PureState/UnitGramIndistinguishability.unit_gram_overlap_characterization"}
-Let $\mathbb{K}$ be a real or complex scalar field (`RCLike 𝕜`), let $E$ be a normed inner-product space over $\mathbb{K}$, let $\mathrm{Index}$ be any index type, and let $\operatorname{record} : \mathrm{Index} \to E$ satisfy $\norm{\operatorname{record}(i)} = 1$ for all $i \in \mathrm{Index}$. Then:
+Let $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$, let $E$ be a normed inner-product space over $\mathbb{K}$, let $\mathrm{Index}$ be any index set, and let $\operatorname{record} : \mathrm{Index} \to E$ satisfy $\norm{\operatorname{record}(i)} = 1$ for all $i \in \mathrm{Index}$. Then:
 
 1. For all $i, j \in \mathrm{Index}$, $\langle \operatorname{record}(i),\, \operatorname{record}(j)\rangle_{\mathbb{K}} = 1 \;\Longleftrightarrow\; \operatorname{record}(i) = \operatorname{record}(j)$;
 2. The relation $(i, j) \mapsto \bigl(\langle \operatorname{record}(i),\, \operatorname{record}(j)\rangle_{\mathbb{K}} = 1\bigr)$ is an equivalence relation on $\mathrm{Index}$.
 :::
 
 ::: proof
-For unit vectors $u, v \in E$, expanding $\norm{u - v}^2 = \norm{u}^2 - 2\operatorname{Re}\langle u, v\rangle_{\mathbb{K}} + \norm{v}^2 = 2(1 - \operatorname{Re}\langle u, v\rangle_{\mathbb{K}})$ shows that $\langle u, v\rangle_{\mathbb{K}} = 1$ implies $\norm{u - v}^2 = 0$, hence $u = v$; the converse is immediate from $\norm{u} = 1$. Since the relation coincides with equality of records, reflexivity, symmetry, and transitivity follow immediately. The full proof is checked by the Lean kernel.
+For unit vectors $u, v \in E$, $\norm{u - v}^2 = 2(1 - \operatorname{Re}\langle u, v\rangle_{\mathbb{K}})$ gives $\langle u, v\rangle_{\mathbb{K}} = 1 \iff u = v$, so the relation coincides with equality of records and is an equivalence relation. The full proof is checked by the Lean kernel.
 :::
 
 Notice that [@lemma-unit-gram-equality] requires overlap equal to $1$, not modulus $|\langle u, v\rangle_{\mathbb{K}}| = 1$ (which identifies rays rather than vectors in the complex case), and requires neither completeness nor finite dimensionality.
@@ -360,7 +351,7 @@ Why is the pairwise inner-product ledger of the Gram matrix $G = A^* A$ so thoro
 Let us develop this insight across four interconnected pillars:
 
 1. **What Taylor Coefficients Contribute to the Image of "De-Ordering" — and Where They Stop**
-   Recall the emergence of the classical timeline analyzed in [Chapter 3](ch03-projectors-and-duality.md) together with the Taylor series of the cosine function examined in Chapter 6:
+   Recall the emergence of the classical timeline analyzed in [Chapter 3](ch03-projectors-and-duality.md) together with the Taylor series of the cosine function examined in [Section 0.5 of the Prelude](README.md#sec-awakening):
 
    $$
    \cos\theta = \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k)!}\,\theta^{2k}.
@@ -435,42 +426,42 @@ $$
 
 Along each of the three rows and each of the three columns, the three observables commute pairwise: all three row products equal $+I_4$, the first two column products equal $+I_4$, and the third column product equals $(X \otimes X)(Z \otimes Z)(Y \otimes Y) = (-Y \otimes Y)(Y \otimes Y) = -I_4$ because $(XZ) \otimes (XZ) = (-iY) \otimes (-iY) = -Y \otimes Y$. Since every one of the $9$ observables belongs to **exactly two** of these $6$ contexts (one row and one column), any noncontextual assignment $\nu(O) \in \{\pm 1\}$ respecting the operator product sign on every row and column would make the product of the three row equations equal $(+1)(+1)(+1) = +1$ and the product of the three column equations equal $(+1)(+1)(-1) = -1$, whereas both equal $\prod_O \nu(O)^2 = +1$ — an immediate parity contradiction.
 
-Expanding from this 9-point subgrid to the full 15-point, 15-line symplectic configuration of nontrivial two-qubit Pauli observables — or more generally to any 4-dimensional nondegenerate $\mathbb{F}_2$-symplectic subspace embedded in the $N$-qubit Pauli group for $N \ge 2$ (the symplectic generalized quadrangle $W(3,2)$, known as a linear doily) — reveals an intrinsic parity invariant independent of the ambient qubit count $N$. In the Lean formalization on $(\mathbb{Z}_2 \times \mathbb{Z}_2)^N$ (`Fin N → ZMod 2 × ZMod 2`), `canonicalLabel` sends $(0,0), (0,1), (1,0), (1,1)$ to the single-qubit Pauli matrices $I_2, Z, X, Y$ (with $Y = iXZ = \bigl(\begin{smallmatrix} 0 & -i \\ i & 0 \end{smallmatrix}\bigr)$), and $\operatorname{observable}(v)$ takes the corresponding $N$-fold Kronecker Pauli word; the binary symplectic form is
+Expanding from this 9-point subgrid to the full 15-point, 15-line symplectic configuration of nontrivial two-qubit Pauli observables — or more generally to any 4-dimensional nondegenerate $\mathbb{F}_2$-symplectic subspace embedded in the $N$-qubit Pauli group for $N \ge 2$ (the symplectic generalized quadrangle $W(3,2)$, known as a linear doily) — reveals an intrinsic parity invariant independent of the ambient qubit count $N$. On $(\mathbb{Z}_2 \times \mathbb{Z}_2)^N$, map $(0,0), (0,1), (1,0), (1,1)$ to the single-qubit Pauli matrices $I_2, Z, X, Y$ (with $Y = iXZ = \bigl(\begin{smallmatrix} 0 & -i \\ i & 0 \end{smallmatrix}\bigr)$), and let $\operatorname{observable}(v)$ denote the corresponding $N$-fold Kronecker Pauli word; the binary symplectic form is
 
 $$
-B(v, w) := \sum_{j \in \mathrm{Fin}\,N} \bigl(v_{j,1} w_{j,2} + v_{j,2} w_{j,1}\bigr) \in \mathbb{Z}_2,
+B(v, w) := \sum_{j=0}^{N-1} \bigl(v_{j,1} w_{j,2} + v_{j,2} w_{j,1}\bigr) \in \mathbb{Z}_2,
 $$
 
-which vanishes precisely when the associated Pauli words commute. A $\mathbb{Z}_2$-submodule $U \le (\mathbb{Z}_2 \times \mathbb{Z}_2)^N$ satisfies `IsLinearDoily U` when $\operatorname{finrank}_{\mathbb{Z}_2} U = 4$ and $B$ is nondegenerate on $U$ ($\forall u \in U,\; (\forall w \in U,\, B(u, w) = 0) \implies u = 0$). Its $15$ nonzero vectors form $\operatorname{points}(U) := \{v \in U \mid v \neq 0\}$, and its $15$ totally isotropic three-point projective lines form
+which vanishes precisely when the associated Pauli words commute. A $\mathbb{Z}_2$-subspace $U \le (\mathbb{Z}_2 \times \mathbb{Z}_2)^N$ is a **linear doily** ($\operatorname{IsLinearDoily}(U)$) when $\dim_{\mathbb{Z}_2} U = 4$ and $B$ is nondegenerate on $U$. Its $15$ nonzero vectors form $\operatorname{points}(U) := \{v \in U \mid v \neq 0\}$, and its $15$ totally isotropic three-point projective lines form
 
 $$
 \operatorname{lines}(U) := \bigl\{\ell \subseteq \operatorname{points}(U) \;\big|\; |\ell| = 3 \;\land\; \forall u, v \in \ell,\; u \neq v \implies (u + v \in \ell \;\land\; B(u, v) = 0)\bigr\}.
 $$
 
-Because the three observables on any line $\ell \in \operatorname{lines}(U)$ commute pairwise, their list product $\operatorname{lineProduct}(\ell) := (\ell.\mathrm{toList.map}\;\operatorname{observable}).\mathrm{prod}$ is independent of ordering, and the **negative lines** are collected in $\operatorname{negativeLines}(U) := \{\ell \in \operatorname{lines}(U) \mid \operatorname{lineProduct}(\ell) = -1\}$.
+Because the three observables on any line $\ell \in \operatorname{lines}(U)$ commute pairwise, their operator product $\operatorname{lineProduct}(\ell)$ is order-independent, and the **negative lines** are collected in $\operatorname{negativeLines}(U) := \{\ell \in \operatorname{lines}(U) \mid \operatorname{lineProduct}(\ell) = -1\}$.
 
 ::: {.theorem #thm-doily-negative-line-parity title="Negative-Line Parity Obstruction in a Linear Doily" lean="D5/S3/Quantum/Contextuality/LinearDoilyNegativeLineParity.result"}
-For every natural number $N \ge 2$ and every $\mathbb{Z}_2$-submodule $U \le (\mathrm{Fin}\,N \to \mathbb{Z}_2 \times \mathbb{Z}_2)$, if $U$ is a four-dimensional nondegenerate symplectic subspace (`IsLinearDoily U`), then the cardinality of its set of negative lines is odd:
+For every natural number $N \ge 2$ and every $\mathbb{Z}_2$-subspace $U \le (\mathbb{Z}_2 \times \mathbb{Z}_2)^N$, if $U$ is a four-dimensional nondegenerate symplectic subspace ($\operatorname{IsLinearDoily}(U)$), then the number of its negative lines is odd:
 
 $$
-\forall N \ge 2,\; \forall U \le (\mathrm{Fin}\,N \to \mathbb{Z}_2 \times \mathbb{Z}_2),\qquad \operatorname{IsLinearDoily}(U) \implies \operatorname{Odd}\bigl((\operatorname{negativeLines}\,U).\mathrm{card}\bigr).
+\operatorname{IsLinearDoily}(U) \implies \operatorname{Odd}\bigl(|\operatorname{negativeLines}(U)|\bigr).
 $$
 :::
 
 ::: proof
-Because `IsLinearDoily U` supplies $\dim_{\mathbb{F}_2} U = 4$ and nondegeneracy of the restricted symplectic form $B|_{U \times U}$, a symplectic Darboux basis identifies $U$ with the standard two-qubit symplectic space $(\mathbb{Z}_2 \times \mathbb{Z}_2)^2$, preserving all $15$ nonzero points and $15$ isotropic triples $\{u, v, u+v\}$. Tracking the phase factors relating `observable(u) * observable(v)` to `observable(u + v)` across symplectic basis changes shows that sign flips of isotropic line products always occur in even pairs, leaving $(\operatorname{negativeLines}\,U).\mathrm{card} \bmod 2$ invariant; direct enumeration on the canonical two-qubit realization yields $3$ negative lines out of $15$ (an odd number), establishing $\operatorname{Odd}\bigl((\operatorname{negativeLines}\,U).\mathrm{card}\bigr)$ for every embedded linear doily with $N \ge 2$. The full proof is checked by the Lean kernel.
+Nondegeneracy in dimension $4$ gives a symplectic Darboux isomorphism from $U$ to the standard two-qubit symplectic space $(\mathbb{Z}_2 \times \mathbb{Z}_2)^2$, preserving all $15$ points and $15$ isotropic lines; symplectic basis changes flip isotropic line signs only in even pairs, preserving the parity of $|\operatorname{negativeLines}(U)|$, which equals $3$ (odd) on the canonical two-qubit realization. The full proof is checked by the Lean kernel.
 :::
 
 Two scope boundaries keep [@thm-doily-negative-line-parity] sharp (see [Appendix G](appendix-g.md) for the broader stabilizer and contextuality synthesis). First, an odd number of negative lines in the 15-point doily $W(3,2)$ does **not** yield a noncontextual-valuation contradiction simply by multiplying all $15$ line equations together: in the full doily, every point lies on **$3$ lines** (an odd incidence degree rather than $2$), so multiplying all $15$ lines leaves $\prod_v \nu(v)^3 = \prod_v \nu(v)$ uncancelled; [@thm-doily-negative-line-parity] proves the intrinsic symplectic parity invariant `Odd (negativeLines U).card`, whereas the valuation impossibility above comes from the standalone degree-$2$ Peres–Mermin 9-point subgrid calculation. Second, Kochen–Specker contextuality across overlapping commuting contexts obstructs global noncontextual truth-value assignments to noncommuting observables; it neither contradicts ambient unitary reconstruction from a single state family's positive-semidefinite Gram matrix $G = A^* A$ nor reduces to geometric Gram incompatibility ($\det G < 0$).
 
-::: {.remark #rem-gram-hairy-ball-literature title="Hairy Ball and Hopf Obstructions: Literature Result, Not Formalized in This Book"}
-**Literature result, not formalized in this book.** Classical results from differential topology, mathematical physics, and the philosophy of causation frame the geometric discussions in Sections 1, 3, and 4:
+::: {.remark #rem-gram-hairy-ball-literature title="Hairy Ball and Hopf Obstructions: Literature Sources and Scope Summary (Literature Result, Not Formalized in This Book)"}
+**Literature result, not formalized in this book.** Classical sources and scope boundaries for the differential topology, geometric phase, and causal philosophy used in Sections 1, 3, and 4 (with explicit formulas already stated in [@rem-berry-pancharatnam-holonomy-literature] and [@rem-hopf-dirac-monopole-literature]):
 
-1. **Poincaré–Hopf index theorem and the Hairy Ball Theorem** (J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965): For any smooth tangent vector field with isolated zeros on a compact oriented manifold $M$, the sum of the indices at its zeros equals the Euler characteristic $\chi(M)$. Because $\chi(S^{2n}) = 2$ for all $n \ge 1$, every continuous tangent field on $S^{2n}$ has a zero (the continuous case follows by smooth approximation), as illustrated on $S^2$ by the two-zero field $v(p) = \vv{e}_3 - (p\cdot\vv{e}_3)p$ of total index $1 + 1 = 2$.
-2. **Hopf principal circle bundle and Dirac monopole potentials** (P. A. M. Dirac, *Proc. R. Soc. A* **133**, 60–72, 1931, DOI [10.1098/rspa.1931.0130](https://doi.org/10.1098/rspa.1931.0130); M. Nakahara, *Geometry, Topology and Physics*, 2nd Ed., 2003): The Hopf fibration $S^1 \hookrightarrow S^3 \to S^2$ is a principal circle bundle whose first Chern number has magnitude $1$. Because a global continuous section would trivialize the bundle, no such section exists. With the Dirac monopole connection potentials $A_N = \frac{1}{2}(1 - \cos\theta)\,d\varphi$ and $A_S = -\frac{1}{2}(1 + \cos\theta)\,d\varphi$, one has $A_N - A_S = d\varphi$ and curvature $F = \frac{1}{2}\sin\theta\,d\theta\wedge d\varphi$ with $\frac{1}{2\pi}\int_{S^2} F = 1$ (under this connection convention; spin-up Berry curvature for $\gamma_B = -\Omega/2$ has the opposite sign). Do not conflate the tangent bundle $TS^2$ (Euler number $2$) with the Hopf line bundle (Chern number $\pm 1$).
-3. **Parallelizability of the rotor group $S^3 \cong \mathrm{SU}(2) \subset \mathrm{Cl}^+_{3,0}$**: Unit rotors form the norm-one sphere $S^3 \cong \mathrm{SU}(2)$ in the even Clifford algebra $\mathrm{Cl}^+_{3,0}$, which has $\chi(S^3) = 0$ and is globally parallelized by the explicit frame $(pI_x, pI_y, pI_z)$ (rather than inferring parallelizability from $\chi(S^3) = 0$ alone). The map $\mathrm{SU}(2) \to \mathrm{SO}(3)$ is a double cover, not an isomorphism, and parallelizability of the total space $S^3$ does not yield a global section over $S^2$.
-4. **Berry phase as bundle holonomy** (M. V. Berry, *Proc. R. Soc. A* **392**, 45–57, 1984, DOI [10.1098/rspa.1984.0023](https://doi.org/10.1098/rspa.1984.0023); B. Simon, *Phys. Rev. Lett.* **51**, 2167, 1983, DOI [10.1103/PhysRevLett.51.2167](https://doi.org/10.1103/PhysRevLett.51.2167)): For the adiabatically transported spin-up eigenline with dynamical phase removed and orientation fixed, the geometric phase is $\gamma_B = -\Omega/2$. This holonomy persists when all complex information is retained, and pairwise Gram consistency never erases physical noncommutativity.
-5. **Hume's problem of causation, Spinoza's geometric necessity, and timeless quantum correlations** (D. Hume, *A Treatise of Human Nature*, 1739 / *An Enquiry Concerning Human Understanding*, 1748; B. Spinoza, *Ethica, Ordine Geometrico Demonstrata*, 1677, Part I, Prop. 17 Scholium; and, as developed further in [Chapter 25](ch29-timeless-causality-and-gram-space.md), B. S. DeWitt, *Phys. Rev.* **160**, 1113, 1967, and D. N. Page, W. K. Wootters, *Phys. Rev. D* **27**, 2885, 1983): The algebraic core of Section 4's discussion of order-independence and causal rigidity is the positive-semidefinite Gram determinant constraint $\det G(\mathbf{A},\mathbf{B},\mathbf{C}) \ge 0$ together with [@thm-gram-unitary-reconstruction]; connecting this structure to Hume's critique of temporal causation, Spinoza's geometric determinism, and timeless quantum states belongs to the philosophical and physical interpretation layer and is not formalized in the Lean codebase.
+1. **Poincaré–Hopf index theorem and the Hairy Ball Theorem** (J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965): Because $\chi(S^{2n}) = 2 \neq 0$ for all $n \ge 1$, every continuous tangent vector field on $S^{2n}$ vanishes somewhere (the continuous case follows by smooth approximation).
+2. **Hopf principal circle bundle and Dirac monopole potentials** (P. A. M. Dirac, *Proc. R. Soc. A* **133**, 60–72, 1931, DOI [10.1098/rspa.1931.0130](https://doi.org/10.1098/rspa.1931.0130); M. Nakahara, *Geometry, Topology and Physics*, 2nd Ed., 2003): The principal circle bundle $S^1 \hookrightarrow S^3 \to S^2$ has $|c_1| = 1$ and admits no global continuous section; do not conflate it with $TS^2$ (Euler number $2$), and note that Dirac's monopole curvature has the opposite sign from the spin-up Berry curvature for $\gamma_B = -\Omega/2$.
+3. **Parallelizability boundaries on $S^3 \cong \mathrm{SU}(2)$**: Global parallelizability of $S^3$ comes from the explicit left-invariant frame of [@rem-hopf-dirac-monopole-literature] rather than from $\chi(S^3) = 0$ alone; $\mathrm{SU}(2) \to \mathrm{SO}(3)$ is a $2:1$ double cover, and triviality of $TS^3$ provides no global section of $S^3 \to S^2$.
+4. **Berry phase as bundle holonomy** (M. V. Berry, *Proc. R. Soc. A* **392**, 45–57, 1984, DOI [10.1098/rspa.1984.0023](https://doi.org/10.1098/rspa.1984.0023); B. Simon, *Phys. Rev. Lett.* **51**, 2167, 1983, DOI [10.1103/PhysRevLett.51.2167](https://doi.org/10.1103/PhysRevLett.51.2167)): Closed-loop holonomy persists when all complex phases are retained, and pairwise Gram consistency never erases physical noncommutativity.
+5. **Hume's problem of causation, Spinoza's geometric necessity, and timeless quantum correlations** (D. Hume, *A Treatise of Human Nature*, 1739 / *An Enquiry Concerning Human Understanding*, 1748; B. Spinoza, *Ethica*, 1677, Part I, Prop. 17 Scholium; and, as developed further in [Chapter 25](ch29-timeless-causality-and-gram-space.md), B. S. DeWitt, *Phys. Rev.* **160**, 1113, 1967, and D. N. Page & W. K. Wootters, *Phys. Rev. D* **27**, 2885, 1983): The algebraic core of Section 4 is $\det G(\mathbf{A},\mathbf{B},\mathbf{C}) \ge 0$ together with [@thm-gram-unitary-reconstruction]; its connection to Hume, Spinoza, and timeless quantum states belongs to the interpretive layer and is not formalized in Lean.
 :::
 
 ::: {.viz src="berry-loop" height="560"}
