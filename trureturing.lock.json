@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a5ec62f4bd0fe9710315c168f871a11c80b401c5",
-  "pinned_at": "2026-12-06T03:05:53Z",
+  "commit": "49a53161bb58a6c6296e88a9740addd3b1a6fac5",
+  "pinned_at": "2026-12-06T03:51:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2479,6 +2479,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:a8a91fb3c3e70fa8f3b12fd70427eab4ad19bc8679c03878fa2c7c26b0e5f518",
+      "line": 648,
+      "signature": "theorem fourthGap_spectral_first_correction (a b c : ℝ) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error",
@@ -2702,7 +2715,12 @@
       "kind": "theorem",
       "statement_id": "sha256:7596f7d5b7d5da085b89032b24deda8a373d69bd1d1b580e2df731a7498e4887",
       "line": 731,
-      "signature": "theorem threeGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C"
+      "signature": "theorem threeGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold",

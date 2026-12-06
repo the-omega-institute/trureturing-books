@@ -959,3 +959,21 @@ $$
 I(r)=r-(1-r)\log(1-r)-2\sqrt{r(1-r)}\arcsin\sqrt r .
 $$
 The integral is $I(r)=\int_{1-r}^1 L_r(y)\,dy/y$, strictly positive for $r>0$, with $I(1)=1$ by continuity. Evaluation uses $\int_{1-r}^1\sqrt{(1-y)/y}\,dy=\arcsin\sqrt r-\sqrt{r(1-r)}$. Thus $\liminf_{\gamma_o\to+\infty}x\mathbb E_oT\ge I(r)$, and $I(r)=r^2/6+O(r^3)$ as $r\downarrow0$. At $r=1$ the exact sum gives $\mathbb E_o T\ge1/x$. The original full law $p_o=A/(b^2+\gamma_o^2)$ has $p_o/x\to4A$, and its mean copy count is infinite. The single-horizon bound follows from the standard two-pure-input testing geometry. The integrated bound is a converse for the stopped coin task, with simultaneous attainment across horizons left open.
+
+### Finite-cost, finite-variance scalar Cayley records have one tail limit {#ou-cayley-scalar-tail-variation}
+
+Keep the original signed occurrence law $p_o=A/(b^2+\gamma_o^2)$ and only independent same-occurrence pure Cayley copies. A phase-independent scalar procedure, stopping almost surely at all actual inputs, returns any real score with conditional mean $f(\gamma_o)$, overall variance $V<\infty$ and mean copy count $C<\infty$. Let $0<\gamma_1<\gamma_2<\cdots$ be the distinct positive ordinates, selecting one occurrence at each sign. Then each sequence $f(\pm\gamma_j)$ has finite total variation and both converge to one common limit.
+
+To prove this, put $C_o=\mathbb E_oT$, $S_o=\mathbb E_o(Y-\mathbb E_pY)^2$. The stopped fidelity and centered score inequalities from the [prime-window converse](ch03-s04-s09-s01-prime-jump-calibration.md#ou-prime-jump-stopped-scalar-optimum) apply to these Cayley inputs. For any disjoint occurrence pairs, using $w=\min(p_o,p_{o'})$, they imply
+$$
+\sum 2w\frac{|f(\gamma_o)-f(\gamma_{o'})|}{|\theta_o-\theta_{o'}|}\le \sqrt{C_E V_E},
+$$
+where $C_E,V_E$ are the copy and centered-score budgets on just the endpoints. Countably many disjoint pairs follow by monotone limits. Repeated occurrences at the same phase have the same conditional law, so choosing one representative only reduces each budget.
+
+The Riemann–von Mangoldt formula with remainder $O(\log H)$ gives an eventual bound $D$ on the gaps of distinct positive ordinates. Indeed for sufficiently large fixed $D$ the smooth count increase $D\log H/(2\pi)$ dominates the two remainder bounds. Write $d_j=\gamma_{j+1}-\gamma_j$ and $\delta_j=\theta_j-\theta_{j+1}>0$. The Cayley derivative is $-1/(\gamma^2+1/4)$, so $\delta_j\le d_j/(\gamma_j^2+1/4)$. For all sufficiently large $j$, $\min(p_j,p_{j+1})/\delta_j\ge A/(2d_j)$, because $d_j\le D$. Split adjacent pairs into the two parity matchings. Each obeys the previous bound with the positive tail budgets $C_J^+,V_J^+$ from $j\ge J$, hence
+$$
+\sum_{j\ge J}\frac{|f(\gamma_{j+1})-f(\gamma_j)|}{d_j}\le\frac2A\sqrt{C_J^+V_J^+}.
+$$
+The gaps are bounded, proving finite variation and convergence. Reflection gives the negative version. Finally, pair $+\gamma_j$ with $-\gamma_j$. Their phase difference is $2\theta_j$, so $\sum_j p_j|f(\gamma_j)-f(-\gamma_j)|/\theta_j\le\sqrt{CV}$. Here $p_j/\theta_j\sim A/\gamma_j$ and $\gamma_j=O(j)$ by the same bounded gaps. If the two limits differed, the series would diverge. They are therefore equal.
+
+By fixed-frequency Landau and Weyl, every continuous nonconstant periodic target evaluated at the actual positive ordinates has the entire range of the target among its tail cluster values. It cannot be an exact mean of a scalar Cayley procedure with both finite $C,V$, even with unbounded scores. More generally a target multiplied by a coefficient tending to a nonzero constant is excluded whenever its resulting tail does not converge. For a continuous real periodic target with range $[a_-,a_+]$, uniform approximation of its conditional mean with both finite moments requires error at least $(a_+-a_-)/2$ by the common limit, attained by the constant midpoint score.
