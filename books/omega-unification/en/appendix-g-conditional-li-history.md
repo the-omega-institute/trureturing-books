@@ -744,3 +744,80 @@ This attains the exact leading constant within the scalar composition that measu
 Retain the source-type flag at each continuing step in the stopped root-fidelity proof. If $c_{r,o}$ denotes the conditional expected count for source $r$, the terminal deficit is bounded by $\sum_r(1-|\langle\psi_{r,o},\psi_{r,o'}\rangle|)\sqrt{c_{r,o}c_{r,o'}}$, summing first over steps of each type and applying Cauchy–Schwarz. On a fixed positive or negative shell $a\le h|\gamma|\le d$, two heights $x,y$ of the same sign satisfy $|\theta_x-\theta_y|\le h^2|x-y|/a^2$. Thus for each fixed $\rho>0$ and sufficiently small $h$ the clock and Cayley overlap deficits are bounded respectively by $h^2(x-y)^2/8$ and $\rho h^2(x-y)^2/8$. Cauchy–Schwarz over the types then gives the same centered numerical-score bound as the clock-only converse with conditional cost $c_{\rm clock,o}+\rho c_{\rm Cayley,o}$.
 
 On that shell $a_n=c_n+O(h^2)$ and $a_n'=O(h^3)$ by its finite cosine formula and $\theta'(\gamma)=-1/(\gamma^2+1/4)$. The derivative of $a_ng_h$ has $c_n$ times the leading derivative of $g_h$, with uniformly lower-order terms. The same disjoint pairing and Riemann-sum argument on both signs of the actual ordinates therefore gives the lower constant $4A^2c_n^2s^2/\pi^2$. Together with the nested score this proves the displayed bracket. Exact optimal leading constants outside the stated composition remain open.
+
+## A sharp logarithmic integrability condition for Cayley scalar means {#ou-cayley-scalar-logarithmic-threshold}
+
+`MODEL / ARGUED` Retain the original signed occurrence law $p_o=A/(b^2+\gamma_o^2)$ and supply only fresh independent same-occurrence pure Cayley copies. Write $x_o=(1-\cos\theta_o)/2=1/(4\gamma_o^2+1)$ and $q_o=1-x_o$. A phase-independent stopped numerical-score protocol must realize the required conditional mean at each occurrence and terminate almost surely. For a real series $f(q)=a_0+\sum_{n\ge1}a_nq^n$ converging for $0\le q<1$, if the coefficients eventually have one sign, such a protocol with both finite original-law mean copy cost $C$ and finite score variance $V$ exists exactly when
+$$
+\sum_{n\ge1}|a_n|\log(n+2)<\infty.
+$$
+For arbitrary signs the condition is sufficient.
+
+### An exact survival lottery
+
+Measuring $X$ on repeated independent supplied copies has negative-outcome probability $x_o$. Let $U_n=\mathbb E_p q_o^n$, $U_0=1$, and $K_n=\sum_{j=0}^{n-1}U_j$. The zero count gives
+$$
+U_n=O(\log(n+2)/\sqrt n),\qquad K_n=O(\sqrt n\log(n+2)).
+$$
+Indeed the original mass at $|\gamma|>G$ is $O(\log(2+G)/G)$ by dyadic summation. For $G=\sqrt n$, split the remaining heights above one into dyadic shells $G/2^{j+1}<|\gamma|\le G/2^j$. Each has mass at most $O(2^j\log(n+2)/\sqrt n)$, while $q_o^n\le\exp(-n x_o)\le\exp(-4^j/5)$. Bounded heights contribute exponentially little. Sum the resulting bound over $j$ for $U_n$, and then over $n$ for $K_n$.
+
+Let $B=\sum_{n\ge1}|a_n|$ and return $a_0$ when $B=0$. Otherwise draw $n\ge1$ with probability $|a_n|/B$, independently activate with probability $1/\sqrt n$, and on an inactive branch return $a_0$. On activation measure until the first negative outcome or $n$ copies, whichever comes first. Let $I_n$ indicate that all $n$ are positive. Return $a_0+B\operatorname{sgn}(a_n)\sqrt n I_n$. Its conditional mean is exactly $f(q_o)$, since the probability of activation and survival at selection $n$ is $q_o^n/\sqrt n$. The conditional first absolute moment of the increment is bounded by $B$. Its literal original-law cost and second moment are
+$$
+C=B^{-1}\sum_n |a_n|K_n/\sqrt n,\qquad
+\mathbb E_p(Y-a_0)^2=B\sum_n|a_n|\sqrt n U_n .
+$$
+The displayed logarithmic condition makes both finite. Each selected integer is finite almost surely, and every inactive or early-negative branch counts as an original batch.
+
+### Converse for coefficients of one sign
+
+By the [centered score pair inequality](ch03-s04-s09-s01-prime-jump-calibration.md#ou-prime-jump-stopped-scalar-optimum), disjoint occurrence pairs obey $\sum 2w|f(q_o)-f(q_{o'})|/|\theta_o-\theta_{o'}|\le\sqrt{CV}$ with $w=\min(p_o,p_{o'})$. From Riemann–von Mangoldt with $O(\log H)$ remainder, a sufficiently large fixed width $L$ makes every half-open interval $[H,H+L)$ at sufficiently high height contain at least $c_L\log H$ occurrences. The fixed smooth count increase $L\log H/(2\pi)$ dominates both endpoint remainders. In each disjoint block $[H,H+2L)$, $H=2Lk$, pair occurrences between its two halves. The endpoints are distinct in height, and all repetitions at a height stay in one half. Each pair has $w\gtrsim H^{-2}$ and Cayley angle separation at most $|\gamma_o-\gamma_{o'}|/(H^2+1/4)$.
+
+Suppose $a_n=\sigma b_n$ with fixed $\sigma=\pm1$, $b_n\ge0$. The candidate mean difference on each pair is the nonnegative sum of the differences of its individual monomials, in absolute value. Throughout the block, $q'(\gamma)=8\gamma/(4\gamma^2+1)^2\gtrsim H^{-3}$ and $q(\gamma)^{n-1}\ge3/4$ for $n\le H^2$. Thus its absolute slope is at least a fixed multiple of $H^{-3}\sum_{n\le H^2}n b_n$. The disjoint-pair inequality forces
+$$
+\sum_{H=2Lk\ge H_0}\frac{\log H}{H^3}\sum_{n\le H^2}n b_n<\infty.
+$$
+All summands are nonnegative. Interchanging sums by Tonelli, the contribution of the blocks with $\sqrt n\le H\le2\sqrt n$ for sufficiently large $n$ is at least a fixed multiple of $b_n\log n$. This proves necessity. A finite coefficient prefix is a polynomial in $q$ and has a bounded exact score on a finite predetermined number of $X$ bits, by taking the corresponding linear combination of survival indicators. Subtracting this finite score preserves finite moments and gives the eventually one-sign result.
+
+### Exact criterion for positive power mixtures
+
+For a finite positive measure $\mu$ on $(0,1]$, consider a mean $c+\sigma\int x_o^t\,d\mu(t)$. Its finite-cost, finite-variance criterion is exactly
+$$
+\int_{(0,1]}\frac{d\mu(t)}t<\infty .
+$$
+For $0<t\le1$, the binomial coefficients $c_n(t)=(-1)^{n+1}\binom tn$ are nonnegative, sum to one, and $x^t=1-\sum_{n\ge1}c_n(t)(1-x)^n$. At $t<1$ the residual probability after $N$ terms is $\prod_{j=1}^N(1-t/j)\to0$, by the finite binomial identity. The harmonic numbers $H_n=\sum_{j=1}^n1/j$ satisfy $H_n=\int_0^1(1-q^n)/(1-q)\,dq$. Nonnegative Tonelli therefore gives $\sum_n c_n(t)H_n=\int_0^1(1-q)^{t-1}dq=1/t$. Integrating the coefficients against $\mu$ gives a one-sign survival series whose logarithmic criterion is equivalent to the displayed inverse moment. A mass at $t=0$ is a constant contribution.
+
+In particular $f_a(x)=a\int_0^1t^{a-1}x^t dt$ is exactly solvable in this class if and only if $a>1$. Writing $L_x=\log(1/x)$ gives $f_a(x)\sim\Gamma(a+1)L_x^{-a}$ by the change of variables $u=L_xt$. The family has a common tail limit zero and finite total variation for every $a>0$. Its critical mixture $a=1$ is excluded by the divergent inverse moment. For density $t^{a-1}[\log(e/t)]^{-r}$, $a>0$, the exact criterion is $a>1$, or $a=1$ and $r>1$. This follows from the substitution $u=\log(e/t)$ in the inverse-moment integral. The stated scalar preparations count phase copies and use fixed ideal random draws.
+
+## Several Green bandwidths from two fixed occurrence sources {#ou-green-fixed-source-bandwidths}
+
+`MODEL / ARGUED` Let $g_{\beta,h}$, $W_0,K,d$ and $\mathcal H_{\beta,h}$ denote the [exact Green-window quantities](ch03-s04-s09-s01-prime-jump-calibration.md#ou-prime-jump-exact-stopped-green). In the original occurrence law, the fixed positive bandwidth $\beta$ has ratio
+$$
+r_\beta(\gamma)=\frac{b^2+\gamma^2}{\beta^2+\gamma^2}
+=1+xR_\beta(x),\qquad R_\beta(x)=\frac{4(b^2-\beta^2)}{1+(4\beta^2-1)x},
+$$
+where $x=(1-\cos\theta)/2$. Its unnormalized trace $\widetilde F_\beta(t)=\mathbb E_p[r_\beta\cos(t\gamma)]$ obeys the explicit formula with width $\beta$ and the original coefficient $A$, since $p_o r_\beta=A/(\beta^2+\gamma_o^2)$. Thus
+$$
+\mathcal H_{\beta,h}\widetilde F_\beta(s)+A\int K(u)B(s+u)du
+=A\sum_m\frac{\Lambda(m)}{\sqrt m}K(\log m-s).
+$$
+This makes the existing several-width exponential-moment inverse measurable with the same original occurrence law. [Several-width inverse](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
+
+To construct a bounded coefficient score for $R_\beta$, set $M=\max(1,4\beta^2)$, $m=\min(1,4\beta^2)$, $\eta=1-m/M$. The denominator equals $M(1-\eta v)$ with $v=1-x$ if $\beta\ge1/2$ and $v=x$ otherwise. Draw $N\ge0$ independently with law $(1-\eta)\eta^N$. On $N$ fresh Cayley $X$ bits, let $J$ be the indicator that all outcomes are favorable, where favorable means positive for $v=1-x$ and negative for $v=x$. The empty product is one. The score $Z_\beta=4(b^2-\beta^2)J/m$ is bounded by $4|b^2-\beta^2|/m$, has mean $R_\beta(x)$ by the geometric sum, and costs $M/m-1$ Cayley copies in expectation at every occurrence. Thus the ratio does not require a separately supplied zero law or another normalizer. When $\beta=b$ use the constant coefficient one.
+
+For a general coefficient $a(\gamma)=c+xR$ with $c>0$ known, assume a fresh same-occurrence bounded score $Z_R$ for $R$, with $|Z_R|\le M_R$ and pointwise mean cost at most $L_R$. The preceding construction supplies the resolvent residual; the [finite Li residual](#ou-li-clock-stopped-scalar-optimum) supplies another. First make the Green acceptance test of probability $r=(1-\cos(h\gamma)+d)/(2+d)$, and on rejection return zero. On acceptance measure a fresh Cayley $X$ bit with negative indicator $I$ and probability $x$. Take $Y=c+IZ_R$, generating the residual only if $I=1$. If $Y=0$ return zero. Otherwise prepare the standard $k$th clock harmonic from fresh copies and return $W=-2(2+d)YX_k/W_0$. Its conditional mean is $a g_{\beta,h}$. Since the conditional second coefficient moment is $c^2+x(2cR+\mathbb E_oZ_R^2)$, its second moment is $4(2+d)c^2[D(h)+d]/W_0^2+O(1)$ as $h=s/k\downarrow0$. Here $\mathbb E_p[(1-\cos(h\gamma)+d)x]\le h^2/8+d=O(h^2)$ by the Cayley relation. The clock count is $1+k^2[D(h)+d]/(2+d)+O(1)$, since the positive Cayley outcome always gives $Y=c$. The Cayley count is at most $(D(h)+d)/(2+d)+L_R\mathbb E_p[rx]=O(h\log(1/h))$. Constant residuals and the case $R=0$ allow the corresponding unused requests to be omitted.
+
+For these Li and resolvent coefficients the Green aggregate mean is bounded and the cusp gives the leading variance–mean-copy product $A^2c^2s^2h^{-2}\log^2(1/h)$, at every fixed positive relative price. This leading constant is optimal in the measured-Green-flag composition with an unbiased real coefficient and the standard fresh harmonic producer. Indeed, if $u_o=\Pr(Y\ne0\mid o)$ and $v_o=\mathbb E_oY^2$, then $a(o)^2\le u_ov_o$ and
+$$
+(C_{\rm clock}-1)\mathbb E W^2\ge
+\frac{4(2+d)^2 k^2}{W_0^2}(\mathbb E_p r a)^2.
+$$
+Here $\mathbb E_p r a=c[D(h)+d]/(2+d)+O(h^2)$ by the bounded residual. The conditional squared mean on high-height sign-separated pairs is bounded below by a multiple of $h^{-2}$ on total mass of order $h\log(1/h)$, so subtracting the bounded squared aggregate mean has asymptotically negligible relative effect. This gives the matching restricted constant. For unrestricted two-source scalar procedures at fixed positive relative prices the earlier centered-pair argument gives the same normalized lower constant $4/\pi^2$, since $a=c+O(h^2)$ and $a'=O(h^3)$ on fixed rescaled shells and the Green derivative has the same leading term.
+
+### The smooth residue can be read at bounded cost
+
+For the weighted Li trace $L_n=c_nF_b+G_n$, exact Green correction requires subtracting $\mathcal H_{b,h}G_n(s)$ in addition to adding the known archimedean integral scaled by $c_n$. The residue equals $\mathbb E_p[xR_n g_{b,h}]$, where $R_n$ is the finite Li residual, and also equals $\int K(u)(G_n''-b^2G_n)(s+u)du$. It is $O(h)$ for fixed $n,b,s$ by the $C^2$ bound. To measure it directly, first use the Green acceptance flag, then the negative Cayley flag. Return zero unless both occur; on their joint occurrence generate $Z_R$, and if it is nonzero use the $k$th harmonic and return $-2(2+d)Z_RX_k/W_0$. Its exact mean is the residue, its squared score moment is at most $4(2+d)^2 M_R^2\mathbb E_p(rx)/W_0^2=O(1)$ and its clock cost at most $1+k^2\mathbb E_p(rx)=O(1)$. The Cayley count has the preceding same bound. This isolates the full Li correction without changing the original law. The final atom functional is
+$$
+\mathcal H_{b,h}L_n(s)-\mathcal H_{b,h}G_n(s)+Ac_n\int K(u)B(s+u)du
+=\frac{n^2}{2}\sum_m\frac{\Lambda(m)}{\sqrt m}K(\log m-s).
+$$
+If only the corrected atom functional is required, scaling the clock-only Green score by $c_n$ supplies it directly.
