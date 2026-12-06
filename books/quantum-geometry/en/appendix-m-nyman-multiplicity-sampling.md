@@ -613,6 +613,17 @@ $$
 $$
 where both integrals use coordinate volume on the tetrahedron. The first integral is $T_4(-\lambda)/6$. The affine base in the exact power integral agrees with $\exp(A/k+(B-A^2/2)/k^2)$ up to a uniform $O(k^{-3})$ error. Taking the $k$-th power gives a uniform $O(k^{-2})$ error. The prefactor $(k+1)(k+2)(k+3)/k^3$ supplies the $6$ in the first correction. At four unit rates the comparison is $1/6+1/k$ and the exact residual is $11/(6k^2)+1/k^3$. This estimate covers $r=1$ and concerns the gap factor at zero spectral argument. [Signed bounded-scale lattice correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction)
 
+**The signed correction for nonnegative spectral arguments.** Keep the same bounded range $k\ge1$ and $0\le\lambda\le\min(\Lambda,k)$. Let $I=\int e^A\,dx$ and $L=\int e^A(6+B-A^2/2)\,dx$ with the coordinate volume above. Removing $e^{\alpha/k}$ leaves the triangular face integral
+$$
+F=\int_{x,y\ge0,\,x+y\le1}e^{\beta x+\gamma y-\lambda(1-x-y)}\,dx\,dy.
+$$
+For $s\ge0$, write $q=s/(1+s)$ and let $P_k(s)$ be the positive remainder at the four original rates. Then
+$$
+\left|\frac{(1+s)P_k(s)}{k^3}
+-I-\frac{L-q(\alpha I+F)}{k}\right|\le\frac{C}{k^2},
+$$
+with one $C$ depending only on $\alpha,\beta,\gamma,\Lambda$. The first resolvent identity removes the $\alpha$ rate and evaluates the three surviving rates at order $k+1$. The second uses the two surviving rates at order $k+2$. Their exponential denominators stay at $k$. The $\alpha I$ term comes from expanding the front factor $1+q(e^{\alpha/k}-1)$, and $F$ uses coordinate area of total mass $1/2$. At four unit rates the signed coefficient is $1-q/2$. The bound applies before integrating against the depth kernel. [Signed bounded-scale spectral correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction)
+
 The zero-spectrum lattice sum has a signed correction throughout $0\le r<1$. Fix the face exponents $\alpha,\beta,\gamma$. Write $L(a,b)=\int_0^1 e^{ta+(1-t)b}\,dt$ and set
 $$
 A=\tfrac12 T_3(\gamma),\qquad
