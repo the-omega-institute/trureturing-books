@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c90bdeb373cf1c9de391e9229e187491328ec998",
-  "pinned_at": "2026-12-06T12:59:15Z",
+  "commit": "a1b9d362bf00456d4e4576d7bc18df845d550818",
+  "pinned_at": "2026-12-06T13:56:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2109,19 +2109,6 @@
         "propext"
       ]
     },
-    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction",
-      "kind": "theorem",
-      "statement_id": "sha256:fd7d753aebce62af1519aa033e661cecaf5bd1317557629655d6c84dafc42de4",
-      "line": 355,
-      "signature": "theorem fourthGap_bounded_lattice_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam : ℝ), 0 < k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → let r",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapFixedTailCorrection.fourthGap_bounded_fixed_tail_signed_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapFixedTailCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapFixedTailCorrection.fourthGap_bounded_fixed_tail_signed_correction",
@@ -2882,9 +2869,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGap.fourthGap_uniform_lattice_error",
       "kind": "theorem",
-      "statement_id": "sha256:60f436b3098cc9c51efb0d09db335fbaff28140cbcb45a2a72345a9511312f0b",
+      "statement_id": "sha256:bbdfe48c14c2aadc9522b0c4c4458125b366650f322b7a4f24890eff2f60a2e0",
       "line": 683,
       "signature": "theorem fourthGap_uniform_lattice_error (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → let lam",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:15695aa3343ea75b119bd678c05c935e82c5669d735e84437e9e31964329d309",
+      "line": 466,
+      "signature": "theorem fourthGap_uniform_lattice_signed_correction (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam : ℝ), 0 < k → 0 ≤ lam → lam ≤ (k : ℝ) → let r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

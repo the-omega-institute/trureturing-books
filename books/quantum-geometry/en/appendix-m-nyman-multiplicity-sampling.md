@@ -600,20 +600,30 @@ Let $z=(e^{\alpha/k},e^{\beta/k},e^{\gamma/k},r)$ and write $Z=\sum_i z_i x_i$ o
 
 In the pointwise comparison put $t=\lambda x_4$ and $u=Z-1$. The fourth weight contributes exactly $-t/k$ to $u$. The difference-of-powers bound keeps the decay from the largest base and gives an error bounded by a constant times $e^{-t/2}/k$ for large $k$. The endpoint estimate controls its integral on the scale $1/(1+\lambda)$, and the factorial prefactor contributes a further error of the same order. The lattice estimate is for the zero spectral argument before the depth integral.
 
-**The signed lattice correction on bounded fourth-gap scales.** Fix a bound $\Lambda\ge0$, and take $0\le\lambda\le\min(\Lambda,k)$ with $k\ge1$. Keep the same rate $r=1-\lambda/k$ and the three exponential rates. For tetrahedral coordinates $(x_1,x_2,x_3)$ let $h=1-x_1-x_2-x_3$ and put
+**The signed lattice correction across the full fourth-gap range.** For the same rates, let $k\ge1$ and take real $0\le\lambda\le k$, with $r=1-\lambda/k$. On the coordinate tetrahedron $T$, put $h=1-x_1-x_2-x_3$ and
 $$
 A=\alpha x_1+\beta x_2+\gamma x_3-\lambda h,
 \qquad B=\tfrac12(\alpha^2x_1+\beta^2x_2+\gamma^2x_3).
 $$
-With $P_k$ the positive remainder at spectral argument zero, one constant $C$ depending only on the three exponents and $\Lambda$ satisfies
+Write $I=\int_T e^A\,dx$ and $L=\int_T e^A(6+B-A^2/2)\,dx$. If $P_k$ is the positive remainder at zero spectral argument, a constant $C\ge0$ depending only on $\alpha,\beta,\gamma$ satisfies
 $$
-\left|\frac{P_k}{k^3}
--\int e^A\,dx
--\frac1k\int e^A(6+B-A^2/2)\,dx\right|\le\frac C{k^2},
+(1+\lambda)\left|\frac{P_k}{k^3}-I-\frac{L}{k}\right|\le\frac{C}{k^2}.
 $$
-where both integrals use coordinate volume on the tetrahedron. The first integral is $T_4(-\lambda)/6$. The affine base in the exact power integral agrees with $\exp(A/k+(B-A^2/2)/k^2)$ up to a uniform $O(k^{-3})$ error. Taking the $k$-th power gives a uniform $O(k^{-2})$ error. The prefactor $(k+1)(k+2)(k+3)/k^3$ supplies the $6$ in the first correction. At four unit rates the comparison is $1/6+1/k$ and the exact residual is $11/(6k^2)+1/k^3$. This estimate covers $r=1$ and concerns the gap factor at zero spectral argument. [Signed bounded-scale lattice correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction)
+With $Z=x_1e^{\alpha/k}+x_2e^{\beta/k}+x_3e^{\gamma/k}+hr$ and $N_k=(k+1)(k+2)(k+3)/k^3$, the same constant satisfies
+$$
+(1+\lambda)\int_T
+\left|N_kZ^k-e^A\left(1+\frac{6+B-A^2/2}{k}\right)\right|\,dx
+\le\frac{C}{k^2}.
+$$
+The first integral $I$ equals $T_4(-\lambda)/6$. Comparing $Z$ with $e^{A/k}$ gives the correction $B-A^2/2$ after taking the $k$th power, with the exponential decay in $\lambda h$ retained by a common upper bound on the two bases. The normalization gives $6/k$. Half the decay absorbs the polynomial in $\lambda h$ and the other half integrates to at most a constant times $(1+\lambda)^{-1}$. The exact simplex identity and the integral triangle inequality give the scalar bound. [Uniform signed lattice correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction)
 
-**The signed correction for nonnegative spectral arguments.** Keep the same bounded range $k\ge1$ and $0\le\lambda\le\min(\Lambda,k)$. Let $I=\int e^A\,dx$ and $L=\int e^A(6+B-A^2/2)\,dx$ with the coordinate volume above. Removing $e^{\alpha/k}$ leaves the triangular face integral
+For zero face exponents, integrate against the slack density $(1-h)^2/2$ and use $P_k=\binom{k+3}{3}$ and $P_k=\binom{k+2}{2}$ at the respective endpoints. The residual $E_k(\lambda)=P_k/k^3-I-L/k$ is then
+$$
+E_k(0)=\frac{11}{6k^2}+\frac1{k^3},\qquad E_k(k)=\frac3{k^3}-e^{-k}\left(\frac1{2k^2}+\frac2{k^3}\right).
+$$
+Thus $k^2(1+\lambda)E_k(\lambda)$ tends to $11/6$ at $\lambda=0$ and $3$ at $\lambda=k$.
+
+**The signed correction for nonnegative spectral arguments.** Fix $\Lambda\ge0$ and take $k\ge1$ and $0\le\lambda\le\min(\Lambda,k)$, with $I$ and $L$ as above. Removing $e^{\alpha/k}$ leaves the triangular face integral
 $$
 F=\int_{x,y\ge0,\,x+y\le1}e^{\beta x+\gamma y-\lambda(1-x-y)}\,dx\,dy.
 $$
