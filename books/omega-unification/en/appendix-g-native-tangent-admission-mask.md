@@ -37,3 +37,95 @@ For three unit departure directions, with $\rho_{ij}=\langle V_i,V_j\rangle$, th
 Use the second rational calibration with $\varepsilon>0$ rational and sufficiently small. Let $N$ be the Gauss map on the regular belt, $P_\varepsilon=N^{-1}(Q_\varepsilon)$ and $P_{g,\varepsilon}=N^{-1}(gQ_\varepsilon)$ for the bilateral normal action at address $g$. The physical unit departure $V_g(\varepsilon)$ is the normalized geodesic logarithm $\exp_{P_\varepsilon}^{-1}(P_{g,\varepsilon})$, in the common registered orthonormal frame. The eight addresses are $30030,1155,546,21,1430,55,26,1$. Their limiting normal columns have minimum absolute triple determinant four. The inverse Gauss differential at the limiting point is invertible, and the scaled departure logarithms converge to the images of the columns under this differential. Consequently the actual normalized directions have nonzero triple determinants for all sufficiently small positive $\varepsilon$.
 
 Write $G(\varepsilon)_{gh}=\langle V_g(\varepsilon),V_h(\varepsilon)\rangle$. All eight hyperplanes are distinct. At any empty-mask tangent, the first positive exact joint success occurs with eight tangent copies, and its probability is $q_*(z)8!\prod_g|\langle V_g(\varepsilon),T\rangle|^2/\operatorname{per}(G(\varepsilon))$. The six-bit register in the geometric construction encodes any of the 37 masks once the mask is known. [Eight native guard directions and register](appendix-g-native-relative-rotation.md#ou-native-eight-short-guard-patterns)
+
+## A three-rotation product distinguishes identical pair data {#ou-native-tangent-mask-triple-rotation}
+
+For three guards, put $P_i=V_iV_i^{\mathsf T}$ and $R_i=2P_i-I\in\mathrm{SO}(3)$. The matrix $R_i$ is the half-turn about the unoriented guard line. Write $f_{ij}=\operatorname{tr}(P_iP_j)$ and $B=\operatorname{tr}(P_1P_2P_3)$. Multiplying the three rank-one projectors gives the real third-order Bargmann invariant
+$$
+ B=\langle V_1,V_2\rangle\langle V_2,V_3\rangle\langle V_3,V_1\rangle .
+$$
+The Gram permanent is $1+\sum_{i<j}f_{ij}+2B$. Expanding the product of the three half-turns gives
+$$
+ \operatorname{tr}(R_1R_2R_3)=3-4\sum_{i<j}f_{ij}+8B .
+$$
+Thus the pair overlaps and one trace of a three-rotation product determine the exact normalization for three-copy success. Both formulas depend on the unoriented lines and are invariant under a common change of orthonormal frame. [Bargmann invariants and their measurement](https://doi.org/10.1088/1367-2630/ad1a27)
+
+For an exact separation, choose two Gram matrices with diagonal entries one, $\rho_{12}=\rho_{13}=1/3$ and $\rho_{23}=\pm1/3$. Both are positive definite by strict diagonal dominance, so both are realized by real unit vectors in dimension three. Use tangent $T=V_1$ in each realization. The three pair overlaps are all $1/9$, and the tangent overlap squares are $(1,1/9,1/9)$ for both. The Bargmann invariants are $\pm1/27$ and the half-turn product traces are $53/27$ and $37/27$. The normalized three-copy success probabilities are respectively $1/19$ and $1/17$.
+
+This separates the three-copy probability even from all frame-invariant data of each labeled pair of rays, including pairs with $T$. Two labeled pairs of real rays with the same squared overlap are related by a proper rotation. Indeed choose unit lifts with the same signed pairing, extend the isometry between their spans, and choose the orientation of the orthogonal complement to make the extension proper. Thus any deterministic estimator based on these pair data has worst-case absolute error at least $1/323$ on the two examples. The same lower bound holds for worst-case mean absolute error of a randomized estimator by the triangle inequality. The triple product trace with the shared pair data gives both probabilities exactly. The ordered product here is the ordinary rotation-matrix product used as an observation in the Ternion Field Transformer manuscript. This example uses its trace on half-turns. [Ordered triple products in TFT](https://github.com/the-omega-institute/ternion-field-transformer/blob/c20711f987e7904abe0862e169f5c8f3d7fc2b3f/paper/main.tex)
+
+For the eight calibrated gates, the same triple invariant reconstructs the entire physical Gram matrix up to independent signs on its directions. Use address $30030$ as the anchor, numbered $1$. All seven anchor overlaps are nonzero. In the limiting chart, the inverse-Gauss pullback metric from the [four-probe calculation](appendix-g-native-relative-rotation.md#ou-native-four-short-tangent-probes) is proportional to $S=I+(M-1)ww^{\mathsf T}$ with $w=(1,1,1)/\sqrt3$ at the common limit. The anchor column $(5,-4,-1)$ is perpendicular to $w$. Its $S$ pairings with the other seven columns are therefore their ordinary integer dot products $31,27,-2,5,20,24,21$ in address order. They remain nonzero upon physical normalization and for sufficiently small positive $\varepsilon$ by continuity.
+
+Choose unit lifts with $G_{1i}>0$ for $i>1$. Then $G_{1i}=\sqrt{f_{1i}}$ and $G_{ij}=B_{1ij}/\sqrt{f_{1i}f_{1j}}$ for $1<i<j$, where $B_{1ij}=\operatorname{tr}(P_1P_iP_j)$. Thus seven anchor overlaps and twenty-one anchored Bargmann invariants determine the physical Gram and its permanent exactly. Equivalently, all pair overlaps and those twenty-one three-rotation product traces determine it. Changing the original lifts conjugates $G$ by a diagonal sign matrix and leaves every permanent monomial unchanged. Given the eight tangent overlap squares, either set of readings therefore fixes the exact eight-copy success factor.
+
+## Optimal stopping and the nearest-guard failure exponent {#ou-native-tangent-mask-stopping}
+
+For the same guard directions, an instrument can test for an empty mask after each arriving tangent copy. One such instrument attains the optimal success probability at every copy horizon, so it also minimizes mean time to an empty-mask certificate at every empty-mask input. For fixed directions and fixed empty-mask $T$, its failure probability has leading term $\nu a^{2k}$, where
+$$
+ d_i=|\langle V_i,T\rangle|^2,\qquad a=\max_i\sqrt{1-d_i},\qquad
+ \nu=\#\{i:1-d_i=a^2\}.
+$$
+This is the tangent certificate's failure probability. With a capped phase source the joint success probability at horizon $k$ is the tangent success factor times the phase optimum $q_*(z)$.
+
+### One instrument for all horizons
+
+Write $H=\mathbb C^3$, $H_i=V_i^\perp$ and
+$$
+ E_k=\operatorname{proj}_{\sum_i H_i^{\otimes k}}\quad\text{on }H^{\otimes k},\qquad E_0=I.
+$$
+The sum is invariant under permutations, and its projection to the symmetric space is $\sum_i\operatorname{Sym}^k H_i$. Thus on $T^{\otimes k}$ the failure probability $\|E_k T^{\otimes k}\|^2$ agrees with the complement of the optimal success probability above. Since $\sum_i H_i^{\otimes(k+1)}\subseteq(\sum_i H_i^{\otimes k})\otimes H$, one has $E_{k+1}(E_k\otimes I)=E_{k+1}$. Measure $\{I-E_k,E_k\}$ at step $k$. On the first outcome stop with a certificate. On the second retain the unnormalized projected state and request another copy. Induction gives $E_kT^{\otimes k}$ on the branch still waiting at step $k$.
+
+Count the time to a certificate as infinite on any run that never produces one. Any exact protocol is bounded by the finite-copy result at each horizon, including one with randomized stopping. Sum the resulting lower bounds on the waiting probabilities to obtain the minimum mean copy cost $\sum_{k\ge0}\|E_kT^{\otimes k}\|^2$ on empty masks. For comparison, measuring the projector onto $V_i$ on fresh copies until success for each $i$ in turn gives a mean of $\sum_i d_i^{-1}$. Conversely, failure to certify the complete mask has probability at least $(1-d_i)^k$ at horizon $k$ for each $i$, since $H_i^{\otimes k}$ is in the failure space. At horizon zero the failure probability is one. Hence the optimal mean is between $\max_i d_i^{-1}$ and $\sum_i d_i^{-1}$. A nonempty mask has no finite certification event under this test.
+
+### A uniform lower bound for the sum of failure projections
+
+Let $K_{i,k}=\operatorname{Sym}^k H_i$, $P_{i,k}$ its orthogonal projection and $D_k$ the summation operator from the Hilbert direct sum $\bigoplus_i K_{i,k}$ into $\operatorname{Sym}^k H$. For fixed distinct guard directions there is $c>0$ such that for all sufficiently large $k$,
+$$
+ \sum_i P_{i,k}=D_kD_k^\dagger\ \ge\ c\, E_k\big|_{\operatorname{Sym}^k H}.
+$$
+For one direction this holds with $c=1$. For at least two, let $L$ range over the finitely many lines of intersection $H_i\cap H_j$, and put $I_L=\{i:L\subset H_i\}$. Choose a real unit vector $l$ on each line $L$ and a real unit vector $u_{i,L}$ in $H_i$ perpendicular to $l$. For each $i\in I_L$, let $w_{i,L,n}$ be the unit symmetric tensor with $k-n$ factors $l$ and $n$ factors $u_{i,L}$. These vectors for $0\le n\le k$ form an orthonormal basis of $K_{i,k}$.
+
+If $H_i\cap H_j=L$, the cross-basis inner product between $w_{i,L,n}$ and $w_{j,L,r}$ is zero for $r\ne n$ and is $\langle u_{i,L},u_{j,L}\rangle^n$ for $r=n$. At $n=0$ use the common vector $l^{\otimes k}$. This follows by expanding the unit tensors in equal-weight sums over placements of the $n$ transverse factors, since each $u$ is orthogonal to $l$. Let $G_{L,n}$ be this Gram matrix for all $i\in I_L$ at a fixed $n$. The matrices for large $n$ converge to identity because all off-diagonal magnitudes of the transverse pairings are strictly less than one. Consequently there is $\kappa\in(0,1]$ that bounds their positive eigenvalues from below for every $L$ and every $n\ge0$, including the finite set of early matrices.
+
+Take $x=(x_i)\perp\ker D_k$ and let $b_{L,n}$ collect the coefficients $\langle w_{i,L,n},x_i\rangle$ for $i\in I_L$. If $b$ belongs to $\ker G_{L,n}$, the direct-sum vector with components $b_i w_{i,L,n}$ on $I_L$ and zero elsewhere belongs to $\ker D_k$. It follows that $b_{L,n}\perp\ker G_{L,n}$. In the expansion of $\|D_kx\|^2$, all pairs of distinct indices occur at their unique common line. The cross terms with $n\le R$ therefore sum to
+$$
+ \sum_L\sum_{n=0}^{R} b_{L,n}^\dagger(G_{L,n}-I)b_{L,n}
+ \ \ge\ -(1-\kappa)\sum_L\sum_{n=0}^{R}\|b_{L,n}\|^2 .
+$$
+Here $R$ will be fixed before taking $k$ large. For a fixed $i$, the truncated bases at distinct lines in $H_i$ become mutually orthogonal as $k\to\infty$. In fact for two unit line vectors $l,l'$ the overlap of modes $n,r\le R$ is at most
+$$
+ \sqrt{\binom{k}{n}\binom{k}{r}}\,|\langle l,l'\rangle|^{\,k-n-r}.
+$$
+In the placement expansion at least $k-n-r$ positions pair the line vectors and all other factors have magnitude at most one. There are finitely many modes for fixed $R$, so the Gram matrix at each $i$ tends to identity. It follows that the coefficient square sum in the cross-term bound is at most $(1+o(1))\sum_i\|x_i\|^2$.
+
+Let $\rho<1$ be the maximum magnitude of a transverse pairing for distinct $i,j$ at their common line. By Cauchy–Schwarz in each shared-line mode expansion, the absolute sum of cross terms with $n>R$ is at most $(m-1)\rho^{R+1}\sum_i\|x_i\|^2$. Choose $R$ with this coefficient at most $\kappa/4$. For large $k$ the diagonal term $\sum_i\|x_i\|^2$ and the two cross-term estimates then give $\|D_kx\|^2\ge(\kappa/2)\sum_i\|x_i\|^2$. The positive eigenvalues of $D_k^\dagger D_k$ and $D_kD_k^\dagger$ coincide, proving the claimed bound on the range of $E_k$.
+
+### Leading term at each fixed empty-mask tangent
+
+Put $v=T^{\otimes k}$ and $S_k=\sum_i P_{i,k}$. The preceding estimate gives an inverse for $S_k$ of norm at most $1/c$ on its range. Since $S_k E_kv=S_kv$, it follows that
+$$
+ \|E_kv-S_kv\|\le c^{-1}\sum_{i\ne j}\|P_{j,k}P_{i,k}v\|.
+$$
+Each term is $\|\operatorname{proj}_{H_j}\operatorname{proj}_{H_i}T\|^k$. For $m\ge2$ let $b$ be the maximum of the inside norms. Then $b<a$. To see strictness, equality would require that the first projection has norm $a$ and already lies in the second plane. For an empty mask, $T=\operatorname{proj}_{H_i}T+\langle V_i,T\rangle V_i$ has nonzero second term. Projecting onto $H_j$ then gives two orthogonal components, the first of norm $a$ and the second of strictly positive norm because the guard lines are distinct. This contradicts the definition of $a$.
+
+Also, the cross inner products in $\|S_kv\|^2$ are bounded by the same double-projection terms times $\max_i\|P_{i,k}v\|=a^k$. Expanding and using the last bound yields
+$$
+ \|E_kT^{\otimes k}\|^2=\sum_i (1-d_i)^k + O((ab)^k).
+$$
+If $b=0$, the cross terms and the norm error vanish. For $m\ge2$ an empty-mask tangent has $0<a<1$, so the exact failure exponent is $-\log(1-\min_i d_i)$ and the leading coefficient is $\nu$. For one guard the failure probability is exactly $(1-d_1)^k$, including immediate success at the first copy when $d_1=1$. If a tangent approaches only one guard plane while its other $d_i$ stay positive and bounded away from zero, the mean bounds above give $d_i^{-1}+O(1)$ for that nearest guard. All of these quantities use the physical departure directions in the registered tangent metric.
+
+### Isotropic incoming lines
+
+For a uniformly distributed real unit tangent on the sphere, the optimal tangent failure has the asymptotic
+$$
+ \mathbb E_T\|E_kT^{\otimes k}\|^2=\frac{m\sqrt{\pi}}{2\sqrt{k}}+O(k^{-1}).
+$$
+For each guard, the absolute coordinate $u=|\langle V_i,T\rangle|$ is uniform on $[0,1]$. Therefore its single-plane contribution is $\int_0^1(1-u^2)^k\,du=\frac12\operatorname{B}(1/2,k+1)=\frac{\sqrt\pi}{2\sqrt k}+O(k^{-3/2})$ by the beta integral and Stirling's formula.
+
+The norm and cross-term bounds above also give a uniform error bounded by a constant times $\sum_{i\ne j}\|P_{j,k}P_{i,k}T^{\otimes k}\|$, since all projections are contractive and $\|S_k\|\le m$. At the common line $L$ of $H_i$ and $H_j$, let $r=|\langle u_{i,L},u_{j,L}\rangle|<1$. Orthogonality of the common and transverse modes gives
+$$
+ \|\operatorname{proj}_{H_j}\operatorname{proj}_{H_i}T\|^2
+ =|\langle l,T\rangle|^2+r^2|\langle u_{i,L},T\rangle|^2
+ \le 1-(1-r^2)(1-|\langle l,T\rangle|^2).
+$$
+Since $|\langle l,T\rangle|$ is also uniform on $[0,1]$, the expected $k$th power of the double-projection norm is at most $\int_0^1 e^{-k(1-r^2)(1-u)/2}\,du=O(k^{-1})$. Summing over the fixed family gives the stated asymptotic. Consequently the optimal test certifies almost surely under isotropic input, but its mean copy count averaged over those inputs diverges.
