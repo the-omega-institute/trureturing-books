@@ -464,3 +464,111 @@ $$
 $$
 
 To prove this identity, write each $Q_h=F_h^{\otimes n}Q_{00}F_h^{\otimes n}$ with $F_h=f_h$. Inside the cyclic trace, adjacent Fourier factors combine into $f_{h_j+h_{j+1}}^{\otimes n}$. Expand in the coordinate basis of the $\ell$ copies of the retained path set. At each time slot the product of the $\ell$ cyclic Fourier entries is $\nu(z)/L$. From one slot to the next all $\ell$ increments must belong to $\mathcal A$, giving $E[z,w]$. The initial site weight and the successive transition-site weights sum to the displayed matrix product. The matrix order $16^\ell$ is fixed independently of $n$, with at most $10^\ell$ nonzero entries in each row. For fixed $\ell$ the numerator is therefore computable using $O(n160^\ell)$ signed integer additions on integers of $O(\ell n)$ bits. By the characteristic polynomial of $T$, the sequence also satisfies a constant-order linear recurrence. Every fixed-degree polynomial trace in the four noncommuting projectors has this property, while the full tester constraints retain their dependence on the number of slots.
+
+## Physical recovery of a Hopf base point {#ou-hopf-physical-recovery}
+
+`MODEL / ARGUED` Fix a complex dimension $d\ge2$. A normalized real vector $q=(a,b)\in\mathbb R^{2d}$ encodes the pure complex state $\psi=a+ib\in\mathbb C^d$ and its Hopf base point $\tau_q=|\psi\rangle\langle\psi|$. Regard $q$ itself as a ket of a $2d$-dimensional complex quantum system. From $k\ge1$ identical copies of this input, allow any completely positive trace-preserving channel $\mathcal E$ to a $d$-dimensional system. With $D(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1$, the exact uniform approximation error is
+
+$$
+\inf_{\mathcal E}\sup_{q\in S^{2d-1}}D\bigl(\mathcal E((|q\rangle\langle q|)^{\otimes k}),\tau_q\bigr)
+=\frac{d-1}{2^k(k+d)}.
+$$
+
+The maximum uniform pure-target fidelity $\inf_q\operatorname{tr}(\mathcal E((|q\rangle\langle q|)^{\otimes k})\tau_q)$ is one minus this number. In addition, among instruments that report either the exact target on success or a heralded failure, the largest guaranteed success probability is $1-2^{-k}$. For the quaternion Hopf map to a pure qubit these formulas give $1/[2^k(k+2)]$ and $1-2^{-k}$, respectively.
+
+### Fiber averaging and the conjugate component
+
+The unitary on $\mathbb C^{2d}$ given by $(a,b)\mapsto(a+ib,a-ib)/\sqrt2$ sends the real input to $2^{-1/2}(\psi\oplus\bar\psi)$. The two summands lie in orthogonal $d$-dimensional subspaces. Multiplying $\psi$ by a phase $e^{i\theta}$ preserves $\tau_q$ and multiplies the two components by opposite phases. For $k$ copies the uniform average over this fiber phase cancels all cross terms between components with different numbers of ordinary (first-summand) factors. In particular the all-conjugate block has weight $2^{-k}$ and normalized state $(\tau_q^\top)^{\otimes k}$. The other positive blocks have total weight $1-2^{-k}$. The supremum error of any channel is at least its error averaged over the fibers and the uniformly distributed pure base points. Equivalently, a uniform fidelity guarantee is bounded by that average fidelity.
+
+Denote $M_k=\binom{k+d-1}{d-1}$ and the symmetric projection on $k$ copies by $P_k$. For the all-conjugate block the input belongs to the $M_k$-dimensional symmetric subspace. If $J$ is the unnormalized Choi matrix of a channel from this subspace to $\mathbb C^d$, its average target fidelity equals
+
+$$
+\int \operatorname{tr}\big[J(|\psi\rangle\langle\psi|^{\otimes k}\otimes |\psi\rangle\langle\psi|)\big]\,d\psi
+=\frac{\operatorname{tr}(J P_{k+1})}{M_{k+1}}
+\le\frac{M_k}{M_{k+1}}=\frac{k+1}{k+d}.
+$$
+
+The transpose on the Choi input turns the conjugate copies into the ordinary copies in this expression. Here the Haar integral of a tensor power of a pure-state projector equals $P_j/M_j$ by unitary invariance and irreducibility of the symmetric power, or by integrating monomials in the occupation-number basis. The bound uses $J\succeq0$ and $\operatorname{tr}J=M_k$. On all other blocks the fidelity is at most their total trace. Consequently the average fidelity is at most $1-2^{-k}(d-1)/(k+d)$. Since a pure target satisfies $D(\rho,\tau)\ge1-\operatorname{tr}(\rho\tau)$, some input incurs at least the stated error.
+
+### Attainment and exact heralded success
+
+Measure the two summands on each copy. If any ordinary component is obtained, return it as the target state. Otherwise the $k$ conjugate copies are in the symmetric subspace. On that subspace use the measurement-and-preparation channel
+
+$$
+\mathcal T_k(\rho)=M_k\int\langle\bar\phi^{\otimes k},\rho\bar\phi^{\otimes k}\rangle\,|\phi\rangle\langle\phi|\,d\phi.
+$$
+
+The Haar projector identity makes it trace preserving there, and it extends to the orthogonal input complement by a fixed preparation. For conjugate input $\bar\psi^{\otimes k}$ its target fidelity is $M_k/M_{k+1}$. Covariance under the stabilizer of $\psi$ makes its output $(k\tau_q+I_d)/(k+d)$. Thus the overall output is
+
+$$
+\left(1-\frac{d}{2^k(k+d)}\right)\tau_q+\frac{I_d}{2^k(k+d)}.
+$$
+
+Its trace distance and fidelity attain both uniform bounds. This channel works for every real unit input.
+
+For heralded exact recovery, the same summand measurement already succeeds whenever at least one ordinary component is present. For the converse, suppose the success branch of an arbitrary instrument has output $p(q)\tau_q$ on every input. After fiber averaging, every positive contribution must still be supported on the one-dimensional target ray because their sum is. In particular the all-conjugate branch is exact. Restrict its trace-nonincreasing map to the symmetric input subspace with positive Choi matrix $J_s$. Its mean success probability is $\operatorname{tr}J_s/M_k$, whereas its mean target fidelity is at most $\operatorname{tr}J_s/M_{k+1}$ by the preceding argument. Exactness equates these two quantities, and $M_{k+1}>M_k$ forces $J_s=0$. Therefore the mean success probability over the real inputs is at most $1-2^{-k}$, bounding the worst-input guarantee. The constructive instrument attains this probability for each input. In fact the upper bound holds pointwise for every exact instrument. For each success Kraus operator in the direct-sum coordinates write its components on $(z\oplus w)^{\otimes k}$ as homogeneous complex polynomials $P_j(z,w)$ of degree $k$. Exactness implies $z_iP_j-z_jP_i=0$ when $w=\bar z$ on the unit sphere, and hence for all realified inputs by homogeneity. Since $(z,w)=(a+ib,a-ib)$ is an invertible complex-linear change of variables, this is a polynomial identity in the independent complex variables $z,w$. For $d\ge2$, divisibility by the distinct coordinate variables gives $P_j=z_j f$ with one common homogeneous polynomial $f$. Every success Kraus operator therefore vanishes on pure powers from the all-conjugate subspace, which span its symmetric power. On the symmetric input space the success effect is bounded above by the orthogonal complement of this subspace, so its expectation is at most $1-2^{-k}$ for every real input. When $d=1$ the target is constant and the error is zero with certainty.
+
+For the real unit quaternion $q=w+xi+yj+zk$, take $\psi=(w-ix,z-iy)$ and Pauli axes $(\sigma_i,\sigma_j,\sigma_k)=(Z,X,Y)$. Its three Bloch components are $(w^2+x^2-y^2-z^2,2(wz+xy),2(xz-wy))$, exactly the coordinates of $qi\bar q$. The preceding real-coordinate identification is a fixed orthogonal coordinate change, so the theorem applies directly to this Hopf projection. A different fixed imaginary axis follows by a known quaternion frame rotation. The result concerns identical preparations of a real quaternion state. An ordinary native gate with unobserved changes in its history supplies a different statistical experiment.
+
+### A single coordinate Hopf axis on the native rotor promise
+
+Write the three Bloch axes as $(\sigma_i,\sigma_j,\sigma_k)=(X,Y,Z)$ in this subsection, which differs from the preceding notation by a fixed output rotation. The native rotor $u_a=(1+a_1i+a_2j+a_3k)/2$ satisfies $H_i(u_a)=a_3j$ for positive sign product and $H_i(u_a)=-a_2k$ for negative sign product, by quaternion multiplication. Its $i$ component is zero. Let $A_j=X\otimes X$ and $A_k=-X\otimes Z$ in the input quaternion-coordinate order $(w,x,y,z)$. Their expectations are $2(xy+wz)$ and $2(xz-wy)$. These two real symmetric involutions anticommute. The assignment of the output $Y,Z,X$ to $A_j,A_k,-iA_jA_k=I\otimes Y$ extends to a unital matrix $*$-homomorphism. Its trace-dual $\Gamma_i$ is a CPTP map, implemented by an input basis change followed by partial trace. The $I\otimes Y$ expectation is zero on real kets. Thus $\Gamma_i$ gives exactly the pure Hopf output on every one of the eight native rotors.
+
+This channel is uniquely determined on the whole input matrix algebra by its native outputs. In the positive native basis the desired $Y$ expectation is always $+1$ or $-1$. A Hermitian contraction attaining either bound on a unit vector has that vector as an eigenvector, by positivity of $I\mp A$. The four orthonormal vectors force the adjoint's $Y$ image to equal $A_j$. The negative basis forces the $Z$ image to equal $A_k$. A unital CP map sending a unitary to a unitary is multiplicative on it. In a Stinespring form $\Phi(O)=V^\dagger(O\otimes I)V$, the identity $\Phi(O^\dagger O)-\Phi(O)^\dagger\Phi(O)=0$ gives $(O\otimes I)V=V\Phi(O)$ by the squared norm of the difference. Applying this to both forced images fixes the $X$ image and the map.
+
+No single channel on one native rotor can have both $H_i$ and $H_j$ pure qubit marginals, even when its output includes additional systems. For $H_i$, the $k$-component image under the adjoint must be $A_k=-X\otimes Z$. For $H_j$, the corresponding image is $B=I\otimes X$, since its real expectation is $2(yz+wx)$ and it is forced by the positive native basis. The two output observables on different marginals commute. Their adjoint images are unitary, so multiplicativity as just proved forces the images to commute too. Yet $A_kB=-BA_k$. Any pair of distinct coordinate Hopf axes has the same obstruction by cyclic relabeling. Classically both nonparallel Hopf readings determine a quaternion ray, since the relative quaternion must commute with both axes and hence be $\pm1$. The obstruction concerns physical simultaneous extraction from one copy.
+
+On the full real unit quaternion sphere the one-copy obstruction also rules out an exact heralded output of two axis states with positive success probability. For an oriented unit imaginary axis $u$, a fixed spinor representation provides a real-linear isometry $V_u$ from quaternion coordinates to the complex two-dimensional ket space, with ray equal to the Hopf output. If an exact success branch outputs both pure states, each of its Kraus operators $A$ has $Aq$ proportional to $V_uq\otimes V_vq$ for every real $q$, by positivity and purity of both marginals. If $A$ is nonzero choose a real $q$ with $Aq\ne0$. The real vectors $r$ for which $Ar=0$, $V_ur$ is complex-collinear with $V_uq$, or $V_vr$ is complex-collinear with $V_vq$ form a finite union of proper real linear subspaces. Choose $r$ outside it. Then $A(q+r)=Aq+Ar$ has tensor rank two, since both factors of the two nonzero product vectors are linearly independent. Exactness on the normalized real $q+r$ requires tensor rank at most one. This contradiction proves $A=0$, and hence the success branch vanishes. Extra output systems can first be traced out. Two separately supplied copies, each used in the one-axis heralding construction, give an exact pair with success $1/4$.
+
+### Exact loss of two-call native information
+
+Apply $\Gamma_i$ separately to each factor of the fresh-Choi output in each slot of the native reversal experiment. Conditional on a parity, the four labels give two copies of each antipodal Hopf eigenstate. For two calls put $Z_+=\sigma_j\otimes\sigma_j$ and $Z_-=\sigma_k\otimes\sigma_k$ on a side. A same-label pair has density $R_s=(I+Z_s)/4$, while a label change gives $C_s=(I-Z_s/3)/4$ by summing the twelve ordered unequal pairs. The stay and change branches have weights $1/10$ and $9/10$ and factor between the two sides conditioned on that branch. Hence the compressed process state is
+
+$$
+\rho^H_{st}=\frac1{16}\left[I-\frac{Z_s\otimes I+I\otimes Z_t}{5}+\frac{Z_s\otimes Z_t}{5}\right].
+$$
+
+The $Z_+$ and $Z_-$ commute and have all four joint eigenvalue pairs in $\{\pm1\}^2$. Thus the four hypotheses commute in the product of their Bell bases. For eigenvalue pairs $a,b$ their likelihood is $[1-(a_s+b_t)/5+a_s b_t/5]/16$, equal to $1/10$ if $a_s=b_t=-1$ and $1/20$ otherwise. Nine outcomes admit a hypothesis of likelihood $1/10$ and the other seven have maximum $1/20$. The exact optimal joint success is $5/16$. For the specified left bit, averaging the right bit gives a difference of likelihoods $(a_+-a_-)(b_++b_--2)/160$. Its absolute sum is $4\cdot8/160=1/5$. The optimal binary success is $11/20$.
+
+For the uncompressed fresh-Choi data let $P_s$ be the rank-four projector onto $\{|u_a\rangle^{\otimes2}:s(a)=s\}$. The conditional state is $[I-P_s\otimes I-I\otimes P_t+2P_s\otimes P_t]/160$. The cross Gram matrix of the two retained-vector bases is the all-ones matrix divided by four, since each original overlap is $\pm1/2$. Thus $P_+,P_-$ have a one-dimensional common range and mutually orthogonal three-dimensional exclusive ranges. Their joint eigenvalue categories $(1,1),(1,0),(0,1),(0,0)$ have dimensions $1,3,3,9$. A joint eigendirection has positive likelihood $1/160$ for hypothesis $(s,t)$ exactly when the two selected projector eigenvalues agree. All directions admit a compatible hypothesis except common on one side and neither on the other, of total dimension 18. The optimal joint score is $(256-18)/(4\cdot160)=119/320$. The difference for a specified left bit is $(P_+-P_-)\otimes(P_++P_--I)/160$ and its trace norm is $6\cdot10/160=3/8$, giving the score $19/32$. Discarding the right side leaves the state $(3I-2P_s)/40$ and score $23/40$.
+
+| Two-call experiment | Joint score | Specified-bit score |
+|---|---:|---:|
+| Coordinate-axis Hopf compression | $5/16$ | $11/20$ |
+| Fresh Choi data | $119/320$ | $19/32$ |
+| Unrestricted ordinary native calls | $2/5$ | $7/10$ |
+
+The unrestricted values are the two-call optima established above and in the [native two-query theorem](appendix-g-tft-phase-information-cost.md#ou-native-reversal-two-query-risk). All rows use the same hidden prior and one reset. A recovery channel from the compressed experiment to the uncompressed fresh Choi family would preserve the availability of its optimal measurements and is impossible by either strict score inequality.
+
+### All-call exponent after Hopf compression
+
+For $n$ calls put $N=n-1$. On either side a changed native label keeps its Hopf sign with probability $1/3$ and flips it with probability $2/3$. Thus the two Hopf sign increments are independent across gaps and have joint law $q_{00}=q_{01}=q_{10}=1/5$, $q_{11}=2/5$, obtained by adding the common stay branch of probability $1/10$ to the changed branch. The initial signs are uniform. In each parity's product axis basis the compressed state has path eigenvalues $p(x,y)=\tfrac14\prod_{j=1}^N q_{x_j+x_{j+1},y_j+y_{j+1}}$ for binary paths $x,y$. It is full rank, with at most $n$ distinct eigenvalues. Since the minimum eigenvalue is $1/(4\cdot5^N)$, the four states all dominate $(4/5)^N I/4^n$ and incur joint error at least $3(4/5)^N/4$.
+
+For two hypotheses differing in one bit, the unchanged side has the same basis and every squared cross overlap on the changed side is $2^{-n}$. If both bits differ it is $4^{-n}$ for the full path bases. For $0<u<1$ summing the initial bits and the independent increments gives the exact Chernoff traces $c_1(u)^N$ and $c_2(u)^N$, where
+
+$$
+c_1(u)=\frac12\sum_b\left(\sum_a q_{ab}^{u}\right)\left(\sum_a q_{ab}^{1-u}\right),\qquad
+c_2(u)=\frac14\left(\sum_{a,b}q_{ab}^{u}\right)\left(\sum_{a,b}q_{ab}^{1-u}\right).
+$$
+
+Both functions are log-convex sums of positive exponential terms and are symmetric under $u\mapsto1-u$. Their minima occur at $1/2$, giving $c_1=(7+2\sqrt2)/10$ and $c_2=(11+6\sqrt2)/20<c_1$.
+
+Let $e_n^H$ be the optimal equal-prior joint error for these compressed Choi states. Its exact exponent is
+
+$$
+\lim_{n\to\infty}-\frac{\log e_n^H}{n}=-\log\frac{7+2\sqrt2}{10}.
+$$
+
+For the converse, consider a one-bit pair with spectral bases $e_i,f_j$ and eigenvalues $p_i,r_j$. Define classical laws $P_{ij}=p_i|\langle e_i,f_j\rangle|^2$ and $R_{ij}=r_j|\langle e_i,f_j\rangle|^2$. For a binary effect $B$ guessing the first state, split $\langle e_i,f_j\rangle$ using $B$ and $I-B$. The inequality $|z+w|^2\le2(|z|^2+|w|^2)$ and $\min(p_i,r_j)\le p_i,r_j$ give $\sum\min(P,R)\le2[\operatorname{tr}(\rho_2 B^2)+\operatorname{tr}(\rho_1(I-B)^2)]\le4e_{\rm bin}$. In the path coordinates these classical laws factor into identical initial distributions and $N$ independent increment-site distributions $P(a,a',b)=q_{ab}/2$ and $R(a,a',b)=q_{a'b}/2$. The normalized tilted law $\sqrt{PR}/c_1$ is symmetric under exchanging $a,a'$, so its log-likelihood ratio has mean zero and bounded variance. For $N$ sites, Chebyshev's inequality bounds its sum in absolute value by $O(\sqrt N)$ with probability at least $1/2$. Therefore $\sum\min(P^{\otimes N},R^{\otimes N})\ge\tfrac12 c_1^N\exp(-O(\sqrt N))$. Revealing the unchanged bit and asking for the other bit gives the same exponent bound for the original joint error.
+
+For achievability apply the nonasymptotic multiple-state discrimination bound of Ke Li, Theorem 2, to the four prior-weighted compressed states. If each has at most $n$ distinct eigenvalues, the bound on optimal error is $90n^2$ times the sum over pairs of their spectral overlap terms weighted by the smaller eigenvalue. Each term of this sum is bounded above by the overlap weighted by the geometric mean of the two eigenvalues, including the prior factor $1/4$. Hence $e_n^H\le(90n^2/4)(4c_1^N+2c_2^N)$. Together the two bounds give the stated exponent. [Multiple-state discrimination bound](https://doi.org/10.1214/16-AOS1436)
+
+The loss of information from this physical Hopf map persists in the exponent. The uncompressed fresh-Choi exponent above is $\log(10/7)$, while the compressed exponent is strictly smaller since $c_1>7/10$.
+
+### Equal Hopf endpoints and distinct physical transport
+
+The norm-preserving algebra identification of the quaternions with the even Clifford algebra sends $(i,j,k)$ to $(-e_2e_3,-e_3e_1,-e_1e_2)$. Its complex-linear extension is a unitary between the four-dimensional amplitude spaces. Conjugating each payload wire, preparation, control and effect by that fixed unitary preserves every circuit probability for each gate history. This follows from cancellation of adjacent inverse factors and cyclicity of trace, so averaging the same history law also preserves every causal tester probability.
+
+For a bilateral gate $G(q)=Lq\bar R$ and a fixed imaginary axis $i$, its base reading obeys $H_i(G(q))=L H_{\bar R i R}(q)\bar L$. Consequently this gate descends to a map of the fixed single-axis Hopf quotient exactly when $\bar R iR=\pm i$. Indeed a right fiber rotation of $q$ must leave the new axis invariant, which requires that axis to commute with $i$. This is not a condition on the full native channel equality. For example, $u=(1+i+j+k)/2$ cycles $i,j,k$. The equal-base inputs $1,i$ have different base readings after $q\mapsto u q\bar u$, because the outputs are $1,j$ with base readings $i,-i$. Thus the quotient cannot represent this native action without an additional transported axis record.
+
+At the octant endpoint, the direct arc $i\to k$ has lift $D=(1-j)/\sqrt2$ and the two orthogonal arcs $i\to j\to k$ have lift $W=(1+i)(1+k)/2$. Both send the Bloch vector $i$ to $k$, but $D^{-1}W=(1+i)/\sqrt2$. A transverse input $j$ gives outputs with Bloch vectors $j$ and $-i$, hence fidelity $1/2$, trace distance $1/\sqrt2$, and equal-prior optimal decision success $(1+1/\sqrt2)/2$. This is also the full one-use unitary-channel optimum, since the relative spinor has eigenvalues $e^{\pm i\pi/4}$ and every purified probe gives its overlap as a convex combination of these eigenvalues. The minimum possible overlap modulus is $1/\sqrt2$, attained by the transverse probe. Equal endpoints of the geometric routes are therefore compatible with distinct transport on the full physical input space.
