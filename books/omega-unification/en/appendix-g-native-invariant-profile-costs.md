@@ -157,3 +157,91 @@ For $0<a\le1$, a continuous even bounded profile with $F(0)=0$ and $F(s)=(\log(1
 For the discontinuous even step $F(s)=\mathbf1_{\{|s|\ge1\}}$, take dyadic bands at distance $d$ from height $L$ on either side, $[L-2d,L-d)$ and $(L+d,L+2d]$, where $d$ runs over sufficiently large fixed-base doubling scales up to $L/8$. The count in each band is bounded below by a constant times $d\log L$ from the counting remainder. Each paired target difference is one and the ratio of minimum weight to phase separation is at least a constant times $1/d$. Each disjoint ring contributes order $\log L$, and there are order $\log L$ rings. Thus (1) gives $\Omega(\log^4 L)$ even with equal end values. This is a lower bound for that step target.
 
 Finally Z-erased and mismatch-only sources are invariant under $\gamma\mapsto-\gamma$. Their occurrencewise exact targets must agree on each reflected pair, so the unequal-end case in (4) is inaccessible there. For the even survival powers their exact upper constructions were supplied above. These restrictions depend on the retained physical record and the original arithmetic occurrence law.
+
+## Exact classification of pure invariant rays {#ou-native-rational-invariant-classification}
+
+**MODEL / ARGUED** Keep the independent common-history source above, with $u$ varying over the actual signed zero occurrences. Fix a finite-dimensional target Hilbert space and require a parameter-independent quantum procedure to return its exact pure ray upon heralded success. The attainable families with positive success at every occurrence are exactly the rational projective functions of $u$. They are also exactly the families attainable by almost-sure finite-stopping recovery. For a nonzero primitive polynomial representative $P(u)=\sum_{j=0}^d p_j u^j$, where the coordinate polynomials have greatest common divisor one and $p_d\ne0$, the minimum cap allowing positive exact success at every occurrence is $d$ supplied $\chi_u$ carriers or $d$ common-history pairs. Constant rays have $d=0$ and require no input.
+
+To prove the classification, write the unnormalized symmetric input vector of $N$ extracted carriers as
+
+$$
+V_N(u)=\sum_{j=0}^N\sqrt{\binom Nj}u^j|D_j^N\rangle,\qquad
+|\chi_u\rangle^{\otimes N}=\frac{V_N(u)}{(1+u^2)^{N/2}},
+$$
+
+where $D_j^N$ are normalized Dicke vectors. Every fixed success Kraus operator maps $V_N(u)$ to a polynomial vector of degree at most $N$. For pairs, first dephase in the good and bad flag blocks of the common-history density. This leaves the input unchanged. A pattern with $k$ good flags has polynomial input $V_k(u)$ in its good factors and fixed bad factors. Its restricted Kraus outputs have degree at most $k$. At every actual occurrence all successful polynomial vectors are collinear by positivity of the output and its required purity, including when some outputs are zero. Their pairwise wedge products vanish on infinitely many distinct $u$, so each wedge component vanishes identically. Take one nonzero output and divide by the greatest common divisor of its coordinates to get $P$. Every remaining output equals $H(u)P(u)$ over the rational function field. Since the primitive coordinates admit polynomial Bézout coefficients summing to one, $H$ is polynomial. Nonzero outputs of degree at most $k$ therefore require $k\ge d$. Positive success everywhere forces the target to be $[P(u)]$ everywhere, since $P$ has no common finite zero. Success by any finite horizon of an adaptive procedure is a CP map on the padded input. Its polynomial outputs have the same wedge identities with every other horizon. If finite-stopping success is almost sure, at least one such nonzero output exists, and at each promised occurrence some horizon succeeds with positive probability. Thus the same $P$ describes the whole target.
+
+For sufficiency and the optimum at the minimum cap, define $B_P|D_j^d\rangle=p_j/\sqrt{\binom dj}$ and $\varepsilon=\|B_P\|_{\mathrm{op}}^{-2}$. The success contraction $\sqrt{\varepsilon}B_P$ maps the $d$ extracted copies to the required ray. Its exact success probabilities for the two minimum caps are respectively
+
+$$
+q_{\chi,d}(u)=\frac{\varepsilon\|P(u)\|^2}{(1+u^2)^d},\qquad
+q_{\mathrm{pair},d}(u)=\frac{\varepsilon\|P(u)\|^2}{2^d}.
+$$
+
+Indeed for $d$ pairs require all $d$ good flags and use the contraction. At cap $d$ every nonzero polynomial multiplier is constant, so all successful Kraus restrictions on the symmetric subspace are scalar multiples of $B_P$. Their squared scalar coefficients sum to at most $\varepsilon$ by trace nonincrease. This proves both simultaneous optima. Repeating independent $d$-carrier blocks gives mean extracted count $d/q_{\chi,d}(u)$ and, by the exact extraction cost, mean pair count $d/[s(u)q_{\chi,d}(u)]$, where $s(u)=(1+u^2)/2$. The primitive polynomial has no common zero, so $q_{\chi,d}$ has a positive minimum on the compact interval $[-8/17,8/17]$ containing the actual support. This proves the uniform finite-mean construction.
+
+### Complete finite-cap probability profiles
+
+Use formal independent variables $z,w$, and let $\overline P(z)$ conjugate the coefficients. Set $G_P(z,w)=\overline P(z)^{\mathsf T}P(w)$ and $D_N=\operatorname{diag}(\binom N0,\ldots,\binom NN)$. For a kernel $K(z,w)$ of bidegrees at most $N$ let $[K]_N$ be its coefficient matrix indexed by powers $0,\ldots,N$. At cap $N\ge d$, all feasible extracted-carrier success probabilities have the form
+
+$$
+q_{\chi,N}(u)=\frac{\|P(u)\|^2 H(u,u)}{(1+u^2)^N},
+\qquad [H]_{N-d}\succeq0,\quad D_N-[G_PH]_N\succeq0 ,
+$$
+
+where $H$ has bidegrees at most $N-d$. In fact positive semidefiniteness of its coefficients is equivalent to $H(z,w)=\sum_\ell\overline{h_\ell}(z)h_\ell(w)$ for polynomial multipliers $h_\ell$ of degree at most $N-d$. The success output Gram kernel is $G_PH$, and the input Gram kernel is $(1+zw)^N$. Conjugating the coefficient inequality by $D_N^{-1/2}$ gives precisely $I-\sum_\ell A_\ell^\dagger A_\ell\succeq0$ for the Kraus maps sending the input coefficients into those of $h_\ell P$. This proves necessity and sufficiency, including a trace-preserving completion by a failure outcome.
+
+For $N$ full pairs the complete class is
+
+$$
+q_{\mathrm{pair},N}(u)=2^{-N}\|P(u)\|^2
+\sum_{k=d}^N\binom Nk(1-u^2)^{N-k}H_k(u,u),
+$$
+
+with independent feasible kernels $H_k$ as above at cap $k$. For a fixed pattern of $k$ good flags the unnormalized good vector projector is weighted by $2^{-N}(1-u^2)^{N-k}$. Averaging the feasible kernels over the equally weighted flag patterns of size $k$ preserves their coefficient constraints. Conversely measuring flags and applying the corresponding $k$-carrier map realizes the expression. This is a finite semidefinite description of all success profiles, with any one choice of kernels valid at every occurrence.
+
+In particular every exact degree-$d$ protocol satisfies
+
+$$
+q_{\mathrm{pair},N}(u)\le\Pr\{\operatorname{Bin}(N,s(u))\ge d\},\qquad
+\mathbb E_u T_{\mathrm{pair}}\ge\frac d{s(u)}
+$$
+
+for almost-sure recovery in the mean bound. The cap follows because all sectors with fewer than $d$ good flags have zero success. Summing the corresponding failure tails gives the negative-binomial mean bound. For the target $\chi_u^{\otimes d}$ or an isometric image of its symmetric subspace, retaining the first $d$ good flags attains both simultaneously. General rational targets need a further contraction. For example $P(u)=(1,u^2)$ has $d=2$, $\|B_P\|_{\mathrm{op}}=1$, and its minimum-cap pair probability $(1+u^4)/4$ is strictly below $s(u)^2$ when $u\ne0$.
+
+Deterministic exact output on all actual inputs from extracted carriers with any finite cap $N$ is possible precisely when $d\le N$ and $G_P(z,w)=c(1+zw)^d$ for a constant $c>0$. If failure probability is zero, its positive effect annihilates all $V_N(u)$. These span the symmetric subspace by the polynomial root criterion, so the coefficient contraction above is equality and $(1+zw)^N=G_PH$. Unique factorization and the irreducibility of $1+zw$ in $\mathbb C[z,w]$ force $G_P=c(1+zw)^d$, using the nonzero highest-degree coefficient $\|p_d\|^2$. Conversely the coefficient identities $\langle p_i,p_j\rangle=c\binom di\delta_{ij}$ make $B_P/\sqrt c$ an isometry on the symmetric $d$-carrier subspace. Discarding the extra inputs then supplies the deterministic target. In particular a nonconstant qubit target is deterministically obtainable at a finite extracted-carrier cap exactly when it is a fixed unitary image of $\chi_u$. Full pairs have no deterministic finite-cap recovery of a nonconstant target, because their strictly positive all-bad probability already excludes success.
+
+This rational classification is the fixed field of the original phase alias. Put $z=2\gamma$, so $u=2z/(1+z^2)$ and the alias sends $z$ to $1/z$. The extension $\mathbb C(z)/\mathbb C(u)$ has degree two because $uz^2-2z+u=0$ and the alias is nontrivial. Every field element is $a(u)+zb(u)$, and the alias replaces $z$ by $2/u-z$. Thus an invariant rational function is precisely a member of $\mathbb C(u)$. A rational projective target in $\gamma$ is reachable exactly when its coordinate ratios are invariant under $\gamma\mapsto1/(4\gamma)$, since equality on infinitely many actual heights implies the rational identity. The original ray and nonzero original-phase harmonics fail this condition as proved above. General invariant functions may fail rationality. For example $[1:\sqrt{1-u^2}]$ with the positive branch on the actual support cannot be attained, because a rational square agreeing with $1-u^2$ on infinitely many $u$ would have odd-order zeros at $\pm1$. This obstruction remains valid for almost-sure variable-count recovery.
+
+## Exact binary survival and finite coherent advantages {#ou-native-bell-binary-survival}
+
+In the full common-history pair put $h=u^2$ and $f_n=(1-h)^n$ for $n\ge1$. The Bell outcomes $\Phi_+,\Psi_+,\Phi_-$ have probabilities $1/2,h/2,(1-h)/2$ respectively. Retry on $\Phi_+$, count $\Psi_+$ as leakage and $\Phi_-$ as nonleakage. Each decisive result is a Bernoulli($h$) trial at conditional mean count two. Stop at the first leakage returning zero, or after $n$ nonleakages returning one. This exact binary score has
+
+$$
+\mathbb E_uY=f_n,\qquad \mathbb E_uT=2\sum_{j=0}^{n-1}(1-h)^j=\frac{2(1-f_n)}h .
+$$
+
+Its conditional mean count is optimal among all exact $[0,1]$-valued almost-surely stopped scores, allowing joint and adaptive quantum operations. The limiting pair support at $u=0$ is $\operatorname{span}\{\Phi_+,\Phi_-\}$ and actual leakage outside it is $h/2$. Apply the [support-leakage bound](appendix-g-conditional-li-history.md#ou-positive-score-support-leakage) to $1-Y\ge0$, whose conditional mean tends to zero. Then $1-f_n\le\Pr(1-Y>0)\le(h/2)\mathbb E_uT$. This gives the matching lower cost pointwise.
+
+Mismatch-only access cannot attain this count at any actual occurrence. A positive value of $1-Y$ has zero probability on finite all-zero histories, by the same zero-limit condition, so $0\le1-Y\le\mathbf1_{\{M\ge1\}}\le M$, where $M$ counts observed mismatch bits. The mean of $M$ is $r\mathbb E_uT$, $r=h/2$. Equality requires $1-Y=\mathbf1_{\{M\ge1\}}=M$ almost surely. All finite histories have positive probability at every actual $r$, so the same equality constraints hold there. They require stopping on the first mismatch, with score zero there and score one at any earlier cap. Along the all-zero history the cap $K$ depends on private randomness alone and may initially be infinite. Exactness gives $\mathbb E(1-r)^K=(1-2r)^n$ at all actual $r$. As actual $r$ decreases to zero, monotone convergence gives first $\Pr(K<\infty)=1$ and then, by dividing the failure probability by $r$, $\mathbb EK=2n$. Convexity now gives $\mathbb E(1-r)^K\ge(1-r)^{2n}>(1-2r)^n$ for $0<r<1/2$, a contradiction. This proves strict nonattainment for each mismatch protocol. The question of a uniform gap between infima remains open.
+
+Neither interface permits an exact $[0,1]$ score for $f_n$ with any fixed finite cap $N$. For full pairs the mean of such a score is $\operatorname{Tr}(E\Omega_u^{\otimes N})$ with $0\le E\le I$. Its polynomial in $u$ agrees with $(1-u^2)^n$ at infinitely many actual $u$, hence everywhere. At $u=0$ the value one forces $E$ to be identity on the limiting support tensor power. At $u=1$ the input is the $N$-fold pure vector $((\Phi_++\Psi_+)/\sqrt2)^{\otimes N}$ with squared projection $2^{-N}$ onto that support. Its score expectation is at least $2^{-N}$, contradicting $f_n(1)=0$. Mismatch access is a measurement of the full pair, so the same impossibility applies. Unbounded numerical scores allow finite caps, for example score $2^n$ if all $n$ outcomes are $\Phi_-$ and zero otherwise.
+
+For the exact binary protocol, $C=2K_n(h)$ and $V=U_n(h)(1-U_n(h))$. The survival asymptotic above gives its attained leading product $A^2\log^2 n/(4\pi)$ per accepted pair, equal to the earlier signed mismatch benchmark. The native equality-test producer charges $4c+8\lambda$ in expected price per accepted pair. Its attained price–variance coefficient is $(c+2\lambda)A^2/\pi$, twice that of the direct native Z-erased benchmark on the same target. The optimum over signed scores and over all producer architectures remains a separate question.
+
+The full-pair information is strictly stronger in some finite even tasks. For one pair and target $1-u^2$, let $\eta=\mathbb E_pu^2\in(0,1)$ be supplied as a calibration value. The least literal variance is $2\eta(1-\eta)$. Indeed a POVM first-moment operator $M$ has second-moment operator at least $M^2$, and measuring $M$ attains this lower bound. On the occupied Bell basis $(\Phi_+,\Psi_+,\Phi_-)$, the affine constraints from the exact polynomial mean are $M_{00}+M_{--}=2$, $\operatorname{Re}M_{01}=0$, and $M_{11}-M_{--}=-2$. The signed original-law mean state has diagonal $(1/2,\eta/2,(1-\eta)/2)$. Off-diagonal entries only add nonnegative weighted squares. With $M_{--}=a$ the other diagonal entries are $2-a,a-2$, so the second moment is $(1+\eta)(2-a)^2/2+(1-\eta)a^2/2$. Minimize at $a=1+\eta$ and subtract $(1-\eta)^2$. A single mismatch bit instead forces conditional scores $+1,-1$ by exactness on infinitely many $r$, with variance at least $2\eta-\eta^2$. The full pair saves exactly $\eta^2$ at the same count.
+
+There is also a coherent two-pair advantage for discriminating magnitudes when an unknown fair sign is held common across the two calls. Let
+
+$$
+Q_h=\tfrac12(\Omega_{\sqrt h}^{\otimes2}+\Omega_{-\sqrt h}^{\otimes2}),\qquad
+D(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1.
+$$
+
+Against the limiting reference $Q_0$, the full source has
+
+$$
+D(Q_h,Q_0)=\frac h8(\sqrt{4+h^2}+8-3h),
+$$
+
+whereas two mismatch bits have distance $h-h^2/4$. To compute the full trace norm, separate the orthogonal good/bad flag sectors. In the two-good sector, common-sign averaging leaves the even block difference $\frac14\begin{pmatrix}0&h\\h&h^2\end{pmatrix}$ of trace norm $h\sqrt{4+h^2}/4$ and odd block $h/4$ times the two-by-two all-ones matrix of norm $h/2$. Each one-good block has diagonal difference $(-h/4,h(1-h)/4)$, giving total norm $h(2-h)/2$ across the two such blocks. The two-bad block has norm $h(2-h)/4$. Summing and dividing by two proves the formula. Mismatch distance is its probability of any mismatch, since the reference produces an all-zero string. Their difference $h(\sqrt{4+h^2}-h)/8$ is strictly positive for $h>0$. By continuity it persists when $Q_0$ is replaced by $Q_{h'}$ for sufficiently small positive actual $h'$ at a fixed actual $h>0$. The equal-prior optimal success probability is $(1+D)/2$ by the positive spectral projector of the trace-zero difference. Independently redrawing the hidden sign on every call removes the even-sector off-diagonal term and changes the joint experiment.
