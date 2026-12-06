@@ -623,23 +623,23 @@ E_k(0)=\frac{11}{6k^2}+\frac1{k^3},\qquad E_k(k)=\frac3{k^3}-e^{-k}\left(\frac1{
 $$
 Thus $k^2(1+\lambda)E_k(\lambda)$ tends to $11/6$ at $\lambda=0$ and $3$ at $\lambda=k$.
 
-**The signed correction for nonnegative spectral arguments.** Fix $\Lambda\ge0$ and take $k\ge1$ and $0\le\lambda\le\min(\Lambda,k)$, with $I$ and $L$ as above. Removing $e^{\alpha/k}$ leaves the triangular face integral
+**The signed spectral correction across all fourth-gap scales.** Use the same $I,L$, with $k\ge1$ and $0\le\lambda\le k$. Removing $e^{\alpha/k}$ leaves three rates and the triangle integral in coordinate area
 $$
 F=\int_{x,y\ge0,\,x+y\le1}e^{\beta x+\gamma y-\lambda(1-x-y)}\,dx\,dy.
 $$
-For $s\ge0$, write $q=s/(1+s)$ and let $P_k(s)$ be the positive remainder at the four original rates. Then
+Let $P_k(s)$ be the order-$k$ positive remainder of the four original rates. For every $s\ge0$, put $q=s/(1+s)$. Then
 $$
-\left|\frac{(1+s)P_k(s)}{k^3}
--I-\frac{L-q(\alpha I+F)}{k}\right|\le\frac{C}{k^2},
+(1+\lambda)\left|\frac{(1+s)P_k(s)}{k^3}-I-\frac{L-q(\alpha I+F)}{k}\right|
+\le\frac{C}{k^2}.
 $$
-with one $C$ depending only on $\alpha,\beta,\gamma,\Lambda$. The first resolvent identity removes the $\alpha$ rate and evaluates the three surviving rates at order $k+1$. The second uses the two surviving rates at order $k+2$. Their exponential denominators stay at $k$. The $\alpha I$ term comes from expanding the front factor $1+q(e^{\alpha/k}-1)$, and $F$ uses coordinate area of total mass $1/2$. At four unit rates the signed coefficient is $1-q/2$. The bound applies before integrating against the depth kernel. [Signed bounded-scale spectral correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction)
+One $C$ depends only on the three face exponents. The first resolvent step removes the $\alpha$ rate and raises the order of the three-rate remainder to $k+1$. The affine-power integral on the triangle retains exponential decay in the slack coordinate, giving an error of $O(1/[k(1+\lambda)])$. The second step bounds the two-rate remainder at order $k+2$ by a weighted geometric sum. Both steps keep $k$ in the rate denominators. The term $\alpha I$ comes from the factor $1+q(e^{\alpha/k}-1)$. This bound applies to the gap remainder before the depth integral. [Uniform signed spectral correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction)
 
 **Fixed tail rates and a shifted cutoff.** Let $T$ be a fixed finite list of rates in $[0,1)$ and use $P^T_j(s)$ for the order-$j$ remainder after prepending $T$ to the four rates above. Write
 $$
 M_T=\prod_{t\in T}(1-t)^{-1},\qquad
 \mu_T=\sum_{t\in T}\frac{t}{1-t},\qquad H=\alpha I+F.
 $$
-For every integer $0\le i\le k$, in the same range of $k,\lambda,s$,
+For every integer $0\le i\le k$, with fixed $\Lambda\ge0$, $0\le\lambda\le\min(\Lambda,k)$, and $s\ge0$,
 $$
 \left|\frac{(1+s)P^T_{k-i}(s)}{k^3}
 -M_T\left[I+\frac{L-(q+i+\mu_T)H}{k}\right]\right|\le \frac{C(1+i)^2}{k^2}.

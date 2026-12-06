@@ -621,23 +621,23 @@ E_k(0)=\frac{11}{6k^2}+\frac1{k^3},\qquad E_k(k)=\frac3{k^3}-e^{-k}\left(\frac1{
 $$
 因此 $k^2(1+\lambda)E_k(\lambda)$ 在这两个端点分别趋于 $11/6$ 和 $3$。
 
-**非负谱参数下的有符号修正。** 固定 $\Lambda\ge0$，取 $k\ge1$ 和 $0\le\lambda\le\min(\Lambda,k)$，沿用上段的 $I$ 与 $L$。消去 $e^{\alpha/k}$ 后得到三角形面的积分
+**全尺度的非负谱参数修正。** 沿用上段的 $I,L$ 和 $k\ge1$、$0\le\lambda\le k$。去掉 $e^{\alpha/k}$ 后，余下三率给出坐标三角形面积积分
 $$
 F=\int_{x,y\ge0,\,x+y\le1}e^{\beta x+\gamma y-\lambda(1-x-y)}\,dx\,dy.
 $$
-对 $s\ge0$，令 $q=s/(1+s)$，$P_k(s)$ 表示原四率的正余项。则
+令 $P_k(s)$ 为原四率的 $k$ 阶正余项。对每个 $s\ge0$，记 $q=s/(1+s)$，则
 $$
-\left|\frac{(1+s)P_k(s)}{k^3}
--I-\frac{L-q(\alpha I+F)}{k}\right|\le\frac{C}{k^2},
+(1+\lambda)\left|\frac{(1+s)P_k(s)}{k^3}-I-\frac{L-q(\alpha I+F)}{k}\right|
+\le\frac{C}{k^2}.
 $$
-其中 $C$ 只依赖 $\alpha,\beta,\gamma,\Lambda$。第一次预解式递推消去 $\alpha$ 对应的率，在 $k+1$ 阶取保留的三率余项。第二次递推在 $k+2$ 阶取保留的两率余项。各指数率的分母仍为原来的 $k$。$\alpha I$ 项来自前因子 $1+q(e^{\alpha/k}-1)$ 的展开，$F$ 使用总面积为 $1/2$ 的坐标面积。四率均为一时，有符号系数为 $1-q/2$。该估计用于深度核积分前的间距余项。[有界尺度的有符号谱修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction)
+同一个 $C$ 只依赖三个面指数。第一次预解式递推消去 $\alpha$ 对应的率，把其余三率的余项升到 $k+1$ 阶。三角形幂积分在余量方向保留指数衰减，使积分误差为 $O(1/[k(1+\lambda)])$。第二次递推在 $k+2$ 阶用带权几何和控制两率余项。两处指数率分母均为原来的 $k$。$\alpha I$ 来自前因子 $1+q(e^{\alpha/k}-1)$。此界适用于深度核积分前的间距余项。[全尺度的有符号谱修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction)
 
 **固定尾率与截断阶数平移。** 令 $T$ 为 $[0,1)$ 中固定的有限率列表，用 $P_j^T(s)$ 表示把 $T$ 放在上述四率之前所得的 $j$ 阶余项。记
 $$
 M_T=\prod_{t\in T}(1-t)^{-1},\qquad
 \mu_T=\sum_{t\in T}\frac{t}{1-t},\qquad H=\alpha I+F.
 $$
-对每个整数 $0\le i\le k$，在同一 $k,\lambda,s$ 范围内，
+对每个整数 $0\le i\le k$，固定 $\Lambda\ge0$，取 $0\le\lambda\le\min(\Lambda,k)$ 与 $s\ge0$，
 $$
 \left|\frac{(1+s)P^T_{k-i}(s)}{k^3}
 -M_T\left[I+\frac{L-(q+i+\mu_T)H}{k}\right]\right|\le \frac{C(1+i)^2}{k^2}.
