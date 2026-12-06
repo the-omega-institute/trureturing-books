@@ -729,6 +729,14 @@ $$
 $$
 under the same fixed depth and gap conditions. If $\lambda\to\infty$ and $(1+\lambda)/k\to0$, multiplication by $1+\lambda$ makes both error terms vanish. The scaled signed error $(1+\lambda)(\lambda M_k(r)-BT_3(\gamma))$ then tends to $-B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)$. At fixed $r<1$, the first term $C/k$ becomes an order-one error after that multiplication. The signed mass estimate below gives the coefficient at fixed $r$.
 
+**The signed critical mass at bounded scale.** Keep the same depth and gap data, with $d+1$ copies of the largest depth rate. Let $D$ be the list of depth rates strictly below the maximum $b$. Write $\mu_D=\sum_{t\in D}(t/b)/(1-t/b)$ and $\mu_G=\sum_i(q_i^2/v)/(1-q_i^2/v)$, with repetitions counted. Put $j=n+k+1$ and $K=b^{n+1}P_D P_G/(a^m\sqrt b)$. Use the bounded-scale coordinate integrals $I,L,F$ above and write $H=\alpha I+F$. For fixed $\Lambda\ge0$, one constant $C\ge0$ works for every $k\ge1$ and $0\le\lambda\le\min(\Lambda,k)$, with $r=1-\lambda/k$:
+$$
+\left|\frac{A_k^+(r)}{k^3\binom{j+d}{d}}
+-K\left[I+\frac{L-(\mu_G+1/4)H_\lambda}{k}-I(\mu_D+3/4)\frac{d}{j+d}\right]\right|
+\le\frac{C}{k^2}.
+$$
+The signed depth and gap estimates use the same $u>0$. With $p=(1+bu^2)^{-1}$, the common kernel is $p(1-p)$, and the gap and depth fractions are $p$ and $1-p$. Their means under the normalized kernel are $1/4$ and $3/4$. The tetrahedron and face integrals are bounded throughout the fixed $\lambda$ interval. This bounds the product of the two first-order corrections by a multiple of the integrable kernel divided by $k^2$. The estimate includes $r=1$, and the depth correction vanishes when $d=0$. [Signed bounded-scale critical mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass.critical_mass_bounded_signed_correction)
+
 **The signed correction to the critical mass.** Keep the same critical mass and fixed data, with a maximal depth rate of multiplicity $d+1$ for $d\ge0$. Let $j=n+k+1$, and let $\mu_D=\sum_{t<b}(t/b)/(1-t/b)$ and $\mu_G=\sum_i(q_i^2/v)/(1-q_i^2/v)$ be the geometric count means of the depth and gap tails, with all repetitions counted. Set $K=b^{n+1}P_D P_G/(a^m\sqrt b)$ and use the triangle integral $A$, edge sum $S$, and terms $D,H$ above. For every integer $k\ge1$ and every $0\le r<1$, one constant $C\ge0$ for the fixed data satisfies
 
 $$
@@ -738,7 +746,7 @@ $$
 
 For the same $u>0$ in both factors, the depth fraction is $bu^2/(1+bu^2)$ and the gap fraction is $(v/u^2)/(1+v/u^2)$. They sum to one because $bv=1$. Write $p=(1+bu^2)^{-1}$. The common kernel is $p-p^2$, and multiplying it by the gap fraction gives $p^2-p^3$. The half-line moment ratio $\int_0^\infty(p^2-p^3)\,du/\int_0^\infty(p-p^2)\,du$ is $1/4$, so the corresponding depth ratio is $3/4$. Multiply the signed estimates before integrating. The two first corrections are $O(1/\lambda)$ and $O(1/k)$, and their product is bounded by a constant times $1/\lambda^2$ since $\lambda\le k$. [Signed critical mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSignedCriticalGapMass.critical_mass_signed_correction) · [Euler’s beta integral](https://dlmf.nist.gov/5.12.E3)
 
-For fixed $r<1$ the error is $O(k^{-2})$. When $r$ varies the estimate uses $\lambda=k(1-r)$, and it controls the error asymptotically if $\lambda\to\infty$. When the maximal depth rate occurs once, $d=0$ and the depth deficit decays geometrically in $j$, so the depth correction vanishes. The uniform mass bound above covers the endpoint $r=1$.
+For fixed $r<1$ the error is $O(k^{-2})$. When $r$ varies the estimate uses $\lambda=k(1-r)$, and it controls the error asymptotically if $\lambda\to\infty$. When the maximal depth rate occurs once, $d=0$ and the depth deficit decays geometrically in $j$, so the depth correction vanishes. At $r=1$ the bounded-scale estimate gives the signed correction.
 
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
