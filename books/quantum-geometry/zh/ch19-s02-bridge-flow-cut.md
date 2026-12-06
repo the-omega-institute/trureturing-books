@@ -108,104 +108,7 @@ $$
 :::
 
 ::: {.proof #pf-bridge-native-saturation-iff}
-先证必要性。若 $F^*F=I_{2bq}$，由乘积秩上界和 $F$ 的行数可得
-
-$$
-\begin{aligned}
-2bq&=\operatorname{rank}(F^*F)\\
-&\le\operatorname{rank}F\le3aq.
-\end{aligned}
-$$
-
-由于 $q>0$，消去 $q$ 即得 $2b\le3a$。
-
-反过来，设 $2b\le3a$。以下指标全部从 $0$ 开始，范围为
-
-$$
-\begin{aligned}
-0\le i<a,&\qquad0\le j<b,\\
-0\le\ell<3q,&\qquad0\le k<2q.
-\end{aligned}
-$$
-
-用 $\mathbf1_{\{P\}}$ 表示条件 $P$ 成立时为 $1$、否则为 $0$ 的数。取左侧三张切片
-
-$$
-\begin{aligned}
-(M_0)_{ij}&=\mathbf1_{\{i=j\}},\\
-(M_1)_{ij}&=\mathbf1_{\{a\le j,\ i=2(j-a)\}},\\
-(M_2)_{ij}&=\mathbf1_{\{a\le j,\ i=2(j-a)+1\}},
-\end{aligned}
-$$
-
-以及右侧三张切片
-
-$$
-\begin{aligned}
-(N_0)_{\ell k}&=\mathbf1_{\{\ell=k\}},\\
-(N_1)_{\ell k}&=\mathbf1_{\{k<q,\ \ell=2q+k\}},\\
-(N_2)_{\ell k}&=\mathbf1_{\{q\le k,\ \ell=q+k\}}.
-\end{aligned}
-$$
-
-左侧后两式在 $j<a$ 时均为 $0$；其中的差 $j-a$ 只在 $j\ge a$ 时起作用，因而是非负整数差。
-
-先看这些切片如何搬动一列。对输入指标 $(j,k)$，定义输出路由
-
-$$
-\begin{aligned}
-\rho(j,k)&=\begin{cases}
-(j,k),&j<a,\\
-\bigl(2(j-a),\,2q+k\bigr),&j\ge a,\ k<q,\\
-\bigl(2(j-a)+1,\,q+k\bigr),&j\ge a,\ q\le k.
-\end{cases}
-\end{aligned}
-$$
-
-这个输出确实落在规定范围内。第一分支中 $j<a$ 且 $k<2q<3q$。后两分支中令 $t=j-a$；由 $j+1\le b$ 和 $2b\le3a$ 得
-
-$$
-2(t+1)\le2(b-a)\le a.
-$$
-
-所以 $2t$、$2t+1$ 都小于 $a$，而输出第二坐标都落在 $[2q,3q)$。当 $b\le a$ 时，全部输入都走第一分支。
-
-记输入标准基为 $E_{j,k}=e_j\otimes e_k$，输出标准基为 $U_{i,\ell}=e_i\otimes e_\ell$。当 $j<a$ 时，只有第 $0$ 项作用；当 $j\ge a$ 时，第 $0$ 项为零，第 $1$、$2$ 项再按 $k<q$ 或 $k\ge q$ 分工。因此每列恰有一个非零元，且等于 $1$：
-
-$$
-F E_{j,k}=U_{\rho(j,k)}.
-$$
-
-还要检查不同列是否会落到同一行。第一分支的输出第二坐标小于 $2q$，与后两分支不交；后两分支的输出第一坐标分别为偶数和奇数，彼此也不交。在每个分支内，输出又能唯一恢复 $j,k$：第一分支直接读出二者；第二分支由 $i=2t$、$k=\ell-2q$ 恢复；第三分支由 $i=2t+1$、$k=\ell-q$ 恢复，后两者再用 $j=a+t$。故 $\rho$ 是单射。
-
-这就确定了完整的列 Gram，而不只是它的秩。以 $x=(j,k)$、$y=(j',k')$ 简记输入指标，并用通常的复内积（第一变量共轭线性），有
-
-$$
-\begin{aligned}
-(F^*F)_{x,y}
-&=\langle F E_x,F E_y\rangle\\
-&=\langle U_{\rho(x)},U_{\rho(y)}\rangle\\
-&=\delta_{x,y}.
-\end{aligned}
-$$
-
-这里 $\delta$ 是 Kronecker 符号。把三项展开，也能逐一看见全部交叉项的去向：第 $0$ 项与另外两项的输出第二坐标区间不交，第 $1$ 项与第 $2$ 项的输出第一坐标奇偶相异，故 $r\ne s$ 时
-
-$$
-(M_r^*M_s)\otimes(N_r^*N_s)=0.
-$$
-
-每个对角项则是其输入分支上的坐标投影，而三个分支恰好分割全部输入指标。因此
-
-$$
-\begin{aligned}
-F^*F
-&=\sum_{r,s=0}^2(M_r^*M_s)\otimes(N_r^*N_s)\\
-&=I_{2bq}.
-\end{aligned}
-$$
-
-零维情形也包含在内。若 $b=0$，$F$ 没有输入列，$F^*F$ 与 $I_0$ 都是唯一的空方阵，上述等式成立，且 $2b\le3a$ 总成立。若 $a=0$，阈值迫使 $b=0$；若反而 $b>0$，则 $q>0$ 使输入维数为正而输出维数为零，必要性的秩不等式已排除此情形。完整证明由 Lean 内核检查。
+必要性由乘积秩界 $2bq = \operatorname{rank}(F^*F) \le \operatorname{rank}F \le 3aq$ 在 $q > 0$ 时直接给出 $2b \le 3a$。充分性把 $2bq$ 个输入标准基按三段互不相交的坐标路由（$j < a$ 走第 $0$ 路，$j \ge a$ 再按 $k < q$ 与 $k \ge q$ 分入第 $1, 2$ 路的偶、奇行槽）单射映到不同输出基向量，使交叉项为零、对角投影恰好分划全部输入坐标，从而 $F^*F = I_{2bq}$（含 $a = 0$ 或 $b = 0$ 的退化情形）。完整证明由 Lean 内核检查。
 :::
 
 取 $a=2$、$b=3$、$q=1$，这六张切片就是 [@ex-bridge-two-three] 中列出的矩阵：前四个输入基向量保持其坐标，另外两个按
@@ -252,115 +155,7 @@ $$
 :::
 
 ::: {.proof #pf-bridge-native-scalar-gram-exists}
-先构造列 Gram 为单位矩阵的张量和，再作实标量缩放。令
-
-$$
-q=\lfloor c/2\rfloor,\qquad c-q=\lceil c/2\rceil.
-$$
-
-全部指标从 $0$ 开始，范围为
-
-$$
-\begin{aligned}
-0\le i<a,&\qquad0\le j<b,\\
-0\le s<d,&\qquad0\le k<c.
-\end{aligned}
-$$
-
-仍用 $\mathbf1_{\{P\}}$ 表示条件 $P$ 的指示数。左侧取上一构造的同三张未缩放切片，记为 $L_r$：
-
-$$
-\begin{aligned}
-(L_0)_{ij}&=\mathbf1_{\{i=j\}},\\
-(L_1)_{ij}&=\mathbf1_{\{a\le j,\ i=2(j-a)\}},\\
-(L_2)_{ij}&=\mathbf1_{\{a\le j,\ i=2(j-a)+1\}}.
-\end{aligned}
-$$
-
-右侧取 $d\times c$ 切片
-
-$$
-\begin{aligned}
-(N_0)_{sk}&=\mathbf1_{\{s=k\}},\\
-(N_1)_{sk}&=\mathbf1_{\{k<q,\ s=c+k\}},\\
-(N_2)_{sk}&=\mathbf1_{\{q\le k,\ s=c+(k-q)\}}.
-\end{aligned}
-$$
-
-差 $j-a$、$k-q$ 分别只在 $j\ge a$、$k\ge q$ 时起作用，均为非负整数差。对 $G=\sum_{r=0}^2L_r\otimes N_r$，这些因子给出的路由是
-
-$$
-\begin{aligned}
-\rho(j,k)&=\begin{cases}
-(j,k),&j<a,\\
-\bigl(2(j-a),\,c+k\bigr),&j\ge a,\ k<q,\\
-\bigl(2(j-a)+1,\,c+(k-q)\bigr),&j\ge a,\ q\le k.
-\end{cases}
-\end{aligned}
-$$
-
-逐一检查坐标范围。若 $j\ge a$，令 $t=j-a$；由 $j+1\le b$ 和 $2b\le3a$ 得
-
-$$
-2(t+1)\le2(b-a)\le a.
-$$
-
-因此 $2t<a$ 且 $2t+1<a$。若 $b\le a$，这一余支根本没有输入，所有列都走第一分支。
-
-右侧所需的整数界是
-
-$$
-\begin{aligned}
-d&\ge\lceil3c/2\rceil\\
-&=c+\lceil c/2\rceil=c+(c-q)\ge c.
-\end{aligned}
-$$
-
-这恰由 $3c\le2d$ 得到。具体地，写 $c=2q+\varepsilon$，其中 $\varepsilon\in\{0,1\}$，则 $2d\ge6q+3\varepsilon$，而 $d$ 是整数，故 $d\ge3q+2\varepsilon=c+(c-q)$。第一分支有 $k<c\le d$；第二分支有
-
-$$
-c\le c+k<c+q\le c+(c-q)\le d;
-$$
-
-第三分支有
-
-$$
-c\le c+(k-q)<c+(c-q)\le d.
-$$
-
-故 $\rho(j,k)$ 总是合法的输出坐标。两段右侧输入的长度可以不同，所需余带只取其中较长的 $c-q$ 行。
-
-令 $E_{j,k}=e_j\otimes e_k$ 为输入标准基，$U_{i,s}=e_i\otimes e_s$ 为输出标准基。当 $j<a$ 时，$L_1,L_2$ 的该列为零，只剩第 $0$ 项；当 $j\ge a$ 时，因 $i<a$ 而有 $(L_0)_{ij}=0$，另外两项又由 $k<q$ 与 $q\le k$ 分开。因此每列恰有一个非零元，等于 $1$，且
-
-$$
-G E_{j,k}=U_{\rho(j,k)}.
-$$
-
-不同输入也不会相撞。第一分支的输出第二坐标小于 $c$，其余两支的第二坐标至少为 $c$。后两支虽共用右侧余带，输出第一坐标却分别为偶数与奇数，故彼此不交。在每支内部，输出 $(i,s)$ 唯一恢复输入：第一支有 $(j,k)=(i,s)$；第二支有 $j=a+i/2$、$k=s-c$；第三支有 $j=a+(i-1)/2$、$k=q+s-c$，其中除法在相应奇偶分支上都是整除。故 $\rho$ 为单射。于是对任意输入指标 $x,y$，通常的复内积给出
-
-$$
-\begin{aligned}
-(G^*G)_{x,y}
-&=\langle G E_x,G E_y\rangle\\
-&=\langle U_{\rho(x)},U_{\rho(y)}\rangle
-=\delta_{x,y}.
-\end{aligned}
-$$
-
-这直接确定全部 Gram 元素。最后实际选取的原始因子为
-
-$$
-\begin{aligned}
-M_r&=\sqrt{\lambda}\,L_r,\qquad N_r\ \text{保持上述取值},\\
-F&=\sqrt{\lambda}\,G,\\
-F^*F&=\overline{\sqrt{\lambda}}\sqrt{\lambda}\,G^*G
-=\lambda I_{bc},
-\end{aligned}
-$$
-
-因为 $\lambda>0$，$\sqrt{\lambda}$ 为实数且平方等于 $\lambda$。整个论证始终使用所列的 $a\times b$ 与 $d\times c$ 原始因子。
-
-零维情形仍在两条维数前提下讨论：若 $b=0$ 或 $c=0$，输入指标集为空，$F^*F$ 与 $\lambda I_0$ 都是唯一的空方阵。若 $a=0$，$2b\le3a$ 迫使 $b=0$；若 $d=0$，$3c\le2d$ 迫使 $c=0$。也不需要 $q>0$：$c=1$ 时 $q=0$，第二分支为空，第三分支按原式工作。零矩阵或线性相关的因子无需排除。完整证明由 Lean 内核检查。
+沿用上一构造的三段单射坐标路由，将右侧 $c$ 个输入坐标拆为长 $q = \lfloor c/2\rfloor$ 与 $c - q = \lceil c/2\rceil$ 的两段，$3c \le 2d$ 恰保证右侧余带至少有 $\lceil c/2\rceil$ 行可容纳较长一段；先得列 Gram 为 $I_{bc}$ 的三项张量和，再将左侧三张切片同乘实标量 $\sqrt{\lambda}$ 即得 $F^*F = \lambda I_{bc}$（含零维与 $c = 1$ 的边界情形）。完整证明由 Lean 内核检查。
 :::
 
 ::: {.example #ex-bridge-native-scalar-gram-odd title="奇数右输入维数的九列路由"}
@@ -400,18 +195,7 @@ $$
 :::
 
 ::: {.proof #pf-bridge-native-three-rectangular-bound}
-若 $c=0$，结论立即成立。否则 $a<b$ 保证 $b>0$，列 Gram 恒等式又要求 $F$ 单射，故 $a$ 和 $d$ 都为正。将 $F$ 除以 $\sqrt{\lambda}$ 得到等距映射 $\widehat F$，取它的最短张量和表示 $\widehat F=\sum_r X_r\otimes Y_r$，记项数为 $m\le3$。任一侧若有线性关系，就可吸收一个乘积项，故两组因子都线性无关。对右因子按内积 $c^{-1}\operatorname{Tr}(Y_r^*Y_s)$ 正交归一化，同时对左因子施加逆转置变换，保持张量和不变。此时对 $\widehat F^*\widehat F=I_{bc}$ 取归一化右偏迹，得到 $\sum_r X_r^*X_r=I_b$。
-
-把左因子叠成等距映射 $Sx=(X_rx)_r$，则 $b\le ma$，排除了 $m\le1$。对系数矩阵 $T$，定义压缩 $\Phi(T)=S^*(T\otimes I_a)S$。将右因子并列成矩阵 $W=[Y_r]_r$，记 $P=W^*W$。展开 $\widehat F^*\widehat F$ 可知，对每对右输入坐标 $(\ell,j)$，残差系数矩阵 $R_{\ell j}$ 的 $(r,s)$ 元为 $(Y_r^*Y_s)_{\ell j}-\delta_{rs}\delta_{\ell j}$，且 $\Phi(R_{\ell j})=0$。压缩保持伴随，因而 $R_{\ell j}$ 的两个厄米部分都在厄米压缩核中。
-
-非零半定系数矩阵若在核中，将它作谱分解，压缩为零就迫使某个非零系数组合 $\sum_r u_r X_r$ 为零，与线性无关矛盾。另一方面，可逆的不定厄米矩阵在 $m=2$ 或 $m=3$ 时，正、负惯性指标中较小者为 $1$。故 $T\otimes I_a$ 的任一中性子空间至多为 $a$ 维，因为它向较小的符号子空间的投影是单射。若 $\Phi(T)=0$，$S$ 的 $b$ 维像便是这样的中性子空间，与 $a<b$ 矛盾。
-
-当 $m=2$ 时，每个非零不定厄米矩阵都可逆，故厄米压缩核为零，进而 $R_{\ell j}=0$。并列矩阵 $W$ 的 Gram 等于 $I_{2c}$，所以 $2c\le d$。当 $m=3$ 时，厄米压缩核由奇异矩阵组成。[系数核几何定理](lean:D5/S3/Quantum/Algebra/CompressionKernel/NativeThreeKernelGeometry.native_three_compression_kernel_geometry) 对这里线性无关的左因子和单射叠矩阵给出两种可能。
-
-- 若核中的每个厄米矩阵都消去同一个单位向量 $v$，则 $R_{\ell j}v=0$。于是 $Z=\sum_s v_sY_s$ 满足 $Y_r^*Z=v_r I_c$，从而 $Z^*Z=I_c$。取 $v_i\ne0$，令 $W_r=Y_r-\overline{v_r/v_i}\,Y_i$（$r\ne i$），则两组 $W_r$ 的像都落在 $Z$ 的像的正交补中。若它们同时消去某个非零 $y$，右因子在 $y$ 上便都满足 $Y_r y=\overline{v_r/v_i}\,Y_i y$。左侧组合 $\sum_r\overline{v_r/v_i}\,X_r$ 从 $b$ 维映到 $a$ 维，必有非零核向量 $x$，于是 $\widehat F(x\otimes y)=0$，与等距性矛盾。因此两组 $W_r$ 叠起来单射，给出 $c\le2(d-c)$，即 $3c\le2d$。
-- 若存在共同的二维中性平面 $L$，则对 $u,v\in L$ 有 $u^*R_{\ell j}v=0$。取 $L$ 的标准正交基作为矩阵 $V$ 的列，令 $C=V\otimes I_c$。逐个右输入坐标应用配对等式，就有 $C^*(P-I_{3c})C=0$，于是 $(WC)^*(WC)=I_{2c}$，给出 $2c\le d$，也推出 $3c\le2d$。
-
-完整证明由 Lean 内核检查。
+略去平凡的 $c = 0$ 后，将 $F/\sqrt{\lambda}$ 写成最短张量和（项数 $m \le 3$），使两侧因子均线性无关，并按右因子 Hilbert–Schmidt 内积白化，令左叠映射 $Sx = (X_rx)_r$ 成为等距映射（$b \le ma$，排除 $m \le 1$）。展开等距条件可见各右输入残差系数矩阵的厄米部分均落入压缩核 $\Phi(T) = S^*(T\otimes I_a)S = 0$，且 $a < b$ 排除核中出现半定或可逆不定厄米矩阵。于是 $m = 2$ 时核为零、直接给出 $2c \le d$；$m = 3$ 时由[系数核几何定理](lean:D5/S3/Quantum/Algebra/CompressionKernel/NativeThreeKernelGeometry.native_three_compression_kernel_geometry)分两种情形——存在共同核向量 $v$ 时在 $Z = \sum_s v_s Y_s$ 的正交补上叠出单射得 $c \le 2(d - c)$，存在共同二维中性平面 $L$ 时直接得 $2c \le d$——两者均推出 $3c \le 2d$。完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-bridge-native-scalar-gram-iff title="宽度三正标量列 Gram 的全维数充要分类" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeScalarGramClassification.native_scalar_gram_iff"}
@@ -443,13 +227,7 @@ $$
 :::
 
 ::: {.proof #pf-bridge-native-scalar-gram-iff}
-若 $b=0$ 或 $c=0$，Gram 等式两边都是唯一的空方阵，取全零因子即可。以下设 $b,c>0$。由于 $\lambda>0$，列 Gram 恒等式要求 $F$ 单射，所以 $a,d$ 必为正。若两侧均能各自嵌入输出空间，即 $b\le a$ 且 $c\le d$，维数已满足第二项。
-
-若 $a<b$，叠映射 $x\mapsto(M_0x,M_1x,M_2x)$ 必须单射，否则其任一非零核向量与任一非零右输入向量的张量积也会落入 $F$ 的核，故 $b\le3a$。在 $2b\le3a$ 的区间，用 [@thm-bridge-native-three-rectangular-bound] 得到 $3c\le2d$。在 $3a<2b$ 且 $b\le2a$ 时，用 [@thm-bridge-native-rectangular-bound] 得到 $2c\le d$。在 $2a<b\le3a$ 时，用 [@thm-bridge-scalar-gram-obstruction] 得到 $3c\le d$。三个区间依次覆盖左侧缩维时的所有可能。
-
-交换输入与输出各自的两个张量因子，把 $F$ 改为 $\sum_r N_r\otimes M_r$，维数改记为 $(d,c,b,a)$。输入和输出的交换都是酉置换，所以新的列 Gram 是原列 Gram 按输入置换作酉共轭。标量恒等式因此在交换前后等价。当 $d<c$，将左侧必要界应用于交换后的维数，就得到第四项。
-
-反过来，左侧缩维的第一个区间由 [@thm-bridge-native-scalar-gram-exists] 给出构造。其余情况只需一个分块坐标嵌入。给定 $k\le3$、$b\le ka$ 和 $kc\le d$，把左输入坐标分入 $k$ 个大小至多为 $a$ 的块，每个块经自己的左矩阵嵌入同一组左输出坐标。与这个块配对的右矩阵把全部 $c$ 个输入坐标嵌入专属的 $c$ 个输出坐标。各块使用的右输出坐标互不相交，所以各输入基向量恰好映到一个输出基向量，且像两两不同。补足零项，再把左矩阵乘以 $\sqrt{\lambda}$，所得列 Gram 就是 $\lambda I_{bc}$。双侧均可嵌入时取 $k=1$，左侧缩维的后两个区间分别取 $k=2$ 和 $k=3$。右侧缩维时先按交换后的条件构造，再交换回来。完整证明由 Lean 内核检查。
+零维与双侧可嵌入（$b \le a, c \le d$）情形直接成立。当 $a < b$ 时，左叠映射单射要求 $b \le 3a$，三段区间上的必要界依次由 [@thm-bridge-native-three-rectangular-bound]、[@thm-bridge-native-rectangular-bound] 与 [@thm-bridge-scalar-gram-obstruction] 给出；充分性第一段由 [@thm-bridge-native-scalar-gram-exists] 实现，其余各段按 $k \in \{1, 2, 3\}$ 块互斥右输出坐标嵌入再乘 $\sqrt{\lambda}$ 即可。由左右张量因子酉置换对称性，把维数换成 $(d, c, b, a)$ 即得 $d < c$ 的全部等价条件。完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-bridge-native-four-staircase title="宽度四正标量列 Gram 的阶梯构造与大比例充要分类" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourStaircase.staircase_sufficient, D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourStaircase.native_four_scalar_gram_iff, D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourStaircase.native_four_scalar_gram_swap_iff, D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourStaircase.pure_rank_two_kernel_bound, D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourStaircase.exact_width_four_at_three_four"}
@@ -500,30 +278,7 @@ $$
 :::
 
 ::: {.proof #pf-bridge-native-four-staircase}
-宽度四在小比例区间 $a<b\le2a$ 的一般必要条件仍有待确定。例如，$(4,5,4,5)$、$(5,6,4,5)$ 和 $(5,6,5,6)$ 是否能用四项实现正标量列 Gram，仍是开放问题。
-
-若 $b=0$ 或 $c=0$，取零因子即可。其余情形把输入坐标划分为至多四个矩形，分别沿两个坐标方向平移到输出网格内互不相交的矩形。每个平移由一项 Kronecker 积给出，因子在对应输入区间外为零。所得和把输入基向量送到互异的输出基向量，补零至四项，再把左因子乘以 $\sqrt{\lambda}$ 即得所需 Gram。交换两个 Kronecker 因子只置换输入、输出坐标，因而保持标量列 Gram，并把维数换成 $(d,c,b,a)$。
-
-- 在阶梯中满足 $b\le ka$、$kc\le d$ 的各行，取对应的 $k\in\{1,2,3,4\}$，每个至多含 $a$ 个左输入坐标的块独占一段长 $c$ 的右输出。
-- 在 $4/3$ 和 $3/2$ 两级，先放入一个 $a\times c$ 块。余下输入宽 $e=b-a$，按右输入坐标切成长度至多为 $s=d-c$ 的至多三段或两段，再沿左输出方向并排放入宽 $a$、高 $s$ 的空余矩形。两级的不等式分别保证 $3e\le a$、$c\le3s$ 或 $2e\le a$、$c\le2s$。
-- 在 $5/3$ 一级，若 $2c\le d$，用两个整块。否则，放入首个 $a\times c$ 块后，将余下输入的 $e\times s$ 矩形移入空余矩形。余下高度为 $c-s$ 的部分沿左输入方向切成宽至多 $a-e$ 的两片，再在空余矩形的剩余宽度内上下叠放。这里 $3e\le2a$ 且 $2(c-s)\le s$。
-- 在 $5/2$ 一级，先用两段长 $c$ 的右输出放入两个 $a\times c$ 块。剩余输入宽 $b-2a$，沿右输入方向切成至多两片，并排放入宽 $a$、高 $d-2c$ 的区域。条件 $2(b-2a)\le a$、$c\le2(d-2c)$ 保证两片都能放下。
-
-证明左侧大比例情形的必要性时，先将 $F$ 除以 $\sqrt{\lambda}$。因 $c>0$，左叠映射的非零核向量与任一非零右输入向量的张量积会落入 $F$ 的核，故左叠映射必须单射，且 $b\le4a$。若任一组因子线性相关，吸收一项后由 [@thm-bridge-scalar-gram-obstruction] 得 $3c\le d$，而三项左叠映射还给出 $b\le3a$。
-
-若两组因子都线性无关，按前面的归一化右偏迹论证正交归一化右因子，并对左因子作逆转置变换，使 $\sum_r X_r^*X_r=I_b$。展开 $F^*F=I_{bc}$，可知残差系数矩阵 $R_{\ell j}$（其 $(r,s)$ 元为 $(Y_r^*Y_s)_{\ell j}-\delta_{rs}\delta_{\ell j}$）满足 $\Phi(R_{\ell j})=0$。压缩保持伴随，因而可分别对 $R_{\ell j}$ 的两个厄米部分应用核的几何性质。对零压缩的厄米矩阵，其非正特征方向上的投影在 $S$ 的像上单射，因为投影为零的非零向量会有严格正的二次型值。对矩阵取负再应用同一论证，得到另一侧符号的界。所以 $2a<b$ 时至多各有一个正、负特征值，$3a<b$ 时核为零。见[厄米秩界](lean:D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourKernel.hermitian_rank_bound)。
-
-当厄米核的元素秩均至多为 $2$ 时，[系数核几何定理](lean:D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourKernel.coefficient_geometry) 给出以下三种可能。
-
-- 若厄米核为零，则 $R_{\ell j}=0$，四个右因子是像两两正交的等距嵌入，故 $4c\le d$。
-- 若有共同的三维中性子空间，取其标准正交基作系数来组合右因子。对每个 $R_{\ell j}$，在该子空间上的压缩为零，故三个组合也是像两两正交的等距嵌入，给出 $3c\le d$。
-- 若存在共同核单位向量 $v$，则 $R_{\ell j}v=0$，故 $Z=\sum_r v_rY_r$ 满足 $Y_r^*Z=v_r I_c$ 和 $Z^*Z=I_c$。写 $Y_r=\bar v_r Z+W_r$，则 $W_r$ 的像落在 $Z$ 的像的正交补，且 $\sum_r v_r W_r=0$。令 $U=\sum_r\bar v_r X_r$。将左输入限制在 $\ker U$，维数 $p\ge b-a$，则 $U\otimes Z$ 消失，余下的和由于右因子的线性关系可写成三项。用正交基表示该限制及右输出的正交补，得到维数 $(a,p,c,d-c)$ 上的等距映射。
-
-在共同核情形，$2a<b$ 保证 $a<p$，故 [@thm-bridge-native-three-rectangular-bound] 给出 $3c\le2(d-c)$，即 $5c\le2d$。若 $5a<2b$，则 $3a<2p$，由 [@thm-bridge-native-rectangular-bound] 得 $2c\le d-c$，即 $3c\le d$。其余情形已给出至少同样强的界，且 $3a<b$ 时核为零，必有 $4c\le d$。各上端点保留等号，充分性由阶梯的最后三行给出。交换因子得到右侧的大比例等价。
-
-在纯秩二核的假设下，可直接使用上述三种核情形。共同核情形只需 $a<b$，此时 $p>0$，交换因子后用三项叠映射的单射性得 $c\le3(d-c)$，即 $4c\le3d$。另两种情形的界也推出此不等式。
-
-在 $(3,4,3,4)$，$4/3$ 一级的两个上界都取等，所以四项可实现。三项必要界在此要求 $9\le8$，故不存在三项实现。完整证明由 Lean 内核检查。
+八级阶梯充分性把输入网格划分为至多四个矩形，按 $k \in \{1,2,3,4\}$ 整块及 $4/3$、$3/2$、$5/3$、$5/2$ 四档余带切割分别平移至输出网格内互不相交的矩形，补零并按 $\sqrt{\lambda}$ 缩放即得；交换张量因子覆盖对称情形。大比例必要性先由左叠映射单射得 $b \le 4a$，若因子线性相关则归约至三项并用 [@thm-bridge-scalar-gram-obstruction]；若线性无关，白化右因子后由[厄米秩界](lean:D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourKernel.hermitian_rank_bound)知 $2a < b$ 时厄米压缩核元素秩至多为 $2$（$3a < b$ 时核为零），再依[系数核几何定理](lean:D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourKernel.coefficient_geometry)的零核、共同三维中性子空间或共同核向量三支归约（后者限制到 $\ker U$ 降回三项并调用 [@thm-bridge-native-three-rectangular-bound] 与 [@thm-bridge-native-rectangular-bound]）锁死全部临界不等式，并同样给出纯秩二核的 $4c \le 3d$ 界。在 $(3,4,3,4)$ 上，$4/3$ 级阶梯给出四项实现，而三项必要界要求 $9 \le 8$，故精确最小宽度为四。完整证明由 Lean 内核检查。
 :::
 
 纯秩二只是压缩核的一种情形。还可以从整个核的矩阵结构，或从核内单个秩三矩阵，分别推出右侧维数的限制。
@@ -542,27 +297,7 @@ $$
 :::
 
 ::: {.proof #pf-bridge-native-four-clifford-rank-three}
-当 $c=0$ 时，各界直接成立。若右因子线性相关，可以吸收一项，再由 [@thm-bridge-native-three-rectangular-bound] 得到 $3c\le2d$，足以推出各界。以下设 $c>0$ 且右因子线性无关。
-
-**第 1 项。** 把右 Gram 的每对输入坐标 $(\ell,m)$ 对应的系数矩阵记为 $G_{\ell m}=((Y_i^*Y_j)_{\ell m})_{ij}$，令 $H=c^{-1}\sum_\ell G_{\ell\ell}$。展开 $F^*F$ 可知 $G_{\ell m}-\delta_{\ell m}H$ 的压缩为零。把它分成两个厄米部分，再施加合同变换并重排基，所得偏差落在 Pauli–Clifford 张成空间的复化中。其两个 $2\times2$ 对角块是符号相反的标量块，两个非对角块的元素也成对相联。
-
-右因子线性无关使 $H$ 正定。分别用保留上述块关系的酉变换对角化合同变换后 $H$ 的两个对角块。新右因子 $A,B$ 与 $C,D$ 在各自的配对内像互相正交。记两对中较小的 Gram 矩阵为 $M,N$。相反的偏差抵消，故 $M+N$ 是单位阵的正倍数，从而 $\operatorname{rank}M+\operatorname{rank}N\ge c$。一对的对角系数若有严格差距，较大的 Gram 正定，该对的秩之和等于 $c$ 加上较小的秩。系数相等时，该对的秩之和是较小秩的两倍。两对的秩之和各自至多为 $d$。只要有一对存在严格差距，合并这两个界及 $\operatorname{rank}M+\operatorname{rank}N\ge c$ 即得 $4c\le3d$。
-
-若两对的差距都为零，且 $M$ 可逆，则第一对已给出 $2c\le d$。否则，取到共同核 $\ker M$ 的投影 $\Pi$。在非零核向量上检验非对角块的配对关系，消去其中的标量恒等项。于是 $C\Pi,D\Pi$ 的像均垂直于第一对的像。由于 $M+N$ 是单位阵的正倍数，第二对在 $\ker M$ 上单射，因此 $A+C\Pi$ 与 $B+D\Pi$ 都单射，且像互相正交，仍得 $2c\le d$。
-
-**第 2 项。** 先缩放使 $F^*F=I_{bc}$，再归一化左叠映射并对角化秩三核元。调换次序及整体符号后，压缩关系可写成 $rX_0^*X_0=sX_1^*X_1+tX_2^*X_2$，其中 $s,t>0$。因此 $\ker X_0\subseteq\ker X_1\cap\ker X_2$，而 $X_3$ 在 $\ker X_0$ 上单射。由于 $a<b$，$X_3(\ker X_0)$ 与 $\operatorname{im}X_0$ 有非零交。用这个交中的向量在左输入侧配对，Gram 恒等式给出右等距因子 $J=Y_3$ 以及前三个右因子的一个非平凡组合 $V$，满足 $J^*V=0$。所以 $\operatorname{rank}V\le d-c$。把 $V$ 选为一个右因子，再把右输入限制到 $E=\ker V$，其维数 $e\ge2c-d$。剩下至多三项，由宽度三的界得 $3e\le2d$，从而 $6c\le5d$。
-
-若 $4c>3d$，则 $d<2e$。宽度三的核几何在这里排除了中性平面情形，因为该情形要求 $2e\le d$。在共同核情形，$J|_E$ 与共同核给出的右等距方向若线性无关，便能正交化成两个等距方向，同样要求 $2e\le d$。因此另两个右因子在 $E$ 上与 $J|_E$ 的交叉 Gram 都是标量矩阵。把这两个标量分量吸收到与 $J$ 配对的左因子后，$E$ 上的两个剩余右因子的像均垂直于 $J(E)$，且彼此线性无关，因为 $a<b$ 时两项等距实现要求 $2e\le d$。
-
-记与 $J$ 配对的左因子为 $L$。在限制到 $E$ 后，两项余项的 Gram 为 $(I_b-L^*L)\otimes I_e$。两个右因子的任一线性组合的像都落在维数 $d-e<e$ 的空间中，故有非零核。对输入的乘积向量应用该 Gram 恒等式可知，两个剩余左因子的任一非平凡组合的核都包含在 $\ker(I_b-L^*L)$ 中。另一方面，$F$ 的等距性使交叉 Gram 的任一非零系数给出一个这样的左组合，其像垂直于 $L(\ker(I_b-L^*L))$。后者的维数等于 $\dim\ker(I_b-L^*L)$，由 $a<b$，两项维数要求矛盾。因此整个右输出切片 $J(E)$ 只接收与 $J$ 配对的项。
-
-在左输出与 $J(E)$ 的张量积上压缩行亏投影 $I_{ad}-FF^*$，得到 $(I_a-LL^*)\otimes I_e$。因为 $ad-bc<2c-d\le e$，只有 $LL^*=I_a$ 才能满足秩界。在 $\operatorname{im}L^*$ 上，另两个左因子因其右因子在 $E$ 上线性无关而消失。此时等距性及 $J^*V=0$ 也使与 $V$ 配对的项在该空间上消失。投影到右输出中 $\operatorname{im}J$ 的正交补后，余下三项各自的秩至多为 $(b-a)(d-c)$。投影后的列空间与压缩后的行亏投影的像共同张成该输出空间，故
-
-$$
-a(d-c)\le ad-bc+3(b-a)(d-c).
-$$
-
-整理并消去 $b-a>0$，得到 $c\le3(d-c)$，与 $4c>3d$ 矛盾。完整证明由 Lean 内核检查。
+$c = 0$ 平凡，右因子线性相关时归约至三项并由 [@thm-bridge-native-three-rectangular-bound] 得 $3c \le 2d$。第 1 项在合同变换后的 Pauli–Clifford 块结构下对角化两对 $2\times 2$ 块，利用相反对角偏差在较小的配对 Gram 和 $M + N$ 中抵消给出秩和下界 $\ge c$，无论对角系数是否有严格差距均可压出 $4c \le 3d$（无差距时更得 $2c \le d$）。第 2 项对角化秩三核元析出一个与三项组合 $V$ 正交的右等距因子 $J = Y_3$，限制到 $\ker V$ 降回三项即得 $6c \le 5d$；在 $ad - bc < 2c - d$ 下进一步利用行亏投影压缩迫使与 $J$ 配对的左因子满行秩，从而排除 $4c > 3d$。完整证明由 Lean 内核检查。
 :::
 
 在 $(4,5,4,5)$、$(5,6,4,5)$ 和 $(5,6,5,6)$，行亏量 $ad-bc$ 分别为 $0,1,0$，低于各自的阈值 $2c-d=3,3,4$，而三组尺寸都满足 $4c>3d$。因此第 2 项逐一排除了含秩三厄米矩阵的压缩核，第 1 项也排除了可合同嵌入 Pauli–Clifford 张成空间的压缩核。秩二与秩四混合的厄米压缩核、小比例区间 $a<b\le2a$ 的一般必要条件，以及这三组尺寸的四项实现问题仍然开放。
