@@ -421,13 +421,91 @@ $$
 
 The positive coherent endpoint lies below one, but the maximum over the whole box and common scalar class exceeds one. Repairing the optimal center and repairing the current cutoff center are different conclusions.
 
-**Eventual cutoff control for the fixed cubic enclosure.** In finite dimensions, $A_M\to A\succ0$ implies $J_M\to\Lambda$. Put $d_M=\lVert V(J_M-\Lambda)\widehat q^{(3)}\rVert^2\to0$. The positive-kernel bound gives $\lVert V\Lambda e\rVert^2\le E^{(3)}$ throughout the box, so the triangle inequality yields
+**The least sufficient cutoff for the fixed cubic enclosure.** In finite dimensions, $A_M\to A\succ0$ implies $J_M\to\Lambda$. Put $d_M=\lVert V(J_M-\Lambda)\widehat q^{(3)}\rVert^2\to0$. The positive-kernel bound gives $\lVert V\Lambda e\rVert^2\le E^{(3)}$ throughout the box, so the triangle inequality yields
 
 $$
 \sup_{e\in\mathcal B_{33}^{(3)}}\mathcal F_M^{(3)}(e)
 \le\left(\sqrt{d_M}+\sqrt{E^{(3)}}\right)^2.
 $$
 
-Since $E^{(3)}<1$, some integer $M_0\ge33$ makes the complete worst squared error less than one for every integer $M\ge M_0$. This gives no explicit $M_0$ and assumes no monotonicity of the error in the cutoff.
+Since $E^{(3)}<1$, this first proves eventual success qualitatively. Retaining the same midpoint, every mass and every mixed term determines the least sufficient integer cutoff: exactly $55$.
 
-These are **manual derivations, not formalized in Lean**. Independent review first reconstructs all $64$ component moments by integrating unexpanded factors, then checks the native geometry, inverse-kernel and new displacement signs, every ordered weighted cost and complete endpoint bounds; the $343$ masses are reconstructed from producer power moments by finite differences, without independent integration. Both numerical paths share flint/Arb and are not independent numerical kernels. The obstruction concerns this prescribed first-cutoff center and its enclosure class, not a lower bound on actual arithmetic error. No minimum sufficient order, explicit sufficient cutoff, growing-dimensional density, independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH is claimed. The preceding first-order obstruction and all lower-dimensional bounds retain their own midpoints and scope.
+First consider the finite range $33\le M\le2047$. Put $g_{M,i}^{(3)}=z_i^{\top}(J_M-\Lambda)\widehat q^{(3)}$. The same native $N=4096$ Gram enclosure and centered polarization give, entry by entry,
+
+$$
+g_{M,i}^{(3)}\ge z_i^{\top}\left(y_M^{(3)}-
+\frac{\Lambda_++\Lambda_-}{2}\widehat q^{(3)}\right)
+-\frac12\sqrt{d_i(\widehat q^{(3)})^{\top}\Delta\widehat q^{(3)}}>0.
+$$
+
+All $691145$ signs at all $2015$ cutoffs are positive. Together with entrywise positivity of the actual inverse kernel $H$, this makes $\eta=-\omega^{(3)}$ attain the bounds on both the linear and quadratic terms of the complete expansion. Hence
+
+$$
+\max_{e\in\mathcal B_{33}^{(3)}}\mathcal F_M^{(3)}(e)
+=\sup_{e\in\mathcal C_{33}^{(3)}}\mathcal F_M^{(3)}(e)
+=\mathcal F_M^{(3)}(-b^{(3)})
+\quad(33\le M\le2047).
+$$
+
+Replace $y_{33}^{(3)}$ by $y_M^{(3)}$ in the preceding complete endpoint bounds and evaluate each finite row. Every negative-endpoint lower bound for $33\le M\le54$ strictly exceeds $1.00183012$; every whole-box upper bound for $55\le M\le2047$ is strictly below $0.99947485$. In particular,
+
+$$
+\begin{aligned}
+1.00183012&<\mathcal F_{54}^{(3)}(-b^{(3)})<1.00198590,\\
+0.99932503&<\mathcal F_{55}^{(3)}(-b^{(3)})<0.99947485.
+\end{aligned}
+$$
+
+These finite decimals are exact rational bounds. The largest computed upper bound occurs at $55$, but adjacent intervals may overlap, so this does not identify the exact maximizing cutoff. Nor may cutoff monotonicity be assumed: already
+
+$$
+\mathcal F_{35}^{(3)}(-b^{(3)})<1.02835417
+<1.02857328<\mathcal F_{36}^{(3)}(-b^{(3)}).
+$$
+
+For the infinite tail, take $T=2048$. Define $B_M=A^{1/2}(J_M-\Lambda)A^{1/2}$. Inverse order gives $0\preceq B_M\preceq B_T$, with $\operatorname{Tr}(B_T)\le\tau:=\operatorname{Tr}(A_+J_T)-32$. Spectral calculus for this single positive self-adjoint operator gives $B_M^2\preceq\tau B_M$. Substituting $r=A^{-1/2}\widehat q^{(3)}$ yields
+
+$$
+\begin{aligned}
+d_M&=r^{\top}B_M^2r
+\le\tau(\widehat q^{(3)})^{\top}(J_M-\Lambda)\widehat q^{(3)}\\
+&\le\tau(\widehat q^{(3)})^{\top}(J_T-\Lambda_+)\widehat q^{(3)}.
+\end{aligned}
+$$
+
+No order inequality between noncommuting matrices is squared. Outward computation gives
+
+$$
+\begin{aligned}
+\tau&<\frac{3718887719}{10^{10}},\\
+(\widehat q^{(3)})^{\top}(J_T-\Lambda_+)\widehat q^{(3)}
+&<\frac{471018237}{10^{12}},\\
+(b^{(3)})^{\top}\Lambda_-b^{(3)}&<\frac{601314543}{625000000}.
+\end{aligned}
+$$
+
+Take $h=66175221/(5\cdot10^9)$ and $w=4904343149/(5\cdot10^9)$. Exact rational comparisons show that $h^2$ exceeds the product of the first two bounds and $w^2$ exceeds the third. The positive-kernel bound controls the width energy throughout the box, and the full-vector triangle inequality retains every mixed term. Therefore
+
+$$
+\mathcal F_M^{(3)}(e)<(h+w)^2
+=\frac{247060528665074569}{250000000000000000}
+<0.98824212<0.99947485
+\quad(M\ge2048,\ e\in\mathcal B_{33}^{(3)}).
+$$
+
+Combining the finite table and infinite tail gives, for every integer $M\ge33$,
+
+$$
+\begin{aligned}
+\max_{e\in\mathcal B_{33}^{(3)}}\mathcal F_M^{(3)}(e)<1
+&\quad\Longleftrightarrow\quad M\ge55,\\
+\sup_{e\in\mathcal C_{33}^{(3)}}\mathcal F_M^{(3)}(e)<1
+&\quad\Longleftrightarrow\quad M\ge55.
+\end{aligned}
+$$
+
+At every $M\ge55$, the complete squared error is uniformly below $0.99947485$, including the actual moment error. At every smaller invertible cutoff, the coherent negative endpoint belongs to the same scalar class. Thus $55$ is the least sufficient cutoff for both prescribed robust guarantees. The tail requires no displacement signs, maximizing endpoint or error monotonicity.
+
+These are **manual derivations, not formalized in Lean**. Independent review of the cubic enclosure first reconstructs all $64$ component moments by integrating unexpanded factors, then checks the native geometry, inverse-kernel and new displacement signs, every ordered weighted cost and complete first-endpoint bounds; the $343$ masses are reconstructed from producer power moments by finite differences, without independent integration. Larger cutoffs reuse these exact moments and masses: one path uses $384$-bit outward balls and exact Gram inverse updates, while a second algorithm by the same researcher uses $512$-bit native cell accumulation and a fresh inverse at every cutoff, rechecking all $1024$ phase sums, $117649$ actual-kernel signs, $691145$ displacement signs and finite endpoint rows. A separate independent logical and transcription review reconstructs neither Grams nor moments. The numerical paths share flint/Arb and are not independent numerical kernels or Lean replay.
+
+Minimality concerns only these two error guarantees for the fixed cubic enclosure and prescribed cutoff centers; synthetic endpoints are not lower bounds on actual arithmetic error. No minimum sufficient order, growing-dimensional density, independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH is claimed. The preceding first-order obstruction and all lower-dimensional bounds retain their own midpoints and scope.
