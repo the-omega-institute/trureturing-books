@@ -116,6 +116,8 @@
 
 同一对制备还能用一次控制区分。将上一节的有理门 $(3Z_2+4X_2)/5$ 作用于第二比特，再按计算基测量它。对 $s_+$ 读到零的概率为 $37/50$，对 $s_-$ 为 $1/2$。初始曲率预算相同，门后的概率相差 $6/25$。若把这些占用概率解释为时钟读数，还需要独立标定它们与固有时的关系。[精确矩阵复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f99b85d123bb097e9669b88cf5c2433382cb528e/experiments/quantum-geometry/README.md#entanglement-at-a-fixed-3913-world-operator-budget)
 
+物质波干涉实验中，还要分清哪一个物体走了两条路径。Overstreet 等人让铷原子波包分束，在局域放置的 1.25 kg 钨环附近测量相位。将大分束干涉仪的相移减去两台小分束干涉仪给出的中点相移估计，在钨环的两个位移 $R_x=4.31$ cm 和 $8.95$ cm 处，分别得到 $-125\pm24$ mrad 和 $-182\pm28$ mrad。这些相位来自原子两臂的干涉。在本节的双路径模型中，若引力源每次都占据一条确定路径，源态在两条路径之间的非对角元始终为零，捏合就没有可衰减的源相干项。要测量源的相干性，还须把源制备在两条路径的叠加态中，再做能分辨相位的读出。[论文图 2](https://doi.org/10.1126/science.abl7152) · [原始数据](https://doi.org/10.7910/DVN/O9IS7Y) · [相位复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba88ccc4cb5b9c62971641154128cc61a4a4bb49/experiments/quantum-geometry/replay/world-operator-gravity-phase-data.py)
+
 ---
 
 ## 39.13.2 五大百年量子引力死结的同源几何消解 {#sec-ch39-43-2}
