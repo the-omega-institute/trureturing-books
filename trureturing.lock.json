@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4674ec143807d489518b58da1919d6944ee70b1d",
-  "pinned_at": "2026-12-06T06:19:04Z",
+  "commit": "cf9d195ed48e1e8ade87ac1bed33451ede4737a8",
+  "pinned_at": "2026-12-06T07:30:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2664,6 +2664,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedCriticalGapMass.critical_mass_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedCriticalGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSignedCriticalGapMass.critical_mass_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:84ddbcecea9e34feea46deaab449e568cb6b757f24687ca0877771454a38ab73",
+      "line": 233,
+      "signature": "theorem critical_mass_signed_correction (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {D : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ D)) (htail : ∀ t ∈ D, t < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedDepthDeficit.normalizedRemainder_signed_deficit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedDepthDeficit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSignedDepthDeficit.normalizedRemainder_signed_deficit",
@@ -2796,7 +2809,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformCriticalGapMass",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformCriticalGapMass.critical_mass_uniform_bound",
       "kind": "theorem",
-      "statement_id": "sha256:1d22dc0e85e58f2a384dbfe7d863ee42eba7fb17df022379f837b90d31a986bf",
+      "statement_id": "sha256:252d584b02b486a162b1d8b73b0a54302f6ce2bc236c993b97693d3747e0f0c6",
       "line": 206,
       "signature": "theorem critical_mass_uniform_bound (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {D : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ D)) (htail : ∀ t ∈ D, t < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j)^2 < v) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → let n",
       "axioms": [
@@ -32588,6 +32601,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap.walsh_clock_channel_attained": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
+      "line": 371,
+      "signature": "theorem walsh_clock_channel_attained (a : Label) (η : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) : attainingError a η = gap η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap.walsh_clock_channel_lower": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
+      "line": 191,
+      "signature": "theorem walsh_clock_channel_lower (η : ℝ) (hη : η ≤ 1) (Φ : Op →ₗ[ℂ] Op) (hpos : ∀ A : Op, A.PosSemidef → (Φ A).PosSemidef) : gap η * (trace (Φ 1)).re ≤ weightedError η Φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Measurement/FactorWidth/FiveCyclePosteriorFactorWidth.cycle_moment_width_exactly_three": {
       "module": "D5/S3/Quantum/Measurement/FactorWidth/FiveCyclePosteriorFactorWidth",
       "name": "D5.S3.Quantum.Measurement.FactorWidth.FiveCyclePosteriorFactorWidth.cycle_moment_width_exactly_three",
@@ -32804,7 +32843,12 @@
       "kind": "theorem",
       "statement_id": "sha256:6ffbe3f05bf1773318869947f3016fda7edbe5a99e6b91bfd6f9236efa6db474",
       "line": 18,
-      "signature": "theorem pauli_observables_have_no_common_eigenvector (psi : QubitState) (x z : ℂ) (hX : Matrix.mulVec qubitX psi = x • psi) (hZ : Matrix.mulVec qubitZ psi = z • psi) : psi = 0"
+      "signature": "theorem pauli_observables_have_no_common_eigenvector (psi : QubitState) (x z : ℂ) (hX : Matrix.mulVec qubitX psi = x • psi) (hZ : Matrix.mulVec qubitZ psi = z • psi) : psi = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/QubitWitnesses.phaseDampingIterate_apply": {
       "module": "D5/S3/Quantum/QubitWitnesses",
@@ -32812,7 +32856,12 @@
       "kind": "theorem",
       "statement_id": "sha256:6ffbe3f05bf1773318869947f3016fda7edbe5a99e6b91bfd6f9236efa6db474",
       "line": 95,
-      "signature": "theorem phaseDampingIterate_apply (c : DampingCoefficient) (N : ℕ) (rho : QubitMatrix) (i j : Fin 2) : phaseDampingIterate c N rho i j = if i = j then rho i j else (((c : ℝ) : ℂ) ^ N * rho i j)"
+      "signature": "theorem phaseDampingIterate_apply (c : DampingCoefficient) (N : ℕ) (rho : QubitMatrix) (i j : Fin 2) : phaseDampingIterate c N rho i j = if i = j then rho i j else (((c : ℝ) : ℂ) ^ N * rho i j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Recovery/CoherentUniformAmplification.exact_coherent_amplification": {
       "module": "D5/S3/Quantum/Recovery/CoherentUniformAmplification",
