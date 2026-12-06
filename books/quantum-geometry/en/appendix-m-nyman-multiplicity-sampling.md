@@ -671,23 +671,27 @@ $$
 with an error constant depending only on the exponents. On each fixed interval $0\le r\le R<1$ this is an inverse-square cutoff error. For moving rates, the bound gives an error smaller than $1/k$ when $\lambda/\sqrt{k}\to\infty$. The spectral, fixed-tail and depth terms still enter the integrated mass.
 
 Let $R_k(r,s)$ be the order-$k$ positive remainder of the four rates $r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k}$ at spectral argument $s\ge0$. Then $R_k(r,0)/k^3=H_k(r)$. When $r<1$, the triangle and segment integrals give the signed coefficient in the endpoint normalization. With the same $A,S,D,L,\lambda$, write $q=s/(1+s)$. For all integers $k\ge1$, $0\le r<1$, and $s\ge0$, one constant depending only on the three exponents gives
+
 $$
 \left|\frac{(1-r)(1+s)}{k^2}R_k(r,s)
  - A-\frac{S/2-rD/(1-r)-q\bigl(\alpha A+L(\beta,\gamma)\bigr)}{k}\right|
  \le \frac{C}{\lambda^2}.
 $$
+
 Remove $e^{\alpha/k}$ in the exact resolvent recurrence. The remaining three rates have leading normalized value $L(\beta,\gamma)$ at order $k+1$, with error bounded by a constant times $1/\lambda$. This follows from the two-rate divided difference and the first moment of the geometric weights across the shifts. Expanding $e^{\alpha/k}$ supplies the term $\alpha A$. Both terms carry the factor $q$, which stays bounded as $s$ grows. Setting $s=0$ recovers the lattice expansion. [Signed spectral correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction)
 
 In the weighted lattice-minus-continuum comparison, the correction becomes $[S/2+D-q(\alpha A+L(\beta,\gamma))]/k$ with the same $O(\lambda^{-2})$ error. At zero face exponents and $r=0$, the correction in the normalized remainder is $(3/2-q)/k$ and the residual is $(1+s)^{-2}/k^2$. The fixed-tail and depth factors remain to be expanded to the same order before identifying the integrated correction.
 
 For the endpoint expansion with a fixed tail, write $B_k=(r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k})$. Use $P(D,n,s)$ for the order-$n$ positive remainder of the list $D$ at spectral argument $s$.
 
-For the signed term, keep the same cutoff and write $T$ for the fixed tail. Its geometric mass is $M=\prod_{t\in T}(1-t)^{-1}$ and its normalized first count moment is $\mu=\sum_{t\in T}t/(1-t)$, with repetitions counted in both expressions. Using the preceding triangular integral and segment integrals, let $H=\alpha A+L(\beta,\gamma)$ and $B=S/2-rD/(1-r)-sH/(1+s)$. For $k\ge1$, $0\le i\le k$, $0\le r<1$, and $s\ge0$,
+For the signed term, keep the same cutoff and let $T$ be a fixed finite list with entries in $[0,1)$. Its geometric mass is $M=\prod_{t\in T}(1-t)^{-1}$ and its normalized first count moment is $\mu=\sum_{t\in T}t/(1-t)$, with repetitions counted in both expressions. Using the preceding triangular integral and segment integrals, let $H=\alpha A+L(\beta,\gamma)$ and $B=S/2-rD/(1-r)-sH/(1+s)$. For $k\ge1$, $0\le i\le k$, $0\le r<1$, and $s\ge0$,
+
 $$
 \left|\frac{(1-r)(1+s)}{k^2}P(T\mathbin{+\!\!+}B_k,k-i,s)
 -M\left(A+\frac{B-(i+\mu)H}{k}\right)\right|
 \le \frac{C(1+i)^2}{[k(1-r)]^2}.
 $$
+
 The same constant $C$ applies throughout this range for fixed $T,\alpha,\beta,\gamma$. [Signed correction with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction)
 
 At $s=1$ the resolvent recurrence gives the forward order increment from the difference between the normalized remainders at $s=0$ and $s=1$. A second order difference bound transfers the increment to all $s\ge0$ and controls the sum back to order $k-i$. Each tail rate multiplies the affine comparison by $(1-t)^{-1}$ and increases its delay by $t/(1-t)$. For example, at zero face exponents and $r=s=i=0$, the tails $(1/2)$ and $(1/4,1/3)$ both give $M=2$. Their first coefficients are $1$ and $4/3$, respectively.
