@@ -224,6 +224,77 @@ $$
 
 Projecting onto $|G_\pm\rangle=(|0^j\rangle\pm|1^j\rangle)/\sqrt2$ as the two successful effects gives unnormalized probabilities $2^{-j}(1\pm\cos(j\theta))$ and attains this bound. Retaining failure and returning a fair sign restores the all-run effects $(I\pm A_j)/2$, with visibility $2^{1-j}$. Trying at most $K$ fresh $j$-copy blocks, stopping at the first success and returning a fair sign if all fail, gives visibility $1-(1-2^{1-j})^K$ using at most $jK$ copies. For $j\ge2$ this stays below one at every finite $K$. Unlimited retry has mean copy count $j2^{j-1}$ and unbounded worst-case count. General success $s(o,J)$ changes the retained original joint weight $p_ow_J$ to a weight proportional to $p_ow_Js(o,J)$. Even though this example's success is independent of the occurrence, redrawing $J$ after each failure reweights the harmonic lottery by $2^{1-J}$. The all-run score below makes neither change.
 
+### Exact heralded preparation of harmonic phase states
+
+<a id="mirror-arc-qomega-route-exact-harmonic-preparation"></a>
+
+`MODEL / ARGUED` Given the pure same-occurrence phase states of $S$, define $P_{N,j}$ as the largest uniform probability with which an instrument on $N$ copies prepares the exact pure output $(|0\rangle+e^{ij\theta}|1\rangle)/\sqrt2$, for integer $j\ge1$. Here success is flagged, failure arbitrary, and the probability is the same at every actual occurrence. Equivalently one may require a worst-case guarantee over the whole circle. Write $p_k=2^{-N}\binom Nk$ on $0\le k\le N$ and zero otherwise. Then
+
+$$
+P_{N,j}=1-\sum_{r=0}^{j-1}\left|\sum_{\ell\ge0}(-1)^\ell p_{r+\ell j}\right|.
+$$
+
+This equals $\Pr(\tau_j\le N)$, where $\tau_j$ is the first time a fair simple random walk from zero reaches either $-j$ or $j$. One fixed sequential quantum protocol attains this optimum for every $N$ simultaneously and has mean consumption $j^2$, the optimal worst-phase expected copy cost over the full circle. In particular $P_{N,j}=0$ for $N<j$, $P_{j,j}=2^{1-j}$, and $P_{N,1}=1$ for $N\ge1$. If $j\ge2$ is fixed and $N\ge1$, put $\eta_j=\cos(\pi/(2j))$. The exact failure exponent follows from
+
+$$
+\eta_j^N\le1-P_{N,j}\le j\eta_j^N.
+$$
+
+The theorem also gives a sharp quadratic copy threshold in the high-harmonic regime. As $j\to\infty$ with $N/j^2\to\alpha>0$,
+
+$$
+1-P_{N,j}\longrightarrow
+S(\alpha)=\frac4\pi\sum_{m=0}^\infty
+\frac{(-1)^m}{2m+1}\exp\left[-\frac{\pi^2(2m+1)^2}{8}\alpha\right].
+$$
+
+The limit is the survival probability up to time $\alpha/8$ of Brownian motion with generator $\partial_x^2$, starting at zero and killed at $\pm1/2$. Thus for each required success $0<v<1$, the minimum $N$ satisfies $N/j^2\to\alpha_v$, where $S(\alpha_v)=1-v$.
+
+**Finite-copy proof.** The symmetric input vector is $\sum_{k=0}^N\sqrt{p_k}z^kD_k$, $z=e^{i\theta}$. Every exact success Kraus operator sends this vector to $f(z)(|0\rangle+z^j|1\rangle)$ for some polynomial $f$. Indeed the two output component polynomials satisfy $g_1(z)=z^jg_0(z)$ at the infinitely many distinct actual phases, so the identity holds everywhere. Its degree implies $\deg f\le N-j$. If success is constant at the actual phases, the corresponding trigonometric polynomial extends as the same constant. In the full-circle worst-case problem, averaging input rotations and compensating by output rotations of $j$ times the angle preserves exactness and makes the probability constant, at least the original worst-case value.
+
+More directly, write each multiplier as $f_\nu(z)=2^{-1/2}\sum_k c_{\nu,k}z^k$ and put $t_k=\sum_\nu |c_{\nu,k}|^2$. The average success is $\sum_k t_k$ by Fourier orthogonality. The diagonal entries of the success effect in the Dicke basis are $(t_k+t_{k-j})/(2p_k)$. Conversely every feasible diagonal choice admits the fixed Kraus operators, for $0\le k\le N-j$,
+
+$$
+K_k=\sqrt{t_k/(2p_k)}\,|0\rangle\langle D_k|
++\sqrt{t_k/(2p_{k+j})}\,|1\rangle\langle D_{k+j}|.
+$$
+
+Here $t_k\ge0$ is that branch's uniform probability and is zero outside the indexing range. Summing their diagonal squared effects, the entire success operation is trace nonincreasing exactly when $t_k+t_{k-j}\le2p_k$ for $0\le k\le N$. The optimum maximizes $\sum_k t_k$. A square root of the complementary effect completes the instrument. Gour and Spekkens give the number-shift Kraus form and single-shift optimum, and Marvian and Spekkens give the general stochastic $U(1)$-covariant transformation criterion, Corollary 27 and Section IX.A. [Gour and Spekkens, Lemma 2 and Theorem 5](https://doi.org/10.1088/1367-2630/10/3/033023) · [Marvian and Spekkens](https://doi.org/10.1088/1367-2630/15/3/033001)
+
+The constraints split into disjoint paths with vertex capacities $p_{r+\ell j}$ and edge amounts $t_{r+\ell j}/2$. Each edge consumes equal mass from both parity classes, so the total edge mass is at most the smaller parity mass. Writing the two parity masses as $a_r,b_r$, the total success is at most $\sum_r2\min(a_r,b_r)=1-\sum_r|a_r-b_r|$.
+
+**Optimal sequential realization.** Keep an accumulator in the state $\psi(k\theta)=(|0\rangle+z^k|1\rangle)/\sqrt2$, initially the known state $\psi(0)=|+\rangle$. Apply CNOT with the accumulator as control and a fresh phase copy as target, then measure the target in the computational basis. Outcome zero leaves $\psi((k+1)\theta)$, and outcome one leaves $\psi((k-1)\theta)$ up to the common scalar phase $z$. Both outcomes have probability $1/2$ at every phase and after every past outcome. Stop when $k=\pm j$ and apply the fixed Pauli $X$ at $-j$. This is a phase-independent instrument whose success by budget $N$ is the hitting probability $\Pr(\tau_j\le N)$.
+
+To identify this probability, define $\delta_N(r)=\sum_{\ell\in\mathbb Z}(-1)^\ell p_{r+\ell j}$ for integral $r$. The binomial recursion gives $b_N(s)=[b_{N-1}(s-1)+b_{N-1}(s+1)]/2$, where $b_N(s)=\delta_N((N+s)/2)$ on sites with $s\equiv N\pmod2$. At $s=j$ and $s=-j$, whenever their parity permits them, binomial reflection $k\mapsto N-k$ pairs summands with opposite signs, giving zero boundary values. Initially $b_0$ equals the mass at zero in $-j<s<j$. Uniqueness of this killed-walk recursion therefore gives $b_N(s)=\Pr(S_N=s,\tau_j>N)$ on the interior, where $S_N$ is the walk position. Since $\delta_N(r+j)=-\delta_N(r)$, select one representative of every residue with $-j\le2r-N<j$. Interior values are nonnegative, and any boundary value is zero. Thus $\sum_r|\delta_N(r)|=\Pr(\tau_j>N)$, attaining the capacity upper bound.
+
+The walk has finite mean stopping time because every block of $2j$ steps has a positive exit chance uniformly over its current interior position. The equations $m(k)=1+[m(k-1)+m(k+1)]/2$ with $m(\pm j)=0$ give $m(k)=j^2-k^2$. For any exact full-circle stopping protocol, completing by step $N$ defines an $N$-copy success instrument by padding unused inputs. Its circle-average success is at most $P_{N,j}$. The tail-sum formula and Tonelli give circle-average expected cost at least $\sum_{N\ge0}\Pr(\tau_j>N)=j^2$, and worst-phase expected cost is at least that average. The single sequential realization attains equality.
+
+**Fixed and growing harmonic order.** Put $\delta_r=\sum_{\ell\ge0}(-1)^\ell p_{r+\ell j}$ and $z_s=\exp(i(2s+1)\pi/j)$, $0\le s<j$. Then $\sum_r\delta_r z_s^r=((1+z_s)/2)^N$. Inversion of this finite Fourier transform gives $\delta_r=j^{-1}\sum_sz_s^{-r}((1+z_s)/2)^N$. The triangle inequality in either direction yields the failure bounds, since the maximum modulus of $(1+z_s)/2$ is $\eta_j$.
+
+For growing $j$, index the roots by signed odd integers $h\in(-j,j]$. With $x=(r-N/2)/j$, write
+
+$$
+j\delta_r=\sum_{\substack{h\ {\rm odd}\\-j<h\le j}}
+\cos^N\left(\frac{\pi h}{2j}\right)e^{-i\pi hx}.
+$$
+
+For each fixed $h$, $\log\cos(\pi h/(2j))=-\pi^2h^2/(8j^2)+O_h(j^{-4})$. The bound $\cos y\le e^{-y^2/2}$ for $|y|\le\pi/2$ and $N/j^2\to\alpha>0$ dominate all summands by a summable Gaussian independent of $j$ for large $j$. The displayed functions therefore converge uniformly in $x$ to the continuous antiperiodic function $F_\alpha(x)=\sum_{h\ {\rm odd}}e^{-\alpha\pi^2h^2/8}e^{-i\pi hx}$. The absolute value has period one, so the Riemann sum of $|j\delta_r|/j$, over an interval of length one with any starting point, converges to the integral of $|F_\alpha|$ over one period. On $(-1/2,1/2)$, the series is the Dirichlet heat kernel from zero: the normalized even eigenfunctions are $\sqrt2\cos((2m+1)\pi x)$, and the odd eigenfunctions vanish at zero. Positivity gives the integral as the heat survival mass, whose termwise integration gives $S(\alpha)$. The survival is continuous, strictly decreasing from one to zero, since the killed Brownian transition density is positive inside the interval and a path can exit in every positive additional time. Monotonicity in $N$ follows by discarding an input, so the diffusive limit at $\alpha_v-\varepsilon$ and $\alpha_v+\varepsilon$ squeezes the least copy count to the stated constant.
+
+**Exact coins and simultaneous quadratures.** The same $P_{N,j}$ is the optimal full-circle worst-case or equal-success probability for an exact conditional cosine coin. To prove the upper bound, let its success and signed-success probabilities be $s,h$. The identity $h=s\cos(j\theta)$ extends to the circle. At angles $\pi l/j$ the successful sign must equal $(-1)^l$. Average the inputs separately over the even and odd grid indices $l=0,\ldots,2j-1$. Let $v_a=\sum_{k\equiv a\ ({\rm mod}\ 2j)}\sqrt{p_k}D_k$. The two resulting states decompose into mutually orthogonal residue blocks $r=0,\ldots,j-1$, with unnormalized vectors $v_r+v_{r+j}$ and $v_r-v_{r+j}$. This follows by summing the roots of unity in the two grids. In block $r$ their common squared norm is $a_r+b_r$ and their inner product is $a_r-b_r$. A no-error sign measurement can be compressed to each block. In an isometric dilation the two vectors have mutually orthogonal successful parts, so their inner product equals the inner product of their failure parts. Cauchy–Schwarz and the arithmetic-geometric mean give mean failure at least $|a_r-b_r|$ in this block. Summing gives the same converse as for exact phase production. The sequential pure-state output followed by $X$ measurement attains it. This coin converse also bounds the worst-phase expected copy cost of a stopping instrument that is exact on the full circle by $j^2$ from below, using the same finite-grid mean in the tail-sum argument.
+
+After the successful pure-state preparation the receiver can choose whether to measure $X$ or $Y$. Requiring both signs $A,B\in\{\pm1\}$ in one success event, with conditional means $\cos(j\theta),\sin(j\theta)$, changes the threshold to $2j$ and the first-threshold optimum to $4^{1-j}$. Independence of the two signs is unnecessary for the converse. For any successful outcome $(a,b)$, positivity forces every measurement amplitude to vanish at the $j$ roots of $z^j=-a$ and the disjoint $j$ roots of $z^j=-ib$. The two marginal identities extend from the actual support. Thus each amplitude is divisible by $(1+az^j)(1-ibz^j)$, proving the degree bound. At $N=2j$ the joint probabilities are $4d_{ab}(1+a\cos(j\theta))(1+b\sin(j\theta))$ with $d_{ab}\ge0$. Comparing both cosine marginals makes the common success $s$ a constant-plus-sine function, and comparing both sine marginals makes it a constant-plus-cosine function. Therefore $s$ is constant and all four $d_{ab}$ equal one $d$. The coefficient vectors of the amplitudes occupy Dicke levels $0,j,2j$ with coefficients proportional to $1,a-ib,-iab$. Summing the four effects gives diagonal entries $4d/p_0,8d/p_j,4d/p_{2j}$. Consequently $s=16d\le\min(4p_0,2p_j)=4^{1-j}$, since $\binom{2j}{j}\ge2$. Applying the first-threshold phase preparation separately to two fresh $j$-copy blocks and measuring $X$ on one and $Y$ on the other attains the bound.
+
+**Success restricted to the actual RH phases.** The support of the signed zero phases is narrow, and allowing nonconstant success strictly improves the preceding minimax objective on that support. For $N=3,j=2$, let $c=\inf_o\cos(\theta_o)$. The first positive ordinate $\gamma_1>14$ gives $c=(4\gamma_1^2-1)/(4\gamma_1^2+1)>3/5$. The exact optimum of the pure-state support-specific problem is $3(1+c)/8=3\gamma_1^2/(4\gamma_1^2+1)$, attained by the single success operator
+
+$$
+A=|0\rangle\left(\tfrac{\sqrt3}{2}\langle D_0|+\tfrac12\langle D_1|\right)
++|1\rangle\left(\tfrac12\langle D_2|+\tfrac{\sqrt3}{2}\langle D_3|\right).
+$$
+
+Its rows are orthonormal and its success is $3(1+\cos\theta)/8$. For the converse, the linear multipliers of the normalized target have coefficient Gram matrix $H\succeq0$ of size two, and success is $v^\dagger H v$ for the column $v=(1,z)^\top$. If the normalized target multiplier has coefficients $c_{\nu,0},c_{\nu,1}$, then $H_{ab}=\sum_\nu\overline{c_{\nu,a}}c_{\nu,b}$. The success effect on levels $0,1$ is $\begin{pmatrix}4H_{00}&4H_{01}/\sqrt3\\4H_{10}/\sqrt3&4H_{11}/3\end{pmatrix}$, and on levels $2,3$ the capacity scalings are reversed. Complex conjugation and Dicke reversal compensated by output $X$ both reflect the phase, so averaging preserves feasibility and cannot decrease the minimum over the signed support. This reduces $H$ to $\begin{pmatrix}x&y\\y&x\end{pmatrix}$ with $x\ge|y|$. Replacing $y$ by $|y|$ preserves the two effect-block spectra and improves success on the support. The effect blocks have largest eigenvalue $(8x+4\sqrt{x^2+3y^2})/3$. For $x>0$ put $u=y/x\in[0,1]$. The objective is at most $(3/2)(1+cu)/(2+\sqrt{1+3u^2})$. Its derivative has the sign of $c(2\sqrt{1+3u^2}+1)-3u$, nonnegative because $3u/(2\sqrt{1+3u^2}+1)$ increases to $3/5$. The optimum is $u=1$, $x=3/16$, realized by $A$ above. The full-circle value at these copy counts is $1/2$. [First zero enclosure](appendix-a-window-cutoffs-and-path-memory.md)
+
+**Use in the full-law Li estimator.** At a fixed setting $j$ measuring $X$ on the prepared successful spinor gives the full conditional cosine and measuring $Y$ gives the sine. Returning a fair sign on failure yields the all-run cosine visibility $P_{N,j}$. Alternatively, run the sequential instrument to its first boundary at the same occurrence and selected setting, using exactly $j^2$ copies in expectation. Repeating fixed $N$-copy blocks at the same occurrence and setting gives mean $N/P_{N,j}$ for $P_{N,j}>0$. This operation keeps the original occurrence law and harmonic lottery. If each fresh block redraws the occurrence, accepting only successes weights the original occurrence law by the success function. Even constant success at a fixed harmonic can change the lottery weights when settings are redrawn. For the nonconstant three-copy filter above, the completed success-fair cosine mean is $3\cos(2\theta)/8+3[\cos\theta+\cos(3\theta)]/16$. The uniform-visibility score requires a constant multiple of the selected harmonic. Retaining the occurrence and setting through the sequential walk avoids both changes. The theorem concerns pure-state production and assumes that the collective instrument and fresh copies are supplied.
+
 ### Quadratic copies and fixed visibility
 
 <a id="mirror-arc-qomega-route-quadratic-phase-copies"></a>

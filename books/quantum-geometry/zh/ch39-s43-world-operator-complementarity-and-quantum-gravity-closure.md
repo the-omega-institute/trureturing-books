@@ -190,6 +190,10 @@
 
    固定整段波程的矩形即使保留标架，也只测到潮汐矩阵的积分。对两个分离脉冲交换顺序，积分相同，出射横向速度却可分别为 $(1,4)$ 与 $(1,0)$。同样的读数碰撞也出现在光滑真空平面波中。对任意有限组预设坐标闭路，光滑波形还可以复现平直时空的全部输运读数，同时改变自由落体探针的出射速度。即使按先前读数确定下一条闭路，只要在平直情形作有限次测量，也有同样的反例。由有限读数预测动力学，需要约束允许的波形，或加入独立的运动观测。 [测地记忆与闭路输运复算](https://github.com/the-omega-institute/trureturing-experiments/tree/ed87204a557dad68ce88f8d07700370ab53f2869/experiments/quantum-geometry/ppwave-holonomy-memory) [有限闭路反例](https://github.com/the-omega-institute/trureturing-experiments/tree/1790c7b70be334fa1bb9212945da9dcab0473e3f/experiments/quantum-geometry/ppwave-finite-holonomy)。
 
+   换到量子读出一侧，固定计算基的捏合也对换框规则施加了限制。把可逆旋标架矩阵 $M$ 对态的作用定义为 $F_M(\rho)=M\rho M^\dagger/\operatorname{Tr}(M\rho M^\dagger)$。只要 $\eta>0$，$F_M$ 与固定基捏合在所有输入上交换，当且仅当 $M$ 每行每列恰有一个非零元。取自旋因子上的有理洛伦兹助推 $M=\bigl(\begin{smallmatrix}5&4\\4&5\end{smallmatrix}\bigr)/3$ 并让其余四维因子保持恒等，取 $\eta=1/2$。两种操作次序所得状态在所有输入上的最小迹距离为 $10/41$，计算基的纯态达到此下界。 [固定基捏合的换框复算](https://github.com/the-omega-institute/trureturing-experiments/tree/e1e3f60838407b2f0c524929d703a1dbf57628c9/experiments/quantum-geometry/fixed-pinching-lorentz-covariance)。
+
+   若把正定厄米内积 $h$ 和探测投影 $P_i$ 一起输运，同一助推下的捏合可以协变。用 $h'=(M^{-1})^\dagger hM^{-1}$、$P_i'=MP_iM^{-1}$ 和 $\rho'=M\rho M^\dagger$ 表示新标架中的数据。加权迹 $\operatorname{Tr}(h'\rho')$ 和各探测概率都保留，捏合态也按同一合同变换输运。类时观察者向量能给出 $h$，静止系的旋转对称性仍允许任意自旋方向，选择探测轴需要额外的空间数据。 [随观察者输运内积与探测器的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/c1aac80c8d8d4214cec55252da315aeb38765e4c/experiments/quantum-geometry/transported-observer-pinching)。
+
 4. **死结四（爱因斯坦“大理石对木头”二元论：几何 $G_{\mu\nu}$ 对比物质 $T_{\mu\nu}$）$\Longrightarrow$ 太极—克莱因（$\chi = 0$）喉道奇偶绕数同源分化**：在欧拉示性数 $\chi = 0$ 的不可定向克莱因喉道上，几何场与费米物质源并非异质拼接，而是同一旋量双覆叠（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)）的奇偶穿喉自旋门：
 
    $$
@@ -294,6 +298,12 @@ $$
 | 奇数单圈穿喉 $K_{\mathrm{spin}}(7, 1)$ | $\Psi_0 = 7,\; m = 1$ | $7 - 7 = \mathbf{0}$ | $360^\circ$ 翻叶泡利相消，锁定六素数费米物质“木头” $T_{\mu\nu}$ |
 | 偶数双圈穿喉 $K_{\mathrm{spin}}(7, 2)$ | $\Psi_0 = 7,\; m = 2$ | $7 + 7 = \mathbf{14}$ | $720^\circ$ 归位相长凝聚，生成双偏振引力几何“大理石” $G_{\mu\nu}$ |
 | 八个沃尔什相位态的视界极限 | $\eta=1$ | $\rho_a=I_8/8$，$\mathcal{P}_{\mathrm{QM}}(1)=1/8$ | 外部单次读出最多以 $1/8$ 的概率辨识相位标签 |
+:::
+
+下面的解说短片将从 $\mathbb{F}_{64}$ 凯莱折叠空间、四元数中央凹重定心与有理贝尔阶梯，一路走通 $8 \times 8$ 世界算符 $\mathbf{\Omega}$ 的互补圆与五大死结消解模型：
+
+::: {.film src="folded-octarcon-world-operator"}
+**折叠八分弧元与世界算符（2 分 40 秒）。** 平直外推越往远场误差越剧：在 $r = 1, 4, 16$ 处平方杠杆间距暴涨至 $\frac{1}{4}, 4, 64$，`IEEE 754 binary64` 双精度浮点下 $(10^{20} + 1) - 10^{20} = 0$。改用凯莱折叠后，有理射影圆在非零极点 $[p : 0] \mapsto (-1, 0)$ 免除零闭合（[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）；远场点对 $(16,0,0)$ 与 $(1000,0,0)$ 的归一化折叠平方弦距仅为 $\frac{968256}{257000257} < \frac{1}{8}$，落入同一喉道仓，而腰点二阶射流 $\langle\frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）、八分原胞三射线格拉姆行列式 $\frac{1}{4}$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）与 $(2\sqrt{2})^2 = 8$（[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)）均由本版锁文件解析提交下的零公理 `OmegaMath` 内核验证。免除法四元数重定心完整保真重叠读数，毕达哥拉斯旋子沿有理贝尔阶梯 $\frac{14}{5}, \frac{82}{29}, \frac{478}{169}$（平方 $8 - \frac{4}{c^2}$）逼近固定典范两量子比特 CHSH 见证算符在半正定单位迹密度态上的紧最大值 $2\sqrt{2}$（[`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest)）。一枚 $8 \times 8$ 算符包含 $8$ 个对角槽与 $56$ 座非对角桥；完备正交记录测量的未读映射在 $\eta = 1$ 处构成正交幂等投影（[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)），而开区间 $0 < \eta < 1$ 的非幂等桥幅缩放插值模型在均匀种子上导出纯度 $\frac{1}{8} + \frac{7}{8}(1 - \eta)^2$ 与 $(1 - \eta)^2 + \eta(2 - \eta) = 1$（`手工推导`）；不在零光锥上的非零类空／类时闵氏向量（$q(x), q(y) \neq 0$）的共形反演距离律（[`conformalInv_diff_normSq`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq)）与 $M, r > 0$ 下 $R_{\mathrm{areal}} \ge 2M$ 的史瓦西喉道对合（[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）锚定喉道对称。片中世界算符、沃尔什时钟与穿喉反弹、`u64` 槽位掩码／编址格式及中央凹注意力树标为紫色 `MODEL`（含 $(3,4,5)$ 旋子阈值 $\eta_c^{(3,4,5)} = \frac{4}{7}$ 的手工推导），连续统爱因斯坦场方程、视界幺正性与大规模 `Octarcon-Transformer` 训练保持红色 `OPEN`。英语旁白，附中英文字幕。
 :::
 
 我们在第三十九章正文的收束处，对背景定理和上面的半捏合反例、百年量子引力文献脉络与开放前沿作最终四层认识论封账：
