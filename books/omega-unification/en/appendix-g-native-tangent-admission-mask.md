@@ -439,3 +439,37 @@ where $R_i^{\rm rot}=2P_i-I$. The first denominator is positive since $8-2Y=(6+4
 Now $R_1(z)$ is known. Define $H_1(z)=(a-z)^2R_1(z)+z$. The identity $(a-z)^2g_1(x)+z=(x+z)(a^2+zx)/(x+a)^2$ gives $H_1(z)S_\mu(z)=C_1z+D_1$, with $C_1=\int g_1\,d\mu>0$ and $D_1=a^2\int(x+a)^{-2}\,d\mu>0$. Their ratio $D_1/C_1$ is the mean of $a^2/x$ under the probability measure with density $g_1/C_1$ relative to $\mu$, so it lies in $(0,a)$. The same pole-and-residue argument applies: the zero of $H_1$ on $(-a,0)$ gives $-D_1/C_1$, the zeros on $(-\infty,-a)$ are minus the squared ordinates, and the residues of $(z+D_1/C_1)/H_1(z)$ give the weights up to common scale.
 
 For the two triples with all pair magnitudes $1/3$ and $B_3=\pm1/27$, the isotropic tangent probabilities are $53/665$ and $37/595$. At every width their joint probabilities have ratio $901/703$ under the same occurrence law. The separation remains after the input tangent has been averaged and all three pair overlaps have agreed.
+
+### The first joint success curve for the eight FRACTRAN addresses {#ou-native-eight-joint-spectrum}
+
+For any registered family of $m$ distinct real guard lines, the first possible joint success occurs at total price $m+1$. Under the native $X$ source and isotropic conditional tangents, its average at width $b$ is $P_*(1+R_1(b^2))/2$, where $P_*$ is the isotropic mean tangent success probability at $m$ copies. The proof at price four applies with the earliest tangent success shifted from three copies to $m$. Hence the same large-width calibration and exact-interval inverse determine the signed zeta occurrence spectrum. This applies to the eight guards in the [native FRACTRAN register](appendix-g-native-relative-rotation.md#ou-native-eight-short-guard-patterns) at total price nine.
+
+For these eight guards, let $P_*(\varepsilon)$ use the physical directions at the positive calibration scale $\varepsilon$. The limit of $P_*(\varepsilon)$ as $\varepsilon\downarrow0$ is in $(0.017958243811,0.017958243812)$. To compute it, let $Q$ be the unnormalized limiting Gram from the [rank-three calculation](#ou-native-tangent-mask-rank-three) and let $W(Q)$ be $\mathbb E\prod_{i=1}^8 Y_i^2$ for a centered real Gaussian $Y$ of covariance $Q$. Then
+$$
+ \lim_{\varepsilon\downarrow0} P_*(\varepsilon)
+ = \frac{8!}{17!!}\,\frac{W(Q)}{\operatorname{per}(Q)}.
+$$
+Indeed the exact eight-copy tangent probability is $8!$ times the product of squared projections divided by the Gram permanent. A standard Gaussian in three dimensions has radial sixteenth moment $17!!=1\cdot3\cdots17$, independent of its direction. Normalizing the departure vectors divides both the Gaussian projection moment and the Gram permanent by the same product of diagonal entries of $Q$. The limit follows by continuity of both polynomials and positivity of the limiting Gram permanent for nonzero real vectors.
+
+For an exact check write $W_e$ for the Gaussian moment with exponents $e$. If $e_i>0$, first set $e'=e-\mathbf 1_i$ and use Wick pairing in the form $W_e=\sum_{j:e'_j>0}e'_jQ_{ij}W_{e'-\mathbf 1_j}$, with $W_0=1$. A fixed remaining factor of type $i$ has exactly $e'_j$ partners of type $j$. The permanent can be computed by starting with value one on the empty set and adding the next row paired with each as-yet unused column. For the eight stated columns these recurrences give
+$$
+ \begin{aligned}
+ \operatorname{per}(Q)&=32203126651869696398400+13146861579764869426176\sqrt6,\\
+ W(Q)&=494253178968853114151040+201777804399785324820480\sqrt6 .
+ \end{aligned}
+$$
+Both coefficients in each line are positive. Substituting the lower bracket for $\sqrt6$ in the numerator and the upper bracket in the denominator gives a lower bound. Reversing the brackets gives the upper bound. Thus the coefficient is determined by the registered arc geometry and multiplies the same scalar arithmetic factor at every bandwidth.
+
+### The exact number of widths for a finite spectrum {#ou-native-phase-price-finite-spectrum}
+
+For a nonzero positive spectrum of at most $n$ distinct squared ordinates in $(a,\infty)$, with $n\ge1$, any $2n-1$ distinct positive widths determine the spectrum from its exact mean prices, up to the common weight scale. Fewer fixed widths cannot give unique recovery throughout any nonempty open set of spectra with exactly $n$ atoms. With exactly $n$ atoms, the inverse from $2n-1$ fixed widths is Lipschitz on each compact class with ordered distinct positions in $(a,\infty)$ and positive weights normalized to sum to one.
+
+For a spectrum with $k\le n$ atoms, the rational function $R_\mu(z)$ is a ratio of polynomials of degrees at most $k-1$. Indeed multiply its numerator and denominator by $\prod_{i=1}^k(z+x_i)$ to obtain both polynomials. Its denominator is positive on the positive real axis. If two such rational functions agree at $2n-1$ positive points, their cross-multiplied difference has degree at most $2n-2$ and vanishes identically. The inverse-spectrum result then recovers the atoms and their relative weights. One can solve the interpolation equations for polynomials of degrees at most $n-1$ with denominators nonzero at the samples. Such a solution exists for exact data from the model, and the polynomial argument shows that every such solution represents the same rational function.
+
+For necessity, use ordered positions and the first $n-1$ normalized weights as coordinates. They form an open set of dimension $2n-1$. In any nonempty open subset, the smooth map of fewer mean prices has maximal rank strictly less than this dimension. Around a point of maximal rank within that subset it has constant rank. The constant-rank theorem gives distinct spectra with identical data in that neighborhood.
+
+For stability with $2n-1$ widths, the differential is injective at every ordered positive configuration. If a tangent variation gives zero differential at all samples, the differential of the rational price has a numerator of degree at most $2n-2$ over a squared denominator. That numerator vanishes at all samples, hence identically. In particular $\delta H=0$. Differentiating $HS_\mu=Cz+D$ gives $H\,\delta S_\mu=(\delta C)z+\delta D$. At the exceptional zero $-v=-D/C$, the variation $\delta S_\mu$ is finite, so $\delta D=v\delta C$. Therefore $\delta S_\mu=(\delta C/C)S_\mu$. But
+$$
+ \delta S_\mu(z)=\sum_i\left[\frac{\delta w_i}{z+x_i}-\frac{w_i\,\delta x_i}{(z+x_i)^2}\right].
+$$
+The pole of order two at each distinct $-x_i$ must vanish, yielding $\delta x_i=0$. The simple-pole coefficients then give $\delta w_i=(\delta C/C)w_i$, so normalized total weight forces $\delta w_i=0$ as well. On a compact subset of this parameter domain the least singular value of the differential has a positive minimum. Uniform first-order approximation gives a positive lower Lipschitz bound for sufficiently close points of the compact set. For the other pairs, compactness and injectivity give a positive lower bound on the ratio of observation distance to parameter distance. This proves the stated stability; its constant may depend on the compact class and the chosen widths.
