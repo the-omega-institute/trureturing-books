@@ -2,6 +2,8 @@
 
 The [envelope precision comparison](appendix-m-nyman-envelope-minimax.md#sec-appm-nyman-k31-minimax-obstruction) controls every cutoff in the fixed thirty-one-function space. Adding a function changes the cyclotomic product, moment vector and Gram geometry together, so the old midpoint cannot be substituted. This page treats the complete thirty-two-function construction: fix the $\Phi_{31}$ reciprocal order at $126$, use a first-order reciprocal for the new factor $\Phi_{32}$, and retain every inherited factor. The new complete squared direction error is strictly below $0.99694143$ at every integer $M\ge32$. This is a **manual derivation, not formalized in Lean**.
 
+Adding $\Phi_{33}$ next raises the optimal robust squared error of the first-order reciprocal enclosure above $1.14379593$: no center controls the entire error class below one. The [thirty-three-function comparison](#sec-appm-nyman-s33-envelope) explains why increasing dimension preserves neither the old midpoint nor entrywise cutoff-kernel positivity; positivity of the actual inverse kernel still determines the exact minimax value.
+
 ## From the new factor to the actual correlation moments {#sec-appm-nyman-s32-envelope}
 
 Put $P_k(x)=1+x+\cdots+x^{k-1}$ and $R_k(x)=\sum_{j=1}^{k-1}(j/k)x^{j-1}$, and take
@@ -204,3 +206,141 @@ This includes actual moment error. Every finite-table upper bound for $M\ge33$ i
 
 This certificate covers only the fixed $\Phi_{31}$ order $126$ and $\Phi_{32}$ order $1$. Higher orders change the midpoint, so this conclusion does not transfer automatically. It asserts no nesting of error boxes across dimensions, minimum order, growing-dimensional density, independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH. The original thirty-one-function certificate and every lower-dimensional midpoint-specific bound retain their own inputs and scope.
 
+## Thirty-three functions: the new width changes the attainable threshold {#sec-appm-nyman-s33-envelope}
+
+Retain every factor in the table, $\Phi_{31}$ order $126$, $\Phi_{32}$ order $1$ and both quadrature factors, adding only a first-order reciprocal for $\Phi_{33}$ with parameters $c=1,C=3$. This section redefines $S,Q,V,A,\widehat q,b,Z,\omega$ for the thirty-three-function construction; no thirty-two-function midpoint or error box is substituted. The exact identity
+
+$$
+(1+x+x^2)\Phi_{33}(x)=1+x^{11}+x^{22}
+$$
+
+gives $1/3\le\Phi_{33}(x)\le1$ on $0\le x\le1$: the numerator is at least $1$, the denominator at most $3$, and $x^{11}\le x$, $x^{22}\le x^2$. Consequently,
+
+$$
+\begin{aligned}
+z_{33}&=1-\Phi_{33}\in[0,2/3],&
+h_{33}^-&=1+z_{33},&
+h_{33}^+&=1+z_{33}+3z_{33}^2,\\
+\Phi_{33}h_{33}^-&=1-z_{33}^2,&
+\Phi_{33}h_{33}^+-1&=(3\Phi_{33}-1)z_{33}^2\ge0.
+\end{aligned}
+$$
+
+These are analytic bounds on the whole interval. All reciprocal factors are positive; the inherited signed $\Phi_{30}$ variable and eighth-power remainder remain intact. Take
+
+$$
+S=S_{32}\Phi_{33}=\prod_{d=2}^{33}\Phi_d,\qquad
+Q_k=R_kS/P_k\quad(2\le k\le33).
+$$
+
+Every quotient remains a polynomial, $\deg S=343$, $\deg Q_k=342$, and $S(1)=144403552893600$. The complete reciprocal products $H^-,H^+$ have degrees $10689,11032$. With these products redefine $L=k_-H^-(t^4)$, $U=k_+H^+(t^4)$, $m=(U+L)/2$ and $D=(U-L)/2$; the convexity and quadrature argument above gives $L\le K(t^4)/S(t^4)\le U$, with $D\ge0,D(0)=1/16$. The degrees of $m,D$ are $44143$, and the largest component integrand degree is $45514$.
+
+In the same real $L^2(0,\infty)$, $V$ now has $32$ columns $\rho_k-\rho_1/k$. The same cell integration, positive residue series and Tonelli argument give the actual target column by column:
+
+$$
+\begin{aligned}
+q&=V^*\rho_1=\int_0^1Q(x)K(x)/S(x)\,dx,\\
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,&
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,\\
+\beta_i(x)&=\binom{342}{i}x^i(1-x)^{342-i},&
+Q&=Z\beta,\\
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0
+\quad(0\le i\le342),&b&=Z\omega.
+\end{aligned}
+$$
+
+Reconstruct all $64$ component moments, $343$ midpoint and width power moments each, and $343$ positive masses, retaining the $4t^3$ Jacobian. Exact middle convolution and the binomial transform give zero residual in $b=Z\omega$. Put
+
+$$
+\begin{aligned}
+\mathcal B_{33}&=\{Z\eta:|\eta_i|\le\omega_i\},\\
+\mathcal C_{33}&=\left\{\int_0^1 4t^3\epsilon(t)Q(t^4)\,dt:
+\epsilon\text{ real measurable},\ |\epsilon|\le D\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+Nonnegative Bernstein basis functions and the enclosure prove $q-\widehat q\in\mathcal C_{33}\subseteq\mathcal B_{33}$; continuity and $D(0)>0$ prove strict positivity of every mass. Coherent errors $\epsilon=\pm D$ realize $\pm b\in\mathcal C_{33}$. These are admissible synthetic envelope errors, not actual moment error, and do not require independently selectable reciprocal-factor errors.
+
+## The cutoff kernel changes sign, but the actual inverse kernel fixes the exact obstruction {#sec-appm-nyman-s33-minimax}
+
+Put $v_j=((j\bmod k)/k)_{k=2}^{33}$, $A_M=\sum_{j=1}^{M-1}v_jv_j^{\top}/[j(j+1)]$ and $A=V^*V=\lim_M A_M$. The first $32$ residue rows have determinant $+1/33$, so positive integer cutoffs are positive definite exactly when $M\ge33$. Write $\Lambda=A^{-1}$, $J_M=A_M^{-1}$ and $y_M=J_M\widehat q$. Directions retain the affine arithmetic normalization $\sum_kc_k/k=1$. At any center $y\in\mathbb R^{32}$ retain the complete squared direction error
+
+$$
+\begin{aligned}
+\mathcal F_y(e)&=y^{\top}Ay-2y^{\top}(\widehat q+e)
++(\widehat q+e)^{\top}\Lambda(\widehat q+e)\\
+&=\lVert V(y-\Lambda\widehat q-\Lambda e)\rVert^2.
+\end{aligned}
+$$
+
+Only when $e=q-\widehat q$ is the comparator direction the actual affine minimizer; uncertainty energy alone cannot replace this complete expression.
+
+At $N=4096$, recompute all $528$ unordered residue pairs and $1024$ ordered terminal-zero checks, with maximum pair period $1056$. Retain the boundary term in finite Abel summation before taking the terminal limit. Entrywise phase bounds and symmetric absolute row sums give
+
+$$
+\begin{aligned}
+R_N&=\frac{18224868917093819}{146695672780800},&
+A_\pm&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,\\
+A_-&\preceq A\preceq A_+,&
+\Lambda_+&=A_+^{-1}\preceq\Lambda\preceq A_-^{-1}=\Lambda_-.
+\end{aligned}
+$$
+
+Here $\mu$ uses the same residue-mean formula in this dimension; each bounding matrix has $32$ positive outward LDL pivots. Exactly $688$ of the $117649$ ordered first-cutoff kernel coefficients $(Z^{\top}J_{33}Z)_{ij}$ are negative, with no zeros. Hence
+
+$$
+\sum_{i,j}|(Z^{\top}J_{33}Z)_{ij}|\omega_i\omega_j
+>b^{\top}J_{33}b.
+$$
+
+Cutoff-kernel positivity in thirty-two functions does not transfer across dimensions, and the absolute weighted cost cannot here be replaced by coherent energy. The actual inverse kernel has a different sign pattern. Put $\Delta=\Lambda_--\Lambda_+\succeq0$ and $d_i=z_i^{\top}\Delta z_i$, with $z_i$ a column of $Z$. For all $117649$ ordered entries, centered inverse-interval polarization gives
+
+$$
+H_{ij}:=(Z^{\top}\Lambda Z)_{ij}
+\ge\frac{z_i^{\top}(\Lambda_++\Lambda_-)z_j-\sqrt{d_id_j}}2
+>1.89739364>0.
+$$
+
+No entrywise positivity of $Z$ is assumed. At $y_*=\Lambda\widehat q$,
+$\mathcal F_{y_*}(Z\eta)=\eta^{\top}H\eta\le\omega^{\top}H\omega=b^{\top}\Lambda b$, with equality at both coherent endpoints. At every center,
+
+$$
+\frac{\mathcal F_y(b)+\mathcal F_y(-b)}2
+=\lVert V(y-\Lambda\widehat q)\rVert^2+b^{\top}\Lambda b.
+$$
+
+Since $A$ is positive definite, both error classes have the same unique minimax center $y_*$. The complete conclusion is
+
+$$
+\begin{aligned}
+\min_y\max_{e\in\mathcal B_{33}}\mathcal F_y(e)
+&=\min_y\sup_{e\in\mathcal C_{33}}\mathcal F_y(e)
+=E_{33}:=b^{\top}\Lambda b,\\
+1.14379593&<E_{33}<1.14388741.
+\end{aligned}
+$$
+
+The numerical enclosure follows from $b^{\top}\Lambda_+b\le E_{33}\le b^{\top}\Lambda_-b$. Thus every center, including every prescribed $y_M$ for integer $M\ge33$, has at least one coherent endpoint whose complete squared error exceeds $1$. Increasing the cutoff cannot repair an enclosure obstruction already present at the optimal center.
+
+**The complete first-cutoff worst error.** At $M=33$, centered-polarization lower bounds for all $343$ displacement coefficients $g_i=z_i^{\top}(J_{33}-\Lambda)\widehat q$ exceed $0.01918022$. The full expansion has linear term $-2g^{\top}\eta$, quadratic term $\eta^{\top}H\eta$ and the center-displacement constant; every term is bounded by its value at $\eta=-\omega$. Therefore
+
+$$
+\max_{e\in\mathcal B_{33}}\mathcal F_{y_{33}}(e)
+=\sup_{e\in\mathcal C_{33}}\mathcal F_{y_{33}}(e)
+=\mathcal F_{y_{33}}(-b).
+$$
+
+Put $u_\pm=\widehat q\pm b$. The complete lower and upper expressions are respectively $y_{33}^{\top}A_-y_{33}-2y_{33}^{\top}u_\pm+u_\pm^{\top}\Lambda_+u_\pm$ and $y_{33}^{\top}A_+y_{33}-2y_{33}^{\top}u_\pm+u_\pm^{\top}\Lambda_-u_\pm$, yielding
+
+$$
+\begin{aligned}
+1.23310702&<\mathcal F_{y_{33}}(-b)<1.23334902,\\
+1.09572233&<\mathcal F_{y_{33}}(b)<1.09631313.
+\end{aligned}
+$$
+
+Every diagonal, mixed and center-displacement term is retained. No maximizing endpoint at larger cutoffs or error monotonicity is asserted.
+
+**Evidence and scope.** Exact rational reconstruction and outward interval arithmetic cover every moment, mass, ordered weighted kernel cost, actual inverse-kernel sign and first-cutoff displacement. Before reading producer outputs, independent replay reconstructs all $64$ component moments by integrating unexpanded factors, then independently checks every sign and complete endpoint interval. The $343$ masses are reconstructed from producer width power moments by a finite-difference triangle; independent mass integration is not claimed. Both paths share flint/Arb, so they are not independent numerical kernels or Lean verification. This is a **manual derivation, not formalized in Lean**.
+
+The obstruction concerns fixed $\Phi_{31}$ order $126$, $\Phi_{32}$ order $1$ and $\Phi_{33}$ order $1$, $c=1,C=3$; it is not a lower bound on actual arithmetic error. A finer $\Phi_{33}$ reciprocal requires its own reconstructed midpoint and error class; no sufficient order is given here. The thirty-two-function all-cutoff bound $0.99694143$ and every preceding bound retain their own validity. No nesting of error boxes across dimensions, failure of the route, growing-dimensional density, independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH follows from this obstruction.
