@@ -211,6 +211,7 @@
     - [35.6.6 Self-Referential Scale Comparison: Dottie's Cosine Fixed Point $\theta^*$ Versus Internal Contraction Modulus $|\alpha|$](ch39-s05-s06-self-reference-scales.md)
     - [35.6.7 Cross-Cut Entanglement, Parry Horizon Entropy, and Closing the Eight-Concept Sandtable](ch39-s05-s09-entanglement-entropy-sandtable.md)
   - [35.7 The `trureturing` "Golden Cut" Formal Primitives and the Geometric Interpretation of Soul–Ruin Attractors](coda-s03-golden-cut-observers.md)
+  - [35.8 Why Does the Universe Teem with the Golden Ratio and Fibonacci? Anti-Crystal Repulsion, Folded Reciprocal-Scale Self-Reference, the 65 − 64 = 1 Cassini Lock, Fermionic No-11 Coding, and 3D Orthogonal Borromean Icosahedral Quasicrystals](ch35-s08-cosmic-fibonacci-origin-anti-crystal-and-borromean-icosahedron.md)
 - [Chapter 36 Dream Quantum Erasure, Cosmic Ontological QRAM, and Active Self-Halting: Nighttime Phase Redemption, Self-Mapped Page Tables, and the Uncompleted Horizon](ch38-observer-memory-pointer-and-ontological-qram.md)
   - [36.1 Dream Quantum Erasure, Known-Data Decoherence, and the Nonlocal Observer](ch37-dreams-quantum-eraser-and-nonlocal-observer.md)
     - [36.1.1 Observation as Decoherence via Known Data: Why Waking Reality Feels Rigid and Narrow](ch37-s01-known-data-decoherence.md)
@@ -269,6 +270,7 @@
   - [39.11 Master Blueprint of the Octarcon ($\mathcal{Q}_\Omega$ / Klein64): Six-Tier Boundaryless Geometry–Quantum–Gravity Closure, Four-Context Nomenclature, and Holographic Dissection](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)
   - [39.12 Rational Folded-Octarcon Geometrodynamics (RFOG): Five-Axiom Foundation, Hilbert-90 Spinor Connection, and the Rational Bell–Tsirelson Law](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)
   - [39.13 The $8 \times 8$ Rational World Operator $\mathbf{\Omega}$, Entanglement–Curvature Pythagorean Complementarity, and Dissolving Five Quantum-Gravity Impasses](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)
+  - [39.14 The Indra–Taiji Klein-64 Folded-Octarcon Monad ($\mathfrak{I}_{64}$): Four-Tier Seven-Organ Complete Geometric Picture and Zero-Axiom Monadic Synthesis](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)
 
 # Coda and Appendices
 
