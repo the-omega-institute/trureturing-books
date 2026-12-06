@@ -164,6 +164,29 @@ $$
 
 请注意 [@thm-riemannian-gradient-dissipation] 的精确契约：定理假设闭区间内导数满足负里斯梯度方程（不要求曲线在 $[0, T]$ 外部的任意延拓在端点处具有双侧导数），并给出有限时间区间 $[0, T]$ 上的精确耗散积分等式；它**不单独断言**当 $T \to \infty$ 时收敛到全局极小值，也**不断言**负梯度流轨迹本身是测地线。
 
+连续流服从上面的耗散恒等式。下面回到 [@ex-cluster-shift-and-gradient] 第 3 步的离散更新，问一次归一化切向步究竟能取多大。
+
+::: {.theorem #thm-spherical-height-fixed-step title="球面高度的固定步长下降与二周期" lean="D5/S3/Geometry/Riemannian/SphericalHeightRetraction.universal_descent_iff D5/S3/Geometry/Riemannian/SphericalHeightRetraction.height_comparison D5/S3/Geometry/Riemannian/SphericalHeightRetraction.two_cycle_iff D5/S3/Geometry/Riemannian/SphericalHeightRetraction.critical_two_cycle D5/S3/Geometry/Riemannian/SphericalHeightRetraction.step_fixed_iff D5/S3/Geometry/Riemannian/SphericalHeightRetraction.step_geometry"}
+在实内积空间取单位高度轴 $p$。对单位点 $x$，令 $t=\langle p,x\rangle$，把 $(1+\eta t)x-\eta p$ 归一化，得到一步 $F_\eta(x)$。
+若存在与 $p$ 正交的单位方向，则在所有非极点都严格降低高度的正步长恰为 $0<\eta\le 2$。两极 $p,-p$ 固定。
+若没有正交单位方向，单位球面只有两极，对非极点的陈述自动成立。
+
+当 $\eta>2$ 时，令
+$$
+c=-\frac{1+\sqrt{1+2\eta^2}}{2\eta}.
+$$
+在非极点，若 $t<c$，一步会升高。若 $t>c$，一步会降低。高度恰在 $t=c$ 保持不变，这些点构成全部非平凡二周期。
+对任一正交于 $p$ 的单位向量 $u$，$cp+\sqrt{1-c^2}\,u$ 与 $cp-\sqrt{1-c^2}\,u$ 相互交换。
+:::
+
+::: proof
+设 $q=1-t^2$、$d=\sqrt{1+\eta^2q}$。切向增量正交于 $x$，所以未归一化的范数为 $d$，新高度为 $(t-\eta q)/d$。
+高度降幅等于 $\eta q(d+1+\eta t)/(d(d+1))$。当 $0<\eta\le 2$ 且 $-1<t<1$ 时，$d+1+\eta t>0$。
+当 $\eta>2$ 时，这一因子在负纬度上严格递增，并在 $c$ 处归零。在该纬度，归一化把垂直于 $p$ 的分量变号。
+反过来，若两点互换，它们和对方的内积相等，因而两次归一化因子相同。代回两步的高度公式可知两点的高度相同，于是非平凡二周期只能位于 $c$。
+完整证明由 Lean 内核检查。
+:::
+
 ## 12.4 赤道集中与贫瘠高原的条件 {#sec-equator-concentration-limits}
 
 既然在单颗三维球面 $S^2$ 上，无论是两角寻址、参数位移还是黎曼梯度下降都如此通畅，为什么当量子比特数 $n$ 增加到几十乃至上百时，随机初始化的深层变分量子电路却会突然撞上一片几乎处处平坦、梯度指数消失的沙漠——**贫瘠高原（barren plateau）**？

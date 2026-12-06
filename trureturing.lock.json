@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9fb4666ad1249a452534300a7f229aebbd9b3609",
-  "pinned_at": "2026-12-06T23:06:22Z",
+  "commit": "56e91681dbe1b8b096dd88e658d461c73a508d36",
+  "pinned_at": "2026-12-06T23:20:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -16175,6 +16175,58 @@
       "line": 681,
       "signature": "theorem weyl_null_screen_zero (ray : Fin 5 → FutureNullRay) (hr : Function.Injective ray) (C : Weyl4) : nullTidalSample ray C = 0 ↔ C = 0"
     },
+    "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.exact_margin": {
+      "module": "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin",
+      "name": "D5.S3.Geometry.Orthogonality.CyclicSixAxisMargin.exact_margin",
+      "kind": "theorem",
+      "statement_id": "sha256:a1be5a7afefbcfad601c104d02fab5a414e64d9b08d71a9281559e7a0614c264",
+      "line": 555,
+      "signature": "theorem exact_margin (r : ℝ) (hr : 1 ≤ r) : IsLeast (Set.range (fun x : UnitSphere => score r x.val)) (margin r) ∧ ∀ x : UnitSphere, score r x.val = margin r ↔ (r ≤ Real.goldenRatio ∧ Plane r x.val) ∨ (Real.goldenRatio ≤ r ∧ Diagonal x.val)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.golden_ratio_optimum": {
+      "module": "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin",
+      "name": "D5.S3.Geometry.Orthogonality.CyclicSixAxisMargin.golden_ratio_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:a1be5a7afefbcfad601c104d02fab5a414e64d9b08d71a9281559e7a0614c264",
+      "line": 587,
+      "signature": "theorem golden_ratio_optimum : margin Real.goldenRatio = (5 + 2 * Real.sqrt 5) / 15 ∧ StrictMonoOn margin (Set.Icc 1 Real.goldenRatio) ∧ StrictAntiOn margin (Set.Ici Real.goldenRatio) ∧ ∀ r : ℝ, 1 ≤ r → r ≠ Real.goldenRatio → margin r < margin Real.goldenRatio",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.score_isGreatest": {
+      "module": "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin",
+      "name": "D5.S3.Geometry.Orthogonality.CyclicSixAxisMargin.score_isGreatest",
+      "kind": "theorem",
+      "statement_id": "sha256:a1be5a7afefbcfad601c104d02fab5a414e64d9b08d71a9281559e7a0614c264",
+      "line": 103,
+      "signature": "theorem score_isGreatest (r : ℝ) (hr : 0 ≤ r) (x : Space) : IsGreatest (Set.range (fun i : Fin 6 => (inner ℝ x (‖axis r i‖⁻¹ • axis r i)) ^ 2)) (score r x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.strict_cap_cover_iff": {
+      "module": "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin",
+      "name": "D5.S3.Geometry.Orthogonality.CyclicSixAxisMargin.strict_cap_cover_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:a1be5a7afefbcfad601c104d02fab5a414e64d9b08d71a9281559e7a0614c264",
+      "line": 673,
+      "signature": "theorem strict_cap_cover_iff (r : ℝ) (hr : 1 ≤ r) : (∀ x : UnitSphere, ∃ i : Fin 6, (1 / 2 : ℝ) < (inner ℝ x.val (‖axis r i‖⁻¹ • axis r i)) ^ 2) ↔ 1 < r ∧ r < 2 + Real.sqrt 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Orthogonality/RationalHalfFidelity.characterization": {
       "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelity",
       "name": "D5.S3.Geometry.Orthogonality.RationalHalfFidelity.characterization",
@@ -16805,6 +16857,84 @@
       "statement_id": "sha256:d2d84f9aaaba9680028befa6be5b742d24165cea34dd02b325e023472e121c5e",
       "line": 157,
       "signature": "theorem S2_dissipation {T : ℝ} (hT : 0 < T) (V : M → ℝ) (x : ℝ → M) (hV : ContMDiff 𝕀 IR 1 V) (hx : ContMDiffOn IR 𝕀 1 x (Icc (0 : ℝ) T)) (hflow : ∀ t ∈ Icc (0 : ℝ) T, mfderivWithin IR 𝕀 x (Icc (0 : ℝ) T) t 1 = -actualGradient V (x t)) : IntervalIntegrable (fun t => ‖mfderiv IR 𝕀 x t 1‖) volume 0 T ∧ IntervalIntegrable (fun t => ‖mfderiv IR 𝕀 x t 1‖ ^ 2) volume 0 T ∧ V (x 0) - V (x T) = ∫ t in (0 : ℝ)..T, ‖mfderiv IR 𝕀 x t 1‖ ^ 2"
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightRetraction.critical_two_cycle": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightRetraction",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightRetraction.critical_two_cycle",
+      "kind": "theorem",
+      "statement_id": "sha256:503c8143f218c64d0ca35b167577a8623019e98ed896ccbd4c5636a81b1d6f02",
+      "line": 402,
+      "signature": "theorem critical_two_cycle {p u : E} (hp : ‖p‖ = 1) (hu : ‖u‖ = 1) (hpu : ⟪p, u⟫_ℝ = 0) {η : ℝ} (hη : 2 < η) : let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightRetraction.height_comparison": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightRetraction",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightRetraction.height_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:503c8143f218c64d0ca35b167577a8623019e98ed896ccbd4c5636a81b1d6f02",
+      "line": 231,
+      "signature": "theorem height_comparison {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hn : x ≠ p) (hs : x ≠ -p) {η : ℝ} (hη : 2 < η) : let t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightRetraction.step_fixed_iff": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightRetraction",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightRetraction.step_fixed_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:503c8143f218c64d0ca35b167577a8623019e98ed896ccbd4c5636a81b1d6f02",
+      "line": 110,
+      "signature": "theorem step_fixed_iff {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (η : ℝ) : step p η x = x ↔ η = 0 ∨ x = p ∨ x = -p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightRetraction.step_geometry": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightRetraction",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightRetraction.step_geometry",
+      "kind": "theorem",
+      "statement_id": "sha256:503c8143f218c64d0ca35b167577a8623019e98ed896ccbd4c5636a81b1d6f02",
+      "line": 55,
+      "signature": "theorem step_geometry {p x : E} (hx : ‖x‖ = 1) (η : ℝ) : let t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightRetraction.two_cycle_iff": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightRetraction",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightRetraction.two_cycle_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:503c8143f218c64d0ca35b167577a8623019e98ed896ccbd4c5636a81b1d6f02",
+      "line": 339,
+      "signature": "theorem two_cycle_iff {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) {η : ℝ} (hη : 0 < η) : (step p η x ≠ x ∧ step p η (step p η x) = x) ↔ 2 < η ∧ ⟪p, x⟫_ℝ = criticalHeight η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightRetraction.universal_descent_iff": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightRetraction",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightRetraction.universal_descent_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:503c8143f218c64d0ca35b167577a8623019e98ed896ccbd4c5636a81b1d6f02",
+      "line": 444,
+      "signature": "theorem universal_descent_iff {p : E} (hp : ‖p‖ = 1) {η : ℝ} (hη : 0 < η) : (∀ x : E, ‖x‖ = 1 → x ≠ p → x ≠ -p → ⟪p, step p η x⟫_ℝ < ⟪p, x⟫_ℝ) ↔ η ≤ 2 ∨ ¬ ∃ u : E, ‖u‖ = 1 ∧ ⟪p, u⟫_ℝ = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/TwoAxisFiniteRotation.moving_axis_invariance": {
       "module": "D5/S3/Geometry/TwoAxisFiniteRotation",
