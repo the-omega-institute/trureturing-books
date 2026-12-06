@@ -192,6 +192,10 @@
 
    归中使基点回到单位旋子。若直接把端点比值 $U_{xy}=a_x^{-1}a_y$ 当作边输运，闭路上的因子逐一抵消。取 $a_0=1$、$a_1=(3+4i)/5$、$a_2=(3+4j)/5$，边 $1\to 2$ 的 $k$ 分量为 $-16/25$，三角闭路却满足 $U_{01}U_{12}U_{20}=1$。单边叉乘项描述两旋子之间的相对方向。要得到时空潮汐曲率，模型需要给出能产生非平凡闭路输运的边规则。
 
+   同一个三角形也可以检验单位三球面上的列维－奇维塔边规则。沿非反足端点 $a,b$ 的最短弧，先在 $a$ 处作测地反射，再在中点作测地反射。写 $m=a+b$，两次反射的复合为 $x\mapsto m\bar a x\bar a m/\lVert m\rVert^2$。它把 $a$ 送到 $b$，在弧所在的二维平面内作最短旋转，并固定该平面的正交补。沿上述三角形正向绕一周，这个复合固定 $1,k$，把 $i$ 送到 $(15i+8j)/17$。然而 $1$ 与 $i$ 的固定轴霍普夫读数原本相同，闭路之后分别为 $i$ 与 $(161i+240j)/289$。因此，单独给出输入射线无法确定闭路的输出射线。
+
+   若另加一条制备规则，给定射线后均匀抽取相位再输运，结果就变成一个平均操作。写闭路为 $q\mapsto LqR^{-1}$，令 $c$ 为 $R^{-1}iR$ 在 $i$ 轴上的分量。相位平均消去垂直分量，使布洛赫向量先按比例 $c$ 缩放，再由 $L$ 转动。撇开最后的旋转，归一化 Choi 矩阵沿 Bell 态的特征值为 $(1+3c)/4$，其三维正交补上的特征值为 $(1-c)/4$。这个平均操作能作用于任意复合态的一侧，当且仅当 $c\ge-1/3$。把原三角形整体转到和乐轴与 $i$ 重合的位置，和乐角保持不变，$c$ 却从 $15/17$ 变为 $1$。所以即使采用均匀相位制备，和乐角也不足以确定去极化量。[有理算例与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b6f8c04a52f525737be667c02df47bdebd208d9d/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
+
    [@thm-ch34-vacuum-ppwave-weyl-focusing-and-diamond-volume] 的真空平面波提供可区分的对照。对书中的 Brinkmann 度规，取波幅 $A=3/7$，沿 $u,x$ 边长为 $2/5,5/6$ 的定向矩形平行移动，得到零方向旋转，系数为 $s=A(2/5)(5/6)=1/7$。把波幅换成 $-3/7$，系数变为 $-1/7$，平直情形 $A=0$ 给出恒等输运。模型还需从世界算符的网络数据给出一条边规则，在同一取向约定下重现这三种读数。 [有理闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/7d4944ab66d7c02c05ac657fead5b417bb08b12b/experiments/quantum-geometry/world-operator-loop-holonomy)。
 
    若闭路输运只保留洛伦兹共轭类，屏幕半转就会互换上述正负系数。有理洛伦兹助推还能把非零零旋转共轭到一列趋向恒等变换的矩阵。因此，任何连续的共轭不变标量在这一族闭路上都读取平直值。标定观察者的单位时钟向量 $T$ 和有向屏幕轴 $X$ 后，$g(X,(H-I)T)$ 才记录这一方向的有符号分量。这里 $H$ 是同一基点的闭路输运。候选边规则还须在两个端点独立换框时保持协变。 [带标架的闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/14ce1d41e7a9b8e83a7eb87d82bec1043808bd4b/experiments/quantum-geometry/world-operator-holonomy-markings)。
