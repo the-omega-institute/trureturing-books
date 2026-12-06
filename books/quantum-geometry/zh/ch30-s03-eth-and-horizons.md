@@ -163,12 +163,12 @@ $$
 
 **证据边界与配套档案（`ARGUED` / `NUM`）。** 本小节书面论证（`ARGUED`）确立朗伯 $W_{-1}$ 交叉公式、弹性下界与纯整数幂夹逼归约，桥图黄金锥纵横比 $\varphi^2$、隔项斐波那契缺陷恒等式与四割相区划分，次线性编码规模阈值，以及三项有限资源界的取等见证与间隔计数论证。外部复杂性与算法背景援引上列五篇文献；§26.3.1 与 §26.3.2 所引七条 `trureturing` 声明均在 `origin/dev` 上核对过精确类型与前提。
 
-配套计算复核（Python 数值核验与无显式导入的独立 Lean 辅助校验）均不计入本书所钉 `trureturing` 账本的定理计数，而是作为 `NUM` 证据由 `loning` 存于[议题 #1233](https://github.com/the-omega-institute/trureturing-books/issues/1233) 关联的[固化校验档案](https://gist.github.com/loning/4b941a0aed0a9fc0610e212430f8ea34/5a7e57d3b9e8723246f39529d28e4845823a6d51)：
+配套计算复核（Python 数值核验与无显式导入的独立 Lean 辅助校验）均不计入本书所钉 `trureturing` 账本的定理计数，而是作为 `NUM` 证据存于[议题 #1233](https://github.com/the-omega-institute/trureturing-books/issues/1233) 关联的[实验仓固定提交中的校验档案](https://github.com/the-omega-institute/trureturing-experiments/tree/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/eth-horizon-cone-tseitin)：
 
-- [`verify_cycle21_eth_horizon.py`](https://gist.githubusercontent.com/loning/4b941a0aed0a9fc0610e212430f8ea34/raw/5a7e57d3b9e8723246f39529d28e4845823a6d51/verify_cycle21_eth_horizon.py)：生成全部 $43$ 组在 $256$ 位与 $320$ 位工作精度下严格嵌套的 Arb 区间包络，并复核最小分母 $b$、$6084$ 组桥图四割分类、允许对 $(N, \kappa)$（$2 \le N \le 12$）的最早层调度与 $256$ 组抽象谱测试；
-- `cycle21_eth_horizon_cone_tseitin_check`（[`eth_horizon_cone_tseitin_check.lean`](https://gist.githubusercontent.com/loning/4b941a0aed0a9fc0610e212430f8ea34/raw/5a7e57d3b9e8723246f39529d28e4845823a6d51/eth_horizon_cone_tseitin_check.lean)）：核验十二条整数交叉检查（两条整幂恒等式与十条严格不等式）、$1 \le k \le 20$ 隔项斐波那契恒等式、全部 $6084$ 组桥图四割分类、四门 Tseitin 片段全部 $128$ 组赋值中 $8$ 组满足赋值与 $8$ 组输入的双射，以及 `Fin 4` 对角逃逸实例；
+- [`verify_cycle21_eth_horizon.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/eth-horizon-cone-tseitin/verify_cycle21_eth_horizon.py)：生成全部 $43$ 组在 $256$ 位与 $320$ 位工作精度下严格嵌套的 Arb 区间包络，并复核最小分母 $b$、$6084$ 组桥图四割分类、允许对 $(N, \kappa)$（$2 \le N \le 12$）的最早层调度与 $256$ 组抽象谱测试；
+- `cycle21_eth_horizon_cone_tseitin_check`（[`eth_horizon_cone_tseitin_check.lean`](https://github.com/the-omega-institute/trureturing-experiments/blob/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/eth-horizon-cone-tseitin/eth_horizon_cone_tseitin_check.lean)）：核验十二条整数交叉检查（两条整幂恒等式与十条严格不等式）、$1 \le k \le 20$ 隔项斐波那契恒等式、全部 $6084$ 组桥图四割分类、四门 Tseitin 片段全部 $128$ 组赋值中 $8$ 组满足赋值与 $8$ 组输入的双射，以及 `Fin 4` 对角逃逸实例；
 - Lean 校验文件 SHA-256：`48e94139dd220aca1c560683f284167eef1cfe2bcaad57d209d23c6bf9157571`；
-- [`SHA256SUMS`](https://gist.githubusercontent.com/loning/4b941a0aed0a9fc0610e212430f8ea34/raw/5a7e57d3b9e8723246f39529d28e4845823a6d51/SHA256SUMS)：SHA-256 为 `d5df1a06e111ac40b0c03fce8f071d7ec3d9acbea5636b90fb4fc3cdf37214dd`。
+- [`SHA256SUMS`](https://github.com/the-omega-institute/trureturing-experiments/blob/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/eth-horizon-cone-tseitin/SHA256SUMS)：SHA-256 为 `d5df1a06e111ac40b0c03fce8f071d7ec3d9acbea5636b90fb4fc3cdf37214dd`。
 
 离散布尔编码、桥图低秩割与视界尺度的定量刻画至此收束，它们共同说明全局约束的压缩瓶颈如何受控于有限维代数秩与编码尺度的精确阈值。带着这组“导向场与见证线”的定量对照，下文 [§26.4](ch30-s04-navier-stokes.md#sec-coda-navier-stokes-and-p-vs-np) 转向连续流体场，检验同一对几何角色如何在不可压缩纳维—斯托克斯方程的兰姆双向量分解与三维涡管拉伸中重现。
 
