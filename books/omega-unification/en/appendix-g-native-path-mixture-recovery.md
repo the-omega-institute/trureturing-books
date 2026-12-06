@@ -453,3 +453,41 @@ when the denominator is positive. The perturbation bound uses $|b_2|/N\le1$. At 
 For a theoretical cutoff use the explicit zero-count estimate $|N_+(t)-M(t)|\le B(t)$ for $t\ge e$, where $M(t)=t\log(t/(2\pi e))/(2\pi)$ and $B(t)=0.1038\log t+0.2573\log\log t+9.3675$. The lower bound $M(t+100)-M(t)-B(t+100)-B(t)$ exceeds $9$ at $t=e$. Its derivative is at least $100/[2\pi(t+100)]-0.3611/t-0.3611/(t+100)>0$ for $t\ge e$. Indeed, after multiplication by $t(t+100)$ the last expression is affine with positive slope and is positive at $e$. Also $M(100)-B(100)>10$, so at least one positive ordinate is within distance $100$ of every target in $[0,e]$. Reflection covers negative targets. All ideal targets in the state, clock and contact readouts have absolute value below $3767$. The largest state target is $2\pi\sqrt{6479\cdot310}\,593/1402<3767$, the clock coordinates have magnitude at most $400$, and the contact targets are below $869$. Therefore an all-zero cutoff at height $3767/w+100$ provides the required grid with $H_{\rm gap}=100$. At $w=10^{-5}$ the sufficient height is below $377000000$. The frozen RH input places these ordinates on the critical line. [Explicit zero-count bound](https://arxiv.org/abs/2107.06506)
 
 [contact phase replay](https://github.com/the-omega-institute/trureturing-experiments/blob/a69bebe2ae64da8b318473d2e732940e3e37d723/experiments/ch39-omega-research/replay/acute-hopf-contact-phase-recovery.py)
+
+## Two unsigned contact moments with noisy orbit readings
+
+For a registered acute terminal, let $p$ be its probability vector on paths. Write $O$ for the incidence matrix of complete round $SO(4)$ orbits of the four path points, and $L$ for the stacked incidence matrices of the two signed state marginals. Thus $A=[O;L]$ maps path probabilities to the three categorical distributions. Work at fixed registered category labels. For the fixed Hopf axis $i$, put $t=\langle Ui,V\rangle/310$ on integer middle-leg states and write $M$ for the two rows $t^2,t^4$. Both moments are invariant under reversal of the fibre direction.
+
+With exact categorical readings, the kernel of $A$ has dimension at most two. Each nonzero residual column is an alternating six-edge cycle of coefficients $\pm 1$, with disjoint supports when there are two columns. The basis $B_0$ therefore satisfies $B_0^{\mathsf T}B_0=6I$. For a one-column basis the squared moment gain is $\|MB_0\|_2^2/6$. For two columns it is at least $\det(MB_0)^2/(6\|MB_0\|_F^2)$, by bounding the larger squared singular value by the squared Frobenius norm. The exact minimum lower bound over the 64 terminals is $432/1428125>(1/60)^2$. Two real measurements are necessary for a uniform supplement since four terminal kernels have dimension two.
+
+### Simultaneous stability of the path law
+
+The full maps $[A;M]$ and $[16A;M]$ have smallest singular values greater than $1/230$ and $1/63$, respectively, on every terminal. For a weight $a\in\{1,16\}$, set $D=310^4$ and $P=DM$, which is an integer matrix with rows $310^2\langle Ui,V\rangle^2$ and $\langle Ui,V\rangle^4$. The corresponding integer Gram numerator is $H=(aD)^2 A^{\mathsf T}A+P^{\mathsf T}P$. Let $S=2^{40}$ and use a floating-point factorization to propose an integer lower triangular matrix $C$ at scale $S$. For $\kappa=230$ or $63$, respectively, let $s=\lceil S^2/\kappa^2\rceil/S^2+2^{-22}$. The exact replay verifies that every absolute row sum of
+$$
+H/D^2-CC^{\mathsf T}/S^2-sI
+$$
+is strictly less than $2^{-23}$. Symmetry bounds the operator norm by the largest absolute row sum. The Gram eigenvalues therefore exceed $s-2^{-23}>1/\kappa^2$.
+
+For two path laws write $x=p-p'$, $\epsilon=\|Ax\|_2$, and $\eta=\|Mx\|_2$. Both certificates apply, giving
+$$
+\|x\|_2\le\min\!\left(230\sqrt{\epsilon^2+\eta^2},\ 63\sqrt{256\epsilon^2+\eta^2}\right).
+$$
+
+### Stability of the geometric quotient
+
+Only 96 of the 27,216 orbit classes across all terminals contain two paths, and the remaining 27,120 are singletons. A terminal has at most six paired classes. Let $Q$ split each orbit total uniformly over the columns in its class, and let $B$ assign coefficients $+1,-1$ to the two columns of each pair. Then $OQ=I$, $\ker O=\operatorname{im}B$, $B^{\mathsf T}B=2I$, and $\operatorname{im}Q\perp\operatorname{im}B$. Put $W=LB$, $G=W^{\mathsf T}W$. The exact small-block identity $G(G-2I)(G-6I)=0$ gives
+$$
+W^+=\frac{13G-2G^2}{36}W^{\mathsf T}.
+$$
+Indeed the polynomial in front of $W^{\mathsf T}$ has values $0,1/2,1/6$ at the three possible eigenvalues. For $o=Ox$ and $\ell=Lx$, the orthogonal projection onto $(\ker A)^\perp$ is
+$$
+r=Qo+B\,W^+(\ell-LQo).
+$$
+It has the same categorical readings as $x$ and is orthogonal to the residual cycle space. The replay bounds $\|W^+LQ\|_F^2\le 8$ for every terminal. Together with $\|Q\|_2\le 1$, orthogonality of the two lifts, and $\|W^+\|_2\le 1/\sqrt{2}$, this gives
+$$
+\|r\|_2\le \sqrt{17}\|o\|_2+\|\ell\|_2
+       \le\sqrt{18}\sqrt{\|o\|_2^2+\|\ell\|_2^2}.
+$$
+This quotient estimate depends only on orbit totals and state marginals. The unsigned moments determine the remaining cycle coordinates.
+
+[Unsigned contact moments](https://github.com/the-omega-institute/trureturing-experiments/blob/15947812a8c0f56ecd8c594bee40639e81bc54fa/experiments/ch39-omega-research/replay/acute-heap-orbit-contact-moments.py) · [Quotient stability](https://github.com/the-omega-institute/trureturing-experiments/blob/15947812a8c0f56ecd8c594bee40639e81bc54fa/experiments/ch39-omega-research/replay/acute-heap-orbit-quotient-stability.py)

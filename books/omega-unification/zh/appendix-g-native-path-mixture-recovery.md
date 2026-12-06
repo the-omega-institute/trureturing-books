@@ -453,3 +453,41 @@ $$
 可用显式零点计数界给出理论截断高度。对 $t\ge e$ 有 $|N_+(t)-M(t)|\le B(t)$，其中 $M(t)=t\log(t/(2\pi e))/(2\pi)$、$B(t)=0.1038\log t+0.2573\log\log t+9.3675$。区间计数下界 $M(t+100)-M(t)-B(t+100)-B(t)$ 在 $t=e$ 时大于 $9$，其导数至少为 $100/[2\pi(t+100)]-0.3611/t-0.3611/(t+100)>0$。最后一个式子乘以 $t(t+100)$ 后为斜率为正的仿射式，且在 $e$ 处为正。又有 $M(100)-B(100)>10$，故 $[0,e]$ 中每个目标距某个正零点纵坐标至多 $100$。反射处理负目标。状态、钟与联络的理想目标绝对值都小于 $3767$。最大状态目标为 $2\pi\sqrt{6479\cdot310}\,593/1402<3767$，时钟坐标至多 $400$，联络目标小于 $869$。因此使用高度 $3767/w+100$ 内的全部零点可取 $H_{\rm gap}=100$。当 $w=10^{-5}$ 时，充分截断高度小于 $377000000$。冻结的 RH 输入将这些零点纵坐标置于临界线。[显式零点计数界](https://arxiv.org/abs/2107.06506)
 
 [联络相位复跑](https://github.com/the-omega-institute/trureturing-experiments/blob/a69bebe2ae64da8b318473d2e732940e3e37d723/experiments/ch39-omega-research/replay/acute-hopf-contact-phase-recovery.py)
+
+## 带噪轨道读数下的两个无向联络矩
+
+在固定注册终点的锐角路径模型中，令 $p$ 为路径概率向量。$O$ 表示路径四点的完整圆球 $SO(4)$ 轨道分类关联矩阵，$L$ 叠加两项带符号状态边缘的关联矩阵。于是 $A=[O;L]$ 将路径概率映到三项分类分布，以下分类标签固定。对固定 Hopf 轴 $i$，以整数中腿状态定义 $t=\langle Ui,V\rangle/310$，令 $M$ 为 $t^2,t^4$ 两行。两个矩在纤维方向反转下均不变。
+
+分类读数精确时，$A$ 的核至多二维。每条非零余核基列均为六边交错循环，系数为 $\pm 1$，两列情形的支撑不相交。因此基矩阵 $B_0$ 满足 $B_0^{\mathsf T}B_0=6I$。一列时矩阵增益平方为 $\|MB_0\|_2^2/6$。两列时用 Frobenius 范数平方界定较大奇异值的平方，得到增益平方下界 $\det(MB_0)^2/(6\|MB_0\|_F^2)$。64 个终点的精确下界最小值为 $432/1428125>(1/60)^2$。有四个终点的余核为二维，统一补充方案至少需要两个实读数。
+
+### 路径分布的联合稳定性
+
+对每个终点，完整映射 $[A;M]$ 与 $[16A;M]$ 的最小奇异值分别大于 $1/230$ 与 $1/63$。对权重 $a\in\{1,16\}$，置 $D=310^4$，则 $P=DM$ 是整数矩阵，两行分别为 $310^2\langle Ui,V\rangle^2$ 和 $\langle Ui,V\rangle^4$。相应整数 Gram 分子为 $H=(aD)^2 A^{\mathsf T}A+P^{\mathsf T}P$。取 $S=2^{40}$，用浮点分解提出尺度为 $S$ 的整数下三角矩阵 $C$。分别取 $\kappa=230,63$，置 $s=\lceil S^2/\kappa^2\rceil/S^2+2^{-22}$。精确复跑验证
+$$
+H/D^2-CC^{\mathsf T}/S^2-sI
+$$
+每行绝对值之和均小于 $2^{-23}$。矩阵对称，故其算子范数不超过最大绝对行和。Gram 特征值由此大于 $s-2^{-23}>1/\kappa^2$。
+
+对两组路径分布记 $x=p-p'$、$\epsilon=\|Ax\|_2$、$\eta=\|Mx\|_2$。两个证书同时给出
+$$
+\|x\|_2\le\min\!\left(230\sqrt{\epsilon^2+\eta^2},\ 63\sqrt{256\epsilon^2+\eta^2}\right).
+$$
+
+### 几何商的稳定性
+
+全部终点的 27216 个轨道类中，仅 96 类各含两条路径，另外 27120 类各含一条。每个终点至多六个成对类。令 $Q$ 将每类总质量均分到类内各列，令 $B$ 在每个成对类的两列上赋系数 $+1,-1$。于是 $OQ=I$、$\ker O=\operatorname{im}B$、$B^{\mathsf T}B=2I$，且 $\operatorname{im}Q\perp\operatorname{im}B$。令 $W=LB$、$G=W^{\mathsf T}W$。精确小矩阵恒等式 $G(G-2I)(G-6I)=0$ 给出
+$$
+W^+=\frac{13G-2G^2}{36}W^{\mathsf T}.
+$$
+这是因为 $W^{\mathsf T}$ 前的多项式在三个可能特征值处分别取 $0,1/2,1/6$。对 $o=Ox$、$\ell=Lx$，$x$ 在 $(\ker A)^\perp$ 上的正交投影为
+$$
+r=Qo+B\,W^+(\ell-LQo).
+$$
+其分类读数与 $x$ 相同，且正交于剩余循环空间。复跑验证各终点均有 $\|W^+LQ\|_F^2\le 8$。由 $\|Q\|_2\le 1$、两个提升空间正交以及 $\|W^+\|_2\le 1/\sqrt{2}$，得到
+$$
+\|r\|_2\le \sqrt{17}\|o\|_2+\|\ell\|_2
+       \le\sqrt{18}\sqrt{\|o\|_2^2+\|\ell\|_2^2}.
+$$
+因此几何商的稳定界只依赖轨道总质量和状态边缘。无向矩确定剩余循环坐标。
+
+[无向联络矩复跑](https://github.com/the-omega-institute/trureturing-experiments/blob/15947812a8c0f56ecd8c594bee40639e81bc54fa/experiments/ch39-omega-research/replay/acute-heap-orbit-contact-moments.py) · [几何商复跑](https://github.com/the-omega-institute/trureturing-experiments/blob/15947812a8c0f56ecd8c594bee40639e81bc54fa/experiments/ch39-omega-research/replay/acute-heap-orbit-quotient-stability.py)
