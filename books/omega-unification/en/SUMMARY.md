@@ -168,6 +168,7 @@
     - [Taiji Subarc Transport and Clocks](appendix-a-arc-body-taiji-subarc-clocks.md)
       - [Native Cayley right routes and their Hopf projections](appendix-a-native-cayley-projections.md)
     - [Rational Arc-Body States and Matched Clocks](appendix-a-rational-arc-clock-classification.md)
+      - [Rational Observer Frames and a Common Heap Quotient](appendix-a-rational-observer-frames.md)
     - [Matched Clocks for Physical Geodesic Right Joins](appendix-a-induced-geodesic-orthogonal-clocks.md)
       - [Genus-one families of rational waist paths](appendix-a-waist-genus-one.md)
       - [Short waist matches and rational obstructions](appendix-a-waist-short-matches.md)
