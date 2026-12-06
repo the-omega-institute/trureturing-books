@@ -1,6 +1,6 @@
 # I.4.1.1 Exact Endpoints for Complete Eleven-Sector Matching Blocks
 
-This table preserves the original Gamma lower endpoint $L_p$ and arithmetic norm upper endpoint $C_p$ for every complete matching block with $2\le p\le1072$, including the complete rounding-error-row improvements at $p=2,3$, the Hermitian diagonal refinement for $785\le p\le848$, and the complete residue rows for $849\le p\le864$, and the least integer residue ceilings for $865\le p\le880$, the sign-guarded quartic norm test for $881\le p\le896$, complete chord residue rows with staged square roots for $897\le p\le912$, and positive-diagonal weighted Schur bounds for $913\le p\le928$, and exact shifted-weight updates for $929\le p\le944$, and two exact Schur updates for $945\le p\le960$, and the original unweighted target test for $961\le p\le1072$. Every number is an exact rational. These are manual integer certificates, not Lean verification.
+This table preserves the original Gamma lower endpoint $L_p$ and arithmetic norm upper endpoint $C_p$ for every complete matching block with $2\le p\le1088$, including the complete rounding-error-row improvements at $p=2,3$, the Hermitian diagonal refinement for $785\le p\le848$, and the complete residue rows for $849\le p\le864$, and the least integer residue ceilings for $865\le p\le880$, the sign-guarded quartic norm test for $881\le p\le896$, complete chord residue rows with staged square roots for $897\le p\le912$, and positive-diagonal weighted Schur bounds for $913\le p\le928$, and exact shifted-weight updates for $929\le p\le944$, and two exact Schur updates for $945\le p\le960$, and the original unweighted target test for $961\le p\le1088$. Every number is an exact rational. These are manual integer certificates, not Lean verification.
 
 Each block has dimension $5632$, retaining the length-ten interval, all $322$ signed arithmetic terms, three primitive corrections, zero extension at both endpoints and ordered matrix products. Each $L_p$ retains the complete positive Gamma head and logarithmic tail; each $C_p$ uses complete rounded fourth-power row bounds and neighboring integer-square comparisons. See the [complete mixed lower bounds](appendix-b-cm-five-sector.md) for the proof, integer-width conditions and weighted form domain.
 
@@ -77,32 +77,34 @@ A common envelope can lose dependence on the carrier. With $D=P=1$, the scalar c
 
 The original unweighted target test passes all $90112$ rows for $1025\le p\le1040$. Complete production covers $253800448$ upper-triangle entries, supplemented by independently recomputed arbitrary-precision samples of $9680$ first-square and $80$ fourth-power entries, including interior positions and both finite endpoints. These samples are not an independent complete numerical replay. All $322$ signed terms, three primitive corrections, ordered endpoint products, conjugation-compatible truncation toward zero, integer width guards before products and accumulation, and arbitrary-precision quartic gates remain intact. Every Gamma lower endpoint retains $64$ positive terms, the complete integral tail and an independent fifty-term rational logarithm enclosure with explicit remainder. See the [original sources, complete row receipts and common-envelope proof](https://github.com/the-omega-institute/trureturing-experiments/tree/a53bf032932cd5a5c106ea2a25a2e5368fe69986/experiments/cm-eleven-sector/p1025-1040). These are manual certificates (`ARGUED`), without Lean verification.
 
-**Keep both suppliers from the same scalar row.** Taking separate maxima discards dependence between rows. Let $Q,R,U$ be Hermitian complex matrices on a nonempty finite index set, with $D,P>0$ and $D^2Q^2=PR+U$. Let $B_i,H_i\ge0$ bound twice the absolute sums in row $i$ of $R^2,U$ respectively. If $r\ge0$ satisfies the following sign-guarded quartic conditions at every row, then the complex Euclidean operator norm satisfies $\|Q\|\le r/D$:
+**One weighted gate preserves both suppliers in every row.** Let $Q,R,U$ be Hermitian complex matrices on a nonempty finite index set, with $D,P>0$ and $D^2Q^2=PR+U$. Let $M$ be symmetric and entrywise nonnegative, with $M_{ij}\ge2|(R^2)_{ij}|$, and let $H_i\ge2\sum_j|U_{ij}|$. Choose one positive weight vector $w$ and $r\ge0$. If every row satisfies the following conditions, then $\|Q\|\le r/D$ in the original complex Euclidean norm:
 
 $$
 \begin{aligned}
-d_i&:=2r^2-H_i\ge0,\qquad d_i^2\ge2B_iP^2,\\
-c_i&:=d_i/(2P)\ge0,\qquad C:=\operatorname{diag}(c_i).
+a_i&:=\sum_j M_{ij}w_j,\qquad d_i:=2r^2-H_i\ge0,\\
+d_i^2w_i&\ge2P^2a_i,\qquad
+c_i:=d_i/(2P)\ge0,\quad C:=\operatorname{diag}(c_i).
 \end{aligned}
 $$
 
-Apply the previously cited complex quadratic-row estimate to $R^2,U$, with coefficients $a_i=\overline{x_i}$, scaling vector one and row weights $B_i/2,H_i/2$ respectively. Hermitian symmetry and the quartic conditions give
+The first inequality below follows by expanding a nonnegative square. Multiply by $M_{ij}$ and exchange the symmetric finite double sum. Equivalently apply the previously cited frozen complex quadratic-row estimate to $R^2$, using coefficients $a_i=\overline{x_i}$, scaling vector $w$ and energy weights $c_i^2$; apply it to $U$ with unit scaling and energy weights $H_i/2$. For every complex vector $x$ this gives
 
 $$
 \begin{aligned}
-\|Rx\|^2&\le\sum_i(B_i/2)|x_i|^2\le\|Cx\|^2,\\
+2|x_i||x_j|&\le(w_j/w_i)|x_i|^2+(w_i/w_j)|x_j|^2,\\
+\|Rx\|^2&\le\frac12\sum_i(a_i/w_i)|x_i|^2\le\|Cx\|^2,\\
 \operatorname{Re}(x^*Ux)&\le\sum_i(H_i/2)|x_i|^2.
 \end{aligned}
 $$
 
-To prove that $C-R$ is positive semidefinite, suppose otherwise. The finite Hermitian spectral theorem gives a negative eigenvalue $\mu<0$ and a nonzero eigenvector $v$. Then $Rv=Cv-\mu v$, so
+To prove $R\le C$, suppose $C-R$ has a negative eigenvalue $\mu<0$ with nonzero eigenvector $v$. Then $Rv=Cv-\mu v$ and
 
 $$
 \|Rv\|^2-\|Cv\|^2
 =\mu^2\|v\|^2-2\mu\sum_i c_i|v_i|^2>0.
 $$
 
-This contradicts the preceding inequality, hence $R\le C$. No commutation of $R,U,C$ is required. Taking real parts in the quadratic decomposition yields
+This contradicts $\|Rv\|\le\|Cv\|$. No commutation of $R,U,C$ is required. The exact Hermitian decomposition now gives
 
 $$
 \begin{aligned}
@@ -112,13 +114,20 @@ D^2\|Qx\|^2
 \end{aligned}
 $$
 
-Since $D>0,r\ge0$, nonnegative square comparison proves the claim, including $x=0$; an empty index set is separately trivial. Thus $D^2\|Q\|^2\le\max_i[H_i/2+P\sqrt{B_i/2}]$, and the paired quartic conditions exactly characterize this scalar supplier bound being at most $r^2$. The least nonnegative integer root $k_{\rm pair}$ is the maximum of the individual row roots. It is no larger than the original root obtained by first taking $B_*:=\max_iB_i,H_*:=\max_iH_i$ separately. Weak equality is allowed at both gates; rejection gives neither a lower bound for the true norm nor a negative vector.
+Comparing nonnegative squares proves the claim, including $x=0$; an empty index set is separately trivial. A zero $d_i$ is allowed: the gate forces $a_i=0$, and $M\ge0,w>0$ force that entire row of $M$ to vanish. For integral native suppliers and positive integer weights, rational targets have the entirely integral form
 
-The row bound is sharp in the abstract supplier class: take $R=\operatorname{diag}(\sqrt{B_i/2})$, $U=\operatorname{diag}(H_i/2)$ and $Q=D^{-1}\operatorname{diag}(\sqrt{P\sqrt{B_i/2}+H_i/2})$ to attain the maximum. This asserts no sharpness under the actual truncation and Toeplitz constraints. An exact strict-improvement example is $D=P=1,Q=I_2,R=\operatorname{diag}(0,1),U=\operatorname{diag}(1,0)$. The row suppliers are $(B,H)=(0,2),(2,0)$: the paired gate accepts $k=1=\|Q\|$, whereas the original rectangular envelope requires $k=2$.
+$$
+z_i:=2n^2-H_i e^2\ge0,\qquad
+z_i^2w_i\ge2P^2e^4a_i,\qquad r=n/e,\quad n\ge0,\ e>0.
+$$
+
+Both sign guards are essential. Weights are fixed before checking the whole gate; taking coordinatewise minima from different witnesses is invalid. These auxiliary Schur weights change neither the vector norm nor the global Gamma form domain. Unit weights recover the paired supplier $D^2\|Q\|^2\le\max_i[H_i/2+P\sqrt{B_i/2}]$, where $B_i=\sum_jM_{ij}$. Replacing both rows by separate maxima recovers the original rectangular bound. For fixed witnesses, the least accepted integer is the maximum of the individual row roots. Weak equality is allowed, and rejection gives neither a true norm lower bound nor a negative vector.
+
+The recovered unit-weight row bound is sharp in the abstract supplier class: take $R=\operatorname{diag}(\sqrt{B_i/2})$, $U=\operatorname{diag}(H_i/2)$ and $Q=D^{-1}\operatorname{diag}(\sqrt{P\sqrt{B_i/2}+H_i/2})$ to attain the maximum. This asserts no sharpness under the actual truncation and Toeplitz constraints. An exact strict-improvement example is $D=P=1,Q=I_2,R=\operatorname{diag}(0,1),U=\operatorname{diag}(1,0)$. The row suppliers are $(B,H)=(0,2),(2,0)$: the paired gate accepts $k=1=\|Q\|$, whereas the original rectangular envelope requires $k=2$.
 
 For the actual CM blocks, $Q=Q_{\rm int}/D$, $D=2^{20}$ and $P=2^{28}$, while the proof uses the integer matrix $R=\operatorname{trunc}(Q_{\rm int}^2/P)$. The physically normalized rounded square is $R/E$, where $E=4096$ and $D^2=PE$. The complete fourth-power row suppliers bound $R^2$, not $(R/E)^2$. Truncation toward zero respects conjugation, making $R,U=Q_{\rm int}^2-PR$ Hermitian. The original `fourth_rows` and `residue_rows` share index $11i+s$ and must be paired row by row, without sorting either array independently. This postprocessor produces no new matrix or row.
 
-Coefficients and complex products use signed $64$-bit integers, and first-square row sums use $128$-bit integers; the fourth-power check $8n^2M_R^2<2^{61}$ also covers the complete chord row sums, where $n=5632$ and $M_R$ is the largest absolute component of $R_p$. All norms here are complex Euclidean operator norms; the final ceiling is checked by integer squared inequalities. The 1071 complete fourth powers cover $6031872$ scalar rows and $16988767488$ upper-triangle entries, with integer ranges checked before products, endpoint updates and row-sum accumulation. Arbitrary-precision integers independently check $647955$ first-square entries and $5355$ fourth-power entries, including interior positions and both endpoints; these independent entry checks supplement the complete row-sum computation. The smallest certified matching lower bound in the table occurs at $p=3$, whose receipt gives $B_3=418788713682$ and $r_3=457597$, hence $\min_{2\le p\le1056}(L_p/2-C_p)=L_3/2-C_3=2057305236341/409600000000$, and $L_3/2-C_3-149240179/125000000=7679543057719/2048000000000>0$.
+Coefficients and complex products use signed $64$-bit integers, and first-square row sums use $128$-bit integers; the fourth-power check $8n^2M_R^2<2^{61}$ also covers the complete chord row sums, where $n=5632$ and $M_R$ is the largest absolute component of $R_p$. All norms here are complex Euclidean operator norms; the final ceiling is checked by integer squared inequalities. The 1087 complete fourth powers cover $6121984$ scalar rows and $17242567936$ upper-triangle entries, with integer ranges checked before products, endpoint updates and row-sum accumulation. Arbitrary-precision integers independently check $657635$ first-square entries and $5435$ fourth-power entries, including interior positions and both endpoints; these independent entry checks supplement the complete row-sum computation. The smallest certified matching lower bound in the table occurs at $p=3$, whose receipt gives $B_3=418788713682$ and $r_3=457597$, hence $\min_{2\le p\le1088}(L_p/2-C_p)=L_3/2-C_3=2057305236341/409600000000$, and $L_3/2-C_3-149240179/125000000=7679543057719/2048000000000>0$.
 
 Set $C_p^{\rm pair}=k_{{\rm pair},p}/D+\delta_{11}$ and retain the original $C_p$. The true Gamma diagonal is strictly above $L_p/2$, so the true matching quotient is strictly above $L_p/2-C_p^{\rm pair}$. Alternatively set $r=D(L_p/2-\delta_{11}-T_0)>0$ and check the same quartics row by row. Weak equality preserves strictness of the true matching quotient, but does not make the numerical endpoint itself strict. Take the minimum endpoint over a finite carrier family, reflect by conjugation, and subtract $\ell_{11}$ once for the entire vector. Infinite closure still requires the original Gamma weighted form domain and finite-carrier form core.
 
@@ -187,6 +196,52 @@ s_{\max}-s_{\rm rect}&>\frac{5277351}{536870912}.
 $$
 
 Both brackets have width $1/4294967296$. The paired upper factor is first rejected at $p=1060$, zero-based scalar row $5625$. All $90112$ complete row pairs participate; direct rational comparisons of both boundary factors total $180256$ checks, supplemented by an independent review of selected boundaries and endpoints. These postprocessors produce no new matrices. Original production covers $253800448$ upper-triangle entries; independent arbitrary-precision direct products sample only $9680$ first-square and $80$ fourth-power entries, including both endpoints, and are not an independent complete replay. All $322$ signed terms, three primitive corrections, ordered products, complex chords and integer-width guards remain. Each Gamma lower endpoint retains $64$ positive terms, the complete integral tail and an independent fifty-term rational logarithm enclosure with explicit remainder. The relative-factor criterion and actual suppliers still need separate formalization. This is a manual argument (`ARGUED`), not yet compiled in Lean. See the [original sources, complete row receipts and relative-supplier proof](https://github.com/the-omega-institute/trureturing-experiments/tree/be4d4e175e4da06f48ef564bab7ffe01346a068c/experiments/cm-eleven-sector/p1057-1072).
+
+**Strict comparison feasibility and weak norm acceptance are different.** For positive $d_i$, apply the finite nonnegative-matrix polynomial criterion in the [preceding appendix](appendix-b-cm-five-sector.md) after scaling each row, rather than taking a common threshold:
+
+$$
+\begin{aligned}
+\theta_i&:=d_i^2/(2P^2)>0,\quad\Theta:=\operatorname{diag}(\theta_i),\quad A:=\Theta^{-1}M,\\
+\exists w>0:\ Mw<\Theta w
+&\quad\Longleftrightarrow\quad\exists m\ge1:\ A^m\mathbf1<\mathbf1\\
+&\quad\Longleftrightarrow\quad L:=\Theta-M\text{ is positive definite}.
+\end{aligned}
+$$
+
+For the first equivalence, $Mw<\Theta w$ is exactly $Aw<w$; the existing telescoping proof gives $w=\sum_{j=0}^{m-1}A^j\mathbf1\ge\mathbf1$ in the reverse direction. If $A=G/q$ with integral $G$ and positive integer $q$, use $v_m=\sum_{j=0}^{m-1}q^{m-1-j}G^j\mathbf1$, so $(qI-G)v_m=q^m\mathbf1-G^m\mathbf1$. A common denominator can be large; no running-time gain is claimed.
+
+For the second equivalence, weighted symmetric rows give $x^{\mathsf T}Lx\ge\sum_i(\theta_i-(Mw)_i/w_i)x_i^2>0$ for $x\ne0$. Conversely positive definiteness makes $L$ invertible; solve $Lw=\mathbf1$. Set $u_i=\max(-w_i,0)$ and $v_i=\max(w_i,0)$, so $w=v-u$ with disjoint supports. Nonpositive off-diagonal entries give $u^{\mathsf T}Lv\le0$. If $u\ne0$, then $0\le u^{\mathsf T}\mathbf1=u^{\mathsf T}Lv-u^{\mathsf T}Lu<0$, a contradiction. Thus $w\ge0$. If $w_i=0$, the $i$th equation has left side $-\sum_{j\ne i}M_{ij}w_j\le0$, again impossible. Hence $w>0$ and $Mw=\Theta w-\mathbf1<\Theta w$. Rational data give a rational solution and, after a common positive scaling, integer weights. This uses one rational linear system, without Perron theory or a commutation assumption.
+
+Handle zero thresholds directly as zero rows. Positive semidefiniteness does not replace positive definiteness for strict feasibility: a Laplacian may have only the weak witness $L\mathbf1=0$. Likewise $A=I$ has weak feasible weights but every polynomial residual is zero. A failed degree is inconclusive. For $M=\left(\begin{smallmatrix}0&4\\4&0\end{smallmatrix}\right)$ and $\theta=(1,25)$, $A\mathbf1=(4,4/25)$ fails but $A^2\mathbf1=(16/25,16/25)<\mathbf1$; $w=(5,29/25)$ works. The integer version $q=25,G=\left(\begin{smallmatrix}0&100\\4&0\end{smallmatrix}\right),v_2=(125,29)$ gives residual $(225,225)>0$.
+
+A dual obstruction is $y\ge0,y\ne0$ with $M^{\mathsf T}y\ge\Theta y$; multiplying any strict row inequality by $y$ gives a contradiction. This excludes the comparison certificate only. In dimension three, $R=3I-J$ and $Q^2=R$ have $\|Q\|^2=3$, while $M=2|R^2|$ has row sums $24$. At $H=0,r=9/5$, $\theta=2r^4<24$ excludes even weak weights by their minimum coordinate, although $3<r^2$. No negative native CM vector follows.
+
+Later polynomial actions require new complete matrix actions. Let $J$ be the all-ones matrix, $v=(1,-2,1)$, $w=(1,2,3)$ and $M_\pm=4J\pm vv^{\mathsf T}$. These symmetric nonnegative matrices have the same $M_\pm\mathbf1=12\mathbf1$ and $M_\pm w=24\mathbf1$. For $\Theta=\operatorname{diag}(1,2,3)$ their $(\Theta^{-1}M_\pm)^2\mathbf1$ nevertheless differ by $8\Theta^{-1}v$. Saved row totals and one weighted action do not determine higher degrees.
+
+**The same weights can improve the paired gate.** Take $D=P=1$, $R=\left(\begin{smallmatrix}1&2\\2&4\end{smallmatrix}\right)$, $U=\operatorname{diag}(1/2,0)$ and $Q=(R+U)^{1/2}$. Then $M=\left(\begin{smallmatrix}10&20\\20&40\end{smallmatrix}\right)$, $H=(1,0)$ and the diagonal rule gives $w=(3,5)$, with $Mw=(130,260)$. At $r=7/3$, $d=(89/9,98/9)$ passes the weighted paired gate. Unit weights fail since $(98/9)^2<120$; taking the common weighted ratio $52$ and common residue $1$ fails since $(89/9)^2<104$. This is an abstract Hermitian example, not a native CM carrier. Retain the unit fallback: the [diagonal-weight counterexample](appendix-b-cm-five-sector.md) has unweighted maximum $8$ and diagonal-weight maximum $10$; at $H=0,r=29/20$ only the unit witness passes.
+
+For $1073\le p\le1088$, the original unweighted, unit-paired and diagonal-weight paired roots are retained separately below. Each new selected root is the minimum of the two complete paired witnesses, and here the diagonal witness wins in all sixteen blocks. This asserts leastness for those fixed witnesses, not optimality over all positive weights. Both band minima occur at $p=1080$: the original floor is $282796523440057/43008000000000>657/100$, the unit-paired floor is $8839830505451/1344000000000$, and the weighted floor is $77599876465483/10752000000000>36/5$. The respective exact gains are $672987/1048576$ over the original and $167771/262144$ over unit pairing. All original endpoints and stronger historical bands remain intact; the prefix stays $>17/20$.
+
+| $p$ | $k_p$ | $k_{{\rm pair},p}$ | $k_{{\rm weighted},p}$ |
+| ---: | ---: | ---: | ---: |
+| $1073$ | $10691020$ | $10688315$ | $10086930$ |
+| $1074$ | $10977862$ | $10975853$ | $10183078$ |
+| $1075$ | $10889926$ | $10887862$ | $10156723$ |
+| $1076$ | $10598265$ | $10596164$ | $9991739$ |
+| $1077$ | $10760945$ | $10758635$ | $10284832$ |
+| $1078$ | $10822329$ | $10820052$ | $10287061$ |
+| $1079$ | $10675142$ | $10672842$ | $10195238$ |
+| $1080$ | $11304401$ | $11302498$ | $10631414$ |
+| $1081$ | $10588070$ | $10585861$ | $10007505$ |
+| $1082$ | $10939964$ | $10937950$ | $10462075$ |
+| $1083$ | $10880176$ | $10878035$ | $10147544$ |
+| $1084$ | $10772013$ | $10769604$ | $10298760$ |
+| $1085$ | $10860035$ | $10857921$ | $10216036$ |
+| $1086$ | $10926606$ | $10924438$ | $10346484$ |
+| $1087$ | $11166409$ | $11164385$ | $10593862$ |
+| $1088$ | $10755721$ | $10753739$ | $10232702$ |
+
+The producer derives $w_i=\max(1,\lceil\sqrt{\sum_j|R_{ij}|^2}\rceil)$ before the same upper-triangle fourth-power pass. This adds one diagonal-product pass, not another full matrix product. All $90112$ original and weighted rows and $253800448$ upper-triangle entries are retained, with paired residue indices unchanged. Before signed $128$-bit accumulation, the complete conservative row bound times the largest weight is checked below $2^{126}$; the original signed $64$-bit product guards remain. Python independently reconstructs every diagonal weight from the saved matrices. Independent arbitrary-precision products sample $9680$ first-square and $80$ fourth-power entries, including both endpoints; these are not an independent full replay. All $322$ signed terms, primitive corrections, ordered endpoints and full Gamma tails remain. The [original sources, full row receipts and unified proof](https://github.com/the-omega-institute/trureturing-experiments/tree/7334b560c14eff642bb0cb7dc2e1962e9c5cf16b/experiments/cm-eleven-sector/p1073-1088) include $11872$ exact finite diagnostic assertions. The general Hermitian proof, strict comparison reductions and native suppliers remain manual and uncompiled in Lean; no native inverse solve, full weight optimization is claimed.
 
 | $p$ | $L_p$ | $C_p$ | $p$ | $L_p$ | $C_p$ |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -726,6 +781,14 @@ Both brackets have width $1/4294967296$. The paired upper factor is first reject
 | $1067$ | $2162813711/50000000$ | $10770513/1048576$ | $1068$ | $43258147757/1000000000$ | $11037667/1048576$ |
 | $1069$ | $2163000977/50000000$ | $11108223/1048576$ | $1070$ | $43261889573/1000000000$ | $11244835/1048576$ |
 | $1071$ | $43263757859/1000000000$ | $10928545/1048576$ | $1072$ | $43265624401/1000000000$ | $11034431/1048576$ |
+| $1073$ | $43267489203/1000000000$ | $5403953/524288$ | $1074$ | $10817338067/250000000$ | $2773687/262144$ |
+| $1075$ | $43271213599/1000000000$ | $2751703/262144$ | $1076$ | $43273073199/1000000000$ | $10715151/1048576$ |
+| $1077$ | $338085399/7812500$ | $10877831/1048576$ | $1078$ | $43276787221/1000000000$ | $10939215/1048576$ |
+| $1079$ | $2704915103/62500000$ | $2698007/262144$ | $1080$ | $21640247179/500000000$ | $11421287/1048576$ |
+| $1081$ | $43282345353/1000000000$ | $2676239/262144$ | $1082$ | $10821048659/250000000$ | $5528425/524288$ |
+| $1083$ | $10821510553/250000000$ | $5498531/524288$ | $1084$ | $21643944041/500000000$ | $10888899/1048576$ |
+| $1085$ | $173158929/4000000$ | $10976921/1048576$ | $1086$ | $43291574719/1000000000$ | $2760873/262144$ |
+| $1087$ | $10823353873/250000000$ | $11283295/1048576$ | $1088$ | $10823813643/250000000$ | $10872607/1048576$ |
 
 To use this table, first form the matching difference $L_p/2-C_p$ at the same carrier, take its minimum over the selected carriers, and then subtract the complete crossing loss $1435648021/344064000$ once. The minimum on $913\le|p|\le928$ is at boundary carrier $p=913$ and gives $303199407416791/43008000000000>7$ after that debit. The minimum on $897\le|p|\le912$ occurs at interior carrier $p=910$; the minimum on $881\le|p|\le896$ occurs at interior carrier $p=889$; the minimum on $865\le|p|\le880$ occurs at interior carrier $p=872$; the minimum on $849\le|p|\le864$ occurs at boundary carrier $p=849$; the minimum on $833\le|p|\le848$ occurs at interior carrier $p=841$; the minimum on $817\le|p|\le832$ occurs at interior carrier $p=822$; the minimum on $801\le|p|\le816$ occurs at interior carrier $p=802$; the minimum on $785\le|p|\le800$ occurs at boundary carrier $p=785$; the minimum on $769\le|p|\le784$ occurs at interior carrier $p=771$; the minimum on $753\le|p|\le768$ occurs at interior carrier $p=758$; the minimum for $737\le|p|\le752$ occurs at interior carrier $p=750$; the minimum for $721\le|p|\le736$ remains at $p=735$, while $705\le|p|\le720$ retains its minimum at $p=715$, and the preceding band $689\le|p|\le704$ retains its minimum at $p=689$; the two preceding bands $673\le|p|\le688$, $657\le|p|\le672$ retain their minima at $p=675$, $p=669$, respectively, and the cumulative prefix still has its minimum at $p=3$. On $945\le|p|\le960$, the minimum is at $p=952$ and gives $42512122945331/5376000000000>79/10$ after one debit; the preceding $p=932$ floor $>15/2$ on $929\le|p|\le944$ is unchanged. On $961\le|p|\le976$, the minimum is at $p=961$ and gives $71438952594661/10752000000000>33/5$ after one debit; the stronger preceding floor $>79/10$ on $945\le|p|\le960$ is unchanged. The table does not replace the analytic Gamma, compression and crossing-operator suppliers.
 
