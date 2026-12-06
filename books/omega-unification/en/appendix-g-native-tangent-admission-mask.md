@@ -286,3 +286,29 @@ $$
  (n+1)b_{n+1}=c(n+1/2)b_n+dn b_{n-1}.
 $$
 Also $a_0=1$ and $a_{n+1}=a_n(1-1/(2n+2))$. Since $|b_n(c)|\le a_n\le1$, the remaining positive sum after $N$ terms is at most $c^{N+1}/[(1-c)(1-c^2)]$. To obtain the stated interval, use the rational $\sqrt6$ bracket and the outward grids of the fourteen-pair calculation. For each pair stop as soon as that tail bound is below $10^{-10}$, which occurs before $4096$ terms for all twenty-eight pairs. Adding their intervals gives the stated enclosure.
+
+### The phase price as an arithmetic resolvent {#ou-native-joint-phase-price-resolvent}
+
+Keep unit prices and isotropic tangents conditional on every occurrence. Let $\Delta_n$ be the difference between the optimal expected spends truncated at $n$ for the joint task and for the tangent task alone. Write $G=\sum_{i<j}C(|\langle V_i,V_j\rangle|)$. The phase price under the width-$1/2$ signed occurrence law is the scalar
+$$
+ M=\frac{\mathcal L(1/\sqrt2)+\mathcal L(1+1/\sqrt2)}{\sqrt2\,\mathcal L(1)},
+ \qquad \mathcal L(s)=\frac{\xi'(s)}{\xi(s)} .
+$$
+It controls the finite-budget difference through
+$$
+ \Delta_n=M-\frac{m\sqrt{\pi}\,M}{2\sqrt n}+\frac{GM}{n}+o(n^{-1}).
+$$
+
+By the total-budget theorem, $\Delta_n=\mathbb E[\min(J+K,n)-\min(K,n)]$. The summand before averaging is $\sum_{j=0}^{J-1}\mathbf 1_{\{K+j<n\}}$. Conditional on the occurrence, the deficiency relative to $\mathbb E J=1/(1-r)$ is $\sum_{j\ge0}r^j\overline F_{n-1-j}$, where $\overline F_k=\mathbb E_T F_k(T)$ and $\overline F_k=1$ for $k<0$. The geometric weights have a bounded first moment uniformly over the occurrence law, since $r\le1/2$. Inserting the two-term expansion and splitting the sum at $j=n/2$ gives the displayed formula with $M=\mathbb E[1/(1-r)]$. All units are requested accepted pairs or tangent copies.
+
+To evaluate $M$, use the full signed law $p_o=A/(\gamma_o^2+1/4)$, with $A=1/(2\mathcal L(1))$. The frozen critical-line input gives $\mathcal L(1/2+a)=\sum_o a/(\gamma_o^2+a^2)$ for real $a>0$, with analytic multiplicities. Both real evaluation points in the paired resolvent are zero-free. The identity follows by subtracting the logarithmic derivatives of the Hadamard product at $1/2+a$ and $1/2-a$, and using the functional equation. At $a=1/2$ it gives the stated normalization. [Signed occurrence law](appendix-g-conditional-li-history.md#conditional-li-score) · [Paired normalized resolvent](lean:D5/S3/Zeros/Resolvent/XiNormalizedResolvent.xi_reading_normalized_resolvent_hasSum)
+
+Let $\alpha=(\sqrt2-1)/2$ and $\beta=(\sqrt2+1)/2$. Since $u_o=\gamma_o/(\gamma_o^2+1/4)$, the summand of $M=\sum_o 2p_o/(1+u_o^2)$ is
+$$
+ \frac{2A(\gamma_o^2+1/4)}
+      {(\gamma_o^2+\alpha^2)(\gamma_o^2+\beta^2)}
+ =
+ \sqrt2 A\left(\frac{\alpha}{\gamma_o^2+\alpha^2}
+               +\frac{\beta}{\gamma_o^2+\beta^2}\right).
+$$
+The series are absolutely convergent. Substituting the two resolvent values yields $M$.
