@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cf9d195ed48e1e8ade87ac1bed33451ede4737a8",
-  "pinned_at": "2026-12-06T07:30:43Z",
+  "commit": "1c69938bb64939cc560ecfad2134d46401fc0eea",
+  "pinned_at": "2026-12-06T08:23:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13116,6 +13116,19 @@
       "statement_id": "sha256:31c240ed3c8268703393f8955274a1cebf3bad29136cdd1ae446827634bd1f7a",
       "line": 382,
       "signature": "theorem poynting_le_energy_density (E B : V3) : Real.sqrt (spatialNormSq (spatialCross E B)) ≤ energyDensity E B ∧ (Real.sqrt (spatialNormSq (spatialCross E B)) = energyDensity E B ↔ spatialNormSq E = spatialNormSq B ∧ spatialDot E B = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/NestedShell/MassCurvature.exterior_curvature": {
+      "module": "D5/S3/Geometry/Lorentz/NestedShell/MassCurvature",
+      "name": "D5.S3.Geometry.Lorentz.NestedShell.MassCurvature.exterior_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:36f74d116220c9ccc475a02130456c1edf637d8d187761d9e173446a35f0ea3a",
+      "line": 208,
+      "signature": "theorem exterior_curvature (c : ℝ) (i : Stack) (ho : Ordered c i) (hp : PositiveOuterRoots c i) : deriv (deriv (exterior c i)) 0 ≤ 0 ∧ (deriv (deriv (exterior c i)) 0 = 0 ↔ ¬Active i)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
