@@ -1,0 +1,42 @@
+name: Recompute book three-query certificates
+on:
+  push:
+    branches: [ci/8407-oci-evidence]
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 2ffb202abdc2605da48b792efcb40446cbcfe7fa
+          persist-credentials: false
+      - name: Run declared preparation and all four certificate verifiers
+        run: |
+          set -euo pipefail
+          for op in prepare execute; do
+            python3 - "$op" <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          config = json.loads(Path('.chrono-harness/filemap.project.json').read_bytes())
+          action, = [s['actions'][sys.argv[1]] for s in config['scripts'] if sys.argv[1] in s['actions']]
+          print(action['operation'], flush=True)
+          subprocess.run([action['tool'], *action['argv']], check=True)
+          PY
+          done
+      - name: Check that a different wheel digest or mutable image is rejected
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          lock = Path('docs/project/native-three-query/requirements.txt')
+          lock.write_text(re.sub(r'sha256:[0-9a-f]{64}', 'sha256:' + '0' * 64, lock.read_text()))
+          PY
+          if sh docs/project/native-three-query/replay.sh verify > "$RUNNER_TEMP/changed-wheel" 2>&1; then exit 1; fi
+          grep -F 'THESE PACKAGES DO NOT MATCH THE HASHES' "$RUNNER_TEMP/changed-wheel"
+          echo 'ghcr.io/the-omega-institute/trureturing-books-toolchain:latest' > .chrono-harness/ci/book-runtime-image
+          if sh docs/project/native-three-query/replay.sh prepare > "$RUNNER_TEMP/changed-image" 2>&1; then exit 1; fi
+          grep -F 'requires a content-addressed book runtime image' "$RUNNER_TEMP/changed-image"
