@@ -1107,9 +1107,7 @@ SCENES.transformer = S => {
     const b = DATA.book, f = DATA.film;
     txt(`${b.code} · ${b.title.zh} · ${b.title.en}`, W / 2, 222, { size: 18, fam: F.zh, w: 700, align: 'center', c: C.cyan, a: lg });
     txt(`${f.title_zh} · ${f.title}`, W / 2, 262, { size: 28, fam: F.zh, w: 900, align: 'center', c: C.white, a: lg, ab: 1 });
-    const y = leanList(W / 2, 312, lg, { align: 'center', size: 15, gap: 31 });
-    const pin = DATA.pin || {};
-    if (pin.commit) txt(`github.com/${pin.repo} @ ${pin.commit.slice(0, 12)}`, W / 2, y - 6, { size: 15, fam: F.mono, w: 700, align: 'center', c: C.dim, a: lg, ls: 1 });
+    leanList(W / 2, 312, lg, { align: 'center', size: 15, gap: 31 });
   }
 };
 
