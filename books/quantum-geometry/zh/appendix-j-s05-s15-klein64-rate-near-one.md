@@ -116,7 +116,7 @@ $$
 
 对 $0<\varepsilon\le2^{-10}$：$\bar\sigma_0\le-0.2133$（$\bar\sigma_1-L$、$\sum_{j\le4}\bar a_j$ 的上界与 $0.013\,\varepsilon N$ 的上界 $0.013\,\varepsilon(L+1.42+\log_2(L+5.74))$ 都随 $\varepsilon$ 递增，换成它们在 $2^{-10}$ 处的值；$5\le j<j_*$ 的 $\bar a_j$ 都大于 $0.013\,\varepsilon$，每拍至少减半，和不超过 $2\bar a_5$，也换成 $2^{-10}$ 处的值；合计是 $-0.21330\ldots$），又 $\Pi\ge1$，所以最后一项不超过 $24\cdot(-0.2133)$；$\bar\sigma\le L$ 给出 $\beta_*\le0.3\,\varepsilon L/(1-1.0997\,\varepsilon)$；把 $N$ 换成上界 $L+1.42+\log_2(L+5.74)$ 之后，$L(\Pi-1)$ 展开的每一项都是正的，且在 $L\ge10$ 上随 $L$ 递减（把两个分母展开成几何级数之后，每一项是 $\varepsilon^p$（$p\ge1$）乘以一个正常数与至多 $p+1$ 个因子，每个因子是 $L$ 或 $L+1.42+\log_2(L+5.74)$；$L\ge10$ 时这些因子之积的对数导数不超过 $0.1\,(p+1)\le0.2\,p<p\ln2$），所以在 $L=10$ 处取最大。合起来 $\mathcal C(\varepsilon)\le52.781\le53$。直接算出的 $\mathcal C(\varepsilon)$ 在 $\varepsilon=2^{-10}$ 处最大，是 $52.7157\ldots$，$\varepsilon\to0$ 时趋于 $51.2189\ldots$。
 
-$53$ 不是最优的常数：第 2 节在有限个 $\varepsilon$ 上把它降到 $4.575$，J.5.16 第 3 节在整个 $0<\varepsilon\le2^{-10}$ 上把它降到 $5.290$，$\varepsilon\to0$ 时降到第 3 节形式渐近的常数 $C_0=2.1746\ldots$ 加周期项。差距来自证明里的粗估：填充的缺口取 $3.71\,\varepsilon$（最优的是约 $2.6083\,\varepsilon$），因为引理 3 (a) 把填充每拍对 $x=-\ln a$ 的拖累估为 $1.41\,\varepsilon$，而在 $a$ 接近 $1$ 时真实的值是 $0.3\,\varepsilon$；另有留给角度的余量 $\varepsilon/100$。J.5.16 第 3 节去掉了这三处粗估：拖累换成一阶精确的递推，缺口取在最优处，第二阶段与纯平方序列逐项比较，角度的余量降到 $O(\varepsilon^2)$。这些粗估只影响 $\varepsilon$ 的系数，不影响 $24$。
+$53$ 不是最优的常数：第 2 节在有限个 $\varepsilon$ 上把它降到 $4.575$，J.5.16 第 3 节在整个 $0<\varepsilon\le2^{-10}$ 上把它降到 $5.290$，$\varepsilon\to0$ 时降到第 3 节形式渐近的常数 $C_0=2.1746\ldots$ 加周期项。差距来自证明里的粗估：填充的缺口取 $3.71\,\varepsilon$（最优的是约 $2.6083\,\varepsilon$），因为引理 3 (a) 把填充每拍对 $x=-\ln a$ 的拖累估为 $1.41\,\varepsilon$，而在 $a$ 接近 $1$ 时真实的值是 $0.3\,\varepsilon$；另有留给角度的余量 $\varepsilon/100$。J.5.16 第 3 节去掉了这些粗估：拖累换成一阶精确的递推，缺口取在最优处，第二阶段与纯平方序列逐项比较，角度的余量降到 $O(\varepsilon^2)$。这些粗估只影响 $\varepsilon$ 的系数，不影响 $24$。
 
 ## 有限个保留率上的证书
 
@@ -184,7 +184,7 @@ $C_0$ 上还叠着一个以 $\log_2\varepsilon$ 为周期、幅度为 $24$ 乘�
 
 ## 上界一侧
 
-**问题。** 下界一侧，$19-r_{\mathrm{best}}(1-\varepsilon)$ 至多是 $24\,\varepsilon\log_2\tfrac1\varepsilon+53\,\varepsilon$。上界一侧是否也有 $\varepsilon\log\tfrac1\varepsilon$ 阶的修正，即是否有常数 $c_1>0$ 使 $r_{\mathrm{best}}(1-\varepsilon)\le19-c_1\,\varepsilon\log\tfrac1\varepsilon$ 对充分小的 $\varepsilon$ 成立？J.5.13 第 8 节的上界 $19-8\,\varepsilon$（$0<\varepsilon\le\tfrac1{10}$）、$19-9.5\,\varepsilon$（$\varepsilon\le\tfrac1{40}$）、$19-9.9\,\varepsilon$（$\varepsilon\le\tfrac1{200}$）来自只看一拍的界，没有对数项；那里的数值表明加细的一拍界在 $c\to1$ 时接近 $19-10\,\varepsilon$，只看一拍到不了对数项（`NUM`）。本节跟踪约 $\log_2\tfrac1\varepsilon$ 拍，得到对数项，并证明它的系数同样是 $24$。
+**问题。** 下界一侧，$19-r_{\mathrm{best}}(1-\varepsilon)$ 至多是 $24\,\varepsilon\log_2\tfrac1\varepsilon+5.290\,\varepsilon$（J.5.16 第 3 节；第 1 节的证明给出 $53$）。上界一侧是否也有 $\varepsilon\log\tfrac1\varepsilon$ 阶的修正，即是否有常数 $c_1>0$ 使 $r_{\mathrm{best}}(1-\varepsilon)\le19-c_1\,\varepsilon\log\tfrac1\varepsilon$ 对充分小的 $\varepsilon$ 成立？J.5.13 第 8 节的上界 $19-8\,\varepsilon$（$0<\varepsilon\le\tfrac1{10}$）、$19-9.5\,\varepsilon$（$\varepsilon\le\tfrac1{40}$）、$19-9.9\,\varepsilon$（$\varepsilon\le\tfrac1{200}$）来自只看一拍的界，没有对数项；那里的数值表明加细的一拍界在 $c\to1$ 时接近 $19-10\,\varepsilon$，只看一拍到不了对数项（`NUM`）。本节跟踪约 $\log_2\tfrac1\varepsilon$ 拍，得到对数项，并证明它的系数同样是 $24$。
 
 **结论（手工推导；其中的数值常数用有理数算出）。** 有两条。第一条带显式的适用范围：设 $0<\varepsilon\le2^{-12}$，则
 
@@ -192,13 +192,13 @@ $$
 r_{\mathrm{best}}(1-\varepsilon)\ \le\ 19-\tfrac{96}5\,\varepsilon\log_2\frac1\varepsilon+138\,\varepsilon ;
 $$
 
-$\varepsilon\le2^{-16}$ 时 $138$ 可以换成 $132$。与第 1 节合起来，对 $0<\varepsilon\le2^{-12}$，
+$\varepsilon\le2^{-16}$ 时 $138$ 可以换成 $132$。与 J.5.16 第 3 节的下界合起来，对 $0<\varepsilon\le2^{-12}$，
 
 $$
-19-24\,\varepsilon L-53\,\varepsilon\ \le\ r_{\mathrm{best}}(1-\varepsilon)\ \le\ 19-\tfrac{96}5\,\varepsilon L+138\,\varepsilon .
+19-24\,\varepsilon L-5.290\,\varepsilon\ \le\ r_{\mathrm{best}}(1-\varepsilon)\ \le\ 19-\tfrac{96}5\,\varepsilon L+138\,\varepsilon .
 $$
 
-例如 $\varepsilon=2^{-12}$ 时 $18.91674\le r_{\mathrm{best}}(1-\varepsilon)\le18.97745$，而 $19-9.9\,\varepsilon$ 是 $18.99759$。在 $\varepsilon\le2^{-12}$ 上这个上界总比 $19-9.9\,\varepsilon$ 小，因为 $L\ge12$ 时 $\tfrac{96}5L-138\ge92.4$。第二条给出对数项的系数，适用范围不显式：存在 $\varepsilon_0>0$，使 $0<\varepsilon<\varepsilon_0$ 时
+例如 $\varepsilon=2^{-12}$ 时 $18.92839\le r_{\mathrm{best}}(1-\varepsilon)\le18.97745$，而 $19-9.9\,\varepsilon$ 是 $18.99759$。在 $\varepsilon\le2^{-12}$ 上这个上界总比 $19-9.9\,\varepsilon$ 小，因为 $L\ge12$ 时 $\tfrac{96}5L-138\ge92.4$。第二条给出对数项的系数，适用范围不显式：存在 $\varepsilon_0>0$，使 $0<\varepsilon<\varepsilon_0$ 时
 
 $$
 r_{\mathrm{best}}(1-\varepsilon)\ \le\ 19-24\,\varepsilon\log_2\frac1\varepsilon+174\,\varepsilon .
@@ -557,7 +557,7 @@ $c\to1$ 时曲线变成以 $\gamma_2=\tfrac12$ 为界的台阶，过渡带的宽
 
 ## 尚未证明的部分
 
-- $O(\varepsilon)$ 项与显式的范围。已证的是 $0<\varepsilon<\varepsilon_0$ 时 $-5.290\,\varepsilon\le r_{\mathrm{best}}(1-\varepsilon)-19+24\,\varepsilon\log_2\tfrac1\varepsilon\le174\,\varepsilon$（J.5.16 第 3 节与本页第 4 节），其中 $\varepsilon_0$ 没有显式的值；带显式范围的上界里对数项的系数是 $\tfrac{96}5$，把系数 $24$ 做到显式的范围上没有做。那里的态在五槽族里、只用带符号置换的门，所以同一个下界对族的临界比 $\varrho_{\mathrm{crit}}(1-\varepsilon)$ 也成立，而按定义 $\varrho_{\mathrm{crit}}\le r_{\mathrm{best}}$；于是 $0<\varepsilon<\varepsilon_0$ 时 $0\le r_{\mathrm{best}}(1-\varepsilon)-\varrho_{\mathrm{crit}}(1-\varepsilon)\le179.3\,\varepsilon$，$0<\varepsilon\le2^{-12}$ 时这个差不超过 $\tfrac{24}5\,\varepsilon\log_2\tfrac1\varepsilon+143.3\,\varepsilon$（手工推导）。$O(\varepsilon)$ 项的精确值只有猜想：$r_{\mathrm{best}}(1-\varepsilon)=19-24\,\varepsilon\log_2\tfrac1\varepsilon-\bigl(C_0+24P(\log_2(\mu_*\varepsilon))\bigr)\varepsilon+o(\varepsilon)$，至多差一个不超过约 $1.7\times10^{-9}\,\varepsilon$ 的周期项（J.5.16 第 6 节：严格的一阶项是对缺口参数取最优的值）；它由 J.5.13 第 10 节的猜想 $r_{\mathrm{best}}=\varrho_{\mathrm{crit}}$ 与族的临界比的猜想合起来得到。
+- $O(\varepsilon)$ 项与显式的范围。已证的是 $0<\varepsilon<\varepsilon_0$ 时 $-5.290\,\varepsilon\le r_{\mathrm{best}}(1-\varepsilon)-19+24\,\varepsilon\log_2\tfrac1\varepsilon\le174\,\varepsilon$（J.5.16 第 3 节与本页第 4 节），其中 $\varepsilon_0$ 没有显式的值；带显式范围的上界里对数项的系数是 $\tfrac{96}5$，把系数 $24$ 做到显式的范围上没有做。那里的态在五槽族里、只用带符号置换的门，所以同一个下界对族的临界比 $\varrho_{\mathrm{crit}}(1-\varepsilon)$ 也成立，而按定义 $\varrho_{\mathrm{crit}}\le r_{\mathrm{best}}$；于是 $0<\varepsilon<\varepsilon_0$ 时 $0\le r_{\mathrm{best}}(1-\varepsilon)-\varrho_{\mathrm{crit}}(1-\varepsilon)\le179.3\,\varepsilon$，$0<\varepsilon\le2^{-12}$ 时这个差不超过 $\tfrac{24}5\,\varepsilon\log_2\tfrac1\varepsilon+143.3\,\varepsilon$（手工推导）。$O(\varepsilon)$ 项的精确值只有猜想：$r_{\mathrm{best}}(1-\varepsilon)=19-24\,\varepsilon\log_2\tfrac1\varepsilon-\bigl(C_0+24P(\log_2(\mu_*\varepsilon))\bigr)\varepsilon+o(\varepsilon)$，至多差一个不超过约 $1.7\times10^{-9}\,\varepsilon$ 的周期项（J.5.16 第 6 节：按那里的形式推导，一阶项应取对缺口参数最优的值，这个周期项的大小只是推导加数值）；它由 J.5.13 第 10 节的猜想 $r_{\mathrm{best}}=\varrho_{\mathrm{crit}}$ 与族的临界比的猜想合起来得到。
 - $C_0$。族的临界比的下界一侧已证到一阶：J.5.16 第 3 节（取 $k=4$）给出 $0<\varepsilon\le2^{-10}$ 时 $\varrho_{\mathrm{crit}}(1-\varepsilon)\ge19-24\,\varepsilon L-C_0\,\varepsilon-24\,\varepsilon P\bigl(\log_2(\mu_*\varepsilon)\bigr)-31.9\,\varepsilon^2L^2$，$C_0$ 的闭式在这一侧是对的。上界一侧，即比值高出这个一阶值 $\eta\,\varepsilon$ 的五槽态第一份胜出，没有证明：除了 J.5.16 第 9 节说的放宽窗口与显式误差，五槽族里还有秩为五的态（$\lambda_W^->0$ 与填充并存），没有处理。所以展开 $19-24\,\varepsilon L-C_0\,\varepsilon+O(\varepsilon^2L^2)$ 的上界一侧与二阶系数只有形式渐近与数值；“相干取满时临界比最大”也只在所算的点上成立。第 2 节的证书只在列出的 $\varepsilon$ 上。
 - 定理 T 的常数。显式的界在 $c\le0.999$ 这类数值可及的参数上是空的；把常数改到在 $c=0.99$ 之类的参数上有意义，没有做。推论 T′ 没有写出显式的常数。
 - 一般的初态。$\gamma_2=\tfrac12$ 的一般形状胜率趋于 $\tfrac12$ 只有数值与启发式的论证；证明缺多拍形状演化下的鞅中心极限定理，以及逃出 $O(\sqrt\varepsilon)$ 的邻域之后由定理 T 接手的论证。在 $\gamma_2=\tfrac12$ 上永远平局的形状，已知的只有换叶对称的一类，没有完整的分类。最大本征值重根的初态没有讨论。
