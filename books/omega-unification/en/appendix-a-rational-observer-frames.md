@@ -316,6 +316,102 @@ This exchanges the two nonidentity classes, even though $h_1$ preserves the fixe
 
 Finally suppose an admissible common heap map $f$ also satisfies $f(\Phi_h(q))=f(q)$ for every $h,q$. Its factor $\bar f$ in (19), with origin $o$, is a group homomorphism on $C_3$. Let $a=\bar f(uR)$. Equation (23) and the added invariance give $a=a^{-1}_o$, so $a^2=o$; the order-three relation gives $a^3=o$. Hence $a=o$. Since $uR$ generates the quotient, $\bar f$ and $f$ are constant. Conversely every constant heap map has these properties. This last conclusion concerns heap readouts satisfying the stated common-coarsening premise; it makes no claim that every unrestricted, noncomposable invariant function is constant.
 
+## The complete rational frame family and the D.7 choice {#ou-rational-frame-c80-classification}
+
+`ARGUED` The preceding C78 transport statements do not classify the individual subgroups $N_h$. The missing question is exact: for every nonzero rational frame, which relation occurs, how can two frames be compared, and what record is sufficient when the dictionary is kept fixed? The answer is a two-member family. The test is an explicit matrix calculation, and it is independent of the choice of scalar representatives.
+
+Put $A=\mathbb Z_{(2)}$, $S=A+Ai+Aj+Ak$, and let $\rho_4:S\to S/4S$ reduce odd denominators by their inverses. For $h=a+bi+cj+dk\ne0$, write $n=\nu(h)>0$ and
+
+$$
+C(h)=\frac1n\begin{pmatrix}
+a^2+b^2-c^2-d^2&2(bc-ad)&2(bd+ac)\\
+2(bc+ad)&a^2-b^2+c^2-d^2&2(cd-ab)\\
+2(bd-ac)&2(cd+ab)&a^2-b^2-c^2+d^2
+\end{pmatrix}.
+$$
+
+This is the matrix of $\Phi_h$ on the ordered pure basis $(i,j,k)$. The frame class is $[h]\in D^\times/\mathbb Q^\times$; scaling $h$ changes neither $C(h)$ nor $\Phi_h$.
+
+Every rational pure unit $(Bi+Cj+Dk)/m$ in primitive integer form has $m$ odd: if $m$ were even, the equation $B^2+C^2+D^2=m^2$ modulo four would make all three numerators even. Applying this to the three columns of $C(h)$ and to $h^{-1}$ gives
+
+$$
+C(h)\in M_3(A),\qquad C(h)^{\mathsf T}C(h)=I,\qquad C(gh)=C(g)C(h),\qquad C(h^{-1})=C(h)^{\mathsf T}.
+$$
+
+Hence $\Phi_h(S)=S$, $\Phi_h(4S)=4S$, and $\Phi_h(R)=R$ for every nonzero rational $h$. This proves rational preimage statements in both directions, including frames whose displayed norm is even or nonsquare; no norm-one normalization is used.
+
+Call a matrix modulo four a signed permutation when it has one entry $1$ or $-1$ in each row and column and all other entries zero. For any $C\in M_3(A)$ with $C^{\mathsf T}C=I$, reduction modulo two has one odd entry in every column. Indeed a column with three odd entries would force every orthogonal column to have even norm modulo two. Orthogonality then makes the odd rows distinct. The column norm equation modulo eight says that its two even entries are either both $0$ or both $2$ modulo four. A dot product of two columns of opposite kinds is $2$ modulo four, so the same kind occurs in all columns. Thus exactly two alternatives exist: a signed permutation, or a permutation of columns with one odd entry and two entries equal to $2$ in every column.
+
+Let
+
+$$
+\mathcal A_0=\{\pm1,\pm i,\pm j,\pm k\},\qquad
+\mathcal A_1=\{\pm1\}\cup\{\pm i+2j+2k,\ 2i\pm j+2k,\ 2i+2j\pm k\}\subset S/4S.
+$$
+
+In the first matrix alternative, the induced map sends $\mathcal A_0$ to itself; in the second it sends $\mathcal A_0$ exactly to $\mathcal A_1$. The exact rational preimage identity is
+
+$$
+N_h=\{q\in R:\rho_4(q)\in\overline\Phi_h(\mathcal A_0)\}.
+$$
+
+Both inclusions are actual rational inclusions: for the forward one write $q=\Phi_h(r)$ with $r\in N$; for the reverse one apply $\Phi_{h^{-1}}$ and use the defining condition for $N$. Every displayed residue has a rational norm-one lift in $\Phi_h(Q_8)$, so no completion or finite-image surjectivity is being substituted for the subgroup equality.
+
+Take $h=1$ for the first kind and $h_0=1+i+j$ for the second. Directly,
+
+$$
+C(h_0)=\frac13\begin{pmatrix}1&2&2\\2&1&-2\\-2&2&-1\end{pmatrix},\qquad
+\rho_4(C(h_0))=\begin{pmatrix}3&2&2\\2&3&2\\2&2&1\end{pmatrix}.
+$$
+
+Therefore, with $N'=N_{h_0}$,
+
+$$
+N_h=N\quad\text{or}\quad N_h=N',
+$$
+
+and both values occur. They are distinct because $i\in N$ but $\rho_4(i)\notin\mathcal A_1$, while $\Phi_{h_0}(i)=(i+2j-2k)/3\in N'\setminus N$. This establishes the full two-element orbit on the rational domain.
+
+For arbitrary nonzero rational $h,g$, applying $\Phi_{g^{-1}}$ gives the necessary-and-sufficient equality test
+
+$$
+N_h=N_g\Longleftrightarrow \sim_h=\sim_g\Longleftrightarrow
+\rho_4\!\left(C(g^{-1}h)\right)\text{ is a signed permutation}\Longleftrightarrow
+\varepsilon([h])=\varepsilon([g]),
+$$
+
+Equivalently use $C(g)^{\mathsf T}C(h)$. The action on the two-member set $\{N,N'\}$ is the surjective character
+
+$$
+\varepsilon:D^\times/\mathbb Q^\times\longrightarrow C_2,\qquad
+\varepsilon([h])=0\Longleftrightarrow N_h=N,\quad
+\varepsilon([h])=1\Longleftrightarrow N_h=N'.
+$$
+
+Its kernel is
+
+$$
+\mathcal S_N=\{[h]:\rho_4(C(h))\text{ is a signed permutation}\}
+$$
+
+the common normal index-two stabilizer of $N$ and $N'$. Because $C(\lambda h)=C(h)$ for every $\lambda\in\mathbb Q^\times$, the character, its kernel, and the equality criteria are independent of scalar representatives. A square norm gives a norm-one representative, but this is stronger than stabilization: $1+i$ stabilizes $N$ although its norm is $2$, whereas $h_0$ has norm $3$ and exchanges the two members.
+
+The pair record now has an exact carrier-specific choice. If $\varepsilon([h])=\varepsilon([g])$, then $q\mapsto(qN_h,qN_g)$ is the diagonal of one twelve-class quotient. If the types differ, its identity class is $M=N\cap N'$, its image is
+
+$$
+(G/N_h)\mathop{\times}_{G/R}(G/N_g),
+$$
+
+and it has all $48$ compatible values. In the accepted coordinates (C79.5) and (C79.25), if the ordered type pair is $(N,N')$, the first target $(b,t)$ is supplied by $\pi_N$ and the second target $(c,t)$ by $\pi_{N'}$, so the actual rational preimage is $(b+c,b,t)$. For the reversed ordered types $(N',N)$, the same target notation has preimage $(b+c,c,t)$. Both formulas are rational and prove the same surjectivity; each projection has four-element fibers and the map to $G/R$ has sixteen-element fibers. Thus unequal types determine every frame coordinate, while equal types lose the opposite coordinate. The heap-congruence argument already proved that $M$ is the coarsest common refinement and $G/R$ the finest common coarsening; this paragraph fixes which finite pair realizes each direction.
+
+The absolute type of one frame is a different question from equality of two frame relations. For an aligned single frame ($\varepsilon([h])=0$), the unchanged dictionary (C79.8) has four letter transformations, sixteen labels per transformation, and the commuting order-nine action in (C79.39). In its $(b,t)$ coordinates,
+$$
+F_{r,s}(b,t)=(\alpha^r b,t+r-s),\qquad r,s\in\{1,-1\}.
+$$
+The source-local orbit proof [A] gives one orbit of size $3$ for $b=0$ and one of size $9$ for $b\ne0$. At a fixed input, $b=0$ gives three outputs because $r-s$ has three values; $b\ne0$ gives four because the two values $\alpha^r b$ each admit two values of $t+r-s$. Thus the aligned single-frame result is the $3/9$ orbit and $3/4$ one-letter-output split. An oblique single frame ($\varepsilon([h])=1$) is the twelve-state quotient $G/N'$: all $64$ letters are distinct, the faithful left-right $A_4\times A_4$ action has order $144$, and it has one orbit of size $12$ with $12$ one-letter outputs at every input. For an unequal-type joint pair, the carrier is the $48$-state $G/M$ record; its faithful action has two orbits of sizes $12$ and $36$, with $12$ and $16$ one-letter outputs (multiplicities $8/4$ as stated there), and word transformations agree exactly when the accumulated left and right factors differ by independent signs as in (C79.33). An equal-type pair remains only the diagonal of its common twelve-class quotient: $(N,N)$ has the aligned $3/9$ and $3/4$ figures, while $(N',N')$ has the oblique $12$-state and $12$-output figures. The native-only heap minimum is $12$; the all-frame information minimum is $48$. These are different carriers and tasks.
+
+Finally, transporting the dictionary with the frame gives the covariant four-map action in every type via (15); keeping the original dictionary gives the oblique faithful action. The signed reading, projective squared overlap, dense-fiber continuity obstruction, and ordered-sewing limit retain the hypotheses and boundaries already stated in C79 and D.7. No optional norm-only character, RH sampling, physical acquisition claim, or new full-AXIOM conclusion is used here. The classification is manual written algebra over the accepted rational C78/C79 inputs; its complete dependencies are the displayed matrix, preimage, pair, and action arguments together with the cited source-local proofs.
+
 ## The joint record of all frames {#ou-rational-frame-c79-joint-record}
 
 We now retain every frame coordinate of the same input. Put $A=\mathbb Z_{(2)}$ and $S=A+Ai+Aj+Ak$, and let $\rho:S\to S/4S$ be the ring homomorphism reducing odd denominators by their inverses. Retain $N,R$ from (2), (4), and set
