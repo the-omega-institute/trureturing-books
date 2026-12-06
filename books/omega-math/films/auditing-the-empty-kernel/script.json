@@ -119,8 +119,8 @@
    ],
    "lines": [
     [
-     "Each frozen theorem carries two records at the pinned commit. The strict one lists OmegaInit and OmegaMath, with an empty axiom list.",
-     "每条冻结定理在所钉提交上有两份记录：严格端只列 OmegaInit 与 OmegaMath，公理为空。"
+     "Each frozen theorem carries two records at the audit commit. The strict one lists OmegaInit and OmegaMath, with an empty axiom list.",
+     "每条冻结定理在审计提交上有两份记录：严格端只列 OmegaInit 与 OmegaMath，公理为空。"
     ],
     [
      "The official build of the same source keeps its own: for antipodal closure, propext alone.",
