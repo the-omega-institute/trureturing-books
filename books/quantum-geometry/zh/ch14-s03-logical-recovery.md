@@ -2,7 +2,7 @@
 
 当环境噪声把原本安居在基准码空间里的逻辑态 $\rho \in M_d(\mathbb{C})$ 踢进了不同的错误通道时，为什么我们能够像外科手术一样把错误剥离、让 $\rho$ 原封不动地复原？
 
-从几何上看，秘密全在于**正交分室（orthogonal syndrome subspaces）**（见图 14 面板 II）。设想物理空间 $\mathbb{C}^n$ 中有 $|s|$ 间两两正交、每间都是 $d$ 维的房间，由一族等距嵌入矩阵 $S : s \to M_{n \times d}(\mathbb{C})$ 刻画（此处 $s, n, d$ 为有限指标类型，带 `[DecidableEq s]` 与 `[DecidableEq d]`，$n$ 无需显式可判等假设）。源码模块 `OrthogonalSyndromeDecoding` 定义谓词 `OrthogonalSyndromes S` 为：
+从几何上看，秘密全在于**正交分室（orthogonal syndrome subspaces）**（见图 14 面板 II）。设想物理空间 $\mathbb{C}^n$ 中有 $|s|$ 间两两正交、每间都是 $d$ 维的房间，由一族等距嵌入矩阵 $S_i \in M_{n \times d}(\mathbb{C})$（$i \in s$，$s, n, d$ 均为有限指标集）刻画，满足正交综合征条件：
 
 $$
 \forall i, j : s,\qquad S_i^* S_j = \begin{cases} I_d & \text{若 } i = j, \\ 0 & \text{若 } i \neq j. \end{cases}
@@ -29,22 +29,15 @@ $$
 下面的命题证明：无论噪声矩阵 $\sigma$ 与逻辑矩阵 $\rho$ 长什么模样，只要房间之间两两正交，解码映射就能一举抹平全部跨房间的非对角干扰，把输出精确归约为 $\Tr(\sigma) \cdot \rho$！
 
 ::: {.proposition #prop-orthogonal-syndrome-recovery title="正交综合征子空间上的精确逻辑恢复恒等式" lean="D5/S3/Quantum/Recovery/OrthogonalSyndromeDecoding.orthogonal_syndrome_recovery"}
-设 $s, n, d$ 为有限指标类型（带 `[DecidableEq s]` 与 `[DecidableEq d]`），$S : s \to M_{n \times d}(\mathbb{C})$ 满足正交综合征条件 `OrthogonalSyndromes S`。则对任意复矩阵 $\sigma \in M_s(\mathbb{C})$ 与任意复矩阵 $\rho \in M_d(\mathbb{C})$，恒有
+设 $s, n, d$ 为有限指标集，族 $S_i \in M_{n \times d}(\mathbb{C})$（$i \in s$）满足正交综合征条件 $S_i^* S_j = \delta_{ij} I_d$。则对任意复矩阵 $\sigma \in M_s(\mathbb{C})$ 与任意复矩阵 $\rho \in M_d(\mathbb{C})$，恒有
 
 $$
-\mathrm{syndromeDecoding}\bigl(S,\, \mathrm{syndromeEncoding}(S, \sigma, \rho)\bigr) = \Tr(\sigma) \bullet \rho.
+\mathrm{syndromeDecoding}\bigl(S,\, \mathrm{syndromeEncoding}(S, \sigma, \rho)\bigr) = \Tr(\sigma)\,\rho.
 $$
 :::
 
 ::: proof
-将 $\mathrm{syndromeEncoding}(S, \sigma, \rho)$ 的双重求和代入 $\mathrm{syndromeDecoding}$ 的定义，利用矩阵乘法对加法的分配律与标量提出律，得
-
-$$
-\mathrm{syndromeDecoding}\bigl(S,\, \mathrm{syndromeEncoding}(S, \sigma, \rho)\bigr)
-= \sum_{i \in s} \sum_{j \in s} \sum_{k \in s} \sigma_{jk}\, (S_i^* S_j)\, \rho\, (S_k^* S_i).
-$$
-
-由前提 `OrthogonalSyndromes S`，左侧内积满足 $S_i^* S_j = \delta_{ij} I_d$，右侧内积满足 $S_k^* S_i = (S_i^* S_k)^* = \delta_{ik} I_d$。因此在固定 $i \in s$ 时，所有 $j \neq i$ 或 $k \neq i$ 的项全部乘以零矩阵而消失，唯独 $j = i$ 且 $k = i$ 的对角项幸存为 $\sigma_{ii} (I_d \rho I_d) = \sigma_{ii} \rho$。对全体 $i \in s$ 求和，即得 $\bigl(\sum_{i \in s} \sigma_{ii}\bigr)\rho = \Tr(\sigma) \bullet \rho$。完整证明由 Lean 内核检查。
+代入定义展开为 $\sum_{i,j,k} \sigma_{jk}(S_i^* S_j)\rho(S_k^* S_i)$；由 $S_i^* S_j = \delta_{ij} I_d$ 与 $S_k^* S_i = \delta_{ik} I_d$，仅 $j = k = i$ 的对角项幸存，求和得 $\bigl(\sum_i \sigma_{ii}\bigr)\rho = \Tr(\sigma)\rho$。完整证明由 Lean 内核检查。
 :::
 
 ::: {.figure src="ch14-trace-survives"}
@@ -64,47 +57,24 @@ $$
 正交综合征只是最透明的坐标形状：它把系数矩阵先验地写成对角形式。冻结源码还给出了不要求对角化的有限矩形版本。其输入 $E_a$ 是 $n\times d$ 矩阵，输出恢复算子是 $d\times n$ 矩阵；因此它真正跨越了物理空间与逻辑空间的维数边界。
 
 ::: {.theorem #thm-finite-kraus-recovery-sufficiency title="有限矩形 Kraus 标量条件给出充分的实际恢复" lean="D5/S3/Quantum/Recovery/FiniteKrausReversibility.scalar_products_construct_left_inverse"}
-设 $s,n,d$ 为有限指标类型，均带有有限型与可判等实例。设有限误差族 $E : s \to M_{n\times d}(\mathbb{C})$、一个逻辑指标 $v : d$ 以及系数矩阵 $c \in M_s(\mathbb{C})$ 满足
+设 $s, n, d$ 为有限指标集且逻辑空间非空（存在 $v \in d$），有限误差族 $E_a \in M_{n \times d}(\mathbb{C})$（$a \in s$）与系数矩阵 $c \in M_s(\mathbb{C})$ 满足
 
 $$
-\sum_{a\in s} E_a^*E_a=I_d,
-\qquad
-E_a^*E_b=c_{ab}I_d \quad (a,b\in s).
+\sum_{a \in s} E_a^* E_a = I_d, \qquad E_a^* E_b = c_{ab} I_d \quad (a, b \in s).
 $$
 
-则存在某个有限 $r\in\mathbb{N}$ 与恢复 Kraus 族 $A : \mathrm{Fin}\,r \to M_{d\times n}(\mathbb{C})$，使得
+则存在有限 $r \in \mathbb{N}$ 与恢复 Kraus 族 $A_b \in M_{d \times n}(\mathbb{C})$（$b = 0, \dots, r-1$），满足全物理空间归一 $\sum_b A_b^* A_b = I_n$，且对任意复逻辑矩阵 $X \in M_d(\mathbb{C})$ 精确恢复：
 
 $$
-\sum_{b\in\mathrm{Fin}\,r} A_b^*A_b=I_n
+\sum_{b=0}^{r-1} A_b \left(\sum_{a \in s} E_a X E_a^*\right) A_b^* = X.
 $$
-
-并且对每一个复逻辑矩阵 $X\in M_d(\mathbb{C})$，都有
-
-$$
-\sum_{b\in\mathrm{Fin}\,r} A_b
-\left(\sum_{a\in s}E_a X E_a^*\right)A_b^*=X.
-$$
-
-这里显式给出的 $v:d$ 是非空逻辑接口的见证；定理没有把零维逻辑空间当作“所有输入”的空洞情形。矩形尺寸也很具体：噪声把逻辑矩阵送入 $M_n(\mathbb{C})$，$A_b$ 再把它送回 $M_d(\mathbb{C})$。
 :::
 
 ::: proof
-证明沿用源码 Blueprint 的既有谱构造。先用选定的 $v$ 把 $c$ 写成一个 Gram 矩阵，从而得到半正定性；再作厄米谱分解，把误差族酉旋转成按谱权重正交的族。严格为正的谱支用 $\sqrt{\lambda}$ 归一化，零特征值支先由实际的有限子类型删去，所以没有除以零的分支。对剩下的正交综合征族，源码的 `completeKraus` 在其支撑空间正交补上补入互补重置行；这一步把只在纠正支撑上成立的伴随解码扩展为整个物理输入空间上的归一恢复。最后将有限指标重编号为 `Fin r`，得到上述对所有复矩阵 $X$ 的恒等式。完整证明由 Lean 内核检查。
+用选定的 $v \in d$ 将 $c$ 写成 Gram 矩阵以证其正半定性，再经厄米谱分解把误差族酉旋为正交分支；丢弃零特征值分支并用 $\sqrt{\lambda}$ 归一化正谱支后，在支撑空间的正交补上补入互补重置行即可得到覆盖全物理空间 $M_n(\mathbb{C})$ 的归一恢复族。完整证明由 Lean 内核检查。
 :::
 
-这条充分性结果比 [@prop-orthogonal-syndrome-recovery] 多做了三件事：系数矩阵 $c$ 可以先有非对角相干，再由谱旋转变成正交房间；零谱权重被明确移除，而不是假设每个错误分支都有正概率；恢复族在物理空间的剩余正交补上补齐，因此归一式确实覆盖整个物理输入。它仍然只是一族**有限** Kraus 矩阵的结论，不声称一般捆绑量子信道都有有限 Kraus 表示，也不给出恢复时间或噪声鲁棒性界。
-
-**把镜面相关量写入一个标记比特后，能以多大概率取回原态？（手算）** 给八维系统添一个标记比特。用 $P=E_{00}$ 选中基态 $|0\rangle$，记 $Q=I-P$。八分球的三面镜在同一套逐位地址上分别保留对角线、第零行和第零列。把输入矩阵 $X$ 的缩小副本 $pX$ 放进输出的标记 $00$ 块，把第零列 $cXP$ 放进 $01$ 块，能取多大的 $|c|$？输入 $P$ 时，输出在 $|0,0\rangle,|1,0\rangle$ 上的主块是 $\left(\begin{smallmatrix}p&c\\\bar c&b\end{smallmatrix}\right)$。迹一给出 $b\le1-p$，正半定性给出 $|c|^2\le p(1-p)\le1/4$。[三面镜的逐位地址](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-7-3)
-
-在 $p=c=1/2$ 时取两个有理 Kraus 算子 $K_+=\tfrac12\binom{I}{I}$、$K_-=\tfrac12\binom{I}{2P-I}$。各自的 $K_\pm^* K_\pm=I/2$，因此它们给出保迹信道。按标记位排列的四个输出块为
-
-$$
-\mathcal E(X)=\frac12\begin{pmatrix}X&XP\\PX&PXP+QXQ\end{pmatrix}.
-$$
-
-对密度态 $\rho$，在计算基测得标记 $0$ 和系统 $i$ 的联合概率是 $\rho_{ii}/2$。若要读出 $\rho_{i0}$（$i>0$），在重复制备的输出上测量标记的 Pauli $X$ 与系统可观测量的乘积。系统端选 $E_{0i}+E_{i0}$ 或 $-\mathrm i E_{0i}+\mathrm i E_{i0}$，乘积的期望值分别给出 $\operatorname{Re}\rho_{i0}$ 和 $\operatorname{Im}\rho_{i0}$。取共轭便得到第零行。
-
-若目的是取回整个输入态，测到标记 $0$ 即可，成功概率为 $1/2$。对任何实现上述两个块、取 $p=c=1/2$ 的信道，这一成功率都是最优的。其上块子信道 $X\mapsto X/2$ 的 Choi 秩为一，故可将 Kraus 族换基，使唯一非零上块为 $I/\sqrt2$。输出的 $01$ 块随即确定对应的下块为 $P/\sqrt2$，即 $L_0=\tfrac1{\sqrt2}\binom{I}{P}$。保迹条件给出 $\sum_{j>0}L_j^*L_j=Q/2$，所以每个 $L_{j>0}$ 都在 $P$ 的像上消失。设成功分支的算子满足 $\sum_\ell T_\ell^*T_\ell\le I$，合成后对所有 $X$ 输出 $sX$，其中 $s>0$。则 $T_\ell L_j/\sqrt{s}$ 构成恒等信道的 Kraus 族，每个都是标量单位阵（见 [`identity_kraus_scalar`](lean:D5/S3/Quantum/Recovery/KrausLeftInverseNecessity.identity_kraus_scalar)）。对 $j>0$，这些标量单位阵在 $P$ 的像上为零，故 $T_\ell L_j=0$。故 $sI=\sum_\ell L_0^*T_\ell^*T_\ell L_0\le L_0^*L_0=P+Q/2$。在 $Q$ 的像中取单位向量便得 $s\le1/2$。[标记信道与成功概率的推导](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7411978902)
+这条充分性结果比 [@prop-orthogonal-syndrome-recovery] 更进一步：系数矩阵 $c$ 允许先含非对角相干再由谱旋转对角化，零谱支被显式移除，且恢复族在物理正交补上补齐而成为全空间保迹恢复（仍限于有限 Kraus 族，不涉及恢复耗时或噪声鲁棒界）。反过来，这一标量条件的**必要性**源于恒等信道的 Kraus 刚性（[`identity_kraus_scalar`](lean:D5/S3/Quantum/Recovery/KrausLeftInverseNecessity.identity_kraus_scalar)）：若恢复族 $A_b$ 与误差族 $E_a$ 复合后恒等还原每个逻辑矩阵 $X$，则所有合成 Kraus 算子 $A_b E_a$ 必为逻辑单位阵的标量倍，由此立刻迫出 $E_a^* E_b = c_{ab} I_d$。
 
 **普通编码记号下的纸面代入（应用推导，不是新增的 Lean 专门检查）。** 设物理维数 $n$ 与逻辑维数 $d$ 都是有限正整数，误差指标集 $s$ 有限。令 $V\in M_{n\times d}(\mathbb{C})$ 满足 $V^*V=I_d$，令物理误差族 $(E_i)_{i\in s}$ 中的 $E_i\in M_n(\mathbb{C})$ 满足 $\sum_iE_i^*E_i=I_n$，并设 $F_i=E_iV\in M_{n\times d}(\mathbb{C})$。若逻辑 Knill–Laflamme 条件为
 

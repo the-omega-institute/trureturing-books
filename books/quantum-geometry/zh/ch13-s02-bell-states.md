@@ -5,28 +5,19 @@
 如果一个经典的观察者坚信“整体不过是局部零件的简单拼装”，那么当他听说双比特系统处于一个百分之百确定、秩为 $1$、满足幂等律 $\rho^2 = \rho$ 的纯态时，他一定会断定：Alice 手里的单比特与 Bob 手里的单比特也必定各自指向某个确定的纯态方向。然而，下面的引理用七条严丝合缝的矩阵合取，在贝尔态上证明了恰恰相反的事实：整体纯粹地交织成贝尔态时，局部看到的箭头彻底缩进了球心！
 
 ::: {.lemma #lemma-bell-mixed-marginal title="贝尔纯态具有最大混合局部边缘态" lean="D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal"}
-对固定双比特贝尔态向量 $\mathrm{bellVector} = \frac{1}{\sqrt{2}}(\lvert 00\rangle + \lvert 11\rangle)$ 与固定 $4\times 4$ 复密度矩阵 $\mathrm{bellDensity} = \mathrm{vecMulVec}\,\mathrm{bellVector}\,(\mathrm{star}\,\mathrm{bellVector})$，以下七条性质同时成立：
+对双比特贝尔纯态 $\lvert\Phi^+\rangle = \frac{1}{\sqrt{2}}(\lvert 00\rangle + \lvert 11\rangle)$ 及其 $4\times 4$ 密度矩阵 $\rho_{\Phi^+} = \lvert\Phi^+\rangle\langle\Phi^+\rvert$，以下七条性质同时成立：
 
-1. **态向量单位归一化**：$\mathrm{star}\,\mathrm{bellVector} \mathbin{\cdot_{\mathrm{v}}} \mathrm{bellVector} = 1$；
-2. **全局半正定性**：$\mathrm{bellDensity}.\mathrm{PosSemidef}$；
-3. **全局迹一归一化**：$\Tr(\mathrm{bellDensity}) = 1$；
-4. **全局秩一纯度**：$\operatorname{rank}(\mathrm{bellDensity}) = 1$；
-5. **全局投影幂等性**：$\mathrm{bellDensity} \cdot \mathrm{bellDensity} = \mathrm{bellDensity}$；
-6. **对第二因子求偏迹得最大混合态**：
-
-   $$
-   \mathrm{traceEnvironment}(\mathrm{bellDensity}) = \Bigl(\frac{1}{2} : \mathbb{C}\Bigr) \cdot (1 : \mathrm{QubitMatrix}) = \frac{1}{2}I_2;
-   $$
-
-7. **局部边缘态严格非幂等（失去纯态幂等性）**：
-
-   $$
-   \mathrm{traceEnvironment}(\mathrm{bellDensity}) \cdot \mathrm{traceEnvironment}(\mathrm{bellDensity}) \neq \mathrm{traceEnvironment}(\mathrm{bellDensity}).
-   $$
+1. **态向量单位归一化**：$\langle\Phi^+\mid\Phi^+\rangle = 1$；
+2. **全局半正定性**：$\rho_{\Phi^+} \succeq 0$；
+3. **全局迹一归一化**：$\Tr(\rho_{\Phi^+}) = 1$；
+4. **全局秩一纯度**：$\operatorname{rank}(\rho_{\Phi^+}) = 1$；
+5. **全局投影幂等性**：$\rho_{\Phi^+}^2 = \rho_{\Phi^+}$；
+6. **对第二因子求偏迹得最大混合态**：$\Tr_2(\rho_{\Phi^+}) = \frac{1}{2}I_2$；
+7. **局部边缘态严格非幂等**：$\bigl(\Tr_2(\rho_{\Phi^+})\bigr)^2 \neq \Tr_2(\rho_{\Phi^+})$。
 :::
 
 ::: proof
-在四个双比特基指标 $(0,0), (0,1), (1,0), (1,1)$ 上直接展开，$\mathrm{bellVector}$ 在 $(0,0)$ 与 $(1,1)$ 处各取 $1/\sqrt{2}$，其余两处取 $0$，故自内积为 $(1/\sqrt{2})^2 + (1/\sqrt{2})^2 = 1$（性质 1）。由此生成的秩一外积矩阵 $\mathrm{bellDensity}$ 自然半正定、迹等于内积 $1$、秩为 $1$，且满足 $(\lvert\Phi^+\rangle\langle\Phi^+\rvert)^2 = \langle\Phi^+\mid\Phi^+\rangle\lvert\Phi^+\rangle\langle\Phi^+\rvert = \mathrm{bellDensity}$（性质 2 至 5）。对第二个比特指标 $a \in \mathrm{Fin}\,2$ 求和计算偏迹 $\mathrm{traceEnvironment}(\mathrm{bellDensity})_{i,j} = \sum_{a \in \{0,1\}} (\mathrm{bellDensity})_{(i,a),(j,a)}$：当 $i = j = 0$ 时得 $(0,0)$ 对角元 $1/2 + 0 = 1/2$；当 $i = j = 1$ 时得 $(1,1)$ 对角元 $0 + 1/2 = 1/2$；当 $i \neq j$ 时，因 $\mathrm{bellVector}$ 仅在对角对 $(0,0)$ 与 $(1,1)$ 非零，故不存在同一个 $a$ 使 $(i,a)$ 与 $(j,a)$ 同时非零，非对角元恒为 $0$。因此 $\mathrm{traceEnvironment}(\mathrm{bellDensity}) = \frac{1}{2}I_2$（性质 6）。最后计算其平方：$(\frac{1}{2}I_2)(\frac{1}{2}I_2) = \frac{1}{4}I_2 \neq \frac{1}{2}I_2$，证得局部边缘态非幂等（性质 7）。完整证明由 Lean 内核检查。
+$\lvert\Phi^+\rangle$ 仅在 $(0,0)$ 与 $(1,1)$ 处取 $1/\sqrt{2}$，故单位归一化且外积 $\rho_{\Phi^+}$ 半正定、迹一、秩一、幂等（性质 1–5）。对第二比特求和时，两个对角元各得 $1/2$，副对角元因无共同第二指标支撑而为零，故 $\Tr_2(\rho_{\Phi^+}) = \frac{1}{2}I_2$，其平方为 $\frac{1}{4}I_2 \neq \frac{1}{2}I_2$（性质 6–7）。完整证明由 Lean 内核检查。
 :::
 
 对照[第三章](ch03-projectors-and-duality.md)“存在即幂等线（$P^2 = P$）”的几何准则，[@lemma-bell-mixed-marginal] 的第 5 条与第 7 条形成了一组极具冲击力的对比（见图 13 面板 II）：
@@ -58,7 +49,7 @@ $$
 更一般地，对任意自然数维数 $m_1, n_1, m_2, n_2 \in \mathbb{N}$ 及长方复矩阵 $A_1, A_2 \in M_{m_1 \times n_1}(\mathbb{C})$、$B_1, B_2 \in M_{m_2 \times n_2}(\mathbb{C})$，按源码精确定义两项张量和 $\operatorname{tensorSum}(A_1, A_2, B_1, B_2) := A_1 \otimes_{\mathrm{K}} B_1 + A_2 \otimes_{\mathrm{K}} B_2$、第一因子普通转置下的部分转置 $\operatorname{partialTranspose}(A_1, A_2, B_1, B_2) := \operatorname{tensorSum}(A_1^T, A_2^T, B_1, B_2)$，以及横向拼接秩 $\operatorname{hRank}(X_1, X_2) := \operatorname{rank}\bigl(\operatorname{fromCols}(X_1, X_2)\bigr) \in \mathbb{N}$ 与纵向拼接秩 $\operatorname{vRank}(X_1, X_2) := \operatorname{rank}\bigl(\operatorname{fromRows}(X_1, X_2)\bigr) \in \mathbb{N}$。下面的分类定理给出了部分转置秩恰好达到两倍上界（秩饱和）的充要条件。
 
 ::: {.theorem #thm-partial-transpose-rank-saturation title="两项张量和的部分转置秩饱和分类" lean="D5/S3/Quantum/Entanglement/PartialTransposeSaturation/Classification.result"}
-设 $m_1, n_1, m_2, n_2 \in \mathbb{N}$，长方复矩阵 $A_1, A_2 \in M_{m_1 \times n_1}(\mathbb{C})$ 与 $B_1, B_2 \in M_{m_2 \times n_2}(\mathbb{C})$ 满足复线性无关条件 $\operatorname{LinearIndependent}_{\mathbb{C}}\,![A_1, A_2]$ 与 $\operatorname{LinearIndependent}_{\mathbb{C}}\,![B_1, B_2]$。则部分转置矩阵的秩恰好等于原两项张量和之秩的两倍，当且仅当两侧矩阵对同时满足纵向秩翻倍或同时满足横向秩翻倍：
+设 $m_1, n_1, m_2, n_2 \in \mathbb{N}$，长方复矩阵 $A_1, A_2 \in M_{m_1 \times n_1}(\mathbb{C})$ 与 $B_1, B_2 \in M_{m_2 \times n_2}(\mathbb{C})$ 各自在 $\mathbb{C}$ 上线性无关。则部分转置矩阵的秩恰好等于原两项张量和之秩的两倍，当且仅当两侧矩阵对同时满足纵向秩翻倍或同时满足横向秩翻倍：
 
 $$
 \begin{aligned}
@@ -70,7 +61,7 @@ $$
 :::
 
 ::: proof
-在两侧二元族各自 $\mathbb{C}$-线性无关的前提下，利用行空间与列空间的直和分解可将两项克罗内克和 $A_1 \otimes_{\mathrm{K}} B_1 + A_2 \otimes_{\mathrm{K}} B_2$ 的秩表示为两侧横向拼接秩 $\operatorname{hRank}$、纵向拼接秩 $\operatorname{vRank}$ 与单矩阵秩的组合关系，而对第一因子施加普通转置 $(\cdot)^T$ 恰好将 $(A_1, A_2)$ 的横向拼接秩与纵向拼接秩互换：$\operatorname{hRank}(A_1^T, A_2^T) = \operatorname{vRank}(A_1, A_2)$，$\operatorname{vRank}(A_1^T, A_2^T) = \operatorname{hRank}(A_1, A_2)$。由子空间维数上界，部分转置秩至多为原两项张量和之秩的 $2$ 倍；等号饱和当且仅当原张量和在列空间或行空间之一完全重合压缩、而在被转置翻转后的另一侧形成零交直和使维数精确翻倍，化简两侧秩等式即充要地分裂为“双侧 $\operatorname{vRank} = 2\,\operatorname{hRank}$”或“双侧 $\operatorname{hRank} = 2\,\operatorname{vRank}$”两个分支。完整证明由 Lean 内核检查。
+在线性无关前提下，两项克罗内克和的秩由两侧的横向与纵向拼接秩 $\operatorname{hRank}$、$\operatorname{vRank}$ 决定，而对第一因子取普通转置恰好交换 $(A_1, A_2)$ 的 $\operatorname{hRank}$ 与 $\operatorname{vRank}$。部分转置秩至多为原秩的 $2$ 倍，取等当且仅当原张量和在列空间或行空间上重合压缩、而转置后在另一侧形成零交直和，化简即得上述双侧 $\operatorname{vRank} = 2\,\operatorname{hRank}$ 或双侧 $\operatorname{hRank} = 2\,\operatorname{vRank}$ 两支。完整证明由 Lean 内核检查。
 :::
 
 引用 [@thm-partial-transpose-rank-saturation] 时需注意其精确范围：定理允许任意自然数长方矩阵维数 $m_1, n_1, m_2, n_2 \in \mathbb{N}$（不限于方阵密度算符），`partialTranspose` 对第一因子采用的是**普通矩阵转置** $A_i^T$（而非共轭转置 $A_i^*$），且秩函数取值于 $\mathbb{N}$；同时，两侧矩阵对的 $\mathbb{C}$-线性无关前提与“两项张量和”的项数限制均不可省去，不能直接外推为三项以上施密特秩张量和的秩公式、一般混合态的 Peres–Horodecki 半正定可分判据，或仅凭矩阵秩直接判定 CHSH 违背。
@@ -87,7 +78,7 @@ $$
 
 其余区域 $\mathcal{T} \setminus \mathcal{O}$ 分裂为四个由 $\lambda_v > \frac{1}{2}$ 切出的全等角四面体，每个都以线性比例 $\frac{1}{2}$ 相似于 $\mathcal{T}$ 而占据体积 $\frac{1}{3}$。在 $\mathcal{T}$ 上，部分转置最小特征值恒为 $\lambda_{\min}(\rho^{T_A}) = \frac{1}{2} - \lambda_{\max}$，至多有一项为负，故负度为 $\mathcal{N}(\rho) = \max(0, \lambda_{\max} - \frac{1}{2})$。又因自旋翻转 $\widetilde{\rho} = (\sigma_Y \otimes \sigma_Y)\bar{\rho}(\sigma_Y \otimes \sigma_Y)$ 保持每个贝尔投影不变，Wootters 矩阵满足 $R = \sqrt{\sqrt{\rho}\,\widetilde{\rho}\,\sqrt{\rho}} = \rho$（W. K. Wootters，*Entanglement of Formation of an Arbitrary State of Two Qubits*，*Phys. Rev. Lett.* **80**(10)，1998，pp. 2245–2248，Eqs. (4)–(5), (9)–(10)，[10.1103/PhysRevLett.80.2245](https://doi.org/10.1103/PhysRevLett.80.2245)），由此得出并发度的精确线性公式 $C(\rho) = 2\mathcal{N}(\rho) = \max(0, 2\lambda_{\max} - 1)$。
 
-进一步把双设置自旋 CHSH 违背判据叠加到 $\mathcal{T}$ 上（下文“CHSH 局域”均指该双设置自旋检验满足 $S_{\max} \le 2$，不与更一般的投影测量局域隐变量模型混同）。由 Horodecki 判据（R. Horodecki, P. Horodecki & M. Horodecki，*Violating Bell inequality by mixed spin-½ states: necessary and sufficient condition*，*Phys. Lett. A* **200**(5)，1995，pp. 340–344，[10.1016/0375-9601(95)00214-N](https://doi.org/10.1016/0375-9601%2895%2900214-N)），任意双比特态的最大自旋 CHSH 期望为 $S_{\max}(\rho) = 2\sqrt{M(\rho)}$，其中 $M(\rho)$ 为 $T^T T$ 的两个最大特征值之和；对贝尔对角态，记 $t_{(1)}, t_{(2)}$ 为按绝对值排序最大的两个坐标，则 $M(\mathbf{t}) = t_{(1)}^2 + t_{(2)}^2$。在八面体 $\mathcal{O}$ 内恒有 $M(\mathbf{t}) \le (\sum_{j=1}^3 |t_j|)^2 \le 1$，故违背区严格落在四个纠缠角内。在 $\Phi^+$ 角中令 $\mathbf{t} = (x, -y, z)$ 并取有序扇区 $x \ge y \ge z \ge 0$，四道面不等式里 $1 - x - y + z \ge 0$ 比其余三道分别小 $2(x + y)$、$2(x - z)$ 与 $2(y - z)$ 而构成唯一有效下界 $z \ge x + y - 1$；违背条件 $x^2 + y^2 > 1$ 迫使 $x + y > 1$，故对每个 $x \in (1/\sqrt{2}, 1]$ 与 $y \in (\sqrt{1 - x^2}, x]$，变量 $z$ 扫过长度为 $1 - x$ 的区间 $[x + y - 1, y]$。由于坐标置换与成对符号翻转同时保持四面体 $\mathcal{T}$ 与 CHSH 条件不变，乘以 $4$ 个角与 $6$ 种坐标置换即得精确闭式：
+进一步把双设置自旋 CHSH 违背判据叠加到 $\mathcal{T}$ 上（CHSH 算子的换位子推导详见下文 [§13.3–§13.4](ch13-s03-chsh-commutator-area.md)；下文“CHSH 局域”均指该双设置自旋检验满足 $S_{\max} \le 2$，不与更一般的投影测量局域隐变量模型混同）。由 Horodecki 判据（R. Horodecki, P. Horodecki & M. Horodecki，*Violating Bell inequality by mixed spin-½ states: necessary and sufficient condition*，*Phys. Lett. A* **200**(5)，1995，pp. 340–344，[10.1016/0375-9601(95)00214-N](https://doi.org/10.1016/0375-9601%2895%2900214-N)），任意双比特态的最大自旋 CHSH 期望为 $S_{\max}(\rho) = 2\sqrt{M(\rho)}$，其中 $M(\rho)$ 为 $T^T T$ 的两个最大特征值之和；对贝尔对角态，记 $t_{(1)}, t_{(2)}$ 为按绝对值排序最大的两个坐标，则 $M(\mathbf{t}) = t_{(1)}^2 + t_{(2)}^2$。在八面体 $\mathcal{O}$ 内恒有 $M(\mathbf{t}) \le (\sum_{j=1}^3 |t_j|)^2 \le 1$，故违背区严格落在四个纠缠角内。在 $\Phi^+$ 角中令 $\mathbf{t} = (x, -y, z)$ 并取有序扇区 $x \ge y \ge z \ge 0$，四道面不等式里 $1 - x - y + z \ge 0$ 比其余三道分别小 $2(x + y)$、$2(x - z)$ 与 $2(y - z)$ 而构成唯一有效下界 $z \ge x + y - 1$；违背条件 $x^2 + y^2 > 1$ 迫使 $x + y > 1$，故对每个 $x \in (1/\sqrt{2}, 1]$ 与 $y \in (\sqrt{1 - x^2}, x]$，变量 $z$ 扫过长度为 $1 - x$ 的区间 $[x + y - 1, y]$。由于坐标置换与成对符号翻转同时保持四面体 $\mathcal{T}$ 与 CHSH 条件不变，乘以 $4$ 个角与 $6$ 种坐标置换即得精确闭式：
 
 $$
 \begin{aligned}
@@ -183,13 +174,6 @@ $$
 | $\lvert\psi_{2,1}\rangle$ | $3/5$ | $1$ | $57/25$ | $4/5$ | $-2/5$ | $1 \to 4$ | $2\sqrt{41}/5$ |
 | $\lvert\Phi^+\rangle$ | $0$ | $1$ | $3$ | $1$ | $-1/2$ | $1 \to 4$ | $2\sqrt{2}$ |
 
-**证据边界与配套档案（`ARGUED` / `NUM`）。** 本小节书面论证（`ARGUED`）确立贝尔对角特征谱、部分转置反射与正八面体 $\frac{1}{2}$ 体积比，CHSH 违背体积精确积分 $4 + 4\sqrt{2} - 3\pi$ 与三元占比，任意双比特纯态的勾股守恒律与奇异值 CHSH 公式，以及部分转置秩见证与 $2 \times 2$ 最小分离维数论证。双比特可分判据、并发度、Werner 族、Gisin 纯态违背与 Horodecki 判据援引上列七篇文献；[@thm-local-correlation-sectors]、[@lemma-bell-mixed-marginal] 与 [@thm-partial-transpose-rank-saturation] 所引三条 `trureturing` 声明均已在 `origin/dev` 上核对过精确签名与前提边界。
-
-配套计算复核（Python 符号与双工作精度 Arb 核验，以及无显式导入的独立 Lean 辅助校验）均不计入本书所钉 `trureturing` 账本的定理计数，而是作为 `NUM` 证据存于[议题 #1247](https://github.com/the-omega-institute/trureturing-books/issues/1247) 关联的[实验仓固定提交中的校验档案](https://github.com/the-omega-institute/trureturing-experiments/tree/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/bell-tetrahedron-pt-rank)：
-
-- [`verify_cycle22_bell_states.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/bell-tetrahedron-pt-rank/verify_cycle22_bell_states.py)：生成全部 $96$ 组在 $256$ 位与 $320$ 位工作精度下嵌套的 Arb 区间包络（其中 $62$ 组非点区间严格内含，$34$ 组精确点区间重合），以独立数值积分复核 $V_{\mathrm{CHSH}} = 4 + 4\sqrt{2} - 3\pi$，并核验八态对照表与全部矩阵秩；
-- `cycle22_bell_tetrahedron_pt_rank_check`（[`bell_tetrahedron_pt_rank_check.lean`](https://github.com/the-omega-institute/trureturing-experiments/blob/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/bell-tetrahedron-pt-rank/bell_tetrahedron_pt_rank_check.lean)）：核验 $N = 12$ 与 $N = 24$ 两组格点普查、贝尔特征值与反射系数、四组 Werner 见证、五组缩放有理纯态及其部分转置特征多项式、九组两项整数与高斯整数秩见证、三项向量 $1 \to 3$ 跃迁及五组密度矩阵部分转置秩跃迁；
-- Lean 校验文件 SHA-256：`6e107321eba5bb1ba00d3540f51c1b9801a1895686df06328d843346a36ba8a0`；
-- [`SHA256SUMS`](https://github.com/the-omega-institute/trureturing-experiments/blob/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/bell-tetrahedron-pt-rank/SHA256SUMS)：SHA-256 为 `411f12dc928c15e6c2b9eafd5ddd5c42e13d795358123f409e30bfbea7923e52`。
+**证据边界。** 本小节的贝尔对角四面体与可分八面体体积比、CHSH 违背体积精确积分 $4 + 4\sqrt{2} - 3\pi$、纯态勾股守恒律、有理见证表与部分转置秩锐度示例均为书面推导与数值复核，并援引上列 Peres、Horodecki、Wootters、Werner 与 Gisin 的文献结果，不属于本书新增的 Lean 形式化定理（本节已由 Lean 内核验证的结论为 [@lemma-bell-mixed-marginal] 与 [@thm-partial-transpose-rank-saturation]）。
 
 至此，球心边缘、关联张量与部分转置秩如何把可分态、纠缠 CHSH 局域态与 CHSH 违背态层层分开已经完全量化。带着 $S_{\max}(\rho) = 2\sqrt{M(\rho)}$ 与 $\rho_{\mathrm{cl}}$、$\lvert\Phi^+\rangle$ 的精确对照，下文 [§13.3](ch13-s03-chsh-commutator-area.md#sec-chsh-commutator-area) 将直接展开 CHSH 算子的平方，揭示超越经典上界 $2$ 的几何引擎如何来自两侧非对易测量尺的换位子面积。
