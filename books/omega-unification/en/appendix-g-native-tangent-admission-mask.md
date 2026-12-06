@@ -676,3 +676,43 @@ $$
 Indeed the normal components obey $n_\perp m_\perp=-\lambda(n_E\cdot e)$, with $n_\perp^2=1-\|n_E\|^2$. Recover $t$ up to the corresponding global sign, then apply the residue formula for the signed weights. Changing $m$ to $-m$ and reflecting all signs preserves the data. The frame change is a rotation by $\pi$ about $n$ and can be implemented by a fixed qubit unitary.
 
 When $n$ lies in $E$, choose $m$ normal to $E$. All odd ratios then give the same two readings as the symmetric split with that even law. With just one measured axis, the projection of $m$ on it can likewise be zero for any limiting reading of $n$, by choosing a unit $m$ perpendicular to both $n$ and the measured axis. Hence a single fixed Pauli reading cannot resolve the signed law over the full frame class.
+
+### The angular cost of a projected phase reading {#ou-native-signed-observer-metric}
+
+In the two-axis model, let $a=n_E$, $\gamma=\sqrt{1-\|a\|^2}>0$, and let $R(z)=t(z)m_E$ be the centered residual. Then
+$$
+ |t(z)|=F_a(R(z)),\qquad
+ F_a(R)=\sqrt{\|R\|^2+\frac{(a\cdot R)^2}{1-\|a\|^2}}.
+$$
+Indeed orthogonality supplies the unobserved normal component of $t(z)m$ as $-a\cdot R(z)/n_\perp$. This recovers the amplitude directly without choosing a direction from a nonzero residual. Exact amplitudes on an open interval determine the analytic signed ratio up to one global sign. If two real analytic ratios have the same amplitude, the product of their difference and sum vanishes identically. A nonzero factor is nonzero on an open interval, forcing the other to vanish identically by the identity theorem.
+
+For a known $a$, an error at most $\eta_R$ in the residual changes the recovered amplitude by at most $\eta_R/\gamma$. To see this, $F_a$ is the norm of the linear map $R\mapsto(R,a\cdot R/\gamma)$ with operator norm $1/\gamma$. The bound is optimal over frames with this projection of $n$. A unit vector $m$ perpendicular to $n$ can have $m_E$ parallel to $a$ with norm $\gamma$, or any in-plane direction with norm one when $a=0$. At any fixed width, two positive signed ratios separated by $2\eta_R/\gamma$ then have residuals separated by $2\eta_R$. They are feasible for sufficiently small $\eta_R$ by varying one signed split within its interior. The midpoint of their residuals forces error at least $\eta_R/\gamma$ on one of the two amplitudes.
+
+If the projected limit itself has error at most $\eta_a\le\gamma^2/4$, let $\widehat a$ and $\widehat R$ denote the measured values. The estimated amplitude satisfies
+$$
+ |F_{\widehat a}(\widehat R)-F_a(R)|
+ \le \frac{2\eta_R}{\gamma}+\frac{8\|R\|\eta_a}{\gamma^3}.
+$$
+Along the segment from $a$ to $\widehat a$, the squared missing component is at least $\gamma^2/4$, by $2\eta_a+\eta_a^2\le3\gamma^2/4$. On this segment the derivative of $a\mapsto a/\sqrt{1-\|a\|^2}$ has norm at most $8/\gamma^3$. Apply the reverse triangle inequality to the lifted Euclidean vectors to get the bound. The two errors here are errors in the projected limit and the centered residual supplied to the formula.
+
+### Finite spectra and limited-bandwidth calibration {#ou-native-signed-observer-finite-ambiguity}
+
+With an unknown frame and two Pauli axes, the infinite-mass assumption for exact recovery has an observable consequence. On any fixed finite even spectrum there are distinct sign splits and distinct frames, both with nonzero normal component on the decoded computational axis, giving identical total success and two-axis curves at every bandwidth. For the infinite zeta spectrum, the same construction gives an ambiguity of order $L^{-1/2}$ in a low atom's signed weight with readings within $O((\log L)/L)$ of one another on any fixed bounded bandwidth interval.
+
+Let $E$ have orthonormal coordinates $e_1,e_2$ and normal $e_3$. Begin with the symmetric split, $n=e_3$ and $m=e_1$. Its conditional reading in $E$ is zero. For an angle $\theta$ choose another orthonormal pair
+$$
+ n'=\sin\theta\,e_1+\cos\theta\,e_3,\qquad
+ m'=\cos\theta\,e_1-\sin\theta\,e_3 .
+$$
+At each selected atom $x$ of total weight $w_x$, prescribe the signed weight difference
+$$
+ d'_x=-\frac{w_x(1-u_x^2)}{2u_x}\tan\theta .
+$$
+If every atom is selected, the signed ratio is $t'=-(1-v)\tan\theta/2$. Inserting this into the two-axis formula gives the same zero reading at every width. The success curve is unchanged because each total weight is unchanged. For finite support, any sufficiently small nonzero $\theta$ makes every $|d'_x|\le w_x$. Both frames are allowed and a global sign reflection of the symmetric split is still symmetric, so the examples give genuine ambiguity.
+
+For the infinite zeta law take only the atoms $x\le L$, and choose $\tan\theta=u_L=\sqrt L/(L+a)$. Since $u_x$ is decreasing for $x>a$, the changes on these atoms have magnitude at most $w_x/2$. Leave the other splits symmetric. The reading along $e_1$ is then
+$$
+ \frac{\sin\theta}{(1+v(z))S_\mu(z)}
+ \sum_{x>L}\frac{w_x(1-u_x^2)}{x+z},
+$$
+and the reading along $e_2$ is zero. On $0<b\le B$ the transform satisfies $S_\mu(z)\ge S_\mu(B^2)>0$. The zeta zero count gives $\sum_{x>L}w_x/x=O((\log L)/\sqrt L)$ by dyadic summation. Since $\sin\theta\sim L^{-1/2}$, the displayed reading is uniformly $O((\log L)/L)$ there. At every fixed atom the signed weight difference instead has magnitude asymptotic to $w_x(1-u_x^2)/(2u_x\sqrt L)>0$. The total success curve again agrees exactly. This gives the stated quantitative ambiguity for bounded-bandwidth observations.
