@@ -532,3 +532,19 @@ The same distinction persists at the level of mixtures. On each residual one- or
 There is also a common axis with strict separation on every individual pair. For $n=(7,-8,0)/\sqrt{113}$ the minimum difference in squared normalized contact values exceeds $1/41$ among all 96 pairs. At this same axis, the two moments restricted to the residual cycle space have least gain greater than $1/63$ at all terminals. The replay compares the squared contact numerators using common denominator $310^2\cdot113$ and certifies the moment gain with the one- and two-column rational estimates above.
 
 [Exact endpoint rotation and observation-axis replay](https://github.com/the-omega-institute/trureturing-experiments/blob/196d62bbcfcdc9fb680543fe9870932f1115f7df/experiments/ch39-omega-research/replay/acute-heap-orbit-pair-angle.py)
+
+## Two critical-line cosine observations for unsigned contact
+
+Keep the full round orbit law and two signed state marginals with incidence matrix $A$. Use the fixed Hopf axis $i$ and normalized middle contact $t=\langle Ui,V\rangle/310$. Two real cosine expectations, at target angular frequencies $248/5$ and $356/5$, separate the remaining path directions. These observables are invariant under fibre reversal.
+
+On the zero space of $A$, the ideal two-row observation matrix $C$ has gain greater than $3/4$ on all registered terminals. Only paired orbit classes can support this space. Its cycle basis $B$ satisfies $B^{\mathsf T}B=6I$. The interval replay uses Arb to verify positivity of $(CB)^{\mathsf T}(CB)-6(3/4)^2I$, using the one or two leading principal minors. Since the residual dimension reaches two, this attains the lower bound on the number of real linear observations.
+
+With noisy categorical readings the full maps $[A;C]$ and $[16A;C]$ have ideal gain greater than $1/20$ and $11/20$, respectively. Round the entries of $C$ at denominator $2^{26}$, with each error less than $2^{-26}$ certified by Arb. The integer Gram replay checks the absolute residual row sums of a proposed triangular factor at scale $2^{40}$. Its certified squared gain exceeds the desired squared threshold by $3\cdot2^{-21}$ before removing quantization. The actual gain bounds follow after subtracting the quantization operator norm at most $\sqrt{2m}\,2^{-26}$, where $m\le540$ is the path count per terminal.
+
+Under the frozen RH input and the explicit zero count used above, each unscaled target lies above the first positive ordinate. The two flanking ordinates are at most $100$ apart, so at least one is within $50$. Moving to the scaled ordinate therefore costs at most $G=50w$. It suffices to retain ordinates through height $(356/5)/w+50$. At $w=1/50000$ this is $3{,}560{,}050$. Each cosine row changes by at most $G$ per path since $|t|\le1$. The perturbation norm is at most $\sqrt{1080}\,G$ on the full space, and at most $\sqrt{24}\,G$ on the kernel because its support has at most twelve paths. Thus for $w\le 1/50000$, with categorical Euclidean error $\epsilon$ and actual two-cosine Euclidean error $\eta$, the path-law difference satisfies
+$$
+\|p-p'\|_2\le\min\!\left(59\sqrt{\epsilon^2+\eta^2},\ 2\sqrt{256\epsilon^2+\eta^2}\right).
+$$
+When the categorical distributions are exact, the bound becomes $(50/37)\eta$. At $w\le 10^{-5}$ the two full-law coefficients improve to $30$ and $15/8$, respectively.
+
+[Two critical-line cosine readouts replay](https://github.com/the-omega-institute/trureturing-experiments/blob/763bbe3f5d543995ff9a4e339b774a8ab2eab4f8/experiments/ch39-omega-research/replay/acute-heap-orbit-two-zero-readouts.py)
