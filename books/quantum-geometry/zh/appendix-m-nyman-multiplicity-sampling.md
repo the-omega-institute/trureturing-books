@@ -480,6 +480,15 @@ $$
 
 把最大率缩放为一。只有一个单位率时，零谱参数处的尾部系数可以用一个公比严格小于一的几何级数控制。再加入单位率时，把前一重数下各阶的差按二项式权重累加到第 $j$ 阶，并计入介于零和一之间的零阶修正。最后除以本重数的二项式权重，得到对全谱参数一致的逆线性界。这个估计控制配对积分中的深度因子。 [深度余项的一致误差界](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformDepthDeficit.normalizedRemainder_uniform_deficit)
 
+当 $d\ge 1$ 时，亏损有一个有符号首项。令 $\mu_D=\sum_{t\in T}(t/b)/(1-t/b)$、$q_D=bs/(1+bs)$。存在一个常数 $C$，使相同范围内的所有 $j$ 和 $s$ 满足
+
+$$
+\left|H-(1+bs)\frac{P(D,j,s)}{b^j\binom{j+d}{d}}-H(\mu_D+q_D)\frac{d}{j+d}\right|
+\le \frac{C}{(j+1)^2}.
+$$
+
+把零谱参数下各个起始阶以后的尾部质量求和，得到 $H(1+\mu_D)$。再扣除谱参数 $s$ 下的系数和，并加上第二个最大率带来的零阶边界项，剩下 $H(\mu_D+q_D)$。继续取前缀和会提高二项式权重的次数，相邻次数的权重比为 $d/(j+d)$。空尾且最大率出现两次时，各阶的公式都精确成立。因此在配对积分的归一化深度余项中，该首项带负号，其中 $s=u^2$、$j=n+k+1$。 [深度余项的有符号首项](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSignedDepthDeficit.normalizedRemainder_signed_deficit)
+
 **随截断阶数移动的半径。** 用 $A_k(a,p)$ 标明余项的深度和间距参数。固定 $a>0$，把所有间距同时乘以 $c>0$。对每个 $k\ge 0$，有
 
 $$
