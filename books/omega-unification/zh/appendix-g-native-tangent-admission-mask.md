@@ -312,3 +312,39 @@ $$
                +\frac{\beta}{\gamma_o^2+\beta^2}\right).
 $$
 这些级数绝对收敛。代入两个预解式的值即得 $M$。
+
+### 改变算术带宽 {#ou-native-phase-price-by-bandwidth}
+
+对宽度 $b>0$ 的带符号出现项律，记 $S(b)=\mathcal L(1/2+b)/b$、$p_b(o)=1/[S(b)(\gamma_o^2+b^2)]$。保持同一 Cayley 载体 $u_o=\gamma_o/(\gamma_o^2+1/4)$。平均相位成本 $M_b=\mathbb E_{p_b}[2/(1+u_o^2)]$ 随 $b$ 严格增加。它趋于二，且
+$$
+ (2-M_b)b\log b\longrightarrow
+ \frac{4\bigl(\beta\mathcal L(1/2+\beta)-\alpha\mathcal L(1/2+\alpha)\bigr)}
+      {\beta^2-\alpha^2},
+ \qquad \alpha=\frac{\sqrt2-1}{2},\quad \beta=\frac{\sqrt2+1}{2}.
+$$
+条件余项在整个带符号支撑上一致，因此每个 $b$ 的截断预算展开式只需将 $M$ 换为 $M_b$。
+
+对所有宽度的精确公式如下。
+$$
+ D_b(c)=
+ \begin{cases}
+  [S(b)-S(c)]/(c^2-b^2), & c\ne b,\\
+  -S'(b)/(2b), & c=b.
+ \end{cases}
+ \qquad
+ 2-M_b=\frac{2}{S(b)}
+       \frac{\beta^2D_b(\beta)-\alpha^2D_b(\alpha)}
+            {\beta^2-\alpha^2}.
+$$
+由同一个预解式，$S(a)=\sum_o(\gamma_o^2+a^2)^{-1}$。将两式逐项作差并相除，得到 $D_b(c)=\sum_o[(\gamma_o^2+b^2)(\gamma_o^2+c^2)]^{-1}$。在正宽度的任意紧区间内，导数级数一致可和，故在 $c=b$ 时可逐项求导。亏差函数
+$$
+ g(\gamma)=\frac{u^2}{1+u^2}
+ =\frac{\gamma^2}{(\gamma^2+\alpha^2)(\gamma^2+\beta^2)}
+ =\frac{\beta^2/(\gamma^2+\beta^2)-\alpha^2/(\gamma^2+\alpha^2)}
+        {\beta^2-\alpha^2}
+$$
+的两倍按出现项律取平均，即得上述公式。
+
+若 $b'>b$，似然比 $p_{b'}(o)/p_b(o)$ 是正的常数乘以 $(\gamma_o^2+b^2)/(\gamma_o^2+b'^2)$，随 $|\gamma_o|$ 严格增加。实际支撑上 $|\gamma_o|>1/2$，且 $|u|$ 随 $|\gamma_o|$ 下降，故相位成本也随 $|\gamma_o|$ 严格增加。由协方差的独立双样本公式及具有正质量的不同高度，这两个函数在 $p_b$ 下的协方差为正，得到严格单调性。
+
+最后，给出 $S(b)<\infty$ 的同一零点计数也保证 $\sum_o g(\gamma_o)<\infty$。控制收敛给出 $\sum_o b^2g(\gamma_o)/(\gamma_o^2+b^2)\to\sum_o g(\gamma_o)$。当实数 $s\to+\infty$ 时，Stirling 公式与绝对收敛的 Euler 乘积对数导数给出 $\mathcal L(s)\sim\tfrac12\log s$。把这一渐近式与部分分式恒等式代入 $2-M_b=2b\,\sum_o g(\gamma_o)/(\gamma_o^2+b^2)/\mathcal L(1/2+b)$，得到上述极限。

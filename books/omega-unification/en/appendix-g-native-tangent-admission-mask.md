@@ -312,3 +312,39 @@ $$
                +\frac{\beta}{\gamma_o^2+\beta^2}\right).
 $$
 The series are absolutely convergent. Substituting the two resolvent values yields $M$.
+
+### Varying the arithmetic bandwidth {#ou-native-phase-price-by-bandwidth}
+
+For the signed occurrence law of width $b>0$, write $S(b)=\mathcal L(1/2+b)/b$ and $p_b(o)=1/[S(b)(\gamma_o^2+b^2)]$. Keep the same Cayley carrier $u_o=\gamma_o/(\gamma_o^2+1/4)$. The mean phase price $M_b=\mathbb E_{p_b}[2/(1+u_o^2)]$ is strictly increasing with $b$. It tends to two, and
+$$
+ (2-M_b)b\log b\longrightarrow
+ \frac{4\bigl(\beta\mathcal L(1/2+\beta)-\alpha\mathcal L(1/2+\alpha)\bigr)}
+      {\beta^2-\alpha^2},
+ \qquad \alpha=\frac{\sqrt2-1}{2},\quad \beta=\frac{\sqrt2+1}{2}.
+$$
+The truncated budget expansion holds at each $b$ with $M$ replaced by $M_b$, since the conditional remainder was uniform over the entire signed support.
+
+For an exact formula at all widths put
+$$
+ D_b(c)=
+ \begin{cases}
+  [S(b)-S(c)]/(c^2-b^2), & c\ne b,\\
+  -S'(b)/(2b), & c=b.
+ \end{cases}
+ \qquad
+ 2-M_b=\frac{2}{S(b)}
+       \frac{\beta^2D_b(\beta)-\alpha^2D_b(\alpha)}
+            {\beta^2-\alpha^2}.
+$$
+Indeed, $S(a)=\sum_o(\gamma_o^2+a^2)^{-1}$ by the same resolvent. Subtract its two summands and divide to get $D_b(c)=\sum_o[(\gamma_o^2+b^2)(\gamma_o^2+c^2)]^{-1}$. Termwise differentiation at $c=b$ is justified by uniform summability on compact positive width intervals. The deficit function
+$$
+ g(\gamma)=\frac{u^2}{1+u^2}
+ =\frac{\gamma^2}{(\gamma^2+\alpha^2)(\gamma^2+\beta^2)}
+ =\frac{\beta^2/(\gamma^2+\beta^2)-\alpha^2/(\gamma^2+\alpha^2)}
+        {\beta^2-\alpha^2}
+$$
+gives the exact formula after averaging $2g$.
+
+For $b'>b$, the likelihood ratio $p_{b'}(o)/p_b(o)$ is a positive constant times $(\gamma_o^2+b^2)/(\gamma_o^2+b'^2)$, strictly increasing in $|\gamma_o|$. The phase price is also strictly increasing in $|\gamma_o|$ on the actual support $|\gamma_o|>1/2$, since $|u|$ decreases there. Their covariance under $p_b$ is positive, by the independent two-copy formula for covariance and the presence of distinct ordinates of positive mass. This proves strict monotonicity.
+
+Finally, $\sum_o g(\gamma_o)<\infty$ by the same zero count that gives $S(b)<\infty$. Dominated convergence gives $\sum_o b^2g(\gamma_o)/(\gamma_o^2+b^2)\to\sum_o g(\gamma_o)$. For real $s\to+\infty$, Stirling's formula and the absolutely convergent Euler-product logarithmic derivative give $\mathcal L(s)\sim\tfrac12\log s$. Substitute this and the partial fraction identity into $2-M_b=2b\,\sum_o g(\gamma_o)/(\gamma_o^2+b^2)/\mathcal L(1/2+b)$ to obtain the limit above.
