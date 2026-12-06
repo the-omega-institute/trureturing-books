@@ -99,7 +99,7 @@ Within `RFOG`, unifying quantum mechanics and general relativity requires no ad 
    The circle describes the readings for this Bell seed as the pinching rate varies. The model interprets its linear entropy as a curvature budget. Three rates illustrate the relation.
 
    - **Pure quantum north pole ($\eta = 0$)**: $\mathcal{E}_{\mathrm{QM}}(0)^2 = 1$ and $S_{\mathrm{Bell}}(0) = 0$, concentrating all budget in inter-octant Bell nonlocality;
-   - **Classical Bell horizon ($\eta_c = \frac{4}{7}$ at $(3,4,5)$)**: $\langle\mathcal{C}\rangle_{4/7} = 2$, $\mathcal{E}_{\mathrm{QM}}(\frac{4}{7})^2 = \frac{9}{49}$, and $S_{\mathrm{Bell}}(\frac{4}{7}) = \frac{20}{49}$, obeying $\frac{9}{49} + \frac{40}{49} \equiv \mathbf{1}$;
+   - **CHSH crossing for the fixed settings ($\eta_c = \frac{4}{7}$ at $(3,4,5)$)**: $\langle\mathcal{C}\rangle_{4/7} = 2$, $\mathcal{E}_{\mathrm{QM}}(\frac{4}{7})^2 = \frac{9}{49}$, and $S_{\mathrm{Bell}}(\frac{4}{7}) = \frac{20}{49}$, obeying $\frac{9}{49} + \frac{40}{49} \equiv \mathbf{1}$;
    - **Pure curvature equatorial pole ($\eta = 1$)**: $\mathcal{E}_{\mathrm{QM}}(1)^2 = 0$ and $2 S_{\mathrm{Bell}}(1) = 1$, the endpoint of the model curve.
 
 Now flip the signs of the last two of eight equal amplitudes. Every slot still has occupation probability $1/8$. Across the cut between the first qubit and the other two, the change of signs can create entanglement. To test for it, take the **partial transpose on the first qubit** by exchanging the first bits of the row and column indices and leaving their other bits in place.
@@ -206,7 +206,7 @@ We synthesize the reconciliation of standard quantum mechanics, classical genera
 | :--- | :--- | :--- | :--- |
 | **1. Core Ontology** | Complex state vector $\lvert\psi\rangle \in \mathbb{C}^N$ on fixed background | Smooth 4D Lorentzian manifold & metric $g_{\mu\nu}$ | Single $8 \times 8$ rational world operator $\mathbf{\Omega}(\boldsymbol{\psi},\eta)$: $\mathbf{64} = \mathbf{8}_{\mathrm{GR}} \oplus \mathbf{56}_{\mathrm{QM}}$ |
 | **2. Time & Evolution** | Unitary flow driven by external absolute parameter $t$ | Diffeomorphism invariance freezes global $\hat{H}\Psi = 0$ | Global $\mathcal{P}_{\mathrm{QM}}+\mathcal{S}_{\mathrm{GR}} \equiv 1$ stationarity; local pointer basis drives $\theta^*$ clock |
-| **3. Nonlocality & Curvature** | Bell–Tsirelson nonlocal correlations $\langle\mathcal{C}\rangle^2 \le 8$ | Einstein field equation $G_{\mu\nu} = 8\pi G T_{\mu\nu}$ | Parameter-free circle $\mathcal{E}_{\mathrm{QM}}(\eta)^2 + 2S_{\mathrm{Bell}}(\eta) \equiv 1$ ($\eta_c = \frac{4}{7}$ horizon) |
+| **3. Nonlocality & Curvature** | Bell–Tsirelson nonlocal correlations $\langle\mathcal{C}\rangle^2 \le 8$ | Einstein field equation $G_{\mu\nu} = 8\pi G T_{\mu\nu}$ | Parameter-free circle $\mathcal{E}_{\mathrm{QM}}(\eta)^2 + 2S_{\mathrm{Bell}}(\eta) \equiv 1$ ($\eta_c = \frac{4}{7}$ for the $(3,4,5)$ settings) |
 | **4. Short-Distance / UV** | Point-particle loops requiring UV cutoffs & counterterms | Perturbative 2-loop UV non-renormalizable blowup | $\mathbb{F}_{64}$ UV–IR inversion isometry; $k \ge 3$ ($d_{\mathbb{F}}^2 < \frac{1}{8}$) absorbed into throat bin |
 | **5. Inertia & Equivalence** | Mass $m$ inserted as an external equation parameter | Postulated $m_i \equiv m_g$; free-fall geodesic local flatness | Shared diagonal duty-cycle budget; comoving $\overline{a}_{\mathrm{fall}}\cdot p$ zeroes force, keeps tides |
 | **6. Matter vs. Geometry** | Fermionic/bosonic fields coupled externally to metric | "Marble" $G_{\mu\nu}$ juxtaposed with "wood" $T_{\mu\nu}$ | Klein ($\chi = 0$) throat winding parity: odd $-1$ fermionic matter, even $+1$ bosonic gravity |
@@ -238,7 +238,7 @@ We verify in exact integer and rational arithmetic every benchmark witness acros
 | :---: | :---: | :---: | :---: | :---: |
 | $\eta = 0$ (pure quantum) | $\mathbf{\frac{14}{5}} = 2.8 > 2$ | $1$ | $0$ | $\mathbf{1 + 0 = 1}$ |
 | $\eta = \frac{1}{3}$ (mesoscopic arc) | $\mathbf{\frac{7}{3}} \approx 2.333 > 2$ | $\frac{4}{9}$ | $\frac{5}{18}$ | $\mathbf{\frac{4}{9} + \frac{5}{9} = 1}$ |
-| **$\eta_c = \frac{4}{7}$ (Bell horizon)** | **$\mathbf{2}$ (classical CHSH bound)** | **$\frac{9}{49}$** | **$\frac{20}{49}$** | **$\mathbf{\frac{9}{49} + \frac{40}{49} = 1}$** |
+| **$\eta_c = \frac{4}{7}$ (fixed-setting crossing)** | **$\mathbf{2}$ (classical CHSH bound)** | **$\frac{9}{49}$** | **$\frac{20}{49}$** | **$\mathbf{\frac{9}{49} + \frac{40}{49} = 1}$** |
 | $\eta = 1$ (pure curvature) | $\mathbf{\frac{7}{5}} = 1.4 < 2$ | $0$ | $\frac{1}{2}$ | $\mathbf{0 + 1 = 1}$ |
 
 3. **World-operator conservation and Walsh–Hadamard basis-relative time ledger**: Comparing multi-mode superpositions against a computational basis state in its native and $\mathbf{H}_8$ dual slices:
