@@ -866,3 +866,84 @@ $$
  \frac{2(39\cdot99/10000-11/200)^2}{17/1000}>12.
 $$
 这些数值界可由 $2449/1000<\sqrt6<49/20$ 直接推出。每条实际等长比较路径的两段都是 $O(|e|)$，缩放后的中间点相对紧。用负对数重叠的首阶系数 $1/2$，可将严格极限差转为充分小尺度下一致大于 $e^2$ 的累积钟差。用固定增益和共用带符号泊松纵坐标比较这两条等长历史，平均相位余弦亏量为 $e^2\log(1/|e|)$ 阶。
+
+## 本征投影记录擦除后的标量信息 {#ou-native-erased-scalar-trichotomy}
+
+`MODEL / ARGUED` 使用 [有序编码投影](appendix-g-finite-trigram-channel-moments.md#ou-native-ordered-code-projections)，其中 $Jv=(v,v)/\sqrt2$、$v_\gamma=(1/2,\gamma)/\sqrt{\gamma^2+1/4}$，双侧门 $G(q)=Lq\bar R$ 已知，$L,R=(1,\text{三个符号})/2$。首次投影为 $P=\operatorname{diag}(I_2,0_2)$，末次为 $Q=JJ^\dagger$。两次完整二元测量顺序执行，中间无额外读出，首次记录擦除后仅可访问末次记录与物理输出。新鲜独立重复采用同一固定门与出现项。良好三十二个门址具有右奇偶积 $\beta_1\beta_2\beta_3=1$。在两个坐标平面中写 $GJ=(U,V)^\top/\sqrt2$。整四元数乘法给出
+$$
+W=U^\top V=\frac{\beta_1}2[(\alpha_2+\alpha_1\alpha_3)X+(\alpha_1\alpha_2-\alpha_3)Z].
+$$
+故左奇偶积为正时 $W=\beta_1\alpha_2 X$，为负时 $W=\beta_1\alpha_1\alpha_2 Z$，各十六址，各矩阵符号各八址。首次测量被擦除而末次结果 $\eta$ 保留时，解码信道为 $\rho\mapsto(\rho+W\rho W^\dagger)/2$，且 $\eta$ 为独立公平位。这由两历史 $F_\eta U/2$、$\eta F_\eta V/2$ 得到，其中 $F_\eta w=(w,\eta w)/\sqrt2$，两历史擦除前各有概率 $1/4$，已知解码器为 $U^\top F_\eta^\dagger$。
+
+令 $x=1/(4\gamma^2+1)$、$u=\gamma/(\gamma^2+1/4)$，原 $v_\gamma$ 的 $Z$ 期望为 $2x-1$、$X$ 期望为 $u$。实际零点高度满足 $|\gamma|>1$。由 [完成 ζ 函数的 theta 积分](appendix-c-effective-zero-occurrence-sampling.md#ou-zero-occurrence-premises) 可知，在 $0\le\Re z\le1$、$|\Im z|\le1$ 上，记 $\omega(t)=\sum_{n\ge1}e^{-\pi n^2t}$。公式 $\xi(z)=1/2+[z(z-1)/2]\int_1^\infty(t^{z/2}+t^{(1-z)/2})\omega(t)dt/t$ 满足 $|z(z-1)|\le2$、被积因子模至多二，而 $\int_1^\infty\omega(t)dt=\sum_{n\ge1} e^{-\pi n^2}/(\pi n^2)<1/[3(e^3-1)]<1/45$。故该矩形上 $|\xi(z)-1/2|<2/45$。此初等间隙给出 $x<1/5$、$|u|<4/5$，在正负尾部均有 $x=(1-\sqrt{1-u^2})/2$。
+
+$W=\pm Z$ 时的解码擦除态为 $\operatorname{diag}(x,1-x)$，$W=\pm X$ 时为 $(I+uX)/2$，在每个出现项均正定。任意有限副本正成功映射在这些输入上的输出支撑等于其 Kraus 算子值域之张成，与出现项无关。原纯射线的精确恢复迫使这些值域位于每个承诺射线上，故交集为零。对每个有限停止计数补齐未用副本，再取可数并，证明即使任意几乎必然有限副本停止，纯恢复概率亦为零。
+
+对十六个 $Z$ 门址，第一坐标指标保留精确 Bernoulli 概率 $x$。同一出现项的独立副本给出 [尖锐生存级数与对数判据](appendix-g-conditional-li-history.md#ou-cayley-scalar-logarithmic-threshold)，计数资源相同。任一擦除态协议亦可通过对同数目纯输入施加门与擦除信道来模拟，故纯输入逆界仍成立。
+
+对十六个 $X$ 门址，每个解码态为均值 $u$ 的经典符号源。任意几乎必然有限停止且具有非负分数 $Y$ 的协议不能精确实现均值 $x$。对整数 $N,m\ge1$，事件 $T\le N,Y\ge1/m$ 定义 $N$ 副本上的正效应。在实际输入上其概率至多 $mx$。沿高位零点取连续极限，参考点 $u=0$ 的概率为零。参考输入正定，故该效应在整个输入空间为零。对 $N,m$ 取可数并，迫使每个出现项上 $Y=0$ 几乎必然，与 $x>0$ 矛盾。参考仅用于有限输入效应。
+
+同一 $X$ 门址上的有界有符号标量重构使用 $c_n=(-1)^{n+1}\binom{1/2}{n}>0$、$\sum c_n=1$，且 $x=\tfrac12\sum_{n\ge1}c_nu^{2n}$。以概率 $c_n$ 选 $N$。每个新鲜符号对给出均值 $B\in\{-1,0,1\}$，其期望为 $u$、非零概率为 $q=(1+u^2)/2$。形成 $2N$ 个独立符号对均值的乘积，在首次零值处停止。返回乘积的一半，提前停止返回零。其精确均值为 $x$。记 $G(q)=\sum_nc_nq^{2n}=1-\sqrt{1-q^2}$，期望计数及实际二阶矩为
+$$
+\mathbb E_u T=\frac{2(1-G(q))}{1-q}=2\sqrt{\frac{3+u^2}{1-u^2}},\qquad
+\mathbb E_uY^2=\frac{1-\sqrt{1-q^2}}4.
+$$
+计数由条件于 $N$ 的非零前缀概率求和得到。分数仅取 $-1/2,0,1/2$，在 $|u|<4/5$ 上平均成本一致小于七，且尾概率满足 $\Pr_u(T>2m)\le q^m$。绝对收敛由 $\sum c_n=1$ 得到。
+
+更一般地，对实 Taylor 级数 $F(u)=a_0+\sum a_ku^k$，若 $B_0=\sum_{k\ge1}|a_k|<\infty$，则 $B_0=0$ 时返回常数，否则以概率 $w_k=|a_k|/B_0$ 选 $k$，在首个零对均值处停止，返回 $a_0+B_0\operatorname{sgn}(a_k)\prod_{j=1}^k B_j$，提前停止时乘积取零。增量绝对值界为 $B_0$，条件均值恰为 $F(u)$，平均计数与增量二阶矩分别为 $2(1-\sum w_k q^k)/(1-q)$ 与 $B_0^2\sum w_k q^k$。这包括 Cayley 角的任意实有限三角多项式，因为实际支撑上 $\sin\theta=u$、$\cos\theta=\sqrt{1-u^2}$，且后者的二项级数系数绝对可和。$X$ 门址给出即使精确非负分数不可能时的有界有符号均值。$Z$ 门址直接供应物理稀有事件位。
+
+### X 轴擦除后同样保留尖锐对数标量阈值 {#ou-native-erased-x-log-threshold}
+
+对于同一独立 $X$ 退相干输入，其符号均值 $u$ 满足 $|u|<4/5$，考虑 $f_a(x)=a\int_0^1t^{a-1}x^t dt$、$a>0$、$x=(1-\sqrt{1-u^2})/2$。具有有限原律平均副本计数和有限分数方差的逐出现项精确数值均值存在，当且仅当 $a>1$。必要性来自用纯 Cayley 副本模拟退相干源，应用 [纯输入对数定理](appendix-g-conditional-li-history.md#ou-cayley-scalar-logarithmic-threshold)。以下构造仅使用对易符号输出。如上述非负分数障碍，任一在 $u=0$ 趋零的正目标均需要有符号分数。
+
+先取得 $s_0=1-u^2$ 的数值生存幂分数。由零点计数、尾部 $p_o=O(\gamma_o^{-2})$ 及 $|u|\asymp1/|\gamma|$，$0<z\le1$ 时 $|u|\le z$ 的原律权重为 $O(z\log(e/z))$。从 $|u|=n^{-1/2}$ 开始用二进壳求和，对每个固定 $\kappa>0$ 得 $\mathbb E_p e^{-\kappa n u^2}=O(\log(n+2)/\sqrt n)$。
+
+取 $m=4n$，记 $K$ 为 $m$ 个副本的正符号数，定义
+$$
+A_n(K)=\frac{4^n(K)_n(m-K)_n}{(m)_{2n}},
+$$
+其中 $(v)_j$ 为下降阶乘，任一计数小于 $n$ 时取零。有序选取互不相交的 $n$ 个正与 $n$ 个负位置，证明 $\mathbb E_u A_n=(1-u^2)^n$。最大值在 $K=2n$，为 $\prod_{j=n+1}^{2n}2j/(2j-1)<e^{1/2}<2$，故 $A_n^4\le8A_n$。
+
+为避免每次均消耗 $4n$ 个符号，独立抽选均匀随机变量 $U\in(0,1)$。在各二进检查点 $t_j=2^j<4n$，以符号和 $S_{t_j}$ 定义 $a_j=\min(1,(j+2)^2e^{-cS_{t_j}^2/t_j})$、$c=1/64$，并保持 $r_j=\min_{i\le j}a_i$。若 $U>r_j$，停止并返回数值零。达到全部 $m$ 个符号时返回 $Z_n=A_n(K)/r$，其中 $r$ 为这些检查点的最小值。在隐含的完整路径上，到达末端的概率恰为 $r$，故 $\mathbb E_u Z_n=(1-u^2)^n$、$\mathbb E_uZ_n^2=\mathbb E_u(A_n^2/r)$。
+
+二阶矩满足统一指数局部化界。Hoeffding 不等式与平方指数的正态积分给出 $0<d<1/2$ 时
+$$
+\mathbb E_u e^{dS_t^2/t}\le (1-2d)^{-1/2}e^{dt u^2/(1-2d)}.
+$$
+事实上中心有界符号矩母函数由 $e^{t\lambda^2/2}$ 控制，对标准正态变量乘 $\sqrt{2d/t}$ 作为 $\lambda$ 积分即得。因 $1/r\le1+\sum_j(j+2)^{-2}e^{c S_{t_j}^2/t_j}$，由 Cauchy–Schwarz 及 $A_n^4\le8A_n$，每个指数贡献至多为 $\sqrt8(1-4c)^{-1/4}e^{-nu^2/2+c t_j u^2/(1-4c)}$。因 $t_j\le4n$，可求和的检查点权重给出统一 $\mathbb E_u Z_n^2=O(e^{-13nu^2/30})$。特别地 $v_n=\mathbb E_p Z_n^2=O(\log(n+2)/\sqrt n)$。
+
+对成本，从检查点 $t_j$ 继续的概率至多为 $\mathbb E_u a_j$。Hoeffding 将事件 $|S_t-tu|\ge t|u|/2$ 的概率限制为 $2e^{-tu^2/8}$，在其补事件上，将 $|S_t|\ge t|u|/2$ 代入 $a_j$，得到 $\mathbb E_u a_j\le\min(1,3(j+2)^2e^{-t_j u^2/256})$。在 $|u|=\sqrt{256\log(3(j+2)^2)/t_j}$ 分割原律，再分为其上的倍增壳。质量界给出 $\mathbb E_p a_j=O(\min(1,t_j^{-1/2}\log(t_j+2)\sqrt{\log(j+2)}))$。每条继续路径至下个检查点或上限至多额外使用 $t_j$ 个符号。对二进检查点求和，得平均计数 $c_n=O(\sqrt n\log(n+2)\sqrt{\ell_n})$，其中 $\ell_n=\log\log(n+e^e)$。对每个固定 $u\ne0$，同一指数继续界给出关于 $n$ 一致有限的条件计数。
+
+因此对系数 $b_n\ge0$，若 $B=\sum b_n$、$S=\sum b_n\log(n+2)\ell_n^{1/4}<\infty$，则可精确达到目标 $B-\sum b_n(1-u^2)^n$，两矩均有限。若 $B>0$，以正比于 $b_n n^{-1/2}\ell_n^{-1/4}$ 的权重抽选 $n$，略去零项，以其归一化权重 $w_n$ 返回 $B-b_n Z_n/w_n$。成本和 $\sum w_nc_n$ 与二阶矩和 $\sum b_n^2v_n/w_n$ 均由 $S$ 的常数倍控制。由 $Z_n$ 非负及 $\sum b_n(1-u^2)^n\le B$，条件绝对求和成立。
+
+对主要奇异项 $G_a(u)=a\int_0^1t^{a-1}4^{-t}|u|^{2t}dt$，二项展开给出此形式，其中 $B=a\int_0^1t^{a-1}4^{-t}dt$、$b_n=a\int_0^1 t^{a-1}4^{-t}c_n(t)dt$、$c_n(t)=(-1)^{n+1}\binom tn$。由乘积式界 $c_n(t)\le(t/n)e^{-t\log n}$，得 $b_n\le a\Gamma(a+1)/[n\log(4n)^{a+1}]$。故每个 $a>1$ 所需的 $S<\infty$ 成立。
+
+余项 $R_a(u)=f_a(x(u))-G_a(u)$ 在每个紧的 $|u|<1$ 区间上为 $C^2$。事实上 $x(u)=u^2H(u^2)/4$、$H(s)=2/(1+\sqrt{1-s})$，且 $H(s)^t-1=t s k_t(s)$，对 $0<t\le1$，$k_t$ 及其前两阶导数在 $s<1$ 的紧子区间上一致有界。这来自 $H(s)^t-1=t\log H(s)\int_0^1 H(s)^{vt}dv$ 及 $\log H(s)/s$ 在零点的解析性。故余项被积函数为 $4^{-t}t|u|^{2t+2}k_t(u^2)$，前两阶导数连续有界，允许积分并在零点延拓。用 $(-1,1)$ 内的光滑截断取 $R_a$ 到 $[-1,1]$ 的有界 $C^2$ 延拓 $F$，在 $[-4/5,4/5]$ 上相同。
+
+对 $F(u)$ 的有符号无偏分数可用反向耦合的望远镜求和获得，成本与二阶矩一致有限。测量一个新鲜符号 $X_0$，独立以概率 $p_k$ 正比于 $2^{-3k/2}$ 选 $k\ge1$。对两个独立、各取 $2^{k-1}$ 个符号的均值 $M_k,N_k$，令 $\Delta_k=F((M_k+N_k)/2)-(F(M_k)+F(N_k))/2$，返回 $F(X_0)+\Delta_k/p_k$。二阶 Taylor 界 $|\Delta_k|\le\|F''\|_\infty(M_k-N_k)^2/8$ 及该差的四阶矩 $O(2^{-2k})$ 给出 $\sum\mathbb E\Delta_k^2/p_k<\infty$ 与 $\sum p_k2^k<\infty$。由样本均值的有界收敛，期望望远镜求和为 $F(u)$。将此余项分数加到奇异项分数上，即完成 $f_a(x)$ 的精确恢复与擦除 $X$ 门址的阈值证明。
+
+### 部分记录损失与精确选定圆弧的价格 {#ou-native-projection-price}
+
+保持良好门址与上述已完成的两次测量仪器。设首次结果 $s=\pm$ 仅经经典信道 $K(r\mid s,t)$ 保留，$r$ 为有限或可数记录，条件于末次结果 $t$。信道与输入无关，且无法再访问首次测量环境。精确纯恢复最优值为
+$$
+\eta=\frac14\sum_{t,r:K(r\mid+,t)K(r\mid-,t)=0}[K(r\mid+,t)+K(r\mid-,t)].
+$$
+对于两个权重均为正的 $t,r$，其两个 Kraus 矩阵正比于 $U,V$。无穷射线的纯性论证迫使每个成功恢复 Kraus 算子 $B$ 满足 $BU=aI$、$BV=bI$。非零标量使 $B$ 可逆，迫使 $U,V$ 成比例，而非标量 $U^\top V$ 排除此情形。因此歧义记录格贡献为零。仅一个权重为正的格容许确定性反演其已知等距映射，贡献为该权重除以四，证明最优值。带标记的擦除概率为 $e$ 时有 $\eta=1-e$；二元对称记录错误概率 $0<e<1$ 时有 $\eta=0$。两历史进入同一末态平面前，额外的 $P$ 测量可直接由其正交值域恢复首次结果。结论针对已完成历史。
+
+对于自由可选的中间投影平面，[主角圆弧定理](appendix-g-finite-trigram-channel-moments.md#ou-native-code-plane-arc-optimality)给出同维平面之间的选定路径恢复概率 $p_m=\cos^{2m}(\Theta/m)$，最大主角 $0<\Theta\le\pi/2$，使用 $m$ 个投影槽。令新鲜输入价格为 $c>0$，每槽价格为 $\lambda>0$，每次选定路径尝试均计全部槽。对同一出现项独立重试得到固定 $m$ 的最优期望价格
+$$
+R_m=\frac{c+\lambda m}{p_m}.
+$$
+允许整数上的最小值存在，因为 $R_m\ge c+\lambda m\to\infty$。令 $\rho=c/\lambda$、$x=\Theta/m$、$D(x)=2(x\tan x+\log\cos x)$、$S(m)=(\rho+m)D(x)$。连续 $m$ 的 $\log R_m$ 导数为 $(1-S(m))/(\rho+m)$，且
+$$
+S'(m)=D(x)-2(1+\rho/m)x^2\sec^2x<0
+$$
+由 $\log\cos x<0$、$\sin x\cos x<x$ 得到。且 $S(m)\to0$。若 $\Theta<\pi/2$ 且 $S(1)\le1$，最优为 $m=1$。否则唯一连续极小点满足 $S(m)=1$（正交端点时 $S(1+)=\infty$），整数最优为其两个相邻允许整数之一。
+
+写 $\epsilon=\sqrt{\lambda/c}$，由 $D(x)=x^2+x^4/2+O(x^6)$ 得 $\epsilon\to0$ 时 $m_0=\Theta/\epsilon+\Theta^2/2+O(\epsilon)$。事实上方程先给出 $m_0\sim\Theta/\epsilon$，再代入得有界修正 $\Theta^2/2$。对 $m=\Theta/\epsilon+O(1)$ 展开 $-\log p_m=\Theta\epsilon-(m-\Theta/\epsilon)\epsilon^2+O(\epsilon^3)$。以概率倒数乘 $c+\lambda m$ 抵消取整修正，得到
+$$
+\min_m R_m=c+2\Theta\sqrt{c\lambda}+\tfrac32\Theta^2\lambda+O(\lambda^{3/2}/\sqrt c).
+$$
+在 $\Theta=\pi/2$ 时，两步选定路径有 $R_2=4c+8\lambda$，三步为 $R_3=(64/27)c+(64/9)\lambda$，严格改善两项计价资源。在良好本征门址上，完整记录则允许价格 $c+2\lambda$ 的确定性恢复，部分记录信道在 $\eta>0$ 时价格为 $(c+2\lambda)/\eta$。$R_m$ 的表达式采用所有选定路径槽均计价的假设。若拒绝时立即停止，实际期望槽数依赖前缀概率。这里所列本征完整记录与部分记录价格按指定的两槽计价。
+
+通过固定独立重试模块供应每个精确恢复输入，成功概率 $p$、计价槽数 $m$ 时，任何下游的平均有效输入计数 $C$ 在期望价格中乘 $(c+\lambda m)/p$。这是条件于每次到达的输入请求，再对非负期望成本求和得到。由 [已知圆周定理](appendix-g-finite-trigram-channel-moments.md#ou-hopf-circle-joint-harmonics)，联合精确制备第一与第二谐波在该组合中的平均价格为 $5(c+\lambda m)/p$。在擦除 $Z$ 门址上，标量生存位协议直接使用供应的擦除载体。

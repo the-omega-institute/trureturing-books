@@ -867,3 +867,84 @@ $$
  \frac{2(39\cdot99/10000-11/200)^2}{17/1000}>12.
 $$
 The bounds follow from $2449/1000<\sqrt6<49/20$. All exact equal-length comparisons have both legs $O(|e|)$. Compactness of the rescaled intermediate vertices transfers the strict leading gap to a uniform clock gap greater than $e^2$ for sufficiently small $e$, using the factor $1/2$ from the negative log overlap. Under the shared signed Poisson ordinate law and fixed gain, the phase comparison of these equal-length histories has a mean cosine deficit of order $e^2\log(1/|e|)$.
+
+## Scalar information after native projection-record erasure {#ou-native-erased-scalar-trichotomy}
+
+`MODEL / ARGUED` Use the [ordered code projections](appendix-g-finite-trigram-channel-moments.md#ou-native-ordered-code-projections) with $Jv=(v,v)/\sqrt2$, $v_\gamma=(1/2,\gamma)/\sqrt{\gamma^2+1/4}$ and the known bilateral gate $G(q)=Lq\bar R$ with $L,R=(1,\text{three signs})/2$. Here the first projection is $P=\operatorname{diag}(I_2,0_2)$ and the second is $Q=JJ^\dagger$. The two complete binary measurements are performed in order with no intermediate readout, and only the final record and physical output are accessible after the first record has been erased. Fresh independent repeats use the same fixed gate and occurrence. The good 32 addresses have right parity $\beta_1\beta_2\beta_3=1$. Write $GJ=(U,V)^\top/\sqrt2$ in the two coordinate planes. Integer quaternion multiplication gives
+$$
+W=U^\top V=\frac{\beta_1}2[(\alpha_2+\alpha_1\alpha_3)X+(\alpha_1\alpha_2-\alpha_3)Z].
+$$
+Thus positive left parity gives $W=\beta_1\alpha_2 X$ and negative left parity gives $W=\beta_1\alpha_1\alpha_2 Z$, each at 16 addresses, with eight of each matrix sign. The erased first measurement followed by the retained final outcome $\eta$ has decoded channel $\rho\mapsto(\rho+W\rho W^\dagger)/2$ and independent fair $\eta$. This follows from its two histories $F_\eta U/2$ and $\eta F_\eta V/2$ with $F_\eta w=(w,\eta w)/\sqrt2$, each of probability $1/4$ before erasure, and the known decoder $U^\top F_\eta^\dagger$.
+
+Put $x=1/(4\gamma^2+1)$ and $u=\gamma/(\gamma^2+1/4)$, so the original $v_\gamma$ has $Z$ expectation $2x-1$ and $X$ expectation $u$. The actual ordinates satisfy $|\gamma|>1$. To see this from the [completed-zeta theta integral](appendix-c-effective-zero-occurrence-sampling.md#ou-zero-occurrence-premises), for $0\le\Re z\le1$, $|\Im z|\le1$, write $\omega(t)=\sum_{n\ge1}e^{-\pi n^2t}$. Its formula $\xi(z)=1/2+[z(z-1)/2]\int_1^\infty(t^{z/2}+t^{(1-z)/2})\omega(t)dt/t$ has $|z(z-1)|\le2$, integrand factor of magnitude at most two, and $\int_1^\infty\omega(t)dt=\sum_{n\ge1} e^{-\pi n^2}/(\pi n^2)<1/[3(e^3-1)]<1/45$. Hence $|\xi(z)-1/2|<2/45$ in the rectangle. This elementary gap gives $x<1/5$, $|u|<4/5$, and $x=(1-\sqrt{1-u^2})/2$ on both signed tails.
+
+The decoded erased states $\operatorname{diag}(x,1-x)$ for $W=\pm Z$ and $(I+uX)/2$ for $W=\pm X$ are positive definite at each occurrence. Any finite-copy positive success map on such inputs has output support equal to the span of its Kraus ranges, independent of the occurrence. Exact recovery of the original pure ray would force these ranges into every promised line, hence their intersection is zero. Padding each finite stop count by unused copies and taking their countable union proves zero pure recovery probability even for arbitrary almost-sure finite-copy stopping.
+
+For the 16 $Z$ addresses the first-coordinate indicator retains the exact Bernoulli probability $x$. Its independent same-occurrence copies give the [sharp survival-series and logarithmic criterion](appendix-g-conditional-li-history.md#ou-cayley-scalar-logarithmic-threshold) with the same counted-copy resource. Any procedure from erased states can also be simulated by applying the gate and erasure channel to the same number of pure inputs, so the pure-input converse remains valid.
+
+For the 16 $X$ addresses each decoded state is a classical sign source of mean $u$. No almost-sure finite-stop procedure with nonnegative score $Y$ can have exact mean $x$. For integers $N,m\ge1$ the event $T\le N,Y\ge1/m$ defines a positive effect on $N$ input copies. Its probability is at most $mx$ on actual inputs. At the limiting reference $u=0$ its probability is zero by continuity along high ordinates. The reference input is positive definite, so the effect is zero on the entire input space. Taking the countable union over $N,m$ forces $Y=0$ almost surely at every occurrence, contradicting $x>0$. The reference is used only in finite-input effects.
+
+A bounded signed scalar reconstruction on the same $X$ addresses uses $c_n=(-1)^{n+1}\binom{1/2}{n}>0$, $\sum c_n=1$, and $x=\tfrac12\sum_{n\ge1}c_nu^{2n}$. Choose $N$ with probabilities $c_n$. Each new pair of signs gives its mean $B\in\{-1,0,1\}$, with expectation $u$ and nonzero probability $q=(1+u^2)/2$. Form the product of $2N$ such independent pair means, stopping at the first zero. Return half this product, with zero on early stop. The exact mean is $x$. With $G(q)=\sum_nc_nq^{2n}=1-\sqrt{1-q^2}$, the expected count and literal second moment are
+$$
+\mathbb E_u T=\frac{2(1-G(q))}{1-q}=2\sqrt{\frac{3+u^2}{1-u^2}},\qquad
+\mathbb E_uY^2=\frac{1-\sqrt{1-q^2}}4.
+$$
+The count follows by summing the nonzero-prefix probabilities, conditional on $N$. The score takes only the values $-1/2,0,1/2$, mean cost is uniformly below seven on $|u|<4/5$, and the tail satisfies $\Pr_u(T>2m)\le q^m$. Absolute convergence follows from $\sum c_n=1$.
+
+More generally for a real Taylor series $F(u)=a_0+\sum a_ku^k$ with $B_0=\sum_{k\ge1}|a_k|<\infty$, return the constant if $B_0=0$. Otherwise choose $k$ with probabilities $w_k=|a_k|/B_0$, stopping at the first zero pair-mean, and return $a_0+B_0\operatorname{sgn}(a_k)\prod_{j=1}^k B_j$, taking the product zero on early stop. Its increment is bounded by $B_0$, its exact conditional mean is $F(u)$, and its average count and incremental second moment are $2(1-\sum w_k q^k)/(1-q)$ and $B_0^2\sum w_k q^k$. This includes every real finite trigonometric polynomial in the Cayley angle, since $\sin\theta=u$, $\cos\theta=\sqrt{1-u^2}$ on the actual support, and the binomial series for the latter has absolutely summable coefficients. The $X$ addresses give bounded signed means even for functions whose exact nonnegative score is impossible. The $Z$ addresses directly supply the physical rare-event bit.
+
+### The logarithmic scalar threshold also survives the X-axis erasure {#ou-native-erased-x-log-threshold}
+
+For the same independent $X$-dephased inputs, whose signs have mean $u$ with $|u|<4/5$, consider $f_a(x)=a\int_0^1t^{a-1}x^t dt$, $a>0$, $x=(1-\sqrt{1-u^2})/2$. Exact occurrencewise numerical means with finite original-law expected copy count and score variance exist if and only if $a>1$. Necessity follows by simulating the dephased source from pure Cayley copies and using the [pure-input logarithmic theorem](appendix-g-conditional-li-history.md#ou-cayley-scalar-logarithmic-threshold). The construction below uses only the commuting sign outputs. As in the nonnegative-score obstruction above, every positive target tending to zero at $u=0$ requires signed scores.
+
+First obtain a numerical survival-power score for $s_0=1-u^2$. The original weight of $|u|\le z$ is $O(z\log(e/z))$ for $0<z\le1$, by the zero count, the tail $p_o=O(\gamma_o^{-2})$ and $|u|\asymp1/|\gamma|$. Dyadic shells beginning at $|u|=n^{-1/2}$ then give $\mathbb E_p e^{-\kappa n u^2}=O(\log(n+2)/\sqrt n)$ for every fixed $\kappa>0$.
+
+With $m=4n$, let $K$ be the count of positive signs in $m$ copies and define
+$$
+A_n(K)=\frac{4^n(K)_n(m-K)_n}{(m)_{2n}},
+$$
+where $(v)_j$ is the falling factorial and the value is zero when either count is below $n$. Ordered disjoint choices of $n$ positive and $n$ negative positions prove $\mathbb E_u A_n=(1-u^2)^n$. The maximum is at $K=2n$, where its value is $\prod_{j=n+1}^{2n}2j/(2j-1)<e^{1/2}<2$, so $A_n^4\le8A_n$.
+
+To avoid always consuming $4n$ signs, draw one independent uniform random variable $U\in(0,1)$. At each dyadic checkpoint $t_j=2^j<4n$ with signed sum $S_{t_j}$, set $a_j=\min(1,(j+2)^2e^{-cS_{t_j}^2/t_j})$ with $c=1/64$, and maintain $r_j=\min_{i\le j}a_i$. If $U>r_j$, stop with numerical score zero. On reaching all $m$ signs return $Z_n=A_n(K)/r$, where $r$ is the minimum over these checkpoints. In a latent full path, the probability of reaching the end is exactly $r$, hence $\mathbb E_u Z_n=(1-u^2)^n$ and $\mathbb E_uZ_n^2=\mathbb E_u(A_n^2/r)$.
+
+The second moment obeys a uniform exponential localization bound. Hoeffding's inequality and the normal integral for a squared exponential give, for $0<d<1/2$,
+$$
+\mathbb E_u e^{dS_t^2/t}\le (1-2d)^{-1/2}e^{dt u^2/(1-2d)}.
+$$
+Indeed the centered bounded-sign mgf is bounded by $e^{t\lambda^2/2}$, and integrating $\lambda=\sqrt{2d/t}$ times a standard normal variable gives the formula. Since $1/r\le1+\sum_j(j+2)^{-2}e^{c S_{t_j}^2/t_j}$, Cauchy–Schwarz with $A_n^4\le8A_n$ gives each exponential contribution at most $\sqrt8(1-4c)^{-1/4}e^{-nu^2/2+c t_j u^2/(1-4c)}$. As $t_j\le4n$, summable checkpoint weights imply $\mathbb E_u Z_n^2=O(e^{-13nu^2/30})$ uniformly. In particular $v_n=\mathbb E_p Z_n^2=O(\log(n+2)/\sqrt n)$.
+
+For cost, the probability of continuing from checkpoint $t_j$ is at most $\mathbb E_u a_j$. Hoeffding bounds the event $|S_t-tu|\ge t|u|/2$ by $2e^{-tu^2/8}$. On its complement use $|S_t|\ge t|u|/2$ in $a_j$, giving $\mathbb E_u a_j\le\min(1,3(j+2)^2e^{-t_j u^2/256})$. Split the occurrence law at $|u|=\sqrt{256\log(3(j+2)^2)/t_j}$ and into doubling shells above that value. Its mass bound yields $\mathbb E_p a_j=O(\min(1,t_j^{-1/2}\log(t_j+2)\sqrt{\log(j+2)}))$. Each continued path uses at most $t_j$ additional signs before the next checkpoint or the cap. Summing over the dyadic checkpoints gives expected count $c_n=O(\sqrt n\log(n+2)\sqrt{\ell_n})$, where $\ell_n=\log\log(n+e^e)$. At every fixed $u\ne0$ the same exponential continuation bound gives a finite conditional count uniformly in $n$.
+
+Consequently for coefficients $b_n\ge0$ with $B=\sum b_n$ and $S=\sum b_n\log(n+2)\ell_n^{1/4}<\infty$, the target $B-\sum b_n(1-u^2)^n$ is exactly achievable with both finite moments. If $B>0$, choose $n$ with weights proportional to $b_n n^{-1/2}\ell_n^{-1/4}$, omitting zero terms, and return $B-b_nZ_n/w_n$ using its normalized weight $w_n$. The cost sum $\sum w_nc_n$ and second-moment sum $\sum b_n^2v_n/w_n$ are bounded by constant multiples of $S$. Conditional absolute summability follows from the nonnegative $Z_n$ and $\sum b_n(1-u^2)^n\le B$.
+
+For the main singular term $G_a(u)=a\int_0^1t^{a-1}4^{-t}|u|^{2t}dt$, the binomial expansion gives this form with $B=a\int_0^1t^{a-1}4^{-t}dt$, $b_n=a\int_0^1 t^{a-1}4^{-t}c_n(t)dt$, $c_n(t)=(-1)^{n+1}\binom tn$. The bound $c_n(t)\le(t/n)e^{-t\log n}$ from its product formula gives $b_n\le a\Gamma(a+1)/[n\log(4n)^{a+1}]$. Hence $S<\infty$ precisely as needed for every $a>1$.
+
+The residual $R_a(u)=f_a(x(u))-G_a(u)$ is $C^2$ on every compact $|u|<1$. In fact $x(u)=u^2 H(u^2)/4$ with $H(s)=2/(1+\sqrt{1-s})$, and $H(s)^t-1=t s k_t(s)$ with $k_t$ and its first two derivatives uniformly bounded on compact subintervals of $s<1$ for $0<t\le1$. This follows from $H(s)^t-1=t\log H(s)\int_0^1 H(s)^{vt}dv$ and analyticity of $\log H(s)/s$ at zero. The residual integrand is thus $4^{-t}t|u|^{2t+2}k_t(u^2)$ with bounded continuous first and second derivatives, permitting integration and extension at zero. Take a bounded $C^2$ extension $F$ of $R_a$ to $[-1,1]$, agreeing on $[-4/5,4/5]$, by a smooth cutoff inside $(-1,1)$.
+
+A signed unbiased score for $F(u)$ with uniform finite cost and second moment follows from antithetic telescoping. Measure one fresh sign $X_0$ and independently choose $k\ge1$ with probability $p_k$ proportional to $2^{-3k/2}$. For two independent means $M_k,N_k$ each from $2^{k-1}$ signs, let $\Delta_k=F((M_k+N_k)/2)-(F(M_k)+F(N_k))/2$ and return $F(X_0)+\Delta_k/p_k$. The second-order Taylor bound $|\Delta_k|\le\|F''\|_\infty(M_k-N_k)^2/8$ and the fourth moment $O(2^{-2k})$ of the difference show $\sum\mathbb E\Delta_k^2/p_k<\infty$ and $\sum p_k2^k<\infty$. Expectations telescope to $F(u)$ by bounded convergence of the sample means. Adding this residual score to the singular-term score completes exact recovery of $f_a(x)$ and the threshold on the erased $X$ addresses.
+
+### Partial record loss and exact selected-arc price {#ou-native-projection-price}
+
+Keep a good address and the completed two-measurement instrument above. Suppose the first outcome $s=\pm$ is retained only through a classical channel $K(r\mid s,t)$ with finite or countable record $r$, conditional on the final outcome $t$. It is independent of the input, and there is no further access to the first measurement environment. The exact pure recovery optimum is
+$$
+\eta=\frac14\sum_{t,r:K(r\mid+,t)K(r\mid-,t)=0}[K(r\mid+,t)+K(r\mid-,t)].
+$$
+For each $t,r$ with both weights positive, its two Kraus matrices are proportional to $U,V$. The infinite-ray purity argument forces each successful recovery Kraus $B$ to satisfy $BU=aI$, $BV=bI$. A nonzero scalar gives invertible $B$, forcing proportional $U,V$, which is excluded by the nonscalar $U^\top V$. Thus ambiguous cells contribute zero exact success. A cell with one positive weight admits deterministic reversal of its known isometry and contributes that weight divided by four. This proves the optimum. A flagged erasure of probability $e$ gives $\eta=1-e$, whereas a binary symmetric record error of probability $0<e<1$ gives $\eta=0$. Before the two histories enter the same final plane, an additional $P$ measurement could recover the first outcome directly from its orthogonal ranges. The result concerns completed histories.
+
+For freely selectable intermediate projection planes, the [principal-arc theorem](appendix-g-finite-trigram-channel-moments.md#ou-native-code-plane-arc-optimality) gives selected-path recovery probability $p_m=\cos^{2m}(\Theta/m)$ between equal-dimensional planes with largest principal angle $0<\Theta\le\pi/2$, using $m$ projection slots. Price a fresh input at $c>0$ and each slot at $\lambda>0$, charging all slots in each selected-path attempt. Independent retries at the same occurrence yield the optimal fixed-$m$ expected price
+$$
+R_m=\frac{c+\lambda m}{p_m}.
+$$
+The minimum over permitted integers exists since $R_m\ge c+\lambda m\to\infty$. Put $\rho=c/\lambda$, $x=\Theta/m$, $D(x)=2(x\tan x+\log\cos x)$ and $S(m)=(\rho+m)D(x)$. The derivative of $\log R_m$ for continuous $m$ is $(1-S(m))/(\rho+m)$, and
+$$
+S'(m)=D(x)-2(1+\rho/m)x^2\sec^2x<0
+$$
+by $\log\cos x<0$ and $\sin x\cos x<x$. Also $S(m)\to0$. If $\Theta<\pi/2$ and $S(1)\le1$, the optimum is $m=1$. Otherwise the unique continuous minimum satisfies $S(m)=1$ (at orthogonal endpoints $S(1+)=\infty$), and an integer optimum is one of the two adjacent permitted integers.
+
+Writing $\epsilon=\sqrt{\lambda/c}$, $D(x)=x^2+x^4/2+O(x^6)$ yields $m_0=\Theta/\epsilon+\Theta^2/2+O(\epsilon)$ as $\epsilon\to0$. Indeed the equation first gives $m_0\sim\Theta/\epsilon$, and substitution gives its bounded correction $\Theta^2/2$. For $m=\Theta/\epsilon+O(1)$ expand $-\log p_m=\Theta\epsilon-(m-\Theta/\epsilon)\epsilon^2+O(\epsilon^3)$. Multiplying the reciprocal probability by $c+\lambda m$ cancels the rounding correction, giving
+$$
+\min_m R_m=c+2\Theta\sqrt{c\lambda}+\tfrac32\Theta^2\lambda+O(\lambda^{3/2}/\sqrt c).
+$$
+At $\Theta=\pi/2$, two selected steps have $R_2=4c+8\lambda$ and three have $R_3=(64/27)c+(64/9)\lambda$, strictly improving both charged components. On the good native addresses complete records instead permit deterministic recovery at $c+2\lambda$, and partial record channels with $\eta>0$ at $(c+2\lambda)/\eta$. The expression $R_m$ assumes all selected-path slots are charged. If rejected attempts immediately stop, the realized expected slot count depends on the prefix probabilities. Here the quoted native complete-record and partial-record prices charge the two slots as specified.
+
+Supplying each exact restored input through a fixed independent retry module of success probability $p$ and $m$ charged slots multiplies any downstream mean useful-input count $C$ by $(c+\lambda m)/p$ in expected price. This follows by conditioning on each reached input request and summing their nonnegative expected costs. The exact joint first and second harmonic preparation thus has mean price $5(c+\lambda m)/p$ in this composition by the [known-circle theorem](appendix-g-finite-trigram-channel-moments.md#ou-hopf-circle-joint-harmonics). On the erased $Z$ addresses the scalar survival-bit procedure uses the supplied erased carrier directly.
