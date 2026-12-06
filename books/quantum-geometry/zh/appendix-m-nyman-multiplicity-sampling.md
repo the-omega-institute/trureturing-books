@@ -630,8 +630,12 @@ $$
 固定三个面指数、列表长度 $\ell$ 和距离下界 $\delta>0$。令 $T$ 为任意长度为 $\ell$ 的尾率列表，其中 $0\le t\le 1-\delta$。四个移动率仍按原来的 $k$ 计算。记 $P_j^T(s)$ 为把 $T$ 放在这四率之前所得的 $j$ 阶正余项，并设
 
 $$
-M_T=\prod_{t\in T}(1-t)^{-1},\qquad
-\mu_T=\sum_{t\in T}\frac{t}{1-t},\qquad H=\alpha I+F,\qquad q=\frac{s}{1+s}.
+\begin{aligned}
+M_T&=\prod_{t\in T}(1-t)^{-1}, &
+\mu_T&=\sum_{t\in T}\frac{t}{1-t},\\
+H&=\alpha I+F, &
+q&=\frac{s}{1+s}.
+\end{aligned}
 $$
 
 存在一个只依赖三个面指数、$\ell$ 与 $\delta$ 的常数 $C\ge0$，使每个这样的 $T$、整数 $k\ge1$、$0\le i\le k$、实数 $0\le\lambda\le k$ 和 $s\ge0$ 都满足

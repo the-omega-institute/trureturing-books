@@ -632,8 +632,12 @@ $$
 Fix the three face exponents, a list length $\ell$, and a margin $\delta>0$. Let $T$ be any length-$\ell$ list of tail rates with $0\le t\le1-\delta$. The four moving rates retain the original $k$. Write $P_j^T(s)$ for the order-$j$ positive remainder after prepending $T$ to these four rates, and set
 
 $$
-M_T=\prod_{t\in T}(1-t)^{-1},\qquad
-\mu_T=\sum_{t\in T}\frac{t}{1-t},\qquad H=\alpha I+F,\qquad q=\frac{s}{1+s}.
+\begin{aligned}
+M_T&=\prod_{t\in T}(1-t)^{-1}, &
+\mu_T&=\sum_{t\in T}\frac{t}{1-t},\\
+H&=\alpha I+F, &
+q&=\frac{s}{1+s}.
+\end{aligned}
 $$
 
 One constant $C\ge0$ depends only on the three face exponents, $\ell$, and $\delta$. For every such $T$, integers $k\ge1$ and $0\le i\le k$, and real $0\le\lambda\le k$ and $s\ge0$,
