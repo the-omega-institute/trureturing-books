@@ -97,6 +97,22 @@ $$
 
 深度二只保留首帧或只保留末帧时，独立均匀制备都以 $11/64$ 的概率留下候选。若只测一次自旋方向，条件于它落在正八分球，最大混合态的两种概率依次约为 $0.15594746$ 和 $0.19244332$，纯态 $(0,-1,0)$ 则更容易用首帧留下候选。[球面概率的区间核验](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410462989)
 
+只留一个整除位，也能区分[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-1) 的两种整数 Klein64 制备。取 $\eta=0$，令 $a=(1,0,0,0)$、$b=(1,1,1,0)$，分别制备 $(b,-a)$ 和 $(a,b)$。把原胞的三条轴依次对准实验室的 $Y,Z,X$ 轴，两个第一比特在原胞中的布洛赫向量便为 $(0,1/2,-1/2)$ 和 $(0,-1/2,1/2)$。条件于正八分球，只保留前两帧各自取蓝图门 $21$（连续三次留在第一角）或 $0$（连续三次取中心）的方向，随即擦去这两个门号。对同一方向再读一帧。若从哨兵 $1$ 起写出的三帧整数 $N$ 能被 $3$ 整除，探测器就报 $1$。两个制备的条件报告率分别为 $0.2337572$ 和 $0.2354743$。报 $0$ 还给出一个数论结论。对每个 $n=64^kN>5040$，$k\ge0$，都仍有 $3\nmid n$。故 $\sigma(3n)/(3n)=4\sigma(n)/(3n)$；将 Robin 1984 年定理 2 的无条件约数和上界用于 $3n$，得到整条射线的余量 $R(n)>e^\gamma\ln\ln n/8$。[原始蓝图地址与球面积分复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0449cbeeab04f8421128b1a8ef5bd6e908c7821f/experiments/quantum-geometry/replay/octant-raw-divisibility-readout.py)
+
+若要求 $3^{13}7^7\mid N$，要沿同一方向读多远，探测器才可能第一次报 $1$？两个允许门 $0,21$ 都是 $21$ 的倍数，故任何允许前缀的父址都为 $1\pmod{21}$，下一帧只有门 $20,41,62$ 能通过。第一个通过的词在 $33$ 帧前缀后取门 $41$。它的地址不含因子 $11$，所以据 Hertlein 定理 2，所有合法补零端点仍有严格正余量。另两个末门 $62$ 和 $20$ 分别要等到前缀深度 $34$ 和 $35$ 才首次通过。 [首次通过的整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b4c1f85f39cbe0e4eecb386c33beaf6b86e98e33/experiments/quantum-geometry/replay/robin-blueprint-first-sieve-hits.py) · [Hertlein 的整除界](https://arxiv.org/abs/1612.05186)
+
+即使知道四个奇素数的精确指数，也未必知道该补几个零门。两条深度为 $2860$ 的蓝图都以 $2604$ 个中心帧开头，各含 $109$ 个角帧，最后取门 $41$。两地址在 $3,5,7,11$ 处的指数都恰为 $13,8,7,6$。补零保持五进赋值为 $8$，所以 Axler 定理 3 已保证这两条射线的每个合法端点都有严格正余量。第一条在 $64^2N$ 唯一达到最低余量，介于 $11.8794$ 与 $11.9030$ 之间；第二条在 $64^3N$ 唯一达到最低余量，介于 $11.5019$ 与 $11.5272$ 之间。 [两条完整射线的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/6a5c409b23e2d97e60179ac473832b343769cb2e/experiments/quantum-geometry/replay/robin-gate41-two-minima.py) · [Axler 定理 3](https://link.springer.com/article/10.1007/s11139-022-00683-0)
+
+这种步数差还可以任意大。给定整数 $A\ge1$，设总前缀深度为 $t$，其中末 $s$ 个角／中心帧可任选。若 $2^s/\log\log t\to\infty$，则在充分大的每个深度，无论先写定哪 $t-s$ 帧并指定哪种角数奇偶，总能在末门 $41$ 找到两个延伸。它们保留上述四个精确指数，整条射线的余量都严格为正，唯一最低点的补零步数恰好相差 $A$。 [公平门词的除数比分布与端点比较](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7441790370)
+
+固定末门后，哪种制备更容易点击，还取决于探测器接受多大的 Robin 余量。在 $79$ 个允许帧后取门 $62$，恰有 $180$ 个地址 $N$ 通过上述整除筛。它们的父址模 $3^{13}7^7$ 相同，每条射线的唯一最低余量都在 $64N$ 处取得。只接受 $R(64N)<6$ 时，入选的 $33$ 个方向胞都使第二种制备更容易点击。把阈值提高到 $31/5$，偏向第二种制备的胞增至 $34$ 个，但同时多出一个偏向第一种制备的胞。这个胞对两态点击率之差的贡献超过其余入选胞之和的绝对值，第一种制备的总点击率遂更高。 [180 条射线与球胞测量的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/711fd75a3ea2fe0e2f9d4e8c810b3a5109d8a1b3/experiments/quantum-geometry/replay/robin-gate62-margin-switch.py)
+
+这个翻转对探测器朝向的容差也可由胞的向量矩求出。例如将原胞三轴依次对准实验室 $Z,X,Y$，取胞坐标为 $\pm(1,-2,0)/3$ 的两种整数制备，探测器沿任意方向转动小于 $14.44^\circ$ 仍保持两次读数偏向相反。 [整数制备与角度界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7441370858)
+
+若每个通过整除筛的词只投一票，给偏向第一种制备的胞记正票，偏向第二种的记负票，则两扇末门还有共同的周期。对任意前缀深度 $t\ge530$，分别在门 $41$、$62$ 计票，两边都恰在 $t\bmod36$ 从 $8$ 到 $25$ 时正票占多数，其余深度均是负票占多数。实际点击概率还取决于每个胞的向量矩。 [36 帧周期与充分起点](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7441586530)
+
+也可以让探测器直接报告整条射线的最低 Robin 余量是否小于 $1$。对上述两种制备，只测正八分球中的方向。若从根胞立刻读一帧，$64$ 个地址中有 $9$ 个通过余量阈值；若先要求一帧取 $0$ 或 $21$、再读一帧，则 $128$ 个地址中有 $6$ 个通过。以概率 $w$ 选择前一种成功样本，其余取后一种，其中 $w\simeq0.1946444880$ 由两次点击率半差恰好抵消确定。擦去所选深度后，两个输入态的单次点击率都约为 $0.07710338$。若两次独立制备共用同一个隐藏深度，正号态与负号态的双击概率却相差约 $-0.0003725270$。等先验时，两次读数相同就猜负号态，不同就猜正号态，成功率约为 $0.5003725270$。 [射线极小值与双击概率的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/e35692fc02dfaaafa66efd54913f860dbead91cd/experiments/quantum-geometry/replay/robin-erased-clock-bit.py)
+
 若擦除段的位置和其余有序门均已知，一次带误差的余量读数能认出哪些父地址？令 $q$ 为深度 $t$ 的实际地址，$m(q)=\min_{j\ge0}R(64^jq)$。固定整数 $k\ge0$，在算术端点 $64^kq$ 读一次 $R$，绝对误差上界固定。擦除长度的临界指数是 $\beta_k=1-2^{-6k-1}$。对任意固定的 $\alpha<\beta_k$ 和正阈值 $\tau$，只要连续擦除的帧数 $L\le t^\alpha$，在每个充分大的深度，凡 $m(q)\le\tau$ 的实际父址都可唯一辨认。在原始端点读数时指数为 $1/2$，补一个算术零帧后为 $127/128$。
 
 临界处可在任意指定的有限前缀之后构造任意深的两条记录。擦去最后 $\lfloor t^{\beta_k}\rfloor$ 帧时，它们保留相同的有序门，一次余量读数之差趋于零，但两条射线的最低余量分别趋于零和正无穷。因此对每个固定正阈值，任何固定正误差都允许同一个报告对应两种答案。
@@ -302,6 +318,8 @@ $$
 八能级原胞能否判定罗宾判据的适用域？从哨兵 $1$ 出发，读完两帧的地址是 $4096+64a+b$，它超过 $5040$ 恰在 $a>14$ 或 $a=14,\ b>48$ 时。一帧全部在域外，三帧起全部入域。无序槽 $\{1,6\},\{0,0\}$ 却兼容 $4992$ 与 $7232$，因此两帧后可以确定“部分入域”，而实际方向仍有两种。在全部 $36^2$ 种两帧记录中，$108$ 种无一入域，$393$ 种部分入域，$795$ 种全部入域（手工推导与有限核验）。若每个前缀都要确定地报告这三种结果，恰需七个正交状态，一个八能级寄存器足够。四个一帧状态按两个可能首位与 $14$ 的大小关系区分，另外三态是起点、当前部分入域、已全部入域。若只问“全部入域”，恰需五维，即使允许是例只以非零概率点击。[状态转移、维数下界与计数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7396476988)
 
 两帧后入域的概率还取决于地址怎样产生。独立等概率写入两帧时，$4096$ 个地址中有 $3151$ 个超过 $5040$。若只测一次方向，条件于方向落在正八分球，按本节实验卡的子胞顺序（角 $0,1,2$，中心 $3$）读地址，则完全混态给出约 $0.801394$，随输入比特态变化的最小、最大值约为 $0.561376$ 和 $0.973995$。从 $5040$ 减去首地址 $4096$，将差写成六位四进制字 $032300$，沿此字每步收下编号更大的同级子胞，共得十个互不重叠的胞（边界除外）。将它们的方向效应相加得到 $F_S$，再除以八分球的成功概率。两端值是矩阵对 $(F_S,F(O))$ 的最小和最大广义特征值。
+
+同一个胞也可以同时按本节实验卡和 [§39.11 蓝图](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) 的原始数字写入两个整数。第一次四分的数字对是 $(0,1),(1,2),(2,3),(3,0)$。选择首位至少为 $1$ 的那份记录，其两帧地址至少为 $4096+4^5=5120$，一定入域。要达到此界，先取第一角，再连续五次取中心，两个字分别为 $033333$ 和 $100000$，含哨兵的地址恰为 $5119$ 和 $5120$。
 
 入域后，[@conj-riemann-hypothesis] 与 [@thm-robin-of-rh] 给出 $R(h)>0$。若要求点击能保证实际地址 $h>5040$ 且 $R(h)<0$，可靠读者在每个词上的点击概率均为零，一维存储配上零测量效果就能完整识别这个空集。独立于这两条冻结声明，也可求出识别一个指定地址词的代价（手工推导）。设每个有序数字驱动一个固定的完全正保迹通道，跨帧记忆全在同一寄存器，末端测量一次。若只接受一个 $L$ 帧词，恰需 $L+2$ 维，即该词的 $L+1$ 个前缀加一个吸收拒绝态。为见下界，令 $W_j$ 为读过至少 $j$ 帧后所有可达态支撑的线性张成。这些空间递降，下一项由全部 Kraus 算子作用在上一项后的像张成，一旦相等就永久相等。末测效果消灭 $W_{L+1}$ 却能在 $W_L$ 中响应，故前 $L+1$ 步均严格降维，且保迹性保证 $W_{L+1}$ 非零。此界也适用于最长词有 $L$ 帧的任意非空有限接受集。[固定维数与负证书的完整推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7396370049)
 
@@ -536,9 +554,9 @@ $$
 
 ---
 
-## 30.12.4 物理注意力算符 $\Pi_{\mathcal{A}}$ 祛魅、贝尔—齐雷尔松定量距离校准与第三十章收官交棒 {#sec-ch30-12-4}
+## 30.12.4 物理注意力算符 $\Pi_{\mathcal{A}}$ 祛魅、贝尔—齐雷尔松定量距离校准与折叠空间交棒 {#sec-ch30-12-4}
 
-在将 $\mathcal{Q}_\Omega$ 送入下一章算术临界谱之前，我们必须对两处最易引发哲学误读的物理边界作严格的定量校准：
+在将 $\mathcal{Q}_\Omega$ 送入[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)折叠分辨率空间与下一章算术临界谱之前，我们必须对两处最易引发哲学误读的物理边界作严格的定量校准：
 
 1. **物理算符化注意力 $\Pi_{\mathcal{A}}$ 绝非人类主观意念，跨层抗引力亦绝非凭空空想**：在 [@thm-ch30-prototile-pinching-klein-theta-anchors] 第 1 款 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)（$\mathcal{E}_P \circ \mathcal{E}_P = \mathcal{E}_P$）中，“观察者注意力”被严格定义为任意有限带宽物理子系统之间的耦合选择与幂等正交捏合投影 $\Pi_{\mathcal{A}}$——星际尘埃的热光子散射、晶格声子耦合与实验室探测器读出在毫无人类大脑或主观意识参与时，同样每时每刻都在客观执行 $\mathcal{D}_\eta$ 去相干捏合，而生物神经注意力只是该物理算符在高阶自维持记忆环上的特例；同理，$\lambda_{\mathrm{up}}\Lambda_{k-1}(\theta^*) > \mu_k$ 的跨层抗引力抬升代表真实的跨尺度物理自由能与动量交换（如电磁场、超导相干场或推进功借调高层梯度），绝不意味着主观意念可免除物理做功凭空悬浮；
 2. **从 `64 = 56 + 8` 运动学量子元胞骨架到定量贝尔—齐雷尔松界的精确距离**：在已验证侧，[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)（`LEAN ✓ · 无公理`）在无根号二次扩域 $\mathbb{Q}[\sqrt{2}]$ 内锁定代数平方 $(2\sqrt{2})^2 \approx 8$，[`rayKernel_eq_bornProbability_spinor`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor) 锁定单比特旋量玻恩概率，而 [`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest)（`LEAN ✓`）在标准二量子比特张量积希尔伯特空间 $\mathbb{C}^2 \otimes \mathbb{C}^2$ 上对固定见证算符 $\mathcal{B}_{\mathrm{CHSH}} = \mathrm{CHSHWitness.chshOperator}$ 证出紧上界 $2\sqrt{2}$（超越局域实在界 $2$，但严守无信号框界 $4$）。然而在单枚原胞 $\mathcal{Q}_\Omega$ 上，`64 = 56 + 8` 目前给出的是单胞运动学态空间骨架：**如何在不预设标准张量积公设 $\mathcal{H}_A \otimes \mathcal{H}_B$ 的前提下，纯粹由多枚类空分离 $\mathcal{Q}_\Omega$ 原胞的克莱因穿喉与三元比较动力学原生导出双体非局域 CHSH 紧界 $2\sqrt{2}$，仍属诚实标红的 `OPEN` 课题**：
@@ -574,7 +592,7 @@ $$
 4. **统一模型建构与三大未闭合开放前沿（`MODEL` / `OPEN`）**：五部件基础量子时空原胞 $\mathcal{Q}_\Omega$（[@def-ch30-fundamental-quantum-spacetime-prototile]）属本书 **`MODEL`** 理论综合；以下三项前沿严格保持红色 **`OPEN`**：（i）不预设标准张量积公设 $\mathcal{H}_A \otimes \mathcal{H}_B$ 从多原胞 $\mathcal{Q}_\Omega$ 克莱因／三元动力学原生导出类空双体 CHSH 紧上界 $2\sqrt{2}$ 及带浮雕 `Chair44` 全空间量子元胞自动机拼砖读出；（ii）普朗克常数 $\hbar$ 尺度标定与标准模型三代连续耦合常数零拟合导出（[@prob-ch34-sm-generations-and-couplings]）；（iii）连续统 $3+1$ 维自旋-$2$ 爱因斯坦场方程涌现与黑洞视界幺正性（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
 :::
 
-至此，第三十章十二节从[§30.1](ch34-s26-chord-tunneling-and-pivot-renormalization.md)内割弦隧穿与[§30.3](ch34-s30-arc-body-calculus-and-finite-stokes.md)极小圆弧微积分出发，历经 $\mathcal{B}_\Omega$ 双弧时空腔体、$\mathcal{E}_{1/8}$ 八分球原胞、太极克莱因喉道、`Spectre`/`Chair44` 非周期准晶、分级注意力 $\theta^*$ 时间引力与 $L_{\max}=3$ 五重停机锁，最终在基础量子时空原胞 $\mathcal{Q}_\Omega$（`64 = 56 + 8`）中合拢全章闭环：
+至此，第三十章前十二节从[§30.1](ch34-s26-chord-tunneling-and-pivot-renormalization.md)内割弦隧穿与[§30.3](ch34-s30-arc-body-calculus-and-finite-stokes.md)极小圆弧微积分出发，历经 $\mathcal{B}_\Omega$ 双弧时空腔体、$\mathcal{E}_{1/8}$ 八分球原胞、太极克莱因喉道、`Spectre`/`Chair44` 非周期准晶、分级注意力 $\theta^*$ 时间引力与 $L_{\max}=3$ 五重停机锁，在基础量子时空原胞 $\mathcal{Q}_\Omega$（`64 = 56 + 8`）中铸成固定分辨率量子硬件底座：
 
 $$
 \begin{aligned}
@@ -583,7 +601,7 @@ $$
 \end{aligned}
 $$
 
-而 $\mathcal{Q}_\Omega$ 在 $L_{\max} = 3$ 解锁的连续六素数寄存器 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$，正指向全体素数与黎曼零点的全息对偶（[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]、[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)）——现在，让我们携着这枚自带克莱因奇偶门与同源 $\theta^*$ 脉搏的基础量子原胞，正式跨入 **[第三十一章 极小圆弧体切入黎曼猜想](ch31-arc-calculus-and-riemann-hypothesis.md)**（自[§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md)素数圆弧路径积分直至[§31.10](ch31-s10-positivity-three-generations-and-asymmetric-grh-closure.md)三代正性与非对称闭合链）！启程前，请在下方完整交互实验室中亲手探索 $\mathcal{Q}_\Omega$ 的五重物理机制：
+在携着连续六素数寄存器 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$（指向 [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]、[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)）跨入[第三十一章 极小圆弧体切入黎曼猜想](ch31-arc-calculus-and-riemann-hypothesis.md)之前，我们还须在 **[§30.13 凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$](ch30-s13-cayley-klein-folded-resolution-space-f64.md)** 中回答最后一道空间追问：如何把无界三维线性空间的远场发散误差折回这枚固定 $64$ 胞原胞的分辨率之上？启程前，请在下方完整交互实验室中亲手探索 $\mathcal{Q}_\Omega$ 的五重物理机制：
 
 ::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" height="620"}
 **基础量子时空原胞 $\mathcal{Q}_\Omega$（`64 = 56 + 8`、`Chair44` 插槽、克莱因奇偶门与同源 $\theta^*$ 抗引力）完整交互实验室（`quantum-prototile-chair44-klein-theta-sandbox`）。** 完整三栏暗色实验室（`OMEGA//Q-PROTOTILE`）严格执行五色舞台语义契约——舞台与条带仅使用青色（`7/8` 外层 $56$ 格非对角相融子块／棱柱与球面桥、$1-\eta$ 残余柱、$720^\circ$ 玻色同相融合回路、子原胞 `Chair44`、上拔箭头 $\lambda_{\mathrm{up}}\Lambda_{k-1}$ 与 $\theta^*$ 顶端环、相干竖边 $\rho-\Phi\rho$ 及量子正方形 $(2\sqrt{2})^2 = 8$）、紫色（缺角插槽与球面八分胞的 $8$ 枚对角子块／棱柱、连续六素数寄存器柱 $\{2,3,5,7,11,13\}$、母超原胞 `Superchair44` 与子钟弧 $\dot{\tau}_k = \frac{3}{7}$ 及对角捏合平面 $\Phi\rho$）、品红色（$360^\circ$ 莫比乌斯泡利相消节点 `5 − 5 = 0`、局域负载下拽箭头 $\mu_k = \frac{2}{5}$ 与条带 $F < 0$ 下坠区）、墨色（`Chair44` 线框、$\eta$ 与净力标尺刻度、斜边 $\rho$、边长 $2$ 经典正方形 $S^2 = 4$ 及五部件检视外环 `1..5`）以及琥珀色（当前激活预设卡、激活透镜半段、当前选中环与量标、底部时间轴 `#now` 滑块及舞台可拖手柄 `#stageHandle`，参数按钮激活态统一用青色），而红色严格专用于右侧形式化依据面板 `#basis` 内的三枚未决 `OPEN` 边界徽章（`sec-ch30-spectre-chair44-and-taiji-klein-aperiodic-projection`、`prob-ch34-sm-generations-and-couplings`、`prob-ch34-gravity-dynamics-and-coupling`），蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定八条零公理定理与十二条通用冻结定理。

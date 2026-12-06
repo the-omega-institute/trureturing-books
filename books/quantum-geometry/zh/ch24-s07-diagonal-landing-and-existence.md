@@ -28,7 +28,7 @@ $$
 :::
 
 ::: proof
-把函数等式 $g\ a_0 = \operatorname{diagonal} f\ g$ 在地址 $a_0$ 处取值（`congrFun`），得 $g\ a_0\ a_0 = \operatorname{diagonal} f\ g\ a_0 = f(g\ a_0\ a_0)$；交换等式两端即为结论。完整证明由 Lean 内核检查。
+将函数等式 $g\ a_0 = \operatorname{diagonal} f\ g$ 在地址 $a_0$ 处求值，立得 $g\ a_0\ a_0 = f(g\ a_0\ a_0)$。完整证明由 Lean 内核检查。
 :::
 
 证明只有一行，但它就是 $\psi = \psi(\psi)$ 的骨架。记 $\psi := g\ a_0$，它是列表里的一行，本身是地址上的函数；把地址 $a_0$ 读作这一行自己的名字 $\ulcorner\psi\urcorner$。那么 $g\ a_0\ a_0 = \psi(\ulcorner\psi\urcorner)$ 就是“$\psi$ 作用在自己的名字上”，而 [@lem-diagonal-landing-fixed] 说的是
@@ -51,7 +51,7 @@ $$
 :::
 
 ::: proof
-前两项由定义展开即得（`rfl` 与 `Iff.rfl`）。第 3 项：设 $f$ 无不动点而某列表 $h$ 未被逃逸，则存在 $a$ 使 $h\ a = \operatorname{diagonal} f\ h$，由 [@lem-diagonal-landing-fixed] 得 $f(h\ a\ a) = h\ a\ a$，与无不动点矛盾（`escaped_of_fixedPointFree`）。第 4 项取 $f_0$ 为恒等映射、$g_0$ 为恒取 $\mathrm{true}$ 的列表，其扭转对角线就是唯一的那一行（`exists_captured_listing_of_fixedPoint`）。完整证明由 Lean 内核检查。
+前两项直接来自定义展开。第 3 项由反证法立得：若某列表 $h$ 捕获其扭转对角线，则 [@lem-diagonal-landing-fixed] 给出 $f$ 的不动点，与假设矛盾。第 4 项取 $f_0$ 为恒等映射、$g_0$ 为恒取 $\mathrm{true}$ 的常值列表，其扭转对角线即唯一一行。完整证明由 Lean 内核检查。
 :::
 
 [@thm-self-application-fragment-package] 的结论 3 是康托尔对角线论证的骨架，与第二十一章 [@thm-complete-diagonal-not-continuous] 背后的机制相同（那里在满射解码目录的框架中表述）；结论 4 说明“无不动点”这个前提去不掉。把结论 3 与 [@lem-diagonal-landing-fixed] 并排，就得到对本章开头那个问题的回答：
@@ -123,17 +123,17 @@ $$
 
 ---
 
-## 24.7.1 第六部小结：从球外之球回到自指原点，下一步铸造机械法典 {#第六部小结从球外之球回到自指原点下一步铸造机械法典}
+## 24.7.1 第六部小结：从球外之球到自指不动点 {#第六部小结从球外之球回到自指原点下一步铸造机械法典}
 
-回望第六部《越界·球外之球》的四章征程，我们用经 Lean 4 内核逐条验证的**四十四条正式定理级结论**（第二十一章七条，第二十二章十九条，第二十三章四条，第二十四章十四条，涵盖相对语义对角线拓扑逃逸、黎曼 $\zeta$ 函数留数与狄利克雷—欧拉乘积恒等式、艾森斯坦交越二次型剪切不变性与黄金佩尔迹—范数恒等式、以及有限收缩稳定化、解释语境相对不动点与黄金倒数唯一不动点），完成了从数理逻辑、算术频谱到自指不动点的跨界合拢：
+回望第六部《越界·球外之球》的四章征程，我们以 Lean 4 内核验证的各章核心定理与清晰的文献/开放边界，完成了从数理逻辑、算术频谱到自指不动点的跨界合拢：
 
-- **第二十一章**证明了完备解码目录诱导的相对语义对角线在潜划分拓扑下必不连续（[@thm-complete-diagonal-not-continuous]）、必具非空分离亏损（[@lem-complete-diagonal-separation-deficit]），且并入对角线后观测拓扑严格加细（[@prop-complete-diagonal-strict-refinement]、[@cor-complete-diagonal-topological-settlement]），给出了完备赋范代数中指数级数的阶乘余项界（[@lem-exp-tail-le]）与有限记录信道恢复误差的严格正余弦下界（[@lem-finite-support-autocorrelation-cosine]、[@thm-finite-record-cosine-obstruction]），并与经典分析余项与球面拓扑文献评注（[@rem-lagrange-taylor-remainder-literature]、[@rem-hairy-ball-adams-literature]）交相印证；
-- **第二十二章**将素数还原为算术对数空间的正交基，在绝对收敛半平面 $\operatorname{Re}(s) > 1$ 上严格建立了 $s=1$ 留数（[@lem-riemann-zeta-residue-one]）、狄利克雷级数（[@prop-riemann-zeta-dirichlet-sum]）、欧拉乘积（[@thm-riemann-zeta-euler-product]）及两者的直接恒等（[@cor-dirichlet-sum-eq-euler-product]），证明了素数对数的线性无关与素数时钟联合相位的环面稠密（[@thm-prime-log-independence]、[@thm-torus-power-orbit-closure]），给出完备化 $\xi$ 读数的整函数性与反射对称 $\xi(1 - s) = \xi(s)$（[@thm-xi-reading-entire-reflection]）及共轭协变（[@prop-zeta-conjugation-covariance]），把临界线卷成单位圆并得到黎曼猜想的径向等价形式（[@thm-cayley-critical-line-criterion]），由交错级数定出 $\zeta$ 在实轴上的符号（[@lem-alternating-zeta-partial-sums]、[@prop-zeta-real-axis-sign]），把 $\xi$ 的零点等同于临界带内的 $\zeta$ 零点（[@prop-xi-zeros-strip-zeros]），由直线 $\operatorname{Re}(s) = 1$ 上无零点得到带误差项的素数定理（[@thm-medium-pnt]），把黎曼猜想归约到右半带并核对了它的两种表述（[@thm-right-half-strip-rh-forms]），用一个四次多项式说明完全对称性不足以把零点锁在临界线上（[@thm-full-symmetry-not-localization]），在 $s = 1$ 处读欧拉乘积，检验了至多八根素数轴上的罗宾不等式（[@thm-robin-at-most-eight-primes]），并证明临界线右侧的零点会迫使某个 $\operatorname{lcm}(1, \dots, \lfloor t\rfloor)$ 违反罗宾不等式（[@thm-off-line-zero-robin-violation]），剖析了有限素数筛的多面体余项裂缝，并严格划定了它们与冻结的黎曼猜想定理及经典文献背景（[@conj-riemann-hypothesis]、[@rem-euler-zeta-literature]）的认识论边界；
-- **第二十三章**揭示了二次范数与迹投影如何在连续有理数中锁定离散整格，形式化证明了 $\Delta = -3$ 艾森斯坦交越二次型的幺模剪切归约、常数判别式与值域等同（[@thm-qform-eq-eisnorm]、[@lem-qform-discriminant]、[@cor-qform-range-eq-eisnorm]）以及 $\Delta = +5$ 黄金整数的佩尔恒等式（[@prop-pell-form-eq-four-mul-norm]），并在文献评注（[@rem-diophantine-z-in-q-literature]）中划定了有理数域一阶可定义性文献与开放问题 $\mathrm{H10}(\mathbb{Q})$ 的精确边界；
-- **第二十四章**证明了有限状态收缩更新的稳定化与变化步数界（[@thm-finite-contracting-updates-stabilize]）、相对解释不动点的相邻步贴合与静态语境非唯一性（相同的文本与解释规则在两个不同静态语境下给出不同的布尔意义，[@lem-conceptual-equivalence-stability-fixed-point]、[@prop-context-parameters-distinct-fixed-points]）、正实数上黄金倒数映射的唯一不动点（[@cor-golden-fixed-point-unique]）、非退化二元分式映射的四种自作用命运及其中唯一“活着”的 $\varphi$ 族（[@thm-self-application-four-fates]、[@lem-golden-inverse-branch-fixed-point]）、正五边形的黄金余弦（[@prop-pentagon-golden-cosines]）、对角线落点即扭转不动点与无不动点扭转的普遍逃逸及其有限计数（[@lem-diagonal-landing-fixed]、[@thm-self-application-fragment-package]、[@prop-escaped-listing-card]）、标准单纯形上的布劳威尔不动点定理（[@thm-brouwer-standard-simplex]）、无理旋转轨道平均趋于 Haar 平均（[@lem-irrational-rotation-equidistribution]），指定有理复合逆在 $\pi$ 处的绝对收敛及唯一正实余弦不动点值（[@thm-dottie-rational-inverse-endpoint]），以及反正弦展开所用的归一化中心二项系数界与二项核级数（[@lem-arcsin-binomial-kernel]），并在经典不动点与数论文献评注（[@rem-banach-dottie-hairy-ball-literature]）及开放沙努埃尔猜想（[@conj-schanuel-dottie]）的映照下，将全书几何直觉收束于 $\cos\theta^* = \theta^*$ 与 $\psi = \psi(\psi)$。
+- **[第二十一章](ch21-diagonalization-and-escape.md)** 证明完备解码目录诱导的相对语义对角线必在潜划分拓扑下不连续、具非空分离亏损并迫使观测拓扑严格加细（[@thm-complete-diagonal-not-continuous]–[@cor-complete-diagonal-topological-settlement]），并建立指数级数阶乘余项界与有限记录信道恢复误差的正余弦下界（[@lem-exp-tail-le]、[@thm-finite-record-cosine-obstruction]），与分析余项及毛球文献评注（[@rem-lagrange-taylor-remainder-literature]、[@rem-hairy-ball-adams-literature]）相印证；
+- **[第二十二章](ch22-primes-euler-products-and-zeros.md)** 将素数确立为算术对数正交基，在 $\operatorname{Re}(s) > 1$ 上证得留数、狄利克雷级数与欧拉乘积恒等（[@lem-riemann-zeta-residue-one]–[@cor-dirichlet-sum-eq-euler-product]）及素数时钟环面稠密（[@thm-prime-log-independence]、[@thm-torus-power-orbit-closure]），贯通完备化 $\xi$ 的反射对称、临界线凯莱圆判据、带误差项的素数定理以及临界线外零点对罗宾不等式的违背（[@thm-xi-reading-entire-reflection]–[@thm-off-line-zero-robin-violation]），同时严格划定黎曼猜想开放边界（[@conj-riemann-hypothesis]）；
+- **[第二十三章](ch23-diophantine-definability.md)** 贯穿毕达哥拉斯佩尔算术接缝、银斜率最佳逼近、素数二象性、椭圆曲线环面与二次范数—迹投影，证得 $\Delta = -3$ 艾森斯坦交越二次型剪切不变性与 $\Delta = +5$ 黄金佩尔恒等式（[@thm-qform-eq-eisnorm]–[@prop-pell-form-eq-four-mul-norm]），并在 [@rem-diophantine-z-in-q-literature] 中划清 $\mathbb{Q}$ 上一阶可定义性与开放问题 $\mathrm{H10}(\mathbb{Q})$ 的边界；
+- **[第二十四章](ch24-cosine-fixed-points-and-self-reference.md)** 依次证得有限收缩更新稳定化（[@thm-finite-contracting-updates-stabilize]）、语境相对解释不动点与语境非唯一性（[@lem-conceptual-equivalence-stability-fixed-point]、[@prop-context-parameters-distinct-fixed-points]）、二元分式映射四种命运与黄金倒数唯一不动点（[@cor-golden-fixed-point-unique]、[@thm-self-application-four-fates]、[@lem-golden-inverse-branch-fixed-point]、[@prop-pentagon-golden-cosines]）、余弦迭代的全局收敛与渐近误差比（[@thm-dottie-iterate-tendsto]）、无理旋转等分布（[@lem-irrational-rotation-equidistribution]）、有理逆级数端点与反正弦二项核（[@thm-dottie-rational-inverse-endpoint]、[@lem-arcsin-binomial-kernel]），以及对角线落点即不动点、有限逃逸计数与标准单纯形上的布劳威尔不动点定理（[@lem-diagonal-landing-fixed]–[@thm-brouwer-standard-simplex]），在经典超越数论文献与沙努埃尔猜想（[@rem-banach-dottie-hairy-ball-literature]、[@conj-schanuel-dottie]）的映照下收束于 $\cos\theta^* = \theta^*$ 与 $\psi = \psi(\psi)$。
 
-既然前六部的几何直觉与理论大厦已经合拢，在[**铸器与圣殿**](sanctuary.md)中，我们将把这一切几何定理直接铸造成可运行、零复数矩阵黑箱的位掩码克利福德引擎与 ZYZ 旋转器编译器，并走进 Lean 4 形式化公理圣殿的内部，对支撑全书的机器形式化声明展开逐行审计，第七至第十部与终章则完成全书的总合拢！
+前六部从两子丈量一路走到自指原点，接下来我们将步入**第七部《立极》（[第二十五章](ch29-timeless-causality-and-gram-space.md)–[第二十八章](ch32-unified-field-and-meta-unification.md)）**，把顺序无关的格拉姆无时间因果、场与线的复杂度视界、五重公平与零背景比较公理立为全书之极；第八至第十部、终章以及[**铸器与圣殿**](sanctuary.md)中的可执行几何引擎与冻结内核导读，将在此基础上完成全书总合拢。
 
 ::: {.viz src="dottie-fibonacci-spirals" height="580"}
-**余弦不动点与斐波那契双螺旋：完整实验室。** 三个场景共用同一根步数轴 $k = 0 \dots 20$：双栏对照（可切换 $\cos\theta$、$1/(1+x)$ 或双映射叠画，并拖动起点 $x_0$）、蛛网回旋方格（全程或跟随放大）与向心径向切角及守恒对偶。定性余弦收敛见 [@ex-ch33-mutual-cosine-monotonic-lock]，导数、向心切角公式与守恒式是文献结果（[@rem-dottie-fibonacci-spiral-literature]），克利福德转向、连续对数螺旋插值与双螺旋分工是本书模型（`MODEL`），绿色框只给五条已验证的 Lean 定理。
+**余弦不动点与斐波那契双螺旋：完整实验室。** 三个场景共用同一根步数轴 $k = 0 \dots 20$：双栏对照（可切换 $\cos\theta$、$1/(1+x)$ 或双映射叠画，并拖动起点 $x_0$）、蛛网回旋方格（全程或跟随放大）与向心径向切角及守恒对偶。余弦全局收敛见 [@thm-dottie-iterate-tendsto]，导数、向心切角公式与守恒式是文献结果（[@rem-dottie-fibonacci-spiral-literature]），克利福德转向、连续对数螺旋插值与双螺旋分工属本书几何诠释模型，绿色框标出五条已验证的 Lean 定理。
 :::

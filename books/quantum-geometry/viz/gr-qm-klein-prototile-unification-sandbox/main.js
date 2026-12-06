@@ -1003,7 +1003,8 @@
       spin: () => `n = ${m.spin.n} · (−1)<sup>n</sup> = ${m.spin.sign > 0 ? '+1' : '−1'} · ${m.spin.sign > 0 ? 'Ψ + Ψ = 2Ψ' : 'Ψ − Ψ = 0'}`,
       wheel: () => `${m.wheel.k + 1} · ${L(...m.wheel.row.name)}`
     };
-    return `${L(...SCENE_NAME[s][state.lens])} · <span class="nb">${key[s]()}</span>`;
+    const readings = key[s]().split(' · ').map((value) => `<span class="nb">${value}</span>`);
+    return [L(...SCENE_NAME[s][state.lens]), ...readings].join(' · ');
   }
   function subline(m) {
     const lens = state.lens;

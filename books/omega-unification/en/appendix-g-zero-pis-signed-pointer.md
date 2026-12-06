@@ -634,3 +634,144 @@ The fixed Hopf field need not have full bilateral Hurwitz symmetry. In fact, imp
 The fixed Hopf field can also be chosen polynomial. The list of arc integrals is a continuous linear map from $C(S^2)$ to a finite-dimensional real vector space. Polynomials in the three ambient coordinates are uniformly dense on $S^2$. Their images span the entire range of the integral map, since a subspace in finite dimension is closed. Choose finitely many polynomials whose images form a basis of that range. Uniformly approximate the positive smooth field by polynomials, then correct each integral error exactly using these basis polynomials. The correction coefficients tend to zero with the approximation error. For a sufficiently close approximation the corrected polynomial stays positive.
 
 For a perturbed trajectory within distance $\epsilon$ of the calibrated one and a field error at most $\eta$ in supremum norm, a word of duration $T$ has clock error at most $T(\eta+L\epsilon)$, where $L$ is the Lipschitz constant of the field in the same metric. In a register with $|\gamma|\le H$, this gives projective distance at most $HT(\eta+L\epsilon)$ on the normalized Gaussian probe. This estimate uses the same time interval for both trajectories.
+
+#### Two fixed Hopf components suffice for the seam phase rate {#ou-zero-pis-native-two-hopf-readings}
+
+Use the fixed Hopf frame $H_i(q)=x i+yj+zk$, with constant round speed $v$. On the actual seam there is a positive polynomial $F(x,y)$, positive on the full measurement square $[-1,1]^2$, whose time integral on every acute literal gate leg is $-K\log c$. With the original single $i$-component $x$, a nonnegative position rate cannot achieve this. A specific pair of acute legs needs maximum absolute error at least $0.0584K$.
+
+`ARGUED` The signed action $q\mapsto kq\bar j$ preserves the seam orbit, the acute arc set, and their clock targets. Its action on the Hopf vector is reflection across $z=0$, since $\bar j i j=-i$. Average the positive Hopf rate with its reflection. The resulting rate depends continuously on $x,y$ on the closed unit disk, including its boundary. Extend it positively to the square by radial projection onto the disk. The vector of all arc integrals is a continuous linear map of functions on the square. As polynomials are uniformly dense, their images span the entire finite-dimensional range of this map. Pick a finite polynomial basis of that range, approximate the positive extension uniformly by polynomials, and correct the resulting vector of integral errors using the fixed basis. The correction coefficients tend to zero with the approximation error. A sufficiently good corrected polynomial is positive on the square and has exactly the target integrals.
+
+`CERT` To test the single $i$-component use the common start $P=(t-i)/\sqrt{D}$, where $D=1+t^2$ and $t$ is the actual seam parameter. The literal prefix with zero-based gate addresses $(0,23)$ reaches $P$ by two acute legs. Gates $17$ and $34$ then send $P$ to $(-i-tk)/\sqrt{D}$ and $(1-tj)/\sqrt{D}$, with overlaps $c_0=1/D$ and $c_1=t/D$. The normalized Hopf height falls along both arcs from $1$ to $x_*=(1-t^2)/D$. For the $j$-th arc, at arc angle $s$ from $P$ write $u=1-x=\lambda_j\sin^2s$, where $\lambda_j=(1-x_*)/(1-c_j^2)$. This follows by writing the short round arc as $P\cos s+\xi_j\sin s$ and using $1-x$ equal to twice the squared norm of its $j,k$ quaternion components. Its time measure in $u$ is $du/(2v\sqrt{u(\lambda_j-u)})$ on $0<u<1-x_*$.
+
+The density ratio of arc 1 to arc 0 increases to
+$$
+ r=\sqrt{\frac{1+t^2+t^4}{t^4(2+t^2)}}<4 .
+$$
+The last bound follows from $9/20<t<1/2$. Thus every nonnegative height rate gives integrals $I_1\le rI_0$. The targets $C_j=-K\log c_j$ satisfy $C_1>4C_0$, since $c_1/c_0^4=t(1+t^2)^3<1$. Their maximum absolute error is at least $(C_1-rC_0)/(1+r)$, which lies in $(0.0584K,0.0585K)$ at the actual seam. This is the optimal error for these two arcs alone. Nonnegative smooth rates supported progressively closer to their common terminal height have ratios tending to $r$, and can be scaled so $I_0=C_0+(C_1-rC_0)/(1+r)$.
+
+`MODEL` The two measurements can be supplied as binary analyzer trials. Affinely rescale each component into its analyzer probability, $p=(1+x)/2$ and $q=(1+y)/2$. A polynomial strictly positive on $[0,1]^2$ has positive coefficients when expressed in the tensor Bernstein basis of sufficiently large degree $n$ in each argument. Indeed, for a monomial the coefficient at indices $(a,b)$ is the product of the normalized falling factorials for the two exponents. As $n$ grows these coefficients approach the monomial at $(a/n,b/n)$ uniformly, so strict positivity gives the claim. Perform $n$ independent trials on each axis at the same replayed state, and output the coefficient indexed by their counts of positive results. Its expectation is exactly the calibrated rate. Its values lie in a finite positive interval $[m,M]$. With independent uniform elapsed-time samples on repeated trials of a word of duration $T$, $T$ times the sample mean is unbiased for its full clock. With $N$ time samples its standard deviation is at most $T(M-m)/(2\sqrt N)$. At a fixed height cutoff $H$, applying the corresponding calibrated phase command gives a root-mean-square vector error at most $HT(M-m)/(2\sqrt N)$, with amplitudes preserved in each trial. Averaging phase vectors instead of individual clock samples changes each normalized phasor by at most $\gamma^2 T^2(M-m)^2/(8N)$, since the clock error has mean zero. This realization assumes repeatable positions, the two fixed binary analyzers, and an independently controllable frequency-labelled phase command.
+
+#### Equal-time phase settings from the original Taiji subarc loops {#ou-zero-pis-native-isochronous-phase}
+
+Use the upper Taiji arm at colatitude $b=\pi/4$, with its shorter great-circle returns and a fixed speed $v$ on the round base. Each loop starts and ends at the same basepoint. Its geometric phase can be added or subtracted by reversing the traversal. Within this loop family with no idle time, the smallest common physical duration that can write every phase modulo $2\pi$ is
+$$
+  \frac{6L_*+L(\Phi^{-1}(\pi-6P))}{v},\qquad
+  P=\frac{\pi}{2}(1-1/\sqrt2),\qquad L_*=L(\pi/2).
+$$
+Eight loop slots suffice at this duration. Seven slots cannot provide all phases at any common duration. An empty slot has zero length.
+
+`ARGUED` The half-span $d\in[0,\pi/2]$ gives the geometric phase and length
+$$
+  \Phi(d)=\arctan(\cos b\,\tan d)-d\cos b,\qquad
+  L(d)=2r\bigl(d\sin b+\arcsin(\sin b\,\sin d)\bigr),
+$$
+where the endpoint values are taken continuously. Both functions increase strictly. The phase as a function of length, $g=\Phi\circ L^{-1}$, is strictly convex. Its derivative is $\sin b\, (1-\cos d/\sqrt{1-\sin^2 b\,\sin^2 d})/(2r\cos b)$, an increasing function of $d$. At fixed length the maximum sum of unsigned phases is achieved by filling loops of length $L_*$ first, leaving at most one partial loop. Thus even for signed loops, phase $\pi$ modulo $2\pi$ requires at least length $L_{\rm opt}=6L_*+\ell_*$, with $\ell_*=L(\Phi^{-1}(\pi-6P))$, since $6P<\pi<7P$. [Taiji subarc phase and loop length](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-subarc-holonomy-excess-details)
+
+At length $L_{\rm opt}$ start with six positive full loops, the positive partial loop of length $\ell_*$, and one empty slot. Transfer length from one positive loop to the empty slot, increasing the latter as a negative loop. If the initial length is $\ell$, at transfer $u\in[0,\ell]$ that pair contributes $g(\ell-u)-g(u)$ and has unchanged total length $\ell$. The old positive slot is empty at the end. Use it for the next transfer. The total phase decreases continuously from $\pi$ to $-\pi$ after all seven transfers. Every principal angle is therefore attained with the exact same length and at most eight slots.
+
+To exclude seven slots, any common length must be at least $L_{\rm opt}$. Each loop then has length at least $\ell_*$. Its absolute phase is at least $p_*=\pi-6P$ and at most $P$. If the signs are mixed, the absolute summed phase is at most $6P-p_*$. If the signs agree, its principal absolute phase is at least $\min\{7p_*,2\pi-7P\}$. The bounds $1/7<P/\pi<4/27$ make this latter quantity strictly greater than $6P-p_*$. The gap rules out all-phase synthesis by seven slots.
+
+`MODEL` Let $C$ be the seam clock obtained from its calibrated trajectory, or an estimate from the two Hopf analyzers. Draw a positive ordinate $\gamma\le H$ from the fixed truncated Gaussian law, including multiplicities, and retain its label for control. Program the loop phase to the principal angle of $\gamma C$. Send that loop word through the late arm and use the calibrated early reference and quadrature measurement of the Taiji loop model. Conditional on $\gamma$, the cosine and sine means are those of $e^{i\gamma C}$. Averaging over the same Gaussian law yields its complex delay mean at the same width and cutoff. All programmed words take the same physical time on the late arm. The phase control uses classical frequency labels and a common calibrated reference. For a coherent vector across different frequency labels, the corresponding conditional routing must preserve their coherence and return any routing degrees of freedom to a common terminal state.
+
+#### Three timed readings of a single Hopf height recover the leg clock {#ou-zero-pis-native-height-signatures}
+
+Use the same fixed Hopf height $x=i\cdot H_i(q)$ and the known constant round speed $v>0$ at the actual seam. Three observations within one leg suffice to determine its overlap type, uniformly over all six types and all acute gate addresses. In particular use three equally spaced times with spacing $\pi/(16v)$, beginning at the leg's start. Each height can have absolute error up to $10^{-4}$. The conclusion requires the sampling schedule to stay within the leg.
+
+`ARGUED` On one such arc the projected vector rotates about a fixed axis with angular speed $2v$. Consequently the observed height has the form $a+B\cos(2v\tau)+D\sin(2v\tau)$, with constants specific to the geometric arc and a time origin at the middle sample. Put $b^2=B^2+D^2$ and $\delta=\pi/8$. For the three readings $x_-,x_0,x_+$, one has
+$$
+ a=\frac{x_-+x_+-2\cos\delta\,x_0}{2(1-\cos\delta)},\qquad
+ b^2=(x_0-a)^2+\frac{(x_+-x_-)^2}{4\sin^2\delta}.
+$$
+Thus the data recover a centre and squared amplitude independently of starting phase. All six acute angles exceed $\pi/8$, so the stipulated observations fit in each leg.
+
+`CERT` The same quantities can be computed directly from the endpoints. If $Y$ is the initial unit Hopf vector and $n$ is any nonzero vector along the directed circle axis, set $\lambda=n\cdot Y$, $N=n\cdot n$. Then $a=\lambda n_i/N$ and $b^2=(1-\lambda^2/N)(1-n_i^2/N)$. The rational certificate classifies the 2304 undirected short arcs using these formulas at the auxiliary parameter $103/227$, where it finds 48 classes, each with one overlap type. It then encloses the actual pairs of values for every arc in each class using the actual seam parameter. Distinct overlap types have $\ell^\infty$ separation greater than $0.0145$. This last check uses the actual parameter and does not require that a whole sample class consists of coincident actual values.
+
+If all three height errors are bounded by $\epsilon$, the centre error is at most $A=\epsilon(1+\cos\delta)/(1-\cos\delta)$. The error in the two recovered components of amplitude has norm at most $E=\sqrt{(\epsilon+A)^2+\epsilon^2/\sin^2\delta}$. Since $b\le1$, the squared-amplitude error is at most $2E+E^2$. At $\epsilon=10^{-4}$, both feature errors are strictly smaller than $0.00725$. Nearest-type comparison therefore recovers the exact overlap type and hence its clock cost. If each reported height is the mean of $m$ independent binary analyzer shots, $m\ge 2\epsilon^{-2}\log(6J/\alpha)$ suffices for a word of $J$ legs to get all three heights per leg within $\epsilon$ with probability at least $1-\alpha$. This uses the same fixed leg schedule in repeated preparations and the calibrated true type table. No differentiation of noisy height data is required.
+
+##### One triggered reading when the start time is known {#ou-zero-pis-native-height-trigger}
+
+With an accurate start trigger use just the height at elapsed time $879/(2000v)$ after the start. This strategy identifies every overlap type even when the reported height has absolute error $0.0013$. Every acute leg is longer than this delay.
+
+For a directed arc, let $Y$ be its starting unit Hopf vector and $\widehat n=n/\lVert n\rVert$ the oriented axis obtained from the imaginary part of $q_{\rm end}\overline{q_{\rm start}}$. The height at angular offset $\eta=2v\tau$ is
+$$
+ a+(x_{\rm start}-a)\cos\eta+(\widehat n\times Y)_i\sin\eta .
+$$
+At the auxiliary rational slope, group all 4608 directed arcs by $a,x_{\rm start}$, and the signed square of $(\widehat n\times Y)_i$. There are 92 classes, each with one overlap type. For each class the replay encloses the true height of every member at $\eta=879/1000$ and verifies cross-type separation greater than $0.0027$, so nearest-type comparison tolerates error $0.0013$. A trigger-time error of magnitude $\epsilon_t$ contributes at most $2v\epsilon_t$ to the same height tolerance, as long as the sample still falls within the leg.
+
+##### Recovering the ordered overlap types from a fixed time grid {#ou-zero-pis-native-height-fixed-grid}
+
+Observe a complete acute literal word at the actual seam, from its known start at constant calibrated speed $v$. Use angular time $s=v(t-t_0)$, and let $S$ be the total angular duration. The reported sample times form a grid from $0$ to $\widehat S$, with maximum gap $\Delta$ and angular timestamp error at most $\eta$. Each reported height has error at most $\epsilon$ at its actual sample time. Assume all the actual samples lie on the word. The true height is globally $2$-Lipschitz in $s$, since it is continuous at joins and has slope of magnitude at most $2$ on each leg. At any grid point in $[0,S]$ the difference between the recorded height and the height at its nominal time is at most $\epsilon+2\eta$. For interpolation up to a reported endpoint outside $[0,S]$, extend the true height constantly from the endpoint. If $s$ is the fraction $\lambda$ of the way through a grid interval, linear interpolation adds at most $4\lambda(1-\lambda)\Delta\le\Delta$ to that error.
+
+Set $u=879/2000$, and let $\theta_k=\arccos(c_k)$ be the angular duration of overlap type $k$. The minimum $\theta_{\min}$ exceeds $0.4559$. Keep the decoded start time $s_r$ as the sum of the durations of the types decoded so far. If the reported remaining duration exceeds $1/5$, interpolate the height at $s_r+u$ and apply the calibrated one-height type table. Add the identified leg duration and continue. Stop when the reported remainder is at most $1/5$.
+
+More generally, if the computed start is within $b$ of $s_r$ at every step, the algorithm works under
+$$
+ \epsilon+2\eta+\Delta+2b\le0.0013,\qquad
+ |\widehat S-S|+b<0.016.
+$$
+The first inequality controls the height error at the intended trigger, including the error in the computed start. It also gives $b<u$. The second keeps the query within the recorded interval whenever an undecoded leg remains, since $\theta_{\min}-u>0.016$. At the end the reported remainder is less than $1/5$, and before the end it exceeds $1/5$ because every complete remaining leg lasts at least $\theta_{\min}$ in angular time. By induction the intended trigger is at delay $u$ on the correct leg. Its type is unique by the separation of the table. Each accepted type thus gives the exact next start as a sum of known angles. One can recompute that sum from the six decoded counts with sufficient precision for the same absolute $b$ at every step.
+
+This recovers the entire ordered sequence of overlap types and the clock $-K\sum_k n_k\log c_k$, where $n_k$ counts occurrences. The height tolerance is uniform in the number of legs. The grid is chosen in advance and the interpolation queries are chosen after recording. The interval replay recovers all six one-leg types and checks words of lengths $0,8,32,128$ on the actual seam with $\Delta=1/2500$ and $\epsilon+2\eta=0.0008$.
+
+##### A partial first leg with a calibrated terminal time {#ou-zero-pis-native-height-partial-first-leg}
+
+Suppose the observation begins inside the first leg but ends at the known terminal time of the word. Decode backwards. Inverting a literal gate conjugates both Hurwitz factors and preserves the alphabet and overlap. Use the three-point height signatures on the reversed trace. With a uniform height error $0<\mu\le1/50000$, set $h=17\sqrt{\mu}$ in angular time and query the predicted reverse start plus $0,h,2h$. On a single leg the centre error is at most $\mu\cot^2h\le1/289$. Since $\sin(2h)\ge h$, the norm of the amplitude-vector error is at most
+$$
+ E=\sqrt{(\mu+1/289)^2+\mu/289},\qquad 2E+E^2<0.00725.
+$$
+The same six-type catalogue recovers the type at these offsets. Add its exact duration in reverse angular time. Every complete leg admits the three samples since $\theta_{\min}>2h$. If the observed part of the first leg lasts at least $2h$, its type is also recovered and the sum of decoded durations reaches or passes the first sample. This gives the ordered types and full overlap clock, including the first leg, without its start time.
+
+The required observed length of a partial leg has order $\sqrt{\mu}$ in the worst case. Put $D=1+t^2$ at the actual seam. The routes from $p=(1+ti)/\sqrt D$ to $(1+tk)/\sqrt D$ and $(i+tk)/\sqrt D$ use literal addresses $0$ and $33$ with overlaps $c_0=1/D$ and $c_1=t/D$. In reverse they both end at $p$. At angular distance $s$ from that endpoint their heights are $1-2A_j\sin^2s$, where $A_j=t^2/[D(1-c_j^2)]$. This follows by projecting the short geodesic onto the $j,k$ plane, where its terminal point has zero projection. Their common terminal interval of length $\ell$ has height difference at most $2|A_0-A_1|\ell^2$. The midpoint report is compatible with both under error $\mu$ when $\ell\le\sqrt{\mu/|A_0-A_1|}$ and the interval lies on both legs. The full clocks differ by $K\log(1/t)$. The two traces can then continue along any common suffix from $p$ without changing the ambiguity.
+
+##### From matched Hopf endpoints to the Gaussian comparison {#ou-zero-pis-native-height-gaussian-comparison}
+
+The same trigger works at both starting phases with literal one-turn and two-turn Hopf matches. These are the roots of $2t^3+t^2+2t-1=0$ and $t^3+2t-1=0$ in $(1/3,1/2)$. Their two samples of the slope are isolated by rational bisection and evaluated with outward interval bounds. The six acute overlap formulas stay positive and distinct at each phase, and the acute edges retain their algebraic descriptions from the actual seam. The same one-height read separates different overlap types by more than $0.00013$ at either root. Thus with the appropriate starting phase calibrated and with height error at most $0.00006$, the trigger recovers the overlap clocks at both matching phases. For each of the fixed-Hopf endpoint matches, the recovered two-turn clock exceeds the one-turn clock by $K\log\rho$, using the turn classification above.
+
+The required padding at those two phases lies outside the acute literal alphabet. Both cubics are irreducible over the rationals by the rational-root test. For a symbolic acute edge, the two Hopf endpoints have quadratic numerator vectors with the same denominator. If they agree at either cubic root, their numerator difference vanishes identically. The same edge would then preserve the Hopf endpoint at the actual horizontal seam. The Hopf arc certificate excludes that case: each projection there is nonconstant and its circular angle is strictly less than $\pi$. On the other hand, matching the one-turn route to the two-turn route in both elapsed time and overlap clock requires exactly one padding leg of angle $\arccos(1/\rho)$, by the strict cosine-product inequality above. That leg would have to preserve the terminal Hopf point. Thus the exact padding requires the independent fibre drive described in the turn classification.
+
+Feed the two recovered clocks into fresh equal-time Taiji phase settings prepared at the common actuator basepoint. Use the same sampled ordinate $\gamma$ for the two routes. Assume a common relative reference phase within each comparison pair, possibly different from pair to pair. On each route independently choose the cosine or sine quadrature with equal probability, record a sign $X$, and encode it as $2X$ or $2iX$ respectively. Given the shared reference and the frequency, these encodings $Z_1,Z_2$ have means $e^{i(\gamma C_j+\beta)}$. Conditional independence of the two clicks then gives $\mathbb E[Z_2\bar Z_1\mid\gamma,\beta]=e^{i\gamma(C_2-C_1)}$. Their product has magnitude four. Sampling with the same normalized positive Gaussian weights and cutoff yields $M(C_2-C_1)$ as the mean, even if the reference changes between pairs. [Taiji phase settings](#ou-zero-pis-native-isochronous-phase)
+
+For equal clocks the magnitude of this mean is 1. For the matched Hopf endpoints with $\tau=K\log\rho>0$, the RH-based Gaussian phase estimate gives $|M(\tau)|\to0$ as the inverse width $R\to\infty$, uniformly in $H\ge R$ at fixed positive $K$. At large enough $R$, $|M(\tau)|<1/4$. An additional numerical clock error $e$ changes each conditional phasor by at most $H|e|$. The empirical mean's real and imaginary parts have bounded ranges, so a threshold of $1/2$ on its modulus distinguishes those alternatives with $O(\log(1/\alpha))$ pairs at error probability $\alpha$. This comparison uses the original two turn phases, a known leg start time and calibrated speed, and phase control at a fixed Gaussian width and cutoff within each experiment. [Gaussian phase estimate](#ou-gaussian-phase-clock-resolution)
+
+##### A sharp single-height rule using the registered total duration {#ou-zero-pis-native-turn-remaining-time}
+
+Use the same matched paths of angular lengths $L=\alpha+\beta$ and $R=L+\alpha$. Normalize the lower speed to one and write $\lambda$ for the ratio of the upper speed to the lower speed. Suppose the common duration $T\in[R/\lambda,L]$ is known before the sample is scheduled. The sample time may depend on $T$. The sharp range in which one height can always distinguish the paths is
+$$
+ \frac RL\le\lambda<\Lambda,\qquad
+ \Lambda=1+\frac{\alpha}{d_C}=4.4939888238511379\ldots .
+$$
+Here $d_C$ is the backward angular distance from the shallow one-turn endpoint to height $-C$ on its final rising branch. Thus $H(d_C)=-C$ for $H(s)=F(L-s)$. At $\Lambda$ a single common duration admits an equal-height shallow pair at every sample time. [The fixed-fraction comparison and its profiles](#ou-zero-pis-native-turn-single-height)
+
+##### A uniform rule before the endpoint
+
+Choose a remaining time $U$ satisfying
+$$
+ d_C<U<\min\{0.35,\alpha/(\lambda-1)\}.
+$$
+The replay gives $T\ge R/\Lambda>0.35$, so the time $T-U$ is admissible. The one-turn progress $x$ lies in $[L-\lambda U,L-U]$. This interval is contained in $[1.05,L-U]$. Both one-turn profiles have a single trough, so their maxima over the latter interval occur at its endpoints. The replay verifies
+$$
+ F(1.05),\ J(1.05),\ J(L-d_C)<F(L-0.35),
+$$
+where $J$ denotes the deep one-turn profile. For $J$ the bound applies on the entire interval $[1.05,L-d_C]$. The shallow profile $F$ rises to its endpoint throughout $[L-0.35,L]$. Consequently both one-turn heights are at most $F(L-U)<-C$. The two-turn progress is at least $R-\lambda U>L-U$. If it is still in its common prefix with $F$, its height is strictly above $F(L-U)$ by that final rise. If it is in its extra arc, its height is at least $-C$. This gives strict comparison for every admissible common duration. At $\lambda=22/5$, the rational choice $U=43/125$ gives a uniform height gap greater than $0.0042$.
+
+##### Equal heights at every time for one common duration
+
+Set $\lambda=\Lambda$ and $T=5/4$. The interval inequalities certified below show $R/\Lambda<T<L$, so this is an admissible duration. Write $U=T-t$. If $U\ge d_C$, the two progress intervals intersect inside $[0,L]$. Indeed, their common lower and upper bounds are $\max(t,R-\Lambda U)$ and $\min(\Lambda t,L-U)$. The first is at most the second because $\Lambda T\ge R$, $T\le L$, and $(\Lambda-1)U\ge\alpha$. Choose equal progress for both paths in their identical shallow prefix.
+
+For $0<U<d_C$, the attainable remaining-angle interval for either path is exactly $[U,\Lambda U]$. This follows from
+$$
+ (R+\alpha)/\Lambda<T<\beta=L-\alpha
+$$
+and $(\Lambda-1)U<\alpha$, by applying the progress interval formula on the two sides of the sample. In backward angular distance the short path has height $H(s)$ on its final rising arc. The extra arc of the long path has height $G(s)$ in backward distance as well as in forward distance. Its endpoints are both zero and its unique trough of depth $C$ lies at $d=\alpha/2$. Let $b_B,b_C$ be the amplitudes of the two arcs and let $m_0=-H'(0)$.
+
+The short height at remaining angle $U$ is $H(U)\ge-C$. If $\Lambda U\ge d$, the long range contains $G(d)=-C$. Otherwise $G$ is convex on $[0,d]$ and gives
+$$
+ G(\Lambda U)\le -C\Lambda U/d\le -2b_B U\le H(U).
+$$
+Conversely the long range contains $G(U)$. If $\Lambda U\ge d_C$, the short range contains $H(d_C)=-C\le G(U)$. Otherwise $H(s)$ has downward slope at least $m_0$ in magnitude for $0\le s\le d_C$, since the center of its sinusoid lies below $-C$. Thus
+$$
+ H(\Lambda U)\le-m_0\Lambda U\le-2b_C U\le G(U).
+$$
+The interval images in height therefore overlap in both cases. At the final endpoint both heights are zero. For each interior time, a point in the overlap is attained by choosing the two speeds before and after that sample from the exact progress intervals. The witness duration and all these choices remain admissible in wider speed bands. Hence any single time scheduled from $T$ admits a collision at or above $\Lambda$.
+
+`CERT` The replay uses the exact harmonic catalogue of both cubic phases and checks the numerical bounds on slopes, endpoint heights and witness duration. [Finite speed with a full height trace](#ou-zero-pis-native-turn-speed-band)

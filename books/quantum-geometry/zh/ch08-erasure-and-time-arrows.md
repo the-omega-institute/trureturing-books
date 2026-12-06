@@ -37,26 +37,23 @@
 :::
 
 ::: {.theorem #thm-dual-account-full title="相互无偏记录基下的双账本相对熵与最大熵增全定理" lean="D5/S3/Quantum/Divergence/DualAccountFull.dual_account_full"}
-设维数 $d \in \mathbb{N}$ 满足 $d \ge 1$（`[NeZero d]`），$Z, X : \mathrm{RankOneContext}\,d$ 为两组秩一测量上下文，其投影族均构成完备正交记录测量（`IsRecordMeasurement Z.projector`、`IsRecordMeasurement X.projector`），且满足相互无偏条件：
+设维数 $d \ge 1$，$Z, X$ 为两组完备正交秩一记录基，且相互无偏：
 
 $$
-\forall j, k \in \mathrm{Fin}\,d, \qquad \operatorname{overlap}(Z, X, j, k) = \frac{1}{d}.
+\forall j, k \in \{0, \dots, d-1\}, \qquad |\langle z_j, x_k\rangle|^2 = \frac{1}{d}.
 $$
 
-设密度态 $\rho, \sigma : \mathrm{DensityState}\,(\mathrm{Fin}\,d)$ 满足 $\rho$ 在 $Z$ 基下已对角化（$\operatorname{unreadState}(Z.\mathrm{projector}, \rho) = \rho$），且 $\sigma$ 为 $\rho$ 在 $X$ 基下的未读捏合态（$\operatorname{unreadState}(X.\mathrm{projector}, \rho) = \sigma$）。记零能谱吉布斯均匀混合态为 $\omega := \operatorname{gibbsState}(0) = \frac{1}{d}I_d$。则以下五条结论同时成立：
+设 $d$ 维密度态 $\rho$ 在 $Z$ 基下对角（$\Pi_Z(\rho) = \rho$），$\sigma = \Pi_X(\rho)$ 为其在 $X$ 基下的未读捏合态，记均匀混合态 $\omega := \frac{1}{d}I_d$。则以下五条结论同时成立：
 
 1. **正交无偏捏合直达均匀球心**：$\sigma = \omega$；
 2. **相对熵参考态等价**：$D(\rho \,\|\, \sigma) = D(\rho \,\|\, \omega)$；
 3. **自由度余量公式**：$D(\rho \,\|\, \sigma) = \ln d - S(\rho)$（伴随 [`entropy_freedom_segment`](lean:D5/S3/Quantum/Divergence/DualAccountFull.entropy_freedom_segment) 给出的紧区间界 $0 \le S(\rho) \le \ln d$ 及 $D(\rho \,\|\, \sigma) \ge 0$）；
-4. **相对熵与冯·诺依曼熵增精确相等**：
-   $$
-   S(\sigma) - S(\rho) = D(\rho \,\|\, \sigma);
-   $$
-5. **跨基不动点唯一性**：$\operatorname{unreadState}(X.\mathrm{projector}, \rho) = \rho \iff \rho = \omega$。
+4. **相对熵与冯·诺依曼熵增精确相等**：$S(\sigma) - S(\rho) = D(\rho \,\|\, \sigma)$；
+5. **跨基不动点唯一性**：$\Pi_X(\rho) = \rho \iff \rho = \omega$。
 :::
 
 ::: proof
-因 $\rho$ 在秩一基 $Z$ 下对角化，可展开为 $\rho = \sum_j p_j Z_j$（其中 $\sum_j p_j = 1$）。对其作用 $X$ 基未读捏合算子，第 $k$ 个通道的权重为 $\sum_j p_j \operatorname{overlap}(Z, X, j, k) = \sum_j p_j \frac{1}{d} = \frac{1}{d}$；因 $\sum_k X_k = I_d$，求和即得 $\sigma = \frac{1}{d}I_d = \omega$（结论 1），代入相对熵第二变元立得 $D(\rho \,\|\, \sigma) = D(\rho \,\|\, \omega)$（结论 2）。再计算对均匀态 $\omega = \frac{1}{d}I_d$ 的相对熵：因 $-\Tr(\rho\ln\omega) = \ln d \cdot \Tr(\rho) = \ln d$ 且 $S(\omega) = \ln d$，有 $D(\rho \,\|\, \omega) = \ln d - S(\rho) = S(\omega) - S(\rho) = S(\sigma) - S(\rho)$（结论 3 与结论 4）。最后，若 $\rho$ 同时为 $X$ 基捏合的不动点，则 $\rho = \sigma = \omega$；反之 $\omega = \frac{1}{d}I_d$ 在任何完备正交投影族下显然保持不变（结论 5）。完整证明由 Lean 内核检查。
+展开 $\rho = \sum_j p_j Z_j$（$\sum_j p_j = 1$），在 $X$ 基下捏合后每个通道权重均为 $\sum_j p_j \cdot \frac{1}{d} = \frac{1}{d}$，由 $\sum_k X_k = I_d$ 得 $\sigma = \omega$（结论 1、2）。因 $-\Tr(\rho\ln\omega) = \ln d = S(\omega)$，代入相对熵定义即得 $D(\rho \,\|\, \omega) = \ln d - S(\rho) = S(\sigma) - S(\rho)$（结论 3、4）。最后，$\Pi_X(\rho) = \rho$ 时必有 $\rho = \sigma = \omega$，反之显然（结论 5）。完整证明由 Lean 内核检查。
 :::
 
 请特别注意 [@thm-dual-account-full] 在单量子比特（$d = 2$）且初态 $\rho$ 为纯态（例如 $\rho = \lvert 0\rangle\langle 0\rvert$，$S(\rho) = 0$）时的特例：当你用赤道 $X$ 基去捏合北极纯态（或者先把 $\lvert 0\rangle$ 用阿达马门旋转到赤道 $\lvert +\rangle$，再用计算基 $Z$ 去捏合它）时，系统的冯·诺依曼熵从 $S(\rho) = 0$ 跃升至 $S(\omega) = \ln 2$，被抹除的相干面积恰好转化为系统内部的混合熵增
@@ -143,26 +140,20 @@ $$
 在 Lean 模块 `Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity` 中，由对角函数演算定理 [`cfc_diagonal`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.cfc_diagonal)、[`cfc_log_diagonal`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.cfc_log_diagonal) 与捏合态熵展开 [`von_neumann_entropy_basisPinchingState`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.von_neumann_entropy_basisPinchingState) 汇成了下面这条主定理：**沿着任意由“幺正旋转 $U$ $+$ 计算基对角捏合 $\Pi$”迭代生成的离散演化序列 $\rho(k+1) = \Pi(U\rho(k)U^*)$，每一步的系统冯·诺依曼熵增都精确等于该步被抹除的横向相干面积相对熵 $D\bigl(\rho_U(k) \,\big\|\, \Pi(\rho_U(k))\bigr) \ge 0$，且前 $N$ 步的累积总熵增精确等于各步相干擦除相对熵之和！**
 
 ::: {.theorem #thm-entropy-production-coherence-deletion title="幺正演化后计算基捏合的单步与累积熵产生等于相干擦除相对熵恒等式" lean="D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity"}
-设 $n$ 为有限且具可判等性的指标类型（`[Fintype n] [DecidableEq n]`），$U \in U(n, \mathbb{C})$ 为幺正矩阵（`hU : U ∈ Matrix.unitaryGroup n ℂ`），$\rho : \mathbb{N} \to \mathrm{DensityState}\,n$ 为离散时间密度态序列。记第 $k$ 步经 $U$ 幺正共轭后的状态为 $\rho_U(k) := \operatorname{unitaryConjugateState}(U, h_U, \rho(k))$（[`unitaryConjugateState`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.unitaryConjugateState)），计算基对角捏合算子为 $\Pi := \operatorname{basisPinchingState}$（[`basisPinchingState`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.basisPinchingState)）。若演化序列满足单步迭代律
+设 $n$ 为有限指标集，$U \in U(n, \mathbb{C})$ 为幺正矩阵，$\rho : \mathbb{N} \to \mathcal{D}(n)$ 为离散时间密度态序列。记第 $k$ 步幺正共轭后的状态为 $\rho_U(k) := U\rho(k)U^*$（[`unitaryConjugateState`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.unitaryConjugateState)），$\Pi$ 为计算基对角捏合（[`basisPinchingState`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.basisPinchingState)）。若演化序列满足单步迭代律 $\rho(k + 1) = \Pi(\rho_U(k))$（$k \in \mathbb{N}$），则同时成立：
 
-$$
-\forall k \in \mathbb{N}, \qquad \rho(k + 1) = \Pi\bigl(\rho_U(k)\bigr),
-$$
-
-则以下单步与多步累积熵产生恒等式同时成立：
-
-1. **单步熵产生等于相干擦除相对熵及非负性**：对任意步数 $k \in \mathbb{N}$，
+1. **单步熵产生等于相干擦除相对熵及非负性**：对任意 $k \in \mathbb{N}$，
    $$
-   S\bigl(\rho(k + 1)\bigr) - S\bigl(\rho(k)\bigr) = D\Bigl(\rho_U(k) \,\Big\|\, \Pi\bigl(\rho_U(k)\bigr)\Bigr) \qquad\text{且}\qquad 0 \le D\Bigl(\rho_U(k) \,\Big\|\, \Pi\bigl(\rho_U(k)\bigr)\Bigr);
+   S\bigl(\rho(k + 1)\bigr) - S\bigl(\rho(k)\bigr) = D\Bigl(\rho_U(k) \,\Big\|\, \Pi\bigl(\rho_U(k)\bigr)\Bigr) \ge 0;
    $$
-2. **前 $N$ 步累积熵产生等于各步相干擦除相对熵之和**：对任意总步数 $N \in \mathbb{N}$，
+2. **前 $N$ 步累积熵产生等于各步相干擦除相对熵之和**：对任意 $N \in \mathbb{N}$，
    $$
-   S\bigl(\rho(N)\bigr) - S\bigl(\rho(0)\bigr) = \sum_{k \in \mathrm{Finset.range}\,N} D\Bigl(\rho_U(k) \,\Big\|\, \Pi\bigl(\rho_U(k)\bigr)\Bigr).
+   S\bigl(\rho(N)\bigr) - S\bigl(\rho(0)\bigr) = \sum_{k=0}^{N-1} D\Bigl(\rho_U(k) \,\Big\|\, \Pi\bigl(\rho_U(k)\bigr)\Bigr).
    $$
 :::
 
 ::: proof
-对任意单步状态 $\sigma = \rho(k)$，首先幺正共轭保持密度矩阵本征值不变，故冯·诺依曼熵守恒 $S(\rho_U(k)) = S(\rho(k))$。其次，由对角对数函数演算 [`cfc_log_diagonal`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.cfc_log_diagonal) 与捏合态冯·诺依曼熵公式 [`von_neumann_entropy_basisPinchingState`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.von_neumann_entropy_basisPinchingState)，计算基对角捏合 $\Pi = \operatorname{basisPinchingState}$ 满足对角投影迹恒等式 $\Tr\bigl(\rho_U(k)\ln\Pi(\rho_U(k))\bigr) = \Tr\bigl(\Pi(\rho_U(k))\ln\Pi(\rho_U(k))\bigr) = -S\bigl(\Pi(\rho_U(k))\bigr)$；代入量子相对熵定义即得 $D\bigl(\rho_U(k) \,\big\|\, \Pi(\rho_U(k))\bigr) = S\bigl(\Pi(\rho_U(k))\bigr) - S(\rho_U(k))$。结合 $S(\rho_U(k)) = S(\rho(k))$ 与迭代律 $\rho(k+1) = \Pi(\rho_U(k))$，立得单步恒等式 $S(\rho(k+1)) - S(\rho(k)) = D\bigl(\rho_U(k) \,\big\|\, \Pi(\rho_U(k))\bigr)$，且由对角对数凹性（克莱因不等式）保证 $0 \le D\bigl(\rho_U(k) \,\big\|\, \Pi(\rho_U(k))\bigr)$（结论 1）。最后，对 $N \in \mathbb{N}$ 施以数学归纳与裂项求和，左端 $\sum_{k=0}^{N-1} \bigl(S(\rho(k+1)) - S(\rho(k))\bigr)$ 首尾相消为 $S(\rho(N)) - S(\rho(0))$，右端逐项累加即得结论 2。完整证明由 Lean 内核检查。
+幺正共轭不改变本征谱，故 $S(\rho_U(k)) = S(\rho(k))$。由对角对数函数演算 [`cfc_log_diagonal`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.cfc_log_diagonal) 与 [`von_neumann_entropy_basisPinchingState`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.von_neumann_entropy_basisPinchingState)，有 $\Tr\bigl(\rho_U(k)\ln\Pi(\rho_U(k))\bigr) = -S\bigl(\Pi(\rho_U(k))\bigr)$，从而 $D(\rho_U(k)\,\|\,\Pi(\rho_U(k))) = S(\rho(k+1)) - S(\rho(k))$，非负性由克莱因不等式保证（结论 1）；对 $N$ 裂项求和即得结论 2。完整证明由 Lean 内核检查。
 :::
 
 在本章的未读捏合模型中，这给出了热力学第二定律在量子几何层面的账本：**每一次不可逆的捏合熵增，都是把一块二维有向面积 $\vv{A}\wedge\vv{B}$ 强行压扁成一维对角粒子线时切下来的几何余项 $D\bigl(\rho_U(k) \,\big\|\, \Pi(\rho_U(k))\bigr) \ge 0$！**
@@ -180,7 +171,7 @@ $$
    $$
    纯幺正旋转保持本征谱不变而等熵：$S(\rho_H) = S(\rho_0) = 0$，纯度保持 $\Tr(\rho_H^2) = 1$，撑开横向副对角相干元 $\rho_{01} = \rho_{10} = \frac{1}{2}$。
 2. **阶段 A（保单位计算基捏合抹除相干面积 $\rho_H \mapsto \Pi(\rho_H) = \frac{1}{2}I_2$，已由 Lean 形式化）**：
-   - **希尔伯特—施密特相干质量账单（[@cor-pinching-pythagorean]）**：总范数平方 $\langle\rho_H, \rho_H\rangle_{\mathrm{HS}} = 1$ 被正交拆分为对角粒子部分 $\langle\Pi(\rho_H), \Pi(\rho_H)\rangle_{\mathrm{HS}} = (\frac{1}{2})^2 + (\frac{1}{2})^2 = \frac{1}{2}$ 与被抹除的副对角波动相干质量 $|\rho_{01}|^2 + |\rho_{10}|^2 = (\frac{1}{2})^2 + (\frac{1}{2})^2 = \frac{1}{2}$；
+   - **希尔伯特—施密特相干质量账单（[@thm-pinching-pythagorean]）**：总范数平方 $\langle\rho_H, \rho_H\rangle_{\mathrm{HS}} = 1$ 被正交拆分为对角粒子部分 $\langle\Pi(\rho_H), \Pi(\rho_H)\rangle_{\mathrm{HS}} = (\frac{1}{2})^2 + (\frac{1}{2})^2 = \frac{1}{2}$ 与被抹除的副对角波动相干质量 $|\rho_{01}|^2 + |\rho_{10}|^2 = (\frac{1}{2})^2 + (\frac{1}{2})^2 = \frac{1}{2}$；
    - **系统冯·诺依曼相对熵增账单（[@thm-dual-account-full] 与 [@thm-entropy-production-coherence-deletion]）**：保单位捏合删去相干面积，使**系统自身**的无量纲冯·诺依曼熵增加
      $$
      \Delta S_{\mathrm{pinch}} = S\bigl(\Pi(\rho_H)\bigr) - S(\rho_0) = D\Bigl(\lvert +\rangle\langle +\rvert \,\Big\|\, \frac{1}{2}I_2\Bigr) = \ln 2 \approx 0.693147\text{ nats} = 1\text{ bit}.
@@ -222,15 +213,10 @@ $$
 这里 $\rho_{SE}'=U(\rho_S\otimes\rho_E)U^*$，$\rho_S'=\Tr_E\rho_{SE}'$，$\rho_E'=\Tr_S\rho_{SE}'$：所有末态与偏迹都来自同一次演化，且 $Q=\operatorname{Re}\Tr\bigl(H_E(\rho_E'-\rho_E)\bigr)$。完整的[源推导](https://github.com/the-omega-institute/trureturing/blob/a313d1ce217f58f284d14d3b7d8231c5773b8d55/Blueprint/D5/S3/Quantum/Information/CorrelatedGibbsEnergyIdentity.md#product-initialization-and-the-landauer-application)复用这些声明，组装得到这条应用；[@prop-landauer-identity-from-balances] 则保留其两条实数平衡假设。熵用自然对数，以奈特为单位。系统初态无需热平衡、满秩或与某个哈密顿量对易，联合演化也不要求能量守恒。将所定义的固定 $H_E$ 浴能量增量识别为耗散热量仍是物理模型前提；只有在 $\beta=1/(k_B T)>0$、$k_B>0$、$T>0$ 时，除以 $\beta$ 才给出正温热量下界。
 :::
 
-以下命题保留实数平衡假设。上面的应用已在所述有限直积吉布斯热浴模型中接上这些平衡及两项非负余量；将固定 $H_E$ 的浴能量增量解释为热量，仍是明确的物理模型前提。
+以下两条短命题抽取出其中的纯实数代数核心：它们以实数平衡式为前提，不单独分类取等态或构造可达协议。
 
 ::: {.proposition #prop-landauer-identity-from-balances title="由热浴平衡与幺正平衡推出热量—熵—信息恒等式" lean="D5/S3/DivergenceSupport/LandauerIdentity.landauer_identity_from_balances"}
-设 $\beta$、$Q$、$\Delta S_{\mathrm{sys}}$、$\Delta S_{\mathrm{res}}$、$I$、$D$ 为实数（Lean 中依次为 `beta`、`heat`、`systemEntropyChange`、`reservoirEntropyChange`、`mutualInformation`、`reservoirDivergence`）。若
-
-1. **热浴平衡（`hReservoir`）**：$\beta\,Q = \Delta S_{\mathrm{res}} + D$；
-2. **幺正平衡（`hUnitary`）**：$I = \Delta S_{\mathrm{sys}} + \Delta S_{\mathrm{res}}$；
-
-则
+设 $\beta, Q, \Delta S_{\mathrm{sys}}, \Delta S_{\mathrm{res}}, I, D \in \mathbb{R}$。若满足热浴平衡 $\beta Q = \Delta S_{\mathrm{res}} + D$ 与幺正平衡 $I = \Delta S_{\mathrm{sys}} + \Delta S_{\mathrm{res}}$，则
 
 $$
 \beta\,Q \;=\; -\Delta S_{\mathrm{sys}} + I + D .
@@ -238,27 +224,20 @@ $$
 :::
 
 ::: proof
-由 `hUnitary` 解出 $\Delta S_{\mathrm{res}} = I - \Delta S_{\mathrm{sys}}$，代入 `hReservoir` 即得；Lean 中由线性算术 `linarith` 完成。源文件还附有两条反例，说明去掉任何一条前提结论都可以不成立。完整证明由 Lean 内核检查。
+由两式消去 $\Delta S_{\mathrm{res}} = I - \Delta S_{\mathrm{sys}}$ 即得（源文件中另附反例说明两条前提缺一不可）。完整证明由 Lean 内核检查。
 :::
 
 ::: {.corollary #cor-landauer-bound-saturation title="兰道尔下界及其取等与严格的判据" lean="D5/S3/DivergenceSupport/LandauerBound.landauer_bound_of_balance D5/S3/DivergenceSupport/LandauerSaturation.landauer_saturation_iff D5/S3/DivergenceSupport/LandauerSaturation.landauer_strict_iff"}
-设 $\beta$、$Q$、$\Delta S$、$I$、$D$ 为实数（Lean 中依次为 `beta`、`heat`、`entropyChange`、`mutualInfo`、`divergence`），满足
-
-- **平衡式（`hbalance`）**：$\beta\,Q = -\Delta S + I + D$；
-- **非负性（`hmutualInfo`、`hdivergence`）**：$0 \le I$ 且 $0 \le D$。
-
-则以下三项同时成立：
+设 $\beta, Q, \Delta S, I, D \in \mathbb{R}$ 满足 $\beta Q = -\Delta S + I + D$ 及 $I \ge 0$、$D \ge 0$。则同时成立：
 
 1. **下界**：$-\Delta S \le \beta\,Q$；
-2. **取等判据**：$-\Delta S = \beta\,Q$ 当且仅当 $I = 0$ 且 $D = 0$；
-3. **严格判据**：$-\Delta S < \beta\,Q$ 当且仅当 $0 < I + D$。
+2. **取等判据**：$-\Delta S = \beta\,Q \iff I = 0 \land D = 0$；
+3. **严格判据**：$-\Delta S < \beta\,Q \iff 0 < I + D$。
 :::
 
 ::: proof
-平衡式说明差额 $\beta Q - (-\Delta S)$ 恰好等于 $I + D$（`landauer_slack_of_balance`）。两项非负，故差额非负，这是结论 1（`landauer_bound_of_balance`）。差额为零当且仅当 $I + D = 0$；在两项都非负时这等价于 $I = 0$ 且 $D = 0$（`add_eq_zero_iff_of_nonneg`），这是结论 2（`landauer_saturation_iff`）。结论 3 把结论 1 与“差额不为零”合起来（`landauer_strict_iff`）。完整证明由 Lean 内核检查。
+差额 $\beta Q - (-\Delta S) = I + D$；由 $I, D \ge 0$ 立得非负性以及取零与严格为正的充要条件。完整证明由 Lean 内核检查。
 :::
-
-实数恒等式与下界本身只谈实数。前面的矩阵应用在所述条件下，把这些数对应到同一个直积初态、联合幺正演化与实际末态偏迹。实数取等判据既不给出互信息或相对熵为零的状态分类，也不保证重置、饱和协议或极限构造可达。
 
 兰道尔界什么时候取不到等号？[@cor-landauer-bound-saturation] 的结论 2 给了判据：要么系统与热浴之间留下了关联（$I > 0$），要么热浴被推离了平衡（$D > 0$）。下面用能想到的最小热浴把这笔账算一遍。
 
@@ -302,75 +281,53 @@ $$
 
 现在，让我们把手术刀对准站在实验台前的**观察者自己**，印证本章开篇的第二句名言：*“所以一切都结束了,没有任何例外,连观察者结构都是这样的”*。
 
-当观察者（或环境）通过受控拷贝门 $U_{\mathrm{copy}}$ 读取并记住系统的状态时，[第四章](ch04-decoherence.md)的 [@thm-reduced-access-defect] 已经给出了初步诊断。在本章对应的 Lean 模块 `Quantum/Decoherence/CanonicalRecordAccessRecovery` 中，定理 [`canonical_copied_address_record_eq_prior`](lean:D5/S3/Quantum/Decoherence/CanonicalRecordAccessRecovery.canonical_copied_address_record_eq_prior) 与 [`reduced_irreversibility_is_canonical_record_access_defect`](lean:D5/S3/Quantum/Decoherence/CanonicalRecordAccessRecovery.reduced_irreversibility_is_canonical_record_access_defect) 进一步针对典范拷贝地址记录 `copiedAddressRecord` 生成的联合记录态 $R_{\mathrm{canon}}(\tau) := \operatorname{controlledRecordJointState}(\mathrm{copiedAddressRecord}, \tau)$，严格锁定了全局可逆性与局部偏迹不可恢复性：
+当观察者（或环境）通过受控拷贝门 $U_{\mathrm{copy}}$ 读取并记住系统的状态时，[第四章](ch04-decoherence.md)的 [@thm-reduced-access-defect] 已经揭示了“全局幺正可逆、局部约化态不可恢复”的结构。Lean 模块 `Quantum/Decoherence/CanonicalRecordAccessRecovery` 进一步证明，典范拷贝地址记录生成的联合态 $R_{\mathrm{canon}}(\tau)$（[`canonical_copied_address_record_eq_prior`](lean:D5/S3/Quantum/Decoherence/CanonicalRecordAccessRecovery.canonical_copied_address_record_eq_prior)）与第四章的受控置换记录完全一致，从而直接继承同一组全局可逆性与局部恢复不可能性：
 
 ::: {.theorem #thm-reduced-irreversibility-access-defect title="典范受控地址记录的局部边缘重合与局部恢复不可能性定理" lean="D5/S3/Quantum/Decoherence/CanonicalRecordAccessRecovery.reduced_irreversibility_is_canonical_record_access_defect"}
-设 $\rho, \sigma \in M_2(\mathbb{C})$（`QubitMatrix`）为两个对角元处处相等（$\forall i \in \mathrm{Fin}\,2,\, \rho_{ii} = \sigma_{ii}$）但副对角相干元不同（$\exists i, j \in \mathrm{Fin}\,2,\, i \neq j \land \rho_{ij} \neq \sigma_{ij}$）的单比特矩阵。记受控地址拷贝幺正算子为 $U_{\mathrm{copy}} := \mathrm{copyUnitary}$，空白环境嵌入为 $B(\tau) := \operatorname{blankEnvironmentJointState}(\tau)$，典范受控地址联合记录态为 $R_{\mathrm{canon}}(\tau) := \operatorname{controlledRecordJointState}(\mathrm{copiedAddressRecord}, \tau)$（[`canonical_copied_address_record_eq_prior`](lean:D5/S3/Quantum/Decoherence/CanonicalRecordAccessRecovery.canonical_copied_address_record_eq_prior)），对环境求偏迹为 $\Tr_{\mathrm{env}} := \mathrm{traceEnvironment}$。则以下六组（共八个合取项）结论同时成立：
+设 $\rho, \sigma \in M_2(\mathbb{C})$ 为两个对角元相等（$\rho_{ii} = \sigma_{ii}$）但至少有一处副对角元不同（$\rho_{ij} \neq \sigma_{ij},\, i \neq j$）的单比特矩阵。记受控地址拷贝算子为 $U_{\mathrm{copy}}$，空白环境嵌入为 $B(\tau)$，典范受控地址联合记录态为 $R_{\mathrm{canon}}(\tau)$。则：
 
-1. **全局拷贝算子幺正性**：$U_{\mathrm{copy}} \in U(\mathrm{Fin}\,2 \times \mathrm{Fin}\,2, \mathbb{C})$；
-2. **前向幺正演化生成典范记录态**：$\operatorname{unitaryEvolution}(U_{\mathrm{copy}}, B(\rho)) = R_{\mathrm{canon}}(\rho)$ 且 $\operatorname{unitaryEvolution}(U_{\mathrm{copy}}, B(\sigma)) = R_{\mathrm{canon}}(\sigma)$；
-3. **局部环境偏迹完全重合**：
-   $$
-   \Tr_{\mathrm{env}}\bigl(R_{\mathrm{canon}}(\rho)\bigr) = \Tr_{\mathrm{env}}\bigl(R_{\mathrm{canon}}(\sigma)\bigr);
-   $$
-4. **全局联合记录严格可区分**：$R_{\mathrm{canon}}(\rho) \neq R_{\mathrm{canon}}(\sigma)$；
-5. **局部恢复映射的不可能性**：不存在任何仅以单比特约化态为输入的恢复映射 $\mathcal{R} : M_2(\mathbb{C}) \to M_{\mathrm{Fin}\,2 \times \mathrm{Fin}\,2}(\mathbb{C})$ 能同时满足 $\mathcal{R}\bigl(\Tr_{\mathrm{env}}(R_{\mathrm{canon}}(\rho))\bigr) = R_{\mathrm{canon}}(\rho)$ 与 $\mathcal{R}\bigl(\Tr_{\mathrm{env}}(R_{\mathrm{canon}}(\sigma))\bigr) = R_{\mathrm{canon}}(\sigma)$；
-6. **全局伴随幺正精确可逆还原**：$\operatorname{unitaryEvolution}(U_{\mathrm{copy}}^*, R_{\mathrm{canon}}(\rho)) = B(\rho)$ 且 $\operatorname{unitaryEvolution}(U_{\mathrm{copy}}^*, R_{\mathrm{canon}}(\sigma)) = B(\sigma)$。
+1. **全局幺正写入与精确伴随还原**：$U_{\mathrm{copy}}$ 幺正，前向演化把 $B(\rho), B(\sigma)$ 分别映到 $R_{\mathrm{canon}}(\rho), R_{\mathrm{canon}}(\sigma)$，且伴随演化 $U_{\mathrm{copy}}^*$ 将二者精确还原回 $B(\rho), B(\sigma)$；
+2. **局部偏迹重合但全局可区分**：$\Tr_{\mathrm{env}}\bigl(R_{\mathrm{canon}}(\rho)\bigr) = \Tr_{\mathrm{env}}\bigl(R_{\mathrm{canon}}(\sigma)\bigr)$，而 $R_{\mathrm{canon}}(\rho) \neq R_{\mathrm{canon}}(\sigma)$；
+3. **局部恢复映射不存在**：不存在任何仅以单比特约化态为输入的映射 $\mathcal{R}$ 能同时把共同偏迹还原为 $R_{\mathrm{canon}}(\rho)$ 与 $R_{\mathrm{canon}}(\sigma)$。
 :::
 
 ::: proof
-由 [`canonical_copied_address_record_eq_prior`](lean:D5/S3/Quantum/Decoherence/CanonicalRecordAccessRecovery.canonical_copied_address_record_eq_prior)，典范拷贝地址记录 `copiedAddressRecord` 与受控置换拷贝记录 `priorCopiedRecord` 完全相等，故可直接重写并调用 [@thm-reduced-access-defect]（`reduced_state_irreversibility_is_record_access_defect`）得出全部八个合取结论。特别地，对结论 3，因为 `copiedAddressRecord` 的两个分支地址正交（克罗内克 $\delta_{ij}$ 重叠），求偏迹 $\Tr_{\mathrm{env}}(R_{\mathrm{canon}}(\tau))$ 恰好抹去副对角相干元而保留对角元 $\tau_{ii}$（即等于标准基对角捏合 $\Pi(\tau)$），再由题设对角元相等 $\rho_{ii} = \sigma_{ii}$ 立得 $\Tr_{\mathrm{env}}(R_{\mathrm{canon}}(\rho)) = \Tr_{\mathrm{env}}(R_{\mathrm{canon}}(\sigma))$；而因全局状态 $R_{\mathrm{canon}}(\rho) \neq R_{\mathrm{canon}}(\sigma)$，任何单值函数 $\mathcal{R}$ 都不可能把同一个约化输入映成两个不同的全局输出（结论 4 与结论 5）。完整证明由 Lean 内核检查。
+由 [`canonical_copied_address_record_eq_prior`](lean:D5/S3/Quantum/Decoherence/CanonicalRecordAccessRecovery.canonical_copied_address_record_eq_prior)，典范拷贝地址记录与第四章 [@thm-reduced-access-defect] 中的受控置换拷贝记录完全重合，重写后直接归结为 [@thm-reduced-access-defect]：两分支记录正交使偏迹仅保留对角元而重合，全局态却依然相异，故任何单值局部映射都无法同时复原。完整证明由 Lean 内核检查。
 :::
 
 ::: {.viz src="erasure-ledger" preset="copy" height="500"}
 **拷贝：局部的熵涨了，热一分没付，还能撤回。** 转 90° 后拷贝进记录比特 E：系统这一侧的琥珀色箭头 $\rho$ 缩成圆心，熵那一栏升到 ln 2（斜线表示这只是局部的熵），“付给环境的热”是 0。灰色虚线的箭头 $\sigma$ 与 $\rho$ 对角相同、横着的一份相反，拷贝后也缩到圆心同一点：局部上两个态重合。下一步撤回拷贝，两支箭头各回各位，熵回到 0（[@thm-reduced-irreversibility-access-defect]）。
 :::
 
-有人可能会问：“既然全局受控拷贝 $U_{\mathrm{copy}}$ 是可逆的（结论 6），那我们在宏观实验室里为什么不能像电影倒放一样，随手把已经发生的退相干倒转回来？”
+有人可能会问：“既然全局受控拷贝 $U_{\mathrm{copy}}$ 可由 $U_{\mathrm{copy}}^*$ 精确还原，那我们在宏观实验室里为什么不能像电影倒放一样，随手把已经发生的退相干倒转回来？”
 
 因为在一个真实的宏观世界里，系统并不是只和**一份**孤立环境记录打交道，而是像石头砸进池塘一样，瞬间把单比特分支记录扩散拷贝到了由成千上万个环境自由度（光子、声子、空气分子、仪器指针乃至观察者神经元）组成的有限副本集合 $\mathrm{Copy}$ 上！
 
-在 Lean 模块 `ObserverMemory/JointCoherentReversal` 中，我们对这套特定的多副本环境记忆与共轭重叠时间反演协议做了严格的形式化证明。设 $\mathrm{Copy}$ 为有限且具可判等性的副本指标类型（`[Fintype Copy] [DecidableEq Copy]`），每个环境记录副本属于单比特双分支记录类型 $\mathrm{EnvironmentRecord} := \mathrm{Fin}\,2 \to \mathrm{Fin}\,2 \to \mathbb{C}$，$\mathrm{records} : \mathrm{Copy} \to \mathrm{EnvironmentRecord}$ 为记录副本族，$\rho \in M_2(\mathbb{C})$（`QubitMatrix`）为单比特矩阵。前向多副本信道 $\operatorname{multiRecordChannel}(\mathrm{records}, \rho)$ 将第 $(i, j)$ 元乘以全部副本的记录重叠因子之积 $\prod_{l \in \mathrm{Copy}} \operatorname{recordOverlap}(\mathrm{records}(l), i, j)$；而对子集 $S \subseteq \mathrm{Copy}$ 内的副本实施时间反演记录（[`reverseRecord`](lean:D5/S3/ObserverMemory/JointCoherentReversal.reverseRecord)、[`reverseOn`](lean:D5/S3/ObserverMemory/JointCoherentReversal.reverseOn)）后再作用的信道记为 $\operatorname{reverseChannelOn}(S, \mathrm{records}, \cdot)$（[`reverseChannelOn`](lean:D5/S3/ObserverMemory/JointCoherentReversal.reverseChannelOn)）：
+在 Lean 模块 `ObserverMemory/JointCoherentReversal` 中，我们对这套多副本环境记忆与共轭重叠时间反演协议做了形式化证明。设 $\mathrm{Copy}$ 为有限副本指标集，$\mathrm{records}$ 为每份副本赋予单比特双分支记录，前向多副本信道 $\Phi_{\mathrm{fwd}}(\rho)$ 将矩阵元 $\rho_{ij}$ 乘以全部副本重叠因子之积 $\prod_{l \in \mathrm{Copy}} c_l(i, j)$；对子集 $S \subseteq \mathrm{Copy}$ 内的副本取时间反演记录（[`reverseRecord`](lean:D5/S3/ObserverMemory/JointCoherentReversal.reverseRecord)、[`reverseOn`](lean:D5/S3/ObserverMemory/JointCoherentReversal.reverseOn)）后得到的逆转信道记为 $\Phi_{\mathrm{rev}, S}$（[`reverseChannelOn`](lean:D5/S3/ObserverMemory/JointCoherentReversal.reverseChannelOn)）：
 
-- 引理 [`reverse_record_overlap`](lean:D5/S3/ObserverMemory/JointCoherentReversal.reverse_record_overlap) 证明：对单个副本执行时间反演 `reverseRecord` 会将其分支重叠因子**取复共轭**：
-  $$
-  \operatorname{recordOverlap}\bigl(\operatorname{reverseRecord}(r), i, j\bigr) = \overline{\operatorname{recordOverlap}(r, i, j)};
-  $$
-  因此，当每个已逆转副本 $l$ 在分支 $(i, j)$ 处具有**幺模重叠因子**（$\overline{\operatorname{recordOverlap}(\mathrm{records}(l), i, j)} \cdot \operatorname{recordOverlap}(\mathrm{records}(l), i, j) = 1$）时，前向因子与反演共轭因子相乘恰好抵消为 $1$！若观察者能把宇宙中**全部**副本（$S = \mathrm{Finset.univ}$）悉数逆转，联合相干逆转定理 [`joint_coherent_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.joint_coherent_reversal) 保证初态矩阵元 $\rho_{ij}$ 精确复原；
-- 但哪怕观察者逆转了除 $k$ 以外的**所有其他副本**（即对 $S = \mathrm{Finset.univ.erase}\,k$ 实施相干逆转，且所有 $l \neq k$ 均满足幺模抵消条件 $\overline{c_l} c_l = 1$），只要宇宙角落里还漏掉**唯一一份**未逆转的幸存副本 $k \in \mathrm{Copy}$，且该副本在 $(i, j)$ 处的重叠因子不为 $1$（$\operatorname{recordOverlap}(\mathrm{records}(k), i, j) \neq 1$），那么单幸存副本合成定理 [`one_surviving_copy_composition_apply`](lean:D5/S3/ObserverMemory/JointCoherentReversal.one_surviving_copy_composition_apply) 与下面的命题就在这个指定协议和这些假设下宣告：**任何非零相干元 $\rho_{ij} \neq 0$ 都绝不可能复原！（双副本显式证书亦见 [`two_copy_joint_reversal_certificate`](lean:D5/S3/ObserverMemory/JointCoherentReversal.two_copy_joint_reversal_certificate)。）**
+- 引理 [`reverse_record_overlap`](lean:D5/S3/ObserverMemory/JointCoherentReversal.reverse_record_overlap) 证明，单副本反演把分支重叠因子取复共轭 $c_l \mapsto \overline{c_l}$；因此当所有已逆转副本满足幺模条件 $\overline{c_l} c_l = 1$ 时，前向与逆转因子相乘抵消为 $1$，逆转**全部**副本即可精确复原 $\rho_{ij}$（[`joint_coherent_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.joint_coherent_reversal)）；
+- 但只要宇宙角落里漏掉**唯一一份**未逆转的幸存副本 $k$，且该副本在 $(i, j)$ 处的重叠因子 $c_k(i, j) \neq 1$，则由 [`one_surviving_copy_composition_apply`](lean:D5/S3/ObserverMemory/JointCoherentReversal.one_surviving_copy_composition_apply) 与下文命题可知，**任何非零相干元 $\rho_{ij} \neq 0$ 都绝不可能复原**（双副本显式证书亦见 [`two_copy_joint_reversal_certificate`](lean:D5/S3/ObserverMemory/JointCoherentReversal.two_copy_joint_reversal_certificate)）。
 
 ::: {.figure src="ch08-surviving-copy"}
 **倒带只消去幺模的相位，漏下的副本 $k$ 留下它的 $c_k$。** 复平面上，灰色虚线箭头是原来的相干元 $\rho_{01}$。前向时它沿单位圆转过副本 1、2 的相位（青色的弧），再被副本 $k$ 缩短并转一下（品红的段）；倒带时副本 1、2 的相位沿小圆转回来（青色虚线弧），停在琥珀色的箭头 $c_k\rho_{01}$，回不到灰色箭头的尖端（[@prop-surviving-copy-blocks-reversal]）。图中取 $c_1 = e^{i40^\circ}$、$c_2 = e^{i30^\circ}$、$c_k = 0.6\,e^{i25^\circ}$。
 :::
 
 ::: {.proposition #prop-surviving-copy-blocks-reversal title="唯一未逆转幸存环境副本阻断相干时间反演定理" lean="D5/S3/ObserverMemory/JointCoherentReversal.surviving_copy_blocks_reversal"}
-设 $\mathrm{Copy}$ 为有限且具可判等性的副本指标类型（`[Fintype Copy] [DecidableEq Copy]`），$\mathrm{records} : \mathrm{Copy} \to \mathrm{EnvironmentRecord}$ 为单比特环境记录副本族，$\rho \in M_2(\mathbb{C})$（`QubitMatrix`）为单比特矩阵，$i, j \in \mathrm{Fin}\,2$ 为矩阵指标，$k \in \mathrm{Copy}$ 为某一特定环境副本。假设满足以下三条条件：
+设 $\mathrm{Copy}$ 为有限副本指标集，$c_l(i, j)$ 为副本 $l$ 在矩阵元 $(i, j)$ 处的分支重叠因子，$\rho \in M_2(\mathbb{C})$，$k \in \mathrm{Copy}$ 为某一未逆转的幸存副本。若满足：
 
-1. **其余副本的重叠因子均为幺模（可逆相位）**：
-   $$
-   \forall l \in \mathrm{Copy},\quad l \neq k \implies \overline{\operatorname{recordOverlap}\bigl(\mathrm{records}(l), i, j\bigr)} \cdot \operatorname{recordOverlap}\bigl(\mathrm{records}(l), i, j\bigr) = 1;
-   $$
-2. **幸存副本 $k$ 留有非平凡记录痕迹**：$\operatorname{recordOverlap}\bigl(\mathrm{records}(k), i, j\bigr) \neq 1$；
-3. **初始矩阵元非零**：$\rho_{ij} \neq 0$。
+1. 对一切其余副本 $l \neq k$，重叠因子幺模：$\overline{c_l(i, j)}\, c_l(i, j) = 1$；
+2. 幸存副本 $k$ 留有非平凡痕迹：$c_k(i, j) \neq 1$；
+3. 初始相干元非零：$\rho_{ij} \neq 0$；
 
-则即便对其余全部副本 $\mathrm{Finset.univ.erase}\,k$ 实施相干逆转信道 [`reverseChannelOn`](lean:D5/S3/ObserverMemory/JointCoherentReversal.reverseChannelOn)，作用在前向多副本演化态 $\operatorname{multiRecordChannel}(\mathrm{records}, \rho)$ 上的第 $(i, j)$ 元仍严格不等于初值：
+则即便对其余全部副本 $\mathrm{Copy}\setminus\{k\}$ 实施相干逆转信道 [`reverseChannelOn`](lean:D5/S3/ObserverMemory/JointCoherentReversal.reverseChannelOn)，第 $(i, j)$ 元仍严格不等于初值：
 
 $$
-\operatorname{reverseChannelOn}\Bigl(\mathrm{Finset.univ.erase}\,k,\, \mathrm{records},\, \operatorname{multiRecordChannel}(\mathrm{records}, \rho)\Bigr)_{ij} \neq \rho_{ij}.
+\bigl(\Phi_{\mathrm{rev},\, \mathrm{Copy}\setminus\{k\}}(\Phi_{\mathrm{fwd}}(\rho))\bigr)_{ij} \neq \rho_{ij}.
 $$
 :::
 
 ::: proof
-首先由 [`one_surviving_copy_composition_apply`](lean:D5/S3/ObserverMemory/JointCoherentReversal.one_surviving_copy_composition_apply)（其内部利用 [`reverse_record_overlap`](lean:D5/S3/ObserverMemory/JointCoherentReversal.reverse_record_overlap) 将 $\mathrm{Finset.univ.erase}\,k$ 中每个副本 $l \neq k$ 的逆转重叠因子化为复共轭 $\overline{\operatorname{recordOverlap}(\mathrm{records}(l), i, j)}$，再由条件 1 的幺模假设 $\overline{c_l} c_l = 1$ 逐项抵消为 $1$），连乘积中唯一剩下的因子正是未逆转幸存副本 $k$ 的前向重叠因子：
-
-$$
-\begin{aligned}
-&\operatorname{reverseChannelOn}\Bigl(\mathrm{Finset.univ.erase}\,k,\, \mathrm{records},\, \operatorname{multiRecordChannel}(\mathrm{records}, \rho)\Bigr)_{ij} \\
-&= \operatorname{recordOverlap}\bigl(\mathrm{records}(k), i, j\bigr) \cdot \rho_{ij}.
-\end{aligned}
-$$
-
-假若上式左端等于 $\rho_{ij}$，则有 $\operatorname{recordOverlap}(\mathrm{records}(k), i, j) \cdot \rho_{ij} = 1 \cdot \rho_{ij}$。因复数域 $\mathbb{C}$ 无零因子且条件 3 给出 $\rho_{ij} \neq 0$，由右消去律立得 $\operatorname{recordOverlap}(\mathrm{records}(k), i, j) = 1$，与条件 2 的 $\operatorname{recordOverlap}(\mathrm{records}(k), i, j) \neq 1$ 直接矛盾！故相干元严格无法复原。完整证明由 Lean 内核检查。
+由 [`one_surviving_copy_composition_apply`](lean:D5/S3/ObserverMemory/JointCoherentReversal.one_surviving_copy_composition_apply)，其余全部副本 $l \neq k$ 的前后重叠因子共轭相消为 $1$，合成结果的第 $(i, j)$ 元恰好等于 $c_k(i, j)\,\rho_{ij}$。因 $\rho_{ij} \neq 0$ 且 $c_k(i, j) \neq 1$，在复数域 $\mathbb{C}$ 中 $c_k(i, j)\,\rho_{ij} \neq \rho_{ij}$。完整证明由 Lean 内核检查。
 :::
 
 在上述共轭重叠协议及记录不可访问的受限操作下，[@prop-surviving-copy-blocks-reversal] 给出局部不可恢复性：若有一份未逆转的记录副本满足命题条件，所选非零矩阵元不能复原。对于本章所讨论的先未读捏合、再丢弃旧信息并重置的记忆复用协议，阶段 A 产生的熵增与阶段 B 的热代价分别受 [@thm-entropy-production-coherence-deletion] 和 [@rem-landauer-thermodynamic-bridge-literature] 约束；可逆复制或反计算并不属于这个两阶段模型。
@@ -381,39 +338,37 @@ $$
 **擦除的账单（2 分 30 秒）。** 一个量子比特写成 2×2 的表：青色的对角线是记录，品红的对角线外两格是相干，捏合把品红的两格撕掉（碎纸机只是比方）。$\lvert +\rangle$ 的四格都是 $\tfrac12$，撕掉之后熵从 $0$ 跳到 $\ln 2$，恰为捏合前后的相对熵。每步转 $60^\circ$ 再捏合，连做三步，对角元依次为 $\tfrac34$、$\tfrac58$、$\tfrac{9}{16}$，熵柱一块块叠上 $0.5623$、$0.0992$、$0.0238$（[@thm-entropy-production-coherence-deletion]）。复位账单 $\beta Q = -\Delta S + I + D$（这里的 $D$ 是热浴的相对熵）用 [@ex-one-qubit-reservoir-swap-erasure] 中 $p = \tfrac34$ 那一行：比特从 $\tfrac12 I$ 出发，一个热浴比特只能把它推到 $\operatorname{diag}(\tfrac34, \tfrac14)$，账单为 $0.1308 + 0 + 0.1438 = 0.2747$，青色的熵减之上叠着品红的 $D$，高出“地板”的一截就是多付的部分（[@cor-landauer-bound-saturation]）。把 $\lvert +\rangle$、$\lvert -\rangle$ 拷进空白记录，两张局部表格都只剩对角上的 $\tfrac12$，品红的 $\pm\tfrac12$ 挪到了联合表格的角上；把拷贝倒着做一遍，两者都回来了（[@thm-reduced-irreversibility-access-defect]）。捏合就是这样一次拷贝，只是记录够不着；按本章两阶段模型的记账口径，捏合与拷贝只记熵，热账单在复位时才付。室温下每比特约 $2.87 \times 10^{-21}$ 焦耳的热量下限是文献结果，见 [@rem-landauer-thermodynamic-bridge-literature]，真实芯片的耗散远大于此；片中数字都是屏幕上的计算。
 :::
 
-除了连续密度矩阵上的相对熵收缩与环境副本阻断之外，如果把每一次新记录的写入抽象为离散素数指数账本上的非负累加，同样会出现一条简洁的单向增长律。记有限支撑素指数账本类型为 `PrimeExponent := Nat.Primes →₀ ℕ`（即将素数类型 `Nat.Primes` 映到自然数幂次 $\mathbb{N}$ 且仅在有限个素数处非零的函数），其对应的正整数乘积为 $\operatorname{generatedNumber}(a) := \prod_{p} p^{a(p)} \in \mathbb{N}$（恒大于等于 $1$），实值对数账本长度定义为
+除了连续密度矩阵上的相对熵收缩与环境副本阻断之外，如果把每一次新记录的写入抽象为离散素数指数账本上的非负累加，同样会出现一条简洁的单向增长律。把仅在有限个素数处非零的自然数指数函数 $a : \mathbb{P} \to \mathbb{N}$ 视为一条素指数账本，其对应正整数为 $\prod_p p^{a(p)} \ge 1$，实值对数账本长度定义为
 
 $$
 \operatorname{length}(a) := \sum_{p \in \operatorname{supp}(a)} a(p)\,\ln p \in \mathbb{R}.
 $$
 
-不妨先手算最小素数 $p = 2$ 上的两步累加：从空账本 $a = 0$（对应 $\operatorname{generatedNumber}(0) = 1$、$\operatorname{length}(0) = 0$）出发，写入一单位 $2$-指数增量 $u = \delta_2$ 后，账本长度升为 $\operatorname{length}(a + u) = \ln 2 > 0$（对应正整数 $2$）；再累加一次 $u$，长度升为 $2\ln 2 > \ln 2$（对应正整数 $4$）。下面的定理表明，只要增量 $u \neq 0$，账本长度必定严格增大。
+例如从空账本 $a = 0$（长度 $0$、对应整数 $1$）出发，沿最小素数 $p = 2$ 连续写入两次单位增量 $\delta_2$，账本长度便依次升为 $\ln 2$ 与 $2\ln 2$（对应整数 $2$ 与 $4$）。只要增量 $u \neq 0$，账本长度必定严格增大。
 
 ::: {.theorem #thm-ledger-generation-arrow title="非零生成使账本长度严格增长" lean="D5/S1/Ledger/GenerationArrowOfTime.length_strictly_increases_under_generation"}
-设 $a, u : \mathrm{PrimeExponent}$ 为两个有限支撑的自然数素指数账本（`Nat.Primes →₀ ℕ`）。若生成增量非零（$u \neq 0$），则累加后的账本长度严格大于原账本长度：
+设 $a, u$ 为两条有限支撑的自然数素指数账本。若生成增量非零（$u \neq 0$），则
 
 $$
-u \neq 0 \implies \operatorname{length}(a + u) > \operatorname{length}(a).
+\operatorname{length}(a + u) > \operatorname{length}(a).
 $$
 :::
 
 ::: proof
-由 `Finsupp.sum` 对逐点自然数加法的线性性，$\operatorname{length}(a + u) = \operatorname{length}(a) + \operatorname{length}(u)$，故待证不等式等价于 $\operatorname{length}(u) > 0$。对有限支撑中的任意素数 $p \in \mathrm{Nat.Primes}$，因 $p \ge 2 > 1$，实对数严格为正（$\ln p > 0$），且自然数指数 $u(p) \ge 0$，故求和中的每一项 $u(p)\ln p \ge 0$。又因 $u \neq 0$，其有限支撑非空，至少存在一个素数 $p_0$ 使得自然数指数满足 $u(p_0) \ge 1$，该项贡献 $u(p_0)\ln p_0 > 0$，从而有限和 $\operatorname{length}(u) > 0$，即 $\operatorname{length}(a + u) > \operatorname{length}(a)$。完整证明由 Lean 内核检查。
+由有限和的逐点可加性，$\operatorname{length}(a + u) = \operatorname{length}(a) + \operatorname{length}(u)$。所有素数均满足 $p \ge 2$ 故 $\ln p > 0$，且 $u \neq 0$ 保证至少存在一个素数 $p_0$ 满足 $u(p_0) \ge 1$，因此 $\operatorname{length}(u) > 0$。完整证明由 Lean 内核检查。
 :::
 
-在引用 [@thm-ledger-generation-arrow] 时应当认清其精确的代数前提与认识论边界：`PrimeExponent` 的取值域是自然数 $\mathbb{N}$，不允许负指数（否则负增量便可抵消既有记录），且所有素数均满足 $p \ge 2 > 1$，因而实对数 $\ln p$ 恒落在严格正值区间，不会触发总函数在零点或非正实数处的退化取值。在这一非负加法生成模型内，任何有限串非零增量 $u_1, \dots, u_m \neq 0$ 都迫使 $\operatorname{length}(a) < \operatorname{length}(a + u_1) < \cdots < \operatorname{length}(a + u_1 + \cdots + u_m)$，故系统不可能仅凭后续非负生成步回到早先的账本状态；但这是一条关于算术加法半群上对数泛函严格单调性的代数定理，本身并不等同于物理热力学第二定律、兰道尔热下界 $k_B T \ln 2$ 或一切物理时间箭头（后者仍需下文的热浴模型前提）。
+需明确 [@thm-ledger-generation-arrow] 的边界：自然数取值排除了负指数抵消，使任何非零非负生成链都不可能返回早先账本状态；但这是一条加法半群上的纯代数单调性定理，本身不等同于物理热力学第二定律或兰道尔热下界（后者取决于下文的热浴物理模型）。
 
 ::: {.remark #rem-landauer-thermodynamic-bridge-literature title="Landauer、可逆计算与有限吉布斯热浴应用"}
-下面的有限吉布斯热浴恒等式与下界，经前面的应用接到既有矩阵声明。Landauer 与 Bennett 的物理解释和实现主张仍以文献为依据。阶段 A 保留其捏合定理；把浴能量增量解释为热量，并选择正温单位，则是阶段 B 的模型前提。
+以下是支撑阶段 B 物理解释的核心文献（其有限吉布斯热浴矩阵推导已在 [@rem-density-matrix-balance-inputs-literature] 中接入既有矩阵声明；将浴能量增量解释为热量并取正温单位仍属阶段 B 的物理模型前提）：
 
-1. **兰道尔擦除原理（R. Landauer, 1961）与贝内特逻辑可逆计算（C. H. Bennett, 1973, 1982）**：Rolf Landauer 在 *Irreversibility and heat generation in the computing process*（IBM J. Res. Dev. **5**, 183–191, 1961）中指出，逻辑不可逆的“多对一”非保单位重置操作（如 $\frac{1}{2}I_2 \mapsto \lvert 0\rangle\langle 0\rvert$）必须压缩计算寄存器的信息熵，按热力学第二定律向温度为 $T$ 的环境排放至少 $\Delta Q \ge k_B T \ln 2$ 的热量；Charles H. Bennett（IBM J. Res. Dev. **17**, 525–532, 1973；Int. J. Theor. Phys. **21**, 905–940, 1982）进而证明，任何计算本身都可以通过幺正/双射门可逆地完成（对应 [`unitaryConjugateState`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.unitaryConjugateState) 的等熵性质 $S(U\rho U^*) = S(\rho)$），唯有在擦除重置辅助寄存器（ancilla resetting）时才必须支付兰道尔热代价，从而被广泛认为消解了麦克斯韦妖（Maxwell's demon）悖论。
-2. **Reeb–Wolf 有限量子热浴精确兰道尔恒等式与不等式（D. Reeb & M. M. Wolf, 2014）**：在 *An improved Landauer principle with finite-size corrections*（New J. Phys. **16**, 103011, 2014）中，对于初始互不关联的系统 $\rho_S$ 与处于逆温度 $\beta = 1/(k_B T)$ 吉布斯热平衡态 $\rho_E = e^{-\beta H_E}/Z_E$ 的有限维量子热浴，在任意联合幺正演化 $\rho_{SE}' = U(\rho_S \otimes \rho_E)U^*$ 下，热浴吸收的热量 $\beta\Delta Q_{\mathrm{bath}} := \beta\Tr\bigl(H_E(\rho_E' - \rho_E)\bigr)$ 与系统熵减 $\Delta S_S := S(\rho_S) - S(\rho_S')$ 满足精确恒等式
+1. **兰道尔擦除原理（R. Landauer, 1961）与贝内特逻辑可逆计算（C. H. Bennett, 1973, 1982）**：Rolf Landauer 在 *Irreversibility and heat generation in the computing process*（IBM J. Res. Dev. **5**, 183–191, 1961）中指出，逻辑不可逆的“多对一”非保单位重置操作（如 $\frac{1}{2}I_2 \mapsto \lvert 0\rangle\langle 0\rvert$）压缩寄存器信息熵，按热力学第二定律向温度为 $T$ 的环境排放至少 $\Delta Q \ge k_B T \ln 2$ 的热量；Charles H. Bennett（IBM J. Res. Dev. **17**, 525–532, 1973；Int. J. Theor. Phys. **21**, 905–940, 1982）进而证明，计算本身可通过幺正/双射门可逆完成（对应 [`unitaryConjugateState`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.unitaryConjugateState) 的等熵性），唯有擦除重置辅助寄存器时才必须支付兰道尔热代价，从而被广泛认为消解了麦克斯韦妖悖论。
+2. **Reeb–Wolf 有限量子热浴精确兰道尔恒等式与不等式（D. Reeb & M. M. Wolf, 2014）**：在 *An improved Landauer principle with finite-size corrections*（New J. Phys. **16**, 103011, 2014，[arXiv:1306.4352v3](https://arxiv.org/abs/1306.4352v3)，DOI [10.1088/1367-2630/16/10/103011](https://doi.org/10.1088/1367-2630/16/10/103011)，定理 3）中，对初始直积态 $\rho_S \otimes \rho_E$（$\rho_E = e^{-\beta H_E}/Z_E$）与任意联合幺正演化，有
    $$
    \beta\Delta Q_{\mathrm{bath}} = \Delta S_S + I(S' : E') + D(\rho_E' \,\|\, \rho_E) \ge \Delta S_S,
    $$
-   其中联合互信息 $I(S' : E') \ge 0$ 与热浴相对熵 $D(\rho_E' \,\|\, \rho_E) \ge 0$ 均非负，从而在微观量子力学框架下无需热力学极限假设即严格导出 $\Delta Q_{\mathrm{bath}} \ge k_B T \Delta S_S$。
-
-Reeb–Wolf 的定理 3（[arXiv:1306.4352v3](https://arxiv.org/abs/1306.4352v3)，[10.1088/1367-2630/16/10/103011](https://doi.org/10.1088/1367-2630/16/10/103011)）给出了上述有限模型。[@rem-density-matrix-balance-inputs-literature] 已说明如何用既有矩阵声明，在同一实际直积初态、联合演化及末态偏迹上得到恒等式与两项非负性；将浴能量变化读作热量及采用正温物理单位，仍须上述模型解释。[@prop-landauer-identity-from-balances] 保留两条实数平衡假设，[@cor-landauer-bound-saturation] 的取等与严格判据仍是关于这些实数的条件结论。它们不构造可达的重置或饱和协议；这里的纯态复位只是逻辑操作的示意，并非有限吉布斯热浴中的可达性声明。本应用没有给出取等态分类、功耗、秩约化、无限维热浴或无限逆温度结论。
+   无需热力学极限即可导出 $\Delta Q_{\mathrm{bath}} \ge k_B T \Delta S_S$。需注意：纯态复位和取等均按理想极限理解，本模型不构造可达饱和协议，也不涵盖取等态分类、无限维热浴或零温极限。
 :::
 
 ::: {.viz src="erasure-ledger" height="560"}
@@ -425,7 +380,7 @@ Reeb–Wolf 的定理 3（[arXiv:1306.4352v3](https://arxiv.org/abs/1306.4352v3)
 至此，第二部《展翼·从线到面》的四章画卷已经全部展开。通过第五至第八章中经 Lean 4 内核逐一验证的形式化定理、引理、命题与推论，加上本书的手算与几何读法，我们彻底打通了二维有向面积的几何脉络：
 
 - **第五章**拆穿了虚数单位 $i$ 的神秘伪装，从平衡幺正和 $S = A + B$ 出发严格导出反自伴相对复结构 $J := 2AB^*$ 的平方律 $J^2 = -I$（[@thm-balanced-sum-skew-adjoint]、[@lemma-skew-adjoint-unitary-square]、[@thm-relative-complex-structure-square]）与相位锁定实分解（[@prop-phase-locked-overlap]），并以圆的二重覆盖定理（[@thm-circle-double-cover-history-lift]）说明“转一整圈旋子变号”是拓扑事实，将全部单比特量子门还原为三维布洛赫球上的克利福德旋子 $R(\theta) = \cos(\theta/2) - \vv{B}\sin(\theta/2)$；
-- **第六章**用几何积 $\vv{A}\vv{B} = \vv{A}\cdot\vv{B} + \vv{A}\wedge\vv{B}$ 终结了波粒二象性的百年割裂，以拉格朗日—格拉姆恒等式（[@thm-lagrange-gram-identity]）、罗伯逊—薛定谔四项守恒律（[@thm-robertson-schrodinger]）及其混合态不等式（[@thm-mixed-state-robertson]）、纯态记录互补圆 $D^2 + V^2 = 1$（[@thm-record-coherence-complementarity]）与捏合勾股分解（[@cor-pinching-pythagorean]）将教科书五大公设熔铸为一炉，并配以实时交互实验室 `ORTHO//QUBIT`；
+- **第六章**用几何积 $\vv{A}\vv{B} = \vv{A}\cdot\vv{B} + \vv{A}\wedge\vv{B}$ 终结了波粒二象性的百年割裂，以拉格朗日—格拉姆恒等式（[@thm-lagrange-gram-identity]）、罗伯逊—薛定谔四项守恒律（[@thm-robertson-schrodinger]）及其混合态不等式（[@thm-mixed-state-robertson]）、纯态记录互补圆 $D^2 + V^2 = 1$（[@thm-record-coherence-complementarity]）与捏合勾股分解（[@thm-pinching-pythagorean]）将教科书五大公设熔铸为一炉，并配以实时交互实验室 `ORTHO//QUBIT`；
 - **第七章**揭示了“线是经典时间，面积是量子时间”的时间二象性，证明单参数幺正群（有界生成元情形）满足哈密顿量自伴性、指数生成律与无穷小导数方程（[@thm-calibrated-unitary-group]），投影概率流由对易子面积驱动（[@prop-projection-probability-flow]），翻越 $90^\circ$ 正交墙受富比尼—施图迪速度极限约束（[@thm-fubini-study-record-time]），频闪监测下首次返回概率与留存概率逐步守恒（[@prop-monitored-return-conservation]），并给出高频投影抽检的芝诺效应以及作为标量自由能记账判据的临界逆温阈值（[@thm-decoherence-freeze-critical]）；
 - **第八章**算清了将二维面积压扁成一维线的信息与热力学账单，证明相互无偏捏合的相对熵与熵增恒为 $\ln d - S(\rho)$（[@thm-dual-account-full]），量子信道下相对熵单调不增（[@thm-channel-data-processing]），计算基捏合的单步与累积熵产生恒等于相干擦除相对熵（[@thm-entropy-production-coherence-deletion]），由热浴平衡与幺正平衡推出热量—熵—信息恒等式及兰道尔下界的取等判据（[@prop-landauer-identity-from-balances]、[@cor-landauer-bound-saturation]），局部不可逆源于环境记录访问缺陷（[@thm-reduced-irreversibility-access-defect]），在共轭重叠逆转模型中，漏掉唯一一份未逆转的环境副本即阻断相干时间反演（[@prop-surviving-copy-blocks-reversal]），并在非负素指数账本上确立了非零生成步的对数长度严格增长律（[@thm-ledger-generation-arrow]）。
 

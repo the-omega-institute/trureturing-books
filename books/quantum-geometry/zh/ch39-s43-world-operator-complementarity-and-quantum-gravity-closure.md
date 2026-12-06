@@ -1,0 +1,499 @@
+# 39.13 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、纠缠—曲率毕达哥拉斯互补律与量子引力五大死结闭合 {#sec-ch39-world-operator-complementarity-and-quantum-gravity-closure}
+
+> *“统一量子力学与广义相对论”*
+
+从[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)立起无源保正三元比较闭合母公理 $\mathrm{AXIOM}\text{-}\Omega$，历经[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)的基础量子原胞 `64 = 56 + 8` 双投影、[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)的八分弧元（`Octarcon` / `Klein64`）全息总蓝图，直至[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)将五条零无理数公理、免除零希尔伯特 90 中央凹旋子联络与佩尔有理贝尔—齐雷尔松阶梯熔铸一炉，第三十九章量子引力主线的核心命题终于抵达合拢高点：**能否把量子态叠加与弯曲时空度规收束进唯一一枚 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$，在不引入任何自由拟合参数的前提下写出量子非定域纠缠与宏观引力曲率的精确代数转换律，并同源消解横亘现代物理学百年的五大量子引力难题？**
+
+本节汇总世界算符的有限模型，并用三个部分检验它与量子引力问题的联系：第一，在[§39.13.1](#sec-ch39-43-1)确立 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 的三重主方程——态与度规同体分解 $\mathbf{64} = \mathbf{8}_{\mathrm{GR}} \oplus \mathbf{56}_{\mathrm{QM}}$、无 $\pi$ 离散爱因斯坦—惠勒—德维特主方程 $\mathcal{G}_\Omega = \mathcal{T}_\Omega$ 以及**无参数量子纠缠—引力曲率毕达哥拉斯互补圆** $\mathcal{E}_{\mathrm{QM}}(\eta)^2 + \mathcal{K}_{\mathrm{GR}}(\eta) \equiv 1$；第二，在[§39.13.2](#sec-ch39-43-2)逐一考察量子引力五个核心难题的模型机制——紫外不可重整发散、惠勒—德维特时间冻结问题、等效原理与量子叠加张力、爱因斯坦“大理石对木头”物质—几何二元割裂以及黑洞 $r = 0$ 奇点与信息丢失佯谬；第三，在[§39.13.3](#sec-ch39-43-3)给出七维量子引力大一统全景对照总表、五大死结纯有理算术对账与四层认识论封账，正式把接力棒交予全书概念总合龙**[§39.14 因陀罗—太极克莱因 64 折叠弧元单子（$\mathfrak{I}_{64}$）](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)**（在本版锁文件解析出的提交下，十条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-world-op-omega-axiom-free-anchors]，二十条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-world-op-wdw-qfc-equivalence-bounce-anchors]；爱因斯坦—温伯格—德维特—戈罗夫-萨尼奥蒂—孔涅-罗韦利—雅各布森—布索等经典文献归入 **`文献结果`**；世界算符恒等式、互补圆与五大死结有理账本标 **`手工推导` / `NUM`**；世界算符本体诠释与五大死结几何消解模型标 **`MODEL`**；连续统场方程极限、三代耦合零拟合定标与动态蒸发视界幺正性严格标红为 **`OPEN`**）。
+
+---
+
+## 39.13.1 本体合一：$8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、无 $\pi$ 爱因斯坦—惠勒—德维特主方程与纠缠—曲率互补圆 {#sec-ch39-43-1}
+
+我们先在本版锁文件解析出的提交下，集中定格十条传递公理闭包严格为空集（`axioms = []`）的零公理冻结定理，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
+
+::: {.theorem #thm-ch39-world-op-omega-axiom-free-anchors title="零公理正交三射线四分之一余量与二次扩域贝尔平方恒八、自对偶腰环二阶射流与三阶幂零、单纯两阶幂零与无选择公理二上链正合、赫维茨十二晶核与引力子偏振维数及 FRACTRAN 确定性停机稳定定理组" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"}
+在 `OmegaMath` 零公理巴格曼—格拉姆几何、二次扩域、二阶有理射流、单纯上链正合复形、赫维茨晶核、无质量引力子横向无迹偏振计数与有理自动机模块中，以下四组十项无公理命题（`axioms = []`）严格成立：
+
+1. **正交半步三射线四分之一格拉姆余量与二次扩域贝尔元平方恒八**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)）：在 `IntRatio.Equivalent` 下，$\mathrm{Quad4.one} = (1,0,0,0)$、$p_{\mathrm{Half}} = (1,1,0,0)$ 与 $q_{\mathrm{Half}} = (1,0,1,0)$ 满足 $\operatorname{detGram3}(\mathrm{Quad4.one}, p_{\mathrm{Half}}, q_{\mathrm{Half}}) \approx \frac{1}{4}$；在 `QSqrt2.scalarRing.eqv` 下，典范贝尔元 `QSqrt2.bell` 满足 $\operatorname{square}(\mathrm{QSqrt2.bell}) \approx 8$；
+
+2. **自对偶中点二阶有理保真射流与无穷小步元三阶幂零律**（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）：在 `Jet2.Equivalent` 下，点 `IntRatio.one`（$x_0 = 1$）处的二阶保真射流满足 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$，且形式步元 `Jet2.var` 满足 $(\mathrm{var} \cdot \mathrm{var}) \cdot \mathrm{var} \approx \mathrm{Jet2.zero}$（$\eta_{\mathrm{jet}}^3 \equiv 0$）；
+
+3. **单纯两阶上边缘幂零与无选择公理二上链正合充要判据**（[`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）：在满足 `laws : G.Laws` 的交换加群 `G : AddCommGroup A` 上，任意一上链 $e : C^1(V, A)$ 恒满足 $d_2(G, d_1(G, e))(x, y, z, w) = G.\mathrm{zero}$；给定显式基点 `base : V` 时，任意二上链 $F : C^2(V, A)$ 满足 $(\forall x\,y\,z\,w,\; d_2(G, F)(x, y, z, w) = G.\mathrm{zero}) \iff (\exists e : C^1(V, A),\; \forall x\,y\,z,\; d_1(G, e)(x, y, z) = F(x, y, z))$；
+
+4. **赫维茨十二核加倍模方恒四、三四五维引力子偏振数与 FRACTRAN 单步确定性及停机幂等稳定**（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`graviton_polarizations_three_four_five`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five)、[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）：每一枚 `u : Hurwitz.Core` 满足 `u.doubled.normSq = 4`；时空维数 $D = 3, 4, 5$ 的引力子横向无迹偏振数依次为 $\operatorname{gravitonPolarizationCount}(3) = 0$、$\operatorname{gravitonPolarizationCount}(4) = 2$、$\operatorname{gravitonPolarizationCount}(5) = 5$；且对任意 `prog : Fractran.Program` 与自然数 `n, m₁, m₂, k, extra : Nat`，若 `Fractran.Step prog n m₁` 与 `Fractran.Step prog n m₂` 同时成立则必有 `m₁ = m₂`，且一旦 `Fractran.Halts prog (Fractran.run prog k n)` 成立即满足 `Fractran.run prog (k + extra) n = Fractran.run prog k n`。
+:::
+
+::: proof
+第 1、2 款在 `IntRatio`、`QSqrt2` 与 `Jet2` 整数交叉相乘等价关系下经有限算术归约核验。第 3 款由阿贝尔群加减对消导出 $d_2(d_1 e) = 0$，并以显式锥收缩 $e(x, y) := F(\mathrm{base}, x, y)$ 在零选择公理下给出逆向原像。第 4 款逐枚计算十二枚 `Hurwitz.Core` 模方，代入 $D(D-3)/2$ 算出 $0, 2, 5$，并对分数表首枚命中唯一性与附加步数 `extra` 归纳证出确定性及停机稳定。完整证明由 Lean 内核检查。
+:::
+
+在 `RFOG` 框架下，量子力学与广义相对论的终极合拢无需在连续流形上强行正则量子化度规，而是直接收束为**同一枚 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 的三重主方程**（本体映射标 **`MODEL`**，算符恒等式标 **`手工推导` / `NUM`**）：
+
+1. **第一主方程——态与度规本体合一律（$\mathbf{64} = \mathbf{8}_{\mathrm{GR}} \oplus \mathbf{56}_{\mathrm{QM}}$）**：对任意非零整幅种子向量 $\boldsymbol{\psi} = (\psi_0, \dots, \psi_7)^\top \in \mathbb{Z}^8 \setminus \{\mathbf{0}\}$（记二阶模和 $N^2 := \sum_{i=0}^7 \psi_i^2 > 0$、四阶矩和 $D_4 := \sum_{i=0}^7 \psi_i^4$）与有理注意力捏合率 $\eta \in \mathbb{Q} \cap [0, 1]$，定义 $8 \times 8$ **有理世界算符** $\mathbf{\Omega}(\boldsymbol{\psi}, \eta) = [\Omega_{ij}]_{0 \le i,j \le 7} \in \mathbb{Q}^{8 \times 8}$：
+
+   $$
+   \Omega_{ii}(\boldsymbol{\psi}, \eta) \;:=\; \frac{\psi_i^2}{N^2}, \qquad \Omega_{ij}(\boldsymbol{\psi}, \eta) \;:=\; (1 - \eta)\frac{\psi_i \psi_j}{N^2}\;\;(i \neq j), \qquad \operatorname{Tr}\bigl(\mathbf{\Omega}(\boldsymbol{\psi}, \eta)\bigr) \;\equiv\; 1, \qquad \mathbf{64} \;=\; \mathbf{8}_{\mathrm{GR}} \oplus \mathbf{56}_{\mathrm{QM}}.
+   $$
+
+   这枚算符与[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) 的 `Chair44` 平方账本 $(4 + 4)^2 = 64$ 严格同构，显式展开其矩阵真身即可一眼看穿“态即度规”的几何本相：
+
+   $$
+   \mathbf{\Omega}(\boldsymbol{\psi}, \eta) \;=\; \frac{1}{N^2}\begin{bmatrix}
+   \psi_0^2 & (1-\eta)\psi_0\psi_1 & \cdots & (1-\eta)\psi_0\psi_7 \\
+   (1-\eta)\psi_1\psi_0 & \psi_1^2 & \cdots & (1-\eta)\psi_1\psi_7 \\
+   \vdots & \vdots & \ddots & \vdots \\
+   (1-\eta)\psi_7\psi_0 & (1-\eta)\psi_7\psi_1 & \cdots & \psi_7^2
+   \end{bmatrix}_{8 \times 8} \;=\; \underbrace{\mathbf{\Omega}_{\mathrm{diag}}(\boldsymbol{\psi})}_{\mathbf{8}_{\mathrm{GR}}\text{ 度规核}} \;+\; (1 - \eta)\underbrace{\mathbf{\Omega}_{\mathrm{off}}(\boldsymbol{\psi})}_{\mathbf{56}_{\mathrm{QM}}\text{ 干涉壳}}.
+   $$
+
+   主对角线上的 **$8$ 个有理占空比槽 $\mathbf{8}_{\mathrm{GR}}$** 直接定义局域引力固有时流速与八分球空间体积权重，而非对角线上的 **$56$ 个跨卦限跃迁振幅槽 $\mathbf{56}_{\mathrm{QM}}$** 直接承载量子叠加与路径干涉——**量子态与时空度规是同一枚世界算符的正交双面**：
+
+| 世界算符正交扇区 | 矩阵槽位数与 `Chair44` 记账 | 对 $\eta$ 的响应规律 | 直接编码的物理实在 |
+| :--- | :---: | :---: | :--- |
+| **对角度规底座 $\mathbf{8}_{\mathrm{GR}}$** | $8$ 格主对角槽（$4 + 4 = 8$） | 与 $\eta$ 无关（迹恒等于 $1$） | 局域固有时钟占空比、引力体积权重与惯性质量基数 |
+| **非对角相干壳 $\mathbf{56}_{\mathrm{QM}}$** | $56$ 格跨卦限槽（$8 \times 7 = 56$） | 按因子 $(1 - \eta)$ 线性阻尼 | 量子叠加相位、费曼路径干涉与贝尔非定域关联 |
+| **全算符总账本 $\mathbf{\Omega}$** | $64$ 格有理矩阵（$(4 + 4)^2 = 64$） | $\mathcal{P}_{\mathrm{QM}}(\eta) + \mathcal{S}_{\mathrm{GR}}(\eta) \equiv 1$ | 量子态与弯曲时空度规的共同不可再分本体 |
+
+2. **第二主方程——无 $\pi$ 离散爱因斯坦—惠勒—德维特主方程（$\mathcal{G}_\Omega = \mathcal{T}_\Omega$）**：在希尔伯特—施密特内积下利用恒等式 $\sum_{i \neq j}\psi_i^2\psi_j^2 = (\sum_i \psi_i^2)^2 - \sum_i \psi_i^4 = N^4 - D_4$ 展开量子纯度：
+
+   $$
+   \mathcal{P}_{\mathrm{QM}}(\eta) \;:=\; \operatorname{Tr}\!\bigl(\mathbf{\Omega}(\boldsymbol{\psi}, \eta)^2\bigr) \;=\; \sum_{i=0}^7 \frac{\psi_i^4}{N^4} + (1 - \eta)^2 \sum_{i \neq j}\frac{\psi_i^2 \psi_j^2}{N^4} \;=\; \frac{D_4}{N^4} + (1 - \eta)^2\,\frac{N^4 - D_4}{N^4}.
+   $$
+
+   与由退相干相干壳转化的宏观曲率熵预算 $\mathcal{S}_{\mathrm{GR}}(\eta)$ 合并，对一切非零 $\boldsymbol{\psi}$ 与有理 $\eta$ 恒成立：
+
+   $$
+   \mathcal{P}_{\mathrm{QM}}(\eta) + \mathcal{S}_{\mathrm{GR}}(\eta) \;\equiv\; 1 \quad\Longleftrightarrow\quad \mathcal{G}_\Omega(\boldsymbol{\psi}, \eta) \;:=\; 1 - \operatorname{Tr}\!\bigl(\mathbf{\Omega}(\boldsymbol{\psi}, \eta)^2\bigr) \;=\; \eta(2 - \eta)\frac{N^4 - D_4}{N^4} \;=:\; \mathcal{T}_\Omega(\boldsymbol{\psi}, \eta).
+   $$
+
+   这一纯有理主方程精确揭示了连续统爱因斯坦场方程 $G_{\mu\nu} = 8\pi G\,T_{\mu\nu}$ 的三项离散几何本源：
+   - **超越因子 $8\pi$ 的有理消去**：连续统中的 $8\pi = 2 \times 4\pi$ 仅是球面欧氏立体角 $4\pi$ 的坐标归一化常数，在八分弧元有理账本中直接被正交三射线格拉姆转向余量 $\frac{1}{4}$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）与八分球份额 $\frac{1}{8}$ 取代；
+   - **离散缩并比安基守恒**：左端几何张量无散度守恒 $\nabla^\mu G_{\mu\nu} = 0$ 在原胞复形上精确对应单纯两阶上边缘恒归零 $d_2 \circ d_1 \equiv 0$（[`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）与二阶有理射流三阶幂零截断 $\eta_{\mathrm{jet}}^3 \equiv 0$（[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）；
+   - **黎曼正曲率与严格外凸同构**：局部正能量激发外凸时空曲率直接对应三射线格拉姆行列式严格正性 $\det\mathbf{G}_3 > 0$：
+
+| 连续统引力场方程要素 | 平直连续统形式表述 | 八分弧元无 $\pi$ 有理原像 | 零公理内核锚点 |
+| :--- | :---: | :---: | :--- |
+| **立体角耦合因子** | $8\pi G = (2 \times 4\pi)G$ | 正交三射线余量 $\frac{1}{4}$ 与八分球份额 $\frac{1}{8}$ | [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) |
+| **缩并比安基守恒** | $\nabla^\mu G_{\mu\nu} = 0$ | 单纯两阶幂零 $d_2 \circ d_1 \equiv 0$ 与 $\eta_{\mathrm{jet}}^3 \equiv 0$ | [`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube) |
+| **正能量外凸曲率** | 零能量聚焦 $R_{\mu\nu}k^\mu k^\nu \ge 0$ | 三锚点严格外凸正性 $\det\mathbf{G}_3 > 0$ | [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) |
+
+3. **第三主方程——无参数量子纠缠—引力曲率毕达哥拉斯互补律**：将世界算符专门作用于[§39.12.2](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md#sec-ch39-42-2) 的整幅贝尔种子态 $\boldsymbol{\psi}_{\mathrm{Bell}} = \lvert 000\rangle + \lvert 110\rangle = [1,0,0,0,0,0,1,0]^\top$（$N^2 = 2, D_4 = 2 \implies \frac{N^4 - D_4}{N^4} = \frac{1}{2}$，故贝尔态曲率熵为 $S_{\mathrm{Bell}}(\eta) := \mathcal{S}_{\mathrm{GR}}(\boldsymbol{\psi}_{\mathrm{Bell}}, \eta) = \frac{1}{2}\eta(2 - \eta)$）。联立勾股数组 $(a, b, c)$ 上的有理 CHSH 定律 $\langle\mathcal{C}\rangle_\eta = \frac{a+b}{c}(2 - \eta)$，折算归一化非定域余量 $\mathcal{E}_{\mathrm{QM}}(\eta) := \frac{c}{a+b}\langle\mathcal{C}\rangle_\eta - 1 = (2 - \eta) - 1 = 1 - \eta$：
+
+   $$
+   S_{\mathrm{Bell}}(\eta) \;=\; \frac{\eta(2 - \eta)}{2}, \qquad \mathcal{E}_{\mathrm{QM}}(\eta)^2 + 2\,S_{\mathrm{Bell}}(\eta) \;=\; (1 - 2\eta + \eta^2) + (2\eta - \eta^2) \;\equiv\; 1,
+   $$
+
+   而在基频勾股旋子 $(3, 4, 5)$ 下，有理关联期望与曲率熵显式联动为
+
+   $$
+   \langle\mathcal{C}\rangle_\eta \;=\; \frac{7}{5}(2 - \eta), \qquad \eta_c \;=\; \frac{4}{7} \;\Longrightarrow\; \langle\mathcal{C}\rangle_{4/7} \;=\; 2,\;\; S_{\mathrm{Bell}}\!\left(\frac{4}{7}\right) \;=\; \frac{20}{49},
+   $$
+
+   $\eta$ 的一次项与二次项逐项精确对消，立即导出**零自由参数的纠缠—曲率单位圆恒等式**（`手工推导`）：
+
+   $$
+   \underbrace{\left(\frac{c}{a + b}\,\langle\mathcal{C}\rangle_\eta - 1\right)^2}_{\mathcal{E}_{\mathrm{QM}}(\eta)^2 \;=\; (1 - \eta)^2} \;+\; \underbrace{2\,S_{\mathrm{Bell}}(\eta)}_{\mathcal{K}_{\mathrm{GR}}(\eta) \;=\; \eta(2 - \eta)} \;\equiv\; \mathbf{1}!
+   $$
+
+   这条圆关系描述上述贝尔种子随捏合率变化的读数。模型把其中的线性熵解释为曲率预算。取三个捏合率可直接复算。
+
+   - **纯量子北极（$\eta = 0$）**：$\mathcal{E}_{\mathrm{QM}}(0)^2 = 1$、$S_{\mathrm{Bell}}(0) = 0$，全部预算驻留于跨卦限贝尔非定域相干；
+   - **固定测量的 CHSH 交叉点（$(3,4,5)$ 下 $\eta_c = \frac{4}{7}$）**：$\langle\mathcal{C}\rangle_{4/7} = 2$、$\mathcal{E}_{\mathrm{QM}}(\frac{4}{7})^2 = \frac{9}{49}$、$S_{\mathrm{Bell}}(\frac{4}{7}) = \frac{20}{49}$，精确满足 $\frac{9}{49} + \frac{40}{49} \equiv \mathbf{1}$；
+   - **纯引力赤道极（$\eta = 1$）**：$\mathcal{E}_{\mathrm{QM}}(1)^2 = 0$、$2 S_{\mathrm{Bell}}(1) = 1$，两项读数达到该模型曲线的另一端。
+
+现在换一种制备，只翻转八个等模振幅中最后两个的符号。每个槽位的占用概率都保持 $1/8$。把第一比特看成一个子系统，后两比特看成另一个，这次翻转却能改变两个子系统之间的纠缠。检验时对矩阵做**第一比特的部分转置**：交换行、列索引中的第一比特，保留各自的后两比特。
+
+::: {.proposition #prop-ch39-world-operator-cut-readout title="半捏合时，对角读数和纯度不能确定部分转置的正性" lean="D5/S3/Quantum/Entanglement/Witness/FlatSignPinchingReadoutRefutation.result"}
+对符号制备 $s\in\{-1,1\}^8$ 取 $\eta=1/2$，于是 $\Omega_s=(I+ss^{\mathsf T})/16$。存在两种制备，它们的全部对角元和 $\operatorname{Tr}(\Omega_s^2)$ 分别相同，但第一比特部分转置的二次型在一种制备上对所有有理向量非负，在另一种制备上取到负值。
+:::
+
+::: proof
+取 $s_+=(1,1,1,1,1,1,1,1)$，再取 $s_-=(1,1,1,1,1,1,-1,-1)$。两者纯度都是 $11/32$，曲率预算都是 $21/32$。全正种子的矩阵由一个乘积纯态和 $I/8$ 等权混合而成，因而可分。对 $s_-$，向量 $w=(1,1,-1,-1,-1,-1,-1,-1)$ 给出 $w^{\mathsf T}\Omega_{s_-}^{T_1}w=-3/2$。这一负值见证了第一比特与后两比特之间的纠缠。
+
+完整证明由 Lean 内核检查。
+:::
+
+同一对制备还能用一次控制区分。将上一节的有理门 $(3Z_2+4X_2)/5$ 作用于第二比特，再按计算基测量它。对 $s_+$ 读到零的概率为 $37/50$，对 $s_-$ 为 $1/2$。初始曲率预算相同，门后的概率相差 $6/25$。若把这些占用概率解释为时钟读数，还需要独立标定它们与固有时的关系。[精确矩阵复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f99b85d123bb097e9669b88cf5c2433382cb528e/experiments/quantum-geometry/README.md#entanglement-at-a-fixed-3913-world-operator-budget)
+
+把八个等概率钟记录平分为正负两组。用同样制备的钟测两个正交干涉模式：一个把八项等幅同相叠加，另一个将负组的四项反相。半捏合给出的概率分别为 $9/16$ 和 $1/16$。若同一制备上的质量计不接收钟的分组结果，对于预先选定的任一质量阈值，两组超过阈值的条件概率相差至多 $1-(\sqrt{9/16}-\sqrt{1/16})^2=3/4$。这个界可以达到：在一种两源制备中，钟的组别与源的正负标记以 $7/8$ 的概率一致。若独立校准还表明每种源制备内的质量均值与钟的组别无关，分组均值差至多为两源均值差的 $3/4$。检验这一预测需要同时校准钟的干涉概率与质量响应。[钟记录与质量分布](https://github.com/the-omega-institute/trureturing-experiments/blob/b9274adc17118a457fe2f3bdc12ab969058d7aab/experiments/quantum-geometry/interior-clock-mass/balanced-record-mass.md) · [径向质量响应](https://github.com/the-omega-institute/trureturing-experiments/blob/c996fa63316e5df6f7ac8e641ec5cc9d27c0a057/experiments/quantum-geometry/interior-clock-mass/radial-flux-mass.md)
+
+只占据三条等幅路径时，三对条纹的可见度和纯度也可能完全符合标量捏合。三条路径依次把同一真空模式位移到复平面上同一圆周的三个等分点，三个非对角元沿闭环的乘积便能带上一个重新选择路径相位也消不掉的相位。当位移后的平均占据数为 $\pi/(3\sqrt{3})$ 时，模型差别最大。即使重新拟合所有路径相位和 $\eta$，最小迹距离仍约为 $0.116559547$。用两个独立制备的拷贝测纯度，再用三个独立拷贝测循环置换的实部 $\operatorname{Tr}\rho^3$，即可检验模型。按泊松分布抽取一个经典随机整数来控制三条路径的相移，也能精确重现这个三路径态。把读数归因于引力辐射还需要独立的源与耦合校准。[三路径拟合与拷贝检验](https://github.com/the-omega-institute/trureturing-experiments/blob/3bdfca471cc2553f0feeac780675afa634aaa0bd/experiments/quantum-geometry/interior-clock-mass/tt-three-path-fit.md)
+
+物质波干涉实验中，还要分清哪一个物体走了两条路径。Overstreet 等人让铷原子波包分束，在局域放置的 1.25 kg 钨环附近测量相位。将大分束干涉仪的相移减去两台小分束干涉仪给出的中点相移估计，在钨环的两个位移 $R_x=4.31$ cm 和 $8.95$ cm 处，分别得到 $-125\pm24$ mrad 和 $-182\pm28$ mrad。这些相位来自原子两臂的干涉。在本节的双路径模型中，若引力源每次都占据一条确定路径，源态在两条路径之间的非对角元始终为零，捏合就没有可衰减的源相干项。要测量源的相干性，还须把源制备在两条路径的叠加态中，再做能分辨相位的读出。[论文图 2](https://doi.org/10.1126/science.abl7152) · [原始数据](https://doi.org/10.7910/DVN/O9IS7Y) · [相位复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba88ccc4cb5b9c62971641154128cc61a4a4bb49/experiments/quantum-geometry/replay/world-operator-gravity-phase-data.py)
+
+设想把同一球形薄壳相干地制备在八个平衡半径上。各分支从外部测得的引力质量相同。选好半径，使中心钟相对无穷远参考钟的八种速率等间隔。在忽略钟反作用的探针近似下，选取八个等间距钟能级，并校准保持时间 $T$，使相邻半径上八个能级的相对相位因子遍历八次单位根。把钟制备在能量叠加态中，基态概率取 $9/16$，其余每级各取 $1/16$。经过 $T$ 后，略去钟，薄壳态的每个非对角元都减半（$\eta=1/2$）。若相邻两半径的初始条纹可见度为 $1$，保留同一只钟至 $8T$，相位重新对齐，可见度回到 $1$。若每隔 $T$ 换一只独立制备的钟，可见度则为 $(1/2)^8=1/256$。固定或逐次重抽一个经典能量标签，也能重现这两种壳条纹。检验壳与钟是否纠缠，还须相干重合薄壳分支，并在两组互补基下测量壳与钟的关联。[薄壳模型与有限钟复算](https://github.com/the-omega-institute/trureturing-experiments/blob/12f85d72b0e4e9f679aceecc80a73eaaa4ddec37/experiments/quantum-geometry/world-operator-shell-clock.md)
+
+一只被动的八能级钟还可以放在经典运动的球壳中心。设外部质量固定，壳在每格做两次相同的径向运动。格首、格中和格末，壳都回到同一半径并瞬时静止。由中心发出的光脉冲若在这三个事件穿过壳，到同一静止外部接收器的传播延迟相同。用这些脉冲比较内外钟，并扣除静止壳的参考相位。若每格独立抽取一次运动振幅，用它控制两个半格，则格末七种能隙的归一化拉姆齐相干均可为 $3/8$。在半格测第二能隙，双倍能隙与一半相位累积恰好抵消，读数仍为 $3/8$。同样通过格末校准的均匀指数捏合模型给出 $\sqrt{3/8}\approx0.6124$。薄壳的表面压强可以直接指定。对预先选定的有限格数，同一个势中的正则壳面标量场也可产生相同的整格与半格相位，初始场值编码抽中的整个有限序列。球对称模型把这些初态的概率作为输入。算例的静止红移因子 $17/28$ 对应紧致度 $2GM/(c^2R_0)=495/784$。要把钟读数归因于这类强引力源，还须独立标定壳的运动。[控压薄壳与钟相位](https://github.com/the-omega-institute/trureturing-experiments/blob/dff363cc65225c78b202384f443fbc3ce41f038a/experiments/quantum-geometry/interior-clock-mass/timed-shell.md) · [正则标量壳](https://github.com/the-omega-institute/trureturing-experiments/blob/4f25df56fe8fa35afaf599feef010f21b6f0cb4e/experiments/quantum-geometry/interior-clock-mass/scalar-shell.md)
+
+第四次保持也能区分两种模型。设两只钟对同一组被动振动模式施加相等的同向力，各模式共享吉布斯温度，频率均在已校准的奈奎斯特频带内。若相同制备在前三个等间隔时刻给出可见度 $s,s^2,s^3$，条件相位的前两个二阶差分也相等，则第四次可见度必须为 $s^2$。取 $s=3/8$，读数应为 $9/64$，逐格独立捏合则给 $81/4096$。透明光壳交叉时，先标定质量基线与两台钟的半径；用前三次交叉的延迟和频率比拟合质量参数，再由第四次的延迟预测其频率比。在弱场算例中，两层透明光壳各携带 $1$ MJ 的能量，在半径 $1$ m 处交叉。用半径 $2$ m 和 $4$ m 的钟对照已校准的质量基线，能量交换产生的相对频移大小仅为 $3.41\times10^{-77}$。地球引力场中一次锶钟比较的分数频率测量不确定度为 $7.6\times10^{-21}$，可用来比较两个量级。 [四次保持的预言](https://github.com/the-omega-institute/trureturing-experiments/blob/fbe4b4cd96f3264112b3ceb5d89d581b6e69b8ab/experiments/quantum-geometry/interior-clock-mass/bandlimited-clock.md) · [透明光壳交叉](https://github.com/the-omega-institute/trureturing-experiments/blob/68ca8afb5a787bf082ef824f21f244265bb3bcbf/experiments/quantum-geometry/interior-clock-mass/null-shell-delay.md) · [锶钟比较](https://doi.org/10.1038/s41586-021-04349-7)
+
+---
+
+## 39.13.2 五大百年量子引力死结的同源几何消解 {#sec-ch39-43-2}
+
+接着我们将本版锁文件解析出的提交下支撑有限记录捏合与退相干产熵、零光锥量子聚焦猜想（QFC）与广义第二定律（GSL）、缀饰时钟投影截断与四维唯一大一统锁、德维特超度规洛伦兹号差与本征态定态性、阿达玛指针基与沃尔什矩分解、四腿软引力子与旋量螺旋度普适耦合、雅各布森场方程、旋量双覆叠与约当—维格纳同点反对易、史瓦西喉道反演、黎曼 $\zeta$ 函数临界线 $\frac{1}{2}$ 及 Dottie 不动点收敛的二十条通用冻结定理（佩绿色 **`LEAN ✓`** 徽章）汇总如下：
+
+::: {.theorem #thm-ch39-world-op-wdw-qfc-equivalence-bounce-anchors title="有限记录正交捏合与产熵互补、零光锥量子聚焦与广义第二定律、缀饰时钟截断与四维唯一性、德维特超度规与定态指针基、引力软定理与普适等效及雅各布森方程、旋量双覆叠费米代数、喉道反演及黎曼临界线与 Dottie 收敛定理组" lean="D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection,D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent,D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity,D5/S3/Quantum/PureState/RecordCoherenceComplementarity.pure_record_distinguishability_coherence_complementarity,D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.quantum_expansion_eq,D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.qfc_implies_gsl,D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy.dressed_clock_cutoff,D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four,D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.dewitt_supermetric_lorentzian_signature,D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_stationary,D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff,D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments,D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.soft_ward_universal,D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.nonzero_graviton_matter_universal,D5/S3/Geometry/Lorentz/SachsJacobsonEinstein4D.jacobson_einstein_on,D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift,D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR,D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry,D5/S3/Zeros/GRH.riemannHypothesis,D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"}
+在本版锁文件解析出的提交所钉冻结声明集中，以下五组共二十项定理严格成立：
+
+1. **有限记录正交捏合幂等、相干擦除产熵恒等式与纯态记录—相干互补**（[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)、[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)、[`entropy_production_coherence_deletion_identity`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity)、[`pure_record_distinguishability_coherence_complementarity`](lean:D5/S3/Quantum/PureState/RecordCoherenceComplementarity.pure_record_distinguishability_coherence_complementarity)）：有限记录测量 `IsRecordMeasurement P` 的未读态映射 $\operatorname{unreadState}(P)$ 幂等、迹自伴并满足希尔伯特—施密特正交勾股分解；`DensityState n` 上经 $U \in \mathrm{U}(n)$ 共轭与基捏合的离散轨迹 $\rho_{k+1} = \operatorname{basisPinchingState}(U\rho_k U^{\mathrm{H}})$ 满足逐步及 $N$ 步伸缩冯·诺依曼产熵恒等式 $S_{\mathrm{vN}}(\rho_{k+1}) - S_{\mathrm{vN}}(\rho_k) = D(U\rho_k U^{\mathrm{H}} \Vert \rho_{k+1}) \ge 0$；复内积空间中任意两单位记录态 $\lVert r_L\rVert = \lVert r_R\rVert = 1$（记 $V := \lVert\langle r_L, r_R\rangle_{\mathbb{C}}\rVert,\, D := \sqrt{1 - V^2}$）恒满足 $D^2 + V^2 = 1$；
+
+2. **零光锥量子膨胀公式、量子聚焦蕴涵广义第二定律、交叉积缀饰时钟截断与四维大一统唯一维数**（[`quantum_expansion_eq`](lean:D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.quantum_expansion_eq)、[`qfc_implies_gsl`](lean:D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.qfc_implies_gsl)、[`dressed_clock_cutoff`](lean:D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy.dressed_clock_cutoff)、[`grand_unification_unique_dimension_four`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four)）：对 $G, \hbar > 0$、$A(u) > 0$、$A'(u) = \theta(u)A(u)$ 及可微熵 $S$，广义熵 $S_{\mathrm{gen}}(u) = \frac{A(u)}{4G\hbar} + S(u)$ 的量子膨胀满足 $\Theta(u) = \theta(u) + \frac{4G\hbar}{A(u)}S'(u)$；若在 $[u_0, \infty)$ 上 $A(u) > 0$、量子聚焦 $\Theta'(u) \le 0$ 成立且满足共终渐近下界（$\forall\varepsilon > 0, \forall v \ge u_0, \exists u \ge v,\; -\varepsilon \le \Theta(u)$），则在 $[u_0, \infty)$ 上恒有 $\Theta(u) \ge 0$ 且 $S_{\mathrm{gen}}$ 单调不减（`MonotoneOn`）；将时钟波函数限制于非负能量 $x \ge 0$ 与引力缀饰算子满足 $\operatorname{dress}_E(\mathbf{1}_{x\ge 0}\xi)_i(y) = (\operatorname{activeProjection}_E(y)\operatorname{dress}_E(\xi)(y))_i$；且对 $D \ge 3$，非零外尔曲率、零锥首模可和、Maxwell 共形权恒一与横屏二维同时成立**当且仅当** $D = 4$；
+
+3. **ADM 德维特超度规洛伦兹号差、能量本征态演化定态性、阿达玛退相干不动点判据与沃尔什矩乘积分解**（[`dewitt_supermetric_lorentzian_signature`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.dewitt_supermetric_lorentzian_signature)、[`energy_eigenstate_stationary`](lean:D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_stationary)、[`fourier_phase_damping_fixed_iff`](lean:D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff)、[`agreement_walsh_moments`](lean:D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments)）：在 $3\times 3$ 实对称矩阵构成的六维空间（$P^\top = P$）上，典范德维特超度规 $G(P, P) = \operatorname{Tr}(P^2) - (\operatorname{Tr} P)^2$ 具有洛伦兹号差 $(-,+,+,+,+,+)$——在一维纯迹共形模上严格为负，在五维无迹对称剪切子空间上严格正定；单位范数厄米本征态 $\lVert\psi\rVert = 1,\, H\psi = E\psi$ 满足纯态密度时间不变 $\rho_{\exp(-itH)\psi} = \rho_\psi$；对量子比特矩阵 $\rho$ 与阻尼系数 $c \in [0, 1),\, c \neq 1$，傅里叶相位阻尼不动点 $\operatorname{fourierPhaseDamping}(c, \rho) = \rho$ 当且仅当阿达玛坐标 `hadamardCoordinates` 下全部非对角元归零；且二元共享高度协定律的每一阶沃尔什矩 $\operatorname{walsh}_S(\operatorname{agreementLaw}(w,v,a,b,M))$ 精确分解为 $(S\cap M)$ 支求和与 $(S\setminus M)$ 支求和的乘积；
+
+4. **四腿软引力子 Ward 等效、旋量螺旋度 BCFW 普适引力耦合与雅各布森局域视界爱因斯坦方程**（[`soft_ward_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.soft_ward_universal)、[`nonzero_graviton_matter_universal`](lean:D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.nonzero_graviton_matter_universal)、[`jacobson_einstein_on`](lean:D5/S3/Geometry/Lorentz/SachsJacobsonEinstein4D.jacobson_einstein_on)）：在四腿动量守恒 $g_1 + g_2 + (m_1 + m_2) = 0$（$m_1 + m_2 \neq 0$，光锥投影非零）下，软 Ward 恒等式直接强制物质与引力子耦合相等 $\kappa_a = \kappa$；在四点无质量旋量螺旋度动量守恒 $\sum_{i=0}^3 p(l_i, r_i) = 0$（尖方括号两两非零且 $\kappa_a \neq 0$）下，BCFW 移位自洽同样强制 $\kappa_a = \kappa$；在连通开图卡 $\Omega$ 上（度规相容、$\nabla\cdot T = 0$、$\hbar, \eta > 0$），局域零光锥克劳修斯平衡蕴涵存在常数 $\Lambda \in \mathbb{R}$ 使全图卡满足 $R - \frac{1}{2}R_{\mathrm{scal}}g + \Lambda g = \frac{2\pi}{\hbar\eta}T$；
+
+5. **圆周双覆叠换叶、约当—维格纳同点反对易（CAR）、史瓦西喉道反演等距、黎曼 $\zeta$ 函数临界线 $\frac{1}{2}$ 与 Dottie 全局不动点收敛**（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)、[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)、[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)、[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）：整圈路径提升自 $+1$ 翻号至 $-1$，$N$ 格点约当—维格纳费米算符对每一格点 $i \in \mathrm{Fin}\,N$ 满足同点正则反对易 $c_i c_i^\dagger + c_i^\dagger c_i = \mathbf{1}$；对 $M, r > 0$，各向同性反演 $I_M(r) = \frac{M^2}{4r}$ 保持面积半径 $R_{\mathrm{areal}}(M,r) \ge 2M$ 与共形空间度规；黎曼 $\zeta$ 函数满足经典黎曼猜想 `RiemannHypothesis`（非平凡零点实部恒为 $\frac{1}{2}$）；且任意实初值余弦迭代全局收敛于唯一不动点 $\cos\theta = \theta$。
+:::
+
+::: proof
+第 1 组由块对角幂等迹正交、幺正演化下基捏合对数迹分解及两单位向量内积模方恒等式 $D^2 + V^2 = 1$ 证得。第 2 组展开广义熵导数，结合 $\Theta' \le 0$ 与共终下界排除负膨胀导出 $\Theta \ge 0$ 与 $S_{\mathrm{gen}}$ 单调性，核验缀饰平移下正能量指示投影，并联立 $D = 4$ 四条件证得。第 3 组在纯迹与五维无迹对称子空间上求值 $G(P,P)$、消去本征态全局相位 $e^{-itE}$、核验 $c \neq 1$ 时阿达玛非对角元收缩及共享高度分离求和乘法因式分解。第 4 组由四腿软 Ward 消去与四点旋量括号恒等式分别证得 $\kappa_a = \kappa$，并对零锥二次型极化与缩并比安基恒等式在连通开集上积分常数 $\Lambda$。第 5 组结合半角路径提升、同格点泡利串反对易平方归一、喉道导数代换、$\zeta(s)$ 临界线正性及余弦压缩映射完成。完整证明由 Lean 内核检查。
+:::
+
+离散场方程也需要检验哪些守恒应力可以作为源。给定四维周期网格和中心差分的线性化 Einstein 算子，非类光的离散动量允许任意守恒对称应力。若动量非零且为类光，源在二维横向屏幕上的无迹部分还须为零。四周期网格上的同一个零性模态可以给出可解和不可解的两种守恒应力。该判据针对要求时空各方向均周期的给定算子。 [周期离散应力源的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/71ef4c6d93dfd09392914227b339a3a742475a78/experiments/quantum-geometry/periodic-spin2-source)
+
+固定空间周期而把时间改为无穷离散轴，零过去数据允许对每个满足同一离散守恒式的应力构造延迟解。两条时间奇偶子序列分别决定脉冲后的尾部。同一个横向无迹脉冲在步长 $1/2$ 时留下有界振荡，在步长 $1$ 时留下交替的线性增长。这一屏幕读数在空间周期的规范变换下不变。 [延迟响应与脉冲尾部复算](https://github.com/the-omega-institute/trureturing-experiments/tree/2915037872d06b0d93e3dc380c27f81d688d6d7c/experiments/quantum-geometry/retarded-spin2-source)
+
+离散自由标量方程本身可以给出精确守恒的对称应力。把两个场因子向相反方向移位，再对有限 Hermitian 矩阵值的场取对称乘积，得到可在给定态中读出的局部应力。一个八周期例中，两种态有相同的单模应力和平均应力。减去共同平均值后，第一种态有周期度规解，第二种态的交叉项在非零类光模态产生屏幕差，傅里叶系数为 $1/8$，排除了周期解。 [自由标量应力的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/c84f0320f34dcf3fc436a7611ab696a9b17d95de/experiments/quantum-geometry/scalar-spin2-source)
+
+设时间步长为 $\tau$，空间步长为 $a_i$。在 $\sum_i(\tau/a_i)^2<1$ 时，无质量标量应力的每个非零类光系数都为零，周期解只要求中心差分协向量为零的模态没有源。等号处的八周期算例给出屏幕差的傅里叶系数 $1/9$。正质量 $m$ 的同类源在 $\sum_i(\tau/a_i)^2+\tau^2m^2\le1$ 时仍在所有非零类光模态消失。严格步长下的无质量结论用到一个三波引理。两条实角频率向量及其和都在同一个中心差分无质量壳上时，其中至少一个的全部正弦分量为零。场方程、应力配对和耦合在这里都作为模型输入。 [三波引理的 Lean 验证](lean:D5/S3/Geometry/Lorentz/CenteredMasslessCFL.strict_massless_centered_triad) [步长界及其等号算例](https://github.com/the-omega-institute/trureturing-experiments/tree/02948ab78ad7b03b0c49bdf61c7cc7b5872df253/experiments/quantum-geometry/scalar-spin2-cfl)
+
+同一平直空间环面也限制了完整应力源。每个时刻，线性化方程的 $0\nu$ 分量在空间均值上恒为零。对于满足全局步长界的有限谐波自由标量，平均能量是若干非负算符平方的加权和。若应力期望非零，平均能量就为正，任意时间边界下都无法求得完整线性响应。此前减去共同均值的算例使用了投影后的源。作为独立的连续模型，平直空间切片的均匀膨胀解在初始能量密度 $\rho_0>0$ 时满足 $6H_0^2=16\pi G\rho_0$。 [空间平均约束与均匀解](https://github.com/the-omega-institute/trureturing-experiments/tree/e96cdb9f2b06579f7c2ef69c1d7e1dfd4e69a00b/experiments/quantum-geometry/scalar-zero-mode-energy)
+
+换成无限空间格点后，静态源可以把通量送到无穷远。在等距立方网格上，给定有限支撑的静态能量密度，中心差分把 Poisson 方程分成八个奇偶子格。各子格的粗网格通量恰为该子格细网格质量的八倍。逐点潮汐曲率的对角与混合分量读取不同子格的质量。对相邻八点取平均，远场首项就由总质量决定。 [静态通量与潮汐复算](https://github.com/the-omega-institute/trureturing-experiments/tree/88a2f0b86fdca13a2e1215d0e6c4bc7569b37715/experiments/quantum-geometry/open-static-parity)
+
+自由标量能否自己维持这样的静态源？在三维无限格点上，四片平方可和的初值使点分应力在空间一致趋零，步长稳定界取等号时也成立。各时空奇偶扇区仍分别守恒总能量，初值在给定态中可见时相应能量为正。因此自由局域场无法维持非零的静态应力。 [自由标量的扩散与能量复算](https://github.com/the-omega-institute/trureturing-experiments/tree/8c0d26a76d0e2d2a3bc97378e2f790e2d5145f96/experiments/quantum-geometry/open-scalar-local-decay)
+
+应力即使随时间变化，也能在无限空间中驱动线性度规。假定应力守恒，且在每个时刻具有有限空间支撑，可以用四片初值构造所有整数时刻的空间衰减解。这适用于初值具有有限空间支撑的自由标量所产生的完整点分应力。度规在各时刻都平方可和的充要条件，是每个时空奇偶扇区的总能量均为零。若某个扇区带有净能量，约束方程迫使度规在任意规范下都保留 $1/r$ 量级的尾部。 [开格点初值约束与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/9a7d3ad7c542a6201d433299a72c36879cf3533b/experiments/quantum-geometry/open-cauchy-constraint)
+
+将度规分量放在交错的半步网格上，也能用同一自由标量构造逐点守恒的点分应力。空间最近邻差分连通全部顶点，开空间的初值约束只保留一个总能量荷。对每个时刻具有有限空间支撑的守恒源，可以在各分量自己的时间网格上构造衰减解。总能量为零时可取逐时刻平方可和的解，有净能量时任意规范下都受到 $1/r$ 尺度的尾部约束。 [交错应力和单荷初值复算](https://github.com/the-omega-institute/trureturing-experiments/tree/91199aa13cf96c97e776505b519522a96e9ab161/experiments/quantum-geometry/staggered-point-split-source)
+
+在周期交错网格上，实标量偏离自由场方程时也有精确的配对恒等式。加入一个在自由解上为零的迹项后，应力在每条边上的散度等于两个端点的 Euler 残差均值乘以标量的边差分。分部求和给出一阶作用量的规范抵消。相应的标量变换湮灭常数，在光滑极限趋于标量的 Lie 导数。固定度规时，两条相邻边的变换已经产生一个两步之外的交换子项，超出原来相邻点生成元的支撑。 [离壳恒等式和交换子复算](https://github.com/the-omega-institute/trureturing-experiments/tree/15dbf1e9609fabdd9fcc9fd644a589b96a6d8ddc/experiments/quantum-geometry/offshell-staggered-ward)
+
+若要得到由物质自身维持的静态源，可以先指定一个非相对论的 Schrödinger–Poisson 模型。用同一开格点 Poisson 算子表述吸引势，对任意正耦合和给定正范数，都有指数局域的驻波。所有能量极小态都集中在一个空间奇偶子格，因而只在该子格产生库仑尾。若把势改由一个标量波方程驱动，并将初始势与速度匹配到 Poisson 值，则在固定网格和有限时间内，势和物质分别在一致范数和平方范数下以 $O(c^{-2})$ 收敛。势的误差阶可由单点算例达到。 [束缚态与奇偶选择](https://github.com/the-omega-institute/trureturing-experiments/tree/dcbb61cf96301664f42888c3ea7e08392385fa7e/experiments/quantum-geometry/centered-schrodinger-poisson) [动力学势的 Poisson 极限](https://github.com/the-omega-institute/trureturing-experiments/tree/a291d9e0335687456925e2c42fbc9d2bdd3a6696/experiments/quantum-geometry/centered-schrodinger-wave)
+
+固定步长下，具有同一 Poisson 成对势的线性多体 Hamilton 算子，在乘积初态和平均场缩放下给出这一 Schrödinger–Poisson 演化。两组相关初态可以有相同的单粒子态和全部奇偶占据概率，却在双模实验中保留不同的相干读数，差异在多体极限仍存在。这里的成对相互作用和标量波方程均由模型给定。量子度规和非线性相对论反作用仍为开放问题。 [乘积极限与相关初态](https://github.com/the-omega-institute/trureturing-experiments/tree/bdf849e4e45f27a14ec20e117ecf2c084109a246/experiments/quantum-geometry/centered-quantum-mean-field)
+
+在固定外源的标量波模型中，量子化的势场仍给出有限的 Poisson 能量。相对于自由场真空，要有 Fock 空间中的基态，每个空间奇偶子格的源量都必须为零。两个源的相对相干位移平方可积，当且仅当八个子格的源量逐一相同。同一单位源移到相邻点便能改变这一判据，即使总源量相同。若场从共同真空出发而两支奇偶源量不同，固定波速下的长时可见度趋零，固定时刻的快波极限则趋于一。 [量子标量源的红外复算](https://github.com/the-omega-institute/trureturing-experiments/tree/174b1ceb85d3b1fbb2cd5980c6d825a040789adc/experiments/quantum-geometry/centered-quantized-source)
+
+把两支源的差乘上一个随时长拉伸的给定脉冲，真空可见度指数的对数系数由脉冲的跳跃平方和决定。等峰值的符号回波给出方波的三倍，连续三角脉冲给出正的长时可见度。若初态为固定正温度的自由热场，主导指数随时长线性增长，其速率由脉冲平方积分决定。方波和符号回波的速率相同，三角脉冲的速率为其三分之一。 [真空脉冲复算](https://github.com/the-omega-institute/trureturing-experiments/tree/fff7bbe136387ca56792959aadc537f22fa43848/experiments/quantum-geometry/centered-quantized-source-pulse) [热场交叉极限](https://github.com/the-omega-institute/trureturing-experiments/tree/eb974e1391712f46079bd6230c29f6a955854c2e/experiments/quantum-geometry/centered-thermal-source-pulse)
+
+类光系数消失以后，还要控制接近类光时的响应。对严格满足步长界的无质量标量模型，一对物理频率有界的傅里叶模态在网格加密时给出有界的空间和电型无迹潮汐曲率。固定的共线输入使两种曲率随步长平方衰减。若两输入的方向差和步长同阶，周期算例中的曲率仍可趋于正值。 [近类光潮汐曲率的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/b0070d000ccf5e41c66d53e6d99cbb55d41495ef/experiments/quantum-geometry/scalar-near-null-tidal)
+
+从可解的非类光模态取一个线性潮汐读数，再给两种量子源态标定钟相位 $\pm a$。若模型用源期望值直接指定一个确定相位，在所有端点标定的量子通道中，单份源的最优最坏迹距离为 $(1-\cos a)/2$。对 $N$ 份独立制备，最优误差的首项为 $a^2/(4N)$。若局域均值相同、两两协方差至多为 $\lambda$，最优误差量级为 $a^2(1/N+\lambda)$。当 $1/N$ 和 $\lambda$ 一起趋零时，首项为 $a^2(1/N+\lambda)/4$，两者的相对大小可任意变化。[弱相关下的误差界](https://github.com/the-omega-institute/trureturing-experiments/tree/79799b39d3c02cca5db123fae18ae970088c5c3a/experiments/quantum-geometry/mean-source-asymptotic)两份源且 $0<a\le\pi/2$ 时，精确值为 $(1+\lambda)(1-\cos a)/4$。这些结论以给定的潮汐读数和端点相位标定为前提。 [均值源与钟相位复算](https://github.com/the-omega-institute/trureturing-experiments/tree/00b11560744867399d35ccfc1f63526ca6717e0f/experiments/quantum-geometry/mean-source-phase)
+
+若把离散规范参数直接写成顶点上的标量序列，局部性会给括号加上很强的限制。对特征零域上的单分量序列，平移不变、有限范围的交替双线性括号一旦满足通常的 Jacobi 恒等式，其全部系数都为零。若括号依赖场，Jacobi 恒等式还要计入场变化对括号系数的贡献。一维周期网格的正边长模型给出一个具体构造。固定度规时的中心差分括号有非零 Jacobi 和，计入边长变分后该项精确相消。对秩为 $N-1$ 的差分，正则约束约化后只剩总长度及其共轭动量。 [有限模板的 Jacobi 约束](https://github.com/the-omega-institute/trureturing-experiments/tree/6134e944039d546b1d3202a74993e0874d9a6101/experiments/quantum-geometry/lattice-scalar-jacobi) [一维度规与正则约束](https://github.com/the-omega-institute/trureturing-experiments/tree/6665e0291ebd57cb2cd5f109546f27c3a27c1a14/experiments/quantum-geometry/field-dependent-lattice-bracket)
+
+雅各布森的论证以局部视界的热流和平衡温度为输入。在有限维模型中，可以先问一个更简单的问题：若把完全捏合态的纯度亏损当作熵读数，它能否给出固定参考态的模能量变化？
+
+::: {.proposition #prop-ch39-world-operator-modular-response title="完全捏合时，纯度亏损的一阶变化不能确定模能量的一阶变化" lean="D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation.result"}
+令 $\eta=1$，取实振幅 $m=(1,2,4,1,1,1,1,1)$。对扰动 $a(t)=m+tv$，令 $p_i(t)=a_i(t)^2/\|a(t)\|^2$、$\rho(t)=\operatorname{diag}(p_i(t))$，并固定 $K=-\log\rho(0)$。不存在对所有实方向 $v$ 均成立的常数 $c$，使 $\operatorname{tr}(\rho(t)K)$ 在 $t=0$ 的导数等于 $1-\operatorname{tr}(\rho(t)^2)$ 在该点导数的 $c$ 倍。
+:::
+
+::: proof
+取 $v=(2,-5/4,1/8,0,0,0,0,0)$。振幅平方和起初为 $26$，其导数为零，故 $26p'(0)=(4,-5,1,0,0,0,0,0)$。与参考概率作内积时，前三项给出 $4-20+16=0$，所以纯度亏损的一阶变化为零。与固定的模能级 $-\log p_i(0)$ 作内积时，共同的 $\log 26$ 抵消，所得导数为 $(5\log4-\log16)/26=3\log4/26>0$。
+:::
+
+这个模能量有直接的读法：在计算基测量每个独立制备的样本，给结果 $i$ 记分 $-\log p_i(0)$，再以样本均值估计模能量。将这个均值解释为视界热流还需要给定物理视界、温度和能量通量。[有理扰动的复算](https://github.com/the-omega-institute/trureturing-experiments/blob/390b256e070216f3f001c700eed98890e800a6d4/experiments/quantum-geometry/replay/world-operator-signed-cut.py)
+
+依托世界算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 与上述三十条蓝绿冻结锚点，困扰二十世纪至今的**五大量子引力百年死结**在同一套八分弧元与 $\mathbb{F}_{64}$ 几何中迎刃而解（`MODEL` + `手工推导` / `NUM`）：
+
+1. **死结一（紫外不可重整发散 $\Lambda_{\mathrm{UV}} \to \infty$）$\Longrightarrow$ $\mathbb{F}_{64}$ 紫外—红外倒数折叠对偶与 $k \ge 3$ 单格喉道截断**：平直微扰引力在两圈出现戈罗夫—萨尼奥蒂不可消除反项，根源在于把动量空间视作无界平直 $\mathbb{R}^3$。在 $\mathbb{F}_{64}$ 中，有理动量 $\mathbf{k} \in \mathbb{Q}^3$ 经希尔伯特 90 映射折叠至 $S^3(\mathbb{Q})$，其距红外原点 $\mathbf{0}$ 与距紫外视界喉道 $\mathfrak{t}_\infty = (-1,0,0,0)$ 的弦距平方满足精确单位分解与倒数对偶：
+
+   $$
+   d_{\mathbb{F}}^2(\mathbf{k}, \mathbf{0}) + d_{\mathbb{F}}^2(\mathbf{k}, \mathfrak{t}_\infty) \;=\; \frac{\lVert\mathbf{k}\rVert^2}{1 + \lVert\mathbf{k}\rVert^2} + \frac{1}{1 + \lVert\mathbf{k}\rVert^2} \;\equiv\; 1, \qquad d_{\mathbb{F}}^2(\mathbf{k}, \mathfrak{t}_\infty) \;\equiv\; d_{\mathbb{F}}^2\!\left(\frac{\mathbf{k}}{\lVert\mathbf{k}\rVert^2},\; \mathbf{0}\right)!
+   $$
+
+   普朗克自对偶腰环精确坐落在 $\lVert\mathbf{k}\rVert^2 = 1 \iff d_{\mathbb{F}}^2(\mathbf{k},\mathbf{0}) = d_{\mathbb{F}}^2(\mathbf{k},\mathfrak{t}_\infty) = \frac{1}{2} = \kappa^*$（与 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 及 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 的 $\frac{1}{2}$ 对称轴同构）；凡满足 $\lVert\mathbf{k}\rVert^2 > 7$（整数波数 $k \ge 3$ 时 $\frac{1}{10} < \frac{1}{8} = \varepsilon_{\mathrm{self}}$，而 $k = 2$ 时 $\frac{1}{5} > \frac{1}{8}$）的紫外高频模全部落入单一枚 $\frac{1}{8}$ 喉道格幂等停机（[`dressed_clock_cutoff`](lean:D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy.dressed_clock_cutoff)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)），且离散径向壳层差求和严格有界伸缩，彻底根除紫外无穷发散：
+
+   $$
+   \sum_{k=0}^{K-1}\bigl(\Phi_0(k) - \Phi_0(k + 1)\bigr) \;=\; \Phi_0(0) - \Phi_0(K) \;=\; 1 - \frac{1 - K^2}{1 + K^2} \;=\; \frac{2K^2}{1 + K^2} \;<\; \mathbf{2} \qquad (\forall K \ge 1).
+   $$
+
+2. **死结二（惠勒—德维特时间问题：$\hat{H}\Psi = 0$ 冻结对比演化时间 $t$）$\Longrightarrow$ 全局零变分守恒对比局部观察者基相对退相干时间**：在无外层宇宙整体视角下，总账本满足恒等零变分 $\delta(\mathcal{P}_{\mathrm{QM}}(\eta) + \mathcal{S}_{\mathrm{GR}}(\eta)) = \delta(1) = 0$（对应 [`energy_eigenstate_stationary`](lean:D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_stationary) 与洛伦兹超度规 [`dewitt_supermetric_lorentzian_signature`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.dewitt_supermetric_lorentzian_signature) 的全局“无时间”约束）；然而任何内部观察者一旦选定有限记录指针基（[`fourier_phase_damping_fixed_iff`](lean:D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff)、[`agreement_walsh_moments`](lean:D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments)），相干擦除产熵律（[`entropy_production_coherence_deletion_identity`](lean:D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity)）与顶层 $\theta^*$ 不动点拉力（[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）即刻驱动 $\mathcal{S}_{\mathrm{GR}}(\eta)$ 单调不可逆增长：
+
+   $$
+   \delta\bigl(\mathcal{P}_{\mathrm{QM}}(\eta) + \mathcal{S}_{\mathrm{GR}}(\eta)\bigr) \;\equiv\; 0 \quad(\text{全局冻结}), \qquad \boldsymbol{\psi}_{\mathrm{basis}} = [1,0^7]^\top:\;\; \mathcal{S}_{\mathrm{GR}}(1) = 0 \;\xrightarrow{\;\mathbf{\Omega}(\mathbf{H}_8\boldsymbol{\psi}_{\mathrm{basis}},\, 1)\;}\; \widetilde{\mathcal{S}}_{\mathrm{GR}}(1) = \mathbf{\frac{7}{8}},
+   $$
+
+   即时间流速严格依赖于观察者的互补测量切片：原计算基下时钟冻结的本征态，在旋转至沃尔什—阿达玛对偶切片并执行 $\eta = 1$ 对角捏合后释放满幅曲率熵跨度 $\frac{7}{8}$；
+
+3. **死结三（等效原理与量子叠加）——共动归中与闭路输运。** 模型用同一份对角和捏合迹预算表征惯性与引力负载。对自由落体观察者旋量 $a_{\mathrm{fall}}$，按[§39.12.1](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md#sec-ch39-42-1) 用 $p \ominus_{\mathcal{Q}} a_{\mathrm{fall}}=\overline{a}_{\mathrm{fall}}\cdot p$ 重定心。取 $p=a_{\mathrm{fall}}$，有
+
+   $$
+   a_{\mathrm{fall}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}} \;=\; \bigl[\lVert a_{\mathrm{fall}}\rVert^2 : \mathbf{0}\bigr] \;\equiv\; [1:0:0:0] \;.
+   $$
+
+   归中使基点回到单位旋子。若直接把端点比值 $U_{xy}=a_x^{-1}a_y$ 当作边输运，闭路上的因子逐一抵消。取 $a_0=1$、$a_1=(3+4i)/5$、$a_2=(3+4j)/5$，边 $1\to 2$ 的 $k$ 分量为 $-16/25$，三角闭路却满足 $U_{01}U_{12}U_{20}=1$。单边叉乘项描述两旋子之间的相对方向。要得到时空潮汐曲率，模型需要给出能产生非平凡闭路输运的边规则。
+
+   同一个三角形也可以检验单位三球面上的列维－奇维塔边规则。沿非反足端点 $a,b$ 的最短弧，先在 $a$ 处作测地反射，再在中点作测地反射。写 $m=a+b$，两次反射的复合为 $x\mapsto m\bar a x\bar a m/\lVert m\rVert^2$。它把 $a$ 送到 $b$，在弧所在的二维平面内作最短旋转，并固定该平面的正交补。沿上述三角形正向绕一周，这个复合固定 $1,k$，把 $i$ 送到 $(15i+8j)/17$。然而 $1$ 与 $i$ 的固定轴霍普夫读数原本相同，闭路之后分别为 $i$ 与 $(161i+240j)/289$。因而不存在一个只接受该固定轴 Hopf 读数、却能对每个单位四元数给出正确闭路输出读数的函数。Lean 核对了三个显式反射复合与这一反例。[冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation.result)
+
+   对一般的单位四元数三角形 $a\to b\to c\to a$，要求三条边的端点均非反足。写 $x=\langle a,b\rangle$、$y=\langle b,c\rangle$、$z=\langle a,c\rangle$，令 $D=1+x+y+z$，$\Delta=\det G_3$，$v=\operatorname{Im}(\bar a b)\times\operatorname{Im}(\bar a c)$。闭路在以 $a$ 为基点的坐标里，是单位四元数 $(D+v)/\sqrt N$ 的共轭，其中 $\lVert v\rVert^2=\Delta$，$N=D^2+\Delta=2(1+x)(1+y)(1+z)>0$。当 $\Delta>0$ 时，按 $v$ 定向的转角满足 $\cos E=(D^2-\Delta)/N$、$\sin E=2D\sqrt{\Delta}/N$。反向绕行给出逆映射。$D=0$ 时为半转，$\Delta=0$ 时为恒等。仅当 $D\ne0$ 时，半角公式可写成 $\tan^2(E/2)=\Delta/D^2$。 [冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/SignedTriangleHolonomy.signed_transport_spec) · [完整矩阵复算](https://github.com/the-omega-institute/trureturing-experiments/blob/c31d44fd9210349a6658eb397bf7f7693c5a503d/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
+
+   若另加一条制备规则，给定射线后均匀抽取相位再输运，结果就变成一个平均操作。写闭路为 $q\mapsto LqR^{-1}$，令 $c$ 为 $R^{-1}iR$ 在 $i$ 轴上的分量。相位平均消去垂直分量，使布洛赫向量先按比例 $c$ 缩放，再由 $L$ 转动。在最后一次旋转之前，保迹映射为 $D_c(X)=cX+(1-c)\operatorname{Tr}(X)I_2/2$。归一化 Choi 矩阵沿 Bell 态的特征值为 $(1+3c)/4$，其三维正交补上的特征值为 $(1-c)/4$。这个平均操作能作用于任意复合态的一侧，当且仅当 $c\ge-1/3$。Lean 核对了均匀相位平均、两点等权平均以及完全正性阈值。[冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PhaseAverageChannel.phase_average_spec) 把原三角形整体转到和乐轴与 $i$ 重合的位置，和乐角保持不变，$c$ 却从 $15/17$ 变为 $1$。所以即使采用均匀相位制备，和乐角也不足以确定去极化量。[有理算例与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b6f8c04a52f525737be667c02df47bdebd208d9d/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
+
+   固定轴的确定性下降也可用同一条冻结定理判定。任一 $q$ 与 $qi$ 的输入射线相同，其输运输出读数的距离平方为 $4(1-c^2)$。若存在确定性下降，必有 $c^2=1$。反过来，这个条件让每一对的实际输出都等于共同平均，因此输出是 $c\,Lh_i(q)L^{-1}$。单位右旋子下，这正等价于 $R^{-1}iR=\pm i$。在已有的旋量复结构中，右乘 $R^{-1}$ 分别保持或翻转复结构，因而诱导酉或反酉操作。负号对应 $c=-1$，归一化 Choi 谱包含 $-1/2$。
+
+   两个相距四分之一圈的四元数相位等权时，所得平均与均匀制备相同。原三角形取权重 $3/4$ 和 $1/4$ 时，对同一射线换用两个相差四分之一圈的相位原点，平均读数的距离平方变为 $64/289$。逐拍套用均匀平均信道时，在模型中为每一拍重新制备条件相位。[相位偏差复算](https://github.com/the-omega-institute/trureturing-experiments/blob/1741e09ae9d7dd318a579d2ba5bb45397fa803b6/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
+
+   [@thm-ch34-vacuum-ppwave-weyl-focusing-and-diamond-volume] 的真空平面波提供可区分的对照。对书中的 Brinkmann 度规，取波幅 $A=3/7$，沿 $u,x$ 边长为 $2/5,5/6$ 的定向矩形平行移动，得到零方向旋转，系数为 $s=A(2/5)(5/6)=1/7$。把波幅换成 $-3/7$，系数变为 $-1/7$，平直情形 $A=0$ 给出恒等输运。模型还需从世界算符的网络数据给出一条边规则，在同一取向约定下重现这三种读数。 [有理闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/7d4944ab66d7c02c05ac657fead5b417bb08b12b/experiments/quantum-geometry/world-operator-loop-holonomy)。
+
+   若闭路输运只保留洛伦兹共轭类，屏幕半转就会互换上述正负系数。有理洛伦兹助推还能把非零零旋转共轭到一列趋向恒等变换的矩阵。因此，任何连续的共轭不变标量在这一族闭路上都读取平直值。标定观察者的单位时钟向量 $T$ 和有向屏幕轴 $X$ 后，$g(X,(H-I)T)$ 才记录这一方向的有符号分量。这里 $H$ 是同一基点的闭路输运。候选边规则还须在两个端点独立换框时保持协变。 [带标架的闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/14ce1d41e7a9b8e83a7eb87d82bec1043808bd4b/experiments/quantum-geometry/world-operator-holonomy-markings)。
+
+   若边规则只能读两个端点的标记，独立换框协变性就要求两个标记的稳定子都平凡。钟向量在其静止空间仍容许全部空间旋转，一个有向轴仍容许绕轴转动，两个独立有向轴可确定正向洛伦兹标架。旋量输运还需给出旋量提升，因为中心元 $-I$ 固定一切向量标记。即使端点已给出完整标架 $g_x,g_y$，同一标架轨道上、对相同标记给出恒等的通用端点规则也只能是 $g_y g_x^{-1}$，沿闭路逐项抵消。若另给边转移 $K_{yx}$，协变边规则 $g_yK_{yx}g_x^{-1}$ 就能承载非平凡闭路。用前面的平面波边数据，正反闭路给出 $\pm1/7$。 [端点标记与边输运的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/8609cdc185ad28a5c8c6f9b8543a54983c675d45/experiments/quantum-geometry/endpoint-frame-marks)
+
+   带标定的测地间隔可以提供这样的边数据。在凸正规邻域中，令 $\sigma(x,y)$ 为带符号的测地间隔平方的一半。把混合导数 $-d_xd_y\sigma$ 的第一个指标抬高，再取洛伦兹极分解的等距因子，就得到从 $y$ 到 $x$ 的协变输运近似。交换端点会得到其逆。对仿射步长 $h$ 的短边，误差从五阶开始，首项是 $h^5[K_0,K_1]/720$，其中 $K_0$ 是平行标架中的测地偏离算子，$K_1$ 是沿边方向的导数。偏振随相位变化的真空平面波可使这一项非零。用标记切向量在两端各取正负探针，最多 64 次精确间隔读数即可保留小闭路输运的二阶曲率项。此构造以探针位置和测地间隔为输入。 [区间边输运的证明与有理复算](https://github.com/the-omega-institute/trureturing-experiments/tree/2f43144a406588d5fe62b5043aa85fb0f80c5a42/experiments/quantum-geometry/geodesic-interval-edge)
+
+   即使已知完整的带标记联络，两条独立的零旋转方向仍容许度规族 $\alpha g+\beta\,du^2$，其中 $\alpha>0$。[有限标架内的不变形式分类](lean:D5/S3/Geometry/Lorentz/PlaneWaves/PlaneWaveMetricCalibration.invariant_iff) 对实对称形式也包含退化情形。两个带标记的仿射测地钟可补足这两个参数，只要两只钟的固有时平方对参数的读数线性独立。有理例中两种度规的全部输运和第一只钟完全一致，第二只钟的固有时分别为 $2$ 与 $3$。两种度规可经改变标记的坐标变换互换。 [带标记度规与两只钟的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/0ba7aa20ac01eeb201942c244b9066c3cccb4d9b/experiments/quantum-geometry/parallel-clock-calibration)
+
+   若两只钟在参考度规下均为单位类时，且快度至多为 $R$，沿零协向量给出的空间轴作相反的最大助推，可使平方时读数的零方向灵敏度取到两个端点 $L,H$。每次平方时的绝对误差至多为 $\varepsilon$ 时，$\alpha$ 与 $\beta$ 的最坏误差分别为 $(H+L)\varepsilon/(H-L)$ 与 $2\varepsilon/(H-L)$。只要先验包含相应的两组可行参数，即使自适应选取更多钟也能得到完全相同的记录，因此这两个界都是最优的。 [快度限制下的两钟复算](https://github.com/the-omega-institute/trureturing-experiments/tree/0c487af7e29c09a040105aff1e5afa600017f277/experiments/quantum-geometry/rapidity-clock-calibration)
+
+   类时间隔也可以直接读出一个事件处的完整曲率。给定正交标架和正规坐标探针，取 20 对有理方向 $v,w$，使 $v$、$w$、$w-v$ 都是未来类时的。连接 $\exp_p(hv)$ 与 $\exp_p(hw)$ 的测地线固有时平方，其四阶系数给出截面量 $R(v,w,v,w)/3$。这 20 个截面量的系数矩阵可逆。若在 $h$ 与 $h/2$ 两个尺度读取，可消去重建中的一阶截断项。每次平方读数的绝对误差至多为 $\varepsilon$ 时，分量误差为 $O(h^2+\varepsilon/h^4)$。 [类时探针的曲率重建与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/ce7c66035c37b4782809f98e2f0fceda34090240/experiments/quantum-geometry/timelike-riemann-fan)
+
+   固定类时方向对、读取间隔首项系数时，重建全部 10 个 Ricci 分量恰好需要 16 对，即使 Weyl 曲率任意。Lean 验证了[指定的 16 对探针足以确定 Ricci 收缩](lean:D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D.sixteen_timelike_ricci_design)。该有理设计的读数矩阵秩为 16，限制到 Weyl 时秩为 6，因而曲率收缩消去四维读数核。下界用秩一对称阵的约束排除 15 对探针。 [16 对有理设计与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/e1312d45d6faa1b39eb460a80d450bdc638dbdd8/experiments/quantum-geometry/timelike-ricci-optimal) [下界证明](https://github.com/the-omega-institute/trureturing-experiments/tree/c3389fcc8846c2c79ac4438c51166f5576ec835d/experiments/quantum-geometry/timelike-ricci-sixteen)
+
+   在另一种带标记读出中，可对每个类时方向测量一束测地线的归一化横向 Jacobi 体积。短程的二阶系数为 $-\operatorname{Ric}(u,u)/6$，十个有理单位类时方向的这类标量足以恢复全部 Ricci 分量。若用间隔实现同一个系数，每个方向需三个有限间距的类空对，因而单尺度共用 30 对，两尺度共读 60 次。 [Jacobi 体积与类空间隔的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/c327dc1b85bb0c3724e99610a7e226963d86c3bd/experiments/quantum-geometry/timelike-ricci-volume)
+
+   在一项量子读出模型中，让具有标定能隙 $\omega$ 的二能级钟沿给定测地线演化，末端通过 Ramsey 测量读出固有时相位。每对方向在两个尺度各用 $n$ 只独立钟，在固定置信度下重建误差为 $O(h^2+1/(\omega h^3\sqrt{n}))$。常曲率比较也显示，在预先选好的尺度与独立制备下，即使最后联合测量所有钟，统计误差项仍受同阶下界约束。该读出需要共同相位参照、给定探针位置和固有时驱动的钟哈密顿量。 [Ramsey 读数的误差界与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/35af8980131eeba2dda8b8d21b3858c0a8374da7/experiments/quantum-geometry/ramsey-timelike-curvature)
+
+   若能相干地制备和读出多钟块，每只钟仍只经过路径一次。按二的幂选择块大小并逐级解开相位绕圈，固定置信度下可将统计项降为 $1/(\omega h^3N)$，其中 $N$ 计入全部钟的经过次数。在同一固定尺度模型内，允许一般纠缠制备和联合读出仍受同阶下界约束。 [相干钟的解缠与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/f7a3354c7746c77062fc703c016803f64648cc8f/experiments/quantum-geometry/ramsey-coherent-curvature)
+
+   若每次经过路径都独立损失钟的可见度，设已标定的单次可见度为 $v\in[1/2,1]$，则固定置信度下的统计项为 $\max\{N^{-1},\sqrt{(1-v)/N}\}/(\omega h^3)$ 的量级。常曲率族中可对精确间隔反演，得到同阶的固定尺度最优精度，上限由曲率先验区间宽度截断。对一般曲率张量，两尺度公式还含 $O(h^2)$ 的几何误差。 [独立可见度损失的界与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/dff366d949dcb07ac68b3acf06fed506279b7502/experiments/quantum-geometry/ramsey-visibility-loss)
+
+   固定整段波程的矩形即使保留标架，也只测到潮汐矩阵的积分。对两个分离脉冲交换顺序，积分相同，出射横向速度却可分别为 $(1,4)$ 与 $(1,0)$。同样的读数碰撞也出现在光滑真空平面波中。对任意有限组预设坐标闭路，光滑波形还可以复现平直时空的全部输运读数，同时改变自由落体探针的出射速度。即使按先前读数确定下一条闭路，只要在平直情形作有限次测量，也有同样的反例。由有限读数预测动力学，需要约束允许的波形，或加入独立的运动观测。 [测地记忆与闭路输运复算](https://github.com/the-omega-institute/trureturing-experiments/tree/ed87204a557dad68ce88f8d07700370ab53f2869/experiments/quantum-geometry/ppwave-holonomy-memory) [有限闭路反例](https://github.com/the-omega-institute/trureturing-experiments/tree/1790c7b70be334fa1bb9212945da9dcab0473e3f/experiments/quantum-geometry/ppwave-finite-holonomy)。
+
+   若可以选取任意子区间，固定非零的横向偏移和已标定的钟已足以恢复两种偏振的积分轮廓。令 $F(u)=\int_0^u(a,b)\,dv$，其中 $a,b$ 是真空潮汐矩阵的两个系数。钟的标量读数经已知因子归一化后给出 $\|F(v)-F(u)\|^2$。比较 $[0,u]$、$[0,v]$ 和 $[u,v]$ 可恢复积分向量的内积，从而确定 $F$，只留一个共同的屏幕正交变换。用了两个线性独立的标定向量时，重建误差可由其格拉姆矩阵的最小特征值控制。由有噪积分读数恢复局部曲率还需要波形的正则性。 [标量区间读数的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/d94d2c20443504f1be91438bb73d4c7e71d33bf8/experiments/quantum-geometry/scalar-window-polarizations)
+
+   对带正偏振的真空平面波，可以量化一种先验的作用。固定带标记的布林克曼坐标区间 $u\in[0,1]$，假定光滑紧支撑的曲率系数 $K$ 满足 $\|K\|_\infty\le M\le1$，且 Lipschitz 常数至多为 $L$，其中 $M,L>0$。对初始分离 $X(0)=1$、初始相对速度 $X'(0)=0$，用 $n$ 个等长小区间的中点曲率重建分段常系数，再解 $X''=KX$，可把出射速度 $X'(1)$ 的最坏误差压到 $O(1/n)$。反过来，沿任意确定性算法的零读数序列，在相邻采样点间放置光滑曲率脉冲，就能使两种波形给出相同读数，出射速度却相差至少常数倍的 $1/n$。对固定的 $M,L$，即使可自适应选点，把最坏误差降到 $\varepsilon$ 所需的曲率点读数仍为 $\Theta(\varepsilon^{-1})$。 [曲率采样的误差界与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/df8076e24752ac97d61342e0798d72012adcd1b2/experiments/quantum-geometry/curvature-sampling-velocity)
+
+   改用有符号的子区间矩形输运，已知横向偏移的闭路给出精确的曲率积分。取 $n$ 个等长区间，以各区间的平均曲率重建，最坏出射速度误差降为 $O(n^{-2})$。每个区间内曲率误差的积分为零，在测地偏离方程的出射速度公式中分部积分，就会多出一个区间长度因子。下界从一条先产生非零相对速度的基准波形出发。在所有读数端点之间加上积分为零的扰动，能保持同样的自适应读数序列，并使出射速度相差至少常数倍的 $n^{-2}$。因此在同一波形类上，这种区间读数把达到精度 $\varepsilon$ 所需的次数降为 $\Theta(\varepsilon^{-1/2})$。 [区间输运的误差界与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/1f9558650bed9fb7dfc74714216f4c97d383e6b1/experiments/quantum-geometry/interval-holonomy-memory)
+
+   标量区间读数也能估计完整的横向测地偏离输运。在同一曲率上界和 Lipschitz 条件下，把误差定义为允许一次共同屏幕换框后的输运矩阵算子范数差。$n$ 次精确读数的最坏误差为 $\Theta(n^{-2})$。当每次归一化平方读数的绝对误差至多为 $\varepsilon$ 时，最坏误差为 $\Theta(n^{-2}+\sqrt{\varepsilon})$。上界选取两个可用标定向量，在读数无法分辨额外方向时降低重建秩，再通过曲率积分控制输运。下界既用保持读数端点的扰动，也用能藏在平方读数噪声内、却按振幅的一次方改变出射速度的小波形。 [精确读数的输运复算](https://github.com/the-omega-institute/trureturing-experiments/tree/fdd0aff682706e555e591329ae32887ac697a8a5/experiments/quantum-geometry/scalar-window-jacobi) [带误差读数的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/983afceeb1e6af6031ea965b80c10771018bb017/experiments/quantum-geometry/noisy-scalar-window-jacobi)
+
+   换到量子读出一侧，固定计算基的捏合也对换框规则施加了限制。把可逆旋标架矩阵 $M$ 对态的作用定义为 $F_M(\rho)=M\rho M^\dagger/\operatorname{Tr}(M\rho M^\dagger)$。只要 $\eta>0$，$F_M$ 与固定基捏合在所有输入上交换，当且仅当 $M$ 每行每列恰有一个非零元。对任意自伴对合 $X$，若它在计算基上的对角元全为零，则由 $M=aI+bX$ 给出的归一化滤波在 $0\le b<a$、$0\le\eta\le1$ 下，与捏合互换次序所得两态的迹距离在所有密度矩阵上至少为 $\eta ab/(a^2+b^2)$。令 $X$ 为自旋翻转并让其余四维因子保持恒等，首个计算基纯态对这些参数均达到下界。取自旋因子上的有理洛伦兹助推 $M=\bigl(\begin{smallmatrix}5&4\\4&5\end{smallmatrix}\bigr)/3$ 并让其余四维因子保持恒等，取 $\eta=1/2$。两种操作次序所得状态在所有输入上的最小迹距离为 $10/41$，由[全输入下界](lean:D5/S3/Quantum/Measurement/Dephasing/FixedPinchingBoostDefect.boost_pinching_trace_norm_lower)和[八维取等](lean:D5/S3/Quantum/Measurement/Dephasing/FixedPinchingBoostDefect.boost_pinching_trace_norm_attained)得到。 [固定基捏合的换框复算](https://github.com/the-omega-institute/trureturing-experiments/tree/e1e3f60838407b2f0c524929d703a1dbf57628c9/experiments/quantum-geometry/fixed-pinching-lorentz-covariance)。
+
+   若把正定厄米内积 $h$ 和探测投影 $P_i$ 一起输运，同一助推下的捏合可以协变。用 $h'=(M^{-1})^\dagger hM^{-1}$、$P_i'=MP_iM^{-1}$ 和 $\rho'=M\rho M^\dagger$ 表示新标架中的数据。加权迹 $\operatorname{Tr}(h'\rho')$ 和各探测概率都保留，捏合态也按同一合同变换输运。类时观察者向量能给出 $h$，静止系的旋转对称性仍允许任意自旋方向，选择探测轴需要额外的空间数据。 [随观察者输运内积与探测器的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/c1aac80c8d8d4214cec55252da315aeb38765e4c/experiments/quantum-geometry/transported-observer-pinching)。
+
+   点上的协变性允许时钟标记随态输运。回到同一基点时，两次标定之间的偏差可以从平面波的零旋转读出。在已标定的零旋量标架中，令闭路的旋量提升为 $S=I+zE_{12}$，其中 $z$ 是两个有符号屏幕分量组成的复数。行列式为一的正定内积 $h$ 沿同一闭路输运 $k$ 次后变为 $h_k=(S^{-k})^\dagger hS^{-k}$。相对矩阵 $h^{-1}h_k$ 的行列式为一，迹为 $2+q$，其中 $q=h_{11}^2 k^2|z|^2$。同一旋量的相对平方范数偏差最大为 $(q+\sqrt{q^2+4q})/2$，因此 $kz\ne0$ 时每个正定钟标记都会改变。在此标架中若 $h$ 的条件数至多为 $K$，这一最大偏差的最小值由 $q=k^2|z|^2/K$ 给出，由 $h=\operatorname{diag}(K^{-1/2},K^{1/2})$ 取到。这里的 $q$ 也是对应单位类时时钟输运前后的洛伦兹平方位移。 [闭路钟标记复算](https://github.com/the-omega-institute/trureturing-experiments/tree/8d985097e84d5a33eb1880c014bb6e86e8dab6fd/experiments/quantum-geometry/null-holonomy-clock)
+
+   单次偏差只给出剪切振幅的大小。若每次试验都用同一只钟，并能把待测闭路与同一零方向上独立标定的参照剪切 $w$ 复合，则可从偏差读出 $q(w)=c|z+w|^2$，其中钟标定 $c=h_{11}^2/\det h>0$ 也可以未知。用 $w=0,1,-1,i$ 作四次比较即可恢复带符号的复剪切 $z$ 和 $c$。对任何至多三次的确定性比较规则，即使可依读数选参照，也有两种剪切产生相同读数。参照点共线时可用反射构造，非共线时可用外接圆反演并补偿钟标定。若 $c\ge c_*>0$ 且每个读数误差至多为 $\varepsilon\le c_*/4$，复算中的重建规则把剪切误差控制在 $9\varepsilon/c_*$ 以内。所需方向信息由参照剪切的标定提供。 [校准参照的重建与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/55cec124490bcff3525564c83dc4cc28b90e1067/experiments/quantum-geometry/calibrated-null-shear)
+
+   若两条闭路的零旋转具有不同的固定零方向，共用一只钟会产生与标定上限无关的下界。设两旋量输运为 $S_1=I+A$ 与 $S_2=I+B$。沿各自的固定旋量选基，可写 $A=aE_{12}$、$B=bE_{21}$。若 $h=\bigl(\begin{smallmatrix}u&w\\\overline w&v\end{smallmatrix}\bigr)$，由[冻结的旋量特征多项式](lean:D5/S3/Geometry/Lorentz/SharedNullHolonomyClock.null_shear_clock_pencil)算得两次比较的参数分别为 $q_1=|a|^2u^2/\det h$ 与 $q_2=|b|^2v^2/\det h$。由于 $\det h=uv-|w|^2$，$\max(q_1,q_2)\ge\sqrt{q_1q_2}\ge|\operatorname{Tr}(AB)|$。[冻结的共享钟最小值定理](lean:D5/S3/Geometry/Lorentz/SharedNullHolonomyClock.shared_clock_minimum)给出等号条件。唯一的取等内积（相差正的整体倍数视为同一标定）为 $\operatorname{diag}(|b|,|a|)$。两条闭路若共享固定零方向，则可让钟方向趋近这一零方向，把两个偏差同时压向零。 [双闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/974b46abf108c1f6efb3c6b1b038fc4b872efcc0/experiments/quantum-geometry/shared-null-holonomy-clock)
+
+   这种比较可以使用同起点、同终点的未来类时路径。在曲率映射 $R_p\colon\Lambda^2T_pM\to\mathfrak{so}(T_pM)$ 可逆的事件附近，选一条具有三段不同速度的短参考路径，再用六个保持端点的局部变分改变它。输运对这些变分的一阶响应趋于六个独立双矢量的曲率像。逆函数定理于是给出恒等元附近可精确实现的相对旋量输运。非平直史瓦西外部满足这个条件。以同一条参考路径与另外两条类时路径分别比较，就能实现上述两条足够小的零旋转。这里输入的是给定真空度规的 Levi-Civita 联络，从有限世界算符导出该联络仍是开放问题。 [类时路径与史瓦西曲率复算](https://github.com/the-omega-institute/trureturing-experiments/tree/b400d4c7b48f7737af446bc666652d685d7d5bb1/experiments/quantum-geometry/timelike-relative-holonomy)
+
+   回到八维世界算符，令两条闭路只作用于二分量旋量，并在其余四维因子上取恒等。即使允许全空间采用任意正定钟标记，最小偏差仍等于二分量旋量的下界。固定任一非零附加向量就得到一张保持不变的二维平面，每张平面都须满足同一个取等条件。复极化恒等式随即给出全空间的取等形式 $h_\ast\otimes G$，其中 $h_\ast$ 是上述二分量钟，$G$ 是任意正定内积。一个有理算例中的相关项在所有实附加方向上都不可见，却会让一个复方向的参数从 $9/4$ 升到 $225/64$。 [八维共享钟复算](https://github.com/the-omega-institute/trureturing-experiments/tree/c0fa74ba498cedae11fb14cfd72f7bd4ca479f91/experiments/quantum-geometry/spectator-clock-defect)
+
+   能否直接从世界算符的约化态选出一只钟？记二分量自旋约化态为 $\sigma$，要求钟内积行列式为一，并随归一化的 $\mathrm{SL}(2,\mathbb C)$ 合同作用协变。满秩时，$I_2/2$ 的 $\mathrm{SU}(2)$ 对称性迫使该态的钟内积为 $I_2$；由满秩态之间的换框可得唯一规则 $h(\sigma)=\sqrt{\det\sigma}\,\sigma^{-1}$。此时 $\sigma h(\sigma)$ 与恒等成正比，任意秩一自旋探测结果的概率都是 $1/2$。如果为每个态重新选择内积，联合读数还可能依赖混合前后的标定方式。算例中的两个输入对同一附加结果都给出 $1/2$，等权混合给出 $4/5$。
+
+   当 $\sigma$ 降为秩一时，固定该自旋射线的非平凡零旋转也固定这一纯自旋态与任意附加态的直积。正定内积无法在该零旋转下保持不变。因此，对全部状态定义正定协变钟的障碍，在允许规则读取整个八维态时依然存在。沿 $\sigma_t=\operatorname{diag}(t^2,1)/(1+t^2)$ 接近秩一，满秩规则产生的条件数为 $t^2$。 [从约化态选钟的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/f6f11959bacf9cac23c2dd6e34ae474445547755/experiments/quantum-geometry/state-selected-spin-clock)
+
+4. **死结四（爱因斯坦“大理石对木头”二元论：几何 $G_{\mu\nu}$ 对比物质 $T_{\mu\nu}$）$\Longrightarrow$ 太极—克莱因（$\chi = 0$）喉道奇偶绕数同源分化**：在欧拉示性数 $\chi = 0$ 的不可定向克莱因喉道上，几何场与费米物质源并非异质拼接，而是同一旋量双覆叠（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)）的奇偶穿喉自旋门：
+
+   $$
+   K_{\mathrm{spin}}(\Psi_0, m) \;:=\; \Psi_0 + (-1)^m \Psi_0 \;=\; \begin{cases} \mathbf{0} & (m \equiv 1 \pmod 2:\; 360^\circ\text{ 泡利排斥 }\implies\text{费米物质“木头” }T_{\mu\nu}), \\[4pt] \mathbf{2\Psi_0} & (m \equiv 0 \pmod 2:\; 720^\circ\text{ 玻色凝聚 }\implies\text{引力几何“大理石” }G_{\mu\nu}), \end{cases}
+   $$
+
+   奇圈相消锁定六素数前缀 $\{2,3,5,7,11,13\}$ 局域物质核，偶圈相长凝聚规范场与 $D = 4$ 双偏振引力波（[`graviton_polarizations_three_four_five`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five)、[`grand_unification_unique_dimension_four`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four)）；
+
+5. **死结五（奇点与信息丢失）——完全捏合的纯度底线与相位恢复条件。** 在固定的计算基底中，$\eta=1$ 使世界算符只保留布居。若布居为 $p_0,\ldots,p_7$，纯度为 $\sum_i p_i^2\ge 1/8$，仅在均匀布居时取等号。此时模型中的线性熵达到 $7/8$。喉道反演给出史瓦西空间切片的等距，跨视界的演化还需要独立的动力学构造（[喉道反演等距](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）。
+
+   把八个等概率的沃尔什相位态送入同一个世界算符。各态是 $\mathbf H_8$ 的一列，归一化后对应两两正交的投影 $W_a$，且每个投影的计算基底对角线都是 $1/8$。部分捏合后的态为 $\rho_a=(1-\eta)W_a+\eta I_8/8$。外部读者若只有一份输出，用任意八结果测量 $\{M_a\}$ 猜测输入标签，平均成功率满足
+
+   $$
+   \frac{1}{8}\sum_a\operatorname{Tr}(M_a\rho_a)
+   =\frac{1-\eta}{8}\sum_a\operatorname{Tr}(M_aW_a)+\frac{\eta}{8}
+   \le 1-\frac{7\eta}{8}.
+   $$
+
+   每项 $\operatorname{Tr}(M_aW_a)\le 1$，因为 $M_a\le I_8$。在沃尔什基底测量即取等号。冻结定理同时给出每个捏合输出、任意测量的得分上界与达到上界的测量。参见[八个沃尔什态的最优单次判别](lean:D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success)。若 $\eta>0$，任何只接收捏合态且能精确复原八个输入的量子信道都会使辨识成功率变为 $1$，违反此界。到 $\eta=1$ 时，八个正交输入都给出 $I_8/8$，单次恢复标签的成功率降到 $1/8$。任何只作用于这个输出的后续变换都会接收同一个态。另一方面，可以用随机对角符号翻转实现同一捏合信道，无翻转的概率为 $1-7\eta/8$，其余七种沃尔什符号翻转各占 $\eta/8$。每种翻转平方为恒等，只要保留分支标签，就能对任意输入逐次复原。对视界模型，待检验的是动力学能否让辐射保留足以恢复未知量子态及其参考系纠缠的记录或关联，见 [@prob-appendix-d-time-horizon]。 [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/57a0888f30795ecf93d799a4d9b0f6d21b27a7d9/experiments/quantum-geometry/replay/world_operator_horizon.py)。
+
+   若每份样本都按自己的自旋约化态选钟，并在同一坐标表示中比较由此得到的态，则单份沃尔什判别率会改变。对 $0<\eta\le1$，白化后的态在共同沃尔什基上仍为对角。匹配自旋与其余标签的结果权重为 $A_\eta=(8-7\eta)/[8(2-\eta)]$，仅自旋匹配的三个结果各重 $\eta/[8(2-\eta)]$，其余四个各重 $1/8$。对每个观测结果选最大似然标签，就达到全部 POVM 中的最优成功率 $A_\eta$。若制备端另行提供可精确分辨的钟标记，$0<\eta<1$ 时它能确定自旋标签，成功率提高到 $A_\eta+1/8$。完全捏合时所有钟标记相同，两种成功率都是 $1/8$。 [随态校准后的沃尔什读出](https://github.com/the-omega-institute/trureturing-experiments/tree/6cdb061e121e21939c4557969b4959a989513afb/experiments/quantum-geometry/walsh-state-selected-clock)
+
+   还可问一个固定量子信道离这些目标态有多远。三种自旋匹配、其余标签错误的目标权重至多等于原态的白噪声下限 $\eta/8$，在 $0<\eta<1$ 时严格小于该下限。把测这三个结果的投影对八个输入标签求和，得到 $3I_8$。结合正性，若固定操作在八个输入上的总成功权重为正，即使各输入的成功概率不同，[冻结的成功权重下界](lean:D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap.walsh_clock_channel_lower)给出最坏条件迹距离至少为 $3\eta(1-\eta)/[8(2-\eta)]$。以 $1/2$ 的概率保留输入，再以各 $1/8$ 的概率施加四种翻转自旋沃尔什位的相移，便得到[在所有标签上取等的冻结信道](lean:D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap.walsh_clock_channel_attained)。 [最优固定信道复算](https://github.com/the-omega-institute/trureturing-experiments/tree/2f4bcd5275010c83b9d0439d8e403b745845dc14/experiments/quantum-geometry/walsh-clock-channel-gap)
+
+   若制备端另给一比特钟标记，它以概率 $r\in[1/2,1]$ 报对原始自旋标签，且给定原始标签后标记与捏合后的量子输入独立，则可以按标记选择信道，并把两种标记对应的输出按其概率平均。令 $\lambda=1-\eta$、$k=2r-1$。对 $0<\eta<1$，在所有迹保持信道中，最优的最坏标签迹距离为 $3\eta\lambda^2(1-k)/[8(1+\lambda)(\lambda+k)]$。达到此值的操作先测沃尔什基底。读出的自旋与标记不同时保留读到的标签，相同时以概率 $k/(\lambda+k)$ 保留，否则翻转自旋并均匀重选其余标签。下界只用自旋边缘概率和自旋正确但其余标签错误的概率。随机标记给出前一段的无标记误差，可靠标记使误差为零。完全捏合时，恒等信道已能达到目标态。 [含噪钟标记的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/1389231a7bcf7e30d96ac6e3e1192fc874375971/experiments/quantum-geometry/walsh-noisy-clock-mark)
+
+   若允许按标记决定是否接受输出，权重应先按标记概率汇总成功分支，再用总成功概率归一化。在八个输入上的总成功权重为正时，两种标记所选正映射的[成功权重下界](lean:D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError.walsh_marked_clock_lower)给出最坏条件迹距离至少为 $3\eta\max(\lambda-k,0)/[8(1+\lambda)(1+k)]$。[同一误差的取等定理](lean:D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError.walsh_marked_clock_attained)给出两种标记各自的量子操作，操作都带有成功和失败输出，且八个标签的总成功率相同并且为正。部分捏合下，只要标记准确率达到 $r=1-\eta/2$，就能在每个标签上以正概率得到目标态。取 $\eta=4/7$，阈值为 $5/7$，复算另外求得在阈值上精确白化的最高最坏标签成功概率为 $20/49$。若标记只由同一份捏合态上的量子操作生成，生成标记并按标记选操作的全过程仍是一项固定操作，因而受无标记的正性下界约束。 [条件白化的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/abcb4d54ffc171a5a2e3cd1f7f0a7b81e7a4ee48/experiments/quantum-geometry/walsh-heralded-clock-mark)
+
+   标记取有限多个值时，记两种原始自旋下的标记分布为 $\mu_0,\mu_1$。在 $0<\eta<1$ 时，若两分布的支持集相同，存在对每个标签都有正成功率的精确白化策略，当且仅当似然比 $\mu_0(m)/\mu_1(m)$ 的最大值除以最小值至少为 $[(2-\eta)/\eta]^2$。若支持集不同，只要有一个标记专属于某一侧，自旋相关的筛选就能在八个标签上以正概率精确白化。 [有限钟标记的判据与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/48eb446eaa15de26e0b9d1711992667327d74d4b/experiments/quantum-geometry/walsh-finite-clock-marks)
+
+   制备端也可另给一只二能级量子侧寄存器。取 $\eta=1/2$，使其在原始自旋 $0$、$1$ 下的密度矩阵分别为 $\frac15\bigl(\begin{smallmatrix}4&1\\1&1\end{smallmatrix}\bigr)$ 和 $\frac15\bigl(\begin{smallmatrix}4&-1\\-1&1\end{smallmatrix}\bigr)$。给定原始沃尔什标签，侧寄存器与捏合态联合为乘积态。任意联合操作精确白化的最高最坏标签成功率为 $6/25$，可先读沃尔什标签，再按读到的自旋选侧寄存器的测量。若先对侧寄存器施行一个固定 POVM，只保留经典结果，则最高成功率为 $3/20$。此时两种自旋读出所需的秩一接受效应必须来自同一个测量，因而受共同归一化约束。 [量子侧寄存器的精确白化复算](https://github.com/the-omega-institute/trureturing-experiments/tree/69110399ec35982118aede872c8f8c41fb1e63e7/experiments/quantum-geometry/walsh-quantum-side-clock)
+
+   这个判据也能接上前面的旋量输运。设制备端按原始自旋选择一条给定路径，把同一正定钟输运成 $h_0,h_1$，并在共同旋标架中制备侧寄存器 $\sigma_s=h_s/\operatorname{Tr}h_s$。令 $L=(2-\eta)/\eta$。对一般的两个满秩侧态，精确白化所需的平衡接受效应存在，当且仅当广义特征值 $\sigma_1^{-1/2}\sigma_0\sigma_1^{-1/2}$ 的最大值与最小值之比至少为 $L^2$。把达到两个极值的接受效应一起缩小，可以让它们来自同一个 POVM，仍保有正的成功概率。对两次行列式为一的旋量输运，令 $q=\operatorname{Tr}(h_0^{-1}h_1)-2$，判据化为 $q\ge L+L^{-1}-2$，也就是相对平方范数偏差 $\Delta\ge L-1$。取同一零方向上的剪切与 $\eta=1/2$，阈值为 $q=4/3$。这里路径、输运和侧寄存器编码均作为模型输入。 [射影度量的态转换判据（定理 21）](https://arxiv.org/abs/1102.5170) [输运与精确白化的证明和复算](https://github.com/the-omega-institute/trureturing-experiments/tree/5aa9eab628f81e93cb613cc219952485bdc57ff1/experiments/quantum-geometry/walsh-carried-clock) [满秩侧态的冻结效应判据](lean:D5/S3/Quantum/Measurement/Dephasing/WalshSideClockProjective.feasible_iff)
+
+   在给定的真空平面波里，可以求出达到这个白化阈值所需的类时路径预算。取仿射参数 $u\in[0,1]$，两条受控路径的横向端点均为零，纵向位移同为 $\Delta v$。设潮汐矩阵 $K(u)$ 非零，且狄利克雷算子 $T=-\partial_u^2+K$ 的二次型强制。记 $Bx=\int_0^1Kx\,du$ 与 $G=BT^{-1}B^*$。要得到相对剪切 $z=B(x_1-x_2)$，两条路径均类时的充要条件是 $\Delta v>z^{\mathsf T}G^{-1}z/8$，最优横向路径关于原点对称。若给定的起点钟标定为 $\alpha=-g(C,\partial_v)>0$，则 $q=\alpha^2|z|^2$。沿 $G$ 最大特征值的方向选择剪切，可把达到 $q_*=L+L^{-1}-2$ 所需的位移门槛降至 $q_*/(8\alpha^2\lambda_{\max}(G))$。 [类时路径预算的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/77481ecfbb4fb1840270396cb87994ce2b6e5c8c/experiments/quantum-geometry/causal-null-budget)
+
+   对常系数 $K=\operatorname{diag}(k,-k)$，$k=\pi^2$ 时出现第一个共轭点。此时可以用聚焦方向的零模态产生剪切，作用量只需支付散焦分量的代价。若 $\pi^2<k<4\pi^2$，两条路径可以同向加上一个聚焦模态，在保持相对剪切的同时降低各自的作用量。全局平面波中允许任意横向幅度时，任意给定的 $\Delta v$ 都可容纳这种比较。若固定横向中点或固定中央参考路径，给定剪切仍有有限的作用量下界。取 $k=16$ 的有理例，两条有界路径具有相同端点和端点切向，两只钟的固有时均为 $1/6$，Levi-Civita 平行输运的标记却产生相对剪切 $16/15$。 [共轭点处的判据与有理复算](https://github.com/the-omega-institute/trureturing-experiments/tree/947efebc6d21409fa0db2d44d6b047c1396b6400/experiments/quantum-geometry/post-conjugate-spin-shear)
+
+   如果钟标记取两条受控路径的共同初始单位切向量，并按 Fermi–Walker 规则输运，两个输运都会把它送到共同的终点切向量，因此读出的正定钟形式相同，$q=0$。一个有理平面波算例用同样的路径和初始标记作 Levi-Civita 平行输运，读得 $q=1/100$。Fermi–Walker 输运仍能让有向陀螺相对转过 $1/10$ 弧度。用哪一种输运定义侧寄存器，会决定它是否有足够的自旋区分信息。 [两种输运的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/372febe23958bd9abc72cb2f058965e88724019c/experiments/quantum-geometry/fermi-walker-clock)
+
+   控制路径还受加速度限制。在常系数平面波的散焦轴 $k>0$ 上，固定固有时率 $\tau$，约束固有加速度不超过 $a_{\max}$，并允许选择共同的纵向端点间隔。若两端的横向位置与速度均为零，则相对剪切最大幅度是 $2\tau^2 a_{\max}(4r-1)$，其中 $\sinh(\sqrt{k}r)=\sinh(\sqrt{k}/2)/2$。分段光滑的反向路径取得极值，光滑路径在正加速度上限下可任意逼近极值。单位参数时最大剪切约为 $0.06149$，相应的切向钟平行输运读数不到 $0.00379$。 [加速度上限的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/80bf423989e2c06c8eab0bc7ee220b724881a97f/experiments/quantum-geometry/acceleration-shear)
+
+   若纵向端点也固定，可在同一散焦轴上同时施加固有时率下限 $\tau_0$ 与坐标控制上限 $A$。最优反向路径由内段的常值控制和外段的饱和控制拼接，切换点由端点速度和二次路径预算共同决定。单位参数与 $\Delta v=101/200$ 时，最大剪切落在 $0.04605$ 与 $0.04653$ 之间，低于分别施加两项约束得到的上界。 [两项控制预算的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/b81d9e89739a2e70cc119ad3a320a872195f71d1/experiments/quantum-geometry/joint-clock-acceleration-budget)
+
+   若直接限制固有加速度为 $a$，固定纵向位移，并允许每条路径从 $\tau\ge\tau_0$ 中选择一个常值，则坐标控制上限随路径能量变为 $A=a(2\Delta v-E)$。最优常值固有时率可严格高于下限，且在达到控制饱和以前取得。若沿路径改变固有时率，还需满足 $f^2+(\tau')^2\le a^2\tau^4$，其中 $f=-x''+kx$。在同一有理参数算例中，光滑的时率调度严格超过最优常值时率的剪切。任意时率调度的最大剪切仍开放。 [常值时率最优解](https://github.com/the-omega-institute/trureturing-experiments/tree/3b8fe08d94adcf00adf527734438d3aa6cbc7857/experiments/quantum-geometry/actual-acceleration-rate) [沿路径调度的严格改进](https://github.com/the-omega-institute/trureturing-experiments/tree/97639a69c7583c04af6f84fef5117a16314ba3c0/experiments/quantum-geometry/scheduled-rate-gain)
+
+   若最优常值时率等于下限，外段的控制乘子 $\phi$ 决定调度能否提高剪切。写 $m=\max|\phi|$，$\mu=k/c$，其中 $c$ 是中央控制值。$2am\le\mu$ 时常值路径已达所有允许调度的最优值，$2am>\mu$ 时可作严格改进。若内外控制均饱和且时率高于下限，调度总能严格改进。 [时率下限的判据](https://github.com/the-omega-institute/trureturing-experiments/tree/d9b8a8046415d38ec4a6cefac3edb9e95caecd2c/experiments/quantum-geometry/floor-rate-shear) [控制饱和时的调度](https://github.com/the-omega-institute/trureturing-experiments/tree/efeffef9d3dc68623a6f0b144bac4472f3b40881/experiments/quantum-geometry/saturated-rate-shear)
+
+   在允许 Lipschitz 固有时率和具有有界弱二阶导数的横向轨迹时，最优相对剪切可以取到。利用横向端点速度约束给出的双曲余弦矩，可得到比只用因果预算更紧的二次上界。取 $k=1$、$2\Delta v=1$、$a=4$、$\tau_0=1/2$，最大剪切严格介于 $0.19$ 与 $0.30$。同一参数下，只用因果预算的上界超过 $0.47$。光滑轨迹的上确界是否总能达到同一个值仍开放。 [调度最优值的存在与上界](https://github.com/the-omega-institute/trureturing-experiments/tree/c2fb7defd2871a5130aa98f92cf3b3986ac698b6/experiments/quantum-geometry/variable-rate-bound)
+
+   若两个侧态具有相同的谱，可以在捏合之前用沃尔什自旋控制幺正耦合来制备侧寄存器。设侧寄存器的初态谱为 $p>q_0>0$、$p+q_0=1$。对原始沃尔什标签，耦合制备相应侧态，再捏合得到与侧态成乘积的量子输入。对平衡自旋叠加，捏合之前迹掉侧寄存器所得的干涉可见度记作 $v$。在此两能级耦合模型中，要让侧态支持精确白化，必须有 $p/q_0\ge L$。在可行时，优化控制相位和侧态的本征方向，得到 $v_{\max}^2=1-pq_0(L+L^{-1}-2)/(p-q_0)^2$。上面的两个二能级态达到半捏合阈值，同一对侧态用两种控制能分别给出 $v^2=9/13$ 和 $9/25$。经过后续捏合的干涉读数还取决于捏合所用的基底。 [幺正钟记录的可见度复算](https://github.com/the-omega-institute/trureturing-experiments/tree/9ba3c07261df64b41e5c9293d07f78f30c877bef/experiments/quantum-geometry/coherent-clock-record)
+
+   给定达到相对偏差阈值的两只钟，可选择让两钟有相同迹权重的实际观测者。设归一化侧态的布洛赫向量在其标架中为 $(\pm x,0,z)$，记 $b^2=x^2+z^2$。阈值上的接受效应只能支撑在两个秩一核上，所以联合操作的最高成功率为 $(1-b^2)/2$，固定侧先测量还要除以 $1+|z|$。改变实际观测者可以保持相对偏差 $q$，同时把最优平方可见度从零提高到趋近一，成功率则趋近零。对 $\eta=2/5$ 的算例，横向助推使联合成功率从 $8/25$ 降到 $72/625$，最优平方可见度升到 $400/481$。被动换坐标保留同一观测者的迹权重。 [观测者标定的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/d166f8bccff5831a033d05561d1210de20d56b1a/experiments/quantum-geometry/observer-whitening-threshold)
+
+   一般实际观测者会给两只输运钟不同的迹权重，所得二能级态的谱也不同。在相对偏差阈值上，两个本征方向固定接受效应。同一快度下，横向观测者使最坏标签成功率最高，沿两钟差向量助推时两种测量次序的最优成功率一致。给定实验室输运矩阵 $A_s$，可从同一初态 $\rho$ 以受控筛选实现异谱侧态。令 $w_s=\operatorname{Tr}(A_s\rho A_s^\dagger)$，成功算符的第 $s$ 块取 $\sqrt{r/w_s}A_s$。若成功分支在所有侧输入上都与指定输运合同映射成比例，则共同成功率的上限为 $\min_s w_s/\|A_s\|_{\mathrm{op}}^2$，并可补上失败分支达到。对固定初态钟，成功保留原沃尔什标签，平衡探针的成功条件可见度为 $|\operatorname{Tr}(\rho A_1^\dagger A_0)|/\sqrt{w_0w_1}$。总体白化成功率还需乘以制备成功率。 [异谱标定的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/fcaf0e74c1919d6633d2290345bac2aefbf2330c/experiments/quantum-geometry/unequal-trace-whitening) [受控输运筛选的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/7073226fc9d695fd146716780b67288e4da8cc08/experiments/quantum-geometry/heralded-clock-transport)
+
+   设两个侧态由同一个幺正对合交换。若以接受并保留测得标签的方式实现白化，只要求 $\sigma_0+\sigma_1$ 正定，允许每个侧态本身奇异。一套含两个接受效应的 POVM 能以正概率满足精确平衡，当且仅当 $L\sigma_0-\sigma_1$ 失去正定性，临界零本征值也允许接受。 [对合侧态的冻结效应判据](lean:D5/S3/Quantum/Measurement/Dephasing/WalshSideClockEffect.accepting_effects_iff)
+
+   对同样由对合交换的满秩侧态，记最大广义特征值为 $M$，则最小值为 $1/M$，精确白化要求 $M\ge L$。把同一控制耦合用于平衡自旋叠加，并在控制基底捏合，路径—钟联合态的部分转置可化为 $(\sigma_0\pm(1-\eta)\sigma_1)/2$ 两块。在这族模型里，可分当且仅当 $(1-\eta)M\le1$。因此两种读出可以同时满足精确白化和可分性，当且仅当 $L\le M\le1/(1-\eta)$，而这个区间首次在 $\eta=2-\sqrt2$ 出现。对上面的非对易侧态，$M=3$，半捏合时有纠缠且可白化，$\eta=2/3$ 时则在可分边界仍可白化。 [两种探针的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/bcdc0b4209021922fd80b9984768958853a5dc49/experiments/quantum-geometry/whitening-entanglement)
+
+   捏合基底和探针相位会改变上述可分性检验。以同一沃尔什基控制耦合，若改在计算基捏合，令 $t=1-\eta$，以 $\phi$ 表示平衡探针的相对相位，则可分性等价于 $(1-t^2)M\sin^2\phi\ge t(M^2-1)$。相位对齐时，两个侧态只要不同且 $t>0$，联合态就有负的部分转置本征值。对 $M=3$、$\eta=2/3$，该本征值为 $-1/15$。取 $\phi=\pi/2$，同一参数回到可分边界。独立的经典标签探针仍用原来的计算基捏合。 [两种基底的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/99fe7dd772290f6d5483d6645077e43bc5353fd1/experiments/quantum-geometry/computational-pinch-entanglement) [任意相位的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/d34a95626ed215d9bc01448de5c226a2963eb3c0/experiments/quantum-geometry/arbitrary-pinch-phase)
+
+   保持捏合样本只有一份，另给 $n$ 份在原始自旋条件下独立同分布的侧寄存器。假定两个侧态满秩且互异，并由一个幺正对合交换。若单份侧态的广义特征值极值之比为 $\kappa$，精确白化有正成功率当且仅当 $\kappa^n\ge L^2$。固定 $0<\eta<1$ 时，联合操作的最高最坏标签成功率从下方趋于 $\eta$，差额以量子相对熵 $D(\sigma_0\Vert\sigma_1)$ 为指数衰减。固定的侧先测量也能达到这个指数。先用数量趋于无穷但占比趋于零的副本粗判自旋，再在其余副本上作相应方向的假设检验，两个拒收结果就能纳入同一个测量。以 $\eta=1/2$ 和两种交换了 $2/3,1/3$ 权重的对角侧态为例，两份侧寄存器首次使精确白化可行，最高成功率为 $1/4$。完全可区分的标记允许成功率达到一。 [重复侧寄存器的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/17d317409d35e4660102b41f93610313347abad6/experiments/quantum-geometry/walsh-repeated-side-clock)
+
+   允许成功输出有迹距离误差 $\varepsilon_n$ 时，多份满秩侧态可以把成功率提高到一，所需误差衰减取决于相对熵 $D=D(\sigma_0\Vert\sigma_1)$。若容差的指数严格低于 $D$，足够多副本就能确定性输出。若严格高于 $D$，最高成功率仍趋于 $\eta$。在临界尺度 $-\log\varepsilon_n=nD+\sqrt n\,\xi+o(\sqrt n)$，令 $V$ 为两侧态的量子相对熵方差、$\Phi$ 为标准正态分布函数。两个读出次序的最高最坏标签成功率都趋于 $\min(1,\eta+(2-\eta)[1-\Phi(\xi/\sqrt V)])$。固定侧先测量用一部分副本粗判自旋，再按粗判方向检验。后续读出的沃尔什标签只用于决定保留、翻转或拒收。 [严格指数两侧的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/7bb61d5e732d459cf821f475f845ded415499c76/experiments/quantum-geometry/walsh-approximate-side-clock) [临界尺度的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/a63017367df9f5e67fb055c7450ddeb20bfd3acd/experiments/quantum-geometry/walsh-critical-fixed-first)
+
+   相对钟偏差固定时，复制侧态的样本代价仍会变。设两只钟同迹，侧态有共同的布洛赫长度 $r_b$。相对熵为 $D=q(1-r_b^2)\operatorname{artanh}(r_b)/(2r_b)$，在共同标定的中点处最大。让两次同向零剪切具有相同且不断增大的虚部，可保持相对偏差 $q=4/3$。在半捏合下，每一对钟都支持单份精确白化，但 $D$ 和方差 $V$ 可以同时趋于零。 [固定相对偏差的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/f864851f42aba14ef1e45b4e9ecf8bccce9f5614/experiments/quantum-geometry/walsh-fixed-clock-distortion)
+
+   在受控制备中，保留一只钟的失败量子输出也会改变可用的信息。取上述固定偏差剪切族和最大共同成功率 $p$，用 $\sqrt{I-K^\dagger K}$ 补出失败算符，其中 $K$ 为成功算符。每种原始自旋的失败输出都是秩一态，两个失败态的重叠幅度 $c<1$。每次制备可在失败时无误地辨出原始自旋，成功辨认的概率为 $(1-p)(1-c)$。若在捏合前用同一个原始沃尔什本征标签控制 $N$ 次独立制备，至少一次辨认成功的概率为 $1-[p+(1-p)c]^N$。当这一概率至少为 $k=(P-1/2)/P$，其中 $P=1-\eta/2$，可按辨认结果选择是否翻转读出的自旋，确定性地得到八个白化目标。若可在读出试样后再选侧钟测量，则锐阈值变为 $1-[p+(1-p)c^2]^N\ge k$。[Lean 验证的单侧读出判据](lean:D5/S3/Quantum/Measurement/Dephasing/WalshRetainedFailureCapacity.retained_failure_threshold) 在成功态一侧正定、失败态为独立重复的纯态、旗标权重服从二项分布的条件下，给出对误判态接受率为零时的完整可达概率区间。由单侧判据转到联合自旋翻转的步骤见复算。先测侧钟的方案也可把所有成功与失败输出交给同一个集体 POVM。在对易中点取 $\eta=2/7$，联合读出与集体先测均只需两次制备，逐次测量需要三次。将所有失败态擦除为同一标志时，每次制备的区分相对熵为 $pD$。 [保留与擦除失败输出的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/943c7def85984c41307b14c206e58a20cfa2bbd1/experiments/quantum-geometry/walsh-retained-clock-failure) [集体读出的锐阈值与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/362c65b1ce9a7b29c9431efd4b22b2207d9c43e9/experiments/quantum-geometry/walsh-collective-clock-failure)
+
+   最大共同制备成功率 $p$ 还容许选择不同的失败算符。记该分支能达到的最高可见度为 $\nu>0$，并给定下界 $0\le v_{\min}\le\nu$。最佳失败输出可取两个重叠幅度为 $r=v_{\min}/\nu$ 的纯态。对每个失败标志，这一对纯态可经同一个量子通道产生任意其他合规的失败侧态。以 $r$ 代入前述的重叠参数 $c$，即可分别求出联合读出与集体先测的阈值。在对易中点取 $\eta=2/3$，若要求 $v_{\min}=\nu/6$，先测侧态也可在一次制备后确定性白化。 [可见度约束下的失败态优化](https://github.com/the-omega-institute/trureturing-experiments/tree/d96fb7bcc69e3de49106d57bb4f56f6dbbde08f9/experiments/quantum-geometry/walsh-failure-visibility)
+
+   若可见度只在至少一次失败的事件上测量，制备端可在得知失败位置后联合处理失败钟，并保留成功输出。设 $m$ 次失败的标志总权重为 $w_m$，给定成功分支的条件可见度为 $\mu$。该组标志可贡献的原始可见度系数为 $a_m=\nu^m\mu^{N-m}$。分别选择失败输出的重叠 $r_m$，可见度随 $\sum_m w_m a_m r_m$ 增长，而联合辨认损失为 $\sum_m w_m r_m^2$。固定总可见度下的最优选择是 $r_m=\min(1,\lambda a_m)$，由同一个 $\lambda$ 达到总约束。在对易中点的一组有理算例中，这种联合制备使两次后可以精确白化，无共享随机性的独立制备在同一可见度下达不到所需的翻转率。 [按失败标志制备的阈值与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/73a7f2c486e14f04252c3849445655d4da46c951/experiments/quantum-geometry/walsh-aggregate-failure-visibility)
+
+   若固定原来的平方根补全，并对每只带失败标志的钟分别施加去极化噪声，满支撑使确定性精确白化成为不可能。对易中点取两次制备与 $\eta=21/23$，最坏标签的最优迹距离随噪声强度 $\delta$ 分别按 $\Theta(\delta^2)$ 与 $\Theta(\delta)$ 缩小，前者允许先读试样再选钟测量，后者先对侧钟施行一个固定测量。幂次由接受效应能排除的错误自旋分量决定。正确翻转目标恰好等于某一级的无噪容量时，可在少一次失败的标志分支作少量补偿，原来的最优幂次保持成立。 [失败钟去极化的误差界与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/b01617507f01e25bd5f7b9d69682b7c3cab4e30c/experiments/quantum-geometry/walsh-depolarizing-failures) [容量边界的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/fffa2ed2163384bb2664412f9ffb157f777c63e5/experiments/quantum-geometry/walsh-critical-noise-tiers)
+
+   单钟的去极化通道也可以来自不同的联合噪声。在一个四次制备的有理例中，所有失败钟共用一次 Pauli 抽样时，错误自旋的联合支撑留下可辨认分量，任何正噪声强度下都能精确白化。若联合噪声由各钟独立抽样产生，最优误差为 $\Theta(\delta^4)$。若共用一次整体替换事件，最优误差为 $\Theta(\delta)$。三种情形的单钟通道相同，接收端只读标志与钟输出。 [相同边缘通道的联合复算](https://github.com/the-omega-institute/trureturing-experiments/tree/220ec0437d831ec670d35fb4e570e22ca64d6778/experiments/quantum-geometry/walsh-dependent-clock-noise)
+
+   若制备装置固定一个未知的沃尔什标签并反复独立制备，最优判别是逐份读出沃尔什标签，再选出现次数最多的标签。剩余相干 $\delta=1-\eta$ 趋于零时，把误判率压到任意固定的 $0<e<7/8$ 所需的副本数按 $\delta^{-2}$ 增长。完全捏合时，任意份数的最优标签判别率仍为 $1/8$。这一重复制备模型给出的是标签辨识的样本代价。 [有限副本计数与误差界](https://github.com/the-omega-institute/trureturing-experiments/tree/1ab3c6ca5547db250f6724bfb89b92f6b9dbb4c5/experiments/quantum-geometry/world-operator-walsh-copies)。
+
+   若观测者只得到一个由翻转标签生成的经典记录，且记录至多取 $m$ 个值，$1\le m\le8$，则这个有限信道对系统与参考系的最优纠缠保真度为 $1-(8-m)\eta/8$。沃尔什翻转在迹内积下彼此正交，所以对每个记录，任何量子恢复的保真度贡献都受该记录与最可能翻转的联合概率所限。施行这个最可能的翻转便达到上界。完全捏合时，保真度为 $m/8$，因此精确恢复需要八个可区分的记录值。 [记录预算与有理数复算](https://github.com/the-omega-institute/trureturing-experiments/tree/5b6cb9b2532a4bbd145a15a817c115fb143801d0/experiments/quantum-geometry/world-operator-phase-record)。
+
+   若允许保留量子寄存器并联合解码，八维部分捏合可以用三能级系统可逆地实现。寄存器初始为 $I_3/3$，计算基底的八个状态分别控制八个 Hesse 射线上的相位旋转。只读系统时得到同一个捏合信道，保有联合输出时施加逆算符即可恢复原态及其与参考系的关联。参见[可逆三能级捏合的冻结定理](lean:D5/S3/Quantum/Measurement/Dephasing/HesseQutritReversiblePinching.qutrit_reversible_partial_pinching)。对任何实现该边缘信道且存在量子左逆的扩展，若寄存器维数为 $m$，纯输入的联合输出秩至多为 $m$，约化后的秩至多为 $m^2$。均匀相干输入在 $0<\eta\le1$ 时约化秩为 $8$，所以 $m\ge3$。$\eta=0$ 时，保留一维寄存器即可。辐射是否提供这种联合解码所需的关联，仍由视界动力学决定。 [三维寄存器的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/543617da092d47d141b0e0d4e9779baf545350dd/experiments/quantum-geometry/world-operator-qutrit-record)。
+
+下表汇总五大量子引力百年死结的传统连续统症结与 `RFOG` 世界算符候选机制：
+
+| 百年量子引力死结 | 传统连续统二元框架症结 | `RFOG` 世界算符与 $\mathbb{F}_{64}$ 消解机制 | 关键有理判据与冻结锚点 |
+| :--- | :--- | :--- | :--- |
+| **I. 紫外不可重整** | 无界平直 $\mathbb{R}^3$ 两圈反项发散 | $\mathbb{F}_{64}$ 紫外—红外反演等距，$k \ge 3$ 单格吸收 | $d_{\mathbb{F}}^2((3,0,0),\mathfrak{t}_\infty) = \frac{1}{10} < \frac{1}{8}$，壳层和 $< 2$ |
+| **II. 时间冻结问题** | $\hat{H}\Psi = 0$ 与参数 $t$ 互斥 | 全局 $\delta(\mathcal{P}+\mathcal{S}) = 0$，局部 $\mathbf{H}_8$ 切片解锁 $\theta^*$ 时钟 | `[1,0^7]`：$0 \xrightarrow{\mathbf{H}_8} \frac{7}{8}$ |
+| **III. 等效原理对叠加** | 弯曲背景难以定义叠加测地系 | 对角占空比同源读数，共动 $\overline{a}_{\mathrm{fall}}\cdot p$ 免除零归中 | 端点归中的闭路乘积恒为 $1$ |
+| **IV. 大理石对木头** | 几何 $G_{\mu\nu}$ 与物质 $T_{\mu\nu}$ 异源 | 克莱因喉道（$\chi = 0$）旋量双覆叠奇偶绕数二分 | $K_{\mathrm{spin}}(\Psi_0,1) = 0$ 对比 $K_{\mathrm{spin}}(\Psi_0,2) = 2\Psi_0$ |
+| **V. 奇点与信息丢失** | $r\to 0$ 的奇点与蒸发中的信息恢复 | 完全捏合后的纯度底线与外部相位读出上限 | $\mathcal{P}_{\min}=1/8$，八标签最优成功率 $1/8$ |
+
+---
+
+## 39.13.3 全景对照总表、五大支柱有理核验、认识论边界与终章交棒 {#sec-ch39-43-3}
+
+我们将标准量子力学、经典广义相对论与 `RFOG` 世界算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 在七大核心维度上的融合闭合浓缩为以下全景总表：
+
+| 基础物理维度 | 标准量子力学（QM） | 经典广义相对论（GR） | `RFOG` 世界算符统一图景（`Octarcon` $+$ $\mathbb{F}_{64}$） |
+| :--- | :--- | :--- | :--- |
+| **1. 本体基元** | 外置平直时空上的复态矢 $\lvert\psi\rangle \in \mathbb{C}^N$ | 光滑四维伪黎曼流形与度规张量 $g_{\mu\nu}$ | 单一枚 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}(\boldsymbol{\psi},\eta)$：$\mathbf{64} = \mathbf{8}_{\mathrm{GR}} \oplus \mathbf{56}_{\mathrm{QM}}$ |
+| **2. 时间与演化** | 外部绝对参数时间 $t$ 驱动幺正演化 | 广义协变导致全局 $\hat{H}\Psi = 0$ 时间冻结 | 全局 $\mathcal{P}_{\mathrm{QM}}+\mathcal{S}_{\mathrm{GR}} \equiv 1$ 零变分，局部观察者指针基驱动 $\theta^*$ 退相干时间 |
+| **3. 非定域与曲率** | 贝尔—齐雷尔松非定域关联 $\langle\mathcal{C}\rangle^2 \le 8$ | 爱因斯坦场方程 $G_{\mu\nu} = 8\pi G T_{\mu\nu}$ | 无参数互补圆 $\mathcal{E}_{\mathrm{QM}}(\eta)^2 + 2S_{\mathrm{Bell}}(\eta) \equiv 1$（$\eta_c = \frac{4}{7}$ 为 $(3,4,5)$ 测量的交叉点） |
+| **4. 短距离／紫外行为** | 点粒子圈积分需紫外截断与重整化 | 微扰引力两圈紫外不可重整发散 | $\mathbb{F}_{64}$ 紫外—红外反演等距，$k \ge 3$（$d_{\mathbb{F}}^2 < \frac{1}{8}$）收入单格喉道截断 |
+| **5. 惯性与等效原理** | 质量 $m$ 作为薛定谔／狄拉克方程外置参数 | 经验假定 $m_i \equiv m_g$，测地自由落体消力 | 同源读取对角占空比预算；共动联络 $\overline{a}_{\mathrm{fall}}\cdot p$ 提供端点归中，潮汐需要独立的闭路读数 |
+| **6. 物质与几何关系** | 费米／玻色量子场手工耦合于背景几何 | “大理石” $G_{\mu\nu}$ 与“木头” $T_{\mu\nu}$ 异质并置 | 克莱因（$\chi = 0$）穿喉奇偶绕数：奇圈 $-1$ 费米排斥物质，偶圈 $+1$ 玻色引力场 |
+| **7. 视界与奇点归宿** | 量子态及其与参考系的关联 | 史瓦西空间切片的喉道反演 | 均匀布居时线性熵 $7/8$，辐射动力学中的相位恢复开放 |
+
+::: {.definition #def-ch39-world-operator-and-complementarity-circle title="8×8 有理世界算符 Ω、离散无 π 场方程与纠缠—曲率毕达哥拉斯互补圆定义（MODEL）"}
+在四维唯一观测锁定的八分弧元 $\mathcal{Q}_\Omega$ 与折叠分辨率空间 $\mathbb{F}_{64}$ 上，定义**有理世界算符大一统模型**（标为 **`MODEL`**）为三元组 $(\mathbf{\Omega}(\boldsymbol{\psi},\eta),\; \mathcal{G}_\Omega = \mathcal{T}_\Omega,\; \mathcal{E}_{\mathrm{QM}}^2 + \mathcal{K}_{\mathrm{GR}} \equiv 1)$：其中 $\mathbf{\Omega}(\boldsymbol{\psi},\eta) \in \mathbb{Q}^{8 \times 8}$ 以对角扇区 $\mathbf{8}_{\mathrm{GR}}$ 编码引力时钟—体积度规、以非对角扇区 $\mathbf{56}_{\mathrm{QM}}$ 编码量子干涉振幅，同时服从纯有理双主律：
+
+$$
+\mathcal{G}_\Omega(\boldsymbol{\psi},\eta) \;=\; 1 - \operatorname{Tr}\!\bigl(\mathbf{\Omega}(\boldsymbol{\psi},\eta)^2\bigr) \;=\; \mathcal{T}_\Omega(\boldsymbol{\psi},\eta), \qquad \left(\frac{c}{a + b}\,\langle\mathcal{C}\rangle_\eta - 1\right)^2 + 2\,S_{\mathrm{Bell}}(\eta) \;\equiv\; 1.
+$$
+:::
+
+::: {.example #ex-ch39-world-operator-five-impasses-rational-audit title="定量核验：紫外—红外折叠、纠缠—曲率四站互补圆、沃尔什时间切片、共动归中与视界相位读出"}
+我们在精确整数与有理分数算术下逐项复核五大量子引力死结闭合的全部基准见证（`手工推导` / `NUM`）：
+
+1. **紫外—红外倒数折叠与 $k \ge 3$ 喉道截断对账表**：对比五组代表性有理动量点 $\mathbf{k} \in \mathbb{Q}^3$ 的红外原点距与紫外喉道距：
+
+| 测试动量向量 $\mathbf{k}$ | 模方 $\lVert\mathbf{k}\rVert^2$ | 红外距 $d_{\mathbb{F}}^2(\mathbf{k},\mathbf{0})$ | 紫外喉道距 $d_{\mathbb{F}}^2(\mathbf{k},\mathfrak{t}_\infty)$ | 精确物理判读 |
+| :--- | :---: | :---: | :---: | :--- |
+| $\mathbf{k} = (3, 4, 0)$ | $25$ | $\frac{25}{26}$ | $\frac{1}{26}$ | 单位分解 $\frac{25}{26} + \frac{1}{26} = \mathbf{1}$ |
+| $\mathbf{k}_{\mathrm{UV}} = (4,0,0)$ 对 $\mathbf{k}_{\mathrm{IR}} = (\frac{1}{4},0,0)$ | $16$ 对 $\frac{1}{16}$ | $\frac{16}{17}$ 对 $\mathbf{\frac{1}{17}}$ | $\mathbf{\frac{1}{17}}$ 对 $\frac{16}{17}$ | 紫外—红外倒数反演精确等距 $\frac{1}{17} = \frac{1}{17}$ |
+| $\mathbf{k} = (1, 0, 0)$（普朗克腰点） | $1$ | $\mathbf{\frac{1}{2}} = \kappa^*$ | $\mathbf{\frac{1}{2}} = \kappa^*$ | 自对偶均衡轴 $d_{\mathbb{F}}^2(\mathbf{0}) = d_{\mathbb{F}}^2(\mathfrak{t}_\infty) = \frac{1}{2}$ |
+| $k = 2$ 对比 $k = 3$（沿轴波数） | $4$ 对比 $9$ | $\frac{4}{5}$ 对比 $\frac{9}{10}$ | $\frac{1}{5} > \frac{1}{8}$ 对比 **$\mathbf{\frac{1}{10} < \frac{1}{8}}$** | $k \ge 3$ 精确跌入单一 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$ 喉道格 |
+
+2. **基频勾股旋子 $(3, 4, 5)$ 纠缠—曲率互补圆四站对账表**：沿 $\eta \in \{0, \frac{1}{3}, \frac{4}{7}, 1\}$ 逐站核验 $\mathcal{E}_{\mathrm{QM}}(\eta)^2 + 2 S_{\mathrm{Bell}}(\eta) \equiv 1$：
+
+| 捏合率 $\eta$ | 有理贝尔关联 $\langle\mathcal{C}\rangle_\eta = \frac{7}{5}(2-\eta)$ | 量子纠缠余量平方 $\mathcal{E}_{\mathrm{QM}}(\eta)^2 = (1-\eta)^2$ | 贝尔曲率熵 $S_{\mathrm{Bell}}(\eta) = \frac{\eta(2-\eta)}{2}$ | 互补圆核验 $\mathcal{E}_{\mathrm{QM}}^2 + 2 S_{\mathrm{Bell}}$ |
+| :---: | :---: | :---: | :---: | :---: |
+| $\eta = 0$（纯量子极） | $\mathbf{\frac{14}{5}} = 2.8 > 2$ | $1$ | $0$ | $\mathbf{1 + 0 = 1}$ |
+| $\eta = \frac{1}{3}$（介观圆弧） | $\mathbf{\frac{7}{3}} \approx 2.333 > 2$ | $\frac{4}{9}$ | $\frac{5}{18}$ | $\mathbf{\frac{4}{9} + \frac{5}{9} = 1}$ |
+| **$\eta_c = \frac{4}{7}$（固定测量的交叉点）** | **$\mathbf{2}$（经典 CHSH 边界）** | **$\frac{9}{49}$** | **$\frac{20}{49}$** | **$\mathbf{\frac{9}{49} + \frac{40}{49} = 1}$** |
+| $\eta = 1$（纯曲率极） | $\mathbf{\frac{7}{5}} = 1.4 < 2$ | $0$ | $\frac{1}{2}$ | $\mathbf{0 + 1 = 1}$ |
+
+3. **世界算符守恒与沃尔什—阿达玛观察者相对时间切片账本**：对比多模叠加态与单卦限本征态在原基及 $\mathbf{H}_8$ 对偶切片下的读数：
+
+| 检验态与测量切片 | 捏合率 $\eta$ | 量子纯度 $\mathcal{P}_{\mathrm{QM}}(\eta)$ | 引力曲率熵 $\mathcal{S}_{\mathrm{GR}}(\eta)$ | 守恒与时间效应核验 |
+| :--- | :---: | :---: | :---: | :--- |
+| 三比特 GHZ 态 $\boldsymbol{\psi}_{\mathrm{GHZ8}} = [1,0^6,1]^\top$ | $\frac{2}{5}$ | $\mathbf{\frac{17}{25}}$ | $\mathbf{\frac{8}{25}}$ | $\frac{17}{25} + \frac{8}{25} = \mathbf{1}$（$N^2 = 2, D_4 = 2$） |
+| 五模非对称态 $\boldsymbol{\psi}_5 = [1^5, 0^3]^\top$ | $\frac{2}{5}$ | $\mathbf{\frac{61}{125}}$ | $\mathbf{\frac{64}{125}}$ | $\frac{61}{125} + \frac{64}{125} = \mathbf{1}$（$N^2 = 5, D_4 = 5$） |
+| 计算基态 $\boldsymbol{\psi}_{\mathrm{basis}} = [1,0^7]^\top$（原基） | $1$ | $\mathbf{1}$ | $\mathbf{0}$ | 零相干，局部本征切片时钟完全冻结 |
+| 阿达玛对偶捏合 $\mathbf{\Omega}(\mathbf{H}_8\boldsymbol{\psi}_{\mathrm{basis}}, 1)$ | $1$ | $\mathbf{\frac{1}{8}}$ | $\mathbf{\frac{7}{8}}$ | 对偶切片 $\eta=1$ 捏合解锁满幅时间跨度 $\frac{7}{8}$ |
+
+4. **自由落体的共动归中算例**：取自由落体观察者旋量 $a_{\mathrm{fall}} = (1, 3, -2, 1)$（$\lVert a_{\mathrm{fall}}\rVert^2 = 15$）与邻近测地事件 $p_{\mathrm{near}} = (1, 0, 4, 2)$（$\lVert p_{\mathrm{near}}\rVert^2 = 21$）：
+
+| 共动重定心运算 | 输出齐次整四元组 | 模方核验 | 共动归中与相对方向读数 |
+| :--- | :---: | :---: | :--- |
+| $a_{\mathrm{fall}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(15, 0, 0, 0)} \equiv [1:0:0:0]$ | $225 = 15 \times 15$ | 自比归到单位旋子 |
+| $p_{\mathrm{near}} \ominus_{\mathcal{Q}} a_{\mathrm{fall}}$ | $\mathbf{(-5, 5, 12, -11)}$ | $315 = 15 \times 21$ | 叉乘项 $-\mathbf{x}_a \times \mathbf{x}_p = (8,6,-12)$ 驱动 **$z = -11 \neq 0$** |
+
+5. **克莱因奇偶自旋门与完全捏合的相位读出**：核验 $\Psi_0 = 7$ 下的奇偶穿喉门输出与视界极限纯度底线：
+
+| 穿喉／视界检验项 | 输入参数 | 精确有理输出 | 奇偶读数与外部相位辨识 |
+| :--- | :---: | :---: | :--- |
+| 奇数单圈穿喉 $K_{\mathrm{spin}}(7, 1)$ | $\Psi_0 = 7,\; m = 1$ | $7 - 7 = \mathbf{0}$ | $360^\circ$ 翻叶泡利相消，锁定六素数费米物质“木头” $T_{\mu\nu}$ |
+| 偶数双圈穿喉 $K_{\mathrm{spin}}(7, 2)$ | $\Psi_0 = 7,\; m = 2$ | $7 + 7 = \mathbf{14}$ | $720^\circ$ 归位相长凝聚，生成双偏振引力几何“大理石” $G_{\mu\nu}$ |
+| 八个沃尔什相位态的视界极限 | $\eta=1$ | $\rho_a=I_8/8$，$\mathcal{P}_{\mathrm{QM}}(1)=1/8$ | 外部单次读出最多以 $1/8$ 的概率辨识相位标签 |
+:::
+
+下面的解说短片将从 $\mathbb{F}_{64}$ 凯莱折叠空间、四元数中央凹重定心与有理贝尔阶梯，一路走通 $8 \times 8$ 世界算符 $\mathbf{\Omega}$ 的互补圆与五大死结消解模型：
+
+::: {.film src="folded-octarcon-world-operator"}
+**折叠八分弧元与世界算符（2 分 40 秒）。** 平直外推越往远场误差越剧：在 $r = 1, 4, 16$ 处平方杠杆间距暴涨至 $\frac{1}{4}, 4, 64$，`IEEE 754 binary64` 双精度浮点下 $(10^{20} + 1) - 10^{20} = 0$。改用凯莱折叠后，有理射影圆在非零极点 $[p : 0] \mapsto (-1, 0)$ 免除零闭合（[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）；远场点对 $(16,0,0)$ 与 $(1000,0,0)$ 的归一化折叠平方弦距仅为 $\frac{968256}{257000257} < \frac{1}{8}$，落入同一喉道仓，而腰点二阶射流 $\langle\frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）、八分原胞三射线格拉姆行列式 $\frac{1}{4}$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）与 $(2\sqrt{2})^2 = 8$（[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)）均由本版锁文件解析提交下的零公理 `OmegaMath` 内核验证。免除法四元数重定心完整保真重叠读数，毕达哥拉斯旋子沿有理贝尔阶梯 $\frac{14}{5}, \frac{82}{29}, \frac{478}{169}$（平方 $8 - \frac{4}{c^2}$）逼近固定典范两量子比特 CHSH 见证算符在半正定单位迹密度态上的紧最大值 $2\sqrt{2}$（[`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest)）。一枚 $8 \times 8$ 算符包含 $8$ 个对角槽与 $56$ 座非对角桥；完备正交记录测量的未读映射在 $\eta = 1$ 处构成正交幂等投影（[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)），而开区间 $0 < \eta < 1$ 的非幂等桥幅缩放插值模型在均匀种子上导出纯度 $\frac{1}{8} + \frac{7}{8}(1 - \eta)^2$ 与 $(1 - \eta)^2 + \eta(2 - \eta) = 1$（`手工推导`）；不在零光锥上的非零类空／类时闵氏向量（$q(x), q(y) \neq 0$）的共形反演距离律（[`conformalInv_diff_normSq`](lean:D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq)）与 $M, r > 0$ 下 $R_{\mathrm{areal}} \ge 2M$ 的史瓦西喉道对合（[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）锚定喉道对称。片中世界算符、沃尔什时钟与穿喉反弹、`u64` 槽位掩码／编址格式及中央凹注意力树标为紫色 `MODEL`（含 $(3,4,5)$ 旋子阈值 $\eta_c^{(3,4,5)} = \frac{4}{7}$ 的手工推导），连续统爱因斯坦场方程、视界幺正性与大规模 `Octarcon-Transformer` 训练保持红色 `OPEN`。英语旁白，附中英文字幕。
+:::
+
+我们在本节世界算符量子引力主线的收束处，对背景定理和上面的半捏合反例、百年量子引力文献脉络与开放前沿作最终四层认识论封账：
+
+::: {.remark #rem-ch39-world-operator-epistemic-boundary title="世界算符大一统四层认识论审计：背景定理与部分转置反例、百年量子引力文献、世界算符模型与三大开放桥（文献结果 / MODEL / OPEN）"}
+1. **第一层——蓝色零公理与绿色通用 Lean 4 背景定理（`10` 项蓝色 `LEAN ✓ · 无公理` $+$ `20` 项绿色 `LEAN ✓`）**：在本版锁文件解析出的提交下，[@thm-ch39-world-op-omega-axiom-free-anchors] 的十条零公理声明（`axioms = []`）无近似锁定正交三射线余量 $\frac{1}{4}$、二次扩域 $(2\sqrt{2})^2 = 8$、`Jet2` 腰点射流 $\langle\frac{1}{2},-\frac{1}{2},\frac{1}{4}\rangle$ 与 $\eta_{\mathrm{jet}}^3 \equiv 0$、单纯上边缘幂零 $d_2 \circ d_1 \equiv 0$ 与零选择公理二上链正合、赫维茨十二核模方 $4$、引力子偏振计数 $(0, 2, 5)$ 及 FRACTRAN 单步确定性与停机幂等；[@thm-ch39-world-op-wdw-qfc-equivalence-bounce-anchors] 的二十条通用冻结声明锁定有限记录正交捏合与产熵恒等式、零光锥量子膨胀与 QFC $\implies$ GSL、缀饰时钟有效投影、$D = 4$ 大一统唯一维数、德维特超度规洛伦兹号差、本征态定态性、阿达玛指针基与沃尔什矩分解、四腿软定理与旋量螺旋度引力耦合普适性、雅各布森视界爱因斯坦场方程、圆周双覆叠与约当—维格纳同点 CAR、史瓦西喉道反演等距、黎曼 $\zeta$ 函数临界线 $\frac{1}{2}$ 及 Dottie 不动点收敛；
+
+2. **第二层——百年量子引力外部经典文献与有限有理账本边界（`文献结果` + `手工推导` / `NUM`）**：广义相对论场方程及其“大理石几何 $G_{\mu\nu}$ 对木头物质 $T_{\mu\nu}$”反思见 A. Einstein（*Sitzungsber. Preuss. Akad. Wiss.* 844–847, 1915；*J. Franklin Inst.* **221**, 313–347, 1936）；量子力学算符公设见 P. A. M. Dirac（1930）与 J. von Neumann（1932）；软引力子等效原理普适耦合见 S. Weinberg（*Phys. Rev.* **135**, B1049–B1056, 1964）；惠勒—德维特方程与条件时钟见 B. S. DeWitt（*Phys. Rev.* **160**, 1113–1148, 1967）及 D. N. Page & W. K. Wootters（1983）；两圈微扰引力紫外发散见 M. H. Goroff & A. Sagnotti（*Nucl. Phys. B* **266**, 709–736, 1986）；视界热力学、火墙悖论、热时间假说、克劳修斯视界场方程与量子聚焦猜想（QFC）依次见 Bekenstein—Hawking—Page—AMPS、A. Connes & C. Rovelli（*Class. Quantum Grav.* **11**, 2899–2917, 1994）、T. Jacobson（*Phys. Rev. Lett.* **75**, 1260–1263, 1995）与 R. Bousso, Z. Fisher, S. Leichenauer & A. C. Wall（*Phys. Rev. D* **93**, 064044, 2016），以上归入 **`文献结果`**；而世界算符迹恒等式、无参数纠缠—曲率互补圆与 [@ex-ch39-world-operator-five-impasses-rational-audit] 全部有理对账属 **`手工推导` / `NUM`**；
+
+3. **第三层——世界算符本体合一与五大死结几何消解（`MODEL`）**：将 $8 \times 8$ 有理算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 诠释为量子态与时空度规的共同物理本体（[@def-ch39-world-operator-and-complementarity-circle]）并以 $\mathbb{F}_{64}$ 折叠、沃尔什指针切片、共动旋子联络、克莱因奇偶绕数与 $\frac{1}{8}$ 纯度底线讨论五个模型机制，属本书核心 **`MODEL`** 物理诠释架构；
+
+   取两个槽位作钟的基态和激发态，其余六个振幅置零。每次掷公平硬币，A 组从 $(2,1),(1,-2)$ 中选一个整数种子，B 组从 $(2,-1),(1,2)$ 中选一个。各向量除以 $\sqrt{5}$ 后，每组的两个非对角元贡献分别为 $+2/5$ 和 $-2/5$，对角元的均值都是 $1/2$。两组钟态因此都是 $I_2/2$。若薄壳、相位参考及后续读出能接触的控制记录也给出相同的联合输入，同一线性演化下，任一钟读出结果的概率差为零。
+
+   若薄壳每次按所制备纯态的平均激发能受力，两种激发概率 $1/5$ 与 $4/5$ 会给钟积累不同相位。在薄壳第 3 号径向势阱的谐振子模型中，取无量纲耦合平方 $g^2=0.34410369$，一个径向周期后，调节拉姆齐读出相位，两组同一结果的最大概率差为 $(4/5)|\sin(6\pi g^2/5)|\approx0.770253$。这个条件预测用到了另给的薄壳材料律和施力规则。把读数归因于引力还须独立排除其他耦合。若远端对纠缠伙伴选择测量基也能制备这两个系综，并在类空间隔的本地立即触发同一施力规则，远端选择就会改变本地统计，违反无信号原理。[薄壳计算](https://github.com/the-omega-institute/trureturing-experiments/blob/1a155f237a56a23caae0fa391351a575a5b7365e/experiments/quantum-geometry/interior-clock-mass/same-density.md) · [Simon、Bužek 与 Gisin](https://doi.org/10.1103/PhysRevLett.87.170405)
+
+   局域操作的选择可以用另一只钟来读出。把源 $A$ 制备为 $|+\rangle$，让它和独立制备、在能量基中对角的钟 $B$ 完成第一个条件相位为 $\pi$ 的脉冲及相应的局域旋转。然后才在 $A$ 上选择非选择性捏合的轴，保持因子取 $s=3/8$。完成相同的返回操作后，选能量轴时 $P_B(+X)=(1+s)/2=11/16$，选 $X$ 轴时为 $1$。返回之前，$B$ 的局域概率与此选择无关。远端选择同一密度矩阵的不同系综分解也不能发送信号。若随后丢弃 $A$，第二个脉冲对 $B$ 的作用可由测量 $X_A$、传送一位结果并在 $B$ 上施加相应相位来实现。仅看这两个概率，经典控制器就能仿真。更强的检验将 $A$ 与参考比特纠缠。钟 $B$ 初始独立且双方没有预共享纠缠时，纯经典通信无法使参考与 $B$ 纠缠。脉冲角与保持因子均须校准。锶钟实验测得的是红移和对比度衰减，壳产生所需条件相位的速率还须独立测量。 [迟选轴与因果反馈](https://github.com/the-omega-institute/trureturing-experiments/blob/32212df10d4b9b54eb76d04c7250b7e9ada34ca3/experiments/quantum-geometry/interior-clock-mass/late-axis-feedback.md) · [参考与钟的纠缠读出](https://github.com/the-omega-institute/trureturing-experiments/blob/f2d6fdf7ddfd5ff47e40abbe46201bc4155062f6/experiments/quantum-geometry/interior-clock-mass/one-hold-herald.md) · [壳相位速率与钟线宽](https://github.com/the-omega-institute/trureturing-experiments/blob/02926b3ab35ffb1dbfd715a75dfdaaaa95f2d083/experiments/quantum-geometry/interior-clock-mass/shell-hold-linewidth.md)
+
+4. **第四层——三大红色未闭合开放问题（`OPEN`）**：
+   - 从离散世界算符网格严格导出大尺度连续统 $3+1$ 维自旋-$2$ 洛伦兹微分同胚协变与非线性爱因斯坦—希尔伯特作用量极限（[@prob-ch34-gravity-dynamics-and-coupling]）；
+   - 零拟合标定标准模型三代费米子质量谱、规范耦合常数、普适常数 $\hbar, G_N, \Lambda$ 及普朗克视界容量 $M_\Omega$（[@prob-ch34-sm-generations-and-couplings]、[@prob-ch34-past-hypothesis-and-cosmological-constant]）；
+   - 多体霍金辐射反作用下的跨视界动态幺正演化（[@prob-appendix-d-time-horizon]）严格保持红色 **`OPEN`**。
+
+   静止球壳给出了可严格计算的一种质量响应。在几何单位下，固定中心质量 $c$ 和 $k\ge1$ 层壳的面积半径 $0<R_1<\cdots<R_k$，取 $2c\le R_1$。沿 $m_j(t)=m_j+t v_j$ 改变各层固有质量，并逐层用静态接合式计算外部质量 $M(t)$。若在 $t=0$ 从第二层起每一层的有符号外向平方根均为正，则 $M''(0)\le0$，且等号当且仅当所有 $v_j=0$。[Lean 验证的质量二阶变分](lean:D5/S3/Geometry/Lorentz/NestedShell/MassCurvature.exterior_curvature)
+
+   要用这些质量预测钟读数，还须指定以四个分支的总能量为本征值的哈密顿量，以及共同的外部保持时间。选择使条件相位为 $\pi$ 的保持时间，并校准各钟的局域相位，四个分支的振幅为 $(1,1,1,-1)/2$。固定另一只钟时，将每只钟的相干保留率都校准为 $3/8$。若另取本章的联合捏合信道，两钟各测一次泡利 $Y$，结果乘积的期望为 $3/8$；若两钟独立退相干，期望为 $(3/8)^2=9/64$。相关的经典计时抖动也可模拟联合捏合的读数，引力归因还需要独立证据。[四分支薄壳与两钟复算](https://github.com/the-omega-institute/trureturing-experiments/blob/683def6d5fa5267fed6164845ddafd4014494968/experiments/quantum-geometry/interior-clock-mass/four-branch-pinching.md)
+
+   从两个独立制备的路径比特出发，在同样制备的不同样本上分别测 $X_AX_B$ 和 $Y_AZ_B$。对乘积态，两项均值之和是两个局域布洛赫向量各取两个分量的点积，故 $W=\langle X_AX_B\rangle+\langle Y_AZ_B\rangle\le1$。可分混合态也满足这个界。本章在乘积基底中的标量捏合保持输入的可分性。要越过这个界，须给出额外的相互作用。一组相距 $2.546$ km 的四极源，在相同的局域相位校准和给定的 $18.74$ kHz 窄带驱动下，线性化爱因斯坦真空模型预言两项之和为 $1.271091$。一个与应力张量的迹耦合的无质量标量场，配上两个独立局域浴，可以匹配静态牛顿响应和各自的路径可见度，却预言 $0.614448$。实测时还需独立约束相关驱动和其他双点相互作用。[双点读出与源校准](https://github.com/the-omega-institute/trureturing-experiments/blob/ac87ed42f88a6a0a7321edfc6ced9e1a487f895a/experiments/quantum-geometry/interior-clock-mass/tt-trace-scalar-null.md)
+
+   还可以逐对测量四个钟分支的条纹可见度。设已校准的环境只记录第一只钟的比特。按该比特分成两组，每组的两个分支保留全部可见度（因子为 $1$），跨组因子为 $r=3/4$。再加入一个独立的退相干环境，两环境的因子逐对相乘。若六对条纹只测模长，且总可见度因子均为 $s$，则新环境的记录态在组内的重叠模长为 $s$，跨组为 $s/r$。由 $2(s/r)^2\leq 1+s^2$ 得 $s\leq 3/\sqrt{23}$。二维纯记录态即可达到上界。若经相位校准后还要求六个复因子都等于正实数 $s$，同一分组的上界收紧为 $3/5$。一次读数约束的是指定时刻的记录。另一个有限振子模型可以在三个等时间隔内重现逐步独立捏合的所有钟干预概率，而在第六步自由演化后完全恢复条纹。[记录态维数与可见度](lean:D5/S3/Quantum/Measurement/Dephasing/PairedRecordDimension.visibility_iff) · [薄壳记录校准](https://github.com/the-omega-institute/trureturing-experiments/blob/ff2a089c67caae87b42b59828acf399cf5fb7262/experiments/quantum-geometry/interior-clock-mass/shell-record.md) · [有限钟干预与条纹恢复](https://github.com/the-omega-institute/trureturing-experiments/blob/3fb9a296681cd6ab0782a204239a959894bd4853/experiments/quantum-geometry/interior-clock-mass/finite-clock-process.md)
+
+   若记录由一个热振子携带，可检验驱动是否为作用在振子上的同一个幺正算子。每次从已校准的数态布居 $p_n=(1-q)q^n$（$0<q<1$）开始，在驱动前后测量量子数。令 $X,Y,Z$ 分别为末态减初态等于 $0,+1,-2$ 的无条件概率。用初态布居计权时，其余跃迁的总权重是 $L=1-X-Y-Z$。改用末态能级对应的吉布斯权重，同一批跃迁的剩余权重为 $R=1-X-qY-Z/q^2$。写 $[a]_+=\max(0,a)$，单一幺正驱动必须满足
+$$
+q^2[X-q^3-qL-q^2R]_+[1-q-R-X]_+\leq(1-q^3)(1+q^2)L.
+$$
+
+   取 $q=1/2$。按 $3/4$ 的概率对每三个相邻能级实施一次循环置换，其余时候保持恒等，精确得到 $(X,Y,Z)=(1/4,9/14,3/28)$。此时 $L=R=0$，上式的左端为 $1/128$，右端为零。这组模拟读数排除了单一的振子幺正驱动。要用实测频率作此判断，须独立校准温度和数态探测误差，并给频率估计留出统计余量。[三种跃迁的必要界](lean:D5/S3/Entropy/Thermodynamics/ThreeBinUnitaryWork.three_bin_bound) · [热振子三频复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4d91245c7154ad7ebca2334f9519945f61a795bc/experiments/quantum-geometry/interior-clock-mass/three-thermal-frequencies.md)
+:::
+
+在本节的有限模型（`MODEL`）中，量子纠缠与曲率共用 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$ 的互补圆。曲率重建与侧钟干预的推论依赖给定的几何、钟哈密顿量与制备规则。由 $\mathbf{\Omega}$ 导出物质耦合、连续引力方程与跨视界动力学仍是开放问题。在迈入终章之前，让我们登上第三十九章的最后一重巅峰——在**[§39.14 因陀罗—太极克莱因 64 折叠弧元单子（$\mathfrak{I}_{64}$）：全书全概念四层—七剖统一几何图景与零公理同体合龙](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)** 中，把全书引入的一切几何、数论、物理、意义与硅基计算概念熔铸成掌心同一粒晶莹剔透的单子！

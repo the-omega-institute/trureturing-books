@@ -28,47 +28,21 @@ $$
 要想在如此高速旋转的靶子上精准雕刻量子门，第一步就是弄清楚算符矩阵指数 $\exp(A)$ 作用在特征向量 $v$（满足 $Av = \mu v$）上时究竟会发生什么。在 Lean 模块 `EnergyEigenstateStationarity` 中，下面的引理在不附加任何厄米性或归一化前提的普遍条件下，直接给出矩阵指数在本征方向上的精确标量指数化。
 
 ::: {.lemma #lemma-exponential-on-eigenline title="矩阵指数在特征向量方向上的标量指数化" lean="D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.exp_mulVec_of_eigenvector"}
-设 $n$ 为具有可判等性的有限指标类型（`Fintype n`、`DecidableEq n`），$A \in M_n(\mathbb{C})$ 为任意复方阵，$v : n \to \mathbb{C}$ 为向量，$\mu \in \mathbb{C}$ 为复标量。若 $A v = \mu v$，则
-
-$$
-\exp(A)\,v = e^\mu v.
-$$
+设 $A \in M_n(\mathbb{C})$ 为有限维复方阵，$v \in \mathbb{C}^n$，$\mu \in \mathbb{C}$。若 $A v = \mu v$，则 $\exp(A)\,v = e^\mu v$。
 :::
 
 ::: proof
-在有限维赋范空间上，矩阵指数由幂级数 $\exp(A) = \sum_{k=0}^\infty \frac{1}{k!} A^k$ 定义。由 $Av = \mu v$ 对 $k \in \mathbb{N}$ 归纳可得 $A^k v = \mu^k v$。由于矩阵—向量乘法关于第一个自变量连续线性，可逐项穿过无穷级数求和：
-
-$$
-\exp(A)\,v = \sum_{k=0}^\infty \frac{1}{k!} A^k v = \Bigl(\sum_{k=0}^\infty \frac{\mu^k}{k!}\Bigr) v = e^\mu v.
-$$
-
-完整证明由 Lean 内核检查。
+归纳得 $A^k v = \mu^k v$，将连续线性映射 $M \mapsto Mv$ 逐项穿过幂级数 $\exp(A) = \sum_{k=0}^\infty \frac{1}{k!}A^k$ 即得。完整证明由 Lean 内核检查。
 :::
 
-请注意 [@lemma-exponential-on-eigenline] 的普遍性：它允许 $v = 0$，也不要求 $A$ 厄米或幺正。现在，将它应用到量子动力学演化算符 $U(t) = \exp(-itH)$（取 $A = -itH$）与厄米哈密顿量 $H = H^*$ 的单位特征向量 $v$（满足 $v^* v = 1$ 且 $Hv = Ev$，$E, t \in \mathbb{R}$）上。此时本征方向只获得纯相位因子 $e^{-itE}$，而在消去全局相位的密度矩阵 $\rho = v v^*$（在 Lean 中通过 [`pureDensityState`](lean:D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.pureDensityState) 编码）层面，相位因子 $e^{-itE} e^{+itE} = 1$ 当场约掉，能量本征态在球面上纹丝不动！
+请注意 [@lemma-exponential-on-eigenline] 的普遍性：它允许 $v = 0$，也不要求 $A$ 厄米或幺正。现在将其应用到厄米哈密顿量 $H = H^*$ 的单位特征向量 $v$（$v^* v = 1$，$Hv = Ev$，$E, t \in \mathbb{R}$）与演化算符 $U(t) = \exp(-itH)$ 上：本征方向只获得纯相位因子 $e^{-itE}$，在纯态密度矩阵 $\rho = v v^*$（[`pureDensityState`](lean:D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.pureDensityState)）层面相位 $e^{-itE} e^{+itE} = 1$ 当场约掉，能量本征态在球面上纹丝不动！
 
 ::: {.theorem #thm-hermitian-eigenstate-stationary title="厄米哈密顿量下能量本征纯态的幺正演化与定态不变性" lean="D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_stationary"}
-设 $n$ 为具有可判等性的有限指标类型，$H \in M_n(\mathbb{C})$ 为厄米矩阵（`H.IsHermitian`），$v : n \to \mathbb{C}$ 为满足 $v^* \cdot_v v = 1$ 的单位向量，$E, t \in \mathbb{R}$ 为实数，且满足本征方程 $H v = E v$。记
-
-$$
-U = \exp\bigl((-i t) H\bigr), \qquad \rho = v v^* \quad (\text{由 }\operatorname{pureDensityState}(v, hv)\text{ 给出}),
-$$
-
-则同时成立：
-
-$$
-U \in \operatorname{unitary}\bigl(M_n(\mathbb{C})\bigr) \qquad\text{且}\qquad U \rho U^* = \rho.
-$$
+设 $H \in M_n(\mathbb{C})$ 为有限维厄米矩阵，$v \in \mathbb{C}^n$ 为单位向量（$v^* v = 1$），$E, t \in \mathbb{R}$ 满足 $H v = E v$。记 $U = \exp(-itH)$，$\rho = v v^*$，则 $U$ 幺正且 $U \rho U^* = \rho$。
 :::
 
 ::: proof
-因 $H$ 厄米（$H^* = H$）且 $t \in \mathbb{R}$，生成元 $(-it)H$ 为斜厄米矩阵，故其矩阵指数 $U = \exp((-it)H)$ 属于幺正群 $\operatorname{unitary}(M_n(\mathbb{C}))$，且 $U^* = \exp((+it)H)$。由 [@lemma-exponential-on-eigenline]（取 $\mu = -itE$），有 $Uv = e^{-itE}v$。对秩一投影矩阵 $\rho = v v^*$ 计算共轭作用：
-
-$$
-U \rho U^* = (Uv)(Uv)^* = \bigl(e^{-itE} v\bigr)\bigl(e^{+itE} v^*\bigr) = |e^{-itE}|^2\, v v^* = \rho.
-$$
-
-完整证明由 Lean 内核检查。
+因 $(-it)H$ 斜厄米，故 $U = \exp(-itH)$ 幺正；由 [@lemma-exponential-on-eigenline] 得 $Uv = e^{-itE}v$，于是 $U\rho U^* = (Uv)(Uv)^* = |e^{-itE}|^2 v v^* = \rho$。完整证明由 Lean 内核检查。
 :::
 
 [@thm-hermitian-eigenstate-stationary] 为物理控制中引入**旋转坐标系（rotating frame）**提供了定态几何支点（图 11 左栏；连续时间旋转系有效哈密顿量的标准推导汇总于 [@rem-rotating-frame-carrier-literature]）。
@@ -125,7 +99,7 @@ $$
 **同一个四分之一转，在实验室系里是螺旋，在旋转系里只是一段经线。** 左边：琥珀色的路径从北极出发，绕紫色的 $z$ 轴一圈圈盘旋，落到赤道上；右边：同一个脉冲里，琥珀色的态只沿经线从北极走到 $-y$，转轴是紫色的 $X$。示意：$25\,\mathrm{ns}$ 的脉冲里实际有 $125$ 个载频周期，图中只画 $6$ 圈。旋转系与面积律是文献结果，未在本书形式化（[@rem-rwa-pulse-area-literature]）。
 :::
 
-这一有效模型从硬件层面呼应了章首题记的几何直觉（`MODEL`）：量子态对应球面方向，而驱动其转向的控制脉冲在时域包络上表现为一个具有明确面积的几何结构（[@rem-rwa-pulse-area-literature]）。
+这一有效模型从硬件层面呼应了章首题记的几何直觉：量子态对应球面方向，而驱动其转向的控制脉冲在时域包络上表现为一个具有明确面积的几何结构（[@rem-rwa-pulse-area-literature]）。
 
 ::: {.viz src="pulse-area-virtual-z" preset="quarter" height="500"}
 **面积 $\pi/2$，转四分之一圈。** $10\,\mathrm{MHz}$、$25\,\mathrm{ns}$ 的方波：左边品红的面积是 $\pi/2$；右边琥珀色的态从北极出发，绕紫色的 $X$ 轴转过同样大小的品红扇形，停在赤道上，$P(0) = 1/2$。面积律是文献结果（[@rem-rwa-pulse-area-literature]），未在本书形式化。
@@ -133,147 +107,25 @@ $$
 
 ### 11.2.1 快振项如何抵消：从实际路径到积分作用量 {#sec-rwa-integral-action}
 
-面积律精确描述的是固定轴的平均模型。实际实验室路径与它相差多少，还须估计被略去的项。下面采用 Burgarth、Facchi、Gramegna 与 Yuasa 的 *One bound to rule them all: from Adiabatic to Zeno*（[arXiv:2111.08961v2](https://arxiv.org/abs/2111.08961v2)，Lemma 1，式 2.3–2.6；§3.3.1，式 3.27–3.34）的积分作用量方法。该节的包络示例取零相位；这里写出严格共振、任意固定相位的应用推导，仍属文献方法的数学阐释，**不作为本书新增的 Lean 验证条目，也不构成整个硬件控制过程的形式化证明**。
+面积律精确描述的是固定轴平均模型；要估计实际实验室路径与它的谱范数偏差，可采用 Burgarth、Facchi、Gramegna 与 Yuasa 的积分作用量方法（[arXiv:2111.08961v2](https://arxiv.org/abs/2111.08961v2)，Lemma 1 与 §3.3.1；以下针对严格共振、任意固定相位 $\varphi$ 写出文献应用，**不作为本书新增的 Lean 验证条目**）。
 
-**对象与假设。** 取 $\hbar=1$，$\omega=\omega_0=\omega_d>0$，实常数相位 $\varphi$，$T\geq0$。实函数 $\Omega,\Omega'$ 在 $[0,T]$ 上连续，且在 $(0,T)$ 内 $d\Omega/dt=\Omega'$；设 $M\geq0$ 满足对所有 $s\in[0,T]$ 都有 $|\Omega(s)|\leq M$。这里仅要求闭区间上的连续性与内部导数关系，不要求区间外的延拓可微。以下矩阵属于 $M_2(\mathbb C)$，所有矩阵范数均为谱范数，即欧氏向量范数诱导的算子范数。实验室模型为
+取 $\hbar = 1$、严格共振 $\omega = \omega_0 = \omega_d > 0$，以及在 $[0, T]$ 上连续可微的实包络 $\Omega$（满足 $|\Omega(s)| \le M$）。由[所钉源码库](trureturing:)的 `D5/S3/Quantum/Analysis/NonautonomousDysonPhillips.lean` 给出的非自治 Dyson–Phillips 构造，含时实验室生成元 $H_{\mathrm{lab}}(s) = \frac{\omega}{2}Z + \Omega(s)\cos(\omega s + \varphi)X$ 存在唯一的幺正温和演化路径 $U_{\mathrm{lab}}$；转到旋转系 $U_2(t) = e^{i\omega t Z/2} U_{\mathrm{lab}}(t)$ 后，其生成元分解为平均项与二倍频快振项之和 $H_2(s) = H_1(s) + \Delta(s)$，其中平均路径正是面积指数 $U_1(t) = \exp\bigl[-\frac{i}{2}\bigl(\int_0^t \Omega(s)\,ds\bigr)(\cos\varphi\,X + \sin\varphi\,Y)\bigr]$。
 
-$$
-H_{\mathrm{lab}}(s)=\frac{\omega}{2}Z
-  +\Omega(s)\cos(\omega s+\varphi)X.
-$$
-
-**先构造原路径。** 在矩阵 Banach 空间上取恒等收缩半群 $S(t)A=A$，以及左乘系数 $B_H(s)A=-iH(s)A$。连续的 $H$ 在有限闭区间上有界，因此原始非自治 Dyson–Phillips 构造适用。其源码与适用边界见[所钉源码库](trureturing:)中的 `D5/S3/Quantum/Analysis/NonautonomousDysonPhillips.lean`（`evolution`、`nonautonomous_bounded_perturbation`）及 `Blueprint/D5/S3/Quantum/Analysis/NonautonomousDysonPhillips.md`。具体取
+关键机制在于对快振差项的原函数 $P(t) := \int_0^t \Delta(s)\,ds$ 分部积分：虽然瞬时振幅 $\norm{\Delta(s)} = |\Omega(s)|/2$ 不随 $\omega$ 衰减，但积分原函数的谱范数受端点与包络总变化量控制为 $O(1/\omega)$：
 
 $$
-\begin{aligned}
-F_0(t)&=I,\\
-F_{n+1}(t)&=-i\int_0^t H(s)F_n(s)\,ds,\\
-U_H(t)&=\sum_{n=0}^{\infty}F_n(t)
-       =\operatorname{evolution}(S,B_H,t,0)I.
-\end{aligned}
+\norm{P(t)} = \frac{1}{2}\left|\int_0^t \Omega(s)e^{i(2\omega s + \varphi)}\,ds\right| \le \frac{2M + \int_0^T |\Omega'(s)|\,ds}{4\omega} =: K_T.
 $$
 
-这些是保留左乘顺序的矩阵值 Bochner 积分。若 $\norm{H(s)}\leq K_H$，则 $\norm{F_n(t)}\leq(K_Ht)^n/n!$，级数一致收敛，给出唯一连续温和路径
+结合可复用的积分作用量不等式 $\norm{U_2(t) - U_1(t)} \le \norm{P(t)} + \int_0^t \norm{P(s)}(\norm{H_1(s)} + \norm{H_2(s)})\,ds$ 及 $\norm{H_1(s)} + \norm{H_2(s)} \le \frac{3}{2}|\Omega(s)|$，对**每个** $t \in [0, T]$ 都有一致谱范数误差界（同样控制实验室距离 $\norm{U_{\mathrm{lab}}(t) - V(t)^* U_1(t)}$）：
 
 $$
-U_H(t)=I-i\int_0^t H(s)U_H(s)\,ds.
+\norm{U_2(t) - U_1(t)} \le \frac{2M + \int_0^T |\Omega'(s)|\,ds}{4\omega}\left(1 + \frac{3}{2}\int_0^T |\Omega(s)|\,ds\right).
 $$
 
-微积分基本定理给出内部导数 $U_H'=-iHU_H$。厄米性 $H^*=H$ 随即给出 $(U_H^*U_H)'=0$；结合初值与连续性，有 $U_H^*U_H=I$，有限方阵因而幺正。此处的微分、厄米性与物理模型辨认是对上述存在唯一性供应者的应用说明。令 $U_{\mathrm{lab}}=U_{H_{\mathrm{lab}}}$；实验室生成元在不同时刻一般不对易，不能把这条路径替换成积分后直接取矩阵指数。
+**抵消发生在积分中**：固定包络与时长而提高载频 $\omega$ 时，平均模型的误差按 $O(1/\omega)$ 压低，但面积相等本身并不能决定实际实验室传播子。例如在无量纲时间单位下取 $T = 1$、$\Omega(s) = 1 + s$（$M = 2$、$\int_0^1 |\Omega'| = 1$、$\int_0^1 |\Omega| = 3/2$），对一切 $t \in [0, 1]$ 与固定 $\varphi$ 有上界 $\frac{5}{4\omega}(1 + \frac{9}{4}) = \frac{65}{16\omega}$（物理单位中须用角频率而非 Hz，界本身无量纲）。
 
-**实际旋转路径与平均路径。** 令 $V(t)=e^{+i\omega tZ/2}$、$U_2(t)=V(t)U_{\mathrm{lab}}(t)$，由乘积求导与 $VXV^*=\cos(\omega t)X-\sin(\omega t)Y$ 得
-
-$$
-\begin{aligned}
-H_1(s)=H_{\mathrm{avg}}(s)
- &=\frac{\Omega(s)}2(\cos\varphi X+\sin\varphi Y),\\
-\Delta(s)
- &=\frac{\Omega(s)}2
-   [\cos(2\omega s+\varphi)X-\sin(2\omega s+\varphi)Y],\\
-H_2(s)&=V(s)H_{\mathrm{lab}}(s)V(s)^*\\
- &\quad+iV'(s)V(s)^*\\
- &=H_1(s)+\Delta(s),\\
- U_2'&=-iH_2U_2.
-\end{aligned}
-$$
-
-这里 $H_1$ 是上段面积律中略去快振项后的有效生成元，$H_2$ 则保留了它。两者均连续、厄米。记 $N_\varphi=\cos\varphi X+\sin\varphi Y$、$\theta(t)=\int_0^t\Omega(s)\,ds$，则候选路径
-
-$$
-U_1(t)=\exp[-i\theta(t)N_\varphi/2]
-$$
-
-满足 $U_1(0)=I$、$U_1'=-iH_1U_1$。积分后由温和唯一性，$U_1$ 正是同一原始构造对 $H_1$ 给出的路径。这说明面积指数确实辨认了平均模型的演化，而不是把它假设为实验室解。$U_1,U_2$ 均幺正且从 $I$ 出发。
-
-**可复用的积分作用量恒等式。** 对任意两条连续厄米生成元及其归一化演化路径，定义
-
-$$
-P(t)=\int_0^t[H_2(s)-H_1(s)]\,ds.
-$$
-
-固定 $t$，对 $G_t(s)=U_1(t)U_1(s)^*[I+iP(s)]U_2(s)$ 求导，利用 $P'=H_2-H_1$，得到
-
-$$
-G_t'(s)=-U_1(t)U_1(s)^*
-  [H_1(s)P(s)-P(s)H_2(s)]U_2(s).
-$$
-
-端点为 $G_t(0)=U_1(t)$ 与 $G_t(t)=[I+iP(t)]U_2(t)$。积分并移项即得文献 Lemma 1 的恒等式，乘积顺序必须保留：
-
-$$
-\begin{aligned}
-U_2(t)-U_1(t)
- &=-iP(t)U_2(t)\\
- &\quad-\int_0^t U_1(t)U_1(s)^*
-   [H_1(s)P(s)-P(s)H_2(s)]U_2(s)\,ds.
-\end{aligned}
-$$
-
-幺正左右乘不改变谱范数，三角不等式于是给出
-
-$$
-\begin{aligned}
-\norm{U_2(t)-U_1(t)}
- &\leq\norm{P(t)}\\
- &\quad+\int_0^t\norm{P(s)}
-    [\norm{H_1(s)}+\norm{H_2(s)}]\,ds.
-\end{aligned}
-$$
-
-**端点与包络变化量。** 对本节的脉冲，$P(t)=\int_0^t\Delta(s)\,ds$。令
-
-$$
-\begin{aligned}
-q(t)&=\int_0^t\Omega(s)e^{i(2\omega s+\varphi)}\,ds,\\
-P(t)&=\frac12\begin{pmatrix}0&q(t)\\\overline{q(t)}&0\end{pmatrix},\\
-\norm{P(t)}&=\frac{|q(t)|}{2}.
-\end{aligned}
-$$
-
-最后的范数关系由 $P^*P=|q|^2I/4$ 得到。对标量振荡积分分部积分，明确保留两个端点：
-
-$$
-\begin{aligned}
-q(t)&=\frac{\Omega(t)e^{i(2\omega t+\varphi)}
-             -\Omega(0)e^{i\varphi}}{2i\omega}\\
- &\quad-\frac1{2i\omega}\int_0^t
-                  \Omega'(s)e^{i(2\omega s+\varphi)}\,ds,\\
-\norm{P(t)}
- &\leq\frac{|\Omega(t)|+|\Omega(0)|
-                  +\int_0^t|\Omega'(s)|\,ds}{4\omega}\\
- &\leq\frac{2M+\int_0^T|\Omega'(s)|\,ds}{4\omega}
-   =:K_T.
-\end{aligned}
-$$
-
-固定轴 Pauli 矩阵的谱范数为 $1$，所以 $\norm{H_1(s)}=\norm{\Delta(s)}=|\Omega(s)|/2$，且 $\norm{H_2(s)}\leq|\Omega(s)|$。代入积分作用量不等式，并用非负积分从 $t$ 放大到 $T$，对**每个** $t\in[0,T]$ 得到
-
-$$
-\begin{aligned}
-&\norm{U_2(t)-U_1(t)}\\
-&\quad\leq K_T\left(1+\frac32\int_0^T|\Omega(s)|\,ds\right)\\
-&\quad=\frac{2M+\int_0^T|\Omega'(s)|\,ds}{4\omega}\\
-&\qquad\times\left(1+\frac32\int_0^T|\Omega(s)|\,ds\right).
-\end{aligned}
-$$
-
-这也等于对实验室路径 $U_{\mathrm{lab}}(t)$ 与 $V(t)^*U_1(t)$ 的同一范数误差估计。**抵消发生在积分中：** $\norm{\Delta(s)}=|\Omega(s)|/2$ 不随 $\omega$ 减小，积分原函数却由端点与包络总变化量控制为 $O(1/\omega)$。因此固定包络与有限窗口后增大载频可控制此模型的近似误差；面积相等本身不能确定实际实验室传播子。
-
-**手算核对与边界。** 选定时间单位，并以其倒数归一化角频率后，取 $T=1$、$\Omega(s)=1+s$、$\Omega'(s)=1$、$M=2$。此时
-
-$$
-\begin{aligned}
-&\int_0^1|\Omega'(s)|\,ds=1,\\
-&\int_0^1|\Omega(s)|\,ds=\frac32,\\
-&K_1\left(1+\frac32\int_0^1|\Omega(s)|\,ds\right)\\
-&\quad=\frac5{4\omega}\left(1+\frac94\right)
-  =\frac{65}{16\omega}.
-\end{aligned}
-$$
-
-该界适用于全部 $t\in[0,1]$ 与任意固定 $\varphi$。在物理单位中，$\omega,\Omega,M$ 是角频率，$\Omega'$ 的量纲是时间的负二次方；$\int|\Omega|$ 无量纲，$\int|\Omega'|$ 与 $M$ 同量纲，误差界因而无量纲，不能把以 Hz 表示的频率直接代入角频率位置。若 $\Omega\equiv0$，则 $U_2=U_1=I$；对任意允许的包络，$t=0$ 也精确相等。这些是恒等情形，不说明用粗略 $M$ 得到的上界是紧的。
-
-这里仍是孤立、严格共振的二能级模型。含切换角点或跳变的方波路径、相位调制、失谐及高能级泄漏不在这组 $C^1$ 比较假设内；理想固定轴面积律可以适用于更一般的可积包络，不能据此省去上述误差比较的正则性前提。本节估计的是两个幺正传播子的谱范数距离，与下一节 `pulse0` 的弗罗贝尼乌斯范数前提下的实部迹误差不同，也不是实验门不保真度。物理建模的文献身份仍见 [@rem-rwa-pulse-area-literature] 与 [@rem-pulses-literature]。
+边界提醒：本节限定于孤立、严格共振、$C^1$ 包络的二能级模型（含跳变的方波、相位调制、失谐与高能级泄漏不在此假设内）；其估计的是幺正传播子的谱范数距离，不同于下节 `pulse0` 在弗罗贝尼乌斯范数下的实部迹偏差，也不是实验门不保真度。
 
 ## 11.3 有序脉冲与误差界 {#sec-ordered-pulse-control}
 
@@ -292,23 +144,11 @@ $$
 当 $s = 0$ 时，被积函数恒为 $X$，故 $\operatorname{pulse0}(X, 0) = X$；当 $s \neq 0$ 时，沿区间 $[0, 1]$ 对指数函数积分，恰好给出差商核 $(si)^{-1}(\exp(siX) - I)$。下面的冻结命题证明：对任意三个实对称方阵 $A, B, C \in M_I(\mathbb{R})$，只要它们的**弗罗贝尼乌斯范数（Frobenius norm）**受同一个非负实数 $L \ge 0$ 控制（$\norm{A}_F, \norm{B}_F, \norm{C}_F \le L$），那么在任意正步长 $t > 0$ 下，三段复化脉冲核有序乘积的迹实部与理想乘积迹 $\Tr(ABC)$ 之间的绝对偏差，都受到显式二次界 $\frac{5}{4} L^5 t^2$ 的严格约束！
 
 ::: {.proposition #prop-ordered-pulse-error title="有序三脉冲积分核的闭式表达与五次范数二次迹误差界" lean="D5/S3/Quantum/Dynamics/OrderedThreePulseTrace.ordered_three_pulse_real_trace_bound"}
-设 $I$ 为具有可判等性的有限指标类型（`Fintype I`、`DecidableEq I`），$A, B, C \in M_I(\mathbb{R})$ 为三个实对称方阵（`A.IsSymm`、`B.IsSymm`、`C.IsSymm`），$L \in \mathbb{R}$ 满足 $0 \le L$，且三矩阵的弗罗贝尼乌斯范数均满足
-
-$$
-\norm{A}_F \le L, \qquad \norm{B}_F \le L, \qquad \norm{C}_F \le L.
-$$
-
-记 $A_{\mathbb{C}}, B_{\mathbb{C}}, C_{\mathbb{C}} \in M_I(\mathbb{C})$ 为其复化矩阵。则对任意正实数 $t > 0$，同时成立以下三条结论：
+设 $I$ 为有限指标集，$A, B, C \in M_I(\mathbb{R})$ 为实对称方阵且弗罗贝尼乌斯范数均满足 $\norm{A}_F, \norm{B}_F, \norm{C}_F \le L$（$L \ge 0$），$A_{\mathbb{C}}, B_{\mathbb{C}}, C_{\mathbb{C}} \in M_I(\mathbb{C})$ 为其复化矩阵。则对任意 $t > 0$，同时成立：
 
 1. **零步长极限**：对任意 $X \in M_I(\mathbb{C})$，$\operatorname{pulse0}(X, 0) = X$；
-2. **非零步长闭式公式**：对任意 $X \in M_I(\mathbb{C})$ 及任意 $s \in \mathbb{R}$，若 $s \neq 0$，则
-
-   $$
-   \operatorname{pulse0}(X, s) = (s i)^{-1}\bigl(\exp(s i X) - I\bigr);
-   $$
-
+2. **非零步长闭式公式**：对任意 $X \in M_I(\mathbb{C})$ 与 $s \neq 0$，$\operatorname{pulse0}(X, s) = (si)^{-1}(\exp(siX) - I)$；
 3. **三脉冲迹实部误差界**：
-
    $$
    \Bigl|\operatorname{Re}\Tr\bigl(\operatorname{pulse0}(A_{\mathbb{C}}, t)\,\operatorname{pulse0}(B_{\mathbb{C}}, t)\,\operatorname{pulse0}(C_{\mathbb{C}}, t)\bigr) - \Tr(A B C)\Bigr|
    \le \frac{5}{4}\,L^5\,t^2.
@@ -316,7 +156,7 @@ $$
 :::
 
 ::: proof
-在 `[0, 1]` 上对常数矩阵 $X$ 积分即得 $\operatorname{pulse0}(X, 0) = X$；当 $s \neq 0$ 时，利用微积分基本定理对导数 $\frac{d}{dr}\bigl((si)^{-1}\exp(sriX)\bigr) = \exp(sriX)X$ 在 $[0, 1]$ 上积分即得结论 2。对于结论 3，将每个 $\operatorname{pulse0}(X_{\mathbb{C}}, t)$ 展开为 $X_{\mathbb{C}} + \frac{it}{2}X_{\mathbb{C}}^2 + R_2(X_{\mathbb{C}}, t)$。由于 $A, B, C$ 为实对称矩阵，一阶虚部项 $i\frac{t}{2}\bigl(\Tr(A^2BC) + \Tr(AB^2C) + \Tr(ABC^2)\bigr)$ 的迹为纯虚数，在取实部 $\operatorname{Re}\Tr(\cdots)$ 时自动归零！剩余各项均为 $t^2$ 阶及以上，利用算子范数被弗罗贝尼乌斯范数控制（$\norm{X}_{\mathrm{op}} \le \norm{X}_F \le L$）及积分泰勒余项估计，各项系数累加严格受 $\frac{5}{4}L^5 t^2$ 控制。完整证明由 Lean 内核检查。
+结论 1、2 直接由 $[0,1]$ 上的定积分与微积分基本定理给出。对于结论 3，将每个 $\operatorname{pulse0}(X_{\mathbb{C}}, t)$ 展开至二阶 $X_{\mathbb{C}} + \frac{it}{2}X_{\mathbb{C}}^2 + R_2$：因 $A, B, C$ 实对称，一阶项 $i\frac{t}{2}(\Tr(A^2BC)+\Tr(AB^2C)+\Tr(ABC^2))$ 为纯虚数，在 $\operatorname{Re}\Tr(\cdots)$ 下严格抵消；剩余二阶及以上项由 $\norm{X}_{\mathrm{op}} \le \norm{X}_F \le L$ 控制在 $\frac{5}{4}L^5 t^2$ 内。完整证明由 Lean 内核检查。
 :::
 
 请留意 [@prop-ordered-pulse-error] 证明中那个极其精妙的几何机制：**为什么误差不是一阶的 $O(t)$，而是直接跳到了二阶的 $O(t^2)$？** 因为实对称矩阵 $A, B, C$ 的一阶修正项带有纯虚因子 $i t / 2$，而对称矩阵乘积的迹为实数，所以在取迹的实部 $\operatorname{Re}\Tr(\cdots)$ 时，一阶漂移被正交虚轴自动滤除！（同时遵守诚实契约：`pulse0` 是积分指数乘矩阵核而非幺正演化算符或硬件门保真度，其中 `NormedSpace.exp` 采用局部 $L^2$ 算子范数拓扑，而前提界 $L$ 显式施加在弗罗贝尼乌斯范数上。）
@@ -362,33 +202,31 @@ $$
 **相位改错了符号，就到了对面的极点。** 同一个电路，脉冲却以 $\varphi + \lambda = +90^\circ$（$+Y$）发出：实线绕 $+Y$ 转到南极，$P(0) = 0$；白色虚线（电路本来的意思）仍停在北极。
 :::
 
-从更一般的算子代数视角看，“推动量子态向前演化（薛定谔图像）”与“保持初态不动、把测量效应算符向后拉回（海森堡图像）”之所以给出完全相同的实验读数，源于迹配对的步进拉回恒等式。这是一般的效应拉回；前述相位参考更新对应其中的幺正共轭特例，不能把任意信道的拉回都当作可由相位寄存器实现的更新。在 Lean 模块 `ObserverPullbackTraceIdentity` 中，设 $d$ 为有限可判等指标类型，$\mathrm{MatrixAlgebra}\,d$ 为 $d\times d$ 复 $C^*$-矩阵代数，$\mathrm{DensityState}\,d$ 为其正半定迹一状态子类型，$\mathrm{QuantumChannel}\,d\,d$ 为完全正保迹（CPTP）量子信道，而 $\operatorname{evolvedState}(\mathrm{channel}, t, \rho)$ 表示状态映射 $\operatorname{mapState}(\mathrm{channel})$ 在离散步数 $t \in \mathbb{N}$ 下的迭代。
+从更一般的算子代数视角看，“推动量子态向前演化（薛定谔图像）”与“保持初态不动、把测量效应算符向后拉回（海森堡图像）”给出相同读数，源于迹配对的步进拉回恒等式。前述相位参考更新只是其中的幺正共轭特例，任意信道的拉回未必能由相位寄存器实现。
 
 ::: {.figure src="ch11-two-pictures"}
 **推态，或把读出方向倒着拉回，夹角一样，读数一样。** 左边：琥珀色的态绕紫色的轴转到新位置，读出方向（北极）不动；右边：琥珀色的态不动，灰色的读出方向倒着转同样的角度。两边青色的弧是同一个夹角 $\alpha$，所以读到 $\lvert 0\rangle$ 的概率相同。这是 [@cor-frame-pullback-readout] 在一次幺正转动下的特例。
 :::
 
 ::: {.corollary #cor-frame-pullback-readout title="量子信道离散演化与海森堡拉回迭代的迹对偶恒等式" lean="D5/S3/Quantum/Dynamics/ObserverPullbackTraceIdentity.observer_pullback_trace_identity"}
-设 $d$ 为具有可判等性的有限指标类型，$\mathrm{channel} : \mathrm{QuantumChannel}\,d\,d$ 为量子信道，$\mathrm{heisenberg} : \mathrm{MatrixAlgebra}\,d \to_{\mathrm{CP}} \mathrm{MatrixAlgebra}\,d$ 为完全正线性映射。若它们对一切矩阵状态 $\mathrm{state}$ 与矩阵效应 $\mathrm{effect}$ 满足迹对偶前提（`hduality`）：
+设 $\Phi$ 为 $d$ 维有限量子信道（CPTP），$\Phi^*$ 为完全正映射，且对一切矩阵 $X, E \in M_d(\mathbb{C})$ 满足迹对偶
 
 $$
-\forall\,\mathrm{state},\, \mathrm{effect} \in \mathrm{MatrixAlgebra}\,d,\qquad
-\Tr\bigl(\mathrm{channel}(\mathrm{state}) \cdot \mathrm{effect}\bigr) = \Tr\bigl(\mathrm{state} \cdot \mathrm{heisenberg}(\mathrm{effect})\bigr),
+\Tr\bigl(\Phi(X)\,E\bigr) = \Tr\bigl(X\,\Phi^*(E)\bigr).
 $$
 
-则对任意离散步数 $t \in \mathbb{N}$、任意密度状态 $\rho \in \mathrm{DensityState}\,d$ 与任意效应算符 $\mathrm{effect} \in \mathrm{MatrixAlgebra}\,d$，恒有
+则对任意离散步数 $t \in \mathbb{N}$、任意密度态 $\rho$ 与任意效应矩阵 $E \in M_d(\mathbb{C})$，恒有
 
 $$
-\Tr\bigl(\operatorname{evolvedState}(\mathrm{channel}, t, \rho).1 \cdot \mathrm{effect}\bigr)
-= \Tr\bigl(\rho.1 \cdot \mathrm{heisenberg}^{[t]}(\mathrm{effect})\bigr).
+\Tr\bigl(\Phi^{[t]}(\rho)\,E\bigr) = \Tr\bigl(\rho\,(\Phi^*)^{[t]}(E)\bigr).
 $$
 :::
 
 ::: proof
-对离散步数 $t \in \mathbb{N}$ 施行数学归纳。当 $t = 0$ 时，两端均为 $\Tr(\rho.1 \cdot \mathrm{effect})$。设结论对 $t$ 成立；在 $t + 1$ 步时，展开薛定谔迭代并先应用一步 `hduality` 将外层信道从状态侧拉回到效应侧，再应用归纳假设（或将 $\mathrm{heisenberg}(\mathrm{effect})$ 作为新效应代入 $t$ 步等式）并整理函数迭代复合 $\mathrm{heisenberg}^{[t+1]}(\mathrm{effect})$，两端迹严格相等。完整证明由 Lean 内核检查。
+对步数 $t \in \mathbb{N}$ 数学归纳：$t = 0$ 平凡；归纳步用一次迹对偶把外层 $\Phi$ 移至效应侧的 $\Phi^*$ 再套用归纳假设即得。完整证明由 Lean 内核检查。
 :::
 
-请准确把握 [@cor-frame-pullback-readout] 的形式化边界：这里的 $t \in \mathbb{N}$ 计数的是**信道的离散迭代步数**而非连续物理秒数，且定理以显式迹对偶假设 `hduality` 为前提（幺正参考系共轭 $\rho \mapsto U\rho U^*, E \mapsto U^* E U$ 是满足该前提的特例）。定理本身严格担保状态前推与效应拉回的迹读出等价，而不直接对硬件模拟脉冲时长、相位校准延迟或门错误率作形式化断言。
+请把握 [@cor-frame-pullback-readout] 的边界：这里的 $t \in \mathbb{N}$ 计数**离散信道步数**而非连续物理秒数，且定理仅担保显式迹对偶下的读出等价（幺正共轭 $\rho \mapsto U\rho U^*, E \mapsto U^* E U$ 是其特例），不对硬件脉冲时长、校准延迟或门错误率作形式化断言。
 
 下面这部短片把本章从脉冲面积到推与拉的对偶一步步走一遍。
 
@@ -399,36 +237,27 @@ $$
 让我们通过下面的完整数值与工程对照算例，把超导硬件中三种基本旋转的控制机制、$5\,\mathrm{GHz}$ 载频上的 $25\,\mathrm{ns}$ 四分之一转脉冲、虚拟 $Z$ 相位更新与三脉冲迹误差界逐一算清。
 
 ::: {.example #ex-five-ghz-pi-over-two title="5 GHz 载频上的 25 ns 四分之一转与虚拟 Z（含文献说明，未在本书形式化）"}
-**文献结果，未在本书形式化。** 下述超导微波控制中 $R_x, R_y, R_z$ 三种单比特门的工程对照以及第 1–3 步中的旋波近似（RWA）脉冲面积公式 $\theta = \int_0^T \Omega(t)\,dt$ 与被动虚拟 $Z$ 零附加模拟时长调度均属量子硬件工程文献结论（详见下文 [@rem-pulses-literature]），未在本书形式化；第 4 步则具体验算本章经内核验证的无量纲积分核误差界 [@prop-ordered-pulse-error]。
+**文献结果，未在本书形式化。** 第 1–3 步的硬件对照、RWA 脉冲面积与虚拟 $Z$ 调度属工程文献（见 [@rem-pulses-literature]）；第 4 步验算经内核验证的无量纲界 [@prop-ordered-pulse-error]。
 
-首先从物理机制、关键控制参数与模拟脉冲耗时三个维度对照三种核心单比特旋转：
+先对照三种基本单比特旋转的硬件机制：
 
-- **绕 $X$ 轴旋转 $R_x(\theta)$**：对应固定相位 $\varphi = 0$（同相通道 $I$）的共振微波脉冲，转角由包络积分面积 $\theta = \int_0^T \Omega(t)\,dt$ 决定，典型模拟脉冲时长 $T \approx 10\text{–}40\,\mathrm{ns}$；
-- **绕 $Y$ 轴旋转 $R_y(\theta)$**：对应固定相位 $\varphi = \pi/2$（正交通道 $Q$；按本章正相位载波约定，载波相对 $I$ 通道超前四分之一个周期）的共振微波脉冲，转角同样由包络面积 $\theta = \int_0^T \Omega(t)\,dt$ 决定，典型模拟脉冲时长 $T \approx 10\text{–}40\,\mathrm{ns}$；
-- **绕 $Z$ 轴旋转 $R_z(\lambda)$（虚拟 $Z$ 门）**：对应在经典控制软件中将参考系相位寄存器更新为 $\phi_{\mathrm{frame}} \mapsto \phi_{\mathrm{frame}} + \lambda$（当把前置 $R_z(\lambda)$ 交换至终端 $Z$ 基读出时，后续赤道脉冲的物理驱动相位按 $R_\varphi(\theta) R_z(\lambda) = R_z(\lambda) R_{\varphi - \lambda}(\theta)$ 替换为 $\varphi_{\mathrm{phys}} = \varphi - \phi_{\mathrm{frame}}$，单步即 $\varphi \mapsto \varphi - \lambda$），在理想脉冲调度下**附加模拟脉冲时长为 $0\,\mathrm{ns}$**！
+- **$R_x(\theta)$ / $R_y(\theta)$**：固定相位 $\varphi = 0$（同相通道 $I$）或 $\varphi = \pi/2$（正交通道 $Q$，按本章约定超前四分之一个周期）的共振微波脉冲，转角 $\theta = \int_0^T \Omega(t)\,dt$，典型时长 $T \approx 10\text{–}40\,\mathrm{ns}$；
+- **$R_z(\lambda)$（虚拟 $Z$ 门）**：仅在软件中更新参考系寄存器 $\phi_{\mathrm{frame}} \mapsto \phi_{\mathrm{frame}} + \lambda$ 并将后续赤道脉冲相位设为 $\varphi_{\mathrm{phys}} = \varphi - \phi_{\mathrm{frame}}$（[@rem-virtual-z-scheduling-literature]），理想调度下附加模拟时长为 **$0\,\mathrm{ns}$**。
 
-接着逐项核对具体数值：
+逐项核对数值：
 
-1. **旋转参考系消去 $5\,\mathrm{GHz}$ 载频**：取 $\hbar = 1$，固有哈密顿量 $H_0 = \frac{1}{2}\omega_0 Z$，其中 $\omega_0 = 2\pi \times (5 \times 10^9)\,\mathrm{rad\,s}^{-1}$（载频周期 $T_0 = \frac{1}{5\,\mathrm{GHz}} = 0.2\,\mathrm{ns}$）。定义 $\lvert\psi_{\mathrm{rot}}\rangle = V\lvert\psi_{\mathrm{lab}}\rangle$，$V(t) = e^{+i\omega_0 t Z/2}$，则 $H_{\mathrm{rot}} = V H_{\mathrm{lab}} V^* + i\dot{V}V^*$ 使背景项 $H_0$ 精确相消。
-2. **$25\,\mathrm{ns}$ 共振脉冲面积与四分之一转**：在共振与旋波近似（RWA）下，固定相位 $\varphi$ 的理想有效哈密顿量为 $H_{\mathrm{rot}}(t) = \frac{1}{2}\Omega(t)(\cos\varphi\, X + \sin\varphi\, Y)$。因转轴固定，不同时刻哈密顿量彼此对易，给出 $U = \exp\bigl[-i\frac{\theta}{2}(\cos\varphi\, X + \sin\varphi\, Y)\bigr]$，其中脉冲面积为 $\theta = \int_0^T \Omega(t)\,dt$。取矩形包络 $\Omega = 2\pi \times (10 \times 10^6)\,\mathrm{rad\,s}^{-1}$（拉比频率 $10\,\mathrm{MHz}$）、脉冲时长 $T = 25\,\mathrm{ns}$：包络内共包含 $25 / 0.2 = 125$ 个载频周期，积分面积恰好为
-
+1. **消去 $5\,\mathrm{GHz}$ 载频**：$\omega_0 = 2\pi \times 5\,\mathrm{GHz}$（周期 $T_0 = 0.2\,\mathrm{ns}$），旋转系变换 $V(t) = e^{+i\omega_0 t Z/2}$ 精确抵消 $H_0 = \frac{1}{2}\omega_0 Z$。
+2. **$25\,\mathrm{ns}$ 共振四分之一转**：取矩形包络 $\Omega = 2\pi \times 10\,\mathrm{MHz}$、$T = 25\,\mathrm{ns}$（包络内含 $25/0.2 = 125$ 个载频周期），脉冲面积恰为
    $$
-   \theta = \Omega T = 2\pi \times 10^7 \times 25 \times 10^{-9} = \frac{\pi}{2}.
+   \theta = \Omega T = 2\pi \times 10^7 \times 25 \times 10^{-9} = \frac{\pi}{2}, \qquad P(1 \mid 0) = \sin^2\Bigl(\frac{\pi}{4}\Bigr) = \frac{1}{2}.
    $$
-
-   从初态 $\lvert 0\rangle$ 出发，跃迁到 $\lvert 1\rangle$ 的玻恩概率为 $P(1 \mid 0) = \sin^2(\theta/2) = \sin^2(\pi/4) = \frac{1}{2}$。任何在相同有效近似下具有相同积分面积 $\int_0^T \Omega(t)\,dt = \frac{\pi}{2}$ 的平滑包络（如高斯脉冲），都实现同一个固定轴四分之一转。
-3. **虚拟 $Z$ 相位参考更新与物理驱动角符号**：记 $R_z(\lambda) = e^{-i\lambda Z/2}$ 与 $R_\varphi(\theta) = e^{-i\theta(\cos\varphi\, X + \sin\varphi\, Y)/2}$，直接验证共轭恒等式
+   在相同有效近似下，任何等面积平滑包络（如高斯脉冲）都实现同一固定轴四分之一转。
+3. **虚拟 $Z$ 相位符号核对**：由 [@rem-virtual-z-scheduling-literature] 的右移交换式 $R_\varphi(\theta) R_z(\lambda) = R_z(\lambda) R_{\varphi - \lambda}(\theta)$，对初态 $\lvert +\rangle$ 先做 $R_z(\pi/2)$ 再做 $R_x(\pi/2)$ 等价于省去物理 $Z$ 脉冲而改发 $\varphi_{\mathrm{phys}} = -\pi/2$（$-Y$）脉冲，同样给 $P(0) = 1$（呼应 [@cor-frame-pullback-readout] 的效应拉回一致性）。
+4. **无量纲 `pulse0` 三脉冲迹误差核对**：在 [@prop-ordered-pulse-error] 中取 $L = 1$、$t = 0.1$，得实部迹偏差上界
    $$
-   R_z(\lambda)\,R_\varphi(\theta)\,R_z(-\lambda) = R_{\varphi + \lambda}(\theta)
+   \frac{5}{4} L^5 t^2 = 1.25 \times 1^5 \times (0.1)^2 = 0.0125,
    $$
-   以及等价的右移交换式 $R_\varphi(\theta)\,R_z(\lambda) = R_z(\lambda)\,R_{\varphi - \lambda}(\theta)$。在主动共轭式 $R_z(\lambda) R_\varphi(\theta) R_z(-\lambda) = R_{\varphi + \lambda}(\theta)$ 中取 $\lambda = \frac{\pi}{2}$、$\varphi = 0$，基准驱动轴从 $X$（$\varphi = 0$）映为 $+Y$（$\varphi + \lambda = \frac{\pi}{2}$）；而在电路编译中，软件用被动参考系寄存器记录 $\phi_{\mathrm{frame}} \mapsto \phi_{\mathrm{frame}} + \lambda$（理想调度下无需施加额外模拟微波脉冲，$\Delta t_{\mathrm{analog}} = 0$），将前置 $R_z(\lambda)$ 向终端 $Z$ 基读出侧交换穿过 $R_\varphi(\theta)$ 时，实际发射脉冲的物理驱动角须按 $R_\varphi(\theta) R_z(\lambda) = R_z(\lambda) R_{\varphi - \lambda}(\theta)$ 设为 $\varphi_{\mathrm{phys}} = \varphi - \phi_{\mathrm{frame}} = \varphi - \lambda$。例如对初态 $\lvert +\rangle$，一次主动物理旋转 $R_z(\pi/2)$ 将布洛赫方向变为 $+y$；若后续紧接 $R_x(\pi/2)$ 与最终 $Z$ 基测量，则 $R_x(\pi/2) R_z(\pi/2)\lvert +\rangle = R_z(\pi/2) R_{-\pi/2}(\pi/2)\lvert +\rangle$ 给出 $P(0) = 1$，证明被动虚拟 $Z$ 更新必须把后续物理控制脉冲（以 $\varphi_{\mathrm{phys}} = -\pi/2$ 替换 $\varphi = 0$）与读出算符按逆向关系一致变换（[@cor-frame-pullback-readout]）。
-4. **无量纲 `pulse0` 三脉冲迹误差数值核对**：在 [@prop-ordered-pulse-error] 的独立无量纲模型中，取弗罗贝尼乌斯范数上界 $L = 1$、步长参数 $t = 0.1$，则三段积分核乘积的迹实部与 $\Tr(ABC)$ 的偏差上界为
-
-   $$
-   \frac{5}{4} L^5 t^2 = 1.25 \times 1^5 \times (0.1)^2 = 0.0125.
-   $$
-
-   再次强调：该数值是三个积分核 `pulse0` 的实部迹偏差上界，既不是硬件量子门的不保真度，也不是上面的微波脉冲面积公式本身。
+   该界刻画三个 `pulse0` 积分核的实部迹偏差，不等同于硬件门不保真度。
 :::
 
 ::: {.viz src="pulse-area-virtual-z" preset="gauss" height="500"}
@@ -436,11 +265,10 @@ $$
 :::
 
 ::: {.remark #rem-pulses-literature title="拉比脉冲面积与虚拟 Z 门（文献结果，未在本书形式化）"}
-**文献结果，未在本书形式化。** 关于超导与自旋量子硬件中的微波脉冲控制及虚拟 $Z$ 门实现，其物理建模假设与文献出处如下：
+**文献结果，未在本书形式化。** 本章硬件控制模型的文献出处与适用条件如下：
 
-1. **虚拟 $Z$ 门与零附加模拟脉冲时长**（D. C. McKay, C. J. Wood, S. Sheldon, J. M. Chow, & J. M. Gambetta, *Efficient Z gates for quantum computing*, Phys. Rev. A **96**, 022330, 2017, DOI [10.1103/PhysRevA.96.022330](https://doi.org/10.1103/PhysRevA.96.022330)；单比特旋转约定参见 M. A. Nielsen & I. L. Chuang, *Quantum Computation and Quantum Information*, 2010, §4.2）：通过更新参考系相位寄存器 $\phi_{\mathrm{frame}} \mapsto \phi_{\mathrm{frame}} + \lambda$（并在把前置 $R_z(\lambda)$ 推向最终 $Z$ 读出时将后续赤道脉冲的物理驱动相位设为 $\varphi_{\mathrm{phys}} = \varphi - \phi_{\mathrm{frame}}$）实现 $Z$ 轴旋转，在理想脉冲调度下具有零附加模拟脉冲时长（$\Delta t_{\mathrm{analog}} = 0$）。这是一项工程调度约定，不等于零经典数字延迟，也不意味着实际硬件中的总物理错误率为绝对的 $0\%$（实际系统仍受相位寄存器有限位数、混频器偏置与背景退相干限制）。
-2. **共振脉冲面积公式的前提条件**：公式 $\theta = \int_0^T \Omega(t)\,dt$ 成立需要同时满足载频共振（$\omega_d = \omega_0$）、单脉冲内驱动相位/转轴固定、理想孤立二能级模型（忽略向高能级 $\lvert 2\rangle$ 的泄漏及 DRAG 修正）以及旋波近似（RWA，$\Omega \ll \omega_0$）。若脉冲相位 $\varphi(t)$ 随时间变化或存在失谐 $\Delta(t) \neq 0$，生成元在不同时刻一般不再对易，须按具体控制保留时间排序算符 $\mathcal{T}\exp\bigl(-i\int_0^T H_{\mathrm{rot}}(t)\,dt\bigr)$；在相位固定时，恒定包络、恒定失谐则仍给出固定的倾斜转轴，彼此对易，但不再是上述共振赤道轴的面积公式。
-3. **冻结定理的精确职责边界**：本章的 [@cor-frame-pullback-readout] 仅在显式迹对偶假设 `hduality` 下证明离散步数 $t \in \mathbb{N}$ 的薛定谔—海森堡迹读出恒等式，并不对模拟脉冲时长、驱动校准、环境退相干、能级泄漏或门错误率作出形式化证明。
+1. **虚拟 $Z$ 门调度**（D. C. McKay, C. J. Wood, S. Sheldon, J. M. Chow, & J. M. Gambetta, *Efficient Z gates for quantum computing*, Phys. Rev. A **96**, 022330, 2017, DOI [10.1103/PhysRevA.96.022330](https://doi.org/10.1103/PhysRevA.96.022330)；单比特旋转约定见 M. A. Nielsen & I. L. Chuang, 2010, §4.2）：零附加模拟脉冲时长是理想脉冲调度约定，不等于零经典数字延迟或绝对 $0\%$ 错误率（实际硬件仍受相位寄存器量化、混频器偏置与退相干限制）。
+2. **共振脉冲面积公式的前提**：$\theta = \int_0^T \Omega(t)\,dt$ 依赖载频共振（$\omega_d = \omega_0$）、单脉冲内相位固定、孤立二能级模型（忽略向 $\lvert 2\rangle$ 泄漏及 DRAG 修正）与旋波近似（$\Omega \ll \omega_0$）。若存在相位调制 $\varphi(t)$ 或失谐 $\Delta(t) \neq 0$，生成元一般不再对易，须保留时间排序（相位固定且包络与失谐均恒定时虽仍沿固定倾斜轴对易，但不再满足共振赤道面积公式）。
 :::
 
 ::: {.viz src="pulse-area-virtual-z" preset="detune" height="500"}

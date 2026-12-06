@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "63d08100f31ab7d8563971cba7bc4d27c5a48c5f",
-  "pinned_at": "2026-12-05T14:44:43Z",
+  "commit": "6aea5721c0641d57934536d107cdb3f51a423717",
+  "pinned_at": "2026-12-06T19:28:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -48,7 +48,8 @@
       "kind": "inductive",
       "statement_id": "sha256:cf9edcb1b0afa3e79e62dbc00419cce07094df49bbc47cafd4e7a6158ac052e7",
       "line": 13,
-      "signature": "@[ext] structure GoldenInt where a : ℤ b : ℤ deriving DecidableEq instance : Zero GoldenInt"
+      "signature": "@[ext] structure GoldenInt where a : ℤ b : ℤ deriving DecidableEq instance : Zero GoldenInt",
+      "axioms": []
     },
     "D5/S0/Carrier/Units.isUnit_iff_norm_eq_one_or_neg_one": {
       "module": "D5/S0/Carrier/Units",
@@ -727,7 +728,12 @@
       "kind": "theorem",
       "statement_id": "sha256:072706fdc38d68c71dd04ac461b5f728248c44a55179226a3925e895ae875a22",
       "line": 39,
-      "signature": "theorem minkowski_model_set_spec (window : Set ℝ) (y : ℝ) (label : JointCoordinates) : Function.Injective minkowskiEmbedding ∧ (goldenLattice : Set (ℝ × ℝ)) = Set.range minkowskiEmbedding ∧ (y ∈ modelSet window ↔ ∃ x : GoldenInt, embedding x = y ∧ embedding (conj x) ∈ window) ∧ ((y, label) ∈ labeledModelSet window ↔ ∃ (x : GoldenInt) (n : ℕ), embedding x = y ∧ embedding (conj x) ∈ window ∧ jointCoordinates x n = label)"
+      "signature": "theorem minkowski_model_set_spec (window : Set ℝ) (y : ℝ) (label : JointCoordinates) : Function.Injective minkowskiEmbedding ∧ (goldenLattice : Set (ℝ × ℝ)) = Set.range minkowskiEmbedding ∧ (y ∈ modelSet window ↔ ∃ x : GoldenInt, embedding x = y ∧ embedding (conj x) ∈ window) ∧ ((y, label) ∈ labeledModelSet window ↔ ∃ (x : GoldenInt) (n : ℕ), embedding x = y ∧ embedding (conj x) ∈ window ∧ jointCoordinates x n = label)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Solenoid/ComplexPowerSolenoidDecomposition.logarithmicCharge_eq_zero_iff": {
       "module": "D5/S1/Solenoid/ComplexPowerSolenoidDecomposition",
@@ -1618,27 +1624,17 @@
       "module": "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation",
       "name": "D5.S3.Analytic.SeriesInequalities.OccilBernsteinDegreeElevation.degree_elevation",
       "kind": "theorem",
-      "statement_id": "sha256:b25c1dfc7769b440ceace9953e5c0f9ea3f47b4acfe6ee1ee88cd4483c6e7258",
+      "statement_id": "sha256:796ff70d809d106c8249ff0b873ee92d0efe13d46c02fd3f1b9383f1d6f7a3f8",
       "line": 50,
-      "signature": "theorem degree_elevation (n d : ℕ) (f : ℝ → ℝ) : B n f = realization (n + d) (fun k => elevate n d (fun i => f ((i : ℝ) / n)) k)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem degree_elevation (n d : ℕ) (f : ℝ → ℝ) : B n f = realization (n + d) (fun k => elevate n d (fun i => f ((i : ℝ) / n)) k)"
     },
     "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation.factorial_moments": {
       "module": "D5/S3/Analytic/SeriesInequalities/OccilBernsteinDegreeElevation",
       "name": "D5.S3.Analytic.SeriesInequalities.OccilBernsteinDegreeElevation.factorial_moments",
       "kind": "theorem",
-      "statement_id": "sha256:b25c1dfc7769b440ceace9953e5c0f9ea3f47b4acfe6ee1ee88cd4483c6e7258",
-      "line": 159,
-      "signature": "theorem factorial_moments (n d k : ℕ) (hk : k ≤ n + d) (hdegree : 2 ≤ n + d) : elevate n d (fun _ => 1) k = 1 ∧ elevate n d (fun i => i) k = (n : ℝ) * k / ((n : ℝ) + d) ∧ elevate n d (fun i => (i : ℝ) * ((i : ℝ) - 1)) k = (n : ℝ) * ((n : ℝ) - 1) * k * ((k : ℝ) - 1) / (((n : ℝ) + d) * ((n : ℝ) + d - 1))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:796ff70d809d106c8249ff0b873ee92d0efe13d46c02fd3f1b9383f1d6f7a3f8",
+      "line": 160,
+      "signature": "theorem factorial_moments (n d k : ℕ) (hk : k ≤ n + d) (hdegree : 2 ≤ n + d) : elevate n d (fun _ => 1) k = 1 ∧ elevate n d (fun i => i) k = (n : ℝ) * k / ((n : ℝ) + d) ∧ elevate n d (fun i => (i : ℝ) * ((i : ℝ) - 1)) k = (n : ℝ) * ((n : ℝ) - 1) * k * ((k : ℝ) - 1) / (((n : ℝ) + d) * ((n : ℝ) + d - 1))"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments.actual_multiplicity_moment": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments",
@@ -2143,7 +2139,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCriticalPairing.finite_gap_series_critical_pairing",
       "kind": "theorem",
-      "statement_id": "sha256:01aafac1767a4fe4c645f6463f84d6504a81893ec36e36749fd8d6fdc3cb85fd",
+      "statement_id": "sha256:e239210678df7350bd83ce5595805e7177547f93c8b613558fdd325d66b23746",
       "line": 685,
       "signature": "theorem finite_gap_series_critical_pairing (m n : ℕ) {a : ℝ} (ha : 0 < a) (p : Fin (n + 1) → ℝ) {b v : ℝ} (hb : 0 < b) (hcrit : b * v = 1) (d g : ℕ) {depthTail gapTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hgap : (List.ofFn fun i => (p i) ^ 2).Perm (List.replicate (g + 1) v ++ gapTail)) (hdt : ∀ r ∈ depthTail, 0 ≤ r ∧ r < b) (hgt : ∀ r ∈ gapTail, 0 ≤ r ∧ r < v) : let A",
       "axioms": [
@@ -2448,7 +2444,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:81d3d0159f0f02832a70c1754c81814e2451e18718e815bc39ad7f9961d010bf",
+      "statement_id": "sha256:5b7ae1a6327f2f0d3eb3a88959d3010430005a7e66131ca151a6c9b4a1d2306e",
       "line": 586,
       "signature": "theorem threeGapSplitting_finiteScaleTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ u ∈ depthTail, u < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) (r : ℕ → ℝ) (hr : ∀ k, 0 ≤ r k) (hr' : ∀ k, r k ≤ 1) {lam : ℝ} (hlam : 0 ≤ lam) (hscale : Tendsto (fun k : ℕ => (k : ℝ) * (1 - r k)) atTop (𝓝 lam)) : let C",
       "axioms": [
@@ -2456,6 +2452,61 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error",
+      "kind": "theorem",
+      "statement_id": "sha256:2e1963e70179f8585b557007f41653c524937eeb5d18e82dd424bcaa007e0a9a",
+      "line": 449,
+      "signature": "theorem fourthGap_uniform_fixedTail_error (a b c : ℝ) (L : List ℝ) (hL : ∀ t ∈ L, 0 ≤ t ∧ t < 1) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k i : ℕ) (r s : ℝ), 0 < k → i ≤ k → 0 ≤ r → r ≤ 1 → 0 ≤ s → let lam",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:09ed4ff45b297feae21464e01cf255647a47b919c363bb04dd263422e5a0bc25",
+      "line": 586,
+      "signature": "theorem fourthGap_fixed_tail_first_correction (a b c : ℝ) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : let A"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:ba33432386bb09ad37eccdb121a54527e4cc6c0d36b74f52e470a2aa99db85f9",
+      "line": 852,
+      "signature": "theorem fourthGap_lattice_first_correction (α β γ : ℝ) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:d2ff81c9c64ff22a5a26a906223bea95d10a7e6e5898a88154aa70e1661f7d88",
+      "line": 648,
+      "signature": "theorem fourthGap_spectral_first_correction (a b c : ℝ) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error",
+      "kind": "theorem",
+      "statement_id": "sha256:d252e0ed0e88c557e7987fd5dcf0ff16a0bc08abefdedd36a68847523516a799",
+      "line": 74,
+      "signature": "theorem fourthGap_uniform_spectral_error (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r s : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → 0 ≤ s → let lam"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections.higher_gap_recurrence": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanHigherGapCorrections",
@@ -2603,6 +2654,56 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedCriticalGapMass.critical_mass_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedCriticalGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSignedCriticalGapMass.critical_mass_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:121cdd6e6504cd4ecedab92eea3aa6cbc191ad3e077287e0a53991d6edd78e6b",
+      "line": 233,
+      "signature": "theorem critical_mass_signed_correction (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {D : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ D)) (htail : ∀ t ∈ D, t < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedDepthDeficit.normalizedRemainder_signed_deficit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedDepthDeficit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSignedDepthDeficit.normalizedRemainder_signed_deficit",
+      "kind": "theorem",
+      "statement_id": "sha256:0fbaf095615d0352d5cc7a2a82b3ae0c11e44bc3fac46556ffa85ba2926dfa00",
+      "line": 292,
+      "signature": "theorem normalizedRemainder_signed_deficit {tail : List ℝ} {b : ℝ} (hb : 0 < b) (ht : ∀ r ∈ tail, 0 ≤ r ∧ r < b) (d : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (D : List ℝ), D.Perm (List.replicate (d + 2) b ++ tail) → ∀ (n : ℕ) (s : ℝ), 0 ≤ s → let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:edb18b5e00803e92fe356f5e4d7c52687cf35a98b1c25c7b98a7f7e8df1c7793",
+      "line": 212,
+      "signature": "theorem tetrahedronAverage_endpoint_limit (α β γ : ℝ) : Tendsto (fun lam : ℝ => lam * tetrahedronAverage α β γ (-lam) / 3) atTop (𝓝 (2 * (∫ u in triangle, simplexExp α β γ u)))"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate",
+      "kind": "theorem",
+      "statement_id": "sha256:f75dfdc0bdc2df39de9b87c66d504a98592a0fa36d80738810de507723cf73c8",
+      "line": 265,
+      "signature": "theorem tetrahedronAverage_endpoint_rate (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u)| ≤ C / (1 + lam)"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order",
+      "kind": "theorem",
+      "statement_id": "sha256:f75dfdc0bdc2df39de9b87c66d504a98592a0fa36d80738810de507723cf73c8",
+      "line": 365,
+      "signature": "theorem tetrahedronAverage_endpoint_second_order (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u) + (2 * (∫ t in Icc (0 : ℝ) 1, Real.exp (t * α + (1 - t) * β)) + γ * (2 * (∫ u in triangle, simplexExp α β γ u))) / (1 + lam)| ≤ C / (1 + lam)^2"
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexGapMass.mass_eq_simplex_integral",
@@ -2646,7 +2747,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeGapSplitting",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeGapSplitting.threeGapSplitting_fixedTail_critical_limit",
       "kind": "theorem",
-      "statement_id": "sha256:e7f2a7662f56048e82d2ed74cbb0dadac911a371e57748192c2ca371209eef4d",
+      "statement_id": "sha256:7596f7d5b7d5da085b89032b24deda8a373d69bd1d1b580e2df731a7498e4887",
       "line": 731,
       "signature": "theorem threeGapSplitting_fixedTail_critical_limit (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let C",
       "axioms": [
@@ -2688,6 +2789,87 @@
       "statement_id": "sha256:1339433c8b689f11085fc1bcacb55cfd76dba0ef24f2131f6c655ba946599b89",
       "line": 317,
       "signature": "theorem twoGapSplitting_critical_limit (m : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {depthTail : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ depthTail)) (hdt : ∀ r ∈ depthTail, r < b) (α β : ℝ) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformCriticalGapMass.critical_mass_uniform_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformCriticalGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformCriticalGapMass.critical_mass_uniform_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:252d584b02b486a162b1d8b73b0a54302f6ce2bc236c993b97693d3747e0f0c6",
+      "line": 206,
+      "signature": "theorem critical_mass_uniform_bound (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {D : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ D)) (htail : ∀ t ∈ D, t < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j)^2 < v) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → let n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformDepthDeficit.normalizedRemainder_uniform_deficit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformDepthDeficit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformDepthDeficit.normalizedRemainder_uniform_deficit",
+      "kind": "theorem",
+      "statement_id": "sha256:6435c1a288cb190cb95b21fbc91e44785cfeaf1bf401f053473e3ceb7b0e492a",
+      "line": 240,
+      "signature": "theorem normalizedRemainder_uniform_deficit {tail : List ℝ} {b : ℝ} (hb : 0 < b) (ht : ∀ r ∈ tail, 0 ≤ r ∧ r < b) (d : ℕ) : ∃ C A ρ : ℝ, 0 ≤ C ∧ 0 ≤ A ∧ 0 < ρ ∧ ρ < 1 ∧ ∀ (D : List ℝ), D.Perm (List.replicate (d + 1) b ++ tail) → ∀ (n : ℕ) (s : ℝ), 0 ≤ s → let E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap.fourthGap_uniform_lattice_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGap.fourthGap_uniform_lattice_error",
+      "kind": "theorem",
+      "statement_id": "sha256:bbdfe48c14c2aadc9522b0c4c4458125b366650f322b7a4f24890eff2f60a2e0",
+      "line": 683,
+      "signature": "theorem fourthGap_uniform_lattice_error (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → let lam",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapFixedTailCorrection.fourthGap_uniform_fixed_tail_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapFixedTailCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapFixedTailCorrection.fourthGap_uniform_fixed_tail_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:ca3e3802c97ccc8085c3db26be531f081be3b67ee385713294f8aacf038698f6",
+      "line": 167,
+      "signature": "theorem fourthGap_uniform_fixed_tail_signed_correction (a : Fin 3 → ℝ) (δ : ℝ) (hδ : 0 < δ) (length : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : List ℝ), T.length = length → (∀ t ∈ T, 0 ≤ t ∧ t ≤ 1 - δ) → ∀ (k i : ℕ) (lam s : ℝ), 0 < k → i ≤ k → 0 ≤ lam → lam ≤ k → 0 ≤ s → let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:34139eae7d60eef2d493d16387b7ad5d801fd7453ef3270f7903f3e96e0256ac",
+      "line": 466,
+      "signature": "theorem fourthGap_uniform_lattice_signed_correction (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam : ℝ), 0 < k → 0 ≤ lam → lam ≤ (k : ℝ) → let r"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:bad06f1d33ab1ae5e649cbd177fcf98ef10f44a1175aa047183e6ec7e5179e95",
+      "line": 482,
+      "signature": "theorem fourthGap_uniform_spectral_signed_correction (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam s : ℝ), 0 < k → 0 ≤ lam → lam ≤ k → 0 ≤ s → let r"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformSignedCriticalGapMass.critical_mass_uniform_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformSignedCriticalGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformSignedCriticalGapMass.critical_mass_uniform_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:5f30557d6417aad472ca6de485e6dcfff8999946f721026987cd176c4ac3fa71",
+      "line": 40,
+      "signature": "theorem critical_mass_uniform_signed_correction (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {D : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ D)) (htail : ∀ t ∈ D, t < b) (α β γ δ : ℝ) (hδ : 0 < δ) : let exponents : Fin 3 → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3019,6 +3201,19 @@
       "line": 47,
       "signature": "theorem first_distinguishing_precision (p : Nat) (x y : Int) (hp : p.Prime) (hxy : x ≠ y) : IsLeast {k : Nat | precisionReading p k x ≠ precisionReading p k y} (padicValInt p (x - y) + 1)"
     },
+    "D5/S3/Arith/Congruence/RationalTangentFourMoments/Attainment.four_harmonics_attained": {
+      "module": "D5/S3/Arith/Congruence/RationalTangentFourMoments/Attainment",
+      "name": "D5.S3.Arith.Congruence.RationalTangentFourMoments.Attainment.four_harmonics_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:ce4183e8494ea2ed2eab10f3726e16ca1bc060c16279ccf9b193754830e7ef31",
+      "line": 35,
+      "signature": "theorem four_harmonics_attained (m : ℕ) (hm : 0 < m) : ∃ (x y : Fin 10 → ℤ) (w : Fin 10 → ℕ) (c : Fin 10 → Fin 10), (∀ i, (x i)^2 + (y i)^2 = 5^2) ∧ (∀ i, 0 < w i) ∧ (∑ i, w i) = m * 2304 ∧ (∀ i, c (c i) = i ∧ x (c i) = x i ∧ y (c i) = -y i ∧ w (c i) = w i) ∧ ∀ k : Fin 4, (∑ i, (w i : ℤ) * (powerNumerators (x i) (y i) (k.val + 1)).1) = 0 ∧ (∑ i, (w i : ℤ) * (powerNumerators (x i) (y i) (k.val + 1)).2) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Arith/Congruence/RationalTangentPanel.sharp_panel_size": {
       "module": "D5/S3/Arith/Congruence/RationalTangentPanel",
       "name": "D5.S3.Arith.Congruence.RationalTangentPanel.sharp_panel_size",
@@ -3094,7 +3289,7 @@
       "module": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient",
       "name": "D5.S3.Arith.RepeatingDecimal.RepeatingDecimalQuotient.long_division_invariant",
       "kind": "theorem",
-      "statement_id": "sha256:5abc9a924c79bebaaa007bb67ce76a5f19dc06d6f32a6afd8e03bb1e61e6ef59",
+      "statement_id": "sha256:92e3b6488b1006c8887f3ec43e52fb031e1a18d9beb3342cb83043df22f667c3",
       "line": 39,
       "signature": "theorem long_division_invariant (b p q n : ℕ) : q * longDivisionPrefix b p q n + remainder b p q n = b ^ n * p"
     },
@@ -3102,16 +3297,16 @@
       "module": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient",
       "name": "D5.S3.Arith.RepeatingDecimal.RepeatingDecimalQuotient.long_division_period",
       "kind": "theorem",
-      "statement_id": "sha256:5abc9a924c79bebaaa007bb67ce76a5f19dc06d6f32a6afd8e03bb1e61e6ef59",
-      "line": 125,
+      "statement_id": "sha256:92e3b6488b1006c8887f3ec43e52fb031e1a18d9beb3342cb83043df22f667c3",
+      "line": 126,
       "signature": "theorem long_division_period {b p q : ℕ} (hb : 1 < b) (hp : p < q) (L : ℕ) (hL : q ∣ b ^ L - 1) : Function.Periodic (digit b p q) L ∧ ((b : ℝ) ^ L - 1) * ((p : ℝ) / q) = (longDivisionPrefix b p q L : ℝ)"
     },
     "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_value": {
       "module": "D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient",
       "name": "D5.S3.Arith.RepeatingDecimal.RepeatingDecimalQuotient.long_division_value",
       "kind": "theorem",
-      "statement_id": "sha256:5abc9a924c79bebaaa007bb67ce76a5f19dc06d6f32a6afd8e03bb1e61e6ef59",
-      "line": 88,
+      "statement_id": "sha256:92e3b6488b1006c8887f3ec43e52fb031e1a18d9beb3342cb83043df22f667c3",
+      "line": 89,
       "signature": "theorem long_division_value {b p q : ℕ} (hb : 1 < b) (hp : p < q) : HasSum (fun n => (digit b p q n : ℝ) / (b : ℝ) ^ (n + 1)) ((p : ℝ) / q) ∧ Tendsto (fun n => (longDivisionPrefix b p q n : ℝ) / (b : ℝ) ^ n) atTop (𝓝 ((p : ℝ) / q))"
     },
     "D5/S3/Arith/Robin/CompleteMertensPeak.U": {
@@ -7979,6 +8174,19 @@
       "line": 73,
       "signature": "theorem landauer_strict_iff (beta heat entropyChange mutualInfo divergence : Real) (hbalance : beta * heat = -entropyChange + mutualInfo + divergence) (hmutualInfo : 0 <= mutualInfo) (hdivergence : 0 <= divergence) : -entropyChange < beta * heat ↔ 0 < mutualInfo + divergence"
     },
+    "D5/S3/Entropy/Thermodynamics/ThreeBinUnitaryWork.three_bin_bound": {
+      "module": "D5/S3/Entropy/Thermodynamics/ThreeBinUnitaryWork",
+      "name": "D5.S3.Entropy.Thermodynamics.ThreeBinUnitaryWork.three_bin_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:58a7f6b883eeabfe2b388cbfd62e5dd9181fb7d271f241f1cccc936e9447badc",
+      "line": 295,
+      "signature": "theorem three_bin_bound (t : ℝ × ℝ × ℝ) (realized : ∃ U : Drive, bins g U = t) : Consistent g t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_mean_failure_le": {
       "module": "D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling",
       "name": "D5.S3.Estimation.DataProcessing.OrderedCoordinateHistoryInterpreter.reveal_mean_failure_le",
@@ -10763,6 +10971,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/CenteredMasslessCFL.strict_massless_centered_triad": {
+      "module": "D5/S3/Geometry/Lorentz/CenteredMasslessCFL",
+      "name": "D5.S3.Geometry.Lorentz.CenteredMasslessCFL.strict_massless_centered_triad",
+      "kind": "theorem",
+      "statement_id": "sha256:57a3de8a50384ecd72d2f12c5be1f39732070919980ce7d6c0e7afba3a0f0a13",
+      "line": 104,
+      "signature": "theorem strict_massless_centered_triad (weight : Fin 3 → ℝ) (positive : ∀ i, 0 < weight i) (strict : ∑ i, weight i < 1) (p₀ q₀ : ℝ) (p q : Fin 3 → ℝ) (hp : OnShell weight p₀ p) (hq : OnShell weight q₀ q) (hr : OnShell weight (p₀ + q₀) (fun i => p i + q i)) : CenteredZero p₀ p ∨ CenteredZero q₀ q ∨ (Real.sin (p₀ + q₀) = 0 ∧ ∀ i, Real.sin (p i + q i) = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq": {
       "module": "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D",
       "name": "D5.S3.Geometry.Lorentz.ConformalGroupSO24In4D.conformalInv_diff_normSq",
@@ -12959,6 +13180,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/NestedShell/MassCurvature.exterior_curvature": {
+      "module": "D5/S3/Geometry/Lorentz/NestedShell/MassCurvature",
+      "name": "D5.S3.Geometry.Lorentz.NestedShell.MassCurvature.exterior_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:36f74d116220c9ccc475a02130456c1edf637d8d187761d9e173446a35f0ea3a",
+      "line": 208,
+      "signature": "theorem exterior_curvature (c : ℝ) (i : Stack) (ho : Ordered c i) (hp : PositiveOuterRoots c i) : deriv (deriv (exterior c i)) 0 ≤ 0 ∧ (deriv (deriv (exterior c i)) 0 = 0 ↔ ¬Active i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/PenroseCarterCausalCompactification4D.causal_angular_displacement": {
       "module": "D5/S3/Geometry/Lorentz/PenroseCarterCausalCompactification4D",
       "name": "D5.S3.Geometry.Lorentz.PenroseCarterCausalCompactification4D.causal_angular_displacement",
@@ -14058,6 +14292,19 @@
       "statement_id": "sha256:9ad6e65daef2080eaf0b99d2886895ed3130ebd3313a2d3104e56d4ac4fa6d1d",
       "line": 54,
       "signature": "theorem weyl_spinor_null_screen (C : WeylNullScreen.Weyl4) (z : ℂ) : weylSpinorForm (spinorOfWeyl C) ![z, 1] ![z, 1] ![z, 1] ![z, 1] = WeylNullScreen.complexTide C.val (some z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/PlaneWaves/PlaneWaveMetricCalibration.invariant_iff": {
+      "module": "D5/S3/Geometry/Lorentz/PlaneWaves/PlaneWaveMetricCalibration",
+      "name": "D5.S3.Geometry.Lorentz.PlaneWaves.PlaneWaveMetricCalibration.invariant_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:74da8809bd01a3eb0aa59f5fdbae25728b8cdafc04599e3d4c64ff36acade2d4",
+      "line": 137,
+      "signature": "theorem invariant_iff (S : Form) (a b c d : ℝ) (hS : Sᵀ = S) (hdet : a * d - b * c ≠ 0) : ((nullRotation a b)ᵀ * S * nullRotation a b = S ∧ (nullRotation c d)ᵀ * S * nullRotation c d = S) ↔ S = compatibleForm (-(S 0 3)) (nullMetricOffset S)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15182,6 +15429,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/SharedNullHolonomyClock.null_shear_clock_pencil": {
+      "module": "D5/S3/Geometry/Lorentz/SharedNullHolonomyClock",
+      "name": "D5.S3.Geometry.Lorentz.SharedNullHolonomyClock.null_shear_clock_pencil",
+      "kind": "theorem",
+      "statement_id": "sha256:c931e699fb355aecdab5116457179c03fc7c2882766af23c803e4939d52b1f23",
+      "line": 41,
+      "signature": "theorem null_shear_clock_pencil (upper : Bool) (z w : ℂ) (u v : ℝ) (t : ℂ) : clockPencil (inverseShear upper z) (clock u v w) t = (clockDet u v w : ℂ) * (t ^ 2 - 2 * t + 1) - ((‖z‖ ^ 2 * (if upper then u else v) ^ 2 : ℝ) : ℂ) * t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/SharedNullHolonomyClock.shared_clock_minimum": {
+      "module": "D5/S3/Geometry/Lorentz/SharedNullHolonomyClock",
+      "name": "D5.S3.Geometry.Lorentz.SharedNullHolonomyClock.shared_clock_minimum",
+      "kind": "theorem",
+      "statement_id": "sha256:c931e699fb355aecdab5116457179c03fc7c2882766af23c803e4939d52b1f23",
+      "line": 69,
+      "signature": "theorem shared_clock_minimum (a b : ℂ) (u v : ℝ) (w : ℂ) (ha : a ≠ 0) (hb : b ≠ 0) (hu : 0 < u) (hv : 0 < v) (hD : 0 < clockDet u v w) : ‖a‖ * ‖b‖ ≤ sharedClockParameter a b w u v ∧ (sharedClockParameter a b w u v = ‖a‖ * ‖b‖ ↔ w = 0 ∧ ‖a‖ * u = ‖b‖ * v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.det_sigma": {
       "module": "D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D",
       "name": "D5.S3.Geometry.Lorentz.SpinorHelicityDoubleCopy4D.det_sigma",
@@ -15350,6 +15623,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D.sixteen_timelike_ricci_design": {
+      "module": "D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D",
+      "name": "D5.S3.Geometry.Lorentz.TimelikeRicciDesign4D.sixteen_timelike_ricci_design",
+      "kind": "theorem",
+      "statement_id": "sha256:ad9d9809e07b93d31fa10cae689a1867c9c0f866e76328b5a98de7b87f03e3e4",
+      "line": 389,
+      "signature": "theorem sixteen_timelike_ricci_design (R S : AlgebraicCurvature4) : (∀ n : Fin 16, futureTimelike (fun i => (firstEndpoint n i : ℝ)) ∧ futureTimelike (fun i => (secondEndpoint n i : ℝ)) ∧ futureTimelike (fun i => (secondEndpoint n i : ℝ) - (firstEndpoint n i : ℝ))) ∧ (sectionalCoefficient R = sectionalCoefficient S → ricci R = ricci S)"
     },
     "D5/S3/Geometry/Lorentz/UnifiedCornerBF4D.area_boost_pair": {
       "module": "D5/S3/Geometry/Lorentz/UnifiedCornerBF4D",
@@ -15745,118 +16026,73 @@
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.curvature_ricci_split",
       "kind": "def",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 201,
-      "signature": "noncomputable def curvature_ricci_split : AlgebraicCurvature4 ≃ₗ[ℝ] (Weyl4 × TracelessRicci4 × ℝ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "noncomputable def curvature_ricci_split : AlgebraicCurvature4 ≃ₗ[ℝ] (Weyl4 × TracelessRicci4 × ℝ)"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.finrank_algebraicCurvature4": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.finrank_algebraicCurvature4",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 492,
-      "signature": "theorem finrank_algebraicCurvature4 : Module.finrank ℝ AlgebraicCurvature4 = 20",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem finrank_algebraicCurvature4 : Module.finrank ℝ AlgebraicCurvature4 = 20"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.finrank_tracelessRicci4": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.finrank_tracelessRicci4",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 259,
-      "signature": "theorem finrank_tracelessRicci4 : finrank ℝ TracelessRicci4 = 9",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem finrank_tracelessRicci4 : finrank ℝ TracelessRicci4 = 9"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.finrank_weyl4": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.finrank_weyl4",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 489,
-      "signature": "theorem finrank_weyl4 : Module.finrank ℝ Weyl4 = 10",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem finrank_weyl4 : Module.finrank ℝ Weyl4 = 10"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.null_tidal_ricci_invariance": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.null_tidal_ricci_invariance",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
-      "line": 556,
-      "signature": "theorem null_tidal_ricci_invariance (R : AlgebraicCurvature4) (r : FutureNullRay) : let k",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
+      "line": 558,
+      "signature": "theorem null_tidal_ricci_invariance (R : AlgebraicCurvature4) (r : FutureNullRay) : let k"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.weyl_electric_magnetic_equiv": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.weyl_electric_magnetic_equiv",
       "kind": "def",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 146,
-      "signature": "noncomputable def weyl_electric_magnetic_equiv : Weyl4 ≃ₗ[ℝ] (STF3 ℝ × STF3 ℝ) where toFun C",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "noncomputable def weyl_electric_magnetic_equiv : Weyl4 ≃ₗ[ℝ] (STF3 ℝ × STF3 ℝ) where toFun C"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.weyl_null_screen_sampling": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.weyl_null_screen_sampling",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
-      "line": 644,
-      "signature": "theorem weyl_null_screen_sampling {N : ℕ} (ray : Fin N → FutureNullRay) (hr : Function.Injective ray) : finrank ℝ (LinearMap.range (nullTidalSample ray)) = min 10 (2 * N) ∧ finrank ℝ (LinearMap.ker (nullTidalSample ray)) = max 0 (10 - 2 * N)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
+      "line": 646,
+      "signature": "theorem weyl_null_screen_sampling {N : ℕ} (ray : Fin N → FutureNullRay) (hr : Function.Injective ray) : finrank ℝ (LinearMap.range (nullTidalSample ray)) = min 10 (2 * N) ∧ finrank ℝ (LinearMap.ker (nullTidalSample ray)) = max 0 (10 - 2 * N)"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.weyl_null_screen_vanishing": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.weyl_null_screen_vanishing",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
-      "line": 688,
-      "signature": "theorem weyl_null_screen_vanishing {N : ℕ} (ray : Fin N → FutureNullRay) (hN : N ≤ 4) : nullTidalSample ray (vanishingWeyl ray hN) = 0 ∧ vanishingWeyl ray hN ≠ 0",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
+      "line": 690,
+      "signature": "theorem weyl_null_screen_vanishing {N : ℕ} (ray : Fin N → FutureNullRay) (hN : N ≤ 4) : nullTidalSample ray (vanishingWeyl ray hN) = 0 ∧ vanishingWeyl ray hN ≠ 0"
     },
     "D5/S3/Geometry/Lorentz/WeylNullScreen.weyl_null_screen_zero": {
       "module": "D5/S3/Geometry/Lorentz/WeylNullScreen",
       "name": "D5.S3.Geometry.Lorentz.WeylNullScreen.weyl_null_screen_zero",
       "kind": "theorem",
-      "statement_id": "sha256:6eab52357fbb567ac428d9bd8fe2f983644ca06367846d55188a0d3a7451115a",
-      "line": 679,
-      "signature": "theorem weyl_null_screen_zero (ray : Fin 5 → FutureNullRay) (hr : Function.Injective ray) (C : Weyl4) : nullTidalSample ray C = 0 ↔ C = 0",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
+      "line": 681,
+      "signature": "theorem weyl_null_screen_zero (ray : Fin 5 → FutureNullRay) (hr : Function.Injective ray) (C : Weyl4) : nullTidalSample ray C = 0 ↔ C = 0"
     },
     "D5/S3/Geometry/Orthogonality/RationalHalfFidelity.characterization": {
       "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelity",
@@ -18716,6 +18952,45 @@
       "line": 105,
       "signature": "theorem gramRankLE_iff_hasFeatureRank {M : Type*} (C : TernaryComparison M) (r : ℕ) : C.GramRankLE r ↔ C.HasFeatureRank r"
     },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation.result": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.DescentRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:201d7cf38b6818f5b8708eec2f539f39315a22363db4cb73f636010dec3bd7cd",
+      "line": 51,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PhaseAverageChannel.phase_average_spec": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PhaseAverageChannel",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PhaseAverageChannel.phase_average_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:1fb924a7fe1ad77148df650ed6b974148120a70ea72cbabd414f2b1feda0606f",
+      "line": 340,
+      "signature": "theorem phase_average_spec (L R q : unitary ℍ[ℝ]) : let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/SignedTriangleHolonomy.signed_transport_spec": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/SignedTriangleHolonomy",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.SignedTriangleHolonomy.signed_transport_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:0e9daa2e419ea73bb2975bc61253dc4e1345b728599e3fccfdeec76f661ba3b6",
+      "line": 317,
+      "signature": "theorem signed_transport_spec (a b c : ℍ[ℝ]) (ha : Quaternion.normSq a = 1) (hb : Quaternion.normSq b = 1) (hc : Quaternion.normSq c = 1) (hx : -1 < gramDot a b) (hy : -1 < gramDot b c) (hz : -1 < gramDot a c) : let b'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff": {
       "module": "D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap",
       "name": "D5.S3.Quantum.AURICOmega.IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff",
@@ -20439,6 +20714,45 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/OutputPlane/Klein64OutputPlaneNormalizer.output_plane_split": {
+      "module": "D5/S3/Quantum/AURICOmega/OutputPlane/Klein64OutputPlaneNormalizer",
+      "name": "D5.S3.Quantum.AURICOmega.OutputPlane.Klein64OutputPlaneNormalizer.output_plane_split",
+      "kind": "theorem",
+      "statement_id": "sha256:e68bbdae2c7600056c76dd19e7457ca8d36bc1af0dc1f43da0606e2033e80bc5",
+      "line": 728,
+      "signature": "theorem output_plane_split : (∀ Q : StateOrthogonal, Q ∈ normalizer ↔ conjugate Q '' Set.range planeOutput = Set.range planeOutput) ∧ (∀ (Q : normalizer) (v : Bool → ℚ), conjugate Q.val (planeOutput v) = planeOutput ((planeAction Q : PlaneMatrix) *ᵥ v)) ∧ Function.Injective payloadEmbedding ∧ planeAction.ker = payloadEmbedding.range ∧ planeAction.comp normalizerSection = MonoidHom.id PlaneOrthogonal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/OutputPlane/Klein64PayloadRotationLift.liftsRotation_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/OutputPlane/Klein64PayloadRotationLift",
+      "name": "D5.S3.Quantum.AURICOmega.OutputPlane.Klein64PayloadRotationLift.liftsRotation_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8ed4d7d6749c898340a58e6b3534d5a62947c46752a28d3ca519fbe86b3a48e8",
+      "line": 669,
+      "signature": "theorem liftsRotation_iff (c s : ℚ) : LiftsRotation ι c s ↔ Fintype.card ι = 0 ∨ (c ^ 2 + s ^ 2 = 1 ∧ (Even (Fintype.card ι) ∨ IsSquare (2 * (1 + c))))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/OutputPlane/Klein64PayloadRotationLift.sheetOutput_similar_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/OutputPlane/Klein64PayloadRotationLift",
+      "name": "D5.S3.Quantum.AURICOmega.OutputPlane.Klein64PayloadRotationLift.sheetOutput_similar_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8ed4d7d6749c898340a58e6b3534d5a62947c46752a28d3ca519fbe86b3a48e8",
+      "line": 692,
+      "signature": "theorem sheetOutput_similar_iff (z x u y : ℚ) : (∃ Q : SheetState ι, Qᵀ * Q = 1 ∧ Q * sheetOutput z x * Qᵀ = sheetOutput u y) ↔ Fintype.card ι = 0 ∨ (u ^ 2 + y ^ 2 = z ^ 2 + x ^ 2 ∧ (Even (Fintype.card ι) ∨ IsSquare (2 * (1 + (z * u + x * y) / (z ^ 2 + x ^ 2))) ∨ IsSquare (2 * (1 + (z * u + x * y) / (z ^ 2 + x ^ 2)) / (z ^ 2 + x ^ 2))))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Products/QuaternionProductFeatureRank.least_feature_rank": {
       "module": "D5/S3/Quantum/AURICOmega/Products/QuaternionProductFeatureRank",
       "name": "D5.S3.Quantum.AURICOmega.Products.QuaternionProductFeatureRank.least_feature_rank",
@@ -20722,6 +21036,19 @@
       "line": 226,
       "signature": "theorem realizable_iff (n : ℕ) : (∃ a b c d : Fin n → ℚ, hasUnitGram a b c d) ↔ 7 ≤ n"
     },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64BoundaryCircleHeight.exact_heights": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64BoundaryCircleHeight",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64BoundaryCircleHeight.exact_heights",
+      "kind": "theorem",
+      "statement_id": "sha256:9241a7059a8e5359b0b2f9146a5639949cdc6773afc09874f4f51c03b3fec319",
+      "line": 219,
+      "signature": "theorem exact_heights (m : ℚ) (c : ℕ) (u v : ℤ) (circle : u ^ 2 + v ^ 2 = (c : ℤ) ^ 2) (prim : ∃ x y z : ℤ, u * x + v * y + (c : ℤ) * z = 1) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceNumerator.coherence_numerator_iff": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceNumerator",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64CoherenceNumerator.coherence_numerator_iff",
@@ -20761,6 +21088,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64ExactPurityRank.opposite_axis_least_ranks": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64ExactPurityRank",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64ExactPurityRank.opposite_axis_least_ranks",
+      "kind": "theorem",
+      "statement_id": "sha256:0af7fc55bd1a35bc2f066b411efb4384024c6c686d9dad91ac28c24ce2013485",
+      "line": 228,
+      "signature": "theorem opposite_axis_least_ranks (r : ℚ) (k : ℕ) (hr : r ≠ 0) (hm : (r^(k+1))^2 ≠ 1) : ∃ ρ : ℚ, 0 < ρ ∧ (ρ / r^(k+1))^2 < 1 ∧ ρ^2 < 1 ∧ (output ρ 0 * output ρ 0).trace = (output 0 ρ * output 0 ρ).trace ∧ ((leastPreparationRank r k (output ρ 0) = 1 ∧ leastPreparationRank r k (output 0 ρ) = 2) ∨ (leastPreparationRank r k (output ρ 0) = 2 ∧ leastPreparationRank r k (output 0 ρ) = 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64ExactPurityRank.purity_determines_least_rank_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64ExactPurityRank",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64ExactPurityRank.purity_determines_least_rank_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0af7fc55bd1a35bc2f066b411efb4384024c6c686d9dad91ac28c24ce2013485",
+      "line": 290,
+      "signature": "theorem purity_determines_least_rank_iff (r : ℚ) (k : ℕ) : (∀ N₁ N₂ : State, (preparationRanks r k N₁).Nonempty → (preparationRanks r k N₂).Nonempty → (N₁ * N₁).trace = (N₂ * N₂).trace → leastPreparationRank r k N₁ = leastPreparationRank r k N₂) ↔ r = 0 ∨ r = 1 ∨ r = -1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64MatrixEntryHeight.exact_height": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64MatrixEntryHeight",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64MatrixEntryHeight.exact_height",
@@ -20774,11 +21127,50 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64PayloadGramImage.pure_image_classification": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64PayloadGramImage",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64PayloadGramImage.pure_image_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:b82bcb5abfbd21c22edcfc0b9e3392dffca9af1612ba610e4cf197fcee7b82be",
+      "line": 393,
+      "signature": "theorem pure_image_classification : (∀ x z : ℚ, ¬ PurePreparable 0 x z) ∧ (∀ x z : ℚ, PurePreparable 1 x z ↔ deficit x z = 0) ∧ (∀ x z : ℚ, PurePreparable 2 x z ↔ ∃ r : ℚ, deficit x z = r ^ 2) ∧ (∀ k : ℕ, (k = 3 ∨ k = 4) → ∀ x z : ℚ, PurePreparable k x z ↔ ∃ i j l : ℚ, deficit x z = i ^ 2 + j ^ 2 + l ^ 2) ∧ (∀ k : ℕ, 5 ≤ k → ∀ x z : ℚ, PurePreparable k x z ↔ x ^ 2 + z ^ 2 ≤ 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64PayloadGramImage.samePureImage_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64PayloadGramImage",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64PayloadGramImage.samePureImage_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b82bcb5abfbd21c22edcfc0b9e3392dffca9af1612ba610e4cf197fcee7b82be",
+      "line": 434,
+      "signature": "theorem samePureImage_iff (k : ℕ) : SamePureImage k ↔ k = 3 ∨ k = 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.PureMatrix.rank_positive": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.PureMatrix.rank_positive",
+      "kind": "theorem",
+      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
+      "line": 177,
+      "signature": "theorem rank_positive (M : State) (h : M.trace = 1) : 1 ≤ M.rank",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rank_at_most_two_suffices": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rank_at_most_two_suffices",
       "kind": "theorem",
-      "statement_id": "sha256:7fad028fce373752a01b276fe1f5960cf61c2bdb28187cb35803c7b7e2068c59",
+      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
       "line": 341,
       "signature": "theorem rank_at_most_two_suffices (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank ≤ 2 ∧ (step r)^[k+1] M = N",
       "axioms": [
@@ -20791,7 +21183,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rank_one_reachability",
       "kind": "theorem",
-      "statement_id": "sha256:7fad028fce373752a01b276fe1f5960cf61c2bdb28187cb35803c7b7e2068c59",
+      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
       "line": 265,
       "signature": "theorem rank_one_reachability (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ x z : ℚ, (∃ i j l : ℚ, x^2 + z^2 + i^2 + j^2 + l^2 = 1) ∧ N = output (r^(k+1)*x) ((-1:ℚ)^(k+1)*z)",
       "axioms": [
@@ -20804,7 +21196,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.strict_mixed_pure",
       "kind": "theorem",
-      "statement_id": "sha256:7fad028fce373752a01b276fe1f5960cf61c2bdb28187cb35803c7b7e2068c59",
+      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
       "line": 280,
       "signature": "theorem strict_mixed_pure (r : ℚ) (hr : r ≠ 0) (k : ℕ) : let N",
       "axioms": [
@@ -20817,7 +21209,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.zero_retention_segment",
       "kind": "theorem",
-      "statement_id": "sha256:7fad028fce373752a01b276fe1f5960cf61c2bdb28187cb35803c7b7e2068c59",
+      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
       "line": 305,
       "signature": "theorem zero_retention_segment (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank = 1 ∧ (step 0)^[k+1] M = N) ↔ ∃ Z : ℚ, Z^2 ≤ 1 ∧ N = output 0 Z",
       "axioms": [
@@ -20859,6 +21251,58 @@
       "statement_id": "sha256:9c1d00e6b651dc99e12dec0f63a54e3f0fc6b014038e38950dca8e08138965ff",
       "line": 171,
       "signature": "theorem rayKernel_isGreatest_and_integral (x y : unitary ℍ[ℝ]) : IsGreatest {r | ∃ c ∈ phaseCircle, r = quaternionModel.kappa y (quaternionModel.tri (x * c) y (x * c))} (rayKernel x y) ∧ IsGreatest {r | ∃ c ∈ phaseCircle, r = (2 * quaternionModel.kappa (x * c) y - 1) ^ 2} (rayKernel x y) ∧ ∫ χ in (0 : ℝ)..(2 * Real.pi), ⟪(x : ℍ[ℝ]) * ⟨Real.cos χ, Real.sin χ, 0, 0⟩, (y : ℍ[ℝ])⟫_ℝ ^ 2 = Real.pi * rayKernel x y"
+    },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/Klein64ClosedFamilies.closed_family_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/Klein64ClosedFamilies",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.Klein64ClosedFamilies.closed_family_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5f4f95fe6041cd6d748b3419910506c86fec0471074b466d3d707cafaa6e8cd9",
+      "line": 320,
+      "signature": "theorem closed_family_iff : (∀ (r : Fin 3 → Axis → Axis → Prop) (c : ℚ), (∀ Y ∈ family r, Yᵀ = Y) ∧ (1 : Mat) ∈ family r ∧ ∀ a, ∀ Y ∈ family r, frameDephase c a Y ∈ family r) ∧ ∀ (U : Submodule ℚ Mat) (a b : Fin 3) (ca cb : ℚ), a ≠ b → ca ≠ 1 → cb ≠ 1 → (((∀ Y ∈ U, Yᵀ = Y) ∧ U ≠ ⊥ ∧ (∀ Y ∈ U, Y * Y ∈ U) ∧ (∀ Y ∈ U, frameDephase ca a Y ∈ U) ∧ ∀ Y ∈ U, frameDephase cb b Y ∈ U) ↔ ∃! r : Fin 3 → Axis → Axis → Prop, (∀ a, Equivalence (r a)) ∧ U = family r ∧ ∀ Y ∈ family r, Y * Y ∈ family r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/Klein64NineMatrixSquare.expansion_eq_symm_part": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/Klein64NineMatrixSquare",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.Klein64NineMatrixSquare.expansion_eq_symm_part",
+      "kind": "theorem",
+      "statement_id": "sha256:00e41b9f5211e46cec611a7ca463948cafa35d4ee6743e74aea1b670691bfcc2",
+      "line": 45,
+      "signature": "theorem expansion_eq_symm_part (X : Mat) : (X.trace / 4) • (1 : Mat) + comb (fun b k => (X * square b k).trace / 4) = (1/2 : ℚ) • (X + Xᵀ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/Klein64NineMatrixSquare.frameDephase_eq": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/Klein64NineMatrixSquare",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.Klein64NineMatrixSquare.frameDephase_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:00e41b9f5211e46cec611a7ca463948cafa35d4ee6743e74aea1b670691bfcc2",
+      "line": 100,
+      "signature": "theorem frameDephase_eq (c : ℚ) (a : Fin 3) (Y : Mat) : frameDephase c a Y = c • Y + (1 - c) • frameProj a Y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/Klein64NineMatrixSquare.gateProduct_conj_frameDephase": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/Klein64NineMatrixSquare",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.Klein64NineMatrixSquare.gateProduct_conj_frameDephase",
+      "kind": "theorem",
+      "statement_id": "sha256:00e41b9f5211e46cec611a7ca463948cafa35d4ee6743e74aea1b670691bfcc2",
+      "line": 352,
+      "signature": "theorem gateProduct_conj_frameDephase (gs : List (Fin 64)) (a : Fin 3) : ∃ a' : Fin 3, (∀ (c : ℚ) (Y : Mat), (gateProduct gs)ᵀ * frameDephase c a (gateProduct gs * Y * (gateProduct gs)ᵀ) * gateProduct gs = frameDephase c a' Y) ∧ ∀ c : ℚ, c ≠ 1 → ∀ a'' : Fin 3, (gateProduct gs)ᵀ * frameDephase c a (gateProduct gs * square a' 0 * (gateProduct gs)ᵀ) * gateProduct gs = frameDephase c a'' (square a' 0) → a'' = a'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/SmallInvariantSubspaceExclusion.invariant_submodule_eq_bot_or_top": {
       "module": "D5/S3/Quantum/AURICOmega/SmallInvariantSubspaceExclusion",
@@ -26887,6 +27331,19 @@
       "line": 244,
       "signature": "theorem actual_matrix_spectral_ceiling_strong_klein {n : Type*} [Fintype n] [DecidableEq n] (A B : Matrix n n ℂ) (hA : A.PosSemidef) (hB : B.PosSemidef) (M : ℝ) (hM : 0 < M) (ceilingA : A ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (ceilingB : B ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (support : ∀ v, B *ᵥ v = 0 → A *ᵥ v = 0) : ((A - B)ᴴ * (A - B)).trace.re / (2 * M) ≤ (A * (cfc Real.log A - cfc Real.log B)).trace.re - A.trace.re + B.trace.re"
     },
+    "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation.result": {
+      "module": "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation",
+      "name": "D5.S3.Quantum.Divergence.TraceEntropy.PurityModularResponseRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:0a8d436802b981223aaf302a440328ca908cc3749cde32432d3946cb2b185491",
+      "line": 90,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Dynamics/CalibratedUnitaryGroup.calibrated_group": {
       "module": "D5/S3/Quantum/Dynamics/CalibratedUnitaryGroup",
       "name": "D5.S3.Quantum.Dynamics.CalibratedUnitaryGroup.calibrated_group",
@@ -27403,6 +27860,19 @@
       "statement_id": "sha256:f1c84f5114a4fbf5bb0f96821cf9a0c6a41b526618660d5e0c8158897fe58e93",
       "line": 669,
       "signature": "theorem result (A₁ A₂ : Matrix (Fin m₁) (Fin n₁) ℂ) (B₁ B₂ : Matrix (Fin m₂) (Fin n₂) ℂ) (hA : LinearIndependent ℂ ![A₁, A₂]) (hB : LinearIndependent ℂ ![B₁, B₂]) : (partialTranspose A₁ A₂ B₁ B₂).rank = 2 * (tensorSum A₁ A₂ B₁ B₂).rank ↔ (vRank A₁ A₂ = 2 * hRank A₁ A₂ ∧ vRank B₁ B₂ = 2 * hRank B₁ B₂) ∨ (hRank A₁ A₂ = 2 * vRank A₁ A₂ ∧ hRank B₁ B₂ = 2 * vRank B₁ B₂)"
+    },
+    "D5/S3/Quantum/Entanglement/Witness/FlatSignPinchingReadoutRefutation.result": {
+      "module": "D5/S3/Quantum/Entanglement/Witness/FlatSignPinchingReadoutRefutation",
+      "name": "D5.S3.Quantum.Entanglement.Witness.FlatSignPinchingReadoutRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:f314bfd7dcc93144cf5f978577e91065610c75d2336d3623a86487589446a3be",
+      "line": 67,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Fermionic/OrderedSlaterFixedFilling.alternating_fixed_filling_compression_twins": {
       "module": "D5/S3/Quantum/Fermionic/OrderedSlaterFixedFilling",
@@ -32373,6 +32843,162 @@
       "line": 39,
       "signature": "def scalarB (t : ℝ) (a : EuclideanSpace ℝ (Fin 3)) : Matrix (Fin 2) (Fin 2) ℂ"
     },
+    "D5/S3/Quantum/Measurement/Dephasing/FixedPinchingBoostDefect.boost_pinching_trace_norm_attained": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/FixedPinchingBoostDefect",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.FixedPinchingBoostDefect.boost_pinching_trace_norm_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:2e22e617243b8b3ebc30940827b828ce5291ae33cbf2b2d70967d4fc25cd6e76",
+      "line": 301,
+      "signature": "theorem boost_pinching_trace_norm_attained (a b η : ℝ) (hba : b < a) (hb : 0 ≤ b) (hη : 0 ≤ η) : traceNorm (filtered a b flip8 (dephase η density8) - dephase η (filtered a b flip8 density8)) = η * (2 * a * b / (a ^ 2 + b ^ 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/FixedPinchingBoostDefect.boost_pinching_trace_norm_lower": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/FixedPinchingBoostDefect",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.FixedPinchingBoostDefect.boost_pinching_trace_norm_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:2e22e617243b8b3ebc30940827b828ce5291ae33cbf2b2d70967d4fc25cd6e76",
+      "line": 168,
+      "signature": "theorem boost_pinching_trace_norm_lower (a b η : ℝ) (hba : b < a) (hb : 0 ≤ b) (hη : 0 ≤ η) (hη' : η ≤ 1) (X ρ : Op d) (hXh : Xᴴ = X) (hX : X * X = 1) (hdiag : ∀ i, X i i = 0) (hρ : ρ.PosSemidef) (htr : (trace ρ).re = 1) : η * (2*a*b/(a ^ 2 + b ^ 2)) ≤ traceNorm (filtered a b X (dephase η ρ) - dephase η (filtered a b X ρ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.FlatBasisDephasingDiscrimination.walsh_eight_optimal_success",
+      "kind": "theorem",
+      "statement_id": "sha256:a7435a7847eeed3487619e885183a3bc82d7b86f19597f9adc4a62905bdbf0a5",
+      "line": 340,
+      "signature": "theorem walsh_eight_optimal_success (η : ℝ) (hη : η ≤ 1) : (∀ E : Fin 8 → Matrix (Fin 8) (Fin 8) ℂ, (∀ a, (E a).PosSemidef) → (∑ a, E a = 1) → dephasedSuccess walshBasis η E ≤ 1 - 7 * η / 8) ∧ (∀ a : Fin 8, (basisProjector walshBasis a).PosSemidef) ∧ (∑ a : Fin 8, basisProjector walshBasis a) = 1 ∧ dephasedSuccess walshBasis η (basisProjector walshBasis) = 1 - 7 * η / 8 ∧ ∀ a : Fin 8, dephase η (basisProjector walshBasis a) = ((1 - η : ℝ) : ℂ) • basisProjector walshBasis a + (η : ℂ) • (((8 : ℝ)⁻¹ : ℂ) • (1 : Matrix (Fin 8) (Fin 8) ℂ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/HesseQutritReversiblePinching.qutrit_reversible_partial_pinching": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/HesseQutritReversiblePinching",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.HesseQutritReversiblePinching.qutrit_reversible_partial_pinching",
+      "kind": "theorem",
+      "statement_id": "sha256:42ba56d5b8575da07680acbbca28a7a21034919bf603297ad4d56f5b01bf88b5",
+      "line": 216,
+      "signature": "theorem qutrit_reversible_partial_pinching (η : ℝ) (hlo : 0 ≤ η) (hhi : η ≤ 1) : star (pinchPhase η) * pinchPhase η = 1 ∧ (controlled (pinchPhase η))ᴴ * controlled (pinchPhase η) = 1 ∧ (∀ ρ : System, partialTraceLeft (encoded (pinchPhase η) ρ) = dephase η ρ) ∧ ∀ ρ : System, partialTraceLeft ((controlled (pinchPhase η))ᴴ * encoded (pinchPhase η) ρ * controlled (pinchPhase η)) = ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/PairedRecordDimension.visibility_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PairedRecordDimension",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PairedRecordDimension.visibility_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2ece0ce398ab6fcf56d8b322e4beccf82700571b074f708651c679ea8eba26a2",
+      "line": 265,
+      "signature": "theorem visibility_iff (d : ℕ) (s t : ℝ) : Realizable d s t ↔ Allowed d s t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap.walsh_clock_channel_attained": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:e7a7c164d6eab5dad356a2f31de59b2cf2490f11ef7c9bb4044bb7ec491cd917",
+      "line": 374,
+      "signature": "theorem walsh_clock_channel_attained (a : Label) (η : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) : attainingError a η = gap η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap.walsh_clock_channel_lower": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:e7a7c164d6eab5dad356a2f31de59b2cf2490f11ef7c9bb4044bb7ec491cd917",
+      "line": 194,
+      "signature": "theorem walsh_clock_channel_lower (η : ℝ) (hη : η ≤ 1) (Φ : Op →ₗ[ℂ] Op) (hpos : ∀ A : Op, A.PosSemidef → (Φ A).PosSemidef) : gap η * (trace (Φ 1)).re ≤ weightedError η Φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError.walsh_marked_clock_attained": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshMarkedClockError.walsh_marked_clock_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:488aad07ece8f16a859c7597c46d89ec904a415a1010762889c26367b1c1490b",
+      "line": 571,
+      "signature": "theorem walsh_marked_clock_attained (η k : ℝ) (hη₀ : 0 < η) (hη₁ : η < 1) (hk₀ : 0 ≤ k) : (∀ m : Spin, ∃ C : QuantumChannel Label (Option Label), ∀ (A : Op) y z, CStarMatrix.ofMatrix.symm (C.toCompletelyPositiveMap (CStarMatrix.ofMatrix A)) (some y) (some z) = attainingBranch η k m A y z) ∧ 0 < attainingWeight η k ∧ (∀ a : Label, (trace (markedOutput η k (attainingBranch η k) a)).re = attainingWeight η k) ∧ attainingError η k = fun _ => attainingWeight η k * markedGap η k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError.walsh_marked_clock_lower": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshMarkedClockError.walsh_marked_clock_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:488aad07ece8f16a859c7597c46d89ec904a415a1010762889c26367b1c1490b",
+      "line": 267,
+      "signature": "theorem walsh_marked_clock_lower (rates : ℝ × ℝ) (hη₀ : 0 < rates.1) (hη₁ : rates.1 < 1) (hk₀ : 0 ≤ rates.2) (hk₁ : rates.2 ≤ 1) (Φ : Spin → Branch) (hpos : ∀ m (A : Op), A.PosSemidef → (Φ m A).PosSemidef) : markedGap rates.1 rates.2 * (∑ a, (trace (markedOutput rates.1 rates.2 Φ a)).re) ≤ weightedMarkedError rates.1 rates.2 Φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshRetainedFailureCapacity.retained_failure_threshold": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshRetainedFailureCapacity",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshRetainedFailureCapacity.retained_failure_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:30ddf592203038ee9ef2060263efb20a40f5ea13e172e8e7f0041a13f2ec5e4e",
+      "line": 276,
+      "signature": "theorem retained_failure_threshold {N : ℕ} {a : Fin (N + 1) → Type} {d : ℕ} [∀ m, Fintype (a m)] [∀ m, DecidableEq (a m)] (A B : (m : Fin (N + 1)) → Matrix (a m) (a m) ℂ) (p t : ℝ) (f g : Fin d → ℂ) (hA : ∀ m, (A m).PosSemidef) (hAt : ∀ m, (A m).trace = 1) (hB : ∀ m, (B m).PosDef) (hf : star f ⬝ᵥ f = 1) (hg : star g ⬝ᵥ g = 1) (hp : 0 ≤ p) (hp₁ : p ≤ 1) (ht₀ : 0 ≤ t) : FlaggedConclusive (fun m => A m ⊗ₖ rankOneDensity (repeatedVector (m : ℕ) f)) (fun m => B m ⊗ₖ rankOneDensity (repeatedVector (m : ℕ) g)) (fun m => flagWeight N p m) t ↔ t ≤ jointCapacity N p (failureOverlap f g)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshSideClockEffect.accepting_effects_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshSideClockEffect",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshSideClockEffect.accepting_effects_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:28234e99ccae75036be060d04303a3ce9520c342b76ab9b4486ce63555a9f7a8",
+      "line": 127,
+      "signature": "theorem accepting_effects_iff {d : ℕ} (U : Op d) (L : ℝ) (A : Op d) (hA : A.PosSemidef) (hcover : (A + U * A * U).PosDef) (hL : 1 ≤ L) (hU : Uᴴ = U) (hUU : U * U = 1) : BalancedAcceptance A (U * A * U) L ↔ ¬ (L • A - U * A * U).PosDef",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshSideClockProjective.feasible_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshSideClockProjective",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshSideClockProjective.feasible_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4b4079d0e0886fd4dc57942a0a4cc573d0844758a41972bbda4056d5e7db680f",
+      "line": 258,
+      "signature": "theorem feasible_iff {d : ℕ} (L : ℝ) (B A : Op d) (hA : A.PosDef) (hB : B.PosDef) (hL : 1 ≤ L) : BalancedAcceptance A B L ↔ SpectralWidth L (relativeEigenvalues A B)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Measurement/FactorWidth/FiveCyclePosteriorFactorWidth.cycle_moment_width_exactly_three": {
       "module": "D5/S3/Quantum/Measurement/FactorWidth/FiveCyclePosteriorFactorWidth",
       "name": "D5.S3.Quantum.Measurement.FactorWidth.FiveCyclePosteriorFactorWidth.cycle_moment_width_exactly_three",
@@ -32589,7 +33215,12 @@
       "kind": "theorem",
       "statement_id": "sha256:6ffbe3f05bf1773318869947f3016fda7edbe5a99e6b91bfd6f9236efa6db474",
       "line": 18,
-      "signature": "theorem pauli_observables_have_no_common_eigenvector (psi : QubitState) (x z : ℂ) (hX : Matrix.mulVec qubitX psi = x • psi) (hZ : Matrix.mulVec qubitZ psi = z • psi) : psi = 0"
+      "signature": "theorem pauli_observables_have_no_common_eigenvector (psi : QubitState) (x z : ℂ) (hX : Matrix.mulVec qubitX psi = x • psi) (hZ : Matrix.mulVec qubitZ psi = z • psi) : psi = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/QubitWitnesses.phaseDampingIterate_apply": {
       "module": "D5/S3/Quantum/QubitWitnesses",
@@ -32597,7 +33228,12 @@
       "kind": "theorem",
       "statement_id": "sha256:6ffbe3f05bf1773318869947f3016fda7edbe5a99e6b91bfd6f9236efa6db474",
       "line": 95,
-      "signature": "theorem phaseDampingIterate_apply (c : DampingCoefficient) (N : ℕ) (rho : QubitMatrix) (i j : Fin 2) : phaseDampingIterate c N rho i j = if i = j then rho i j else (((c : ℝ) : ℂ) ^ N * rho i j)"
+      "signature": "theorem phaseDampingIterate_apply (c : DampingCoefficient) (N : ℕ) (rho : QubitMatrix) (i j : Fin 2) : phaseDampingIterate c N rho i j = if i = j then rho i j else (((c : ℝ) : ℂ) ^ N * rho i j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Recovery/CoherentUniformAmplification.exact_coherent_amplification": {
       "module": "D5/S3/Quantum/Recovery/CoherentUniformAmplification",
@@ -35763,6 +36399,14 @@
       "statement_id": "sha256:b5a0e2ca17cef2a62fe390baf6b73c5ae2b90f74dee44d60c6e8a4e837bb20d9",
       "line": 82,
       "signature": "theorem li_curvature_criterion_without_herglotz (c : ℤ → ℂ) (L : ℕ → ℝ) (normalized : c 0 = 1) (liCriterion : RiemannHypothesis ↔ ∀ n, 0 ≤ L n) (zeroValue : L 0 = 0) (firstNonnegative : 0 ≤ L 1) (recurrence : ∀ n, 1 ≤ n → L (n + 1) - 2 * L n + L (n - 1) = 2 * L 1 * (c n).re) (rhFourierRepresentation : RiemannHypothesis → ∃ μ : Measure Circle, IsProbabilityMeasure μ ∧ ∀ n, c n = circleMoment μ n) : RiemannHypothesis ↔ ∀ N : ℕ, (toeplitzMatrix c N).PosSemidef"
+    },
+    "D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.norm_complex_quadratic_le_scaled_rows": {
+      "module": "D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound",
+      "name": "D5.S3.Weil.ProjectiveRayleigh.ScaledComplexQuadraticRowBound.norm_complex_quadratic_le_scaled_rows",
+      "kind": "theorem",
+      "statement_id": "sha256:5b13476b73e5e7daa3f3de5cd10c4d3145852235e437c613e690a819954e4b91",
+      "line": 39,
+      "signature": "theorem norm_complex_quadratic_le_scaled_rows (a : ι → ℂ) (K : ι → ι → ℂ) (weight p : ι → ℝ) (eta : ℝ) (hp : ∀ i, 0 < p i) (hsym : ∀ i j, ‖K i j‖ = ‖K j i‖) (hrow : ∀ i, (∑ j, ‖K i j‖ * p j) ≤ eta * weight i * p i) : ‖∑ i, ∑ j, (a i * conj (a j)) * K i j‖ ≤ eta * ∑ i, weight i * ‖a i‖ ^ 2"
     },
     "D5/S3/Weil/Separator/UnconditionalExplicitFormula.explicitFormula_unconditional": {
       "module": "D5/S3/Weil/Separator/UnconditionalExplicitFormula",

@@ -1,10 +1,247 @@
 # I.4.1.1 Exact Endpoints for Complete Eleven-Sector Matching Blocks
 
-This table preserves the original Gamma lower endpoint $L_p$ and arithmetic norm upper endpoint $C_p$ for every complete matching block with $2\le p\le784$, including the complete rounding-error-row improvements at $p=2,3$. Every number is an exact rational. These are manual integer certificates, not Lean verification.
+This table preserves the original Gamma lower endpoint $L_p$ and arithmetic norm upper endpoint $C_p$ for every complete matching block with $2\le p\le1088$, including the complete rounding-error-row improvements at $p=2,3$, the Hermitian diagonal refinement for $785\le p\le848$, and the complete residue rows for $849\le p\le864$, and the least integer residue ceilings for $865\le p\le880$, the sign-guarded quartic norm test for $881\le p\le896$, complete chord residue rows with staged square roots for $897\le p\le912$, and positive-diagonal weighted Schur bounds for $913\le p\le928$, and exact shifted-weight updates for $929\le p\le944$, and two exact Schur updates for $945\le p\le960$, and the original unweighted target test for $961\le p\le1088$. Every number is an exact rational. These are manual integer certificates, not Lean verification.
 
 Each block has dimension $5632$, retaining the length-ten interval, all $322$ signed arithmetic terms, three primitive corrections, zero extension at both endpoints and ordered matrix products. Each $L_p$ retains the complete positive Gamma head and logarithmic tail; each $C_p$ uses complete rounded fourth-power row bounds and neighboring integer-square comparisons. See the [complete mixed lower bounds](appendix-b-cm-five-sector.md) for the proof, integer-width conditions and weighted form domain.
 
-Complete reproduction sources and original integer receipts are grouped by carrier: [$2\le p\le16$](https://gist.github.com/AlyciaBHZ/affc3027a4f1adfaee0cb596818317ec/4444c16640768148087f654e5c5aabc6244e0e65), [$17\le p\le32$](https://gist.github.com/AlyciaBHZ/a992b751a82c12f81b294520f0711547/91d328f5063b6faa648eedbdcc9b7dafb7ba3d1b), [$33\le p\le48$](https://gist.github.com/AlyciaBHZ/3835faa11ef166b5656a35d404bda0c9/50cffbdefb5f1f8bf005c89aa10d4cf3d98f98a9), [$49\le p\le64$](https://gist.github.com/AlyciaBHZ/0ec6976ba90d7f9a663b6a12279c9eba/cb04d785c068dde0e7657774f92eb18ec7a68b6d), [$65\le p\le80$](https://gist.github.com/AlyciaBHZ/5e4160a172406dccd9e4a9831ab9db9c/55b8d7fef2f7451adb439f94959366534c8e5723), [$81\le p\le96$](https://gist.github.com/AlyciaBHZ/a111dd58bbb62811aeb94d671d85e528/a6f60608e0bcd65f905e78e5b05d6f98447b2778), [$97\le p\le112$](https://gist.github.com/AlyciaBHZ/40488b0add18c373b90f899f2a25443a/97c775c755098505a12a86737e74b66753fe61f6), [$113\le p\le128$](https://gist.github.com/AlyciaBHZ/1c2dbd13c395eae50c716aaacf0fb944/01dbf574883e0f84877bc092b7b9525069294144), [$129\le p\le144$](https://gist.github.com/AlyciaBHZ/ff394ce1af433fd698548addbe449d01/d6e0eb9780099598b62f41ebe831e38226285a6d), [$145\le p\le160$](https://gist.github.com/AlyciaBHZ/c34f2eef1b38f209c98c71629280d79a/4140c6d325e2ef6d6f997fbd106e066f7157354c), [$161\le p\le176$](https://gist.github.com/AlyciaBHZ/fba47ae7508c739bb52ff857380a22d2/e2c9b99f963fa1d4baaf4630e82f0c05b45e6e44), [$177\le p\le192$](https://gist.github.com/AlyciaBHZ/9e9fa2b69ccb299a7087d54b4367b33c/ce6813d8ac72dfdaa584e696e1abcf93e4a43a7c), [$193\le p\le208$](https://gist.github.com/AlyciaBHZ/744e1dd191a4a98a1b660006107f155a/042f791ede17dc37f6747add13b321fe81bb0490), [$209\le p\le224$](https://gist.github.com/AlyciaBHZ/c82a6f8066fc92e28275ac26b6aa9d35/4a76b99b49d82d468085addf7933807080cdb316), [$225\le p\le240$](https://gist.github.com/AlyciaBHZ/fec575fd37b700576e7b8215a9bedbd6/f882861cc7764ff079c0cc3f7e5ca921ba1a841a), [$241\le p\le256$](https://gist.github.com/AlyciaBHZ/ff9036448c693ea5e4bcb868c327d08f/b5531587746900cbcbf88ad67cf53562e648b39d), [$257\le p\le272$](https://gist.github.com/AlyciaBHZ/8b1e23e7777eee10e950bf8d9372fe47/174bc4ac6de86aa0bc684926a2e1482a57fd6d42), [$273\le p\le288$](https://gist.github.com/AlyciaBHZ/f29ce16da437ac52d9d9cd09747b7ef2/73eea5f2577cdb5185756c5b462b86e68ef9f7dd), [$289\le p\le304$](https://gist.github.com/AlyciaBHZ/b7607e40420e2045394a6ddc3322690d/ac15a2d677490d7e49726c7211db683ab305f56c), [$305\le p\le320$](https://gist.github.com/AlyciaBHZ/b765116b3ced32bfdc6c75c80c6df3f9/42aa2729f5d95605f0420d9b85d7130fed29ea97), [$321\le p\le336$](https://gist.github.com/AlyciaBHZ/649954b2af2c9a1bc5a6f21b9baaff67/526764df115ba9bf70dfede5a653a40fc857c6ac), [$337\le p\le352$](https://gist.github.com/AlyciaBHZ/228190a0c57013cd0767e27292c5cbf8/9f9e84314d50fe3c432ae21f672708f1480ad109), [$353\le p\le368$](https://gist.github.com/AlyciaBHZ/7c5b9c3ba6578b6cf889cc5dee6c9cde/155805ed88239e814f0a1c491d2c57db851ec3c2), [$369\le p\le384$](https://gist.github.com/AlyciaBHZ/6acd63d5579166fd84b167f11a077b69/0c52d9bd679e14321afe216f3d16784d85c742c4), [$385\le p\le400$](https://gist.github.com/AlyciaBHZ/e10eba95547f96cbfb8a1efb82a1cf03/c0171fa0a02aae2ff04739b18f216e2cdcbdedb1), [$401\le p\le416$](https://gist.github.com/AlyciaBHZ/4dbde860b9044298bfff705e32df881a/bbc060a679c0a574beb423e233b8bd4535a3d515), [$417\le p\le432$](https://github.com/the-omega-institute/trureturing-experiments/tree/1f4d6299483e826653e812c4db8fc459db914657/experiments/cm-eleven-sector/p417-432), [$433\le p\le448$](https://github.com/the-omega-institute/trureturing-experiments/tree/5be397eaea9de553ff103939efe82616fbd51e15/experiments/cm-eleven-sector/p433-448), [$449\le p\le464$](https://github.com/the-omega-institute/trureturing-experiments/tree/4b1e14b621bd642fde90b0441b983dd2840cf9e3/experiments/cm-eleven-sector/p449-464), [$465\le p\le480$](https://github.com/the-omega-institute/trureturing-experiments/tree/2ff43cffcda0feafa85c3b6190853ecf37f886b6/experiments/cm-eleven-sector/p465-480), [$481\le p\le496$](https://github.com/the-omega-institute/trureturing-experiments/tree/510d7ce06385eb6abd389c0e7bf7c48287b441cf/experiments/cm-eleven-sector/p481-496), [$497\le p\le512$](https://github.com/the-omega-institute/trureturing-experiments/tree/a614df5de21c50c7abd17a4301bd8020dffee2a4/experiments/cm-eleven-sector/p497-512), [$513\le p\le528$](https://github.com/the-omega-institute/trureturing-experiments/tree/5b487e170ae6b47e32e54e0dd27eb880102419b9/experiments/cm-eleven-sector/p513-528), [$529\le p\le544$](https://github.com/the-omega-institute/trureturing-experiments/tree/195b077fbed9700bbe1d4c234c5dd87acfce9364/experiments/cm-eleven-sector/p529-544), [$545\le p\le560$](https://github.com/the-omega-institute/trureturing-experiments/tree/0a5c623b16545d0e562695f56df4a1596f15a7fb/experiments/cm-eleven-sector/p545-560), [$561\le p\le576$](https://github.com/the-omega-institute/trureturing-experiments/tree/4990fe46b578a7cc80976515bf529ca64cde2070/experiments/cm-eleven-sector/p561-576), [$577\le p\le592$](https://github.com/the-omega-institute/trureturing-experiments/tree/60c4b7eff057a8d615719f39f3f6054c7d79ffb8/experiments/cm-eleven-sector/p577-592), [$593\le p\le608$](https://github.com/the-omega-institute/trureturing-experiments/tree/f37ccd55d1e27d9ecc87d5944c0e289947e041a2/experiments/cm-eleven-sector/p593-608), [$609\le p\le624$](https://github.com/the-omega-institute/trureturing-experiments/tree/6515efba8f4e2aad1a13abc030141d5fb6526ac6/experiments/cm-eleven-sector/p609-624), [$625\le p\le640$](https://github.com/the-omega-institute/trureturing-experiments/tree/2f5826925c05146919bea15354d629b079a8e48c/experiments/cm-eleven-sector/p625-640), [$641\le p\le656$](https://github.com/the-omega-institute/trureturing-experiments/tree/146ebc3fa5ec36d31b4aed6010f36a22ec6a982e/experiments/cm-eleven-sector/p641-656), [$657\le p\le672$](https://github.com/the-omega-institute/trureturing-experiments/tree/46b223ee4eedf2f4581015c303c0a2c6bd3e7ba1/experiments/cm-eleven-sector/p657-672), [$673\le p\le688$](https://github.com/the-omega-institute/trureturing-experiments/tree/05460ef93987ebb254334e7306e01fdad547ca3a/experiments/cm-eleven-sector/p673-688), [$689\le p\le704$](https://github.com/the-omega-institute/trureturing-experiments/tree/f0912bcb5cf362f02e09c90dc2a6e322763ed6f0/experiments/cm-eleven-sector/p689-704), [$705\le p\le720$](https://github.com/the-omega-institute/trureturing-experiments/tree/10c43ef8444a54eba5da8d809409c2280113d5e5/experiments/cm-eleven-sector/p705-720), [$721\le p\le736$](https://github.com/the-omega-institute/trureturing-experiments/tree/ba815a617f8410f8b844834f0738108c453cee0a/experiments/cm-eleven-sector/p721-736), [$737\le p\le752$](https://github.com/the-omega-institute/trureturing-experiments/tree/0e1f9eee0500cdb6639636ff8212148b019f0653/experiments/cm-eleven-sector/p737-752), [$753\le p\le768$](https://github.com/the-omega-institute/trureturing-experiments/tree/1cbe3d263582abbcf17f0611e2371dee09a15981/experiments/cm-eleven-sector/p753-768), [$769\le p\le784$](https://github.com/the-omega-institute/trureturing-experiments/tree/f964039cb304157bec7f1b6c92d77936810bdcd1/experiments/cm-eleven-sector/p769-784). The table lists exact rational endpoints from left to right; $C_p$ bounds $\|V^{pp}\|$.
+Complete reproduction sources and original integer receipts are grouped by carrier: [$2\le p\le16$](https://gist.github.com/AlyciaBHZ/affc3027a4f1adfaee0cb596818317ec/4444c16640768148087f654e5c5aabc6244e0e65), [$17\le p\le32$](https://gist.github.com/AlyciaBHZ/a992b751a82c12f81b294520f0711547/91d328f5063b6faa648eedbdcc9b7dafb7ba3d1b), [$33\le p\le48$](https://gist.github.com/AlyciaBHZ/3835faa11ef166b5656a35d404bda0c9/50cffbdefb5f1f8bf005c89aa10d4cf3d98f98a9), [$49\le p\le64$](https://gist.github.com/AlyciaBHZ/0ec6976ba90d7f9a663b6a12279c9eba/cb04d785c068dde0e7657774f92eb18ec7a68b6d), [$65\le p\le80$](https://gist.github.com/AlyciaBHZ/5e4160a172406dccd9e4a9831ab9db9c/55b8d7fef2f7451adb439f94959366534c8e5723), [$81\le p\le96$](https://gist.github.com/AlyciaBHZ/a111dd58bbb62811aeb94d671d85e528/a6f60608e0bcd65f905e78e5b05d6f98447b2778), [$97\le p\le112$](https://gist.github.com/AlyciaBHZ/40488b0add18c373b90f899f2a25443a/97c775c755098505a12a86737e74b66753fe61f6), [$113\le p\le128$](https://gist.github.com/AlyciaBHZ/1c2dbd13c395eae50c716aaacf0fb944/01dbf574883e0f84877bc092b7b9525069294144), [$129\le p\le144$](https://gist.github.com/AlyciaBHZ/ff394ce1af433fd698548addbe449d01/d6e0eb9780099598b62f41ebe831e38226285a6d), [$145\le p\le160$](https://gist.github.com/AlyciaBHZ/c34f2eef1b38f209c98c71629280d79a/4140c6d325e2ef6d6f997fbd106e066f7157354c), [$161\le p\le176$](https://gist.github.com/AlyciaBHZ/fba47ae7508c739bb52ff857380a22d2/e2c9b99f963fa1d4baaf4630e82f0c05b45e6e44), [$177\le p\le192$](https://gist.github.com/AlyciaBHZ/9e9fa2b69ccb299a7087d54b4367b33c/ce6813d8ac72dfdaa584e696e1abcf93e4a43a7c), [$193\le p\le208$](https://gist.github.com/AlyciaBHZ/744e1dd191a4a98a1b660006107f155a/042f791ede17dc37f6747add13b321fe81bb0490), [$209\le p\le224$](https://gist.github.com/AlyciaBHZ/c82a6f8066fc92e28275ac26b6aa9d35/4a76b99b49d82d468085addf7933807080cdb316), [$225\le p\le240$](https://gist.github.com/AlyciaBHZ/fec575fd37b700576e7b8215a9bedbd6/f882861cc7764ff079c0cc3f7e5ca921ba1a841a), [$241\le p\le256$](https://gist.github.com/AlyciaBHZ/ff9036448c693ea5e4bcb868c327d08f/b5531587746900cbcbf88ad67cf53562e648b39d), [$257\le p\le272$](https://gist.github.com/AlyciaBHZ/8b1e23e7777eee10e950bf8d9372fe47/174bc4ac6de86aa0bc684926a2e1482a57fd6d42), [$273\le p\le288$](https://gist.github.com/AlyciaBHZ/f29ce16da437ac52d9d9cd09747b7ef2/73eea5f2577cdb5185756c5b462b86e68ef9f7dd), [$289\le p\le304$](https://gist.github.com/AlyciaBHZ/b7607e40420e2045394a6ddc3322690d/ac15a2d677490d7e49726c7211db683ab305f56c), [$305\le p\le320$](https://gist.github.com/AlyciaBHZ/b765116b3ced32bfdc6c75c80c6df3f9/42aa2729f5d95605f0420d9b85d7130fed29ea97), [$321\le p\le336$](https://gist.github.com/AlyciaBHZ/649954b2af2c9a1bc5a6f21b9baaff67/526764df115ba9bf70dfede5a653a40fc857c6ac), [$337\le p\le352$](https://gist.github.com/AlyciaBHZ/228190a0c57013cd0767e27292c5cbf8/9f9e84314d50fe3c432ae21f672708f1480ad109), [$353\le p\le368$](https://gist.github.com/AlyciaBHZ/7c5b9c3ba6578b6cf889cc5dee6c9cde/155805ed88239e814f0a1c491d2c57db851ec3c2), [$369\le p\le384$](https://gist.github.com/AlyciaBHZ/6acd63d5579166fd84b167f11a077b69/0c52d9bd679e14321afe216f3d16784d85c742c4), [$385\le p\le400$](https://gist.github.com/AlyciaBHZ/e10eba95547f96cbfb8a1efb82a1cf03/c0171fa0a02aae2ff04739b18f216e2cdcbdedb1), [$401\le p\le416$](https://gist.github.com/AlyciaBHZ/4dbde860b9044298bfff705e32df881a/bbc060a679c0a574beb423e233b8bd4535a3d515), [$417\le p\le432$](https://github.com/the-omega-institute/trureturing-experiments/tree/1f4d6299483e826653e812c4db8fc459db914657/experiments/cm-eleven-sector/p417-432), [$433\le p\le448$](https://github.com/the-omega-institute/trureturing-experiments/tree/5be397eaea9de553ff103939efe82616fbd51e15/experiments/cm-eleven-sector/p433-448), [$449\le p\le464$](https://github.com/the-omega-institute/trureturing-experiments/tree/4b1e14b621bd642fde90b0441b983dd2840cf9e3/experiments/cm-eleven-sector/p449-464), [$465\le p\le480$](https://github.com/the-omega-institute/trureturing-experiments/tree/2ff43cffcda0feafa85c3b6190853ecf37f886b6/experiments/cm-eleven-sector/p465-480), [$481\le p\le496$](https://github.com/the-omega-institute/trureturing-experiments/tree/510d7ce06385eb6abd389c0e7bf7c48287b441cf/experiments/cm-eleven-sector/p481-496), [$497\le p\le512$](https://github.com/the-omega-institute/trureturing-experiments/tree/a614df5de21c50c7abd17a4301bd8020dffee2a4/experiments/cm-eleven-sector/p497-512), [$513\le p\le528$](https://github.com/the-omega-institute/trureturing-experiments/tree/5b487e170ae6b47e32e54e0dd27eb880102419b9/experiments/cm-eleven-sector/p513-528), [$529\le p\le544$](https://github.com/the-omega-institute/trureturing-experiments/tree/195b077fbed9700bbe1d4c234c5dd87acfce9364/experiments/cm-eleven-sector/p529-544), [$545\le p\le560$](https://github.com/the-omega-institute/trureturing-experiments/tree/0a5c623b16545d0e562695f56df4a1596f15a7fb/experiments/cm-eleven-sector/p545-560), [$561\le p\le576$](https://github.com/the-omega-institute/trureturing-experiments/tree/4990fe46b578a7cc80976515bf529ca64cde2070/experiments/cm-eleven-sector/p561-576), [$577\le p\le592$](https://github.com/the-omega-institute/trureturing-experiments/tree/60c4b7eff057a8d615719f39f3f6054c7d79ffb8/experiments/cm-eleven-sector/p577-592), [$593\le p\le608$](https://github.com/the-omega-institute/trureturing-experiments/tree/f37ccd55d1e27d9ecc87d5944c0e289947e041a2/experiments/cm-eleven-sector/p593-608), [$609\le p\le624$](https://github.com/the-omega-institute/trureturing-experiments/tree/6515efba8f4e2aad1a13abc030141d5fb6526ac6/experiments/cm-eleven-sector/p609-624), [$625\le p\le640$](https://github.com/the-omega-institute/trureturing-experiments/tree/2f5826925c05146919bea15354d629b079a8e48c/experiments/cm-eleven-sector/p625-640), [$641\le p\le656$](https://github.com/the-omega-institute/trureturing-experiments/tree/146ebc3fa5ec36d31b4aed6010f36a22ec6a982e/experiments/cm-eleven-sector/p641-656), [$657\le p\le672$](https://github.com/the-omega-institute/trureturing-experiments/tree/46b223ee4eedf2f4581015c303c0a2c6bd3e7ba1/experiments/cm-eleven-sector/p657-672), [$673\le p\le688$](https://github.com/the-omega-institute/trureturing-experiments/tree/05460ef93987ebb254334e7306e01fdad547ca3a/experiments/cm-eleven-sector/p673-688), [$689\le p\le704$](https://github.com/the-omega-institute/trureturing-experiments/tree/f0912bcb5cf362f02e09c90dc2a6e322763ed6f0/experiments/cm-eleven-sector/p689-704), [$705\le p\le720$](https://github.com/the-omega-institute/trureturing-experiments/tree/10c43ef8444a54eba5da8d809409c2280113d5e5/experiments/cm-eleven-sector/p705-720), [$721\le p\le736$](https://github.com/the-omega-institute/trureturing-experiments/tree/ba815a617f8410f8b844834f0738108c453cee0a/experiments/cm-eleven-sector/p721-736), [$737\le p\le752$](https://github.com/the-omega-institute/trureturing-experiments/tree/0e1f9eee0500cdb6639636ff8212148b019f0653/experiments/cm-eleven-sector/p737-752), [$753\le p\le768$](https://github.com/the-omega-institute/trureturing-experiments/tree/1cbe3d263582abbcf17f0611e2371dee09a15981/experiments/cm-eleven-sector/p753-768), [$769\le p\le784$](https://github.com/the-omega-institute/trureturing-experiments/tree/f964039cb304157bec7f1b6c92d77936810bdcd1/experiments/cm-eleven-sector/p769-784), [$785\le p\le800$](https://github.com/the-omega-institute/trureturing-experiments/tree/a22cdee903c5b53fbf3658481ee6989c30c612c9/experiments/cm-eleven-sector/p785-800), [$801\le p\le816$](https://github.com/the-omega-institute/trureturing-experiments/tree/fb79aa1d26543b1fd59fc532b4acf314868441ea/experiments/cm-eleven-sector/p801-816), [$817\le p\le832$](https://github.com/the-omega-institute/trureturing-experiments/tree/16e0baa72b44d7ce24e13ca78b8e223817dd7406/experiments/cm-eleven-sector/p817-832), [$833\le p\le848$](https://github.com/the-omega-institute/trureturing-experiments/tree/d587258882096b37006282057739d08e326fe7c9/experiments/cm-eleven-sector/p833-848), [$849\le p\le864$](https://github.com/the-omega-institute/trureturing-experiments/tree/8c75224b7b13daf80e86973101815b3b50d0eec4/experiments/cm-eleven-sector/p849-864), [$865\le p\le880$](https://github.com/the-omega-institute/trureturing-experiments/tree/6af8312196a47709d0feab2b45141ad6bf33b706/experiments/cm-eleven-sector/p865-880), [$881\le p\le896$](https://github.com/the-omega-institute/trureturing-experiments/tree/73534af805958a4ec83d09460d5016ec3e52fea2/experiments/cm-eleven-sector/p881-896), [$897\le p\le912$](https://github.com/the-omega-institute/trureturing-experiments/tree/04fc2ed8192362bb0bbab5e6b7945fff098d312b/experiments/cm-eleven-sector/p897-912), [$913\le p\le928$](https://github.com/the-omega-institute/trureturing-experiments/tree/554995f5dbe4498fb8f17391420a39dee00036e3/experiments/cm-eleven-sector/p913-928), [exact update sources and receipts for $929\le p\le944$](https://gist.github.com/AlyciaBHZ/2550e5c4f93593458562d875555acea4/8a9697cab5783091e814f235375f97add6a8403d), [two-update sources and original receipts for $945\le p\le960$](https://gist.github.com/AlyciaBHZ/9cbb6b390bc9510880d168579b881c18/630baf9e4734ae9a793742a2b9a21d9862c12bac), [original unweighted target sources and receipts for $961\le p\le976$](https://github.com/the-omega-institute/trureturing-experiments/tree/c4452bc580c5995470607e7ef5c8a6cc16b1942c/experiments/cm-eleven-sector/p961-976). The table lists exact rational endpoints from left to right; $C_p$ bounds $\|V^{pp}\|$, [$1009\le p\le1024$](https://github.com/the-omega-institute/trureturing-experiments/tree/ce0ab94084f1522993e0ec0d7a92591fef265265/experiments/cm-eleven-sector/p1009-1024). [$1025\le p\le1040$](https://github.com/the-omega-institute/trureturing-experiments/tree/a53bf032932cd5a5c106ea2a25a2e5368fe69986/experiments/cm-eleven-sector/p1025-1040).
+
+**The weak boundary of a strict matching target.** Put $D=2^{20}$, $P=2^{28}$, $\delta_{11}=58443/524288$ and $T_0=2057305236341/409600000000$. Retain the complete residue-row bound $H_p$ and complete fourth-power majorant $B_0$, and define
+
+$$
+\begin{aligned}
+\xi&=D(L_p/2-\delta_{11}-T_0),\qquad K=\lceil\xi\rceil-1,\\
+d_j&=2j^2-H_p,\qquad
+\mathcal A(j):=[d_j\ge0\ \land\ d_j^2\ge2B_0P^2].
+\end{aligned}
+$$
+
+Take the least nonnegative integer satisfying $\mathcal A(k_p)$. The predicate is eventually true and is monotone in nonnegative integers $j$ once $d_j\ge0$. The preceding Hermitian norm argument gives $C_p=k_p/D+\delta_{11}$, so for $K\ge0$ the exact equivalence is
+
+$$
+L_p/2-C_p>T_0
+\quad\Longleftrightarrow\quad k_p<\xi
+\quad\Longleftrightarrow\quad k_p\le K
+\quad\Longleftrightarrow\quad d_K\ge0\ \land\ d_K^2\ge2B_0P^2.
+$$
+
+The last step uses leastness and monotonicity; the sign condition before squaring is essential. This characterizes the endpoint supplied by this unweighted bound, rather than the true operator norm. Equality in the row threshold can retain a strict matching margin: in the scalar example $D=E=P=1$, $Q=R=1$, $H=0$, $B_0=2$, $L=4$ and $\delta=T_0=0$, we have $\xi=2$, $K=k=1$ and $d_K^2=2B_0P^2=4$, yet $L/2-C=1>0$. This is an abstract boundary example, not an actual CM block; strict row slack is sufficient rather than necessary.
+
+At $p=961$, the original parameters are $B_0=414875680011$, $H_p=2337268129881$, $k_p=11109838$, while the target integer is $K=17185443$. The [original sources, complete row receipts and exact reconciliation](https://github.com/the-omega-institute/trureturing-experiments/tree/c4452bc580c5995470607e7ef5c8a6cc16b1942c/experiments/cm-eleven-sector/p961-976) preserve all $90112$ target-row comparisons and production of $253800448$ upper-triangle entries, with arbitrary-precision direct samples of $9680$ first-square and $80$ fourth-power entries. These samples are not an independent complete replay. All sixteen first-square bounds miss the same target; all original fourth-power bounds reach it. This proves neither optimality of the unweighted supplier nor redundancy of the earlier stronger weighted certificates. The positive Gamma head, complete logarithmic tail, independent fifty-term enclosure with explicit remainder, all signed arithmetic terms, both endpoints, product order and integer-width guards remain intact. This is a manual certificate (`ARGUED`), without Lean verification.
+
+All sixteen actual blocks $977\le p\le992$ have $d_K>0$, and every scalar row satisfies $2P^2\sum_j u_{ij}<d_K^2$. The original unweighted test already passes with $m=1$ and weight $\mathbf1$, without weight refinement. At $p=992$, the parameters are $B_0=444941528005$, $H_p=2340925554160$, $k_p=11304110$ and $K=17218734$. The [original sources, complete row receipts and exact reconciliation](https://github.com/the-omega-institute/trureturing-experiments/tree/79e25389cdbcfb5a363d9a4abdf0cefc0d09341f/experiments/cm-eleven-sector/p977-992) preserve all $90112$ target-row comparisons, production of $253800448$ upper-triangle entries and independent arbitrary-precision samples of $9680$ first-square and $80$ fourth-power entries; these samples are not an independent complete numerical replay. Every first-square bound misses the same target; this proves neither optimality of the unweighted bound nor redundancy of the earlier stronger weighted certificates. Full Gamma tails, independent enclosures with explicit remainders, signed terms, both finite endpoints, ordered products and integer-width guards are retained. This is a manual derivation (`ARGUED`), without Lean verification. [original unweighted target sources and receipts for $993\le p\le1008$](https://github.com/the-omega-institute/trureturing-experiments/tree/9f03ec9939bbdbeee8c2da878537b490dad97a2f/experiments/cm-eleven-sector/p993-1008).
+
+**Compare the rational target directly.** The integer-root test can avoid its final integer rounding. Retain the same Hermitian decomposition, $B_0,H_p\ge0$, $D,P>0$ and coefficient error, and define the unrounded supplier root. For any rational number $r=a/c$, the following criteria are exact:
+
+$$
+\begin{aligned}
+\alpha_p&=\sqrt{\frac{H_p+\sqrt{2B_0P^2}}2},\qquad
+\|Q_p\|\le\alpha_p/D,\\
+r&=a/c,\quad c>0,\qquad Z=2a^2-H_pc^2,\\
+\alpha_p<r&\quad\Longleftrightarrow\quad
+a>0\ \land\ Z>0\ \land\ Z^2>2B_0P^2c^4,\\
+\alpha_p\le r&\quad\Longleftrightarrow\quad
+a\ge0\ \land\ Z\ge0\ \land\ Z^2\ge2B_0P^2c^4.
+\end{aligned}
+$$
+
+Since $\alpha_p\ge0$, strict comparison first requires $r>0$. Comparing nonnegative squares, $\alpha_p<r$ is equivalent to $\sqrt{2B_0P^2}<2r^2-H_p$; the right side must be positive. A second comparison of nonnegative squares and multiplication by the positive denominator $c^4$ gives the first criterion. The same two steps with nonnegative signs preserve equality and give the weak criterion; $a=0$ is admitted exactly when $B_0=H_p=0$. A negative sign branch cannot be admitted merely because its square is large. For the complete row maximum $B_0=\max_i\sum_j u_{ij}$, the last comparison is equivalent to checking every complete row. These large integers use arbitrary precision, independently of the native matrix-product width guards.
+
+Take $r=D(L_p/2-\delta_{11}-T_0)$. The strict criterion exactly characterizes the unrounded endpoint $L_p/2-\delta_{11}-\alpha_p/D>T_0$. The weak criterion gives only the numerical endpoint $\ge T_0$; actual CM blocks separately satisfy the complete Gamma bound $\tau_0(pT)>L_p$, so the true matching-block margin is still strictly above $T_0$. This does not make the numerical endpoint itself strictly above $T_0$. For example, $D=P=1$, $Q=R=[1]$, $B_0=2$, $H_p=0$ and $r=1$ give $\alpha_p=r$: the strict criterion rejects and the weak one accepts. These criteria characterize the supplier; rejection neither refutes the true operator-norm target nor supplies a negative vector. Complete Gamma tails, crossings and the form domain retain their separate obligations.
+
+The original integer criterion is equivalent to $\lceil\alpha_p\rceil<r$, which implies the direct strict criterion; the converse fails. A Gaussian-integer example retaining the original decomposition has $D=P=E=1$, $Q=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$, $R=Q^2=2I$, $H_p=0$, $B_0=8$ and $r=3/2$, so $\alpha_p=\sqrt2$. The integer target $K=1$ rejects, whereas $a=3,c=2,Z=18$ gives $324>256$ and the direct criterion accepts. Every previously accepted certificate remains valid. For the actual blocks $1009\le p\le1024$, both criteria pass all $90112$ rows; no additional block is rescued here, and no improvement to the norm supplier or running time is claimed.
+
+Accumulation uses signed $128$-bit integers. Before conversion, check $0<a_i+w_i<2^{62}$ coordinatewise and $B_0\max_i v_i<2^{126}$ for every nonnegative partial sum; integer row ceilings must remain below $2^{61}$. An independent computation reconstructs all $90112$ initial weights from complete saved matrices, then every row of $a,v,\mathsf Uv$ from the full majorant. Split $v$ into four $16$-bit limbs, check $B_0(2^{16}-1)<2^{63}$ for each, and recombine using arbitrary-precision integers. Separate direct products check $9680$ first-square and $80$ fourth-power entries, covering both endpoints. The [original sources, full row receipts and exact acceptance](https://gist.github.com/AlyciaBHZ/2550e5c4f93593458562d875555acea4/8a9697cab5783091e814f235375f97add6a8403d) distinguish production of all $253800448$ upper-triangle entries, complete row-action replay and independent product samples; the latter two are not a second complete fourth-power replay. Every Gamma endpoint retains the positive head, complete logarithmic tail and an independent enclosure with explicit remainder. This is a manual certificate (`ARGUED`), without Lean verification.
+
+The second updated positive integer weights and row actions require at most $92$ and $130$ bits respectively, so signed $128$-bit accumulation is insufficient. Expand each weight into nonnegative $16$-bit digits, check $B_0(2^{16}-1)<2^{63}$ before each limb dot product, and recombine exactly with arbitrary-precision integers. Neither weight update uses componentwise scaling or rounding; the earlier one-update $2^{62}$ and $2^{126}$ guards remain. Reconstruct all $90112$ second weights and row actions from the complete majorant, and directly check another $192$ complete row actions with arbitrary-precision integers. The [original sources and acceptance receipts](https://gist.github.com/AlyciaBHZ/9cbb6b390bc9510880d168579b881c18/630baf9e4734ae9a793742a2b9a21d9862c12bac) preserve production of all $253800448$ upper-triangle entries, complete row-action reconstruction and direct samples of $9680$ first-square and $80$ fourth-power entries. These are not a second complete fourth-power replay. Every Gamma endpoint retains the positive head, complete logarithmic tail and an independent enclosure with explicit remainder. This is a manual certificate (`ARGUED`), without Lean verification.
+
+All sixteen least roots are strictly smaller than their once-updated roots. The second update alone gains $50104/1048576$ to $96522/1048576$. Compare two updates, one update, initial diagonal weights, unweighted quartic and staged chord bounds only on identical matrices and $H_p$. The uniform Hermitian and conservative estimates still use their original unweighted $B_0$; earlier least-integer residue bounds retain their original scope.
+
+**One complete-row envelope for a family of carriers.** On a nonempty finite carrier set $I$, retain each Hermitian decomposition. Suppose every absolute row sum of $R_p^2$ and $U_p$ is at most $B_p/2$ and $H_p/2$ respectively, where $B_p,H_p\ge0$ and $D,P>0$. Apply the preceding complex quadratic-row estimate once to each matrix, with both weights one and $a_i=\overline{x_i}$. Hermitian symmetry supplies the required symmetry of entry norms and $x^*R_p^2x=\|R_px\|^2$. Taking the family maxima of the complete row bounds leaves a single common integer comparison:
+
+$$
+\begin{aligned}
+U_p&=D^2Q_p^2-PR_p,\qquad B_*:=\max_{p\in I}B_p,\quad H_*:=\max_{p\in I}H_p,\\
+2\|R_px\|^2&\le B_*\|x\|^2,\qquad 2|x^*U_px|\le H_*\|x\|^2,\\
+d&:=2k^2-H_*\ge0,\qquad d^2\ge2B_*P^2,\qquad k\in\mathbb Z_{\ge0},\\
+(2P\|R_px\|)^2&\le2B_*P^2\|x\|^2\le d^2\|x\|^2,\\
+2D^2\|Q_px\|^2&\le2P\|x\|\|R_px\|+H_*\|x\|^2\le2k^2\|x\|^2.
+\end{aligned}
+$$
+
+Both sides of the first square comparison are nonnegative, so $2P\|R_px\|\le d\|x\|$. Take real parts in the quadratic identity and apply Cauchy–Schwarz to obtain the last line; another nonnegative square comparison gives $\|Q_px\|\le(k/D)\|x\|$, including $x=0$. No matrices from distinct carriers are multiplied or required to commute. If every complete Gamma diagonal is strictly above $L_*/2$ and $\|V^{pp}-Q_p\|\le\delta_{11}$, each nonzero component has matching quotient strictly above $L_*/2-\delta_{11}-k/D$. A nonzero finite tuple has at least one nonzero component, so summing preserves strictness. Subtract $\ell_{11}$ once for the whole tuple, including reflected negative carriers and cross-sector couplings. The mixed floor is $L_*/2-\delta_{11}-k/D-\ell_{11}$; do not add subband floors that have already paid this crossing debit.
+
+For $1025\le p\le1040$, both $B_*=430990965801$ and $H_*=2359489123302$ come from $p=1039$. Take $L_*=L_{1025}=43175957501/1000000000$: the complete positive Gamma series and its integral tail at $t=327680\cdot1025<1025T$ give a strict lower endpoint, and monotonicity of the complete Gamma symbol extends it to every $p\ge1025$. No monotonicity of arithmetic norms or matching endpoints is assumed. The least common root is $k=11215681$, giving common norm upper endpoint $11332567/1048576$, matching endpoint $22078260559149/2048000000000$ and, after one debit, $284187469117129/43008000000000>33/5$. The common target integer for the fixed $T_0$ is $K=17253049$, which passes the sign-guarded quartic gate. The original individual endpoints remain stronger: the minimum at $p=1039$ is $884241757237/81920000000$, giving mixed floor $11390836796977/1720320000000>331/50$. The common-envelope loss is exactly $27132199/2000000000$. Here both row extrema occur at the weakest carrier, so the loss is exactly half the Gamma lower-endpoint increase from the left carrier. All sixteen original endpoint pairs are retained.
+
+A common envelope can lose dependence on the carrier. With $D=P=1$, the scalar carriers $(Q_1,R_1,U_1)=(1,1,0)$ and $(Q_2,R_2,U_2)=(1,0,1)$ satisfy the same decomposition. Their exact suppliers are $(B_1,H_1)=(2,0)$ and $(B_2,H_2)=(0,2)$, with individual unrounded norm bounds one. The common envelope $B_*=H_*=2$ instead gives $\alpha_*=\sqrt2>5/4$. Thus every individual target can pass while the common envelope fails. This is an abstract Hermitian supplier example, not a native CM rounding example or a refutation of the true norm target. The method reuses complete rows, adds no matrix computation and claims no running-time improvement. An infinite carrier union still needs the original Gamma weighted form domain, finite-carrier form core and complete crossing bound.
+
+The original unweighted target test passes all $90112$ rows for $1025\le p\le1040$. Complete production covers $253800448$ upper-triangle entries, supplemented by independently recomputed arbitrary-precision samples of $9680$ first-square and $80$ fourth-power entries, including interior positions and both finite endpoints. These samples are not an independent complete numerical replay. All $322$ signed terms, three primitive corrections, ordered endpoint products, conjugation-compatible truncation toward zero, integer width guards before products and accumulation, and arbitrary-precision quartic gates remain intact. Every Gamma lower endpoint retains $64$ positive terms, the complete integral tail and an independent fifty-term rational logarithm enclosure with explicit remainder. See the [original sources, complete row receipts and common-envelope proof](https://github.com/the-omega-institute/trureturing-experiments/tree/a53bf032932cd5a5c106ea2a25a2e5368fe69986/experiments/cm-eleven-sector/p1025-1040). These are manual certificates (`ARGUED`), without Lean verification.
+
+**One weighted gate preserves both suppliers in every row.** Let $Q,R,U$ be Hermitian complex matrices on a nonempty finite index set, with $D,P>0$ and $D^2Q^2=PR+U$. Let $M$ be symmetric and entrywise nonnegative, with $M_{ij}\ge2|(R^2)_{ij}|$, and let $H_i\ge2\sum_j|U_{ij}|$. Choose one positive weight vector $w$ and $r\ge0$. If every row satisfies the following conditions, then $\|Q\|\le r/D$ in the original complex Euclidean norm:
+
+$$
+\begin{aligned}
+a_i&:=\sum_j M_{ij}w_j,\qquad d_i:=2r^2-H_i\ge0,\\
+d_i^2w_i&\ge2P^2a_i,\qquad
+c_i:=d_i/(2P)\ge0,\quad C:=\operatorname{diag}(c_i).
+\end{aligned}
+$$
+
+The first inequality below follows by expanding a nonnegative square. Multiply by $M_{ij}$ and exchange the symmetric finite double sum. Equivalently apply the previously cited frozen complex quadratic-row estimate to $R^2$, using coefficients $a_i=\overline{x_i}$, scaling vector $w$ and energy weights $c_i^2$; apply it to $U$ with unit scaling and energy weights $H_i/2$. For every complex vector $x$ this gives
+
+$$
+\begin{aligned}
+2|x_i||x_j|&\le(w_j/w_i)|x_i|^2+(w_i/w_j)|x_j|^2,\\
+\|Rx\|^2&\le\frac12\sum_i(a_i/w_i)|x_i|^2\le\|Cx\|^2,\\
+\operatorname{Re}(x^*Ux)&\le\sum_i(H_i/2)|x_i|^2.
+\end{aligned}
+$$
+
+To prove $R\le C$, suppose $C-R$ has a negative eigenvalue $\mu<0$ with nonzero eigenvector $v$. Then $Rv=Cv-\mu v$ and
+
+$$
+\|Rv\|^2-\|Cv\|^2
+=\mu^2\|v\|^2-2\mu\sum_i c_i|v_i|^2>0.
+$$
+
+This contradicts $\|Rv\|\le\|Cv\|$. No commutation of $R,U,C$ is required. The exact Hermitian decomposition now gives
+
+$$
+\begin{aligned}
+D^2\|Qx\|^2
+&=P\operatorname{Re}(x^*Rx)+\operatorname{Re}(x^*Ux)\\
+&\le\sum_i(Pc_i+H_i/2)|x_i|^2=r^2\|x\|^2.
+\end{aligned}
+$$
+
+Comparing nonnegative squares proves the claim, including $x=0$; an empty index set is separately trivial. A zero $d_i$ is allowed: the gate forces $a_i=0$, and $M\ge0,w>0$ force that entire row of $M$ to vanish. For integral native suppliers and positive integer weights, rational targets have the entirely integral form
+
+$$
+z_i:=2n^2-H_i e^2\ge0,\qquad
+z_i^2w_i\ge2P^2e^4a_i,\qquad r=n/e,\quad n\ge0,\ e>0.
+$$
+
+Both sign guards are essential. Weights are fixed before checking the whole gate; taking coordinatewise minima from different witnesses is invalid. These auxiliary Schur weights change neither the vector norm nor the global Gamma form domain. Unit weights recover the paired supplier $D^2\|Q\|^2\le\max_i[H_i/2+P\sqrt{B_i/2}]$, where $B_i=\sum_jM_{ij}$. Replacing both rows by separate maxima recovers the original rectangular bound. For fixed witnesses, the least accepted integer is the maximum of the individual row roots. Weak equality is allowed, and rejection gives neither a true norm lower bound nor a negative vector.
+
+The recovered unit-weight row bound is sharp in the abstract supplier class: take $R=\operatorname{diag}(\sqrt{B_i/2})$, $U=\operatorname{diag}(H_i/2)$ and $Q=D^{-1}\operatorname{diag}(\sqrt{P\sqrt{B_i/2}+H_i/2})$ to attain the maximum. This asserts no sharpness under the actual truncation and Toeplitz constraints. An exact strict-improvement example is $D=P=1,Q=I_2,R=\operatorname{diag}(0,1),U=\operatorname{diag}(1,0)$. The row suppliers are $(B,H)=(0,2),(2,0)$: the paired gate accepts $k=1=\|Q\|$, whereas the original rectangular envelope requires $k=2$.
+
+For the actual CM blocks, $Q=Q_{\rm int}/D$, $D=2^{20}$ and $P=2^{28}$, while the proof uses the integer matrix $R=\operatorname{trunc}(Q_{\rm int}^2/P)$. The physically normalized rounded square is $R/E$, where $E=4096$ and $D^2=PE$. The complete fourth-power row suppliers bound $R^2$, not $(R/E)^2$. Truncation toward zero respects conjugation, making $R,U=Q_{\rm int}^2-PR$ Hermitian. The original `fourth_rows` and `residue_rows` share index $11i+s$ and must be paired row by row, without sorting either array independently. This postprocessor produces no new matrix or row.
+
+Coefficients and complex products use signed $64$-bit integers, and first-square row sums use $128$-bit integers; the fourth-power check $8n^2M_R^2<2^{61}$ also covers the complete chord row sums, where $n=5632$ and $M_R$ is the largest absolute component of $R_p$. All norms here are complex Euclidean operator norms; the final ceiling is checked by integer squared inequalities. The 1087 complete fourth powers cover $6121984$ scalar rows and $17242567936$ upper-triangle entries, with integer ranges checked before products, endpoint updates and row-sum accumulation. Arbitrary-precision integers independently check $657635$ first-square entries and $5435$ fourth-power entries, including interior positions and both endpoints; these independent entry checks supplement the complete row-sum computation. The smallest certified matching lower bound in the table occurs at $p=3$, whose receipt gives $B_3=418788713682$ and $r_3=457597$, hence $\min_{2\le p\le1088}(L_p/2-C_p)=L_3/2-C_3=2057305236341/409600000000$, and $L_3/2-C_3-149240179/125000000=7679543057719/2048000000000>0$.
+
+Set $C_p^{\rm pair}=k_{{\rm pair},p}/D+\delta_{11}$ and retain the original $C_p$. The true Gamma diagonal is strictly above $L_p/2$, so the true matching quotient is strictly above $L_p/2-C_p^{\rm pair}$. Alternatively set $r=D(L_p/2-\delta_{11}-T_0)>0$ and check the same quartics row by row. Weak equality preserves strictness of the true matching quotient, but does not make the numerical endpoint itself strict. Take the minimum endpoint over a finite carrier family, reflect by conjugation, and subtract $\ell_{11}$ once for the entire vector. Infinite closure still requires the original Gamma weighted form domain and finite-carrier form core.
+
+**Relative supplier headroom at the same target.** Fix a nonempty finite carrier family and each $r_p=D(L_p/2-\delta_{11}-T_0)>0$. Relax the correspondingly indexed suppliers simultaneously to $sB_{p,i},sH_{p,i}$, with dimensionless $s\ge1$. This compares supplied upper bounds without assuming an error model for the actual matrices. Write $r_p=n_p/d_p$, $s=u/v$, where $n_p,d_p,u,v$ are positive integers. The paired gate is exactly equivalent to the following two integer comparisons:
+
+$$
+\begin{aligned}
+z_{p,i}&:=2n_p^2v-H_{p,i}u d_p^2\ge0,\\
+z_{p,i}^2&\ge2P^2B_{p,i}u v d_p^4.
+\end{aligned}
+$$
+
+To prove this, multiply both $2r_p^2-sH_{p,i}\ge0$ and its squared comparison by positive denominators; the sign guard cannot be dropped. The equivalent scalar supplier bound is $sH_{p,i}/2+P\sqrt{sB_{p,i}/2}\le r_p^2$, continuous and nondecreasing in $s$. If $s=1$ is admitted and at least one supplier is positive, the finite family's common admissible set is a closed interval $[1,s_{\max}]$ with finite right endpoint. Taking $B_{p,*}=\max_iB_{p,i}$ and $H_{p,*}=\max_iH_{p,i}$ separately at each carrier gives the rectangular envelope. Its admissible set is contained in the paired set; when its baseline is admitted too, $s_{\rm rect}\le s_{\max}$.
+
+For each fixed $s$, diagonal matrices $R_{ii}=\sqrt{sB_i/2}$, $U_{ii}=sH_i/2$, $Q_{ii}=\sqrt{PR_{ii}+U_{ii}}/D$ attain the bound in the abstract supplier class. These matrices at different $s$ do not describe a perturbation path for the actual fixed truncation or Toeplitz matrices, or establish their true tolerance. Rejection supplies no actual negative vector. Equality at the threshold gives a weak norm bound; strict true matching still comes from the separately strict complete Gamma lower bound.
+
+For $1041\le p\le1056$, every original unweighted bound passes the fixed target. The weakest carrier $p=1041$ has matching endpoint $137594311347/12800000000$ and mixed floor $7071522087523/1075200000000>657/100$. Pairing the same complete rows gives $k_{{\rm pair},1041}=11262228<11264266$ and $C_{1041}^{\rm pair}=5689557/524288$. The weakest carrier remains $p=1041$, with matching endpoint $2201907028427/204800000000$ and, after one debit, $28294447334467/4300800000000>3289/500$. The exact improvement is $1019/524288$. The following table keeps every original root and lists the paired roots separately. Neither the original endpoint table nor stronger historical subbands are overwritten; the complete prefix remains strictly above $17/20$.
+
+| $p$ | $k_p$ | $k_{{\rm pair},p}$ |
+| ---: | ---: | ---: |
+| $1041$ | $11264266$ | $11262228$ |
+| $1042$ | $10857099$ | $10854624$ |
+| $1043$ | $11243178$ | $11241149$ |
+| $1044$ | $10990712$ | $10988446$ |
+| $1045$ | $11193088$ | $11190577$ |
+| $1046$ | $10918192$ | $10915789$ |
+| $1047$ | $10679549$ | $10677217$ |
+| $1048$ | $10855368$ | $10852998$ |
+| $1049$ | $11013895$ | $11011566$ |
+| $1050$ | $10778927$ | $10776926$ |
+| $1051$ | $10826976$ | $10824822$ |
+| $1052$ | $10757430$ | $10755323$ |
+| $1053$ | $10722376$ | $10720165$ |
+| $1054$ | $10950166$ | $10948039$ |
+| $1055$ | $10972558$ | $10970586$ |
+| $1056$ | $10831062$ | $10828553$ |
+| $1057$ | $10827419$ | $10825371$ |
+| $1058$ | $10828168$ | $10825565$ |
+| $1059$ | $10735866$ | $10733594$ |
+| $1060$ | $11268719$ | $11266420$ |
+| $1061$ | $11149246$ | $11146550$ |
+| $1062$ | $10767090$ | $10764921$ |
+| $1063$ | $10866496$ | $10864607$ |
+| $1064$ | $10833801$ | $10831275$ |
+| $1065$ | $10877328$ | $10875024$ |
+| $1066$ | $10980656$ | $10978531$ |
+| $1067$ | $10653627$ | $10650885$ |
+| $1068$ | $10920781$ | $10918612$ |
+| $1069$ | $10991337$ | $10989536$ |
+| $1070$ | $11127949$ | $11125516$ |
+| $1071$ | $10811659$ | $10809223$ |
+| $1072$ | $10917545$ | $10914857$ |
+
+All $90112$ complete fourth-power rows and their correspondingly indexed residue rows pass the paired test, with rejection checked at every preceding integer. Original production covers $253800448$ upper-triangle entries, supplemented by independent arbitrary-precision samples of $9680$ first-square and $80$ fourth-power entries. These samples are not an independent complete replay. All $322$ signed terms, three primitive corrections, both finite endpoints, ordered products, complex chord ceilings and integer-width guards are retained. Every Gamma lower endpoint keeps $64$ positive terms, the complete integral tail and an independent fifty-term rational logarithm enclosure with explicit remainder. The paired postprocessor also passed $2767$ exact diagnostics. The finite Hermitian proof received mathematical and source review but has not been compiled in Lean; the actual interval, matrix-row and Gamma suppliers still require separate formalization. See the [original sources, complete row receipts and paired-row proof](https://github.com/the-omega-institute/trureturing-experiments/tree/c3598606ba53ba90ec122d92e0db8e8d825eee1b/experiments/cm-eleven-sector/p1041-1056). This is a manual argument (`ARGUED`), without Lean verification.
+
+For $1057\le p\le1072$, all original unweighted target tests pass. The weakest carrier $p=1060$ has original matching endpoint $22043434968583/2048000000000$ and, after one debit, $283456131715243/43008000000000>659/100$. Pairing corresponding rows gives matching endpoint $11023962601479/1024000000000$ and mixed floor $141775213318559/21504000000000>824/125$. The weakest carrier remains $p=1060$, and the band floor improves by exactly $2299/1048576$. The table continues with all sixteen original and paired roots; the original endpoints and stronger historical subbands are retained.
+
+For the same $1057\le p\le1072$ carrier family and fixed $T_0$, complete rowwise integer comparisons give
+
+$$
+\begin{aligned}
+\frac{23264092561}{4294967296}&\le s_{\max}<\frac{11632046281}{2147483648},\\
+\frac{2902734219}{536870912}&\le s_{\rm rect}<\frac{23221873753}{4294967296},\\
+s_{\max}-s_{\rm rect}&>\frac{5277351}{536870912}.
+\end{aligned}
+$$
+
+Both brackets have width $1/4294967296$. The paired upper factor is first rejected at $p=1060$, zero-based scalar row $5625$. All $90112$ complete row pairs participate; direct rational comparisons of both boundary factors total $180256$ checks, supplemented by an independent review of selected boundaries and endpoints. These postprocessors produce no new matrices. Original production covers $253800448$ upper-triangle entries; independent arbitrary-precision direct products sample only $9680$ first-square and $80$ fourth-power entries, including both endpoints, and are not an independent complete replay. All $322$ signed terms, three primitive corrections, ordered products, complex chords and integer-width guards remain. Each Gamma lower endpoint retains $64$ positive terms, the complete integral tail and an independent fifty-term rational logarithm enclosure with explicit remainder. The relative-factor criterion and actual suppliers still need separate formalization. This is a manual argument (`ARGUED`), not yet compiled in Lean. See the [original sources, complete row receipts and relative-supplier proof](https://github.com/the-omega-institute/trureturing-experiments/tree/be4d4e175e4da06f48ef564bab7ffe01346a068c/experiments/cm-eleven-sector/p1057-1072).
+
+**Strict comparison feasibility and weak norm acceptance are different.** For positive $d_i$, apply the finite nonnegative-matrix polynomial criterion in the [preceding appendix](appendix-b-cm-five-sector.md) after scaling each row, rather than taking a common threshold:
+
+$$
+\begin{aligned}
+\theta_i&:=d_i^2/(2P^2)>0,\quad\Theta:=\operatorname{diag}(\theta_i),\quad A:=\Theta^{-1}M,\\
+\exists w>0:\ Mw<\Theta w
+&\quad\Longleftrightarrow\quad\exists m\ge1:\ A^m\mathbf1<\mathbf1\\
+&\quad\Longleftrightarrow\quad L:=\Theta-M\text{ is positive definite}.
+\end{aligned}
+$$
+
+For the first equivalence, $Mw<\Theta w$ is exactly $Aw<w$; the existing telescoping proof gives $w=\sum_{j=0}^{m-1}A^j\mathbf1\ge\mathbf1$ in the reverse direction. If $A=G/q$ with integral $G$ and positive integer $q$, use $v_m=\sum_{j=0}^{m-1}q^{m-1-j}G^j\mathbf1$, so $(qI-G)v_m=q^m\mathbf1-G^m\mathbf1$. A common denominator can be large; no running-time gain is claimed.
+
+For the second equivalence, weighted symmetric rows give $x^{\mathsf T}Lx\ge\sum_i(\theta_i-(Mw)_i/w_i)x_i^2>0$ for $x\ne0$. Conversely positive definiteness makes $L$ invertible; solve $Lw=\mathbf1$. Set $u_i=\max(-w_i,0)$ and $v_i=\max(w_i,0)$, so $w=v-u$ with disjoint supports. Nonpositive off-diagonal entries give $u^{\mathsf T}Lv\le0$. If $u\ne0$, then $0\le u^{\mathsf T}\mathbf1=u^{\mathsf T}Lv-u^{\mathsf T}Lu<0$, a contradiction. Thus $w\ge0$. If $w_i=0$, the $i$th equation has left side $-\sum_{j\ne i}M_{ij}w_j\le0$, again impossible. Hence $w>0$ and $Mw=\Theta w-\mathbf1<\Theta w$. Rational data give a rational solution and, after a common positive scaling, integer weights. This uses one rational linear system, without Perron theory or a commutation assumption.
+
+Handle zero thresholds directly as zero rows. Positive semidefiniteness does not replace positive definiteness for strict feasibility: a Laplacian may have only the weak witness $L\mathbf1=0$. Likewise $A=I$ has weak feasible weights but every polynomial residual is zero. A failed degree is inconclusive. For $M=\left(\begin{smallmatrix}0&4\\4&0\end{smallmatrix}\right)$ and $\theta=(1,25)$, $A\mathbf1=(4,4/25)$ fails but $A^2\mathbf1=(16/25,16/25)<\mathbf1$; $w=(5,29/25)$ works. The integer version $q=25,G=\left(\begin{smallmatrix}0&100\\4&0\end{smallmatrix}\right),v_2=(125,29)$ gives residual $(225,225)>0$.
+
+A dual obstruction is $y\ge0,y\ne0$ with $M^{\mathsf T}y\ge\Theta y$; multiplying any strict row inequality by $y$ gives a contradiction. This excludes the comparison certificate only. In dimension three, $R=3I-J$ and $Q^2=R$ have $\|Q\|^2=3$, while $M=2|R^2|$ has row sums $24$. At $H=0,r=9/5$, $\theta=2r^4<24$ excludes even weak weights by their minimum coordinate, although $3<r^2$. No negative native CM vector follows.
+
+Later polynomial actions require new complete matrix actions. Let $J$ be the all-ones matrix, $v=(1,-2,1)$, $w=(1,2,3)$ and $M_\pm=4J\pm vv^{\mathsf T}$. These symmetric nonnegative matrices have the same $M_\pm\mathbf1=12\mathbf1$ and $M_\pm w=24\mathbf1$. For $\Theta=\operatorname{diag}(1,2,3)$ their $(\Theta^{-1}M_\pm)^2\mathbf1$ nevertheless differ by $8\Theta^{-1}v$. Saved row totals and one weighted action do not determine higher degrees.
+
+**The same weights can improve the paired gate.** Take $D=P=1$, $R=\left(\begin{smallmatrix}1&2\\2&4\end{smallmatrix}\right)$, $U=\operatorname{diag}(1/2,0)$ and $Q=(R+U)^{1/2}$. Then $M=\left(\begin{smallmatrix}10&20\\20&40\end{smallmatrix}\right)$, $H=(1,0)$ and the diagonal rule gives $w=(3,5)$, with $Mw=(130,260)$. At $r=7/3$, $d=(89/9,98/9)$ passes the weighted paired gate. Unit weights fail since $(98/9)^2<120$; taking the common weighted ratio $52$ and common residue $1$ fails since $(89/9)^2<104$. This is an abstract Hermitian example, not a native CM carrier. Retain the unit fallback: the [diagonal-weight counterexample](appendix-b-cm-five-sector.md) has unweighted maximum $8$ and diagonal-weight maximum $10$; at $H=0,r=29/20$ only the unit witness passes.
+
+For $1073\le p\le1088$, the original unweighted, unit-paired and diagonal-weight paired roots are retained separately below. Each new selected root is the minimum of the two complete paired witnesses, and here the diagonal witness wins in all sixteen blocks. This asserts leastness for those fixed witnesses, not optimality over all positive weights. Both band minima occur at $p=1080$: the original floor is $282796523440057/43008000000000>657/100$, the unit-paired floor is $8839830505451/1344000000000$, and the weighted floor is $77599876465483/10752000000000>36/5$. The respective exact gains are $672987/1048576$ over the original and $167771/262144$ over unit pairing. All original endpoints and stronger historical bands remain intact; the prefix stays $>17/20$.
+
+| $p$ | $k_p$ | $k_{{\rm pair},p}$ | $k_{{\rm weighted},p}$ |
+| ---: | ---: | ---: | ---: |
+| $1073$ | $10691020$ | $10688315$ | $10086930$ |
+| $1074$ | $10977862$ | $10975853$ | $10183078$ |
+| $1075$ | $10889926$ | $10887862$ | $10156723$ |
+| $1076$ | $10598265$ | $10596164$ | $9991739$ |
+| $1077$ | $10760945$ | $10758635$ | $10284832$ |
+| $1078$ | $10822329$ | $10820052$ | $10287061$ |
+| $1079$ | $10675142$ | $10672842$ | $10195238$ |
+| $1080$ | $11304401$ | $11302498$ | $10631414$ |
+| $1081$ | $10588070$ | $10585861$ | $10007505$ |
+| $1082$ | $10939964$ | $10937950$ | $10462075$ |
+| $1083$ | $10880176$ | $10878035$ | $10147544$ |
+| $1084$ | $10772013$ | $10769604$ | $10298760$ |
+| $1085$ | $10860035$ | $10857921$ | $10216036$ |
+| $1086$ | $10926606$ | $10924438$ | $10346484$ |
+| $1087$ | $11166409$ | $11164385$ | $10593862$ |
+| $1088$ | $10755721$ | $10753739$ | $10232702$ |
+
+The producer derives $w_i=\max(1,\lceil\sqrt{\sum_j|R_{ij}|^2}\rceil)$ before the same upper-triangle fourth-power pass. This adds one diagonal-product pass, not another full matrix product. All $90112$ original and weighted rows and $253800448$ upper-triangle entries are retained, with paired residue indices unchanged. Before signed $128$-bit accumulation, the complete conservative row bound times the largest weight is checked below $2^{126}$; the original signed $64$-bit product guards remain. Python independently reconstructs every diagonal weight from the saved matrices. Independent arbitrary-precision products sample $9680$ first-square and $80$ fourth-power entries, including both endpoints; these are not an independent full replay. All $322$ signed terms, primitive corrections, ordered endpoints and full Gamma tails remain. The [original sources, full row receipts and unified proof](https://github.com/the-omega-institute/trureturing-experiments/tree/7334b560c14eff642bb0cb7dc2e1962e9c5cf16b/experiments/cm-eleven-sector/p1073-1088) include $11872$ exact finite diagnostic assertions. The general Hermitian proof, strict comparison reductions and native suppliers remain manual and uncompiled in Lean; no native inverse solve, full weight optimization is claimed.
 
 | $p$ | $L_p$ | $C_p$ | $p$ | $L_p$ | $C_p$ |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -400,5 +637,161 @@ Complete reproduction sources and original integer receipts are grouped by carri
 | $779$ | $42627083809/1000000000$ | $676819/65536$ | $780$ | $42629649557/1000000000$ | $5570521/524288$ |
 | $781$ | $42632212017/1000000000$ | $5497697/524288$ | $782$ | $42634771199/1000000000$ | $11125337/1048576$ |
 | $783$ | $4263732711/100000000$ | $5518293/524288$ | $784$ | $21319939879/500000000$ | $85465/8192$ |
+| $785$ | $42642429153/1000000000$ | $356021/32768$ | $786$ | $21322487651/500000000$ | $10924949/1048576$ |
+| $787$ | $21323759107/500000000$ | $10868097/1048576$ | $788$ | $42650057897/1000000000$ | $681983/65536$ |
+| $789$ | $42652594359/1000000000$ | $11201033/1048576$ | $790$ | $42655127609/1000000000$ | $11074645/1048576$ |
+| $791$ | $42657657653/1000000000$ | $11089505/1048576$ | $792$ | $42660184501/1000000000$ | $2738777/262144$ |
+| $793$ | $42662708161/1000000000$ | $11048979/1048576$ | $794$ | $266657679/6250000$ | $10942407/1048576$ |
+| $795$ | $42667745947/1000000000$ | $11223303/1048576$ | $796$ | $42670260089/1000000000$ | $10985739/1048576$ |
+| $797$ | $1706910843/40000000$ | $10971319/1048576$ | $798$ | $42675278913/1000000000$ | $10944663/1048576$ |
+| $799$ | $42677783609/1000000000$ | $5402415/524288$ | $800$ | $42680285173/1000000000$ | $5569217/524288$ |
+| $801$ | $10670695903/250000000$ | $10992455/1048576$ | $802$ | $42685278933/1000000000$ | $11654711/1048576$ |
+| $803$ | $21343885573/500000000$ | $5349263/524288$ | $804$ | $1334070633/31250000$ | $11453133/1048576$ |
+| $805$ | $1334148321/31250000$ | $2777573/262144$ | $806$ | $42695229203/1000000000$ | $10982911/1048576$ |
+| $807$ | $21348854527/500000000$ | $10954315/1048576$ | $808$ | $8540037167/200000000$ | $10747727/1048576$ |
+| $809$ | $1334458111/31250000$ | $5544153/524288$ | $810$ | $42705130213/1000000000$ | $10956767/1048576$ |
+| $811$ | $21353798913/500000000$ | $11070051/1048576$ | $812$ | $21355031199/500000000$ | $5519091/524288$ |
+| $813$ | $42712523937/1000000000$ | $11182115/1048576$ | $814$ | $854299649/20000000$ | $10955863/1048576$ |
+| $815$ | $5339679743/125000000$ | $1358303/131072$ | $816$ | $10679972607/250000000$ | $2775625/262144$ |
+| $817$ | $42722339907/1000000000$ | $1370399/131072$ | $818$ | $42724786391/1000000000$ | $5573569/524288$ |
+| $819$ | $8545445977/200000000$ | $11185765/1048576$ | $820$ | $21364835199/500000000$ | $11217815/1048576$ |
+| $821$ | $42732107937/1000000000$ | $11084305/1048576$ | $822$ | $10683635627/250000000$ | $707609/65536$ |
+| $823$ | $42736974119/1000000000$ | $1382279/131072$ | $824$ | $42739402777/1000000000$ | $11136425/1048576$ |
+| $825$ | $4274182849/100000000$ | $11090985/1048576$ | $826$ | $8548850253/200000000$ | $5628189/524288$ |
+| $827$ | $10686667777/250000000$ | $5539631/524288$ | $828$ | $21374544013/500000000$ | $5458611/524288$ |
+| $829$ | $10687875507/250000000$ | $5592531/524288$ | $830$ | $42753913119/1000000000$ | $694465/65536$ |
+| $831$ | $42756321307/1000000000$ | $11096769/1048576$ | $832$ | $42758726599/1000000000$ | $2769283/262144$ |
+| $833$ | $21380564501/500000000$ | $2848281/262144$ | $834$ | $21381764261/500000000$ | $5576981/524288$ |
+| $835$ | $42765925167/1000000000$ | $11101645/1048576$ | $836$ | $1336509967/31250000$ | $5523507/524288$ |
+| $837$ | $42770709859/1000000000$ | $698091/65536$ | $838$ | $42773097919/1000000000$ | $1370153/131072$ |
+| $839$ | $42775483131/1000000000$ | $11156127/1048576$ | $840$ | $42777865501/1000000000$ | $2723203/262144$ |
+| $841$ | $21390122519/500000000$ | $5816725/524288$ | $842$ | $21391310873/500000000$ | $2815543/262144$ |
+| $843$ | $21392497817/500000000$ | $2719127/262144$ | $844$ | $42787366707/1000000000$ | $5607487/524288$ |
+| $845$ | $10697433743/250000000$ | $11203999/1048576$ | $846$ | $42792100437/1000000000$ | $11032847/1048576$ |
+| $847$ | $42794463107/1000000000$ | $11149657/1048576$ | $848$ | $42796822989/1000000000$ | $2754345/262144$ |
+| $849$ | $4279918009/100000000$ | $2820877/262144$ | $850$ | $42801534417/1000000000$ | $11032335/1048576$ |
+| $851$ | $1712155439/40000000$ | $2754485/262144$ | $852$ | $42806234771/1000000000$ | $5475675/524288$ |
+| $853$ | $42808580813/1000000000$ | $2755243/262144$ | $854$ | $8562184821/200000000$ | $5472251/524288$ |
+| $855$ | $8562652931/200000000$ | $10995647/1048576$ | $856$ | $4281560247/100000000$ | $43301/4096$ |
+| $857$ | $8563587511/200000000$ | $11105479/1048576$ | $858$ | $42820269917/1000000000$ | $10974933/1048576$ |
+| $859$ | $21411299781/500000000$ | $5485611/524288$ | $860$ | $1338278953/31250000$ | $2735219/262144$ |
+| $861$ | $21413625363/500000000$ | $11067629/1048576$ | $862$ | $42829572259/1000000000$ | $1374397/131072$ |
+| $863$ | $428318911/10000000$ | $11095859/1048576$ | $864$ | $8566841451/200000000$ | $10971035/1048576$ |
+| $865$ | $42836520731/1000000000$ | $10881949/1048576$ | $866$ | $8567766307/200000000$ | $2738171/262144$ |
+| $867$ | $42841139671/1000000000$ | $11004845/1048576$ | $868$ | $42843445147/1000000000$ | $10866671/1048576$ |
+| $869$ | $167366203/3906250$ | $11091143/1048576$ | $870$ | $42848048141/1000000000$ | $11177449/1048576$ |
+| $871$ | $42850345671/1000000000$ | $2708739/262144$ | $872$ | $8570528113/200000000$ | $5605487/524288$ |
+| $873$ | $42854932829/1000000000$ | $11009127/1048576$ | $874$ | $42857222469/1000000000$ | $5514405/524288$ |
+| $875$ | $4285950949/100000000$ | $2774589/262144$ | $876$ | $42861793899/1000000000$ | $2758381/262144$ |
+| $877$ | $21432037851/500000000$ | $5599017/524288$ | $878$ | $8573270981/200000000$ | $10935205/1048576$ |
+| $879$ | $42868631513/1000000000$ | $11074619/1048576$ | $880$ | $42870905533/1000000000$ | $5491629/524288$ |
+| $881$ | $42873176969/1000000000$ | $11121413/1048576$ | $882$ | $4287544583/100000000$ | $11071361/1048576$ |
+| $883$ | $42877712119/1000000000$ | $1375745/131072$ | $884$ | $42879975843/1000000000$ | $2719697/262144$ |
+| $885$ | $2680139813/62500000$ | $5428879/524288$ | $886$ | $42884495619/1000000000$ | $5490351/524288$ |
+| $887$ | $21443375841/500000000$ | $11019667/1048576$ | $888$ | $10722251301/250000000$ | $10863799/1048576$ |
+| $889$ | $42891256189/1000000000$ | $5730463/524288$ | $890$ | $42893504643/1000000000$ | $11107593/1048576$ |
+| $891$ | $42895750573/1000000000$ | $10906265/1048576$ | $892$ | $42897993983/1000000000$ | $11141085/1048576$ |
+| $893$ | $42900234879/1000000000$ | $10960297/1048576$ | $894$ | $10725618317/250000000$ | $5593533/524288$ |
+| $895$ | $21452354577/500000000$ | $5397063/524288$ | $896$ | $2681683909/62500000$ | $5598937/524288$ |
+| $897$ | $21454586721/500000000$ | $5593981/524288$ | $898$ | $21455700927/500000000$ | $5476651/524288$ |
+| $899$ | $42913627787/1000000000$ | $10775393/1048576$ | $900$ | $10728962811/250000000$ | $2712149/262144$ |
+| $901$ | $42918072233/1000000000$ | $2774555/262144$ | $902$ | $21460145379/500000000$ | $5463653/524288$ |
+| $903$ | $5365313353/125000000$ | $2720819/262144$ | $904$ | $21462360219/500000000$ | $5412557/524288$ |
+| $905$ | $8585386321/200000000$ | $5386895/524288$ | $906$ | $4292914033/100000000$ | $5498469/524288$ |
+| $907$ | $21465673309/500000000$ | $10848921/1048576$ | $908$ | $1717342019/40000000$ | $5572039/524288$ |
+| $909$ | $21467875953/500000000$ | $1350295/131072$ | $910$ | $42937950917/1000000000$ | $2806535/262144$ |
+| $911$ | $5367518439/125000000$ | $11117975/1048576$ | $912$ | $21471170849/500000000$ | $5550377/524288$ |
+| $913$ | $42944533479/1000000000$ | $10747705/1048576$ | $914$ | $42946722861/1000000000$ | $5337009/524288$ |
+| $915$ | $5368613731/125000000$ | $5193713/524288$ | $916$ | $42951094447/1000000000$ | $1291075/131072$ |
+| $917$ | $21476638331/500000000$ | $5162133/524288$ | $918$ | $42955456499/1000000000$ | $637999/65536$ |
+| $919$ | $21478816981/500000000$ | $5217049/524288$ | $920$ | $21479904529/500000000$ | $5113847/524288$ |
+| $921$ | $4296198179/100000000$ | $1289405/131072$ | $922$ | $8592830433/200000000$ | $10361717/1048576$ |
+| $923$ | $42966320187/1000000000$ | $10444373/1048576$ | $924$ | $42968485861/1000000000$ | $10499705/1048576$ |
+| $925$ | $42970649193/1000000000$ | $10329189/1048576$ | $926$ | $42972810187/1000000000$ | $10266751/1048576$ |
+| $927$ | $42974968849/1000000000$ | $10335227/1048576$ | $928$ | $42977125183/1000000000$ | $10692919/1048576$ |
+| $929$ | $8595855839/200000000$ | $9852085/1048576$ | $930$ | $4298143089/100000000$ | $4872539/524288$ |
+| $931$ | $2686473767/62500000$ | $625457/65536$ | $932$ | $42985727347/1000000000$ | $5123575/524288$ |
+| $933$ | $42987872119/1000000000$ | $2491187/262144$ | $934$ | $21495007297/500000000$ | $5004047/524288$ |
+| $935$ | $5374019347/125000000$ | $4971119/524288$ | $936$ | $42994292671/1000000000$ | $9864045/1048576$ |
+| $937$ | $21498214141/500000000$ | $9877419/1048576$ | $938$ | $2687410101/62500000$ | $9752465/1048576$ |
+| $939$ | $10750173169/250000000$ | $10113577/1048576$ | $940$ | $10750705367/250000000$ | $311935/32768$ |
+| $941$ | $43004947997/1000000000$ | $2506571/262144$ | $942$ | $43007072267/1000000000$ | $4867763/524288$ |
+| $943$ | $43009194283/1000000000$ | $5010713/524288$ | $944$ | $860226281/20000000$ | $2469669/262144$ |
+| $945$ | $43013431573/1000000000$ | $4895037/524288$ | $946$ | $5376943357/125000000$ | $9695871/1048576$ |
+| $947$ | $84018867/1953125$ | $9848279/1048576$ | $948$ | $21509885361/500000000$ | $4875083/524288$ |
+| $949$ | $8604375863/200000000$ | $9782785/1048576$ | $950$ | $43023985687/1000000000$ | $4887263/524288$ |
+| $951$ | $43026089843/1000000000$ | $9635619/1048576$ | $952$ | $43028191787/1000000000$ | $77281/8192$ |
+| $953$ | $1721211661/40000000$ | $9878917/1048576$ | $954$ | $43032389061/1000000000$ | $4945189/524288$ |
+| $955$ | $43034484399/1000000000$ | $9696763/1048576$ | $956$ | $5379572193/125000000$ | $2432603/262144$ |
+| $957$ | $43038668501/1000000000$ | $9778977/1048576$ | $958$ | $21520378637/500000000$ | $9703939/1048576$ |
+| $959$ | $43042843867/1000000000$ | $4884101/524288$ | $960$ | $43044928287/1000000000$ | $2410093/262144$ |
+| $961$ | $5380876317/125000000$ | $2806681/262144$ | $962$ | $43049090619/1000000000$ | $2753775/262144$ |
+| $963$ | $43051168541/1000000000$ | $10824315/1048576$ | $964$ | $43053244307/1000000000$ | $2795765/262144$ |
+| $965$ | $269095737/6250000$ | $11033709/1048576$ | $966$ | $21528694693/500000000$ | $11019801/1048576$ |
+| $967$ | $43059458709/1000000000$ | $2798263/262144$ | $968$ | $10765381473/250000000$ | $10870491/1048576$ |
+| $969$ | $43063590941/1000000000$ | $696723/65536$ | $970$ | $43065653861/1000000000$ | $10879005/1048576$ |
+| $971$ | $21533857327/500000000$ | $10771965/1048576$ | $972$ | $43069773327/1000000000$ | $11171793/1048576$ |
+| $973$ | $21535914941/500000000$ | $10991803/1048576$ | $974$ | $1722955373/40000000$ | $5497121/524288$ |
+| $975$ | $2153796833/50000000$ | $11151409/1048576$ | $976$ | $4307798689/100000000$ | $5505231/524288$ |
+| $977$ | $21540017511/500000000$ | $11103275/1048576$ | $978$ | $21541040529/500000000$ | $10857659/1048576$ |
+| $979$ | $43084125003/1000000000$ | $10880939/1048576$ | $980$ | $43086166861/1000000000$ | $1385129/131072$ |
+| $981$ | $43088206637/1000000000$ | $2796357/262144$ | $982$ | $21545122167/500000000$ | $2762721/262144$ |
+| $983$ | $21546139979/500000000$ | $11175017/1048576$ | $984$ | $5386789189/125000000$ | $5701277/524288$ |
+| $985$ | $8619269/200000$ | $5475287/524288$ | $986$ | $43098374427/1000000000$ | $10986933/1048576$ |
+| $987$ | $10775100449/250000000$ | $11147213/1048576$ | $988$ | $43102427113/1000000000$ | $10785083/1048576$ |
+| $989$ | $43104450381/1000000000$ | $10909557/1048576$ | $990$ | $10776617901/250000000$ | $11269727/1048576$ |
+| $991$ | $21554245393/500000000$ | $5557119/524288$ | $992$ | $10777626983/250000000$ | $2855249/262144$ |
+| $993$ | $21556261523/500000000$ | $10800635/1048576$ | $994$ | $43114536131/1000000000$ | $11086307/1048576$ |
+| $995$ | $5389568399/125000000$ | $11310245/1048576$ | $996$ | $43118556233/1000000000$ | $10858253/1048576$ |
+| $997$ | $21560281629/500000000$ | $11083145/1048576$ | $998$ | $4312256827/100000000$ | $10979681/1048576$ |
+| $999$ | $1724982851/40000000$ | $2742867/262144$ | $1000$ | $10781643069/250000000$ | $10929675/1048576$ |
+| $1001$ | $10782142819/250000000$ | $10879913/1048576$ | $1002$ | $43130568281/1000000000$ | $11116511/1048576$ |
+| $1003$ | $21566281647/500000000$ | $5464265/524288$ | $1004$ | $21567278159/500000000$ | $5466925/524288$ |
+| $1005$ | $43136547359/1000000000$ | $1374491/131072$ | $1006$ | $43138536419/1000000000$ | $10878713/1048576$ |
+| $1007$ | $43140523503/1000000000$ | $171455/16384$ | $1008$ | $8628501723/200000000$ | $5416777/524288$ |
+| $1009$ | $21572245879/500000000$ | $10914797/1048576$ | $1010$ | $43146472937/1000000000$ | $10809523/1048576$ |
+| $1011$ | $10787113039/250000000$ | $1372347/131072$ | $1012$ | $43150429417/1000000000$ | $5702507/524288$ |
+| $1013$ | $21576202363/500000000$ | $5566851/524288$ | $1014$ | $21577189043/500000000$ | $10972245/1048576$ |
+| $1015$ | $43156349501/1000000000$ | $11095399/1048576$ | $1016$ | $21579159487/500000000$ | $11745849/1048576$ |
+| $1017$ | $4316028651/100000000$ | $11136449/1048576$ | $1018$ | $2697640757/62500000$ | $1420959/131072$ |
+| $1019$ | $5395526973/125000000$ | $11143063/1048576$ | $1020$ | $4316617753/100000000$ | $5583361/524288$ |
+| $1021$ | $21584068677/500000000$ | $10886649/1048576$ | $1022$ | $43170095259/1000000000$ | $2704339/262144$ |
+| $1023$ | $34537641/800000$ | $338897/32768$ | $1024$ | $43174005329/1000000000$ | $10961549/1048576$ |
+| $1025$ | $43175957501/1000000000$ | $2745955/262144$ | $1026$ | $43177907769/1000000000$ | $10983373/1048576$ |
+| $1027$ | $43179856137/1000000000$ | $5613599/524288$ | $1028$ | $4318180261/100000000$ | $10971643/1048576$ |
+| $1029$ | $43183747189/1000000000$ | $11259513/1048576$ | $1030$ | $1079642247/25000000$ | $2694395/262144$ |
+| $1031$ | $21593815343/500000000$ | $10979047/1048576$ | $1032$ | $4318956961/100000000$ | $11114743/1048576$ |
+| $1033$ | $1349734583/31250000$ | $5394263/524288$ | $1034$ | $10798360457/250000000$ | $11015123/1048576$ |
+| $1035$ | $43195375129/1000000000$ | $5509353/524288$ | $1036$ | $43197306563/1000000000$ | $5461359/524288$ |
+| $1037$ | $21599618067/500000000$ | $11064857/1048576$ | $1038$ | $8640232769/200000000$ | $11034573/1048576$ |
+| $1039$ | $432030897/10000000$ | $11332567/1048576$ | $1040$ | $21602506851/500000000$ | $10795029/1048576$ |
+| $1041$ | $8641387171/200000000$ | $355661/32768$ | $1042$ | $21604428081/500000000$ | $10973985/1048576$ |
+| $1043$ | $10802693657/250000000$ | $177501/16384$ | $1044$ | $8642538251/200000000$ | $5553799/524288$ |
+| $1045$ | $21607303023/500000000$ | $5654987/524288$ | $1046$ | $43216519007/1000000000$ | $5517539/524288$ |
+| $1047$ | $43218430139/1000000000$ | $10796435/1048576$ | $1048$ | $43220339447/1000000000$ | $5486127/524288$ |
+| $1049$ | $21611123467/500000000$ | $11130781/1048576$ | $1050$ | $10806038151/250000000$ | $10895813/1048576$ |
+| $1051$ | $43226056459/1000000000$ | $5471931/524288$ | $1052$ | $5403494813/125000000$ | $2718579/262144$ |
+| $1053$ | $21614929371/500000000$ | $5419631/524288$ | $1054$ | $5403969647/125000000$ | $2766763/262144$ |
+| $1055$ | $43233653809/1000000000$ | $2772361/262144$ | $1056$ | $21617774323/500000000$ | $2736987/262144$ |
+| $1057$ | $43237441689/1000000000$ | $10944305/1048576$ | $1058$ | $21619666471/500000000$ | $5472527/524288$ |
+| $1059$ | $43241222409/1000000000$ | $678297/65536$ | $1060$ | $10810777523/250000000$ | $11385605/1048576$ |
+| $1061$ | $8648999199/200000000$ | $2816533/262144$ | $1062$ | $43246880121/1000000000$ | $1360497/131072$ |
+| $1063$ | $21624381237/500000000$ | $5491691/524288$ | $1064$ | $43250643057/1000000000$ | $10950687/1048576$ |
+| $1065$ | $21626260937/500000000$ | $5497107/524288$ | $1066$ | $43254398927/1000000000$ | $5548771/524288$ |
+| $1067$ | $2162813711/50000000$ | $10770513/1048576$ | $1068$ | $43258147757/1000000000$ | $11037667/1048576$ |
+| $1069$ | $2163000977/50000000$ | $11108223/1048576$ | $1070$ | $43261889573/1000000000$ | $11244835/1048576$ |
+| $1071$ | $43263757859/1000000000$ | $10928545/1048576$ | $1072$ | $43265624401/1000000000$ | $11034431/1048576$ |
+| $1073$ | $43267489203/1000000000$ | $5403953/524288$ | $1074$ | $10817338067/250000000$ | $2773687/262144$ |
+| $1075$ | $43271213599/1000000000$ | $2751703/262144$ | $1076$ | $43273073199/1000000000$ | $10715151/1048576$ |
+| $1077$ | $338085399/7812500$ | $10877831/1048576$ | $1078$ | $43276787221/1000000000$ | $10939215/1048576$ |
+| $1079$ | $2704915103/62500000$ | $2698007/262144$ | $1080$ | $21640247179/500000000$ | $11421287/1048576$ |
+| $1081$ | $43282345353/1000000000$ | $2676239/262144$ | $1082$ | $10821048659/250000000$ | $5528425/524288$ |
+| $1083$ | $10821510553/250000000$ | $5498531/524288$ | $1084$ | $21643944041/500000000$ | $10888899/1048576$ |
+| $1085$ | $173158929/4000000$ | $10976921/1048576$ | $1086$ | $43291574719/1000000000$ | $2760873/262144$ |
+| $1087$ | $10823353873/250000000$ | $11283295/1048576$ | $1088$ | $10823813643/250000000$ | $10872607/1048576$ |
 
-To use this table, first form the matching difference $L_p/2-C_p$ at the same carrier, take its minimum over the selected carriers, and then subtract the complete crossing loss $1435648021/344064000$ once. The minimum on $769\le|p|\le784$ occurs at interior carrier $p=771$; the minimum on $753\le|p|\le768$ occurs at interior carrier $p=758$; the minimum for $737\le|p|\le752$ occurs at interior carrier $p=750$; the minimum for $721\le|p|\le736$ remains at $p=735$, while $705\le|p|\le720$ retains its minimum at $p=715$, and the preceding band $689\le|p|\le704$ retains its minimum at $p=689$; the two preceding bands $673\le|p|\le688$, $657\le|p|\le672$ retain their minima at $p=675$, $p=669$, respectively, and the cumulative prefix still has its minimum at $p=3$. The table does not replace the analytic Gamma, compression and crossing-operator suppliers.
+To use this table, first form the matching difference $L_p/2-C_p$ at the same carrier, take its minimum over the selected carriers, and then subtract the complete crossing loss $1435648021/344064000$ once. The minimum on $913\le|p|\le928$ is at boundary carrier $p=913$ and gives $303199407416791/43008000000000>7$ after that debit. The minimum on $897\le|p|\le912$ occurs at interior carrier $p=910$; the minimum on $881\le|p|\le896$ occurs at interior carrier $p=889$; the minimum on $865\le|p|\le880$ occurs at interior carrier $p=872$; the minimum on $849\le|p|\le864$ occurs at boundary carrier $p=849$; the minimum on $833\le|p|\le848$ occurs at interior carrier $p=841$; the minimum on $817\le|p|\le832$ occurs at interior carrier $p=822$; the minimum on $801\le|p|\le816$ occurs at interior carrier $p=802$; the minimum on $785\le|p|\le800$ occurs at boundary carrier $p=785$; the minimum on $769\le|p|\le784$ occurs at interior carrier $p=771$; the minimum on $753\le|p|\le768$ occurs at interior carrier $p=758$; the minimum for $737\le|p|\le752$ occurs at interior carrier $p=750$; the minimum for $721\le|p|\le736$ remains at $p=735$, while $705\le|p|\le720$ retains its minimum at $p=715$, and the preceding band $689\le|p|\le704$ retains its minimum at $p=689$; the two preceding bands $673\le|p|\le688$, $657\le|p|\le672$ retain their minima at $p=675$, $p=669$, respectively, and the cumulative prefix still has its minimum at $p=3$. On $945\le|p|\le960$, the minimum is at $p=952$ and gives $42512122945331/5376000000000>79/10$ after one debit; the preceding $p=932$ floor $>15/2$ on $929\le|p|\le944$ is unchanged. On $961\le|p|\le976$, the minimum is at $p=961$ and gives $71438952594661/10752000000000>33/5$ after one debit; the stronger preceding floor $>79/10$ on $945\le|p|\le960$ is unchanged. The table does not replace the analytic Gamma, compression and crossing-operator suppliers.
+
+For $993\le p\le1008$, the original unweighted gate passes in all $90112$ scalar rows without refining weights. At $p=995$, $B_0=427612779442$, $H_p=2337734471518$, the least root is $k_p=11193359$ and $K=17221900$. The minimum matching endpoint is $22061022058983/2048000000000$; one complete crossing debit gives $283825460613643/43008000000000>659/100$. Production retains all $253800448$ upper-triangle entries; separate arbitrary-precision checks cover $9680$ first-square and $80$ fourth-power entries. These samples are not an independent complete replay. The full Gamma head and tail, independent logarithm enclosure, $322$ signed terms, primitive corrections, ordered products, finite endpoints and integer guards remain intact. This is a manual certificate (`ARGUED`), without new Lean verification.
+
+For $1009\le p\le1024$, the weakest matching endpoint is at interior carrier $p=1016$, namely $21253007301251/2048000000000$. One complete crossing debit gives $266857150701271/43008000000000>31/5$, with strict margin $207550701271/43008000000000$. The original parameters are $B_0=498871557048$, $H_p=2333183013223$, $k_p=11628963$ and $K=17243801$. The original unweighted fourth-power test passes all $90112$ rows; complete production retains $253800448$ upper-triangle entries, with separate arbitrary-precision samples of $9680$ first-square and $80$ fourth-power entries. These samples are not an independent complete numerical replay. The complete Gamma head and logarithmic tail, independent enclosures with explicit remainders, all $322$ signed terms, primitive corrections, both finite endpoints, ordered products and integer guards remain intact. See the [original sources, complete row receipts and rational target proof](https://github.com/the-omega-institute/trureturing-experiments/tree/ce0ab94084f1522993e0ec0d7a92591fef265265/experiments/cm-eleven-sector/p1009-1024). This is a manual certificate (`ARGUED`), without Lean verification.

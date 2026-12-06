@@ -8,7 +8,7 @@ $$
 x_{k+1} = 1 + \frac{1}{x_k}, \qquad x_0>0.
 $$
 
-A finite expansion has only finitely many fraction layers, with the initial value $x_0$ still at the bottom. The infinite continued fraction $1+1/(1+1/(\cdots))$ denotes the limit of these truncations, whose convergence must be established separately; it is not equal to every finite $x_{k+1}$. Convergence can be checked by hand (manual derivation): from any $x_0 > 0$ we get $x_1 > 1$, every later term is at least $1$, and $\lvert x_{k+1} - \varphi\rvert = \lvert 1/x_k - 1/\varphi\rvert = \lvert x_k - \varphi\rvert/(x_k\varphi) \le \lvert x_k - \varphi\rvert/\varphi$, so each step shrinks the error by at least the factor $1/\varphi \approx 0.618$.
+A finite expansion has only finitely many fraction layers, with the initial value $x_0$ still at the bottom. The infinite continued fraction $1+1/(1+1/(\cdots))$ denotes the limit of these truncations, whose convergence must be established separately; it is not equal to every finite $x_{k+1}$. Convergence can be checked directly by hand: from any $x_0 > 0$ we get $x_1 > 1$, every later term is at least $1$, and $\lvert x_{k+1} - \varphi\rvert = \lvert 1/x_k - 1/\varphi\rvert = \lvert x_k - \varphi\rvert/(x_k\varphi) \le \lvert x_k - \varphi\rvert/\varphi$, so each step shrinks the error by at least the factor $1/\varphi \approx 0.618$.
 
 In `D5/S1/FixedPoints/Algebraic/GoldenFixedPoint`, this reciprocal residual map is formalized as [`goldenReciprocalMap`](lean:D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.goldenReciprocalMap).
 
@@ -35,13 +35,7 @@ For $\operatorname{goldenReciprocalMap}(x) = 1 + 1/x$ of [@def-golden-reciprocal
 :::
 
 ::: proof
-Rewriting $\frac{1 + \sqrt{5}}{2}$ as `Real.goldenRatio` via [`golden_ratio_spec`](lean:D5/S0/Carrier/GoldenRatio.golden_ratio_spec), claim 1 is `Real.goldenRatio_pos` and claim 2 is `golden_ratio_reciprocal_fixed_point` ($1 + 1/\varphi = \varphi$). For claim 3, let $x > 0$ (so $x \neq 0$). The reverse implication is immediate from claim 2. Conversely, if $1 + 1/x = x$, clearing the nonzero denominator via `quadratic_fixed_point_iff` yields $x^2 = x + 1$. Subtracting $\varphi^2 = \varphi + 1$ factors as
-
-$$
-(x - \varphi)(x + \varphi - 1) = x^2 - \varphi^2 - (x - \varphi) = 0.
-$$
-
-Since $x > 0$ and $\varphi > 1$ (`Real.one_lt_goldenRatio`), the second factor is strictly positive ($x + \varphi - 1 > 0$), forcing $x - \varphi = 0$, i.e., $x = \frac{1 + \sqrt{5}}{2}$. The full proof is checked by the Lean kernel.
+Identifying $\varphi = \frac{1 + \sqrt{5}}{2}$ with the golden ratio via [`golden_ratio_spec`](lean:D5/S0/Carrier/GoldenRatio.golden_ratio_spec) gives $\varphi > 1 > 0$ and $1 + 1/\varphi = \varphi$ immediately. For any $x > 0$, the fixed-point equation $1 + 1/x = x$ is equivalent to $x^2 = x + 1$; subtracting $\varphi^2 = \varphi + 1$ factors as $(x - \varphi)(x + \varphi - 1) = 0$. Since $x > 0$ and $\varphi > 1$, the second factor is strictly positive, forcing $x = \varphi$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.viz src="fixed-point-convergence" preset="golden" height="500"}
@@ -90,7 +84,7 @@ Let $m$ be a binary fractional map ([@def-binary-fractional-map-fates]) that is 
 :::
 
 ::: proof
-`BinaryFractionalMap` has only $2^4 = 16$ elements. The proof splits $m$ into its four components, cases on each being $0$ or $1$ (`fin_cases`), and simplifies the hypothesis `hm` with `norm_num`, which discards the degenerate cases at once. In each remaining case, existence in claim 1 is obtained by exhibiting the corresponding constructor and deciding it with `decide`, and uniqueness by casing on the four constructors and simplifying after unfolding `HasFate`, `fixedCoefficients`, and `discriminant`; claims 2, 3, and 4 are decidable propositions on a finite case and are settled by `decide`. The full proof is checked by the Lean kernel.
+There are only $2^4 = 16$ coefficient quadruples $(a, b, c, d) \in \{0, 1\}^4$. Eliminating the degenerate cases with $ad - bc = 0$ leaves exactly six nondegenerate maps, on which all four claims are verified by finite case exhaustion. The full proof is checked by the Lean kernel.
 :::
 
 There are only six nondegenerate binary fractional maps, so all of them can be laid on the table.
@@ -127,7 +121,7 @@ where $\varphi$ is Mathlib's `Real.goldenRatio`.
 :::
 
 ::: proof
-First extract the identity $\varphi - 1 = \varphi^{-1}$ from `golden_transfer_triangle`. Forward direction: since $x > 0$ we have $x + 1 \neq 0$, so $\frac{1}{x+1} = x$ is equivalent to $1 = x\,(x + 1)$; together with $\varphi^2 = \varphi + 1$ (`Real.goldenRatio_sq`) and $\varphi > 1$ (`Real.one_lt_goldenRatio`), nonlinear arithmetic yields $x = \varphi - 1 = \varphi^{-1}$. Reverse direction: substituting $x = \varphi^{-1}$ and using $\varphi^{-1} + 1 = \varphi$ gives $\frac{1}{\varphi^{-1} + 1} = \frac{1}{\varphi} = \varphi^{-1}$. The full proof is checked by the Lean kernel.
+From $\varphi^2 = \varphi + 1$ we have $\varphi - 1 = \varphi^{-1}$. For $x > 0$, $1/(x + 1) = x$ is equivalent to $x^2 + x - 1 = 0$, which with $\varphi > 1$ yields the unique positive solution $x = \varphi - 1 = \varphi^{-1}$; the converse holds by direct substitution. The full proof is checked by the Lean kernel.
 :::
 
 Up to this point, golden self-reference is a purely algebraic matter: addition, division, one quadratic equation. Section 24.4 will place it alongside the cosine self-reference $\cos\theta = \theta$ (whose classical analytic and number-theoretic properties are recorded in the literature remarks of Section 24.4). Yet the two kinds of self-reference are not unrelated. The golden ratio is itself a cosine reading, taken at the angles of the regular pentagon.
@@ -142,7 +136,7 @@ Let $\varphi$ denote Mathlib's `Real.goldenRatio`. All four of the following hol
 :::
 
 ::: proof
-Claim 1 is Mathlib's closed form `Real.cos_pi_div_five` ($\cos\frac{\pi}{5} = \frac{1 + \sqrt5}{4}$) multiplied by $2$. For claim 2, write $\frac{2\pi}{5}$ as $2\cdot\frac{\pi}{5}$ and use the double-angle formula $\cos 2\alpha = 2\cos^2\alpha - 1$ with the same closed form to compute $\cos\frac{2\pi}{5} = \frac{\sqrt5 - 1}{4}$ (using $(\sqrt5)^2 = 5$); `Real.inv_goldenRatio` rewrites $\varphi^{-1}$ as $-\frac{1 - \sqrt5}{2}$, which matches. Claim 3 adds the first two and obtains $\sqrt5$ from `Real.goldenRatio_sub_goldenConj`. Claim 4 follows from the irrationality of $\varphi$ (`Real.goldenRatio_irrational`), which is preserved under taking inverses. The full proof is checked by the Lean kernel.
+Doubling $\cos\frac{\pi}{5} = \frac{1 + \sqrt{5}}{4}$ gives claim 1; applying the double-angle formula $\cos\frac{2\pi}{5} = 2\cos^2\frac{\pi}{5} - 1 = \frac{\sqrt{5} - 1}{4}$ gives claim 2; adding the first two yields $\sqrt{5}$; and taking the reciprocal of the irrational $\varphi$ establishes claim 4. The full proof is checked by the Lean kernel.
 :::
 
 Substituting the first two claims of [@prop-pentagon-golden-cosines] into the golden fixed-point equation $1 + \varphi^{-1} = \varphi$ (claim 2 of [@cor-golden-fixed-point-unique]) turns it into a trigonometric identity:
@@ -286,9 +280,4 @@ Because $16s^2 - 20s + 5$ has discriminant $80 = 16 \cdot 5$ (non-square in $\ma
 
 Thus the pentagon cosines remain inside a quadratic algebraic field; when an angle equals its own cosine ($\cos\theta^* = \theta^*$), the literature remark on transcendence appears in Section 24.4 [@rem-banach-dottie-hairy-ball-literature], and the incommensurability corollary with $\pi$ appears in Section 24.5 [@rem-dottie-angle-incommensurable].
 
-**Evidence Boundary and Companion Archive (`ARGUED` / `NUM`).** The matrix powers and Cassini–d'Ocagne identities, closed-form error bounds and reciprocal-conjugate shifted duality, balanced-ternary classification counts, unimodular uniqueness, and elliptic-order proofs, quadratic-norm barriers and asymptotic-constant comparison, and Chebyshev and fifth-spread identities above are established by this section's written arguments (`ARGUED`). Classical background is drawn from the literature cited above, while single-step residuals, cross-ratio linearization, the uniform Hurwitz lower bound, and the Fibonacci asymptotic limit refer to the five `trureturing` declarations cited in §§24.3.1.1 and 24.3.1.3.
-
-The companion finite enumerations, dual-working-precision Arb enclosures, and standalone auxiliary Lean check (not counted toward the theorem tally of the book's pinned `trureturing` ledger) are preserved as `NUM` evidence by `loning` under [Issue #1190](https://github.com/the-omega-institute/trureturing-books/issues/1190) in the [pinned verification archive](https://gist.github.com/loning/855b1541c06856ebc2014216057f1d30/e0d93c62fe5b39598858cf8b7948bcdf176f9f6e):
-
-- `cycle19_golden_self_reference_check` ([`golden_self_reference_check.lean`](https://gist.githubusercontent.com/loning/855b1541c06856ebc2014216057f1d30/raw/e0d93c62fe5b39598858cf8b7948bcdf176f9f6e/golden_self_reference_check.lean)): standalone auxiliary Lean declaration with no explicit imports;
-- [`SHA256SUMS`](https://gist.githubusercontent.com/loning/855b1541c06856ebc2014216057f1d30/raw/e0d93c62fe5b39598858cf8b7948bcdf176f9f6e/SHA256SUMS): SHA-256 `5f112bb611452a3aea5f1da0277e05a9b8f507dbc85376ba4733f0054f6d8302`.
+**Evidence Boundary.** The matrix powers and Cassini–d'Ocagne identities, closed-form error bounds and reciprocal-conjugate shifted duality, balanced-ternary classification and unimodular golden uniqueness, quadratic-norm barriers and asymptotic-constant comparison, and Chebyshev and fifth-spread identities of §24.3.1 are established by written derivation here (with classical background drawn from the cited literature, while the single-step residual, cross-ratio linearization, uniform Hurwitz lower bound, and Fibonacci asymptotic limit correspond to the five frozen declarations cited in §§24.3.1.1 and 24.3.1.3; the finite rational scans and numerical enclosures are separate numerical checks and do not count toward the frozen theorem tally).

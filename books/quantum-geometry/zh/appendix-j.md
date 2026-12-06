@@ -25,6 +25,28 @@
 固定 $s,t$ 后，共同置换在相等角标对上可迁，在不等角标对上也可迁。交换算子在每个轨道上取常值。连续换角两次，若回到原角，中间角有三种，若到达另一角，中间角有两种，故得 $K$ 的乘法式。投影 $(I_4+K)/4$ 和 $(3I_4-K)/4$ 给出两个矩阵代数直和项。输运仅重排 $p_{ab}$，而厄米性给出 $p_{ab}=p_{ba}$。若六类质量满足 $\sum_C t_C p(C)=c$，用有理正定态趋近每个基向量的投影，两种对角类的系数必为 $c$。对其余每类取代表 $a\ne b$，令 $\rho=I_8/8+z(E_{ab}+E_{ba})$，其中 $z$ 为有理数且 $0<|z|<1/8$。相对于 $I_8/8$，加权平方和增加 $2t_Cz^2$，纯度增加 $2z^2$，故 $t_C=c$。归一化遂给出全部仿射等式。
 :::
 
+::: {.theorem #thm-klein64-support-rank-covers title="用选胞概率的支撑判定密度秩" status="written-proof" proof="pf-klein64-support-rank-covers" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439862778" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+在正交地址基中只记录哪些无序端点类的质量为正。对只在四个锥点处分歧的连通覆盖，能够由这种记录推出密度秩至少为 $r$ 的最小覆盖次数，当 $r=1,2,\ldots,8$ 时依次为 $1,1,3,4,6,12,24,24$。给定一种可行记录，从其最小秩到正对角类所含的地址总数之间的每个整数秩都能实现。
+
+所需的每叶最小负锥曲率质量，在 $r=1,\ldots,4$ 时为 $4\pi$，在 $r=5,6$ 时为 $20\pi/3$，在 $r=7,8$ 时为 $8\pi$。固定叶数时，按[覆盖的单值群表](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#thm-klein64-global-holonomy-spectrum)的顺序，各群可迫使的最大秩下界为 $8,6,6,4,3,4,5,4,3,2,2$；只取指数整除叶数且能达到目标秩的行即可。例如秩四在四叶时需要每叶 $8\pi$，六叶时只需 $4\pi$。
+:::
+
+::: {.proof #pf-klein64-support-rank-covers}
+把态写成八列的归一化 Gram 矩阵。秩一时所有非零列的内积均非零。秩至多二时，一条复直线只有一条正交线。因此非零列的正交图由孤立点和互不相交的完全二部图组成。反向给每个分支取一对新的有理正交直线，避开先前用过的方向及其正交线，孤立点再用一条新的直线，即可实现该图。对每个非空地址子集，按最小剩余地址递归枚举它孤立或属于哪一个二部图，删去正交边，再将正质量端点对投影到输运轨道。没有秩限制时，先选非空对角类，在其地址上对正定对角矩阵作小的对称扰动，便可独立选取连接这些地址的非对角类。
+
+原曲面和二叶覆盖共有六类读数，$20$ 种可行支撑中有 $12$ 种能由纯态实现，全部能由秩至多二的态实现。三叶正方形群覆盖的 $136$ 种可行支撑中，$37$ 种能由纯态实现，$122$ 种能由秩至多二的态实现。其余 $14$ 种分别有显式三维整数 Gram 向量。例如要求每侧的相邻和对角顶点对都有正质量，跨侧只有相同角标有正质量。每侧至少占用三个角标。取一对内积非零的同角列。在二维中，两侧其余列必须分别位于对方该列的正交线上。这两条线不正交，必有一对异角跨侧内积非零。三维构造可在两侧同样三个连续顶点分别放置 Gram 矩阵为 $I+J$ 的基和它的对偶基，其中 $J$ 为全一矩阵。
+
+次数至多三时，剩余单值群只可能是 $S_4,A_4,D_8$。四叶顶点稳定子有四个对角类，要求它们都为正且所有非对角类为零即迫使秩至少为四。若某个非对角类为正，在活动地址上取所需边的非零对称邻接矩阵，从对角减去其最小特征值，就得到奇异半正定矩阵，归一化后秩至多七。只有对角类时最小秩等于正对角轨道数，八个这样的轨道要求平凡单值群，其最小叶数为二十四。给允许地址中处于当前值域外的坐标向量添加正的坐标投影，每次秩增一且类支撑不变。
+
+直和可实现两种支撑的并集。给第二个 Gram 矩阵乘以正有理数，避开会使所需非零项抵消的有限个值即可。对 $S_3,C_3,C_4$ 及正则 $V_4$，两个秩至多二的支撑取并，分别覆盖全部 $712,1368,264,1040$ 种可行支撑。对非传递 $V_4$，这样覆盖 $4680$ 种中的 $4616$ 种，再允许一个秩一的直和项便可覆盖全部。这些数可由上述秩二、秩一列表的逐位并集算出。小于十二的子群指数只有 $1,2,3,4,6,8$。
+
+在六叶非传递四元群覆盖上，把两侧的角 $0,1$ 分别记作 $A,B$，两侧的角 $2,3$ 分别记作 $C,D$。要求 $B,C$ 内部的角对各有正质量；$A,B$ 之间及 $C,D$ 之间的匹配质量为正、错配质量为零；$A,C$、$B,C$、$B,D$ 三组间质量为零，而 $A,D$ 间有正质量。$B,C$ 各有两个非零列，且有跨侧列通过正交性区分这两列，所以各张成一个平面。两个平面互相正交。在四维中，$A$ 必落在 $B$ 平面，$D$ 必落在 $C$ 平面，与 $A,D$ 间的正质量矛盾。五维时可在两个正交平面各取一对互不正交的基向量，给 $A,D$ 取相应对偶基，再给全部对偶列加同一个第五基向量。在十二叶单换位覆盖上，六个正对角轨道且无非对角质量的记录迫使秩至少为六。
+
+非平凡单值群下，每个支撑都可由秩至多六的态实现。在群中选一个素数阶置换，先取所选轨道的全部地址和边。若活动地址至多七个且有非对角边，上述奇异邻接构造即可；纯对角支撑每个正对角轨道只需一个地址。若八个地址全活动，对三循环可在两侧各删去一个被移动的顶点，每个端点对轨道都还留有代表。对对合，若某对互换地址之间的边不在支撑中，就可删除其中一个地址，归结为七地址情形。否则，每个互换对的内部边都须保留。在实对称不变邻接矩阵中，把每对互换地址分解为对称与反对称坐标。两块对应的对角元 $p_i,m_i$ 可独立调整，原对角元和内部边分别是 $(p_i+m_i)/2$、$(p_i-m_i)/2$。选两个不同互换对 $i,j$，正块除 $p_i$ 外的对角取 $L+1$，负块除 $m_j$ 外的对角取 $L$。在每一块，令例外对角元为 $b^TM^{-1}b$，其中 $b$ 是与其余坐标的耦合向量，$M$ 是余下主子矩阵。取足够大的 $L$，两块都半正定且奇异，两例外值均为 $O(1/L)$，所有 $p_k\ne m_k$，故支撑保持且零空间至少二维。平凡单值群可用对角态分别实现最小秩七和八。
+
+在 $C_4$ 上，取一个纯态支撑与一个秩至多二的支撑的并，已覆盖全部 $264$ 种记录。$C_3,S_3$ 各有四个对角轨道。对正则 $V_4$，要求两侧分别恰有两种非零角差，跨侧质量全为零。四元群的角标子集只能给出零种、一种或三种非零差，因此两侧各需至少二维，且互相正交。对单个双换位，把四个同步互换对记作 $A,B,C,D$。要求 $B,C,D$ 各有正内部边且三组互相正交，$A$ 与各组之间只有匹配边为正。这就迫使三个互相正交的平面；在三平面各取不正交的基，再把三组对偶基的对应向量相加作为 $A$ 的两列，即可实现。代入各群的曲率代价和覆盖塔定理得到上述最小值。 [证明与计数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439862778) · [整数见证与复算程序](https://github.com/the-omega-institute/trureturing-experiments/tree/5f9ab447786fe59cb6fc8ca27809ddeb4ee361ed/experiments/klein64-address-supports)
+:::
+
 ::: {.theorem #thm-klein64-six-mass-purity title="六类读数的粗投影与纯态检验" status="written-proof" proof="pf-klein64-six-mass-purity" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7436993940" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
 将六类概率合并为两端同在正侧、同在负侧、分居两侧的质量 $x,y,z$，跨侧包含两个方向。它们的可达域恰为 $x,y,z\ge0$、$x+y+z=1$、$z^2\le4xy$。设 $x,y,z>0$，在这三类内分别记角标相等的份额为 $\alpha,\beta,\gamma$。若 $\alpha=1$，则六个质量能由纯态产生，当且仅当 $z=2\sqrt{xy}$ 且
 $$
@@ -71,6 +93,44 @@ $$
 在 $\beta=1/4$ 时最大值为零。对 $1/4<\beta<1$，函数严格凹，导数 $1+k/w^2-3w/\sqrt{\beta-3w^2}$ 在左端为正，在右端非负恰当 $\beta\ge7/15$。这给出上面后一段的显式平方根公式；其余情形有唯一内点极大值且 $u=w^2$ 满足所列方程。$\beta=1$ 时粗界给出 $c\le1$。
 
 取最大值处的 $w$，令 $A=e_1e_1^*$、$C=\sqrt M e_1e_1^*$，并取 $B=M e_1e_1^*+ss^*$，其中 $|s_i|^2=(v,w,w,w)$。舒尔补为 $ss^*$，$B$ 的对角平方和为 $\beta$，非对角平方和为 $1-\beta$。当 $\beta<1$ 且 $0<c<M$ 时，记 $q=s/\|s\|$，改取 $C=\sqrt c e_1e_1^*$、$B=c e_1e_1^*+hqq^*$，$h$ 为 $c^2+2ch|q_1|^2+h^2=1$ 的正根。减小 $c$ 会增大 $h$，故对角平方和 $1-h^2(1-\sum|q_i|^4)$ 至多为原来的 $\beta$。将 $q$ 连续变到 $e_1$，同时按此式选取 $h$，终点对角平方和为一，中途必取到 $\beta$。舒尔补始终秩一，整体秩为二。$\beta=1$ 已由第二种情形覆盖。若纯态使 $A$ 对角且跨侧完全同角，则低侧也只占一角，故所述秩均最小。 [完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439387361)
+:::
+
+::: {.theorem #thm-klein64-all-matching-radius title="近均匀布居下全部跨侧同角份额的共同可达半径" status="written-proof" proof="pf-klein64-all-matching-radius" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439512963" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+记 $\alpha=1/4+e_A$、$\beta=1/4+e_B$。令 $R$ 为使所有 $0<c\le r$ 与所有同角份额 $\gamma\in[0,1]$ 都能在给定的两侧份额下实现的最大 $r$。当正数 $e_A,e_B$ 以任意相对速率趋于零时，
+$$
+R=(64/9+o(1))e_Ae_B .
+$$
+只要求 $\gamma=1$ 时，最大粗粒余弦也有相同的首项。
+:::
+
+::: {.proof #pf-klein64-all-matching-radius}
+将主块 $A,B$ 的弗罗贝尼乌斯范数归一，跨块记作 $C$。置 $u=(1,1,1,1)^T/2$、$P=I-uu^*$。对任意复对角阵 $D$，记 $M=PDP$、$S=\sum|D_{ii}|^2$、$T=\sum_{i<j}|D_{ii}D_{jj}|$。有 $\|M\|_F^2=S/2+|\operatorname{tr}D|^2/16$。在 $P$ 的三维像空间上，霍奇对偶将 $Pe_i\wedge Pe_j$ 送到 $\pm(e_k-e_l)/2$，其中 $k,l$ 为补对。故二阶外幂 $\bigwedge^2M$ 经此对应后，在原四坐标表示的 $(k,l)$ 项为 $-D_{ii}D_{jj}/4$。将所有非对角项的平方相加，得 $\|\bigwedge^2 M\|_F\ge(\sum_{i<j}|D_{ii}D_{jj}|^2/8)^{1/2}\ge T/\sqrt{48}$。核范数 $\|\cdot\|_*$ 是奇异值之和，满足 $\|M\|_*^2=\|M\|_F^2+2\|\bigwedge^2M\|_*$。再用 $|\operatorname{tr}D|^2\ge S-2T$，得到 $\|PDP\|_*\ge3\|D\|_F/4$，只有一个非零对角元时取等。
+
+若 $\gamma=1$，$C$ 为对角阵。$A$ 的迹至多为 $\sqrt{1+4e_A}$，最大特征值至少为 $1/\operatorname{tr}A$。故尾部特征值之和为 $O(e_A)$，再由弗罗贝尼乌斯范数归一得到最大特征值为 $1-O(e_A^2)$。于是尾迹至多为 $2e_A+O(e_A^2)$。四个对角元离开均值的平方和至多为 $e_A$，故首特征向量每一项的模都是 $1/2+O(\sqrt{e_A})$。两侧可独立改变坐标相位，使首特征向量均接近 $u$ 且 $C$ 仍对角。记 $P_A,P_B$ 为投到两首特征向量正交补的投影。上段估计给出 $\|P_A C P_B\|_*\ge(3/4-o(1))\sqrt c$。由正性可写 $C=A^{1/2}KB^{1/2}$，其中 $K$ 为压缩算子。Schatten 范数的乘积不等式给出同一核范数至多为 $\sqrt{\operatorname{tr}(P_A A)\operatorname{tr}(P_B B)}$，即得所需上界。
+
+给定 $\gamma$，置 $x=e_1$、$y=(\sqrt\gamma,\sqrt{(1-\gamma)/3},\sqrt{(1-\gamma)/3},\sqrt{(1-\gamma)/3})^T$。对 $l=x,y$ 均有 $\|Pl\|^2\le3/4$。取沿 $Pl$ 的单位向量 $z$，若 $Pl=0$ 则取 $u^\perp$ 中任一单位向量。使用主块 $A_l=(uu^*+hzz^*)/\sqrt{1+h^2}$。其对角平方和为 $(1/4+h/2+h^2\sum|z_i|^4)/(1+h^2)$，故可取 $h=2e+O(e^2)$ 达到给定超额 $e$，误差对所有 $z$ 一致。以所得主块作 $A,B$，令 $C=txy^*$，取 $t^2=1/[(x^*A^+x)(y^*B^+y)]$，其中 $+$ 表示摩尔–彭若斯广义逆。整体分块矩阵为半正定。每个广义逆因子至多为 $(3/4+O(h))/h$，故 $c=t^2\ge(64/9-o(1))e_Ae_B$，对所有 $\gamma$ 一致。实际同角份额恰为 $\gamma$，缩小 $t$ 即可得到每个更小的正 $c$。[完整推导与锐常数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439512963)
+:::
+
+::: {.corollary #cor-klein64-near-uniform-matching-window title="给定跨侧同角份额时的最大粗粒余弦" status="written-proof" proof="pf-klein64-near-uniform-matching-window" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439512963" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+设 $\alpha=1/4+e_A,\ \beta=1/4+e_B$，两侧超额均为充分小的正数。固定同角份额 $\gamma$ 时，可实现的正粗粒余弦组成区间 $(0,c_{\max}]$。下表的比较常数对两侧超额以及 $\gamma$ 一致。
+
+| 跨侧同角份额 | 最大粗粒余弦 |
+|---|---|
+| $\gamma=1/4$ | $c_{\max}=1$ |
+| $0\le\gamma\le1/2,\ \delta=\lvert\gamma-1/4\rvert>0$ | $c_{\max}\asymp\min\{1,\sqrt{e_Ae_B}/\delta,\min(e_A,e_B)/\delta^2\}$ |
+| $1/2\le\gamma\le1,\ g=\gamma-1/2$ | $c_{\max}\asymp e_Ae_B/(e_A+e_B+g^2)$ |
+
+例如，当 $e_A=e_B=e$ 且 $\gamma=1/2+g$ 时，若 $g=O(\sqrt e)$，最大余弦与 $e$ 同阶；若 $g/\sqrt e$ 趋于无穷，则与 $e^2/g^2$ 同阶。
+:::
+
+::: {.proof #pf-klein64-near-uniform-matching-window}
+用 $\Delta C$ 表示跨块的对角线，沿用上段证明的 $u,P,P_A,P_B$。$A$ 的首单位特征向量 $a$ 各项模方均为 $1/4+O(\sqrt{e_A})$。由收缩分解，$P_A C$ 的弗罗贝尼乌斯范数为 $O(\sqrt{e_A})$。将 $C$ 拆成 $aa^* C+P_A C$，比较对角平方和与整体平方和的四分之一，得 $|\gamma-1/4|\sqrt c=O(\sqrt{e_A})$，另一侧同理。再在格拉姆表示中将两组四个列外积分别中心化，柯西不等式给出 $c|\gamma-1/4|\le\sqrt{e_Ae_B}$。
+
+当 $\gamma\ge1/2$ 时，两侧分别给出 $c=O(\min(e_A,e_B))$。在弗罗贝尼乌斯内积下，取对角线的映射限制到 $P Z P=0$ 上的算子范数为 $1/\sqrt2$。该映射乘其伴随在四个对角坐标上的矩阵为 $I/2-J/16$，其中 $J$ 为全一矩阵。两侧独立调整相位后，$P_A,P_B$ 与 $P$ 的差分别为 $O(\sqrt{e_A}),O(\sqrt{e_B})$。由上一证明，两侧尾投影夹出的块范数为 $O(\sqrt{e_Ae_B})$，故 $(\sqrt\gamma-1/\sqrt2)\sqrt c=O(\sqrt{e_Ae_B}+(\sqrt{e_A}+\sqrt{e_B})\sqrt c)$。用单侧界吸收末项，即得 $g>0$ 时的上界。
+
+为实现相应数量级，置 $Q=uu^*$，使用主块 $(Q+h_jP)/\sqrt{1+3h_j^2}$，取 $h_j=2e_j/3+O(e_j^2)$ 达到给定份额。对弗罗贝尼乌斯范数为一的 $Z$，令 $C=Z/\|A^{-1/2}ZB^{-1/2}\|_{\rm op}$ 即使整体半正定。在上半区，令 $D=\operatorname{diag}(3,-1,-1,-1)/\sqrt{12}$、$T=\sqrt2(D-PDP)$、$S=\sqrt2PDP$。$T,S$ 相互正交、范数为一且对角线相同。取 $Z=(T+vS)/\sqrt{1+v^2}$，其中 $0\le v\le1$ 且 $v/(1+v^2)=g$。它的对角平方和恰为 $\gamma$，分母逆缩放算子的范数为 $O(h_A^{-1/2}+h_B^{-1/2}+v/\sqrt{h_Ah_B})$，且 $v\le2g$。
+
+在下半区，取实单位向量 $l\perp u$，用 $Z=tQ+xlu^*\pm yul^*$，其中 $t^2+x^2+y^2=1,\ xy=2\delta$。对角平方和恰为 $1/4\pm\delta$。可设 $h_A\le h_B$，并记 $r=\sqrt{h_A/h_B}$。若 $2\delta(r+1/r)\le1$，取 $x^2=2\delta r,\ y^2=2\delta/r$。否则取 $t=0,\ x\le y$，则 $x^2\le8\delta^2,\ r\le4\delta$。这两种情形的分母算子范数平方均为 $O(1+x^2/h_A+y^2/h_B)$。当 $\gamma=1/4$ 时，在均匀布居上分别加 $\sqrt{e_A}l_1,\sqrt{e_B}l_2$，其中 $l_1,l_2$ 是两个分量和为零的正交实单位向量。这两组布居可由纯态实现，内积为 $1/4$。按比例缩小跨块可保持 $\gamma$ 并实现每个更小的正余弦，紧致性给出最大值。[全区一致的上下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439512963)
 :::
 
 ::: {.theorem #thm-klein64-pure-corner-overlap title="六类地址质量的完整纯态判据" status="written-proof" proof="pf-klein64-pure-corner-overlap" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438182847" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
@@ -174,6 +234,72 @@ $$
 
 ::: {.proof #pf-klein64-six-mass-boundary-stability}
  $A=B=H$。取 $H$ 的首单位本征向量与相应本征值 $h\ge1/2$，记 $k=(1-t)/4$。当 $\sqrt D\le kh/2$，逐项取残差 $T_i-tS_i-kH$ 的首方向对角元，可知第二侧各 Gram 向量的首分量模方至少为第一侧相应值的 $t$ 倍加 $kh/2$。以这些第二侧首分量除残差中连接首方向与正交补的块，对各项取直和范数，共同的谱尾之和 $L$ 满足 $\sqrt L\le\sqrt t\sqrt L+\sqrt{2D/(kh)}$。故 $1-\lambda_{\max}=L/(h+L)=O(D)=O(\delta)$。为达此阶，在上文的两列构造中把布居固定为 $\varepsilon=0$ 时的值，并让两侧第二列都取 $\sqrt\varepsilon\,u$。两侧外积和均为 $\operatorname{diag}(1,\varepsilon)$，六个质量的改变量均为 $O(\varepsilon)$，而第二本征值为 $\varepsilon/(1+\varepsilon)$。沿用经验频率检验与相对熵下界即得所述的样本数阶。[精确边界条件与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438747589)
+:::
+
+::: {.theorem #thm-klein64-critical-coarse-tolerance title="粗边界容差的精确取样转折点" status="written-proof" proof="pf-klein64-critical-coarse-tolerance" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J, Critical coarse tolerance in six-outcome purity testing" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+取六类概率的原假设 $m_0=(7/48,5/48,1/12,1/6,5/24,7/24)$，备择状态到所有纯态的迹距离至少为 $\eta$。令 $c=z/(2\sqrt{xy})$，两类假设都满足 $1-c\le\kappa\eta^2$。给定固定 $\kappa\ge0$、两类错误概率上限 $0<\xi\le1/4$，当 $\eta\to0$ 时，独立观测六类标签的最优次数如下。
+
+| 粗边界容差 | 六类标签观测次数 |
+|---|---|
+| $\kappa<\kappa_*$ | $\Theta(\eta^{-2}\log(1/\xi))$ |
+| $\kappa\ge\kappa_*$ | $\Theta(\eta^{-4}\log(1/\xi))$ |
+
+设 $b=(4-\sqrt6)/12$、$a=1-2b$、$d(w)=2w/(1+4w)$、$R(v)=(1+v)/(1-v)$，则
+$$
+\kappa_* = \frac{2}{1+R(d(b))^2+R(2b\,d(a)+a\,d(b))^2}=0.365811874584274\ldots .
+$$
+若可直接测量独立量子副本，则每个固定 $\kappa$ 的副本数都为 $\Theta(\eta^{-1}\log(1/\xi))$。
+
+在原假设处，粗读数为 $x=y=1/4$、$z=1/2$，所以 $c=1$。系数也可随 $\eta$ 变化。令 $g=\max(0,\kappa_*-\kappa)$。所有备择中，六个读数与 $m_0$ 的最小最大范数距离为 $\Theta(\eta^2+\eta g^2)$，其中常数可对所有 $\kappa\ge0$ 统一选取。因此所需独立观测次数为
+$$
+\Theta\!\left(\frac{\log(1/\xi)}{\eta^2(\eta+g^2)^2}\right).
+$$
+过渡窗口在系数 $\kappa$ 上宽 $\sqrt{\eta}$。例如 $\kappa=\kappa_*-\eta^{1/4}$ 时，所需次数为 $\Theta(\eta^{-3}\log(1/\xi))$。
+:::
+
+::: {.proof #pf-klein64-critical-coarse-tolerance}
+令 $\delta=\|m-m_0\|_\infty$、$\theta=1-\lambda_{\max}(\rho)$，取 $t=1/2$。把两侧的列外积和 $A,B$ 按 Frobenius 范数归一化，得 $d_0=\|A-B\|_F=\sqrt{2(1-c)}$。设 $D=\beta-1/4+t^2(\alpha-1/4)-2tc(\gamma-1/4)$。它是两侧四元组减去各自平均值后的平方误差，在 $m_0$ 附近为 $O(\delta)$。以 $A$ 的顶本征向量区分首行和余行，顶本征值 $h\ge1/2$。记两侧在正交补上的迹为 $L_A,L_B$。残差给出 $\sqrt{L_B}\le\sqrt t\sqrt{L_A}+O(\sqrt D+d_0)$：各列低侧首分量的模平方至少为高侧相应值的 $t$ 倍再加 $(1-t)h/8$，故可除以低侧首分量估计余行。又 $|L_A-L_B|\le\sqrt7 d_0$。真实状态的尾质量至多为两个尾迹的较大者，故 $\theta=O(D+d_0)$。
+
+若某个备择序列的 $\delta=o(\eta)$、$1-c=O(\eta^2)$，则 $\eta\le\theta=O(\eta)$。取子列并调整列相位，高低两侧首行的平方模收敛到概率向量 $p,q$，其中 $\sum p_i^2=7/12$、$q_i=p_i/2+1/8$。高侧余行除以 $\sqrt\theta$ 后有极限 $W$，且 $W\sqrt p=0$。因 $D=o(\theta)$，低侧余行的极限为 $W\operatorname{diag}(\sqrt{p_i}/(2\sqrt{q_i}))$。记 $B_0$ 为 $\operatorname{diag}(p_i/(4q_i))$ 在 $(\sqrt p)^\perp$ 上的压缩，$X=WW^*$、$Y=WB_0W^*$。物理首行与余行间的块为 $O(\theta)$，用 Schur 补可知它对顶本征值的改变量为 $O(\theta^2)$，故 $\operatorname{tr}(X+Y)=2$。由两个余块之差及 Hilbert–Schmidt 柯西不等式，
+$$
+\liminf\frac{1-c}{\theta^2}\ \ge\ \frac{2\operatorname{tr}[(X-Y)^2]}{[\operatorname{tr}(X+Y)]^2}\ \ge\ \frac{2}{\operatorname{tr}[R(B_0)^2]}.
+$$
+末式把 $Z=(I-B_0)^{1/2}W^*W(I-B_0)^{1/2}$ 与 $R(B_0)$ 配对，两者成比例即取等。
+
+下面的三维优化决定常数。在 $\sum p_i=1$、$\sum p_i^2=7/12$ 上，$\operatorname{tr}[R(B_0)^2]$ 只在 $(a,b,b,0)$ 的排列上最大。用 $e_3,e_4$ 表示四个布居的第三、第四基本对称多项式。压缩矩阵的特征多项式与 $\sum_i p_i(1+4p_i)\prod_{j\ne i}[s+(4s-2)p_j]$ 成比例。在 $s=1$ 处取对数导数，算出的目标严格随 $e_3$ 增、随 $e_4$ 减。四个分量正且互异时，这两个量是局部坐标。边界上有零坐标或重根。有零坐标时，最大化其余三项乘积即得 $a,b,b$。若两项均为 $r$，其余两项乘积为 $5/24-2r+3r^2$，故 $0\le r\le b$。在 $r\le1/40$ 时 $e_3\le1/96<ab^2$；在 $[1/40,b]$ 上目标导数的符号与 $12r-1$ 相同。源证明给出完整有理多项式及各项符号界。在最大点 $B_0$ 的三个本征值为 $0,d(b),2b\,d(a)+a\,d(b)$。
+
+为在临界值实现最难区分的备择，取这个 $p$ 及取等的 $W$。两侧首行取 $\sqrt p,\sqrt q$，余行分别取 $\sqrt\varepsilon W$ 与 $\sqrt\varepsilon W\operatorname{diag}(\sqrt{p_i}/(2\sqrt{q_i}))$。在各侧两个不等的正坐标间转移 $O(\varepsilon)$ 布居，重新把 $W$ 投影到 $(\sqrt p)^\perp$。由隐函数定理可使 $\alpha,\beta$ 保持原值，两个转移量在零点的雅可比对角且可逆。首行与余行正交，居中误差的一阶振幅相消，所以 $D=O(\varepsilon^2)$、$1-c=O(\varepsilon^2)$、$\delta=O(\varepsilon^2)$，而 $\theta$ 与 $\varepsilon$ 同阶。再将低侧余行乘 $1+s\varepsilon$。第一项比值由 $F(v)=2\operatorname{tr}[(X-vY)^2]/[\operatorname{tr}(X+vY)]^2$ 给出，$v=(1+s\varepsilon)^2$，且 $F'(1)<0$。比值对 $\varepsilon,v$ 解析，故足够大的固定 $s$ 使它从小于 $\kappa_*$ 的一侧逼近。反解 $\theta=\eta$ 得到包含等号的构造。
+
+因此低于临界值时所有备择的 $\delta$ 至少为 $\eta$ 的一个固定正倍数，精确粗边界上的秩二族达到同阶。达到或超过临界值时，最小分离为 $\Theta(\eta^2)$。对六种标签用经验频率检验给出上界。因 $m_0$ 每项均为正，所构造备择的单次相对熵为 $O(\delta^2)$，二元检验给出匹配下界。原始量子副本可用两副本交换测量，精确粗边界上的混合态含权重 $1-\eta$ 的原假设纯态，给出副本下界。[临界容差的完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439187029)
+
+为使估计对移动的 $\kappa$ 一致，沿物理态的首特征向量取正交补。物理尾迹恰为 $\theta\operatorname{tr}H$，两组归一化帧的尾迹均为 $O(\theta)$。将高侧尾列除以 $\sqrt\theta$ 再向 $(\sqrt p)^\perp$ 投影，上述两组极限矩阵的有限误差为 $O(e)$，其中 $e=\sqrt{\delta/\theta}+\theta$。这是因为首行与尾行之间的残差范数为 $O(\sqrt\delta)$，而低侧各列首分量有统一正下界。此时 $\sum p_i^2=7/12+O(\delta+\theta)$。最大布居与次大布居有一致的正间距，两者也都远离零，故可在两者间移动 $O(\delta+\theta)$ 的质量恢复精确平方和。压缩矩阵及其目标函数的改变量同阶。代回矩阵柯西不等式，得到 $(1-c)/\theta^2\ge\kappa_*-O(e)$。结合 $\delta\ge c_0\theta^2$ 和容差条件，推出 $\delta\ge c_1\eta g^2$。
+
+反向在四维构造中将低侧尾行乘以 $\sqrt v$。因 $F'(1)<0$，隐函数定理可同时实现 $\theta=\eta$ 和 $(1-c)/\theta^2=\kappa_*-g$，且 $\varepsilon=O(\eta)$、$v-1=O(\eta+g)$，对零附近的 $g\ge0$ 一致。首行与尾行之间的残差为 $O(\sqrt\varepsilon(|v-1|+\varepsilon))$，其余块为 $O(\varepsilon)$，故六个质量的偏差至多为 $O(\eta^2+\eta g^2)$。对远离零的 $g$ 可用精确粗边界上的秩二族。对 $\kappa\ge\kappa_*$ 可直接使用临界态。[过渡窗口的完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439298781)
+:::
+
+::: {.theorem #thm-klein64-rank-leakage title="六叶与十二叶覆盖上低秩态的最小禁类质量" status="written-proof" proof="pf-klein64-rank-leakage" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7440183380" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
+使用正交地址基。每条无序非对角边的质量包括端点的两种次序。取两侧相对的双地址组 $A,B$ 和另一对 $C,D$。六叶非传递四元群同时交换 $A,B$ 的两个成员，并可独立交换 $C,D$ 的两个成员。要求 $B,C$ 各自的内部边、$A$–$B$ 与 $C$–$D$ 的匹配类以及 $A$–$D$ 类各有至少 $t$ 的质量。把两组错配及所有 $A$–$C,B$–$C,B$–$D$ 类的质量之和记为 $\varepsilon$。
+
+在十二叶双换位覆盖上，四个双组同步互换。要求 $B,C,D$ 各自的内部边及各组与 $A$ 的匹配类分别至少为 $t$。此时 $\varepsilon$ 是它们与 $A$ 的错配质量以及 $B,C,D$ 中各组之间的质量之和。给定上述信号下限，两种覆盖的结果如下。最后一列是从独立的类标签检验 $\varepsilon=0$ 对表中低秩备择时的最优观测次数，两个假设的误判概率均至多为 $0<\xi\le1/4$。
+
+| 覆盖 | 备择秩上界 | 最小 $\varepsilon$，$t\downarrow0$ | 所需独立观测次数 |
+|---|---:|---|---|
+| 六叶 | $4$ | $\Theta(t^5)$ | $\Theta(t^{-5}\log(1/\xi))$ |
+| 十二叶 | $5$ | $\Theta(t^4)$ | $\Theta(t^{-4}\log(1/\xi))$ |
+
+若可联合测量独立量子副本，六叶与十二叶所需的最优副本数分别为 $\Theta(t^{-5/2}\log(1/\xi))$ 和 $\Theta(t^{-2}\log(1/\xi))$。
+:::
+
+::: {.proof #pf-klein64-rank-leakage}
+将 $G=\rho/\|\rho\|_F$ 写成列的 Gram 矩阵，所有列范数至多为一。令 $q=\sqrt{t/8}$、$h=\sqrt{\varepsilon}$。正类中至少有一个内积的模达到 $q$，禁类中各项至多为 $h$。若 $h\le q^2/2$，$B$ 的两列范数均至少为 $q$。选一个模至少为 $q$ 的匹配内积，匹配列在另一列方向的投影至多贡献 $h/q$，所以其垂直分量的范数至少为 $q/2$。两奇异值之积至少为 $q^2/2$，故最小奇异值至少为 $q^2/3$。对 $C$ 也成立。
+
+六叶情形在四维内记 $P_B,P_C$ 为两组列张成平面的投影。由 $\|B^*C\|\le2h$ 得 $\|P_BP_C\|\le18h/q^4$。同理对任意 $a\in A,d\in D$ 的列有 $\|P_Ca\|,\|P_Bd\|\le5h/q^2$。两平面均为二维，主角公式给出 $\|I-P_B-P_C\|=\|P_BP_C\|$。因此正的 $A$–$D$ 内积须满足 $q\le28h/q^4$，推出五次下界。十二叶情形中 $B,C,D$ 的六列 Gram 主子矩阵与三个对角块的直和相差至多 $h$（Frobenius 范数），每块最小特征值至少为 $q^4/9$。若总秩至多五，必有 $h\ge q^4/9$。两种情形下，$h>q^2/2$ 已满足所需下界。
+
+六叶上界取四个单位向量 $e_0,f_0,e_1,f_1$，相互之间只有 $\langle e_1,f_1\rangle=s$ 非零。令 $B=(e_0,s e_0+s^2 e_1)$、$C=(f_0,s f_0+s^2 f_1)$。取 $a_0=s(1-s^2)e_0-e_1+s f_1$、$d_0=s(1-s^2)f_0-f_1+s e_1$，另两列为零。所需内积均为 $s$ 的同阶量，唯一非零禁边内积为 $s^5$。十二叶取正交基 $e_1,e_2,e_3,f$，三组分别取 $(e_j,\sqrt{s}\,e_j+s f)$，$A$ 的两列取 $\sqrt{s}\sum_j e_j-f$ 与零。所需内积为 $\sqrt{s}$，三个弱列两两内积为 $s^2$。两构造的 Gram 范数在零附近均有正下界，分别选 $s$ 为 $\sqrt{t}$ 与 $t$ 的适当常数倍。
+
+遇到一次禁类即拒绝零泄漏，给出观测次数上界。为匹配下界，对构造中的每条禁边 $(i,j)$，令其正内积为 $w$，向地址 Gram 矩阵加正矩阵 $w(e_i-e_j)(e_i-e_j)^*$。该禁边归零，所需正内积保持原值，预留常数余量可使归一化后的质量均达到 $t$。归一化后两组完整概率的逐项平方根相距 $O(w)$，且零泄漏态与低秩态的概率比在后者的支撑上一致有界，因为对角改变量至多为 $2w$，而原对应对角为六叶的 $\Theta(s^2)$、十二叶的 $\Theta(s)$。由平方差分解，单次相对熵至多为 $O(w^2)$，合并标签后此上界仍成立。独立样本的相对熵相加，二元检验给出表中的下界。 [六叶证明及样本数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7440183380) · [十二叶谱界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7440168451)
+
+设指数 $p$ 为 $5$ 或 $4$，秩上界 $r$ 为 $4$ 或 $5$。将零泄漏态截断到最大的 $r$ 个特征方向并归一化，所得态的迹距等于删去的特征值之和 $d$。若 $d$ 至多为 $t$ 的一个足够小的常数倍，则两组 Frobenius 归一化密度的差为 $O(d)$，截断态的正类质量仍至少为 $t/2$，禁类总质量至多为 $O(d^2)$。由泄漏下界得 $d=\Omega(t^{p/2})$；更大的 $d$ 也满足此下界。固定 $r$ 的单侧谱秩检验和独立重复给出副本数上界。反向，相应补正的零泄漏态是含权重 $1-O(t^{p/2})$ 的低秩态的混合。取 $n$ 个副本，其中纯由低秩态组成的分量权重为该系数的 $n$ 次幂，给出下界。[谱秩检验，定理 1.11](https://arxiv.org/abs/1501.05028) · [副本数完整证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7440222001)
 :::
 
 ### 逐级角标的可逆乘法

@@ -286,6 +286,170 @@ $$
 
 `ARGUED` 伽马项满足 $0<U_p<1/20$，其振幅 $w_p=U_p(-d)-U_p(d)$ 满足 $0<w_p\le w_2<1/8000$。在上述共同正常的通道，两路预测异号。两候选共用时偏时，最小共报误差半径为 $3a_0/4$。若各自拟合时偏，则为 $a_0(3/4-w_2/2)>11999a_0/16000$。在导子 $20\,809$ 处，让两候选分别把 $7$ 与 $31$ 视为误报，均取增益 $a_0$，并分别取相同的时偏或取 $-d$ 与 $d$。在双方均正常的通道取中点，其余通道采用正常一方的预测，误差恰在素数 $2$ 达到锐界。这是对全谱读数的算例，有限高度截断需要另行估计误差。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369668139)
 
+**零点的哪些频数偏移能穿过一次查询？** 把[附录 G 的八格符号函数](appendix-g-finite-trigram-channel-moments.md#prop-ou-trigram-query-moments)的 Walsh 特征记为 $h_A(x)$，按字典序排列三个符号，掩码的第 $1,2,4$ 位依次指定它们。以 $h_{A,M}$ 表示 Fejér 和，频率 $|j|\le M$ 的权重为 $1-|j|/(M+1)$。令 $x_p=\gamma\log(p)/(2\pi)$。频数除以高度 $H$ 可看见除以零点总数时消失的次阶偏移。
+
+::: {.proposition #prop-ou-landau-trigram-modes title="两只素数钟中保留的六个兰道偏移" status="written-proof" proof="pf-ou-landau-trigram-modes" repository="https://github.com/the-omega-institute/trureturing-experiments" source="First-order Landau bias of the bilateral trigram measurements" request="https://github.com/the-omega-institute/trureturing-requests/issues/1636"}
+对 $(A,B)\ne(0,0)$，先固定分辨率 $M$，取高度极限，再移去平滑，定义
+$$
+D_{AB}=\lim_{M\to\infty}\lim_{H\to\infty}\frac1H\sum_{0<\gamma\le H} h_{A,M}(x_2)h_{B,M}(x_3).
+$$
+按重数计正虚部。恰有六项非零，均为负数，分别是两只钟各自的单边掩码 $3,5,6$。它们全落在一次查询的可见子空间内。底数 $3$、掩码 $3$ 给出 $D_{0,3}=-\log(3)/(3\pi)$。
+:::
+
+::: {.proof #pf-ou-landau-trigram-modes}
+每个非常数格函数均值为零。固定 $M$ 后逐项用[固定底数兰道极限](appendix-c.md#thm-ou-fixed-base-landau-cutoff)。若两边频率 $j,k$ 都非零，则 $2^j3^k$ 与其倒数中大于一的那个不可能是整数素数幂，故混合项极限为零。单边频率 $\pm j$ 的极限都是 $-(\log p)/(2\pi p^{|j|/2})$。写 $r=p^{-1/2}$，非零单边掩码的极限为
+$$
+-\frac{\log p}{2\pi}\int_0^1 h_A(x)\frac{1-r^2}{1-2r\cos(2\pi x)+r^2}\,dx .
+$$
+几何衰减使上述顺序下的级数绝对收敛。反射 $x\mapsto1-x$ 同时翻转三符号，积分核为偶，故奇数个位被选中的掩码全消失。掩码 $3,6$ 在格端点外分别为 $\cos(2\pi x)$、$\cos(4\pi x)$ 的符号，求和奇次谐波得到积分 $4\arctan(r)/\pi$、$4\arctan(r^2)/\pi$。掩码 $5$ 在前半圈的四格上为 $+,-,+,-$，由于核在那里严格递减，两个相邻格差的积分均为正。对称补上后半圈即得全部符号。最后 $\arctan(1/\sqrt3)=\pi/6$ 给出所述常数。前一万个零点的原始掩码 $3$ 计数差为 $-1146$，除以末高度约为 $-0.116018$。上述平滑极限约为 $-0.116566$。未平滑计数的同阶极限还需控制随高度变化的傅里叶尾项。[推导与分格复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4174af4fc38cb200b4ac02b9e2bacf8f67a0695a/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/landau-query-modes.md)
+:::
+
+**六个算术偏移能使实际判别改善多少？** 对每个零点，两只钟的八个格指示函数分别取 $M$ 阶 Fejér 平均。核非负且保持常数，八个权重构成概率分布。给定同一虚部后，左右标签按各自权重独立抽取。每一步从高度 $H$ 内按重数所计的 $N(H)$ 个正虚部均匀、有放回地重抽。令 $P(H,M,d)$ 为一个观察者携带任意参考、调用一次信道时，判别等先验深度一与固定深度 $d\ge2$ 的最佳猜中率。
+
+::: {.proposition #prop-ou-landau-quantum-advantage title="两只平滑素数钟给出的一次查询优势" status="written-proof" proof="pf-ou-landau-quantum-advantage" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Quantum depth discrimination at the first Landau scale" request="https://github.com/the-omega-institute/trureturing-requests/issues/1637"}
+置 $(m_0,m_1,m_2,m_3)=(0,1,2,4)$。对 $p=2,3$，在掩码 $3,5,6$ 上令 $b_p$ 为上一命题对应钟的单边极限，其余取零。以 $\lambda_{p,i}$ 记实对称矩阵 $A_p=(b_p(m_i\oplus m_j))_{ij}$ 的四个特征值。则
+$$
+\lim_{M\to\infty}\lim_{H\to\infty}\frac{N(H)}H\bigl(P(H,M,d)-\tfrac12\bigr)
+=\frac1{64}\sum_{i,j=0}^3|\lambda_{2,i}+\lambda_{3,j}|
+\in(0.03077705753728091,\,0.03077705753728092).
+$$
+一个最大纠缠的信号与参考对可达这个首项。它对每个指定的 $d\ge2$ 都相同。
+:::
+
+::: {.proof #pf-ou-landau-quantum-advantage}
+固定 $M$，令 $\epsilon=H/N(H)$，将 $A_p$ 中的极限换为有限 Fejér 权重，得到 $A_{p,M}$。以 $\mathcal D$ 表示完全去极化信道。由[卦门的 Choi 矩阵元](appendix-g-finite-trigram-channel-moments.md#prop-ou-trigram-query-moments)，一步信道展开为 $\Phi=\mathcal D+\epsilon E_M+o(\epsilon)$，其中 $E_M$ 的归一化 Choi 矩阵为 $(A_{2,M}\otimes I+I\otimes A_{3,M})/16$。维数固定，余项在菱形范数中也是 $o(\epsilon)$。保迹保幺性给出 $\mathcal D(\Phi-\mathcal D)=(\Phi-\mathcal D)\mathcal D=0$，故 $\Phi^d=\mathcal D+(\Phi-\mathcal D)^d$。一步与多步的首项差由同一个 $E_M$ 决定。
+
+在两边的实正交特征基中，任意一对单位特征向量 $a,b$ 对应于酉变换 $x\mapsto ax\bar b$ 的归一化向量化。因此 $E_M$ 是十六个酉信道的带符号和，系数为上述 Choi 矩阵的特征值。其菱形范数至多为特征值绝对值之和。用最大纠缠输入并测量正负谱子空间即可达到该界。等先验判别的优势为菱形范数的四分之一。移去平滑后矩阵依范数收敛，即得公式。每边有一个零特征值，其余三根满足 $x^3-(a^2+b^2+c^2)x-2abc=0$，其中 $a,b,c$ 是该侧三个非零掩码值。用泊松核原函数在四个半圈格上取值，再以区间二分夹住每一实根，给出所述区间。[原始推导与区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/683458201b86366c326bea58a53b4e537ce9b53d/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/quantum-landau-advantage.md)
+:::
+
+**只准备原胞的有理射影方向时，还能看到这些素数偏移吗？** 让观察者用一个实四元数方向制备纯信号，调用一次双侧门信道，然后测量输出。观察者可以反复制备不同输入以估计整个信道的统计，各次实验均独立抽门。这里没有外部参考寄存器。
+
+::: {.proposition #prop-ou-real-trigram-query title="实四元数信号可读出的三十六个混合矩" status="written-proof" proof="pf-ou-real-trigram-query" repository="https://github.com/the-omega-institute/trureturing-experiments" source="One quantum call with the real projective inputs of the Octarcon" request="https://github.com/the-omega-institute/trureturing-requests/issues/1638"}
+在线性的 $64$ 个门频权重上，实输入过程的秩为 $37$。可见量正好是归一化和两个掩码都在 $1,\ldots,6$ 中的 $36$ 个混合 Walsh 矩。有理齐次坐标的方向已足以确定它们。在上述 Fejér 抽样协议中，对每个固定阶数 $M$ 与步数 $d\ge2$，实信号区分深度一与深度 $d$ 的最佳优势为 $o(H/N(H))$。对前一万个零点重做原始硬分格实验，区分一步与两步的最佳猜中率满足 $0.50182469\le P_{\mathbb R}<0.502972$。
+:::
+
+::: {.proof #pf-ou-real-trigram-query}
+令 $T_{ij}(x)=e_i x\bar e_j$。取 $i,j=1,2,3$，九个 $T_{ij}$ 均为对称无迹实矩阵，两两 Frobenius 正交，范数为二。加上恒等矩阵便张满实对称矩阵空间。坐标轴以及每两条坐标轴的和所给出的有理方向，其秩一投影已张满这个空间。门 $(s,t)$ 的共轭在九维无迹部分上作用为 $R_s\otimes R_t$，其中 $R_s$ 是相应四元数对三根纯虚轴的旋转。它的对角元全为零。不同指标 $i,j$ 所在的一对转置位置，元素之和为 $s_i s_j$，差为 $\pm s_k$，其中 $k$ 是余下指标。因此单侧恰能张成六个非常数符号特征，两边的乘积给出所述 $36$ 项。不同特征正交，另加独立的归一化即得秩。每个混合矩的固定阶兰道极限均为零，故九维块 $K=\mathbb E[R_s\otimes R_t]$ 为 $o(H/N(H))$，其一步与 $d$ 步之差 $K-K^d$ 也是同阶小量。
+
+有限样本沿用原始表的误差半径 $3\cdot10^{-9}$，两钟共用同一虚部，逐步独立有放回地抽取。令 $D=K-K^2$。从实纯态扣去 $I_4/4$ 后的 Frobenius 范数为 $\sqrt3/2$。四维输出的迹范数至多是其 Frobenius 范数的两倍，所以最佳优势至多为 $\sqrt3\|D\|_2/4$。对有理矩阵 $(6861/10^6)^2I-D^\top D$ 检查全部顺序主子式，得到严格正定。准备 $e_2$ 并测量 $e_0$ 的投影可得精确优势 $182469/100000000$。这两项给出所述界。有限表中共有 $34$ 个混合矩非零，绝对值最大的为 $c_{2,3}=-7/1000$。
+
+对无外部参考的复信号，还可以连续改变输入相位。令 $C(q)=|\sum q_i^2|/\sum|q_i|^2$。将复四元数向量化为两个内部二能级因子，其两个约化 Bloch 向量的长度同为 $\sqrt{1-C(q)^2}$。首阶的输出差是作用在两个因子上的两项之和，迹范数等于两项 Bloch 响应长度中的较大者。因此在给定 $C$ 下调整输入方向，最优首阶系数为 $\sqrt{1-C^2}\max_{p,i}|\lambda_{p,i}|/8$，后一因子约为 $0.02259855$。实射影方向满足 $C=1$。 [实信号证书与复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/f189c91918cc9104c874edad4ec89314f0e7eb64/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/real-query-moments.md)
+:::
+
+**把探针限制在稳定子码内，要付出多少判别能力？** 沿用上述两只平滑素数钟的实验。等先验下，用一次普通信道调用判别一步与固定的 $d\ge2$ 步，允许外部参考。以 $C$ 表示猜中率超过 $1/2$ 的部分乘以 $N(H)/H$ 后，先取 $H\to\infty$ 再取 $M\to\infty$ 的最优系数。支撑限制施加在探针的信号约化态上。两边分别取恒等与三个按特征值递增排列的纯四元数轴，标为 $0,1,2,3$。以 $g=4i+j$ 标记双侧 Pauli 算子 $P_g$，相乘在忽略相位后对应逐位异或 $\oplus$。由前面的边缘特征值，权重为 $w_{4i+j}=(\lambda_{2,i}+\lambda_{3,j})/16$。
+
+::: {.proposition #prop-ou-stabilizer-reference-optima title="两类稳定子支撑的首阶优势" status="written-proof" proof="pf-ou-stabilizer-reference-optima" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Optimizing quantum reference states in stabilizer supports" request="https://github.com/the-omega-institute/trureturing-requests/issues/1640"}
+允许探针占据某一非恒等 $P_h$ 的二维特征空间时，$C$ 的最大值介于 $0.02784147550007779$ 与 $0.02784147550007781$ 之间，唯一获胜的标签为 $h=4$，两个特征空间均可达。允许的支撑改为一个两量子位稳定子态的三维正交补时，最优系数 $C_3$ 满足
+$$
+0.02866521633<C_3<0.02866521802 .
+$$
+在十五个极大对易 Pauli 标签群中，只有 $L=\{0,1,4,5\}$ 达到此范围。该群四个共同特征态中任取一个删去，最优值相同，其余十四个群的系数均小于 $0.0284280$。
+:::
+
+::: {.proof #pf-ou-stabilizer-reference-optima}
+设 $\psi_\rho$ 为信号态 $\rho$ 的纯化。判别系数是带符号输出 $\sum_g w_g (P_g\otimes I)|\psi_\rho\rangle\langle\psi_\rho|(P_g^*\otimes I)$ 的迹范数除以四。它对 $\rho$ 是凹函数。纯化一个态的混合时，可把分支标记保留在参考中，测量此标记并按分支选用测量，至少达到各分支系数的加权平均。任何两种纯化都由参考上的等距变换联系。Pauli 共轭不改变这个系数。在给定 $P_h$ 的特征空间内对全部与它对易的 Pauli 共轭取平均，得到归一化投影，故该投影最优。此时 $g$ 和 $g\oplus h$ 的输出同线，不同配对的输出相互正交。每个特征空间的系数恰为 $\frac14\sum_{\{g,g\oplus h\}}|w_g+w_{g\oplus h}|$，每对只算一次。区间计算枚举十五个 $h$，给出第一项结论。
+
+三维情形在固定的 $L$ 上平均，使约化态在共同特征基中对角化，且保留已选的支撑。Pauli 平移可交换任意指定的缺失特征态与平凡特征标。设 $u,v$ 为 $L$ 中最小的两个非零标签，按 $0,u,v,u\oplus v$ 排列群元素。删去平凡特征标，余下三项权重 $p_i$ 之和为一。写 $D_p=\operatorname{diag}(\sqrt{p_i})$。对每个陪集 $c+L$，令 $(H_c)_{ij}=\sum_{\ell\in L}w_{c\oplus\ell}\chi_i(\ell)\chi_j(\ell)$，其中 $\chi_i$ 为三个保留的特征标。每个陪集把这三条信号基矢送到同一组平移后的标签，不同陪集在带参考的输出中占据正交空间。故系数为 $\frac14\sum_c\|D_p H_c D_p\|_1$。
+
+任选各项为正的试探概率 $\pi$，置 $Y_c=D_\pi^{-1}|D_\pi H_cD_\pi|D_\pi^{-1}$，则 $Y_c\pm H_c$ 均半正定。分别在 $D_p H_c D_p$ 的正、负谱子空间取迹，任意 $p$ 的系数均不超过 $\frac14\max_i\sum_c(Y_c)_{ii}$。直接取 $p=\pi$ 给出下界。对 $L=\{0,1,4,5\}$，将三个非平凡特征标按二进制掩码 $1,2,3$ 排列，取 $\pi=(17508077,35123372,47368551)/10^8$。证书逐个包围四个三阶块的特征值与谱投影，再对其余十四个群分别检验上界，即得陈述中的严格不等式。三维参考可纯化这里用到的全部探针。[原始证明与区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f4166d71357207c1c65399a4b6834f7d2ab14e1e/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/stabilizer-reference-optima.md)
+:::
+
+**把正负零点配对后，怎样看出走了一步还是两步？** 在同一条正虚部记录 $\gamma$ 上读取基数 $p=2,3$ 的素数钟，并以等概率同时把两钟的输入换成 $-\gamma$。硬分箱取 $j_p=\lfloor8\{\gamma\log p/(2\pi)\}\rfloor$，按负号在前的字典序将 $0,\ldots,7$ 编为三符号 $s,t$。硬分箱要求避开边界。使用前文的 Fejér 平滑分箱时，给定同一带符号记录独立抽取两侧标签，可包含边界。每一步重新独立抽样。记 $R_s$ 为单位四元数 $(1,s)/2$ 共轭诱导的三维旋转，置 $L=\mathbb E R_s$、$R=\mathbb E R_t$ 和 $K=\mathbb E(R_s\otimes R_t)$。
+
+::: {.proposition #prop-ou-paired-ordinate-returns title="正负零点配对后的两种回返测量" status="written-proof" proof="pf-ou-paired-ordinate-returns" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Paired zeta ordinates and the spectrum of one and two independent gates" request="https://github.com/the-omega-institute/trureturing-requests/issues/1641"}
+用四维信号与参考系的最大纠缠态作输入，在末端投影回同一态，记深度 $d$ 的回返概率为 $T_B(d)$。另从四条坐标射线与八条 $(1,s)$ 实四元数射线中均匀选取输入，末端投影回原射线，记平均回返概率为 $T_R(d)$。一步回返分别为 $1/16$ 与 $1/4$。记 $\Delta T=T(2)-T(1)$，则
+$$
+\Delta T_B=\frac{\|L\|_F^2+\|R\|_F^2+\|K\|_F^2}{16},\qquad
+\Delta T_R=\frac{\|K\|_F^2}{12}.
+$$
+Bell 测量恰在配对通道完全去极化时读出零差值。实射线测量恰在 $K=0$ 时读出零差值。取 Odlyzko 的 zeros1 表最初一万条记录与其负像，对两万条等权硬分箱，两个差值依次为 $522973/400000000$、$341/60000000$。一步通道在 $L,R,K$ 三块中分别有 $1,1,4$ 个负特征值。
+
+取截至 $H$ 的全部正虚部（计重数）与其等权负像，按上述方式作 $M$ 阶 Fejér 平滑。记 $\epsilon=H/N(H)$，$b_p(m)$ 为前文的单素数兰道偏差。则
+$$
+\lim_{M\to\infty}\lim_{H\to\infty}\frac{\Delta T_B}{\epsilon^2}
+=\frac1{32}\sum_{p\in\{2,3\}}\sum_{m\in\{3,5,6\}}b_p(m)^2
+\in(0.00130358793732373,\,0.00130358793732374).
+$$
+同一次序下 $\Delta T_R/\epsilon^2$ 趋于零。
+:::
+
+::: {.proof #pf-ou-paired-ordinate-returns}
+反射将箱号 $j$ 送到 $7-j$，两个三元符号同时变号，所得双侧门为原门的逆。偶 Fejér 核保持该对称性。设正虚部的一步通道为 $\Psi$，配对通道遂为 $\Phi=(\Psi+\Psi^\dagger)/2$，其中伴随取 Hilbert–Schmidt 内积。在恒等、左边缘、右边缘与双侧关联算子上，$\Phi$ 分块为 $1,L,R,K$。后三块均为实对称矩阵，其迹因每个 $R_s$ 的对角线为零而消失。独立抽样两次使算子成为 $\Phi^2$。Bell 回返为 $\operatorname{tr}(\Phi^d)/16$，故一步只剩常数，两步多出三块的弗罗贝尼乌斯范数平方。若刻意用同一门的逆门回走，两步的复合恒为恒等。
+
+十二条实射线的单位代表满足 $\mathbb E x_i^4=1/8$、$\mathbb E x_i^2x_j^2=1/24$（$i\ne j$），含奇数重数的四次单项式均值为零。将四阶矩与输入、输出投影收缩得 $T_R(d)=1/4+\operatorname{tr}(K^d)/12$，因为九维无迹实对称算子恰承载 $K$。对有限样本，以 $3\cdot10^{-9}$ 为每个表值的误差半径，用 128 位区间算术确定全部箱号。由有理门矩阵得到 $\|L\|_F^2=208663/25000000$、$\|R\|_F^2=62521/5000000$、$\|K\|_F^2=341/5000000$。对各块特征多项式作 Sturm 计数即给出所述负根数。
+
+固定 $M$ 时，固定底数兰道公式使 $K/\epsilon$ 中全部混合谐波趋零。两侧边缘上，移除平滑后的极限矩阵均为零对角，对应掩码 $3,5,6$ 的非对角元各为 $b_p(m)/2$，每个值出现两次。代入两个回返差值即得二次尺度及其区间。[源文、分箱与特征值证书](https://github.com/the-omega-institute/trureturing-experiments/blob/4cdc1987326fafd6c74a2d36c32432e095337b64/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/paired-ordinate-return-spectrum.md)
+:::
+
+**两步之间保留一个反射符号，哪些终端读数仍能辨别深度？** 沿用上一命题的一万条正记录与同一条记录上的双素数钟。每一步独立重抽正记录。符号 $\sigma,\tau\in\{-1,1\}$ 与正记录独立，各自等概率，并同时决定当步两只钟的方向。令 $c=\mathbb E(\sigma\tau)\in[-1,1]$，故两步同号的概率为 $(1+c)/2$。无论符号如何相关，一步的边缘分布相同。
+
+::: {.proposition #prop-ou-reflection-memory-returns title="带反射记忆的回返与一位制备标签" status="written-proof" proof="pf-ou-reflection-memory-returns" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Which readout equates a one-step route and a two-step route with reflection memory?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1642"}
+在上述硬分箱样本上，记 $\Delta T$ 为两步减一步的回返概率差。最大纠缠态与十二条实射线的等权平均分别给出
+$$
+\Delta T_B(c)=\frac{522973-2155c}{400000000},\qquad
+\Delta T_R(c)=\frac{1705-1819c}{300000000}.
+$$
+Bell 回返差处处为正。十二射线平均仅在 $c_*=1705/1819$ 时相等，此时每条射线单独测量仍能辨别两种深度。
+
+先依次编号四条坐标射线 $e_0,e_1,e_2,e_3$，再按上文的字典序编号八条三元符号射线，总编号为 $0,\ldots,11$。等概率选择深度一或二，制备均匀随机的一条射线，末端读出是否回返。若同时保留制备编号是否属于 $\{0,2,5,6,9,10\}$ 这一位，最优成功概率等于保留完整编号时的值
+$$
+P(c)=\frac12+\frac{590131-643c}{1200000000}.
+$$
+在至多两类的确定性制备标签中，达到此值的划分在交换类名的意义下唯一。在 $c_*$ 处，仅用平均回返的成功率为 $1/2$，这一位额外提供 $178725329/363800000000$ 的优势。
+:::
+
+::: {.proof #pf-ou-reflection-memory-returns}
+在左、右边缘块与关联块中分别将正记录的平均矩阵写为 $A=S+D$，其中 $S=(A+A^\top)/2$，$D=(A-A^\top)/2$。反射使平均矩阵转置。一次的平均为 $S$，两次因正记录独立而为 $\mathbb E[(S+\tau D)(S+\sigma D)]=S^2+cD^2$，两项混合矩由符号的零均值消失。因 $\operatorname{tr}S=0$，每块的迹差为 $\|S\|_F^2-c\|D\|_F^2$。三个块的反对称部范数平方依次为 $(153,183,1819)/25000000$。与上一命题的对称部范数合并，三个块求和后除以 $16$ 给出 Bell 差值，只取关联块除以 $12$ 给出实射线平均差值。
+
+令 $T_{ij}$ 为作用 $x\mapsto e_ix\bar e_j$ 的九个实对称矩阵（$i,j=1,2,3$），$v(q)_{ij}=q^\top T_{ij}q/(q^\top q)$。对单条射线，在关联块上置 $x_q=v(q)^\top(S^2-S)v(q)/4$，$y_q=-v(q)^\top D^2v(q)/4$，其回返差即 $x_q-cy_q$。用认证箱号的有理矩阵逐项代入得到全部十二条射线皆满足 $|x_q|>y_q>0$，且 $x_q>0$ 的编号恰为所列六个。因而每个差值在整个区间保持同一严格符号。例如在 $c_*$ 处，$e_0$ 的回返差为 $83801927/45475000000$。
+
+深度先验相等时，完整编号连同回返位给出的优势为 $\sum_q|x_q-cy_q|/24$。正类回返或负类未回返就判为两步，其余判为一步。该决策只需要编号的符号类。若一类混入两个相反符号，有符号差相加后取绝对值会严格损失优势。对十二个绝对值求和即得上式。在平滑分箱的先高度、后分辨率极限中，所有反对称块除以 $H/N(H)$ 后趋于零，故对 $|c|\le1$，两种平均差在二次兰道尺度的极限仍由上一命题给出。[完整推导与十二条射线逐项复算](https://github.com/the-omega-institute/trureturing-experiments/blob/aef15d6e7ded2cc9fced2d5ce8bdffdb3c63950a/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/reflected-sign-memory.md)
+:::
+
+**同一条匿名射线能否留下门深度的信息？** 在前述十二射线实验中，等概率抽取一条射线 $q$，制备两个独立信号。两者使用同一条射线、同一隐藏深度 $j\in\{1,2\}$，各自重新抽取门历史。在每个二步历史内，两个反射符号的相关系数为 $c\in[-1,1]$。观察者只收到两个回返位 $X_1,X_2$。以下概率均使用前述一万个正零点记录的离散分箱。[十二射线的反射记忆](#prop-ou-reflection-memory-returns)
+
+两种“等价”可由制备和读出规程直接区分。固定门满足 $G_{65}\circ G_{14}=G_{910}$，对每一个带符号输入给出同一输出。又因 $14\cdot65=910$，固定同一零点纵坐标 $\gamma$ 时，两步的复相位乘积等于直接路径的相位。只读这个固定门的输出，重复制备仍给出相同的输出分布。十二射线实验则每次抽取随机门历史，在 $c_*$ 相等的是对射线取平均后的一次回返率。复用射线使二次报告得以测到条件回返率的二阶矩。这里的深度计数的是所施门数；比较固有时还需指定沿路径累计的时钟量。[固定门的正交拼接与相位](appendix-g-prototile-reference-clocks.md#mirror-arc-qomega-native-arcs-splice)
+
+::: {.proposition #prop-ou-shared-preparation-returns title="共享匿名射线时两次回返的极小极大判别" status="written-proof" proof="pf-ou-shared-preparation-returns" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Can repeated preparations reveal the hidden depth without a ray label?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1643"}
+取两种深度的先验概率各半。两位相同猜一步、相异猜两步，在 $c\in[-1,1]$ 上的最坏成功概率为
+$$
+\frac12+\frac{5354042867}{5000000000000000}.
+$$
+任何只读这两个位的随机化判别都无法提高这个保证值。在 $c_*=1705/1819$，单次回返对两个深度都服从参数 $1/4$ 的伯努利分布。在这个相关系数下，每次独立重抽射线使任意多个报告在两个深度的联合分布都相同。在同一相关系数下复用隐藏射线，独立重复制备有判别规则使成功概率随制备数趋于一。
+:::
+
+::: {.proof #pf-ou-shared-preparation-returns}
+记一步和两步在射线 $q$ 上的回返率分别为 $p_q$ 和 $p_q+x_q-cy_q$，其中 $x_q,y_q$ 取自前述十二射线表。在给定射线和深度后，两位独立。若条件回返率为 $r$，两位相同的概率为 $A(r)=r^2+(1-r)^2$。用 $\mathbb E_q$ 表示对十二条射线的等权平均，两步减一步的相同概率差为
+$$
+G(c)=\mathbb E_q[A(p_q+x_q-cy_q)-A(p_q)]
+=\frac{-492295796373+363792263614c+6503951c^2}{60000000000000000}.
+$$
+在整个区间内 $G'(c)>0$，且 $G(1)=-5354042867/2500000000000000$。所述规则的成功概率为 $(1-G(c))/2$，在 $c=1$ 取到最小值。此时单次回返均值的两步减一步之差为 $m=-114/300000000$。联合结果 $11,00$ 的概率差分别为 $G(1)/2+m$ 和 $G(1)/2-m$，均为负。结果 $01,10$ 的概率差均为 $-G(1)/2>0$。因此在 $c=1$，该规则对每个结果都选择似然较大的深度，给出了所有规则最坏成功概率的上界。
+
+在 $c_*$，每次重抽射线使各报告独立且均值同为 $1/4$。复用一条射线时，$11$ 的概率改由条件回返率的二阶矩给出，两步减一步为 $-41717226411968879/33087610000000000000000$。取两个深度的条件回返率集合，其最小跨集距离为 $\delta=1584953/11368750000>0$。将 $n$ 次回返的经验频率判给最近的集合，出错需频率偏离其条件均值至少 $\delta/2$。条件方差至多为 $1/(4n)$，切比雪夫不等式给出对每条射线都成立的误差上界 $1/(n\delta^2)$。[十二条射线的推导及精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/3d448f49132fed0c62eae847b96f65c4cca660e2/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/shared-preparation.md)
+:::
+
+**胜出三维码中的最优量子态是否唯一？** 回到前文的一次调用兰道优势。固定 $L=\{0,1,4,5\}$ 的一个联合本征态，将信号限制到它的三维正交补。去掉哪个本征态可用 Pauli 平移互换。以下把缺失字符平移为平凡字符，其余三条字符按 $1,2,3$ 排列。
+
+::: {.proposition #prop-ou-stabilizer-signal-uniqueness title="固定三维稳定子码中最优约化信号态的唯一性" status="written-proof" proof="pf-ou-stabilizer-signal-uniqueness" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Uniqueness of the full signal state on the winning three-dimensional stabilizer support" request="https://github.com/the-omega-institute/trureturing-requests/issues/1644"}
+每个上述固定三维码中，首阶优势在全体复约化信号密度矩阵上有唯一的最大点。该密度矩阵在稳定子基底上对角，三个对角概率均严格为正。任何最优纯化的施密特秩均为三。四种缺失字符对应的解由 Pauli 平移互相给出。
+:::
+
+::: {.proof #pf-ou-stabilizer-signal-uniqueness}
+沿用前文[稳定子支撑的优势界](#prop-ou-stabilizer-reference-optima)。对角概率 $p$ 的目标为 $F(p)=\sum_c\|D_pH_cD_p\|_1/4$，其中 $D_p=\operatorname{diag}(\sqrt{p_k})$。在陪集代表 $c=0,2,8,10$ 上取 $i=\lfloor c/4\rfloor$、$j=c\bmod4$，写 $a_i=\lambda_{2,i}$、$b_j=\lambda_{3,j}$。权重的 Walsh 变换给出
+$$
+H_c=\begin{pmatrix}m&0&r\\0&m&t\\r&t&m\end{pmatrix},\qquad
+8m=a_i+a_{i+1}+b_j+b_{j+1},\quad 8r=a_i-a_{i+1},\quad 8t=b_j-b_{j+1}.
+$$
+三个特征值为 $m,m\pm\sqrt{r^2+t^2}$。代入已认证的边缘谱，四块的正负惯性依次为 $(0,3),(2,1),(1,2),(3,0)$。内点处与 $D_p$ 作合同变换保留惯性。两块混合谱的 $r,t$ 均非零，唯一异号特征值 $\lambda$ 与 $m$ 异号。由 $(mp_k-\lambda)z_k=-h_k\sqrt{p_kp_3}\,z_3$（$k=1,2$，$h_1=r,h_2=t$），该特征线上三个坐标均非零。
+
+固定内点 $p$，置 $A_c=D_pH_cD_p$、$E=D_qD_p^{-1}$。将 $A_c$ 写成正负两部之差得到 $\|EA_cE\|_1\le\operatorname{tr}(E|A_c|E)$。右边关于 $q$ 是仿射的，并在 $q=p$ 取等。等号恰在两部变换后支撑正交时成立，即 $A_{c,+}^{1/2}E^2A_{c,-}^{1/2}=0$。对 $c=2$，这迫使对角矩阵 $E^2$ 保持满支撑的负特征线，故 $E^2$ 为标量，概率归一化给出 $q=p$。于是两个不同内点的中点值严格大于它们的平均。边界至多支撑两个字符，其比在 $L$ 中某非零元素上平凡，故两者同属一个二维 Pauli 特征空间。前文界给出边界优势小于 $0.02784147550007781$，而内点 $(7,14,19)/40$ 的值超过 $0.02866518894$。连续性、紧致性与严格凹性给出唯一内点最优概率。[对角概率的完整证明](https://github.com/the-omega-institute/trureturing-experiments/blob/768013a73e5e3312d5eef9635abb661345f05687/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/stabilizer-probability-uniqueness.md)
+
+任意最优密度矩阵 $\rho$ 经 $L$ 平均后仍最优，因此其对角就是上述 $p$。令 $|\Omega\rangle=\sum_{k=1}^3|k,k\rangle$，将带权 Pauli 施于第一因子，得 $J=\sum_g w_g(P_g\otimes I)|\Omega\rangle\langle\Omega|(P_g^\dagger\otimes I)$。写 $A=(I\otimes D_p)J(I\otimes D_p)$，$E=I\otimes(\sqrt{\rho^\top}D_p^{-1})$，$G=E^\dagger E$。四个互相正交的空间 $V_c=\operatorname{span}\{P_c|k\rangle\otimes|k\rangle\}$ 承载 $A$ 的四块 $A_c$，因为每个 $P_c$ 对字符作不同的平移。$|A|$ 也分成这四块，每块作信号偏迹后为对角矩阵。$D_p^{-1}\rho^\top D_p^{-1}$ 对角元均为一，故 $\operatorname{tr}(G|A|)=\|A\|_1$。最优性给出 $\|EAE^\dagger\|_1=\|A\|_1$。再用同一正负支撑等号条件，$G$ 必须保持 $A$ 的负特征空间。
+
+整个 $V_0$ 属于负空间。对每个 $|k,k\rangle$，$G|k,k\rangle$ 在其他每个陪集上的投影至多沿一条坐标轴，因为固定 $k$ 后各 $j\ne k$ 的 $|k,j\rangle$ 属于不同的平移。$V_2$ 的负空间是一条满支撑直线，$V_8$ 的负空间与一条满支撑直线正交，$V_{10}$ 全正，三者的负空间都不含坐标轴。因此这些投影全为零，$\rho$ 的全部非对角元随之为零。此论证也适用于奇异的候选 $\rho$，从而确定最优态及其施密特秩。[完整复密度矩阵的证明与四块谱证书](https://github.com/the-omega-institute/trureturing-experiments/blob/768013a73e5e3312d5eef9635abb661345f05687/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/stabilizer-signal-uniqueness.md)
+:::
+
 <a id="ou-prime-complex-window-address-tradeoff"></a>
 
 **复读数下，多读一次能把最大地址降到多少？** `MODEL` 比较 $\zeta$ 与 $\zeta L(\cdot,\chi)$，其中 $\chi$ 是模 $7$ 的本原三次特征，$\chi(3)=e^{2\pi i/3}$。用临界线结论取得两种制备的全部带符号非平凡零点纵坐标，按解析重数计。对每个标签 $n=p^k$，谱测试函数取 $\eta\operatorname{sinc}^2(\eta y/2)e^{iy\log n}$，使其傅里叶变换为以 $\log n$ 为中心、半宽 $\eta$ 的三角窗，其中 $\operatorname{sinc}(v)=\sin(v)/v$，在零点取连续值。取各制备自己的显式公式背景减去零点和，保留复读数两分量。当窗内仅本地址有非零权时，所得系数为 $w_nc_n$，其中 $w_n=(\log p)/\sqrt n$，两种制备的 $c_n$ 分别为 $1$ 和 $1+\chi(p)^k$。[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window) · [经典与狄利克雷临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)

@@ -1,10 +1,247 @@
 # I.4.1.1 十一扇区完整匹配块的精确端点
 
-本表保留 $2\le p\le784$ 的每个完整匹配块的原始 Gamma 下端点 $L_p$ 与算术范数上端点 $C_p$，包括 $p=2,3$ 的完整舍入误差行改进。所有数值均为精确有理数。它们是手工整数证书，不是 Lean 验证。
+本表保留 $2\le p\le1088$ 的每个完整匹配块的原始 Gamma 下端点 $L_p$ 与算术范数上端点 $C_p$，包括 $p=2,3$ 的完整舍入误差行改进，以及 $785\le p\le848$ 的 Hermitian 对角项舍入改进与 $849\le p\le864$ 的完整余数行，以及 $865\le p\le880$ 的最小整数余数上界，以及 $881\le p\le896$ 保留符号的四次范数判据、$897\le p\le912$ 的完整弦余数行和分步平方根，以及 $913\le p\le928$ 的正对角加权 Schur 界，以及 $929\le p\le944$ 的精确移位权重更新，以及 $945\le p\le960$ 的两次精确 Schur 更新，以及 $961\le p\le1088$ 的原始无权目标检验。所有数值均为精确有理数。它们是手工整数证书，不是 Lean 验证。
 
 每个块为 $5632$ 维，保留长十区间、全部 $322$ 个带符号算术项、三项本原修正、两端零延拓及有序矩阵乘积。$L_p$ 保留完整 Gamma 正项首段与对数尾；$C_p$ 使用完整舍入四次方行界及相邻整数平方比较。证明、整数宽度条件和加权形式定义域见[完整混合型下界](appendix-b-cm-five-sector.md)。
 
-完整复现源码及原始整数回执按载波分组：[$2\le p\le16$](https://gist.github.com/AlyciaBHZ/affc3027a4f1adfaee0cb596818317ec/4444c16640768148087f654e5c5aabc6244e0e65), [$17\le p\le32$](https://gist.github.com/AlyciaBHZ/a992b751a82c12f81b294520f0711547/91d328f5063b6faa648eedbdcc9b7dafb7ba3d1b), [$33\le p\le48$](https://gist.github.com/AlyciaBHZ/3835faa11ef166b5656a35d404bda0c9/50cffbdefb5f1f8bf005c89aa10d4cf3d98f98a9), [$49\le p\le64$](https://gist.github.com/AlyciaBHZ/0ec6976ba90d7f9a663b6a12279c9eba/cb04d785c068dde0e7657774f92eb18ec7a68b6d), [$65\le p\le80$](https://gist.github.com/AlyciaBHZ/5e4160a172406dccd9e4a9831ab9db9c/55b8d7fef2f7451adb439f94959366534c8e5723), [$81\le p\le96$](https://gist.github.com/AlyciaBHZ/a111dd58bbb62811aeb94d671d85e528/a6f60608e0bcd65f905e78e5b05d6f98447b2778), [$97\le p\le112$](https://gist.github.com/AlyciaBHZ/40488b0add18c373b90f899f2a25443a/97c775c755098505a12a86737e74b66753fe61f6), [$113\le p\le128$](https://gist.github.com/AlyciaBHZ/1c2dbd13c395eae50c716aaacf0fb944/01dbf574883e0f84877bc092b7b9525069294144), [$129\le p\le144$](https://gist.github.com/AlyciaBHZ/ff394ce1af433fd698548addbe449d01/d6e0eb9780099598b62f41ebe831e38226285a6d), [$145\le p\le160$](https://gist.github.com/AlyciaBHZ/c34f2eef1b38f209c98c71629280d79a/4140c6d325e2ef6d6f997fbd106e066f7157354c), [$161\le p\le176$](https://gist.github.com/AlyciaBHZ/fba47ae7508c739bb52ff857380a22d2/e2c9b99f963fa1d4baaf4630e82f0c05b45e6e44), [$177\le p\le192$](https://gist.github.com/AlyciaBHZ/9e9fa2b69ccb299a7087d54b4367b33c/ce6813d8ac72dfdaa584e696e1abcf93e4a43a7c), [$193\le p\le208$](https://gist.github.com/AlyciaBHZ/744e1dd191a4a98a1b660006107f155a/042f791ede17dc37f6747add13b321fe81bb0490), [$209\le p\le224$](https://gist.github.com/AlyciaBHZ/c82a6f8066fc92e28275ac26b6aa9d35/4a76b99b49d82d468085addf7933807080cdb316), [$225\le p\le240$](https://gist.github.com/AlyciaBHZ/fec575fd37b700576e7b8215a9bedbd6/f882861cc7764ff079c0cc3f7e5ca921ba1a841a), [$241\le p\le256$](https://gist.github.com/AlyciaBHZ/ff9036448c693ea5e4bcb868c327d08f/b5531587746900cbcbf88ad67cf53562e648b39d), [$257\le p\le272$](https://gist.github.com/AlyciaBHZ/8b1e23e7777eee10e950bf8d9372fe47/174bc4ac6de86aa0bc684926a2e1482a57fd6d42), [$273\le p\le288$](https://gist.github.com/AlyciaBHZ/f29ce16da437ac52d9d9cd09747b7ef2/73eea5f2577cdb5185756c5b462b86e68ef9f7dd), [$289\le p\le304$](https://gist.github.com/AlyciaBHZ/b7607e40420e2045394a6ddc3322690d/ac15a2d677490d7e49726c7211db683ab305f56c), [$305\le p\le320$](https://gist.github.com/AlyciaBHZ/b765116b3ced32bfdc6c75c80c6df3f9/42aa2729f5d95605f0420d9b85d7130fed29ea97), [$321\le p\le336$](https://gist.github.com/AlyciaBHZ/649954b2af2c9a1bc5a6f21b9baaff67/526764df115ba9bf70dfede5a653a40fc857c6ac), [$337\le p\le352$](https://gist.github.com/AlyciaBHZ/228190a0c57013cd0767e27292c5cbf8/9f9e84314d50fe3c432ae21f672708f1480ad109), [$353\le p\le368$](https://gist.github.com/AlyciaBHZ/7c5b9c3ba6578b6cf889cc5dee6c9cde/155805ed88239e814f0a1c491d2c57db851ec3c2), [$369\le p\le384$](https://gist.github.com/AlyciaBHZ/6acd63d5579166fd84b167f11a077b69/0c52d9bd679e14321afe216f3d16784d85c742c4), [$385\le p\le400$](https://gist.github.com/AlyciaBHZ/e10eba95547f96cbfb8a1efb82a1cf03/c0171fa0a02aae2ff04739b18f216e2cdcbdedb1), [$401\le p\le416$](https://gist.github.com/AlyciaBHZ/4dbde860b9044298bfff705e32df881a/bbc060a679c0a574beb423e233b8bd4535a3d515), [$417\le p\le432$](https://github.com/the-omega-institute/trureturing-experiments/tree/1f4d6299483e826653e812c4db8fc459db914657/experiments/cm-eleven-sector/p417-432), [$433\le p\le448$](https://github.com/the-omega-institute/trureturing-experiments/tree/5be397eaea9de553ff103939efe82616fbd51e15/experiments/cm-eleven-sector/p433-448), [$449\le p\le464$](https://github.com/the-omega-institute/trureturing-experiments/tree/4b1e14b621bd642fde90b0441b983dd2840cf9e3/experiments/cm-eleven-sector/p449-464), [$465\le p\le480$](https://github.com/the-omega-institute/trureturing-experiments/tree/2ff43cffcda0feafa85c3b6190853ecf37f886b6/experiments/cm-eleven-sector/p465-480), [$481\le p\le496$](https://github.com/the-omega-institute/trureturing-experiments/tree/510d7ce06385eb6abd389c0e7bf7c48287b441cf/experiments/cm-eleven-sector/p481-496), [$497\le p\le512$](https://github.com/the-omega-institute/trureturing-experiments/tree/a614df5de21c50c7abd17a4301bd8020dffee2a4/experiments/cm-eleven-sector/p497-512), [$513\le p\le528$](https://github.com/the-omega-institute/trureturing-experiments/tree/5b487e170ae6b47e32e54e0dd27eb880102419b9/experiments/cm-eleven-sector/p513-528), [$529\le p\le544$](https://github.com/the-omega-institute/trureturing-experiments/tree/195b077fbed9700bbe1d4c234c5dd87acfce9364/experiments/cm-eleven-sector/p529-544), [$545\le p\le560$](https://github.com/the-omega-institute/trureturing-experiments/tree/0a5c623b16545d0e562695f56df4a1596f15a7fb/experiments/cm-eleven-sector/p545-560), [$561\le p\le576$](https://github.com/the-omega-institute/trureturing-experiments/tree/4990fe46b578a7cc80976515bf529ca64cde2070/experiments/cm-eleven-sector/p561-576), [$577\le p\le592$](https://github.com/the-omega-institute/trureturing-experiments/tree/60c4b7eff057a8d615719f39f3f6054c7d79ffb8/experiments/cm-eleven-sector/p577-592), [$593\le p\le608$](https://github.com/the-omega-institute/trureturing-experiments/tree/f37ccd55d1e27d9ecc87d5944c0e289947e041a2/experiments/cm-eleven-sector/p593-608), [$609\le p\le624$](https://github.com/the-omega-institute/trureturing-experiments/tree/6515efba8f4e2aad1a13abc030141d5fb6526ac6/experiments/cm-eleven-sector/p609-624), [$625\le p\le640$](https://github.com/the-omega-institute/trureturing-experiments/tree/2f5826925c05146919bea15354d629b079a8e48c/experiments/cm-eleven-sector/p625-640), [$641\le p\le656$](https://github.com/the-omega-institute/trureturing-experiments/tree/146ebc3fa5ec36d31b4aed6010f36a22ec6a982e/experiments/cm-eleven-sector/p641-656), [$657\le p\le672$](https://github.com/the-omega-institute/trureturing-experiments/tree/46b223ee4eedf2f4581015c303c0a2c6bd3e7ba1/experiments/cm-eleven-sector/p657-672), [$673\le p\le688$](https://github.com/the-omega-institute/trureturing-experiments/tree/05460ef93987ebb254334e7306e01fdad547ca3a/experiments/cm-eleven-sector/p673-688), [$689\le p\le704$](https://github.com/the-omega-institute/trureturing-experiments/tree/f0912bcb5cf362f02e09c90dc2a6e322763ed6f0/experiments/cm-eleven-sector/p689-704), [$705\le p\le720$](https://github.com/the-omega-institute/trureturing-experiments/tree/10c43ef8444a54eba5da8d809409c2280113d5e5/experiments/cm-eleven-sector/p705-720), [$721\le p\le736$](https://github.com/the-omega-institute/trureturing-experiments/tree/ba815a617f8410f8b844834f0738108c453cee0a/experiments/cm-eleven-sector/p721-736), [$737\le p\le752$](https://github.com/the-omega-institute/trureturing-experiments/tree/0e1f9eee0500cdb6639636ff8212148b019f0653/experiments/cm-eleven-sector/p737-752), [$753\le p\le768$](https://github.com/the-omega-institute/trureturing-experiments/tree/1cbe3d263582abbcf17f0611e2371dee09a15981/experiments/cm-eleven-sector/p753-768), [$769\le p\le784$](https://github.com/the-omega-institute/trureturing-experiments/tree/f964039cb304157bec7f1b6c92d77936810bdcd1/experiments/cm-eleven-sector/p769-784)。下表按每行从左到右列出精确有理端点，其中 $C_p$ 是 $\|V^{pp}\|$ 的上界。
+完整复现源码及原始整数回执按载波分组：[$2\le p\le16$](https://gist.github.com/AlyciaBHZ/affc3027a4f1adfaee0cb596818317ec/4444c16640768148087f654e5c5aabc6244e0e65), [$17\le p\le32$](https://gist.github.com/AlyciaBHZ/a992b751a82c12f81b294520f0711547/91d328f5063b6faa648eedbdcc9b7dafb7ba3d1b), [$33\le p\le48$](https://gist.github.com/AlyciaBHZ/3835faa11ef166b5656a35d404bda0c9/50cffbdefb5f1f8bf005c89aa10d4cf3d98f98a9), [$49\le p\le64$](https://gist.github.com/AlyciaBHZ/0ec6976ba90d7f9a663b6a12279c9eba/cb04d785c068dde0e7657774f92eb18ec7a68b6d), [$65\le p\le80$](https://gist.github.com/AlyciaBHZ/5e4160a172406dccd9e4a9831ab9db9c/55b8d7fef2f7451adb439f94959366534c8e5723), [$81\le p\le96$](https://gist.github.com/AlyciaBHZ/a111dd58bbb62811aeb94d671d85e528/a6f60608e0bcd65f905e78e5b05d6f98447b2778), [$97\le p\le112$](https://gist.github.com/AlyciaBHZ/40488b0add18c373b90f899f2a25443a/97c775c755098505a12a86737e74b66753fe61f6), [$113\le p\le128$](https://gist.github.com/AlyciaBHZ/1c2dbd13c395eae50c716aaacf0fb944/01dbf574883e0f84877bc092b7b9525069294144), [$129\le p\le144$](https://gist.github.com/AlyciaBHZ/ff394ce1af433fd698548addbe449d01/d6e0eb9780099598b62f41ebe831e38226285a6d), [$145\le p\le160$](https://gist.github.com/AlyciaBHZ/c34f2eef1b38f209c98c71629280d79a/4140c6d325e2ef6d6f997fbd106e066f7157354c), [$161\le p\le176$](https://gist.github.com/AlyciaBHZ/fba47ae7508c739bb52ff857380a22d2/e2c9b99f963fa1d4baaf4630e82f0c05b45e6e44), [$177\le p\le192$](https://gist.github.com/AlyciaBHZ/9e9fa2b69ccb299a7087d54b4367b33c/ce6813d8ac72dfdaa584e696e1abcf93e4a43a7c), [$193\le p\le208$](https://gist.github.com/AlyciaBHZ/744e1dd191a4a98a1b660006107f155a/042f791ede17dc37f6747add13b321fe81bb0490), [$209\le p\le224$](https://gist.github.com/AlyciaBHZ/c82a6f8066fc92e28275ac26b6aa9d35/4a76b99b49d82d468085addf7933807080cdb316), [$225\le p\le240$](https://gist.github.com/AlyciaBHZ/fec575fd37b700576e7b8215a9bedbd6/f882861cc7764ff079c0cc3f7e5ca921ba1a841a), [$241\le p\le256$](https://gist.github.com/AlyciaBHZ/ff9036448c693ea5e4bcb868c327d08f/b5531587746900cbcbf88ad67cf53562e648b39d), [$257\le p\le272$](https://gist.github.com/AlyciaBHZ/8b1e23e7777eee10e950bf8d9372fe47/174bc4ac6de86aa0bc684926a2e1482a57fd6d42), [$273\le p\le288$](https://gist.github.com/AlyciaBHZ/f29ce16da437ac52d9d9cd09747b7ef2/73eea5f2577cdb5185756c5b462b86e68ef9f7dd), [$289\le p\le304$](https://gist.github.com/AlyciaBHZ/b7607e40420e2045394a6ddc3322690d/ac15a2d677490d7e49726c7211db683ab305f56c), [$305\le p\le320$](https://gist.github.com/AlyciaBHZ/b765116b3ced32bfdc6c75c80c6df3f9/42aa2729f5d95605f0420d9b85d7130fed29ea97), [$321\le p\le336$](https://gist.github.com/AlyciaBHZ/649954b2af2c9a1bc5a6f21b9baaff67/526764df115ba9bf70dfede5a653a40fc857c6ac), [$337\le p\le352$](https://gist.github.com/AlyciaBHZ/228190a0c57013cd0767e27292c5cbf8/9f9e84314d50fe3c432ae21f672708f1480ad109), [$353\le p\le368$](https://gist.github.com/AlyciaBHZ/7c5b9c3ba6578b6cf889cc5dee6c9cde/155805ed88239e814f0a1c491d2c57db851ec3c2), [$369\le p\le384$](https://gist.github.com/AlyciaBHZ/6acd63d5579166fd84b167f11a077b69/0c52d9bd679e14321afe216f3d16784d85c742c4), [$385\le p\le400$](https://gist.github.com/AlyciaBHZ/e10eba95547f96cbfb8a1efb82a1cf03/c0171fa0a02aae2ff04739b18f216e2cdcbdedb1), [$401\le p\le416$](https://gist.github.com/AlyciaBHZ/4dbde860b9044298bfff705e32df881a/bbc060a679c0a574beb423e233b8bd4535a3d515), [$417\le p\le432$](https://github.com/the-omega-institute/trureturing-experiments/tree/1f4d6299483e826653e812c4db8fc459db914657/experiments/cm-eleven-sector/p417-432), [$433\le p\le448$](https://github.com/the-omega-institute/trureturing-experiments/tree/5be397eaea9de553ff103939efe82616fbd51e15/experiments/cm-eleven-sector/p433-448), [$449\le p\le464$](https://github.com/the-omega-institute/trureturing-experiments/tree/4b1e14b621bd642fde90b0441b983dd2840cf9e3/experiments/cm-eleven-sector/p449-464), [$465\le p\le480$](https://github.com/the-omega-institute/trureturing-experiments/tree/2ff43cffcda0feafa85c3b6190853ecf37f886b6/experiments/cm-eleven-sector/p465-480), [$481\le p\le496$](https://github.com/the-omega-institute/trureturing-experiments/tree/510d7ce06385eb6abd389c0e7bf7c48287b441cf/experiments/cm-eleven-sector/p481-496), [$497\le p\le512$](https://github.com/the-omega-institute/trureturing-experiments/tree/a614df5de21c50c7abd17a4301bd8020dffee2a4/experiments/cm-eleven-sector/p497-512), [$513\le p\le528$](https://github.com/the-omega-institute/trureturing-experiments/tree/5b487e170ae6b47e32e54e0dd27eb880102419b9/experiments/cm-eleven-sector/p513-528), [$529\le p\le544$](https://github.com/the-omega-institute/trureturing-experiments/tree/195b077fbed9700bbe1d4c234c5dd87acfce9364/experiments/cm-eleven-sector/p529-544), [$545\le p\le560$](https://github.com/the-omega-institute/trureturing-experiments/tree/0a5c623b16545d0e562695f56df4a1596f15a7fb/experiments/cm-eleven-sector/p545-560), [$561\le p\le576$](https://github.com/the-omega-institute/trureturing-experiments/tree/4990fe46b578a7cc80976515bf529ca64cde2070/experiments/cm-eleven-sector/p561-576), [$577\le p\le592$](https://github.com/the-omega-institute/trureturing-experiments/tree/60c4b7eff057a8d615719f39f3f6054c7d79ffb8/experiments/cm-eleven-sector/p577-592), [$593\le p\le608$](https://github.com/the-omega-institute/trureturing-experiments/tree/f37ccd55d1e27d9ecc87d5944c0e289947e041a2/experiments/cm-eleven-sector/p593-608), [$609\le p\le624$](https://github.com/the-omega-institute/trureturing-experiments/tree/6515efba8f4e2aad1a13abc030141d5fb6526ac6/experiments/cm-eleven-sector/p609-624), [$625\le p\le640$](https://github.com/the-omega-institute/trureturing-experiments/tree/2f5826925c05146919bea15354d629b079a8e48c/experiments/cm-eleven-sector/p625-640), [$641\le p\le656$](https://github.com/the-omega-institute/trureturing-experiments/tree/146ebc3fa5ec36d31b4aed6010f36a22ec6a982e/experiments/cm-eleven-sector/p641-656), [$657\le p\le672$](https://github.com/the-omega-institute/trureturing-experiments/tree/46b223ee4eedf2f4581015c303c0a2c6bd3e7ba1/experiments/cm-eleven-sector/p657-672), [$673\le p\le688$](https://github.com/the-omega-institute/trureturing-experiments/tree/05460ef93987ebb254334e7306e01fdad547ca3a/experiments/cm-eleven-sector/p673-688), [$689\le p\le704$](https://github.com/the-omega-institute/trureturing-experiments/tree/f0912bcb5cf362f02e09c90dc2a6e322763ed6f0/experiments/cm-eleven-sector/p689-704), [$705\le p\le720$](https://github.com/the-omega-institute/trureturing-experiments/tree/10c43ef8444a54eba5da8d809409c2280113d5e5/experiments/cm-eleven-sector/p705-720), [$721\le p\le736$](https://github.com/the-omega-institute/trureturing-experiments/tree/ba815a617f8410f8b844834f0738108c453cee0a/experiments/cm-eleven-sector/p721-736), [$737\le p\le752$](https://github.com/the-omega-institute/trureturing-experiments/tree/0e1f9eee0500cdb6639636ff8212148b019f0653/experiments/cm-eleven-sector/p737-752), [$753\le p\le768$](https://github.com/the-omega-institute/trureturing-experiments/tree/1cbe3d263582abbcf17f0611e2371dee09a15981/experiments/cm-eleven-sector/p753-768), [$769\le p\le784$](https://github.com/the-omega-institute/trureturing-experiments/tree/f964039cb304157bec7f1b6c92d77936810bdcd1/experiments/cm-eleven-sector/p769-784), [$785\le p\le800$](https://github.com/the-omega-institute/trureturing-experiments/tree/a22cdee903c5b53fbf3658481ee6989c30c612c9/experiments/cm-eleven-sector/p785-800), [$801\le p\le816$](https://github.com/the-omega-institute/trureturing-experiments/tree/fb79aa1d26543b1fd59fc532b4acf314868441ea/experiments/cm-eleven-sector/p801-816), [$817\le p\le832$](https://github.com/the-omega-institute/trureturing-experiments/tree/16e0baa72b44d7ce24e13ca78b8e223817dd7406/experiments/cm-eleven-sector/p817-832), [$833\le p\le848$](https://github.com/the-omega-institute/trureturing-experiments/tree/d587258882096b37006282057739d08e326fe7c9/experiments/cm-eleven-sector/p833-848)、[$849\le p\le864$](https://github.com/the-omega-institute/trureturing-experiments/tree/8c75224b7b13daf80e86973101815b3b50d0eec4/experiments/cm-eleven-sector/p849-864)、[$865\le p\le880$](https://github.com/the-omega-institute/trureturing-experiments/tree/6af8312196a47709d0feab2b45141ad6bf33b706/experiments/cm-eleven-sector/p865-880)、[$881\le p\le896$](https://github.com/the-omega-institute/trureturing-experiments/tree/73534af805958a4ec83d09460d5016ec3e52fea2/experiments/cm-eleven-sector/p881-896), [$897\le p\le912$](https://github.com/the-omega-institute/trureturing-experiments/tree/04fc2ed8192362bb0bbab5e6b7945fff098d312b/experiments/cm-eleven-sector/p897-912), [$913\le p\le928$](https://github.com/the-omega-institute/trureturing-experiments/tree/554995f5dbe4498fb8f17391420a39dee00036e3/experiments/cm-eleven-sector/p913-928)、[$929\le p\le944$ 的精确更新源码与回执](https://gist.github.com/AlyciaBHZ/2550e5c4f93593458562d875555acea4/8a9697cab5783091e814f235375f97add6a8403d)、[$945\le p\le960$ 的两次更新源码与原始回执](https://gist.github.com/AlyciaBHZ/9cbb6b390bc9510880d168579b881c18/630baf9e4734ae9a793742a2b9a21d9862c12bac)、[$961\le p\le976$ 的原始无权目标源码与回执](https://github.com/the-omega-institute/trureturing-experiments/tree/c4452bc580c5995470607e7ef5c8a6cc16b1942c/experiments/cm-eleven-sector/p961-976)。下表按每行从左到右列出精确有理端点，其中 $C_p$ 是 $\|V^{pp}\|$ 的上界, [$1009\le p\le1024$](https://github.com/the-omega-institute/trureturing-experiments/tree/ce0ab94084f1522993e0ec0d7a92591fef265265/experiments/cm-eleven-sector/p1009-1024)。 [$1025\le p\le1040$](https://github.com/the-omega-institute/trureturing-experiments/tree/a53bf032932cd5a5c106ea2a25a2e5368fe69986/experiments/cm-eleven-sector/p1025-1040)。
+
+**严格匹配目标的弱边界。** 令 $D=2^{20}$、$P=2^{28}$、$\delta_{11}=58443/524288$、$T_0=2057305236341/409600000000$。沿用完整余数行界 $H_p$ 和完整四次幂主界 $B_0$，定义
+
+$$
+\begin{aligned}
+\xi&=D(L_p/2-\delta_{11}-T_0),\qquad K=\lceil\xi\rceil-1,\\
+d_j&=2j^2-H_p,\qquad
+\mathcal A(j):=[d_j\ge0\ \land\ d_j^2\ge2B_0P^2].
+\end{aligned}
+$$
+
+取满足 $\mathcal A(k_p)$ 的最小非负整数。该条件最终成立；在 $d_j\ge0$ 后随非负整数 $j$ 单调。前述 Hermitian 范数论证给出 $C_p=k_p/D+\delta_{11}$，故在 $K\ge0$ 时精确地有
+
+$$
+L_p/2-C_p>T_0
+\quad\Longleftrightarrow\quad k_p<\xi
+\quad\Longleftrightarrow\quad k_p\le K
+\quad\Longleftrightarrow\quad d_K\ge0\ \land\ d_K^2\ge2B_0P^2.
+$$
+
+最后一步使用最小性与单调性；不能略去平方前的符号条件。这只刻画该无权供应界给出的端点，不刻画真实算子范数。行阈值取等号仍可能保留严格匹配裕量：在标量例子 $D=E=P=1$、$Q=R=1$、$H=0$、$B_0=2$、$L=4$、$\delta=T_0=0$ 中，$\xi=2$、$K=k=1$，且 $d_K^2=2B_0P^2=4$，而 $L/2-C=1>0$。这是一般边界例子，不是实际 CM 块；严格行余量是充分条件而非必要条件。
+
+在 $p=961$，原始参数为 $B_0=414875680011$、$H_p=2337268129881$、$k_p=11109838$，而目标整数为 $K=17185443$。[原始源码、完整行回执与精确核对](https://github.com/the-omega-institute/trureturing-experiments/tree/c4452bc580c5995470607e7ef5c8a6cc16b1942c/experiments/cm-eleven-sector/p961-976)保留全部 $90112$ 个目标行比较和 $253800448$ 个上三角条目的生产计算，以及 $9680$ 个首次平方与 $80$ 个四次幂条目的任意精度直接抽查；这些抽查不是独立完整重放。十六个首次平方界均未达到同一目标，原始四次幂界均达到；这不证明无权界最优，也不取消此前更强的加权证书。Gamma 正项首段、完整对数尾、独立五十项有余项界包围、全部带符号算术项、两个端点、乘积顺序及整数宽度保护保持不变。这是手工证书（`ARGUED`），尚非 Lean 验证。
+
+实际 $977\le p\le992$ 的十六块均有 $d_K>0$，每条标量行均满足 $2P^2\sum_j u_{ij}<d_K^2$；原始无权检验在 $m=1$、权重 $\mathbf1$ 时已通过，不作权重改进。$p=992$ 的参数为 $B_0=444941528005$、$H_p=2340925554160$、$k_p=11304110$、$K=17218734$。[原始源码、完整行回执与精确核对](https://github.com/the-omega-institute/trureturing-experiments/tree/79e25389cdbcfb5a363d9a4abdf0cefc0d09341f/experiments/cm-eleven-sector/p977-992)保存全部 $90112$ 个目标行比较、$253800448$ 个上三角条目的生产计算及 $9680$ 个首次平方、$80$ 个四次幂条目的独立任意精度抽查；这些抽查不是独立完整数值重放。首次平方界均未达到同一目标；这不证明无权界最优，也不取消此前更强的加权证书。完整 Gamma 尾、有余项界的独立包围、有符号项、两个有限端点、有序乘积和整数宽度保护均保留。本段是手工推导（`ARGUED`），尚非 Lean 验证。 [原始无权目标源码与回执 $993\le p\le1008$](https://github.com/the-omega-institute/trureturing-experiments/tree/9f03ec9939bbdbeee8c2da878537b490dad97a2f/experiments/cm-eleven-sector/p993-1008).
+
+**直接比较有理目标。** 上述整数根还可避免一次整数向上舍入。沿用同一 Hermitian 分解、$B_0,H_p\ge0$、$D,P>0$ 及系数误差，定义未舍入供应根。对任意有理数 $r=a/c$，有以下精确判据：
+
+$$
+\begin{aligned}
+\alpha_p&=\sqrt{\frac{H_p+\sqrt{2B_0P^2}}2},\qquad
+\|Q_p\|\le\alpha_p/D,\\
+r&=a/c,\quad c>0,\qquad Z=2a^2-H_pc^2,\\
+\alpha_p<r&\quad\Longleftrightarrow\quad
+a>0\ \land\ Z>0\ \land\ Z^2>2B_0P^2c^4,\\
+\alpha_p\le r&\quad\Longleftrightarrow\quad
+a\ge0\ \land\ Z\ge0\ \land\ Z^2\ge2B_0P^2c^4.
+\end{aligned}
+$$
+
+因为 $\alpha_p\ge0$，严格比较先要求 $r>0$。比较非负平方，$\alpha_p<r$ 等价于 $\sqrt{2B_0P^2}<2r^2-H_p$；右端必须为正，再比较非负平方并清去正分母 $c^4$ 即得第一条。弱比较的同样两步保留非负号与等号，得第二条；$a=0$ 恰在 $B_0=H_p=0$ 时获准。负号分支不能仅因平方很大而获准。对完整行最大值 $B_0=\max_i\sum_j u_{ij}$，最后一个比较等价于对每一完整行作同一比较；这些大整数使用任意精度，不沿用矩阵乘法的机器字宽。
+
+取 $r=D(L_p/2-\delta_{11}-T_0)$，严格判据恰好刻画未舍入端点 $L_p/2-\delta_{11}-\alpha_p/D>T_0$。弱判据只给该数值端点 $\ge T_0$；实际 CM 块另有完整 Gamma 界 $\tau_0(pT)>L_p$，因此真实匹配块裕量仍严格大于 $T_0$。不能将此写成数值端点本身严格大于 $T_0$。例如 $D=P=1$、$Q=R=[1]$、$B_0=2$、$H_p=0$、$r=1$ 时，$\alpha_p=r$，严格判据拒收，弱判据接收。这两条刻画供应界，拒收不反驳真实算子范数目标，也不给负向量；完整 Gamma 尾、跨块耦合与型定义域仍须各自证明。
+
+原整数判据等价于 $\lceil\alpha_p\rceil<r$，蕴含直接严格判据，反向则不成立。保留原分解的 Gaussian 整数例子 $D=P=E=1$、$Q=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$、$R=Q^2=2I$、$H_p=0$、$B_0=8$、$r=3/2$ 给出 $\alpha_p=\sqrt2$；整数目标 $K=1$ 拒收，而 $a=3,c=2,Z=18$ 给出 $324>256$，直接判据接收。此前已接收的证书全部保留。实际 $1009\le p\le1024$ 的原整数判据与直接有理判据均通过全部 $90112$ 行，因此此处没有新增获救块，也不声称范数供应界或运行时间有所改善。
+
+累加使用有符号 $128$ 位整数；转换前逐项核对 $0<a_i+w_i<2^{62}$，并以 $B_0\max_i v_i<2^{126}$ 控制每个非负部分和，整数行上界仍须小于 $2^{61}$。独立计算由完整保存矩阵重建全部 $90112$ 个初始权重，再由完整主界重建每行的 $a,v,\mathsf Uv$。将 $v$ 分成四个 $16$ 位段，每段先检查 $B_0(2^{16}-1)<2^{63}$，再以任意精度整数重组。另直接检查 $9680$ 个首次平方条目和 $80$ 个四次幂条目，覆盖两个端点。[原始源码、完整行回执与精确验收](https://gist.github.com/AlyciaBHZ/2550e5c4f93593458562d875555acea4/8a9697cab5783091e814f235375f97add6a8403d)区分完整 $253800448$ 个上三角条目的生产计算、完整行作用复核与独立乘积抽查；后两者不是第二次完整四次幂重放。全部 Gamma 端点保留正项首段、完整对数尾及独立有余项界的重新包围。这是手工证书（`ARGUED`），尚非 Lean 验证。
+
+第二次更新的正整数权重与行作用最大分别为 $92$ 与 $130$ 位，不能沿用有符号 $128$ 位累加。将权重逐分量展开为 $16$ 位非负数字，每段点积先检查 $B_0(2^{16}-1)<2^{63}$，再以任意精度整数精确重组。两次权重更新均不逐分量缩放或舍入；此前一次更新的 $2^{62}$、$2^{126}$ 保护保留。由完整主界重新计算全部 $90112$ 个第二次权重与行作用，另以任意精度整数直接核对 $192$ 条完整行作用。[原始源码与验收回执](https://gist.github.com/AlyciaBHZ/9cbb6b390bc9510880d168579b881c18/630baf9e4734ae9a793742a2b9a21d9862c12bac)保存完整 $253800448$ 个上三角条目的生产计算、完整行作用复核以及 $9680$ 个首次平方与 $80$ 个四次幂条目的直接抽查。它们不是第二次完整四次幂重放。全部 Gamma 端点保留正项首段、完整对数尾及独立有余项界的包围。这是手工证书（`ARGUED`），尚非 Lean 验证。
+
+全部十六个最小根都严格小于各自的一次更新根；第二次更新单独的收益为 $50104/1048576$ 至 $96522/1048576$。只在同一矩阵及同一 $H_p$ 上比较两次更新、一次更新、初始对角权重、无权四次判据与分步弦界；通用 Hermitian 与保守估计仍使用其原有的无权 $B_0$，更早的最小整数余数界保持原适用范围。
+
+**一族载波共用一个完整行包络。** 对非空有限载波集 $I$，保留每个 Hermitian 分解，设 $R_p^2$ 与 $U_p$ 的全部绝对行和分别不超过 $B_p/2$ 与 $H_p/2$，其中 $B_p,H_p\ge0$、$D,P>0$。对两种矩阵各用一次前文的复二次型行估计，权重均为一且 $a_i=\overline{x_i}$；Hermitian 对称给出所需的模对称及 $x^*R_p^2x=\|R_px\|^2$。取整族的行界最大值后，只须一个共同整数比较：
+
+$$
+\begin{aligned}
+U_p&=D^2Q_p^2-PR_p,\qquad B_*:=\max_{p\in I}B_p,\quad H_*:=\max_{p\in I}H_p,\\
+2\|R_px\|^2&\le B_*\|x\|^2,\qquad 2|x^*U_px|\le H_*\|x\|^2,\\
+d&:=2k^2-H_*\ge0,\qquad d^2\ge2B_*P^2,\qquad k\in\mathbb Z_{\ge0},\\
+(2P\|R_px\|)^2&\le2B_*P^2\|x\|^2\le d^2\|x\|^2,\\
+2D^2\|Q_px\|^2&\le2P\|x\|\|R_px\|+H_*\|x\|^2\le2k^2\|x\|^2.
+\end{aligned}
+$$
+
+第一处平方比较的两边均非负，故 $2P\|R_px\|\le d\|x\|$。在分解的二次型恒等式中取实部并用 Cauchy–Schwarz，得到最后一行；再次比较非负平方即有 $\|Q_px\|\le(k/D)\|x\|$，也包括 $x=0$。不同载波的矩阵没有相乘，也无需交换。若每个完整 Gamma 对角元严格大于 $L_*/2$，且 $\|V^{pp}-Q_p\|\le\delta_{11}$，则每个非零分量的匹配商严格大于 $L_*/2-\delta_{11}-k/D$。有限非零元组至少有一个非零分量，求和仍严格；对包含反射负载波与跨扇区耦合的整体只扣一次 $\ell_{11}$。这给出混合下界 $L_*/2-\delta_{11}-k/D-\ell_{11}$；不相加已经扣过跨块损失的子带下界。
+
+在 $1025\le p\le1040$ 上，$B_*=430990965801$ 与 $H_*=2359489123302$ 均来自 $p=1039$。取 $L_*=L_{1025}=43175957501/1000000000$：完整正 Gamma 级数及其积分尾在 $t=327680\cdot1025<1025T$ 给出严格下端点，而完整 Gamma 符号的单调性将其用于所有 $p\ge1025$；这里不假设算术范数或匹配端点单调。最小共同根为 $k=11215681$，故共同范数上界为 $11332567/1048576$，共同匹配端点为 $22078260559149/2048000000000$，一次扣除后为 $284187469117129/43008000000000>33/5$。固定目标 $T_0$ 的共同整数为 $K=17253049$，符号保护的四次判据通过。原始逐块端点仍较强：最小值在 $p=1039$，为 $884241757237/81920000000$，对应混合下界 $11390836796977/1720320000000>331/50$。共同包络损失恰为 $27132199/2000000000$；此例两个行极值同在最弱载波，故损失恰为该载波与左端点的 Gamma 下端点差的一半。全部十六对原始端点仍保留。
+
+共同包络会丢失载波间的相关信息。取 $D=P=1$，两个标量载波 $(Q_1,R_1,U_1)=(1,1,0)$、$(Q_2,R_2,U_2)=(1,0,1)$ 满足同一分解。各自精确供应界为 $(B_1,H_1)=(2,0)$、$(B_2,H_2)=(0,2)$，未舍入范数界均为一；但共同包络 $B_*=H_*=2$ 给出 $\alpha_*=\sqrt2>5/4$。因此逐块目标可以全部通过，而共同包络失败。这是抽象 Hermitian 供应界例子，不是原生 CM 舍入例子，也不反驳真实范数目标。此方法只复用完整行，不新增矩阵计算，不声称运行时间改善；无限载波并集仍须原 Gamma 加权型定义域、有限载波型核及完整跨块界。
+
+原始无权目标检验通过 $1025\le p\le1040$ 的全部 $90112$ 行；完整生产覆盖 $253800448$ 个上三角条目，另以任意精度独立抽查 $9680$ 个首次平方与 $80$ 个四次幂条目，包括内部和两个有限端点。这些抽查不是独立完整数值重放。全部 $322$ 个有符号项、三项原始修正、有序端点乘积、共轭相容的向零截断、乘积与累加前的整数宽度保护及任意精度四次判据均保留。每个 Gamma 下端点保留 $64$ 个正项、完整积分尾与独立的五十项有理对数余项界。 [原始源码、完整行回执与共同包络证明](https://github.com/the-omega-institute/trureturing-experiments/tree/a53bf032932cd5a5c106ea2a25a2e5368fe69986/experiments/cm-eleven-sector/p1025-1040)。这些是手工证书（`ARGUED`），尚非 Lean 验证。
+
+**用同一个加权判据保留每行的两类供应界。** 设有限非空指标集上的 $Q,R,U$ 都是 Hermitian 复矩阵，$D,P>0$，且 $D^2Q^2=PR+U$。设 $M$ 对称且逐项非负，$M_{ij}\ge2|(R^2)_{ij}|$，并令 $H_i\ge2\sum_j|U_{ij}|$。选定一个正权重向量 $w$ 及 $r\ge0$。若每行满足以下条件，则原复 Euclidean 范数中的 $\|Q\|\le r/D$：
+
+$$
+\begin{aligned}
+a_i&:=\sum_j M_{ij}w_j,\qquad d_i:=2r^2-H_i\ge0,\\
+d_i^2w_i&\ge2P^2a_i,\qquad
+c_i:=d_i/(2P)\ge0,\quad C:=\operatorname{diag}(c_i).
+\end{aligned}
+$$
+
+下式第一行由非负平方展开得到。乘以 $M_{ij}$ 后交换对称有限双重和。等价地，对 $R^2$ 使用前文所引冻结复二次型行估计，系数取 $a_i=\overline{x_i}$、缩放向量取 $w$、能量权重取 $c_i^2$；再对 $U$ 取单位缩放及能量权重 $H_i/2$。对每个复向量 $x$ 得到
+
+$$
+\begin{aligned}
+2|x_i||x_j|&\le(w_j/w_i)|x_i|^2+(w_i/w_j)|x_j|^2,\\
+\|Rx\|^2&\le\frac12\sum_i(a_i/w_i)|x_i|^2\le\|Cx\|^2,\\
+\operatorname{Re}(x^*Ux)&\le\sum_i(H_i/2)|x_i|^2.
+\end{aligned}
+$$
+
+为证 $R\le C$，反设 $C-R$ 有负特征值 $\mu<0$ 及非零特征向量 $v$。于是 $Rv=Cv-\mu v$，且
+
+$$
+\|Rv\|^2-\|Cv\|^2
+=\mu^2\|v\|^2-2\mu\sum_i c_i|v_i|^2>0.
+$$
+
+这与 $\|Rv\|\le\|Cv\|$ 矛盾。不要求 $R,U,C$ 交换。精确 Hermitian 分解给出
+
+$$
+\begin{aligned}
+D^2\|Qx\|^2
+&=P\operatorname{Re}(x^*Rx)+\operatorname{Re}(x^*Ux)\\
+&\le\sum_i(Pc_i+H_i/2)|x_i|^2=r^2\|x\|^2.
+\end{aligned}
+$$
+
+比较非负平方即得结论，包括 $x=0$；空指标集另为平凡情形。允许 $d_i=0$：判据迫使 $a_i=0$，再由 $M\ge0,w>0$ 得到 $M$ 的整行均为零。对整数原生供应量及正整数权重，有理目标可完全用整数表示：
+
+$$
+z_i:=2n^2-H_i e^2\ge0,\qquad
+z_i^2w_i\ge2P^2e^4a_i,\qquad r=n/e,\quad n\ge0,\ e>0.
+$$
+
+两项符号保护都不可删。须先固定权重再检验完整判据，不能逐坐标混取不同证书的最小值。这些辅助 Schur 权重不改变向量范数或全局 Gamma 型定义域。全一权重恢复成对供应界 $D^2\|Q\|^2\le\max_i[H_i/2+P\sqrt{B_i/2}]$，其中 $B_i=\sum_jM_{ij}$；再对两类行分别取最大值即恢复原矩形界。对固定证书，最小获准整数是各行最小根的最大值。允许弱等号；拒收既不给真实范数下界，也不给负向量。
+
+恢复出的全一权重行界在抽象供应类中是锐的：取 $R=\operatorname{diag}(\sqrt{B_i/2})$、$U=\operatorname{diag}(H_i/2)$、$Q=D^{-1}\operatorname{diag}(\sqrt{P\sqrt{B_i/2}+H_i/2})$ 即取到最大值；这不声称实际截断与 Toeplitz 约束下也锐。严格改进的精确例子为 $D=P=1,Q=I_2,R=\operatorname{diag}(0,1),U=\operatorname{diag}(1,0)$。两行供应对为 $(B,H)=(0,2),(2,0)$，成对判据接收 $k=1=\|Q\|$，原矩形包络却要求 $k=2$。
+
+在实际 CM 块中，$Q=Q_{\rm int}/D$、$D=2^{20}$、$P=2^{28}$，而本证明的 $R=\operatorname{trunc}(Q_{\rm int}^2/P)$ 是整数矩阵；物理归一化后的舍入平方为 $R/E$，其中 $E=4096$、$D^2=PE$。完整四次幂行供应界控制的是 $R^2$，不能误当成 $(R/E)^2$。向零截断与共轭相容，故 $R,U=Q_{\rm int}^2-PR$ 都是 Hermitian。原始 `fourth_rows` 与 `residue_rows` 共享索引 $11i+s$，须逐行配对，不能分别排序。该后处理不生成新矩阵或新行。
+
+系数与复乘积用有符号 $64$ 位整数，首次平方行和用 $128$ 位整数；四次幂阶段的检查 $8n^2M_R^2<2^{61}$ 也覆盖完整弦上界行和，其中 $n=5632$，$M_R$ 是 $R_p$ 分量的最大绝对值。这里始终使用复 Euclidean 算子范数；最后的向上舍入由整数平方不等式核对。所有一千零八十七个完整四次幂合计覆盖 $6121984$ 个标量行与 $17242567936$ 个上三角条目，乘法、端点更新与行和均先核对整数范围。另以任意精度整数独立核对 $657635$ 个首次平方条目及 $5435$ 个四次幂条目，包括内部及两端；这些独立条目检查补充而不替代完整行和计算。表中最小匹配下界出现在 $p=3$，其回执给出 $B_3=418788713682$、$r_3=457597$，从而 $\min_{2\le p\le1088}(L_p/2-C_p)=L_3/2-C_3=2057305236341/409600000000$，且 $L_3/2-C_3-149240179/125000000=7679543057719/2048000000000>0$。
+
+取 $C_p^{\rm pair}=k_{{\rm pair},p}/D+\delta_{11}$，并保留原始 $C_p$。真实 Gamma 对角严格大于 $L_p/2$，故真实匹配商严格大于 $L_p/2-C_p^{\rm pair}$。也可直接取 $r=D(L_p/2-\delta_{11}-T_0)>0$，逐行核对相同四次条件；其弱等号仍保留真实匹配商的严格性，但不使数值端点自动严格。对有限载波族取最小端点、共轭反射后，只对整个向量扣除一次 $\ell_{11}$。无限闭合仍需原 Gamma 加权型定义域与有限载波型核。
+
+**同一目标的相对供应量余裕。** 固定非空有限载波族及每个 $r_p=D(L_p/2-\delta_{11}-T_0)>0$，将同址供应界同时放宽为 $sB_{p,i},sH_{p,i}$，其中 $s\ge1$ 无量纲。这是供应界的比较，不预设实际矩阵的误差模型。写 $r_p=n_p/d_p$、$s=u/v$，其中 $n_p,d_p,u,v$ 都为正整数。成对判据恰好等价于以下两个整数比较：
+
+$$
+\begin{aligned}
+z_{p,i}&:=2n_p^2v-H_{p,i}u d_p^2\ge0,\\
+z_{p,i}^2&\ge2P^2B_{p,i}u v d_p^4.
+\end{aligned}
+$$
+
+证明只需将 $2r_p^2-sH_{p,i}\ge0$ 与其平方比较同时乘以正分母；符号保护不能删除。等价的标量供应界为 $sH_{p,i}/2+P\sqrt{sB_{p,i}/2}\le r_p^2$，它关于 $s$ 连续且单调。若 $s=1$ 获准，且至少一项供应量为正，有限族的共同获准集就是闭区间 $[1,s_{\max}]$，右端有限。每个载波先分别取 $B_{p,*}=\max_iB_{p,i}$、$H_{p,*}=\max_iH_{p,i}$ 得到矩形包络，其获准集包含于成对集；在基线也获准时，$s_{\rm rect}\le s_{\max}$。
+
+对每个固定 $s$，抽象供应类中的锐性由对角矩阵 $R_{ii}=\sqrt{sB_i/2}$、$U_{ii}=sH_i/2$、$Q_{ii}=\sqrt{PR_{ii}+U_{ii}}/D$ 实现。不同 $s$ 的这些矩阵不构成实际固定截断或 Toeplitz 矩阵的扰动路径，也不证明其真实容差。供应判据拒收不提供实际负向量；阈值等号只给弱范数界，真实匹配的严格性仍由单独严格的完整 Gamma 下界提供。
+
+对 $1041\le p\le1056$，原始无权界全部通过固定目标；最弱载波 $p=1041$ 的匹配端点为 $137594311347/12800000000$，混合下界为 $7071522087523/1075200000000>657/100$。同一完整行的成对判据给出 $k_{{\rm pair},1041}=11262228<11264266$、$C_{1041}^{\rm pair}=5689557/524288$；最弱载波仍为 $p=1041$，匹配端点为 $2201907028427/204800000000$，一次扣除后为 $28294447334467/4300800000000>3289/500$。改进恰为 $1019/524288$。下表保留全部原根并单列成对根；原始端点表及更强历史子带不改写，完整前缀仍严格大于 $17/20$。
+
+| $p$ | $k_p$ | $k_{{\rm pair},p}$ |
+| ---: | ---: | ---: |
+| $1041$ | $11264266$ | $11262228$ |
+| $1042$ | $10857099$ | $10854624$ |
+| $1043$ | $11243178$ | $11241149$ |
+| $1044$ | $10990712$ | $10988446$ |
+| $1045$ | $11193088$ | $11190577$ |
+| $1046$ | $10918192$ | $10915789$ |
+| $1047$ | $10679549$ | $10677217$ |
+| $1048$ | $10855368$ | $10852998$ |
+| $1049$ | $11013895$ | $11011566$ |
+| $1050$ | $10778927$ | $10776926$ |
+| $1051$ | $10826976$ | $10824822$ |
+| $1052$ | $10757430$ | $10755323$ |
+| $1053$ | $10722376$ | $10720165$ |
+| $1054$ | $10950166$ | $10948039$ |
+| $1055$ | $10972558$ | $10970586$ |
+| $1056$ | $10831062$ | $10828553$ |
+| $1057$ | $10827419$ | $10825371$ |
+| $1058$ | $10828168$ | $10825565$ |
+| $1059$ | $10735866$ | $10733594$ |
+| $1060$ | $11268719$ | $11266420$ |
+| $1061$ | $11149246$ | $11146550$ |
+| $1062$ | $10767090$ | $10764921$ |
+| $1063$ | $10866496$ | $10864607$ |
+| $1064$ | $10833801$ | $10831275$ |
+| $1065$ | $10877328$ | $10875024$ |
+| $1066$ | $10980656$ | $10978531$ |
+| $1067$ | $10653627$ | $10650885$ |
+| $1068$ | $10920781$ | $10918612$ |
+| $1069$ | $10991337$ | $10989536$ |
+| $1070$ | $11127949$ | $11125516$ |
+| $1071$ | $10811659$ | $10809223$ |
+| $1072$ | $10917545$ | $10914857$ |
+
+全部 $90112$ 个完整四次幂行及同址余数行通过成对检验，并核对每个前一整数的拒收。原始生产覆盖 $253800448$ 个上三角条目，另以任意精度独立抽查 $9680$ 个首次平方与 $80$ 个四次幂条目；这些抽查不是独立完整重放。全部 $322$ 个带符号项、三项本原修正、两个有限端点、有序乘积、复弦上界及整数宽度保护保留。每个 Gamma 下端点保留 $64$ 个正项、完整积分尾与独立五十项有理对数余项界。成对后处理另通过 $2767$ 项精确诊断；有限 Hermitian 证明已作数学与源码评审，但尚未编译为 Lean，实际区间、矩阵行与 Gamma 供应界仍须分别形式化。 [原始源码、完整行回执与成对行证明](https://github.com/the-omega-institute/trureturing-experiments/tree/c3598606ba53ba90ec122d92e0db8e8d825eee1b/experiments/cm-eleven-sector/p1041-1056)。本段是手工论证（`ARGUED`），尚非 Lean 验证。
+
+在 $1057\le p\le1072$ 上，全部原始无权目标检验通过；最弱载波 $p=1060$ 的原始匹配端点为 $22043434968583/2048000000000$，一次扣除后为 $283456131715243/43008000000000>659/100$。同址成对行给出匹配端点 $11023962601479/1024000000000$ 及混合下界 $141775213318559/21504000000000>824/125$，最弱载波仍为 $p=1060$，带下界精确提高 $2299/1048576$。表中续列全部十六个原根与成对根；原始端点及历史更强子带均保留。
+
+对同一 $1057\le p\le1072$ 载波族及固定 $T_0$，完整逐行整数比较给出
+
+$$
+\begin{aligned}
+\frac{23264092561}{4294967296}&\le s_{\max}<\frac{11632046281}{2147483648},\\
+\frac{2902734219}{536870912}&\le s_{\rm rect}<\frac{23221873753}{4294967296},\\
+s_{\max}-s_{\rm rect}&>\frac{5277351}{536870912}.
+\end{aligned}
+$$
+
+两个夹界的宽度都是 $1/4294967296$；成对上端首次拒收于 $p=1060$、从零计数的标量行 $5625$。全部 $90112$ 对完整行参与，两个边界因子的直接有理比较共核对 $180256$ 次，另作有限范围的独立边界与端点复核。这些后处理不生成新矩阵。原始生产覆盖 $253800448$ 个上三角条目；独立任意精度直接乘积仅抽查 $9680$ 个首次平方与 $80$ 个四次幂条目，包括两端，不能称作独立完整重放。全部 $322$ 个带符号项、三项本原修正、有序乘积、复弦和整数宽度保护保留。每个 Gamma 下端点保留 $64$ 个正项、完整积分尾及独立五十项有理对数余项界。相对因子判据与实际供应界仍须分别形式化；本段为手工推导（`ARGUED`），尚未编译为 Lean。 [原始源码、完整行回执与相对供应量证明](https://github.com/the-omega-institute/trureturing-experiments/tree/be4d4e175e4da06f48ef564bab7ffe01346a068c/experiments/cm-eleven-sector/p1057-1072)。
+
+**严格比较可行性与弱范数验收须区分。** 对正 $d_i$，逐行缩放后应用[前附录](appendix-b-cm-five-sector.md)的有限非负矩阵多项式判据，而不先取共同阈值：
+
+$$
+\begin{aligned}
+\theta_i&:=d_i^2/(2P^2)>0,\quad\Theta:=\operatorname{diag}(\theta_i),\quad A:=\Theta^{-1}M,\\
+\exists w>0:\ Mw<\Theta w
+&\quad\Longleftrightarrow\quad\exists m\ge1:\ A^m\mathbf1<\mathbf1\\
+&\quad\Longleftrightarrow\quad L:=\Theta-M\text{ is positive definite}.
+\end{aligned}
+$$
+
+第一项等价只需注意 $Mw<\Theta w$ 恰为 $Aw<w$；原望远镜证明在反向给出 $w=\sum_{j=0}^{m-1}A^j\mathbf1\ge\mathbf1$。若 $A=G/q$，$G$ 为整数矩阵、$q$ 为正整数，取 $v_m=\sum_{j=0}^{m-1}q^{m-1-j}G^j\mathbf1$，则 $(qI-G)v_m=q^m\mathbf1-G^m\mathbf1$。共同分母可能很大，不声称运行时间收益。
+
+第二项等价的正向由加权对称行界给出：$x\ne0$ 时，$x^{\mathsf T}Lx\ge\sum_i(\theta_i-(Mw)_i/w_i)x_i^2>0$。反之，正定性使 $L$ 可逆，解 $Lw=\mathbf1$。令 $u_i=\max(-w_i,0)$、$v_i=\max(w_i,0)$，则 $w=v-u$ 且支撑不交。非正的非对角元给出 $u^{\mathsf T}Lv\le0$。若 $u\ne0$，则 $0\le u^{\mathsf T}\mathbf1=u^{\mathsf T}Lv-u^{\mathsf T}Lu<0$，矛盾。故 $w\ge0$。若 $w_i=0$，第 $i$ 个方程左侧为 $-\sum_{j\ne i}M_{ij}w_j\le0$，仍矛盾。因此 $w>0$ 且 $Mw=\Theta w-\mathbf1<\Theta w$。有理数据给出有理解，共同正数缩放后得到整数权重。这里只用一个有理线性系统，不用 Perron 理论或交换假设。
+
+零阈值须直接按零行处理。严格可行性中的正定不能换成正半定：Laplacian 边界可能仅有弱证书 $L\mathbf1=0$。同样，$A=I$ 有弱可行权重，但每个多项式残量都为零。单个次数失败不能定论。取 $M=\left(\begin{smallmatrix}0&4\\4&0\end{smallmatrix}\right)$、$\theta=(1,25)$，$A\mathbf1=(4,4/25)$ 失败，而 $A^2\mathbf1=(16/25,16/25)<\mathbf1$；权重 $w=(5,29/25)$ 可行。整数形式 $q=25,G=\left(\begin{smallmatrix}0&100\\4&0\end{smallmatrix}\right),v_2=(125,29)$ 给出残量 $(225,225)>0$。
+
+对偶障碍为 $y\ge0,y\ne0$ 且 $M^{\mathsf T}y\ge\Theta y$；将任意严格行不等式乘以 $y$ 即矛盾。它只排除比较证书。在三维中，$R=3I-J$、$Q^2=R$ 满足 $\|Q\|^2=3$，而 $M=2|R^2|$ 的行和为 $24$。取 $H=0,r=9/5$，则 $\theta=2r^4<24$，在正权重的最小坐标处连弱证书也被排除，尽管 $3<r^2$。这不给原生 CM 矩阵的负向量。
+
+更高次多项式需要新的完整矩阵作用。令 $J$ 为全一矩阵，$v=(1,-2,1)$、$w=(1,2,3)$、$M_\pm=4J\pm vv^{\mathsf T}$。这两个对称非负矩阵有相同的 $M_\pm\mathbf1=12\mathbf1$ 与 $M_\pm w=24\mathbf1$。但取 $\Theta=\operatorname{diag}(1,2,3)$，两者的 $(\Theta^{-1}M_\pm)^2\mathbf1$ 相差 $8\Theta^{-1}v$。已存行总量及一次加权作用不足以确定更高次数。
+
+**相同权重可进一步加强成对判据。** 取 $D=P=1$、$R=\left(\begin{smallmatrix}1&2\\2&4\end{smallmatrix}\right)$、$U=\operatorname{diag}(1/2,0)$、$Q=(R+U)^{1/2}$。则 $M=\left(\begin{smallmatrix}10&20\\20&40\end{smallmatrix}\right)$、$H=(1,0)$，对角规则给出 $w=(3,5)$、$Mw=(130,260)$。在 $r=7/3$ 时，$d=(89/9,98/9)$ 通过加权成对判据。全一权重因 $(98/9)^2<120$ 失败；取共同加权比值 $52$ 与共同余数 $1$ 又因 $(89/9)^2<104$ 失败。这是抽象 Hermitian 例子，不是原生 CM 载波。仍须保留全一后备：[对角权重反例](appendix-b-cm-five-sector.md)的无权最大值为 $8$、对角加权最大值为 $10$；在 $H=0,r=29/20$ 时只有全一证书通过。
+
+对 $1073\le p\le1088$，下表分别保留原无权、全一成对及对角加权成对根。新选根取两个完整成对证书的最小值；本段十六块均由对角证书胜出。这只断言固定证书的最小根，不断言在全部正权重中最优。原始与加权带均在 $p=1080$ 最弱：原始下界为 $282796523440057/43008000000000>657/100$，全一成对下界为 $8839830505451/1344000000000$，加权下界为 $77599876465483/10752000000000>36/5$。相对原始及全一成对界的精确收益分别为 $672987/1048576$、$167771/262144$。所有原端点和更强历史子带均保留；前缀仍为 $>17/20$。
+
+| $p$ | $k_p$ | $k_{{\rm pair},p}$ | $k_{{\rm weighted},p}$ |
+| ---: | ---: | ---: | ---: |
+| $1073$ | $10691020$ | $10688315$ | $10086930$ |
+| $1074$ | $10977862$ | $10975853$ | $10183078$ |
+| $1075$ | $10889926$ | $10887862$ | $10156723$ |
+| $1076$ | $10598265$ | $10596164$ | $9991739$ |
+| $1077$ | $10760945$ | $10758635$ | $10284832$ |
+| $1078$ | $10822329$ | $10820052$ | $10287061$ |
+| $1079$ | $10675142$ | $10672842$ | $10195238$ |
+| $1080$ | $11304401$ | $11302498$ | $10631414$ |
+| $1081$ | $10588070$ | $10585861$ | $10007505$ |
+| $1082$ | $10939964$ | $10937950$ | $10462075$ |
+| $1083$ | $10880176$ | $10878035$ | $10147544$ |
+| $1084$ | $10772013$ | $10769604$ | $10298760$ |
+| $1085$ | $10860035$ | $10857921$ | $10216036$ |
+| $1086$ | $10926606$ | $10924438$ | $10346484$ |
+| $1087$ | $11166409$ | $11164385$ | $10593862$ |
+| $1088$ | $10755721$ | $10753739$ | $10232702$ |
+
+生成器在同一次上三角四次幂遍历前，先构造 $w_i=\max(1,\lceil\sqrt{\sum_j|R_{ij}|^2}\rceil)$。这新增一次对角乘积遍历，不另算完整矩阵乘积。全部 $90112$ 个原始与加权行、$253800448$ 个上三角条目均保留，余数行的配对索引不变。有符号 $128$ 位累加前，检查完整保守行界乘最大权重小于 $2^{126}$；原有符号 $64$ 位乘积保护保留。Python 从保存矩阵独立重建每个对角权重。任意精度独立乘积抽查 $9680$ 个首次平方与 $80$ 个四次幂条目，包括两端；这些不是独立完整重放。全部 $322$ 个带符号项、本原修正、有序端点与完整 Gamma 尾均保留。[原始源码、完整行回执与统一证明](https://github.com/the-omega-institute/trureturing-experiments/tree/7334b560c14eff642bb0cb7dc2e1962e9c5cf16b/experiments/cm-eleven-sector/p1073-1088)包含 $11872$ 项精确有限诊断断言。一般 Hermitian 证明、严格比较化简及原生供应界仍属手工推导，尚未编译为 Lean；不声称执行原生逆解或完成权重最优化。
 
 | $p$ | $L_p$ | $C_p$ | $p$ | $L_p$ | $C_p$ |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -400,5 +637,161 @@
 | $779$ | $42627083809/1000000000$ | $676819/65536$ | $780$ | $42629649557/1000000000$ | $5570521/524288$ |
 | $781$ | $42632212017/1000000000$ | $5497697/524288$ | $782$ | $42634771199/1000000000$ | $11125337/1048576$ |
 | $783$ | $4263732711/100000000$ | $5518293/524288$ | $784$ | $21319939879/500000000$ | $85465/8192$ |
+| $785$ | $42642429153/1000000000$ | $356021/32768$ | $786$ | $21322487651/500000000$ | $10924949/1048576$ |
+| $787$ | $21323759107/500000000$ | $10868097/1048576$ | $788$ | $42650057897/1000000000$ | $681983/65536$ |
+| $789$ | $42652594359/1000000000$ | $11201033/1048576$ | $790$ | $42655127609/1000000000$ | $11074645/1048576$ |
+| $791$ | $42657657653/1000000000$ | $11089505/1048576$ | $792$ | $42660184501/1000000000$ | $2738777/262144$ |
+| $793$ | $42662708161/1000000000$ | $11048979/1048576$ | $794$ | $266657679/6250000$ | $10942407/1048576$ |
+| $795$ | $42667745947/1000000000$ | $11223303/1048576$ | $796$ | $42670260089/1000000000$ | $10985739/1048576$ |
+| $797$ | $1706910843/40000000$ | $10971319/1048576$ | $798$ | $42675278913/1000000000$ | $10944663/1048576$ |
+| $799$ | $42677783609/1000000000$ | $5402415/524288$ | $800$ | $42680285173/1000000000$ | $5569217/524288$ |
+| $801$ | $10670695903/250000000$ | $10992455/1048576$ | $802$ | $42685278933/1000000000$ | $11654711/1048576$ |
+| $803$ | $21343885573/500000000$ | $5349263/524288$ | $804$ | $1334070633/31250000$ | $11453133/1048576$ |
+| $805$ | $1334148321/31250000$ | $2777573/262144$ | $806$ | $42695229203/1000000000$ | $10982911/1048576$ |
+| $807$ | $21348854527/500000000$ | $10954315/1048576$ | $808$ | $8540037167/200000000$ | $10747727/1048576$ |
+| $809$ | $1334458111/31250000$ | $5544153/524288$ | $810$ | $42705130213/1000000000$ | $10956767/1048576$ |
+| $811$ | $21353798913/500000000$ | $11070051/1048576$ | $812$ | $21355031199/500000000$ | $5519091/524288$ |
+| $813$ | $42712523937/1000000000$ | $11182115/1048576$ | $814$ | $854299649/20000000$ | $10955863/1048576$ |
+| $815$ | $5339679743/125000000$ | $1358303/131072$ | $816$ | $10679972607/250000000$ | $2775625/262144$ |
+| $817$ | $42722339907/1000000000$ | $1370399/131072$ | $818$ | $42724786391/1000000000$ | $5573569/524288$ |
+| $819$ | $8545445977/200000000$ | $11185765/1048576$ | $820$ | $21364835199/500000000$ | $11217815/1048576$ |
+| $821$ | $42732107937/1000000000$ | $11084305/1048576$ | $822$ | $10683635627/250000000$ | $707609/65536$ |
+| $823$ | $42736974119/1000000000$ | $1382279/131072$ | $824$ | $42739402777/1000000000$ | $11136425/1048576$ |
+| $825$ | $4274182849/100000000$ | $11090985/1048576$ | $826$ | $8548850253/200000000$ | $5628189/524288$ |
+| $827$ | $10686667777/250000000$ | $5539631/524288$ | $828$ | $21374544013/500000000$ | $5458611/524288$ |
+| $829$ | $10687875507/250000000$ | $5592531/524288$ | $830$ | $42753913119/1000000000$ | $694465/65536$ |
+| $831$ | $42756321307/1000000000$ | $11096769/1048576$ | $832$ | $42758726599/1000000000$ | $2769283/262144$ |
+| $833$ | $21380564501/500000000$ | $2848281/262144$ | $834$ | $21381764261/500000000$ | $5576981/524288$ |
+| $835$ | $42765925167/1000000000$ | $11101645/1048576$ | $836$ | $1336509967/31250000$ | $5523507/524288$ |
+| $837$ | $42770709859/1000000000$ | $698091/65536$ | $838$ | $42773097919/1000000000$ | $1370153/131072$ |
+| $839$ | $42775483131/1000000000$ | $11156127/1048576$ | $840$ | $42777865501/1000000000$ | $2723203/262144$ |
+| $841$ | $21390122519/500000000$ | $5816725/524288$ | $842$ | $21391310873/500000000$ | $2815543/262144$ |
+| $843$ | $21392497817/500000000$ | $2719127/262144$ | $844$ | $42787366707/1000000000$ | $5607487/524288$ |
+| $845$ | $10697433743/250000000$ | $11203999/1048576$ | $846$ | $42792100437/1000000000$ | $11032847/1048576$ |
+| $847$ | $42794463107/1000000000$ | $11149657/1048576$ | $848$ | $42796822989/1000000000$ | $2754345/262144$ |
+| $849$ | $4279918009/100000000$ | $2820877/262144$ | $850$ | $42801534417/1000000000$ | $11032335/1048576$ |
+| $851$ | $1712155439/40000000$ | $2754485/262144$ | $852$ | $42806234771/1000000000$ | $5475675/524288$ |
+| $853$ | $42808580813/1000000000$ | $2755243/262144$ | $854$ | $8562184821/200000000$ | $5472251/524288$ |
+| $855$ | $8562652931/200000000$ | $10995647/1048576$ | $856$ | $4281560247/100000000$ | $43301/4096$ |
+| $857$ | $8563587511/200000000$ | $11105479/1048576$ | $858$ | $42820269917/1000000000$ | $10974933/1048576$ |
+| $859$ | $21411299781/500000000$ | $5485611/524288$ | $860$ | $1338278953/31250000$ | $2735219/262144$ |
+| $861$ | $21413625363/500000000$ | $11067629/1048576$ | $862$ | $42829572259/1000000000$ | $1374397/131072$ |
+| $863$ | $428318911/10000000$ | $11095859/1048576$ | $864$ | $8566841451/200000000$ | $10971035/1048576$ |
+| $865$ | $42836520731/1000000000$ | $10881949/1048576$ | $866$ | $8567766307/200000000$ | $2738171/262144$ |
+| $867$ | $42841139671/1000000000$ | $11004845/1048576$ | $868$ | $42843445147/1000000000$ | $10866671/1048576$ |
+| $869$ | $167366203/3906250$ | $11091143/1048576$ | $870$ | $42848048141/1000000000$ | $11177449/1048576$ |
+| $871$ | $42850345671/1000000000$ | $2708739/262144$ | $872$ | $8570528113/200000000$ | $5605487/524288$ |
+| $873$ | $42854932829/1000000000$ | $11009127/1048576$ | $874$ | $42857222469/1000000000$ | $5514405/524288$ |
+| $875$ | $4285950949/100000000$ | $2774589/262144$ | $876$ | $42861793899/1000000000$ | $2758381/262144$ |
+| $877$ | $21432037851/500000000$ | $5599017/524288$ | $878$ | $8573270981/200000000$ | $10935205/1048576$ |
+| $879$ | $42868631513/1000000000$ | $11074619/1048576$ | $880$ | $42870905533/1000000000$ | $5491629/524288$ |
+| $881$ | $42873176969/1000000000$ | $11121413/1048576$ | $882$ | $4287544583/100000000$ | $11071361/1048576$ |
+| $883$ | $42877712119/1000000000$ | $1375745/131072$ | $884$ | $42879975843/1000000000$ | $2719697/262144$ |
+| $885$ | $2680139813/62500000$ | $5428879/524288$ | $886$ | $42884495619/1000000000$ | $5490351/524288$ |
+| $887$ | $21443375841/500000000$ | $11019667/1048576$ | $888$ | $10722251301/250000000$ | $10863799/1048576$ |
+| $889$ | $42891256189/1000000000$ | $5730463/524288$ | $890$ | $42893504643/1000000000$ | $11107593/1048576$ |
+| $891$ | $42895750573/1000000000$ | $10906265/1048576$ | $892$ | $42897993983/1000000000$ | $11141085/1048576$ |
+| $893$ | $42900234879/1000000000$ | $10960297/1048576$ | $894$ | $10725618317/250000000$ | $5593533/524288$ |
+| $895$ | $21452354577/500000000$ | $5397063/524288$ | $896$ | $2681683909/62500000$ | $5598937/524288$ |
+| $897$ | $21454586721/500000000$ | $5593981/524288$ | $898$ | $21455700927/500000000$ | $5476651/524288$ |
+| $899$ | $42913627787/1000000000$ | $10775393/1048576$ | $900$ | $10728962811/250000000$ | $2712149/262144$ |
+| $901$ | $42918072233/1000000000$ | $2774555/262144$ | $902$ | $21460145379/500000000$ | $5463653/524288$ |
+| $903$ | $5365313353/125000000$ | $2720819/262144$ | $904$ | $21462360219/500000000$ | $5412557/524288$ |
+| $905$ | $8585386321/200000000$ | $5386895/524288$ | $906$ | $4292914033/100000000$ | $5498469/524288$ |
+| $907$ | $21465673309/500000000$ | $10848921/1048576$ | $908$ | $1717342019/40000000$ | $5572039/524288$ |
+| $909$ | $21467875953/500000000$ | $1350295/131072$ | $910$ | $42937950917/1000000000$ | $2806535/262144$ |
+| $911$ | $5367518439/125000000$ | $11117975/1048576$ | $912$ | $21471170849/500000000$ | $5550377/524288$ |
+| $913$ | $42944533479/1000000000$ | $10747705/1048576$ | $914$ | $42946722861/1000000000$ | $5337009/524288$ |
+| $915$ | $5368613731/125000000$ | $5193713/524288$ | $916$ | $42951094447/1000000000$ | $1291075/131072$ |
+| $917$ | $21476638331/500000000$ | $5162133/524288$ | $918$ | $42955456499/1000000000$ | $637999/65536$ |
+| $919$ | $21478816981/500000000$ | $5217049/524288$ | $920$ | $21479904529/500000000$ | $5113847/524288$ |
+| $921$ | $4296198179/100000000$ | $1289405/131072$ | $922$ | $8592830433/200000000$ | $10361717/1048576$ |
+| $923$ | $42966320187/1000000000$ | $10444373/1048576$ | $924$ | $42968485861/1000000000$ | $10499705/1048576$ |
+| $925$ | $42970649193/1000000000$ | $10329189/1048576$ | $926$ | $42972810187/1000000000$ | $10266751/1048576$ |
+| $927$ | $42974968849/1000000000$ | $10335227/1048576$ | $928$ | $42977125183/1000000000$ | $10692919/1048576$ |
+| $929$ | $8595855839/200000000$ | $9852085/1048576$ | $930$ | $4298143089/100000000$ | $4872539/524288$ |
+| $931$ | $2686473767/62500000$ | $625457/65536$ | $932$ | $42985727347/1000000000$ | $5123575/524288$ |
+| $933$ | $42987872119/1000000000$ | $2491187/262144$ | $934$ | $21495007297/500000000$ | $5004047/524288$ |
+| $935$ | $5374019347/125000000$ | $4971119/524288$ | $936$ | $42994292671/1000000000$ | $9864045/1048576$ |
+| $937$ | $21498214141/500000000$ | $9877419/1048576$ | $938$ | $2687410101/62500000$ | $9752465/1048576$ |
+| $939$ | $10750173169/250000000$ | $10113577/1048576$ | $940$ | $10750705367/250000000$ | $311935/32768$ |
+| $941$ | $43004947997/1000000000$ | $2506571/262144$ | $942$ | $43007072267/1000000000$ | $4867763/524288$ |
+| $943$ | $43009194283/1000000000$ | $5010713/524288$ | $944$ | $860226281/20000000$ | $2469669/262144$ |
+| $945$ | $43013431573/1000000000$ | $4895037/524288$ | $946$ | $5376943357/125000000$ | $9695871/1048576$ |
+| $947$ | $84018867/1953125$ | $9848279/1048576$ | $948$ | $21509885361/500000000$ | $4875083/524288$ |
+| $949$ | $8604375863/200000000$ | $9782785/1048576$ | $950$ | $43023985687/1000000000$ | $4887263/524288$ |
+| $951$ | $43026089843/1000000000$ | $9635619/1048576$ | $952$ | $43028191787/1000000000$ | $77281/8192$ |
+| $953$ | $1721211661/40000000$ | $9878917/1048576$ | $954$ | $43032389061/1000000000$ | $4945189/524288$ |
+| $955$ | $43034484399/1000000000$ | $9696763/1048576$ | $956$ | $5379572193/125000000$ | $2432603/262144$ |
+| $957$ | $43038668501/1000000000$ | $9778977/1048576$ | $958$ | $21520378637/500000000$ | $9703939/1048576$ |
+| $959$ | $43042843867/1000000000$ | $4884101/524288$ | $960$ | $43044928287/1000000000$ | $2410093/262144$ |
+| $961$ | $5380876317/125000000$ | $2806681/262144$ | $962$ | $43049090619/1000000000$ | $2753775/262144$ |
+| $963$ | $43051168541/1000000000$ | $10824315/1048576$ | $964$ | $43053244307/1000000000$ | $2795765/262144$ |
+| $965$ | $269095737/6250000$ | $11033709/1048576$ | $966$ | $21528694693/500000000$ | $11019801/1048576$ |
+| $967$ | $43059458709/1000000000$ | $2798263/262144$ | $968$ | $10765381473/250000000$ | $10870491/1048576$ |
+| $969$ | $43063590941/1000000000$ | $696723/65536$ | $970$ | $43065653861/1000000000$ | $10879005/1048576$ |
+| $971$ | $21533857327/500000000$ | $10771965/1048576$ | $972$ | $43069773327/1000000000$ | $11171793/1048576$ |
+| $973$ | $21535914941/500000000$ | $10991803/1048576$ | $974$ | $1722955373/40000000$ | $5497121/524288$ |
+| $975$ | $2153796833/50000000$ | $11151409/1048576$ | $976$ | $4307798689/100000000$ | $5505231/524288$ |
+| $977$ | $21540017511/500000000$ | $11103275/1048576$ | $978$ | $21541040529/500000000$ | $10857659/1048576$ |
+| $979$ | $43084125003/1000000000$ | $10880939/1048576$ | $980$ | $43086166861/1000000000$ | $1385129/131072$ |
+| $981$ | $43088206637/1000000000$ | $2796357/262144$ | $982$ | $21545122167/500000000$ | $2762721/262144$ |
+| $983$ | $21546139979/500000000$ | $11175017/1048576$ | $984$ | $5386789189/125000000$ | $5701277/524288$ |
+| $985$ | $8619269/200000$ | $5475287/524288$ | $986$ | $43098374427/1000000000$ | $10986933/1048576$ |
+| $987$ | $10775100449/250000000$ | $11147213/1048576$ | $988$ | $43102427113/1000000000$ | $10785083/1048576$ |
+| $989$ | $43104450381/1000000000$ | $10909557/1048576$ | $990$ | $10776617901/250000000$ | $11269727/1048576$ |
+| $991$ | $21554245393/500000000$ | $5557119/524288$ | $992$ | $10777626983/250000000$ | $2855249/262144$ |
+| $993$ | $21556261523/500000000$ | $10800635/1048576$ | $994$ | $43114536131/1000000000$ | $11086307/1048576$ |
+| $995$ | $5389568399/125000000$ | $11310245/1048576$ | $996$ | $43118556233/1000000000$ | $10858253/1048576$ |
+| $997$ | $21560281629/500000000$ | $11083145/1048576$ | $998$ | $4312256827/100000000$ | $10979681/1048576$ |
+| $999$ | $1724982851/40000000$ | $2742867/262144$ | $1000$ | $10781643069/250000000$ | $10929675/1048576$ |
+| $1001$ | $10782142819/250000000$ | $10879913/1048576$ | $1002$ | $43130568281/1000000000$ | $11116511/1048576$ |
+| $1003$ | $21566281647/500000000$ | $5464265/524288$ | $1004$ | $21567278159/500000000$ | $5466925/524288$ |
+| $1005$ | $43136547359/1000000000$ | $1374491/131072$ | $1006$ | $43138536419/1000000000$ | $10878713/1048576$ |
+| $1007$ | $43140523503/1000000000$ | $171455/16384$ | $1008$ | $8628501723/200000000$ | $5416777/524288$ |
+| $1009$ | $21572245879/500000000$ | $10914797/1048576$ | $1010$ | $43146472937/1000000000$ | $10809523/1048576$ |
+| $1011$ | $10787113039/250000000$ | $1372347/131072$ | $1012$ | $43150429417/1000000000$ | $5702507/524288$ |
+| $1013$ | $21576202363/500000000$ | $5566851/524288$ | $1014$ | $21577189043/500000000$ | $10972245/1048576$ |
+| $1015$ | $43156349501/1000000000$ | $11095399/1048576$ | $1016$ | $21579159487/500000000$ | $11745849/1048576$ |
+| $1017$ | $4316028651/100000000$ | $11136449/1048576$ | $1018$ | $2697640757/62500000$ | $1420959/131072$ |
+| $1019$ | $5395526973/125000000$ | $11143063/1048576$ | $1020$ | $4316617753/100000000$ | $5583361/524288$ |
+| $1021$ | $21584068677/500000000$ | $10886649/1048576$ | $1022$ | $43170095259/1000000000$ | $2704339/262144$ |
+| $1023$ | $34537641/800000$ | $338897/32768$ | $1024$ | $43174005329/1000000000$ | $10961549/1048576$ |
+| $1025$ | $43175957501/1000000000$ | $2745955/262144$ | $1026$ | $43177907769/1000000000$ | $10983373/1048576$ |
+| $1027$ | $43179856137/1000000000$ | $5613599/524288$ | $1028$ | $4318180261/100000000$ | $10971643/1048576$ |
+| $1029$ | $43183747189/1000000000$ | $11259513/1048576$ | $1030$ | $1079642247/25000000$ | $2694395/262144$ |
+| $1031$ | $21593815343/500000000$ | $10979047/1048576$ | $1032$ | $4318956961/100000000$ | $11114743/1048576$ |
+| $1033$ | $1349734583/31250000$ | $5394263/524288$ | $1034$ | $10798360457/250000000$ | $11015123/1048576$ |
+| $1035$ | $43195375129/1000000000$ | $5509353/524288$ | $1036$ | $43197306563/1000000000$ | $5461359/524288$ |
+| $1037$ | $21599618067/500000000$ | $11064857/1048576$ | $1038$ | $8640232769/200000000$ | $11034573/1048576$ |
+| $1039$ | $432030897/10000000$ | $11332567/1048576$ | $1040$ | $21602506851/500000000$ | $10795029/1048576$ |
+| $1041$ | $8641387171/200000000$ | $355661/32768$ | $1042$ | $21604428081/500000000$ | $10973985/1048576$ |
+| $1043$ | $10802693657/250000000$ | $177501/16384$ | $1044$ | $8642538251/200000000$ | $5553799/524288$ |
+| $1045$ | $21607303023/500000000$ | $5654987/524288$ | $1046$ | $43216519007/1000000000$ | $5517539/524288$ |
+| $1047$ | $43218430139/1000000000$ | $10796435/1048576$ | $1048$ | $43220339447/1000000000$ | $5486127/524288$ |
+| $1049$ | $21611123467/500000000$ | $11130781/1048576$ | $1050$ | $10806038151/250000000$ | $10895813/1048576$ |
+| $1051$ | $43226056459/1000000000$ | $5471931/524288$ | $1052$ | $5403494813/125000000$ | $2718579/262144$ |
+| $1053$ | $21614929371/500000000$ | $5419631/524288$ | $1054$ | $5403969647/125000000$ | $2766763/262144$ |
+| $1055$ | $43233653809/1000000000$ | $2772361/262144$ | $1056$ | $21617774323/500000000$ | $2736987/262144$ |
+| $1057$ | $43237441689/1000000000$ | $10944305/1048576$ | $1058$ | $21619666471/500000000$ | $5472527/524288$ |
+| $1059$ | $43241222409/1000000000$ | $678297/65536$ | $1060$ | $10810777523/250000000$ | $11385605/1048576$ |
+| $1061$ | $8648999199/200000000$ | $2816533/262144$ | $1062$ | $43246880121/1000000000$ | $1360497/131072$ |
+| $1063$ | $21624381237/500000000$ | $5491691/524288$ | $1064$ | $43250643057/1000000000$ | $10950687/1048576$ |
+| $1065$ | $21626260937/500000000$ | $5497107/524288$ | $1066$ | $43254398927/1000000000$ | $5548771/524288$ |
+| $1067$ | $2162813711/50000000$ | $10770513/1048576$ | $1068$ | $43258147757/1000000000$ | $11037667/1048576$ |
+| $1069$ | $2163000977/50000000$ | $11108223/1048576$ | $1070$ | $43261889573/1000000000$ | $11244835/1048576$ |
+| $1071$ | $43263757859/1000000000$ | $10928545/1048576$ | $1072$ | $43265624401/1000000000$ | $11034431/1048576$ |
+| $1073$ | $43267489203/1000000000$ | $5403953/524288$ | $1074$ | $10817338067/250000000$ | $2773687/262144$ |
+| $1075$ | $43271213599/1000000000$ | $2751703/262144$ | $1076$ | $43273073199/1000000000$ | $10715151/1048576$ |
+| $1077$ | $338085399/7812500$ | $10877831/1048576$ | $1078$ | $43276787221/1000000000$ | $10939215/1048576$ |
+| $1079$ | $2704915103/62500000$ | $2698007/262144$ | $1080$ | $21640247179/500000000$ | $11421287/1048576$ |
+| $1081$ | $43282345353/1000000000$ | $2676239/262144$ | $1082$ | $10821048659/250000000$ | $5528425/524288$ |
+| $1083$ | $10821510553/250000000$ | $5498531/524288$ | $1084$ | $21643944041/500000000$ | $10888899/1048576$ |
+| $1085$ | $173158929/4000000$ | $10976921/1048576$ | $1086$ | $43291574719/1000000000$ | $2760873/262144$ |
+| $1087$ | $10823353873/250000000$ | $11283295/1048576$ | $1088$ | $10823813643/250000000$ | $10872607/1048576$ |
 
-使用本表时先取同一载波的匹配差 $L_p/2-C_p$，再对所选载波取最小值，最后只扣一次完整跨块损失 $1435648021/344064000$。载波带 $769\le|p|\le784$ 的最小值在内部载波 $p=771$；$753\le|p|\le768$ 的最小值在内部载波 $p=758$，$737\le|p|\le752$ 的最小值在内部载波 $p=750$，$721\le|p|\le736$ 的最小值仍在 $p=735$，$705\le|p|\le720$ 的最小值仍在 $p=715$，前一带 $689\le|p|\le704$ 的最小值仍在 $p=689$；前两带 $673\le|p|\le688$、$657\le|p|\le672$ 的最小值仍分别在 $p=675$、$p=669$，累计前缀的最小值仍在 $p=3$。端点表不替代连续 Gamma、压缩与跨块算子的供应证明。
+使用本表时先取同一载波的匹配差 $L_p/2-C_p$，再对所选载波取最小值，最后只扣一次完整跨块损失 $1435648021/344064000$。载波带 $913\le|p|\le928$ 的最小值在边界载波 $p=913$，扣除此损失后给出 $303199407416791/43008000000000>7$。载波带 $897\le|p|\le912$ 的最小值位于内部载波 $p=910$；$881\le|p|\le896$ 的最小值位于内部载波 $p=889$；$865\le|p|\le880$ 的最小值位于内部载波 $p=872$；$849\le|p|\le864$ 的最小值位于边界载波 $p=849$；$833\le|p|\le848$ 的最小值在内部载波 $p=841$；$817\le|p|\le832$ 的最小值在内部载波 $p=822$；$801\le|p|\le816$ 的最小值在内部载波 $p=802$；$785\le|p|\le800$ 的最小值在边界载波 $p=785$；$769\le|p|\le784$ 的最小值在内部载波 $p=771$；$753\le|p|\le768$ 的最小值在内部载波 $p=758$，$737\le|p|\le752$ 的最小值在内部载波 $p=750$，$721\le|p|\le736$ 的最小值仍在 $p=735$，$705\le|p|\le720$ 的最小值仍在 $p=715$，前一带 $689\le|p|\le704$ 的最小值仍在 $p=689$；前两带 $673\le|p|\le688$、$657\le|p|\le672$ 的最小值仍分别在 $p=675$、$p=669$，累计前缀的最小值仍在 $p=3$。在 $945\le|p|\le960$ 上，最小值位于 $p=952$，扣除一次后为 $42512122945331/5376000000000>79/10$；此前 $929\le|p|\le944$ 的 $p=932$ 下界 $>15/2$ 保持不变。在 $961\le|p|\le976$ 上，最小值位于 $p=961$，扣除一次后为 $71438952594661/10752000000000>33/5$；此前 $945\le|p|\le960$ 的更强下界 $>79/10$ 保持不变。端点表不替代连续 Gamma、压缩与跨块算子的供应证明。
+
+对 $993\le p\le1008$，原始无权判据通过全部 $90112$ 个标量行，无需更新权重。在 $p=995$，$B_0=427612779442$、$H_p=2337734471518$，最小根为 $k_p=11193359$，而 $K=17221900$。最小匹配端点为 $22061022058983/2048000000000$；扣除一次完整跨块损失给出 $283825460613643/43008000000000>659/100$。生产计算保留全部 $253800448$ 个上三角条目；另以任意精度整数核对 $9680$ 个首次平方与 $80$ 个四次幂条目。这些抽查不是独立完整重放。完整 Gamma 首段与尾部、独立对数包围、$322$ 个带符号项、本原修正、乘积顺序、有限端点及整数保护均保留。这是手工证书（`ARGUED`），尚非新的 Lean 验证。
+
+对 $1009\le p\le1024$，最弱匹配端点位于内部载波 $p=1016$，为 $21253007301251/2048000000000$；扣除一次完整跨块损失后为 $266857150701271/43008000000000>31/5$，严格裕量为 $207550701271/43008000000000$。原始参数为 $B_0=498871557048$、$H_p=2333183013223$、$k_p=11628963$、$K=17243801$。原始无权四次幂检验通过全部 $90112$ 行；完整生产保留 $253800448$ 个上三角条目，另有 $9680$ 个首次平方与 $80$ 个四次幂条目的任意精度抽查。这些抽查不是独立完整数值重放。完整 Gamma 首段与对数尾、独立有余项界包围、全部 $322$ 个有符号项、原始修正、两个有限端点、有序乘积及整数保护均保留。 [原始源码、完整行回执与有理目标证明](https://github.com/the-omega-institute/trureturing-experiments/tree/ce0ab94084f1522993e0ec0d7a92591fef265265/experiments/cm-eleven-sector/p1009-1024)。这是手工证书（`ARGUED`），尚非 Lean 验证。

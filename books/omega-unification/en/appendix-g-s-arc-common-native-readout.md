@@ -915,7 +915,7 @@ $$
 d_{2k}=\frac{15}{16}\,5^{-2k},\qquad
 d_{2k+1}=\frac38\,5^{-2k},\qquad k\ge0 .
 $$
-Writing $\Pi$ for uniform projection gives $P^{2k}=\Pi+5^{-2k}(I-\Pi)$ and $P^{2k+1}=\Pi+5^{-2k}(P-\Pi)$. After one step the uniform ten-state support has distance $3/8$ from the uniform sixteen-state law. Among one hundred equiprobable two-step histories, ten return to the starting state and six reach each other state. Both sign products persist at every reset, while the distinguishability of the initial label within the block decays at the rate above.
+Writing $\Pi$ for uniform projection gives $P^{2k}=\Pi+5^{-2k}(I-\Pi)$ and $P^{2k+1}=\Pi+5^{-2k}(P-\Pi)$. After one step the uniform ten-state support has distance $3/8$ from the uniform sixteen-state law. Among one hundred equiprobable two-step histories, ten return to the starting state and six reach each other state. Both sign products persist at every reset, while the distinguishability of the initial label within the block decays at the rate above. [Sharp two-query risk with intervening resets](appendix-g-tft-phase-information-cost.md#ou-native-reversal-two-query-risk)
 
 <a id="mirror-arc-octant-two-use-hidden-parity"></a>
 

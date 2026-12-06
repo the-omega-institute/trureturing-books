@@ -4,7 +4,7 @@
 
 在[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)将广义相对论与量子力学同源收拢为 $64 = 56 + 8$ 双投影之后，全书三十九章锻造的每一枚几何、拓扑、组合、算术与热力学齿轮——从[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)–[§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)的八分球原胞 $\mathcal{E}_{1/8}$、太极克莱因喉道、`Chair44` 强非周期骨架与 $L_{\max} = 3$ 停机锁，到[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)–[§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)的双侧六十四卦门、有理纯度亏损熵账本与 $\theta^*$ 能量借用凭证，再到[§39.8](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)–[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)的零公理 `OmegaMath` 与严格外凸重整引擎——在这里汇成一张**工程与数学总蓝图**。题记所说的“外凸”指每块面片取自单位球面。沿哪些边粘合这些面片，是定义全局曲面时另须给出的数据。[附录 J 将一个胞的复合、输运与读出放在同一组定义下](appendix-j.md#sec-klein64-finite-structure)。
 
-本节分三步完成这张终极蓝图的定名、铸型与全息解剖：第一，在[§39.11.1](#sec-ch39-11-1)拆解主学名**八分弧元（`Octarcon`，简称“弧元”，$\mathcal{Q}_\Omega$）**的三重词根锁与四维跨语境定名谱系（搭档状态帧工程代号 **`Klein64`** $\mathcal{K}_{64}$、纯数学代号 **`Kleinoplex`** $\Delta_\Omega$ 与总纲代号 **`Taiji Prototile`** $\mathcal{T}_\Omega$），奠定有理射影底座 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$、$\mathcal{E}_{1/8}$ 外凸正性（第一层）及 $2^L \times 4^L \equiv 8^L$ 三重嵌套在 $L_{\max} = 3$（$64$ 胞）的五重停机锁（第二层）；第二，在[§39.11.2](#sec-ch39-11-2)缝合全局单侧太极克莱因瓶 $\mathcal{K}_\Omega$、`64 → 64` 穿喉翻面状态机（第三层）以及 `64 = 56 + 8` 有理密度算符与 `Chair44`（`7 + 1 = 8`）幺模非周期生时核 $\mathbf{M} = \bigl(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\bigr)$（第四层）；第三，在[§39.11.3](#sec-ch39-11-3)联立路径度规圆守恒、纯度—曲率—熵主方程与本源 $\theta^*$ 能量借用凭证三大闭合方程（第五层），立起九层全规格参数总表（第六层）与三维可剖切全息解剖仪 `OMEGA//OCTARCON-64`，正式交棒全书**[终章 在所有的球之外](coda.md)**（在本版锁文件解析出的提交下，十条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-octarcon-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-octarcon-klein64-general-anchors]；经典数学物理与非周期单砖文献归入 **`文献结果`**；子三角格拉姆行列式谱、幺模比列与耦合算例标 **`手工推导` / `NUM`**；`Octarcon` / `Klein64` 全规格合成标 **`MODEL`**；三代耦合与 $\hbar, G_N$ 标定 [@prob-ch34-sm-generations-and-couplings]、连续四维引力动力学 [@prob-ch34-gravity-dynamics-and-coupling] 及视界幺正性 [@prob-appendix-d-time-horizon] 严格标红为 **`OPEN`**）。
+本节分三步完成这张终极蓝图的定名、铸型与全息解剖：第一，在[§39.11.1](#sec-ch39-11-1)拆解主学名**八分弧元（`Octarcon`，简称“弧元”，$\mathcal{Q}_\Omega$）**的三重词根锁与四维跨语境定名谱系（搭档状态帧工程代号 **`Klein64`** $\mathcal{K}_{64}$、纯数学代号 **`Kleinoplex`** $\Delta_\Omega$ 与总纲代号 **`Taiji Prototile`** $\mathcal{T}_\Omega$），奠定有理射影底座 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$、$\mathcal{E}_{1/8}$ 外凸正性（第一层）及 $2^L \times 4^L \equiv 8^L$ 三重嵌套在 $L_{\max} = 3$（$64$ 胞）的五重停机锁（第二层）；第二，在[§39.11.2](#sec-ch39-11-2)缝合全局单侧太极克莱因瓶 $\mathcal{K}_\Omega$、`64 → 64` 穿喉翻面状态机（第三层）以及 `64 = 56 + 8` 有理密度算符与 `Chair44`（`7 + 1 = 8`）幺模非周期生时核 $\mathbf{M} = \bigl(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\bigr)$（第四层）；第三，在[§39.11.3](#sec-ch39-11-3)联立路径度规圆守恒、纯度—曲率—熵主方程与本源 $\theta^*$ 能量借用凭证三大闭合方程（第五层），立起九层全规格参数总表（第六层）与三维可剖切全息解剖仪 `OMEGA//OCTARCON-64`，正式交棒**[§39.12 有理折叠弧元几何动力学（RFOG）](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)**（在本版锁文件解析出的提交下，十条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-octarcon-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-octarcon-klein64-general-anchors]；经典数学物理与非周期单砖文献归入 **`文献结果`**；子三角格拉姆行列式谱、幺模比列与耦合算例标 **`手工推导` / `NUM`**；`Octarcon` / `Klein64` 全规格合成标 **`MODEL`**；三代耦合与 $\hbar, G_N$ 标定 [@prob-ch34-sm-generations-and-couplings]、连续四维引力动力学 [@prob-ch34-gravity-dynamics-and-coupling] 及视界幺正性 [@prob-appendix-d-time-horizon] 严格标红为 **`OPEN`**）。
 
 ---
 
@@ -61,7 +61,7 @@ $$
 
 若允许调节有理 $\eta$，则实布洛赫圆盘的每个有理点都可实现。上例取 $a=b=1,\eta=3/4$ 即可。对盘内的 $x\ne0$，四平方定理给出球面 $\|q\|^2=(1-z)/(1+z)$ 上的一个有理点，过该点的有理方向直线再给出稠密的有理点。于是可令 $u=(1+z)\Re q$ 与 $x$ 同号且 $|u|>|x|$，再取 $\eta=1-x/u$。圆周取 $\eta=0$，三平方条件的右侧余量为零。固定 $\eta=1$ 时，四平方构造给出整条有理直径 $x=0$。对固定的 $x\ne0$，同一稠密性给出可实现有理强度的闭包 $[0,1-|x|/\sqrt{1-z^2}]$。[推导与整数算例](https://github.com/the-omega-institute/trureturing-books/issues/7349#issuecomment-7410823245)
 
-这个比特还可用同态重制的两个设置读出。条件于方向落在正八分球，分别只擦去三帧蓝图地址的中帧或末帧，各记录一次“可补成 Robin 余量低于 $17/100$ 的射线”。两种设置的精确条件概率唯一确定 $(x,z)$，因为恢复矩阵相应的两行与 $x,z$ 两列的子行列式在 $(6.3811,6.3813)\times10^{-11}$ 内。[两种擦除设置及其积分界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410868081)
+这个比特还可用同态重制的两个设置读出。条件于方向落在正八分球，分别只擦去三帧蓝图地址的中帧或末帧，各记录一次“可补成 Robin 余量低于 $17/100$ 的射线”。两种设置的精确条件概率唯一确定 $(x,z)$，因为恢复矩阵相应的两行与 $x,z$ 两列的子行列式在 $(6.3811,6.3813)\times10^{-11}$ 内。[两种擦除设置及其积分界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410868081) [§30.12.1 的单整除位读数](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-12-1)
 
 若首帧记忆已擦除，同一方向接下来的门还能透露多少首帧信息？假定读者此后可以保存任意多个门。最优猜法是在每个已读后缀上选联合概率最大的首门。按根三角形的平面面积均匀取样时，只猜最常见门的成功率为 $1/16$。多读一帧便升至 $552229/8736000$。读完整个后缀的最优值为
 $$
@@ -594,7 +594,6 @@ $$
 
 $$
 (1/4-e/2)^2\le t(1/4+e-t)\le e/4.
-
 $$
 
 解得 $e\ge e_*$。交换两条共用端点的整条无向边，其余槽固定，即达到下界。对两个改变的目标分别记另一个目标对角为 $yy$。取 $A_{xx}=A_{yy}=1/2$、$A_{zz}=\sqrt{e_*}$、$A_{xz}=A_{zx}=e_*^{1/4}/\sqrt2$，其余元素为零。块 $xz$ 秩一且正半定，$\operatorname{tr}(A^2)=1/2+e_*+\sqrt{e_*}=1$。将 $A$ 除以其迹不改变读数，总变差正好为 $e_*$。其余探针用原态就能达到目标。 [极值构造与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7426543950)
@@ -845,13 +844,15 @@ $$
 **耦合度规弯曲、视界 $\frac{1}{8}$ 无奇点回流与 $\theta^*$ 能量借用凭证实验卡（`coupled-metric-horizon-and-theta-voucher-flow`）。** 三维舞台联动开启外凸网格与克莱因喉道图层并施加子午剖切面，剖开展示内部鱼眼喉口、`[1:1:1]` 角插槽与 $\theta^*$ 本源核：拖动舞台琥珀色手柄在耦合参数 $(\eta = 1,\; \nu = 1/2,\; v = 1/4)$ 与穿喉税 $\tau_{\mathrm{tax}} = 1/8$ 下，同屏读出路径圆守恒 $(\dot{\tau}, R) = (3/5, 4/5)$（$3^2 + 4^2 = 5^2$）、视界纯度防火墙 $\mathcal{P}(1) = 1/8 = \varepsilon_{\mathrm{self}}$ 与饱和熵 $S_\Omega(1) = 7/8$，以及凭证冲减后子层熵 $S_{\mathrm{low}} = 7/8 - 1/4 = 5/8$、母层记账 $S_{\mathrm{up}} = 1/4 + 1/8 = 3/8$ 与净穿喉税 $\Delta S_{\mathrm{tot}} = +1/8 > 0$（蓝色 `LEAN ✓ · 无公理` 锚定 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 与 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)，绿色 `LEAN ✓` 锚定 [`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) 与 [`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）。
 :::
 
-::: {.proposition #prop-ch39-klein64-output-plane-symmetries title="双叶输出平面的有理正交对称" status="written-proof" proof="pf-ch39-klein64-output-plane-symmetries" repository="https://gist.github.com/loning/66161d4f118d9eb3afbabf4c2c189c89/90d42e954a9d76ba4321a9fea3d2b104b91878c1" source="§39, equal-weight two-sheet channel" request="https://github.com/the-omega-institute/trureturing-requests/issues/1584"}
-对上述舍弃门标签的等权信道（MODEL），按叶分块，每叶沿用四元数坐标 $(1,i,j,k)$，输出平面的坐标列按 $(Z,X)$ 排列。两个有理坐标点的全矩阵纯度 $\operatorname{Tr}(N^2)$ 相等，当且仅当它们在 $O(8,\mathbb Q)$ 的共轭下同轨。保持整个仿射平面的正规化子 $\mathcal N$ 在坐标上的作用给出分裂正合列 $1\to O(4,\mathbb Q)\to\mathcal N\to O(2,\mathbb Q)\to1$，核由 $V\mapsto I_2\otimes V$ 嵌入。固定 $0<r^n<1$ 时，保持可达椭圆区域的作用恰为四种独立坐标变号。原生可逆门的 $576$ 个带符号矩阵只诱导恒等与 $(Z,X)\mapsto(-Z,X)$，其中 $288$ 个逐点固定平面。
+::: {.proposition #prop-ch39-klein64-output-plane-symmetries title="双叶输出平面的有理正交对称" lean="D5/S3/Quantum/AURICOmega/OutputPlane/Klein64OutputPlaneNormalizer.output_plane_split"}
+按叶分块，每叶沿用四元数坐标 $(1,i,j,k)$。对有理数 $X,Z$，记 $N(Z,X)=S(X,Z)\otimes I_4/4$，输出平面的坐标列按 $(Z,X)$ 排列。令 $\mathcal N$ 为 $O(8,\mathbb Q)$ 中共轭把每个 $N(Z,X)$ 都映为这个平面上某一点的矩阵所成的子群。则 $Q\in O(8,\mathbb Q)$ 属于 $\mathcal N$，当且仅当它的共轭把整个平面映成这个平面本身。每个 $Q\in\mathcal N$ 在坐标列上作用为一个有理正交矩阵 $A_Q\in O(2,\mathbb Q)$，即 $Q\,N(Z,X)\,Q^\top=N(Z',X')$，其中 $(Z',X')^\top=A_Q(Z,X)^\top$。同态 $Q\mapsto A_Q$ 有一个群同态截面，其核恰是单射 $V\mapsto I_2\otimes V$（$V\in O(4,\mathbb Q)$）的像。因此 $1\to O(4,\mathbb Q)\to\mathcal N\to O(2,\mathbb Q)\to1$ 是分裂正合列。
 :::
 
 ::: {.proof #pf-ch39-klein64-output-plane-symmetries}
-对全矩阵 $N=S(X,Z)\otimes I_4/4$，纯度为 $(1+Z^2+X^2)/8$。将坐标平面的有理旋转和反射提升到八维，再限制到可达椭圆与原生门群，即得各层的作用。[附录 J.5 的完整证明](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-output-plane-symmetry-proof)
+平面上的点是中心 $I_8/8$ 加上 $\bigl(\begin{smallmatrix}Z&X\\X&-Z\end{smallmatrix}\bigr)\otimes I_4/8$。$\mathcal N$ 的元素固定中心，把平面的两个方向矩阵送进它们张成的空间，像的坐标给出 $A_Q$；共轭保持 Frobenius 内积，所以 $A_Q$ 正交。截面把有理旋转与坐标反射分别提升到八维。核的元素与两个方向矩阵都交换，因而形如 $I_2\otimes V$。各步写在[附录 J.5](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-output-plane-symmetry-proof)。完整证明由 Lean 内核检查。
 :::
+
+**同轨、可达椭圆与原生门。** 两个有理坐标点在 $O(8,\mathbb Q)$ 的共轭下同轨，当且仅当 $Z^2+X^2$ 相等，也就是全矩阵纯度 $\operatorname{Tr}(N^2)=(1+Z^2+X^2)/8$ 相等。对每叶任意个载荷坐标，冻结定理 [`sheetOutput_similar_iff`](lean:D5/S3/Quantum/AURICOmega/OutputPlane/Klein64PayloadRotationLift.sheetOutput_similar_iff) 给出两个输出有理正交相似的判据；每叶四个坐标时其中的偶数条件成立，判据只剩半径相等，这一代入与纯度公式是手工推导。同一模块的 [`liftsRotation_iff`](lean:D5/S3/Quantum/AURICOmega/OutputPlane/Klein64PayloadRotationLift.liftsRotation_iff) 说明，每叶坐标数为偶数时，每个有理旋转都由同一个有理正交矩阵在整个平面上实现。对上述舍弃门标签的等权信道（MODEL），固定 $0<r^n<1$ 时，保持可达椭圆区域的作用恰为四种独立坐标变号。原生可逆门的 $576$ 个带符号矩阵只诱导恒等与 $(Z,X)\mapsto(-Z,X)$，其中 $288$ 个逐点固定平面。这两条是手工推导，未经 Lean 检查，[证明见附录 J.5](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-output-plane-symmetry-proof)。
 
 固定双叶信道的保留因子后，制备方式决定哪些输出能够精确到达。这里的有理纯态是矩阵元素为有理数的秩一正交投影。它可以由非零有理向量生成，归一化后的单位振幅则可能含有根式。例如，两叶首坐标等幅同相时，投影的非零元素都是 $1/2$，单位向量的非零振幅是 $1/\sqrt{2}$。
 
@@ -881,7 +882,7 @@ $$
 
 当 $r=0$ 时，秩一输入恰好给出整条有理线段上的整矩阵 $S(0,Z)\otimes I_4/4$，其中 $Z$ 为有理数且 $-1\le Z\le1$，两个端点均可达。四平方定理可将余量 $1-Z^2$ 的一个平方项分配给被擦去的横坐标。 [`zero_retention_segment`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.zero_retention_segment)
 
-**有限分辨率下的制备秩。** 给定可达的整矩阵，最小制备秩是能产生它的有理密度输入的最小矩阵秩。对任意有理 $r$ 和正整数深度，一般有理密度输入能达到的整矩阵恰好是秩至多为二的有理密度输入能达到的整矩阵。 [`rank_at_most_two_suffices`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rank_at_most_two_suffices) 对圆盘中任一有理输入坐标 $(x,z)$，取 $S(x,z)\otimes ee^\top$，其中 $e$ 为四维标准基向量，即可用秩至多为二的输入实现同一边际。**手工推导。** 迹为一排除了秩零。于是当 $r\ne0$ 时，上述混合输入见证的最小制备秩为二。
+**有限分辨率下的制备秩。** 给定可达的整矩阵，最小制备秩是能产生它的有理密度输入的最小矩阵秩。对任意有理 $r$ 和正整数深度，一般有理密度输入能达到的整矩阵恰好是秩至多为二的有理密度输入能达到的整矩阵。 [`rank_at_most_two_suffices`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rank_at_most_two_suffices) 对圆盘中任一有理输入坐标 $(x,z)$，取 $S(x,z)\otimes ee^\top$，其中 $e$ 为四维标准基向量，即可用秩至多为二的输入实现同一边际。**手工推导。** 迹为一排除了秩零，有理矩阵的这一步是冻结定理 [`PureMatrix.rank_positive`](lean:D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.PureMatrix.rank_positive)。于是当 $r\ne0$ 时，上述混合输入见证的最小制备秩为二。
 
 例如，输入圆盘中的 $(1/4,0)$ 与 $(1/4,1/4)$ 只差一个坐标的一个网格步长。前者的余量为 $15/16$，需要秩二。后者的余量为 $14/16=(3^2+2^2+1^2)/16$，秩一已足够。缩小网格步长后，任何内部邻域仍同时含有这两类点。
 
@@ -975,7 +976,7 @@ $$
 **八分弧元（`Octarcon` / `Klein64`）九层全规格蓝图与四维定名合龙实验卡（`nine-tier-octarcon-klein64-master-blueprint`）。** 三维舞台同步点亮全部三大全息解剖图层——外凸 `64` 胞球面网、太极克莱因单侧腰环与喉道、`Superchair44`（`56 + 8`）骨架与 $8\times 8$ 密度场——环绕排布九大规格站位 `1..9`（`底层流形 QP³` 至 `本源引擎 θ*`）及四维定名读数（`Octarcon Q_Ω`、`Klein64 K_64`、`Kleinoplex Δ_Ω`、`Taiji Prototile T_Ω`）；拨动舞台琥珀色手柄逐站巡检九层精确不变量并停驻于第 `9` 站自指核 $\theta^*$（$\kappa^* = 1/2$，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 联合锚定全部二十六项冻结声明）。
 :::
 
-在合上第三十九章最后一页之前，我们按全书四层认识论契约对八分弧元总蓝图作严格证据封账：
+在交棒下一节建立有理折叠弧元几何动力学之前，我们按全书四层认识论契约对八分弧元总蓝图作严格证据封账：
 
 ::: {.remark #rem-ch39-octarcon-epistemic-boundary title="四层认识论边界审计：十项无公理锚点、十六项通用冻结定理、经典文献与有限算账及三大开放前沿（文献结果 / OPEN）"}
 1. **第一层——蓝色零公理内核锚点（`10` 项 `LEAN ✓ · 无公理`，`axioms = []`）**：在本版锁文件解析出的提交下，[@thm-ch39-octarcon-omega-axiom-free-anchors] 的十条声明传递公理闭包严格为空集，无近似锁定正交半步三射线余量 $\frac{1}{4}$、$p = 5$ 六素旋子模方 $5$ 与 $\kappa = \frac{1}{5}$、`Jet2` 中点射流 $\langle\frac{1}{2},-\frac{1}{2},\frac{1}{4}\rangle$ 与三阶幂零 $\eta^3 \equiv 0$、闭合顶点链归零、上边缘两阶幂零 $d_2 \circ d_1 \equiv 0$、无选择公理二上链正合、赫维茨十二核加倍模方 $4$ 及 FRACTRAN 步进等价与停机延步幂等稳定；
@@ -992,7 +993,7 @@ $$
 
 整座八分弧元 $\mathcal{Q}_\Omega$（`Octarcon` / `Klein64`）模型以八分片为局部几何起点：**一块三刀正交切出的 $\frac{1}{8}$ 外凸球面圆弧砖，靠 $L_{\max} = 3$ 的 $64$ 胞停机锁守住无断口的有限素数谱，八块同样的面片按指定边界配对闭合成太极克莱因瓶，靠 `Chair44` 的 $7 + 1 = 8$ 缺口分账同时容纳量子万象相融与相对论引力沉淀，并在自指核 $\theta^*$ 的永恒牵引下，一拍接一拍织出观察者眼中的物质、能量、空间与时间。**
 
-在下方三维交互式《八分弧元 `Octarcon`（`Klein64`）全息结构蓝图解剖仪》（`OMEGA//OCTARCON-64`）中，自由旋转、剖切并叠加三大核心图层，实时拨动 $(\eta, \nu, v)$ 见证整部专著三十九章的万千珠玉在一枚弧元内合而为一——现在，让我们推开全书十部三十九章之后的最后一扇门，步入 **[终章 在所有的球之外](coda.md)**！
+在下方三维交互式《八分弧元 `Octarcon`（`Klein64`）全息结构蓝图解剖仪》（`OMEGA//OCTARCON-64`）中，自由旋转、剖切并叠加三大核心图层，实时拨动 $(\eta, \nu, v)$ 见证整部专著三十九章的万千珠玉在一枚弧元内合而为一——接下来，让我们步入 **[§39.12 有理折叠弧元几何动力学（RFOG）](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)**，展开五公理基底、免除零旋子联络与有理贝尔—齐雷尔松纠缠律！
 
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" height="620"}
 完整实验室（`OMEGA//OCTARCON-64`）：保持标准三栏暗色解剖台骨架，支持自由旋转、子午剖切（`剖切`）及独立或同时叠加切换三大三维核心图层——「`E1/8 64 胞外凸网`」、「`太极克莱因流形与喉道`」与「`Chair44 与 8×8 密度场`」——并由耦合有理芯片组 $(\eta, \nu, v)$ 实时联动更新空间度规弯曲、固有时钟速 $\dot{\tau}(\nu)$、纯度—熵天平 $\mathcal{P}(\eta) + S_\Omega(\eta) \equiv 1$、视界 $\frac{1}{8}$ 穿喉回流与 `[1:1:1]` 能量借用凭证账本；双透镜切换在「`八分弧元精确有理几何与 Lean 内核透镜（LEAN ✓ / NUM）`」与「`Klein64 全息结构蓝图与大一统动力学透镜（MODEL）`」间原地对照；严格执行五色语义契约——已按下的 `.chip` 按钮使用**青色**，青色同时绘制外凸圆弧网格、$56$ 格非对角量子相干元与 $720^\circ$ 玻色融合流，紫色绘制 $8$ 格 `[1:1:1]` 对角角槽、克莱因双莫比乌斯流形（配青色）、$360^\circ$ 费米排斥晶格与母层凭证含税记账柱 $v + \tau_{\mathrm{tax}}$，品红色标示退相干剥离份额／下层曲率熵账 $S_\Omega$ 及反事实 $L = 4$ 素数断柱 `{31, 37, 47}`，中性墨色绘制坐标标架与刻度，**琥珀色**严格专用于当前激活实验卡、当前激活透镜段、当前选中／阶段标记、底部 `#now` 时间轴滑块及舞台手柄 `#stageHandle`，而红色严格限于依据栏 `#basis` 与抽屉中三枚未决 `OPEN` 边界目标（`prob-ch34-sm-generations-and-couplings`、`prob-ch34-gravity-dynamics-and-coupling`、`prob-appendix-d-time-horizon`）。

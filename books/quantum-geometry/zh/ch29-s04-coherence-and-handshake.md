@@ -27,35 +27,14 @@
 下面这条冻结定理将正交补投影六恒等式、有限记录捏合信道幂等律、单比特捏合希尔伯特—施密特勾股分解与拉格朗日—格拉姆面积恒等式统一锁定于 Lean 4 内核：
 
 ::: {.theorem #thm-ch29-coherence-complement-and-pinching title="正交补投影六恒等式、有限记录捏合幂等律、希尔伯特—施密特勾股分解与拉格朗日—格拉姆恒等式" lean="D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities, D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent, D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean, D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity"}
-关于正交投影分解、有限记录未读信道与二阶面积余项，以下四项陈述在各自精确前提下成立：
-
-1. **闭子空间正交补投影六恒等式**（[`orthogonal_complement_projection_identities`](lean:D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities)）：设 $\mathbb{K}$（`RCLike`，实或复）上的完备内积空间为 $E$，$M \le E$ 为闭子空间，记 $P_M = M.\mathrm{starProjection}$ 与 $P_{M^\perp} = M^\perp.\mathrm{starProjection}$ 为对应的连续线性正交投影算子，则同时成立
-
-   $$
-   P_{M^\perp} = \mathrm{id}_E - P_M,\quad P_M \circ_L P_M = P_M,\quad P_{M^\perp} \circ_L P_{M^\perp} = P_{M^\perp},\quad P_M \circ_L P_{M^\perp} = 0,\quad P_{M^\perp} \circ_L P_M = 0,\quad P_M + P_{M^\perp} = \mathrm{id}_E.
-   $$
-
-2. **有限记录未读捏合信道的幂等律**（[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）：设有限维指标集为 $n$（`[Fintype n] [DecidableEq n]`），有限记录指标集为 $\kappa$（`[Fintype kappa]`），$P : \kappa \to M_n(\mathbb{C})$ 满足完备正交自伴幂等记录族条件 `IsRecordMeasurement P`（各 $P_k$ 自伴幂等、两两正交且 $\sum_k P_k = 1$），定义未读态映射 $\operatorname{unreadState}(P)(\rho) = \sum_k P_k \rho P_k$，则信道复合严格幂等：
-
-   $$
-   \operatorname{unreadState}(P) \circ \operatorname{unreadState}(P) = \operatorname{unreadState}(P).
-   $$
-
-3. **单比特捏合投影的希尔伯特—施密特勾股分解**（[`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)）：对任意二阶复矩阵 $\rho \in M_2(\mathbb{C})$（`QubitMatrix`，定理本身不要求 $\rho$ 厄米或半正定），在希尔伯特—施密特内积 $\langle A, B\rangle_{\mathrm{HS}} = \operatorname{Tr}(A^\dagger B)$ 与标准基对角捏合 $\operatorname{pinching}(\rho)$ 下，恒有
-
-   $$
-   \langle \rho, \rho\rangle_{\mathrm{HS}} = \bigl\langle \operatorname{pinching}(\rho),\, \operatorname{pinching}(\rho)\bigr\rangle_{\mathrm{HS}} + \bigl\langle \rho - \operatorname{pinching}(\rho),\, \rho - \operatorname{pinching}(\rho)\bigr\rangle_{\mathrm{HS}}.
-   $$
-
-4. **实向量组的拉格朗日—格拉姆二元面积恒等式**（[`lagrange_gram_identity`](lean:D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity)）：对任意有限指标集 $s$（`Finset ι`）与实向量 $u, v : \iota \to \mathbb{R}$（无需归一化假设），恒有
-
-   $$
-   \Bigl(\sum_{i \in s} u_i^2\Bigr)\Bigl(\sum_{i \in s} v_i^2\Bigr) - \Bigl(\sum_{i \in s} u_i v_i\Bigr)^2 = \frac{1}{2}\sum_{i \in s}\sum_{j \in s} (u_i v_j - u_j v_i)^2.
-   $$
+1. **正交补投影**（[`orthogonal_complement_projection_identities`](lean:D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities)）：实或复完备内积空间 $E$ 中闭子空间 $M$ 与 $M^\perp$ 的正交投影满足 $P_{M^\perp}=\mathrm{id}_E-P_M$、各自幂等、互乘为零且 $P_M+P_{M^\perp}=\mathrm{id}_E$。
+2. **有限记录捏合幂等**（[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）：对有限维完备正交自伴幂等记录族 $P$（第 3 章），未读态映射 $\operatorname{unreadState}(P)(\rho)=\sum_k P_k\rho P_k$ 满足信道复合幂等 $\operatorname{unreadState}(P)\circ\operatorname{unreadState}(P)=\operatorname{unreadState}(P)$。
+3. **单比特捏合 HS 勾股**（[`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)）：对任意 $\rho\in M_2(\mathbb C)$（不要求厄米或半正定），标准基对角捏合满足 $\langle\rho,\rho\rangle_{\mathrm{HS}}=\langle\operatorname{pinching}(\rho),\operatorname{pinching}(\rho)\rangle_{\mathrm{HS}}+\langle\rho-\operatorname{pinching}(\rho),\rho-\operatorname{pinching}(\rho)\rangle_{\mathrm{HS}}$（见第 4 章）。
+4. **拉格朗日—格拉姆恒等式**（[`lagrange_gram_identity`](lean:D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity)）：对任意有限指标实向量 $u,v$，有 $(\sum_i u_i^2)(\sum_i v_i^2)-(\sum_i u_i v_i)^2=\frac12\sum_{i,j}(u_i v_j-u_j v_i)^2$（见第 6 章）。
 :::
 
 ::: proof
-第 1 款由希尔伯特空间闭子空间正交分解 $E = M \oplus M^\perp$ 直接验证伴随正交投影的互补差、各自幂等、相互正交归零与恒等分解。第 2 款将双重求和 $\sum_j P_j \bigl(\sum_k P_k \rho P_k\bigr) P_j$ 展开，利用 `IsRecordMeasurement P` 中 $j \neq k$ 时 $P_j P_k = 0$ 与 $j = k$ 时 $P_k^2 = P_k$ 消去全部交叉项。第 3 款在 $M_2(\mathbb{C})$ 上验证对角部分 $\operatorname{pinching}(\rho)$ 与非对角余项 $\rho - \operatorname{pinching}(\rho)$ 的希尔伯特—施密特内积为零，从而导出勾股平方和分解。第 4 款展开右端双重和 $\sum_{i,j}(u_i^2 v_j^2 + u_j^2 v_i^2 - 2 u_i v_i u_j v_j)$ 并除以 $2$，与左端逐项相等。完整证明由 Lean 内核检查。
+四条结论分别由 $E=M\oplus M^\perp$ 正交分解、记录投影的正交幂等性、$M_2(\mathbb C)$ 对角与非对角块 HS 正交以及双重求和直接展开得到。完整证明由 Lean 内核检查。
 :::
 
 结合 [@thm-ch29-coherence-complement-and-pinching] 第 1、4 款可见：当可见投影 $P_M(v) = 0$ 时，互补投影 $P_{M^\perp}(v) = v$ 原样保留全部向量；在二维或三维有序坐标下，拉格朗日—格拉姆恒等式右端化为 $\sum_{i<j}(u_i v_j - u_j v_i)^2$（三维下即 $\|\mathbf{u}\times\mathbf{v}\|^2$），精确托起正交隐匿时的单位双向量面积。而在第 2、3 款中，若高秩记录投影元维数大于 $1$，$\operatorname{unreadState}(P)(\rho)$ 保留块对角结构而非必为逐元对角；仅当把第 3 款专门化到迹 $1$ 厄米半正定密度矩阵时，$\langle\rho, \rho\rangle_{\mathrm{HS}} = \operatorname{Tr}(\rho^2)$ 才对应态纯度，丢弃项 $2|\rho_{01}|^2$ 才对应被去相干抹除的相干质量。下方实验卡将正交隐匿、反相分流与捏合去相干三项开关并置，使三者的区别一目了然：
@@ -81,26 +60,13 @@ $$
 且对单位向量成立秩一投影夹持恒等式 $P_\psi P_\phi P_\psi = |\psi\rangle\langle\psi|\phi\rangle\langle\phi|\psi\rangle\langle\psi| = |\langle\phi|\psi\rangle|^2 P_\psi$（当中间插有幺正演化算符 $U$ 时，逆向实验须取伴随演化 $U^\dagger$，满足 $|\langle\phi|U|\psi\rangle|^2 = |\langle\psi|U^\dagger|\phi\rangle|^2$，这并不意味着固定单向传播算符在不取伴随时自动对称）。在共同 $U(1)$ 相位不变多项式层面，为什么实值非负的最低阶非平凡不变量恰好落在二次厄米双线性型上？下面这条冻结定理给出了秩一模平方约化、条件系综配对权重与共同相位多项式不变代数的完整核验结果：
 
 ::: {.theorem #thm-ch29-born-handshake-and-phase-fairness title="秩一纯态模平方约化、玻恩配对条件分解与共同相位不变多项式定理" lean="D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction, D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight, D5/S3/Quantum/Algebra/CommonPhasePolynomial.complete_common_phase_polynomial_theorem"}
-在有限维复矩阵记录框架与多变量复多项式代数中，以下三项陈述成立：
-
-1. **秩一投影与秩一纯态的标量模平方约化**（[`rank_one_pure_state_modulus_square_reduction`](lean:D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction)）：设有限指标集为 $n$（`[Fintype n]`），$P : \kappa \to M_n(\mathbb{C})$，$\rho \in M_n(\mathbb{C})$，$\phi, \psi : n \to \mathbb{C}$（此款无需假设向量归一化或记录族完备）。若在分支 $k \in \kappa$ 上有 $P_k = \operatorname{vecMulVec}(\phi, \operatorname{star}\phi)$ 且 $\rho = \operatorname{vecMulVec}(\psi, \operatorname{star}\psi)$，则标量记录权重恒等于复内积模平方：
-
-   $$
-   \operatorname{recordWeight}(P, \rho, k) = \bigl((\|\operatorname{star}\phi \mathbin{\cdot_v} \psi\|^2 : \mathbb{R}) : \mathbb{C}\bigr).
-   $$
-
-2. **完备记录族下的玻恩迹配对与未读条件系综分解**（[`rank_one_born_pairing_weight`](lean:D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight)）：在有限可判定指标集 $n$ 与有限记录集 $\kappa$ 上，若 $P$ 满足完备正交记录条件 `IsRecordMeasurement P`，$\rho$ 满足物理密度态条件 $\rho.\mathrm{PosSemidef} \land \operatorname{Tr}\rho = 1$，且 $P_k = \operatorname{vecMulVec}(\phi, \operatorname{star}\phi)$、$\rho = \operatorname{vecMulVec}(\psi, \operatorname{star}\psi)$，则同时成立
-
-   $$
-   \operatorname{recordWeight}(P, \rho, k) = \bigl((\|\operatorname{star}\phi \mathbin{\cdot_v} \psi\|^2 : \mathbb{R}) : \mathbb{C}\bigr) = \operatorname{Tr}(\rho P_k),
-   $$
-
-   且未读态精确分解为各记录分支条件态的玻恩加权和：$\operatorname{unreadState}(P, \rho) = \sum_j \operatorname{recordWeight}(P, \rho, j) \bullet \operatorname{conditionalState}(P, \rho, j)$。
-3. **共同 $U(1)$ 相位不变多项式的电荷平衡、最低二次次数与唯一厄米表出**（[`complete_common_phase_polynomial_theorem`](lean:D5/S3/Quantum/Algebra/CommonPhasePolynomial.complete_common_phase_polynomial_theorem)）：设有限指标集为 $\iota$（`[Fintype ι]`），形式多项式 $p \in \operatorname{Poly}(\iota) = \operatorname{MvPolynomial}(\iota \oplus \iota, \mathbb{C})$ 在复向量 $(z, \overline{z})$ 上的求值记为 $\operatorname{actual}(p)(z)$。则：（a）$p$ 存在唯一保持总次数与各阶齐次性的笛卡尔坐标表示；（b）共同相位不变性 `Invariant p`（所有坐标同步乘 $e^{i\theta}$ 下不变）当且仅当每个支撑单项式的全纯与反全纯总次数相等（`Balanced p`），亦当且仅当 $p$ 属于由二次生成元 $z_i\overline{z}_j$ 生成的二次不变子代数 `quadraticAlgebra`；（c）任何非常数共同相位不变多项式必满足总次数 $\ge 2$，且每个对角生成元 $z_i\overline{z}_i$ 均为总次数 $2$ 的不变量；（d）若 $p$ 为 $2$ 次齐次、处处实值（$\forall z,\, \operatorname{Im}(\operatorname{actual}(p)(z)) = 0$）且共同相位不变，则存在唯一矩阵 $H \in M_\iota(\mathbb{C})$ 使得 $H$ 厄米、$H_{ji} = p.\mathrm{coeff}(\operatorname{pairExponent}(i, j))$、对一切 $z$ 有 $\operatorname{actual}(p)(z) = z^\dagger H z$，且 $(\forall z,\, \operatorname{Re}(\operatorname{actual}(p)(z)) \ge 0) \iff H.\mathrm{PosSemidef}$。
+1. **秩一模平方约化**（[`rank_one_pure_state_modulus_square_reduction`](lean:D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction)）：对有限维秩一外积 $P_k=\phi\phi^\dagger$ 与 $\rho=\psi\psi^\dagger$（无需归一化或完备性），标量记录权重化为 $\operatorname{recordWeight}(P,\rho,k)=|\langle\phi,\psi\rangle|^2$（见第 2 章）。
+2. **完备记录玻恩配对与条件系综**（[`rank_one_born_pairing_weight`](lean:D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight)）：在完备记录族 $P$ 与物理密度态 $\rho$ 下，上述权重等于 $\operatorname{Tr}(\rho P_k)$，且未读态精确分解为条件态的玻恩加权和 $\operatorname{unreadState}(P,\rho)=\sum_j \operatorname{recordWeight}(P,\rho,j)\operatorname{conditionalState}(P,\rho,j)$。
+3. **共同 $U(1)$ 相位不变多项式**（[`complete_common_phase_polynomial_theorem`](lean:D5/S3/Quantum/Algebra/CommonPhasePolynomial.complete_common_phase_polynomial_theorem)）：有限变量复多项式 $p(z,\overline z)$ 在全局同步移相 $z\mapsto e^{i\theta}z$ 下不变，当且仅当每个单项式的全纯与反全纯次数相等（故由二次元 $z_i\overline z_j$ 生成，任意非常数不变量总次数 $\ge 2$）；若 $p$ 为 $2$ 次齐次实值不变量，则存在唯一厄米矩阵 $H$ 使 $p(z,\overline z)=z^\dagger H z$，且非负当且仅当 $H\succeq 0$。
 :::
 
 ::: proof
-第 1 款将外积矩阵乘积 $\operatorname{vecMulVec}(\psi, \operatorname{star}\psi)\operatorname{vecMulVec}(\phi, \operatorname{star}\phi)$ 的迹按有限求和重排为 $(\operatorname{star}\phi \mathbin{\cdot_v} \psi)\overline{(\operatorname{star}\phi \mathbin{\cdot_v} \psi)} = \|\operatorname{star}\phi \mathbin{\cdot_v} \psi\|^2$。第 2 款结合 `recordWeight` 的迹定义与完备正交投影族对未读态 $\sum_j P_j \rho P_j$ 的归一化条件态展开直接得出。第 3 款通过全纯—反全纯双向次数分解刻画 $e^{i(d - \bar{d})\theta} = 1$ 的系数支撑判据，证明非零平衡单项式至少含一个 $z_i$ 与一个 $\overline{z}_j$（故次数 $\ge 2$），并在二次实值情形下由极化恒等式唯一确定厄米系数矩阵 $H$ 及其半正定性等价判据。完整证明由 Lean 内核检查。
+前两款直接展开秩一外积之迹与完备记录条件态归一化求和；第 3 款按单项式相位电荷平衡 $d=\bar d$ 刻画不变子代数，并由极化恒等式在二次实值情形唯一提取厄米矩阵 $H$。完整证明由 Lean 内核检查。
 :::
 
 需要注意 [@thm-ch29-born-handshake-and-phase-fairness] 的精确边界：第 1 款给出的结论是标量记录权重恒等式而非算子夹持式 $P_\psi P_\phi P_\psi = |\langle\phi|\psi\rangle|^2 P_\psi$（后者为上文归一化向量上的手工矩阵推导），第 3 款在单复变量情形下给出非负二次型 $c|z|^2$（$c \ge 0$），还需附加单位概率定标才固定 $c = 1$；定理本身属于多项式不变量与矩阵迹代数，并不单独证明物理超前波传播。取单比特参数化 $|\psi_\chi\rangle = e^{i\chi}(1, 0)^{\mathsf{T}}$ 与 $|\phi_\theta\rangle = (\cos(\theta/2), \sin(\theta/2))^{\mathsf{T}}$（布洛赫球面夹角为 $\theta$，希尔伯特空间交叠半角为 $\theta/2$，并用 $I - P_\phi$ 补全二元正交记录族以契合第 2 款前提），正向振幅 $a_{\mathrm{fwd}} = \cos(\theta/2)e^{i\chi}$ 与共轭回波 $a_{\mathrm{echo}} = \cos(\theta/2)e^{-i\chi}$ 随参考相位 $\chi$ 反向旋转，而它们的握手乘积纹丝不动地锁在 $p = \cos^2(\theta/2)$（在本书的 `MODEL` 诠释与下文 [@rem-ch29-transactional-tsvf-eraser-literature] 引述的交易诠释文献中，可将这对共轭因子直观读作跨越首尾边界的双向握手锁扣）：
@@ -114,25 +80,14 @@ $$
 一旦明白物理概率由首尾两端的厄米配对共同锁定，所谓“未来对过去发生干涉”便褪去了全部神秘色彩：局部观察者之所以觉得过去已经不可逆转，仅仅是因为自身偏迹视角丢失了环境与关联扇区的相干相位；而在未作不可逆丢弃的联合系统中，幺模相位记录支持相干逆转，未来测量基的选择则在不改动过去无条件边缘总和的前提下，将联合记录分拣为互补的干涉子系综。我们先将联合相干逆转、局部偏迹访问缺陷、二分边缘关联盲区与正算子格拉姆因式分解四条核心定理形式化锁定，再集中梳理对应的物理文献与手工无信令及置换恒等式：
 
 ::: {.theorem #thm-ch29-reversal-access-and-gram-realizability title="多副本幺模记录相干逆转、受控记录偏迹访问缺陷、局域边缘关联盲区与正算子格拉姆可实现性" lean="D5/S3/ObserverMemory/JointCoherentReversal.joint_coherent_reversal, D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect, D5/S3/Quantum/Entanglement/LocalMarginalCorrelationBlindSpot.local_marginal_correlation_blind_spot, D5/S3/QuantumBounds/GramRealizability.gram_realizability"}
-关于环境记录逆转、局部约化不可逆性、二分关联正交盲区与希尔伯特空间正算子内积实现，以下四项陈述成立：
-
-1. **有限多副本幺模重叠记录的联合相干逆转**（[`joint_coherent_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.joint_coherent_reversal)）：设有限可判定副本指标集为 `Copy`（`[Fintype Copy] [DecidableEq Copy]`），环境记录族为 $\mathrm{records} : \mathrm{Copy} \to \mathrm{EnvironmentRecord}$，$\rho \in M_2(\mathbb{C})$，$i, j \in \operatorname{Fin} 2$。若在所选矩阵元 $(i, j)$ 上**每一份副本的记录交叠均为幺模复数**（$\forall k,\, \overline{\gamma_k(i, j)}\,\gamma_k(i, j) = 1$，其中 $\gamma_k = \operatorname{recordOverlap}(\mathrm{records}(k))$），则对全体副本同步执行共轭逆转映射 `reverseOn Finset.univ` 后精确恢复原始矩阵元：
-
-   $$
-   \operatorname{multiRecordChannel}\bigl(\operatorname{reverseOn}\,\mathrm{Finset.univ}\,\mathrm{records}\bigr)\bigl(\operatorname{multiRecordChannel}\,\mathrm{records}\,\rho\bigr)_{ij} = \rho_{ij}.
-   $$
-
-2. **受控拷贝记录的局部约化不可逆性即访问缺陷**（[`reduced_irreversibility_is_access_defect`](lean:D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect)）：对任意具有相同对角元（$\forall i,\, \rho_{ii} = \sigma_{ii}$）但不同非对角相干元（$\exists i \neq j,\, \rho_{ij} \neq \sigma_{ij}$）的两个二阶复矩阵 $\rho, \sigma \in M_2(\mathbb{C})$，受控拷贝算符 $\mathrm{copyUnitary} \in \mathrm{U}(\operatorname{Fin} 2 \times \operatorname{Fin} 2, \mathbb{C})$ 将空白环境初态分别演化为相异的联合受控记录态，但对环境求偏迹后的单比特约化态完全重合（$\operatorname{traceEnvironment}(\widetilde{\rho}) = \operatorname{traceEnvironment}(\widetilde{\sigma})$）；因此不存在任何仅从约化态出发的恢复映射能同时还原两个联合态，而全局伴随幺正演化 $\operatorname{unitaryEvolution}(\operatorname{star}\mathrm{copyUnitary})$ 则精确恢复各自的原始空白环境直积态。
-3. **二分无迹厄米算子空间中局域边缘与关联扇区的正交盲区分解**（[`local_marginal_correlation_blind_spot`](lean:D5/S3/Quantum/Entanglement/LocalMarginalCorrelationBlindSpot.local_marginal_correlation_blind_spot)）：对满足 $1 \le m$、$1 \le n$ 且 $1 < mn$ 的正整数 $m, n$，视为实希尔伯特空间的二分厄米算子空间 `BipartiteHermitian m n` 中的无迹子空间 `bipartiteTraceZero m n`（实维数 $m^2 n^2 - 1$）直和分解为局域边缘扇区与关联扇区，其实维数分别为 $(m^2 - 1) + (n^2 - 1)$ 与 $(m^2 - 1)(n^2 - 1)$（例如双比特 $m = n = 2$ 时在 $4^2 - 1 = 15$ 维无迹厄米实空间中局域扇区占 $6$ 维、关联扇区占 $9$ 维，占比 $9/15 = 3/5$），且两扇区在实希尔伯特—施密特内积下严格正交；同时，双比特贝尔纯态密度矩阵 `bellDensity`（秩 $1$）与经典关联混态 `classicalCorrelatedDensity`（非幂等，$\rho_{\mathrm{cl}}^2 \neq \rho_{\mathrm{cl}}$）两侧偏迹完全一致而全局态严格不等。
-4. **完备复内积空间正算子的格拉姆伴随平方可实现性**（[`gram_realizability`](lean:D5/S3/QuantumBounds/GramRealizability.gram_realizability)）：设 $V$ 为完备复内积空间，$Q : V \to_L[\mathbb{C}] V$ 为连续线性算子，则 $Q$ 为正算子（$0 \le Q$）当且仅当存在连续线性算子 $O : V \to_L[\mathbb{C}] V$ 使得
-
-   $$
-   Q = O^\dagger \circ_L O \quad \land \quad \forall x, y \in V,\; \langle Q x, y\rangle_{\mathbb{C}} = \langle O x, O y\rangle_{\mathbb{C}}.
-   $$
+1. **有限多副本幺模记录联合相干逆转**（[`joint_coherent_reversal`](lean:D5/S3/ObserverMemory/JointCoherentReversal.joint_coherent_reversal)）：若有限副本族在矩阵元 $(i,j)$ 上的每份环境记录交叠均为幺模复数（$|\gamma_k(i,j)|=1$），则对全体副本同步施加共轭逆转映射 `reverseOn` 精确恢复原始矩阵元 $\rho_{ij}$。
+2. **受控拷贝局部不可逆即访问缺陷**（[`reduced_irreversibility_is_access_defect`](lean:D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect)）：同对角、异非对角相干的两个单比特态经受控拷贝后得到相异联合态却具相同单比特偏迹，故任何仅看约化态的局部映射均无法同时复原，而全局伴随幺正 `star copyUnitary` 精确还原初态（见第 4 章）。
+3. **局域边缘与关联扇区正交盲区**（[`local_marginal_correlation_blind_spot`](lean:D5/S3/Quantum/Entanglement/LocalMarginalCorrelationBlindSpot.local_marginal_correlation_blind_spot)）：$m\times n$ 二分无迹厄米实空间正交直和分解为 $(m^2-1)+(n^2-1)$ 维局域扇区与 $(m^2-1)(n^2-1)$ 维关联扇区（双比特为 $6+9=15$）；秩 $1$ 贝尔态与非幂等经典关联混态同边缘却全局相异（见第 13 章）。
+4. **正算子格拉姆可实现性**（[`gram_realizability`](lean:D5/S3/QuantumBounds/GramRealizability.gram_realizability)）：完备复内积空间上有界线性算子 $Q\ge 0$ 当且仅当存在有界算子 $O$ 使 $Q=O^\dagger O$ 且 $\langle Qx,y\rangle=\langle Ox,Oy\rangle$。
 :::
 
 ::: proof
-第 1 款沿有限副本集展开多记录信道对矩阵元 $(i, j)$ 的逐副本交叠连乘因子，利用每个副本满足 $|\gamma_k(i, j)|^2 = 1$ 得共轭逆转连乘积等于 $1$。第 2 款直接计算受控拷贝幺正门作用后的联合分块矩阵与环境偏迹，验证偏迹仅依赖输入对角元 $\rho_{ii} = \sigma_{ii}$，由单值函数不可能把同一输入映成两个相异联合态排除局部恢复映射，并用幺正群元伴随逆元复原初态。第 3 款通过无迹泡利/基算子张量积子空间的实维数计数与迹正交检验建立 $(m^2-1)+(n^2-1)$ 对 $(m^2-1)(n^2-1)$ 的正交直和，并核验双比特贝尔态与对角经典关联态的双侧偏迹均为 $I_2/2$。第 4 款正向对正连续自伴算子取有界平方根 $O = Q^{1/2}$，反向由 $\langle O^\dagger O x, x\rangle = \|O x\|^2 \ge 0$ 证得算子正性。完整证明由 Lean 内核检查。
+四款分别由幺模连乘积 $|\gamma_k|^2=1$ 消去、受控拷贝偏迹仅留对角元与幺正可逆性、无迹张量基 HS 计数以及正算子有界平方根 $O=Q^{1/2}$ 直接证得。完整证明由 Lean 内核检查。
 :::
 
 这里同样须守住形式边界：[@thm-ch29-reversal-access-and-gram-realizability] 第 1 款的 `reverseOn` 仅将记录交叠取复共轭，当 $|\gamma_k| < 1$ 时给出 $|\gamma_k|^2 < 1$ 而无法撤销正交零交叠（$\gamma_k = 0$），真正给出联合系统物理幺正逆演化的是第 2 款中的显式 `star copyUnitary`；第 3、4 款本身亦不直接陈述任意未来测量仪器的无信令定理或三元实格拉姆行列式置换公式。下面这则注记将经典文献背景与两项精确手工推导逐一列出：
@@ -194,19 +149,13 @@ $$
 下面这条冻结定理将圆周双覆叠路径提升、二元分式自应用四重命运分类与 Dottie 有理逆幂级数端点统一收入内核保证：
 
 ::: {.theorem #thm-ch29-double-cover-fates-and-dottie title="圆周双覆叠历史路径提升、二元分式自应用四重命运分类与余弦不动点有理逆级数定理" lean="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift, D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates, D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint"}
-关于圆周平方双覆叠单值性换叶、二元分式自应用分类与正实余弦不动点级数表示，以下三项陈述成立：
-
-1. **圆周平方双覆叠的唯一路径提升、无连续全局截面与 $2\pi$ 对径换叶**（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)）：记单位圆周映射 $\operatorname{square}(z) = z^2$ 及其二叶商覆叠映射 `covering`。则：（a）对任意连续底路径 $\mathrm{basePath} : C(I, \mathrm{Circle})$ 与满足 $\mathrm{basePath}(0) = \operatorname{square}(\mathrm{initial})$ 的纤维初值 $\mathrm{initial}$，存在唯一连续提升路径 $\mathrm{lifted}$ 使得 $\operatorname{square} \circ \mathrm{lifted} = \mathrm{basePath}$ 且 $\mathrm{lifted}(0) = \mathrm{initial}$；（b）不存在连续全局截面 $\mathrm{selector} : \mathrm{Circle} \to \mathrm{Circle}$ 使得对所有点成立 $\operatorname{square}(\mathrm{selector}(z)) = z$；（c）将底空间整圈路径 $\mathrm{fullTurn}(t) = \operatorname{Circle.exp}(2\pi t)$ 从初值 $1$ 提升，所得路径满足 $\operatorname{square} \circ \mathrm{lifted} = \mathrm{fullTurn}$、$\mathrm{lifted}(0) = 1$ 且终点翻至对径叶 $\mathrm{lifted}(1) = -1$。
-2. **非退化二元分式自应用映射的四重命运唯一分类**（[`self_application_four_fates`](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates)）：对系数取自 $\operatorname{Fin} 2$ 且满足非退化条件 $ad - bc \neq 0$（`Nondegenerate m`）的任意二元分式映射 $m = \langle a, b, c, d\rangle$（其不动点二次型系数三元组为 $(c, d - a, -b)$，判别式为 $\Delta = (d - a)^2 + 4bc$），$m$ 唯一归属于空命运 `.empty`、死锁命运 `.dead`、坍缩命运 `.collapse` 与活性黄金命运 `.live` 四者之一（$\exists!\,\mathrm{fate},\, \operatorname{HasFate}(m, \mathrm{fate})$）；且 $\operatorname{HasFate}(m, \mathrm{.live}) \iff \operatorname{IsPhiFamily}(m)$，此时不动点系数三元组必为 $(1, -1, -1)$ 或 $(1, 1, -1)$，判别式恒为 $\Delta = 1^2 + 4 = 5$。
-3. **正实余弦不动点的存在唯一性与 $\pi$ 处有理逆幂级数绝对可和收敛**（[`rational_inverse_endpoint`](lean:D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint)）：存在实数 $\theta \in (0, 1)$ 满足 $\cos\theta = \theta$，且该根在全体正实数 $t > 0$ 中是 $\cos t = t$ 的唯一解；同时，有理系数形式复合逆幂级数 `inverse`（对应 $2X + 2\arcsin X$ 在 $\mathbb{Q}$ 上的形式逆级数）在 $\pi$ 处绝对可和并精确收敛于 $\theta$：
-
-   $$
-   \operatorname{Summable}\Bigl(n \mapsto \bigl|(\operatorname{coeff}_n(\mathrm{inverse}) : \mathbb{R})\bigr|\,\pi^n\Bigr) \;\land\; \operatorname{HasSum}\Bigl(n \mapsto (\operatorname{coeff}_n(\mathrm{inverse}) : \mathbb{R})\,\pi^n,\; \theta\Bigr).
-   $$
+1. **圆周平方双覆叠路径提升与 $2\pi$ 换叶**（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)）：在二叶覆叠 $\operatorname{square}(z)=z^2$ 下，给定起点原像后，底路径具唯一连续提升、无连续全局截面，且整圈路径 $t\mapsto e^{2\pi i t}$ 从 $1$ 提升后落于对径点 $-1$（见第 5 章）。
+2. **二元分式自应用四重命运分类**（[`self_application_four_fates`](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates)）：系数取自 $\{0,1\}$ 的每个非退化分式映射唯一归入 `.empty`、`.dead`、`.collapse`、`.live` 之一，其中活性黄金命运等价于黄金族（判别式 $\Delta=5$，见第 24 章）。
+3. **余弦正不动点唯一性与有理逆级数收敛**（[`rational_inverse_endpoint`](lean:D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint)）：$\cos t=t$ 在 $(0,\infty)$ 上存在唯一正根 $\theta\in(0,1)$，且 $2X+2\arcsin X$ 的有理形式逆级数在 $\pi$ 处绝对可和并收敛于 $\theta$（见第 24 章）。
 :::
 
 ::: proof
-第 1 款调用二叶覆叠映射的同伦路径提升存在唯一性，对整圈路径 $t \mapsto e^{2\pi i t}$ 直接检验提升曲线 $t \mapsto e^{\pi i t}$ 在 $t = 0$ 取 $1$、在 $t = 1$ 取 $-1$；若存在连续全局截面，则将整圈路径复合该截面会导出起点与终点相等但又必须等于唯一提升终点 $-1 \neq 1$ 的矛盾。第 2 款在二元系数集 $\operatorname{Fin} 2$ 的全部 $16$ 个四元组中，以整数行列式筛出非退化元，逐一核验二次系数与判别式对四类命运的互斥完备划分及黄金族判别式 $1^2 + 4 = 5$。第 3 款由 $z+\sin z$ 的解析逆函数 $G$ 构造 $H(Y)=\sin(G(Y/2))$，将其泰勒系数与有理形式逆级数逐项识别；利用 $\pi < 13/4$ 位于已证解析圆盘内部得到绝对可和与求和值 $H(\pi)=\theta$，再由余弦单调性排除其他正实根。完整证明由 Lean 内核检查。
+三款分别由二叶覆叠唯一路径提升（$t\mapsto e^{\pi i t}$ 排除全局截面）、$16$ 组二元四元组行列式与判别式穷举分类，以及 $H(Y)=\sin(G(Y/2))$ 在解析圆盘（$\pi<13/4$）内的收敛与余弦单调性证得。完整证明由 Lean 内核检查。
 :::
 
 下方实验卡将双臂相对相位干涉端口、Deutsch 比特翻转密度矩阵不动点小窗、圆周双覆叠 $2\pi$ 换叶提升与实标量 $\cos\theta^* = \theta^*$ 二分收敛曲线并列呈现，清晰展示不同数学机制如何各自消解自否振荡：

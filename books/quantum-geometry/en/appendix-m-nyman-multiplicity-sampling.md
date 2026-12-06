@@ -472,6 +472,25 @@ The paired partial sums have the finite limit $A_0-C$ exactly when $d=g=0$. This
 
 The depth remainder and the averaged exponential remainder for the gaps follow the same reciprocal-product recurrence. After dividing the lists by their respective maxima, each additional unit rate gives a partial sum of the previous list's remainders plus an order-independent correction. Binomial normalization yields both a pointwise limit and a bound at every order. At $bv=1$, the powers of the two maximal rates leave a factor $b^L$ in the product. A constant times $(1+u^2)^{-1}$ dominates the normalized integrand, and its limiting kernel is $bu^2/(1+bu^2)^2$. The integral of this kernel on the positive half-line, multiplied by $4/\pi$, equals $b^{-1/2}$. The depth and the finite gap vector stay fixed as the number of pairs tends to infinity. [Paired limit at the critical radius](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCriticalPairing.finite_gap_series_critical_pairing)
 
+**Finite-order error of the depth remainder.** In a fixed finite list $D$, let the maximal rate $b>0$ occur $d+1$ times, and suppose every entry of the remaining list $T$ lies in $[0,b)$. Set $H=\prod_{t\in T}(1-t/b)^{-1}$, and let $P(D,j,s)$ be the order-$j$ positive remainder of the reciprocal-product recurrence. One constant $C_D\ge0$ bounds the deficit for every integer $j\ge0$ and real spectral argument $s\ge0$.
+
+$$
+0\le H-(1+bs)\frac{P(D,j,s)}{b^j\binom{j+d}{d}}\le\frac{C_D}{j+1}.
+$$
+
+When $d=0$, the same deficit is also bounded by $A\rho^j$, with $A\ge0$ and $0<\rho<1$. The constants depend only on the fixed rates and their multiplicities. The bounds include an empty tail, repeated subcritical rates and every permutation of the list.
+
+Scale the maximal rate to one. For a single unit rate, the coefficients of the tail at zero spectral argument admit a geometric bound with ratio strictly below one. Adding a unit rate sums the preceding binomial-weighted deficits through order $j$, together with an order-zero correction in $[0,1]$. Dividing by the binomial weight at the new multiplicity yields the inverse-linear estimate uniformly in the spectral argument. This bounds the depth factor in the paired integral. [Uniform depth remainder estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformDepthDeficit.normalizedRemainder_uniform_deficit)
+
+When $d\ge 1$, the deficit has a signed first correction. Put $\mu_D=\sum_{t\in T}(t/b)/(1-t/b)$ and $q_D=bs/(1+bs)$. The same range of $j$ and $s$ admits one constant $C$ such that
+
+$$
+\left|H-(1+bs)\frac{P(D,j,s)}{b^j\binom{j+d}{d}}-H(\mu_D+q_D)\frac{d}{j+d}\right|
+\le \frac{C}{(j+1)^2}.
+$$
+
+The omitted zero-spectral tails have total mass $H(1+\mu_D)$ when summed over all starting orders. Summing the coefficients at $s$ and including the order-zero boundary for the second maximal rate leaves $H(\mu_D+q_D)$. Further prefix sums raise the binomial degree, and the ratio of adjacent binomial weights is $d/(j+d)$. With an empty tail and two maximal rates the formula is exact at every order. In the paired integral the depth term therefore enters with a minus sign in the normalized remainder, using $s=u^2$ and $j=n+k+1$. [Signed depth remainder estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSignedDepthDeficit.normalizedRemainder_signed_deficit)
+
 **When the radius moves with the truncation order.** Write $A_k(a,p)$ to display the depth and gap parameters. Keep $a>0$ fixed and multiply every gap by $c>0$. For every $k\ge 0$,
 
 $$
@@ -530,6 +549,204 @@ $$
 e^{x_1\alpha+x_2\beta+x_3\gamma-x_4\lambda}\,dx_1\,dx_2\,dx_3 .
 $$
 The fourth rate has $r_k-e^{-\lambda/k}=o(1/k)$. Both rates belong to $[0,1]$, so for $j\le k$ the difference between their $j$th powers is at most $k|r_k-e^{-\lambda/k}|$. This controls the replacement throughout the lattice sum. The four counts summing to $k$ give a three-dimensional grid, and the coordinate volume $1/6$ accounts for the factor $6$. The new depth factor is $b$, and the four-way tie introduces $3!$ in place of $2!$ in the prefactor. The result allows equal exponents and any index with $r_k=1$. In particular, if $r_k=1$ and the three original exponents are zero, the limit is $b C_{\mathrm{tie}}/3$. [Critical limit with a fourth gap on the inverse-cutoff scale](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFiniteScaleTail.threeGapSplitting_finiteScaleTail_critical_limit)
+
+**How the two coefficients meet.** Keep the original three exponents fixed. Let $T_3(\eta)$ be the normalized triangle average for $(\alpha,\beta,\eta)$ and $T_4(\delta)$ the normalized tetrahedral average for $(\alpha,\beta,\gamma,\delta)$. Integrating in the third tetrahedral coordinate, from $0$ to $1-x_1-x_2$, gives
+
+$$
+\frac{\gamma-\delta}{3}\,T_4(\delta)=T_3(\gamma)-T_3(\delta).
+$$
+
+The factor $\gamma-\delta$ comes from differentiating the exponential along that interval. The two endpoints give the two triangle integrands. This form also holds at $\delta=\gamma$. It is the divided-difference recursion for the exponential under the Genocchi–Hermite simplex formula. [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
+
+With $\delta=-\lambda$, the term $T_3(-\lambda)$ tends to zero by dominated convergence since $x_1+x_2=1$ has area zero. The factor $\lambda/(\lambda+\gamma)$ tends to one, so $\lambda T_4(-\lambda)/3\to T_3(\gamma)$. [Endpoint limit of the simplex average](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpoint.tetrahedronAverage_endpoint_limit)
+
+For every real $\lambda\ge0$ the endpoint error satisfies
+
+$$
+\left|\frac{\lambda T_4(-\lambda)}3-T_3(\gamma)\right|
+\le \frac{C_e}{1+\lambda},\qquad
+C_e=4e^{|\alpha|+|\beta|}+2|\gamma|e^{|\alpha|+|\beta|+|\gamma|}.
+$$
+
+The multiplicative identity writes the signed difference as $-T_3(-\lambda)-\gamma T_4(-\lambda)/3$, including $\lambda+\gamma=0$. In each integral the factor $e^{-\lambda s}$ integrates along a slack interval of length at most one. Its integral is at most $2/(1+\lambda)$. Bounds on the remaining exponents give the constant above. [Uniform endpoint rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate)
+
+The endpoint error also has a signed first correction. Write
+$E(\lambda)=\lambda T_4(-\lambda)/3-T_3(\gamma)$ and
+$L(\alpha,\beta)=\int_0^1 e^{t\alpha+(1-t)\beta}\,dt$. For each fixed real triple of face exponents there is one $C_2\ge0$ such that for all real $\lambda\ge0$,
+$$
+\left|E(\lambda)+\frac{2L(\alpha,\beta)+\gamma T_3(\gamma)}{1+\lambda}\right|
+\le\frac{C_2}{(1+\lambda)^2}.
+$$
+Integrating one coordinate of the triangle gives $(\beta+\lambda)T_3(-\lambda)/2=L(\alpha,\beta)-L(\alpha,-\lambda)$. Together with the tetrahedral identity this determines the correction, and the same slack-interval bound controls the remaining segment integral. The two multiplicative identities include $\beta+\lambda=0$ and $\gamma+\lambda=0$. If all three fixed exponents vanish, then $L=T_3(0)=1$ and the signed correction is $-2/(1+\lambda)$. [Signed first correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order)
+
+**Hand derivation.** Multiplying the finite-scale mass normalization $A_k^+/k^{d+3}$ by $k(1-r_k)$ gives the divergent-scale normalization $(1-r_k)A_k^+/k^{d+2}$. At each fixed $\lambda$ this gives the coefficient $bC_{\mathrm{tie}}\lambda T_4(-\lambda)/3$, which tends to $bC_{\mathrm{tie}}T_3(\gamma)$. Here the cutoff limit is taken at each fixed $\lambda$ before sending $\lambda$ to infinity.
+
+**A cutoff-uniform lattice bound.** Fix the three face exponents $\alpha,\beta,\gamma$. For an integer $k\ge1$ and $0\le r\le1$, put $\lambda=k(1-r)$ and write
+
+$$
+H_k(r)=\frac1{k^3}\sum_{n_1+n_2+n_3+n_4=k}
+r^{n_4}\exp\!\left(\frac{\alpha n_1+\beta n_2+\gamma n_3}{k}\right),
+$$
+
+where the counts are nonnegative integers and $0^0=1$. With the tetrahedral probability average $T_4$ above, there is a constant $C\ge0$ depending only on the three fixed exponents such that
+
+$$
+(1+\lambda)\left|H_k(r)-\frac{T_4(-\lambda)}6\right|\le\frac Ck
+$$
+
+for every such $k$ and $r$. [Uniform fourth-gap lattice error](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap.fourthGap_uniform_lattice_error)
+
+Let $z=(e^{\alpha/k},e^{\beta/k},e^{\gamma/k},r)$ and write $Z=\sum_i z_i x_i$ on the tetrahedron. The $k$th moment of a weighted sum of four independent rate-one exponentials is $k!$ times the unnormalized lattice sum. Separating the Gamma radial variable from the uniform simplex gives the same moment as $(k+3)!\int_T Z^k\,dx$. This identifies the original lattice sum with the affine-power integral, including coincident weights and $r=0$. [Carl de Boor, *Divided Differences* (2005), equation (52)](https://arxiv.org/pdf/math/0502036v1#page=19)[^nyman-de-boor-2005]
+
+In the pointwise comparison put $t=\lambda x_4$ and $u=Z-1$. The fourth weight contributes exactly $-t/k$ to $u$. The difference-of-powers bound keeps the decay from the largest base and gives an error bounded by a constant times $e^{-t/2}/k$ for large $k$. The endpoint estimate controls its integral on the scale $1/(1+\lambda)$, and the factorial prefactor contributes a further error of the same order. The lattice estimate is for the zero spectral argument before the depth integral.
+
+**The signed lattice correction across the full fourth-gap range.** For the same rates, let $k\ge1$ and take real $0\le\lambda\le k$, with $r=1-\lambda/k$. On the coordinate tetrahedron $T$, put $h=1-x_1-x_2-x_3$ and
+$$
+A=\alpha x_1+\beta x_2+\gamma x_3-\lambda h,
+\qquad B=\tfrac12(\alpha^2x_1+\beta^2x_2+\gamma^2x_3).
+$$
+Write $I=\int_T e^A\,dx$ and $L=\int_T e^A(6+B-A^2/2)\,dx$. If $P_k$ is the positive remainder at zero spectral argument, a constant $C\ge0$ depending only on $\alpha,\beta,\gamma$ satisfies
+$$
+(1+\lambda)\left|\frac{P_k}{k^3}-I-\frac{L}{k}\right|\le\frac{C}{k^2}.
+$$
+With $Z=x_1e^{\alpha/k}+x_2e^{\beta/k}+x_3e^{\gamma/k}+hr$ and $N_k=(k+1)(k+2)(k+3)/k^3$, the same constant satisfies
+$$
+(1+\lambda)\int_T
+\left|N_kZ^k-e^A\left(1+\frac{6+B-A^2/2}{k}\right)\right|\,dx
+\le\frac{C}{k^2}.
+$$
+The first integral $I$ equals $T_4(-\lambda)/6$. Comparing $Z$ with $e^{A/k}$ gives the correction $B-A^2/2$ after taking the $k$th power, with the exponential decay in $\lambda h$ retained by a common upper bound on the two bases. The normalization gives $6/k$. Half the decay absorbs the polynomial in $\lambda h$ and the other half integrates to at most a constant times $(1+\lambda)^{-1}$. The exact simplex identity and the integral triangle inequality give the scalar bound. [Uniform signed lattice correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction)
+
+For zero face exponents, integrate against the slack density $(1-h)^2/2$ and use $P_k=\binom{k+3}{3}$ and $P_k=\binom{k+2}{2}$ at the respective endpoints. The residual $E_k(\lambda)=P_k/k^3-I-L/k$ is then
+$$
+E_k(0)=\frac{11}{6k^2}+\frac1{k^3},\qquad E_k(k)=\frac3{k^3}-e^{-k}\left(\frac1{2k^2}+\frac2{k^3}\right).
+$$
+Thus $k^2(1+\lambda)E_k(\lambda)$ tends to $11/6$ at $\lambda=0$ and $3$ at $\lambda=k$.
+
+**The full-scale signed correction for tails of fixed length.** Use the same $I,L$. Removing $e^{\alpha/k}$ leaves three rates and the triangle integral in coordinate area
+
+$$
+F=\int_{x,y\ge0,\,x+y\le1}e^{\beta x+\gamma y-\lambda(1-x-y)}\,dx\,dy.
+$$
+
+Fix the three face exponents, a list length $\ell$, and a margin $\delta>0$. Let $T$ be any length-$\ell$ list of tail rates with $0\le t\le1-\delta$. The four moving rates retain the original $k$. Write $P_j^T(s)$ for the order-$j$ positive remainder after prepending $T$ to these four rates, and set
+
+$$
+\begin{aligned}
+M_T&=\prod_{t\in T}(1-t)^{-1},\\
+\mu_T&=\sum_{t\in T}\frac{t}{1-t},\\
+H&=\alpha I+F,\\
+q&=\frac{s}{1+s}.
+\end{aligned}
+$$
+
+One constant $C\ge0$ depends only on the three face exponents, $\ell$, and $\delta$. For every such $T$, integers $k\ge1$ and $0\le i\le k$, and real $0\le\lambda\le k$ and $s\ge0$,
+
+$$
+(1+\lambda)\left|\frac{(1+s)P^T_{k-i}(s)}{k^3}
+-M_T\left[I+\frac{L-(q+i+\mu_T)H}{k}\right]\right|\le \frac{C(1+i)^2}{k^2}.
+$$
+
+The empty tail with $i=0$ gives the [uniform signed spectral correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction) for the four moving rates. The shift contributes $-iH/k$. For each added tail rate $t$, the recurrence multiplies the comparison by the geometric mass $(1-t)^{-1}$ and includes the mean $t/(1-t)$ in the first-order correction. The bound $M_T\le\delta^{-\ell}$ lets the induction on length control the error constant before choosing the list. At $i=k$, the remainder is the order-zero reciprocal product. The bound applies to the gap remainder before the depth integral and allows zero and repeated tail rates. A nonempty tail requires $\delta\le1$. An empty tail allows any $\delta>0$. [Full-scale correction with fixed-length tails](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapFixedTailCorrection.fourthGap_uniform_fixed_tail_signed_correction)
+
+Omitting the first-order term gives a weighted error of order $O((1+i)/k)$ around the leading term $M_T I$. This uses the uniform bounds on $(1+\lambda)|L|$ and $(1+\lambda)|H|$ and the inequality $1+i\le 2k$. With an empty tail and zero shift this gives the leading-order estimate for four rates. [Uniform spectral estimate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralTransfer.fourthGap_uniform_spectral_error) · [Uniform estimate with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTail.fourthGap_uniform_fixedTail_error)
+
+The zero-spectrum lattice sum has a signed correction throughout $0\le r<1$. Fix the face exponents $\alpha,\beta,\gamma$. Write $L(a,b)=\int_0^1 e^{ta+(1-t)b}\,dt$ and set
+$$
+A=\tfrac12 T_3(\gamma),\qquad
+S=L(\alpha,\beta)+L(\beta,\gamma)+L(\gamma,\alpha),\qquad
+D=L(\alpha,\beta)+\gamma A .
+$$
+There is a constant $C\ge0$ depending only on the exponents such that for every integer $k\ge1$ and $0\le r<1$,
+$$
+\left|\lambda H_k(r)-A-\frac{S/2-rD/(1-r)}{k}\right|
+\le \frac{C}{k^2(1-r)^2},\qquad \lambda=k(1-r).
+$$
+The fourth count $j$ leaves a triangle of side $1-j/k$. The three edge integrals of the unit triangle give the half-weight sum $S/2$. Replacing the edge integrals on the slice by their unit-triangle values contributes to the remainder. The derivative at side length one of the exponential integral over the triangle is $D$. Under the geometric weights $(1-r)r^j$, the expected value of $j$ is $r/(1-r)$, which gives the signed shift. Keeping the factor $1-r$ in the second moment gives the inverse-square bound in $\lambda$. The estimate includes $r=0$ and coincident exponents. At $\alpha=\beta=\gamma=0$ the coefficient is $3/2-r/(1-r)$. [Signed cutoff correction of the lattice sum](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction)
+
+For $\lambda>0$, the continuous expansion gives $\lambda T_4(-\lambda)/6=A-D/\lambda+O(\lambda^{-2})$. Combining the two expansions gives
+$$
+\lambda\bigl(H_k(r)-T_4(-\lambda)/6\bigr)=\frac{S/2+D}{k}+O(\lambda^{-2}),
+$$
+with an error constant depending only on the exponents. On each fixed interval $0\le r\le R<1$ this is an inverse-square cutoff error. For moving rates, the bound gives an error smaller than $1/k$ when $\lambda/\sqrt{k}\to\infty$. The spectral, fixed-tail and depth terms still enter the integrated mass.
+
+Let $R_k(r,s)$ be the order-$k$ positive remainder of the four rates $r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k}$ at spectral argument $s\ge0$. Then $R_k(r,0)/k^3=H_k(r)$. When $r<1$, the triangle and segment integrals give the signed coefficient in the endpoint normalization. With the same $A,S,D,L,\lambda$, write $q=s/(1+s)$. For all integers $k\ge1$, $0\le r<1$, and $s\ge0$, one constant depending only on the three exponents gives
+
+$$
+\left|\frac{(1-r)(1+s)}{k^2}R_k(r,s)
+ - A-\frac{S/2-rD/(1-r)-q\bigl(\alpha A+L(\beta,\gamma)\bigr)}{k}\right|
+ \le \frac{C}{\lambda^2}.
+$$
+
+Remove $e^{\alpha/k}$ in the exact resolvent recurrence. The remaining three rates have leading normalized value $L(\beta,\gamma)$ at order $k+1$, with error bounded by a constant times $1/\lambda$. This follows from the two-rate divided difference and the first moment of the geometric weights across the shifts. Expanding $e^{\alpha/k}$ supplies the term $\alpha A$. Both terms carry the factor $q$, which stays bounded as $s$ grows. Setting $s=0$ recovers the lattice expansion. [Signed spectral correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction)
+
+In the weighted lattice-minus-continuum comparison, the correction becomes $[S/2+D-q(\alpha A+L(\beta,\gamma))]/k$ with the same $O(\lambda^{-2})$ error. At zero face exponents and $r=0$, the correction in the normalized remainder is $(3/2-q)/k$ and the residual is $(1+s)^{-2}/k^2$. The fixed-tail and depth factors remain to be expanded to the same order before identifying the integrated correction.
+
+For the endpoint expansion with a fixed tail, write $B_k=(r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k})$. Use $P(D,n,s)$ for the order-$n$ positive remainder of the list $D$ at spectral argument $s$.
+
+For the signed term, keep the same cutoff and let $T$ be a fixed finite list with entries in $[0,1)$. Its geometric mass is $M=\prod_{t\in T}(1-t)^{-1}$ and its normalized first count moment is $\mu=\sum_{t\in T}t/(1-t)$, with repetitions counted in both expressions. Using the preceding triangular integral and segment integrals, let $H=\alpha A+L(\beta,\gamma)$ and $B=S/2-rD/(1-r)-sH/(1+s)$. For $k\ge1$, $0\le i\le k$, $0\le r<1$, and $s\ge0$,
+
+$$
+\left|\frac{(1-r)(1+s)}{k^2}P(T\mathbin{+\!\!+}B_k,k-i,s)
+-M\left(A+\frac{B-(i+\mu)H}{k}\right)\right|
+\le \frac{C(1+i)^2}{[k(1-r)]^2}.
+$$
+
+The same constant $C$ applies throughout this range for fixed $T,\alpha,\beta,\gamma$. [Signed correction with a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction)
+
+At $s=1$ the resolvent recurrence gives the forward order increment from the difference between the normalized remainders at $s=0$ and $s=1$. A second order difference bound transfers the increment to all $s\ge0$ and controls the sum back to order $k-i$. Each tail rate multiplies the affine comparison by $(1-t)^{-1}$ and increases its delay by $t/(1-t)$. For example, at zero face exponents and $r=s=i=0$, the tails $(1/2)$ and $(1/4,1/3)$ both give $M=2$. Their first coefficients are $1$ and $4/3$, respectively.
+
+**The finite-cutoff critical mass.** For each integer $k\ge1$ and $r\in[0,1]$, let $A_k^+(r)$ be the mass with moving squared gaps $v e^{\alpha/k}$, $v e^{\beta/k}$, $v e^{\gamma/k}$ and $vr$. Put $\lambda=k(1-r)$ and set $n=N+3$. Fix natural numbers $m,N,d$ and a depth parameter $a>0$. The depth list consists of two unit rates and $m$ copies of $a^{-1}$, with $d+1$ copies of its maximum $b$. The gap scale $v$ satisfies $bv=1$, and the $N$ fixed gap coordinates satisfy $q_j^2<v$. Use the depth product $P_D$ and the fixed gap product $P_G=\prod_j(1-q_j^2/v)^{-1}$. One constant $C\ge0$ depending only on these fixed data and the three face exponents satisfies
+
+$$
+\left|
+\frac{A_k^+(r)}{k^3\binom{n+k+1+d}{d}} -
+\frac{b^{n+1}P_D P_G}{6a^m\sqrt b}\,T_4(-\lambda)
+\right|
+\le\frac{C}{k(1+\lambda)}.
+$$
+
+In the depth integral the two estimates use the same $u>0$, with spectral arguments $u^2$ and $v/u^2$ after scaling the gap rates by $v$. After taking out the spectral denominators, multiply the gap error by the bounded depth factor and the depth error by the weighted gap comparison. The depth order is $n+k+1$, so its uniform deficit is bounded by a constant times $1/k$. The relation $bv=1$ cancels the cutoff-dependent powers, and the common kernel has mass $1/\sqrt b$ with the half-line prefactor $4/\pi$. The inequality includes $r=0$ and $r=1$. The fixed tail products include all repeats and have value one for an empty list. [Uniform bound for the integrated mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformCriticalGapMass.critical_mass_uniform_bound)
+
+Write $M_k(r)$ for the normalized mass on the left and put $B=b^{n+1}P_D P_G/(2a^m\sqrt b)$. Multiplying the mass estimate by $\lambda$ bounds the difference from $B\lambda T_4(-\lambda)/3$ by $C/k$. Combining with the endpoint estimate gives
+
+$$
+\left|\lambda M_k(r)-BT_3(\gamma)\right|
+\le\frac{C}{k}+\frac{BC_e}{1+\lambda}.
+$$
+
+The bound holds with the same fixed depth and gap data for all natural $k\ge1$ and real $r\in[0,1]$. If $k(1-r)$ tends to infinity along a sequence, both terms vanish and the scaled mass converges to the triangular coefficient.
+
+Keeping the signed correction in the comparison further gives
+$$
+\left|\lambda M_k(r)-BT_3(\gamma)
++\frac{B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)}{1+\lambda}\right|
+\le\frac Ck+\frac{BC_2}{(1+\lambda)^2}
+$$
+under the same fixed depth and gap conditions. If $\lambda\to\infty$ and $(1+\lambda)/k\to0$, multiplication by $1+\lambda$ makes both error terms vanish. The scaled signed error $(1+\lambda)(\lambda M_k(r)-BT_3(\gamma))$ then tends to $-B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)$. At fixed $r<1$, the first term $C/k$ becomes an order-one error after that multiplication. The signed mass estimate below gives the coefficient at fixed $r$.
+
+**The signed critical mass across the full scale range.** Fix the admissible depth list, the number $N$ of fixed gap coordinates, the three face exponents, and a margin $\delta>0$. Allow any gap vector with $q_i^2/v\le 1-\delta$. Write $\mu_D$ and $\mu_G$ for the geometric count means of the normalized depth and gap tails, counting each repetition. Put $j=n+k+1$, $w=d/(j+d)$, and $c=b^{n+1}/a^m$. Use the same simplex coefficients $I,L,H=\alpha I+F$ as above. One constant $C\ge0$ depends only on these fixed data. For $k\ge1$, $0\le\lambda\le k$, and $r=1-\lambda/k$,
+
+$$
+\left|\frac{A_k^+(r)}{k^3\binom{j+d}{d}}
+-\frac{cP_DP_G}{\sqrt b}\left[I+\frac{L-(\mu_G+1/4)H}{k}-I(\mu_D+3/4)w\right]\right|
+\le\frac{C}{k^2(1+\lambda)} .
+$$
+
+The integral of the pointwise absolute error over $u>0$ satisfies the same bound $C/[k^2(1+\lambda)]$. The normalized scalar mass uses $4/\pi$ times the signed integral of the exact normalized density. Compare the exact gap–depth product divided by $k^3\binom{j+d}{d}$ with
+$(Z+Bp)p(1-p)$, where $p=(1+bu^2)^{-1}$, $Z=cP_DP_G[I+(L-\mu_GH)/k-I(\mu_D+1)w]$, and $B=cP_DP_G[-H/k+Iw]$.
+After factoring the common kernel $p(1-p)$, the gap bounds retain the factor $(1+\lambda)^{-1}$ in both the main term and the correction. The fixed margin bounds the gap mass and mean uniformly. Integrating the kernel gives $\pi/(4\sqrt b)$ and averaging $p$ against it gives $1/4$, with complementary mean $3/4$ for the depth factor. The estimate covers $r=0$ and $r=1$. The depth correction vanishes at $d=0$. [Uniform signed critical mass and integrated absolute error](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanUniformSignedCriticalGapMass.critical_mass_uniform_signed_correction)
+
+**The signed correction to the critical mass.** Keep the same critical mass and fix any gap vector with $q_i^2<v$. The maximal depth rate has multiplicity $d+1$ for $d\ge0$. Let $j=n+k+1$, and let $\mu_D=\sum_{t<b}(t/b)/(1-t/b)$ and $\mu_G=\sum_i(q_i^2/v)/(1-q_i^2/v)$ be the geometric count means of the depth and gap tails, with all repetitions counted. Set $K=b^{n+1}P_D P_G/(a^m\sqrt b)$ and use the triangle integral $A$, edge sum $S$, and the endpoint integrals defining $D$ and $H=\alpha A+L(\beta,\gamma)$. For every integer $k\ge1$ and every $0\le r<1$, one constant $C\ge0$ for the fixed data satisfies
+
+$$
+\left|\frac{(1-r)A_k^+(r)}{k^2\binom{j+d}{d}}-K\left[A+\frac{S/2-rD/(1-r)-(\mu_G+1/4)H}{k}-A(\mu_D+3/4)\frac{d}{j+d}\right]\right|
+\le\frac{C}{[k(1-r)]^2}.
+$$
+
+For the same $u>0$ in both factors, the depth fraction is $bu^2/(1+bu^2)$ and the gap fraction is $(v/u^2)/(1+v/u^2)$. They sum to one because $bv=1$. Write $p=(1+bu^2)^{-1}$. The common kernel is $p-p^2$, and multiplying it by the gap fraction gives $p^2-p^3$. The half-line moment ratio $\int_0^\infty(p^2-p^3)\,du/\int_0^\infty(p-p^2)\,du$ is $1/4$, so the corresponding depth ratio is $3/4$. Multiply the signed estimates before integrating. The two first corrections are $O(1/\lambda)$ and $O(1/k)$, and their product is bounded by a constant times $1/\lambda^2$ since $\lambda\le k$. [Signed critical mass](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSignedCriticalGapMass.critical_mass_signed_correction) · [Euler’s beta integral](https://dlmf.nist.gov/5.12.E3)
+
+For fixed $r<1$ the error is $O(k^{-2})$. When $r$ varies the estimate uses $\lambda=k(1-r)$, and it controls the error asymptotically if $\lambda\to\infty$. When the maximal depth rate occurs once, $d=0$ and the depth deficit decays geometrically in $j$, so the depth correction vanishes. At $r=1$ the full-scale estimate gives the signed correction.
 
 **Subtracting the first two terms at the actual depth.** Fix $k$ and write $m=k+1$ and $N=pq(p+q)$. Let $q\to0$ with eventually $0<p<q$, and let the evaluation depth $x$ tend to any $x_0<1/2$. For $a=1-x$ and spectral variable $s=u^2$, put
 $$
@@ -766,3 +983,5 @@ A shared upper bound on $Q_q(v)$ gives one choice of $B$ for a comparison family
 Fix an interior $s$ and put $t=(2^q-1)(s-1)$ and $\tau=\min(t,1-t)/2$. For each integer $n\ge2$, use the parity witnesses above and write $u=(2^q-1)(s_n-1)\in[0,1]$ for their normalized first moment. Keep a fraction $\tau$ of each witness and fill the remaining mass with a common two-point law of normalized first moment $(t-\tau u)/(1-\tau)$. This value lies in $[0,1]$. The mixtures have first moment exactly $s$, are supported on $m\le2n$, and each has $q$-th moment at most $2-(1-t)/2-\tau/(2n)^q$. The common part cancels in the difference of the weights. Their first-moment weighted distance is exactly $3n\tau/(2n)^q$ and their full-curve discrepancy is at most $2\pi\tau/((2n)^q8^{n-1})$. [Instability at a prescribed first moment](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.fixed_mean_coefficient_instability)
 
 For fixed $q,s$ the fraction $\tau$ is positive and independent of $n$, so the upper and lower bounds still give the order $(\log(1/\delta))^{1-q}$ at each interior mean. The inverse modulus is zero within either endpoint class because that class contains a single weight sequence. The result concerns abstract probability weights. Whether actual zeros can realize the witness weights remains open.
+
+[^nyman-de-boor-2005]: Carl de Boor, *Divided Differences*, *Surveys in Approximation Theory* 1 (2005), 46–69. [arXiv:math/0502036v1](https://arxiv.org/abs/math/0502036v1).

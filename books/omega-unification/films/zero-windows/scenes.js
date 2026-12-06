@@ -612,9 +612,7 @@ SCENES.close = S => {
   txt(`${(STR.en.film || 'FILM').toUpperCase()} · ${f.title.toUpperCase()}`, cx, 410, { size: 22, fam: F.mono, w: 700, align: 'center', c: C.mag, a: p2, ls: 3 });
   txt(f.title_zh, cx, 446, { size: 26, fam: F.zh, w: 700, align: 'center', c: C.white, a: p2 * 0.85 });
   const p3 = clamp((S.u - from - 1.6) / 0.8) * a;
-  const y = leanList(cx, 510, p3, { align: 'center', size: 18, gap: 29 });
-  const pin = DATA.pin || {};
-  if (pin.commit) txt(`github.com/${pin.repo} @ ${pin.commit.slice(0, 12)}`, cx, y + 4, { size: 18, fam: F.mono, align: 'center', c: C.dim, a: p3, ls: 1 });
+  leanList(cx, 510, p3, { align: 'center', size: 18, gap: 29 });
 };
 
 /* ======================================================================= */
