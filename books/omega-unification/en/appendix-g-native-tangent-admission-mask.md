@@ -197,3 +197,36 @@ When $r<13$, every point of this open dense locus has a positive-dimensional loc
 There are only finitely many possible lists of at most thirteen queries, including repeats and the empty list. Intersect these open dense subsets. At an input in the intersection, fix a list realized by a deterministic protocol. Another configuration with the same observations on that list follows the identical sequence of queries and has the identical output. The reason is that each next choice, including a decision to stop, depends only on the transcript so far.
 
 For a randomized protocol, condition on the seed. A positive-probability conclusive event at the chosen input contains a positive-probability set of seeds giving one fixed list, by finiteness. Exactness means that the output on these seeds equals the input orbit almost surely. Choose a single different orbit with identical observations on that list. For all of the selected seeds, the transcript at that orbit is identical and the output is incorrect with positive probability. This contradicts exactness at the second orbit.
+
+## Optimal total budget for the phase invariant and the empty mask {#ou-native-joint-invariant-total-budget}
+
+Fix the registered departure directions and the promise of every real unit incoming tangent at every signed zero occurrence. At occurrence $\gamma$, put $u=\gamma/(\gamma^2+1/4)$. Each phase request supplies an independent common-history $X$ pair $\Omega_u$. Each tangent request supplies a fresh copy of $T$, independently of the phase supply at the fixed parameters. A successful report gives both the exact invariant ray $[\chi_u]=[1:u]$ and the empty-mask certificate. The consumer may interleave the two types of requests using any classical selection rule and keep a common quantum memory. Write $c_{\mathrm p},c_{\mathrm t}>0$ for the prices of one accepted pair and one tangent copy. [Signed occurrence law and native $X$ source](appendix-g-native-invariant-profile-costs.md#ou-common-pair-invariant-ray)
+
+Let $F_k(T)=\|E_kT^{\otimes k}\|^2$ be the optimal tangent failure from the [stopping result](#ou-native-tangent-mask-stopping), with $F_0=1$, and put $r=(1-u^2)/2$. The optimal joint probability by any budget $B\ge0$ is
+$$
+ \sum_{j=1}^{\lfloor B/c_{\mathrm p}\rfloor}
+       (1-r)r^{j-1}
+       \left[1-F_{\lfloor (B-c_{\mathrm p}j)/c_{\mathrm t}\rfloor}(T)\right].
+$$
+One policy attains all these values. Read the good/bad flag of each phase pair until the first good outcome. Decode that pair to $[\chi_u]$, retain it, and run the optimal sequential tangent test. Given $(\gamma,T)$, the phase waiting time $J$ and tangent waiting time $K$ are independent, with $\Pr(J>j)=r^j$ and $\Pr(K>k)=F_k(T)$. The optimum is the probability that $c_{\mathrm p}J+c_{\mathrm t}K\le B$. In particular, the first possible success for the eight calibrated directions at any empty-mask tangent costs $c_{\mathrm p}+8c_{\mathrm t}$. The minimum conditional mean price there is
+$$
+ \frac{c_{\mathrm p}}{1-r}+c_{\mathrm t}\sum_{k\ge0}F_k(T).
+$$
+At a nonempty mask the displayed success probability is zero at every budget.
+
+For the converse, provide a tensor-product bank of the first $\lfloor B/c_{\mathrm p}\rfloor$ phase pairs and expose only the next one whenever the original protocol requests it. The good and bad blocks of $\Omega_u$ are orthogonal. Expand the bank state as a mixture over its full sequence of flags. Every sequence has positive mass at every actual occurrence, since $0<r<1$. Conditional on a flag sequence, the bank consists of $\chi_u$ in good positions and the same fixed bad ray in every bad position. Each successful branch must still be exact on that component. Indeed the full successful output is positive and has support in the prescribed pure phase ray, so every component of its positive decomposition has that support as well. The same positivity argument gives zero success on any component at a nonempty mask.
+
+Fix such a sequence and let $j$ be its first good index. A branch ending before requesting pair $j$ has seen only the fixed bad rays. For each fixed $T$ its unnormalized output on those normalized bad inputs is independent of $u$. It must be supported in distinct prescribed phase rays across the occurrences, whose intersection is zero. Thus sequences with no good pair give zero success, and success for the other sequences must use at least $j$ phase pairs. It can then use at most $k_j=\lfloor(B-c_{\mathrm p}j)/c_{\mathrm t}\rfloor$ tangent copies. At fixed $\gamma$ and flag sequence, pad the tangent input to $k_j$ copies and retain only the branches with those budgets that have read at least $j$ phase pairs. With the phase bank fixed, this is a trace-nonincreasing completely positive map on the tangent input. It is an exact empty-mask test, so its probability is at most $1-F_{k_j}(T)$. Averaging over the first good index proves the upper bound. Applying the bound to each budget for any exact policy gives the mean-price minimum by integrating the failure probability.
+
+For unit prices and a fixed empty-mask tangent write $\alpha=\max_i(1-d_i)$ and $\nu=\#\{i:1-d_i=\alpha\}$. The tail of the total waiting time has the following asymptotic equivalents.
+$$
+ \Pr(J+K>n)\ \sim\
+ \begin{cases}
+  \dfrac{\nu(1-r)}{\alpha-r}\alpha^n, & \alpha>r,\\[4pt]
+  \nu(1-r)n r^{n-1}, & \alpha=r,\\[4pt]
+  \mathbb E_T[r^{-K}]\,r^n, & \alpha<r .
+ \end{cases}
+$$
+Here $\mathbb E_T$ averages the tangent instrument's outcomes at the fixed input $T$. The exact tail is $r^n+(1-r)\sum_{j=1}^n r^{j-1}F_{n-j}(T)$. For $\alpha>r$, divide by $\alpha^n$ and use the geometric majorant and $F_k(T)\sim\nu\alpha^k$. For $\alpha=r$, divide by $(1-r)nr^{n-1}$ and take the Cesàro mean of $F_k(T)/r^k$. For $\alpha<r$, condition on $K$. Then the tail divided by $r^n$ is $\mathbb E_T[r^{-K}\mathbf 1_{\{K\le n\}}]+r^{-n}\Pr(K>n)$ and tends to the stated finite moment. If a single aligned guard gives $\alpha=0$, then $K=1$, which is covered by this last case.
+
+If the conditional tangent is isotropic at each occurrence, the joint failure under unit prices is $m\sqrt{\pi}/(2\sqrt n)+O(n^{-1})$, uniformly over the arithmetic support. In the tail sum, $j>n/2$ contributes an exponentially small amount since $r\le1/2$. For $j\le n/2$, the isotropic remainder of $F_{n-j}$ is $O(n^{-1})$ and the difference between $(n-j)^{-1/2}$ and $n^{-1/2}$ is $O(jn^{-3/2})$. The mean of $J$ is uniformly bounded by two. Averaging over the full signed occurrence law preserves this coefficient, which is $4\sqrt\pi$ for the eight gates.
