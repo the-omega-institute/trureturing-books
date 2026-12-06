@@ -708,6 +708,58 @@ $$
 
 对单位向量取上确界，再用 Hermitian 范数恒等式，得到 $\|R_p\|^2=\|R_p^2\|\le B_w/2$。另以全一权重应用同一论证，得到 $\|R_p\|^2\le B/2$。零行取权重一。不假定 $R_p$ 正性或这些权重最优。保留无权后备界很必要：$R=\begin{pmatrix}1&1&1\\1&0&0\\1&0&-1\end{pmatrix}$ 的权重为 $(2,1,2)$，而 $B_0=8$、$B_w=10$。
 
+**指定阈值的精确权重证书。** 目标范数首先给出需要检验的有理阈值。以下为自足手工推导（`ARGUED`）。在非空有限指标集上，设 $\mathsf U\ge0$ 逐项成立且 $\theta>0$，令 $A=\mathsf U/\theta$，$\mathbf1$ 为全一向量。逐坐标比较不等式，并取整数次幂，则
+
+$$
+\exists w>0:\ \mathsf Uw<\theta w
+\quad\Longleftrightarrow\quad
+\exists m\ge1:\ A^m\mathbf1<\mathbf1.
+$$
+
+右侧成立时，取 $z_m=\sum_{j=0}^{m-1}A^j\mathbf1\ge\mathbf1$。有限和望远镜恒等式 $(I-A)z_m=\mathbf1-A^m\mathbf1>0$ 给出所需权重。反之，设 $w$ 严格可行，令 $b=\max_i(\mathsf Uw)_i/w_i<\theta$，$C=\max_iw_i/\min_iw_i\ge1$，$\eta=1-b/\theta\in(0,1]$。非负矩阵保持逐项序，归纳得到
+
+$$
+A^m\mathbf1\le C(1-\eta)^m\mathbf1,
+\qquad (1-\eta)^m(1+m\eta)\le1.
+$$
+
+第二式也由归纳成立，因为 $(1-\eta)(1+(m+1)\eta)=1+m\eta-(m+1)\eta^2$。故任取整数 $m\ge1$ 且 $1+m\eta>C$，右侧就严格小于 $\mathbf1$；例如 $m=\lfloor(C-1)/\eta\rfloor+1$。证明不需要对称性、不可约性或谱半径定理。
+
+当 $\mathsf U$ 为整数矩阵、$\theta=a/c$ 且 $a,c$ 为正整数时，可用完全整数的证书：
+
+$$
+\begin{aligned}
+v_m&=\sum_{j=0}^{m-1}a^{m-1-j}(c\mathsf U)^j\mathbf1
+       \ge a^{m-1}\mathbf1>0,\\
+(aI-c\mathsf U)v_m&=a^m\mathbf1-(c\mathsf U)^m\mathbf1.
+\end{aligned}
+$$
+
+以 $p_0=\mathbf1,v_0=0$ 开始，递推 $p_{r+1}=c\mathsf Up_r$、$v_{r+1}=av_r+p_r$，只需保留两个向量。有理矩阵 $\mathsf U=G/f$ 中 $G$ 为整数矩阵、$f$ 为正整数；须连同矩阵分母一起清除，改用整数对 $(af,cG)$。精确公因子缩放不改变行比值，逐分量取整则未必保留它们；整数增长仍须使用原有范围保护或任意精度整数。
+
+**从匹配下界直接得到行判据。** 保留同一 $Q_p,R_p,H_p,L_p,\delta_{11}$、$D,E$ 及 $P=D^2/E$。给定所需严格匹配下界 $T$ 及正权重，取
+
+$$
+\begin{aligned}
+k&=\left\lceil D(L_p/2-\delta_{11}-T)\right\rceil-1,\\
+d&=2k^2-H_p>0,\qquad \theta_k=\frac{d^2}{2P^2},\\
+2P^2(\mathsf Uw)_i&\le d^2w_i\quad\text{for every }i.
+\end{aligned}
+$$
+
+这里 $k$ 是满足 $k/D+\delta_{11}<L_p/2-T$ 的最大整数；仅在 $k\ge0$ 时使用。对同一对称主界 $u_{ij}\ge2|(R_p^2)_{ij}|$，上述双单位向量 Schur 论证给出 $\|R_p\|^2\le\theta_k/2$。于是 $2D^2\|Q_p\|^2\le2P\|R_p\|+H_p\le d+H_p=2k^2$，从而 $L_p/2-\|V^{pp}\|\ge L_p/2-k/D-\delta_{11}>T$。严格行不等式可用有限多项式证书；弱行不等式直接验收。若 $k<0$，该分母没有非负候选；$d<0$ 时不能靠平方通过，$d=0$ 仅在主界为零的退化情形直接处理。
+
+等号不能丢弃：$\mathsf U=\theta I$ 的所有正权重均满足弱行判据，而有限多项式的残量恒为零。单次失败也不充分：$\mathsf U=\left(\begin{smallmatrix}0&4\\0&0\end{smallmatrix}\right)$、$\theta=1$ 在 $m=1$ 失败而在 $m=2$ 通过。先精确比较阈值，再取整数上界；$5/2<11/4$，但 $\lceil5/2\rceil=3>11/4$。这不声称失败必在有限步被判定，也不声称计算更快。
+
+一个有限反证证书是 $y\ge0,y\ne0$ 且 $\mathsf U^Ty\ge\theta y$：若严格权重存在，则 $y^T\mathsf Uw<\theta y^Tw$，却又有 $y^T\mathsf Uw=(\mathsf U^Ty)^Tw\ge\theta y^Tw$。非对称矩阵必须保留转置。更具体地，在三维取 Hermitian 矩阵 $R=3I-J$，$J$ 为全一矩阵。它在全一方向为零、在坐标和为零的平面上为 $3I$，故 $\|R\|^2=9$，而 $R^2=3R$ 给出
+
+$$
+\mathsf U=2|R^2|=\begin{pmatrix}12&6&6\\6&12&6\\6&6&12\end{pmatrix},
+\qquad \mathsf U\mathbf1=24\mathbf1.
+$$
+
+在 $\theta=20$ 时，$y=\mathbf1$ 排除全部严格权重；在任意正权重的最小坐标处，行比值至少为 $24$，连弱判据也失败，尽管真实范数平方 $9<\theta/2=10$。损失符号的主界可能达不到真实范数目标；这不否定 CM 正性。该判据不改变完整 Gamma、系数误差、有限端点次序、加权形式定义域或只扣一次的共同跨块预算，也不替代任何已发表的更强下界。
+
 把此 $B$ 用于前述带符号四次判据，保留原弦界 $H_p$。完整余数供应与 $R_p^2$ 的模上界均仍采用弦界。最小整数根如下，每个根的前一整数均已核对拒绝：
 
 | $p$ | $B_0$ | $B_w$ | $H_p$ | $k_p$ |
