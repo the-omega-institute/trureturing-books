@@ -10979,6 +10979,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/CenteredEinsteinCauchy.centered_einstein_cauchy": {
+      "module": "D5/S3/Geometry/Lorentz/CenteredEinsteinCauchy",
+      "name": "D5.S3.Geometry.Lorentz.CenteredEinsteinCauchy.centered_einstein_cauchy",
+      "kind": "theorem",
+      "statement_id": "sha256:a5598dba34631678fc4579d24d2a2a531e4e310b45307a6dcb255d174ad26427",
+      "line": 242,
+      "signature": "theorem centered_einstein_cauchy (D : Fin 3 → ℂ) (step : ℂ) (T K : ℤ → Tensor (Fin 3) ℂ) (n : ℤ) (ν : Option (Fin 3)) : (∀ (t : ℂ) (H : Tensor (Fin 3) ℂ), (∀ μ j, H μ j = H j μ) → einsteinSymbol t D H none none = spatialLaplace D * H none none + ∑ j, D j * spatialDivergence D H (some j)) ∧ ((∀ j : Fin 4, K (j.val : ℤ) = initialImage D step (T 1) (T 2) j) → (∀ r μ j, waveResidual (waveCoefficient D step) (fun t => K t μ j) r = step ^ 2 * spatialLaplace D * T r μ j) → (∀ r j, gaugeNumerator D step T r j = 0) → K (n + 1) none ν - K (n - 1) none ν = step * spatialDivergence D (K n) ν)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/CenteredMasslessCFL.strict_massless_centered_triad": {
       "module": "D5/S3/Geometry/Lorentz/CenteredMasslessCFL",
       "name": "D5.S3.Geometry.Lorentz.CenteredMasslessCFL.strict_massless_centered_triad",
