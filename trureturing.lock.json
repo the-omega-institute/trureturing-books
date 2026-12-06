@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "699b82cfd3026eca3bc8ec703236dc6c25384563",
-  "pinned_at": "2026-12-06T10:48:46Z",
+  "commit": "1043ced7d6f3f152def4a30c711ff1c2e83b1254",
+  "pinned_at": "2026-12-06T12:26:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2702,7 +2702,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSignedCriticalGapMass",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSignedCriticalGapMass.critical_mass_signed_correction",
       "kind": "theorem",
-      "statement_id": "sha256:84ddbcecea9e34feea46deaab449e568cb6b757f24687ca0877771454a38ab73",
+      "statement_id": "sha256:121cdd6e6504cd4ecedab92eea3aa6cbc191ad3e077287e0a53991d6edd78e6b",
       "line": 233,
       "signature": "theorem critical_mass_signed_correction (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {D : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ D)) (htail : ∀ t ∈ D, t < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) : let A",
       "axioms": [
@@ -8175,6 +8175,19 @@
       "statement_id": "sha256:21cfbcef33510168535c20f012b8dedf1af2c2703064bedec1e4717ddfffc433",
       "line": 73,
       "signature": "theorem landauer_strict_iff (beta heat entropyChange mutualInfo divergence : Real) (hbalance : beta * heat = -entropyChange + mutualInfo + divergence) (hmutualInfo : 0 <= mutualInfo) (hdivergence : 0 <= divergence) : -entropyChange < beta * heat ↔ 0 < mutualInfo + divergence"
+    },
+    "D5/S3/Entropy/Thermodynamics/ThreeBinUnitaryWork.three_bin_bound": {
+      "module": "D5/S3/Entropy/Thermodynamics/ThreeBinUnitaryWork",
+      "name": "D5.S3.Entropy.Thermodynamics.ThreeBinUnitaryWork.three_bin_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:58a7f6b883eeabfe2b388cbfd62e5dd9181fb7d271f241f1cccc936e9447badc",
+      "line": 295,
+      "signature": "theorem three_bin_bound (t : ℝ × ℝ × ℝ) (realized : ∃ U : Drive, bins g U = t) : Consistent g t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_mean_failure_le": {
       "module": "D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling",
