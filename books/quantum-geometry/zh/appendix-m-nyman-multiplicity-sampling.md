@@ -660,7 +660,7 @@ $$
 $$
 固定 $T,\alpha,\beta,\gamma$ 后，同一个常数 $C$ 适用于整个范围。 [固定尾部的有符号首项](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction)
 
-由谱递推，$s=1$ 时的向前阶差可从 $s=0$ 和 $s=1$ 两个归一化余项之差读出。二阶差界将阶差推广到所有 $s\ge0$，并控制累加回 $k-i$ 阶的误差。每个尾率将仿射比较式乘以 $(1-t)^{-1}$，并把阶数延迟增加 $t/(1-t)$。例如，面指数全为零且 $r=s=i=0$ 时，尾部 $(1/2)$ 和 $(1/4,1/3)$ 都有 $M=2$，其首项修正系数分别为 $1$ 和 $4/3$。积分质量的有符号展开还需要深度因子本身的展开。
+由谱递推，$s=1$ 时的向前阶差可从 $s=0$ 和 $s=1$ 两个归一化余项之差读出。二阶差界将阶差推广到所有 $s\ge0$，并控制累加回 $k-i$ 阶的误差。每个尾率将仿射比较式乘以 $(1-t)^{-1}$，并把阶数延迟增加 $t/(1-t)$。例如，面指数全为零且 $r=s=i=0$ 时，尾部 $(1/2)$ 和 $(1/4,1/3)$ 都有 $M=2$，其首项修正系数分别为 $1$ 和 $4/3$。
 
 **临界半径上的有限截断质量。** 对每个整数 $k\ge1$ 和 $r\in[0,1]$，记 $A_k^+(r)$ 为四个变化平方间距取 $v e^{\alpha/k}$、$v e^{\beta/k}$、$v e^{\gamma/k}$ 和 $vr$ 时的质量。令 $\lambda=k(1-r)$、$n=N+3$。固定自然数 $m,N,d$ 和深度参数 $a>0$。深度率列表由两个单位率和 $m$ 个 $a^{-1}$ 组成，最大率 $b$ 出现 $d+1$ 次。间距尺度 $v$ 满足临界关系 $bv=1$，其余 $N$ 个固定间距满足 $q_j^2<v$。取前述深度乘积 $P_D$ 和固定间距乘积 $P_G=\prod_j(1-q_j^2/v)^{-1}$。存在只依赖这些固定数据和三个面指数的 $C\ge0$，使
 
@@ -689,7 +689,18 @@ $$
 +\frac{B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)}{1+\lambda}\right|
 \le\frac Ck+\frac{BC_2}{(1+\lambda)^2}.
 $$
-若 $\lambda\to\infty$ 且 $(1+\lambda)/k\to0$，乘以 $1+\lambda$ 后两项误差均趋于零，带符号的偏差 $(1+\lambda)(\lambda M_k(r)-BT_3(\gamma))$ 收敛到 $-B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)$。若 $r<1$ 固定，第一项 $C/k$ 乘以 $1+\lambda$ 后仍给出常数量级的误差界。要辨认该范围的系数，需要细化有限截断质量估计。
+若 $\lambda\to\infty$ 且 $(1+\lambda)/k\to0$，乘以 $1+\lambda$ 后两项误差均趋于零，带符号的偏差 $(1+\lambda)(\lambda M_k(r)-BT_3(\gamma))$ 收敛到 $-B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)$。若 $r<1$ 固定，第一项 $C/k$ 乘以 $1+\lambda$ 后仍给出常数量级的误差界。下文的临界质量修正给出固定 $r$ 时的系数。
+
+**临界质量的有符号修正。** 沿用上述临界质量和固定数据，设最大深度率的重数为 $d+1$，其中 $d\ge0$。令 $j=n+k+1$，并记 $\mu_D=\sum_{t<b}(t/b)/(1-t/b)$、$\mu_G=\sum_i(q_i^2/v)/(1-q_i^2/v)$ 为深度尾部与间距尾部的几何计数均值，求和均保留重数。令 $K=b^{n+1}P_D P_G/(a^m\sqrt b)$，沿用上文的三角形积分 $A$、边积分和 $S$ 以及 $D,H$。存在仅依赖固定数据的常数 $C\ge0$，对每个整数 $k\ge1$ 和每个 $0\le r<1$ 都有
+
+$$
+\left|\frac{(1-r)A_k^+(r)}{k^2\binom{j+d}{d}}-K\left[A+\frac{S/2-rD/(1-r)-(\mu_G+1/4)H}{k}-A(\mu_D+3/4)\frac{d}{j+d}\right]\right|
+\le\frac{C}{[k(1-r)]^2}.
+$$
+
+两侧取同一个 $u>0$，深度侧的谱分数为 $bu^2/(1+bu^2)$，间距侧为 $(v/u^2)/(1+v/u^2)$。由 $bv=1$，两个分数之和为一。令 $p=(1+bu^2)^{-1}$，共同的积分核为 $p-p^2$，乘上间距侧谱分数即得 $p^2-p^3$。半轴积分之比 $\int_0^\infty(p^2-p^3)\,du/\int_0^\infty(p-p^2)\,du$ 等于 $1/4$，因此深度侧的积分权重为 $3/4$。先将两侧有符号估计相乘，再积分。两个首项修正分别为 $O(1/\lambda)$ 和 $O(1/k)$。由于 $\lambda\le k$，其乘积由常数乘 $1/\lambda^2$ 控制。[有符号临界质量估计](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSignedCriticalGapMass.critical_mass_signed_correction) · [欧拉贝塔积分](https://dlmf.nist.gov/5.12.E3)
+
+固定 $r<1$ 时，误差为 $O(k^{-2})$。若 $r$ 随 $k$ 变化，误差界由 $\lambda=k(1-r)$ 决定，且在 $\lambda\to\infty$ 时趋于零。最大深度率仅出现一次时 $d=0$，深度亏损随 $j$ 几何衰减，因而公式中的深度修正项为零。端点 $r=1$ 适用上文的统一质量界。
 
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
