@@ -99,7 +99,7 @@
    这条圆关系描述上述贝尔种子随捏合率变化的读数。模型把其中的线性熵解释为曲率预算。取三个捏合率可直接复算。
 
    - **纯量子北极（$\eta = 0$）**：$\mathcal{E}_{\mathrm{QM}}(0)^2 = 1$、$S_{\mathrm{Bell}}(0) = 0$，全部预算驻留于跨卦限贝尔非定域相干；
-   - **经典视界交叉点（$(3,4,5)$ 下 $\eta_c = \frac{4}{7}$）**：$\langle\mathcal{C}\rangle_{4/7} = 2$、$\mathcal{E}_{\mathrm{QM}}(\frac{4}{7})^2 = \frac{9}{49}$、$S_{\mathrm{Bell}}(\frac{4}{7}) = \frac{20}{49}$，精确满足 $\frac{9}{49} + \frac{40}{49} \equiv \mathbf{1}$；
+   - **固定测量的 CHSH 交叉点（$(3,4,5)$ 下 $\eta_c = \frac{4}{7}$）**：$\langle\mathcal{C}\rangle_{4/7} = 2$、$\mathcal{E}_{\mathrm{QM}}(\frac{4}{7})^2 = \frac{9}{49}$、$S_{\mathrm{Bell}}(\frac{4}{7}) = \frac{20}{49}$，精确满足 $\frac{9}{49} + \frac{40}{49} \equiv \mathbf{1}$；
    - **纯引力赤道极（$\eta = 1$）**：$\mathcal{E}_{\mathrm{QM}}(1)^2 = 0$、$2 S_{\mathrm{Bell}}(1) = 1$，两项读数达到该模型曲线的另一端。
 
 现在换一种制备，只翻转八个等模振幅中最后两个的符号。每个槽位的占用概率都保持 $1/8$。把第一比特看成一个子系统，后两比特看成另一个，这次翻转却能改变两个子系统之间的纠缠。检验时对矩阵做**第一比特的部分转置**：交换行、列索引中的第一比特，保留各自的后两比特。
@@ -186,6 +186,8 @@
 
    若闭路输运只保留洛伦兹共轭类，屏幕半转就会互换上述正负系数。有理洛伦兹助推还能把非零零旋转共轭到一列趋向恒等变换的矩阵。因此，任何连续的共轭不变标量在这一族闭路上都读取平直值。标定观察者的单位时钟向量 $T$ 和有向屏幕轴 $X$ 后，$g(X,(H-I)T)$ 才记录这一方向的有符号分量。这里 $H$ 是同一基点的闭路输运。候选边规则还须在两个端点独立换框时保持协变。 [带标架的闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/14ce1d41e7a9b8e83a7eb87d82bec1043808bd4b/experiments/quantum-geometry/world-operator-holonomy-markings)。
 
+   固定整段波程的矩形即使保留标架，也只测到潮汐矩阵的积分。对两个分离脉冲交换顺序，积分相同，出射横向速度却可分别为 $(1,4)$ 与 $(1,0)$。同样的读数碰撞也出现在光滑真空平面波中。对任意有限组预设坐标闭路，光滑波形还可以复现平直时空的全部输运读数，同时改变自由落体探针的出射速度。即使按先前读数确定下一条闭路，只要在平直情形作有限次测量，也有同样的反例。由有限读数预测动力学，需要约束允许的波形，或加入独立的运动观测。 [测地记忆与闭路输运复算](https://github.com/the-omega-institute/trureturing-experiments/tree/ed87204a557dad68ce88f8d07700370ab53f2869/experiments/quantum-geometry/ppwave-holonomy-memory) [有限闭路反例](https://github.com/the-omega-institute/trureturing-experiments/tree/1790c7b70be334fa1bb9212945da9dcab0473e3f/experiments/quantum-geometry/ppwave-finite-holonomy)。
+
 4. **死结四（爱因斯坦“大理石对木头”二元论：几何 $G_{\mu\nu}$ 对比物质 $T_{\mu\nu}$）$\Longrightarrow$ 太极—克莱因（$\chi = 0$）喉道奇偶绕数同源分化**：在欧拉示性数 $\chi = 0$ 的不可定向克莱因喉道上，几何场与费米物质源并非异质拼接，而是同一旋量双覆叠（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)）的奇偶穿喉自旋门：
 
    $$
@@ -204,7 +206,7 @@
    \le 1-\frac{7\eta}{8}.
    $$
 
-   每项 $\operatorname{Tr}(M_aW_a)\le 1$，因为 $M_a\le I_8$。在沃尔什基底测量即取等号。若 $\eta>0$，任何只接收捏合态且能精确复原八个输入的量子信道都会使辨识成功率变为 $1$，违反此界。到 $\eta=1$ 时，八个正交输入都给出 $I_8/8$，单次恢复标签的成功率降到 $1/8$。任何只作用于这个输出的后续变换都会接收同一个态。另一方面，可以用随机对角符号翻转实现同一捏合信道，无翻转的概率为 $1-7\eta/8$，其余七种沃尔什符号翻转各占 $\eta/8$。每种翻转平方为恒等，只要保留分支标签，就能对任意输入逐次复原。对视界模型，待检验的是动力学能否让辐射保留足以恢复未知量子态及其参考系纠缠的记录或关联，见 [@prob-appendix-d-time-horizon]。 [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/57a0888f30795ecf93d799a4d9b0f6d21b27a7d9/experiments/quantum-geometry/replay/world_operator_horizon.py)。
+   每项 $\operatorname{Tr}(M_aW_a)\le 1$，因为 $M_a\le I_8$。在沃尔什基底测量即取等号。冻结定理同时给出每个捏合输出、任意测量的得分上界与达到上界的测量。参见[八个沃尔什态的最优单次判别](lean:D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success)。若 $\eta>0$，任何只接收捏合态且能精确复原八个输入的量子信道都会使辨识成功率变为 $1$，违反此界。到 $\eta=1$ 时，八个正交输入都给出 $I_8/8$，单次恢复标签的成功率降到 $1/8$。任何只作用于这个输出的后续变换都会接收同一个态。另一方面，可以用随机对角符号翻转实现同一捏合信道，无翻转的概率为 $1-7\eta/8$，其余七种沃尔什符号翻转各占 $\eta/8$。每种翻转平方为恒等，只要保留分支标签，就能对任意输入逐次复原。对视界模型，待检验的是动力学能否让辐射保留足以恢复未知量子态及其参考系纠缠的记录或关联，见 [@prob-appendix-d-time-horizon]。 [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/57a0888f30795ecf93d799a4d9b0f6d21b27a7d9/experiments/quantum-geometry/replay/world_operator_horizon.py)。
 
    若制备装置固定一个未知的沃尔什标签并反复独立制备，最优判别是逐份读出沃尔什标签，再选出现次数最多的标签。剩余相干 $\delta=1-\eta$ 趋于零时，把误判率压到任意固定的 $0<e<7/8$ 所需的副本数按 $\delta^{-2}$ 增长。完全捏合时，任意份数的最优标签判别率仍为 $1/8$。这一重复制备模型给出的是标签辨识的样本代价。 [有限副本计数与误差界](https://github.com/the-omega-institute/trureturing-experiments/tree/1ab3c6ca5547db250f6724bfb89b92f6b9dbb4c5/experiments/quantum-geometry/world-operator-walsh-copies)。
 
@@ -230,7 +232,7 @@
 | :--- | :--- | :--- | :--- |
 | **1. 本体基元** | 外置平直时空上的复态矢 $\lvert\psi\rangle \in \mathbb{C}^N$ | 光滑四维伪黎曼流形与度规张量 $g_{\mu\nu}$ | 单一枚 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}(\boldsymbol{\psi},\eta)$：$\mathbf{64} = \mathbf{8}_{\mathrm{GR}} \oplus \mathbf{56}_{\mathrm{QM}}$ |
 | **2. 时间与演化** | 外部绝对参数时间 $t$ 驱动幺正演化 | 广义协变导致全局 $\hat{H}\Psi = 0$ 时间冻结 | 全局 $\mathcal{P}_{\mathrm{QM}}+\mathcal{S}_{\mathrm{GR}} \equiv 1$ 零变分，局部观察者指针基驱动 $\theta^*$ 退相干时间 |
-| **3. 非定域与曲率** | 贝尔—齐雷尔松非定域关联 $\langle\mathcal{C}\rangle^2 \le 8$ | 爱因斯坦场方程 $G_{\mu\nu} = 8\pi G T_{\mu\nu}$ | 无参数互补圆 $\mathcal{E}_{\mathrm{QM}}(\eta)^2 + 2S_{\mathrm{Bell}}(\eta) \equiv 1$（$\eta_c = \frac{4}{7}$ 跨经典界） |
+| **3. 非定域与曲率** | 贝尔—齐雷尔松非定域关联 $\langle\mathcal{C}\rangle^2 \le 8$ | 爱因斯坦场方程 $G_{\mu\nu} = 8\pi G T_{\mu\nu}$ | 无参数互补圆 $\mathcal{E}_{\mathrm{QM}}(\eta)^2 + 2S_{\mathrm{Bell}}(\eta) \equiv 1$（$\eta_c = \frac{4}{7}$ 为 $(3,4,5)$ 测量的交叉点） |
 | **4. 短距离／紫外行为** | 点粒子圈积分需紫外截断与重整化 | 微扰引力两圈紫外不可重整发散 | $\mathbb{F}_{64}$ 紫外—红外反演等距，$k \ge 3$（$d_{\mathbb{F}}^2 < \frac{1}{8}$）收入单格喉道截断 |
 | **5. 惯性与等效原理** | 质量 $m$ 作为薛定谔／狄拉克方程外置参数 | 经验假定 $m_i \equiv m_g$，测地自由落体消力 | 同源读取对角占空比预算；共动联络 $\overline{a}_{\mathrm{fall}}\cdot p$ 提供端点归中，潮汐需要独立的闭路读数 |
 | **6. 物质与几何关系** | 费米／玻色量子场手工耦合于背景几何 | “大理石” $G_{\mu\nu}$ 与“木头” $T_{\mu\nu}$ 异质并置 | 克莱因（$\chi = 0$）穿喉奇偶绕数：奇圈 $-1$ 费米排斥物质，偶圈 $+1$ 玻色引力场 |
@@ -262,7 +264,7 @@ $$
 | :---: | :---: | :---: | :---: | :---: |
 | $\eta = 0$（纯量子极） | $\mathbf{\frac{14}{5}} = 2.8 > 2$ | $1$ | $0$ | $\mathbf{1 + 0 = 1}$ |
 | $\eta = \frac{1}{3}$（介观圆弧） | $\mathbf{\frac{7}{3}} \approx 2.333 > 2$ | $\frac{4}{9}$ | $\frac{5}{18}$ | $\mathbf{\frac{4}{9} + \frac{5}{9} = 1}$ |
-| **$\eta_c = \frac{4}{7}$（经典视界）** | **$\mathbf{2}$（经典 CHSH 边界）** | **$\frac{9}{49}$** | **$\frac{20}{49}$** | **$\mathbf{\frac{9}{49} + \frac{40}{49} = 1}$** |
+| **$\eta_c = \frac{4}{7}$（固定测量的交叉点）** | **$\mathbf{2}$（经典 CHSH 边界）** | **$\frac{9}{49}$** | **$\frac{20}{49}$** | **$\mathbf{\frac{9}{49} + \frac{40}{49} = 1}$** |
 | $\eta = 1$（纯曲率极） | $\mathbf{\frac{7}{5}} = 1.4 < 2$ | $0$ | $\frac{1}{2}$ | $\mathbf{0 + 1 = 1}$ |
 
 3. **世界算符守恒与沃尔什—阿达玛观察者相对时间切片账本**：对比多模叠加态与单卦限本征态在原基及 $\mathbf{H}_8$ 对偶切片下的读数：
