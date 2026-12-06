@@ -238,11 +238,13 @@
 
    还可问一个固定量子信道离这些目标态有多远。三种自旋匹配、其余标签错误的目标权重至多等于原态的白噪声下限 $\eta/8$，在 $0<\eta<1$ 时严格小于该下限。把测这三个结果的投影对八个输入标签求和，得到 $3I_8$。结合正性，若固定操作在八个输入上的总成功权重为正，即使各输入的成功概率不同，最坏条件迹距离仍至少为 $3\eta(1-\eta)/[8(2-\eta)]$。以 $1/2$ 的概率保留输入，再以各 $1/8$ 的概率施加四种翻转自旋沃尔什位的相移，便在所有标签上取得该下界。 [最优固定信道复算](https://github.com/the-omega-institute/trureturing-experiments/tree/2f4bcd5275010c83b9d0439d8e403b745845dc14/experiments/quantum-geometry/walsh-clock-channel-gap)
 
-   还可以把制备端的外部标记升级为一个量子侧寄存器。取 $\eta=1/2$，让自旋 $0,1$ 分别携带两个满秩非正交的二能级态。若允许联合操作先读沃尔什标签，再按标签对侧寄存器作选择性测试，八个标签都能精确白化，最坏成功率为 $6/25$。若必须先对侧寄存器施行同一个 POVM、只保留经典结果，再处理量子态，最优成功率降为 $3/20$。下界来自两条不相容的秩一支持方向，说明量子侧寄存器的相干性是额外模型资源。 [量子侧寄存器的精确白化复算](https://github.com/the-omega-institute/trureturing-experiments/tree/69110399ec35982118aede872c8f8c41fb1e63e7/experiments/quantum-geometry/walsh-quantum-side-clock)
-
    若制备端另给一比特钟标记，它以概率 $r\in[1/2,1]$ 报对原始自旋标签，且给定原始标签后标记与捏合后的量子输入独立，则可以按标记选择信道，并把两种标记对应的输出按其概率平均。令 $\lambda=1-\eta$、$k=2r-1$。对 $0<\eta<1$，在所有迹保持信道中，最优的最坏标签迹距离为 $3\eta\lambda^2(1-k)/[8(1+\lambda)(\lambda+k)]$。达到此值的操作先测沃尔什基底。读出的自旋与标记不同时保留读到的标签，相同时以概率 $k/(\lambda+k)$ 保留，否则翻转自旋并均匀重选其余标签。下界只用自旋边缘概率和自旋正确但其余标签错误的概率。随机标记给出前一段的无标记误差，可靠标记使误差为零。完全捏合时，恒等信道已能达到目标态。 [含噪钟标记的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/1389231a7bcf7e30d96ac6e3e1192fc874375971/experiments/quantum-geometry/walsh-noisy-clock-mark)
 
    若允许按标记决定是否接受输出，权重应先按标记概率汇总成功分支，再用总成功概率归一化。此时最优的最坏标签迹距离降为 $3\eta\max(\lambda-k,0)/[8(1+\lambda)(1+k)]$。部分捏合下，只要标记准确率达到 $r=1-\eta/2$，就能在每个标签上以正概率得到目标态。取 $\eta=4/7$，阈值为 $5/7$，在阈值上精确白化的最高最坏标签成功概率为 $20/49$。若标记只由同一份捏合态上的量子操作生成，生成标记并按标记选操作的全过程仍是一项固定操作，因而受无标记的正性下界约束。 [条件白化的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/abcb4d54ffc171a5a2e3cd1f7f0a7b81e7a4ee48/experiments/quantum-geometry/walsh-heralded-clock-mark)
+
+   标记取有限多个值时，记两种原始自旋下的标记分布为 $\mu_0,\mu_1$。在 $0<\eta<1$ 时，若两分布的支持集相同，存在对每个标签都有正成功率的精确白化策略，当且仅当似然比 $\mu_0(m)/\mu_1(m)$ 的最大值除以最小值至少为 $[(2-\eta)/\eta]^2$。若支持集不同，只要有一个标记专属于某一侧，自旋相关的筛选就能在八个标签上以正概率精确白化。 [有限钟标记的判据与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/48eb446eaa15de26e0b9d1711992667327d74d4b/experiments/quantum-geometry/walsh-finite-clock-marks)
+
+   制备端也可另给一只二能级量子侧寄存器。取 $\eta=1/2$，使其在原始自旋 $0$、$1$ 下的密度矩阵分别为 $\frac15\bigl(\begin{smallmatrix}4&1\\1&1\end{smallmatrix}\bigr)$ 和 $\frac15\bigl(\begin{smallmatrix}4&-1\\-1&1\end{smallmatrix}\bigr)$。给定原始沃尔什标签，侧寄存器与捏合态联合为乘积态。任意联合操作精确白化的最高最坏标签成功率为 $6/25$，可先读沃尔什标签，再按读到的自旋选侧寄存器的测量。若先对侧寄存器施行一个固定 POVM，只保留经典结果，则最高成功率为 $3/20$。此时两种自旋读出所需的秩一接受效应必须来自同一个测量，因而受共同归一化约束。 [量子侧寄存器的精确白化复算](https://github.com/the-omega-institute/trureturing-experiments/tree/69110399ec35982118aede872c8f8c41fb1e63e7/experiments/quantum-geometry/walsh-quantum-side-clock)
 
    若制备装置固定一个未知的沃尔什标签并反复独立制备，最优判别是逐份读出沃尔什标签，再选出现次数最多的标签。剩余相干 $\delta=1-\eta$ 趋于零时，把误判率压到任意固定的 $0<e<7/8$ 所需的副本数按 $\delta^{-2}$ 增长。完全捏合时，任意份数的最优标签判别率仍为 $1/8$。这一重复制备模型给出的是标签辨识的样本代价。 [有限副本计数与误差界](https://github.com/the-omega-institute/trureturing-experiments/tree/1ab3c6ca5547db250f6724bfb89b92f6b9dbb4c5/experiments/quantum-geometry/world-operator-walsh-copies)。
 
