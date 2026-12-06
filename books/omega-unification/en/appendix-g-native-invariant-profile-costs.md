@@ -497,6 +497,57 @@ Every finite-dimensional pure output family attainable with positive success at 
 
 In an $X$-first cycle abort on its bad flag, otherwise request $Z$. The mean pair count per cycle is $1+s$, and its success probability is $1/2$ for the original target and $1/4$ for the doubled target. Independent repetition at the same occurrence therefore costs $3+h$ or $6+2h$ accepted pairs in conditional expectation. These are achieved stopping counts. Multiplying by $4c+8\lambda$ gives the raw-input and producer-slot price. Every counted request uses the accepted-pair interface, whose own equality-test retries may use an unbounded number of raw inputs. For the joint target the cap-three protocol, with both early aborts, costs $1+s+1/2$ pairs per cycle, success $1/16$, hence mean $32+8h$. Alternatively restoring five original pure carriers in conditional expectation and using the known-circle joint first/second harmonic procedure gives an achieved mean $15+5h$ pairs. [Joint harmonic resource theorem](appendix-g-finite-trigram-channel-moments.md#ou-hopf-circle-joint-harmonics)
 
+### Expected counts when good blocks are retained {#ou-native-complementary-retained-good-count}
+
+A single policy recovers two copies of the original ray in exactly three accepted pairs in conditional expectation at every actual occurrence. Three is the optimal worst-occurrence mean for either one or two original copies. For the doubled ray a single policy has mean six at every occurrence. Preserving the failure state gives a uniform mean at most $299/50$ over the actual occurrences.
+
+First collect one good $X$ block and then one good $Z$ block. Keep the $X$ block through the bad $Z$ flags. Independence at the retained occurrence gives the collection cost
+$$
+B(h)=\frac1s+\frac1t=\frac6{(1+h)(2-h)}.
+$$
+In the mixed all-good coordinates $w=(a^2,b^2,ua^2,ub^2)$, apply the map
+$$
+T=\begin{pmatrix}
+1&0&0&0\\
+0&0&1/2&1/2\\
+0&0&1/2&1/2\\
+0&1&0&0
+\end{pmatrix}.
+$$
+Its effect $T^\dagger T$ is the orthogonal projection onto the span of the first two input coordinates and the sum of the last two. Since $u/2=ab$, one has $Tw=v\otimes v$. The physical unnormalized two-pair good-sector vector is $w/\sqrt2$, so the success probability conditional on having collected both blocks is $1/(2st)$. For the doubled ray use the preceding filter $L_D/\sqrt2$, whose conditional probability is $1/(4st)$. Restart after filter failure. Renewal gives respective means $2(s+t)=3$ and $4(s+t)=6$. All waiting times have finite mean and each completed collection has positive success probability. Discard one output copy for the single-ray task.
+
+Any finite success branch for either target, including the two-copy ray, must contain a good flag of both types. If there is no good $Z$ flag, all sector density operators retain the reciprocal alias. If there is no good $X$ flag, they retain the sign alias. Each target changes as a projective ray under each alias at generic $z$. For each finite branch, purity and clearing denominators extend the collinearity identities on actual occurrences to polynomial identities. The corresponding alias then forces zero probability on that branch. Thus at almost-sure successful stopping the good counts $M_X,M_Z$ are each at least one. With total requested counts $N_X,N_Z$, conditional independence gives $\mathbb E M_X=s\mathbb E N_X$ and $\mathbb E M_Z=t\mathbb E N_Z$ by summing the good-flag probability at each reached request. Hence the conditional count is at least $B(h)$. Along the unbounded actual ordinate sequence $h\to0$ and $B(h)\to3$, so every such policy has worst-occurrence mean at least three. The uniform construction attains it.
+
+The pointwise lower bound can also charge the need for an extra good block. For analysis pre-draw independent streams of flags for the two source types. With any fixed streams, abort before using a second good block of either type. The exact success operation uses at most one normalized good block of each type, and every bad block is fixed. Every finite flag prefix has positive probability throughout the promised support. Its successful restrictions remain exact by their polynomial identities. With the two normalized good inputs provided in advance, the truncated operations constitute one trace-nonincreasing map, using a finite horizon followed by monotone exhaustion if necessary. The cap-two proof bounds its success by $q=1/(2st)$ for one original copy and $q=1/(4st)$ for the doubled ray. The same first bound holds for two originals by discarding one, and is attained by $T$. Averaging over the streams now gives $\Pr(M_X=M_Z=1)\le q$. Thus $\mathbb E[(M_X-1)+(M_Z-1)]\ge1-q$. Each extra good block costs at least $1/\max(s,t)$ in the expected-count identity. Consequently
+$$
+\mathbb E(N_X+N_Z)\ \ge\ B(h)+\frac{1-q}{\max(s,t)}.
+$$
+In particular, the optimal worst-occurrence mean for the doubled ray is at least $7/2$, the limit of this lower bound as $h\to0$. These units count accepted pairs. The corresponding raw-input and producer-slot component is the count times the conditional producer price $4c+8\lambda$.
+
+#### A doubled-ray protocol that uses the failure state
+
+Write $d=a^2-b^2$, so $d^2=1-h$ and $d<0$ on the actual support. Decode a good $Z$ block by a Hadamard to $(1,d)/\sqrt{2-h}$. After the first good $X$ and $Z$ blocks, the unnormalized input in their tensor basis is $(1,d,u,ud)$. Select the second and third coordinates to output $\sqrt\alpha(d,u)$, with $\alpha=1/4$. Keep the complementary Kraus state given by the filter $F=\operatorname{diag}(1,\sqrt{1-\alpha},\sqrt{1-\alpha},1)$. On failure collect another good $Z$ block.
+
+For the expanded input use the tensor product of the $X$ basis and the normalized Dicke basis of the two $Z$ blocks. The unnormalized vector is $(1,\sqrt2d,d^2,u,\sqrt2ud,ud^2)$. On it the following maps output $(d,u)$ and $d(d,u)$, respectively:
+$$
+A_0=\begin{pmatrix}0&1/\sqrt2&0&0&0&0\\0&0&0&1&0&0\end{pmatrix},
+\qquad
+A_1=\begin{pmatrix}0&0&1&0&0&0\\0&0&0&0&1/\sqrt2&0\end{pmatrix}.
+$$
+The early success effect padded by the extra $Z$ input compresses to $\alpha(A_0^\dagger A_0+A_1^\dagger A_1)$. Add the late success effect $y(A_0-A_1)^\dagger(A_0-A_1)$, with $y=21/40$. The sum has two zero directions and two blocks with the same spectrum, one with diagonal $(x/2,x)$ and the other with the diagonal reversed, both with off-diagonal $-y/\sqrt2$ and $x=\alpha+y=31/40$. The identity $(1-x)(1-x/2)-y^2/2=0$ gives eigenvalues $1$ and $13/80$ for each block. The sum is therefore bounded by the identity. On the image of the expanded input space under $F\otimes I$, the map sending $(F\otimes I)\xi$ to $\sqrt y(A_0-A_1)\xi$ is well defined because $F$ is invertible. The effect bound makes it contractive. Extend it by zero on the orthogonal complement and complete it to a filter. If that filter fails, start the independent six-pair recovery.
+
+Put $N_2=(1+h)(2-h)$ and $N_3=(1+h)(2-h)^2$. The early success probability after collecting the first two good inputs is $q_2=\alpha/N_2$. The total success probability by the third good input, conditional on the first two, is $q_3=q_2+y(1-d)^2/N_3$. Including the fallback, the mean count is
+$$
+C_{\rm mem}=B(h)+\frac{1-q_2}{t}+6(1-q_3).
+$$
+As actual $h\to0$, the probabilities tend to $1/8$ and $13/20$, so the cost tends to $239/40$. The exact difference $N_3(C_{\rm mem}-6)$ equals
+$$
+\frac{31}5+\frac{13}{20}h-2h^2-\frac{63}{10}\sqrt{1-h}.
+$$
+Since $\sqrt{1-h}\ge 1-h/2-h^2/2$ on $[0,1]$, this is bounded above by $-1/10+(19/5)h+(23/20)h^2$. The upper bound is increasing on $[0,1/40]$ and ends at $-137/32000$. The new count is therefore strictly below six for $0<h\le1/40$. The unrestricted doubled-ray optimum remains open.
+
+The certified positive-ordinate enclosure places the first positive zero above $14$. Conjugation supplies the same lower bound on the magnitude of negative ordinates, and the original occurrence law has no zero ordinate. Thus at every actual occurrence $h=4z^2/(1+z^2)^2<1/196$. The polynomial upper bound at $h=1/196$ equals $-61913/768320<-2/25$, and $N_3=4-3h^2+h^3\le4$. The same failure-state strategy therefore has worst-occurrence mean at most $299/50$ accepted pairs. [Certified first positive ordinate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
 ### Minimal arcs and terminal information
 
 On a fixed oriented imaginary axis $I$, a ray $[A:B]$ represents $[A+BI]$ and its same-circle heap double is $[A^2-B^2:2AB]$. For the invariant ray $[1:u]$ this gives $[1-u^2:2u]$, a degree-two target, while the joint retained first/double target has degree three. The normalized kernel of the doubled ray with $1$ is $(1-u^2)^2/(1+u^2)^2=(2/(1+u^2)-1)^2$. For the original ray $[1:z]$ the same identity gives $(1-z^2)^2/(1+z^2)^2=1-u^2$. At the formal specialization $z=1$, first and double overlaps with $1$ are $1/2$ and $0$, respectively. This is a circle identity at an algebraic parameter outside the actual zero support. The heap equality concerns an oriented same-circle continuation.
