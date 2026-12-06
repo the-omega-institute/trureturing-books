@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "fe355ed3f0818167b170fc9b7c6d2343f6c1c07e",
-  "pinned_at": "2026-12-06T00:23:21Z",
+  "commit": "3c99e5e2198eb0c4b7335cfe23bd20e4c7c87720",
+  "pinned_at": "2026-12-06T01:18:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -32460,6 +32460,19 @@
       "statement_id": "sha256:a7435a7847eeed3487619e885183a3bc82d7b86f19597f9adc4a62905bdbf0a5",
       "line": 340,
       "signature": "theorem walsh_eight_optimal_success (η : ℝ) (hη : η ≤ 1) : (∀ E : Fin 8 → Matrix (Fin 8) (Fin 8) ℂ, (∀ a, (E a).PosSemidef) → (∑ a, E a = 1) → dephasedSuccess walshBasis η E ≤ 1 - 7 * η / 8) ∧ (∀ a : Fin 8, (basisProjector walshBasis a).PosSemidef) ∧ (∑ a : Fin 8, basisProjector walshBasis a) = 1 ∧ dephasedSuccess walshBasis η (basisProjector walshBasis) = 1 - 7 * η / 8 ∧ ∀ a : Fin 8, dephase η (basisProjector walshBasis a) = ((1 - η : ℝ) : ℂ) • basisProjector walshBasis a + (η : ℂ) • (((8 : ℝ)⁻¹ : ℂ) • (1 : Matrix (Fin 8) (Fin 8) ℂ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/HesseQutritReversiblePinching.qutrit_reversible_partial_pinching": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/HesseQutritReversiblePinching",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.HesseQutritReversiblePinching.qutrit_reversible_partial_pinching",
+      "kind": "theorem",
+      "statement_id": "sha256:42ba56d5b8575da07680acbbca28a7a21034919bf603297ad4d56f5b01bf88b5",
+      "line": 216,
+      "signature": "theorem qutrit_reversible_partial_pinching (η : ℝ) (hlo : 0 ≤ η) (hhi : η ≤ 1) : star (pinchPhase η) * pinchPhase η = 1 ∧ (controlled (pinchPhase η))ᴴ * controlled (pinchPhase η) = 1 ∧ (∀ ρ : System, partialTraceLeft (encoded (pinchPhase η) ρ) = dephase η ρ) ∧ ∀ ρ : System, partialTraceLeft ((controlled (pinchPhase η))ᴴ * encoded (pinchPhase η) ρ * controlled (pinchPhase η)) = ρ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
