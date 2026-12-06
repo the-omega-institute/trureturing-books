@@ -110,3 +110,56 @@ $$
        \|p-\lambda H\|_{\infty,K}>0 .
 $$
 The zeta resolvent asymptotic gives $S(rX)/S(X)\to r^{-1/2}$ uniformly on $K$, and $v(rX)\to0$ there, so $H_X\to H$ uniformly. In addition, $\mathcal L_X(p)\to|p(-1)|$ uniformly on bounded coefficient sets. For the latter, all evaluation points converge to $-1$, all the weights are at most one, and one weight equals one. Since $H$ is not a polynomial of degree at most $k-1$ on $K$, the limiting norm on coefficient pairs is positive definite. Uniform convergence of the norms on the coefficient unit sphere bounds every family of normalized minimizers with bounded objective. A subsequential limit satisfies $|p(-1)|=1$ and gives the lower limit. For the upper limit, divide a minimizing pair for the limiting problem by $\mathcal L_X(p)\to1$. The limiting norm and the closed constraint also make the limiting value strictly positive.
+
+## Stability of signed recovery
+
+Fix the known normal magnitude $\gamma\in(0,1/2]$ and the maximum-determinant width design. Put $\delta_X=\operatorname{dist}_{\infty,K}(H_X,\mathcal P_{k-1})$, the positive distance from $H_X$ to the polynomials of degree at most $k-1$. If all planar conditional mean vectors at the selected widths have Euclidean error at most $\xi$ before the known multipliers are applied, the signed offsets admit estimates satisfying
+$$
+ \min_{s=\pm1}\max_i|\widehat d_i-sd_i|
+ \lesssim
+ \frac{d\,\xi}{B_X\beta_X}
+ +\left(\max_i |d_i|\right)\min(1,\xi/\delta_X).
+$$
+The implicit constant may depend on the fixed spectrum, band, scale bounds, $k$ and $\gamma$. The positive $d$ is any reference normalization used in $B_X$.
+
+After multiplication, interpolate the noisy readings as $H_X\widetilde a+\widetilde g$. The exact interpolation is $H_Xa+g$, where $g=2B_Xp\,m_E$. The norming inequality bounds the vector function error uniformly by $E=O(\xi)$. For any unit vector $f$ in the plane, the component in direction $f$ gives $|f\cdot(\widetilde a-a)|\delta_X\le E$ by the definition of $\delta_X$. The quotient inequality for the polynomial error gives $\beta_X\mathcal L_X(f\cdot(\widetilde g-g))\le E$. Maximizing over $f$ yields
+$$
+ \|\widetilde a-a\|\le E/\delta_X,\qquad
+ \max_i\frac{D_{\min}}{D_i}\|(\widetilde g-g)(-x_i/X)\|\le E/\beta_X.
+$$
+Writing $\sigma_i=\operatorname{sgn}(\prod_{j\ne i}(x_j-x_i))$, the estimates $\widetilde v_i=\frac{d}{2B_X}\sigma_i\frac{D_{\min}}{D_i}\widetilde g(-x_i/X)$ thus approximate $d_i m_E$ with error at most $d E/(2B_X\beta_X)$.
+
+Project $\widetilde a$ to the circle of radius $\sqrt{1-\gamma^2}$, using any circle point if $\widetilde a=0$, and write the result as $\widehat a$. The nearest-point inequality and the circle diameter give $\|\widehat a-a\|\lesssim\min(1,\xi/\delta_X)$. On this circle put $T_a=I+aa^{\mathsf T}/[\gamma(1+\gamma)]$. Its eigenvalues along $a$ and perpendicular to $a$ are $1/\gamma$ and $1$. Hence $T_a^2=I+aa^{\mathsf T}/\gamma^2$, and orthogonality of $n$ and $m$ gives $\|T_a m_E\|=1$. Also $a\mapsto T_a$ is Lipschitz on the circle. Thus $w_i=T_{\widehat a}\widetilde v_i$ differs from $d_i u$, for the common unit vector $u=T_a m_E$, by at most $\varepsilon$ of the order on the right of the proposed bound.
+
+Choose a unit vector $e$ along one of the largest nonzero $w_i$, and set $\widehat d_i=e\cdot w_i$. If all $w_i=0$, output zero. To bound the error for nonzero data, let $D=\max_i|d_i|$. If $D\le2\varepsilon$, choose a sign $s$ with $s(e\cdot u)\ge0$, giving error at most $\varepsilon+D$. If $D>2\varepsilon$, the selected $w_j$ has norm at least $D-\varepsilon$ and its exact scalar $d_j$ is nonzero. In this case $\|e-\operatorname{sgn}(d_j)u\|\le2\varepsilon/(D-\varepsilon)$. Projecting all vectors onto $e$ gives an error at most $\varepsilon+2D\varepsilon/(D-\varepsilon)\le5\varepsilon$ with this same sign.
+
+## Sharp deterministic stability at fixed normal magnitude
+
+Keep the fixed-band positive-spectrum experiment and the known normal magnitude $\gamma\in(0,1/2]$. In this recovery problem the offset class is the box $|d_i|\le\mu(\{x_i\})$, including the zero vector. Choose a reference size $0<d\le\min_i\mu(\{x_i\})$ in the definition of $B_X$. Suppose each conditional planar mean vector is perturbed by a deterministic Euclidean error at most $\xi$, measured before the known multiplier. At the $k+1$ maximum-determinant widths, fitting a legal model gives
+$$
+ \min_{s=\pm1}\max_i|\widehat d_i-sd_i|\lesssim
+ \frac{d\,\xi}{B_X\beta_X}
+$$
+for all sufficiently large $X$. The estimate holds for mean-vector errors at most $\xi$ and requires no lower bound on a nonzero offset. The constant can depend on the fixed data in the preceding stability result. For the subclass $\max_i|d_i|\le d$, the optimal worst-case error has order $\min(d,d\,\xi/(B_X\beta_X))$ at every error radius. The lower bound allows adaptive planar width choices throughout the band.
+
+To prove the upper bound, compare two legal models at the same normal magnitude. Write their multiplied mean functions as $H_Xa_j+2B_Xp_jm_E^j$ for $j=0,1$, and suppose the difference in supremum norm on $K$ is at most $E$. The quotient inequality and the signed residue formula give
+$$
+ \max_i\|d_i^1m_E^1-d_i^0m_E^0\|\le\varepsilon,
+ \qquad \varepsilon=C\,dE/(B_X\beta_X).
+$$
+Put $D=\max_{i,j}|d_i^j|$. If $D\le 2\varepsilon/\gamma$, the scalar bound follows from the triangle inequality. Otherwise choose an index and, after exchanging labels if needed, let $|d_i^1|=D$. Since $\|m_E^1\|\ge\gamma$, the vector in model $0$ at this index is nonzero. Reflect $m^0$ and all its signed changes together if needed. The normalized vectors $e_j=m_E^j/\|m_E^j\|$ can then be oriented so that $\|e_1-e_0\|=O_\gamma(\varepsilon/D)$, by normalizing the two signed vectors at that index.
+
+Let $e=e_1$ and $\ell_j=\|m_E^j\|$. At any fixed node in $K$, taking the component of the multiplied readings along $e^\perp$ gives
+$$
+ |(a_1-a_0)\cdot e^\perp|\lesssim E+X^{-1/2}\|e_1-e_0\|.
+$$
+Indeed $H_X$ is bounded below and for a legal split $|t|\le\max_i u_{x_i}=O(X^{-1/2})$, so $B_X|p_0|$ is of that order on $K$. The known normal magnitude gives $\|a_1\|=\|a_0\|$, hence
+$$
+ |(a_1\cdot e)^2-(a_0\cdot e)^2|
+ =|((a_1-a_0)\cdot e^\perp)((a_1+a_0)\cdot e^\perp)|.
+$$
+Use $\ell_j=(1+(a_j\cdot e_j)^2/\gamma^2)^{-1/2}$. Replacing $e_0$ by $e$ costs $O_\gamma(\varepsilon/D)$, and the squared-dot-product identity gives $D|\ell_1-\ell_0|\lesssim_\gamma DE+\varepsilon$. Since $D\le\max_i\mu(\{x_i\})\lesssim XS(X)$ and $D_{\min}=O(X^{k-3/2})$, we have $DB_X/d=O(X^{-1/2})$. With $\beta_X\le1$ this absorbs $DE$ into $\varepsilon$. Projecting the signed-vector estimate along $e$ and replacing $e_0$ by $e$ costs at most $O_\gamma(\varepsilon)$, as does replacing $\ell_0$ by $\ell_1$. Divide by $\ell_1\ge\gamma$ to obtain the scalar bound with the chosen common sign.
+
+A minimizer of the maximum discrepancy from the noisy nodal means exists because legal frames and offsets form a compact set. Its nodal discrepancy from the true model is at most $2\xi$. Bounded multipliers and the norming inequality give $E=O(\xi)$. On the subclass with maximum offset at most $d$, output zero when $\xi\ge B_X\beta_X$ to get the bound by $d$.
+
+For the lower bound, take a minimizing pair $(p,\lambda)$ for $\beta_X$ and flip both signs if needed to make $\lambda\ge0$. Scale the signed offsets and the nuisance shift $\tau=2B_X\lambda$ by $s\in[0,1]$. Apply the equal-normal construction at shift $s\tau$ to get a symmetric null and an alternative with maximum offset $sd$. At $s\tau=0$ take the same projection for the two models. Their conditional mean functions differ by at most $C s B_X\beta_X$ on the whole band. Choose $s=\min(1,\xi/(C B_X\beta_X))$. The pointwise midpoint is a permissible perturbed response under either law, including for adaptively selected widths. Since the two offset vectors differ by $sd$ in the maximum norm even modulo a common sign, at least one error is at least $sd/2$.

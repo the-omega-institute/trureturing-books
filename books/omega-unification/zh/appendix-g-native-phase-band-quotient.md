@@ -76,3 +76,56 @@ $$
        \|p-\lambda H\|_{\infty,K}>0 .
 $$
 zeta 预解式的渐近式给出 $S(rX)/S(X)\to r^{-1/2}$ 在 $K$ 上一致成立，且此处 $v(rX)\to0$，故 $H_X$ 一致趋于 $H$。此外，在系数有界集合中 $\mathcal L_X(p)$ 一致趋于 $|p(-1)|$。后一结论来自全部求值点趋于 $-1$、各权重至多为一且至少一个权重等于一。由于 $H$ 在 $K$ 上不是次数至多为 $k-1$ 的多项式，系数对上的极限范数正定。各范数在系数单位球面上一致收敛，故目标有界且满足归一化的最小值点具有一致系数界。任一子列极限满足 $|p(-1)|=1$，给出下极限。反之，把极限问题的极值对除以趋于一的 $\mathcal L_X(p)$，即得上极限。正定范数和闭归一化约束也保证极限值严格为正。
+
+## 带符号恢复的稳定性
+
+固定已知法分量大小 $\gamma\in(0,1/2]$，沿用求值行列式最大的带宽设计。令 $\delta_X=\operatorname{dist}_{\infty,K}(H_X,\mathcal P_{k-1})$，即 $H_X$ 到次数至多为 $k-1$ 的多项式空间的正距离。若在所选带宽，乘以已知因子之前的各平面条件均值向量的欧氏误差至多为 $\xi$，则可构造符号改变量的估计，使
+$$
+ \min_{s=\pm1}\max_i|\widehat d_i-sd_i|
+ \lesssim
+ \frac{d\,\xi}{B_X\beta_X}
+ +\left(\max_i |d_i|\right)\min(1,\xi/\delta_X).
+$$
+隐含常数可依赖固定谱、带宽区间、尺度界、$k$ 和 $\gamma$。其中 $d>0$ 是 $B_X$ 所用的任一参考归一化。
+
+乘以已知因子后，将有噪声的读数插值为 $H_X\widetilde a+\widetilde g$。精确插值为 $H_Xa+g$，其中 $g=2B_Xp\,m_E$。求值节点的范数界使向量函数在 $K$ 上的误差至多为 $E=O(\xi)$。对任一平面单位向量 $f$，由 $\delta_X$ 的定义，沿 $f$ 的分量给出 $|f\cdot(\widetilde a-a)|\delta_X\le E$。多项式误差的商范数不等式给出 $\beta_X\mathcal L_X(f\cdot(\widetilde g-g))\le E$。对 $f$ 取最大值，得到
+$$
+ \|\widetilde a-a\|\le E/\delta_X,\qquad
+ \max_i\frac{D_{\min}}{D_i}\|(\widetilde g-g)(-x_i/X)\|\le E/\beta_X.
+$$
+记 $\sigma_i=\operatorname{sgn}(\prod_{j\ne i}(x_j-x_i))$，则 $\widetilde v_i=\frac{d}{2B_X}\sigma_i\frac{D_{\min}}{D_i}\widetilde g(-x_i/X)$ 对 $d_i m_E$ 的估计误差至多为 $d E/(2B_X\beta_X)$。
+
+将 $\widetilde a$ 投影到半径 $\sqrt{1-\gamma^2}$ 的圆上，记为 $\widehat a$。若 $\widetilde a=0$，取圆上任一点。由最近点不等式及圆的直径，$\|\widehat a-a\|\lesssim\min(1,\xi/\delta_X)$。对圆上的 $a$，令 $T_a=I+aa^{\mathsf T}/[\gamma(1+\gamma)]$。它在平行及垂直于 $a$ 的方向上特征值分别为 $1/\gamma$ 和 $1$，故 $T_a^2=I+aa^{\mathsf T}/\gamma^2$。由 $n$ 和 $m$ 正交得 $\|T_a m_E\|=1$。此外 $a\mapsto T_a$ 在圆上是 Lipschitz 的。因此，$w_i=T_{\widehat a}\widetilde v_i$ 与 $d_i u$ 的误差至多为 $\varepsilon$，其中 $u=T_a m_E$ 是共同单位向量，$\varepsilon$ 的量级由所述上界右侧给出。
+
+取与长度最大的某个非零 $w_i$ 同向的单位向量 $e$，令 $\widehat d_i=e\cdot w_i$。若全为零，则输出零。对非零读数，令 $D=\max_i|d_i|$。当 $D\le2\varepsilon$ 时，选择使 $s(e\cdot u)\ge0$ 的符号 $s$，得误差至多为 $\varepsilon+D$。当 $D>2\varepsilon$ 时，选中的 $w_j$ 的范数至少为 $D-\varepsilon$，且相应的 $d_j\ne0$。此时 $\|e-\operatorname{sgn}(d_j)u\|\le2\varepsilon/(D-\varepsilon)$。把各向量投影到 $e$，在同一个符号下误差至多为 $\varepsilon+2D\varepsilon/(D-\varepsilon)\le5\varepsilon$。
+
+## 固定法分量大小时的最优确定性稳定界
+
+沿用固定带宽区间内的正谱实验，法分量大小 $\gamma\in(0,1/2]$ 已知。恢复问题允许的改变量满足 $|d_i|\le\mu(\{x_i\})$，包括全零向量。取参考大小 $0<d\le\min_i\mu(\{x_i\})$ 定义 $B_X$。设各平面条件均值向量在乘上已知因子前，都受到欧氏范数至多为 $\xi$ 的确定性误差。在求值行列式最大的 $k+1$ 档带宽拟合合法模型，当 $X$ 足够大时可得
+$$
+ \min_{s=\pm1}\max_i|\widehat d_i-sd_i|\lesssim
+ \frac{d\,\xi}{B_X\beta_X}.
+$$
+此式适用于各条件均值向量的误差至多为 $\xi$ 的情形，无须假定任何非零改变量具有正下界。常数可依赖上一节的固定参数。在 $\max_i|d_i|\le d$ 的子类上，任意误差半径所对应的最优最坏情形误差均为 $\min(d,d\,\xi/(B_X\beta_X))$ 的量级。下界允许在整个区间内自适应地选择平面测量带宽。
+
+先比较两个法分量大小相同的合法模型。记其乘后均值函数为 $H_Xa_j+2B_Xp_jm_E^j$，其中 $j=0,1$。设函数之差在 $K$ 上的上确界范数至多为 $E$。由商范数不等式和带符号的留数公式，
+$$
+ \max_i\|d_i^1m_E^1-d_i^0m_E^0\|\le\varepsilon,
+ \qquad \varepsilon=C\,dE/(B_X\beta_X).
+$$
+令 $D=\max_{i,j}|d_i^j|$。若 $D\le2\varepsilon/\gamma$，由三角不等式直接得所需的标量界。否则选取一个指标，必要时交换模型编号，使 $|d_i^1|=D$。因 $\|m_E^1\|\ge\gamma$，模型 $0$ 在该指标的向量也非零。若有需要，将 $m^0$ 和它的全部符号改变量一起反转。将所选指标的两个符号向量归一化，即知可使 $e_j=m_E^j/\|m_E^j\|$ 满足 $\|e_1-e_0\|=O_\gamma(\varepsilon/D)$。
+
+令 $e=e_1$、$\ell_j=\|m_E^j\|$。在 $K$ 中任一固定节点，取乘后均值沿 $e^\perp$ 的分量，可得
+$$
+ |(a_1-a_0)\cdot e^\perp|\lesssim E+X^{-1/2}\|e_1-e_0\|.
+$$
+这是因为 $H_X$ 有正下界，且合法分配给出 $|t|\le\max_i u_{x_i}=O(X^{-1/2})$，故 $B_X|p_0|$ 在 $K$ 上也是这个量级。两者的法分量大小相同，因此 $\|a_1\|=\|a_0\|$，于是
+$$
+ |(a_1\cdot e)^2-(a_0\cdot e)^2|
+ =|((a_1-a_0)\cdot e^\perp)((a_1+a_0)\cdot e^\perp)|.
+$$
+代入 $\ell_j=(1+(a_j\cdot e_j)^2/\gamma^2)^{-1/2}$。将 $e_0$ 换为 $e$ 的误差为 $O_\gamma(\varepsilon/D)$，再用上述平方差恒等式，得 $D|\ell_1-\ell_0|\lesssim_\gamma DE+\varepsilon$。由于 $D\le\max_i\mu(\{x_i\})\lesssim XS(X)$ 且 $D_{\min}=O(X^{k-3/2})$，有 $DB_X/d=O(X^{-1/2})$。结合 $\beta_X\le1$，可将 $DE$ 吸收到 $\varepsilon$ 中。将符号向量估计沿 $e$ 投影，再分别将 $e_0$ 和 $\ell_0$ 换为 $e$ 和 $\ell_1$，两次替换的误差均为 $O_\gamma(\varepsilon)$。除以 $\ell_1\ge\gamma$ 后得到所选共同符号下的标量界。
+
+合法标架与合法改变量构成紧集，故有噪声的节点均值与模型之间的最大偏差可取到最小。该模型和真实模型的节点均值之差至多为 $2\xi$。有界的已知乘子及节点范数不等式给出 $E=O(\xi)$。对最大改变量至多为 $d$ 的子类，当 $\xi\ge B_X\beta_X$ 时输出零，即可把误差限制在 $d$ 以内。
+
+对于下界，取使 $\beta_X$ 达到最小值的一对 $(p,\lambda)$，必要时同时反转两者符号使 $\lambda\ge0$。把符号改变量与待消去的标架位移 $\tau=2B_X\lambda$ 同乘 $s\in[0,1]$。用位移 $s\tau$ 作等法分量构造，得到对称零假设和最大改变量为 $sd$ 的备择。若 $s\tau=0$，则两模型取同一投影。两者的条件均值函数在整个区间的差至多为 $C s B_X\beta_X$。取 $s=\min(1,\xi/(C B_X\beta_X))$，两条曲线逐点取中值，在任一模型下都是允许的带误差响应，对自适应选取的带宽也成立。即使允许整体反号，两组改变量的最大范数距离仍为 $sd$，故至少一个模型的恢复误差不小于 $sd/2$。
