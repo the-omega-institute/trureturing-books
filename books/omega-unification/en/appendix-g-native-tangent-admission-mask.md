@@ -390,7 +390,7 @@ This is uniformly $O(X^{-1})$ for $z\ge0$. Indeed $g(X)\le X^{-1}$ and $(X+z)S_\
 For the signed zeta law, the mean phase price at large positive widths also determines the von Mangoldt weights. The prime $2$ gives the leading price difference once the gamma factor and two constants from the price curve are calibrated. Let $s=1/2+b>1$ and define
 $$
  E(s)=\sum_{n\ge2}\frac{\Lambda(n)}{n^s},\qquad
- S_\Gamma(b)=\frac{1}{b}\left(\frac1s+\frac1{s-1}-\frac12\log\pi+rac12\psi(s/2)\right),
+ S_\Gamma(b)=\frac{1}{b}\left(\frac1s+\frac1{s-1}-\frac12\log\pi+\frac12\psi(s/2)\right),
 $$
 where $\psi=\Gamma'/\Gamma$ and $\Lambda(p^j)=\log p$ for primes $p$ and $j\ge1$, with $\Lambda(n)=0$ otherwise. The logarithmic derivative of the completed zeta function and the absolutely convergent Euler product give $S_\mu(b^2)=S_\Gamma(b)-E(s)/b$. [Euler product for zeta](https://dlmf.nist.gov/25.2.E6)
 
@@ -473,3 +473,63 @@ $$
  \delta S_\mu(z)=\sum_i\left[\frac{\delta w_i}{z+x_i}-\frac{w_i\,\delta x_i}{(z+x_i)^2}\right].
 $$
 The pole of order two at each distinct $-x_i$ must vanish, yielding $\delta x_i=0$. The simple-pole coefficients then give $\delta w_i=(\delta C/C)w_i$, so normalized total weight forces $\delta w_i=0$ as well. On a compact subset of this parameter domain the least singular value of the differential has a positive minimum. Uniform first-order approximation gives a positive lower Lipschitz bound for sufficiently close points of the compact set. For the other pairs, compactness and injectivity give a positive lower bound on the ratio of observation distance to parameter distance. This proves the stated stability; its constant may depend on the compact class and the chosen widths.
+
+### A signed phase reading resolves the reflection ambiguity {#ou-native-joint-signed-spectrum}
+
+The first joint success probability of the native guard and phase test depends only on the total spectral mass at each squared ordinate. A binary measurement on the decoded phase state, during the same deadline experiment, also determines how each such mass splits between the two signs. It uses the registered phase basis and consumes the decoded state.
+
+Let $w_x^+,w_x^-\ge0$ be the masses at $+\sqrt{x}$ and $-\sqrt{x}$, respectively. Their sum gives the atom of $\mu$ at $x$, and $\mu$ satisfies the preceding support, summability, and infinite total mass conditions. Put $u_x=\sqrt{x}/(x+a)$, with $a=1/4$. Run the first joint success test at price $m+1$. On its successful branch, measure the decoded qubit in the eigenbasis of the Pauli matrix $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, with outcomes $+1$ and $-1$. Write $Q_+(b),Q_-(b)$ for the unconditional probabilities of these two successful outcomes. Then
+$$
+ \begin{aligned}
+ Q_+(b)+Q_-(b)&=\frac{P_*}{2}(1+R_1(b^2)),\\
+ \frac{Q_+(b)-Q_-(b)}{P_*}
+ &=\frac{1}{S_\mu(b^2)}\sum_x\frac{u_x(w_x^+-w_x^-)}{x+b^2}.
+ \end{aligned}
+$$
+In fact the normalized good ray is proportional to $(1,\pm u_x)$ at the two ordinates. Its signed measurement mean is $\pm 2u_x/(1+u_x^2)$, and the good flag has probability $(1+u_x^2)/2$. Multiplying by the flag probability and the independent tangent success factor gives the difference. The sum is unchanged by the final measurement.
+
+From the sum curve on an open interval, recover $P_*$ and $S_\mu/C_1$ as in the first-success inverse. Multiply the difference divided by $P_*$ by that recovered transform. The resulting meromorphic function has residue $u_x(w_x^+-w_x^-)/C_1$ at $-x$. The series is locally uniformly convergent away from the poles because $u_x$ is bounded, $|w_x^+-w_x^-|\le w_x^++w_x^-$, and $\int x^{-1}d\mu<\infty$. Since $u_x>0$, combining these residues with the total masses recovers both signed weights up to the same scale. In particular the difference curve vanishes identically exactly when all signed weights match their reflections.
+
+For a measure with the even zeta-law transform, fix a large squared ordinate $X$ and a change $d$ in its signed weight difference that keeps its total weight unchanged and both new weights nonnegative. Uniformly over widths, the largest absolute change in the difference of the two outcomes is asymptotically $2P_*|d|/(X\log X)$ for $d\ne0$, while at each fixed width $z=b^2$ it is asymptotic to $P_*|d|/[S_\mu(z)X^{3/2}]$. Indeed the change at $z=b^2$ is exactly $P_*d\,u_X/[(X+z)S_\mu(z)]$. For a fixed width, $u_X\sim X^{-1/2}$ gives the claim. For the uniform scale take the infimum of $(X+z)S_\mu(z)$. For $z=tX$ with $t$ in a compact positive interval, dividing by $\sqrt X\log X$ gives the uniform limit $(1+t)/(4\sqrt t)$, whose minimum is $1/2$ at $t=1$. For $z\le X/K$ the denominator is at least $X S_\mu(X/K)$ by monotonicity, with normalized limit $\sqrt K/4$ for fixed $K$. For $z\ge K X$, use $S_\mu(z)\ge(1-o(1))\log z/(4\sqrt z)$ uniformly there to obtain a normalized lower bound tending to at least $\sqrt K/4$. Choose any fixed $K>4$ so both tails are above the value at $z=X$. This gives the claimed uniform equivalent.
+
+### The unique best width for a high signed asymmetry {#ou-native-signed-optimum-width}
+
+Under the even zeta law, the best width for a nonzero signed-weight change at squared ordinate $X$ minimizes $J_X(z)=(X+z)S_\mu(z)$ on $z=b^2>0$. Put
+$$
+ m(z)=\frac{\sum_x x\,\mu(\{x\})/(x+z)^2}{\sum_x\mu(\{x\})/(x+z)^2},\qquad z\ge0.
+$$
+For $X\le m(0)$ the supremum of the signal is approached as $b\downarrow0$. For $X>m(0)$ there is one optimizing width, at the solution of $m(z)=X$. As $X\to\infty$ this width satisfies
+$$
+ b_*(X)=\sqrt X\left(1-\frac{2}{\log X}+O((\log X)^{-2})\right).
+$$
+
+Termwise differentiation is justified on each compact nonnegative $z$ interval by inverse-square summability in the ordinate and $x>a>0$. It gives $J'_X(z)=(m(z)-X)\sum_x\mu(\{x\})/(x+z)^2$. The probability law with weights proportional to $\mu(\{x\})/(x+z)^2$ has finite mean $m(z)$. The likelihood ratio from $z$ to any larger $z'$ increases strictly in $x$, so the two-copy covariance identity shows that $m$ is strictly increasing. Its mass below every fixed threshold tends to zero, because its total unnormalized weight after multiplying by $z^2$ diverges by monotone convergence, while the weight below that threshold remains bounded. Thus $m(z)\to\infty$. These observations give the full minimum classification, including the endpoint.
+
+For the refinement write $L(z)=\log(z/(4\pi^2))$. The real-axis formula $S_\mu(z)=\mathcal L(1/2+\sqrt z)/\sqrt z$ gives
+$$
+ S_\mu(z)=\frac{L(z)}{4\sqrt z}+O(z^{-1}),\qquad
+ S'_\mu(z)=-\frac{L(z)-2}{8z^{3/2}}+O(z^{-2}).
+$$
+The logarithmic derivative of the Euler product and the Stirling estimates for the digamma and trigamma functions give the two bounds. Specifically $\mathcal L(s)=\tfrac12\log(s/(2\pi))+O(s^{-1})$ and $\mathcal L'(s)=1/(2s)+O(s^{-2})$ on the positive real axis as $s\to\infty$. At the critical point $X=S_\mu(z)/(-S'_\mu(z))-z=z(1+4/(L(z)-2))+O(\sqrt z/\log z)$. It follows first that $z/X\to1$, then that $z/X=1-4/\log X+O((\log X)^{-2})$. Taking the positive square root gives the stated width. [Digamma asymptotics](https://dlmf.nist.gov/5.11.E2) · [Trigamma asymptotics](https://dlmf.nist.gov/5.15.E8)
+
+### A finite signed spectrum needs one reading per squared ordinate {#ou-native-signed-finite-widths}
+
+Fix a finite even spectrum with $n$ known distinct positions $x_i>a$ and positive total weights $w_i$, normalized to sum to one. Assume the tangent success factor $P_*>0$ is known. The signed readout determines the split of those totals from any $n$ distinct positive widths. Fewer fixed widths cannot recover the split throughout any open set with both signs present at every position.
+
+For $z=b^2$, write $L(z)=Q_+(b)-Q_-(b)$, $D(z)=\prod_{i=1}^n(z+x_i)$, and $d_i=w_i^+-w_i^-$. The polynomial
+$$
+ F(z)=\frac{D(z)S_\mu(z)}{P_*}L(z)
+$$
+has degree at most $n-1$ by the signed resolvent formula. Interpolate $F$ at the $n$ sampled points and evaluate it at $-x_i$. This gives
+$$
+ d_i=\frac{F(-x_i)}{u_{x_i}\prod_{k\ne i}(x_k-x_i)} .
+$$
+The denominator is nonzero because the positions are distinct and $u_{x_i}>0$. The two signed weights are $(w_i\pm d_i)/2$. With fewer widths, the map from the $n$ differences to the observed values is linear of rank below $n$. Any nonzero null direction permits a sufficiently small perturbation of every split with $|d_i|<w_i$.
+
+For a per-reading error at most $\eta$ in $L(z_j)$, let $\ell_j(z)$ be the Lagrange basis polynomial for the $j$th point. The estimate obtained by the same interpolation has
+$$
+ |\widehat d_i-d_i|
+ \le \frac{\eta\sum_{j=1}^n |\ell_j(-x_i)|D(z_j)S_\mu(z_j)}
+ {P_*u_{x_i}\prod_{k\ne i}|x_k-x_i|}.
+$$
+This is the exact worst case for the unconstrained linear estimate under independent bounded readout errors, since the signs of the errors can align the summands for coordinate $i$. The even spectrum and $P_*$ are held fixed in this bound.

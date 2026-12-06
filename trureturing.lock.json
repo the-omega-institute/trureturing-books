@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1890d102d9396fa9f15a429923656629c0ff1b3e",
-  "pinned_at": "2026-12-06T18:09:24Z",
+  "commit": "9a12ecfdbdc4a5dd38c5f121a576c0e1b88624e6",
+  "pinned_at": "2026-12-06T18:16:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18946,6 +18946,19 @@
       "statement_id": "sha256:efcd298882926eae9a3f3e5b449b24bf1f1aa2d0554fda539de4e4a2ff2818ce",
       "line": 51,
       "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PhaseAverageChannel.phase_average_spec": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PhaseAverageChannel",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PhaseAverageChannel.phase_average_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:1fb924a7fe1ad77148df650ed6b974148120a70ea72cbabd414f2b1feda0606f",
+      "line": 340,
+      "signature": "theorem phase_average_spec (L R q : unitary ℍ[ℝ]) : let c",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
