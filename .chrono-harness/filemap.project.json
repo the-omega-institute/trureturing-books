@@ -14,8 +14,8 @@
           "operation": "prepare.native-three-query",
           "tool": "sh",
           "argv": [
-            "-ec",
-            "mkdir -p .chrono-harness/state\nstage=.chrono-harness/state/native-three-query-env\ntrap 'rm -rf -- \"$stage\"' EXIT\npython3 -m venv --clear \"$stage\"\n\"$stage/bin/python\" -m pip --isolated install --disable-pip-version-check --no-cache-dir --only-binary=:all: --require-hashes -r docs/project/native-three-query/requirements.txt\ntrap - EXIT"
+            "docs/project/native-three-query/replay.sh",
+            "prepare"
           ]
         }
       }
@@ -30,8 +30,8 @@
           "operation": "test.native-three-query",
           "tool": "sh",
           "argv": [
-            "-ec",
-            "stage=.chrono-harness/state/native-three-query-env\ntrap 'rm -rf -- \"$stage\"' EXIT\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1\nfor checker in verify_adaptive.py verify_parallel.py verify_pgm.py verify_marginal.py; do\n    \"$stage/bin/python\" -B \"docs/project/native-three-query/$checker\"\ndone"
+            "docs/project/native-three-query/replay.sh",
+            "verify"
           ]
         }
       }
@@ -49,7 +49,12 @@
       "to": "test:native-three-query"
     },
     {
-      "from": "tool:python3",
+      "from": "environment:PATH",
+      "kind": "test-execution",
+      "to": "test:native-three-query"
+    },
+    {
+      "from": "file:.chrono-harness/ci/book-runtime-image",
       "kind": "test-execution",
       "to": "test:native-three-query"
     }
@@ -57,12 +62,12 @@
   "test_input_closure": {
     "bindings": [
       {
-        "id": "native-three-query-python",
+        "id": "native-three-query-runtime",
         "consumer": "test:native-three-query",
-        "kind": "hash-checked-python-replay",
+        "kind": "digest-pinned-oci-and-hash-checked-wheels",
         "inputs": [
           "tool:sh",
-          "tool:python3"
+          "environment:PATH"
         ]
       }
     ],
@@ -83,16 +88,18 @@
           "domain": "python-wheel-installation",
           "state": "bound",
           "bindings": [
-            "native-three-query-python"
+            "native-three-query-runtime"
           ],
-          "reason": "The registered shell starts Python and pip verifies the selected wheels against the Git-tracked native-three-query requirements file."
+          "reason": "The declared shell runs pip in the fixed Linux/amd64 image. Both download and offline installation verify the wheel hashes in the original requirements file."
         },
         {
           "consumer": "test:native-three-query",
           "domain": "host-python-and-native-libraries",
-          "state": "unresolved",
-          "bindings": [],
-          "reason": "The native three-query check uses the host Python standard library, venv and pip, and system libraries loaded by NumPy. Their contents have not been verified for this operation."
+          "state": "bound",
+          "bindings": [
+            "native-three-query-runtime"
+          ],
+          "reason": "The registered verifier runs all four certificate programs in the digest-pinned, read-only publication image. Python, its standard library, the native loader and system libraries come from that image. A fresh isolated environment contains only the locked wheels, and verification has networking disabled."
         }
       ]
     }
@@ -119,6 +126,7 @@
     ]
   },
   "files": [
+    {"path":"docs/project/native-three-query/replay.sh","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:native-three-query"}]},
     {"path":"docs/project/native-three-query/requirements.txt","owner":"native-three-query-model","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
     {"path":"docs/project/native-three-query/verify_marginal.py","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"}],"verification":{"role":"data","roots":[]}},
     {"path":"docs/project/native-three-query/parallel_certificate.npz","owner":"native-three-query","surface":"product","cost":"unmeasured","edges":[{"kind":"test-execution","to":"test:tbook"},{"kind":"test-execution","to":"test:native-three-query"},{"kind":"runtime-input","to":"file:docs/project/native-three-query/verify_parallel.py"}],"verification":{"role":"data","roots":[]}},
