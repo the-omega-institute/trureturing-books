@@ -495,3 +495,62 @@ The three terms are the diagonal entries of the rotation induced by \(\bar r q\)
 If the two vectors each have Euclidean error at most \(\delta\), the inferred third has error at most \(2\delta+\delta^2\). The trace estimate of \(|f|^2\) has error at most \((4\delta+\delta^2)/4\). Clip to \([0,1]\) and take the square root. The trigger error is at most the square root of that bound. In particular \(\delta\le 0.00009\) gives trigger error less than \(0.01\), so these two co-registered vector measurements at each sampled state suffice for the forward protocol. The transformed copy must use the same sampled spinor as the direct observation.
 
 Fitting a unit spinor to the two reports improves the tolerance to \(\delta=0.007\). Choose any unit \(\widehat q\) whose two directions agree with the reported vectors within \(\delta\). A feasible fit exists because the true \(q\) is feasible. Each fitted direction is within \(2\delta\) of the true one. For the imaginary part \(v\) of \(\bar q\widehat q\), the two-axis commutator identity for the orthogonal axes \(i,k\) bounds the joint squared discrepancy below by \(4\|v\|^2\). Hence \(\|v\|^2\le2\delta^2\). After choosing the nearer sign of \(\widehat q\), its squared distance to \(q\) is at most \(2-2\sqrt{1-2\delta^2}\). The absolute trigger overlap is 1-Lipschitz in this distance, giving error less than \(0.01\) at \(\delta=0.007\). The fit uses the constraint that both reports came from one rotation. [Two-axis commutator bound](https://github.com/the-omega-institute/trureturing-books/blob/7be698fa4c787419811eff87d031ac4851e9fb87/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L40-L47) [Forward crossing replay](https://github.com/the-omega-institute/trureturing-experiments/pull/965)
+
+### A single Hopf axis locates the prime-23 cut
+
+`MODEL / ARGUED` Register the launch and terminal Hopf directions \(H_s,H_e\) of the matched native paths. Read the path backward from the finish using the single Hopf map \(H=H_i(q)\). Use two scalar readings of that same direction,
+$$
+m=\frac{1-H\cdot H_e}{2},\qquad y=H\cdot H_s.
+$$
+The cubic phase may be unknown. Use the first reported crossing of \(m=0.001\) as a pilot, with continuous chord report error at most \(10^{-5}\). Read \(y\) there with error at most \(0.0005\). The following six disjoint bands determine the next chord target. In the table, \(u\) is the root of \(2u^3+u^2+2u-1=0\) in \((0.376,0.377)\), shared by the two phases after the cubic change of coordinates.
+
+| Pilot height report | Exact chord target | Prime-23 norm parity at the cut |
+| --- | --- | --- |
+| \((-0.062904,-0.061278)\) | \((5666u^2+2103u+2435)/8888\) | even |
+| \((-0.058517,-0.056934)\) | \((1814u^2+2209u+3571)/8888\) | even |
+| \((-0.056604,-0.054989)\) | \((342u^2+349u-179)/368\) | odd |
+| \((-0.048031,-0.046526)\) | \((534u^2+1235u-244)/1546\) | even |
+| \((-0.026397,-0.025126)\) | \((-94u^2-51u+34)/184\) | odd |
+| \((-0.023529,-0.022290)\) | \((1014u^2+747u+770)/1546\) | even |
+
+Continue backward to the selected target of \(m\). Its ideal crossing is the same projective cut as in the spinor hyperplane calculation. Four bands belong to one-turn paths and two to two-turn paths. The pilot also identifies the class before reaching the cut. This selection uses the registered finite family of trajectories. On an unrestricted Hopf fibre, right multiplication by a unit phase in the span of \(1,i\) preserves \(H_i\) and can change the spinor hyperplane reading. Both phases use the same table, with no internal junction signal or direct spinor projection.
+
+For the proof, let \(b\) be the forward spatial rotation axis of the final spinor leg, let \(a=b\cdot H_e\), and set \(v=1-a^2\). At remaining spinor angle \(d\) in that leg, \(m=v\sin^2 d\) is strictly increasing under backward traversal. Write \(w=m/v\). Since \(H_e\cdot H_s=0\), the backward rotation formula gives
+$$
+y=2(b\cdot H_s)a w-2\big((b\times H_e)\cdot H_s\big)\sqrt{w(1-w)}.
+$$
+The interval replay bounds this expression over \([0.00099,0.00101]\), including the height error, for each of the 128 registered pairs. It computes the exact cut from the raw final endpoints \(P,W\) by \(Q=L(W)P-L(P)W\), with \(L(q)=q_0-3q_1\) in the first phase and \(L(q)=q_0-2q_1\) in the second. The six chord expressions are \((1-H_i(Q)\cdot H_e)/2\), reduced in the cubic field. Every cut chord exceeds \(0.00169\) and lies at least \(0.01\) below the chord at the far end of the final leg. Both stages therefore occur on that leg. Even when the chord report has error \(10^{-5}\), its target crossing locates the ideal cut within the same chord window of radius \(10^{-5}\). The parity in the table labels the ideal algebraic point.
+
+The need for a cut value that depends on the pilot follows from the overlap identity. Let \(P,R\) be two nonzero quaternion lifts over the cubic field \(K\), with \(R\) the fixed reference. Put \(X=\bar RP\). Then \(N(X)=N(R)N(P)\) and
+$$
+ \kappa=\frac{1+H_i(P)\cdot H_i(R)}2
+        =\frac{X_0^2+X_1^2}{N(R)N(P)}.
+$$
+At the chosen place above \(23\), the nonzero numerator has even valuation because \(-1\) is nonsquare in the residue field. Thus a positive fixed \(\kappa\) fixes the norm parity of every \(K\)-rational cut at that level for the same reference. At zero overlap, \(X_0=X_1=0\) and \(N(X)=X_2^2+X_3^2\) has even valuation. The replay computes \(v_{23}(1-m)=-1\) at the two odd targets and zero at the other four, agreeing with the spinor norm calculation. [Hopf ray kernel and phase invariance](https://github.com/the-omega-institute/trureturing/blob/5ef7a34f156e56f54923e48f88e534425e390ed3/D5/S3/Quantum/AURICOmega/QuaternionRayKernel.lean#L84-L125)
+
+There is also a first-sample rule. If reverse angular speed is at most \(k\), sample the chord on a grid beginning at the registered finish with time gaps at most \(4\cdot10^{-6}/k\), with chord error at most \(3\cdot10^{-6}\). At each stage accept the first report at least the target. The chord is \(k\)-Lipschitz in time, since the Hopf vector has speed at most \(2k\). The preceding report was below target, so the accepted true chord lies between the target minus \(3\cdot10^{-6}\) and the target plus \(7\cdot10^{-6}\). A sample above the target is guaranteed before the end of the final leg by its cleared chord margin. The pilot is still followed by the selected cut because the smallest target exceeds \(0.00169\). The pilot height is sampled at the same state and retains its separate error budget.
+
+When the compensated Gaussian spectral acquisition supplies the registered log overlap \(\tau=-\tfrac12\log(1-m)\) of the same sampled state, the calibration transfers to the chord report. The map \(m=1-e^{-2\tau}\) is \(2\)-Lipschitz on \(\tau\ge0\), so an intercept error below \(0.027/z\) contributes at most \(0.054/z\) to the chord error after clipping. At \(z\ge10^8\) this fits both chord budgets. All cut targets are below \(0.78\), within the log-calibration range \([0,1]\). [Pinned replay](https://github.com/the-omega-institute/trureturing-experiments/blob/2b66d64366c505455066182b8c0beffce0c9d90e/experiments/ch39-omega-research/replay/native-seam-two-height/native-seam-prime-23-hopf-pilot.py)
+
+### Selecting a prime-23 cut in forward order
+
+`MODEL / ARGUED` Use the same registered launch and terminal Hopf directions and the same two scalar readings \(m,y\) of one Hopf axis. Begin at launch. Use a continuous chord report and read \(y\) when the report first reaches or falls below \(0.16\). Allow chord error at most \(0.001\) and height error at most \(0.01\). Select the new chord threshold in the following table and continue forward until that threshold is first crossed. The table uses the same cubic root \(u\) at both phases.
+
+| Pilot height report | Exact chord target | Prime-23 norm parity |
+| --- | --- | --- |
+| \((-0.745156,-0.721190)\) | \((-2594u^2-1404u+1735)/48631\) | even |
+| \((-0.702419,-0.678225)\) | \((2438u^2+1807u+919)/97262\) | even |
+| \((-0.624275,-0.602034)\) | \((342u^2+349u-179)/368\) | odd |
+| \((0.669750,0.695140)\) | \((-7252u^2+2364u+1219)/191858\) | even |
+| \((-0.257685,-0.236714)\) | \((-94u^2-51u+34)/184\) | odd |
+| \((-0.372021,-0.348924)\) | \((1176u^2+4802u+2395)/191858\) | even |
+
+The two odd targets retain the original hyperplane cuts. On a one-turn path use the ray of \(P+6W\) on the final leg joining the raw equal-norm endpoints \(P,W\), so the even cut is close enough to the finish to be reached after the pilot. If the final spinor cosine is \(a\), its relative norm is \(37+12a\). The native \(a\) reduces to \(2\) or \(10\) at the chosen prime. Both relative norms are units there, and the endpoint squared norm is also a unit. The replay reduces the target chords in the cubic fields and checks the even and odd valuations through the terminal overlap.
+
+Every new target lies in \((0.00169,0.024)\). The replay verifies that before the final leg the true chord always exceeds \(0.031\), while on the final leg the chord decreases strictly to zero. The pilot starts with a report above \(0.16\). To enclose its first crossing, subdivide each leg into 4,096 closed angular cells, retaining every cell that can meet \([0.159,0.161]\) until a cell lies entirely below that band. The rotation formula bounds the heights on the retained cells. Enlarging those bounds by \(0.01\) yields the disjoint report bands. Because the second target is strictly below the smallest possible pilot chord, its first reported crossing comes later. Because earlier legs clear \(0.031\), that crossing is on the final leg. The threshold selects an ideal algebraic cut, whose chord differs from the actual trigger chord by at most \(0.001\).
+
+At speed at most \(k\) the forward rule also works on a time grid beginning at launch with gaps at most \(0.0004/k\) and chord report error at most \(0.0003\). Accept the first reported value at or below each target. With \(m\) Lipschitz at rate \(k\), the accepted true value is at least the target minus \(0.0007\) and at most the target plus \(0.0003\). These windows fit inside the continuous-rule error bounds and stay ahead of the finish. Thus forward traversal also recovers the prime-23 distinction using one Hopf axis and one height read. The parity refers to the ideal selected cut.
+
+The actual trigger can have the opposite parity. In the first phase, take the registered two-turn final endpoints \(P=(2,-2,-2,2)+u(-2,-2,-2,-2)\) and \(W=(2,2,-2,2)+u(2,-2,2,2)\). Along this final leg, \(m(P+\lambda W)=(1/2-u/2-u^2)/(1+2u\lambda+\lambda^2)\). The ideal odd cut has \(\lambda_*=(u+2)/(1-2u)\). At \(\lambda=115/12\) the chord is larger by about \(1.458\times10^{-6}\), while the norm is a unit since \(115/12\equiv0\pmod{23}\) and \(N(P)\equiv11\pmod{23}\). A continuous chord report biased downward by the difference and clipped at zero can trigger at that even point within the allowed error budget.
+
+For both the forward and backward cut tables, the whole signature at odd places where \(-1\) is nonsquare is supported at the degree-one places above \(11\) and \(23\). The rows of either table have signatures \((1,0),(1,0),(0,1),(0,0),(0,1),(0,0)\) in that order. To check the support, use the integral generator \(x=2u\), with minimal polynomial \(x^3+x^2+4x-4\). Write each \(1-m\) as \(n(x)/D\) with integral numerator polynomial and positive integer denominator. A place over an odd prime outside the prime divisors of \(D\operatorname{Norm}_{K/\mathbb Q}n(x)\) has valuation zero. Factoring these twelve resultants and denominators gives only \(11,23\) among primes congruent to three modulo four. At each of those primes the cubic splits into a linear factor and an irreducible quadratic and has nonzero discriminant. The degree-two place has \(-1\) square in its residue field. Evaluation at the simple roots \(x=3\bmod 11\) and \(x=4\bmod 23\) gives a unit numerator in every row, with denominator valuation zero or one as indicated. Therefore among these odd inert places, the one above \(23\) alone separates the two-turn cuts from all one-turn cuts in either table. [Pinned replay](https://github.com/the-omega-institute/trureturing-experiments/blob/bda56f25fca646a58159668b8d4123b7057a239b/experiments/ch39-omega-research/replay/native-seam-two-height/native-seam-prime-23-hopf-forward.py)

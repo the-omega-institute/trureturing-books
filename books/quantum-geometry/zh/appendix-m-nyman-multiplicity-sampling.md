@@ -589,6 +589,25 @@ $$
 
 作点态比较时，令 $t=\lambda x_4$、$u=Z-1$。第四个权重对 $u$ 的贡献恰为 $-t/k$。幂差界保留较大底数的衰减，对充分大的 $k$ 给出常数乘 $e^{-t/2}/k$ 的误差。端点估计把积分控制在 $1/(1+\lambda)$ 尺度，阶乘前因子也只增加同阶误差。这个格点界用于深度积分前的零谱参数处。
 
+零谱参数处的格点和在 $0\le r<1$ 上具有带符号的修正。固定面指数 $\alpha,\beta,\gamma$，记 $L(a,b)=\int_0^1 e^{ta+(1-t)b}\,dt$，并令
+$$
+A=\tfrac12 T_3(\gamma),\qquad
+S=L(\alpha,\beta)+L(\beta,\gamma)+L(\gamma,\alpha),\qquad
+D=L(\alpha,\beta)+\gamma A .
+$$
+存在只依赖三个指数的常数 $C\ge0$，使所有整数 $k\ge1$ 和 $0\le r<1$ 满足
+$$
+\left|\lambda H_k(r)-A-\frac{S/2-rD/(1-r)}{k}\right|
+\le \frac{C}{k^2(1-r)^2},\qquad \lambda=k(1-r).
+$$
+第四计数 $j$ 留下边长 $1-j/k$ 的三角形。按格点坐标计量，单位三角形三条边的半权积分给出 $S/2$。用单位三角形的边积分代替切片的边积分，所产生的误差计入余项。三角形上指数函数的积分关于边长在一处的导数为 $D$。几何权重下 $j$ 的均值为 $r/(1-r)$，由此得到带符号位移。在二阶矩中保留因子 $1-r$，就得到按 $\lambda$ 反平方衰减的界。该界包括 $r=0$ 和面指数重合。三个面指数均为零时，系数为 $3/2-r/(1-r)$。 [格点和的带符号截断修正](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction)
+
+当 $\lambda>0$ 时，连续端点展开给出 $\lambda T_4(-\lambda)/6=A-D/\lambda+O(\lambda^{-2})$。合用两个展开得到
+$$
+\lambda\bigl(H_k(r)-T_4(-\lambda)/6\bigr)=\frac{S/2+D}{k}+O(\lambda^{-2}),
+$$
+其中误差常数只依赖三个指数。在每个固定区间 $0\le r\le R<1$ 内，误差随截断阶按反平方衰减。若第四率随 $k$ 变化，且 $\lambda/\sqrt{k}\to\infty$，该界保证误差为 $o(1/k)$。积分质量还需要谱因子、固定尾部与深度的修正。
+
 **任意非负谱参数下的比较。** 令 $R_k(r,s)$ 为四个率 $r,e^{\alpha/k},e^{\beta/k},e^{\gamma/k}$ 在谱参数 $s\ge0$ 处的 $k$ 阶正余项，于是 $R_k(r,0)/k^3=H_k(r)$。存在仅依赖三个面指数的常数 $C\ge0$，使得
 
 $$

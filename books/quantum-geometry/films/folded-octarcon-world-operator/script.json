@@ -1,0 +1,41 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {
+    "Lean": "Leen",
+    "softmax": "soft max"
+  },
+  "music": {"bpm": 80, "progression": "d-minor"},
+  "scenes": [
+    {"id": "fold", "name": "FOLD THE FAR FIELD", "lead": 0.7, "tail": 0.5, "music": [1.0, 0.4, 0.3, 0.0, 0.1], "lines": [
+      ["Flat space errs more with distance: norm loss grows as r squared, floats tear.", "平直空间离得越远误差越大：范数损失按 r² 增长，浮点网格也会撕裂。"],
+      ["Fold it: a Cayley map wraps space onto a sphere; infinity becomes one pole, no division by zero.", "把空间折起来：凯莱映射把它裹到球面上，无穷远变成一个极点，不必除以零。"],
+      ["Distances never pass one, far points share a one-eighth throat bin, the waist reads one half.", "距离从不超过 1；远处的点挤进同一个宽 1/8 的喉道格；腰线上的读数是 1/2。"]
+    ], "cues": [{"line": 0, "at": 3.4, "kind": "glitch"}, {"line": 1, "at": 0.4, "kind": "impact"}, {"line": 2, "at": 2.2, "kind": "chime"}]},
+    {"id": "spinor", "name": "FOVEAL SPINOR · PELL BELL", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.5, 0.5, 0.0, 0.2], "lines": [
+      ["Refocusing needs no division: multiply by the conjugate of the focus and every overlap is kept; a separate chart shift then zooms in.", "转移注视点不需要除法：左乘焦点的共轭，所有重叠读数原样保留；变焦是另一步：平移坐标图，让焦点落到原点。"],
+      ["Rational rotors climb a Bell staircase from fourteen fifths toward root eight.", "有理旋子攀上贝尔阶梯：从 14/5 出发，一步步逼近 √8。"],
+      ["Lean confirms root eight is the two-qubit state maximum of the canonical CHSH witness; in the model, the three-four-five rotor pinched past four sevenths falls below two.", "Lean 内核检验：√8 是两比特半正定单位迹态在典范 CHSH 见证算符上的最大值；而在模型里，(3,4,5) 旋子的捏合超过 4/7，关联值就跌破经典界 2。"]
+    ], "cues": [{"line": 1, "at": 2.4, "kind": "chime"}, {"line": 2, "at": 0.6, "kind": "stamp"}]},
+    {"id": "omega", "name": "WORLD OPERATOR 64 = 8 + 56", "lead": 0.5, "tail": 0.5, "music": [0.9, 0.7, 0.6, 0.2, 0.3], "lines": [
+      ["One eight by eight operator holds both: eight diagonal gravity slots and fifty-six quantum bridges.", "一枚 8×8 算符同时装下两边：8 个对角引力槽位，56 条量子桥。"],
+      ["In the model, for eta strictly between zero and one, shrinking bridges by one minus eta is an interpolation, not a projection; Lean confirms complete pinching, at eta equal to one, is an orthogonal projection.", "在模型里，0 < η < 1 时桥按 1 − η 缩小只是非幂等插值；Lean 内核检验：完备正交记录在 η = 1 处的完整捏合是正交投影。"],
+      ["On the uniform seed, the model's coherence squared plus curvature always makes one, like the legs of a right triangle.", "在均匀种子上按模型计算，相干的平方加曲率恒等于 1，就像直角三角形的两条直角边。"]
+    ], "cues": [{"line": 1, "at": 3.0, "kind": "stamp"}, {"line": 2, "at": 4.6, "kind": "chime"}]},
+    {"id": "horizon", "name": "UV/IR · CLOCK · BOUNCE", "lead": 0.5, "tail": 0.6, "music": [1.0, 0.8, 0.7, 0.4, 0.4], "lines": [
+      ["Inversion swaps huge and tiny, so ultraviolet and infrared trade places; Lean confirms the Minkowski inversion's distance law off the light cone.", "反演把极大与极小对调，紫外与红外随之互换位置；Lean 内核检验了闵可夫斯基反演对不在零光锥上（q(x), q(y) ≠ 0）向量的距离律。"],
+      ["In the model, a clock frozen in one basis enters the Walsh basis and, once pinched, runs across seven eighths.", "在模型里，一组基底中停摆的时钟进入沃尔什基底（S = 0），经对角捏合后走起来，张开 7/8。"],
+      ["In the model, a horizon is eta equal to one: on the uniform seed, linear entropy caps at seven eighths, purity floors at one eighth, and the fall bounces.", "在模型里，视界即 η = 1：在均匀种子上，线性熵最高到 7/8，纯度最低到 1/8，下落在喉道处反弹。"]
+    ], "cues": [{"line": 0, "at": 2.0, "kind": "glitch"}, {"line": 2, "at": 9.0, "kind": "impact"}]},
+    {"id": "silicon", "name": "U64 SILICON", "lead": 0.5, "tail": 0.5, "music": [1.0, 0.8, 0.7, 0.3, 0.4], "lines": [
+      ["As a model bitboard, one sixty-four-bit word masks the operator's slots, not their values: a diagonal mask picks eight gravity bits; the rest are bridges.", "作为模型位板，一个 64 位字只标记算符的 64 个槽位，不存它们的有理数值：对角掩码取出 8 个引力位，其余 56 位是桥。"],
+      ["A Klein address spends one bit on spinor sheet parity and three on the octant, then six on each of ten zoom generations.", "克莱因地址用 1 位记旋量层奇偶、3 位记卦限，再给 10 代变焦各分 6 位。"],
+      ["Six prime exponents share one register, so multiplying becomes one addition, as long as each lane's sum fits its bits.", "6 个素数的指数共用一个寄存器；只要每条通道的和不超出它的位宽，乘法就变成一次加法。"]
+    ], "cues": [{"line": 0, "at": 1.0, "kind": "glitch"}, {"line": 2, "at": 3.2, "kind": "chime"}]},
+    {"id": "transformer", "name": "OCTARCON TRANSFORMER · OPEN", "lead": 0.5, "tail": 2.0, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
+      ["The same fold suggests a transformer: no normalization, and a one-eighth gate in place of softmax.", "同一种折叠还指向一种 Transformer：无需归一化，用 1/8 门取代 softmax。"],
+      ["Its memory: a foveated tree, sharp at the focus, folded far away.", "它的记忆是一棵中央凹树：焦点处清晰，远处折叠收拢。"],
+      ["Still open: Einstein's equations from this grid, horizon unitarity, and Octarcon-Transformer training at scale.", "仍未解决：从这张网格推出爱因斯坦方程、视界幺正性，以及 Octarcon-Transformer 的大规模训练。"]
+    ], "cues": [{"line": 2, "at": 0.4, "kind": "stamp"}, {"line": 2, "at": 5.0, "kind": "chime"}]}
+  ]
+}
