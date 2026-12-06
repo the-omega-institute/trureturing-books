@@ -861,3 +861,96 @@ $$
 较大截止复用这组已重建的精确矩与质量。一条路径用 $384$ 位外向球和精确 Gram 逆更新；同一计算者的另一条算法用 $512$ 位原生单元累加、每个截止的新逆，重算全部有限端点、位移符号及星形费用。边界 $82$ 另由精确公共分母有理 Gram 和新相位界复核。独立读者核对解析论证、有限表与有理见证，未重新积分所有输入，也不提供独立数值内核。上述锐截止仍是**手工推导，未在 Lean 中形式化**。
 
 结论分别针对两组固定的 S34 包络及其各自中点。合成端点不是实际算术误差的下界；一阶的全中心阻碍、三次的首截止阻碍及其最小充分截止 $83$ 都不决定最小倒数阶数，不否定 Nyman 路线，也不证明增长维数稠密性、独立 RH 证明、零点单重性或 Hecke／Dedekind／Artin GRH。三十三函数的三次包络与最小充分截止 $55$，以及全部先前界，继续保留各自的输入与适用范围。
+
+
+## 三十五函数：固定倒数包络排除每个中心 {#sec-appm-nyman-s35-signed-minimax}
+
+三次 $\Phi_{34}$ 包络的截止 $83$ 保证只适用于它自己的维数和中点。加入 $\Phi_{35}$ 后，先证明新倒数因子的界，再在新空间重建全部对象。下述比较仍是**手工推导，未在 Lean 中形式化**；它检验固定误差类的宽度，而不是实际算术误差的下界。
+
+令 $f=\Phi_{35}$。精确多项式除法及 $P_7(x)>0$ 给出下式；在 $[0,1]$ 上，$P_7(x^5)\le P_7(x)$，故 $0<f\le1$。
+
+$$
+\begin{aligned}
+f(x)P_7(x)&=P_7(x^5),&
+f(4/5)&=\frac{22427157526100461}{59604644775390625}<\frac12,\\
+\min_{0\le i\le24}[3f-1]_{i,24}&=\frac{103}{1771},&
+f(x)&\ge\frac{1874}{5313}>\frac13.
+\end{aligned}
+$$
+
+这里 $[p]_{i,24}$ 是 $p$ 的二十四次 Bernstein 系数；全部系数为正，最小值在 $i=19$ 取得。基函数非负且和为一，故下界成立。因而不能沿用 $C=2$，但 $c=1,C=3$ 有效。取 $z=1-f\in[0,2/3]$，新的一阶端点满足
+
+$$
+\begin{aligned}
+h^-&=1+z,&h^+&=1+z+3z^2,\\
+fh^-&=1-z^2,&fh^+-1&=(3f-1)z^2\ge0,\\
+0<h^-&\le1/f\le h^+.
+\end{aligned}
+$$
+
+保留三次 S34 包络的全部因子：$\Phi_{31}$ 阶数 $126$、$\Phi_{32}$ 阶数 $1$、$\Phi_{33},\Phi_{34}$ 阶数 $3$、带偶八次余项的有符号 $\Phi_{30}$ 变量，以及两个求积因子。只乘入新的 $h^\pm$。以下符号全部在三十五函数空间重新定义，绝不代入旧中点：
+
+$$
+\begin{aligned}
+S&=\prod_{d=2}^{35}\Phi_d,&Q_k&=R_kS/P_k\quad(2\le k\le35),\\
+L(t)&=k_-(t)H^-(t^4),&U(t)&=k_+(t)H^+(t^4),\\
+m&=(U+L)/2,&D&=(U-L)/2,\\
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,&b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,\\
+\beta_i(x)&=\binom{382}{i}x^i(1-x)^{382-i},&Q&=Z\beta,\\
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0\quad(0\le i\le382),&b&=Z\omega.
+\end{aligned}
+$$
+
+全部商都是多项式，$\deg S=383$、$\deg Q_k=382$、$S(1)=144403552893600$；$H^-,H^+$ 的次数为 $10801,11184$，最大分量被积式次数为 $46282$。正因子相乘给出 $L\le K(t^4)/S(t^4)\le U$；$D(0)=1/16$、连续性及内点 Bernstein 基函数正性证明全部质量为正。重建保留 $4t^3$、全部 $68$ 个分量矩和 $383$ 个质量。
+
+按前述定义取 $\mathcal B_{35}=\{Z\eta:|\eta_i|\le\omega_i\}$，$\mathcal C_{35}$ 为实可测 $|\epsilon|\le D$ 对应的积分 $\int_0^1 4t^3\epsilon(t)Q(t^4)\,dt$。非负权重及 $\epsilon=\pm D$ 给出 $q-\widehat q\in\mathcal C_{35}\subseteq\mathcal B_{35}$、$\pm b\in\mathcal C_{35}$。实际目标仍是 $q=V^*\rho_1=\int_0^1QK/S$，其中 $V=(\rho_k-\rho_1/k)_{k=2}^{35}$ 在实 $L^2(0,\infty)$ 中；约束仍为 $\sum_kc_k/k=1$。
+
+令 $v_j=((j\bmod k)/k)_{k=2}^{35}$，$A_M=\sum_{j=1}^{M-1}v_jv_j^\top/[j(j+1)]$，$A=V^*V$，$\Lambda=A^{-1}$，$J_M=A_M^{-1}$。首 $34$ 行行列式为 $1/35$，故恰好整数 $M\ge35$ 可逆。在 $N=4096$，用本维数的 $\mu_{kl}$ 和前述有限 Abel 恒等式重建全部 $1156$ 个有序相位前缀，最大周期为 $1190$；各整周期中心和为零。其半径的最大行和及矩阵界为
+
+$$
+\begin{aligned}
+R_N&=\frac{140198027079817853}{1026869709465600},&
+A_\pm&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,\\
+A_-&\preceq A\preceq A_+,&
+\Lambda_+&=A_+^{-1}\preceq\Lambda\preceq A_-^{-1}=\Lambda_-.
+\end{aligned}
+$$
+
+保留 Abel 的边界项直到取极限；每个端点的 $34$ 个正 LDL 枢轴证明逆序界有效。对 $H=Z^\top\Lambda Z$ 的全部 $146689$ 个有序区间，$146471$ 个严格为正、$204$ 个严格为负、$14$ 个符号未定。用前述中心化双线性公式的外向下界，并以 $\max(\ell_{ij},\ell_{ji})$ 对称化；这保留下界性质，只会降低负债并提高中心边下界。取从零计的中心 $h=355$，全部 $382$ 个非中心行满足
+
+$$
+\ell_{ih}>0,\qquad
+\sum_j\max(0,-\ell_{ij})\omega_j
+<\frac{83}{1000}\ell_{ih}\omega_h\qquad(i\ne h).
+$$
+
+全部 $218$ 个负或未定有序项均收费。前述星形割不等式 $\delta_{ij}\le\delta_{ih}+\delta_{jh}$ 及逐坐标凸性，给出 $\max_{e\in\mathcal B_{35}}e^\top\Lambda e=b^\top\Lambda b$；同一端点也属于标量类。令 $\mathcal F_y$ 为本维数、本中点的完整误差，则
+
+$$
+\begin{aligned}
+\frac{\mathcal F_y(b)+\mathcal F_y(-b)}2
+&=\lVert V(y-\Lambda\widehat q)\rVert^2+b^\top\Lambda b,\\
+\min_{y\in\mathbb R^{34}}\max_{e\in\mathcal B_{35}}\mathcal F_y(e)
+&=\min_{y\in\mathbb R^{34}}\sup_{e\in\mathcal C_{35}}\mathcal F_y(e)=b^\top\Lambda b,\\
+1.17133850&<b^\top\Lambda b<1.17143737.
+\end{aligned}
+$$
+
+上下界分别由 $b^\top\Lambda_+b$、$b^\top\Lambda_-b$ 得到。唯一最优中心为 $\Lambda\widehat q$；端点平均恒等式已足以排除每个中心以及每个可逆截止 $M\ge35$ 的严格次单位一致保证，无须假定截止误差单调。
+
+在首截止，重新证明 $g=Z^\top(J_{35}-\Lambda)\widehat q$ 的全部 $383$ 个分量为正。保留完整线性项，得到 $\mathcal F_{35}(Z\eta)\le\mathcal F_{35}(0)+2g^\top\omega+b^\top\Lambda b=\mathcal F_{35}(-b)$。取 $y=J_{35}\widehat q$、$u=\widehat q-b$，用 $y^\top A_\pm y-2y^\top u+u^\top\Lambda_\mp u$ 夹逼端点，给出
+
+$$
+\begin{aligned}
+1.24855626&<\max_{e\in\mathcal B_{35}}\mathcal F_{35}(e)
+=\sup_{e\in\mathcal C_{35}}\mathcal F_{35}(e)<1.24877323,\\
+1.12704408&<\mathcal F_{35}(b)<1.12763974,\qquad
+0.01646166<\mathcal F_{35}(0)<0.01676911,\\
+1.19761929&<b^\top J_{35}b<1.19761930,\\
+1.19763509&<\sum_{i,j}|(Z^\top J_{35}Z)_{ij}|\omega_i\omega_j<1.19763510.
+\end{aligned}
+$$
+
+截止核有 $1500$ 个负项且无零项，故最后两个量不同；它们也不同于完整位移误差和极小极大值。精确有理重建保留全部矩、质量及 $146689$ 个有序加权代价。另一算法先对未展开因子作验证积分，重建 $68$ 个分量，再重建原生 Gram、相位、符号和星形负债；全部质量从生产幂矩经整数有限差分重建，全部有序代价另行复算。独立逻辑与有理算术复核核对端点多项式、解析论证及证书。数值路径共享 flint/Arb，不是独立数值内核，也未独立积分全部质量。
+
+此障碍只针对固定 $c=1,C=3$ 一阶包络。合成端点不确定实际误差的大小；实际残差仍为 $\lVert\rho_1-Vy_M\rVert^2=\lVert\rho_1-V\Lambda q\rVert^2+\mathcal F_M(q-\widehat q)$。结论不判定更紧倒数阶数的成败，不证明增长维数的稠密性、独立 RH 证明、零点单重性或 Hecke/Dedekind/Artin GRH；此前各维数、中点和截止证书保留原适用范围。
