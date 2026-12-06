@@ -297,9 +297,7 @@ In a completion every vertex has one incoming edge and one outgoing edge, so $E$
 
 On an undirected cycle through five labelled vertices, clockwise and counterclockwise traversal give different successor permutations with exactly the same edges. Forgetting direction must identify those two actual representations, rather than merely divide a count by two. The correspondence below keeps the original labelled vertices; the prescribed edges may even already form a complete cycle.
 
-The full application is developed in trureturing's [RotationFaces exposition](https://github.com/the-omega-institute/trureturing/blob/2731c2994260e6ac22ed3385bbc04b37a63ac7a3/Blueprint/D5/S3/Combinatorics/Graph/PlanarMatching/RotationFaces.md). Its frozen supplier, [`cycle_boundary_walk`](lean:D5/S3/Combinatorics/Graph/PlanarMatching/RotationFaces.cycle_boundary_walk), identifies the two directions of a simple closed walk from an actual rotation system and an exact binary facial boundary. The broader statement below must first construct those inputs from graphs and permutations. It therefore retains a complete written proof rather than a Lean badge for the whole application.
-
-::: {.theorem #thm-undirected-cycle-orientation-fibers title="Orientation fibers and edge insertion for the same undirected full cycle" status="written-proof" proof="pf-undirected-cycle-orientation-fibers" repository="https://github.com/the-omega-institute/trureturing" source="RotationFaces, orientation-fiber application" request="https://github.com/the-omega-institute/trureturing-requests/issues/12"}
+::: {.theorem #thm-undirected-cycle-orientation-fibers title="Orientation fibers and edge insertion for the same undirected full cycle" lean="D5/S3/Combinatorics/Graph/LinearForests/CycleLiftQuotient.reversal_quotient_and_added_edges"}
 Let $V$ be a finite labelled set with $|V|\ge3$, and let $F$ be any simple graph on $V$. Define
 
 $$
@@ -341,56 +339,10 @@ This equivalence keeps $\sigma$ and the same shadow and commutes with reversal. 
 :::
 
 ::: {.proof #pf-undirected-cycle-orientation-fibers}
-**Construct an actual representation from the raw graph.** In a finite connected simple graph $C$ of degree two everywhere, start at any vertex and continue along edges, always avoiding the edge just traversed. Degree two makes each next step unique, and finiteness eventually forces a repeated vertex. The first repetition must return to the starting vertex: any other repeated vertex already has two neighbors on the simple path so far, and another arrival would require a third neighbor or an immediate backtrack. This gives a simple closed walk $p$. Both edges at each vertex of the cycle are already occupied, so no edge can leave it. Connectedness therefore makes its support all of $V$ and its undirected edges exactly those of $C$.
-
-Taking successors along $p$ defines a full-cycle permutation $\tau$ on $V$. Since $|V|\ge3$, it has neither fixed points nor two-cycles, and its shadow is exactly $C$. For $F\le C$, put
-
-$$
-E_\tau(x,y)\quad\Longleftrightarrow\quad
-F.\operatorname{Adj}(x,y)\ \text{and}\ \tau(x)=y.
-$$
-
-Every edge of $F$ has exactly one direction along $\tau$, with at most one incoming and one outgoing edge per vertex. Thus $(E_\tau,\tau)$ is an actual lift, giving the existence needed for surjectivity. No orientation, path decomposition or completion was supplied with $F$.
-
-**Read the shadow and orientation of any actual lift.** Conversely, take any $(E,\sigma)\in\mathcal L(F)$. The full-cycle condition makes every orbit have length $|V|$, so $\sigma(v)\ne v$ and $\sigma(v)\ne\sigma^{-1}(v)$. The shadow has exactly these two distinct neighbors at $v$, hence is simple and two-regular; the full permutation orbit makes it connected. Since $\sigma$ extends the chosen direction of every edge of $F$, we have $F\le C_\sigma$. In fact, for every $x,y$,
-
-$$
-E(x,y)\quad\Longleftrightarrow\quad
-F.\operatorname{Adj}(x,y)\ \text{and}\ \sigma(x)=y.
-$$
-
-If the implication from right to left failed, $E$ would have to choose the reverse edge, forcing both $\sigma(x)=y$ and $\sigma(y)=x$, a forbidden two-cycle. Thus $\sigma$ determines the entire pair. This describes all actual lifts, not merely the image of one construction.
-
-**Exhaust the two directions through the actual facial boundary.** Fix the raw graph $C$ and its spanning simple closed walk $p$, and take any full-cycle permutation $\sigma$ with shadow $C$. An actual oriented edge $d=(x,y)$ is a dart. At each vertex, interchange its two outgoing darts, pointing to $\sigma(x)$ and $\sigma^{-1}(x)$. This defines a rotation system $R$: its rotor orbits are exactly the two darts with the same first vertex. The facial successor reverses a dart and then applies this interchange. Label darts by
-
-$$
-\ell(x,y)=
-\begin{cases}1,&\sigma(x)=y,\\0,&\sigma^{-1}(x)=y,\end{cases}
-\qquad\ell(x,y)\in\mathbb F_2.
-$$
-
-The facial successor sends $(x,\sigma(x))$ to $(\sigma(x),\sigma^2(x))$ and $(x,\sigma^{-1}(x))$ to $(\sigma^{-1}(x),\sigma^{-2}(x))$, preserving the label in both cases. As it is a permutation, its inverse preserves the label too. Hence $\ell$ is constant on each actual facial orbit under all integer iterates and descends to a function $z$ on the face quotient, with $z(R.\operatorname{face}(d))=\ell(d)$. Opposite darts have opposite labels, so their sum in $\mathbb F_2$ is one on every undirected edge. Since $p$ traverses exactly all edges of $C$, this binary boundary is precisely the edge indicator of $p$.
-
-Every input of the frozen `cycle_boundary_walk` is now constructed: the actual graph is $C$, the rotation is $R$, the simple closed walk is $p$, the face function is $z$, and the boundary equality holds on every edge. It supplies $q=p$ or $q=p^{\mathrm{reverse}}$ and, for every actual dart,
-
-$$
-\bigl(z(R.\operatorname{face}(d)),z(R.\operatorname{face}(d^{\mathrm{op}}))\bigr)=(1,0)
-\quad\Longleftrightarrow\quad d\in q.\operatorname{darts}.
-$$
-
-The left side is exactly the successor direction of $\sigma$, so $\sigma=\tau$ or $\sigma=\tau^{-1}$. This applies to every actual lift. Global orientation coherence is a conclusion, and no Euler equation has been assumed.
-
-**Recover actual pairs, the quotient and edge insertion.** Applying this conclusion to two arbitrary lifts of the same shadow makes their permutations equal or inverse. The forced-orientation formula then makes the pairs equal or reversals. Reversing twice restores the original pair. A pair fixed by reversal would satisfy $\sigma^2=\operatorname{id}$, contradicting a full cycle of length at least three. Every fiber therefore consists of exactly the two distinct pairs stated above. Surjectivity and this exact fiber description identify reversal orbits with completed graphs. Each class still maps to the same $C_\sigma$, so every adjacency event is preserved.
-
-Finally, from $\mathcal L(F+uv)$ keep $\sigma$ and restrict $E$ to edges of $F$; its shadow still contains $uv$. Conversely, from any pair on the right keep $\sigma$ and define
-
-$$
-E'(x,y)\quad\Longleftrightarrow\quad
-(F+uv).\operatorname{Adj}(x,y)\ \text{and}\ \sigma(x)=y.
-$$
-
-The shadow contains $F+uv$, and absence of two-cycles selects exactly one direction for each edge. The permutation gives the incoming and outgoing bounds. Forced orientation shows that restriction and expansion are inverse and that the expansion is unique. Both keep the shadow; replacing $\sigma$ by its inverse reverses every selected direction, so both commute with $\iota$. Nothing in this argument excludes an insertion that closes the full cycle. This is a written proof, for which the author and reviewers are responsible.
+Traversing a connected two-regular graph around its cycle gives a successor permutation and its inverse. The successor determines the direction of every prescribed edge, so the same shadow has exactly two lifts related by reversal. To prescribe one more edge, select the lifts whose shadow contains it and orient that edge using the same successor. The full proof is checked by the Lean kernel.
 :::
+
+An earlier written derivation identifies the two directions around the cycle using the facial boundary of a rotation system. [RotationFaces derivation](https://github.com/the-omega-institute/trureturing/blob/2731c2994260e6ac22ed3385bbc04b37a63ac7a3/Blueprint/D5/S3/Combinatorics/Graph/PlanarMatching/RotationFaces.md) · [Facial boundary theorem](lean:D5/S3/Combinatorics/Graph/PlanarMatching/RotationFaces.cycle_boundary_walk)
 
 The two permutation representations of a simple full cycle have a classical antecedent: Greenhill, Janson, Kim and Wormald, *Permutation pseudographs and contiguity*, [10.1017/S0963548301005065](https://doi.org/10.1017/S0963548301005065), p. 3, gives permutation multiplicities for two-regular pseudographs. Here the objects are ordinary simple full cycles on at least three vertices. On two vertices the inverse permutations coincide, and a disconnected union of cycles is not the shadow of one full-cycle permutation. That reference supplies the classical multiplicity provenance, rather than every strengthened correspondence and insertion clause above.
 

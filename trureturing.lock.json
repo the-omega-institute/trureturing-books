@@ -5816,6 +5816,14 @@
       "line": 496,
       "signature": "theorem compatible_cycle_card [Finite C] (s d : C → Bool) (hb : inventory s d false true = inventory s d true false) : Nat.card (Compatible s d) = if Nat.card C = 0 then 0 else if 0 < inventory s d false true then inventory s d false true * (Nat.card (Side s false) - 1).factorial * (Nat.card (Side s true) - 1).factorial else if inventory s d false false = 0 ∨ inventory s d true true = 0 then (Nat.card C - 1).factorial else 0"
     },
+    "D5/S3/Combinatorics/Graph/LinearForests/CycleLiftQuotient.reversal_quotient_and_added_edges": {
+      "module": "D5/S3/Combinatorics/Graph/LinearForests/CycleLiftQuotient",
+      "name": "D5.S3.Combinatorics.Graph.LinearForests.CycleLiftQuotient.reversal_quotient_and_added_edges",
+      "kind": "theorem",
+      "statement_id": "sha256:d1bd86629bb1d9130ddf9140358b211023d360cde2f997fc189f8a4e741e25a0",
+      "line": 53,
+      "signature": "theorem reversal_quotient_and_added_edges (hn : 3 ≤ Fintype.card V) (F : SimpleGraph V) : (∀ (a : Lift F) x y, (forget hn a).1.Adj x y ↔ a.σ x = y ∨ a.σ y = x) ∧ (∀ (a : Lift F) x y, a.E x y ↔ F.Adj x y ∧ a.σ x = y) ∧ Function.Surjective (forget hn (F"
+    },
     "D5/S3/Combinatorics/Graph/LinearForests/DirectedForestCompletion.directed_forest_completion": {
       "module": "D5/S3/Combinatorics/Graph/LinearForests/DirectedForestCompletion",
       "name": "D5.S3.Combinatorics.Graph.LinearForests.DirectedForestCompletion.directed_forest_completion",
