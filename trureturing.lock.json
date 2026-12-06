@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "49a53161bb58a6c6296e88a9740addd3b1a6fac5",
-  "pinned_at": "2026-12-06T03:51:30Z",
+  "commit": "92c40adf76a5db876f5ffca63c83e43217313c2e",
+  "pinned_at": "2026-12-06T04:46:23Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2466,6 +2466,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapFixedTailCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapFixedTailCorrection.fourthGap_fixed_tail_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:770b8f2d9b47f7a00af5820311e0c2c26badc9d0dba0a6652278b60ed80ce85e",
+      "line": 586,
+      "signature": "theorem fourthGap_fixed_tail_first_correction (a b c : ℝ) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapLatticeCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapLatticeCorrection.fourthGap_lattice_first_correction",
@@ -2483,7 +2496,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanFourthGapSpectralCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanFourthGapSpectralCorrection.fourthGap_spectral_first_correction",
       "kind": "theorem",
-      "statement_id": "sha256:a8a91fb3c3e70fa8f3b12fd70427eab4ad19bc8679c03878fa2c7c26b0e5f518",
+      "statement_id": "sha256:d2d15c167f821d1a0ef40fe9852c4e0ea7c557b1c76916b7c73d49dcba874a75",
       "line": 648,
       "signature": "theorem fourthGap_spectral_first_correction (a b c : ℝ) : let A",
       "axioms": [
