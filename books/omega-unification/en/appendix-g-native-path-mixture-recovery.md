@@ -217,3 +217,78 @@ $$
 \frac{\delta}{169/1000-2\sqrt{1224}Gw}
 $$
 where the denominator is positive. This explicit oversampled design provides a much larger certified stability radius than the general algebraic determinant bound for the exact information-minimal set. The practical certificate here is for terminal gate 0.
+
+## The complete ordered clock vector can still lose path correlations
+
+`MODEL / ARGUED` Use the same integer probe $(1,2,4,17)$, squared norm $310$, the strict acute constraint $0<d_j<310$ on every step dot numerator, and a registered signed terminal gate. Each actual scalar clock reading is $-\log(d_j/310)$ in the chosen gain units. Instead of retaining separate clock marginals or the total-clock distribution, retain also the full ordered law of the triple $(d_1,d_2,d_3)$. Suppose additionally that the observer has the complete marginal distribution of each intermediate signed state.
+
+Even these data need not recover the joint history. For terminal gate 0, take the following two uniform mixtures. The labels are in the lexicographic native gate ordering of the preceding section, starting at zero.
+
+| Mixture | Word | Ordered dot numerators |
+|---|---|---|
+| A | $0,31,32$ | $111,158,158$ |
+| A | $31,32,0$ | $232,232,111$ |
+| A | $32,48,31$ | $232,111,158$ |
+| B | $0,32,31$ | $111,158,158$ |
+| B | $31,40,32$ | $232,111,158$ |
+| B | $32,31,0$ | $232,232,111$ |
+
+The signed first-prefix states in each mixture are exactly
+$(1,4,17,2),(8,5,11,10),(6,-7,9,12)$.
+Their signed second-prefix states form the same set
+$(-5,-10,11,8),(1,2,4,17),(-9,6,7,12)$.
+Every word has the common signed terminal state $(1,4,17,2)$, and the common signed terminal operator is gate 0. All integer divisions are legal and every dot numerator lies strictly between zero and 310. The ordered triple multisets agree, but the pairings of first and second states differ. Thus the full joint clock vector law and each full signed state marginal are equal, while the joint state history differs. Any observable depending only on the clock vector, including all functions of the total or individual step costs, has the same distribution.
+
+The precise residual linear ambiguity is computable for every terminal gate in this acute model. For each admissible edge $e=(U,V)$, include its columns in the incidence matrix of three categorical observations, namely the first-prefix state, the second-prefix state and the ordered overlap triple. A zero-mass signed array lies in its kernel exactly when all three observed laws agree. A row incident to only one surviving edge forces that coefficient to zero, so one may recursively remove singleton columns and then calculate the rational rank of the remaining matrix. At terminal 0 there are 452 acute edges and 394 distinct ordered clock vectors. After singleton elimination the reduced matrix has 84 surviving columns and nullity 14.
+
+Across all 64 registered terminal gates, the exact histogram of kernel dimensions is
+$$
+\begin{array}{c|rrrrrrrr}
+\dim\ker&0&12&13&14&15&16&17&19\\
+\text{number of targets}&20&2&12&12&2&6&6&4 .
+\end{array}
+$$
+Thus the ordered clock vector together with complete intermediate marginals determines all acute path mixtures for twenty terminal gates. Forty-four targets still admit distinct mixtures with these same data. For fixed target, the rank computation also determines exactly how many additional independent linear joint observations are required. Any nonzero kernel array has zero total mass and can be realized as the difference of probability mixtures after scaling its positive and negative parts. This establishes a finite observation-equivalence relation under the specified geometric logarithmic clock and native path preparation.
+
+### Ten joint phase pairs close the remaining acute-clock ambiguity
+
+The maximum residual dimension over the 64 registered terminals is 19. A complex phase pair supplies at most two real constraints, so a single universal collection must have at least ten pairs. This lower bound can be attained with explicit, uniformly stable phase observations.
+
+Use the calibrated reference $a=(37,50,-39,-33)$ from the previous joint recovery, which separates the 144 projective probe states by their absolute integer dot products. For every edge set retain only its columns surviving singleton elimination. On the grid of modulus $1402$ take the ten frequency-index pairs
+$$
+(1047,343),(1379,65),(1098,1383),(748,649),(241,1264),
+(918,480),(1231,1062),(1081,1228),(1321,1342),(1270,542).
+$$
+Each coordinate index is represented by its centered signed frequency, with spacing $2\pi\sqrt{6479\cdot310}/1402$. For each target the real and imaginary joint phase rows complete the observed incidence matrix to full column rank. This is verified exactly by replacing the primitive 1402nd root with $512$ in the prime field of order $12619$, using its sum and difference with the inverse root for the two rows. Full modular rank proves full rank of the real observation on the remaining kernel.
+
+There is also a useful uniform singular-value certificate. Let $B$ be an exact integer basis for the kernel of the reduced incidence matrix, so any allowed difference is $c=Bz$. Quantize the sine and cosine rows at the ten selected frequency pairs into an integer matrix $A$ at scale $S=2^{18}$. Arb checks that every original coefficient differs from its quantized value divided by $S$ by less than $1/S$. In all 44 nontrivial cases, exact rational positive-pivot elimination certifies
+$$
+8192(AB)^{\mathsf T}(AB)-10 S^2 B^{\mathsf T}B\succ0.
+$$
+Thus the normalized quantized phase operator on the residual difference space has singular lower bound $1/\sqrt{8192}$. Its distance from the unquantized row operator is at most $\sqrt{2m_{\rm rem}}/S<1/10000$ for every surviving column count $m_{\rm rem}$ (at most 114). Therefore the ideal ten-pair phase operator has normalized singular lower bound $1/100$ uniformly on the exact residual kernel.
+
+Choose actual signed scaled ordinates within the fixed gap $Gw$ of the ten ideal frequency pairs in each coordinate. The two coordinate derivative bounds on the residual support give a normalized perturbation norm at most $2\sqrt{114}Gw\|c\|_2$. For known identical intermediate marginals and ordered clock laws, if the actual joint phase defect has empirical root mean square at most $\delta$, then
+$$
+\|c\|_2\le\frac{\delta}{1/100-2\sqrt{114}Gw}
+$$
+whenever the denominator is positive. Thus the same ten selected joint phase pairs give the information-theoretically minimal universal supplement to the complete clock and state-marginal observations in this finite acute model.
+
+### Stability when the clock and marginal laws also carry error
+
+Let $D$ denote the complete integer incidence matrix for the first and second state marginals and the ordered clock law before singleton elimination. Let $P$ be the realified ten-pair ideal phase observation with its real and imaginary rows unnormalized. On every one of the 64 terminal models, including the full acute edge support, the combined matrix $[D;P]$ has smallest singular value greater than $1/1000$.
+
+The exact replay establishes this quantitative statement by quantizing the phase entries at scale $S=2^{22}$, with Arb checking each error below $1/S$. For the integer phase matrix $A$, the combined Gram numerator is $B=S^2D^{\mathsf T}D+A^{\mathsf T}A$. A numerical Cholesky factor of $B/S^2-2^{-19}I$ proposes an integer factor $C$ at scale $Q=2^{36}$. Exact integer matrix multiplication verifies that the residual
+$$
+(Q^2/S^2)B-CC^{\mathsf T}-2^{-19}Q^2 I
+$$
+has absolute row sums below $2^{-21}Q^2$ for every terminal. Hence the quantized combined Gram is bounded below by $3\cdot2^{-21}I$. The phase quantization error in operator norm is at most $\sqrt{20m}/S<1/10000$, for the full acute edge count $m\le540$. Since $\sqrt{3\cdot2^{-21}}>11/10000$, the stated $1/1000$ lower singular bound follows.
+
+Let $\epsilon$ be the Euclidean discrepancy of the supplied base categorical probability laws, stacked in the three incidence blocks. Let $\delta$ be the root mean square complex phase discrepancy at the ten measured pairs. With nearest scaled ordinate displacement at most $Gw$ per coordinate, the unnormalized phase perturbation operator has norm at most $2\sqrt{10m}Gw$. Consequently the full distribution difference satisfies
+$$
+\|c\|_2\le
+\frac{\sqrt{\epsilon^2+10\delta^2}}
+{1/1000-2\sqrt{5400}Gw},
+$$
+provided the denominator is positive. This bound is uniform over the terminal gates. It accommodates finite errors in the base scalar and state laws in addition to the ten supplementary phase pairs.
+
+The exact enumeration and certificates can be reproduced with the [archived experiment](https://github.com/the-omega-institute/trureturing-experiments/blob/9f4ba4b9b707ee7530a70cfba3db32313bc6c610/experiments/ch39-omega-research/replay/acute-ordered-clock-equivalence.py).
