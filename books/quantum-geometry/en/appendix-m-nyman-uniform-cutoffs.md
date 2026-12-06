@@ -6,6 +6,8 @@ Adding $\Phi_{33}$ next raises the optimal robust squared error of the first-ord
 
 [Cubic refinement](#sec-appm-nyman-s33-cubic-cutoff) lowers that optimal value below $0.96210327$, while the complete worst squared error at the first-cutoff center still exceeds $1.03820563$. An enclosure fine enough at the optimal center therefore need not make the current cutoff center accurate enough; with this cubic enclosure fixed, convergence controls all sufficiently large cutoffs.
 
+The [signed comparison for thirty-four functions](#sec-appm-nyman-s34-signed-minimax) further separates positive semidefiniteness from entrywise positivity: the actual inverse kernel has negative entries, yet positive star connections control every cut's negative weight. The coherent endpoints still determine the exact minimax value, which now exceeds one again.
+
 ## From the new factor to the actual correlation moments {#sec-appm-nyman-s32-envelope}
 
 Put $P_k(x)=1+x+\cdots+x^{k-1}$ and $R_k(x)=\sum_{j=1}^{k-1}(j/k)x^{j-1}$, and take
@@ -509,3 +511,170 @@ At every $M\ge55$, the complete squared error is uniformly below $0.99947485$, i
 These are **manual derivations, not formalized in Lean**. Independent review of the cubic enclosure first reconstructs all $64$ component moments by integrating unexpanded factors, then checks the native geometry, inverse-kernel and new displacement signs, every ordered weighted cost and complete first-endpoint bounds; the $343$ masses are reconstructed from producer power moments by finite differences, without independent integration. Larger cutoffs reuse these exact moments and masses: one path uses $384$-bit outward balls and exact Gram inverse updates, while a second algorithm by the same researcher uses $512$-bit native cell accumulation and a fresh inverse at every cutoff, rechecking all $1024$ phase sums, $117649$ actual-kernel signs, $691145$ displacement signs and finite endpoint rows. A separate independent logical and transcription review reconstructs neither Grams nor moments. The numerical paths share flint/Arb and are not independent numerical kernels or Lean replay.
 
 Minimality concerns only these two error guarantees for the fixed cubic enclosure and prescribed cutoff centers; synthetic endpoints are not lower bounds on actual arithmetic error. No minimum sufficient order, growing-dimensional density, independent RH proof, zero simplicity or Hecke/Dedekind/Artin GRH is claimed. The preceding first-order obstruction and all lower-dimensional bounds retain their own midpoints and scope.
+
+## Thirty-four functions: exact minimax after the inverse kernel changes sign {#sec-appm-nyman-s34-signed-minimax}
+
+Entrywise positivity is sufficient for coherent endpoints to be worst, but it is not necessary. Adding the thirty-fourth function makes some Bernstein directions form obtuse angles in the actual inverse Gram metric. Flipping one sign may increase that pair's energy while losing positive pairings with other directions. A positive weighted star accounts for every gain and loss below, proving that no sign cut exceeds the coherent endpoints. Everything that follows is a **manual derivation, not formalized in Lean**.
+
+Retain every inherited factor in the table, order $126$ for $\Phi_{31}$, order $1$ for $\Phi_{32}$, the cubic enclosure for $\Phi_{33}$, and both quadrature factors. Add only the first-order reciprocal of $\Phi_{34}$ with $c=1,C=2$. All objects in this section are redefined in the thirty-four-function space; no old midpoint is substituted. The new factor satisfies
+
+$$
+\begin{aligned}
+(1+x)\Phi_{34}(x)&=1+x^{17},&\tfrac12&\le\Phi_{34}(x)\le1,\\
+z_{34}&=1-\Phi_{34}\in[0,1/2],&h_{34}^-&=1+z_{34},\\
+h_{34}^+&=1+z_{34}+2z_{34}^2,\\
+\Phi_{34}h_{34}^-&=1-z_{34}^2,&
+\Phi_{34}h_{34}^+-1&=(2\Phi_{34}-1)z_{34}^2\ge0.
+\end{aligned}
+$$
+
+The factor bounds follow from $1+x^{17}\ge1$, $1+x\le2$, and $x^{17}\le x$. Thus the two positive polynomials enclose the reciprocal. Set
+
+$$
+S=\prod_{d=2}^{34}\Phi_d,\qquad Q_k=R_kS/P_k\quad(2\le k\le34).
+$$
+
+Every quotient is polynomial, $\deg S=359$, $\deg Q_k=358$, and $S(1)=144403552893600$. The complete reciprocal products $H^-,H^+$ have degrees $10745,11104$; the inherited signed $\Phi_{30}$ variable and eighth-power remainder remain intact. Using the explicitly defined $k_-,k_+$ above, redefine
+
+$$
+\begin{aligned}
+L(t)&=k_-(t)H^-(t^4),&U(t)&=k_+(t)H^+(t^4),\\
+m&=(U+L)/2,&D&=(U-L)/2,\\
+L(t)&\le K(t^4)/S(t^4)\le U(t),&D(0)&=1/16.
+\end{aligned}
+$$
+
+The same convexity, quadrature, and positive reciprocal-product argument proves the enclosure and $D\ge0$. The degrees of $m,D$ are $44431$, and the largest component integrand degree is $45866$. Reconstruct all $66$ component moments and $359$ masses using this dimension's $Q$:
+
+$$
+\begin{aligned}
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,&
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,\\
+\beta_i(x)&=\binom{358}{i}x^i(1-x)^{358-i},&Q&=Z\beta,\\
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt>0\quad(0\le i\le358),&b&=Z\omega.
+\end{aligned}
+$$
+
+Every integral retains the full Jacobian. Positivity of the masses follows from continuity, $D(0)>0$, and positivity of the Bernstein basis in the interior; $b=Z\omega$ follows by linearity, with zero residual in the exact rational reconstruction.
+
+Let $\mathcal B_{34}=\{Z\eta:|\eta_i|\le\omega_i\}$, and let $\mathcal C_{34}$ consist of the integrals $\int_0^1 4t^3\epsilon(t)Q(t^4)\,dt$ for real measurable $|\epsilon|\le D$ almost everywhere. The same nonnegative-weight argument gives
+
+$$
+q-\widehat q\in\mathcal C_{34}\subseteq\mathcal B_{34},
+\qquad\pm b\in\mathcal C_{34}\quad(\epsilon=\pm D).
+$$
+
+Here $q=V^*\rho_1=\int_0^1Q(x)K(x)/S(x)\,dx$, and the $33$ columns of $V$ remain $\rho_k-\rho_1/k$ in real $L^2(0,\infty)$. The cell-integral and Tonelli proof applies column by column; the target has not been replaced by an indicator function. The common scalar class does not allow independent choices of reciprocal-factor errors.
+
+### Native inverse bounds and every sign
+
+Put $v_j=((j\bmod k)/k)_{k=2}^{34}$, $A_M=\sum_{j=1}^{M-1}v_jv_j^{\top}/[j(j+1)]$, and $A=V^*V$. The first $33$ residue rows have determinant $1/34$, so $A_M$ is positive definite precisely for integer $M\ge34$. Write $\Lambda=A^{-1}$, $J_M=A_M^{-1}$, and $y_M=J_M\widehat q$. For any center $y\in\mathbb R^{33}$, the complete error remains
+
+$$
+\begin{aligned}
+\mathcal F_y(e)&=y^{\top}Ay-2y^{\top}(\widehat q+e)
++(\widehat q+e)^{\top}\Lambda(\widehat q+e)\\
+&=\lVert V(y-\Lambda\widehat q-\Lambda e)\rVert^2.
+\end{aligned}
+$$
+
+The direction's arithmetic constraint is $\sum_kc_k/k=1$, not a unit Hilbert norm. Only at $e=q-\widehat q$ is the reference direction the actual affine minimum direction.
+
+At $N=4096$, reconstruct all $1089$ ordered phase prefixes. The largest pair period is $1122$, and every centered full-period sum is zero. Use this dimension's mean matrix and largest row sum of radii:
+
+$$
+\begin{aligned}
+\mu_{kl}&=\frac{(k-1)(l-1)}{4kl}+\frac{\gcd(k,l)^2-1}{12kl},&
+R_N&=\frac{19166256037825019}{146695672780800},\\
+A_\pm&=A_N+\mu/N\pm\frac{R_N}{N(N+1)}I,&A_-&\preceq A\preceq A_+,\\
+\Lambda_+&=A_+^{-1}\preceq\Lambda\preceq A_-^{-1}=\Lambda_-.
+\end{aligned}
+$$
+
+Explicitly, put $a_j=(v_j)_k(v_j)_l-\mu_{kl}$, $P_j=\sum_{r=N}^ja_r$, and $w_j=1/[j(j+1)]$. Finite Abel summation gives $\sum_{j=N}^Ta_jw_j=P_Tw_T+\sum_{j=N}^{T-1}P_j(w_j-w_{j+1})$. The periodic prefixes are bounded, so the finite boundary term vanishes in the limit, and the tail error is at most the pair's prefix radius divided by $N(N+1)$; the constant tail is exactly $\mu_{kl}/N$. Symmetric absolute row sums prove the matrix enclosure. Each endpoint has $33$ outward-certified positive LDL pivots, proving invertibility and the displayed inverse order.
+
+Set $C_0=(\Lambda_++\Lambda_-)/2$, $\Delta=\Lambda_--\Lambda_+$, and let $z_i$ be column $i$ of $Z$. The centered bilinear bound gives
+
+$$
+\begin{aligned}
+H&=Z^{\top}\Lambda Z,\\
+\ell_{ij}&=z_i^{\top}C_0z_j-\tfrac12\sqrt{(z_i^{\top}\Delta z_i)(z_j^{\top}\Delta z_j)}
+\le H_{ij}\\
+&\le z_i^{\top}C_0z_j+\tfrac12\sqrt{(z_i^{\top}\Delta z_i)(z_j^{\top}\Delta z_j)}.
+\end{aligned}
+$$
+
+This follows from $-\Delta/2\preceq\Lambda-C_0\preceq\Delta/2$, congruence on the range of $\Delta$, and Cauchy--Schwarz. It does not square an order inequality between noncommuting matrices.
+
+Among all $128881$ ordered entry intervals, $128733$ are strictly positive, $132$ strictly negative, and $16$ have signs unresolved by this enclosure. An unresolved sign is not a zero; increasing floating-point precision alone cannot remove the width of these Gram bounds. The first-cutoff kernel $Z^{\top}J_{34}Z$ has exactly $1268$ negative entries and no zero entries; its complete weighted absolute cost strictly exceeds $b^{\top}J_{34}b$. Both actual and cutoff inverse kernels have lost entrywise positivity while remaining positive semidefinite.
+
+### A weighted star cut replaces entrywise positivity
+
+Choose Bernstein hub index $h=327$, counting from zero. All $358$ bounds $\ell_{ih}$ with $i\ne h$ are positive. Set $a_{ij}=\max(0,-\ell_{ij})$; outward rational bounds prove each row inequality
+
+$$
+\sum_j a_{ij}\omega_j
+<\frac{49}{1000}\ell_{ih}\omega_h
+\qquad(i\ne h).
+$$
+
+All $148$ negative or unresolved ordered lower bounds contribute to the liability, with both orientations retained. To see why this suffices, put $K_{ij}=\omega_iH_{ij}\omega_j$ and $N_{ij}=\max(0,-K_{ij})$. The actual matrix $K$ is symmetric, and the displayed bounds imply $K_{ih}>\sum_jN_{ij}$. Every star connection is positive, with weight exceeding the full negative-edge liability at its vertex.
+
+For any vertex signs $s_i\in\{-1,1\}$, let $\delta_{ij}$ be one when $s_i\ne s_j$ and zero otherwise. If two signs differ, at least one differs from the hub, so $\delta_{ij}\le\delta_{ih}+\delta_{jh}$. Count each undirected negative edge once and charge it along the paths from its endpoints to the hub. Then
+
+$$
+\sum_{i<j}K_{ij}\delta_{ij}
+\ge\sum_{i\ne h}\left(K_{ih}-\sum_{j\ne h}N_{ij}\right)\delta_{ih}\ge0.
+$$
+
+Other positive edges are dropped only in this lower estimate; every mixed term remains in the original energy. Thus, for $\eta_i=s_i\omega_i$,
+
+$$
+b^{\top}\Lambda b-\eta^{\top}H\eta
+=4\sum_{i<j}K_{ij}\delta_{ij}\ge0.
+$$
+
+Since $H$ is positive semidefinite, the quadratic is convex in each coordinate separately, and its box maximum occurs at a vertex. Moving interior coordinates to endpoints extends the inequality to the whole real box. Hence the exact maximum anchor energy is still $E_*=b^{\top}\Lambda b$, attained by the coherent endpoints; this conclusion does not require $H_{ij}\ge0$.
+
+### The every-center obstruction and complete first-cutoff maximum
+
+Both coherent endpoints belong to the common scalar class. For any center, their complete errors have average
+
+$$
+\frac{\mathcal F_y(b)+\mathcal F_y(-b)}2
+=(y-\Lambda\widehat q)^{\top}A(y-\Lambda\widehat q)+E_*\ge E_*.
+$$
+
+At $y_*=\Lambda\widehat q$, the star-cut bound controls the entire box by $E_*$, with equality at both endpoints. Positive definiteness makes the endpoint average strictly larger at every other center. Therefore
+
+$$
+\begin{aligned}
+\min_y\max_{e\in\mathcal B_{34}}\mathcal F_y(e)
+&=\min_y\sup_{e\in\mathcal C_{34}}\mathcal F_y(e)=E_*,\\
+1.03009515&<E_*<1.03018512.
+\end{aligned}
+$$
+
+The unique optimal center is $y_*$, and the numerical interval follows from $b^{\top}\Lambda_+b\le E_*\le b^{\top}\Lambda_-b$. Every center has a coherent endpoint whose complete squared error exceeds $1.03009515>1$, including every invertible cutoff center, without an error-monotonicity assumption.
+
+The first-cutoff displacement must still be evaluated. The same centered bilinear bound certifies that all $359$ coordinates of $g=Z^{\top}(J_{34}-\Lambda)\widehat q$ are positive. Throughout the box, use the star-cut bound for the quadratic term and $\eta_i\ge-\omega_i$ for the linear term to obtain
+
+$$
+\mathcal F_{34}(Z\eta)=\mathcal F_{34}(0)-2g^{\top}\eta+\eta^{\top}H\eta
+\le\mathcal F_{34}(0)+2g^{\top}\omega+E_*=\mathcal F_{34}(-b).
+$$
+
+Since $-b\in\mathcal C_{34}$, the right side is both the exact box maximum and the common scalar supremum. Put $u=\widehat q-b$ and retain the identical mixed term:
+
+$$
+\begin{aligned}
+y_{34}^{\top}A_-y_{34}-2y_{34}^{\top}u+u^{\top}\Lambda_+u
+&\le\mathcal F_{34}(-b)\\
+&\le y_{34}^{\top}A_+y_{34}-2y_{34}^{\top}u+u^{\top}\Lambda_-u,\\
+1.10246206&<\mathcal F_{34}(-b)<1.10265061.
+\end{aligned}
+$$
+
+**Evidence and scope.** Exact rational reconstruction retains every factor, moment, mass, and all $128881$ ordered weighted cutoff-kernel costs. A second algorithm run by the same calculator reconstructs all $66$ component moments by integrating unexpanded factors before reading producer outputs, then checks phases, inverse bounds, signs, and complete endpoints. All $359$ masses are reconstructed by finite differences from producer power moments; independent integration of every mass is not claimed. Every ordered cost is separately reconstructed exactly. The star-cut replay uses $256$-bit outward balls and charges every negative and unresolved sign; a separate independent logical and rational-arithmetic review checks all $358$ star witnesses and the analytic argument, without reintegrating all S34 inputs. The numerical paths share flint/Arb and are neither independent numerical kernels nor Lean replays. Strict decimal bounds are compared as exact rational numbers.
+
+The result concerns this fixed S34 enclosure and its own midpoint. Synthetic endpoints do not lower-bound the actual arithmetic error; this every-center obstruction does not refute the Nyman route or prove growing-dimensional density, an independent RH proof, zero simplicity, or Hecke/Dedekind/Artin GRH. The cubic thirty-three-function enclosure and its least sufficient cutoff $55$, together with all preceding bounds, retain their own inputs and scope.
