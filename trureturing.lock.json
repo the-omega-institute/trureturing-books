@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "65c55ceda82c9537374b7175b54f19b6e7d47a8d",
-  "pinned_at": "2026-12-06T08:36:13Z",
+  "commit": "0e9021eca8bed137670a5f84742ef3ba323a5d97",
+  "pinned_at": "2026-12-06T09:25:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -728,7 +728,12 @@
       "kind": "theorem",
       "statement_id": "sha256:072706fdc38d68c71dd04ac461b5f728248c44a55179226a3925e895ae875a22",
       "line": 39,
-      "signature": "theorem minkowski_model_set_spec (window : Set ℝ) (y : ℝ) (label : JointCoordinates) : Function.Injective minkowskiEmbedding ∧ (goldenLattice : Set (ℝ × ℝ)) = Set.range minkowskiEmbedding ∧ (y ∈ modelSet window ↔ ∃ x : GoldenInt, embedding x = y ∧ embedding (conj x) ∈ window) ∧ ((y, label) ∈ labeledModelSet window ↔ ∃ (x : GoldenInt) (n : ℕ), embedding x = y ∧ embedding (conj x) ∈ window ∧ jointCoordinates x n = label)"
+      "signature": "theorem minkowski_model_set_spec (window : Set ℝ) (y : ℝ) (label : JointCoordinates) : Function.Injective minkowskiEmbedding ∧ (goldenLattice : Set (ℝ × ℝ)) = Set.range minkowskiEmbedding ∧ (y ∈ modelSet window ↔ ∃ x : GoldenInt, embedding x = y ∧ embedding (conj x) ∈ window) ∧ ((y, label) ∈ labeledModelSet window ↔ ∃ (x : GoldenInt) (n : ℕ), embedding x = y ∧ embedding (conj x) ∈ window ∧ jointCoordinates x n = label)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Solenoid/ComplexPowerSolenoidDecomposition.logarithmicCharge_eq_zero_iff": {
       "module": "D5/S1/Solenoid/ComplexPowerSolenoidDecomposition",
@@ -32631,8 +32636,8 @@
       "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
       "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_attained",
       "kind": "theorem",
-      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
-      "line": 371,
+      "statement_id": "sha256:e7a7c164d6eab5dad356a2f31de59b2cf2490f11ef7c9bb4044bb7ec491cd917",
+      "line": 374,
       "signature": "theorem walsh_clock_channel_attained (a : Label) (η : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) : attainingError a η = gap η",
       "axioms": [
         "Classical.choice",
@@ -32644,9 +32649,35 @@
       "module": "D5/S3/Quantum/Measurement/Dephasing/WalshClockChannelGap",
       "name": "D5.S3.Quantum.Measurement.Dephasing.WalshClockChannelGap.walsh_clock_channel_lower",
       "kind": "theorem",
-      "statement_id": "sha256:bc7d782caf6e7111d49ac5d6e86bdb3e46a4e85e1a820629570c64a530120154",
-      "line": 191,
+      "statement_id": "sha256:e7a7c164d6eab5dad356a2f31de59b2cf2490f11ef7c9bb4044bb7ec491cd917",
+      "line": 194,
       "signature": "theorem walsh_clock_channel_lower (η : ℝ) (hη : η ≤ 1) (Φ : Op →ₗ[ℂ] Op) (hpos : ∀ A : Op, A.PosSemidef → (Φ A).PosSemidef) : gap η * (trace (Φ 1)).re ≤ weightedError η Φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError.walsh_marked_clock_attained": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshMarkedClockError.walsh_marked_clock_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:488aad07ece8f16a859c7597c46d89ec904a415a1010762889c26367b1c1490b",
+      "line": 571,
+      "signature": "theorem walsh_marked_clock_attained (η k : ℝ) (hη₀ : 0 < η) (hη₁ : η < 1) (hk₀ : 0 ≤ k) : (∀ m : Spin, ∃ C : QuantumChannel Label (Option Label), ∀ (A : Op) y z, CStarMatrix.ofMatrix.symm (C.toCompletelyPositiveMap (CStarMatrix.ofMatrix A)) (some y) (some z) = attainingBranch η k m A y z) ∧ 0 < attainingWeight η k ∧ (∀ a : Label, (trace (markedOutput η k (attainingBranch η k) a)).re = attainingWeight η k) ∧ attainingError η k = fun _ => attainingWeight η k * markedGap η k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError.walsh_marked_clock_lower": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/WalshMarkedClockError",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.WalshMarkedClockError.walsh_marked_clock_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:488aad07ece8f16a859c7597c46d89ec904a415a1010762889c26367b1c1490b",
+      "line": 267,
+      "signature": "theorem walsh_marked_clock_lower (rates : ℝ × ℝ) (hη₀ : 0 < rates.1) (hη₁ : rates.1 < 1) (hk₀ : 0 ≤ rates.2) (hk₁ : rates.2 ≤ 1) (Φ : Spin → Branch) (hpos : ∀ m (A : Op), A.PosSemidef → (Φ m A).PosSemidef) : markedGap rates.1 rates.2 * (∑ a, (trace (markedOutput rates.1 rates.2 Φ a)).re) ≤ weightedMarkedError rates.1 rates.2 Φ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
