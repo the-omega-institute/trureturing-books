@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "7451b5a8ec69dbc00492691f277e745f8da90f09",
-  "pinned_at": "2026-12-06T19:52:36Z",
+  "pinned_at": "2026-12-06T20:08:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18985,6 +18985,19 @@
       "statement_id": "sha256:1fb924a7fe1ad77148df650ed6b974148120a70ea72cbabd414f2b1feda0606f",
       "line": 340,
       "signature": "theorem phase_average_spec (L R q : unitary ℍ[ℝ]) : let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/SignedTriangleHolonomy.signed_transport_spec": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/SignedTriangleHolonomy",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.SignedTriangleHolonomy.signed_transport_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:0e9daa2e419ea73bb2975bc61253dc4e1345b728599e3fccfdeec76f661ba3b6",
+      "line": 317,
+      "signature": "theorem signed_transport_spec (a b c : ℍ[ℝ]) (ha : Quaternion.normSq a = 1) (hb : Quaternion.normSq b = 1) (hc : Quaternion.normSq c = 1) (hx : -1 < gramDot a b) (hy : -1 < gramDot b c) (hz : -1 < gramDot a c) : let b'",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
