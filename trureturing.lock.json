@@ -2148,6 +2148,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass.critical_mass_bounded_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedSignedCriticalGapMass.critical_mass_bounded_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:d352254d464684accb6cda066a1b2b9b6ea4f437f9f2228d53bdebb616f1d082",
+      "line": 39,
+      "signature": "theorem critical_mass_bounded_signed_correction (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {D : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ D)) (htail : ∀ t ∈ D, t < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) (Λ : ℝ) (hΛ : 0 ≤ Λ) : let exponents : Fin 3 → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence.singular_grid_coalescence": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCoalescence.singular_grid_coalescence",

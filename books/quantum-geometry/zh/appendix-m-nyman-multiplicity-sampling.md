@@ -727,6 +727,14 @@ $$
 $$
 若 $\lambda\to\infty$ 且 $(1+\lambda)/k\to0$，乘以 $1+\lambda$ 后两项误差均趋于零，带符号的偏差 $(1+\lambda)(\lambda M_k(r)-BT_3(\gamma))$ 收敛到 $-B\bigl(2L(\alpha,\beta)+\gamma T_3(\gamma)\bigr)$。若 $r<1$ 固定，第一项 $C/k$ 乘以 $1+\lambda$ 后仍给出常数量级的误差界。下文的临界质量修正给出固定 $r$ 时的系数。
 
+**有界尺度的有符号临界质量。** 保持上述深度与间距数据，设最大深度率出现 $d+1$ 次。记 $D$ 为严格小于最大深度率 $b$ 的深度率列表。归一化尾率的几何计数均值为 $\mu_D=\sum_{t\in D}(t/b)/(1-t/b)$ 与 $\mu_G=\sum_i(q_i^2/v)/(1-q_i^2/v)$，重复率逐一计入。记 $j=n+k+1$、$K=b^{n+1}P_D P_G/(a^m\sqrt b)$，沿用上文有界尺度的坐标积分 $I,L,F$，令 $H=\alpha I+F$。固定上界 $\Lambda\ge0$ 后，存在同一个常数 $C\ge0$，对每个 $k\ge1$ 及 $0\le\lambda\le\min(\Lambda,k)$，令 $r=1-\lambda/k$，都有
+$$
+\left|\frac{A_k^+(r)}{k^3\binom{j+d}{d}}
+-K\left[I+\frac{L-(\mu_G+1/4)H_\lambda}{k}-I(\mu_D+3/4)\frac{d}{j+d}\right]\right|
+\le\frac{C}{k^2}.
+$$
+将深度与间距估计取在同一个 $u>0$ 上。令 $p=(1+bu^2)^{-1}$，共同核为 $p(1-p)$，间距与深度的谱分数分别是 $p$ 与 $1-p$，在归一化核下的均值分别为 $1/4$ 与 $3/4$。四面体与三角形面的积分在固定的 $\lambda$ 区间内一致有界，因此两个一阶修正的乘积可由同一可积核乘 $C/k^2$ 控制。这一估计包含 $r=1$，且 $d=0$ 时深度修正项为零。[有界尺度的有符号临界质量](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass.critical_mass_bounded_signed_correction)
+
 **临界质量的有符号修正。** 沿用上述临界质量和固定数据，设最大深度率的重数为 $d+1$，其中 $d\ge0$。令 $j=n+k+1$，并记 $\mu_D=\sum_{t<b}(t/b)/(1-t/b)$、$\mu_G=\sum_i(q_i^2/v)/(1-q_i^2/v)$ 为深度尾部与间距尾部的几何计数均值，求和均保留重数。令 $K=b^{n+1}P_D P_G/(a^m\sqrt b)$，沿用上文的三角形积分 $A$、边积分和 $S$ 以及 $D,H$。存在仅依赖固定数据的常数 $C\ge0$，对每个整数 $k\ge1$ 和每个 $0\le r<1$ 都有
 
 $$
@@ -736,7 +744,7 @@ $$
 
 两侧取同一个 $u>0$，深度侧的谱分数为 $bu^2/(1+bu^2)$，间距侧为 $(v/u^2)/(1+v/u^2)$。由 $bv=1$，两个分数之和为一。令 $p=(1+bu^2)^{-1}$，共同的积分核为 $p-p^2$，乘上间距侧谱分数即得 $p^2-p^3$。半轴积分之比 $\int_0^\infty(p^2-p^3)\,du/\int_0^\infty(p-p^2)\,du$ 等于 $1/4$，因此深度侧的积分权重为 $3/4$。先将两侧有符号估计相乘，再积分。两个首项修正分别为 $O(1/\lambda)$ 和 $O(1/k)$。由于 $\lambda\le k$，其乘积由常数乘 $1/\lambda^2$ 控制。[有符号临界质量估计](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanSignedCriticalGapMass.critical_mass_signed_correction) · [欧拉贝塔积分](https://dlmf.nist.gov/5.12.E3)
 
-固定 $r<1$ 时，误差为 $O(k^{-2})$。若 $r$ 随 $k$ 变化，误差界由 $\lambda=k(1-r)$ 决定，且在 $\lambda\to\infty$ 时趋于零。最大深度率仅出现一次时 $d=0$，深度亏损随 $j$ 几何衰减，因而公式中的深度修正项为零。端点 $r=1$ 适用上文的统一质量界。
+固定 $r<1$ 时，误差为 $O(k^{-2})$。若 $r$ 随 $k$ 变化，误差界由 $\lambda=k(1-r)$ 决定，且在 $\lambda\to\infty$ 时趋于零。最大深度率仅出现一次时 $d=0$，深度亏损随 $j$ 几何衰减，因而公式中的深度修正项为零。在端点 $r=1$，有界尺度的估计给出相应的有符号修正。
 
 **在实际深度扣除前两项。** 保持 $k$ 固定，令 $m=k+1$、$N=pq(p+q)$。当 $q\to0$ 且最终 $0<p<q$ 时，允许求值深度 $x$ 趋于任意 $x_0<1/2$。对 $a=1-x$ 和谱变量 $s=u^2$，设
 $$
