@@ -312,3 +312,480 @@ $$
                +\frac{\beta}{\gamma_o^2+\beta^2}\right).
 $$
 The series are absolutely convergent. Substituting the two resolvent values yields $M$.
+
+### Varying the arithmetic bandwidth {#ou-native-phase-price-by-bandwidth}
+
+For the signed occurrence law of width $b>0$, write $S(b)=\mathcal L(1/2+b)/b$ and $p_b(o)=1/[S(b)(\gamma_o^2+b^2)]$. Keep the same Cayley carrier $u_o=\gamma_o/(\gamma_o^2+1/4)$. The mean phase price $M_b=\mathbb E_{p_b}[2/(1+u_o^2)]$ is strictly increasing with $b$. It tends to two, and
+$$
+ (2-M_b)b\log b\longrightarrow
+ \frac{4\bigl(\beta\mathcal L(1/2+\beta)-\alpha\mathcal L(1/2+\alpha)\bigr)}
+      {\beta^2-\alpha^2},
+ \qquad \alpha=\frac{\sqrt2-1}{2},\quad \beta=\frac{\sqrt2+1}{2}.
+$$
+The truncated budget expansion holds at each $b$ with $M$ replaced by $M_b$, since the conditional remainder was uniform over the entire signed support.
+
+For an exact formula at all widths put
+$$
+ D_b(c)=
+ \begin{cases}
+  [S(b)-S(c)]/(c^2-b^2), & c\ne b,\\
+  -S'(b)/(2b), & c=b.
+ \end{cases}
+ \qquad
+ 2-M_b=\frac{2}{S(b)}
+       \frac{\beta^2D_b(\beta)-\alpha^2D_b(\alpha)}
+            {\beta^2-\alpha^2}.
+$$
+Indeed, $S(a)=\sum_o(\gamma_o^2+a^2)^{-1}$ by the same resolvent. Subtract its two summands and divide to get $D_b(c)=\sum_o[(\gamma_o^2+b^2)(\gamma_o^2+c^2)]^{-1}$. Termwise differentiation at $c=b$ is justified by uniform summability on compact positive width intervals. The deficit function
+$$
+ g(\gamma)=\frac{u^2}{1+u^2}
+ =\frac{\gamma^2}{(\gamma^2+\alpha^2)(\gamma^2+\beta^2)}
+ =\frac{\beta^2/(\gamma^2+\beta^2)-\alpha^2/(\gamma^2+\alpha^2)}
+        {\beta^2-\alpha^2}
+$$
+gives the exact formula after averaging $2g$.
+
+For $b'>b$, the likelihood ratio $p_{b'}(o)/p_b(o)$ is a positive constant times $(\gamma_o^2+b^2)/(\gamma_o^2+b'^2)$, strictly increasing in $|\gamma_o|$. The phase price is also strictly increasing in $|\gamma_o|$ on the actual support $|\gamma_o|>1/2$, since $|u|$ decreases there. Their covariance under $p_b$ is positive, by the independent two-copy formula for covariance and the presence of distinct ordinates of positive mass. This proves strict monotonicity.
+
+Finally, $\sum_o g(\gamma_o)<\infty$ by the same zero count that gives $S(b)<\infty$. Dominated convergence gives $\sum_o b^2g(\gamma_o)/(\gamma_o^2+b^2)\to\sum_o g(\gamma_o)$. For real $s\to+\infty$, Stirling's formula and the absolutely convergent Euler-product logarithmic derivative give $\mathcal L(s)\sim\tfrac12\log s$. Substitute this and the partial fraction identity into $2-M_b=2b\,\sum_o g(\gamma_o)/(\gamma_o^2+b^2)/\mathcal L(1/2+b)$ to obtain the limit above.
+
+### Recovering the zero spectrum from the mean-price curve {#ou-native-phase-price-inverse-spectrum}
+
+Exact mean prices on any open interval of positive bandwidths determine every squared ordinate and its relative multiplicity. One known simple ordinate fixes the common scale for the zeta occurrence law. The mean price is even in the ordinate, so the arithmetic symmetry supplies the two signs. The recovery uses the entire exact curve on the interval. For general positive spectral weights, any prescribed finite list of widths admits distinct spectra with the same prices. Even uniform accuracy across all widths allows an additional sufficiently high ordinate in the zeta spectral model.
+
+Write $z=b^2$, $x=\gamma^2$, $A=\alpha^2$, $B=\beta^2$ and $a=1/4=\sqrt{AB}$. Let $\mu$ be any nonzero positive atomic measure supported in $(a,\infty)$ with no finite accumulation of atom positions and $\int x^{-1}\,d\mu(x)<\infty$. For the signed zero law the atom at $x$ sums the multiplicities of both signs. Set
+$$
+ S_\mu(z)=\int\frac{d\mu(x)}{x+z},\qquad
+ R_\mu(z)=\frac{\int g(x)(x+z)^{-1}\,d\mu(x)}{S_\mu(z)},
+ \qquad g(x)=\frac{x}{(x+A)(x+B)} .
+$$
+The observed mean is $2(1-R_\mu(z))$ for $z>0$. Both integrals are meromorphic, with simple poles and locally uniform convergence away from those poles. In fact on any compact subset, the large-$x$ terms are bounded by a constant times $x^{-1}$ and the remaining sum is finite. Put $H(z)=(A-z)(B-z)R_\mu(z)+z$. The identity
+$$
+ (A-z)(B-z)g(x)+z=\frac{(x+z)(AB+zx)}{(x+A)(x+B)}
+$$
+gives $H(z)S_\mu(z)=Cz+D$, where
+$$
+ C=\int \frac{x\,d\mu(x)}{(x+A)(x+B)}>0,
+ \qquad D=AB\int \frac{d\mu(x)}{(x+A)(x+B)}>0.
+$$
+
+Since $D/C$ is the mean of $AB/x$ under the finite measure with density $g(x)/C$ relative to $\mu$, the zero $-D/C$ lies strictly between $-a$ and $0$. The denominator $S_\mu$ is finite and positive on that interval. At a point $-x<-a$, the numerator $C(-x)+D$ is nonzero, so the zeros of $H$ there are exactly the simple poles of $S_\mu$. Exact data on an open interval identify $H$ by the meromorphic identity theorem. With $v=D/C$ read from the unique zero in $(-a,0)$, the residue of $(z+v)/H(z)=S_\mu(z)/C$ at $-x$ is $\mu(\{x\})/C$. This recovers the support and relative weights. In the signed zeta case the first positive ordinate is simple, so its squared atom has weight two. [First-ordinate certificate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+For $N$ prescribed positive points $z_j$, take $N+2$ distinct positions $x_i>a$ and start with positive weights $w_i$. Preserve the observed ratios $R_j=R_\mu(z_j)$ and the total weight by perturbing the weights by $\epsilon d_i$, with $d\ne0$ satisfying
+$$
+ \sum_i d_i=0,\qquad
+ \sum_i d_i\frac{g(x_i)-R_j}{x_i+z_j}=0\quad(1\le j\le N).
+$$
+There are at most $N+1$ independent linear constraints, so such a vector exists. Its coordinates sum to zero, so it has both signs. Small nonzero $\epsilon$ changes the relative weights while keeping all atoms. Taking $\epsilon=\min_{d_i<0}w_i/(-d_i)$ removes at least one atom and leaves all weights nonnegative and their total positive. In both cases the equal ratios follow on multiplying by their positive denominators.
+
+For a high unused position $X$, add a weight-two atom to the signed zeta measure and write $M_{\mu}(z)=2(1-R_\mu(z))$. The exact price change is
+$$
+ M_{\mu+2\delta_X}(z)-M_\mu(z)
+ =\frac{4(R_\mu(z)-g(X))}{(X+z)S_\mu(z)+2}.
+$$
+This is uniformly $O(X^{-1})$ for $z\ge0$. Indeed $g(X)\le X^{-1}$ and $(X+z)S_\mu(z)\ge w_0$ for $X\ge x_0$, where $w_0$ is the weight of any fixed atom $x_0$. Also $R_\mu/S_\mu$ is bounded on $[0,\infty)$: it is continuous on compact intervals, and for large $z$ the numerator in $R_\mu$ is at most $C/z$ while $S_\mu(z)\sim(\log z)/(4\sqrt z)$ by the real-axis asymptotic above. At any fixed width the price change is asymptotic to $4R_\mu(z)/(X S_\mu(z))>0$. Thus even observing the whole curve with uniform error can hide a symmetric pair with ordinate magnitude $\sqrt X$, at a cost signal of order $X^{-1}$.
+
+### Reading prime powers on the positive real axis {#ou-native-phase-price-prime-powers}
+
+For the signed zeta law, the mean phase price at large positive widths also determines the von Mangoldt weights. The prime $2$ gives the leading price difference once the gamma factor and two constants from the price curve are calibrated. Let $s=1/2+b>1$ and define
+$$
+ E(s)=\sum_{n\ge2}\frac{\Lambda(n)}{n^s},\qquad
+ S_\Gamma(b)=\frac{1}{b}\left(\frac1s+\frac1{s-1}-\frac12\log\pi+\frac12\psi(s/2)\right),
+$$
+where $\psi=\Gamma'/\Gamma$ and $\Lambda(p^j)=\log p$ for primes $p$ and $j\ge1$, with $\Lambda(n)=0$ otherwise. The logarithmic derivative of the completed zeta function and the absolutely convergent Euler product give $S_\mu(b^2)=S_\Gamma(b)-E(s)/b$. [Euler product for zeta](https://dlmf.nist.gov/25.2.E6)
+
+From the mean price form $H(b^2)$ as above and compute
+$$
+ C=\frac14\lim_{b\to\infty}(2-M_b)b\log b,
+ \qquad
+ D=\lim_{b\to\infty}\bigl(H(b^2)S_\Gamma(b)-Cb^2\bigr).
+$$
+The first formula is the bandwidth limit. For the second, subtract $Cb^2+D$ and use $H(b^2)E(s)/b$. Since $S_\mu(b^2)\sim(\log b)/(2b)$ and $H(b^2)=(Cb^2+D)/S_\mu(b^2)$, this term tends to zero: $E(s)=O(2^{-s})$ by $\Lambda(n)\le\log n$ and summability at $s=2$. Thus exact observations on any sufficiently large real tail give
+$$
+ E(s)=b\left(S_\Gamma(b)-\frac{Cb^2+D}{H(b^2)}\right).
+$$
+For each $n\ge2$ in ascending order, recover $\Lambda(n)$ as the limit of $n^s(E(s)-\sum_{2\le k<n}\Lambda(k)k^{-s})$ as $s\to\infty$. For $k>n$ the terms $\Lambda(k)(n/k)^s$ tend to zero and, for $s\ge2$, are dominated by the summable $n^2\log k/k^2$.
+
+For a price comparison, put $P(z)=(A-z)(B-z)$ and define the calibrated baseline $M_\Gamma(b)=2[1-((Cb^2+D)/S_\Gamma(b)-b^2)/P(b^2)]$ at sufficiently large $b$. Then
+$$
+ M_\Gamma(b)-M_b
+ =\frac{2(Cb^2+D)E(s)}{b\,P(b^2)S_\mu(b^2)S_\Gamma(b)}
+ \sim \frac{8C\log 2}{b(\log b)^2}\,2^{-b-1/2}.
+$$
+The identity follows from the two resolvents' difference $E(s)/b$. For the equivalent, $P(b^2)\sim b^4$, both resolvents are asymptotic to $(\log b)/(2b)$, and $E(s)=(\log2)2^{-s}+O(3^{-s})$ by summing the terms $n\ge3$ with the same summable majorant at $s=2$. The exponential scale refers to this comparison with $C$ and $D$ held at the values obtained from the full price curve.
+
+### The first joint success curve resolves a three-rotation invariant and the zero spectrum {#ou-native-triple-and-zero-spectrum}
+
+Take three distinct guard lines, isotropic conditional tangents, and the native $X$ phase supply. A phase pair and a tangent copy each have unit price. Let $Q(b)$ be the optimal probability of joint success by total price four, averaged over the signed occurrence law at width $b$. Given the three pair overlaps, exact $Q(b)$ on any open interval of positive widths determines both the trace of the ordered three-half-turn product and the entire zero spectrum with relative multiplicities. The assumptions on the spectral measure are those of the inverse-spectrum section, with infinite total mass. Zeta's first positive zero again calibrates the common scale.
+
+Let $s_2=\sum_{i<j}|\langle V_i,V_j\rangle|^2$, $B_3=\operatorname{tr}(P_1P_2P_3)$, and let $P_*$ be the isotropic mean tangent success probability at three copies. Then
+$$
+ P_* = \frac{2}{35}\frac{1+2s_2+8B_3}{1+s_2+2B_3}.
+$$
+To compute the numerator, write a standard three-dimensional Gaussian as its length times its uniform direction. Its length is independent of direction and has sixth moment $3\cdot5\cdot7=105$. In the expectation of the product of the three squared Gaussian projections, Wick pairings give one contribution $1$ from pairing within all three squares, two for each squared pair overlap, and eight for the three-cycle. Divide by $105$ to obtain the isotropic moment, and multiply by $3!/(1+s_2+2B_3)$ from the exact three-copy tangent test.
+
+With $x=\gamma^2$, $z=b^2$ and $a=1/4$, put $g_1(x)=x/(x+a)^2$ and $R_1(z)=\int g_1(x)(x+z)^{-1}\,d\mu(x)/S_\mu(z)$. By the total-budget result, the only path to success at price four is phase success on the first pair and tangent success on the third copy. Independence at each occurrence gives
+$$
+ Q(b)=\frac{P_*}{2}\bigl(1+R_1(b^2)\bigr).
+$$
+The curve is analytic for positive widths. Exact interval data identify it on all positive widths. Moreover $zS_\mu(z)\to\infty$ by monotone convergence because the total measure is infinite, whereas $z\int g_1(x)(x+z)^{-1}\,d\mu(x)\le\int g_1\,d\mu<\infty$. Hence $P_*=2\lim_{b\to\infty}Q(b)$. If $Y=35P_*/2$, then
+$$
+ B_3=\frac{Y(1+s_2)-1-2s_2}{8-2Y},
+ \qquad
+ \operatorname{tr}(R_1^{\rm rot}R_2^{\rm rot}R_3^{\rm rot})=3-4s_2+8B_3,
+$$
+where $R_i^{\rm rot}=2P_i-I$. The first denominator is positive since $8-2Y=(6+4s_2)/(1+s_2+2B_3)$ and the Gram permanent in this expression is positive. These rotations can equally be represented by conjugation with unit pure quaternions along the three lines. The product lift has scalar part $-\det(V_1,V_2,V_3)$, whose sign depends on the lifts, and the rotation trace is $4\det(V_1,V_2,V_3)^2-1$.
+
+Now $R_1(z)$ is known. Define $H_1(z)=(a-z)^2R_1(z)+z$. The identity $(a-z)^2g_1(x)+z=(x+z)(a^2+zx)/(x+a)^2$ gives $H_1(z)S_\mu(z)=C_1z+D_1$, with $C_1=\int g_1\,d\mu>0$ and $D_1=a^2\int(x+a)^{-2}\,d\mu>0$. Their ratio $D_1/C_1$ is the mean of $a^2/x$ under the probability measure with density $g_1/C_1$ relative to $\mu$, so it lies in $(0,a)$. The same pole-and-residue argument applies: the zero of $H_1$ on $(-a,0)$ gives $-D_1/C_1$, the zeros on $(-\infty,-a)$ are minus the squared ordinates, and the residues of $(z+D_1/C_1)/H_1(z)$ give the weights up to common scale.
+
+For the two triples with all pair magnitudes $1/3$ and $B_3=\pm1/27$, the isotropic tangent probabilities are $53/665$ and $37/595$. At every width their joint probabilities have ratio $901/703$ under the same occurrence law. The separation remains after the input tangent has been averaged and all three pair overlaps have agreed.
+
+### The first joint success curve for the eight FRACTRAN addresses {#ou-native-eight-joint-spectrum}
+
+For any registered family of $m$ distinct real guard lines, the first possible joint success occurs at total price $m+1$. Under the native $X$ source and isotropic conditional tangents, its average at width $b$ is $P_*(1+R_1(b^2))/2$, where $P_*$ is the isotropic mean tangent success probability at $m$ copies. The proof at price four applies with the earliest tangent success shifted from three copies to $m$. Hence the same large-width calibration and exact-interval inverse determine the signed zeta occurrence spectrum. This applies to the eight guards in the [native FRACTRAN register](appendix-g-native-relative-rotation.md#ou-native-eight-short-guard-patterns) at total price nine.
+
+For these eight guards, let $P_*(\varepsilon)$ use the physical directions at the positive calibration scale $\varepsilon$. The limit of $P_*(\varepsilon)$ as $\varepsilon\downarrow0$ is in $(0.017958243811,0.017958243812)$. To compute it, let $Q$ be the unnormalized limiting Gram from the [rank-three calculation](#ou-native-tangent-mask-rank-three) and let $W(Q)$ be $\mathbb E\prod_{i=1}^8 Y_i^2$ for a centered real Gaussian $Y$ of covariance $Q$. Then
+$$
+ \lim_{\varepsilon\downarrow0} P_*(\varepsilon)
+ = \frac{8!}{17!!}\,\frac{W(Q)}{\operatorname{per}(Q)}.
+$$
+Indeed the exact eight-copy tangent probability is $8!$ times the product of squared projections divided by the Gram permanent. A standard Gaussian in three dimensions has radial sixteenth moment $17!!=1\cdot3\cdots17$, independent of its direction. Normalizing the departure vectors divides both the Gaussian projection moment and the Gram permanent by the same product of diagonal entries of $Q$. The limit follows by continuity of both polynomials and positivity of the limiting Gram permanent for nonzero real vectors.
+
+For an exact check write $W_e$ for the Gaussian moment with exponents $e$. If $e_i>0$, first set $e'=e-\mathbf 1_i$ and use Wick pairing in the form $W_e=\sum_{j:e'_j>0}e'_jQ_{ij}W_{e'-\mathbf 1_j}$, with $W_0=1$. A fixed remaining factor of type $i$ has exactly $e'_j$ partners of type $j$. The permanent can be computed by starting with value one on the empty set and adding the next row paired with each as-yet unused column. For the eight stated columns these recurrences give
+$$
+ \begin{aligned}
+ \operatorname{per}(Q)&=32203126651869696398400+13146861579764869426176\sqrt6,\\
+ W(Q)&=494253178968853114151040+201777804399785324820480\sqrt6 .
+ \end{aligned}
+$$
+Both coefficients in each line are positive. Substituting the lower bracket for $\sqrt6$ in the numerator and the upper bracket in the denominator gives a lower bound. Reversing the brackets gives the upper bound. Thus the coefficient is determined by the registered arc geometry and multiplies the same scalar arithmetic factor at every bandwidth.
+
+### The exact number of widths for a finite spectrum {#ou-native-phase-price-finite-spectrum}
+
+For a nonzero positive spectrum of at most $n$ distinct squared ordinates in $(a,\infty)$, with $n\ge1$, any $2n-1$ distinct positive widths determine the spectrum from its exact mean prices, up to the common weight scale. Fewer fixed widths cannot give unique recovery throughout any nonempty open set of spectra with exactly $n$ atoms. With exactly $n$ atoms, the inverse from $2n-1$ fixed widths is Lipschitz on each compact class with ordered distinct positions in $(a,\infty)$ and positive weights normalized to sum to one.
+
+For a spectrum with $k\le n$ atoms, the rational function $R_\mu(z)$ is a ratio of polynomials of degrees at most $k-1$. Indeed multiply its numerator and denominator by $\prod_{i=1}^k(z+x_i)$ to obtain both polynomials. Its denominator is positive on the positive real axis. If two such rational functions agree at $2n-1$ positive points, their cross-multiplied difference has degree at most $2n-2$ and vanishes identically. The inverse-spectrum result then recovers the atoms and their relative weights. One can solve the interpolation equations for polynomials of degrees at most $n-1$ with denominators nonzero at the samples. Such a solution exists for exact data from the model, and the polynomial argument shows that every such solution represents the same rational function.
+
+For necessity, use ordered positions and the first $n-1$ normalized weights as coordinates. They form an open set of dimension $2n-1$. In any nonempty open subset, the smooth map of fewer mean prices has maximal rank strictly less than this dimension. Around a point of maximal rank within that subset it has constant rank. The constant-rank theorem gives distinct spectra with identical data in that neighborhood.
+
+For stability with $2n-1$ widths, the differential is injective at every ordered positive configuration. If a tangent variation gives zero differential at all samples, the differential of the rational price has a numerator of degree at most $2n-2$ over a squared denominator. That numerator vanishes at all samples, hence identically. In particular $\delta H=0$. Differentiating $HS_\mu=Cz+D$ gives $H\,\delta S_\mu=(\delta C)z+\delta D$. At the exceptional zero $-v=-D/C$, the variation $\delta S_\mu$ is finite, so $\delta D=v\delta C$. Therefore $\delta S_\mu=(\delta C/C)S_\mu$. But
+$$
+ \delta S_\mu(z)=\sum_i\left[\frac{\delta w_i}{z+x_i}-\frac{w_i\,\delta x_i}{(z+x_i)^2}\right].
+$$
+The pole of order two at each distinct $-x_i$ must vanish, yielding $\delta x_i=0$. The simple-pole coefficients then give $\delta w_i=(\delta C/C)w_i$, so normalized total weight forces $\delta w_i=0$ as well. On a compact subset of this parameter domain the least singular value of the differential has a positive minimum. Uniform first-order approximation gives a positive lower Lipschitz bound for sufficiently close points of the compact set. For the other pairs, compactness and injectivity give a positive lower bound on the ratio of observation distance to parameter distance. This proves the stated stability; its constant may depend on the compact class and the chosen widths.
+
+### A signed phase reading resolves the reflection ambiguity {#ou-native-joint-signed-spectrum}
+
+The first joint success probability of the native guard and phase test depends only on the total spectral mass at each squared ordinate. A binary measurement on the decoded phase state, during the same deadline experiment, also determines how each such mass splits between the two signs. It uses the registered phase basis and consumes the decoded state.
+
+Let $w_x^+,w_x^-\ge0$ be the masses at $+\sqrt{x}$ and $-\sqrt{x}$, respectively. Their sum gives the atom of $\mu$ at $x$, and $\mu$ satisfies the preceding support, summability, and infinite total mass conditions. Put $u_x=\sqrt{x}/(x+a)$, with $a=1/4$. Run the first joint success test at price $m+1$. On its successful branch, measure the decoded qubit in the eigenbasis of the Pauli matrix $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, with outcomes $+1$ and $-1$. Write $Q_+(b),Q_-(b)$ for the unconditional probabilities of these two successful outcomes. Then
+$$
+ \begin{aligned}
+ Q_+(b)+Q_-(b)&=\frac{P_*}{2}(1+R_1(b^2)),\\
+ \frac{Q_+(b)-Q_-(b)}{P_*}
+ &=\frac{1}{S_\mu(b^2)}\sum_x\frac{u_x(w_x^+-w_x^-)}{x+b^2}.
+ \end{aligned}
+$$
+In fact the normalized good ray is proportional to $(1,\pm u_x)$ at the two ordinates. Its signed measurement mean is $\pm 2u_x/(1+u_x^2)$, and the good flag has probability $(1+u_x^2)/2$. Multiplying by the flag probability and the independent tangent success factor gives the difference. The sum is unchanged by the final measurement.
+
+From the sum curve on an open interval, recover $P_*$ and $S_\mu/C_1$ as in the first-success inverse. Multiply the difference divided by $P_*$ by that recovered transform. The resulting meromorphic function has residue $u_x(w_x^+-w_x^-)/C_1$ at $-x$. The series is locally uniformly convergent away from the poles because $u_x$ is bounded, $|w_x^+-w_x^-|\le w_x^++w_x^-$, and $\int x^{-1}d\mu<\infty$. Since $u_x>0$, combining these residues with the total masses recovers both signed weights up to the same scale. In particular the difference curve vanishes identically exactly when all signed weights match their reflections.
+
+For a measure with the even zeta-law transform, fix a large squared ordinate $X$ and a change $d$ in its signed weight difference that keeps its total weight unchanged and both new weights nonnegative. Uniformly over widths, the largest absolute change in the difference of the two outcomes is asymptotically $2P_*|d|/(X\log X)$ for $d\ne0$, while at each fixed width $z=b^2$ it is asymptotic to $P_*|d|/[S_\mu(z)X^{3/2}]$. Indeed the change at $z=b^2$ is exactly $P_*d\,u_X/[(X+z)S_\mu(z)]$. For a fixed width, $u_X\sim X^{-1/2}$ gives the claim. For the uniform scale take the infimum of $(X+z)S_\mu(z)$. For $z=tX$ with $t$ in a compact positive interval, dividing by $\sqrt X\log X$ gives the uniform limit $(1+t)/(4\sqrt t)$, whose minimum is $1/2$ at $t=1$. For $z\le X/K$ the denominator is at least $X S_\mu(X/K)$ by monotonicity, with normalized limit $\sqrt K/4$ for fixed $K$. For $z\ge K X$, use $S_\mu(z)\ge(1-o(1))\log z/(4\sqrt z)$ uniformly there to obtain a normalized lower bound tending to at least $\sqrt K/4$. Choose any fixed $K>4$ so both tails are above the value at $z=X$. This gives the claimed uniform equivalent.
+
+### The unique best width for a high signed asymmetry {#ou-native-signed-optimum-width}
+
+Under the even zeta law, the best width for a nonzero signed-weight change at squared ordinate $X$ minimizes $J_X(z)=(X+z)S_\mu(z)$ on $z=b^2>0$. Put
+$$
+ m(z)=\frac{\sum_x x\,\mu(\{x\})/(x+z)^2}{\sum_x\mu(\{x\})/(x+z)^2},\qquad z\ge0.
+$$
+For $X\le m(0)$ the supremum of the signal is approached as $b\downarrow0$. For $X>m(0)$ there is one optimizing width, at the solution of $m(z)=X$. As $X\to\infty$ this width satisfies
+$$
+ b_*(X)=\sqrt X\left(1-\frac{2}{\log X}+O((\log X)^{-2})\right).
+$$
+
+Termwise differentiation is justified on each compact nonnegative $z$ interval by inverse-square summability in the ordinate and $x>a>0$. It gives $J'_X(z)=(m(z)-X)\sum_x\mu(\{x\})/(x+z)^2$. The probability law with weights proportional to $\mu(\{x\})/(x+z)^2$ has finite mean $m(z)$. The likelihood ratio from $z$ to any larger $z'$ increases strictly in $x$, so the two-copy covariance identity shows that $m$ is strictly increasing. Its mass below every fixed threshold tends to zero, because its total unnormalized weight after multiplying by $z^2$ diverges by monotone convergence, while the weight below that threshold remains bounded. Thus $m(z)\to\infty$. These observations give the full minimum classification, including the endpoint.
+
+For the refinement write $L(z)=\log(z/(4\pi^2))$. The real-axis formula $S_\mu(z)=\mathcal L(1/2+\sqrt z)/\sqrt z$ gives
+$$
+ S_\mu(z)=\frac{L(z)}{4\sqrt z}+O(z^{-1}),\qquad
+ S'_\mu(z)=-\frac{L(z)-2}{8z^{3/2}}+O(z^{-2}).
+$$
+The logarithmic derivative of the Euler product and the Stirling estimates for the digamma and trigamma functions give the two bounds. Specifically $\mathcal L(s)=\tfrac12\log(s/(2\pi))+O(s^{-1})$ and $\mathcal L'(s)=1/(2s)+O(s^{-2})$ on the positive real axis as $s\to\infty$. At the critical point $X=S_\mu(z)/(-S'_\mu(z))-z=z(1+4/(L(z)-2))+O(\sqrt z/\log z)$. It follows first that $z/X\to1$, then that $z/X=1-4/\log X+O((\log X)^{-2})$. Taking the positive square root gives the stated width. [Digamma asymptotics](https://dlmf.nist.gov/5.11.E2) · [Trigamma asymptotics](https://dlmf.nist.gov/5.15.E8)
+
+### A finite signed spectrum needs one reading per squared ordinate {#ou-native-signed-finite-widths}
+
+Fix a finite even spectrum with $n$ known distinct positions $x_i>a$ and positive total weights $w_i$, normalized to sum to one. Assume the tangent success factor $P_*>0$ is known. The signed readout determines the split of those totals from any $n$ distinct positive widths. Fewer fixed widths cannot recover the split throughout any open set with both signs present at every position.
+
+For $z=b^2$, write $L(z)=Q_+(b)-Q_-(b)$, $D(z)=\prod_{i=1}^n(z+x_i)$, and $d_i=w_i^+-w_i^-$. The polynomial
+$$
+ F(z)=\frac{D(z)S_\mu(z)}{P_*}L(z)
+$$
+has degree at most $n-1$ by the signed resolvent formula. Interpolate $F$ at the $n$ sampled points and evaluate it at $-x_i$. This gives
+$$
+ d_i=\frac{F(-x_i)}{u_{x_i}\prod_{k\ne i}(x_k-x_i)} .
+$$
+The denominator is nonzero because the positions are distinct and $u_{x_i}>0$. The two signed weights are $(w_i\pm d_i)/2$. With fewer widths, the map from the $n$ differences to the observed values is linear of rank below $n$. Any nonzero null direction permits a sufficiently small perturbation of every split with $|d_i|<w_i$.
+
+For a per-reading error at most $\eta$ in $L(z_j)$, let $\ell_j(z)$ be the Lagrange basis polynomial for the $j$th point. The estimate obtained by the same interpolation has
+$$
+ |\widehat d_i-d_i|
+ \le \frac{\eta\sum_{j=1}^n |\ell_j(-x_i)|D(z_j)S_\mu(z_j)}
+ {P_*u_{x_i}\prod_{k\ne i}|x_k-x_i|}.
+$$
+This is the exact worst case for the unconstrained linear estimate under independent bounded readout errors, since the signs of the errors can align the summands for coordinate $i$. The even spectrum and $P_*$ are held fixed in this bound.
+
+### The trial count for a high signed asymmetry {#ou-native-signed-asymmetry-trials}
+
+Consider repeated signed first-success experiments. Each trial returns $Y=+1,-1$, or $0$, with $0$ denoting failure at the fixed budget. The positive bandwidth can be chosen from all previous trial outcomes. Compare the symmetric zeta split with an alternative that changes the signed weight difference at the specified squared ordinate $X$ by a known admissible nonzero amount $d$ and keeps all the total weights. For either hypothesis, each chosen width supplies a fresh independent preparation. To make both error probabilities at most $1/4$, the necessary and sufficient order of the number of trials as $X\to\infty$ is
+$$
+ \frac{X^2(\log X)^2}{P_*d^2}.
+$$
+
+At a width $b$, let $q=Q_+(b)+Q_-(b)$ and denote by $\delta$ the change in $Q_+(b)-Q_-(b)$. The two outcome laws on $(+1,-1,0)$ are $(q/2,q/2,1-q)$ and $((q+\delta)/2,(q-\delta)/2,1-q)$. Their relative entropy, in the direction from the alternative to the symmetric law, is at most the chi-squared divergence $\delta^2/q$. The same bound applies conditional on any past transcript and on the next selected width. The chain rule shows that $N$ trials have total relative entropy at most $N\sup_b\delta^2/q$, including when the width policy has independent randomization.
+
+The success probability satisfies $q\ge P_*/2$ at every width. At $b=\sqrt X$, the ratio $R_1(X)$ tends to zero, so $q\sim P_*/2$. The sharp all-width signal estimate and the matching signal at $b=\sqrt X$ therefore give
+$$
+ \sup_{b>0}\frac{\delta^2}{q}\sim\frac{8P_*d^2}{X^2(\log X)^2}.
+$$
+If both testing errors are at most $1/4$, the decision event forces total variation at least $1/2$ between the transcript laws. Pinsker's inequality then requires entropy at least $1/2$, yielding the lower bound on $N$.
+
+For the upper bound, fix $b=\sqrt X$ throughout and choose the alternative when $\delta\overline Y\ge\delta^2/2$, with $\overline Y$ the sample mean. Under either hypothesis, $\mathbb E Y^2=q$, so the variance of the empirical mean is at most $q/N$. Chebyshev's inequality bounds each error by $4q/(N\delta^2)$. Thus $N=\lceil16q/\delta^2\rceil$ suffices, and the matching order follows.
+
+### Retaining the decoded qubits preserves the trial-complexity order {#ou-native-signed-coherent-trials}
+
+Allow the observer to retain the successful decoded qubits from the first-success experiment in quantum memory. Each trial returns only the failure flag or the decoded phase qubit after passing both tests. The observer can choose each width using a measurement on the memory, keep the remaining memory, and make a final collective measurement. The number of trials needed to distinguish the two signed laws with both errors at most $1/4$ still has order $X^2(\log X)^2/(P_*d^2)$.
+
+At a width $b$, put $v=R_1(b^2)$ and let $t=d\,u_X/[(X+b^2)S_\mu(b^2)]$. The symmetric and alternative output states agree on the failure block. Their unnormalized success blocks are
+$$
+ \frac{P_*}{2}\begin{pmatrix}1&0\\0&v\end{pmatrix},\qquad
+ \frac{P_*}{2}\begin{pmatrix}1&t\\t&v\end{pmatrix}.
+$$
+This follows by averaging the rank-one decoded phase states, with the flag probability canceling their normalization as in the signed readout. The trace of either block is $q=P_*(1+v)/2$. Positivity gives $t^2\le v$.
+
+Use root fidelity $F(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$. For the normalized success blocks its square equals $(1+v^2+2\sqrt{v(v-t^2)})/(1+v)^2$. Indeed for a positive two-by-two matrix the square of the trace of its square root is its trace plus twice the square root of its determinant. The deficit from one in this square is at most $2t^2/(1+v)^2$, by $1-\sqrt{1-y}\le y$ for $0\le y\le1$. Root fidelity of block diagonal states with a common block decomposition sums the block contributions. Thus the fidelity deficit of the full output is at most $P_*t^2$ at every width.
+
+Let $\eta=\sup_b P_*t(b)^2$. Before a new trial, the observer's choice of width and retained memory is a common quantum instrument, so it cannot decrease fidelity. With the chosen width stored as a classical label, appending the new trial output multiplies each labeled block's fidelity contribution by its conditional output fidelity, which is at least $1-\eta$. The same block formula for classical outcomes with a density is an integral of the contributions against a common dominating measure. Discarding the width label also cannot decrease fidelity. Starting with the same memory under both hypotheses, induction gives fidelity at least $(1-\eta)^N$ after $N$ trials. The trace distance is at most $\sqrt{2N\eta}$ by the fidelity–trace-distance inequality. Two errors at most $1/4$ require trace distance at least $1/2$, so $N\ge1/(8\eta)$. Here $\eta\sim4P_*d^2/[X^2(\log X)^2]$ by the all-width signal estimate. The observer can attain the matching order by measuring each decoded qubit in the registered Pauli basis and using the preceding fixed-width test. [Watrous, Theorem 3.33](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf)
+
+### Cancellation between nearby signed spectral changes {#ou-native-signed-cluster-trials}
+
+Fix a number $k\ge1$ of distinct squared ordinates $x_1<\cdots<x_k$ with $x_i/X\to1$ as $X\to\infty$. Keep the even zeta law and compare its symmetric split with an alternative whose only signed changes are $d_i$ at these atoms. There are choices of the $d_i$ for which the signal decays as an inverse product of $k$ resolvent denominators. For these choices the best bandwidth is asymptotic to $\sqrt{X/(2k-1)}$.
+
+In fact take a nonzero real $c=c_X$ and choose
+$$
+ u_{x_i}d_i=\frac{c}{\prod_{j\ne i}(x_j-x_i)} .
+$$
+The magnitudes can always be made admissible by decreasing $|c|$ so that $|d_i|\le\mu(\{x_i\})$ for every $i$. With $z=b^2$, partial fractions give the change in the signed resolvent ratio as
+$$
+ t(z)=\frac{1}{S_\mu(z)}\sum_{i=1}^k\frac{u_{x_i}d_i}{x_i+z}
+     =\frac{c}{S_\mu(z)\prod_{i=1}^k(x_i+z)} .
+$$
+Indeed both rational functions before division by $S_\mu$ have the same residues at $-x_i$ and tend to zero at infinity. The signed outcome probability difference is $P_*t(z)$.
+
+For $z=rX$ with $r$ in a compact positive interval, the denominator in $t$ divided by $X^{k-1/2}\log X$ tends uniformly to $(1+r)^k/(4\sqrt r)$. Its unique minimum is at $r=1/(2k-1)$. For $z\le X/K$ the denominator is at least $S_\mu(X/K)\prod_i x_i$, with normalized lower limit $\sqrt K/4$ as $X\to\infty$ for fixed $K$. For $z\ge KX$ it is at least $z^k S_\mu(z)$, with normalized lower limit at least $K^{k-1/2}/4$ uniformly there. Taking $K$ large enough forces any asymptotically maximizing widths into a compact positive interval of $z/X$. Uniform convergence and the unique minimum then give the stated bandwidth and
+$$
+ \sup_{z>0}|t(z)|\sim
+ \frac{4|c|}{X^{k-1/2}\log X}\,
+ \frac{(2k-1)^{k-1/2}}{(2k)^k} .
+$$
+
+The two output laws still have equal success probability $q$, between $P_*/2$ and $P_*$. The classical trial lower bound applies with the changed difference $P_*t(z)$, and the same empirical-mean upper bound applies at $z=X/(2k-1)$. The coherent-output lower bound also applies because the alternative still changes only the off-diagonal entries of the success block, with normalized off-diagonal value $t(z)/(1+R_1(z))$. Thus, for the two specified hypotheses and both error probabilities at most $1/4$, the necessary and sufficient trial order in either experiment is $X^{2k-1}(\log X)^2/(P_*c^2)$.
+
+If $x_1=X$ and each $x_i-X$ for $i>1$ is comparable to a scale $h=o(X)$, fixing the first signed change to be $d$ gives $c=d\,u_X\prod_{j>1}(x_j-X)$. When the resulting changes are admissible, the trial order is $X^{2k}(\log X)^2/(P_*d^2h^{2k-2})$ for fixed $k$. The formula for $k=1$ uses the empty product and gives the isolated-ordinate result.
+
+### Detection with an unknown signed change inside a known cluster {#ou-native-signed-cluster-minimax}
+
+Let $k\ge2$ be fixed. Suppose the even zeta law and the target cluster $x_i=X+h\lambda_i$ are known. Assume $h>0$, $h=o(X)$, and $0=\lambda_1<\cdots<\lambda_k\le L$ with successive gaps bounded below by a fixed $\ell>0$. The alternative may change the sign split only at these cluster atoms, using nonnegative real weights. Require $\max_i|d_i|\ge d$ for a known $0<d\le\min_i\mu(\{x_i\})$. To attain both errors at most $1/4$ uniformly over that alternative class, the necessary and sufficient trial order is
+$$
+ \frac{X^{2k}(\log X)^2}{P_*d^2h^{2k-2}} .
+$$
+The lower bound applies to adaptive choices of positive widths with the filtered coherent output. The upper bound uses $k$ fixed widths and signed classical outcomes.
+
+For the lower bound, use the cancellation alternative of the preceding section and scale its changes to have maximum absolute value $d$. This is admissible by the upper bound on $d$. Since all pair separations in the fixed cluster are comparable to $h$ and $u_{x_i}\sim X^{-1/2}$ uniformly, its numerator $c$ has magnitude comparable to $dh^{k-1}/\sqrt X$. The trial lower bound for that specified pair is therefore the displayed order.
+
+To show that every alternative is detectable, write $a_i=u_{x_i}d_i$, $\epsilon=h/X$, and fix $k$ distinct positive numbers $r_j$ independent of $X$. Put $y=1+z/X$ and
+$$
+ B(y)=\prod_i(y+\epsilon\lambda_i),\qquad
+ A(y)=B(y)\sum_i\frac{a_i}{y+\epsilon\lambda_i} .
+$$
+Then $A$ has degree at most $k-1$ and
+$$
+ A(1+r_j)=B(1+r_j)X S_\mu(r_jX)t(r_jX),\qquad
+ A(-\epsilon\lambda_i)=a_i\epsilon^{k-1}\prod_{j\ne i}(\lambda_j-\lambda_i).
+$$
+The first identity uses the signed resolvent and the second follows by evaluation. Interpolation at the fixed points $1+r_j$ bounds $|A(-\epsilon\lambda_i)|$ by a constant times the largest sampled $|A(1+r_j)|$, uniformly for all these $\lambda_i$ as $\epsilon\to0$. The factors $B(1+r_j)$ are bounded and the product of gaps in the second identity is bounded below. Also $S_\mu(r_jX)$ is comparable to $\log X/\sqrt X$ and $\max_i|a_i|$ is at least a constant times $d/\sqrt X$. Combining the bounds, some width with $b_j^2=r_jX$ has $|t(r_jX)|\ge c_0 d h^{k-1}/(X^k\log X)$, for a positive constant $c_0$ depending only on the fixed design and cluster bounds.
+
+Take the same number of independent trials at each of those widths. Under either hypothesis, the outcomes have variance at most $P_*$, and under the null all signed means are zero. Under every alternative, at least one absolute signed mean is at least $P_*c_0dh^{k-1}/(X^k\log X)$. Reject the null when any sample mean has magnitude above half that value. Chebyshev's inequality and a union bound over the fixed $k$ widths give the stated upper order, including both signs of every change.
+
+### The sharp weakest signal in a coalescing cluster {#ou-native-signed-cluster-chebyshev}
+
+Fix $k\ge1$ and let the distinct cluster positions satisfy $x_i/X\to1$ as $X\to\infty$. Keep the even zeta law and allow nonnegative real signed weights. Define
+$$
+ D_i=u_{x_i}\prod_{j\ne i}|x_j-x_i|,\qquad D_{\min}=\min_i D_i,
+$$
+and take a known $0<d\le\min_i\mu(\{x_i\})$. Among changes supported on the cluster with $\max_i|d_i|\ge d$, the smallest possible maximum absolute signed-resolvent signal over all widths is
+$$
+ (1+o(1))\,\frac{2^{3-2k}dD_{\min}}{X^{k-1/2}\log X}.
+$$
+For the difference of observed outcome probabilities, multiply this expression by $P_*$. The same asymptotic minimum is already forced by the $k$ widths with $b_j^2/X=(1+\cos\theta_j)/(1-\cos\theta_j)$, where $\theta_j=(2j-1)\pi/(2k)$ for $1\le j\le k$.
+
+By scaling toward the symmetric null, it suffices to take $\max_i|d_i|=d$. Write the signed ratio as $t(z)=N(z)/(S_\mu(z)\prod_i(z+x_i))$, where $N$ has degree at most $k-1$. Evaluating its defining partial fraction polynomial gives $|N(-x_i)|=D_i|d_i|$. Conversely every such polynomial gives the signed changes by this evaluation with the signed products of gaps, and these changes are admissible if their maximum is $d$. Set $p(r)=N(Xr)/(dD_{\min})$ and $w_X(r)=\log X/[\sqrt X S_\mu(Xr)\prod_i(r+x_i/X)]$. The normalized optimization is over polynomials with
+$$
+ \max_i\frac{D_{\min}}{D_i}|p(-x_i/X)|=1,\qquad
+ \text{objective }\sup_{r>0}w_X(r)|p(r)|.
+$$
+
+On compact positive $r$ intervals, $w_X(r)$ converges uniformly to $w(r)=4\sqrt r/(1+r)^k$. For polynomials with bounded coefficients the weighted tails are uniformly small. For $r\le1/K$, monotonicity of $S_\mu$ and $x_i/X\to1$ give a limiting upper bound $O(K^{-1/2})$. For $r\ge K$, use $S_\mu(Xr)\ge(1-o(1))\log(Xr)/(4\sqrt{Xr})$ uniformly there and $|p(r)|=O(r^{k-1})$ to obtain the same upper bound. The constraint for a fixed $p$ with $|p(-1)|=1$ approaches one, since all the evaluation points tend to $-1$, all weight ratios are at most one, and at least one equals one. Rescaling such a polynomial gives an admissible upper bound. Conversely, a bounded objective even at the $k$ specified widths bounds all polynomial coefficients by interpolation. Every subsequential limit then has $|p(-1)|=1$ by the same evaluation argument. It suffices to solve the limiting extremal problem with that constraint, both on the full axis and at the $k$ specified points.
+
+Use $y=(r-1)/(r+1)$ and $q(y)=(1-y)^{k-1}p((1+y)/(1-y))$. This gives a polynomial whose leading coefficient is $(-1)^{k-1}p(-1)$ and $w(r)|p(r)|=2^{2-k}\sqrt{1-y^2}|q(y)|$. After fixing the overall sign, take the monic polynomial $q_*(y)=2^{1-k}U_{k-1}(y)$, with $U_j$ the Chebyshev polynomial of the second kind. Since $\sin\theta\,U_{k-1}(\cos\theta)=\sin(k\theta)$, its weighted maximum is $2^{1-k}$. The values alternate at the $k$ points $y_j=\cos\theta_j$. A monic competitor smaller at all those points would differ from $q_*$ by a polynomial of degree at most $k-2$ with at least $k-1$ sign changes. This is impossible, including the constant case $k=1$. Multiplying by $2^{2-k}$ gives the sharp factor $2^{3-2k}$.
+
+### Equal allocation at the Chebyshev widths {#ou-native-signed-cluster-optimal-design}
+
+In the same coalescing-cluster model, let a width design be a probability law $\nu$ on positive widths. Write $q(b)$ for the common success probability and $\delta(b)=P_*t(b^2)$ for the signed signal. The one-trial chi-squared divergence from the symmetric output law at width $b$ is $\delta(b)^2/q(b)$. The largest worst-case average divergence over width designs has the asymptotic value
+$$
+ \sup_\nu\inf_{\max_i|d_i|\ge d}\int\frac{\delta(b)^2}{q(b)}\,d\nu(b)
+ \sim \frac{2^{7-4k}P_*d^2D_{\min}^2}{X^{2k-1}(\log X)^2}.
+$$
+The competing displacements are admissible and supported on the known cluster. The equal design on the $k$ widths of the preceding section attains this value asymptotically.
+
+For the upper bound, use the admissible Chebyshev polynomial of the preceding proof to choose one displacement. Its maximum normalized amplitude is $2^{3-2k}+o(1)$ on the whole positive axis. Since $q(b)\ge P_*/2$ for every $b$, the displayed quantity is at most $2P_*$ times the square of that displacement's maximum signed-resolvent amplitude. This gives the stated upper coefficient.
+
+For the equal design, normalize the numerator polynomial as in the preceding section. At each chosen width $q(b_j)\to P_*/2$, and $w_X(r_j)\to w(r_j)>0$. A sequence of bounded normalized mean-square objectives therefore has bounded polynomial coefficients by interpolation at the $k$ fixed points. Every subsequential limit has $|p(-1)|=1$. As before, the change of variables gives a monic $q_0(y)$ after fixing an overall sign. At the nodes $y_j=\cos\theta_j$, set $v_j=\sin\theta_j$. The leading coefficient from the Lagrange interpolation formula satisfies
+$$
+ 1=\sum_{j=1}^k\frac{q_0(y_j)}{\prod_{\ell\ne j}(y_j-y_\ell)}
+   =\frac{2^{k-1}}{k}\sum_{j=1}^k(-1)^{j-1}v_jq_0(y_j).
+$$
+To check the second equality, the node polynomial is $2^{1-k}T_k$, for $T_k$ the Chebyshev polynomial of the first kind. Its derivative at $y_j$ is $2^{1-k}k(-1)^{j-1}/v_j$. Cauchy–Schwarz gives $k^{-1}\sum_j(v_jq_0(y_j))^2\ge 2^{2-2k}$, with equality for $2^{1-k}U_{k-1}$. The square of the conversion factor $2^{2-k}$ then gives the normalized mean-square lower bound $2^{6-4k}$. Restoring $2P_*$ and the spectral scale proves the claim. The same upper-bound argument also covers designs whose sampling law depends on $X$.
+
+### Signed spectrum with an unknown common phase frame {#ou-native-signed-observer-frame}
+
+Suppose an unknown fixed qubit unitary acts on all decoded phase states before measurement. The total success curve and two orthogonal Pauli readings still recover the split of every squared spectral mass up to a common reflection of the signs, provided the limiting decoded Bloch axis has a nonzero component normal to the two measured axes. The condition is sharp for recovery across the entire class of admissible signed laws and unknown frames.
+
+Let $n,m$ be the images in the observer's Bloch coordinates of the decoded computational axis and the decoded Pauli $X$ axis. They are unit and orthogonal. On the two axes, measured in separate trials at the same width, the conditional success reading is the projection onto their plane $E$ of
+$$
+ \frac{1-v(z)}{1+v(z)}n+\frac{2t(z)}{1+v(z)}m,
+ \qquad z=b^2,
+$$
+where $v=R_1$ and $t$ is the odd signed-resolvent ratio for the law. This follows from the success matrix with diagonal entries $1,v$ and off-diagonal entry $t$, divided by its trace $1+v$. The sum of the success outcomes gives the common total probability. By the even inverse, this determines $v$, the total squared spectrum up to scale, and the tangent factor $P_*$.
+
+Both $v(z)$ and $t(z)$ tend to zero as $z\to\infty$. In fact, under the width law the mass in every bounded set of $x$ tends to zero because $zS_\mu(z)\to\infty$, whereas $z/(x+z)\le1$. The coefficients $u_x^2$ and $u_x$ are bounded and tend to zero at large $x$. The odd weights are bounded in magnitude by the total weights, which gives the same bound for $t$. Thus exact data on any open interval determine $n_E$, the projection of $n$ onto $E$, by analytic continuation along positive widths and this limit.
+
+Subtract the known $n_E$ component and multiply the residual by $(1+v)/2$. Its curve is $t(z)m_E$. If $n$ has nonzero normal component, $m_E$ cannot vanish by orthogonality. A vanishing residual then says the split is symmetric. Otherwise choose a unit vector $e$ in the direction line of the residual. Put $m_E=\lambda e$, allowing a sign for $\lambda$. Orthogonality and unit norm give
+$$
+ |\lambda|=\left(1+\frac{(n_E\cdot e)^2}{1-\|n_E\|^2}\right)^{-1/2}.
+$$
+Indeed the normal components obey $n_\perp m_\perp=-\lambda(n_E\cdot e)$, with $n_\perp^2=1-\|n_E\|^2$. Recover $t$ up to the corresponding global sign, then apply the residue formula for the signed weights. Changing $m$ to $-m$ and reflecting all signs preserves the data. The frame change is a rotation by $\pi$ about $n$ and can be implemented by a fixed qubit unitary.
+
+When $n$ lies in $E$, choose $m$ normal to $E$. All odd ratios then give the same two readings as the symmetric split with that even law. With just one measured axis, the projection of $m$ on it can likewise be zero for any limiting reading of $n$, by choosing a unit $m$ perpendicular to both $n$ and the measured axis. Hence a single fixed Pauli reading cannot resolve the signed law over the full frame class.
+
+### The angular cost of a projected phase reading {#ou-native-signed-observer-metric}
+
+In the two-axis model, let $a=n_E$, $\gamma=\sqrt{1-\|a\|^2}>0$, and let $R(z)=t(z)m_E$ be the centered residual. Then
+$$
+ |t(z)|=F_a(R(z)),\qquad
+ F_a(R)=\sqrt{\|R\|^2+\frac{(a\cdot R)^2}{1-\|a\|^2}}.
+$$
+Indeed orthogonality supplies the unobserved normal component of $t(z)m$ as $-a\cdot R(z)/n_\perp$. This recovers the amplitude directly without choosing a direction from a nonzero residual. Exact amplitudes on an open interval determine the analytic signed ratio up to one global sign. If two real analytic ratios have the same amplitude, the product of their difference and sum vanishes identically. A nonzero factor is nonzero on an open interval, forcing the other to vanish identically by the identity theorem.
+
+For a known $a$, an error at most $\eta_R$ in the residual changes the recovered amplitude by at most $\eta_R/\gamma$. To see this, $F_a$ is the norm of the linear map $R\mapsto(R,a\cdot R/\gamma)$ with operator norm $1/\gamma$. The bound is optimal over frames with this projection of $n$. A unit vector $m$ perpendicular to $n$ can have $m_E$ parallel to $a$ with norm $\gamma$, or any in-plane direction with norm one when $a=0$. At any fixed width, two positive signed ratios separated by $2\eta_R/\gamma$ then have residuals separated by $2\eta_R$. They are feasible for sufficiently small $\eta_R$ by varying one signed split within its interior. The midpoint of their residuals forces error at least $\eta_R/\gamma$ on one of the two amplitudes.
+
+If the projected limit itself has error at most $\eta_a\le\gamma^2/4$, let $\widehat a$ and $\widehat R$ denote the measured values. The estimated amplitude satisfies
+$$
+ |F_{\widehat a}(\widehat R)-F_a(R)|
+ \le \frac{2\eta_R}{\gamma}+\frac{8\|R\|\eta_a}{\gamma^3}.
+$$
+Along the segment from $a$ to $\widehat a$, the squared missing component is at least $\gamma^2/4$, by $2\eta_a+\eta_a^2\le3\gamma^2/4$. On this segment the derivative of $a\mapsto a/\sqrt{1-\|a\|^2}$ has norm at most $8/\gamma^3$. Apply the reverse triangle inequality to the lifted Euclidean vectors to get the bound. The two errors here are errors in the projected limit and the centered residual supplied to the formula.
+
+### Finite spectra and limited-bandwidth calibration {#ou-native-signed-observer-finite-ambiguity}
+
+With an unknown frame and two Pauli axes, the infinite-mass assumption for exact recovery has an observable consequence. On any fixed finite even spectrum there are distinct sign splits and distinct frames, both with nonzero normal component on the decoded computational axis, giving identical total success and two-axis curves at every bandwidth. For the infinite zeta spectrum, the same construction gives an ambiguity of order $L^{-1/2}$ in a low atom's signed weight with readings within $O((\log L)/L)$ of one another on any fixed bounded bandwidth interval.
+
+Let $E$ have orthonormal coordinates $e_1,e_2$ and normal $e_3$. Begin with the symmetric split, $n=e_3$ and $m=e_1$. Its conditional reading in $E$ is zero. For an angle $\theta$ choose another orthonormal pair
+$$
+ n'=\sin\theta\,e_1+\cos\theta\,e_3,\qquad
+ m'=\cos\theta\,e_1-\sin\theta\,e_3 .
+$$
+At each selected atom $x$ of total weight $w_x$, prescribe the signed weight difference
+$$
+ d'_x=-\frac{w_x(1-u_x^2)}{2u_x}\tan\theta .
+$$
+If every atom is selected, the signed ratio is $t'=-(1-v)\tan\theta/2$. Inserting this into the two-axis formula gives the same zero reading at every width. The success curve is unchanged because each total weight is unchanged. For finite support, any sufficiently small nonzero $\theta$ makes every $|d'_x|\le w_x$. Both frames are allowed and a global sign reflection of the symmetric split is still symmetric, so the examples give genuine ambiguity.
+
+For the infinite zeta law take only the atoms $x\le L$, and choose $\tan\theta=u_L=\sqrt L/(L+a)$. Since $u_x$ is decreasing for $x>a$, the changes on these atoms have magnitude at most $w_x/2$. Leave the other splits symmetric. The reading along $e_1$ is then
+$$
+ \frac{\sin\theta}{(1+v(z))S_\mu(z)}
+ \sum_{x>L}\frac{w_x(1-u_x^2)}{x+z},
+$$
+and the reading along $e_2$ is zero. On $0<b\le B$ the transform satisfies $S_\mu(z)\ge S_\mu(B^2)>0$. The zeta zero count gives $\sum_{x>L}w_x/x=O((\log L)/\sqrt L)$ by dyadic summation. Since $\sin\theta\sim L^{-1/2}$, the displayed reading is uniformly $O((\log L)/L)$ there. At every fixed atom the signed weight difference instead has magnitude asymptotic to $w_x(1-u_x^2)/(2u_x\sqrt L)>0$. The total success curve again agrees exactly. This gives the stated quantitative ambiguity for bounded-bandwidth observations.
+
+### The bandwidth that exposes a calibration cutoff {#ou-native-signed-observer-cutoff-scale}
+
+Use the infinite-zeta example of two different frames and sign splits from the preceding section. Write $D_L(b)$ for the difference of their conditional means on the first Pauli axis, taking $\theta=\arctan u_L$. This difference is nonnegative and increases with bandwidth. For fixed $r>0$,
+$$
+ \sqrt L\,D_L(\sqrt{rL})\longrightarrow \frac{2}{\pi}\arctan\sqrt r .
+$$
+Consequently the same limit gives the maximum discrepancy with bandwidth at most $\sqrt{rL}$. The limit varies from zero to one as $r$ varies from zero to infinity.
+
+Indeed $D_L(b)/\sin\theta$ is the expectation of $\mathbf 1_{x>L}(1-u_x^2)/(1+u_x^2)$ under the weights proportional to $w_x(1+u_x^2)/(x+b^2)$. This function of $x$ is nondecreasing since $u_x$ decreases on the support. The likelihood ratio from a smaller width to a larger width increases in $x$, giving monotonicity by the two-copy covariance identity.
+
+For the limit, the signed square-counting function satisfies $N(y)\sim\sqrt y\log y/(2\pi)$ by the Riemann–von Mangoldt formula with both signs counted. Thus $\mu(L\,ds)/(\sqrt L\log L)$ converges on bounded positive intervals to $(4\pi)^{-1}s^{-1/2}\,ds$. To use the kernel $(s+r)^{-1}$ on $s>1$, first integrate over $(1,A]$ for $A>1$, where the limiting measure has no atoms at the endpoints. Beyond $A$, the integral is bounded by a constant times $(1+\log A)/\sqrt A$, uniformly for large $L$, by the counting bound and dyadic summation. On $x>L$ the factor $1-u_x^2$ tends uniformly to one. These bounds give
+$$
+ \frac{\sqrt L}{\log L}\sum_{x>L}\frac{w_x(1-u_x^2)}{x+rL}
+ \longrightarrow \frac1{4\pi}\int_1^\infty\frac{s^{-1/2}\,ds}{s+r}
+ =\frac{\arctan\sqrt r}{2\pi\sqrt r}.
+$$
+Also $(\sqrt L/\log L)S_\mu(rL)\to1/(4\sqrt r)$ by the real-axis resolvent asymptotic, $v(rL)\to0$, and $\sqrt L\sin\theta\to1$. Substitution into the conditional mean in the preceding section gives the claimed limit.
+
+### Optimal Pauli directions in a calibrated plane {#ou-native-signed-observer-angular-design}
+
+Fix one width in the unknown-frame model. Suppose the projected decoded computational axis $a=n_E$ has been calibrated and $\gamma^2=1-\|a\|^2>0$. The observer may randomize the Pauli direction within $E$ and records the selected direction as part of the outcome. Compare a symmetric split with a specified nonzero signed ratio $t$ at this width. The phase frame may put the decoded Pauli $X$ axis at any unit $m\perp n$. An optimal design maximizing the worst-case one-trial chi-squared divergence uses the direction parallel to $a$ with probability $1/(1+\kappa)$ and its perpendicular with probability $\kappa/(1+\kappa)$, where
+$$
+ \alpha=\frac{1-v}{1+v},\qquad
+ \kappa=\frac{\gamma^2}{1-\alpha^2(1-\gamma^2)} ,\qquad v=R_1(b^2).
+$$
+Its worst-case divergence is $[2P_*t^2/(1+v)]\kappa/(1+\kappa)$. When $a=0$, use any orthogonal pair with equal probabilities. For every fixed $\gamma>0$, the factor $\kappa/(1+\kappa)$ tends to $1/2$ as $v$ tends to zero.
+
+At a unit direction $e\in E$, the common success probability is $q=P_*(1+v)/2$. The conditional null mean is $\alpha(e\cdot a)$, and the alternative adds $2t(e\cdot m_E)/(1+v)$. The failure probability agrees exactly. Computing the chi-squared divergence on the two success outcomes gives
+$$
+ \frac{2P_*t^2}{1+v}\frac{(e\cdot m_E)^2}{1-\alpha^2(e\cdot a)^2}.
+$$
+Because the selected direction is recorded with the same probability under both hypotheses, averaging this expression gives the divergence of the joint record.
+
+Put $C=I_E-aa^{\mathsf T}$ and $D=I_E-\alpha^2aa^{\mathsf T}$. The angular metric of the preceding section gives $m_E=C^{1/2}u$ for a unit $u\in E$. Every unit $u$ occurs because the resulting $m_E$ lifts uniquely to the unit $m\perp n$ by its normal component. If $w_e=C^{1/2}e/(e^{\mathsf T}De)^{1/2}$, the frame-dependent part of the average divergence is $u^{\mathsf T}Mu$ for $M=\mathbb E_e[w_ew_e^{\mathsf T}]$. The matrix $K=C^{1/2}D^{-1}C^{1/2}$ has eigenvalues $\kappa,1$ in the parallel and perpendicular directions. The identity $w_e^{\mathsf T}K^{-1}w_e=1$ gives $\operatorname{tr}(K^{-1}M)=1$. Therefore the smallest eigenvalue of $M$ is at most $1/\operatorname{tr}(K^{-1})=\kappa/(1+\kappa)$. With the stated two-point probabilities, the two diagonal entries of $M$ are both $\kappa/(1+\kappa)$, attaining the bound.
+
+### Joint design of bandwidth and observation direction {#ou-native-signed-joint-width-angle-design}
+
+Keep the coalescing-cluster model and let the calibrated phase plane have a fixed $\gamma>0$. The signed changes and the decoded direction within the unknown frame are both adversarial. At each shot the observer draws and records a positive width and a Pauli direction in the plane. The best worst-case average one-trial chi-squared divergence, from the alternative to the symmetric law, satisfies
+$$
+ \sup_{\nu}\inf_{\substack{\max_i|d_i|\ge d\\ m\perp n,\ \|m\|=1}}
+ \int\chi^2_{b,e}\,d\nu(b,e)
+ \sim\frac{2^{6-4k}P_*d^2D_{\min}^2}{X^{2k-1}(\log X)^2}.
+$$
+Here widths and directions may be dependent in the design. Equal allocation to the $k$ Chebyshev widths, with equal allocation to the two axes parallel and perpendicular to $a=n_E$ at each width, attains the value asymptotically. When $a=0$ any orthogonal pair in the plane suffices.
+
+For the upper bound, choose the least-favorable Chebyshev displacement from the width-only design. In the angular formula write $m_E=C^{1/2}u$ for a unit $u$, and average the resulting divergence over a uniform $u$ in the plane. With $w_e=C^{1/2}e/(e^{\mathsf T}De)^{1/2}$, this replaces $(u\cdot w_e)^2$ by $\|w_e\|^2/2\le1/2$, since $C\preceq D$. The smallest value over $u$ is at most that average, for any joint design. Also $2P_*/(1+v)\le2P_*$. The Chebyshev displacement has normalized maximum amplitude $2^{3-2k}+o(1)$ on the whole positive axis. Combining gives the upper coefficient $P_* (2^{3-2k})^2$ on the squared spectral scale.
+
+For the lower bound, at each Chebyshev width let $M_j$ be the angular matrix of the equal two-axis design. Its eigenvalues are $1/2$ and $\kappa_j/2$, where $\kappa_j$ uses $v$ at that width. Each selected squared width is a fixed positive multiple of $X$, so $v\to0$ and $\kappa_j\to1$ at all $k$ widths. Thus each $M_j\succeq (1-o(1))I_E/2$ uniformly over the common unknown direction. The mean square of the normalized signed ratios at those widths is at least $2^{6-4k}+o(1)$ by the Chebyshev quadratic design result. Restoring the squared spectral scale and $2P_*/(1+v)$ proves the lower bound with the same constant.
+
+### Joint design near an edge-on phase frame {#ou-native-signed-joint-angular-crossover}
+
+Suppose the calibrated normal projection shrinks with the cluster scale, with $\gamma_X^2\sqrt X\log X\to g\in(0,\infty)$. Let $C_1=\int u_x^2\,d\mu(x)$, $A_X=dD_{\min}/(X^{k-1/2}\log X)$, and define
+$$
+ \begin{aligned}
+ w(r)&=\frac{4\sqrt r}{(1+r)^k}, & K_g(r)&=\frac{g\sqrt r}{g\sqrt r+16C_1},\\
+ J_g&=\inf_{\deg p\le k-1,\ |p(-1)|=1}\sup_{r>0} K_g(r)w(r)^2p(r)^2,
+ & J_\infty&=2^{6-4k}.
+ \end{aligned}
+$$
+The asymptotically optimal worst-case divergence in the joint design of widths and Pauli directions is
+$$
+ 2P_*A_X^2\left(\frac{J_g J_\infty}{J_g+J_\infty}+o(1)\right).
+$$
+The limiting fraction of shots parallel to the projected computational axis is $J_\infty/(J_g+J_\infty)$. The remaining shots can use the unweighted Chebyshev widths perpendicular to the axis. Parallel measurements use the weighted polynomial problem defining $J_g$.
+
+At each width reflect the chosen plane direction across the projected computational axis and average with the original design. The two designs have the same minimax value by reflecting the unknown direction, and averaging preserves or raises that value. The angular covariance matrix at each width is then diagonal. For a unit $e$ with coordinates $e_\parallel,e_\perp$, its reflection-averaged squared components in the angular matrix are $\kappa\lambda,1-\lambda$, where $\lambda=D_{\parallel\parallel}e_\parallel^2/(e^{\mathsf T}De)$. They can be produced by the parallel and perpendicular directions with probabilities $\lambda,1-\lambda$. Thus it suffices to allocate shots between two scalar width designs. For a fixed signed displacement the worst common angular direction takes the smaller of the two integrated diagonal entries. Taking the infimum over displacements commutes with this minimum. If the optimal normalized scalar values in the two directions are $J_{X,\parallel},J_{X,\perp}$, allocating a fraction $\pi$ in parallel gives the optimal value $\min(\pi J_{X,\parallel},(1-\pi)J_{X,\perp})$. Maximizing over $\pi$ gives the stated harmonic combination once the scalar limits are known.
+
+For $z=rX$ on compact positive $r$ intervals, $v(z)\sim4C_1/(\sqrt z\log z)$ uniformly by dominated convergence in $z\int u_x^2/(x+z)\,d\mu(x)$ and the resolvent asymptotic. Since $1-\alpha^2=4v/(1+v)^2$, the finite-width $\kappa$ tends uniformly there to $K_g(r)$. The perpendicular weight $w_X/\sqrt{1+v}$ tends to $w$, and the parallel weight adds $\sqrt\kappa$. Both keep the tail control for bounded polynomial coefficients proved for $w_X$. The perpendicular scalar value tends to $J_\infty$.
+
+For the parallel value, the same fractional-linear change of variables turns the limiting problem into minimizing the supremum of a monic polynomial of degree $k-1$ with continuous weight $W(y)=2^{2-k}\sqrt{1-y^2}\sqrt{K_g((1+y)/(1-y))}$ on $[-1,1]$. It is positive inside and zero at the endpoints. Interpolation at fixed interior points bounds the coefficients on each bounded sublevel set and gives a positive minimum. Its weighted extrema alternate at $k$ interior points. For $k=1$ an interior maximizer suffices. Otherwise the two signs on the compact extremal set, separated by a positive distance, can be grouped into fewer than $k$ consecutive alternating runs. A polynomial with one root in each gap between runs, and a suitable overall sign, has degree at most $k-2$ and agrees in sign with the minimizer on the extremal set. Subtracting a small positive multiple reduces the maximum by compactness and contradicts minimality.
+
+Let $y_j$ be $k$ such points, $D_j=\prod_{i\ne j}(y_j-y_i)$, and $h_j=(W(y_j)|D_j|)^{-1}$. The leading-coefficient interpolation identity for the minimizing monic polynomial gives $\sum_j h_j=1/\sqrt{J_g}$, because the signs of its extremal values agree with those of $D_j$. For any monic competitor the same identity and weighted Cauchy–Schwarz give a mean square at least $J_g$ with probabilities proportional to $h_j$. This proves the parallel limiting scalar design. For the finite-$X$ lower bound, these $k$ fixed scaled points give bounded coefficients for each near-minimizer, and every subsequential limit satisfies $|p(-1)|=1$ as in the coalescing-cluster proof. The limiting extremal polynomial, scaled to the finite-$X$ constraint, gives a matching whole-axis upper bound by the uniform tails. Thus $J_{X,\parallel}\to J_g$, completing the joint limit.
