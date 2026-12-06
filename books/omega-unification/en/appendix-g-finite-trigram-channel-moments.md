@@ -868,3 +868,82 @@ $$
 \ \ge\ 4\sigma^2+4\operatorname{dist}(\mu,\tfrac12\mathbb Z)^2.
 $$
 Use the centered input $e^{-i\theta/2}\psi(\theta)$, whose inner product with its derivative vanishes and whose squared derivative norm is $1/4$. Purify the phase-independent instruments and keep the recorded branches orthogonal. The total squared derivative norm is unchanged by a common isometry and increases by exactly $\Pr_\theta(T>k)/4$ when appending the centered copy on continuing branches. The environment-valued amplitude of a stopped branch at step $n$ factors as $e^{-i\mu\theta}F(z)$ tensored with $g_n(z)e^{i(\mu-n/2)\theta}$, with $g_n$ a vector polynomial of degree at most $n-D$. The centered target has derivative squared norm $\sigma^2$ and zero derivative inner product, so the stopped derivative energy splits into $\sigma^2$ times its probability plus the environment derivative energy. All continuing energy is nonnegative. Integrating the inequality at a finite horizon and using Fourier orthogonality for the environment multiplier gives the first bound after monotone summation in the horizon. Since $b$ and $n$ are integers, its lattice term gives the second. Attainment of $4\sigma^2$ in the full-circle problem requires $\mu\in\tfrac12\mathbb Z$ and each nonzero $w_{n,b}$ to have $b=n/2-\mu$ with $0\le b\le n-D$. These constraints depend on both the charge center and the primitive degree.
+
+## Exact uniform-charge synthesis {#ou-hopf-uniform-charge-synthesis}
+
+`MODEL / ARGUED` For an integer $m\ge1$, define the pure finite-charge target
+$$
+\eta_m(\theta)=m^{-1/2}\sum_{k=0}^{m-1}e^{ik\theta}|k\rangle,
+$$
+with mutually orthogonal charge vectors. From the same-occurrence equatorial copies, its exact optimal pointwise expected copy cost on the actual RH support is
+$$
+\inf\mathbb E_\theta T=\frac{m^2-1}{3}.
+$$
+There is a single stopped protocol which simultaneously attains every finite-budget uniform-success optimum and this cost. At budget $N$, with $B_N$ binomial $(N,1/2)$, the optimum is
+$$
+P_N=m\min_{r\bmod m}\Pr(B_N\equiv r\pmod m).
+$$
+The finite-budget optimum here is for constant success on the actual support or for the full-circle worst case. The pointwise expected-cost conclusion also allows variable success on the actual support.
+
+For the converse, the primitive polynomial argument applies with $D=m-1$ and charge probabilities $q_k=1/m$ for $0\le k\le D$. Every stopped finite success map is exact on the entire circle by the same Laurent-polynomial identity. Each shifted copy of the uniform charge distribution contributes equal mass to every residue modulo $m$. Summing the capacity constraints over one residue gives $P_N\le m\Pr(B_N\equiv r)$ for every $r$. For the expected-cost bound, the overlap deficit in the preceding stopped-fidelity proof is $1-|\langle\eta_m(\theta),\eta_m(\theta+\delta)\rangle|=\tfrac12 V\delta^2+o(\delta^2)$, where the variance of the uniform charge is $V=(m^2-1)/12$. For any finite $N$ the proof gives $s_N(\theta)4V\le\mathbb E_\theta\min(T,N)$. Almost-sure termination at an actual phase gives the stated lower bound.
+
+To attain both bounds, the case $m=1$ uses the known constant state. Otherwise first use $D$ copies. Center the charge at $D/2$ and use the known Dicke basis to obtain the vector with coefficients $\sqrt{r_x}e^{ix\theta}$ for $x=-D/2,-D/2+1,\ldots,D/2$, where $r_x=2^{-D}\binom D{x+D/2}$. The $r_x$ are symmetric and unimodal. On the continuing branch use the unnormalized masses $r_x$ at each subsequent test. Let $a=\min_x r_x$, the common endpoint mass of the interval. A charge-diagonal filter multiplies the coefficient at $x$ by $\sqrt{a/r_x}$ when $r_x>0$ and by zero otherwise. Its successful output has mass $ma$ and the exact uniform-charge ray. The complementary filter leaves masses $r_x-a$, still symmetric and unimodal, with endpoints zero.
+
+On failure append two fresh centered input copies. Compress every total-charge sector to one known vector. Within a sector all amplitudes have the same phase factor $e^{ix\theta}$, and their remaining coefficient vector is known from the preceding diagonal masses. A fixed isometry on the occupied vector of each sector therefore realizes the compression. The resulting masses are the convolution of the residual with the two-copy charge law $(1/4,1/2,1/4)$ at charges $-1,0,1$. They are again supported in the original $m$-site interval and are symmetric unimodal. Indeed a symmetric unimodal nonnegative sequence is a nonnegative sum of centered interval indicators, whose convolutions are symmetric unimodal by their overlap counts. The same test can be repeated. For a normalized conditional continuing state the filter ratios remain the same.
+
+After each test the continuing mass is supported strictly inside the original interval. It is dominated by the mass of the two-copy lazy walk killed at the endpoints, since the filter deletes all endpoint mass and can delete interior mass as well. In any block of $m$ two-copy increments the path of all positive increments exits the interior with probability at least $4^{-m}$. This proves a geometric tail bound for the continuing mass and almost-sure termination.
+
+At a budget $N$ equal to a test time, the active charge distribution misses at least one residue modulo $m$. Between tests, one extra copy enlarges its support to at most $m-1$ consecutive charge sites, again missing a residue. The original binomial charge distribution at $N$ is the sum of this active residual and all earlier success distributions convolved with their unused input charge distributions. This follows inductively from the mass splitting by each charge filter and the independent input convolutions, expressing all charges in the same uncentered $N$-copy lattice. Each successful uniform interval remains uniform modulo $m$ under further convolution. Thus every residue has mass at least $P_N/m$, and a missing active residue has mass exactly $P_N/m$. This is equality in the residue bound at every budget. Below $D$ the input itself misses a residue and success is zero.
+
+Finally track the centered second moment of the active unnormalized masses. The initial $D$ copies contribute $D/4$. Each appended centered copy increases the moment by one quarter times the active probability, since the fresh charge has mean zero and variance $1/4$. Each successful filter removes $V$ times its success probability. Consequently at a test horizon $N$,
+$$
+\frac14\mathbb E_\theta\min(T,N)=V\Pr_\theta(T\le N)+\sum_x x^2 r_x^{\rm rem}(N),
+$$
+where $r^{\rm rem}$ is the residual active mass after that test. Its second moment tends to zero by bounded charge support and the geometric mass bound. The limit proves $\mathbb E_\theta T=4V$. All filters and sector compressions use the known masses at the relevant deterministic test index. Only the supplied independent phase copies carry the unknown phase. At powers of two the same mean is also attained by independently producing the binary harmonics $1,2,\ldots,m/2$ and using their binary charge basis, because their squared orders sum to $(m^2-1)/3$.
+
+## Sharp stopped scalar Li estimation {#ou-hopf-stopped-scalar-li}
+
+`MODEL / ARGUED` Keep the same signed full occurrence law $p_o=A/(b^2+\gamma_o^2)$, the Cayley phase $\theta_o$, and same-occurrence independent pure input copies. Processing has no occurrence label or other phase-bearing input. It may return a numerical score after an almost-surely finite number $T$ of copies. Define $C=\mathbb E_p T$, $V=\operatorname{Var}_p(Y)$, and require occurrencewise exactness $\mathbb E[Y\mid o]=d_n(o)/p_o$. For fixed $b,A$ and $n\to\infty$, the optimal order of $CV$ in this scalar class is
+$$
+\inf CV=\Theta(n^4\log^2 n).
+$$
+The upper bound is achieved by a bounded numerical score without an unknown arithmetic parameter. The lower bound also allows unbounded scores of finite variance. This class uses direct phase-copy measurements. The one-selected-harmonic native-bit lottery [has its own allocation theorem](appendix-g-finite-li-phase-access.md#mirror-arc-qomega-route-li-copy-allocation).
+
+### Sequential nested Fourier-prefix tests
+
+Write $F_j(\theta)=|\sum_{k=0}^{j-1}e^{ik\theta}|^2$, $\delta=b^2-1/4$, and $d_j=1-\cos(j\theta)$. The finite Fejér identity gives $d_n(o)/p_o=(F_n(\theta_o)+2\delta d_n(\theta_o))/(2A)$. Let $M=2^m$ be the least power of two at least $n$. In its binary charge basis put $u_n=n^{-1/2}\sum_{j=0}^{n-1}|j\rangle$. For $0\le l\le m$ let $P_l$ denote the orthogonal projector onto the Schmidt support of $u_n$ on the first $l$ low bits, with $P_0=1$ and $P_m=|u_n\rangle\langle u_n|$. For $l<m$, set $k=2^l$ and $r=n\bmod k$. When $r=0$ the support is spanned by the uniform vector on $[0,k)$. Otherwise it is spanned by the two uniform vectors on $[0,r)$ and $[r,k)$, as follows by grouping the low-bit indices under each high-bit block.
+
+At each $l=0,\ldots,m-1$, prepare $\psi(2^l\theta)$ by the exact stopped harmonic walk, append it as the next high bit, and test $P_{l+1}$. A rejection returns $B=0$ and ends the batch immediately. Acceptance of all tests returns $B=1$. Since the supports satisfy $\operatorname{ran}P_{l+1}\subseteq\operatorname{ran}P_l\otimes\mathbb C^2$, the consecutive success projections compose to the last one. Preparing all factors would give the uniform charge state $\eta_M(\theta)$, hence the actual sequential probability is
+$$
+\Pr(B=1\mid\theta)=|\langle u_n,\eta_M(\theta)\rangle|^2=\frac{F_n(\theta)}{Mn}.
+$$
+Earlier rejections require no later harmonic preparations. The conditional mean copy count is $C_{\rm main}(\theta)=\sum_{l=0}^{m-1}4^l s_l(\theta)$, where $s_0=1$ and for $1\le l<m$ the survival probability $s_l$ is $F_k/k^2$ when $r=0$, or $F_r/(kr)+F_{k-r}/(k(k-r))$ when $r>0$. This follows by taking the squared overlap with each disjoint uniform interval vector. Fresh independent copies at the same occurrence and the phase-independent mean $4^l$ for the next harmonic give the cost identity by summing over reached stages.
+
+For $\delta=0$, return $Y=Mn B/(2A)$. Then $\mathbb E Y=\lambda_n$, and $V=Mn\lambda_n/(2A)-\lambda_n^2$ by $B^2=B$. When $\delta\ne0$ and $n\ge2$, choose independently of the occurrence a correction branch with probability $q=1/n$. In the main branch return $Y=Mn B/[2A(1-q)]$. In the correction branch prepare $\psi(n\theta)$, measure $X$ and return $Y=2\delta D/(Aq)$, where $D$ is the indicator of a minus result. Retain all outcomes. The conditional mean is exactly $(F_n+2\delta d_n)/(2A)$. With $\mu_j=\mathbb E_pF_j$ and $\nu_n=\mathbb E_p d_n$, the moments and costs are
+$$
+C=(1-q)\mathbb E_p C_{\rm main}+qn^2,\qquad
+V=\frac{Mn\mu_n}{4A^2(1-q)}+\frac{2\delta^2\nu_n}{A^2q}-\lambda_n^2.
+$$
+For $n=1$ the main score is the known constant $1/(2A)$ and the correction can be added directly using one copy.
+
+The zero count gives $\lambda_j=\Theta(j\log j)$ as $j\to\infty$. For the upper bound, split at height $j$, using $d_j\le\min(2,j^2/[2(\gamma^2+1/4)])$ and count the dyadic shells above $j$. For the lower bound the interval $\gamma\in[j,2j]$ contains $\Theta(j\log j)$ occurrences with $d_j$ bounded below by a positive constant. Since $\mu_j=2A\lambda_j-2\delta\nu_j$ and $\nu_j\le2$, $\mu_j$ has the same order. The survival formulas give $\mathbb E_p s_l=O(\log(2+k)/k)$ and hence $\mathbb E_p C_{\rm main}=O(n\log n)$. At the penultimate prefix at least one interval has length at least $k/2$ with $k=M/2$, proving the matching lower bound. Thus $C=\Theta(n\log n)$ and $V=\Theta(n^3\log n)$ by the literal second moments, since $\lambda_n^2=O(n^2\log^2 n)$. For fixed $n$ the conditional cost is at most $(M^2-1)/3+n^2$ and the numerical score is bounded, so the original full-law moments follow by dominated convergence. There is no change of occurrence weights.
+
+### An expected-copy lower bound on the actual phases
+
+For any allowed stopped scalar procedure, let $C_\theta=\mathbb E_\theta T$ and let $Q_\theta$ be its final score law. The two-phase stopped-fidelity argument used above, retaining the stop/continue flag at every finite horizon, gives for any two actual phases
+$$
+1-\mathcal F(Q_\theta,Q_\phi)\le (1-|\cos((\theta-\phi)/2)|)\sqrt{C_\theta C_\phi}.
+$$
+Indeed sum the fidelity deficit allocated to the continuing branches, bounded at step $k$ by $(1-|\cos((\theta-\phi)/2)|)\sqrt{\Pr_\theta(T>k)\Pr_\phi(T>k)}$. The common processing increases fidelity. Then use Cauchy–Schwarz on the tail sums. As $N\to\infty$, the stopped subprobability laws increase to the terminal score laws and the continuing mass tends to zero at both phases, so their flagged fidelities converge to the displayed classical fidelity.
+
+Put $S_\theta=\mathbb E_\theta[(Y-\lambda_n)^2]$. For densities $a,b$ of the two score laws relative to a common dominating measure, write their mean difference as the integral of $(y-\lambda_n)(\sqrt a-\sqrt b)(\sqrt a+\sqrt b)$. Cauchy–Schwarz and $(\sqrt a+\sqrt b)^2\le2(a+b)$ give
+$$
+|f_n(\theta)-f_n(\phi)|^2\le4(S_\theta+S_\phi)(1-\mathcal F(Q_\theta,Q_\phi)),
+$$
+where $f_n=d_n/p_o$ on the actual support.
+
+Choose the two groups of positive actual phases $n\theta\in[1/2,1]$ and $n\phi\in[2\pi-1/4,2\pi+1/4]$. The zero count and the inverse-square original weights give each group mass $\Theta(\log n/n)$, using $\gamma=1/[2\tan(\theta/2)]$. Write $m_n$ for the smaller mass. Uniformly on those fixed intervals, $F_n(x/n)/n^2\to(\sin(x/2)/(x/2))^2$. These limiting ranges are separated by a positive gap, and the bounded correction $2\delta d_n$ does not affect that separation. Thus any two occurrences from opposite groups have $|f_n(\theta)-f_n(\phi)|\ge c n^2$ for some $c>0$ and all large $n$, while $|\theta-\phi|\le7/n$. By Markov's inequality each group contains an occurrence with both $C_\theta\le4C/m_n$ and $S_\theta\le4V/m_n$, since the two bad sets have total mass at most $m_n/2$. Substituting these two occurrences into the inequalities above and using $1-\cos(x/2)\le x^2/8$ gives
+$$
+c^2 n^4\le\frac{784 CV}{m_n^2 n^2}.
+$$
+Since $m_n=\Theta(\log n/n)$, this proves the claimed lower order. It uses only actual phase pairs and the stipulated occurrencewise score means. The construction and converse account for supplied-copy counts, while the processing apparatus, phase source preparation and its physical time are separate resources. For independently supplied complete batches the mean has variance $V/L$ for $L$ batches. At fixed RMS tolerance the leading expected copy order is therefore $O(n^4\log^2 n)$ with the stated estimator.
