@@ -924,3 +924,58 @@ $$
 <a id="mirror-arc-qomega-route-coherent-source-boundary"></a>
 
 生产者需要相位固定的联合受控作用，或保留秩三补空间相干性的联合二结果 READ。普通 READ、经典 WRITE 和六位原生地址尚未指定该联合扩张。局部替换重置已对任意旁观系统精确解耦；复用量子参考还须有联合返回证书。[完整来源论证](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-coherent-source-boundary)给出可达输入上的相位歧义、混合边缘反例与参考返回合同。上述有限构造的物理来源和实际时钟仍由这些具体合同决定。
+
+## 原 Li 律下的精确谐波采样成本
+
+<a id="mirror-arc-qomega-route-li-copy-allocation"></a>
+
+`MODEL / ARGUED` 在原完整出现项实验中保持 $O,J$，由精确停止谐波游走提供所选纯相位输出。[逐相位停止成本下界](appendix-g-finite-trigram-channel-moments.md#ou-hopf-circle-joint-harmonics) 证明该输出在每个实际相位上的最优平均副本成本为 $j^2$。对于现有的单选谐波估计器，在 $I_n=\{j:a_j\ne0,\ j\ge1\}$ 上取任意正的独立权重 $w_j$，并置 $g=g_t>0$。得到所选相位态后，测量 $X$ 以提供原本地制备中的共享切向符号。相同探测器及猜测后路线记录给出 $\mathbb E[U\mid o,j]=1/2+g C_j(o)$。
+
+记 $c_0=a_0/(2A)$、$K=1/(16A^2g^2)$，采用归一化得分
+$$
+Y_w=c_0+\frac{a_J(U-1/2)}{2Agw_J},\qquad
+H(w)=\sum_{j\in I_n}\frac{a_j^2}{w_j},\qquad C(w)=\sum_{j\in I_n}w_j j^2.
+$$
+Fejér 恒等式给出 $\mathbb E[Y_w\mid o]=d_n(o)/p_o$ 及 $\mathbb E Y_w=\lambda_n$。由于每次运行都有 $(U-1/2)^2=1/4$，故 $\mathbb E[(Y_w-c_0)^2]=K H(w)$ 且 $\operatorname{Var}(Y_w)=K H(w)-(\lambda_n-c_0)^2$。固定 $n,w$ 时得分有界，所有矩均取自原完整带符号律。所需输入相位副本的期望数为 $C(w)$。
+
+置 $L=\sum_j j|a_j|$ 及 $R=\sum_j|a_j|/j$。成本与中心二阶矩乘积的精确最优界及其等号分配为
+$$
+C(w)\mathbb E[(Y_w-c_0)^2]\ge K L^2,\qquad
+w_j^*=\frac{|a_j|}{jR},\qquad C(w^*)=L/R,\qquad H(w^*)=LR.
+$$
+对 $j\sqrt{w_j}$ 与 $|a_j|/\sqrt{w_j}$ 运用 Cauchy–Schwarz 证明该界，且恰在所列归一化权重取等号。权重只依赖已有系数，无需未知的 Li 值。置 $\delta=b^2-1/4$，直接求和得 $L=n(n^2-1)/3+2n|\delta|$ 及 $R=2(n\sum_{j=1}^{n-1}1/j-(n-1))+2|\delta|/n$。若同时声明每个本地探测的相对价格 $\kappa\ge0$，则在成本中用 $j^2+\kappa t$ 替换 $j^2$。精确最优分配与 $|a_j|/\sqrt{j^2+\kappa t}$ 成正比，中心乘积界为 $K(\sum_j|a_j|\sqrt{j^2+\kappa t})^2$。此式使用给定的单次探测价格。按平方根权重作成本分配是已有 Monte Carlo 方法。[Giles](https://doi.org/10.1287/opre.1070.0496) · [Rhee 和 Glynn](https://doi.org/10.1287/opre.2015.1404)
+
+为比较实际方差，置 $q=(\lambda_n-c_0)^2/K=4g^2(2A\lambda_n-a_0)^2$，以及 $S=\sum_j|a_j|$。由归一化得分均值与 $g=g_t<1/2$ 知 $0\le q\le4g^2S^2<S^2$。令 $Z(r)=\sum_j|a_j|/\sqrt{j^2+r}$。存在唯一 $r\ge0$ 满足 $q=rZ(r)^2$，因为 $rZ(r)^2$ 从零严格增至 $S^2$。在此抽签类中，方差成本的精确最优值为
+$$
+w_j(r)=\frac{|a_j|}{Z(r)\sqrt{j^2+r}},\qquad
+\min_w C(w)\operatorname{Var}(Y_w)=K\left(\sum_j\frac{|a_j|j^2}{\sqrt{j^2+r}}\right)^2 .
+$$
+事实上，在遗漏活动系数的单纯形边界上 $C(H-q)$ 发散。其内部驻点方程为 $j^2(H-q)-Ca_j^2/w_j^2+\eta=0$。乘以 $w_j$ 并求和得 $\eta=Cq$，继而得到 $w_j(r)$，其中 $r=Cq/(H-q)$。代入即得 $q=rZ^2$ 与所列最优值。$r$ 的唯一性证明全局最优，单活动指标情形直接成立。此基准通过 $q$ 使用了未知 Li 均值。该最优值是 [Rhee 和 Glynn](https://doi.org/10.1287/opre.2015.1404) 定理 4 的有限支撑实例。
+
+固定 $b,A$ 及 $t\ge2$ 时，将零点和在高度 $n$ 处分割，使用 $d_n\le\min(2,n^2/[2(\gamma^2+1/4)])$ 与 Riemann–von Mangoldt 计数，得到初等界 $\lambda_n=O(n\log(2+n))$。故 $q=O(n^2\log^2 n)$，而 $C(w)\le n^2$。一致地有 $C(w)\operatorname{Var}(Y_w)\ge K L^2-Kn^2q$，同时 $w^*$ 给出至多 $K L^2$。因此无需未知答案的分配在此限定类中达到精确主阶方差与副本乘积，
+$$
+\inf_w C(w)\operatorname{Var}(Y_w)\sim\frac{n^6}{144 A^2g^2}.
+$$
+由 $S=n(n-1)+2|\delta|$、$\sum_jj^2|a_j|=n^2(n^2-1)/6+2n^2|\delta|$ 及 $q=O(n^2\log^2n)$，半径最优抽签 $w_j=|a_j|/S$ 给出乘积渐近 $n^6/(96A^2g^2)$。对固定 RMS 容差 $\beta>0$，安排 $\lceil KH(w^*)/\beta^2\rceil$ 个独立供给的完整批次，所得期望副本预算主阶为同一式除以 $\beta^2$。这里采用期望副本数及预定独立批次数。若 $I_n=\varnothing$，得分恒定且无相位成本。若 $g=0$，本地目标 $g\lambda_n$ 为零，无法用 $g$ 归一化。
+
+### Cayley 相位与高度时钟
+
+Cayley 输入为 $z_o=(\gamma_o+i/2)/(\gamma_o-i/2)$，在高正高度时有 $z_o\to1$。固定基底 Landau 极限与 Riemann–von Mangoldt 计数给出，对任意实数 $u\ne0$，
+$$
+\frac{1}{N_+(T)}\sum_{0<\gamma_o\le T}e^{iu\gamma_o}\longrightarrow0.
+$$
+因此单位相位 $e^{iu\gamma_o}$ 沿正高度没有极限。设一个有限副本精确成功 Kraus 振幅的两个输出坐标为 $P_0(z),P_1(z)$，产生纯高度时钟态须有 $P_1(z_o)=e^{iu\gamma_o}P_0(z_o)$。若 $P_0$ 恒为零，$P_1$ 也恒为零。否则 $P_1/P_0$ 为有理函数，在充分高的不同正相位处均有定义，且其模为一。它在 $z=1$ 的亚纯极限于是为有限单位复数，与 Landau 结论矛盾。每个精确成功振幅均为零。将每个有限停止次数的事件拉回至有限输入 CP 映射，同样适用，故由可数并得出在每个出现项上精确有限时钟制备的概率为零。
+
+若另提供同一原出现项上相位为 $u\gamma_o$ 的独立纯态，则可直接进行谐波游走。其精确期望成本为 $j^2$，因为所有非零整数倍 $u$ 的 Landau 极限保证存在无穷多个不同的时钟相位。原探测器于是给出 $\mathbb E U=1/2+gF_b(ju)$，其中 $F_b(s)=\sum_o p_o e^{is\gamma_o}$ 由带符号配对而为实数。统计量 $(U-1/2)/g$ 的精确均值为 $F_b(ju)$，其平方恒为 $1/(4g^2)$。[已有显式公式恒等式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md) 给出 $F_b(ju)$ 作为 $u$ 的函数，在 $u=\log(m)/j$ 处的斜率跳跃为 $jA\Lambda(m)/\sqrt m$。额外相位态源与本地探测均为此实验的声明资源。
+
+### 经典时钟位与完整原律成本
+
+将固定基底 Landau 极限应用至 $u$ 的每个非零整数倍，由 Weyl 判据得 $e^{iu\gamma}$ 沿正出现项均匀分布。对 $0<v\le1$，令目标位概率为 $f_v(\gamma)=(1+v\cos(u\gamma))/2$。任何具有固定有限副本上限的全程保留仪器，在测试输入 $\theta=0$ 处的概率均连续。两个极限目标值 $(1-v)/2$ 及 $(1+v)/2$ 因而迫使一致概率误差至少为 $v/2$，由公平位达到。
+
+现允许在每个实际出现项上几乎必然有限的停止次数 $T$，并要求一致概率误差 $\epsilon<v/2$。置 $r=v-2\epsilon$。在 $N$ 前停止且输出一或零的有限概率 $a_N(\theta),b_N(\theta)$ 是非负连续效应概率。它们在实际支撑上分别受最终输出概率限制。取两个相反的极限目标子序列，得 $a_N(0),b_N(0)\le(1-v)/2+\epsilon$，故 $s_N(0)=\Pr_0(T\le N)\le1-r$。对 $x_\gamma=\sin^2(\theta_\gamma/2)=1/(4\gamma^2+1)$，$N$ 份输入副本与零点处输入的迹距离为 $\sqrt{1-(1-x_\gamma)^N}\le\sqrt{Nx_\gamma}$。故 $\Pr_\gamma(T>N)\ge\max(0,r-\sqrt{Nx_\gamma})$。对递减尾部求和并与其积分比较，得
+$$
+\mathbb E_\gamma T\ \ge\ \frac{r^3}{3x_\gamma}=\frac{r^3}{3}(4\gamma^2+1).
+$$
+在原权重下，$p_o\mathbb E_o T$ 具有沿无穷高出现项趋于 $4Ar^3/3>0$ 的下界。完整原律期望副本成本为无穷。对 $v=1,\epsilon=0$，由正性，有限停止效应湮灭 $|+\rangle^{\otimes N}$ 并受其互补投影限制。这将尾界加强至 $(1-x_\gamma)^N$、均值界加强至 $1/x_\gamma$。
+
+然而，对每个 $0<v<1$，经典位仍可在每个出现项上几乎必然有限停止而精确取得衰减概率 $f_v$。对每份供给副本测量 $X$ 给出参数为 $x_\gamma$ 的独立 Bernoulli 位。函数 $G(x)=(1+v\cos((u/2)\sqrt{(1-x)/x}))/2$ 在 $0<x<1$ 上连续且值介于 $(1-v)/2$ 与 $(1+v)/2$。选整数 $k$ 使 $2^{-k}\le(1-v)/2$，则 $\min(G(x),1-G(x))\ge\min(x,1-x)^k$。Keane–O'Brien Bernoulli 工厂判据给出此域上精确且几乎必然有限的经典工厂。取 $v=1-2\epsilon$ 亦可使全可见度时钟位获得任意正的一致概率误差 $\epsilon<1/2$。这些工厂均服从完整原律均值无穷的成本下界。[Nacu 和 Peres 中所述 Keane–O'Brien 判据](https://doi.org/10.1214/105051604000000549)

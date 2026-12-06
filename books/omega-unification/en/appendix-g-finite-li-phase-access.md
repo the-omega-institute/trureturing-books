@@ -924,3 +924,58 @@ It reads the weight-one phase $mJ$, without the full-carrier route's phase doubl
 <a id="mirror-arc-qomega-route-coherent-source-boundary"></a>
 
 The producer needs a phase-fixed controlled joint action, or a joint two-outcome READ preserving coherence within the rank-three complement. Ordinary READ, classical WRITE and six-bit native addresses have not specified that joint extension. Local replacement reset already decouples arbitrary spectators exactly; a reused quantum reference additionally needs a joint return certificate. The [complete source argument](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-coherent-source-boundary) gives reached-input phase ambiguity, the mixed-marginal counterexample and the reference-return contract. These concrete contracts still determine the physical source and actual clocks of the finite construction.
+
+## Exact harmonic sampling cost under the original Li law
+
+<a id="mirror-arc-qomega-route-li-copy-allocation"></a>
+
+`MODEL / ARGUED` Retain $O,J$ in the original full-occurrence experiment while the exact stopped harmonic walk supplies the selected pure phase output. The [pointwise stopped-cost converse](appendix-g-finite-trigram-channel-moments.md#ou-hopf-circle-joint-harmonics) proves that this output has optimal mean copy cost $j^2$ at every actual phase. For the existing one-selected-harmonic estimator, choose any positive independent weights $w_j$ on $I_n=\{j:a_j\ne0,\ j\ge1\}$ and put $g=g_t>0$. On obtaining the selected phase state, measure $X$ to supply the shared tangent coin in the existing native preparation. The same detector and postguess route record give $\mathbb E[U\mid o,j]=1/2+g C_j(o)$.
+
+Write $c_0=a_0/(2A)$, $K=1/(16A^2g^2)$, and use the normalized score
+$$
+Y_w=c_0+\frac{a_J(U-1/2)}{2Agw_J},\qquad
+H(w)=\sum_{j\in I_n}\frac{a_j^2}{w_j},\qquad C(w)=\sum_{j\in I_n}w_j j^2.
+$$
+The Fejér identity gives $\mathbb E[Y_w\mid o]=d_n(o)/p_o$ and $\mathbb E Y_w=\lambda_n$. Since $(U-1/2)^2=1/4$ on every run, $\mathbb E[(Y_w-c_0)^2]=K H(w)$ and $\operatorname{Var}(Y_w)=K H(w)-(\lambda_n-c_0)^2$. The scores are bounded for fixed $n,w$ and all moments are taken under the full original signed law. The expected supplied phase-copy count is $C(w)$.
+
+Put $L=\sum_j j|a_j|$ and $R=\sum_j|a_j|/j$. The exact sharp cost–centered-second-moment bound and its equality allocation are
+$$
+C(w)\mathbb E[(Y_w-c_0)^2]\ge K L^2,\qquad
+w_j^*=\frac{|a_j|}{jR},\qquad C(w^*)=L/R,\qquad H(w^*)=LR.
+$$
+Cauchy–Schwarz on $j\sqrt{w_j}$ and $|a_j|/\sqrt{w_j}$ proves the bound, with equality precisely at the displayed normalized weights. These weights depend only on the existing coefficients, without the unknown Li value. With $\delta=b^2-1/4$, direct summation gives $L=n(n^2-1)/3+2n|\delta|$ and $R=2(n\sum_{j=1}^{n-1}1/j-(n-1))+2|\delta|/n$. If each native probe also has declared relative price $\kappa\ge0$, replace $j^2$ by $j^2+\kappa t$ throughout the cost. The sharp allocation is then proportional to $|a_j|/\sqrt{j^2+\kappa t}$, and the centered product bound is $K(\sum_j|a_j|\sqrt{j^2+\kappa t})^2$. This uses a specified price per probe. Cost-aware allocation by square-root weights is established Monte Carlo methodology. [Giles](https://doi.org/10.1287/opre.1070.0496) · [Rhee and Glynn](https://doi.org/10.1287/opre.2015.1404)
+
+For comparison with actual variance, set $q=(\lambda_n-c_0)^2/K=4g^2(2A\lambda_n-a_0)^2$, and $S=\sum_j|a_j|$. The normalized score mean gives $0\le q\le4g^2S^2<S^2$, using $g=g_t<1/2$. Let $Z(r)=\sum_j|a_j|/\sqrt{j^2+r}$. There is a unique $r\ge0$ satisfying $q=rZ(r)^2$, since $rZ(r)^2$ increases strictly from zero to $S^2$. The exact variance-cost optimum in this lottery class is
+$$
+w_j(r)=\frac{|a_j|}{Z(r)\sqrt{j^2+r}},\qquad
+\min_w C(w)\operatorname{Var}(Y_w)=K\left(\sum_j\frac{|a_j|j^2}{\sqrt{j^2+r}}\right)^2 .
+$$
+Indeed $C(H-q)$ diverges at the simplex boundary with an omitted active coefficient. Its interior stationary equations are $j^2(H-q)-Ca_j^2/w_j^2+\eta=0$. Multiplication by $w_j$ and summation gives $\eta=Cq$, and hence $w_j(r)$ with $r=Cq/(H-q)$. Substitution gives $q=rZ^2$ and the stated value. Uniqueness of $r$ proves global optimality, including the single-active-index case directly. This benchmark uses the unknown Li mean through $q$. The optimum is a finite-support instance of Theorem 4 in [Rhee and Glynn](https://doi.org/10.1287/opre.2015.1404).
+
+For fixed $b,A$ and fixed $t\ge2$, the elementary bound $\lambda_n=O(n\log(2+n))$ follows by splitting the zero sum at height $n$, using $d_n\le\min(2,n^2/[2(\gamma^2+1/4)])$ and Riemann–von Mangoldt counting. Hence $q=O(n^2\log^2 n)$ and $C(w)\le n^2$. Uniformly, $C(w)\operatorname{Var}(Y_w)\ge K L^2-Kn^2q$, while $w^*$ gives at most $K L^2$. Consequently the answer-independent allocation attains the sharp leading variance–copy product within this restricted class,
+$$
+\inf_w C(w)\operatorname{Var}(Y_w)\sim\frac{n^6}{144 A^2g^2}.
+$$
+The radius-optimal lottery $w_j=|a_j|/S$ gives product asymptotic to $n^6/(96A^2g^2)$ since $S=n(n-1)+2|\delta|$ and $\sum_jj^2|a_j|=n^2(n^2-1)/6+2n^2|\delta|$, using $q=O(n^2\log^2n)$. For a fixed RMS tolerance $\beta>0$, using $\lceil KH(w^*)/\beta^2\rceil$ independently supplied complete batches gives the same leading expected copy budget divided by $\beta^2$. It uses expected copy counts and a planned number of independent batches. If $I_n=\varnothing$, the score is constant with no phase cost. If $g=0$, the native target $g\lambda_n$ is zero and normalization by $g$ is unavailable.
+
+### Cayley phase and ordinate clock
+
+The Cayley input is $z_o=(\gamma_o+i/2)/(\gamma_o-i/2)$, with $z_o\to1$ at high positive ordinates. The fixed-base Landau limit and Riemann–von Mangoldt counting give, for each real $u\ne0$,
+$$
+\frac{1}{N_+(T)}\sum_{0<\gamma_o\le T}e^{iu\gamma_o}\longrightarrow0.
+$$
+Therefore the unit phases $e^{iu\gamma_o}$ do not converge along the positive ordinates. For a finite-copy exact success Kraus amplitude with two output coordinates $P_0(z),P_1(z)$, producing the pure ordinate-clock state would require $P_1(z_o)=e^{iu\gamma_o}P_0(z_o)$. If $P_0$ is identically zero, then $P_1$ is too. Otherwise $P_1/P_0$ is a rational function, defined on all sufficiently high positive distinct phases, whose modulus there is one. Its meromorphic limit at $z=1$ is then a finite unit number, contradicting the Landau conclusion. Every exact success amplitude is zero. The same holds at every finite stopping count by pulling that event back to a finite-input CP map, and a countable union proves that finite exact clock production has zero probability at each occurrence.
+
+An additional supply of independent pure states with phase $u\gamma_o$ at the same original occurrence enables the harmonic walk directly. Its exact expected cost is $j^2$, since the Landau limit at all nonzero integer multiples of $u$ ensures infinitely many distinct clock phases. The original detector then gives $\mathbb E U=1/2+gF_b(ju)$, with $F_b(s)=\sum_o p_o e^{is\gamma_o}$ real by signed pairing. The statistic $(U-1/2)/g$ has exact mean $F_b(ju)$ and squared value $1/(4g^2)$. The [existing explicit-formula identity](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md) gives the slope jump of $F_b(ju)$ as a function of $u$ at $u=\log(m)/j$ equal to $jA\Lambda(m)/\sqrt m$. The extra phase-state source and native probes are declared resources of this experiment.
+
+### Classical clock coins and the full-law cost
+
+The fixed-base Landau limit applied to every nonzero integer multiple of $u$ gives equidistribution of $e^{iu\gamma}$ along positive occurrences by Weyl's criterion. For $0<v\le1$ let the target bit probability be $f_v(\gamma)=(1+v\cos(u\gamma))/2$. Any all-run instrument with a fixed finite copy cap has a continuous probability at the test input $\theta=0$. The two limiting target values $(1-v)/2$ and $(1+v)/2$ therefore force uniform probability error at least $v/2$, attained by a fair coin.
+
+Allow now an almost-surely finite stopping count $T$ at every actual occurrence, and uniform probability error $\epsilon<v/2$. Put $r=v-2\epsilon$. The finite probabilities $a_N(\theta),b_N(\theta)$ of stopping by $N$ with output one or zero are nonnegative continuous effect probabilities. Each is bounded on the actual support by its final output probability. Taking the two opposite limiting target subsequences gives $a_N(0),b_N(0)\le(1-v)/2+\epsilon$, so $s_N(0)=\Pr_0(T\le N)\le1-r$. For $x_\gamma=\sin^2(\theta_\gamma/2)=1/(4\gamma^2+1)$, the trace distance of the $N$ input copies from their value at zero is $\sqrt{1-(1-x_\gamma)^N}\le\sqrt{Nx_\gamma}$. Therefore $\Pr_\gamma(T>N)\ge\max(0,r-\sqrt{Nx_\gamma})$. Summing this decreasing tail and comparing with its integral gives
+$$
+\mathbb E_\gamma T\ \ge\ \frac{r^3}{3x_\gamma}=\frac{r^3}{3}(4\gamma^2+1).
+$$
+Under the original weights, $p_o\mathbb E_o T$ is bounded below by a quantity tending to $4Ar^3/3>0$ along the infinitely many high occurrences. The full original-law expected copy count is infinite. For $v=1,\epsilon=0$, the finite stop effect annihilates $|+\rangle^{\otimes N}$ by positivity and hence is bounded by its complementary projection. This improves the tail bound to $(1-x_\gamma)^N$ and the mean bound to $1/x_\gamma$.
+
+A classical bit can nevertheless have exact attenuated probability $f_v$ with almost-sure finite stopping at each occurrence for every $0<v<1$. Measuring each supplied copy in $X$ gives independent Bernoulli bits at $x_\gamma$. The function $G(x)=(1+v\cos((u/2)\sqrt{(1-x)/x}))/2$ is continuous for $0<x<1$ and stays between $(1-v)/2$ and $(1+v)/2$. Choose an integer $k$ with $2^{-k}\le(1-v)/2$, so $\min(G(x),1-G(x))\ge\min(x,1-x)^k$. The Keane–O'Brien Bernoulli-factory criterion yields an exact almost-surely finite classical factory on this domain. Taking $v=1-2\epsilon$ also gives arbitrary positive uniform probability error $\epsilon<1/2$ for the full-visibility clock bit. These factories obey the infinite original-law mean cost bound. [Nacu and Peres, statement of the Keane–O'Brien criterion](https://doi.org/10.1214/105051604000000549)

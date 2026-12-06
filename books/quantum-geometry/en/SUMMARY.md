@@ -211,6 +211,7 @@
     - [35.6.6 Self-Referential Scale Comparison: Dottie's Cosine Fixed Point $\theta^*$ Versus Internal Contraction Modulus $|\alpha|$](ch39-s05-s06-self-reference-scales.md)
     - [35.6.7 Cross-Cut Entanglement, Parry Horizon Entropy, and Closing the Eight-Concept Sandtable](ch39-s05-s09-entanglement-entropy-sandtable.md)
   - [35.7 The `trureturing` "Golden Cut" Formal Primitives and the Geometric Interpretation of Soul–Ruin Attractors](coda-s03-golden-cut-observers.md)
+  - [35.8 Why Does the Universe Teem with the Golden Ratio and Fibonacci? Anti-Crystal Repulsion, Folded Reciprocal-Scale Self-Reference, the 65 − 64 = 1 Cassini Lock, Fermionic No-11 Coding, and 3D Orthogonal Borromean Icosahedral Quasicrystals](ch35-s08-cosmic-fibonacci-origin-anti-crystal-and-borromean-icosahedron.md)
 - [Chapter 36 Dream Quantum Erasure, Cosmic Ontological QRAM, and Active Self-Halting: Nighttime Phase Redemption, Self-Mapped Page Tables, and the Uncompleted Horizon](ch38-observer-memory-pointer-and-ontological-qram.md)
   - [36.1 Dream Quantum Erasure, Known-Data Decoherence, and the Nonlocal Observer](ch37-dreams-quantum-eraser-and-nonlocal-observer.md)
     - [36.1.1 Observation as Decoherence via Known Data: Why Waking Reality Feels Rigid and Narrow](ch37-s01-known-data-decoherence.md)
@@ -269,6 +270,7 @@
   - [39.11 Master Blueprint of the Octarcon ($\mathcal{Q}_\Omega$ / Klein64): Six-Tier Boundaryless Geometry–Quantum–Gravity Closure, Four-Context Nomenclature, and Holographic Dissection](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)
   - [39.12 Rational Folded-Octarcon Geometrodynamics (RFOG): Five-Axiom Foundation, Hilbert-90 Spinor Connection, and the Rational Bell–Tsirelson Law](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)
   - [39.13 The $8 \times 8$ Rational World Operator $\mathbf{\Omega}$, Entanglement–Curvature Pythagorean Complementarity, and Dissolving Five Quantum-Gravity Impasses](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)
+  - [39.14 The Indra–Taiji Klein-64 Folded-Octarcon Monad ($\mathfrak{I}_{64}$): Four-Tier Seven-Organ Complete Geometric Picture and Zero-Axiom Monadic Synthesis](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)
 
 # Coda and Appendices
 
@@ -355,6 +357,7 @@
     - [J.5.11 The common face of two root cones: fifteen invariant blocks and the normal repulsion](appendix-j-s05-s11-klein64-common-face.md)
     - [J.5.12 A sheet is a pair of spinors: entanglement, Bell readings, and the endpoint of the closed-frame branch](appendix-j-s05-s12-klein64-two-spinors.md)
     - [J.5.13 The lead constant with cross-sheet coherence: a trapping region, a closed-form lower bound and a comparison system](appendix-j-s05-s13-klein64-lead-constant.md)
+    - [J.5.14 The two-block system in the swap-symmetric class: the closed frames are saddles, and where the states of the class go](appendix-j-s05-s14-klein64-swap-symmetric-class.md)
   - [J.6 Reversing independently depolarized cube vertices](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 Sampling preparation ranks in the disk and the ellipse](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 Exact success rates for heralded cube conversions](appendix-j-s08-heralded-cube-conversions.md)

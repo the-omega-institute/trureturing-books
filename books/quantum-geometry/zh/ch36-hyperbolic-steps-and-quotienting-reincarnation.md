@@ -33,3 +33,4 @@ $$
 - [35.5 p 进零进位查表树、素数观察者扩表与阻断轮回](ch36-s04-padic-table-expansion.md)
 - [35.6 齐肯多夫、皮索与劳齐：八概念自指综合沙盘](ch39-s05-pisot-clifford-rauzy.md)
 - [35.7 trureturing 的“黄金切投”形式原语与灵魂—遗迹吸引子的几何诠释](coda-s03-golden-cut-observers.md)
+- [35.8 宇宙为何充满黄金比例与斐波那契？反死晶排斥律、折叠空间倒数尺度自指、65 − 64 = 1 卡西尼锁、费米禁邻编码与三维正交博罗梅安二十面体准晶](ch35-s08-cosmic-fibonacci-origin-anti-crystal-and-borromean-icosahedron.md)

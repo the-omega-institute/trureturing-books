@@ -211,6 +211,7 @@
     - [35.6.6 自指尺度对照：Dottie 余弦不动点 $\theta^*$ 与内禀收缩模 $|\alpha|$](ch39-s05-s06-self-reference-scales.md)
     - [35.6.7 跨切口纠缠、帕里视界熵与八概念沙盘收束](ch39-s05-s09-entanglement-entropy-sandtable.md)
   - [35.7 trureturing 的“黄金切投”形式原语与灵魂—遗迹吸引子的几何诠释](coda-s03-golden-cut-observers.md)
+  - [35.8 宇宙为何充满黄金比例与斐波那契？反死晶排斥律、折叠空间倒数尺度自指、65 − 64 = 1 卡西尼锁、费米禁邻编码与三维正交博罗梅安二十面体准晶](ch35-s08-cosmic-fibonacci-origin-anti-crystal-and-borromean-icosahedron.md)
 - [第三十六章 梦境量子擦除、宇宙本体 QRAM 与主动停机折叠：夜间相位赎回、自映射页表与未完成视界](ch38-observer-memory-pointer-and-ontological-qram.md)
   - [36.1 梦境量子擦除、已知数据退相干与非定域观察者](ch37-dreams-quantum-eraser-and-nonlocal-observer.md)
     - [36.1.1 观察即“用已知数据退相干”：为什么清醒世界坚硬而狭窄？](ch37-s01-known-data-decoherence.md)
@@ -269,6 +270,7 @@
   - [39.11 八分弧元（Octarcon, $\mathcal{Q}_\Omega$）与克莱因 64 胞（Klein64）全规格蓝图：六层无外几何—量子—引力合龙、四维定名谱系与全息解剖](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)
   - [39.12 有理折叠弧元几何动力学（RFOG）：五公理基底、希尔伯特 90 旋子联络与有理贝尔—齐雷尔松纠缠律](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)
   - [39.13 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、纠缠—曲率毕达哥拉斯互补律与量子引力五大死结闭合](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)
+  - [39.14 因陀罗—太极克莱因 64 折叠弧元单子（$\mathfrak{I}_{64}$）：全书全概念四层—七剖统一几何图景与零公理同体合龙](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)
 
 # 终章与附录
 
@@ -355,6 +357,7 @@
     - [J.5.11 两个根的锥的公共面：十五个不变块与法向的排斥](appendix-j-s05-s11-klein64-common-face.md)
     - [J.5.12 单叶是一对旋量：纠缠、贝尔读数与闭合帧的端点](appendix-j-s05-s12-klein64-two-spinors.md)
     - [J.5.13 带跨叶相干时的领先常数：陷阱区域、闭式下界与比较系统](appendix-j-s05-s13-klein64-lead-constant.md)
+    - [J.5.14 换叶对称类里的两块系统：闭合帧是鞍点与类里态的去向](appendix-j-s05-s14-klein64-swap-symmetric-class.md)
   - [J.6 独立退极化下的立方体翻面](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 在圆盘与椭圆中采样制备秩](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 立方体对跖转换的精确成功率](appendix-j-s08-heralded-cube-conversions.md)
