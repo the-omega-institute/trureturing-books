@@ -2636,6 +2636,14 @@
       "line": 265,
       "signature": "theorem tetrahedronAverage_endpoint_rate (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u)| ≤ C / (1 + lam)"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order",
+      "kind": "theorem",
+      "statement_id": "sha256:79d4617f83678b37235f9e436bff021e58db86c5a78e5c3a49234c4853c00bcb",
+      "line": 365,
+      "signature": "theorem tetrahedronAverage_endpoint_second_order (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u) + (2 * (∫ t in Icc (0 : ℝ) 1, Real.exp (t * α + (1 - t) * β)) + γ * (2 * (∫ u in triangle, simplexExp α β γ u))) / (1 + lam)| ≤ C / (1 + lam)^2"
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexGapMass.mass_eq_simplex_integral",
