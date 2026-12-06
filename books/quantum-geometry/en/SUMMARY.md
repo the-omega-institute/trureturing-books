@@ -360,6 +360,7 @@
     - [J.5.14 The two-block system in the swap-symmetric class: the closed frames are saddles, and where the states of the class go](appendix-j-s05-s14-klein64-swap-symmetric-class.md)
     - [J.5.15 Retention Tending to One: The Rate of Approach to $19$ and Typical Behaviour under Random Gates](appendix-j-s05-s15-klein64-rate-near-one.md)
     - [J.5.16 Low-Rank States: The Rate of Approach to $5k-1$ and the Pure-State Threshold](appendix-j-s05-s16-klein64-low-rank.md)
+    - [J.5.17 The Extended Five-Slot Family: The Threshold for $U$ Is Exactly $\tfrac15$ under All Three Frames](appendix-j-s05-s17-klein64-extended-family.md)
   - [J.6 Reversing independently depolarized cube vertices](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 Sampling preparation ranks in the disk and the ellipse](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 Exact success rates for heralded cube conversions](appendix-j-s08-heralded-cube-conversions.md)
