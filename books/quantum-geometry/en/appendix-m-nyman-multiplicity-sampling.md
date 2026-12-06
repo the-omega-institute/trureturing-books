@@ -600,6 +600,19 @@ Let $z=(e^{\alpha/k},e^{\beta/k},e^{\gamma/k},r)$ and write $Z=\sum_i z_i x_i$ o
 
 In the pointwise comparison put $t=\lambda x_4$ and $u=Z-1$. The fourth weight contributes exactly $-t/k$ to $u$. The difference-of-powers bound keeps the decay from the largest base and gives an error bounded by a constant times $e^{-t/2}/k$ for large $k$. The endpoint estimate controls its integral on the scale $1/(1+\lambda)$, and the factorial prefactor contributes a further error of the same order. The lattice estimate is for the zero spectral argument before the depth integral.
 
+**The signed lattice correction on bounded fourth-gap scales.** Fix a bound $\Lambda\ge0$, and take $0\le\lambda\le\min(\Lambda,k)$ with $k\ge1$. Keep the same rate $r=1-\lambda/k$ and the three exponential rates. For tetrahedral coordinates $(x_1,x_2,x_3)$ let $h=1-x_1-x_2-x_3$ and put
+$$
+A=\alpha x_1+\beta x_2+\gamma x_3-\lambda h,
+\qquad B=\tfrac12(\alpha^2x_1+\beta^2x_2+\gamma^2x_3).
+$$
+With $P_k$ the positive remainder at spectral argument zero, one constant $C$ depending only on the three exponents and $\Lambda$ satisfies
+$$
+\left|\frac{P_k}{k^3}
+-\int e^A\,dx
+-\frac1k\int e^A(6+B-A^2/2)\,dx\right|\le\frac C{k^2},
+$$
+where both integrals use coordinate volume on the tetrahedron. The first integral is $T_4(-\lambda)/6$. The affine base in the exact power integral agrees with $\exp(A/k+(B-A^2/2)/k^2)$ up to a uniform $O(k^{-3})$ error. Taking the $k$-th power gives a uniform $O(k^{-2})$ error. The prefactor $(k+1)(k+2)(k+3)/k^3$ supplies the $6$ in the first correction. At four unit rates the comparison is $1/6+1/k$ and the exact residual is $11/(6k^2)+1/k^3$. This estimate covers $r=1$ and concerns the gap factor at zero spectral argument. [Signed bounded-scale lattice correction](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction)
+
 The zero-spectrum lattice sum has a signed correction throughout $0\le r<1$. Fix the face exponents $\alpha,\beta,\gamma$. Write $L(a,b)=\int_0^1 e^{ta+(1-t)b}\,dt$ and set
 $$
 A=\tfrac12 T_3(\gamma),\qquad

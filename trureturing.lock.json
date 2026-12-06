@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cf9d195ed48e1e8ade87ac1bed33451ede4737a8",
-  "pinned_at": "2026-12-06T07:30:43Z",
+  "commit": "65c55ceda82c9537374b7175b54f19b6e7d47a8d",
+  "pinned_at": "2026-12-06T08:36:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2114,6 +2114,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapCorrection.fourthGap_bounded_lattice_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:3316c34b7fc0b13bf86b7e6ebf375e551e917f73ed7312a8e129f5f8223e6eb3",
+      "line": 355,
+      "signature": "theorem fourthGap_bounded_lattice_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam : ℝ), 0 < k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence.singular_grid_coalescence": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCoalescence.singular_grid_coalescence",
@@ -2835,7 +2848,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGap.fourthGap_uniform_lattice_error",
       "kind": "theorem",
-      "statement_id": "sha256:db46be72649569b8362651a2f63b8fff1f66e20bd287f597bdb7946f3f82ac1a",
+      "statement_id": "sha256:dcd59ef9a1d1ad3f6e21d08eb198d95e921652a6a6cd615b33fa11639a18c0c7",
       "line": 683,
       "signature": "theorem fourthGap_uniform_lattice_error (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (r : ℝ), 0 < k → 0 ≤ r → r ≤ 1 → let lam",
       "axioms": [
@@ -20928,7 +20941,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rank_at_most_two_suffices",
       "kind": "theorem",
-      "statement_id": "sha256:7fad028fce373752a01b276fe1f5960cf61c2bdb28187cb35803c7b7e2068c59",
+      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
       "line": 341,
       "signature": "theorem rank_at_most_two_suffices (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank ≤ 2 ∧ (step r)^[k+1] M = N",
       "axioms": [
@@ -20941,7 +20954,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rank_one_reachability",
       "kind": "theorem",
-      "statement_id": "sha256:7fad028fce373752a01b276fe1f5960cf61c2bdb28187cb35803c7b7e2068c59",
+      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
       "line": 265,
       "signature": "theorem rank_one_reachability (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ x z : ℚ, (∃ i j l : ℚ, x^2 + z^2 + i^2 + j^2 + l^2 = 1) ∧ N = output (r^(k+1)*x) ((-1:ℚ)^(k+1)*z)",
       "axioms": [
@@ -20954,7 +20967,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.strict_mixed_pure",
       "kind": "theorem",
-      "statement_id": "sha256:7fad028fce373752a01b276fe1f5960cf61c2bdb28187cb35803c7b7e2068c59",
+      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
       "line": 280,
       "signature": "theorem strict_mixed_pure (r : ℚ) (hr : r ≠ 0) (k : ℕ) : let N",
       "axioms": [
@@ -20967,7 +20980,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.zero_retention_segment",
       "kind": "theorem",
-      "statement_id": "sha256:7fad028fce373752a01b276fe1f5960cf61c2bdb28187cb35803c7b7e2068c59",
+      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
       "line": 305,
       "signature": "theorem zero_retention_segment (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank = 1 ∧ (step 0)^[k+1] M = N) ↔ ∃ Z : ℚ, Z^2 ≤ 1 ∧ N = output 0 Z",
       "axioms": [
