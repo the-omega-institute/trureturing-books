@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5ef7a34f156e56f54923e48f88e534425e390ed3",
-  "pinned_at": "2026-12-05T23:12:47Z",
+  "commit": "fe355ed3f0818167b170fc9b7c6d2343f6c1c07e",
+  "pinned_at": "2026-12-06T00:23:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2632,14 +2632,17 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpointRate.tetrahedronAverage_endpoint_rate",
       "kind": "theorem",
-      "statement_id": "sha256:055cf9a43f232c3cc928dc7fe572da029616f6e3a9423c22e2599fea46847a57",
-      "line": 254,
-      "signature": "theorem tetrahedronAverage_endpoint_rate (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u)| ≤ C / (1 + lam)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:79d4617f83678b37235f9e436bff021e58db86c5a78e5c3a49234c4853c00bcb",
+      "line": 265,
+      "signature": "theorem tetrahedronAverage_endpoint_rate (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u)| ≤ C / (1 + lam)"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexEndpointRate",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanSimplexEndpointRate.tetrahedronAverage_endpoint_second_order",
+      "kind": "theorem",
+      "statement_id": "sha256:79d4617f83678b37235f9e436bff021e58db86c5a78e5c3a49234c4853c00bcb",
+      "line": 365,
+      "signature": "theorem tetrahedronAverage_endpoint_second_order (α β γ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℝ, 0 ≤ lam → |lam * tetrahedronAverage α β γ (-lam) / 3 - 2 * (∫ u in triangle, simplexExp α β γ u) + (2 * (∫ t in Icc (0 : ℝ) 1, Real.exp (t * α + (1 - t) * β)) + γ * (2 * (∫ u in triangle, simplexExp α β γ u))) / (1 + lam)| ≤ C / (1 + lam)^2"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass.mass_eq_simplex_integral": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanSimplexGapMass",
@@ -26938,6 +26941,19 @@
       "line": 244,
       "signature": "theorem actual_matrix_spectral_ceiling_strong_klein {n : Type*} [Fintype n] [DecidableEq n] (A B : Matrix n n ℂ) (hA : A.PosSemidef) (hB : B.PosSemidef) (M : ℝ) (hM : 0 < M) (ceilingA : A ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (ceilingB : B ≤ (M : ℂ) • (1 : Matrix n n ℂ)) (support : ∀ v, B *ᵥ v = 0 → A *ᵥ v = 0) : ((A - B)ᴴ * (A - B)).trace.re / (2 * M) ≤ (A * (cfc Real.log A - cfc Real.log B)).trace.re - A.trace.re + B.trace.re"
     },
+    "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation.result": {
+      "module": "D5/S3/Quantum/Divergence/TraceEntropy/PurityModularResponseRefutation",
+      "name": "D5.S3.Quantum.Divergence.TraceEntropy.PurityModularResponseRefutation.result",
+      "kind": "theorem",
+      "statement_id": "sha256:0a8d436802b981223aaf302a440328ca908cc3749cde32432d3946cb2b185491",
+      "line": 90,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Dynamics/CalibratedUnitaryGroup.calibrated_group": {
       "module": "D5/S3/Quantum/Dynamics/CalibratedUnitaryGroup",
       "name": "D5.S3.Quantum.Dynamics.CalibratedUnitaryGroup.calibrated_group",
@@ -32436,6 +32452,19 @@
       "statement_id": "sha256:321cfd4072bc24c4b5cd7da3ab28b7f9bd01e92602b2efbc23079d595a1c30a5",
       "line": 39,
       "signature": "def scalarB (t : ℝ) (a : EuclideanSpace ℝ (Fin 3)) : Matrix (Fin 2) (Fin 2) ℂ"
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.FlatBasisDephasingDiscrimination.walsh_eight_optimal_success",
+      "kind": "theorem",
+      "statement_id": "sha256:a7435a7847eeed3487619e885183a3bc82d7b86f19597f9adc4a62905bdbf0a5",
+      "line": 340,
+      "signature": "theorem walsh_eight_optimal_success (η : ℝ) (hη : η ≤ 1) : (∀ E : Fin 8 → Matrix (Fin 8) (Fin 8) ℂ, (∀ a, (E a).PosSemidef) → (∑ a, E a = 1) → dephasedSuccess walshBasis η E ≤ 1 - 7 * η / 8) ∧ (∀ a : Fin 8, (basisProjector walshBasis a).PosSemidef) ∧ (∑ a : Fin 8, basisProjector walshBasis a) = 1 ∧ dephasedSuccess walshBasis η (basisProjector walshBasis) = 1 - 7 * η / 8 ∧ ∀ a : Fin 8, dephase η (basisProjector walshBasis a) = ((1 - η : ℝ) : ℂ) • basisProjector walshBasis a + (η : ℂ) • (((8 : ℝ)⁻¹ : ℂ) • (1 : Matrix (Fin 8) (Fin 8) ℂ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Measurement/FactorWidth/FiveCyclePosteriorFactorWidth.cycle_moment_width_exactly_three": {
       "module": "D5/S3/Quantum/Measurement/FactorWidth/FiveCyclePosteriorFactorWidth",
