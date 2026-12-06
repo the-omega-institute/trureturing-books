@@ -190,6 +190,10 @@
 
    固定整段波程的矩形即使保留标架，也只测到潮汐矩阵的积分。对两个分离脉冲交换顺序，积分相同，出射横向速度却可分别为 $(1,4)$ 与 $(1,0)$。同样的读数碰撞也出现在光滑真空平面波中。对任意有限组预设坐标闭路，光滑波形还可以复现平直时空的全部输运读数，同时改变自由落体探针的出射速度。即使按先前读数确定下一条闭路，只要在平直情形作有限次测量，也有同样的反例。由有限读数预测动力学，需要约束允许的波形，或加入独立的运动观测。 [测地记忆与闭路输运复算](https://github.com/the-omega-institute/trureturing-experiments/tree/ed87204a557dad68ce88f8d07700370ab53f2869/experiments/quantum-geometry/ppwave-holonomy-memory) [有限闭路反例](https://github.com/the-omega-institute/trureturing-experiments/tree/1790c7b70be334fa1bb9212945da9dcab0473e3f/experiments/quantum-geometry/ppwave-finite-holonomy)。
 
+   换到量子读出一侧，固定计算基的捏合也对换框规则施加了限制。把可逆旋标架矩阵 $M$ 对态的作用定义为 $F_M(\rho)=M\rho M^\dagger/\operatorname{Tr}(M\rho M^\dagger)$。只要 $\eta>0$，$F_M$ 与固定基捏合在所有输入上交换，当且仅当 $M$ 每行每列恰有一个非零元。取自旋因子上的有理洛伦兹助推 $M=\bigl(\begin{smallmatrix}5&4\\4&5\end{smallmatrix}\bigr)/3$ 并让其余四维因子保持恒等，取 $\eta=1/2$。两种操作次序所得状态在所有输入上的最小迹距离为 $10/41$，计算基的纯态达到此下界。 [固定基捏合的换框复算](https://github.com/the-omega-institute/trureturing-experiments/tree/e1e3f60838407b2f0c524929d703a1dbf57628c9/experiments/quantum-geometry/fixed-pinching-lorentz-covariance)。
+
+   若把正定厄米内积 $h$ 和探测投影 $P_i$ 一起输运，同一助推下的捏合可以协变。用 $h'=(M^{-1})^\dagger hM^{-1}$、$P_i'=MP_iM^{-1}$ 和 $\rho'=M\rho M^\dagger$ 表示新标架中的数据。加权迹 $\operatorname{Tr}(h'\rho')$ 和各探测概率都保留，捏合态也按同一合同变换输运。类时观察者向量能给出 $h$，静止系的旋转对称性仍允许任意自旋方向，选择探测轴需要额外的空间数据。 [随观察者输运内积与探测器的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/c1aac80c8d8d4214cec55252da315aeb38765e4c/experiments/quantum-geometry/transported-observer-pinching)。
+
 4. **死结四（爱因斯坦“大理石对木头”二元论：几何 $G_{\mu\nu}$ 对比物质 $T_{\mu\nu}$）$\Longrightarrow$ 太极—克莱因（$\chi = 0$）喉道奇偶绕数同源分化**：在欧拉示性数 $\chi = 0$ 的不可定向克莱因喉道上，几何场与费米物质源并非异质拼接，而是同一旋量双覆叠（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)）的奇偶穿喉自旋门：
 
    $$
