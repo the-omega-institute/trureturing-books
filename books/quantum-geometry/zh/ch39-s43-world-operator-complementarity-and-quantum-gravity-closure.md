@@ -158,7 +158,7 @@
 
 离散自由标量方程本身可以给出精确守恒的对称应力。把两个场因子向相反方向移位，再对有限 Hermitian 矩阵值的场取对称乘积，得到可在给定态中读出的局部应力。一个八周期例中，两种态有相同的单模应力和平均应力。减去共同平均值后，第一种态有周期度规解，第二种态的交叉项在非零类光模态产生屏幕差，傅里叶系数为 $1/8$，排除了周期解。 [自由标量应力的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/c84f0320f34dcf3fc436a7611ab696a9b17d95de/experiments/quantum-geometry/scalar-spin2-source)
 
-设时间步长为 $\tau$，空间步长为 $a_i$。在 $\sum_i(\tau/a_i)^2<1$ 时，无质量标量应力的每个非零类光系数都为零，周期解只要求中心差分协向量为零的模态没有源。等号处的八周期算例给出屏幕差的傅里叶系数 $1/9$。正质量 $m$ 的同类源在 $\sum_i(\tau/a_i)^2+\tau^2m^2\le1$ 时仍在所有非零类光模态消失。场方程、应力配对和耦合在这里都作为模型输入。 [步长界及其等号算例](https://github.com/the-omega-institute/trureturing-experiments/tree/02948ab78ad7b03b0c49bdf61c7cc7b5872df253/experiments/quantum-geometry/scalar-spin2-cfl)
+设时间步长为 $\tau$，空间步长为 $a_i$。在 $\sum_i(\tau/a_i)^2<1$ 时，无质量标量应力的每个非零类光系数都为零，周期解只要求中心差分协向量为零的模态没有源。等号处的八周期算例给出屏幕差的傅里叶系数 $1/9$。正质量 $m$ 的同类源在 $\sum_i(\tau/a_i)^2+\tau^2m^2\le1$ 时仍在所有非零类光模态消失。严格步长下的无质量结论用到一个三波引理。两条实角频率向量及其和都在同一个中心差分无质量壳上时，其中至少一个的全部正弦分量为零。场方程、应力配对和耦合在这里都作为模型输入。 [三波引理的 Lean 验证](lean:D5/S3/Geometry/Lorentz/CenteredMasslessCFL.strict_massless_centered_triad) [步长界及其等号算例](https://github.com/the-omega-institute/trureturing-experiments/tree/02948ab78ad7b03b0c49bdf61c7cc7b5872df253/experiments/quantum-geometry/scalar-spin2-cfl)
 
 同一平直空间环面也限制了完整应力源。每个时刻，线性化方程的 $0\nu$ 分量在空间均值上恒为零。对于满足全局步长界的有限谐波自由标量，平均能量是若干非负算符平方的加权和。若应力期望非零，平均能量就为正，任意时间边界下都无法求得完整线性响应。此前减去共同均值的算例使用了投影后的源。作为独立的连续模型，平直空间切片的均匀膨胀解在初始能量密度 $\rho_0>0$ 时满足 $6H_0^2=16\pi G\rho_0$。 [空间平均约束与均匀解](https://github.com/the-omega-institute/trureturing-experiments/tree/e96cdb9f2b06579f7c2ef69c1d7e1dfd4e69a00b/experiments/quantum-geometry/scalar-zero-mode-energy)
 
@@ -167,6 +167,10 @@
 自由标量能否自己维持这样的静态源？在三维无限格点上，四片平方可和的初值使点分应力在空间一致趋零，步长稳定界取等号时也成立。各时空奇偶扇区仍分别守恒总能量，初值在给定态中可见时相应能量为正。因此自由局域场无法维持非零的静态应力。 [自由标量的扩散与能量复算](https://github.com/the-omega-institute/trureturing-experiments/tree/8c0d26a76d0e2d2a3bc97378e2f790e2d5145f96/experiments/quantum-geometry/open-scalar-local-decay)
 
 应力即使随时间变化，也能在无限空间中驱动线性度规。假定应力守恒，且在每个时刻具有有限空间支撑，可以用四片初值构造所有整数时刻的空间衰减解。这适用于初值具有有限空间支撑的自由标量所产生的完整点分应力。度规在各时刻都平方可和的充要条件，是每个时空奇偶扇区的总能量均为零。若某个扇区带有净能量，约束方程迫使度规在任意规范下都保留 $1/r$ 量级的尾部。 [开格点初值约束与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/9a7d3ad7c542a6201d433299a72c36879cf3533b/experiments/quantum-geometry/open-cauchy-constraint)
+
+将度规分量放在交错的半步网格上，也能用同一自由标量构造逐点守恒的点分应力。空间最近邻差分连通全部顶点，开空间的初值约束只保留一个总能量荷。对每个时刻具有有限空间支撑的守恒源，可以在各分量自己的时间网格上构造衰减解。总能量为零时可取逐时刻平方可和的解，有净能量时任意规范下都受到 $1/r$ 尺度的尾部约束。 [交错应力和单荷初值复算](https://github.com/the-omega-institute/trureturing-experiments/tree/91199aa13cf96c97e776505b519522a96e9ab161/experiments/quantum-geometry/staggered-point-split-source)
+
+在周期交错网格上，实标量偏离自由场方程时也有精确的配对恒等式。加入一个在自由解上为零的迹项后，应力在每条边上的散度等于两个端点的 Euler 残差均值乘以标量的边差分。分部求和给出一阶作用量的规范抵消。相应的标量变换湮灭常数，在光滑极限趋于标量的 Lie 导数。固定度规时，两条相邻边的变换已经产生一个两步之外的交换子项，超出原来相邻点生成元的支撑。 [离壳恒等式和交换子复算](https://github.com/the-omega-institute/trureturing-experiments/tree/15dbf1e9609fabdd9fcc9fd644a589b96a6d8ddc/experiments/quantum-geometry/offshell-staggered-ward)
 
 若要得到由物质自身维持的静态源，可以先指定一个非相对论的 Schrödinger–Poisson 模型。用同一开格点 Poisson 算子表述吸引势，对任意正耦合和给定正范数，都有指数局域的驻波。所有能量极小态都集中在一个空间奇偶子格，因而只在该子格产生库仑尾。若把势改由一个标量波方程驱动，并将初始势与速度匹配到 Poisson 值，则在固定网格和有限时间内，势和物质分别在一致范数和平方范数下以 $O(c^{-2})$ 收敛。势的误差阶可由单点算例达到。 [束缚态与奇偶选择](https://github.com/the-omega-institute/trureturing-experiments/tree/dcbb61cf96301664f42888c3ea7e08392385fa7e/experiments/quantum-geometry/centered-schrodinger-poisson) [动力学势的 Poisson 极限](https://github.com/the-omega-institute/trureturing-experiments/tree/a291d9e0335687456925e2c42fbc9d2bdd3a6696/experiments/quantum-geometry/centered-schrodinger-wave)
 
@@ -179,6 +183,8 @@
 类光系数消失以后，还要控制接近类光时的响应。对严格满足步长界的无质量标量模型，一对物理频率有界的傅里叶模态在网格加密时给出有界的空间和电型无迹潮汐曲率。固定的共线输入使两种曲率随步长平方衰减。若两输入的方向差和步长同阶，周期算例中的曲率仍可趋于正值。 [近类光潮汐曲率的复算](https://github.com/the-omega-institute/trureturing-experiments/tree/b0070d000ccf5e41c66d53e6d99cbb55d41495ef/experiments/quantum-geometry/scalar-near-null-tidal)
 
 从可解的非类光模态取一个线性潮汐读数，再给两种量子源态标定钟相位 $\pm a$。若模型用源期望值直接指定一个确定相位，在所有端点标定的量子通道中，单份源的最优最坏迹距离为 $(1-\cos a)/2$。对 $N$ 份独立制备，最优误差的首项为 $a^2/(4N)$。若局域均值相同、两两协方差至多为 $\lambda$，最优误差量级为 $a^2(1/N+\lambda)$。当 $1/N$ 和 $\lambda$ 一起趋零时，首项为 $a^2(1/N+\lambda)/4$，两者的相对大小可任意变化。[弱相关下的误差界](https://github.com/the-omega-institute/trureturing-experiments/tree/79799b39d3c02cca5db123fae18ae970088c5c3a/experiments/quantum-geometry/mean-source-asymptotic)两份源且 $0<a\le\pi/2$ 时，精确值为 $(1+\lambda)(1-\cos a)/4$。这些结论以给定的潮汐读数和端点相位标定为前提。 [均值源与钟相位复算](https://github.com/the-omega-institute/trureturing-experiments/tree/00b11560744867399d35ccfc1f63526ca6717e0f/experiments/quantum-geometry/mean-source-phase)
+
+若把离散规范参数直接写成顶点上的标量序列，局部性会给括号加上很强的限制。对特征零域上的单分量序列，平移不变、有限范围的交替双线性括号一旦满足通常的 Jacobi 恒等式，其全部系数都为零。若括号依赖场，Jacobi 恒等式还要计入场变化对括号系数的贡献。一维周期网格的正边长模型给出一个具体构造。固定度规时的中心差分括号有非零 Jacobi 和，计入边长变分后该项精确相消。对秩为 $N-1$ 的差分，正则约束约化后只剩总长度及其共轭动量。 [有限模板的 Jacobi 约束](https://github.com/the-omega-institute/trureturing-experiments/tree/6134e944039d546b1d3202a74993e0874d9a6101/experiments/quantum-geometry/lattice-scalar-jacobi) [一维度规与正则约束](https://github.com/the-omega-institute/trureturing-experiments/tree/6665e0291ebd57cb2cd5f109546f27c3a27c1a14/experiments/quantum-geometry/field-dependent-lattice-bracket)
 
 雅各布森的论证以局部视界的热流和平衡温度为输入。在有限维模型中，可以先问一个更简单的问题：若把完全捏合态的纯度亏损当作熵读数，它能否给出固定参考态的模能量变化？
 
@@ -224,7 +230,11 @@
 
    同一个三角形也可以检验单位三球面上的列维－奇维塔边规则。沿非反足端点 $a,b$ 的最短弧，先在 $a$ 处作测地反射，再在中点作测地反射。写 $m=a+b$，两次反射的复合为 $x\mapsto m\bar a x\bar a m/\lVert m\rVert^2$。它把 $a$ 送到 $b$，在弧所在的二维平面内作最短旋转，并固定该平面的正交补。沿上述三角形正向绕一周，这个复合固定 $1,k$，把 $i$ 送到 $(15i+8j)/17$。然而 $1$ 与 $i$ 的固定轴霍普夫读数原本相同，闭路之后分别为 $i$ 与 $(161i+240j)/289$。因而不存在一个只接受该固定轴 Hopf 读数、却能对每个单位四元数给出正确闭路输出读数的函数。Lean 核对了三个显式反射复合与这一反例。[冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation.result)
 
+   对一般的单位四元数三角形 $a\to b\to c\to a$，要求三条边的端点均非反足。写 $x=\langle a,b\rangle$、$y=\langle b,c\rangle$、$z=\langle a,c\rangle$，令 $D=1+x+y+z$，$\Delta=\det G_3$，$v=\operatorname{Im}(\bar a b)\times\operatorname{Im}(\bar a c)$。闭路在以 $a$ 为基点的坐标里，是单位四元数 $(D+v)/\sqrt N$ 的共轭，其中 $\lVert v\rVert^2=\Delta$，$N=D^2+\Delta=2(1+x)(1+y)(1+z)>0$。当 $\Delta>0$ 时，按 $v$ 定向的转角满足 $\cos E=(D^2-\Delta)/N$、$\sin E=2D\sqrt{\Delta}/N$。反向绕行给出逆映射。$D=0$ 时为半转，$\Delta=0$ 时为恒等。仅当 $D\ne0$ 时，半角公式可写成 $\tan^2(E/2)=\Delta/D^2$。 [冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/SignedTriangleHolonomy.signed_transport_spec) · [完整矩阵复算](https://github.com/the-omega-institute/trureturing-experiments/blob/c31d44fd9210349a6658eb397bf7f7693c5a503d/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
+
    若另加一条制备规则，给定射线后均匀抽取相位再输运，结果就变成一个平均操作。写闭路为 $q\mapsto LqR^{-1}$，令 $c$ 为 $R^{-1}iR$ 在 $i$ 轴上的分量。相位平均消去垂直分量，使布洛赫向量先按比例 $c$ 缩放，再由 $L$ 转动。在最后一次旋转之前，保迹映射为 $D_c(X)=cX+(1-c)\operatorname{Tr}(X)I_2/2$。归一化 Choi 矩阵沿 Bell 态的特征值为 $(1+3c)/4$，其三维正交补上的特征值为 $(1-c)/4$。这个平均操作能作用于任意复合态的一侧，当且仅当 $c\ge-1/3$。Lean 核对了均匀相位平均、两点等权平均以及完全正性阈值。[冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PhaseAverageChannel.phase_average_spec) 把原三角形整体转到和乐轴与 $i$ 重合的位置，和乐角保持不变，$c$ 却从 $15/17$ 变为 $1$。所以即使采用均匀相位制备，和乐角也不足以确定去极化量。[有理算例与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b6f8c04a52f525737be667c02df47bdebd208d9d/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
+
+   固定轴的确定性下降也可用同一条冻结定理判定。任一 $q$ 与 $qi$ 的输入射线相同，其输运输出读数的距离平方为 $4(1-c^2)$。若存在确定性下降，必有 $c^2=1$。反过来，这个条件让每一对的实际输出都等于共同平均，因此输出是 $c\,Lh_i(q)L^{-1}$。单位右旋子下，这正等价于 $R^{-1}iR=\pm i$。在已有的旋量复结构中，右乘 $R^{-1}$ 分别保持或翻转复结构，因而诱导酉或反酉操作。负号对应 $c=-1$，归一化 Choi 谱包含 $-1/2$。
 
    两个相距四分之一圈的四元数相位等权时，所得平均与均匀制备相同。原三角形取权重 $3/4$ 和 $1/4$ 时，对同一射线换用两个相差四分之一圈的相位原点，平均读数的距离平方变为 $64/289$。逐拍套用均匀平均信道时，在模型中为每一拍重新制备条件相位。[相位偏差复算](https://github.com/the-omega-institute/trureturing-experiments/blob/1741e09ae9d7dd318a579d2ba5bb45397fa803b6/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
 
@@ -473,6 +483,8 @@ $$
    静止球壳给出了可严格计算的一种质量响应。在几何单位下，固定中心质量 $c$ 和 $k\ge1$ 层壳的面积半径 $0<R_1<\cdots<R_k$，取 $2c\le R_1$。沿 $m_j(t)=m_j+t v_j$ 改变各层固有质量，并逐层用静态接合式计算外部质量 $M(t)$。若在 $t=0$ 从第二层起每一层的有符号外向平方根均为正，则 $M''(0)\le0$，且等号当且仅当所有 $v_j=0$。[Lean 验证的质量二阶变分](lean:D5/S3/Geometry/Lorentz/NestedShell/MassCurvature.exterior_curvature)
 
    要用这些质量预测钟读数，还须指定以四个分支的总能量为本征值的哈密顿量，以及共同的外部保持时间。选择使条件相位为 $\pi$ 的保持时间，并校准各钟的局域相位，四个分支的振幅为 $(1,1,1,-1)/2$。固定另一只钟时，将每只钟的相干保留率都校准为 $3/8$。若另取本章的联合捏合信道，两钟各测一次泡利 $Y$，结果乘积的期望为 $3/8$；若两钟独立退相干，期望为 $(3/8)^2=9/64$。相关的经典计时抖动也可模拟联合捏合的读数，引力归因还需要独立证据。[四分支薄壳与两钟复算](https://github.com/the-omega-institute/trureturing-experiments/blob/683def6d5fa5267fed6164845ddafd4014494968/experiments/quantum-geometry/interior-clock-mass/four-branch-pinching.md)
+
+   从两个独立制备的路径比特出发，在同样制备的不同样本上分别测 $X_AX_B$ 和 $Y_AZ_B$。对乘积态，两项均值之和是两个局域布洛赫向量各取两个分量的点积，故 $W=\langle X_AX_B\rangle+\langle Y_AZ_B\rangle\le1$。可分混合态也满足这个界。本章在乘积基底中的标量捏合保持输入的可分性。要越过这个界，须给出额外的相互作用。一组相距 $2.546$ km 的四极源，在相同的局域相位校准和给定的 $18.74$ kHz 窄带驱动下，线性化爱因斯坦真空模型预言两项之和为 $1.271091$。一个与应力张量的迹耦合的无质量标量场，配上两个独立局域浴，可以匹配静态牛顿响应和各自的路径可见度，却预言 $0.614448$。实测时还需独立约束相关驱动和其他双点相互作用。[双点读出与源校准](https://github.com/the-omega-institute/trureturing-experiments/blob/ac87ed42f88a6a0a7321edfc6ced9e1a487f895a/experiments/quantum-geometry/interior-clock-mass/tt-trace-scalar-null.md)
 
    还可以逐对测量四个钟分支的条纹可见度。设已校准的环境只记录第一只钟的比特。按该比特分成两组，每组的两个分支保留全部可见度（因子为 $1$），跨组因子为 $r=3/4$。再加入一个独立的退相干环境，两环境的因子逐对相乘。若六对条纹只测模长，且总可见度因子均为 $s$，则新环境的记录态在组内的重叠模长为 $s$，跨组为 $s/r$。由 $2(s/r)^2\leq 1+s^2$ 得 $s\leq 3/\sqrt{23}$。二维纯记录态即可达到上界。若经相位校准后还要求六个复因子都等于正实数 $s$，同一分组的上界收紧为 $3/5$。一次读数约束的是指定时刻的记录。另一个有限振子模型可以在三个等时间隔内重现逐步独立捏合的所有钟干预概率，而在第六步自由演化后完全恢复条纹。[记录态维数与可见度](lean:D5/S3/Quantum/Measurement/Dephasing/PairedRecordDimension.visibility_iff) · [薄壳记录校准](https://github.com/the-omega-institute/trureturing-experiments/blob/ff2a089c67caae87b42b59828acf399cf5fb7262/experiments/quantum-geometry/interior-clock-mass/shell-record.md) · [有限钟干预与条纹恢复](https://github.com/the-omega-institute/trureturing-experiments/blob/3fb9a296681cd6ab0782a204239a959894bd4853/experiments/quantum-geometry/interior-clock-mass/finite-clock-process.md)
 

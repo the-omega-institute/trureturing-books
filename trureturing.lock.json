@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9a12ecfdbdc4a5dd38c5f121a576c0e1b88624e6",
-  "pinned_at": "2026-12-06T18:16:25Z",
+  "commit": "6aea5721c0641d57934536d107cdb3f51a423717",
+  "pinned_at": "2026-12-06T19:28:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2109,35 +2109,6 @@
         "propext"
       ]
     },
-    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapFixedTailCorrection.fourthGap_bounded_fixed_tail_signed_correction": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapFixedTailCorrection",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapFixedTailCorrection.fourthGap_bounded_fixed_tail_signed_correction",
-      "kind": "theorem",
-      "statement_id": "sha256:de7ce11e4e6ad9c826f56ec6d778df1f227d4cc0f29c4e4f3e52a7878d45c8ac",
-      "line": 339,
-      "signature": "theorem fourthGap_bounded_fixed_tail_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) (T : List ℝ) (hT : ∀ t ∈ T, 0 ≤ t ∧ t < 1) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k i : ℕ) (lam s : ℝ), 0 < k → i ≤ k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → 0 ≤ s → let r"
-    },
-    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedFourthGapSpectralCorrection",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedFourthGapSpectralCorrection.fourthGap_bounded_spectral_signed_correction",
-      "kind": "theorem",
-      "statement_id": "sha256:ed966a1d2b36ac5b8e5f9819e5a391c7261fad14706ab1d3e214684cbde795ca",
-      "line": 529,
-      "signature": "theorem fourthGap_bounded_spectral_signed_correction (a : Fin 3 → ℝ) (cutoff : ℝ) (hcutoff : 0 ≤ cutoff) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam s : ℝ), 0 < k → 0 ≤ lam → lam ≤ cutoff → lam ≤ k → 0 ≤ s → let r"
-    },
-    "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass.critical_mass_bounded_signed_correction": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanBoundedSignedCriticalGapMass",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanBoundedSignedCriticalGapMass.critical_mass_bounded_signed_correction",
-      "kind": "theorem",
-      "statement_id": "sha256:d352254d464684accb6cda066a1b2b9b6ea4f437f9f2228d53bdebb616f1d082",
-      "line": 39,
-      "signature": "theorem critical_mass_bounded_signed_correction (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {D : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ D)) (htail : ∀ t ∈ D, t < b) (α β γ : ℝ) (q : Fin N → ℝ) (hq : ∀ j, (q j) ^ 2 < v) (Λ : ℝ) (hΛ : 0 ≤ Λ) : let exponents : Fin 3 → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence.singular_grid_coalescence": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCoalescence.singular_grid_coalescence",
@@ -2863,6 +2834,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapFixedTailCorrection.fourthGap_uniform_fixed_tail_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapFixedTailCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapFixedTailCorrection.fourthGap_uniform_fixed_tail_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:ca3e3802c97ccc8085c3db26be531f081be3b67ee385713294f8aacf038698f6",
+      "line": 167,
+      "signature": "theorem fourthGap_uniform_fixed_tail_signed_correction (a : Fin 3 → ℝ) (δ : ℝ) (hδ : 0 < δ) (length : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : List ℝ), T.length = length → (∀ t ∈ T, 0 ≤ t ∧ t ≤ 1 - δ) → ∀ (k i : ℕ) (lam s : ℝ), 0 < k → i ≤ k → 0 ≤ lam → lam ≤ k → 0 ≤ s → let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSignedCorrection",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapSignedCorrection.fourthGap_uniform_lattice_signed_correction",
@@ -2870,6 +2854,27 @@
       "statement_id": "sha256:34139eae7d60eef2d493d16387b7ad5d801fd7453ef3270f7903f3e96e0256ac",
       "line": 466,
       "signature": "theorem fourthGap_uniform_lattice_signed_correction (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam : ℝ), 0 < k → 0 ≤ lam → lam ≤ (k : ℝ) → let r"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformFourthGapSpectralCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformFourthGapSpectralCorrection.fourthGap_uniform_spectral_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:bad06f1d33ab1ae5e649cbd177fcf98ef10f44a1175aa047183e6ec7e5179e95",
+      "line": 482,
+      "signature": "theorem fourthGap_uniform_spectral_signed_correction (a : Fin 3 → ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (lam s : ℝ), 0 < k → 0 ≤ lam → lam ≤ k → 0 ≤ s → let r"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformSignedCriticalGapMass.critical_mass_uniform_signed_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanUniformSignedCriticalGapMass",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanUniformSignedCriticalGapMass.critical_mass_uniform_signed_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:5f30557d6417aad472ca6de485e6dcfff8999946f721026987cd176c4ac3fa71",
+      "line": 40,
+      "signature": "theorem critical_mass_uniform_signed_correction (m N : ℕ) {a b v : ℝ} (ha : 0 < a) (hcrit : b * v = 1) (d : ℕ) {D : List ℝ} (hdepth : (depthRates m a).Perm (List.replicate (d + 1) b ++ D)) (htail : ∀ t ∈ D, t < b) (α β γ δ : ℝ) (hδ : 0 < δ) : let exponents : Fin 3 → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold.fixed_last_depth_classification": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold",
@@ -10966,6 +10971,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/CenteredMasslessCFL.strict_massless_centered_triad": {
+      "module": "D5/S3/Geometry/Lorentz/CenteredMasslessCFL",
+      "name": "D5.S3.Geometry.Lorentz.CenteredMasslessCFL.strict_massless_centered_triad",
+      "kind": "theorem",
+      "statement_id": "sha256:57a3de8a50384ecd72d2f12c5be1f39732070919980ce7d6c0e7afba3a0f0a13",
+      "line": 104,
+      "signature": "theorem strict_massless_centered_triad (weight : Fin 3 → ℝ) (positive : ∀ i, 0 < weight i) (strict : ∑ i, weight i < 1) (p₀ q₀ : ℝ) (p q : Fin 3 → ℝ) (hp : OnShell weight p₀ p) (hq : OnShell weight q₀ q) (hr : OnShell weight (p₀ + q₀) (fun i => p i + q i)) : CenteredZero p₀ p ∨ CenteredZero q₀ q ∨ (Real.sin (p₀ + q₀) = 0 ∧ ∀ i, Real.sin (p i + q i) = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq": {
       "module": "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D",
       "name": "D5.S3.Geometry.Lorentz.ConformalGroupSO24In4D.conformalInv_diff_normSq",
@@ -18938,7 +18956,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.DescentRefutation.result",
       "kind": "theorem",
-      "statement_id": "sha256:efcd298882926eae9a3f3e5b449b24bf1f1aa2d0554fda539de4e4a2ff2818ce",
+      "statement_id": "sha256:201d7cf38b6818f5b8708eec2f539f39315a22363db4cb73f636010dec3bd7cd",
       "line": 51,
       "signature": "theorem result : ¬ claim",
       "axioms": [
@@ -18954,6 +18972,19 @@
       "statement_id": "sha256:1fb924a7fe1ad77148df650ed6b974148120a70ea72cbabd414f2b1feda0606f",
       "line": 340,
       "signature": "theorem phase_average_spec (L R q : unitary ℍ[ℝ]) : let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/SignedTriangleHolonomy.signed_transport_spec": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/SignedTriangleHolonomy",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.SignedTriangleHolonomy.signed_transport_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:0e9daa2e419ea73bb2975bc61253dc4e1345b728599e3fccfdeec76f661ba3b6",
+      "line": 317,
+      "signature": "theorem signed_transport_spec (a b c : ℍ[ℝ]) (ha : Quaternion.normSq a = 1) (hb : Quaternion.normSq b = 1) (hc : Quaternion.normSq c = 1) (hx : -1 < gramDot a b) (hy : -1 < gramDot b c) (hz : -1 < gramDot a c) : let b'",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
