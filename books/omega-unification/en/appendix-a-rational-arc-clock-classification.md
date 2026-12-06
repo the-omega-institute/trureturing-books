@@ -406,6 +406,8 @@ $$
 
 The assertion about $R$ is reused at its published written-proof scope; the proof of (C2) is independent of it. The three-integral subgroup, finite images modulo $3^n$, general rational rays, and the real completion also retain their separate definitions; none replaces $G,K,N$ here. [Carrier comparison in D.7](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent)
 
+A rational change of observation frame need not preserve this fixed twelve-class partition. [Rational Observer Frames and a Common Heap Quotient](appendix-a-rational-observer-frames.md#ou-rational-observer-frames) constructs the covariant quotients for all nonzero rational conjugators and proves that a heap congruence coarsening every frame partition has this $G/R\simeq C_3$ as its finest choice. Pointwise frame invariance is a further requirement.
+
 #### The actual native action on the twelve classes {#ou-rational-circle-closure-native-action}
 
 The [native trigram and Hurwitz definitions](https://github.com/the-omega-institute/trureturing-books/blob/8634470f75e67e59592e372cb20e6600b242f4ad/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3) suffice to determine the restriction of the quotient. The group
