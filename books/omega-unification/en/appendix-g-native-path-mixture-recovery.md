@@ -598,3 +598,17 @@ $$
 and the two cross overlaps both vanish. For $-1/4<t<1/2$ all three adjacent overlaps lie in $(0,1)$. The normalized oriented volumes are $\pm(2t-1)/(2(1+2t^2))$, which are nonzero on this interval. A second example uses the positive probe $(1,1,1,1)/2$ and words $(2,49,11)$ and $(2,31,37)$ at the same terminal. Its three adjacent overlaps and the endpoint overlap are $1/2$, the five-coordinate vectors agree, and the oriented volumes are $-1/2,+1/2$.
 
 [Exact probe-rigidity replay](https://github.com/the-omega-institute/trureturing-experiments/blob/9aeef1888302364ccd49190f24839b52c8e2c6da/experiments/ch39-omega-research/replay/acute-heap-orbit-probe-rigidity.py)
+
+## Bounding the first orientation failure
+
+At the registered unit probe $x_*=p/\sqrt{310}$, write an overlap difference of two words as $D(x)=x^{\mathsf T}Sx$. Each single overlap has symmetric matrix of operator norm at most one, so $\|S\|_2\le2$. If $d=D(x_*)$ and $x=x_*+h$ is a unit probe, then $x_*\cdot h=-\|h\|_2^2/2$. After separating the tangent part of $Sx_*$ this gives
+$$
+|D(x)-d|\le 2\|Sx_*-dx_*\|_2\|h\|_2+(2+|d|)\|h\|_2^2.
+$$
+For radius $r=0.005245$, first discard word pairs whose signed-volume polynomials agree, then pairs with a reference overlap gap above $4r$. The remaining 134 pairs each have a separating overlap by the displayed bound. The replay checks it by squaring the inequality after subtracting the quadratic term, using exact rational arithmetic.
+
+The acute catalogue is constant on this ball. Each adjacent overlap has symmetric eigenvalues $1$ and $-1/2$, because each native letter acts as the identity on one plane and as a $2\pi/3$ rotation on its complement. Conjugating by a prefix preserves those eigenvalues and subtracting $I/4$ gives an operator of norm $3/4$. Unit probes therefore give a chordal Lipschitz bound of $3/2$ for an adjacent overlap. At $x_*$ these overlaps are at distance at least $3/310$ from zero and $7/310$ from one, so no acute decision changes.
+
+On the line $p+t(21,-37,7,1)$, the two words $(4,11,51)$ and $(4,19,43)$ ending at terminal 3 have identical overlaps when $-4+1860t-24t^2=0$. Their signed-volume sum vanishes there. At the smaller root both are strictly acute and their volumes are nonzero and opposite. The chordal distance of the normalized probe is less than $0.005268$.
+
+[Exact spherical-gradient replay](https://github.com/the-omega-institute/trureturing-experiments/blob/a89ee510b2868ca78e964054e042230f7ebb7a14/experiments/ch39-omega-research/replay/acute-heap-orbit-probe-radius.py)
