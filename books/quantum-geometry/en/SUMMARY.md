@@ -180,6 +180,7 @@
   - [33.8 All Forces in One Arc: Intra-Cell Gauge Triad, Inter-Cell Clock-Load Gravity, and Planck-Scale Reckoning](ch39-s09-unified-arc-forces-and-planck-convergence.md)
   - [33.9 Arc-Field Grand Unified Theory (AF-GUT): Concentric Four-Field Arc Connections, Weinberg Angle 3/8 Running, and Clock-Budget Einstein Closure](ch39-s11-af-gut-arc-field-grand-unification.md)
   - [33.10 Uniform Isotropic Three-Dimensional Field Ontology and Observer Slice Manifestation: Haar Singlets, Moiré Beats, and Four Cosmological Puzzles Revisited](ch39-s12-uniform-field-and-observer-slice.md)
+  - [33.11 Why Quantum Mechanics Exhibits Strictly Pairwise Interference: Sorkin Third-Order Cancellation (I₃ ≡ 0), the 8 × 8 Two-Ended Handshake, the No-Signaling Lock, and Uniting 1-Simplex Edge Waves with 3x³ = 1 Bulk Confinement](ch33-s11-pairwise-interference-sorkin-zero-and-edge-bulk-duality.md)
 
 # Part IX Mutual Illumination and Breaking Attachment: In-Field Observers, Memory Pointers, Ontological QRAM, and Geodesic Intelligence
 
