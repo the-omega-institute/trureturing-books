@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e867cff4bfe1d3f084b7d7461d4bf0f88cc1d2ce",
-  "pinned_at": "2026-12-06T21:05:02Z",
+  "commit": "72a2ccc304b3c35ec557a36f9fddb745cdd4a27b",
+  "pinned_at": "2026-12-06T21:39:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1818,6 +1818,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold.original_cost_threshold": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingRatioThreshold.original_cost_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:4e41480274d2152fae034a3b5d3cfb2f1671eb41db28c39baf705c736c43a6bb",
+      "line": 255,
+      "signature": "theorem original_cost_threshold {t : ℝ} (ht : t ∈ Ioc 0 1) {z : ℝ × ℝ} (hz : z ∈ legalRatios) (hmin : IsMinOn (fun z : ℝ × ℝ => threeDesignCost t z.1 z.2) legalRatios z) : z.2 = 1 ∧ z.1 ∈ Ioo (2/3) (5/7) ∧ ∀ r ∈ Icc (2/3 : ℝ) (5/7), let comparisonScale",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered",
@@ -1875,14 +1888,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:e18a2711c03149f527a1ba648a8889b2e530a73cbb826ff651f6a3123ce5cc34",
+      "statement_id": "sha256:5f25952d478888179f54c42a6e353032d1477644766dcfe2412fa088fc38af32",
       "line": 154,
-      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
