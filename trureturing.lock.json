@@ -21083,6 +21083,45 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceNumerator.coherence_numerator_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceNumerator",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64CoherenceNumerator.coherence_numerator_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5abe73edb14d9f9cf4cd61568be44ceb389d2b493d207e635f5c5e80d2b2cab8",
+      "line": 402,
+      "signature": "theorem coherence_numerator_iff (r : ℚ) (n p q : ℕ) (hp : 0 < p) (hq : 0 < q) (cop : p.Coprime q) (effective : r^(n+1) = (p:ℚ)/q) (strict : Bool) (B : ℕ) (a : ℤ) : let k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_horizontal_tips_sharp": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64CoherenceResolution.physical_horizontal_tips_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:17a7552aed297d2e59aa8ade96ebe1b83f58c02548796cace2ae6bb5e168cf22",
+      "line": 140,
+      "signature": "theorem physical_horizontal_tips_sharp (H : ℕ) (hH : 0 < H) : let m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_output_resolution": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64CoherenceResolution.physical_output_resolution",
+      "kind": "theorem",
+      "statement_id": "sha256:17a7552aed297d2e59aa8ade96ebe1b83f58c02548796cace2ae6bb5e168cf22",
+      "line": 96,
+      "signature": "theorem physical_output_resolution (r : ℚ) (n : ℕ) : let m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64ExactPurityRank.opposite_axis_least_ranks": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64ExactPurityRank",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64ExactPurityRank.opposite_axis_least_ranks",
