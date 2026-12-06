@@ -612,3 +612,29 @@ The acute catalogue is constant on this ball. Each adjacent overlap has symmetri
 On the line $p+t(21,-37,7,1)$, the two words $(4,11,51)$ and $(4,19,43)$ ending at terminal 3 have identical overlaps when $-4+1860t-24t^2=0$. Their signed-volume sum vanishes there. At the smaller root both are strictly acute and their volumes are nonzero and opposite. The chordal distance of the normalized probe is less than $0.005268$.
 
 [Exact spherical-gradient replay](https://github.com/the-omega-institute/trureturing-experiments/blob/a89ee510b2868ca78e964054e042230f7ebb7a14/experiments/ch39-omega-research/replay/acute-heap-orbit-probe-radius.py)
+
+## Exact distance to the first orientation failure
+
+In the ball of radius $0.005268$, the same exact gradient test leaves only 32 potentially orientation-changing word pairs. Their nonzero overlap differences are all $\pm x^{\mathsf T}Bx/2$ with the same symmetric matrix
+$$
+B=\begin{pmatrix}2&1&0&1\\1&0&-1&-2\\0&-1&-2&1\\1&-2&1&0\end{pmatrix}.
+$$
+Of these pairs, 16 are acute at the registered probe and throughout the ball. They occur four each at terminals 3, 19, 44 and 60. Their signs disagree at the closest point of the quadric $x^{\mathsf T}Bx=0$.
+
+Indeed $B^2=6I$, $p^{\mathsf T}Bp=-8$ and $Bp=(21,-37,7,1)$. Put
+$$
+t=\frac{8}{1860+\sqrt{1860^2-384}},\qquad q=p+tBp,\qquad A=I-tB.
+$$
+Then $q^{\mathsf T}Bq=0$, $A$ is positive definite, and $Aq=(1-6t^2)p$. For any unit $x$ on the quadric, $x^{\mathsf T}Ax=1$ and Cauchy–Schwarz in the $A$ inner product gives
+$$
+p\cdot x\le \sqrt{p^{\mathsf T}A^{-1}p}.
+$$
+Equality for the maximum holds only at $x=q/\|q\|_2$. This maximizes the inner product with the registered direction and so minimizes chordal distance. As the replay checks opposite signs on all 16 acute pairs there, this unique probe is the first orientation failure. Its exact distance is $\sqrt{2-2(p\cdot q)/(\sqrt{310}\|q\|_2)}$, approximately $0.005267811239790028$.
+
+Equivalently, separating the $+\sqrt6$ and $-\sqrt6$ eigenspaces of $B$ gives
+$$
+\rho_*=\sqrt{2-2\sqrt{\frac{1+\sqrt{1-8/72075}}2}}.
+$$
+A unit vector on the quadric has squared norm $1/2$ in each eigenspace. Aligning its two components with those of $p$ gives the maximizing cosine, since the squared norm imbalance of the normalized $p$ is $8/(310\sqrt6)$ in magnitude.
+
+[Exact first-failure replay](https://github.com/the-omega-institute/trureturing-experiments/blob/897caad1570eb7c452067fb862ee67a49c0436c1/experiments/ch39-omega-research/replay/acute-heap-orbit-first-failure.py)
