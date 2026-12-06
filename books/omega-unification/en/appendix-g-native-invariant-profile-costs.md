@@ -558,6 +558,41 @@ These are realizable in chronological order. On the support of the prefix effect
 
 The polynomial identities $AC_{XZX}=BC_{XZZ}=LF$ give unconditional successes $a^2/44$ and $a^2/6$, respectively. To favor the actual large-$|z|$ branch, transform the entire fixed instrument by the reciprocal symmetry. This leaves the $X$ good ray unchanged, swaps the computational coordinates of the $Z$ good ray and changes the target by $X\otimes Z$, up to an overall phase. Implement the swaps on each good $Z$ block and apply $X\otimes Z$ to the successful output. This gives the success $25b^2/132$. On $|z|\ge5$ it is at least $625/3432>9/50$. The certified first positive ordinate exceeds $14$, and the occurrence law pairs positive and negative ordinates. Since $z=2\gamma$, every actual $|z|$ exceeds $28$. The improvement holds on each actual occurrence and thus also for its original-law average. [Certified low ordinates](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
 
+#### The exact set of adaptive success profiles
+
+The shared prefix effects give a finite semidefinite description of every exact success profile at cap three. Use $C_\sigma$ and $F$ as above. A successful Kraus map on a mixed string $\sigma$ obeys
+$$
+ K C_\sigma=L(\alpha+\beta z)F .
+$$
+For $XZZ$ this is the preceding multiplier condition. For $XXZ$, the even coordinates span all even polynomials through degree six. Indeed the four even coordinates $L^2,z^2L^2,4z^2,4z^4$ are independent by their constant and leading terms. The odd coordinates span $zL,z^3L$. Thus at each root of $L$ the odd parts of $g(1-z^2)$ and $2zg$ vanish. They are $(1-z^2)g_{\rm odd}$ and $2zg_{\rm even}$, respectively, so both parts of $g$ are divisible by $L$. Conversely both vector polynomials $LF,zLF$ have all coordinates in the relevant spans for either string. Permuting the input factors covers the other mixed strings.
+
+For every mixed $\sigma$, take two real matrices $S_{\sigma,0}, S_{\sigma,1}$ whose outputs on $C_\sigma$ are $LF,zLF$. Solving these coefficient identities gives the matrices on the six-dimensional span of $C_\sigma$. Extend them by zero on its orthogonal complement. Complete the basis by eight maps $S_{\sigma,2},\ldots,S_{\sigma,9}$ that vanish on this span and form a basis of the maps from its two-dimensional orthogonal complement to the four-dimensional output. Keeping those maps allows the terminal effects to obey bounds set by a prefix rather than by the full identity.
+
+Let $\pi_q$ be the probability of the initial address $q\in\{X,Z\}$. Write $R_{qr}\succeq0$ for the effect on the first good qubit of choosing the second address $r$, including the factor $\pi_q$. Write $T_{qrs}\succeq0$ for the effect on the first two good qubits of choosing the third address $s$, including the earlier addresses. For a mixed string $\sigma=qrs$ take a Hermitian coefficient Gram matrix $J_\sigma\succeq0$ in its ten-map basis, with leading $2$-by-$2$ block $H_\sigma$. Set
+$$
+ E_\sigma=\sum_{i,j=0}^9 (J_\sigma)_{ij}S_{\sigma,i}^\dagger S_{\sigma,j}.
+$$
+Use zero success effects for the all-one-type strings. The constraints are
+$$
+ \pi_X+\pi_Z=1,\quad \pi_q\ge0,\qquad
+ \sum_r R_{qr}\preceq\pi_q I_2,\qquad
+ \sum_s T_{qrs}\preceq R_{qr}\otimes I_2,\qquad
+ E_{qrs}\preceq T_{qrs}\otimes I_2 .
+$$
+The success probability on the physical input is $v^{\mathsf T}Mv$ with
+$$
+ M=\sum_{\sigma\ {\rm mixed}}2^{-m(\sigma)} H_\sigma,
+$$
+where $m(\sigma)$ counts $X$ addresses. Factoring $J_\sigma$ gives coefficients of success Kraus maps, so this formula follows from the multiplier and the physical normalization. Only the real part of $M$ contributes on real $v$.
+
+For necessity, keep the orthogonal good/bad flags and collect every successful operation with the same address string. Pull the effect of the second-address choice back to the first good input and the third-address choice back to the first two good inputs. Completeness of the instruments, including possible aborts, gives the two sum constraints. The pulled-back success effect for a string is bounded by the third-address effect tensored with the newly supplied qubit identity. Exact polynomial purity puts each success matrix in the indicated basis, giving its positive coefficient Gram. This description allows measurements and quantum memory between requests.
+
+For sufficiency, choose $q$ with probability $\pi_q$ and, on a first good input, take the decision Kraus operators $\sqrt{R_{qr}/\pi_q}$, omitting any address with $\pi_q=0$. After the second good input, choose $s$ with operators $\sqrt{T_{qrs}}((\sqrt{R_{qr}})^+\otimes I_2)$, where $+$ is the inverse on the support and zero on the kernel. On a good third input use $K_\ell((\sqrt{T_{qrs}})^+\otimes I_2)$ for the success matrices $K_\ell$ from $J_{qrs}$. The PSD bounds force each pulled-back effect to vanish on the kernel of its prefix effect. They also bound the sum of the displayed effects by the identity on the reached support, by conjugating the inequalities with the inverse prefix square root. Failure effects complete the instruments. Let $P_R,P_T$ be the support projectors of $R_{qr},T_{qrs}$. The kernel bounds give $\sqrt{T_{qrs}}(P_R\otimes I_2)=\sqrt{T_{qrs}}$ and $K_\ell(P_T\otimes I_2)=K_\ell$. Hence the composed operator conditional on the first address is $K_\ell/\sqrt{\pi_q}$. The initial draw of probability $\pi_q$ gives the full branch operator $K_\ell$. This proves realizability of every feasible profile.
+
+The feasible set is compact. The prefix bounds imply $E_\sigma\preceq I_8$. For each linearly independent map basis the trace of $E_\sigma$ bounds the trace of $J_\sigma$ from below by a positive constant times that trace, using the least eigenvalue of its Hilbert–Schmidt Gram matrix. All prefix variables and all $J_\sigma$ are therefore bounded, and the constraints are closed.
+
+For a designated occurrence $z_0$, maximizing $v(z_0)^{\mathsf T}Mv(z_0)$ gives its exact optimal probability. For a fixed distribution over occurrences the objective is $\operatorname{tr}(M\mathbb E[vv^{\mathsf T}])$. Each feasible point specifies one instrument fixed across occurrences. Both objectives are linear, and their maximizing instruments can depend on the designated occurrence or law.
+
 ### Reachable field and explicit expected prices
 
 Every finite-dimensional pure output family attainable with positive success at every occurrence from these two selectable sources, or by almost-sure finite-stopping recovery, is a rational projective function of $z$. Indeed finite product sectors are generated by polynomial vectors in $z$ up to nonzero scalar normalizations, and every fixed success Kraus map gives a polynomial vector. All their wedge components vanish at the infinite promised set, even across finite stopping horizons, yielding one primitive representative as above. Conversely first obtain fresh restored $v$ copies by independent retries of the proved original-ray module. For any primitive degree-$d$ representative in $z$, the symmetric Dicke coefficient map from $d$ such carriers, scaled to a contraction, gives exact positive success. The ratio $\|P(z)\|^2/(1+z^2)^d$ is bounded below by a positive constant on the real projective line, including infinity by its nonzero leading coefficient. Repetitions have uniformly finite mean. This proves the complete reachable pure field $\mathbb C(z)$.
