@@ -505,7 +505,7 @@ $$
 $$
 \frac B{\delta^2}=\frac Bg\,\frac g{\delta^2}\longrightarrow0.
 $$
-同时 $E/B=gB/\delta^2=O(g)\to0$，所以所选半径属于同一允许噪声族的小噪声部分。下一节的立方根窗口给出该半径的匹配下界，[全部噪声半径一节](#ou-native-two-width-endpoint-all-noise)则给出更广的恢复规律及其夹角条件。
+同时 $E/B=gB/\delta^2=O(g)\to0$，所以所选半径属于同一允许噪声族的小噪声部分。下一节的立方根窗口改进了上述估计，并给出该半径下匹配的上下界。[全部噪声半径一节](#ou-native-two-width-endpoint-all-noise)则给出更广的恢复规律及其夹角条件。
 
 ### 任一带符号端点位移下的尖锐立方根窗口 {#ou-native-two-width-endpoint-cubic-window}
 
@@ -651,7 +651,7 @@ g/\delta^{2/3},&g/\delta^{3/2}\ge1,
 \end{cases}
 \longrightarrow0.
 $$
-第二支的收敛由 $g/\delta^{2/3}=(g/\delta)\delta^{1/3}\to0$ 得到。前节在 $B/\delta^2=O(1)$ 假设下的单半径上界仍成立。在实际中点尺度下，上下界匹配。
+第二支的收敛由 $g/\delta^{2/3}=(g/\delta)\delta^{1/3}\to0$ 得到。前节在 $B/\delta^2=O(1)$ 假设下的单半径上界仍成立。在实际中点尺度下，立方根上下界共同给出更精确的 $d g/\delta^{2/3}$ 量级。
 
 ## 直至饱和的自适应恢复 {#ou-native-two-width-endpoint-all-noise}
 

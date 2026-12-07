@@ -505,7 +505,7 @@ Along every coalescing sequence with $g\log X\to0$, this yields $\delta\sim4/\lo
 $$
 \frac B{\delta^2}=\frac Bg\,\frac g{\delta^2}\longrightarrow0.
 $$
-Also $E/B=gB/\delta^2=O(g)\to0$, so the selected radius is in the small-noise part of the same admissible family. The next cube-root window supplies the matching lower bound at this radius, and the [all-noise section](#ou-native-two-width-endpoint-all-noise) gives the broader recovery law with its angle qualification.
+Also $E/B=gB/\delta^2=O(g)\to0$, so the selected radius is in the small-noise part of the same admissible family. The next cube-root window improves the preceding estimate and gives matching bounds at this radius. The [all-noise section](#ou-native-two-width-endpoint-all-noise) gives the broader recovery law with its angle qualification.
 
 ### A sharp cube-root window for either signed endpoint displacement {#ou-native-two-width-endpoint-cubic-window}
 
@@ -651,7 +651,7 @@ g/\delta^{2/3},&g/\delta^{3/2}\ge1,
 \end{cases}
 \longrightarrow0.
 $$
-The second branch tends to zero because $g/\delta^{2/3}=(g/\delta)\delta^{1/3}\to0$. The preceding single-radius upper bound under $B/\delta^2=O(1)$ remains valid. At the actual midpoint scale, the two bounds match.
+The second branch tends to zero because $g/\delta^{2/3}=(g/\delta)\delta^{1/3}\to0$. The preceding single-radius upper bound under $B/\delta^2=O(1)$ remains valid. At the actual midpoint scale, the cube-root upper and lower bounds give the sharper order $d g/\delta^{2/3}$.
 
 ## Adaptive recovery through saturation {#ou-native-two-width-endpoint-all-noise}
 
