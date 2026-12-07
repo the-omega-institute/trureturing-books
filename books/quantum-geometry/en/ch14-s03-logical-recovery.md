@@ -54,6 +54,39 @@ Two important domain boundaries apply to [@prop-orthogonal-syndrome-recovery]:
 
 2. **Algebraic decoding on the syndrome support versus a globally trace-preserving channel**: $\mathrm{syndromeDecoding}(S, \cdot) = \sum_{i \in s} S_i^* (\cdot) S_i$ is an algebraic recovery formula on the direct sum $\bigoplus_{i \in s} \operatorname{range}(S_i)$. Whenever $|s|d < n$ so that $\sum_{i \in s} S_i S_i^* \neq I_n$, one cannot unconditionally claim that $\{S_i^*\}_{i \in s}$ alone defines a trace-preserving (CPTP) channel on the entire physical space $M_n(\mathbb{C})$; a full physical channel requires completing the Kraus operators on the orthogonal complement $I_n - \sum_{i \in s} S_i S_i^*$.
 
+### Logical coherence compatible with a syndrome distribution {#sec-repetition-syndrome-inverse}
+
+In the three-qubit repetition code, a single flip and its complementary double flip share a syndrome. If each physical qubit undergoes an $X$ rotation, their amplitudes enter the same decoded branch. The syndrome probabilities determine the squared norm of each branch. To ask what they tell us about logical coherence, we can characterize every decoded channel compatible with those four probabilities.
+
+::: {.theorem #thm-repetition-syndrome-inverse title="Logical channels compatible with three-qubit repetition syndromes" lean="D5/S3/Quantum/Recovery/Repetition/InverseCompatibility.decoded_round_iff_inverseCases"}
+Encode $\lvert 0\rangle,\lvert 1\rangle$ as $\lvert 000\rangle,\lvert 111\rangle$. Apply the three independent rotations $e^{-i\theta_j X/2}$, with $\theta_j\in[-\pi/2,\pi/2]$, and correct the minimum-weight representative in each syndrome. Write $s_{12},s_{23}\in\{1,-1\}$ for the two parity check outcomes and set $m_{12}=\mathbb E s_{12}$, $m_{23}=\mathbb E s_{23}$, and $m_{13}=\mathbb E(s_{12}s_{23})$. The probabilities are independent of the logical input.
+
+Call $(\tau,\kappa)$ compatible with the three moments if one choice of the angles gives these moments and the unconditional decoded channel
+$$
+\rho\longmapsto \frac{1+\tau}{2}\rho+\frac{1-\tau}{2}X\rho X+i\kappa[X,\rho],
+\qquad [X,\rho]=X\rho-\rho X.
+$$
+The exact compatibility conditions are as follows.
+
+- If all three moments are positive, put $x_i=\sqrt{m_{ij}m_{ik}/m_{jk}}$ for $\{i,j,k\}=\{1,2,3\}$. Compatibility holds exactly when all $x_i\le 1$, $\tau=(x_1+x_2+x_3-x_1x_2x_3)/2$, and $16\kappa^2=\prod_i(1-x_i^2)$.
+- If exactly one moment equals $a>0$ and the other two are zero, or if all three are zero and $a=0$, the exact conditions are
+  $$
+  0\le a\le1,\qquad \sqrt a\le\tau\le(1+a)/2,\qquad
+  16\kappa^2+4\tau^2=(1+a)^2.
+  $$
+- All other moment triples, including any with exactly two positive entries, are impossible.
+
+Every compatible pair is attained by some triple of angles.
+:::
+
+::: proof
+The four branches pair a minimum-weight flip pattern with its complement. The two amplitudes in each pair have a relative phase of $\pm i$ whenever both are nonzero. The cross term cancels in the branch probability and contributes to the commutator in the decoded channel. Writing $x_j=\cos\theta_j$ gives $m_{ij}=x_ix_j$ and $\kappa=-\prod_j\sin\theta_j/4$. When all moments are positive, the three products determine all three $x_j$. Otherwise one $x_j$ vanishes. The other two have product $a$ and sum $2\tau$, so they must be the roots $\tau\pm\sqrt{\tau^2-a}$. The stated interval for $\tau$ puts both roots in $[0,1]$. Reversing the sign of one angle preserves all syndrome probabilities and reverses the sign of $\kappa$. The full proof is checked by the Lean kernel.
+:::
+
+For instance, $(\pi/2,\pi/2,\pi/2)$, $(\pi/2,\pi/2,-\pi/2)$, and $(0,\pi/2,\pi/2)$ all give the uniform syndrome distribution. Their $(\tau,\kappa)$ are $(0,-1/4)$, $(0,1/4)$, and $(1/2,0)$, respectively.
+
+Huang, Doherty, and Flammia give the forward channel calculation for nonuniform coherent rotations in § III C of their study of error correction with coherent noise. [Huang–Doherty–Flammia](https://arxiv.org/abs/1805.08227)
+
 Orthogonal syndromes are the clearest coordinate form: they assume the coefficient matrix is diagonal in advance. The frozen source also gives a finite rectangular construction without that assumption. Its input errors are $n\times d$ matrices, while the recovery operators are $d\times n$ matrices, so the result crosses the physical/logical dimension boundary explicitly.
 
 ::: {.theorem #thm-finite-kraus-recovery-sufficiency title="Finite Rectangular Kraus Scalar Products Give an Actual Recovery" lean="D5/S3/Quantum/Recovery/FiniteKrausReversibility.scalar_products_construct_left_inverse"}
