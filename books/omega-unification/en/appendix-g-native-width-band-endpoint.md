@@ -51,7 +51,7 @@ $$
 \mathfrak R_X(R,\theta,d,\xi)
 \asymp d\min\left\{1,\frac{\sqrt{WE/L}}{B}\right\}.
 $$
-The constants depend on the fixed band and fixed spectrum and are uniform in the width gap, target gap, admissible $d$, plane angle and all $\xi\ge0$. The nodes may depend on the known spectrum and target locations and may approach each other arbitrarily as $X$ varies. Recovery is exact at $E=0$. This is a predeclared two-width result. The optimal adaptive recovery order for bands touching $1$ remains open.
+The constants depend on the fixed band and fixed spectrum and are uniform in the width gap, target gap, admissible $d$, plane angle and all $\xi\ge0$. The nodes may depend on the known spectrum and target locations and may approach each other arbitrarily as $X$ varies. Recovery is exact at $E=0$. This is a predeclared two-width result. A sharp adaptive risk formula for every noise radius in a band touching $1$ remains open.
 
 ## Proof for arbitrary separation {#ou-native-two-width-proof}
 
@@ -269,4 +269,102 @@ d\min\{1,\sqrt{E\min\{1,g\log X\}}/B\},&K=[r_-,1].
 $$
 When $g\log X\to0$, the left-side design coefficient $W_R/L$ is of smaller order than the right-side coefficient, and the square-root noise coefficient improves by a factor of order $\sqrt{g\log X}$. The risk retains its cap at $d$. For positive noise sequences with $E/B^2=O(1)$, the ratio of the left-side risk to the right-side risk tends to zero. More generally, $E g\log X/B^2\to0$ still gives a strict improvement in risk order. Once $E\min\{1,g\log X\}\gtrsim B^2$, both sides have risk of order $d$.
 
-The endpoint designs use the finite-scale function $G_X$. Its limit $G$ has its minimum exactly at $1$, and the twice differentiated counting term determines the leftward displacement of the finite-scale minimum. This establishes the optimal predeclared two-width order. Optimal adaptive recovery on a band touching $1$, with the second width allowed to depend on the first noisy record, remains open.
+The endpoint designs use the finite-scale function $G_X$. Its limit $G$ has its minimum exactly at $1$, and the twice differentiated counting term determines the leftward displacement of the finite-scale minimum. This establishes the optimal predeclared two-width order. The full adaptive risk over all noise radii in a band touching $1$ remains open.
+
+## A two-query adaptive separation inside a favorable endpoint band {#ou-native-two-width-endpoint-adaptive}
+
+The predeclared formula above holds for every noise radius. We now give an adaptive upper bound at one radius. Let the local minimum of $G_X$ lie inside the band at distance $\delta>0$ from the endpoint. Assume
+$$
+\delta\longrightarrow0,\qquad g/\delta\longrightarrow0,\qquad B/\delta^2=O(1).
+$$
+Take the known noise radius
+$$
+E=\frac{gB^2}{\delta^2},\qquad \xi=s_\theta E.
+$$
+This is a member of the same admissible noise family because the two-plane model and the predeclared theorem allow every $E=\xi/s_\theta\ge0$. If $\mathfrak R_X^{\mathrm{ad},2}(E)$ denotes deterministic recovery with at most two adaptive paired queries, with $X$ and $E$ known, then
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E)\lesssim d\,\frac g\delta,\qquad
+\inf_R\mathfrak R_X(R,\theta,d,\xi)\asymp d\min\left\{1,\frac g{\delta^{3/2}}\right\}.
+$$
+The ratio of the adaptive upper bound to the optimal predeclared risk tends to zero, including when the latter is capped at $d$.
+
+Write $r_1=1$ and $\Phi_X(s)=G_X(1+\sigma s)$. For a sufficiently large fixed $M$, the curvature bounds from the endpoint proof give, for $L\in[\delta,M\delta]$,
+$$
+\Phi_X(\delta)-\Phi_X(0)\le-\frac c2\delta^2,\qquad
+\Phi_X(M\delta)-\Phi_X(0)\ge\left(-CM+\frac c2M^2\right)\delta^2.
+$$
+Choose $r_2=1+\sigma L$. The Lagrange identity is
+$$
+h(-m_X)=\frac{(1+m_X)(r_2+m_X)}{r_2-1}\bigl[G_X(1)-G_X(r_2)\bigr].
+$$
+Thus $h(-m_X)$ has opposite signs at the two ends of the $L$ interval and has magnitude at least $c'\delta$. Choose a target $y_*$ with $w_*=1$. The affine derivative bound gives $h(-y_*)=h(-m_X)+O(g)$, so $h(-y_*)$ ranges across $[-\varepsilon\delta,\varepsilon\delta]$. In particular, one choice has $h(-m_X)=0$ and hence $W=\mathcal L_X(h)\asymp g$. Every choice in this tuning family has $L\asymp\delta$.
+
+For the estimation step define
+$$
+\ell(r)=H_X(r_2)\frac{r-1}{r_2-1}.
+$$
+Then $\ell(1)=0$, $\ell(r_2)=H_X(r_2)$, $\ell(-y_i)$ has sign $-\sigma$, and $\mathcal L_X(\ell)\asymp1/\delta$. The two-plane left inverse and division by $H_X$ recover the normalized vectors at the two queried widths with error $O(E)$. For every legal fit compatible with the same record, write
+$$
+q=2Bp=ch+t\ell,\qquad
+\frac{Y(1)}{H_X(1)}=n+cm,\qquad
+\frac{Y(r_2)}{H_X(r_2)}-\frac{Y(1)}{H_X(1)}=tm.
+$$
+The affine extrapolation bound at the two negative target points gives $\|q\|_{\infty,K}\lesssim B/g$. The tuned design and the physical legality comparison above give $B/g\lesssim X^{-1/2}$, so all normalized vectors in the fit are uniformly bounded. From the first noisy vector set
+$$
+A=\sqrt{\bigl(\|\widetilde Z_1\|^2-1\bigr)_+}.
+$$
+For every compatible fit,
+$$
+|A^2-c^2|\le CE,\qquad \bigl||t|-|t'|\bigr|\le CE.
+$$
+
+Put $T=C_0B/\delta$ with $C_0$ large. Since $\sqrt E=\sqrt g\,B/\delta\ll T$, there are two cases. If $A\le T$, select the midpoint-tuned width with $h(-m_X)=0$ and orient all fits so that $t\ge0$. Then $|c|,|c'|\lesssim T$ and
+$$
+\mathcal L_X(q-q')\lesssim gT+\frac E\delta.
+$$
+If $A>T$, orient all fits so that $c>0$. The pilot estimate gives $c/A\in[1/2,2]$ and $|c-c'|\lesssim E/A$. Select $r_2$ so that
+$$
+h(-y_*)=\sigma\kappa\frac BA,\qquad \kappa\ge8.
+$$
+This is feasible because $B/A<\delta/C_0$. The same finite target constraint applies to every compatible fit
+$$
+|q(-y_*)|\le2B.
+$$
+Since $ch(-y_*)$ has sign $\sigma$ and magnitude at least $\kappa B/2>2B$, while $\ell(-y_*)$ has sign $-\sigma$, this common constraint forces $t>0$ for every fit. Consequently
+$$
+\mathcal L_X(q-q')\lesssim \frac E\delta+\frac{BE}{A^2}+\frac{gE}{A}.
+$$
+In both cases, using $A>T$ in the second one and the selected value of $E$ gives
+$$
+\mathcal L_X(q-q')\lesssim\frac E\delta+\frac{gB}{\delta}.
+$$
+The signed residue map converts this into an offset error at most
+$$
+C\,d\left(\frac{E}{B\delta}+\frac g\delta\right)=O\left(d\,\frac g\delta\right)
+$$
+where $B/\delta^2=O(1)$ was used. A legal fit exists because the true model is feasible.
+
+At the same radius, the predeclared endpoint formula and $g/\delta\to0$ give
+$$
+d\min\left\{1,\frac{\sqrt{E(g/\delta)}}B\right\}=d\min\left\{1,\frac g{\delta^{3/2}}\right\}.
+$$
+Therefore
+$$
+\frac{\mathfrak R_X^{\mathrm{ad},2}(E)}{\inf_R\mathfrak R_X(R,\theta,d,\xi)}\lesssim
+\frac{g/\delta}{\min\{1,g/\delta^{3/2}\}}=
+\begin{cases}
+\sqrt\delta,&g/\delta^{3/2}\le1,\\
+g/\delta,&g/\delta^{3/2}\ge1,
+\end{cases}
+$$
+which tends to zero in both the unsaturated and saturated cases.
+
+For the actual zeta spectrum in the left band, the twice differentiated correction gives
+$$
+\delta=1-r_*\asymp\frac1{\log X}+g^2.
+$$
+Along every coalescing sequence with $g\log X\to0$, this yields $\delta\sim4/\log X$ and $g/\delta\to0$. The tuned physical comparison gives $B/g\lesssim X^{-1/2}$, hence
+$$
+\frac B{\delta^2}=\frac Bg\,\frac g{\delta^2}\longrightarrow0.
+$$
+Also $E/B=gB/\delta^2=O(g)\to0$, so the selected radius is in the small-noise part of the same admissible family. This subsection proves an upper-bound separation at that family of radii. It does not give a sharp adaptive risk formula for all noise radii in endpoint bands.
