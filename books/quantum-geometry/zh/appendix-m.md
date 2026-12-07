@@ -551,6 +551,42 @@ $$
 
 有限误差证书限制零点的位置；当尺寸趋于无穷时，误差下降的首项还会限制同一位置能容纳的重数。这把 Nyman 逼近与 Li 质量接到了 RH 之后仍开放的单零点问题上。
 
+::: {.remark #rem-appm-native-adjoint-moment title="Nyman 原生伴随矩的精确公式（手工推导）"}
+有限 Gram 证书使用的是真实伴随目标，因此在选择包络或截止之前先写出这个目标很有帮助。令
+
+$$
+\rho_k(u)=\left\{\frac1{ku}\right\},\qquad
+V_k=\rho_k-\frac1k\rho_1\quad(k\ge2),
+$$
+
+并令 $C_j=(1/(j+1),1/j)$。在 $C_j$ 上写 $1/u=j+t$，于是 $V_k(u)=(j\bmod k)/k$、$\rho_1(u)=t$。由 Tonelli 定理得到非负级数
+
+$$
+q_k:=\langle V_k,\rho_1\rangle
+ =\sum_{j\ge1}\frac{j\bmod k}{k}
+ \left(\log\frac{j+1}{j}-\frac1{j+1}\right).
+$$
+
+对数项与倒数项必须同步截断。对 $j=1,\ldots,kN-1$ 求和，再用 Stirling 公式与 digamma 递推，得到
+
+$$
+\boxed{
+q_k=\frac{k-1}{2k}\log(2\pi)-\frac{\log k}{2k}
+ +\frac1{k^2}\sum_{r=1}^{k-1}r\,\psi\!\left(\frac{r+1}{k}\right)},
+\qquad \psi=\frac{\Gamma'}\Gamma.
+$$
+
+再用 Gauss 有理参数公式及有限根单位和，得到等价的余切形式
+
+$$
+\boxed{
+q_k=\frac{k-1}{2k}\left(\log\frac{2\pi}{k}-\gamma_{\!\rm E}\right)
+ -\frac{\pi}{2k^2}\sum_{r=1}^{k-1}r\cot\frac{\pi r}{k}}.
+$$
+
+例如 $q_2=(\log\pi-\gamma_{\!\rm E})/4$。这些恒等式评价的正是有限证书所用的原生 Mellin/Nyman 目标；它们没有换成拟合矩或另一 Gram 矩阵。此推导是手工结果，并未新增 Lean 声明。它把 Nyman/Burnol 路线可复现地接到经典特殊函数数据上；零点定位与单重性结论仍由上文各自的证据边界和开放问题约束。
+:::
+
 要将有限零点族与总质量比较，先给出一个不依赖 RH、且保留解析重数的计数界。
 
 ::: {.proposition #prop-appm-explicit-unit-zero-count title="单位虚部窗口的显式零点计数" lean="D5/S3/Weil/ZeroData/ExplicitLargeHeightZeroCount.zetaZeroConfig_large_count_explicit"}

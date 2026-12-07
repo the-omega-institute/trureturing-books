@@ -552,6 +552,42 @@ Item 4 of [@prop-ch34-nyman-beurling-frozen-facts] therefore excludes zeros with
 
 Finite error certificates constrain the locations of zeros. As the dimension tends to infinity, the leading error rate also constrains the multiplicity at each location. This connects Nyman approximation and Li mass to the simplicity problem that remains open after RH.
 
+::: {.remark #rem-appm-native-adjoint-moment title="An Exact Native Nyman Adjoint Moment (Manual derivation)"}
+The finite Gram certificates use the actual adjoint target, so it is useful to record that target before any enclosure or cutoff is chosen. Put
+
+$$
+\rho_k(u)=\left\{\frac1{ku}\right\},\qquad
+V_k=\rho_k-\frac1k\rho_1\quad(k\ge2),
+$$
+
+and let $C_j=(1/(j+1),1/j)$. Writing $1/u=j+t$ on $C_j$ gives $V_k(u)=(j\bmod k)/k$ and $\rho_1(u)=t$. Tonelli's theorem therefore gives the nonnegative series
+
+$$
+q_k:=\langle V_k,\rho_1\rangle
+ =\sum_{j\ge1}\frac{j\bmod k}{k}
+ \left(\log\frac{j+1}{j}-\frac1{j+1}\right).
+$$
+
+The logarithmic and reciprocal pieces must be truncated together. Summing $j=1,\ldots,kN-1$ and then applying Stirling's formula and the digamma recurrence yields
+
+$$
+\boxed{
+q_k=\frac{k-1}{2k}\log(2\pi)-\frac{\log k}{2k}
+ +\frac1{k^2}\sum_{r=1}^{k-1}r\,\psi\!\left(\frac{r+1}{k}\right)},
+\qquad \psi=\frac{\Gamma'}\Gamma.
+$$
+
+Applying Gauss's rational-argument formula and the finite root-of-unity sums gives the equivalent cotangent form
+
+$$
+\boxed{
+q_k=\frac{k-1}{2k}\left(\log\frac{2\pi}{k}-\gamma_{\!\rm E}\right)
+ -\frac{\pi}{2k^2}\sum_{r=1}^{k-1}r\cot\frac{\pi r}{k}}.
+$$
+
+For example, $q_2=(\log\pi-\gamma_{\!\rm E})/4$. These identities evaluate the same native Mellin/Nyman target used by the finite certificates; they do not replace it with a fitted moment or a different Gram matrix. The derivation is manual and is not a new Lean declaration. Its role is a reproducible bridge from the Nyman/Burnol route to classical special-function data, while the zero-localization and simplicity conclusions remain governed by the separate evidence and open-problem boundaries above.
+:::
+
 To compare a finite zero family with the total mass, first record a counting bound that retains analytic multiplicities and requires no RH assumption.
 
 ::: {.proposition #prop-appm-explicit-unit-zero-count title="An Explicit Zero Count in a Unit Ordinate Window" lean="D5/S3/Weil/ZeroData/ExplicitLargeHeightZeroCount.zetaZeroConfig_large_count_explicit"}
