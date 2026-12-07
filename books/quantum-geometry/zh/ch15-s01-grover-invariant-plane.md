@@ -109,3 +109,49 @@ $$
 ::: {.viz src="grover-reflections" height="560"}
 Grover 两次反射的完整实验室：拖动镜 2 上的初始态改 $\theta$，换 $N$，用 ← → 一面一面地照镜子；右边的柱子是每一步之后的成功概率 $\sin^2((2n+1)\theta)$（[@thm-grover-uniform-rotation]）。查询下界 $\Omega(\sqrt{N})$ 是文献结果，未在本书形式化。
 :::
+
+## 角度不确定时，如何固定 Grover 迭代次数 {#sec-grover-angle-band}
+
+如果必须在知道精确初始角之前选定迭代次数，初始角区间 $[\theta_0-h,\theta_0+h]$ 经 $n$ 次普通 Grover 迭代后，会变成半宽为 $(2n+1)h$ 的角度区间。某个次数虽然把名义角送到成功率的峰顶，放大的角度偏差却可能使更少的迭代更稳妥。
+
+::: {.theorem #thm-grover-band-minimum title="固定 Grover 迭代次数的最坏情形成功率" lean="D5/S3/Quantum/Dynamics/GroverBandMinimax.attained_band_minimum"}
+设 $h\ge0$。对 $n$ 次普通 Grover 迭代，乘子 $d=2n+1$，角为 $\theta$ 时的成功概率是 $\sin^2(d\theta)$。记 $\delta_d$ 为 $d\theta_0$ 到最近成功峰 $\pi/2+k\pi$（$k\in\mathbb Z$）的距离。允许角度区间上的最小成功概率为
+
+$$
+\cos^2\!\left(\min\{\pi/2,\delta_d+dh\}\right).
+$$
+
+这个最小值可以取到。
+:::
+
+::: proof
+如果展宽后的区间仍位于最近成功峰所在的一瓣内，离峰更远的端点给出最小值。如果区间到达这一瓣的边界，就包含一个成功振幅为零的角。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-grover-band-critical-width title="名义精确 Grover 方案的临界角宽" lean="D5/S3/Quantum/Dynamics/GroverBandMinimax.rational_deviation D5/S3/Quantum/Dynamics/GroverBandMinimax.optimal_iff_affine_minimizer D5/S3/Quantum/Dynamics/GroverBandMinimax.critical_denominator D5/S3/Quantum/Dynamics/GroverBandMinimax.critical_schedule"}
+设 $h>0$，且整个角度区间包含于 $(0,\pi/2)$。令 $\theta_0=p\pi/(2q)$，其中 $p<q$ 为互素的正奇数。记 $M=(q-1)/2$，并令 $b\in\{1,\ldots,M\}$ 为满足 $pb\equiv\pm1\pmod q$ 的唯一整数。
+
+令 $R_m=\min\{mp\bmod q,\;q-(mp\bmod q)\}$，即 $mp$ 到最近 $q$ 的倍数的距离。全部最优乘子恰为 $d=q-2m$，其中 $m$ 在 $0,\ldots,M$ 中使下式最小
+
+$$
+R_m-\frac{2qhm}{\pi}.
+$$
+
+名义上精确命中的乘子 $q$ 在半宽小于
+
+$$
+h_*=\frac{\pi}{2qb}
+=\frac{\pi}{2}\min_{\substack{1\le m\le M\\ k\in\mathbb Z}}
+\left|\frac pq-\frac km\right|
+$$
+
+时唯一最优。如果 $h=h_*$ 仍在允许范围内，全部最优乘子恰为 $q-2jb$，其中 $0\le j\le\lfloor M/b\rfloor$。当 $h>h_*$ 时，$q$ 失去最优性。若 $p=1$，临界宽度等于允许半宽的上边界。
+:::
+
+::: proof
+乘子 $q$ 使展宽后的区间中心落在峰顶。如果 $qh<\pi/2$，每个更大的乘子都因展宽量更大而严格落后于 $q$。若 $qh\ge\pi/2$，它们的最坏成功率已经为零，而乘子 $1$ 的最坏成功率仍为正。
+
+对剩余的乘子 $d=q-2m$，名义偏差为 $\pi R_m/q$，截断前的角半径是 $qh+(\pi/q)(R_m-2qhm/\pi)$。乘子 $1$ 有正的保证，因此最小半径小于 $\pi/2$，所有最优方案都由上式确定。由 $bp\equiv\pm1\pmod q$ 可知 $m\equiv\pm bR_m\pmod q$。因为 $m\le M$，取最小绝对余数给出 $m\le bR_m$。等号要求 $m$ 是 $b$ 的倍数。反过来，若 $m=jb\le M$，则 $mp\equiv\pm j\pmod q$ 且 $j\le M$，所以 $R_m=j$。把这个等号条件代入比较式，得到临界宽度和全部并列方案。
+:::
+
+取 $\theta_0=3\pi/10$，记 $x=10h/\pi$。三个候选乘子 $5,3,1$ 的比较值分别是 $0,2-x,1-2x$。允许的半宽满足 $h<\pi/5$，所以 $x<2$，乘子 $3$ 从不取到最小值。另外两项在 $x=1/2$ 相交，即 $h=\pi/20$。半宽小于它时，迭代两次最优。超过它时，直接测量初态最优。临界点处两种方案的保证相同。
