@@ -174,6 +174,7 @@
     - [有理弧体状态与等钟输运](appendix-a-rational-arc-clock-classification.md)
       - [有理观测标架与共同堆商](appendix-a-rational-observer-frames.md)
       - [有理四元数射线的有限堆商](appendix-a-rational-projective-heap-quotients.md)
+        - [有理四元数最小忠实堆商的核唯一性](appendix-a-rational-minimum-kernel-uniqueness.md)
       - [有限坐标高度下的记录分离与条件解码](appendix-a-rational-height-separation.md)
     - [实际测地线的直角接合与等钟](appendix-a-induced-geodesic-orthogonal-clocks.md)
       - [有理等时腰圆路径的亏格一族](appendix-a-waist-genus-one.md)

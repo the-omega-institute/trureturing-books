@@ -1,8 +1,8 @@
 # Finite Heap Quotients of Rational Quaternion Rays {#ou-rational-projective-heap-quotients}
 
-`ARGUED` When the state carrier expands from rational norm-one quaternions to all nonzero rational quaternion rays, how many composable state classes are needed to retain every word transformation of the original native dictionary? The exact minimum is **24**, and every minimum target group is $S_4$. Uniform reduction of conjugation modulo four, followed by removal of an explicit central involution, constructs a quotient attaining the bound. If the quotient must also preserve exactly the joint relation $M$ on the original signed states, its coarsest exact extension has **192** states. The first task retains transformations; the second additionally fixes which original states are equal in the record.
+`ARGUED` When the state carrier expands from rational norm-one quaternions to all nonzero rational quaternion rays, how many composable state classes are needed to retain every word transformation of the original native dictionary? The exact minimum is **24**, and the source equality relation attaining it is unique: the rays whose conjugation matrix modulo four is $I$ or an explicit central involution $B$ form its kernel $L_*$. Every such twenty-four-class heap quotient, anchored at the image of the source identity, has a unique isomorphism with $W\cong S_4$ commuting with the source maps. If the quotient must also preserve exactly the joint relation $M$ on the original signed states, its coarsest exact extension has **192** states. The first task requires retention of transformations; the second also prescribes the signed pullback relation.
 
-[Rational Observer Frames](appendix-a-rational-observer-frames.md#ou-rational-frame-c79-joint-record) already supplies twelve-class and forty-eight-class records on the signed norm-one group. This page proves the constructions, lower bounds, exact pullbacks and universal properties on the full projective carrier used in D.6 and D.7. The mechanism is to obtain a modulo-four matrix for every rational ray from integrality at two, force a twenty-four-state lower bound using the rational octahedral subgroup, and compute the conjugation image on the forty-eight-class joint group to obtain the coarsest exact $M$ extension. These are complete written algebraic proofs, with no new Lean kernel verification.
+[Rational Observer Frames](appendix-a-rational-observer-frames.md#ou-rational-frame-c79-joint-record) already supplies twelve-class and forty-eight-class records on the signed norm-one group. This page proves the constructions, lower bounds, exact pullbacks and universal properties on the full projective carrier used in D.6 and D.7. Integrality at two gives a modulo-four matrix for every rational ray, and the rational octahedral subgroup forces the twenty-four-state lower bound. The [complete kernel-uniqueness proof](appendix-a-rational-minimum-kernel-uniqueness.md#ou-rational-minimum-kernel-uniqueness) starts with any kernel attaining that bound and determines the same source relation. This page also computes the conjugation image on the forty-eight-class joint group to obtain the coarsest exact $M$ extension. The evidence consists of written algebraic proofs, with no new Lean kernel verification.
 
 ## Carrier, dictionary, and heap quotients {#ou-projective-heap-setting}
 
@@ -361,9 +361,46 @@ $$
 
 with attainment by (19). At equality the inclusion $O\to\mathcal P/L$
 is an isomorphism. Every minimum target is consequently $S_4$, with the
-native $A_4$ embedded in it. This equality case does not classify all
-normal kernels of index 24 in $\mathcal P$, or prove a largest faithful
-kernel exists.
+native $A_4$ embedded in it. More strongly, for **every** normal subgroup
+$L\triangleleft\mathcal P$ of the original group,
+
+$$
+\bigl([\mathcal P:L]=24\ \text{and the native }A_4\times A_4\text{ action is faithful}\bigr)
+\quad\Longleftrightarrow\quad L=L_*.
+\tag{21a}
+$$
+
+This classifies all source kernels attaining the faithful minimum.
+For any nonzero rational representatives $x,y$, the relation is exactly
+
+$$
+\begin{aligned}
+x\sim y
+&\Longleftrightarrow f([x])=f([y])\\
+&\Longleftrightarrow c(x)^{\mathsf T}c(y)\in\{I,B\}\\
+&\Longleftrightarrow c(y)=c(x)\ \text{or}\ c(y)=Bc(x).
+\end{aligned}
+\tag{21b}
+$$
+
+Equivalently, let $\pi:\mathcal P\twoheadrightarrow Y$ be any surjective
+heap map with $|Y|=24$, and anchor at $o=\pi(1)$. Its native action is
+faithful if and only if there is a unique group isomorphism
+
+$$
+\eta:W\longrightarrow Y_o,\qquad \pi=\eta\circ f.
+\tag{21c}
+$$
+
+It is also a heap isomorphism, and $\eta(I)=o$; uniqueness fixes both
+source maps. The [complete proof](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-arbitrary)
+starts with an arbitrary $L$ satisfying the left side of (21a).
+It assumes neither factorization through $c$ or $\theta$ nor containment
+of $M$ or equality with the signed kernel $J$ below. It first forces
+that containment, then uses a rational frame shear to force the exact
+pullback $J$, and finally determines the map on all rays by a centralizer
+argument. Greatestness across all finite or infinite faithful quotients
+remains a separate open question.
 
 ## Signed restrictions, the third pullback, and nonextension {#ou-projective-heap-restrictions}
 
@@ -710,7 +747,7 @@ Therefore $K_M\subset L_*$.
 The induced surjection $Q_M\to W$ has eight-element fibers.
 On its $G$-image the exact kernel is $J/M$, of order four.
 
-## Record choices, boundaries, and two open kernel questions {#ou-projective-heap-boundaries}
+## Record choices, boundaries, and the open greatest-kernel question {#ou-projective-heap-boundaries}
 
 D.7's [native ternary descent](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent)
 and [complete twelve-reference composition](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition)
@@ -718,7 +755,7 @@ involve the following different tasks.
 
 | Required information and actual carrier | Proved conclusion |
 |---|---|
-| All unchanged native word transformations on full $\mathcal P$, in surjective heap quotients | (19)--(21): exact minimum 24 and faithful group $A_4\times A_4$ |
+| All unchanged native word transformations on full $\mathcal P$, in surjective heap quotients | (19)--(21c): exact minimum 24, unique source kernel $L_*$, and faithful group $A_4\times A_4$ |
 | Restriction of that construction to signed $G$ | Exact kernel $J$, twelve classes, distinct from both original frame kernels |
 | Exact extension of the fixed $N$- or $N'$-relation | Impossible for every full-domain heap quotient, including infinite quotients |
 | Exact extension of the joint $M$-relation | (36)--(42): the coarsest extension, exact minimum 192, and natural factor maps |
@@ -734,11 +771,12 @@ ninety-two for exact $M$ extension. The forty-eight-element matrix image
 $\mathscr D$ and the forty-eight-element signed quotient $F=G/M$ are also distinct.
 
 Minimum cardinality, a coarsest faithful quotient, and classification of
-minimizers are different assertions. The cardinality is settled, and all
-minimum targets are $S_4$. Two questions remain unproved: whether there is a
-largest native-faithful normal kernel in $\mathcal P$, equivalently a coarsest
-native-faithful heap quotient, and which index-24 normal kernels occur.
-No uniqueness or nonuniqueness of the constructed kernel $L_*$ is asserted.
+minimizers are different assertions. Equations (21a)--(21c) determine the
+minimum and the unique source relation attaining it. What remains open is
+whether a greatest native-faithful normal kernel in $\mathcal P$ exists
+across all finite or infinite targets, equivalently a coarsest faithful
+heap quotient. Another faithful kernel need not be comparable with $L_*$,
+so uniqueness at index twenty-four does not prove greatestness.
 In contrast, the exact-$M$ task specifies its pullback relation, for which
 (41)--(42) prove coarseness, minimum, and the equality case.
 
@@ -771,8 +809,11 @@ and successor classes; the finite heap task here adds no retention result
 for those requirements. The [persistent-mark predictive factor](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-least-predictive-factor)
 also keeps its own latent state and preparation scope.
 
-No limit is used in this proof. In particular no arithmetic label is passed
-through D.7's ordered-sewing limit, which takes place in a complete real
+The finite constructions, lower bound, and exact $M$-extension calculation
+on this page use no limit. The [uniqueness proof](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-force-m)
+proves its density and closed-subgroup limiting steps in $\mathbb Q_2$.
+Those steps pass no arithmetic label through D.7's ordered-sewing limit,
+which takes place in a complete real
 unit-spinor space with its own all-subinterval metric-defect and sign
 hypotheses. The rational states are not thereby made complete.
 RH and Dirichlet GRH retain their supplied proved arithmetic scopes and cited
@@ -796,4 +837,4 @@ out above. The inherited book results below are cited at revision
 - **[D7] D.7 Spinor Clocks and Native Gate Readouts**, English, [native ternary descent](https://github.com/the-omega-institute/trureturing-books/blob/e785a45c861bedfdb398c3aaeae93c1a4c2c36c2/books/omega-unification/en/ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent), [twelve-reference composition](https://github.com/the-omega-institute/trureturing-books/blob/e785a45c861bedfdb398c3aaeae93c1a4c2c36c2/books/omega-unification/en/ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition), and its ordered-sewing argument. Full observation, sign lifting and the complete real metric retain their own hypotheses.
 - **[O] OMEGA MATH, Chapter 4**, English, [Origin-Free Heaps, Lie Triple Curvature, and Signed Spinor Double Covers](https://github.com/the-omega-institute/trureturing-books/blob/e785a45c861bedfdb398c3aaeae93c1a4c2c36c2/books/omega-math/en/ch04-heaps-and-lie-triple-curvature.md), Sections 4.1 and 4.3.1. Heap anchoring and rational projective comparisons use those conventions. Equations (1)--(5) supply all group and congruence arguments needed here; formal verification of the complete comparison structure does not supply that reading on these finite quotients.
 - **[V] John Voight, Quaternion algebras**, [author's version 1.0.5](https://jvoight.github.io/quat-book-v1.0.5.pdf), Sections 11.1--11.2, especially Lemmas 11.1.2, 11.2.1 and exact sequence (11.2.3), printed pp. 160--162. Its rational Hamilton algebra is $(-1,-1)_{\mathbb Q}$ with $k=ij$; these passages give the Hurwitz order, its twenty-four units and central-sign quotient $A_4$. Equations (6)--(11) give the elementary proof of the concrete realization needed here.
-- **[SS] Yoav Segev and Gary M. Seitz**, *Anisotropic groups of type $A_n$ and the commuting graph of finite simple groups*, *Pacific Journal of Mathematics* **202**(1) (2002), 125--225, [10.2140/pjm.2002.202.125](https://doi.org/10.2140/pjm.2002.202.125), [publisher text](https://msp.org/pjm/2002/202-1/pjm-v202-n1-p07-s.pdf). Pages 125--126 and Theorem 2 concern noncentral abstract normal subgroups of the simply connected norm-one group over a number field, without a finite-index premise. [A] checks the rational Hamilton central division algebra of degree two, the simply connected inner form of $\mathrm{SL}_2$, and the sole nonarchimedean anisotropic place two. Only its normal-closure identification is inherited through (22). The theorem is not applied directly to the adjoint full-projective group; the finite maps, bounds and universal properties here make no new application of it.
+- **[SS] Yoav Segev and Gary M. Seitz**, *Anisotropic groups of type $A_n$ and the commuting graph of finite simple groups*, *Pacific Journal of Mathematics* **202**(1) (2002), 125--225, [10.2140/pjm.2002.202.125](https://doi.org/10.2140/pjm.2002.202.125), [publisher text](https://msp.org/pjm/2002/202-1/pjm-v202-n1-p07-s.pdf). Pages 125--126 and Theorem 2 concern noncentral abstract normal subgroups of the simply connected norm-one group over a number field, without a finite-index premise. The normal-closure identification of [A] is inherited through (22); this page's finite maps, bounds and exact-extension calculations make no further use of the theorem. The [separate application for (21a)](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-signed-local) checks the signed simply connected group, central division algebra of degree two, sole nonarchimedean anisotropic place two, and noncentrality of the arbitrary pullback kernel, then derives the required continuity. This external theorem supplies that normal-subgroup step; the subsequent book argument establishes the new source-kernel classification.
