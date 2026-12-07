@@ -33153,6 +33153,110 @@
       "line": 104,
       "signature": "theorem marginal_entropy_change_eq_mutual_information_change (U : Matrix (A × B) (A × B) ℂ) (hU : U ∈ Matrix.unitaryGroup (A × B) ℂ) (rho : DensityState (A × B)) : let final"
     },
+    "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.cycle_realization_iff": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
+      "name": "D5.S3.Quantum.Information.GramGeometry.FourStateCycleGram.cycle_realization_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:119619348bb407c867baff267a7b36ec44edf163c3a2fe00764978f471c77068",
+      "line": 638,
+      "signature": "theorem cycle_realization_iff {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) {z : ℂ} (hz : ‖z‖ = 1) {n : ℕ} : (∃ v : Fin 4 → EuclideanSpace ℂ (Fin n), let G",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.equal_modulus_forall_posDef_iff": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
+      "name": "D5.S3.Quantum.Information.GramGeometry.FourStateCycleGram.equal_modulus_forall_posDef_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:119619348bb407c867baff267a7b36ec44edf163c3a2fe00764978f471c77068",
+      "line": 500,
+      "signature": "theorem equal_modulus_forall_posDef_iff {r : ℝ} : (∀ z : ℂ, ‖z‖ = 1 → (cycleGram r r r r z).PosDef) ↔ |r| < 1 / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.equal_modulus_iff": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
+      "name": "D5.S3.Quantum.Information.GramGeometry.FourStateCycleGram.equal_modulus_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:119619348bb407c867baff267a7b36ec44edf163c3a2fe00764978f471c77068",
+      "line": 440,
+      "signature": "theorem equal_modulus_iff {r : ℝ} {z : ℂ} (hz : ‖z‖ = 1) : (cycleGram r r r r z).PosSemidef ↔ r ^ 2 * (2 + ‖1 + z‖) ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.lower_degree_ambiguity": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
+      "name": "D5.S3.Quantum.Information.GramGeometry.FourStateCycleGram.lower_degree_ambiguity",
+      "kind": "theorem",
+      "statement_id": "sha256:119619348bb407c867baff267a7b36ec44edf163c3a2fe00764978f471c77068",
+      "line": 518,
+      "signature": "theorem lower_degree_ambiguity {a b c d : ℝ} {z w : ℂ} (hz : ‖z‖ = 1) (hw : ‖w‖ = 1) : let G",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.phase_exists_iff": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
+      "name": "D5.S3.Quantum.Information.GramGeometry.FourStateCycleGram.phase_exists_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:119619348bb407c867baff267a7b36ec44edf163c3a2fe00764978f471c77068",
+      "line": 157,
+      "signature": "theorem phase_exists_iff {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) : (∃ z : ℂ, ‖z‖ = 1 ∧ (cycleGram a b c d z).PosSemidef) ↔ a ^ 2 + b ^ 2 ≤ 1 ∧ c ^ 2 + d ^ 2 ≤ 1 ∧ (a * d - b * c) ^ 2 ≤ (1 - a ^ 2 - b ^ 2) * (1 - c ^ 2 - d ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.phase_ranges": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
+      "name": "D5.S3.Quantum.Information.GramGeometry.FourStateCycleGram.phase_ranges",
+      "kind": "theorem",
+      "statement_id": "sha256:119619348bb407c867baff267a7b36ec44edf163c3a2fe00764978f471c77068",
+      "line": 409,
+      "signature": "theorem phase_ranges {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (hx : a ^ 2 + b ^ 2 ≤ 1) (hy : c ^ 2 + d ^ 2 ≤ 1) {z : ℂ} (hz : ‖z‖ = 1) : let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.rank_cases": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
+      "name": "D5.S3.Quantum.Information.GramGeometry.FourStateCycleGram.rank_cases",
+      "kind": "theorem",
+      "statement_id": "sha256:119619348bb407c867baff267a7b36ec44edf163c3a2fe00764978f471c77068",
+      "line": 274,
+      "signature": "theorem rank_cases {a b c d : ℝ} {z : ℂ} (hz : ‖z‖ = 1) (h : (cycleGram a b c d z).PosSemidef) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.rank_two_iff": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
+      "name": "D5.S3.Quantum.Information.GramGeometry.FourStateCycleGram.rank_two_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:119619348bb407c867baff267a7b36ec44edf163c3a2fe00764978f471c77068",
+      "line": 295,
+      "signature": "theorem rank_two_iff {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) {z : ℂ} (hz : ‖z‖ = 1) : (cycleGram a b c d z).rank = 2 ↔ a = c ∧ b = d ∧ a ^ 2 + b ^ 2 = 1 ∧ z = -1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.explicit_qubit_orientation": {
       "module": "D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann",
       "name": "D5.S3.Quantum.Information.GroupInvariantPsi.C129QubitBargmann.explicit_qubit_orientation",
