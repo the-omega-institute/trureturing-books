@@ -51,7 +51,7 @@ $$
 \mathfrak R_X(R,\theta,d,\xi)
 \asymp d\min\left\{1,\frac{\sqrt{WE/L}}{B}\right\}.
 $$
-The constants depend on the fixed band and fixed spectrum and are uniform in the width gap, target gap, admissible $d$, plane angle and all $\xi\ge0$. The nodes may depend on the known spectrum and target locations and may approach each other arbitrarily as $X$ varies. Recovery is exact at $E=0$. This is a predeclared two-width result. A sharp adaptive risk formula for every noise radius in a band touching $1$ remains open.
+The constants depend on the fixed band and fixed spectrum and are uniform in the width gap, target gap, admissible $d$, plane angle and all $\xi\ge0$. The nodes may depend on the known spectrum and target locations and may approach each other arbitrarily as $X$ varies. Recovery is exact at $E=0$. This is a predeclared two-width result; below we also prove the [sharp adaptive low-noise order on either endpoint band](#ou-native-two-width-endpoint-low-noise) and a [sharp cube-root window for an inward shift](#ou-native-two-width-endpoint-cubic-window), while the sharp adaptive formula over all endpoint noise radii remains open.
 
 ## Proof for arbitrary separation {#ou-native-two-width-proof}
 
@@ -269,7 +269,145 @@ d\min\{1,\sqrt{E\min\{1,g\log X\}}/B\},&K=[r_-,1].
 $$
 When $g\log X\to0$, the left-side design coefficient $W_R/L$ is of smaller order than the right-side coefficient, and the square-root noise coefficient improves by a factor of order $\sqrt{g\log X}$. The risk retains its cap at $d$. For positive noise sequences with $E/B^2=O(1)$, the ratio of the left-side risk to the right-side risk tends to zero. More generally, $E g\log X/B^2\to0$ still gives a strict improvement in risk order. Once $E\min\{1,g\log X\}\gtrsim B^2$, both sides have risk of order $d$.
 
-The endpoint designs use the finite-scale function $G_X$. Its limit $G$ has its minimum exactly at $1$, and the twice differentiated counting term determines the leftward displacement of the finite-scale minimum. This establishes the optimal predeclared two-width order. The full adaptive risk over all noise radii in a band touching $1$ remains open.
+The endpoint designs use the finite-scale function $G_X$. Its limit $G$ has its minimum exactly at $1$, and the twice differentiated counting term determines the leftward displacement of the finite-scale minimum. This establishes the optimal predeclared two-width order. The following sections give matching low-noise orders on either endpoint band and a matching cube-root window for an inward shift; the full adaptive risk over all endpoint noise radii remains open.
+
+## Sharp adaptive low-noise recovery on either endpoint band {#ou-native-two-width-endpoint-low-noise}
+
+Keep this page's two-target deterministic model, with one shared real orthonormal frame and the legal radius-$d$ offset box, and let $K$ be a fixed positive band with endpoint $1$. Continue to write widths as $r=1+\sigma s$, with $\sigma$ pointing into the band. Define the signed displacement of the finite-scale minimum and the associated geometric scales by
+$$
+s_*=\sigma(r_*-1),\qquad
+\delta=(s_*)_+,\qquad \lambda=(-s_*)_+,\qquad
+w=g+\lambda,\qquad D=g+\lambda+\delta.
+$$
+Thus $\delta$ is the inward displacement, $\lambda$ is the magnitude of the outward displacement, and at least one is zero. Let $X$, the targets and $E=\xi/s_\theta$ be known. For sufficiently large $X$, the minimax error with at most two adaptive paired queries satisfies
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E)\asymp\frac{d\sqrt{wE}}B,
+\qquad 0<E\le wB^2,\qquad
+\mathfrak R_X^{\mathrm{ad},2}(0)=0.
+$$
+This is a written derivation. The constants depend only on the fixed band and spectrum and are uniform in the relative sizes of $g,\delta,\lambda$, admissible $d$, plane angle and the entire displayed noise interval. In particular, an inward displacement gives $w=g$ whether it is larger than, equal to or smaller than the target gap; an outward displacement enters the sharp order through $w=g+\lambda$.
+
+**Uniform geometry and one close width pair.** The [arbitrary-separation proof](#ou-native-two-width-proof) and [endpoint design proof](#ou-native-two-width-endpoint-optimum) give uniform affine coefficient and derivative bounds for every distinct width pair, together with
+$$
+W_R=\mathcal L_X(h_R)\asymp g+|h_R(-m_X)|,\qquad
+cg\le W_R\le C,\qquad h_R=I_RH_X.
+$$
+If $s_*\le0$, write $s_*=-\lambda$. Curvature is uniformly positive on a fixed full neighborhood of zero, so integration from $-\lambda$ gives $\Phi_X'(s)\ge c(s+\lambda)$, where $\Phi_X(s)=G_X(1+\sigma s)$. On the rest of the band, uniform $C^1$ convergence and positivity of the limiting derivative $\sigma G'(1+\sigma s)>0$ give the same bound after decreasing $c$. The Lagrange identity expresses $|h_R(-m_X)|$ as the absolute inward secant slope times a uniformly positive bounded factor, so $W_R\gtrsim g+\lambda=w$. If $s_*>0$, we already have $W_R\gtrsim g=w$. Hence every distinct width pair satisfies
+$$
+cw\le W_R\le C.
+$$
+
+There is also a pair with first width $1$ such that
+$$
+|r_2-1|\asymp D,\qquad W_{\{1,r_2\}}\asymp w.
+$$
+If $s_*\le0$, take inward distance $s=D=g+\lambda$; the upper curvature bound gives $|\Phi_X'(s)|\le C(s+\lambda)$, so this secant slope is $O(w)$. If $\delta\ge g$, use the exact matching level $\Phi_X(s)=\Phi_X(0)$ from the endpoint design proof. Its distance is $\asymp\delta\asymp D$, and it gives $h_R(-m_X)=0$ and $W_R\asymp g$. If $0<\delta<g$, take $s=D=g+\delta$; since $\Phi_X'(\delta)=0$, the upper curvature bound gives $|\Phi_X'(s)|\le C(s+\delta)$, so the secant slope is $O(g)$. All these nodes eventually lie in the band, covering inward, zero and outward displacements. Physical legality applied to this pair gives
+$$
+\frac Bw\lesssim X^{-1/2},\qquad \frac BD=o(1).
+$$
+
+We also need control of $B/g$ for all legal fits. By definition, and because either target atom has mass at least $d$, directly
+$$
+\frac Bg=\frac{d\min_i u_{x_i}}{XS(X)}
+\le\min_i u_{x_i}\,(1+\max_i y_i)\lesssim X^{-1/2}.
+$$
+Here we used $S(X)\ge d/(x_i+X)$. For every legal affine $q=2Bp$, extrapolation from the two negative target values therefore gives $\|q\|_{\infty,K}\lesssim B/g=o(1)$, without any relative-size condition on the displacement and $g$.
+
+**Upper bound from compatible fits, including signs.** Query $r_1=1$ first. The two-plane left inverse, the known multiplier $M_X$ and division by $H_X$ give an estimate of the normalized vector $Z_1=Y(1)/H_X(1)$, denoted $\widetilde Z_1$, with error $O(E)$. For any subsequently chosen $r_2\ne1$, set
+$$
+h=I_{\{1,r_2\}}H_X,\qquad
+\ell(r)=H_X(r_2)\frac{r-1}{r_2-1},\qquad
+q=2Bp=ch+t\ell.
+$$
+Write $Z_2=Y(r_2)/H_X(r_2)$. Every legal fit compatible with the same noisy record satisfies, within its own shared orthonormal frame,
+$$
+Z_1=n+cm,\qquad Z_2-Z_1=tm,\qquad
+Z_1\cdot(Z_2-Z_1)=ct.
+$$
+Define
+$$
+A=\sqrt{\bigl(\|\widetilde Z_1\|^2-1\bigr)_+}.
+$$
+The true normalized vectors are uniformly bounded because $H_X,M_X$ are uniformly positive and bounded and $\|q\|_{\infty,K}=o(1)$. The vectors of two fits are each within $O(E)$ of the same reconstructed record. Comparing their squared norms, their difference-vector norms and the displayed inner product, respectively, gives
+$$
+|A^2-c^2|\le CE,\qquad
+\bigl||t|-|t'|\bigr|\le CE,\qquad
+|ct-c't'|\le CE.
+$$
+The inner-product bound retains the relative sign of $c$ and $t$ and holds for arbitrary allowed adversarial errors in each plane and query.
+
+For a sufficiently large fixed $C_0$, put $T=C_0\sqrt{E/w}$. If $A\le T$, choose the close pair constructed above. Flip $q,m$ together within each fit so that $t\ge0$, including $t=0$. Then $|c|+|c'|\lesssim T$, $|t-t'|\lesssim E$, and $\mathcal L_X(\ell)\lesssim1/D$ gives
+$$
+\mathcal L_X(q-q')\lesssim wT+E/D\lesssim\sqrt{wE},
+\qquad
+\frac{E/D}{\sqrt{wE}}=\frac{\sqrt{E/w}}D\le\frac BD=o(1).
+$$
+
+If $A>T$, choose any second width at a fixed positive distance from $1$. Now $W_R,\mathcal L_X(\ell)=O(1)$. Since $w\to0$, the pilot bound allows every fit to be oriented with $c>0$ and gives
+$$
+c,c'\asymp A,\qquad |c-c'|\lesssim E/A.
+$$
+If $t,t'$ have the same sign, allowing either to be zero, the magnitude bound gives $|t-t'|\lesssim E$. If they have opposite signs, the inner-product bound gives
+$$
+A(|t|+|t'|)\lesssim |ct-c't'|\lesssim E.
+$$
+Thus in both sign cases
+$$
+\mathcal L_X(q-q')\lesssim E+E/A\lesssim\sqrt{wE},
+\qquad E\le B\sqrt{wE},\qquad E/A\le E/T\lesssim\sqrt{wE}.
+$$
+The true model is compatible with the record, so a legal fit can be selected. The signed residue map multiplies this diameter modulo one common sign by $d/(2B)$, giving the upper bound. For $E=0$, use any fixed distinct width pair instead; [exact Gram recovery](#ou-native-two-width-proof) gives zero error, including zero offsets.
+
+**Causal adaptive lower bound and degenerate queries.** Let $0<E\le wB^2$. Before the strategy starts, fix a sufficiently small absolute $\varepsilon>0$ and put
+$$
+a=\varepsilon\sqrt{E/w}\le\varepsilon B,\qquad
+t=\varepsilon\sqrt{wE}\le\varepsilon wB,\qquad
+Q_a=\sqrt{1+a^2}.
+$$
+Choose a unit eigenvector of $P_1+P_2$ in its weakest direction, denoted $e$, so $\|P_\ell e\|\le s_\theta$, and a unit $f\perp e$. At any deterministic strategy's first query $r_1$, return the two plane projections of $Q_aH_X(r_1)e/M_X(r_1)$. This reply does not yet depend on the second width. Once that width is chosen, let $R$ consist of the two distinct selected nodes; if the width repeats or the strategy stops after one query, pad with a distinct unread node. Set $h=I_RH_X$, $\ell_0(r)=r-r_1$, and construct
+$$
+q_\pm=2Bp_\pm=\pm ah+t\ell_0,\qquad
+n_\pm=\frac{e\mp af}{Q_a},\qquad
+m_\pm=\frac{\pm ae+f}{Q_a}.
+$$
+Each frame is real orthonormal and shared across all widths. The positive band and negative target interval are separated, so $\mathcal L_X(\ell_0)\asymp1$ and $\|\ell_0\|_{\infty,K}\le C$ uniformly without a width-separation assumption. Since $cw\le W_R\le C$,
+$$
+\mathcal L_X(q_\pm)\le aW_R+t\mathcal L_X(\ell_0)
+\le C\varepsilon B(1+w)\le2B,
+$$
+so both models are legal. At each queried node $h=H_X$, and direct expansion gives
+$$
+Y_\pm=Q_aH_Xe+\frac{t\ell_0}{Q_a}f
+\pm\frac{at\ell_0}{Q_a}e.
+$$
+The first reply is exact for both models because $\ell_0(r_1)=0$. At a distinct second width, return the midpoint of their means in each plane; at a repeat, reuse the first reply. The means differ only in direction $e$, so after division by $M_X$ each plane's midpoint error is at most
+$$
+Cs_\theta at=C\varepsilon^2s_\theta E
+=C\varepsilon^2\xi\le\xi.
+$$
+Thus the first reply, the second width it determines and the complete record are compatible with these two fixed models. After a stop at one query, the padded node adds no reading and the first reply remains exact. With no query at all, zero offsets and a legal vector of maximal offset $d$ share the empty record and directly force error at least $d/2$.
+
+When there is at least one query, the weighted target norms of the polynomials' difference and sum are $2aW_R$ and $2t\mathcal L_X(\ell_0)$, respectively. The residue map gives the offset vectors' distance modulo one common sign as
+$$
+\frac dB\min\{aW_R,t\mathcal L_X(\ell_0)\}
+\gtrsim\frac{d\sqrt{wE}}B.
+$$
+Every estimate on their common complete record has at least half this error under one model. Since $\sqrt{wE}/B\le w=o(1)$, the no-query lower bound also suffices. This proves the matching lower bound, including repeated queries, early stopping and arbitrary relative target gap.
+
+**Left and right risks at the actual zeta midpoint scale.** Set $X=(x_1+x_2)/2$. The [twice differentiated correction](#ou-native-two-width-zeta-shift) gives $r_*<1$ and
+$$
+1-r_*\asymp\frac1{\log X}+g^2,\qquad
+w_{\mathrm L}=g,\qquad
+w_{\mathrm R}=g+(1-r_*)\asymp g+\frac1{\log X}.
+$$
+Here $g^2=o(g)$. For the same targets, $d$, planes and noise, compare the matching adaptive risks on fixed left and right bands only on their common low-noise interval:
+$$
+\frac{\mathfrak R_{X,\mathrm L}^{\mathrm{ad},2}(E)}
+{\mathfrak R_{X,\mathrm R}^{\mathrm{ad},2}(E)}
+\asymp\sqrt{\frac{g}{g+1/\log X}}
+\asymp\sqrt{\min\{1,g\log X\}},\qquad 0<E\le gB^2.
+$$
+In particular, when $g\log X\to0$, the ratio is $\asymp\sqrt{g\log X}$. Both sides recover exactly at $E=0$, where this risk ratio is undefined. This corollary connects the sign of the actual zeta displacement directly to adaptive low-noise risk.
 
 ## A two-query adaptive separation inside a favorable endpoint band {#ou-native-two-width-endpoint-adaptive}
 
