@@ -1,6 +1,6 @@
 # 带端点处的双宽度恢复 {#ou-native-two-width-band-endpoint}
 
-两个聚并的实际 zeta 目标在预先声明的任意两个互异宽度上，带噪声恢复的尖锐量级同时取决于干扰插值的大小和宽度间距。本页证明这个量级，并求出宽度带以 $1$ 为端点时的最优预先声明设计。实际 zeta 预解式的有限尺度修正使左右两侧具有不同的最优阶，差别由局部极小点相对端点的位移决定。
+对两个聚并的实际 zeta 目标，当 $s_\theta$ 有固定正下界时，本页确定至多两次确定性自适应查询在每个噪声半径下的尖锐恢复阶。对任意正平面夹角，我们给出一致的上下界，并用实际 zeta 反例否定将同一个仅依赖 $E$ 的量级一致推广到所有夹角。我们还确定任意预先声明互异宽度对的尖锐量级，并求出以 $1$ 为端点的带内最优设计。有限尺度预解式的极小点同时控制左右比较及直至饱和的过渡。
 
 沿用[双标定平面的恢复模型](appendix-g-native-phase-band-quotient.md#ou-native-signed-observer-two-planes)及该页的聚并 zeta 插值论证。下面的结果和证明属于书面推导。谱的识别使用书中冻结的经典 RH [@thm-ou-ch03-imported-rh]，解析估计沿用[实轴预解式](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale)，并在本页保留所需的两阶微分证明。
 
@@ -51,7 +51,7 @@ $$
 \mathfrak R_X(R,\theta,d,\xi)
 \asymp d\min\left\{1,\frac{\sqrt{WE/L}}{B}\right\}.
 $$
-常数依赖固定带及固定谱，对宽度间距、目标间距、合法 $d$、平面夹角和所有 $\xi\ge0$ 一致。节点可依赖已知谱和目标位置，并可随 $X$ 任意接近。$E=0$ 时精确恢复。这是预先声明的双宽度结果；下面还证明[两侧端点的尖锐低噪声自适应阶](#ou-native-two-width-endpoint-low-noise)及[任一带符号位移下的尖锐立方根窗口](#ou-native-two-width-endpoint-cubic-window)，而全部端点噪声半径的尖锐自适应公式仍开放。
+常数依赖固定带及固定谱，对宽度间距、目标间距、合法 $d$、平面夹角和所有 $\xi\ge0$ 一致。节点可依赖已知谱和目标位置，并可随 $X$ 任意接近。$E=0$ 时精确恢复。下面以[尖锐低噪声自适应阶](#ou-native-two-width-endpoint-low-noise)、[夹角一致的立方根窗口](#ou-native-two-width-endpoint-cubic-window)及[全部噪声半径下的夹角有正下界时的量级与一般夹角界](#ou-native-two-width-endpoint-all-noise)补充这个预先声明结果。
 
 ## 任意间距的证明 {#ou-native-two-width-proof}
 
@@ -269,7 +269,7 @@ d\min\{1,\sqrt{E\min\{1,g\log X\}}/B\},&K=[r_-,1].
 $$
 当 $g\log X\to0$ 时，左侧设计的 $W_R/L$ 系数相对右侧趋于零，平方根噪声系数改善因子为 $\sqrt{g\log X}$ 的量级。风险保留半径 $d$ 的上限。对 $E>0$ 且 $E/B^2=O(1)$ 的噪声序列，左侧风险与右侧风险之比趋于零。更一般地，$E g\log X/B^2\to0$ 仍保证严格的风险阶改善。达到 $E\min\{1,g\log X\}\gtrsim B^2$ 后，两侧风险均为 $d$ 的量级。
 
-端点公式的设计取决于有限尺度的 $G_X$。其极限 $G$ 的极小点恰在 $1$，两阶微分的计数项决定有限尺度极小点落在左侧及其位移。这里完成的是预先声明的双宽度最优阶。接下来给出两侧端点的匹配低噪声阶和任一带符号位移下的匹配立方根窗口；全部端点噪声半径的完整自适应风险仍为开放问题。
+端点公式的设计取决于有限尺度的 $G_X$。其极限 $G$ 的极小点恰在 $1$，两阶微分的计数项决定有限尺度极小点落在左侧及其位移。这里完成的是预先声明的双宽度最优阶。接下来先证明对夹角一致的低噪声与立方根自适应阶，再继续至饱和。对任意夹角均有一致的上下界。当 $s_\theta$ 有正下界时，上下界匹配。最后的实际 zeta 构造调节 $X$ 使极小点与端点重合。中点归一化比较固定 $X=(x_1+x_2)/2$。
 
 ## 两侧端点的尖锐低噪声自适应阶 {#ou-native-two-width-endpoint-low-noise}
 
@@ -505,7 +505,7 @@ $$
 $$
 \frac B{\delta^2}=\frac Bg\,\frac g{\delta^2}\longrightarrow0.
 $$
-同时 $E/B=gB/\delta^2=O(g)\to0$，所以所选半径属于同一允许噪声族的小噪声部分。本节证明的是这些半径上的上界分离，不给出端点带所有噪声半径的尖锐自适应风险公式。
+同时 $E/B=gB/\delta^2=O(g)\to0$，所以所选半径属于同一允许噪声族的小噪声部分。下一节的立方根窗口给出该半径的匹配下界，[全部噪声半径一节](#ou-native-two-width-endpoint-all-noise)则给出更广的恢复规律及其夹角条件。
 
 ### 任一带符号端点位移下的尖锐立方根窗口 {#ou-native-two-width-endpoint-cubic-window}
 
@@ -651,4 +651,269 @@ g/\delta^{2/3},&g/\delta^{3/2}\ge1,
 \end{cases}
 \longrightarrow0.
 $$
-第二支的收敛由 $g/\delta^{2/3}=(g/\delta)\delta^{1/3}\to0$ 得到。前节在 $B/\delta^2=O(1)$ 假设下的单半径上界仍成立；这里的实际中点尺度特化将它加强为匹配上下界。端点带全部噪声半径的统一尖锐自适应公式仍开放。
+第二支的收敛由 $g/\delta^{2/3}=(g/\delta)\delta^{1/3}\to0$ 得到。前节在 $B/\delta^2=O(1)$ 假设下的单半径上界仍成立。在实际中点尺度下，上下界匹配。
+
+## 直至饱和的自适应恢复 {#ou-native-two-width-endpoint-all-noise}
+
+沿用双目标模型、固定正端点带及已知尺度 $E=\xi/s_\theta$、$w=g+\lambda$ 和 $D=w+\delta$。当 $E\ge wB^2$ 且 $u>0$ 时，定义
+$$
+Z(E,u)=\min\left\{B,\max\left\{(Bw^2E)^{1/3},
+\min\left(\frac uD,(BEu^2)^{1/5}\right)\right\}\right\}.
+$$
+对充分大的 $X$，下面的书面证明给出
+$$
+\frac dB\max\{Z(E,\xi),\min(B,E)\}
+\lesssim\mathfrak R_X^{\mathrm{ad},2}(E)
+\lesssim\frac dB Z(E,E).
+$$
+常数只依赖固定带与固定谱，对合法半径、间距、带符号位移及 $0<\theta\le\pi/2$ 一致。这两个界不一定匹配。若 $s_\theta\ge s_{\min}>0$，则 $\xi=s_\theta E\asymp E$，从而 $Z(E,\xi)\asymp Z(E,E)$，比较常数还可依赖 $s_{\min}$。因此在这个夹角条件下，每个 $E\ge wB^2$ 的尖锐阶都是 $dZ(E,E)/B$。结合[精确与低噪声恢复](#ou-native-two-width-endpoint-low-noise)，便覆盖全部噪声半径。在 $E=wB^2$ 处，充分大的 $X$ 使 $Z(E,\xi)$ 和 $Z(E,E)$ 都等于 $wB$：立方根项等于 $wB$，而由 $B/D\to0$ 得 $E/D\le wB$。前面的低噪声与立方根匹配界，在各自声明的区间上仍对所有正夹角一致。
+
+在以 $B$ 截断并乘以 $d/B$ 之前，夹角有正下界时的量级为
+$$
+\begin{cases}
+(Bw^2E)^{1/3},&wB^2\le E\le w\sqrt B\,D^{3/2},\\
+E/D,&w\sqrt B\,D^{3/2}\le E\le\sqrt B\,D^{5/2},\\
+(BE^3)^{1/5},&E\ge\sqrt B\,D^{5/2}.
+\end{cases}
+$$
+令立方根项与线性项相等，得到第一个分界。令线性项与五次根项相等，得到第二个分界。由于 $w\le D$，分界按此顺序出现，各式在交界处相等。第二个分界处的多项式误差为 $\sqrt B\,D^{3/2}$，因此五次根分支具有非空未饱和区间当且仅当 $D^3<B$。求第一次达到截断值的半径，得到饱和量级
+$$
+E_{\mathrm{sat}}=\min\left\{\frac{B^2}{w^2},\max(BD,B^{4/3})\right\}.
+$$
+
+### 宽度几何与自适应上界
+
+对任意互异宽度对 $R$，写 $L=|r_2-r_1|$、$h=I_RH_X$ 及 $W=\mathcal L_X(h)$。前面的证明给出 $cw\le W\le C$、$W\asymp g+|h(-m_X)|$、仿射系数与导数的一致界，以及 $B/g\to0$。为控制较大间距，令 $\Phi_X(s)=G_X(1+\sigma s)$。在零附近，从 $s_*$ 积分正曲率下界，得向内 $s\ge0$ 时 $\Phi_X'(s)\ge cs-C\delta$。在带的其余部分，一致导数收敛和极限向内导数的严格正性给出同一个估计。若向内节点距离为 $s_1<s_2$，则割线斜率至少为 $c(s_1+s_2)/2-C\delta\ge cL/2-C\delta$。拉格朗日恒等式将此变为
+$$
+L\lesssim D+W.
+$$
+对向内距离 $s$ 较小的宽度对 $\{1,1+\sigma s\}$，曲率上界给出 $0\le u\le s$ 时 $|\Phi_X'(u)|\lesssim u+\delta+\lambda$，故 $W_s\lesssim D+s$。调谐对的距离为 $L_0\asymp D$，且 $W_{L_0}\asymp w$。在带内固定小的 $s_0>0$，并取权重 $w_*=1$ 的目标。前面的立方根证明给出，记 $h_s=I_{\{1,1+\sigma s\}}H_X$，则
+$$
+\Psi(s)=-\sigma h_s(-y_*),\qquad \Psi(s_0)\ge c_0>0.
+$$
+
+若 $Z(E,E)=B$，输出零。否则令 $z=Z(E,E)<B$ 及 $S=E/z$。若 $S\le D$，取 $v=w$、$s_b=L_0$，则 $E/s_b\lesssim z$ 且 $W_{s_b}=O(v)$。若 $S>D$，取 $v=S$、$s_b=\max(L_0,S)$。此时 $z<E/D$，故 $z$ 的定义迫使 $z\ge(BE^3)^{1/5}$，从而 $E<B^{4/3}$ 且 $S\le B^{1/3}$。所以充分大的 $X$ 有 $s_b<s_0$、$W_{s_b}=O(v)$ 及 $E/s_b\le z$。两种情形都满足
+$$
+z^3\ge BEv^2,\qquad \frac zv\ge\max(B,\sqrt E).
+$$
+当 $v=w$ 时，第二个不等式来自 $z\ge(Bw^2E)^{1/3}$、$E\ge wB^2$ 及 $E<B^2/w^2$。当 $v=S$ 时，使用
+$$
+\frac zv=\frac{z^2}E\ge B^{2/5}E^{1/5}\ge\max(B,\sqrt E),
+\qquad wB^2\le E<B^{4/3},\qquad B/w=o(1).
+$$
+
+先查询宽度 $1$，沿用相容拟合证明中的归一化先导量 $A$。对选定的第二距离 $s$，任意两个相容合法拟合可写为
+$$
+q=ch_s+t\ell_s,\qquad q'=c'h_s+t'\ell_s,\qquad
+\ell_s(r)=H_X(1+\sigma s)\frac{r-1}{\sigma s},
+$$
+并满足 $|A^2-c^2|\lesssim E$ 和 $\bigl||t|-|t'|\bigr|\lesssim E$。取 $T=C_0z/v$，其中 $C_0$ 足够大。若 $A\le T$，选择 $s_b$，将各拟合取向为 $t\ge0$。由 $\mathcal L_X(\ell_{s_b})\lesssim1/s_b$，加权直径为 $O(vT+E/s_b)=O(z)$。
+
+若 $A>T$，将每个拟合取向为 $c>0$，得到 $c\asymp A$ 及 $|c-c'|\lesssim E/A$。当 $\Psi(s_b)\ge\kappa B/A$ 时选择 $s_b$。其余情形选择 $[s_b,s_0]$ 中首次满足 $\Psi(s)=\kappa B/A$ 的 $s$。先固定充分大的 $\kappa$，再取充分大的 $C_0$，连续性及 $T\ge C_0B$ 保证其存在。跨两个目标的仿射导数界与 $g\le v$ 给出 $W_s\lesssim v+B/A$。在单位权重目标处，$ch_s(-y_*)$ 与 $\ell_s(-y_*)$ 同号，且 $|ch_s(-y_*)|>2B$。合法性迫使每个拟合的 $t<0$，故 $|t-t'|\lesssim E$。两者直径至多为
+$$
+C\left(\frac E{s_b}+\frac{vE}T+\frac{BE}{T^2}\right)=O(z).
+$$
+这里 $E/s_b\lesssim z$。由 $T\ge\sqrt E$ 得 $vE/T\lesssim vT=O(z)$；由 $z^3\ge BEv^2$ 得 $BE/T^2\lesssim z$。真实模型相容，所以存在合法拟合。应用带因子 $d/(2B)$ 的带符号留数映射，即得上界。
+
+### 一致下界与因果观测记录
+
+前面的立方根下界构造在 $wB^2\le E\le B^2/w^2$ 上仍然成立。它使用 $a=\alpha(BE/w)^{1/3}$、$wa\le\alpha B$ 及 $a\ge\alpha B$。这些界和端点几何控制了整个区间内的下界估计。超过 $B^2/w^2$ 后，单调性给出截断下界。这证明 $Z(E,\xi)$ 中被截断的立方根贡献。
+
+为给出直接噪声下界，在同一标架内比较 $q=0$ 与常数 $q=\eta\min(B,E)$，其中 $m=e$ 沿最弱方向，$n\perp e$ 固定。两者合法，而且每个宽度、每个平面的条件均值差至多为 $Cs_\theta\eta\min(B,E)\le C\eta\xi$。逐点中值回答隐藏 $d\min(B,E)/B$ 量级的偏移距离，自适应查询也不例外。上界公式覆盖这个下界：若尚未截断，其构造给出 $E/z\le\max(D,B^{1/3})=o(1)$。
+
+对于剩余贡献，固定充分小的 $\beta>0$，令
+$$
+z=\beta\min\{B,\xi/D,(BE\xi^2)^{1/5}\},\qquad
+a=z^2/\xi,\qquad Q(c)=\sqrt{1+c^2}.
+$$
+于是 $a\le\beta z/D=o(1)$，且 $ag\le\beta z$。在首次选定的宽度 $r_1$，返回 $Q(a)H_X(r_1)e/M_X(r_1)$ 的两个平面投影，其中 $e$ 是最弱单位方向，$f\perp e$ 为单位向量。第二宽度选定之前，这个回答已经固定。使用共享正交单位标架
+$$
+n_c=\frac{e-cf}{Q(c)},\qquad m_c=\frac{ce+f}{Q(c)}.
+$$
+互异节点确定后，令 $h=I_RH_X$、$\ell_0(r)=r-r_1$ 及 $q_c=ch+t_c\ell_0$。在任一节点，
+$$
+Y_c(r_j)=Q(c)H_X(r_j)e+
+\frac{t_c\ell_0(r_j)}{Q(c)}(ce+f).
+$$
+$\ell_0$ 在目标处的绝对值有正下界，$h,\ell_0$ 的系数与导数一致有界。令
+$$
+t_0=-\frac{ah(-y_*)}{\ell_0(-y_*)},\qquad q_a=ah+t_0\ell_0.
+$$
+该多项式在单位权重目标处为零，由导数界知 $\mathcal L_X(q_a)=O(ag)$。
+
+若 $L\le\xi/z$，在同一标架内比较 $q_a$ 与 $q_a+\eta z\ell_0$，其中 $\eta>0$ 为充分小的固定常数。两者都合法，首次均值精确相同，第二次均值差为 $O(\eta zL)\le O(\eta\xi)$。因此中点回答合法。在抵消目标处，两多项式的和与差的绝对值都为 $\asymp z$，给出模去共同符号后的分离。
+
+若 $L>\xi/z\ge D/\beta$，当 $\beta$ 足够小时，宽度不等式给出 $W\gtrsim L$、$L\lesssim W$，并有 $aW\gtrsim z$。当 $aW\le B$ 时，在参数为 $\pm a$ 的两个标架中使用 $q_{\pm a}=\pm ah+\eta z\ell_0$。它们合法，精确给出已发出的首答，且多项式的和与差的加权范数均为 $\gtrsim z$。第二次均值差仅沿 $e$ 方向，大小为 $O(\eta azL)\lesssim\eta zB$。这也是 $O(\eta E)$，因为
+$$
+\frac{zB}E\le\beta s_\theta\frac BD=o(1).
+$$
+投影并除以 $M_X$ 后，各平面上的中点回答均合法。
+
+当 $aW>B$ 时，令 $\varepsilon=\eta z/W$，取 $c=a,a+\varepsilon$ 及 $t_c=t_0Q(c)/Q(a)$。此时 $\varepsilon\lesssim\eta a$，又由 $ag\le\beta z\le\beta^2B$ 得 $W\gg g$。所以 $|h(-y_*)|\ge W-Cg\ge W/2$。利用 $|t_0|\lesssim aW$ 及 $|Q(a+\varepsilon)-Q(a)|\lesssim a\varepsilon$，多项式改变量的加权范数为 $O(W\varepsilon)$。在抵消目标处，改变量等于
+$$
+h(-y_*)\left[\varepsilon-a\left(\frac{Q(a+\varepsilon)}{Q(a)}-1\right)\right],
+$$
+充分大的 $X$ 下其绝对值至少为 $W\varepsilon/4$。两模型均合法，多项式的和与差的加权范数也都为 $\gtrsim z$。均值的 $f$ 分量精确相同，在任一查询处最弱方向分量之差为 $O(a\varepsilon)$，而
+$$
+a\varepsilon<\eta\frac{a^2z}B
+=\eta\frac{z^5}{B\xi^2}\le\eta\beta^5E.
+$$
+已发出的首答对 $c=a$ 精确、对 $c=a+\varepsilon$ 合法。第二次查询的中点回答对两者都合法。所有模型均在全部宽度使用同一固定标架。重复查询时重用首答。提前停止时补一个互异但未读取的节点，只保留已经发出的回答。没有查询时，零偏移与最大偏移为 $d$ 的合法向量共享空记录。因此任意至多两次查询的确定性策略都有一个共同完整记录，迫使误差 $\gtrsim dz/B$。将此下界、截断立方根下界及直接噪声下界取最大值，便证明所述夹逼。
+
+### 右侧带饱和时的实际中点比较
+
+若 $B\le w^2D$，则 $B^2/w^2\le w\sqrt B\,D^{3/2}$。线性项开始主导之前，立方根项已经达到截断值。因此上界与截断立方根下界对每个夹角、每个半径均匹配，并与前面的低噪声结果衔接。
+
+现在保留实际中点归一化 $X=(x_1+x_2)/2$。在左右端点带上，
+$$
+\tau=1-r_*\asymp\frac1{\log X}+g^2,\qquad
+D=g+\tau,\qquad w_R=D,\qquad w_L=g.
+$$
+由于 $B/g=O(X^{-1/2})$ 且 $D\gtrsim1/\log X$，
+$$
+\frac B{D^3}\lesssim\frac{X^{-1/2}}{D^2}\longrightarrow0.
+$$
+因此右侧带的饱和半径量级为 $E_R=B^2/D^2$，对夹角一致。在此半径处，左侧带仍位于对夹角一致的立方根窗口内，因为
+$$
+\begin{aligned}
+\frac{E_R}{gB^2}&=\frac1{gD^2}\to\infty,&
+\frac{E_R}{B^2/g^2}&=(g/D)^2\le1,\\
+\frac{E_R}B&=\frac B{D^2}\to0,&
+\frac{E_R}{g\sqrt B\,D^{3/2}}
+&=\frac{B^{3/2}}{gD^{7/2}}\lesssim\frac{X^{-3/4}}{D^3}\to0.
+\end{aligned}
+$$
+故对同一个物理噪声 $\xi=s_\theta E_R$，
+$$
+\frac{\mathfrak R_{X,L}^{\mathrm{ad},2}(E_R)}
+{\mathfrak R_{X,R}^{\mathrm{ad},2}(E_R)}
+\asymp(g/D)^{2/3}
+\asymp\min\{1,(g\log X)^{2/3}\},
+$$
+且对平面夹角一致。若 $g\log X\to0$，则两侧带都有 $D\sim4/\log X$ 及 $B/D^3\to0$。当夹角有正下界时，对每个 $E\ge wB^2$，其公式简化为
+$$
+Z(E,E)=\min\{B,\max((Bw^2E)^{1/3},E/D)\}.
+$$
+确实，当 $E\ge\sqrt B\,D^{5/2}$ 时，$E/D$ 和 $(BE^3)^{1/5}$ 都已至少为 $B$。因此中点归一化的实际 zeta 模型没有未饱和的五次根分支。
+
+### 具有未饱和五次根区间的实际 zeta 目标
+
+存在无穷多个实际目标对及已知尺度 $X$，使 $D=w=g$ 且 $g^3/B\to0$，即使固定合法半径 $d=1$ 也成立。Bui、Conrey 与 Young 的定理 1.1 证明，在按重数计数的全部正纵坐标零点中，临界线上的单零点比例下界为 $0.4058$。[Bui、Conrey 与 Young，*More than 41% of the zeros of the zeta function are on the critical line*，定理 1.1](https://arxiv.org/abs/1002.4127)
+
+记 $N_+(T)$ 为通常的正纵坐标零点计数。由于 $N_+(T/8)/N_+(T)\to1/8<0.4058$，区间 $[T/8,T]$ 内含有 $\gg T\log T$ 个互异的临界线单零点纵坐标。它们相邻间距之和至多为 $T$，故有两个的间距为 $O(1/\log T)$。以 $x_1<x_2$ 表示其平方，令 $A=(x_1+x_2)/2$。当 $X$ 接近 $A$ 时，
+$$
+g=\frac{x_2-x_1}X=O\!\left(\frac1{\sqrt X\log X}\right).
+$$
+冻结的经典 RH 仅用于将完整零点谱识别为临界线实纵坐标，作用与本页开头相同。
+
+固定这个目标对，使 $X$ 在 $[A/(1+8/\Lambda_A),A]$ 内变化，其中 $\Lambda_X=\log X-2\log(2\pi)$，$m_X=A/X$。这是改变已知物理尺度，因此 $g$ 也随之变化。两阶微分展开在该区间上一致成立，并给出
+$$
+\begin{aligned}
+G_X(r)&=\left(r+m_X-\frac{g^2}{4(r+m_X)}\right)
+\left[r^{-1/2}\left(1+\frac{\log r}{\Lambda_X}\right)
++O_{C^2}(X^{-1/2})\right],\\
+G_X'(1)&=\frac{1-m_X}2+\frac{1+m_X}{\Lambda_X}
++O(g^2+X^{-1/2}).
+\end{aligned}
+$$
+在 $X=A$ 处导数为 $(2+o(1))/\Lambda_A$，在另一端点为 $(-2+o(1))/\Lambda_A$。Stieltjes 积分及其宽度导数关于 $X>0$ 连续，因为其核在局部由可积的正预解式控制。介值定理给出某个 $X$ 满足 $G_X'(1)=0$。一致的局部严格凸性随后确定 $r_*=1$，故左右任一带均有 $\delta=\lambda=0$，从而 $D=w=g$。
+
+每个平方目标因正负两个纵坐标而具有至少为二的质量，所以 $d=1$ 合法。由定义，
+$$
+\frac Bg=\frac{\min_i u_{x_i}}{XS(X)}
+\sim\frac4{X\Lambda_X},\qquad
+\frac{g^3}B\sim\frac{g^2X\Lambda_X}4
+=O(1/\log X)\longrightarrow0.
+$$
+五次根区间从 $\sqrt B\,g^{5/2}$ 开始，在饱和半径 $B^{4/3}$ 结束。两者之比为
+$$
+\frac{\sqrt B\,g^{5/2}}{B^{4/3}}=(g^3/B)^{5/6}\longrightarrow0.
+$$
+当 $s_\theta$ 有正下界时，这给出实际的、渐近非空的未饱和五次根范围。这里通过调节 $X$ 使有限尺度极小点与端点重合。前面的中点比较固定 $X=A$，因而具有不同的位移。
+
+### 否定夹角一致且仅依赖 $E$ 的公式：实际 zeta 各向异性反例
+
+要否定的断言为
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E)\asymp dZ(E,E)/B,\qquad 0<\theta\le\pi/2,
+$$
+即比较常数对全部正夹角一致。使用刚构造的实际目标对及极小点与端点重合的尺度，取 $d=1$、$D=w=g$，并令
+$$
+\rho=\frac{g^3}B\to0,\qquad a_X=\frac Bg\to0,\qquad
+E=B^{4/3},\qquad
+\eta=\max\{\rho^{1/12},a_X^{1/4},E^{1/4}\}\to0,\qquad
+s_\theta=Bg\eta^{12},\qquad \xi=s_\theta E.
+$$
+充分大的 $X$ 下，这些式子经由 $\theta=\arccos(1-s_\theta^2)$ 确定合法正夹角。此时 $Z(E,E)=B$。下面却证明 $\mathfrak R_X^{\mathrm{ad},2}(E)\lesssim d\eta^{1/10}=o(d)$。
+
+令 $e$ 为双平面算子的最弱奇异方向，$\Pi$ 为到 $e^\perp$ 的投影。另两个奇异值至少为一。因此从成对读数重建归一化向量 $Z_j=Y(r_j)/H_X(r_j)$ 时，$e$ 坐标的误差为 $O(E)$，两个强坐标 $\Pi Z_j$ 的误差为 $O(\xi)$。这些坐标误差界同时成立。每个合法拟合均满足
+$$
+q=ch+t\ell,\qquad |c|\le Ca_X,\qquad
+Z_1=n+cm,\qquad Z_2-Z_1=tm,
+$$
+其中 $r_1=1$，$\ell=H_X(r_2)(r-1)/(r_2-1)$。以 $x$ 表示重建的首次最弱坐标。
+
+先设 $|x|\le2\eta$。由于 $E\le\eta^4$，所有相容拟合均有 $|(Z_1)_e|\le C\eta$。比较平方范数，便将先导量误差从 $O(E)$ 改进为
+$$
+|A^2-c^2|\le C(\eta E+E^2+\xi)\le C\eta E=:\epsilon_0.
+$$
+$t$ 的绝对值比较仍具有 $O(E)$ 的误差。令
+$$
+z=B\eta^{1/10},\qquad s_b=E/z=B^{1/3}\eta^{-1/10},\qquad
+v=s_b,\qquad T=C_0z/v=C_0B^{2/3}\eta^{1/5}.
+$$
+于是 $s_b/g=\rho^{-1/3}\eta^{-1/10}\to\infty$、$s_b\to0$，且 $W_{s_b}=O(v)$。又有 $T\gg B$、$T^2\gtrsim\epsilon_0$ 及
+$$
+z^5=B^5\eta^{1/2}\ge B^5\eta=BE^3\eta.
+$$
+将上界中的选择规则用于这里的 $s_b,T$ 及改进的先导误差 $\epsilon_0$。小先导量分支的直径为 $O(vT+E/s_b)=O(z)$。大先导量分支由符号强制规则给出直径
+$$
+O\left(E/s_b+v\epsilon_0/T+B\epsilon_0/T^2\right)=O(z).
+$$
+第一项等于 $z$，第二项由 $vT$ 控制，最后一项来自 $z^5\ge BE^3\eta$。这就证明 $|x|\le2\eta$ 时所需的界。
+
+现在设 $|x|>2\eta$。充分大的 $X$ 下，每个相容标架都有 $|n_e|\ge\eta$，因为 $|c|\le Ca_X$、$a_X\le\eta^4$ 且 $E\le\eta^4$。又由 $n_e^2+m_e^2\le1$，有 $\beta=\|\Pi m\|\ge|n_e|\ge\eta$。对于 $t,t'$ 同号的两个拟合（允许为零），需要下面的改进比较。若 $L\gtrsim g$ 且合法性给出 $|t|/L,|t'|/L\le CB$，则
+$$
+\frac{|t-t'|}{L}
+\le C B\left(\eta+\frac{a_X+E}{\eta^2}\right)
++\frac{C\xi}{g\eta^8}=O(B\eta).
+$$
+为验证它，对一个拟合写 $a=\Pi Z_1$、$b=\Pi(Z_2-Z_1)=t\Pi m$，另一个拟合的量加撇号。对应的 $a,b$ 相差 $O(\xi)$，首次最弱坐标相差 $O(E)$。令 $\tau_0=Bg\eta^2$。若 $|t|$ 或 $|t'|$ 至少一个不超过 $\tau_0$，比较 $\|b\|=|t|\beta$ 并使用 $\beta,\beta'\ge\eta$，得到 $|t|+|t'|\lesssim(\tau_0+\xi)/\eta$。除以 $L\gtrsim g$ 即得所示界。
+
+否则，使用 $t,t'$ 的共同符号为单位向量 $v=\Pi m/\beta$ 和 $v'=\Pi m'/\beta'$ 定向，则 $\|v-v'\|\lesssim\xi/(\tau_0\eta)$。令 $a_\perp=a-(a\cdot v)v$。正交单位条件给出精确恒等式
+$$
+k=\sqrt{1-\|a_\perp\|^2}=\frac{|n_e|}{\beta}\ge\eta,\qquad
+\beta=\frac{|(Z_1)_e-cm_e|}{k}.
+$$
+为证明第一式，写 $\Pi n=\alpha v+a_\perp$。由于 $a_\perp$ 垂直于 $\Pi m$，正交性给出 $\alpha\beta+n_em_e=0$，因而
+$$
+1=\|a_\perp\|^2+\alpha^2+n_e^2
+=\|a_\perp\|^2+\frac{n_e^2}{\beta^2}.
+$$
+故 $|k-k'|\lesssim\xi/(\tau_0\eta^2)$，并有
+$$
+|\beta-\beta'|
+\lesssim\frac{a_X+E}{\eta}+\frac{\xi}{\tau_0\eta^4}.
+$$
+再用 $\bigl||t|\beta-|t'|\beta'\bigr|\lesssim\xi$、$\beta\ge\eta$ 及 $|t'|/L\le CB$，得到 $|t-t'|/L\lesssim B(a_X+E)/\eta^2+\xi/(g\eta^7)+\xi/(g\eta)$，从而推出所需界。最后的 $O(B\eta)$ 使用 $a_X+E\le2\eta^4$ 及 $\xi=EBg\eta^{12}$。
+
+使用通常的先导量，但取阈值
+$$
+T=C_0\sqrt E\,\rho^{-1/6},\qquad gT=C_0B\rho^{1/6},\qquad T\gg\sqrt E,\ B.
+$$
+若 $A\le T$，选择 $L\asymp g$、$W\asymp g$ 的调谐对，将每个拟合取向为 $t\ge0$。若 $A>T$，将每个拟合取向为 $c>0$，并从调谐距离向 $s_0$ 应用前面的符号强制选择。该选择给出 $L\gtrsim g$、$W\lesssim g+B/A$，以及每个拟合都满足 $t<0$。在两分支中，合法性及 $|c|\le Ca_X$ 给出
+$$
+|t|/L\lesssim B+|c|W\lesssim B.
+$$
+大先导量分支在这个不等式中还使用 $c\asymp A$。因此可以应用刚证明的改进绝对值比较。小先导量分支的加权直径为 $O(gT+B\eta)=O(B\eta)$，这里用到 $\rho^{1/6}\le\eta^2$。大先导量分支的直径为
+$$
+O\left(gE/T+BE/T^2+B\eta\right)
+=O\left(B\rho^{1/2}+B\rho^{1/3}+B\eta\right)=O(B\eta).
+$$
+在任一情形下选择相容合法拟合，再应用留数映射。合并 $x$ 的两个范围，得到
+$$
+\mathfrak R_X^{\mathrm{ad},2}(B^{4/3})
+\lesssim d\eta^{1/10}\longrightarrow0,\qquad
+\frac dB Z(B^{4/3},B^{4/3})=d=1.
+$$
+这个实际 zeta 序列否定了所述对夹角一致、仅依赖 $E$ 的等价量级。夹角有正下界时的匹配规律和一般夹角下的夹逼仍然成立。在已证明的低噪声及立方根范围之外，求出对夹角一致的精确替代公式仍是开放问题。
