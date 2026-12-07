@@ -123,7 +123,7 @@ fn verify_boundary() {
     // Run the real test modules only after comparing their live inputs with
     // the bytes read by this compilation. The native dep-info binds these
     // same inputs to the fixed candidate.
-    let sources: [(&str, &[u8]); 13] = [
+    let sources: [(&str, &[u8]); 17] = [
         (PROJECTION, include_bytes!("../../tools/tbook/publication_boundary.py")),
         (PRODUCER, include_bytes!("../../tools/tbook/site.py")),
         (SITE_TEST, include_bytes!("../../tools/tests/test_site.py")),
@@ -137,6 +137,10 @@ fn verify_boundary() {
         ("theme/mdbook/tr-book.js", include_bytes!("../../theme/mdbook/tr-book.js")),
         ("tools/ci/harness_accept.py", include_bytes!("../../tools/ci/harness_accept.py")),
         ("tools/tests/test_harness.py", include_bytes!("../../tools/tests/test_harness.py")),
+        ("tools/tbook/mdscan.py", include_bytes!("../../tools/tbook/mdscan.py")),
+        ("tools/tbook/model.py", include_bytes!("../../tools/tbook/model.py")),
+        ("tools/tbook/template.py", include_bytes!("../../tools/tbook/template.py")),
+        ("tools/migrations/v2.0.0.py", include_bytes!("../../tools/migrations/v2.0.0.py")),
     ];
     for (path, bytes) in sources {
         assert_eq!(std::fs::read(path).expect(path).as_slice(), bytes, "{path} differs from the compiled input");
@@ -173,6 +177,7 @@ fn verify_boundary() {
             "test_site.SiteBuildTest.test_post_build_receives_catalogue_digests_before_changes",
             "test_site.SiteBuildTest.test_only_rebuilds_media",
             "test_harness.AcceptanceTests",
+            "test_template.TestWorkflowSelection",
         ])
         .status()
         .expect("run site publication tests");
