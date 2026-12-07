@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1d4e0c79386b4a74f9d244c590e901844e4cbff6",
-  "pinned_at": "2026-12-07T07:21:47Z",
+  "commit": "170a07fa3b1ce7616af7e92b5b77dbaba62eef77",
+  "pinned_at": "2026-12-07T07:09:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1864,6 +1864,19 @@
       "statement_id": "sha256:a89784448e3627631cc4c7acb61d3d428f54dccd352f466a005289a5b5aede05",
       "line": 331,
       "signature": "theorem original_minimizer_sharp_cubic (z : ℝ → ℝ × ℝ) (hz : ∀ t ∈ Ioc (0 : ℝ) 1, z t ∈ legalRatios ∧ IsMinOn (fun p : ℝ × ℝ => threeDesignCost t p.1 p.2) legalRatios (z t)) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient.endpoint_gap_quotient_unique": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingEndpointQuotient.endpoint_gap_quotient_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:d5f59a70750679f1fb50e27b3971b77ed84c257c942657e0eae3c70831869735",
+      "line": 456,
+      "signature": "theorem endpoint_gap_quotient_unique : let profile",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -7715,6 +7728,19 @@
       "line": 32,
       "signature": "@[reducible] def partitionTopology {X B : Type _} (readout : Concept X B) : TopologicalSpace X"
     },
+    "D5/S3/ConceptDynamics/Experiment/TwoFactorInteractionCalibration.feasible_iff": {
+      "module": "D5/S3/ConceptDynamics/Experiment/TwoFactorInteractionCalibration",
+      "name": "D5.S3.ConceptDynamics.Experiment.TwoFactorInteractionCalibration.feasible_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:70c3ae2410379e25e1256d67969a976f9baf37eeb6fd6e03169e13230c12b5cc",
+      "line": 37,
+      "signature": "theorem feasible_iff (measurement template bound : Cells) (gain : ℝ) (nonnegative : ∀ p r, 0 ≤ bound p r) : (∃ (row col : Bool → ℝ) (err : Cells), (∀ p r, measurement p r = row p + col r + gain * template p r + err p r) ∧ ∀ p r, |err p r| ≤ bound p r) ↔ |alternating measurement - gain * alternating template| ≤ errorBudget bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/ConceptDynamics/Information/ConditionalGiniDefect.conditional_gini_exact_defect": {
       "module": "D5/S3/ConceptDynamics/Information/ConditionalGiniDefect",
       "name": "D5.S3.ConceptDynamics.Information.ConditionalGiniDefect.conditional_gini_exact_defect",
@@ -11137,6 +11163,19 @@
       "statement_id": "sha256:508980eeb02e504aad17d15a215998a39c95a30d49ee67d86e225a97bef86c0c",
       "line": 122,
       "signature": "theorem negative_constrained_kinetic (p : Coefficients) (k : ℝ) (hm : 0 < p.planckSq) (ha : 0 < p.acceleration) (hc : 0 < p.clock) (hD : 0 < p.expansion) (hk : 0 < k) (window : |(2 / 3) * p.planckSq * (p.shear - p.expansion)| * k ^ 2 < p.rods) : let value",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/CompactWardDensity.ward_completion_iff": {
+      "module": "D5/S3/Geometry/Lorentz/CompactWardDensity",
+      "name": "D5.S3.Geometry.Lorentz.CompactWardDensity.ward_completion_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:424334f73632f952a9073b021f050f06c045b8ce32cd1a2ddce63b7d0ee7a821",
+      "line": 114,
+      "signature": "theorem ward_completion_iff [IsDomain R] (k half : R) (hk : k ≠ 0) (hhalf : half + half = 1) (rho : P) : (eval (fun _ => 1) rho = 0 ∧ ∀ i, eval (fun _ => 1) (pderiv i rho) = 0) ↔ ∃ J : ι → P, ∃ S : ι → ι → P, (∀ i j, S i j = S j i) ∧ C k * rho + ∑ i, (X i - 1) * J i = 0 ∧ ∀ j, C k * J j + ∑ i, (X i - 1) * S i j = 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
