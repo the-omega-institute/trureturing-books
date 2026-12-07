@@ -135,6 +135,36 @@ When three distinct generators $A, B, C$ are applied sequentially in finite step
 **The same two pulses, swapped, end elsewhere.** Two square pulses of area $\pi/2$, first about $X$, then about $Y$: the north pole goes to $-y$; the white dashed path, $Y$ first and then $X$, goes to $+x$. This is only a numerical picture of two noncommuting turns, not the kernel bound of [@prop-ordered-pulse-error] below.
 :::
 
+The north pole is only one possible input to this order comparison. The two pulse axes themselves can also be varied while holding the two pulse areas fixed. The following theorem gives the largest separation and the input directions that attain it.
+
+::: {.theorem #thm-two-pulse-order-geometry title="Sharp Bloch-Sphere Separation for Two Pulse Orders" lean="D5/S3/Quantum/Dynamics/TwoPulseOrder.order_geometry"}
+Let $\vv{u},\vv{v}$ be unit axes and $\alpha,\beta$ the two rotation angles. Write the Hamilton quaternion lifts as $A=\cos(\alpha/2)+\vv{u}\sin(\alpha/2)$ and $B=\cos(\beta/2)+\vv{v}\sin(\beta/2)$. Set $P=BA$, $Q=AB$ and $C=\overline P Q$. Put $\vv{w}=\operatorname{Im}C$ and
+$$
+t=\sin^2(\alpha/2)\sin^2(\beta/2)\bigl(1-(\vv{u}\cdot\vv{v})^2\bigr).
+$$
+For every unit Bloch input $\vv{x}$, the squared distance between the two outputs is
+$$
+D(\vv{x})^2=4\bigl(\norm{\vv{w}}^2-(\vv{w}\cdot\vv{x})^2\bigr).
+$$
+The maximum is $16t(1-t)$, attained exactly at $\vv{w}\cdot\vv{x}=0$. If $\vv{w}\ne 0$, zero distance occurs exactly at the two unit inputs parallel to $\vv{w}$. Every input gives zero distance when $t=0$ or $t=1$. The corresponding relative lifts are $1$ and $-1$.
+:::
+
+::: proof
+The ordered outputs are $P\vv{x}\overline P$ and $Q\vv{x}\overline Q$. Multiplying their difference on the left by $\overline P$ and on the right by $Q$ preserves the norm and gives $C\vv{x}-\vv{x}C$. This commutator is the pure quaternion $2\vv{w}\times\vv{x}$. The squared norm of $Q-P$ is $4t$, which gives $\operatorname{Re}C=1-2t$ and $\norm{\vv{w}}^2=4t(1-t)$. The full proof is checked by the Lean kernel.
+:::
+
+For the two perpendicular quarter-turns pictured above, $\vv{w}=(-\vv{e}_1+\vv{e}_2+\vv{e}_3)/2$. The north-pole outputs are separated by $\sqrt2$. The input $(\vv{e}_1+\vv{e}_2)/\sqrt2$ is perpendicular to $\vv{w}$ and gives the maximum separation $\sqrt3$. Two half-turns about perpendicular axes give $C=-1$, so their two ordered lifts induce the same Bloch rotation. The scalar phase and probe dependence also appear in equations (19)–(28) and Appendix A of Aslanbaş, Alkan and Karpat's analysis of switch concurrence. [Aslanbaş–Alkan–Karpat](https://arxiv.org/abs/2609.00168v1)
+
+::: {.theorem #thm-two-pulse-fixed-area-optimum title="Optimal Axis and Input at Fixed Pulse Areas" lean="D5/S3/Quantum/Dynamics/TwoPulseOrder.fixed_area_optimum"}
+Fix $\alpha,\beta$ and the first unit axis $\vv{u}$. Set $\lambda=\sin^2(\alpha/2)\sin^2(\beta/2)$ and $m=\min(\lambda,1/2)$. As the second unit axis varies, $t$ ranges over $[0,\lambda]$. The maximum squared separation over both the second axis and the unit input is $16m(1-m)$.
+
+If $\lambda=0$, every axis and input pair attains the maximum. If $0<\lambda\le 1/2$, the maximizing second axes are perpendicular to $\vv{u}$. If $\lambda>1/2$, they satisfy $(\vv{u}\cdot\vv{v})^2=1-1/(2\lambda)$. In the two positive branches, the input must also be perpendicular to the relative vector $\vv{w}$ for that axis pair.
+:::
+
+::: proof
+Given a unit vector perpendicular to $\vv{u}$, a normalized linear combination with $\vv{u}$ realizes any dot product in $[-1,1]$. Thus every $t$ in $[0,\lambda]$ occurs. The maximum over inputs for each axis pair is $16t(1-t)$ by [@thm-two-pulse-order-geometry]. This quadratic increases up to $t=1/2$ and decreases afterward, giving $t=m$ and the stated equality conditions. The full proof is checked by the Lean kernel.
+:::
+
 In the Lean module `OrderedThreePulseTrace`, for a finite decidable index type $I$, a complex matrix $X \in M_I(\mathbb{C})$, and real parameter $s \in \mathbb{R}$, define the integrated kernel
 
 $$

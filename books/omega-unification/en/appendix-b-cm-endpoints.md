@@ -1,6 +1,6 @@
 # I.4.1.1 Exact Endpoints for Complete Eleven-Sector Matching Blocks
 
-This table preserves the original Gamma lower endpoint $L_p$ and arithmetic norm upper endpoint $C_p$ for every complete matching block with $2\le p\le1152$, including the complete rounding-error-row improvements at $p=2,3$, the Hermitian diagonal refinement for $785\le p\le848$, and the complete residue rows for $849\le p\le864$, and the least integer residue ceilings for $865\le p\le880$, the sign-guarded quartic norm test for $881\le p\le896$, complete chord residue rows with staged square roots for $897\le p\le912$, and positive-diagonal weighted Schur bounds for $913\le p\le928$, and exact shifted-weight updates for $929\le p\le944$, and two exact Schur updates for $945\le p\le960$, and the original unweighted target test for $961\le p\le1152$. Every number is an exact rational. These are manual integer certificates, not Lean verification.
+This table preserves the original Gamma lower endpoint $L_p$ and arithmetic norm upper endpoint $C_p$ for every complete matching block with $2\le p\le1168$, including the complete rounding-error-row improvements at $p=2,3$, the Hermitian diagonal refinement for $785\le p\le848$, and the complete residue rows for $849\le p\le864$, and the least integer residue ceilings for $865\le p\le880$, the sign-guarded quartic norm test for $881\le p\le896$, complete chord residue rows with staged square roots for $897\le p\le912$, and positive-diagonal weighted Schur bounds for $913\le p\le928$, and exact shifted-weight updates for $929\le p\le944$, and two exact Schur updates for $945\le p\le960$, and the original unweighted target test for $961\le p\le1168$. Every number is an exact rational. These are manual integer certificates, not Lean verification.
 
 Each block has dimension $5632$, retaining the length-ten interval, all $322$ signed arithmetic terms, three primitive corrections, zero extension at both endpoints and ordered matrix products. Each $L_p$ retains the complete positive Gamma head and logarithmic tail; each $C_p$ uses complete rounded fourth-power row bounds and neighboring integer-square comparisons. See the [complete mixed lower bounds](appendix-b-cm-eleven-sector.md) for the proof, integer-width conditions and weighted form domain.
 
@@ -37,6 +37,31 @@ The [complete sources and original receipts for $1137\le p\le1152$](https://gith
 | --- | --- | --- | --- | --- |
 | $1121\le p\le1136$ | $(1136,3)$ | $(1123,2855)$ | $48490117074046422179/6442450944000000000$ | $169715596773182031503/22548578304000000000$ |
 | $1137\le p\le1152$ | $(1143,5176)$ | $(1143,2470)$ | $9452127681299758321/1288490188800000000$ | $16541242158914342651/2254857830400000000$ |
+
+
+
+**Complete comparison roots for $1153\le p\le1168$.**
+
+The [original sources and complete receipts for $1153\le p\le1168$](https://github.com/the-omega-institute/trureturing-experiments/tree/703a1f1c8294c3e22dec7e33e5a7ab5a51bdd452/experiments/cm-eleven-sector/p1153-1168) retain the [two-action concave-profile argument](appendix-b-cm-comparison-weights.md#sec-ou-appb-cm-eleven-concave-weights) and native midpoint zero-gain test. Each midpoint radius equals the affine radius below; original endpoints remain separately recorded.
+
+| $p$ | $k_p$ | $k_{{\rm pair},p}$ | $k_{{\rm weighted},p}$ | $k_{{\rm aff},p}$ |
+| ---: | ---: | ---: | ---: | ---: |
+| $1153$ | $11345132$ | $11343325$ | $10636493$ | $10594899$ |
+| $1154$ | $10722171$ | $10720161$ | $10218592$ | $10128342$ |
+| $1155$ | $10728020$ | $10726083$ | $10070746$ | $10028586$ |
+| $1156$ | $10921486$ | $10919251$ | $10185451$ | $10111629$ |
+| $1157$ | $10638414$ | $10635994$ | $10083426$ | $10002528$ |
+| $1158$ | $10838958$ | $10836667$ | $10217613$ | $10132802$ |
+| $1159$ | $10543743$ | $10541603$ | $10050267$ | $9962072$ |
+| $1160$ | $10923139$ | $10920947$ | $10196920$ | $10125287$ |
+| $1161$ | $11405731$ | $11403374$ | $10808992$ | $10768765$ |
+| $1162$ | $11040576$ | $11038345$ | $10501112$ | $10393622$ |
+| $1163$ | $10755414$ | $10753273$ | $10321020$ | $10206930$ |
+| $1164$ | $10804889$ | $10802875$ | $10143650$ | $10067798$ |
+| $1165$ | $10935192$ | $10932908$ | $10286871$ | $10214737$ |
+| $1166$ | $10544991$ | $10542627$ | $10042832$ | $9945901$ |
+| $1167$ | $10931932$ | $10929412$ | $10391469$ | $10303817$ |
+| $1168$ | $10708774$ | $10706599$ | $10225890$ | $10130504$ |
 
 **Original endpoints.**
 
@@ -618,3 +643,27 @@ The [complete sources and original receipts for $1137\le p\le1152$](https://gith
 | $1147$ | $2712554497/62500000$ | $10741021/1048576$ | $1148$ | $43402614871/1000000000$ | $5463517/524288$ |
 | $1149$ | $43404356273/1000000000$ | $11256225/1048576$ | $1150$ | $271288101/6250000$ | $11023365/1048576$ |
 | $1151$ | $8681566907/200000000$ | $11237739/1048576$ | $1152$ | $217047857/5000000$ | $172151/16384$ |
+| $1153$ | $21705653379/500000000$ | $5731009/524288$ | $1154$ | $10853260153/250000000$ | $10839057/1048576$ |
+| $1155$ | $10853693241/250000000$ | $5422453/524288$ | $1156$ | $5427062977/125000000$ | $2759593/262144$ |
+| $1157$ | $10854558293/250000000$ | $2688825/262144$ | $1158$ | $21709980517/500000000$ | $2738961/262144$ |
+| $1159$ | $10855421851/250000000$ | $10660629/1048576$ | $1160$ | $21711706143/500000000$ | $11040025/1048576$ |
+| $1161$ | $43425135681/1000000000$ | $11522617/1048576$ | $1162$ | $5428357199/125000000$ | $5578731/524288$ |
+| $1163$ | $43428578023/1000000000$ | $2718075/262144$ | $1164$ | $21715148487/500000000$ | $10921775/1048576$ |
+| $1165$ | $868640289/20000000$ | $5526039/524288$ | $1166$ | $43433730451/1000000000$ | $10661877/1048576$ |
+| $1167$ | $21717722491/500000000$ | $5524409/524288$ | $1168$ | $10859289511/250000000$ | $2706415/262144$ |
+
+
+## New exact endpoints for $1169\le p\le1184$
+
+The complete matching table extends the same manual certificate format through $p=1184$. Every entry is rational; $L_p$ is the complete Gamma lower endpoint and $C_p$ bounds the block norm. The sixteen receipts retain the signed terms, primitive corrections, ordered products and one crossing debit, and are tracked with the reviewed R294 checkpoint in [Issue #8670](https://github.com/the-omega-institute/trureturing-books/issues/8670). This is manual evidence, not a new Lean theorem.
+
+| $p$ | $L_p$ | $C_p$ | $p$ | $L_p$ | $C_p$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $1169$ | $43438869641/1000000000$ | $10945291/1048576$ | $1170$ | $43440579773/1000000000$ | $5544975/524288$ |
+| $1171$ | $8688457689/200000000$ | $11100087/1048576$ | $1172$ | $21721997829/500000000$ | $2711657/262144$ |
+| $1173$ | $8689140283/200000000$ | $10982793/1048576$ | $1174$ | $21723702859/500000000$ | $11001541/1048576$ |
+| $1175$ | $43449108571/1000000000$ | $5474443/524288$ | $1176$ | $1738032399/40000000$ | $5452661/524288$ |
+| $1177$ | $10863127483/250000000$ | $11200893/1048576$ | $1178$ | $21727104223/500000000$ | $10962573/1048576$ |
+| $1179$ | $43455905519/1000000000$ | $5366407/524288$ | $1180$ | $43457601153/1000000000$ | $11209105/1048576$ |
+| $1181$ | $869185907/20000000$ | $10859027/1048576$ | $1182$ | $21730494057/500000000$ | $11067751/1048576$ |
+| $1183$ | $21731339723/500000000$ | $2717525/262144$ | $1184$ | $43464369349/1000000000$ | $5394575/524288$ |
