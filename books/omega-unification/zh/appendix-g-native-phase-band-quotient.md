@@ -129,3 +129,51 @@ $$
 合法标架与合法改变量构成紧集，故有噪声的节点均值与模型之间的最大偏差可取到最小。该模型和真实模型的节点均值之差至多为 $2\xi$。有界的已知乘子及节点范数不等式给出 $E=O(\xi)$。对最大改变量至多为 $d$ 的子类，当 $\xi\ge B_X\beta_X$ 时输出零，即可把误差限制在 $d$ 以内。
 
 对于下界，取使 $\beta_X$ 达到最小值的一对 $(p,\lambda)$，必要时同时反转两者符号使 $\lambda\ge0$。把符号改变量与待消去的标架位移 $\tau=2B_X\lambda$ 同乘 $s\in[0,1]$。用位移 $s\tau$ 作等法分量构造，得到对称零假设和最大改变量为 $sd$ 的备择。若 $s\tau=0$，则两模型取同一投影。两者的条件均值函数在整个区间的差至多为 $C s B_X\beta_X$。取 $s=\min(1,\xi/(C B_X\beta_X))$，两条曲线逐点取中值，在任一模型下都是允许的带误差响应，对自适应选取的带宽也成立。即使允许整体反号，两组改变量的最大范数距离仍为 $sd$，故至少一个模型的恢复误差不小于 $sd/2$。
+
+## 缩放后的谱支撑与固定带宽稳定性
+
+对已知正谱，写 $y_i=x_i/X$，并令 $\pi_X$ 为 $u=x/X$ 在归一化正预解式权重 $d\mu(x)/[(x+X)S(X)]$ 下的分布。记 $d\vartheta_X(u)=(1-u_{Xu}^2)\,d\pi_X(u)$、$Q_Y(r)=\prod_i(r+y_i)$ 和 $G_Y(u)=(1+u)^{-k}\prod_i(u-y_i)$。最后一个式子在 $u=\infty$ 处连续延拓为一。$H_X$ 到次数至多为 $k-1$ 的多项式空间的距离满足
+$$
+ c_0\int G_Y(u)^2\,d\vartheta_X(u)
+ \le \delta_X
+ \le C_0\int |G_Y(u)|\,d\vartheta_X(u).
+$$
+两个常数对 $y_i\in[c,C]$ 一致。此外 $\beta_X\gtrsim\delta_X$。若 $y_i$ 具有一致正间距，则当 $X\to\infty$ 时 $\beta_X\asymp\delta_X$。
+
+由定义得到积分恒等式
+$$
+ H_X(r)=Q_Y(r)\int\frac{1+u}{r+u}\,d\vartheta_X(u).
+$$
+在 $K$ 中取 $2k+1$ 个互异的固定节点 $r_j$。线性泛函
+$$
+ L(f)=\sum_j\frac{Q_Y(r_j)f(r_j)}{\prod_{\ell\ne j}(r_j-r_\ell)}
+$$
+消去全部次数至多为 $k-1$ 的多项式 $p$。实际上，它在 $p$ 上的值是 $Q_Yp$ 的 $2k$ 次项系数，由插值公式可知该系数为零。$L$ 在 $C(K)$ 上的范数对目标位置一致有界。部分分式恒等式为
+$$
+ \sum_j\frac{Q_Y(r_j)^2}{(u+r_j)\prod_{\ell\ne j}(r_j-r_\ell)}
+ =\frac{Q_Y(-u)^2}{\prod_j(u+r_j)}.
+$$
+两边在各单极点的留数一致，且在无穷处都趋于零。因此 $L(H_X)$ 等于 $(1+u)Q_Y(-u)^2/\prod_j(u+r_j)$ 对 $\vartheta_X$ 的积分。各比值 $(u+r_j)/(1+u)$ 有固定正下界及上界，故 $L(H_X)\asymp\int G_Y^2\,d\vartheta_X$。由泛函的消去性质，$L(H_X)\le\|L\|\delta_X$。
+
+证明上界时，在 $K$ 中用 $k$ 个互异的固定节点插值 $H_X$。对有限的 $u$，把 $Q_Y(r)/(r+u)$ 写成多项式部分与 $Q_Y(-u)/(r+u)$ 之和。插值精确复现多项式部分，整个被积函数的插值余项为
+$$
+ (1+u)Q_Y(-u)\frac{(-1)^k\prod_j(r-r_j)}
+ {(r+u)\prod_j(r_j+u)}.
+$$
+验证此式，只需用 $r+u$ 乘以 $(r+u)^{-1}$ 的插值余项。所得多项式在各 $r_j$ 为零，在 $r=-u$ 处取一。显示的余项在 $K$ 上的绝对值至多为 $C_0|G_Y(u)|$，且连续延拓至无穷。将余项积分便得上界。
+
+比较 $\beta_X$ 时，在固定次数的多项式空间中，插值给出 $\|p\|_{\infty,K}\gtrsim\mathcal L_X(p)=1$。由 $H_X$ 的一致上界，若 $\|p-\lambda H_X\|_{\infty,K}$ 小于某个固定正常数，则 $|\lambda|\gtrsim1$。此时误差至少为 $|\lambda|\delta_X$。其余情形直接用 $\delta_X$ 有界。若 $y_i$ 具有一致正间距，则在负目标点插值，并用 $D_{\min}/D_i$ 的一致正下界，得 $\mathcal L_X(p)\gtrsim\|p\|_{\infty,K}$。当 $\delta_X$ 小于 $H_X$ 的一致正下界的一半时，其最佳多项式逼近 $p_*$ 满足 $\mathcal L_X(p_*)\gtrsim1$。将 $(p_*,1)$ 归一化可得 $\beta_X\lesssim\delta_X$。其余情形用 $\beta_X\le1$。
+
+下述一致比较也适用于目标点合并的情形。在 $K$ 内选 $k$ 个固定互异节点，记 $h_X$ 为 $H_X$ 在这些节点上次数至多为 $k-1$ 的插值多项式。则
+$$
+ \beta_X\asymp\frac{\delta_X}{\delta_X+\mathcal L_X(h_X)} .
+$$
+对每个有限的 $X$，$\delta_X>0$。插值算子是到该多项式空间的有界投影，因此 $\|H_X-h_X\|_{\infty,K}\le C\delta_X$。对于满足 $\mathcal L_X(p)=1$ 的一对 $(p,\lambda)$，记误差为 $E=\|p-\lambda H_X\|_{\infty,K}$。于是 $|\lambda|\delta_X\le E$，且 $\|p-\lambda h_X\|_{\infty,K}\le(1+C)E$。多项式求值半范数满足一致界 $\mathcal L_X(q)\le C'\|q\|_{\infty,K}$，目标点合并时仍然成立。故 $1\le C''E+E\mathcal L_X(h_X)/\delta_X$。反过来，$\beta_X\le1$；若 $\mathcal L_X(h_X)>0$，取 $(h_X,1)/\mathcal L_X(h_X)$ 即得 $\beta_X\le C\delta_X/\mathcal L_X(h_X)$。这就证明了比较式，其中包含 $\mathcal L_X(h_X)=0$ 的情形。沿任意满足上述条件的序列，$\beta_X\to0$ 当且仅当 $\mathcal L_X(h_X)/\delta_X\to\infty$。
+
+沿某个子列，设 $\pi_X$ 在 $[0,\infty]$ 上弱收敛到概率测度 $\pi_*$，且 $y_i\to y_i^*$。则未知标架的系数在 $K$ 上一致趋于
+$$
+ H_*(r)=\prod_i(r+y_i^*)\int_{[0,\infty]}\frac{1+u}{r+u}\,d\pi_*(u).
+$$
+核函数在紧乘积上联合连续，且在无穷处延拓为一。前述一致估计给出 $v(rX)\to0$，故 $1-v(rX)$ 在 $K$ 上一致趋于一。将有限节点界用于 $H_*$，并以 $\pi_*$ 替换 $\vartheta_X$，可知 $H_*$ 到多项式空间的距离为零当且仅当 $\pi_*$ 支撑在有限集合 $\{y_i^*\}$ 上。只要极限测度在该集合外有正质量，$\beta_X$ 就沿此子列保持正下界。若目标极限互异，则极限测度支撑在目标集合上也足以推出 $\beta_X\to0$。
+
+对 zeta 预解式，极限分布在正轴上的密度是 $u^{-1/2}/[\pi(1+u)]$。以 $u=rt^2$ 代换，算得该密度对 $(1+u)/(r+u)$ 的积分为 $r^{-1/2}$，与 zeta 的渐近式一致。此变换确定紧化空间上的概率分布。在 $r=1$ 附近展开得到 $(1+u)^{-1}$ 的全部矩，再用多项式在 $[0,1]$ 的连续函数空间中稠密。该分布在任一有限目标集合外都有正质量，故商范数保持正下界。
