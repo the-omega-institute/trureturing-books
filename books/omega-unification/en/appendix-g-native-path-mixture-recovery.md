@@ -809,3 +809,31 @@ $$
 R+M e^{v\omega_j^2/2}R\bigl((|\omega_j|+R)^2+1/4\bigr)e^{-\beta R^2/2}.
 $$
 The part with $|\gamma-\omega_j|<R$ costs at most $R$. For the remaining part, $r((|\omega_j|+r)^2+1/4)e^{-\beta r^2/2}$ decreases for $r\ge R$, so the signed inverse-quadratic mass bounds the tail. Here signed ordinates on both halves of the critical line contribute positive mass. Given any moment budget $J>0$, first choose $R<J$ and then one common $\beta$ large enough for all the selected centers to meet that budget. The loss relative to the ideal gain is at most $(G+sJ)\sqrt{m\sum_w w^2V_w^2}$. The Gaussian prime-power formula applies with combined quadratic coefficient $v+\beta$ in place of $v+1$. [Gaussian prime-power observer](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+## Smoothed prime powers recover path orientation
+
+For a native path let $D$ be its normalized signed volume and let $w=\langle x,V\rangle-\langle U,r\rangle$. Take $s=1/50000$, $v=(1/500000)^2$ and the two frequency centers $\omega_1=104719.75$ and $\omega_2=209439.75$. Define the Gaussian-modulated response
+$$
+C_\omega(u)=\sum_{\gamma}m_\gamma
+\exp\!\left(-v\gamma^2/2-(\gamma-\omega)^2/2+i\gamma u\right),
+$$
+where the sum includes both signs and counts multiplicity. For the background-subtracted Gaussian prime-power reading $R_v$ from Chapter 3, this is the negative of the integral of $R_v(t+u)e^{-i\omega t}$ against the standard normal density in $t$. Thus averaging the prime-power contrast weighted by $D$ with $u=sw$ gives the complex orientation reading. The four nodes remain $-1,-1/2,1/2,1$ on the two certified quadric patches.
+
+The same readings can be computed directly from prime powers. Put $A=1+v$, $\mu=\omega/A$, $K=e^{-v\omega^2/(2A)}$ and
+$$
+F(z)=K e^{-A(z-\mu)^2/2+iuz},\qquad
+\widehat F(\ell)=K\sqrt{2\pi/A}\,e^{-(\ell-u)^2/(2A)+i\mu(u-\ell)}.
+$$
+Apply the Guinand–Weil formula to $(F(z)+F(-z))/2$ in the angular Fourier convention. The zero sum and archimedean integral can then use $F$ directly because their measures are even. Writing $L(t)=\operatorname{Re}\psi(1/4+it/2)-\log\pi$, one obtains
+$$
+C_\omega(u)=F(i/2)+F(-i/2)+\frac1{2\pi}\int_{\mathbb R} F(t)L(t)\,dt
+-\frac1{2\pi}\sum_{n=p^k}\frac{\log p}{\sqrt n}
+\bigl(\widehat F(\log n)+\widehat F(-\log n)\bigr).
+$$
+The replay bounds the omitted prime-power terms after $n=20000$ by using $\Lambda(n)/\sqrt n\le1$ and the tangent to $(\log n-|u|)^2/(2A)$ as a quadratic in $\log n$. It bounds the tails of the archimedean integral outside $|\gamma-\mu|\le12$ using $|L(t)|\le6+3|t|$, which follows from the digamma series on $\operatorname{Re}z=1/4$. For the shifts used in the replay the sum of these two tail bounds is below $2\cdot10^{-18}$. The arithmetic enclosures give $C_{\omega_1}(0)=3.70963256518\ldots$ and $C_{\omega_2}(0)=3.55515865803\ldots$. [Gaussian prime-power observer](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+To bound the entire spectral window, the Hardy sign brackets give a positive ordinate within $1/4$ of each center and yield $C_\omega(0)>22/25$. Under the frozen RH input the signed inverse-quadratic mass is $2+\gamma_E-\log(4\pi)<1/20$. For $r=|\gamma-\omega|\ge12$, the function $r((\omega+r)^2+1/4)e^{-r^2/2}$ decreases. This bounds the contribution from outside the window to the normalized first absolute moment by $10^{-19}$. It follows for $|w|\le1$ that the calibrated response $C_{\omega_j}(sw)/C_{\omega_j}(0)$ differs from $e^{i\theta_jw}$ by less than $1/4000$, where $\theta_1=2\pi/3$ and $\theta_2=4\pi/3$. Direct arithmetic evaluation at the four nodes also gives the tighter entry bound $1/250000$.
+
+With the unsigned Gram law known, subtract the terms from the classes whose orientation is already fixed. In a split class the remaining coefficient is its signed mass difference times the absolute volume, since the two paths have the same $w$ and opposite volumes. The normalized gains exceed $0.128$ and $0.23$ on the first and second certified patches. For the single split at the isolated failure, either center suffices. Indeed, for any $|w|\le2$ the normalized response has modulus greater than $999/1000$, and the gain there exceeds $0.24$. Before dividing by the reference values, the respective gains exceed $0.45$, $0.82$, and $0.86$. The Euclidean error in the signed mass differences is therefore at most $20/9$ times the joint error in the two unnormalized arithmetic readings on either patch, with exact unsigned totals and calibration.
+
+[Arithmetic Gaussian-window replay](https://github.com/the-omega-institute/trureturing-experiments/blob/79024ac3d4bf02917281c02b1806f0ae4a2e6f62/experiments/ch39-omega-research/replay/acute-heap-orbit-prime-window.py)
