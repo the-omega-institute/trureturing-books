@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2ce48dea7ce2ec672873109b19d80df1357d1db7",
-  "pinned_at": "2026-12-07T05:16:09Z",
+  "commit": "7e24666ff5e8da8989a3a9cb4dce6d3963f3a19c",
+  "pinned_at": "2026-12-07T05:55:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1963,7 +1963,12 @@
       "kind": "theorem",
       "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
       "line": 656,
-      "signature": "theorem endpoint_coefficient_69_fails : let cost (z : ℝ × ℝ)"
+      "signature": "theorem endpoint_coefficient_69_fails : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
@@ -1971,7 +1976,12 @@
       "kind": "theorem",
       "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
       "line": 244,
-      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)"
+      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_design_uniform_quadratic_gap": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
@@ -1979,7 +1989,12 @@
       "kind": "theorem",
       "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
       "line": 641,
-      "signature": "theorem three_design_uniform_quadratic_gap {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)"
+      "signature": "theorem three_design_uniform_quadratic_gap {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
@@ -13318,6 +13333,19 @@
       "statement_id": "sha256:31c240ed3c8268703393f8955274a1cebf3bad29136cdd1ae446827634bd1f7a",
       "line": 382,
       "signature": "theorem poynting_le_energy_density (E B : V3) : Real.sqrt (spatialNormSq (spatialCross E B)) ≤ energyDensity E B ∧ (Real.sqrt (spatialNormSq (spatialCross E B)) = energyDensity E B ↔ spatialNormSq E = spatialNormSq B ∧ spatialDot E B = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/MovingMatterThreshold.stationary_split_nondegenerate": {
+      "module": "D5/S3/Geometry/Lorentz/MovingMatterThreshold",
+      "name": "D5.S3.Geometry.Lorentz.MovingMatterThreshold.stationary_split_nondegenerate",
+      "kind": "theorem",
+      "statement_id": "sha256:9ef962a6ce156d22606f1ab15205cec7c308c916ba1cd6abaccd1887228dddcf",
+      "line": 620,
+      "signature": "theorem stationary_split_nondegenerate : 0 < radialCurvature false 0 ∧ radialCurvature false (Real.sqrt (85 / 16)) < 0 ∧ ∀ p q : ℝ, 0 ≤ p → deriv (energy true) p = deriv (energy false) q → 0 < radialCurvature true p + radialCurvature false q",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

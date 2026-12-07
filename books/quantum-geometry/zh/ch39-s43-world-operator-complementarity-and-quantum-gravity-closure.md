@@ -211,6 +211,20 @@
 
 物质坐标规范把相互作用的第一步化为平直真空局部场的收缩。对张量自能图中两条带导数的物质线，分离顶点的时序乘积可延拓至重合点，尺度度数至多为八。在四维，相同尺度界下的延拓之差是至多四阶的局部接触项。完整的相互作用关系算符及其交换性质仍是开放问题。 [两顶点的延拓](https://github.com/the-omega-institute/trureturing-experiments/tree/516b5e6575831553485f2bad1571d5e1262c0254/experiments/quantum-geometry/aether-two-vertex)
 
+可以用物质对的谱权重检验这个张量模需要多少动量才允许衰变。固定总空间动量 $K$ 时，两粒子能量的最小值决定谱连续区的下沿。对这组不对易的质量平方矩阵和空间梯度矩阵，重—轻通道的最小值须在两支群速度相等处求取。轻模有一段径向负曲率，但等群速度把重模限制在足以补偿这段负曲率的范围内。
+
+::: {.proposition #prop-ch39-world-moving-matter-stationary-curvature title="重—轻驻点处的总径向曲率为正" lean="D5/S3/Geometry/Lorentz/MovingMatterThreshold.stationary_split_nondegenerate"}
+令 $t=r^2-13/16$，重模和轻模能量 $E_H(r),E_L(r)$ 分别为 $5/2+t/2\pm\sqrt{t^2+36}/4$ 的正平方根。轻模在 $r=0$ 处有 $E_L''(0)>0$，在 $r=\sqrt{85/16}$ 处有 $E_L''(r)<0$。对任意 $p\ge0$ 和实数 $q$，若 $E_H'(p)=E_L'(q)$，则 $E_H''(p)+E_L''(q)>0$。
+:::
+
+::: proof
+轻模群速度始终低于 $11/20$。重模群速度严格递增，达到这一上界之前，重模曲率大于 $1/6$。轻模曲率始终大于 $-1/6$。证明把色散根式有理化，再以多项式的正系数核验这些严格界。完整证明由 Lean 内核检查。
+:::
+
+同一平直真空下，直接顶点在自由张量能壳上依次开启轻—轻、重—轻、重—重三个通道，阈值动量分别约为 $2.00593$、$3.81467$、$6.04618$。首次开启时，两轻模等分动量。阈值处的两粒子动量共线，横向无迹极化使顶点为零，首项谱权重随超出阈值的动量按 $5/2$ 次幂增长。完整重整化张量极点的位置仍待求。 [零空间动量的混合谱](https://github.com/the-omega-institute/trureturing-experiments/tree/cec42fe4f037d8f25ccdbd63d76e2f7a6fdddbde/experiments/quantum-geometry/aether-mixed-cut) [运动重—轻通道](https://github.com/the-omega-institute/trureturing-experiments/tree/54de26a24154825d9ad5020b61cde4f2c8842adf/experiments/quantum-geometry/aether-moving-cut) [三个物质通道](https://github.com/the-omega-institute/trureturing-experiments/tree/5e6e5669b4119da71dd6379ff198f32bd9cebdfe/experiments/quantum-geometry/aether-diagonal-cut)
+
+在固定空间动量下，同种物质对的高能谱权重随能量按四次幂增长，混合通道则趋于常数。偶频部分的色散积分因此需要对平方频率作三次减除。设 $z$ 为平方频率，在首个物质阈值以下，选取色散核为正的响应约定，其三阶 $z$ 导数是正谱矩。允许的偶频接触多项式在 $z$ 中至多二次，因而这个导数由谱决定。 [减除与谱矩复算](https://github.com/the-omega-institute/trureturing-experiments/tree/898409110fb7b2347d04f27c73fe6075df665a09/experiments/quantum-geometry/aether-dispersive-moment)
+
 扩大空间周期箱时，运动硬模态的投影一阶软反冲平方范数可出现红外对数。对有限组给定的未来类时渐近动量，若带符号四动量和为零，连续角积分把对数系数写成洛伦兹不变量的成对和。正质量系数与同一组成对不变量的对数公式之差至多为 $(\sum_i m_i)^2/(64\pi^2)$，允许质量不等速率趋零及共线极限。这些结果给出有限模态与连续软源的检验，实际散射仍需构造相互作用的时间演化。 [等质量三次共振排除](https://github.com/the-omega-institute/trureturing-experiments/tree/d1218af50d08f9f8f3703f92dbedde99353e3e3d/experiments/quantum-geometry/staggered-massive-cubic) [有限网格软反冲](https://github.com/the-omega-institute/trureturing-experiments/tree/b0a940cad35ee1ae9b384e1b268ffba35e456e2f/experiments/quantum-geometry/staggered-soft-tt) [连续软系数的质量极限](https://github.com/the-omega-institute/trureturing-experiments/tree/3c9f9d7b33a91f280f320cee9ec797d045c12be1/experiments/quantum-geometry/staggered-massive-soft)
 
 把两支源的差乘上一个随时长拉伸的给定脉冲，真空可见度指数的对数系数由脉冲的跳跃平方和决定。等峰值的符号回波给出方波的三倍，连续三角脉冲给出正的长时可见度。若初态为固定正温度的自由热场，主导指数随时长线性增长，其速率由脉冲平方积分决定。方波和符号回波的速率相同，三角脉冲的速率为其三分之一。 [真空脉冲复算](https://github.com/the-omega-institute/trureturing-experiments/tree/fff7bbe136387ca56792959aadc537f22fa43848/experiments/quantum-geometry/centered-quantized-source-pulse) [热场交叉极限](https://github.com/the-omega-institute/trureturing-experiments/tree/eb974e1391712f46079bd6230c29f6a955854c2e/experiments/quantum-geometry/centered-thermal-source-pulse)
