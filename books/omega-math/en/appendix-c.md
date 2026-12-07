@@ -167,6 +167,72 @@ $$
 
 In both cases $\delta_1$ has full group-orbit span, since $L_g\delta_1=\delta_g$. Yet the standard multiplicity operator is simple for $A$ and is the zero operator on a two-dimensional space for $C$. A single group-orbit probe therefore distinguishes neither factor simplicity nor the ordinary seed count. No limiting or rounding argument is involved.
 
+**All ordinary traces can lose factor labels (manual derivation).** The preceding two operators have different full characteristic polynomials. On the same left regular representation, now let $c=(123)$ and define
+
+$$
+Q=\frac{2I-R_c-R_{c^{-1}}}{3},\qquad
+X=Q(I+R_u),\qquad Y=2(I-Q).
+$$
+
+The central class sum $R_c+R_{c^{-1}}$ acts by $2$ on the trivial and sign representations and by $-I$ on the standard representation. Thus $Q$ is exactly the rank-four standard isotypic orthogonal projection. It commutes with the self-adjoint involution $R_u$, so $X,Y$ are rational self-adjoint positive-semidefinite matrices commuting with every left translation. On the standard multiplicity space, $R_u$ has eigenvalues $1,-1$. The three sectors of $X$ are therefore $0,0,\{0,2\}$, while those of $Y$ are $2,2,\{0,0\}$. Counting the standard representation dimension two, both full spectra are $\{0,0,0,0,2,2\}$. Hence
+
+$$
+\begin{aligned}
+\det(xI-X)&=\det(xI-Y)=x^4(x-2)^2,\\
+\operatorname{Tr}(X^k)&=\operatorname{Tr}(Y^k)=2^{k+1}\quad(k\ge1).
+\end{aligned}
+$$
+
+At $k=0$ both traces equal $6$, interpreting the zeroth operator power as the identity. The standard multiplicity block of $X$ is simple, whereas that of $Y$ has a repeated eigenvalue. The information obstruction persists with a known strictly positive spectral floor: for rational $\alpha,\beta>0$, set $X_\alpha=\alpha I+\beta X$, $Y_\alpha=\alpha I+\beta Y$. Both full spectra have $\alpha$ four times and $\alpha+2\beta$ twice, while their standard multiplicity blocks are $\{\alpha,\alpha+2\beta\}$ and $\{\alpha,\alpha\}$. Thus for either $Z\in\{X_\alpha,Y_\alpha\}$,
+
+$$
+\begin{aligned}
+\operatorname{Tr}(Z^k)&=4\alpha^k+2(\alpha+2\beta)^k\quad(k\ge0),\\
+\operatorname{Tr}(e^{-tZ})&=4e^{-t\alpha}+2e^{-t(\alpha+2\beta)},\\
+\operatorname{Tr}(zI-Z)^{-1}&=\frac4{z-\alpha}+\frac2{z-\alpha-2\beta}.
+\end{aligned}
+$$
+
+The last identity requires $z$ outside the spectrum; the heat-trace identity holds for real $t$. Even complete heat traces or resolvent traces counting multiplicity cannot distinguish the two factor-simplicity patterns. The loss concerns representation labels, independently of truncation or rounding.
+
+**Recovering multiplicity blocks with character-resolved traces.** For the specified finite-dimensional decomposition in this section, put $p_{\chi,k}=\operatorname{Tr}(B_\chi^k)$ and $T_k(g)=\operatorname{Tr}(U(g)A^k)$. Tensor-product traces and direct-sum additivity give $T_k(g)=\sum_\chi\chi(g)p_{\chi,k}$. Multiplying by the conjugate character and averaging over the group, character orthogonality immediately gives
+
+$$
+p_{\chi,k}=\frac1{|G|}\sum_{g\in G}\overline{\chi(g)}T_k(g)
+=\frac{\operatorname{Tr}(Q_\chi A^k)}{d_\chi}\qquad(k\ge0).
+$$
+
+Here $Q_\chi$ is the central projection defined above. The isotypic projection trace includes the representation dimension: at $k=0$, the left side is $\dim M_\chi$, whereas the projection trace is $d_\chi\dim M_\chi$. A sum over class representatives must still include the class sizes, rather than giving each representative equal weight.
+
+For the $S_3$ regular representation, let $E_k=T_k(e)$, $F_k=T_k(u)$, $C_k=T_k(c)$, write $a,b$ for the one-dimensional sector eigenvalues, and put $w_k=\operatorname{Tr}(B_{\mathrm{std}}^k)$. The three class sizes are $1,3,2$, and the trivial, sign and standard characters are $(1,1,1)$, $(1,-1,1)$ and $(2,0,-1)$. Therefore
+
+$$
+\begin{aligned}
+E_k&=a^k+b^k+2w_k,&F_k&=a^k-b^k,&C_k&=a^k+b^k-w_k,\\
+w_k&=\frac{E_k-C_k}{3},&a^k&=\frac{E_k+2C_k+3F_k}{6},&b^k&=\frac{E_k+2C_k-3F_k}{6}.
+\end{aligned}
+$$
+
+At $k=0$, identity powers again give $w_0=2$ and moment $1$ for each one-dimensional block. If the standard block has real eigenvalues $r,s$, then
+
+$$
+6(E_2-C_2)-(E_1-C_1)^2
+=9(2w_2-w_1^2)=9(r-s)^2.
+$$
+
+Strict positivity therefore detects exactly simplicity of this two-dimensional block; for a larger block, positive variance alone does not prove simplicity. For the above $X,Y$ and $k\ge1$, both identity-class traces are $2^{k+1}$ and both transposition-class traces vanish, but their three-cycle traces are $-2^k$ and $2^{k+1}$, respectively. The test gives $36$ and $0$. The first two moments in the identity and three-cycle channels suffice for this standard block, whereas all ordinary traces together do not. This claims no two-channel requirement for arbitrary precombined measurements: the projector-weighted channel $\operatorname{Tr}(QA^k)/2$ already gives $w_k$ directly.
+
+The labelled determinant factorizations are
+
+$$
+\begin{aligned}
+X:&\quad x\cdot x\cdot[x(x-2)]^2,\\
+Y:&\quad(x-2)\cdot(x-2)\cdot[x^2]^2.
+\end{aligned}
+$$
+
+Both products have order four at zero, but their standard factors have orders one and two. Every factor is a polynomial, so no poles cancel. Holomorphy and noncancellation alone therefore still do not recover factor labels from the product. These are finite determinant factors, not actual Artin $L$-functions; the arithmetic comparison below additionally needs a multiplicity-preserving correspondence, correct normalization, domains, convergence and complete errors. This finite manual proof constructs no arithmetic spectral realization and proves no zeta zero simple.
+
 **Which arithmetic multiplicity?** Let $K/\mathbb Q$ be finite Galois with group $G$, let $J\le G$, and set $F=K^J$. In Artin formalism the exponents for this fixed field are
 
 $$
