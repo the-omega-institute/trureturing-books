@@ -259,6 +259,284 @@ The integrated explicit formula gives a local absolute-value term at $d=\log 2$.
 
 On the plane spanned by the reference and the clock state at lag $\log 2$, cut the generator symmetrically at $|\gamma|\le H$ before compressing it. The signs cancel in the diagonal entries in this spanning pair. The off-diagonal entry is a weighted sum of $\sin(\gamma\log 2)/\gamma$, multiplied by $i/Z$. The linear main term in the Landau zero sum is real, so partial summation of its imaginary part yields a tail of $O(\log^2 H/H)$. The cutoff matrices converge in operator norm. The matrix exponential of the limit is smooth at both lags, so its scores tend to zero. The limit recovers the odd first-order part, while the prime signal comes from the even absolute-value term. The equal-speed waist-sphere routes have identical proper-time profiles, so this clock-only protocol gives identical readings at identical actual tags. Using pointer transport there requires a separate phase encoding. [Landau sum with a sharp height cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Pointer phases in a shared frame](appendix-a-waist-design-corrections.md#ou-waist-two-arm-memory-switch)
 
+### Can a prime-power kink distinguish the routes after the transverse orientation is hidden? {#ou-waist-split-prime-kink}
+
+Use the actual boundary routes with one and two right joins, calibrated to the same arrival and proper time. In their common endpoint frames send $e_1$ and read along $e_2$. The transverse transport entries are $-1/10000$ for one join and zero for two joins. Choose the analyzer $e_2$ or $-e_2$ with equal probability and hide that choice. An independently calibrated linear phase coupling writes this component into the delay of the same zero. Thus one join contributes $\pm h$ with equal probability, with $h=1/10000$ at unit gain, and two joins contribute zero. Let $b$ be the unknown delay shift shared by the two orientations and $a$ an additive reporting baseline. A single fixed orientation permits identical scans whenever the allowed shifts can absorb $h$. [Actual-boundary routes and calibration](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration)
+
+For the same full inverse-square preparation put $F(x)=ZK(x)=\sum_{\gamma>0}m_\gamma\cos(\gamma x)/\gamma^2$. On $[1/2,3/4]$ write $F(d+y)=A|y|+S(y)$, with $d=\log 2$, $A=\log 2/(4\sqrt2)$ and Lipschitz bound $M=4$ for $S'$. The two population curves over an interval centered at $d$ are
+
+$$
+R_1(x)=\tfrac12[F(x+b_1+h)+F(x+b_1-h)]+a_1,\qquad
+R_2(x)=F(x+b_2)+a_2.
+$$
+
+Allow the two explanations to fit separate $|b_i|\le B$ and arbitrary constants $a_i$. Use a fixed scan interval with a fixed positive margin on both sides of every admissible kink center, keeping all actual delays inside $[1/2,3/4]$. Include $[d-B-h,d+B+h]$ for the stated $h$. If $2Mh\le A$ and $4MB\le A$, the smallest uniform reporting error radius $\eta_*$ that admits a common report satisfies
+
+$$
+\frac{Ah-Mh^2}{4}\le \eta_* \le \frac{Ah+Mh^2}{4}.
+$$
+
+These bounds use $F$ units. Divide them by $Z$ for a report of $K$. For example, $B=1/256$ and scan half-width $1/64$ meet the conditions at the stated $h$. [Prime-two kink and the smooth remainder bound](#ou-waist-prime-midpoint-overlap)
+
+Given the calibrated relative lag $\delta\in\{-h,0,h\}$, the registered zero–$\pi$ S-arc signed displacement echo produces $e^{i\Gamma\delta}$ on the same zero. With chart displacement cap $z_{\max}$, split the lag evenly across $\max(1,\lceil Hh/(4z_{\max})\rceil)$ coherent echoes to cover $|\Gamma|\le H$. The number of echoes for the relative lag stays bounded at fixed $Hh$. A common phase reference supplies the scan delay, and calibration from the transverse component to the relative lag remains an input. [Signed displacement echo](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+Put $y=x+b_1-d$ and $c=b_1-b_2$. The kink term of the difference is $A[\max(|y|,h)-|y-c|]$. The smooth term is $S(y)-S(y-c)+e(y)$ with $|e(y)|\le Mh^2/2$. Its change between $y,z\in[-h,h]$ is at most $M|c||y-z|+Mh^2$. For $|c|\le h$, comparing $y=c$ with the far endpoint of $[-h,h]$ gives kink variation $A(h+|c|)$. For $|c|\ge h$, comparing $y=h$ with $y=-h$ gives variation $2Ah$. Either comparison leaves total oscillation at least $Ah-Mh^2$. The uniform norm after fitting any baseline is at least half this oscillation. For the upper bound take equal shifts. The kink difference then lies in $[0,Ah]$ and the smooth difference has absolute value at most $Mh^2/2$. Center the baseline at the midpoint of that range. A common noisy curve exists for two given preparations exactly when their uniform distance is at most twice the error radius.
+
+On a finite scan grid let $\rho$ be the maximum distance from a scan point to the nearest grid point. The difference curve is Lipschitz with constant at most $2A+M(2B+h)$. The guaranteed separation radius on the grid is therefore at least the lower bound above minus $[2A+M(2B+h)]\rho/2$. At the geometric $h=1/10000$, the continuum threshold agrees with $Ah/4$ to within $Mh^2/4$. The clean scans have two half-strength kinks and one full-strength kink respectively. Erasing the analyzer orientation removes the transport sign and leaves the splitting visible.
+
+**How high must the retained zeros extend?** Let $F_H$ retain the original weights at $\gamma\le H$. For every delay $s\in[1/2,3/4]$, the nearest prime power to $e^s$ is $2$. The critical-line input turns the sharp-cutoff Landau sum into
+
+$$
+\sum_{0<\gamma\le T}m_\gamma e^{i\gamma s}
+=-\frac{\log2}{2\pi e^{s/2}}\int_0^T e^{i(s-d)t}\,dt+O(\log^2 T),
+$$
+
+uniformly in $s$. Partial summation against $\gamma^{-2}$ bounds the main tail by $C/H$ and the remaining tail by $O(\log^2 H/H^2)$. Hence $\|F-F_H\|_\infty=O(1/H)$ on the scan collar and the uniform error threshold changes by at most $O(1/H)$. The same Landau sum gives $\sup_s|F_H''(s)|=O(H)$. Taking equal shifts and baselines in the two explanations and bounding their centered difference gives a truncated threshold of at most $O(h^2H)$. If $Hh\to0$, this loses the linear order. A sufficiently large constant $Hh$ preserves separation at error of order $h$. The spectral height scale for linear-order separation in this collar is therefore $h^{-1}$. [Sharp-cutoff Landau sum](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+#### The exact leading threshold at a fixed spectral height ratio {#ou-waist-split-prime-kink-finite}
+
+Take scan half-width at least $3B$ and put $C_2=\log2/(2\pi\sqrt2)$. As $h\to0$ with $Hh\to R\in(0,\infty)$, keep the same offset and baseline uncertainties. The finite-spectrum threshold $\eta_{*,H}$ obeys
+
+$$
+\frac{\eta_{*,H}}{h}\ \longrightarrow\
+\frac{C_2}{4}\left[G_R(0)-\inf_{t\in\mathbb R}G_R(t)\right],
+\qquad
+G_R(t)=\int_0^R \frac{1-\cos u}{u^2}\cos(tu)\,du .
+$$
+
+Put $f_R(t)=\int_0^R(1-\cos(tu))u^{-2}\,du$. Use the Landau sum at $d$ with the weight $(e^{ihtx}-1-ihtx)/x^2$. It gives $[F_H(d+ht)-F_H(d)-htF_H'(d)]/h\to C_2 f_R(t)$ uniformly for $t$ in compact sets. The weight is $h^2$ times a smooth function of $hx$. Its supremum and total variation up to $H$ are $O(h^2)$, so partial summation against the cumulative error costs $O(h^2\log^2 H)$. For equal offsets apply the same argument at each delay $s$ with weight $(1-\cos(hx))/x^2$. The split-minus-single difference divided by $h$ is $\log2/(2\pi e^{s/2})$ times $G_R((s-d)/h)$ plus $o(1)$, uniformly on the scan. Since $G_R(t)\to0$ at infinity, equal offsets give the stated upper bound.
+
+Every nearly optimal match has $c=b_1-b_2=O(h)$. When $|c|\ge h$, compare $y=\pm|c|$, which lie in the scan. The full-spectrum kink variation is $2A|c|$, and the smooth variation is at most $2Mc^2+Mh^2$. Truncation changes oscillation by $O(1/H)=O(h)$, while equal shifts already give $O(h)$. Along a subsequence with $c/h\to\lambda$, the local scaled difference after dropping its constant converges to $C_2[P_R(t)-f_R(t-\lambda)]$, where $P_R(t)=[f_R(t+1)+f_R(t-1)]/2$. The baseline absorbs the term $cF_H'(d)$.
+
+Write $\operatorname{Si}(x)=\int_0^x(\sin v)/v\,dv$. It is positive for $x>0$ and at least one for $x\ge\pi/2$. For $x\in[\pi/2,\pi]$ this bound follows from $\sin v\ge 2v/\pi$ on $[0,\pi/2]$. The minimum on $[\pi,2\pi]$ occurs at $2\pi$. The tail estimate $|\operatorname{Si}(x)-\pi/2|\le2/x$ covers $x\ge2\pi$. The decreasing alternating half-period integrals also give $\sup_{x\ge0}\operatorname{Si}(x)=\operatorname{Si}(\pi)\le\pi/2+\log2$.
+
+Put $\kappa=(\log2+1/\pi)/2<1$. For $R\le\pi$, $P_R'(t)\ge0$ for $t\ge0$. When $0<t<1$, its derivative is $\tfrac12\int_{R(1-t)}^{R(1+t)}(\sin v)/v\,dv$. If the interval crosses $\pi$, reflecting the negative part about $\pi$ puts it inside the positive part at a smaller argument, where the reciprocal weight is greater. For $R>\pi$ and $0<t<1$, use $\operatorname{Si}(R(1+t))\ge\pi/2-1/\pi$ and $\operatorname{Si}(R(1-t))\le\pi/2+\log2$ to obtain $P_R'(t)\ge-\kappa$. For any $R$, the two sine integrals in $P_R'(t)$ are nonnegative for $t\ge1$. In particular, $P_R(\lambda)\ge P_R(0)-\kappa\lambda$ for $\lambda\ge0$.
+
+By reflection take $\lambda\ge0$. At $t=\lambda$ the scaled difference, divided by $C_2$, is at least $G_R(0)-\kappa\lambda$. The function $G_R$ is positive for $|Rt|\le\pi/2$ and tends to zero at infinity. Its infimum can therefore be approached with $Rt\le-\pi/2$. At those points $f_R(t-\lambda)-f_R(t)\ge\lambda$ because $f_R'(x)=\operatorname{Si}(Rx)\ge1$ when $Rx\ge\pi/2$. Thus the infimum of the difference is at most $\inf G_R-\lambda$. Any relative offset has oscillation at least $G_R(0)-\inf G_R+(1-\kappa)|\lambda|$. With equal offsets the nonnegative cosine weight in $G_R$ puts its maximum at zero. Baseline fitting and the common report each divide the oscillation by two. An offset fit attaining this leading threshold must satisfy $b_1-b_2=o(h)$.
+
+#### When the spectral height ratio tends to zero or infinity {#ou-waist-split-prime-kink-extremes}
+
+Suppose $H\to\infty$. If $Hh\to\infty$, the uniform tail $O(1/H)=o(h)$ and the full-spectrum result give $\eta_{*,H}/h\to A/4$. If $Hh\to0$, then
+
+$$
+\frac{\eta_{*,H}}{h^2 H}\ \longrightarrow\
+\frac{C_2}{8}\left[1-\inf_{t\in\mathbb R}\operatorname{sinc}(t)\right],
+\qquad
+\operatorname{sinc}(t)=\frac{\sin t}{t},\quad \operatorname{sinc}(0)=1.
+$$
+
+Put $s=x+b_1$. In the Landau sum use weight $(1-\cos(hx))/x^2$ and substitute $x=Hu$. With equal offsets, the difference divided by $h^2H$ is $\log2/(4\pi e^{s/2})$ times $\operatorname{sinc}(H(s-d))$ plus a uniform $o(1)$. Indeed $(1-\cos(Hhu))/(Hhu)^2\to1/2$ uniformly and the counting error after partial summation is $O(h^2\log^2 H)$. Equal offsets thus give the stated upper bound.
+
+For a nearly optimal fit the earlier comparison at $y=\pm|c|$ first gives $c=O(1/H)$. On fixed compact delay intervals away from $d$, partial summation of the Landau sum against $1/x$ gives uniform convergence $F'_H\to F'$. The main tail is oscillatory and the remaining tail is $O(\log^2 H/H)$. At two scan points fixed a small distance on either side of $d$ in the $s$ coordinate, the kink gives a positive lower bound on the difference of these slopes. The variation of the translation term $F_H(s)-F_H(s-c)$ between the two points is therefore at least of order $|c|$. The splitting term is $O(h^2H)$, so $c=O(h^2H)$. For $B=0$ take $c=0$ directly.
+
+On the local scale $s=d+t/H$, the Landau sum gives $F_H''(s)/H\to C_2\operatorname{sinc}(t)$. Integration gives $F'_H(d+t/H)-F'_H(d)\to C_2\operatorname{Si}(t)$. Both limits are uniform on compact sets. The translation Taylor remainder is $O(Hc^2)=o(h^2H)$. Along a subsequence with $c/(h^2H)\to\lambda$, the normalized difference after dropping the baseline tends to $C_2[\operatorname{sinc}(t)/2+\lambda\operatorname{Si}(t)]$. Averaging $t$ with $-t$ removes the odd part, so any such fit has oscillation at least that of equal offsets. A nonzero $\lambda$ strictly lowers the infimum by taking the sign at a negative minimum of $\operatorname{sinc}$ for which the sine-integral term is negative. The value at zero stays fixed. Thus a fit attaining the leading threshold has $c=o(h^2H)$.
+
+#### Unknown detector gain with a positive lower bound {#ou-waist-split-prime-kink-gain}
+
+Allow separate multiplicative gains $g_i\in[g_-,g_+]$ with $0<g_-\le g_+<\infty$ and independent additive baselines. Each of the three leading thresholds is multiplied by $g_-$. Taking both gains equal to $g_-$ gives the upper bounds.
+
+Let $\rho$ be the error scale, equal to $h$ at a positive or infinite limit of $Hh$ and to $h^2H$ at a zero limit. Consider fits with oscillation $O(\rho)$. Uniform convergence to the unsplit full-spectrum curves and compactness of the gains and shifts force every limiting fitted difference to be constant. Each curve's kink lies in the interior of the scan. Its location forces $b_1-b_2\to0$, and its derivative jump forces $g_1-g_2\to0$.
+
+Choose $\sigma=\pm1$ with $|\sigma A+S'(0)|\ge A$ and a small fixed $r>0$ so that lags $d+\sigma r,d+2\sigma r,d-\sigma r$ remain inside the scan. Use the first lag as the baseline for the other two. The two columns of the linear comparison in gain and offset are the differences of $F$ and $F'$. In the first row the $F$ difference has absolute value at least $Ar/2$, and the $F'$ difference is $O(r)$. In the second row the $F$ difference is $O(r)$ and the $F'$ difference is $-2\sigma A+O(r)$. The matrix is invertible for a sufficiently small fixed $r$. Uniform convergence of $F'_H$ away from the kink gives a translation remainder of $o(|b_1-b_2|)$ in these comparisons. The split contribution and fitted oscillation are both $O(\rho)$, hence $|g_1-g_2|+|b_1-b_2|=O(\rho)$.
+
+In each local scaling, the gain difference contributes only a baseline because $\rho^{-1}(g_1-g_2)[F_H(s)-F_H(d)]\to0$. The other terms converge along subsequences to the corresponding unit-gain profile multiplied by a common limit $g\ge g_-$. For $Hh\to\infty$, the full-spectrum profile is $\max(|t|,1)-|t-\lambda|$ and has minimum oscillation one at $\lambda=0$. The other two regimes use the preceding shift comparisons. This gives the matching lower bounds with multiplier $g_-$.
+
+#### The number and placement of finite readings {#ou-waist-split-prime-kink-settings}
+
+Put $w=\max(h,1/H)$ and $\rho=h^2/w$. In any of the three cutoff limits above, write $\eta_{*,H}/\rho\to k>0$ and keep the same offset, bounded positive gain and baseline uncertainties. Fix $0<\theta<1$ and allow absolute error $\theta k\rho$ per population reading. A two-stage procedure choosing its local settings after coarse readings needs a bounded number of settings as $h,H$ vary. With every setting fixed in advance, the required number is $\Theta(1+B/w)$. The constants may depend on $\theta$, the scan interval, the gain bounds and the cutoff limit.
+
+A fixed finite set suffices for the coarse readings. For the unsplit full-spectrum curves, the kink location and slope jump identify shift and gain after quotienting by the additive baseline. For any fixed positive parameter separation, compactness reduces this identification on the full interval to a finite set of readings. Include the three reference lags from the preceding gain argument translated by a finite grid of offsets. At each admissible offset, one such triple stays a fixed distance from the kink and retains an invertible comparison matrix. Two candidate fits compatible with the coarse readings must first approach one another in offset and gain. The triple and its linear comparison then give $O(\rho)$ differences in both parameters. The splitting contribution on the entire scan is $O(\rho)$ by the full-spectrum tail bound or the truncated second difference.
+
+Choose an offset compatible with the coarse readings. All remaining kink centers lie within $O(\rho)$ of its center, and $\rho\le w$. The fine readings can therefore cover a window of half-width $Lw$ about that center for a fixed $L$. Each of the three limiting oscillation bounds can be approached on a bounded scaled interval. For positive finite cutoff ratio use $t=\lambda$ and a fixed near-minimum point of $G_R$. For the low ratio use zero and the symmetric negative minima of $\operatorname{sinc}$. For the high ratio use the vertices and exterior points of the piecewise linear profile. The scaled offsets are bounded by the coarse comparison. Uniform convergence on compact scaled intervals gives a fine grid at sufficiently small fixed multiples of $w$ on which the difference still has oscillation greater than $4\theta k\rho$. A common report would force oscillation at most $4\theta k\rho$. This second stage has bounded size. A grid over the entire admissible center interval with an extra margin $Lw$ at each end gives the nonadaptive upper bound $O(1+B/w)$.
+
+For the lower bound take the same shift, gain and baseline in the two hypotheses. When every fixed setting is farther than $Lw$ from some admissible kink center, the reading difference there can be made smaller than $2\theta k\rho$. In the high cutoff regime the difference outside that window is a smooth $O(h^2)$ term and a uniform $o(h)$ tail. In the finite and low regimes, the uniform profiles $G_R$ and $\operatorname{sinc}$ tend to zero away from the center on the scale $w$. A sufficiently large fixed $L$ therefore permits a common noisy report at all the selected settings. Each setting covers at most $2Lw$ of the center interval of length $2B$, which forces at least $B/(Lw)$ settings.
+
+#### Trial counts for individual binary readings {#ou-waist-split-prime-kink-shots}
+
+Suppose every trial draws a fresh zero and analyzer orientation and returns one bit. Its success probability is a known affine function of the population reading with nonzero fixed slope. Assume the probabilities stay in $[p_0,1-p_0]$ for fixed $0<p_0<1/2$, and that some fixed gain and baseline are admissible at every shift. The balanced readout $p=1/2+\nu R$ meets the latter condition with baseline zero and sufficiently small fixed visibility $\nu>0$ by $|F_H|\le Z$. At worst-case classification error at most $1/4$, the minimum adaptive trial count has order $\rho^{-2}$. When settings and repetitions are fixed in advance, it has order $(1+B/w)\rho^{-2}$.
+
+For the upper bounds, repeat each coarse setting and each fine setting used by the decision $O(\rho^{-2})$ times. Hoeffding's bound gives the preceding population accuracy simultaneously on a bounded set. For fixed scheduling, take the fine samples over the full admissible grid. Use the independently sampled coarse data to choose the local window and analyze the bounded number of fine settings in that window. Conditional on the coarse data the fine samples remain independent. The probability bound therefore needs only the selected settings, even though the protocol collects the entire grid.
+
+For the lower bounds, use the same shift, gain and baseline in the two hypotheses. Write $E_{h,H}(s)=[F_H(s+h)+F_H(s-h)]/2-F_H(s)$ and $Y=\min(H,h^{-1})=1/w$. The sharp-cutoff Landau sum gives
+
+$$
+E_{h,H}(s)=\frac{\log2}{2\pi e^{s/2}}
+\int_0^H \frac{1-\cos(hx)}{x^2}\cos((s-d)x)\,dx
++O(h^2\log^2(2+Y)).
+$$
+
+Partial summation bounds the remainder uniformly. The weight derivative is $O(h^4x)$ for $hx\le1$ and $O(h/x^2+x^{-3})$ above, with the boundary term included. The integral of the squared spectral weight is $O(h^4Y)$. By Plancherel, the squared integral of $E_{h,H}$ over the fixed delay interval is $O(h^4Y)=O(\rho^2w)$, since the square of the uniform remainder is $o(h^4Y)$. Its uniform bound is $O(\rho)$.
+
+At any setting, the Bernoulli KL divergence is at most a constant times $|E_{h,H}|^2$. The conditional KL chain rule bounds divergence after $N$ adaptive trials by $O(N\rho^2)$. For a fixed design, average over the unknown center on its interval of length $2B$. The average divergence per trial is at most $O(\rho^2w/B)$, so at least one admissible center satisfies this bound for the whole design. The same calculation averages over a randomized design chosen independently of the center. Error at most $1/4$ under each hypothesis requires the data laws to have total variation at least $1/2$. Pinsker's inequality gives the stated lower bounds. For $B=0$ use the pointwise bound.
+
+#### Reusing one zero with a single height-band tag {#ou-waist-split-prime-kink-tagged}
+
+Group a bounded number of measurements at each fresh zero. Retain the zero within its group and independently choose the hidden analyzer orientation on each measurement. Use the normalized truncated inverse-square law $\Pr(\gamma)=m_\gamma/(Z_H\gamma^2)$ for positive height, where $Z_H=\sum_{\gamma\le H}m_\gamma/\gamma^2$. Either sign may be retained for the phase. At calibrated analyzer phase $\phi$, let a binary output in $\{-1,1\}$ have conditional mean
+
+$$
+a+g\cos(\Gamma(s+b)+\phi)\cos(j\Gamma h).
+$$
+
+Here $j=1$ is the one-join route and $j=0$ the two-join route. The baseline, shift and gain $a,b,g$ are fixed across groups, with a fixed positive lower gain bound. Four analyzer phases can be realized by opposite readings of the two quadratures of a balanced qubit. The route readings keep the probability margin above, and some common calibration is admissible under both routes. This interface permits a fixed number of conditionally independent measurements per fresh zero and counts every fresh zero draw. [Same-zero coherent reference and quadratures](appendix-g-fixed-loop-phase-production.md#ou-actual-balanced-spectral-word-selection)
+
+Let $Y=\min(H,h^{-1})$ tend to infinity. The public height record in each group need only be the bit $W=\mathbf1_{\{Y/2<|\Gamma|\le Y\}}$. Make one reading at each of $0,\pi,\pi/2,3\pi/2$. Half the difference of each pair of opposite readings gives statistics $X,U$ with the baseline canceled. Independently repeat the four readings to obtain $X',U'$. For $T=XX'+UU'$,
+
+$$
+\mathbb E[T\mid\Gamma]=g^2\cos^2(j\Gamma h),\qquad |T|\le2.
+$$
+
+The sum of squares removes the phase from the unknown shift. Put $z=\sin^2(\Gamma h)$ and $p=\Pr(W=1)$. The covariance of $W,T$ is zero for the two-join route. For the one-join route it is
+
+$$
+\operatorname{Cov}(W,T)=-g^2p\,[\mathbb E(z\mid W=1)-\mathbb Ez].
+$$
+
+The cumulative count gives $p\asymp\log Y/Y$. On the tagged band $hY\le1$, so $\mathbb E(z\mid W=1)\gtrsim h^2Y^2$. The moment and tail bounds give $\mathbb Ez=O(h^2Y\log Y)$, which is smaller in order. Pair independent groups and use $(W_1-W_2)(T_1-T_2)/2$ to estimate the covariance. Its variance is $O(p)$. Averaging and placing the decision threshold between the two mean bounds gives worst-case error at most $1/4$ with $O((p h^4Y^4)^{-1})$ fresh zeros. The statistic uses only the band bit and binary readings.
+
+For the lower bound take the same calibration parameters in the two hypotheses and give the full ordinate to the observer. Conditional on that value, the KL divergence of each binary measurement is at most $C(1-\cos(\Gamma h))^2$, even when its analyzer phase depends on the available mark and earlier readings. The chain rule for a bounded number of measurements and averaging over a fresh mark give divergence $O(h^4Y^3\log Y)$ per group. Use the fourth moment up to $Y$ and, when $Y=h^{-1}<H$, the inverse-square tail bound above $Y$. Pinsker's inequality gives the same order of fresh-zero cost even with a full height record. The sharp count under bounded reuse and binary measurements is
+
+$$
+\Theta\!\left(\frac{1}{h^4Y^3\log Y}\right)
+$$
+
+fresh zeros and the same order of binary measurements. This is $\Theta((h^4H^3\log H)^{-1})$ when $Hh\to0$ and $\Theta((h\log(1/h))^{-1})$ when $Hh$ is bounded below by a positive constant. The logarithmic factor comes from the zero count in the tagged height band. The individual orientation remains hidden and is refreshed independently across measurements in a group.
+
+One same-zero dark reading can supply the single bit. Prepare a separate balanced qubit and use a calibrated relative lag $1/Y$ to apply $e^{i\Gamma/Y}$. Its dark outcome $W$ has conditional probability $q(\Gamma)=\sin^2(\Gamma/(2Y))$. The reference and the route readings are independent conditional on the zero. On $Y/2<|\Gamma|\le Y$, the probability $q$ has a fixed positive lower bound and $z\gtrsim h^2Y^2$, giving $\mathbb E(Wz)\gtrsim h^2Y\log Y$. The bound $q\le\min(1,\Gamma^2/(4Y^2))$ gives $\mathbb E W=O(\log Y/Y)$. Multiplying by $\mathbb Ez$ yields $O(h^2\log^2Y)=o(h^2Y\log Y)$. The covariance and the two-group estimator therefore give the same trial order, with the spectral information carried by the dark bit.
+
+When $H/Y=O(1)$, a chart displacement cap $z_{\max}$ allows the reference to use $\max(1,\lceil H/(4Yz_{\max})\rceil)$ zero–$\pi$ S-arc displacement echoes, a bounded number. If the preparation may choose the smaller cutoff $Y$, the same construction also attains the optimal trial order for the original height allowance $H$. This uses the calibrated dark reference and counts each fresh zero draw. [Zero–$\pi$ S-arc displacement echo](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+If route readouts have conditional mean calibration errors at most $\epsilon$, preserving conditional independence and the same-zero reference, then $\mathbb E[T\mid\Gamma]$ changes by at most $4\epsilon$. The covariance changes by at most $8\Pr(W=1)\epsilon$. A sufficiently small fixed multiple of $(hY)^2$ therefore preserves the trial order. This scale is necessary in the subcritical regime for gain error allowed to depend on the zero. Take an interior nominal gain $g$ and give the two-join route actual gain $g\cos(\Gamma h)$ while the one-join route uses $g$. A relative gain change at most $(Hh)^2/2$ makes the entire conditional binary law coincide, even with the full zero record.
+
+#### One reading per zero with the full ordinate record {#ou-waist-split-prime-kink-single-tagged}
+
+Keep the bounded unknown baseline, shift and positive gain. Disclose the full signed zero on each fresh draw, with one binary route reading $D$ per draw. The trial count still has sharp order $\Theta((h^4Y^3\log Y)^{-1})$, with all physical settings and trial budgets scheduled in advance. Keep the finite coarse readings from the preceding calibration. For the other readings, use a fixed scan delay $s$ and choose $\phi$ independently and uniformly from $\{0,\pi/2,\pi,3\pi/2\}$. Put $\gamma=|\Gamma|$ and form
+
+$$
+V=2D e^{-i\,\operatorname{sgn}(\Gamma)\phi}e^{-i\gamma s},
+\qquad \mathbb E[V\mid\Gamma]=g\cos(j\gamma h)e^{i\gamma b}.
+$$
+
+On a band $(U/2,U]$ with $U\le Y$, let $p_U$ denote its probability, comparable to $\log U/U$ for large $U$. For a candidate offset $t$, average $\operatorname{Im}(Ve^{-i\gamma t})$ within the band. When $U|b-t|\le\pi/2$, this mean has the sign of $b-t$ and absolute value between $cU|b-t|$ and $CU|b-t|$. This uses $\cos(j\gamma h)\ge\cos1$ and $\gamma\ge U/2$. Every candidate score is computed after collection from the same records.
+
+Fix $r>0$ with $4r<\pi/2$ and a fixed large $U_0$. The coarse readings locate the offset to radius $r/U_0$. Double the scale $U$ at each stage up to $U\asymp Y$. Use a grid over the previous interval with spacing a sufficiently small fixed multiple of $r/U$. Once the empirical scores have a sufficiently small constant error, minimizing their absolute values locates the offset to accuracy $r/U$. At stage $\ell$ use $O((L-\ell+1)/p_{U_\ell})$ scheduled trials, where $L$ is the last doubling stage. The failure probability can then decay exponentially with $L-\ell$, and the coarse settings use $O(L+1)$ trials. The sum over dyadic stages is $O(Y/\log Y)$. Chernoff's bound also controls the random number of draws that land in each band.
+
+Put $a_h=(hY)^2$. In the final band at $Y$, use grid spacing a sufficiently small fixed multiple of $h$ and estimate the scores to a corresponding multiple of $hY$. The grid has $O(1/(hY))$ points. With $O(p_Y^{-1}a_h^{-1}\log(2+1/(hY)))$ fresh draws the offset estimate satisfies $|\widehat b-b|\le c_0h$ for a sufficiently small fixed $c_0$. This cost is $O((p_Ya_h^2)^{-1})$. At a fixed low height with positive probability the modulus of the mean of $V$ differs from $g$ by $O(h^2)=o(a_h)$. An independent set of $O(a_h^{-2})$ trials estimates $g$ to any prescribed small constant multiple of $a_h$.
+
+Finally use independent draws in the band at $Y$ to average $\operatorname{Re}(Ve^{-i\gamma\widehat b})$. For two joins its mean is at least $g(1-c_0^2a_h/2)$. For one join it is at most $g(1-c_1a_h)$ for some $c_1>0$, by the band lower bound on $1-\cos(\gamma h)$. Threshold using the estimated gain and use $O((p_Ya_h^2)^{-1})$ fresh draws. The procedure can make the maximum error at most $1/4$ with fixed budgets. All localization occurs in the analysis of the records. The earlier conditional KL bound with a full height record applies to each fresh draw, and $p_Ya_h^2\asymp h^4Y^3\log Y$.
+
+#### Recovering quadratures from absolute height and a random delay {#ou-waist-split-prime-kink-absolute-tag}
+
+Cosine readings alone attain the same trial order. Keep the coarse readings. On all other trials draw the delay $S$ uniformly on a fixed subinterval $[s_0-L,s_0+L]$ of the scan before drawing the fresh zero. Record one binary route output $D$ and obtain the absolute height $\gamma=|\Gamma|$ after collection. Put $u=S-s_0$, $C=\cos(\gamma u)$, $Q=\sin(\gamma u)$ and $m=\mathbb E C=\operatorname{sinc}(\gamma L)$. Define $v_c=\mathbb E C^2-m^2$ and $v_s=\mathbb E Q^2$, with expectations over the uniform $u$. Form
+
+$$
+V=D e^{-i\gamma s_0}\left(\frac{C-m}{v_c}-i\,\frac{Q}{v_s}\right).
+$$
+
+Conditional on height, the route output has mean $a+g\cos(j\gamma h)\cos(\gamma(S+b))$. Reflection of the sampling interval gives $\mathbb E Q=\mathbb E(CQ)=0$. Both weights in parentheses have mean zero and extract the two trigonometric coefficients, so $\mathbb E[V\mid\gamma]=g\cos(j\gamma h)e^{i\gamma b}$. Both variances are positive at every $\gamma>0$ and tend to $1/2$ as $\gamma\to\infty$. The smallest positive ordinate is bounded away from zero, so the denominators are uniformly bounded below on the sampled heights. Thus $V$ is uniformly bounded and the preceding band localization, gain estimation and final threshold apply with the same budgets. The delay choice is independent of the zero and the calculation uses only its absolute height.
+
+Absolute heights may also be rounded. The weights in $V$ and their height derivatives are uniformly bounded for $\gamma\ge\gamma_1/2$, where $\gamma_1$ is the first positive height. Differentiate the trigonometric functions over the fixed interval and use the variance bounds for the denominators. The same bounds apply after multiplication by $e^{-i\gamma t}$ for the bounded offset search. A height error at most $\delta$ therefore changes each demodulated statistic by $O(\delta)$. Choose $\delta$ to be a sufficiently small fixed multiple of $a_h=(hY)^2$. An inner band in rounded height, such as $(3U/5,4U/5]$, keeps the true values inside $(U/2,U]$ and has probability $\Theta(\log U/U)$. An isolated low height for gain calibration remains distinguishable by its rounding interval. Rounding by a fixed function of height preserves conditional independence in the band samples.
+
+Record heights up to a cutoff near $Y$ and an overflow label. This gives $O(1+Y/a_h)$ possible labels and retains the trial order $\Theta((h^4Y^3\log Y)^{-1})$. The lower bound for a full height record also applies here. The stated label precision suffices for the construction.
+
+#### Three fixed delays suffice at every height scale {#ou-waist-split-prime-kink-three-delays}
+
+Choose $s_0-\Delta,s_0,s_0+\Delta$ inside the scan for a fixed $\Delta>0$. Choose uniformly among those three settings before drawing each zero. Write $D_-,D_0,D_+$ for the weighted records of the same trial. Set the chosen entry to $3D$ and the other entries to zero. Given absolute height $\gamma$, put $\vartheta=\gamma\Delta$. For heights with $\vartheta\bmod2\pi\in[\pi/3,5\pi/12]$, use
+
+$$
+V=e^{-i\gamma s_0}
+\left(\frac{2D_0-D_+-D_-}{2(1-\cos\vartheta)}
+-i\frac{D_+-D_-}{2\sin\vartheta}\right).
+$$
+
+The denominators are uniformly bounded away from zero. The centered second difference and the antisymmetric difference remove the baseline and extract the two coefficients, giving $\mathbb E[V\mid\gamma]=g\cos(j\gamma h)e^{i\gamma b}$. For fixed $\Delta>0$, the Landau sums at nonzero integer multiples of $\Delta$ are $O(U)$ on $(U/2,U]$, which contains $\asymp U\log U$ zeros. Weyl's criterion gives phase equidistribution on the growing band. Restricting to the fixed phase window therefore retains inverse-square probability of order $\log U/U$. The phase-window selection takes place during analysis of the records. [Sharp-cutoff Landau sum](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+The same three delays give the initial coarse localization. For any nonzero offset difference $c$, some fixed height $\gamma$ in the phase window satisfies $e^{i\gamma c}\ne1$. If $c/\Delta$ is irrational, the two phases have the joint Haar limit by the same Weyl criterion. If $c/\Delta$ is rational, both phases are nonzero integer multiples of one equidistributed phase. Some open subinterval mapping into the first phase window has the other phase away from zero. For any fixed localization accuracy, compactness therefore gives finitely many fixed heights that separate all larger offset differences. At these heights $\cos(j\gamma h)\to1$. Estimate the arguments of the complex means to localize the offset and use their magnitudes for gain calibration.
+
+Starting from the coarse localization, the dyadic stages change the height filters and analysis weights. The physical measurements continue to use the same three delays and one binary outcome per fresh zero. Rounded absolute heights can use a fixed margin inside the phase window and absolute precision of order $(hY)^2$. The trial order stays $\Theta((h^4Y^3\log Y)^{-1})$, counting draws before height selection.
+
+#### One fixed delay attains the same trial order {#ou-waist-split-prime-kink-one-delay}
+
+Use only delay $s_0$, retaining absolute height $\gamma$ and one binary route outcome. Keep all $s_0+b$ in $[1/2,3/4]$. The conditional mean is
+
+$$
+m_{j,a,g,b}(\gamma)=a+g c_j(\gamma)\cos(\gamma(s_0+b)),\qquad c_j(\gamma)=\cos(jh\gamma).
+$$
+
+This single setting still attains $\Theta((h^4Y^3\log Y)^{-1})$ trials. Fit the offset, gain and hypothesis through the conditional means.
+
+Start by calibrating at finitely many fixed heights. At $h=0$, when two offsets differ, the means of the two cosines and of their product tend to zero on growing height bands. Each mean square tends to $1/2$. These limits follow from the fixed-frequency Landau sums at the sums and differences of the frequencies. For equal offsets the constant and cosine remain independent. Thus the full catalogue separates $a,g,b$. The parameter derivatives $1,\cos(\gamma(s_0+b)),-g\gamma\sin(\gamma(s_0+b))$ are linearly independent. There are arbitrarily high ordinates where the absolute sine is bounded below. They force the coefficient of the last function to vanish in any linear relation, and phase equidistribution separates the other two. Compactness gives finitely many fixed heights that separate pairs at a fixed positive distance and give locally invertible comparisons. Estimating conditional means at these heights uses $O(a_h^{-2}+\log Y)$ trials to obtain baseline and gain within a prescribed small multiple of $a_h=(hY)^2$, and to localize the offset to a small fixed interval. Each selected height has fixed positive mass, and ignoring the split there costs $O(h^2)=o(a_h)$.
+
+Take $U\le Y$ and $\gamma\in(U/2,U]$. At common baseline and gain, the difference of two candidates divided by the gain is $P(\gamma)\cos(\gamma\beta)+Q(\gamma)\sin(\gamma\beta)$, where $\beta=s_0+(b+t)/2$ and
+
+$$
+P=(c_j-c_{j'})\cos(\gamma(b-t)/2),\qquad
+Q=-(c_j+c_{j'})\sin(\gamma(b-t)/2).
+$$
+
+For $U|b-t|$ at most a fixed small constant, $|Q|$ has order $U|b-t|$. The magnitude $|P|$ has order $(hU)^2$ for different $j$ and vanishes for equal $j$. Under the inverse-square law conditional on the band, the squared difference has constant contribution $\mathbb E(P^2+Q^2)/2$. Every other term has frequency $2\beta$. The sharp-cutoff Landau estimate is $O(U)$ at this frequency on any prefix of the band, uniformly in $\beta$. The supremum and total variation of $P^2,Q^2,PQ$ each are $O((U|b-t|)^2+\mathbf1_{j\ne j'}(hU)^4)$. Partial summation with the inverse-square weights makes the normalized oscillatory terms smaller by $O(1/\log U)$. For sufficiently large $U$, the normalized mean square is therefore at least
+
+$$
+c\left[(U|b-t|)^2+\mathbf1_{j\ne j'}(hU)^4\right].
+$$
+
+This bound supports local least-squares selection in each offset interval. Fit both route hypotheses on a fine offset grid using the empirical squared binary residual. For target precision $z/U$, a nearby correct candidate has mean error $O(\kappa z)$ with arbitrarily small fixed $\kappa$ by choice of grid and calibration constants. A candidate farther than $z/U$ has mean squared error at least $c z^2$. The variance of the difference of two squared residuals is at most a constant times their squared prediction difference. Comparing with the nearby candidate, Bernstein's inequality therefore bounds the probability that a specified far candidate wins by $\varepsilon$ using $O(z^{-2}\log(1/\varepsilon))$ band observations. Only a bounded number of candidates are needed per step when each step halves the interval.
+
+First double $U$ up to $Y$, localizing the offset to $O(1/Y)$ at cost $O(Y/\log Y)$. Then keep the band at $Y$ and successively halve $z$ to a small fixed multiple of $a_h$. Allocate failure probabilities geometrically in the distance to the last stage. The sum of the trial budgets is $O((p_Ya_h^2)^{-1})$. At the last stage opposite hypotheses have prediction separation at least $c a_h^2$ in squared norm. The same residual comparison classifies them. All trials use the same delay and their budgets are scheduled before data collection. With uniform rounding of the height to a sufficiently small fixed multiple of $a_h$, prediction error is $O(\delta)$ and the retained height band is still an interval. The conditional KL lower bound with a full height record also applies to this fixed-delay experiment.
+
+#### Calibrated interval labels require linear order in height {#ou-waist-split-prime-kink-calibrated-bins}
+
+A height label may record an interval index. Suppose the bins are registered and the fit uses conditional means under the truncated inverse-square zero law in each bin. Let $Y=\min(H,h^{-1})\to\infty$. At one fixed delay, the optimal number of interval labels for preserving the $\Theta((h^4Y^3\log Y)^{-1})$ trial order is $\Theta(Y)$. A fixed sufficiently small bin width suffices, with an overflow label above $Y$.
+
+Write $f$ for the difference of two candidate means from the preceding argument at common baseline and gain, and put $D^2=(U|b-t|)^2+\mathbf1_{j\ne j'}(hU)^4$. The height derivative of $f$ is bounded by $CD$, using the bounds on $P,Q$ and their derivatives and $\beta\in[1/2,3/4]$. Use the full bins in $(U/2,U]$. Dropping incomplete bins at the two ends removes only a bounded length, so the preceding argument still gives $\|f\|_2^2\ge cD^2$. Within a bin of width $\Delta$ the oscillation is at most $C\Delta D$. The mean conditional variance is thus at most $C^2\Delta^2D^2$. The orthogonal decomposition gives $\|\mathbb E(f\mid\mathrm{bin})\|_2^2\ge cD^2/2$ for a sufficiently small fixed $\Delta$. The width can also isolate each of the finitely many heights used in the coarse calibration. Using the true bin-conditional means as predictions now gives the same least-squares procedure and trial budget.
+
+For necessity, take the same offset, baseline and gain in both routes. With $\beta=s_0+b$, the difference divided by the gain is $f_h(\gamma)=(1-\cos(h\gamma))\cos(\beta\gamma)$ up to an overall sign. Put $Q_h=h^4Y^3\log Y$. The unprojected squared signal outside $[\epsilon Y,RY]$ has limiting upper bound $C(\epsilon^3+1/R)Q_h$ for $0<\epsilon<1<R$. Use the quartic bound at the low end and the inverse-square mass tail at the high end. For $Y=H$ the high tail is empty. Conditional expectation is an $L^2$ contraction, so it remains to control the middle part.
+
+Fix $\epsilon,R$. Intersect each label with that middle range to obtain an interval $I$ of length $\ell$. Put $a_h=(hY)^2$. Against the main counting density the oscillatory weighted sum over $I$ is $O_{\epsilon,R}(a_h\log Y/Y^2)$ by integration by parts against $e^{i\beta x}$. The RH counting remainder of Carneiro, Chandee and Milinovich is $O(\log Y/\log\log Y)$ throughout this range, using one-sided limits at endpoints. Stieltjes integration by parts against $x^{-2}(1-\cos(hx))e^{i\beta x}$ bounds the error by $O_{\epsilon,R}(a_h(1+\ell)\log Y/(Y^2\log\log Y))$. For $\ell\ge L\ge1$, the segment mass is comparable to $\ell\log Y/Y^2$, so its conditional signal is $O_{\epsilon,R}(a_h(1/L+1/\log\log Y))$. Using the mass of the full label as denominator only decreases this segment's contribution to the squared projected signal. [Local zero counting and one-sided limits](ch12-shared-arithmetic-clock.md)
+
+With $M$ labels, the shorter segments have total mass at most $C_{\epsilon,R}M(L+1)\log Y/Y^2$. The middle projected energy divided by $Q_h$ is therefore bounded by $C_{\epsilon,R}[M(L+1)/Y+(1/L+1/\log\log Y)^2]$. If $M=o(Y)$, let $Y$ tend to infinity and then let $L$ tend to infinity. Finally use small $\epsilon$ and large $R$ to make the tails arbitrarily small. The projected energy is $o(Q_h)$. The routes have the same label probabilities, so the binary KL divergence per trial is bounded by this energy up to a constant. The probability margin and Pinsker's inequality preclude a fixed error target with $O(Q_h^{-1})$ trials. These bounds are uniform in the interval endpoints.
+
+#### Arbitrary finite height labels at an unknown offset {#ou-waist-split-prime-kink-general-labels}
+
+Suppose the offset has fixed positive range of half-width $B$. Keep one fixed delay and let the label encoder use only height and its private randomness. It may use arbitrary height sets, with a different encoder scheduled for each trial. To preserve the optimal trial order uniformly across the offset interval, the number of available labels per trial still needs a bound of order at least $Y$.
+
+Restrict again to $[\epsilon Y,RY]$, with inverse-square masses $\mu_\gamma$ of distinct heights. Let $K_k(\gamma)$ be the conditional probability of label $k$ and $p_k$ its full-spectrum mass. Write $\beta=s_0+b$. The middle part of the conditional signal has numerator given by the real part of $A_k(\beta)=\sum_{\gamma\in[\epsilon Y,RY]}\mu_\gamma K_k(\gamma)(1-\cos(h\gamma))e^{i\beta\gamma}$. Choose a nonnegative smooth compactly supported function $\psi$ that is at least one on the admissible $\beta$ interval. Its Fourier transform is bounded in magnitude by $C/(1+|\xi|^2)$. Integrating the square gives
+
+$$
+\int |A_k(\beta)|^2\psi(\beta)\,d\beta
+\le C_{\epsilon,R}a_h^2
+\sum_{\gamma,\gamma'\in[\epsilon Y,RY]}
+\frac{\mu_\gamma K_k(\gamma)\mu_{\gamma'}K_k(\gamma')}
+{1+|\gamma-\gamma'|^2}.
+$$
+
+The unit interval zero count is $O(\log Y)$, so the inner convolution at any $\gamma$ is at most $C_{\epsilon,R}\log Y/Y^2$. The remaining sum contributes at most $p_k$. After division by $p_k$ and summation over positive-mass labels, the mean projected energy on the offset interval is at most $C_{\epsilon,R,B}M Q_h/Y$. The two tails are controlled by the same contraction argument. For $M=o(Y)$ the averaged divergence per trial is $o(Q_h)$ uniformly over the encoders. Sum the bounds for the scheduled encoders before averaging over the common unknown offset. Some offset then gives total divergence $o(NQ_h)$ for $N$ trials, yielding the same trial lower bound. If the record contains only $d$ addresses with 64 possible values each, this interface requires $d\ge\log_{64}Y-O(1)$.
+
+At a known offset, four labels suffice for the optimal trial order. Use two labels for distinct fixed low heights with different values of $\cos(\beta\gamma)$ to calibrate baseline and gain. Label the zeros in $(Y/2,Y]$ with $\cos(\beta\gamma)\ge1/2$ by a third value and put all remaining heights in a fourth class. Landau's bound and Weyl's criterion give the third class mass of order $\log Y/Y$. The two conditional means there differ by at least $c a_h$. The low-height route effect is $O(h^2)=o(a_h)$. Estimating the three means with $O(Q_h^{-1})$ trials suffices. The encoder uses the known phase to define its height sets.
+
+#### Label count at a partially calibrated offset {#ou-waist-split-prime-kink-label-precision}
+
+Suppose the offset is confined within distance $B$ of a known center, allowing $B$ to shrink with $Y$. Scheduled height encoding preserves the optimal trial order with $\Theta(1+BY)$ possible labels. Let $\beta_0$ be the readout frequency at the center. In band $(U/2,U]$, record both the fixed fine phase cell of $\beta_0\gamma\bmod2\pi$ and the height bin of width $\delta\min(U,1/B)$, where $\delta>0$ is fixed and sufficiently small. Use one overflow label outside the band and width $\delta U$ at $B=0$. This needs $O(1+BU)$ labels at each scheduled band.
+
+Within a label the scaled height and residual phase each change by $O(\delta)$. In the candidate difference above, $P,Q$ have derivatives bounded by $CD$ in scaled height and the circular phase $\gamma\beta$ varies by $O(\delta)$ because $|\beta-\beta_0|\le B$. Thus the candidate difference oscillates by $O(\delta D)$ in that label. The conditional variance argument retains a fixed fraction of the squared separation. Use scheduled low-height tags for the initial calibration and the calibrated label-conditional predictions in the ensuing fit.
+
+For the lower bound at $B>0$, integrate with $\psi((\beta-\beta_0)/B)$ and divide by $B$. The convolution kernel becomes $C/(1+B^2|\gamma-\gamma'|^2)$. The unit interval count bounds the inner sum on the middle heights by $C_{\epsilon,R}(1+B^{-1})\log Y/Y^2$. When $BY$ tends to infinity, $o(BY)$ labels therefore give averaged divergence $o(Q_h)$. Together with the constant lower bound, this yields the stated order. Calibration to offset accuracy $O(1/Y)$ permits a fixed number of labels.
+
+#### Three labels per trial with an adaptive encoder {#ou-waist-split-prime-kink-adaptive-labels}
+
+Keep the same measurement delay. Suppose the preparation can update its height encoder from preceding public records and privately use the true height after each draw. Three possible labels then suffice to retain the optimal trial order. For the initial calibration, schedule one fixed low height per batch and report whether the draw hits it. This supplies the initial accuracy for baseline, gain and offset in the one-delay argument.
+
+In a later band stage, let $m_0,m_1$ be two candidate conditional means and put $F=m_1-m_0$ and $G=m_1^2-m_0^2$. At dimensionless offset accuracy $z$, the candidates in the current grid satisfy $\|F\|_\infty\le Cz$. The dyadic height stages use fixed $z$. Refinement on the final band stops at $z\asymp a_h$, so the change of route amplitude also fits the bound. Use one label outside the band. Inside the band report a sign $L$ with conditional mean $F(\gamma)/(Cz)$, independently of the route outcome $D$ given the height. Then
+
+$$
+\mathbb E\bigl[\overline G-2Cz\,D L\mid\text{band}\bigr]
+=\mathbb E\bigl[(D-m_1)^2-(D-m_0)^2\mid\text{band}\bigr],
+\qquad \overline G=\mathbb E[G\mid\text{band}].
+$$
+
+Compute $\overline G$ from the calibrated band law. The random part of each statistic has range $O(z)$. Thus $O(z^{-2}\log(1/\varepsilon))$ band draws estimate the difference of squared residuals to accuracy $O(z^2)$. Each stage has a bounded number of candidates, so comparison against one common reference candidate adds a constant factor to the trial budget. The same dyadic height and refinement budgets give a fixed error target after $O(Q_h^{-1})$ fresh zero draws. The preceding records determine the candidate pair used by the encoder. The conditional KL bound with a full height record gives the lower bound for this adaptive procedure.
+
+Given the computed probability $p=(1+F(\gamma)/(Cz))/2$, fresh uniform choices among 64 addresses can supply the sign. Read each address as a base-64 digit and compare against the digits of $p$, stopping at the first unequal digit. Agreement through $d$ digits has probability $64^{-d}$, giving mean address use $64/63$. Truncation at $\lceil\log_{64}(C_0/z)\rceil$ digits biases the probability by at most $z/C_0$, hence the residual comparison by $O(z^2/C_0)$. A sufficiently large fixed $C_0$ preserves the trial bound. This step uses independent uniform addresses and takes the computed $p$ as input.
+
 ## Recording order in gate addresses and signed spin
 
 <a id="mirror-arc-clock-schedule-hexagram-parity"></a>
