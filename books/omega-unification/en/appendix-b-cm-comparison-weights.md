@@ -850,6 +850,107 @@ Q=\begin{pmatrix}
 \end{pmatrix}.
 $$
 
-Direct multiplication gives the stated $b,c$ and $F=7828$. The argument determines neither the exact fourth-power maximum nor an additional numerical gap.
+Direct multiplication gives the stated $b,c$ and $F=7828$. The pairwise argument alone determines neither the exact fourth-power maximum nor an additional numerical gap; three-coordinate conditions give the quantitative improvement below.
+
+**The sharp cap with three-coordinate Gram conditions.** Retain the same symmetric nonnegative completion and both complete actions, now requiring every principal submatrix of order at most three to be positive semidefinite. The following self-contained manual argument (`ARGUED`) gives
+
+$$
+F\le C_3:=\frac{17183599048}{2123535},\qquad
+\frac{34925624}{4305}-C_3=\frac{2538547456}{121890909}>0.
+$$
+
+The cap is attained in the three-coordinate relaxation; every exact $M=2|Q^4|$ with Hermitian $Q$ and these actions satisfies a strict inequality. This still does not identify the optimum in the full Gram class.
+
+Keep $a=M_{01},d=M_{02},\Delta=8481-F$, substituting $z=4\Delta-6a-3d$ in the preceding parametrization. Nonnegativity gives $a,d,\Delta\ge0$, while $M_{00}\ge0$ gives $2a+d\le510$, hence $a+d\le510$. Put $S=M_{22}M_{33}-M_{23}^2$. Direct expansion gives
+
+$$
+S=17220\Delta-6340324-(25830+2\Delta/3)a
+ -(15433+\Delta/3)d+a(a+d).
+$$
+
+The comparison remainder is
+
+$$
+17220\Delta-6340324-15433(a+d)-S
+=a(10397+2\Delta/3-a-d)+\Delta d/3\ge0,
+$$
+
+since the bracket is at least $9887$. Thus $S\ge0$ implies $\Delta\ge\delta>368$. If $\Delta\ge400$, then already $\Delta\ge g:=826101287/2123535<400$; otherwise
+
+$$
+15433(a+d)\le17220\Delta-6340324<547676<36\cdot15433,
+$$
+
+so $a+d<36$. These bounds follow for every possible counterexample; they do not restrict the original feasible class.
+
+The decisive $123$ principal determinant is
+
+$$
+\begin{aligned}
+T:=\det M_{\{1,2,3\}}={}&25482420\Delta-9913215444+80166a(a+d)\\
+&-(53444\Delta+60445192/3)a-(26722\Delta+60787550/3)d.
+\end{aligned}
+$$
+
+When $\Delta<400$, the second exact remainder is
+
+$$
+\begin{aligned}
+&25482420\Delta-9913215444-\frac{110789440}{3}a-\frac{90288638}{3}d-T\\
+&\quad=a[80166(36-a-d)+53444(\Delta-368)]+26722(\Delta-368)d\ge0.
+\end{aligned}
+$$
+
+Consequently $0\le T\le25482420\Delta-9913215444-(110789440/3)a-(90288638/3)d$, giving $\Delta\ge g$, or $F\le C_3$. Both debit coefficients are strictly positive, so equality forces $a=d=0$. Equality is impossible in the case $\Delta\ge400$.
+
+**Attainment in the relaxation.** At $a=d=0,\Delta=g$, the complete parametrization gives
+
+$$
+M_\triangle=\begin{pmatrix}
+170&0&0&186\\
+0&5621+g&2860-2g&2801+g\\
+0&2860-2g&4g&2518-2g\\
+186&2801+g&2518-2g&1787+g
+\end{pmatrix}.
+$$
+
+It is entrywise nonnegative, has both original actions and attains $F=C_3$. Its four diagonal entries $170,5621+g,4g,1787+g$ are strictly positive. In order $01,02,03,12,13,23$, all order-two principal determinants are
+
+$$
+\left(\frac{433924711748}{424707},\frac{112349775032}{424707},
+\frac{142416019916}{424707},\frac{3551664391396}{707845},
+\frac{2053953318244}{707845},\frac{50770949120}{141569}\right)>0.
+$$
+
+In order $012,013,023,123$, the four order-three principal determinants are
+
+$$
+\left(\frac{120756589307464}{141569},\frac{201995011869776}{707845},
+\frac{5048906585264}{707845},0\right).
+$$
+
+Every principal submatrix of order at most three has all principal minors nonnegative, hence is positive semidefinite, proving sharpness in this relaxation. However, the full determinant is $-122873381284736016/707845<0$, so full Gram realizability does not follow.
+
+**Strictness with complex phases retained.** For Hermitian $Q$, put $H=2Q^4=2(Q^2)^*Q^2$. Then $H$ is a Hermitian positive semidefinite Gram matrix and $M=|H|$. Diagonal entries and order-two principal minors are unchanged. For three distinct indices, the determinant formula is
+
+$$
+\begin{aligned}
+\det H_{\{i,j,k\}}={}&H_{ii}H_{jj}H_{kk}-H_{ii}|H_{jk}|^2
+-H_{jj}|H_{ik}|^2-H_{kk}|H_{ij}|^2\\
+&+2\operatorname{Re}(H_{ij}H_{jk}H_{ki})
+\le\det M_{\{i,j,k\}}.
+\end{aligned}
+$$
+
+The last step uses only $\operatorname{Re}u\le|u|$. Thus $M$ satisfies every condition of the three-coordinate relaxation; entrywise absolute value is not asserted to preserve positive semidefiniteness in dimension four.
+
+If $F=C_3$, the equality conditions give $M=M_\triangle$, so $H_{01}=H_{02}=0$, $|H_{03}|=186$, and $0\le\det H_{\{1,2,3\}}\le\det M_{\triangle,\{1,2,3\}}=0$. The order-two principal minor is $\det H_{\{1,2\}}=3551664391396/707845>0$. Expanding along row and column $0$ gives the phase-independent contradiction
+
+$$
+\det H=H_{00}\det H_{\{1,2,3\}}-|H_{03}|^2\det H_{\{1,2\}}
+=-\frac{122873381284736016}{707845}<0.
+$$
+
+Every exact Hermitian fourth power therefore satisfies $F<C_3$; the preceding $F=7828$ example still proves nonemptiness. This does not determine its optimum or turn the attaining three-coordinate relaxation matrix into an exact fourth power. All added arguments are manual, without Lean verification.
 
 Finally, **entrywise majorants do not inherit Gram conditions**. The matrix $N$ above is a valid symmetric nonnegative majorant of the zero Hermitian matrix's fourth power, yet violates a pairwise condition. The native integer supplier retains a majorant; usable Gram constraints need a separate rounding-error argument before applying the exact-modulus result. Common symmetric completion certificates remain applicable to the same majorant's actual complete actions, but a norm conclusion still requires the original decomposition, Gamma tails, sign and integer guards, weighted form domain and one complete crossing debit. This advances neither the continuous $17/2$ target nor general Dedekind, Hecke or Artin GRH, zero simplicity, or an independent complete human proof.
