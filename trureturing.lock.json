@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7192e3d2e73ea638210b4e5816cd4cd83fd8d452",
-  "pinned_at": "2026-12-07T10:33:01Z",
+  "commit": "ef9a0b3b3da2e916446aa60a4ef25d21385b12a2",
+  "pinned_at": "2026-12-07T13:02:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1916,6 +1916,19 @@
       "statement_id": "sha256:77c18a282d37d479169a1edb10f55fd1558c06e262eb681b1891de07d7c4527a",
       "line": 822,
       "signature": "theorem scale_gap_quotient_unique {t : ℝ} (ht : t ∈ Ioc 0 1) : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths.scale_optimizer_paths_at_one": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingOptimizerPaths.scale_optimizer_paths_at_one",
+      "kind": "theorem",
+      "statement_id": "sha256:267a947f090229f3c48a15efd129f23c2bca6ac2a594375338da38d5d9a19ce1",
+      "line": 486,
+      "signature": "theorem scale_optimizer_paths_at_one : let profile",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -19816,7 +19829,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCHSH",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCHSH.optimal_spin_chsh_squared",
       "kind": "theorem",
-      "statement_id": "sha256:4ae159fa2a1d0e51753865cfc4375008cada5f95dbb4981517dca368fadd7325",
+      "statement_id": "sha256:0b6dbed002d109cc1d78952075a964728f0c4b0207402578c4d6d20ecfec8a02",
       "line": 386,
       "signature": "theorem optimal_spin_chsh_squared (P R : Law) : let optimum",
       "axioms": [
