@@ -1,8 +1,8 @@
-# Kernel Uniqueness for the Minimum Faithful Rational Quaternion Heap Quotient {#ou-rational-minimum-kernel-uniqueness}
+# The Greatest Native-Faithful Kernel of Rational Quaternion Rays {#ou-rational-minimum-kernel-uniqueness}
 
-`ARGUED` Twenty-four states suffice to retain every word transformation of the native dictionary. At that minimum, which original rays must be identified? There is a unique answer: every normal subgroup of index twenty-four in the full rational projective Hamilton group whose quotient retains the native action faithfully is the kernel $L_*$ obtained by removing the central involution from conjugation modulo four. The minimum therefore fixes the equality relation on the source, as well as the target group's isomorphism type.
+`ARGUED` Which heap quotients of all rational quaternion rays retain every word transformation of the native dictionary? For every abstract normal source kernel $L$, the answer is the same containment criterion: $L\subseteq L_*$, where $L_*$ is the explicit kernel obtained by removing the central involution from conjugation modulo four. It is the greatest kernel across finite and infinite faithful quotients. Every such record maps uniquely onto the twenty-four-class record; the minimum of twenty-four states and uniqueness of the attaining source relation follow.
 
-The obstacle is that an arbitrary candidate kernel initially has no residue coordinates. We pull it back to the signed norm-one group and use the normal-subgroup theorem of Segev and Seitz, followed by a dyadic argument, to force it to contain $M$. Only then do we enter the forty-eight-class coordinates, where a rational frame shear forces the exact pullback $J$. A centralizer argument determines the map on every rational ray. This is a manual written proof; its complete dependencies are given here and in the precisely linked parent proofs, with no new Lean kernel verification.
+An arbitrary kernel need not contain a prescribed congruence subgroup. The proof handles a central signed pullback directly. For a noncentral pullback, the Segev--Seitz normal-subgroup theorem gives an open local subgroup; a square-generation argument and a rational frame shear then put the pullback inside $J$. Norm-one commutators and a trivial centralizer return to every rational ray. This is a complete written argument, with construction and exact-comparison dependencies at the precisely linked parent proofs, and no new Lean kernel verification.
 
 ## Exact statement and rational realization of the construction {#ou-minimum-kernel-statement}
 
@@ -15,7 +15,7 @@ G=\{q\in D:\nu(q)=1\},\qquad [x,y,z]=xy^{-1}z.
 $$
 
 Here $k=ij$, $\nu(a+bi+cj+dk)=a^2+b^2+c^2+d^2$, and $\bar G$ is
-the normal image of $G$ in $\mathcal P$. Native letters remain
+the normal image of $G$ in $\mathcal P$. Write $\Phi_h(q)=hqh^{-1}$ for conjugation by nonzero rational $h$. Native letters remain
 $u_\sigma x u_\tau^{-1}$, with
 $u_\sigma=(1+\sigma_1i+\sigma_2j+\sigma_3k)/2$.
 In the six-prime encoding, divisibility by $2,3,5$ supplies the positive
@@ -73,20 +73,23 @@ give different rays. Their norm two is not a rational square, so they
 lie outside $A$, whose classes have norm-one representatives.
 Since $|O|=24$, they exhaust $O$, and $f|_O:O\to W$ is an isomorphism.
 
-The exact statement to prove is: for **every** $L\triangleleft\mathcal P$,
-
-$$
-\bigl([\mathcal P:L]=24\ \text{and the original }A_4\times A_4\text{ action is faithful}\bigr)
-\quad\Longleftrightarrow\quad L=L_*.
-\tag{U3}
-$$
-
-Consequently, any nonzero rational representatives $x,y$ satisfy, in every
-such quotient,
+The assertion is: for **every abstract normal subgroup** $L\triangleleft\mathcal P$,
 
 $$
 \begin{aligned}
-x\sim y
+&\text{the original }A_4\times A_4\text{ action on }\mathcal P/L\text{ is faithful}\\
+&\quad\Longleftrightarrow L\cap A=1
+\quad\Longleftrightarrow L\subseteq L_*.
+\end{aligned}
+\tag{U3}
+$$
+
+There is no finite-index, continuity, or factorization hypothesis through $c$ or $\theta$, and no prescribed signed pullback.
+For any nonzero rational representatives $x,y$, the greatest faithful source relation is
+
+$$
+\begin{aligned}
+[x]\sim_*[y]
 &\Longleftrightarrow f([x])=f([y])\\
 &\Longleftrightarrow c(x)^{\mathsf T}c(y)\in\{I,B\}\\
 &\Longleftrightarrow c(y)=c(x)\ \text{or}\ c(y)=Bc(x).
@@ -94,52 +97,58 @@ x\sim y
 \tag{U4}
 $$
 
-For any surjective heap map $\pi:\mathcal P\twoheadrightarrow Y$ to a
-twenty-four-element heap, anchor at $o=\pi(1)$. Its native action is
-faithful if and only if there is a unique group isomorphism, also a heap
-isomorphism,
+Equivalently, take any surjective heap map $\pi:\mathcal P\twoheadrightarrow Y$ to a nonempty heap.
+Anchor it at $o=\pi(1)$ and write $L$ for its normal kernel.
+Its native action is faithful if and only if there is a unique surjective heap map
 
 $$
-\eta:W\longrightarrow Y_o,\qquad \pi=\eta\circ f,\qquad \eta(I)=o.
+\beta:Y\longrightarrow W,\qquad \beta\circ\pi=f,
+\qquad \beta(o)=I.
 \tag{U5}
 $$
 
-Uniqueness fixes the source maps. We first prove necessity in (U3), then
-establish all the equivalences and converses.
+It is also a homomorphism of the anchored groups, given in quotient coordinates by $pL\mapsto pL_*$.
+Every fiber has cardinality $[L_*:L]$, and $\beta$ is an isomorphism if and only if $L=L_*$.
+For finite $Y$, its size is $24[L_*:L]$, so a faithful twenty-four-class quotient has precisely kernel $L_*$.
+At equality the unique source-commuting isomorphism in the reverse direction, $\eta:W\to Y_o$, is $\beta^{-1}$.
+An infinite target and each of its fibers are countably infinite. We prove these assertions and their converses below.
 
-## From an arbitrary minimum kernel to its signed pullback {#ou-minimum-kernel-arbitrary}
+## From an arbitrary faithful kernel to its signed pullback {#ou-minimum-kernel-arbitrary}
 
-Fix any $L$ satisfying the left side of (U3).
-The [twenty-four-class lower-bound proof](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-minimum),
-immediately before (21), uses pure left native words to force $A\cap L=1$
-and the trivial center of $O$ to force $O\cap L=1$.
-Index twenty-four makes the actual inclusion $O\to\mathcal P/L$ an
-isomorphism. Its inverse gives a retraction
+The [parent's identity-action criterion](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-setting), (4), says that
+$(p,q)\in A\times A$ acts identically on $\mathcal P/L$ if and only if $pL=qL\in Z(\mathcal P/L)$.
+Pure left translations make $A\cap L=1$ necessary for faithfulness.
+Conversely, with this intersection trivial, the image of $A$ is still a copy of $A_4$, whose center is trivial.
+Indeed in $A=E\rtimes_\alpha C_3$, commutation with all translations first forces cyclic exponent zero,
+and commutation with the cycle then forces translation zero.
+The common coset in the criterion must therefore be one, and injectivity on $A$ gives $p=q=1$.
+This proves the first equivalence in (U3) without a cardinality premise.
+
+Fix any $L\triangleleft\mathcal P$ with $L\cap A=1$, and define its signed pullback
 
 $$
-r:\mathcal P\twoheadrightarrow O,\qquad r|_O=\mathrm{id},\qquad \ker r=L.
+K=\{q\in G:[q]\in L\}.
 \tag{U6}
 $$
 
-Write
+It is normal in $G$ and contains both scalar signs.
+Normality of $L$ in the entire $\mathcal P$ also gives $\Phi_h(K)=K$ for every nonzero rational $h$.
+The native intersection condition gives exactly $K\cap H=\{1,-1\}$.
+The coordinate calculation for commutation with $i,j$ gives $Z(G)=\{1,-1\}$.
+If $K$ is central, then $K=\{1,-1\}\subseteq J$ directly, without applying the noncentral normal-subgroup theorem.
+Here $J$ is the third pullback in the parent's (31); its complete rational coordinates will be used at the shear step.
+
+The signed group itself is infinite. To make this explicit, for $e=i,j,k$ set
 
 $$
-\varphi:G\longrightarrow O,\quad \varphi(q)=r([q]),\qquad K=\ker\varphi.
+C_e(t)=\frac{1-t^2+2te}{1+t^2}\quad(t\in\mathbb Q).
 \tag{U7}
 $$
 
-Then $K\triangleleft G$, both $1,-1$ belong to $K$, and its index is
-at most twenty-four. Normality of $L$ in the full $\mathcal P$ also gives
-$\Phi_h(K)=K$ for every nonzero rational $h$.
-The group $G$ is infinite: the circle points
-$C_i(t)=(1-t^2+2ti)/(1+t^2)$ are distinct for $t\in\mathbb Q$, since
-the parameter is recovered by dividing the imaginary coefficient by
-one plus the real part. Commutation with $i,j$ gives $Z(G)=\{1,-1\}$.
-If the finite-index $K$ were central, $G$ would be finite, a contradiction.
-Thus $K$ is noncentral. The image $\varphi(G)$ contains $A$, because $r$
-fixes the projective image of $H$, so at this point it is either $A$ or $O$.
-No factorization of $r$ through $c$ or $\theta$, containment $M\subset K$,
-or equality $K=J$ has been assumed.
+The denominator is positive, and $(1-t^2)^2+4t^2=(1+t^2)^2$ gives norm one.
+If $C_e(t)=a+be$, then $1+a=2/(1+t^2)\ne0$, so $t=b/(1+a)$ and these points are distinct.
+This does not force $K$ to be noncentral: the central branch has already been handled.
+The local argument below applies to noncentral $K$.
 
 ## The signed abstract-to-local bridge {#ou-minimum-kernel-signed-local}
 
@@ -170,10 +179,19 @@ $D_2=D\otimes\mathbb Q_2$ is division.
 For an odd prime $p$, the residue sets $\{x^2\}$ and $\{-1-y^2\}$
 each have $(p+1)/2$ elements and must meet. In the resulting solution
 of $x^2+y^2=-1\bmod p$, at least one derivative $2x,2y$ is a unit.
-Fix the other variable and successively set $z_{n+1}=z_n+p^na_n$,
-choosing $a_n$ from that unit derivative and the current error divided
-by $p^n$. Each correction solves the equation modulo $p^{n+1}$.
-The corrections converge in $\mathbb Z_p$ to an exact solution. Then
+Fix the other variable and write the polynomial as $\psi(z)=z^2+c$, with $c$ fixed.
+If $\psi(z_n)\equiv0\pmod{p^n}$, $n\ge1$, choose
+$a_n\equiv-(\psi(z_n)/p^n)(2z_n)^{-1}\pmod p$ and set $z_{n+1}=z_n+p^na_n$.
+The exact expansion
+
+$$
+\psi(z_{n+1})=\psi(z_n)+p^na_n(2z_n)+p^{2n}a_n^2
+\equiv0\pmod{p^{n+1}}
+$$
+
+proves the digit lift. The derivative remains a unit because $z_{n+1}\equiv z_n\pmod p$.
+The corrections have $p$-adic absolute value at most $p^{-n}$, so the sequence converges in $\mathbb Z_p$;
+polynomial continuity gives an exact solution. Then
 
 $$
 i\longmapsto\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
@@ -196,7 +214,7 @@ scalar. Its reduced norm would be $t^2$ or $t^{-2}$, rather than one,
 a contradiction. The real anisotropic place is excluded from the
 nonarchimedean set in the theorem. Hence $T=\{2\}$ as asserted.
 
-Apply the theorem to the noncentral normal $K$ of (U7). We obtain
+Apply the theorem to the noncentral normal $K$ in (U6). It gives the exact equality
 
 $$
 G_2=\{q\in D_2:\nu(q)=1\},\qquad
@@ -204,41 +222,34 @@ K=G\cap\mathcal W,\qquad \mathcal W\triangleleft G_2\text{ open}.
 \tag{U9}
 $$
 
-An open subgroup is closed, because its complement is a union of open
-cosets. We also need density of $G$ in $G_2$.
-For $q=a+v\in G_2$, $q\ne-1$, anisotropy of the pure norm says that
-$a=-1$ would force $v=0$. Thus $t=v/(1+a)$ is defined, and the norm
-identity gives
+An open subgroup is closed, since its complement is a union of open cosets.
+We must check rational density before transferring rational frame invariance to $\mathcal W$.
+For $q=a+v\in G_2$, $q\ne-1$, the case $a=-1$ would force $v=0$ by anisotropy of the pure norm.
+Thus $t=v/(1+a)$ is defined. Substitution in the norm equation gives
 
 $$
-q=\frac{1-\nu(t)+2t}{1+\nu(t)},\qquad 1+\nu(t)=\frac2{1+a}\ne0.
+q=\frac{1-\nu(t)+2t}{1+\nu(t)},\qquad
+1+\nu(t)=\frac2{1+a}\ne0.
 \tag{U10}
 $$
 
-Truncating a dyadic expansion, including its finite negative part,
-proves that the rationals are dense in $\mathbb Q_2$.
-Approximate the coordinates of $t$ by rationals. The denominator remains
-nonzero in a neighborhood of $t$, so the rational points in (U10)
-converge to $q$. The four-square identity puts each in $G$.
-The omitted point $-1$ is rational itself. This proves density.
-
-Every coset of the open $\mathcal W$ meets $G$, so inclusion induces
+Truncating dyadic expansions, including their finite negative parts, approximates the coordinates of $t$ by rationals.
+By polynomial continuity the denominators tend to the nonzero $1+\nu(t)$, and eventually have its dyadic absolute value.
+Inversion and finite multiplication therefore preserve convergence along these expressions.
+The four-square identity makes each rational approximating point have norm one, so it lies in $G$ and converges to $q$.
+The omitted point $-1$ is already rational. Hence $G$ is dense in $G_2$.
+Since $\mathcal W$ is open, every neighborhood in it meets $G\cap\mathcal W=K$; closedness then gives
 
 $$
-G/K\xrightarrow{\sim}G_2/\mathcal W.
+\overline K^{\,G_2}=\mathcal W.
 \tag{U11}
 $$
 
-Injectivity uses the exact preimage (U9); surjectivity uses density and
-openness. In particular the right side is finite. Composing its inverse
-with the map induced by $\varphi$ extends $\varphi$ to a continuous
-homomorphism $\varphi_2:G_2\to O$, with kernel $\mathcal W$ and image
-exactly $\varphi(G)$. Continuity follows from the open kernel;
-uniqueness follows from density and the finite discrete target.
-This bridge is derived for the signed restriction of every qualifying
-$L$; continuity of the original projective quotient is not a premise.
+In particular conjugation by $h_0=1+i+j$ is a homeomorphism of $G_2$, and (U6) gives $\Phi_{h_0}(K)=K$.
+Applying that homeomorphism and its inverse to (U11) proves $\Phi_{h_0}(\mathcal W)=\mathcal W$.
+The abstract rational $K$ has not been treated as closed; local invariance follows from the exact preimage and rational normality.
 
-## Forcing the whole subgroup M into the pullback {#ou-minimum-kernel-force-m}
+## Squares generate the dyadic congruence subgroup {#ou-minimum-kernel-force-m}
 
 Write
 
@@ -304,371 +315,330 @@ The two factors have trivial intersection. Actual rational points give
 the reverse inclusion: the axial units give $Q_8$, and
 $w_0=(-1+2j-2k)/3$ and its two $u$-conjugates have norm one and
 realize the three nonidentity elements of $\mathcal B$.
-Thus $H_2/U_2$ has order thirty-two. For $d\ge2$, multiplication of
-$1+2^dz$ gives an additive injection of $U_d/U_{d+1}$ into
-$\mathcal L/2\mathcal L$, so each layer has order a power of two.
-Every $H_2/U_n$ is consequently a finite 2-group. Openness gives
-$U_n\subset\mathcal W$ for some $n\ge2$, making
-$T_2:=\varphi_2(H_2)$ a 2-group.
+Thus $H_2/U_2$ has order thirty-two. The $U_d$ form a neighborhood basis at one.
+For $d\ge2$, multiplication of $1+2^dz$ gives an additive injection of $U_d/U_{d+1}$ into $\mathcal L/2\mathcal L$.
+Every layer has order a power of two, so each $H_2/U_n$ is a finite 2-group.
+An open normal subgroup $V\triangleleft H_2$ contains some $U_n$, making $H_2/V$ a finite 2-group as well.
 
-Put $Q=\varphi_2(G_2)=\varphi(G)$. Since it contains $A$, it is $A$
-or $O$. By (U14), $T_2\triangleleft Q$ and $Q/T_2$ is cyclic of
-order dividing three. If $Q=O\cong S_4$, every transposition maps
-trivially to a group of order three. Transpositions generate $S_4$,
-so this cyclic quotient would be trivial. Then $Q=T_2$ would be a
-2-group, contradicting $A\subset Q$. Thus $Q=A$.
-The image of $T_2$ in $A/E=C_3$ is also trivial, so $T_2\subset E$.
-It contains the two independent axial images $[i],[j]$, proving
+The square-generation assertion we need is the following. If $D_{\mathrm{sq}}$ is the closure in $H_2$ of the subgroup generated by all squares, then
 
 $$
-\varphi(G)=A,\qquad \varphi_2(H_2)=E\cong C_2^2.
+\{1,-1\}U_2\subseteq D_{\mathrm{sq}}.
 \tag{U16}
 $$
 
-Equation (22) of the parent's [signed-coordinate proof](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-restrictions)
-defines $R=G\cap S=G\cap H_2$ and
-$M=\{q\in R:\rho_4(q)=\pm1\}$.
-Equation (U14) gives $R\triangleleft G$. Equation (U1) preserves
-$S,4S$ and scalar residues; applying also the inverse frame gives
-$\Phi_h(M)=M$ for every nonzero rational $h$. In particular
-$M\triangleleft G$. By (U16), $\varphi(R)=E$, so every square of an
-element of $R$ lies in $K$.
-
-We force a local inclusion using these **rational squares**.
-For $e=i,j,k$, put $C_e(t)=(1-t^2+2te)/(1+t^2)$.
-When $d\ge3$ and $t=2^{d-2}$, we have $C_e(t)\in R$ and
+First, $-1=i^2$ belongs to that subgroup. Formula (U7) at even integer parameters gives rational points in $H_2$.
+The scalar and imaginary coefficients of their squares are
 
 $$
-C_e(2^{d-2})^2\in K,\qquad
-C_e(2^{d-2})^2\equiv1+2^de\pmod{2^{d+1}\mathcal L}.
+1-\frac{8t^2}{(1+t^2)^2},\qquad
+\frac{4t(1-t^2)}{(1+t^2)^2}e.
 \tag{U17}
 $$
 
-Its imaginary coefficient is $4t(1-t^2)/(1+t^2)^2$, a multiple of
-$2^d$ by an odd unit. Its scalar coefficient is
-$1-8t^2/(1+t^2)^2$, whose difference from one has valuation
-$2d-1\ge d+1$, including the initial case $d=3$.
-Fix $x\in U_3$ and start with $g_3=1$.
-If $g_d\in K\cap U_3$ agrees with $x$ modulo $2^d\mathcal L$,
-write $g_d^{-1}x=1+2^dz$. The norm-one equation gives
+For every $d\ge3$, take $t=2^{d-2}$ and call the square $s_{e,d}$.
+Its imaginary coefficient is $2^d$ times an odd unit, and the scalar correction has valuation $2d-1\ge d+1$, including the initial case $d=3$.
+Consequently
 
 $$
-\operatorname{Re}z=-2^{d-1}\nu(z),
+s_{e,d}\equiv1+2^de\pmod{2^{d+1}\mathcal L}.
 \tag{U18}
 $$
 
-so its scalar coordinate is even. According to the three imaginary
-bits of $z\bmod2$, multiply $g_d$ on the right by the corresponding
-squares in (U17). Cross terms have a factor $2^{2d}$, divisible by
-$2^{d+1}$. The resulting finite rational product
-$g_{d+1}\in K\cap U_3$ agrees with $x$ modulo $2^{d+1}\mathcal L$.
-Its coordinate error is at most $2^{-(d+1)}$, so $g_d\to x$.
-Since $K\subset\mathcal W$ and $\mathcal W$ is closed, this proves
+Given $x\in U_3$, start with $g_3=1$ and construct finite products of these squares satisfying $g_d\equiv x\bmod2^d\mathcal L$.
+Once $g_d$ is constructed, write $g_d^{-1}x=1+2^dz$. The norm-one equation gives the exact identity
 
 $$
-U_3\subset\mathcal W.
+\operatorname{Re}z=-2^{d-1}\nu(z).
 \tag{U19}
 $$
 
-The closed subgroup used here is the local open subgroup $\mathcal W$;
-the abstract rational group $K$ has not been treated as closed.
-
-One more digit remains. The map
+The scalar digit is therefore even. Choose the three imaginary bits of $z\bmod2$ and multiply $g_d$ on the right by the corresponding $s_{e,d}$.
+Cross terms are divisible by $2^{2d}$, hence by $2^{d+1}$, so $g_{d+1}$ matches the next digit.
+All these products lie in $U_3$, and their coordinate errors are at most $2^{-d}$, so $g_d\to x$.
+Taking this limit in the closed subgroup $D_{\mathrm{sq}}$ proves
 
 $$
-\Delta:U_2\to\mathbb F_2^3,\qquad
-\Delta(x)=\operatorname{Im}((x-1)/4)\bmod2
+U_3\subseteq D_{\mathrm{sq}}.
 \tag{U20}
 $$
 
-is an additive homomorphism. Equation (U18) at $d=2$ makes the scalar
-digit even, so its kernel is exactly $U_3$.
-The points $C_e(2)=(-3+4e)/5\equiv1+4e\bmod8\mathcal L$ realize
-the three basis digits, proving surjectivity. Conjugation by $u$ cycles
-the digits. The rational square
+Depth two needs its own witnesses. Retain the rational lift $w_0=(-1+2j-2k)/3$ from the parent's (25), and put
 
 $$
-w_0^2=(-7-4j+4k)/9\in K\cap U_2
+w_j=uw_0u^{-1}=\frac{-1-2i+2k}{3},\qquad
+iw_j=\frac{2-i-2j}{3}.
 $$
 
-has digit $(0,1,1)$; its two $u$-conjugates supply the other even-sum
-digits. Together with $U_3$, they generate the whole preimage under
-$\Delta$ of $V_0=\{z\in\mathbb F_2^3:z_1+z_2+z_3=0\}$.
-That preimage therefore lies in $\mathcal W$.
-For any $x\in U_2$, the commutator $uxu^{-1}x^{-1}$ has digit the
-cyclic shift of $\Delta(x)$ minus itself, which lies in $V_0$. Hence
+Both lie in $H_2$. Squaring explicitly gives
 
 $$
-uxu^{-1}x^{-1}\in\mathcal W\qquad(x\in U_2).
+y_i:=-(iw_j)^2=\frac{1+4i+8j}{9}
+\equiv1+4i\pmod{8\mathcal L}.
 \tag{U21}
 $$
 
-If $x\in G\cap U_2$, then $x\in R$ and $\varphi(x)\in E$.
-The commutator just displayed is rational and lies in
-$G\cap\mathcal W=K$, so $\varphi(x)$ commutes with
-$\varphi(u)=[u]$. The three-cycle fixes no nonidentity element of $E$,
-forcing $\varphi(x)=1$. Every element of $M$ is such an $x$ times
-a scalar sign, and both signs lie in $K$. We have proved
+Its minus sign is itself the square $i^2$, so $y_i\in D_{\mathrm{sq}}\cap U_2$.
+Conjugation by $u$ normalizes $H_2$ and takes squares to squares.
+Thus its two cyclic conjugates $y_j,y_k$ also lie in this closed subgroup, with residues $1+4j,1+4k$ respectively.
+
+The map
 
 $$
-M\subset K.
+\Delta:U_2\longrightarrow\mathbb F_2^3,\qquad
+\Delta(x)=\operatorname{Im}((x-1)/4)\bmod2
 \tag{U22}
 $$
 
-This holds for every arbitrary candidate kernel in (U7). Residue
-factorization has been obtained only at this point.
+is an additive homomorphism. Multiplication has cross terms divisible by sixteen,
+and (U19) at $d=2$ makes the omitted scalar digit zero. Its kernel is therefore exactly $U_3$.
+Equation (U21) and its two conjugates realize all three basis digits.
+For any $x\in U_2$, a finite product of $y_i,y_j,y_k$ has the same digit, and the residual factor is in $U_3$.
+Equation (U20) puts $x$ in $D_{\mathrm{sq}}$. Together with $-1=i^2$, this proves (U16).
 
-## Rational coverage and the shear forcing exact J {#ou-minimum-kernel-shear}
-
-Equations (23)--(31) of the parent's [signed-restriction proof](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-restrictions)
-establish the coordinates on the entire rational group,
+It follows that
 
 $$
-F=G/M=(E\oplus E)\rtimes_\alpha C_3,\qquad |F|=48,
+V\triangleleft H_2\text{ open},\quad -1\in V,\quad VU_2=H_2
+\quad\Longrightarrow\quad V=H_2.
 \tag{U23}
 $$
 
-with multiplication
-$(a,b,t)(a',b',t')=(a+\alpha^ta',b+\alpha^tb',t+t')$.
-The first $E$ records the unsigned axial factor. The second identifies
-$1+2(j+k)$ with $e_i$, cyclically, and $\alpha$ cycles the three
-nonzero elements. The complete coverage proof uses the rational version
-of (U13) to give $G=R\sqcup Ru\sqcup Ru^2$, then the rational version
-of (U15) and the three lifts from $w_0$ to give all representatives
+Indeed $T=H_2/V$ is a finite 2-group. Let $T^2$ be its subgroup generated by squares.
+The inverse image of $T^2$ is closed and contains all squares of $H_2$, hence contains $D_{\mathrm{sq}}$ and, by (U16), $U_2$.
+The equality $VU_2=H_2$ forces $T=T^2$.
+Every nontrivial finite 2-group has a surjection onto $C_2$. For an elementary proof, the class equation makes its center have positive even order.
+A suitable power of a nonidentity central element gives a central subgroup $C$ of order two.
+Induct on the group order: if $T/C$ is nontrivial, compose its inductively obtained surjection to $C_2$;
+if it is trivial, $T=C$ is already $C_2$.
+Every square maps to one, contradicting $T=T^2$. Thus $T=1$, proving the assertion.
+
+The approximations in (U10) and (U18)--(U20) take place in complete local fields.
+The square-generated closure is a subgroup of $H_2$; no infinite rational product has been put in the abstract rational kernel $K$.
+
+## Rational coverage and the shear forcing containment in J {#ou-minimum-kernel-shear}
+
+Equations (23)--(31) of the parent's [signed-restriction proof](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-restrictions)
+give exact coordinates on the actual rational group:
 
 $$
-a_0b_0u^t,\quad a_0\in\{1,i,j,k\},\quad
-b_0\in\{1,w_0,uw_0u^{-1},u^2w_0u^{-2}\},\quad t\in\{0,1,2\}.
+F=G/M=(E\oplus E)\rtimes_\alpha C_3,\qquad
+(a,b,t)(a',b',t')=(a+\alpha^ta',b+\alpha^tb',t+t').
 \tag{U24}
 $$
 
-The three cosets are distinct, the residue factorization is unique,
-and only the two scalar signs are divided out. Thus these representatives
-are distinct and cover all rational $G$, including its half-integral
-elements. The image of native $H$ is $\{(a,0,t)\}\cong A$, mapped
-identically onto $A$ by $\varphi$.
-Centrality of $\mathcal B$ in the reduced ring makes its conjugation
-trivial modulo four. Consequently the parent's (30)--(31) give
+The first $E$ records the unsigned axial factor; the second identifies $1+2(j+k)$ with $e_i$, cyclically.
+The parent's (28) gives all representatives $a_0b_0u^t$, with
+$a_0\in\{1,i,j,k\}$, $b_0\in\{1,w_0,uw_0u^{-1},u^2w_0u^{-2}\}$ and $t=0,1,2$.
+The three distinct cosets and unique residue factorization give forty-eight distinct rational classes and cover all of $G$.
+Its (30)--(31) prove
 
 $$
 f([q])=D_aU^t\quad(qM=(a,b,t)),\qquad
-J/M=\{(0,b,0)\},\qquad U=C(u).
+J=\{q\in R:\rho_4(q)\in\{1,-1\}\mathcal B\},\quad
+J/M=\{(0,b,0)\}.
 \tag{U25}
 $$
 
-Here $D_{e_i}=\operatorname{diag}(1,-1,-1)$, cyclically.
-In particular $c(G)$ has no $B$ factor. The subgroup $J$ is the
-exact signed pullback of the construction (U2).
+Here $U=C(u)$ and $D_{e_i}=\operatorname{diag}(1,-1,-1)$, cyclically.
+In particular $f(\bar G)=f(A)$, and $c(G)$ has no $B$ factor.
+These coordinates describe $J$; they do not assume $M\subseteq K$ for an arbitrary pullback.
 
-By (U16), $\varphi$ induces a surjection $G/R\to A/E$.
-Both groups have order three, so it is an isomorphism and $K\subset R$.
-Using (U22), $|G/M|=48$ and $|\varphi(G)|=12$, we get
+Return to noncentral $K$ and the $\mathcal W$ in (U9). Both scalar signs belong to $\mathcal W$. First,
 
 $$
-S_0:=K/M\subset E\oplus E,\qquad |S_0|=4.
+\mathcal W\subseteq H_2.
 \tag{U26}
 $$
 
-Its intersection with the first $E$ is trivial, since that factor is
-native and fixed injectively by $\varphi$. Projection onto the second
-$E$ is therefore a bijection. There is an additive map $T:E\to E$ with
+Otherwise its image in $G_2/H_2=C_3$ is the whole group, so $\mathcal WH_2=G_2$.
+Then $G_2/\mathcal W\cong H_2/(H_2\cap\mathcal W)$.
+The intersection $H_2\cap\mathcal W$ is open and normal in $H_2$, so this quotient is a finite 2-group.
+But $u^3=-1\in\mathcal W$ makes the order of the image of $u$ divide three, so that image is one.
+The rational $u$ would lie in $G\cap\mathcal W=K$, contradicting $K\cap H=\{1,-1\}$.
+
+Set
 
 $$
-S_0=\{(Tb,b):b\in E\},\qquad T\alpha=\alpha T.
+M_2=\{1,-1\}U_2,\qquad V_2=H_2/M_2\cong E\oplus E.
 \tag{U27}
 $$
 
-The second equality follows from invariance of $K$ under $u$, whose
-action is $\alpha$ on both coordinates. Another invariance already
-supplied by (U7) is the rational frame $h_0=1+i+j$. Its exact action
-on $R/M$ is
+By (U15), these are the same residue coordinates as in (U24), and $M_2$ has exact rational pullback $M$.
+Conjugation by $u$ acts on $V_2$ as $(a,b)\mapsto(\alpha a,\alpha b)$.
+Conjugation by the rational frame $h_0$ acts as
 
 $$
 (a,b)\longmapsto(a,b+a).
 \tag{U28}
 $$
 
-Here is the check on generators. The three columns of $C(h_0)$ modulo
-four give $-i(1+2(j+k))$, $-j(1+2(k+i))$, and $k(1+2(i+j))$.
-Their unsigned coordinates are $(e_i,e_i),(e_j,e_j),(e_k,e_k)$.
-Also $C(h_0)\bmod2=I$. In $1+2(j+k)$ and its cyclic versions, the
-factor two removes the extra even entries, leaving the residue unchanged.
-These elements generate the entire $R/M$ covered in (U24), so (U28)
-holds on the whole quotient.
+To check well-definedness on the whole local quotient, the dyadic integrality of $C(h_0)$ and its inverse in (U1)
+makes conjugation preserve $\mathcal L,4\mathcal L,H_2,M_2$.
+Its three axial residues are
+$-i(1+2(j+k))$, $-j(1+2(k+i))$, and $k(1+2(i+j))$.
+After division by scalar signs they give $(e_i,e_i),(e_j,e_j),(e_k,e_k)$.
+Also $C(h_0)\bmod2=I$; the factor two in each $\mathcal B$ generator removes the extra even entries and leaves that residue fixed.
+These two sets generate all of $V_2$, proving (U28) everywhere.
 
-Apply (U28) to (U27). Invariance of $K$ gives $(Tb,b+Tb)\in S_0$.
-The unique first coordinate over this second coordinate is $T(b+Tb)$,
-so
+Let $S_0$ be the image of $\mathcal W$ in $V_2$.
+It is an additive subgroup invariant under $u$ by normality and under $h_0$ by (U11).
+If it contains $(a,b)$ with $a\ne0$, subtracting its image under (U28) gives $(0,a)\in S_0$.
+Its $\alpha$-orbit gives every nonzero second coordinate, hence $0\oplus E\subseteq S_0$.
+Subtract $(0,b)$ to obtain $(a,0)$; its orbit supplies $E\oplus0$. Therefore
 
 $$
-T(b+Tb)=Tb,\qquad T^2b=0\quad(b\in E).
+S_0=V_2\quad\Longrightarrow\quad
+\mathcal WM_2=H_2\quad\Longrightarrow\quad\mathcal WU_2=H_2.
 \tag{U29}
 $$
 
-An additive map commuting with $\alpha$ that has a nonzero kernel
-element has all of $E$ as kernel, because $\alpha$ is transitive on
-the three nonzero elements. Such a map is zero.
-Thus a nonzero $T$ would be injective, hence invertible, contradicting
-$T^2=0$. Therefore $T=0$. Equations (U25)--(U27), and containment of
-$M$ in both kernels, give
+The last implication uses both signs already lying in $\mathcal W$.
+Equation (U23) would give $\mathcal W=H_2$, forcing the native $i$ into $K$, again a contradiction.
+Thus $S_0\subseteq0\oplus E$, or
+$\mathcal W\subseteq J_2^*:=\{q\in H_2:\rho_4(q)\in\{1,-1\}\mathcal B\}$.
+Since $\mathbb Q\cap\mathbb Z_2=\mathbb Z_{(2)}$ and its reduction agrees with odd-denominator reduction,
+the exact rational pullback of $J_2^*$ is the $J$ in (U25).
+Take rational preimages using (U9), and include the central case handled earlier. We have proved
 
 $$
-K=J.
+\{q\in G:[q]\in L\}=K\subseteq J.
 \tag{U30}
 $$
 
-An abstract isomorphism of target groups has not replaced a source-kernel
-calculation: the equality is forced by the full invariance of every
-qualifying $L$.
+This covers every original $L$ with $L\cap A=1$, including pullbacks smaller than $M$.
+Openness and the local invariances followed from the signed theorem and rational normality; they were not additional source-quotient premises.
 
-## The centralizer determines all rays and their equality relation {#ou-minimum-kernel-full-source}
+## The centralizer returns to every ray and its record {#ou-minimum-kernel-full-source}
 
-First, $C_O(A)=1$. In the four-point realization $O\cong S_4$, the
-three nonidentity elements of $E\triangleleft A$ are fixed-point-free
-double transpositions, so its action is regular. Labeling the four points
-by $E$ makes this the translation group. A permutation commuting with all translations is
-determined by its value at zero and is itself a translation.
-To commute also with the three-cycle in $A$, its translation must be
-fixed by that cycle, hence zero. This proves the trivial centralizer.
+First $C_W(f(A))=1$. Through $f|_O$, it suffices to calculate $C_O(A)$ in $O\cong S_4$.
+In the four-point realization, $E$ is a regular translation group: its three nonidentity elements are fixed-point-free double transpositions.
+Label the four points by $E$. A permutation commuting with every translation is determined by its value at zero and is itself a translation.
+Commuting also with the three-cycle of $A$ makes that translation fixed by $\alpha$, hence zero. This proves the trivial centralizer.
 
-Let $\iota=f|_O:O\to W$ and $r_*:=\iota^{-1}\circ f$.
-This also fixes $O$. Equations (U24)--(U30) show that $r,r_*$ agree on
-$\bar G$: after removing the $(0,b,0)$ coordinate in their common
-kernel, each $(a,b,t)$ has the image of the native class $(a,0,t)$,
-which both maps fix.
-For any $p\in\mathcal P$ and $g\in\bar G$, normality of $\bar G$
-and this agreement give
+Take any $\ell=[h]\in L$, with any nonzero rational representative $h$, without a square-norm condition.
+For every $q\in G$, the quaternion $hqh^{-1}q^{-1}$ has norm one,
+and its projective class lies in $L$ by normality.
+It therefore belongs to the $K$ in (U6), and (U30) puts it in $J$. Applying $f$ gives
 
 $$
-\begin{aligned}
-r(p)r(g)r(p)^{-1}
-&=r(pgp^{-1})=r_*(pgp^{-1})\\
-&=r_*(p)r(g)r_*(p)^{-1}.
-\end{aligned}
+f(\ell)f([q])f(\ell)^{-1}f([q])^{-1}=1.
 \tag{U31}
 $$
 
-The common image of $\bar G$ is all of $A$, so
-$r_*(p)^{-1}r(p)\in C_O(A)=1$.
-Thus the maps agree on the entire $\mathcal P$, including all
-nonsquare-norm classes. Taking kernels gives $L=L_*$.
-Conversely, the [parent's (19)--(20)](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-minimum)
-prove that $L_*$ has index twenty-four and that its action is faithful
-already on the invariant $A\subset W$. Both directions of (U3) follow.
+Equation (U25) gives $f(\bar G)=f(A)$, so $f(\ell)$ centralizes $f(A)$ in $W$ and must be one.
+Thus $L\subseteq L_*$. Conversely the construction (U1)--(U2) is injective on $O$, so $L_*\cap A=1$.
+Every $L\subseteq L_*$ has $L\cap A=1$, and the identity-action criterion proves faithfulness.
+This completes all equivalences in (U3).
 
-Since $C(x^{-1}y)=C(x)^{\mathsf T}C(y)$, equation (U2) gives the first
-two equivalences of (U4). Centrality and self-inverseness of $B$ give
-the last equivalence.
-The [heap-anchoring and normal-kernel correspondence](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-setting),
-equations (1)--(5), turn $\pi$ in (U5) into a surjective group
-homomorphism to $Y_o$. The anchored multiplication recovers the original
-heap operation explicitly:
+The parent's [heap anchoring and normal-kernel correspondence](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-setting), (1)--(5),
+identifies any $\pi$ with $\mathcal P/L$ and explicitly recovers its original ternary operation.
+Under faithfulness, (U3) makes
 
 $$
-\begin{aligned}
-a\cdot b^{-1}\cdot c
-&=[a,o,[[o,b,o],o,c]]\\
-&=[a,o,[o,b,c]]\\
-&=[[a,o,o],b,c]=[a,b,c].
-\end{aligned}
+\beta(\pi(p))=f(p)
+\tag{U32}
 $$
 
-If the action is faithful, (U3) determines its
-kernel to be $L_*$. Thus $\eta(f(p))=\pi(p)$ is well-defined,
-bijective, preserves multiplication and the heap, and sends $I$ to $o$.
-Surjectivity of $f$ forces uniqueness. Conversely, such an isomorphism
-intertwines the native left-right actions and transfers faithfulness
-from $W$ to $Y$. This proves existence, uniqueness and the converse in (U5).
+well-defined: equal $\pi$-values have relative element in $L\subseteq\ker f$.
+The formula preserves multiplication and the heap, is onto by surjectivity of $f$, is unique by surjectivity of $\pi$, and gives $\beta(o)=I$.
+Conversely the factor equation gives $f(\ell)=\beta(o)=I$ for every $\ell\in L$.
+Hence $L\subseteq L_*$ and (U3) gives faithfulness. This proves both directions of (U5).
 
-## Boundaries, existing exact extensions, and the open question {#ou-minimum-kernel-boundaries}
+In quotient coordinates $\ker\beta=L_*/L$, and every fiber is its coset. Thus
 
-The complete matrix proof behind (U1) includes scalar and pure frames,
-zero coordinates, inverse frames, and even displayed norms.
-Reduction always follows formation and cancellation of the rational
-entries; an even norm is never inverted modulo four.
-Any nonzero rational rescaling, including a negative one, multiplies
-matrix numerator and denominator by the same scalar square. Thus
-(U2)--(U5) are unchanged. Zero is excluded because it has no inverse.
-A ray has a rational norm-one representative exactly when its norm is
-a nonzero rational square: in that case divide by a rational square
-root; conversely $h=\lambda q$, $\nu(q)=1$, forces
-$\nu(h)=\lambda^2$. The norm-two octahedral representatives and
-norm-three shear frame are therefore genuine extra projective classes.
-Equation (U31) explicitly covers them and every other class.
+$$
+|\beta^{-1}(w)|=[L_*:L],\qquad
+[\mathcal P:L]=24[L_*:L]\quad\text{when the index is finite}.
+\tag{U33}
+$$
 
-The parent's [third pullback and nonextension proof](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-restrictions),
-equations (29)--(35), retains the exact kernels
-$N/M=\{(a,0,0)\}$, $N'/M=\{(a,a,0)\}$ and $J/M=\{(0,b,0)\}$.
-They have pairwise zero intersections and any two generate $R/M$.
-The subgroup $J$ remains a third pullback, not a third observer-frame
-type or the Frames page's generated join $J=R$.
-Neither fixed $N$ nor fixed $N'$ extends exactly to any finite or
-infinite full-domain heap quotient. An exact $R$ extension needs at
-least six classes and loses native faithfulness.
-Equations (36)--(42) of the [exact M-extension proof](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-exact-m)
-still give the coarsest extension $Q_M$ across all finite or infinite
-targets, of order one hundred ninety-two, with finite equality exactly
-when the kernel is $K_M$. Its natural coarsening to $W$ has
-eight-element fibers, and four-element fibers on the $G/M$ image.
-These prescribed-pullback results are distinct from (U22), which forces
-containment for arbitrary qualifying kernels.
+The map $\beta$ is bijective if and only if $L=L_*$, so the finite faithful minimum is twenty-four and its attaining kernel is unique.
+At equality, $\eta(f(p))=\pi(p)$ is the inverse of $\beta$. It preserves the group and heap, sends $I$ to $o$,
+and is unique with the source maps fixed because $f$ is surjective.
+Conversely its existence transfers the faithful action from $W$.
+This retains the full anchored-isomorphism assertion at twenty-four states.
 
-The orders twenty-four for signed $H$, twelve for projective $A$,
-twenty-four for $O$, forty-eight for the matrix image, forty-eight for
-$G/M$, one hundred forty-four for the native transformation group, and
-one hundred ninety-two for the exact $M$ extension belong to their
-respective carriers. Faithfulness distinguishes transformations on all
-inputs; a single output does not decode sixty-four addresses.
-Letter cubes equal the empty transformation, so free word history is
-not retained either. Numerical projective overlap and signed comparison
-still fail to descend: $m=(-3+4i)/5\in M\subset J$ agrees with $1$,
-but its squared overlap with $1$ is $9/25$. The scalar signs also agree
-in the quotient, although their signed readings against $1$ are one
-and zero. Twelve complete references count numerical settings, not states.
+The group $\mathcal P$ is a quotient of a countable set, so an infinite surjective target is countably infinite and cannot be uncountable.
+The twenty-four $\beta$-fibers have equal cardinality. If one were finite, they would all be finite and so would the target.
+Thus every fiber in the infinite case is countably infinite.
+The choice $L=1$ gives an infinite faithful record: $L\cap A=1$, and the rays $[1+ti]$, $t\in\mathbb Q$, are distinct,
+as comparison of their scalar coefficients recovers $t$.
+Equation (U33) is a necessary form for finite sizes; it neither proves that every multiple of twenty-four occurs nor classifies all smaller normal kernels.
 
-The [parent's boundaries](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-boundaries)
-and the [Frames comparison and sewing conditions](appendix-a-rational-observer-frames.md#ou-rational-frame-readout-limits)
-retain the separate hypotheses for finite coordinate height, a common
-bound on truth and candidates, integer guards, addresses, raw clocks,
-preparation, and acquisition.
-The limits in (U8)--(U21) take place in the corresponding complete
-$p$-adic fields for the abstract-kernel argument.
-D.7's sewing limit instead takes place in the complete real unit-spinor
-sphere. It requires full ordered interval readings, identity on
-zero-length intervals, a bi-invariant chord metric, sign control, and
-$d(A_{s,u},A_{t,u}A_{s,t})\le L(u-s)^\beta$, $\beta>1$, on all
-subintervals. Its error bound
-$2^\beta\zeta(\beta)Lh\delta^{\beta-1}\to0$ passes no finite arithmetic
-label through that limit; the resulting real state need not be rational.
+Finally $c(x^{-1}y)=c(x)^{\mathsf T}c(y)$, $\ker f=c^{-1}(\{I,B\})$, and centrality and self-inverseness of $B$ give (U4).
+An arbitrary faithful quotient retains its exact relation $[x]^{-1}[y]\in L$, which automatically implies (U4).
+If the relations agree on every source pair, take one endpoint to be the identity to recover $L=L_*$; the converse is immediate.
+For example $m=(-3+4i)/5\in M\subset J$ from the parent's (22) has $[m]\in L_*$ but $[m]\ne1$.
+The faithful quotient with $L=1$ still separates it from the identity.
+Thus the unique natural surjection, abstract isomorphism of targets, and exact source relation have distinct meanings.
 
-Greatestness of a source kernel across all finite or infinite
-native-faithful quotients remains open. Uniqueness at index twenty-four
-does not make another faithful kernel comparable with $L_*$ and
-therefore does not prove greatestness.
-RH and Dirichlet GRH retain their established arithmetic roles in the
-book. This algebra does not use them or produce a new arithmetic-to-physics
-bridge. Native faithfulness and heap composition do not establish the
-numerical comparison laws, feature-rank minimality, field equations,
-couplings, clock calibration, or physical unification.
+## Boundaries and existing exact extensions {#ou-minimum-kernel-boundaries}
+
+The matrix formula behind (U1) gives $I$ for scalar frames. For pure frames set the scalar coordinate to zero;
+any other zero coordinate simply removes the corresponding terms. Positive definiteness keeps the denominator nonzero for every nonzero representative.
+Inverse frames give the transpose, and the parent's (13) proves equality of the lattice image and inverse image.
+Regardless of how many factors of two a displayed norm has, form and cancel the rational entries before reducing their odd denominators modulo four.
+No even norm is inverted modulo four. Any nonzero rational rescaling, including a negative one, multiplies matrix numerator and denominator by the same square,
+so every map is unchanged; zero is excluded for lack of an inverse.
+A ray has a rational norm-one representative exactly when its norm is a nonzero rational square:
+one direction takes norms in $h=\lambda q$, and the other divides by a rational square root.
+The norm-two octahedral representatives and norm-three shear frame are genuine extra classes, covered by arbitrary $h$ in (U31).
+
+The parent's [third-pullback and nonextension proof](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-restrictions), (22)--(35),
+completely proves $N/M=\{(a,0,0)\}$, $N'/M=\{(a,a,0)\}$ and $J/M=\{(0,b,0)\}$,
+with pairwise intersections $M$, pairwise products $R$, and all rational lifts.
+This $J$ is neither a third frame type nor the Frames page's generated join $J=R$.
+Since $h_0$ exchanges fixed $N,N'$, neither extends exactly to any finite or infinite full-domain heap quotient.
+The minimum exact $R$ extension is six; the coordinate-permutation map modulo two attains it but kills native axial $E$ and is not faithful.
+
+The [exact M-extension proof](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-exact-m), (36)--(42),
+uses $Z(F)=1$ and the actual rational conjugation image to give the one hundred ninety-two states of $Q_M$ with exact pullback $M$.
+For every exact $M$ source kernel $L$, its commutators satisfy $[L,\bar G]\subseteq\bar M$, so $L\subseteq K_M$.
+This gives the unique natural surjection $\mathcal P/L\to Q_M$ for finite and infinite targets.
+Finite size is $192[K_M:L]$, with equality if and only if $L=K_M$.
+The same proof gives $K_M\subset L_*$ and fibers of size eight for $Q_M\to W$, or four on its $G/M$ image, with exact kernel $J/M$.
+These prescribed-pullback results have their complete proof in the parent and remain distinct from (U3) for arbitrary faithful kernels.
+
+Each order belongs to its own object: twenty-four for signed $H$, twelve for $A$, twenty-four for $O$,
+forty-eight for $c(\mathcal P)$, forty-eight for signed $G/M$, one hundred forty-four for the native transformation group,
+and one hundred ninety-two for the exact $M$ extension.
+Faithfulness distinguishes transformations on all inputs; one output does not decode sixty-four addresses.
+A letter cube equals the empty transformation, so free word history is not retained.
+Numerical readings also fail to descend: the above $m$ agrees with $1$ but has squared overlap $9/25$;
+both scalar signs agree, although their signed readings against $1$ are one and zero.
+Twelve complete references count numerical settings, not state classes.
+
+The [parent's boundaries](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-boundaries) and the
+[Frames comparison and sewing conditions](appendix-a-rational-observer-frames.md#ou-rational-frame-readout-limits)
+retain their separate premises for fixed coordinate height, a common bound on truth and candidates, integer guards, addresses, raw clocks, preparation and acquisition.
+This proof's odd-prime digit lift, dyadic density in (U10)--(U11), and congruence approximation in (U18)--(U20)
+take place in the specified complete local fields. Only explicitly closed local subgroups receive limits;
+the return to rational $K$ uses the exact equality (U9).
+D.7's sewing instead takes place in the complete real unit-spinor sphere and requires full ordered interval readings,
+identity on zero-length intervals, a bi-invariant chord metric, sign control and
+$d(A_{s,u},A_{t,u}A_{s,t})\le L(u-s)^\beta$, $\beta>1$, on all subintervals.
+Its error bound $2^\beta\zeta(\beta)Lh\delta^{\beta-1}\to0$ does not pass finite arithmetic labels through that limit;
+the resulting real state need not be rational.
+RH and Dirichlet GRH retain their supplied proved arithmetic scopes and are unused in this algebra.
+Physical unification, fields and couplings, clock calibration and acquisition still require their own bridges;
+the result here concerns the algebra of native actions and source relations.
 
 ## Mathematical sources and proof dependencies {#ou-minimum-kernel-sources}
 
 Segev, Yoav, and Gary M. Seitz. 2002. "Anisotropic groups of type $A_n$ and the commuting graph of finite simple groups."
 *Pacific Journal of Mathematics* **202**(1): 125--225.
 [10.2140/pjm.2002.202.125](https://doi.org/10.2140/pjm.2002.202.125).
-The primary statement used is the MP assertion and Theorem 2 on printed
-pp. 125--126 of the [publisher text](https://msp.org/pjm/2002/202-1/pjm-v202-n1-p07-s.pdf).
-The [signed local bridge](#ou-minimum-kernel-signed-local) checks its
-hypotheses and exact conclusion. This source supplies (U9); it does not
-by itself prove the new classification (U3).
+The primary input is the MP assertion on printed p. 125 and Theorem 2 on printed p. 126 of the
+[publisher text](https://msp.org/pjm/2002/202-1/pjm-v202-n1-p07-s.pdf).
+The [signed local bridge](#ou-minimum-kernel-signed-local) checks the number field, central division algebra,
+simply connected signed group, anisotropic places and noncentral kernel.
+This source supplies (U9). Square generation, the two local invariances, the shear, the commutator return and greatestness in (U3) are proved here.
 
-Equations (1)--(21) of the [parent page](appendix-a-rational-projective-heap-quotients.md#ou-rational-projective-heap-quotients)
-completely prove the heap category, dictionary, $A,O$, full rational
-modulo-four construction, and minimum lower bound.
-Its (22)--(35) prove the rational coordinates, exact pullbacks and
-nonextension results; (36)--(42) prove coarseness and the equality case
-for exact $M$ extensions. Here (U6)--(U31) supply the arbitrary-kernel
-signed local reduction, containment of all of $M$, shear, and full
-projective centralizer argument. The subsequent argument proves every
-equivalence for the source relation and anchored isomorphism.
-Together these book proofs establish (U3)--(U5).
+The [parent page](appendix-a-rational-projective-heap-quotients.md#ou-rational-projective-heap-quotients), (1)--(20),
+completely proves the heap category, original dictionary, $A,O$ and full rational modulo-four construction used in (U1)--(U2).
+Its (22)--(35) completely prove the rational coordinates and coverage, exact pullbacks and nonextensions used in (U24)--(U25).
+Its (36)--(42) and subsequent fiber argument give the independent exact $M$ proof.
+Starting from arbitrary $L\cap A=1$, this page does not use the parent's greatestness assertion (20a) as a premise.
+Equations (U9), (U11), (U16)--(U30) and (U31) prove the necessary containment;
+the subsequent argument proves the heap factor, fibers, equality case and exact source relations.

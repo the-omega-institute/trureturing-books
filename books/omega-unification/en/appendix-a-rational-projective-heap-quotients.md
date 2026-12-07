@@ -1,8 +1,8 @@
-# Finite Heap Quotients of Rational Quaternion Rays {#ou-rational-projective-heap-quotients}
+# The Coarsest Native-Faithful Heap Quotient of Rational Quaternion Rays {#ou-rational-projective-heap-quotients}
 
-`ARGUED` When the state carrier expands from rational norm-one quaternions to all nonzero rational quaternion rays, how many composable state classes are needed to retain every word transformation of the original native dictionary? The exact minimum is **24**, and the source equality relation attaining it is unique: the rays whose conjugation matrix modulo four is $I$ or an explicit central involution $B$ form its kernel $L_*$. Every such twenty-four-class heap quotient, anchored at the image of the source identity, has a unique isomorphism with $W\cong S_4$ commuting with the source maps. If the quotient must also preserve exactly the joint relation $M$ on the original signed states, its coarsest exact extension has **192** states. The first task requires retention of transformations; the second also prescribes the signed pullback relation.
+`ARGUED` When the state carrier expands from rational norm-one quaternions to all nonzero rational quaternion rays, which equality relations retain every word transformation of the original native dictionary? There is a greatest admissible source relation: the rays whose conjugation matrix modulo four is $I$ or an explicit central involution $B$ form its kernel $L_*$. An arbitrary abstract normal kernel gives a faithful native action if and only if it is contained in $L_*$. Every finite or infinite faithful heap record therefore maps uniquely onto the same twenty-four-state quotient $W\cong S_4$, commuting with the source maps. The minimum of twenty-four classes and uniqueness of its attaining source kernel follow. If the record must also preserve exactly the joint relation $M$ of all frames on the original signed states, its coarsest exact extension has **192** states. The two tasks retain different information.
 
-[Rational Observer Frames](appendix-a-rational-observer-frames.md#ou-rational-frame-c79-joint-record) already supplies twelve-class and forty-eight-class records on the signed norm-one group. This page proves the constructions, lower bounds, exact pullbacks and universal properties on the full projective carrier used in D.6 and D.7. Integrality at two gives a modulo-four matrix for every rational ray, and the rational octahedral subgroup forces the twenty-four-state lower bound. The [complete kernel-uniqueness proof](appendix-a-rational-minimum-kernel-uniqueness.md#ou-rational-minimum-kernel-uniqueness) starts with any kernel attaining that bound and determines the same source relation. This page also computes the conjugation image on the forty-eight-class joint group to obtain the coarsest exact $M$ extension. The evidence consists of written algebraic proofs, with no new Lean kernel verification.
+[Rational Observer Frames](appendix-a-rational-observer-frames.md#ou-rational-frame-c79-joint-record) already supplies twelve-class and forty-eight-class records on the signed norm-one group. This page constructs the coarsest faithful quotient on the full projective carrier used in D.6 and D.7, states its universal property, and proves the exact pullbacks and the one-hundred-ninety-two-class extension. The [complete greatest-kernel proof](appendix-a-rational-minimum-kernel-uniqueness.md#ou-rational-minimum-kernel-uniqueness) treats an arbitrary source kernel: the signed normal-subgroup theorem, dyadic square generation and a rational frame shear control its pullback; commutators and a centralizer then return to every ray. The evidence consists of written algebraic proofs, with no new Lean kernel verification.
 
 ## Carrier, dictionary, and heap quotients {#ou-projective-heap-setting}
 
@@ -52,14 +52,24 @@ In the source's six-prime convention, divisibility by $2,3,5$ gives
 the positive left signs, and divisibility by $7,11,13$ gives the positive
 right signs, in that order. The right factor is inverted.
 
-An admissible finite record is a surjective heap map from $\mathcal P$ to a
-nonempty finite heap, with the descended action of (2). Anchoring the target
-at $o=f(1)$ turns it into a group by
+An admissible record is a surjective heap map $\pi$ from $\mathcal P$ to any
+nonempty heap $Y$, with the descended action of (2). The target may be finite
+or infinite. Anchoring it at $o=\pi(1)$ turns it into a group by
 $a\cdot b=[a,o,b]$, $a^{-1}=[o,a,o]$.
 Associativity follows from ternary associativity; the inverse identities are
 $[a,o,[o,a,o]]=[a,a,o]=o$ and
 $[[o,a,o],o,a]=[o,a,a]=o$.
-The original operation is $ab^{-1}c$ by the same identities.
+The original operation is recovered explicitly:
+
+$$
+\begin{aligned}
+a\cdot b^{-1}\cdot c
+&=[a,o,[[o,b,o],o,c]]\\
+&=[a,o,[o,b,c]]\\
+&=[[a,o,o],b,c]=[a,b,c].
+\end{aligned}
+$$
+
 A heap map then preserves $[x,1,y]=xy$, hence is a group homomorphism.
 
 Equivalently, a heap congruence on a group is a normal-subgroup coset
@@ -286,7 +296,8 @@ $$
 
 For the second type, multiplication by $B$ cancels both even entries
 of each column and preserves its odd entry; the determinant stays $1$.
-For the first type no multiplication is needed. Uniqueness follows because
+For the first type, the mod-four residue $c([h])$ is already a signed
+permutation matrix and needs no multiplication. Uniqueness follows because
 $B\notin W$. Centrality of $B$ proves
 
 $$
@@ -314,7 +325,7 @@ Thus surjectivity in (17) is on rational points.
 The 48-element matrix image $\mathscr D$ is a different object from the
 48-element signed-state quotient $G/M$ below.
 
-## The minimum native-faithful quotient has twenty-four states {#ou-projective-heap-minimum}
+## The coarsest native-faithful quotient and its twenty-four-state equality case {#ou-projective-heap-minimum}
 
 Define
 
@@ -346,23 +357,64 @@ cycle then forces translation zero.
 Thus (20) retains all 144 transformations and all 64 different letters,
 with exact word equality (10).
 
-For a lower bound valid for every admissible quotient, let
-$L\triangleleft\mathcal P$ have finite native-faithful quotient.
-Pure-left native words force $A\cap L=1$.
-Then $T=L\cap O\triangleleft O$ injects into $O/A=C_2$.
-If $T$ had order two, its unique nonidentity element would be fixed
-by every conjugation in $O$, contradicting $Z(O)=1$.
-Hence $T=1$, and all 24 members of $O$ have different cosets. Therefore
+This construction has a stronger property on the full source: for **every abstract normal subgroup** $L\triangleleft\mathcal P$,
+
+$$
+\begin{aligned}
+&\text{the original }A_4\times A_4\text{ action on }\mathcal P/L\text{ is faithful}\\
+&\quad\Longleftrightarrow L\cap A=1
+\quad\Longleftrightarrow L\subseteq L_*.
+\end{aligned}
+\tag{20a}
+$$
+
+There is no finite-index, continuity, factorization through $c$ or $\theta$, or prescribed signed-pullback hypothesis.
+The first equivalence follows directly from (4)--(5). If $A\cap L=1$, its image remains a copy of the centerless $A_4$,
+so its intersection with the center of the whole quotient is trivial. Pure left translations prove the converse.
+The [complete proof of the necessary containment](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-arbitrary)
+handles a central signed pullback directly. For a noncentral pullback, the signed Segev--Seitz theorem,
+local square generation and a frame shear put it inside $J$; norm-one commutators and $C_W(f(A))=1$
+then return to all of $\mathcal P$. Conversely $L_*\cap A=1$ and the first equivalence give sufficiency.
+Thus $L_*$ is the greatest source kernel among all finite or infinite native-faithful quotients.
+
+For any surjective heap record $\pi:\mathcal P\twoheadrightarrow Y$, anchor at $o=\pi(1)$ and write $L$ for its normal kernel.
+Its native action is faithful if and only if there is a unique surjective heap map
+
+$$
+\beta:Y\longrightarrow W,\qquad
+\beta(\pi(p))=f(p),\qquad \beta\circ\pi=f.
+\tag{20b}
+$$
+
+It sends $o$ to $I$ and is a homomorphism of the anchored groups.
+The direction is from the finer faithful record to the twenty-four-class record: $\mathcal P\to Y\to W$.
+Containment $L\subseteq\ker f$ makes the formula well-defined. It preserves the heap,
+surjectivity of $f$ makes it onto, and surjectivity of $\pi$ makes it unique.
+Conversely the factor equation gives $f(\ell)=I$ on $L$, so $L\subseteq L_*$ and (20a) gives faithfulness.
+Each fiber is a coset of $L_*/L$, and hence
+
+$$
+|\beta^{-1}(w)|=[L_*:L]\quad(w\in W),\qquad
+|Y|=24[L_*:L]\quad\text{when }Y\text{ is finite}.
+\tag{20c}
+$$
+
+The map $\beta$ is an isomorphism if and only if $L=L_*$.
+Since $\mathcal P$ is countable, an infinite surjective target is countably infinite.
+Its twenty-four fibers have the same cardinality, so each is also countably infinite.
+There is no surjection from this source to an uncountable heap. The cardinality formula does not assert that every finite multiple of twenty-four occurs.
+
+The twenty-four-state lower bound also has a direct finite-subgroup explanation.
+If $L\cap A=1$, then $T=L\cap O\triangleleft O$ injects into $O/A=C_2$.
+If $T$ had order two, its unique nonidentity element would be fixed by every conjugation in $O$, contradicting $Z(O)=1$.
+Thus $T=1$, and all twenty-four elements of $O$ have different cosets. Every finite faithful quotient satisfies
 
 $$
 |\mathcal P/L|\ge24,
 \tag{21}
 $$
 
-with attainment by (19). At equality the inclusion $O\to\mathcal P/L$
-is an isomorphism. Every minimum target is consequently $S_4$, with the
-native $A_4$ embedded in it. More strongly, for **every** normal subgroup
-$L\triangleleft\mathcal P$ of the original group,
+with attainment by (19). Equation (20c) gives the precise equality case:
 
 $$
 \bigl([\mathcal P:L]=24\ \text{and the native }A_4\times A_4\text{ action is faithful}\bigr)
@@ -370,12 +422,11 @@ $$
 \tag{21a}
 $$
 
-This classifies all source kernels attaining the faithful minimum.
-For any nonzero rational representatives $x,y$, the relation is exactly
+For any nonzero rational representatives $x,y$, the greatest faithful source relation is exactly
 
 $$
 \begin{aligned}
-x\sim y
+[x]\sim_*[y]
 &\Longleftrightarrow f([x])=f([y])\\
 &\Longleftrightarrow c(x)^{\mathsf T}c(y)\in\{I,B\}\\
 &\Longleftrightarrow c(y)=c(x)\ \text{or}\ c(y)=Bc(x).
@@ -383,24 +434,23 @@ x\sim y
 \tag{21b}
 $$
 
-Equivalently, let $\pi:\mathcal P\twoheadrightarrow Y$ be any surjective
-heap map with $|Y|=24$, and anchor at $o=\pi(1)$. Its native action is
-faithful if and only if there is a unique group isomorphism
+Indeed $C(x^{-1}y)=C(x)^{\mathsf T}C(y)$, and $B$ is central and self-inverse.
+An arbitrary faithful quotient retains its exact relation $[x]^{-1}[y]\in L$; containment $L\subseteq L_*$ makes it finer than (21b).
+The two relations agree for every source pair if and only if their identity classes agree, namely $L=L_*$.
+For example, $L=1$ gives the infinite faithful record $\mathcal P$, whose rays $[1+ti]$ are distinct for $t\in\mathbb Q$.
+The element $m=(-3+4i)/5\in M\subset J$ of (22), (31) below is equivalent to $1$ under (21b), but $[m]\ne1$, making strict refinement explicit.
+Abstract isomorphism of targets and equality of source relations are different requirements.
+
+In particular, if $|Y|=24$, faithfulness is equivalent to the existence of a unique group isomorphism, also a heap isomorphism,
 
 $$
-\eta:W\longrightarrow Y_o,\qquad \pi=\eta\circ f.
+\eta:W\longrightarrow Y_o,\qquad \pi=\eta\circ f,
+\qquad \eta(I)=o.
 \tag{21c}
 $$
 
-It is also a heap isomorphism, and $\eta(I)=o$; uniqueness fixes both
-source maps. The [complete proof](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-arbitrary)
-starts with an arbitrary $L$ satisfying the left side of (21a).
-It assumes neither factorization through $c$ or $\theta$ nor containment
-of $M$ or equality with the signed kernel $J$ below. It first forces
-that containment, then uses a rational frame shear to force the exact
-pullback $J$, and finally determines the map on all rays by a centralizer
-argument. Greatestness across all finite or infinite faithful quotients
-remains a separate open question.
+Here $\eta=\beta^{-1}$, and uniqueness fixes the two source maps.
+For general finite or infinite $Y$, the natural factor is (20b); the reverse map in (21c) is not presumed.
 
 ## Signed restrictions, the third pullback, and nonextension {#ou-projective-heap-restrictions}
 
@@ -747,7 +797,7 @@ Therefore $K_M\subset L_*$.
 The induced surjection $Q_M\to W$ has eight-element fibers.
 On its $G$-image the exact kernel is $J/M$, of order four.
 
-## Record choices, boundaries, and the open greatest-kernel question {#ou-projective-heap-boundaries}
+## Record choices, source relations, and boundaries {#ou-projective-heap-boundaries}
 
 D.7's [native ternary descent](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent)
 and [complete twelve-reference composition](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition)
@@ -755,7 +805,7 @@ involve the following different tasks.
 
 | Required information and actual carrier | Proved conclusion |
 |---|---|
-| All unchanged native word transformations on full $\mathcal P$, in surjective heap quotients | (19)--(21c): exact minimum 24, unique source kernel $L_*$, and faithful group $A_4\times A_4$ |
+| All unchanged native word transformations on full $\mathcal P$, in surjective heap quotients | (20a)--(21c): faithful iff $L\subseteq L_*$; unique natural surjection $Y\to W$, minimum 24 and unique attaining kernel |
 | Restriction of that construction to signed $G$ | Exact kernel $J$, twelve classes, distinct from both original frame kernels |
 | Exact extension of the fixed $N$- or $N'$-relation | Impossible for every full-domain heap quotient, including infinite quotients |
 | Exact extension of the joint $M$-relation | (36)--(42): the coarsest extension, exact minimum 192, and natural factor maps |
@@ -770,24 +820,22 @@ instead have minima twenty-four for native faithfulness and one hundred
 ninety-two for exact $M$ extension. The forty-eight-element matrix image
 $\mathscr D$ and the forty-eight-element signed quotient $F=G/M$ are also distinct.
 
-Minimum cardinality, a coarsest faithful quotient, and classification of
-minimizers are different assertions. Equations (21a)--(21c) determine the
-minimum and the unique source relation attaining it. What remains open is
-whether a greatest native-faithful normal kernel in $\mathcal P$ exists
-across all finite or infinite targets, equivalently a coarsest faithful
-heap quotient. Another faithful kernel need not be comparable with $L_*$,
-so uniqueness at index twenty-four does not prove greatestness.
-In contrast, the exact-$M$ task specifies its pullback relation, for which
-(41)--(42) prove coarseness, minimum, and the equality case.
+Equation (20a) determines a common upper bound for every faithful source kernel, and (20b) gives its information meaning: every faithful record determines $W$.
+Enlarging the source relation merges more states, so the greatest relation produces the coarsest quotient.
+Finer faithful records may be finite or infinite. Equations (21a) and (21c) are the twenty-four-state equality consequences.
+This containment criterion does not enumerate the normal subgroups inside $L_*$.
+The exact-$M$ task additionally prescribes its pullback relation; (41)--(42) give its own coarsest quotient, minimum and equality case.
 
 All scalar and sign cases use the same formulas. If $\nu(h)=r^2$,
 $r\in\mathbb Q^\times$, then $h/r\in G$; conversely a rational norm-one
 representative of its ray forces a rational square norm.
 The norms two and three in (11),(18) are genuine extra rational ray classes.
-Negative and arbitrary nonzero rational rescaling leaves
-(12),(15),(19),(36) unchanged. Zero is excluded because it has no inverse.
-Pure frames, zero coordinates, inverse frames and even displayed norms
-are included by (12)--(13).
+Negative and arbitrary nonzero rational rescaling leave
+(12),(15),(19),(36) unchanged. For a pure frame, set the scalar coefficient to zero in (12); a zero imaginary coordinate simply removes its corresponding terms.
+Positive definiteness keeps the denominator nonzero for every nonzero rational representative.
+Inverse frames use $C(h^{-1})=C(h)^{\mathsf T}$, and (13) proves equality of both the lattice image and its inverse image.
+Even if a displayed norm contains any power of two, first cancel in the rational entries, then reduce the odd denominators provided by (13).
+No even norm is inverted modulo four. Zero is the sole representative excluded for lack of an inverse.
 
 A faithful action distinguishes transformations on all inputs. It does
 not decode sixty-four addresses from one output or retain free word history.
@@ -810,7 +858,7 @@ for those requirements. The [persistent-mark predictive factor](ch03-s04-s05-int
 also keeps its own latent state and preparation scope.
 
 The finite constructions, lower bound, and exact $M$-extension calculation
-on this page use no limit. The [uniqueness proof](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-force-m)
+on this page use no limit. The [greatest-kernel proof](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-force-m)
 proves its density and closed-subgroup limiting steps in $\mathbb Q_2$.
 Those steps pass no arithmetic label through D.7's ordered-sewing limit,
 which takes place in a complete real
@@ -837,4 +885,4 @@ out above. The inherited book results below are cited at revision
 - **[D7] D.7 Spinor Clocks and Native Gate Readouts**, English, [native ternary descent](https://github.com/the-omega-institute/trureturing-books/blob/e785a45c861bedfdb398c3aaeae93c1a4c2c36c2/books/omega-unification/en/ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent), [twelve-reference composition](https://github.com/the-omega-institute/trureturing-books/blob/e785a45c861bedfdb398c3aaeae93c1a4c2c36c2/books/omega-unification/en/ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition), and its ordered-sewing argument. Full observation, sign lifting and the complete real metric retain their own hypotheses.
 - **[O] OMEGA MATH, Chapter 4**, English, [Origin-Free Heaps, Lie Triple Curvature, and Signed Spinor Double Covers](https://github.com/the-omega-institute/trureturing-books/blob/e785a45c861bedfdb398c3aaeae93c1a4c2c36c2/books/omega-math/en/ch04-heaps-and-lie-triple-curvature.md), Sections 4.1 and 4.3.1. Heap anchoring and rational projective comparisons use those conventions. Equations (1)--(5) supply all group and congruence arguments needed here; formal verification of the complete comparison structure does not supply that reading on these finite quotients.
 - **[V] John Voight, Quaternion algebras**, [author's version 1.0.5](https://jvoight.github.io/quat-book-v1.0.5.pdf), Sections 11.1--11.2, especially Lemmas 11.1.2, 11.2.1 and exact sequence (11.2.3), printed pp. 160--162. Its rational Hamilton algebra is $(-1,-1)_{\mathbb Q}$ with $k=ij$; these passages give the Hurwitz order, its twenty-four units and central-sign quotient $A_4$. Equations (6)--(11) give the elementary proof of the concrete realization needed here.
-- **[SS] Yoav Segev and Gary M. Seitz**, *Anisotropic groups of type $A_n$ and the commuting graph of finite simple groups*, *Pacific Journal of Mathematics* **202**(1) (2002), 125--225, [10.2140/pjm.2002.202.125](https://doi.org/10.2140/pjm.2002.202.125), [publisher text](https://msp.org/pjm/2002/202-1/pjm-v202-n1-p07-s.pdf). Pages 125--126 and Theorem 2 concern noncentral abstract normal subgroups of the simply connected norm-one group over a number field, without a finite-index premise. The normal-closure identification of [A] is inherited through (22); this page's finite maps, bounds and exact-extension calculations make no further use of the theorem. The [separate application for (21a)](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-signed-local) checks the signed simply connected group, central division algebra of degree two, sole nonarchimedean anisotropic place two, and noncentrality of the arbitrary pullback kernel, then derives the required continuity. This external theorem supplies that normal-subgroup step; the subsequent book argument establishes the new source-kernel classification.
+- **[SS] Yoav Segev and Gary M. Seitz**, *Anisotropic groups of type $A_n$ and the commuting graph of finite simple groups*, *Pacific Journal of Mathematics* **202**(1) (2002), 125--225, [10.2140/pjm.2002.202.125](https://doi.org/10.2140/pjm.2002.202.125), [publisher text](https://msp.org/pjm/2002/202-1/pjm-v202-n1-p07-s.pdf). Pages 125--126 and Theorem 2 concern noncentral abstract normal subgroups of the simply connected norm-one group over a number field, without a finite-index premise. The normal-closure identification of [A] is inherited through (22); this page's finite maps, bounds and exact-extension calculations make no further use of the theorem. The [separate application for (20a)](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-signed-local) checks the signed simply connected group, central division algebra of degree two, sole nonarchimedean anisotropic place two, and the distinction between central and noncentral pullbacks. Only the latter uses the theorem, followed by proofs of density, local invariance and square generation. The external theorem supplies the noncentral abstract-to-local step; the subsequent book argument establishes greatestness in (20a).
