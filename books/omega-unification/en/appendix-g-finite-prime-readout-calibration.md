@@ -156,6 +156,290 @@ for scores $tx-y$ and $ty-x$, respectively. For atoms other than the rare corner
 
 At cutoff 79 the exact support check uses the actual class capacities. For each line it assigns nonnegative real weights to the available horizontal points and uses a Boolean indicator for every nonzero weight. The real coefficients satisfy the unit mass conditions and the equations given by $M+AH$. Each point's supply bounds the sum of its indicators across lines. The replay rules out budgets one below the displayed minima in exact rational arithmetic. At the displayed budgets it extracts rational weights, assigns distinct actual classes and verifies both the signal and the generator masses.
 
+## Calibration seen in a reflected second report
+
+Let $W$ be the fixed five-report matrix, let $A$ span its kernel and let $M$ be the eight Haar rows. Choose one set of disjoint visible classes and its signed weights, with a virtual matrix $V$. Apply the same $W$ to the original virtual matrix and to its reflected copy. A coordinate reflection is a diagonal matrix $D$ on the right. The corresponding Haar row permutation $P$ satisfies $PMD=M$. The second report tests $WPVD=WM$ using the same calibration transported by the reflection. The error cube is preserved by the row permutation, so each report has the original joint error zonotope.
+
+The first signal condition is $V-M\in\operatorname{col}(A)$ column by column. Since $D$ is invertible, the second condition requires every column of $V-M$ to belong to $\operatorname{col}(P^{-1}A)$ as well. An $x$ reflection reverses the two rows in each Haar pair. It preserves the column space of $A$, so the two reports impose the same signal constraint. A $y$ reflection exchanges the top and bottom row pairs. Its reflected column space intersects the original column space only at zero, so the joint signal constraint is equivalent to $V=M$.
+
+To verify the trivial intersection, separate row vectors into the subspaces that are even and odd under exchanging the two rows inside each pair. Each subspace is represented by its four values on the first members of the pairs. The $y$ reflection exchanges the first and third values and the second and fourth values. In the even subspace the original and exchanged kernel columns have a first-and-third-row minor equal to $-3071518019709$. In the odd subspace the two original columns and their two exchanged columns have determinant $-29577535757440000000000$. The two ranks add to six. Thus every allowed correction to the eight Haar rows is determined once both signals are specified.
+
+With the original report and its $y$-reflected copy, the first cutoffs in the book's order are 110, 110, 110, 110, 135, 99, 99 and 135. The corresponding minimum class counts at those cutoffs are 20, 20, 20, 19, 17, 17, 17 and 16. Through each first cutoff, the empirical signed axial coordinates are at most one. Since every Haar row has axial coordinate one, each mixture uses only atoms on that plane. The exact planar capacity search then proves the first cutoffs for arbitrary signed class weights. The eight hidden pairs can all be calibrated at cutoff 135 in the two views. The fixed original report alone admits all eight pairs at cutoff 79.
+
+The two $y$-reflected views also give a quantitative recovery bound. Write $U=\operatorname{col}(A)$ and $U'=\operatorname{col}(PA)$. Represent each report in orthonormal coordinates on its quotient space. In Haar coordinates the readout maps are the orthogonal projections $Q$ onto $U^\perp$ and $R$ onto $(U')^\perp$. Given perturbed projected vectors $q,r$, the least-squares recovery is $(Q+R)^{-1}(Qq+Rr)$.
+
+In a principal plane for $U,U'$, the eigenvalues of the sum of their projections are $1+c_i$ and $1-c_i$, where $c_i$ is the principal cosine. Thus the smallest eigenvalue of $Q+R$ is $1-c$, with $c=\max_i c_i$. For this kernel the cosines are the absolute eigenvalues of the compression of $P$ to $U$. Compute them from the Gram matrix $A^{\mathsf T}A$ and the cross matrix $A^{\mathsf T}PA$. The even eigenvalue is $-3729628100/3081520272517$, and the two odd eigenvalues are the roots of
+
+$$
+1973988563842653909281\,t^2-162536893725000000000\,t-118260847557653909281.
+$$
+
+Exact sign checks give $0.2893<c<0.2894$. The sharp gain from the Euclidean norm of the pair of report errors to the Euclidean recovery error is $(1-c)^{-1/2}<6/5$. If both views carry a single shared Haar row error $e$, their errors are $Qe$ and $Re$, and the recovery adds exactly $e$ to the true row vector.
+
+## Optimizing the second readout over row permutations
+
+For a second readout of a general Haar row vector, permit an arbitrary relabeling of the eight inputs by $P$. The joint map is $(W,WP)$. The permutation here describes the wiring of the second readout. The coordinate reflections above are among its choices. The exact distribution of joint ranks is
+
+| Joint rank | All row permutations | Permutations preserving the four Haar pairs |
+| ---: | ---: | ---: |
+| 5 | 2 | 2 |
+| 6 | 56 | 8 |
+| 7 | 638 | 30 |
+| 8 | 39,624 | 344 |
+
+Let $G=A^{\mathsf T}A$ and $C=A^{\mathsf T}PA$. The largest principal cosine is the operator norm of $G^{-1/2}CG^{-1/2}$. It is at most a nonnegative rational $r$ exactly when $r^2G-C^{\mathsf T}G^{-1}C$ is positive semidefinite. At $r=1$, the nullity of this matrix counts the dimensions of the intersection of the two kernels. The replay clears denominators and checks the principal minors for each of the $8!$ permutations.
+
+The minimum possible largest principal cosine is $350515371008/3081520272517$. Exactly four permutations attain it. In one-based row order they are
+
+$$
+(3,4,2,1,7,8,6,5),\quad (3,4,2,1,8,7,5,6),\quad
+(4,3,1,2,7,8,6,5),\quad (4,3,1,2,8,7,5,6).
+$$
+
+The sharp recovery gain for each is $\sqrt{3081520272517/2731004901509}$, approximately $1.06224$. The square of each optimum exchanges the two rows inside every Haar pair. One application gives the complementary view, and two applications restore the original report kernel.
+
+If the second relabeling must satisfy $P^2=I$, exactly two permutations attain the best gain, $(5,6,8,7,1,2,4,3)$ and $(6,5,7,8,2,1,3,4)$. They differ by the within-pair exchange and have identical principal cosines. Their largest cosine lies in $(0.18087,0.18088)$, giving a gain of approximately $1.10491$. The exact check excludes every involution at the lower endpoint and admits only those two at the upper endpoint.
+
+A single affine action on the physical Haar rows gives a sharper restriction. The centroid fixes the horizontal origin, so the action on that plane is linear. The images of the two top outer rows determine the action. Trying their 56 ordered pairs of distinct images gives exactly four symmetries, the independent sign changes in $x$ and $y$. For each of the four optimal wirings, the combined column space of $WM$ and $WPM$ has dimension five, while $WM$ has rank three. Thus the wiring optimum also lies outside the action of a single change of physical coordinates on the original five-report signals.
+
+## Repeated use of one row permutation
+
+For $k$ views using $W,WP,\ldots,WP^{k-1}$, the invisible subspace is $K_k=\bigcap_{j=0}^{k-1}P^{-j}U$. It satisfies $K_{k+1}=U\cap P^{-1}K_k$. A repeated rank means equality of successive $K_k$, which makes all later subspaces equal by the recurrence. Before such a plateau, the invisible dimension decreases from three at each additional view.
+
+Write $Q=I-A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$. The matrix
+
+$$
+D_k=\sum_{j=1}^{k-1}(P^j A)^{\mathsf T} Q(P^j A)
+$$
+
+is positive semidefinite. Its nullspace consists of the invisible coefficients in the basis $A$, so the joint readout rank is $5+\operatorname{rank}D_k$. Clearing the Gram determinant lets the replay compute these ranks using integer principal minors. The repeated rank at the end of each trajectory is omitted in the table.
+
+| Rank trajectory | All row permutations | Preserving Haar pairs |
+| --- | ---: | ---: |
+| 5 | 2 | 2 |
+| 5, 6 | 32 | 8 |
+| 5, 6, 7 | 24 | 0 |
+| 5, 7 | 334 | 30 |
+| 5, 7, 8 | 304 | 0 |
+| 5, 8 | 39,624 | 344 |
+
+Exactly 304 permutations first recover all eight rows at the third view. No permutation in the fixed model gains rank after the third view. One example with trajectory 5, 7, 8 is $(1,2,4,3,6,7,8,5)$. Its first two views leave a line that is not invariant under the permutation. For $(2,1,4,3,6,7,8,5)$ the first three ranks are 5, 6 and 7. The remaining line is an eigenspace for eigenvalue $-1$ and stays invisible in every later view.
+
+For the 304 cases that first recover at view three, let $S_3=\sum_{j=0}^2(P^j)^{\mathsf T}QP^j$. The sharp least-squares gain from the joint Euclidean report error is $1/\sqrt{\lambda_{\min}(S_3)}$. The replay tests rational thresholds with the leading principal minors of the shifted $S_3$. The best $\lambda_{\min}$ lies in $(0.97344,0.97345]$ and is attained by the inverse pair $(2,5,7,3,6,1,8,4)$ and $(6,1,4,8,2,5,3,7)$. Inverting $P$ reverses the observation sequence up to a common change of coordinates, so the two spectra agree. The worst $\lambda_{\min}$ lies in $(1.8\cdot10^{-10},1.9\cdot10^{-10}]$. These ranges give gains of about $1.01355$ at the best wiring and between 72,500 and 74,600 at the worst.
+
+For $(2,3,1,4,6,5,8,7)$, the mode $A(-23,0,1230)^{\mathsf T}$ generates the invisible line of the first two views. The third view sees a squared norm less than $5.9\cdot10^{-10}$ times the squared norm of this mode. This small nonzero signal accounts for the simultaneous full rank and large recovery gain.
+
+## Transporting the odd readout with native gates
+
+Fix the forward and inverse spinors $q$ and $\bar q$ before applying the same native gate word to both. For a two-beat quadratic trace with symmetric matrix $B$, this gives the odd part of $G^{\mathsf T}BG$, where $G$ is the word action on four quaternion coordinates. A transported odd row is determined by the original odd row for every trace if and only if every inversion-even form still has zero odd part after transport. The native two-beat traces span the symmetric forms. With the first beat fixed, each product factor of the second beat independently spans the quaternion coordinates, and their symmetrized products span all ten symmetric coefficients.
+
+Let $G1=c\,1+s n$, with $n$ a unit imaginary vector and $s=\sqrt{1-c^2}$. An even form has a scalar block $a$ and a symmetric imaginary block $B_0$. In the frame $-s\,1+c n,n_2,n_3$ of $(G1)^\perp$, its contributions to the new scalar–imaginary entries are
+
+$$
+s c\,(B_{0,nn}-a),\qquad sB_{0,n n_2},\qquad sB_{0,n n_3}.
+$$
+
+Thus the map from even forms to odd forms has Frobenius singular values $|s|,|s|,2|sc|$. For the 64 native gates, the possible values of $|c|$ are $1,0,1/2$, occurring 8, 24 and 32 times. The even-to-odd map has rank 0, 2 and 3 in those cases. In particular the transported readout depends only on the previously retained odd row precisely when $G1=\pm1$.
+
+An orientation-preserving quaternion isometry with $G1=\pm1$ induces a proper three-dimensional rotation on the odd rows. Among the affine symmetries of the eight Haar rows, the proper rotations are the identity and the simultaneous sign change of $x,y$. The eight eligible single native gates conjugate by 120-degree body-diagonal rotations. None preserves the target set. The chronological pair of native addresses $1,14$ acts by conjugation by $-k$, giving the simultaneous sign change. The pair $1,30030$ gives the identity. Both pairs close on the signed real unit, and each constituent gate separately commutes with inversion. For a unit preparation with real part $w$, the signed overlap at either step is at least $(3w^2-1)/2$, which is positive for the registered loops. The forward and inverse spinors have equal step overlaps, so their stepwise logarithmic clocks agree.
+
+The axial half-turn and the $y$ reflection give the same second report kernel because their row permutations differ by the within-pair exchange. Consequently two native steps suffice and are necessary for this complementary view. The first common zero cutoff remains 135 and the sharp normalized recovery gain is about $1.18626$.
+
+The minimum logarithmic clock among two-gate words that implement this signed half-turn can also be computed pointwise. For $q=(w,x,y,z)$ with $w\ge0.99$, write $X=|x|$, $Y=|y|$, $Z=|z|$ and $C=w^2-(1-w^2)/2$. A first gate that moves the real unit has overlap at most $1/2+2\|q-1\|<4/5$, while the two diagonal steps attain a product above $4/5$. If the first gate fixes the real unit and the endpoint is the signed half-turn, the second gate fixes the real unit too.
+
+For the eight diagonal half-turn words, express both axes in the initial frame and orient their third coordinate positively. Each pair flips one of the first two signs. The possible axis pairs are the four edges of the sign square, each occurring twice. The largest overlap product is
+
+$$
+\left(C+\frac{(Z+X+Y)^2}{2}\right)
+\left(C+\frac{(Z+|X-Y|)^2}{2}\right).
+$$
+
+Indeed, every edge joins one pair of equal horizontal signs to one pair of opposite horizontal signs after absorbing the signs of the preparation. The maximal overlap in the first group comes from $Z+X+Y$. It is adjacent to the maximal overlap in the second group, which comes from $Z+|X-Y|$. The least two-step clock in units of the logarithmic clock constant is the negative logarithm of this product.
+
+The same real-part bound excludes a clock optimum that uses a gate moving the real unit at any step. Before the first such step, conjugations preserve the distance from $1$, so that step alone reduces the product below the two-step witness. Among words of conjugations, the 12 orientations form the tetrahedral rotation group. In coordinates relative to the current frame, the eight generators are the two rotations around each of the four unoriented body diagonals. Conjugation by the current orientation permutes the generators, so each step advances by one of them in the body frame. Its clock cost depends only on the chosen axis.
+
+For each orientation the replay retains the componentwise minimal vectors of counts of the four axes. Removing a cycle can only decrease counts. At the half-turn, the minimal vectors are the four square edges with one use of each endpoint, and the two square diagonals with one use of one endpoint and two of the other. Let
+
+$$
+a=C+\frac{(Z+X+Y)^2}{2},\qquad b=C+\frac{(Z+|X-Y|)^2}{2},
+\qquad d=C+\frac{(Z-X-Y)^2}{2}.
+$$
+
+The optimal overlap product over all positive-overlap native words is $a\max(b,ad)$. Indeed, $a$ is the largest overlap, $d$ is opposite to it on the square, and $b$ is the larger of the remaining overlaps. Using the other diagonal three times gives a product at most $ab$ because every factor is at most one. A shortest clock can always be attained in two or three steps. For $q=(4999,100,100,0)/5001$, the chronological word $1,910,462$ gives $(1-t^2)^3$ for $t=100/5001$. The best two-step product is $(1-t^2)(1-3t^2)$, strictly smaller.
+
+## The depth switch for the registered returns
+
+Use the [registered two-leg and three-leg returns](appendix-g-matched-clock-prime-readouts.md) with their common $w^2=405000/405317$ and unperturbed absolute latitudes $0$ and $\lambda$, where $\sin^2\lambda=405317/30313442$. Put $s=1-w^2$, $t=Z^2/s$, and $v=|X-Y|/\sqrt{s}$. In a folded azimuth $0\le\phi\le\pi/4$ we have $v=\sqrt{1-t}(\cos\phi-\sin\phi)$. The sign controlling the minimum clock is the sign of
+
+$$
+\frac{ad-b}{s}
+=\frac{1-3t-3v^2}{2}-\sqrt{t}\,v
++\frac{s}{4}\left[(1+t+v^2)^2-4t\bigl(2(1-t)-v^2\bigr)\right].
+$$
+
+For fixed latitude this expression strictly decreases with $v$ on the azimuth interval of a nonpolar preparation. Its derivative is $-\sqrt t+v[-3+s(1+3t+v^2)]$. At the axis azimuth the two-step product wins. At the diagonal azimuth the displayed expression is $(1-3t)(2+s(1-3t))/4$. Thus each $t<1/3$ has a unique switching azimuth. A larger folded azimuth selects three steps and a smaller one selects two. At $t\ge1/3$ a two-step optimum is available for every azimuth, with a diagonal tie at $t=1/3$.
+
+At a fixed folded azimuth put $k=(\cos\phi-\sin\phi)^2$. Then $v^2=(1-t)k$. On $0<t<1/3$, the derivative in $t$ of twice the displayed expression is bounded above by
+
+$$
+(-3+2s)(1-k)-\frac{\sqrt k(1-2t)}{\sqrt{t(1-t)}}<0.
+$$
+
+The switching azimuth therefore increases with absolute latitude up to the body-diagonal latitude. With two independent meridional tilts bounded by $\eta<\lambda/2$, a common azimuth between the thresholds for $\eta$ and $\lambda-\eta$ gives a three-step optimum for every allowed two-leg latitude and a two-step optimum for every allowed three-leg latitude.
+
+For the unperturbed pair the switching slopes $\tan\phi$ lie in $(0.38178785,0.38178786)$ and $(0.42231780,0.42231781)$. The replay compares rational squares to bracket both roots. At the common slope $2/5$ the two-leg return selects three steps and the three-leg return selects two. Their least added clock times in units of the logarithmic constant lie in $(0.00153763,0.00153764)$ and $(0.00139797,0.00139798)$ respectively.
+
+The minimum added clock is shorter for the three-leg return at every shared folded azimuth when $\eta<\lambda/2$. To see this, all allowed latitudes satisfy $t\le \sin^2(3\lambda/2)\le(9/4)\sin^2\lambda<1/32$. At a fixed folded azimuth put $L=2-k\in[1,2]$. In this range
+
+$$
+a=C+\frac{s}{2}\bigl(t+L(1-t)+2\sqrt{Lt(1-t)}\bigr),\qquad
+ad=\left(1-\frac{s}{2}[1+t+(1-t)k]\right)^2-s^2Lt(1-t).
+$$
+
+The derivative $a'$ is greater than $2s$ since $(1-2t)/\sqrt{t(1-t)}>5$. Also $b'\ge0$ and $(ad)'\ge-s-2s^2$. With $b\ge C$, $ad\ge C^2$, and $a\le1$, the two candidate products $ab$ and $a^2d$ each have derivative greater than $s/2$. Their maximum increases by at least $(s/2)(t_2-t_1)$ between ordered squared axial fractions $t_1,t_2$. Taking the negative logarithm gives the following lower bound on the two-leg added clock minus the three-leg added clock, in units of the clock constant.
+
+$$
+\frac{s}{2}\bigl(\sin^2(\lambda-\eta)-\sin^2\eta\bigr)>0 .
+$$
+
+At $\eta=3^\circ$, rational bounds for $\sin\eta$ and $\sin(\lambda-\eta)$ also certify the gate count for independent azimuths. Every pair of folded slopes in $[0.399,0.402]$ still selects three steps for the two-leg return and two for the three-leg return.
+
+## A common three-dimensional rotation of the mounting
+
+Place the unperturbed axes at latitudes $0,\lambda$ on the same meridian of folded azimuth $\phi$. Permit any common rotation with angle at most $\theta$. The possible image of either individual axis is exactly its spherical cap of radius $\theta$. Both strict depth selections persist for every permitted common rotation if the first cap stays on the three-step side of the switching curve and the second cap stays on the two-step side. A point of the wrong side in either cap supplies a common rotation that defeats the joint guarantee.
+
+Let $\Phi(\beta)$ be the switching azimuth at absolute latitude $\beta$. The most extreme azimuth displacement in a cap at latitude $\beta$ is
+
+$$
+\Delta(\beta;\beta_0,\theta)=
+\arccos\frac{\cos\theta-\sin\beta\sin\beta_0}{\cos\beta\cos\beta_0}.
+$$
+
+Here $\beta_0$ is the nominal latitude and $|\beta-\beta_0|\le\theta$. In the range of the threshold, the admissible nominal azimuths are those between
+
+$$
+\max_{0\le\beta\le\theta}\bigl[\Phi(\beta)+\Delta(\beta;0,\theta)\bigr],
+\qquad
+\min_{\lambda-\theta\le\beta\le\lambda+\theta}
+\bigl[\Phi(\beta)-\Delta(\beta;\lambda,\theta)\bigr].
+$$
+
+The lower edge increases with $\theta$ and the upper edge decreases. Their meeting characterizes the supremal common rotation radius for the meridional mounting. In computing distances to the switching curve, signs and the order of the horizontal coordinates may be folded to the nominal wedge. This can only increase the dot product with the fixed nominal axis.
+
+The exact replay gives a robust radius of $0.95340^\circ$ at $\tan\phi=0.40161854$. It divides the two caps' latitude-sine ranges into rational intervals and bounds the dot product with the switching curve on each interval. At radius $0.95341^\circ$, two switching points with latitude sines $0.00420745$ and $0.11033481$ give an upper bound. The first is within the first cap throughout its lower nominal-slope interval. The second is within the second cap throughout its upper nominal-slope interval. Those intervals cover all nominal slopes that give the intended strict depth choices at zero rotation. Thus the optimal radius is strictly between the two certified values.
+
+## Allowing the nominal meridian to change
+
+Keep the angle $\lambda$ between the two registered axes and allow any nominal common orientation. The supremum of robust common rotation angles is then exactly $r=\lambda/2$, between $3.32005^\circ$ and $3.32006^\circ$. Every pair of axis caps with radius $r$ contains the geodesic midpoint of the two nominal axes. At that point the two strict depth choices would require opposite signs of the same switching score. This gives the upper bound.
+
+For a construction set $v=x-y$ on the unit axis sphere in the wedge $x>y>0$, $z>0$. The normalized switching score $F=(ad-b)/s$ is the restriction of the Cartesian polynomial
+
+$$
+F(z,v)=\frac{1-3z^2-3v^2}{2}-zv
++\frac{s}{4}(1-6z^2+2v^2+9z^4+6z^2v^2+v^4).
+$$
+
+Choose the switching point $p$ with $z=1/3$ and $v$ the unique root in $(0.37,0.38)$. Its other horizontal coordinate is determined by $x+y=\sqrt{2(1-z^2)-v^2}$. Let $g=\nabla F(p)-p(p\cdot\nabla F(p))$, and let $n=g/\|g\|$. Take the nominal axes to be
+
+$$
+p_\pm=\cos r\,p\pm\sin r\,n .
+$$
+
+They have separation $\lambda$, and a common spatial rotation sends the original ordered pair of axes to them. The rational replay checks $\|g\|>1$, $|p\cdot\nabla F(p)|<3$, $\|D^2F\|<8$ throughout the relevant caps and their chords to $p$, and $\cot r>16$. The gradient bound uses the unit horizontal tangent to the sphere, on which $v$ changes at rate of magnitude at least one. Both caps stay in the same sign and order wedge because each of their points is within chord distance $2\sin r<1/8$ of $p$.
+
+For a point $q$ in the cap about $p_\pm$ of radius $\theta\le r$, put $h=q-p$. The cap inequality gives
+
+$$
+\pm n\cdot h\ge
+\frac{\cos\theta-\cos r}{\sin r}+\frac{\cot r}{2}\|h\|^2 .
+$$
+
+Taylor's theorem and $p\cdot h=-\|h\|^2/2$ bound the signed score below by
+
+$$
+\pm F(q)\ge
+\|g\|\frac{\cos\theta-\cos r}{\sin r}
++\frac{\|g\|\cot r-|p\cdot\nabla F(p)|-8}{2}\|h\|^2 .
+$$
+
+The quadratic coefficient is positive. At $\theta=r$, the two caps touch the switching curve only at $p$. Every $\theta<r$ therefore preserves the desired strict choices, with the two-leg axis at $p_+$ and the three-leg axis at $p_-$. At $\theta=3^\circ$, the normalized score margin exceeds $0.0053$ on both caps.
+
+## Deciding the gate count from one noisy report
+
+`ARGUED / CERT` For these nominal axes and a common rotation of at most $3^\circ$, two contrasts of a single calibrated five-mean report determine whether two or three gates give the shorter clock. A sufficient absolute error bound is $e\le 0.00012$ on each signed trace. This applies whenever the original five-mean calibration is exact, including the common cutoff at positive zero 79 for the eight hidden pairs.
+
+Use the E/G coordinates $(x,y,z)$ for the mounted unit axis of one spinor and write its imaginary part as $\sqrt{s}(x,y,z)$, with $s=317/405317$ and $w=\sqrt{1-s}$. For that spinor the ideal eight Haar half-differences are $2w\sqrt{s}M(x,y,z)^{\mathsf T}$. Two signed traces, each with error at most $e$, give a half-difference with error at most $e$. The signed class normalization and convex row weights preserve this bound. Thus the report is $W(2w\sqrt{s}M(x,y,z)^{\mathsf T}+\xi)$ with $\|\xi\|_\infty\le e$.
+
+The following two column vectors specify the contrasts in Haar coordinates. For $d_z$, distribute the four masses $(5457725,0,203162,3503042)/9163929$ equally within their respective Haar pairs. For $d_v$, the eight numerators in Haar row order are
+
+$$
+\begin{aligned}
+(&0,-105312088773550000,-12549443688470389,-26870185811519161,\\
+ &7813299977719672,-57009009430328,136975427305250206,0)
+\end{aligned}
+$$
+
+with common denominator $188830482474849489$. Direct multiplication gives $A^{\mathsf T}d_z=A^{\mathsf T}d_v=0$, $M^{\mathsf T}d_z=(0,0,1)^{\mathsf T}$ and $M^{\mathsf T}d_v=(1,-1,0)^{\mathsf T}$. For either vector $d$, solving $W^{\mathsf T}\ell=d$ gives the coefficients $\ell$ to apply to the five means. The contrast gains from the Haar error cube are $1$ and $289577454565939756/188830482474849489<1.534$.
+
+Both gains are minimal for their respective exact linear contrasts. The third column of $M$ is all ones, so an axial contrast has weights summing to one. For the horizontal contrast put $C=[M\ A]^{\mathsf T}$. Solve $(C^{\mathsf T}g)_i=\operatorname{sgn}(d_{v,i})$ on the six nonzero entries of $d_v$. The other two entries of $C^{\mathsf T}g$ are $-70809433462010371/188830482474849489$ and $152845213504649489/188830482474849489$. Hence $\|C^{\mathsf T}g\|_\infty\le1$, and for every exact horizontal contrast $d$, the common value $g^{\mathsf T}Cd=g^{\mathsf T}Cd_v=\|d_v\|_1$ is a lower bound on $\|d\|_1$.
+
+At the tangent point $p$, substitution of $z=1/3$ and $0.37<v<0.38$ gives $1.36<|F_z|<1.39$ and $1.44<|F_v|<1.48$. The squared norm of the spherical gradient there is
+
+$$
+F_z^2+2F_v^2-(zF_z+vF_v)^2
+>1.36^2+2(1.44)^2-(1.39/3+0.38\cdot1.48)^2>2.2^2.
+$$
+
+The cap estimate therefore gives $|F|>2.2\cdot0.0053=0.01166$ at $3^\circ$. Divide the measured contrasts by $2w\sqrt{s}$ to estimate $z$ and $v=x-y$. The errors are bounded by $\delta$ and $1.534\delta$, where $\delta=e/(2w\sqrt{s})<0.00215$. The chord bound $1/8$ gives shifts from $p$ of at most $1/8$ in $z$ and $\sqrt{2}/8$ in $v$. After adding the measurement errors, the true and estimated coordinates lie in $0.20<z<0.47$, $0.18<v<0.57$. On this rectangle the polynomial gives $|F_z|\le 2$ and $|F_v|\le 11/5$ by bounding the absolute monomial contributions of the derivatives. The score error is below
+
+$$
+\bigl(2+(11/5)\cdot1.534\bigr)0.00215=0.01155582<0.01166.
+$$
+
+The sign of the score evaluated at the measured contrasts gives the strict minimum. Since $F=(ad-b)/s$, a positive score selects three gates and a negative score selects two.
+
+For the two designated caps, one linear contrast gives a larger sufficient tolerance. Use $a=(1,-1,1)^{\mathsf T}$ and measure $a^{\mathsf T}(x,y,z)^{\mathsf T}=z+v$. Solve $Cd=(1,-1,1,0,0,0)^{\mathsf T}$ with $d_3=d_8=0$, numbering the eight Haar rows from one. The other six columns form an invertible matrix, and the solution has $\|d\|_1=67303943035317958/42564061274108979<1.582$.
+
+Write $c_\pm=a\cdot p_\pm$ and $\theta=3^\circ$. The largest value of $z+v$ in the three-gate cap is $c_+\cos\theta+\sqrt{3-c_+^2}\sin\theta$. The smallest value in the two-gate cap is $c_-\cos\theta-\sqrt{3-c_-^2}\sin\theta$. Both nominal dot products are positive and $c_+<\sqrt{3}\cos\theta$. The extrema occur on the cap boundaries in the planes spanned by $a$ and the nominal axes.
+
+For a rational enclosure, the defining equation at $p$ brackets $v$ in $(0.37332341,0.37332343)$. The derivative formulas give bounds for the projection of the tangent normal onto $a$ through
+
+$$
+a\cdot n=\frac{F_z+2F_v-(z+v)(zF_z+vF_v)}{\sqrt{F_z^2+2F_v^2-(zF_z+vF_v)^2}},
+\qquad c_\pm=(z+v)\cos r\pm(a\cdot n)\sin r .
+$$
+
+Substitution with outward rational bounds bounds the three-gate cap above by $0.6979$ and the two-gate cap below by $0.7154$. At $e\le0.00030$ the normalized error is $e\|d\|_1/(2w\sqrt{s})<0.0085$. Thus a measured value below $0.70665$ selects three gates, and a value above $0.70665$ selects two throughout the two caps.
+
+## The first error radius at which the reports coincide
+
+`ARGUED / CERT` Let $K_+,K_-$ be the designated $3^\circ$ caps about $p_+,p_-$. The sharp per-trace error radius for ambiguity of a single five-mean report lies in $(0.00032779,0.00032782)$. Equip the axis differences with the quotient norm
+
+$$
+\rho(h)=\min_b\|Mh+Ab\|_\infty .
+$$
+
+The six columns of $[M\ A]$ are independent, so this is a norm. For any pair of axes, equality of the reports occurs when the difference of the two error vectors cancels the signal difference modulo the kernel of $W$. Every vector in $[-2e,2e]^8$ occurs as such a difference. The first collision radius is therefore
+
+$$
+e_* = w\sqrt{s}\min_{q_+\in K_+,\,q_-\in K_-}\rho(q_--q_+).
+$$
+
+For the lower bound, support a contrast $d$ on rows $(2,3,5,6,7)$ in one-based numbering. Fix $d_7=7885029/10^7$ and solve $A^{\mathsf T}d=0$ and $-d_2-d_3+d_5-d_6+d_7=1$. The solution has the indicated signs $(-,-,+,-,+)$ and $\|d\|_1=1$. Set $a=M^{\mathsf T}d$ and $c_\pm=a\cdot p_\pm$. The gap between the minimum and maximum in this direction is
+
+$$
+G=(c_--c_+)\cos(3^\circ)
+-\bigl(\sqrt{\|a\|^2-c_-^2}+\sqrt{\|a\|^2-c_+^2}\bigr)\sin(3^\circ).
+$$
+
+The projection extrema lie on the cap boundaries as in the preceding calculation. The replay encloses $w\sqrt{s}G$ from below by $0.00032779$. For the upper bound take the stereographic coordinates $(618096081221,344254339166)/10^{12}$ and $(621965902290,335743087588)/10^{12}$ in the order $K_+,K_-$. The inverse map is $(u,v)\mapsto(2u,2v,1-u^2-v^2)/(1+u^2+v^2)$. Direct rational bounds put each axis inside its cap. For this pair use the kernel shift $b=(365360758,-7169572380,-657119806)/10^{17}$. Then $w\sqrt{s}\|M(q_--q_+)+Ab\|_\infty<0.00032782$, and the two errors can be chosen as opposite halves of the shifted signal difference.
+
+The minimization has the same value over the convex hulls of the two caps. Each hull is the unit ball truncated by its cap plane. Norm duality gives a direction $a=M^{\mathsf T}d$ with $A^{\mathsf T}d=0$ and $\|d\|_1\le1$ supporting a minimizing difference of the convex hulls. Its gap is at least $G>0.01$ since the displayed contrast has the same extrema on the hulls. Each row of $M$ has norm below two, so $\|a\|\le2$. A direction parallel to either cap center has gap at most $2(\cos 3^\circ-\cos(\lambda-3^\circ))$, which is below $2(1-\cos 4^\circ)<0.01$ since $\lambda<7^\circ$. In any nonparallel direction, an extremum on a truncated unit ball has norm one. A point of norm strictly below one can move within the cap plane to improve the linear functional. Thus both supporting points in a minimizing convex pair belong to the original spherical caps.
+
+The five-row contrast family gives an exact specification of the sharp radius. Let $d(t)$ solve the same constraints on $I=(2,3,5,6,7)$ with $d_7=t$, and let $G(t)$ be the gap above for $a(t)=M^{\mathsf T}d(t)$. There is a unique root $t_*$ of $G'(t)=0$ in $(0.7885029,0.7885030)$. The signs of the derivatives at the endpoints follow from the two explicit cap extremizers. Strict concavity on this interval follows because the projected vectors $a(t)$ and $a'(t)$ in the plane perpendicular to $p_+$ are linearly independent. The norm of this affine projection has strictly positive second derivative. The other projected norm is convex, and both norms enter $G$ with a negative coefficient.
+
+At $t_*$ let $h$ be the difference of the two extremizing axes and $\sigma=(-1,-1,1,-1,1)^{\mathsf T}$. Then $G'(t_*)=d'(t_*)^{\mathsf T}Mh=0$. On the five selected rows, $d'_I$ spans the left nullspace of the rank-four matrix $[A_I\ \sigma]$. Hence there is a kernel shift with $(Mh+Ab)_I=\sigma G(t_*)$. The scalar on the right follows by pairing with the unit-gain contrast $d(t_*)$. Solving for $b$ on rows $(2,3,5)$ and enclosing it throughout the root interval gives $|(Mh+Ab)_j|<G(t_*)$ on each of the remaining three rows outside $I$. This constructs a matching collision at the lower bound and proves $e_*=w\sqrt{s}\,G(t_*)$.
+
 ## A relative error bound at large cutoffs
 
 Choose one distinct visible representative of each of the eight Haar rows and use its empirical conditional mean. Suppose the complete twelve-sign frequencies have relative errors at most $\epsilon\le1/2$. The exact native completion sets for an outer row are $(2\sigma,0,0)$, $(0,0,2)$, and two copies of $(\sigma,\tau,1)$. For an inner row they are two copies of $(\sigma,\tau,1)$, together with $(0,\tau,1)$ and $(0,0,1)$. These identities hold for all eight representatives of each target in each hidden pair.
