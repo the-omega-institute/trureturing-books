@@ -1,6 +1,6 @@
 # I.4.1.1 Exact Endpoints for Complete Eleven-Sector Matching Blocks
 
-This table preserves the original Gamma lower endpoint $L_p$ and arithmetic norm upper endpoint $C_p$ for every complete matching block with $2\le p\le1168$, including the complete rounding-error-row improvements at $p=2,3$, the Hermitian diagonal refinement for $785\le p\le848$, and the complete residue rows for $849\le p\le864$, and the least integer residue ceilings for $865\le p\le880$, the sign-guarded quartic norm test for $881\le p\le896$, complete chord residue rows with staged square roots for $897\le p\le912$, and positive-diagonal weighted Schur bounds for $913\le p\le928$, and exact shifted-weight updates for $929\le p\le944$, and two exact Schur updates for $945\le p\le960$, and the original unweighted target test for $961\le p\le1168$. Every number is an exact rational. These are manual integer certificates, not Lean verification.
+This table preserves the original Gamma lower endpoint $L_p$ and arithmetic norm upper endpoint $C_p$ for every complete matching block with $2\le p\le1200$, including the complete rounding-error-row improvements at $p=2,3$, the Hermitian diagonal refinement for $785\le p\le848$, and the complete residue rows for $849\le p\le864$, and the least integer residue ceilings for $865\le p\le880$, the sign-guarded quartic norm test for $881\le p\le896$, complete chord residue rows with staged square roots for $897\le p\le912$, and positive-diagonal weighted Schur bounds for $913\le p\le928$, and exact shifted-weight updates for $929\le p\le944$, and two exact Schur updates for $945\le p\le960$, and the original unweighted target test for $961\le p\le1200$. Every number is an exact rational. These are manual integer certificates, not Lean verification.
 
 Each block has dimension $5632$, retaining the length-ten interval, all $322$ signed arithmetic terms, three primitive corrections, zero extension at both endpoints and ordered matrix products. Each $L_p$ retains the complete positive Gamma head and logarithmic tail; each $C_p$ uses complete rounded fourth-power row bounds and neighboring integer-square comparisons. See the [complete mixed lower bounds](appendix-b-cm-eleven-sector.md) for the proof, integer-width conditions and weighted form domain.
 
@@ -651,14 +651,6 @@ The [original sources and complete receipts for $1153\le p\le1168$](https://gith
 | $1163$ | $43428578023/1000000000$ | $2718075/262144$ | $1164$ | $21715148487/500000000$ | $10921775/1048576$ |
 | $1165$ | $868640289/20000000$ | $5526039/524288$ | $1166$ | $43433730451/1000000000$ | $10661877/1048576$ |
 | $1167$ | $21717722491/500000000$ | $5524409/524288$ | $1168$ | $10859289511/250000000$ | $2706415/262144$ |
-
-
-## New exact endpoints for $1169\le p\le1184$
-
-The complete matching table extends the same manual certificate format through $p=1184$. Every entry is rational; $L_p$ is the complete Gamma lower endpoint and $C_p$ bounds the block norm. The sixteen receipts retain the signed terms, primitive corrections, ordered products and one crossing debit, and are tracked with the reviewed R294 checkpoint in [Issue #8670](https://github.com/the-omega-institute/trureturing-books/issues/8670). This is manual evidence, not a new Lean theorem.
-
-| $p$ | $L_p$ | $C_p$ | $p$ | $L_p$ | $C_p$ |
-| ---: | ---: | ---: | ---: | ---: | ---: |
 | $1169$ | $43438869641/1000000000$ | $10945291/1048576$ | $1170$ | $43440579773/1000000000$ | $5544975/524288$ |
 | $1171$ | $8688457689/200000000$ | $11100087/1048576$ | $1172$ | $21721997829/500000000$ | $2711657/262144$ |
 | $1173$ | $8689140283/200000000$ | $10982793/1048576$ | $1174$ | $21723702859/500000000$ | $11001541/1048576$ |
@@ -667,3 +659,15 @@ The complete matching table extends the same manual certificate format through $
 | $1179$ | $43455905519/1000000000$ | $5366407/524288$ | $1180$ | $43457601153/1000000000$ | $11209105/1048576$ |
 | $1181$ | $869185907/20000000$ | $10859027/1048576$ | $1182$ | $21730494057/500000000$ | $11067751/1048576$ |
 | $1183$ | $21731339723/500000000$ | $2717525/262144$ | $1184$ | $43464369349/1000000000$ | $5394575/524288$ |
+| $1185$ | $1738642313/40000000$ | $10906039/1048576$ | $1186$ | $43467744877/1000000000$ | $11040297/1048576$ |
+| $1187$ | $43469430507/1000000000$ | $10778451/1048576$ | $1188$ | $43471114717/1000000000$ | $5420819/524288$ |
+| $1189$ | $43472797511/1000000000$ | $5442537/524288$ | $1190$ | $4347447889/100000000$ | $11066065/1048576$ |
+| $1191$ | $5434519857/125000000$ | $11110707/1048576$ | $1192$ | $43477837413/1000000000$ | $10822741/1048576$ |
+| $1193$ | $21739757281/500000000$ | $11055531/1048576$ | $1194$ | $21740595153/500000000$ | $2708203/262144$ |
+| $1195$ | $21741432323/500000000$ | $11089405/1048576$ | $1196$ | $43484537587/1000000000$ | $5480349/524288$ |
+| $1197$ | $43486209129/1000000000$ | $5757773/524288$ | $1198$ | $1739515171/40000000$ | $1396411/131072$ |
+| $1199$ | $10872387007/250000000$ | $5559173/524288$ | $1200$ | $43491215389/1000000000$ | $10748387/1048576$ |
+
+## New exact endpoints for $1169\le p\le1184$
+
+The [original sources and complete receipts for $1169\le p\le1184$](https://github.com/the-omega-institute/trureturing-experiments/tree/0e19c9a457baa9a820e37f98f830774800f90d01/experiments/cm-eleven-sector/p1169-1184) retain the full manual symmetry-moment and box-relaxation argument. The [sources and complete receipts for $1185\le p\le1200$](https://github.com/the-omega-institute/trureturing-experiments/tree/7168d7998da80bbfa371b1363a9a5848c68d6084/experiments/cm-eleven-sector/p1185-1200) retain the same original unweighted target test and paired, diagonal-weighted and positive-affine suppliers. The table above keeps every original $L_p,C_p$ from both intervals. Full Gamma tails, signed terms, primitive corrections, ordered endpoint products, integer/sign/equality guards, the weighted form domain and one crossing debit remain intact. Native production covers every row; independent integer checks sample matrix entries. These are manual certificates, without new Lean verification or a second complete native replay.
