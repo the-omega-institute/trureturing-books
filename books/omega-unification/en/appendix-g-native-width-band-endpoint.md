@@ -916,7 +916,7 @@ $$
 \lesssim d\eta^{1/10}\longrightarrow0,\qquad
 \frac dB Z(B^{4/3},B^{4/3})=d=1.
 $$
-This actual-zeta sequence disproves the asserted angle-uniform $E$-only equivalence. The bounded-angle matching law and the general-angle sandwich remain valid. The exact angle-uniform replacement outside the low-noise and cube-root ranges remains open. The sector theorem below closes the all-radius question in a nearly coincident sector.
+This actual-zeta sequence disproves the asserted angle-uniform $E$-only equivalence. The bounded-angle matching law and the general-angle sandwich remain valid. At the fixed radius $E=B^{4/3}$, the [angle-dependence theorem](appendix-g-native-endpoint-angle-transition.md#ou-native-endpoint-angle-rate) gives the exact replacement when $D=w=g$ and $a_X\lesssim\rho^{10/9}$, where $\rho=g^3/B$ and $a_X=B/g$. The angle-uniform law at general radii outside the proved low-noise, cube-root and nearly coincident sectors remains open. The sector theorem below closes the all-radius question in a nearly coincident sector.
 
 ### All noise radii for nearly coincident planes {#ou-native-two-width-endpoint-small-angle}
 
