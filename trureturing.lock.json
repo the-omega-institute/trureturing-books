@@ -28336,6 +28336,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/RationalRecoilPhase.phase_distance_max": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/RationalRecoilPhase",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.RationalRecoilPhase.phase_distance_max",
+      "kind": "theorem",
+      "statement_id": "sha256:90e8c12fe5a5474599a4dc28fbc51856b4344ec29c9f91ad73db0704eb679cf9",
+      "line": 66,
+      "signature": "theorem phase_distance_max (p q : ℤ) (hq : 0 < q) (hcop : IsCoprime p q) : let sample : ℤ → ℤ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/ResonantCommutator.tendsto_commutator_entry": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ResonantCommutator",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ResonantCommutator.tendsto_commutator_entry",
