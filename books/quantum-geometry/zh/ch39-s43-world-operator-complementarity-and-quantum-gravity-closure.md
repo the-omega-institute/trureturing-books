@@ -257,6 +257,10 @@
 
    沿非零的 $a$ 选取第三个 Bloch 轴。若 $a=0$，第三轴可任取。记 $w=|a|$，则统一的线性单比特映射把 $(x,y,z)$ 送到 $(cx-wy,wx+cy,cz)$。Lean 验证了它保持迹，并且完全正当且仅当 $-1/3\le c\le1$ 且 $4w^2\le(1-c)(1+3c)$。例如 $c=0$ 时，$w=1/2$ 恰在边界，$w=3/5$ 仍把 Bloch 球映入自身，但其归一化 Choi 矩阵有特征值 $-1/20$。 [冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/SkewPhaseChannel.skewMap_spec) · [六组有理复算](https://github.com/the-omega-institute/trureturing-experiments/blob/034348ffe944299c6f7ac8ea787ea890588e8bdd/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
 
+   两个原胞即使各自测得同一个斜相位信道，也还需指定同次运行中两个误差标签的联合分布。这里取一个预制单态，两边先施加泡利门，再施加同一个固定旋转。令 $d=\sqrt{c^2+w^2}$，边缘概率均为 $(1+c+2d,1-c,1-c,1+c-2d)/4$（按 $I,X,Y,Z$ 排列）。各向同性输出的关联张量为 $-tI_3$ 时，在所有满足边缘条件的联合分布中，可达参数恰为 $\max(-1/3,2d-1)\le t\le1$。[固定泡利边缘下的冻结定理](lean:D5/S3/Quantum/AURICOmega/HopfTransport/WernerPauliCoupling.exists_hopfWernerTensor_iff)
+
+   在上面的有理三角形中 $d=7/15$，所以最小的 $t$ 是 $-1/15$。同一单胞信道允许 $t=0$ 的完全混合输出，也允许 $t=3/4$。后一组用 $A_0=-X,A_1=-Y$、$B_{0,1}=(3X\pm4Y)/5$ 测得 CHSH 值 $21/10$，超过界 $2$。各分支只施加局域幺正门，可分输入保持可分。共享单态的制备和联合分布的选择都是这套两胞模型的输入。[两胞精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f01b3a08cf0f927adc04a15ed09303f39524d7ab/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md#同一单胞信道的两胞-bell-读数)
+
    [@thm-ch34-vacuum-ppwave-weyl-focusing-and-diamond-volume] 的真空平面波提供可区分的对照。对书中的 Brinkmann 度规，取波幅 $A=3/7$，沿 $u,x$ 边长为 $2/5,5/6$ 的定向矩形平行移动，得到零方向旋转，系数为 $s=A(2/5)(5/6)=1/7$。把波幅换成 $-3/7$，系数变为 $-1/7$，平直情形 $A=0$ 给出恒等输运。模型还需从世界算符的网络数据给出一条边规则，在同一取向约定下重现这三种读数。 [有理闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/7d4944ab66d7c02c05ac657fead5b417bb08b12b/experiments/quantum-geometry/world-operator-loop-holonomy)。
 
    若闭路输运只保留洛伦兹共轭类，屏幕半转就会互换上述正负系数。有理洛伦兹助推还能把非零零旋转共轭到一列趋向恒等变换的矩阵。因此，任何连续的共轭不变标量在这一族闭路上都读取平直值。标定观察者的单位时钟向量 $T$ 和有向屏幕轴 $X$ 后，$g(X,(H-I)T)$ 才记录这一方向的有符号分量。这里 $H$ 是同一基点的闭路输运。候选边规则还须在两个端点独立换框时保持协变。 [带标架的闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/14ce1d41e7a9b8e83a7eb87d82bec1043808bd4b/experiments/quantum-geometry/world-operator-holonomy-markings)。
