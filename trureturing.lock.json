@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "650f456db11550be5a5aaf6c4613a1446856a56d",
-  "pinned_at": "2026-12-07T08:02:55Z",
+  "commit": "40a9a37029b0249446af2c9b4ca589b90a648cf1",
+  "pinned_at": "2026-12-07T07:41:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14860,6 +14860,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/RestCutMoment.strictly_decreasing_moment": {
+      "module": "D5/S3/Geometry/Lorentz/RestCutMoment",
+      "name": "D5.S3.Geometry.Lorentz.RestCutMoment.strictly_decreasing_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:ce86652cf003827ee22d0e8f2026403a48c84275f10e4f193e3916117651d60a",
+      "line": 58,
+      "signature": "theorem strictly_decreasing_moment (p : Doublet) {s t : ℝ} (h11 : 0 < p.mass11) (hdet : 0 < radialDet p 0) (hc1 : 0 < p.rate1) (hc2 : 0 < p.rate2) (hK : commutatorEntry p ≠ 0) (hs : 0 ≤ s) (hst : s < t) : 0 < normalizedMoment p t ∧ normalizedMoment p t < normalizedMoment p s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/SL2CLorentzCover4D.lorentzOfSL2C_boostZ": {
       "module": "D5/S3/Geometry/Lorentz/SL2CLorentzCover4D",
       "name": "D5.S3.Geometry.Lorentz.SL2CLorentzCover4D.lorentzOfSL2C_boostZ",
@@ -28240,6 +28253,32 @@
       "statement_id": "sha256:47423ebdd8156af8a02f379a4bb88701de4e21cba48fcc9edd4c1506485f477b",
       "line": 380,
       "signature": "theorem gap_tendsto_zero (rho : ℝ) (hr : 0 < rho) (hr1 : rho < 1) : Filter.Tendsto (gap rho) Filter.atTop (nhds 0)"
+    },
+    "D5/S3/Quantum/Dynamics/TwoPulseOrder.fixed_area_optimum": {
+      "module": "D5/S3/Quantum/Dynamics/TwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.TwoPulseOrder.fixed_area_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:f40f1c317ea9bba59c919543fdac7763a54bf9147a0625a25bbf5d64341d98e0",
+      "line": 372,
+      "signature": "theorem fixed_area_optimum {u : ℍ[ℝ]} (hu : normSq u.im = 1) (α β : ℝ) : let area",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/TwoPulseOrder.order_geometry": {
+      "module": "D5/S3/Quantum/Dynamics/TwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.TwoPulseOrder.order_geometry",
+      "kind": "theorem",
+      "statement_id": "sha256:f40f1c317ea9bba59c919543fdac7763a54bf9147a0625a25bbf5d64341d98e0",
+      "line": 229,
+      "signature": "theorem order_geometry {u v : ℍ[ℝ]} (hu : normSq u.im = 1) (hv : normSq v.im = 1) (α β : ℝ) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal": {
       "module": "D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal",
