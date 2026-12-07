@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "25a71ef158d84f5c3d96573a994f52176c682991",
-  "pinned_at": "2026-12-07T19:39:13Z",
+  "commit": "a264eaaf2bfd0b7705bbe53d141443415a314ae3",
+  "pinned_at": "2026-12-07T20:24:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2110,14 +2110,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWideGapComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWideGapComparison.gap_strictAntiOn_near_one",
       "kind": "theorem",
-      "statement_id": "sha256:70999fe5f85d8e06affa849fb846d3eee915dfbcfad638f37e8954f386301ebc",
-      "line": 950,
-      "signature": "theorem gap_strictAntiOn_near_one : let profile",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:008559715f059493384c8c753a977b9d1c886e4af695a852d8db74e576bc249c",
+      "line": 979,
+      "signature": "theorem gap_strictAntiOn_near_one : let profile"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.eventually_unique_higher_truncated_gap_root": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement",
@@ -20329,6 +20324,19 @@
       "statement_id": "sha256:1e9181a8a5164d060f151be0699600090a4449c7b1a4212d00852fc68432ab3f",
       "line": 171,
       "signature": "theorem minimum_bell_weight_negativity (P : Law) (i : Fin 4) (hmax : ∀ j, P.weights j ≤ P.weights i) : let negativity (Q : Law)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration.fixed_readout_sharp": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.fixed_readout_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:c510158708671001ef1d06c047ef7e395853bf71ba09f68af8d56bba94c8befd",
+      "line": 281,
+      "signature": "theorem fixed_readout_sharp (δ : ℝ) (hδ : 0 ≤ δ) : let largest",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
