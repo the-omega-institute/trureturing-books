@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "929dbebb41332990fea44e82b8d55a46e6e56a4d",
-  "pinned_at": "2026-12-07T00:22:19Z",
+  "commit": "e908ee60bd7ae8aa1d5f7f3113c46d704d0006b9",
+  "pinned_at": "2026-12-07T00:26:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1844,6 +1844,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic",
+      "kind": "theorem",
+      "statement_id": "sha256:f8d3f093527ea2180e1d7f582ab96790cb698883dbf3cdd275e8b21628b09cfe",
+      "line": 269,
+      "signature": "theorem original_minimizer_sharp_quadratic (z : ℝ → ℝ × ℝ) (hz : ∀ t ∈ Ioc (0 : ℝ) 1, z t ∈ legalRatios ∧ IsMinOn (fun p : ℝ × ℝ => threeDesignCost t p.1 p.2) legalRatios (z t)) : let q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold.original_cost_threshold": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingRatioThreshold.original_cost_threshold",
@@ -1869,14 +1882,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingSlope",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingSlope.original_minimizer_sharp_slope",
       "kind": "theorem",
-      "statement_id": "sha256:1f486a187f29dedd5ec823d73eab619ca4f497081824b3fca2e8b0f9cc547acc",
-      "line": 207,
-      "signature": "theorem original_minimizer_sharp_slope (z : ℝ → ℝ × ℝ) (hz : ∀ t ∈ Ioc (0 : ℝ) 1, z t ∈ legalRatios ∧ IsMinOn (fun p : ℝ × ℝ => threeDesignCost t p.1 p.2) legalRatios (z t)) : let q",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:d74015236a935857bf51b25eaddfec5a200465aedd74639ecdf49bf7c046d387",
+      "line": 209,
+      "signature": "theorem original_minimizer_sharp_slope (z : ℝ → ℝ × ℝ) (hz : ∀ t ∈ Ioc (0 : ℝ) 1, z t ∈ legalRatios ∧ IsMinOn (fun p : ℝ × ℝ => threeDesignCost t p.1 p.2) legalRatios (z t)) : let q"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.eventually_lower_of_bounded_polynomial": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
