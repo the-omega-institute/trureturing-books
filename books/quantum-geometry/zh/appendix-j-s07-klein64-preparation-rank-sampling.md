@@ -433,7 +433,7 @@ $C^2$ 是整数，故 $C$ 也是整数。若奇素数 $\ell\equiv3\pmod 4$ 整�
 
 相干整数的判据遍历了所有高度。若固定一个高度，分子中的这类素因子仍可逐个去掉。
 
-::: {.theorem #thm-ch39-klein64-numerator-matrix-height title="去掉保留率分子因子时保持精确矩阵高度" status="written-proof" proof="pf-ch39-klein64-numerator-matrix-height" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/4ea293cb64e95e1488cffada95ab3b104c3ef127" source="numerator-bad-factor-reduction.md, Removing inert and ramified numerator factors at every matrix height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1621"}
+::: {.theorem #thm-ch39-klein64-numerator-matrix-height title="去掉保留率分子因子时保持精确矩阵高度" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64BadNumeratorHeight.numerator_height_equivalence"}
 设 $0<p/q\le1$ 已约分，且 $p=ba$，$\gcd(b,q)=1$。设 $b$ 的素因子只有 $2$ 与模 $4$ 余 $3$ 的惯性素数。对任意固定的正整数 $M$，映射 $(X',Z)\mapsto(bX',Z)$ 将保留率 $a/q$ 下最小偶载荷为二、最小矩阵条目分母恰为 $M$ 的有理输出，双射到保留率 $p/q$ 下的对应集合。开椭圆与闭椭圆分别成立。映射逐点固定纵轴，也固定闭椭圆所含的两极。
 :::
 
