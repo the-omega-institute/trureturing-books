@@ -10,13 +10,15 @@ In [Chapter 7](ch07-geometric-time-and-speed-limits.md), we uncovered the dualit
 
 Place these two faces of time side by side, however, and Loschmidt's classic reversibility paradox confronts us immediately: **if the underlying unitary rotation $U(t) = \exp((-it/\hbar)H_{\mathrm{op}})$ is $100\%$ reversible — reversed without residue by turning through the opposite angle $R(-\theta) = R(\theta)^\dagger$ — why do macroscopic experience and observer memory obey an unyielding, one-way thermodynamic arrow of time? Why can we remember yesterday but never tomorrow?**
 
-Closing Part II (*Unfolding Wings — From Line to Plane*), this chapter settles the information-theoretic and thermodynamic ledger of flattening a two-dimensional area into a one-dimensional line through eight formal results verified in the Lean 4 kernel:
+Closing Part II (*Unfolding Wings — From Line to Plane*), this chapter settles the information-theoretic and thermodynamic ledger of flattening a two-dimensional area into a one-dimensional line through the following formal results verified in the Lean 4 kernel.
 
 1. **Unitary rotation produces zero entropy; only basis pinching of off-diagonal area produces entropy**: Across any unitary rotation $U$ followed by computational-basis diagonal pinching $\Pi$, the system von Neumann entropy production $\Delta S_{\mathrm{pinch}} = S(\Pi(U\rho U^*)) - S(\rho)$ equals the exact quantum relative entropy of deleted coherence $D(U\rho U^* \,\|\, \Pi(U\rho U^*)) \ge 0$;
 2. **No physical process makes two states more distinguishable**: for every completely positive, trace-preserving finite-dimensional quantum channel $\Phi$, $D(\Phi\rho \,\|\, \Phi\sigma) \le D(\rho \,\|\, \sigma)$ (the data processing inequality); unitary processes attain equality, which is why they are reversible;
 3. **Flattening a $1$-bit orthogonal area produces $\ln 2$ nats of system entropy, kept cleanly distinct from non-unital Landauer reset**: Pinching a $d$-dimensional $Z$-record state in a mutually unbiased $X$-basis (a unital operation) drives it straight to the maximally mixed center $I_d/d$ at relative-entropy and von Neumann entropy-increase cost $\ln d - S(\rho)$ ($\ln 2 \approx 0.6931\text{ nats} = 1\text{ bit}$ for a pure qubit); how a subsequent non-unital reset step expels that system mixture into an external thermal bath is isolated in the thermodynamic literature notes [@rem-landauer-stage-b-statement-literature] and [@rem-landauer-thermodynamic-bridge-literature];
 4. **Not even the observer is exempt**: Under the specified conjugated-overlap reversal protocol and restricted access, if the other copies are unimodular, the surviving overlap differs from $1$, and the selected $\rho_{ij} \neq 0$, that surviving copy blocks restoration of that selected coherence entry;
 5. **Monotonicity of additive generation on prime-exponent ledgers**: On finitely supported natural-number prime-exponent ledgers, every nonzero additive generation step strictly increases logarithmic ledger length, ruling out return to an earlier ledger state by subsequent nonnegative generation steps alone.
+
+With one bath qubit, we also determine the full heat range and the separability boundary of the joint states at minimum heat. See [the one-qubit bath model](#sec-qubit-bath-optimality).
 
 ::: {.figure src="ch08-overview"}
 **Figure 8.** The chapter at a glance. Panel I: the amber arrow $\lvert +\rangle$ is pinched, its magenta sideways part is removed and it shrinks to the cyan point at the centre, while the entropy column rises from $0$ to $\ln 2$. Panel II: two pairs of grey columns, the system's entropy $S$ on the left of each pair and the heat paid $\beta Q$ on the right; after the pinch of stage A, $S$ is at $\ln 2$ and the heat is $0$; after the reset of stage B, $S$ is back to $0$ and the heat has risen to $\ln 2$, just touching the line marked “floor”. The heat step is a literature result, and equality is an ideal limit ([@rem-landauer-stage-b-statement-literature]). Panel III: under the conjugated-overlap reversal protocol specified in this section, the system is linked to five environment copies; four are rewound (cyan), and the one left over, $k$, is magenta. The other copies satisfy $|c_l| = 1$ ($l \neq k$), with $c_k \neq 1$ and $\rho_{01} \neq 0$, so the rewind gives only $c_k\rho_{01} \neq \rho_{01}$.
@@ -276,6 +278,44 @@ Every row satisfies $\beta Q = -\Delta S_{\mathrm{sys}} + I + D$ and the Landaue
 ::: {.viz src="erasure-ledger" preset="bath" height="500"}
 **One reservoir qubit: the extra is D.** The arrow is first pinched to the centre, then swapped with a bath qubit at p = 0.9: it climbs back only to height 0.8, an entropy decrease of 0.368; the heat paid is 0.879, above the “floor” line by the hatched piece of 0.511, the D by which the bath qubit in the small disc is pushed from its equilibrium (the open ring) to the centre. Dragging the population p reproduces the table above row by row ([@cor-landauer-bound-saturation]).
 :::
+
+### Which joint states minimize heat with a single bath qubit? {#sec-qubit-bath-optimality}
+
+The preceding SWAP takes the system as far from the maximally mixed state as this bath permits. At a smaller target bias, a rotation between $\lvert01\rangle$ and $\lvert10\rangle$ transfers only part of the bath's initial bias. The amount transferred fixes the lowest possible heat. The two qubits can still share coherence at that minimum.
+
+::: {.theorem #thm-qubit-bath-heat-interval title="The Attained Heat Interval for a One-Qubit Bath" lean="D5/S3/Quantum/Decoherence/QubitBathHeatOptimality.unitary_heat_iff"}
+Use system–bath basis order $00,01,10,11$. The initial state is $I_2/2\otimes\tau(r)$, with $\tau(r)=\operatorname{diag}((1+r)/2,(1-r)/2)$ and $0\le r\le1$. A joint unitary must leave the system in $\tau(s)$, with $0\le s\le r$. Let $Q$ be the increase in bath energy for the Hamiltonian $\operatorname{diag}(0,\Delta)$, where $\Delta>0$. The possible heat values form the entire closed interval
+$$
+   \left[\frac{\Delta s}{2},\,\Delta\left(r-\frac{s}{2}\right)\right].
+$$
+:::
+
+::: proof
+The joint spectrum has the two eigenvalues $(1+r)/4$ and $(1-r)/4$, each twice. Write the output as $(1-r)I_4/4+(r/2)P$ with a rank-two orthogonal projection $P$. If $a,b,c,d$ are its four diagonal entries and $t$ is the final bath bias measured in the energy basis, then $s+t=r(a-d)$ and $s-t=r(b-c)$. Each entry is between zero and one. This gives $s-r\le t\le r-s$.
+
+Conversely, when $r>0$, take $P$ to project onto two orthogonal unit vectors, one in the span of $\lvert00\rangle,\lvert11\rangle$ and the other in the span of $\lvert01\rangle,\lvert10\rangle$. Choose their squared first amplitudes as $(1+(s+t)/r)/2$ and $(1+(s-t)/r)/2$. Both marginals are diagonal because each superposition connects strings that differ in both bits. The resulting system and bath biases are $s$ and $t$. Each such projection is a unitary image of the initial high eigenspace. Finally, $Q=\Delta(r-t)/2$. At $r=0$ the unique joint state is $I_4/4$.
+:::
+
+::: {.theorem #thm-qubit-bath-optimal-entanglement title="All Minimum-Heat Outputs and Their Entanglement Boundary" lean="D5/S3/Quantum/Decoherence/QubitBathHeatOptimality.minimum_heat_output_iff D5/S3/Quantum/Decoherence/QubitBathHeatOptimality.minimum_heat_separable_iff"}
+At $r=0$ the unique output is $I_4/4$. For $r>0$, at the minimum $Q=\Delta s/2$, the joint outputs are exactly
+$$
+  \frac{1-r}{4}I_4+
+  \frac r2\bigl(\lvert00\rangle\langle00\rvert+
+     \lvert v_\theta\rangle\langle v_\theta\rvert\bigr),\qquad
+  \lvert v_\theta\rangle=
+     \sqrt{\frac{s}{r}}\lvert01\rangle+
+     e^{i\theta}\sqrt{1-\frac{s}{r}}\lvert10\rangle .
+$$
+Every minimum-heat output at the same $r,s$ is entangled if $4s(r-s)>1-r^2$. Every output in this family is separable if $4s(r-s)\le1-r^2$, including the equality case. At $s=0$ or $s=r$ the phase drops out and the output is a product.
+:::
+
+::: proof
+At the lowest heat $t=r-s$, so $a=1$ and $d=0$. A projection with these entries fixes $\lvert00\rangle$ and annihilates $\lvert11\rangle$. Its restriction to the other two basis vectors is a rank-one projection, with first squared amplitude $s/r$. This gives the displayed family, and its marginals give the required heat.
+
+The lone off-diagonal pair has squared magnitude $s(r-s)/4$. The partial transpose of the bath moves it into the $00$–$11$ block, whose diagonal product is $(1-r^2)/16$. A negative determinant gives a negative eigenvalue and rules out separability. When the determinant is nonnegative, the same off-diagonal entry can be produced by a product vector averaged over four common local phases. The missing diagonal weights are nonnegative because both relevant $2\times2$ blocks have nonnegative determinant. Adding them as coordinate product states proves separability.
+:::
+
+For the bath with ground population $p=0.9$, the bias is $r=4/5$. A target $s=2/5$ can be reached with heat anywhere from $\Delta/5$ to $3\Delta/5$. All outputs attaining $\Delta/5$ are entangled, while the full SWAP at $s=r$ ends in a product. The two results concern bath energy for arbitrary joint unitaries. With a system Hamiltonian of the same gap, an energy-conserving rotation of the one-excitation subspace realizes the minimum-heat family.
 
 ## 8.3 Observer Memory and the Arrow of Time: Why "Remembering the Past" Must Consume Free Energy {#sec-observer-memory-time-arrow}
 

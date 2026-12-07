@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a264eaaf2bfd0b7705bbe53d141443415a314ae3",
-  "pinned_at": "2026-12-07T20:52:20Z",
+  "commit": "7f1ce9871bfe2e97d319837a9d9bc2ebbe4587b6",
+  "pinned_at": "2026-12-07T21:21:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -10403,6 +10403,19 @@
       "statement_id": "sha256:adb4fb52ed7fa57de6357a390919be6a4b58a14a3de4e5c6f1b91b4050a29b4d",
       "line": 245,
       "signature": "theorem window_separation (w : Window) (p : Phase) : ProfileLaw w p (readings w p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/IntegerPhaseReadoutStability.sharp_inverse_bound": {
+      "module": "D5/S3/Geometry/AngularReadouts/IntegerPhaseReadoutStability",
+      "name": "D5.S3.Geometry.AngularReadouts.IntegerPhaseReadoutStability.sharp_inverse_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:15a5030cb4d959fd2422ddcb0135efd827a9d3695e8e59381ac0465064592482",
+      "line": 95,
+      "signature": "theorem sharp_inverse_bound [DecidableEq ι] (A B : Matrix ι ι ℤ) (hBA : B * A = 1) : IsLeast {C : ℝ | 0 ≤ C ∧ ∀ x y, dist x y ≤ C * dist (readout A x) (readout A y)} (maxRowSum B) ∧ (Nonempty ι → ∀ (y : ι → UnitAddCircle) (t : ℝ), 0 < t → t ≤ 1 / (2 * max 1 (maxRowSum B)) → ∃ x, dist (readout A x) (readout A y) = t ∧ dist x y = maxRowSum B * t)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -28878,6 +28891,45 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Decoherence/QubitBathHeatOptimality.minimum_heat_output_iff": {
+      "module": "D5/S3/Quantum/Decoherence/QubitBathHeatOptimality",
+      "name": "QubitBathHeatOptimality.minimum_heat_output_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0969d7f4430f7c500cf28161d58a2dcdfd0d168006e6b1764f1bae8e7e8008cf",
+      "line": 327,
+      "signature": "theorem minimum_heat_output_iff {r s Δ : ℝ} (hΔ : Δ ≠ 0) (ρ : TwoQubits) : ((∃ U : unitary TwoQubits, conjStarAlgAut ℂ _ U (supportedInput r) = ρ) ∧ partialTraceRight ρ = biasedQubit s ∧ bathHeat Δ r ρ = Δ * s / 2) ↔ ∃ w : ℂ, normSq w = s * (r - s) / 4 ∧ ρ = minimumHeatState r s w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/QubitBathHeatOptimality.minimum_heat_separable_iff": {
+      "module": "D5/S3/Quantum/Decoherence/QubitBathHeatOptimality",
+      "name": "QubitBathHeatOptimality.minimum_heat_separable_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0969d7f4430f7c500cf28161d58a2dcdfd0d168006e6b1764f1bae8e7e8008cf",
+      "line": 473,
+      "signature": "theorem minimum_heat_separable_iff {r s : ℝ} {w : ℂ} (hw : normSq w = s * (r - s) / 4) : (separableCone (minimumHeatState r s w) ↔ (partialTranspose (minimumHeatState r s w)).PosSemidef) ∧ ((partialTranspose (minimumHeatState r s w)).PosSemidef ↔ 4 * s * (r - s) ≤ 1 - r ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/QubitBathHeatOptimality.unitary_heat_iff": {
+      "module": "D5/S3/Quantum/Decoherence/QubitBathHeatOptimality",
+      "name": "QubitBathHeatOptimality.unitary_heat_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0969d7f4430f7c500cf28161d58a2dcdfd0d168006e6b1764f1bae8e7e8008cf",
+      "line": 155,
+      "signature": "theorem unitary_heat_iff {r s Δ : ℝ} (hr : 0 ≤ r) (hΔ : 0 < Δ) (Q : ℝ) : (∃ U : unitary TwoQubits, partialTraceRight (conjStarAlgAut ℂ _ U (supportedInput r)) = biasedQubit s ∧ bathHeat Δ r (conjStarAlgAut ℂ _ U (supportedInput r)) = Q) ↔ Δ * |s| / 2 ≤ Q ∧ Q ≤ Δ * (r - |s| / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect": {
       "module": "D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect",
       "name": "D5.S3.Quantum.Decoherence.ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect",
@@ -36043,6 +36095,45 @@
       "statement_id": "sha256:7ba2a211e3056533ae92090b68758586e972c6c1214e36c7759a2a41bda4b66d",
       "line": 303,
       "signature": "theorem intrinsic_interior_recovery (m : ℕ) (hm : 2 ≤ m) : intrinsicInteriorRecovery m"
+    },
+    "D5/S3/Quantum/TensorNetworks/OpenBoundaryMPSNoiseInstability.ghz_dark": {
+      "module": "D5/S3/Quantum/TensorNetworks/OpenBoundaryMPSNoiseInstability",
+      "name": "D5.S3.Quantum.TensorNetworks.OpenBoundaryMPSNoiseInstability.ghz_dark",
+      "kind": "theorem",
+      "statement_id": "sha256:ca07ec76d12e630e5901b99518677aa38b04e8a96f0935565f73e6c4d0a49475",
+      "line": 356,
+      "signature": "theorem ghz_dark (n : ℕ) (hn : 0 < n) : traceDistance (density (ghz n hn true)) (density (ghz n hn false)) = 1 ∧ ∀ (b : Bool) (s : Finset (Fin n)), s ≠ Finset.univ → reduction s (CStarMatrix.ofMatrix.symm (density (ghz n hn b)).val) = reduction s (CStarMatrix.ofMatrix.symm (darkDatum n).val)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/TensorNetworks/OpenBoundaryMPSNoiseInstability.normalized_interior_recovery": {
+      "module": "D5/S3/Quantum/TensorNetworks/OpenBoundaryMPSNoiseInstability",
+      "name": "D5.S3.Quantum.TensorNetworks.OpenBoundaryMPSNoiseInstability.normalized_interior_recovery",
+      "kind": "theorem",
+      "statement_id": "sha256:ca07ec76d12e630e5901b99518677aa38b04e8a96f0935565f73e6c4d0a49475",
+      "line": 102,
+      "signature": "theorem normalized_interior_recovery (m : ℕ) (hm : 2 ≤ m) : ∃ R : MvPolynomial (ObsIndex ⊕ ObsIndex) ℝ, R ≠ 0 ∧ (actualPrincipalLocus m R).Nonempty ∧ IsOpen (normalizedLocus m R) ∧ Dense (normalizedLocus m R) ∧ (∀ (ψ : MassOne (3 + m)) (z : ℂ), ‖z‖ = 1 → ∃ φ : MassOne (3 + m), φ.val.val = z • ψ.val.val ∧ (φ ∈ normalizedLocus m R ↔ ψ ∈ normalizedLocus m R)) ∧ ∀ ψ ∈ normalizedLocus m R, ∀ p q : ℕ, 1 ≤ p → 1 ≤ q → p + q = m → ∀ h : ((p + 3) + q) = 3 + m, ∀ φ : openBoundaryMPS (3 + m), rawInterior p 3 q (castState h φ.val) = rawInterior p 3 q (castState h ψ.val.val) ↔ ∃ z : ℂ, ‖z‖ = 1 ∧ φ.val = z ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/TensorNetworks/OpenBoundaryMPSNoiseInstability.orthogonal_near_dark": {
+      "module": "D5/S3/Quantum/TensorNetworks/OpenBoundaryMPSNoiseInstability",
+      "name": "D5.S3.Quantum.TensorNetworks.OpenBoundaryMPSNoiseInstability.orthogonal_near_dark",
+      "kind": "theorem",
+      "statement_id": "sha256:ca07ec76d12e630e5901b99518677aa38b04e8a96f0935565f73e6c4d0a49475",
+      "line": 691,
+      "signature": "theorem orthogonal_near_dark (m : ℕ) (R : MvPolynomial (ObsIndex ⊕ ObsIndex) ℝ) (hw : (actualPrincipalLocus m R).Nonempty) (ε : ℝ) (hε : 0 < ε) : let σ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Tomography/ComplementaryContextProbabilityPythagoras.complementary_context_probability_pythagoras": {
       "module": "D5/S3/Quantum/Tomography/ComplementaryContextProbabilityPythagoras",
