@@ -244,3 +244,7 @@ $$
 $$
 
 顺着这道“空间球极赤道腰环 $r = 1$（$\kappa^* = \frac{1}{2}$）$\longleftrightarrow$ 复平面莫比乌斯单位圆 $\bigl\lvert\frac{\rho - 1}{\rho}\bigr\rvert = 1$（$\operatorname{Re}(\rho) = \frac{1}{2}$）”的几何接力棒，让我们携着自带克莱因折叠喉道与素旋子脉搏的基础量子原胞，正式跨入 **[第三十一章 极小圆弧体切入黎曼猜想](ch31-arc-calculus-and-riemann-hypothesis.md)**（自[§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md)素数圆弧路径积分直至[§31.10](ch31-s10-positivity-three-generations-and-asymmetric-grh-closure.md)三代正性与非对称闭合链）！
+
+::: {.viz src="cayley-klein-folded-resolution-f64-sandbox" height="620"}
+完整实验室（`OMEGA//F64-FOLD`）：在标准三栏暗色实验室骨架上展开八分之一单位球三维舞台，串联五张递进实验卡（`flat-far-field-divergence-vs-cayley-folding`、`klein-octant-macro-micro-colanding`、`throat-one-eighth-absorption-lock`、`foveal-binary-star-recentering-zoom`、`prime-rotor-five-winding-vernier`）与三层可独立开关图层（`1/8 量化格：立方格与 |w| 球壳`、`平直标尺 L³（品红）`、`折叠路径：平直点 → 折叠点`）；双透镜切换在「`精确有理折叠与 Lean 内核透镜（LEAN ✓ / NUM）`」与「`64 胞固定硬件与中央凹注意透镜（MODEL）`」间原地对照；青色绘制折叠点、弦与 `1/8` 量化格，紫色绘制喉格 `(7, 0, 0, 0)` 与越过腰 `r = 1` 的一侧，品红绘制平直标尺 `L³` 上随 $r^2$ 长大的远场平方距离 $\delta^2 r^2$，琥珀色专用于当前激活卡、时间轴与舞台手柄 `#stageHandle`，红色严格限于依据栏与抽屉中的两枚未决 `OPEN` 边界（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
+:::

@@ -12922,6 +12922,1203 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "cayley-klein-folded-resolution-f64-sandbox",
+      "code": "OMEGA//F64-FOLD",
+      "title": "凯莱—克莱因折叠分辨率空间 F64",
+      "title_en": "Cayley–Klein Folded-Resolution Space F64",
+      "summary": "调节杠杆斜率，对照平直距离与凯莱弦距。比较喉格吸收、中央凹重新对焦与素数旋子的缠绕。",
+      "summary_en": "Cayley folding, throat absorption, foveal zoom, and prime-rotor winding.",
+      "path": "cayley-klein-folded-resolution-f64-sandbox/",
+      "thumbnail": "cayley-klein-folded-resolution-f64-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-06",
+      "chapter": 30,
+      "section": "30.13",
+      "presets": [
+        "flat-far-field-divergence-vs-cayley-folding",
+        "klein-octant-macro-micro-colanding",
+        "throat-one-eighth-absorption-lock",
+        "foveal-binary-star-recentering-zoom",
+        "prime-rotor-five-winding-vernier"
+      ],
+      "preset_titles": {
+        "flat-far-field-divergence-vs-cayley-folding": {
+          "zh": "平直远场发散与凯莱折叠",
+          "en": "Flat Far-Field Divergence vs Cayley Folding"
+        },
+        "klein-octant-macro-micro-colanding": {
+          "zh": "克莱因八分体上宏观与微观同落一点",
+          "en": "Klein Octant Macro-Micro Co-Landing"
+        },
+        "throat-one-eighth-absorption-lock": {
+          "zh": "1/8 喉格吸收锁",
+          "en": "The 1/8 Throat Absorption Lock"
+        },
+        "foveal-binary-star-recentering-zoom": {
+          "zh": "双星的中央凹重新对焦",
+          "en": "Foveal Recentering on a Binary Star"
+        },
+        "prime-rotor-five-winding-vernier": {
+          "zh": "素数旋子五进缠绕游标",
+          "en": "Prime-Rotor Base-Five Winding Vernier"
+        }
+      },
+      "tags": [
+        "凯莱折叠",
+        "克莱因喉",
+        "中央凹对焦",
+        "素数旋子"
+      ],
+      "tags_en": [
+        "Cayley folding",
+        "Klein throat",
+        "Foveal recentering",
+        "Prime rotors"
+      ],
+      "theory": [
+        {
+          "label": "30.13 · 凯莱—克莱因折叠分辨率空间 F64",
+          "label_en": "30.13 · Cayley–Klein Folded-Resolution Space F64",
+          "href": "../zh/ch30-s13-cayley-klein-folded-resolution-space-f64.html#sec-ch30-cayley-klein-folded-resolution-space-f64",
+          "href_en": "../en/ch30-s13-cayley-klein-folded-resolution-space-f64.html#sec-ch30-cayley-klein-folded-resolution-space-f64"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_denom_sum_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_denom_ge_half"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_ball_containment"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_involutive"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.sct_explicit_formula"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"
+        },
+        {
+          "gid": "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.inverse_discontinuous"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "rfog-foveal-connection-bell-tsirelson-sandbox",
+      "code": "OMEGA//RFOG-CORE",
+      "title": "RFOG 中央凹联络与有理贝尔—齐雷尔松阶梯",
+      "title_en": "RFOG Foveal Connection and the Rational Bell-Tsirelson Staircase",
+      "summary": "五条无无理数公理、倒数喉道、中央凹旋量联络与有理贝尔阶梯。",
+      "summary_en": "Five irrational-free axioms, reciprocal throat geometry, foveal spinor connection, and a rational Bell staircase.",
+      "path": "rfog-foveal-connection-bell-tsirelson-sandbox/",
+      "thumbnail": "rfog-foveal-connection-bell-tsirelson-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-06",
+      "chapter": 39,
+      "section": "39.12",
+      "presets": [
+        "five-zero-irrational-axioms-atlas",
+        "reciprocal-inversion-and-throat-isometry",
+        "division-free-foveal-spinor-connection",
+        "rational-pell-bell-tsirelson-staircase",
+        "octarcon64-predictions-and-falsifiability"
+      ],
+      "preset_titles": {
+        "five-zero-irrational-axioms-atlas": {
+          "zh": "五条无无理数公理图集",
+          "en": "Atlas of the Five Irrational-Free Axioms"
+        },
+        "reciprocal-inversion-and-throat-isometry": {
+          "zh": "倒数反演与喉的等距",
+          "en": "Reciprocal Inversion and the Throat Isometry"
+        },
+        "division-free-foveal-spinor-connection": {
+          "zh": "不除法的中央凹旋量联络",
+          "en": "Division-Free Foveal Spinor Connection"
+        },
+        "rational-pell-bell-tsirelson-staircase": {
+          "zh": "有理佩尔贝尔—齐雷尔松阶梯",
+          "en": "Rational Pell Bell-Tsirelson Staircase"
+        },
+        "octarcon64-predictions-and-falsifiability": {
+          "zh": "Octarcon-64 的预言与可证伪性",
+          "en": "Octarcon-64 Predictions and Falsifiability"
+        }
+      },
+      "tags": [
+        "有理几何",
+        "倒数反演",
+        "旋量",
+        "贝尔不等式"
+      ],
+      "tags_en": [
+        "Rational geometry",
+        "Reciprocal inversion",
+        "Spinors",
+        "Bell inequalities"
+      ],
+      "theory": [
+        {
+          "label": "39.12 · RFOG 中央凹联络与有理贝尔—齐雷尔松阶梯",
+          "label_en": "39.12 · RFOG Foveal Connection and the Rational Bell-Tsirelson Staircase",
+          "href": "../zh/ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.html#sec-ch39-rfog-axioms-foveal-connection-and-rational-bell-tsirelson",
+          "href_en": "../en/ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.html#sec-ch39-rfog-axioms-foveal-connection-and-rational-bell-tsirelson"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d0_H1_add_H2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/TernaryComparisonRankFive.five_le_of_hasFeatureRank"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/QuaternionModelMaximality.forall_bijective_iff_le_eight"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.ad_dot"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.ad_hom"
+        },
+        {
+          "gid": "D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SL2CLorentzCover4D.sl2c_cartan_factorization"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SL2CLorentzCover4D.sl2c_celestial_mobius_equivariant"
+        },
+        {
+          "gid": "D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_abs_le_two"
+        },
+        {
+          "gid": "D5/S3/QuantumBounds/LandauIdentity.landau_identity"
+        },
+        {
+          "gid": "D5/S3/QuantumBounds/LandauCommutingCollapse.chsh_square_eq_four_of_local_pair_commutes"
+        },
+        {
+          "gid": "D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest"
+        },
+        {
+          "gid": "D5/S1/Recurrence/PellCompanionGcd.pell_companion_coprime"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.pell_chebyshev"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "world-operator-quantum-gravity-closure-sandbox",
+      "code": "OMEGA//WORLD-OP64",
+      "title": "8 × 8 有理世界算符与量子引力闭合",
+      "title_en": "8 × 8 Rational World Operator and Quantum-Gravity Closure",
+      "summary": "退相干、贝尔圆、凯莱折叠、旋量标架与视界回弹的五张卡。",
+      "summary_en": "Five cards for dephasing, the Bell circle, Cayley folding, spinor frames, and horizon bounce.",
+      "path": "world-operator-quantum-gravity-closure-sandbox/",
+      "thumbnail": "world-operator-quantum-gravity-closure-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-06",
+      "chapter": 39,
+      "section": "39.13",
+      "presets": [
+        "state-metric-world-operator-56-plus-8",
+        "entanglement-curvature-pythagorean-circle",
+        "uv-ir-folding-and-walsh-relative-time",
+        "free-fall-spinor-equivalence-and-klein-parity",
+        "unimodular-horizon-bounce-and-panorama"
+      ],
+      "preset_titles": {
+        "state-metric-world-operator-56-plus-8": {
+          "zh": "态即度规：8 + 56 世界算符与 P + S = 1",
+          "en": "State Is Metric: the 8 + 56 World Operator and P + S = 1"
+        },
+        "entanglement-curvature-pythagorean-circle": {
+          "zh": "纠缠—曲率毕达哥拉斯互补圆",
+          "en": "Entanglement–Curvature Pythagorean Circle"
+        },
+        "uv-ir-folding-and-walsh-relative-time": {
+          "zh": "紫外—红外折叠与沃尔什相对时间切片",
+          "en": "UV–IR Folding and the Walsh Relative-Time Slice"
+        },
+        "free-fall-spinor-equivalence-and-klein-parity": {
+          "zh": "自由落体旋子标架与克莱因奇偶",
+          "en": "Free-Fall Spinor Frame and Klein Parity"
+        },
+        "unimodular-horizon-bounce-and-panorama": {
+          "zh": "幺模视界反弹与全景",
+          "en": "Unimodular Horizon Bounce and Panorama"
+        }
+      },
+      "tags": [
+        "世界算符",
+        "退相干",
+        "沃尔什变换",
+        "视界"
+      ],
+      "tags_en": [
+        "World operator",
+        "Dephasing",
+        "Walsh transform",
+        "Horizons"
+      ],
+      "theory": [
+        {
+          "label": "39.13 · 8 × 8 有理世界算符与量子引力闭合",
+          "label_en": "39.13 · 8 × 8 Rational World Operator and Quantum-Gravity Closure",
+          "href": "../zh/ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.html#sec-ch39-world-operator-complementarity-and-quantum-gravity-closure",
+          "href_en": "../en/ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.html#sec-ch39-world-operator-complementarity-and-quantum-gravity-closure"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Quantum/Dynamics/EntropyProductionCoherenceDeletionIdentity.entropy_production_coherence_deletion_identity"
+        },
+        {
+          "gid": "D5/S3/Quantum/PureState/RecordCoherenceComplementarity.pure_record_distinguishability_coherence_complementarity"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.quantum_expansion_eq"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.qfc_implies_gsl"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy.dressed_clock_cutoff"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.dewitt_supermetric_lorentzian_signature"
+        },
+        {
+          "gid": "D5/S3/Quantum/Dynamics/EnergyEigenstateStationarity.energy_eigenstate_stationary"
+        },
+        {
+          "gid": "D5/S3/Quantum/PointerBasis.fourier_phase_damping_fixed_iff"
+        },
+        {
+          "gid": "D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.soft_ward_universal"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.nonzero_graviton_matter_universal"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SachsJacobsonEinstein4D.jacobson_einstein_on"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "octarcon64-u64-hardware-alu-sandbox",
+      "code": "OMEGA//ALU-64",
+      "title": "八分弧元 64 位硅片算术逻辑单元",
+      "title_en": "Octarcon-64 u64 Hardware ALU",
+      "summary": "四种 64 位寄存器分区、位转置、素数车道与整旋量精度。",
+      "summary_en": "Four 64-bit register partitions, bit transposition, prime lanes, and integer spinor precision.",
+      "path": "octarcon64-u64-hardware-alu-sandbox/",
+      "thumbnail": "octarcon64-u64-hardware-alu-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-06",
+      "chapter": 38,
+      "section": "38.20",
+      "presets": [
+        "omegamask64-world-operator-bitboard",
+        "kleinaddr64-ten-generation-throat-zoom",
+        "primeswar64-six-prime-single-cycle-alu",
+        "spinor64-overflow-free-vs-ieee754-f64",
+        "four-mode-u64-silicon-isomorphism-atlas"
+      ],
+      "preset_titles": {
+        "omegamask64-world-operator-bitboard": {
+          "zh": "OmegaMask64 世界算符位板：一拍坍缩与三拍转置",
+          "en": "OmegaMask64 World-Operator Bitboard: One-Cycle Collapse and Three-Cycle Transpose"
+        },
+        "kleinaddr64-ten-generation-throat-zoom": {
+          "zh": "KleinAddr64：十代六位地址与两拍喉道变焦",
+          "en": "KleinAddr64: Ten 6-Bit Generations and the Two-Cycle Throat Zoom"
+        },
+        "primeswar64-six-prime-single-cycle-alu": {
+          "zh": "PrimeSWAR64：六素数一次减法整除检测",
+          "en": "PrimeSWAR64: Six-Prime Divisibility in One Subtraction"
+        },
+        "spinor64-overflow-free-vs-ieee754-f64": {
+          "zh": "Spinor64 无溢出整数旋子对比 IEEE 754 f64",
+          "en": "Spinor64 Overflow-Free Integer Spinor versus IEEE 754 f64"
+        },
+        "four-mode-u64-silicon-isomorphism-atlas": {
+          "zh": "四模式 u64 硅片同构图谱",
+          "en": "Four-Mode u64 Silicon Isomorphism Atlas"
+        }
+      },
+      "tags": [
+        "位板",
+        "位转置",
+        "素数车道",
+        "整旋量"
+      ],
+      "tags_en": [
+        "Bitboards",
+        "Bit transposition",
+        "Prime lanes",
+        "Integer spinors"
+      ],
+      "theory": [
+        {
+          "label": "38.20 · 八分弧元 64 位硅片算术逻辑单元",
+          "label_en": "38.20 · Octarcon-64 u64 Hardware ALU",
+          "href": "../zh/ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.html#sec-ch38-u64-processor-octarcon64-four-mode-alu-isomorphism",
+          "href_en": "../en/ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.html#sec-ch38-u64-processor-octarcon64-four-mode-alu-isomorphism"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_rank_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.mod_five_product_zero"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_denom_sum_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_denom_ge_half"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_ball_containment"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_involutive"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.sct_explicit_formula"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"
+        },
+        {
+          "gid": "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.inverse_discontinuous"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "octarcon-transformer-foveated-attention-sandbox",
+      "code": "OMEGA//KLEIN-FORMER",
+      "title": "Klein-Former 中央凹注意力",
+      "title_en": "Klein-Former Foveated Attention",
+      "summary": "凯莱离群免疫、有理停机注意力、素数旋子词序、中央凹记忆树与玻色/费米双头。",
+      "summary_en": "Cayley outlier immunity, rational halting attention, prime-rotor word order, a foveated memory tree, and boson/fermion heads.",
+      "path": "octarcon-transformer-foveated-attention-sandbox/",
+      "thumbnail": "octarcon-transformer-foveated-attention-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-06",
+      "chapter": 37,
+      "section": "37.3",
+      "presets": [
+        "cayley-outlier-immunity-vs-layernorm",
+        "halting-rational-attention-vs-sink",
+        "nonabelian-prime-rotor-word-order",
+        "foveated-kv-tree-vs-quadratic-cache",
+        "boson-fermion-heads-and-u64-determinism"
+      ],
+      "preset_titles": {
+        "cayley-outlier-immunity-vs-layernorm": {
+          "zh": "凯莱嵌入的离群免疫与 RMSNorm",
+          "en": "Cayley outlier immunity and RMSNorm"
+        },
+        "halting-rational-attention-vs-sink": {
+          "zh": "有理停机注意力与注意力汇",
+          "en": "Rational halting attention and the sink"
+        },
+        "nonabelian-prime-rotor-word-order": {
+          "zh": "非阿贝尔素数旋子与词序",
+          "en": "Non-Abelian prime rotors and word order"
+        },
+        "foveated-kv-tree-vs-quadratic-cache": {
+          "zh": "中央凹记忆树与 KV-Cache",
+          "en": "Foveated memory tree and the KV-Cache"
+        },
+        "boson-fermion-heads-and-u64-determinism": {
+          "zh": "玻色/费米双头与 u64 确定性",
+          "en": "Boson and fermion heads, u64 determinism"
+        }
+      },
+      "tags": [
+        "凯莱嵌入",
+        "停机注意力",
+        "非阿贝尔词序",
+        "记忆树"
+      ],
+      "tags_en": [
+        "Cayley embedding",
+        "Halting attention",
+        "Nonabelian word order",
+        "Memory tree"
+      ],
+      "theory": [
+        {
+          "label": "37.3 · Klein-Former 中央凹注意力",
+          "label_en": "37.3 · Klein-Former Foveated Attention",
+          "href": "../zh/ch37-s03-octarcon-transformer-f64-attention-and-foveated-kv-tree.html#sec-ch37-octarcon-transformer-f64-attention-and-foveated-kv-tree",
+          "href_en": "../en/ch37-s03-octarcon-transformer-f64-attention-and-foveated-kv-tree.html#sec-ch37-octarcon-transformer-f64-attention-and-foveated-kv-tree"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Observer/AgencyHolonomy/ActionLoopRequiresMemory.policy_change_implies_memory_change"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.ad_hom"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_deterministic"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "klein64-why-three-dimensions-sieve-sandbox",
+      "code": "OMEGA//DIM3-SIEVE",
+      "title": "为什么恰是三维：五道维数筛",
+      "title_en": "Why Exactly Three Dimensions: A Dimension Sieve of Five Tests",
+      "summary": "转动面、中点核、64 胞、素数范数与霍普夫链环共同筛选三维。",
+      "summary_en": "Rotation planes, midpoint cores, 64 cells, prime norms, and Hopf linking jointly sieve dimension three.",
+      "path": "klein64-why-three-dimensions-sieve-sandbox/",
+      "thumbnail": "klein64-why-three-dimensions-sieve-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-06",
+      "chapter": 32,
+      "section": "32.9",
+      "presets": [
+        "codimensional-bivector-field-closure",
+        "midpoint-simplex-vs-d4-octahedron-shattering",
+        "klein64-operator-geometry-zero-leakage",
+        "fermat-prime-blind-holes-vs-six-primes",
+        "hopf-link-and-associator-master-sieve"
+      ],
+      "preset_titles": {
+        "codimensional-bivector-field-closure": {
+          "zh": "转动面落回轴上：只有三维的旋度场不外漏",
+          "en": "Planes of rotation land on axes: only 3D keeps its curl fields inside"
+        },
+        "midpoint-simplex-vs-d4-octahedron-shattering": {
+          "zh": "中点核：三维是倒三角单形，四维碎成八面体",
+          "en": "The midpoint core: an inverted triangle in 3D, an octahedron in 4D"
+        },
+        "klein64-operator-geometry-zero-leakage": {
+          "zh": "Klein64：64 个胞恰好铺满 8 × 8 的算子格",
+          "en": "Klein64: 64 cells exactly fill the 8 × 8 operator board"
+        },
+        "fermat-prime-blind-holes-vs-six-primes": {
+          "zh": "两平方和的盲洞 3、7、11 与三平方和的六素数",
+          "en": "Blind holes 3, 7, 11 of two squares, six primes of three squares"
+        },
+        "hopf-link-and-associator-master-sieve": {
+          "zh": "霍普夫链环、结合子与七行维数总筛",
+          "en": "Hopf link, the associator and the seven-row dimension sieve"
+        }
+      },
+      "tags": [
+        "维数",
+        "外代数",
+        "八分球剖分",
+        "霍普夫链环"
+      ],
+      "tags_en": [
+        "Dimension",
+        "Exterior algebra",
+        "Octant subdivision",
+        "Hopf link"
+      ],
+      "theory": [
+        {
+          "label": "32.9 · 为什么恰是三维：五道维数筛",
+          "label_en": "32.9 · Why Exactly Three Dimensions: A Dimension Sieve of Five Tests",
+          "href": "../zh/ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.html#sec-ch32-why-three-dimensions-klein64-field-and-zero-leakage",
+          "href_en": "../en/ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.html#sec-ch32-why-three-dimensions-klein64-field-and-zero-leakage"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/CKMFlavorJarlskog4D.ckm_small_generation_counts"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/SpinFactor/OriginalClassification.complete_consequences"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/InvariantMetric/LowDimensionInvariantMetric.exists_basis_bracket_eq_smul_cross"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/DimensionSelection4D.hodge_two_form_degree_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/YangMillsBPSSelfDual4D.sd_asd_orthogonal_split"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff"
+        },
+        {
+          "gid": "D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_formula"
+        },
+        {
+          "gid": "D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff"
+        },
+        {
+          "gid": "D5/S3/PrimeForms/SumTwoSquaresClassification.eq_sq_add_sq_iff_even_factorization"
+        },
+        {
+          "gid": "D5/S3/PrimeForms/SumTwoSquares.prime_eq_sq_add_sq_of_mod_four_eq_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "meaning-order-preexisting-timeline-sandbox",
+      "code": "OMEGA//MEANING-LINE",
+      "title": "意义次序与预存时间线",
+      "title_en": "Meaning Order and the Pre-existing Timeline",
+      "summary": "非阿贝尔对易子、八步整数中项测地线与 KleinAddr64 中央凹解封。",
+      "summary_en": "The nonabelian commutator, an eight-step integer mediant geodesic, and KleinAddr64 foveal unsealing.",
+      "path": "meaning-order-preexisting-timeline-sandbox/",
+      "thumbnail": "meaning-order-preexisting-timeline-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-06",
+      "chapter": 34,
+      "section": "34.12",
+      "presets": [
+        "dead-periodic-crystal-zero-time",
+        "meaning-as-nonabelian-commutator",
+        "origin-locked-eight-step-geodesic-timeline",
+        "kleinaddr64-foveal-unsealing-slider",
+        "target-reaiming-nonfatalistic-freedom"
+      ],
+      "preset_titles": {
+        "dead-periodic-crystal-zero-time": {
+          "zh": "死晶体：意义为零，固有时不走",
+          "en": "Dead crystal: zero meaning, no proper time"
+        },
+        "meaning-as-nonabelian-commutator": {
+          "zh": "意义就是非交换对易子",
+          "en": "Meaning is the noncommuting commutator"
+        },
+        "origin-locked-eight-step-geodesic-timeline": {
+          "zh": "起点锁定的八步整数测地时间线",
+          "en": "The origin-locked eight-step integer timeline"
+        },
+        "kleinaddr64-foveal-unsealing-slider": {
+          "zh": "KleinAddr64 中央凹逐拍解封",
+          "en": "KleinAddr64 fovea unsealed beat by beat"
+        },
+        "target-reaiming-nonfatalistic-freedom": {
+          "zh": "重新瞄准：时间线不是宿命",
+          "en": "Re-aiming: the timeline is not fate"
+        }
+      },
+      "tags": [
+        "对易子",
+        "射影保真度",
+        "中项",
+        "时间线"
+      ],
+      "tags_en": [
+        "Commutator",
+        "Projective fidelity",
+        "Mediants",
+        "Timeline"
+      ],
+      "theory": [
+        {
+          "label": "34.12 · 意义次序与预存时间线",
+          "label_en": "34.12 · Meaning Order and the Pre-existing Timeline",
+          "href": "../zh/ch34-s31-meaning-as-nonabelian-order-and-preexisting-timeline.html#sec-ch34-meaning-as-nonabelian-order-and-preexisting-timeline",
+          "href_en": "../en/ch34-s31-meaning-as-nonabelian-order-and-preexisting-timeline.html#sec-ch34-meaning-as-nonabelian-order-and-preexisting-timeline"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Observer/AgencyHolonomy/ActionLoopRequiresMemory.policy_change_implies_memory_change"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Bloch/AxisContractionCommutator.axisOuter_eq_implies_parallel"
+        },
+        {
+          "gid": "D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Bloch/AxisContractionCommutator.axisContraction_commutator"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Bloch/AxisContractionCommutator.axisContraction_commutator_ne_zero_of_nonparallel_nonorthogonal"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/InvariantMetric/LowDimensionInvariantMetric.exists_basis_bracket_eq_smul_cross"
+        },
+        {
+          "gid": "D5/S0/Computability/Coding/TwoWordCode.injective_iff_noncommuting"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/ObserverCommutator.observer_read_update_commutator_formula"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "indra-taiji-klein64-monad-atlas-sandbox",
+      "code": "OMEGA//MONAD-64",
+      "title": "因陀罗—太极克莱因 64 折叠弧元单子全息图集",
+      "title_en": "Indra–Taiji Klein-64 Folded-Octarcon Monad Atlas",
+      "summary": "七器官单子上的算符、折叠、心脏、躯干与意义时间线。",
+      "summary_en": "The operator, fold, heart, trunk, and meaning timeline on one seven-organ monad.",
+      "path": "indra-taiji-klein64-monad-atlas-sandbox/",
+      "thumbnail": "indra-taiji-klein64-monad-atlas-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-06",
+      "chapter": 39,
+      "section": "39.14",
+      "presets": [
+        "all-in-one-seven-organ-monad",
+        "exterior-f64-folding-and-indra-net",
+        "theta-heart-riemann-waist-hopf-throat",
+        "trunk-7plus1-window-64cells-six-primes",
+        "meaning-timeline-quasicrystal-u64-base"
+      ],
+      "preset_titles": {
+        "all-in-one-seven-organ-monad": {
+          "zh": "全景同体总览：七器官共轭呼吸的单子 ℑ₆₄",
+          "en": "Panorama: the seven-organ breathing monad ℑ₆₄"
+        },
+        "exterior-f64-folding-and-indra-net": {
+          "zh": "外延折叠与因陀罗网",
+          "en": "The exterior fold and Indra's net"
+        },
+        "theta-heart-riemann-waist-hopf-throat": {
+          "zh": "θ* 心脏 · 1/2 腰环 · 霍普夫喉道",
+          "en": "The θ* heart, the 1/2 waist and the Hopf throat"
+        },
+        "trunk-7plus1-window-64cells-six-primes": {
+          "zh": "7 + 1 躯干 · 64 凸胞窗 · 六素数",
+          "en": "The 7 + 1 trunk, the 64-cell window and six primes"
+        },
+        "meaning-timeline-quasicrystal-u64-base": {
+          "zh": "意义时间线 · 准晶 · u64 底座",
+          "en": "The meaning timeline, the quasicrystal and the u64 base"
+        }
+      },
+      "tags": [
+        "赫维茨单位",
+        "因陀罗网",
+        "余弦不动点",
+        "准晶"
+      ],
+      "tags_en": [
+        "Hurwitz units",
+        "Indra net",
+        "Cosine fixed point",
+        "Quasicrystals"
+      ],
+      "theory": [
+        {
+          "label": "39.14 · 因陀罗—太极克莱因 64 折叠弧元单子全息图集",
+          "label_en": "39.14 · Indra–Taiji Klein-64 Folded-Octarcon Monad Atlas",
+          "href": "../zh/ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.html",
+          "href_en": "../en/ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant"
+        },
+        {
+          "gid": "D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.full_orbital_quadrupole"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.orbital_quadrupole"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SachsJacobsonEinstein4D.jacobson_einstein_on"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "cosmic-fibonacci-borromean-quasicrystal-sandbox",
+      "code": "OMEGA//FIB-ORIGIN",
+      "title": "宇宙斐波那契与黄金比例四大几何本源",
+      "title_en": "Cosmic Fibonacci and Golden-Ratio Fourfold Origin",
+      "summary": "叶序反晶体、倒数喉、Cassini 锁、齐肯多夫编码与博罗米恩笼。",
+      "summary_en": "The phyllotaxis anti-crystal, reciprocal throat, Cassini lock, Zeckendorf coding, and Borromean cage.",
+      "path": "cosmic-fibonacci-borromean-quasicrystal-sandbox/",
+      "thumbnail": "cosmic-fibonacci-borromean-quasicrystal-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-06",
+      "chapter": 35,
+      "section": "35.8",
+      "presets": [
+        "phyllotaxis-anti-crystal-dome",
+        "f64-reciprocal-scale-self-reference",
+        "octant-zigzag-cassini-65-minus-64",
+        "pauli-no11-zeckendorf-64-encoder",
+        "borromean-orthogonal-icosahedron"
+      ],
+      "preset_titles": {
+        "phyllotaxis-anti-crystal-dome": {
+          "zh": "叶序反晶体穹顶：辐条与螺旋",
+          "en": "Phyllotaxis Anti-Crystal Dome"
+        },
+        "f64-reciprocal-scale-self-reference": {
+          "zh": "F₆₄ 喉部倒数标度的自指",
+          "en": "F₆₄ Throat Reciprocal-Scale Self-Reference"
+        },
+        "octant-zigzag-cassini-65-minus-64": {
+          "zh": "八分体中项锯齿与 65 − 64 锁",
+          "en": "Octant Zig-Zag and the 65 − 64 Lock"
+        },
+        "pauli-no11-zeckendorf-64-encoder": {
+          "zh": "No-11 因果链与 1…64 齐肯多夫编码",
+          "en": "No-11 Causal Chain and the 1…64 Zeckendorf Encoder"
+        },
+        "borromean-orthogonal-icosahedron": {
+          "zh": "博罗米恩正交矩形与有理二十面体笼",
+          "en": "Borromean Rectangles and the Rational Icosahedral Cage"
+        }
+      },
+      "tags": [
+        "叶序",
+        "斐波那契数",
+        "齐肯多夫编码",
+        "博罗米恩矩形"
+      ],
+      "tags_en": [
+        "Phyllotaxis",
+        "Fibonacci numbers",
+        "Zeckendorf coding",
+        "Borromean rectangles"
+      ],
+      "theory": [
+        {
+          "label": "35.8 · 宇宙斐波那契与黄金比例四大几何本源",
+          "label_en": "35.8 · Cosmic Fibonacci and Golden-Ratio Fourfold Origin",
+          "href": "../zh/ch35-s08-cosmic-fibonacci-origin-anti-crystal-and-borromean-icosahedron.html",
+          "href_en": "../en/ch35-s08-cosmic-fibonacci-origin-anti-crystal-and-borromean-icosahedron.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.golden_fixed_point_unique"
+        },
+        {
+          "gid": "D5/S1/Scale/Fibonacci.fib_cassini_from_golden_norm"
+        },
+        {
+          "gid": "D5/S1/Depth/GoldenHurwitzBound.golden_hurwitz_bound"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S0/Tower/DBonacci/Names.dbonacci_name_card"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S3/Fourier/GoldenModelSetDelone.exists_golden_modelSet_delone"
+        },
+        {
+          "gid": "D5/S3/Fourier/GoldenModelSetDelone.norm_separation"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
