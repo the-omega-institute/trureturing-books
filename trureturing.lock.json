@@ -1970,6 +1970,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_design_unique_quadratic_gap": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_design_unique_quadratic_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:67d14a5c2ac82b0e457253413fda7272fa185aa8af466d05cf55bcebec54cf4a",
+      "line": 332,
+      "signature": "theorem three_design_unique_quadratic_gap {t : ℝ} (ht : t ∈ Ioc 0 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_early_scale",
