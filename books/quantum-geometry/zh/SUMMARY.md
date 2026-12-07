@@ -402,6 +402,7 @@
     - [有限 Gram 尾部与遗漏单元修复](appendix-m-nyman-finite-gram-tails.md)
     - [Nyman 包络精度与极小极大障碍](appendix-m-nyman-envelope-minimax.md)
     - [Nyman 原生维数扩展与统一截止控制](appendix-m-nyman-uniform-cutoffs.md)
+    - [Nyman 实际矩与投影残差](appendix-m-nyman-actual-moments.md)
     - [M.8.7 变号 Nyman 核的积分绝对系数证书](appendix-m-nyman-signed-kernel-certificates.md)
     - [正核 Nyman 误差的完整逆夹逼](appendix-m-nyman-positive-kernel-certificates.md)
   - [Nyman 重数权重的恢复与取样](appendix-m-nyman-multiplicity-sampling.md)

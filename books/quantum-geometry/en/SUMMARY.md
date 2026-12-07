@@ -402,6 +402,7 @@
     - [Finite Gram tails and retained-cell repairs](appendix-m-nyman-finite-gram-tails.md)
     - [Nyman envelope precision and minimax obstructions](appendix-m-nyman-envelope-minimax.md)
     - [Native Nyman dimension growth and uniform cutoff control](appendix-m-nyman-uniform-cutoffs.md)
+    - [Actual Nyman moments and projection residuals](appendix-m-nyman-actual-moments.md)
     - [M.8.7 Integrated absolute-coefficient certificates for signed Nyman kernels](appendix-m-nyman-signed-kernel-certificates.md)
     - [Complete inverse sandwiches for positive Nyman kernels](appendix-m-nyman-positive-kernel-certificates.md)
   - [Recovery and Sampling of Nyman Multiplicity Weights](appendix-m-nyman-multiplicity-sampling.md)
