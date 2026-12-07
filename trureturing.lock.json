@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6e7b9c68cad285682619233b5eb531e6391f9225",
-  "pinned_at": "2026-12-07T13:53:04Z",
+  "commit": "85bf954f07b93ed6310f81c6cba135c2d740ca1a",
+  "pinned_at": "2026-12-07T14:24:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -24353,6 +24353,19 @@
       "statement_id": "sha256:e5e03ff3e11055e60182bd2a4c1b0aadc0d3422c77f2a9f6ed9493cd97e4ea54",
       "line": 245,
       "signature": "theorem projection_mvn_iff_trace {d : ℕ} (hd : 0 < d) {p q : Mat d} (hp : IsStarProjection p) (hq : IsStarProjection q) : (∃ v : Mat d, v * star v = p ∧ star v * v = q) ↔ normalizedTrace d p = normalizedTrace d q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/IntegerClockPhase.integer_clock_phase_iff": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/IntegerClockPhase",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.IntegerClockPhase.integer_clock_phase_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:a434a7e99222d5557f26036620cccaa1703a48c6c96abe09c6ccc386897a0702",
+      "line": 84,
+      "signature": "theorem integer_clock_phase_iff (a b c B : ℤ) (t : ℝ) (hg : 0 < Int.gcd (Int.gcd a b : ℤ) c) : let g",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
