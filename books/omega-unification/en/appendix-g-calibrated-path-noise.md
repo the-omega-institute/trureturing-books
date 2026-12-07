@@ -403,3 +403,207 @@ $$
 \sqrt{p_{\rm all}}\le\sum_{k=1}^{11}\sqrt{q_k}.
 $$
 Thus matching the twelve test probabilities to maximum error $\epsilon$ requires $p_{12}^*-\epsilon\le121\epsilon$. For the full Poisson law this gives an error of order at least $D\log(1/D)$ even with slot-specific words. Conversely all identity words have maximum error $p_{12}^*$ in these tests. The resulting order is sharp for a single recipe held fixed across the bypass tests.
+
+## Bounded time distortion leaves a cubic separation {#ou-actual-balanced-bilipschitz-retiming}
+
+`ARGUED` Keep the two actual balanced routes, their physical arclength parameter on $[0,L]$, and the equal terminal overlap-clock value. Fix $0<m\le1\le M<\infty$. Allow an increasing bijection $\phi:[0,L]\to[0,L]$ with $m(t'-t)\le\phi(t')-\phi(t)\le M(t'-t)$ for all $t<t'$. Use a common clock scale. Then
+$$
+\inf_\phi\sup_{0\le t\le L}|C_2(\phi(t))-C_3(t)|=\Theta_{m,M}(L^3).
+$$
+The identity alignment gives the upper bound by the synchronous prefix expansion. The lower bound uses the reset of the clock derivative at the last join. [Synchronous prefix-clock gap](#ou-actual-balanced-prefix-clock)
+
+Let $t_i$ be each route's last join time and $H_i=C_i(t_i)$. Both $t_i=L/2+O(L^2)$. At the common post-join shutter $s_0L$ the last leg has elapsed time $O(L^2)$ on both routes, so $C_i(s_0L)-H_i=O(L^4)$. The synchronous expansion therefore yields
+$$
+H_2-H_3=cK_tL^3/4+O(L^4).
+$$
+Set $A=|H_2-H_3|=\Theta(L^3)$. On any short leg, the endpoint-normal clock derivative with respect to its elapsed length $u$ is $2v_i u+O(u^2)$ by the smooth expansion, with $v_i$ bounded above and bounded away from zero in the common regular patch. Thus the last-leg clock after its join grows quadratically with positive coefficients bounded uniformly. On the last half of the first leg of route two its derivative is comparable to $L$.
+
+Write $E=\|C_2\circ\phi-C_3\|_\infty$ and assume $E<A/2$, since otherwise the lower bound already holds. Put $w=\phi(t_3)$. Then $C_2(w)-H_2$ has the sign of $H_3-H_2$ and magnitude between $A/2$ and $3A/2$. If $w>t_2$, write $a=w-t_2$. Quadratic growth gives $a\asymp\sqrt A$. For $h=\lambda a$ with sufficiently small fixed $\lambda>0$, the retimed route-two clock increments by at least $c_1ma h$, while route three increments by at most $c_2h^2$. Choose $\lambda$ so the former exceeds the latter by a positive constant times $a^2$. The difference of these increments is at most $2E$, giving $E\gtrsim A$.
+
+If $w<t_2$, set $a=t_2-w$. Since $C_2(t_2)-C_2(t_2/2)$ is of order $L^2$ while $A=O(L^3)$, $w$ lies in the last half of the first leg. The derivative bounds give $a\asymp A/L$. Take $h=a/(2M)$. The retimed route-two interval remains within the first leg and its clock increment is at least $c_1 m L h$. Route three again increments by at most $c_2h^2$. Here $h^2=o(A)$, so $2E\gtrsim A$. Both choices of $h$ lie within the last leg of route three for sufficiently small $L$.
+
+With arbitrary increasing homeomorphisms there is an exact alignment $\phi=C_2^{-1}\circ C_3$, since both clocks are strictly increasing with identical endpoints. The nonzero join-height gap makes $\phi(t_3)$ a regular interior point of route two. In particular $\phi(t_3+h)-\phi(t_3)\asymp h^2$ as $h\downarrow0$ at fixed $L$, so the alignment lacks a positive bi-Lipschitz lower bound. Common rigid changes of the normal frame preserve every overlap and all these claims.
+
+In the same-mark frozen-RH Poisson readout with fixed gain $\kappa>0$, the infimum over the bounded retimings of the largest deficit $1-F(\kappa|C_2(\phi(t))-C_3(t)|)$ has order $L^3\log(1/L)$. Each lag is uniformly $O(L^2)$. On this small interval the deficit is increasing, and at the cubic scale its asymptotic is proportional to lag times the logarithm of its reciprocal. [Small-lag spectral asymptotic](#ou-actual-balanced-prefix-clock)
+
+### Exact feasibility criterion for a given tolerance
+
+For a candidate uniform tolerance $E\ge0$, bound the retiming at each point by
+$$
+\ell_E(t)=C_2^{-1}\!\left(\max(0,C_3(t)-E)\right),\qquad
+u_E(t)=C_2^{-1}\!\left(\min(C_2(L),C_3(t)+E)\right).
+$$
+At the endpoints set both bounds equal to the corresponding endpoint. A feasible retiming exists exactly when, for every $s<t$,
+$$
+\ell_E(s)+m(t-s)\le u_E(t),\qquad
+\ell_E(t)-M(t-s)\le u_E(s).
+$$
+Necessity follows by combining the bounds with the two slope inequalities. For sufficiency define $\phi(t)$ as the supremum over $s\in[0,L]$ of $\ell_E(s)+m(t-s)$ for $t\ge s$ and $\ell_E(s)+M(t-s)$ for $t<s$. For each fixed $s$ the function has slopes in $[m,M]$, and the supremum preserves those two increment bounds. The term $s=t$ gives the lower obstacle. The pairwise inequalities give the upper obstacle. The endpoint constraints then make $\phi$ an increasing bijection with clock error at most $E$. This criterion applies at each $L$ also when the two distortion bounds depend on $L$.
+
+### Sharp cost when the distortion bound varies with length
+
+For a symmetric slope bound $[B^{-1},B]$ with arbitrary $B\ge1$, write $E_B(L)$ for the smallest uniform clock error. There are positive constants independent of $B$ and small $L$ for which
+$$
+E_B(L)\asymp\min\{L^3,L^2/B^2\}.
+$$
+Thus $B(L)\sqrt L\to\infty$ is necessary and sufficient for error $o(L^3)$. Under the same-mark Poisson readout, the optimum largest deficit is of order $E_B(L)\log(1/E_B(L))$.
+
+The symmetric retiming class is invariant under taking inverses, and uniform clock error is preserved by the inverse change of variable. For the lower bound orient the retiming from the route with the higher join clock to the route with the lower join clock. Let $H_-$ be the last-join clock of the latter and $H_+$ the first-join clock of the former. The middle-leg clock is $O(L^6)$, so $A_0=H_+-H_-\asymp L^3$. Choose $x=\lambda\min(A_0,L^2/B^2)$ with a fixed sufficiently small $\lambda>0$. On the route with higher join clock, the times at clock heights $H_-+x/4$ and $H_-+x$ lie in the last half of its first leg. Their time difference is at most $Kx/L$, since the clock derivative there is bounded below by a positive multiple of $L$. If the uniform error is less than $x/16$, the corresponding retimed interval lies beyond the lower route's last join. Its two heights differ by at least $5x/8$ and are at most $17x/16$ above $H_-$. The quadratic growth from that join bounds its clock derivative by a constant times $\sqrt x$. Its time difference is therefore at least $k\sqrt x$. The upper slope limit then gives $k\sqrt x\le BKx/L$, contrary to the choice of $\lambda$. This proves the lower bound.
+
+For the upper bound use the inverse clocks $T_i=C_i^{-1}$ on $[0,H_*]$, where $H_*=C_2(L)=C_3(L)$. For all $p<q$ and both routes, some common $K\ge1$ satisfies
+$$
+\frac{q-p}{KL}\le T_i(q)-T_i(p)\le K\sqrt{q-p}.
+$$
+The lower bound uses the physical clock derivative bound $KL$. For the upper bound the clock increment within each leg bounds a positive multiple of the elapsed time increment squared. Partitioning at the finitely many joins and applying Cauchy–Schwarz gives the displayed bound. Set $E=K^4 L^2/B^2$. If $E\ge H_*$, the identity retiming gives error at most $E$. Otherwise take $s<t$ and put $y=C_3(t)-C_3(s)$. The case $(s,t)=(0,L)$ satisfies the two feasibility inequalities directly. For all other pairs with $y\le E$, the padded clock intervals at $s,t$ overlap in the order $\ell_E(t)\le u_E(s)$, and the clock separation between $\ell_E(s)$ and $u_E(t)$ is at least $E$. This uses one padding even if one of the two points is an endpoint. The inverse bounds give $u_E(t)-\ell_E(s)\ge E/(KL)\ge(t-s)/B$. When $y>E$, the upper constraint follows from $\ell_E(t)-u_E(s)\le K\sqrt y\le B(t-s)$, and the lower constraint follows from $u_E(t)-\ell_E(s)\ge y/(KL)\ge(t-s)/B$. The criterion supplies a retiming with error at most $E$. Taking the better upper bound from this construction and synchronous alignment proves the stated order.
+
+### Separate bounds on compression and expansion
+
+Orient the alignment from the route with the higher join heights to the route with the lower heights, and retain $A_0=H_+-H_-$. For arbitrary bounds $0<m\le1\le M$, the optimal error in this orientation is
+$$
+\asymp\min\{A_0,\max(L^2/M^2,A_0m^2)\}.
+$$
+In the opposite orientation substitute $(1/M,1/m)$ for $(m,M)$. The proof for the upper slope limit uses the same two heights just above $H_-$ as in the symmetric case with $M$ in place of $B$. For the lower slope limit, suppose the error is less than $A_0/2$. The last join of the higher route then maps to the final leg of the lower route at elapsed time comparable to $\sqrt{A_0}$. An interval of source duration $h=\lambda m\sqrt{A_0}$ immediately after that join has a target clock increment at least $k m\sqrt{A_0}h$ and a source clock increment at most $K h^2$. A sufficiently small fixed $\lambda$ makes their difference at least a constant times $A_0m^2$.
+
+For the upper bound let $E$ be a sufficiently large fixed multiple of $\max(L^2/M^2,A_0m^2)$. The identity suffices for the claimed order if $E>A_0/4$. In the remaining range the upper slope inequality follows from the inverse clock bounds with $M$ in place of $B$. To establish the lower slope inequality, use the higher route for the source and the lower route for the target in the obstacle criterion. For a height $z$ off the joins let $a_h(z),a_l(z)$ be their clock derivatives at height $z$. On the complement of
+$$
+S=[0,A_0]\cup[H_+,H_++2A_0]
+$$
+one has $a_l(z)\le K a_h(z)$. Below $H_+$ the source is still on its first leg and its derivative is comparable to $\sqrt z$, which bounds the target derivative up to a constant. Above $H_++2A_0$ the source is on its last leg, and the elapsed clock heights of the two final legs are comparable. On the $E$-neighborhood of $S$ inside $[0,H_*]$, the target derivative is at most $K\sqrt{A_0}$. Near zero this follows from the first-leg bound. Near $H_+$ it follows from the target's final-leg bound and $E\le A_0/4$.
+
+For source heights $p<q$, the source time spent in $[p,q]\setminus S$ is at most $K$ times the target time between $p$ and $q$, by integrating the reciprocal derivatives. The source time spent in $[p,q]\cap S$ is at most $K\sqrt y$, where $y$ is the length of this height set, by the inverse square-root bound on at most two intervals. When $y>0$, the padded interval $[\max(0,p-E),\min(H_*,q+E)]$ contains the $E$-neighborhood of any height it meets in $S\cap[p,q]$, clipped to the clock range. This neighborhood has length at least $E$. It also contains the slow set of length $y$. The target time across the padded interval is consequently at least $\max(E,y)/(K\sqrt{A_0})$. Since $E$ is a sufficiently large multiple of $A_0m^2$, half of that target time covers $m$ times the source time in $S$. The other half covers the time outside $S$, because in the range $E\le A_0/4$ the same choice ensures $m\le1/(2K)$. For $y=0$ the estimate outside $S$ alone suffices. The resulting lower slope inequality completes the construction.
+
+### Leading coefficient at the distortion transition
+
+Suppose $B\sqrt L\to r\in(0,\infty)$. Put $a_0=|c|K_t/4$, let $v>0$ be the common limiting quadratic clock coefficient of the outer legs, and set $\rho=r/\sqrt v$. Then $E_B(L)/L^3\to e_*$, where
+$$
+e_*=\begin{cases}
+1/(8\rho^2),&a_0\ge 3/(8\rho^2),\\
+\text{the unique root in }(0,a_0)\text{ of }\sqrt{a_0-e}=\rho(a_0+e),&a_0<3/(8\rho^2).
+\end{cases}
+$$
+
+Orient the retiming from the higher join heights to the lower. In the height coordinate $x=(z-H_-)/L^3$, the target inverse clock, referred to its last join and divided by $L^{3/2}$, converges uniformly on every bounded interval to $\sqrt{x_+/v}$. This follows from the final-leg expansion for $x>0$. For $x<0$, a change of height $O(L^3)$ before the target's last join takes $O(L^2)$ time on the first leg, plus at most the middle leg's $O(L^3)$ time. The source first leg ends at $x=a_0+o(1)$. On closed intervals below $a_0$ its inverse time increment between scaled heights $x<y$ is $L^2(y-x)(1+o(1))/v$, since its physical clock derivative is $vL+o(L)$ there. Throughout bounded scaled height intervals, including just after the source join, that derivative is at most $vL+o(L)$.
+
+For a trial tolerance $eL^3$ with fixed $e>0$, the lower slope inequality holds for small $L$ by the preceding source-time estimate with $m=B^{-1}$. The limiting upper slope constraint is
+$$
+\sqrt{(y-e)_+}-\sqrt{(x+e)_+}\le\rho(y-x)\qquad (x<y\le a_0).
+$$
+Every strict violation with $y<a_0$ gives a violation at small positive $L$ by the inverse clock limits. The boundary $y=a_0$ follows by continuity. Conversely, a finite-$L$ violation of the upper inequality has clock interval length between $eL^3$ and $O(L^3)$ by the inverse clock bounds. It must be within $O(L^3)$ of $H_-$. Along any sequence of intervals farther away on the left, both routes are on their first legs and their clock derivatives at each height are comparable. Farther away on the right, the same comparability holds on the two final legs. These intervals obey the upper slope inequality as $B\to\infty$. For intervals within $O(L^3)$ of $H_-$, take a convergent subsequence of the scaled endpoints. A limiting upper endpoint $y>a_0$ would force order $L^{3/2}$ source time in the portion beyond the source's last join, whereas the target inverse difference is $O(L^{3/2})$ before multiplication of the source time by $B$. Therefore $y\le a_0$. The uniform upper bound on the source derivative and the target inverse limit imply the displayed inequality must be saturated or violated in the limit.
+
+For $0<e<a_0$, set $u=y-e$ and $w=x+e$. Only $u>0$ and $w<u$ can constrain the inequality. For fixed $u$, the expression $\rho w-\sqrt{w_+}$ is maximized among $w\le u$ at $w=0$ or $w=u$, by convexity on $[0,u]$ and monotonicity on $(-\infty,0]$. The latter choice has strict surplus $2\rho e$. Thus the limiting constraint reduces to
+$$
+\max_{0\le u\le a_0-e}(\sqrt u-\rho u)\le2\rho e.
+$$
+The maximum occurs at $u=\min(a_0-e,1/(4\rho^2))$. The smallest feasible $e$ is exactly the stated $e_*$. For $e>e_*$ with $e<a_0$ the constraint has strict surplus on all pairs that could violate the finite-$L$ condition, so the compactness argument gives feasibility for small $L$. For $e<e_*$ a strict witness below $a_0$ gives infeasibility. Taking both limits proves the coefficient formula.
+
+### Relative gain with the terminal reading retained
+
+Write $C_h,C_l$ for the higher- and lower-join clocks and let $E_g(L)$ be the minimum uniform error allowing a positive static relative gain $g$ on $C_l\circ\phi$. Keep the endpoints in the uniform error. The gain is constant along a path and may be calibrated for each length $L$. A nonunit gain held fixed as $L\to0$ incurs endpoint error $\Theta(L^2)$. A fit of error $E$ satisfies $|g-1|H_*\le E$ at the terminal point, so $\|C_l\circ\phi-C_h\|_\infty\le2E$. If $E_0(L)$ is the optimum with unit relative gain for the same set of retimings, then $E_0(L)/2\le E_g(L)\le E_0(L)$. This keeps the order for both symmetric and asymmetric slope bounds. For a fixed retiming, write $P=C_l\circ\phi$ and $Q=C_h$. The exact error after optimizing gain is
+$$
+\sup_{s,t>0}\frac{|P(s)Q(t)-P(t)Q(s)|}{P(s)+P(t)}.
+$$
+Indeed, the constraints on the gain are the intervals $[(Q(t)-E)/P(t),(Q(t)+E)/P(t)]$ for $t>0$. The displayed quantity is the least $E$ for pairwise intersection. The endpoint interval is compact and lies in the positive half-line at the optimum, since unit gain gives error strictly below $H_*$. Pairwise intersection therefore supplies an admissible common gain. The $t=0$ constraint holds identically.
+
+Let $B\sqrt L\to r\in(0,\infty)$, with $a_0,v,\rho$ as above. Since the two outer legs tend to half the total arclength, $H_-=vL^2/4+o(L^2)$ and $H_*=vL^2/2+o(L^2)$. Write $\eta_0=\lim H_-/H_*=1/2$. The calibrated leading coefficient $e_g=\lim E_g(L)/L^3$ is
+$$
+e_g=\begin{cases}
+1/(8\rho^2),&a_0\ge (3+\eta_0)/(8\rho^2),\\
+\text{the unique root in }(0,a_0/(1+\eta_0))\text{ of }\sqrt{a_0-(1+\eta_0)e}=\rho(a_0+(1-\eta_0)e),&a_0<(3+\eta_0)/(8\rho^2).
+\end{cases}
+$$
+
+To prove this coefficient, test a tolerance $E=eL^3$. Its endpoint bound allows a shift $(g-1)H_-/L^3\le\eta_0 e+o(1)$ of the low join height in scaled units, with $g=1+O(L)$. The limiting inverse target clock about the shifted join $gH_-$ is still $\sqrt{x_+/v}$. The source first leg ends at scaled height at least $a_0-\eta_0 e+o(1)$. A strict violation of the limiting upper slope inequality with $y<a_0-\eta_0 e$ gives a violation for every admissible $g$ by using the heights $gH_-+xL^3$ and $gH_-+yL^3$. Thus the necessary condition is the preceding upper slope inequality on $x<y\le a_0-\eta_0 e$.
+
+For sufficiency take a strictly feasible $e$ with $e<a_0/(1+\eta_0)$. Choose $g=1+(1-\tau)E/H_*$ with a sufficiently small fixed $\tau>0$. This changes the upper endpoint in the limiting inequality to $a_0-(1-\tau)\eta_0 e$, preserving strict slack on the pairs with $y-x\ge2e$. At finite $L$, the gain-adjusted time obstacles contain the unit-gain obstacles of tolerance $\tau E$, by the triangle inequality. The lower slope row is therefore feasible. Any violation of the upper slope row also violates the unit-gain upper row at tolerance $\tau E$. The preceding localization argument confines such a pair to a height interval of length $O(L^3)$ within $O(L^3)$ of $H_-$, with upper limiting source height at or below the first join. In the shifted coordinates the finite-$L$ violation would then saturate or violate the limiting upper slope inequality, against its strict slack. The resulting optimization is
+$$
+\max_{0\le u\le a_0-(1+\eta_0)e}(\sqrt u-\rho u)\le2\rho e.
+$$
+The same maximization over $u$ yields the two stated branches. If the physical observation assigns the free gain to the opposite route, taking the inverse retiming and replacing $g$ by $1/g$ multiplies the error by $1/g=1+O(L)$ for admissible fits. This preserves the leading coefficient.
+
+For $B\sqrt L\to0$, the calibrated coefficient is $a_0/(1+\eta_0)$. Below this value the same two-height witness has a positive limiting left side and zero right side. For the upper bound set $e=a_0/(1+\eta_0)$ and use identity time with $g=1+eL^3/H_*$. At any fixed arclength fraction $s<1/2$ the leading signed high-minus-low clock gap is $|c|b s^2 L^3$, and the gain subtracts $2e s^2 L^3$. On $s>1/2$ the leading gap is $|c|(1-s)(v+bs)L^3$, decreasing to zero, and the gain subtracts an increasing quantity between $\eta_0e L^3$ and $eL^3$. In the shrinking join band the synchronous gap lies between $-o(L^3)$ and $(a_0+o(1))L^3$, while the gain subtracts $(\eta_0 e+o(1))L^3$. These bounds follow from the uniform prefix expansion and give error at most $(e+o(1))L^3$ on the whole route. [Uniform prefix expansion](#ou-actual-balanced-prefix-clock)
+
+The same-mark spectral maximum depends only on the uniform clock error. The absolute clock gap is continuous, starts at zero and attains its maximum $E$. It therefore realizes every lag in $[0,E]$, and the spectral maximum at common gain $\kappa>0$ is $\max_{0\le x\le\kappa E}(1-F(x))$. This expression is an increasing function of the interval length in the weak sense. Since $E_g(L)$ tends to zero, optimizing the maximum gives $1-F(\kappa E_g(L))$ by continuity and small-lag monotonicity. In either regime with $E_g(L)\sim eL^3$, the leading spectral deficit is $3\kappa eL^3\log(1/L)/(4Z)$, where $Z$ is the positive-ordinate Poisson normalizer.
+
+### The second transition when both joins of the lower clock are resolved
+
+Suppose $B\sqrt L\to\infty$ and set $w=L^2/B^2$. If the lower-join route is the two-leg route, then $E_B(L)/w\to v/8$. If the lower-join route is the three-leg route, put $v_m=\langle Sn,n\rangle/2$, the limiting quadratic clock coefficient of its middle leg in the direction $-n$. Let $H_{l,1},H_{l,2}$ be its first and last join heights and set
+$$
+\sigma_L=\frac{H_{l,2}-H_{l,1}}{w}
+\sim\frac{v_m c^4}{4}(BL^2)^2.
+$$
+The middle-leg length is $(c^2/2)L^3+O(L^4)$, giving the stated relation. If $\sigma_L\to\sigma\in[0,\infty]$, then
+$$
+\frac{E_B(L)}{w}\longrightarrow
+\begin{cases}
+\dfrac v2\max\!\left\{q_m\!\left(\min\{\sigma,v^2/(4v_m)\}\right),\ \dfrac14+\max(0,q_m(\sigma))\right\},&\sigma<\infty,\\
+\dfrac v8\max\{1,v/v_m\},&\sigma=\infty,
+\end{cases}
+\qquad q_m(x)=\sqrt{x/v_m}-x/v.
+$$
+The coefficient is $v/8$ at $\sigma=0$ and reaches $v(1+v/v_m)/8$ at $\sigma=v^2/(4v_m)$. All these limits also hold after optimizing the static relative gain with the terminal observation retained. [Balanced geometry and middle-leg length](#ou-actual-balanced-one-two-match)
+
+Orient the retiming from the higher join heights to the lower. In the exact obstacle criterion take $E=ew$ with fixed $e>0$. The lower slope row holds at small $L$, since its sufficient error from the asymmetric estimate is $O(A_0/B^2)=o(w)$. For a violation of the upper row the source clock interval has length at most $O(w)$ by the inverse clock bounds. It must lie within $O(w)$ of a reset height on the lower route. Near the origin both clocks have comparable first-leg derivatives at the same height. On the other parts of a lower-route leg, at clock distance $\gg w$ after its preceding reset, the upper bound $O(L)$ for the higher-route derivative and the lower bound proportional to the square root of that distance for the lower-route derivative give a ratio $o(B)$. Integrating inverse clock derivatives excludes violation on those intervals. The endpoint pair satisfies the row directly. Thus violations occur in interior intervals whose heights are near a lower reset. The higher route is still on its first leg throughout such intervals, with clock derivative $vL+o(L)$.
+
+For an interior interval with source heights $p,q$, let $z_1=p+E$ and $z_2=q-E$. A violation requires $z_1<z_2$. Relative to a nearby lower reset, scale the two heights by $w$ and the target time by $\sqrt w$. If the scaled target inverse clock tends to $f$, the limiting upper-row feasibility condition for these pairs is
+$$
+\sup_{x\le y}\bigl(f(y)-f(x)-(y-x)/v\bigr)\le 2e/v.
+$$
+The source time of the padded interval is $(z_2-z_1+2E)(1+o(1))/(vL)$, and $B\sqrt w=L$. A strict limiting violation gives finite-$L$ source heights by setting $p=z_1-E,q=z_2+E$. Conversely, the localization and the interval bound give bounded scaled coordinates for any violating sequence after choosing a neighboring reset. Uniform convergence there rules out a violation when the limiting supremum has strict slack.
+
+A single reset with coefficient $v_j$ gives $f(x)=\sqrt{x_+/v_j}$. Just before the reset the inverse change on the $w$ height scale is $o(\sqrt w)$, since the prior leg's accumulated height divided by $w$ tends to infinity. The supremum for this profile is $v/(4v_j)$, attained with initial height zero and final height $v^2/(4v_j)$. For two resets at finite scaled separation $\sigma$, use the first as origin. The inverse profile is zero on $x\le0$, equals $\sqrt{x/v_m}$ on $[0,\sigma]$, and equals $\sqrt{\sigma/v_m}+\sqrt{(x-\sigma)/v}$ on $[\sigma,\infty)$. This follows uniformly on bounded intervals from the smooth clock expansions based at the exact join heights. In the middle interval the maximal increment of $f(x)-x/v$ is $q_m(\min(\sigma,v^2/(4v_m)))$. For an interval reaching the final leg the best final-leg increment is $1/4$. The best contribution from a suffix of the middle leg is $\max(0,q_m(\sigma))$, since the concave function $q_m$ has its minimum on $[0,\sigma]$ at an endpoint. These options give the finite formula. For $\sigma_L\to\infty$, each bounded scaled interval sees at most one reset. Before the second reset the middle clock derivative is comparable to $\sqrt{H_{l,2}-H_{l,1}}\gg\sqrt w$, so that reset also has the single-reset profile. Taking the larger of the two single-reset values gives the infinite-separation formula.
+
+For a gain-adjusted fit at the trial error $E=ew$, the endpoint constraint forces $g=1+O(w/L^2)$. The gain moves the exact reset heights by $O(w)$ and changes their separation divided by $w$ by $o(1) whenever the limit is finite. An infinite separation stays infinite. Centering at the shifted reset heights leaves the source derivative $vL+o(L)$ and all the limiting target profiles unchanged. The strict lower witnesses therefore apply uniformly to admissible gains. Unit gain gives the matching upper bound. Where $E_g(L)\sim ew$, the optimized same-mark spectral deficit is asymptotic to $\kappa ew\log(1/w)/(4Z)$.
+
+### Finite zero cutoff at the two distortion scales
+
+Use all positive critical-line ordinates $\gamma\le T$ with multiplicity and normalized signed weights proportional to $(1/4+\gamma^2)^{-1}$. Write $F_T$ for their characteristic function, $Z_T$ for the positive-ordinate normalizer and $Z=\lim_{T\to\infty}Z_T$. Either clock optimum above, with or without static gain, gives $D=\kappa E(L)\to0$ at common gain $\kappa>0$. For a fit of error $E$ the continuous absolute clock gap takes every value from zero to $E$. Optimizing the maximum measured deficit therefore gives exactly $G_T(D)=\max_{0\le t\le D}(1-F_T(t))$, by continuity and monotonicity of this envelope in $D$.
+
+If $TD\to a\in(0,\infty]$, then
+$$
+G_T(D)\sim \frac{D\log(1/D)}{2\pi Z}I(a),\qquad
+I(a)=\int_0^a\frac{1-\cos u}{u^2}\,du,\quad I(\infty)=\frac\pi2.
+$$
+If $T\to\infty$ and $TD\to0$, then $G_T(D)\sim D^2 T\log T/(4\pi Z)$. At fixed nonempty cutoff, $G_T(D)\sim \mu_2(T)D^2/2$, where $\mu_2(T)$ is the second moment of the normalized signed law.
+
+Put $d=D$ and define $\nu_d=(d/\log(1/d))\sum_{\gamma>0}\delta_{d\gamma}$. The zero counting law gives convergence to $du/(2\pi)$ on bounded intervals. With $0\le q\le1$, the exact normalized deficit is
+$$
+\frac{1-F_T(qd)}{d\log(1/d)}=\frac1{Z_T}\int_{(0,Td]}\frac{1-\cos(qu)}{u^2+d^2/4}\,d\nu_d(u).
+$$
+Near zero the integrand is bounded by $1/2$ and the mass of $[0,\epsilon]$ has limit $\epsilon/(2\pi)$. For $u\ge R\ge2$, dyadic summation of the zero counting upper bound gives $\int_R^\infty 2u^{-2}\,d\nu_d(u)=O((1+\log R)/R)$ uniformly in small $d$. On the intervening compact interval the integrands converge uniformly in $q$, and weak convergence on a finite mesh of $q$ values followed by equicontinuity gives uniform convergence of the integrals. A finite moving cutoff causes no jump in the limit because the limiting measure has no atoms. The resulting limit is $qI(qa)/(2\pi Z)$, with value zero at $q=0$. It is increasing in $q$ and attains its maximum at $1$. The full integral is the Dirichlet integral after integration by parts. For $Td\to0$, the Taylor remainder is relatively $O((Td)^2)$ in the deficit at $d$, and each cosine deficit is increasing up to $d$. The second moment satisfies $\mu_2(T)\sim T\log T/(2\pi Z)$ since $\gamma^2/(1/4+\gamma^2)=1-O(\gamma^{-2})$. This also proves the fixed-cutoff assertion. [Poisson spectral normalization and zero counts](#ou-actual-balanced-terminal-reference)
+
+At the second transition $BL^2\to\beta\in(0,\infty)$ one has $D\sim\kappa e L^6/\beta^2$, with $e$ given by the two-reset coefficient. A band with $TL^6\to h\in(0,\infty)$ retains the fraction $(2/\pi)I(\kappa e h/\beta^2)$ of the full leading spectral deficit. A cutoff growing faster than $L^{-6}$ retains the full coefficient. Slower growth gives the quadratic finite-band law. The same criterion with $D$ of order $L^3$ applies at the first distortion transition. For large $a$, the lost fraction is $2/(\pi a)+O(a^{-2})$ by integrating the cosine tail by parts. In the registered signed-displacement echo, $r$ echoes with displacement $\gamma d/(4r)$ multiply to the intended phase for signed lag $d$, including the common gain in $d$. With a fixed chart cap $z_{\max}$ they supply the band $TD\le4r z_{\max}$. [Signed displacement echo](#ou-actual-balanced-terminal-reference)
+
+For cutoffs with $TD$ bounded below by a positive constant the finite-band result has the quantitative form
+$$
+G_T(D)=\frac{D}{2\pi Z_T}\bigl[\log(1/D)I(TD)+J(TD)\bigr]+O(D^2\log(1/D)),\qquad
+J(a)=\int_0^a\frac{1-\cos u}{u^2}\log\!\frac{u}{2\pi}\,du.
+$$
+The error is uniform in such cutoffs, including $T=\infty$ with $Z_\infty=Z$. For a proof write the positive zero count as the integrated density $(2\pi)^{-1}\log(x/(2\pi))$ plus $O(\log(2+x))$, using the Riemann–von Mangoldt estimate. At lag $d$, partial summation against $f_d(x)=(1-\cos(dx))/(1/4+x^2)$ bounds the count error by a constant times
+$$
+|f_d(T)|\log(2+T)+\int_0^T|f'_d(x)|\log(2+x)\,dx.
+$$
+For $x\le1$ use $|f'_d(x)|=O(d^2x)$. For $1\le x\le1/d$, write $(1-\cos(dx))/x^2=d^2(1-\cos u)/u^2$ at $u=dx$. Its derivative is $O(d^4x)$ there and replacing $x^2$ by $1/4+x^2$ adds $O(d^2x^{-3})$ to the derivative estimate. For $x\ge1/d$ use $|f'_d(x)|=O(d/x^2+x^{-3})$. These bounds give $O(d^2\log(1/d))$, including the endpoint term. Replacing $1/4+x^2$ by $x^2$ in the smooth density integral costs $O(d^2)$ by $1-\cos(dx)\le d^2x^2/2$ and integrability of $|\log(x/(2\pi))|/(1/4+x^2)$. Substitution $u=dx$ gives the displayed two-term approximation for $1-F_T(d)$.
+
+It remains to maximize. With $d=qD$ and $a=TD$, the leading term in units of $D/(2\pi Z_T)$ is $\log(1/D)\,qI(qa)$. The remaining smooth terms are $q\log(1/q)I(qa)+qJ(qa)$. They are uniformly bounded for $q\in[0,1]$, and their first derivatives are uniformly bounded for $q\in[1/2,1]$. The leading term has strictly positive derivative bounded below by a positive multiple of $\log(1/D)$ on this latter interval, since $a$ is bounded below. Its value at $q=1$ exceeds every value on $[0,1/2]$ by a positive multiple of $\log(1/D)$. The smooth approximation therefore has its maximum at $q=1$ for small $D$. The uniform remainder $O(D^2\log(1/D))$ transfers that value to the measured maximum.
+
+### Comparison rate with coherent reuse of a marked ordinate
+
+Consider the repeated-phase dark-port test in the terminal-reference interface. Each block draws one independent hidden mark from the band and makes $m$ coherent comparisons at a single shutter before the dark-port measurement. Count every slot and allow $1\le m\le R$. The maximum available absolute lag in a calibrated fit is $D$. The allowed lags fill $[0,D]$, so the largest probability of a dark event in an $m$-slot block is $G_T(mD)/2$. Define the largest dark probability per comparison by
+$$
+\mathcal R(T,D,R)=\max_{1\le m\le R}\frac{G_T(mD)}{2m}.
+$$
+For $T\to\infty$, $TD\to0$, and $RTD\to\beta\in[0,\infty]$, the sharp equivalents in this protocol are
+$$
+\mathcal R(T,D,R)\sim
+\begin{cases}
+RTD^2\log T/(8\pi Z), &\beta=0,\\
+D\log T\, I(\beta)/(4\pi Z),&0<\beta<\infty,\\
+D\log T/(8Z),&\beta=\infty.
+\end{cases}
+$$
+
+For $mTD\to a\in(0,\infty)$, the finite-band formula gives $G_T(mD)/(2m)\sim D\log T\, I(a)/(4\pi Z)$. If $mTD\to0$, the quadratic formula gives $G_T(mD)/(2m)\sim mTD^2\log T/(8\pi Z)$. In the $\beta=0$ regime this estimate is uniform for all allowed $m$, and $m=R$ is optimal to leading order. When $0<\beta<\infty$, applying the two formulas along subsequences and using monotonicity of $I$ gives the upper bound, and $m=R$ attains it. When $\beta=\infty$, choose $m\le R$ such that $mTD\to\infty$ with $\log(mTD)=o(\log T)$. Then $mD\to0$ and the full-coefficient finite-band formula gives the claimed rate. For the upper bound, bounded $mTD$ is handled by the preceding formulas. If $mTD\to\infty$ and $mD\to0$, the logarithm in the normalized rate becomes $\log(1/(mD))\le\log T$. When $mD$ is bounded away from zero, the rate is $O(D)$ by the unit upper bound for a probability. This exhausts the possible maximizing subsequences.
+
+At fixed missed-detection probability $\epsilon\in(0,1)$ and zero false detection, the optimal worst-case count within this dark-port protocol is $(\log(1/\epsilon)+o(1))/\mathcal R(T,D,R)$. Repeating the rate-achieving block attains it because its dark probability tends to zero. For the lower bound, choose any scheme with a competitive budget $N=O(1/\mathcal R)$. When $\beta>0$, every block has $mD\le ND=O(1/\log T)$, and when $\beta=0$ it has $mD\le RD=o(1)$. Hence all individual dark probabilities tend to zero uniformly, by continuity at the origin of the full characteristic function and the vanishing omitted mass. Conditional on any private random choices, along the all-bright history the logarithm of the reciprocal of the missed-detection probability is the sum of $-\log(1-p_m)=(1+o(1))p_m$. Each block contributes at most $(1+o(1))m\mathcal R$. Averaging over private randomness preserves the resulting uniform lower bound for the missed-detection probability. The earlier channel-comparison theorem gives order bounds for the wider class with general inter-query operations. [General block comparison bounds](#ou-actual-balanced-terminal-reference)
+
+At the second distortion transition, $D\sim d_0L^6$ for $d_0>0$. For $T\asymp L^{-a}$ with $0<a<6$, the reuse transition is at $R$ of order $L^{-(6-a)}$. If $RTD\to\beta\in(0,\infty]$, the optimized rate in this protocol relative to the full-spectrum fresh-mark rate tends to $(a/6)(2/\pi)I(\beta)$. This factor includes both the retained bandwidth and the number of coherent comparisons sharing each newly drawn ordinate.
