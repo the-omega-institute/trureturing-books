@@ -17532,6 +17532,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/Kernel.scalar_preserves_relation": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/Kernel",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SingularTangentContinuation.Kernel.scalar_preserves_relation",
+      "kind": "theorem",
+      "statement_id": "sha256:3f6cfea3264ab86dd374998f504849775ba9b605d707590d1bb349fb06e0af9b",
+      "line": 121,
+      "signature": "theorem scalar_preserves_relation (L : Frame) : PreservesObservedEquality L ↔ ∃ r : ℝ, L = r • (1 : Frame)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/Kernel.singular_average_eq_read": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/Kernel",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SingularTangentContinuation.Kernel.singular_average_eq_read",
+      "kind": "theorem",
+      "statement_id": "sha256:3f6cfea3264ab86dd374998f504849775ba9b605d707590d1bb349fb06e0af9b",
+      "line": 44,
+      "signature": "theorem singular_average_eq_read (A : Frame) : singularAverage A = singularRead A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/NativeRotations.all_native_residual_dimensions": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/NativeRotations",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SingularTangentContinuation.NativeRotations.all_native_residual_dimensions",
+      "kind": "theorem",
+      "statement_id": "sha256:3bb8e939c9f0b1087c8d80130564c250abd734743d60ef7428cfa0ed6077a922",
+      "line": 172,
+      "signature": "theorem all_native_residual_dimensions (r : Reference) : ∃ (k : Fin 5) (u : Reference), realRotation r = conjugation u (representative k) ∧ Module.finrank ℝ (residual (realRotation r)) = kernelDimension k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight.joint_readout_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight",
       "name": "D5.S3.Geometry.UnitQuaternions.HopfBilinearEight.joint_readout_law",
