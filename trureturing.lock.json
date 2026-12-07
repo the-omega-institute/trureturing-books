@@ -17730,6 +17730,97 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagActualClock.actual_width_one_three_lag_bound": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagActualClock",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagActualClock.actual_width_one_three_lag_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:dc50420fb3e195cd24a0ae7c5aa3f0089b5666449d7b7fb197ac53b2fa3ca9bd",
+      "line": 27,
+      "signature": "theorem actual_width_one_three_lag_bound (s : ℝ) (hs : s ≠ 0) : condition (threeLag s) < (9 : WithTop ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrame.frobenius_condition_eq": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrame.frobenius_condition_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:98eeccffbf77bafbaad881c88bc8d5a06e52274978227c6a6264a078f52dc8df",
+      "line": 151,
+      "signature": "theorem frobenius_condition_eq (g : ℝ) (lower : -(1/2 : ℝ) ≤ g) (upper : g ≤ 1) : frobeniusCondition g = condition g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrame.pooled_response_decomposition": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrame.pooled_response_decomposition",
+      "kind": "theorem",
+      "statement_id": "sha256:98eeccffbf77bafbaad881c88bc8d5a06e52274978227c6a6264a078f52dc8df",
+      "line": 37,
+      "signature": "theorem pooled_response_decomposition (g : ℝ) (A : Frame) : pooledResponse g A = scalarPart A + ((1+g)/2) • traceFreeDiagonal A + ((2+g)/3) • skewPart A + ((1+2*g)/3) • symmetricOffDiagonal A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.minimax_attaining_clock": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.minimax_attaining_clock",
+      "kind": "theorem",
+      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "line": 772,
+      "signature": "theorem minimax_attaining_clock (n : ℕ) (hn : 3 ≤ n) (w : ℕ → ℝ) (mass : ∑ k ∈ Finset.range n, w k = 1) : ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ Symmetric μ ∧ condition (pooled n w μ 1) = ((3 * (n : ℝ) / (n - 2) : ℝ) : WithTop ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.one_or_two_singular": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.one_or_two_singular",
+      "kind": "theorem",
+      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "line": 780,
+      "signature": "theorem one_or_two_singular (n : ℕ) (small : n = 1 ∨ n = 2) (w : ℕ → ℝ) (mass : ∑ k ∈ Finset.range n, w k = 1) : ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ Symmetric μ ∧ condition (pooled n w μ 1) = ⊤",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.triangle_positive_square": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.triangle_positive_square",
+      "kind": "theorem",
+      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "line": 179,
+      "signature": "theorem triangle_positive_square {n : ℕ} (hn : 0 < n) (θ : ℝ) : 1/(n:ℝ) + (∑ k ∈ Finset.range n, triangle n k * Real.cos ((k+1 : ℕ)*θ)) = Complex.normSq (phasorSum n θ) / ((n:ℝ) * (n+1 : ℕ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.triangular_minimax_weights": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.triangular_minimax_weights",
+      "kind": "theorem",
+      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "line": 725,
+      "signature": "theorem triangular_minimax_weights (n : ℕ) (hn : 3 ≤ n) (w : ℕ → ℝ) (positive : ∀ k ∈ Finset.range n, 0 ≤ w k) (mass : ∑ k ∈ Finset.range n, w k = 1) : MeetsBound n w ↔ ∀ k < n, w k = triangle n k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.equal_prior_optimum": {
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SharedFrameMarker.equal_prior_optimum",
