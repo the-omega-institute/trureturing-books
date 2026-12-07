@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "04811c0157ebaf6a743945d1ac29cfb8fadf49a8",
-  "pinned_at": "2026-12-07T08:14:02Z",
+  "commit": "67c0f7fb10d153d86d0194e76dfdc598cac0b420",
+  "pinned_at": "2026-12-07T09:18:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17662,6 +17662,96 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.chart_split": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.chart_split",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 112,
+      "signature": "theorem chart_split (t : Face) : split (asTriangle t) = [asTriangle (child t (some 0)), asTriangle (child t (some 1)), asTriangle (child t (some 2)), asTriangle (rotateLabels (child t none))]",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.depth_parity": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.depth_parity",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 498,
+      "signature": "theorem depth_parity (L : Nat) (positive : 0 < L) : CompatibleSubgroup L ⊤ ↔ L % 2 = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.depth_three_fixed_counts": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.depth_three_fixed_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 569,
+      "signature": "theorem depth_three_fixed_counts : Fintype.card (Function.fixedPoints (wordPermutation 3 cyclic)) = 1 ∧ ∀ p : Equiv.Perm (Fin 8), p ^ 3 = 1 → 4 ≤ Fintype.card (Function.fixedPoints (Prod.map p p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.mesh_coordinates_natural": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.mesh_coordinates_natural",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 99,
+      "signature": "theorem mesh_coordinates_natural (g : Equiv.Perm (Fin 3)) {L : Nat} (w : Fin L → Digit) : octantFace (fun j => (w j).map g) = permuteFace g (octantFace w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.mirror_transpose": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.mirror_transpose",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 531,
+      "signature": "theorem mirror_transpose (L : Nat) (r : Equiv.Perm (Fin 3)) (reflection : IsReflection r) : ∃ e : (Fin L → Digit) ≃ Endpoints L × Endpoints L, ∀ w, e (wordPermutation L r w) = (e w).swap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.no_extension_of_transpose": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.no_extension_of_transpose",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 550,
+      "signature": "theorem no_extension_of_transpose {L : Nat} (positive : 0 < L) (r : Equiv.Perm (Fin 3)) (reflection : IsReflection r) (e : (Fin L → Digit) ≃ Endpoints L × Endpoints L) (mirror : ∀ w, e (wordPermutation L r w) = (e w).swap) : ¬ ∀ g : Equiv.Perm (Fin 3), RespectsSlots (e.permCongr (wordPermutation L g))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.odd_subgroups": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.odd_subgroups",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 507,
+      "signature": "theorem odd_subgroups (L : Nat) (odd : L % 2 = 1) (H : Subgroup (Equiv.Perm (Fin 3))) (compatible : CompatibleSubgroup L H) : (∀ g ∈ H, ∀ h ∈ H, g ≠ 1 → h ≠ 1 → g = h) ∧ (∀ g ∈ H, g ≠ 1 → IsReflection g)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/OctantEdgeSumFrame.result": {
       "module": "D5/S3/Geometry/UnitQuaternions/OctantEdgeSumFrame",
       "name": "D5.S3.Geometry.UnitQuaternions.OctantEdgeSumFrame.result",
@@ -19778,6 +19868,19 @@
       "line": 214,
       "signature": "public theorem mixed_gram_ratio_gap_eq_iff_overlaps (n u v w : Nat) (hu : Nat.le u n.succ.succ) (hv : Nat.le v n.succ.succ) : let N",
       "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/MarkedLiftFibers.marked_lift_fibers": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/MarkedLiftFibers",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.MarkedLiftFibers.marked_lift_fibers",
+      "kind": "theorem",
+      "statement_id": "sha256:6af459e5a13c100ea1a617276aab5488d93a514af0651fad3b7df3b7e64acf5b",
+      "line": 209,
+      "signature": "theorem marked_lift_fibers (full : Bool) : (∀ p : ProjectiveOrbits full, fiberSize full p = 0 ∨ fiberSize full p = 2 ∨ fiberSize full p = 4) ∧ (countClassesWith full 0, countClassesWith full 2, countClassesWith full 4) = (if full then (2,2,7) else (2,2,10)) ∧ liftableCount full = (if full then 9 else 12)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
         "propext"
       ]
     },
@@ -33948,6 +34051,19 @@
       "line": 86,
       "signature": "theorem exists_real_rephasing_iff_triple_products_real {N : ℕ} (G : Matrix (Fin N) (Fin N) ℂ) (hG : G.IsHermitian) (i₀ : Fin N) (hne : ∀ j, G i₀ j ≠ 0) : (∃ θ : Fin N → ℝ, ∀ i j, (Complex.exp (θ i * I) * G i j * Complex.exp (-(θ j) * I)).im = 0) ↔ ∀ i j k, (G i j * G j k * G k i).im = 0"
     },
+    "D5/S3/Quantum/PureState/CubeAntipodeHolonomy.improper_bloch_transport": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeHolonomy",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeHolonomy.improper_bloch_transport",
+      "kind": "theorem",
+      "statement_id": "sha256:889252fac6568e9f6302ce2b4737fceecfa5487df753dbbe32f14b87cf2726f8",
+      "line": 147,
+      "signature": "theorem improper_bloch_transport (R : R3) (orthogonal : Rᵀ * R = 1) (improper : R.det = -1) (n : Nat) (p : ℂ → ℝ → ℝ) : (∃ Φ : CompletelyPositiveMap (CStarMatrix (BitWords n) (BitWords n) ℂ) (CStarMatrix (Fin 2) (Fin 2) ℂ), (∀ M : Matrix (BitWords n) (BitWords n) ℂ, M.PosSemidef → (fullAction Φ M).trace.re ≤ M.trace.re) ∧ (∀ z u, CubePromise z u → fullAction Φ ((((1 + (u : ℂ)) ^ n)⁻¹ : ℂ) • spinorProjector (tensorSpinor n z)) = (p z u : ℂ) • target z u)) ↔ (∃ Φ : CompletelyPositiveMap (CStarMatrix (BitWords n) (BitWords n) ℂ) (CStarMatrix (Fin 2) (Fin 2) ℂ), (∀ M : Matrix (BitWords n) (BitWord",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/PureState/CubeAntipodeInstruments.five_copy_channel": {
       "module": "D5/S3/Quantum/PureState/CubeAntipodeInstruments",
       "name": "D5.S3.Quantum.PureState.CubeAntipodeInstruments.Five.five_copy_channel",
@@ -33968,6 +34084,71 @@
       "statement_id": "sha256:d73d74fb426a138dfd28ca8f3bb0a0e06e0f8dcb491f49ed4dd587988e52c745",
       "line": 69,
       "signature": "theorem four_copy_instrument : (∑ r, (success r).conjTranspose * success r) + (∑ r, (failure r).conjTranspose * failure r) = 1 ∧ ∀ (z : ℂ) (u : ℝ) (_ : 0 < u) (_ : conj z * z = (u : ℂ)) (_ : z^4 = (u : ℂ)^2) (_ : 1 + u^2 = 4*u), PhyslibLeaf.MatrixMap.of_kraus success success (input z u) = (2/3 : ℂ) • target z u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeOptimality.at_least_five_exact": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeOptimality",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeOptimality.at_least_five_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:d13f906891e8adea860608a4fc62d4a3c82071a5fd3b37d00f389b0ee3ca797f",
+      "line": 792,
+      "signature": "theorem at_least_five_exact (n : Nat) (hn : 5 ≤ n) : ∃ C : QuantumChannel (BitWords n) (Fin 2), ∀ z u, CubePromise z u → fullAction C.toCompletelyPositiveMap ((((1 + (u : ℂ)) ^ n)⁻¹ : ℂ) • spinorProjector (tensorSpinor n z)) = target z u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeOptimality.at_most_three_tensor_zero": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeOptimality",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeOptimality.at_most_three_tensor_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:d13f906891e8adea860608a4fc62d4a3c82071a5fd3b37d00f389b0ee3ca797f",
+      "line": 470,
+      "signature": "theorem at_most_three_tensor_zero (n : Nat) (hn : n ≤ 3) (Φ : CompletelyPositiveMap (CStarMatrix (BitWords n) (BitWords n) ℂ) (CStarMatrix (Fin 2) (Fin 2) ℂ)) (exactOutput : ∀ z u, CubePromise z u → (fullAction Φ (spinorProjector (tensorSpinor n z))).mulVec ![1,z] = 0) (z : ℂ) : fullAction Φ (spinorProjector (tensorSpinor n z)) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeOptimality.four_tensor_attains": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeOptimality",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeOptimality.four_tensor_attains",
+      "kind": "theorem",
+      "statement_id": "sha256:d13f906891e8adea860608a4fc62d4a3c82071a5fd3b37d00f389b0ee3ca797f",
+      "line": 645,
+      "signature": "theorem four_tensor_attains : ∃ Φ : CompletelyPositiveMap (CStarMatrix (BitWords 4) (BitWords 4) ℂ) (CStarMatrix (Fin 2) (Fin 2) ℂ), (∀ M : Matrix (BitWords 4) (BitWords 4) ℂ, M.PosSemidef → (fullAction Φ M).trace.re ≤ M.trace.re) ∧ ∀ z u, CubePromise z u → fullAction Φ ((((1+(u:ℂ))^4)⁻¹ : ℂ) • spinorProjector (tensorSpinor 4 z)) = (2/3 : ℂ) • target z u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeOptimality.four_tensor_cp_upper": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeOptimality",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeOptimality.four_tensor_cp_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:d13f906891e8adea860608a4fc62d4a3c82071a5fd3b37d00f389b0ee3ca797f",
+      "line": 443,
+      "signature": "theorem four_tensor_cp_upper (Φ : CompletelyPositiveMap (CStarMatrix (BitWords 4) (BitWords 4) ℂ) (CStarMatrix (Fin 2) (Fin 2) ℂ)) (traceNonincreasing : ∀ M : Matrix (BitWords 4) (BitWords 4) ℂ, M.PosSemidef → (fullAction Φ M).trace.re ≤ M.trace.re) (exactOutput : ∀ z u, CubePromise z u → (fullAction Φ (spinorProjector (tensorSpinor 4 z))).mulVec ![1,z] = 0) (z : ℂ) (u : ℝ) (h : CubePromise z u) : (fullAction Φ (spinorProjector (tensorSpinor 4 z))).trace.re / (1+u)^4 ≤ (2/3 : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeOptimality.tensor_spinor_trace": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeOptimality",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeOptimality.tensor_spinor_trace",
+      "kind": "theorem",
+      "statement_id": "sha256:d13f906891e8adea860608a4fc62d4a3c82071a5fd3b37d00f389b0ee3ca797f",
+      "line": 739,
+      "signature": "theorem tensor_spinor_trace (n : Nat) (z : ℂ) (u : ℝ) (h : CubePromise z u) : (spinorProjector (tensorSpinor n z)).trace = (1 + (u : ℂ)) ^ n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
