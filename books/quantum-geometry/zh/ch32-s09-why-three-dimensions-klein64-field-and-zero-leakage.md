@@ -261,3 +261,7 @@ $$
 $$
 
 既然闭合 `Klein64` 空间内部彻头彻尾全都是零泄漏自相似嵌套的三维三元数圆弧场，那么电磁力、弱核力、强核力与宏观时空引力便再也不需要任何十维紧致流形或巨型单群矩阵外壳——让我们携着这枚唯一自锁的三维克莱因原胞，正式迈入 **[第三十三章 万力归弧与极小圆弧场大统一（AF-GUT）](ch33-unified-arc-forces-and-af-gut.md)**！
+
+::: {.viz src="klein64-why-three-dimensions-sieve-sandbox" height="620"}
+完整实验室（`OMEGA//DIM3-SIEVE`）：在三栏暗色实验室中跨越候选维数 $d \in \{1, 2, 3, 4, 7\}$ 并排运行五张维数筛实验卡（`codimensional-bivector-field-closure`、`midpoint-simplex-vs-d4-octahedron-shattering`、`klein64-operator-geometry-zero-leakage`、`fermat-prime-blind-holes-vs-six-primes`、`hopf-link-and-associator-master-sieve`）；双透镜切换在「`数学筛：计数、格拉姆与 Lean（LEAN ✓ / NUM）`」与「`物理读法：旋度场、相干与拓扑锁（MODEL）`」间原地对照；青色绘制留在空间内的坐标轴、`56` 个非对角胞与无缺口点亮的六素数 `{2, 3, 5, 7, 11, 13}`，品红绘制溢出的转动面、`d = 2` 空格、`d = 4` 幽灵胞与两平方和盲洞 `{3, 7, 11}`，紫色绘制转轴、对偶、角上单形与 `8` 个对角胞，琥珀色专用于当前维数、激活卡与进度手柄 `#stageHandle`，红色严格限于依据栏与抽屉中的三枚未决 `OPEN` 边界（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-ch34-sm-generations-and-couplings]、[@prob-ch39-af-gut-threshold-and-proton-stability]）。
+:::

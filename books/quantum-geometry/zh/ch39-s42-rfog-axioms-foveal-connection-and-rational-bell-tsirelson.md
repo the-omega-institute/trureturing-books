@@ -266,3 +266,7 @@ $$
 :::
 
 固定测量下的 CHSH 读数和固定基捏合后的线性熵，都可以从同一枚有限矩阵算出。[§39.13 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、纠缠—曲率互补圆与量子引力模型](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)给出贝尔种子的互补圆，再用可复算的例子检验这些读数与几何的关系。
+
+::: {.viz src="rfog-foveal-connection-bell-tsirelson-sandbox" height="620"}
+完整实验室（`OMEGA//RFOG-CORE`）：在三栏暗色实验室骨架上串联五张递进实验卡（`five-zero-irrational-axioms-atlas`、`reciprocal-inversion-and-throat-isometry`、`division-free-foveal-spinor-connection`、`rational-pell-bell-tsirelson-staircase`、`octarcon64-predictions-and-falsifiability`），联动三层图层开关（`射影载体 T₃（玻璃球与腰）`、`八分体 E₁/₈ 与 64 胞`、`κ 读数与弦`）、四阶佩尔旋子选择器 `(3,4,5) … (696,697,985)` 与注意捏合档位 $\eta \in \{0, 1/3, 4/7, 1\}$；双透镜切换在「`有理代数与 Lean 内核透镜（LEAN ✓ / NUM）`」与「`RFOG 公理与可证伪预言透镜（MODEL）`」间原地对照；青色绘制内积、留在腰环内的点与相干，紫色绘制旋子、喉道与越过腰的一侧，品红绘制离开的误差与离散齐雷尔松赤字 $4/c^2$，琥珀色专用于当前激活量、激活卡与舞台手柄 `#stageHandle`，红色严格限于依据栏与抽屉中的未决 `OPEN` 边界（[@prob-ch34-sm-generations-and-couplings]、[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
+:::

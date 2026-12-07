@@ -671,3 +671,7 @@ $$
 :::
 
 互补圆给出指定贝尔种子的 CHSH 读数与线性熵之间的精确关系。曲率重建与侧钟干预用到给定的几何、钟哈密顿量和制备规则。由 $\mathbf{\Omega}$ 导出物质耦合、连续引力方程与跨视界动力学仍是开放问题。接下来的[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)回到这些构造所依赖的克莱因 64 和折叠几何。
+
+::: {.viz src="world-operator-quantum-gravity-closure-sandbox" height="620"}
+完整实验室（`OMEGA//WORLD-OP64`）：围绕同一枚 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}(\boldsymbol{\psi}, \eta)$ 串联五张递进实验卡（`state-metric-world-operator-56-plus-8`、`entanglement-curvature-pythagorean-circle`、`uv-ir-folding-and-walsh-relative-time`、`free-fall-spinor-equivalence-and-klein-parity`、`unimodular-horizon-bounce-and-panorama`）与五组整幅种子态切换（`[1⁸]`、`GHZ8`、`[1⁵, 0³]`、`Bell`、`[1, 0⁷]`）；双透镜切换在「`精确有理代数与 Lean 内核透镜（LEAN ✓ / NUM）`」与「`世界算符量子引力诠释透镜（MODEL）`」间原地对照；紫色绘制 `8` 个对角格与转轴，青色绘制 `56` 个非对角相干格与线，品红绘制退相干丢掉的那一份与面积，中性墨色绘制底板、尺子与轴，琥珀色专用于当前推动的量（$\eta, k$ 或转角）、激活卡与舞台手柄 `#stageHandle`，红色严格限于依据栏与抽屉中的未决 `OPEN` 边界（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-ch34-sm-generations-and-couplings]、[@prob-appendix-d-time-horizon]、[@prob-ch34-past-hypothesis-and-cosmological-constant]）。
+:::

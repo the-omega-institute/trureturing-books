@@ -249,3 +249,7 @@ $$
 至此，第三十五章八节长卷圆满收官：从“乘着光来”的遗忘初始化、双曲快度阶梯与生成元商空间（[§35.1](ch35-light-pulse-and-self-referential-table.md)–[§35.5](ch36-s04-padic-table-expansion.md)），经齐肯多夫—皮索—劳齐无进位沙盘（[§35.6](ch39-s05-pisot-clifford-rauzy.md)）与黄金切投灵魂—遗迹吸引子（[§35.7](coda-s03-golden-cut-observers.md)），直至本节以四支柱纯有理模型（`MODEL`）串联有限有理斐波那契链的反死晶排斥、`65 - 64 = +1` 喉道锁、`No-11` 阻塞编码与三维博罗梅安二十面体准晶。
 
 接下来，让我们把镜头拉回每一个昼夜交替的当下，翻开 **[第三十六章 梦境量子擦除、宇宙本体 QRAM 与主动停机折叠](ch38-observer-memory-pointer-and-ontological-qram.md)**——见证夜间梦境如何执行可逆量子擦除、观察者如何作为本体 QRAM 的记忆指针解引用世界并主动按下 $\varepsilon_{\mathrm{self}}$ 停机键！
+
+::: {.viz src="cosmic-fibonacci-borromean-quasicrystal-sandbox" height="620"}
+完整实验室（`OMEGA//FIB-ORIGIN`）：围绕四大纯有理反死晶机制串联五张递进实验卡（`phyllotaxis-anti-crystal-dome`、`f64-reciprocal-scale-self-reference`、`octant-zigzag-cassini-65-minus-64`、`pauli-no11-zeckendorf-64-encoder`、`borromean-orthogonal-icosahedron`）与转角 $\alpha$、`Klein64` 编号 $k$、斐波那契阶 $n$ 及单矩形移除与轴向拉开距离控制；双透镜切换在「`精确有理数与卡西尼透镜（LEAN ✓ / NUM）`」与「`反晶体宇宙涌现透镜（MODEL）`」间原地对照；青色与紫色绘制反向双螺旋族、中项折返向量、合法 `No-11` 字、短棱及黄金方向与转轴，品红绘制锁死的周期辐条、被剪除的 `11` 分支与相反符号，琥珀色专用于当前推动的量与舞台手柄 `#stageHandle`，红色严格限于依据栏与抽屉中的未决 `OPEN` 边界（[@prob-ch34-past-hypothesis-and-cosmological-constant]、[@prob-ch39-p2e-fractal-horizon]、[@prob-ch34-gravity-dynamics-and-coupling]）。
+:::
