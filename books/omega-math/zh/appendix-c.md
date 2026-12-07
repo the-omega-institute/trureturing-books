@@ -87,6 +87,82 @@ $$
 
 对固定的单实根多项式 $P$，选有理隔离区间，使端点均非根。置 $H_0=\sum_{k=0}^d|c_k|$ 和 $C_0(x)=H_0\sum_{k=1}^d k|x|^{d-k}$。把真实数据作为递推中心，上界反向应用于报告，得到 $|\widehat c_k|\le|c_k|+\varepsilon\sum_{j<k}|c_j|\le H_0$。因此实际求值误差和报告算出的 $F(x)$ 都不超过 $\varepsilon C_0(x)$。只要所有端点满足 $2\varepsilon C_0(x)<|P(x)|$，报告符号就正确，且报告值的绝对值严格大于 $F(x)$。有限个非零端点裕量保证存在这样的正精度。证书本身只用报告和声明的误差界；这里的真实系数只是完备性证明的工具，不是额外隐藏输入。
 
+**导数核读出同一个碰撞行列式（手工推导）。** 符号护栏通过多项式的取值排除重根；Hermite–Biehler 路线则考察一个复变量核的正性。两者在有限维有精确的秩对应，但内部正性与实边界的单重性必须分开。令 $p$ 为次数 $d\ge1$ 的首一实根多项式，互异实根为 $\lambda_j$，正整数重数为 $m_j$，其中 $1\le j\le r$、$\sum_jm_j=d$。固定 $\varepsilon>0$，置
+
+$$
+\begin{aligned}
+E(z)&=p(z)+i\varepsilon p'(z),& E^\#(z)&=\overline{E(\bar z)},\\
+K_\varepsilon(z,w)&=
+\frac{E(z)\overline{E(w)}-E^\#(z)\overline{E^\#(w)}}{2i(\bar w-z)},
+&\operatorname{Im}z,\operatorname{Im}w&>0.
+\end{aligned}
+$$
+
+本段固定这个归一化；采用分母 $2\pi i(\bar w-z)$ 的核需再除以 $\pi$。令 $f_j(z)=p(z)/(z-\lambda_j)$，把它理解为多项式商。展开分子，再用 $p'/p=\sum_jm_j/(z-\lambda_j)$，得到
+
+$$
+K_\varepsilon(z,w)=\varepsilon\sum_{j=1}^r m_jf_j(z)\overline{f_j(w)}.
+$$
+
+具体地，展开后的分子为 $2i\varepsilon(p'(z)\overline{p(w)}-p(z)\overline{p'(w)})$，而每个对数导数差为 $(\bar w-z)/((z-\lambda_j)(\bar w-\lambda_j))$，恰好约去分母。右端也给出所有实边界取值的多项式延拓。因此每个内部 Gram 矩阵半正定，不需要根单重。
+
+对互异的上半平面点 $z_1,\ldots,z_n$，事实上
+
+$$
+\operatorname{rank}(K_\varepsilon(z_a,z_b))_{a,b=1}^n=\min(n,r).
+$$
+
+其特征矩阵是 $S_{aj}=f_j(z_a)$，权重 $\varepsilon m_j$ 都正。除去非零行因子 $p(z_a)$，只需计算 $1/(z_a-\lambda_j)$ 的秩。若 $n\le r$，一个消失的行组合给出在全部 $\lambda_j$ 为零的有理函数 $\sum_a c_a/(z_a-x)$；乘以 $\prod_a(z_a-x)$ 后，分子次数至多 $n-1$，却有至少 $n$ 个互异根，所以恒零。在 $x=z_a$ 取值给出每个 $c_a=0$。若 $n\ge r$，对消失的列组合 $\sum_j b_j/(z-\lambda_j)$ 同理：分子次数至多 $r-1$，在所有 $z_a$ 为零，于是各 $b_j=0$。这证明了秩公式。
+
+写 $s_k=\sum_jm_j\lambda_j^k$、$H_d=(s_{a+b})_{0\le a,b<d}$，并取恰好 $d$ 个互异内部采样点。令 $V(z)=\prod_{a<b}(z_b-z_a)$，则精确归一化为
+
+$$
+\det(K_\varepsilon(z_a,z_b))_{a,b=1}^d
+=\varepsilon^d|V(z)|^2\det H_d.
+$$
+
+证明保留重根情形：若 $r<d$，两边的矩阵秩均为 $r$，故行列式均为零。若 $r=d$，所有重数均为一。令 $B$ 的第 $j$ 列为 $f_j$ 在 $1,x,\ldots,x^{d-1}$ 基下的系数，令 $L_{ja}=\lambda_j^a$、$Z_{ba}=z_b^a$，其中 $0\le a<d$。在根上求值得 $LB=\operatorname{diag}(p'(\lambda_j))$。置 $D=\prod_{j<k}(\lambda_k-\lambda_j)^2$；Vandermonde 公式给出 $(\det L)^2=D$，而把每个根差配对得 $\prod_jp'(\lambda_j)=(-1)^{d(d-1)/2}D$，故 $(\det B)^2=D$。由 $S=ZB$、$K=\varepsilon SS^*$ 和 $H_d=L^{\mathsf T}L$ 即得所述等式。
+
+因此已知次数 $d$ 时，单重性等价于 $H_d\succ0$，也等价于任一组 $d$ 个互异内部点的核 Gram 矩阵正定。$d\ge2$ 时，较小的采样规模不能统一替代它：取 $d-1$ 个互异实根，其中一个重复，则每个至多 $d-1$ 点的内部 Gram 矩阵仍正定。对于 $p_h(z)=z^2-h^2$、$\varepsilon=1$，核为 $2(z\bar w+h^2)$；在 $i,2i$ 采样，其行列式与 $\det H_2$ 均为 $4h^2$，而 $h=0$ 时每个单点读数仍严格为正。第十五章的 Newton 接口可先由前 $d$ 个精确迹恢复 $p$，再递推较高矩；此行列式等式没有提出新的带噪采集成本界。
+
+**为何无限维的严格内部正性仍不能排除双零点？** 对任意非零实整函数 $F$，用 $F$ 代替 $p$ 定义同一导数核。其可去的实边界对角线为
+
+$$
+K_\varepsilon(x,x)=\varepsilon(F'(x)^2-F(x)F''(x)).
+$$
+
+这是对 $\varepsilon(F'(x)F(w)-F(x)F'(w))/(w-x)$ 取极限的结果。若 $F(x)=(x-\lambda)^mg(x)$，其中 $g(\lambda)=c\ne0$，直接微分给出
+
+$$
+F'^2-FF''=m(x-\lambda)^{2m-2}g^2
+ +(x-\lambda)^{2m}(g'^2-gg'').
+$$
+
+边界对角线的零阶数恰为 $2m-2$，首项系数为 $\varepsilon mc^2$。在 $F$ 的实零点处，边界对角线正当且仅当该零点单重。又有
+
+$$
+E(z)=(z-\lambda)^{m-1}\bigl((z-\lambda)g(z)
+ +i\varepsilon(mg(z)+(z-\lambda)g'(z))\bigr).
+$$
+
+括号在 $\lambda$ 不为零，所以 $E$ 与 $E^\#$ 都恰有 $m-1$ 阶零。由于实轴上 $F,F'$ 均为实数，$E$ 在实轴无零点正好等价于 $F$ 的所有实零点单重。若 Hermite–Biehler 的定义还要求这个边界条件，就必须单独验证。
+
+一个完整反例是 $F(z)=\cos^2z$。其每个实零点 $\pi/2+k\pi$ 都是双零点，然而每个规模的互异内部点 Gram 矩阵都严格正定。由 $E(z)=\cos z(\cos z-2i\varepsilon\sin z)$ 展开可得
+
+$$
+\begin{aligned}
+K_\varepsilon(z,w)
+ &=2\varepsilon\cos z\overline{\cos w}
+     \frac{\sin(z-\bar w)}{z-\bar w}\\
+ &=\varepsilon\cos z\overline{\cos w}
+     \int_{-1}^1e^{it(z-\bar w)}\,dt.
+\end{aligned}
+$$
+
+积分式由指数函数直接积分得到。任意有限 Gram 二次型因而是一个有限指数和的模平方积分，非负。若为零，连续非负被积函数必在整个区间为零。在零点求 $0,\ldots,n-1$ 阶导数，互异 $z_j$ 的 Vandermonde 系统迫使所有指数系数为零；上半平面内 $\cos z_j\ne0$，所以原 Gram 向量也为零。这就证明任意有限规模的严格正定性。特别地，内部有 $|E(z)|^2-|E^\#(z)|^2=4\operatorname{Im}z\,K_\varepsilon(z,z)>0$，但实边界为 $2\varepsilon\cos^2x$，在每个双零点都消失。
+
+这个无限秩反例只检验核正性与边界重数的逻辑关系，不是算术谱实现。对于实际零点，临界线定位与内部正性之后，仍需独立证明边界的非零导数。有限情形也须保留完整次数与满秩条件；接下来精度分析说明接近碰撞时为何不能从严格正性取得统一误差裕量。
+
 ## C.3 孤立双根附近的平方谱隙精度 {#sec-om-appc-gap-precision}
 
 沿用第十五章的 $P(x)=(x-a)^2R(x)$、$Q_t=P-\sigma t$、$\sigma=\operatorname{sign}R(a)$ 以及互不相交的半径 $\eta$ 邻域、外端点集 $G$、正数 $\tau,m,M$。令 $c_k(P)$ 为 $P$ 的系数，并取
@@ -233,7 +309,105 @@ $$
 
 两乘积在零处的阶数都为四，标准因子的阶数却分别为一与二。所有因子都是多项式，没有极点消去。这说明全纯性与不消去本身仍不能从乘积恢复因子标签。这些是有限行列式因子，不是实际 Artin $L$ 函数；以下算术比较必须另给保留重数的对应、正确归一化、定义域、收敛性及完整误差。这组有限手工证明没有构造算术谱实现，也没有证明任何 ζ 零点单重。
 
-**究竟是哪种算术重数？** 设 $K/\mathbb Q$ 是群为 $G$ 的有限伽罗瓦扩张，$J\le G$，置 $F=K^J$。Artin 形式化中，此不动域的指数为
+**标签还会改变碰撞分辨的精度阶（手工推导）。** 恢复各块的矩以后，仍须区分块内单重与块间没有公共本征值。设给定自伴块 $A,B$，已知正维数为 $d,e$，实本征值按重数列为 $\lambda_i,\mu_j$。令
+
+$$
+p(x)=\prod_{i=1}^d(x-\lambda_i),\qquad
+q(x)=\prod_{j=1}^e(x-\mu_j).
+$$
+
+各块分别的前 $d,e$ 阶迹经 Newton 递推恢复 $p,q$。采用升幂系数基，定义 Sylvester 矩阵 $S(p,q)$ 为映射 $(u,v)\mapsto qu+pv$ 的矩阵，其中 $\deg u<d$、$\deg v<e$；前 $d$ 列是 $q$ 的平移，后 $e$ 列是 $p$ 的平移。则
+
+$$
+\begin{aligned}
+R(p,q):=\det S(p,q)&=\prod_{i,j}(\lambda_i-\mu_j),\\
+\operatorname{Disc}(pq)&=\operatorname{Disc}(p)\operatorname{Disc}(q)R(p,q)^2.
+\end{aligned}
+$$
+
+这里判别式定义为所有无序根对之差的平方乘积。第二式只需按块内、块间拆分根对。为证明第一式且允许块内重根，在目标空间用基 $1,x,\ldots,x^{d-1},p,xp,\ldots,x^{e-1}p$；因 $p$ 首一，其换基行列式为一。矩阵成为块三角形，对角块是模 $p$ 乘以 $q$ 的映射及恒等映射。在 $\mathbb R[x]/(p)$ 中，首一基 $b_0=1$、$b_j=\prod_{i=1}^j(x-\lambda_i)$ 满足 $xb_j=\lambda_{j+1}b_j+b_{j+1}$，其中 $b_d=0$。故乘以 $x$ 的矩阵为三角形，对角元为 $\lambda_i$，乘以 $q$ 的对角元为 $q(\lambda_i)$；取行列式即得根差乘积。因此 $R\ne0$ 恰好排除块间碰撞；若两块内部也单重，则 $pq$ 单重。带权乘积 $p^aq^b$ 还须另保留权：例如 $a>1$ 已强制每个 $p$ 根在乘积中重现。
+
+不要混淆两种核维数。若 $g=\gcd(p,q)$ 的次数为 $r$，写 $p=gp_1,q=gq_1$。互素性使 $qu+pv=0$ 的全部解恰为 $u=p_1w,v=-q_1w$、$\deg w<r$，所以 $S$ 的零度为 $\sum_t\min(m_A(t),m_B(t))$。而 $X\mapsto AX-XB$ 在本征向量矩阵单位上逐项乘以 $\lambda_i-\mu_j$，其零度为 $\sum_t m_A(t)m_B(t)$。对 $p=x^2,q=x^3$，两者分别为 $2,6$。
+
+**从带标签的误差到严格分离。** 将 C.1 的递推分别应用于两个块的实迹报告，得到报告多项式 $\widehat p,\widehat q$ 与系数误差界 $E_{p,k},E_{q,k}$。定义
+
+$$
+\begin{aligned}
+M_p&=\sum_{k=0}^d|\widehat c_{p,k}|,&\eta_p&=\sum_{k=1}^dE_{p,k},\\
+M_q&=\sum_{k=0}^e|\widehat c_{q,k}|,&\eta_q&=\sum_{k=1}^eE_{q,k},\\
+\mathcal B&=(M_q+\eta_q)^d(M_p+\eta_p)^e-M_q^dM_p^e.
+\end{aligned}
+$$
+
+行列式逐列多线性展开后，减去全部取报告列的那一项。其余每项的绝对值不超过所用列的 $\ell^1$ 范数乘积：行列式的绝对 Leibniz 和只是全部列和之积的部分非负项。前 $d$ 列的报告范数为 $M_q$、误差至多 $\eta_q$，后 $e$ 列相应为 $M_p,\eta_p$；把所有非空误差列组合相加，恰得
+
+$$
+|R(p,q)-\det S(\widehat p,\widehat q)|\le\mathcal B.
+$$
+
+所以完全由报告算出的严格条件 $|\det S(\widehat p,\widehat q)|>\mathcal B$ 足以认证两块谱不相交。报告多项式本身无需实根；所有混合及高次误差项都保留。这是充分证书，不声称给出了到整个碰撞集合的精确距离。
+
+**相同的四个读数，线性与平方两种尺度。** 取 $0<h\le1/4$，令
+
+$$
+\begin{aligned}
+A_h&=\operatorname{diag}(1-h,3),& B_h&=\operatorname{diag}(1+h,5),\\
+p_h&=(x-1+h)(x-3),&q_h&=(x-1-h)(x-5),\\
+R(p_h,q_h)&=-4h(4+h)(2-h),&|R(p_h,q_h)|&\ge119h/4.
+\end{aligned}
+$$
+
+各块在 $h=0$ 也内部单重，唯一的块间碰撞发生于 $1$；对 $h>0$，最小块间间隙为 $2h$。分别读取两块的前两阶迹，或读取直和的前四阶普通迹，得到同样各含四个实数的列表
+
+$$
+\begin{aligned}
+L_h&=(4-h,10-2h+h^2,6+h,26+2h+h^2),\\
+U_h&=(10,36+2h^2,154+6h^2,708+12h^2+2h^4),\\
+\|L_h-L_0\|_\infty&=2h+h^2,&\|U_h-U_0\|_\infty&=12h^2+2h^4.
+\end{aligned}
+$$
+
+以两个指定精确列表为中心、各坐标半径为 $\varepsilon$ 的闭误差盒相交，当且仅当中心距离不超过 $2\varepsilon$。必要性来自三角不等式，充分性由中点给出。因此分离谱与上述碰撞谱的共同报告，带标签时从 $\varepsilon=h+h^2/2$ 开始出现，普通迹时从 $\varepsilon=6h^2+h^4$ 开始出现。若固定报告恰为分离谱的精确列表，相容阈值则为完整中心距离。这些都是指定两模型之间的精确阈值，未计算最近碰撞。
+
+还可以证明两个尺度都有对**每份**报告成立的充分证书，而不只给出障碍。先设四个带标签读数各自误差不超过声明的 $\varepsilon\le h/4096$。此时 $\varepsilon\le1/16$，C.1 的二次式给出
+
+$$
+M_p\le9,\qquad M_q\le15,\qquad
+\eta_p\le6\varepsilon,\qquad\eta_q\le8\varepsilon.
+$$
+
+具体地，二次多项式的误差和为 $(|\widehat a_1|+3/2)\varepsilon+\varepsilon^2/2$；报告第一矩的绝对值分别不超过 $65/16,101/16$，故得后两界。真实系数范数为 $8-4h\le8$ 和 $12+6h\le27/2$；再以真实数据为递推中心反向应用同一估计，即得前两界。误差多项式的各系数非负，故
+
+$$
+\mathcal B\le(15+8\varepsilon)^2(9+6\varepsilon)^2-15^2 9^2
+\le50000\varepsilon.
+$$
+
+最后一个常数可直接展开核对：右侧差除以 $\varepsilon$ 随正 $\varepsilon$ 递增，在 $\varepsilon=1/16$ 时为 $740025/16<50000$。于是 $2\mathcal B\le100000h/4096<119h/4\le|R(p_h,q_h)|$。由行列式误差界，报告行列式的绝对值至少为 $|R|-\mathcal B>\mathcal B$；每份报告均通过分离证书。
+
+再对四个普通迹，设各坐标误差不超过声明的 $\varepsilon\le h^2/10000$。真实多项式为
+
+$$
+P_h=\bigl((x-1)^2-h^2\bigr)(x-3)(x-5).
+$$
+
+选 C.2 的四个区间 $(1/2,1)$、$(1,3/2)$、$(5/2,7/2)$、$(9/2,11/2)$。有序护栏 $1/2,1,3/2,5/2,7/2,9/2,11/2$ 上的符号依次为 $+,-,+,+,-,-,+$。在 $1$ 处绝对值为 $8h^2$，其余六点的下界依次为
+
+$$
+135/64,\quad63/64,\quad175/64,\quad297/64,\quad585/64,\quad1615/64,
+$$
+
+都至少为 $8h^2$。真实系数范数为 $24(4-h^2)\le96$。因 $\varepsilon\le1$，C.1 给出 $B_j\le\varepsilon$；反向估计保证每个报告系数的绝对值至多为 $96$。所以实际求值误差及报告算出的包络，在所有护栏处均至多为
+
+$$
+96\varepsilon\sum_{j=1}^4j(11/2)^{4-j}=23748\varepsilon.
+$$
+
+此界的两倍严格小于 $8h^2$。每份报告因此都保留护栏符号，且报告值严格超过自身误差包络；C.2 在四个内部互不相交的开区间内各给出一枚单实根。
+
+对于这条固定的横截碰撞族，带标签数据的充分半径和出现共同报告的半径均与 $h$ 同阶，普通数据的相应半径均与 $h^2$ 同阶。这里比较相同的标量读数个数，保留全部高阶迹项；没有声称标签在任意内部重根或多簇碰撞处都有同样优势。若标签来自上面的字符投影，须先证明归一化后的块迹误差；原始通道的误差不能直接照搬。算术应用还须证明标签与零点阶数对应、完整谱范围及遗漏谱的控制。有限分离证书本身不提供这些接口。
+
+**究竟是哪种算术重数？** 上面的乘积判别式已把块内单重、块间分离与权重分开。相同区别也出现在算术分解中。设 $K/\mathbb Q$ 是群为 $G$ 的有限伽罗瓦扩张，$J\le G$，置 $F=K^J$。Artin 形式化中，此不动域的指数为
 
 $$
 \zeta_F(s)=\prod_\chi L(s,\chi)^{a_\chi},\qquad
