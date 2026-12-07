@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8e80243f923489246f491ab346ed5ca74c12839c",
-  "pinned_at": "2026-12-07T15:59:07Z",
+  "commit": "973c9dcc9a1082e261283c2d88d8e7d9c469ba69",
+  "pinned_at": "2026-12-07T16:33:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1922,11 +1922,24 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingNearUnitComparison.near_unit_gap_strict_comparison": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingNearUnitComparison",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingNearUnitComparison.near_unit_gap_strict_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:3ebfabe7e13a60ddcd11068ae65c24d4bc18a58760d6a2d5612f350e5607c50c",
+      "line": 241,
+      "signature": "theorem near_unit_gap_strict_comparison : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths.scale_optimizer_paths_at_one": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingOptimizerPaths.scale_optimizer_paths_at_one",
       "kind": "theorem",
-      "statement_id": "sha256:5053558cc0c698f24f8a5a2b8ce7fa07d757b8005f7f676151fc8c855a0e00f9",
+      "statement_id": "sha256:57979297ac3a95ba3965304ec935d95873f61787ea45e0a67fa403dfda62a56e",
       "line": 486,
       "signature": "theorem scale_optimizer_paths_at_one : let profile"
     },
@@ -22233,40 +22246,25 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceNumerator",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64CoherenceNumerator.coherence_numerator_iff",
       "kind": "theorem",
-      "statement_id": "sha256:5abe73edb14d9f9cf4cd61568be44ceb389d2b493d207e635f5c5e80d2b2cab8",
+      "statement_id": "sha256:6fc22d13766d1778c435d1945df0f65ed3c6e4db76266e6b370cca2ed6a6a048",
       "line": 402,
-      "signature": "theorem coherence_numerator_iff (r : ℚ) (n p q : ℕ) (hp : 0 < p) (hq : 0 < q) (cop : p.Coprime q) (effective : r^(n+1) = (p:ℚ)/q) (strict : Bool) (B : ℕ) (a : ℤ) : let k",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem coherence_numerator_iff (r : ℚ) (n p q : ℕ) (hp : 0 < p) (hq : 0 < q) (cop : p.Coprime q) (effective : r^(n+1) = (p:ℚ)/q) (strict : Bool) (B : ℕ) (a : ℤ) : let k"
     },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_horizontal_tips_sharp": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64CoherenceResolution.physical_horizontal_tips_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:17a7552aed297d2e59aa8ade96ebe1b83f58c02548796cace2ae6bb5e168cf22",
+      "statement_id": "sha256:6bdde3e63598a216c01b09492824dc7bd767920f68a6a015bb8d86bf121dfa3d",
       "line": 140,
-      "signature": "theorem physical_horizontal_tips_sharp (H : ℕ) (hH : 0 < H) : let m",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem physical_horizontal_tips_sharp (H : ℕ) (hH : 0 < H) : let m"
     },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_output_resolution": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64CoherenceResolution.physical_output_resolution",
       "kind": "theorem",
-      "statement_id": "sha256:17a7552aed297d2e59aa8ade96ebe1b83f58c02548796cace2ae6bb5e168cf22",
+      "statement_id": "sha256:6bdde3e63598a216c01b09492824dc7bd767920f68a6a015bb8d86bf121dfa3d",
       "line": 96,
-      "signature": "theorem physical_output_resolution (r : ℚ) (n : ℕ) : let m",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem physical_output_resolution (r : ℚ) (n : ℕ) : let m"
     },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64ExactPurityRank.opposite_axis_least_ranks": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64ExactPurityRank",
@@ -22298,14 +22296,9 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64MatrixEntryHeight",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64MatrixEntryHeight.exact_height",
       "kind": "theorem",
-      "statement_id": "sha256:55d555739a9f981170ab4476951754c85051ffa424fb8891b8ce21df7c960c1f",
-      "line": 152,
-      "signature": "theorem exact_height (D : ℕ) (hd : 0 < D) (a b : ℤ) (prim : ∃ u v w : ℤ, a*u + b*v + (D:ℤ)*w = 1) : let h",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:0551cffa0ecb812494e683550e723ca680d3a31a6045850c15ee487c0819db01",
+      "line": 187,
+      "signature": "theorem exact_height (D : ℕ) (hd : 0 < D) (a b : ℤ) (prim : ∃ u v w : ℤ, a*u + b*v + (D:ℤ)*w = 1) : let h"
     },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64PayloadGramImage.pure_image_classification": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64PayloadGramImage",
