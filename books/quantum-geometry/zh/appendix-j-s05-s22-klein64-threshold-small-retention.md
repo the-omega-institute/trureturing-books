@@ -22,7 +22,7 @@ $$
 
 *证明。* $0<\gamma_2<\tfrac15$ 是定理；$\gamma_2=0$ 时第二份一直为零；$\gamma_2=1$ 时第一份一直为零，第二份胜出。设 $\tfrac15\le\gamma_2<1$。取一组按份分开的八格，使 $v$ 在第一份的四格里等幅、在第二份只占一格，每一拍都用它。由 J.5.16 第 7 节推论 F（$\mathsf r_1=\tfrac14$、$\mathsf r_2=1$），$\gamma_2>\tfrac15$ 时第二份胜出，$\gamma_2=\tfrac15$ 时两份都不胜出。$\gamma_2=\tfrac15$ 时这组八格就是引理 20 取到最小值的八格，轨道是 J.5.16 例 (2) 的平局轨道：八格的置换与一拍可交换，$v$ 有值的五格可以互换，所以这五格的对角元每一拍都相等，权重之比一直是 $4$。∎
 
-第二份只占一格的约化情形（第二份那一格是 $\mathbf f_5$，每一拍第二份的基都含它）是本页的特例：那时 $D=\mathbf u\mathbf u^{\!\top}$，$\breve s=\tau=0$，$B_\perp=0$，势函数只剩 $L+\sigma Q-\kappa\mathcal W$，第 4、5 节的两条引理都不需要。
+第二份只占一格的约化情形（第二份那一格是 $\mathbf f_5$，每一拍第二份的基都含它）是本页的特例：那时 $D=\mathbf u\mathbf u^{\!\top}$，$\breve s=\tau=0$，$B_\perp=0$，势函数只剩 $L+\sigma Q-\kappa\mathcal W$，第 4、5 节的两条引理都不需要。在这个约化情形里，[J.5.23](appendix-j-s05-s23-klein64-threshold-one-cell.md#sec-klein64-threshold-one-cell) 把纯态的门槛恰为 $\tfrac15$ 证明到 $0<c\le\tfrac7{20}$（计算机辅助的证明）。
 
 证明的骨架如下。
 
