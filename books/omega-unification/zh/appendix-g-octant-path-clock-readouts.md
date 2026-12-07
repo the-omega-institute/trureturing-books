@@ -244,7 +244,7 @@ $$
 
 **若只保留一个平均读数，该怎样选择时延？** 沿用上面的四分之一圈标架实验。同一轮只从 $s,2s,\ldots,ns$ 中选一次延迟，选中 $ks$ 的概率为 $p_k$，独立于零点、切向响应和参考。三个基输入及所有参考均使用相同的制备。把带符号的迹读数合并求均值后，四个增益中的 $F(s)$ 都换成 $G_p(s)=\sum_{k=1}^n p_k F(ks)$。以下最坏情形允许任意对称钟概率律，实际宽度一零点律也在其中。可选的倍数指标为 $1,\ldots,n$。
 
-::: {.proposition #prop-ou-positive-lag-frame title="只用正整数倍延迟的最优标架标定" status="written-proof" proof="pf-ou-positive-lag-frame" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue #1616, comment 7437418946" request="https://github.com/the-omega-institute/trureturing-requests/issues/1617"}
+::: {.proposition #prop-ou-positive-lag-frame title="只用正整数倍延迟的最优标架标定" lean="D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrame.pooled_response_decomposition,D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrame.frobenius_condition_eq,D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.triangle_positive_square,D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.triangular_minimax_weights,D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.minimax_attaining_clock,D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.one_or_two_singular,D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagActualClock.actual_width_one_three_lag_bound"}
 设 $n\ge3$。在所有固定的延迟抽样分布中，唯一使最坏弗罗贝尼乌斯条件数最小的分布为 $p_k=2(n+1-k)/[n(n+1)]$，最优值为 $3n/(n-2)$。对 $n=1,2$，任何固定分布都允许某个钟律和延迟使合并的平均响应奇异。特别地，按 $3:2:1$ 抽取 $s,2s,3s$，条件数始终不超过九。实际宽度一零点钟在每个非零延迟处严格低于这个三倍数上界。
 :::
 
