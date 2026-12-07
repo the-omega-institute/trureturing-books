@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c89dc331582ace113aa6940efa24bed63889d6d7",
-  "pinned_at": "2026-12-07T18:58:49Z",
+  "commit": "25a71ef158d84f5c3d96573a994f52176c682991",
+  "pinned_at": "2026-12-07T19:39:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20186,6 +20186,32 @@
       "statement_id": "sha256:52583d4d585cebbdfa083b2b6ca6d800a30c71159ac96ea514bd3d17b1da02b5",
       "line": 590,
       "signature": "theorem maximal_spin_chsh_squared (P R : Law) : let optimum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCirculation.circulation_diameter": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCirculation",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCirculation.circulation_diameter",
+      "kind": "theorem",
+      "statement_id": "sha256:d881219ff7636dca74205b1b4664f6a16182cc613db63541e2f942b704a1270c",
+      "line": 151,
+      "signature": "theorem circulation_diameter (p r q : Fin 4 → ℝ) (hpz : p 3 = 0) (hrz : r 3 = 0) (hp : ∑ i, p i = ∑ i, q i) (hr : ∑ i, r i = ∑ i, q i) (d₀ : q 1 + q 2 ≤ p 0 + r 0) (d₁ : q 1 + q 3 ≤ p 1 + r 1) (d₂ : q 2 + q 3 ≤ p 2 + r 2) (hne : lower p r q ≤ upper p r q) : let fiber",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCirculation.circulation_fiber_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCirculation",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCirculation.circulation_fiber_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:d881219ff7636dca74205b1b4664f6a16182cc613db63541e2f942b704a1270c",
+      "line": 121,
+      "signature": "theorem circulation_fiber_iff (p r q : Fin 4 → ℝ) (m : JointTable) (hpz : p 3 = 0) (hrz : r 3 = 0) (hp : ∑ i, p i = ∑ i, q i) (hr : ∑ i, r i = ∑ i, q i) : (HasMarginals p r m ∧ ∀ k, xorWeight m k = q k) ↔ q 1 + q 2 ≤ p 0 + r 0 ∧ q 1 + q 3 ≤ p 1 + r 1 ∧ q 2 + q 3 ≤ p 2 + r 2 ∧ ∃ t, lower p r q ≤ t ∧ t ≤ upper p r q ∧ m = circulationTable p r q t",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

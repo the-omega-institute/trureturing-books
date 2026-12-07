@@ -450,6 +450,10 @@ $$
 
    即使两侧泡利标签边缘固定，从 Bell 输出估计联合噪声的漂移也可能低估其大小。令两侧都在 $0,X,Y$ 上均匀，取 Bell 输出 $q_t=(1,2t,0,2(1-t))/3$，其中 $0\le t\le1$。每个 $q_t$ 对应唯一的联合表 $M_t$。比较任意 $s,t$，联合表的总变差为 $|s-t|$，Bell 输出的总变差为 $2|s-t|/3$。两个端点甚至需要两张支撑不相交的联合表。 [唯一性与总变差定理](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingXorDrift.xor_lift_drift_spec) · [有理复算](https://github.com/the-omega-institute/trureturing-experiments/pull/1757)
 
+   第三条边能让联合表在 Bell 输出固定时仍然变化。令两侧的 $Z$ 标签质量均为零，记 $b_0=p_0-r_0$、$b_Y=p_Y-r_Y$。把三个标签连成 $0\to X\to Y\to0$ 的三角形，三条边的总质量依次为 $x=q_X,z=q_Z,y=q_Y$。令 $t=M_{Y0}-M_{0Y}$，则沿三条边的有向差依次是 $t+b_0,t-b_Y,t$。每条边的两个表元是边质量加减有向差之后的一半。各对角项是同一标签的两侧边际之和减去相接两条边的质量之后的一半。给定等总质量的 $p,r,q$，当且仅当三个对角项非负且 $L\le U$ 时存在联合表，其中 $L=\max(-x-b_0,-z+b_Y,-y)$，$U=\min(x-b_0,z+b_Y,y)$。所有联合表恰由 $t\in[L,U]$ 给出。 [环流区间定理](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCirculation.circulation_fiber_iff)
+
+   固定输出和边际时，两张表只在六个非对角项上变化，每项差的绝对值都是环流差的一半。因此联合表总变差的最大值是 $3(U-L)/2$，两张端点表取到该值。取两侧边际均为 $(1,1,1,0)/3$，让三条边各有质量 $\epsilon\in(0,1/3]$，正向与反向的两张端点表相差 $3\epsilon$。在预制共享单态、共同泡利坐标和按联合表随机施加两侧泡利门的模型中，两表给出同一个 Bell 对角输出态。 [联合表总变差直径定理](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCirculation.circulation_diameter) · [有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/1817)
+
    例如，取 $c=3/5$、$w=8/25$、$d=17/25$。在同一单胞信道下，所有各向同性输出均有 $t\ge9/25>1/3$，所以都含纠缠。另一个满足相同边缘的联合表给出三轴反关联强度 $(9/25,9/25,1/5)$。按这三个权重混合对应轴上的反向泡利本征乘积态，再把余下的 $2/25$ 给完全混合态，就得到可分输出。 [联合表与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9d16431d7bbc81e27d3d57a59e0ed5afb09c64e1/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md#全部-bell-对角输出的切割条件)
 
    [@thm-ch34-vacuum-ppwave-weyl-focusing-and-diamond-volume] 的真空平面波提供可区分的对照。对书中的 Brinkmann 度规，取波幅 $A=3/7$，沿 $u,x$ 边长为 $2/5,5/6$ 的定向矩形平行移动，得到零方向旋转，系数为 $s=A(2/5)(5/6)=1/7$。把波幅换成 $-3/7$，系数变为 $-1/7$，平直情形 $A=0$ 给出恒等输运。模型还需从世界算符的网络数据给出一条边规则，在同一取向约定下重现这三种读数。 [有理闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/7d4944ab66d7c02c05ac657fead5b417bb08b12b/experiments/quantum-geometry/world-operator-loop-holonomy)。
