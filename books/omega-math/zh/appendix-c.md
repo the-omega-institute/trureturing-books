@@ -362,6 +362,107 @@ $$
 
 附近有限个外部零点到 $I$ 的距离为正，足够远的距离至少为 $|\gamma|/2$，故 $C_I$ 有限。将 $P_h\le P_h^{\mathrm{tar}}+C_Ih^2$ 平方，积分交叉项并保留泄漏，就得到最后一界；由 $\mathcal S_h\to M$，其右侧也趋于 $M$。所以充分小的 $h$ 使理想证书通过。固定 $h$ 时连续性允许面板上和逼近积分；误差须随之细化，也须令 $\pi_-\uparrow\pi$。固定 $\pi_-=3$ 的极限放大因子为 $\pi/3$，对任意大 $M$ 不保证通过。充分证书允许窗口内还有其他零点，存在性逆向则要求目标完整。对无限零点集合先局部化再积分；这里没有给无限 $\Xi$ 零点集合赋予有限全线能量。实零点定位也不提供实际能量裕量，故零点单重性仍是独立的算术开放问题。
 
+**从碰撞行列式到可用的谱裕量（手工推导）。** 平方迹给出标量证书；完整矩阵还保留各指数特征之间的投影残差。沿用上面的有限出现列表，记 $n=M\ge1$、$\alpha=2h>0$，并令 $H=(\sum_{j=1}^n\lambda_j^{r+s})_{0\le r,s<n}$。允许出现值重复。精确恒等式为
+
+$$
+D:=\det C=\prod_{j<k}\frac{(\lambda_j-\lambda_k)^2}{\alpha^2+(\lambda_j-\lambda_k)^2}
+=\frac{\det H}{\prod_{j<k}(\alpha^2+(\lambda_j-\lambda_k)^2)}.
+$$
+
+这里需要经典 Cauchy 行列式的完整归一化，而不只是正负号。对独立变量 $x_j,y_k$，把 $\det((x_j+y_k)^{-1})$ 乘以 $\prod_{j,k}(x_j+y_k)$，得到总次数至多 $n(n-1)$、分别对两组变量交替的多项式。因此它是 $\prod_{j<k}(x_k-x_j)(y_k-y_j)$ 的常数倍。常数在 $n=1$ 时为一；对一般 $n$，将有理式乘以 $x_n+y_n$ 再令 $x_n=-y_n$，行列式只剩最后一个对角余子式，乘积中新增加的每个比值为
+
+$$
+\frac{(-y_n-x_j)(y_n-y_j)}{(x_j+y_n)(-y_n+y_j)}=1.
+$$
+
+归纳得常数为一；这是有理函数恒等式，清除分母后也是多项式恒等式。代入 $x_j=h-i\lambda_j$、$y_j=h+i\lambda_j$，分母实部均为 $\alpha>0$。分子成对给出平方差，分母为 $\alpha^n\prod_{j<k}(\alpha^2+(\lambda_j-\lambda_k)^2)$，而 $\det C$ 的缩放因子 $\alpha^n$ 将它抵消，证明第一式，包括重复出现的情形。再以 $V_{rj}=\lambda_j^r$ 写 $H=VV^\mathsf T$，Vandermonde 行列式给出第二式。
+
+因此 $C$ 的秩恰为互异出现值的个数：重复值产生重复行，而从每个互异值取一个代表得到的主子矩阵有严格正行列式。结合上面的半正定性，$C$ 正定当且仅当全部出现互异。这与前面的有限迹 Hankel 矩阵有相同的碰撞零点集；它没有推翻无限维严格内部核仍可带边界重根的反例。
+
+若前 $n-1$ 个锚点互异，写 $C=\begin{pmatrix}A&b\\b^*&1\end{pmatrix}$，但允许最后一个出现与锚点相同。分块行列式与乘积式给出
+
+$$
+s:=1-b^*A^{-1}b=\frac{\det C}{\det A}
+ =\prod_{j<n}\frac{(\lambda_n-\lambda_j)^2}{\alpha^2+(\lambda_n-\lambda_j)^2}.
+$$
+
+这是最后一个归一化特征到锚点张成空间的平方投影残差。没有锚点时 $s=1$；有锚点时 $0\le s<1$，且 $s=0$ 恰为锚点碰撞。现在假设全部出现互异。逆矩阵的对角余子式给出
+
+$$
+\begin{aligned}
+R_j:=(C^{-1})_{jj}&=\prod_{k\ne j}\left(1+\frac{\alpha^2}{(\lambda_j-\lambda_k)^2}\right),\\
+T:=\operatorname{Tr}(C^{-1})&=\sum_jR_j
+ =\frac{\operatorname{Tr}(\operatorname{adj}C)}{\det C},\\
+\frac1T&\le\ell:=\lambda_{\min}(C)\le\frac nT,
+&\ell&\le\frac1{\max_jR_j}.
+\end{aligned}
+$$
+
+所有这些实数均严格正。$C^{-1}$ 的最大本征值为 $1/\ell$，介于其正本征值之和的平均值与总和之间，且不小于每个对角元，故得到最后两界。比值 $D/\operatorname{Tr}(\operatorname{adj}C)$ 因此给出谱下界；仅取行列式大小会丢失小主子式所保留的尺度。
+
+**紧簇的两个不同指数。** 固定 $n\ge2$、互异实数 $\mu_j$、$\alpha>0$ 及实数 $\lambda_0$。对 $0<\delta\le1$ 令 $\lambda_j=\lambda_0+\delta\mu_j$，并定义与 $\delta$ 无关的正常数
+
+$$
+\begin{aligned}
+L&=\sum_j\prod_{k\ne j}\frac{\alpha^2}{(\mu_j-\mu_k)^2},
+&U&=\sum_j\prod_{k\ne j}\left(1+\frac{\alpha^2}{(\mu_j-\mu_k)^2}\right),\\
+c_-&=\prod_{j<k}\frac{(\mu_j-\mu_k)^2}{\alpha^2+(\mu_j-\mu_k)^2},
+&c_+&=\prod_{j<k}\frac{(\mu_j-\mu_k)^2}{\alpha^2}.
+\end{aligned}
+$$
+
+从每项 $R_j$ 提取 $\delta^{-2(n-1)}$ 后，剩余因子为 $\delta^2+\alpha^2/(\mu_j-\mu_k)^2$，逐因子夹在定义 $L,U$ 的两端之间。对行列式乘积逐因子比较，同样得到
+
+$$
+\begin{aligned}
+L&\le\delta^{2(n-1)}T\le U,\\
+\frac{\delta^{2(n-1)}}U&\le\ell\le\frac{n\delta^{2(n-1)}}L,\\
+c_-\delta^{n(n-1)}&\le D\le c_+\delta^{n(n-1)}.
+\end{aligned}
+$$
+
+这些是整个指定参数区间上的界，不是数值拟合。Schur 残差也有指数 $2(n-1)$。当 $n>2$ 时，行列式的指数 $n(n-1)$ 更大；伴随矩阵比值则在至多因子 $n$ 内恢复正确的最小本征值尺度。
+
+**误差模型决定精度结论。** 若厄米报告 $\widehat C$ 有独立证明的算子范数误差 $\|\widehat C-C\|\le\varepsilon$，则 $\widehat C-\varepsilon I$ 正定足以认证全部出现互异。逐项误差至多 $\eta$ 时，可取 $\varepsilon=n\eta$，因为误差二次型至多 $\eta(\sum_j|v_j|)^2\le n\eta\|v\|^2$。有理厄米报告及有理裕量可用精确 LDL 枢轴检验，无需把近似行列式的符号当作证书。对误差球内的每一份报告，只要 $2\varepsilon<\ell$ 就必通过；$\varepsilon<1/(2T)$ 是充分条件。这只是以真实 $T$ 表述的先验尺度界；实际的后验证书使用报告矩阵和已证明的误差，不从不可信数据直接取得 $T$。
+
+一般厄米不确定性下，这个指数不可改善。取单位 $\ell$-本征向量 $v$，则 $C-\ell vv^*$ 是距离恰为 $\ell$ 的奇异半正定矩阵。反之，任一奇异厄米矩阵 $Q$ 有单位核向量 $w$，于是 $\|C-Q\|\ge w^*Cw\ge\ell$。
+
+即使对角元精确为一，若候选类仍是全部半正定相关矩阵，同阶障碍依然存在。取使 $R_j$ 最大的坐标置于最后，令 $s=1/R_j$，并沿用该坐标对应的分块 $A,b$。矩阵
+
+$$
+B=\begin{pmatrix}A&b\\b^*&1-s\end{pmatrix},\qquad
+Q=\operatorname{diag}(I,(1-s)^{-1/2})\,B\,
+   \operatorname{diag}(I,(1-s)^{-1/2})
+$$
+
+的第一个 Schur 补为零，故 $B$ 半正定、秩为 $n-1$，核向量为 $(-A^{-1}b,1)$。因 $n\ge2$，有 $0<s<1$；合同变换给出奇异、半正定且单位对角的 $Q$。差矩阵仅在最后的非对角行列非零，形如 $\begin{pmatrix}0&u\\u^*&0\end{pmatrix}$，非零本征值为 $\pm\|u\|$，因此
+
+$$
+\|Q-C\|=\bigl((1-s)^{-1/2}-1\bigr)\|b\|
+ \le n\sqrt{n-1}\,\ell\qquad(s\le1/2).
+$$
+
+这里 $\|b\|\le\sqrt{n-1}$，$s\le n/T\le n\ell$；而 $(1-s)^{-1/2}-1\le s$ 在 $0\le s\le1/2$ 上平方后归结为 $1-s-s^2\ge0$。沿紧簇最终满足此条件。结合核向量下界，到奇异半正定单位对角矩阵的距离介于 $\ell$ 与 $n\sqrt{n-1}\ell$ 之间。$C,Q$ 的中点报告在两者距离的一半误差半径内兼容两种秩，所以指定相关矩阵误差类的必要与充分精度具有同一指数。
+
+这个 $Q$ **未必来自另一组实出现值的 Cauchy 矩阵**。故以上下界不是受限 Cauchy 源、带标签本征值或前 $n$ 个普通迹的采集精度下界，也没有构造带实际重复 $\Xi$ 零点的歧义。取 $n=2$、$\alpha=4$ 和出现值 $0,3$，可精确手算
+
+$$
+C_{12}=\frac{16-12i}{25},\qquad \ell=\frac15,
+\qquad Q_{12}=\frac{4-3i}{5},\qquad Q_{11}=Q_{22}=1.
+$$
+
+此 $Q$ 奇异半正定且 $\|Q-C\|=1/5$，达到一般下界；但两个重合实出现值的 Cauchy 矩阵全为一，与此 $Q$ 不同。
+
+**自适应高度与尚缺的采集。** 若 $h=\kappa\delta$、$\kappa>0$ 固定，则
+
+$$
+C_{jk}=\frac{2\kappa}{2\kappa-i(\mu_j-\mu_k)},\qquad
+0\le\operatorname{Tr}(C^2)-n
+ \le8\kappa^2\sum_{j<k}\frac1{(\mu_j-\mu_k)^2}.
+$$
+
+矩阵与 $\delta,\lambda_0$ 无关，其行列式和谱裕量均固定为正；平方迹界由前面的逐对恒等式及分母下界直接得到。足够小的 $\kappa$ 也使严格 $n+2$ 证书通过。这说明为何需要自适应分辨率，却没有免费提供这种分辨率的选择或测量。实际 $\Xi$ 仍需完整出现计数、非循环取得完整矩阵或等价源数据、函数与导数的分母裕量，以及全部所需外部零点、高斯项与归一化误差。标量相位能量恒等式没有取得非对角矩阵元；标量中保留正外部贡献的单调性也不能未经证明转用到行列式或逆矩阵。以上比较没有构造从算术 theta-lift 空间到这些出现特征的映射，不产生独立 RH 证明或实际单重性结论。
+
 **固定分辨率的全局障碍。** 令 $N(T)$ 为 $(0,T]$ 内按重数计的零点数，固定 $h,L>0$。每个零点在自身半径 $Lh$ 的邻域贡献积分 $2h\arctan L$，原函数为 $h\arctan((x-\gamma)/h)$。这些邻域都在 $[-Lh,T+Lh]$ 内。仅积分这个有限零点和，再用完整读数的非负性比较，得到
 
 $$
