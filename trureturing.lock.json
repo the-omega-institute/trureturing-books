@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7e24666ff5e8da8989a3a9cb4dce6d3963f3a19c",
-  "pinned_at": "2026-12-07T05:52:37Z",
+  "commit": "d4e8c98e5b5854f660be1f86fbdfe30651cb44f2",
+  "pinned_at": "2026-12-07T06:55:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -7715,6 +7715,19 @@
       "line": 32,
       "signature": "@[reducible] def partitionTopology {X B : Type _} (readout : Concept X B) : TopologicalSpace X"
     },
+    "D5/S3/ConceptDynamics/Experiment/TwoFactorInteractionCalibration.feasible_iff": {
+      "module": "D5/S3/ConceptDynamics/Experiment/TwoFactorInteractionCalibration",
+      "name": "D5.S3.ConceptDynamics.Experiment.TwoFactorInteractionCalibration.feasible_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:70c3ae2410379e25e1256d67969a976f9baf37eeb6fd6e03169e13230c12b5cc",
+      "line": 37,
+      "signature": "theorem feasible_iff (measurement template bound : Cells) (gain : ℝ) (nonnegative : ∀ p r, 0 ≤ bound p r) : (∃ (row col : Bool → ℝ) (err : Cells), (∀ p r, measurement p r = row p + col r + gain * template p r + err p r) ∧ ∀ p r, |err p r| ≤ bound p r) ↔ |alternating measurement - gain * alternating template| ≤ errorBudget bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/ConceptDynamics/Information/ConditionalGiniDefect.conditional_gini_exact_defect": {
       "module": "D5/S3/ConceptDynamics/Information/ConditionalGiniDefect",
       "name": "D5.S3.ConceptDynamics.Information.ConditionalGiniDefect.conditional_gini_exact_defect",
@@ -11124,6 +11137,19 @@
       "statement_id": "sha256:57a3de8a50384ecd72d2f12c5be1f39732070919980ce7d6c0e7afba3a0f0a13",
       "line": 104,
       "signature": "theorem strict_massless_centered_triad (weight : Fin 3 → ℝ) (positive : ∀ i, 0 < weight i) (strict : ∑ i, weight i < 1) (p₀ q₀ : ℝ) (p q : Fin 3 → ℝ) (hp : OnShell weight p₀ p) (hq : OnShell weight q₀ q) (hr : OnShell weight (p₀ + q₀) (fun i => p i + q i)) : CenteredZero p₀ p ∨ CenteredZero q₀ q ∨ (Real.sin (p₀ + q₀) = 0 ∧ ∀ i, Real.sin (p i + q i) = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/CompactWardDensity.ward_completion_iff": {
+      "module": "D5/S3/Geometry/Lorentz/CompactWardDensity",
+      "name": "D5.S3.Geometry.Lorentz.CompactWardDensity.ward_completion_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:424334f73632f952a9073b021f050f06c045b8ce32cd1a2ddce63b7d0ee7a821",
+      "line": 114,
+      "signature": "theorem ward_completion_iff [IsDomain R] (k half : R) (hk : k ≠ 0) (hhalf : half + half = 1) (rho : P) : (eval (fun _ => 1) rho = 0 ∧ ∀ i, eval (fun _ => 1) (pderiv i rho) = 0) ↔ ∃ J : ι → P, ∃ S : ι → ι → P, (∀ i j, S i j = S j i) ∧ C k * rho + ∑ i, (X i - 1) * J i = 0 ∧ ∀ j, C k * J j + ∑ i, (X i - 1) * S i j = 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
