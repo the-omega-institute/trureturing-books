@@ -611,6 +611,111 @@ Let $H=R_z$ be the native axial half-turn. The axes of $T$ and $H$ make angle $\
 
 For a finite alphabet invariant under conjugation by those generators, the closure would still act on the alphabet by conjugation. The connected group $SO(3)$ has singleton orbits in a finite set. The original scalar-fixing gates include a nonidentity rotation about a body diagonal, whose conjugates have continuously varying axes. Thus including all of this covariance forces an infinite alphabet.
 
+## Reconstruction from a single short-leg clock
+
+`ARGUED / CERT` Two coefficients of the scalar reset clock of a nonmeridional leg determine its starting latitude and meridional inclination up to a common meridional reflection. On a pure meridian every starting latitude gives the same clock. This is also the precise classification of the complete short-leg clock germs.
+
+Use the regular induced metric $du^2+f(u)^2d\Omega^2$ and the [quadratic and cubic clock coefficients](appendix-g-closed-gate-errors.md#ou-actual-body-short-clock-isometries). For a unit departure $e$, let $m=e\cdot\partial_u$ and write $C(e,L)=c_2L^2+c_3L^3+O(L^4)$. Put $G=2+1/f$, $G_0=4+2\sqrt2$, and $\alpha=f'/f$. Define $A=2c_2-2$. Then
+
+$$
+A=(G^2/2-2)(1-m^2),\qquad
+\frac{c_3}{A}=-\alpha\,\frac{G+1}{G+2}\,m\quad (A>0).
+$$
+
+The meridian equation gives $f'^2=1/2-2f-2f^2$, so $\alpha^2=G^2/2-4G+4$. Given $A>0$, admissible values obey $G\ge G_{\min}=\max(G_0,\sqrt{4+2A})$. The normalized cubic magnitude is
+
+$$
+B=\frac{|c_3|}{A}
+=\frac{G+1}{G+2}\sqrt{\left(G^2/2-4G+4\right)
+\left(1-\frac{2A}{G^2-4}\right)} .
+$$
+
+On this range each factor is positive and increasing in the interior, and at least one square-root factor vanishes at $G_{\min}$. Hence $B$ increases strictly from zero to infinity. This recovers $G$, then $|u|$ from $f(u)=1/(G-2)$ and $|m|$ from $A$. Choose $u\ge0$ as representative. For $u>0$ the sign of $c_3$ is the sign of $m$ because $\alpha<0$. At the waist reflection exchanges the two choices of sign. If $m=0$, its inclination is already fixed. Angular isometries and simultaneous meridional reflection identify these matching nonmeridional legs and preserve the exact clock. For $A=0$, the geodesic is meridional with signed speed $m=\pm1$, and its normal overlap is $\cos(\sqrt2 L)$ at every base in the regular chart.
+
+The inversion for $G$ is stable on bounded ranges with $A\ge a>0$ and $G\le M$. With $A$ fixed, the derivative of the right side with respect to $G$ is bounded below by
+
+$$
+\frac{G_0+1}{G_0+2}\sqrt{(G_0-4)\,\frac{4aG_0}{(M^2-4)^2}}.
+$$
+
+For the square root of the product of the two increasing factors, this follows by applying the arithmetic–geometric mean inequality to its two derivative terms. For fixed $B>0$, differentiating the squared relation gives $0\le\partial_A G\le(G^2-4)/(2AG)\le M/(2a)$. The zero-magnitude boundary is given by $G_{\min}$ and obeys the same bound. Changes of both data can be compared by passing through their coordinatewise minimum and using monotonicity to stay within the bounded range. These estimates quantify the conditioning of the exact coefficient inversion.
+
+### Two measurements at positive lengths
+
+Take a closed rectangle of $(c_2,c_3)$ data in the interior of the nonmeridional branch with $u>0$. There the map from $(G,m)$ to the signed coefficients is analytically invertible. For $m\ne0$, strict positivity of the derivative of $B$ gives the nonzero Jacobian at fixed $A$. For $m=0$, the derivative of $A$ with respect to $G$ and the derivative of $c_3$ with respect to $m$ are both nonzero, while $\partial_m A=0$.
+
+Let $Y_1=C(e,L)/L^2$ and $Y_2=C(e,2L)/(2L)^2$. The map from the coefficient rectangle to $(2Y_1-Y_2,(Y_2-Y_1)/L)$ has the expansion
+
+$$
+\left(c_2+O(L^2),c_3+O(L)\right)
+$$
+
+with the same orders for its first derivatives after subtracting the identity map. The analytic geodesic equation on the compact parameter rectangle gives the uniform derivative bounds. For sufficiently small fixed $L>0$ the derivative of the difference from the identity has norm below $1/2$. Integrating along straight segments in the rectangle makes this map injective with inverse Lipschitz constant at most two. Thus two actual clock values at positive lengths determine the departure data exactly on the rectangle. One continuous scalar reading cannot do so on an open two-parameter family. Its restriction to a small parameter circle has an antipodal pair of equal values by the intermediate value theorem.
+
+For per-clock error at most $\epsilon$, the two transformed errors are at most $9\epsilon/(4L^2)$ and $5\epsilon/(4L^3)$. If a noisy pair lies outside the exact image of the rectangle, compare its distance to any closest admissible pair. The inverse Lipschitz bound gives coefficient error of order $\epsilon/L^3$. For zero-reference Poisson phase measurements, clip each mean to the response interval of its admissible delays. Those delays are uniformly comparable to $L^2$, so inversion of the phase response contributes the additional factor $1/\log(1/L)$ to the coefficient error bound. The two-length protocol uses the same reset reference throughout the leg.
+
+### Angular turn signs along a route
+
+Consider sufficiently short positive legs on one regular side of the waist, with equal physical speed, right joins, and nonzero angular components on every leg. The reset times are the downward jumps of the clock derivative. The quadratic and cubic coefficients at each reset recover the base and inclination of the new leg. At a join write $m_-,m_+$ for the incoming and outgoing meridional components. Their transverse unit directions have dot product
+
+$$
+-\frac{m_-m_+}{\sqrt{1-m_-^2}\sqrt{1-m_+^2}} .
+$$
+
+For a join where this value lies strictly between $-1$ and $1$, the scalar data allow exactly two transverse directions, with opposite signs of the oriented angular turn. The geodesic initial-value problem then determines the next leg. Its meridional trajectory depends on its base and inclination alone because angular rotations fixing the base act transitively on transverse departures. Thus every choice of turn signs gives the same full scalar clock. A common angular reflection simultaneously reverses all signs. Starting from a fixed first leg, the only angular motions fixing the leg pointwise are the identity and this reflection. With $r\ge1$ nondegenerate joins the $2^{r-1}$ relative sign patterns therefore give exactly the distinct routes modulo angular orthogonal motions, in the absence of further endpoint constraints. The short-clock reset times still distinguish routes with different join counts.
+
+An explicit two-join example lies on the waist. Start at $e_z$, take a spherical arc of angle $a$ toward $e_x$, then turn right toward $e_y$ for angle $b$. At the second join choose either of the two perpendicular departures for the final angle $c$. All three angles can be arbitrarily small and positive. The corresponding normal overlaps at each elapsed fraction of every leg are equal. The two terminal scalar products with the initial direction are
+
+$$
+\cos a\cos b\cos c-\sin a\sin c,\qquad
+\cos a\cos b\cos c+\sin a\sin c .
+$$
+
+The terminal directions therefore have different spherical distances from the start. All shared-zero phase records from this scalar reset clock agree pointwise in the ordinate on the two routes. The relative turn sign remains available to a directional observation.
+
+### A calibrated directional reading at a right join
+
+Use a local orthonormal frame with meridian $U$, incoming transverse unit direction $p$, and a chosen angular unit perpendicular $n$. With $m_-,m_+$ known, the two admissible outgoing directions have common center
+
+$$
+e_c=m_+U-\frac{m_-m_+}{\sqrt{1-m_-^2}}p
+$$
+
+and are $e_c\pm\gamma n$, where $\gamma=\sqrt{(1-m_-^2-m_+^2)/(1-m_-^2)}>0$. This follows from the unit length and right-join equations. Prepare the direction as the imaginary axis of the calibrated spinor $(w,\sqrt{s}\,e)$ in the analyzer frame, with $w^2+s=1$. For the E/G quotient norm $\rho(h)=\min_b\|Mh+Ab\|_\infty$, the sharp per-trace error threshold for distinguishing the signs is $2w\sqrt{s}\,\gamma\,\rho(n)$. The two signals differ by $4w\sqrt{s}\,\gamma WMn$, while the set of differences of two report errors is $W[-2\epsilon,2\epsilon]^8$ at radius $\epsilon$. Their error sets first touch at the displayed threshold. A unit $\ell^1$ contrast annihilating $A$ and attaining $\rho(n)$ attains this discrimination bound.
+
+Once the first turn fixes the angular orientation reference, one polarity at each later nondegenerate join recovers the $r-1$ relative signs. This is the minimum number of binary readings because the scalar clock admits $2^{r-1}$ relative patterns. The directional error bound conditions on the scalar and frame calibration at the join.
+
+An analyzer mounted with $n=e_z$ also admits a sharp bound under interval uncertainty in both inclinations. Let their largest possible absolute values be $M_-,M_+$, with $M_-^2+M_+^2<1$, and put $\gamma_*=\sqrt{1-M_+^2/(1-M_-^2)}$. This is the smallest transverse magnitude on the rectangle of inclination data. The existing axial contrast has unit $\ell^1$ norm and $M^{\mathsf T}d_z=e_z$, so it ignores the uncertain center. If each preparation may also rotate through at most $\delta$, its least absolute axial component with the prescribed sign is
+
+$$
+\gamma_*\cos\delta-\sqrt{1-\gamma_*^2}\sin\delta
+\quad\text{for }\delta<\arcsin\gamma_* .
+$$
+
+The exact per-trace threshold is $2w\sqrt{s}$ times this quantity. The axial contrast attains it. For sharpness take the minimizing inclination pair and tilt the two preparation axes toward the equator on their shared meridian. Their horizontal projections agree and their vertical separation is twice the stated component, so $\rho(e_z)=1$ gives collision at the same error radius. When $\delta\ge\arcsin\gamma_*$, the two preparations already meet at the equator and the threshold is zero.
+
+### Identification of the physical connection
+
+With the metric fixed, the complete family of metric connections having the same parametrized geodesics as Levi-Civita on an oriented three-manifold is
+
+$$
+\nabla_XY=\nabla^{\rm LC}_X Y+\eta X\times Y
+$$
+
+for a smooth real function $\eta$. For the difference tensor, equality of geodesic equations gives $D(X,X)=0$ and hence alternation in the first two slots. Pairing with a third vector gives a tensor alternating in the last two slots by metric compatibility. It is therefore a three-form and equals $\eta$ times the volume form. Conversely such a correction is metric compatible and vanishes on repeated arguments.
+
+If the connection is equivariant under the full group of angular isometries of the regular arc body, each point is fixed by an angular reflection reversing one angular tangent direction. This reverses orientation and changes the sign of the cross-product correction at that point. Equivariance forces $\eta=0$ everywhere. This gives a geometric transport condition that fixes the connection using the same physical angular symmetries as the reset clock.
+
+The independent transport comparison on round unit quaternions illustrates the information supplied by that condition. Take $\eta$ constant, use the same round metric and follow $q(\theta)=\exp(\theta i)$ with initial pointer $j$. In left coordinates the parallel equation is $V'=-(1+\eta)i\times V$. In ambient coordinates the pointer is
+
+$$
+W_\eta(\theta)=\cos(\eta\theta)j-\sin(\eta\theta)k.
+$$
+
+All these connections have the same state path and elapsed clock data, so any common zero phase formed from those data agrees for each ordinate. At the rational mark $q=(3+4i)/5$, the squared pointer remainder $|W_\eta-j|^2$ equals $4/5$ for $\eta=-1$ and zero for $\eta=0$. Two signed pointer observations determine the whole constant $\eta$ without an a priori bound. Take the two rational marks with half-angle tangents $1/2$ and $1/3$. Their angles sum to $\pi/2$. If the first angle divided by $\pi$ were rational, its doubled cosine would be a sum of roots of unity and hence an algebraic integer. Its value $6/5$ rules this out, so the angle ratio is irrational. Agreement of the two signed pointers requires the difference of two values of $\eta$ times both angles to lie in $2\pi\mathbb Z$, which forces equality. [The round quaternion connection](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-observer-frame-transport)
+
+On any compact interval of $\eta$ the inverse has a uniform continuity bound, by compactness and injectivity. Over the full real line, choose differences $\eta-\eta'=4n$ with integer $n$ for which $4n\theta_1$ comes arbitrarily close to $2\pi\mathbb Z$. The second mark then has the same phase distance because $\theta_1+\theta_2=\pi/2$. The pigeonhole principle on the circle gives such $n$ with unbounded magnitude, so arbitrarily close pointer pairs can come from widely separated connection parameters.
+
 ## A relative error bound at large cutoffs
 
 Choose one distinct visible representative of each of the eight Haar rows and use its empirical conditional mean. Suppose the complete twelve-sign frequencies have relative errors at most $\epsilon\le1/2$. The exact native completion sets for an outer row are $(2\sigma,0,0)$, $(0,0,2)$, and two copies of $(\sigma,\tau,1)$. For an inner row they are two copies of $(\sigma,\tau,1)$, together with $(0,\tau,1)$ and $(0,0,1)$. These identities hold for all eight representatives of each target in each hidden pair.
