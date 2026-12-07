@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5822f2744612cbd05aa6bc93a0007dffdd3938b0",
-  "pinned_at": "2026-12-07T20:16:00Z",
+  "commit": "9d93effafe447b8a65f0ff44d24dd6f4e5982bde",
+  "pinned_at": "2026-12-07T21:02:37Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1922,6 +1922,14 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingIntermediateGapComparison.gap_strictAntiOn_from_three_quarters": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingIntermediateGapComparison",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingIntermediateGapComparison.gap_strictAntiOn_from_three_quarters",
+      "kind": "theorem",
+      "statement_id": "sha256:5fe60d1f365855e82a3371b14a504b89d185e5b972767116d08f639bef1d933d",
+      "line": 643,
+      "signature": "theorem gap_strictAntiOn_from_three_quarters : let profile"
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingNearUnitComparison.near_unit_gap_strict_comparison": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingNearUnitComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingNearUnitComparison.near_unit_gap_strict_comparison",
@@ -2100,19 +2108,6 @@
       "statement_id": "sha256:581ed9e7dc714d2a0501b4ef30aed3d765e5910c4ad0f89a6cd893136f0f6ffe",
       "line": 511,
       "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWideGapComparison.gap_strictAntiOn_near_one": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWideGapComparison",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWideGapComparison.gap_strictAntiOn_near_one",
-      "kind": "theorem",
-      "statement_id": "sha256:70999fe5f85d8e06affa849fb846d3eee915dfbcfad638f37e8954f386301ebc",
-      "line": 950,
-      "signature": "theorem gap_strictAntiOn_near_one : let profile",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
