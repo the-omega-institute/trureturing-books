@@ -138,7 +138,88 @@ $$
 
 证明可直接检验：合并相同本征值，记互异值为 $\gamma_\ell$、重数为 $m_\ell>0$，令 $W_{j\ell}=\gamma_\ell^j$。谱定理给出 $H_n=W\operatorname{diag}(m_\ell)W^{\mathsf T}$，所以它半正定。取 $\min(n,r)$ 个互异节点及从 $0$ 起的同样多个幂，得到可逆的 Vandermonde 子矩阵，故秩恰为 $\min(n,r)$。在 $n=d$ 时不合并节点，以 $V_{ji}=\lambda_i^j$ 写成 $H_d=VV^{\mathsf T}$；Vandermonde 行列式公式给出所示乘积，包括节点重复时的零值。因此 $H_d\succ0$ 当且仅当全部本征值单重，并且 $d-\operatorname{rank}H_d=\sum_{\ell=1}^r(m_\ell-1)$。例如 $A=\gamma I_2$ 给出 $H_2=2\bigl(\begin{smallmatrix}1&\gamma\\\gamma&\gamma^2\end{smallmatrix}\bigr)$、行列式为 $0$；换成 $\operatorname{diag}(\gamma-\varepsilon,\gamma+\varepsilon)$、$\varepsilon>0$，行列式恰为 $4\varepsilon^2$。
 
-这把迹与正性路线接到同一个有限单重性检验，但没有解决算术对应：若要用于某个有限零点族，仍须给出保留重数的谱实现、完整维数及准确迹矩。任取有限正定 Gram 矩阵不提供这些输入。上述矩阵恒等式为手工证明，不赋予 ζ 零点单重性任何 Lean 验证身份。
+**到底需要几阶精确迹矩？** 直接组成 $H_d$ 要用到 $s_{2d-2}$；当已知维数 $d\ge3$ 时，可以缩短读数。对每个已知的 $d\ge1$，前 $d$ 个正阶精确迹矩 $s_1,\ldots,s_d$ 已决定特征多项式，因而决定谱是否单重。写 $P(X)=X^d+c_1X^{d-1}+\cdots+c_d$，牛顿恒等式
+
+$$
+s_k+c_1s_{k-1}+\cdots+c_{k-1}s_1+kc_k=0,
+\qquad 1\le k\le d
+$$
+
+递归恢复各系数；$k=1$ 时中间的和为空。源码中的 [`power_sums_determine_split_characteristic_polynomial`](trureturing:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.lean)（[冻结状态片](trureturing:Golden/Frozen/state/D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.lean.json)） 已证明：特征零域上，两个各含 $d$ 项、按重数枚举的谱若前 $d$ 个正阶幂和相同，其首一分裂多项式便相同。此处另由自伴谱定理把迹化为这些幂和，再手工用 $\gcd(P,P')=1$ 判定单重性；这两步不属于所引声明。
+
+对每个 $d\ge2$，少一阶则不能对所有这样的矩阵统一判定，甚至把谱限制在 $[1,3]$ 也不行。最小算例是 $C=\operatorname{diag}(2+1/\sqrt2,2-1/\sqrt2)$ 与 $D=2I_2$：二者迹都为 $4$，但只有 $C$ 单重。一般情形令 $0\le j<d$，取
+
+$$
+\begin{aligned}
+a_j&=\cos\frac{(2j+1)\pi}{2d},
+&b_j&=\cos\frac{(2j+1)\pi}{d},\\
+C&=\operatorname{diag}(2+a_j),
+&D&=\operatorname{diag}(2+b_j).
+\end{aligned}
+$$
+
+它们都是严格正定的实自伴矩阵。第一类切比雪夫多项式 $T_d(\cos\theta)=\cos(d\theta)$ 的首项系数是 $2^{d-1}$，给出
+
+$$
+\begin{aligned}
+P_C(X)&=2^{1-d}T_d(X-2),\\
+P_D(X)&=2^{1-d}\bigl(T_d(X-2)+1\bigr)
+       =P_C(X)+2^{1-d}.
+\end{aligned}
+$$
+
+这里须核对重数，不能只列根：$a_j$ 两两不同；$b_j$ 恰按 $j\leftrightarrow d-1-j$ 成对相同，奇数 $d$ 时另有单独的 $-1$。每个成对值位于 $(-1,1)$，且 $T_d'(\cos\theta)=d\sin(d\theta)/\sin\theta=0$，所以在 $T_d+1$ 中至少为二重根。成对根的二重性与奇数情形的单根已耗尽次数 $d$，故上述特征多项式及重数都精确成立。于是 $C$ 单重，$D$ 恰有 $\lceil d/2\rceil$ 个互异本征值。两个多项式只有常数项不同，牛顿递推便给出
+
+$$
+\begin{aligned}
+\operatorname{Tr}(C^k)&=\operatorname{Tr}(D^k),
+&&0\le k<d,\\
+\operatorname{Tr}(D^d)-\operatorname{Tr}(C^d)&=-\frac{d}{2^{d-1}}.
+\end{aligned}
+$$
+
+不仅前缀读数相同，用它能组成的**每个完整 Hankel 截面** $H_n$、$1\le n\le\lceil d/2\rceil$ 也都相同且严格正定：其最高幂为 $2n-2\le d-1$，上面的秩公式又给出两者的秩均为 $n$。所以这些截面的严格正性仍不能补回缺少的第 $d$ 阶迹矩。这是连续精确前缀对整个已知维数矩阵类的最坏情形界；并非每个较短前缀都有两种实现，也未涉及任意选阶、含噪读数或无穷谱。$d=1$ 时谱总是单重，不存在少一阶的反例。
+
+**精确唯一性还需要怎样的测量精度？（手工推导）** 先取 $A_0=2I_2$、$A_t=\operatorname{diag}(2-\sqrt t,2+\sqrt t)$，其中 $0<t<1$。两者的第一迹都是 $4$，第二迹分别为 $8$ 与 $8+2t$；报告 $(4,8+t)$ 对二者的逐坐标误差都不超过 $t$。本征值间隙的平方为 $4t$，所以即使已知维数且读到足够多阶，精确唯一性也不自动提供统一的正误差容限。
+
+这个障碍在每个固定维数 $d\ge2$ 都存在。给定 $0<L<U$，在 $(L,U)$ 内取 $a$ 及两两互异、均不等于 $a$ 的 $b_1,\ldots,b_{d-2}$；$d=2$ 时用空积。令
+
+$$
+\begin{aligned}
+R(X)&=\prod_{i=1}^{d-2}(X-b_i),\qquad P(X)=(X-a)^2R(X),\\
+\sigma&=\operatorname{sign}R(a)\in\{-1,1\},\qquad Q_t(X)=P(X)-\sigma t.
+\end{aligned}
+$$
+
+选 $\eta>0$，使以 $a,b_i$ 为中心、半径为 $\eta$ 的闭区间两两不交且都在 $(L,U)$ 内；记它们的端点集为 $G$，并取 $\tau=\min_{x\in G}|P(x)|>0$。对 $0<t<\tau$，$Q_t$ 保留各端点处 $P$ 的符号。在 $a$ 的两侧端点，符号均为 $\sigma$，而 $Q_t(a)=-\sigma t$；在每个 $b_i$ 的两侧端点，符号相反。介值定理给出 $a$ 两侧各一个根及每个其余区间内一个根。这 $d$ 个互异实根耗尽次数，故全都单重。以它们为对角元构造正自伴矩阵 $A_t$，并令 $A_0=\operatorname{diag}(a,a,b_1,\ldots,b_{d-2})$。此处扰动的符号保证了实根的产生，不能任意反向。
+
+记 $s_k(t)=\operatorname{Tr}(A_t^k)$。上面的 Newton 递推表明，仅把常数系数改变 $-\sigma t$ 就给出
+
+$$
+\begin{aligned}
+s_k(t)&=s_k(0),\qquad 0\le k<d,\\
+s_d(t)-s_d(0)&=d\sigma t,\qquad
+\|(s_k(t)-s_k(0))_{k=1}^d\|_\infty=dt.
+\end{aligned}
+$$
+
+因此半径为 $\varepsilon$ 的两组逐坐标误差盒相交，当且仅当 $\varepsilon\ge dt/2$：充分性由两个迹向量的中点给出，必要性由无穷范数的三角不等式给出。对任意 $\varepsilon>0$ 取 $0<t<\min(\tau,2\varepsilon/d)$，就得到同一已知维数、同一正有界区间内的一对单谱与重谱，具有共同的合格报告。
+
+间隙尺度也可以定量保留。令 $m=\prod_i(|a-b_i|-\eta)>0$、$M=\prod_i(|a-b_i|+\eta)$，并记 $a$ 两侧根的间隙为 $g(t)$。在这些根处，$|X-a|^2|R(X)|=t$ 且 $m\le|R(X)|\le M$，故
+
+$$
+\begin{aligned}
+2\sqrt{t/M}&\le g(t)\le2\sqrt{t/m},\\
+\frac{dm}{4}g(t)^2&\le dt\le\frac{dM}{4}g(t)^2,\qquad
+\lim_{t\downarrow0}\frac{dt}{g(t)^2}=\frac{d|R(a)|}{4}.
+\end{aligned}
+$$
+
+极限来自两个根趋向 $a$ 以及 $R$ 的连续性：每一侧的距离除以 $\sqrt t$ 都趋于 $1/\sqrt{|R(a)|}$。该系数只对这条扰动族给出锐极限，不宣称是任意迹数据到重谱集合的最优距离。结论的量词是「每个正误差容限，都有一对无法区分的谱」；它不排除为某个已定且有分离裕量的单谱建立稳健证书，也不涉及 $d=1$、无限谱或实际 ζ 零点。这段精度推导没有使用 RH，也未由所引幂和声明获得 Lean 验证。
+
+**带误差的数据何时足够？** 已知维数后，前 $d$ 个迹及其独立误差界可递推给出特征系数的完整非线性误差界。若报告多项式在 $d$ 个内部互不相交的区间两端异号，且端点值严格超过求值误差，就能认证全部根均为单实根，并给出区间之间的谱隙下界。[附录 C](appendix-c.md#sec-om-appc-sign-certificate)给出完整手工证明与有理算例；在上述孤立双根族中，充分误差半径与平方谱隙同阶。对于固定的精确报告，仅第 $d$ 个迹不确定时，严格阈值为 $dt$；共同中点报告的 $dt/2$ 阈值属于另一种量词。这些正向证书保留了前述无统一精度障碍，也不解决实际零点的单重性。
+
+这把迹与正性路线接到同一个有限单重性检验，并明确它所需的数据，但没有解决算术对应：若要用于某个有限零点族，仍须给出保留重数的谱实现、完整维数及准确迹矩。任取有限正定 Gram 矩阵不提供这些输入。除单独标明的幂和声明外，上述矩阵推导均为手工证明，不赋予 ζ 零点单重性任何 Lean 验证身份。
 :::
 
 逼近论还提供了另一种重数读数：把同一零点处的各阶导数约束共同保留下来，其代价可从 $m$ 升为 $m^2$。[附录 B §B.2.1](appendix-b.md#sec-om-appb-hilbert-multiplicity)从一个有理 Hilbert 矩阵完整推导这个因子，把格拉姆与目标相关误差转成有限尺度的距离下界，并由 Burnol 的酉表示推导保留整个半直线的射流格拉姆与目标相关预算。可逆三角换基将主项化为精确的振荡矩阵，同时把目标配对变为乘子与目标函数乘积的导数。显式 digamma 余项进一步确定高度至少为 $14$ 时首阶目标矩的符号，保留它可加强双射流见证的距离下界分子。对共轭双零点，截断核还给出显式高度常数，使完整距离下界仅凭高度与尺度即可求值；一个显式的充分对数截断尺度可保留该共轭对极限代价的至少一半。乘子导数、频率间距与实际消去关系，决定证书能否用于算术逼近；模型极限中的块正交本身不解决单重性。
