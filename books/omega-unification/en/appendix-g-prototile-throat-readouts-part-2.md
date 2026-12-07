@@ -24,7 +24,7 @@ The marker also gives three separately chosen linear readings of a real path res
 
 Use a known cube rotation $R$ followed by $R^{-1}$. The native program returns exactly to identity. Multiply the two conjugated records in the same laboratory coordinates and ask whether their product also returns to identity. Each leg's frame is the identity with probability $1-t$ and each of the six oriented coordinate quarter-turns with probability $t/6$. Use the same sharing convention as in [the paired marker experiment](#ou-shared-frame-marker), independently of the chosen program.
 
-::: {.proposition #prop-ou-inverse-frame-return title="Two inverse-route population rates calibrate slip and frame sharing" status="written-proof" proof="pf-ou-inverse-frame-return" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437719687" request="https://github.com/the-omega-institute/trureturing-requests/issues/1623"}
+::: {.proposition #prop-ou-inverse-frame-return title="Two inverse-route population rates calibrate slip and frame sharing" lean="D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn.native_return_formula D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn.edge_best D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn.edge_total_variation_at_singular D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn.calibration"}
 When the two frames are independent, the return probabilities $c_R(t)$ for identity, coordinate half-turn, quarter-turn, body-diagonal third-turn and edge half-turn are, respectively,
 
 $$

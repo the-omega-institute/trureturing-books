@@ -428,7 +428,7 @@ $$
  (-3+4i)/5,\;(-3-4i)/5,\;(-4+3i)/5,\;(-4-3i)/5 .
 $$
 
-::: {.proposition #prop-ou-nested-phase-address title="Four angular digits of one ray are necessary and sufficient for the ten-phase law" status="written-proof" proof="pf-ou-nested-phase-address" source="Issue #6142, comment 7435802996" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1594"}
+::: {.proposition #prop-ou-nested-phase-address title="Four angular digits of one ray are necessary and sufficient for the ten-phase law" lean="D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.planar_reader_optimal_depth,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.planar_reader_central_refinement,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader.four_digit_reader"}
 Under the stated planar area law, the least worst-case depth of a deterministic prefix reader that returns the ten phases with probabilities $(358,288,204,204,300,300,225,225,100,100)/2304$ is four. Every reader with maximum depth four must distinguish descendants of prefix $333$. Each of the two outputs of probability $25/256$ contains an odd number of the four children of $333$. Cell boundaries may be assigned by any fixed tie convention.
 :::
 

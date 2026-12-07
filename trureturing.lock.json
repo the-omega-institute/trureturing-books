@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5c448623cc54702823b918437c2847067ecfa56f",
-  "pinned_at": "2026-12-07T14:23:43Z",
+  "commit": "fc650eb0af590ca8933a09cc862f9c5b1a59dc7d",
+  "pinned_at": "2026-12-07T15:16:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17358,6 +17358,58 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn.calibration": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.InverseFrameReturn.calibration",
+      "kind": "theorem",
+      "statement_id": "sha256:d4e4ee202b0fb965a7a48ddabf8f378808f95c5d0e89072253512535bc918f73",
+      "line": 626,
+      "signature": "theorem calibration (edge third : Reference) (hr : turnClass edge = .edgeHalf) (hs : turnClass third = .third) (t α : ℝ) : let e",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn.edge_best": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.InverseFrameReturn.edge_best",
+      "kind": "theorem",
+      "statement_id": "sha256:d4e4ee202b0fb965a7a48ddabf8f378808f95c5d0e89072253512535bc918f73",
+      "line": 568,
+      "signature": "theorem edge_best (r u : Reference) (t : ℝ) (hp : 0 < t) (hlt : t < 1) (edge : turnClass r = .edgeHalf) (other : turnClass u ≠ .edgeHalf) : eventMass r t {1} < eventMass u t {1}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn.edge_total_variation_at_singular": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.InverseFrameReturn.edge_total_variation_at_singular",
+      "kind": "theorem",
+      "statement_id": "sha256:d4e4ee202b0fb965a7a48ddabf8f378808f95c5d0e89072253512535bc918f73",
+      "line": 641,
+      "signature": "theorem edge_total_variation_at_singular (r : Reference) (h : turnClass r = .edgeHalf) : IsGreatest {z : ℝ | ∃ E : Set Frame, z = |sharedMass E - eventMass r (3/4) E|} (13/16)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn.native_return_formula": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.InverseFrameReturn.native_return_formula",
+      "kind": "theorem",
+      "statement_id": "sha256:d4e4ee202b0fb965a7a48ddabf8f378808f95c5d0e89072253512535bc918f73",
+      "line": 456,
+      "signature": "theorem native_return_formula (t : ℝ) (r : Reference) : independentReturn (rotation r) t = classReturn t (turnClass r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.finite_readout_counts": {
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.finite_readout_counts",
@@ -17713,8 +17765,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/NativeRotations",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SingularTangentContinuation.NativeRotations.all_native_residual_dimensions",
       "kind": "theorem",
-      "statement_id": "sha256:3bb8e939c9f0b1087c8d80130564c250abd734743d60ef7428cfa0ed6077a922",
-      "line": 172,
+      "statement_id": "sha256:a6a9250bce2f182413007832ec0330410ac6bc4c8d3206d6168c0bb0116435d5",
+      "line": 173,
       "signature": "theorem all_native_residual_dimensions (r : Reference) : ∃ (k : Fin 5) (u : Reference), realRotation r = conjugation u (representative k) ∧ Module.finrank ℝ (residual (realRotation r)) = kernelDimension k",
       "axioms": [
         "Classical.choice",
@@ -18220,6 +18272,45 @@
       "statement_id": "sha256:9b845f2cb2158ee911cbd228fdd59f1f8663967ae5d88171581d2a289e12349e",
       "line": 74,
       "signature": "theorem unbounded_pell_rotors (bound : ℕ) : ∃ H x y z : ℤ, (bound:ℤ) < H ∧ 2*(x+y+z)^2-3*H^2 = -1 ∧ Quaternion.normSq (pureRotor H x y z) = 1 ∧ (H:ℚ)^2 * diagonalReading (pureRotor H x y z) = -1 ∧ Clears H (pureRotor H x y z) ∧ ∀ k : ℤ, Clears k (pureRotor H x y z) → H ∣ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.planar_reader_central_refinement": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AreaReader.planar_reader_central_refinement",
+      "kind": "theorem",
+      "statement_id": "sha256:bd97b209091900282d71428d2bf22e321ce4d0f0fb2844108d9dfe128a9271fb",
+      "line": 614,
+      "signature": "theorem planar_reader_central_refinement (owner : Point → Address 4) (decode : Address 4 → Phase) (h : areaLaw owner) (hit : ∀ p : Phase, normalizedArea (decodedEvent owner decode p) = ENNReal.ofReal (targetMass p : ℝ)) : Odd (centralCount decode 6) ∧ Odd (centralCount decode 7) ∧ ∃ a b : Address 4, centralPrefix a ∧ centralPrefix b ∧ decode a ≠ decode b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.planar_reader_optimal_depth": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AreaReader.planar_reader_optimal_depth",
+      "kind": "theorem",
+      "statement_id": "sha256:bd97b209091900282d71428d2bf22e321ce4d0f0fb2844108d9dfe128a9271fb",
+      "line": 607,
+      "signature": "theorem planar_reader_optimal_depth : IsLeast {n : ℕ | planarTargetReader n} 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader.four_digit_reader": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.FiniteReader.four_digit_reader",
+      "kind": "theorem",
+      "statement_id": "sha256:c4baa17aa4c4d861e330716d1316dea45d7cb1f67a9cb9ea6c0d37b045c14827",
+      "line": 257,
+      "signature": "theorem four_digit_reader : realizesTarget tableReader",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
