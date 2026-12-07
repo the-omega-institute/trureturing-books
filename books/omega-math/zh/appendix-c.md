@@ -163,6 +163,110 @@ $$
 
 这个无限秩反例只检验核正性与边界重数的逻辑关系，不是算术谱实现。对于实际零点，临界线定位与内部正性之后，仍需独立证明边界的非零导数。有限情形也须保留完整次数与满秩条件；接下来精度分析说明接近碰撞时为何不能从严格正性取得统一误差裕量。
 
+**移位相位保留重数（手工推导）。** 核的边界退化也可在实轴上方读取。设非零实整函数由正常收敛的乘积给出：
+
+$$
+F(z)=c z^{m_0}e^{-az^2+bz}
+ \prod_{\gamma\ne0}[(1-z/\gamma)e^{z/\gamma}]^{m_\gamma},
+\qquad \sum_{\gamma\ne0}m_\gamma/\gamma^2<\infty.
+$$
+
+这里 $c\ne0$、$b$ 为实数，$a\ge0$，$m_0$ 为非负整数；互异的非零实零点 $\gamma$ 局部有限，重数 $m_\gamma$ 为正整数。乘积本身是假设，不能由有限截断推断。若 $m_0>0$，以下求和也计入原点。对 $x\in\mathbb R$、$h>0$，完整读数为
+
+$$
+P_h(x)=-h\operatorname{Im}\frac{F'(x+ih)}{F(x+ih)}
+ =2ah^2+\sum_\gamma\frac{m_\gamma h^2}{(x-\gamma)^2+h^2}.
+$$
+
+证明须保留尾项。补偿因子的对数导数是 $m_\gamma[1/(z-\gamma)+1/\gamma]=m_\gamma z/[\gamma(z-\gamma)]$；在 $|z|\le M$、$|\gamma|>2M$ 时，其模至多为 $2Mm_\gamma/\gamma^2$。故该级数在零点外局部一致收敛，乘积尾部在那里非零。在稍大无零圆盘上用 Cauchy 公式，可对局部一致的乘积极限求导，再除以非零极限。于是 $F'/F=m_0/z-2az+b+\sum_{\gamma\ne0}m_\gamma[1/(z-\gamma)+1/\gamma]$。实补偿项不贡献虚部，$-2az$ 则给出正项 $2ah^2$，从而得式。有限部分与远尾分开估计也给出固定 $h$ 时的连续性。
+
+在重数为 $m$ 的零点 $\lambda$ 处，
+
+$$
+m\le P_h(\lambda)\le m+h^2B_\lambda,\qquad
+B_\lambda=2a+\sum_{\gamma\ne\lambda}
+ \frac{m_\gamma}{(\lambda-\gamma)^2}<\infty.
+$$
+
+该零点贡献恰为 $m$，其余分母至少为 $(\lambda-\gamma)^2$。邻近零点只有有限个且与 $\lambda$ 分离；远尾由 $4m_\gamma/\gamma^2$ 控制，故 $B_\lambda$ 有限。因此 $P_h(\lambda)\to m$；包含该零点的区域若有完整读数上界 $P_h<2$，便排除重零点。丢掉非负尾项能保留下界，却不能提供这种上界证书。
+
+**双峰的锐分辨率。** 两个单位重数零点的中点为 $\mu$、间隙为 $\Delta=2\alpha h$，其中 $\alpha\ge0$。令 $t=(x-\mu)/h$、$\beta=\alpha^2$、$u=t^2$、$q=1+\beta$，其贡献满足
+
+$$
+\begin{aligned}
+S_\alpha(t)&=\frac1{1+(t-\alpha)^2}+\frac1{1+(t+\alpha)^2}
+ =\frac{2(u+q)}{D(u)},\\
+D(u)&=u^2+2(1-\beta)u+q^2
+ =(u-\beta)^2+2u+2\beta+1>0,\\
+\frac{d}{du}\frac{2(u+q)}{D(u)}
+ &=\frac{2[4\beta q-(u+q)^2]}{D(u)^2}.
+\end{aligned}
+$$
+
+导数分子随 $u\ge0$ 严格下降。若 $\beta\le1/3$，最大值在 $u=0$；否则唯一非负变号点为 $u_*=2\sqrt{\beta(1+\beta)}-(1+\beta)>0$。因此取得的全局最大值为
+
+$$
+M(\alpha)=
+\begin{cases}
+2/(1+\alpha^2),&\alpha^2\le1/3,\\
+\bigl(1+\sqrt{1+\alpha^{-2}}\bigr)/2,&\alpha^2>1/3.
+\end{cases}
+$$
+
+第一分支有 $MD(u)-2(u+q)=2u(u+1-3\beta)/q\ge0$，在 $u=0$ 取等；第二分支有 $MD(u)-2(u+q)=M(u-u_*)^2$，在 $u=u_*$ 取等。用 $[\sqrt{\beta(1+\beta)}]^2=\beta(1+\beta)$ 展开即可核对。两分支在 $\beta=1/3$ 同为 $3/2$；$\alpha=0$ 只用第一分支。对 $1<C<2$，$M$ 随 $\alpha$ 从 $2$ 严格下降至极限 $1$。解 $M=C$ 得
+
+$$
+\beta_C=
+\begin{cases}
+2/C-1,&3/2\le C<2,\\
+1/[4C(C-1)],&1<C\le3/2,
+\end{cases}
+\qquad
+\begin{aligned}
+(\forall t,\ S_\alpha(t)\le C)&\iff\alpha^2\ge\beta_C,\\
+(\forall t,\ S_\alpha(t)<C)&\iff\alpha^2>\beta_C.
+\end{aligned}
+$$
+
+严格版本依赖最大值实际取得。若完整读数在整条实轴上不超过 $C$，非负性便迫使每对互异零点的间隙至少为 $2h\sqrt{\beta_C}$；这只是必要条件，其他项仍可能使上界失败。在有限观察区间中，须确认一个取最大值的位置属于区间，才能使用完整双峰门槛。只测中点一般仅给出 $\beta\ge2/C-1$，当 $C<3/2$ 时严格较弱。
+
+**有限区间的完整证书。** 设有限样点以半径 $r$ 覆盖非空紧区间 $I$。若 $R\ge1$ 且 $(R-1)^2\ge R(r/h)^2$，则 $|x-y|\le r$ 时有 $P_h(x)\le RP_h(y)$。逐原子令 $v=(y-\gamma)/h$、$d=(x-y)/h$；对 $R>1$，分母比较等价于
+
+$$
+R[1+(v+d)^2]-(1+v^2)
+ =(R-1)\left(v+\frac{Rd}{R-1}\right)^2
+ +\frac{(R-1)^2-Rd^2}{R-1}\ge0.
+$$
+
+$R=1$ 时条件迫使 $r=0$，结论为等式。对完整非负级数求和，并保留常数 $2ah^2$，即得比较。解二次不等式给出锐因子 $R_{\min}=(\sqrt{4+(r/h)^2}+r/h)^2/4$；当 $1<R<R_{\min}$ 时取 $|d|=r/h$，令平方项为零，就使余项为负；$R=1$、$r>0$ 时，分别在原子中心与距离 $r$ 处求值也给出反例。使用有理数 $R$ 满足条件即可。若完整样点上界为 $P_h(y_j)\le U_j$，且 $R\max_jU_j<2$，则 $I$ 内所有零点单重。
+
+实际求值还须控制分母。若样点处 $|F-X|\le\epsilon$、$|F'-Y|\le\delta$ 且 $|X|>\epsilon$，则
+
+$$
+\left|\frac{F'}F-\frac YX\right|
+ \le\frac{\delta}{|X|-\epsilon}
+ +\frac{|Y|\epsilon}{|X|(|X|-\epsilon)}.
+$$
+
+将差写成 $(F'-Y)/F+Y(X-F)/(FX)$，使用 $|F|\ge|X|-\epsilon>0$ 与三角不等式即得。因此 $-h\operatorname{Im}(Y/X)$ 加上右侧的 $h$ 倍可作 $U_j$。完整函数与导数尾项、正分母裕量缺一不可；公式本身不提供实际 $\Xi$ 的求值证书。
+
+在上述乘积类中，$I$ 内所有零点单重，当且仅当存在某个 $h>0$ 使 $\sup_I P_h<2$。为证明存在性，在 $I$ 两侧各扩一单位，列出其中有限个零点。取 $0<\eta<1/3$，小于互异零点最小间隙的三分之一，也小于扩大区间内各重零点到 $I$ 距离的三分之一；空列表不施加限制。这些重零点都在 $I$ 外，距离为正。任意 $x\in I$ 的 $\eta$ 邻域至多有一个零点，且若存在必单重，贡献至多为 $1$；其余有限零点由 $h^2$ 乘以总重数除以 $\eta^2$ 控制。扩大区间外的零点到 $I$ 的距离，其倒数平方可求和：去掉有限部分后，距离至少为 $|\gamma|/2$。故连同高斯项有统一界 $P_h(x)\le1+B_Ih^2$，其中 $B_I<\infty$ 与 $x,h$ 无关。小 $h$ 使它低于某个 $1<C<2$，细网格再使 $RC<2$。逆向由重数下界证明。这只是存在性，不给出有效算术 $h$ 或实际误差，也不要求无界零点集合有统一最小间隙。
+
+**固定分辨率的全局障碍。** 令 $N(T)$ 为 $(0,T]$ 内按重数计的零点数，固定 $h,L>0$。每个零点在自身半径 $Lh$ 的邻域贡献积分 $2h\arctan L$，原函数为 $h\arctan((x-\gamma)/h)$。这些邻域都在 $[-Lh,T+Lh]$ 内。仅积分这个有限零点和，再用完整读数的非负性比较，得到
+
+$$
+\begin{aligned}
+\sup_{[-Lh,T+Lh]}P_h
+ &\ge\frac{2h\arctan L\,N(T)}{T+2Lh},\\
+(\forall x,\ P_h(x)\le C)
+ &\Longrightarrow N(T)\le\frac{2C(T+2h)}{\pi h}\quad(L=1).
+\end{aligned}
+$$
+
+这里没有交换无限和与积分。对 $\Xi(z)=\xi(1/2+iz)$，本章所引[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)提供实零点定位；Hadamard 乘积给出上述 $a=0$ 的情形，Riemann–von Mangoldt 公式给出 $N(T)=T\log(T/(2\pi))/(2\pi)-T/(2\pi)+O(\log T)$。后两项是文献输入，见 Titchmarsh，*The Theory of the Riemann Zeta-Function*，Heath-Brown 修订第 2 版（Oxford，1986），§2.12 的 $\xi$ 乘积与第 9 章的零点计数。由 $N(T)/T\to\infty$，每个固定 $h>0$ 的任意有限全局上界都不可能，即使全部零点单重。更定量地，对每个固定 $L$，上述上确界除以 $\log T$ 的下极限至少为 $h\arctan L/\pi$；让固定参数 $L$ 任意大，系数趋近 $h/2$，但区间也随 $L$ 改变。
+
+因此读数目标是带完整误差的有限区间自适应证书。使用已给出的 RH 实零点输入不会形成另一条独立 RH 证明；这里没有取得实际 $\Xi$ 的上界或单重性。下一节在明确碰撞族上定量比较另一类证书的迹精度。
+
 ## C.3 孤立双根附近的平方谱隙精度 {#sec-om-appc-gap-precision}
 
 沿用第十五章的 $P(x)=(x-a)^2R(x)$、$Q_t=P-\sigma t$、$\sigma=\operatorname{sign}R(a)$ 以及互不相交的半径 $\eta$ 邻域、外端点集 $G$、正数 $\tau,m,M$。令 $c_k(P)$ 为 $P$ 的系数，并取

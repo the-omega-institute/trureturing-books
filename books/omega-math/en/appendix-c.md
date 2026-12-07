@@ -163,6 +163,110 @@ The integral formula follows by direct integration of the exponential. Each fini
 
 This infinite-rank counterexample tests the logical relation between kernel positivity and boundary multiplicity; it is not an arithmetic spectral realization. For actual zeros, critical-line localization and interior positivity still leave the nonzero boundary derivative to be proved independently. The finite case likewise needs its full degree and full rank. The precision analysis next explains why approaching a collision prevents a uniform error margin from following from strict positivity.
 
+**Shifted phase retains multiplicity (manual derivation).** The kernel's boundary degeneracy can also be read above the real axis. Let a nonzero real entire function be given by the normally convergent product
+
+$$
+F(z)=c z^{m_0}e^{-az^2+bz}
+ \prod_{\gamma\ne0}[(1-z/\gamma)e^{z/\gamma}]^{m_\gamma},
+\qquad \sum_{\gamma\ne0}m_\gamma/\gamma^2<\infty.
+$$
+
+Here $c\ne0$ and $b$ are real, $a\ge0$, and $m_0$ is a nonnegative integer; the distinct nonzero real zeros $\gamma$ are locally finite, with positive integer multiplicities $m_\gamma$. The product itself is a hypothesis, not an inference from finite truncations. Include the origin in subsequent sums when $m_0>0$. For $x\in\mathbb R$ and $h>0$, the complete reading is
+
+$$
+P_h(x)=-h\operatorname{Im}\frac{F'(x+ih)}{F(x+ih)}
+ =2ah^2+\sum_\gamma\frac{m_\gamma h^2}{(x-\gamma)^2+h^2}.
+$$
+
+The proof must retain the tail. A compensated factor has logarithmic derivative $m_\gamma[1/(z-\gamma)+1/\gamma]=m_\gamma z/[\gamma(z-\gamma)]$; on $|z|\le M$ with $|\gamma|>2M$, its modulus is at most $2Mm_\gamma/\gamma^2$. This series therefore converges locally uniformly off the zeros, where the product tail is nonzero. The Cauchy formula on a slightly larger zero-free disk permits differentiation of the locally uniform product limit and division by its nonzero value. Hence $F'/F=m_0/z-2az+b+\sum_{\gamma\ne0}m_\gamma[1/(z-\gamma)+1/\gamma]$. Real compensating terms contribute no imaginary part, while $-2az$ gives the positive term $2ah^2$, proving the identity. A finite/far split also gives continuity for fixed $h$.
+
+At a zero $\lambda$ of multiplicity $m$,
+
+$$
+m\le P_h(\lambda)\le m+h^2B_\lambda,\qquad
+B_\lambda=2a+\sum_{\gamma\ne\lambda}
+ \frac{m_\gamma}{(\lambda-\gamma)^2}<\infty.
+$$
+
+Its own contribution is exactly $m$; the remaining denominators are at least $(\lambda-\gamma)^2$. There are finitely many nearby zeros separated from $\lambda$, and the far tail is bounded by $4m_\gamma/\gamma^2$, proving finiteness of $B_\lambda$. Thus $P_h(\lambda)\to m$; a complete-reading cap $P_h<2$ on a region containing the zero excludes repeated zeros. Dropping a nonnegative tail preserves a lower obstruction, but cannot supply this upper certificate.
+
+**The sharp resolution of two peaks.** Two unit-multiplicity zeros have midpoint $\mu$ and gap $\Delta=2\alpha h$, where $\alpha\ge0$. Set $t=(x-\mu)/h$, $\beta=\alpha^2$, $u=t^2$, and $q=1+\beta$. Their contribution satisfies
+
+$$
+\begin{aligned}
+S_\alpha(t)&=\frac1{1+(t-\alpha)^2}+\frac1{1+(t+\alpha)^2}
+ =\frac{2(u+q)}{D(u)},\\
+D(u)&=u^2+2(1-\beta)u+q^2
+ =(u-\beta)^2+2u+2\beta+1>0,\\
+\frac{d}{du}\frac{2(u+q)}{D(u)}
+ &=\frac{2[4\beta q-(u+q)^2]}{D(u)^2}.
+\end{aligned}
+$$
+
+The derivative numerator strictly decreases for $u\ge0$. If $\beta\le1/3$, the maximum occurs at $u=0$; otherwise its unique nonnegative sign change is $u_*=2\sqrt{\beta(1+\beta)}-(1+\beta)>0$. The attained global maximum is therefore
+
+$$
+M(\alpha)=
+\begin{cases}
+2/(1+\alpha^2),&\alpha^2\le1/3,\\
+\bigl(1+\sqrt{1+\alpha^{-2}}\bigr)/2,&\alpha^2>1/3.
+\end{cases}
+$$
+
+The first branch gives $MD(u)-2(u+q)=2u(u+1-3\beta)/q\ge0$, with equality at $u=0$; the second gives $MD(u)-2(u+q)=M(u-u_*)^2$, with equality at $u=u_*$. Expansion using $[\sqrt{\beta(1+\beta)}]^2=\beta(1+\beta)$ verifies these identities. Both branches give $3/2$ at $\beta=1/3$; only the first is used at $\alpha=0$. For $1<C<2$, $M$ strictly decreases from $2$ to the limit $1$ as $\alpha$ increases. Solving $M=C$ yields
+
+$$
+\beta_C=
+\begin{cases}
+2/C-1,&3/2\le C<2,\\
+1/[4C(C-1)],&1<C\le3/2,
+\end{cases}
+\qquad
+\begin{aligned}
+(\forall t,\ S_\alpha(t)\le C)&\iff\alpha^2\ge\beta_C,\\
+(\forall t,\ S_\alpha(t)<C)&\iff\alpha^2>\beta_C.
+\end{aligned}
+$$
+
+The strict version uses actual attainment. If the complete reading is at most $C$ on the whole real line, nonnegativity forces every distinct pair's gap to be at least $2h\sqrt{\beta_C}$. This is only necessary: other terms may still violate the cap. On a bounded observation interval, an attaining peak must belong to the interval before the full two-peak threshold applies. Measuring only the midpoint generally gives just $\beta\ge2/C-1$, strictly weaker when $C<3/2$.
+
+**A complete finite-interval certificate.** Let finite sample points cover a nonempty compact interval $I$ with radius $r$. If $R\ge1$ and $(R-1)^2\ge R(r/h)^2$, then $P_h(x)\le RP_h(y)$ whenever $|x-y|\le r$. For each atom put $v=(y-\gamma)/h$ and $d=(x-y)/h$; for $R>1$, the denominator comparison is equivalent to
+
+$$
+R[1+(v+d)^2]-(1+v^2)
+ =(R-1)\left(v+\frac{Rd}{R-1}\right)^2
+ +\frac{(R-1)^2-Rd^2}{R-1}\ge0.
+$$
+
+For $R=1$ the condition forces $r=0$ and the conclusion is equality. Summing the complete nonnegative series and retaining the constant $2ah^2$ proves the comparison. Solving the quadratic inequality gives the sharp factor $R_{\min}=(\sqrt{4+(r/h)^2}+r/h)^2/4$: for $1<R<R_{\min}$, choose $|d|=r/h$ and make the square vanish, leaving a negative remainder. For $R=1$ and $r>0$, evaluating at the atom center and at distance $r$ also gives a counterexample. A rational $R$ satisfying the condition suffices. Genuine full-sample upper bounds $P_h(y_j)\le U_j$ with $R\max_jU_j<2$ then certify simplicity of every zero in $I$.
+
+Actual evaluation must also control the denominator. If $|F-X|\le\epsilon$, $|F'-Y|\le\delta$, and $|X|>\epsilon$ at a sample, then
+
+$$
+\left|\frac{F'}F-\frac YX\right|
+ \le\frac{\delta}{|X|-\epsilon}
+ +\frac{|Y|\epsilon}{|X|(|X|-\epsilon)}.
+$$
+
+Write the difference as $(F'-Y)/F+Y(X-F)/(FX)$ and use $|F|\ge|X|-\epsilon>0$ with the triangle inequality. Thus $-h\operatorname{Im}(Y/X)$ plus $h$ times the right side supplies a bound $U_j$. Complete function and derivative tails and a positive denominator margin are indispensable; this formula alone supplies no actual $\Xi$ evaluation certificate.
+
+Within this product class, every zero in $I$ is simple if and only if some $h>0$ satisfies $\sup_I P_h<2$. For existence, enlarge $I$ by one unit on either side and list its finitely many zeros. Choose $0<\eta<1/3$, smaller than one third of their minimum distinct-root gap and one third of the distance to $I$ of every multiple zero in that enlarged interval; empty lists impose no restriction. These multiple zeros lie outside $I$, at positive distances. At most one zero lies within $\eta$ of any $x\in I$; if present it is simple and contributes at most $1$. The other bounded zeros contribute at most $h^2$ times their total multiplicity divided by $\eta^2$. Zeros outside the enlarged interval have summable reciprocal-square distances to $I$: after removing a finite part, their distance is at least $|\gamma|/2$. Including the Gaussian term gives the uniform bound $P_h(x)\le1+B_Ih^2$ with $B_I<\infty$ independent of $x,h$. Small $h$ puts this below some $1<C<2$; a fine grid then makes $RC<2$. The reverse implication follows from the multiplicity lower bound. This is existence only, supplying no effective arithmetic $h$ or actual errors and requiring no uniform minimum gap for an unbounded zero set.
+
+**The fixed-resolution global obstruction.** Let $N(T)$ count zeros in $(0,T]$ with multiplicity, and fix $h,L>0$. Each zero contributes integral $2h\arctan L$ on its own radius-$Lh$ neighborhood, using the antiderivative $h\arctan((x-\gamma)/h)$. All these neighborhoods lie in $[-Lh,T+Lh]$. Integrate only this finite zero sum and compare with the nonnegative complete reading to obtain
+
+$$
+\begin{aligned}
+\sup_{[-Lh,T+Lh]}P_h
+ &\ge\frac{2h\arctan L\,N(T)}{T+2Lh},\\
+(\forall x,\ P_h(x)\le C)
+ &\Longrightarrow N(T)\le\frac{2C(T+2h)}{\pi h}\quad(L=1).
+\end{aligned}
+$$
+
+No infinite sum and integral have been interchanged. For $\Xi(z)=\xi(1/2+iz)$, the chapter's [classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies real-zero location. The Hadamard product gives the class above with $a=0$, and the Riemann-von Mangoldt formula gives $N(T)=T\log(T/(2\pi))/(2\pi)-T/(2\pi)+O(\log T)$. These last two are literature inputs: see Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., revised by Heath-Brown (Oxford, 1986), the $\xi$ product in §2.12 and zero counting in Chapter 9. Since $N(T)/T\to\infty$, every finite global cap fails at every fixed $h>0$, even if all zeros are simple. More quantitatively, for each fixed $L$ the displayed supremum divided by $\log T$ has lower limit at least $h\arctan L/\pi$; arbitrarily large fixed $L$ makes this coefficient approach $h/2$, but the interval also changes with $L$.
+
+The reading target is therefore an adaptive finite-interval certificate with complete errors. Using the supplied RH real-zero input does not create another independent RH proof; no actual $\Xi$ cap or simplicity result has been obtained here. The next section quantifies the trace precision of a different certificate along a specified collision family.
+
 ## C.3 Precision on the Squared-Gap Scale Near One Double Root {#sec-om-appc-gap-precision}
 
 Retain Chapter 15's $P(x)=(x-a)^2R(x)$, $Q_t=P-\sigma t$, $\sigma=\operatorname{sign}R(a)$, disjoint radius-$\eta$ neighborhoods, outer endpoint set $G$, and positive $\tau,m,M$. Write $c_k(P)$ for the coefficients of $P$, and take
