@@ -621,10 +621,10 @@ $$
 \begin{aligned}
 \rho_i&=\operatorname{sgn}\!\left(\prod_{j\ne i}(x_j-x_i)\right)\frac{D_{\min}}{D_i},&
 T_iq&=\rho_iq(-y_i),\\
-w_i&=T_ih_R,& a_i&=T_ip=d_i/d.
+\omega_i&=T_ih_R,& a_i&=T_ip=d_i/d.
 \end{aligned}
 $$
-Thus $\|w\|_\infty=W_R$, $\|a\|_\infty\le1$ and $\max_i|\rho_i|=1$. At each finite scale, $T$ is an isomorphism from the polynomial space to $\mathbb R^k$. Since $h_R(r_j)=H_X(r_j)>0$, the polynomial $h_R$ is nonzero and $W_R>0$. Uniform separation of the positive nodes bounds the coefficients of $I_R$ and its evaluation operator on $[-C,-c]$. The uniform upper bound on $H_X$ therefore gives $W_R\le C_1$, without requiring separation of the targets.
+Thus $\|\omega\|_\infty=W_R$, $\|a\|_\infty\le1$ and $\max_i|\rho_i|=1$. At each finite scale, $T$ is an isomorphism from the polynomial space to $\mathbb R^k$. Since $h_R(r_j)=H_X(r_j)>0$, the polynomial $h_R$ is nonzero and $W_R>0$. Uniform separation of the positive nodes bounds the coefficients of $I_R$ and its evaluation operator on $[-C,-c]$. The uniform upper bound on $H_X$ therefore gives $W_R\le C_1$, without requiring separation of the targets.
 
 A physical legality comparison will also be needed. The polynomial $p=h_R/W_R$ corresponds to a legal allocation whose maximal offset is exactly $d$. At the declared nodes, the identity $B_Xp=F_Xt$ gives
 $$
@@ -639,11 +639,11 @@ This comparison is uniform over the declared designs and admissible radii.
 First recover full vectors $\widetilde Y(r_j)$ from the noisy two-plane readings. Interpolate them and apply $T_i$, writing $\widetilde Z_i$ for the resulting vectors. Their exact values and errors satisfy
 $$
 \begin{aligned}
-Z_i&=w_i n+2B_Xa_i m,\\
+Z_i&=\omega_i n+2B_Xa_i m,\\
 \max_i\|\widetilde Z_i-Z_i\|&\le E,\qquad E=C_2\xi/s_\theta.
 \end{aligned}
 $$
-Form $\widetilde G_{i\ell}=\widetilde Z_i\cdot\widetilde Z_\ell-w_iw_\ell$ for each pair of indices. The exact matrix is $4B_X^2aa^{\mathsf T}$. Since $\|Z_i\|\le W_R+2B_X\lesssim W_R$, expansion of each inner product gives
+Form $\widetilde G_{i\ell}=\widetilde Z_i\cdot\widetilde Z_\ell-\omega_i\omega_\ell$ for each pair of indices. The exact matrix is $4B_X^2aa^{\mathsf T}$. Since $\|Z_i\|\le W_R+2B_X\lesssim W_R$, expansion of each inner product gives
 $$
 \|\widetilde G-4B_X^2aa^{\mathsf T}\|_{\mathrm F}
 \lesssim W_RE+E^2.
@@ -678,35 +678,135 @@ In each plane the difference before the multiplier is at most $C s_\theta B_X^2\
 
 At $k+1$ widths use the norming design for $H_X,\mathcal P_{k-1}$ and apply the quotient inequality to the reconstructed vectors. The signed residue formula gives estimates of $d_i m$ with maximal vector error at most $C d\,\xi/(s_\theta B_X\beta_X)$. Since $m$ is unit, the longest-vector procedure above recovers the offsets modulo one sign with the same order of error. For the lower bound take a common frame with $m$ in the weak direction and compare $p=0$ with $p=t$, $0\le t\le1$. The two projected readings differ by at most $C s_\theta B_Xt$ at every width. Their pointwise midpoint gives the same perturbed reply under both laws, including along adaptive transcripts. The two offset vectors are distance $td$ apart modulo sign because $\mathcal L_X(1)=1$. Taking $t$ of order $\min(1,\xi/(s_\theta B_X))$ gives the lower bound.
 
-The $W_R$ theory above applies to a fixed deterministic positive spectrum. Now specialize to two distinct zeta targets with $y_1<y_2$, $y_i\to1$ and $g=y_2-y_1>0$. The zeta resolvent input used above gives $H_X\to H$ uniformly on $K$, where $H(r)=(1+r)^2/\sqrt r$. For distinct limiting widths $a,b$, write $I_{a,b}H$ for the limiting affine interpolant. Direct substitution gives
+### Band-qualified parity for coalescing zeta targets
+
+Now take a fixed number $k$ of actual zeta target atoms with $y_i=x_i/X\to1$, still distinct at every finite scale. Keep the shared orthonormal frame class, the two calibrated planes and deterministic bounded projection noise above. For every distinct width tuple $R$ in $K$, retain $h_R=I_RH_X$ and $W_R=\mathcal L_X(h_R)$. All orders in this subsection hold for sufficiently large $X$. Constants depend on the fixed $k,K,c,C$ and are uniform in width and target gaps, plane angle, admissible radius $d$ and noise radius.
+
+If $k$ is odd, or if $K\subset(0,1)$ or $K\subset(1,\infty)$, then $W_R\asymp1$ for all distinct tuples, including arbitrarily close widths. The deterministic minimax error with at most $k$ adaptive paired-width queries is
 $$
-(I_{a,b}H)(-1)
-=\frac{(1+a)(1+b)}{b-a}
+\Theta\!\left(d\min\left\{1,\frac{\sqrt{\xi/s_\theta}}{B_X}\right\}\right).
+$$
+If $k$ is even and $1\in\operatorname{int}K$, put
+$$
+w_i=|\rho_i|=\frac{D_{\min}}{D_i},\qquad
+\Delta_w=\min_{t\in\mathbb R}\max_i w_i|y_i-t|.
+$$
+These $w_i$ are the absolute values of the signed residue coefficients above. Taking the infimum over all distinct predeclared designs gives
+$$
+\inf_R W_R\asymp\Delta_w,\qquad
+\inf_R\mathfrak R_X(R,\theta,d,\xi)
+\asymp d\min\left\{1,\frac{\sqrt{\Delta_w\xi/s_\theta}}{B_X}\right\}.
+$$
+A design with a fixed positive separation attains the optimal order in both displays, and the lower bounds cover all distinct designs. At every finite scale both $W_R$ and $\Delta_w$ are strictly positive. The adaptive optimum for even $k$ on bands crossing one or merely touching one remains open.
+
+The recovery results and integral identities in this subsection are written proofs. The actual zeta input is the earlier [real-axis resolvent asymptotic](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale) and the compactified Stieltjes limit established on this page. The book's frozen classical RH [@thm-ou-ch03-imported-rh] identifies the complete nontrivial zero spectrum with real critical-line ordinates. The real-axis asymptotic and the parity calculation still require their respective analytic arguments.
+
+First consider interpolation of the known nuisance column when widths collide. The preceding integral representation and zeta limit give
+$$
+H_X(r)=Q_Y(r)\int\frac{1+u}{r+u}\,d\vartheta_X(u),\qquad
+\pi_X\Rightarrow\pi_*,\qquad
+d\pi_*(u)=\frac{du}{\pi\sqrt u(1+u)}.
+$$
+The positive measure $\pi_X-\vartheta_X$ has total mass $v(X)\to0$. For every fixed $m\ge0$ the kernel derivative is
+$$
+\partial_r^m\frac{1+u}{r+u}
+=(-1)^m m!\frac{1+u}{(r+u)^{m+1}}.
+$$
+It is jointly continuous and bounded on $K\times[0,\infty]$, with value one at infinity for $m=0$ and zero for $m\ge1$. These bounds permit differentiation under the integral. Weak convergence and the total-variation estimate give pointwise convergence of each derivative. Joint continuity and a finite net in $K$ then make the convergence uniform. Together with $Q_Y\to(1+r)^k$, this proves $H_X\to H=(1+r)^k/\sqrt r$ in $C^{k-1}(K)$.
+
+Newton divided differences satisfy $|f[r_1,\ldots,r_{m+1}]|\le\|f^{(m)}\|_{\infty,K}/m!$. Since the nodes lie in a fixed compact interval, the Newton basis has uniformly bounded coefficients. Thus the coefficients of $I_RH_X$ are uniformly bounded and converge to those of $I_RH$, uniformly over distinct $R$. Their evaluations and derivatives on a fixed negative interval converge as well. The integral representation of divided differences gives their continuous Hermite extension to colliding nodes. These bounds apply to interpolation of a known smooth function. Interpolation of arbitrary bounded nodal noise can still amplify errors as the width gaps shrink.
+
+We compute the limiting interpolant by setting
+$$
+A_R(r)=\prod_j(r-r_j),\qquad C_R=\prod_j(1+r_j),\qquad
+D_R(u)=\prod_j(u+r_j),\qquad h=I_RH.
+$$
+Since $H(r)=\pi^{-1}\int_0^\infty u^{-1/2}(1+r)^k/(r+u)\,du$, the interpolating polynomial for one resolvent kernel is
+$$
+Q_u(r)=\frac{(1+r)^k-(1-u)^kA_R(r)/A_R(-u)}{r+u}.
+$$
+Its numerator vanishes at $r=-u$, so $Q_u$ is a polynomial of degree at most $k-1$ and reproduces $(1+r_j)^k/(r_j+u)$ at every node. Applying the Newton bound to this smooth kernel shows that its coefficients multiplied by $u^{-1/2}$ are $O(u^{-1/2})$ at zero and $O(u^{-3/2})$ at infinity, uniformly for $R\in K^k$. We may therefore integrate coefficientwise and evaluate or differentiate at $r=-1$. Using $A_R(-1)/A_R(-u)=C_R/D_R(u)$ gives
+$$
+F(R):=h(-1)=\frac{C_R}{\pi}\int_0^\infty
+\frac{u^{-1/2}(1-u)^{k-1}}{D_R(u)}\,du.
+$$
+For $k\ge2$, both $(1+r)^k$ and its first derivative vanish at $-1$, which yields
+$$
+h'(-1)-\frac{A_R'(-1)}{A_R(-1)}F(R)
+=J(R):=\frac{C_R}{\pi}\int_0^\infty
+\frac{u^{-1/2}(1-u)^{k-2}}{D_R(u)}\,du.
+$$
+Both integrands are integrable at zero and are respectively $O(u^{-3/2})$ and $O(u^{-5/2})$ at infinity. The apparent singularity from $r+u$ at $r=-1,u=1$ has been removed. Common integrable bounds also permit differentiation in node parameters and extend both formulas uniformly and continuously to collisions.
+
+For odd $k$ the integrand for $F$ is nonnegative. On the fixed interval $u\in[1/4,1/2]$ the ratio $C_R/D_R(u)$ has a uniform positive lower bound, so $F(R)\ge c_0>0$. The common integrable majorant gives $F(R)\le C_0$. For even $k$, split at $u=1$ and invert the variable in the upper half to obtain
+$$
+F(R)=\frac{C_R}{\pi}\int_0^1 u^{-1/2}(1-u)^{k-1}
+\left(\frac1{D_R(u)}-\frac1{\prod_j(1+r_ju)}\right)du.
+$$
+If every $r_j<1$, then $u+r_j<1+r_ju$ gives $F>0$. If every $r_j>1$, the inequalities reverse and $F<0$. For a band strictly on one side, compactness bounds $|F|$ away from zero, including on collision faces. Since $w_i\le1$ and one weight is one, uniform convergence of the interpolation coefficients gives
+$$
+\sup_{R\text{ distinct}}\bigl|W_R-|F(R)|\bigr|\longrightarrow0.
+$$
+This proves $W_R\asymp1$ in the odd and strictly one-sided regimes without a quantitative target-spacing condition. If an even-$k$ band merely touches one, the same sign comparison shows that limiting cancellation requires every node to equal one. Thus a separated design has no limiting cancellation, although all nodes may approach one. The separated-design upper bound for noisy interpolation does not apply to shrinking width gaps, so no noisy improvement follows from this limit alone.
+
+Suppose $k$ is even and $1\in\operatorname{int}K$. Choose $k/2$ distinct reciprocal pairs near one to form an interior tuple $R^0$ with a fixed positive separation. Then $D_R(u)=\prod_j(1+r_ju)$ and $F(R^0)=0$. At any even-$k$ zero, vary one node $r_j$, differentiate under the integral and subtract $F/(1+r_j)=0$ to get
+$$
+\partial_{r_j}F(R)
+=-\frac{C_R}{\pi}\int_0^\infty
+\frac{u^{-1/2}(1-u)^{k-1}}{D_R(u)}
+\left(\frac1{r_j+u}-\frac1{r_j+1}\right)du<0.
+$$
+The bracket is $(1-u)/[(r_j+u)(r_j+1)]$, so its product with $(1-u)^{k-1}$ is strictly positive away from one.
+
+For any known $t_X\to1$, fix the other nodes of $R^0$ and vary $r_j=b$ over a small closed interval about its original value $b_0$. The interval preserves distinctness, interiority and a fixed positive separation. The strict negative derivative makes $b_0$ the unique root of $F(R(b))$ there, with opposite signs at the endpoints. Uniform coefficient convergence gives
+$$
+\Phi_X(b):=(I_{R(b)}H_X)(-t_X)\longrightarrow F(R(b))
+$$
+uniformly on that interval. The intermediate value theorem supplies an exact finite-scale root $b_X$. Uniqueness of the limiting root gives $b_X\to b_0$. Only local uniqueness of the limiting root is needed, not uniqueness of a finite-scale root.
+
+The function $\max_iw_i|y_i-t|$ is continuous and coercive, so a weighted center exists. Projecting a center to $[\min_i y_i,\max_i y_i]$ cannot increase the objective. Choose an optimal $t_X$ there, so $t_X\to1$. The exact tuned design $R_X$ just constructed satisfies $h_{R_X}(-t_X)=0$. The uniform derivative bound for the interpolating polynomials gives
+$$
+W_{R_X}\le C\max_iw_i|y_i-t_X|=C\Delta_w.
+$$
+
+For the converse take any distinct design. For even $k$ one has $J(R)\ge j_0>0$, since its integrand is nonnegative and uniformly positive on $[1/4,1/2]$. Choose a target $y_*$ whose weight is $w_*=1$. Uniform coefficient and evaluation convergence give $|F(R)|\le W_R+o(1)$ with the remainder uniform in $R$. The ratio $A_R'(-1)/A_R(-1)$ is uniformly bounded. Hence if $W_R$ is below a sufficiently small fixed threshold and $X$ is large, the derivative identity gives $h'(-1)\ge j_0/2$. Coefficient convergence and uniform polynomial derivative bounds then give $h_R'\ge j_0/4$ throughout the short negative target interval. Consequently
+$$
+w_i|y_i-y_*|
+\le \frac4{j_0}w_i|h_R(-y_i)-h_R(-y_*)|
+\le\frac8{j_0}W_R.
+$$
+Using $y_*$ as a candidate center gives $\Delta_w\le C W_R$. If $W_R$ is above the threshold, the uniform upper bound on $\Delta_w$ gives the same conclusion. Thus every design satisfies $W_R\gtrsim\Delta_w$, and the tuned design attains the reverse bound. All finite-scale weights are positive, and distinct targets cannot share one center, so $\Delta_w>0$. The fixed-design two-frame lower bound does not use width separation. Applying $W_R\gtrsim\Delta_w$ there and the upper bound for the tuned separated design proves the stated sharp risk over all predeclared designs.
+
+For $k=2$ the reciprocal and midpoint formulas are exact. At distinct limiting widths $a,b$,
+$$
+(I_{a,b}H)(-1)=\frac{(1+a)(1+b)}{b-a}
 \left(\frac{1+a}{\sqrt a}-\frac{1+b}{\sqrt b}\right).
 $$
-The parenthesis equals $(\sqrt a-\sqrt b)(1-1/\sqrt{ab})$. Thus for $a\ne b$, the limiting interpolant vanishes at $-1$ if and only if $ab=1$.
+The parenthesis is $(\sqrt a-\sqrt b)(1-1/\sqrt{ab})$, so cancellation occurs if and only if $ab=1$. Put $y_1<y_2$, $g=y_2-y_1>0$ and $m_X=(y_1+y_2)/2$. When $1\in\operatorname{int}K$, fix an interior $a<1$ with $1/a$ also interior, and tune the other node with $t_X=m_X$. Then
+$$
+h_{R_X}(r)=A_X(r+m_X),\qquad
+A_X=\frac{H_X(a)}{a+m_X}\asymp1,\qquad
+W_{R_X}=\frac{A_Xg}{2}.
+$$
+The last equality uses $\max_iw_i=1$. Also $\Delta_w=w_1w_2g/(w_1+w_2)\asymp g$, because the two preparation coefficients $u_{x_i}$ have ratio tending to one. Thus every distinct two-width design satisfies $W_R\gtrsim g$. Exact midpoint tuning attains the gap order, with risk of order $d\min\{1,\sqrt{g\xi/s_\theta}/B_X\}$. The finite-scale root follows from the intermediate value argument without imposing a rate on $g\to0$.
 
-If $1$ lies in the interior of $K$, fix $a<1$ sufficiently close to one that $b_0=1/a$ is also interior. Choose a small closed interval $J\subset K$ containing $b_0$ and separated from $a$. Set $m_X=(y_1+y_2)/2$ and consider the continuous function
+Finally, prove the adaptive lower bound in the odd and strictly one-sided regimes. Choose $e$ in the weakest eigendirection of $P_1+P_2$ as above, and a unit $f\perp e$. Fix $C_0\ge1$ bounding $W_R$ for all distinct tuples. Before the algorithm starts, set
 $$
-\Phi_X(b)=(I_{a,b}H_X)(-m_X)
+\eta=c\min\left\{1,\frac{\sqrt{\xi/s_\theta}}{B_X}\right\},\qquad
+\lambda=\eta/C_0,\qquad \alpha=\arctan(B_X\lambda),
 $$
-on $J$. Node separation and uniform convergence give $\Phi_X\to\Phi(b)=(I_{a,b}H)(-1)$ uniformly on $J$. The limiting root $b_0$ is simple. Indeed, the derivative of $(1+b)/\sqrt b$ is $(b-1)/(2b^{3/2})$, which is nonzero at $b_0>1$, and the other factors in the displayed expression are nonzero at the root. Shrink $J$ so that $\Phi$ has opposite signs at its endpoints. For sufficiently large $X$, $\Phi_X$ has those signs as well. The intermediate value theorem supplies $b_X\in J$ with $\Phi_X(b_X)=0$. The limiting root in $J$ is unique, so uniform convergence also gives $b_X\to b_0$. Both widths can be chosen before the data and remain uniformly separated.
-
-To check the precise role of the target gap, take any two uniformly separated positive widths $r_1,r_2\in K$ and write $s(r)=I_RH_X(r)$. Its values $s(r_j)=H_X(r_j)$ at both positive nodes have a uniform positive lower bound. The relative weights $|\rho_i|=\min(u_{x_1},u_{x_2})/u_{x_i}$ have uniform positive lower and upper bounds. The affine identity
+where $c>0$ is a sufficiently small fixed constant. At a query $r$, return both projections of $Y_{\mathrm{mid}}(r)$ divided by $M_X(r)$, where
 $$
-s(r_j)=\frac{(r_j+y_2)s(-y_1)-(r_j+y_1)s(-y_2)}{g}
+Y_{\mathrm{mid}}(r)=H_X(r)\sec\alpha\,e+B_X\eta\cos\alpha\,f.
 $$
-therefore implies $W_R\ge c_3g$, without assuming a positive lower bound on the affine slope. For the tuned design $R_X=(a,b_X)$, the equality $s(-m_X)=0$ gives
+This response function is fixed before the run. After the transcript, pad its distinct queried widths to $k$, put $h_R=I_RH_X$, and use the earlier symmetric frame rotations with
 $$
-\begin{aligned}
-s(r)&=A_X(r+m_X),\\
-A_X&=\frac{H_X(a)}{a+m_X}\asymp1,\\
-W_{R_X}&=\frac{A_Xg}{2}\asymp g.
-\end{aligned}
+p_0=\frac{\eta+\lambda h_R}{2},\qquad
+p_1=\frac{\eta-\lambda h_R}{2}.
 $$
-The last equality uses $\max_i|\rho_i|=1$. Every such declared two-width design thus satisfies $W_R\gtrsim g$, and the tuned design attains $W_R\lesssim g$. Its optimal recovery error is
+Both allocations are legal since $\mathcal L_X(p_j)\le(\eta+\lambda W_R)/2\le\eta\le1$. At every queried width, $h_R=H_X$ and $\tan\alpha=B_X\lambda$ give
 $$
-\mathfrak R_X(R_X,\theta,d,\xi)
-\asymp d\min\left\{1,\frac{\sqrt{g\xi/s_\theta}}{B_X}\right\}.
+\frac{Y_0(r)+Y_1(r)}2=Y_{\mathrm{mid}}(r),\qquad
+Y_1(r)-Y_0(r)=-2B_X\eta\sin\alpha\,e.
 $$
-At each finite scale $g>0$, and a nonzero affine function cannot vanish at both negative targets. The strictly positive obstruction $W_R>0$ therefore persists. Tuning reduces it to the gap order. The finite-scale tuning equality is established above rather than inferred from a zero of the limiting interpolant.
+Since $\|P_\ell e\|\le s_\theta$ and $M_X$ is bounded below, the true conditional planar differences are $O(s_\theta B_X^2\eta^2)$. Choosing $c$ small puts the fixed transcript in both admissible noise balls. The difference and sum of the offset vectors have maximal norms $d\lambda W_R$ and $d\eta$, respectively. Their distance modulo sign is therefore $d\min(\lambda W_R,\eta)\asymp d\eta$. This proves the lower bound for every deterministic adaptive strategy with at most $k$ queries. A fixed separated $k$-width design gives the matching upper bound.
