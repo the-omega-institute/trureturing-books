@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7f78910138c279bdcc64427a034f26d931b3ace5",
-  "pinned_at": "2026-12-07T09:51:10Z",
+  "commit": "7192e3d2e73ea638210b4e5816cd4cd83fd8d452",
+  "pinned_at": "2026-12-07T10:33:01Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1874,9 +1874,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingEndpointQuotient.endpoint_gap_quotient_unique",
       "kind": "theorem",
-      "statement_id": "sha256:528a7ba2fa9156b7cb10d6771aadfabd545b7eff49cb7837e61f59f125a06fc4",
-      "line": 486,
+      "statement_id": "sha256:77c18a282d37d479169a1edb10f55fd1558c06e262eb681b1891de07d7c4527a",
+      "line": 482,
       "signature": "theorem endpoint_gap_quotient_unique : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient.scale_gap_quotient_minimizer_left": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingEndpointQuotient.scale_gap_quotient_minimizer_left",
+      "kind": "theorem",
+      "statement_id": "sha256:77c18a282d37d479169a1edb10f55fd1558c06e262eb681b1891de07d7c4527a",
+      "line": 979,
+      "signature": "theorem scale_gap_quotient_minimizer_left {t : ℝ} (ht : t ∈ Ioc 0 1) : let profile",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1887,8 +1900,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingEndpointQuotient.scale_gap_quotient_unique",
       "kind": "theorem",
-      "statement_id": "sha256:528a7ba2fa9156b7cb10d6771aadfabd545b7eff49cb7837e61f59f125a06fc4",
-      "line": 816,
+      "statement_id": "sha256:77c18a282d37d479169a1edb10f55fd1558c06e262eb681b1891de07d7c4527a",
+      "line": 822,
       "signature": "theorem scale_gap_quotient_unique {t : ℝ} (ht : t ∈ Ioc 0 1) : let profile",
       "axioms": [
         "Classical.choice",
@@ -36567,7 +36580,7 @@
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtHalfPlane",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.CompleteMangoldtHalfPlane.u_laplace_half_plane",
       "kind": "theorem",
-      "statement_id": "sha256:0d7a74c71e1406421b5cd6da339f8ee479e060b5419f26b099b980606fcd9534",
+      "statement_id": "sha256:1474c74205a5390f29a160fa57c0c7c249b9a85749ff945a603e53f5db23f566",
       "line": 250,
       "signature": "theorem u_laplace_half_plane {s : ℂ} (hs : 1 < s.re) : IntegrableOn (fun y : ℝ => Complex.exp (-s * y) * (U (Real.exp y) : ℂ)) (Ioi 0) ∧ (∫ y : ℝ in Ioi 0, Complex.exp (-s * y) * (U (Real.exp y) : ℂ)) = (-deriv riemannZeta s / riemannZeta s) / (s * (s - 1)) - 1 / (s - 1) ^ 2 + ((1 + Real.eulerMascheroniConstant : ℝ) : ℂ) / (s - 1)"
     },
