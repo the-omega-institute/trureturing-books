@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "f881c2c122d71b8f6f06896cdee0280851ea772f",
-  "pinned_at": "2026-12-07T13:16:34Z",
+  "pinned_at": "2026-12-07T14:10:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -35900,6 +35900,45 @@
       "statement_id": "sha256:4814468ecc84e1ef38bfa78828a7dde5cd86c90c6e638f95c97c195788ed1754",
       "line": 364,
       "signature": "theorem monitored_spectral_mean (U : E ≃ₗᵢ[ℂ] E) (v : E) (hv : ‖v‖ = 1) : (occupiedSpectrum U v).Finite ∧ (occupiedSpectrum U v).ncard = Module.finrank ℂ (cyclicSpace U v) ∧ HasSum (fun n : ℕ => (n + 1 : ℝ) * returnProbability U v (n + 1)) ((occupiedSpectrum U v).ncard : ℝ) ∧ HasSum (fun n : ℕ => returnProbability U v (n + 1)) 1"
+    },
+    "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredTwoPhaseDeadline.excess_probes": {
+      "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredTwoPhaseDeadline",
+      "name": "D5.S3.QuantumChannels.ProjectionDiagnostics.MonitoredTwoPhaseDeadline.excess_probes",
+      "kind": "theorem",
+      "statement_id": "sha256:a451f44ded222d6b23874f06b072106552df93edf38c71a99ca55bec6b54a221",
+      "line": 387,
+      "signature": "theorem excess_probes (x y : ℂ) (hxy : ‖x‖ ^ 2 + ‖y‖ ^ 2 = 1) (N : ℕ) (hN : 1 ≤ N) : let v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredTwoPhaseDeadline.sharp_deadline": {
+      "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredTwoPhaseDeadline",
+      "name": "D5.S3.QuantumChannels.ProjectionDiagnostics.MonitoredTwoPhaseDeadline.sharp_deadline",
+      "kind": "theorem",
+      "statement_id": "sha256:a451f44ded222d6b23874f06b072106552df93edf38c71a99ca55bec6b54a221",
+      "line": 289,
+      "signature": "theorem sharp_deadline (N : ℕ) (hN : 1 ≤ N) : let g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredTwoPhaseDeadline.two_phase_law": {
+      "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredTwoPhaseDeadline",
+      "name": "D5.S3.QuantumChannels.ProjectionDiagnostics.MonitoredTwoPhaseDeadline.two_phase_law",
+      "kind": "theorem",
+      "statement_id": "sha256:a451f44ded222d6b23874f06b072106552df93edf38c71a99ca55bec6b54a221",
+      "line": 101,
+      "signature": "theorem two_phase_law (x y : ℂ) (hxy : ‖x‖ ^ 2 + ‖y‖ ^ 2 = 1) : let v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumContext/ParallelogramNormLaw.inner_product_norm_parallelogram_law": {
       "module": "D5/S3/QuantumContext/ParallelogramNormLaw",
