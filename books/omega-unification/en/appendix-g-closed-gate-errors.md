@@ -945,3 +945,55 @@ The finite grid criterion for join recovery, its tent-kernel proof, and the prec
 <a id="ou-actual-geodesic-one-two-critical-noise"></a>[Critical cosine noise: report boxes, maximum flow and repeated-trial error](appendix-g-calibrated-path-noise.md#ou-actual-geodesic-one-two-critical-noise)
 
 <a id="ou-actual-geodesic-one-two-supercritical-constant"></a>[Leading constants for supercritical discrimination and the minimum trial count](appendix-g-calibrated-path-noise.md#ou-actual-geodesic-one-two-supercritical-constant)
+
+## What the physical reset clock preserves {#ou-actual-body-short-clock-isometries}
+
+`ARGUED / CERT` Consider the regular boundary with the whole imaginary direction sphere $S^2$. An angular rotation $T$ of that sphere acts on the registered body as $(u,v)\mapsto(u,Tv)$. It preserves induced lengths, signed normal overlaps and the reset clock at every prefix of a transported path. At a fixed body point, an orthogonal change of the departure frame preserves every short-leg clock exactly when it preserves the oriented meridian off the waist or the meridian line at the waist.
+
+In the book's length units, write the embedded regular boundary as
+
+$$
+p(u,v)=\left(\frac12+\frac1{\sqrt2}\sin(\sqrt2 u),f(u)v\right),
+\qquad
+f(u)=\frac1{\sqrt2}\cos(\sqrt2 u)-\frac12 .
+$$
+
+The arclength coordinate $u$ runs from $-\pi/(4\sqrt2)$ to $\pi/(4\sqrt2)$. The induced metric is $du^2+f(u)^2d\Omega^2$ and the exterior unit normal is
+
+$$
+N(u,v)=(\sin(\sqrt2 u),\cos(\sqrt2 u)v).
+$$
+
+The angular action and the meridional reflection $u\mapsto-u$ are ambient orthogonal motions up to a translation of the origin. They carry normals to normals by the same orthogonal linear parts. In particular they carry induced geodesics to induced geodesics, retain right joins, and preserve every partial or completed normal-overlap increment between corresponding points. At a common constant speed they also preserve the corresponding elapsed physical times. For a scalar-fixing spinor action $S=\operatorname{diag}(1,T)$ used on projective boundary rays, the registration intertwines $S$ with this angular action. On a selected imaginary plane $V$ the action restricts to the cut exactly when $T(V)=V$. The plane spanned by the two registered axes meets this condition because the bisector half-turn exchanges the axes.
+
+Let $U=\partial_u$ be the oriented unit meridian, and let $e$ be a unit departure vector. Set $m=\langle e,U\rangle$, $G=2+1/f$, $K=G^2/2$ and $\alpha=f'/f$. For the induced unit-speed geodesic $\gamma_e$ starting at $p$, the clock of its initial subarc of length $L$ is $C_p(e,L)=-\log\langle N(p),N(\gamma_e(L))\rangle$. Its expansion is
+
+$$
+C_p(e,L)=\frac{L^2}{2}\bigl[K-(K-2)m^2\bigr]
+-\frac{L^3}{2}\alpha(G-2)(G+1)m(1-m^2)+O(L^4).
+$$
+
+To obtain the quadratic term, differentiate the normal above. Its squared differential is $B=K I+(2-K)U\otimes U$. The squared normal chord has expansion $L^2\|dN(e)\|^2+L^3\langle N',N''\rangle+O(L^4)$. Here $\langle N',N''\rangle=\tfrac12(\nabla_e B)(e,e)$ at departure because the path is geodesic. The cubic clock coefficient is therefore $\tfrac14(\nabla_e B)(e,e)$. The warped metric gives $\nabla_e U=\alpha(e-mU)$ and $K'=-\alpha G(G-2)$. Substitution yields the coefficient displayed above.
+
+The quadratic coefficient for all unit directions determines $f(u)$ and the unoriented meridian. If two regular base points have the same quadratic coefficients through a tangent isometry, their meridional coordinates agree up to sign because $f$ is even and strictly decreasing with $|u|$. Off the waist the cubic coefficient determines the sign of the meridian relative to the sign of $u$. At equal meridional coordinates a matching tangent isometry sends $U$ to $U$ at the destination. At opposite nonzero coordinates it sends $U$ to $-U$. At the waist either sign is allowed. These conditions suffice for all sufficiently short clock records. An orthogonal angular motion realizes the prescribed angular differential, with a meridional reflection when the sign calls for it. The same-base characterization follows.
+
+### Sharp change under a fixed-base rotation
+
+For an orthogonal transformation $L_0$ of the tangent frame at one base point, let $\beta$ be the acute angle between the lines of $U$ and $L_0^{\mathsf T}U$. The difference of the two rank-one projectors has eigenvalues $0,\pm\sin\beta$. Consequently
+
+$$
+\sup_{\|e\|=1}|C_p(L_0 e,L)-C_p(e,L)|
+=\frac{K-2}{2}\sin\beta\,L^2+O(L^3).
+$$
+
+In a tangent frame aligned to $U=e_z$, the registered bisector half-turn of the preceding construction has $e_z^{\mathsf T}T e_z=-\cos\lambda$. Acting by that matrix within the fixed tangent space gives the sharp coefficient $(K-2)\sin\lambda/2$. For any off-waist transformation with $L_0U=-U$, the quadratic change vanishes and the sharp cubic coefficient is $2|\alpha|(G-2)(G+1)/(3\sqrt3)$, from maximizing $|m(1-m^2)|$.
+
+Under the book's shared signed-zero Poisson law, a nonzero difference $aL^r+O(L^{r+1})$ for a fixed direction gives mean phase deficit asymptotic to $r\kappa|a|L^r\log(1/L)/(4Z)$. This applies with $r=2$ to a nonpreserved meridian line and $r=3$ to its reversal off the waist. When the full path is carried by the registered body's angular isometry, each reset overlap agrees exactly and the phase agrees for every common ordinate. [Small-delay explicit formula](#ou-actual-geodesic-one-two-rh-phase)
+
+To retain the sign of the meridian reading after finding its line, take $e$ with absolute meridional component $1/\sqrt3$ and observe both departure directions $e,-e$. The odd part of the short-leg clock is the cubic term above. Its sign is recovered by measuring each phase mean against the same zero-exposure reference and using strict decrease of the response on small positive delays. A single comparison of the two phases gives an even function of their delay difference.
+
+Near the waist this paired clock difference is $uL^3[D_m+O(u^2+L^2)]$ for fixed meridional component $m$ with $0<|m|<1$, where $D_m=G_0(G_0-2)(G_0+1)m(1-m^2)$ and $G_0=4+2\sqrt2$. Indeed the difference is odd in $L$ by geodesic reversal and odd in $u$ by meridional reflection and angular symmetry. The linear term in $L$ vanishes. Analyticity of the metric, normal and geodesic equation then factors out $uL^3$, leaving a function even in each variable. Its value at the origin follows from $\alpha'(0)=-G_0$. This gives a uniform estimate as $u$ and $L$ tend to zero together.
+
+Let $A_\pm=F(\kappa C_p(\pm e,L))$ be the two zero-reference population means. Both delays have size comparable to $L^2$, so the derivative of the shared-zero response gives $|A_+-A_-|\sim\kappa |uD_m|L^3\log(1/L)/(2Z)$. Under the two opposite meridian orientations the means are exchanged. Per-mean absolute errors of radius $\epsilon$ distinguish the orientation exactly when $2\epsilon<|A_+-A_-|$. The sign of the observed difference attains this bound, and the midpoint of the two population mean pairs belongs to both closed error squares at equality.
+
+For independent trials that share the ordinate within each pair, write $x_\pm=\kappa C_p(\pm e,L)$ and $\delta=|x_+-x_-|$. The identity for the difference of two cosines gives $(\cos(\gamma x_+)-\cos(\gamma x_-))^2\le 2[1-\cos(\gamma\delta)]$. The per-trial variance is therefore $O(\delta\log(1/\delta))$. Bernstein's inequality for the sign of the mean difference gives a sufficient trial count of order $\log(1/\eta)\log(1/\delta)/[\delta\log^2(1/L)]$ at error probability at most $\eta$, since $\delta\asymp|u|L^3$ near the waist.
