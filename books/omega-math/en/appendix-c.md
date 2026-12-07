@@ -87,6 +87,82 @@ $$
 
 For a fixed real-simple polynomial $P$, choose rational isolating intervals whose endpoints are not roots. Put $H_0=\sum_{k=0}^d|c_k|$ and $C_0(x)=H_0\sum_{k=1}^d k|x|^{d-k}$. Apply the bound in the reverse direction, centering the recurrence at the true data and perturbing to the report, to obtain $|\widehat c_k|\le|c_k|+\varepsilon\sum_{j<k}|c_j|\le H_0$. Both the actual evaluation error and the report's computed $F(x)$ are therefore at most $\varepsilon C_0(x)$. If every endpoint satisfies $2\varepsilon C_0(x)<|P(x)|$, the reported signs are correct and their absolute values exceed $F(x)$. Finitely many nonzero endpoint margins ensure some positive precision works. The certificate itself uses only reported data and declared errors; the true coefficients here serve the completeness proof and are no additional hidden inputs.
 
+**The derivative kernel reads the same collision determinant (manual derivation).** Sign guards exclude repeated roots through polynomial values; the Hermite–Biehler route instead studies positivity of a complex kernel. In finite dimension their ranks correspond exactly, but interior positivity and simplicity on the real boundary must be distinguished. Let $p$ be a monic real-rooted polynomial of degree $d\ge1$, with distinct real roots $\lambda_j$ of positive integer multiplicities $m_j$, where $1\le j\le r$ and $\sum_jm_j=d$. Fix $\varepsilon>0$ and set
+
+$$
+\begin{aligned}
+E(z)&=p(z)+i\varepsilon p'(z),& E^\#(z)&=\overline{E(\bar z)},\\
+K_\varepsilon(z,w)&=
+\frac{E(z)\overline{E(w)}-E^\#(z)\overline{E^\#(w)}}{2i(\bar w-z)},
+&\operatorname{Im}z,\operatorname{Im}w&>0.
+\end{aligned}
+$$
+
+This passage fixes that normalization; a kernel with denominator $2\pi i(\bar w-z)$ is smaller by a factor of $\pi$. Put $f_j(z)=p(z)/(z-\lambda_j)$, interpreted as a polynomial quotient. Expanding the numerator and using $p'/p=\sum_jm_j/(z-\lambda_j)$ gives
+
+$$
+K_\varepsilon(z,w)=\varepsilon\sum_{j=1}^r m_jf_j(z)\overline{f_j(w)}.
+$$
+
+Explicitly, the expanded numerator is $2i\varepsilon(p'(z)\overline{p(w)}-p(z)\overline{p'(w)})$, and each logarithmic-derivative difference is $(\bar w-z)/((z-\lambda_j)(\bar w-\lambda_j))$, canceling the denominator exactly. The right side also supplies the polynomial extension to every real boundary value. Every interior Gram matrix is therefore positive semidefinite without assuming simple roots.
+
+For distinct upper-half-plane points $z_1,\ldots,z_n$, in fact
+
+$$
+\operatorname{rank}(K_\varepsilon(z_a,z_b))_{a,b=1}^n=\min(n,r).
+$$
+
+Its feature matrix is $S_{aj}=f_j(z_a)$, with positive weights $\varepsilon m_j$. Removing the nonzero row factors $p(z_a)$ reduces the rank calculation to $1/(z_a-\lambda_j)$. If $n\le r$, a vanishing row combination gives a rational function $\sum_a c_a/(z_a-x)$ vanishing at all $\lambda_j$. Multiplication by $\prod_a(z_a-x)$ leaves a numerator of degree at most $n-1$ with at least $n$ distinct roots, so it is zero. Evaluation at $x=z_a$ gives every $c_a=0$. If $n\ge r$, apply the same argument to a vanishing column combination $\sum_j b_j/(z-\lambda_j)$: its numerator has degree at most $r-1$ and vanishes at all $z_a$, forcing every $b_j=0$. This proves the rank formula.
+
+Write $s_k=\sum_jm_j\lambda_j^k$ and $H_d=(s_{a+b})_{0\le a,b<d}$, and take exactly $d$ distinct interior samples. With $V(z)=\prod_{a<b}(z_b-z_a)$, the exact normalization is
+
+$$
+\det(K_\varepsilon(z_a,z_b))_{a,b=1}^d
+=\varepsilon^d|V(z)|^2\det H_d.
+$$
+
+The proof includes repeated roots. If $r<d$, both matrices have rank $r$, so both determinants vanish. If $r=d$, every multiplicity is one. Let column $j$ of $B$ contain the coefficients of $f_j$ in the basis $1,x,\ldots,x^{d-1}$, and put $L_{ja}=\lambda_j^a$, $Z_{ba}=z_b^a$, where $0\le a<d$. Evaluation at the roots gives $LB=\operatorname{diag}(p'(\lambda_j))$. Put $D=\prod_{j<k}(\lambda_k-\lambda_j)^2$. The Vandermonde formula gives $(\det L)^2=D$, while pairing root differences gives $\prod_jp'(\lambda_j)=(-1)^{d(d-1)/2}D$, hence $(\det B)^2=D$. Now $S=ZB$, $K=\varepsilon SS^*$ and $H_d=L^{\mathsf T}L$ prove the identity.
+
+Thus, for known degree $d$, simplicity is equivalent to $H_d\succ0$ and to positive definiteness of the kernel Gram matrix at any $d$ distinct interior points. For $d\ge2$, smaller sample sizes cannot replace this uniformly: take $d-1$ distinct real roots and repeat one; every interior Gram matrix of size at most $d-1$ remains positive definite. For $p_h(z)=z^2-h^2$ and $\varepsilon=1$, the kernel is $2(z\bar w+h^2)$; at $i,2i$ its determinant and $\det H_2$ both equal $4h^2$, while each one-point reading stays strictly positive at $h=0$. Chapter 15's Newton interface can first recover $p$ from the first $d$ exact traces and then generate higher moments by recurrence. This determinant identity asserts no new bound on noisy acquisition cost.
+
+**Why can strict interior positivity in infinite dimension still allow double zeros?** For any nonzero real entire function $F$, replace $p$ by $F$ in the same derivative kernel. Its removable real boundary diagonal is
+
+$$
+K_\varepsilon(x,x)=\varepsilon(F'(x)^2-F(x)F''(x)).
+$$
+
+This follows by taking the limit of $\varepsilon(F'(x)F(w)-F(x)F'(w))/(w-x)$. If $F(x)=(x-\lambda)^mg(x)$ with $g(\lambda)=c\ne0$, direct differentiation gives
+
+$$
+F'^2-FF''=m(x-\lambda)^{2m-2}g^2
+ +(x-\lambda)^{2m}(g'^2-gg'').
+$$
+
+The boundary diagonal has exact zero order $2m-2$, with leading coefficient $\varepsilon mc^2$. At a real zero of $F$, the boundary diagonal is positive exactly when the zero is simple. Moreover,
+
+$$
+E(z)=(z-\lambda)^{m-1}\bigl((z-\lambda)g(z)
+ +i\varepsilon(mg(z)+(z-\lambda)g'(z))\bigr).
+$$
+
+The bracket is nonzero at $\lambda$, so $E$ and $E^\#$ each have exact zero order $m-1$. Since $F,F'$ are real on the real axis, absence of real zeros of $E$ is exactly simplicity of all real zeros of $F$. If a definition of Hermite–Biehler includes this boundary condition, it must be checked separately.
+
+A complete counterexample is $F(z)=\cos^2z$. Every real zero $\pi/2+k\pi$ is double, yet Gram matrices at distinct interior points are strictly positive definite at every finite size. Expanding $E(z)=\cos z(\cos z-2i\varepsilon\sin z)$ gives
+
+$$
+\begin{aligned}
+K_\varepsilon(z,w)
+ &=2\varepsilon\cos z\overline{\cos w}
+     \frac{\sin(z-\bar w)}{z-\bar w}\\
+ &=\varepsilon\cos z\overline{\cos w}
+     \int_{-1}^1e^{it(z-\bar w)}\,dt.
+\end{aligned}
+$$
+
+The integral formula follows by direct integration of the exponential. Each finite Gram quadratic form is consequently the integral of the squared modulus of a finite exponential sum, hence nonnegative. If it is zero, the continuous nonnegative integrand vanishes on the whole interval. Taking derivatives of orders $0,\ldots,n-1$ at zero gives the Vandermonde system in the distinct $z_j$, forcing all exponential coefficients to vanish. Since $\cos z_j\ne0$ in the upper half-plane, the original Gram vector vanishes too. This proves strict positive definiteness at every finite size. In particular, the interior satisfies $|E(z)|^2-|E^\#(z)|^2=4\operatorname{Im}z\,K_\varepsilon(z,z)>0$, while the real boundary is $2\varepsilon\cos^2x$, vanishing at every double zero.
+
+This infinite-rank counterexample tests the logical relation between kernel positivity and boundary multiplicity; it is not an arithmetic spectral realization. For actual zeros, critical-line localization and interior positivity still leave the nonzero boundary derivative to be proved independently. The finite case likewise needs its full degree and full rank. The precision analysis next explains why approaching a collision prevents a uniform error margin from following from strict positivity.
+
 ## C.3 Precision on the Squared-Gap Scale Near One Double Root {#sec-om-appc-gap-precision}
 
 Retain Chapter 15's $P(x)=(x-a)^2R(x)$, $Q_t=P-\sigma t$, $\sigma=\operatorname{sign}R(a)$, disjoint radius-$\eta$ neighborhoods, outer endpoint set $G$, and positive $\tau,m,M$. Write $c_k(P)$ for the coefficients of $P$, and take

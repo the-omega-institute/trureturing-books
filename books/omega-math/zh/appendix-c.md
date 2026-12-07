@@ -87,6 +87,82 @@ $$
 
 对固定的单实根多项式 $P$，选有理隔离区间，使端点均非根。置 $H_0=\sum_{k=0}^d|c_k|$ 和 $C_0(x)=H_0\sum_{k=1}^d k|x|^{d-k}$。把真实数据作为递推中心，上界反向应用于报告，得到 $|\widehat c_k|\le|c_k|+\varepsilon\sum_{j<k}|c_j|\le H_0$。因此实际求值误差和报告算出的 $F(x)$ 都不超过 $\varepsilon C_0(x)$。只要所有端点满足 $2\varepsilon C_0(x)<|P(x)|$，报告符号就正确，且报告值的绝对值严格大于 $F(x)$。有限个非零端点裕量保证存在这样的正精度。证书本身只用报告和声明的误差界；这里的真实系数只是完备性证明的工具，不是额外隐藏输入。
 
+**导数核读出同一个碰撞行列式（手工推导）。** 符号护栏通过多项式的取值排除重根；Hermite–Biehler 路线则考察一个复变量核的正性。两者在有限维有精确的秩对应，但内部正性与实边界的单重性必须分开。令 $p$ 为次数 $d\ge1$ 的首一实根多项式，互异实根为 $\lambda_j$，正整数重数为 $m_j$，其中 $1\le j\le r$、$\sum_jm_j=d$。固定 $\varepsilon>0$，置
+
+$$
+\begin{aligned}
+E(z)&=p(z)+i\varepsilon p'(z),& E^\#(z)&=\overline{E(\bar z)},\\
+K_\varepsilon(z,w)&=
+\frac{E(z)\overline{E(w)}-E^\#(z)\overline{E^\#(w)}}{2i(\bar w-z)},
+&\operatorname{Im}z,\operatorname{Im}w&>0.
+\end{aligned}
+$$
+
+本段固定这个归一化；采用分母 $2\pi i(\bar w-z)$ 的核需再除以 $\pi$。令 $f_j(z)=p(z)/(z-\lambda_j)$，把它理解为多项式商。展开分子，再用 $p'/p=\sum_jm_j/(z-\lambda_j)$，得到
+
+$$
+K_\varepsilon(z,w)=\varepsilon\sum_{j=1}^r m_jf_j(z)\overline{f_j(w)}.
+$$
+
+具体地，展开后的分子为 $2i\varepsilon(p'(z)\overline{p(w)}-p(z)\overline{p'(w)})$，而每个对数导数差为 $(\bar w-z)/((z-\lambda_j)(\bar w-\lambda_j))$，恰好约去分母。右端也给出所有实边界取值的多项式延拓。因此每个内部 Gram 矩阵半正定，不需要根单重。
+
+对互异的上半平面点 $z_1,\ldots,z_n$，事实上
+
+$$
+\operatorname{rank}(K_\varepsilon(z_a,z_b))_{a,b=1}^n=\min(n,r).
+$$
+
+其特征矩阵是 $S_{aj}=f_j(z_a)$，权重 $\varepsilon m_j$ 都正。除去非零行因子 $p(z_a)$，只需计算 $1/(z_a-\lambda_j)$ 的秩。若 $n\le r$，一个消失的行组合给出在全部 $\lambda_j$ 为零的有理函数 $\sum_a c_a/(z_a-x)$；乘以 $\prod_a(z_a-x)$ 后，分子次数至多 $n-1$，却有至少 $n$ 个互异根，所以恒零。在 $x=z_a$ 取值给出每个 $c_a=0$。若 $n\ge r$，对消失的列组合 $\sum_j b_j/(z-\lambda_j)$ 同理：分子次数至多 $r-1$，在所有 $z_a$ 为零，于是各 $b_j=0$。这证明了秩公式。
+
+写 $s_k=\sum_jm_j\lambda_j^k$、$H_d=(s_{a+b})_{0\le a,b<d}$，并取恰好 $d$ 个互异内部采样点。令 $V(z)=\prod_{a<b}(z_b-z_a)$，则精确归一化为
+
+$$
+\det(K_\varepsilon(z_a,z_b))_{a,b=1}^d
+=\varepsilon^d|V(z)|^2\det H_d.
+$$
+
+证明保留重根情形：若 $r<d$，两边的矩阵秩均为 $r$，故行列式均为零。若 $r=d$，所有重数均为一。令 $B$ 的第 $j$ 列为 $f_j$ 在 $1,x,\ldots,x^{d-1}$ 基下的系数，令 $L_{ja}=\lambda_j^a$、$Z_{ba}=z_b^a$，其中 $0\le a<d$。在根上求值得 $LB=\operatorname{diag}(p'(\lambda_j))$。置 $D=\prod_{j<k}(\lambda_k-\lambda_j)^2$；Vandermonde 公式给出 $(\det L)^2=D$，而把每个根差配对得 $\prod_jp'(\lambda_j)=(-1)^{d(d-1)/2}D$，故 $(\det B)^2=D$。由 $S=ZB$、$K=\varepsilon SS^*$ 和 $H_d=L^{\mathsf T}L$ 即得所述等式。
+
+因此已知次数 $d$ 时，单重性等价于 $H_d\succ0$，也等价于任一组 $d$ 个互异内部点的核 Gram 矩阵正定。$d\ge2$ 时，较小的采样规模不能统一替代它：取 $d-1$ 个互异实根，其中一个重复，则每个至多 $d-1$ 点的内部 Gram 矩阵仍正定。对于 $p_h(z)=z^2-h^2$、$\varepsilon=1$，核为 $2(z\bar w+h^2)$；在 $i,2i$ 采样，其行列式与 $\det H_2$ 均为 $4h^2$，而 $h=0$ 时每个单点读数仍严格为正。第十五章的 Newton 接口可先由前 $d$ 个精确迹恢复 $p$，再递推较高矩；此行列式等式没有提出新的带噪采集成本界。
+
+**为何无限维的严格内部正性仍不能排除双零点？** 对任意非零实整函数 $F$，用 $F$ 代替 $p$ 定义同一导数核。其可去的实边界对角线为
+
+$$
+K_\varepsilon(x,x)=\varepsilon(F'(x)^2-F(x)F''(x)).
+$$
+
+这是对 $\varepsilon(F'(x)F(w)-F(x)F'(w))/(w-x)$ 取极限的结果。若 $F(x)=(x-\lambda)^mg(x)$，其中 $g(\lambda)=c\ne0$，直接微分给出
+
+$$
+F'^2-FF''=m(x-\lambda)^{2m-2}g^2
+ +(x-\lambda)^{2m}(g'^2-gg'').
+$$
+
+边界对角线的零阶数恰为 $2m-2$，首项系数为 $\varepsilon mc^2$。在 $F$ 的实零点处，边界对角线正当且仅当该零点单重。又有
+
+$$
+E(z)=(z-\lambda)^{m-1}\bigl((z-\lambda)g(z)
+ +i\varepsilon(mg(z)+(z-\lambda)g'(z))\bigr).
+$$
+
+括号在 $\lambda$ 不为零，所以 $E$ 与 $E^\#$ 都恰有 $m-1$ 阶零。由于实轴上 $F,F'$ 均为实数，$E$ 在实轴无零点正好等价于 $F$ 的所有实零点单重。若 Hermite–Biehler 的定义还要求这个边界条件，就必须单独验证。
+
+一个完整反例是 $F(z)=\cos^2z$。其每个实零点 $\pi/2+k\pi$ 都是双零点，然而每个规模的互异内部点 Gram 矩阵都严格正定。由 $E(z)=\cos z(\cos z-2i\varepsilon\sin z)$ 展开可得
+
+$$
+\begin{aligned}
+K_\varepsilon(z,w)
+ &=2\varepsilon\cos z\overline{\cos w}
+     \frac{\sin(z-\bar w)}{z-\bar w}\\
+ &=\varepsilon\cos z\overline{\cos w}
+     \int_{-1}^1e^{it(z-\bar w)}\,dt.
+\end{aligned}
+$$
+
+积分式由指数函数直接积分得到。任意有限 Gram 二次型因而是一个有限指数和的模平方积分，非负。若为零，连续非负被积函数必在整个区间为零。在零点求 $0,\ldots,n-1$ 阶导数，互异 $z_j$ 的 Vandermonde 系统迫使所有指数系数为零；上半平面内 $\cos z_j\ne0$，所以原 Gram 向量也为零。这就证明任意有限规模的严格正定性。特别地，内部有 $|E(z)|^2-|E^\#(z)|^2=4\operatorname{Im}z\,K_\varepsilon(z,z)>0$，但实边界为 $2\varepsilon\cos^2x$，在每个双零点都消失。
+
+这个无限秩反例只检验核正性与边界重数的逻辑关系，不是算术谱实现。对于实际零点，临界线定位与内部正性之后，仍需独立证明边界的非零导数。有限情形也须保留完整次数与满秩条件；接下来精度分析说明接近碰撞时为何不能从严格正性取得统一误差裕量。
+
 ## C.3 孤立双根附近的平方谱隙精度 {#sec-om-appc-gap-precision}
 
 沿用第十五章的 $P(x)=(x-a)^2R(x)$、$Q_t=P-\sigma t$、$\sigma=\operatorname{sign}R(a)$ 以及互不相交的半径 $\eta$ 邻域、外端点集 $G$、正数 $\tau,m,M$。令 $c_k(P)$ 为 $P$ 的系数，并取
