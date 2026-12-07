@@ -916,4 +916,50 @@ $$
 \lesssim d\eta^{1/10}\longrightarrow0,\qquad
 \frac dB Z(B^{4/3},B^{4/3})=d=1.
 $$
-这个实际 zeta 序列否定了所述对夹角一致、仅依赖 $E$ 的等价量级。夹角有正下界时的匹配规律和一般夹角下的夹逼仍然成立。在已证明的低噪声及立方根范围之外，求出对夹角一致的精确替代公式仍是开放问题。
+这个实际 zeta 序列否定了所述对夹角一致、仅依赖 $E$ 的等价量级。夹角有正下界时的匹配规律和一般夹角下的夹逼仍然成立。在已证明的低噪声及立方根范围之外，对夹角一致的精确替代公式仍是开放问题。下面的扇区定理在 $D=w=g$ 且 $s_\theta\lesssim g^2$ 时完成全部噪声半径的结论。
+
+### 平面近乎重合时的全噪声恢复 {#ou-native-two-width-endpoint-small-angle}
+
+保持 $D=w=g$，假设
+$$g^3=o(B),\qquad B\le Cg^{7/3},\qquad s_\theta\le Cg^2,$$
+其中 $d$ 为合法半径。则对所有 $E\ge0$，两次自适应查询的风险为
+$$\mathfrak R_X^{\mathrm{ad},2}(E)\asymp \begin{cases} 0,&E=0,\\[2pt] d\sqrt{gE}/B,&0<E\le gB^2,\\[2pt] d\min\{1,(g^2E/B^2)^{1/3}\},&E\ge gB^2. \end{cases}$$
+常数依赖固定带、固定谱及常数 $C$。所有误差都按恢复留数向量的一个共同符号理解。两段在 $E=gB^2$ 处相接，此时都等于 $dg$，立方根段在
+$$E_c=\frac{B^2}{g^2},\qquad \frac{E_c}{B^{4/3}}=\left(\frac{B}{g^3}\right)^{2/3}$$
+处达到上限 $d$。
+
+**利用强坐标比较拟合。** 设 $e$ 为最弱奇异方向，沿用前文的分量误差界。每个拟合可写为 $V=n+cm=\alpha e+u$ 及 $\Delta=tm=xe+v$，其中 $u,v\perp e$。比较两个拟合时选取使 $t,t'$ 同号的取向，允许其中一个为零，并以 $\varepsilon\in\{-1,1\}$ 表示共同符号。由 $V\cdot\Delta=ct$，弱差分坐标满足
+$$f(x)=\alpha x+u\cdot v-\varepsilon c\sqrt{x^2+\|v\|^2}=0.$$
+平方根项关于 $x$ 是 $1$-Lipschitz 的。因此当 $|\alpha|>|c|$ 时，$|f(x)-f(x')|\ge (|\alpha|-|c|)|x-x'|$。把另一个拟合的 $x'$ 代入，残差为 $O((E+|c-c'|)|t'|+\xi)$，因为 $|x'|\le |t'|$、$|\alpha-\alpha'|=O(E)$，且强坐标差为 $O(\xi)$。若 $|\alpha|\ge 2|c|+c_0\rho$，其中 $\rho=B/g$，由两个差分向量的反三角不等式得
+$$|t-t'|\lesssim \rho^{-1}\big((E+|c-c'|)|t'|+\xi\big).$$
+在单位权重目标处，由合法性与 $|\ell_s(-y_*)|\asymp 1/L$ 得 $|t'|/L\lesssim B+|c'|W$。
+
+当 $gB^2\le E<E_c$ 时，令 $z=(Bg^2E)^{1/3}$ 和 $S=E/z$。先查询宽度 $1$ 并重建首个向量，记其弱坐标为 $\widetilde\alpha$，平方范数给出的先导量仍记为 $A$。所有合法拟合都满足 $|c|\lesssim\rho$，且 $E/\rho\le\rho=o(1)$。因此，对充分大的固定 $M$，若 $|\widetilde\alpha|>M\rho$，上述根比较适用于每个拟合。否则所有相容拟合都满足 $|\alpha|\lesssim\rho$。
+
+若 $|\widetilde\alpha|>M\rho$，取 $T=C_0z/g\ge C_0\max(B,\sqrt E)$。当 $A\le T$ 时，选择 $L\asymp W\asymp g$ 的匹配宽度对，取向使 $t,t'\ge0$，并用 $|c|+|c'|\lesssim T$。当 $A>T$ 时，从该匹配距离出发选择带符号的穿越宽度。将 $c,c'$ 取为正后，这一宽度给出 $L\gtrsim g$、$W\lesssim g+B/A$、$|c-c'|\lesssim E/A$ 及 $t,t'<0$。两种情形都有 $B+|c'|W=O(B)$，分别由 $gT\lesssim B$ 和 $A=O(\rho)$ 得到。根比较给出的加权直径分别为
+$$O(gT+\xi/B)\quad\text{和}\quad O(gE/T+BE/T^2+\xi/B).$$
+两者都是 $O(z)$。其中 $BE/T^2\lesssim z$ 来自 $z^3=Bg^2E$。由于 $S$ 随 $E$ 增大且在 $E_c$ 处达到 $B/g^2$，还有 $\xi/(Bz)\lesssim s_\theta/g^2$。
+
+若 $|\widetilde\alpha|\le M\rho$，则 $c^2$ 的先导误差为 $R=O(\xi+\rho E+E^2)=O(\rho E)$，因为 $E\le\rho^2$ 且 $s_\theta\lesssim g^2=o(\rho)$。当 $S\le g$ 时，若 $A\le T$ 则选择匹配宽度对，若 $A>T$ 则选择带符号的穿越宽度。此时 $E/L\lesssim E/g\le z$，对 $t$ 使用通常的模长比较即可。直径的其余项在先导量较小时为 $O(gT)$，较大时为 $O(gE/T+BE/T^2)$。
+
+当 $S>g$ 时，从距离 $S$ 出发，此处由宽度几何知 $W=O(S)$，并取 $T'=C_0z/S$。将 $E/z$ 和 $z^2/E$ 在 $E_c$ 处求值，得到 $S\le B/g^2=o(1)$ 和 $T'/B\ge C_0g^2/B\to\infty$。此外，
+$$\frac{B\rho E^3}{z^5}\le\frac{B^3}{g^7}=O(1),$$
+所以 $BR/(T')^2\lesssim z$。又因 $z\le B$，取充分大的固定 $C_0$ 可使 $R/(T')^2$ 足够小。若 $A\le T'$，就在距离 $S$ 处查询，取向使 $t,t'\ge0$，得到直径 $O(ST'+E/S)=O(z)$。若 $A>T'$，则从 $S$ 出发选取带符号的穿越宽度，使 $L\ge S$、$W\lesssim S+B/A$，且将 $c,c'$ 取为正后有 $t,t'<0$。改进的先导量给出 $|c-c'|\lesssim R/A$。通常的模长比较于是给出直径 $O(E/S+SR/T'+BR/(T')^2)=O(z)$。
+
+选择相容的合法拟合，再应用因子为 $d/(2B)$ 的留数映射。前面的截断立方根下界在 $gB^2\le E\le E_c$ 上与上界匹配。当 $E\ge E_c$，零估计器给出上限，单调性给出饱和下界。精确恢复与低噪声定理给出其余两段。
+
+最后验证这个扇区确实包含实际且固定半径的 zeta 对。令 $N_+(T)$ 计数正纵坐标。临界线单零点的正比例给出 $[T/8,T]$ 中有 $\gg T\log T$ 个这样的纵坐标。书中[附录 A](appendix-a-native-observer-prime-residues.md) 的 Montgomery 限制带推论给出
+$$\sum_{\substack{0<\gamma,\gamma'\le T\\|\gamma-\gamma'|\le c/\log T}}m_\gamma m_{\gamma'}\ll T\log T.$$
+将 $[T/8,T]$ 分成长度为 $c/(2\log T)$ 的区间，令 $n_j$ 为第 $j$ 个区间内所选单零点数。则
+$$\sum_jn_j\gg T\log T,\qquad \sum_jn_j^2\ll T\log T.$$
+柯西--施瓦茨不等式说明被占据区间数为 $\gg T\log T$。其中一个奇偶类仍有同阶的被占据区间，因此其代表点的间隔至少为 $c/(2\log T)$。这些代表点的总跨度至多为 $T$，所以相邻代表中有一对间隔为 $\asymp1/\log T$。对 $x_i=\gamma_i^2$，这给出 $g\asymp1/(\sqrt X\log X)$。
+
+令 $A=(x_1+x_2)/2$，并令已知尺度 $X$ 在 $[A/(1+8/\Lambda_A),A]$ 中变化。上面已经证明的两阶端点展开为
+$$G_X'(1)=\frac{1-m_X}{2}+\frac{1+m_X}{\Lambda_X}+O(g^2+X^{-1/2}),\qquad m_X=A/X,$$
+且在两个端点符号相反。介值定理给出某个尺度满足 $G_X'(1)=0$。局部严格凸性于是给出 $D=w=g$。每个平方单零点含有正负两个纵坐标，因此 $d=1$ 合法。在这个调谐尺度上
+$$\frac Bg\sim\frac4{X\Lambda_X},\qquad \frac{g^3}{B}\asymp(\log X)^{-1},\qquad B\asymp X^{-3/2}(\log X)^{-2}.$$
+所以充分大的 $X$ 满足 $B\le Cg^{7/3}$，并且
+$$\frac{E_c}{B^{4/3}}\asymp(\log X)^{2/3}.$$
+在有界夹角的饱和半径 $E=B^{4/3}$，扇区定理给出匹配的小角风险
+$$\mathfrak R_X^{\mathrm{ad},2}(B^{4/3})\asymp d\left(\frac{g^3}{B}\right)^{2/9} \asymp d(\log X)^{-2/9},$$
+而小角上限要到 $E_c$ 才达到。这同时证明实际固定 $d$ 的可实现性和所要求的饱和半径分离。

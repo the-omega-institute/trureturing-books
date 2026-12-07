@@ -916,4 +916,49 @@ $$
 \lesssim d\eta^{1/10}\longrightarrow0,\qquad
 \frac dB Z(B^{4/3},B^{4/3})=d=1.
 $$
-This actual-zeta sequence disproves the asserted angle-uniform $E$-only equivalence. The bounded-angle matching law and the general-angle sandwich remain valid. Determining an exact replacement that is uniform in the angle beyond the proved low-noise and cube-root ranges remains open.
+This actual-zeta sequence disproves the asserted angle-uniform $E$-only equivalence. The bounded-angle matching law and the general-angle sandwich remain valid. The exact angle-uniform replacement outside the low-noise and cube-root ranges remains open. The sector theorem below closes the all-radius question in a nearly coincident sector.
+
+### All noise radii for nearly coincident planes {#ou-native-two-width-endpoint-small-angle}
+
+Keep $D=w=g$, assume
+$$g^3=o(B),\qquad B\le Cg^{7/3},\qquad s_\theta\le Cg^2,$$
+with legal radius $d$. Then, for every $E\ge0$, the adaptive two-query risk has the all-radius order
+$$\mathfrak R_X^{\mathrm{ad},2}(E)\asymp \begin{cases} 0,&E=0,\\[2pt] d\sqrt{gE}/B,&0<E\le gB^2,\\[2pt] d\min\{1,(g^2E/B^2)^{1/3}\},&E\ge gB^2. \end{cases}$$
+The constants depend on the fixed band, spectrum and the constant $C$. All errors are understood modulo one common sign of the recovered residue vector. The two pieces meet at $E=gB^2$, where both equal $dg$, and the cubic piece reaches the cap $d$ at
+$$E_c=\frac{B^2}{g^2},\qquad \frac{E_c}{B^{4/3}}=\left(\frac{B}{g^3}\right)^{2/3}.$$
+
+**Comparison from the strong coordinates.** Let $e$ be the weak singular direction and use the preceding componentwise error bounds. For each fit write $V=n+cm=\alpha e+u$ and $\Delta=tm=xe+v$, with $u,v\perp e$. Compare fits in orientations where $t,t'$ share a sign $\varepsilon\in\{-1,1\}$, allowing zero. Since $V\cdot\Delta=ct$, the weak difference coordinate solves
+$$f(x)=\alpha x+u\cdot v-\varepsilon c\sqrt{x^2+\|v\|^2}=0.$$
+The square root is $1$-Lipschitz in $x$. When $|\alpha|>|c|$, it follows that $|f(x)-f(x')|\ge (|\alpha|-|c|)|x-x'|$. Substituting the other fit at $x'$ gives a residual $O((E+|c-c'|)|t'|+\xi)$ because $|x'|\le |t'|$, $|\alpha-\alpha'|=O(E)$, and the strong components differ by $O(\xi)$. If $|\alpha|\ge 2|c|+c_0\rho$, where $\rho=B/g$, the reverse triangle inequality for the two difference vectors gives
+$$|t-t'|\lesssim \rho^{-1}\big((E+|c-c'|)|t'|+\xi\big).$$
+At the unit-weight target, legality and $|\ell_s(-y_*)|\asymp 1/L$ give $|t'|/L\lesssim B+|c'|W$.
+
+For $gB^2\le E<E_c$, put $z=(Bg^2E)^{1/3}$ and $S=E/z$. Query width $1$ and reconstruct the first vector. Use $\widetilde\alpha$ for its weak coordinate and $A$ for the squared-norm pilot defined above. Legality gives $|c|\lesssim\rho$ for every fit, and $E/\rho\le\rho=o(1)$. Thus $|\widetilde\alpha|>M\rho$ for sufficiently large fixed $M$ ensures the root comparison applies. Its complement gives $|\alpha|\lesssim\rho$ for every compatible fit.
+
+If $|\widetilde\alpha|>M\rho$, use $T=C_0z/g\ge C_0\max(B,\sqrt E)$. For $A\le T$, choose the tuned pair with $L\asymp W\asymp g$, orient $t,t'\ge0$, and use $|c|+|c'|\lesssim T$. For $A>T$, use the signed crossing from the tuned distance. With $c,c'>0$, it gives $L\gtrsim g$, $W\lesssim g+B/A$, $|c-c'|\lesssim E/A$, and $t,t'<0$. In both cases $B+|c'|W=O(B)$, using $gT\lesssim B$ in the first and $A=O(\rho)$ in the second. The root comparison bounds the weighted diameters by
+$$O(gT+\xi/B)\quad\text{and}\quad O(gE/T+BE/T^2+\xi/B),$$
+respectively. Both are $O(z)$. Here $BE/T^2\lesssim z$ follows from $z^3=Bg^2E$. Also $\xi/(Bz)\lesssim s_\theta/g^2$ because $S$ increases with $E$ and reaches $B/g^2$ at $E_c$.
+
+If $|\widetilde\alpha|\le M\rho$, the componentwise pilot error for $c^2$ is $R=O(\xi+\rho E+E^2)=O(\rho E)$, since $E\le\rho^2$ and $s_\theta\lesssim g^2=o(\rho)$. When $S\le g$, select the tuned pair for $A\le T$ and the signed crossing for $A>T$. The ordinary magnitude comparison for $t$ suffices because $E/L\lesssim E/g\le z$. The other diameter terms are bounded by $O(gT)$ in the small-pilot case and $O(gE/T+BE/T^2)$ in the large-pilot case.
+
+When $S>g$, start at distance $S$, where $W=O(S)$ by the width geometry, and take $T'=C_0z/S$. The bounds $S\le B/g^2=o(1)$ and $T'/B\ge C_0g^2/B\to\infty$ follow by evaluating $E/z$ and $z^2/E$ at $E_c$. Moreover,
+$$\frac{B\rho E^3}{z^5}\le\frac{B^3}{g^7}=O(1),$$
+so $BR/(T')^2\lesssim z$ and $R/(T')^2$ is small for large fixed $C_0$, since $z\le B$. For $A\le T'$, query at distance $S$ and orient $t,t'\ge0$. The diameter is $O(ST'+E/S)=O(z)$. For $A>T'$, use the signed crossing starting at $S$. It yields $L\ge S$, $W\lesssim S+B/A$, and $t,t'<0$ after taking $c,c'>0$. The improved pilot gives $|c-c'|\lesssim R/A$. The ordinary magnitude comparison then gives diameter $O(E/S+SR/T'+BR/(T')^2)=O(z)$.
+
+Select a compatible legal fit and apply the residue map with factor $d/(2B)$. The capped cubic lower witness above matches this estimate throughout $gB^2\le E\le E_c$. For $E\ge E_c$, the zero estimator gives the upper cap and monotonicity gives the lower cap. Exact recovery and the low-noise theorem supply the first two pieces.
+
+It remains to verify that the sector contains actual fixed-radius zeta pairs. Let $N_+(T)$ count positive ordinates. The positive proportion of simple critical-line zeros gives $\gg T\log T$ such ordinates in $[T/8,T]$. The book's Montgomery restricted-band consequence in [appendix A](appendix-a-native-observer-prime-residues.md) gives
+$$\sum_{\substack{0<\gamma,\gamma'\le T\\|\gamma-\gamma'|\le c/\log T}}m_\gamma m_{\gamma'}\ll T\log T.$$
+Divide $[T/8,T]$ into intervals of length $c/(2\log T)$ and let $n_j$ count the selected simple zeros in the $j$th interval. Then
+$$\sum_jn_j\gg T\log T,\qquad \sum_jn_j^2\ll T\log T.$$
+Thus Cauchy--Schwarz gives $\gg T\log T$ occupied intervals. One parity of the intervals has the same order of occupied intervals, so its representatives have separation at least $c/(2\log T)$. Their total span is at most $T$, hence two successive representatives have separation $\asymp1/\log T$. For $x_i=\gamma_i^2$ this gives $g\asymp1/(\sqrt X\log X)$.
+
+Set $A=(x_1+x_2)/2$ and vary the known scale $X$ in $[A/(1+8/\Lambda_A),A]$. The twice-differentiated endpoint expansion already proved above has
+$$G_X'(1)=\frac{1-m_X}{2}+\frac{1+m_X}{\Lambda_X}+O(g^2+X^{-1/2}),\qquad m_X=A/X,$$
+with opposite signs at the two ends. The intermediate value theorem therefore supplies a scale with $G_X'(1)=0$. Strict local convexity gives $D=w=g$. Each squared simple ordinate carries the two signed zeros, so $d=1$ is admissible. At this tuned scale,
+$$\frac Bg\sim\frac4{X\Lambda_X},\qquad \frac{g^3}{B}\asymp(\log X)^{-1},\qquad B\asymp X^{-3/2}(\log X)^{-2}.$$
+Hence $B\le Cg^{7/3}$ for large $X$, and
+$$\frac{E_c}{B^{4/3}}\asymp(\log X)^{2/3}.$$
+At the bounded-angle saturation radius $E=B^{4/3}$, the sector theorem gives the matched small-angle order
+$$\mathfrak R_X^{\mathrm{ad},2}(B^{4/3})\asymp d\left(\frac{g^3}{B}\right)^{2/9} \asymp d(\log X)^{-2/9},$$
+while the small-angle cap is delayed until $E_c$. This proves both actual fixed-$d$ realizability and the stated saturation separation.
