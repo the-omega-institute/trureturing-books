@@ -446,6 +446,37 @@ On $1153\le|p|\le1168$, the original unweighted floor is weakest at $p=1161$, gi
 
 The final row takes $I=\{2,\ldots,1168\}$, comprising 2334 signed carriers, and proves positivity of the complete mixed form on dimension $13145088$, with strict margin $849438161/8601600000000$ above $17/20$. Orthogonal compression cannot increase the complete crossing-error operator norm, so subtract $\varepsilon_{11}/2+\eta_{11}$ only once. Each $16$-positive-carrier subband has dimension $180224$. Adding $p=\pm1$ leaves the unit carriers as the smallest matching lower bound, so the entire $13156352$-dimensional band $1\le|p|\le1168$ retains the preceding $-4/25$ floor. This still proves neither positivity of the enlarged band nor a negative witness.
 
+
+
+## Symmetry and box relaxation for $1169\le |p|\le1184$ {#sec-ou-appb-cm-eleven-symmetry-box-band}
+
+The next sixteen complete matching blocks reuse the length-ten Gamma head, all $322$ signed arithmetic terms, three primitive corrections, ordered endpoint products, integer/sign/equality guards, the weighted form domain and one crossing debit. Every native carrier exits $0$; all $90112$ rows and $253800448$ upper-triangle entries are covered. Independent exact checks sample $9680$ first-square and $80$ fourth-power entries, without a complete native replay. The affine postprocessor uses at most $125$-bit weights and $163$-bit actions with arbitrary-precision integers.
+
+The symmetry moment and full-box formulas in the [comparison-weight appendix](appendix-b-cm-comparison-weights.md#sec-ou-appb-cm-symmetry-box) were independently audited, including degenerate boxes, constructive coordinate maximizers and the nonsymmetric counterexample. They tighten no row on these fixed matrices: the symmetry supplier and the previous midpoint supplier have the same integer radius in all sixteen blocks. This is zero native gain for this fixed family, not a claim about unrestricted weights or true CM energy.
+
+The exact affine radii and fully debited floors are:
+
+| $p$ | original $k_p$ | affine $k_{\rm aff,p}$ | post-crossing floor |
+| ---: | ---: | ---: | ---: |
+| $1169$ | $10828405$ | $10201113$ | $305725498963189/43008000000000$ |
+| $1170$ | $10973064$ | $10274759$ | $149914497172421/21504000000000$ |
+| $1171$ | $10983201$ | $10536928$ | $59889992447381/8601600000000$ |
+| $1172$ | $10729742$ | $10061997$ | $77470613360533/10752000000000$ |
+| $1173$ | $10865907$ | $10172645$ | $60866848292507/8601600000000$ |
+| $1174$ | $10884655$ | $10191392$ | $303601929856747/43008000000000$ |
+| $1175$ | $10832000$ | $10128301$ | $152899112871017/21504000000000$ |
+| $1176$ | $10788436$ | $10173551$ | $6152432348423/860160000000$ |
+| $1177$ | $11084007$ | $10367793$ | $295535143999603/43008000000000$ |
+| $1178$ | $10845687$ | $10151834$ | $305346512594659/43008000000000$ |
+| $1179$ | $10615928$ | $10020271$ | $157403357718413/21504000000000$ |
+| $1180$ | $11092219$ | $10362657$ | $295307805303487/43008000000000$ |
+| $1181$ | $10742141$ | $10067769$ | $12388116211381/1720320000000$ |
+| $1182$ | $10950865$ | $10194948$ | $301178361169081/43008000000000$ |
+| $1183$ | $10753214$ | $10003438$ | $77330377717321/10752000000000$ |
+| $1184$ | $10672264$ | $10012137$ | $156339032693573/21504000000000$ |
+
+The affine minimum is at $p=1171$ and equals $31775412825253/4300800000000>369/50$, improving the separately minimized fixed diagonal-paired floor by $50423/524288$. The original unweighted minimum is at $p=1180$ and equals $295307805303487/43008000000000$. Together with the preceding $1167$ endpoint pairs and $96$ interval conclusions, this adds $16$ pairs and $2$ conclusions, reaching $1183$ pairs and $98$ conclusions. The reviewed receipts are tracked by [Issue #8670](https://github.com/the-omega-institute/trureturing-books/issues/8670). These finite manual certificates do not close the continuous $17/2$ CM Schur gap; Dedekind, Hecke and Artin GRH, zero simplicity and an independent human proof remain open beyond the certified Dirichlet GRH baseline.
+
 ## The Weighted Form Domain and Remaining Continuous Obligation {#sec-ou-appb-cm-eleven-form-domain}
 
 The lowest carrier satisfies $L_1/2-C_1-149240179/125000000=5785096809621/2048000000000>14/5$, and all 1167 blocks in the table exceed the same target. Thus, on the exact weighted Gamma form domain, the carrier union $\mathcal P:=\{p:1\le|p|\le1168\}\cup\{p:|p|\ge150000\}$ admits the same complete crossing budget and the preceding common floor strictly above $-3$, retaining all coupling between low and high carriers.

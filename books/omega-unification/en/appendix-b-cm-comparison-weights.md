@@ -666,3 +666,51 @@ F_{\rm affine}&=F_{\rm midpoint}=\frac{307876335762349}{43008000000000}>\frac{14
 $$
 
 All four minima occur at $p=1161$; the affine gain over the fixed diagonal-paired floor is $40227/1048576$. Affine weights and actions require at most $125$ and $163$ bits respectively; postprocessing uses arbitrary-precision integers and inherits no native fixed-width guarantee. The [original sources, complete receipts and argument](https://github.com/the-omega-institute/trureturing-experiments/tree/703a1f1c8294c3e22dec7e33e5a7ab5a51bdd452/experiments/cm-eleven-sector/p1153-1168) retain every original endpoint, actual exit and complete-row acceptance and preceding-integer rejection. Original production covers $253800448$ upper-triangle entries; independent checks sample only $9680$ first-square entries and $80$ fourth-power entries, without a second complete native replay. Full Gamma tails, signed arithmetic, primitive corrections, ordered endpoints, integer/sign/equality guards, the weighted form domain and one crossing debit remain intact. This zero-gain test does not determine other concave shapes, actual tent actions, unrestricted positive weights or stronger true CM energy; the continuous $17/2$ target remains unresolved. None of these additions has new Lean verification.
+
+
+## Symmetry, box caps, and the exact relaxation boundary {#sec-ou-appb-cm-symmetry-box}
+
+The two-action bounds above use only rowwise information. A symmetric comparison matrix returns a second moment for every nonnegative action, and this gives a sharper, explicitly delimited supplier. Let $M$ be a finite real symmetric entrywise nonnegative matrix, let $v_i>0$, and retain the complete actions
+$$
+b=M\mathbf 1,\qquad c=Mv.
+$$
+For a nonnegative profile $t$, write $y=Mt$ and assume an existing supplier $y\le h$. Put
+$$
+B=\sum_i b_i t_i,\qquad C=\sum_i c_i t_i,qquad m=\min_i v_i,\quad q=\max_i v_i.
+$$
+Finite sum interchange and symmetry give $\sum_i y_i=B$ and $\sum_i v_i y_i=C$. Thus, for every site,
+$$
+0\le y_i\le u_i:=\min\!\left(h_i,B,
+\frac{C-mB}{v_i-m}\ (v_i>m),
+\frac{qB-C}{q-v_i}\ (v_i<q)\right),
+$$
+where a quotient whose denominator is zero is omitted. The two displayed quotients follow by isolating one nonnegative summand in $(v_i-m)y_i\le C-mB$ and $(q-v_i)y_i\le qB-C$. If $B=0$, all entries vanish; if $m=q$, only $\min(h_i,B)$ remains. No division by $b_i$ or $B$ is used, so zero rows and repeated support values are covered.
+
+The scalar identity $\sum_i c_i=\sum_i v_i b_i$ is insufficient: a cyclic non-symmetric permutation matrix passes it but violates the two action identities for a test profile. The native Hermitian construction supplies the needed symmetry. The bound is sharp for the *single-coordinate relaxation*: with $\sum z_i=B$, $\sum v_i z_i=C$, $z\ge0$ and only $z_i\le h_i$, mix site $i$ with a minimum or maximum support site (or put all mass at $i$ when $C/B=v_i$). If the cap $h_i$ cuts the maximizer, interpolate with any feasible vector. This does not enforce the other coordinate caps and does not prove realization by one symmetric matrix.
+
+The full box relaxation $0\le z\le h$ has an exact finite formula. For each distinct support value $\lambda$, define
+$$
+A_-(\lambda)=C-\lambda B+\sum_{v_j<\lambda}(\lambda-v_j)h_j,\qquad
+A_+(\lambda)=\lambda B-C+\sum_{v_j>\lambda}(v_j-\lambda)h_j.
+$$
+The largest feasible coordinate is
+$$
+U_i=\min\!\left(h_i,B,\min_{\lambda<v_i}\frac{A_-(\lambda)}{v_i-\lambda},
+\min_{\lambda>v_i}\frac{A_+(\lambda)}{\lambda-v_i}\right),
+$$
+with empty minima imposing no restriction. Greedy filling of the other capacities proves necessity and sufficiency; convex interpolation fills every intermediate moment. Prefix and suffix sums reduce all coordinates to exact rational comparisons. The ratio sequences decrease and then increase because their derivative numerators are nondecreasing, so adjacent-ratio search takes $O(n\log n)$ arithmetic comparisons. This is an operation count, not a measured runtime claim.
+
+For the paired CM gate, retain $d_i=2r^2-H_i\ge0$ and the original Hermitian hypotheses. For $a,\beta>0$ and $\gamma\ge0$, set
+$$
+w_i=a(v_i-m)+\beta(q-v_i)+\gamma t_i,\qquad
+S_i=a(c_i-mb_i)+\beta(qb_i-c_i)+\gamma u_i.
+$$
+Then $Mw\le S$. The finite row inequalities $d_i^2w_i\ge2P^2S_i$ imply the original paired gate, and the existing norm argument gives $\lVert Q\rVert\le r/D$ only when its complete decomposition and error hypotheses are also present. The auxiliary suppliers do not change the Gamma form domain. Rational box bounds require denominator clearing and arbitrary-precision arithmetic.
+
+A strict Hermitian example separates this supplier from the old rowwise tent. Take $J$ to be the $3\times3$ all-ones matrix, $Q=J/4$, $R=Q^2$, $U=0$, $D=P=1$, $r=5/6$, $M=2Q^4=(27/128)J$, $v=(1,2,3)$ and $t=(0,1,0)$. Then $b=(81/128)\mathbf1$, $c=2b$, the old supplier is $h=b$, and the moment cap is $u=(81/256,81/128,81/256)$. The old weight $b+h$ has residuals $(-1561,3439,-1561)/2592$, while $b+u$ has $(317,3439,317)/10368$ and passes strictly. Here $\lVert Q\rVert=3/4<5/6$. The example claims no optimized-weight or native CM gain.
+
+Symmetry also gives the global energy identity
+$$
+\sum_i(v_i^2b_i-v_ic_i)=\sum_{j<k}M_{jk}(v_j-v_k)^2\ge0.
+$$
+Adding only this aggregate quadratic budget to fixed mass and first-moment constraints cannot improve a concave row envelope: adjacent-support mixing maximizes every concave profile while minimizing the quadratic cost. Column capacities and joint symmetry are additional information and are not included in this no-gain statement. All claims in this section are manual (`ARGUED`); the exact finite proof is preserved in the Round-294 research checkpoint, with no new Lean declaration.
