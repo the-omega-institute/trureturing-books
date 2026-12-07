@@ -337,13 +337,29 @@ $$
 
 保留物质标记会限制正频量子态。在齐次共动的曲环面上，线性涡量随流线保持。对空间谐波 $n$，用标记梯度的非对角内积读出剪切。这个剪切与相应涡量的 Peierls 括号大小随 $n^2$ 增长。剪切的两点分布只能让其方差随 $n$ 作至多多项式增长，因此不确定性下界迫使涡量方差无法快速衰减。涡量的两点核具有零时间频率的空间奇性，协向量的两个方向都出现。于是同时包含这两种读数的线性代数无法采用只允许传播支正频波前的状态。 [引力耦合参照上的涡量障碍](https://github.com/the-omega-institute/trureturing-experiments/tree/28a4ae8d03f9c4996f9ec965cdb4b3d04a2c314e/experiments/quantum-geometry/gravitating-vorticity)
 
+在同一个小正密度、$w=1/3$ 的曲背景上，保留标记的线性系统确实有正则纯准自由态。把守恒横向动量从传播方程中作辛分离，得到四支正频传播和随时间作正则剪切的静态自由度。涡量的两点核实现整支零时间频率的波前关系，保留两个空间方向。 [保留标记的四支正频与静态量子态](https://github.com/the-omega-institute/trureturing-experiments/tree/7c568d0885a6857bc942c826c4b3f68965918439/experiments/quantum-geometry/marked-horizontal-state)
+
 这一条空间傅里叶射线还有精确的加权方差界。设剪切与涡量的非负方差为 $A_n,V_n$，满足 $4A_nV_n\ge b^2n^4$，其中 $b>0$ 固定。存在这样的两列方差使 $\sum_{n\ge1}n^{2s}A_n$ 与 $\sum_{n\ge1}n^{2t}V_n$ 同时有限，充要条件是 $s+t<-3$。等号时受到调和级数的阻碍，允许区间内的显式序列可逐模使不确定性界取等。 [Lean 验证的加权方差阈值](lean:D5/S3/Quantum/Analysis/NullConeGravity/VorticityVarianceThreshold.variance_threshold)
+
+这个静态分支也限制了局部乘积。固定一次钟平滑，并沿另外两个空间方向取平均。若只保留波数 $1,\ldots,N$ 的实正弦和余弦模，正则准自由态中，剪切平方与涡量平方分别积分后的方差之和至少为 $2b^2\sum_{n=1}^N n^4$。对有限模态，设佩尔斯括号的模长为 $c_i>0$，两组边缘协方差为 $C_A,C_V$，均值为 $m_A,m_V$。联合代价是两组协方差的平方 Frobenius 范数之和乘以二，加上两项均值的协方差二次型各乘以四。在协方差二次型非负、逐模对角项满足 $4(C_A)_{ii}(C_V)_{ii}\ge c_i^2$ 时，代价的最小值为 $\sum_i c_i^2$。取等当且仅当两组协方差都在选定模态上取对角值 $c_i/2$，两组均值为零。减去常数无法改变平方的方差。 [分立 Wick 平方的发散](https://github.com/the-omega-institute/trureturing-experiments/tree/1254df5374b8eccdf8fd89283e6e84257836db08/experiments/quantum-geometry/marked-wick-obstruction) [有限模态的协方差最小值](lean:D5/S3/Quantum/Analysis/NullConeGravity/WickCovarianceBudget.wick_budget)
+
+用这个平衡协方差选取高斯态后，两个正规序平方的等权和却能在光滑有限粒子态上收敛。把剪切和涡量配成一个复场时，等权求和恰好消去双产生与双湮灭项。对圆周上的光滑测试 $f$，极限为 $2b\,d\Gamma(|D|M_f|D|)$，其中 $D=-i\partial_x$，$M_f$ 为乘以 $f$，$d\Gamma$ 在每个粒子上求和。对不相交的空间支撑，两密度在该定义域上的对易子为零，因为夹在两测试之间的 $|D|^2=-\partial_x^2$ 是局部微分算符。全时空局域 Wick 代数仍待构造。 [固定钟平均的混合 Wick 密度](https://github.com/the-omega-institute/trureturing-experiments/tree/1e968ce9e000e503e11c7b799df2c74a1e417f79/experiments/quantum-geometry/mixed-wick-density)
+
+固定一次钟平均，取圆周上的光滑测试 $f$。非负测试的傅里叶截断按强预解式收敛到 Friedrichs 自伴实现。实值带符号测试还可按正负区域分别取绝对权重的闭形式，再恢复符号。这给出一种不相交空间支撑上谱投影对易的实现。取 $f=2\cos x$，傅里叶截断的奇、偶子列分别收敛到两个不同的自伴扩张。同一光滑定义域上的公式因此容许不同的谱实现。 [非负测试的谱实现](https://github.com/the-omega-institute/trureturing-experiments/tree/bec3558de996efc081a74e1fa489494160d6b37d/experiments/quantum-geometry/mixed-wick-friedrichs) [带符号测试的截断反例](https://github.com/the-omega-institute/trureturing-experiments/tree/96b4f0edac710b92480af23a6fb1a3f2c8401c44/experiments/quantum-geometry/signed-wick-cutoff) [按支撑构造的自伴实现](https://github.com/the-omega-institute/trureturing-experiments/tree/b58da488810166886f906d13288e5d55c49f44d8/experiments/quantum-geometry/signed-wick-local)
+
+改变钟窗会改变剪切，即使两次读数与涡量的括号已校准相等。在带标记曲背景的同一条轴向射线上，两种剪切的 Peierls 括号为 $C n^2+K$。$C$ 取自累计的物质剪切，$K$ 来自引力移位约束。保留两种实相位，任一共同准自由态中，两次积分混合平方的方差之和在截断 $N$ 上至少为 $2\sum_{n=1}^N(Cn^2+K)^2$，该界可达。有限模态计算把同一中心协方差沿相反方向各剪切 $k$，括号模长为 $c>0$ 时，两次中心 Wick 方差的最小和为 $4c^2k^2$。有严格时间间隔的正钟窗给出 $C\ne0$，方差按 $N^5$ 增长。 [两次钟窗的尖锐方差](https://github.com/the-omega-institute/trureturing-experiments/tree/75af448cee6c79ef9d7a2a3fb2f865ab0d9db03f/experiments/quantum-geometry/two-clock-wick) [有限协方差的最小值](lean:D5/S3/Quantum/Analysis/NullConeGravity/TwoClockWickCost.two_clock_cost)
+
+可以混合两个光滑钟窗，使主阶物质矩与第三个窗相同，并留下 $K\ne0$。在这一情形，两种平衡高斯态的 Fock 表示幺正等价，正算符的二次型定义域相同，共同算符定义域只有零向量。 [共同算符定义域](https://github.com/the-omega-institute/trureturing-experiments/tree/20ce5eb0175537de73608fa4af8928bcb8b17ede/experiments/quantum-geometry/two-clock-domain)
+
+利用静态涡量可定义一个能在钟窗之间搬运的空间读数。先对校准后的剪切施加 $-\partial_x^2$，再加上由两个钟窗矩确定的涡量及其二阶导数。校正后的剪切等于对固定参照窗的剪切取同一二阶导数。当两个引力移位矩不同时，在保留剪切项的常系数空间微分读数中，二阶是最低阶。校正后的读数与涡量允许共用一个高斯态和混合密度。非负空间测试给出强预解式极限，不相交支撑的谱投影对易。以上结果限于轴向投影与线性参考模型。全时空局域 Wick 代数与非线性作用仍待构造。 [最小阶微分校正](https://github.com/the-omega-institute/trureturing-experiments/tree/d7640494bd5e8ce6c07a2e98f0c5b0f91af03925/experiments/quantum-geometry/clock-differential-dressing)
 
 若要求所有物质重标记荷为零，环面上的动量一形式既无涡量，也无绕环环量。此时它有全局标量势。在零荷面上再对保持物质体积形式的重标记取商。固定粒子总数并识别标量势的常数平移后，可用压强作用量描述同一引力耦合。两种描述的柯西辛形式一致。该约化保留声学压缩模，同时消去依赖标记的剪切读数。 [零重标记荷的精确标量约化](https://github.com/the-omega-institute/trureturing-experiments/tree/038f70d23b3fecb802e598dbcd40e5028853c691/experiments/quantum-geometry/zero-material-charge)
 
 在小正密度的齐次共动曲背景上，取 $w=1/3$。约化后每个非零空间模多出一对声学正则变量，共九对。固定总粒子数并消去体积规范后，齐次模有十一对。由冻结的辅助过去传播正频数据，得到一个正则纯准自由态。两点波前沿四支传播关系，平方波速为 $1,7/25,1/4,1/3$。标量势梯度在类时向量正交空间上的投影给出局部声学读数。紧支撑源若满足 Ward 恒等式且湮灭标量势的常数平移，其读数在度规类空分离时对易。带相互作用的量子代数仍是开放问题。 [零荷引力耦合参照的四支正频态](https://github.com/the-omega-institute/trureturing-experiments/tree/741ed346dcb4b08779be9af32dbf53d39ca593ac/experiments/quantum-geometry/reduced-gravitating-state)
 
 要把这里的一阶初值延伸成精确的固定粒子数周期初值族，须让每个空间方向的二次平移荷为零。单个行进声学模可携带非零荷，也可由反向荷的横向媒介模抵消。 [带声学参照的平移 Taub 判据](https://github.com/the-omega-institute/trureturing-experiments/tree/2d344eb90e85f22902de8cbdb401864ee5891888/experiments/quantum-geometry/reduced-taub)
+
+回到带标记模型时，三个常数重标记荷可以吸收这项平移反冲。在同一展开背景、固定物质绕数与粒子总数下，坐标平移的积分约束恰好是常数物质荷与以背景为中心的平移生成元之和。允许常数荷变化时，每个光滑的线性物理切向量都能延伸到局部精确初值族，反冲在二阶由相反的中心化平移荷给出。若固定三个常数荷为零，三项二次 Taub 判据恢复，即使非常数的物质荷仍可存在。反冲约束的量子实现仍是开放问题。 [常数物质荷吸收 Taub 反冲](https://github.com/the-omega-institute/trureturing-experiments/tree/f7ec487f742a777d9cbdb833de61746d37c90a87/experiments/quantum-geometry/marked-taub-recoil)
 
 回到固定曲几何中的有限质量位置参照。限制制备能量可恢复类空对易。在固定曲几何的自由旋度模型中，取有正类空分离余量的光滑窗口，并令 $L_M$ 和 $E_M$ 分别约束归一化两态的平均场占据数与期望参照动能。要让每对这样的窗口都在此态类上均匀恢复类空对易，充要的极限条件为 $L_M/M\to0$ 及 $\min\{L_M,E_M/M\}\to0$。在线性占据数预算下，反向动量对即使保持参照动能为零，也能放大有限质量的矩阵元。若沿同一子序列，动能预算至少按质量线性增长且占据数预算有正下界，高动量单量子分量对应的类时参照漂移可使两窗落到声学传播关系上。 [有界动能的 $1/M$ 估计](https://github.com/the-omega-institute/trureturing-experiments/tree/682c2e89c16dab51dd14fb9dcfc6bb2504db970d/experiments/quantum-geometry/reference-energy) [占据数与动能的联合阈值](https://github.com/the-omega-institute/trureturing-experiments/tree/5663fc4721d85c138fb31d149d2da6286a5d3481/experiments/quantum-geometry/reference-occupation)
 
