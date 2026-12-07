@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5822f2744612cbd05aa6bc93a0007dffdd3938b0",
-  "pinned_at": "2026-12-07T20:16:00Z",
+  "commit": "7d7afb60ed5e8d8929657cbc4f17adfb994c3e45",
+  "pinned_at": "2026-12-07T20:53:56Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2110,14 +2110,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWideGapComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWideGapComparison.gap_strictAntiOn_near_one",
       "kind": "theorem",
-      "statement_id": "sha256:70999fe5f85d8e06affa849fb846d3eee915dfbcfad638f37e8954f386301ebc",
-      "line": 950,
-      "signature": "theorem gap_strictAntiOn_near_one : let profile",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:008559715f059493384c8c753a977b9d1c886e4af695a852d8db74e576bc249c",
+      "line": 979,
+      "signature": "theorem gap_strictAntiOn_near_one : let profile"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.eventually_unique_higher_truncated_gap_root": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement",
@@ -28651,6 +28646,19 @@
       "statement_id": "sha256:d6ffba2811ca66fa824fcb2f6b728cac5155aeba54f495661f17ab68fbb49de5",
       "line": 33,
       "signature": "theorem no_regular_weyl_contraction {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (U V : ℝ → E ≃ₗᵢ[ℂ] E) (ψ : E) (scale : ℝ) (hscale : |scale| < 1) (hψ : ‖ψ‖ = 1) (hU : U 0 = LinearIsometryEquiv.refl ℂ E) (hV : V 0 = LinearIsometryEquiv.refl ℂ E) (hcomm : ∀ a b : ℝ, ∀ v : E, U a (V b v) = Complex.exp ((↑(a * b) : ℂ) * I) • V b (U a v)) (hUcont : ContinuousAt (fun a : ℝ => ⟪ψ, U a ψ⟫_ℂ) 0) (hVcont : ContinuousAt (fun b : ℝ => ⟪ψ, V b ψ⟫_ℂ) 0) (hcontract : ∀ a : ℝ, ⟪ψ, U (scale * a) ψ⟫_ℂ = ⟪ψ, U a ψ⟫_ℂ) : False",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/WickCovarianceBudget.wick_budget": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/WickCovarianceBudget",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.WickCovarianceBudget.wick_budget",
+      "kind": "theorem",
+      "statement_id": "sha256:777b88477c2c15a94a6668bc76b8c50ea68a46f6bfde700d8f4e7c9b7fb5faee",
+      "line": 181,
+      "signature": "theorem wick_budget : let law : Finset ℕ → (ℕ → ℝ) → Covariance → Covariance → Prop",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
