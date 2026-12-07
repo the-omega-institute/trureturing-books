@@ -79,7 +79,7 @@ For $R^2$, the complete integer computation covers all $5632$ scalar rows and $1
 
 The [exact endpoint table for complete matching blocks](appendix-b-cm-endpoints.md) preserves every original endpoint and the reproduction sources for each band.
 
-These upper bounds use the same interval coefficients, error $\delta_{11}$ and ordered finite-endpoint recurrence. Complete squared-row bounds are inconclusive for all 1119 blocks; this supplies no counterexample. For each block, continue with the complete rounded fourth power above: let $R_p$ be the componentwise truncation of $EQ_p^2$ toward zero, let $B_p$ be an integer upper bound on the maximum of twice the absolute row sums of $R_p^2$, and choose an integer $r_p$ satisfying $2(r_p-1)^2<B_p\le2r_p^2$. The lowest-carrier fourth-power argument then gives $C_p^{\mathrm{old}}=\lceil D\sqrt{(r_p+11264)/4096}\rceil/D+\delta_{11}$.
+These upper bounds use the same interval coefficients, error $\delta_{11}$ and ordered finite-endpoint recurrence. Complete squared-row bounds are inconclusive for all 1135 blocks; this supplies no counterexample. For each block, continue with the complete rounded fourth power above: let $R_p$ be the componentwise truncation of $EQ_p^2$ toward zero, let $B_p$ be an integer upper bound on the maximum of twice the absolute row sums of $R_p^2$, and choose an integer $r_p$ satisfying $2(r_p-1)^2<B_p\le2r_p^2$. The lowest-carrier fourth-power argument then gives $C_p^{\mathrm{old}}=\lceil D\sqrt{(r_p+11264)/4096}\rceil/D+\delta_{11}$.
 
 For $4\le p\le784$, the table uses $C_p=C_p^{\mathrm{old}}$; $785\le p\le848$ use the diagonal refinement below. Carriers $p=2,3$ and $849\le p\le864$ use complete row bounds for their original rounding errors, retaining the original $B_p,r_p$, Gamma endpoints and matrices. Carriers $865\le p\le880$ use the least integer residue ceiling below. Carriers $881\le p\le896$ use that ceiling and the sign-guarded quartic norm test below; $897\le p\le912$ use the following complete chord residue rows and staged integer square roots; $913\le p\le928$ use the weighted Schur bounds below; $929\le p\le944$ also use an exact shifted-weight update; $945\le p\le960$ use two exact updates; the original unweighted bounds for $961\le p\le1072$ already pass the prescribed target. Put $n=5632$; both components $\Re U_{p,ij},\Im U_{p,ij}$ of the Gaussian-integer remainder have absolute value below $P$. The preceding rational chords and integer ceilings bound twice the complex modulus:
 
@@ -249,6 +249,80 @@ Use this $B$ in the preceding signed quartic test, retaining the original chord 
 At $p=913$, the weighted quartic, unweighted quartic, staged chord, uniform Hermitian and conservative roots are respectively $10630819,11303889,11303895,11346720,11385678$. All sixteen weighted roots strictly improve the same-matrix unweighted quartic roots. Weighting gains $673070/1048576$ at this carrier; removing intermediate rounding gains another $6/1048576$. The unweighted quartic band is separately minimized at $p=914$, with floor $274588706637319/43008000000000$, below $659/100$. The stronger weighted conclusion depends on the actual new row supplier.
 
 Weighted row numerators use signed $128$-bit accumulators: before accumulation, the original complete conservative bound times the maximum weight is checked below $2^{126}$, and each ceiling is checked below $2^{61}$ before a signed $64$-bit cast. Every one of the $90112$ diagonal weights is independently reconstructed from the complete saved matrices. Separate arbitrary-precision products check $9680$ first-square entries and $80$ fourth-power entries, including both finite endpoints. The [original sources and exact receipts](https://github.com/the-omega-institute/trureturing-experiments/tree/554995f5dbe4498fb8f17391420a39dee00036e3/experiments/cm-eleven-sector/p913-928) preserve all $90112$ rows, $253800448$ upper-triangle entries, independently re-enclosed full Gamma endpoints and the distinct scope of the sampled checks. This is a manual integer certificate, without Lean verification or an independent complete numerical replay.
+
+### Two Complete Actions Determine the Positive Affine Weight Family {#sec-ou-appb-cm-eleven-affine-weights}
+
+Fix the unit vector $u=\mathbf1$ and a positive vector $v$, retaining the complete actions $b=Mu$ and $c=Mv$. These two actions test every $au+\beta v>0$ without another matrix action. The following exact manual argument (`ARGUED`) optimizes this affine family only, rather than all positive weights.
+
+Let $M$ be symmetric and entrywise nonnegative on a finite nonempty index set, with $H_i\ge0$, $P>0$, and retain
+
+$$
+d_i=2r^2-H_i\ge0,\qquad r\ge0,\qquad
+ d_i^2w_i\ge2P^2(Mw)_i.
+$$
+
+This is the [weighted paired gate](appendix-b-cm-endpoints.md) for the individual residue suppliers. Put $m=\min_i v_i$ and $q=\max_i v_i$. If $m=q$, the affine family consists of positive constant vectors; test only $d_i^2\ge2P^2b_i$. Henceforth suppose $m<q$.
+
+Set $e=v-mu$ and $f=qu-v$. Both are nonnegative and $e+f=(q-m)u>0$. The endpoint values of $au+\beta v$ are $a+\beta m$ and $a+\beta q$; strict positivity is equivalent to both being positive. Thus, up to a common positive factor, the complete positive affine family is
+
+$$
+w(s)=s e+f,\qquad s>0.
+$$
+
+Indeed $au+\beta v=\alpha e+\gamma f$, where $\alpha=(a+\beta q)/(q-m)>0$ and $\gamma=(a+\beta m)/(q-m)>0$; take $s=\alpha/\gamma$. The unit and given $v$ witnesses correspond to $s=1$ and $s=q/m$. Either $a$ or $\beta$ may be negative; imposing their nonnegativity loses valid weights.
+
+Write
+
+$$
+\begin{aligned}
+A_i&=d_i^2(v_i-m)-2P^2(c_i-mb_i),\\
+B_i&=d_i^2(q-v_i)-2P^2(qb_i-c_i).
+\end{aligned}
+$$
+
+Linearity gives $d_i^2w_i(s)-2P^2(Mw(s))_i=sA_i+B_i$. Intersect the row inequalities $sA_i+B_i\ge0$ with $s>0$ to test the whole family: $A_i=0$ requires $B_i\ge0$; $A_i>0$ gives $s\ge-B_i/A_i$; $A_i<0$ gives $s\le B_i/(-A_i)$. Let $\ell$ be the maximum of all lower bounds and $0$, and $h$ the minimum of all upper bounds, or $+\infty$ if none exist. Feasibility is exactly acceptance of the zero-coefficient rows, $h>0$, and $\ell\le h$.
+
+Choose $s=\ell$ if $\ell>0$, $s=h/2$ if $\ell=0$ and $h<+\infty$, and $s=1$ otherwise. This retains a singleton weak feasible interval $\ell=h>0$ and excludes the zero-coordinate boundary $s=0$. Rational data give a rational chosen weight; for integral native data and $s=n/t>0$, multiplying by the positive denominator gives
+
+$$
+\begin{aligned}
+W_i&=n(v_i-m)+t(q-v_i)>0,\\
+C_i&=n(c_i-mb_i)+t(qb_i-c_i)=(MW)_i.
+\end{aligned}
+$$
+
+For an integral native radius, check $d_i^2W_i\ge2P^2C_i$ with arbitrary-precision integers. General rational inputs or radius require clearing all remaining positive common denominators first, with the original sign guard retained. New weights inherit no old fixed-width accumulator bound. The preceding Hermitian proof still gives $\|Q\|\le r/D$ in the original Euclidean norm and preserves the global Gamma weighted form domain.
+
+Failure has a short certificate too. A row with $A_i=0,B_i<0$, or $A_i<0,B_i\le0$, excludes every $s>0$. Otherwise failure is witnessed by a lower-bound row $i$ and upper-bound row $j$, with
+
+$$
+A_i>0,\quad A_j<0,\quad
+(-A_j)B_i+A_iB_j<0.
+$$
+
+Multiply their inequalities by the positive numbers $-A_j$ and $A_i$, then add. The $s$ terms cancel, leaving a strictly negative constant, so the entire positive affine family is infeasible. This does not exclude arbitrary positive weights. On the sign branch increasing the radius strictly increases every $d_i^2$, so admitted integer radii are upward closed; sufficiently large radii admit the unit weight. Bisection and rejection at the preceding integer give the least integer radius within the family, without claiming a real optimum attained at a zero-weight boundary.
+
+Weak equality and signed coefficients are essential. Take $P=1,r=2,H=0,v=(1,3)$ and $M=32I-L$, where
+
+$$
+L=\begin{pmatrix}9&-6\\-6&4\end{pmatrix},\quad
+\begin{pmatrix}4&-6\\-6&9\end{pmatrix},\quad
+\begin{pmatrix}16&-4\\-4&1\end{pmatrix}.
+$$
+
+They are the outer squares of $(3,-2)$, $(2,-3)$, and $(4,-1)$, so all are positive semidefinite. Each $M$ is entrywise nonnegative. Their positive kernel weights have coordinate ratios $3/2,2/3,4$. Each feasible interval is the singleton at that ratio, while both given weights fail. The latter two examples respectively require a negative coefficient of $v$ and of $u$ in the original affine expression.
+
+Weights outside the family may still succeed. Take $v=(1,2,3)$, $P=1,r=2,H=0$, and
+
+$$
+M=\begin{pmatrix}28&2&1\\2&28&1\\1&1&31\end{pmatrix},\quad
+L=32I-M=2\operatorname{diag}(1,1,1/2)(3I-J)\operatorname{diag}(1,1,1/2).
+$$
+
+Here $J$ is the all-ones matrix, and $L$ is positive semidefinite with kernel generated by the positive vector $k=(1,1,2)$. If $w>0,Lw\ge0$, then $k^{\mathsf T}Lw=0$ forces $Lw=0$. But $k$ is outside $\operatorname{span}\{u,v\}$: equality of its first two coordinates forces the coefficient of $v$ to vanish. Thus unrestricted positive weights are feasible while the positive affine family is not. Rejection within this family produces neither a negative native CM energy vector nor a refutation of the continuous target.
+
+The [complete source and exact diagnostics](https://github.com/the-omega-institute/trureturing-experiments/tree/63103d86f33944e6aafb818cc090d0360069aea3/experiments/cm-eleven-sector/p1121-1136) preserve signed coefficients, constant-vector and singleton cases, and complete-row acceptance and preceding-integer rejection. A negative quadratic direction from the two-action compression excludes every positive weak comparison weight, whereas affine rejection excludes only this span; positive compression alone remains insufficient. Both uses preserve the same complete actions and the original Gamma form domain.
+
 
 ### Exact Weight Updates with Every Fallback
 
@@ -423,6 +497,8 @@ The same argument covers any certified carrier set. For a nonempty finite set $I
 | $2\le p\le1104$ | $3$ | $(418788713682,457597)$ | $2057305236341/409600000000$ | $7312209438161/8601600000000>17/20$ |
 | $1105\le p\le1120$ | $1112$ | $(486182240563,493043)$ | $21582508512883/2048000000000$ | $273776676145543/43008000000000>159/25$ |
 | $2\le p\le1120$ | $3$ | $(418788713682,457597)$ | $2057305236341/409600000000$ | $7312209438161/8601600000000>17/20$ |
+| $1121\le p\le1136$ | $1131$ | $(404490473749,449717)$ | $4524407552641/409600000000$ | $59121358080461/8601600000000>137/20$ |
+| $2\le p\le1136$ | $3$ | $(418788713682,457597)$ | $2057305236341/409600000000$ | $7312209438161/8601600000000>17/20$ |
 
 The weakest matching endpoint can be interior: on $177\le|p|\le192$ it occurs at $p=181$, with strict margin $356736632999/8601600000000$ above $19/4$. The minimum for $193\le|p|\le208$ occurs at $p=203$, with strict margin $482937904051/10752000000000$ above $5$. The minimum for $209\le|p|\le224$ occurs at $p=211$, with strict margin $625838273513/8601600000000$ above $19/4$; its certificate floor is below the preceding subband's $5$. The minimum for $225\le|p|\le240$ occurs at $p=230$, with strict margin $1663643957393/8601600000000$ above $9/2$; its certificate floor is again below the preceding subband's $19/4$. The minimum for $241\le|p|\le256$ occurs at $p=253$, with strict margin $1233767126681/8601600000000$ above $5$. The minimum for $257\le|p|\le272$ occurs at $p=260$, with strict margin $593676344609/8601600000000$ above $21/4$. The minimum for $273\le|p|\le288$ occurs at $p=277$, with strict margin $37995750971/2150400000000$ above $21/4$. The minimum for $289\le|p|\le304$ occurs at $p=295$, with strict margin $286386561611/2150400000000$ above $21/4$. The minimum for $305\le|p|\le320$ occurs at $p=314$, with strict margin $10649057782381/43008000000000$ above $5$; this certificate floor is below $21/4$ by $102942217619/43008000000000$, which does not refute a stronger bound for the actual form. The minimum for $321\le|p|\le336$ occurs at $p=333$, with strict margin $3252097962521/21504000000000$ above $5$. The minimum for $337\le|p|\le352$ occurs at $p=338$, with strict margin $5032819075643/21504000000000$ above $21/4$. The minimum for $353\le|p|\le368$ occurs at $p=368$, with strict margin $726994700063/21504000000000$ above $21/4$. The minimum for $369\le|p|\le384$ occurs at $p=380$, with strict margin $6057010427017/43008000000000$ above $11/2$. The minimum for $385\le|p|\le400$ occurs at $p=392$, with strict margin $4319623142713/43008000000000$ above $11/2$. The minimum for $401\le|p|\le416$ occurs at $p=404$, with strict margin $9032062210021/43008000000000$ above $11/2$. The minimum for $417\le|p|\le432$ occurs at $p=424$, with strict margin $2512370225887/43008000000000$ above $23/4$. The minimum for $433\le|p|\le448$ occurs at $p=440$, with strict margin $2648657138717/21504000000000$ above $11/2$; this certificate floor is below the preceding subband's $23/4$ by $2727342861283/21504000000000$, which does not refute a stronger bound for the actual form. The minimum for $449\le|p|\le464$ occurs at $p=452$, with strict margin $7880294156683/43008000000000$ above $11/2$. The minimum for $465\le|p|\le480$ occurs at $p=475$, with strict margin $184923189019/2688000000000$ above $23/4$. The minimum for $481\le|p|\le496$ occurs at $p=482$, with strict margin $1147686907973/5376000000000$ above $11/2$; this certificate floor is below the preceding subband's $23/4$ by $196313092027/5376000000000$, which does not refute a stronger bound for the actual form. The minimum for $497\le|p|\le512$ occurs at $p=510$, with strict margin $447270942647/5376000000000$ above $23/4$. The minimum for $513\le|p|\le528$ occurs at $p=522$, with strict margin $761882868643/10752000000000$ above $21/4$; this certificate floor is below the preceding subband's $23/4$ by $4614117131357/10752000000000$, which does not refute a stronger bound for the actual form. The minimum for $529\le|p|\le544$ occurs at $p=529$, with strict margin $6108483161449/43008000000000$ above $23/4$. The minimum for $545\le|p|\le560$ occurs at $p=546$, with strict margin $4254865222801/43008000000000$ above $11/2$; this certificate floor is below the preceding subband's $23/4$ by $6497134777199/43008000000000$, which does not refute a stronger bound for the actual form. The minimum for $561\le|p|\le576$ occurs at $p=563$, with strict margin $1205873540573/21504000000000$ above $11/2$; this complete certificate floor is below the preceding subband's certificate by $17553506111/409600000000$, while both retain the shorthand $11/2$, which does not refute a stronger bound for the actual form. The minimum for $577\le|p|\le592$ occurs at $p=585$, with strict margin $3906142234199/21504000000000$ above $23/4$; this complete certificate floor exceeds the preceding subband's certificate by $192292111753/512000000000$. The minimum for $593\le|p|\le608$ occurs at $p=594$, with strict margin $776559288803/5376000000000$ above $23/4$; this complete certificate floor is below the preceding subband's certificate by $38090718047/1024000000000$, while both retain the shorthand $23/4$, which does not refute a stronger bound for the actual form. The minimum for $609\le|p|\le624$ occurs at $p=623$, with strict margin $62763589451/2150400000000$ above $6$. The minimum for $625\le|p|\le640$ occurs at $p=634$, with strict margin $229817496563/5376000000000$ above $6$; this complete certificate floor exceeds the preceding subband's certificate by $6943668851/512000000000$, while both retain the shorthand $6$. The minimum for $641\le|p|\le656$ occurs at $p=647$, with strict margin $9101353227103/43008000000000$ above $6$; this complete certificate floor exceeds the preceding subband's certificate by $345848250219/2048000000000$, while both retain the shorthand $6$. On $657\le|p|\le672$, the minimum occurs at $p=669$, with strict margin $10681112614477/43008000000000$ above $11/2$. This certificate floor is below the preceding complete subband certificate by $474386681253/1024000000000$ and below $23/4$ by $70887385523/43008000000000$. Compared with $p=647$, the Gamma endpoint increases by $66875531/1000000000$, but the arithmetic upper endpoint increases by $260417/524288$, more than half the Gamma increase. The preceding floor above $6$ therefore cannot be carried forward. This neither refutes a stronger true form bound nor supplies a negative vector; all earlier stronger subband floors remain intact. Gamma growth alone identifies neither the minimum nor monotonicity of the certified floor. The certificate for $81\le|p|\le96$ still gives only a floor above $19/5$; it neither establishes nor refutes the stronger floor $4$. Every $m_I$ for a $16$-carrier subband in the table strictly exceeds the $p=3$ matching endpoint. Joining bands takes the minimum matching endpoint and subtracts the complete crossing loss once; separate bands' lower bounds cannot be added.
 
@@ -472,11 +548,13 @@ On $1089\le|p|\le1104$, the original unweighted band is weakest at $p=1093$, giv
 
 On $1105\le|p|\le1120$, the original and weighted paired minima both occur at $p=1112$, giving $273776676145543/43008000000000>159/25$ and $155111641783709/21504000000000>36/5$ after one complete crossing debit. Their exact difference is $888603/1048576$. The [endpoint appendix](appendix-b-cm-endpoints.md) preserves every original pair and the unit-paired fallback with full suppliers and guards; these manual bounds neither solve the continuous $17/2$ target nor optimize the fixed comparison over all weights.
 
-The final row takes $I=\{2,\ldots,1120\}$, comprising 2238 signed carriers, and proves positivity of the complete mixed form on dimension $12604416$, with strict margin $849438161/8601600000000$ above $17/20$. Orthogonal compression cannot increase the complete crossing-error operator norm, so subtract $\varepsilon_{11}/2+\eta_{11}$ only once. Each $16$-positive-carrier subband has dimension $180224$. Adding $p=\pm1$ leaves the unit carriers as the smallest matching lower bound, so the entire $12615680$-dimensional band $1\le|p|\le1120$ retains the preceding $-4/25$ floor. This still proves neither positivity of the enlarged band nor a negative witness.
+On $1121\le|p|\le1136$, the original minimum is at $p=1131$, giving $59121358080461/8601600000000>137/20$ after one debit. The positive-affine minimum moves to $p=1123$, giving $81043170684127/10752000000000>15/2$, an exact gain of $110087/1048576$ over the separately minimized fixed diagonal-paired floor. The [endpoint appendix](appendix-b-cm-endpoints.md) retains every original pair and all fixed-witness roots, with affine roots listed separately; stronger historical bands and the prefix $>17/20$ remain intact. These fully debited floors cannot be added and do not solve the continuous $17/2$ target.
+
+The final row takes $I=\{2,\ldots,1136\}$, comprising 2270 signed carriers, and proves positivity of the complete mixed form on dimension $12784640$, with strict margin $849438161/8601600000000$ above $17/20$. Orthogonal compression cannot increase the complete crossing-error operator norm, so subtract $\varepsilon_{11}/2+\eta_{11}$ only once. Each $16$-positive-carrier subband has dimension $180224$. Adding $p=\pm1$ leaves the unit carriers as the smallest matching lower bound, so the entire $12795904$-dimensional band $1\le|p|\le1136$ retains the preceding $-4/25$ floor. This still proves neither positivity of the enlarged band nor a negative witness.
 
 ## The Weighted Form Domain and Remaining Continuous Obligation {#sec-ou-appb-cm-eleven-form-domain}
 
-The lowest carrier satisfies $L_1/2-C_1-149240179/125000000=5785096809621/2048000000000>14/5$, and all 1119 blocks in the table exceed the same target. Thus, on the exact weighted Gamma form domain, the carrier union $\mathcal P:=\{p:1\le|p|\le1120\}\cup\{p:|p|\ge150000\}$ admits the same complete crossing budget and the preceding common floor strictly above $-3$, retaining all coupling between low and high carriers.
+The lowest carrier satisfies $L_1/2-C_1-149240179/125000000=5785096809621/2048000000000>14/5$, and all 1135 blocks in the table exceed the same target. Thus, on the exact weighted Gamma form domain, the carrier union $\mathcal P:=\{p:1\le|p|\le1136\}\cup\{p:|p|\ge150000\}$ admits the same complete crossing budget and the preceding common floor strictly above $-3$, retaining all coupling between low and high carriers.
 
 $$
 \mathcal D_{\mathcal P}=\left\{(c_p)_{p\in\mathcal P}:c_p\in\mathbb C^{5632},\quad\sum_{p\in\mathcal P}\tau_0(|p|T)\|c_p\|^2<\infty\right\}.
@@ -484,6 +562,6 @@ $$
 
 The uniform two-sided Gamma comparison above, using the same finite positive index set $J$ on both sides, identifies this weighted diagonal domain with the full Gamma form domain by monotone convergence. The equivalent form topology makes finite carrier sums a core; bare $L^2$ convergence is insufficient. Let $m$ be a common lower bound for the chosen matching endpoints. For a nonzero family, fix $c_{p_0}\ne0$ and its actual surrogate-diagonal energy margin $g_0>0$ above $m\|c_{p_0}\|^2$. Every finite truncation containing $p_0$ has complete mixed energy at least $(m-\ell_{11})\|c_F\|^2+g_0$. Form convergence preserves this fixed margin even if the crossing estimate attains equality; no uniform positive margin over all carriers is needed.
 
-For the corresponding floor on the entire eleven-sector space, a sufficient remaining obligation is to certify every complete matching block with $1121\le p\le149999$ by proving $L_p/2-\|V^{pp}\|>149240179/125000000$. These $148879$ positive blocks remain unresolved. Nine-sector certificates cannot replace these enlarged blocks. The other $1013$ phase sectors, the full continuous tail and the finite-rank-corrected $17/2$ Schur gap remain unresolved. These finite-band results are manual integer-certificate arguments, not Lean verification.
+For the corresponding floor on the entire eleven-sector space, a sufficient remaining obligation is to certify every complete matching block with $1137\le p\le149999$ by proving $L_p/2-\|V^{pp}\|>149240179/125000000$. These $148863$ positive blocks remain unresolved. Nine-sector certificates cannot replace these enlarged blocks. The other $1013$ phase sectors, the full continuous tail and the finite-rank-corrected $17/2$ Schur gap remain unresolved. These finite-band results are manual integer-certificate arguments, not Lean verification.
 
 All results above are manual derivations (`ARGUED`). The reference baseline remains the $76{,}149$-line compact Dirichlet GRH proof (November 25, 2026) and the [Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). Classical RH and Dirichlet GRH have existing frozen Lean proofs; general Dedekind, Hecke and Artin GRH, zero simplicity and an independent complete human-readable proof retain their separate outstanding obligations.
