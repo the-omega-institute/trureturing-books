@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "fc650eb0af590ca8933a09cc862f9c5b1a59dc7d",
-  "pinned_at": "2026-12-07T15:16:38Z",
+  "commit": "8e80243f923489246f491ab346ed5ca74c12839c",
+  "pinned_at": "2026-12-07T15:59:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20087,6 +20087,19 @@
       "statement_id": "sha256:4b080ecfc2235c6c7f5d8af5ae6d8fd9f250f4739e68f9e190f7d7fae012abb8",
       "line": 938,
       "signature": "theorem exists_coupling_iff_cuts (P R Q : StdSimplex ℝ (Fin 4)) : (∃ m, HasMarginals P.weights R.weights m ∧ ∀ k, xorWeight m k = Q.weights k) ↔ ∀ k : Fin 4, k ≠ 0 → let s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingXorDrift.xor_lift_drift_spec": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingXorDrift",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingXorDrift.xor_lift_drift_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:5b3068b8c704e77ee4540afc03620935cc10925f9a0f96b2dc88834fa71dfd44",
+      "line": 106,
+      "signature": "theorem xor_lift_drift_spec (s t : ℝ) (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) : let distance",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
