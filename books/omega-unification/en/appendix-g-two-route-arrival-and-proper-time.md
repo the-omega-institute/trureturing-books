@@ -537,6 +537,121 @@ Compute $\overline G$ from the calibrated band law. The random part of each stat
 
 Given the computed probability $p=(1+F(\gamma)/(Cz))/2$, fresh uniform choices among 64 addresses can supply the sign. Read each address as a base-64 digit and compare against the digits of $p$, stopping at the first unequal digit. Agreement through $d$ digits has probability $64^{-d}$, giving mean address use $64/63$. Truncation at $\lceil\log_{64}(C_0/z)\rceil$ digits biases the probability by at most $z/C_0$, hence the residual comparison by $O(z^2/C_0)$. A sufficiently large fixed $C_0$ preserves the trial bound. This step uses independent uniform addresses and takes the computed $p$ as input.
 
+#### Trial cost with a restricted label alphabet {#ou-waist-split-prime-kink-label-trials}
+
+Keep the calibrated zero law and prior offset interval. Put $Y=\min(H,h^{-1})\to\infty$ and $Q_h=h^4Y^3\log Y$, and let $B$ be the half-width of the offset interval. Each fresh zero gives one route bit and at most one of $M$ height labels under scheduled encoding. For $M\ge2$, the number of trials at a fixed worst-case error target has order
+
+$$
+\Theta\!\left(Q_h^{-1}\left[1+\frac{BY}{M-1}\right]\right).
+$$
+
+The constants are uniform over a bounded range of offset half-widths. A single fixed delay attains this order, and the lower bound also covers multiple delays scheduled in advance. The encoder uses the registered label-conditional law and the fixed probability margin. With $M=1$ at a single fixed delay and an unknown baseline allowed to vary near a fixed interior value, only the marginal bit remains. The route's change in its mean tends to zero, so an admissible change of baseline can absorb it exactly.
+
+For the lower bound, match baseline and gain between the routes. Let $w_\gamma$ be the truncated inverse-square height mass and $d_\gamma=1-\cos(h\gamma)$. Under any label rule put $\mu_{\gamma,k}=w_\gamma\Pr(k\mid\gamma)$ and $p_k=\sum_\gamma\mu_{\gamma,k}$. Group $x_{n,k}=\sum_{\gamma\in[n,n+1)}\mu_{\gamma,k}d_\gamma$ into unit height intervals. The unit interval count is $O(\log(2+n))$, so
+
+$$
+\sup_n\sum_{\gamma\in[n,n+1)}w_\gamma d_\gamma^2=O(h^4Y^2\log Y),
+\qquad \sum_n x_{n,k}^2=O(p_k h^4Y^2\log Y).
+$$
+
+The first inequality uses $d_\gamma^2=O(h^4\gamma^4)$ below $Y$ and $d_\gamma\le2$ in the possible tail above $Y=h^{-1}$. Cauchy–Schwarz on each unit interval gives the second inequality.
+
+For $B>0$, average over the offset interval using a nonnegative smooth majorant scaled to width $B$, with the integral divided by $B$. Its Fourier kernel has magnitude at most $C/(1+B^2|\gamma-\gamma'|^2)$. For heights in unit intervals $n,m$, bound it by $C/[1+B^2(|n-m|-1)_+^2]$. This discrete kernel has absolute sum $O(1+B^{-1})$. The $\ell^2$ convolution inequality bounds the averaged square of each unnormalized label signal by $O((1+B^{-1})\sum_n x_{n,k}^2)$. A change of scheduled delay multiplies the Fourier kernel by a unit phase. Dividing by $p_k$ and summing gives per-trial KL divergence averaged over the offset at most $C Q_h M/(BY)$, absorbing the fixed upper bound on $B$ into the constant. The full-height bound is also $O(Q_h)$ pointwise. For scheduled encoders, sum over trials before averaging. Some common offset then gives total divergence at most $C NQ_h\min(1,M/(BY))$ at trial count $N$. The fixed error criterion gives the lower bound. At $B=0$ use the pointwise bound.
+
+For the upper bound, start with the single-delay construction using at most $K=O(1+BY)$ labels. At each scheduled stage partition its labels into $L=\lceil K/(M-1)\rceil$ groups. One round uses one fresh zero for each group. Report its index inside the current group if the true label belongs to that group, and report erasure otherwise. For any single-trial score $f(k,D)$ in the original procedure, sum the retained scores over the round. Its expectation is $\mathbb E f$, and independence across groups bounds its variance by $\mathbb E f^2$. Apply concentration to the individual group contributions. For within-band comparisons, normalize by the known band mass and retain the variance scale of the squared-residual test. The same rotation also gives the low-height calibration scores. Thus the number of rounds per stage has the order of the original trial budget, with $L$ measurements per round.
+
+Discard the route bit at erasures. The KL divergence of a full round then equals the divergence of one full-label trial. Erasure has the same probability on either route, and each group's divergence is the mass-weighted sum of the conditional binary divergences for its retained labels. The groups cover each original label once and the divergences add by independence.
+
+#### Two scheduled labels with feedback in the delay setting {#ou-waist-split-prime-kink-feedback-delay}
+
+Two labels attain the full-height cost $O(Q_h^{-1})$ if a stage may set its delay from the preceding public records. Keep enough scan margin for $s=d-\widehat b$ with $\widehat b$ clipped to the offset prior. The height encoders are scheduled by stage. They use the true height and the current group in the deterministic rotation.
+
+After localizing the offset to $r/U_{\rm old}$, set the delay to $d-\widehat b$. On the next band $(U/2,U]$, use a fine grid of $d\gamma\bmod 2\pi$ and height bins of width $\delta\min(U,U_{\rm old})$ for small fixed $r,\delta>0$. This requires $O(1+U/U_{\rm old})$ labels before rotation. The candidate offset grid has spacing $c/U$ and the same order of size. For $U|b-t|\ge r$, the unbinned squared mean difference after division by the common gain squared is
+
+$$
+\tfrac12\mathbb E(c_j-c_{j'})^2
++\mathbb E\!\left[c_jc_{j'}(1-\cos(\gamma(b-t)))\right]+o(1),
+$$
+
+where the expectations are conditional on the band and $c_j=\cos(jh\gamma)$. Both effective frequencies stay in a fixed neighborhood of $\log2$. The doubled-frequency and sum-frequency terms tend to zero by the uniform Landau bound. For the difference frequency, partial summation with the RH short-interval count gives uniform $O(1/\log\log U)$ error because $|b-t|$ is bounded. The main density gives a fixed positive lower bound to the average of $1-\cos(\gamma(b-t))$ when $U|b-t|\ge r$. Its rescaled integral is positive on compact nonzero frequency ranges and tends to one at infinity. Also $c_j,c_{j'}\ge\cos1$. Thus the separation is bounded below. Within a label the effective phases and scaled heights vary by $O(\delta)$, so fine fixed cells retain the separation. Two-label rotation with Bernstein comparisons localizes the offset to $r/U$ at failure probability $\varepsilon$ with
+
+$$
+O\!\left(\frac{U}{\log U}(1+U/U_{\rm old})
+\big[\log(2+U/U_{\rm old})+\log(1/\varepsilon)\big]\right)
+$$
+
+trials. Take $c$ sufficiently small so the nearest candidate with the true route is within the required comparison margin.
+
+Choose $L=\lceil\log_2\log Y\rceil$. From a sufficiently large fixed $U_0$, prearrange $U_i$ by $U_i^2/U_{i-1}=Y/4^{L-i}$ for $1\le i\le L$. For $d_i=\log(Y/U_i)$ the recurrence is $d_i=(d_{i-1}+(L-i)\log4)/2$. It gives $U_L\asymp Y$, $\log U_i\asymp\log Y$ for $i\ge1$, and $\log(U_i/U_{i-1})\le 2^{-i}\log Y+O(L-i+1)$. Allocate step $i$ a failure probability proportional to $2^{-(L-i)}$. The trial count through localization is at most
+
+$$
+O\!\left(\frac{Y}{\log Y}
+\sum_{k=0}^{L-1}4^{-k}\big[2^{k-L}\log Y+k+1\big]\right)
+=O(Y/\log Y).
+$$
+
+The $O(a_h^{-2}+\log Y)$ coarse trials also give the required baseline and gain accuracy. After one final retuning, use the fixed code for the $Y$ band. Final refinement and classification take place in analysis. This gives $O(Q_h^{-1})$ trials with $O(\log\log Y)$ feedback changes of delay. The per-trial conditional KL bound with the full height record gives the matching trial lower bound.
+
+#### Trial cost of a prescribed offset accuracy {#ou-waist-split-prime-kink-offset-calibration-cost}
+
+Use a calibrated unsplit comparison with mean $a+g\cos(\gamma(s+b))$ for offset calibration. Keep the unknown baseline, positive lower gain bound and probability margin. The target is an offset estimate with absolute error at most $u$ at a fixed success probability above one half. Suppose $B\ge4u$, and let $U=\min(H,1/u)\to\infty$. With at most $M\ge2$ labels per trial and all settings and encoders scheduled in advance, the trial cost is
+
+$$
+\Theta\!\left(\frac{1+BU/(M-1)}{u^2 U\log U}\right).
+$$
+
+For the lower bound compare offsets separated by $3u$. The mean difference at height $\gamma$ is bounded by $C\min(u\gamma,1)$. Its squared inverse-square-weighted mass in any unit interval is at most $C u^2\log U$. The same convolution calculation bounds the averaged per-trial KL divergence by $C u^2\log U\min(U,M/B)$, with the $U$ bound supplied by the full height record. Average over the portion of the prior admitting both offsets, whose length is comparable to $B$. The error intervals of radius $u$ are disjoint, so estimation requires the corresponding two-point testing cost.
+
+For the upper bound use the scheduled phase and height labels and group rotation. Estimate baseline and gain from fixed low heights to a sufficiently small fixed multiple of $uU$ in $O((uU)^{-2})$ trials. Double the height scale up to $U$ to localize within $O(1/U)$ using $O(U/\log U)$ draws with the full label budget. In the final band, halve the dimensionless error with squared-residual comparisons until it is a small fixed multiple of $uU$. Local signed phase differences give squared separation $c(U|b-t|)^2$. With geometric failure budgets, these stages take $O((u^2 U\log U)^{-1})$ fresh zeros. The scheduled codes use at most $O(1+BU)$ full labels, so rotation adds the factor $O(1+BU/(M-1))$. One fixed delay suffices.
+
+#### Limiting error probabilities with the full height record {#ou-waist-split-prime-kink-full-height-risk}
+
+In the two-point experiment with calibrated baseline, gain and offset, put $\beta=s+b>0$ and $Z=\sum_{\gamma>0}m_\gamma/\gamma^2$. The unsplit bit has success probability $p_0(\theta)=(1+a+g\cos\theta)/2$ and the split bit has $p_1(t,\theta)=(1+a+g\cos t\cos\theta)/2$ at $t=h\gamma$ and $\theta=\beta\gamma\bmod2\pi$. Both probabilities have a fixed margin. The formulas below are for the minimum equal-prior error.
+
+For $Hh\to0$, $H\to\infty$ and $Nh^4H^3\log H\to\lambda>0$, the error tends to $\Phi(-\sqrt{\lambda J}/2)$ with $\Phi$ the standard normal distribution function and
+
+$$
+J=\frac{g^2}{96\pi Z}\int_0^{2\pi}
+\frac{\cos^2\theta}{p_0(\theta)(1-p_0(\theta))}\,\frac{d\theta}{2\pi}.
+$$
+
+The change in success probability is $-g h^2\gamma^2\cos\theta/4$ up to a uniform higher-order term. The single-trial $\chi^2$ information divided by $h^4H^3\log H$ therefore tends to $J$. The fixed-frequency Landau sums give phase equidistribution and partial summation gives $\sum_{\gamma\le H}m_\gamma\gamma^2\sim H^3\log H/(6\pi)$. Under the unsplit law the mean and variance of the log likelihood ratio are $-1/2$ and one times this information up to relative $o(1)$. Its uniform magnitude is $O((hH)^2)=o(1)$. The triangular-array central limit theorem gives a normal limit with mean $-\lambda J/2$ and variance $\lambda J$ for the total log likelihood. Taking the expectation of $\tfrac12\min(1,e^x)$ gives the stated error.
+
+For $Hh\to R\in(0,\infty]$ and $Nh\log(1/h)\to\lambda>0$, let $\mathcal L$ be the following Poisson sum. Use intensity
+
+$$
+\frac{\lambda}{2\pi Z}\frac{dt}{t^2}\frac{d\theta}{2\pi}
+$$
+
+on $(0,R]\times[0,2\pi)$. Independently attach a bit with success probability $p_0(\theta)$ to each point and add its Bernoulli log likelihood $\log(P_1(D\mid t,\theta)/P_0(D\mid\theta))$ to $\mathcal L$. The error tends to $\tfrac12\mathbb E[\min(1,e^{\mathcal L})]$. On compact positive $t$ intervals the zero count and fixed-frequency Landau sums give the intensity above. Independent rare draws then converge to the marked Poisson process. The log likelihood has magnitude $O(t^2)$ near zero, so the expected contribution for $t<\epsilon$ is $O(\epsilon)$. The probability margin bounds the log likelihood at high heights, whose expected contribution above $t=K$ is $O(1/K)$. These bounds remove both truncations and permit passage to the limit for the bounded continuous error function.
+
+#### Gaussian crossover and sharp Poisson error asymptotics {#ou-waist-split-prime-kink-poisson-risk}
+
+Under the unsplit route, the Poisson log likelihood has moment generating function $\mathbb E_0e^{z\mathcal L}=\exp(\lambda K_R(z))$. With $p=p_0(\theta)$ and $q=p_1(t,\theta)$,
+
+$$
+K_R(z)=\frac1{2\pi Z}\int_0^R\int_0^{2\pi}
+\left[p^{1-z}q^z+(1-p)^{1-z}(1-q)^z-1\right]\frac{d\theta}{2\pi}\frac{dt}{t^2}.
+$$
+
+Uniformly on compact sets of complex $z$, expansion in $q-p$ cancels the linear term and gives the quadratic term $z(z-1)(q-p)^2/[2p(1-p)]$. Since $q-p=-g t^2\cos\theta/4+O(t^4)$, integration gives
+
+$$
+K_R(z)=\tfrac12 J R^3 z(z-1)+O(R^5).
+$$
+
+Take the Poisson limit first, then let $R\downarrow0$ with $\lambda R^3\to\kappa>0$. The log likelihood converges to a normal variable of mean $-\kappa J/2$ and variance $\kappa J$. When $\lambda R^3$ ranges in a positive compact interval, the Poisson equal-prior error differs from $\Phi(-\sqrt{\lambda R^3J}/2)$ by $O(R^2)$. The integral of the third absolute jump moment is $O(\lambda R^5)$, and the mean and variance differ from their normal approximations by $O(\lambda R^5)$. Split the truncated process into independent increments of vanishing intensities to apply Berry–Esseen, then remove the truncation using absolute integrability of the small jumps. The resulting distribution function error is $O(R^2)$. The bounded monotone function $\min(1,e^x)$ preserves that error bound.
+
+Fix $R>0$, allowing $R=\infty$. The real function $K_R$ is strictly convex with $K_R(0)=K_R(1)=0$. Its derivatives at zero and one are strictly negative and strictly positive respectively, by the two directions of Bernoulli divergence. Write $z_*\in(0,1)$ for its unique minimum point, $C_R=-K_R(z_*)$ and $v_R=K_R''(z_*)>0$. The minimum equal-prior error $E_R(\lambda)$ in the Poisson experiment satisfies
+
+$$
+E_R(\lambda)\sim
+\frac{z_*^{-1}+(1-z_*)^{-1}}{2\sqrt{2\pi\lambda v_R}}\,
+e^{-\lambda C_R}
+$$
+
+as $\lambda\to\infty$. Tilt by density $e^{z_*\mathcal L-\lambda K_R(z_*)}$. Under this law the log likelihood is centered. The real characteristic exponent per unit $\lambda$ is $-v_Ru^2/2+O(u^4)$ near zero and is bounded strictly below zero on compact nonzero frequency intervals. For large $|u|$, use $t\in[c|u|^{-1/2},2c|u|^{-1/2}]$, $\cos\theta\ge1/2$ and a successful bit. For small fixed $c>0$, $|u\log(q/p)|$ then lies in a fixed interval separated from zero and $2\pi$. The intensity of that height band has order $\sqrt{|u|}$, giving real exponent at most $-c'\sqrt{|u|}$. For the scaled variable $\mathcal L/\sqrt{\lambda}$, the low-frequency bound for the original variable gives an integrable Gaussian bound. The intermediate frequency integral is $O(\sqrt{\lambda}e^{-c_0\lambda})$. The large-frequency integral tends to zero by the bound $e^{-c'\lambda\sqrt{|u|}}$ and the change of variable for scaling. The scaled characteristic functions therefore converge in $L^1$. Fourier inversion gives uniform convergence of the tilted density to the normal density of variance $v_R$. Undoing the tilt weights the error integral by $e^{-z_*x}$ for $x\ge0$ and $e^{(1-z_*)x}$ for $x<0$. Their integrals are $1/z_*$ and $1/(1-z_*)$. The expansion at small $R$ also gives $z_*=1/2+O(R^2)$ and $C_R=J R^3/8+O(R^5)$.
+
 ## Recording order in gate addresses and signed spin
 
 <a id="mirror-arc-clock-schedule-hexagram-parity"></a>

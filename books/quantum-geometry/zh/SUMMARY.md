@@ -169,6 +169,7 @@
   - [32.7 无无穷·无超越数的有限有理数学（Math_Ω）：齐次射影闭环、凯莱有理旋转与无极限二阶射流微积分](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md)
   - [32.8 Lean 4 零公理形式化基座（OmegaMath）：纯 CIC 内核、规范整数三元载体与单向阴影函子](ch39-s36-lean4-zero-axiom-omega-math-architecture.md)
   - [32.9 为什么空间唯一锁定为三维？闭合克莱因 64 空间（Klein64）的同维场自闭合、正八面体碎裂禁律与零信息泄漏唯一性定理](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md)
+  - [32.10 从 2x² = 1 到 3x² = 1 与 3x³ = 1：维数—阶数退化拆解、有理三立方素数补缺、ℚ[x]/(3x³ − 1) 夸克禁闭与无负号涌现洛伦兹光锥](ch32-s10-cubic-ternary-norm-3x3-confinement-and-lorentz-cone.md)
 - [第三十三章 万力归弧与极小圆弧场大统一（AF-GUT）：点体八度、陪集破缺、比较主频引力与观测切面宇宙学](ch33-unified-arc-forces-and-af-gut.md)
   - [33.1 点体同源的八度螺旋与粒子即场：从 `1—3—3—1` 霍奇归零到跨层级重整化](ch34-s13-point-volume-octave.md)
   - [33.2 空间路径积分生时与洛伦兹负号（$\mathbf{I}_3^2 = -1$）及标准模型“点·线·面·体”跨层八度](ch34-s14-lorentz-and-standard-model-octave.md)

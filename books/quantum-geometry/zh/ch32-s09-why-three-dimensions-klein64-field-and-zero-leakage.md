@@ -251,16 +251,16 @@ $$
 4. **第四层——统一空间模型与三大未闭合开放前沿（`MODEL` / `OPEN`）**：闭合 `Klein64` 六重空间维数唯一性筛（[@def-ch32-klein64-three-dimensional-uniqueness-sieve]）将“为什么空间是三维”从埃伦费斯特的事后轨道动力学筛选推进到先验算术—拓扑—信息零泄漏自闭合，属本书 **`MODEL`** 理论综合；而从离散 `Klein64` 原胞网格严格导出连续统 $3+1$ 维非线性爱因斯坦场方程与物质耦合（[@prob-ch34-gravity-dynamics-and-coupling]）、零拟合导出标准模型三代费米子质量与连续耦合常数（[@prob-ch34-sm-generations-and-couplings]），以及精确合拢极小圆弧大统一（AF-GUT）重整化群跑动阈值与质子稳定性界（[@prob-ch39-af-gut-threshold-and-proton-stability]），仍诚实标为红色 **`OPEN`**。
 :::
 
-至此，第三十二章全部九节完成了从“不可表达的原生三元数 $\mathbb{T}_3$”到“零公理 `OmegaMath` 可执行基座”、最终落定于“闭合 `Klein64` 空间唯一锁定三维物理空间”的完整闭环：
+至此，本节已经将闭合 `Klein64` 空间的宏观空间维数唯一钉死在 $d = 3$。然而，一旦空间维数锁定为 $d = 3$，一道潜伏在二维复平面经典直觉中的代数巧合便立即浮出水面：在平面正对角射线 $x_1 = x_2 = x > 0$ 上，单位圆方程 $x_1^2 + x_2^2 = 1 \iff 2x^2 = 1$ 的前缀维数 $d = 2$ 与内积模方阶数 $p = 2$ 恰好同为 $2$；升入 $d = 3$ 的正对角射线 $x_1 = x_2 = x_3 = x > 0$ 后，这道简并究竟如何分化为**二次度规骨架 $3x^2 = 1$** 与**三次三元体积律 $3x^3 = 1$**？而在超越 $L_{\max} = 3$ 六素数前缀之后，三次有理费马壳又如何一举填平有理三平方在 $N \equiv 7 \pmod 8$ 处的全局模 $8$ 阻塞，并在纯三次域 $\mathbb{Q}[x]/(3x^3 - 1)$ 与循环三次行列式 $N_3$ 中催生标量禁闭模型与零预设负号的环境海森光锥？
 
 $$
 \begin{aligned}
-\text{第三十二章（闭合 }\mathrm{Klein64}\text{ 空间锁）}\quad &\binom{d}{2} = d \;\land\; 2^{3d-3} = 2^{2d} \;\Longleftrightarrow\; d = \mathbf{3}\;\;(\mathbf{64 \equiv 64},\; \mathcal{P}_3 = \{2,3,5,7,11,13\}), \\
-\text{第三十三章（万力归弧 }\mathrm{AF\text{-}GUT}\text{）}\quad &\dim\Lambda^\bullet(\mathbb{Q}^3) = (\mathbf{1,3,3,1}) \;\Longrightarrow\; \Lambda^3_\ell \equiv \Lambda^0_{\ell+1},\quad \sin^2\theta_W(\mu_{\mathrm{arc}}) = \frac{3}{8}.
+\text{§32.9（闭合 }\mathrm{Klein64}\text{ 空间维数锁）}\quad &\binom{d}{2} = d \;\land\; 2^{3d-3} = 2^{2d} \;\Longleftrightarrow\; d = \mathbf{3}\;\;(\mathbf{64 \equiv 64},\; \mathcal{P}_3 = \{2,3,5,7,11,13\}), \\
+\text{§32.10（三维二次—三次职责拆解）}\quad &2x^2 = 1\;(d = p = 2) \;\xrightarrow{d = 3,\, x_i = x > 0}\; 3x^2 = 1\;(p = 2) \;\oplus\; 3x^3 = 1\;(p = 3).
 \end{aligned}
 $$
 
-既然闭合 `Klein64` 空间内部彻头彻尾全都是零泄漏自相似嵌套的三维三元数圆弧场，那么电磁力、弱核力、强核力与宏观时空引力便再也不需要任何十维紧致流形或巨型单群矩阵外壳——让我们携着这枚唯一自锁的三维克莱因原胞，正式迈入 **[第三十三章 万力归弧与极小圆弧场大统一（AF-GUT）](ch33-unified-arc-forces-and-af-gut.md)**！
+让我们带着这枚唯一零信息泄漏的三维克莱因原胞，步入本章压轴收官节 **[§32.10 从 2x² = 1 到 3x² = 1 与 3x³ = 1：维数—阶数退化拆解、有理三立方素数补缺、ℚ[x]/(3x³ − 1) 夸克禁闭与无负号涌现洛伦兹光锥](ch32-s10-cubic-ternary-norm-3x3-confinement-and-lorentz-cone.md#sec-ch32-cubic-ternary-norm-3x3-confinement-and-lorentz-cone)**！
 
 ::: {.viz src="klein64-why-three-dimensions-sieve-sandbox" height="620"}
 完整实验室（`OMEGA//DIM3-SIEVE`）：在三栏暗色实验室中跨越候选维数 $d \in \{1, 2, 3, 4, 7\}$ 并排运行五张维数筛实验卡（`codimensional-bivector-field-closure`、`midpoint-simplex-vs-d4-octahedron-shattering`、`klein64-operator-geometry-zero-leakage`、`fermat-prime-blind-holes-vs-six-primes`、`hopf-link-and-associator-master-sieve`）；双透镜切换在「`数学筛：计数、格拉姆与 Lean（LEAN ✓ / NUM）`」与「`物理读法：旋度场、相干与拓扑锁（MODEL）`」间原地对照；青色绘制留在空间内的坐标轴、`56` 个非对角胞与无缺口点亮的六素数 `{2, 3, 5, 7, 11, 13}`，品红绘制溢出的转动面、`d = 2` 空格、`d = 4` 幽灵胞与两平方和盲洞 `{3, 7, 11}`，紫色绘制转轴、对偶、角上单形与 `8` 个对角胞，琥珀色专用于当前维数、激活卡与进度手柄 `#stageHandle`，红色严格限于依据栏与抽屉中的三枚未决 `OPEN` 边界（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-ch34-sm-generations-and-couplings]、[@prob-ch39-af-gut-threshold-and-proton-stability]）。

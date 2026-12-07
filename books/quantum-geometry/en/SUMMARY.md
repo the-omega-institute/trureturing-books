@@ -169,6 +169,7 @@
   - [32.7 Infinity-Free and Transcendental-Free Finite Rational Mathematics (Math_Ω): Homogeneous Projective Closure, Rational Cayley Rotations, and Limit-Free Second-Order Jet Calculus](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md)
   - [32.8 Zero-Axiom Lean 4 Formalization Architecture (OmegaMath): Pure CIC Kernel, Canonical Integer Projective Ternions, and One-Way Shadow Functor](ch39-s36-lean4-zero-axiom-omega-math-architecture.md)
   - [32.9 Why Space Is Uniquely Three-Dimensional: Co-Dimensional Field Self-Closure, the d = 4 Octahedral Core-Shattering Obstruction, and Zero-Leakage Uniqueness in Klein64](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md)
+  - [32.10 From 2x² = 1 to 3x² = 1 and 3x³ = 1: Splitting the Dimension–Degree Degeneracy, Rational Three-Cube Prime Completion, ℚ[x]/(3x³ − 1) Quark Confinement, and Sign-Free Emergent Lorentzian Cones](ch32-s10-cubic-ternary-norm-3x3-confinement-and-lorentz-cone.md)
 - [Chapter 33 All Forces in One Arc and Minimal Circular-Arc Grand Unification (AF-GUT): The Point–Volume Octave, Coset Breaking, Master-Clock Gravity, and Observer-Slice Cosmology](ch33-unified-arc-forces-and-af-gut.md)
   - [33.1 The Point–Volume Octave Helix and Particle-as-Field: From `1—3—3—1` Hodge Reset to Cross-Level Renormalization](ch34-s13-point-volume-octave.md)
   - [33.2 Spatial Path-Integral Emergence of Time, the Lorentz Minus Sign ($\mathbf{I}_3^2 = -1$), and the Standard Model Point–Line–Surface–Volume Octave](ch34-s14-lorentz-and-standard-model-octave.md)
