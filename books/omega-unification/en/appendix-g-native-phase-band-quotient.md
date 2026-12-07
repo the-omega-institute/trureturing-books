@@ -502,3 +502,87 @@ same assertion holds. The normalization by $S(X)$ is a
 common positive factor. Thus all the required annihilator
 equations hold for the resulting physical $\vartheta_X$,
 giving exact polynomial compatibility at these widths.
+
+## Sharp recovery near a blind observer plane
+
+Treat $\gamma_0$ as a variable, with $0<\gamma_0\le1/4$, and
+allow all frames with $\gamma\in[\gamma_0,1/2]$. In the fixed-band
+deterministic recovery problem on the radius-$d$ offset box, the
+minimax error has the following uniform upper bound:
+$$
+ O\!\left(
+ d\min\left\{1,\ \xi
+  \left(\frac{1}{\gamma_0 B_X\beta_X}
+       +\frac{1}{\gamma_0^2\delta_X}\right)
+ \right\}\right).
+$$
+The same construction gives the bound without the outer cap on
+the full legal box, with $d/(\gamma_0^2\delta_X)$ in the second
+summand replaced by $D/(\gamma_0^2\delta_X)$ for the true
+$D=\max_i|d_i|$. On informative bands where both $\beta_X$ and
+$\delta_X$ are bounded below, the radius-$d$ minimax error is
+$$
+ \Theta\!\left(
+ d\min\left\{1,\ \xi
+  \left(\frac{1}{\gamma_0 B_X}+\frac{1}{\gamma_0^2}\right)
+ \right\}\right).
+$$
+The constants are uniform in $\gamma_0$ for sufficiently large
+$X$ with $k$ fixed. The lower bound allows adaptive width queries
+within the band. The lower-bound pair for normal calibration uses
+only frames with $\gamma\in[\gamma_0,2\gamma_0]$.
+
+For the upper bound, repeat the $k+1$-node reconstruction to get
+errors $O(\xi/\delta_X)$ in $a$ and $O(d\xi/(B_X\beta_X))$ in
+every $z_i=d_i m_E$. Project the $a$ estimate to the disk on which
+$\gamma(a)\ge\gamma_0$. The projection preserves the stated order
+of the $a$ error. Write $\widehat a,\widehat\gamma$ for the fitted
+projection and its associated magnitude. The operator norm of
+$T_{\widehat a}$ is at most $1/\gamma_0$. For its action on the
+true $m_E$, write $f(s)=1/[s(1+s)]$ and split
+$$
+ T_{\widehat a}-T_a
+ = f(\widehat\gamma)(\widehat a\widehat a^{\mathsf T}-aa^{\mathsf T})
+  +[f(\widehat\gamma)-f(\gamma)]aa^{\mathsf T}.
+$$
+The first term on $m_E$ is bounded by
+$2\|\widehat a-a\|/\gamma_0$. In the second use
+$|a\cdot m_E|\le\gamma$ and
+$|f(s)-f(t)|\le 2|s-t|/(st)$, obtained by writing
+$f(s)=1/s-1/(1+s)$. Its action is thus bounded by a constant
+times $|\widehat\gamma-\gamma|/\widehat\gamma$. Finally
+$|\widehat\gamma-\gamma|\le
+2\|\widehat a-a\|/(\widehat\gamma+\gamma)$. Combining gives
+$\|(T_{\widehat a}-T_a)m_E\|\lesssim
+\|\widehat a-a\|/\gamma_0^2$. Thus the transformed vectors
+approximate $d_iT_a m_E$ to within
+$O(d\xi/(\gamma_0 B_X\beta_X)+D\xi/(\gamma_0^2\delta_X))$.
+The largest-vector argument recovers all scalars up to one common
+sign. The zero estimator supplies the cap on the radius-$d$ box.
+
+For the first lower bound choose an in-plane unit vector $e$ and
+one fixed frame whose projections are
+$a=\sqrt{1-\gamma_0^2}\,e$ and $m_E=\gamma_0 e$. This comes from
+orthonormal vectors $n=\sqrt{1-\gamma_0^2}\,e+\gamma_0 e_\perp$
+and $m=\gamma_0 e-\sqrt{1-\gamma_0^2}\,e_\perp$, where $e_\perp$
+is a unit normal to the plane. Use zero offsets in one model
+and the offsets of $p=s$ in the other. Here $\mathcal L_X(1)=1$
+so the radius of the second vector is exactly $sd$ for
+$0\le s\le1$. The two conditional mean functions differ
+uniformly by $O(\gamma_0 B_Xs)$ because the known multipliers
+have a positive lower bound. The common midpoint response gives
+error $\gtrsim d\min(1,\xi/(\gamma_0 B_X))$.
+
+For the second lower bound use the same construction of $n,m$
+with magnitudes $\gamma_0$ and $(1+h)\gamma_0$, $0\le h\le1$.
+Choose the polynomials $p=1$ and $p=1/(1+h)$ so that the products
+$p\,m_E$ agree at all widths. The planar mean difference comes
+from $H_X(a_1-a_0)$ alone after multiplication, and
+$\|a_1-a_0\|\lesssim h\gamma_0^2$ because both magnitudes are at
+most $1/2$. The radii of the two signed offset vectors are
+$d$ and $d/(1+h)$. Their distance modulo overall sign is
+$dh/(1+h)$. Again use common midpoint responses, now with
+$h$ of order $\min(1,\xi/\gamma_0^2)$. The maximum of the two
+lower orders is comparable to the capped sum. On informative
+bands the upper denominators add only fixed constants, proving
+the stated order.
