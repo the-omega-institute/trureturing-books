@@ -1,6 +1,6 @@
 # Angle dependence at the fifth-root saturation radius {#ou-native-endpoint-angle-transition}
 
-When the resolvent minimum aligns with the band endpoint in the two-target model, how does recovery at the fixed noise radius $E=B^{4/3}$ depend on the angle between the observation planes? We prove that the risk is uniformly comparable to $d\max\{\rho^{2/9},s_\theta^{1/5}\}$, where $\rho=g^3/B$. The angular contribution $ds_\theta^{1/5}$ meets the cubic contribution $d\rho^{2/9}$ at $s_\theta=\rho^{10/9}$.
+When the resolvent minimum aligns with the band endpoint in the two-target model, how does recovery at the fixed noise radius $E=B^{4/3}$ depend on the angle between the observation planes? We prove that the risk is uniformly comparable to $d\max\{\rho^{2/9},s_\theta^{1/5}\}$, where $\rho=g^3/B$. The angular contribution $ds_\theta^{1/5}$ meets the cubic contribution $d\rho^{2/9}$ at $s_\theta=\rho^{10/9}$. The [all-radius result](#ou-native-aligned-endpoint-all-noise) then determines recovery at every noise radius under $a_X\le C_a\rho^2$.
 
 Keep the [two-target deterministic model](appendix-g-native-width-band-endpoint.md#ou-native-two-width-rate), the [finite-scale endpoint geometry](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-low-noise) and the legal radius $d$ from the endpoint appendix. The argument below is a written derivation. It retains the actual $H_X,M_X$ and target weights throughout, without replacing them by the limiting resolvent.
 
@@ -524,6 +524,243 @@ All three constructions use the same previously issued first reply. After the se
 
 Every deterministic two-query strategy therefore has a common complete record forcing error at least $cdz/B=cds^{1/5}$ under one model. This uses the residue factor $d/(2B)$ and half the two-model distance modulo sign. Combining this with the cubic lower bound and $s\ge1/4$ proves the uniform lower bound for all positive angles. At $s=\rho^{10/9}$ both branches equal $d\rho^{2/9}$, and at the endpoint $s=1$ the order is $d$.
 
+## All angles and all noise radii at an aligned endpoint {#ou-native-aligned-endpoint-all-noise}
+
+Keep the model, legal radius $d$ and [finite geometry](#ou-native-endpoint-angle-geometry), with the actual minimum satisfying $r_*=1$, hence $D=w=g$. Fix $C_a>0$. For sufficiently small $\rho_0>0$, assume
+
+$$
+0<\rho=\frac{g^3}{B}\le\rho_0,\qquad
+a_X=\frac Bg\le C_a\rho^2.
+$$
+
+The second condition is equivalent to $B^3\le C_a g^7$. In this section $E\ge0$ is arbitrary, $0<s=s_\theta\le1$ and $\xi=sE$. The deterministic risk with at most two adaptive paired queries has the following sharp order.
+
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E)\asymp
+\begin{cases}
+0,&E=0,\\[2pt]
+d\sqrt{gE}/B,&0<E\le gB^2,\\[2pt]
+\displaystyle\frac dB\min\left\{B,\max\left\{(Bg^2E)^{1/3},(BsE^3)^{1/5}\right\}\right\},&E\ge gB^2.
+\end{cases}
+$$
+
+At $E=0$ the equality is exact. All errors are measured modulo one common sign. The comparison constants and $\rho_0$ depend only on the fixed geometric constants and $C_a$, uniformly in the qualifying gap, legal radius, angle and noise radius. The [fixed-radius theorem](#ou-native-endpoint-angle-rate) also applies under its hypothesis $a_X\le C_a\rho^{10/9}$.
+
+### Adaptive upper bound at variable radius
+
+Exact recovery and the range $0<E\le gB^2$ follow from the [endpoint low-noise theorem](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-low-noise). For $E\ge gB^2$, write
+
+$$
+C_E=(Bg^2E)^{1/3},\qquad F_E=(BsE^3)^{1/5},\qquad
+Z=\max\{C_E,F_E\},\qquad E_c=\frac{B^2}{g^2}=a_X^2.
+$$
+
+If $Z\ge B$, the zero estimator has error at most $d$. Suppose $Z<B$, so $E<E_c$. Put $E_t=\sqrt B\,g^{5/2}$. The identities
+
+$$
+\frac{E_t}{gB^2}=a_X^{-3/2}>1,\qquad
+\frac{E_t}{B}=g\sqrt\rho<1,\qquad
+\frac{E_t}{E_c}=\rho^{3/2}<1
+$$
+
+show that the [angle-uniform cubic window](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-cubic-window) covers $gB^2\le E\le E_t$. There $F_E\le C_E$, since $s\le1$. This gives the upper bound on that closed interval.
+
+For $E>E_t$, set $S=E/Z$ and $u=\max\{s,\rho^2\}$. The scale hypothesis gives
+
+$$
+\begin{aligned}
+g^2&=\rho a_X,& B^{2/3}&=a_X\rho^{1/3},\\
+g&=O(\rho^{3/2}),& B&=O(\rho^{7/2}),\\
+E&<E_c=O(\rho^4),& E/u&=O(\rho^2),\\
+Z/B&\ge\sqrt\rho,& S&\le B/g^2=O(\sqrt\rho).
+\end{aligned}
+$$
+
+The bound for $S$ follows by maximizing $E/C_E$ at $E_c$. Moreover,
+
+$$
+\frac{BE}{Z^2}\le\frac{BE}{C_E^2}\le\frac B{g^2},\qquad
+g+S+B/u\le C Z/B,\qquad
+Z^5\ge BuE^3.
+$$
+
+For the middle inequality use $B/u\le C_a g$ and $g=O(\rho^{3/2})$. For the last inequality, $F_E^5=BsE^3$ covers the $s$ term, and
+
+$$
+\frac{B\rho^2E^3}{C_E^5}=\left(\frac E{E_c}\right)^{4/3}\le1
+$$
+
+covers the $\rho^2$ term. In particular $E\le Z$ for sufficiently small $\rho_0$, so the direct noise floor is included in this scale.
+
+Query width $1$ and use $x,A$ and the compatible fits from [the geometry section](#ou-native-endpoint-angle-geometry). Their squared-pilot error is $O(xE+E^2+\xi)$. If $x\le Mu$, take $\epsilon=CuE$ and
+
+$$
+v=\max\{L_0,S\},\qquad T=C_0Z/v.
+$$
+
+The base lies inside the band, with $v=o(1)$, $W_v=O(v)$, $E/v\le Z$ and $v\le CZ/B$. The two contributions to its pilot inequality are
+
+$$
+B\epsilon v^2\le C\left(BuEg^2+\frac{BuE^3}{Z^2}\right)\le CZ^3,
+$$
+
+using $u\le1$, $C_E^3=Bg^2E$ and $Z^5\ge BuE^3$. A sufficiently large fixed $C_0$ makes $T/B$ large and $\epsilon/T^2$ small. For $A\le T$, choose the base and orient $t,t'\ge0$. For $A>T$, orient $c,c'>0$ and use the signed crossing from $v$, giving $L\ge v$, $W\le C(v+B/A)$ and $t,t'<0$. The [small-weak-coordinate proof](#ou-native-endpoint-angle-upper) gives the respective weighted diameters
+
+$$
+O(vT+E/v),\qquad
+O\left(E/v+v\epsilon/T+B\epsilon/T^2\right).
+$$
+
+Both are $O(Z)$, because $vT=C_0Z$, $B\epsilon/T^2\le CZ$ and $v\epsilon/T=(vT)(\epsilon/T^2)=O(Z)$.
+
+If $x>Mu$, choose $M$ large relative to $C_a$ and the geometric constants. Since $E=o(u)$ and $|c|\le Ca_X\le CC_a u$, every fit has $|\alpha|-|c|\ge cx$. The [root comparison](#ou-native-endpoint-angle-upper) therefore applies in common-sign orientations of $t,t'$. Here $\epsilon=CxE$. Choose
+
+$$
+v=\max\{L_0,\xi/(Zx)\},\qquad G=v+B/x,\qquad T=C_0Z/G.
+$$
+
+We have $v\le C(g+S)=o(1)$ and $G\le C(g+S+B/u)\le CZ/B$. To check $B\epsilon G^2\le CZ^3$, use bounded $x$ and expand the three contributions:
+
+$$
+\begin{aligned}
+BxEg^2&\le C C_E^3,\\
+B^3E/x&\le C B^3E/u
+=C\frac{a_X^2}{u}C_E^3\le C\rho^2 Z^3,\\
+BxE\left(\frac{\xi}{Zx}\right)^2
+&=\frac{BE\xi^2}{Z^2x}\le C\frac{BsE^3}{Z^2}\le CZ^3.
+\end{aligned}
+$$
+
+The last line uses $x>Mu\ge Ms$. Thus $T/B$ is sufficiently large, $\epsilon/T^2$ is small, and
+
+$$
+\frac{B\epsilon}{T^2}=O(Z),\qquad
+\frac{G\epsilon}{T}=O(Z^2/B)=O(Z),\qquad
+GE\le CZ\frac{E_c}{B}=O(\sqrt\rho\,Z),\qquad
+\frac{\xi}{xv}\le Z.
+$$
+
+For $A\le T$, use the base with $W_v=O(v)$ and orient $t,t'\ge0$. Legality at the unit-weight target gives $|t'|/L\le C(B+|c'|W)$, with $|c'|\le Cx$ and $|c-c'|\le CT$. The root comparison yields diameter $O(GT+GE+\xi/(xv))=O(Z)$. For $A>T$, the signed crossing gives $W\le C(v+B/A)$, $c'\asymp A\le Cx$, $t,t'<0$ and $|c-c'|\le C\epsilon/A$. The same comparison yields
+
+$$
+O\left(G\epsilon/T+B\epsilon/T^2+GE+\xi/(xv)\right)=O(Z).
+$$
+
+The true model supplies a compatible legal fit in every branch. Selecting one such fit preserves $\mathcal L_X(q)\le2B$, and the residue factor $d/(2B)$ converts its diameter modulo sign to the asserted upper bound.
+
+### The same tilted preparations at variable radius
+
+The [causal cubic witness](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise) supplies $cd\min\{B,C_E\}/B$ on $gB^2\le E\le E_c$ and its cap above $E_c$. For $s\ge1/4$, apply the bounded-angle theorem there. Its two transition radii coincide at $E_t$ when $D=w=g$. In this angle range, $s^{1/5}\asymp1$.
+
+It remains to cover $0<s\le1/4$, $E<E_c$ and $F_E\ge C_E$. Put
+
+$$
+e_0=E/B^{4/3},\qquad z=\kappa\min\{B,F_E\},\qquad a=z^2/E.
+$$
+
+Angular dominance and $E<E_c$ give
+
+$$
+\rho^{5/6}\le e_0<\rho^{-2/3},\qquad
+s\ge\rho^{10/9}e_0^{-4/3}\ge\rho^2.
+$$
+
+All radius-dependent bounds for the [three exact tilted constructions](#ou-native-endpoint-angle-lower) now follow from
+
+$$
+\begin{aligned}
+\frac{ag}{z}&\le\kappa\rho^{1/3}s^{1/5}e_0^{-2/5}\le\kappa,\\
+\frac as&\le\kappa^2B^{2/3}\rho^{-2/3}e_0\le C\kappa^2\rho,\\
+\frac{zB}{sE}&\le\kappa B^{2/3}\rho^{-8/9}e_0^{2/3}\le C\kappa\rho,\\
+\frac E{zg}&\ge\kappa^{-1},\qquad
+z/B\le\kappa,\qquad z^5\le\kappa^5BsE^3.
+\end{aligned}
+$$
+
+The bounds for $a/s$ and $zB/(sE)$ use $B^{2/3}\le C_a\rho^{7/3}$ and the displayed lower bound for $s$. Fix sufficiently small $\kappa$, then a fixed large $C_*$ and sufficiently small $\eta$ relative to $C_*$. The bounds above make $a/s$ small uniformly.
+
+Use precisely the preceding frames $(n_b,m_b)$, $V_0=n_s+a m_s$ and cancelling polynomial $q_a=ah+t_0\ell_0$. Issue the projections of $H_X(r_1)V_0/M_X(r_1)$ before the second width is chosen. After its choice, $h,W,L,\ell_0,t_0$ have the same definitions as in that proof. Its exact cancellation and derivative bounds give
+
+$$
+q_a(-y_*)=0,\qquad |t_0|\le CaW,\qquad
+\mathcal L_X(q_a)\le Cag\le C\kappa z.
+$$
+
+If $L\le C_*E/z$, use $q_a$ and $q_a+\eta z\ell_0$ in $(n_s,m_s)$. Their first replies agree exactly. Since $\|P_\ell m_s\|\le2s$, the projected second discrepancy is at most $C\eta szL\le C\eta C_*\xi$. Choose $\eta$ so its midpoint is admissible in each plane. Both legal norms are at most $C\kappa z+C\eta z<2B$. At $-y_*$ their sum and difference both have magnitude $\eta z|\ell_0(-y_*)|\asymp\eta z$.
+
+If $L>C_*E/z$, the estimates $E/z\ge g/\kappa$ and $L\le C(g+W)$ imply $W\ge cL$ and
+
+$$
+W/g\ge cC_*/\kappa,\qquad aW\ge cC_*aE/z=cC_*z.
+$$
+
+When $aW\le B$, use the earlier rotation $(n_-,m_-)$ and $\beta_-=(m_-)_f$, with
+
+$$
+q_+=ah+\eta z\ell_0,\qquad
+q_-=-ah+\eta z(s/\beta_-)\ell_0.
+$$
+
+The identity $n_--a m_-=V_0$ keeps the first reply exact for both. Their strong data agree because the $f$ slopes both equal $\eta zs$. The exact weak-coefficient difference $2a/((1+a^2)\beta_-)$ gives a second discrepancy bounded by
+
+$$
+C\eta azL/s\le C\eta zB/s\le C\eta\kappa\rho E.
+$$
+
+Projection and the positive lower bound for $M_X$ give an admissible midpoint. Also $\beta_-/s=1+O(a/s)$, so their polynomial sum has norm $\asymp\eta z$ and their difference has norm at least $2aW-C\eta za/s\ge cz$. Legality follows from $\mathcal L_X(q_\pm)\le aW+C\eta z\le B+C\eta\kappa B<2B$.
+
+When $aW>B$, use the earlier fixed-strong-coordinate curve $c(b),x(b)$ with $A_0=-\gamma_s+as$. Set $\varepsilon=\eta z/W$. Here
+
+$$
+\varepsilon/a<\eta z/B\le\eta\kappa,\qquad
+W/g>B/(ag)\ge\kappa^{-2}.
+$$
+
+The derivative identities $dc/db=-x/(b\gamma_b)$ and $dx/dc=c/x$ therefore apply on the same branch $b\asymp x\asymp s$. They give a unique $b<s$ with $c(b)=a+\varepsilon$ and $|b-s|\le C\varepsilon$. Use $q_c=ch+t_0(s/b)\ell_0$ and the baseline $q_a$ in their corresponding fixed frames. Their strong coefficients agree at both nodes. The derivative of their weak coefficient is exactly
+
+$$
+H_X(r_j)\frac cx+t_0s\ell_0(r_j)\frac1{bx},
+$$
+
+of magnitude at most $Ca/s$. Hence each full weak discrepancy is bounded by
+
+$$
+C a\varepsilon/s
+<C\eta\frac{a^2z}{sB}
+=C\eta\frac{z^5}{sBE^2}\le C\eta\kappa^5E.
+$$
+
+This bounds the entire first discrepancy from the issued baseline reply and the half discrepancy of the second midpoint. Projection by $\|P_\ell e\|\le s$ and division by $M_X$ make both admissible. For legality and separation use
+
+$$
+\mathcal L_X(q_c-q_a)\le W\varepsilon+CaW\varepsilon/s\le C\eta z,\qquad
+|h(-y_*)|\ge W-Cg\ge W/2.
+$$
+
+Together with $\mathcal L_X(q_a)\le C\kappa z$, these bounds put both norms below $2B$. At the cancelling target their difference is $h(-y_*)[\varepsilon-a(s/b-1)]$, whose bracket has magnitude at least $\varepsilon/2$ because $a/s$ is small. Their sum has the same value there, since $q_a(-y_*)=0$. Both common signs therefore give separation at least $W\varepsilon/4=\eta z/4$.
+
+All three cases retain the [causal order and repeated-query and stopping conventions](#ou-native-endpoint-angle-lower). Each completed record is explained by two fixed legal models, each with one shared frame across the widths. The residue map and half the distance modulo sign give error at least $cdz/B$. This proves the capped angular lower bound throughout its required region.
+
+### Saturation, equalities and matching statements
+
+The cubic witness gives $cd$ at $E_c$. If $E_5=B^{4/3}s^{-1/3}<E_c$, the angular lower bound at $E_5$ also gives $cd$. For $s\le1/4$ it uses $z=\kappa B$ in the tilted witness, and for $s\ge1/4$ it follows from the bounded-angle theorem. For fixed targets, $d$ and planes, the admissible noise sets increase with $E$. Monotonicity extends either lower bound above its radius, and the zero estimator supplies the upper cap. Thus the saturation scale is
+
+$$
+E_{\mathrm{sat}}=\min\{E_c,E_5\}.
+$$
+
+The two uncapped terms are equal at $E_\times=\sqrt B\,g^{5/2}s^{-3/4}$, and
+
+$$
+\frac{E_\times}{E_c}=\left(\frac{\rho^2}{s}\right)^{3/4},\qquad
+\frac{E_5}{E_c}=\left(\frac{\rho^2}{s}\right)^{1/3},\qquad
+\frac{E_\times}{E_5}=\left(\frac{\rho^2}{s}\right)^{5/12}.
+$$
+
+Consequently an uncapped fifth-root interval occurs precisely for $s>\rho^2$. At $s=\rho^2$, the crossing and both cap radii coincide. For $s<\rho^2$, the cubic term reaches the cap first. At $E=gB^2$, $(F_E/C_E)^5=s a_X^2<1$, and the low-noise and cubic expressions both equal $dg$.
+
+At $E=B^{4/3}$ this law gives $d\max\{\rho^{2/9},s^{1/5}\}$, matching the [fixed-radius theorem](#ou-native-endpoint-angle-rate) on the common hypotheses. For $s$ bounded below, it matches the [bounded-angle all-radius formula](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise) with $D=w=g$. In the [nearly coincident sector](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-small-angle), $s\lesssim g^2=\rho a_X\lesssim\rho^3<\rho^2$, so the same formula gives the cubic law through saturation.
+
 ## Actual fixed-radius zeta targets and the all-radius results {#ou-native-endpoint-angle-actual}
 
 The [endpoint result for nearly coincident planes](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-small-angle) already constructs infinitely many actual simple-zero target pairs whose squares carry the mass of both signed ordinates, with known scales $X$ satisfying $r_*=1$ exactly. Fix any legal radius $0<d\le2$. The same target selection and scale tuning are independent of $d$, while $B$ varies linearly with $d$. The asymptotics there consequently give
@@ -551,4 +788,12 @@ $$
 
 The angular crossover is $s_\theta=\rho^{10/9}\asymp(\log X)^{-10/9}$. Below it, the risk stays of order $d(\log X)^{-2/9}$. Above it, the risk grows as $ds_\theta^{1/5}$ to order $d$ for angles bounded below.
 
-This agrees with the [bounded-angle all-radius formula](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise) at its saturation radius. On the common hypotheses of this page and the all-radius theorem for nearly coincident planes, $s_\theta\lesssim g^2=a_X\rho\lesssim\rho^{19/9}$ lies below the crossover, and that theorem's cubic value at this radius is exactly $d\rho^{2/9}$. The present result fills all intervening angles at the same radius. Results at other radii retain their respective hypotheses in the original appendix.
+This agrees with the [bounded-angle all-radius formula](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise) at its saturation radius. On the common hypotheses of the fixed-radius theorem and the all-radius theorem for nearly coincident planes, $s_\theta\lesssim g^2=a_X\rho\lesssim\rho^{19/9}$ lies below the crossover, and that theorem's cubic value at this radius is exactly $d\rho^{2/9}$.
+
+These same actual targets also satisfy
+
+$$
+\frac{a_X}{\rho^2}\asymp\frac{\log X}{X}\longrightarrow0
+$$
+
+for every fixed legal $d$. Thus the [aligned all-radius law](#ou-native-aligned-endpoint-all-noise) applies for sufficiently large $X$. Its uncapped fifth-root interval occurs exactly for $s_\theta>\rho^2$, with threshold $\rho^2\asymp(\log X)^{-2}$. The fixed-noise-radius angular crossover remains $\rho^{10/9}\asymp(\log X)^{-10/9}$, and the displayed actual fixed-radius corollary follows by substitution.
