@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f881c2c122d71b8f6f06896cdee0280851ea772f",
-  "pinned_at": "2026-12-07T13:16:34Z",
+  "commit": "6e7b9c68cad285682619233b5eb531e6391f9225",
+  "pinned_at": "2026-12-07T13:53:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28030,6 +28030,19 @@
       "statement_id": "sha256:73f033cf50a0a9310ec4d52c3d82632dab1c9cf1dd079f348043d33852a08008",
       "line": 31,
       "signature": "abbrev quarterRoot (A : H →L[ℂ] H)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/WeylContraction.no_regular_weyl_contraction": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/WeylContraction",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.WeylContraction.no_regular_weyl_contraction",
+      "kind": "theorem",
+      "statement_id": "sha256:d6ffba2811ca66fa824fcb2f6b728cac5155aeba54f495661f17ab68fbb49de5",
+      "line": 33,
+      "signature": "theorem no_regular_weyl_contraction {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (U V : ℝ → E ≃ₗᵢ[ℂ] E) (ψ : E) (scale : ℝ) (hscale : |scale| < 1) (hψ : ‖ψ‖ = 1) (hU : U 0 = LinearIsometryEquiv.refl ℂ E) (hV : V 0 = LinearIsometryEquiv.refl ℂ E) (hcomm : ∀ a b : ℝ, ∀ v : E, U a (V b v) = Complex.exp ((↑(a * b) : ℂ) * I) • V b (U a v)) (hUcont : ContinuousAt (fun a : ℝ => ⟪ψ, U a ψ⟫_ℂ) 0) (hVcont : ContinuousAt (fun b : ℝ => ⟪ψ, V b ψ⟫_ℂ) 0) (hcontract : ∀ a : ℝ, ⟪ψ, U (scale * a) ψ⟫_ℂ = ⟪ψ, U a ψ⟫_ℂ) : False",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
