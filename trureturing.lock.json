@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a2b9838e2d3d68692442d0d6d4439d765658c91c",
-  "pinned_at": "2026-12-07T02:09:00Z",
+  "commit": "bde2e775b95cfd2de2698f5cf3dafc223cd96eba",
+  "pinned_at": "2026-12-07T03:17:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1822,40 +1822,25 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.bestAnchoredAmplification_tendsto",
       "kind": "theorem",
-      "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
+      "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 534,
-      "signature": "theorem bestAnchoredAmplification_tendsto (n : ℕ) : Tendsto (fun t => bestAnchoredAmplification n t) (𝓝[>] (0 : ℝ)) (𝓝 (((n+2).choose ((n+2)/2) : ℝ) / moment (n+2) * ((2:ℝ)^(n+1) * (1-cos ((n+1:ℕ)*π/(n+2:ℕ)))^(n+2))))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem bestAnchoredAmplification_tendsto (n : ℕ) : Tendsto (fun t => bestAnchoredAmplification n t) (𝓝[>] (0 : ℝ)) (𝓝 (((n+2).choose ((n+2)/2) : ℝ) / moment (n+2) * ((2:ℝ)^(n+1) * (1-cos ((n+1:ℕ)*π/(n+2:ℕ)))^(n+2))))"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_inverse_amplification": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.optimal_inverse_amplification",
       "kind": "theorem",
-      "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
+      "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 502,
-      "signature": "theorem optimal_inverse_amplification (n : ℕ) {z : Fin (n+1) → ℝ} (hinj : Function.Injective z) (hz : ∀ i, z i ∈ Ioc (0:ℝ) 1) : let least",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem optimal_inverse_amplification (n : ℕ) {z : Fin (n+1) → ℝ} (hinj : Function.Injective z) (hz : ∀ i, z i ∈ Ioc (0:ℝ) 1) : let least"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.optimal_three_anchored_ratios",
       "kind": "theorem",
-      "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
+      "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 895,
-      "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingCubic.original_minimizer_sharp_cubic": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingCubic",
@@ -1956,14 +1941,17 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:5f25952d478888179f54c42a6e353032d1477644766dcfe2412fa088fc38af32",
-      "line": 154,
-      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:67d14a5c2ac82b0e457253413fda7272fa185aa8af466d05cf55bcebec54cf4a",
+      "line": 241,
+      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_design_unique_quadratic_gap": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_design_unique_quadratic_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:67d14a5c2ac82b0e457253413fda7272fa185aa8af466d05cf55bcebec54cf4a",
+      "line": 332,
+      "signature": "theorem three_design_unique_quadratic_gap {t : ℝ} (ht : t ∈ Ioc 0 1) : let cost (z : ℝ × ℝ)"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
