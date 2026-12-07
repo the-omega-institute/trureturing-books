@@ -28241,6 +28241,32 @@
       "line": 380,
       "signature": "theorem gap_tendsto_zero (rho : ℝ) (hr : 0 < rho) (hr1 : rho < 1) : Filter.Tendsto (gap rho) Filter.atTop (nhds 0)"
     },
+    "D5/S3/Quantum/Dynamics/TwoPulseOrder.fixed_area_optimum": {
+      "module": "D5/S3/Quantum/Dynamics/TwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.TwoPulseOrder.fixed_area_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:f40f1c317ea9bba59c919543fdac7763a54bf9147a0625a25bbf5d64341d98e0",
+      "line": 372,
+      "signature": "theorem fixed_area_optimum {u : ℍ[ℝ]} (hu : normSq u.im = 1) (α β : ℝ) : let area",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/TwoPulseOrder.order_geometry": {
+      "module": "D5/S3/Quantum/Dynamics/TwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.TwoPulseOrder.order_geometry",
+      "kind": "theorem",
+      "statement_id": "sha256:f40f1c317ea9bba59c919543fdac7763a54bf9147a0625a25bbf5d64341d98e0",
+      "line": 229,
+      "signature": "theorem order_geometry {u v : ℍ[ℝ]} (hu : normSq u.im = 1) (hv : normSq v.im = 1) (α β : ℝ) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal": {
       "module": "D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal",
       "name": "D5.S3.Quantum.Entanglement.BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal",
