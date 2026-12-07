@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7f78910138c279bdcc64427a034f26d931b3ace5",
-  "pinned_at": "2026-12-07T09:51:10Z",
+  "commit": "4c4ceb04f64c6e8dc5977542e6a22455e44a65a2",
+  "pinned_at": "2026-12-07T10:28:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19721,6 +19721,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCHSH.optimal_spin_chsh_squared": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCHSH",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCHSH.optimal_spin_chsh_squared",
+      "kind": "theorem",
+      "statement_id": "sha256:4ae159fa2a1d0e51753865cfc4375008cada5f95dbb4981517dca368fadd7325",
+      "line": 386,
+      "signature": "theorem optimal_spin_chsh_squared (P R : Law) : let optimum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCuts.exists_coupling_iff": {
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCuts",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCuts.exists_coupling_iff",
@@ -36567,7 +36580,7 @@
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtHalfPlane",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.CompleteMangoldtHalfPlane.u_laplace_half_plane",
       "kind": "theorem",
-      "statement_id": "sha256:0d7a74c71e1406421b5cd6da339f8ee479e060b5419f26b099b980606fcd9534",
+      "statement_id": "sha256:1474c74205a5390f29a160fa57c0c7c249b9a85749ff945a603e53f5db23f566",
       "line": 250,
       "signature": "theorem u_laplace_half_plane {s : ℂ} (hs : 1 < s.re) : IntegrableOn (fun y : ℝ => Complex.exp (-s * y) * (U (Real.exp y) : ℂ)) (Ioi 0) ∧ (∫ y : ℝ in Ioi 0, Complex.exp (-s * y) * (U (Real.exp y) : ℂ)) = (-deriv riemannZeta s / riemannZeta s) / (s * (s - 1)) - 1 / (s - 1) ^ 2 + ((1 + Real.eulerMascheroniConstant : ℝ) : ℂ) / (s - 1)"
     },
