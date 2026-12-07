@@ -465,7 +465,7 @@ $$
 
 **读到相同的相位，能还原多少原来的联合分布？** 沿用[四位角向查找表](#ou-nested-phase-address)，中央子胞编号为 $3$。把前三位组成的 $64$ 个地址记为 $g$，末位记为 $h$，按表将 $(g,h)$ 映为十个有理相位之一。现在固定 $g,h$ 各自的边际分布，允许 $64\times4$ 张量中的联合概率变化。设所有联合概率都严格为正，以便在它附近沿可行方向作双向扰动。
 
-::: {.proposition #prop-ou-angular-observer-rank title="相位观测后有多少种角向相关性不可见" status="written-proof" proof="pf-ou-angular-observer-rank" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #1596, comment 7436235743" request="https://github.com/the-omega-institute/trureturing-requests/issues/1602"}
+::: {.proposition #prop-ou-angular-observer-rank title="相位观测后有多少种角向相关性不可见" lean="D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability.label_invisible_dimension,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability.masked_invisible_dimension,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Harmonics.five_harmonics_identify,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries.four_queries_cannot_identify_positive_tables,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarterTurnMask.fourth_moment_inverts_orbits"}
 在固定两个边际的 $189$ 维实扰动空间上，记录十个相位标签的概率留下 $180$ 维不可见方向。若每次试验再乘一个独立、均匀且全次共用的四分之一圈旋转，则有 $187$ 维不可见方向。无旋转掩码时，在零延迟测定前五个复谐波足以恢复全部标签概率。即使允许加辅助系统和与相位无关的相干控制，每次试验至多四次共用同一相位 $z$ 的正向查询 $\operatorname{diag}(1,z)$ 也不能普遍恢复它们。有掩码时，测定一个复四阶矩就能恢复三类相位轨道各自的总概率。
 :::
 
