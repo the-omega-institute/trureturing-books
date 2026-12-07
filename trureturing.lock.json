@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "d4e8c98e5b5854f660be1f86fbdfe30651cb44f2",
-  "pinned_at": "2026-12-07T06:07:44Z",
+  "pinned_at": "2026-12-07T06:39:28Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19573,6 +19573,19 @@
       "statement_id": "sha256:0075257da77fe259e1ada786dc41a0f6ac3d9a1aafdae443e01400d6c3589984",
       "line": 101,
       "signature": "theorem exists_coupling_iff (P Q : StdSimplex ℝ (Fin 4)) : (∃ m, IsCoupling P.weights Q.weights m) ↔ ∀ k : Fin 4, k ≠ 0 → 1-Q.weights 0-Q.weights k ≤ 2 * min (P.weights 0+P.weights k) (1-P.weights 0-P.weights k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingNegativity.minimum_bell_weight_negativity": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingNegativity",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingNegativity.minimum_bell_weight_negativity",
+      "kind": "theorem",
+      "statement_id": "sha256:1e9181a8a5164d060f151be0699600090a4449c7b1a4212d00852fc68432ab3f",
+      "line": 171,
+      "signature": "theorem minimum_bell_weight_negativity (P : Law) (i : Fin 4) (hmax : ∀ j, P.weights j ≤ P.weights i) : let negativity (Q : Law)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
