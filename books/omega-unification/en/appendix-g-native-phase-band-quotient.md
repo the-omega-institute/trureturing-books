@@ -586,3 +586,33 @@ $h$ of order $\min(1,\xi/\gamma_0^2)$. The maximum of the two
 lower orders is comparable to the capped sum. On informative
 bands the upper denominators add only fixed constants, proving
 the stated order.
+
+## Recovery from two calibrated planes {#ou-native-signed-observer-two-planes}
+
+Keep the fixed band and the radius-$d$ offset box, so $\mathcal L_X(p)\le1$. At each chosen width, two known observation planes $E_1,E_2$ give projections of the conditional mean in common coordinates. The unknown orthonormal pair $n,m$ is the same in both preparations and at all widths. After the common known multiplier $M_X(r)=(1+v(rX))F_X(r)$, the observations are the projections of
+$$
+Y(r)=H_X(r)n+2B_Xp(r)m.
+$$
+Count measurements at the same width in both planes as one paired width. Suppose the angle between the two normal lines is $0<\theta\le\pi/2$ and set $s_\theta=\sqrt{1-\cos\theta}$. Noise of size $\xi$ means a Euclidean error of at most $\xi$ in each plane's conditional mean before the multiplier.
+
+Exactly $k$ distinct paired widths suffice to recover the $k$ signed offsets up to a common sign. Fewer widths cannot guarantee exact recovery, even with adaptive deterministic selection. With noise, $k$ suitably spaced widths give error at most $C d\min(1,\sqrt{\xi/s_\theta}/B_X)$. With one target and one paired width this order is sharp, uniformly over the width. At $k+1$ fixed paired widths, the error is at most $C d\min(1,\xi/(s_\theta B_X\beta_X))$. When $\beta_X$ has a positive lower bound, including for the coalescing zeta clusters above, the optimal order is
+$$
+\Theta\!\left(d\min\left(1,\frac{\xi}{s_\theta B_X}\right)\right).
+$$
+The lower bound allows arbitrarily many adaptive paired widths in the band. These noise estimates hold for sufficiently large $X$, uniformly in the plane angle, the target gaps and the admissible radius $d$. The positive lower bound on $\beta_X$ is the spectral input to the sharp linear rate.
+
+Let $P_\ell$ be the orthogonal projector onto $E_\ell$. Orient the unit normals $u_1,u_2$ so that their dot product is $\cos\theta$. Since $P_1+P_2=2I-u_1u_1^{\mathsf T}-u_2u_2^{\mathsf T}$, its eigenvalues are $1-\cos\theta$, $1+\cos\theta$, and $2$, on the sum and difference of the normals and their common orthogonal line. The operator $Y\mapsto(P_1Y,P_2Y)$ has smallest singular value $s_\theta$. Its left inverse gives full vectors with error at most $C\xi/s_\theta$ since $M_X$ is bounded above. At $\theta=0$ the coincident planes can both miss $m$ when it is a unit normal and $n$ lies in the plane. Then the data agree for every legal $p$.
+
+For exact data at distinct $r_1,\ldots,r_k$, subtract $H_X(r_i)H_X(r_j)$ from $Y(r_i)\cdot Y(r_j)$. The corrected Gram matrix is the outer product of the vector $(2B_Xp(r_i))_{i=1}^k$ with itself. Orthonormality gives the subtraction identity. A nonzero outer product fixes the vector up to one sign, while the zero matrix gives the zero vector. Polynomial interpolation and the signed residue formula give the offsets. To prove minimality, follow the transcript with zero offsets in a fixed frame. If it uses fewer than $k$ widths, there is a nonzero polynomial of degree at most $k-1$ vanishing at those widths. Normalize it to $\mathcal L_X(p)=1$ and use it in the same frame. It gives the same transcript and a different offset vector.
+
+For the noisy bound at $k$ widths, choose distinct nodes fixed in $K$, so their polynomial interpolation has bounded norm from the nodal maximum to the maximum over $[-C,-c]$. Fit a legal model to the reconstructed nodal vectors by minimizing the maximal Euclidean discrepancy. Compactness of the offset box and the set of orthonormal pairs gives a minimizer. Its vectors differ from the true vectors by at most $C\xi/s_\theta$. All legal vectors are uniformly bounded on the band. Thus the fitted and true corrected Gram matrices differ in Frobenius norm by at most $C\xi/s_\theta$. For any $a,b\in\mathbb R^k$, orient the sign of $b$ so that $a\cdot b\ge0$. Writing $A=\|a\|$, $D=\|b\|$ and $g=a\cdot b$, one has
+$$
+\|a-b\|^2=(A-D)^2+2(AD-g)
+\le |A^2-D^2|+2\sqrt{A^2D^2-g^2}
+\le(1+\sqrt{2})\|aa^{\mathsf T}-bb^{\mathsf T}\|_{\mathrm F}.
+$$
+The last bound follows by expanding the squared Frobenius norm as $(A^2-D^2)^2+2(A^2D^2-g^2)$. Applying the inequality to the two nodal value vectors and interpolating proves the bound, since the weights in $\mathcal L_X$ are at most one. The zero estimator gives the cap.
+
+For sharpness with one target at a single width $r$, choose the null direction $n_0$ to be a unit eigenvector of $P_1+P_2$ for $s_\theta^2$. For the alternative take $p=t$ with $0\le t\le1$. Set $h=H_X(r)>0$ and $q=2B_Xt$. Choose a unit vector $v$ orthogonal to $n_0$ and set $n=(h n_0-qv)/\sqrt{h^2+q^2}$ and $m=(q n_0+h v)/\sqrt{h^2+q^2}$. Then $Y(r)=\sqrt{h^2+q^2}\,n_0$. The full difference from the null is in the weak direction and has magnitude $q^2/(\sqrt{h^2+q^2}+h)$. Each projection has norm at most $C s_\theta B_X^2t^2$ after dividing by the multiplier, because $\|P_\ell n_0\|\le s_\theta$. Taking the common midpoint of the two readings and $t$ of order $\min(1,\sqrt{\xi/s_\theta}/B_X)$ proves sharpness.
+
+At $k+1$ widths use the norming design for $H_X,\mathcal P_{k-1}$ and apply the quotient inequality to the reconstructed vectors. The signed residue formula gives estimates of $d_i m$ with maximal vector error at most $C d\,\xi/(s_\theta B_X\beta_X)$. Since $m$ is unit, the longest-vector procedure above recovers the offsets modulo one sign with the same order of error. For the lower bound take a common frame with $m$ in the weak direction and compare $p=0$ with $p=t$, $0\le t\le1$. The two projected readings differ by at most $C s_\theta B_Xt$ at every width. Their pointwise midpoint gives the same perturbed reply under both laws, including along adaptive transcripts. The two offset vectors are distance $td$ apart modulo sign because $\mathcal L_X(1)=1$. Taking $t$ of order $\min(1,\xi/(s_\theta B_X))$ gives the lower bound.
