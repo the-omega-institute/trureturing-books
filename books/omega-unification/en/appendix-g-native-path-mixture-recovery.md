@@ -681,3 +681,36 @@ The replay lists both coordinate polynomials $P,Q$ and verifies the entire basis
 With the unsigned Gram law fixed, the residual dimension is one at each of the two terminals. The expectation of signed volume recovers this single mass difference with gain greater than $243/1000$. The same gain is obtained by using the complex expectation of signed volume times $e^{i\theta w}$ at either of the preceding critical-line ordinates, since the two paths have a common $w$ and the phase has unit modulus.
 
 [Exact elimination and oriented-route replay](https://github.com/the-omega-institute/trureturing-experiments/blob/976f4ac6be8ad37dc4251de686360d2284051aba/experiments/ch39-omega-research/replay/acute-heap-orbit-next-failure.py)
+
+## The same two ordinates recover orientation on the second quadric
+
+Within chordal distance $R=3/125$ of the registered probe, every orientation-changing coincidence between strictly acute native three-gate paths lies on the first quadric, at the isolated point just found, or on the quadric $x^{\mathsf T}B_2x=0$, where
+$$
+B_2=\begin{pmatrix}
+0&1&1&2\\
+1&-2&0&1\\
+1&0&2&-1\\
+2&1&-1&0
+\end{pmatrix}.
+$$
+The exact sphere estimate leaves 150 pairs on 25 systems. Of the systems containing neither quadric, 11 are excluded by taking linear combinations with coefficients between $-4$ and $4$. The remaining system is the isolated one. The larger ball still maps into the same Sturm interval $1/5<z<27/100$.
+
+Here $B_2^2=6I$, $p^{\mathsf T}B_2p=36$, and $B_2p=(40,14,-8,0)$. The unique point of the second quadric nearest to the registered unit probe is the normalization of $p-tB_2p$, with
+$$
+t=\frac{36}{1860+\sqrt{1860^2-6\cdot36^2}}.
+$$
+The positive form $I+tB_2$ gives the nearest-point argument and the cap estimate just as for the first quadric. The nearest chordal distance is $\rho_2=0.02371307284486792328\ldots$. Every point of the second quadric in the radius-$R$ ball lies within $\varepsilon=3/800$ of this nearest point, by the bound
+$$
+\|x-x_2\|^2\le \frac{R^2-\rho_2^2}{(1-t\sqrt6)(1-\rho_2^2/2)}.
+$$
+The sphere estimate about $x_2$ excludes the first quadric and every extra system containing the second quadric on this patch.
+
+Exactly four Gram classes split into opposite orientations at each of terminals 1, 9, 54 and 62 across the patch. The sixteen route pairs belonging to the single-quadric system remain strictly acute and retain opposite volume signs. Each has $w=\langle x,V\rangle-\langle U,r\rangle$ identically equal to one of $-1,-1/2,1/2,1$ on the entire unit quadric. In fact the numerator of $2w-k$ for the corresponding $k\in\{-2,-1,1,2\}$ is a scalar multiple of $x^{\mathsf T}B_2x$. The same identity holds for the sixteen original split classes with the first quadric. At the second nearest point the normalized absolute volumes exceed $247/1000$. Multilinearity and unit column norms give the lower bound $247/1000-4\varepsilon$ throughout its patch.
+
+Consequently the phase matrix at $2\pi/3$ and $4\pi/3$ has the same unit least singular value before volume weighting throughout the patch. With the same two scaled ordinates and angular displacements at most $G=1/1000$, the least gain on signed excess throughout the patch is bounded below by
+$$
+(247/1000-4\varepsilon)(1-\sqrt5 G)>23/100.
+$$
+Thus one fixed pair of actual critical-line frequencies works across the first certified patch, the isolated failure, and the entire second patch. The four independent mass splits at each affected terminal of the second patch require four real linear readings when the unsigned Gram law is known.
+
+[Exact quadric and spectral replay](https://github.com/the-omega-institute/trureturing-experiments/blob/765a2e2776db6ce62dec4d2a38b136f5e7cfb2ea/experiments/ch39-omega-research/replay/acute-heap-orbit-second-quadric.py)
