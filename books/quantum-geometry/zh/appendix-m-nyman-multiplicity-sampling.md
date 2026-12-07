@@ -102,7 +102,7 @@ $$
 \frac{1}{x^2} + \frac{1-t/4}{x} + \frac{1}{1-x}
 + \frac{t}{x^2s} + \frac{1-t}{x^2(1-x)s}.
 $$
-前三个倒数项减去系数分别为 $3$、$1-t/4$ 和 $1$ 的二次项后仍为凸函数。后两项分别把正仿射因子负对数的非负线性组合取指数，再乘以非负系数，因而也为凸函数。这给出严格凸性，结合 $y=1$ 上最小值可达到，得到唯一最优设计 $(x_t,1)$。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum) 记上文缩放后的原始反演范数为 $C(t,x,y)$。尺度比较给出 $y^3 C(t,x,y)\ge C(t,x_t,1)+(5-t/4)(8-2t)(x/y-x_t)^2$。因此，同一个代价差 $C(t,x,y)-C(t,x_t,1)$ 给出 $(1-y^3)C(t,x,y)$ 与加权比例误差平方之和的上界。此界适用于共用绝对误差上界、重数上界为三、$0<t\le1$ 和 $0<x<y\le1$ 的模型。最佳统一系数仍待确定。[三点近最优设计的二次代价界](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_design_unique_quadratic_gap)
+前三个倒数项减去系数分别为 $3$、$1-t/4$ 和 $1$ 的二次项后仍为凸函数。后两项分别把正仿射因子负对数的非负线性组合取指数，再乘以非负系数，因而也为凸函数。严格凸性和 $y=1$ 上最小值的可达性给出唯一最优设计 $(x_t,1)$。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum) 记上文缩放后的反演范数为 $C(t,x,y)$。根式有理化可证尺度 $t$ 与尺度 $1$ 的归一化代价之差为凸函数。在 $t=1$ 处，从归一化代价中减去 $64r^2$，清除二阶导数中的正分母，符号由 $\sqrt{1-r}$ 的多项式决定。四个子区间上的 Bernstein 系数均非负。尺度比较给出 $y^3 C(t,x,y)\ge C(t,x_t,1)+64(8-2t)(x/y-x_t)^2$。因此，代价差同时约束外深度惩罚 $(1-y^3)C(t,x,y)$ 与加权内外比例误差平方之和。此界适用于共用绝对误差上界、重数上界为三、$0<t\le1$ 和 $0<x<y\le1$ 的模型。最佳统一系数仍待确定。[尺度一致的二次代价界](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_design_uniform_quadratic_gap)
 
 **如何确定最优内比例。** 对三个原始读数共用同一绝对误差上界的设计，设 $x_t$ 为尺度 $0<t\le1$ 的唯一最优内比例。有 $2/3<x_t<5/7$。对任意试验比例 $r\in[2/3,5/7]$，令 $u=1-r$、$A=u^2-10u+4$，并定义
 
