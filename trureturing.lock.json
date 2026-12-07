@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f6429ca54285ab536a4550bc278ee94367708557",
-  "pinned_at": "2026-12-07T17:30:58Z",
+  "commit": "c89dc331582ace113aa6940efa24bed63889d6d7",
+  "pinned_at": "2026-12-07T18:43:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1926,14 +1926,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingNearUnitComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingNearUnitComparison.near_unit_gap_strict_comparison",
       "kind": "theorem",
-      "statement_id": "sha256:3ebfabe7e13a60ddcd11068ae65c24d4bc18a58760d6a2d5612f350e5607c50c",
+      "statement_id": "sha256:4822c0b86cd4a5feabcfba1e180efc5bbd0b3a387bfba87c775402184d1c721b",
       "line": 241,
-      "signature": "theorem near_unit_gap_strict_comparison : let profile",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem near_unit_gap_strict_comparison : let profile"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths.scale_optimizer_paths_at_one": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths",
@@ -28011,6 +28006,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/PressureResonanceGrowth.growth_max": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/PressureResonanceGrowth",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.PressureResonanceGrowth.growth_max",
+      "kind": "theorem",
+      "statement_id": "sha256:52bd7cb30e7f6219a78e4abfa463fffa2db6d17e8b827c8568706f87e2c2f7bf",
+      "line": 141,
+      "signature": "theorem growth_max : let f : ℂ → ℝ → ℝ → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/PureGNSExtensionSectors.odd_orthogonal_sites_disjoint": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/PureGNSExtensionSectors",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.PureGNSExtensionSectors.odd_orthogonal_sites_disjoint",
@@ -28096,6 +28104,19 @@
       "statement_id": "sha256:2a303a3700a4bfe36c87b07004a37f3e54bb041179e769abecdc13f75effb41e",
       "line": 410,
       "signature": "theorem pure_product_states (r : Overlaps) : IsPure (firstProductState r) ∧ IsPure (secondProductState r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/QuadraticRecoilConvergence.recoil_topology": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/QuadraticRecoilConvergence",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.QuadraticRecoilConvergence.recoil_topology",
+      "kind": "theorem",
+      "statement_id": "sha256:5bf20e7cae8bcec7033e5eab5e44777f806b2c8832ef1a62b530bfde5abfabb5",
+      "line": 151,
+      "signature": "theorem recoil_topology : let defect : ℝ → Ladder →L[ℂ] Ladder",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -37291,8 +37312,8 @@
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonClockPeriods.actualTrace_normalized_eq_spectral",
       "kind": "theorem",
-      "statement_id": "sha256:8e7ce36bd46aa99a62cc07f1cfa2cd45fb20a5889c9487c39fdb658bd102d551",
-      "line": 212,
+      "statement_id": "sha256:581d438ff9e14bae07ae987d162ec4c2c0e8fcf59ba235d7902b620ab49855d5",
+      "line": 214,
       "signature": "theorem actualTrace_normalized_eq_spectral (η s : ℝ) : actualTrace η s / actualTrace η 0 = ∑' i : ℕ, (actualWeight η i / (∑' j : ℕ, actualWeight η j)) * Real.cos (actualFrequency i * s)",
       "axioms": [
         "Classical.choice",
@@ -37304,7 +37325,7 @@
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonClockPeriods.actualTrace_periodic_iff",
       "kind": "theorem",
-      "statement_id": "sha256:8e7ce36bd46aa99a62cc07f1cfa2cd45fb20a5889c9487c39fdb658bd102d551",
+      "statement_id": "sha256:581d438ff9e14bae07ae987d162ec4c2c0e8fcf59ba235d7902b620ab49855d5",
       "line": 161,
       "signature": "theorem actualTrace_periodic_iff {η T : ℝ} (hη : 0 < η) : Function.Periodic (actualTrace η) T ↔ T = 0",
       "axioms": [
@@ -37317,8 +37338,8 @@
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonClockPeriods.actualTrace_strict_visibility",
       "kind": "theorem",
-      "statement_id": "sha256:8e7ce36bd46aa99a62cc07f1cfa2cd45fb20a5889c9487c39fdb658bd102d551",
-      "line": 224,
+      "statement_id": "sha256:581d438ff9e14bae07ae987d162ec4c2c0e8fcf59ba235d7902b620ab49855d5",
+      "line": 226,
       "signature": "theorem actualTrace_strict_visibility {η s : ℝ} (hη : 0 < η) (hs : s ≠ 0) : |actualTrace η s / actualTrace η 0| < 1",
       "axioms": [
         "Classical.choice",
