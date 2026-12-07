@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c89dc331582ace113aa6940efa24bed63889d6d7",
-  "pinned_at": "2026-12-07T18:58:49Z",
+  "commit": "5822f2744612cbd05aa6bc93a0007dffdd3938b0",
+  "pinned_at": "2026-12-07T20:01:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28508,6 +28508,19 @@
       "statement_id": "sha256:3ef34a6b42af566ba4903dac515df36c932c2139e25a8b97ccf2daae50bcd87b",
       "line": 28,
       "signature": "theorem tendsto_commutator_entry {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] (A : E →L[ℂ] F) (x dx : ℕ → E) (y dy : ℕ → F) (energy boundX boundY : ℝ) (hx : ∀ n, ‖x n‖ ≤ boundX) (hy : ∀ n, ‖y n‖ ≤ boundY) (hix : Tendsto (fun n => ‖dx n - (energy : ℂ) • x n‖) atTop (𝓝 0)) (hfy : Tendsto (fun n => ‖dy n - (energy : ℂ) • y n‖) atTop (𝓝 0)) : let difference : ℂ → ℂ → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/VorticityVarianceThreshold.variance_threshold": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/VorticityVarianceThreshold",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.VorticityVarianceThreshold.variance_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:2b6121b457e60e3e38b7e48cdf53237bceca8a3327b87f0df3e84f32b8e8cd47",
+      "line": 114,
+      "signature": "theorem variance_threshold : let law : ℝ → (ℕ → ℝ) → (ℕ → ℝ) → Prop",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
