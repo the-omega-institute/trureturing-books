@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "802e5c6b68d1e8775545fc75e6cb6f75fa511657",
-  "pinned_at": "2026-12-07T09:12:25Z",
+  "pinned_at": "2026-12-07T09:47:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15705,6 +15705,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/SpinOneMatterEndpoints.endpoint_bounds": {
+      "module": "D5/S3/Geometry/Lorentz/SpinOneMatterEndpoints",
+      "name": "D5.S3.Geometry.Lorentz.SpinOneMatterEndpoints.endpoint_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:0b95f95a9ae007bde26ecef0018478488b72011cbcca5603a9089ffcb2026307",
+      "line": 94,
+      "signature": "theorem endpoint_bounds : (∀ p : ℝ, 1 ≤ p → p ≤ 2 → Real.sqrt 32 < energy true p + energy false (8 - p)) ∧ energy true 2 + energy false 7 < Real.sqrt (81 / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.det_sigma": {
       "module": "D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D",
       "name": "D5.S3.Geometry.Lorentz.SpinorHelicityDoubleCopy4D.det_sigma",
@@ -15907,6 +15920,19 @@
       "statement_id": "sha256:ad9d9809e07b93d31fa10cae689a1867c9c0f866e76328b5a98de7b87f03e3e4",
       "line": 389,
       "signature": "theorem sixteen_timelike_ricci_design (R S : AlgebraicCurvature4) : (∀ n : Fin 16, futureTimelike (fun i => (firstEndpoint n i : ℝ)) ∧ futureTimelike (fun i => (secondEndpoint n i : ℝ)) ∧ futureTimelike (fun i => (secondEndpoint n i : ℝ) - (firstEndpoint n i : ℝ))) ∧ (sectionalCoefficient R = sectionalCoefficient S → ricci R = ricci S)"
+    },
+    "D5/S3/Geometry/Lorentz/TransverseSchurSlope.sharp_schur_slope": {
+      "module": "D5/S3/Geometry/Lorentz/TransverseSchurSlope",
+      "name": "D5.S3.Geometry.Lorentz.TransverseSchurSlope.sharp_schur_slope",
+      "kind": "theorem",
+      "statement_id": "sha256:7c4c1bd85a6c683b555492d1388b53eef9798fcfb05adbafad5d4bfc464183ea",
+      "line": 48,
+      "signature": "theorem sharp_schur_slope (a b d : ℝ → ℝ) (a₁ b₁ d₁ x scale w₁ w₂ α₁ α₂ : ℝ) (ha : HasDerivAt a a₁ x) (hb : HasDerivAt b b₁ x) (hd : HasDerivAt d d₁ x) (hden : d x ≠ 0) (hscale : 0 < scale) (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (hsep : α₁ ≠ α₂) (bound : ∀ τ : ℝ, scale * (w₁ * (α₁ - τ) ^ 2 + w₂ * (α₂ - τ) ^ 2) ≤ a₁ + 2 * b₁ * τ + d₁ * τ ^ 2) : HasDerivAt (schur a b d) (slope b d a₁ b₁ d₁ x) x ∧ 0 < scale * variance w₁ w₂ α₁ α₂ ∧ scale * variance w₁ w₂ α₁ α₂ ≤ slope b d a₁ b₁ d₁ x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/Lorentz/UnifiedCornerBF4D.area_boost_pair": {
       "module": "D5/S3/Geometry/Lorentz/UnifiedCornerBF4D",
