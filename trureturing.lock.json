@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "170a07fa3b1ce7616af7e92b5b77dbaba62eef77",
-  "pinned_at": "2026-12-07T07:09:40Z",
+  "commit": "40a9a37029b0249446af2c9b4ca589b90a648cf1",
+  "pinned_at": "2026-12-07T07:41:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14854,6 +14854,19 @@
       "statement_id": "sha256:a2056dccea55135e39de2927a264bd358617032b7dd4a588332c714bc53223ab",
       "line": 442,
       "signature": "theorem tetrahedron_schlafli (p : SimplexPath 3) (t : ℝ) : ∑ h, edgeLength (p.simplex t) h * deriv (fun x => dihedralAngle (p.simplex x) h) t = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/RestCutMoment.strictly_decreasing_moment": {
+      "module": "D5/S3/Geometry/Lorentz/RestCutMoment",
+      "name": "D5.S3.Geometry.Lorentz.RestCutMoment.strictly_decreasing_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:ce86652cf003827ee22d0e8f2026403a48c84275f10e4f193e3916117651d60a",
+      "line": 58,
+      "signature": "theorem strictly_decreasing_moment (p : Doublet) {s t : ℝ} (h11 : 0 < p.mass11) (hdet : 0 < radialDet p 0) (hc1 : 0 < p.rate1) (hc2 : 0 < p.rate2) (hK : commutatorEntry p ≠ 0) (hs : 0 ≤ s) (hst : s < t) : 0 < normalizedMoment p t ∧ normalizedMoment p t < normalizedMoment p s",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

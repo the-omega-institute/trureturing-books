@@ -245,6 +245,22 @@ $$
 
 在自由物质真空中，度规和类时向量的联合 Ward 恒等式在每个两粒子壳上成立。零总空间动量时，重—轻态对度规动量密度 $T^{0i}$ 和向量流 $J_i$ 有相同的非零振幅。对给定的双分量算例，在外部能量 $\Omega=3$ 处两者的空间对角谱密度均为 $13\sqrt{13}/(18432\pi)$。联合收缩 $\Omega(T^{0i}-J_i)$ 逐态消去这条谱切。接触项只产生动量多项式，谱切的非零间断因而提供了独立检验。 [联合 Ward 恒等式与精确回放](https://github.com/the-omega-institute/trureturing-experiments/tree/4a4174086e429c958cdd57bc693fe49675c1931f/experiments/quantum-geometry/aether-joint-matter-ward)
 
+在紧致欧氏模型中，热核减除给出包含重合点项的源恒等式。平直洛伦兹模型可用共同的质量平方平移配对调节物质圈。在去除调节器时，局部接触项可以保持联合 Ward 恒等式和正频谱切，所得推迟核仍支撑在度规因果锥内。这给出了平直背景上外部度规源和向量源的二次响应。 [欧氏行列式](https://github.com/the-omega-institute/trureturing-experiments/tree/f407ac5db616f40bf9ed96317da00986ec858fb2/experiments/quantum-geometry/aether-matter-contact-ward) [平直因果延拓](https://github.com/the-omega-institute/trureturing-experiments/tree/8c9bc40f317a6d7cca343f70c9aada68643d43be/experiments/quantum-geometry/aether-lorentzian-ward)
+
+在固定非零共同半径 $r$ 上，对零总空间动量的谱权重乘以 $\Omega^2$ 后求和，可以直接读出质量平方矩阵与梯度矩阵的对易子。对易子非零时，度规和向量流组成的动量源谱块秩为三，零空间由 $(x,-x)$ 组成。这个结论针对积分前的径向谱测度。 [有限物种的能量加权谱矩](https://github.com/the-omega-institute/trureturing-experiments/tree/770a46c12cddcd5ba467ba31f2b9f4dfc8010b30/experiments/quantum-geometry/aether-rest-cut-moment)
+
+::: {.proposition #prop-ch39-world-two-species-rest-moment-decay title="双物种的归一化静止谱矩严格递减" lean="D5/S3/Geometry/Lorentz/RestCutMoment.strictly_decreasing_moment"}
+在空间梯度矩阵 $C=\operatorname{diag}(c_a,c_b)$ 的本征基中，取 $c_a,c_b>0$。设实对称质量平方矩阵 $M^2$ 的首个对角元和行列式均为正，且 $\mathscr J=(M^2)_{12}(c_b-c_a)\ne0$。对任意平方半径 $0\le s<t$，有
+$$
+0<\frac{2\mathscr J^2}{\sqrt{\det(M^2+tC)}}<
+ \frac{2\mathscr J^2}{\sqrt{\det(M^2+sC)}}.
+$$
+:::
+
+::: proof
+质量矩阵的两个主子式条件保证第二个对角元也为正。随平方半径增大，行列式中的两个对角因子均为正且严格增大，非对角元的平方保持固定。因而两处行列式均为正，取倒数平方根时不等号反向。完整证明由 Lean 内核检查。
+:::
+
 可以用物质对的谱权重检验这个张量模需要多少动量才允许衰变。固定总空间动量 $K$ 时，两粒子能量的最小值决定谱连续区的下沿。对这组不对易的质量平方矩阵和空间梯度矩阵，重—轻通道的最小值须在两支群速度相等处求取。轻模有一段径向负曲率，但等群速度把重模限制在足以补偿这段负曲率的范围内。
 
 ::: {.proposition #prop-ch39-world-moving-matter-stationary-curvature title="重—轻驻点处的总径向曲率为正" lean="D5/S3/Geometry/Lorentz/MovingMatterThreshold.stationary_split_nondegenerate"}
@@ -256,6 +272,10 @@ $$
 :::
 
 同一平直真空下，直接顶点在自由张量能壳上依次开启轻—轻、重—轻、重—重三个通道，阈值动量分别约为 $2.00593$、$3.81467$、$6.04618$。首次开启时，两轻模等分动量。阈值处的两粒子动量共线，横向无迹极化使顶点为零，首项谱权重随超出阈值的动量按 $5/2$ 次幂增长。完整重整化张量极点的位置仍待求。 [零空间动量的混合谱](https://github.com/the-omega-institute/trureturing-experiments/tree/cec42fe4f037d8f25ccdbd63d76e2f7a6fdddbde/experiments/quantum-geometry/aether-mixed-cut) [运动重—轻通道](https://github.com/the-omega-institute/trureturing-experiments/tree/54de26a24154825d9ad5020b61cde4f2c8842adf/experiments/quantum-geometry/aether-moving-cut) [三个物质通道](https://github.com/the-omega-institute/trureturing-experiments/tree/5e6e5669b4119da71dd6379ff198f32bd9cebdfe/experiments/quantum-geometry/aether-diagonal-cut)
+
+这项谱检验也适用于物理自旋一模。在 $c_{13}=0$ 的平直双分量模型中，该模有纯横向类时向量代表，速度为 $1/\sqrt2$。重—轻谱切在唯一的动量 $8<K_*<9$ 处开启，高于阈值时谱权重严格为正，首项正比于 $(K-K_*)^{3/2}$。在最小能量的共线构型附近，横向流振幅随横向动量一次消失。张量振幅在对应构型上二次消失。这一区别给出了两种开启幂次。 [自旋一模的物理顶点](https://github.com/the-omega-institute/trureturing-experiments/tree/ea69873fdbb10e15d35e8dd837d0c56abb3a4f99/experiments/quantum-geometry/aether-spin-one-cut) [首次开启的精确区间与回放](https://github.com/the-omega-institute/trureturing-experiments/tree/0bcf326583ddeff057f627a3a2d8dbdb8aa0d835/experiments/quantum-geometry/aether-spin-one-onset)
+
+固定总动量 $K=20$ 时，把高斯物质响应代入横向引力方程并消去位移约束，可以把推迟传播子延拓过物质谱切。弱耦合极点的虚部在首阶为 $-g\rho_{AA}(\omega_0,K)/(4\omega_0)$，其中 $g=M_P^{-2}$、$\omega_0=10\sqrt2$，$\rho_{AA}$ 是规范归一化的横向波源谱密度。实局部项会改变实频移。在自由频率恰好等于重—轻阈值时，轻—轻通道已经给出衰减。延拓过轻—轻谱切后，重—轻阈值的两张解析分支上各有一个局部极点，位置在 $g^{5/2}$ 阶开始分离。 此处的极点来自高斯物质响应的重求和，动力学引力圈和完整相互作用极点仍是开放问题。 [平直模型的弱耦合共振](https://github.com/the-omega-institute/trureturing-experiments/tree/d5959c1040390d65ace4072c767b651d1505bfd1/experiments/quantum-geometry/aether-spin-one-resonance) [重—轻阈值的两个极点](https://github.com/the-omega-institute/trureturing-experiments/tree/0ab5739f3ad78d7262dcbc40362ffdc7c491880e/experiments/quantum-geometry/aether-spin-one-threshold-sheets)
 
 在固定空间动量下，同种物质对的高能谱权重随能量按四次幂增长，混合通道则趋于常数。偶频部分的色散积分因此需要对平方频率作三次减除。设 $z$ 为平方频率，在首个物质阈值以下，选取色散核为正的响应约定，其三阶 $z$ 导数是正谱矩。允许的偶频接触多项式在 $z$ 中至多二次，因而这个导数由谱决定。 [减除与谱矩复算](https://github.com/the-omega-institute/trureturing-experiments/tree/898409110fb7b2347d04f27c73fe6075df665a09/experiments/quantum-geometry/aether-dispersive-moment)
 
