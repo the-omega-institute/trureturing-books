@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f6429ca54285ab536a4550bc278ee94367708557",
-  "pinned_at": "2026-12-07T17:30:58Z",
+  "commit": "04ea3e3a991ebe42f7ec3a9a28809c79b9d756b3",
+  "pinned_at": "2026-12-07T18:25:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1926,14 +1926,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingNearUnitComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingNearUnitComparison.near_unit_gap_strict_comparison",
       "kind": "theorem",
-      "statement_id": "sha256:3ebfabe7e13a60ddcd11068ae65c24d4bc18a58760d6a2d5612f350e5607c50c",
+      "statement_id": "sha256:4822c0b86cd4a5feabcfba1e180efc5bbd0b3a387bfba87c775402184d1c721b",
       "line": 241,
-      "signature": "theorem near_unit_gap_strict_comparison : let profile",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem near_unit_gap_strict_comparison : let profile"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths.scale_optimizer_paths_at_one": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths",
@@ -2105,6 +2100,19 @@
       "statement_id": "sha256:581ed9e7dc714d2a0501b4ef30aed3d765e5910c4ad0f89a6cd893136f0f6ffe",
       "line": 511,
       "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWideGapComparison.gap_strictAntiOn_near_one": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWideGapComparison",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWideGapComparison.gap_strictAntiOn_near_one",
+      "kind": "theorem",
+      "statement_id": "sha256:70999fe5f85d8e06affa849fb846d3eee915dfbcfad638f37e8954f386301ebc",
+      "line": 950,
+      "signature": "theorem gap_strictAntiOn_near_one : let profile",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
