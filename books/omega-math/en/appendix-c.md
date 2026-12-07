@@ -553,6 +553,108 @@ If the collision involves the anchor, the corresponding original gap is at least
 
 These are manual finite real-source results. Approximate satisfaction of the realizability conditions is not exact membership; establishing the true candidate's source and bounding report errors are separate obligations. The phase convention, fixed height, complete labels and error norm cannot be dropped, nor can scalar energy recover all matrix entries. Actual zero data must still be acquired noncircularly: assuming distinct zeros to construct a matrix cannot prove those zeros distinct.
 
+**Unknown feature phases: collision and mirror orientation have different precision (manual derivation).** Retain the same $n\ge2$, $\alpha>0$, complete occurrence labels and real-source class, but now allow diagonal-unitary transformations $UC(\lambda)U^*$ without permuting labels. Use $\|E\|_{\max}=\max_{j,k}|E_{jk}|$ throughout; simultaneous unitary rephasing preserves this norm, rank and multiplicities. Squared moduli remain unchanged, while three-point cyclic products retain additional information.
+
+For a Hermitian unit-diagonal matrix $Z$ with every entry nonzero, put $T_{ijk}(Z)=Z_{ij}Z_{jk}Z_{ki}$. Entry moduli and all triangles $T_{ij0}$ rooted at a fixed label $0$ determine exactly its diagonal-unitary orbit. Phase cancellation proves necessity. Conversely, if these quantities agree for $Z,W$, set $u_i=Z_{i0}/W_{i0}$; equal moduli give $|u_i|=1$ and $u_0=1$. Substitute $Z_{j0}=u_jW_{j0}$ and $Z_{0i}=\overline{u_i}W_{0i}$ in the rooted-triangle equality and cancel the nonzero root edges to obtain $Z_{ij}=u_iW_{ij}\overline{u_j}$. This concerns complete nonzero matrices, not arbitrary sparse graphs.
+
+For a Cauchy source, put $x=\lambda_i-\lambda_j$, $y=\lambda_j-\lambda_k$ and $z=\lambda_k-\lambda_i=-x-y$. Direct multiplication gives
+
+$$
+\begin{aligned}
+D&=(\alpha^2+x^2)(\alpha^2+y^2)(\alpha^2+z^2)>0,\\
+\operatorname{Re}T_{ijk}&=\frac{\alpha^4(\alpha^2+x^2+xy+y^2)}D>0,\\
+\operatorname{Im}T_{ijk}&=-\frac{\alpha^3xyz}D.
+\end{aligned}
+$$
+
+Indeed, the three original denominators multiply to $\alpha(\alpha^2+x^2+xy+y^2)-ixy(x+y)$, with squared modulus $D$; taking its reciprocal proves the formulas. The imaginary part is nonzero exactly when the three values differ, and reflection $\lambda\mapsto-\lambda$ reverses its sign. Squared moduli determine the source only up to translation and reflection: choose a nonzero coordinate $b=\lambda_q-\lambda_p$ and align its sign, after which
+
+$$
+\lambda_i-\lambda_p
+ =\frac{(\lambda_i-\lambda_p)^2+b^2-(\lambda_i-\lambda_q)^2}{2b}
+$$
+
+fixes every coordinate. With at least three distinct values, sources in the same orbit therefore differ exactly by common translation. With at most two distinct values, reflection is also in the orbit: all triangles are real and moduli are unchanged, so the rooted-triangle criterion applies. This includes the all-equal case. The existing frozen declaration [`exists_real_rephasing_iff_triple_products_real`](lean:D5/S3/Quantum/PureState/BargmannRealRephasing.exists_real_rephasing_iff_triple_products_real) characterizes real rephasing for a Hermitian matrix with a nonzero row. Its manual specialization here says that a Cauchy source can be rephased to a real matrix exactly when it has at most two distinct values. The quantitative bounds below are outside that declaration.
+
+This also supplies exact source membership. For a proposed nonzero Hermitian unit-diagonal $Z$, first apply the preceding centered rank-one distance criterion to $|Z_{ij}|^2$. If it passes, reconstruct both possible source orientations and compare rooted triangles entry by entry. At least one orientation passes exactly when $Z$ belongs to a real-source orbit. Approximate satisfaction of the equalities supplies no stable noisy reconstruction theorem.
+
+**Collision distance with unknown phases.** Let the true source be distinct, with $g=\min_{i<j}|\lambda_i-\lambda_j|>0$ and $L=\max_i\lambda_i-\min_i\lambda_i$, retaining the repeated-source set $\mathcal S$. Define
+
+$$
+\begin{aligned}
+d_{\mathbb T}(\lambda)&=\inf_{\nu\in\mathcal S,\ U\text{ diagonal unitary}}
+ \|C(\lambda)-UC(\nu)U^*\|_{\max},\\
+q_\alpha(g)&:=1-\frac{\alpha}{\sqrt{\alpha^2+g^2}}
+ \le d_{\mathbb T}(\lambda)\le\frac{gL}{\alpha^2}.
+\end{aligned}
+$$
+
+Some pair entry of a repeated candidate has modulus one. The reverse triangle inequality and monotonicity of $q_\alpha$ prove the lower bound. An explicit source witness proves the upper bound: move label $p$ of a closest pair onto $q$, keeping all other values fixed; set $t=\lambda_p-\lambda_q$, choose $u_p=(2\alpha+it)/(2\alpha-it)$ and leave every other phase one. This phase has exactly unit modulus. For an affected $r\ne p$, put $x=\lambda_p-\lambda_r$ and $y=\lambda_q-\lambda_r$, so $x-y=t$. Exact cancellation removes the linear term:
+
+$$
+\begin{aligned}
+C(\lambda)_{pr}-u_pC(\nu)_{pr}
+ &=-\frac{\alpha t(x+y)}{(2\alpha-it)(\alpha-ix)(\alpha-iy)},\\
+|C(\lambda)_{pr}-u_pC(\nu)_{pr}|^2
+ &=\frac{\alpha^2t^2(x+y)^2}{(4\alpha^2+t^2)(\alpha^2+x^2)(\alpha^2+y^2)}.
+\end{aligned}
+$$
+
+Using $|t|=g$, $|x|,|y|\le L$ and the positive denominator bounds gives error at most $gL/\alpha^2$. The other column follows by conjugation; diagonal and unaffected entries agree. Rational inputs keep the entire witness in Gaussian rationals, without phase optimization.
+
+For two labels the lower bound is attained exactly: align the repeated source's off-diagonal unit phase with the original entry, giving error $q_\alpha(g)$. Their midpoint report is compatible with both actual candidates at radius $q_\alpha(g)/2$, and the triangle inequality excludes smaller radii; the report need not be a source. The earlier $\alpha=4$, source $0,3$ witness $Q_{12}=(4-3i)/5$ fails calibrated membership but is a rephased repeated source, so $1/5$ is now an actual collision distance. No attained infimum or exact constant is claimed for general $n$.
+
+Along the fixed distinct shape $\lambda_i=\lambda_0+\delta\mu_i$, $\delta\downarrow0$, put $m=\min_{i<j}|\mu_i-\mu_j|>0$ and $M=\max_i\mu_i-\min_i\mu_i$, so $g=\delta m$ and $L=\delta M$. The identity
+
+$$
+q_\alpha(g)=\frac{g^2}{\sqrt{\alpha^2+g^2}(\sqrt{\alpha^2+g^2}+\alpha)}
+$$
+
+and the two-sided bounds prove quadratic collision distance. The explicit witness's midpoint gives ambiguity of the same order. With an independently certified report error at most $\eta$, the a posteriori test $|\widehat Z_{ij}|+\eta<1$ for every $i<j$ excludes repetitions; every report in the error ball passes if $2\eta<q_\alpha(g)$. This is sharp for two labels and need not exploit all geometry for larger sources.
+
+A separated anchor still restores the linear scale. Source entries have modulus at most one, so $||v|^2-|w|^2|\le2|v-w|$. Gauge invariance of squared moduli gives $d_R\le2d_{\mathbb T}\le2d_C$. In the preceding triple $(0,\delta,b)$, set $q=b^2/(4\alpha^2+b^2)$, $c=3\alpha^2b/(4(\alpha^2+b^2)^2)$ and $k=\min(c,2q/b)>0$. Its already proved lower bound gives
+
+$$
+\frac{k\delta}{2}\le d_{\mathbb T}(0,\delta,b)\le\frac{\delta}{\alpha}
+\qquad(b>0,\ 0<\delta\le b/2).
+$$
+
+The calibrated closest-pair collapse supplies the upper bound. Quadratic scaling concerns the whole shrinking cluster and does not follow from its smallest gap alone.
+
+**Mirror orientation has a cubic scale.** Define $e_{\mathbb T}(\lambda)=\inf_U\|C(\lambda)-UC(-\lambda)U^*\|_{\max}$. Telescoping a product of three factors of modulus at most one bounds its difference by the sum of three entry errors. Gauge phases cancel and reflection conjugates the product, so
+
+$$
+e_{\mathbb T}(\lambda)\ge\frac23\max_{i,j,k}|\operatorname{Im}T_{ijk}|.
+$$
+
+Root-edge normalization gives an explicit upper bound. Put $r_i=|C_{i0}|>0$ and $v_i=\overline{C_{i0}}/r_i$. Then $H_{ij}=v_iC_{ij}\overline{v_j}=T_{ij0}/(r_ir_j)$; the reflected source normalizes to $\overline H$. These are actual orbit representatives with entry difference $2|\operatorname{Im}T_{ij0}|/(r_ir_j)$. For this rooted triangle's differences $x,y,z$, the formula becomes
+
+$$
+\frac{|\operatorname{Im}T_{ij0}|}{r_ir_j}
+ =\frac{\alpha|xyz|}{(\alpha^2+x^2)\sqrt{\alpha^2+y^2}\sqrt{\alpha^2+z^2}}
+ \le\frac{|xyz|}{\alpha^3}.
+$$
+
+Along the same fixed shape, choose three different values with $V=(\mu_i-\mu_j)(\mu_j-\mu_k)(\mu_k-\mu_i)\ne0$. Then
+
+$$
+\begin{aligned}
+\frac{\delta^3|V|}{\alpha^3(1+\delta^2M^2/\alpha^2)^3}
+ &\le|\operatorname{Im}T_{ijk}|\le\frac{\delta^3|V|}{\alpha^3},\\
+e_{\mathbb T}(\lambda)&\le\frac{2\delta^3M^3}{\alpha^3}.
+\end{aligned}
+$$
+
+Together with the triangle lower bound this proves cubic orientation distance; with at most two distinct values the distance is zero. Reflection preserves distinctness and multiplicities, so orientation ambiguity is not a collision witness.
+
+For report entry errors at most $\eta$, expand the error in the true three-factor product, retaining three linear, three quadratic and one cubic term:
+
+$$
+|T_{ijk}(\widehat Z)-T_{ijk}(Z)|\le3\eta+3\eta^2+\eta^3.
+$$
+
+A reported imaginary part whose absolute value strictly exceeds this budget certifies its true sign. This supplies cubic sufficient orientation precision; the midpoint of the actual rooted mirror representatives gives ambiguity of the same order, proving the worst-case exponent sharp. Squared moduli cannot distinguish reflection at any precision. Thus calibrated collision detection has a linear scale, unknown-phase whole-cluster collision detection a quadratic scale, and its mirror orientation a cubic scale, with different candidate classes and information. Complete counts, noncircular acquisition of matrices or cyclic products, positive denominator margins, all exterior zeros, Gaussian factors and normalization errors still need independent certification. These finite manual arguments establish no actual $\Xi$ zero simplicity.
+
 **Adaptive height and the missing acquisition.** If $h=\kappa\delta$ for fixed $\kappa>0$, then
 
 $$

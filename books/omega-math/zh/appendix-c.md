@@ -553,6 +553,108 @@ $$
 
 这些均是有限真实源的手工结论。近似满足实现条件不等于精确属于源类；真实候选的来源证明与报告误差界是不同义务。相位规范、固定高度、完整标签与误差范数不能省略，也不能从标量能量恢复全部矩阵元。实际零点仍须非循环取得这些数据，不能先假定零点互异来构造一个“证明”互异的矩阵。
 
+**未知特征相位：碰撞与镜像定向的精度不同（手工推导）。** 保持上述 $n\ge2$、$\alpha>0$、全部出现标签和真实源类，但现在允许对角酉变换 $UC(\lambda)U^*$，不置换标签。统一使用 $\|E\|_{\max}=\max_{j,k}|E_{jk}|$；共同酉重相位保持此范数、秩和重数。平方模仍不变，三点循环积还保留另一类信息。
+
+对每个元素非零的 Hermitian 单位对角矩阵 $Z$，记 $T_{ijk}(Z)=Z_{ij}Z_{jk}Z_{ki}$。各元素模与全部以固定标签 $0$ 为根的 $T_{ij0}$，恰好决定其对角酉轨道。必要性来自相位相消。反过来，若 $Z,W$ 的这些量相同，置 $u_i=Z_{i0}/W_{i0}$；模相等给出 $|u_i|=1$、$u_0=1$。在根三角形等式中代入 $Z_{j0}=u_jW_{j0}$ 和 $Z_{0i}=\overline{u_i}W_{0i}$，约去非零根边，得 $Z_{ij}=u_iW_{ij}\overline{u_j}$。这只针对完整非零矩阵，不是稀疏图的一般结论。
+
+在 Cauchy 源中，令 $x=\lambda_i-\lambda_j$、$y=\lambda_j-\lambda_k$、$z=\lambda_k-\lambda_i=-x-y$，直接相乘给出
+
+$$
+\begin{aligned}
+D&=(\alpha^2+x^2)(\alpha^2+y^2)(\alpha^2+z^2)>0,\\
+\operatorname{Re}T_{ijk}&=\frac{\alpha^4(\alpha^2+x^2+xy+y^2)}D>0,\\
+\operatorname{Im}T_{ijk}&=-\frac{\alpha^3xyz}D.
+\end{aligned}
+$$
+
+确切地，三个原分母的乘积为 $\alpha(\alpha^2+x^2+xy+y^2)-ixy(x+y)$，平方模为 $D$；取倒数即得公式。三点值两两不同时虚部非零，反射 $\lambda\mapsto-\lambda$ 将其反号。平方模只确定平移及反射：选非零坐标 $b=\lambda_q-\lambda_p$ 并对齐其符号后，每个坐标由
+
+$$
+\lambda_i-\lambda_p
+ =\frac{(\lambda_i-\lambda_p)^2+b^2-(\lambda_i-\lambda_q)^2}{2b}
+$$
+
+唯一确定。因此，有至少三个不同值时，同轨道的源恰相差共同平移；至多两个不同值时，反射也在同一轨道，因为全部三角形均实且模不变，根三角形判据适用。全相等情形亦包括在内。已有冻结声明 [`exists_real_rephasing_iff_triple_products_real`](lean:D5/S3/Quantum/PureState/BargmannRealRephasing.exists_real_rephasing_iff_triple_products_real)针对具有非零一行的 Hermitian 矩阵，刻画何时可重相位为实矩阵；这里的手工特化是：Cauchy 源可如此重相位，当且仅当至多有两个不同值。以下定量界不属于该声明。
+
+这也给出精确源成员判据。对候选非零 Hermitian 单位对角 $Z$，先对 $|Z_{ij}|^2$ 应用上文的中心化秩一距离判据；若通过，重建源的两个可能定向，再逐项比较根三角形。至少一个定向通过，当且仅当 $Z$ 属于某个真实源轨道。近似满足等式不提供带噪稳定重建。
+
+**相位未知时到碰撞类的距离。** 设真实源互异，$g=\min_{i<j}|\lambda_i-\lambda_j|>0$，$L=\max_i\lambda_i-\min_i\lambda_i$，沿用重复源集合 $\mathcal S$。定义
+
+$$
+\begin{aligned}
+d_{\mathbb T}(\lambda)&=\inf_{\nu\in\mathcal S,\ U\text{ diagonal unitary}}
+ \|C(\lambda)-UC(\nu)U^*\|_{\max},\\
+q_\alpha(g)&:=1-\frac{\alpha}{\sqrt{\alpha^2+g^2}}
+ \le d_{\mathbb T}(\lambda)\le\frac{gL}{\alpha^2}.
+\end{aligned}
+$$
+
+重复候选的某一对元素模为一，反三角不等式及 $q_\alpha$ 的单调性给出下界。上界有实际源见证：将最近一对中的标签 $p$ 移到 $q$，其余不动；置 $t=\lambda_p-\lambda_q$，仅在标签 $p$ 取相位 $u_p=(2\alpha+it)/(2\alpha-it)$，其余相位为一。它的模严格为一。对受影响的 $r\ne p$，置 $x=\lambda_p-\lambda_r$、$y=\lambda_q-\lambda_r$，则 $x-y=t$，精确消去线性项得
+
+$$
+\begin{aligned}
+C(\lambda)_{pr}-u_pC(\nu)_{pr}
+ &=-\frac{\alpha t(x+y)}{(2\alpha-it)(\alpha-ix)(\alpha-iy)},\\
+|C(\lambda)_{pr}-u_pC(\nu)_{pr}|^2
+ &=\frac{\alpha^2t^2(x+y)^2}{(4\alpha^2+t^2)(\alpha^2+x^2)(\alpha^2+y^2)}.
+\end{aligned}
+$$
+
+由 $|t|=g$、$|x|,|y|\le L$ 和分母的正下界，误差至多 $gL/\alpha^2$；其余列由共轭给出，对角及未动元素相同。整个见证在有理输入时只用高斯有理数，不依赖相位优化。
+
+两个标签时下界精确达到：把重复源的非对角单位相位对齐原元素，误差恰为 $q_\alpha(g)$。两个真实候选的中点报告在半径 $q_\alpha(g)/2$ 同时兼容二者，更小半径由三角不等式排除；报告本身不必是源。此前 $\alpha=4$、源 $0,3$ 的 $Q_{12}=(4-3i)/5$ 虽不属校准源类，却正是重复源的重相位，故此时 $1/5$ 是真实碰撞距离。一般 $n$ 不宣称下确界达到或常数精确。
+
+沿固定互异形状 $\lambda_i=\lambda_0+\delta\mu_i$、$\delta\downarrow0$，写 $m=\min_{i<j}|\mu_i-\mu_j|>0$、$M=\max_i\mu_i-\min_i\mu_i$，则 $g=\delta m$、$L=\delta M$。恒等式
+
+$$
+q_\alpha(g)=\frac{g^2}{\sqrt{\alpha^2+g^2}(\sqrt{\alpha^2+g^2}+\alpha)}
+$$
+
+与两侧界证明碰撞距离为二次尺度；显式见证的中点给出同阶歧义。若已独立认证报告误差至多 $\eta$，后验测试 $|\widehat Z_{ij}|+\eta<1$ 对全部 $i<j$ 成立便排除重复；每份误差内报告均通过的充分条件是 $2\eta<q_\alpha(g)$。两标签时它是锐的，一般情形可未充分利用几何信息。
+
+外部锚点仍可恢复线性尺度。因源元素模不超过一，$||v|^2-|w|^2|\le2|v-w|$，且平方模规范不变，故 $d_R\le2d_{\mathbb T}\le2d_C$。上文三点源 $(0,\delta,b)$ 的下界令 $q=b^2/(4\alpha^2+b^2)$、$c=3\alpha^2b/(4(\alpha^2+b^2)^2)$、$k=\min(c,2q/b)>0$，即给出
+
+$$
+\frac{k\delta}{2}\le d_{\mathbb T}(0,\delta,b)\le\frac{\delta}{\alpha}
+\qquad(b>0,\ 0<\delta\le b/2).
+$$
+
+上界可用校准源的最近对移动。二次结论针对整簇缩小，不由最小间隙单独决定。
+
+**镜像定向的三次尺度。** 定义 $e_{\mathbb T}(\lambda)=\inf_U\|C(\lambda)-UC(-\lambda)U^*\|_{\max}$。模不超过一的三因子乘积逐项相减，给出差至多三个元素误差之和。相位相消而反射共轭循环积，因此
+
+$$
+e_{\mathbb T}(\lambda)\ge\frac23\max_{i,j,k}|\operatorname{Im}T_{ijk}|.
+$$
+
+显式上界来自根边归一化。令 $r_i=|C_{i0}|>0$、$v_i=\overline{C_{i0}}/r_i$，则 $H_{ij}=v_iC_{ij}\overline{v_j}=T_{ij0}/(r_ir_j)$；反射源同样归一化为 $\overline H$。它们是实际轨道代表，差为 $2|\operatorname{Im}T_{ij0}|/(r_ir_j)$。对该根三角形的差 $x,y,z$，公式化为
+
+$$
+\frac{|\operatorname{Im}T_{ij0}|}{r_ir_j}
+ =\frac{\alpha|xyz|}{(\alpha^2+x^2)\sqrt{\alpha^2+y^2}\sqrt{\alpha^2+z^2}}
+ \le\frac{|xyz|}{\alpha^3}.
+$$
+
+沿同一固定形状，取三个互异值的 $V=(\mu_i-\mu_j)(\mu_j-\mu_k)(\mu_k-\mu_i)\ne0$，便有
+
+$$
+\begin{aligned}
+\frac{\delta^3|V|}{\alpha^3(1+\delta^2M^2/\alpha^2)^3}
+ &\le|\operatorname{Im}T_{ijk}|\le\frac{\delta^3|V|}{\alpha^3},\\
+e_{\mathbb T}(\lambda)&\le\frac{2\delta^3M^3}{\alpha^3}.
+\end{aligned}
+$$
+
+结合三角形下界，这证明定向距离为三次尺度；至多两个不同值时则为零。镜像保留源的互异性与重数，所以定向歧义并不是碰撞见证。
+
+报告的元素误差不超过 $\eta$ 时，在真实三因子乘积中展开误差，保留三项线性、三项二次和一项三次项，得
+
+$$
+|T_{ijk}(\widehat Z)-T_{ijk}(Z)|\le3\eta+3\eta^2+\eta^3.
+$$
+
+报告虚部绝对值严格超过此预算就认证真实符号。这给出三次阶的充分定向精度；根归一化的两枚实际镜像代表之中点给出同阶歧义，证明最坏情形指数锐。平方模在任何精度都不能区分反射。至此，校准相位的碰撞尺度为线性、未知相位整簇碰撞为二次、其镜像定向为三次；各自候选类与测量信息均不同。完整计数、非循环的矩阵或循环积采集、正分母裕量、全部外部零点、Gaussian 因子及归一化误差仍须独立取得。这些有限手工论证没有认证实际 $\Xi$ 零点单重性。
+
 **自适应高度与尚缺的采集。** 若 $h=\kappa\delta$、$\kappa>0$ 固定，则
 
 $$
