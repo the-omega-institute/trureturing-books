@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "04811c0157ebaf6a743945d1ac29cfb8fadf49a8",
-  "pinned_at": "2026-12-07T08:14:02Z",
+  "commit": "7f78910138c279bdcc64427a034f26d931b3ace5",
+  "pinned_at": "2026-12-07T09:12:06Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1874,8 +1874,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingEndpointQuotient.endpoint_gap_quotient_unique",
       "kind": "theorem",
-      "statement_id": "sha256:d5f59a70750679f1fb50e27b3971b77ed84c257c942657e0eae3c70831869735",
-      "line": 456,
+      "statement_id": "sha256:528a7ba2fa9156b7cb10d6771aadfabd545b7eff49cb7837e61f59f125a06fc4",
+      "line": 486,
       "signature": "theorem endpoint_gap_quotient_unique : let profile",
       "axioms": [
         "Classical.choice",
@@ -19651,6 +19651,19 @@
       "statement_id": "sha256:28e7c307705f773ee3317d785e10e7e2733d0bbb9ebf71ba465f8e88c0a6021b",
       "line": 270,
       "signature": "theorem minimum_bell_weight_negativity (P R : StdSimplex ℝ (Fin 4)) : let negativity (m : JointTable)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingUnequalCuts.exists_coupling_iff_cuts": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingUnequalCuts",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingUnequalCuts.exists_coupling_iff_cuts",
+      "kind": "theorem",
+      "statement_id": "sha256:4b080ecfc2235c6c7f5d8af5ae6d8fd9f250f4739e68f9e190f7d7fae012abb8",
+      "line": 938,
+      "signature": "theorem exists_coupling_iff_cuts (P R Q : StdSimplex ℝ (Fin 4)) : (∃ m, HasMarginals P.weights R.weights m ∧ ∀ k, xorWeight m k = Q.weights k) ↔ ∀ k : Fin 4, k ≠ 0 → let s",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
