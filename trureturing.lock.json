@@ -24380,6 +24380,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/IntegerClockPhase.integer_clock_phase_iff": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/IntegerClockPhase",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.IntegerClockPhase.integer_clock_phase_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:a434a7e99222d5557f26036620cccaa1703a48c6c96abe09c6ccc386897a0702",
+      "line": 84,
+      "signature": "theorem integer_clock_phase_iff (a b c B : ℤ) (t : ℝ) (hg : 0 < Int.gcd (Int.gcd a b : ℤ) c) : let g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/NoncommutingClockSublevel.noncommuting_sum_sublevel_rank_bound": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/NoncommutingClockSublevel",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.NoncommutingClockSublevel.noncommuting_sum_sublevel_rank_bound",
