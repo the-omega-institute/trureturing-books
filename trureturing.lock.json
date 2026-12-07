@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8e80243f923489246f491ab346ed5ca74c12839c",
-  "pinned_at": "2026-12-07T15:59:07Z",
+  "commit": "95c0f9b322b976bab49b54545c196ac7359d1458",
+  "pinned_at": "2026-12-07T16:46:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -24029,6 +24029,19 @@
       "statement_id": "sha256:c0ab7dddd1dffa096871e0ed4355acb5f153671bd26978a9886aa8c29e6fbf58",
       "line": 235,
       "signature": "theorem proca_transverse_rescaled_ode (D : ℕ) {H t : ℝ} (hH : 0 < H) (ht : t < 0) (k m : ℝ) (A : ℝ → ℝ) (hA : ∀ s < 0, DifferentiableAt ℝ A s) (hA' : DifferentiableAt ℝ (deriv A) t) : let Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/CurvedLatticeCoercivity.sharp_lattice_bound": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/CurvedLatticeCoercivity",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.CurvedLatticeCoercivity.sharp_lattice_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:ac3d38739f5e7b9c4d366485ed24c43df25e4c71d9f1a6f3319aa2288afd57c7",
+      "line": 91,
+      "signature": "theorem sharp_lattice_bound (r₀ t₀ : ℝ) (hr₀ : 0 < r₀) (ht₀ : 0 < t₀) : let sample : ℝ → ℝ → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
