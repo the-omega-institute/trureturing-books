@@ -797,3 +797,135 @@ $$
 $$
 
 for every fixed legal $d$. Thus the [aligned all-radius law](#ou-native-aligned-endpoint-all-noise) applies for sufficiently large $X$. Its uncapped fifth-root interval occurs exactly for $s_\theta>\rho^2$, with threshold $\rho^2\asymp(\log X)^{-2}$. The fixed-noise-radius angular crossover remains $\rho^{10/9}\asymp(\log X)^{-10/9}$, and the displayed actual fixed-radius corollary follows by substitution.
+
+## All angles and all noise radii for a signed endpoint displacement {#ou-native-signed-endpoint-all-noise}
+
+When the minimum moves to either side of the endpoint, the fifth-root contribution is also limited by $E/D$. Keep the original two-target model, legal radius $d$ and band orientation $\sigma\in\{-1,1\}$ of the [endpoint low-noise theorem](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-low-noise), and put
+$$
+s_*=\sigma(r_*-1),\qquad \delta=(s_*)_+,\qquad \lambda=(-s_*)_+,
+\qquad w=g+\lambda,\qquad D=w+\delta.
+$$
+Require that page's [finite-scale geometry through saturation](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise), which gives $D\ge w\ge g>0$, $w,D\to0$, uniformly positive bounded $H_X,M_X$, comparable target weights with maximum one, uniformly bounded affine interpolation coefficients and derivatives, and
+$$
+cw\le W\le C,\qquad L\lesssim D+W,\qquad
+L_0\asymp D,\quad W_{L_0}\asymp w,\qquad W_v\lesssim D+v.
+$$
+The last bound concerns pairs with first width $1$ and small inward distance $v$. Retain the signed-crossing condition $-\sigma h_{\tau_0}(-y_*)\ge c_0>0$ at the fixed interior width there. Require the original model's established physical legality bound $B/g=o(1)$, so all legal fits have uniformly bounded normalized vectors. Fix $C_a>0$ and assume
+$$
+0<\rho=\frac{w^3}{B}\le\rho_0,\qquad
+a_w=\frac Bw\le C_a\rho^2
+\quad\Longleftrightarrow\quad B^3\le C_a w^7,
+$$
+where $\rho_0$ is sufficiently small for the fixed geometric constants and $C_a$. The ratio $w/g$ may grow without bound, so we keep $a_X=B/g$ and $a_w=B/w$ distinct. For every $0<s=s_\theta\le1$, with $\xi=sE$, the deterministic risk with at most two adaptive paired queries satisfies
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E)\asymp
+\begin{cases}
+0,&E=0,\\[2pt]
+d\sqrt{wE}/B,&0<E\le wB^2,\\[2pt]
+\displaystyle\frac dB\min\left\{B,\max\left\{(Bw^2E)^{1/3},
+\min\left(\frac ED,(BsE^3)^{1/5}\right)\right\}\right\},&E\ge wB^2.
+\end{cases}
+$$
+Recovery at $E=0$ is exact, and errors remain modulo one common sign. The constants depend only on the stated fixed constants, uniformly in the qualifying finite scale, displacement, legal radius, angle and noise radius.
+
+### Upper bound with a separate norm-pilot branch
+
+Zero noise and $E\le wB^2$ follow from the endpoint low-noise theorem. For $E\ge wB^2$, write
+$$
+C_E=(Bw^2E)^{1/3},\qquad F_s=(BsE^3)^{1/5},\qquad
+Z=\max\{C_E,\min(E/D,F_s)\},\qquad E_c=B^2/w^2.
+$$
+If $Z\ge B$, output zero. Otherwise $E<E_c$ and we put $S=E/Z$. If $S\le D$, use the tuned pair at distance $L_0$ with $W_{L_0}\asymp w$, and threshold $T=C_0(BE/w)^{1/3}\gtrsim\max(B,\sqrt E)$. Before absorbing $E/D$, the [signed cubic upper bound](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-cubic-window) already gives diameter $O(C_E+E/D)=O(Z)$, using $E/D\le Z$. Orient by $t\ge0$ for $A\le T$. For $A>T$, orient by $c>0$ and use the signed crossing from $L_0$ to force $t<0$.
+
+Now suppose $S>D$. Then $Z\ge F_s$, and $C_E\le Z<E/w$ implies $E>\sqrt B\,w^{5/2}$. With $u=\max(s,\rho^2)$,
+$$
+\begin{aligned}
+w^2&=\rho a_w,& B^{2/3}&=a_w\rho^{1/3},&
+Z/B&\ge\sqrt\rho,& S&\le B/w^2=O(\sqrt\rho),\\
+E&<E_c=O(\rho^4)=o(u),& B/u&\lesssim w=O(\rho^{3/2}),&
+w+S+B/u&\lesssim Z/B,& Z^5&\ge BuE^3.
+\end{aligned}
+$$
+For the last bound, $Z\ge F_s$ covers $s$, and $B\rho^2E^3/C_E^5=(E/E_c)^{4/3}\le1$ covers $\rho^2$. Also $E\le Z$. Fix sufficiently large $M$, and take the threshold constants $C_0$ below sufficiently large. Query the endpoint and use $x,A,\alpha,c,t$ from the [compatible-fit geometry](#ou-native-endpoint-angle-geometry). Their squared-pilot error remains $O(xE+E^2+\xi)$, uniformly in $w/g$ by the physical legality bound.
+
+If $x\le Mu$, take $\epsilon=CuE$, $v=\max(L_0,S)\lesssim S$ and $T=C_0Z/v$. Then $W_v=O(v)$, $v\lesssim Z/B$, $E/v\le Z$, and $B\epsilon v^2\lesssim BuE^3/Z^2\le Z^3$. A sufficiently large fixed $C_0$ makes $T/B$ large and $\epsilon/T^2$ small. For $A\le T$, use the base and orient $t,t'\ge0$. For $A>T$, orient $c,c'>0$ and cross from $v$, giving $L\ge v$, $W\lesssim v+B/A$ and $t,t'<0$. The [small-weak-coordinate proof](#ou-native-endpoint-angle-upper) gives, respectively,
+$$
+O(vT+E/v),\qquad O(E/v+v\epsilon/T+B\epsilon/T^2)=O(Z).
+$$
+
+If $x>Mu$, then $\epsilon=CxE=o(x^2)$ and every fit has $|\alpha|\asymp x$. Split again using the norm pilot. Fix small $\kappa_p>0$. If $A\ge\kappa_px$, orient $c,c'>0$, so $c,c'\asymp A$ and $|c-c'|\lesssim xE/A=O(E)$. Choose a fixed separated second width, with $W,L^{-1}=O(1)$. For common signs of $t,t'$, ordinary magnitude comparison gives $|t-t'|=O(E)$. For opposite signs, write $Z_1=\alpha e+U$, $tm=ye+V_\perp$, and $ct=\alpha y+U\cdot V_\perp$. Weak-coordinate discrepancies are $O(E)$ and strong discrepancies are $O(\xi)$, hence
+$$
+A(|t|+|t'|)\lesssim |ct-c't'|
+\lesssim xE+\xi+E(|t|+|t'|).
+$$
+Since $A\gtrsim x\gg E$ and $\xi\lesssim xE$, absorption gives $|t|+|t'|=O(E)$. Both sign cases have weighted diameter $O(E)=O(Z)$.
+
+If $A<\kappa_px$, sufficiently small $\rho_0$ ensures $|c|\le2\kappa_px$ for every fit, so $|\alpha|-|c|\ge cx$. The [root comparison](#ou-native-endpoint-angle-upper) applies in common-sign orientations of $t,t'$ and gives
+$$
+|t-t'|\lesssim\big((E+|c-c'|)|t'|+\xi\big)/x.
+$$
+Choose
+$$
+v=\max\{L_0,\xi/(Zx)\},\qquad
+v_*=\begin{cases}w,&v=L_0,\\v,&v>L_0,\end{cases}
+\qquad G=v_*+B/x,\qquad T=C_0Z/G.
+$$
+At $v=L_0$, use the tuned bound $W_v=O(w)$. For $v>L_0\asymp D$ we have $W_v=O(v)$. Thus $W_v=O(v_*)$, $G\lesssim w+\xi/(Zx)+B/u\lesssim Z/B$, and
+$$
+B\epsilon G^2\lesssim Bw^2E+B^3E/u+
+\frac{BE\xi^2}{Z^2x}\lesssim Z^3.
+$$
+The middle term is $(a_w^2/u)C_E^3=O(\rho^2 C_E^3)$. For the last term use $\xi^2/x\lesssim sE^2$. Hence $T/B$ is large and $\epsilon/T^2$ small. For $A\le T$, use the base and orient $t,t'\ge0$. For $A>T$, orient $c,c'>0$ and use the signed crossing, giving $L\ge v$, $W\lesssim v_*+B/A$ and $t,t'<0$. Legality at the unit-weight target gives $|t'|/L\lesssim B+|c'|W$. The [all-radius upper-bound diameter comparison](#ou-native-aligned-endpoint-all-noise) therefore gives the two bounds
+$$
+O(GT+GE+\xi/(xv)),\qquad
+O(G\epsilon/T+B\epsilon/T^2+GE+\xi/(xv)).
+$$
+Both are $O(Z)$ by the pilot inequality, $Z<B$, $GE\lesssim ZE_c/B=O(\sqrt\rho Z)$ and $\xi/(xv)\le Z$. The true model supplies a compatible legal fit. The residue factor $d/(2B)$ converts these diameters into the upper bound.
+
+### The three exact lower constructions at signed scales
+
+The [endpoint all-noise lower bound](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise) supplies the capped cubic contribution and the matching law for $s\ge1/4$. It remains to treat $0<s\le1/4$, $E<E_c$ and $\min(E/D,F_s)\ge C_E$. Put
+$$
+z=\kappa\min(B,E/D,F_s),\qquad a=z^2/E,\qquad e_0=E/B^{4/3},
+$$
+with fixed sufficiently small $\kappa>0$. Since $F_s\ge C_E$ and $E<E_c$,
+$$
+\rho^{5/6}\le e_0<\rho^{-2/3},\qquad
+s\ge\rho^{10/9}e_0^{-4/3}\ge\rho^2.
+$$
+The [variable-radius tilted scale estimates](#ou-native-aligned-endpoint-all-noise), with $w$ replacing $g$ and $z\le\kappa F_s$, give term by term
+$$
+\frac{ag}{z}\le\frac{aw}{z}=\frac{zw}{E}\le\kappa,\qquad
+\frac as\le C\kappa^2\rho,\qquad
+\frac{zB}{sE}\le C\kappa\rho,\qquad
+z^5\le\kappa^5 BsE^3,\qquad E/z\ge D/\kappa.
+$$
+The bounds for $a/s$ and $zB/(sE)$ use $B^{2/3}=a_w\rho^{1/3}\le C_a\rho^{7/3}$. Decreasing $z$ preserves them. Use the tilted frames and $V_0,h,W,L,\ell_0,t_0,q_a$ defined in the [causal lower bound](#ou-native-endpoint-angle-lower), with their formulas unchanged. Issue the two plane projections of $H_X(r_1)V_0/M_X(r_1)$ before the second width is selected. Exact cancellation still gives $q_a(-y_*)=0$, $|t_0|\lesssim aW$ and $\mathcal L_X(q_a)\lesssim ag\le\kappa z$.
+
+In that section's “Small width separation” construction, replace the boundary by $L\le C_*E/z$. The same-frame slope perturbation $\eta z\ell_0$ has per-plane effect at most $C\eta szL\le C\eta C_*\xi$. Fix large $C_*$ and then sufficiently small $\eta$ to make the midpoint admissible. Exact cancellation gives target separation $\gtrsim\eta z$ for both common signs, and both model norms are below $2B$.
+
+If $L>C_*E/z$, then $E/z\ge D/\kappa$ and $L\lesssim D+W$ give $W\gtrsim L$, $W/g\ge cC_*/\kappa$ and $aW\gtrsim C_*z$. In the same section's “Large separation with $aW\le B$” opposite-frame construction, the first reply remains exact and the strong data match exactly. The weak discrepancy is at most $C\eta azL/s\le C\eta zB/s\le C\eta\kappa\rho E$. Legality follows from $\mathcal L_X(q_\pm)\le B+C\eta z<2B$. The estimate $\beta_-/s=1+O(a/s)$ and $aW\gtrsim C_*z$ make both the sum and difference norms at least $cz$.
+
+In that section's “Large separation with $aW>B$” fixed-strong-coefficient rotation curve, set $\varepsilon=\eta z/W$. Now $\varepsilon/a<\eta\kappa$ and $W/g>\kappa^{-2}$, so the original inverse branch and derivative identities apply, with $b\asymp x(b)\asymp s$ and $|b-s|\lesssim\varepsilon$. The nodewise weak-data derivative remains $O(a/s)$, so every full weak discrepancy is at most
+$$
+C a\varepsilon/s<C\eta\frac{z^5}{sBE^2}\le C\eta\kappa^5E.
+$$
+Strong coefficients agree exactly at both nodes. The bounds $\|P_\ell e\|\le s$ and $M_X\ge c>0$ convert the weak discrepancies in both large-separation cases into per-plane errors at most $\xi$. The issued first reply is exact for the baseline and admissible for the perturbation. Use the midpoint for the second reply. The original bounds $\mathcal L_X(q_c-q_a)\lesssim\eta z$, $|h(-y_*)|\ge W-Cg\ge W/2$ and the bracket $\varepsilon(1+O(a/s))$ prove legality and separation $\gtrsim\eta z$ under both common signs. The cancellation cost in the small-separation and rotation-curve constructions remains $O(ag)$.
+
+All three constructions explain the same issued first reply. Under that section's “Causal order of replies and boundaries”, a repeated second width or a stop after one query is handled by constructing with any unread distinct width, retaining the first reply and reusing it on a repeat. The empty-record lower bound covers zero queries. Each completed record is explained by two fixed legal models, each sharing one fixed frame across both queries. The residue factor $d/(2B)$ and half the two-model distance give $cdz/B$. Taking the maximum with the cubic contribution proves the lower bound.
+
+### Saturation and equality cases
+
+The angular contribution reaches $B$ exactly when $E\ge BD$ and $E\ge E_5:=B^{4/3}s^{-1/3}$. The cubic term reaches $B$ at $E_c$, so the saturation scale is
+$$
+E_{\mathrm{sat}}=\min\{E_c,\max(BD,E_5)\}.
+$$
+At this radius the preceding witnesses or the cubic cap give the lower bound. Monotonicity of the noise sets extends it to larger radii, and the zero estimator gives the upper bound $d$. If $B\le w^2D$, then $E_c\le BD$ and the cubic scale saturates for every angle. If $B>w^2D$, the angular term reaches the cap strictly earlier exactly when $s>\rho^2$. At $s=\rho^2$, $E_5=E_c$ and the two saturation radii agree. When $B=w^2D$, $BD=E_c$, with a tied cap for $s\ge\rho^2$ and a later angular cap for $s<\rho^2$. The two angular cap radii can agree at an admissible angle exactly when $B/D^3\le1$, and then equality holds at $s=B/D^3$. If also $B=w^2D$, then $s=\rho^2$ makes all three cap radii equal.
+
+The three pairwise equality radii before capping are
+$$
+E_{CL}=\sqrt B\,wD^{3/2},\qquad
+E_{L5}=\sqrt{Bs}\,D^{5/2},\qquad
+E_{C5}=\sqrt B\,w^{5/2}s^{-3/4}.
+$$
+If $s>(w/D)^2$, the envelope runs through cubic, linear and fifth-root branches, agreeing at each boundary until capped. Equality $s=(w/D)^2$ makes all three radii coincide. If $s<(w/D)^2$, the linear term never dominates, and the envelope passes directly from cubic to fifth root at $E_{C5}$ if still uncapped. At $E=wB^2$, the added term is at most $E/D\le wB$, and the low-noise and cubic values both equal $dw$. For $D=w$, $F_s>E/w$ requires $E<\sqrt{Bs}\,w^{5/2}$, whereas $F_s>C_E$ requires $E>\sqrt B\,w^{5/2}s^{-3/4}$. These cannot both hold for $s\le1$, so the formula reduces to the aligned expression with $w$ replacing $g$, including the triple equality at $s=1$. At $D=w=g$ it recovers that theorem exactly.
