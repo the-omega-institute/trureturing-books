@@ -231,6 +231,52 @@ $$
 with **strict inequality** $\Delta\tau < \Delta t$ (time dilation) whenever the spatial displacement is nonzero ($\Delta w \neq 0$, or $\Delta x \neq 0$ in $1+1$ dimensions) and **equality** $\Delta\tau = \Delta t$ along a rest worldline ($\Delta w = 0$). By contrast, a photon propagates along a nonzero null displacement $\Delta w \neq 0$ on the null cone $q(\Delta v) = 0$ (where $\Delta\tau = 0$, the singular limit $\eta \to \pm\infty$) and possesses no comoving inertial rest frame. See R. P. Feynman, R. B. Leighton & M. Sands, *The Feynman Lectures on Physics*, Vol. I, chs. 15–17 (Addison–Wesley, 1963); and D. Hestenes, *Space-Time Algebra* (Gordon and Breach, 1966).
 :::
 
+### The resultant boost and rotation of two noncollinear boosts {#sec-two-boost-wigner}
+
+Boosts along one line add signed rapidities. With two different axes, the product also rotates the spatial frame. To give that rotation a sign, use active boosts and orient the spatial plane from $+z$ to $+x$ about $+y$. Use the real signed rapidities $a$ along the $+z$ axis and $b$ along the axis making an oriented angle $\theta$ from $+z$ toward $+x$. The first boost acts before the second.
+
+::: {.theorem #thm-two-boost-wigner-image title="Joint Image of the Resultant Rapidity and Wigner Angle" lean="D5/S3/Geometry/Lorentz/TwoBoostWigner.polar D5/S3/Geometry/Lorentz/TwoBoostWigner.reversal_and_rapidity D5/S3/Geometry/Lorentz/TwoBoostWigner.joint_image"}
+Let $\gamma\ge0$ be the resultant boost rapidity and $2\phi$ the signed Wigner rotation, with $|\phi|<\pi/2$. Put
+$$
+ A=\cosh(a/2)\cosh(b/2),\qquad B=\sinh(a/2)\sinh(b/2),\qquad
+ \rho=\cosh(\gamma/2).
+$$
+Then
+$$
+ \rho\cos\phi=A+B\cos\theta,\qquad
+ \rho\sin\phi=B\sin\theta .
+$$
+The attainable pairs $(\rho,\phi)$ are exactly the points on this circle expressed in polar coordinates, with $\rho>0$ and $|\phi|<\pi/2$. When $B\ne0$, each pair determines one relative direction modulo $2\pi$. Reversing the boost order sends $\phi$ to $-\phi$ and preserves $\gamma$. When $B=0$, every direction gives $(\rho,\phi)=(A,0)$.
+:::
+
+::: proof
+In the real two-dimensional spin representation, the first boost is $\operatorname{diag}(e^{a/2},e^{-a/2})$. The second is the corresponding diagonal matrix for $b$, conjugated by the planar spin rotation through $\theta/2$. In their ordered product $M$, half the trace is $x=A+B\cos\theta$ and half the lower-minus-upper off-diagonal difference is $y=B\sin\theta$. Since $x\ge A-|B|=\min(\cosh((a-b)/2),\cosh((a+b)/2))\ge1$, the angle of $(x,y)$ lies between $-\pi/2$ and $\pi/2$. Let $O(\phi)$ be the spin rotation at that angle. Then $P=MO(-\phi)$ is symmetric with trace $2\sqrt{x^2+y^2}$ and determinant one, so it is positive definite. The induced spatial rotation doubles the spin angle. The rest vector goes to $MM^{\mathsf T}=P^2$ in the spin representation, giving time component $2\rho^2-1=\cosh\gamma$. Reversing the order transposes $M$ and replaces the orthogonal polar factor by its transpose. When $B\ne0$, recover the relative direction by taking the angle of the unit vector $((\rho\cos\phi-A)/B,\rho\sin\phi/B)$. For $B<0$, using the positive circle radius $|B|$ replaces the direction parameter by $\theta+\pi$.
+:::
+
+::: {.theorem #thm-two-boost-wigner-fibers title="Two Possible Resultant Rapidities at a Fixed Signed Rotation" lean="D5/S3/Geometry/Lorentz/TwoBoostWigner.signed_fibers D5/S3/Geometry/Lorentz/TwoBoostWigner.radial_fibers"}
+Suppose $B>0$. The attainable half-angles are $|\phi|\le\arcsin(B/A)$. At each attainable angle the possible radial values are exactly
+$$
+ \rho_\pm=A\cos\phi\pm\sqrt{B^2-A^2\sin^2\phi}.
+$$
+Both values are positive. They coincide exactly at the two angular extremes, where the relative angle satisfies $\cos\theta=-B/A$. At every other attainable angle there are two distinct resultant rapidities. If $G_\pm=\cosh(\gamma_\pm)$ are their Lorentz factors, then
+$$
+ (G_-+1)(G_++1)=(\cosh a+\cosh b)^2 .
+$$
+At either angular extreme the common Lorentz factor is $\cosh a+\cosh b-1$. At zero rotation the opposing and aligned axes give $|a-b|$ and $|a+b|$, respectively. Equal nonzero rapidities on opposing axes give $\gamma=0$.
+
+For a fixed radius, the inverse question has the following answer. The attainable radii form $[A-B,A+B]$. At each radius in this interval the possible half-angles are
+$$
+ \phi_\pm=\pm\arccos\!\left(\frac{\rho^2+A^2-B^2}{2A\rho}\right).
+$$
+They are distinct in the interior and coincide at zero at the two endpoints.
+:::
+
+::: proof
+Substituting the polar coordinates into the circle equation gives a quadratic in $\rho$. Its discriminant vanishes exactly at tangency. The two roots multiply to $A^2-B^2>0$, and the positive sum $2A\cos\phi$ places both roots on the same ray. The identity $2(A^2-B^2)=\cosh a+\cosh b$ converts their product into the Lorentz-factor relation. Solving the circle equation for $\cos\phi$ gives the two signs at a fixed radius. The distances from the origin to the nearest and farthest points are $A-B$ and $A+B$. At these points the circle lies on the positive real axis.
+:::
+
+The forward Lorentz-factor relation is in O'Donnell and Visser (2011, eqs. 19–23). The angular extremum also follows from Alekseeva's hyperbolic triangle area maximum for two fixed sides (Theorem 2). The inverse formulas exhibit the two boost magnitudes on the same signed-rotation ray. [O'Donnell and Visser](https://arxiv.org/pdf/1102.2001v2) · [Alekseeva](https://arxiv.org/abs/0911.5319)
+
 ## 17.4 Worldline segments and proper time {#sec-proper-time-segments}
 
 In axiomatic treatments of spacetime geometry, [@prop-null-cone-rigidity] is frequently packaged in existential form: any real quadratic form vanishing on the Minkowski null cone is a scalar multiple of $\operatorname{minkowski}_d$.

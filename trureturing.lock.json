@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8e80243f923489246f491ab346ed5ca74c12839c",
-  "pinned_at": "2026-12-07T15:59:07Z",
+  "commit": "5e33ed2e953955924c9f1e2a05ffedab574dc9a2",
+  "pinned_at": "2026-12-07T16:30:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15975,6 +15975,71 @@
       "statement_id": "sha256:7c4c1bd85a6c683b555492d1388b53eef9798fcfb05adbafad5d4bfc464183ea",
       "line": 48,
       "signature": "theorem sharp_schur_slope (a b d : ℝ → ℝ) (a₁ b₁ d₁ x scale w₁ w₂ α₁ α₂ : ℝ) (ha : HasDerivAt a a₁ x) (hb : HasDerivAt b b₁ x) (hd : HasDerivAt d d₁ x) (hden : d x ≠ 0) (hscale : 0 < scale) (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (hsep : α₁ ≠ α₂) (bound : ∀ τ : ℝ, scale * (w₁ * (α₁ - τ) ^ 2 + w₂ * (α₂ - τ) ^ 2) ≤ a₁ + 2 * b₁ * τ + d₁ * τ ^ 2) : HasDerivAt (schur a b d) (slope b d a₁ b₁ d₁ x) x ∧ 0 < scale * variance w₁ w₂ α₁ α₂ ∧ scale * variance w₁ w₂ α₁ α₂ ≤ slope b d a₁ b₁ d₁ x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/TwoBoostWigner.joint_image": {
+      "module": "D5/S3/Geometry/Lorentz/TwoBoostWigner",
+      "name": "D5.S3.Geometry.Lorentz.TwoBoostWigner.joint_image",
+      "kind": "theorem",
+      "statement_id": "sha256:a915333458d96e3e68c5f313db37f4682e3ae46f230d74d6367efd46afc475fa",
+      "line": 495,
+      "signature": "theorem joint_image (a b ρ φ : ℝ) : let onCircle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/TwoBoostWigner.polar": {
+      "module": "D5/S3/Geometry/Lorentz/TwoBoostWigner",
+      "name": "D5.S3.Geometry.Lorentz.TwoBoostWigner.polar",
+      "kind": "theorem",
+      "statement_id": "sha256:a915333458d96e3e68c5f313db37f4682e3ae46f230d74d6367efd46afc475fa",
+      "line": 260,
+      "signature": "theorem polar (a b θ : ℝ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/TwoBoostWigner.radial_fibers": {
+      "module": "D5/S3/Geometry/Lorentz/TwoBoostWigner",
+      "name": "D5.S3.Geometry.Lorentz.TwoBoostWigner.radial_fibers",
+      "kind": "theorem",
+      "statement_id": "sha256:a915333458d96e3e68c5f313db37f4682e3ae46f230d74d6367efd46afc475fa",
+      "line": 720,
+      "signature": "theorem radial_fibers (a b : ℝ) (hB : 0 < amplitude a b) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/TwoBoostWigner.reversal_and_rapidity": {
+      "module": "D5/S3/Geometry/Lorentz/TwoBoostWigner",
+      "name": "D5.S3.Geometry.Lorentz.TwoBoostWigner.reversal_and_rapidity",
+      "kind": "theorem",
+      "statement_id": "sha256:a915333458d96e3e68c5f313db37f4682e3ae46f230d74d6367efd46afc475fa",
+      "line": 376,
+      "signature": "theorem reversal_and_rapidity (a b θ : ℝ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/TwoBoostWigner.signed_fibers": {
+      "module": "D5/S3/Geometry/Lorentz/TwoBoostWigner",
+      "name": "D5.S3.Geometry.Lorentz.TwoBoostWigner.signed_fibers",
+      "kind": "theorem",
+      "statement_id": "sha256:a915333458d96e3e68c5f313db37f4682e3ae46f230d74d6367efd46afc475fa",
+      "line": 594,
+      "signature": "theorem signed_fibers (a b φ : ℝ) (hB : 0 < amplitude a b) : let A",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

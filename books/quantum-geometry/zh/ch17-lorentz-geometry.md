@@ -231,6 +231,52 @@ $$
 其中当且仅当空间位移非零（$\Delta w \neq 0$，一维空间中 $\Delta x \neq 0$）时取**严格不等号** $\Delta\tau < \Delta t$（即“运动时钟变慢”的几何投影效应），而在原地静止世界线（$\Delta w = 0$）上取**等号** $\Delta\tau = \Delta t$；光子沿 $\Delta w \neq 0$ 且 $q(\Delta v) = 0$ 的非零光锥零线传播（$\Delta\tau = 0$），对应 $\eta \to \pm\infty$ 的奇异极限，不存在任何属于光子的静止惯性观察系（因而不能说“在光子看来时间停滞或空间缩成一点”）。参见 R. P. Feynman, R. B. Leighton & M. Sands, *The Feynman Lectures on Physics*, Vol. I, chs. 15–17 (Addison–Wesley, 1963)；以及 D. Hestenes, *Space-Time Algebra* (Gordon and Breach, 1966)。
 :::
 
+### 两次不同方向的 boost 所产生的合成快度与转角 {#sec-two-boost-wigner}
+
+沿同一条直线的 boost 可以直接相加有符号快度。若两次 boost 的轴不同，合成变换还会旋转空间标架。这里采用主动变换，并把空间平面的正向定为绕 $+y$ 从 $+z$ 转向 $+x$。第一次 boost 沿 $+z$ 轴，有符号快度为 $a$。第二次的有符号快度为 $b$，其轴与 $+z$ 的有向夹角为 $\theta$。第一次 boost 先作用。
+
+::: {.theorem #thm-two-boost-wigner-image title="合成快度与 Wigner 转角的联合取值" lean="D5/S3/Geometry/Lorentz/TwoBoostWigner.polar D5/S3/Geometry/Lorentz/TwoBoostWigner.reversal_and_rapidity D5/S3/Geometry/Lorentz/TwoBoostWigner.joint_image"}
+设 $\gamma\ge0$ 为合成 boost 的快度，$2\phi$ 为有符号 Wigner 转角，其中 $|\phi|<\pi/2$。记
+$$
+ A=\cosh(a/2)\cosh(b/2),\qquad B=\sinh(a/2)\sinh(b/2),\qquad
+ \rho=\cosh(\gamma/2).
+$$
+则
+$$
+ \rho\cos\phi=A+B\cos\theta,\qquad
+ \rho\sin\phi=B\sin\theta .
+$$
+可达的 $(\rho,\phi)$ 恰为该圆上满足 $\rho>0$ 与 $|\phi|<\pi/2$ 的极坐标。当 $B\ne0$ 时，每一对取值唯一确定模 $2\pi$ 的相对方向。交换两次 boost 的顺序，$\phi$ 变为 $-\phi$，$\gamma$ 保持相同。当 $B=0$ 时，每个方向都给出 $(\rho,\phi)=(A,0)$。
+:::
+
+::: proof
+在实二维旋量表示中，第一次 boost 是 $\operatorname{diag}(e^{a/2},e^{-a/2})$。第二次由快度 $b$ 的对应对角矩阵经 $\theta/2$ 旋量旋转共轭得到。两者按顺序相乘得 $M$，其迹的一半为 $x=A+B\cos\theta$，下、上两个非对角元的差的一半为 $y=B\sin\theta$。由于 $x\ge A-|B|=\min(\cosh((a-b)/2),\cosh((a+b)/2))\ge1$，点 $(x,y)$ 的极角 $\phi$ 介于 $-\pi/2$ 和 $\pi/2$ 之间。记相应旋量旋转为 $O(\phi)$，则 $P=MO(-\phi)$ 对称，迹为 $2\sqrt{x^2+y^2}$，行列式为一，所以它正定。诱导出的空间转角是旋量转角的两倍。静止向量在旋量表示中变为 $MM^{\mathsf T}=P^2$，故其时间分量为 $2\rho^2-1=\cosh\gamma$。交换两次 boost 会将 $M$ 转置，其极分解中的正交因子也转置。当 $B\ne0$ 时，取单位向量 $((\rho\cos\phi-A)/B,\rho\sin\phi/B)$ 的极角，就能反求相对方向。当 $B<0$ 时，用正半径 $|B|$ 表示该圆须把方向参数换为 $\theta+\pi$。
+:::
+
+::: {.theorem #thm-two-boost-wigner-fibers title="固定有符号转角下的两个合成快度" lean="D5/S3/Geometry/Lorentz/TwoBoostWigner.signed_fibers D5/S3/Geometry/Lorentz/TwoBoostWigner.radial_fibers"}
+设 $B>0$。半转角的可达范围是 $|\phi|\le\arcsin(B/A)$。对每个可达角，径向值恰为
+$$
+ \rho_\pm=A\cos\phi\pm\sqrt{B^2-A^2\sin^2\phi}.
+$$
+这两个值都为正，只在两个角度极值处相等。取角度极值时，相对方向满足 $\cos\theta=-B/A$。其余可达角都有两个不同的合成快度。记对应的洛伦兹因子为 $G_\pm=\cosh(\gamma_\pm)$，则
+$$
+ (G_-+1)(G_++1)=(\cosh a+\cosh b)^2 .
+$$
+在任一角度极值处，共同的洛伦兹因子为 $\cosh a+\cosh b-1$。转角为零时，两轴反向或同向，合成快度分别为 $|a-b|$ 和 $|a+b|$。当两个快度相等且非零、两轴反向时，$\gamma=0$。
+
+也可以反过来固定径向值。可达的径向值构成区间 $[A-B,A+B]$。在这个区间内，相应的半转角恰为
+$$
+ \phi_\pm=\pm\arccos\!\left(\frac{\rho^2+A^2-B^2}{2A\rho}\right).
+$$
+在区间内部，两角一正一负。在两个端点，半转角都为零。
+:::
+
+::: proof
+将极坐标代入圆的方程，得到关于 $\rho$ 的二次方程。判别式为零恰对应相切。两根乘积为 $A^2-B^2>0$，和为 $2A\cos\phi>0$，所以两根都在同一条正向射线上。利用 $2(A^2-B^2)=\cosh a+\cosh b$，就可把根的乘积改写成洛伦兹因子的关系。固定径向值时，从圆方程解出 $\cos\phi$，得到两个符号的半转角。圆上离原点最近和最远的点都在正实轴上，距离分别为 $A-B$ 和 $A+B$。
+:::
+
+O'Donnell 和 Visser（2011 年，式 19 至 23）给出了洛伦兹因子与转角的正向关系。角度极值也可由 Alekseeva 的固定两边双曲三角形面积最大值定理（定理 2）得到。上面的反求公式给出了同一条有符号转角射线上的两个 boost 大小。 [O'Donnell 和 Visser](https://arxiv.org/pdf/1102.2001v2) · [Alekseeva](https://arxiv.org/abs/0911.5319)
+
 ## 17.4 世界线分段与固有时 {#sec-proper-time-segments}
 
 在工程检验与公理化文献中，[@prop-null-cone-rigidity] 常被表述为存在性推论：只要二次型 $S$ 在闵可夫斯基零锥上恒为零，就必然存在某个实标量因子 $f \in \mathbb{R}$，使 $S$ 等于 $\operatorname{minkowski}_d$ 的 $f$ 倍。
