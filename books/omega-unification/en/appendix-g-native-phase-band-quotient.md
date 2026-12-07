@@ -589,30 +589,124 @@ the stated order.
 
 ## Recovery from two calibrated planes {#ou-native-signed-observer-two-planes}
 
-Keep the fixed band and the radius-$d$ offset box, so $\mathcal L_X(p)\le1$. At each chosen width, two known observation planes $E_1,E_2$ give projections of the conditional mean in common coordinates. The two planes observe the same preparation. The unknown pair $(n,m)$ ranges over all orthonormal pairs in $\mathbb R^3$ and is fixed across widths. The only calibration is of the two plane projections in common coordinates. After the common known multiplier $M_X(r)=(1+v(rX))F_X(r)$, the observations are the projections of
+Keep the fixed band and the radius-$d$ offset box, with $0<d\le\min_i\mu(\{x_i\})$ and $\mathcal L_X(p)\le1$. At each chosen width, two known observation planes $E_1,E_2$ give projections of the conditional mean in common coordinates. The two planes observe the same preparation. The unknown pair $(n,m)$ ranges over all orthonormal pairs in $\mathbb R^3$ and is fixed across widths. The only calibration is of the two plane projections in common coordinates. After the common known multiplier $M_X(r)=(1+v(rX))F_X(r)$, the observations are the projections of
 $$
 Y(r)=H_X(r)n+2B_Xp(r)m.
 $$
 Count measurements at the same width in both planes as one paired width. Suppose the angle between the two normal lines is $0<\theta\le\pi/2$ and set $s_\theta=\sqrt{1-\cos\theta}$. Noise of size $\xi$ means a Euclidean error of at most $\xi$ in each plane's conditional mean before the multiplier.
 
-Exactly $k$ distinct paired widths suffice to recover the $k$ signed offsets up to a common sign. Fewer widths cannot guarantee exact recovery, even with adaptive deterministic selection. With noise, $k$ suitably spaced widths give error at most $C d\min(1,\sqrt{\xi/s_\theta}/B_X)$. With one target and one paired width this order is sharp, uniformly over the width. At $k+1$ fixed paired widths, the error is at most $C d\min(1,\xi/(s_\theta B_X\beta_X))$. When $\beta_X$ has a positive lower bound, including for the coalescing zeta clusters above, the optimal order is
+Exactly $k$ distinct paired widths suffice to recover the $k$ signed offsets up to a common sign. Fewer widths cannot guarantee exact recovery, even with adaptive deterministic selection. To state the sharp stability order at these $k$ widths, declare $R=(r_1,\ldots,r_k)$ before the data, with $r_j\in K$ and $|r_j-r_\ell|\ge\kappa>0$ for $j\ne\ell$. The nodes may depend on $X$ through the known spectrum and target locations, with the same separation constant $\kappa$. Let $I_R$ be nodal interpolation into $\mathcal P_{k-1}$ and set
+$$
+h_R=I_RH_X,\qquad W_R=\mathcal L_X(h_R).
+$$
+Here $W_R$ belongs to the declared design, while $W_X$ above retains its meaning for the earlier fixed interpolation design. Let $\mathfrak R_X(R,\theta,d,\xi)$ be the optimal worst-case maximal offset error modulo one common sign at these nodes, over all shared real orthonormal frames, the legal radius-$d$ offset box and the specified noise. For sufficiently large $X$, the written argument in this section gives
+$$
+\mathfrak R_X(R,\theta,d,\xi)
+\asymp d\min\left\{1,\frac{\sqrt{W_R\xi/s_\theta}}{B_X}\right\}.
+$$
+The constants depend only on $K,\kappa,k,c,C$ and the fixed spectrum. They are uniform in the target gaps, plane geometry, admissible $d>0$ and $\xi\ge0$. For distinct targets at each finite scale, $W_R>0$. When $k=1$, $W_R=H_X(r_1)\asymp1$, recovering the original square-root order at one width. The optimal rate under arbitrary adaptive choices of $k$ noisy paired widths remains open in general. This $k$-width result concerns designs declared before the data.
+
+At $k+1$ fixed paired widths, the error is at most $C d\min(1,\xi/(s_\theta B_X\beta_X))$. When $\beta_X$ has a positive lower bound, including for the coalescing zeta clusters above, the optimal order is
 $$
 \Theta\!\left(d\min\left(1,\frac{\xi}{s_\theta B_X}\right)\right).
 $$
-The lower bound allows arbitrarily many adaptive paired widths in the band for this frame class. These noise estimates hold for sufficiently large $X$, uniformly in the plane angle, the target gaps and the admissible radius $d$. The positive lower bound on $\beta_X$ is the spectral input to the sharp linear rate.
+The lower bound for this linear order allows arbitrarily many adaptive paired widths in the band for this frame class. These noise estimates hold for sufficiently large $X$, uniformly in the plane angle, the target gaps and the admissible radius $d$. The positive lower bound on $\beta_X$ is the spectral input to the sharp linear rate.
 
 Let $P_\ell$ be the orthogonal projector onto $E_\ell$. Orient the unit normals $u_1,u_2$ so that their dot product is $\cos\theta$. Since $P_1+P_2=2I-u_1u_1^{\mathsf T}-u_2u_2^{\mathsf T}$, its eigenvalues are $1-\cos\theta$, $1+\cos\theta$, and $2$, on the sum and difference of the normals and their common orthogonal line. The operator $Y\mapsto(P_1Y,P_2Y)$ has smallest singular value $s_\theta$. Its left inverse gives full vectors with error at most $C\xi/s_\theta$ since $M_X$ is bounded above. At $\theta=0$ the coincident planes can both miss $m$ when it is a unit normal and $n$ lies in the plane. Then the data agree for every legal $p$.
 
 For exact data at distinct $r_1,\ldots,r_k$, subtract $H_X(r_i)H_X(r_j)$ from $Y(r_i)\cdot Y(r_j)$. The corrected Gram matrix is the outer product of the vector $(2B_Xp(r_i))_{i=1}^k$ with itself. Orthonormality gives the subtraction identity. A nonzero outer product fixes the vector up to one sign, while the zero matrix gives the zero vector. Polynomial interpolation and the signed residue formula give the offsets. To prove minimality, follow the transcript with zero offsets in a fixed frame. If it uses fewer than $k$ widths, there is a nonzero polynomial of degree at most $k-1$ vanishing at those widths. Normalize it to $\mathcal L_X(p)=1$ and use it in the same frame. It gives the same transcript and a different offset vector.
 
-For the noisy bound at $k$ widths, choose distinct nodes fixed in $K$, so their polynomial interpolation has bounded norm from the nodal maximum to the maximum over $[-C,-c]$. Fit a legal model to the reconstructed nodal vectors by minimizing the maximal Euclidean discrepancy. Compactness of the offset box and the set of orthonormal pairs gives a minimizer. Its vectors differ from the true vectors by at most $C\xi/s_\theta$. All legal vectors are uniformly bounded on the band. Thus the fitted and true corrected Gram matrices differ in Frobenius norm by at most $C\xi/s_\theta$. For any $a,b\in\mathbb R^k$, orient the sign of $b$ so that $a\cdot b\ge0$. Writing $A=\|a\|$, $D=\|b\|$ and $g=a\cdot b$, one has
+The improved coefficient comes from applying the signed weighted residue evaluations before forming the shifted Gram matrix. Write $y_i=x_i/X$ and define
 $$
-\|a-b\|^2=(A-D)^2+2(AD-g)
-\le |A^2-D^2|+2\sqrt{A^2D^2-g^2}
+\begin{aligned}
+\rho_i&=\operatorname{sgn}\!\left(\prod_{j\ne i}(x_j-x_i)\right)\frac{D_{\min}}{D_i},&
+T_iq&=\rho_iq(-y_i),\\
+w_i&=T_ih_R,& a_i&=T_ip=d_i/d.
+\end{aligned}
+$$
+Thus $\|w\|_\infty=W_R$, $\|a\|_\infty\le1$ and $\max_i|\rho_i|=1$. At each finite scale, $T$ is an isomorphism from the polynomial space to $\mathbb R^k$. Since $h_R(r_j)=H_X(r_j)>0$, the polynomial $h_R$ is nonzero and $W_R>0$. Uniform separation of the positive nodes bounds the coefficients of $I_R$ and its evaluation operator on $[-C,-c]$. The uniform upper bound on $H_X$ therefore gives $W_R\le C_1$, without requiring separation of the targets.
+
+A physical legality comparison will also be needed. The polynomial $p=h_R/W_R$ corresponds to a legal allocation whose maximal offset is exactly $d$. At the declared nodes, the identity $B_Xp=F_Xt$ gives
+$$
+t(r_jX)=\frac{B_X}{W_R}(1-v(r_jX)).
+$$
+The positive resolvent weights give $|t|\le\max_i u_{x_i}\lesssim X^{-1/2}$, while $1-v$ tends uniformly to one on the band. Consequently
+$$
+\frac{B_X}{W_R}\lesssim X^{-1/2}.
+$$
+This comparison is uniform over the declared designs and admissible radii.
+
+First recover full vectors $\widetilde Y(r_j)$ from the noisy two-plane readings. Interpolate them and apply $T_i$, writing $\widetilde Z_i$ for the resulting vectors. Their exact values and errors satisfy
+$$
+\begin{aligned}
+Z_i&=w_i n+2B_Xa_i m,\\
+\max_i\|\widetilde Z_i-Z_i\|&\le E,\qquad E=C_2\xi/s_\theta.
+\end{aligned}
+$$
+Form $\widetilde G_{i\ell}=\widetilde Z_i\cdot\widetilde Z_\ell-w_iw_\ell$ for each pair of indices. The exact matrix is $4B_X^2aa^{\mathsf T}$. Since $\|Z_i\|\le W_R+2B_X\lesssim W_R$, expansion of each inner product gives
+$$
+\|\widetilde G-4B_X^2aa^{\mathsf T}\|_{\mathrm F}
+\lesssim W_RE+E^2.
+$$
+This replaces the nuisance column's size at the positive nodes by its size $W_R$ at the weighted negative target evaluations.
+
+Choose $\widehat a$ in the compact box $[-1,1]^k$ to minimize $\|4B_X^2\widehat a\widehat a^{\mathsf T}-\widetilde G\|_{\mathrm F}$. The true $a$ is feasible, so the fitted and true outer products differ by at most twice the displayed error. For any $a,b\in\mathbb R^k$, orient the sign of $b$ so that $a\cdot b\ge0$. Writing $A=\|a\|$, $D=\|b\|$ and $q=a\cdot b$, one has
+$$
+\|a-b\|^2=(A-D)^2+2(AD-q)
+\le |A^2-D^2|+2\sqrt{A^2D^2-q^2}
 \le(1+\sqrt{2})\|aa^{\mathsf T}-bb^{\mathsf T}\|_{\mathrm F}.
 $$
-The last bound follows by expanding the squared Frobenius norm as $(A^2-D^2)^2+2(A^2D^2-g^2)$. Applying the inequality to the two nodal value vectors and interpolating proves the bound, since the weights in $\mathcal L_X$ are at most one. The zero estimator gives the cap.
+The last bound follows by expanding the squared Frobenius norm as $(A^2-D^2)^2+2(A^2D^2-q^2)$. Set $\widehat d_i=d\widehat a_i$ to obtain error at most $C d(\sqrt{W_RE}+E)/B_X$. If $W_RE\ge B_X^2$, output zero instead. Otherwise $E<B_X^2/W_R\lesssim W_R/X$, so $E\lesssim\sqrt{W_RE}$. The legality comparison thus absorbs the additive linear-noise term and proves the capped bound. The construction also applies to zero offsets. At $\xi=0$ the outer products agree exactly, and the inequality gives exact recovery. With exact data, a zero true outer product forces the fitted vector to be zero as well.
 
-For sharpness with one target at a single width $r$, choose the null direction $n_0$ to be a unit eigenvector of $P_1+P_2$ for $s_\theta^2$. For the alternative take $p=t$ with $0\le t\le1$. Set $h=H_X(r)>0$ and $q=2B_Xt$. Choose a unit vector $v$ orthogonal to $n_0$ and set $n=(h n_0-qv)/\sqrt{h^2+q^2}$ and $m=(q n_0+h v)/\sqrt{h^2+q^2}$. Then $Y(r)=\sqrt{h^2+q^2}\,n_0$. The full difference from the null is in the weak direction and has magnitude $q^2/(\sqrt{h^2+q^2}+h)$. Each projection has norm at most $C s_\theta B_X^2t^2$ after dividing by the multiplier, because $\|P_\ell n_0\|\le s_\theta$. Taking the common midpoint of the two readings and $t$ of order $\min(1,\sqrt{\xi/s_\theta}/B_X)$ proves sharpness.
+The matching lower bound uses two fixed real orthonormal frames at all $k$ nodes. Choose a unit eigenvector $e$ of $P_1+P_2$ for $s_\theta^2$ and a unit vector $f$ orthogonal to it. For $0\le\eta\le1$, set
+$$
+\begin{aligned}
+\alpha&=\arctan(B_X\eta/W_R),\\
+p_0&=\frac{\eta}{2}(1+h_R/W_R),&
+p_1&=\frac{\eta}{2}(1-h_R/W_R),\\
+n_0&=\cos\alpha\,e-\sin\alpha\,f,&
+m_0&=\sin\alpha\,e+\cos\alpha\,f,\\
+n_1&=\cos\alpha\,e+\sin\alpha\,f,&
+m_1&=-\sin\alpha\,e+\cos\alpha\,f.
+\end{aligned}
+$$
+Each pair consists of orthogonal unit vectors and is fixed across widths. Since $\mathcal L_X(1)=1$ and $\mathcal L_X(h_R)=W_R$, both polynomials satisfy $\mathcal L_X(p_j)\le\eta$. At the nodes $h_R=H_X$. The $f$ components cancel exactly because $\tan\alpha=B_X\eta/W_R$, giving
+$$
+Y_1(r_j)-Y_0(r_j)=-2B_X\eta\sin\alpha\,e.
+$$
+In each plane the difference before the multiplier is at most $C s_\theta B_X^2\eta^2/W_R$. This uses $\|P_\ell e\|\le s_\theta$ and the positive lower bound on $M_X$. On the other hand, $p_0-p_1=\eta h_R/W_R$ and $p_0+p_1=\eta$. Hence both the difference and the sum of the two offset vectors have maximal norm exactly $d\eta$. Their distance modulo a common sign is also $d\eta$. Choose $\eta$ as a sufficiently small fixed multiple of $\min(1,\sqrt{W_R\xi/s_\theta}/B_X)$. The midpoint reading at each node in each plane is then an admissible noisy response under both models. Every estimator has error at least $d\eta/2$ under one of them. This proves the lower bound and identifies the balance between the nuisance interpolant and the constant polynomial that produces the square-root coefficient.
 
 At $k+1$ widths use the norming design for $H_X,\mathcal P_{k-1}$ and apply the quotient inequality to the reconstructed vectors. The signed residue formula gives estimates of $d_i m$ with maximal vector error at most $C d\,\xi/(s_\theta B_X\beta_X)$. Since $m$ is unit, the longest-vector procedure above recovers the offsets modulo one sign with the same order of error. For the lower bound take a common frame with $m$ in the weak direction and compare $p=0$ with $p=t$, $0\le t\le1$. The two projected readings differ by at most $C s_\theta B_Xt$ at every width. Their pointwise midpoint gives the same perturbed reply under both laws, including along adaptive transcripts. The two offset vectors are distance $td$ apart modulo sign because $\mathcal L_X(1)=1$. Taking $t$ of order $\min(1,\xi/(s_\theta B_X))$ gives the lower bound.
+
+The $W_R$ theory above applies to a fixed deterministic positive spectrum. Now specialize to two distinct zeta targets with $y_1<y_2$, $y_i\to1$ and $g=y_2-y_1>0$. The zeta resolvent input used above gives $H_X\to H$ uniformly on $K$, where $H(r)=(1+r)^2/\sqrt r$. For distinct limiting widths $a,b$, write $I_{a,b}H$ for the limiting affine interpolant. Direct substitution gives
+$$
+(I_{a,b}H)(-1)
+=\frac{(1+a)(1+b)}{b-a}
+\left(\frac{1+a}{\sqrt a}-\frac{1+b}{\sqrt b}\right).
+$$
+The parenthesis equals $(\sqrt a-\sqrt b)(1-1/\sqrt{ab})$. Thus for $a\ne b$, the limiting interpolant vanishes at $-1$ if and only if $ab=1$.
+
+If $1$ lies in the interior of $K$, fix $a<1$ sufficiently close to one that $b_0=1/a$ is also interior. Choose a small closed interval $J\subset K$ containing $b_0$ and separated from $a$. Set $m_X=(y_1+y_2)/2$ and consider the continuous function
+$$
+\Phi_X(b)=(I_{a,b}H_X)(-m_X)
+$$
+on $J$. Node separation and uniform convergence give $\Phi_X\to\Phi(b)=(I_{a,b}H)(-1)$ uniformly on $J$. The limiting root $b_0$ is simple. Indeed, the derivative of $(1+b)/\sqrt b$ is $(b-1)/(2b^{3/2})$, which is nonzero at $b_0>1$, and the other factors in the displayed expression are nonzero at the root. Shrink $J$ so that $\Phi$ has opposite signs at its endpoints. For sufficiently large $X$, $\Phi_X$ has those signs as well. The intermediate value theorem supplies $b_X\in J$ with $\Phi_X(b_X)=0$. The limiting root in $J$ is unique, so uniform convergence also gives $b_X\to b_0$. Both widths can be chosen before the data and remain uniformly separated.
+
+To check the precise role of the target gap, take any two uniformly separated positive widths $r_1,r_2\in K$ and write $s(r)=I_RH_X(r)$. Its values $s(r_j)=H_X(r_j)$ at both positive nodes have a uniform positive lower bound. The relative weights $|\rho_i|=\min(u_{x_1},u_{x_2})/u_{x_i}$ have uniform positive lower and upper bounds. The affine identity
+$$
+s(r_j)=\frac{(r_j+y_2)s(-y_1)-(r_j+y_1)s(-y_2)}{g}
+$$
+therefore implies $W_R\ge c_3g$, without assuming a positive lower bound on the affine slope. For the tuned design $R_X=(a,b_X)$, the equality $s(-m_X)=0$ gives
+$$
+\begin{aligned}
+s(r)&=A_X(r+m_X),\\
+A_X&=\frac{H_X(a)}{a+m_X}\asymp1,\\
+W_{R_X}&=\frac{A_Xg}{2}\asymp g.
+\end{aligned}
+$$
+The last equality uses $\max_i|\rho_i|=1$. Every such declared two-width design thus satisfies $W_R\gtrsim g$, and the tuned design attains $W_R\lesssim g$. Its optimal recovery error is
+$$
+\mathfrak R_X(R_X,\theta,d,\xi)
+\asymp d\min\left\{1,\frac{\sqrt{g\xi/s_\theta}}{B_X}\right\}.
+$$
+At each finite scale $g>0$, and a nonzero affine function cannot vanish at both negative targets. The strictly positive obstruction $W_R>0$ therefore persists. Tuning reduces it to the gap order. The finite-scale tuning equality is established above rather than inferred from a zero of the limiting interpolant.
