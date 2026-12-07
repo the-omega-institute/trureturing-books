@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5c448623cc54702823b918437c2847067ecfa56f",
-  "pinned_at": "2026-12-07T14:23:43Z",
+  "commit": "8e80243f923489246f491ab346ed5ca74c12839c",
+  "pinned_at": "2026-12-07T15:20:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17713,8 +17713,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/NativeRotations",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SingularTangentContinuation.NativeRotations.all_native_residual_dimensions",
       "kind": "theorem",
-      "statement_id": "sha256:3bb8e939c9f0b1087c8d80130564c250abd734743d60ef7428cfa0ed6077a922",
-      "line": 172,
+      "statement_id": "sha256:a6a9250bce2f182413007832ec0330410ac6bc4c8d3206d6168c0bb0116435d5",
+      "line": 173,
       "signature": "theorem all_native_residual_dimensions (r : Reference) : ∃ (k : Fin 5) (u : Reference), realRotation r = conjugation u (representative k) ∧ Module.finrank ℝ (residual (realRotation r)) = kernelDimension k",
       "axioms": [
         "Classical.choice",
@@ -19996,6 +19996,19 @@
       "statement_id": "sha256:4b080ecfc2235c6c7f5d8af5ae6d8fd9f250f4739e68f9e190f7d7fae012abb8",
       "line": 938,
       "signature": "theorem exists_coupling_iff_cuts (P R Q : StdSimplex ℝ (Fin 4)) : (∃ m, HasMarginals P.weights R.weights m ∧ ∀ k, xorWeight m k = Q.weights k) ↔ ∀ k : Fin 4, k ≠ 0 → let s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingXorDrift.xor_lift_drift_spec": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingXorDrift",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingXorDrift.xor_lift_drift_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:5b3068b8c704e77ee4540afc03620935cc10925f9a0f96b2dc88834fa71dfd44",
+      "line": 106,
+      "signature": "theorem xor_lift_drift_spec (s t : ℝ) (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) : let distance",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
