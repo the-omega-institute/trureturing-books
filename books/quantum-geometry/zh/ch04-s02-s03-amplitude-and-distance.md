@@ -204,3 +204,45 @@ $$
 ::: {.viz src="bloch-noise" preset="distance" height="500"}
 **两个态只会靠近。** 例中第一对态：北极的 $\rho$ 与 $+x$ 的 $\sigma$，振幅阻尼走一步（$\gamma = \frac{1}{2}$）。$\rho$ 不动，$\sigma$ 被拉向北方；白线标出的距离从虚线的 $0.707$ 缩到 $0.433$（[@prop-trace-distance-metric-contraction]）。
 :::
+
+## 平均激发预算下，哪些弦可以保留？ {#sec-amplitude-damping-distance-interval}
+
+取迹距离为 $d=1/2$ 的两个量子比特态。如果两态的平均激发概率至多为 $1/5$，它们的布洛赫弦中点高度就至少为 $3/5$。一条水平弦可取端点 $(\pm 1/2,0,3/5)$。要把弦向阻尼轴倾斜，可以连接北极和 $(-3/5,0,1/5)$。这时半弦为 $(3/10,0,2/5)$，中点高度仍是 $3/5$。两种方向给出相同的输入距离，却有不同的输出距离。弦还能倾斜多少，由球内能容纳的端点决定。
+
+::: {.theorem #thm-amplitude-damping-distance-interval title="平均激发预算下的精确输出迹距离" lean="D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval.traceDistance_dampedState D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval.amplitude_damping_chord_iff D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval.amplitude_damping_distance_interval"}
+设 $0\le c\le1$、$d\ge0$。固定输入迹距离为 $d$，并要求两个输入态的平均激发概率至多为 $(1-c)/2$。这样的输入态对存在，当且仅当 $d^2+c^2\le1$。将它们的布洛赫向量写成 $\vv{m}\pm\vv{v}$。 $|v_z|$ 的取值恰为 $[0,T]$，其中
+
+$$
+T=\begin{cases}
+d,&c\le1-d,\\
+1-c,&1-d<c\le1-d^2,\\
+d\sqrt{1-c^2/(1-d^2)},&1-d^2<c.
+\end{cases}
+$$
+
+第三种情形只在 $0<d<1$ 时出现。
+
+施加布洛赫映射 $F_a(x,y,z)=(\sqrt a\,x,\sqrt a\,y,az+1-a)$，其中 $a=1-\gamma$、$0\le a\le1$。对符合预算的弦，记 $t=|v_z|$，则输出迹距离为 $\sqrt{ad^2-a(1-a)t^2}$。所有可能的输出迹距离组成区间
+
+$$
+\left[\sqrt{ad^2-a(1-a)T^2},\ \sqrt a\,d\right].
+$$
+
+当 $0<a<1$ 时，取到下端点等价于 $t=T$，取到上端点等价于 $t=0$。在 $a=0$ 和 $a=1$ 时，区间分别退化为 $\{0\}$ 和 $\{d\}$。
+:::
+
+::: proof
+激发预算给出 $m_z\ge c$。把两个端点的不等式 $\lVert\vv{m}\pm\vv{v}\rVert^2\le1$ 相加，得到 $d^2+c^2\le1$。只要满足此条件，在高度 $c$ 处取长度为 $d$ 的水平半弦，就能实现这组 $(d,c)$。
+
+固定 $0<d<1$，必要时交换端点，使得 $v_z=t$。当 $t\ge d^2$ 时，由上方端点可知 $m_z\le1-t$。等号对应这个端点位于北极 $\vv{e}_z$，此时另一个端点 $\vv{e}_z-2\vv{v}$ 的长度平方为 $1-4t+4d^2\le1$。
+
+当 $t\le d^2$ 时，将 $\vv{e}_z$ 投影到垂直于 $\vv{v}$ 的平面上，再把投影缩放到长度 $\sqrt{1-d^2}$，所得向量记作 $\vv{w}$。$\vv{w}\pm\vv{v}$ 都是单位向量。分解式为
+$$
+\vv{e}_z=\frac{\sqrt{1-t^2/d^2}}{\sqrt{1-d^2}}\vv{w}+\frac{t}{d^2}\vv{v}.
+$$
+由于 $t\le d^2$，$\vv{w}$ 的系数不小于 $\vv{v}$ 的系数。因此 $\vv{e}_z$ 是 $\vv{w}\pm\vv{v}$ 的非负线性组合。柯西–施瓦茨不等式对两个符号都给出 $(\vv{w}\pm\vv{v})\cdot(\vv{m}-\vv{w})\le0$，所以 $m_z\le w_z=\sqrt{(1-d^2)(1-t^2/d^2)}$。取中点为 $\vv{w}$ 即可达到这个高度。两条高度公式在 $t=d^2$ 处均给出 $1-d^2$。要求最高点达到 $c$，得到区间 $[0,T]$。$d=0$ 时两态重合。$d=1$ 时中点为零，在 $c=0$ 时任意对跖态都符合预算。
+
+两个输出向量相减时，平移项抵消。输出半弦的长度平方为 $ad^2-a(1-a)t^2$，它关于 $t$ 连续。在部分阻尼且 $T>0$ 时，它在 $[0,T]$ 上严格递减。若 $T=0$，每条符合预算的弦都水平。
+:::
+
+在前面的例子中，$T=2/5$，所以有一端在北极的弦实现最小输出距离。当 $a=1/2$ 时，两种方向的输出距离平方分别为 $17/200$ 与 $1/8$。 Oleynik 等（2024 年，第 V-A 节，式 23）给出了输入态无约束时的赤道对跖最优情形。 [Oleynik 等，论文](https://orbilu.uni.lu/bitstream/10993/62343/1/Variational_Estimation_of_Optimal_Signal_States_for_Quantum_Channels.pdf#page=6)

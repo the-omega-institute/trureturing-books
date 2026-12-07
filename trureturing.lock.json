@@ -1635,6 +1635,19 @@
       "line": 509,
       "signature": "theorem birkhoff_pointwise_ergodic {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsProbabilityMeasure μ] {T : α → α} (hT : Ergodic T μ) {g : α → ℝ} (hg : Integrable g μ) : ∀ᵐ x ∂μ, Filter.Tendsto (fun n => birkhoffAverage ℝ T g n x) Filter.atTop (nhds (∫ y, g y ∂μ))"
     },
+    "D5/S3/Analytic/Probability/StrictQuantileCoupling.quantile_strict_ae": {
+      "module": "D5/S3/Analytic/Probability/StrictQuantileCoupling",
+      "name": "D5.S3.Analytic.Probability.StrictQuantileCoupling.quantile_strict_ae",
+      "kind": "theorem",
+      "statement_id": "sha256:0a44b4b2e1293ad2665c45ed8872d2049aea9696d306323f1895bf3585db9799",
+      "line": 115,
+      "signature": "theorem quantile_strict_ae (π : Measure (ℝ × ℝ)) [IsProbabilityMeasure π] (horder : ∀ᵐ p ∂π, p.1 < p.2) : ∀ᵐ u ∂volume.restrict (Ioo (0 : ℝ) 1), (π.map Prod.fst).quantile u < (π.map Prod.snd).quantile u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Probability/UniformFiberCoupling.displacement_iff": {
       "module": "D5/S3/Analytic/Probability/UniformFiberCoupling",
       "name": "D5.S3.Analytic.Probability.UniformFiberCoupling.displacement_iff",
@@ -15718,6 +15731,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/SpinOneMatterEndpoints.endpoint_bounds": {
+      "module": "D5/S3/Geometry/Lorentz/SpinOneMatterEndpoints",
+      "name": "D5.S3.Geometry.Lorentz.SpinOneMatterEndpoints.endpoint_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:0b95f95a9ae007bde26ecef0018478488b72011cbcca5603a9089ffcb2026307",
+      "line": 94,
+      "signature": "theorem endpoint_bounds : (∀ p : ℝ, 1 ≤ p → p ≤ 2 → Real.sqrt 32 < energy true p + energy false (8 - p)) ∧ energy true 2 + energy false 7 < Real.sqrt (81 / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D.det_sigma": {
       "module": "D5/S3/Geometry/Lorentz/SpinorHelicityDoubleCopy4D",
       "name": "D5.S3.Geometry.Lorentz.SpinorHelicityDoubleCopy4D.det_sigma",
@@ -15920,6 +15946,19 @@
       "statement_id": "sha256:ad9d9809e07b93d31fa10cae689a1867c9c0f866e76328b5a98de7b87f03e3e4",
       "line": 389,
       "signature": "theorem sixteen_timelike_ricci_design (R S : AlgebraicCurvature4) : (∀ n : Fin 16, futureTimelike (fun i => (firstEndpoint n i : ℝ)) ∧ futureTimelike (fun i => (secondEndpoint n i : ℝ)) ∧ futureTimelike (fun i => (secondEndpoint n i : ℝ) - (firstEndpoint n i : ℝ))) ∧ (sectionalCoefficient R = sectionalCoefficient S → ricci R = ricci S)"
+    },
+    "D5/S3/Geometry/Lorentz/TransverseSchurSlope.sharp_schur_slope": {
+      "module": "D5/S3/Geometry/Lorentz/TransverseSchurSlope",
+      "name": "D5.S3.Geometry.Lorentz.TransverseSchurSlope.sharp_schur_slope",
+      "kind": "theorem",
+      "statement_id": "sha256:7c4c1bd85a6c683b555492d1388b53eef9798fcfb05adbafad5d4bfc464183ea",
+      "line": 48,
+      "signature": "theorem sharp_schur_slope (a b d : ℝ → ℝ) (a₁ b₁ d₁ x scale w₁ w₂ α₁ α₂ : ℝ) (ha : HasDerivAt a a₁ x) (hb : HasDerivAt b b₁ x) (hd : HasDerivAt d d₁ x) (hden : d x ≠ 0) (hscale : 0 < scale) (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (hsep : α₁ ≠ α₂) (bound : ∀ τ : ℝ, scale * (w₁ * (α₁ - τ) ^ 2 + w₂ * (α₂ - τ) ^ 2) ≤ a₁ + 2 * b₁ * τ + d₁ * τ ^ 2) : HasDerivAt (schur a b d) (slope b d a₁ b₁ d₁ x) x ∧ 0 < scale * variance w₁ w₂ α₁ α₂ ∧ scale * variance w₁ w₂ α₁ α₂ ≤ slope b d a₁ b₁ d₁ x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/Lorentz/UnifiedCornerBF4D.area_boost_pair": {
       "module": "D5/S3/Geometry/Lorentz/UnifiedCornerBF4D",
@@ -17526,6 +17565,45 @@
       "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
       "line": 494,
       "signature": "theorem two_erasure_kernel (odd : Bool) (a b : Panel) (hab : a ≠ b) : (a.1 = b.1 → dual odd a - dual odd b ≠ 0) ∧ ∀ A : Matrix Axis Axis ℝ, (∀ r, r ≠ a → r ≠ b → readout (odd, r) A = 0) ↔ if a.1 = b.1 then ∃ c : ℝ, A = c • (dual odd a - dual odd b) else A = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/Kernel.scalar_preserves_relation": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/Kernel",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SingularTangentContinuation.Kernel.scalar_preserves_relation",
+      "kind": "theorem",
+      "statement_id": "sha256:3f6cfea3264ab86dd374998f504849775ba9b605d707590d1bb349fb06e0af9b",
+      "line": 121,
+      "signature": "theorem scalar_preserves_relation (L : Frame) : PreservesObservedEquality L ↔ ∃ r : ℝ, L = r • (1 : Frame)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/Kernel.singular_average_eq_read": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/Kernel",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SingularTangentContinuation.Kernel.singular_average_eq_read",
+      "kind": "theorem",
+      "statement_id": "sha256:3f6cfea3264ab86dd374998f504849775ba9b605d707590d1bb349fb06e0af9b",
+      "line": 44,
+      "signature": "theorem singular_average_eq_read (A : Frame) : singularAverage A = singularRead A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/NativeRotations.all_native_residual_dimensions": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SingularTangentContinuation/NativeRotations",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SingularTangentContinuation.NativeRotations.all_native_residual_dimensions",
+      "kind": "theorem",
+      "statement_id": "sha256:3bb8e939c9f0b1087c8d80130564c250abd734743d60ef7428cfa0ed6077a922",
+      "line": 172,
+      "signature": "theorem all_native_residual_dimensions (r : Reference) : ∃ (k : Fin 5) (u : Reference), realRotation r = conjugation u (representative k) ∧ Module.finrank ℝ (residual (realRotation r)) = kernelDimension k",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -19728,6 +19806,19 @@
       "statement_id": "sha256:201d7cf38b6818f5b8708eec2f539f39315a22363db4cb73f636010dec3bd7cd",
       "line": 51,
       "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCHSH.optimal_spin_chsh_squared": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCHSH",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCHSH.optimal_spin_chsh_squared",
+      "kind": "theorem",
+      "statement_id": "sha256:4ae159fa2a1d0e51753865cfc4375008cada5f95dbb4981517dca368fadd7325",
+      "line": 386,
+      "signature": "theorem optimal_spin_chsh_squared (P R : Law) : let optimum",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35535,6 +35626,45 @@
       "statement_id": "sha256:8bdfa71a048ea9c25b88351e02bb5c57c19927bb794ef73bc4505c8204ff22f0",
       "line": 81,
       "signature": "theorem pinching_eq_self_iff_offDiag_eq_zero (rho : QubitMatrix) : pinching rho = rho ↔ offDiag rho = 0"
+    },
+    "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval.amplitude_damping_chord_iff": {
+      "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval",
+      "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingDistanceInterval.amplitude_damping_chord_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:6aedf6f3ef2e812173b75a03e7965c6d69de6ae5716f6053acb846e95e39f7cc",
+      "line": 387,
+      "signature": "theorem amplitude_damping_chord_iff (a d c t D : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hc : 0 ≤ c) : (∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ pairAverageExcitation r s ≤ (1 - c) / 2 ∧ axialHalfChord r s = t ∧ traceDistance (dampedState a ha0 ha1 r) (dampedState a ha0 ha1 s) = D) ↔ 0 ≤ d ∧ d ^ 2 + c ^ 2 ≤ 1 ∧ 0 ≤ t ∧ t ≤ axialLimit d c ∧ D = chordOutput a d t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval.amplitude_damping_distance_interval": {
+      "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval",
+      "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingDistanceInterval.amplitude_damping_distance_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:6aedf6f3ef2e812173b75a03e7965c6d69de6ae5716f6053acb846e95e39f7cc",
+      "line": 518,
+      "signature": "theorem amplitude_damping_distance_interval (a d c D : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hc : 0 ≤ c) : ((∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ pairAverageExcitation r s ≤ (1 - c) / 2 ∧ traceDistance (dampedState a ha0 ha1 r) (dampedState a ha0 ha1 s) = D) ↔ 0 ≤ d ∧ d ^ 2 + c ^ 2 ≤ 1 ∧ chordOutput a d (axialLimit d c) ≤ D ∧ D ≤ Real.sqrt a * d) ∧ (0 < a → a < 1 → ∀ r s : DensityState (Fin 2), traceDistance r s = d → pairAverageExcitation r s ≤ (1 - c) / 2 → let out",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval.traceDistance_dampedState": {
+      "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval",
+      "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingDistanceInterval.traceDistance_dampedState",
+      "kind": "theorem",
+      "statement_id": "sha256:6aedf6f3ef2e812173b75a03e7965c6d69de6ae5716f6053acb846e95e39f7cc",
+      "line": 363,
+      "signature": "theorem traceDistance_dampedState (a : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (r s : DensityState (Fin 2)) : traceDistance (dampedState a ha0 ha1 r) (dampedState a ha0 ha1 s) = chordOutput a (traceDistance r s) (axialHalfChord r s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/ContractionGeometry/NorthPoleBallCriterion.north_pole_ball_preserving_iff": {
       "module": "D5/S3/QuantumChannels/ContractionGeometry/NorthPoleBallCriterion",
