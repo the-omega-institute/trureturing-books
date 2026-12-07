@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4a04c84dbf2d427a8eb8bf04584d8e81e046f3cd",
-  "pinned_at": "2026-12-07T08:24:29Z",
+  "commit": "131bffa85f7409708215064b652bafc68b95fcdb",
+  "pinned_at": "2026-12-07T08:53:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1974,8 +1974,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.endpoint_coefficient_69_fails",
       "kind": "theorem",
-      "statement_id": "sha256:6521cd9bb7a3fadc4b2927dd8022a2a8eeb76fa93116ca1c9e1e4a7b4d47ba5a",
-      "line": 656,
+      "statement_id": "sha256:0477473e6537f546654307233b21c67eecc8ef2c4cdaf57acd05eaa0571d3213",
+      "line": 667,
       "signature": "theorem endpoint_coefficient_69_fails : let cost (z : ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
@@ -1987,7 +1987,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:6521cd9bb7a3fadc4b2927dd8022a2a8eeb76fa93116ca1c9e1e4a7b4d47ba5a",
+      "statement_id": "sha256:0477473e6537f546654307233b21c67eecc8ef2c4cdaf57acd05eaa0571d3213",
       "line": 244,
       "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -2000,8 +2000,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_design_uniform_quadratic_gap",
       "kind": "theorem",
-      "statement_id": "sha256:6521cd9bb7a3fadc4b2927dd8022a2a8eeb76fa93116ca1c9e1e4a7b4d47ba5a",
-      "line": 641,
+      "statement_id": "sha256:0477473e6537f546654307233b21c67eecc8ef2c4cdaf57acd05eaa0571d3213",
+      "line": 652,
       "signature": "theorem three_design_uniform_quadratic_gap {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
@@ -19734,6 +19734,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingUnequal.minimum_bell_weight_negativity": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingUnequal",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingUnequal.minimum_bell_weight_negativity",
+      "kind": "theorem",
+      "statement_id": "sha256:28e7c307705f773ee3317d785e10e7e2733d0bbb9ebf71ba465f8e88c0a6021b",
+      "line": 270,
+      "signature": "theorem minimum_bell_weight_negativity (P R : StdSimplex ℝ (Fin 4)) : let negativity (m : JointTable)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/HopfTransport/PhaseAverageChannel.phase_average_spec": {
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PhaseAverageChannel",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PhaseAverageChannel.phase_average_spec",
@@ -19855,6 +19868,19 @@
       "line": 214,
       "signature": "public theorem mixed_gram_ratio_gap_eq_iff_overlaps (n u v w : Nat) (hu : Nat.le u n.succ.succ) (hv : Nat.le v n.succ.succ) : let N",
       "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/MarkedLiftFibers.marked_lift_fibers": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/MarkedLiftFibers",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.MarkedLiftFibers.marked_lift_fibers",
+      "kind": "theorem",
+      "statement_id": "sha256:6af459e5a13c100ea1a617276aab5488d93a514af0651fad3b7df3b7e64acf5b",
+      "line": 209,
+      "signature": "theorem marked_lift_fibers (full : Bool) : (∀ p : ProjectiveOrbits full, fiberSize full p = 0 ∨ fiberSize full p = 2 ∨ fiberSize full p = 4) ∧ (countClassesWith full 0, countClassesWith full 2, countClassesWith full 4) = (if full then (2,2,7) else (2,2,10)) ∧ liftableCount full = (if full then 9 else 12)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
         "propext"
       ]
     },
@@ -34236,6 +34262,19 @@
       "statement_id": "sha256:27a50d53ea4b7ef105570f1c854b960f2a96fb04b4ba357796287115baf6237b",
       "line": 67,
       "signature": "theorem orthogonal_syndrome_recovery (S : s → Matrix n d ℂ) (hS : OrthogonalSyndromes S) (sigma : Matrix s s ℂ) (rho : Matrix d d ℂ) : syndromeDecoding S (syndromeEncoding S sigma rho) = Matrix.trace sigma • rho"
+    },
+    "D5/S3/Quantum/Recovery/Repetition/InverseCompatibility.decoded_round_iff_inverseCases": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/InverseCompatibility",
+      "name": "D5.S3.Quantum.Recovery.Repetition.InverseCompatibility.decoded_round_iff_inverseCases",
+      "kind": "theorem",
+      "statement_id": "sha256:1396a851f817917ef47fd3aa1a4df96d02a7684c249c7649d0488dafd0fda888",
+      "line": 486,
+      "signature": "theorem decoded_round_iff_inverseCases (m12 m13 m23 τ κ : ℝ) : (∃ α β γ : ℝ, α ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ β ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ γ ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ (∀ r, let K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Rotors/FifteenSettingGap.fifteen_setting_gap": {
       "module": "D5/S3/Quantum/Rotors/FifteenSettingGap",

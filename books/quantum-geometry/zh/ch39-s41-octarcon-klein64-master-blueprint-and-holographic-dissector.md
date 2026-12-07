@@ -656,7 +656,7 @@ $$
 以 $T_{1,x}$ 共轭使竖直门的首因子化为 $1$，留下两个在射影群中交换的标签。保定向换标架同时共轭这两个标签，反定向换标架还对水平标签取逆。有限证书验证每次允许的变换都保持类标签，且每个正规形都能到达相应的代表。完整证明由 Lean 内核检查。
 :::
 
-::: {.proposition #thm-ch39-klein64-marked-conjugacy title="有标记的 Klein64 门对共轭类的提升" status="written-proof" proof="pf-ch39-klein64-marked-conjugacy" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.2, simultaneous conjugacy of marked gate pairs" request="https://github.com/the-omega-institute/trureturing-requests/issues/1492"}
+::: {.proposition #thm-ch39-klein64-marked-conjugacy title="有标记的 Klein64 门对共轭类的提升" lean="D5/S3/Quantum/AURICOmega/Klein64/MarkedLiftFibers.marked_lift_fibers"}
 沿用 [@thm-ch39-klein64-signed-marked-orbits] 与 [@thm-ch39-klein64-projective-marked-orbits] 的两种原生换标架。可提升是指某个代表有满足同一关系的带符号门对。只允许保定向门时，射影类中有 $12$ 类可提升、$2$ 类受阻。允许全门群时，有 $9$ 类可提升、$2$ 类受阻。遗忘符号把带符号类映到射影类，纤维大小为 $0$、$2$、$4$ 的射影类数依次为 $(2,2,10)$（保定向门）与 $(2,2,7)$（全门群）。
 :::
 
@@ -665,7 +665,7 @@ $$
 
 在射影群中，以 $T_{1,x}$ 共轭可把 $A=T_{x,y}C$ 化为 $T_{1,h}C$，其中 $h=xy$。关系随即给出 $B=T_{u,u^{-1}}$ 与 $hu=uh$。保定向换标架要让竖直门的首因子仍为 $1$，就须用相同的左右因子。因此先在 $K$ 的共轭类中选定 $h$，再按中心化子 $C_K(h)$ 中的共轭类选取 $u$。$h$ 取恒等元、一个对合、两类三循环的代表时，分别贡献 $4,4,3,3$ 类，共 $14$ 类。后三个中心化子是 Klein 四元群 $V_4$ 和两个三阶循环群。由固定 $A$ 的提升条件，受阻恰在 $h$ 为对合、$u$ 为 $V_4$ 中另外两个对合时发生。取 $h=[i]$，则 $u=[j]$ 或 $[k]$，这些轴的四元数提升无论取何符号都反交换。 全门群还允许以 $C$ 共轭。交换因子后再以 $T_{1,h}$ 恢复正规形，作用为 $(h,u)\mapsto(h,u^{-1})$。当 $h=1$ 时，$u$ 的两类三循环合并。在每个三阶中心化子内，两个非恒等元也合并。于是类数为 $3+4+2+2=11$，两个受阻类各自保留。
 
-对可提升的射影类，固定正规形后，可能的带符号类来自穿喉参数 $h,-h$ 与独立的水平符号 $s$。共轭保持 $h$ 的实部，故只在纯虚坐标轴上才可能认同 $h$ 与 $-h$。取 $h=i$，可提升的水平标签只有 $[1]$ 和 $[i]$，而 $j$ 的共轭固定这两个标签并交换 $i,-i$。因此这两类各有两个带符号类，其余可提升类各有四个。加入反定向换标架只额外允许水平标签取逆，仍保持穿喉共轭类和 $s$，所以这两类仍各有两个带符号类。受阻类的纤维为空。 [原书面证明与独立整数枚举](https://github.com/the-omega-institute/trureturing-books/issues/7585#issuecomment-7425384087) · [类映射纤维的书面推导](https://github.com/the-omega-institute/trureturing-requests/issues/1492#issuecomment-7426932653)
+对可提升的射影类，固定正规形后，可能的带符号类来自穿喉参数 $h,-h$ 与独立的水平符号 $s$。共轭保持 $h$ 的实部，故只在纯虚坐标轴上才可能认同 $h$ 与 $-h$。取 $h=i$，可提升的水平标签只有 $[1]$ 和 $[i]$，而 $j$ 的共轭固定这两个标签并交换 $i,-i$。因此这两类各有两个带符号类，其余可提升类各有四个。加入反定向换标架只额外允许水平标签取逆，仍保持穿喉共轭类和 $s$，所以这两类仍各有两个带符号类。受阻类的纤维为空。 [原书面证明与独立整数枚举](https://github.com/the-omega-institute/trureturing-books/issues/7585#issuecomment-7425384087) · [类映射纤维的书面推导](https://github.com/the-omega-institute/trureturing-requests/issues/1492#issuecomment-7426932653) Lean 在两种换标架下验证遗忘符号的商映射，并对每个射影类计算其纤维。
 :::
 
 **折半以后，地址的等概率还能代表弧长吗？** 把母胞中的射线写成 $x+y+z=1$ 的非负三元组。在镜面 $x=y$ 上用 $t=z\in[0,1]$ 定位。采用逐位成对的行列地址，一个对角帧 $(i,i)$ 依次给出三个二位字，每个字为中心 $00$ 或第三角 $11$。中心把 $(x,y,z)$ 送到 $(y+z,x+z,x+y)$，第三角把它送到 $(x,y,x+y+z)$。除以坐标和，镜面上的两个映射便是 $f_0(t)=(1-t)/2$ 和 $f_1(t)=1/(2-t)$。帧尾交换 $x,y$ 固定这条镜面上的每一点。按矩阵右乘，新字作用在复合的最内侧。首层两格各占区间的一半；若先走右格，下一层的分点在 $f_1(1/2)=2/3$，把 $[1/2,1]$ 分成 $1:2$。[逐胞列标与采样约定](https://github.com/the-omega-institute/trureturing-books/issues/7349#issuecomment-7410661532)
