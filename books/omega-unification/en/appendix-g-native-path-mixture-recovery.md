@@ -837,3 +837,28 @@ To bound the entire spectral window, the Hardy sign brackets give a positive ord
 With the unsigned Gram law known, subtract the terms from the classes whose orientation is already fixed. In a split class the remaining coefficient is its signed mass difference times the absolute volume, since the two paths have the same $w$ and opposite volumes. The normalized gains exceed $0.128$ and $0.23$ on the first and second certified patches. For the single split at the isolated failure, either center suffices. Indeed, for any $|w|\le2$ the normalized response has modulus greater than $999/1000$, and the gain there exceeds $0.24$. Before dividing by the reference values, the respective gains exceed $0.45$, $0.82$, and $0.86$. The Euclidean error in the signed mass differences is therefore at most $20/9$ times the joint error in the two unnormalized arithmetic readings on either patch, with exact unsigned totals and calibration.
 
 [Arithmetic Gaussian-window replay](https://github.com/the-omega-institute/trureturing-experiments/blob/79024ac3d4bf02917281c02b1806f0ae4a2e6f62/experiments/ch39-omega-research/replay/acute-heap-orbit-prime-window.py)
+
+## The first probe that needs three complex readings
+
+For strictly acute native three-gate paths with known unsigned Gram law, the two existing arithmetic readings determine orientation for all probes at chordal distance less than $0.01578873362817123\ldots$ from the registered probe. The exact threshold is the distance to the closest point on the intersection of $x^{\mathsf T}Bx=0$ with $x^{\mathsf T}Cx=0$, where
+$$
+C=\begin{pmatrix}
+2&-1&0&1\\
+-1&0&-1&2\\
+0&-1&-2&-1\\
+1&2&-1&0
+\end{pmatrix}.
+$$
+The first quadric was defined above. The equation using $C$ enters here through an intersection with it.
+
+Set $A(a,b)=I-aB-bC$ and $y=A(a,b)^{-1}p$. The replay encloses a common zero of $y^{\mathsf T}By$ and $y^{\mathsf T}Cy$ by a contraction around $(a,b)\approx(0.005424136439947077,0.006886625442094933)$. It treats the inverse of the midpoint Jacobian as a fixed dyadic preconditioner. The interval Jacobian of the resulting fixed-point map has row norm less than $1/2$, and the midpoint displacement plus the contraction radius fits inside the parameter box. The bound on the absolute row sums of $aB+bC$ certifies that $A$ is positive definite. Each unit vector in the intersection has $x^{\mathsf T}Ax=1$. Cauchy–Schwarz in the $A$ inner product with $Ay=p$ shows that $y/\|y\|$ is the unique maximizer of $p\cdot x$ on the intersection, hence the unique closest point.
+
+The exact sphere screen at radius $2/125$ leaves 50 path pairs on four systems. One system is excluded by an integer linear combination of its quadratics. Two systems include both $B$ and $C$. The remaining system is the first quadric alone. For its 16 opposite-volume pairs, acuteness persists throughout the ball. A lower bound on each adjacent overlap controls the approach to zero. The gap of an overlap from one is $3/2$ times the squared distance to the fixed plane of a native rotation, which stays positive under the certified chordal displacement. The cap about the first nearest failure point has radius less than $61/4000$, so each absolute volume stays above $129/1000-4(61/4000)$. Since the four labels are constant on that quadric, the original two unnormalized arithmetic readings have least gain greater than $0.24$ everywhere before the intersection where an orientation split occurs.
+
+At the intersection, exact linear dependence on $B,C$ and interval evaluation of the remaining forms resolve the surviving systems. Terminals 3, 19, 44 and 60 each have six independent binary splits. Terminals 4, 10, 20, 29, 34, 43, 53 and 59 each have two. At fixed positive Gram totals, the six signed mass differences can vary on an open box. Four real scalars from two complex linear readings cannot determine them.
+
+A third Gaussian-modulated prime-power reading centered at $\omega_3=730000$ completes the reconstruction. Its arithmetic reference is $1.444282615787\ldots$ at the same $s$ and $v$. For each affected terminal, the replay encloses the real matrix whose complex entry at frequency center $\omega$ and class $j$ is $|D_j|C_\omega(sw_j)$. Sylvester's criterion on the real Gram matrix $G$ proves full column rank. The inverse trace gives the least gain bound $1/\sqrt{\operatorname{tr}(G^{-1})}>0.04$ at every affected terminal. Thus three complex readings attain the dimension lower bound at the nearest intersection, and the certified threshold for going from two to three is exact.
+
+Throughout the intersection inside the slightly larger chordal radius $0.0157888$, the $A$ norm bounds the displacement from the nearest point by $\varepsilon=1/20000$. The same pair classification holds on this patch. The replay checks the margins for acuteness, volume signs, distinct Gram labels and the additional forbidden quadratics. The normalized first absolute moments about all three centers are below $13$ by the same tail argument. Hence $|C_\omega'(u)|\le C_\omega(0)(\omega+13)$. Both $w$ and $D$ change by at most $4\varepsilon$. Each complex matrix entry therefore changes by at most $4\varepsilon C_\omega(0)(1+s(\omega+13))$. The resulting Frobenius perturbation leaves unnormalized gain greater than $0.025$ throughout this patch.
+
+[Intersection and arithmetic recovery replay](https://github.com/the-omega-institute/trureturing-experiments/blob/2915305dcfd19485a130e92f293b17bfe295c549/experiments/ch39-omega-research/replay/acute-heap-orbit-quadric-intersection.py)
