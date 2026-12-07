@@ -359,4 +359,160 @@ F\le {17183599048\over2123535}+{\tau\over25482420}.
 \]
 A rounded source may use $\sigma=\eta_{23}$ and $\tau=U_{11}\eta_{23}+U_{22}\eta_{13}+U_{33}\eta_{12}$ when the stated defect bound holds. This publishes an error-stability bridge only; it establishes no native carrier improvement, Lean theorem or new GRH frontier.
 
+## Four-coordinate rounding corrections and an explicit reserve {#sec-ou-appb-cm-four-coordinate-defects}
+
+The pair and triple corrections have not yet joined the fourth coordinate to the same Gram source. The following manual derivation (`ARGUED`) supplies that step and a defect budget preserving $F<8081$. Let $H$ be a four-dimensional complex Hermitian positive semidefinite matrix, $C_{ij}=|H_{ij}|$, and $U$ a symmetric nonnegative matrix satisfying $U_{ii}=H_{ii}$ and $U_{ij}\ge C_{ij}$. Define $\eta_{ij}=U_{ij}^2-C_{ij}^2\ge0$. Keep the preceding coordinate arrangement, now reading $h_0,a,d,h,h_1,u,w,h_2,z,h_3$ as entries of $U$, and put
+
+$$
+\begin{aligned}
+T&=\det U_{\{1,2,3\}},& S_{12}&=h_1h_2-u^2,\\
+\tau&=h_1\eta_{23}+h_2\eta_{13}+h_3\eta_{12},\\
+P(U)&=2ad(wz+uh_3)+2ah(uz+wh_2)+2dh(uw+h_1z),\\
+W(U)&=h_0T-h^2S_{12}+P(U).
+\end{aligned}
+$$
+
+The rounded version of the bordered determinant estimate is
+
+$$
+\begin{aligned}
+0\le\det H
+&\le W(U)+h_0\tau+\eta_{03}S_{12}
+ -(h^2-\eta_{03})\eta_{12}\\
+&\le W(U)+h_0\tau+\eta_{03}S_{12}.
+\end{aligned}
+$$
+
+No nonnegativity of $S_{12}$ is required here. First apply the preceding bordered identity to the exact moduli, giving $\det H\le h_0\det C_{\{1,2,3\}}-C_{03}^2(h_1h_2-C_{12}^2)+P(C)$. Triple determinant expansion and entrywise domination give
+
+$$
+\begin{aligned}
+T+\tau-\det C_{\{1,2,3\}}
+ &=2(uwz-C_{12}C_{13}C_{23})\ge0,\\
+h_1h_2-C_{12}^2&=S_{12}+\eta_{12},\\
+C_{03}^2&=h^2-\eta_{03}\ge0,\qquad P(C)\le P(U).
+\end{aligned}
+$$
+
+Substitution proves the first upper bound; dropping the nonpositive term $-C_{03}^2\eta_{12}$ proves the second. There is no division, so singular sources, zero rows and vanishing diagonals are included. With only nonnegative upper estimates $\bar\tau\ge\tau$ and $e_{03}\ge\eta_{03}$, the safe form is
+
+$$
+0\le W(U)+h_0\bar\tau+e_{03}\max(0,S_{12}).
+$$
+
+Take the positive part first: when $S_{12}<0$, replacing the defect by a larger number in $\eta_{03}S_{12}$ reverses the required comparison. Multiplying $H,U$ by $\lambda\ge0$ multiplies $\eta$ and $\tau$ by $\lambda^2,\lambda^3$, respectively, and the entire four-coordinate estimate by $\lambda^4$, as required by normalization.
+
+**Actual chord inputs need both corrections.** The [fixed-version integer supplier's final loop](https://github.com/the-omega-institute/trureturing-experiments/blob/7168d7998da80bbfa371b1363a9a5848c68d6084/experiments/cm-eleven-sector/p1185-1200/r296-fourth-power.cpp#L100) uses the preceding three-branch chord. Put $H=2RR^*$ and $U_{ij}=\chi(x_{ij},y_{ij})$. For the Hermitian input
+
+$$
+R=\begin{pmatrix}
+1&0&0&5-i\\0&1&0&0\\0&0&1&0\\5+i&0&0&26
+\end{pmatrix},
+$$
+
+the diagonal of $U$ is $(54,2,2,1404)$ and its only nonzero off-diagonal entry is $U_{03}=281$. Direct multiplication gives $\eta_{03}=3145$, $\tau=0$, $S_{12}=4$, $\det H=0$ and $W(U)=-12580$, with $W(U)+\eta_{03}S_{12}=0$. Even for this actual supplier the cross-edge correction cannot be deleted; its coefficient $1$ is necessary in the displayed estimate.
+
+Conversely, orthogonally embed the preceding three-coordinate example by taking
+
+$$
+R=\begin{pmatrix}
+1&0&0&0\\0&-5&1+5i&3+4i\\
+0&1-5i&0&-6+2i\\0&3-4i&-6-2i&-4
+\end{pmatrix}.
+$$
+
+Now $\eta_{03}=0$, $W(U)=-28584$ and $\tau=125060$, but $W(U)+h_0\tau=221536\ge\det H=4096$. Deleting the triple correction also fails. These are small algorithmic counterexamples, not native CM carriers.
+
+**Preserving the $8081$ cap for the same actions.** Require additionally $U\mathbf1=b$ and $Uv=c$, with the preceding complete four-site data $b,c,v,t$ and $F=(Ut)_1$. One sufficient defect budget, without an optimality claim, is
+
+$$
+\tau\le16000000,\qquad\eta_{03}\le2000.
+$$
+
+It implies $F<8081$, as the following complete proof shows. Put $\Delta=8481-F$, $a=U_{01}$ and $d=U_{02}$. The complete action parametrization remains
+
+$$
+\begin{aligned}
+h_0&=170-2a/3-d/3,&h&=186-a/3-2d/3,\\
+h_1&=5621+\Delta-3a,&u&=2860-2\Delta+3a,\\
+w&=2801+\Delta-a,&h_2&=4\Delta-6a-3d,\\
+z&=2518-2\Delta+3a+2d,&h_3&=1787+\Delta-5a/3-4d/3.
+\end{aligned}
+$$
+
+Nonnegativity gives $\Delta\ge0$ and $2a+d\le510$, hence $a\le255$, $a+d\le510$ and $h_1\ge4856$. Since $\tau\ge h_1\eta_{23}$, we have $\eta_{23}\le16000000/4856<3364$. The deformed pair bound gives $S_{23}:=h_2h_3-z^2\ge-3364$. Retain the same exact remainder:
+
+$$
+17220\Delta-6340324-15433(a+d)-S_{23}
+=a(10397+2\Delta/3-a-d)+\Delta d/3\ge0.
+$$
+
+Consequently $\Delta\ge368$. Suppose for contradiction $F\ge8081$, or $\Delta\le400$. Then
+
+$$
+15433(a+d)\le547676+3364<36\cdot15433.
+$$
+
+Write $k=25482420$, $q=9913215444$, $c_a=110789440/3$ and $c_d=90288638/3$. The exact triple remainder and deformed principal minor give
+
+$$
+\begin{aligned}
+k\Delta-q-c_aa-c_dd-T
+ &=a[80166(36-a-d)+53444(\Delta-368)]\\
+ &\quad+26722(\Delta-368)d\ge0,\\
+T&\ge-\tau,\qquad
+\Delta\ge(q-\tau)/k>388,\\
+c_d(a+d)&\le279752556+\tau\le295752556<10c_d.
+\end{aligned}
+$$
+
+Every hypothetical counterexample therefore has $a+d<10$ and $388<\Delta\le400$. Throughout that region all entries are nonnegative and
+
+$$
+\begin{gathered}
+h_0\le170,\quad179<h\le186,\quad5979\le h_1\le6021,\\
+1492\le h_2\le1600,\quad h_3\le2187,\quad
+2060\le u\le2114,\quad w\le3201,\quad z\le1772,\\
+T\le279752556,\quad4451672\le S_{12}\le5390000,\quad ad\le25.
+\end{gathered}
+$$
+
+In particular, $S_{12}>0$ here. The three cross coefficients are bounded by $10295490,8867608,17436126$, respectively. Use the larger of the last two coefficients together, applying $a+d\le10$ only once, to obtain
+
+$$
+\begin{aligned}
+W(U)&\le170\cdot279752556-179^2\cdot4451672\\
+ &\quad+50\cdot10295490+3720\cdot17436126=-29700924812,\\
+W(U)+h_0\tau+\eta_{03}S_{12}
+ &\le-29700924812+170\cdot16000000+2000\cdot5390000\\
+ &=-16200924812<0.
+\end{aligned}
+$$
+
+This contradicts the four-coordinate correction inequality, proving $\Delta>400$ and $F<8081$.
+
+**Native normalization and actual defects.** For the normalized supplier $U=\chi/A^2$, $C=2|RR^*|/A^2$ with $A\ge1$, put $\varrho=34/(35A^2)\le34/35$. The preceding source-faithful envelope gives
+
+$$
+\eta_{03}\le E_{\varrho}(U_{03}),\qquad
+E_{\varrho}(x)=x^2-\frac{25}{26}\max(0,x-\varrho)^2.
+$$
+
+This function is nondecreasing separately in $x,\varrho\ge0$: for $x\ge\varrho$ it equals $(x^2+50\varrho x-25\varrho^2)/26$; the other branch is $x^2$, with matching values at the junction. The complete actions give $0\le U_{03}\le186$, hence
+
+$$
+\eta_{03}\le E_{34/35}(186)=\frac{1068364}{637}<2000.
+$$
+
+For this source and these actions the cross-edge condition is automatic; the weighted triple budget $\tau\le16000000$ still requires a separate certificate. Normalization divides unscaled $\eta,\tau$ by $A^4,A^6$, respectively. It does not turn persistent angular distortion into a one-unit ceiling error.
+
+The condition is nonempty, but coarse envelopes cannot replace actual defects. Take the preceding exact Hermitian witness $Q$ and supply $R=Q^2$ to the actual supplier. It has exactly these complete actions, $F=7828$ and zero defect on every edge. Replacing each of the three actual defects in $\tau$ by $E_{34/35}(U_{ij})$ instead gives
+
+$$
+\tau_{\rm envelope}=\frac{1099595323776}{637}>16000000,
+\qquad\tau_{\rm actual}=0.
+$$
+
+Failure of that coarse upper estimate therefore does not imply failure of the actual budget. Each native consumer still needs its own complete action and actual-defect certificate; this four-site example supplies no new native-block improvement. All added arguments remain manual, without Lean verification.
+
 Finally, **entrywise majorants do not inherit Gram conditions**. The matrix $N$ above is a valid symmetric nonnegative majorant of the zero Hermitian matrix's fourth power, yet violates a pairwise condition. The native integer supplier retains a majorant; usable Gram constraints need a separate rounding-error argument before applying the exact-modulus result. Common symmetric completion certificates remain applicable to the same majorant's actual complete actions, but a norm conclusion still requires the original decomposition, Gamma tails, sign and integer guards, weighted form domain and one complete crossing debit. This advances neither the continuous $17/2$ target nor general Dedekind, Hecke or Artin GRH, zero simplicity, or an independent complete human proof.
