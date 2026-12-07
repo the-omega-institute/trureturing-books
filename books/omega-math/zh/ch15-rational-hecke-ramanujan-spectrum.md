@@ -103,6 +103,8 @@ $$
 
 **其余路线的来源与身份。** Connes，*Trace formula in noncommutative geometry and the zeros of the Riemann zeta function*（1999，[arXiv:math/9811068v1](https://arxiv.org/abs/math/9811068v1)），把临界零点解释为吸收谱，可能的非临界零点解释为共振；这比「找到了一个谱」更精确。Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*（2002，[arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2)）给出逼近障碍；Báez-Duarte，*A strengthening of the Nyman–Beurling criterion for the Riemann Hypothesis*（2003，[arXiv:math/0202141v2](https://arxiv.org/abs/math/0202141v2)，Theorem 1.1）给出自然数伸缩的闭包判据。这些是文献结果，不是这里新增的独立 RH 证明。de Branges 核、Weil 型零点二次型与热流的具体判据及来源见姊妹卷 [§31.3](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch34-s31-arc-calculus-riemann-and-hermite-biehler.md)；其中 Conrey–Li 对额外正性条件的分析提醒我们核对具体条件（[arXiv:math/9812166v1](https://arxiv.org/abs/math/9812166v1)），Rodgers–Tao 的下界见 *The de Bruijn–Newman constant is non-negative*（2020，§1，[10.1017/fmp.2020.6](https://doi.org/10.1017/fmp.2020.6)）。上述外部源码与文献均不由本注记获得本书的冻结验证徽章。
 
+**GRH 之后前沿的证据台账。** 本章的冻结 `LEAN ✓` 条目是钉版的经典终端声明 `riemannHypothesis` 与 `DirichletLZerosOnLine`；它们只认证已覆盖的 $\zeta$ 与狄利克雷族，并不认证表中的任何路线。上文的路线说明、有限迹恒等式、相位反例和热流比较，除非明确引用本地声明，均属于 `Literature` 或 `手工推导`。仍然 **`OPEN`** 的目标包括：非平凡 $\zeta$ 零点的单重性、关联函数与规范的 Hilbert–Pólya 算子；一般戴德金 ζ 函数的扩展 RH；一般 Hecke 与 Artin 因子的 GRH（包括读取阶数所需的全纯性）；以及相应的 $\mathrm{GL}_2$、高秩和 Grand RH 问题。与 RH 等价的判据或一个有限正定矩阵，若没有各自的全局解析与算术桥梁，不能改标为第二份证明或 GRH 之后的定理。
+
 **位置与重数的分离可以手算。** 取单位圆上的同一个点两次，$u_1=u_2=u$，则对每个 $N\ge0$，
 
 $$
