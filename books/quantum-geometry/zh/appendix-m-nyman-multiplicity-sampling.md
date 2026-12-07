@@ -97,12 +97,12 @@ $$
 
 固定 $x/y$ 时，增大 $y$ 会严格降低上式。取 $y=1$ 后，上式以 $4/[x^2(1-x)]$ 为下界。这个下界把搜索范围缩到 $(0,1)$ 内的一个闭区间，连续性保证最小值能取得。放大率在 $x\le2/3$ 的可行区间严格下降，并在 $x=2/3$ 具有负导数。因此在给定范围的每个正尺度上，任何最优设计都满足 $y=1$ 与 $x>2/3$。[正尺度下的三点最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
 
-**最优设计的唯一性。** 取 $y=1$，记 $s=\sqrt{1-tx}$。从上式左侧的缩放放大率减去 $t^2/2$，再除以正数 $8-2t$，得到下式。
+**最优设计的唯一性与误差界。** 取 $y=1$，记 $s=\sqrt{1-tx}$。从上式左侧的缩放放大率减去 $t^2/2$，再除以正数 $8-2t$，得到下式。
 $$
 \frac{1}{x^2} + \frac{1-t/4}{x} + \frac{1}{1-x}
 + \frac{t}{x^2s} + \frac{1-t}{x^2(1-x)s}.
 $$
-在 $0<x<1$ 内，$x$、$1-x$ 和 $1-tx$ 都为正。这些仿射函数的负对数是凸的。式中的每个倒数乘积，都可写成这些负对数的非负加权和再取指数。指数函数单调递增且为凸函数，各项系数均非负，因此上式各项均为凸函数。$1/x^2$ 的二阶导数为 $6/x^4>0$，所以全式严格凸，哪怕在最后一项为零的 $t=1$ 也成立。既然最小值能取得，且每个最优设计都满足 $y=1$，就恰有一个最优有序比例对。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
+前三个倒数项减去系数分别为 $3$、$1-t/4$ 和 $1$ 的二次项后仍为凸函数。后两项分别把正仿射因子负对数的非负线性组合取指数，再乘以非负系数，因而也为凸函数。这给出严格凸性，结合 $y=1$ 上最小值可达到，得到唯一最优设计 $(x_t,1)$。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum) 记上文缩放后的原始反演范数为 $C(t,x,y)$。尺度比较给出 $y^3 C(t,x,y)\ge C(t,x_t,1)+(5-t/4)(8-2t)(x/y-x_t)^2$。因此，同一个代价差 $C(t,x,y)-C(t,x_t,1)$ 给出 $(1-y^3)C(t,x,y)$ 与加权比例误差平方之和的上界。此界适用于共用绝对误差上界、重数上界为三、$0<t\le1$ 和 $0<x<y\le1$ 的模型。最佳统一系数仍待确定。[三点近最优设计的二次代价界](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_design_unique_quadratic_gap)
 
 **如何确定最优内比例。** 对三个原始读数共用同一绝对误差上界的设计，设 $x_t$ 为尺度 $0<t\le1$ 的唯一最优内比例。有 $2/3<x_t<5/7$。对任意试验比例 $r\in[2/3,5/7]$，令 $u=1-r$、$A=u^2-10u+4$，并定义
 
