@@ -1,6 +1,6 @@
 # Sparse Cauchy Acquisition and Cubic Simplicity Precision {#sec-om-appc-sparse-cauchy}
 
-The [complete Cauchy matrix in C.2](appendix-c.md#sec-om-appc-sign-certificate) retains more information than an observation graph. This section compares two-anchor intensities with sparse complex triangle readings. All arguments are **manual derivations, not checked in Lean**. Fix $n\ge3$, $\alpha>0$ and a complete labelled real occurrence list $\lambda_0,\ldots,\lambda_{n-1}$, permitting repetitions. On observed edges use
+The [complete Cauchy matrix in C.2](appendix-c.md#sec-om-appc-sign-certificate) retains more information than an observation graph. This section first compares two-anchor intensities with sparse complex triangle readings, then considers acquisition through a complete trace resolvent: the latter puts unknown spectral values in the columns of a Cauchy matrix and complex probes in its rows. All arguments are **manual derivations, not checked in Lean**. For graph observations fix $n\ge3$, $\alpha>0$ and a complete labelled real occurrence list $\lambda_0,\ldots,\lambda_{n-1}$, permitting repetitions. On observed edges use
 
 $$
 C_{ij}=\frac{\alpha}{\alpha-i(\lambda_i-\lambda_j)},\qquad Z_{ij}=u_iC_{ij}\overline{u_j},\qquad |u_i|=1.
@@ -183,3 +183,129 @@ $$
 $$
 
 Every required margin therefore passes. These true-source bounds prove performance; the implemented certificate itself uses only reports and proved errors. For general $\alpha$, scale the coordinates by $\alpha$: the sufficient dimensionless error is $(\delta/\alpha)^3/10^6$, and coordinate errors acquire a factor $\alpha$. The ambiguity and sufficient radius match the cubic exponent for this sparse family, not optimal constants or every graph. Noncircular acquisition, complete multiplicity counts, all exterior zeros and normalization errors remain separate obligations. Nothing here proves arithmetic zero simplicity or supplies an independent RH route.
+
+## Complete Trace Resolvents: Probes, a Mass Row and Simplicity {#sec-om-appc-resolvent-acquisition}
+
+Graph observations compare specified occurrence labels individually; another reading sums over all spectral values. Let $s\ge1$ and let $\mu=\sum_{j=1}^r w_j\delta_{\lambda_j}$ have $r\le s$ distinct real support values and positive weights. Define
+
+$$
+F_\mu(z)=\sum_{j=1}^r\frac{w_j}{\lambda_j-z},\qquad
+W=\sum_{j=1}^r w_j,\qquad \operatorname{Im}z>0.
+$$
+
+For a complete finite counting trace $\operatorname{Tr}(A-zI)^{-1}$, the weights $w_j$ are positive integer eigenvalue multiplicities and $W=M$ is the full dimension. A vector spectral reading $v^*(A-zI)^{-1}v$ instead has weights $\|P_jv\|^2$; these may vanish and need not equal multiplicities. The identification result below applies to positive weights; the simplicity consequence additionally requires a complete counting source.
+
+### Why Exact Identification Needs a Support-Count Bound
+
+Any $s$ distinct upper-half-plane probes $z_1,\ldots,z_s$ uniquely identify a real measure with at most $s$ atoms through its exact complex readings. To prove this, combine common support values in the difference of two candidates. Its $t\le2s$ real poles give a real rational function $N(z)/D(z)$ with $\deg N\le t-1$. The denominator does not vanish at nonreal probes. Equal readings make all probes and their conjugates roots of $N$, giving $2s$ distinct roots and hence $N=0$. Multiplication by $\lambda-z$ and passage to the limit at each real support value recovers equal weights. An empty support difference is already zero. This uniqueness proof only needs real weights; the support bound must constrain both candidates. It establishes exact identification, not a stable inversion algorithm.
+
+Even with the same positive total mass fixed in advance, any prescribed $s-1$ probes fail to identify the measure uniformly. Choose $2s$ strictly increasing real numbers $x_1<\cdots<x_{2s}$ and put
+
+$$
+\begin{aligned}
+P(z)&=\prod_{k=1}^{s-1}(z-z_k)(z-\overline{z_k}),&
+D(z)&=\prod_{j=1}^{2s}(z-x_j),\\
+c_j&=\frac{P(x_j)}{D'(x_j)},&
+\frac{P(z)}{D(z)}&=\sum_{j=1}^{2s}\frac{c_j}{z-x_j}.
+\end{aligned}
+$$
+
+For the last identity, multiply by $D$: both sides have degree at most $2s-1$ and agree at every $x_j$. On the real axis $P>0$, while $D'(x_j)$ has sign $(-1)^{2s-j}$, so exactly $s$ coefficients $c_j$ are positive and $s$ are negative. Since $\deg P=2s-2$, the coefficient of $1/z$ at infinity is zero, giving $\sum_jc_j=0$. Taking the positive coefficients and the negatives of the negative coefficients as weights gives two disjointly supported measures, each with $s$ atoms and equal positive mass. Their $F$-difference is $-P/D$, which vanishes at all probes. A common positive scaling gives any prescribed positive total mass. This includes the empty probe bank when $s=1$.
+
+Rational support values and Gaussian rational probes give rational weights; clearing denominators yields positive integer weights. For example,
+
+$$
+\mu=6\delta_1+10\delta_3,\qquad
+\nu=\delta_0+15\delta_2,\qquad W=16,\qquad F_\mu(i)=F_\nu(i)=6+4i.
+$$
+
+Integer weights and known mass do not eliminate this ambiguity. The sharp threshold here concerns identification of the whole measure at prescribed probes. It is neither an adaptive-query lower bound nor a minimum-probe theorem for distinguishing simple from repeated counting spectra in a fixed dimension. One complex reading contains two real quadratures.
+
+### One Row for the Same Mass Saves a Probe
+
+Take $q\ge0$ distinct upper-half-plane probes, write $f_i=F_\mu(z_i)$ and $f=(f_i)_{i=1}^q$, and form
+
+$$
+K_{ik}=\frac{f_i-\overline{f_k}}{z_i-\overline{z_k}},\qquad
+G=\begin{pmatrix}W&f^*\\f&K\end{pmatrix},\qquad
+V_{ij}=\frac1{\lambda_j-z_i}.
+$$
+
+Direct subtraction gives $K=V\operatorname{diag}(w_j)V^*$. Adjoin a constant first row of ones to $V$, obtaining $B$; then $G=B\operatorname{diag}(w_j)B^*$. In particular, $K_{ii}=\operatorname{Im}f_i/\operatorname{Im}z_i$ and
+
+$$
+\operatorname{rank}K=\min(q,r),\qquad
+\operatorname{rank}G=\min(q+1,r).
+$$
+
+These rank formulas do not assume that unknown support separation is already measurable. To prove them, put $Q(x)=\prod_{i=1}^q(x-z_i)$. Multiplying column $j$ of $B$ by the nonzero value $Q(\lambda_j)$ turns its rows into evaluations of $Q(x)$ and $Q(x)/(x-z_i)$ on the support. The latter $q$ polynomials have degree less than $q$ and are independent: evaluation at $z_k$ leaves only polynomial $k$, with value $Q'(z_k)\ne0$. Together with the monic degree-$q$ polynomial $Q$, they form a basis through degree $q$. Evaluation at $q+1$ distinct real values is invertible because a nonzero polynomial of degree at most $q$ cannot have $q+1$ roots. With fewer support values, select the constant row and the required probe rows; with more, select any $q+1$ columns. Positive weights preserve rank in the Gram factorization. The same denominator-clearing argument without the constant row proves the ordinary Cauchy rank formula. For $q=0$, $G=[W]$.
+
+When $r=q+1$, this also gives the explicit determinant
+
+$$
+\det G=
+\frac{\displaystyle\prod_jw_j\prod_{i<k}|z_i-z_k|^2
+                 \prod_{j<\ell}(\lambda_j-\lambda_\ell)^2}
+     {\displaystyle\prod_{i,j}|\lambda_j-z_i|^2}.
+$$
+
+Its constant follows from the polynomial basis above. The squared modulus of the coefficient determinant of its last $q$ rows is the probe Vandermonde modulus squared: evaluation at all $z_i$ is diagonal, with determinant $\prod_iQ'(z_i)$; division by the evaluation Vandermonde gives squared modulus $\prod_{i<k}|z_i-z_k|^2$. The monic highest-degree row contributes modulus one, support evaluation contributes the real Vandermonde squared, and clearing column denominators supplies the denominator. Empty products are included.
+
+Now require a complete $M\ge1$-occurrence counting measure, with positive integer weights and $W=M$. Using $q=M-1$ probes makes $G$ a positive-semidefinite matrix of size $M$, so
+
+$$
+G\succ0\quad\Longleftrightarrow\quad r=M
+\quad\Longleftrightarrow\quad w_j=1\ \text{for every }j.
+$$
+
+This follows directly from the rank formula and $\sum_jw_j=M$. For $M=1$ there are no probes and $G=[1]$. For general positive weights, $G\succ0$ only implies at least $q+1$ visible support values, not unit weights. Even vector readings at every nonreal probe can miss multiplicity: $A=\operatorname{diag}(1,2,3)$, $A'=\operatorname{diag}(1,2,2)$ and $v=(1,1,0)$ give identical vector resolvents in equal dimensions, although only the first spectrum is simple. Their complete traces differ.
+
+### Certifying Strict Positivity from Reports and Complete Errors
+
+Keep the same source's $W$ exact. Suppose complex reports satisfy $|\widehat f_i-f_i|\le\varepsilon_i$ with $\varepsilon_i\ge0$. Form the Hermitian matrix $\widehat G$ from the reports, put $y_i=\operatorname{Im}z_i>0$, and define
+
+$$
+\begin{aligned}
+b_{00}&=0,&b_{0i}=b_{i0}&=\varepsilon_i,\\
+b_{ik}&=\frac{\varepsilon_i+\varepsilon_k}{y_i+y_k}\quad(i,k\ge1),&
+\rho&=\max_{0\le i\le q}\sum_{k=0}^q b_{ik}.
+\end{aligned}
+$$
+
+Since $|z_i-\overline{z_k}|\ge y_i+y_k$, subtracting difference quotients gives $|\widehat G_{ik}-G_{ik}|\le b_{ik}$. Set $E=\widehat G-G$. Symmetry $b_{ik}=b_{ki}$ gives, for every complex vector $u$,
+
+$$
+|u^*Eu|\le\sum_{i,k}b_{ik}|u_i||u_k|
+\le\frac12\sum_{i,k}b_{ik}(|u_i|^2+|u_k|^2)
+\le\rho\|u\|^2.
+$$
+
+Thus $\widehat G-\rho I\succ0$ implies $G\succ0$ and, with the complete counting hypotheses, certifies finite-source simplicity. For Gaussian rational probes and reports, rational mass and rational error bounds, strictly positive $LDL^*$ pivots provide an exact rational check. No unknown minimum spectral gap is an input to this criterion. If mass is also estimated, its proved error must enter $b_{00}$. Failure is inconclusive and does not prove repetition.
+
+### Exact Uniqueness Supplies No Unconditional Positive Noise Floor
+
+Fix a finite probe bank with $|z_i|\le R$. Compare complete two-occurrence sources $\{T-\delta,T+\delta\}$ and $\{T,T\}$ with the same mass and $\delta>0$. Writing $u=T-z$, direct subtraction gives
+
+$$
+F_{\mathrm{simple}}(z)-F_{\mathrm{repeated}}(z)
+=\frac{2\delta^2}{u(u^2-\delta^2)}.
+$$
+
+If $T>R$ and $\delta\le(T-R)/2$, then $|u|\ge T-R$ and $|u^2-\delta^2|\ge3|u|^2/4$, so
+
+$$
+\max_i|F_{\mathrm{simple}}(z_i)-F_{\mathrm{repeated}}(z_i)|
+\le\frac{8\delta^2}{3(T-R)^3}.
+$$
+
+The midpoint of the reading vectors is compatible with both sources at half the displayed upper radius. Even fixing the simple gap $2\delta$, sending $T\to\infty$ defeats every positive uniform error tolerance without a support-location restriction. With one probe the determinant above becomes
+
+$$
+\det G_{\mathrm{simple}}=
+\frac{4\delta^2}{|T-\delta-z|^2|T+\delta-z|^2},\qquad
+\det G_{\mathrm{repeated}}=0.
+$$
+
+This is consistent with exact identification and strict posterior positive certificates. Spectral location and probe geometry are also acquisition information.
+
+**Return to the arithmetic source.** An actual $\Xi$ application first needs the logarithmic derivative in the correct ordinate coordinate, centered and background corrections, a complete finite-window count $M$ including multiplicities, and proved errors for every exterior-zero and background contribution at every probe. The proved RH supplies real ordinates, not these readings or simplicity. Infinite support can make every finite Pick matrix strict even when every support value is repeated; infinite total mass cannot serve as the finite mass row above. Alpöge's theta-lift size estimates and the Masullo, Weil, Connes, Burnol or de Branges routes still need their own actual-source realization, positivity and global transfer proofs. This finite acquisition comparison supplies none of those obligations and settles no general Hecke, Dedekind or Artin GRH.

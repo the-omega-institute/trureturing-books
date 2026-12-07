@@ -2,6 +2,8 @@
 
 [Chapter 15](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes) separates two questions: whether an exact trace prefix determines a spectrum of known dimension, and whether the same data with errors can exclude repeated roots. This appendix supplies a positive certificate for the second question. Its mechanism is concrete: propagate each trace error to the characteristic coefficients, then preserve opposite signs on either side of every candidate root. All arguments are manual derivations, with no new Lean verification; the finite rational example concerns no actual zeta zeros.
 
+Beyond power moments, the [Cauchy acquisition study](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-resolvent-acquisition) compares complete trace resolvents with labelled graph readings. Total mass enters a Pick matrix as a constant feature row, but only a complete counting source lets full rank certify simplicity. Its report-error bound and translating-spectrum counterexample explain why exact uniqueness and usable measurement precision remain separate questions.
+
 ## C.1 Newton Error Propagation with Nonlinear Terms Retained {#sec-om-appc-newton-errors}
 
 Let $d\ge1$ and let $P(x)=\sum_{k=0}^dc_kx^{d-k}$ be real and monic, with $c_0=1$. Write its first $d$ power sums as $p_i$; for the characteristic polynomial of a self-adjoint $d\times d$ matrix, $p_i=\operatorname{Tr}(A^i)$, counting eigenvalues with multiplicity. Newton's identities give
