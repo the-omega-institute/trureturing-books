@@ -716,6 +716,85 @@ All these connections have the same state path and elapsed clock data, so any co
 
 On any compact interval of $\eta$ the inverse has a uniform continuity bound, by compactness and injectivity. Over the full real line, choose differences $\eta-\eta'=4n$ with integer $n$ for which $4n\theta_1$ comes arbitrarily close to $2\pi\mathbb Z$. The second mark then has the same phase distance because $\theta_1+\theta_2=\pi/2$. The pigeonhole principle on the circle gives such $n$ with unbounded magnitude, so arbitrarily close pointer pairs can come from widely separated connection parameters.
 
+## An optimal transverse reading for the 64-gate record
+
+`ARGUED / CERT` At the half-Clifford-weight input $q=[1:8:4:7]$, retain the two fixed-axis Hopf readings after one and two repetitions of the same unknown native gate. One additional transverse scalar at the first output suffices to recover all 64 gates. The best possible minimum separation with a unit transverse analyzer is $12/65$ in the maximum norm, so each of the three signed readings may have absolute error strictly below $6/65$. The rational analyzer $(4j+3k)/5$ attains this bound.
+
+For $u_a=(1+a_1 i+a_2j+a_3k)/2$, write $G_{ab}(q)=u_aq\overline{u_b}$ and $h(q)=qi\bar q/\|q\|^2$. Put $F(q)=h(q)_i$ and read $D=(F(G_{ab}q),F(G_{ab}^2q))$. Each trigram has cube $-1$, so each bilateral gate has cube the identity. The two coordinates of $D$ therefore contain the entire repeated fixed-axis record. Exact enumeration gives sixteen four-gate classes. In units of $1/65$ the transverse first-output coordinates in each class are all four independent sign choices of one pair,
+
+$$
+(36,25),\quad(25,48),\quad(15,60),\quad(60,20).
+$$
+
+The smallest maximum-norm distance between different $D$ classes is $12/65$. An analyzer with absolute weights $c,s$ and $c^2+s^2=1$ has minimum same-class gap
+
+$$
+\frac{2}{65}\min\{15c,20s,|36c-25s|,|25c-48s|,|15c-60s|,|60c-20s|\}.
+$$
+
+For $(c,s)=(4/5,3/5)$ this exceeds $12/65$, so all distinct records have gap at least $12/65$. The analyzer signs are immaterial to the global minimum because every $D$ class has independent transverse signs.
+
+To bound the global separation above, put $t=s/c$. Four native address pairs suffice. Their first two differences have maximum absolute value at most 12 after scaling by 65. The third difference in those units is $|a+bt|/\sqrt{1+t^2}$ up to overall sign.
+
+| Slope range | Addresses | $(a,b)$ up to overall sign |
+| --- | --- | --- |
+| $[0,6/5]$ | $286,546$ | $(11,-23)$ |
+| $[6/5,9/5]$ | $1365,1430$ | $(72,-50)$ |
+| $[9/5,5]$ | $273,462$ | $(61,-23)$ |
+| $[5,\infty]$ | $715,2310$ | $(50,0)$ |
+
+For each listed pair the signed projection is monotone on the nonnegative quadrant, and its absolute value is at most 12 at the endpoints of the interval. Thus every analyzer has some pair at distance at most $12/65$. The optimizers are exactly the slopes for which all six same-class expressions in braces are at least six. In particular they form three closed slope intervals. To obtain the endpoints, for each $(a,b)$ among the four unsigned transverse pairs let $t_{a,b}^\pm$ be the two roots of $(a-bt)^2=36(1+t^2)$. The intervals are
+
+$$
+[t_{15,60}^+,t_{25,48}^-],\qquad
+[t_{25,48}^+,t_{36,25}^-],\qquad
+[t_{36,25}^+,t_{60,20}^-].
+$$
+
+One additional real scalar is necessary because $D$ has four-gate classes. At the error radius $6/65$ the closed cubes about a closest pair meet at their midpoint. At smaller radii they are disjoint. If the instrument reports probabilities $(1+F)/2$ and the analogous transverse probability, the sharp error radius is $3/65$. [Native bilateral gate conventions](../../quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+Varying the half-weight preparation increases the achievable gap. The rational ray $[100:75:-44:117]$ satisfies $100^2+75^2=(-44)^2+117^2$. With the same analyzer $(4j+3k)/5$, the 64 exact records have minimum separation $18816/78125=0.2408448$. When both choices vary, take the two circle pairs of the preparation with half-angle tangents $50/79$ and $87/100$, and the analyzer with half-angle tangent $29/97$. The exact separation is $6458259683245059/23583938091455641>0.27384$. This gives a stronger lower bound for joint optimization of preparation and analyzer.
+
+### Exact joint optimum at half weight
+
+Let $r_*$ be the unique root in $(1/2,1)$ of $15r^4-14r^3+2r^2+2r-1=0$. The largest minimum distance over real half-weight preparations is
+$$
+M=\frac{1-r_*}{\sqrt{(1+r_*^2)(1+(2r_*-1)^2)}}=0.27405470777565312\ldots.
+$$
+Rational half-weight rays have the same supremum, which they approach strictly from below.
+
+At the maximizing preparation and analyzer, every signed reading may have absolute error strictly below $M/2$. The two error cubes of a closest gate pair touch at radius $M/2$.
+
+Let $R=R(q)$ be the rotation induced by quaternion conjugation. Half weight is equivalent to $R_{11}=0$, and the orientation fixes the matrix from its first row and column:
+$$
+R=\begin{pmatrix}0&a&b\\ c&-db&da\\ d&cb&-ca\end{pmatrix},\qquad
+a^2+b^2=c^2+d^2=1.
+$$
+Left and right multiplication by proper signed permutations of the two transverse axes can arrange $0\le a\le b$ and $0\le c\le d$. These matrices conjugate the eight trigram rotations among themselves. Both fixed-axis readings therefore change only by the same possible sign and a reindexing of the gates. The transverse analyzer transforms by the corresponding signed permutation. For the sign symmetries of the analyzer itself, enumerate the signed entry indices of
+$$
+(LRN^{\mathsf T})_{11},\quad (L^2R(N^{\mathsf T})^2)_{11},\quad (LRN^{\mathsf T})_{21},\quad (LRN^{\mathsf T})_{31}
+$$
+over the eight choices each of $L$ and $N$. Either of the two transverse indices can change sign independently with the resulting list unchanged as a set. In the rest of the computation the transverse weights $(w,v)$ are nonnegative.
+
+Represent each of $(a,b),(c,d),(w,v)$ by $((1-t^2)/(1+t^2),2t/(1+t^2))$. The first two tangents are at least $\sqrt{2}-1>2/5$. An integer interval computation covers the parameter box $[\lfloor 2^{48}\cdot 2/5\rfloor/2^{48},1]^2\times[0,1]$. In 561 final boxes there is a gate pair with all three reading differences in $[-\lambda,\lambda]$, where $\lambda=2740547077756/10^{13}<M$. The other seven final boxes lie in the chart with endpoints $(0.734,0.736)$, $(0.539,0.541)$ and $(0.298,0.300)$, each rounded down to multiples of $2^{-48}$. To reproduce the cover, evaluate the decreasing cosine and increasing sine at interval endpoints, round outward to multiples of $2^{-48}$, and propagate sums and products by endpoint bounds. Cancel identical terms in differences before enclosing them. Bisect the longest edge if the box has neither a certifying pair nor containment in the chart.
+
+Inside the chart, put $A=(d-c)b$ and $B=cb-da$. Among the signed entry differences are the following four triples, where the last coordinate already includes the analyzer weights.
+$$
+\begin{array}{ccc}
+-A & (d-c)a & (cb-a)w+(a-db)v\\
+B & B & (ca-a)w+(db-b)v\\
+0 & 0 & 2acw\\
+0 & 0 & 2adv
+\end{array}
+$$
+The same interval arithmetic checks $B>0$, $0<a<b$, $d/2<c<d$, and that the first two transverse differences have absolute value below $\lambda$. Also $\min(2acw,2adv)\le 2acd$, since otherwise $w>d$ and $v>c$ would violate the unit norm. Thus any preparation reaching a gap of at least $M$ has all of $A,B,H=2acd$ at least $M$.
+
+Write $p=a/b$ and $r=c/d$. At $p_*=2r_*-1$, the three bounds $A,B,H$ coincide with $M$. Indeed $A=B$ gives $p=2r-1$ and $A=H$ then gives $(1-r)\sqrt{1+r^2}=2r(2r-1)$. The left hand side strictly decreases and the right hand side strictly increases on $(1/2,1)$. Squaring gives the quartic with no change of signs. If $r<r_*$, then $H\ge M$ forces $p>p_*$ because $H=2a r/(1+r^2)$ increases in both $p$ and $r$. This gives $B=(r-p)/\sqrt{(1+p^2)(1+r^2)}<M$, since $B$ increases in $r$ and decreases in $p$. For $r\ge r_*$ put $K=(1-r)/\sqrt{1+r^2}$ and $J=2r/(1+r^2)$. Since $A=Kb$ and $H=Ja$, their minimum is at most $(K^{-2}+J^{-2})^{-1/2}$. This equals $M$ at $r_*$ and decreases strictly for $1/2\le r<1$. The derivative of its inverse square is $2(1+r)/(1-r)^3+(r-r^{-3})/2>0$. At equality $p=p_*$ and the last two triples force $(w,v)=(d,c)$.
+
+To check attainment at these parameters, the signed-entry list reduces the comparisons to 246 gate pairs after identifying identical distance expressions. Each reading difference there has the form $u(r_*)+v(r_*)b$, with $u,v$ rational functions and $b^2=1/(1+(2r_*-1)^2)$. Use $d=(1-r_*)/(2r_*(2r_*-1))$ and $c=r_*d$ to express the coefficients. For each pair, at least one of the three absolute differences is at least $M=b(d-c)$. This finite test reduces the coefficient polynomials modulo the quartic. It checks signs at the root enclosed between $65648585411703461650965101619/10^{29}$ and its successor with the same denominator. A nonzero remainder has its sign certified by interval evaluation. When the signs of $u$ and $v$ differ in a comparison, compare $u^2$ and $v^2b^2$. Together with the four witness pairs, this proves the exact maximum.
+
+Every rational quaternion has a rational rotation matrix, so its reduced ratio $r=c/d$ is rational. The rational root test excludes any rational root of the quartic in $(1/2,1)$. For approximation, rationals $x,y$ can approach the two preparation half-angle tangents independently. The ray $[x-y:1+xy:1-xy:x+y]$ stays at half weight and gives the required rotation at these tangents. Rational half-angle tangents for the analyzer also give rational readings on rational inputs. For example, $(x,y,z)=(73486000065575,53974726557819,29891446779026)/10^{14}$ gives a gap strictly larger than $\lambda$ by direct rational evaluation.
+
 ## A relative error bound at large cutoffs
 
 Choose one distinct visible representative of each of the eight Haar rows and use its empirical conditional mean. Suppose the complete twelve-sign frequencies have relative errors at most $\epsilon\le1/2$. The exact native completion sets for an outer row are $(2\sigma,0,0)$, $(0,0,2)$, and two copies of $(\sigma,\tau,1)$. For an inner row they are two copies of $(\sigma,\tau,1)$, together with $(0,\tau,1)$ and $(0,0,1)$. These identities hold for all eight representatives of each target in each hidden pair.
