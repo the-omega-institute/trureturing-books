@@ -567,16 +567,54 @@ D&=(\alpha^2+x^2)(\alpha^2+y^2)(\alpha^2+z^2)>0,\\
 \end{aligned}
 $$
 
-确切地，三个原分母的乘积为 $\alpha(\alpha^2+x^2+xy+y^2)-ixy(x+y)$，平方模为 $D$；取倒数即得公式。三点值两两不同时虚部非零，反射 $\lambda\mapsto-\lambda$ 将其反号。平方模只确定平移及反射：选非零坐标 $b=\lambda_q-\lambda_p$ 并对齐其符号后，每个坐标由
+确切地，三个原分母的乘积为 $\alpha(\alpha^2+x^2+xy+y^2)-ixy(x+y)$，平方模为 $D$；取倒数即得公式。三点值两两不同时虚部非零，反射 $\lambda\mapsto-\lambda$ 将其反号。
+
+**两锚点的稀疏采集（手工推导）。** 不必读取全部平方模。取源值分离的锚点 $p,q$，只读边 $pq$ 及其到其他每个标签的两条边，共 $2n-3$ 条。令 $R_{ij}=|C_{ij}|^2$、$D_{ij}=\alpha^2(1/R_{ij}-1)=(\lambda_i-\lambda_j)^2$，则
 
 $$
-\lambda_i-\lambda_p
- =\frac{(\lambda_i-\lambda_p)^2+b^2-(\lambda_i-\lambda_q)^2}{2b}
+\begin{aligned}
+d&=D_{pq}>0,&t_p&=0,&t_q&=1,\\
+t_i&=\frac{D_{pi}+d-D_{qi}}{2d}\quad(i\ne p,q),\\
+(\lambda_i-\lambda_j)^2&=d(t_i-t_j)^2\qquad(i,j\text{ arbitrary}).
+\end{aligned}
 $$
 
-唯一确定。因此，有至少三个不同值时，同轨道的源恰相差共同平移；至多两个不同值时，反射也在同一轨道，因为全部三角形均实且模不变，根三角形判据适用。全相等情形亦包括在内。已有冻结声明 [`exists_real_rephasing_iff_triple_products_real`](lean:D5/S3/Quantum/PureState/BargmannRealRephasing.exists_real_rephasing_iff_triple_products_real)针对具有非零一行的 Hermitian 矩阵，刻画何时可重相位为实矩阵；这里的手工特化是：Cauchy 源可如此重相位，当且仅当至多有两个不同值。以下定量界不属于该声明。
+证明是展开平方：置 $b=\lambda_q-\lambda_p$、$x=\lambda_i-\lambda_p$，分子为 $x^2+b^2-(x-b)^2=2bx$，故 $t_i=x/b$，包括两个锚点。所有带标签的碰撞类由此恢复，无须平方根。同读数的另一真实源具有相同的 $d,t_i$，锚点差只能为 $b$ 或 $-b$，所以恰相差平移或反射。平方模不能选择定向；若有第三个不同值，上式三角形 $T_{pqi}$ 的虚部非零，额外知道其符号即可选定定向。这里不声称边数最优。
+
+因此，有至少三个不同值时，同轨道的源恰相差共同平移；至多两个不同值时，反射也在同一轨道，因为全部三角形均实且模不变，根三角形判据适用。全相等情形亦包括在内。已有冻结声明 [`exists_real_rephasing_iff_triple_products_real`](lean:D5/S3/Quantum/PureState/BargmannRealRephasing.exists_real_rephasing_iff_triple_products_real)针对具有非零一行的 Hermitian 矩阵，刻画何时可重相位为实矩阵；这里的手工特化是：Cauchy 源可如此重相位，当且仅当至多有两个不同值。以下定量界不属于该声明。
 
 这也给出精确源成员判据。对候选非零 Hermitian 单位对角 $Z$，先对 $|Z_{ij}|^2$ 应用上文的中心化秩一距离判据；若通过，重建源的两个可能定向，再逐项比较根三角形。至少一个定向通过，当且仅当 $Z$ 属于某个真实源轨道。近似满足等式不提供带噪稳定重建。
+
+**连通树仍会丢失碰撞信息。** 在任意至少三个顶点的树上选路径 $p-v-q$，给互异源在三点赋值 $0,1,2$，其余点赋不同且避开这三值的整数。删边 $vq$ 后，把含 $q$ 的分量内所有源值改为 $2-\lambda_i$。分量内边长不变，唯一跨边 $vq$ 的长度也不变，却有 $\nu_p=\nu_q=0$。两源的观测平方模完全相同。复边读数也不能补救未知的顶点一致相位：对等模非零 Hermitian 边场 $Z,W$，从根相位一递归取 $\overline{u_w}=Z_{vw}/(u_vW_{vw})$；每个比值模为一，树无额外环约束，故全部观测边满足 $Z_{vw}=u_vW_{vw}\overline{u_w}$。例如 $\alpha=1$、$\lambda=(0,1,2)$、$\nu=(0,1,0)$，在边 $01,12$ 上用 $U=\operatorname{diag}(1,1,i)$ 即得相等。仅观测限制等价；完整 Cauchy 矩阵的秩不同。校准相位时，连通树可从复元素恢复有符号间距，属于另一信息模型。
+
+**带完整分母误差的有限分离证书。** 假定读数来自上述真实源类，全部出现标签已齐全。每条扇形边取 $\varepsilon_e\ge0$，实报告满足 $|\widehat R_e-R_e|\le\varepsilon_e$，并要求 $\widehat R_e>\varepsilon_e$。计算
+
+$$
+\begin{aligned}
+\widehat D_e&=\alpha^2(1/\widehat R_e-1),&
+E_e&=\frac{\alpha^2\varepsilon_e}{\widehat R_e(\widehat R_e-\varepsilon_e)},\\
+\widehat d&=\widehat D_{pq},&d_-&=\widehat d-E_{pq}>0.
+\end{aligned}
+$$
+
+倒数差恒等式给出 $|\widehat D_e-D_e|\le E_e$，因为 $R_e\ge\widehat R_e-\varepsilon_e>0$。因此 $d\ge d_->0$、$\widehat d>0$，实际锚点确已分离。对非锚点置
+
+$$
+\begin{aligned}
+\widehat t_i&=\frac{\widehat D_{pi}+\widehat d-\widehat D_{qi}}{2\widehat d},&
+F_i&=\frac{E_{pi}+E_{pq}+E_{qi}+2|\widehat t_i|E_{pq}}{2d_-}.
+\end{aligned}
+$$
+
+锚点取 $\widehat t_p=0$、$\widehat t_q=1$、$F_p=F_q=0$。记 $N_i=D_{pi}+d-D_{qi}$、$\widehat N_i=2\widehat d\widehat t_i$，则 $2d(t_i-\widehat t_i)=(N_i-\widehat N_i)-2\widehat t_i(d-\widehat d)$；三角不等式即给 $|t_i-\widehat t_i|\le F_i$。故
+
+$$
+\kappa=\min_{i<j}(|\widehat t_i-\widehat t_j|-F_i-F_j)>0
+\quad\Longrightarrow\quad
+\min_{i<j}(\lambda_i-\lambda_j)^2\ge d_-\kappa^2>0.
+$$
+
+反三角不等式给 $|t_i-t_j|\ge\kappa$，再用精确间距公式证明结论。必须先有 $\kappa>0$ 才能平方；区间交叠或输入裕量失败只表示证书无结论。若最初复边误差为 $\eta_e$，由真实元素模至多一可取 $\varepsilon_e=2\eta_e+\eta_e^2$；定向符号仍另用下文循环积预算，分离证书不需要它。证书不验证任意报告的源成员身份，也不提供实际 $\Xi$ 的非循环采集或算术单重性。
 
 **相位未知时到碰撞类的距离。** 设真实源互异，$g=\min_{i<j}|\lambda_i-\lambda_j|>0$，$L=\max_i\lambda_i-\min_i\lambda_i$，沿用重复源集合 $\mathcal S$。定义
 
