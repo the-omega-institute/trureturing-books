@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7192bc834f343549fb755ecae26cb6d53601baf7",
-  "pinned_at": "2026-12-06T22:16:52Z",
+  "commit": "929dbebb41332990fea44e82b8d55a46e6e56a4d",
+  "pinned_at": "2026-12-07T00:22:19Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -935,6 +935,19 @@
       "line": 147,
       "signature": "theorem uniform_log_squared : ∃ C : ℝ, 0 < C ∧ ∀ s m : ℕ, |(signedWordSum (factor W s m) : ℝ)| ≤ C * (Real.log (m+2))^2"
     },
+    "D5/S3/Algebra/ScalarLatticeJacobi.jacobiLaurent_eq_zero_iff": {
+      "module": "D5/S3/Algebra/ScalarLatticeJacobi",
+      "name": "D5.S3.Algebra.ScalarLatticeJacobi.jacobiLaurent_eq_zero_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:6ec81522934948f2ff7407c962ebe7282998a1efdd0bbb4af29295aa2a6daa22",
+      "line": 197,
+      "signature": "theorem jacobiLaurent_eq_zero_iff [IsDomain K] [CharZero K] (b : (ℤ × ℤ) →₀ K) (hanti : ∀ i j, b (i, j) = -b (j, i)) : jacobiLaurent b = 0 ↔ b = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Asymptotics/AccumulatedSagittaPhases.accumulated_sagitta_bounds": {
       "module": "D5/S3/Analytic/Asymptotics/AccumulatedSagittaPhases",
       "name": "D5.S3.Analytic.Asymptotics.AccumulatedSagittaPhases.accumulated_sagitta_bounds",
@@ -1019,6 +1032,19 @@
       "statement_id": "sha256:e44b59bbf668d138e0346f714453db557953d8d141bfe82c2d55abc936a8154e",
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
+    },
+    "D5/S3/Analytic/Fourier/CauchyWindowOperator.physical_window_operator_strict_comparison": {
+      "module": "D5/S3/Analytic/Fourier/CauchyWindowOperator",
+      "name": "D5.S3.Analytic.Fourier.CauchyWindowOperator.physical_window_operator_strict_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:9e6f50c9da0bd0935a3fe97d4bc4734ccf31f342a6b2e1767bcc3009649f5707",
+      "line": 115,
+      "signature": "theorem physical_window_operator_strict_comparison {A B : ℝ} (hA : 0 < A) (hAB : A < B) : (A / B) * ‖physicalOperator hA‖ < ‖physicalOperator (hA.trans hAB)‖ ∧ ‖physicalOperator (hA.trans hAB)‖ < ‖physicalOperator hA‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Fourier/PositiveDefinite/Closure.cos": {
       "module": "D5/S3/Analytic/Fourier/PositiveDefinite/Closure",
@@ -15679,6 +15705,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/StaggeredMassiveCubic.strict_equal_mass_staggered_nonresonance": {
+      "module": "D5/S3/Geometry/Lorentz/StaggeredMassiveCubic",
+      "name": "D5.S3.Geometry.Lorentz.StaggeredMassiveCubic.strict_equal_mass_staggered_nonresonance",
+      "kind": "theorem",
+      "statement_id": "sha256:7c819451a579ea61239924b490c6037a86b0cecd0afa19ad3b324a99a75dcddc",
+      "line": 215,
+      "signature": "theorem strict_equal_mass_staggered_nonresonance (ι : Type v) [Fintype ι] (weight : ι → ℝ) (hweight : ∀ i, 0 ≤ weight i) (M : ℝ) (hM : 0 < M) (hstrict : M + ∑ i, weight i < 1) (p k : ι → ℝ) (hk : ∃ i, 0 < weight i ∧ Real.sin (k i / 2) ≠ 0) : (0 < phase weight M p ∧ phase weight M p < Real.pi) ∧ (0 < phase weight M (fun i => k i - p i) ∧ phase weight M (fun i => k i - p i) < Real.pi) ∧ (0 < phase weight 0 k ∧ phase weight 0 k < Real.pi) ∧ (∀ (s t u : ℝ) (n : ℤ), s ^ 2 = 1 → t ^ 2 = 1 → u ^ 2 = 1 → s * phase weight M p + t * phase weight M (fun i => k i - p i) + u * phase weight 0 k ≠ n * (2 * R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D.sixteen_timelike_ricci_design": {
       "module": "D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D",
       "name": "D5.S3.Geometry.Lorentz.TimelikeRicciDesign4D.sixteen_timelike_ricci_design",
@@ -16148,6 +16187,58 @@
       "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 681,
       "signature": "theorem weyl_null_screen_zero (ray : Fin 5 → FutureNullRay) (hr : Function.Injective ray) (C : Weyl4) : nullTidalSample ray C = 0 ↔ C = 0"
+    },
+    "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.exact_margin": {
+      "module": "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin",
+      "name": "D5.S3.Geometry.Orthogonality.CyclicSixAxisMargin.exact_margin",
+      "kind": "theorem",
+      "statement_id": "sha256:a1be5a7afefbcfad601c104d02fab5a414e64d9b08d71a9281559e7a0614c264",
+      "line": 555,
+      "signature": "theorem exact_margin (r : ℝ) (hr : 1 ≤ r) : IsLeast (Set.range (fun x : UnitSphere => score r x.val)) (margin r) ∧ ∀ x : UnitSphere, score r x.val = margin r ↔ (r ≤ Real.goldenRatio ∧ Plane r x.val) ∨ (Real.goldenRatio ≤ r ∧ Diagonal x.val)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.golden_ratio_optimum": {
+      "module": "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin",
+      "name": "D5.S3.Geometry.Orthogonality.CyclicSixAxisMargin.golden_ratio_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:a1be5a7afefbcfad601c104d02fab5a414e64d9b08d71a9281559e7a0614c264",
+      "line": 587,
+      "signature": "theorem golden_ratio_optimum : margin Real.goldenRatio = (5 + 2 * Real.sqrt 5) / 15 ∧ StrictMonoOn margin (Set.Icc 1 Real.goldenRatio) ∧ StrictAntiOn margin (Set.Ici Real.goldenRatio) ∧ ∀ r : ℝ, 1 ≤ r → r ≠ Real.goldenRatio → margin r < margin Real.goldenRatio",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.score_isGreatest": {
+      "module": "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin",
+      "name": "D5.S3.Geometry.Orthogonality.CyclicSixAxisMargin.score_isGreatest",
+      "kind": "theorem",
+      "statement_id": "sha256:a1be5a7afefbcfad601c104d02fab5a414e64d9b08d71a9281559e7a0614c264",
+      "line": 103,
+      "signature": "theorem score_isGreatest (r : ℝ) (hr : 0 ≤ r) (x : Space) : IsGreatest (Set.range (fun i : Fin 6 => (inner ℝ x (‖axis r i‖⁻¹ • axis r i)) ^ 2)) (score r x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.strict_cap_cover_iff": {
+      "module": "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin",
+      "name": "D5.S3.Geometry.Orthogonality.CyclicSixAxisMargin.strict_cap_cover_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:a1be5a7afefbcfad601c104d02fab5a414e64d9b08d71a9281559e7a0614c264",
+      "line": 673,
+      "signature": "theorem strict_cap_cover_iff (r : ℝ) (hr : 1 ≤ r) : (∀ x : UnitSphere, ∃ i : Fin 6, (1 / 2 : ℝ) < (inner ℝ x.val (‖axis r i‖⁻¹ • axis r i)) ^ 2) ↔ 1 < r ∧ r < 2 + Real.sqrt 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/Orthogonality/RationalHalfFidelity.characterization": {
       "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelity",
@@ -16780,6 +16871,84 @@
       "line": 157,
       "signature": "theorem S2_dissipation {T : ℝ} (hT : 0 < T) (V : M → ℝ) (x : ℝ → M) (hV : ContMDiff 𝕀 IR 1 V) (hx : ContMDiffOn IR 𝕀 1 x (Icc (0 : ℝ) T)) (hflow : ∀ t ∈ Icc (0 : ℝ) T, mfderivWithin IR 𝕀 x (Icc (0 : ℝ) T) t 1 = -actualGradient V (x t)) : IntervalIntegrable (fun t => ‖mfderiv IR 𝕀 x t 1‖) volume 0 T ∧ IntervalIntegrable (fun t => ‖mfderiv IR 𝕀 x t 1‖ ^ 2) volume 0 T ∧ V (x 0) - V (x T) = ∫ t in (0 : ℝ)..T, ‖mfderiv IR 𝕀 x t 1‖ ^ 2"
     },
+    "D5/S3/Geometry/Riemannian/SphericalHeightRetraction.critical_two_cycle": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightRetraction",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightRetraction.critical_two_cycle",
+      "kind": "theorem",
+      "statement_id": "sha256:503c8143f218c64d0ca35b167577a8623019e98ed896ccbd4c5636a81b1d6f02",
+      "line": 402,
+      "signature": "theorem critical_two_cycle {p u : E} (hp : ‖p‖ = 1) (hu : ‖u‖ = 1) (hpu : ⟪p, u⟫_ℝ = 0) {η : ℝ} (hη : 2 < η) : let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightRetraction.height_comparison": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightRetraction",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightRetraction.height_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:503c8143f218c64d0ca35b167577a8623019e98ed896ccbd4c5636a81b1d6f02",
+      "line": 231,
+      "signature": "theorem height_comparison {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hn : x ≠ p) (hs : x ≠ -p) {η : ℝ} (hη : 2 < η) : let t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightRetraction.step_fixed_iff": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightRetraction",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightRetraction.step_fixed_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:503c8143f218c64d0ca35b167577a8623019e98ed896ccbd4c5636a81b1d6f02",
+      "line": 110,
+      "signature": "theorem step_fixed_iff {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (η : ℝ) : step p η x = x ↔ η = 0 ∨ x = p ∨ x = -p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightRetraction.step_geometry": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightRetraction",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightRetraction.step_geometry",
+      "kind": "theorem",
+      "statement_id": "sha256:503c8143f218c64d0ca35b167577a8623019e98ed896ccbd4c5636a81b1d6f02",
+      "line": 55,
+      "signature": "theorem step_geometry {p x : E} (hx : ‖x‖ = 1) (η : ℝ) : let t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightRetraction.two_cycle_iff": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightRetraction",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightRetraction.two_cycle_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:503c8143f218c64d0ca35b167577a8623019e98ed896ccbd4c5636a81b1d6f02",
+      "line": 339,
+      "signature": "theorem two_cycle_iff {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) {η : ℝ} (hη : 0 < η) : (step p η x ≠ x ∧ step p η (step p η x) = x) ↔ 2 < η ∧ ⟪p, x⟫_ℝ = criticalHeight η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightRetraction.universal_descent_iff": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightRetraction",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightRetraction.universal_descent_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:503c8143f218c64d0ca35b167577a8623019e98ed896ccbd4c5636a81b1d6f02",
+      "line": 444,
+      "signature": "theorem universal_descent_iff {p : E} (hp : ‖p‖ = 1) {η : ℝ} (hη : 0 < η) : (∀ x : E, ‖x‖ = 1 → x ≠ p → x ≠ -p → ⟪p, step p η x⟫_ℝ < ⟪p, x⟫_ℝ) ↔ η ≤ 2 ∨ ¬ ∃ u : E, ‖u‖ = 1 ∧ ⟪p, u⟫_ℝ = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/TwoAxisFiniteRotation.moving_axis_invariance": {
       "module": "D5/S3/Geometry/TwoAxisFiniteRotation",
       "name": "D5.S3.Geometry.TwoAxisFiniteRotation.moving_axis_invariance",
@@ -16902,6 +17071,162 @@
       "statement_id": "sha256:846b8c5c2764aaae3f3c358b45e88b196f7fc044ec2911a514bff09c6f8d53ef",
       "line": 135,
       "signature": "theorem flat_coordinates : (∃ e : fixedAlgebra coneMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × (Fin 2 × Fin 2 × Fin 2)) → ℚ), ∀ A i j s t d, e A (i,j,s,t,d) = A.val (i,(0,s)) (j,(d,t))) ∧ (∃ e : fixedAlgebra normalMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Corner) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,0) (j,d)) ∧ (∃ e : fixedAlgebra (id : Equiv.Perm Corner → _) ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Bool) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,(0,0)) (j,if d then (0,0) else (0,1)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.finite_readout_counts": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.finite_readout_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 217,
+      "signature": "theorem finite_readout_counts : (rotations.map (transcript trace fourReferences)).eraseDups.length = 24 ∧ (rotationClasses.map fun c => maxLeaves 2 (bucket c identity rotations)) = [1, 5, 3, 6, 5] ∧ fiberCounts trace = (18, 3) ∧ fiberCounts id = (18, 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.full_class_readout": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.full_class_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 340,
+      "signature": "theorem full_class_readout : (rotations.all fun a => rotations.all fun b => conjugate a b == (rotationClass a == rotationClass b)) = true",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.physical_class_readout": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.physical_class_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 202,
+      "signature": "theorem physical_class_readout : properActions.length = 24 ∧ (properActions.map induced).eraseDups.length = 24 ∧ (rotations.all fun g => compose g (inverse g) == identity && compose (inverse g) g == identity) = true ∧ (properActions.all fun a => rotations.contains (induced a)) = true ∧ (properActions.all fun a => trace (rotationClass (induced a)) == axisTrace a) = true ∧ (properActions.all fun a => properActions.all fun b => induced (mulAction a b) == compose (induced a) (induced b)) = true ∧ induced ⟨[0, 2, 1], [1, -1, 1]⟩ = x ∧ induced ⟨[2, 1, 0], [1, 1, -1]⟩ = y ∧ induced ⟨[1, 0, 2], [-1, 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.three_query_optimum": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.three_query_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 321,
+      "signature": "theorem three_query_optimum : (∀ strategy : Strategy 3, occupied rotations strategy ≤ 20) ∧ ∃ strategy : Strategy 3, occupied rotations strategy = 20",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantLoopOrder.shortest_references": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantLoopOrder",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantLoopOrder.shortest_references",
+      "kind": "theorem",
+      "statement_id": "sha256:7d0a7078113ae5e7024ad3d89262d67a201898657e48b4b645963e995d1e730e",
+      "line": 36,
+      "signature": "theorem shortest_references : (∀ r ∈ ([1, x, x.transpose, y, y.transpose] : List TangentMatrix), SameReadout (r * (x * y)) (r * (y * x))) ∧ (let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.one_erasure_sharp": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.one_erasure_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 430,
+      "signature": "theorem one_erasure_sharp (odd : Bool) (r : Panel) : (∀ A, normSquared A ≤ remainingEnergy odd {r} A ∧ remainingEnergy odd {r} A ≤ 4 * normSquared A) ∧ (∃ A, A ≠ 0 ∧ remainingEnergy odd {r} A = normSquared A) ∧ (∃ A, A ≠ 0 ∧ remainingEnergy odd {r} A = 4 * normSquared A)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.panel_energy": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.panel_energy",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 121,
+      "signature": "theorem panel_energy (odd : Bool) (A B : Matrix Axis Axis ℝ) : ∑ r : Panel, readout (odd, r) A * readout (odd, r) B = 4 * ∑ j : Position, A j.1 j.2 * B j.1 j.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.reconstruct": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.reconstruct",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 110,
+      "signature": "theorem reconstruct (odd : Bool) (A : Matrix Axis Axis ℝ) : A = (1 / 4 : ℝ) • ∑ r : Panel, readout (odd, r) A • ((rotation (odd, r)).transpose.map (Int.castRingHom ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.signed_axis_references": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.signed_axis_references",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 59,
+      "signature": "theorem signed_axis_references : (∀ r : Reference, (rotation r).transpose * rotation r = 1 ∧ (rotation r).det = 1) ∧ Function.Injective rotation ∧ (∀ (p : Axis → Axis) (s : Axis → Bool), Function.Injective p → (signedRows p s).det = 1 → ∃ r : Reference, rotation r = signedRows p s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.trace_energy_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.trace_energy_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 337,
+      "signature": "theorem trace_energy_iff (w : Reference → ℝ) (hw : ∀ r, 0 ≤ w r) : (∀ A, (∑ r, w r * readout r A ^ 2) = normSquared A / 3) ↔ ∃ α : ℝ, 0 ≤ α ∧ α ≤ 1 ∧ ∀ r, w r = if r.1 then (1 - α) / 12 else α / 12",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.twelve_references": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.twelve_references",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 364,
+      "signature": "theorem twelve_references : (∀ w : Reference → ℝ, (∀ r, 0 ≤ w r) → (∀ A, (∑ r, w r * readout r A ^ 2) = normSquared A / 3) → 12 ≤ supportSize w) ∧ ∃ w : Reference → ℝ, (∀ r, 0 ≤ w r) ∧ (∀ A, (∑ r, w r * readout r A ^ 2) = normSquared A / 3) ∧ supportSize w = 12",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.two_erasure_kernel": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.two_erasure_kernel",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 494,
+      "signature": "theorem two_erasure_kernel (odd : Bool) (a b : Panel) (hab : a ≠ b) : (a.1 = b.1 → dual odd a - dual odd b ≠ 0) ∧ ∀ A : Matrix Axis Axis ℝ, (∀ r, r ≠ a → r ≠ b → readout (odd, r) A = 0) ↔ if a.1 = b.1 then ∃ c : ℝ, A = c • (dual odd a - dual odd b) else A = 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -19040,6 +19365,19 @@
       "statement_id": "sha256:0e9daa2e419ea73bb2975bc61253dc4e1345b728599e3fccfdeec76f661ba3b6",
       "line": 317,
       "signature": "theorem signed_transport_spec (a b c : ℍ[ℝ]) (ha : Quaternion.normSq a = 1) (hb : Quaternion.normSq b = 1) (hc : Quaternion.normSq c = 1) (hx : -1 < gramDot a b) (hy : -1 < gramDot b c) (hz : -1 < gramDot a c) : let b'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/SkewPhaseChannel.skewMap_spec": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/SkewPhaseChannel",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.SkewPhaseChannel.skewMap_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:d6ea8a4b604007b49357d48351d17c242e2d505399803f94b14ec62499ba542c",
+      "line": 185,
+      "signature": "theorem skewMap_spec (c w : ℝ) (A : Matrix (Fin 2) (Fin 2) ℂ) : ((skewMap c w).IsCompletelyPositive ↔ -1/3 ≤ c ∧ c ≤ 1 ∧ 4*w^2 ≤ (1-c)*(1+3*c)) ∧ (skewMap c w A).trace = A.trace ∧ bloch (skewMap c w A) = WithLp.toLp 2 ![c * (bloch A) 0 - w * (bloch A) 1, w * (bloch A) 0 + c * (bloch A) 1, c * (bloch A) 2]",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -21212,7 +21550,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.PureMatrix.rank_positive",
       "kind": "theorem",
-      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
       "line": 177,
       "signature": "theorem rank_positive (M : State) (h : M.trace = 1) : 1 ≤ M.rank",
       "axioms": [
@@ -21225,8 +21563,8 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rank_at_most_two_suffices",
       "kind": "theorem",
-      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
-      "line": 341,
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
+      "line": 360,
       "signature": "theorem rank_at_most_two_suffices (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank ≤ 2 ∧ (step r)^[k+1] M = N",
       "axioms": [
         "Classical.choice",
@@ -21238,9 +21576,22 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rank_one_reachability",
       "kind": "theorem",
-      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
-      "line": 265,
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
+      "line": 284,
       "signature": "theorem rank_one_reachability (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ x z : ℚ, (∃ i j l : ℚ, x^2 + z^2 + i^2 + j^2 + l^2 = 1) ∧ N = output (r^(k+1)*x) ((-1:ℚ)^(k+1)*z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rational_pure_sheet_marginal": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rational_pure_sheet_marginal",
+      "kind": "theorem",
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
+      "line": 251,
+      "signature": "theorem rational_pure_sheet_marginal (x z : ℚ) : (∃ f : Index → ℚ, f ≠ 0 ∧ sheetTrace ((∑ i, f i ^ 2)⁻¹ • Matrix.vecMulVec f f) = sheet x z) ↔ ∃ i j k : ℚ, 1 - x ^ 2 - z ^ 2 = i ^ 2 + j ^ 2 + k ^ 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -21251,8 +21602,8 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.strict_mixed_pure",
       "kind": "theorem",
-      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
-      "line": 280,
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
+      "line": 299,
       "signature": "theorem strict_mixed_pure (r : ℚ) (hr : r ≠ 0) (k : ℕ) : let N",
       "axioms": [
         "Classical.choice",
@@ -21264,8 +21615,8 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.zero_retention_segment",
       "kind": "theorem",
-      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
-      "line": 305,
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
+      "line": 324,
       "signature": "theorem zero_retention_segment (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank = 1 ∧ (step 0)^[k+1] M = N) ↔ ∃ Z : ℚ, Z^2 ≤ 1 ∧ N = output 0 Z",
       "axioms": [
         "Classical.choice",
