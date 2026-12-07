@@ -1,6 +1,6 @@
 # Two-width recovery at a band endpoint {#ou-native-two-width-band-endpoint}
 
-For two coalescing actual zeta targets at any two predeclared distinct widths, the sharp noisy recovery rate depends on both the nuisance interpolant and the width separation. We prove this rate and optimize the predeclared design over a band with endpoint $1$. The finite-scale correction to the actual zeta resolvent gives different optimal orders on the two sides, determined by the displacement of its local minimum from the endpoint.
+For two coalescing actual zeta targets, we determine the sharp deterministic two-query adaptive recovery order at every noise radius when $s_\theta$ has a fixed positive lower bound. For arbitrary positive plane angles we prove uniform lower and upper bounds, and an actual-zeta counterexample rules out extending the same $E$-only law uniformly in the angle. We also determine the sharp rate for every predeclared distinct width pair and optimize that design over a band with endpoint $1$. The finite-scale resolvent minimum controls both the left/right comparison and the transition through saturation.
 
 Keep the [two calibrated plane recovery model](appendix-g-native-phase-band-quotient.md#ou-native-signed-observer-two-planes) and the coalescing zeta interpolation argument on that page. The results and proofs below are written derivations. The spectral identification uses the book's frozen classical RH [@thm-ou-ch03-imported-rh]. The analytic input is the [real-axis resolvent](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale), with the required twice differentiated proof retained here.
 
@@ -51,7 +51,7 @@ $$
 \mathfrak R_X(R,\theta,d,\xi)
 \asymp d\min\left\{1,\frac{\sqrt{WE/L}}{B}\right\}.
 $$
-The constants depend on the fixed band and fixed spectrum and are uniform in the width gap, target gap, admissible $d$, plane angle and all $\xi\ge0$. The nodes may depend on the known spectrum and target locations and may approach each other arbitrarily as $X$ varies. Recovery is exact at $E=0$. This is a predeclared two-width result; below we also prove the [sharp adaptive low-noise order on either endpoint band](#ou-native-two-width-endpoint-low-noise) and a [sharp cube-root window for either signed displacement](#ou-native-two-width-endpoint-cubic-window), while the sharp adaptive formula over all endpoint noise radii remains open.
+The constants depend on the fixed band and fixed spectrum and are uniform in the width gap, target gap, admissible $d$, plane angle and all $\xi\ge0$. The nodes may depend on the known spectrum and target locations and may approach each other arbitrarily as $X$ varies. Recovery is exact at $E=0$. This predeclared result is complemented below by the [sharp adaptive low-noise order](#ou-native-two-width-endpoint-low-noise), the [angle-uniform cube-root window](#ou-native-two-width-endpoint-cubic-window), and the [all-noise bounded-angle law and general-angle bounds](#ou-native-two-width-endpoint-all-noise).
 
 ## Proof for arbitrary separation {#ou-native-two-width-proof}
 
@@ -269,7 +269,7 @@ d\min\{1,\sqrt{E\min\{1,g\log X\}}/B\},&K=[r_-,1].
 $$
 When $g\log X\to0$, the left-side design coefficient $W_R/L$ is of smaller order than the right-side coefficient, and the square-root noise coefficient improves by a factor of order $\sqrt{g\log X}$. The risk retains its cap at $d$. For positive noise sequences with $E/B^2=O(1)$, the ratio of the left-side risk to the right-side risk tends to zero. More generally, $E g\log X/B^2\to0$ still gives a strict improvement in risk order. Once $E\min\{1,g\log X\}\gtrsim B^2$, both sides have risk of order $d$.
 
-The endpoint designs use the finite-scale function $G_X$. Its limit $G$ has its minimum exactly at $1$, and the twice differentiated counting term determines the leftward displacement of the finite-scale minimum. This establishes the optimal predeclared two-width order. The following sections give matching low-noise orders on either endpoint band and a matching cube-root window for either signed displacement; the full adaptive risk over all endpoint noise radii remains open.
+The endpoint designs use the finite-scale function $G_X$. Its limit $G$ has its minimum exactly at $1$, and the twice differentiated counting term determines the leftward displacement of the finite-scale minimum. This establishes the optimal predeclared two-width order. The following sections prove the adaptive low-noise and cube-root orders uniformly in the angle, then continue through saturation with matching bounds for $s_\theta$ bounded below and a uniform sandwich at arbitrary angles. The final actual-zeta construction tunes $X$ to put the minimum at the endpoint. The midpoint-normalized comparison keeps $X=(x_1+x_2)/2$.
 
 ## Sharp adaptive low-noise recovery on either endpoint band {#ou-native-two-width-endpoint-low-noise}
 
@@ -505,7 +505,7 @@ Along every coalescing sequence with $g\log X\to0$, this yields $\delta\sim4/\lo
 $$
 \frac B{\delta^2}=\frac Bg\,\frac g{\delta^2}\longrightarrow0.
 $$
-Also $E/B=gB/\delta^2=O(g)\to0$, so the selected radius is in the small-noise part of the same admissible family. This subsection proves an upper-bound separation at that family of radii. It does not give a sharp adaptive risk formula for all noise radii in endpoint bands.
+Also $E/B=gB/\delta^2=O(g)\to0$, so the selected radius is in the small-noise part of the same admissible family. The next cube-root window improves the preceding estimate and gives matching bounds at this radius. The [all-noise section](#ou-native-two-width-endpoint-all-noise) gives the broader recovery law with its angle qualification.
 
 ### A sharp cube-root window for either signed endpoint displacement {#ou-native-two-width-endpoint-cubic-window}
 
@@ -651,4 +651,269 @@ g/\delta^{2/3},&g/\delta^{3/2}\ge1,
 \end{cases}
 \longrightarrow0.
 $$
-The second branch tends to zero because $g/\delta^{2/3}=(g/\delta)\delta^{1/3}\to0$. The preceding single-radius upper bound under $B/\delta^2=O(1)$ remains valid; this actual midpoint specialization strengthens it to matching upper and lower bounds. A sharp adaptive formula valid at every endpoint-band noise radius remains open.
+The second branch tends to zero because $g/\delta^{2/3}=(g/\delta)\delta^{1/3}\to0$. The preceding single-radius upper bound under $B/\delta^2=O(1)$ remains valid. At the actual midpoint scale, the cube-root upper and lower bounds give the sharper order $d g/\delta^{2/3}$.
+
+## Adaptive recovery through saturation {#ou-native-two-width-endpoint-all-noise}
+
+Keep the two-target model, the fixed positive endpoint band and the known scales $E=\xi/s_\theta$, $w=g+\lambda$ and $D=w+\delta$. For $E\ge wB^2$ and $u>0$, define
+$$
+Z(E,u)=\min\left\{B,\max\left\{(Bw^2E)^{1/3},
+\min\left(\frac uD,(BEu^2)^{1/5}\right)\right\}\right\}.
+$$
+For sufficiently large $X$, the written proof below gives
+$$
+\frac dB\max\{Z(E,\xi),\min(B,E)\}
+\lesssim\mathfrak R_X^{\mathrm{ad},2}(E)
+\lesssim\frac dB Z(E,E).
+$$
+The constants depend only on the fixed band and spectrum and are uniform in the legal radius, gaps, signed displacement and $0<\theta\le\pi/2$. If $s_\theta\ge s_{\min}>0$, then $\xi=s_\theta E\asymp E$ and $Z(E,\xi)\asymp Z(E,E)$, with constants also depending on $s_{\min}$. Thus the sharp order is $dZ(E,E)/B$ at every $E\ge wB^2$ under this angle condition. Together with [exact and low-noise recovery](#ou-native-two-width-endpoint-low-noise), this covers every noise radius. At $E=wB^2$, both $Z(E,\xi)$ and $Z(E,E)$ equal $wB$ for large $X$. The cubic term equals $wB$ and $E/D\le wB$ because $B/D\to0$. The earlier low-noise and cube-root matching bounds remain uniform in all positive angles on their stated intervals.
+
+Before capping at $B$ and multiplying by $d/B$, the bounded-angle order is
+$$
+\begin{cases}
+(Bw^2E)^{1/3},&wB^2\le E\le w\sqrt B\,D^{3/2},\\
+E/D,&w\sqrt B\,D^{3/2}\le E\le\sqrt B\,D^{5/2},\\
+(BE^3)^{1/5},&E\ge\sqrt B\,D^{5/2}.
+\end{cases}
+$$
+The cubic/linear equality gives the first boundary, and the linear/fifth-root equality gives the second. Since $w\le D$, the boundaries occur in this order, and the formulas agree there. At the second boundary the polynomial error is $\sqrt B\,D^{3/2}$, so the fifth-root branch has a nonempty unsaturated interval precisely when $D^3<B$. Solving for the first radius at which the cap is reached gives the saturation order
+$$
+E_{\mathrm{sat}}=\min\left\{\frac{B^2}{w^2},\max(BD,B^{4/3})\right\}.
+$$
+
+### Width geometry and the adaptive upper bound
+
+For any distinct pair $R$, write $L=|r_2-r_1|$, $h=I_RH_X$ and $W=\mathcal L_X(h)$. The preceding proofs give $cw\le W\le C$, $W\asymp g+|h(-m_X)|$, uniform affine coefficient and derivative bounds, and $B/g\to0$. To control large separations, set $\Phi_X(s)=G_X(1+\sigma s)$. Near zero, integrate the positive curvature bound from $s_*$ to obtain $\Phi_X'(s)\ge cs-C\delta$ for inward $s\ge0$. On the rest of the band the same estimate follows from uniform derivative convergence and the strictly positive limiting inward derivative. For inward node distances $s_1<s_2$, the secant slope is at least $c(s_1+s_2)/2-C\delta\ge cL/2-C\delta$. The Lagrange identity converts this to
+$$
+L\lesssim D+W.
+$$
+For the pair $\{1,1+\sigma s\}$ at small inward distance $s$, the upper curvature bound gives $|\Phi_X'(u)|\lesssim u+\delta+\lambda$ on $0\le u\le s$, hence $W_s\lesssim D+s$. The tuned pair has distance $L_0\asymp D$ and $W_{L_0}\asymp w$. Fix a small $s_0>0$ inside the band and a target with $w_*=1$. The preceding cubic proof gives, with $h_s=I_{\{1,1+\sigma s\}}H_X$,
+$$
+\Psi(s)=-\sigma h_s(-y_*),\qquad \Psi(s_0)\ge c_0>0.
+$$
+
+If $Z(E,E)=B$, output zero. Otherwise put $z=Z(E,E)<B$ and $S=E/z$. If $S\le D$, set $v=w$ and $s_b=L_0$. Then $E/s_b\lesssim z$ and $W_{s_b}=O(v)$. If $S>D$, set $v=S$ and $s_b=\max(L_0,S)$. Here $z<E/D$, so the definition of $z$ forces $z\ge(BE^3)^{1/5}$. Consequently $E<B^{4/3}$ and $S\le B^{1/3}$. Thus $s_b<s_0$ for large $X$, $W_{s_b}=O(v)$ and $E/s_b\le z$. In both cases
+$$
+z^3\ge BEv^2,\qquad \frac zv\ge\max(B,\sqrt E).
+$$
+For $v=w$, the second inequality follows from $z\ge(Bw^2E)^{1/3}$, $E\ge wB^2$ and $E<B^2/w^2$. For $v=S$, use
+$$
+\frac zv=\frac{z^2}E\ge B^{2/5}E^{1/5}\ge\max(B,\sqrt E),
+\qquad wB^2\le E<B^{4/3},\qquad B/w=o(1).
+$$
+
+Query width $1$ and use the normalized pilot $A$ from the compatible-fit proof. For a selected second distance $s$, any two compatible legal fits can be written as
+$$
+q=ch_s+t\ell_s,\qquad q'=c'h_s+t'\ell_s,\qquad
+\ell_s(r)=H_X(1+\sigma s)\frac{r-1}{\sigma s},
+$$
+and satisfy $|A^2-c^2|\lesssim E$ and $\bigl||t|-|t'|\bigr|\lesssim E$. Take $T=C_0z/v$, with $C_0$ sufficiently large. If $A\le T$, choose $s_b$ and orient each fit so $t\ge0$. Since $\mathcal L_X(\ell_{s_b})\lesssim1/s_b$, their weighted diameter is $O(vT+E/s_b)=O(z)$.
+
+If $A>T$, orient every fit with $c>0$, obtaining $c\asymp A$ and $|c-c'|\lesssim E/A$. Choose $s_b$ if $\Psi(s_b)\ge\kappa B/A$. In the other case choose the first $s\in[s_b,s_0]$ attaining $\Psi(s)=\kappa B/A$. Continuity and $T\ge C_0B$ ensure existence for fixed large $\kappa$ and then large $C_0$. The affine derivative bound across the targets gives $W_s\lesssim v+B/A$, since $g\le v$. At the unit-weight target, $ch_s(-y_*)$ and $\ell_s(-y_*)$ have the same sign and $|ch_s(-y_*)|>2B$. Legality forces $t<0$ in every fit, so $|t-t'|\lesssim E$. Their diameter is at most
+$$
+C\left(\frac E{s_b}+\frac{vE}T+\frac{BE}{T^2}\right)=O(z).
+$$
+Indeed $E/s_b\lesssim z$, $vE/T\lesssim vT=O(z)$ because $T\ge\sqrt E$, and $BE/T^2\lesssim z$ because $z^3\ge BEv^2$. A legal fit exists since the true model is compatible. Apply the signed residue map, with factor $d/(2B)$, to obtain the upper bound.
+
+### Uniform lower bounds and causal transcripts
+
+The preceding cubic lower witness remains valid on $wB^2\le E\le B^2/w^2$. It uses $a=\alpha(BE/w)^{1/3}$, $wa\le\alpha B$ and $a\ge\alpha B$. Those bounds and the endpoint geometry control the lower-bound estimates throughout this interval. Above $B^2/w^2$, monotonicity supplies the cap. This proves the capped cubic contribution to $Z(E,\xi)$.
+
+For the direct noise floor, compare $q=0$ with the constant $q=\eta\min(B,E)$ in one common frame with $m=e$ in a weakest direction and fixed $n\perp e$. They are legal, and their conditional means differ by at most $Cs_\theta\eta\min(B,E)\le C\eta\xi$ in each plane at every width. Pointwise midpoint replies hide an offset distance of order $d\min(B,E)/B$, even for adaptive queries. The upper formula dominates this floor. When the upper formula is uncapped, its construction gives $E/z\le\max(D,B^{1/3})=o(1)$.
+
+For the remaining contribution, fix sufficiently small $\beta>0$ and put
+$$
+z=\beta\min\{B,\xi/D,(BE\xi^2)^{1/5}\},\qquad
+a=z^2/\xi,\qquad Q(c)=\sqrt{1+c^2}.
+$$
+Then $a\le\beta z/D=o(1)$ and $ag\le\beta z$. At the first selected width $r_1$, issue the projections of $Q(a)H_X(r_1)e/M_X(r_1)$, where $e$ is a weakest unit direction and $f\perp e$ is unit. Before the second width is chosen this reply is already fixed. Use the shared orthonormal frames
+$$
+n_c=\frac{e-cf}{Q(c)},\qquad m_c=\frac{ce+f}{Q(c)}.
+$$
+Once the distinct nodes are determined, let $h=I_RH_X$, $\ell_0(r)=r-r_1$ and $q_c=ch+t_c\ell_0$. At either node,
+$$
+Y_c(r_j)=Q(c)H_X(r_j)e+
+\frac{t_c\ell_0(r_j)}{Q(c)}(ce+f).
+$$
+The target evaluations of $\ell_0$ have magnitudes bounded below, and $h,\ell_0$ have uniformly bounded coefficients and derivatives. Set
+$$
+t_0=-\frac{ah(-y_*)}{\ell_0(-y_*)},\qquad q_a=ah+t_0\ell_0.
+$$
+This polynomial vanishes at the unit-weight target and satisfies $\mathcal L_X(q_a)=O(ag)$ by the derivative bound.
+
+If $L\le\xi/z$, compare $q_a$ and $q_a+\eta z\ell_0$ in the same frame, for a sufficiently small fixed $\eta>0$. Both are legal, their first means agree exactly, and their second means differ by $O(\eta zL)\le O(\eta\xi)$. The midpoint reply is therefore admissible. At the cancelling target both their sum and difference have magnitude $\asymp z$, giving separation modulo sign.
+
+If $L>\xi/z\ge D/\beta$, the width inequality gives $W\gtrsim L$ and $L\lesssim W$ for small enough $\beta$, while $aW\gtrsim z$. When $aW\le B$, use $q_{\pm a}=\pm ah+\eta z\ell_0$ with frame parameters $\pm a$. They are legal, give the issued first reply exactly, and both their sum and difference have weighted norm $\gtrsim z$. Their second means differ only in direction $e$ by $O(\eta azL)\lesssim\eta zB$. This is $O(\eta E)$ because
+$$
+\frac{zB}E\le\beta s_\theta\frac BD=o(1).
+$$
+Projection and division by $M_X$ make their midpoint admissible in each plane.
+
+When $aW>B$, put $\varepsilon=\eta z/W$ and use $c=a,a+\varepsilon$, with $t_c=t_0Q(c)/Q(a)$. Here $\varepsilon\lesssim\eta a$ and $W\gg g$, since $ag\le\beta z\le\beta^2B$. Thus $|h(-y_*)|\ge W-Cg\ge W/2$. Using $|t_0|\lesssim aW$ and $|Q(a+\varepsilon)-Q(a)|\lesssim a\varepsilon$, the polynomial change has weighted norm $O(W\varepsilon)$. At the cancelling target it equals
+$$
+h(-y_*)\left[\varepsilon-a\left(\frac{Q(a+\varepsilon)}{Q(a)}-1\right)\right],
+$$
+of magnitude at least $W\varepsilon/4$ for large $X$. Both models are legal, and both their sum and difference have weighted norm $\gtrsim z$. Their $f$ mean components agree exactly. Their weak components differ at either query by $O(a\varepsilon)$, and
+$$
+a\varepsilon<\eta\frac{a^2z}B
+=\eta\frac{z^5}{B\xi^2}\le\eta\beta^5E.
+$$
+The first issued reply is exact for $c=a$ and admissible for $c=a+\varepsilon$. The midpoint at the second query is admissible for both. All models use one fixed frame across the widths. On a repeated query reuse the first reply. On an early stop, pad by any distinct unread node and keep only the issued reply. With no query, zero offsets and a legal vector of maximal offset $d$ share the empty record. Thus every deterministic strategy with at most two queries has a common complete transcript forcing error $\gtrsim dz/B$. Taking the maximum of this bound, the capped cubic bound and the direct noise floor proves the stated sandwich.
+
+### Actual midpoint comparison at right-band saturation
+
+If $B\le w^2D$, then $B^2/w^2\le w\sqrt B\,D^{3/2}$. The cubic term reaches its cap before the linear term can dominate. The upper and capped cubic lower bounds consequently match for every angle and every radius, together with the preceding low-noise result.
+
+Now keep the actual midpoint normalization $X=(x_1+x_2)/2$. On the two endpoint bands,
+$$
+\tau=1-r_*\asymp\frac1{\log X}+g^2,\qquad
+D=g+\tau,\qquad w_R=D,\qquad w_L=g.
+$$
+Because $B/g=O(X^{-1/2})$ and $D\gtrsim1/\log X$,
+$$
+\frac B{D^3}\lesssim\frac{X^{-1/2}}{D^2}\longrightarrow0.
+$$
+The right band therefore saturates at $E_R=B^2/D^2$ in order, uniformly in the angle. At this radius the left band lies in its angle-uniform cubic window, since
+$$
+\begin{aligned}
+\frac{E_R}{gB^2}&=\frac1{gD^2}\to\infty,&
+\frac{E_R}{B^2/g^2}&=(g/D)^2\le1,\\
+\frac{E_R}B&=\frac B{D^2}\to0,&
+\frac{E_R}{g\sqrt B\,D^{3/2}}
+&=\frac{B^{3/2}}{gD^{7/2}}\lesssim\frac{X^{-3/4}}{D^3}\to0.
+\end{aligned}
+$$
+Hence, for the same physical noise $\xi=s_\theta E_R$,
+$$
+\frac{\mathfrak R_{X,L}^{\mathrm{ad},2}(E_R)}
+{\mathfrak R_{X,R}^{\mathrm{ad},2}(E_R)}
+\asymp(g/D)^{2/3}
+\asymp\min\{1,(g\log X)^{2/3}\},
+$$
+uniformly in the plane angle. If $g\log X\to0$, both bands have $D\sim4/\log X$ and $B/D^3\to0$. Their bounded-angle law simplifies, for every $E\ge wB^2$, to
+$$
+Z(E,E)=\min\{B,\max((Bw^2E)^{1/3},E/D)\}.
+$$
+Indeed at $E\ge\sqrt B\,D^{5/2}$ both $E/D$ and $(BE^3)^{1/5}$ are already at least $B$. Thus the midpoint-normalized actual-zeta model has no unsaturated fifth-root branch.
+
+### Actual zeta targets with an unsaturated fifth-root interval
+
+There are infinitely many actual target pairs and known scales $X$ for which $D=w=g$ and $g^3/B\to0$, even with fixed legal radius $d=1$. Bui, Conrey and Young, Theorem 1.1, give a lower proportion $0.4058$ of simple critical-line zeros among all positive-ordinate zeros counted with multiplicity. [Bui, Conrey and Young, *More than 41% of the zeros of the zeta function are on the critical line*, Theorem 1.1](https://arxiv.org/abs/1002.4127)
+
+Write $N_+(T)$ for the usual positive-ordinate zero count. Since $N_+(T/8)/N_+(T)\to1/8<0.4058$, the interval $[T/8,T]$ contains $\gg T\log T$ distinct simple critical-line ordinates. Their successive gaps telescope to at most $T$, so two have gap $O(1/\log T)$. Let their squares be $x_1<x_2$ and set $A=(x_1+x_2)/2$. For $X$ near $A$,
+$$
+g=\frac{x_2-x_1}X=O\!\left(\frac1{\sqrt X\log X}\right).
+$$
+The frozen classical RH is used solely to identify the complete zero spectrum with real critical-line ordinates, as at the opening of this page.
+
+Keep this pair fixed and vary $X$ over $[A/(1+8/\Lambda_A),A]$, where $\Lambda_X=\log X-2\log(2\pi)$ and $m_X=A/X$. This is a change of the known physical scale, so $g$ varies with it. The twice differentiated expansion remains uniform on this interval and gives
+$$
+\begin{aligned}
+G_X(r)&=\left(r+m_X-\frac{g^2}{4(r+m_X)}\right)
+\left[r^{-1/2}\left(1+\frac{\log r}{\Lambda_X}\right)
++O_{C^2}(X^{-1/2})\right],\\
+G_X'(1)&=\frac{1-m_X}2+\frac{1+m_X}{\Lambda_X}
++O(g^2+X^{-1/2}).
+\end{aligned}
+$$
+At $X=A$ the derivative is $(2+o(1))/\Lambda_A$. At the other endpoint it is $(-2+o(1))/\Lambda_A$. The Stieltjes integrals and their width derivatives are continuous in $X>0$, by local domination of their kernels by an integrable positive resolvent. The intermediate value theorem supplies an $X$ with $G_X'(1)=0$. Uniform local strict convexity then identifies $r_*=1$, so $\delta=\lambda=0$ on either band and $D=w=g$.
+
+Each squared target has mass at least two from the two signed ordinates, making $d=1$ legal. From the definitions,
+$$
+\frac Bg=\frac{\min_i u_{x_i}}{XS(X)}
+\sim\frac4{X\Lambda_X},\qquad
+\frac{g^3}B\sim\frac{g^2X\Lambda_X}4
+=O(1/\log X)\longrightarrow0.
+$$
+The fifth-root interval starts at $\sqrt B\,g^{5/2}$ and ends at the saturation radius $B^{4/3}$. Their ratio is
+$$
+\frac{\sqrt B\,g^{5/2}}{B^{4/3}}=(g^3/B)^{5/6}\longrightarrow0.
+$$
+For $s_\theta$ bounded below this is an actual, asymptotically nonempty unsaturated fifth-root range. Here tuning $X$ aligns the finite-scale minimum with the endpoint. The preceding midpoint comparison fixes $X=A$ and has a different displacement.
+
+### An anisotropic actual-zeta counterexample to an angle-uniform $E$-only law
+
+The assertion to be falsified is
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E)\asymp dZ(E,E)/B,\qquad 0<\theta\le\pi/2,
+$$
+with comparison constants uniform in the angle. Use the actual target pairs and endpoint-aligned scales just constructed, with $d=1$, $D=w=g$, and set
+$$
+\rho=\frac{g^3}B\to0,\qquad a_X=\frac Bg\to0,\qquad
+E=B^{4/3},\qquad
+\eta=\max\{\rho^{1/12},a_X^{1/4},E^{1/4}\}\to0,\qquad
+s_\theta=Bg\eta^{12},\qquad \xi=s_\theta E.
+$$
+These specify admissible positive angles for large $X$, via $\theta=\arccos(1-s_\theta^2)$. Here $Z(E,E)=B$. We prove instead that $\mathfrak R_X^{\mathrm{ad},2}(E)\lesssim d\eta^{1/10}=o(d)$.
+
+Let $e$ be the weakest singular direction of the two-plane operator and let $\Pi$ project onto $e^\perp$. The other two singular values are at least one. From the paired readings, the normalized vector $Z_j=Y(r_j)/H_X(r_j)$ can therefore be reconstructed with error $O(E)$ in its $e$ coordinate and $O(\xi)$ in its two strong coordinates $\Pi Z_j$. These are simultaneous coordinate bounds. Every legal fit has
+$$
+q=ch+t\ell,\qquad |c|\le Ca_X,\qquad
+Z_1=n+cm,\qquad Z_2-Z_1=tm,
+$$
+where $r_1=1$ and $\ell=H_X(r_2)(r-1)/(r_2-1)$. Denote the reconstructed weak first coordinate by $x$.
+
+First suppose $|x|\le2\eta$. All compatible fits have $|(Z_1)_e|\le C\eta$, since $E\le\eta^4$. Comparing squared norms now improves the pilot error from $O(E)$ to
+$$
+|A^2-c^2|\le C(\eta E+E^2+\xi)\le C\eta E=:\epsilon_0.
+$$
+The magnitude comparison for $t$ still has error $O(E)$. Put
+$$
+z=B\eta^{1/10},\qquad s_b=E/z=B^{1/3}\eta^{-1/10},\qquad
+v=s_b,\qquad T=C_0z/v=C_0B^{2/3}\eta^{1/5}.
+$$
+Then $s_b/g=\rho^{-1/3}\eta^{-1/10}\to\infty$, $s_b\to0$ and $W_{s_b}=O(v)$. Also $T\gg B$, $T^2\gtrsim\epsilon_0$ and
+$$
+z^5=B^5\eta^{1/2}\ge B^5\eta=BE^3\eta.
+$$
+Apply the upper-bound selection rule above, with this $s_b,T$ and the improved pilot error $\epsilon_0$. In the small-pilot branch the diameter is $O(vT+E/s_b)=O(z)$. In the large-pilot branch the sign-forcing rule gives diameter
+$$
+O\left(E/s_b+v\epsilon_0/T+B\epsilon_0/T^2\right)=O(z).
+$$
+The first term equals $z$, the second is bounded by $vT$, and the last follows from $z^5\ge BE^3\eta$. This proves the required bound when $|x|\le2\eta$.
+
+Now suppose $|x|>2\eta$. Every compatible frame has $|n_e|\ge\eta$ for large $X$, because $|c|\le Ca_X$, $a_X\le\eta^4$ and $E\le\eta^4$. Hence $\beta=\|\Pi m\|\ge|n_e|\ge\eta$, using $n_e^2+m_e^2\le1$. We need the following improved comparison for two fits whose $t,t'$ have the same sign, with zero allowed. If $L\gtrsim g$ and legality gives $|t|/L,|t'|/L\le CB$, then
+$$
+\frac{|t-t'|}{L}
+\le C B\left(\eta+\frac{a_X+E}{\eta^2}\right)
++\frac{C\xi}{g\eta^8}=O(B\eta).
+$$
+To verify it, write $a=\Pi Z_1$, $b=\Pi(Z_2-Z_1)=t\Pi m$ for one fit, and use primes for the other. Corresponding $a,b$ differ by $O(\xi)$ and the weak first coordinates differ by $O(E)$. Put $\tau_0=Bg\eta^2$. If either $|t|$ or $|t'|$ is at most $\tau_0$, the comparison of $\|b\|=|t|\beta$, with $\beta,\beta'\ge\eta$, gives $|t|+|t'|\lesssim(\tau_0+\xi)/\eta$. Division by $L\gtrsim g$ proves the displayed bound.
+
+Otherwise orient the unit vectors $v=\Pi m/\beta$ and $v'=\Pi m'/\beta'$ using the common sign of $t,t'$. Then $\|v-v'\|\lesssim\xi/(\tau_0\eta)$. Let $a_\perp=a-(a\cdot v)v$. Orthogonality and unit norms give the exact identities
+$$
+k=\sqrt{1-\|a_\perp\|^2}=\frac{|n_e|}{\beta}\ge\eta,\qquad
+\beta=\frac{|(Z_1)_e-cm_e|}{k}.
+$$
+For the first identity, write $\Pi n=\alpha v+a_\perp$. Since $a_\perp$ is perpendicular to $\Pi m$, orthogonality gives $\alpha\beta+n_em_e=0$, and therefore
+$$
+1=\|a_\perp\|^2+\alpha^2+n_e^2
+=\|a_\perp\|^2+\frac{n_e^2}{\beta^2}.
+$$
+Thus $|k-k'|\lesssim\xi/(\tau_0\eta^2)$ and
+$$
+|\beta-\beta'|
+\lesssim\frac{a_X+E}{\eta}+\frac{\xi}{\tau_0\eta^4}.
+$$
+Use $\bigl||t|\beta-|t'|\beta'\bigr|\lesssim\xi$, $\beta\ge\eta$ and $|t'|/L\le CB$. This gives $|t-t'|/L\lesssim B(a_X+E)/\eta^2+\xi/(g\eta^7)+\xi/(g\eta)$, which implies the claimed bound. Its final $O(B\eta)$ uses $a_X+E\le2\eta^4$ and $\xi=EBg\eta^{12}$.
+
+Use the usual pilot, now with threshold
+$$
+T=C_0\sqrt E\,\rho^{-1/6},\qquad gT=C_0B\rho^{1/6},\qquad T\gg\sqrt E,\ B.
+$$
+If $A\le T$, select the tuned pair with $L\asymp g$, $W\asymp g$, and orient every fit so $t\ge0$. If $A>T$, orient every fit so $c>0$ and apply the previous sign-forcing selection from the tuned distance toward $s_0$. It gives $L\gtrsim g$, $W\lesssim g+B/A$ and $t<0$ in every fit. In both branches legality and $|c|\le Ca_X$ give
+$$
+|t|/L\lesssim B+|c|W\lesssim B.
+$$
+For the large-pilot branch also use $c\asymp A$ in this inequality. The improved magnitude comparison just proved therefore applies. The small-pilot weighted diameter is $O(gT+B\eta)=O(B\eta)$, since $\rho^{1/6}\le\eta^2$. In the large-pilot branch it is
+$$
+O\left(gE/T+BE/T^2+B\eta\right)
+=O\left(B\rho^{1/2}+B\rho^{1/3}+B\eta\right)=O(B\eta).
+$$
+Select a compatible legal fit in either case and apply the residue map. Combining the two ranges of $x$ gives
+$$
+\mathfrak R_X^{\mathrm{ad},2}(B^{4/3})
+\lesssim d\eta^{1/10}\longrightarrow0,\qquad
+\frac dB Z(B^{4/3},B^{4/3})=d=1.
+$$
+This actual-zeta sequence disproves the asserted angle-uniform $E$-only equivalence. The bounded-angle matching law and the general-angle sandwich remain valid. Determining an exact replacement that is uniform in the angle beyond the proved low-noise and cube-root ranges remains open.
