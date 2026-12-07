@@ -1,6 +1,6 @@
 # 五次根饱和半径处的夹角依赖 {#ou-native-endpoint-angle-transition}
 
-在极小点与带端点重合的双目标模型中，固定噪声半径 $E=B^{4/3}$，恢复风险如何随两个观测平面的夹角变化？本页证明，风险一致等价于 $d\max\{\rho^{2/9},s_\theta^{1/5}\}$，其中 $\rho=g^3/B$。夹角项 $ds_\theta^{1/5}$ 与立方根项 $d\rho^{2/9}$ 在 $s_\theta=\rho^{10/9}$ 处相等。
+在极小点与带端点重合的双目标模型中，固定噪声半径 $E=B^{4/3}$，恢复风险如何随两个观测平面的夹角变化？本页证明，风险一致等价于 $d\max\{\rho^{2/9},s_\theta^{1/5}\}$，其中 $\rho=g^3/B$。夹角项 $ds_\theta^{1/5}$ 与立方根项 $d\rho^{2/9}$ 在 $s_\theta=\rho^{10/9}$ 处相等。随后给出的[全半径结果](#ou-native-aligned-endpoint-all-noise)在 $a_X\le C_a\rho^2$ 下确定每个噪声半径的恢复量级。
 
 沿用[端点附录的双目标确定性模型](appendix-g-native-width-band-endpoint.md#ou-native-two-width-rate)、[有限尺度端点几何](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-low-noise)及其合法半径 $d$。以下为书面推导。这里保留实际的 $H_X,M_X$ 与目标权重，不以极限预解式替换它们。
 
@@ -524,6 +524,243 @@ $$
 
 因此，每个确定性两查询策略都有一份共同完整记录，使某个模型上的误差至少为 $cdz/B=cds^{1/5}$。这里使用留数因子 $d/(2B)$，并将两模型按共同符号的距离再除以二。与立方根下界及 $s\ge1/4$ 的情形合并，便得到全部正夹角的一致下界。两段在 $s=\rho^{10/9}$ 处都等于 $d\rho^{2/9}$，端点 $s=1$ 的量级为 $d$。
 
+## 端点精确重合时的全夹角全噪声恢复 {#ou-native-aligned-endpoint-all-noise}
+
+沿用原模型、合法半径 $d$ 及[有限尺度几何](#ou-native-endpoint-angle-geometry)，要求实际极小点满足 $r_*=1$，因而 $D=w=g$。固定 $C_a>0$，对足够小的 $\rho_0>0$，假设
+
+$$
+0<\rho=\frac{g^3}{B}\le\rho_0,\qquad
+a_X=\frac Bg\le C_a\rho^2.
+$$
+
+第二个条件等价于 $B^3\le C_a g^7$。本节允许任意 $E\ge0$，并令 $0<s=s_\theta\le1$、$\xi=sE$。至多两次自适应成对查询的确定性风险满足以下书面证明规律：
+
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E)\asymp
+\begin{cases}
+0,&E=0,\\[2pt]
+d\sqrt{gE}/B,&0<E\le gB^2,\\[2pt]
+\displaystyle\frac dB\min\left\{B,\max\left\{(Bg^2E)^{1/3},(BsE^3)^{1/5}\right\}\right\},&E\ge gB^2.
+\end{cases}
+$$
+
+$E=0$ 时为精确等式。所有误差都按一个共同符号计算。比较常数及 $\rho_0$ 只依赖固定几何常数与 $C_a$，对满足条件的间距、合法半径、夹角及噪声半径一致。[固定半径定理](#ou-native-endpoint-angle-rate)在其假设 $a_X\le C_a\rho^{10/9}$ 下也成立。
+
+### 可变噪声半径的自适应上界
+
+精确恢复及 $0<E\le gB^2$ 的结论来自[端点低噪声定理](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-low-noise)。当 $E\ge gB^2$ 时，记
+
+$$
+C_E=(Bg^2E)^{1/3},\qquad F_E=(BsE^3)^{1/5},\qquad
+Z=\max\{C_E,F_E\},\qquad E_c=\frac{B^2}{g^2}=a_X^2.
+$$
+
+若 $Z\ge B$，零估计器的误差至多为 $d$。以下设 $Z<B$，故 $E<E_c$。令 $E_t=\sqrt B\,g^{5/2}$。恒等式
+
+$$
+\frac{E_t}{gB^2}=a_X^{-3/2}>1,\qquad
+\frac{E_t}{B}=g\sqrt\rho<1,\qquad
+\frac{E_t}{E_c}=\rho^{3/2}<1
+$$
+
+表明[对夹角一致的立方根窗口](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-cubic-window)覆盖 $gB^2\le E\le E_t$。由 $s\le1$，此时 $F_E\le C_E$，故该闭区间的上界已经成立。
+
+当 $E>E_t$ 时，令 $S=E/Z$、$u=\max\{s,\rho^2\}$。尺度假设给出
+
+$$
+\begin{aligned}
+g^2&=\rho a_X,& B^{2/3}&=a_X\rho^{1/3},\\
+g&=O(\rho^{3/2}),& B&=O(\rho^{7/2}),\\
+E&<E_c=O(\rho^4),& E/u&=O(\rho^2),\\
+Z/B&\ge\sqrt\rho,& S&\le B/g^2=O(\sqrt\rho).
+\end{aligned}
+$$
+
+$S$ 的界由 $E/C_E$ 在 $E_c$ 处达到最大值得到。此外，
+
+$$
+\frac{BE}{Z^2}\le\frac{BE}{C_E^2}\le\frac B{g^2},\qquad
+g+S+B/u\le C Z/B,\qquad
+Z^5\ge BuE^3.
+$$
+
+中间的不等式使用 $B/u\le C_a g$ 及 $g=O(\rho^{3/2})$。最后一个不等式中的 $s$ 项由 $F_E^5=BsE^3$ 控制，$\rho^2$ 项则由
+
+$$
+\frac{B\rho^2E^3}{C_E^5}=\left(\frac E{E_c}\right)^{4/3}\le1
+$$
+
+控制。特别地，充分小的 $\rho_0$ 保证 $E\le Z$，故直接噪声下界已包含在此尺度中。
+
+先查询宽度 $1$，沿用[几何一节](#ou-native-endpoint-angle-geometry)的 $x,A$ 及相容拟合。平方先导误差为 $O(xE+E^2+\xi)$。若 $x\le Mu$，取 $\epsilon=CuE$ 及
+
+$$
+v=\max\{L_0,S\},\qquad T=C_0Z/v.
+$$
+
+基准宽度在带内，满足 $v=o(1)$、$W_v=O(v)$、$E/v\le Z$ 及 $v\le CZ/B$。先导不等式的两项为
+
+$$
+B\epsilon v^2\le C\left(BuEg^2+\frac{BuE^3}{Z^2}\right)\le CZ^3,
+$$
+
+这里使用 $u\le1$、$C_E^3=Bg^2E$ 及 $Z^5\ge BuE^3$。取充分大的固定 $C_0$，可使 $T/B$ 充分大、$\epsilon/T^2$ 充分小。若 $A\le T$，选择基准宽度并取向使 $t,t'\ge0$。若 $A>T$，取向使 $c,c'>0$，并从 $v$ 作带符号穿越，得到 $L\ge v$、$W\le C(v+B/A)$ 及 $t,t'<0$。[首个弱坐标较小的证明](#ou-native-endpoint-angle-upper)分别给出加权直径
+
+$$
+O(vT+E/v),\qquad
+O\left(E/v+v\epsilon/T+B\epsilon/T^2\right).
+$$
+
+两者均为 $O(Z)$，因为 $vT=C_0Z$、$B\epsilon/T^2\le CZ$，且 $v\epsilon/T=(vT)(\epsilon/T^2)=O(Z)$。
+
+若 $x>Mu$，取 $M$ 相对 $C_a$ 及几何常数充分大。由 $E=o(u)$ 及 $|c|\le Ca_X\le CC_a u$，每个拟合均满足 $|\alpha|-|c|\ge cx$。因此可对 $t,t'$ 同号的取向应用[根比较](#ou-native-endpoint-angle-upper)。此时 $\epsilon=CxE$。取
+
+$$
+v=\max\{L_0,\xi/(Zx)\},\qquad G=v+B/x,\qquad T=C_0Z/G.
+$$
+
+有 $v\le C(g+S)=o(1)$ 及 $G\le C(g+S+B/u)\le CZ/B$。为验证 $B\epsilon G^2\le CZ^3$，使用 $x$ 有界并逐项估计：
+
+$$
+\begin{aligned}
+BxEg^2&\le C C_E^3,\\
+B^3E/x&\le C B^3E/u
+=C\frac{a_X^2}{u}C_E^3\le C\rho^2 Z^3,\\
+BxE\left(\frac{\xi}{Zx}\right)^2
+&=\frac{BE\xi^2}{Z^2x}\le C\frac{BsE^3}{Z^2}\le CZ^3.
+\end{aligned}
+$$
+
+末行使用 $x>Mu\ge Ms$。因此 $T/B$ 充分大、$\epsilon/T^2$ 充分小，且
+
+$$
+\frac{B\epsilon}{T^2}=O(Z),\qquad
+\frac{G\epsilon}{T}=O(Z^2/B)=O(Z),\qquad
+GE\le CZ\frac{E_c}{B}=O(\sqrt\rho\,Z),\qquad
+\frac{\xi}{xv}\le Z.
+$$
+
+若 $A\le T$，使用 $W_v=O(v)$ 的基准宽度，取向使 $t,t'\ge0$。单位权重目标处的合法性给出 $|t'|/L\le C(B+|c'|W)$，并有 $|c'|\le Cx$ 及 $|c-c'|\le CT$。根比较给出直径 $O(GT+GE+\xi/(xv))=O(Z)$。若 $A>T$，带符号穿越给出 $W\le C(v+B/A)$、$c'\asymp A\le Cx$、$t,t'<0$ 及 $|c-c'|\le C\epsilon/A$。同一个比较给出
+
+$$
+O\left(G\epsilon/T+B\epsilon/T^2+GE+\xi/(xv)\right)=O(Z).
+$$
+
+真实模型保证每一分支都有相容合法拟合。选择其中一个仍满足 $\mathcal L_X(q)\le2B$，再以留数因子 $d/(2B)$ 将模去共同符号的直径转换为所述上界。
+
+### 同一倾斜制备在可变半径下的应用
+
+[因果立方根见证](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise)在 $gB^2\le E\le E_c$ 上给出 $cd\min\{B,C_E\}/B$，并在 $E_c$ 以上给出饱和下界。若 $s\ge1/4$，该处的有界夹角定理给出本节规律：当 $D=w=g$ 时，两个过渡半径均为 $E_t$，且 $s^{1/5}\asymp1$。
+
+只需处理 $0<s\le1/4$、$E<E_c$ 且 $F_E\ge C_E$ 的区域。令
+
+$$
+e_0=E/B^{4/3},\qquad z=\kappa\min\{B,F_E\},\qquad a=z^2/E.
+$$
+
+夹角项占优及 $E<E_c$ 给出
+
+$$
+\rho^{5/6}\le e_0<\rho^{-2/3},\qquad
+s\ge\rho^{10/9}e_0^{-4/3}\ge\rho^2.
+$$
+
+[前面三个精确倾斜构造](#ou-native-endpoint-angle-lower)所需的全部可变半径估计来自
+
+$$
+\begin{aligned}
+\frac{ag}{z}&\le\kappa\rho^{1/3}s^{1/5}e_0^{-2/5}\le\kappa,\\
+\frac as&\le\kappa^2B^{2/3}\rho^{-2/3}e_0\le C\kappa^2\rho,\\
+\frac{zB}{sE}&\le\kappa B^{2/3}\rho^{-8/9}e_0^{2/3}\le C\kappa\rho,\\
+\frac E{zg}&\ge\kappa^{-1},\qquad
+z/B\le\kappa,\qquad z^5\le\kappa^5BsE^3.
+\end{aligned}
+$$
+
+$a/s$ 及 $zB/(sE)$ 的界使用 $B^{2/3}\le C_a\rho^{7/3}$ 及显示的 $s$ 下界。先固定充分小的 $\kappa$，再固定充分大的 $C_*$，最后取相对 $C_*$ 充分小的 $\eta$。上述估计保证 $a/s$ 一致充分小。
+
+使用前面完全相同的标架 $(n_b,m_b)$、$V_0=n_s+a m_s$ 及抵消多项式 $q_a=ah+t_0\ell_0$。在第二宽度选择之前，发出 $H_X(r_1)V_0/M_X(r_1)$ 的双平面投影。第二宽度选定后，$h,W,L,\ell_0,t_0$ 均沿用该证明中的定义。精确抵消及导数界给出
+
+$$
+q_a(-y_*)=0,\qquad |t_0|\le CaW,\qquad
+\mathcal L_X(q_a)\le Cag\le C\kappa z.
+$$
+
+若 $L\le C_*E/z$，在 $(n_s,m_s)$ 中使用 $q_a$ 与 $q_a+\eta z\ell_0$。两者首次回复精确相同。由 $\|P_\ell m_s\|\le2s$，第二次投影差至多为 $C\eta szL\le C\eta C_*\xi$。选取 $\eta$ 使各平面的中点回复合法。两个合法性范数均至多为 $C\kappa z+C\eta z<2B$。在 $-y_*$ 处，两多项式的和与差的绝对值均为 $\eta z|\ell_0(-y_*)|\asymp\eta z$。
+
+若 $L>C_*E/z$，由 $E/z\ge g/\kappa$ 及 $L\le C(g+W)$ 得 $W\ge cL$，并有
+
+$$
+W/g\ge cC_*/\kappa,\qquad aW\ge cC_*aE/z=cC_*z.
+$$
+
+当 $aW\le B$ 时，使用前面的旋转标架 $(n_-,m_-)$ 及 $\beta_-=(m_-)_f$，取
+
+$$
+q_+=ah+\eta z\ell_0,\qquad
+q_-=-ah+\eta z(s/\beta_-)\ell_0.
+$$
+
+恒等式 $n_--a m_-=V_0$ 保证首回复对两者都精确。两者的 $f$ 斜率均为 $\eta zs$，故强坐标数据相同。精确弱系数差 $2a/((1+a^2)\beta_-)$ 给出的第二次差至多为
+
+$$
+C\eta azL/s\le C\eta zB/s\le C\eta\kappa\rho E.
+$$
+
+投影及 $M_X$ 的正下界保证中点回复合法。又因 $\beta_-/s=1+O(a/s)$，两多项式之和的范数为 $\asymp\eta z$，其差的范数至少为 $2aW-C\eta za/s\ge cz$。合法性来自 $\mathcal L_X(q_\pm)\le aW+C\eta z\le B+C\eta\kappa B<2B$。
+
+当 $aW>B$ 时，使用前面固定强坐标的曲线 $c(b),x(b)$，其中 $A_0=-\gamma_s+as$。令 $\varepsilon=\eta z/W$，则
+
+$$
+\varepsilon/a<\eta z/B\le\eta\kappa,\qquad
+W/g>B/(ag)\ge\kappa^{-2}.
+$$
+
+导数恒等式 $dc/db=-x/(b\gamma_b)$ 及 $dx/dc=c/x$ 因而适用于同一条 $b\asymp x\asymp s$ 的分支，给出唯一的 $b<s$ 满足 $c(b)=a+\varepsilon$，并有 $|b-s|\le C\varepsilon$。在相应固定标架中使用 $q_c=ch+t_0(s/b)\ell_0$ 及基准 $q_a$。两者在两个节点的强系数均精确相同。弱系数的导数恰为
+
+$$
+H_X(r_j)\frac cx+t_0s\ell_0(r_j)\frac1{bx},
+$$
+
+其绝对值至多为 $Ca/s$。因此每次完整弱坐标差均至多为
+
+$$
+C a\varepsilon/s
+<C\eta\frac{a^2z}{sB}
+=C\eta\frac{z^5}{sBE^2}\le C\eta\kappa^5E.
+$$
+
+这个界同时控制相对已发出基准回复的全部首次误差，以及第二次中点回复的一半差值。由 $\|P_\ell e\|\le s$ 并除以 $M_X$，两次回复都合法。合法性及分离还使用
+
+$$
+\mathcal L_X(q_c-q_a)\le W\varepsilon+CaW\varepsilon/s\le C\eta z,\qquad
+|h(-y_*)|\ge W-Cg\ge W/2.
+$$
+
+结合 $\mathcal L_X(q_a)\le C\kappa z$，两个范数均小于 $2B$。抵消目标处的差为 $h(-y_*)[\varepsilon-a(s/b-1)]$，由 $a/s$ 充分小，方括号的绝对值至少为 $\varepsilon/2$。由于 $q_a(-y_*)=0$，多项式之和在那里取同一个值。因此两种共同符号都给出至少 $W\varepsilon/4=\eta z/4$ 的分离。
+
+三个情形均沿用[回复的因果顺序、重复查询及停止约定](#ou-native-endpoint-angle-lower)。每份完整记录都由两个固定合法模型解释，每个模型在所有宽度共享一个固定标架。留数映射及模去共同符号后的半距离给出至少 $cdz/B$ 的误差，因而在所需区域证明截断夹角下界。
+
+### 饱和、取等与匹配关系
+
+立方根见证在 $E_c$ 给出 $cd$。若 $E_5=B^{4/3}s^{-1/3}<E_c$，则 $E_5$ 处的夹角下界也给出 $cd$。当 $s\le1/4$ 时使用 $z=\kappa B$ 的倾斜见证，当 $s\ge1/4$ 时应用有界夹角定理。固定目标、$d$ 及两个平面后，允许的噪声集合随 $E$ 增大。单调性将上述下界延伸至各自半径以上，零估计器给出上限。因此饱和尺度为
+
+$$
+E_{\mathrm{sat}}=\min\{E_c,E_5\}.
+$$
+
+两个未截断项在 $E_\times=\sqrt B\,g^{5/2}s^{-3/4}$ 处相等，且
+
+$$
+\frac{E_\times}{E_c}=\left(\frac{\rho^2}{s}\right)^{3/4},\qquad
+\frac{E_5}{E_c}=\left(\frac{\rho^2}{s}\right)^{1/3},\qquad
+\frac{E_\times}{E_5}=\left(\frac{\rho^2}{s}\right)^{5/12}.
+$$
+
+因此，五次根项存在未饱和区间当且仅当 $s>\rho^2$。当 $s=\rho^2$ 时，交叉半径及两个饱和半径重合。当 $s<\rho^2$ 时，立方根项先达到上限。在 $E=gB^2$ 处，$(F_E/C_E)^5=s a_X^2<1$，低噪声式与立方根式均等于 $dg$。
+
+在 $E=B^{4/3}$ 处，本节规律给出 $d\max\{\rho^{2/9},s^{1/5}\}$，与[固定半径定理](#ou-native-endpoint-angle-rate)在公共假设下匹配。当 $s$ 有正下界时，它与 $D=w=g$ 下的[有界夹角全半径公式](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise)匹配。在[平面近乎重合的扇区](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-small-angle)，$s\lesssim g^2=\rho a_X\lesssim\rho^3<\rho^2$，故同一公式给出直至饱和的立方根规律。
+
 ## 实际固定半径 zeta 目标及与全半径结果的衔接 {#ou-native-endpoint-angle-actual}
 
 [近乎重合平面的端点结论](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-small-angle)已经构造出无穷多个实际单零点目标对，其平方承载正负两个纵坐标的质量，并给出精确满足 $r_*=1$ 的已知尺度 $X$。取任意固定合法半径 $0<d\le2$。同一目标选择与尺度调谐不依赖 $d$，而 $B$ 随 $d$ 线性变化。因此该处的渐近式给出
@@ -551,4 +788,12 @@ $$
 
 交叉夹角尺度为 $s_\theta=\rho^{10/9}\asymp(\log X)^{-10/9}$。低于该尺度，风险维持 $d(\log X)^{-2/9}$。高于该尺度，风险按 $ds_\theta^{1/5}$ 增长，直至夹角有正下界时的 $d$ 量级。
 
-这与[夹角有正下界的全半径公式](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise)在其饱和半径相符。在近乎重合平面的全半径定理与本页的公共假设下，$s_\theta\lesssim g^2=a_X\rho\lesssim\rho^{19/9}$ 位于交叉尺度以下，而该定理在本半径的立方根值恰为 $d\rho^{2/9}$。本页填补同一半径处两者之间的全部夹角，其他半径的结论仍由原附录按各自假设给出。
+这与[夹角有正下界的全半径公式](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise)在其饱和半径相符。在近乎重合平面的全半径定理与固定半径定理的公共假设下，$s_\theta\lesssim g^2=a_X\rho\lesssim\rho^{19/9}$ 位于交叉尺度以下，该定理在本半径的立方根值恰为 $d\rho^{2/9}$。
+
+对每个固定合法的 $d$，同一批实际目标还满足
+
+$$
+\frac{a_X}{\rho^2}\asymp\frac{\log X}{X}\longrightarrow0.
+$$
+
+因此，充分大的 $X$ 满足[端点重合的全半径规律](#ou-native-aligned-endpoint-all-noise)。其中五次根项的未饱和区间恰在 $s_\theta>\rho^2$ 时出现，阈值为 $\rho^2\asymp(\log X)^{-2}$。固定噪声半径的夹角交叉尺度仍为 $\rho^{10/9}\asymp(\log X)^{-10/9}$，代入全半径公式即得显示的实际固定半径推论。

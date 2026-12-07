@@ -916,7 +916,7 @@ $$
 \lesssim d\eta^{1/10}\longrightarrow0,\qquad
 \frac dB Z(B^{4/3},B^{4/3})=d=1.
 $$
-这个实际 zeta 序列否定了所述对夹角一致、仅依赖 $E$ 的等价量级。夹角有正下界时的匹配规律和一般夹角下的夹逼仍然成立。在固定半径 $E=B^{4/3}$ 处，[夹角依赖定理](appendix-g-native-endpoint-angle-transition.md#ou-native-endpoint-angle-rate)在 $D=w=g$ 且 $a_X\lesssim\rho^{10/9}$ 时给出精确替代公式，其中 $\rho=g^3/B$、$a_X=B/g$。一般半径处，已证明的低噪声、立方根及近乎重合扇区之外，对夹角一致的精确规律仍是开放问题。下面的扇区定理在 $D=w=g$ 且 $s_\theta\lesssim g^2$ 时完成全部噪声半径的结论。
+这个实际 zeta 序列否定了所述对夹角一致、仅依赖 $E$ 的等价量级。夹角有正下界时的匹配规律和一般夹角下的夹逼仍然成立。在固定半径 $E=B^{4/3}$ 处，[夹角依赖定理](appendix-g-native-endpoint-angle-transition.md#ou-native-endpoint-angle-rate)在 $D=w=g$ 且 $a_X\lesssim\rho^{10/9}$ 时给出精确替代公式，其中 $\rho=g^3/B$、$a_X=B/g$。[端点重合的全半径定理](appendix-g-native-endpoint-angle-transition.md#ou-native-aligned-endpoint-all-noise)在 $D=w=g$、$0<\rho\le\rho_0$ 及 $a_X\le C_a\rho^2$ 时确定每个噪声半径的风险，对全部正夹角一致。下面的扇区定理给出平面近乎重合时的全半径立方根规律。
 
 ### 平面近乎重合时的全噪声恢复 {#ou-native-two-width-endpoint-small-angle}
 
