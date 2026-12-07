@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4d70782ee94f0d9882395321513d08d6e6ab98ac",
-  "pinned_at": "2026-12-07T03:02:15Z",
+  "commit": "b9ef949b1f23fd4fccf0ef8cbe0cdc4698b475df",
+  "pinned_at": "2026-12-07T03:30:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1822,7 +1822,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.bestAnchoredAmplification_tendsto",
       "kind": "theorem",
-      "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
+      "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 534,
       "signature": "theorem bestAnchoredAmplification_tendsto (n : ℕ) : Tendsto (fun t => bestAnchoredAmplification n t) (𝓝[>] (0 : ℝ)) (𝓝 (((n+2).choose ((n+2)/2) : ℝ) / moment (n+2) * ((2:ℝ)^(n+1) * (1-cos ((n+1:ℕ)*π/(n+2:ℕ)))^(n+2))))",
       "axioms": [
@@ -1835,7 +1835,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.optimal_inverse_amplification",
       "kind": "theorem",
-      "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
+      "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 502,
       "signature": "theorem optimal_inverse_amplification (n : ℕ) {z : Fin (n+1) → ℝ} (hinj : Function.Injective z) (hz : ∀ i, z i ∈ Ioc (0:ℝ) 1) : let least",
       "axioms": [
@@ -1848,7 +1848,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.optimal_three_anchored_ratios",
       "kind": "theorem",
-      "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
+      "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 895,
       "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -1876,7 +1876,12 @@
       "kind": "theorem",
       "statement_id": "sha256:291eac0525e07d30029946a7d083ce83668e8e50e072ea459d53f66b0666b553",
       "line": 269,
-      "signature": "theorem original_minimizer_sharp_quadratic (z : ℝ → ℝ × ℝ) (hz : ∀ t ∈ Ioc (0 : ℝ) 1, z t ∈ legalRatios ∧ IsMinOn (fun p : ℝ × ℝ => threeDesignCost t p.1 p.2) legalRatios (z t)) : let q"
+      "signature": "theorem original_minimizer_sharp_quadratic (z : ℝ → ℝ × ℝ) (hz : ∀ t ∈ Ioc (0 : ℝ) 1, z t ∈ legalRatios ∧ IsMinOn (fun p : ℝ × ℝ => threeDesignCost t p.1 p.2) legalRatios (z t)) : let q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold.original_cost_threshold": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold",
@@ -1956,8 +1961,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:5f25952d478888179f54c42a6e353032d1477644766dcfe2412fa088fc38af32",
-      "line": 154,
+      "statement_id": "sha256:67d14a5c2ac82b0e457253413fda7272fa185aa8af466d05cf55bcebec54cf4a",
+      "line": 241,
       "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
@@ -19490,6 +19495,19 @@
       "statement_id": "sha256:201d7cf38b6818f5b8708eec2f539f39315a22363db4cb73f636010dec3bd7cd",
       "line": 51,
       "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCuts.exists_coupling_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCuts",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCuts.exists_coupling_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0075257da77fe259e1ada786dc41a0f6ac3d9a1aafdae443e01400d6c3589984",
+      "line": 101,
+      "signature": "theorem exists_coupling_iff (P Q : StdSimplex ℝ (Fin 4)) : (∃ m, IsCoupling P.weights Q.weights m) ↔ ∀ k : Fin 4, k ≠ 0 → 1-Q.weights 0-Q.weights k ≤ 2 * min (P.weights 0+P.weights k) (1-P.weights 0-P.weights k)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

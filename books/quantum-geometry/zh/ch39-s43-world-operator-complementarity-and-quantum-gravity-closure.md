@@ -271,6 +271,11 @@
 
    在上面的有理三角形中 $d=7/15$，所以最小的 $t$ 是 $-1/15$。同一单胞信道允许 $t=0$ 的完全混合输出，也允许 $t=3/4$。后一组用 $A_0=-X,A_1=-Y$、$B_{0,1}=(3X\pm4Y)/5$ 测得 CHSH 值 $21/10$，超过界 $2$。各分支只施加局域幺正门，可分输入保持可分。共享单态的制备和联合分布的选择都是这套两胞模型的输入。[两胞精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f01b3a08cf0f927adc04a15ed09303f39524d7ab/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md#同一单胞信道的两胞-bell-读数)
 
+   允许三轴相关强度各自变化时，可把输出写成四个 Bell 态的概率混合。记两侧相同的泡利标签边缘为 $p$，异或标签的分布为 $q$，其中 $0$ 表示恒等门。可达的 $q$ 恰好是概率单纯形内满足
+   $1-q_0-q_k\le 2\min(p_0+p_k,1-p_0-p_k)$ 的点，其中 $k=X,Y,Z$。每条约束把标签分成 $\{0,k\}$ 和补集。两个方向的跨组概率相等，各自受两侧概率预算的限制。充分性用三个非零差分的边权构造联合表。共同旋转只改变关联张量的坐标。 [三条切割约束的冻结定理](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCuts.exists_coupling_iff)
+
+   例如，取 $c=3/5$、$w=8/25$、$d=17/25$。在同一单胞信道下，所有各向同性输出均有 $t\ge9/25>1/3$，所以都含纠缠。另一个满足相同边缘的联合表给出三轴反关联强度 $(9/25,9/25,1/5)$。按这三个权重混合对应轴上的反向泡利本征乘积态，再把余下的 $2/25$ 给完全混合态，就得到可分输出。 [联合表与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9d16431d7bbc81e27d3d57a59e0ed5afb09c64e1/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md#全部-bell-对角输出的切割条件)
+
    [@thm-ch34-vacuum-ppwave-weyl-focusing-and-diamond-volume] 的真空平面波提供可区分的对照。对书中的 Brinkmann 度规，取波幅 $A=3/7$，沿 $u,x$ 边长为 $2/5,5/6$ 的定向矩形平行移动，得到零方向旋转，系数为 $s=A(2/5)(5/6)=1/7$。把波幅换成 $-3/7$，系数变为 $-1/7$，平直情形 $A=0$ 给出恒等输运。模型还需从世界算符的网络数据给出一条边规则，在同一取向约定下重现这三种读数。 [有理闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/7d4944ab66d7c02c05ac657fead5b417bb08b12b/experiments/quantum-geometry/world-operator-loop-holonomy)。
 
    若闭路输运只保留洛伦兹共轭类，屏幕半转就会互换上述正负系数。有理洛伦兹助推还能把非零零旋转共轭到一列趋向恒等变换的矩阵。因此，任何连续的共轭不变标量在这一族闭路上都读取平直值。标定观察者的单位时钟向量 $T$ 和有向屏幕轴 $X$ 后，$g(X,(H-I)T)$ 才记录这一方向的有符号分量。这里 $H$ 是同一基点的闭路输运。候选边规则还须在两个端点独立换框时保持协变。 [带标架的闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/14ce1d41e7a9b8e83a7eb87d82bec1043808bd4b/experiments/quantum-geometry/world-operator-holonomy-markings)。
