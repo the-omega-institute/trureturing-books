@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7e24666ff5e8da8989a3a9cb4dce6d3963f3a19c",
-  "pinned_at": "2026-12-07T05:52:37Z",
+  "commit": "5adbd2f27a3a1f8a4ed3bbca09db94a679751f73",
+  "pinned_at": "2026-12-07T06:46:09Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1870,6 +1870,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient.endpoint_gap_quotient_unique": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingEndpointQuotient.endpoint_gap_quotient_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:d5f59a70750679f1fb50e27b3971b77ed84c257c942657e0eae3c70831869735",
+      "line": 456,
+      "signature": "theorem endpoint_gap_quotient_unique : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic",
@@ -1961,7 +1974,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.endpoint_coefficient_69_fails",
       "kind": "theorem",
-      "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
+      "statement_id": "sha256:6521cd9bb7a3fadc4b2927dd8022a2a8eeb76fa93116ca1c9e1e4a7b4d47ba5a",
       "line": 656,
       "signature": "theorem endpoint_coefficient_69_fails : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -1974,7 +1987,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
+      "statement_id": "sha256:6521cd9bb7a3fadc4b2927dd8022a2a8eeb76fa93116ca1c9e1e4a7b4d47ba5a",
       "line": 244,
       "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -1987,7 +2000,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_design_uniform_quadratic_gap",
       "kind": "theorem",
-      "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
+      "statement_id": "sha256:6521cd9bb7a3fadc4b2927dd8022a2a8eeb76fa93116ca1c9e1e4a7b4d47ba5a",
       "line": 641,
       "signature": "theorem three_design_uniform_quadratic_gap {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
