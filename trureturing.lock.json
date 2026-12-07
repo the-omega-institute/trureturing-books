@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a264eaaf2bfd0b7705bbe53d141443415a314ae3",
-  "pinned_at": "2026-12-07T20:52:20Z",
+  "commit": "6e07cba0b5af97c331c16e9d5010839ab5b66af6",
+  "pinned_at": "2026-12-07T21:37:33Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20337,6 +20337,19 @@
       "statement_id": "sha256:c510158708671001ef1d06c047ef7e395853bf71ba09f68af8d56bba94c8befd",
       "line": 281,
       "signature": "theorem fixed_readout_sharp (δ : ℝ) (hδ : 0 ≤ δ) : let largest",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingTriangleReadout.sharp_single_readout": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingTriangleReadout",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingTriangleReadout.sharp_single_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:f6e71fddf8bb9968f73a8faae50c3199f37edf5585eae309cc1ec7cae7b64c47",
+      "line": 392,
+      "signature": "theorem sharp_single_readout (δ η : ℝ) (hδ : 0 ≤ δ) (hη : 0 ≤ η) (k : Fin 6) : let largest",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
