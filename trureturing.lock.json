@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6e07cba0b5af97c331c16e9d5010839ab5b66af6",
-  "pinned_at": "2026-12-07T22:28:52Z",
+  "commit": "a9df38d19d783b56b1d34bfe5b574f73ca22fee5",
+  "pinned_at": "2026-12-07T23:05:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1922,6 +1922,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingGlobalGapMinimum.gap_strictly_minimized_at_unit_scale": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingGlobalGapMinimum",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingGlobalGapMinimum.gap_strictly_minimized_at_unit_scale",
+      "kind": "theorem",
+      "statement_id": "sha256:7c7b4347eac727a73b7bba43f423b57f83f319a73d226380d85ad5d64091119f",
+      "line": 198,
+      "signature": "theorem gap_strictly_minimized_at_unit_scale : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingGlobalGapMinimum.sharp_uniform_three_design_quadratic_gap": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingGlobalGapMinimum",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingGlobalGapMinimum.sharp_uniform_three_design_quadratic_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:7c7b4347eac727a73b7bba43f423b57f83f319a73d226380d85ad5d64091119f",
+      "line": 220,
+      "signature": "theorem sharp_uniform_three_design_quadratic_gap : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingIntermediateGapComparison.gap_strictAntiOn_from_three_quarters": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingIntermediateGapComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingIntermediateGapComparison.gap_strictAntiOn_from_three_quarters",
@@ -1972,7 +1998,7 @@
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered",
       "kind": "theorem",
       "statement_id": "sha256:c38a990828e2bdcf35ded3c92e07d42abcd3a1a376fa12dabe8513dc80c9a173",
-      "line": 146,
+      "line": 135,
       "signature": "theorem three_anchored_optima_strictly_ordered {s t : ℝ} (hs : 0 < s) (hst : s < t) (ht : t ≤ 1) {z w : ℝ × ℝ} (hz : 0 < z.1 ∧ z.1 < z.2 ∧ z.2 ≤ 1) (hw : 0 < w.1 ∧ w.1 < w.2 ∧ w.2 ≤ 1) : let costS (p : ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
@@ -2037,8 +2063,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.endpoint_coefficient_69_fails",
       "kind": "theorem",
-      "statement_id": "sha256:0477473e6537f546654307233b21c67eecc8ef2c4cdaf57acd05eaa0571d3213",
-      "line": 667,
+      "statement_id": "sha256:7b5998898b0cb50204b5bff3294de5f13ff3e715d5df759513c50aeee4d243a3",
+      "line": 676,
       "signature": "theorem endpoint_coefficient_69_fails : let cost (z : ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
@@ -2050,7 +2076,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:0477473e6537f546654307233b21c67eecc8ef2c4cdaf57acd05eaa0571d3213",
+      "statement_id": "sha256:7b5998898b0cb50204b5bff3294de5f13ff3e715d5df759513c50aeee4d243a3",
       "line": 244,
       "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -2063,8 +2089,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_design_scale_dependent_quadratic_gap",
       "kind": "theorem",
-      "statement_id": "sha256:0477473e6537f546654307233b21c67eecc8ef2c4cdaf57acd05eaa0571d3213",
-      "line": 877,
+      "statement_id": "sha256:7b5998898b0cb50204b5bff3294de5f13ff3e715d5df759513c50aeee4d243a3",
+      "line": 886,
       "signature": "theorem three_design_scale_dependent_quadratic_gap {t : ℝ} (ht : t ∈ Ioc 0 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
