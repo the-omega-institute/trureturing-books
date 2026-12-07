@@ -51,7 +51,7 @@ $$
 \mathfrak R_X(R,\theta,d,\xi)
 \asymp d\min\left\{1,\frac{\sqrt{WE/L}}{B}\right\}.
 $$
-常数依赖固定带及固定谱，对宽度间距、目标间距、合法 $d$、平面夹角和所有 $\xi\ge0$ 一致。节点可依赖已知谱和目标位置，并可随 $X$ 任意接近。$E=0$ 时精确恢复。这是预先声明的双宽度结果，带只在端点接触 $1$ 时的最优自适应恢复量级仍开放。
+常数依赖固定带及固定谱，对宽度间距、目标间距、合法 $d$、平面夹角和所有 $\xi\ge0$ 一致。节点可依赖已知谱和目标位置，并可随 $X$ 任意接近。$E=0$ 时精确恢复。这是预先声明的双宽度结果，带与 $1$ 接触时对每个噪声半径的尖锐自适应风险公式仍开放。
 
 ## 任意间距的证明 {#ou-native-two-width-proof}
 
@@ -269,4 +269,102 @@ d\min\{1,\sqrt{E\min\{1,g\log X\}}/B\},&K=[r_-,1].
 $$
 当 $g\log X\to0$ 时，左侧设计的 $W_R/L$ 系数相对右侧趋于零，平方根噪声系数改善因子为 $\sqrt{g\log X}$ 的量级。风险保留半径 $d$ 的上限。对 $E>0$ 且 $E/B^2=O(1)$ 的噪声序列，左侧风险与右侧风险之比趋于零。更一般地，$E g\log X/B^2\to0$ 仍保证严格的风险阶改善。达到 $E\min\{1,g\log X\}\gtrsim B^2$ 后，两侧风险均为 $d$ 的量级。
 
-端点公式的设计取决于有限尺度的 $G_X$。其极限 $G$ 的极小点恰在 $1$，两阶微分的计数项决定有限尺度极小点落在左侧及其位移。这里完成的是预先声明的双宽度最优阶。带只在端点接触 $1$ 时，允许第二宽度依赖第一条带噪声记录的最优自适应恢复，仍为开放问题。
+端点公式的设计取决于有限尺度的 $G_X$。其极限 $G$ 的极小点恰在 $1$，两阶微分的计数项决定有限尺度极小点落在左侧及其位移。这里完成的是预先声明的双宽度最优阶。带与 $1$ 接触时对全部噪声半径的完整自适应风险仍为开放问题。
+
+## 有利端点带内的两次查询自适应分离 {#ou-native-two-width-endpoint-adaptive}
+
+上面的预先声明公式适用于每个噪声半径。下面在一个半径上给出自适应上界。设 $G_X$ 的局部极小点位于带内，距端点的距离为 $\delta>0$。假设
+$$
+\delta\longrightarrow0,\qquad g/\delta\longrightarrow0,\qquad B/\delta^2=O(1).
+$$
+取已知噪声半径
+$$
+E=\frac{gB^2}{\delta^2},\qquad \xi=s_\theta E.
+$$
+这属于同一允许噪声族，因为双平面模型及预先声明定理允许所有 $E=\xi/s_\theta\ge0$。记 $\mathfrak R_X^{\mathrm{ad},2}(E)$ 为在已知 $X$ 和 $E$ 时至多两次自适应成对查询的确定性恢复误差，则
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E)\lesssim d\,\frac g\delta,\qquad
+\inf_R\mathfrak R_X(R,\theta,d,\xi)\asymp d\min\left\{1,\frac g{\delta^{3/2}}\right\}.
+$$
+自适应上界与最优预先声明风险之比趋于零，包括后者达到 $d$ 的截断情形。
+
+记 $r_1=1$ 及 $\Phi_X(s)=G_X(1+\sigma s)$。取充分大的固定 $M$，端点证明中的曲率界给出，当 $L\in[\delta,M\delta]$ 时
+$$
+\Phi_X(\delta)-\Phi_X(0)\le-\frac c2\delta^2,\qquad
+\Phi_X(M\delta)-\Phi_X(0)\ge\left(-CM+\frac c2M^2\right)\delta^2.
+$$
+令 $r_2=1+\sigma L$。拉格朗日恒等式为
+$$
+h(-m_X)=\frac{(1+m_X)(r_2+m_X)}{r_2-1}\bigl[G_X(1)-G_X(r_2)\bigr].
+$$
+所以 $h(-m_X)$ 在 $L$ 区间两端符号相反，且绝对值至少为 $c'\delta$。取满足 $w_*=1$ 的目标 $y_*$。仿射导数界给出 $h(-y_*)=h(-m_X)+O(g)$，故 $h(-y_*)$ 的值域包含 $[-\varepsilon\delta,\varepsilon\delta]$。特别地，有一个选择满足 $h(-m_X)=0$，从而 $W=\mathcal L_X(h)\asymp g$。这个调谐族中的每个选择都满足 $L\asymp\delta$。
+
+估计时令
+$$
+\ell(r)=H_X(r_2)\frac{r-1}{r_2-1}.
+$$
+于是 $\ell(1)=0$、$\ell(r_2)=H_X(r_2)$、$\ell(-y_i)$ 的符号为 $-\sigma$，且 $\mathcal L_X(\ell)\asymp1/\delta$。双平面左逆及除以 $H_X$ 后，在两个查询宽度恢复的归一化向量误差为 $O(E)$。对同一记录相容的每个合法拟合，写成
+$$
+q=2Bp=ch+t\ell,\qquad
+\frac{Y(1)}{H_X(1)}=n+cm,\qquad
+\frac{Y(r_2)}{H_X(r_2)}-\frac{Y(1)}{H_X(1)}=tm.
+$$
+在两个负目标处作仿射外推得 $\|q\|_{\infty,K}\lesssim B/g$。调谐设计和上面的物理合法性比较给出 $B/g\lesssim X^{-1/2}$，所以拟合中的所有归一化向量一致有界。由第一次有噪声向量定义
+$$
+A=\sqrt{\bigl(\|\widetilde Z_1\|^2-1\bigr)_+}.
+$$
+对每个相容拟合都有
+$$
+|A^2-c^2|\le CE,\qquad \bigl||t|-|t'|\bigr|\le CE.
+$$
+
+取 $T=C_0B/\delta$，其中 $C_0$ 足够大。由于 $\sqrt E=\sqrt g\,B/\delta\ll T$，分两种情形。若 $A\le T$，选择满足 $h(-m_X)=0$ 的中点调谐宽度，并将所有拟合取向为 $t\ge0$。此时 $|c|,|c'|\lesssim T$，且
+$$
+\mathcal L_X(q-q')\lesssim gT+\frac E\delta.
+$$
+若 $A>T$，将所有拟合取向为 $c>0$。试探估计给出 $c/A\in[1/2,2]$ 和 $|c-c'|\lesssim E/A$。选择 $r_2$ 使
+$$
+h(-y_*)=\sigma\kappa\frac BA,\qquad \kappa\ge8.
+$$
+由于 $B/A<\delta/C_0$，这个选择可行。相同的有限目标约束对每个相容拟合都成立
+$$
+|q(-y_*)|\le2B.
+$$
+因为 $ch(-y_*)$ 的符号为 $\sigma$ 且绝对值至少为 $\kappa B/2>2B$，而 $\ell(-y_*)$ 的符号为 $-\sigma$，这个共同约束迫使每个拟合都有 $t>0$。所以
+$$
+\mathcal L_X(q-q')\lesssim \frac E\delta+\frac{BE}{A^2}+\frac{gE}{A}.
+$$
+在两种情形中，第二种使用 $A>T$，再代入所选 $E$，得到
+$$
+\mathcal L_X(q-q')\lesssim\frac E\delta+\frac{gB}{\delta}.
+$$
+带符号留数映射把它转为至多
+$$
+C\,d\left(\frac{E}{B\delta}+\frac g\delta\right)=O\left(d\,\frac g\delta\right)
+$$
+的偏移误差，其中使用了 $B/\delta^2=O(1)$。真实模型可行，所以合法拟合存在。
+
+在同一半径处，预先声明端点公式及 $g/\delta\to0$ 给出
+$$
+d\min\left\{1,\frac{\sqrt{E(g/\delta)}}B\right\}=d\min\left\{1,\frac g{\delta^{3/2}}\right\}.
+$$
+因此
+$$
+\frac{\mathfrak R_X^{\mathrm{ad},2}(E)}{\inf_R\mathfrak R_X(R,\theta,d,\xi)}\lesssim
+\frac{g/\delta}{\min\{1,g/\delta^{3/2}\}}=
+\begin{cases}
+\sqrt\delta,&g/\delta^{3/2}\le1,\\
+g/\delta,&g/\delta^{3/2}\ge1,
+\end{cases}
+$$
+在未饱和及饱和两种情形下都趋于零。
+
+对左侧带中的实际 zeta 谱，取中点尺度 $X=(x_1+x_2)/2$，两阶微分修正给出
+$$
+\delta=1-r_*\asymp\frac1{\log X}+g^2.
+$$
+沿着每个满足 $g\log X\to0$ 的聚并序列，有 $\delta\sim4/\log X$ 且 $g/\delta\to0$。调谐设计的物理比较给出 $B/g\lesssim X^{-1/2}$，所以
+$$
+\frac B{\delta^2}=\frac Bg\,\frac g{\delta^2}\longrightarrow0.
+$$
+同时 $E/B=gB/\delta^2=O(g)\to0$，所以所选半径属于同一允许噪声族的小噪声部分。本节证明的是这些半径上的上界分离，不给出端点带所有噪声半径的尖锐自适应风险公式。
