@@ -426,7 +426,7 @@ $$
 $$
 \mathfrak R_X^{\mathrm{ad}}\gtrsim d\max\left\{\min\left(\Delta,\frac{\sqrt{\Delta E}}B\right),\min\left(1,\frac EB\right)\right\}.
 $$
-因此固定模型常数下，低噪声范围尖锐，$E\ge C_0 B$ 时已有 $\Theta(d)$ 的饱和量级。中间噪声范围及偶数 $k$ 的带只在端点接触 $1$ 时的自适应尖锐量级仍是开放问题。
+因此固定模型常数下，低噪声范围尖锐，$E\ge C_0 B$ 时已有 $\Theta(d)$ 的饱和量级。下面的双目标结果解决 $1\in\operatorname{int}K$ 时的全部噪声半径。偶数 $k\ge4$ 的中间噪声尖锐自适应量级，以及偶数 $k$ 的带只在端点接触 $1$ 的情形，仍是开放问题。
 
 这些恢复结论和下面的积分恒等式是书面证明。实际 zeta 谱的输入沿用前文的[实轴预解式渐近式](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale)及本页的紧化 Stieltjes 极限。书中冻结的经典 RH [@thm-ou-ch03-imported-rh] 用于将完整非平凡零点谱识别为临界线上的实纵坐标，实轴渐近式和下述奇偶性计算仍需各自的解析论证。
 
@@ -572,3 +572,118 @@ $$
 Y_1(r)-Y_0(r)=-2B_X\eta\sin\alpha\,e.
 $$
 由 $\|P_\ell e\|\le s_\theta$ 及 $M_X$ 的正下界，真实条件平面差为 $O(s_\theta B_X^2\eta^2)$。取 $c$ 足够小，固定记录在两模型下都落入允许的噪声球。偏移向量的差和和的最大范数分别为 $d\lambda W_R$ 和 $d\eta$，所以模去整体符号后的距离是 $d\min(\lambda W_R,\eta)\asymp d\eta$。这给出所有至多 $k$ 次确定性自适应查询的下界，固定分离的 $k$ 宽度设计给出匹配上界。
+
+### 两个聚并目标在全部噪声半径下的尖锐恢复
+
+当 $k=2$ 且 $1\in\operatorname{int}K$ 时，至多两次自适应成对宽度查询的尖锐确定性极小极大误差为
+$$
+\mathfrak R_X^{\mathrm{ad}}\asymp
+d\min\left\{1,\max\left\{\frac EB,
+\min\left(\frac{\sqrt{gE}}B,\left(\frac{g^2E}{B^2}\right)^{1/3}\right)\right\}\right\},
+\qquad E=\xi/s_\theta\ge0.
+$$
+其中 $g=y_2-y_1>0$、$B=B_X>0$。这是同一共享正交标架模型及合法半径 $d$ 偏移盒上的书面结果。对充分大的 $X$，其常数按上文一致，包括对 $d,g,\theta,E$ 一致。$E=0$ 时可精确恢复。平方根项和立方根项在 $E=gB^2$ 相交，饱和点为 $E_{\mathrm{cap}}=\min(B,B^2/g^2)$。若 $E=g\sqrt B$ 位于饱和点之前，立方根项与线性项在那里相交。
+
+先列出证明使用的有限尺度事实。两个权重满足 $w_i\asymp1$ 和 $\max_iw_i=1$。任意互异宽度对都有 $cg\le W_R\le C$，其仿射插值多项式 $h_R$ 的导数一致有界，即使宽度任意接近。中点设计满足 $W_R\asymp g$。将物理合法性比较用于该设计，得 $B/g\lesssim X^{-1/2}=o(1)$。此外 $H_X$ 和 $M_X$ 在 $K$ 上有一致的正下界及上界。
+
+固定内部的 $a<1$，使其倒数也在内部。前面的调谐论证给出 $1/a$ 附近一段固定闭区间，其内所有第二宽度 $b>a$ 都与 $a$ 保持固定分离。取精确有限尺度中满足 $w_*=1$ 的目标 $y_*$，连续函数 $b\mapsto h_{a,b}(-y_*)$ 在区间两端的值异号，且绝对值有固定正下界。这来自其一致趋于 $F(a,b)$ 及倒数根处的严格负导数。因此其值域包含某个固定的 $[-\varepsilon,\varepsilon]$，其中 $\varepsilon>0$。同一区间也允许精确中点消去。对其中任意 $b$，记
+$$
+h=h_{a,b},\qquad
+\ell(r)=\frac{H_X(b)(r-a)}{b-a},\qquad
+q(r)=2Bp(r)=c h(r)+t\ell(r).
+$$
+于是 $\ell(a)=0$、$\ell(b)=H_X(b)$，且一致有 $-C\le\ell(-y_i)\le-c_1<0$。合法性给出 $\mathcal L_X(q)\le2B$。由 $w_i\asymp1$，在两个负目标处插值得 $\|q\|_{\infty,K}\le CB/g=o(1)$，故对这些固定分离的正宽度，$c,t$ 一致有界。
+
+在 $0<E\le E_{\mathrm{cap}}\le B=o(1)$ 下证明上界时，先用前面的双投影左逆恢复全向量，再在各节点除以 $H_X$，误差为 $O(E)$。第一次在 $a$ 查询，从恢复的归一化向量 $\widetilde Z_a$ 构造先导量
+$$
+A=\sqrt{\max(0,\|\widetilde Z_a\|^2-1)}.
+$$
+第二次查询后，在紧的合法模型类上极小化最大的平面读数偏差。真实模型在偏差 $\xi$ 下可行。因此真实模型及偏差至多为 $\xi$ 的每个合法拟合均满足
+$$
+Z_a=n+cm,\qquad Z_b=n+(c+t)m,\qquad
+|c^2-A^2|\le CE,\qquad
+\bigl||t|-|t'|\bigr|\le CE.
+$$
+撇号表示任意另一个拟合。第一个不等式使用 $\|n+cm\|^2=1+c^2$ 和合法均值的有界性。第二个来自 $Z_b-Z_a=tm$ 及反三角不等式。这些估计覆盖所有拟合，不要求其标架一致。
+
+当 $0\le E\le gB^2$ 时，使用固定中点设计及已证平方根上界。现在设 $gB^2\le E\le E_{\mathrm{cap}}$，并令
+$$
+T=L(BE/g)^{1/3}.
+$$
+取固定常数 $L$ 足够大。由 $E\ge gB^2$ 和 $E\le B^2/g^2$，有 $T\ge L\max(B,\sqrt E)$。若 $A\le T$，采用中点调谐，并用共同符号变换 $(q,m)\mapsto(-q,-m)$ 将每个拟合定向为 $t\ge0$。于是 $|c|\le CT$、$|t-t'|\le CE$，且
+$$
+\mathcal L_X(q-q')\le C(gT+E).
+$$
+此定向也覆盖 $t=0$。
+
+若 $A>T$，将每个拟合定向为 $c>0$。当 $L$ 足够大时，先导量不等式给出 $c/A\in[1/2,2]$ 和 $|c-c'|\le CE/A$。选择第二宽度，使
+$$
+h(-y_*)=\kappa B/A,
+$$
+其中固定 $\kappa\ge8$。因 $B/A<1/L$，同一区间内可以达到此值。在这个精确目标处，$ch(-y_*)\ge\kappa B/2>2B$ 且 $|q(-y_*)|\le2B$，所以 $\ell(-y_*)<0$ 迫使每个拟合都有 $t>0$。残差不等式因此在与 $c>0$ 相同的定向下给出 $|t-t'|\le CE$。导数界给出 $W_R\le C(B/A+g)$，故
+$$
+\mathcal L_X(q-q')\le C\left(E+\frac{BE}{A^2}+\frac{gE}{A}\right)
+\le C(E+gT).
+$$
+这里 $BE/T^2=gT/L^3$，且 $E/A\le E/T\le T$。在两个分支中，带符号留数公式都将此界转为模去一个共同符号后的偏移误差 $Cd(E+gT)/B$。不等式 $\sqrt{gE}/B\le(g^2E/B^2)^{1/3}$ 当且仅当 $E\le gB^2$。在此范围，充分大的 $X$ 还满足 $E/B\le\sqrt{gE}/B$。在中间范围，$(E+gT)/B$ 与线性项和立方根项的最大值同阶，且两项在 $E_{\mathrm{cap}}$ 之前均不超过一。当 $E\ge E_{\mathrm{cap}}$ 时输出零，便得到全部噪声半径下的所述上界。
+
+证明下界时，已有低噪声自适应结果结合 $\Delta_w\asymp g$，给出截至 $gB^2$ 某个固定倍数的 $d\sqrt{gE}/B$ 下界。利用噪声类的单调性，此量级跨过固定倍数的过渡区间而延伸到 $E=gB^2$。此前的 $d\min(1,E/B)$ 下界允许任意多次自适应查询。因此只需在
+$$
+gB^2\le E\le E_{\mathrm{cap}}
+$$
+证明立方根下界。在固定策略之前，取充分小的正常数 $\alpha,\eta$，并令
+$$
+a_0=\alpha(BE/g)^{1/3},\qquad z=ga_0,\qquad Q(c)=\sqrt{1+c^2}.
+$$
+于是 $\alpha B\le a_0\le\alpha B/g=o(1)$ 且 $z\le\alpha B$。取满足 $\|P_\ell e\|\le s_\theta$ 的最弱单位方向 $e$，以及单位向量 $f\perp e$。第一次查询 $r_1$ 时，返回 $Q(a_0)H_X(r_1)e/M_X(r_1)$ 的两个平面投影。此回答在第二宽度选定前已固定。策略选定第二宽度后，如有必要，将已查询的互异宽度补成两个互异节点 $R$。若在一次查询后停止，就取 $r_1$ 和任意另一合法节点。令
+$$
+h=I_RH_X,\qquad W=\mathcal L_X(h),\qquad \ell(r)=r-r_1,\qquad
+n(c)=\frac{e-cf}{Q(c)},\qquad m(c)=\frac{ce+f}{Q(c)}.
+$$
+这些正交单位标架在整个宽度带上固定，且 $\mathcal L_X(\ell)\asymp1$、$\|\ell\|_{\infty,K}\le C$。若策略不发出查询，零偏移与任一范数为 $d$ 的合法偏移向量产生相同空记录，已给出更强的下界。
+
+若 $a_0W\le B$，取标架参数为 $c=\pm a_0$ 的两个模型，并令
+$$
+q_\pm=\pm a_0h+t\ell,\qquad t=\eta z>0.
+$$
+两个模型使用同一个系数 $t$。由 $\mathcal L_X(q_\pm)\le B+C\eta z\le2B$，两模型均合法。已选节点处乘因子后的全均值为
+$$
+Y_\pm=Q(a_0)H_Xe+\frac{t\ell}{Q(a_0)}f
+\pm\frac{a_0t\ell}{Q(a_0)}e.
+$$
+因 $\ell(r_1)=0$，第一次回答在两模型下都精确。第二节点返回两模型的中点，误差仅沿最弱方向，投影前大小至多为 $Ca_0t$。由
+$$
+\frac{a_0z}{E}=\frac{\alpha^3B}{a_0}\le\alpha^2,
+$$
+除以 $M_X$ 并投影后，误差落在噪声半径 $\xi$ 内。由 $q_+,q_-$ 的差和和，模去共同符号后的偏移距离为
+$$
+\frac dB\min\{a_0W,t\mathcal L_X(\ell)\}\ge c_2 dz/B,
+$$
+其中使用了 $W\ge cg$。
+
+若 $a_0W>B$，则 $W>g/\alpha$。在满足 $w_*=1$ 的有限尺度目标处，记 $h_*=h(-y_*)$、$\ell_*=\ell(-y_*)$。仿射函数的统一导数界给出 $|h_*|\ge W-Cg\ge W/2$，其中取 $\alpha$ 足够小。令
+$$
+t_0=-a_0h_*/\ell_*,\qquad \delta=\eta z/W,\qquad
+q_c=c h+t_0\frac{Q(c)}{Q(a_0)}\ell,
+\qquad c\in\{a_0,a_0+\delta\}.
+$$
+每个模型使用标架 $(n(c),m(c))$。这里 $|t_0|\le Ca_0W$、$\delta/a_0=\eta g/W<\eta\alpha$ 且 $a_0=o(1)$。多项式 $q_{a_0}$ 在 $-y_*$ 为零，导数为 $O(a_0)$，故 $\mathcal L_X(q_{a_0})\le Cz$。又由 $|Q(a_0+\delta)-Q(a_0)|\le Ca_0\delta$，得 $\mathcal L_X(q_{a_0+\delta}-q_{a_0})\le CW\delta$。取固定常数充分小，两模型都合法。在同一目标处，
+$$
+q_{a_0+\delta}(-y_*)
+=h_*\left[\delta-a_0\left(\frac{Q(a_0+\delta)}{Q(a_0)}-1\right)\right],
+\qquad |q_{a_0+\delta}(-y_*)|\ge c_3\eta z.
+$$
+由于 $q_{a_0}(-y_*)=0$，两模型的和与差在该目标处都有这个下界。因此模去一个共同符号后的偏移距离至少为 $c_4 dz/B$。
+
+在每个已选节点，直接展开得
+$$
+Y_c=\left[Q(c)H_X+\frac{ct_0\ell}{Q(a_0)}\right]e
++\frac{t_0\ell}{Q(a_0)}f.
+$$
+两个均值只在 $e$ 方向不同，差至多为 $Ca_0\delta$。第一次查询处，$c=a_0$ 的模型精确给出此前已发出的回答。另一个模型的完整首次偏差，以及第二节点中点回答的半偏差，满足
+$$
+\frac{a_0\delta}{E}=\frac{\eta\alpha^3B}{a_0W}<\eta\alpha^3.
+$$
+投影并除以 $M_X$ 后，两个回答因而都合法。若第二宽度重复 $r_1$，再次返回首次回答。若在一次回答后停止，则无须补发回答。这些规则适用于两个分支，使两个合法模型产生同一完整确定性记录，即使模型是在自适应第二宽度选定后才构造的。任何估计至少在一个模型下有该模符号距离一半的误差，所以在中间范围有 $\mathfrak R_X^{\mathrm{ad}}\gtrsim dz/B\asymp d(g^2E/B^2)^{1/3}$。
+
+当 $E_{\mathrm{cap}}=B$ 时，线性下界为 $d$ 的量级。当 $E_{\mathrm{cap}}=B^2/g^2\le B$ 时，立方根下界为 $d$ 的量级。单调性给出此后的饱和下界。结合低噪声与线性下界，便证明全部 $E\ge0$ 的公式。整个论证使用 $1\in\operatorname{int}K$ 及两个目标。

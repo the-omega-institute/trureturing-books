@@ -795,6 +795,78 @@ To check attainment at these parameters, the signed-entry list reduces the compa
 
 Every rational quaternion has a rational rotation matrix, so its reduced ratio $r=c/d$ is rational. The rational root test excludes any rational root of the quartic in $(1/2,1)$. For approximation, rationals $x,y$ can approach the two preparation half-angle tangents independently. The ray $[x-y:1+xy:1-xy:x+y]$ stays at half weight and gives the required rotation at these tangents. Rational half-angle tangents for the analyzer also give rational readings on rational inputs. For example, $(x,y,z)=(73486000065575,53974726557819,29891446779026)/10^{14}$ gives a gap strictly larger than $\lambda$ by direct rational evaluation.
 
+## Signed readouts from the jump at prime 2 {#ou-prime-two-window-signed-readout}
+
+`MODEL / ARGUED` Use the frozen classical RH input and the full centered Poisson mean $F_\eta$ at width $\eta=1/2$, counting both signs of the zero ordinates with analytic multiplicity. Put $c=\log 2$, $h=1/64$ and $r=h/2$. The slope jump at prime 2 is $J=(\eta/Z)\log 2/\sqrt2$, where $Z$ is the full spectral normalization. The probe reads the unknown coordinate of a normalized quaternion amplitude using two settings with fixed signed shifts $\pm r$. All readings in a group share an unrecorded offset $|u|\le r$ and an unknown positive gain $g\ge g_{\min}>0$. Each set of four samples may have its own common additive baseline. [Frozen RH input and distributional explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+Define
+
+$$
+Q_hF(s)=F(s-h)-2\cosh(\eta h)F(s)+F(s+h),\qquad
+H(v)=Q_hF_\eta(c-h+v)-Q_hF_\eta(c+h+v).
+$$
+
+The middle sample cancels, so $H$ takes four values. It annihilates constants and both homogeneous terms $e^{\pm\eta s}$. With three distinct positions, a linear combination annihilating all three modes must be zero. Multiplying the columns by their corresponding $e^{\eta s}$ gives a Vandermonde matrix for polynomials of degree at most two.
+
+For $|v|\le h$, the two windows lie inside $[c-3h,c+3h]\subset(0,\log3)$ and contain only the prime-power position $\log2$. Use the explicit-formula weight $W_h(x)=\sinh(\eta(h-|x|))/\eta$ supported on $[-h,h]$. For $v>0$ the left prime term is $JW_h(h-v)$ and the right term is zero. For $v<0$ the right prime term is $JW_h(h+v)$ and the left term is zero. It follows that
+
+$$
+H(v)=J\,\frac{\sinh(\eta v)}{\eta}+R(v),\qquad
+R(v)=\frac{\eta}{Z}\int_{-h}^{h}W_h(x)[B(c+h+v+x)-B(c-h+v+x)]\,dx,
+$$
+
+where $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$. Throughout the interval, $0<s<1$ and $e^{-2s}\le e^{6h}/4<3/10$. Differentiate the series $\sum_{k\ge0}e^{-(2k+1/2)s}$ twice and sum the geometric bound $\sum_{k\ge0}(2k+1/2)^2(3/10)^k$ to get $|B''|<8$. Therefore
+
+$$
+|R'(v)|\le\frac{\eta}{Z}\,(2h)\,8\int W_h
+=\frac{32h(\cosh(\eta h)-1)}{Z\eta}<\frac{J}{1000}.
+$$
+
+The last inequality follows from $\log 2/\sqrt2>2/5$ and $\cosh t-1\le t^2/[2(1-t^2)]$. Thus $H$ increases strictly, $D(u,d)=H(u+d)-H(u-d)$ has the sign of $d$, and $|D(u,d)|\ge2J(1-1/1000)|d|$. Each difference uses eight means. A sample error of at most $\epsilon$ gives an absolute difference error of at most $K\epsilon$, where $K=4+8\cosh(\eta h)<13$.
+
+### A controlled probe for a Hopf coordinate
+
+For a unit imaginary analyzer $n$, let $A_nq=-nqi$ on the real quaternion space of unit inputs $q$. This is a symmetric involution. Left multiplication by $n$ and right multiplication by $i$ are orthogonal, commute and each square to $-I$. The expectation of $A_n$ in the normalized quaternion amplitude is
+$$
+y=\langle q,A_nq\rangle=\langle n,qi\bar q\rangle .
+$$
+Use the complexification of this four-dimensional space as the state register and sample the signed ordinate $\Gamma$ independently of the prepared state. In a Hadamard test, one branch of the ancilla superposition applies $e^{i\Gamma s}e^{\pm i\Gamma r A_n}$ and the other applies the identity, so the scalar phase acts relative to the ancilla reference branch. The mean of the ancilla's $X$ observation is the real part of the state expectation of that unitary. Since $A_n^2=I$, the two means averaged over the ordinates are
+$$
+F_\pm(s)=\frac{1\pm y}{2}\,F_\eta(s+r)+\frac{1\mp y}{2}\,F_\eta(s-r).
+$$
+The two shifts are fixed by the two eigenvalues of $A_n$. The measurement couples to the state without a prior value for its unknown Hopf coordinate.
+
+Apply the four-point contrast to each mean with the same unknown offset $|u|\le r$. Subtraction gives exactly $yD(u,r)$. A reference in the $+1$ eigenspace gives $D(u,r)$ with the same apparatus and offset. Dividing cancels the common gain, the common offset dependence and the entire smooth contribution to the ratio. In a bilateral native word acting by $Gq=Uq\bar V$, both controlled exponentials transport by the same conjugation. In the input register, the conjugated analyzer is
+$$
+G^{-1}A_nG(q)=-(\bar U nU)\,q\,(\bar V iV).
+$$
+It is again a symmetric involution, so the formula applies to either output click and to the transverse analyzer.
+
+At a right join in the calibrated tangent frame, let $T$ and $e$ be the incoming and outgoing unit tangents. If $Q$ is the incoming spinor with $Qi\bar Q=T$, the unit rotor $V=(1-eT)/\sqrt2$ gives the outgoing spinor $VQ$. Indeed $VT=eV$ follows from $T^2=e^2=-1$, and $eT$ is unit imaginary since the turn is right. Its Hopf vector is exactly $e$. This prescription transports under proper rotations by the spin action. It uses a preparation coupled to the actual turn plane. For the calibrated angular normal $n$, the two departures give $y=\pm\gamma$. If clock inversion guarantees $\gamma\ge\gamma_*>0$, the sign is determined by the eight samples whenever $K\epsilon<2g_{\min}J(1-1/1000)r\gamma_*$. An angular reflection sends the oriented normal to the negative of its reflected vector, so it reverses every sign at once. Fixing the first turn as the orientation reference gives all later relative turn signs.
+
+### One reference difference for the 64-gate record
+
+Use the same gain and offset for the three observed coordinates and the reference. In each four-sample set the additive baseline cancels, and the error in every eight-sample difference is at most $K\epsilon$. The ideal reference after amplification is $a=gD(u,r)\ge 2g_{\min}Jr(1-1/1000)$. The ratio differs from $y$ by at most $2K\epsilon/(a-K\epsilon)$ when the denominator is positive. For $\epsilon\le g_{\min}Jr/128$, this is below $1/8$. The rational preparation of the preceding section gives all 64 records a minimum maximum-norm separation greater than $1/4$, so nearest-record decoding is unique.
+
+The measured positive reference difference itself gives a criterion. At a value of at least $16K\epsilon$ with $\epsilon>0$, the ratio error is at most $1/8$. Uniform recovery at fixed positive absolute error needs some gain control, since sufficiently small gain sends the raw readings of any two gates into intersecting error cubes.
+
+With a common finite spectral cutoff the same exact ratio identity holds before detector error. Under full normalization the reference changes by at most $K\tau_T$, where $\tau_T$ is the omitted spectral mass. For $T\ge10000$, the positive-ordinate bound gives $\tau_T\le (\eta/Z)2L_{10000}< (\eta/Z)0.000266610$. Since $\log2/\sqrt2>7/15$, we obtain $K\tau_T<Jr(1-1/1000)$. The resulting reference is above $Jr(1-1/1000)$, and the ratio error is below $1/8$ at $\epsilon\le g_{\min}Jr/256$. Dividing the truncated spectrum by its remaining mass only increases the reference in this estimate. [Positive-ordinate bound and finite example](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
+
+### The first sufficient zero prefixes
+
+`CERT` The same sample budget $\epsilon/g_{\min}=Jr/256$ first gives uniform ratio error below $1/8$ at 20 conjugate zero pairs with cutoff normalization and at 28 pairs with full normalization. Take $T=78$ and $T=96$, respectively, to realize these complete prefixes. This is the first-prefix criterion for the prescribed ratio over all $|y|\le1$ and offsets $|u|\le r$.
+
+For the $N$ retained positive ordinates, let $S_N=\sum_{j\le N}(\eta^2+\gamma_j^2)^{-1}$. The two mirror shifts of the four-sample cosine stencil give the normalized reference
+
+$$
+D_N(u)=\frac{1}{S_N}\sum_{j\le N} b_j\cos(\gamma_j(c+u)),\qquad
+b_j=\frac{8\sin(\gamma_jr)\sin(\gamma_jh)[\cos(\gamma_jh)-\cosh(\eta h)]}{\eta^2+\gamma_j^2}.
+$$
+
+For full normalization the denominator is $S_\infty=(2+\gamma_{\rm E}-\log(4\pi))/2$. Write $m_N=\min_{|u|\le r}D_N(u)$ for the chosen normalization. When $m_N>0$, the ratio error is at most $1/8$ uniformly exactly when $\epsilon/g_{\min}\le m_N/(17K)$. The earlier ratio bound gives sufficiency. For sharpness take $g=g_{\min}$ at a minimizing offset, $y=1$, and errors $K\epsilon$ on the numerator contrast and $-K\epsilon$ on the reference contrast. Independent sample errors can attain both contrast errors. If the reference error allowance reaches the true reference magnitude, the measured denominator can vanish.
+
+The interval calculation isolates the first 29 positive ordinates in ordered disjoint balls and checks the actual zero counts at 78 and 96. Divide $[-r,r]$ into 4096 cells. For the unnormalized sum, the second derivative has absolute value at most $M_N=\sum_{j\le N}|b_j|\gamma_j^2$. The minimum sampled lower bound minus $M_N(h/4096)^2/8$ bounds the continuous minimum from below by the linear interpolation remainder. The minimum sampled upper bound is an upper bound for the continuous minimum. At 160-bit ball precision these enclosures show the strict threshold at prefixes 20 and 28 and failure of the uniform ratio bound at every earlier nonempty prefix for the respective normalization.
+
 ## A relative error bound at large cutoffs
 
 Choose one distinct visible representative of each of the eight Haar rows and use its empirical conditional mean. Suppose the complete twelve-sign frequencies have relative errors at most $\epsilon\le1/2$. The exact native completion sets for an outer row are $(2\sigma,0,0)$, $(0,0,2)$, and two copies of $(\sigma,\tau,1)$. For an inner row they are two copies of $(\sigma,\tau,1)$, together with $(0,\tau,1)$ and $(0,0,1)$. These identities hold for all eight representatives of each target in each hidden pair.
