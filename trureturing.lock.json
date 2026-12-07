@@ -21593,6 +21593,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rational_pure_sheet_marginal": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rational_pure_sheet_marginal",
+      "kind": "theorem",
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
+      "line": 251,
+      "signature": "theorem rational_pure_sheet_marginal (x z : ℚ) : (∃ f : Index → ℚ, f ≠ 0 ∧ sheetTrace ((∑ i, f i ^ 2)⁻¹ • Matrix.vecMulVec f f) = sheet x z) ↔ ∃ i j k : ℚ, 1 - x ^ 2 - z ^ 2 = i ^ 2 + j ^ 2 + k ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.strict_mixed_pure": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.strict_mixed_pure",

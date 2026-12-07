@@ -714,3 +714,34 @@ $$
 Thus one fixed pair of actual critical-line frequencies works across the first certified patch, the isolated failure, and the entire second patch. The four independent mass splits at each affected terminal of the second patch require four real linear readings when the unsigned Gram law is known.
 
 [Exact quadric and spectral replay](https://github.com/the-omega-institute/trureturing-experiments/blob/765a2e2776db6ce62dec4d2a38b136f5e7cfb2ea/experiments/ch39-omega-research/replay/acute-heap-orbit-second-quadric.py)
+
+## Near-optimal frequencies for orientation recovery
+
+Suppose four opposite-volume pairs have the contact labels $w=-1,-1/2,1/2,1$. With the unsigned Gram law fixed, factor the four nonzero volume magnitudes out of the columns and regard the two expectations of $D e^{i\theta_j w}$ as four real readings of the remaining mass differences. Here $D$ is the oriented volume. The best squared minimum singular value of the resulting unweighted matrix lies in $(1.08849,1.08850)$.
+
+Put $x=\cos(\theta_1/2)$ and $y=\cos(\theta_2/2)$. The orthonormal sum and difference basis for the labels $\pm 1/2,\pm 1$ separates the real Gram matrix into even and odd blocks. Write $u=1-x^2$, $v=1-y^2$, $z=2x^2-1$ and $s=2y^2-1$. The two blocks are
+$$
+E=2\begin{pmatrix}x^2+y^2&xz+ys\\ xz+ys&z^2+s^2\end{pmatrix},
+\qquad
+H=2\begin{pmatrix}u+v&2(xu+yv)\\2(xu+yv)&4(x^2u+y^2v)\end{pmatrix}.
+$$
+The smaller of their two least eigenvalues is the squared gain. At $(x,y)=(-229/20000,154893/200000)$, both blocks shifted by $1.08849 I$ have positive diagonal entries and positive determinants by exact rational arithmetic.
+
+Exchanging $x,y$ preserves the blocks. Simultaneously negating them conjugates both blocks by $\operatorname{diag}(1,-1)$. It suffices to cover $x\ge |y|$. At threshold $b=1.08850$, the outward interval replay bisects the longer side of each box, starting at $[0,1]\times[-1,1]$. It discards a box if it misses $x\ge|y|$ or if a diagonal entry or determinant of either shifted block is strictly negative on the box. It also tests the determinants using
+$$
+\det(E)=4(y-x)^2(1+2xy)^2,\qquad \det(H)=16uv(y-x)^2,
+\qquad \det(M-bI)=\det(M)-b\operatorname{tr}(M)+b^2.
+$$
+All boxes are excluded after 47,647 visits. Any candidate with squared gain at least $b$ would require both shifted blocks to be positive semidefinite.
+
+The witness uses angular targets approximately $3.164493154$ and $1.369854728$. Under the frozen RH input and the same zero-gap estimate, width $w_0\le 1/50000$ gives two scaled ordinate errors at most $G=50w_0$. The perturbation bound $\sqrt5G$ leaves normalized gain greater than $1.041$. The largest angular target is below $3.165$, so $3.165/w_0+50$ is a sufficient ordinate cutoff. On each of the two constant-contact quadrics, multiply the normalized gain by the smallest absolute path volume in the four split classes. The same column bound applies if those volumes vary within the patch.
+
+At width $1/50000$, the two intervals $[648088593,648088594]/4096$ and $[280545230,280545231]/4096$ each have opposite signs of Hardy $Z$ at their endpoints. For any ordinates in these intervals the outward cosine enclosures in the two blocks certify squared normalized gain greater than $1.088497$. In particular actual critical-line ordinates below $158225$ give normalized gain greater than $1.04331$.
+
+### Three frequencies attain the trace bound
+
+With $m$ complex observations the unweighted real Gram matrix has trace $4m$, so its least eigenvalue is at most $m$. For every $m\ge3$, take $\theta_j=(2j-1)\pi/m$ for $1\le j\le m$. The signed half-angle phases $\exp(\pm i\theta_j/2)$ are the $2m$ roots of $z^{2m}=-1$. Their first four power sums vanish. Every difference of distinct labels in the doubled set $\{-2,-1,1,2\}$ has absolute value between one and four. Hence the off-diagonal Gram entries vanish and the gain is exactly $\sqrt m$. Replacing the targets by scaled ordinates within $G$ lowers the gain divided by $\sqrt m$ by at most $\sqrt{5/2}\,G$, since $\sum_w w^2=5/2$.
+
+For $m=3$, attaining the bound forces the first three cosine sums to vanish. With $x_j=\cos(\theta_j/2)$, this gives $\sum_j x_j=\sum_j x_j^3=0$ and $\sum_j x_j^2=3/2$. The identity $\sum_j x_j^3=3x_1x_2x_3$ when their sum is zero forces one cosine to vanish. The other two are $\pm\sqrt3/2$. Therefore the smallest possible largest positive frequency for exact gain $\sqrt3$ is $5\pi/3$, attained at $\pi/3,\pi,5\pi/3$.
+
+[Exact frequency and critical-line replay](https://github.com/the-omega-institute/trureturing-experiments/blob/00f7274fb40878bf15e8a58bf5402e268b3004ff/experiments/ch39-omega-research/replay/acute-heap-orbit-orientation-frequency.py)

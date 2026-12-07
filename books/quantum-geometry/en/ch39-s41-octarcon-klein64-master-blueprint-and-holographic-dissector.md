@@ -856,7 +856,7 @@ A point of the plane is the center $I_8/8$ plus $\bigl(\begin{smallmatrix}Z&X\\X
 
 At a fixed retention factor, the preparation determines which outputs the two-sheet channel can reach exactly. A rational pure state here is a rank-one orthogonal projector with rational entries. A nonzero rational vector generates the projector, and its unit normalization may have irrational amplitudes. For example, an equal, in-phase superposition of the first coordinate on each sheet has projector entries $1/2$ wherever they are nonzero, while its nonzero unit amplitudes are $1/\sqrt{2}$.
 
-::: {.proposition #prop-ch39-klein64-rational-pure-marginal title="Two-sheet marginals of rational pure states" status="written-proof" proof="pf-ch39-klein64-rational-pure-reachability" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.3, rational pure-state preparations" request="https://github.com/the-omega-institute/trureturing-requests/issues/1514"}
+::: {.proposition #prop-ch39-klein64-rational-pure-marginal title="Two-sheet marginals of rational pure states" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rational_pure_sheet_marginal"}
 Write the two-sheet marginal as $S(x,z)=\tfrac12\begin{pmatrix}1+z&x\\x&1-z\end{pmatrix}$. For rational $x,z$, the matrix $S(x,z)$ is the partial trace of a rational pure state if and only if $1-x^2-z^2$ is a sum of three rational squares.
 :::
 
