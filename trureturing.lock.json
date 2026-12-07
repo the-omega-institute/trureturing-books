@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6aff9e113eeefe0ecbf835eaaca54eca7e4bc9fb",
-  "pinned_at": "2026-12-06T23:54:06Z",
+  "commit": "929dbebb41332990fea44e82b8d55a46e6e56a4d",
+  "pinned_at": "2026-12-07T00:22:19Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21550,7 +21550,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.PureMatrix.rank_positive",
       "kind": "theorem",
-      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
       "line": 177,
       "signature": "theorem rank_positive (M : State) (h : M.trace = 1) : 1 ≤ M.rank",
       "axioms": [
@@ -21563,8 +21563,8 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rank_at_most_two_suffices",
       "kind": "theorem",
-      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
-      "line": 341,
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
+      "line": 360,
       "signature": "theorem rank_at_most_two_suffices (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank ≤ 2 ∧ (step r)^[k+1] M = N",
       "axioms": [
         "Classical.choice",
@@ -21576,9 +21576,22 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rank_one_reachability",
       "kind": "theorem",
-      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
-      "line": 265,
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
+      "line": 284,
       "signature": "theorem rank_one_reachability (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ x z : ℚ, (∃ i j l : ℚ, x^2 + z^2 + i^2 + j^2 + l^2 = 1) ∧ N = output (r^(k+1)*x) ((-1:ℚ)^(k+1)*z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rational_pure_sheet_marginal": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rational_pure_sheet_marginal",
+      "kind": "theorem",
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
+      "line": 251,
+      "signature": "theorem rational_pure_sheet_marginal (x z : ℚ) : (∃ f : Index → ℚ, f ≠ 0 ∧ sheetTrace ((∑ i, f i ^ 2)⁻¹ • Matrix.vecMulVec f f) = sheet x z) ↔ ∃ i j k : ℚ, 1 - x ^ 2 - z ^ 2 = i ^ 2 + j ^ 2 + k ^ 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -21589,8 +21602,8 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.strict_mixed_pure",
       "kind": "theorem",
-      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
-      "line": 280,
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
+      "line": 299,
       "signature": "theorem strict_mixed_pure (r : ℚ) (hr : r ≠ 0) (k : ℕ) : let N",
       "axioms": [
         "Classical.choice",
@@ -21602,8 +21615,8 @@
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.zero_retention_segment",
       "kind": "theorem",
-      "statement_id": "sha256:42f5096d7b362e147cb84b696d32dc65b3090f4b2df2ef5533f8f5cc4f4a7efd",
-      "line": 305,
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
+      "line": 324,
       "signature": "theorem zero_retention_segment (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank = 1 ∧ (step 0)^[k+1] M = N) ↔ ∃ Z : ℚ, Z^2 ≤ 1 ∧ N = output 0 Z",
       "axioms": [
         "Classical.choice",
