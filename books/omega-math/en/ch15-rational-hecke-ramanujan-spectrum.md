@@ -127,6 +127,8 @@ The resolvent has a first-order pole, but its residue projection has rank $2$ an
 
 They also identify additional inputs a spectral route to simplicity would need: a **multiplicity-preserving** correspondence between arithmetic zeros and the spectrum, followed by a condition excluding higher-dimensional eigenspaces. For example, if a finite-dimensional self-adjoint operator has a cyclic vector $b$, so that $b,Ab,A^2b,\ldots$ span the space, their projections onto any eigenspace $E_\gamma$ are all $\gamma^kP_\gamma b$. They span at most one dimension, so $\dim E_\gamma=1$. The arithmetic correspondence and cyclicity would still require proof. This finite-dimensional argument constructs no spectral operator for zeta.
 
+With a nonabelian commuting symmetry, the cyclicity test must distinguish the full space from its representation multiplicity spaces. [Appendix C §C.4](appendix-c.md#sec-om-appc-symmetry-multiplicity) proves the two exact seed counts and gives explicit $S_3$ operators whose group-orbit cyclicity agrees while their factorwise simplicity differs. Artin exponents then explain why the multiplicity target for a Dedekind product differs from that for an individual factor.
+
 **From trace multiplicities to strict moment positivity (manual derivation).** Let $A$ be a self-adjoint $d\times d$ matrix, $d\ge1$, with real eigenvalues $\lambda_1,\ldots,\lambda_d$ listed with multiplicity and $r$ distinct values. Put $s_k=\operatorname{Tr}(A^k)$ for $k\ge0$ (so $s_0=d$), and for $n\ge1$ define the Hankel matrix $H_n=(s_{j+k})_{0\le j,k<n}$. Then
 
 $$
