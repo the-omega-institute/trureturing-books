@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "04ea3e3a991ebe42f7ec3a9a28809c79b9d756b3",
-  "pinned_at": "2026-12-07T18:25:03Z",
+  "commit": "25a71ef158d84f5c3d96573a994f52176c682991",
+  "pinned_at": "2026-12-07T19:10:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20127,6 +20127,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCirculation.circulation_diameter": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCirculation",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCirculation.circulation_diameter",
+      "kind": "theorem",
+      "statement_id": "sha256:d881219ff7636dca74205b1b4664f6a16182cc613db63541e2f942b704a1270c",
+      "line": 151,
+      "signature": "theorem circulation_diameter (p r q : Fin 4 → ℝ) (hpz : p 3 = 0) (hrz : r 3 = 0) (hp : ∑ i, p i = ∑ i, q i) (hr : ∑ i, r i = ∑ i, q i) (d₀ : q 1 + q 2 ≤ p 0 + r 0) (d₁ : q 1 + q 3 ≤ p 1 + r 1) (d₂ : q 2 + q 3 ≤ p 2 + r 2) (hne : lower p r q ≤ upper p r q) : let fiber",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCirculation.circulation_fiber_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCirculation",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCirculation.circulation_fiber_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:d881219ff7636dca74205b1b4664f6a16182cc613db63541e2f942b704a1270c",
+      "line": 121,
+      "signature": "theorem circulation_fiber_iff (p r q : Fin 4 → ℝ) (m : JointTable) (hpz : p 3 = 0) (hrz : r 3 = 0) (hp : ∑ i, p i = ∑ i, q i) (hr : ∑ i, r i = ∑ i, q i) : (HasMarginals p r m ∧ ∀ k, xorWeight m k = q k) ↔ q 1 + q 2 ≤ p 0 + r 0 ∧ q 1 + q 3 ≤ p 1 + r 1 ∧ q 2 + q 3 ≤ p 2 + r 2 ∧ ∃ t, lower p r q ≤ t ∧ t ≤ upper p r q ∧ m = circulationTable p r q t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCuts.exists_coupling_iff": {
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCuts",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCuts.exists_coupling_iff",
@@ -37299,8 +37325,8 @@
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonClockPeriods.actualTrace_normalized_eq_spectral",
       "kind": "theorem",
-      "statement_id": "sha256:8e7ce36bd46aa99a62cc07f1cfa2cd45fb20a5889c9487c39fdb658bd102d551",
-      "line": 212,
+      "statement_id": "sha256:581d438ff9e14bae07ae987d162ec4c2c0e8fcf59ba235d7902b620ab49855d5",
+      "line": 214,
       "signature": "theorem actualTrace_normalized_eq_spectral (η s : ℝ) : actualTrace η s / actualTrace η 0 = ∑' i : ℕ, (actualWeight η i / (∑' j : ℕ, actualWeight η j)) * Real.cos (actualFrequency i * s)",
       "axioms": [
         "Classical.choice",
@@ -37312,7 +37338,7 @@
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonClockPeriods.actualTrace_periodic_iff",
       "kind": "theorem",
-      "statement_id": "sha256:8e7ce36bd46aa99a62cc07f1cfa2cd45fb20a5889c9487c39fdb658bd102d551",
+      "statement_id": "sha256:581d438ff9e14bae07ae987d162ec4c2c0e8fcf59ba235d7902b620ab49855d5",
       "line": 161,
       "signature": "theorem actualTrace_periodic_iff {η T : ℝ} (hη : 0 < η) : Function.Periodic (actualTrace η) T ↔ T = 0",
       "axioms": [
@@ -37325,8 +37351,8 @@
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/ActualPoissonClockPeriods",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.ActualPoissonClockPeriods.actualTrace_strict_visibility",
       "kind": "theorem",
-      "statement_id": "sha256:8e7ce36bd46aa99a62cc07f1cfa2cd45fb20a5889c9487c39fdb658bd102d551",
-      "line": 224,
+      "statement_id": "sha256:581d438ff9e14bae07ae987d162ec4c2c0e8fcf59ba235d7902b620ab49855d5",
+      "line": 226,
       "signature": "theorem actualTrace_strict_visibility {η s : ℝ} (hη : 0 < η) (hs : s ≠ 0) : |actualTrace η s / actualTrace η 0| < 1",
       "axioms": [
         "Classical.choice",
