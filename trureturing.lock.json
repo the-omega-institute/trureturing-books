@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "f5391fdbcd54d509ed00dc50447ea29c69b2f4f9",
-  "pinned_at": "2026-12-07T00:43:38Z",
+  "pinned_at": "2026-12-07T00:57:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21587,6 +21587,19 @@
       "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
       "line": 284,
       "signature": "theorem rank_one_reachability (r : ℚ) (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank = 1 ∧ (step r)^[k+1] M = N) ↔ ∃ x z : ℚ, (∃ i j l : ℚ, x^2 + z^2 + i^2 + j^2 + l^2 = 1) ∧ N = output (r^(k+1)*x) ((-1:ℚ)^(k+1)*z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability.rational_pure_sheet_marginal": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64RationalPureReachability",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64RationalPureReachability.rational_pure_sheet_marginal",
+      "kind": "theorem",
+      "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
+      "line": 251,
+      "signature": "theorem rational_pure_sheet_marginal (x z : ℚ) : (∃ f : Index → ℚ, f ≠ 0 ∧ sheetTrace ((∑ i, f i ^ 2)⁻¹ • Matrix.vecMulVec f f) = sheet x z) ↔ ∃ i j k : ℚ, 1 - x ^ 2 - z ^ 2 = i ^ 2 + j ^ 2 + k ^ 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
