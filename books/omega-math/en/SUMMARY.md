@@ -44,3 +44,4 @@
 - [Appendix A Index of Zero-Axiom OmegaInit and OmegaMath Modules and Frozen Declarations](appendix-a.md)
 - [Appendix B Classical-to-OmegaMath Dictionary and Evidence Ledger](appendix-b.md)
 - [Appendix C Finite Trace Precision and Simple-Spectrum Certificates](appendix-c.md)
+  - [Sparse Cauchy Acquisition and Cubic Simplicity Precision](appendix-c-sparse-cauchy-acquisition.md)

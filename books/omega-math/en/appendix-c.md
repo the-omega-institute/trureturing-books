@@ -569,52 +569,7 @@ $$
 
 Indeed, the three original denominators multiply to $\alpha(\alpha^2+x^2+xy+y^2)-ixy(x+y)$, with squared modulus $D$; taking its reciprocal proves the formulas. The imaginary part is nonzero exactly when the three values differ, and reflection $\lambda\mapsto-\lambda$ reverses its sign.
 
-**Sparse acquisition with two anchors (manual derivation).** All squared moduli need not be read. Choose anchors $p,q$ with separated source values and read only edge $pq$ and the two edges from them to every other label: $2n-3$ edges. Put $R_{ij}=|C_{ij}|^2$ and $D_{ij}=\alpha^2(1/R_{ij}-1)=(\lambda_i-\lambda_j)^2$. Then
-
-$$
-\begin{aligned}
-d&=D_{pq}>0,&t_p&=0,&t_q&=1,\\
-t_i&=\frac{D_{pi}+d-D_{qi}}{2d}\quad(i\ne p,q),\\
-(\lambda_i-\lambda_j)^2&=d(t_i-t_j)^2\qquad(i,j\text{ arbitrary}).
-\end{aligned}
-$$
-
-Expand the squares to prove this: with $b=\lambda_q-\lambda_p$ and $x=\lambda_i-\lambda_p$, the numerator is $x^2+b^2-(x-b)^2=2bx$, so $t_i=x/b$, including the anchors. This recovers every labelled collision class without square roots. Another real source with the same readings has the same $d,t_i$ and anchor difference $b$ or $-b$, so differs exactly by translation or reflection. Intensities cannot select orientation; with a third distinct value, the preceding formula makes the imaginary part of $T_{pqi}$ nonzero, and its additionally known sign selects orientation. No edge-count optimality is claimed.
-
-With at least three distinct values, sources in the same orbit therefore differ exactly by common translation. With at most two distinct values, reflection is also in the orbit: all triangles are real and moduli are unchanged, so the rooted-triangle criterion applies. This includes the all-equal case. The existing frozen declaration [`exists_real_rephasing_iff_triple_products_real`](lean:D5/S3/Quantum/PureState/BargmannRealRephasing.exists_real_rephasing_iff_triple_products_real) characterizes real rephasing for a Hermitian matrix with a nonzero row. Its manual specialization here says that a Cauchy source can be rephased to a real matrix exactly when it has at most two distinct values. The quantitative bounds below are outside that declaration.
-
-This also supplies exact source membership. For a proposed nonzero Hermitian unit-diagonal $Z$, first apply the preceding centered rank-one distance criterion to $|Z_{ij}|^2$. If it passes, reconstruct both possible source orientations and compare rooted triangles entry by entry. At least one orientation passes exactly when $Z$ belongs to a real-source orbit. Approximate satisfaction of the equalities supplies no stable noisy reconstruction theorem.
-
-**A connected tree still loses collision information.** In any tree with at least three vertices, choose a path $p-v-q$. Give a distinct source values $0,1,2$ there and different integers avoiding those values elsewhere. Delete edge $vq$ and replace every source value in the component containing $q$ by $2-\lambda_i$. Internal edge lengths are unchanged, as is the sole crossing edge $vq$, but $\nu_p=\nu_q=0$. The observed intensities agree exactly. Complex edge readings cannot repair unknown coherent vertex phases either: for nonzero Hermitian edge fields $Z,W$ of equal moduli, start with root phase one and recursively take $\overline{u_w}=Z_{vw}/(u_vW_{vw})$. Each ratio has modulus one and a tree has no further cycle constraints, so $Z_{vw}=u_vW_{vw}\overline{u_w}$ on every observed edge. For example, $\alpha=1$, $\lambda=(0,1,2)$, $\nu=(0,1,0)$ and $U=\operatorname{diag}(1,1,i)$ give equality on edges $01,12$. Only the observed restrictions are equivalent; the complete Cauchy matrices have different ranks. With calibrated phases, a connected tree recovers signed gaps from complex entries, a different information model.
-
-**Finite separation with complete denominator errors.** Assume the readings come from the specified real-source class with complete occurrence labels. On each fan edge take $\varepsilon_e\ge0$; real reports satisfy $|\widehat R_e-R_e|\le\varepsilon_e$, and require $\widehat R_e>\varepsilon_e$. Compute
-
-$$
-\begin{aligned}
-\widehat D_e&=\alpha^2(1/\widehat R_e-1),&
-E_e&=\frac{\alpha^2\varepsilon_e}{\widehat R_e(\widehat R_e-\varepsilon_e)},\\
-\widehat d&=\widehat D_{pq},&d_-&=\widehat d-E_{pq}>0.
-\end{aligned}
-$$
-
-The reciprocal-difference identity gives $|\widehat D_e-D_e|\le E_e$, since $R_e\ge\widehat R_e-\varepsilon_e>0$. Thus $d\ge d_->0$ and $\widehat d>0$, certifying actual anchor separation. For nonanchor labels put
-
-$$
-\begin{aligned}
-\widehat t_i&=\frac{\widehat D_{pi}+\widehat d-\widehat D_{qi}}{2\widehat d},&
-F_i&=\frac{E_{pi}+E_{pq}+E_{qi}+2|\widehat t_i|E_{pq}}{2d_-}.
-\end{aligned}
-$$
-
-Set $\widehat t_p=0$, $\widehat t_q=1$ and $F_p=F_q=0$. Writing $N_i=D_{pi}+d-D_{qi}$ and $\widehat N_i=2\widehat d\widehat t_i$ gives $2d(t_i-\widehat t_i)=(N_i-\widehat N_i)-2\widehat t_i(d-\widehat d)$; the triangle inequality proves $|t_i-\widehat t_i|\le F_i$. Hence
-
-$$
-\kappa=\min_{i<j}(|\widehat t_i-\widehat t_j|-F_i-F_j)>0
-\quad\Longrightarrow\quad
-\min_{i<j}(\lambda_i-\lambda_j)^2\ge d_-\kappa^2>0.
-$$
-
-The reverse triangle inequality gives $|t_i-t_j|\ge\kappa$; the exact gap formula proves the conclusion. Require $\kappa>0$ before squaring: overlapping intervals or failed input margins are inconclusive. If complex edge errors are initially $\eta_e$, true entries have modulus at most one, giving $\varepsilon_e=2\eta_e+\eta_e^2$. Orientation signs still require the cyclic-product budget below; this separation certificate needs none. It does not verify arbitrary reports' source membership or supply noncircular actual-$\Xi$ acquisition or arithmetic simplicity.
+Sparse acquisition needs its own geometry and error budget. The [companion section](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-sparse-cauchy) retains the complete two-anchor reconstruction, real-source orbit criterion and tree collision obstruction. It then proves oriented recovery from sparse triangle products, full noisy separation bounds and a matching cubic simplicity-precision scale for a specified five-label family. All these additions are manual; the frozen real-rephasing theorem cited there supplies only its stated criterion.
 
 **Collision distance with unknown phases.** Let the true source be distinct, with $g=\min_{i<j}|\lambda_i-\lambda_j|>0$ and $L=\max_i\lambda_i-\min_i\lambda_i$, retaining the repeated-source set $\mathcal S$. Define
 
