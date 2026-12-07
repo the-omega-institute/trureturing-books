@@ -51,7 +51,72 @@ For the improved rational E/G matrix and hidden primes $2,23$, the five final re
 
 The lower bound allows arbitrary signed visible-class weights. The eight columns of $W$ are nonzero and pairwise noncollinear. For any generator direction of an error zonotope, take an exposing normal perpendicular to that direction and to no other generator direction. The resulting edge determines the generator line and twice the sum of generator lengths on it. Thus every used class is assigned to one of the eight lines and the absolute scalar weights on each line sum to one. At most thirteen classes would leave at least three lines with one class each. Each such row of $V$ is a signed empirical row. Any three specified rows of $A$ are independent and thus determine $H$. The exact replay enumerates the 109 signed empirical rows for each of the three singleton choices. It retains 22,398 assignments for which all eight virtual rows satisfy the convex bound $|z|+\max(|x|,|y|)\le2$. A virtual row requires at least one class at a signed empirical point, two on an empirical segment, and three otherwise. For every retained assignment this sum is at least fourteen, even allowing class reuse.
 
-The same signed lower-bound check applies to all eight hidden pairs at prefix 512. Rational calibrations with 14 classes attain it for $(2,23)$, $(7,37)$, $(13,29)$, and $(5,19)$. The two remaining E/G support ranges at this prefix are 14–15 for $(5,17)$, $(11,37)$, and $(13,31)$, and 14–16 for $(3,23)$.
+At prefix 512 the exact minima for the improved five final reports are as follows.
+
+| Hidden primes | Minimum classes |
+| --- | ---: |
+| $2,23$ | 14 |
+| $5,17$ | 15 |
+| $7,37$ | 14 |
+| $13,29$ | 14 |
+| $3,23$ | 16 |
+| $5,19$ | 14 |
+| $11,37$ | 15 |
+| $13,31$ | 15 |
+
+The four 14-class cases use rational mixtures of disjoint classes with oriented axial coordinate one. The preceding eight-input construction attains 15 for $(5,17)$ and $(11,37)$ and 16 for $(3,23)$. For $(13,31)$ the ordered horizontal supports are
+
+| Haar row | Horizontal points in support order |
+| ---: | --- |
+| 1 | $(1,-1),(1,1)$ |
+| 2 | $(-1,-1),(-1,1)$ |
+| 3 | $(1/2,1/2)$ |
+| 4 | $(-1,1),(0,1)$ |
+| 5 | $(1,-1)$ |
+| 6 | $(-1,0)$ |
+| 7 | $(-1,-1),(-1,1),(1,-1)$ |
+| 8 | $(-1,-1),(-1,0),(0,-1)$ |
+
+Rows 3, 5, and 6 determine $H$, including a zero axial column. The other virtual rows have positive barycentric weights on their displayed supports. The exact census supplies distinct classes for all 15 uses.
+
+To exclude 14 classes for the four remaining pairs, there must be at least two singleton lines, meaning lines that each use exactly one class. With at least three singleton lines the replay determines $H$ by an invertible three-row minor of $A$. For each remaining row it enumerates the signed empirical supports permitted by the residual budget. The only two surviving rowwise patterns occur for $(11,37)$ at total cost 14. Enumerating the eligible atoms, segments and triangles gives no assignment with distinct classes. With exactly two singleton lines, fixing their atoms leaves one free vector that can be taken as another row of $V$. This pivot row belongs to an empirical segment. Along it the other rows move affinely in a common scalar parameter. For each outgoing row, projecting the signed empirical atoms transverse to its track gives exact segment-contact parameters from atoms on the track and pairs on opposite projected rays. The replay intersects the contact sets, then checks distinct-class assignment at the isolated contacts, interval endpoints, points where a row reaches an on-track atom, and one interior point in each remaining interval. All 14-class candidates are excluded.
+
+For $(3,23)$ the same three-singleton enumeration excludes budget 15 even with class reuse. With exactly two singleton lines and budget 15, five of the other lines must be segments and at most one can use three atoms. For each anchor pair the replay checks the two pivot lines with the largest absolute minors. At least one pivot is a segment. It intersects the exact scalar contact sets for four outgoing rows, allowing the remaining row to take any value within the common facet bounds. Every intersection is empty. With exactly one singleton line, choose two segment pivots. The other rows are affine in their two parameters. Intersect the unit square of parameters with the linear constraints for every eligible segment on every outgoing row. The facet bounds leave 38 pivot-segment pairs for the 512 census, all with empty parameter sets. Thus the minimum remains 16 even though the lower bound for this pair allows arbitrary empirical signs and class reuse.
+
+For $(3,23)$ the exact minimum through the first 512 positive zeros is piecewise constant.
+
+| Positive-zero prefix | Minimum classes |
+| --- | ---: |
+| 1–78 | Infeasible |
+| 79–87 | 17 |
+| 88–383 | 16 |
+| 384–433 | 15 |
+| 434–512 | 16 |
+
+For the 16-class lower bound outside $[384,433]$, the union of the signed atom sets through prefix 512 has 137 points. Using this union in the one-singleton and three-or-more-singleton searches excludes both cases at once. The two-singleton search on the union leaves 56 exact contact candidates. For each actual cutoff, the two anchors and two pivot endpoints must lie in its own census, and its segment contacts must intersect at a common parameter. Among prefixes 135 through 512, only $[384,433]$ can satisfy these requirements. All earlier signed atom sets are subsets of the set at 135, so the same geometric exclusion applies there. This proof allows the empirical rows to change as each new zero is included.
+
+At every prefix in $[384,433]$, the exact minimum is 15. For the lower bound, the union of signed atoms over all prefixes through 512 is still the same set of 137 points. With at most 14 terms, any candidate surviving the three-singleton exclusion has exactly two singleton lines and six segments. Choose one singleton as the fixed row and place the other at an endpoint of a segment in the union. This is covered by the one-singleton search with seven closed segments. That search rules it out, so 14 classes are impossible at every prefix through 512.
+
+For the matching upper bound on $[384,433]$, in the kernel basis of the improved design, take the $y$ column of $H$ to be $(0,-1/400000,124443/696286000000)^{\mathsf T}$ and the other columns zero. The following signed empirical supports contain the corresponding virtual rows. Rational barycentric weights give those rows exactly, and the census admits distinct classes for every term at each of these cutoffs.
+
+| Haar row | Signed empirical support |
+| ---: | --- |
+| 1 | $(1,-1,1),(1,1,1)$ |
+| 2 | $(-1,-1,1),(-1,1,1)$ |
+| 3 | $(1/2,1/2,-3/2),(1/2,1/2,3/2)$ |
+| 4 | $(-1,1,1),(0,1,1)$ |
+| 5 | $(1,-1,1)$ |
+| 6 | $(-1,0,1)$ |
+| 7 | $(1/2,-1,1),(1/2,-1/2,1)$ |
+| 8 | $(-1,-1,1),(-1,0,1),(0,-1,1)$ |
+
+A second rational mixture yields a 16-class upper bound at every prefix from 119 through 512. Its eight virtual rows can be held fixed throughout this interval. One of the rows has two available decompositions that cover the early and late ranges respectively. The replay checks their common virtual row and assigns distinct classes at each prefix.
+
+Through prefix 87, every signed atom has axial coordinate at most one. The vector with first six entries 100000 and last two entries 1751697 is positive and annihilates the columns of $A$. Its pairing with the axial column of $V$ equals its pairing with the unit axial column of $M$. Each row therefore has axial coordinate one and uses only signed atoms of axial coordinate one.
+
+Through prefix 78, at most one visible class supplies the horizontal corner $(-1,1)$ on that axial plane. The other eligible horizontal atoms lie in the six-point set $(-1,-1),(-1,0),(0,0),(1,-1),(1,0),(1,1)$. Choose any one row allowed to use the corner. For each of the eight choices, the replay gives a rational separating matrix $Y$ with $A^{\mathsf T}Y=0$. The pairing with the eight horizontal Haar rows exceeds the sum of its rowwise maxima over the eligible atoms, so no virtual matrix of the required form exists. This rules out every class count before prefix 79.
+
+At prefixes 79 through 87, the coordinatewise supply bounds for $(-1,-1),(-1,0),(-1,1),(0,0),(1,-1),(1,0),(1,1)$ are $2,1,2,13,5,3,7$. For each row and point, use a nonnegative real weight and one Boolean support indicator. Each row has weight sum one and equals the corresponding horizontal row of $M+AH$. Positive weights imply active indicators, and the sum of indicators for each point is bounded by its supply. The replay uses exact rational coefficients and checks that a total of at most 16 active indicators is impossible. Explicit disjoint rational calibrations use 17 classes at each prefix 79–87 and 16 classes at each prefix 88–118.
 
 ## A relative error bound at large cutoffs
 
