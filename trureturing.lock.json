@@ -1033,6 +1033,19 @@
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
     },
+    "D5/S3/Analytic/Fourier/CauchyWindowDeficit.physical_window_operator_deficit": {
+      "module": "D5/S3/Analytic/Fourier/CauchyWindowDeficit",
+      "name": "D5.S3.Analytic.Fourier.CauchyWindowDeficit.physical_window_operator_deficit",
+      "kind": "theorem",
+      "statement_id": "sha256:7f11301cc17a1c56939f478b2ad7e735dd2b978f0ec397048bbf89003ee8d72c",
+      "line": 601,
+      "signature": "theorem physical_window_operator_deficit {A : ℝ} (hA : 0 < A) (n : ℕ) (hn : 1 ≤ n) : 2 * Real.pi - A * (1 - Real.exp (-(2 * Real.pi / A))) ≤ 2 * Real.pi - A * ‖physicalOperator hA‖ ∧ 2 * Real.pi - A * ‖physicalOperator hA‖ ≤ 8 * Real.pi * n / A + 8 * (1 / 4 : ℝ) ^ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyWindowOperator.physical_window_operator_strict_comparison": {
       "module": "D5/S3/Analytic/Fourier/CauchyWindowOperator",
       "name": "D5.S3.Analytic.Fourier.CauchyWindowOperator.physical_window_operator_strict_comparison",

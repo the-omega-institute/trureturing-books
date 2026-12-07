@@ -63,6 +63,25 @@ $$
 
 当 $A\downarrow0$，缩放后的核一致趋于常数 $1$，所以 $L(A)\to1$。当 $A\to\infty$，Plancherel 恒等式给出 $AL(A)\le2\pi$。用 $e^{i\sqrt A u}$ 调制一个固定的单位向量，频率随之平移 $\sqrt A$。平移回原积分变量再用控制收敛定理，得到 $AL(A)\to2\pi$。因此宽窗模型的归一化平方增益以 $\pi/A$ 为渐近首项。
 
+### 有限窗宽的误差界 {#sec-ou-gaussian-tail-window-deficit}
+
+半宽为 $A$ 时，极限平方增益为 $L(A)/2$。它与宽窗近似 $\pi/A$ 的差为 $D(A)/(2A)$，其中 $D(A)=2\pi-A L(A)$。
+
+::: {.theorem #thm-ou-gaussian-tail-window-deficit title="高斯尾部增益的宽窗误差" lean="D5/S3/Analytic/Fourier/CauchyWindowDeficit.physical_window_operator_deficit"}
+沿用上文概率窗上的复 $L^2$ 算子 $P_A$，记 $L(A)=\|P_A\|$。对每个 $A>0$ 和每个整数 $n\ge 1$，
+$$
+2\pi-A(1-e^{-2\pi/A})\ \le\ D(A)\ \le\ \frac{8\pi n}{A}+8\cdot4^{-n}.
+$$
+:::
+
+::: proof
+在单位窗内，任一单位向量的傅里叶密度总质量为 $\pi$，且逐点至多为一。权重 $e^{-2s/A}$ 在正半轴递减。在同样的质量与高度约束下，以高度一填满 $[0,\pi]$ 时，加权积分最大。由此得到算子范数的上界和 $D(A)$ 的下界。
+
+为估计另一侧，把 $e^{-nu^2}$ 截断到 $[-1,1]$。由 Plancherel 恒等式和高斯函数在空间及频率上的尾界，可控制频带 $[-2n,2n]$ 外的质量。调制后，频带移至 $[0,4n]$。配对中心 $2n$ 两侧等距的频率，两处的平均权重至少为中心权重。用这个测试向量得到 $A L(A)\ge2\pi e^{-4n/A}(1-2e^{-2n})$。再用 $1-e^{-x}\le x$ 和指数尾界得到所述上界。
+:::
+
+当 $A\ge4$ 时，取 $n=\lceil\log_4 A\rceil$，极限平方增益的误差至多为 $(4\pi\lceil\log_4 A\rceil+4)/A^2$。这个估计适用于在上述截尾假设下、对各固定 $A$ 取极限所得到的增益。
+
 ## 匹配几何钟差的校准读法
 
 共终点的一转和二转有重叠钟差 $K\log\rho$。取对数钟输入的增益为 $z/(HK\log\rho)$，并将一转的中心登记为零。二转在缩放窗口的中心便为一。在 $A=1$ 时，两者归一化平方能量的极限分别是 $\pi/8$ 和 $\arctan(2)/4$。区间复演核验了差值大于 $0.115$。这是在校准对数钟区间上对带符号尾项进行的能量比较。[精确的重叠钟差](appendix-g-zero-pis-signed-pointer.md#ou-zero-pis-literal-seam-turns)
