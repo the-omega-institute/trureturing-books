@@ -496,7 +496,7 @@ $$
 
 **同一条射线换三个观察方向，能多读出什么？** 沿用[四位角向表](#ou-nested-phase-address)。在原坐标系中，前三位组成地址 $g$，末位为 $h$。取严格正的 $64\times4$ 联合概率表，固定它在原坐标系中的行、列边际。假定胞边界的概率为零。每个观察设置置换根三角形的三条坐标轴，对同一物理方向重新查表。若各设置分别抽样，观察者得到各自的标签直方图。若各设置在同一次抽样上读数，观察者还知道哪些标签曾同时出现。
 
-::: {.proposition #prop-ou-angular-cyclic-views title="三次循环换轴的联合读数达到六种置换的可辨维数" status="written-proof" proof="pf-ou-angular-cyclic-views" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436566197" request="https://github.com/the-omega-institute/trureturing-requests/issues/1604"}
+::: {.proposition #prop-ou-angular-cyclic-views title="三次循环换轴的联合读数达到六种置换的可辨维数" lean="D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.cyclic_separate_rank,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.cyclic_joint_rank,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.all_raw_joint_rank,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.any_two_raw_joint_rank_upper,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.best_raw_pair_rank_lower,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.masked_joint_rank,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.masked_contrast_witness,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.restored_joint_rank"}
 以固定边际的 $189$ 维实扰动空间为定义域，三个循环换轴设置的单独直方图合起来秩为 $27$，同射线的三元标签直方图秩为 $66$。即使允许全部六个坐标置换，其联合读数秩仍为 $66$，任意两种置换的联合读数秩至多为 $53$。若六个设置各自乘独立均匀的四分之一圈相位，六元联合直方图的秩降至 $65$。另测一项共用相位基准的双端口相对相位虚部，即可恢复第 $66$ 个方向。
 :::
 
