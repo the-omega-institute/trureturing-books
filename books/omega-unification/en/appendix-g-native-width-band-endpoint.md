@@ -359,7 +359,7 @@ g/\delta,&g/\delta^{3/2}\ge1,
 $$
 which tends to zero in both the unsaturated and saturated cases.
 
-For the actual zeta spectrum in the left band, the twice differentiated correction gives
+For the actual zeta spectrum in the left band at the midpoint scale $X=(x_1+x_2)/2$, the twice differentiated correction gives
 $$
 \delta=1-r_*\asymp\frac1{\log X}+g^2.
 $$
