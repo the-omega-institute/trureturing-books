@@ -286,16 +286,16 @@ $$
 
 对五帧以内的周期，欠缺一个至多 $300000$ 的素数幂就足以认证所有早期端点。Morrill 与 Platt 已验证 $\ln\ln n\le30$ 的范围，而在更大的 $n$ 上，乘入这个素数所得的增长超过 Axler 上界的误差。一至三帧的 $M$ 本身只含这样的素数幂。四、五帧在一块恢复偏移时也可直接处理。若须三块才恢复，取 $M$ 的因子 $S_4=9680454209$ 或 $S_5=1693044841138414829$。把词切为两半，按相位对首半贡献的余数制表，后半查找能使 $x$ 或 $U-1$ 被 $S_h$ 整除的互补余数。两种周期均无匹配。这样一次有限的模运算就覆盖了所有前缀及任意多次补零。[两半核验与因式分解（手工推导及有限计算）](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7411888002) · [整数重放](https://github.com/the-omega-institute/trureturing-experiments/blob/a1f3c66b2a04cd6e06a66bf3ae6d194184de2b1b/experiments/quantum-geometry/replay/robin-blueprint-period-halves.py) · [Morrill–Platt，定理 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6)
 
-::: {.theorem #thm-klein64-slot-symmetry title="坐标对称何时保持矩阵单位的乘法" status="written-proof" proof="pf-klein64-slot-symmetry" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Coordinate symmetry of matrix-unit addresses" request="https://github.com/the-omega-institute/trureturing-requests/issues/1495"}
+::: {.theorem #thm-klein64-slot-symmetry title="坐标对称何时保持矩阵单位的乘法" lean="D5/S3/Geometry/UnitQuaternions/OctantAddressAction.chart_split,D5/S3/Geometry/UnitQuaternions/OctantAddressAction.mesh_coordinates_natural,D5/S3/Geometry/UnitQuaternions/OctantAddressAction.depth_parity,D5/S3/Geometry/UnitQuaternions/OctantAddressAction.odd_subgroups,D5/S3/Geometry/UnitQuaternions/OctantAddressAction.depth_three_fixed_counts,D5/S3/Geometry/UnitQuaternions/OctantAddressAction.mirror_transpose,D5/S3/Geometry/UnitQuaternions/OctantAddressAction.no_extension_of_transpose"}
 深度 $L\ge1$ 的一个八分球有 $4^L$ 个细面。设 $n=2^L$，把这些面双射到 $n$ 个对象之间的全部有向箭头。要求每个坐标置换都保持箭头复合或反转复合顺序。允许重选编号时，这件事恰在 $L$ 为偶数时可行。三级的 $64$ 个面至多能在同一编号下实现由一个坐标镜面生成的子群。如果还指定一个镜面必须恰好交换箭头端点，任一正深度都无法延拓到全部坐标置换。
 :::
 
 ::: {.proof #pf-klein64-slot-symmetry}
-用 $*$ 记中央子面，用 $1,2,3$ 记三个角。给中央子面的每个边中点贴上原边缺少的顶点号。对留住角 $i$ 的子面，把从 $i$ 通往 $j$ 的边中点贴上 $j$。这样，坐标置换逐位作用在地址上。轮换三个坐标只固定全取中央的一个词。另一方面，保持复合的双射必把恒等箭头置换为恒等箭头。若对象置换为 $\sigma$，唯一的箭头 $i\to j$ 就须变成 $\sigma(i)\to\sigma(j)$；反序时再交换端点。三阶轮换必保持复合，因为它在二阶的顺序符号上作用平凡。若它固定 $f$ 个对象，便固定 $f^2$ 个槽。于是 $f=1$，其余对象三个一组，故 $2^L\equiv1\pmod3$。三级有八个对象，可能的 $f$ 是 $2,5,8$，固定槽最少四个。在逐位轮换的符号地址上，Lean 对任意有限对象集与任意端点映射给出[对象数的模三条件](lean:D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.card_objects_mod_three)。
+用 $*$ 记中央子面，用 $1,2,3$ 记三个角。这里的中点是两端所选整数向量之和确定的射影射线。给中央子面的每个边中点贴上原边缺少的顶点号。对留住角 $i$ 的子面，把从 $i$ 通往 $j$ 的边中点贴上 $j$。这样，坐标置换逐位作用在地址上。轮换三个坐标只固定全取中央的一个词。另一方面，保持复合的双射必把恒等箭头置换为恒等箭头。若对象置换为 $\sigma$，唯一的箭头 $i\to j$ 就须变成 $\sigma(i)\to\sigma(j)$；反序时再交换端点。三阶轮换必保持复合，因为它在二阶的顺序符号上作用平凡。若它固定 $f$ 个对象，便固定 $f^2$ 个槽。于是 $f=1$，其余对象三个一组，故 $2^L\equiv1\pmod3$。三级有八个对象，可能的 $f$ 是 $2,5,8$，固定槽最少四个。在逐位轮换的符号地址上，Lean 对任意有限对象集与任意端点映射给出[对象数的模三条件](lean:D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.card_objects_mod_three)。
 
-偶深度可以两位一组编码。取对象字母表 $A=\{*,1,2,3\}$。在 $A\times A$ 上同时重排两端，奇置换再反转箭头。相同的两位原样输出。若 $(i,j,k)$ 为循环顺序，把 $(*,i)$ 编成 $(j,k)$，把 $(i,*)$ 编成 $(k,j)$。对两个不同的角 $(i,j)$，令 $k$ 为余下的角。若 $(i,j,k)$ 为循环顺序就输出 $(*,k)$，否则输出 $(k,*)$。这给出十六个槽的双射。偶置换保循环顺序，奇置换倒转它，故各项均满足所需对称性。逐组拼接箭头两端便得到任意偶深度的编号。任取块的位置集合，各组分别编码后再拼成两个端点词，[逐块等变性](lean:D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.evenEncoder_natural)适用于全部六个坐标置换。
+把偶数长度的地址分成两个等长的半段，将对应位置的两位编成一组。取对象字母表 $A=\{*,1,2,3\}$。在 $A\times A$ 上同时重排两端，奇置换再反转箭头。相同的两位原样输出。若 $(i,j,k)$ 为循环顺序，把 $(*,i)$ 编成 $(j,k)$，把 $(i,*)$ 编成 $(k,j)$。对两个不同的角 $(i,j)$，令 $k$ 为余下的角。若 $(i,j,k)$ 为循环顺序就输出 $(*,k)$，否则输出 $(k,*)$。这给出十六个槽的双射。偶置换保循环顺序，奇置换倒转它，故各项均满足所需对称性。分别拼接各组的两个端点，便得到任意偶深度的编号。任取块的位置集合，各组分别编码后再拼成两个端点词，[逐块等变性](lean:D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.evenEncoder_natural)适用于全部六个坐标置换。
 
-最后，单纯的转置 $(i,j)\mapsto(j,i)$ 与同时重排两端以及反转箭头都可交换。若指定一个镜面恰为转置，三个共轭镜面便只能给出同一个变换，两镜面之积就固定全部槽。但相应三阶转动会移动角子面。单个镜面仍可单独取作转置：它在每个不变父面内固定中央和一个角，因此在深度 $L$ 固定 $2^L$ 个面，恰与转置固定的对角槽数相等。其余面和槽都两两交换，可逐对编号。在非空位置集上，[字面转置障碍](lean:D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.literal_transpose_obstruction)直接用全取同一角的词区分两种作用顺序。
+最后，单纯的转置 $(i,j)\mapsto(j,i)$ 与同时重排两端以及反转箭头都可交换。若指定一个镜面恰为转置，三个共轭镜面便只能给出同一个变换，两镜面之积就固定全部槽。但相应三阶转动会移动角子面。单个镜面仍可单独取作转置：它在每个不变父面内固定中央和一个角，因此在深度 $L$ 固定 $2^L$ 个面，恰与转置固定的对角槽数相等。其余面和槽都两两交换，可逐对编号。在非空位置集上，[字面转置障碍](lean:D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.literal_transpose_obstruction)直接用全取同一角的词区分两种作用顺序。完整证明由 Lean 内核检查。
 :::
 
 要在同一地址空间中同时计算两端的复合与全部坐标置换，可以明确指定允许的运算。以 $V=M_8(\mathbb Q)$ 的 $64$ 个矩阵单位为地址基，允许左乘 $L_A(X)=AX$ 和右乘 $R_B(X)=XB$。例如，从地址 $(i,j)$ 到地址 $(a,b)$ 的单独跃迁为
@@ -420,16 +420,16 @@ $$
 
 若五个比特各自发生独立退极化，误差取决于总自旋的分布。[含噪顶点的最优翻面](appendix-j-s06-depolarized-cube-antipode.md)
 
-::: {.theorem #thm-klein64-cube-antipode title="立方体八条射线的翻面代价" status="written-proof" proof="pf-klein64-cube-antipode" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Copy cost of reversing the cube rays" request="https://github.com/the-omega-institute/trureturing-requests/issues/1523"}
+::: {.theorem #thm-klein64-cube-antipode title="立方体八条射线的翻面代价" lean="D5/S3/Quantum/PureState/CubeAntipodeOptimality.four_tensor_cp_upper"}
 把正四面体四个顶点及其对跖点视为 Bloch 球上的八个纯量子比特态。给定其中一个未知态的 $N$ 份相同副本，若完全正、迹不增的成功分支必须精确输出它的对跖态，则最优最坏情形成功率在 $1\le N\le3$ 时为零，在 $N=4$ 时为 $2/3$，在 $N\ge5$ 时为一。若要求在这八个态上实现沿闭路展开八分体所得的任一反向球面等距，成功率相同。
 :::
 
 ::: {.proof #pf-klein64-cube-antipode}
-旋转坐标，可将八个自旋向量写成 $(1,z)/\sqrt{1+|z|^2}$，其中 $z=ri^j$、$j=0,1,2,3$，两条纬圈的 $u=r^2$ 分别为 $2\pm\sqrt3$。对称张量空间上，每个 Kraus 算子的两行给出次数至多为 $N$ 的多项式 $(P,Q)$，在未归一化输入上取值。目标为纯态，故每一项都须满足 $uQ+zP=0$。在每条纬圈上模 $z^4-u^2$ 比较系数。若 $N\le3$，得 $q_0+up_3=0$ 和 $uq_j+p_{j-1}=0$（$1\le j\le3$）。两个不同的 $u$ 迫使系数全零。若 $N=4$，常数和一次项分别给出 $q_0+up_3+u^2q_4=0$ 与 $p_0+uq_1+u^2p_4=0$，其余两项同前。两纬圈满足 $u^2-4u+1=0$，所以解空间恰由 $A=(1+z^4,-4z)$ 和 $B=(-4z^3,1+z^4)$ 张成。
+旋转坐标，可将八个自旋向量写成 $(1,z)/\sqrt{1+|z|^2}$，其中 $z=ri^j$、$j=0,1,2,3$，两条纬圈的 $u=r^2$ 分别为 $2\pm\sqrt3$。对称张量空间上，每个 Kraus 算子的两行给出次数至多为 $N$ 的多项式 $(P,Q)$，在未归一化输入上取值。目标为纯态，故每一项都须满足 $uQ+zP=0$。在每条纬圈上模 $z^4-u^2$ 比较系数。若 $N\le3$，得 $q_0+up_3=0$ 和 $uq_j+p_{j-1}=0$（$1\le j\le3$）。两个不同的 $u$ 迫使系数全零。若 $N=4$，常数和一次项分别给出 $q_0+up_3+u^2q_4=0$ 与 $p_0+uq_1+u^2p_4=0$，其余两项同前。两纬圈满足 $u^2-4u+1=0$，所以解空间恰由 $A=(1+z^4,-4z)$ 和 $B=(-4z^3,1+z^4)$ 张成。 Lean 验证全张量输入的 [归一化迹](lean:D5/S3/Quantum/PureState/CubeAntipodeOptimality.tensor_spinor_trace) 和 [至多三份的零成功率](lean:D5/S3/Quantum/PureState/CubeAntipodeOptimality.at_most_three_tensor_zero)。
 
-在四份输入的归一化 Dicke 基底 $|j\rangle$ 中，未归一化自旋态的第 $j$ 个坐标为 $\sqrt{\binom4j}z^j$。相应的两个算子 $K_A,K_B$ 只在 $S=\operatorname{span}\{(|0\rangle+|4\rangle)/\sqrt2,|1\rangle,|3\rangle\}$ 上作用，且 $K_A^*K_A+K_B^*K_B=4P_S$。任何精确分支的成功效应至多为 $P_S$，两个算子分别除以二即达上界。每个输入在 $S$ 上的投影概率均为 $[(1+u^2)^2/2+4u+4u^3]/(1+u)^4=2/3$。 [四份输入达到 $2/3$ 的完整测量](lean:D5/S3/Quantum/PureState/CubeAntipodeInstruments.four_copy_instrument)给出了两个成功算子和三个补足恒等效应的失败算子。
+在四份输入的归一化 Dicke 基底 $|j\rangle$ 中，未归一化自旋态的第 $j$ 个坐标为 $\sqrt{\binom4j}z^j$。相应的两个算子 $K_A,K_B$ 只在 $S=\operatorname{span}\{(|0\rangle+|4\rangle)/\sqrt2,|1\rangle,|3\rangle\}$ 上作用，且 $K_A^*K_A+K_B^*K_B=4P_S$。任何精确分支的成功效应至多为 $P_S$，两个算子分别除以二即达上界。每个输入在 $S$ 上的投影概率均为 $[(1+u^2)^2/2+4u+4u^3]/(1+u)^4=2/3$。 [四份输入达到 $2/3$ 的完整测量](lean:D5/S3/Quantum/PureState/CubeAntipodeInstruments.four_copy_instrument)给出了两个成功算子和三个补足恒等效应的失败算子。 四份时，Lean 证明 [逐输入上界](lean:D5/S3/Quantum/PureState/CubeAntipodeOptimality.four_tensor_cp_upper) 及 [同一分支达到上界](lean:D5/S3/Quantum/PureState/CubeAntipodeOptimality.four_tensor_attains)。
 
-五份输入时，取多项式对 $K=(A,zB,B,zA)$。在这些算子上用正半定系数矩阵 $C$ 构造分支 $\sum_{ab}C_{ab}K_a(\cdot)K_b^*$。$8C$ 的对角为 $(3,3,5,5)$，仅首两个指标间的两个非对角元为二，其余非对角元为零。以单项式系数计算成功效应，六个对角元为 $1,5,10,10,5,1$；仅有的候选交叉项 $(0,4),(1,5)$ 及其反向的系数均为 $(3+5-4\cdot2)/8=0$。除去归一化 Dicke 基底的二项式因子后，效应就是恒等。所有非零 Kraus 输出都位于指定对跖射线上，所以成功率为一。[五份输入的保迹信道](lean:D5/S3/Quantum/PureState/CubeAntipodeInstruments.five_copy_channel)在六维对称空间的每个输入矩阵上都与上述 Kraus 和一致。对八个承诺输入，输出湮灭输入的单比特方向，因而在归一化时等于对跖态投影。可把对称空间的正交补送往一个固定态，以延拓到全输入空间；多余副本可以丢弃。最后，反向球面等距 $g$ 是对跖映射与旋转 $-g$ 的复合，后者由单比特幺正实现。[四份副本的最优界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428398648) · [五份副本的信道](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428422758)
+五份输入时，取多项式对 $K=(A,zB,B,zA)$。在这些算子上用正半定系数矩阵 $C$ 构造分支 $\sum_{ab}C_{ab}K_a(\cdot)K_b^*$。$8C$ 的对角为 $(3,3,5,5)$，仅首两个指标间的两个非对角元为二，其余非对角元为零。以单项式系数计算成功效应，六个对角元为 $1,5,10,10,5,1$；仅有的候选交叉项 $(0,4),(1,5)$ 及其反向的系数均为 $(3+5-4\cdot2)/8=0$。除去归一化 Dicke 基底的二项式因子后，效应就是恒等。所有非零 Kraus 输出都位于指定对跖射线上，所以成功率为一。[五份输入的保迹信道](lean:D5/S3/Quantum/PureState/CubeAntipodeInstruments.five_copy_channel)在六维对称空间的每个输入矩阵上都与上述 Kraus 和一致。对八个承诺输入，输出湮灭输入的单比特方向，因而在归一化时等于对跖态投影。可把对称空间的正交补送往一个固定态，以延拓到全输入空间；多余副本可以丢弃。最后，反向球面等距 $g$ 是对跖映射与旋转 $-g$ 的复合，后者由单比特幺正实现。[四份副本的最优界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428398648) · [五份副本的信道](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428422758) Lean 验证 [五份起的全空间确定性信道](lean:D5/S3/Quantum/PureState/CubeAntipodeOptimality.at_least_five_exact) 和 [反向等距下的成功率保持](lean:D5/S3/Quantum/PureState/CubeAntipodeHolonomy.improper_bloch_transport)。
 :::
 
 五份副本足以精确翻转八个顶点。制备方向落在两个顶点之间时，同一台装置会输出什么？以下用沿实际输入方向测到自旋的概率衡量翻面误差。
@@ -656,7 +656,7 @@ $$
 以 $T_{1,x}$ 共轭使竖直门的首因子化为 $1$，留下两个在射影群中交换的标签。保定向换标架同时共轭这两个标签，反定向换标架还对水平标签取逆。有限证书验证每次允许的变换都保持类标签，且每个正规形都能到达相应的代表。完整证明由 Lean 内核检查。
 :::
 
-::: {.proposition #thm-ch39-klein64-marked-conjugacy title="有标记的 Klein64 门对共轭类的提升" status="written-proof" proof="pf-ch39-klein64-marked-conjugacy" repository="https://github.com/the-omega-institute/trureturing-books" source="§39.11.2, simultaneous conjugacy of marked gate pairs" request="https://github.com/the-omega-institute/trureturing-requests/issues/1492"}
+::: {.proposition #thm-ch39-klein64-marked-conjugacy title="有标记的 Klein64 门对共轭类的提升" lean="D5/S3/Quantum/AURICOmega/Klein64/MarkedLiftFibers.marked_lift_fibers"}
 沿用 [@thm-ch39-klein64-signed-marked-orbits] 与 [@thm-ch39-klein64-projective-marked-orbits] 的两种原生换标架。可提升是指某个代表有满足同一关系的带符号门对。只允许保定向门时，射影类中有 $12$ 类可提升、$2$ 类受阻。允许全门群时，有 $9$ 类可提升、$2$ 类受阻。遗忘符号把带符号类映到射影类，纤维大小为 $0$、$2$、$4$ 的射影类数依次为 $(2,2,10)$（保定向门）与 $(2,2,7)$（全门群）。
 :::
 
@@ -665,7 +665,7 @@ $$
 
 在射影群中，以 $T_{1,x}$ 共轭可把 $A=T_{x,y}C$ 化为 $T_{1,h}C$，其中 $h=xy$。关系随即给出 $B=T_{u,u^{-1}}$ 与 $hu=uh$。保定向换标架要让竖直门的首因子仍为 $1$，就须用相同的左右因子。因此先在 $K$ 的共轭类中选定 $h$，再按中心化子 $C_K(h)$ 中的共轭类选取 $u$。$h$ 取恒等元、一个对合、两类三循环的代表时，分别贡献 $4,4,3,3$ 类，共 $14$ 类。后三个中心化子是 Klein 四元群 $V_4$ 和两个三阶循环群。由固定 $A$ 的提升条件，受阻恰在 $h$ 为对合、$u$ 为 $V_4$ 中另外两个对合时发生。取 $h=[i]$，则 $u=[j]$ 或 $[k]$，这些轴的四元数提升无论取何符号都反交换。 全门群还允许以 $C$ 共轭。交换因子后再以 $T_{1,h}$ 恢复正规形，作用为 $(h,u)\mapsto(h,u^{-1})$。当 $h=1$ 时，$u$ 的两类三循环合并。在每个三阶中心化子内，两个非恒等元也合并。于是类数为 $3+4+2+2=11$，两个受阻类各自保留。
 
-对可提升的射影类，固定正规形后，可能的带符号类来自穿喉参数 $h,-h$ 与独立的水平符号 $s$。共轭保持 $h$ 的实部，故只在纯虚坐标轴上才可能认同 $h$ 与 $-h$。取 $h=i$，可提升的水平标签只有 $[1]$ 和 $[i]$，而 $j$ 的共轭固定这两个标签并交换 $i,-i$。因此这两类各有两个带符号类，其余可提升类各有四个。加入反定向换标架只额外允许水平标签取逆，仍保持穿喉共轭类和 $s$，所以这两类仍各有两个带符号类。受阻类的纤维为空。 [原书面证明与独立整数枚举](https://github.com/the-omega-institute/trureturing-books/issues/7585#issuecomment-7425384087) · [类映射纤维的书面推导](https://github.com/the-omega-institute/trureturing-requests/issues/1492#issuecomment-7426932653)
+对可提升的射影类，固定正规形后，可能的带符号类来自穿喉参数 $h,-h$ 与独立的水平符号 $s$。共轭保持 $h$ 的实部，故只在纯虚坐标轴上才可能认同 $h$ 与 $-h$。取 $h=i$，可提升的水平标签只有 $[1]$ 和 $[i]$，而 $j$ 的共轭固定这两个标签并交换 $i,-i$。因此这两类各有两个带符号类，其余可提升类各有四个。加入反定向换标架只额外允许水平标签取逆，仍保持穿喉共轭类和 $s$，所以这两类仍各有两个带符号类。受阻类的纤维为空。 [原书面证明与独立整数枚举](https://github.com/the-omega-institute/trureturing-books/issues/7585#issuecomment-7425384087) · [类映射纤维的书面推导](https://github.com/the-omega-institute/trureturing-requests/issues/1492#issuecomment-7426932653) Lean 在两种换标架下验证遗忘符号的商映射，并对每个射影类计算其纤维。
 :::
 
 **折半以后，地址的等概率还能代表弧长吗？** 把母胞中的射线写成 $x+y+z=1$ 的非负三元组。在镜面 $x=y$ 上用 $t=z\in[0,1]$ 定位。采用逐位成对的行列地址，一个对角帧 $(i,i)$ 依次给出三个二位字，每个字为中心 $00$ 或第三角 $11$。中心把 $(x,y,z)$ 送到 $(y+z,x+z,x+y)$，第三角把它送到 $(x,y,x+y+z)$。除以坐标和，镜面上的两个映射便是 $f_0(t)=(1-t)/2$ 和 $f_1(t)=1/(2-t)$。帧尾交换 $x,y$ 固定这条镜面上的每一点。按矩阵右乘，新字作用在复合的最内侧。首层两格各占区间的一半；若先走右格，下一层的分点在 $f_1(1/2)=2/3$，把 $[1/2,1]$ 分成 $1:2$。[逐胞列标与采样约定](https://github.com/the-omega-institute/trureturing-books/issues/7349#issuecomment-7410661532)
