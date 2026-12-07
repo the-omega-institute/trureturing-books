@@ -346,6 +346,36 @@ $$
 **反着走，手性翻转。** 同一个三角形改走 $N \to +Y \to +X \to N$：品红的面积一样大，琥珀色的箭头却往另一边转 $\frac{\pi}{2}$，右下角青色的指针停在 $-\frac{\pi}{4}$。三个相邻内积的模平方仍然都是 $\frac{1}{2}$：只看模平方，分不出这两种走法。
 :::
 
+四个态可以具有相同的三点乘积，却保留不同的四点相位。取带标签的单位向量 $\psi_1,\ldots,\psi_4$，满足 $\psi_1\perp\psi_3$ 和 $\psi_2\perp\psi_4$。定向相邻重叠 $12,23,34,41$ 的模长依次为正数 $a,b,c,d$，四点乘积记为 $abcdz$，其中 $z$ 为单位复数。调整各向量的相位，使沿环前三项重叠为正实数。按 $(1,3,2,4)$ 排列向量，所得标准格拉姆矩阵的两个对角块都是单位矩阵，右上块为
+$$
+B=\begin{pmatrix}a&d\overline z\\b&c\end{pmatrix}.
+$$
+设 $s=1-a^2-b^2$、$t=1-c^2-d^2$，并记 $T=(st-a^2d^2-b^2c^2)/(2abcd)$。
+
+::: {.theorem #thm-four-state-gram-phase title="四点相位的可行域与最小实现维数" lean="D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.cycle_realization_iff D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.phase_exists_iff D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.rank_cases D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.rank_two_iff"}
+设 $a,b,c,d$ 为正数，$z$ 为单位复相位。恰在 $s,t\ge0$ 且 $\Re z\le T$ 时，存在实现这些重叠与相位的向量。恰在 $s,t\ge0$ 且 $st\ge(ad-bc)^2$ 时，至少存在一个可行相位。
+
+对可行相位，记 $D=st-|ad\overline z+bc|^2$。若 $D>0$，最小复维数为 $4$。若 $D=0$ 且 $s,t$ 至少一个为正，则为 $3$。若 $s=t=0$，则为 $2$。标准格拉姆矩阵的秩为 $2$ 当且仅当 $a=c,\ b=d,\ a^2+b^2=1,\ z=-1$。
+:::
+
+::: proof
+前三项重叠的模长与四点乘积的模已经决定了最后一边的模长。由 $abc>0$ 即可消去公因子，得到 $d$。对标准格拉姆矩阵的二次型配方，得到舒尔补 $I-B^*B$。它的对角元为 $s,t$，非对角元的模平方为 $|ad\overline z+bc|^2$。半正定等价于两个对角元及行列式非负。展开行列式即得 $\Re z$ 的上界，而 $z=-1$ 使非对角元的模最小。
+
+同一分块消元表明，原矩阵的秩等于 $2+\operatorname{rank}(I-B^*B)$。半正定格拉姆矩阵可在与其秩相等的维数中分解成向量，任何实现的向量张成空间都具有这个维数。秩为 $2$ 时舒尔补为零。非对角元给出 $ad=bc$ 与 $z=-1$，再由两个对角方程得到 $a=c$ 与 $b=d$。完整证明已由 Lean 内核核验。
+:::
+
+当 $s,t\ge0$ 时，若 $T<-1$，可行相位集为空。若 $T=-1$，可行集只有 $-1$。若 $-1<T<1$，可行集是以 $-1$ 为中心的一段闭弧。若 $T\ge1$，整个单位圆都可行。四条边的模长同为正数 $r$ 时，判据化为 $r^2(2+|1+z|)\le1$。写成 $z=e^{i\theta}$ 后，括号内为 $2+2|\cos(\theta/2)|$。严格不等式给出最小维数四。当且仅当 $r<1/2$ 时，它对所有相位成立。 [相位分支](lean:D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.phase_ranges) · [等模长判据](lean:D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.equal_modulus_iff) · [对所有相位成立的锐界](lean:D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.equal_modulus_forall_posDef_iff)
+
+::: {.theorem #thm-four-state-gram-lower-degree title="两点与三点乘积无法确定四点相位" lean="D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.lower_degree_ambiguity"}
+取两个上述可行的四态格拉姆矩阵，固定相同的正相邻模长。两者的全部两点转移概率和三点巴格曼乘积都相等，包括带重复标签的乘积。定向四点乘积相等当且仅当相位相等。
+:::
+
+::: proof
+三个不同标签构成的三角形总经过一条正交边，乘积为零。带重复标签的乘积等于某个重叠的模平方或 $1$。定向四点乘积为 $abcdz$，且 $abcd>0$。完整证明已由 Lean 内核核验。
+:::
+
+取 $a=b=c=d=1/3$。相位 $z=1$ 和 $z=-1$ 的最小实现维数都是四。两组态的两点与三点数据相同，定向四点乘积则分别为 $1/81$ 和 $-1/81$。Chien 与 Waldron 的例 2.5 给出了循环乘积的相位机制。Reff 的增益环谱也可推出等模长判据，把格拉姆矩阵写作 $I+rA$ 即可，其中 $A$ 为单位增益环的邻接矩阵。 [Chien–Waldron](https://arxiv.org/abs/1312.5393) · [Reff](https://arxiv.org/abs/1110.4554)
+
 ### 10.4.1 无时间诠释：格拉姆几何如何约束因果相容空间？ {#sec-timeless-gram-causality}
 
 > **作者原话**：“顺序无关的本质就是根本不存在前后的时间......因果就是这样必然”,这句话直接把人类困扰了两千五百年的“时间之谜”与“休谟因果死结”一刀劈开了。

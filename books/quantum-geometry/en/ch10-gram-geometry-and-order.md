@@ -340,6 +340,36 @@ Notice that [@lemma-unit-gram-equality] requires overlap equal to $1$, not modul
 **Walked the other way, the handedness flips.** The same triangle taken as $N \to +Y \to +X \to N$: the magenta area is just as large, but the amber arrow turns $\frac{\pi}{2}$ the other way and the cyan needle at the lower right stops at $-\frac{\pi}{4}$. The three neighbouring squared moduli are still all $\frac{1}{2}$: squared moduli alone cannot tell the two walks apart.
 :::
 
+Four states can hide a phase even when all triangle products are known. Take labelled unit vectors $\psi_1,\ldots,\psi_4$ with $\psi_1\perp\psi_3$ and $\psi_2\perp\psi_4$. The oriented adjacent overlaps $12,23,34,41$ have positive moduli $a,b,c,d$, and their product is $abcdz$ for a unit complex number $z$. Rephasing the vectors makes the first three overlaps positive. In the order $(1,3,2,4)$, the resulting normal Gram matrix has identity diagonal blocks and upper off-diagonal block
+$$
+B=\begin{pmatrix}a&d\overline z\\b&c\end{pmatrix}.
+$$
+Define $s=1-a^2-b^2$, $t=1-c^2-d^2$, and $T=(st-a^2d^2-b^2c^2)/(2abcd)$.
+
+::: {.theorem #thm-four-state-gram-phase title="Feasible Four-Point Phase and Least Realization Dimension" lean="D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.cycle_realization_iff D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.phase_exists_iff D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.rank_cases D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.rank_two_iff"}
+For positive $a,b,c,d$ and a unit phase $z$, these overlaps and phase are realizable exactly when $s,t\ge0$ and $\Re z\le T$. A phase exists exactly when $s,t\ge0$ and $st\ge(ad-bc)^2$.
+
+For a feasible phase, write $D=st-|ad\overline z+bc|^2$. The least complex dimension is $4$ if $D>0$, $3$ if $D=0$ and at least one of $s,t$ is positive, and $2$ if $s=t=0$. The normal Gram matrix has rank $2$ exactly when $a=c,\ b=d,\ a^2+b^2=1,\ z=-1$.
+:::
+
+::: proof
+The first three overlap moduli and the magnitude of the four-point product already force the closing modulus to be $d$, since $abc>0$. Completing the square in the quadratic form of the normal Gram matrix leaves the Schur complement $I-B^*B$. Its diagonal entries are $s,t$, and the squared modulus of its off-diagonal entry is $|ad\overline z+bc|^2$. Positive semidefiniteness requires nonnegative diagonal entries and determinant. Expanding the determinant gives the bound on $\Re z$. The smallest off-diagonal modulus occurs at $z=-1$.
+
+The same block elimination gives the rank as $2+\operatorname{rank}(I-B^*B)$. A positive semidefinite Gram matrix factors into vectors in a space of its rank. Every realization spans a space of that rank. Rank $2$ forces the Schur complement to vanish. Its off-diagonal then gives $ad=bc$ and $z=-1$. Its two diagonal equations give $a=c$ and $b=d$. The full proof is checked by the Lean kernel.
+:::
+
+When $s,t\ge0$, the phase set is empty for $T<-1$, equals $\{-1\}$ at $T=-1$, is a closed arc about $-1$ for $-1<T<1$, and is the whole unit circle for $T\ge1$. For common positive modulus $r$, feasibility reduces to $r^2(2+|1+z|)\le1$. With $z=e^{i\theta}$ the factor is $2+2|\cos(\theta/2)|$. The strict inequality gives dimension four, and holds for every phase exactly when $r<1/2$. [Phase cases](lean:D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.phase_ranges) · [Equal moduli](lean:D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.equal_modulus_iff) · [Sharp bound for all phases](lean:D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.equal_modulus_forall_posDef_iff)
+
+::: {.theorem #thm-four-state-gram-lower-degree title="Pair and Triangle Products Cannot Determine a Feasible Four-Point Phase" lean="D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.lower_degree_ambiguity"}
+Fix the same positive adjacent moduli in two feasible four-state Grams of this form. Every pair transition probability and every three-point Bargmann product agrees between them, including products with repeated labels. The oriented four-point products agree exactly when their phases agree.
+:::
+
+::: proof
+Every triangle with three distinct labels contains an opposite pair, so its product vanishes. Repetition gives either a squared overlap modulus or $1$. The oriented cycle product is $abcdz$, and $abcd>0$. The full proof is checked by the Lean kernel.
+:::
+
+With $a=b=c=d=1/3$, the phases $z=1$ and $z=-1$ both give least dimension four. They give identical pair and triangle data and respective four-point products $1/81$ and $-1/81$. The cycle-product mechanism appears in Chien and Waldron, Example 2.5. Reff's gain-cycle spectrum gives the equal-modulus bound via the spectrum of $I+rA$, with $A$ the unit-gain cycle adjacency. [Chien–Waldron](https://arxiv.org/abs/1312.5393) · [Reff](https://arxiv.org/abs/1110.4554)
+
 ### 10.4.1 A Timeless Interpretation: How Gram Geometry Constrains Causally Compatible Choices {#sec-timeless-gram-causality}
 
 > **Author's Original Words**: *"The essence of order-independence is that sequential before-and-after time simply does not exist at all... and that is why causality is so necessary."* This single sentence slices straight through the 2,500-year-old "riddle of time" and "Hume's knot of causality."
