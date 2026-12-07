@@ -569,6 +569,48 @@ The rotations preserving the fixed library of 64 gates by conjugation are exactl
 
 The registered pair satisfies $q_0=(x,y,0)$ and $q_1=(\cos\lambda\,x,\cos\lambda\,y,\pm\sin\lambda)$. Indeed the prescribed absolute latitude difference equals the angular separation, so their horizontal directions agree. The second axis has one more nonzero coordinate than the first. Signed coordinate permutations preserve the number of nonzero coordinates, which rules out a rotation preserving the fixed gate library and exchanging this pair, including the bisector half-turn above.
 
+## Common phase and prefix clocks under the bisector exchange
+
+`ARGUED / CERT` For the registered pair of preparation axes, the original and bisector-conjugate gate libraries give identical signed overlaps at every corresponding step. The smallest gate alphabet containing the original library and closed under conjugation by this half-turn has 128 gates at the registered slope $2/5$. It has 124 at one exceptional folded azimuth.
+
+Write the equatorial and tilted axes as $p_0=(x,y,0)$ and $p_1=c p_0+\sigma e_z$, with $c=\cos\lambda$, $\sigma=\sin\lambda>0$ and $x^2+y^2=1$. The opposite sign of $\sigma$ is covered by reflecting $z$. The bisector half-turn $T=2mm^{\mathsf T}-I$ about $m=(p_0+p_1)/\|p_0+p_1\|$ sends $p_0$ to $p_1$. It lifts to the quaternion automorphism $S=\operatorname{diag}(1,T)$. If $G_{a_j}$ is the bilateral gate selected by the prime address $a_j$ at step $j$, pair it with $S G_{a_j}S^{-1}$ in the second library. From the initial preparations $q_0$ and $S q_0$, induction gives the corresponding prefix states $q_j$ and $S q_j$. At every step the signed overlaps are equal, since
+
+$$
+\langle S q_{j-1},S q_j\rangle=\langle q_{j-1},q_j\rangle .
+$$
+
+This preserves the positive-overlap guard, each logarithmic increment, every cumulative overlap clock and the phase $\exp(i\kappa\gamma C_j)$ at each shared signed zero ordinate $\gamma$. The equality holds per ordinate, so it also holds after averaging with the common RH-based phase law. The selected addresses and their order are carried over through the correspondence between the two libraries. For the five-mean calibration, replace $V,M$ by $VT^{\mathsf T},MT^{\mathsf T}$ in the second library. Acting on the rotated axis cancels $T^{\mathsf T}$, so the same visible classes, coefficients and error cube apply at every cutoff where the original report is exact. The clock comparison uses corresponding conjugate gates and corresponding endpoints in the two libraries.
+
+### Size and coefficient field of the finite alphabet
+
+Each native gate has left and right factors $(1+\epsilon_1 i+\epsilon_2 j+\epsilon_3 k)/2$. The two factors of a bilateral gate are unique up to simultaneous sign, and positive real parts fix that sign. The number of gates in the intersection with the conjugate library is therefore the square of the number of cube corners $\epsilon$ for which $T\epsilon$ is again a cube corner.
+
+The bisector has $m_z^2=(1-c)/2<1/3$. Thus $|2(m\cdot\epsilon)m_z|<2$. If the last coordinate of $T\epsilon$ is a sign, the formula $2(m\cdot\epsilon)m_z-\epsilon_z$ forces it to be $-\epsilon_z$. Hence $m\cdot\epsilon=0$ and $T\epsilon=-\epsilon$. In the folded wedge $x\ge y\ge0$, perpendicularity reduces to
+
+$$
+\epsilon_x x+\epsilon_y y+\epsilon_z\tan(\lambda/2)=0.
+$$
+
+Because $x+y\ge1>\tan(\lambda/2)>0$, there are exactly two antipodal corner solutions when $x-y=\tan(\lambda/2)$. At every other folded azimuth there are zero. The intersection contains four gates in the exceptional case and zero otherwise. The original library and its conjugate therefore have a union of size 124 or 128 respectively. Conjugation by $S$ exchanges the copies, and every closed alphabet containing the original library must contain this union.
+
+The matrix entry $T_{zz}=-c$ is irrational at the registered latitude, since $c^2=29908125/30313442$ is in lowest terms with nonsquare numerator. At slope $2/5$ the complete coefficient field of the conjugated library is
+
+$$
+\mathbb Q(c,d),\qquad d=\frac{\sigma}{\sqrt{29}}.
+$$
+
+The upper two by two block of $T$ is $(1+c)(x,y)^{\mathsf T}(x,y)-I_2$ and its upper right column is $(5d,2d)^{\mathsf T}$. These entries give the asserted field for $T$ and contain both generators. To recover $T$ from the conjugated gates, use three linearly independent cube corners $\epsilon$. For the scalar-fixing gate with both factors equal to the rotor for $\epsilon$, the vector of entries $(32,13,21)$ of the difference between its spatial matrix and its transpose is $\epsilon$. After conjugation it is $T\epsilon$. These three vectors recover $T$ by an invertible rational matrix. The three rationals $c^2,d^2,c^2d^2$ are nonsquares, so the field has degree four. Exact coefficients can be represented in the basis $1,c,d,cd$.
+
+The six existing prime registers can be used in each chart. A seventh binary register $b$ selects the chart, for example with address $17^b a$ for an original address $a\mid30030$. At slope $2/5$ these 128 codes distinguish 128 actions, so seven binary registers are necessary and sufficient for this address selection. The zero mark still selects the six original address bits. Decode a stored chart state $(b,q)$ as $S^bq$ in the common spatial frame. Updating $q$ by the original rational matrix $G_a$ then applies $S^bG_aS^{-b}$ to the decoded state. Toggling the chart bit while keeping $q$ fixed applies the bisector exchange. Thus the chart computation reuses the rational gate updates, and explicit decoding into the common spatial frame uses the algebraic coefficients above.
+
+### Closure under the native preparation rotations
+
+The finite alphabet above is closed under the bisector exchange. Closure under conjugation by that exchange and all the native scalar-fixing preparation rotations requires infinitely many gates.
+
+Let $H=R_z$ be the native axial half-turn. The axes of $T$ and $H$ make angle $\pi/2-\lambda/2$, so $TH$ rotates through $\pi-\lambda$ around the horizontal line perpendicular to $(x,y,0)$. The preceding infinite-order result for $\lambda/\pi$ gives a dense rotation circle in the closure of the powers of $TH$. Conjugating by the native coordinate cycle gives a second circle with a distinct axis. The Lie algebra generated by their two axial infinitesimal rotations contains the cross product of the axes, hence has dimension three. The closed group generated by the bisector exchange and the native rotations is therefore all of $SO(3)$.
+
+For a finite alphabet invariant under conjugation by those generators, the closure would still act on the alphabet by conjugation. The connected group $SO(3)$ has singleton orbits in a finite set. The original scalar-fixing gates include a nonidentity rotation about a body diagonal, whose conjugates have continuously varying axes. Thus including all of this covariance forces an infinite alphabet.
+
 ## A relative error bound at large cutoffs
 
 Choose one distinct visible representative of each of the eight Haar rows and use its empirical conditional mean. Suppose the complete twelve-sign frequencies have relative errors at most $\epsilon\le1/2$. The exact native completion sets for an outer row are $(2\sigma,0,0)$, $(0,0,2)$, and two copies of $(\sigma,\tau,1)$. For an inner row they are two copies of $(\sigma,\tau,1)$, together with $(0,\tau,1)$ and $(0,0,1)$. These identities hold for all eight representatives of each target in each hidden pair.
