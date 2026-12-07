@@ -138,7 +138,49 @@ $$
 
 Here is a direct proof. Combine equal eigenvalues into distinct values $\gamma_\ell$ with multiplicities $m_\ell>0$, and set $W_{j\ell}=\gamma_\ell^j$. The spectral theorem gives $H_n=W\operatorname{diag}(m_\ell)W^{\mathsf T}$, so it is positive semidefinite. Choosing $\min(n,r)$ distinct nodes and the same number of powers starting at $0$ gives an invertible Vandermonde submatrix, proving the stated rank. At $n=d$, retain the repeated eigenvalue list and put $V_{ji}=\lambda_i^j$, so $H_d=VV^{\mathsf T}$. The Vandermonde determinant formula gives the product, including its zero value for repeated nodes. Thus $H_d\succ0$ exactly when all eigenvalues are simple, and $d-\operatorname{rank}H_d=\sum_{\ell=1}^r(m_\ell-1)$. For example, $A=\gamma I_2$ gives $H_2=2\bigl(\begin{smallmatrix}1&\gamma\\\gamma&\gamma^2\end{smallmatrix}\bigr)$ with determinant $0$; replacing it by $\operatorname{diag}(\gamma-\varepsilon,\gamma+\varepsilon)$, $\varepsilon>0$, gives determinant exactly $4\varepsilon^2$.
 
-This connects trace and positivity routes to the same finite simplicity test. Applying it to a finite zero family still requires a multiplicity-preserving spectral realization, its full dimension and the correct trace moments. An arbitrary finite positive-definite Gram matrix supplies none of those inputs. These matrix identities are proved manually; they provide no Lean verification of simple zeta zeros.
+**How many exact trace moments are needed?** Forming $H_d$ directly uses $s_{2d-2}$; a known dimension $d\ge3$ permits a shorter reading. For every known $d\ge1$, the first $d$ positive exact traces $s_1,\ldots,s_d$ determine the characteristic polynomial and hence whether the spectrum is simple. Write $P(X)=X^d+c_1X^{d-1}+\cdots+c_d$. Newton's identities
+
+$$
+s_k+c_1s_{k-1}+\cdots+c_{k-1}s_1+kc_k=0,
+\qquad 1\le k\le d
+$$
+
+recover its coefficients recursively; at $k=1$ the intervening sum is empty. The source theorem [`power_sums_determine_split_characteristic_polynomial`](trureturing:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.lean) ([frozen state](trureturing:Golden/Frozen/state/D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.lean.json)) already proves that, over a characteristic-zero field, two enumerated spectra of $d$ elements counted with multiplicity have the same monic split polynomial if their first $d$ positive power sums agree. Here the self-adjoint spectral theorem separately converts traces into these power sums, and the manual test $\gcd(P,P')=1$ detects simplicity. Those two steps are outside the cited declaration.
+
+For every $d\ge2$, one fewer trace cannot decide uniformly over this matrix class, even with spectra restricted to $[1,3]$. The smallest example is $C=\operatorname{diag}(2+1/\sqrt2,2-1/\sqrt2)$ and $D=2I_2$: both have trace $4$, but only $C$ is simple. For the general construction, let $0\le j<d$ and take
+
+$$
+\begin{aligned}
+a_j&=\cos\frac{(2j+1)\pi}{2d},
+&b_j&=\cos\frac{(2j+1)\pi}{d},\\
+C&=\operatorname{diag}(2+a_j),
+&D&=\operatorname{diag}(2+b_j).
+\end{aligned}
+$$
+
+Both are strictly positive real self-adjoint matrices. The first-kind Chebyshev polynomial $T_d(\cos\theta)=\cos(d\theta)$ has leading coefficient $2^{d-1}$, giving
+
+$$
+\begin{aligned}
+P_C(X)&=2^{1-d}T_d(X-2),\\
+P_D(X)&=2^{1-d}\bigl(T_d(X-2)+1\bigr)
+       =P_C(X)+2^{1-d}.
+\end{aligned}
+$$
+
+Multiplicity needs proof here, not just a list of roots. The $a_j$ are distinct; the $b_j$ agree precisely in pairs $j\leftrightarrow d-1-j$, with the additional singleton $-1$ for odd $d$. Each paired value lies in $(-1,1)$ and satisfies $T_d'(\cos\theta)=d\sin(d\theta)/\sin\theta=0$, so it is at least a double root of $T_d+1$. These double roots and the odd singleton exhaust degree $d$, proving the displayed characteristic polynomials with their exact multiplicities. Thus $C$ is simple and $D$ has exactly $\lceil d/2\rceil$ distinct eigenvalues. Only the constant coefficients differ, so Newton's recurrence yields
+
+$$
+\begin{aligned}
+\operatorname{Tr}(C^k)&=\operatorname{Tr}(D^k),
+&&0\le k<d,\\
+\operatorname{Tr}(D^d)-\operatorname{Tr}(C^d)&=-\frac{d}{2^{d-1}}.
+\end{aligned}
+$$
+
+Moreover, **every complete Hankel section** $H_n$ available from this common prefix, $1\le n\le\lceil d/2\rceil$, is identical and strictly positive definite for both: its highest power is $2n-2\le d-1$, and the rank formula above gives rank $n$ for each spectrum. Strict positivity of those sections therefore cannot supply the missing $d$-th trace. This is a worst-case bound for a consecutive exact prefix over the entire known-dimension matrix class. It does not say that every shorter prefix has both realizations, or address arbitrarily selected orders, noisy readings or infinite spectra. At $d=1$ the spectrum is always simple, so there is no lower-bound counterexample.
+
+This connects trace and positivity routes to the same finite simplicity test and specifies the data it needs. Applying it to a finite zero family still requires a multiplicity-preserving spectral realization, its full dimension and the correct trace moments. An arbitrary finite positive-definite Gram matrix supplies none of those inputs. Apart from the separately identified power-sum declaration, these matrix arguments are manual proofs; they provide no Lean verification of simple zeta zeros.
 :::
 
 Approximation theory supplies another reading of multiplicity: retaining the derivative constraints at a zero together can raise the cost from $m$ to $m^2$. [Appendix B §B.2.1](appendix-b.md#sec-om-appb-hilbert-multiplicity) derives this factor from a rational Hilbert matrix, converts Gram and target-correlation errors into a finite-scale distance lower bound, and derives jet Gram and target-correlation budgets from Burnol's unitary representation on the full half-line. An invertible triangular change of basis gives an exact oscillatory principal matrix while changing target correlations into derivatives of the product of the multiplier and target function. An explicit digamma remainder then determines the first target moment's sign at heights at least $14$; retaining it strengthens the numerator of the two-jet witness's distance lower bound. For conjugate double zeros, the cutoff kernel also supplies explicit height constants, making the complete distance lower bound evaluable from height and scale alone; an explicit sufficient logarithmic cutoff retains at least half of the pair's limiting cost. Multiplier derivatives, frequency separation and actual annihilation relations determine whether the certificate applies to arithmetic approximation; block orthogonality in the model limit alone does not settle simplicity.
