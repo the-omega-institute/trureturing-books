@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "f881c2c122d71b8f6f06896cdee0280851ea772f",
-  "pinned_at": "2026-12-07T12:25:36Z",
+  "pinned_at": "2026-12-07T12:56:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19819,6 +19819,19 @@
       "statement_id": "sha256:0b6dbed002d109cc1d78952075a964728f0c4b0207402578c4d6d20ecfec8a02",
       "line": 386,
       "signature": "theorem optimal_spin_chsh_squared (P R : Law) : let optimum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCHSHUpper.maximal_spin_chsh_squared": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCHSHUpper",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCHSHUpper.maximal_spin_chsh_squared",
+      "kind": "theorem",
+      "statement_id": "sha256:52583d4d585cebbdfa083b2b6ca6d800a30c71159ac96ea514bd3d17b1da02b5",
+      "line": 590,
+      "signature": "theorem maximal_spin_chsh_squared (P R : Law) : let optimum",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

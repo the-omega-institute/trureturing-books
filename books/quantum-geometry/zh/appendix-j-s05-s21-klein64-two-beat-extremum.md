@@ -1,10 +1,10 @@
 # J.5.21 对手任取八格：两拍的极值与平局轨道附近的结构 {#sec-klein64-two-beat-extremum}
 
-[J.5.16](appendix-j-s05-s16-klein64-low-rank.md#sec-klein64-low-rank) 第 7 节的引理 20 给出：对手任取按份分开的八格时，一拍之后权重之比的最小值 $\mathfrak z(\rho)$，以及取到它的八格。定理 W 证明了纯初态 $\gamma_1\ge4\gamma_2$ 时同一条历史上 $\mathsf z_2\ge\mathsf z_1\ge\mathsf z_0$。背景是 J.5.16 末节的猜想：纯态的 $\gamma_2<\tfrac15$ 时第一份胜出。对手每一拍任取八格时，它只在 $0<1-c\le\tfrac1{40}$ 上已经证明（[J.5.20](appendix-j-s05-s20-klein64-threshold-near-one.md#sec-klein64-threshold-near-one) 定理 P⁺），其余的 $c$ 上连权重之比逐拍不减也只证到第二拍（定理 W）。本页问的是不同历史之间的比较：对手每一拍都取引理 20 的八格（初态平局时，这就是每一拍都使当拍的态平局的八格），是不是使若干拍之后的权重之比最小的打法？回答分四层。两拍时，在一个显式的范围里是：纯初态满足 $4\gamma_2\le\gamma_1$，并且 $\gamma_1\le250\gamma_2$ 或 $c\ge\tfrac{97}{1000}$，则对任意两组按份分开的八格，两拍之后的权重之比不低于逐拍取引理 20 的八格时的值（定理 E，第 3 节）。这个范围之外有精确的反例，例如 $c=\tfrac1{20}$、初始的权重之比为 $1000$（第 4 节）。三拍起只有数值：反例只在 $c\le0.45$、权重之比已经很大时找到（第 5 节）。平局的轨道附近有一条精确的展开式，说明扰动的三个分量里只有张量分量使下一拍的比降低（第 6 节）。
+[J.5.16](appendix-j-s05-s16-klein64-low-rank.md#sec-klein64-low-rank) 第 7 节的引理 20 给出：对手任取按份分开的八格时，一拍之后权重之比的最小值 $\mathfrak z(\rho)$，以及取到它的八格。定理 W 证明了纯初态 $\gamma_1\ge4\gamma_2$ 时同一条历史上 $\mathsf z_2\ge\mathsf z_1\ge\mathsf z_0$。背景是 J.5.16 末节的猜想：纯态的 $\gamma_2<\tfrac15$ 时第一份胜出。对手每一拍任取八格时，它只在 $0<1-c\le\tfrac1{40}$ 上已经证明（[J.5.20](appendix-j-s05-s20-klein64-threshold-near-one.md#sec-klein64-threshold-near-one) 定理 P⁺），其余的 $c$ 上连权重之比逐拍不减也只证到第二拍（定理 W）。本页问的是不同历史之间的比较：对手每一拍都取引理 20 的八格（初态平局时，这就是每一拍都使当拍的态平局的八格），是不是使若干拍之后的权重之比最小的打法？回答分四层。两拍时回答是完整的。纯初态满足 $4\gamma_2\le\gamma_1$，并且 $\gamma_1\le250\gamma_2$ 或 $c\ge c_\sharp$（$c_\sharp\approx0.0969513663$ 是一个十三次整系数多项式的唯一正根），则对任意两组按份分开的八格，两拍之后的权重之比不低于逐拍取引理 20 的八格时的值（定理 E，第 3 节）。$0<c<c_\sharp$ 时有一个门槛 $\mathsf z_\sharp(c)>250$：初始的权重之比不超过门槛时结论成立，超过门槛时有精确的反例，例如 $c=\tfrac1{20}$、初始的权重之比为 $1000$（定理 E′，第 4 节）。三拍起只有数值：反例只在 $c\le0.45$、权重之比已经很大时找到（第 5 节）。平局的轨道附近有一条精确的展开式，说明扰动的三个分量里只有张量分量使下一拍的比降低（第 6 节）。
 
-证据。第 2 节的事实 1 至 5、第 3 节的引理 1 至 3 与定理 E 的第 1、2、3、5、6 步、第 4 节的判据在 $\check w^*$ 可行处是精确的这一条、第 6 节平局轨道的递推与它趋于零的条件、命题 1 与命题 2，是手工推导；命题 1 的两条恒等式另用符号计算核对（$\mathbf e$ 取第一个坐标向量，$R$ 取一般的迹为零的对称阵），命题 2 另用高精度数值核对，事实 1 至 5 另用四十位精度的随机 $5\times5$ 与 $8\times8$ 矩阵核对。定理 E 第 4 步的系数由符号计算得到，并与 J.5.16 定理 W 证明第 1 步的式子对照（精确计算）；第 2 步的式子另用四十位精度的真实两拍核对。定理 E 第 7 步的非负性是计算机辅助的证明（精确有理数的伯恩斯坦系数，两份独立写成的核对）。第 4 节的反例、$\mathcal P^\sharp$ 的首项系数在 $(0,1)$ 里的根、第 6 节的例 2 与 J.5.16 的 (iv) 在本页记号下的值，是精确计算；例 1 另用五十位精度的 $8\times8$ 矩阵核对。只是数值（`NUM`）的是：第 4 节 $\mathcal P^\sharp<0$ 的区域的边界与 $\check w^*$ 的可行性，第 5 节的全部内容（反例另用五十位精度核对）。用到的前文结论是：J.5.16 第 7 节的引理 20 与它后面的例 (1)、(2)，定理 W（只用它证明第 1 步的式子），定理 F 末尾的平局轨道，「只看当拍的条件不够」里的 (iv)；J.5.13 第 8 节「一拍后两份的迹」。
+证据。第 2 节的事实 1 至 5、第 3 节的引理 1 至 3 与定理 E 的第 1、2、3、5、6 步、第 4 节的判据在 $\check w^*$ 可行处是精确的这一条、定理 E′ 由证书推出结论的各步、第 6 节平局轨道的递推与它趋于零的条件、命题 1 与命题 2，是手工推导；命题 1 的两条恒等式另用符号计算核对（$\mathbf e$ 取第一个坐标向量，$R$ 取一般的迹为零的对称阵），命题 2 另用高精度数值核对，事实 1 至 5 另用四十位精度的随机 $5\times5$ 与 $8\times8$ 矩阵核对。定理 E 第 4 步的系数由符号计算得到，并与 J.5.16 定理 W 证明第 1 步的式子对照（精确计算）；第 2 步的式子另用四十位精度的真实两拍核对。定理 E 第 7 步的证书与定理 E′ 里 $\check w^*$ 可行的证书是计算机辅助的证明（精确有理数的伯恩斯坦系数与笛卡尔符号法则；每条证书都有两份独立写成的核对）。第 4 节的反例、$c_\sharp$ 的有理包围区间、第 6 节的例 2 与 J.5.16 的 (iv) 在本页记号下的值，是精确计算；例 1 另用五十位精度的 $8\times8$ 矩阵核对；定理 E′ 的反例另在 $c=\tfrac1{100},\tfrac1{20},\tfrac{19}{200}$ 各取一个超过门槛的初始之比，用精确有理数的 $8\times8$ 矩阵真实地走两拍核对。只是数值（`NUM`）的是：第 4 节门槛 $\mathsf z_\sharp(c)$ 的数值与它的最小值，第 5 节的全部内容（反例另用五十位精度核对）。用到的前文结论是：J.5.16 第 7 节的引理 20 与它后面的例 (1)、(2)，定理 W（只用它证明第 1 步的式子），定理 F 末尾的平局轨道，「只看当拍的条件不够」里的 (iv)；J.5.13 第 8 节「一拍后两份的迹」。
 
-**记号。** 沿用 [J.5](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-two-sheet-beat)，含义不变：保留率 $c=1-\eta$，结论 8 第 3 条的 $r_Q(c)$。沿用 [J.5.13](appendix-j-s05-s13-klein64-lead-constant.md#sec-klein64-lead-constant)，含义不变：第 8 节的 $v,\Pi_1,\Pi_2,\gamma_1,\gamma_2$ 与 $\pi_i$（按 J.5.16 定理 W 证明第 1 步的用法，是 $v$ 在第一拍各格上的分量的平方）；“胜出”。沿用 [J.5.15](appendix-j-s05-s15-klein64-rate-near-one.md#sec-klein64-rate-near-one)，含义不变：$\varepsilon=1-c$。沿用 J.5.16，含义不变：对角块 $A,D$ 与跨叶块 $B$，八格 $\mathbf f_1,\dots,\mathbf f_8$（前四格在第一份），第 7 节的 $\rho_n,\mathsf S_n,\mathsf z_n,\mathsf z(\cdot)$（$\mathsf S_n=c\rho_n+\varepsilon\operatorname{diag}\rho_n$，$\rho_{n+1}=\mathsf S_n^2$，第一拍是 $\mathsf S_0$），$\lambda_i(\cdot)$（第 $i$ 大的本征值），引理 20 与定理 W 的 $\mathfrak z(\cdot),\mathsf A_k,\mathsf D_k$ 与 $\rho_1$ 的三块 $A_1,D_1,B_1$，定理 F 末尾的 $\mathfrak J,\mathfrak M_n$，以及「只看当拍的条件不够」的 (iv)。本页另引入的记号只在本页有效，与前文的同名字母无关：第 2 节的 $M$ 与它的三块 $A_M,D_M,B_M$，迹为零的部分 $(\cdot)_0$，$Q(\cdot),\breve u(\cdot),\breve s(\cdot)$，单位本征向量 $\mathbf h_k$，$\mathbb E_1,\mathbb E_2,\operatorname{Var}_1,\operatorname{Var}_2$，$\rho_n^\flat,\mathsf z_n^\flat$；第 3、4 节的 $\hat\pi_i,\hat{\mathsf A}_m,\hat{\mathsf D}_m,\tilde A_1,\tilde D_1,\tilde B_1,\mathcal N_1,\mathcal N_2,\mathcal N_\times,\mathcal N_2^\circ,\mathcal N_\times^\circ,\mathcal N_1^\flat,\mathcal N_\times^\flat,\check\pi_i,\check{\mathsf A}_m,\check w,\check w^*,\mathcal P,\mathcal P_0,\dots,\mathcal P_4,\mathcal P^\sharp,\mathcal P^\sharp_0,c_\sharp$；第 2、6 节的 $\mathbf u$（$D$ 的秩为一时 $D=\mathbf u\mathbf u^{\!\top}$ 的单位向量）与 $\boldsymbol\beta=B\mathbf u$；第 6 节的 $Y,w,\breve x,\breve x_n,\breve x_\pm,\breve f,\mathbf e,T_{\mathbf e},\Pi_{\mathbf e}^\perp,R,\breve q,\mathbf r,R_\perp,\mathcal O_3,\breve t_k$。
+**记号。** 沿用 [J.5](appendix-j-s05-klein64-two-sheet-beat.md#sec-klein64-two-sheet-beat)，含义不变：保留率 $c=1-\eta$，结论 8 第 3 条的 $r_Q(c)$。沿用 [J.5.13](appendix-j-s05-s13-klein64-lead-constant.md#sec-klein64-lead-constant)，含义不变：第 8 节的 $v,\Pi_1,\Pi_2,\gamma_1,\gamma_2$ 与 $\pi_i$（按 J.5.16 定理 W 证明第 1 步的用法，是 $v$ 在第一拍各格上的分量的平方）；“胜出”。沿用 [J.5.15](appendix-j-s05-s15-klein64-rate-near-one.md#sec-klein64-rate-near-one)，含义不变：$\varepsilon=1-c$。沿用 J.5.16，含义不变：对角块 $A,D$ 与跨叶块 $B$，八格 $\mathbf f_1,\dots,\mathbf f_8$（前四格在第一份），第 7 节的 $\rho_n,\mathsf S_n,\mathsf z_n,\mathsf z(\cdot)$（$\mathsf S_n=c\rho_n+\varepsilon\operatorname{diag}\rho_n$，$\rho_{n+1}=\mathsf S_n^2$，第一拍是 $\mathsf S_0$），$\lambda_i(\cdot)$（第 $i$ 大的本征值），引理 20 与定理 W 的 $\mathfrak z(\cdot),\mathsf A_k,\mathsf D_k$ 与 $\rho_1$ 的三块 $A_1,D_1,B_1$，定理 F 末尾的 $\mathfrak J,\mathfrak M_n$，以及「只看当拍的条件不够」的 (iv)。本页另引入的记号只在本页有效，与前文的同名字母无关：第 2 节的 $M$ 与它的三块 $A_M,D_M,B_M$，迹为零的部分 $(\cdot)_0$，$Q(\cdot),\breve u(\cdot),\breve s(\cdot)$，单位本征向量 $\mathbf h_k$，$\mathbb E_1,\mathbb E_2,\operatorname{Var}_1,\operatorname{Var}_2$，$\rho_n^\flat,\mathsf z_n^\flat$；第 3、4 节的 $\hat\pi_i,\hat{\mathsf A}_m,\hat{\mathsf D}_m,\tilde A_1,\tilde D_1,\tilde B_1,\mathcal N_1,\mathcal N_2,\mathcal N_\times,\mathcal N_2^\circ,\mathcal N_\times^\circ,\mathcal N_1^\flat,\mathcal N_\times^\flat,\check\pi_i,\check{\mathsf A}_m,\check w,\check w^*,\mathcal P,\mathcal P_0,\dots,\mathcal P_4,\mathcal P^\sharp,\mathcal P^\sharp_0,c_\sharp,\ell_\sharp,\mathsf z_\sharp(\cdot)$；第 2、6 节的 $\mathbf u$（$D$ 的秩为一时 $D=\mathbf u\mathbf u^{\!\top}$ 的单位向量）与 $\boldsymbol\beta=B\mathbf u$；第 6 节的 $Y,w,\breve x,\breve x_n,\breve x_\pm,\breve f,\mathbf e,T_{\mathbf e},\Pi_{\mathbf e}^\perp,R,\breve q,\mathbf r,R_\perp,\mathcal O_3,\breve t_k$。
 
 ## 结论与骨架
 
@@ -13,8 +13,8 @@
 各条结论如下。
 
 - 一拍的精确式（第 2 节，手工推导）。把 $\operatorname{Tr}D$ 归一之后，一拍之后的权重之比减 $4$ 等于一个只含 $\mathsf z-4$、$Q$ 与 $\breve s$ 的分式（事实 1）；$D$ 的秩为一时，$Q/4$ 是两份看到的本征值的方差之差（事实 4）；八格不摊平第一份时，$Q$ 多出一项非负的增益（事实 2）；引理 20 的值由此重写（事实 3）；半拍态的跨叶块受一条记忆不等式约束（事实 5）。
-- 两拍的极值（第 3 节，定理 E，手工推导与计算机辅助的证明）。在完整的八维模型里，两份的八格都任取：$0<c<1$，$\mathsf z_0\ge4$，并且 $\mathsf z_0\le250$ 或 $c\ge\tfrac{97}{1000}$，则 $\mathsf z_2\ge\mathsf z_2^\flat$。证明把问题化成第一拍的格上权重的中心矩的一个多项式，再用两条矩不等式化成一个两变量多项式 $\mathcal P^\sharp_0(c,\mathsf z_0)$ 的非负性。
-- 范围之外（第 4 节，精确计算；边界的位置是 `NUM`）。上面的化简在一族权重上取等，所以 $\mathcal P^\sharp<0$ 且最优点可行处有精确的反例；例如 $c=\tfrac1{20}$、$\mathsf z_0=1000$ 时 $\mathsf z_2-\mathsf z_2^\flat\approx-1670.56$。$\mathcal P^\sharp<0$ 的区域里最小的 $\mathsf z_0$ 约为 $279.41$（`NUM`）。
+- 两拍的极值（第 3 节，定理 E，手工推导与计算机辅助的证明）。在完整的八维模型里，两份的八格都任取：$0<c<1$，$\mathsf z_0\ge4$，并且 $\mathsf z_0\le250$ 或 $c\ge c_\sharp$，则 $\mathsf z_2\ge\mathsf z_2^\flat$。证明把问题化成第一拍的格上权重的中心矩的一个多项式，再用两条矩不等式化成一个两变量多项式 $\mathcal P^\sharp_0(c,\mathsf z_0)$ 的非负性。
+- 范围之外（第 4 节，定理 E′，手工推导与计算机辅助的证明；门槛的数值是 `NUM`）。上面的化简在一族权重上取等，并且在 $\mathcal P^\sharp<0$ 处最优点 $\check w^*$ 总是可行的。所以对 $0<c<1$、$\mathsf z_0\ge4$，$\mathsf z_2\ge\mathsf z_2^\flat$ 对全部两拍的八格成立当且仅当 $\mathcal P^\sharp_0(c,\mathsf z_0)\ge0$。$c\ge c_\sharp$ 时这总成立；$0<c<c_\sharp$ 时它恰在 $\mathsf z_0\le\mathsf z_\sharp(c)$ 时成立，$\mathsf z_\sharp(c)>250$，超过门槛就有精确的反例；例如 $c=\tfrac1{20}$、$\mathsf z_0=1000$ 时 $\mathsf z_2-\mathsf z_2^\flat\approx-1670.56$。门槛的最小值约为 $279.41$（`NUM`）。
 - 更多拍（第 5 节，`NUM`）。三拍起 $\mathsf z_n\ge\mathsf z_n^\flat$ 不再普遍成立：在 $c\le0.45$ 找到反例，找到的反例处 $\mathsf z_n^\flat$ 都不低于约 $328$；$c\ge0.5$ 没有找到。$\mathsf z_n\ge\min(\mathsf z_n^\flat,19)$、权重之比逐拍不减、$\mathsf z_0=4$ 时 $\mathsf z_n\ge4$，都没有找到反例。
 - 平局轨道附近（第 6 节，手工推导）。以跨叶块定坐标，把半拍态写成平局形状加一个迹为零的扰动 $R$。下一拍的 $Q$ 有精确的展开式（命题 1）；在权重平局处，它的二次部分是 $(2+3\breve x)(2+\breve x)Q$ 加上三个分量的平方项，标量分量与向量分量的系数为正，张量分量的系数为负。由此有 $Q=0$ 而下一拍 $Q<0$ 的显式的态（例 2）；J.5.16 的 (iv) 是同一种现象。逐拍取引理 20 的八格时，三个分量的一阶倍率也算了出来（命题 2）。
 
@@ -76,7 +76,13 @@ $\rho$ 是纯态时后一条取等号。*证明。* 记 $D_\rho=\mathbf u\mathbf
 
 ## 两拍的极值
 
-**定理 E（两拍的极值；手工推导，其中第 4 步的展开是精确计算，第 7 步是计算机辅助的证明）。** 设 $0<c<1$，纯初态满足 $\gamma_1\ge4\gamma_2>0$，并且 $\mathsf z_0\le250$ 或 $c\ge\tfrac{97}{1000}$。对手在前两拍各任取一组按份分开的八格（完整的八维模型，两份都任取，两拍的可以不同）。则
+**定理 E（两拍的极值；手工推导，其中第 4 步的展开是精确计算，第 7 步是计算机辅助的证明）。** 设 $0<c<1$，纯初态满足 $\gamma_1\ge4\gamma_2>0$，并且 $\mathsf z_0\le250$ 或 $c\ge c_\sharp$；这里 $c_\sharp$ 是多项式
+
+$$
+\ell_\sharp(c)=144c^{13}+1584c^{12}+5592c^{11}+8280c^{10}+9313c^9+8631c^8+6844c^7+4732c^6+2614c^5+1042c^4+324c^3+52c^2+c-1
+$$
+
+唯一的正根，$c_\sharp\approx0.0969513663$（第 7 步）。对手在前两拍各任取一组按份分开的八格（完整的八维模型，两份都任取，两拍的可以不同）。则
 
 $$
 \mathsf z_2\ge\mathsf z_2^\flat .
@@ -165,7 +171,7 @@ $\mathcal P^\sharp\ge0$ 时这个二次式的判别式 $-\mathcal P^\sharp\le0$�
 
 *第 6 步：因子。* $\mathcal P^\sharp=\varepsilon^3\mathcal P^\sharp_0$，$\mathcal P^\sharp_0$ 是 $c$ 与 $\mathsf z$ 的整系数多项式，对 $c$ 二十一次、对 $\mathsf z$ 八次（精确计算）。它由第 4 步的 $\mathcal P_1,\dots,\mathcal P_4$ 按上式定义，读者可以从那里重算。
 
-*第 7 步：证书（计算机辅助的证明）。* $c\in[0,1]$、$\mathsf z\in[4,250]$：在 $c\in[0,\tfrac1{16}],[\tfrac1{16},\tfrac18],[\tfrac18,\tfrac14],[\tfrac14,\tfrac12],[\tfrac12,1]$ 五个盒子上，$\mathcal P^\sharp_0$ 的二元伯恩斯坦系数（精确有理数）全部非负。$c\in[\tfrac{97}{1000},1]$、$\mathsf z\ge4$：把 $\mathcal P^\sharp_0$ 按 $\mathsf z$ 的幂展开，$\mathsf z^0$ 到 $\mathsf z^8$ 的每个系数（各是 $c$ 的多项式）在 $[\tfrac{97}{1000},\tfrac1{10}]$ 与 $[\tfrac1{10},1]$ 两段上的伯恩斯坦系数全部非负，所以每个系数在 $[\tfrac{97}{1000},1]$ 上非负，$\mathcal P^\sharp_0\ge0$ 对全部 $\mathsf z\ge0$ 成立。两种情形都得到 $\mathcal P^\sharp\ge0$，由第 5 步 $\mathcal P\ge0$，再由第 3、4 步 $\mathfrak z(\rho_1)\ge\mathsf z_2^\flat$，由第 1 步 $\mathsf z_2\ge\mathsf z_2^\flat$。∎
+*第 7 步：证书（计算机辅助的证明）。* 把 $\mathcal P^\sharp_0$ 按 $\mathsf z$ 的幂展开，$\mathsf z^0$ 到 $\mathsf z^8$ 的系数各是 $c$ 的整系数多项式（精确计算）。(a) $\mathsf z^8$ 的系数是 $64c^8\ell_\sharp(c)$。它只来自 $\mathcal P_1$ 的 $\mathsf z^5$ 项、$\mathcal P_0$ 的 $\mathsf z^3$ 项与 $\mathcal P_3$ 的 $\mathsf z^4$ 项；由第 4 节定理 E′ 的证明中的 $12\mathcal P_2+7\mathcal P_4=16\varepsilon^2(8c^3+7c^2+6c+3)\mathcal P_0$ 与 $\mathcal P_0$ 的 $\mathsf z^3$ 系数 $c^4(3c+1)^2$，读者可以核对 $4\ell_\sharp(c)=(8c^3+7c^2+6c+3)(3c+1)^2(48c^7+168c^6+93c^5+115c^4+58c^3+22c^2+9c-1)-(1-c)(24c^6+72c^5+67c^4+32c^3-2c^2-1)^2$。$\ell_\sharp$ 的系数只变号一次，由笛卡尔符号法则，它恰有一个正根 $c_\sharp$；$\ell_\sharp(0)=-1$，所以 $0\le c<c_\sharp$ 时 $\ell_\sharp(c)<0$，$c>c_\sharp$ 时 $\ell_\sharp(c)>0$。又 $\ell_\sharp(\tfrac{969513663}{10^{10}})<0<\ell_\sharp(\tfrac{969513664}{10^{10}})$（精确计算），所以 $\tfrac{969513663}{10^{10}}<c_\sharp<\tfrac{969513664}{10^{10}}$。(b) $\mathsf z^0,\dots,\mathsf z^7$ 的系数依次是 $c^4,c^2,1,c^2,c^4,c^4,c^6,c^8$ 乘一个在 $[0,1]$ 上伯恩斯坦系数（精确有理数）全部为正的多项式，所以它们在 $0<c\le1$ 上都为正。(c) $c\in[0,1]$、$\mathsf z\in[4,250]$：在 $c\in[0,\tfrac1{16}],[\tfrac1{16},\tfrac18],[\tfrac18,\tfrac14],[\tfrac14,\tfrac12],[\tfrac12,1]$ 五个盒子上，$\mathcal P^\sharp_0$ 的二元伯恩斯坦系数（精确有理数）全部为正，所以 $\mathcal P^\sharp_0>0$。$c\ge c_\sharp$ 时，由 (a)(b)，九个系数都非负，$\mathcal P^\sharp_0\ge0$ 对全部 $\mathsf z\ge0$ 成立；$\mathsf z_0\le250$ 时用 (c)。两种情形都得到 $\mathcal P^\sharp\ge0$，由第 5 步 $\mathcal P\ge0$，再由第 3、4 步 $\mathfrak z(\rho_1)\ge\mathsf z_2^\flat$，由第 1 步 $\mathsf z_2\ge\mathsf z_2^\flat$。∎
 
 定理 W 比较的是同一条历史的前后两拍，定理 E 比较的是不同的历史；两者互不蕴含。$\mathsf z_0=4$ 时 $\mathsf z_2^\flat=4$，定理 E 给出的 $\mathsf z_2\ge4$ 也是定理 W 的推论。
 
@@ -178,6 +184,27 @@ $$
 $$
 
 *证明。* 代入；两条引理的等号情形都包含这一族。∎ 方括号在 $\check w^*=-\mathcal P_3/(6\mathcal P_2+\tfrac72\mathcal P_4)$ 处取最小值 $\mathcal P^\sharp/(12\mathcal P_2+7\mathcal P_4)$。这一族的权重 $\hat\pi_i=\tfrac14\mathsf z+\check\pi_i$ 非负，当且仅当 $-\tfrac16\mathsf z\le\check w\le\tfrac12\mathsf z$；称 $\check w^*$ 在这个区间里时为可行。所以：若 $\mathcal P^\sharp(c,\mathsf z_0)<0$ 且 $\check w^*$ 可行，则第一拍取权重 $\hat\pi=\tfrac14\mathsf z_0+(\tfrac32\check w^*,-\tfrac12\check w^*,-\tfrac12\check w^*,-\tfrac12\check w^*)$、第二份只占一格，第二拍取引理 20 的八格，这条历史的 $\mathsf z_2<\mathsf z_2^\flat$（$\check w^*=0$ 时改取 $0$ 附近不为零的 $\check w$）。在 $\check w^*$ 可行的 $(c,\mathsf z_0)$ 上，结论 $\mathsf z_2\ge\mathsf z_2^\flat$ 对全部两拍的八格成立当且仅当 $\mathcal P^\sharp(c,\mathsf z_0)\ge0$。
+
+**定理 E′（两拍的门槛；手工推导，其中用到定理 E 第 7 步的证书与下面的可行性证书，两者是计算机辅助的证明）。** 设 $0<c<1$，$\mathsf z_0\ge4$。
+
+- $c\ge c_\sharp$ 时，$\mathsf z_2\ge\mathsf z_2^\flat$ 对全部两拍的八格成立（定理 E）。
+- $0<c<c_\sharp$ 时，$\mathcal P^\sharp_0(c,\cdot)$ 在 $\mathsf z>0$ 上恰有一个零点，记作 $\mathsf z_\sharp(c)$，并且 $\mathsf z_\sharp(c)>250$。$\mathsf z_0\le\mathsf z_\sharp(c)$ 时，$\mathsf z_2\ge\mathsf z_2^\flat$ 对全部两拍的八格成立；$\mathsf z_0>\mathsf z_\sharp(c)$ 时，上一段的历史（第一拍取引理 3 那一族在 $\check w^*$ 处的权重、第二份只占一格，第二拍取引理 20 的八格）给出 $\mathsf z_2<\mathsf z_2^\flat$。
+
+所以对每个 $0<c<c_\sharp$，$\mathsf z_0$ 足够大时就有精确的反例；对全部 $0<c<1$ 与 $\mathsf z_0\ge4$，$\mathsf z_2\ge\mathsf z_2^\flat$ 对全部两拍的八格成立当且仅当 $\mathcal P^\sharp_0(c,\mathsf z_0)\ge0$。
+
+*证明。* 第一条是定理 E。设 $0<c<c_\sharp$。由第 7 步 (a)(b)，$\mathcal P^\sharp_0$ 按 $\mathsf z$ 的幂展开时，$\mathsf z^0$ 到 $\mathsf z^7$ 的系数为正，$\mathsf z^8$ 的系数 $64c^8\ell_\sharp(c)<0$。系数只变号一次，由笛卡尔符号法则，$\mathcal P^\sharp_0(c,\cdot)$ 恰有一个正零点 $\mathsf z_\sharp(c)$；它在 $\mathsf z=0$ 处的值是 $\mathsf z^0$ 的系数，为正，所以它在 $0\le\mathsf z<\mathsf z_\sharp(c)$ 上为正，在 $\mathsf z>\mathsf z_\sharp(c)$ 上为负。由第 7 步 (c)，它在 $4\le\mathsf z\le250$ 上为正，所以 $\mathsf z_\sharp(c)>250$。$\mathsf z_0\le\mathsf z_\sharp(c)$ 时 $\mathcal P^\sharp\ge0$，定理 E 的第 1 至 6 步给出结论。$\mathsf z_0>\mathsf z_\sharp(c)$ 时 $\mathcal P^\sharp<0$，由上一段，只需说明 $\check w^*$ 可行。由第 4 步的 $\mathcal P_2,\mathcal P_4$ 与 $24(7c^4-2c^3+2c+1)+56c^2(1-c)(3c+1)=8(8c^3+7c^2+6c+3)$，
+
+$$
+6\mathcal P_2+\tfrac72\mathcal P_4=8\varepsilon^2(8c^3+7c^2+6c+3)\,\mathcal P_0 ,\qquad 12\mathcal P_2+7\mathcal P_4=16\varepsilon^2(8c^3+7c^2+6c+3)\,\mathcal P_0 ,
+$$
+
+所以 $6\mathcal P_2+\tfrac72\mathcal P_4>0$，$\check w^*\le\tfrac12\mathsf z_0$ 与 $\check w^*\ge-\tfrac16\mathsf z_0$ 分别等价于 $\mathsf z=\mathsf z_0$ 时的
+
+$$
+\mathsf z\,(8c^3+7c^2+6c+3)\,\mathcal P_0+\frac{\mathcal P_3}{4\varepsilon^2}\ge0,\qquad \mathsf z\,(8c^3+7c^2+6c+3)\,\mathcal P_0-\frac{3\mathcal P_3}{4\varepsilon^2}\ge0 .
+$$
+
+两式左端都是 $c$ 与 $\mathsf z$ 的整系数多项式（$\mathcal P_3/(4\varepsilon^2)$ 是第 4 步 $\mathcal P_3/(4c^2\varepsilon^2)$ 的式子乘 $c^2$）。按 $\mathsf z-4$ 的幂展开，每个系数在 $c\in[0,\tfrac{969513664}{10^{10}}]$ 上的伯恩斯坦系数（精确有理数）都非负，$(\mathsf z-4)^0$ 的系数的都为正（计算机辅助的证明）。所以 $0<c\le c_\sharp$、$\mathsf z\ge4$ 时两式都严格成立，$-\tfrac16\mathsf z_0<\check w^*<\tfrac12\mathsf z_0$。∎
 
 **例 1（精确计算）。** $c=\tfrac1{20}$，$\mathsf z_0=1000$，第一拍的权重 $\hat\pi=(255,245,250,250\mid1,0,0,0)$，第二拍取引理 20 的八格：
 
@@ -197,7 +224,7 @@ $\mathsf z_2^\flat\approx29790243.1454636425$。这里 $\check{\mathsf A}_3=0$�
 | $\tfrac9{100}$ | $700$ | $57.76$ | $-1034.995154$ |
 | $\tfrac{19}{200}$ | $2500$ | $203.30$ | $-1607.517895$ |
 
-$\mathcal P^\sharp<0$ 的区域。$\mathcal P^\sharp_0$ 里 $\mathsf z^8$ 的系数在 $(0,1)$ 里只有一个根 $c_\sharp\approx0.0969513663$（实根隔离，精确计算），它在 $c=\tfrac12$ 处为正；所以 $0<c<c_\sharp$ 时 $\mathsf z_0$ 足够大就有 $\mathcal P^\sharp<0$。其余是 `NUM`：$\mathcal P^\sharp<0$ 的区域里 $\mathsf z_0$ 的最小值约为 $279.41$，在 $c\approx0.0622$（对 $\mathsf z_0$ 求根；在 $c$ 每隔 $10^{-4}$、$\mathsf z_0$ 每隔 $0.1$ 的网格上，第一个负值出现在 $\mathsf z_0=279.5$，$c$ 从 $0.0615$ 到 $0.063$）。$\check w^*$ 的可行性只在网格上查过：$c\in[10^{-4},0.0999]$、$\mathsf z_0\in[4,4\times10^5]$（对数网格）上 $\mathcal P^\sharp<0$ 的点里，$\check w^*$ 处处可行（两份独立写成的网格，分别有 $36491$ 与 $219461$ 个这样的点）。所以 $c<\tfrac{97}{1000}$ 时定理 E 的范围 $\mathsf z_0\le250$ 离数值上的边界（约 $279.41$）不远；$c_\sharp\le c<\tfrac{97}{1000}$ 这一小段上，$\mathsf z_0>250$ 的情形本页没有证明。
+门槛 $\mathsf z_\sharp(c)$ 的形状。$\mathsf z^0$ 到 $\mathsf z^7$ 的系数为正，所以 $\mathcal P^\sharp_0$ 大于只保留 $\mathsf z^2$ 与 $\mathsf z^8$ 两项的和，也大于只保留 $\mathsf z^7$ 与 $\mathsf z^8$ 两项的和。$\mathsf z^2$ 的系数在 $c=0$ 处是 $24576$，$\mathsf z^7$ 的系数在 $c_\sharp$ 处为正，而 $\mathsf z^8$ 的系数在 $c\to0$ 与 $c\to c_\sharp$ 时都趋于零；所以 $c\to0$ 与 $c\to c_\sharp$ 时 $\mathsf z_\sharp(c)\to\infty$（手工推导）。其余是 `NUM`：$\mathsf z_\sharp(c)$ 的最小值约为 $279.41$，在 $c\approx0.0622$（对 $\mathsf z_0$ 求根；在 $c$ 每隔 $10^{-4}$、$\mathsf z_0$ 每隔 $0.1$ 的网格上，第一个负值出现在 $\mathsf z_0=279.5$，$c$ 从 $0.0615$ 到 $0.063$）；例如 $\mathsf z_\sharp(\tfrac1{100})\approx1578.13$，$\mathsf z_\sharp(\tfrac1{20})\approx299.11$，$\mathsf z_\sharp(\tfrac{19}{200})\approx1819.35$。所以 $c<c_\sharp$ 时，定理 E 的范围 $\mathsf z_0\le250$ 离门槛的最小值（约 $279.41$）不远。
 
 ## 更多拍
 
@@ -288,6 +315,6 @@ $$
 
 ## 尚未证明的部分
 
-- 两拍的范围。定理 E 只在 $\mathsf z_0\le250$ 或 $c\ge\tfrac{97}{1000}$ 时证明。数值上 $\mathcal P^\sharp\ge0$ 的区域更大：$c<c_\sharp$ 时边界最低约在 $\mathsf z_0=279.41$（$c\approx0.0622$，`NUM`）。$c_\sharp\le c<\tfrac{97}{1000}$、$\mathsf z_0>250$ 上的非负性本页没有证明。范围之外的反例只在第 4 节列出的有理点上是精确的；“$\mathcal P^\sharp<0$ 处都有反例”依赖 $\check w^*$ 的可行性，它只在网格上查过（`NUM`）。
+- 两拍的门槛。定理 E′ 对每个 $0<c<1$ 给出了完整的回答，但 $\mathsf z_\sharp(c)$ 没有闭式：已证明的只有 $\mathsf z_\sharp(c)>250$ 与它在 $c\to0$、$c\to c_\sharp$ 时趋于无穷；它的最小值约为 $279.41$（$c\approx0.0622$）只是数值（`NUM`）。
 - 三拍起。$\mathsf z_n\ge\mathsf z_n^\flat$ 在 $c\le0.45$ 有数值反例（第 5 节）；$c\ge\tfrac12$ 时它是否成立没有证明，也没有找到反例。截断的比较 $\mathsf z_n\ge\min(\mathsf z_n^\flat,19)$、权重之比逐拍不减、$\mathsf z_0=4$ 时 $\mathsf z_n\ge4$，都只有局部搜索（`NUM`）。第 5 节表里的值来自局部搜索，真实的最小失效处可能更低。
 - 平局轨道附近。命题 1 是恒等式，命题 2 是一阶的；张量分量在多拍里是否总被其余分量压住，没有证明。例 2 与 (iv) 说明只看当拍的 $Q\ge0$ 传不下去；命题 1 提示，能传下去的前提需要控制张量分量 $R_\perp$ 相对于向量分量 $\mathbf r$ 的大小。第 5 节的违反是否来自第 6 节末尾的那种八格，没有核对。
