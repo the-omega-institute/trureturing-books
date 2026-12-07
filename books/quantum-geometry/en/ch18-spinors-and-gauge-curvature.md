@@ -437,6 +437,20 @@ By endpoint gauge covariance in [@thm-tree-phase-transport], the vertex gauge fa
 **Multiply the loop phases of two neighbouring squares and you get the outer loop.** On two squares only the shared middle edge turns (amber): the magenta hand of the left square turns by $+150^\circ$, the right square by $-150^\circ$ (the faint magenta arcs), and the magenta hand of the outer loop does not move and has no arc. The shared edge is walked in opposite directions in the two squares and cancels in the product, so only $c = m + 1 - n = 7 + 1 - 6 = 2$ of the three loops are independent (claim 4 of [@cor-anchored-phase-classification]).
 :::
 
+**Which phase products suffice?** Let $p,q$ be the two plaquette phases in turns, so the phase of the outer boundary is $p+q$ modulo $1$. If the two readings are $p$ and $p+q$, subtracting recovers $q$. If the readings are $p+q$ and $p-q$, the pair $(p+\tfrac12,q+\tfrac12)$ gives precisely the same readings. In fact these are the only two possibilities for a given pair of readings. The difference of two solutions must satisfy $2\Delta p=2\Delta q=0$ and $\Delta p=\Delta q$ in $\mathbb R/\mathbb Z$. By [@cor-anchored-phase-classification], both possibilities correspond to actual gauge classes with only the root anchored.
+
+To see what happens to errors, write $\mathbb T=\mathbb R/\mathbb Z$, with each phase measured in turns. Set $d_{\mathbb T}(x,y)=\min_{k\in\mathbb Z}|x-y-k|$ for any real lifts of $x,y$, and use the maximum of these distances on tuples. An integer matrix $A$ acts by sums in $\mathbb T$ because changing a lift by a full turn changes each output lift by an integer.
+
+::: {.theorem #thm-integer-phase-readout-stability title="Sharp Inverse Error for Integer Phase Readout" lean="D5/S3/Geometry/AngularReadouts/IntegerPhaseReadoutStability.sharp_inverse_bound"}
+For an arbitrary finite index set and integer square matrices $A,B$ with $BA=I$, the least nonnegative constant in $d_\infty(x,x')\le C\,d_\infty(Ax,Ax')$ is $C=\max_i\sum_j|B_{ij}|$, with $C=0$ in zero dimensions. When the index set is nonempty, every reference tuple $y$ and every $0<t\le 1/(2\max(1,C))$ admit an $x$ with $d_\infty(Ax,Ay)=t$ and $d_\infty(x,y)=Ct$.
+:::
+
+::: proof
+Choose each observed difference in $[-\tfrac12,\tfrac12]$. Multiplication by $B$ gives a lift of the underlying phase difference. Reduction modulo one can only decrease its distance to zero, so the row sums give the upper bound. Choose a row that attains the maximum. Give the observed differences the signs in that row and scale them by $t$. The identity $BA=I$ also gives $AB=I$, so applying $B$ realizes those differences. Translate the witness to the prescribed reference tuple. The observed differences and their inverse images then stay within half a turn in every coordinate. In the selected row, all terms add with the same sign, attaining the bound. The full proof is checked by the Lean kernel.
+:::
+
+For $(p,p+q)$ the inverse sends $(u,v)$ to $(u,v-u)$. Its second row has absolute sum $2$. With observed errors $(-\varepsilon,\varepsilon)$ and $0<\varepsilon<\tfrac14$, the recovered error in $q$ is exactly $2\varepsilon$. This example also explains why the metric is on phase coordinates of the gauge class. The coordinate section realizes an error between classes without having to pick a norm on gauge-dependent edge phases.
+
 > Phase along an unanchored tree branch can be ironed flat by local gauge choices; the fundamental closed-loop phases and the root-to-anchor tree phases between fixed reference vertices are the exact invariants that no anchored gauge transformation can erase.
 
 ::: {.viz src="lattice-gauge-loop" preset="tree" height="500"}

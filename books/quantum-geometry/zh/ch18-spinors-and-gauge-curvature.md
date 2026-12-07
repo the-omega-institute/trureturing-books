@@ -437,6 +437,20 @@ $$
 **相邻两格的回路相位相乘，就是外圈的回路相位。** 两格的格点上只转中间那条公共边（琥珀色）：左格的品红指针转了 $+150^\circ$，右格转了 $-150^\circ$（淡品红的弧），外圈的品红指针不动、没有弧。公共边在两格里走的方向相反，相乘时抵消，所以三个回路里只有 $c = m + 1 - n = 7 + 1 - 6 = 2$ 个独立（[@cor-anchored-phase-classification] 第 4 条）。
 :::
 
+**哪些相位乘积足以恢复？** 以圈数记录两个小方格的相位 $p,q$，外圈相位便是模 $1$ 的 $p+q$。若读出 $p$ 与 $p+q$，作差就能恢复 $q$。若读出 $p+q$ 与 $p-q$，同时把两格各转半圈，$(p+\tfrac12,q+\tfrac12)$ 的读数完全相同。这恰好给出同一对读数的两种可能。两解之差须满足 $2\Delta p=2\Delta q=0$，并且 $\Delta p=\Delta q$，等式均在 $\mathbb R/\mathbb Z$ 中成立。仅固定根锚点时，由 [@cor-anchored-phase-classification]，两种可能都对应实际的规范等价类。
+
+为了考察误差，记 $\mathbb T=\mathbb R/\mathbb Z$，以圈数为单位。用任意实数代表元定义相位距离 $d_{\mathbb T}(x,y)=\min_{k\in\mathbb Z}|x-y-k|$，并以各坐标距离的最大值度量相位元组。整数矩阵 $A$ 在 $\mathbb T$ 上按加法作用，因为将输入代表元改动整数圈，只会使每个输出代表元改动整数圈。
+
+::: {.theorem #thm-integer-phase-readout-stability title="整数相位读出的最优恢复误差" lean="D5/S3/Geometry/AngularReadouts/IntegerPhaseReadoutStability.sharp_inverse_bound"}
+在任意有限指标集上，若整数方阵 $A,B$ 满足 $BA=I$，则使 $d_\infty(x,x')\le C\,d_\infty(Ax,Ax')$ 恒成立的最小非负常数是 $C=\max_i\sum_j|B_{ij}|$。维数为零时取 $C=0$。 指标集非空时，对任意参考元组 $y$ 与任意 $0<t\le 1/(2\max(1,C))$，存在 $x$ 使 $d_\infty(Ax,Ay)=t$ 且 $d_\infty(x,y)=Ct$。
+:::
+
+::: proof
+把每个观测差选在 $[-\tfrac12,\tfrac12]$。乘以 $B$ 得到原相位差的一组代表元。模 $1$ 化简只会缩短各坐标到零的距离，因此各行绝对值之和给出上界。取绝对值之和最大的那一行，让观测差沿着该行各项的符号方向，再乘 $t$。由 $BA=I$ 也有 $AB=I$，因此应用 $B$ 就能实现这组观测差。平移见证可将基点移到给定的参考元组。观测差与逆像的每个坐标便都落在半圈之内。选定行的各项同向相加，达到上界。 完整证明由 Lean 内核检查。
+:::
+
+对读数 $(p,p+q)$，逆变换将 $(u,v)$ 送到 $(u,v-u)$，第二行的绝对值之和为 $2$。若读数误差为 $(-\varepsilon,\varepsilon)$，且 $0<\varepsilon<\tfrac14$，恢复的 $q$ 恰好偏离 $2\varepsilon$ 圈。这里度量的是规范等价类在相位坐标中的距离。坐标截面可以实现这样一对等价类，无需给依赖规范的边相位另定距离。
+
 > 未受锚点锁定的自由树枝相位可由局部规范变换抹平；而基本闭合回路围出的回路相位与连接各参考锚点的树路径相对相位，则是任何锚定规范变换都无法擦除的不变量。
 
 ::: {.viz src="lattice-gauge-loop" preset="tree" height="500"}
