@@ -233,7 +233,105 @@ $$
 
 Both products have order four at zero, but their standard factors have orders one and two. Every factor is a polynomial, so no poles cancel. Holomorphy and noncancellation alone therefore still do not recover factor labels from the product. These are finite determinant factors, not actual Artin $L$-functions; the arithmetic comparison below additionally needs a multiplicity-preserving correspondence, correct normalization, domains, convergence and complete errors. This finite manual proof constructs no arithmetic spectral realization and proves no zeta zero simple.
 
-**Which arithmetic multiplicity?** Let $K/\mathbb Q$ be finite Galois with group $G$, let $J\le G$, and set $F=K^J$. In Artin formalism the exponents for this fixed field are
+**Labels can also change the precision exponent at a collision (manual derivation).** After recovering the block moments, internal simplicity and absence of common eigenvalues remain separate questions. Let $A,B$ be specified self-adjoint blocks of known positive dimensions $d,e$, with real eigenvalues $\lambda_i,\mu_j$ listed with multiplicity. Put
+
+$$
+p(x)=\prod_{i=1}^d(x-\lambda_i),\qquad
+q(x)=\prod_{j=1}^e(x-\mu_j).
+$$
+
+The first $d,e$ traces of the respective blocks recover $p,q$ by Newton recurrence. In ascending coefficient bases, define the Sylvester matrix $S(p,q)$ as the matrix of $(u,v)\mapsto qu+pv$, where $\deg u<d$ and $\deg v<e$: its first $d$ columns are shifts of $q$, and its last $e$ columns are shifts of $p$. Then
+
+$$
+\begin{aligned}
+R(p,q):=\det S(p,q)&=\prod_{i,j}(\lambda_i-\mu_j),\\
+\operatorname{Disc}(pq)&=\operatorname{Disc}(p)\operatorname{Disc}(q)R(p,q)^2.
+\end{aligned}
+$$
+
+Here the discriminant is the product of squared differences over all unordered root pairs. The second identity partitions those pairs within and between blocks. To prove the first while allowing internal repetitions, use the target basis $1,x,\ldots,x^{d-1},p,xp,\ldots,x^{e-1}p$. Since $p$ is monic, its change-of-basis determinant is one. The matrix becomes block triangular, with diagonal blocks multiplication by $q$ modulo $p$ and the identity. In $\mathbb R[x]/(p)$ the monic basis $b_0=1$, $b_j=\prod_{i=1}^j(x-\lambda_i)$ satisfies $xb_j=\lambda_{j+1}b_j+b_{j+1}$, with $b_d=0$. Multiplication by $x$ is triangular with diagonal $\lambda_i$, so multiplication by $q$ has diagonal $q(\lambda_i)$; taking determinants proves the root-difference product. Thus $R\ne0$ excludes exactly cross-block collisions; if both blocks are internally simple, $pq$ is simple. A weighted product $p^aq^b$ requires keeping its weights separately: for example, $a>1$ already repeats every $p$-root in the product.
+
+Two kernel dimensions must remain distinct. If $g=\gcd(p,q)$ has degree $r$, write $p=gp_1,q=gq_1$. Coprimality makes all solutions of $qu+pv=0$ precisely $u=p_1w,v=-q_1w$, with $\deg w<r$, so the nullity of $S$ is $\sum_t\min(m_A(t),m_B(t))$. By contrast, $X\mapsto AX-XB$ multiplies eigenvector matrix units by $\lambda_i-\mu_j$, giving nullity $\sum_t m_A(t)m_B(t)$. For $p=x^2,q=x^3$ the counts are $2,6$.
+
+**From labelled errors to strict separation.** Apply C.1 separately to real trace reports for the two blocks, obtaining reported polynomials $\widehat p,\widehat q$ and coefficient-error bounds $E_{p,k},E_{q,k}$. Define
+
+$$
+\begin{aligned}
+M_p&=\sum_{k=0}^d|\widehat c_{p,k}|,&\eta_p&=\sum_{k=1}^dE_{p,k},\\
+M_q&=\sum_{k=0}^e|\widehat c_{q,k}|,&\eta_q&=\sum_{k=1}^eE_{q,k},\\
+\mathcal B&=(M_q+\eta_q)^d(M_p+\eta_p)^e-M_q^dM_p^e.
+\end{aligned}
+$$
+
+Expand the determinant multilinearly in its columns and subtract the term taking only reported columns. Each remaining term is bounded by the product of its column $\ell^1$ norms: the absolute Leibniz sum contains only some of the nonnegative terms in the product of all column sums. The first $d$ reported columns have norm $M_q$ and errors at most $\eta_q$, and the last $e$ have bounds $M_p,\eta_p$. Summing every nonempty error-column combination gives exactly
+
+$$
+|R(p,q)-\det S(\widehat p,\widehat q)|\le\mathcal B.
+$$
+
+The strict test $|\det S(\widehat p,\widehat q)|>\mathcal B$, computed entirely from reports, therefore certifies disjoint block spectra. The reported polynomials need not themselves be real-rooted. Every mixed and higher-order error term remains. This is a sufficient certificate, with no claim to give the exact distance to the entire collision set.
+
+**The same four readings, with linear and quadratic scales.** For $0<h\le1/4$, take
+
+$$
+\begin{aligned}
+A_h&=\operatorname{diag}(1-h,3),& B_h&=\operatorname{diag}(1+h,5),\\
+p_h&=(x-1+h)(x-3),&q_h&=(x-1-h)(x-5),\\
+R(p_h,q_h)&=-4h(4+h)(2-h),&|R(p_h,q_h)|&\ge119h/4.
+\end{aligned}
+$$
+
+Each block stays internally simple at $h=0$, where the only cross-block collision is at $1$; for $h>0$ the minimum cross-block gap is $2h$. Reading the first two traces of each block, or the first four ordinary traces of their direct sum, gives two lists of four real scalars each:
+
+$$
+\begin{aligned}
+L_h&=(4-h,10-2h+h^2,6+h,26+2h+h^2),\\
+U_h&=(10,36+2h^2,154+6h^2,708+12h^2+2h^4),\\
+\|L_h-L_0\|_\infty&=2h+h^2,&\|U_h-U_0\|_\infty&=12h^2+2h^4.
+\end{aligned}
+$$
+
+Closed coordinate-error boxes of radius $\varepsilon$ around two specified exact lists intersect exactly when their center distance is at most $2\varepsilon$. The triangle inequality proves necessity, and the midpoint proves sufficiency. Thus a common report for the separated and specified colliding spectra first becomes possible at $\varepsilon=h+h^2/2$ with labels, and at $\varepsilon=6h^2+h^4$ with ordinary traces. If the fixed report is the exact separated list, compatibility begins at the full center distance. These are exact thresholds for the specified pair of models; no nearest-collision problem has been solved.
+
+Both scales also admit sufficient certificates valid for **every** report, rather than only obstructions. First suppose each of the four labelled readings has error at most the declared $\varepsilon\le h/4096$. Then $\varepsilon\le1/16$, and the quadratic case of C.1 gives
+
+$$
+M_p\le9,\qquad M_q\le15,\qquad
+\eta_p\le6\varepsilon,\qquad\eta_q\le8\varepsilon.
+$$
+
+Indeed, the sum of coefficient-error bounds for a quadratic is $(|\widehat a_1|+3/2)\varepsilon+\varepsilon^2/2$. The reported first moments have absolute values at most $65/16,101/16$, giving the last two bounds. The true coefficient norms are $8-4h\le8$ and $12+6h\le27/2$; applying the same estimate in reverse, centered at the true data, gives the first two bounds. The error polynomial has nonnegative coefficients, so
+
+$$
+\mathcal B\le(15+8\varepsilon)^2(9+6\varepsilon)^2-15^2 9^2
+\le50000\varepsilon.
+$$
+
+The last constant follows by direct expansion: the difference on the right divided by $\varepsilon$ increases for positive $\varepsilon$ and equals $740025/16<50000$ at $\varepsilon=1/16$. Hence $2\mathcal B\le100000h/4096<119h/4\le|R(p_h,q_h)|$. The determinant-error bound makes the reported determinant's absolute value at least $|R|-\mathcal B>\mathcal B$, so every report passes the separation certificate.
+
+For the four ordinary traces, suppose each coordinate error is at most the declared $\varepsilon\le h^2/10000$. The true polynomial is
+
+$$
+P_h=\bigl((x-1)^2-h^2\bigr)(x-3)(x-5).
+$$
+
+Choose the four C.2 intervals $(1/2,1)$, $(1,3/2)$, $(5/2,7/2)$, $(9/2,11/2)$. At the ordered guard points $1/2,1,3/2,5/2,7/2,9/2,11/2$, the signs are $+,-,+,+,-,-,+$. The magnitude at $1$ is $8h^2$; lower bounds at the other six points are respectively
+
+$$
+135/64,\quad63/64,\quad175/64,\quad297/64,\quad585/64,\quad1615/64,
+$$
+
+each at least $8h^2$. The true coefficient norm is $24(4-h^2)\le96$. Since $\varepsilon\le1$, C.1 gives $B_j\le\varepsilon$; the reverse estimate bounds every reported coefficient in absolute value by $96$. Both the actual evaluation error and the envelope computed from the report are therefore at most
+
+$$
+96\varepsilon\sum_{j=1}^4j(11/2)^{4-j}=23748\varepsilon
+$$
+
+at every guard point. Twice this bound is strictly less than $8h^2$. Every report retains the guard signs, with reported magnitudes strictly exceeding their error envelopes. C.2 gives one simple real root in each of the four open intervals with disjoint interiors.
+
+Along this fixed transversal-collision family, both the sufficient radius and the common-report ambiguity radius have order $h$ for labelled data and order $h^2$ for ordinary data. The comparison uses equal scalar reading counts and retains all higher-order trace terms; it asserts no such label advantage for arbitrary internal repetitions or simultaneous collisions. If labels come from the character projection above, errors for the normalized block traces must first be proved: raw-channel errors cannot simply be reused. Arithmetic applications additionally need a correspondence preserving labels and zero orders, complete spectral scope and control of omitted spectrum. The finite separation certificate supplies none of those interfaces.
+
+**Which arithmetic multiplicity?** The product discriminant above separates internal simplicity, cross-block separation and weights. Arithmetic factorization has the same distinctions. Let $K/\mathbb Q$ be finite Galois with group $G$, let $J\le G$, and set $F=K^J$. In Artin formalism the exponents for this fixed field are
 
 $$
 \zeta_F(s)=\prod_\chi L(s,\chi)^{a_\chi},\qquad
