@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "04811c0157ebaf6a743945d1ac29cfb8fadf49a8",
-  "pinned_at": "2026-12-07T08:21:04Z",
+  "pinned_at": "2026-12-07T08:14:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19644,6 +19644,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingUnequal.minimum_bell_weight_negativity": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingUnequal",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingUnequal.minimum_bell_weight_negativity",
+      "kind": "theorem",
+      "statement_id": "sha256:28e7c307705f773ee3317d785e10e7e2733d0bbb9ebf71ba465f8e88c0a6021b",
+      "line": 270,
+      "signature": "theorem minimum_bell_weight_negativity (P R : StdSimplex ℝ (Fin 4)) : let negativity (m : JointTable)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/HopfTransport/PhaseAverageChannel.phase_average_spec": {
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PhaseAverageChannel",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PhaseAverageChannel.phase_average_spec",
@@ -34146,6 +34159,19 @@
       "statement_id": "sha256:27a50d53ea4b7ef105570f1c854b960f2a96fb04b4ba357796287115baf6237b",
       "line": 67,
       "signature": "theorem orthogonal_syndrome_recovery (S : s → Matrix n d ℂ) (hS : OrthogonalSyndromes S) (sigma : Matrix s s ℂ) (rho : Matrix d d ℂ) : syndromeDecoding S (syndromeEncoding S sigma rho) = Matrix.trace sigma • rho"
+    },
+    "D5/S3/Quantum/Recovery/Repetition/InverseCompatibility.decoded_round_iff_inverseCases": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/InverseCompatibility",
+      "name": "D5.S3.Quantum.Recovery.Repetition.InverseCompatibility.decoded_round_iff_inverseCases",
+      "kind": "theorem",
+      "statement_id": "sha256:1396a851f817917ef47fd3aa1a4df96d02a7684c249c7649d0488dafd0fda888",
+      "line": 486,
+      "signature": "theorem decoded_round_iff_inverseCases (m12 m13 m23 τ κ : ℝ) : (∃ α β γ : ℝ, α ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ β ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ γ ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ (∀ r, let K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Rotors/FifteenSettingGap.fifteen_setting_gap": {
       "module": "D5/S3/Quantum/Rotors/FifteenSettingGap",
