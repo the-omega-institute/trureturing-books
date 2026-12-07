@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "56e91681dbe1b8b096dd88e658d461c73a508d36",
-  "pinned_at": "2026-12-06T23:20:41Z",
+  "commit": "6aff9e113eeefe0ecbf835eaaca54eca7e4bc9fb",
+  "pinned_at": "2026-12-06T23:54:06Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17071,6 +17071,162 @@
       "statement_id": "sha256:846b8c5c2764aaae3f3c358b45e88b196f7fc044ec2911a514bff09c6f8d53ef",
       "line": 135,
       "signature": "theorem flat_coordinates : (∃ e : fixedAlgebra coneMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × (Fin 2 × Fin 2 × Fin 2)) → ℚ), ∀ A i j s t d, e A (i,j,s,t,d) = A.val (i,(0,s)) (j,(d,t))) ∧ (∃ e : fixedAlgebra normalMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Corner) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,0) (j,d)) ∧ (∃ e : fixedAlgebra (id : Equiv.Perm Corner → _) ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Bool) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,(0,0)) (j,if d then (0,0) else (0,1)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.finite_readout_counts": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.finite_readout_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 217,
+      "signature": "theorem finite_readout_counts : (rotations.map (transcript trace fourReferences)).eraseDups.length = 24 ∧ (rotationClasses.map fun c => maxLeaves 2 (bucket c identity rotations)) = [1, 5, 3, 6, 5] ∧ fiberCounts trace = (18, 3) ∧ fiberCounts id = (18, 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.full_class_readout": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.full_class_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 340,
+      "signature": "theorem full_class_readout : (rotations.all fun a => rotations.all fun b => conjugate a b == (rotationClass a == rotationClass b)) = true",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.physical_class_readout": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.physical_class_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 202,
+      "signature": "theorem physical_class_readout : properActions.length = 24 ∧ (properActions.map induced).eraseDups.length = 24 ∧ (rotations.all fun g => compose g (inverse g) == identity && compose (inverse g) g == identity) = true ∧ (properActions.all fun a => rotations.contains (induced a)) = true ∧ (properActions.all fun a => trace (rotationClass (induced a)) == axisTrace a) = true ∧ (properActions.all fun a => properActions.all fun b => induced (mulAction a b) == compose (induced a) (induced b)) = true ∧ induced ⟨[0, 2, 1], [1, -1, 1]⟩ = x ∧ induced ⟨[2, 1, 0], [1, 1, -1]⟩ = y ∧ induced ⟨[1, 0, 2], [-1, 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout.three_query_optimum": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantAdaptiveReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantAdaptiveReadout.three_query_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:613ae839f7cdea81d96cbe83a0feb8d493024b1f8037992c705be85caea2fe67",
+      "line": 321,
+      "signature": "theorem three_query_optimum : (∀ strategy : Strategy 3, occupied rotations strategy ≤ 20) ∧ ∃ strategy : Strategy 3, occupied rotations strategy = 20",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantLoopOrder.shortest_references": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantLoopOrder",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantLoopOrder.shortest_references",
+      "kind": "theorem",
+      "statement_id": "sha256:7d0a7078113ae5e7024ad3d89262d67a201898657e48b4b645963e995d1e730e",
+      "line": 36,
+      "signature": "theorem shortest_references : (∀ r ∈ ([1, x, x.transpose, y, y.transpose] : List TangentMatrix), SameReadout (r * (x * y)) (r * (y * x))) ∧ (let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.one_erasure_sharp": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.one_erasure_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 430,
+      "signature": "theorem one_erasure_sharp (odd : Bool) (r : Panel) : (∀ A, normSquared A ≤ remainingEnergy odd {r} A ∧ remainingEnergy odd {r} A ≤ 4 * normSquared A) ∧ (∃ A, A ≠ 0 ∧ remainingEnergy odd {r} A = normSquared A) ∧ (∃ A, A ≠ 0 ∧ remainingEnergy odd {r} A = 4 * normSquared A)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.panel_energy": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.panel_energy",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 121,
+      "signature": "theorem panel_energy (odd : Bool) (A B : Matrix Axis Axis ℝ) : ∑ r : Panel, readout (odd, r) A * readout (odd, r) B = 4 * ∑ j : Position, A j.1 j.2 * B j.1 j.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.reconstruct": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.reconstruct",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 110,
+      "signature": "theorem reconstruct (odd : Bool) (A : Matrix Axis Axis ℝ) : A = (1 / 4 : ℝ) • ∑ r : Panel, readout (odd, r) A • ((rotation (odd, r)).transpose.map (Int.castRingHom ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.signed_axis_references": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.signed_axis_references",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 59,
+      "signature": "theorem signed_axis_references : (∀ r : Reference, (rotation r).transpose * rotation r = 1 ∧ (rotation r).det = 1) ∧ Function.Injective rotation ∧ (∀ (p : Axis → Axis) (s : Axis → Bool), Function.Injective p → (signedRows p s).det = 1 → ∃ r : Reference, rotation r = signedRows p s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.trace_energy_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.trace_energy_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 337,
+      "signature": "theorem trace_energy_iff (w : Reference → ℝ) (hw : ∀ r, 0 ≤ w r) : (∀ A, (∑ r, w r * readout r A ^ 2) = normSquared A / 3) ↔ ∃ α : ℝ, 0 ≤ α ∧ α ≤ 1 ∧ ∀ r, w r = if r.1 then (1 - α) / 12 else α / 12",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.twelve_references": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.twelve_references",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 364,
+      "signature": "theorem twelve_references : (∀ w : Reference → ℝ, (∀ r, 0 ≤ w r) → (∀ A, (∑ r, w r * readout r A ^ 2) = normSquared A / 3) → 12 ≤ supportSize w) ∧ ∃ w : Reference → ℝ, (∀ r, 0 ≤ w r) ∧ (∀ A, (∑ r, w r * readout r A ^ 2) = normSquared A / 3) ∧ supportSize w = 12",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame.two_erasure_kernel": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantTraceFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantTraceFrame.two_erasure_kernel",
+      "kind": "theorem",
+      "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
+      "line": 494,
+      "signature": "theorem two_erasure_kernel (odd : Bool) (a b : Panel) (hab : a ≠ b) : (a.1 = b.1 → dual odd a - dual odd b ≠ 0) ∧ ∀ A : Matrix Axis Axis ℝ, (∀ r, r ≠ a → r ≠ b → readout (odd, r) A = 0) ↔ if a.1 = b.1 then ∃ c : ℝ, A = c • (dual odd a - dual odd b) else A = 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
