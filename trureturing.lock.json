@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "ed8db186920094d80f326bff59b0096234650e7d",
-  "pinned_at": "2026-12-07T01:22:57Z",
+  "pinned_at": "2026-12-07T01:31:18Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1838,6 +1838,19 @@
       "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
       "line": 895,
       "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic",
+      "kind": "theorem",
+      "statement_id": "sha256:f8d3f093527ea2180e1d7f582ab96790cb698883dbf3cdd275e8b21628b09cfe",
+      "line": 269,
+      "signature": "theorem original_minimizer_sharp_quadratic (z : ℝ → ℝ × ℝ) (hz : ∀ t ∈ Ioc (0 : ℝ) 1, z t ∈ legalRatios ∧ IsMinOn (fun p : ℝ × ℝ => threeDesignCost t p.1 p.2) legalRatios (z t)) : let q",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
