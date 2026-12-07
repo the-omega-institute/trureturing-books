@@ -19734,6 +19734,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCHSH.optimal_spin_chsh_squared": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCHSH",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCHSH.optimal_spin_chsh_squared",
+      "kind": "theorem",
+      "statement_id": "sha256:4ae159fa2a1d0e51753865cfc4375008cada5f95dbb4981517dca368fadd7325",
+      "line": 386,
+      "signature": "theorem optimal_spin_chsh_squared (P R : Law) : let optimum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCuts.exists_coupling_iff": {
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCuts",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCuts.exists_coupling_iff",
