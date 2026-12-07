@@ -1922,6 +1922,14 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingIntermediateGapComparison.gap_strictAntiOn_from_three_quarters": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingIntermediateGapComparison",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingIntermediateGapComparison.gap_strictAntiOn_from_three_quarters",
+      "kind": "theorem",
+      "statement_id": "sha256:5fe60d1f365855e82a3371b14a504b89d185e5b972767116d08f639bef1d933d",
+      "line": 643,
+      "signature": "theorem gap_strictAntiOn_from_three_quarters : let profile"
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingNearUnitComparison.near_unit_gap_strict_comparison": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingNearUnitComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingNearUnitComparison.near_unit_gap_strict_comparison",
@@ -2105,14 +2113,6 @@
         "Quot.sound",
         "propext"
       ]
-    },
-    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWideGapComparison.gap_strictAntiOn_near_one": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWideGapComparison",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWideGapComparison.gap_strictAntiOn_near_one",
-      "kind": "theorem",
-      "statement_id": "sha256:008559715f059493384c8c753a977b9d1c886e4af695a852d8db74e576bc249c",
-      "line": 979,
-      "signature": "theorem gap_strictAntiOn_near_one : let profile"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement.eventually_unique_higher_truncated_gap_root": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/GapAsymptotics/NymanFixedOrderRootDisplacement",
