@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b9ef949b1f23fd4fccf0ef8cbe0cdc4698b475df",
-  "pinned_at": "2026-12-07T03:30:25Z",
+  "commit": "7f48bb1d3f82df57e97604c8b843670df931ea4f",
+  "pinned_at": "2026-12-07T04:07:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11981,6 +11981,19 @@
       "statement_id": "sha256:3f4bd0ab0e85f2c4fcbe00f0bb54662e554cf35f62e11b556306007477e89edb",
       "line": 538,
       "signature": "theorem no_majorana_weyl_4d (ψ : Spinor) (hc : chargeConj ψ = ψ) (hl : PL *ᵥ ψ = ψ) : ψ = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/EqualRadiusTensorShell.equal_radius_tensor_shell": {
+      "module": "D5/S3/Geometry/Lorentz/EqualRadiusTensorShell",
+      "name": "D5.S3.Geometry.Lorentz.EqualRadiusTensorShell.equal_radius_tensor_shell",
+      "kind": "theorem",
+      "statement_id": "sha256:344b70e72d14ef0465ed821d24c70663223a0d8ea5e8133cd7e7fd2c4185a2cf",
+      "line": 58,
+      "signature": "theorem equal_radius_tensor_shell (M C : Matrix (Fin 2) (Fin 2) ℝ) (r : ℝ) (hr : 0 < r) (hM : M.PosDef) (hC : C.PosDef) (hC_upper : (1 - C).PosSemidef) (hM_upper : ((r ^ 2) • 1 - M).PosSemidef) (hMC : ¬ Commute M C) : let A",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
