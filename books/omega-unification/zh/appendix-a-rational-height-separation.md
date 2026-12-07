@@ -455,4 +455,3 @@ $$
 有符号输运及[有序缝合](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition)仍需独立的符号消歧、零长度单位读数、双不变弦距、每个子区间的一致缺陷界、指数大于一及完备实载体。有限标签不能因此穿过实缝合极限，缝合所得端点也未必有理。已证 RH 与 Dirichlet GRH 保持原有算术用途及各自公理范围；(12)–(23) 的高度论证没有新增 RH 前提。
 
 [八分球标记的有限分辨率结果](appendix-g-octant-path-clock-readouts.md#ou-octant-finite-resolution)使用一维标记分母和相反的两遍旗标，其 $H^4$ 保真度亏量属于另一高度与标签问题，不参与本页证明。这里的域也没有被断言对堆运算封闭，或扩展为未知词的像域并；没有据此导出输出增长、物理采集、完整母公理或统一问题的结论。
-
