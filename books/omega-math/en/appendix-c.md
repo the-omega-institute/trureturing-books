@@ -252,6 +252,457 @@ Write the difference as $(F'-Y)/F+Y(X-F)/(FX)$ and use $|F|\ge|X|-\epsilon>0$ wi
 
 Within this product class, every zero in $I$ is simple if and only if some $h>0$ satisfies $\sup_I P_h<2$. For existence, enlarge $I$ by one unit on either side and list its finitely many zeros. Choose $0<\eta<1/3$, smaller than one third of their minimum distinct-root gap and one third of the distance to $I$ of every multiple zero in that enlarged interval; empty lists impose no restriction. These multiple zeros lie outside $I$, at positive distances. At most one zero lies within $\eta$ of any $x\in I$; if present it is simple and contributes at most $1$. The other bounded zeros contribute at most $h^2$ times their total multiplicity divided by $\eta^2$. Zeros outside the enlarged interval have summable reciprocal-square distances to $I$: after removing a finite part, their distance is at least $|\gamma|/2$. Including the Gaussian term gives the uniform bound $P_h(x)\le1+B_Ih^2$ with $B_I<\infty$ independent of $x,h$. Small $h$ puts this below some $1<C<2$; a fine grid then makes $RC<2$. The reverse implication follows from the multiplicity lower bound. This is existence only, supplying no effective arithmetic $h$ or actual errors and requiring no uniform minimum gap for an unbounded zero set.
 
+**Phase energy equals a Cauchy Gram trace square (manual derivation).** Beyond a pointwise peak, an integrated reading directly connects phase and kernel data. Take $M\ge1$ real numbers $\lambda_1,\ldots,\lambda_M$, listed by zero occurrences and allowing repetitions, and fix $h>0$. For this finite target alone, define
+
+$$
+\begin{aligned}
+P_h^{\mathrm{tar}}(t)&=\sum_{j=1}^M\frac{h^2}{(t-\lambda_j)^2+h^2},\\
+\mathcal S_h&=\frac{2}{\pi h}\int_{\mathbb R}(P_h^{\mathrm{tar}}(t))^2\,dt,
+&C_{jk}&=\frac{2h}{2h-i(\lambda_j-\lambda_k)}.
+\end{aligned}
+$$
+
+The integral is absolutely convergent: the finite sum is bounded on compact sets and is $O(t^{-2})$ at infinity. With the complex inner product linear in its first variable, $C$ is the Gram matrix of $q_j(x)=\sqrt{2h}e^{-hx}e^{i\lambda_jx}$ in $L^2(0,\infty)$. Integrate $e^{-(2h-i(\lambda_j-\lambda_k))x}$; the endpoint at infinity vanishes because $h>0$. Thus $C$ is Hermitian positive semidefinite, $C_{jj}=1$, and
+
+$$
+\operatorname{Tr}C=M,\qquad
+\mathcal S_h=\operatorname{Tr}(C^2)
+ =\sum_{j,k=1}^M\frac{4h^2}{(\lambda_j-\lambda_k)^2+4h^2}.
+$$
+
+This is $\operatorname{Tr}(C^2)$, not $(\operatorname{Tr}C)^2$. The matrix equality follows by multiplication using $C_{kj}=\overline{C_{jk}}$; the integral equality reduces to
+
+$$
+\int_{\mathbb R}
+\frac{h^2}{(t-a)^2+h^2}\frac{h^2}{(t-b)^2+h^2}\,dt
+=\frac{2\pi h^3}{(a-b)^2+4h^2}.
+$$
+
+To avoid a Fourier normalization convention, put $x=t-a$, $d=a-b\ne0$, $\beta=h^4/(d^2+4h^2)$ and $\alpha=-2\beta/d$. Expansion over a common denominator gives
+
+$$
+\frac{h^4}{(x^2+h^2)((x+d)^2+h^2)}
+=\alpha\left(\frac{x}{x^2+h^2}-\frac{x+d}{(x+d)^2+h^2}\right)
+ +\beta\left(\frac1{x^2+h^2}+\frac1{(x+d)^2+h^2}\right).
+$$
+
+The first bracket, integrated as a whole, has primitive $\tfrac12\log[(x^2+h^2)/((x+d)^2+h^2)]$, with limit zero at both ends; its two terms need not be separately absolutely integrable. The two terms in the second bracket each integrate to $\pi/h$. When $d=0$, substitution $x=h\tan\theta$ gives $\int_{\mathbb R}h^4/(x^2+h^2)^2\,dx=\pi h/2$, agreeing with the same formula. Expanding the finite square and summing proves the energy identity, including all repeated terms.
+
+**A strict, sharp integer threshold.** Group the distinct positions $\gamma_\ell$ with positive integer multiplicities $m_\ell$. Then $M=\sum_\ell m_\ell$ and
+
+$$
+\mathcal S_h\ge\sum_\ell m_\ell^2,\qquad
+\mathcal S_h<M+2\ \Longrightarrow\ \lambda_1,\ldots,\lambda_M
+\text{ are distinct}.
+$$
+
+If any multiplicity is at least two, then $\sum_\ell m_\ell^2-M=\sum_\ell m_\ell(m_\ell-1)\ge2$; equivalently, one repeated pair contributes two ordered off-diagonal terms equal to one. Conversely, if the positions are distinct, put $Q=\sum_{j<k}(\lambda_j-\lambda_k)^{-2}$. Finite summation gives
+
+$$
+0\le\mathcal S_h-M\le8h^2Q.
+$$
+
+Thus the finite target is simple if and only if some scale $h>0$ gives $\mathcal S_h<M+2$. For $M\ge2$, $4h^2Q<1$ suffices; for $M=1$, always $\mathcal S_h=1$. The constant two cannot be increased: one double position and otherwise simple positions have energy tending to $M+2$ as $h\downarrow0$. Strictness is essential too: for $M=2$ with coincident occurrences, $\mathcal S_h=4=M+2$ at every scale.
+
+If $M\ge2$ and a certified upper bound satisfies $\mathcal S_h\le B<M+2$, put $e=B-M$. All off-diagonal terms are positive, so $0<e<2$. Retaining the two ordered terms for each pair and rearranging gives
+
+$$
+\frac{8h^2}{(\lambda_j-\lambda_k)^2+4h^2}\le e,
+\qquad
+(\lambda_j-\lambda_k)^2\ge4h^2\left(\frac2e-1\right)>0
+\quad(j\ne k).
+$$
+
+Equality holds when $M=2$ and $B=\mathcal S_h$, so the gap bound is sharp as well. The energy carries no representation labels and cannot recover the factor identities lost by ordinary traces in C.4.
+
+**A window certificate retaining all exterior contributions.** Return to the full product above and its complete reading $P_h$. Select finitely many zeros with their complete multiplicities, totaling $M$ occurrences, all lying in $[u+R,v-R]$, where $I=[u,v]$ and $R>0$. Here $M$ must be the true occurrence count, not the number of distinct positions; additional unselected zeros inside $I$ are allowed. Positivity gives $0\le P_h^{\mathrm{tar}}\le P_h$. At $t=v+s$, $s\ge0$, we have $P_h^{\mathrm{tar}}(t)\le Mh^2/(R+s)^2$, and likewise on the left. Integrating $(R+s)^{-4}$ gives
+
+$$
+\begin{aligned}
+\frac2{\pi h}\int_{\mathbb R\setminus I}(P_h^{\mathrm{tar}})^2
+ &\le\frac{4M^2h^3}{3\pi R^3},\\
+\mathcal S_h&\le B_h:=\frac2{\pi h}\int_I P_h(t)^2\,dt
+                  +\frac{4M^2h^3}{3\pi R^3}.
+\end{aligned}
+$$
+
+Thus $B_h<M+2$ certifies simplicity of the selected zeros and yields the preceding gap bound. Exterior contributions stay in $P_h$ as nonnegative terms; they need not be subtracted. Directly enclosing the full function ratio includes them, whereas evaluation through a truncated zero sum still requires a complete upper tail bound. The leakage correction is essential: for $F(z)=z^2$, $h=1$ and $I=[-1/10,1/10]$, we have $P_h(t)=2/(1+t^2)\le2$. The normalized integral over the window alone is at most $8/(5\pi)<4=M+2$, although the true full-line energy is exactly four. The count cannot be inflated either: misreporting $M=3$ would let the same double zero pass the false threshold five.
+
+Partition $I$ into finitely many panels $J_k$ of lengths $\ell_k$. If whole-panel enclosures give $0\le P_h(t)\le U_k$ and a rational $0<\pi_-<\pi$ is chosen, use the following upper bound. When $h,R,\ell_k,U_k$ are rational too, its evaluation uses only rational arithmetic:
+
+$$
+B_{\mathrm{cert}}
+ =\frac2{\pi_-h}\sum_k\ell_kU_k^2
+    +\frac{4M^2h^3}{3\pi_-R^3}.
+$$
+
+Test $B_{\mathrm{cert}}<M+2$. Point samples alone do not provide panel bounds. Specifically, suppose the entire panel at $z=t+ih$ satisfies $|F-\widehat F|\le\eta_0$, $|F'-\widehat F'|\le\eta_1$, $|\widehat F|\ge b>\eta_0$ and $|\widehat F'|\le D$. The preceding ratio-subtraction argument gives uniformly
+
+$$
+\left|\frac{F'}F-\frac{\widehat F'}{\widehat F}\right|
+\le\delta:=\frac{\eta_1}{b-\eta_0}
+       +\frac{D\eta_0}{b(b-\eta_0)}.
+$$
+
+If $u_k$ bounds $-h\operatorname{Im}(\widehat F'/\widehat F)$ on the whole panel, take $U_k=u_k+h\delta$ and require $U_k\ge0$. This retains the positive denominator margin, both value and derivative errors, and all exterior contributions; it supplies no actual $\Xi$ enclosure.
+
+There is also an existence converse on a fixed window. For this converse only, additionally suppose the target comprises every zero in $I$, the endpoints are not zeros and the target is simple. Local finiteness and inverse-square summability give
+
+$$
+\begin{aligned}
+C_I&:=2a+\sum_{\gamma\notin I}
+ \frac{m_\gamma}{\operatorname{dist}(\gamma,I)^2}<\infty,\\
+0\le P_h-P_h^{\mathrm{tar}}&\le C_Ih^2\quad\text{on }I,
+&\int_I P_h^{\mathrm{tar}}&\le\pi Mh,\\
+B_h&\le\mathcal S_h+4C_IMh^2
+ +\frac{2|I|C_I^2}{\pi}h^3
+ +\frac{4M^2h^3}{3\pi R^3}.
+\end{aligned}
+$$
+
+The finitely many nearby exterior zeros have positive distance from $I$; sufficiently far distances are at least $|\gamma|/2$, proving finiteness of $C_I$. Squaring $P_h\le P_h^{\mathrm{tar}}+C_Ih^2$, integrating the cross term and retaining leakage proves the last bound. Since $\mathcal S_h\to M$, its right side tends to $M$ too, so sufficiently small $h$ makes the ideal certificate pass. At fixed $h$, continuity allows upper panel sums to approach the integral; errors must be refined accordingly, with $\pi_-\uparrow\pi$ as well. A fixed $\pi_-=3$ has limiting inflation factor $\pi/3$ and need not pass for arbitrarily large $M$. The sufficient certificate permits additional zeros in the window, while the existence converse requires the target to be complete. For an infinite zero set, localize before integrating; no finite full-line energy is assigned here to the infinite $\Xi$ zero set. Real-zero location supplies no actual energy margin, so zero simplicity remains a separate arithmetic open problem.
+
+**From collision determinants to a usable spectral margin (manual derivation).** The trace square gives a scalar certificate; the full matrix also retains projection residuals between exponential features. Keep the finite occurrence list above, write $n=M\ge1$, $\alpha=2h>0$, and put $H=(\sum_{j=1}^n\lambda_j^{r+s})_{0\le r,s<n}$. Repeated values are allowed. The exact identity is
+
+$$
+D:=\det C=\prod_{j<k}\frac{(\lambda_j-\lambda_k)^2}{\alpha^2+(\lambda_j-\lambda_k)^2}
+=\frac{\det H}{\prod_{j<k}(\alpha^2+(\lambda_j-\lambda_k)^2)}.
+$$
+
+The full normalization of the classical Cauchy determinant matters here, beyond its sign. For independent variables $x_j,y_k$, multiply $\det((x_j+y_k)^{-1})$ by $\prod_{j,k}(x_j+y_k)$. The resulting polynomial has total degree at most $n(n-1)$ and is alternating separately in both variable lists. It is therefore a constant times $\prod_{j<k}(x_k-x_j)(y_k-y_j)$. The constant is one for $n=1$. For general $n$, multiply the rational expression by $x_n+y_n$ and set $x_n=-y_n$. Only the last diagonal cofactor survives in the determinant; each additional ratio in the product is
+
+$$
+\frac{(-y_n-x_j)(y_n-y_j)}{(x_j+y_n)(-y_n+y_j)}=1.
+$$
+
+Induction gives constant one. This is a rational-function identity, hence a polynomial identity after clearing denominators. Substitute $x_j=h-i\lambda_j$, $y_j=h+i\lambda_j$; every denominator has real part $\alpha>0$. Numerators pair into squared gaps, while the denominator is $\alpha^n\prod_{j<k}(\alpha^2+(\lambda_j-\lambda_k)^2)$. The scaling factor $\alpha^n$ in $\det C$ cancels it, proving the first identity, including repetitions. Finally, write $H=VV^\mathsf T$ with $V_{rj}=\lambda_j^r$; the Vandermonde determinant proves the second.
+
+Thus the rank of $C$ is exactly the number of distinct occurrence values: repeated values give duplicate rows, whereas selecting one representative of each distinct value gives a principal matrix with strictly positive determinant. Together with the preceding positive semidefiniteness, this proves that $C$ is positive definite exactly when every occurrence is distinct. It has the same collision locus as the finite trace-Hankel matrix above. This does not overturn the infinite-dimensional counterexample with strict interior kernels and repeated boundary zeros.
+
+If the first $n-1$ anchors are distinct, write $C=\begin{pmatrix}A&b\\b^*&1\end{pmatrix}$, allowing the last occurrence to coincide with an anchor. The block determinant and product formulas give
+
+$$
+s:=1-b^*A^{-1}b=\frac{\det C}{\det A}
+ =\prod_{j<n}\frac{(\lambda_n-\lambda_j)^2}{\alpha^2+(\lambda_n-\lambda_j)^2}.
+$$
+
+This is the squared projection residual of the last normalized feature against the anchor span. With no anchors, $s=1$; otherwise $0\le s<1$, and $s=0$ exactly at an anchor collision. Now suppose all occurrences are distinct. Diagonal cofactors of the inverse give
+
+$$
+\begin{aligned}
+R_j:=(C^{-1})_{jj}&=\prod_{k\ne j}\left(1+\frac{\alpha^2}{(\lambda_j-\lambda_k)^2}\right),\\
+T:=\operatorname{Tr}(C^{-1})&=\sum_jR_j
+ =\frac{\operatorname{Tr}(\operatorname{adj}C)}{\det C},\\
+\frac1T&\le\ell:=\lambda_{\min}(C)\le\frac nT,
+&\ell&\le\frac1{\max_jR_j}.
+\end{aligned}
+$$
+
+All these real numbers are strictly positive. The largest eigenvalue of $C^{-1}$ is $1/\ell$, between the average and sum of its positive eigenvalues and at least each diagonal entry. This proves the last two bounds. The ratio $D/\operatorname{Tr}(\operatorname{adj}C)$ therefore supplies a spectral lower bound; determinant magnitude alone loses the scale retained by small principal minors.
+
+**Two different exponents in a tight cluster.** Fix $n\ge2$, distinct real $\mu_j$, $\alpha>0$ and real $\lambda_0$. For $0<\delta\le1$ set $\lambda_j=\lambda_0+\delta\mu_j$ and define positive constants independent of $\delta$:
+
+$$
+\begin{aligned}
+L&=\sum_j\prod_{k\ne j}\frac{\alpha^2}{(\mu_j-\mu_k)^2},
+&U&=\sum_j\prod_{k\ne j}\left(1+\frac{\alpha^2}{(\mu_j-\mu_k)^2}\right),\\
+c_-&=\prod_{j<k}\frac{(\mu_j-\mu_k)^2}{\alpha^2+(\mu_j-\mu_k)^2},
+&c_+&=\prod_{j<k}\frac{(\mu_j-\mu_k)^2}{\alpha^2}.
+\end{aligned}
+$$
+
+Extracting $\delta^{-2(n-1)}$ from each $R_j$ leaves factors $\delta^2+\alpha^2/(\mu_j-\mu_k)^2$, bounded factor by factor by the endpoints defining $L,U$. Applying the same comparisons to the determinant product yields
+
+$$
+\begin{aligned}
+L&\le\delta^{2(n-1)}T\le U,\\
+\frac{\delta^{2(n-1)}}U&\le\ell\le\frac{n\delta^{2(n-1)}}L,\\
+c_-\delta^{n(n-1)}&\le D\le c_+\delta^{n(n-1)}.
+\end{aligned}
+$$
+
+These bounds hold on the entire stated parameter interval; they are not numerical fits. The Schur residual also has exponent $2(n-1)$. For $n>2$ the determinant exponent $n(n-1)$ is larger, whereas the adjugate ratio recovers the smallest-eigenvalue scale within a factor $n$.
+
+**The error model determines the precision claim.** Suppose a Hermitian report $\widehat C$ has an independently proved operator-norm error $\|\widehat C-C\|\le\varepsilon$. Positive definiteness of $\widehat C-\varepsilon I$ then certifies distinct occurrences. Entrywise errors at most $\eta$ permit $\varepsilon=n\eta$, since the error quadratic form is at most $\eta(\sum_j|v_j|)^2\le n\eta\|v\|^2$. A rational Hermitian report and rational margin can be tested with exact LDL pivots, without treating an approximate determinant sign as a certificate. Every report in the error ball passes if $2\varepsilon<\ell$; $\varepsilon<1/(2T)$ suffices. This is an a priori scale bound in terms of the true $T$. The actual a posteriori test uses the report and proved error, without extracting $T$ directly from untrusted data.
+
+For general Hermitian uncertainty this exponent cannot improve. For a unit $\ell$-eigenvector $v$, the matrix $C-\ell vv^*$ is singular positive semidefinite at distance exactly $\ell$. Conversely, every singular Hermitian $Q$ has a unit kernel vector $w$, so $\|C-Q\|\ge w^*Cw\ge\ell$.
+
+Even an exact unit diagonal retains the same obstruction when the candidate class consists of all positive-semidefinite correlation matrices. Move a coordinate maximizing $R_j$ to the last position, put $s=1/R_j$, and use that coordinate's blocks $A,b$. For
+
+$$
+B=\begin{pmatrix}A&b\\b^*&1-s\end{pmatrix},\qquad
+Q=\operatorname{diag}(I,(1-s)^{-1/2})\,B\,
+   \operatorname{diag}(I,(1-s)^{-1/2})
+$$
+
+the first matrix has zero Schur complement. Thus $B$ is positive semidefinite of rank $n-1$, with kernel vector $(-A^{-1}b,1)$. Since $n\ge2$, we have $0<s<1$; congruence gives a singular positive-semidefinite $Q$ with unit diagonal. The difference has only its last off-diagonal row and column nonzero, of the form $\begin{pmatrix}0&u\\u^*&0\end{pmatrix}$, with nonzero eigenvalues $\pm\|u\|$. Consequently
+
+$$
+\|Q-C\|=\bigl((1-s)^{-1/2}-1\bigr)\|b\|
+ \le n\sqrt{n-1}\,\ell\qquad(s\le1/2).
+$$
+
+Here $\|b\|\le\sqrt{n-1}$ and $s\le n/T\le n\ell$. The bound $(1-s)^{-1/2}-1\le s$ on $0\le s\le1/2$ reduces after squaring to $1-s-s^2\ge0$. The cluster eventually satisfies this condition. Together with the kernel-vector lower bound, the distance to singular positive-semidefinite unit-diagonal matrices lies between $\ell$ and $n\sqrt{n-1}\ell$. The midpoint report between $C,Q$ is compatible with both ranks at an error radius of half their distance. The necessary and sufficient precision scales therefore have the same exponent for this specified correlation-matrix error class.
+
+This $Q$ **need not be the Cauchy matrix of another real occurrence list**. These bounds therefore give no acquisition lower bound for constrained Cauchy sources, labelled eigenvalues or the first $n$ ordinary traces, and construct no ambiguity involving an actual repeated $\Xi$ zero. With $n=2$, $\alpha=4$ and occurrences $0,3$, exact arithmetic gives
+
+$$
+C_{12}=\frac{16-12i}{25},\qquad \ell=\frac15,
+\qquad Q_{12}=\frac{4-3i}{5},\qquad Q_{11}=Q_{22}=1.
+$$
+
+This $Q$ is singular positive semidefinite and $\|Q-C\|=1/5$, attaining the general lower bound. The Cauchy matrix of two coincident real occurrences instead has every entry one, unlike this $Q$.
+
+**Real-source constraints change precision (manual derivation).** The singular correlation matrix above need not be realizable by real occurrence values. Now constrain both candidates to the same source class: fix $n\ge2$, $\alpha>0$ and all occurrence labels, and write
+
+$$
+C(\lambda)_{jk}=\frac{\alpha}{\alpha-i(\lambda_j-\lambda_k)},\qquad
+R(\lambda)_{jk}=|C(\lambda)_{jk}|^2
+ =\frac{\alpha^2}{\alpha^2+(\lambda_j-\lambda_k)^2}.
+$$
+
+Repeated occurrences are allowed. The complex matrix uses calibrated feature phases; independent unknown phases would replace it by $UC(\lambda)U^*$ for a diagonal unitary $U$, a different information model. The squared-modulus matrix is unchanged by that transformation. The scalar phase energy does not automatically supply the complete matrix readings used below.
+
+First decide whether data belong to this source class. For a complex matrix $Z$ with every entry nonzero, put $W_{jk}=1/Z_{jk}$, an entrywise reciprocal rather than a matrix inverse. The exact necessary and sufficient conditions are
+
+$$
+\operatorname{Re}W_{jk}=1,\qquad
+W_{jk}+W_{k\ell}-W_{j\ell}=1.
+$$
+
+The conditions hold for all indices. Necessity follows from $W_{jk}=1-i(\lambda_j-\lambda_k)/\alpha$. Conversely, taking three equal indices in the second condition gives $W_{jj}=1$. Fix a reference label $r$ and set $\lambda_j=-\alpha\operatorname{Im}W_{jr}$; taking $\ell=r$ in that condition and subtracting imaginary parts reconstructs the displayed $W_{jk}$, whose reciprocal gives $Z=C(\lambda)$. The source is therefore unique up to common translation; Hermitian symmetry, unit diagonal and positive semidefiniteness follow. Those properties alone do not characterize the class: the correlation witness above has $1/Q_{12}=(4+3i)/5$, with real part different from one. Even pairwise satisfaction of the real-part condition need not give additive differences: gaps $1,1,3$ violate the three-index condition.
+
+Squared moduli also admit a complete realizability criterion. Let a real symmetric matrix $Z$ satisfy $Z_{jj}=1$ and $0<Z_{jk}\le1$, and put
+
+$$
+D_{jk}=\alpha^2(1/Z_{jk}-1),\qquad
+J=I-\frac1n\mathbf1\mathbf1^{\mathsf T},\qquad
+B=-\frac12JDJ.
+$$
+
+Then $Z=R(\lambda)$ if and only if $B$ is positive semidefinite of rank at most one. If $D_{jk}=(\lambda_j-\lambda_k)^2$, expansion gives $B=(J\lambda)(J\lambda)^{\mathsf T}$. Conversely, let $r_j$ be the row means of $D$ and $m$ its overall mean; symmetry and zero diagonal give
+
+$$
+B_{jk}=-\tfrac12(D_{jk}-r_j-r_k+m),\qquad
+B_{jj}=r_j-m/2,\qquad
+D_{jk}=B_{jj}+B_{kk}-2B_{jk}.
+$$
+
+The finite real spectral decomposition writes a positive-semidefinite $B$ of rank at most one as $vv^{\mathsf T}$, including $v=0$. The last identity gives $D_{jk}=(v_j-v_k)^2$, hence $Z=R(v)$. Nonzero rank-one factorizations differ only by a common sign, so the source is unique up to translation and reflection. This one-dimensional squared-distance constraint cannot be replaced by entrywise reciprocals or positive semidefiniteness alone.
+
+**The exact distance to a real collision source.** Let $\lambda$ be distinct, put $g=\min_{j<k}|\lambda_j-\lambda_k|>0$, and let $\mathcal S$ be the real source lists with the same label count and at least one repetition. In the maximum-entry norm the exact distance is
+
+$$
+d_C:=\inf_{\nu\in\mathcal S}\|C(\lambda)-C(\nu)\|_{\max}
+ =\rho_C(g):=\frac{g}{\sqrt{\alpha^2+g^2}}.
+$$
+
+Every repeated candidate has some $\nu_p=\nu_q$, making that matrix entry one. Its distance from the original entry is $|\lambda_p-\lambda_q|/\sqrt{\alpha^2+(\lambda_p-\lambda_q)^2}\ge\rho_C(g)$. Squaring and cross multiplying positive denominators proves the monotonicity. To attain the bound, choose a closest pair $p,q$ and move only $\lambda_p$ to $\lambda_q$. This real-source witness changes only row and column $p$, with error exactly $\rho_C(g)$ at the collision pair. For any other label put $x=\lambda_p-\lambda_r$, $y=\lambda_q-\lambda_r$; then $|x|,|y|\ge g$ and $|x-y|=g$, so
+
+$$
+\left|\frac{\alpha}{\alpha-ix}-\frac{\alpha}{\alpha-iy}\right|
+ =\frac{\alpha|x-y|}{\sqrt{\alpha^2+x^2}\sqrt{\alpha^2+y^2}}
+ \le\frac{\alpha g}{\alpha^2+g^2}\le\rho_C(g).
+$$
+
+Thus the infimum is attained. Each entry modulus is bounded by the operator norm; the row-and-column difference above has norm equal to the Euclidean norm of its off-diagonal vector. Consequently,
+
+$$
+\rho_C(g)\le\inf_{\nu\in\mathcal S}\|C(\lambda)-C(\nu)\|_{\mathrm{op}}
+ \le\sqrt{n-1}\,\rho_C(g).
+$$
+
+For the whole fixed-height cluster $\lambda_j=\lambda_0+\delta\mu_j$, with distinct fixed $\mu_j$, the real-source distance therefore has order $\delta$ in both norms. The earlier distance to arbitrary singular correlation matrices has order $\delta^{2(n-1)}$. The candidate class has changed; the operator norm has not.
+
+Keep exact sources distinct from measurement reports. If $\|\widehat Z-C(\lambda)\|_{\max}\le\eta$ is independently proved, a sufficient a posteriori noncollision test is
+
+$$
+|1-\widehat Z_{jk}|>\eta\quad(j<k).
+$$
+
+A repeated occurrence would make some true entry one, immediately contradicting the test. For a fixed true source, the reverse triangle inequality makes every report in its error ball pass if $2\eta<\rho_C(g)$. This threshold is sharp for reliable decisions covering both simple and repeated sources: the arithmetic midpoint between the original matrix and the attaining collision-source matrix is compatible with both at radius $\rho_C(g)/2$. Both candidates are real sources; the midpoint report need not belong to the source class. The unknown true $g$ specifies an a priori performance scale; the a posteriori test uses the report and proved error.
+
+**After losing phase, a whole cluster and an external anchor differ.** Put $d_R=\inf_{\nu\in\mathcal S}\|R(\lambda)-R(\nu)\|_{\max}$. A collision entry immediately gives
+
+$$
+d_R\ge\rho_R(g):=\frac{g^2}{\alpha^2+g^2}.
+$$
+
+For two points collapse attains this bound, with exact common-report ambiguity radius $\rho_R(g)/2$; no equality is claimed for general multiple-point sources. For the whole cluster $\lambda_j=\lambda_0+\delta\mu_j$, put $m=\min_{j<k}|\mu_j-\mu_k|>0$, $M=\max_{j<k}|\mu_j-\mu_k|$. Collapse a closest pair again; affected old and new differences satisfy $|x|,|y|\le\delta M$ and $|x-y|=\delta m$. The entrywise identity gives
+
+$$
+\begin{aligned}
+\left|\frac{\alpha^2}{\alpha^2+x^2}-\frac{\alpha^2}{\alpha^2+y^2}\right|
+ &=\frac{\alpha^2|x-y||x+y|}{(\alpha^2+x^2)(\alpha^2+y^2)},\\
+\frac{\delta^2m^2}{\alpha^2+\delta^2m^2}
+ &\le d_R\le\frac{2\delta^2mM}{\alpha^2}.
+\end{aligned}
+$$
+
+Thus squared-modulus precision for this whole cluster has order $\delta^2$. Replacing the true matrix in the a posteriori test by $R$, the condition $2\eta<\rho_R(g)$ makes every report pass; the midpoint between the two real sources above gives ambiguity at an error of the same order. This matches the exponent, not an optimal general multiple-point constant.
+
+A fixed external anchor can restore a linear scale. Take $\lambda=(0,\delta,b)$ with $b>0$ and $0<\delta\le b/2$, and put $F(t)=\alpha^2/(\alpha^2+t^2)$. If a candidate's first two labels collide, their two anchor entries must coincide. The maximum error is therefore at least half the difference of the two original entries:
+
+$$
+\frac{|F(b)-F(b-\delta)|}{2}
+ =\frac{\alpha^2\delta(2b-\delta)}{2(\alpha^2+b^2)(\alpha^2+(b-\delta)^2)}
+ \ge c\delta,\qquad c=\frac{3\alpha^2b}{4(\alpha^2+b^2)^2}>0.
+$$
+
+If the collision involves the anchor, the corresponding original gap is at least $b/2$, giving error at least $q=b^2/(4\alpha^2+b^2)$. The three possible collision pairs exhaust all repeated triples; since $\delta\le b/2$, the lower bound is $\min(c,2q/b)\delta$. Collapsing the first pair gives the upper bound $2b\delta/\alpha^2$: use the entrywise difference identity for the anchor entries and $\delta^2/(\alpha^2+\delta^2)\le\delta^2/\alpha^2$ for the collision entry. Squared-modulus precision is therefore linear in this geometry, rather than quadratic; omitted exterior data can change the precision exponent.
+
+These are manual finite real-source results. Approximate satisfaction of the realizability conditions is not exact membership; establishing the true candidate's source and bounding report errors are separate obligations. The phase convention, fixed height, complete labels and error norm cannot be dropped, nor can scalar energy recover all matrix entries. Actual zero data must still be acquired noncircularly: assuming distinct zeros to construct a matrix cannot prove those zeros distinct.
+
+**Unknown feature phases: collision and mirror orientation have different precision (manual derivation).** Retain the same $n\ge2$, $\alpha>0$, complete occurrence labels and real-source class, but now allow diagonal-unitary transformations $UC(\lambda)U^*$ without permuting labels. Use $\|E\|_{\max}=\max_{j,k}|E_{jk}|$ throughout; simultaneous unitary rephasing preserves this norm, rank and multiplicities. Squared moduli remain unchanged, while three-point cyclic products retain additional information.
+
+For a Hermitian unit-diagonal matrix $Z$ with every entry nonzero, put $T_{ijk}(Z)=Z_{ij}Z_{jk}Z_{ki}$. Entry moduli and all triangles $T_{ij0}$ rooted at a fixed label $0$ determine exactly its diagonal-unitary orbit. Phase cancellation proves necessity. Conversely, if these quantities agree for $Z,W$, set $u_i=Z_{i0}/W_{i0}$; equal moduli give $|u_i|=1$ and $u_0=1$. Substitute $Z_{j0}=u_jW_{j0}$ and $Z_{0i}=\overline{u_i}W_{0i}$ in the rooted-triangle equality and cancel the nonzero root edges to obtain $Z_{ij}=u_iW_{ij}\overline{u_j}$. This concerns complete nonzero matrices, not arbitrary sparse graphs.
+
+For a Cauchy source, put $x=\lambda_i-\lambda_j$, $y=\lambda_j-\lambda_k$ and $z=\lambda_k-\lambda_i=-x-y$. Direct multiplication gives
+
+$$
+\begin{aligned}
+D&=(\alpha^2+x^2)(\alpha^2+y^2)(\alpha^2+z^2)>0,\\
+\operatorname{Re}T_{ijk}&=\frac{\alpha^4(\alpha^2+x^2+xy+y^2)}D>0,\\
+\operatorname{Im}T_{ijk}&=-\frac{\alpha^3xyz}D.
+\end{aligned}
+$$
+
+Indeed, the three original denominators multiply to $\alpha(\alpha^2+x^2+xy+y^2)-ixy(x+y)$, with squared modulus $D$; taking its reciprocal proves the formulas. The imaginary part is nonzero exactly when the three values differ, and reflection $\lambda\mapsto-\lambda$ reverses its sign.
+
+**Sparse acquisition with two anchors (manual derivation).** All squared moduli need not be read. Choose anchors $p,q$ with separated source values and read only edge $pq$ and the two edges from them to every other label: $2n-3$ edges. Put $R_{ij}=|C_{ij}|^2$ and $D_{ij}=\alpha^2(1/R_{ij}-1)=(\lambda_i-\lambda_j)^2$. Then
+
+$$
+\begin{aligned}
+d&=D_{pq}>0,&t_p&=0,&t_q&=1,\\
+t_i&=\frac{D_{pi}+d-D_{qi}}{2d}\quad(i\ne p,q),\\
+(\lambda_i-\lambda_j)^2&=d(t_i-t_j)^2\qquad(i,j\text{ arbitrary}).
+\end{aligned}
+$$
+
+Expand the squares to prove this: with $b=\lambda_q-\lambda_p$ and $x=\lambda_i-\lambda_p$, the numerator is $x^2+b^2-(x-b)^2=2bx$, so $t_i=x/b$, including the anchors. This recovers every labelled collision class without square roots. Another real source with the same readings has the same $d,t_i$ and anchor difference $b$ or $-b$, so differs exactly by translation or reflection. Intensities cannot select orientation; with a third distinct value, the preceding formula makes the imaginary part of $T_{pqi}$ nonzero, and its additionally known sign selects orientation. No edge-count optimality is claimed.
+
+With at least three distinct values, sources in the same orbit therefore differ exactly by common translation. With at most two distinct values, reflection is also in the orbit: all triangles are real and moduli are unchanged, so the rooted-triangle criterion applies. This includes the all-equal case. The existing frozen declaration [`exists_real_rephasing_iff_triple_products_real`](lean:D5/S3/Quantum/PureState/BargmannRealRephasing.exists_real_rephasing_iff_triple_products_real) characterizes real rephasing for a Hermitian matrix with a nonzero row. Its manual specialization here says that a Cauchy source can be rephased to a real matrix exactly when it has at most two distinct values. The quantitative bounds below are outside that declaration.
+
+This also supplies exact source membership. For a proposed nonzero Hermitian unit-diagonal $Z$, first apply the preceding centered rank-one distance criterion to $|Z_{ij}|^2$. If it passes, reconstruct both possible source orientations and compare rooted triangles entry by entry. At least one orientation passes exactly when $Z$ belongs to a real-source orbit. Approximate satisfaction of the equalities supplies no stable noisy reconstruction theorem.
+
+**A connected tree still loses collision information.** In any tree with at least three vertices, choose a path $p-v-q$. Give a distinct source values $0,1,2$ there and different integers avoiding those values elsewhere. Delete edge $vq$ and replace every source value in the component containing $q$ by $2-\lambda_i$. Internal edge lengths are unchanged, as is the sole crossing edge $vq$, but $\nu_p=\nu_q=0$. The observed intensities agree exactly. Complex edge readings cannot repair unknown coherent vertex phases either: for nonzero Hermitian edge fields $Z,W$ of equal moduli, start with root phase one and recursively take $\overline{u_w}=Z_{vw}/(u_vW_{vw})$. Each ratio has modulus one and a tree has no further cycle constraints, so $Z_{vw}=u_vW_{vw}\overline{u_w}$ on every observed edge. For example, $\alpha=1$, $\lambda=(0,1,2)$, $\nu=(0,1,0)$ and $U=\operatorname{diag}(1,1,i)$ give equality on edges $01,12$. Only the observed restrictions are equivalent; the complete Cauchy matrices have different ranks. With calibrated phases, a connected tree recovers signed gaps from complex entries, a different information model.
+
+**Finite separation with complete denominator errors.** Assume the readings come from the specified real-source class with complete occurrence labels. On each fan edge take $\varepsilon_e\ge0$; real reports satisfy $|\widehat R_e-R_e|\le\varepsilon_e$, and require $\widehat R_e>\varepsilon_e$. Compute
+
+$$
+\begin{aligned}
+\widehat D_e&=\alpha^2(1/\widehat R_e-1),&
+E_e&=\frac{\alpha^2\varepsilon_e}{\widehat R_e(\widehat R_e-\varepsilon_e)},\\
+\widehat d&=\widehat D_{pq},&d_-&=\widehat d-E_{pq}>0.
+\end{aligned}
+$$
+
+The reciprocal-difference identity gives $|\widehat D_e-D_e|\le E_e$, since $R_e\ge\widehat R_e-\varepsilon_e>0$. Thus $d\ge d_->0$ and $\widehat d>0$, certifying actual anchor separation. For nonanchor labels put
+
+$$
+\begin{aligned}
+\widehat t_i&=\frac{\widehat D_{pi}+\widehat d-\widehat D_{qi}}{2\widehat d},&
+F_i&=\frac{E_{pi}+E_{pq}+E_{qi}+2|\widehat t_i|E_{pq}}{2d_-}.
+\end{aligned}
+$$
+
+Set $\widehat t_p=0$, $\widehat t_q=1$ and $F_p=F_q=0$. Writing $N_i=D_{pi}+d-D_{qi}$ and $\widehat N_i=2\widehat d\widehat t_i$ gives $2d(t_i-\widehat t_i)=(N_i-\widehat N_i)-2\widehat t_i(d-\widehat d)$; the triangle inequality proves $|t_i-\widehat t_i|\le F_i$. Hence
+
+$$
+\kappa=\min_{i<j}(|\widehat t_i-\widehat t_j|-F_i-F_j)>0
+\quad\Longrightarrow\quad
+\min_{i<j}(\lambda_i-\lambda_j)^2\ge d_-\kappa^2>0.
+$$
+
+The reverse triangle inequality gives $|t_i-t_j|\ge\kappa$; the exact gap formula proves the conclusion. Require $\kappa>0$ before squaring: overlapping intervals or failed input margins are inconclusive. If complex edge errors are initially $\eta_e$, true entries have modulus at most one, giving $\varepsilon_e=2\eta_e+\eta_e^2$. Orientation signs still require the cyclic-product budget below; this separation certificate needs none. It does not verify arbitrary reports' source membership or supply noncircular actual-$\Xi$ acquisition or arithmetic simplicity.
+
+**Collision distance with unknown phases.** Let the true source be distinct, with $g=\min_{i<j}|\lambda_i-\lambda_j|>0$ and $L=\max_i\lambda_i-\min_i\lambda_i$, retaining the repeated-source set $\mathcal S$. Define
+
+$$
+\begin{aligned}
+d_{\mathbb T}(\lambda)&=\inf_{\nu\in\mathcal S,\ U\text{ diagonal unitary}}
+ \|C(\lambda)-UC(\nu)U^*\|_{\max},\\
+q_\alpha(g)&:=1-\frac{\alpha}{\sqrt{\alpha^2+g^2}}
+ \le d_{\mathbb T}(\lambda)\le\frac{gL}{\alpha^2}.
+\end{aligned}
+$$
+
+Some pair entry of a repeated candidate has modulus one. The reverse triangle inequality and monotonicity of $q_\alpha$ prove the lower bound. An explicit source witness proves the upper bound: move label $p$ of a closest pair onto $q$, keeping all other values fixed; set $t=\lambda_p-\lambda_q$, choose $u_p=(2\alpha+it)/(2\alpha-it)$ and leave every other phase one. This phase has exactly unit modulus. For an affected $r\ne p$, put $x=\lambda_p-\lambda_r$ and $y=\lambda_q-\lambda_r$, so $x-y=t$. Exact cancellation removes the linear term:
+
+$$
+\begin{aligned}
+C(\lambda)_{pr}-u_pC(\nu)_{pr}
+ &=-\frac{\alpha t(x+y)}{(2\alpha-it)(\alpha-ix)(\alpha-iy)},\\
+|C(\lambda)_{pr}-u_pC(\nu)_{pr}|^2
+ &=\frac{\alpha^2t^2(x+y)^2}{(4\alpha^2+t^2)(\alpha^2+x^2)(\alpha^2+y^2)}.
+\end{aligned}
+$$
+
+Using $|t|=g$, $|x|,|y|\le L$ and the positive denominator bounds gives error at most $gL/\alpha^2$. The other column follows by conjugation; diagonal and unaffected entries agree. Rational inputs keep the entire witness in Gaussian rationals, without phase optimization.
+
+For two labels the lower bound is attained exactly: align the repeated source's off-diagonal unit phase with the original entry, giving error $q_\alpha(g)$. Their midpoint report is compatible with both actual candidates at radius $q_\alpha(g)/2$, and the triangle inequality excludes smaller radii; the report need not be a source. The earlier $\alpha=4$, source $0,3$ witness $Q_{12}=(4-3i)/5$ fails calibrated membership but is a rephased repeated source, so $1/5$ is now an actual collision distance. No attained infimum or exact constant is claimed for general $n$.
+
+Along the fixed distinct shape $\lambda_i=\lambda_0+\delta\mu_i$, $\delta\downarrow0$, put $m=\min_{i<j}|\mu_i-\mu_j|>0$ and $M=\max_i\mu_i-\min_i\mu_i$, so $g=\delta m$ and $L=\delta M$. The identity
+
+$$
+q_\alpha(g)=\frac{g^2}{\sqrt{\alpha^2+g^2}(\sqrt{\alpha^2+g^2}+\alpha)}
+$$
+
+and the two-sided bounds prove quadratic collision distance. The explicit witness's midpoint gives ambiguity of the same order. With an independently certified report error at most $\eta$, the a posteriori test $|\widehat Z_{ij}|+\eta<1$ for every $i<j$ excludes repetitions; every report in the error ball passes if $2\eta<q_\alpha(g)$. This is sharp for two labels and need not exploit all geometry for larger sources.
+
+A separated anchor still restores the linear scale. Source entries have modulus at most one, so $||v|^2-|w|^2|\le2|v-w|$. Gauge invariance of squared moduli gives $d_R\le2d_{\mathbb T}\le2d_C$. In the preceding triple $(0,\delta,b)$, set $q=b^2/(4\alpha^2+b^2)$, $c=3\alpha^2b/(4(\alpha^2+b^2)^2)$ and $k=\min(c,2q/b)>0$. Its already proved lower bound gives
+
+$$
+\frac{k\delta}{2}\le d_{\mathbb T}(0,\delta,b)\le\frac{\delta}{\alpha}
+\qquad(b>0,\ 0<\delta\le b/2).
+$$
+
+The calibrated closest-pair collapse supplies the upper bound. Quadratic scaling concerns the whole shrinking cluster and does not follow from its smallest gap alone.
+
+**Mirror orientation has a cubic scale.** Define $e_{\mathbb T}(\lambda)=\inf_U\|C(\lambda)-UC(-\lambda)U^*\|_{\max}$. Telescoping a product of three factors of modulus at most one bounds its difference by the sum of three entry errors. Gauge phases cancel and reflection conjugates the product, so
+
+$$
+e_{\mathbb T}(\lambda)\ge\frac23\max_{i,j,k}|\operatorname{Im}T_{ijk}|.
+$$
+
+Root-edge normalization gives an explicit upper bound. Put $r_i=|C_{i0}|>0$ and $v_i=\overline{C_{i0}}/r_i$. Then $H_{ij}=v_iC_{ij}\overline{v_j}=T_{ij0}/(r_ir_j)$; the reflected source normalizes to $\overline H$. These are actual orbit representatives with entry difference $2|\operatorname{Im}T_{ij0}|/(r_ir_j)$. For this rooted triangle's differences $x,y,z$, the formula becomes
+
+$$
+\frac{|\operatorname{Im}T_{ij0}|}{r_ir_j}
+ =\frac{\alpha|xyz|}{(\alpha^2+x^2)\sqrt{\alpha^2+y^2}\sqrt{\alpha^2+z^2}}
+ \le\frac{|xyz|}{\alpha^3}.
+$$
+
+Along the same fixed shape, choose three different values with $V=(\mu_i-\mu_j)(\mu_j-\mu_k)(\mu_k-\mu_i)\ne0$. Then
+
+$$
+\begin{aligned}
+\frac{\delta^3|V|}{\alpha^3(1+\delta^2M^2/\alpha^2)^3}
+ &\le|\operatorname{Im}T_{ijk}|\le\frac{\delta^3|V|}{\alpha^3},\\
+e_{\mathbb T}(\lambda)&\le\frac{2\delta^3M^3}{\alpha^3}.
+\end{aligned}
+$$
+
+Together with the triangle lower bound this proves cubic orientation distance; with at most two distinct values the distance is zero. Reflection preserves distinctness and multiplicities, so orientation ambiguity is not a collision witness.
+
+For report entry errors at most $\eta$, expand the error in the true three-factor product, retaining three linear, three quadratic and one cubic term:
+
+$$
+|T_{ijk}(\widehat Z)-T_{ijk}(Z)|\le3\eta+3\eta^2+\eta^3.
+$$
+
+A reported imaginary part whose absolute value strictly exceeds this budget certifies its true sign. This supplies cubic sufficient orientation precision; the midpoint of the actual rooted mirror representatives gives ambiguity of the same order, proving the worst-case exponent sharp. Squared moduli cannot distinguish reflection at any precision. Thus calibrated collision detection has a linear scale, unknown-phase whole-cluster collision detection a quadratic scale, and its mirror orientation a cubic scale, with different candidate classes and information. Complete counts, noncircular acquisition of matrices or cyclic products, positive denominator margins, all exterior zeros, Gaussian factors and normalization errors still need independent certification. These finite manual arguments establish no actual $\Xi$ zero simplicity.
+
+**Adaptive height and the missing acquisition.** If $h=\kappa\delta$ for fixed $\kappa>0$, then
+
+$$
+C_{jk}=\frac{2\kappa}{2\kappa-i(\mu_j-\mu_k)},\qquad
+0\le\operatorname{Tr}(C^2)-n
+ \le8\kappa^2\sum_{j<k}\frac1{(\mu_j-\mu_k)^2}.
+$$
+
+The matrix is independent of $\delta,\lambda_0$, with fixed positive determinant and spectral margin. The trace-square bound follows directly from the preceding pair identity and denominator bound. Sufficiently small $\kappa$ also passes the strict $n+2$ certificate. This explains the need for adaptive resolution without providing its choice or measurement for free. Actual $\Xi$ still requires a complete occurrence count, noncircular acquisition of the full matrix or equivalent source data, denominator margins for values and derivatives, and every required exterior-zero, Gaussian and normalization error. The scalar phase-energy identity has acquired no off-diagonal entries. Nor can the scalar monotonicity that retains positive exterior contributions be transferred without proof to determinants or inverses. This comparison constructs no map from arithmetic theta-lift spaces to these occurrence features and supplies neither an independent RH proof nor actual simplicity.
+
 **The fixed-resolution global obstruction.** Let $N(T)$ count zeros in $(0,T]$ with multiplicity, and fix $h,L>0$. Each zero contributes integral $2h\arctan L$ on its own radius-$Lh$ neighborhood, using the antiderivative $h\arctan((x-\gamma)/h)$. All these neighborhoods lie in $[-Lh,T+Lh]$. Integrate only this finite zero sum and compare with the nonnegative complete reading to obtain
 
 $$
