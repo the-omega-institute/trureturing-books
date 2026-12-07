@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7192e3d2e73ea638210b4e5816cd4cd83fd8d452",
-  "pinned_at": "2026-12-07T10:33:01Z",
+  "commit": "f881c2c122d71b8f6f06896cdee0280851ea772f",
+  "pinned_at": "2026-12-07T12:25:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19816,7 +19816,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCHSH",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCHSH.optimal_spin_chsh_squared",
       "kind": "theorem",
-      "statement_id": "sha256:4ae159fa2a1d0e51753865cfc4375008cada5f95dbb4981517dca368fadd7325",
+      "statement_id": "sha256:0b6dbed002d109cc1d78952075a964728f0c4b0207402578c4d6d20ecfec8a02",
       "line": 386,
       "signature": "theorem optimal_spin_chsh_squared (P R : Law) : let optimum",
       "axioms": [
@@ -23989,6 +23989,19 @@
       "statement_id": "sha256:24dab0f945a66711e805a1ca712b9527876295d4b9da839294c0de85ce7163ba",
       "line": 264,
       "signature": "theorem unique_dimension_four_of_nullDiamond_and_conformalMaxwell (D : ℕ) : (4 ≤ D ∧ Summable (leadingModeWeight D) ∧ (∀ Ω : ℝ, 0 < Ω → maxwellConformalWeight D Ω = 1)) ↔ D = 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/DiscreteWeylShear.no_stationary_regular_weyl_shear": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/DiscreteWeylShear",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.DiscreteWeylShear.no_stationary_regular_weyl_shear",
+      "kind": "theorem",
+      "statement_id": "sha256:baa789de09c689a843b90d443c9528a57f151f7a7f54df59e59816977a4c85a7",
+      "line": 29,
+      "signature": "theorem no_stationary_regular_weyl_shear {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (W : ℝ → ℝ → E ≃ₗᵢ[ℂ] E) (ψ : E) (τ : ℝ) (hτ : τ ≠ 0) (hψ : ‖ψ‖ = 1) (hzero : W 0 0 = LinearIsometryEquiv.refl ℂ E) (hcomm : ∀ a b : ℝ, ∀ v : E, W 0 b (W a 0 v) = Complex.exp ((↑(a * b) : ℂ) * I) • W a 0 (W 0 b v)) (hcont : ∀ b : ℝ, ContinuousAt (fun a : ℝ => ⟪ψ, W a b ψ⟫_ℂ) 0) (hshear : ∀ a b : ℝ, ⟪ψ, W a (b + τ * a) ψ⟫_ℂ = ⟪ψ, W a b ψ⟫_ℂ) : False",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
