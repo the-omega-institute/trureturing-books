@@ -589,7 +589,7 @@ the stated order.
 
 ## Recovery from two calibrated planes {#ou-native-signed-observer-two-planes}
 
-Keep the fixed band and the radius-$d$ offset box, so $\mathcal L_X(p)\le1$. At each chosen width, two known observation planes $E_1,E_2$ give projections of the conditional mean in common coordinates. The unknown orthonormal pair $n,m$ is the same in both preparations and at all widths. After the common known multiplier $M_X(r)=(1+v(rX))F_X(r)$, the observations are the projections of
+Keep the fixed band and the radius-$d$ offset box, so $\mathcal L_X(p)\le1$. At each chosen width, two known observation planes $E_1,E_2$ give projections of the conditional mean in common coordinates. The two planes observe the same preparation. The unknown pair $(n,m)$ ranges over all orthonormal pairs in $\mathbb R^3$ and is fixed across widths. The only calibration is of the two plane projections in common coordinates. After the common known multiplier $M_X(r)=(1+v(rX))F_X(r)$, the observations are the projections of
 $$
 Y(r)=H_X(r)n+2B_Xp(r)m.
 $$
@@ -599,7 +599,7 @@ Exactly $k$ distinct paired widths suffice to recover the $k$ signed offsets up 
 $$
 \Theta\!\left(d\min\left(1,\frac{\xi}{s_\theta B_X}\right)\right).
 $$
-The lower bound allows arbitrarily many adaptive paired widths in the band. These noise estimates hold for sufficiently large $X$, uniformly in the plane angle, the target gaps and the admissible radius $d$. The positive lower bound on $\beta_X$ is the spectral input to the sharp linear rate.
+The lower bound allows arbitrarily many adaptive paired widths in the band for this frame class. These noise estimates hold for sufficiently large $X$, uniformly in the plane angle, the target gaps and the admissible radius $d$. The positive lower bound on $\beta_X$ is the spectral input to the sharp linear rate.
 
 Let $P_\ell$ be the orthogonal projector onto $E_\ell$. Orient the unit normals $u_1,u_2$ so that their dot product is $\cos\theta$. Since $P_1+P_2=2I-u_1u_1^{\mathsf T}-u_2u_2^{\mathsf T}$, its eigenvalues are $1-\cos\theta$, $1+\cos\theta$, and $2$, on the sum and difference of the normals and their common orthogonal line. The operator $Y\mapsto(P_1Y,P_2Y)$ has smallest singular value $s_\theta$. Its left inverse gives full vectors with error at most $C\xi/s_\theta$ since $M_X$ is bounded above. At $\theta=0$ the coincident planes can both miss $m$ when it is a unit normal and $n$ lies in the plane. Then the data agree for every legal $p$.
 
