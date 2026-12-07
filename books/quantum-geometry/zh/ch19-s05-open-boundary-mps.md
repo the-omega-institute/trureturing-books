@@ -47,9 +47,44 @@ $$
 固定 $m \ge 2$。源码首先将两格点张成性、转移算子单射性、商坐标非退化判别式 $\sigma(x) > 0$ 以及开边界左右正定传递条件合并编码为关于 $\operatorname{rawPrefix}(3, m, \psi)$ 实部与虚部坐标的单个实代数主判别多项式 $R$，并通过显式构造一个满足两格点张成性与双端正定边界的五格点以上模型实例证明 $R$ 在 $\operatorname{openBoundaryMPS}(3 + m)$ 上非恒零，从而确立主轨迹非空与 $R \neq 0$。因参数化映射 $\theta \mapsto \operatorname{state}(3 + m, \theta)$ 是复多项式连续映射，实多项式非零集在诱导子空间拓扑下自动为开集；而在任意给定 MPS 参数附近沿非退化主参数方向做微扰时，单变量实解析多项式至多只有有限个孤立根，故主轨迹在 $\operatorname{openBoundaryMPS}(3 + m)$ 中稠密。最后在主轨迹任一点 $\psi$ 上，由（ii）与（iii）知左端 $p \ge 1$ 步对偶转移与右端 $q \ge 1$ 步正转移均给出严格正定（从而满秩可逆）的 $2\times 2$ 边界格拉姆矩阵，使内部三格点窗口 $\operatorname{rawInterior}(p, 3, q, \cdot)$ 完备保留局部核的商不变量，继而将任意具有相同内部三格点边缘的 $\varphi \in \operatorname{openBoundaryMPS}(3 + m)$ 唯一锁定为 $z \cdot \psi$（$\|z\| = 1$）。完整证明由 Lean 内核检查。
 :::
 
-在解读 [@thm-mps-observable-phase-recovery] 与 [@thm-mps-generic-interior-recovery] 时，必须严守三条精确边界：第一，$\operatorname{rawPrefix}$ 与 $\operatorname{rawInterior}$ 均为**未归一化**约化密度矩阵，即沿被迹去指标对振幅列外积求和的结果（定理无需预设 $\|\psi\| = 1$，其迹直接携带范数平方 $\|\psi\|^2$）；第二，图表与主非零轨迹给出恢复的充分条件。在它们之外，唯一性要另行判断。例如，五格点 GHZ 态 $\lvert G_\pm\rangle=(\lvert 00000\rangle\pm\lvert 11111\rangle)/\sqrt{2}$ 可由键矩阵 $E_{11},E_{22}$、左边界 $(1,1)$ 与右边界 $(1,\pm1)^T/\sqrt{2}$ 表示。两态正交，迹去任意两格点却消去了交叉项，留下相同的三格点约化矩阵。第三，这里的“一般性”严格指子空间拓扑下的开集与稠密性（`IsOpen` 与 `Dense`），既未引入概率测度声称“测度为 $1$”，也不等同于抗噪数值层析的多项式时间复杂度上界。
+以上图表与主非零轨迹使用未归一化的密度矩阵，其迹记录输入振幅的范数平方。开性与稠密性描述的是态族的拓扑。
 
-在宽度三桥图与键维数 $2$ 的一维齐次开边界 MPS 链上，我们已经看到：前者在有序锥域假设下的最大可达秩为 $\min(ad, bc)$（[@thm-bridge-quantum-maxflow-mincut]）；后者在可观测图表内由三格点未归一化前缀边缘确定纯态，至多相差一个全局单位相位（[@thm-mps-observable-phase-recovery]），而链长至少为 $5$ 时，主非零轨迹上的态也可由任意内部连续三格点未归一化边缘作同样恢复（[@thm-mps-generic-interior-recovery]）。秩饱和并不保证纠缠熵饱和，[@ex-bridge-two-five-flat-spectrum] 已给出精确反例。若在后续模型中额外假设纠缠熵已达到割容量对数给出的上限，这仍是独立的情景假设，并不等同于热平衡。接下来转向量子电路的深度与门计数：它们受到哪些严格限制，与全息复杂性的猜想又有怎样的边界？进入第五部的收官之章——[第二十章](ch20-complexity-and-spacetime.md)。
+**精确可恢复的态也可以有任意接近的边缘数据。** GHZ 例子中，每个格点都使用键矩阵 $E_{11}$ 与 $E_{22}$，振幅只落在两个常值字上。迹去任意一个格点，非对角项就乘上 $\langle 1\mid 0\rangle=0$。因此，每个真子系统都只看见同一个混合态的约化。记 $\sigma_n=(|0^n\rangle\langle 0^n|+|1^n\rangle\langle 1^n|)/2$。
+
+::: {.theorem #thm-mps-ghz-identical-marginals title="正交 GHZ 态有相同的全部真子系统边缘" lean="D5/S3/Quantum/TensorNetworks/OpenBoundaryMPSNoiseInstability.ghz_dark"}
+对每个 $n\ge1$，两个单位 GHZ 态 $G_\pm=(|0^n\rangle\pm|1^n\rangle)/\sqrt{2}$ 均属于键维数为 $2$ 的齐次开边界 MPS 族。它们的纯态密度矩阵相距迹距离 $1$。对格点的每个真子集 $S$，两态在 $S$ 上的约化都等于 $\sigma_n$ 在 $S$ 上的约化。
+:::
+
+::: proof
+左边界取 $(1,1)$，右边界分别取 $(1,\pm1)^{\mathsf T}/\sqrt{2}$。两态正交，故迹距离为 $1$。部分迹只要消去一个格点，就会消去两个交叉项。完整证明由 Lean 内核检查。
+:::
+
+令 $\mathcal M_n^1$ 为同一 MPS 族的单位范数部分。对 $n=3+m$，记 $U_R=\operatorname{actualPrincipalLocus}(m,R)$，并定义 $V_R=\{\psi\in\mathcal M_n^1:\text{存在 }c>0,\ c\psi\in U_R\}$。在键矩阵表示中，将左边界乘以 $c$，整条链的振幅便乘以 $c$，三格点边缘矩阵则乘以 $c^2$。
+
+::: {.theorem #thm-mps-normalized-interior-recovery title="单位范数开稠密轨迹上的精确内部恢复" lean="D5/S3/Quantum/TensorNetworks/OpenBoundaryMPSNoiseInstability.normalized_interior_recovery"}
+对每个 $m\ge2$，存在一个关于前缀边缘坐标的非零实多项式 $R$，使得 $U_R$ 非空。集合 $V_R$ 在 $\mathcal M_{3+m}^1$ 中相对开且稠密，并对单位相位不变。给定 $\psi\in V_R$、任意满足 $p,q\ge1$ 与 $p+q=m$ 的内部连续三格点，以及齐次开边界键维数 $2$ 的整个 MPS 族中的任意 $\varphi$，两态在该窗口上的原始边缘相等，当且仅当 $\varphi=z\psi$ 且 $|z|=1$ 对某个 $z$ 成立。
+:::
+
+::: proof
+将 $U_R$ 的非零点归一化，得到稠密性。对 $c>0$，取映射 $\psi\mapsto c\psi$ 下 $U_R$ 的原像，再取其并集，得到开性。单位相位不变性继承自 $U_R$。应用 [@thm-mps-generic-interior-recovery] 时，先将两个态都乘以同一个正见证 $c$，恢复后再除去这个因子。原始边缘相等也迫使比较态具有单位范数，因为其迹等于振幅范数的平方。完整证明由 Lean 内核检查。
+:::
+
+将密度矩阵 $\rho$ 的所有真子系统约化的实部与虚部条目排成数据向量 $\mathcal R(\rho)$，以各坐标差的最大绝对值度量数据距离。记 $\rho_\psi=|\psi\rangle\langle\psi|$，令 $D$ 为密度矩阵之差的迹范数的一半。
+
+::: {.theorem #thm-mps-no-uniform-recovery title="真子系统边缘数据可任意接近的正交态" lean="D5/S3/Quantum/TensorNetworks/OpenBoundaryMPSNoiseInstability.orthogonal_near_dark"}
+固定 $m\in\mathbb N$ 和一个使 $U_R$ 非空的前缀边缘坐标实多项式 $R$，令 $n=3+m$。对任意 $\varepsilon>0$，存在正交的 $\psi,\varphi\in V_R$，满足 $D(\rho_\psi,\rho_\varphi)=1$。$\mathcal R(\rho_\psi)$ 与 $\mathcal R(\rho_\varphi)$ 到 $\mathcal R(\sigma_n)$ 的数据距离都小于 $\varepsilon$，两者之间的数据距离也小于 $\varepsilon$。存在一个到两条目标态的迹距离均为 $1/2$ 的估计。任意全局密度估计 $\widehat\rho$ 都满足
+$$
+\max\{D(\rho_\psi,\widehat\rho),D(\rho_\varphi,\widehat\rho)\}\ge \tfrac12 .
+$$
+:::
+
+::: proof
+固定共同的键矩阵和左边界，以 $F$ 表示从右边界 $r\in\mathbb C^2$ 到链振幅的线性映射。设 $K=F^\dagger F$，并令 $J(x_1,x_2)=(-x_2,x_1)$。右边界 $J\overline{Kr}$ 给出与原振幅严格正交的振幅。在 GHZ 参数处 $K=I$，这个变换在相位意义下交换两个符号。若 $K$ 可逆，固定共同参数后，变换仍覆盖所有右边界。因此，两条链各自属于 $U_R$ 的条件都是参数上非零的实多项式条件，两者同时非零的参数集稠密。在 GHZ 对附近取其中的参数并归一化。连续性使两组数据到共同数据的距离都小于 $\varepsilon/2$。迹距离的三角不等式给出任意估计的误差下界。两态密度矩阵的中点同时达到这一界，因为它同每个目标的差都是两态密度矩阵之差的一半。完整证明由 Lean 内核检查。
+:::
+
+在 [@thm-mps-normalized-interior-recovery] 的轨迹上，精确恢复在全局相位意义下唯一，全局迹误差却无法用真子系统边缘误差的一致连续模控制。任意正噪声容许量下，同一组观测 $\mathcal R(\sigma_n)$ 都与两条迹距离为 $1$ 的一般态相容。链长固定时，有限维数据空间中的范数等价，因此各边缘迹距离的最大值也可以任意小。
+
+在宽度三桥图与键维数 $2$ 的一维齐次开边界 MPS 链上，我们已经看到：前者在有序锥域假设下的最大可达秩为 $\min(ad, bc)$（[@thm-bridge-quantum-maxflow-mincut]）；后者在可观测图表内由三格点未归一化前缀边缘确定纯态，至多相差一个全局单位相位（[@thm-mps-observable-phase-recovery]），而链长至少为 $5$ 时，主非零轨迹上的态也可由任意内部连续三格点未归一化边缘作同样恢复（[@thm-mps-generic-interior-recovery]）。恢复轨迹上存在真子系统边缘任意接近的正交态（[@thm-mps-no-uniform-recovery]）。秩饱和并不保证纠缠熵饱和，[@ex-bridge-two-five-flat-spectrum] 已给出精确反例。若在后续模型中额外假设纠缠熵已达到割容量对数给出的上限，这仍是独立的情景假设，并不等同于热平衡。接下来转向量子电路的深度与门计数：它们受到哪些严格限制，与全息复杂性的猜想又有怎样的边界？进入第五部的收官之章——[第二十章](ch20-complexity-and-spacetime.md)。
 
 ::: {.viz src="layered-network-cut" height="560"}
 层级网络与割的完整实验室：在底边拖动一段或两段区间，看品红的最小割怎样穿过网络、割断几条键。网络是示意模型，割的条数由页面算出；RT 公式与 MERA 的类比是文献结果，未在本书形式化，绿色只给 [@prop-bridge-flow-cut-bound]。
