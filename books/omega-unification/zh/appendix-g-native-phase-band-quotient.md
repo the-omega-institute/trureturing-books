@@ -426,7 +426,7 @@ $$
 $$
 \mathfrak R_X^{\mathrm{ad}}\gtrsim d\max\left\{\min\left(\Delta,\frac{\sqrt{\Delta E}}B\right),\min\left(1,\frac EB\right)\right\}.
 $$
-因此固定模型常数下，低噪声范围尖锐，$E\ge C_0 B$ 时已有 $\Theta(d)$ 的饱和量级。下面的双目标结果解决 $1\in\operatorname{int}K$ 时的全部噪声半径。偶数 $k\ge4$ 的中间噪声尖锐自适应量级仍开放。带只在端点接触 $1$ 时，偶数 $k$ 的最优自适应恢复仍开放，包括 $k=2$。[双宽度端点附录](appendix-g-native-width-band-endpoint.md#ou-native-two-width-band-endpoint)证明任意互异宽度对的尖锐量级，并求出最优预先声明双宽度的端点量级。
+因此固定模型常数下，低噪声范围尖锐，$E\ge C_0 B$ 时已有 $\Theta(d)$ 的饱和量级。下面的双目标结果解决 $1\in\operatorname{int}K$ 时的全部噪声半径。偶数 $k\ge4$ 的中间噪声尖锐自适应量级仍开放。带只在端点接触 $1$ 时，$k=2$ 已有[两侧的尖锐低噪声自适应阶](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-low-noise)及[向内偏移的尖锐立方根窗口](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-cubic-window)；偶数 $k$ 在全部端点噪声半径上的完整自适应阶仍开放，包括 $k=2$。[双宽度端点附录](appendix-g-native-width-band-endpoint.md#ou-native-two-width-band-endpoint)还证明任意互异宽度对的尖锐量级，并求出最优预先声明双宽度的端点量级。
 
 这些恢复结论和下面的积分恒等式是书面证明。实际 zeta 谱的输入沿用前文的[实轴预解式渐近式](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale)及本页的紧化 Stieltjes 极限。书中冻结的经典 RH [@thm-ou-ch03-imported-rh] 用于将完整非平凡零点谱识别为临界线上的实纵坐标，实轴渐近式和下述奇偶性计算仍需各自的解析论证。
 

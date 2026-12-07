@@ -51,7 +51,7 @@ $$
 \mathfrak R_X(R,\theta,d,\xi)
 \asymp d\min\left\{1,\frac{\sqrt{WE/L}}{B}\right\}.
 $$
-常数依赖固定带及固定谱，对宽度间距、目标间距、合法 $d$、平面夹角和所有 $\xi\ge0$ 一致。节点可依赖已知谱和目标位置，并可随 $X$ 任意接近。$E=0$ 时精确恢复。这是预先声明的双宽度结果，带与 $1$ 接触时对每个噪声半径的尖锐自适应风险公式仍开放。
+常数依赖固定带及固定谱，对宽度间距、目标间距、合法 $d$、平面夹角和所有 $\xi\ge0$ 一致。节点可依赖已知谱和目标位置，并可随 $X$ 任意接近。$E=0$ 时精确恢复。这是预先声明的双宽度结果；下面还证明[两侧端点的尖锐低噪声自适应阶](#ou-native-two-width-endpoint-low-noise)及[向内偏移时的尖锐立方根窗口](#ou-native-two-width-endpoint-cubic-window)，而全部端点噪声半径的尖锐自适应公式仍开放。
 
 ## 任意间距的证明 {#ou-native-two-width-proof}
 
@@ -269,7 +269,145 @@ d\min\{1,\sqrt{E\min\{1,g\log X\}}/B\},&K=[r_-,1].
 $$
 当 $g\log X\to0$ 时，左侧设计的 $W_R/L$ 系数相对右侧趋于零，平方根噪声系数改善因子为 $\sqrt{g\log X}$ 的量级。风险保留半径 $d$ 的上限。对 $E>0$ 且 $E/B^2=O(1)$ 的噪声序列，左侧风险与右侧风险之比趋于零。更一般地，$E g\log X/B^2\to0$ 仍保证严格的风险阶改善。达到 $E\min\{1,g\log X\}\gtrsim B^2$ 后，两侧风险均为 $d$ 的量级。
 
-端点公式的设计取决于有限尺度的 $G_X$。其极限 $G$ 的极小点恰在 $1$，两阶微分的计数项决定有限尺度极小点落在左侧及其位移。这里完成的是预先声明的双宽度最优阶。带与 $1$ 接触时对全部噪声半径的完整自适应风险仍为开放问题。
+端点公式的设计取决于有限尺度的 $G_X$。其极限 $G$ 的极小点恰在 $1$，两阶微分的计数项决定有限尺度极小点落在左侧及其位移。这里完成的是预先声明的双宽度最优阶。接下来给出两侧端点的匹配低噪声阶和向内偏移时的匹配立方根窗口；全部端点噪声半径的完整自适应风险仍为开放问题。
+
+## 两侧端点的尖锐低噪声自适应阶 {#ou-native-two-width-endpoint-low-noise}
+
+沿用本页的双目标、确定性、共同实正交标架及半径 $d$ 的合法偏移盒模型，设 $K$ 是以 $1$ 为端点的固定正带。宽度仍写为 $r=1+\sigma s$，$\sigma$ 指向带内。用有限尺度极小点定义带符号位移及相应几何尺度
+$$
+s_*=\sigma(r_*-1),\qquad
+\delta=(s_*)_+,\qquad \lambda=(-s_*)_+,\qquad
+w=g+\lambda,\qquad D=g+\lambda+\delta.
+$$
+因此 $\delta$ 是向内位移，$\lambda$ 是向外位移的大小，且二者至少一个为零。设 $X$、目标及 $E=\xi/s_\theta$ 已知。对充分大的 $X$，至多两次自适应成对查询的极小极大误差满足
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E)\asymp\frac{d\sqrt{wE}}B,
+\qquad 0<E\le wB^2,\qquad
+\mathfrak R_X^{\mathrm{ad},2}(0)=0.
+$$
+这是书面推导。常数只依赖固定带及固定谱，对 $g,\delta,\lambda$ 的相对大小、合法 $d$、平面夹角及整个所示噪声区间一致。特别地，向内位移无论大于、等于还是小于目标间距，均有 $w=g$；向外位移通过 $w=g+\lambda$ 进入尖锐阶。
+
+**一致几何界与一个近宽度对。** [任意间距的证明](#ou-native-two-width-proof)及[端点设计证明](#ou-native-two-width-endpoint-optimum)已对所有互异宽度对给出仿射系数和导数的一致界，以及
+$$
+W_R=\mathcal L_X(h_R)\asymp g+|h_R(-m_X)|,\qquad
+cg\le W_R\le C,\qquad h_R=I_RH_X.
+$$
+若 $s_*\le0$，写 $s_*=-\lambda$。在零的固定完整邻域上曲率一致为正，故从 $-\lambda$ 积分得 $\Phi_X'(s)\ge c(s+\lambda)$，其中 $\Phi_X(s)=G_X(1+\sigma s)$。在带的其余部分，$C^1$ 一致收敛及极限导数 $\sigma G'(1+\sigma s)>0$ 给出同一界，只需减小 $c$。Lagrange 恒等式使 $|h_R(-m_X)|$ 等于向内坐标下割线斜率的绝对值乘以一致正且有界的因子，故 $W_R\gtrsim g+\lambda=w$。若 $s_*>0$，已有 $W_R\gtrsim g=w$。因而每个互异宽度对都满足
+$$
+cw\le W_R\le C.
+$$
+
+还可使第一宽度为 $1$，并选出一个近宽度对，使
+$$
+|r_2-1|\asymp D,\qquad W_{\{1,r_2\}}\asymp w.
+$$
+若 $s_*\le0$，取向内距离 $s=D=g+\lambda$；曲率上界给出 $|\Phi_X'(s)|\le C(s+\lambda)$，故该割线斜率为 $O(w)$。若 $\delta\ge g$，用端点设计证明中的精确等高节点 $\Phi_X(s)=\Phi_X(0)$，其距离为 $\asymp\delta\asymp D$，并有 $h_R(-m_X)=0$ 及 $W_R\asymp g$。若 $0<\delta<g$，取 $s=D=g+\delta$；从 $\Phi_X'(\delta)=0$ 及曲率上界得 $|\Phi_X'(s)|\le C(s+\delta)$，故割线斜率为 $O(g)$。这些节点最终都在带内，覆盖向内、零及向外位移。对该对应用物理合法性界，得到
+$$
+\frac Bw\lesssim X^{-1/2},\qquad \frac BD=o(1).
+$$
+
+后面还需对全部合法拟合控制 $B/g$。由定义及任一目标原子的质量至少为 $d$，直接有
+$$
+\frac Bg=\frac{d\min_i u_{x_i}}{XS(X)}
+\le\min_i u_{x_i}\,(1+\max_i y_i)\lesssim X^{-1/2}.
+$$
+这里使用 $S(X)\ge d/(x_i+X)$。因此任一合法仿射 $q=2Bp$ 由两个负目标值外推，均满足 $\|q\|_{\infty,K}\lesssim B/g=o(1)$；此结论不要求位移相对 $g$ 有任何大小关系。
+
+**相容拟合的上界，包括符号。** 第一次查询 $r_1=1$。双平面左逆、已知乘子 $M_X$ 及除以 $H_X$ 给出归一化向量 $Z_1=Y(1)/H_X(1)$ 的估计 $\widetilde Z_1$，误差为 $O(E)$。对任意随后选定的 $r_2\ne1$，令
+$$
+h=I_{\{1,r_2\}}H_X,\qquad
+\ell(r)=H_X(r_2)\frac{r-1}{r_2-1},\qquad
+q=2Bp=ch+t\ell.
+$$
+写 $Z_2=Y(r_2)/H_X(r_2)$。每个与同一带噪声记录相容的合法拟合，都在其自身的共同正交标架内满足
+$$
+Z_1=n+cm,\qquad Z_2-Z_1=tm,\qquad
+Z_1\cdot(Z_2-Z_1)=ct.
+$$
+定义
+$$
+A=\sqrt{\bigl(\|\widetilde Z_1\|^2-1\bigr)_+}.
+$$
+归一化真向量一致有界，因为 $H_X,M_X$ 一致正且有界，而 $\|q\|_{\infty,K}=o(1)$。两拟合的向量各距同一重构记录 $O(E)$，所以分别比较平方范数、差向量的范数及上式内积，得
+$$
+|A^2-c^2|\le CE,\qquad
+\bigl||t|-|t'|\bigr|\le CE,\qquad
+|ct-c't'|\le CE.
+$$
+内积界保留了 $c$ 与 $t$ 的相对符号，且适用于任意允许的逐平面、逐查询对抗噪声。
+
+取充分大的固定 $C_0$，令 $T=C_0\sqrt{E/w}$。若 $A\le T$，选上面构造的近宽度对。将每个拟合中的 $q,m$ 同时变号，使 $t\ge0$，包括 $t=0$。于是 $|c|+|c'|\lesssim T$，$|t-t'|\lesssim E$，并由 $\mathcal L_X(\ell)\lesssim1/D$ 得
+$$
+\mathcal L_X(q-q')\lesssim wT+E/D\lesssim\sqrt{wE},
+\qquad
+\frac{E/D}{\sqrt{wE}}=\frac{\sqrt{E/w}}D\le\frac BD=o(1).
+$$
+
+若 $A>T$，选择任意与 $1$ 保持固定正距离的第二宽度。此时 $W_R,\mathcal L_X(\ell)=O(1)$。因为 $w\to0$，试探界使每个拟合都可取向为 $c>0$，且
+$$
+c,c'\asymp A,\qquad |c-c'|\lesssim E/A.
+$$
+若 $t,t'$ 同号，允许其中一个为零，则模长界给出 $|t-t'|\lesssim E$。若它们异号，内积界给出
+$$
+A(|t|+|t'|)\lesssim |ct-c't'|\lesssim E.
+$$
+故两种符号情形下都有
+$$
+\mathcal L_X(q-q')\lesssim E+E/A\lesssim\sqrt{wE},
+\qquad E\le B\sqrt{wE},\qquad E/A\le E/T\lesssim\sqrt{wE}.
+$$
+真实模型与记录相容，所以可选择一个合法拟合。带符号留数映射将上述模共同符号的直径乘以 $d/(2B)$，给出所需上界。$E=0$ 时改用任意固定互异宽度对；[精确 Gram 恢复](#ou-native-two-width-proof)给出零误差，包括零偏移。
+
+**因果自适应下界及退化查询。** 设 $0<E\le wB^2$，在策略开始前固定充分小的绝对常数 $\varepsilon>0$，并令
+$$
+a=\varepsilon\sqrt{E/w}\le\varepsilon B,\qquad
+t=\varepsilon\sqrt{wE}\le\varepsilon wB,\qquad
+Q_a=\sqrt{1+a^2}.
+$$
+取 $P_1+P_2$ 最弱特征方向的单位向量 $e$，使 $\|P_\ell e\|\le s_\theta$，并取单位 $f\perp e$。任意确定性策略第一次查询 $r_1$ 时，返回 $Q_aH_X(r_1)e/M_X(r_1)$ 在两平面的投影。该回答尚不依赖第二宽度。第二宽度选定后，以所选的两个互异节点组成 $R$；若重复首次宽度或在一次查询后停止，则补入一个未读取的互异节点。令 $h=I_RH_X$、$\ell_0(r)=r-r_1$，构造
+$$
+q_\pm=2Bp_\pm=\pm ah+t\ell_0,\qquad
+n_\pm=\frac{e\mp af}{Q_a},\qquad
+m_\pm=\frac{\pm ae+f}{Q_a}.
+$$
+每一标架在所有宽度共享且实正交。正带与负目标区间分离，故 $\mathcal L_X(\ell_0)\asymp1$ 及 $\|\ell_0\|_{\infty,K}\le C$，一致不依赖宽度间距。由 $cw\le W_R\le C$，
+$$
+\mathcal L_X(q_\pm)\le aW_R+t\mathcal L_X(\ell_0)
+\le C\varepsilon B(1+w)\le2B,
+$$
+所以两模型均合法。在每个查询节点 $h=H_X$，直接展开得
+$$
+Y_\pm=Q_aH_Xe+\frac{t\ell_0}{Q_a}f
+\pm\frac{at\ell_0}{Q_a}e.
+$$
+首次回答因 $\ell_0(r_1)=0$ 而对两模型都精确。第二次若为互异宽度，返回两均值的逐平面中点；若重复则重用首次回答。两模型的均值差仅在 $e$ 方向，故中点回答的逐平面误差在除以 $M_X$ 后至多为
+$$
+Cs_\theta at=C\varepsilon^2s_\theta E
+=C\varepsilon^2\xi\le\xi.
+$$
+因此第一次回答、由它决定的第二宽度及完整记录都相容于这两个固定模型。一次查询后停止时，补入节点不产生新读数，首次回答仍精确。若根本不查询，零偏移与一个最大偏移为 $d$ 的合法向量共享空记录，直接给出至少 $d/2$ 的误差下界。
+
+对至少一次查询的情形，多项式之差及之和的加权目标范数分别为 $2aW_R$ 和 $2t\mathcal L_X(\ell_0)$。留数映射给出两偏移向量模共同符号的距离
+$$
+\frac dB\min\{aW_R,t\mathcal L_X(\ell_0)\}
+\gtrsim\frac{d\sqrt{wE}}B.
+$$
+任意估计在同一完整记录下，至少对其中一个模型有该距离一半的误差。因为 $\sqrt{wE}/B\le w=o(1)$，无查询情形的下界也足够。这证明包括重复查询、提前停止及任意相对目标间距的匹配下界。
+
+**实际 zeta 中点尺度的左右比较。** 取 $X=(x_1+x_2)/2$。由[两阶微分修正](#ou-native-two-width-zeta-shift)，$r_*<1$ 且
+$$
+1-r_*\asymp\frac1{\log X}+g^2,\qquad
+w_{\mathrm L}=g,\qquad
+w_{\mathrm R}=g+(1-r_*)\asymp g+\frac1{\log X}.
+$$
+这里 $g^2=o(g)$。对相同目标、$d$、平面及噪声，仅在共同低噪声区间比较左右固定带的匹配自适应风险，得到
+$$
+\frac{\mathfrak R_{X,\mathrm L}^{\mathrm{ad},2}(E)}
+{\mathfrak R_{X,\mathrm R}^{\mathrm{ad},2}(E)}
+\asymp\sqrt{\frac{g}{g+1/\log X}}
+\asymp\sqrt{\min\{1,g\log X\}},\qquad 0<E\le gB^2.
+$$
+特别地，当 $g\log X\to0$ 时，该比值为 $\asymp\sqrt{g\log X}$。$E=0$ 时两侧均精确恢复，不定义此风险比。这个推论将实际 zeta 修正的位移符号与自适应低噪声风险直接联系起来。
 
 ## 有利端点带内的两次查询自适应分离 {#ou-native-two-width-endpoint-adaptive}
 
