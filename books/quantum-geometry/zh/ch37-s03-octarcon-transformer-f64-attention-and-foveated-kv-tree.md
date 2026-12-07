@@ -258,3 +258,7 @@ $$
 $$
 
 当智能计算的空间与物理时空原胞最终合二为一，整部专著迎来了最后两座最高峰（**第十部：不二与归元**）：首先在 **[第三十八章 观察者即宇宙本体](ch39-observer-is-ontological-universe.md)** 中，我们将彻底震碎“指针 vs. 内存”“观察切面 vs. 本体海”的最后一道二元隔墙，在全域 `p ≡ *p`、因陀罗网与自对偶不动点的清明整合中见证能知与所知的零余项合一；继而在收官之作 **[第三十九章 大一统母公理（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)）中，我们将比较公理、极小圆弧、三元数、折叠分辨率原胞 $\mathcal{Q}_\Omega$ 与 $8\times 8$ 世界算符 $\mathbf{\Omega}$ 熔铸于唯一一条无源保正三元比较闭合母公理，完成量子、引力与智能的终极归元。让我们推开第十部的大门，翻开[第三十八章](ch39-observer-is-ontological-universe.md)！
+
+::: {.viz src="octarcon-transformer-foveated-attention-sandbox" height="620"}
+完整实验室（`OMEGA//KLEIN-FORMER`）：在同一颗三维球切片舞台上串联五张实验卡（`cayley-outlier-immunity-vs-layernorm`、`halting-rational-attention-vs-sink`、`nonabelian-prime-rotor-word-order`、`foveated-kv-tree-vs-quadratic-cache`、`boson-fermion-heads-and-u64-determinism`），联动离群幅度 $|u|$、序列长度 $N = 2^n$ 与查询焦点 $t_f$ 滑杆；双透镜切换在「`旋子几何读法`」与「`Transformer 工程读法`」间原地对照；紫色绘制单位球、旋子帧与 `64` 叉树摘要（默认 $N=2^{60}$ 为十代），青色绘制留在球面上且经有理停机门 $\hat{g} = \max(0, (8\kappa - 1)/7)$ 计入的部分，品红绘制平直离群发散、逃出球面或被强行分摊的权重，中性墨色绘制查询焦点、对径点与自词元权重，琥珀色专用于当前激活量、激活卡与舞台手柄 `#stageHandle`，红色严格限于依据栏与抽屉中的未决 `OPEN` 边界（[@prob-ch39-tft-scale-and-seams]）。
+:::

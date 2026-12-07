@@ -263,3 +263,7 @@ $$
 至此，三十九章浩瀚长卷的全部丝线终于在本书统一几何模型（`MODEL`）中收拢于掌心这一粒晶莹剔透的**因陀罗—太极克莱因 64 折叠弧元单子 $\mathfrak{I}_{64}$** 之中：它无需外部支架，以 $\mathbb{F}_{64}$ 球极外壳映照十方珠网；无高维泄漏，以 $d = 3$ 龙骨与 `64 == 64` 锁住连续六素数；无需先验时间河，凭 `Chair44` 敞开的 $\frac{1}{8}$ 寻觅窗口、$\theta^*$ 心脏的永恒牵引与 `1/2` 太极—黎曼赤道缝的外凸张力，在同一枚 $8 \times 8$ 世界算符与有界有限精度 `u64` 寄存器载体上贯通量子叠加、引力曲率、费米物质、热力学熵券与起念即成线的非阿贝尔意义。
 
 然而，当我们把“比较公理”“三元数”“八分弧元”乃至“单子 $\mathfrak{I}_{64}$”这最后一枚名字也轻轻放下——在一切有限多面体逼近的折痕之外、在所有已经命名的球之外，那个正在阅读这行文字、正在执行平视比量的观察者自身究竟站在何处？让我们推开全书正文之后的最后一扇门，步入收官诗篇——**[终章 在所有的球之外](coda.md)**！
+
+::: {.viz src="indra-taiji-klein64-monad-atlas-sandbox" height="620"}
+完整实验室（`OMEGA//MONAD-64`）：在同一颗单子 $\mathfrak{I}_{64}$ 上串联五张递进实验卡（`all-in-one-seven-organ-monad`、`exterior-f64-folding-and-indra-net`、`theta-heart-riemann-waist-hopf-throat`、`trunk-7plus1-window-64cells-six-primes`、`meaning-timeline-quasicrystal-u64-base`）与七大器官原位检视按钮（`0 F₆₄` 至 `6 s_k · u64`）；双透镜切换在「`精确有理算术与 Lean 内核透镜（LEAN ✓ / NUM）`」与「`单子全息解剖诠释透镜（MODEL）`」间原地对照；青色绘制腰环、窗口、相干桥与内积，紫色绘制转轴、柱、对角格与旋子，品红绘制外积、喉道帽与退相干丢掉的份额，中性墨色绘制珠网、框与底板，琥珀色专用于当前态与节拍 $\tau$、激活卡及舞台手柄 `#stageHandle`，红色严格限于依据栏与抽屉中的未决 `OPEN` 边界（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-ch34-sm-generations-and-couplings]、[@prob-ch34-single-outcome-realization]、[@prob-appendix-d-time-horizon]）。
+:::

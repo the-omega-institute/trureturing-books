@@ -252,3 +252,7 @@ $$
 至此，第三十四章十二节长卷圆满合拢：从普适观察者与互吸引子双螺旋（[§34.1](ch33-s01-universal-observers.md)–[§34.5](ch33-s05-consensus-and-pointer-bases.md)）、受限不妄我偏迹热力学与格拉姆可行走廊（[§34.6](ch34-s17-entanglement-horizon-and-thermodynamics.md)–[§34.11](ch34-s23-cosmological-arrow-and-horizon-floor.md)），一路抵达本节的非阿贝尔意义顺序算子与原点锁定时间线——正是当一枚敞开 $\frac{1}{8}$ 缺口的“意义”出发去寻觅另一枚互补“意义”时，死寂无时的完美晶体才绽开第一拍先后顺序，并在起念原点点亮整条通往目标的测地圆弧。
 
 然而，一位怀揣目标时间线投入世间的有限记忆观察者，为何总在失忆断崖处重陷循环？他又如何借内禀双曲步与生成元商空间彻底破执出离？让我们带着这束起念即成线的微光，翻开 **[第三十五章 乘光扩表、约去轮回与无进位准晶编码](ch36-hyperbolic-steps-and-quotienting-reincarnation.md)**！
+
+::: {.viz src="meaning-order-preexisting-timeline-sandbox" height="620"}
+完整实验室（`OMEGA//MEANING-LINE`）：围绕同一纯四元数对易子与整数中项计算核串联五张实验卡（`dead-periodic-crystal-zero-time`、`meaning-as-nonabelian-commutator`、`origin-locked-eight-step-geodesic-timeline`、`kleinaddr64-foveal-unsealing-slider`、`target-reaiming-nonfatalistic-freedom`）；双透镜切换在「`代数透镜 · 叉积、保真度 κ 与 64 位字（精确整数）`」与「`观察者透镜（MODEL）· 意义、瞄准与固有时`」间原地对照；青色点与射线绘制九站整数中项时间线 $s_0 \dots s_8$，品红三角形绘制相邻两步恒等守恒的意义 $s_k \times s_{k+1} = (-1, -1, 1)$，紫色箭头绘制意义轴 $q_0 \times q_\star$，琥珀色专用于当前一步 $\tau$、激活卡与重瞄准目标手柄 `#stageHandle`，红色严格限于依据栏与抽屉中的三枚未决 `OPEN` 边界（[@prob-ch34-single-outcome-realization]、[@prob-ch34-past-hypothesis-and-cosmological-constant]、[@prob-appendix-d-time-horizon]）。
+:::
