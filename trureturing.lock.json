@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "6e07cba0b5af97c331c16e9d5010839ab5b66af6",
-  "pinned_at": "2026-12-07T22:28:52Z",
+  "pinned_at": "2026-12-07T23:25:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18483,6 +18483,110 @@
       "statement_id": "sha256:bd97b209091900282d71428d2bf22e321ce4d0f0fb2844108d9dfe128a9271fb",
       "line": 607,
       "signature": "theorem planar_reader_optimal_depth : IsLeast {n : ℕ | planarTargetReader n} 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.all_raw_joint_rank": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.all_raw_joint_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "line": 360,
+      "signature": "theorem all_raw_joint_rank : ((incidence rawSignature).map (Int.castRingHom ℝ)).rank = 66",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.any_two_raw_joint_rank_upper": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.any_two_raw_joint_rank_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "line": 709,
+      "signature": "theorem any_two_raw_joint_rank_upper (p q : Port) (h : p < q) : ((incidence (pairLabel p q)).map (Int.castRingHom ℝ)).rank ≤ 53",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.best_raw_pair_rank_lower": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.best_raw_pair_rank_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "line": 512,
+      "signature": "theorem best_raw_pair_rank_lower : 53 ≤ ((incidence (pairSignature 0 3)).map (Int.castRingHom ℝ)).rank",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.cyclic_joint_rank": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.cyclic_joint_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "line": 905,
+      "signature": "theorem cyclic_joint_rank : Module.finrank ℝ (Submodule.span ℝ (Set.range (fun (x : Perturbation) (i : Cell) => ∑ g : Fin 64, ∑ h : Fin 4, (if cyclicSignature (cellIndex (g, h)) = cyclicSignature i then (1 : ℝ) else 0) * cellChange x g h))) = 66",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.cyclic_separate_rank": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.cyclic_separate_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "line": 940,
+      "signature": "theorem cyclic_separate_rank : ((separateIncidence true).map (Int.castRingHom ℝ)).rank = 27",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.masked_contrast_witness": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.masked_contrast_witness",
+      "kind": "theorem",
+      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "line": 846,
+      "signature": "theorem masked_contrast_witness : (∀ i : Cell, dotProduct witnessedDirection (((incidence maskedSignature).map (Int.castRingHom ℝ)).row i) = 0) ∧ dotProduct witnessedDirection (fun j => (contrastCoefficient j : ℝ)) = (16/5 : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.masked_joint_rank": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.masked_joint_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "line": 944,
+      "signature": "theorem masked_joint_rank : ((incidence maskedSignature).map (Int.castRingHom ℝ)).rank = 65",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.restored_joint_rank": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.restored_joint_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "line": 859,
+      "signature": "theorem restored_joint_rank : (Matrix.fromRows ((incidence maskedSignature).map (Int.castRingHom ℝ)) (fun (_ : Unit) j => (contrastCoefficient j : ℝ))).rank = 66",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
