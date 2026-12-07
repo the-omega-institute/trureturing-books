@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "04811c0157ebaf6a743945d1ac29cfb8fadf49a8",
-  "pinned_at": "2026-12-07T08:14:02Z",
+  "pinned_at": "2026-12-07T08:48:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15686,6 +15686,19 @@
       "statement_id": "sha256:c931e699fb355aecdab5116457179c03fc7c2882766af23c803e4939d52b1f23",
       "line": 69,
       "signature": "theorem shared_clock_minimum (a b : ℂ) (u v : ℝ) (w : ℂ) (ha : a ≠ 0) (hb : b ≠ 0) (hu : 0 < u) (hv : 0 < v) (hD : 0 < clockDet u v w) : ‖a‖ * ‖b‖ ≤ sharedClockParameter a b w u v ∧ (sharedClockParameter a b w u v = ‖a‖ * ‖b‖ ↔ w = 0 ∧ ‖a‖ * u = ‖b‖ * v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/SpinOneMatterEndpoints.endpoint_bounds": {
+      "module": "D5/S3/Geometry/Lorentz/SpinOneMatterEndpoints",
+      "name": "D5.S3.Geometry.Lorentz.SpinOneMatterEndpoints.endpoint_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:0b95f95a9ae007bde26ecef0018478488b72011cbcca5603a9089ffcb2026307",
+      "line": 94,
+      "signature": "theorem endpoint_bounds : (∀ p : ℝ, 1 ≤ p → p ≤ 2 → Real.sqrt 32 < energy true p + energy false (8 - p)) ∧ energy true 2 + energy false 7 < Real.sqrt (81 / 2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
