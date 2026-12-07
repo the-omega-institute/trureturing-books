@@ -962,3 +962,23 @@ $$\frac{E_c}{B^{4/3}}\asymp(\log X)^{2/3}.$$
 At the bounded-angle saturation radius $E=B^{4/3}$, the sector theorem gives the matched small-angle order
 $$\mathfrak R_X^{\mathrm{ad},2}(B^{4/3})\asymp d\left(\frac{g^3}{B}\right)^{2/9} \asymp d(\log X)^{-2/9},$$
 while the small-angle cap is delayed until $E_c$. This proves both actual fixed-$d$ realizability and the stated saturation separation.
+
+## Largest gain from adapting the second width {#ou-native-endpoint-optimal-adaptation-gain}
+
+For the deterministic two-target endpoint model, compare the adaptive risk $\mathfrak R_{\rm ad}(E)$ using at most two paired widths with the optimal predeclared-pair risk $\mathfrak R_{\rm fix}(E)$. For all positive plane angles, the ratio has infimum of order $(wD)^{1/3}$ over $E>0$ if $B^3\lesssim w^4D$, attained in order at $E_f=B^2D/w$. When the plane angle is bounded below, the infimum over noise is of order $\max\{(wD)^{1/3},(BD)^{1/4}\}$ throughout the endpoint model. Both experiments use the same legal radius $d$.
+
+The [optimal fixed design](#ou-native-two-width-endpoint-optimum) uses the weight $w/D$ up to constants. If $\delta=0$ then $w/D=1$, and if $\delta>0$ then $w=g$ and $g/(g+\delta)\asymp\min(1,g/\delta)$. Hence the fixed risk is of order $(d/B)\min(B,\sqrt{wE/D})$. It saturates at scale $E_f$. Write $C(E)=(Bw^2E)^{1/3}$, $E_-=wB^2$ and $E_c=B^2/w^2$. We have $E_-/E_f=w^2/D\to0$ and $E_f/E_c=wD\to0$.
+
+For $0<E\le E_-$ the [adaptive low-noise result](#ou-native-two-width-endpoint-low-noise) gives ratio of order $\sqrt D\ge(wD)^{1/3}$. For $E_-\le E\le E_f$, the [general endpoint bounds](#ou-native-two-width-endpoint-all-noise) give the lower bound from $C(E)$ and the fixed square root. The ratio of these expressions is
+$$
+\frac{C(E)}{\sqrt{wE/D}}=(wD)^{1/3}(E_f/E)^{1/6}.
+$$
+For $E\ge E_f$, the capped cubic lower expression stays at least its value at $E_f$, while the best fixed risk is at most $d$. These three ranges give the angle-uniform lower bound. At $E_f$, the adaptive upper expression has cubic term $B(wD)^{1/3}$ and angular term at most $E_f/D=B^2/w$. The latter is at most a constant times the cubic term if $B^3\lesssim w^4D$. The fixed risk there has order $d$, giving a matching ratio.
+
+More generally, when the adaptive envelope matches, set $F_s(E)=(BsE^3)^{1/5}$. For angles bounded below take $s=1$ in the comparison law. For the [signed all-angle theorem](appendix-g-native-endpoint-angle-transition.md#ou-native-signed-endpoint-all-noise), use $s=s_\theta$ under its hypotheses $\rho=w^3/B\le\rho_0$ and $B^3\le C_a w^7$. The matching high-noise envelope is the capped maximum of $C(E)$ and $\min(E/D,F_s(E))$.
+
+Before $E_f$ these adaptive terms are uncapped, since $C(E_f)/B=(wD)^{1/3}\to0$ and $E_f/(BD)=B/w\to0$. After division by $\sqrt{wE/D}$ the cubic ratio decreases as $E^{-1/6}$ and the angular ratio increases as the minimum of positive multiples of $E^{1/2}$ and $E^{1/10}$. The angular contribution first reaches the cubic one when both $E/D$ and $F_s(E)$ reach it. Thus set
+$$
+E_\times=\max\{\sqrt B\,wD^{3/2},\sqrt B\,w^{5/2}s^{-3/4}\},\qquad E_*=\min(E_f,E_\times).
+$$
+Here $E_\times/E_-\ge(D/B)^{3/2}\to\infty$. With the low-noise comparison and the nondecreasing adaptive envelope after $E_f$, the infimum has order $(wD)^{1/3}(E_f/E_*)^{1/6}$. At $s=1$ the first term in $E_\times$ is the larger one. Then $E_\times<E_f$ exactly when $B^3>w^4D$, at the level of the comparison expressions. Substitution gives ratio of order $(BD)^{1/4}$ in this case and $(wD)^{1/3}$ when $E_\times\ge E_f$. The ratio of $(BD)^{1/4}$ to $(wD)^{1/3}$ is $(B^3/(w^4D))^{1/12}$, so the condition $B^3\lesssim w^4D$ is also necessary along a parameter family for the cubic gain to hold uniformly over all positive angles.
