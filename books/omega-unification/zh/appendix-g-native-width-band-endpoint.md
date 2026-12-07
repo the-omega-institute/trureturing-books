@@ -368,3 +368,107 @@ $$
 \frac B{\delta^2}=\frac Bg\,\frac g{\delta^2}\longrightarrow0.
 $$
 同时 $E/B=gB/\delta^2=O(g)\to0$，所以所选半径属于同一允许噪声族的小噪声部分。本节证明的是这些半径上的上界分离，不给出端点带所有噪声半径的尖锐自适应风险公式。
+
+### 向内偏移端点带中的尖锐立方根窗口 {#ou-native-two-width-endpoint-cubic-window}
+
+在同一双目标、共同正交标架及半径 $d$ 的合法盒模型中，端点向内的有限尺度位移还给出一个具有匹配上下界的噪声窗口。固定正宽度带 $K$ 以 $1$ 为端点，实际 $G_X$ 的局部极小点位于带内，距端点为 $\delta>0$。假设
+$$
+\delta\longrightarrow0,\qquad \frac g\delta\longrightarrow0,\qquad
+\frac B{\delta^3}\longrightarrow0.
+$$
+设 $X$、$B=B_X$ 和 $E=\xi/s_\theta$ 已知。对闭区间
+$$
+E_-:=\frac{gB^2}{\delta^3}\le E\le
+E_+:=\min\left\{B,\frac{B^2}{g^2},g\sqrt B\,\delta^{3/2}\right\},
+$$
+至多两次确定性自适应成对查询的极小极大误差满足
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E)
+\asymp d\left(\frac{g^2E}{B^2}\right)^{1/3}.
+$$
+这是书面推导。比较常数只依赖固定带及固定谱；当 $X$ 充分大且 $\delta$、$g/\delta$、$B/\delta^3$ 均小于充分小的固定常数后，对整个闭窗口、合法 $d$ 及 $0<\theta\le\pi/2$ 一致。窗口最终非空，且 $E_-/E_+\to0$，因为 $E_-$ 与 $E_+$ 中三个候选上端点的比值依次为
+$$
+\frac{E_-}{B}=\frac g\delta\frac B{\delta^2},\qquad
+\frac{E_-}{B^2/g^2}=\left(\frac g\delta\right)^3,\qquad
+\frac{E_-}{g\sqrt B\,\delta^{3/2}}
+=\left(\frac B{\delta^3}\right)^{3/2},
+$$
+都趋于零。又因 $E\le B^2/g^2$，所示立方根量级不超过 $d$。
+
+**上界。** 沿用[前节的试探读数及宽度调谐](#ou-native-two-width-endpoint-adaptive)：第一次宽度为 $1$，第二次宽度到 $1$ 的距离为 $\asymp\delta$。在满足 $w_*=1$ 的实际目标处，$h(-y_*)$ 的可调范围包含 $[-\varepsilon\delta,\varepsilon\delta]$，其中 $\varepsilon>0$ 固定。中点调谐给出 $h(-m_X)=0$ 和 $W_R\asymp g$。取该节的 $\ell$、试探量 $A$，并对每个与记录相容的合法拟合写 $q=2Bp=ch+t\ell$。我们已有
+$$
+\mathcal L_X(\ell)\asymp\delta^{-1},\qquad
+\operatorname{sgn}\ell(-y_*)=-\sigma,\qquad
+|A^2-c^2|\le CE,\qquad \bigl||t|-|t'|\bigr|\le CE.
+$$
+这些界对不同共同标架的拟合也成立：归一化试探向量为 $n+cm$，两次归一化向量之差为 $tm$，各自误差均为 $O(E)$。合法性及调谐设计的物理比较给出 $\|q\|_{\infty,K}\lesssim B/g\lesssim X^{-1/2}$，故用于平方范数估计的均值一致有界。
+
+取充分大的固定 $C_0$，令
+$$
+T=C_0(BE/g)^{1/3}\ge C_0\max\{B/\delta,\sqrt E\}.
+$$
+最后一个不等式分别来自 $E\ge E_-$ 和 $E\le B^2/g^2$。若 $A\le T$，在中点调谐并将每个拟合取向为 $t\ge0$；这也包含 $t=0$。于是 $|c|,|c'|\lesssim T$，且
+$$
+\mathcal L_X(q-q')\lesssim gT+E/\delta.
+$$
+若 $A>T$，将每个拟合取向为 $c>0$。试探界给出 $c/A\in[1/2,2]$ 和 $|c-c'|\lesssim E/A$。选择第二宽度使
+$$
+h(-y_*)=\sigma\kappa B/A,\qquad \kappa\ge8.
+$$
+由于 $B/A<\delta/C_0$，固定足够大的 $C_0$ 使该选择位于上述可调范围。此时 $ch(-y_*)$ 的符号为 $\sigma$，绝对值至少为 $\kappa B/2>2B$；而 $\ell(-y_*)$ 的符号为 $-\sigma$。共同的合法约束 $|q(-y_*)|\le2B$ 因而迫使每个拟合均有 $t>0$，故在同一取向下 $|t-t'|\lesssim E$。仿射导数界还给出 $W_R\lesssim B/A+g$，所以
+$$
+\mathcal L_X(q-q')\lesssim
+\frac E\delta+\frac{BE}{A^2}+\frac{gE}{A}
+\lesssim\frac E\delta+gT.
+$$
+这里 $BE/T^2=gT/C_0^3$ 且 $E/T\le T$。最后一个窗口约束恰好给出
+$$
+E\le g\sqrt B\,\delta^{3/2}
+\quad\Longrightarrow\quad
+\frac E\delta\le g(BE/g)^{1/3}.
+$$
+两种情形的拟合直径均为 $O(g(BE/g)^{1/3})$。真实模型相容，故可选取一个合法拟合；带符号留数公式将直径乘以 $d/(2B)$，得到所述模共同符号的上界，包括窗口两端。
+
+**下界的转移。** 使用[“两个聚并目标在全部噪声半径下的尖锐恢复”中的立方根下界构造](appendix-g-native-phase-band-quotient.md#两个聚并目标在全部噪声半径下的尖锐恢复)，并逐项核对其输入。[任意间距证明](#ou-native-two-width-proof)已在本端点带上证明：$w_i\asymp1$ 且 $\max_iw_i=1$；$H_X,M_X$ 一致正且有界；每个互异宽度对的 $h_R$ 系数及导数一致有界，且 $cg\le W_R\le C$，不要求最小宽度间距。[端点最优设计](#ou-native-two-width-endpoint-optimum)中的精确有限尺度调谐 $h_R(-m_X)=0$ 给出 $W_R\asymp g$，与物理合法性界合用得到 $B/g\lesssim X^{-1/2}=o(1)$。带是含至少两个互异宽度的正紧区间。这些就是该立方根下界用到的带性质；其证明不使用 $1$ 为带内点或两个宽度分居 $1$ 两侧。由于最终 $\delta<1$，本窗口满足其噪声范围
+$$
+gB^2\le E_-\le E\le E_+\le\min\{B,B^2/g^2\}.
+$$
+
+为明确自适应转移，取充分小的固定 $\alpha,\eta>0$，令
+$$
+a=\alpha(BE/g)^{1/3},\qquad z=ga,\qquad Q(c)=\sqrt{1+c^2},
+\qquad \alpha B\le a\le\alpha B/g=o(1),\qquad z\le\alpha B.
+$$
+在策略选择第二宽度前，于首个宽度 $r_1$ 返回 $Q(a)H_X(r_1)e/M_X(r_1)$ 的双平面投影，其中 $e$ 为最弱单位方向，满足 $\|P_\ell e\|\le s_\theta$。第二宽度确定后，令 $h=I_RH_X$、$W=\mathcal L_X(h)$ 及 $\ell(r)=r-r_1$；此处的 $\ell$ 是下界用的未归一化仿射函数，满足 $\mathcal L_X(\ell)\asymp1$。
+
+若 $aW\le B$，原构造在相反标架参数 $\pm a$ 下使用
+$$
+q_\pm=\pm ah+t\ell,\qquad t=\eta ga>0.
+$$
+两模型均合法，首答精确相同。多项式的和与差的加权目标范数均为 $\gtrsim ga$，故偏移在模共同符号下相距 $\gtrsim dga/B$。第二答取两模型均值的中点，误差仅沿最弱方向，且
+$$
+\frac{ga^2}{E}=\frac{\alpha^3B}{a}\le\alpha^2.
+$$
+投影后及除以 $M_X$ 后的误差因此不超过 $\xi$。
+
+若 $aW>B$，则 $W>g/\alpha$。取 $w_*=1$ 的目标并记 $h_*=h(-y_*)$、$\ell_*=\ell(-y_*)$。导数界给出 $|h_*|\ge W-Cg\ge W/2$。原构造在该目标抵消，并固定强方向的均值系数：
+$$
+t_0=-ah_*/\ell_*,\qquad \varepsilon=\eta ga/W,\qquad
+q_c=ch+t_0\frac{Q(c)}{Q(a)}\ell,\qquad c\in\{a,a+\varepsilon\}.
+$$
+该处明确给出的共同标架在所有宽度上固定。抵消及导数界给出 $\mathcal L_X(q_a)\lesssim ga$，并有 $\mathcal L_X(q_{a+\varepsilon}-q_a)\lesssim W\varepsilon=\eta ga$，故两个拟合均合法。又 $q_a(-y_*)=0$ 且 $|q_{a+\varepsilon}(-y_*)|\gtrsim\eta ga$，所以多项式的和与差都给出偏移距离 $\gtrsim dga/B$。均值只在最弱方向上相差 $O(a\varepsilon)$。第一个模型精确产生已返回的首答；另一模型的完整首答误差及后续中点答的半差误差都允许，因为
+$$
+\frac{a\varepsilon}{E}=\frac{\eta\alpha^3B}{aW}<\eta\alpha^3.
+$$
+两个分支都不引入宽度间距的倒数。重复宽度时复用首答；提前停止时仅将插值节点补足为两个互异宽度，不增加读数。若一次也不查询，零偏移与最大范数为 $d$ 的合法偏移已有相同空记录，给出更强的下界。因此每个至多两次查询的确定性策略都有两个合法模型产生同一完整记录，迫使误差至少为其模共同符号距离的一半，即
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E)\gtrsim\frac{dga}{B}
+\asymp d\left(\frac{g^2E}{B^2}\right)^{1/3}.
+$$
+
+**实际 zeta 目标的中点尺度。** 在左侧固定带 $K=[r_-,1]$ 中取 $X=(x_1+x_2)/2$。沿每个满足 $g\log X\to0$ 的实际目标聚并序列，[两阶微分修正](#ou-native-two-width-zeta-shift)给出 $\delta\sim4/\log X$，故 $\delta\to0$ 及 $g/\delta\to0$。调谐设计的物理比较还给出
+$$
+\frac B{\delta^3}\lesssim X^{-1/2}g(\log X)^3
+=X^{-1/2}(g\log X)(\log X)^2\longrightarrow0.
+$$
+因此这个尖锐窗口适用于这些实际近目标情形。在下端点 $E_-$，匹配量级为 $dg/\delta$。前节的单半径 $E_0=gB^2/\delta^2$ 满足 $E_0=\delta E_-<E_-$，最终严格位于新窗口下方；该半径的自适应优势仍保持原有的上界结论。端点带全部噪声半径的统一尖锐自适应公式仍开放。
