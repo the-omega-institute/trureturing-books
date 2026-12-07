@@ -247,3 +247,73 @@ The two settings use 16 primitive means per endpoint. Their common-offset respon
 Two settings are necessary for the three derivative constraints on this interval. The replay gives $D'>0$ on the part to the left of the certified maximum neighborhood and $D'<0$ to its right. Inside the neighborhood, $D''<0$. Thus the unique stationary single-shift reference has a nonzero second derivative.
 
 Order four is the largest order achievable by a probability mixture on this interval. The uniform ball bound $D^{(4)}(s)+8000D''(s)<-250000$ holds over the entire interval. Integrating it against any such mixture with $R''(0)=0$ gives $R^{(4)}(0)<-250000$.
+
+## The largest prefix-clock gap on the equal-outer-leg branch {#ou-actual-balanced-prefix-clock}
+
+`ARGUED` On the equal-outer-leg branch let $C_2(sL)$ and $C_3(sL)$ denote the accumulated endpoint-normal overlap clocks at the same arclength fraction $s$. In the limiting mounted frame put $v=\langle Se_1,e_1\rangle/2=\langle Se_3,e_3\rangle/2$ and $b=\langle Se_1,e_3\rangle$. Here $S=K_t I+(2-K_t)U\otimes U$, $U\cdot h=0$, and $b=(K_t-2)(U\cdot k)^2/2>0$. Then
+
+$$
+\max_{0\le s\le1}|C_2(sL)-C_3(sL)|=|c|\left(\frac v2+\frac b4\right)L^3+O(L^4),
+$$
+
+where $a=cL/2+O(L^2)$ is the offset of the first two-leg length fraction from $1/2$.
+
+The coefficient simplifies to $|c|K_t/4$, since $2v+b=\langle Sh,h\rangle=K_t$.
+
+For one leg starting at $x$ in unit direction $e$, the clock at length $\ell$ has smooth expansion $\frac12\langle S_xe,e\rangle\ell^2+J(x,e)\ell^3+O(\ell^4)$. The geodesic and the normal map are smooth on the compact local patch. On the two routes the corresponding outer starting points differ by $O(L^2)$, their directions differ by $O(L)$, and their elapsed leg lengths at a common $s$ differ by $O(L^2)$ uniformly. The cubic terms therefore differ by $O(L^4)$, including at the joins where elapsed lengths are clamped. The middle leg contributes $O(L^6)$ and shifts the time of its last join by $O(L^3)$. The smooth variation of the common mounting and the $O(L)$ displacement of the second leg's base from the start change common quadratic coefficients by $O(L)$. In the difference of the two routes these changes contribute $O(L^4)$, since the corresponding bases differ by $O(L^2)$ and the normalized elapsed lengths and directions differ by $O(L)$.
+
+Write $f_x(s)=\min(s,x)^2+(s-x)_+^2$ and $g(s)=\min(s,1/2)^2-(s-1/2)_+^2$. The first and second pair directions differ from the triple directions by $2ae_3$ and $-2ae_1$ up to $O(L^2)$. The squared normal coefficients change by $2ab$ and $-2ab$, respectively, with the factor $1/2$ included in the coefficients. Thus uniformly in $s$,
+
+$$
+C_2(sL)-C_3(sL)=L^2\left[v(f_{1/2+a}(s)-f_{1/2}(s))+2ab\,g(s)\right]+O(L^4).
+$$
+
+Outside the kink, $|\partial_x f_x(s)|\le1+O(L)$ for $x$ between $1/2$ and $1/2+a$, and $0\le g(s)\le1/4$. Choose $s=1/2+ML$ with fixed $M>|c|/2$. Both first legs and the middle leg are complete there. The derivative of $f_x$ tends to one and $g(s)$ tends to $1/4$, with errors $O(L)$. This supplies the matching lower bound for the maximum.
+
+For a fixed positive exposure gain $\kappa$, use the frozen-RH full-spectrum Poisson readout $F$ at width $1/2$. The small positive lag formula $F'(t)=[\log t+\gamma_{\rm E}+\log(2\pi)]/(4Z)+O(t)$ gives
+
+$$
+\max_s |F(\kappa C_2(sL))-F(\kappa C_3(sL))|
+=\frac{\kappa|c|}{2Z}\left(\frac v2+\frac b4\right)L^3\log(1/L)+O(L^3).
+$$
+
+For $s$ bounded away from zero both clock arguments are comparable to $L^2$, so the derivative is $\log L/(2Z)+O(1)$. Near zero they are comparable to $s^2L^2$. Both paths still lie on their first legs there and the clock difference is $O(s^2L^3)$ by smooth dependence of the first-leg clock on its direction. The extra derivative term proportional to $\log s$ then contributes uniformly $O(L^3)$. The two exact terminal clocks and their full-spectrum readouts coincide at $s=1$.
+
+If the probe uses one shared ordinate and measures the cosine of the relative phase of the two paths, its mean deficit is $1-F(\kappa|C_2(sL)-C_3(sL)|)$. The small-lag monotonicity of $F$ makes its maximum occur at the largest clock difference. Integration of the derivative formula gives the maximum deficit $3\kappa|c|K_t L^3\log(1/L)/(16Z)+O(L^3)$.
+
+For a fixed finite positive symmetric spectral law normalized on the retained zeros, the mean $F_N$ has $F_N(0)=1$ and $F_N'(t)=-\mu_2t+O(t^3)$, where $\mu_2>0$ is the second moment. The maximum difference when reading each path against zero exposure is
+
+$$
+ \max_s|F_N(\kappa C_2(sL))-F_N(\kappa C_3(sL))|
+ =\frac{\kappa^2\mu_2 v|c|K_t}{16}L^5+O(L^6).
+$$
+
+To see where this maximum occurs, use the common leading clock $v f_{1/2}(s)L^2$. Before both first legs finish, its product with the leading difference is bounded by $v b|c|/16$ in units of $L^5$. In the $O(L)$ band about $s=1/2$, the leading clock is $v/4$, and the difference coefficient is bounded by $|c|K_t/4$. Beyond that band the product in units of $v|c|L^5$ is $(s^2-s+1/2)(1-s)(v+bs)$. Its two summands decrease on $[1/2,1]$. The first has derivative proportional to $-3s^2+4s-3/2<0$. For the second use $t=s(1-s)$ and write it as $bt(1/2-t)$, which decreases as $t$ moves down from $1/4$. The choice $s=1/2+ML$ attains the required leading coefficient. With the same finite law in the relative-phase probe, the maximum deficit is $\kappa^2\mu_2 c^2 K_t^2 L^6/32+O(L^7)$.
+
+## Sample complexity for independent binary readouts
+
+`MODEL / ARGUED` Let each shot return a binary outcome with dark rate $p_i(s)=(1-F(\kappa C_i(sL)))/2$ for route $i$. Each shot uses a fresh spectral draw and fresh detector randomness. The shutter fraction may be chosen adaptively from earlier outcomes. For every fixed target error in $(0,1/2)$, the minimax number of shots for the balanced pair is of order $L^{-4}/\log(1/L)$ under the full spectrum and $L^{-6}$ under a fixed finite spectrum.
+
+For the full spectrum the maximum of the standardized squared rate gap $I_L(s)=(p_2-p_3)^2/[p_3(1-p_3)]$ has leading coefficient $\kappa c^2K_t^2/(16Zv)$ at order $L^4\log(1/L)$. Indeed, at $s=1/2+ML$ the dark rates are asymptotic to $\kappa v L^2\log(1/L)/(16Z)$ and their absolute difference to $\kappa |c|K_tL^3\log(1/L)/(16Z)$. For a fixed fraction before the joining band the coefficient of the standardized squared gap is proportional to $b^2s^2/v$. After the band it is proportional to $(1-s)^2(v+bs)^2/[v f_{1/2}(s)]$, which decreases as the difference coefficient decreases and the common clock increases. Within the band use the uniform clock difference bound and $f_{1/2}(s)=1/4+O(L)$. At very early fractions the squared gap divided by the dark rate is bounded by a constant times $L^4 s^2(\log(1/L)+|\log s|+1)$. The term with $\log s$ is uniformly lower order, and the remaining bound can be made a small fraction of the maximum by choosing a sufficiently small early interval. This proves the stated maximum coefficient.
+
+For a fixed finite spectrum use $p_i=\mu_2\kappa^2 C_i^2/4+O(C_i^4)$. Then $I_L(s)=\mu_2\kappa^2(C_2-C_3)^2(1+O(L))$ at positive fractions, uniformly because $|C_2-C_3|/C_i=O(L)$. Its maximum has leading coefficient $\mu_2\kappa^2 c^2K_t^2/16$ at order $L^6$. Set $I_L(0)=0$ in both models.
+
+The relative dark-rate difference is $O(L)$ uniformly at positive fractions in both models. The Bernoulli divergence at any fraction is therefore bounded by a uniform multiple of $I_L(s)$. The chain rule for divergence applies to a common adaptive shutter policy under the two routes and bounds the joint divergence for $n$ shots by a constant times $n\max_s I_L(s)$. Pinsker's inequality forces the error toward $1/2$ if this product tends to zero, and gives an order lower bound for any fixed target error below $1/2$. For the upper bound use the deterministic shutter $s=1/2+ML$ on every shot. The midpoint of the two dark-rate predictions gives an error bounded by a constant divided by $nI_L(s)$, by the variance of the sample mean. This attains both orders.
+
+If the retained spectral mass is a fixed $\beta\in(0,1)$ and the apparatus instead puts the full-normalized truncated sum $\beta F_N$ directly into the dark rate, the common rate tends to $(1-\beta)/2$. The maximum rate difference is still of order $L^5$, with the coefficient scaled by $\beta$. Then the largest standardized squared rate gap is of order $L^{10}$. The same divergence and midpoint arguments give a sample count of order $L^{-10}$ in this model.
+
+## Growing the spectral cutoff with the route scale
+
+`ARGUED` Normalize the spectral law on the zeros retained below $T(L)$. If $T(L)\to\infty$ and $T(L)L^2\to0$, the independent binary sample count has order $L^{-6}/(T(L)\log T(L))$. The cosine expansion is uniform because every argument is $O(T(L)L^2)$. The finite-spectrum standardized gap is then $(1+o(1))\mu_2(T)\kappa^2 (C_2-C_3)^2$, where $\mu_2(T)\sim N(T)/Z\sim T\log T/(2\pi Z)$ by the positive-ordinate count. The same shutter and divergence arguments apply.
+
+At $T(L)=\Lambda/L^2$ for fixed $\Lambda>0$, the full-spectrum sample order $L^{-4}/\log(1/L)$ is already attained. To compute the shutter coefficient, put $\ell=\log(1/L)$ and $x_0=\kappa v/4$. At $s=1/2+ML$ the retained dark rate and the signed difference satisfy
+
+$$
+ p_i\sim\frac{L^2\ell}{2\pi Z}\int_0^\Lambda\frac{1-\cos(x_0 t)}{t^2}\,dt,
+ \qquad
+ p_2-p_3\sim\frac{\kappa cK_t L^3\ell}{8\pi Z}\int_0^\Lambda\frac{\sin(x_0t)}{t}\,dt.
+$$
+
+Indeed, the counting measures $(\pi L^2/\ell)\sum_{\gamma>0}\delta_{L^2\gamma}$ tend to Lebesgue measure on bounded intervals by the zero-count asymptotic. The positive-ordinate Poisson mass tends to $Z$. Apply the measure limit to the finite cosine sum for $p_i$ and its derivative with respect to $C_i$. The rescaled kernels converge uniformly away from zero and are uniformly bounded at zero, so restricting to an interval away from zero and then shrinking the omitted interval gives the two integrals. The sine integral is positive for every $x_0\Lambda>0$ by pairing successive positive and negative half-waves with decreasing weight $1/t$.
+
+For the adaptive lower bound, the finite cosine sum gives a uniform derivative bound $O(C_iT\log T)$. Retaining a fixed positive fraction of the cutoff with phase arguments at most one gives a uniform lower bound of order $C_i^2T\log T$ on the dark rate at positive fractions. The standardized information is at most $O((C_2-C_3)^2 T\log T)=O(L^4\ell)$, so the divergence chain rule applies to any adaptive shutter. The two positive integrals at the fixed shutter attain this order.
