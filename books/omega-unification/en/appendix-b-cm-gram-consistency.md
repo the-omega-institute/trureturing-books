@@ -359,6 +359,181 @@ F\le {17183599048\over2123535}+{\tau\over25482420}.
 \]
 A rounded source may use $\sigma=\eta_{23}$ and $\tau=U_{11}\eta_{23}+U_{22}\eta_{13}+U_{33}\eta_{12}$ when the stated defect bound holds. This publishes an error-stability bridge only; it establishes no native carrier improvement, Lean theorem or new GRH frontier.
 
+## A signed-network test for the same entrywise modulus {#sec-ou-appb-cm-phase-network}
+
+Entrywise modulus need not preserve positivity, yet a particular source may still admit a determinant comparison for every phase assignment. The following complete manual argument (`ARGUED`, without Lean verification) reduces that question to positivity of a real symmetric matrix of order three. It uses one exact modulus matrix; the interval version below explains separately how rounded inputs enter.
+
+Let $H$ be a complex Hermitian matrix of order four with nonnegative diagonal; it need not be positive semidefinite. Write
+
+$$
+C=|H|=\begin{pmatrix}h_0&a&d&h\\a&h_1&u&w\\d&u&h_2&z\\h&w&z&h_3\end{pmatrix},
+$$
+
+and define seven nonnegative scalar weights
+
+$$
+\begin{aligned}
+A&=h_3adu,& B&=h_2ahw,& C_w&=h_1dhz,& D&=h_0uwz,\\
+P&=adwz,& Q_c&=ahuz,& R_c&=dhuw.
+\end{aligned}
+$$
+
+Choose real allocations $\alpha,\beta$ satisfying
+
+$$
+\alpha\ge Q_c,\qquad\beta\ge Q_c,\qquad
+(\alpha-Q_c)(\beta-Q_c)\ge Q_c^2,
+$$
+
+and form
+
+$$
+K=\begin{pmatrix}
+A+D-\alpha-R_c&R_c&-(D-\alpha)\\
+R_c&B-\beta+C_w-R_c&-C_w\\
+-(D-\alpha)&-C_w&C_w+D-\alpha-P
+\end{pmatrix}.
+$$
+
+If $K\succeq0$, then $\det H\le\det C$. Checking all seven principal minors of $K$ for nonnegativity suffices, including zero and singular cases. This is only a sufficient test for the complete phase comparison; existence of a passing allocation is not claimed.
+
+**Phase loss is network energy.** Diagonal unitary conjugation makes $H_{01},H_{02},H_{03}$ simultaneously real and nonnegative: choose a cancelling unit phase for each nonzero entry, and phase $1$ for a zero entry. This preserves determinants and entrywise moduli. Then write
+
+$$
+\begin{aligned}
+H_{12}&=u e^{i\theta},&H_{13}&=w e^{i\phi},&H_{23}&=z e^{i\psi},\\
+\delta&=\theta+\psi-\phi,&L(t)&=1-\cos t.
+\end{aligned}
+$$
+
+Phases multiplying zero coefficients are arbitrary. In the determinant, diagonal terms, transpositions and disjoint transpositions are phase independent; each pair of opposite three-cycles contributes a positive cosine term, and each pair of opposite four-cycles a negative one. Subtracting the expansion with all phases zero gives
+
+$$
+\begin{aligned}
+\det H-\det C&=-2E,\\
+E={}&A L(\theta)+B L(\phi)+C_w L(\psi)+D L(\delta)\\
+&-P L(\phi-\psi)-Q_c L(\theta+\psi)-R_c L(\phi-\theta).
+\end{aligned}
+$$
+
+The allocation conditions say precisely that $\bigl(\begin{smallmatrix}\alpha-Q_c&-Q_c\\-Q_c&\beta-Q_c\end{smallmatrix}\bigr)\succeq0$. Its complex quadratic form gives $Q_c|p+q|^2\le\alpha|p|^2+\beta|q|^2$. Take $p=e^{i\phi}(e^{i\delta}-1)$ and $q=e^{i\phi}-1$, then divide by $2$ to obtain
+
+$$
+Q_c L(\theta+\psi)\le\alpha L(\delta)+\beta L(\phi).
+$$
+
+Put $x=e^{i\theta},y=e^{i\phi},s=e^{i(\phi-\psi)}$ and $v=(x-1,y-1,s-1)^T$. Substitution in the loss identity and expansion of each edge give
+
+$$
+\begin{aligned}
+2E\ge{}&A|x-1|^2+(B-\beta)|y-1|^2+C_w|y-s|^2\\
+&+(D-\alpha)|x-s|^2-P|s-1|^2-R_c|y-x|^2\\
+={}&v^*Kv\ge0.
+\end{aligned}
+$$
+
+This also gives the quantitative reserve $\det C-\det H\ge v^*Kv$. The coefficients $B-\beta,D-\alpha$ may be negative; test the whole network. The complex quadratic form of real symmetric $K$ is the sum of its real quadratic forms on $\Re v,\Im v$.
+
+The seven-minor test needs no invertibility. Necessity follows by restriction to principal subspaces. Conversely, for every $\varepsilon>0$, each leading principal determinant of $K+\varepsilon I$ is a polynomial with nonnegative principal-minor coefficients and leading coefficient $1$, hence is positive. Sylvester's criterion and $\varepsilon\to0$ give $K\succeq0$. For the network energy after fixing the allocation, the test is also necessary: set $(x,y,s)=(e^{i\varepsilon r_1},e^{i\varepsilon r_2},e^{i\varepsilon r_3})$, divide by $\varepsilon^2$ and pass to the limit to recover every $r^TKr$. The initial estimate for $Q_c$ can still lose information.
+
+**A strict extension of fixed allocation.** A simpler sufficient condition is
+
+$$
+\begin{aligned}
+A&\ge3P/4,&B&\ge5P/4+63Q_c/62,\\
+C_w&\ge5P/4+63R_c/62,&D&\ge3P/4+63(Q_c+R_c).
+\end{aligned}
+$$
+
+Take $\alpha=63Q_c,\beta=63Q_c/62$; the allocation determinant is zero. At equality in all four bounds, put $r_1=(2,0,-1)^T,r_2=(0,2,-1)^T,r_3=(62,1,-63)^T$. Then
+
+$$
+K=\frac{3P}{8}r_1r_1^T+\frac{5P}{8}r_2r_2^T+\frac{R_c}{62}r_3r_3^T\succeq0.
+$$
+
+Nonnegative excesses in $A,B,C_w,D$ add nonnegative multiples of $e_1e_1^T,e_2e_2^T,(e_2-e_3)(e_2-e_3)^T,(e_1-e_3)(e_1-e_3)^T$, respectively. Thus every instance of the fixed conditions passes the network test.
+
+Containment is strict on the preceding real symmetric $Q$ and $C_0=2|Q^4|$ themselves, retaining both complete actions $b,c$ and $F=7828$. Their weights are
+
+$$
+\begin{aligned}
+A&=2907569088,&B&=104724230400,\\
+C_w&=8026138368,&D&=912356110080,\\
+P&=3577620960,&Q_c&=48741336576,&R_c&=5471400960.
+\end{aligned}
+$$
+
+The third and fourth fixed-condition slacks are $-62171653032/31$ and $-2505729570408$, so both fail. Instead choose $\alpha=\beta=2Q_c$, giving
+
+$$
+\frac{K}{864}=\begin{pmatrix}
+940173154&6332640&-943140552\\
+6332640&11338304&-9289512\\
+-943140552&-9289512&948289299
+\end{pmatrix}.
+$$
+
+All principal minors of this scaled matrix are listed below, indexed by the three coordinates of $v$.
+
+| Principal indices | Principal minor |
+| --- | --- |
+| $1$ | $940173154$ |
+| $2$ | $11338304$ |
+| $3$ | $948289299$ |
+| $12$ | $10619866703321216$ |
+| $13$ | $2042040318414342$ |
+| $23$ | $10665697318810752$ |
+| $123$ | $14956904233261650554112$ |
+
+All are positive, so every Hermitian phase assignment with these moduli satisfies the determinant comparison. This is the existing four-site illustration, not a high-dimensional native CM carrier. For the real input $R=Q^2$, the native chord algorithm returns exactly twice the modulus of each real dot product, so $U=C_0$ and every defect is zero.
+
+Singular sources can pass too. Take the Gaussian-integer row matrix
+
+$$
+R_s=\begin{pmatrix}2&0&2&0\\0&2&0&2\\2&2&0&0\\1&1&1&1\end{pmatrix},
+\qquad H_s=2R_sR_s^T.
+$$
+
+It is entrywise nonnegative and singular, with weights $(A,B,C_w,D,P,Q_c,R_c)=(0,0,8192,8192,0,0,4096)$. With $\alpha=\beta=0$, the certificate $K=4096(1,1,-2)^T(1,1,-2)$ is singular and positive semidefinite. More generally, on the face $A=B=P=Q_c=0$, the complete phase comparison is equivalent to
+
+$$
+C_w\ge R_c,\qquad D\ge R_c,\qquad C_wD\ge R_c(C_w+D).
+$$
+
+Here $E=C_wL(\psi)+DL(\delta)-R_cL(\psi-\delta)$, with independent $\psi,\delta$. The complex quadratic form of the chord differences gives sufficiency; two independent small phases give the necessary matrix $\bigl(\begin{smallmatrix}C_w-R_c&R_c\\R_c&D-R_c\end{smallmatrix}\bigr)\succeq0$. The zero source passes as well, without any reciprocal.
+
+**Interval inputs and an envelope no allocation can repair.** If $0\le\ell_{ij}\le C_{ij}\le u_{ij}$ with exact diagonal $h_i$, take
+
+$$
+\begin{aligned}
+A_-&=h_3\ell_{01}\ell_{02}\ell_{12},&B_-&=h_2\ell_{01}\ell_{03}\ell_{13},\\
+(C_w)_-&=h_1\ell_{02}\ell_{03}\ell_{23},&D_-&=h_0\ell_{12}\ell_{13}\ell_{23},\\
+P_+&=u_{01}u_{02}u_{13}u_{23},& (Q_c)_+&=u_{01}u_{03}u_{12}u_{23},\\
+(R_c)_+&=u_{02}u_{03}u_{12}u_{13}.
+\end{aligned}
+$$
+
+Every $L$ is nonnegative. Substituting four lower bounds for the positive weights and three upper bounds for the negative weights therefore gives a lower bound for $E$. Apply the same allocation and $K$ test to these bounds. This compares energies, rather than arbitrary entries of $K$. Rational endpoints give a rational certificate.
+
+For normalized native chords $U=\chi/A_{\rm scale}^2$, $A_{\rm scale}\ge1$, the preceding source-faithful estimate gives
+
+$$
+C_{ij}\ge\sqrt{25/26}\max(0,U_{ij}-34/(35A_{\rm scale}^2))
+\ge\frac{49}{50}\max(0,U_{ij}-1).
+$$
+
+Independent lower products can nevertheless be too coarse. For the same zero-defect $C_0$, take $u_{ij}=(C_0)_{ij}$ and off-diagonal $\ell_{ij}=\max(0,49((C_0)_{ij}-1)/50)$. For every choice of $\alpha,\beta$, the resulting matrix $K_{\rm env}$ satisfies
+
+$$
+(1,0,1)K_{\rm env}(1,0,1)^T
+=A_-+(C_w)_--P_+-(R_c)_+
+=-\frac{1355820257611}{2500}<0.
+$$
+
+The allocations cancel completely in this direction. Equivalently, set $\phi=\delta=0,\psi=-\theta$: the relaxed energy is this negative number times $L(\theta)$. Thus reallocating cannot repair this independent lower-product envelope; its failure does not mean that the exact source fails. Tighter endpoints can use actual integer squared-modulus defects, or retain correlations between products.
+
+The network test also rejects the earlier universal counterexample. The Gram matrix of rows $(1,0),(1,1),(0,1),(-1,1)$ has $\det H=0,\det|H|=-4$, but weights $(A,B,C_w,D,P,Q_c,R_c)=(0,0,0,0,0,1,0)$. Every admissible $\beta\ge1$ makes the middle diagonal entry of $K$ equal to $-\beta<0$. Hence this criterion asserts neither positivity preservation under entrywise modulus nor exact Gram structure for arbitrary rounded majorants. It supplies another source test alongside the rounding corrections below, without changing any carrier bound or the continuous $17/2$ target.
+
 ## Four-coordinate rounding corrections and an explicit reserve {#sec-ou-appb-cm-four-coordinate-defects}
 
 The pair and triple corrections have not yet joined the fourth coordinate to the same Gram source. The following manual derivation (`ARGUED`) supplies that step and a defect budget preserving $F<8081$. Let $H$ be a four-dimensional complex Hermitian positive semidefinite matrix, $C_{ij}=|H_{ij}|$, and $U$ a symmetric nonnegative matrix satisfying $U_{ii}=H_{ii}$ and $U_{ij}\ge C_{ij}$. Define $\eta_{ij}=U_{ij}^2-C_{ij}^2\ge0$. Keep the preceding coordinate arrangement, now reading $h_0,a,d,h,h_1,u,w,h_2,z,h_3$ as entries of $U$, and put
