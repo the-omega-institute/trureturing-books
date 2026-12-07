@@ -28409,6 +28409,71 @@
       "line": 251,
       "signature": "lemma von_neumann_entropy_basisPinchingState (rho : DensityState n) : vonNeumannEntropy (basisPinchingState rho) = -(∑ i, (densityMatrix rho i i).re * Real.log (densityMatrix rho i i).re)"
     },
+    "D5/S3/Quantum/Dynamics/GroverBandMinimax.attained_band_minimum": {
+      "module": "D5/S3/Quantum/Dynamics/GroverBandMinimax",
+      "name": "D5.S3.Quantum.Dynamics.GroverBandMinimax.attained_band_minimum",
+      "kind": "theorem",
+      "statement_id": "sha256:036b238328043d0a44248173c011a1679bb8f0651f507497936e6ecd9a5673df",
+      "line": 102,
+      "signature": "theorem attained_band_minimum (d : ℕ) (θ₀ h : ℝ) (hd : 0 < d) (hh : 0 ≤ h) : (∀ k : ℤ, peakDeviation ((d : ℝ) * θ₀) ≤ |(d : ℝ) * θ₀ - (π / 2 + (k : ℝ) * π)|) ∧ (∀ θ ∈ Icc (θ₀ - h) (θ₀ + h), guarantee d θ₀ h ≤ pointSuccess d θ) ∧ worstAngle d θ₀ h ∈ Icc (θ₀ - h) (θ₀ + h) ∧ pointSuccess d (worstAngle d θ₀ h) = guarantee d θ₀ h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/GroverBandMinimax.critical_denominator": {
+      "module": "D5/S3/Quantum/Dynamics/GroverBandMinimax",
+      "name": "D5.S3.Quantum.Dynamics.GroverBandMinimax.critical_denominator",
+      "kind": "theorem",
+      "statement_id": "sha256:036b238328043d0a44248173c011a1679bb8f0651f507497936e6ecd9a5673df",
+      "line": 484,
+      "signature": "theorem critical_denominator {p q : ℕ} (hq : Odd q) (hthree : 3 ≤ q) (hc : Nat.Coprime p q) : ∃! b : ℕ, (1 ≤ b ∧ b ≤ (q - 1) / 2) ∧ ((b : ZMod q) * p = 1 ∨ (b : ZMod q) * p = -1) ∧ (∀ m, m ≤ (q - 1) / 2 → m ≤ b * residue p q m ∧ (m = b * residue p q m ↔ b ∣ m)) ∧ (∀ m, 1 ≤ m → m ≤ (q - 1) / 2 → ∀ k : ℤ, criticalWidth q b ≤ (π / 2) * |(p : ℝ) / q - (k : ℝ) / m|) ∧ ∃ k : ℤ, criticalWidth q b = (π / 2) * |(p : ℝ) / q - (k : ℝ) / b|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/GroverBandMinimax.critical_schedule": {
+      "module": "D5/S3/Quantum/Dynamics/GroverBandMinimax",
+      "name": "D5.S3.Quantum.Dynamics.GroverBandMinimax.critical_schedule",
+      "kind": "theorem",
+      "statement_id": "sha256:036b238328043d0a44248173c011a1679bb8f0651f507497936e6ecd9a5673df",
+      "line": 542,
+      "signature": "theorem critical_schedule {p q b : ℕ} {h : ℝ} (hp : Odd p) (hq : Odd q) (hb : 1 ≤ b) (hbM : b ≤ (q - 1) / 2) (hs : (b : ZMod q) * p = 1 ∨ (b : ZMod q) * p = -1) (ha : Admissible (rationalCenter p q) h) : (h < criticalWidth q b → ∀ d, Optimal (rationalCenter p q) h d ↔ d = q) ∧ (h = criticalWidth q b → ∀ d, Optimal (rationalCenter p q) h d ↔ ∃ j ≤ ((q - 1) / 2) / b, d = q - 2 * (j * b)) ∧ (criticalWidth q b < h → ¬Optimal (rationalCenter p q) h q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/GroverBandMinimax.optimal_iff_affine_minimizer": {
+      "module": "D5/S3/Quantum/Dynamics/GroverBandMinimax",
+      "name": "D5.S3.Quantum.Dynamics.GroverBandMinimax.optimal_iff_affine_minimizer",
+      "kind": "theorem",
+      "statement_id": "sha256:036b238328043d0a44248173c011a1679bb8f0651f507497936e6ecd9a5673df",
+      "line": 297,
+      "signature": "theorem optimal_iff_affine_minimizer {p q d : ℕ} {h : ℝ} (hp : Odd p) (hq : Odd q) (ha : Admissible (rationalCenter p q) h) : Optimal (rationalCenter p q) h d ↔ ∃ m ≤ (q - 1) / 2, d = q - 2 * m ∧ ∀ j ≤ (q - 1) / 2, affineScore p q h m ≤ affineScore p q h j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/GroverBandMinimax.rational_deviation": {
+      "module": "D5/S3/Quantum/Dynamics/GroverBandMinimax",
+      "name": "D5.S3.Quantum.Dynamics.GroverBandMinimax.rational_deviation",
+      "kind": "theorem",
+      "statement_id": "sha256:036b238328043d0a44248173c011a1679bb8f0651f507497936e6ecd9a5673df",
+      "line": 192,
+      "signature": "theorem rational_deviation {p q m : ℕ} (hp : Odd p) (hq : 0 < q) (hm : 2 * m ≤ q) : peakDeviation (((q - 2 * m : ℕ) : ℝ) * rationalCenter p q) = π * residue p q m / q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Dynamics/KickedIsingNegativityRefutation.trace_local_right": {
       "module": "D5/S3/Quantum/Dynamics/KickedIsingNegativityRefutation",
       "name": "D5.S3.Quantum.Dynamics.KickedIsingNegativityRefutation.trace_local_right",

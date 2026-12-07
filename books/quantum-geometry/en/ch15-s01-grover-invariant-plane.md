@@ -107,3 +107,49 @@ To apply the two mirrors one at a time by hand, open the full lab below:
 ::: {.viz src="grover-reflections" height="560"}
 The full lab of Grover's two reflections: drag the initial state on mirror 2 to change $\theta$, change $N$, and apply the mirrors one at a time with ← →; the bars on the right are the success probabilities $\sin^2((2n+1)\theta)$ after each step ([@thm-grover-uniform-rotation]). The $\Omega(\sqrt{N})$ query lower bound is a literature result, not formalized in this book.
 :::
+
+## A fixed Grover schedule when the angle is uncertain {#sec-grover-angle-band}
+
+Suppose we must choose the iteration count before learning the precise initial angle. If the angle belongs to $[\theta_0-h,\theta_0+h]$, then $n$ ordinary Grover iterations turn that uncertainty interval into an angular interval of half-width $(2n+1)h$. A count that places the nominal state at the success peak can also spread the possible final states far enough to make a shorter count preferable.
+
+::: {.theorem #thm-grover-band-minimum title="Worst-Case Success for a Fixed Grover Iteration Count" lean="D5/S3/Quantum/Dynamics/GroverBandMinimax.attained_band_minimum"}
+Let $h\ge0$. For $n$ ordinary Grover iterations, set $d=2n+1$. At angle $\theta$ the success probability is $\sin^2(d\theta)$. Write $\delta_d$ for the distance from $d\theta_0$ to the nearest success peak $\pi/2+k\pi$, $k\in\mathbb Z$. Over the allowed angle interval the smallest success probability is
+
+$$
+\cos^2\!\left(\min\{\pi/2,\delta_d+dh\}\right).
+$$
+
+The minimum is attained.
+:::
+
+::: proof
+If the expanded interval fits within the lobe around the nearest peak, the endpoint farther from that peak attains the minimum. If it reaches the end of the lobe, it contains an angle where the success amplitude vanishes. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-grover-band-critical-width title="Sharp Tolerance for a Nominally Exact Grover Schedule" lean="D5/S3/Quantum/Dynamics/GroverBandMinimax.rational_deviation D5/S3/Quantum/Dynamics/GroverBandMinimax.optimal_iff_affine_minimizer D5/S3/Quantum/Dynamics/GroverBandMinimax.critical_denominator D5/S3/Quantum/Dynamics/GroverBandMinimax.critical_schedule"}
+Suppose $h>0$ and the entire angle interval lies in $(0,\pi/2)$. Let $\theta_0=p\pi/(2q)$ for coprime positive odd integers $p<q$. Put $M=(q-1)/2$ and let $b\in\{1,\ldots,M\}$ be the unique integer with $pb\equiv\pm1\pmod q$.
+
+Let $R_m=\min\{mp\bmod q,\;q-(mp\bmod q)\}$, the distance from $mp$ to the nearest multiple of $q$. The optimal odd multipliers are exactly $d=q-2m$ for those $m\in\{0,\ldots,M\}$ that minimize
+
+$$
+R_m-\frac{2qhm}{\pi}.
+$$
+
+The nominally exact multiplier $q$ is uniquely optimal below the critical half-width
+
+$$
+h_*=\frac{\pi}{2qb}
+=\frac{\pi}{2}\min_{\substack{1\le m\le M\\ k\in\mathbb Z}}
+\left|\frac pq-\frac km\right|.
+$$
+
+At $h=h_*$, if this width is admissible, the maximizing multipliers are exactly $q-2jb$ for $0\le j\le\lfloor M/b\rfloor$. Above $h_*$ the multiplier $q$ loses. When $p=1$, the critical width is the upper boundary of the admitted widths.
+:::
+
+::: proof
+The multiplier $q$ centers the expanded interval at a peak. If $qh<\pi/2$, every larger multiplier has a wider expanded interval and a strictly smaller guarantee. If $qh\ge\pi/2$, every larger multiplier has zero guarantee, while $d=1$ has a positive guarantee.
+
+For $d=q-2m$, its nominal deviation is $\pi R_m/q$. The angular radius before clipping is $qh+(\pi/q)(R_m-2qhm/\pi)$. The positive guarantee for $d=1$ ensures the smallest radius is below $\pi/2$, so the displayed comparison finds every optimum. From $bp\equiv\pm1\pmod q$ we have $m\equiv\pm bR_m\pmod q$. Since $m\le M$, taking the least absolute residue gives $m\le bR_m$. Equality requires $m$ to be a multiple of $b$. Conversely, $m=jb\le M$ implies $mp\equiv\pm j\pmod q$ and $j\le M$, so $R_m=j$. Substituting these equality cases in the comparison gives the threshold and all ties.
+:::
+
+Take $\theta_0=3\pi/10$ and write $x=10h/\pi$. The scores of $d=5,3,1$ are $0,2-x,1-2x$, respectively. The admitted widths satisfy $h<\pi/5$, so $x<2$ and the score for $d=3$ can never be smallest. The other two scores meet at $x=1/2$, or $h=\pi/20$. Two iterations are optimal below that width, and measuring the initial state is optimal above it. Both choices give the same guarantee at the threshold.
