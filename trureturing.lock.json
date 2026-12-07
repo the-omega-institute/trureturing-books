@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0ad8fd4acbed13bf79849069bee4c66687fcc29d",
-  "pinned_at": "2026-12-07T12:24:16Z",
+  "commit": "6e7b9c68cad285682619233b5eb531e6391f9225",
+  "pinned_at": "2026-12-07T13:13:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1916,6 +1916,19 @@
       "statement_id": "sha256:77c18a282d37d479169a1edb10f55fd1558c06e262eb681b1891de07d7c4527a",
       "line": 822,
       "signature": "theorem scale_gap_quotient_unique {t : ℝ} (ht : t ∈ Ioc 0 1) : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths.scale_optimizer_paths_at_one": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingOptimizerPaths.scale_optimizer_paths_at_one",
+      "kind": "theorem",
+      "statement_id": "sha256:267a947f090229f3c48a15efd129f23c2bca6ac2a594375338da38d5d9a19ce1",
+      "line": 486,
+      "signature": "theorem scale_optimizer_paths_at_one : let profile",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
