@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0ad8fd4acbed13bf79849069bee4c66687fcc29d",
-  "pinned_at": "2026-12-07T12:24:16Z",
+  "commit": "c3fba20fc36142f70cfd70a8879f81931cfdbb42",
+  "pinned_at": "2026-12-07T13:16:23Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17565,6 +17565,97 @@
       "statement_id": "sha256:057415df2f832c15188034e2f92be5c91af73ba245a32dec91b470b61e4f7eb8",
       "line": 494,
       "signature": "theorem two_erasure_kernel (odd : Bool) (a b : Panel) (hab : a ≠ b) : (a.1 = b.1 → dual odd a - dual odd b ≠ 0) ∧ ∀ A : Matrix Axis Axis ℝ, (∀ r, r ≠ a → r ≠ b → readout (odd, r) A = 0) ↔ if a.1 = b.1 then ∃ c : ℝ, A = c • (dual odd a - dual odd b) else A = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.equal_prior_optimum": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SharedFrameMarker.equal_prior_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:e89d09d01db4bd483573400cab97ed82d72ac000b9630f5d5e1c5c9341ce4676",
+      "line": 362,
+      "signature": "theorem equal_prior_optimum (normal : Axis) (alpha : ℝ) (nonneg : 0 ≤ alpha) (leOne : alpha ≤ 1) : (∀ E : Set Record, equalPriorSuccess normal alpha E ≤ (1+alpha)/2) ∧ equalPriorSuccess normal alpha positiveScore = (1+alpha)/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.full_joint_total_variation": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SharedFrameMarker.full_joint_total_variation",
+      "kind": "theorem",
+      "statement_id": "sha256:e89d09d01db4bd483573400cab97ed82d72ac000b9630f5d5e1c5c9341ce4676",
+      "line": 340,
+      "signature": "theorem full_joint_total_variation (normal : Axis) (alpha : ℝ) (nonneg : 0 ≤ alpha) (_leOne : alpha ≤ 1) : (∀ E : Set Record, |mixtureMass normal false alpha E - mixtureMass normal true alpha E| ≤ alpha) ∧ |mixtureMass normal false alpha positiveScore - mixtureMass normal true alpha positiveScore| = alpha",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.identical_path_laws": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SharedFrameMarker.identical_path_laws",
+      "kind": "theorem",
+      "statement_id": "sha256:e89d09d01db4bd483573400cab97ed82d72ac000b9630f5d5e1c5c9341ce4676",
+      "line": 265,
+      "signature": "theorem identical_path_laws (normal : Axis) (E : Set Frame) : pathMass normal false E = pathMass normal true E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.path_mass_profile": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SharedFrameMarker.path_mass_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:e89d09d01db4bd483573400cab97ed82d72ac000b9630f5d5e1c5c9341ce4676",
+      "line": 254,
+      "signature": "theorem path_mass_profile (normal : Axis) (negative : Bool) (E : Set Frame) : pathMass normal negative E = ∑ n : Axis, (if n = normal then 1/4 else 1/8) * (eventIndicator E (halfTurn n false) + eventIndicator E (halfTurn n true))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.positive_score_mass": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SharedFrameMarker.positive_score_mass",
+      "kind": "theorem",
+      "statement_id": "sha256:e89d09d01db4bd483573400cab97ed82d72ac000b9630f5d5e1c5c9341ce4676",
+      "line": 311,
+      "signature": "theorem positive_score_mass (normal : Axis) (negative : Bool) (alpha : ℝ) : mixtureMass normal negative alpha positiveScore = if negative then (1-alpha)/2 else (1+alpha)/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.scalar_is_sign": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SharedFrameMarker.scalar_is_sign",
+      "kind": "theorem",
+      "statement_id": "sha256:e89d09d01db4bd483573400cab97ed82d72ac000b9630f5d5e1c5c9341ce4676",
+      "line": 163,
+      "signature": "theorem scalar_is_sign (normal : Axis) (negative : Bool) (v u : Draw) : score (record normal negative v u) = 1 ∨ score (record normal negative v u) = -1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.three_markers_recover": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.SharedFrameMarker.three_markers_recover",
+      "kind": "theorem",
+      "statement_id": "sha256:e89d09d01db4bd483573400cab97ed82d72ac000b9630f5d5e1c5c9341ce4676",
+      "line": 457,
+      "signature": "theorem three_markers_recover (A : RealFrame) (d₀ d₁ d₂ : Draw) : symmetricEntries A 0 = -(correctedReading A d₁ 1 + correctedReading A d₂ 2)/2 ∧ symmetricEntries A 1 = (correctedReading A d₀ 0 + correctedReading A d₁ 1)/2 ∧ symmetricEntries A 2 = (correctedReading A d₀ 0 + correctedReading A d₂ 2)/2 ∧ (∀ n : ℕ, n < 3 → ∀ reads : (Axis → ℝ) →ₗ[ℝ] (Fin n → ℝ), ∃ entries : Axis → ℝ, entries ≠ 0 ∧ reads entries = 0)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
