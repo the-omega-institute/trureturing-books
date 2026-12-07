@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f98ea118eb39882843237c8d9c0170d4500f6453",
-  "pinned_at": "2026-12-07T16:13:36Z",
+  "commit": "973c9dcc9a1082e261283c2d88d8e7d9c469ba69",
+  "pinned_at": "2026-12-07T16:33:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20106,6 +20106,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingXorDrift.xor_lift_drift_spec": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingXorDrift",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingXorDrift.xor_lift_drift_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:5b3068b8c704e77ee4540afc03620935cc10925f9a0f96b2dc88834fa71dfd44",
+      "line": 106,
+      "signature": "theorem xor_lift_drift_spec (s t : ℝ) (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) : let distance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/HopfTransport/PhaseAverageChannel.phase_average_spec": {
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PhaseAverageChannel",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PhaseAverageChannel.phase_average_spec",
@@ -28239,6 +28252,19 @@
       "statement_id": "sha256:73f033cf50a0a9310ec4d52c3d82632dab1c9cf1dd079f348043d33852a08008",
       "line": 31,
       "signature": "abbrev quarterRoot (A : H →L[ℂ] H)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/ResonantCommutator.tendsto_commutator_entry": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/ResonantCommutator",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.ResonantCommutator.tendsto_commutator_entry",
+      "kind": "theorem",
+      "statement_id": "sha256:3ef34a6b42af566ba4903dac515df36c932c2139e25a8b97ccf2daae50bcd87b",
+      "line": 28,
+      "signature": "theorem tendsto_commutator_entry {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] (A : E →L[ℂ] F) (x dx : ℕ → E) (y dy : ℕ → F) (energy boundX boundY : ℝ) (hx : ∀ n, ‖x n‖ ≤ boundX) (hy : ∀ n, ‖y n‖ ≤ boundY) (hix : Tendsto (fun n => ‖dx n - (energy : ℂ) • x n‖) atTop (𝓝 0)) (hfy : Tendsto (fun n => ‖dy n - (energy : ℂ) • y n‖) atTop (𝓝 0)) : let difference : ℂ → ℂ → ℂ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
