@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e94946573910cbac05addbaa642ee83dd8bbf688",
-  "pinned_at": "2026-12-07T06:34:32Z",
+  "commit": "1d4e0c79386b4a74f9d244c590e901844e4cbff6",
+  "pinned_at": "2026-12-07T07:21:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1961,7 +1961,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.endpoint_coefficient_69_fails",
       "kind": "theorem",
-      "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
+      "statement_id": "sha256:6521cd9bb7a3fadc4b2927dd8022a2a8eeb76fa93116ca1c9e1e4a7b4d47ba5a",
       "line": 656,
       "signature": "theorem endpoint_coefficient_69_fails : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -1974,7 +1974,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
+      "statement_id": "sha256:6521cd9bb7a3fadc4b2927dd8022a2a8eeb76fa93116ca1c9e1e4a7b4d47ba5a",
       "line": 244,
       "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -1987,7 +1987,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_design_uniform_quadratic_gap",
       "kind": "theorem",
-      "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
+      "statement_id": "sha256:6521cd9bb7a3fadc4b2927dd8022a2a8eeb76fa93116ca1c9e1e4a7b4d47ba5a",
       "line": 641,
       "signature": "theorem three_design_uniform_quadratic_gap {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -28201,6 +28201,32 @@
       "statement_id": "sha256:47423ebdd8156af8a02f379a4bb88701de4e21cba48fcc9edd4c1506485f477b",
       "line": 380,
       "signature": "theorem gap_tendsto_zero (rho : ℝ) (hr : 0 < rho) (hr1 : rho < 1) : Filter.Tendsto (gap rho) Filter.atTop (nhds 0)"
+    },
+    "D5/S3/Quantum/Dynamics/TwoPulseOrder.fixed_area_optimum": {
+      "module": "D5/S3/Quantum/Dynamics/TwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.TwoPulseOrder.fixed_area_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:f40f1c317ea9bba59c919543fdac7763a54bf9147a0625a25bbf5d64341d98e0",
+      "line": 372,
+      "signature": "theorem fixed_area_optimum {u : ℍ[ℝ]} (hu : normSq u.im = 1) (α β : ℝ) : let area",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/TwoPulseOrder.order_geometry": {
+      "module": "D5/S3/Quantum/Dynamics/TwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.TwoPulseOrder.order_geometry",
+      "kind": "theorem",
+      "statement_id": "sha256:f40f1c317ea9bba59c919543fdac7763a54bf9147a0625a25bbf5d64341d98e0",
+      "line": 229,
+      "signature": "theorem order_geometry {u v : ℍ[ℝ]} (hu : normSq u.im = 1) (hv : normSq v.im = 1) (α β : ℝ) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal": {
       "module": "D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal",
