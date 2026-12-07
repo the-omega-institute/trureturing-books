@@ -653,6 +653,23 @@ $$
 
 证明使用密度 $e^{z_*\mathcal L-\lambda K_R(z_*)}$ 倾斜。倾斜后 $\mathcal L$ 均值为零。其特征指数的实部除以 $\lambda$，在小频率 $u$ 处为 $-v_Ru^2/2+O(u^4)$，在其他任意紧的非零频率区间上有严格负上界。对大 $|u|$，取 $t\in[c|u|^{-1/2},2c|u|^{-1/2}]$、$\cos\theta\ge1/2$ 及成功的比特。用足够小的固定 $c>0$，$|u\log(q/p)|$ 落在远离零和 $2\pi$ 的区间。该高度带的强度与 $\sqrt{|u|}$ 同阶，故实指数上界为 $-c'\sqrt{|u|}$。对缩放后的变量 $\mathcal L/\sqrt{\lambda}$，原变量的低频界给出可积的高斯上界。中间频段的积分为 $O(\sqrt{\lambda}e^{-c_0\lambda})$。利用 $e^{-c'\lambda\sqrt{|u|}}$ 及缩放时的换元，高频积分趋于零。因此，缩放后的特征函数在 $L^1$ 中收敛。Fourier 反演给出倾斜密度一致收敛到方差 $v_R$ 的正态密度。撤销倾斜时，误判积分的权重在 $x\ge0$ 为 $e^{-z_*x}$，在 $x<0$ 为 $e^{(1-z_*)x}$，两个积分分别为 $1/z_*$ 与 $1/(1-z_*)$。近零展开还给出 $z_*=1/2+O(R^2)$ 和 $C_R=J R^3/8+O(R^5)$。
 
+#### 精确逆平方抽样与复位相位 {#ou-waist-inverse-square-conditional-draw}
+
+前面的试验界需要每次按逆平方高度律重新抽样。[宽度一的精确零点出现抽样器](appendix-c-effective-zero-occurrence-sampling.md#ou-zero-occurrence-sampler) 舍弃符号后，以正比于 $(1+\gamma_k^2)^{-1}$ 的概率提议正高度序号 $k$。解析重数分别占据各自的序号。截断时保留经过认证的序号前缀 $k\le K$，全谱时取 $K=\infty$。也可用与所有零点分离的可计算高度作截点，此时逐步缩小高度包络即可判定归属。通过截断测试后，以概率
+
+$$
+A_k=\frac{1+\gamma_k^{-2}}{1+\gamma_1^{-2}}
+$$
+
+接受这次提议。因 $(1+\gamma_k^2)^{-1}(1+\gamma_k^{-2})=\gamma_k^{-2}$，单次提议并接受序号 $k$ 的概率正比于 $\gamma_k^{-2}$。提议首个序号必然接受，所以对 $K\ge1$，总接受率一致地以首个序号的提议质量为正下界。用一直读到可判定的均匀比特流与 $A_k$ 的可计算包络比较，几乎必然完成接受判定。在完整历史条件下，每次提议和接受均用新鲜比特。对拒绝次数求和便得到精确的条件逆平方律。合并相等高度后得到所需的 $m_\gamma/\gamma^2$ 权重。有限预排编码可通过经过认证的序号表精确给出标签。 [条件新鲜性](appendix-c-effective-zero-occurrence-sampling.md#ou-zero-occurrence-freshness)
+
+为构造所需比特，记 $u_\sigma=(1+\sigma_1i+\sigma_2j+\sigma_3k)/2$，将复位量子位的正轴取为 $i$。地址 $2310$ 的左右卦为 $(+++ ,++-)$，把注册提升 $q=1$ 送到 $v=(1+i-j+k)/2$，带符号重叠为 $1/2$。由于 $vi\bar v=k$，沿正 $i$ 轴的 Born 读出概率恰为 $1/2$。这里使用已知的复位提升、输运后射线的局部测量，以及该端口的乘积态复位。 [乘积态复位与参考返回](appendix-g-fixed-loop-phase-production.md#mirror-arc-qomega-route-coherent-source-boundary)
+
+若只指定复位的 Hopf 方向，提升可为 $e^{i\phi}$。施加严格非恒等守卫 $0<\langle q,Gq\rangle<1$ 时，在 $q=1$ 合法的确定门字有因子 $(L,R)$，两者在 Hurwitz 商群 $\mathcal H/Q_8\cong\mathbb Z/3$ 中的陪集互为相反数。从 $1$ 出发的中间提升都属于 $\mathcal H$。共轭保持三个虚部符号的乘积，而单步重叠为 $(1+\alpha'\cdot\beta)/4$，因此合法的两个符号三元组恰有一个符号不同。于是每一步的陪集相反，整段门字也如此。在提升 $e^{i\phi}$ 处，沿 $i$ 的读出偏差为 $\langle\bar L iL,e^{i\phi}\bar R iR e^{-i\phi}\rangle$。
+若两个陪集为零，内积的两条轴均平行于 $i$，偏差为 $\pm1$。否则两条轴均位于 $j,k$ 平面，偏差是 $2\phi$ 的非常值正弦或余弦。故这类门字总在某些提升处产生读出偏差。 [原生重叠与陪集](appendix-a-actual-body-transport.md#ou-boundary-native-acute-spectral-gap)
+
+若一轮内共享未知提升，两个地址即可提取精确公平位。四元数乘法给出地址 $2310$ 的带符号重叠和正 $i$ 读出概率均为 $(1+\sin(2\phi))/2$，地址 $30030$ 的两项均为 $(1+\cos(2\phi))/2$。每个地址使用两个独立乘积探针，重叠为零或一时跳过该地址。按固定次序找第一对输出不同的探针，返回其中第一位。两对的成功概率分别为 $\cos^2(2\phi)/2$ 与 $\sin^2(2\phi)/2$，和为 $1/2$，乘积至多为 $1/16$。由条件独立，每轮成功率至少为 $7/16$。在前一对失败的条件下，后一对的两个不等次序仍等概率。首次成功的一轮因而给出条件公平位，Born 读出次数的期望至多为 $64/7$。提升可在轮次间改变。该构造使用各轮内的共享提升及两个地址的守卫信号，在这一模型中为抽样器供应随机性。保留原路径的相位重放和实际获取时间仍需各自的载体条件。 [保留路径的重放](appendix-g-fixed-loop-phase-production.md#ou-native-c3-directional-feedforward)
+
 ## 以卦门和带符号自旋保存次序
 
 <a id="mirror-arc-clock-schedule-hexagram-parity"></a>

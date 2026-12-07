@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a9df38d19d783b56b1d34bfe5b574f73ca22fee5",
-  "pinned_at": "2026-12-07T23:05:24Z",
+  "commit": "8eccbe42ea5130444858709b57d9e3f5e08823c5",
+  "pinned_at": "2026-12-07T23:34:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11,7 +11,12 @@
       "kind": "theorem",
       "statement_id": "sha256:1be9e9717ebd62e62d6dabc9b7194b5073aafbe674830219abd3b7de5b7c49cf",
       "line": 26,
-      "signature": "theorem finite_autocorrelation_normSq {N : Nat} (f : Fin N → ℂ) (z : ℂ) : (Complex.normSq (finiteSignal f z) : ℂ) = finiteAutocorrelation f z"
+      "signature": "theorem finite_autocorrelation_normSq {N : Nat} (f : Fin N → ℂ) (z : ℂ) : (Complex.normSq (finiteSignal f z) : ℂ) = finiteAutocorrelation f z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes": {
       "module": "D5/S0/Automata/BinaryZeckendorfLanguage",
@@ -1952,9 +1957,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingIntermediateGapComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingIntermediateGapComparison.gap_strictAntiOn_from_three_quarters",
       "kind": "theorem",
-      "statement_id": "sha256:5fe60d1f365855e82a3371b14a504b89d185e5b972767116d08f639bef1d933d",
-      "line": 643,
+      "statement_id": "sha256:a5ccbf7657e01130cd78116b92a0ab1f343f0fc5e870f99692f1effdb790bdcd",
+      "line": 673,
       "signature": "theorem gap_strictAntiOn_from_three_quarters : let profile"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingLowGapComparison.gap_strictAntiOn_all_positive": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingLowGapComparison",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingLowGapComparison.gap_strictAntiOn_all_positive",
+      "kind": "theorem",
+      "statement_id": "sha256:d5c06f2f95af4cf197617fa12fecd38e41adf78c427e5e2ccc93026af1108b89",
+      "line": 564,
+      "signature": "theorem gap_strictAntiOn_all_positive : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingNearUnitComparison.near_unit_gap_strict_comparison": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingNearUnitComparison",
@@ -28698,6 +28716,19 @@
       "statement_id": "sha256:44a1f280557f1c2862b4bd0dc1f15f6138036538ec4c1c2c1f13b9af8ec0672c",
       "line": 102,
       "signature": "theorem two_clock_cost : let law : ℝ → ℝ → ℝ → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/TwoQuadraticWickCost.two_quadratic_cost": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/TwoQuadraticWickCost",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.TwoQuadraticWickCost.two_quadratic_cost",
+      "kind": "theorem",
+      "statement_id": "sha256:93dcb13910c746759671e5b7b259089bb9fc26bfe1856c6e5689c435392cc54a",
+      "line": 150,
+      "signature": "theorem two_quadratic_cost : let law : ℝ → ℝ → ℝ → Prop",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

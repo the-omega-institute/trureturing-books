@@ -797,3 +797,135 @@ $$
 $$
 
 因此，充分大的 $X$ 满足[端点重合的全半径规律](#ou-native-aligned-endpoint-all-noise)。其中五次根项的未饱和区间恰在 $s_\theta>\rho^2$ 时出现，阈值为 $\rho^2\asymp(\log X)^{-2}$。固定噪声半径的夹角交叉尺度仍为 $\rho^{10/9}\asymp(\log X)^{-10/9}$，代入全半径公式即得显示的实际固定半径推论。
+
+## 带符号端点位移下的全夹角全噪声恢复 {#ou-native-signed-endpoint-all-noise}
+
+极小点移到端点任一侧时，五次根贡献还受到 $E/D$ 的限制。沿用[端点低噪声定理](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-low-noise)的原始双目标模型、合法半径 $d$ 与带方向 $\sigma\in\{-1,1\}$，令
+$$
+s_*=\sigma(r_*-1),\qquad \delta=(s_*)_+,\qquad \lambda=(-s_*)_+,
+\qquad w=g+\lambda,\qquad D=w+\delta.
+$$
+沿用该页[直至饱和的有限尺度几何](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise)，其中 $D\ge w\ge g>0$，$w,D\to0$，$H_X,M_X$ 一致正且有界，目标权重可比且最大值为一，仿射插值的系数与导数一致有界，并且
+$$
+cw\le W\le C,\qquad L\lesssim D+W,\qquad
+L_0\asymp D,\quad W_{L_0}\asymp w,\qquad W_v\lesssim D+v.
+$$
+这里最后一个界用于首宽度为 $1$、向内距离 $v$ 小的宽度对。同时保留该页固定内点的有符号穿越条件 $-\sigma h_{\tau_0}(-y_*)\ge c_0>0$。还要求原模型已证明的物理合法性界 $B/g=o(1)$，使所有合法拟合的归一化向量一致有界。固定 $C_a>0$，假设
+$$
+0<\rho=\frac{w^3}{B}\le\rho_0,\qquad
+a_w=\frac Bw\le C_a\rho^2
+\quad\Longleftrightarrow\quad B^3\le C_a w^7,
+$$
+其中 $\rho_0$ 对固定几何常数及 $C_a$ 足够小。这里允许 $w/g$ 无界，分别记 $a_w=B/w$ 与 $a_X=B/g$。对任意 $0<s=s_\theta\le1$、$\xi=sE$，至多两次确定性自适应成对查询的风险满足
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E)\asymp
+\begin{cases}
+0,&E=0,\\[2pt]
+d\sqrt{wE}/B,&0<E\le wB^2,\\[2pt]
+\displaystyle\frac dB\min\left\{B,\max\left\{(Bw^2E)^{1/3},
+\min\left(\frac ED,(BsE^3)^{1/5}\right)\right\}\right\},&E\ge wB^2.
+\end{cases}
+$$
+$E=0$ 时可精确恢复。误差按一个共同符号计算。常数只依赖上述固定常数，对满足条件的有限尺度、位移、合法半径、角度及噪声半径一致。
+
+### 上界与独立的范数先导分支
+
+零噪声及 $E\le wB^2$ 由端点低噪声定理给出。对 $E\ge wB^2$，写
+$$
+C_E=(Bw^2E)^{1/3},\qquad F_s=(BsE^3)^{1/5},\qquad
+Z=\max\{C_E,\min(E/D,F_s)\},\qquad E_c=B^2/w^2.
+$$
+若 $Z\ge B$，输出零。否则 $E<E_c$，令 $S=E/Z$。若 $S\le D$，用距离 $L_0$、范数 $W_{L_0}\asymp w$ 的调谐宽度对，取 $T=C_0(BE/w)^{1/3}\gtrsim\max(B,\sqrt E)$。[带符号立方根上界](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-cubic-window)在吸收 $E/D$ 之前，已给出直径 $O(C_E+E/D)=O(Z)$，其中用到 $E/D\le Z$。当 $A\le T$ 时按 $t\ge0$ 定向。当 $A>T$ 时按 $c>0$ 定向并从 $L_0$ 作有符号穿越，强制 $t<0$。
+
+以下设 $S>D$。于是 $Z\ge F_s$，且 $C_E\le Z<E/w$ 推出 $E>\sqrt B\,w^{5/2}$。令 $u=\max(s,\rho^2)$，则
+$$
+\begin{aligned}
+w^2&=\rho a_w,& B^{2/3}&=a_w\rho^{1/3},&
+Z/B&\ge\sqrt\rho,& S&\le B/w^2=O(\sqrt\rho),\\
+E&<E_c=O(\rho^4)=o(u),& B/u&\lesssim w=O(\rho^{3/2}),&
+w+S+B/u&\lesssim Z/B,& Z^5&\ge BuE^3.
+\end{aligned}
+$$
+最后一个界的 $s$ 对应 $Z\ge F_s$，$\rho^2$ 对应 $B\rho^2E^3/C_E^5=(E/E_c)^{4/3}\le1$。此外 $E\le Z$。固定足够大的 $M$，以下阈值常数 $C_0$ 也取足够大。先查询端点，使用[相容拟合几何](#ou-native-endpoint-angle-geometry)中的 $x,A,\alpha,c,t$，其平方先导误差仍为 $O(xE+E^2+\xi)$，由物理合法性界可知该估计对 $w/g$ 一致。
+
+若 $x\le Mu$，取 $\epsilon=CuE$、$v=\max(L_0,S)\lesssim S$、$T=C_0Z/v$。此时 $W_v=O(v)$，$v\lesssim Z/B$、$E/v\le Z$，且 $B\epsilon v^2\lesssim BuE^3/Z^2\le Z^3$。取足够大的固定 $C_0$，便有 $T/B$ 大、$\epsilon/T^2$ 小。$A\le T$ 时用基准宽度并令 $t,t'\ge0$。当 $A>T$ 时令 $c,c'>0$ 并从 $v$ 作穿越，使 $L\ge v$、$W\lesssim v+B/A$、$t,t'<0$。[小弱坐标证明](#ou-native-endpoint-angle-upper)分别给出
+$$
+O(vT+E/v),\qquad O(E/v+v\epsilon/T+B\epsilon/T^2)=O(Z).
+$$
+
+若 $x>Mu$，则 $\epsilon=CxE=o(x^2)$，每个拟合都满足 $|\alpha|\asymp x$。先按范数先导再分一次。取固定小 $\kappa_p>0$。若 $A\ge\kappa_px$，令 $c,c'>0$，则 $c,c'\asymp A$、$|c-c'|\lesssim xE/A=O(E)$。选择固定分离的第二宽度，使 $W,L^{-1}=O(1)$。$t,t'$ 同号时，普通模长比较给出 $|t-t'|=O(E)$。异号时，将 $Z_1=\alpha e+U$、$tm=ye+V_\perp$ 代入 $ct=\alpha y+U\cdot V_\perp$。弱坐标差为 $O(E)$，强坐标差为 $O(\xi)$，故
+$$
+A(|t|+|t'|)\lesssim |ct-c't'|
+\lesssim xE+\xi+E(|t|+|t'|).
+$$
+因 $A\gtrsim x\gg E$ 且 $\xi\lesssim xE$，吸收最后一项得 $|t|+|t'|=O(E)$。两种符号情形的加权直径均为 $O(E)=O(Z)$。
+
+若 $A<\kappa_px$，则充分小的 $\rho_0$ 保证全部拟合满足 $|c|\le2\kappa_px$，因而 $|\alpha|-|c|\ge cx$。[根比较](#ou-native-endpoint-angle-upper)对 $t,t'$ 同号的定向给出
+$$
+|t-t'|\lesssim\big((E+|c-c'|)|t'|+\xi\big)/x.
+$$
+选择
+$$
+v=\max\{L_0,\xi/(Zx)\},\qquad
+v_*=\begin{cases}w,&v=L_0,\\v,&v>L_0,\end{cases}
+\qquad G=v_*+B/x,\qquad T=C_0Z/G.
+$$
+在 $v=L_0$ 时用调谐界 $W_v=O(w)$。当 $v>L_0\asymp D$ 时，有 $W_v=O(v)$。于是 $W_v=O(v_*)$，$G\lesssim w+\xi/(Zx)+B/u\lesssim Z/B$，并且
+$$
+B\epsilon G^2\lesssim Bw^2E+B^3E/u+
+\frac{BE\xi^2}{Z^2x}\lesssim Z^3.
+$$
+中项等于 $(a_w^2/u)C_E^3=O(\rho^2 C_E^3)$。末项用 $\xi^2/x\lesssim sE^2$。因此 $T/B$ 大、$\epsilon/T^2$ 小。$A\le T$ 时用基准宽度并令 $t,t'\ge0$。当 $A>T$ 时按 $c,c'>0$ 作有符号穿越，得到 $L\ge v$、$W\lesssim v_*+B/A$、$t,t'<0$。单位权重目标的合法性给出 $|t'|/L\lesssim B+|c'|W$，从而按[全半径上界的直径比较](#ou-native-aligned-endpoint-all-noise)，两分支分别为
+$$
+O(GT+GE+\xi/(xv)),\qquad
+O(G\epsilon/T+B\epsilon/T^2+GE+\xi/(xv)).
+$$
+结合上面的先导不等式、$Z<B$、$GE\lesssim ZE_c/B=O(\sqrt\rho Z)$ 及 $\xi/(xv)\le Z$，可知两式均为 $O(Z)$。真实模型保证相容合法拟合存在。留数因子 $d/(2B)$ 将这些直径变为所需上界。
+
+### 带符号尺度下的三个精确下界构造
+
+[端点全噪声下界](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise)给出截断立方根贡献，并在 $s\ge1/4$ 时给出匹配规律。只需处理 $0<s\le1/4$、$E<E_c$ 且 $\min(E/D,F_s)\ge C_E$。令
+$$
+z=\kappa\min(B,E/D,F_s),\qquad a=z^2/E,\qquad e_0=E/B^{4/3}.
+$$
+其中 $\kappa>0$ 为足够小的固定数。由 $F_s\ge C_E$ 及 $E<E_c$，
+$$
+\rho^{5/6}\le e_0<\rho^{-2/3},\qquad
+s\ge\rho^{10/9}e_0^{-4/3}\ge\rho^2.
+$$
+[可变半径倾斜构造的尺度估计](#ou-native-aligned-endpoint-all-noise)将 $g$ 换成 $w$、并用 $z\le\kappa F_s$，逐项给出
+$$
+\frac{ag}{z}\le\frac{aw}{z}=\frac{zw}{E}\le\kappa,\qquad
+\frac as\le C\kappa^2\rho,\qquad
+\frac{zB}{sE}\le C\kappa\rho,\qquad
+z^5\le\kappa^5 BsE^3,\qquad E/z\ge D/\kappa.
+$$
+这里 $a/s$ 与 $zB/(sE)$ 的界使用 $B^{2/3}=a_w\rho^{1/3}\le C_a\rho^{7/3}$。减小 $z$ 仍保留这些上界。沿用[因果下界](#ou-native-endpoint-angle-lower)中定义的倾斜标架及 $V_0,h,W,L,\ell_0,t_0,q_a$，不改变其公式。在第二宽度选定之前，发出 $H_X(r_1)V_0/M_X(r_1)$ 的双平面投影作为首答。精确消去仍给出 $q_a(-y_*)=0$、$|t_0|\lesssim aW$ 及 $\mathcal L_X(q_a)\lesssim ag\le\kappa z$。
+
+在该节的“较小宽度间距”构造中，将分界改为 $L\le C_*E/z$。同标架斜率扰动 $\eta z\ell_0$ 的每平面作用至多为 $C\eta szL\le C\eta C_*\xi$。固定大 $C_*$ 后取足够小的 $\eta$，中点回复合法。精确消去使两种共同符号下的目标间距均为 $\gtrsim\eta z$，两模型范数都小于 $2B$。
+
+若 $L>C_*E/z$，则 $E/z\ge D/\kappa$ 与 $L\lesssim D+W$ 给出 $W\gtrsim L$、$W/g\ge cC_*/\kappa$ 及 $aW\gtrsim C_*z$。在同节“较大间距且 $aW\le B$”的反向标架构造中，首答仍精确相同、强数据仍精确匹配，弱数据差至多为 $C\eta azL/s\le C\eta zB/s\le C\eta\kappa\rho E$。范数满足 $\mathcal L_X(q_\pm)\le B+C\eta z<2B$。由 $\beta_-/s=1+O(a/s)$ 与 $aW\gtrsim C_*z$ 可得和与差的范数都至少为 $cz$。
+
+在同节“较大间距且 $aW>B$”的固定强系数旋转曲线中，取 $\varepsilon=\eta z/W$。此时 $\varepsilon/a<\eta\kappa$、$W/g>\kappa^{-2}$，故原逆分支及导数恒等式适用，$b\asymp x(b)\asymp s$、$|b-s|\lesssim\varepsilon$。节点弱数据的导数仍为 $O(a/s)$，所以全部弱差至多为
+$$
+C a\varepsilon/s<C\eta\frac{z^5}{sBE^2}\le C\eta\kappa^5E.
+$$
+强系数在两节点精确相同。由 $\|P_\ell e\|\le s$ 及 $M_X$ 的正下界，上述两种大间距情形的弱差界都转为每平面至多 $\xi$ 的误差。首答与基准模型完全相符，对扰动模型也合法。第二答取中点。原证明的 $\mathcal L_X(q_c-q_a)\lesssim\eta z$、$|h(-y_*)|\ge W-Cg\ge W/2$ 及括号 $\varepsilon(1+O(a/s))$ 给出合法性和两种共同符号下的 $\gtrsim\eta z$ 分离。小间距与旋转曲线两构造的消去代价始终为 $O(ag)$。
+
+三种构造都解释同一个已发首答。按该节“回复的因果顺序与边界”，第二宽度重复或一次查询后停止时，用任一未读互异宽度补齐构造，实际记录保留首答，重复查询复用它。零查询用空记录下界。每个完成记录由两个固定合法模型解释，每个模型在两次查询共享一个固定标架。留数因子 $d/(2B)$ 及两模型距离的一半给出 $cdz/B$。与立方根贡献取最大值，便得所述下界。
+
+### 饱和与等号情形
+
+角度贡献达到 $B$ 当且仅当 $E\ge BD$ 且 $E\ge E_5:=B^{4/3}s^{-1/3}$。立方根项在 $E_c$ 达到 $B$，故饱和尺度为
+$$
+E_{\mathrm{sat}}=\min\{E_c,\max(BD,E_5)\}.
+$$
+在此半径，下界由上述构造或立方根截断给出。噪声集合的单调性将其延伸到更大半径，零估计给出上界 $d$。若 $B\le w^2D$，则 $E_c\le BD$，任意角度都在立方根尺度饱和。若 $B>w^2D$，角度项严格提前达到截断当且仅当 $s>\rho^2$。当 $s=\rho^2$ 时 $E_5=E_c$，两个饱和半径相等。$B=w^2D$ 时 $BD=E_c$，$s\ge\rho^2$ 给出同半径的并列截断。当 $s<\rho^2$ 时角度项更晚。角度截断的两个半径在允许的夹角内可取等号，当且仅当 $B/D^3\le1$，此时等号位于 $s=B/D^3$。若还满足 $B=w^2D$，则 $s=\rho^2$ 使三个截断半径全相等。
+
+未截断的三项两两相等的半径为
+$$
+E_{CL}=\sqrt B\,wD^{3/2},\qquad
+E_{L5}=\sqrt{Bs}\,D^{5/2},\qquad
+E_{C5}=\sqrt B\,w^{5/2}s^{-3/4}.
+$$
+当 $s>(w/D)^2$ 时，包络依次为立方根、线性、五次根，各交界值相等，直至截断。等号 $s=(w/D)^2$ 使三个半径重合。若 $s<(w/D)^2$，线性项不占优，包络在 $E_{C5}$ 从立方根直接转向五次根，若此前尚未截断。$E=wB^2$ 时附加项不超过 $E/D\le wB$，低噪声与立方根值同为 $dw$。$D=w$ 时，$F_s>E/w$ 要求 $E<\sqrt{Bs}\,w^{5/2}$，而 $F_s>C_E$ 要求 $E>\sqrt B\,w^{5/2}s^{-3/4}$。由 $s\le1$ 可知二者不能同时成立。因此本公式化为前面端点重合公式中以 $w$ 替代 $g$ 的表达式，$s=1$ 时仍有三项相等。当 $D=w=g$ 时便精确恢复原定理。
