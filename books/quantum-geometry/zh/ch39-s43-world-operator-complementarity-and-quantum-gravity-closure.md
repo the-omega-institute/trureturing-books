@@ -460,6 +460,8 @@ $$
 
    当四个泡利标签均可出现时，给定两侧边际与 XOR 输出，联合表还剩六个异轴泡利字符系数。可分别在两端制备对应泡利轴的正本征态，沿同一轴读出并取两个符号的乘积均值。这里假设积态读数与预制共享单态的 Bell 读数使用同一个联合泡利律，并共用泡利坐标。若两张表的六项系数各相差至多 $\delta$，其总变差至多 $\min(1,9\delta/8)$。同一组公共的两侧边际和 XOR 分布 $(3,2,2,2)/9$ 对每个 $\delta\ge0$ 都能取等。反演只需六个缺失字符，绝对值和在 64 个符号角点取到最大值。取等的端点表支撑不交，沿两表之间插值便得到较小误差下的见证。 [尖锐总变差界](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration.fixed_readout_sharp) · [精确有理复算](https://github.com/the-omega-institute/trureturing-experiments/pull/1873)
 
+   若两边的第四个标签 $Z$ 都没有权重，三角形只剩环流一个自由度。任取一项异轴读数，两张表的总变差恰为该项读数绝对差的 $3/4$。若允许两边 $Z$ 的边际权重之和至多为 $\eta$，而这一项读数相差至多为 $\delta$，则总变差的尖锐上界是 $\min(1,3\delta/4+6\eta)$。两个误差源都能达到各自的系数。特别是 $\eta=1/6$ 时，该项读数完全一致的两张表仍可支撑不交。每一对取等表共享相同的两侧边际和 XOR 输出，这组公共分布可随容差与所选轴对变化。 [单项异轴读数的尖锐界](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingTriangleReadout.sharp_single_readout) · [精确有理复算](https://github.com/the-omega-institute/trureturing-experiments/pull/1882)
+
    例如，取 $c=3/5$、$w=8/25$、$d=17/25$。在同一单胞信道下，所有各向同性输出均有 $t\ge9/25>1/3$，所以都含纠缠。另一个满足相同边缘的联合表给出三轴反关联强度 $(9/25,9/25,1/5)$。按这三个权重混合对应轴上的反向泡利本征乘积态，再把余下的 $2/25$ 给完全混合态，就得到可分输出。 [联合表与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9d16431d7bbc81e27d3d57a59e0ed5afb09c64e1/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md#全部-bell-对角输出的切割条件)
 
    [@thm-ch34-vacuum-ppwave-weyl-focusing-and-diamond-volume] 的真空平面波提供可区分的对照。对书中的 Brinkmann 度规，取波幅 $A=3/7$，沿 $u,x$ 边长为 $2/5,5/6$ 的定向矩形平行移动，得到零方向旋转，系数为 $s=A(2/5)(5/6)=1/7$。把波幅换成 $-3/7$，系数变为 $-1/7$，平直情形 $A=0$ 给出恒等输运。模型还需从世界算符的网络数据给出一条边规则，在同一取向约定下重现这三种读数。 [有理闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/7d4944ab66d7c02c05ac657fead5b417bb08b12b/experiments/quantum-geometry/world-operator-loop-holonomy)。
