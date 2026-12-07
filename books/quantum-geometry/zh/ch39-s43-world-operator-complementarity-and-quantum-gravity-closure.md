@@ -213,7 +213,51 @@
 
 平直真空的正频分解给出自由 Fock 表示。未重标度的参考场位移协方差在小波数处可有 $O(k^{-2})$ 项，按三维动量测度仍然可积。若在空间剪切规范中单独取关系读数展开中的二次 Wick 项，其对易子含类空贡献。[自由真空](https://github.com/the-omega-institute/trureturing-experiments/tree/57074dab7ec80dab55d681994267af9303342467/experiments/quantum-geometry/aether-reference-fock) [孤立二次项的对易子](https://github.com/the-omega-institute/trureturing-experiments/tree/e4a36e4535ab150dc1805b92d5a7bd27764e5b41/experiments/quantum-geometry/aether-wick-dressing)
 
+参考权重同时控制自由张量质量 $\mu_T^2=\eta a/M_P^2$。固定引力耦合并把 $\eta$ 减到零时，固定非零空间频带的等时物质剪切读数具有按 $\mu_T^{-2}$ 增长的真空方差。即使允许任意正常态，把这个读数的方差压在固定上界之内所需的最低自由激发能量也按 $\mu_T^{-2}$ 增长，压缩态达到同阶的精确首项。时空试验函数有较细的判据。其横向投影在极限标尺色散壳上消失，当且仅当弱参考极限的方差有界。可以用紧支撑的时间滤波消去标尺贡献，并保留有限的类时向量响应。 [等时剪切](https://github.com/the-omega-institute/trureturing-experiments/tree/8a7cd7e6dcffa0788da93fdd2e69edc0f5244851/experiments/quantum-geometry/aether-reference-decoupling) [压缩代价](https://github.com/the-omega-institute/trureturing-experiments/tree/fad43cdb0f3d287395a80172df85e2f820126eca/experiments/quantum-geometry/aether-shear-squeezing) [时空剪切](https://github.com/the-omega-institute/trureturing-experiments/tree/617e4620031cb3f0234216a3b370268ccd22811b/experiments/quantum-geometry/aether-shear-time-filter)
+
+为比较这个平直模型与广义相对论的均匀演化，令尺度因子为 $b$，取与均匀切片对齐的类时向量及随动标尺。记时钟沿单位法向的速率为 $\tau>0$。钟场的位移对称性给出守恒荷 $Q=\eta b^3(\tau-1)$。对正能量的平直参数组，均匀的 时移约束变成
+$$
+\rho_m+6M_P^2 H^2+\rho_R=\frac{\eta}{2}(1-\tau^2)<\frac{\eta}{2},
+$$
+其中 $\rho_m$ 是非负物质密度，$\rho_R$ 是标尺应变能量密度。原来的双分量物质场可以给出任意接近密度上界的局部反弹初值。固定引力系数而减小参考权重 $\eta$ 时，容许的正密度和膨胀率随之消失。 [均匀约束与反弹](https://github.com/the-omega-institute/trureturing-experiments/tree/3d5ff7610ee3134dabda545c80d32f7e36039c59/experiments/quantum-geometry/aether-flrw-cap)
+
+同一组耦合在局部静态测量中给出另一种极限。对线性点质量源，固定正距离或正冲量参数，令 $\eta\to0$ 后，静态势趋于 $-G_N M/r$，光线偏折趋于 $-4G_N M/b$，其中 $G_N=1/(4\pi M_P^2)$。在有限参考权重下，两种响应在远处均呈指数衰减和符号交替。因此，局部静态测量可以得到一致的牛顿常数，同时均匀正密度分支仍受上述约束。 [静态势的约束解](https://github.com/the-omega-institute/trureturing-experiments/tree/b266900dbbdcdb068111a64f6b18d825d66754fa/experiments/quantum-geometry/aether-screened-static) [弱场偏折](https://github.com/the-omega-institute/trureturing-experiments/tree/9036948eb7116886a71a4ae8c1b9ed01014b14a8/experiments/quantum-geometry/aether-static-lensing)
+
+将类时向量的膨胀率加入参考作用量后，在固定钟荷下消去钟速得到约化的均匀膨胀系数。钟与膨胀率混合的二次项在平直标量约束中产生同一个系数。对给定度规、钟和标尺速度，显式消去时移和位移振幅 能检验这一机制的动能符号。 [膨胀耦合与相同的约化系数](https://github.com/the-omega-institute/trureturing-experiments/tree/03d698bf8dbc7973ae45b72be80773865ea7bab8/experiments/quantum-geometry/aether-expansion-mixing)
+
+::: {.proposition #prop-ch39-world-clock-expansion-negative-kinetic title="正的均匀膨胀系数给出负的约束标量动能" lean="D5/S3/Geometry/Lorentz/ClockExpansionScalarKinetic.negative_constrained_kinetic"}
+取 $m,\Delta,h_0,D,k>0$ 及实系数 $A,h_R,\alpha$，满足
+$\left|\frac23m(A-D)\right|k^2<h_R$。设 $v,u,w$ 为度规、标尺和钟的速度，$n,S$ 为两个辅助振幅，$\mathcal K=3v-kS$。对二次型
+$$
+L=\frac m3[A(kS)^2-D\mathcal K^2]
+ +\frac12\left[m\Delta k^2n^2+h_0(w-n+\alpha\mathcal K)^2+h_R(u-S)^2\right],
+$$
+固定 $(v,u,w)=(1,0,-3\alpha)$ 后，$(n,S)$ 有唯一极小点。设 $d=m\Delta k^2$，$\Gamma=h_R+\tfrac23m(A-D)k^2+\frac{h_0d(\alpha k)^2}{h_0+d}$，极小值为 $-3mD-(2mDk)^2/(2\Gamma)<-3mD$。
+:::
+
+::: proof
+选定速度使钟的残差在 $n=S=0$ 时消失。先对时移振幅配方得到正系数 $h_0+d$，再对位移振幅配方得到 $\Gamma>0$。两个平方同时为零确定唯一极小点，正膨胀系数与非零波数给出严格的负修正。完整证明由 Lean 内核检查。
+:::
+
+也可以让标尺时间扰动耦合到类时向量的加速度。在一个饱和算例中，关闭钟的空间梯度可使标量动能矩阵为正，但标尺方向的势能消失。横向色散的前沿速度低于度规光速，而局部涡量的 Peierls 配对仍有类空尾项。去掉先进与推迟解共有的瞬时响应后，这一尾项仍然存在。原作用量还允许任意接近平直背景的均匀压缩解，其横向约化哈密顿量在每个非零波数有负动能方向。 [饱和算例](https://github.com/the-omega-institute/trureturing-experiments/tree/40ea8a6c23c85fd49d8b879b5428be19a7d2d92d/experiments/quantum-geometry/aether-acceleration-degenerate) [横向因果反例](https://github.com/the-omega-institute/trureturing-experiments/tree/734fd72a9bd0fc26877c94f48edeea71ff90c1bc/experiments/quantum-geometry/aether-saturated-locality) [邻近压缩解](https://github.com/the-omega-institute/trureturing-experiments/tree/03cd1545d6cb106bcd3f2687d4faa342ebbe03ca/experiments/quantum-geometry/aether-strained-acceleration)
+
 物质坐标规范把相互作用的第一步化为平直真空局部场的收缩。对张量自能图中两条带导数的物质线，分离顶点的时序乘积可延拓至重合点，尺度度数至多为八。在四维，相同尺度界下的延拓之差是至多四阶的局部接触项。完整的相互作用关系算符及其交换性质仍是开放问题。 [两顶点的延拓](https://github.com/the-omega-institute/trureturing-experiments/tree/516b5e6575831553485f2bad1571d5e1262c0254/experiments/quantum-geometry/aether-two-vertex)
+
+在自由物质真空中，度规和类时向量的联合 Ward 恒等式在每个两粒子壳上成立。零总空间动量时，重—轻态对度规动量密度 $T^{0i}$ 和向量流 $J_i$ 有相同的非零振幅。对给定的双分量算例，在外部能量 $\Omega=3$ 处两者的空间对角谱密度均为 $13\sqrt{13}/(18432\pi)$。联合收缩 $\Omega(T^{0i}-J_i)$ 逐态消去这条谱切。接触项只产生动量多项式，谱切的非零间断因而提供了独立检验。 [联合 Ward 恒等式与精确回放](https://github.com/the-omega-institute/trureturing-experiments/tree/4a4174086e429c958cdd57bc693fe49675c1931f/experiments/quantum-geometry/aether-joint-matter-ward)
+
+可以用物质对的谱权重检验这个张量模需要多少动量才允许衰变。固定总空间动量 $K$ 时，两粒子能量的最小值决定谱连续区的下沿。对这组不对易的质量平方矩阵和空间梯度矩阵，重—轻通道的最小值须在两支群速度相等处求取。轻模有一段径向负曲率，但等群速度把重模限制在足以补偿这段负曲率的范围内。
+
+::: {.proposition #prop-ch39-world-moving-matter-stationary-curvature title="重—轻驻点处的总径向曲率为正" lean="D5/S3/Geometry/Lorentz/MovingMatterThreshold.stationary_split_nondegenerate"}
+令 $t=r^2-13/16$，重模和轻模能量 $E_H(r),E_L(r)$ 分别为 $5/2+t/2\pm\sqrt{t^2+36}/4$ 的正平方根。轻模在 $r=0$ 处有 $E_L''(0)>0$，在 $r=\sqrt{85/16}$ 处有 $E_L''(r)<0$。对任意 $p\ge0$ 和实数 $q$，若 $E_H'(p)=E_L'(q)$，则 $E_H''(p)+E_L''(q)>0$。
+:::
+
+::: proof
+轻模群速度始终低于 $11/20$。重模群速度严格递增，达到这一上界之前，重模曲率大于 $1/6$。轻模曲率始终大于 $-1/6$。证明把色散根式有理化，再以多项式的正系数核验这些严格界。完整证明由 Lean 内核检查。
+:::
+
+同一平直真空下，直接顶点在自由张量能壳上依次开启轻—轻、重—轻、重—重三个通道，阈值动量分别约为 $2.00593$、$3.81467$、$6.04618$。首次开启时，两轻模等分动量。阈值处的两粒子动量共线，横向无迹极化使顶点为零，首项谱权重随超出阈值的动量按 $5/2$ 次幂增长。完整重整化张量极点的位置仍待求。 [零空间动量的混合谱](https://github.com/the-omega-institute/trureturing-experiments/tree/cec42fe4f037d8f25ccdbd63d76e2f7a6fdddbde/experiments/quantum-geometry/aether-mixed-cut) [运动重—轻通道](https://github.com/the-omega-institute/trureturing-experiments/tree/54de26a24154825d9ad5020b61cde4f2c8842adf/experiments/quantum-geometry/aether-moving-cut) [三个物质通道](https://github.com/the-omega-institute/trureturing-experiments/tree/5e6e5669b4119da71dd6379ff198f32bd9cebdfe/experiments/quantum-geometry/aether-diagonal-cut)
+
+在固定空间动量下，同种物质对的高能谱权重随能量按四次幂增长，混合通道则趋于常数。偶频部分的色散积分因此需要对平方频率作三次减除。设 $z$ 为平方频率，在首个物质阈值以下，选取色散核为正的响应约定，其三阶 $z$ 导数是正谱矩。允许的偶频接触多项式在 $z$ 中至多二次，因而这个导数由谱决定。 [减除与谱矩复算](https://github.com/the-omega-institute/trureturing-experiments/tree/898409110fb7b2347d04f27c73fe6075df665a09/experiments/quantum-geometry/aether-dispersive-moment)
 
 扩大空间周期箱时，运动硬模态的投影一阶软反冲平方范数可出现红外对数。对有限组给定的未来类时渐近动量，若带符号四动量和为零，连续角积分把对数系数写成洛伦兹不变量的成对和。正质量系数与同一组成对不变量的对数公式之差至多为 $(\sum_i m_i)^2/(64\pi^2)$，允许质量不等速率趋零及共线极限。这些结果给出有限模态与连续软源的检验，实际散射仍需构造相互作用的时间演化。 [等质量三次共振排除](https://github.com/the-omega-institute/trureturing-experiments/tree/d1218af50d08f9f8f3703f92dbedde99353e3e3d/experiments/quantum-geometry/staggered-massive-cubic) [有限网格软反冲](https://github.com/the-omega-institute/trureturing-experiments/tree/b0a940cad35ee1ae9b384e1b268ffba35e456e2f/experiments/quantum-geometry/staggered-soft-tt) [连续软系数的质量极限](https://github.com/the-omega-institute/trureturing-experiments/tree/3c9f9d7b33a91f280f320cee9ec797d045c12be1/experiments/quantum-geometry/staggered-massive-soft)
 
