@@ -54,6 +54,39 @@ $$
 
 2. **支持子空间上的代数解码与全空间迹保持信道的区分**：$\mathrm{syndromeDecoding}(S, \cdot) = \sum_{i \in s} S_i^* (\cdot) S_i$ 是在可纠综合征支持集 $\mathcal{W} = \bigoplus_{i \in s} \operatorname{range}(S_i)$ 上定义的解码代数式。由于 $s$ 个 $d$ 维正交房间占用的总维数为 $|s|d \le n$，当 $|s|d < n$（即 $\sum_{i \in s} S_i S_i^* \neq I_n$）时，不能无条件声称仅由 $\{S_i^*\}_{i \in s}$ 构成的映射已在整个 $n$ 维物理空间 $M_n(\mathbb{C})$ 上定义了一个迹保持（CPTP）量子信道；若要延拓为全空间上的迹保持信道，还必须把支持子空间正交补 $I_n - \sum_{i \in s} S_i S_i^*$ 上的附加 Kraus 算子补齐。
 
+### 与综合征分布相容的逻辑相干项 {#sec-repetition-syndrome-inverse}
+
+在三比特重复码中，一个单比特翻转与它的互补双比特翻转有同一个综合征。若三个物理比特分别经历 $X$ 旋转，这两个翻转模式的振幅就进入同一个解码分支。综合征概率给出各分支的范数平方。我们可以求出与这四个概率相容的全部解码信道，从而读出综合征数据对逻辑相干项的约束。
+
+::: {.theorem #thm-repetition-syndrome-inverse title="与三比特重复码综合征相容的逻辑信道" lean="D5/S3/Quantum/Recovery/Repetition/InverseCompatibility.decoded_round_iff_inverseCases"}
+将 $\lvert 0\rangle,\lvert 1\rangle$ 编码为 $\lvert 000\rangle,\lvert 111\rangle$。在三个物理比特上分别作用 $e^{-i\theta_j X/2}$，其中 $\theta_j\in[-\pi/2,\pi/2]$，并按每个综合征的最低重量代表纠错。记两个奇偶校验的结果为 $s_{12},s_{23}\in\{1,-1\}$，并写 $m_{12}=\mathbb E s_{12}$、$m_{23}=\mathbb E s_{23}$、$m_{13}=\mathbb E(s_{12}s_{23})$。综合征概率与逻辑输入无关。
+
+如果同一组三个旋转角给出这三个矩，而且把各解码分支相加得到逻辑信道
+$$
+\rho\longmapsto \frac{1+\tau}{2}\rho+\frac{1-\tau}{2}X\rho X+i\kappa[X,\rho],
+\qquad [X,\rho]=X\rho-\rho X,
+$$
+就称 $(\tau,\kappa)$ 与这三个矩相容。相容的充要条件如下。
+
+- 三个矩都为正时，对 $\{i,j,k\}=\{1,2,3\}$ 令 $x_i=\sqrt{m_{ij}m_{ik}/m_{jk}}$。相容当且仅当每个 $x_i\le1$、$\tau=(x_1+x_2+x_3-x_1x_2x_3)/2$，且 $16\kappa^2=\prod_i(1-x_i^2)$。
+- 恰有一个矩为 $a>0$ 且另外两个为零时，或三个矩都为零并取 $a=0$ 时，充要条件为
+  $$
+  0\le a\le1,\qquad \sqrt a\le\tau\le(1+a)/2,\qquad
+  16\kappa^2+4\tau^2=(1+a)^2.
+  $$
+- 其余三元组均无法出现，包括恰好有两个正分量的情形。
+
+每组相容的 $(\tau,\kappa)$ 都由某组三个旋转角实现。
+:::
+
+::: proof
+四个分支各自配对了一个最低重量翻转模式及其互补模式。两种振幅均非零时，相对相位为 $\pm i$。交叉项在求分支概率时抵消，在解码信道中则贡献对易子项。令 $x_j=\cos\theta_j$，就得到 $m_{ij}=x_ix_j$ 和 $\kappa=-\prod_j\sin\theta_j/4$。三个矩都为正时，三个两两乘积确定了所有 $x_j$。否则有一个 $x_j$ 为零，另外两个的积为 $a$，和为 $2\tau$，因而是方程的两根 $\tau\pm\sqrt{\tau^2-a}$。定理给出的 $\tau$ 区间保证两根都在 $[0,1]$ 内。将任一旋转角反号会保持全部综合征概率，并使 $\kappa$ 反号。完整证明由 Lean 内核检查。
+:::
+
+例如，$(\pi/2,\pi/2,\pi/2)$、$(\pi/2,\pi/2,-\pi/2)$ 与 $(0,\pi/2,\pi/2)$ 都给出均匀的综合征分布。对应的 $(\tau,\kappa)$ 依次为 $(0,-1/4)$、$(0,1/4)$ 与 $(1/2,0)$。
+
+Huang、Doherty 和 Flammia 在相干噪声下量子纠错的研究第 III C 节中给出了非均匀相干旋转到逻辑信道的正向计算。 [Huang–Doherty–Flammia](https://arxiv.org/abs/1805.08227)
+
 正交综合征只是最透明的坐标形状：它把系数矩阵先验地写成对角形式。冻结源码还给出了不要求对角化的有限矩形版本。其输入 $E_a$ 是 $n\times d$ 矩阵，输出恢复算子是 $d\times n$ 矩阵；因此它真正跨越了物理空间与逻辑空间的维数边界。
 
 ::: {.theorem #thm-finite-kraus-recovery-sufficiency title="有限矩形 Kraus 标量条件给出充分的实际恢复" lean="D5/S3/Quantum/Recovery/FiniteKrausReversibility.scalar_products_construct_left_inverse"}

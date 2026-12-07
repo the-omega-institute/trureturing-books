@@ -790,7 +790,7 @@ $$
 
 **一次终端读数丢失或错记时，要读多少次？** **MODEL.** 回到 [@prop-ou-four-trace-octant-transport] 的单个未知旋转，并在同一组原生轴上从这 24 种立方体旋转中选择参考。分别考察两种故障。一种会标出哪个位置缺失，另一种会报出正确符号以外的任何合法符号，且不标出哪次读数有误。每次实验都重新准备同一未知变换。要求对每个变换及每种允许的故障都能正确恢复。
 
-::: {.proposition #prop-ou-octant-corrupted-terminal-readings title="一次擦除或错记时所需的终端读数" status="written-proof" proof="pf-ou-octant-corrupted-terminal-readings" repository="https://github.com/the-omega-institute/trureturing-books" source="Chapter 15, Terminal observations needed for one erasure or one substitution" request="https://github.com/the-omega-institute/trureturing-requests/issues/1614"}
+::: {.proposition #prop-ou-octant-corrupted-terminal-readings title="一次擦除或错记时所需的终端读数" lean="D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures.fixed_budgets D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures.fixed_fault_criteria D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures.marked_erasure_optimum D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures.fixed_relative_bound D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures.repeated_scan_optimum D5/S3/Geometry/UnitQuaternions/Holonomy/OctantSubstitutionReadout.substitution_optimum"}
 读迹或读完整共轭类，最少实验次数均如下表。任意长度为 $n$ 的固定参考表，其最小汉明距离不超过 $\lfloor5n/12\rfloor$。重复完整的 24 个参考表项可以达到等号。
 
 | 至多一次故障 | 固定参考 | 自适应参考 |
@@ -800,7 +800,7 @@ $$
 :::
 
 ::: {.proof #pf-ou-octant-corrupted-terminal-readings}
-**ARGUED.** 固定参考后，每个变换都产生一个读数词。两词的汉明距离就是对应读数不同的位置数。一次擦除可以抹掉唯一不同处。对距离为二的两词，各改其中一个不同位置就可得到相同记录。因此抵御一次标记擦除需要最小距离二，纠正一次未知错记需要最小距离三。这些距离也都足够，前者丢弃已标出的位置，后者选取与收到的记录最多相差一处的唯一可能词。
+固定参考后，每个变换都产生一个读数词。两词的汉明距离就是对应读数不同的位置数。一次擦除可以抹掉唯一不同处。对距离为二的两词，各改其中一个不同位置就可得到相同记录。因此抵御一次标记擦除需要最小距离二，纠正一次未知错记需要最小距离三。这些距离也都足够，前者丢弃已标出的位置，后者选取与收到的记录最多相差一处的唯一可能词。
 
 按上文四条体对角线的编号，把参考置换的像序列按字典序排列。前六个置换都固定第 $0$ 条对角线。逐对比较 $\binom{24}{2}$ 对迹读数词，前六个参考的最小距离为二，前十个参考的最小距离为三。核查下界时使用较细的共轭类读数。把全表参考同时右乘某一参考的逆，只把未知变换重新编号，故可固定一个参考为 $I$。其余参考构成可重复的无序多重集。五次实验共有 $\binom{27}{4}=17\,550$ 种此类表，九次共有 $\binom{31}{8}=7\,888\,725$ 种。依像序列将群元素编号为 $g_0,\ldots,g_{23}$，其中 $g_0=I$。对每组有序编号 $0=i_1\le i_2\le\cdots\le i_n<24$，计算
 $$

@@ -97,12 +97,12 @@ $$
 
 固定 $x/y$ 时，增大 $y$ 会严格降低上式。取 $y=1$ 后，上式以 $4/[x^2(1-x)]$ 为下界。这个下界把搜索范围缩到 $(0,1)$ 内的一个闭区间，连续性保证最小值能取得。放大率在 $x\le2/3$ 的可行区间严格下降，并在 $x=2/3$ 具有负导数。因此在给定范围的每个正尺度上，任何最优设计都满足 $y=1$ 与 $x>2/3$。[正尺度下的三点最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
 
-**最优设计的唯一性。** 取 $y=1$，记 $s=\sqrt{1-tx}$。从上式左侧的缩放放大率减去 $t^2/2$，再除以正数 $8-2t$，得到下式。
+**最优设计的唯一性与误差界。** 取 $y=1$，记 $s=\sqrt{1-tx}$。从上式左侧的缩放放大率减去 $t^2/2$，再除以正数 $8-2t$，得到下式。
 $$
 \frac{1}{x^2} + \frac{1-t/4}{x} + \frac{1}{1-x}
 + \frac{t}{x^2s} + \frac{1-t}{x^2(1-x)s}.
 $$
-在 $0<x<1$ 内，$x$、$1-x$ 和 $1-tx$ 都为正。这些仿射函数的负对数是凸的。式中的每个倒数乘积，都可写成这些负对数的非负加权和再取指数。指数函数单调递增且为凸函数，各项系数均非负，因此上式各项均为凸函数。$1/x^2$ 的二阶导数为 $6/x^4>0$，所以全式严格凸，哪怕在最后一项为零的 $t=1$ 也成立。既然最小值能取得，且每个最优设计都满足 $y=1$，就恰有一个最优有序比例对。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
+前三个倒数项减去系数分别为 $3$、$1-t/4$ 和 $1$ 的二次项后仍为凸函数。后两项分别把正仿射因子负对数的非负线性组合取指数，再乘以非负系数，因而也为凸函数。严格凸性和 $y=1$ 上最小值的可达性给出唯一最优设计 $(x_t,1)$。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum) 记上文缩放后的反演范数为 $C(t,x,y)$。根式有理化可证尺度 $t$ 与尺度 $1$ 的归一化代价之差为凸函数。在 $t=1$ 处，从归一化代价中减去 $64r^2$，清除二阶导数中的正分母，符号由 $\sqrt{1-r}$ 的多项式决定。四个子区间上的 Bernstein 系数均非负。尺度比较给出 $y^3 C(t,x,y)\ge C(t,x_t,1)+64(8-2t)(x/y-x_t)^2$。因此，代价差同时约束外深度惩罚 $(1-y^3)C(t,x,y)$ 与加权内外比例误差平方之和。此界适用于共用绝对误差上界、重数上界为三、$0<t\le1$ 和 $0<x<y\le1$ 的模型。[尺度一致的二次代价界](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_design_uniform_quadratic_gap) 在尺度 $t=1$、外比例 $y=1$ 时，合法内比例 $r=369/625$ 满足 $C(1,r,1)<C(1,x_1,1)+69(8-2)(r-x_1)^2$。[端点反例](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.endpoint_coefficient_69_fails) 在端点 $t=y=1$，令 $F(r)=(C(1,r,1)-1/2)/6$、$a=x_1$。差商 $Q_a(r)=(F(r)-F(a))/(r-a)^2$ 在 $a$ 处连续延拓为 $F^{\prime\prime}(a)/2$。差商严格凸，且在 $0<b<1491/2116<a$ 处取得唯一最小值 $k=Q_a(b)\in[64,69)$。[端点差商的最小值](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient.endpoint_gap_quotient_unique) **手工推导。** 因此，对 $0<r<1$ 有 $C(1,r,1)\ge C(1,a,1)+6k(r-a)^2$，等号恰在 $r=a$ 或 $r=b$ 时成立。在 $a$ 处距离平方为零。当 $r\ne a$ 时，等号等价于 $Q_a(r)=k$，这只在 $b$ 处成立。结合 $b$ 处的端点比较和统一下界，所有尺度上的最佳统一系数属于 $[64,k]$。它是否等于 $k$ 仍待确定。
 
 **如何确定最优内比例。** 对三个原始读数共用同一绝对误差上界的设计，设 $x_t$ 为尺度 $0<t\le1$ 的唯一最优内比例。有 $2/3<x_t<5/7$。对任意试验比例 $r\in[2/3,5/7]$，令 $u=1-r$、$A=u^2-10u+4$，并定义
 

@@ -126,6 +126,19 @@ $$
 预解式只有一阶极点，而留数投影的秩为 $2$；其迹的留数也为 $2$。因此「预解式的极点是一阶」不能替代「特征值单重」。对正整数 $m$，局部解析分解 $f(s)=(s-\rho)^m g(s)$、$g(\rho)\ne0$ 给出 $f'/f=m/(s-\rho)+g'/g$，故 $(s-\rho)f'(s)/f(s)\to m$，这才是记录重数的标量读数。以上均为手工代数或局部解析推导，未在本注记形式化。
 
 这也指出从谱路线走向单重性所需的新输入：先有**保留重数的**算术零点与谱的对应，再有排除多维特征空间的条件。例如有限维自伴算子若有循环向量 $b$，即 $b,Ab,A^2b,\ldots$ 张成全空间，则在任一特征空间 $E_\gamma$ 上，这些向量的投影都是 $\gamma^kP_\gamma b$，只能张成至多一维；于是 $\dim E_\gamma=1$。构造这样的算术对应与循环性仍须证明。这个有限维推导没有构造 ζ 的谱算子。
+
+**从迹重数到矩矩阵的严格正性（手工推导）。** 设 $A$ 是 $d\times d$ 自伴矩阵，$d\ge1$；按重数列出实本征值 $\lambda_1,\ldots,\lambda_d$，其中互异值有 $r$ 个。令 $s_k=\operatorname{Tr}(A^k)$、$k\ge0$（故 $s_0=d$），并对 $n\ge1$ 定义 Hankel 矩阵 $H_n=(s_{j+k})_{0\le j,k<n}$。则
+
+$$
+\begin{aligned}
+H_n&\succeq0,\qquad \operatorname{rank}H_n=\min(n,r),\\
+\det H_d&=\prod_{1\le i<j\le d}(\lambda_j-\lambda_i)^2.
+\end{aligned}
+$$
+
+证明可直接检验：合并相同本征值，记互异值为 $\gamma_\ell$、重数为 $m_\ell>0$，令 $W_{j\ell}=\gamma_\ell^j$。谱定理给出 $H_n=W\operatorname{diag}(m_\ell)W^{\mathsf T}$，所以它半正定。取 $\min(n,r)$ 个互异节点及从 $0$ 起的同样多个幂，得到可逆的 Vandermonde 子矩阵，故秩恰为 $\min(n,r)$。在 $n=d$ 时不合并节点，以 $V_{ji}=\lambda_i^j$ 写成 $H_d=VV^{\mathsf T}$；Vandermonde 行列式公式给出所示乘积，包括节点重复时的零值。因此 $H_d\succ0$ 当且仅当全部本征值单重，并且 $d-\operatorname{rank}H_d=\sum_{\ell=1}^r(m_\ell-1)$。例如 $A=\gamma I_2$ 给出 $H_2=2\bigl(\begin{smallmatrix}1&\gamma\\\gamma&\gamma^2\end{smallmatrix}\bigr)$、行列式为 $0$；换成 $\operatorname{diag}(\gamma-\varepsilon,\gamma+\varepsilon)$、$\varepsilon>0$，行列式恰为 $4\varepsilon^2$。
+
+这把迹与正性路线接到同一个有限单重性检验，但没有解决算术对应：若要用于某个有限零点族，仍须给出保留重数的谱实现、完整维数及准确迹矩。任取有限正定 Gram 矩阵不提供这些输入。上述矩阵恒等式为手工证明，不赋予 ζ 零点单重性任何 Lean 验证身份。
 :::
 
 逼近论还提供了另一种重数读数：把同一零点处的各阶导数约束共同保留下来，其代价可从 $m$ 升为 $m^2$。[附录 B §B.2.1](appendix-b.md#sec-om-appb-hilbert-multiplicity)从一个有理 Hilbert 矩阵完整推导这个因子，把格拉姆与目标相关误差转成有限尺度的距离下界，并由 Burnol 的酉表示推导保留整个半直线的射流格拉姆与目标相关预算。可逆三角换基将主项化为精确的振荡矩阵，同时把目标配对变为乘子与目标函数乘积的导数。显式 digamma 余项进一步确定高度至少为 $14$ 时首阶目标矩的符号，保留它可加强双射流见证的距离下界分子。对共轭双零点，截断核还给出显式高度常数，使完整距离下界仅凭高度与尺度即可求值；一个显式的充分对数截断尺度可保留该共轭对极限代价的至少一半。乘子导数、频率间距与实际消去关系，决定证书能否用于算术逼近；模型极限中的块正交本身不解决单重性。
