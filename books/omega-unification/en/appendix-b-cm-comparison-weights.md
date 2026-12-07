@@ -1,6 +1,6 @@
 # CM Comparison Weights: Feasibility and Limits
 
-The [eleven-sector integer-norm appendix](appendix-b-cm-eleven-sector.md#sec-ou-appb-cm-eleven-integer-norms) fixes the Hermitian decomposition, complete row suppliers and signed quartic norm test. This appendix proceeds from positive weights and exact updates to paired suppliers, then distinguishes weak and strict comparison feasibility, obstructions for all positive weights, and the feasible boundaries of positive affine families and shared parameters. The final section extends the two-action supplier to positive concave profiles and separates its abstract gain from its native zero-gain test.
+The [eleven-sector integer-norm appendix](appendix-b-cm-eleven-sector.md#sec-ou-appb-cm-eleven-integer-norms) fixes the Hermitian decomposition, complete row suppliers and signed quartic norm test. This appendix proceeds from positive weights and exact updates to paired suppliers, then distinguishes weak and strict comparison feasibility, obstructions for all positive weights, and the feasible boundaries of positive affine families and shared parameters. It next extends the two-action supplier to positive concave profiles and separates its abstract gain from its native zero-gain test; the final section distinguishes the box relaxation, common symmetric completion and exact Gram realizability.
 
 The [supplementary roots](appendix-b-cm-eleven-sector.md#sec-ou-appb-cm-eleven-supplementary-roots) and [original endpoints](appendix-b-cm-endpoints.md) retain the actual certificates; the [weighted form domain](appendix-b-cm-eleven-sector.md#sec-ou-appb-cm-eleven-form-domain) still governs infinite-carrier closure. The complete combinations below are manual arguments (`ARGUED`); the frozen complex row estimate supplies Lean evidence only for the explicitly cited step.
 
@@ -714,3 +714,142 @@ $$
 E:=\sum_i(v_i^2b_i-v_ic_i)=\sum_{j<k}M_{jk}(v_j-v_k)^2\ge0.
 $$
 Adding only the row upper budget $\sum_j x_j(v_j-v_i)^2\le E$ to a nonnegative row with fixed mass and first moment cannot improve a concave row envelope: adjacent-support mixing maximizes every concave profile while minimizing the quadratic cost. Column capacities and joint symmetry are additional information and are not included in this no-gain statement. All claims in this section are manual (`ARGUED`); the exact finite proof and original integer receipts are preserved in the [versioned experiment materials](https://github.com/the-omega-institute/trureturing-experiments/blob/0e19c9a457baa9a820e37f98f830774800f90d01/experiments/cm-eleven-sector/p1169-1184/proof-note.txt), with no new Lean declaration.
+
+### Common Symmetric Completion and Gram Realizability {#sec-ou-appb-cm-gram-completion}
+
+An optimal action vector in the box need not come from one symmetric matrix; a symmetric nonnegative matrix need not be the entrywise modulus of an exact Hermitian fourth power. The following self-contained manual argument (`ARGUED`) exhibits both losses of information. It claims no new native CM supplier or Lean verification.
+
+First retain the common matrix through a finite certificate. On any finite linearly ordered index set, fix $k$ and a nonnegative profile $t$. For upper-triangular variables $x_{ij}=M_{ij}\ge0$, the objective $(Mt)_k$ has coefficients
+
+$$
+g_{ii}=\mathbf1_{i=k}t_i,\qquad
+g_{ij}=\mathbf1_{i=k}t_j+\mathbf1_{j=k}t_i\quad(i<j).
+$$
+
+If real multipliers $\lambda_i,\mu_i$ satisfy
+
+$$
+\begin{aligned}
+\lambda_i+\mu_i v_i&\ge g_{ii},\\
+\lambda_i+\lambda_j+\mu_i v_j+\mu_j v_i&\ge g_{ij}\quad(i<j),
+\end{aligned}
+$$
+
+then $(Mt)_k\le\sum_i(\lambda_i b_i+\mu_i c_i)$. Substitute $b=M\mathbf1,c=Mv$ on the right: the diagonal coefficient is the first line and the off-diagonal coefficient is the second. Multiply each inequality by $x_{ij}\ge0$ and sum. The multipliers need not be nonnegative. This proves only an upper bound; a feasible edge table with the same objective proves attainment, without assuming LP strong duality.
+
+**Three exact caps for the same actions.** Use indices $0,1,2,3$ and fix
+
+$$
+\begin{aligned}
+v&=(1,2,3,4),&t&=(0,1,1,0),\\
+b&=(356,11282,5378,7292),&c&=(914,31026,15792,20490).
+\end{aligned}
+$$
+
+The objective is $F=(Mt)_1=M_{11}+M_{12}$. Every common symmetric nonnegative completion has $0\le Mt\le b$, total mass $B=b\cdot t=16660$, and first moment $C=c\cdot t=46818$.
+
+In the box relaxation retaining only $0\le y\le b,\sum y_i=B,\sum v_i y_i=C$, we have $2y_1\le4B-C=19822$. The vector $(0,9911,0,6749)$ satisfies every constraint and attains equality, so the box cap is exactly $9911$.
+
+The common symmetric completion cap is exactly $8481$. Take
+
+$$
+\lambda=(0,2,1,0),\qquad\mu=(0,-1/2,-1/4,0).
+$$
+
+In edge order $00,01,02,03,11,12,13,22,23,33$, the certificate coefficient slacks are $(0,3/2,3/4,0,0,0,0,1/4,0,0)$ and the dual value is $8481$. The symmetric nonnegative matrix
+
+$$
+N=\begin{pmatrix}
+170&0&0&186\\
+0&5621&2860&2801\\
+0&2860&0&2518\\
+186&2801&2518&1787
+\end{pmatrix}
+$$
+
+has $N\mathbf1=b,Nv=c$ and $(Nt)_1=8481$, proving attainment. It also shows why symmetric completion does not guarantee Gram realizability: $N_{22}=0$ but $N_{12}=2860$, violating the pairwise Gram condition $M_{ij}^2\le M_{ii}M_{jj}$.
+
+**The sharp cap with every pairwise Gram condition.** Add all pairwise Gram conditions to the same completion problem. Set $a=M_{01},d=M_{02},z=M_{22}$. The row masses and first moments give the complete parametrization
+
+$$
+\begin{aligned}
+M_{00}&=170-2a/3-d/3,&M_{03}&=186-a/3-2d/3,\\
+M_{11}&=5621-3a/2+3d/4+z/4,&M_{12}&=2860-3d/2-z/2,\\
+M_{13}&=2801+a/2+3d/4+z/4,&M_{23}&=2518+d/2-z/2,\\
+M_{33}&=1787-a/6-7d/12+z/4.
+\end{aligned}
+$$
+
+For example, row $2$ gives $2M_{12}+z=5720-3d$, row $1$ gives $2M_{11}+M_{12}=14102-3a$, and row $0$ gives $3M_{03}=558-a-2d$. The remaining entries follow from row masses. The last moment equation follows from $\sum c_i=\sum v_i b_i$; substitution checks all eight equations. Consequently
+
+$$
+\begin{aligned}
+\Delta&:=8481-F=3a/2+3d/4+z/4\ge0,\\
+z&=4\Delta-6a-3d\le4\Delta,\\
+M_{23}&=2518-2\Delta+3a+2d\ge2518-2\Delta,\\
+M_{33}&=1787+\Delta-5a/3-4d/3\le1787+\Delta.
+\end{aligned}
+$$
+
+Put $\delta=1585081/4305=1259^2/4305\in(0,1259)$. If $\Delta\ge1259$, then $\Delta\ge\delta$ already. Otherwise $2518-2\Delta>0$, so squaring preserves the inequality, and the $23$ pairwise condition gives
+
+$$
+(2518-2\Delta)^2\le M_{23}^2\le zM_{33}
+\le4\Delta(1787+\Delta).
+$$
+
+Cancelling the quadratic terms yields $6340324\le17220\Delta$, or $\Delta\ge\delta$. Hence
+
+$$
+F\le8481-\delta=\frac{34925624}{4305}<8481<9911.
+$$
+
+At $a=d=0,z=4\delta$, the cap is attained by
+
+$$
+M_*=
+\begin{pmatrix}
+170&0&0&186\\
+0&5621+\delta&2860-2\delta&2801+\delta\\
+0&2860-2\delta&4\delta&2518-2\delta\\
+186&2801+\delta&2518-2\delta&1787+\delta
+\end{pmatrix}.
+$$
+
+It is entrywise nonnegative and has the original two actions. In order $01,02,03,12,13,23$, the six slacks $M_{*,ii}M_{*,jj}-M_{*,ij}^2$ are
+
+$$
+\left(\frac{876638524}{861},\frac{215571016}{861},
+\frac{285668788}{861},\frac{6186369948}{1435},
+\frac{587137796}{205},0\right).
+$$
+
+Thus $34925624/4305$ is the exact maximum with all pairwise conditions imposed simultaneously, rather than an unattained estimate using one minor.
+
+**Exact Hermitian fourth powers cannot attain equality.** For any Hermitian $Q$, put $A=Q^2$. Then $G=Q^4=A^*A$ is a Gram matrix. Column Cauchy–Schwarz gives $|G_{ij}|^2\le G_{ii}G_{jj}$, with real nonnegative diagonal entries, so the exact entrywise modulus $M=2|Q^4|$ obeys every pairwise condition, including singular cases.
+
+If it attained the cap, then $\Delta=\delta<1259$ and every inequality in the chain would be an equality. Since the rightmost product in $zM_{33}\le4\Delta(1787+\Delta)$ is strictly positive, equality forces $z=4\Delta$, hence $6a+3d=0$. Nonnegativity gives $a=d=0$, so the entire matrix must be $M_*$. Its zero $02$ entry removes every phase-dependent cubic term from the $023$ principal determinant of $G$, while
+
+$$
+8\det G_{\{0,2,3\}}=
+M_{00}(M_{22}M_{33}-M_{23}^2)-M_{22}M_{03}^2
+=-4\delta\,186^2<0.
+$$
+
+This contradicts positive semidefiniteness and the nonnegative determinant of a principal Gram submatrix. Every exact Hermitian fourth power with these actions therefore satisfies the strict bound $F<34925624/4305$.
+
+The class is nonempty. For example, the real symmetric matrix and its exact entrywise fourth-power modulus are
+
+$$
+Q=\begin{pmatrix}
+0&-1&-1&2\\-1&4&4&4\\-1&4&-3&1\\2&4&1&1
+\end{pmatrix},\qquad
+2|Q^4|=\begin{pmatrix}
+92&114&6&144\\114&5932&1896&3340\\
+6&1896&1910&1566\\144&3340&1566&2242
+\end{pmatrix}.
+$$
+
+Direct multiplication gives the stated $b,c$ and $F=7828$. The argument determines neither the exact fourth-power maximum nor an additional numerical gap.
+
+Finally, **entrywise majorants do not inherit Gram conditions**. The matrix $N$ above is a valid symmetric nonnegative majorant of the zero Hermitian matrix's fourth power, yet violates a pairwise condition. The native integer supplier retains a majorant; usable Gram constraints need a separate rounding-error argument before applying the exact-modulus result. Common symmetric completion certificates remain applicable to the same majorant's actual complete actions, but a norm conclusion still requires the original decomposition, Gamma tails, sign and integer guards, weighted form domain and one complete crossing debit. This advances neither the continuous $17/2$ target nor general Dedekind, Hecke or Artin GRH, zero simplicity, or an independent complete human proof.
