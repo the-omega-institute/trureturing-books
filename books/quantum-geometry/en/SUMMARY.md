@@ -304,6 +304,7 @@
   - [E.4 Metric Geometry, Parallelogram Polarization, and Gram–Spherical Curvature](appendix-e-s04-metric-and-gram-curvature.md)
   - [E.5 Clause-by-Clause Bridging and Countermodel Audit of the Five Quantum Postulates](appendix-e-s05-quantum-postulates.md)
   - [E.6 Spacetime Null Cones, Endogenous vs. External Gauge Holonomy, Discrete Path Products & Stationary Action, Decoherence Thermodynamics, and Paid Comparison](appendix-e-s06-spacetime-gauge-and-thermodynamics.md)
+    - [E.6.10 Native Comparison Symmetries, Cap Inclusion Order, and Invariant Metrics](appendix-e-s06-s10-native-and-cap-order-symmetries.md)
   - [E.7 Panoramic Audit and Further-Processing Table for the Nine Intermediate Hypotheses (H1–H9)](appendix-e-s07-intermediate-hypotheses-audit.md)
   - [E.8 Third-Point Redundancy and Positivity of the Involution: Reducing H2 and H3 with the Arc-Body Calculus, and Restating the Inputs of H5–H7](appendix-e-s08-third-point-redundancy.md)
     - [E.8.1 Comparison potentials, Gram positivity, and curvature](appendix-e-s08-s01-potential-and-positivity.md)
