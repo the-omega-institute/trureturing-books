@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "7d7afb60ed5e8d8929657cbc4f17adfb994c3e45",
-  "pinned_at": "2026-12-07T20:53:56Z",
+  "pinned_at": "2026-12-07T21:20:33Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20324,6 +20324,19 @@
       "statement_id": "sha256:1e9181a8a5164d060f151be0699600090a4449c7b1a4212d00852fc68432ab3f",
       "line": 171,
       "signature": "theorem minimum_bell_weight_negativity (P : Law) (i : Fin 4) (hmax : ∀ j, P.weights j ≤ P.weights i) : let negativity (Q : Law)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration.fixed_readout_sharp": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.fixed_readout_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:c510158708671001ef1d06c047ef7e395853bf71ba09f68af8d56bba94c8befd",
+      "line": 281,
+      "signature": "theorem fixed_readout_sharp (δ : ℝ) (hδ : 0 ≤ δ) : let largest",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -466,6 +466,8 @@ $$
 
    固定输出和边际时，两张表只在六个非对角项上变化，每项差的绝对值都是环流差的一半。因此联合表总变差的最大值是 $3(U-L)/2$，两张端点表取到该值。取两侧边际均为 $(1,1,1,0)/3$，让三条边各有质量 $\epsilon\in(0,1/3]$，正向与反向的两张端点表相差 $3\epsilon$。在预制共享单态、共同泡利坐标和按联合表随机施加两侧泡利门的模型中，两表给出同一个 Bell 对角输出态。 [联合表总变差直径定理](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCirculation.circulation_diameter) · [有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/1817)
 
+   当四个泡利标签均可出现时，给定两侧边际与 XOR 输出，联合表还剩六个异轴泡利字符系数。可分别在两端制备对应泡利轴的正本征态，沿同一轴读出并取两个符号的乘积均值。这里假设积态读数与预制共享单态的 Bell 读数使用同一个联合泡利律，并共用泡利坐标。若两张表的六项系数各相差至多 $\delta$，其总变差至多 $\min(1,9\delta/8)$。同一组公共的两侧边际和 XOR 分布 $(3,2,2,2)/9$ 对每个 $\delta\ge0$ 都能取等。反演只需六个缺失字符，绝对值和在 64 个符号角点取到最大值。取等的端点表支撑不交，沿两表之间插值便得到较小误差下的见证。 [尖锐总变差界](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration.fixed_readout_sharp) · [精确有理复算](https://github.com/the-omega-institute/trureturing-experiments/pull/1873)
+
    例如，取 $c=3/5$、$w=8/25$、$d=17/25$。在同一单胞信道下，所有各向同性输出均有 $t\ge9/25>1/3$，所以都含纠缠。另一个满足相同边缘的联合表给出三轴反关联强度 $(9/25,9/25,1/5)$。按这三个权重混合对应轴上的反向泡利本征乘积态，再把余下的 $2/25$ 给完全混合态，就得到可分输出。 [联合表与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9d16431d7bbc81e27d3d57a59e0ed5afb09c64e1/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md#全部-bell-对角输出的切割条件)
 
    [@thm-ch34-vacuum-ppwave-weyl-focusing-and-diamond-volume] 的真空平面波提供可区分的对照。对书中的 Brinkmann 度规，取波幅 $A=3/7$，沿 $u,x$ 边长为 $2/5,5/6$ 的定向矩形平行移动，得到零方向旋转，系数为 $s=A(2/5)(5/6)=1/7$。把波幅换成 $-3/7$，系数变为 $-1/7$，平直情形 $A=0$ 给出恒等输运。模型还需从世界算符的网络数据给出一条边规则，在同一取向约定下重现这三种读数。 [有理闭路复算](https://github.com/the-omega-institute/trureturing-experiments/tree/7d4944ab66d7c02c05ac657fead5b417bb08b12b/experiments/quantum-geometry/world-operator-loop-holonomy)。
