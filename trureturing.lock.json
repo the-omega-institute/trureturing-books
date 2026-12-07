@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ed8db186920094d80f326bff59b0096234650e7d",
-  "pinned_at": "2026-12-07T01:31:18Z",
+  "commit": "a2b9838e2d3d68692442d0d6d4439d765658c91c",
+  "pinned_at": "2026-12-07T02:09:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1844,18 +1844,26 @@
         "propext"
       ]
     },
-    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic",
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingCubic.original_minimizer_sharp_cubic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingCubic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingCubic.original_minimizer_sharp_cubic",
       "kind": "theorem",
-      "statement_id": "sha256:f8d3f093527ea2180e1d7f582ab96790cb698883dbf3cdd275e8b21628b09cfe",
-      "line": 269,
-      "signature": "theorem original_minimizer_sharp_quadratic (z : ℝ → ℝ × ℝ) (hz : ∀ t ∈ Ioc (0 : ℝ) 1, z t ∈ legalRatios ∧ IsMinOn (fun p : ℝ × ℝ => threeDesignCost t p.1 p.2) legalRatios (z t)) : let q",
+      "statement_id": "sha256:a89784448e3627631cc4c7acb61d3d428f54dccd352f466a005289a5b5aede05",
+      "line": 331,
+      "signature": "theorem original_minimizer_sharp_cubic (z : ℝ → ℝ × ℝ) (hz : ∀ t ∈ Ioc (0 : ℝ) 1, z t ∈ legalRatios ∧ IsMinOn (fun p : ℝ × ℝ => threeDesignCost t p.1 p.2) legalRatios (z t)) : let r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic",
+      "kind": "theorem",
+      "statement_id": "sha256:291eac0525e07d30029946a7d083ce83668e8e50e072ea459d53f66b0666b553",
+      "line": 269,
+      "signature": "theorem original_minimizer_sharp_quadratic (z : ℝ → ℝ × ℝ) (hz : ∀ t ∈ Ioc (0 : ℝ) 1, z t ∈ legalRatios ∧ IsMinOn (fun p : ℝ × ℝ => threeDesignCost t p.1 p.2) legalRatios (z t)) : let q"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold.original_cost_threshold": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingRatioThreshold",
