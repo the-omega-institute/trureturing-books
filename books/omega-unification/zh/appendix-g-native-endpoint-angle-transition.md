@@ -1,0 +1,554 @@
+# 五次根饱和半径处的夹角依赖 {#ou-native-endpoint-angle-transition}
+
+在极小点与带端点重合的双目标模型中，固定噪声半径 $E=B^{4/3}$，恢复风险如何随两个观测平面的夹角变化？本页证明，风险一致等价于 $d\max\{\rho^{2/9},s_\theta^{1/5}\}$，其中 $\rho=g^3/B$。夹角项 $ds_\theta^{1/5}$ 与立方根项 $d\rho^{2/9}$ 在 $s_\theta=\rho^{10/9}$ 处相等。
+
+沿用[端点附录的双目标确定性模型](appendix-g-native-width-band-endpoint.md#ou-native-two-width-rate)、[有限尺度端点几何](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-low-noise)及其合法半径 $d$。以下为书面推导。这里保留实际的 $H_X,M_X$ 与目标权重，不以极限预解式替换它们。
+
+## 固定半径处的一致量级 {#ou-native-endpoint-angle-rate}
+
+固定正的单侧宽度带
+
+$$
+K=\{1+\sigma\tau:0\le\tau\le b_K\},\qquad
+\sigma\in\{-1,1\},\qquad b_K>0.
+$$
+
+保持原模型的两个合并目标 $y_i=x_i/X\to1$、间距 $g=y_2-y_1>0$、公共实正交单位标架及合法偏移盒。要求实际有限尺度极小点满足 $r_*=1$，因而 $D=w=g$。记
+
+$$
+\rho=\frac{g^3}{B},\qquad a_X=\frac Bg,\qquad
+s=s_\theta=\sqrt{1-\cos\theta}\in(0,1],\qquad
+E=B^{4/3},\qquad \xi=sE.
+$$
+
+给定固定常数 $C_a>0$ 及下一节列出的统一有限尺度几何常数，存在 $\rho_0>0$ 及 $c,C>0$，仅依赖这些常数与 $C_a$，使每个满足该几何及以下条件的有限 $X$ 都有
+
+$$
+0<\rho\le\rho_0,\qquad a_X\le C_a\rho^{10/9},
+$$
+
+$$
+c d\max\{\rho^{2/9},s^{1/5}\}
+\le \mathfrak R_X^{\mathrm{ad},2}(B^{4/3})
+\le C d\max\{\rho^{2/9},s^{1/5}\}.
+$$
+
+比较对全部 $0<s\le1$ 一致。每个平面每次读数的原始误差仍至多为 $\xi$。风险允许至多两次自适应成对查询，误差按偏移向量的一个共同符号计算。这是有限 $X$ 的双边估计。端点附录已在其模型中对充分大的 $X$ 证明所需几何，常数只依赖固定带及固定谱。证明中的小量界由显示的条件及固定几何常数一致保证。
+
+## 使用的几何与拟合表示 {#ou-native-endpoint-angle-geometry}
+
+写 $q=2Bp$，则合法性恰为 $\mathcal L_X(q)\le2B$，偏移为 $d_i=d\rho_i q(-y_i)/(2B)$。这里 $\rho_i$ 是原模型的有符号目标权重，与本页的标量 $\rho$ 不同。对任意两个互异宽度，令
+
+$$
+L=|r_2-r_1|,
+\qquad h=I_{\{r_1,r_2\}}H_X,
+\qquad W=\mathcal L_X(h).
+$$
+
+[端点几何](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise)给出
+
+$$
+cg\le W\le C,\qquad L\le C(g+W).
+$$
+
+所有这些 $h$ 的仿射系数及导数一致有界，$H_X,M_X$ 一致正且有界。存在调谐距离 $L_0\asymp g$，使以 $1$ 为首宽度的插值满足 $W_{L_0}\asymp g$。在固定小距离 $\tau_0>0$ 内还有
+
+$$
+h_\tau=I_{\{1,1+\sigma\tau\}}H_X,
+\qquad W_\tau\le C(g+\tau),
+\qquad -\sigma h_{\tau_0}(-y_*)\ge c_0>0,
+$$
+
+其中 $w_*=1$。这些是已证明的有限尺度估计，本页使用它们而不重复其曲率证明。
+
+上界先查询 $r_1=1$。第二距离 $\tau>0$ 对应 $r_2=1+\sigma\tau$，令
+
+$$
+\ell_\tau(r)=H_X(r_2)\frac{r-1}{r_2-1},\qquad
+q=ch_\tau+t\ell_\tau.
+$$
+
+距离 $L=\tau$ 始终为正，而分母 $r_2-1=\sigma\tau$ 保留符号。特别地，$\ell_\tau(-y_i)$ 的符号为 $-\sigma$，且 $\mathcal L_X(\ell_\tau)\asymp1/\tau$。归一化向量满足
+
+$$
+Z_1=\frac{Y(1)}{H_X(1)}=n+cm,
+\qquad Z_2-Z_1=tm,
+\qquad |c|\le C a_X.
+$$
+
+最后一个界来自合法仿射多项式的目标外推。取双平面算子的最弱单位奇异方向 $e$，记到 $e^\perp$ 的投影为 $\Pi$。两个强奇异值至少为一，故重建的弱坐标误差为 $O(E)$，强坐标误差为 $O(\xi)$。以 $\widetilde Z_1$ 表示首个重建向量，定义
+
+$$
+x=|e\cdot\widetilde Z_1|,
+\qquad A=\sqrt{(\|\widetilde Z_1\|^2-1)_+}.
+$$
+
+每个相容合法拟合若有 $\alpha=e\cdot Z_1$，则
+
+$$
+\bigl||\alpha|-x\bigr|\le CE,
+\qquad |A^2-c^2|\le C(xE+E^2+\xi).
+$$
+
+第二式由 $\|Z_1\|^2=1+c^2$ 展开平方范数得到。弱坐标项至多为 $C(xE+E^2)$，有界强坐标项为 $O(\xi)$。不同拟合的强首向量及强差分向量均相差 $O(\xi)$。通常的差分范数比较也给出
+
+$$
+\bigl||t|-|t'|\bigr|\le CE.
+$$
+
+若先导平方误差为 $\epsilon$ 且 $\epsilon/T^2$ 足够小，则 $A>T$ 时可将所有拟合取向为 $c>0$，并有 $c\asymp A$ 及 $|c-c'|\le C\epsilon/A$。沿用[带符号穿越规则](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-cubic-window)，从基准距离 $v\ge L_0$ 向 $\tau_0$ 选择宽度。具体地，令 $\Psi(\tau)=-\sigma h_\tau(-y_*)$，若基准已满足 $\Psi(v)\ge\kappa_0B/A$ 则使用基准，否则取首次达到该阈值的距离。固定 $\kappa_0\ge8$ 后，$T/B$ 足够大保证穿越存在，并给出
+
+$$
+L\ge v,\qquad W\le C(v+B/A),\qquad t,t'<0.
+$$
+
+这是因为 $ch(-y_*)$ 与 $\ell(-y_*)$ 同为符号 $-\sigma$，且前者绝对值大于 $2B$。合法性强制 $t<0$。因此同一取向下可用 $|t-t'|\le CE$。当 $A\le T$ 时，则将各拟合取向为 $t\ge0$，包括零。
+
+## 上界 {#ou-native-endpoint-angle-upper}
+
+令
+
+$$
+r=\max\{\rho^{2/9},s^{1/5}\},\qquad u=r^5,
+\qquad z=C_1Br.
+$$
+
+这里 $r$ 是风险尺度，不是查询宽度。先依赖 $C_a$ 及几何常数固定足够大的 $M$，再选择 $C_1,C_0$。若 $z\ge B$，零估计的风险 $d\le C_1dr$ 已足够。以下设 $z<B$。恒等式及有限假设给出
+
+$$
+\begin{aligned}
+g^2&=a_X\rho,
+& B^{2/3}&=a_X\rho^{1/3},\\
+B&\le C\rho^{13/6},
+& E&\le C\rho^{26/9},\\
+u&\ge\rho^{10/9},
+& s&\le u.
+\end{aligned}
+$$
+
+因而以下各界对夹角一致成立
+
+$$
+\begin{aligned}
+\frac Eu&\le C\rho^{16/9}\le Cr^3,
+&\frac Eu&\longrightarrow0,\\
+\frac{B}{ur}&\le C\rho^{5/6}\longrightarrow0,
+&\frac{B^{1/6}}r&\le C\rho^{5/36}\longrightarrow0.
+\end{aligned}
+$$
+
+这些趋零式仅用于选择固定的 $\rho_0$，使后面的有限不等式成立。
+
+### 首个弱坐标较小
+
+若 $x\le Mu$，其中 $M$ 为固定常数，先导平方误差可取 $\epsilon=CuE$，因为 $E\ll u$ 且 $\xi=sE\le uE$。取
+
+$$
+v=\frac Ez=\frac{B^{1/3}}{C_1r},
+\qquad T=C_0\frac zv.
+$$
+
+有 $v=o(1)$，且
+
+$$
+\frac vg=\frac{\rho^{-1/3}}{C_1r}\longrightarrow\infty.
+$$
+
+故基准宽度在带内，$v\ge L_0$ 且 $W_v=O(v)$。又因 $E^3=B^4$ 及 $r^5=u$，
+
+$$
+BE^2\epsilon\le CBE^3u=CB^5u,
+\qquad z^5=C_1^5B^5u.
+$$
+
+先固定足够大的 $C_1$，再固定足够大的 $C_0$，得到
+
+$$
+\frac{B\epsilon}{T^2}
+=\frac{BE^2\epsilon}{C_0^2z^4}\le Cz,
+\qquad \frac\epsilon{T^2}\ll1,
+\qquad \frac TB=C_0C_1^2\frac{r^2}{B^{1/3}}\longrightarrow\infty.
+$$
+
+若 $A\le T$，在基准查询并将 $t,t'$ 取为非负，则加权拟合直径至多为
+
+$$
+C(vT+E/v)=O(z).
+$$
+
+若 $A>T$，使用上述带符号穿越。此时 $|c-c'|\le C\epsilon/A$，从 $q-q'=(c-c')h+(t-t')\ell$ 得到直径界
+
+$$
+C\left(\frac Ev+\frac{v\epsilon}T+\frac{B\epsilon}{T^2}\right)=O(z).
+$$
+
+这里 $E/v=z$，且 $v\epsilon/T=(vT)(\epsilon/T^2)=O(z)$。这就完成较小弱坐标的情形。
+
+### 首个弱坐标较大时的根比较
+
+若 $x>Mu$，选择 $M$ 大于 $|c|\le Ca_X\le CC_a u$ 中的固定常数，便有 $|\alpha|\asymp x$ 及 $|\alpha|-|c|\ge cx$。以下给出所需的改进差分比较。
+
+对共享 $t,t'$ 符号 $\varepsilon\in\{-1,1\}$ 的两个拟合写
+
+$$
+Z_1=\alpha e+U,
+\qquad \Delta=Z_2-Z_1=ye+V_\perp,
+\qquad t=\varepsilon\|\Delta\|,
+\qquad U,V_\perp\perp e.
+$$
+
+由 $Z_1\cdot\Delta=ct$，弱差分坐标是下式的根
+
+$$
+F(y)=\alpha y+U\cdot V_\perp
+-\varepsilon c\sqrt{y^2+\|V_\perp\|^2}=0.
+$$
+
+平方根关于 $y$ 是 $1$-Lipschitz 的，故
+
+$$
+|F(y)-F(y')|\ge (|\alpha|-|c|)|y-y'|\ge cx|y-y'|.
+$$
+
+将第二拟合的根代入第一式，弱首坐标差乘以 $|y'|\le|t'|$，$c$ 的差乘以 $|t'|$，两个有界强向量的差贡献 $O(\xi)$。于是
+
+$$
+|F(y')|\le C\bigl((E+|c-c'|)|t'|+\xi\bigr),
+$$
+
+$$
+|t-t'|\le C\frac{(E+|c-c'|)|t'|+\xi}{x}.
+$$
+
+最后一步还使用 $\|V_\perp-V_\perp'\|=O(\xi)$ 及 $x=O(1)$。在单位权重目标处，由 $|q'(-y_*)|\le2B$ 及 $|\ell(-y_*)|\asymp1/L$ 得
+
+$$
+\frac{|t'|}{L}\le C(B+|c'|W).
+$$
+
+这里先导平方误差为 $\epsilon=CxE$。取
+
+$$
+v=\max\left\{L_0,\frac{\xi}{zx}\right\},
+\qquad G=v+\frac Bx,
+\qquad T=C_0\frac zG.
+$$
+
+因为 $s\le u<x/M$，有 $v\le Cg+E/z$。此外
+
+$$
+\frac{g+E/z}{r}
+\le C\left(\frac{B^{1/3}\rho^{1/3}}r+
+\frac{B^{1/3}}{r^2}\right)=o(1),
+\qquad \frac{B}{xr}\le\frac{B}{Mur}=o(1).
+$$
+
+故 $G=O(r)$、$v=o(1)$，基准满足 $W_v=O(v)$，且 $T/B$ 足够大。所需先导界 $B\epsilon G^2\le Cz^3$ 可逐项核对。距离中的 $g$ 项满足
+
+$$
+BxEg^2\le CBg^2E=C(B\rho^{2/9})^3\le Cz^3.
+$$
+
+$B/x$ 项满足
+
+$$
+BxE(B/x)^2=B^3E/x\le CB^3E/u\le CB^3r^3\le Cz^3.
+$$
+
+$\xi/(zx)$ 项则满足
+
+$$
+BxE\left(\frac{\xi}{zx}\right)^2
+=\frac{BE\xi^2}{z^2x},
+\qquad
+\frac{BE\xi^2}{x}=B^5\frac{s^2}{x}\le CB^5u\le Cz^5.
+$$
+
+由 $(a+b+c)^2\le3(a^2+b^2+c^2)$ 合并这些项，便有
+
+$$
+\frac{B\epsilon}{T^2}\le Cz,
+\qquad \frac\epsilon{T^2}\ll1,
+\qquad G\epsilon/T=O(z).
+$$
+
+第二式通过增大固定 $C_0$ 得到，因为 $z<B$。第三式来自 $G\epsilon/T=\epsilon G^2/(C_0z)\le Cz^2/B\le Cz$。
+
+若 $A\le T$，查询基准并取 $t,t'\ge0$。此时 $|c|+|c'|\le CT$ 且 $|c'|\le Cx$。用根比较和合法性不等式，加权直径至多为
+
+$$
+C\left(GT+GE+\frac{\xi}{xv}\right)=O(z).
+$$
+
+确实，$W_v|c-c'|=O(vT)$，差分项由 $(E+T)(B/x+v)$ 控制。又有 $GT=C_0z$、$GE=O(rE)=O(z)$ 及 $\xi/(xv)\le z$。
+
+若 $A>T$，取 $c,c'>0$ 并使用从 $v$ 开始的带符号穿越。它保证 $W\le C(v+B/A)$、$L\ge v$、$t,t'<0$ 及 $|c-c'|\le C\epsilon/A$。又有 $A\asymp|c'|\le Cx$，所以
+
+$$
+\frac{B+|c'|W}{x}\le CG.
+$$
+
+根比较遂给出加权直径
+
+$$
+C\left(\frac{G\epsilon}{T}
++\frac{B\epsilon}{T^2}+GE+\frac{\xi}{xv}\right)=O(z).
+$$
+
+两种弱坐标情形都可选择任一相容合法拟合，因为真实模型本身相容。以留数因子 $d/(2B)$ 转换直径，得到上界 $Cdr$。
+
+## 因果下界 {#ou-native-endpoint-angle-lower}
+
+[已有的因果立方根见证](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise)在 $gB^2\le E\le B^2/g^2$ 给出 $d(g^2E/B^2)^{1/3}$。这里
+
+$$
+\frac{B^{4/3}}{gB^2}=\frac1{gB^{2/3}}>1,
+\qquad \frac{B^{4/3}}{B^2/g^2}=\rho^{2/3}<1,
+$$
+
+故得到下界 $cd\rho^{2/9}$。当 $s\le\rho^{10/9}$ 时这已足够。当 $s\ge1/4$ 时，[夹角有正下界的全噪声定理](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise)在此半径给出 $cd$。事实上，$g<B^{1/3}$ 使 $E/g>B$，而 $(BE^3)^{1/5}=B$，故其有上限公式等于 $B$。只需处理闭区间
+
+$$
+\rho^{10/9}\le s\le1/4.
+$$
+
+固定足够小的 $\kappa>0$，令
+
+$$
+z=\kappa B s^{1/5},\qquad a=z^2/E.
+$$
+
+以下四个尺度关系将用于见证的合法性与误差界
+
+$$
+\begin{aligned}
+\frac as&=\kappa^2B^{2/3}s^{-3/5}
+\le C\kappa^2\rho^{7/9},\\
+\frac{ag}{z}&=\kappa\rho^{1/3}s^{1/5}
+\le\kappa\rho^{1/3},\\
+\frac{zB}{sE}&=\kappa B^{2/3}s^{-4/5}
+\le C\kappa\rho^{5/9},\\
+\frac E{zg}&=\kappa^{-1}\rho^{-1/3}s^{-1/5}
+\longrightarrow\infty.
+\end{aligned}
+$$
+
+第一、第三个幂界使用 $B^{2/3}\le C\rho^{13/9}$ 及 $s\ge\rho^{10/9}$。在同一个最弱单位方向 $e$ 外选单位向量 $f\perp e$，定义倾斜标架
+
+$$
+\gamma_b=\sqrt{1-b^2},\qquad
+n_b=be-\gamma_b f,\qquad m_b=\gamma_b e+bf,
+\qquad V_0=n_s+a m_s.
+$$
+
+对策略首次选择的宽度 $r_1$，发出 $H_X(r_1)V_0/M_X(r_1)$ 在两个平面的投影。此回复先于第二宽度选择固定。第二宽度确定后，使用 $h,W,L$，并令
+
+$$
+\ell_0(r)=r-r_1,
+\qquad t_0=-\frac{ah(-y_*)}{\ell_0(-y_*)},
+\qquad q_a=ah+t_0\ell_0.
+$$
+
+这里 $\ell_0(-y_i)<0$，且其绝对值一致有正下界，不依赖两宽度的顺序。相反，$\ell_0(r_2)=r_2-r_1$ 可正可负，误差估计只使用其绝对值 $L$。由一致导数界及 $q_a(-y_*)=0$，有
+
+$$
+|t_0|\le CaW,\qquad
+\mathcal L_X(q_a)\le Cag=o(z).
+$$
+
+### 较小宽度间距
+
+若 $L\le E/z$，在同一标架 $(n_s,m_s)$ 中使用 $q_a$ 及 $q_a+\eta z\ell_0$，其中 $\eta>0$ 固定且足够小。两者首次均值恰为已发出的回复。第二均值之差沿 $m_s$，大小为 $\eta zL$。因 $\|P_\ell e\|\le s$，有
+
+$$
+\|P_\ell m_s\|\le\gamma_s\|P_\ell e\|+s\|P_\ell f\|\le2s.
+$$
+
+除以有正下界的 $M_X$ 后，第二次中点回复对每个平面的误差至多为 $C\eta s zL\le C\eta\xi$。在消去目标 $-y_*$ 处，两多项式的和与差绝对值都为 $\eta z|\ell_0(-y_*)|\asymp\eta z$。又因 $\mathcal L_X(q_a)=o(z)$、$\mathcal L_X(\ell_0)=O(1)$ 及 $z\le\kappa B$，两模型均满足 $\mathcal L_X(q)\le2B$，并按任一共同符号相隔至少 $cz$。
+
+### 较大间距且 $aW\le B$
+
+现在设 $L>E/z$。几何界 $L\le C(g+W)$ 及 $E/(zg)\to\infty$ 给出
+
+$$
+W\ge cL,\qquad W/g\longrightarrow\infty,
+\qquad aW\ge c aE/z=cz.
+$$
+
+若 $aW\le B$，使用标架
+
+$$
+n_- =\frac{(1-a^2)n_s+2a m_s}{1+a^2},
+\qquad m_- =\frac{(1-a^2)m_s-2a n_s}{1+a^2}.
+$$
+
+由 $(1-a^2)^2+4a^2=(1+a^2)^2$，这仍是正交单位标架，且满足 $n_--a m_-=n_s+a m_s=V_0$。记
+
+$$
+\beta_-=(m_-)_f
+=\frac{(1-a^2)s+2a\gamma_s}{1+a^2}
+=s\bigl(1+O(a/s)\bigr)>0.
+$$
+
+在正标架 $(n_s,m_s)$ 与负标架 $(n_-,m_-)$ 中分别取
+
+$$
+q_+=ah+\eta z\ell_0,
+\qquad q_-=-ah+\eta z\frac s{\beta_-}\ell_0.
+$$
+
+在两个查询节点处，均值分别为 $H_XV_0+\eta z\ell_0m_s$ 与 $H_XV_0+\eta z\ell_0(s/\beta_-)m_-$。它们的强 $f$ 分量精确相同，均为 $H_X(V_0)_f+\eta z s\ell_0$。弱分量系数之差由直接展开给出
+
+$$
+(m_s)_e-\frac{s(m_-)_e}{\beta_-}
+=\gamma_s-\frac{s[(1-a^2)\gamma_s-2as]}{(1+a^2)\beta_-}
+=\frac{2a}{(1+a^2)\beta_-}.
+$$
+
+故第二弱均值之差至多为
+
+$$
+C\eta\frac{azL}{s}\le C\eta\frac{zB}{s}=o(E).
+$$
+
+投影后其中点满足每个平面的 $\xi=sE$ 约束，首个回复则精确相同。两多项式的和有范数 $\asymp\eta z$，而其差满足
+
+$$
+\mathcal L_X(q_+-q_-)
+\ge2aW-C\eta z\frac as\ge cz.
+$$
+
+这里用了 $aW\ge cz$ 及 $a/s=o(1)$。合法性由
+
+$$
+\mathcal L_X(q_\pm)\le aW+C\eta z\le B+C\eta\kappa B<2B
+$$
+
+保证。
+
+### 较大间距且 $aW>B$
+
+此时保持强首系数
+
+$$
+A_0=-\gamma_s+as
+$$
+
+不变。对 $b$ 接近 $s$ 的倾斜标架，定义
+
+$$
+c(b)=\frac{A_0+\gamma_b}{b},
+\qquad x(b)=\frac{1+A_0\gamma_b}{b}.
+$$
+
+于是 $n_b+c(b)m_b=x(b)e+A_0 f$，而 $c(s)=a$、$x(s)=s+a\gamma_s$。直接微分得
+
+$$
+\frac{dc}{db}=-\frac{x}{b\gamma_b},
+\qquad \frac{dx}{db}=-\frac c{b\gamma_b},
+\qquad \frac{dx}{dc}=\frac cx,
+\qquad \frac{d(\gamma_b/b)}{dc}=\frac1{bx}.
+$$
+
+为控制逆分支，先在 $s/2\le b\le3s/2$ 上注意到
+
+$$
+1-\gamma_s\gamma_b
+=\frac{s^2+b^2-s^2b^2}{1+\gamma_s\gamma_b}\asymp s^2+b^2.
+$$
+
+由于 $a=o(s)$ 且 $s\le1/4$，这给出 $x(b)\asymp s$、$b\asymp s$、$\gamma_b\asymp1$，从而 $-dc/db\asymp1$。令
+
+$$
+\varepsilon=\eta z/W,
+\qquad \frac\varepsilon a<\eta\frac zB\le\eta\kappa.
+$$
+
+因此 $\varepsilon\ll a\ll s$，该单调分支上存在唯一 $b<s$ 使 $c(b)=a+\varepsilon$。中值定理还给出所需的绝对位移界
+
+$$
+|b-s|\le C\varepsilon.
+$$
+
+在整个参数段 $a\le c\le a+\varepsilon$ 上均有 $c\asymp a$、$b\asymp x\asymp s$。在对应标架中取
+
+$$
+q_c=ch+t_0\frac sb\ell_0.
+$$
+
+两个节点的完整均值为
+
+$$
+Y_c(r_j)
+=\left[H_X(r_j)x(b)+t_0s\ell_0(r_j)\frac{\gamma_b}{b}\right]e
++\left[H_X(r_j)A_0+t_0s\ell_0(r_j)\right]f.
+$$
+
+因而两次读数的强系数都与基准 $c=a,b=s$ 精确相同。弱系数关于 $c$ 的导数为
+
+$$
+H_X(r_j)\frac cx+t_0s\ell_0(r_j)\frac1{bx}.
+$$
+
+这里必须保留第二项前的 $s$。由 $|t_0|\le CaW$、$|\ell_0(r_j)|\le L$ 及有界的 $W,L$，导数绝对值至多为 $Ca/s$。故两次弱均值变化均至多为 $Ca\varepsilon/s$，并且
+
+$$
+\frac{a\varepsilon}{s}
+<\eta\frac{a^2z}{sB}
+=\eta\frac{z^5}{sBE^2}
+=\eta\kappa^5E.
+$$
+
+首个已发出的回复对基准精确，对扰动模型也在允许噪声内。第二次取中点，利用 $\|P_\ell e\|\le s$ 及 $M_X$ 的正下界，两个平面的误差均至多为 $\xi$。
+
+最后核对合法性及共同符号下的分离。因为 $|s/b-1|\le C\varepsilon/s$，
+
+$$
+\mathcal L_X(q_c-q_a)
+\le W\varepsilon+C aW\frac\varepsilon s
+\le C\eta z.
+$$
+
+基准范数为 $O(ag)=o(z)$，因此两模型都严格位于 $2B$ 的合法界内。在单位权重目标处，$|h(-y_*)|\ge W-Cg\ge W/2$，且
+
+$$
+q_c(-y_*)-q_a(-y_*)
+=h(-y_*)\left[\varepsilon-a\left(\frac sb-1\right)\right].
+$$
+
+括号内为 $\varepsilon(1+O(a/s))$，其绝对值至少为 $\varepsilon/2$。由于 $q_a(-y_*)=0$，和与差在该目标处都具有至少 $W\varepsilon/4=\eta z/4$ 的绝对值。这同时给出两个共同符号下的分离。
+
+### 回复的因果顺序与边界
+
+三个构造都使用同一个预先发出的首回复。第二宽度确定后，选出的每个模型都用一个固定合法多项式及一个固定标架解释两次读数。重复查询时复用首回复。只查询一次即停止时，补入一个未读的互异宽度作构造，实际记录仍仅含首回复。不查询时，零偏移与最大偏移为 $d$ 的合法模型共享空记录，直接给出 $d/2$ 的下界。
+
+因此，每个确定性两查询策略都有一份共同完整记录，使某个模型上的误差至少为 $cdz/B=cds^{1/5}$。这里使用留数因子 $d/(2B)$，并将两模型按共同符号的距离再除以二。与立方根下界及 $s\ge1/4$ 的情形合并，便得到全部正夹角的一致下界。两段在 $s=\rho^{10/9}$ 处都等于 $d\rho^{2/9}$，端点 $s=1$ 的量级为 $d$。
+
+## 实际固定半径 zeta 目标及与全半径结果的衔接 {#ou-native-endpoint-angle-actual}
+
+[近乎重合平面的端点结论](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-small-angle)已经构造出无穷多个实际单零点目标对，其平方承载正负两个纵坐标的质量，并给出精确满足 $r_*=1$ 的已知尺度 $X$。取任意固定合法半径 $0<d\le2$。同一目标选择与尺度调谐不依赖 $d$，而 $B$ 随 $d$ 线性变化。因此该处的渐近式给出
+
+$$
+g\asymp\frac1{\sqrt X\log X},\qquad
+a_X=\frac Bg\sim\frac{4d}{X\Lambda_X},\qquad
+\rho=\frac{g^3}B\asymp(\log X)^{-1},
+\qquad \Lambda_X=\log X-2\log(2\pi).
+$$
+
+特别地，$\rho\to0$ 且
+
+$$
+\frac{a_X}{\rho^{10/9}}
+\asymp\frac{(\log X)^{1/9}}X\longrightarrow0.
+$$
+
+对这些实际固定 $d$ 的目标，在 $E=B^{4/3}$、$\xi=s_\theta B^{4/3}$ 处，全部正夹角的风险为下式。这个推论的比较常数可依赖固定的 $d$。
+
+$$
+\mathfrak R_X^{\mathrm{ad},2}(B^{4/3})
+\asymp d\max\{(\log X)^{-2/9},s_\theta^{1/5}\}.
+$$
+
+交叉夹角尺度为 $s_\theta=\rho^{10/9}\asymp(\log X)^{-10/9}$。低于该尺度，风险维持 $d(\log X)^{-2/9}$。高于该尺度，风险按 $ds_\theta^{1/5}$ 增长，直至夹角有正下界时的 $d$ 量级。
+
+这与[夹角有正下界的全半径公式](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise)在其饱和半径相符。在近乎重合平面的全半径定理与本页的公共假设下，$s_\theta\lesssim g^2=a_X\rho\lesssim\rho^{19/9}$ 位于交叉尺度以下，而该定理在本半径的立方根值恰为 $d\rho^{2/9}$。本页填补同一半径处两者之间的全部夹角，其他半径的结论仍由原附录按各自假设给出。
