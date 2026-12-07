@@ -34147,6 +34147,19 @@
       "line": 67,
       "signature": "theorem orthogonal_syndrome_recovery (S : s → Matrix n d ℂ) (hS : OrthogonalSyndromes S) (sigma : Matrix s s ℂ) (rho : Matrix d d ℂ) : syndromeDecoding S (syndromeEncoding S sigma rho) = Matrix.trace sigma • rho"
     },
+    "D5/S3/Quantum/Recovery/Repetition/InverseCompatibility.decoded_round_iff_inverseCases": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/InverseCompatibility",
+      "name": "D5.S3.Quantum.Recovery.Repetition.InverseCompatibility.decoded_round_iff_inverseCases",
+      "kind": "theorem",
+      "statement_id": "sha256:1396a851f817917ef47fd3aa1a4df96d02a7684c249c7649d0488dafd0fda888",
+      "line": 486,
+      "signature": "theorem decoded_round_iff_inverseCases (m12 m13 m23 τ κ : ℝ) : (∃ α β γ : ℝ, α ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ β ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ γ ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ (∀ r, let K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Rotors/FifteenSettingGap.fifteen_setting_gap": {
       "module": "D5/S3/Quantum/Rotors/FifteenSettingGap",
       "name": "D5.S3.Quantum.Rotors.FifteenSettingGap.fifteen_setting_gap",
