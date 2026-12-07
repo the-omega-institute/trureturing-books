@@ -366,6 +366,7 @@
     - [J.5.19 The general $(k+1)$-slot family: the threshold $\tfrac1{k+1}$ and the $7+1$ split of eight cells](appendix-j-s05-s19-klein64-k-slot-family.md)
     - [J.5.20 The Pure-State Threshold Is Exactly $\tfrac15$ When the Retention Rate Is Close to $1$](appendix-j-s05-s20-klein64-threshold-near-one.md)
     - [J.5.21 Arbitrary Cells Each Beat: The Two-Beat Extremum and the Structure near the Tying Orbit](appendix-j-s05-s21-klein64-two-beat-extremum.md)
+    - [J.5.22 The Pure-State Threshold Is Exactly $\tfrac15$ When the Retention Rate Is Small](appendix-j-s05-s22-klein64-threshold-small-retention.md)
   - [J.6 Reversing independently depolarized cube vertices](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 Sampling preparation ranks in the disk and the ellipse](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 Exact success rates for heralded cube conversions](appendix-j-s08-heralded-cube-conversions.md)
