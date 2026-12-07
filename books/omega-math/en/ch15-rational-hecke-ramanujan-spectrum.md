@@ -161,11 +161,11 @@ The following matrix is an evidence map, not an additional RH theorem. `LEAN ✓
 | $\zeta(s)$ and Dirichlet $L(s,\chi)$ | The frozen declarations `D5/S3/Zeros/GRH.riemannHypothesis` and `D5/S3/Zeros/GRH.LFunction_eq_zero_re` cited in the companion volume | **LEAN ✓** for the stated classical and Dirichlet scopes | None for zero localization in those scopes; simplicity is separate |
 | Finite abelian $K/\mathbb Q$ | The factorization into primitive Dirichlet $L$-functions quoted above | **WRITTEN** reduction; no new book declaration | Track the factors and their multiplicities for any downstream claim |
 | General Dedekind $\zeta_K$ | No frozen declaration is cited here | **OPEN** (ERH) | A zero-localization theorem for arbitrary number fields |
-| General Hecke $L$-functions | The Dirichlet family is only the rational-field subfamily | **OPEN** | Functional equation, analytic continuation, and critical-line localization beyond Dirichlet characters |
+| General unitarily normalized Hecke $L$-functions | Analytic continuation and functional equations are established; the frozen Dirichlet theorem covers a subfamily | **OPEN** for general GRH | Critical-line localization beyond the covered subfamily |
 | Artin $L$-functions of dimension $>1$ | Finite Hecke-shell Ramanujan bounds do not supply Artin analytic continuation | **OPEN** | Holomorphy (where required) and zero localization, separately |
 | Simple zeros, pair correlation, and a Hilbert–Pólya operator | The multiplicity examples and the problem immediately above show why location alone is insufficient | **OPEN** | Multiplicity control, correlation limits, or a multiplicity-preserving self-adjoint spectral realization |
 
-This ordering prevents a common category error: a frozen theorem for a Dirichlet $L$-function can be consumed by a written factorization argument, but it cannot silently become a frozen theorem for every Dedekind, Hecke, or Artin $L$-function. The rational Hecke PSD criterion in [@thm-ch15-toeplitz-circle] is an independent finite spectral calculation; it supplies an analogy and a test obligation, not the missing global theorem.
+This ordering prevents a common category error: a frozen theorem for a Dirichlet $L$-function can be consumed by a written factorization argument, but it cannot silently become a frozen theorem for every Dedekind, Hecke, or Artin $L$-function. The finite Toeplitz criterion [@thm-ch15-toeplitz-circle] and its Hecke specialization above supply an analogy and a test obligation; the global zero-localization theorem remains a separate input.
 :::
 
 ## 15.3 Complete Algebraic Proof of the Universal Norm-5 Eigenvalue Identity
