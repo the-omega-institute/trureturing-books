@@ -24,7 +24,7 @@
 
 令已知立方体旋转 $R$ 后接 $R^{-1}$，原生程序精确回到恒等。把两次经共轭的记录在同一实验室坐标下相乘，询问乘积是否也回到恒等。每一段的标架以 $1-t$ 的概率取恒等，以各 $t/6$ 的概率取六种有向坐标四分之一转。两段能否共用标架，按[配对标记实验](#ou-shared-frame-marker)的约定独立于所选程序抽取。
 
-::: {.proposition #prop-ou-inverse-frame-return title="由两条逆路径的总体非返回率校准标架滑移与共享概率" status="written-proof" proof="pf-ou-inverse-frame-return" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437719687" request="https://github.com/the-omega-institute/trureturing-requests/issues/1623"}
+::: {.proposition #prop-ou-inverse-frame-return title="由两条逆路径的总体非返回率校准标架滑移与共享概率" lean="D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn.native_return_formula D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn.edge_best D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn.edge_total_variation_at_singular D5/S3/Geometry/UnitQuaternions/Holonomy/InverseFrameReturn.calibration"}
 当两标架独立时，恒等、坐标轴半转、四分之一转、体对角线三分之一转和边轴半转的返回概率 $c_R(t)$ 依次为
 
 $$
