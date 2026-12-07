@@ -204,3 +204,45 @@ So "a mixed state is a shortened line inside the ball" can be stated as a theore
 ::: {.viz src="bloch-noise" preset="distance" height="500"}
 **Two states only get closer.** The first pair of the example: $\rho$ at the north pole and $\sigma$ at $+x$, one step of amplitude damping ($\gamma = \frac{1}{2}$). $\rho$ stays, $\sigma$ is pulled north, and the distance on the white line drops from the dashed $0.707$ to $0.433$ ([@prop-trace-distance-metric-contraction]).
 :::
+
+## Which chords survive an excitation budget? {#sec-amplitude-damping-distance-interval}
+
+Take two qubit states at trace distance $d=1/2$. If their mean excited-state probability is at most $1/5$, their Bloch midpoint must have height at least $3/5$. The chord can stay horizontal with endpoints $(\pm 1/2,0,3/5)$. To tilt it toward the damping axis, try joining the north pole to $(-3/5,0,1/5)$. The half-chord is $(3/10,0,2/5)$, and the midpoint still has height $3/5$. These two orientations have the same input distance and different output distances. The geometry of the ball determines how far the tilt can go.
+
+::: {.theorem #thm-amplitude-damping-distance-interval title="Exact Output Trace Distances Under an Average Excitation Budget" lean="D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval.traceDistance_dampedState D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval.amplitude_damping_chord_iff D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval.amplitude_damping_distance_interval"}
+Let $0\le c\le1$ and $d\ge0$. Fix the input trace distance at $d$ and cap the average excited-state probability of the two inputs at $(1-c)/2$. The input pairs exist exactly when $d^2+c^2\le1$. Write their Bloch vectors as $\vv{m}\pm\vv{v}$. The possible values of $|v_z|$ are exactly $[0,T]$, where
+
+$$
+T=\begin{cases}
+d,&c\le1-d,\\
+1-c,&1-d<c\le1-d^2,\\
+d\sqrt{1-c^2/(1-d^2)},&1-d^2<c.
+\end{cases}
+$$
+
+The third branch occurs only for $0<d<1$.
+
+For the map $F_a(x,y,z)=(\sqrt a\,x,\sqrt a\,y,az+1-a)$ with $a=1-\gamma$ and $0\le a\le1$, an admissible chord with $t=|v_z|$ has output trace distance $\sqrt{ad^2-a(1-a)t^2}$. The possible output trace distances form the interval
+
+$$
+\left[\sqrt{ad^2-a(1-a)T^2},\ \sqrt a\,d\right].
+$$
+
+For $0<a<1$, a pair attains the lower endpoint exactly when $t=T$ and the upper endpoint exactly when $t=0$. At $a=0$ and $a=1$, the interval reduces to $\{0\}$ and $\{d\}$, respectively.
+:::
+
+::: proof
+The excitation bound gives $m_z\ge c$. Adding the two endpoint bounds $\lVert\vv{m}\pm\vv{v}\rVert^2\le1$ gives $d^2+c^2\le1$. The horizontal half-chord of length $d$ at height $c$ realizes every pair $(d,c)$ satisfying this condition.
+
+For fixed $0<d<1$, exchange the endpoints if needed so $v_z=t$. When $t\ge d^2$, the upper endpoint gives $m_z\le1-t$. Equality places that endpoint at the north pole $\vv{e}_z$ while the other endpoint $\vv{e}_z-2\vv{v}$ has squared norm $1-4t+4d^2\le1$.
+
+For $t\le d^2$, let $\vv{w}$ be the projection of $\vv{e}_z$ onto the plane perpendicular to $\vv{v}$, then scale it to length $\sqrt{1-d^2}$. Both $\vv{w}\pm\vv{v}$ are unit vectors. In the decomposition
+$$
+\vv{e}_z=\frac{\sqrt{1-t^2/d^2}}{\sqrt{1-d^2}}\vv{w}+\frac{t}{d^2}\vv{v},
+$$
+the coefficient of $\vv{w}$ is at least the coefficient of $\vv{v}$ because $t\le d^2$. Thus $\vv{e}_z$ is a nonnegative linear combination of $\vv{w}\pm\vv{v}$. Cauchy–Schwarz gives $(\vv{w}\pm\vv{v})\cdot(\vv{m}-\vv{w})\le0$ for each sign, so $m_z\le w_z=\sqrt{(1-d^2)(1-t^2/d^2)}$. The midpoint $\vv{w}$ attains this height. Both height formulas give $1-d^2$ at $t=d^2$. Requiring the maximum height to reach $c$ gives $[0,T]$. At $d=0$ the inputs coincide. At $d=1$ the midpoint is zero, and when $c=0$ every antipodal pair is admissible.
+
+The translation cancels when taking the difference of the two output vectors. The squared length of their half-chord is $ad^2-a(1-a)t^2$. This is continuous in $t$ and strictly decreases on $[0,T]$ under partial damping whenever $T>0$. For $T=0$, every admissible chord is horizontal.
+:::
+
+In the example above, $T=2/5$, so the chord with one endpoint at the north pole attains the smallest output distance. For $a=1/2$, the two squared output distances are $17/200$ and $1/8$. The unconstrained equatorial optimum appears in the signal-state analysis of Oleynik et al. (2024, §V-A, eq. 23) give the equatorial antipodal optimum for unconstrained input states. [Oleynik et al., journal article](https://orbilu.uni.lu/bitstream/10993/62343/1/Variational_Estimation_of_Optimal_Signal_States_for_Quantum_Channels.pdf#page=6)
