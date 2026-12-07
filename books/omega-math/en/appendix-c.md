@@ -252,6 +252,217 @@ Write the difference as $(F'-Y)/F+Y(X-F)/(FX)$ and use $|F|\ge|X|-\epsilon>0$ wi
 
 Within this product class, every zero in $I$ is simple if and only if some $h>0$ satisfies $\sup_I P_h<2$. For existence, enlarge $I$ by one unit on either side and list its finitely many zeros. Choose $0<\eta<1/3$, smaller than one third of their minimum distinct-root gap and one third of the distance to $I$ of every multiple zero in that enlarged interval; empty lists impose no restriction. These multiple zeros lie outside $I$, at positive distances. At most one zero lies within $\eta$ of any $x\in I$; if present it is simple and contributes at most $1$. The other bounded zeros contribute at most $h^2$ times their total multiplicity divided by $\eta^2$. Zeros outside the enlarged interval have summable reciprocal-square distances to $I$: after removing a finite part, their distance is at least $|\gamma|/2$. Including the Gaussian term gives the uniform bound $P_h(x)\le1+B_Ih^2$ with $B_I<\infty$ independent of $x,h$. Small $h$ puts this below some $1<C<2$; a fine grid then makes $RC<2$. The reverse implication follows from the multiplicity lower bound. This is existence only, supplying no effective arithmetic $h$ or actual errors and requiring no uniform minimum gap for an unbounded zero set.
 
+**Phase energy equals a Cauchy Gram trace square (manual derivation).** Beyond a pointwise peak, an integrated reading directly connects phase and kernel data. Take $M\ge1$ real numbers $\lambda_1,\ldots,\lambda_M$, listed by zero occurrences and allowing repetitions, and fix $h>0$. For this finite target alone, define
+
+$$
+\begin{aligned}
+P_h^{\mathrm{tar}}(t)&=\sum_{j=1}^M\frac{h^2}{(t-\lambda_j)^2+h^2},\\
+\mathcal S_h&=\frac{2}{\pi h}\int_{\mathbb R}(P_h^{\mathrm{tar}}(t))^2\,dt,
+&C_{jk}&=\frac{2h}{2h-i(\lambda_j-\lambda_k)}.
+\end{aligned}
+$$
+
+The integral is absolutely convergent: the finite sum is bounded on compact sets and is $O(t^{-2})$ at infinity. With the complex inner product linear in its first variable, $C$ is the Gram matrix of $q_j(x)=\sqrt{2h}e^{-hx}e^{i\lambda_jx}$ in $L^2(0,\infty)$. Integrate $e^{-(2h-i(\lambda_j-\lambda_k))x}$; the endpoint at infinity vanishes because $h>0$. Thus $C$ is Hermitian positive semidefinite, $C_{jj}=1$, and
+
+$$
+\operatorname{Tr}C=M,\qquad
+\mathcal S_h=\operatorname{Tr}(C^2)
+ =\sum_{j,k=1}^M\frac{4h^2}{(\lambda_j-\lambda_k)^2+4h^2}.
+$$
+
+This is $\operatorname{Tr}(C^2)$, not $(\operatorname{Tr}C)^2$. The matrix equality follows by multiplication using $C_{kj}=\overline{C_{jk}}$; the integral equality reduces to
+
+$$
+\int_{\mathbb R}
+\frac{h^2}{(t-a)^2+h^2}\frac{h^2}{(t-b)^2+h^2}\,dt
+=\frac{2\pi h^3}{(a-b)^2+4h^2}.
+$$
+
+To avoid a Fourier normalization convention, put $x=t-a$, $d=a-b\ne0$, $\beta=h^4/(d^2+4h^2)$ and $\alpha=-2\beta/d$. Expansion over a common denominator gives
+
+$$
+\frac{h^4}{(x^2+h^2)((x+d)^2+h^2)}
+=\alpha\left(\frac{x}{x^2+h^2}-\frac{x+d}{(x+d)^2+h^2}\right)
+ +\beta\left(\frac1{x^2+h^2}+\frac1{(x+d)^2+h^2}\right).
+$$
+
+The first bracket, integrated as a whole, has primitive $\tfrac12\log[(x^2+h^2)/((x+d)^2+h^2)]$, with limit zero at both ends; its two terms need not be separately absolutely integrable. The two terms in the second bracket each integrate to $\pi/h$. When $d=0$, substitution $x=h\tan\theta$ gives $\int_{\mathbb R}h^4/(x^2+h^2)^2\,dx=\pi h/2$, agreeing with the same formula. Expanding the finite square and summing proves the energy identity, including all repeated terms.
+
+**A strict, sharp integer threshold.** Group the distinct positions $\gamma_\ell$ with positive integer multiplicities $m_\ell$. Then $M=\sum_\ell m_\ell$ and
+
+$$
+\mathcal S_h\ge\sum_\ell m_\ell^2,\qquad
+\mathcal S_h<M+2\ \Longrightarrow\ \lambda_1,\ldots,\lambda_M
+\text{ are distinct}.
+$$
+
+If any multiplicity is at least two, then $\sum_\ell m_\ell^2-M=\sum_\ell m_\ell(m_\ell-1)\ge2$; equivalently, one repeated pair contributes two ordered off-diagonal terms equal to one. Conversely, if the positions are distinct, put $Q=\sum_{j<k}(\lambda_j-\lambda_k)^{-2}$. Finite summation gives
+
+$$
+0\le\mathcal S_h-M\le8h^2Q.
+$$
+
+Thus the finite target is simple if and only if some scale $h>0$ gives $\mathcal S_h<M+2$. For $M\ge2$, $4h^2Q<1$ suffices; for $M=1$, always $\mathcal S_h=1$. The constant two cannot be increased: one double position and otherwise simple positions have energy tending to $M+2$ as $h\downarrow0$. Strictness is essential too: for $M=2$ with coincident occurrences, $\mathcal S_h=4=M+2$ at every scale.
+
+If $M\ge2$ and a certified upper bound satisfies $\mathcal S_h\le B<M+2$, put $e=B-M$. All off-diagonal terms are positive, so $0<e<2$. Retaining the two ordered terms for each pair and rearranging gives
+
+$$
+\frac{8h^2}{(\lambda_j-\lambda_k)^2+4h^2}\le e,
+\qquad
+(\lambda_j-\lambda_k)^2\ge4h^2\left(\frac2e-1\right)>0
+\quad(j\ne k).
+$$
+
+Equality holds when $M=2$ and $B=\mathcal S_h$, so the gap bound is sharp as well. The energy carries no representation labels and cannot recover the factor identities lost by ordinary traces in C.4.
+
+**A window certificate retaining all exterior contributions.** Return to the full product above and its complete reading $P_h$. Select finitely many zeros with their complete multiplicities, totaling $M$ occurrences, all lying in $[u+R,v-R]$, where $I=[u,v]$ and $R>0$. Here $M$ must be the true occurrence count, not the number of distinct positions; additional unselected zeros inside $I$ are allowed. Positivity gives $0\le P_h^{\mathrm{tar}}\le P_h$. At $t=v+s$, $s\ge0$, we have $P_h^{\mathrm{tar}}(t)\le Mh^2/(R+s)^2$, and likewise on the left. Integrating $(R+s)^{-4}$ gives
+
+$$
+\begin{aligned}
+\frac2{\pi h}\int_{\mathbb R\setminus I}(P_h^{\mathrm{tar}})^2
+ &\le\frac{4M^2h^3}{3\pi R^3},\\
+\mathcal S_h&\le B_h:=\frac2{\pi h}\int_I P_h(t)^2\,dt
+                  +\frac{4M^2h^3}{3\pi R^3}.
+\end{aligned}
+$$
+
+Thus $B_h<M+2$ certifies simplicity of the selected zeros and yields the preceding gap bound. Exterior contributions stay in $P_h$ as nonnegative terms; they need not be subtracted. Directly enclosing the full function ratio includes them, whereas evaluation through a truncated zero sum still requires a complete upper tail bound. The leakage correction is essential: for $F(z)=z^2$, $h=1$ and $I=[-1/10,1/10]$, we have $P_h(t)=2/(1+t^2)\le2$. The normalized integral over the window alone is at most $8/(5\pi)<4=M+2$, although the true full-line energy is exactly four. The count cannot be inflated either: misreporting $M=3$ would let the same double zero pass the false threshold five.
+
+Partition $I$ into finitely many panels $J_k$ of lengths $\ell_k$. If whole-panel enclosures give $0\le P_h(t)\le U_k$ and a rational $0<\pi_-<\pi$ is chosen, use the following upper bound. When $h,R,\ell_k,U_k$ are rational too, its evaluation uses only rational arithmetic:
+
+$$
+B_{\mathrm{cert}}
+ =\frac2{\pi_-h}\sum_k\ell_kU_k^2
+    +\frac{4M^2h^3}{3\pi_-R^3}.
+$$
+
+Test $B_{\mathrm{cert}}<M+2$. Point samples alone do not provide panel bounds. Specifically, suppose the entire panel at $z=t+ih$ satisfies $|F-\widehat F|\le\eta_0$, $|F'-\widehat F'|\le\eta_1$, $|\widehat F|\ge b>\eta_0$ and $|\widehat F'|\le D$. The preceding ratio-subtraction argument gives uniformly
+
+$$
+\left|\frac{F'}F-\frac{\widehat F'}{\widehat F}\right|
+\le\delta:=\frac{\eta_1}{b-\eta_0}
+       +\frac{D\eta_0}{b(b-\eta_0)}.
+$$
+
+If $u_k$ bounds $-h\operatorname{Im}(\widehat F'/\widehat F)$ on the whole panel, take $U_k=u_k+h\delta$ and require $U_k\ge0$. This retains the positive denominator margin, both value and derivative errors, and all exterior contributions; it supplies no actual $\Xi$ enclosure.
+
+There is also an existence converse on a fixed window. For this converse only, additionally suppose the target comprises every zero in $I$, the endpoints are not zeros and the target is simple. Local finiteness and inverse-square summability give
+
+$$
+\begin{aligned}
+C_I&:=2a+\sum_{\gamma\notin I}
+ \frac{m_\gamma}{\operatorname{dist}(\gamma,I)^2}<\infty,\\
+0\le P_h-P_h^{\mathrm{tar}}&\le C_Ih^2\quad\text{on }I,
+&\int_I P_h^{\mathrm{tar}}&\le\pi Mh,\\
+B_h&\le\mathcal S_h+4C_IMh^2
+ +\frac{2|I|C_I^2}{\pi}h^3
+ +\frac{4M^2h^3}{3\pi R^3}.
+\end{aligned}
+$$
+
+The finitely many nearby exterior zeros have positive distance from $I$; sufficiently far distances are at least $|\gamma|/2$, proving finiteness of $C_I$. Squaring $P_h\le P_h^{\mathrm{tar}}+C_Ih^2$, integrating the cross term and retaining leakage proves the last bound. Since $\mathcal S_h\to M$, its right side tends to $M$ too, so sufficiently small $h$ makes the ideal certificate pass. At fixed $h$, continuity allows upper panel sums to approach the integral; errors must be refined accordingly, with $\pi_-\uparrow\pi$ as well. A fixed $\pi_-=3$ has limiting inflation factor $\pi/3$ and need not pass for arbitrarily large $M$. The sufficient certificate permits additional zeros in the window, while the existence converse requires the target to be complete. For an infinite zero set, localize before integrating; no finite full-line energy is assigned here to the infinite $\Xi$ zero set. Real-zero location supplies no actual energy margin, so zero simplicity remains a separate arithmetic open problem.
+
+**From collision determinants to a usable spectral margin (manual derivation).** The trace square gives a scalar certificate; the full matrix also retains projection residuals between exponential features. Keep the finite occurrence list above, write $n=M\ge1$, $\alpha=2h>0$, and put $H=(\sum_{j=1}^n\lambda_j^{r+s})_{0\le r,s<n}$. Repeated values are allowed. The exact identity is
+
+$$
+D:=\det C=\prod_{j<k}\frac{(\lambda_j-\lambda_k)^2}{\alpha^2+(\lambda_j-\lambda_k)^2}
+=\frac{\det H}{\prod_{j<k}(\alpha^2+(\lambda_j-\lambda_k)^2)}.
+$$
+
+The full normalization of the classical Cauchy determinant matters here, beyond its sign. For independent variables $x_j,y_k$, multiply $\det((x_j+y_k)^{-1})$ by $\prod_{j,k}(x_j+y_k)$. The resulting polynomial has total degree at most $n(n-1)$ and is alternating separately in both variable lists. It is therefore a constant times $\prod_{j<k}(x_k-x_j)(y_k-y_j)$. The constant is one for $n=1$. For general $n$, multiply the rational expression by $x_n+y_n$ and set $x_n=-y_n$. Only the last diagonal cofactor survives in the determinant; each additional ratio in the product is
+
+$$
+\frac{(-y_n-x_j)(y_n-y_j)}{(x_j+y_n)(-y_n+y_j)}=1.
+$$
+
+Induction gives constant one. This is a rational-function identity, hence a polynomial identity after clearing denominators. Substitute $x_j=h-i\lambda_j$, $y_j=h+i\lambda_j$; every denominator has real part $\alpha>0$. Numerators pair into squared gaps, while the denominator is $\alpha^n\prod_{j<k}(\alpha^2+(\lambda_j-\lambda_k)^2)$. The scaling factor $\alpha^n$ in $\det C$ cancels it, proving the first identity, including repetitions. Finally, write $H=VV^\mathsf T$ with $V_{rj}=\lambda_j^r$; the Vandermonde determinant proves the second.
+
+Thus the rank of $C$ is exactly the number of distinct occurrence values: repeated values give duplicate rows, whereas selecting one representative of each distinct value gives a principal matrix with strictly positive determinant. Together with the preceding positive semidefiniteness, this proves that $C$ is positive definite exactly when every occurrence is distinct. It has the same collision locus as the finite trace-Hankel matrix above. This does not overturn the infinite-dimensional counterexample with strict interior kernels and repeated boundary zeros.
+
+If the first $n-1$ anchors are distinct, write $C=\begin{pmatrix}A&b\\b^*&1\end{pmatrix}$, allowing the last occurrence to coincide with an anchor. The block determinant and product formulas give
+
+$$
+s:=1-b^*A^{-1}b=\frac{\det C}{\det A}
+ =\prod_{j<n}\frac{(\lambda_n-\lambda_j)^2}{\alpha^2+(\lambda_n-\lambda_j)^2}.
+$$
+
+This is the squared projection residual of the last normalized feature against the anchor span. With no anchors, $s=1$; otherwise $0\le s<1$, and $s=0$ exactly at an anchor collision. Now suppose all occurrences are distinct. Diagonal cofactors of the inverse give
+
+$$
+\begin{aligned}
+R_j:=(C^{-1})_{jj}&=\prod_{k\ne j}\left(1+\frac{\alpha^2}{(\lambda_j-\lambda_k)^2}\right),\\
+T:=\operatorname{Tr}(C^{-1})&=\sum_jR_j
+ =\frac{\operatorname{Tr}(\operatorname{adj}C)}{\det C},\\
+\frac1T&\le\ell:=\lambda_{\min}(C)\le\frac nT,
+&\ell&\le\frac1{\max_jR_j}.
+\end{aligned}
+$$
+
+All these real numbers are strictly positive. The largest eigenvalue of $C^{-1}$ is $1/\ell$, between the average and sum of its positive eigenvalues and at least each diagonal entry. This proves the last two bounds. The ratio $D/\operatorname{Tr}(\operatorname{adj}C)$ therefore supplies a spectral lower bound; determinant magnitude alone loses the scale retained by small principal minors.
+
+**Two different exponents in a tight cluster.** Fix $n\ge2$, distinct real $\mu_j$, $\alpha>0$ and real $\lambda_0$. For $0<\delta\le1$ set $\lambda_j=\lambda_0+\delta\mu_j$ and define positive constants independent of $\delta$:
+
+$$
+\begin{aligned}
+L&=\sum_j\prod_{k\ne j}\frac{\alpha^2}{(\mu_j-\mu_k)^2},
+&U&=\sum_j\prod_{k\ne j}\left(1+\frac{\alpha^2}{(\mu_j-\mu_k)^2}\right),\\
+c_-&=\prod_{j<k}\frac{(\mu_j-\mu_k)^2}{\alpha^2+(\mu_j-\mu_k)^2},
+&c_+&=\prod_{j<k}\frac{(\mu_j-\mu_k)^2}{\alpha^2}.
+\end{aligned}
+$$
+
+Extracting $\delta^{-2(n-1)}$ from each $R_j$ leaves factors $\delta^2+\alpha^2/(\mu_j-\mu_k)^2$, bounded factor by factor by the endpoints defining $L,U$. Applying the same comparisons to the determinant product yields
+
+$$
+\begin{aligned}
+L&\le\delta^{2(n-1)}T\le U,\\
+\frac{\delta^{2(n-1)}}U&\le\ell\le\frac{n\delta^{2(n-1)}}L,\\
+c_-\delta^{n(n-1)}&\le D\le c_+\delta^{n(n-1)}.
+\end{aligned}
+$$
+
+These bounds hold on the entire stated parameter interval; they are not numerical fits. The Schur residual also has exponent $2(n-1)$. For $n>2$ the determinant exponent $n(n-1)$ is larger, whereas the adjugate ratio recovers the smallest-eigenvalue scale within a factor $n$.
+
+**The error model determines the precision claim.** Suppose a Hermitian report $\widehat C$ has an independently proved operator-norm error $\|\widehat C-C\|\le\varepsilon$. Positive definiteness of $\widehat C-\varepsilon I$ then certifies distinct occurrences. Entrywise errors at most $\eta$ permit $\varepsilon=n\eta$, since the error quadratic form is at most $\eta(\sum_j|v_j|)^2\le n\eta\|v\|^2$. A rational Hermitian report and rational margin can be tested with exact LDL pivots, without treating an approximate determinant sign as a certificate. Every report in the error ball passes if $2\varepsilon<\ell$; $\varepsilon<1/(2T)$ suffices. This is an a priori scale bound in terms of the true $T$. The actual a posteriori test uses the report and proved error, without extracting $T$ directly from untrusted data.
+
+For general Hermitian uncertainty this exponent cannot improve. For a unit $\ell$-eigenvector $v$, the matrix $C-\ell vv^*$ is singular positive semidefinite at distance exactly $\ell$. Conversely, every singular Hermitian $Q$ has a unit kernel vector $w$, so $\|C-Q\|\ge w^*Cw\ge\ell$.
+
+Even an exact unit diagonal retains the same obstruction when the candidate class consists of all positive-semidefinite correlation matrices. Move a coordinate maximizing $R_j$ to the last position, put $s=1/R_j$, and use that coordinate's blocks $A,b$. For
+
+$$
+B=\begin{pmatrix}A&b\\b^*&1-s\end{pmatrix},\qquad
+Q=\operatorname{diag}(I,(1-s)^{-1/2})\,B\,
+   \operatorname{diag}(I,(1-s)^{-1/2})
+$$
+
+the first matrix has zero Schur complement. Thus $B$ is positive semidefinite of rank $n-1$, with kernel vector $(-A^{-1}b,1)$. Since $n\ge2$, we have $0<s<1$; congruence gives a singular positive-semidefinite $Q$ with unit diagonal. The difference has only its last off-diagonal row and column nonzero, of the form $\begin{pmatrix}0&u\\u^*&0\end{pmatrix}$, with nonzero eigenvalues $\pm\|u\|$. Consequently
+
+$$
+\|Q-C\|=\bigl((1-s)^{-1/2}-1\bigr)\|b\|
+ \le n\sqrt{n-1}\,\ell\qquad(s\le1/2).
+$$
+
+Here $\|b\|\le\sqrt{n-1}$ and $s\le n/T\le n\ell$. The bound $(1-s)^{-1/2}-1\le s$ on $0\le s\le1/2$ reduces after squaring to $1-s-s^2\ge0$. The cluster eventually satisfies this condition. Together with the kernel-vector lower bound, the distance to singular positive-semidefinite unit-diagonal matrices lies between $\ell$ and $n\sqrt{n-1}\ell$. The midpoint report between $C,Q$ is compatible with both ranks at an error radius of half their distance. The necessary and sufficient precision scales therefore have the same exponent for this specified correlation-matrix error class.
+
+This $Q$ **need not be the Cauchy matrix of another real occurrence list**. These bounds therefore give no acquisition lower bound for constrained Cauchy sources, labelled eigenvalues or the first $n$ ordinary traces, and construct no ambiguity involving an actual repeated $\Xi$ zero. With $n=2$, $\alpha=4$ and occurrences $0,3$, exact arithmetic gives
+
+$$
+C_{12}=\frac{16-12i}{25},\qquad \ell=\frac15,
+\qquad Q_{12}=\frac{4-3i}{5},\qquad Q_{11}=Q_{22}=1.
+$$
+
+This $Q$ is singular positive semidefinite and $\|Q-C\|=1/5$, attaining the general lower bound. The Cauchy matrix of two coincident real occurrences instead has every entry one, unlike this $Q$.
+
+**Adaptive height and the missing acquisition.** If $h=\kappa\delta$ for fixed $\kappa>0$, then
+
+$$
+C_{jk}=\frac{2\kappa}{2\kappa-i(\mu_j-\mu_k)},\qquad
+0\le\operatorname{Tr}(C^2)-n
+ \le8\kappa^2\sum_{j<k}\frac1{(\mu_j-\mu_k)^2}.
+$$
+
+The matrix is independent of $\delta,\lambda_0$, with fixed positive determinant and spectral margin. The trace-square bound follows directly from the preceding pair identity and denominator bound. Sufficiently small $\kappa$ also passes the strict $n+2$ certificate. This explains the need for adaptive resolution without providing its choice or measurement for free. Actual $\Xi$ still requires a complete occurrence count, noncircular acquisition of the full matrix or equivalent source data, denominator margins for values and derivatives, and every required exterior-zero, Gaussian and normalization error. The scalar phase-energy identity has acquired no off-diagonal entries. Nor can the scalar monotonicity that retains positive exterior contributions be transferred without proof to determinants or inverses. This comparison constructs no map from arithmetic theta-lift spaces to these occurrence features and supplies neither an independent RH proof nor actual simplicity.
+
 **The fixed-resolution global obstruction.** Let $N(T)$ count zeros in $(0,T]$ with multiplicity, and fix $h,L>0$. Each zero contributes integral $2h\arctan L$ on its own radius-$Lh$ neighborhood, using the antiderivative $h\arctan((x-\gamma)/h)$. All these neighborhoods lie in $[-Lh,T+Lh]$. Integrate only this finite zero sum and compare with the nonnegative complete reading to obtain
 
 $$
