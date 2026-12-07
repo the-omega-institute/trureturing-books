@@ -252,6 +252,116 @@ Write the difference as $(F'-Y)/F+Y(X-F)/(FX)$ and use $|F|\ge|X|-\epsilon>0$ wi
 
 Within this product class, every zero in $I$ is simple if and only if some $h>0$ satisfies $\sup_I P_h<2$. For existence, enlarge $I$ by one unit on either side and list its finitely many zeros. Choose $0<\eta<1/3$, smaller than one third of their minimum distinct-root gap and one third of the distance to $I$ of every multiple zero in that enlarged interval; empty lists impose no restriction. These multiple zeros lie outside $I$, at positive distances. At most one zero lies within $\eta$ of any $x\in I$; if present it is simple and contributes at most $1$. The other bounded zeros contribute at most $h^2$ times their total multiplicity divided by $\eta^2$. Zeros outside the enlarged interval have summable reciprocal-square distances to $I$: after removing a finite part, their distance is at least $|\gamma|/2$. Including the Gaussian term gives the uniform bound $P_h(x)\le1+B_Ih^2$ with $B_I<\infty$ independent of $x,h$. Small $h$ puts this below some $1<C<2$; a fine grid then makes $RC<2$. The reverse implication follows from the multiplicity lower bound. This is existence only, supplying no effective arithmetic $h$ or actual errors and requiring no uniform minimum gap for an unbounded zero set.
 
+**Phase energy equals a Cauchy Gram trace square (manual derivation).** Beyond a pointwise peak, an integrated reading directly connects phase and kernel data. Take $M\ge1$ real numbers $\lambda_1,\ldots,\lambda_M$, listed by zero occurrences and allowing repetitions, and fix $h>0$. For this finite target alone, define
+
+$$
+\begin{aligned}
+P_h^{\mathrm{tar}}(t)&=\sum_{j=1}^M\frac{h^2}{(t-\lambda_j)^2+h^2},\\
+\mathcal S_h&=\frac{2}{\pi h}\int_{\mathbb R}(P_h^{\mathrm{tar}}(t))^2\,dt,
+&C_{jk}&=\frac{2h}{2h-i(\lambda_j-\lambda_k)}.
+\end{aligned}
+$$
+
+The integral is absolutely convergent: the finite sum is bounded on compact sets and is $O(t^{-2})$ at infinity. With the complex inner product linear in its first variable, $C$ is the Gram matrix of $q_j(x)=\sqrt{2h}e^{-hx}e^{i\lambda_jx}$ in $L^2(0,\infty)$. Integrate $e^{-(2h-i(\lambda_j-\lambda_k))x}$; the endpoint at infinity vanishes because $h>0$. Thus $C$ is Hermitian positive semidefinite, $C_{jj}=1$, and
+
+$$
+\operatorname{Tr}C=M,\qquad
+\mathcal S_h=\operatorname{Tr}(C^2)
+ =\sum_{j,k=1}^M\frac{4h^2}{(\lambda_j-\lambda_k)^2+4h^2}.
+$$
+
+This is $\operatorname{Tr}(C^2)$, not $(\operatorname{Tr}C)^2$. The matrix equality follows by multiplication using $C_{kj}=\overline{C_{jk}}$; the integral equality reduces to
+
+$$
+\int_{\mathbb R}
+\frac{h^2}{(t-a)^2+h^2}\frac{h^2}{(t-b)^2+h^2}\,dt
+=\frac{2\pi h^3}{(a-b)^2+4h^2}.
+$$
+
+To avoid a Fourier normalization convention, put $x=t-a$, $d=a-b\ne0$, $\beta=h^4/(d^2+4h^2)$ and $\alpha=-2\beta/d$. Expansion over a common denominator gives
+
+$$
+\frac{h^4}{(x^2+h^2)((x+d)^2+h^2)}
+=\alpha\left(\frac{x}{x^2+h^2}-\frac{x+d}{(x+d)^2+h^2}\right)
+ +\beta\left(\frac1{x^2+h^2}+\frac1{(x+d)^2+h^2}\right).
+$$
+
+The first bracket, integrated as a whole, has primitive $\tfrac12\log[(x^2+h^2)/((x+d)^2+h^2)]$, with limit zero at both ends; its two terms need not be separately absolutely integrable. The two terms in the second bracket each integrate to $\pi/h$. When $d=0$, substitution $x=h\tan\theta$ gives $\int_{\mathbb R}h^4/(x^2+h^2)^2\,dx=\pi h/2$, agreeing with the same formula. Expanding the finite square and summing proves the energy identity, including all repeated terms.
+
+**A strict, sharp integer threshold.** Group the distinct positions $\gamma_\ell$ with positive integer multiplicities $m_\ell$. Then $M=\sum_\ell m_\ell$ and
+
+$$
+\mathcal S_h\ge\sum_\ell m_\ell^2,\qquad
+\mathcal S_h<M+2\ \Longrightarrow\ \lambda_1,\ldots,\lambda_M
+\text{ are distinct}.
+$$
+
+If any multiplicity is at least two, then $\sum_\ell m_\ell^2-M=\sum_\ell m_\ell(m_\ell-1)\ge2$; equivalently, one repeated pair contributes two ordered off-diagonal terms equal to one. Conversely, if the positions are distinct, put $Q=\sum_{j<k}(\lambda_j-\lambda_k)^{-2}$. Finite summation gives
+
+$$
+0\le\mathcal S_h-M\le8h^2Q.
+$$
+
+Thus the finite target is simple if and only if some scale $h>0$ gives $\mathcal S_h<M+2$. For $M\ge2$, $4h^2Q<1$ suffices; for $M=1$, always $\mathcal S_h=1$. The constant two cannot be increased: one double position and otherwise simple positions have energy tending to $M+2$ as $h\downarrow0$. Strictness is essential too: for $M=2$ with coincident occurrences, $\mathcal S_h=4=M+2$ at every scale.
+
+If $M\ge2$ and a certified upper bound satisfies $\mathcal S_h\le B<M+2$, put $e=B-M$. All off-diagonal terms are positive, so $0<e<2$. Retaining the two ordered terms for each pair and rearranging gives
+
+$$
+\frac{8h^2}{(\lambda_j-\lambda_k)^2+4h^2}\le e,
+\qquad
+(\lambda_j-\lambda_k)^2\ge4h^2\left(\frac2e-1\right)>0
+\quad(j\ne k).
+$$
+
+Equality holds when $M=2$ and $B=\mathcal S_h$, so the gap bound is sharp as well. The energy carries no representation labels and cannot recover the factor identities lost by ordinary traces in C.4.
+
+**A window certificate retaining all exterior contributions.** Return to the full product above and its complete reading $P_h$. Select finitely many zeros with their complete multiplicities, totaling $M$ occurrences, all lying in $[u+R,v-R]$, where $I=[u,v]$ and $R>0$. Here $M$ must be the true occurrence count, not the number of distinct positions; additional unselected zeros inside $I$ are allowed. Positivity gives $0\le P_h^{\mathrm{tar}}\le P_h$. At $t=v+s$, $s\ge0$, we have $P_h^{\mathrm{tar}}(t)\le Mh^2/(R+s)^2$, and likewise on the left. Integrating $(R+s)^{-4}$ gives
+
+$$
+\begin{aligned}
+\frac2{\pi h}\int_{\mathbb R\setminus I}(P_h^{\mathrm{tar}})^2
+ &\le\frac{4M^2h^3}{3\pi R^3},\\
+\mathcal S_h&\le B_h:=\frac2{\pi h}\int_I P_h(t)^2\,dt
+                  +\frac{4M^2h^3}{3\pi R^3}.
+\end{aligned}
+$$
+
+Thus $B_h<M+2$ certifies simplicity of the selected zeros and yields the preceding gap bound. Exterior contributions stay in $P_h$ as nonnegative terms; they need not be subtracted. Directly enclosing the full function ratio includes them, whereas evaluation through a truncated zero sum still requires a complete upper tail bound. The leakage correction is essential: for $F(z)=z^2$, $h=1$ and $I=[-1/10,1/10]$, we have $P_h(t)=2/(1+t^2)\le2$. The normalized integral over the window alone is at most $8/(5\pi)<4=M+2$, although the true full-line energy is exactly four. The count cannot be inflated either: misreporting $M=3$ would let the same double zero pass the false threshold five.
+
+Partition $I$ into finitely many panels $J_k$ of lengths $\ell_k$. If whole-panel enclosures give $0\le P_h(t)\le U_k$ and a rational $0<\pi_-<\pi$ is chosen, use the following upper bound. When $h,R,\ell_k,U_k$ are rational too, its evaluation uses only rational arithmetic:
+
+$$
+B_{\mathrm{cert}}
+ =\frac2{\pi_-h}\sum_k\ell_kU_k^2
+    +\frac{4M^2h^3}{3\pi_-R^3}.
+$$
+
+Test $B_{\mathrm{cert}}<M+2$. Point samples alone do not provide panel bounds. Specifically, suppose the entire panel at $z=t+ih$ satisfies $|F-\widehat F|\le\eta_0$, $|F'-\widehat F'|\le\eta_1$, $|\widehat F|\ge b>\eta_0$ and $|\widehat F'|\le D$. The preceding ratio-subtraction argument gives uniformly
+
+$$
+\left|\frac{F'}F-\frac{\widehat F'}{\widehat F}\right|
+\le\delta:=\frac{\eta_1}{b-\eta_0}
+       +\frac{D\eta_0}{b(b-\eta_0)}.
+$$
+
+If $u_k$ bounds $-h\operatorname{Im}(\widehat F'/\widehat F)$ on the whole panel, take $U_k=u_k+h\delta$ and require $U_k\ge0$. This retains the positive denominator margin, both value and derivative errors, and all exterior contributions; it supplies no actual $\Xi$ enclosure.
+
+There is also an existence converse on a fixed window. For this converse only, additionally suppose the target comprises every zero in $I$, the endpoints are not zeros and the target is simple. Local finiteness and inverse-square summability give
+
+$$
+\begin{aligned}
+C_I&:=2a+\sum_{\gamma\notin I}
+ \frac{m_\gamma}{\operatorname{dist}(\gamma,I)^2}<\infty,\\
+0\le P_h-P_h^{\mathrm{tar}}&\le C_Ih^2\quad\text{on }I,
+&\int_I P_h^{\mathrm{tar}}&\le\pi Mh,\\
+B_h&\le\mathcal S_h+4C_IMh^2
+ +\frac{2|I|C_I^2}{\pi}h^3
+ +\frac{4M^2h^3}{3\pi R^3}.
+\end{aligned}
+$$
+
+The finitely many nearby exterior zeros have positive distance from $I$; sufficiently far distances are at least $|\gamma|/2$, proving finiteness of $C_I$. Squaring $P_h\le P_h^{\mathrm{tar}}+C_Ih^2$, integrating the cross term and retaining leakage proves the last bound. Since $\mathcal S_h\to M$, its right side tends to $M$ too, so sufficiently small $h$ makes the ideal certificate pass. At fixed $h$, continuity allows upper panel sums to approach the integral; errors must be refined accordingly, with $\pi_-\uparrow\pi$ as well. A fixed $\pi_-=3$ has limiting inflation factor $\pi/3$ and need not pass for arbitrarily large $M$. The sufficient certificate permits additional zeros in the window, while the existence converse requires the target to be complete. For an infinite zero set, localize before integrating; no finite full-line energy is assigned here to the infinite $\Xi$ zero set. Real-zero location supplies no actual energy margin, so zero simplicity remains a separate arithmetic open problem.
+
 **The fixed-resolution global obstruction.** Let $N(T)$ count zeros in $(0,T]$ with multiplicity, and fix $h,L>0$. Each zero contributes integral $2h\arctan L$ on its own radius-$Lh$ neighborhood, using the antiderivative $h\arctan((x-\gamma)/h)$. All these neighborhoods lie in $[-Lh,T+Lh]$. Integrate only this finite zero sum and compare with the nonnegative complete reading to obtain
 
 $$
