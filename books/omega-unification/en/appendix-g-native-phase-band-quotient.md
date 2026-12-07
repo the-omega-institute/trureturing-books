@@ -391,3 +391,114 @@ largest-vector argument. For the smaller box, output zero when
 the error scale exceeds $d$. The lower bound follows by
 restricting the allowed normal magnitudes under both hypotheses
 to the same fixed value in $(0,1/2]$.
+
+## Realization of compactified spectral limits
+
+For every probability measure $\eta$ on $[0,\infty]$ and every
+list of positive target limits $y_i$, including repeats, there
+is one fixed positive discrete spectrum $\mu$ of infinite mass
+with $\int(1+x)^{-1}\,d\mu(x)<\infty$, scales $X_n\to\infty$,
+and distinct target atoms at each scale with $x_i/X_n\to y_i$,
+such that $\pi_{X_n}\Rightarrow\eta$. The same weak limit holds
+for $\vartheta_{X_n}$.
+
+Choose $L_n\to\infty$ of at most linear growth, with $L_n>1$
+large enough that the target limits are interior to
+$[L_n^{-1},L_n]$. In the compactification coordinate
+$t=(1+u)^{-1}$, clip to the image of this interval and then
+replace the law by a finite positive approximation with mesh
+at most $1/n$. This gives finite probabilities converging
+weakly to $\eta$. Mix in a mass $1/(n+1)$ evenly distributed
+on $k$ distinct points $y_{i,n}\to y_i$ in the same interval.
+Combine coincident atoms in the resulting finite probability
+$\eta_n=\sum_j w_{n,j}\delta_{u_{n,j}}$, keeping every target
+point represented with positive mass.
+
+Let $A_n=2^{-2^n}$. After the first $n-1$ blocks have been placed,
+choose $X_n$ large enough that the interval
+$[X_n/L_n,X_nL_n]$ lies above every previous position, that
+$X_n/L_n\ge n$, that $A_nX_n\ge 2^n$, and that
+$\sum_{m<n}\mu_m((0,\infty))/X_n\le A_n/n$. Put
+$$
+ \mu_n=\sum_j A_nX_n(1+u_{n,j})w_{n,j}\delta_{X_nu_{n,j}},
+ \qquad \mu=\sum_n\mu_n.
+$$
+The block mass is at least $A_nX_n$, so the total mass is
+infinite. Its weighted mass is at most $A_n(1+L_n)$ by using
+$1+x\ge x$, hence the required weighted mass is finite. Blocks
+escape to infinity, so the spectrum is locally finite and
+discrete. At $X_n$ the current block contributes exactly $A_n$
+to $S(X_n)$ and precisely $A_n\eta_n$ to the unnormalized scaled
+resolvent law. Earlier contributions have total mass at most
+$A_n/n$. Later contributions are at most
+$\sum_{m>n}A_m(1+L_m)=o(A_n)$ by the same weighted estimate.
+Thus the normalized law differs from $\eta_n$ in total
+variation by $o(1)$, and it converges weakly to $\eta$.
+
+Finally $\pi_{X_n}-\vartheta_{X_n}$ is positive and its total
+mass is $v(X_n)\to0$. This follows either from the general
+large-scale estimate or by bounding $u_x^2$ uniformly by
+$O(L_n/X_n)$ on the current block and bounding all other mass
+by $o(1)$. Hence the weak limits agree. The construction
+realizes a prescribed limiting law along a subsequence of a
+fixed spectrum, with freely specified finite positive target
+limits.
+
+## Exact finite-scale compatibility for an admissible spectrum
+
+Fix $X>0$, distinct positive target positions $y_i$, and $n$
+distinct prescribed positive normalized widths $r_j$. The
+known-column values $H_X(r_j)$ cannot fit a polynomial of degree
+at most $k-1$ for any admissible infinite-mass spectrum when
+$n\ge 2k+1$. For every $n\le 2k$ and set of widths, there exists
+one admissible positive discrete infinite-mass spectrum containing
+the $k$ target atoms $x_i=Xy_i$ for which the values do fit.
+The spectrum is chosen for the declared finite-scale widths.
+This is a test of the given nuisance column against polynomials.
+
+The upper implication uses the positive certificate with distinct
+targets. The normalized measure $\vartheta_X$ has positive mass
+outside the target set, since removing finitely many atoms and
+the unique point $x=1/4$ cannot exhaust its infinite-mass input.
+For $n\le k$ any values have a polynomial interpolant.
+
+Suppose $k<n\le2k$, put $m=n-k-1$ and
+$D(u)=\prod_{j=1}^n(u+r_j)$. The annihilators of polynomial
+reading vectors have kernels described by numerator polynomials
+of degree at most $m$. Thus to force the reading vector into
+the polynomial space, it suffices to annihilate the $m+1$
+bounded test functions
+$$
+ \psi_\ell(u)=\frac{(1+u)Q(-u)u^\ell}{D(u)},\qquad 0\le\ell\le m .
+$$
+Choose $k+1$ positive interleaved points $b_i$ as in the
+arbitrary-law lower bound, also avoiding $1/(4X)$. The positive
+weights from that proof satisfy $\sum_i p_i\psi_\ell(b_i)=0$
+for all $\ell\le m$, since $m\le k-1$. The matrix
+$A_{\ell i}=\psi_\ell(b_i)$ has full row rank. It is a
+rectangular Vandermonde matrix scaled by nonzero column
+factors. In particular there is a fixed right inverse.
+
+Choose a geometric sequence $u_j\to\infty$ beyond the
+interleaved points, targets, and $1/(4X)$, and add to the
+unnormalized transform measure the tail
+$\nu_\varepsilon=\varepsilon\sum_j(1+u_j)^{-1}\delta_{u_j}$.
+Its moment vector against the $\psi_\ell$ is $O(\varepsilon)$.
+Use the right inverse to adjust the vector of weights $p_i$
+by $O(\varepsilon)$ so that the tail and adjusted interleaved
+masses have exactly zero moment vector. For sufficiently small
+positive $\varepsilon$, all adjusted weights remain positive.
+
+Convert this unnormalized transform measure to the input
+spectrum at $x=Xu$ by multiplying each weight at $u$ by
+$X(1+u)/(1-u_{Xu}^2)$. This is legitimate on the chosen support.
+The converted tail has mass comparable to $\varepsilon X$ at
+each $u_j$, so it has infinite total mass and finite integral
+against $(1+x)^{-1}$. Finally add a positive original-spectrum
+mass at each $x_i$. Their transform masses make zero
+contribution to every test function because $Q(-y_i)=0$.
+If an $x_i$ is $1/4$, its transform mass is zero, and the
+same assertion holds. The normalization by $S(X)$ is a
+common positive factor. Thus all the required annihilator
+equations hold for the resulting physical $\vartheta_X$,
+giving exact polynomial compatibility at these widths.
