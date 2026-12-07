@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "802e5c6b68d1e8775545fc75e6cb6f75fa511657",
-  "pinned_at": "2026-12-07T09:12:25Z",
+  "commit": "7f78910138c279bdcc64427a034f26d931b3ace5",
+  "pinned_at": "2026-12-07T09:51:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19754,6 +19754,19 @@
       "statement_id": "sha256:28e7c307705f773ee3317d785e10e7e2733d0bbb9ebf71ba465f8e88c0a6021b",
       "line": 270,
       "signature": "theorem minimum_bell_weight_negativity (P R : StdSimplex ℝ (Fin 4)) : let negativity (m : JointTable)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingUnequalCuts.exists_coupling_iff_cuts": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingUnequalCuts",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingUnequalCuts.exists_coupling_iff_cuts",
+      "kind": "theorem",
+      "statement_id": "sha256:4b080ecfc2235c6c7f5d8af5ae6d8fd9f250f4739e68f9e190f7d7fae012abb8",
+      "line": 938,
+      "signature": "theorem exists_coupling_iff_cuts (P R Q : StdSimplex ℝ (Fin 4)) : (∃ m, HasMarginals P.weights R.weights m ∧ ∀ k, xorWeight m k = Q.weights k) ↔ ∀ k : Fin 4, k ≠ 0 → let s",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
