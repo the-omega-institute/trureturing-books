@@ -324,7 +324,7 @@ $$
 \mathfrak R_X(R,\theta,d,\xi)
 \asymp d\min\left\{1,\frac{\sqrt{W_R\xi/s_\theta}}{B_X}\right\}.
 $$
-常数只依赖 $K,\kappa,k,c,C$ 和固定谱，对目标间距、平面几何、合法 $d>0$ 及 $\xi\ge0$ 一致。对每个有限尺度的互异目标都有 $W_R>0$。当 $k=1$ 时 $W_R=H_X(r_1)\asymp1$，故恢复原来的单宽度平方根量级。一般的自适应策略使用 $k$ 个带噪声成对宽度时，最优误差量级仍是开放问题。这里的 $k$ 宽度结论针对预先声明的设计。
+常数只依赖 $K,\kappa,k,c,C$ 和固定谱，对目标间距、平面几何、合法 $d>0$ 及 $\xi\ge0$ 一致。对每个有限尺度的互异目标都有 $W_R>0$。当 $k=1$ 时 $W_R=H_X(r_1)\asymp1$，故恢复原来的单宽度平方根量级。一般的自适应策略使用 $k$ 个带噪声成对宽度时，完整的最优误差量级仍是开放问题。下面的聚并 zeta 奇偶性分析给出若干自适应尖锐范围，这里的 $k$ 宽度公式针对预先声明的设计。
 
 使用 $k+1$ 个固定的成对宽度时，误差至多为 $C d\min(1,\xi/(s_\theta B_X\beta_X))$。当 $\beta_X$ 有正下界时，包括上文的合并 zeta 谱簇，最优误差量级为
 $$
@@ -417,7 +417,16 @@ $$
 \inf_R\mathfrak R_X(R,\theta,d,\xi)
 \asymp d\min\left\{1,\frac{\sqrt{\Delta_w\xi/s_\theta}}{B_X}\right\}.
 $$
-两式的最优阶都由一组保持固定正分离的设计达到，下界覆盖全部互异设计。每个有限尺度的 $W_R$ 和 $\Delta_w$ 都严格为正。偶数 $k$ 在跨过 $1$ 的带或只接触 $1$ 的端点带上，自适应最优误差量级仍是开放问题。
+两式的最优阶都由一组保持固定正分离的设计达到，下界覆盖全部互异设计。每个有限尺度的 $W_R$ 和 $\Delta_w$ 都严格为正。在偶数 $k\ge2$ 且 $1\in\operatorname{int}K$ 时，记 $B=B_X$、$\Delta=\Delta_w$、$E=\xi/s_\theta$，并记 $\mathfrak R_X^{\mathrm{ad}}$ 为至多 $k$ 次确定性自适应成对查询的极小极大误差。存在只依赖固定模型常数的 $c_0>0$，使
+$$
+\mathfrak R_X^{\mathrm{ad}}\asymp\frac{d\sqrt{\Delta E}}{B}
+\quad\text{当 }0<E\le c_0\Delta B^2.
+$$
+在 $E=0$ 时可精确恢复。所有 $E\ge0$ 还满足单调下界
+$$
+\mathfrak R_X^{\mathrm{ad}}\gtrsim d\max\left\{\min\left(\Delta,\frac{\sqrt{\Delta E}}B\right),\min\left(1,\frac EB\right)\right\}.
+$$
+因此固定模型常数下，低噪声范围尖锐，$E\ge C_0 B$ 时已有 $\Theta(d)$ 的饱和量级。中间噪声范围及偶数 $k$ 的带只在端点接触 $1$ 时的自适应尖锐量级仍是开放问题。
 
 这些恢复结论和下面的积分恒等式是书面证明。实际 zeta 谱的输入沿用前文的[实轴预解式渐近式](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale)及本页的紧化 Stieltjes 极限。书中冻结的经典 RH [@thm-ou-ch03-imported-rh] 用于将完整非平凡零点谱识别为临界线上的实纵坐标，实轴渐近式和下述奇偶性计算仍需各自的解析论证。
 
@@ -496,6 +505,39 @@ w_i|y_i-y_*|
 \le\frac8{j_0}W_R.
 $$
 以 $y_*$ 为候选中心便得 $\Delta_w\le C W_R$。若 $W_R$ 大于该阈值，$\Delta_w$ 的统一上界给出同一结论。故每个设计都有 $W_R\gtrsim\Delta_w$，而调谐设计达到反向界。有限尺度的全部权重为正，互异目标不能同为一个中心，所以 $\Delta_w>0$。固定设计的双标架下界不使用宽度分离。将 $W_R\gtrsim\Delta_w$ 代入该下界，再用调谐分离设计的上界，就得到所述对全部预先声明设计的尖锐风险。
+
+证明偶数情形的低噪声自适应下界。上面的估计对全部互异组一致给出 $c\Delta\le W_R\le C$，包括宽度趋于碰撞的组，而调谐分离设计给出匹配上界。在选定策略前，取充分小的固定 $c_1>0$ 并固定
+$$
+a=c_1\sqrt{E/\Delta},\qquad t=c_1\sqrt{\Delta E},\qquad q=\sqrt{1+a^2},
+$$
+以及满足 $\|P_\ell e\|\le s_\theta$ 的最弱单位方向 $e$ 和单位向量 $f\perp e$。现在固定任意至多 $k$ 次的确定性策略。第 $k$ 次查询前，每次查询 $r$ 都返回 $qH_X(r)e$ 的两个平面投影除以 $M_X(r)$。第 $k$ 次查询发出而尚未回答时，或策略提前停止时，令 $S$ 为已经回答的互异宽度集，并取
+$$
+\ell(r)=\prod_{u\in S}(r-u).
+$$
+空积为一。把全部已选宽度补成 $k$ 个互异点 $R$，令 $h=I_RH_X$。由于 $|S|\le k-1$，有 $\ell\in\mathcal P_{k-1}$。若在 $j<k$ 次查询后停止，全部已回答宽度都作根，这也包含 $j=0$。由于根在固定正带内、负目标在固定负区间内且某个 $w_i=1$，一致有
+$$
+\mathcal L_X(\ell)=\max_i w_i\prod_{u\in S}(y_i+u)\asymp1,\qquad
+\|\ell\|_{\infty,K}\le C.
+$$
+在整个宽度带上使用同一个实标架，构造
+$$
+p_\pm=\frac{\pm a h+t\ell}{2B},\qquad
+n_\pm=\frac{e\mp a f}{q},\qquad
+m_\pm=\frac{\pm a e+f}{q}.
+$$
+两对标架各自正交且单位化。由 $E\le c_0\Delta B^2$、$W_R\le C$ 和 $\Delta\le C$，取固定常数足够小便有
+$$
+aW_R+t\mathcal L_X(\ell)\le2B,
+$$
+所以 $\mathcal L_X(p_\pm)\le1$，两模型均合法。在每个已选宽度上 $h=H_X$，直接展开给出
+$$
+Y_\pm=qH_Xe+\frac{t\ell}{q}f\pm\frac{at\ell}{q}e.
+$$
+先前回答因 $\ell=0$ 而精确。若发出了第 $k$ 次查询，返回两模型在该宽度的平面读数中点。每个平面在乘因子前的误差至多为 $C s_\theta at=Cc_1^2\xi\le\xi$。若该次重复先前宽度，则 $\ell=0$，返回的仍是先前回答。提前停止时无须补发回答。确定性策略因此在两模型下有同一完整记录。带符号留数公式给出两偏移向量模去共同符号后的距离
+$$
+\frac dB\min\{aW_R,t\mathcal L_X(\ell)\}\gtrsim\frac{d\sqrt{\Delta E}}B.
+$$
+同一记录上的估计至少在一个模型下达到该距离的一半，证明下界。调谐分离设计的上界证明匹配量级，其精确 Gram 恢复给出 $E=0$ 的结论。最后，允许的噪声集合随 $E$ 增大而嵌套。在 $E=c_0\Delta B^2$ 固定低噪声下界，并沿用前面覆盖全带任意自适应查询的线性下界 $d\min(1,E/B)$，便得到所述对所有 $E$ 的单调下界。
 
 当 $k=2$ 时可保留精确的倒数和中点公式。对互异极限宽度 $a,b$，
 $$
