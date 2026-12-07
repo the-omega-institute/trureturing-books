@@ -861,3 +861,41 @@ $$
 将弦距半径略增至 $0.0157888$ 后，交集上的探针依照 $A$ 范数界，距最近点均小于 $\varepsilon=1/20000$。复算验证锐角、体积符号、Gram 标签区分及排除额外二次式的余量，因此该片段的分裂类保持相同。沿用相同的尾界，围绕三个频率中心的归一化一阶绝对矩均小于 $13$，故 $|C_\omega'(u)|\le C_\omega(0)(\omega+13)$。$w$ 和 $D$ 均最多变化 $4\varepsilon$，于是矩阵各复系数的变化不超过 $4\varepsilon C_\omega(0)(1+s(\omega+13))$。由所得的 Frobenius 扰动界，整个片段上的未归一化增益仍超过 $0.025$。
 
 [交点与算术恢复复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2915305dcfd19485a130e92f293b17bfe295c549/experiments/ch39-omega-research/replay/acute-heap-orbit-quadric-intersection.py)
+
+## Gram 总质量和素数幂读数同时有误差时的恢复
+
+固定在已验证交集片段上的探针，保留其已知的 Gram 标签。允许各标签的总概率和三个复数算术读数同时有误差。恢复目标是各有向 Gram 类的概率向量。
+
+取该向量的正交归一坐标 $(u,a,z)$。仅有一个取向的类直接保留其质量 $u$。每个二分取向类取 $a_j=(m_{j,+}+m_{j,-})/\sqrt2$、$z_j=(m_{j,+}-m_{j,-})/\sqrt2$。记 $L$ 为单取向类的算术列实化后组成的矩阵，$M$ 为分裂类的复系数 $|D_j|C_\omega(sw_j)$ 实化后组成的矩阵。给 Gram 总质量权重 $\lambda>0$，完整观测为
+$$
+T(u,a,z)=(\lambda u,\sqrt2\lambda a,Lu+\sqrt2 Mz).
+$$
+同一分裂类的两条路径共有 Gram 标签，体积反号，故其总质量对算术读数的贡献相消。
+
+当 $0<g<\lambda$ 时，$\sigma_{\min}(T)\ge g$ 等价于
+$$
+2M^{\mathsf T}\!\left(I+\frac{LL^{\mathsf T}}{\lambda^2-g^2}\right)^{-1}\!M-g^2I\succeq0.
+$$
+分裂类总质量这一块的增益已是 $\sqrt2\lambda$。对其余坐标，在 $T^{\mathsf T}T-g^2I$ 中取 Schur 补，再用矩阵求逆引理，便把针对全体 Gram 类的比较降为最高六阶矩阵。该判据在完整质量坐标系中成立，因而也适用于两种概率分布之差。
+
+取覆盖所有类的路径列表，把各路径算术列的外积相加，得到 $LL^{\mathsf T}$ 的半正定上界。每个单取向类只取一个代表时，和式恰为 $LL^{\mathsf T}$。由于 Schur 因子的逆反转半正定序，代入路径和即可验证增益下界。复算保留片段内相邻内积有可能为正的路径，并用中心探针处经校准的载频列作为 $V$。三个频率中心的一阶绝对谱矩均小于 $13$，而 $w$ 与体积变化均不超过探针偏移的四倍。由此得到 $V$ 与实际算术矩阵之差的 Frobenius 上界 $E$。取 $\eta=1/100$，则
+$$
+LL^{\mathsf T}\preceq (1+\eta)VV^{\mathsf T}+(1+\eta^{-1})E^2I.
+$$
+以上界 $U$ 形成的 $(I+U/(\lambda^2-g^2))^{-1/2}$ 是压缩映射，因此已验证的分裂矩阵扰动界仍适用。
+
+实际恢复时，记报告的单取向类和分裂类总质量分别为 $b,c$，算术读数为 $y$。令 $J=\sqrt2 M$、$P=(I+LL^{\mathsf T}/\lambda^2)^{-1}$。在加权最小二乘中消去 $u$，得到正规方程
+$$
+J^{\mathsf T}P J\,\widehat z=J^{\mathsf T}P(y-Lb).
+$$
+再取 $\widehat a=c/\sqrt2$、$\widehat u=b+\lambda^{-2}L^{\mathsf T}P(y-Lb-J\widehat z)$。该估计所需的两次矩阵求逆也都不超过六阶。
+
+最近交点处，取 $\lambda=1$ 时，十二个受影响终点的联合最小增益均超过 $0.0086$。在整个已验证交集片段上，取 $\lambda=32$ 时增益均超过 $0.035$。若原始 Gram 总质量和实化后的算术读数的欧氏误差分别为 $\delta_G$ 与 $\delta_A$，则片段上的相应加权最小二乘估计满足
+$$
+\|\widehat m-m\|_2\le \frac{200}{7}\sqrt{32^2\delta_G^2+\delta_A^2}.
+$$
+其中 $m$ 是全体有向类的概率向量。将估计正交投影到概率单纯形仍保持此误差界。在最近点处，单位权证书给出 $(5000/43)\sqrt{\delta_G^2+\delta_A^2}$。
+
+单位权放大还存在下界。在终点 3，复算选取 Gram 标签互异的单取向代表，再在这些类和六个分裂类上构造有理扰动。给每个分裂类的总质量加上同一调整量，使总概率变化恰为零。观测变化与质量变化的比经核验为 $0.0088883047567\ldots<1/112$。可从一个各类质量均为正的分布出发，加减这一方向的充分小倍数。因此概率单纯形上的任何精确逆映射在这里的单位权 Lipschitz 常数都超过 $112$。最近点处，所有受影响终点中的最坏放大倍数由此夹在 $112$ 与 $5000/43$ 之间。
+
+[联合误差与放大倍数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f06a6d5c801323f8de6506dbdf5ffc843ad7a515/experiments/ch39-omega-research/replay/acute-heap-orbit-joint-noise.py)
