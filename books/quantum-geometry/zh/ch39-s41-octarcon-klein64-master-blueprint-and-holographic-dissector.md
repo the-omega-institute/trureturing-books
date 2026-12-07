@@ -550,17 +550,17 @@ $$
 
 把 $(e_0+e_1)/\sqrt2$ 的选胞表与其向前平移一格的表各取一半。第零与第二个标签之间的权重为零，但它们各自与第一个标签都有正权重。母系统单独输出一个密度态时，与这张目标表至少相差多少？用平方 Hellinger 距离 $H^2(p,q)=1-\sum_{ij}\sqrt{p_{ij}q_{ij}}$，可以同时回答这个例子和任意 $64$ 胞目标。
 
-::: {.theorem #thm-klein64-hellinger-readouts title="距离目标最近的物理选胞表" status="written-proof" proof="pf-klein64-hellinger-readouts" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Nearest physical cell distribution" request="https://github.com/the-omega-institute/trureturing-requests/issues/1510"}
+::: {.theorem #thm-klein64-hellinger-readouts title="距离目标最近的物理选胞表" lean="D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/Optimum.hellinger_minimum D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/ThreeLabels.hellinger_minimum_three"}
 给定有序胞上的概率表 $p$，令 $S_{ij}=(\sqrt{p_{ij}}+\sqrt{p_{ji}})/2$。保持 $S$ 的对角元，在每对非对角元上赋予互为共轭的单位相位，所得厄米矩阵记为 $M$。令 $M_+$ 把负特征值替换为零。遍历所有密度态 $Y$，物理读数 $q_{ij}(Y)=|Y_{ij}|^2/\operatorname{tr}(Y^2)$ 的最小平方 Hellinger 距离为 $1-\max_M\|M_+\|_F$，且最小值能取到。若目标全部落在三个母标签上，答案直接是 $1-\|S_+\|_F$。
 :::
 
 ::: {.proof #pf-klein64-hellinger-readouts}
-正比例缩放不影响选胞概率，可先令 $Y\succeq0$ 且 $\|Y\|_F=1$。对给定的 $Y$ 逐对选择相位，$\operatorname{tr}(MY)$ 的最大值恰为 $\sum_{ij}S_{ij}|Y_{ij}|$，即两表的 Hellinger 亲和度。两次最大化都在紧集上进行，可以交换顺序。固定 $M$ 后，$\operatorname{tr}(MY)\le\operatorname{tr}(M_+Y)\le\|M_+\|_F$。取 $Y=M_+/\|M_+\|_F$ 即达等号。因为 $M$ 非零且迹非负，$M_+$ 非零。最后将最优输出归一化为迹一。对角幺正共轭保持谱，可沿非零边的一棵生成森林逐边消去相位。八个标签的完全图至多剩 $28-7=21$ 个相位。
+正比例缩放不影响选胞概率，可先令 $Y\succeq0$ 且 $\|Y\|_F=1$。对给定的 $Y$ 逐对选择相位，$\operatorname{tr}(MY)$ 的最大值恰为 $\sum_{ij}S_{ij}|Y_{ij}|$，即两表的 Hellinger 亲和度。两次最大化都在紧集上进行，可以交换顺序。固定 $M$ 后，$\operatorname{tr}(MY)\le\operatorname{tr}(M_+Y)\le\|M_+\|_F$。取 $Y=M_+/\|M_+\|_F$ 即达等号。因为 $M$ 非零且迹非负，$M_+$ 非零。最后将最优输出归一化为迹一。对角幺正共轭保持谱，可沿非零边的一棵生成森林逐边消去相位。八个标签的完全图至多剩 $28-7=21$ 个相位。 [对角相位规约](lean:D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/PhaseGauge.phase_forest_reduction)
 
-若目标只用三个标签，取 $Y$ 的相应三阶主块，对各项取绝对值得 $C$。一阶与二阶主子式保持非负，行列式中的三项乘积取实部后至多等于其模，所以 $C\succeq0$。其 Frobenius 范数至多为一，故亲和度 $\operatorname{tr}(SC)\le\|S_+\|_F$。一般公式中取所有相位为零即给出反向界，$S_+/\operatorname{tr}(S_+)$ 是一个最近态。四个标签时这一简化会失效。取平面中方向角依次为 $0,\pi/4,\pi/2,3\pi/4$ 的单位向量，其 Gram 矩阵经归一化就是物理态，然而逐项取模后的矩阵有负特征值 $1-\sqrt2$（归一化前）。[相位公式与四标签反例](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427058836)
+若目标只用三个标签，取 $Y$ 的相应三阶主块，对各项取绝对值得 $C$。一阶与二阶主子式保持非负，行列式中的三项乘积取实部后至多等于其模，所以 $C\succeq0$。其 Frobenius 范数至多为一，故亲和度 $\operatorname{tr}(SC)\le\|S_+\|_F$。一般公式中取所有相位为零即给出反向界，$S_+/\operatorname{tr}(S_+)$ 是一个最近态。四个标签时这一简化会失效。取平面中方向角依次为 $0,\pi/4,\pi/2,3\pi/4$ 的单位向量，其 Gram 矩阵经归一化就是物理态，然而逐项取模后的矩阵有负特征值 $1-\sqrt2$（归一化前）。[相位公式与四标签反例](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427058836) [四标签反例的 Lean 证明](lean:D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/FourLabels.result)
 :::
 
-开头的平移例中，$S$ 的三行依次是 $(1,1,0),(1,\sqrt2,1),(0,1,1)$，公因子为 $1/(2\sqrt2)$。其唯一负特征值为 $\lambda=(1+\sqrt2-\sqrt{11-2\sqrt2})/(4\sqrt2)$。最近态的平方 Hellinger 距离恰为 $1-\sqrt{1-\lambda^2}\approx0.00309034$。总变差距离至少为此值。这个下界只用了一个输入，在成功概率任意小但为正时也成立。[单输入探针的精确误差](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427005118)
+开头的平移例中，$S$ 的三行依次是 $(1,1,0),(1,\sqrt2,1),(0,1,1)$，公因子为 $1/(2\sqrt2)$。其唯一负特征值为 $\lambda=(1+\sqrt2-\sqrt{11-2\sqrt2})/(4\sqrt2)$。最近态的平方 Hellinger 距离恰为 $1-\sqrt{1-\lambda^2}\approx0.00309034$。总变差距离至少为此值。这个下界只用了一个输入，在成功概率任意小但为正时也成立。[单输入探针的精确误差](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427005118) [相邻平移混合的精确距离](lean:D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/AdjacentShift.adjacent_pair_shift_minimum)
 
 **当辅助维数可以任意增大时，哪些读数可以逼近？** 把八个母标签记为 $(i,+),(i,-)$，其中 $1\le i\le4$。用一个数 $1/3\le x\le1/2$ 指定一条曲线。置 $u=x(4x-1)/3$，令 $16p(x)$ 的四个二阶对角块均为 $\operatorname{diag}(x,1-x)$，其余十二个二阶块的两行均为 $(u,x-u),(x-u,1-2x+u)$。例如 $x=1/3$ 和 $x=3/8$ 都能精确实现，它们之间的 $x=7/20$ 则与全部有限维读数保持正距离。
 
