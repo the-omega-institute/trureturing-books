@@ -428,7 +428,7 @@ $$
  (-3+4i)/5,\;(-3-4i)/5,\;(-4+3i)/5,\;(-4-3i)/5 .
 $$
 
-::: {.proposition #prop-ou-nested-phase-address title="同一条射线的十相位读数恰需四位角地址" status="written-proof" proof="pf-ou-nested-phase-address" source="Issue #6142, comment 7435802996" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1594"}
+::: {.proposition #prop-ou-nested-phase-address title="同一条射线的十相位读数恰需四位角地址" lean="D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.planar_reader_optimal_depth,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AreaReader.planar_reader_central_refinement,D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/FiniteReader.four_digit_reader"}
 在上述平面面积律下，确定性前缀读数器要以重数 $(358,288,204,204,300,300,225,225,100,100)$ 除以 $2304$ 的概率输出各相位，最小的最坏读数深度为四。任何至多读四位的解码器都必须在前缀 $333$ 内作进一步区分。两个概率为 $25/256$ 的输出各自包含 $333$ 的奇数个第四层子胞。子胞边界可以按任意固定规则归属。
 :::
 

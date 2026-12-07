@@ -373,12 +373,11 @@ Also $E/B=gB/\delta^2=O(g)\to0$, so the selected radius is in the small-noise pa
 
 In the same two-target, common orthonormal frame model and legal radius-$d$ box, the inward finite-scale displacement also yields a noise window with matching upper and lower bounds. Fix a positive width band $K$ with endpoint $1$, and suppose the actual local minimum of $G_X$ lies inside the band at distance $\delta>0$ from the endpoint. Assume
 $$
-\delta\longrightarrow0,\qquad \frac g\delta\longrightarrow0,\qquad
-\frac B{\delta^3}\longrightarrow0.
+\delta\longrightarrow0,\qquad \frac g\delta\longrightarrow0.
 $$
 Let $X$, $B=B_X$ and $E=\xi/s_\theta$ be known. On the closed interval
 $$
-E_-:=\frac{gB^2}{\delta^3}\le E\le
+E_-:=gB^2\le E\le
 E_+:=\min\left\{B,\frac{B^2}{g^2},g\sqrt B\,\delta^{3/2}\right\},
 $$
 the minimax error with at most two deterministic adaptive paired queries satisfies
@@ -386,42 +385,70 @@ $$
 \mathfrak R_X^{\mathrm{ad},2}(E)
 \asymp d\left(\frac{g^2E}{B^2}\right)^{1/3}.
 $$
-This is a written derivation. The comparison constants depend only on the fixed band and spectrum. Once $X$ is sufficiently large and $\delta$, $g/\delta$ and $B/\delta^3$ are below sufficiently small fixed constants, they are uniform over the entire closed window, admissible $d$ and $0<\theta\le\pi/2$. The window is eventually nonempty, with $E_-/E_+\to0$, because the ratios of $E_-$ to the three candidate upper endpoints in $E_+$ are respectively
+This is a written derivation. The comparison constants depend only on the fixed band and spectrum. Once $X$ is sufficiently large and $\delta$ and $g/\delta$ are below sufficiently small fixed constants, they are uniform over the entire closed window, admissible $d$ and $0<\theta\le\pi/2$. Exact midpoint tuning in the [endpoint design proof](#ou-native-two-width-endpoint-optimum) gives $W_R\asymp g$, so the physical legality comparison gives $B/g\lesssim X^{-1/2}$. Thus
 $$
-\frac{E_-}{B}=\frac g\delta\frac B{\delta^2},\qquad
-\frac{E_-}{B^2/g^2}=\left(\frac g\delta\right)^3,\qquad
+\frac B\delta=\frac Bg\frac g\delta\lesssim X^{-1/2}\frac g\delta\longrightarrow0.
+$$
+The window is eventually nonempty, with $E_-/E_+\to0$, because the ratios of $E_-$ to the three candidate upper endpoints in $E_+$ are respectively
+$$
+\frac{E_-}{B}=gB,\qquad
+\frac{E_-}{B^2/g^2}=g^3,\qquad
 \frac{E_-}{g\sqrt B\,\delta^{3/2}}
-=\left(\frac B{\delta^3}\right)^{3/2},
+=\left(\frac B\delta\right)^{3/2},
 $$
 and all tend to zero. Since $E\le B^2/g^2$, the displayed cube-root order is at most $d$.
 
-**Upper bound.** Use the [preceding pilot and width-tuning construction](#ou-native-two-width-endpoint-adaptive), with first width $1$ and second width whose distance from $1$ is $\asymp\delta$. At the actual target with $w_*=1$, the attainable values of $h(-y_*)$ contain $[-\varepsilon\delta,\varepsilon\delta]$ for a fixed $\varepsilon>0$. Midpoint tuning gives $h(-m_X)=0$ and $W_R\asymp g$. With that construction's $\ell$ and pilot $A$, write every legal fit compatible with the record as $q=2Bp=ch+t\ell$. We have
+**Upper bound.** Keep the first width at $1$ and write $\Phi_X(s)=G_X(1+\sigma s)$. Choose a sufficiently small fixed $s_0>0$ inside the band so that $0<c_0\le\Phi_X''\le C_0$ uniformly on $[0,s_0]$. Since $\Phi_X'(\delta)=0$,
 $$
-\mathcal L_X(\ell)\asymp\delta^{-1},\qquad
-\operatorname{sgn}\ell(-y_*)=-\sigma,\qquad
+\Phi_X(\delta)-\Phi_X(0)\le-\frac{c_0}2\delta^2,\qquad
+\Phi_X(s_0)-\Phi_X(0)\ge-C_0\delta s_0+\frac{c_0}2s_0^2
+\ge\frac{c_0}4s_0^2
+$$
+for sufficiently large $X$. Vary the second width $r_2=1+\sigma s$ over $\delta\le s\le s_0$ and put $h_s=I_{\{1,r_2\}}H_X$. The Lagrange identity gives
+$$
+h_s(-m_X)=\frac{(1+m_X)(r_2+m_X)}{r_2-1}
+\bigl[\Phi_X(0)-\Phi_X(s)\bigr].
+$$
+Hence there are fixed $c_1,c_2>0$ such that
+$$
+\sigma h_\delta(-m_X)\ge c_1\delta,\qquad
+-\sigma h_{s_0}(-m_X)\ge c_2.
+$$
+At the actual target with $w_*=1$, the affine derivative bound gives $h_s(-y_*)=h_s(-m_X)+O(g)$ uniformly over the entire $s$ interval. Since $g=o(\delta)$, the range of the continuous function $s\mapsto h_s(-y_*)$ contains the fixed interval
+$$
+\{-\sigma u:0\le u\le c_2/2\}.
+$$
+All these widths have distance from $1$ at least $\delta$. The [preceding exact midpoint choice](#ou-native-two-width-endpoint-adaptive) remains available at distance $\asymp\delta$, with $h(-m_X)=0$ and $W_R\asymp g$. For the selected width put $h=h_s$ and
+$$
+\ell(r)=H_X(r_2)\frac{r-1}{r_2-1}.
+$$
+Then $\mathcal L_X(\ell)\le C/\delta$, and $\ell(-y_i)$ has sign $-\sigma$.
+
+Use the preceding normalized pilot vector and pilot $A$, and write every legal fit compatible with the record as $q=2Bp=ch+t\ell$. The normalized pilot vector is $n+cm$, and the difference of the two normalized vectors is $tm$, each recovered with error $O(E)$. Thus fits with different common frames also satisfy
+$$
 |A^2-c^2|\le CE,\qquad \bigl||t|-|t'|\bigr|\le CE.
 $$
-These bounds also compare fits with different common frames: the normalized pilot vector is $n+cm$, and the difference of the two normalized vectors is $tm$, each recovered with error $O(E)$. Legality and the tuned design's physical comparison give $\|q\|_{\infty,K}\lesssim B/g\lesssim X^{-1/2}$, so the means used in the squared-norm estimate are uniformly bounded.
+Here legality and the tuned design's physical comparison give $\|q\|_{\infty,K}\lesssim B/g\lesssim X^{-1/2}$, so the means used in the squared-norm estimate are uniformly bounded.
 
-For a sufficiently large fixed $C_0$, put
+For a sufficiently large fixed $C_1$, put
 $$
-T=C_0(BE/g)^{1/3}\ge C_0\max\{B/\delta,\sqrt E\}.
+T=C_1(BE/g)^{1/3}\ge C_1\max\{B,\sqrt E\}.
 $$
-The last inequality follows from $E\ge E_-$ and $E\le B^2/g^2$, respectively. If $A\le T$, tune at the midpoint and orient every fit so that $t\ge0$, including $t=0$. Then $|c|,|c'|\lesssim T$ and
+The last inequality follows from $E\ge gB^2$ and $E\le B^2/g^2$, respectively. If $A\le T$, tune at the midpoint and orient every fit so that $t\ge0$, including $t=0$. Then $|c|,|c'|\lesssim T$ and
 $$
 \mathcal L_X(q-q')\lesssim gT+E/\delta.
 $$
 If $A>T$, orient every fit so that $c>0$. The pilot bound gives $c/A\in[1/2,2]$ and $|c-c'|\lesssim E/A$. Choose the second width so that
 $$
-h(-y_*)=\sigma\kappa B/A,\qquad \kappa\ge8.
+h(-y_*)=-\sigma\kappa B/A,\qquad \kappa\ge8.
 $$
-Since $B/A<\delta/C_0$, a sufficiently large fixed $C_0$ makes this choice attainable in the tuning range. Now $ch(-y_*)$ has sign $\sigma$ and magnitude at least $\kappa B/2>2B$, whereas $\ell(-y_*)$ has sign $-\sigma$. The common legal constraint $|q(-y_*)|\le2B$ forces $t>0$ in every fit. Thus $|t-t'|\lesssim E$ in the same orientation. The affine derivative bound also gives $W_R\lesssim B/A+g$, so
+Since $B/A<1/C_1$, take a sufficiently large fixed $C_1$ with $\kappa/C_1<c_2/2$ to make this choice attainable in the fixed tuning interval. Now $ch(-y_*)$ and $\ell(-y_*)$ both have sign $-\sigma$, and the former has magnitude at least $\kappa B/2>2B$. The common legal constraint $|q(-y_*)|\le2B$ forces $t<0$ in every fit. Thus $|t-t'|\lesssim E$ in the same orientation. The affine derivative bound also gives $W_R\lesssim B/A+g$, so
 $$
 \mathcal L_X(q-q')\lesssim
 \frac E\delta+\frac{BE}{A^2}+\frac{gE}{A}
 \lesssim\frac E\delta+gT.
 $$
-Here $BE/T^2=gT/C_0^3$ and $E/T\le T$. The final window constraint gives exactly
+Here $BE/T^2=gT/C_1^3$ and $E/T\le T$. The final window constraint gives exactly
 $$
 E\le g\sqrt B\,\delta^{3/2}
 \quad\Longrightarrow\quad
@@ -429,9 +456,9 @@ E\le g\sqrt B\,\delta^{3/2}
 $$
 Both cases therefore have fit diameter $O(g(BE/g)^{1/3})$. The true model is compatible, so a legal fit can be selected. The signed residue formula multiplies this diameter by $d/(2B)$, giving the stated upper bound modulo one common sign, including both window endpoints.
 
-**Transfer of the lower bound.** Use the cubic lower witness in ["Sharp recovery of two coalescing targets at every noise radius"](appendix-g-native-phase-band-quotient.md#sharp-recovery-of-two-coalescing-targets-at-every-noise-radius), checking its inputs individually. The [arbitrary-separation proof](#ou-native-two-width-proof) establishes on this endpoint band that $w_i\asymp1$ and $\max_iw_i=1$; that $H_X,M_X$ are uniformly positive and bounded; and that every distinct pair has uniformly bounded affine coefficients and derivatives of $h_R$, with $cg\le W_R\le C$ and no minimum width separation. The exact finite-scale tuning $h_R(-m_X)=0$ in the [endpoint design proof](#ou-native-two-width-endpoint-optimum) gives $W_R\asymp g$. Combining it with the physical legality bound yields $B/g\lesssim X^{-1/2}=o(1)$. The band is compact positive and contains at least two distinct widths. These are the band properties used by that cubic lower witness; its proof uses neither interiority of $1$ nor widths on opposite sides of $1$. Since eventually $\delta<1$, the present window lies in its noise range:
+**Transfer of the lower bound.** Use the cubic lower witness in ["Sharp recovery of two coalescing targets at every noise radius"](appendix-g-native-phase-band-quotient.md#sharp-recovery-of-two-coalescing-targets-at-every-noise-radius), checking its inputs individually. The [arbitrary-separation proof](#ou-native-two-width-proof) establishes on this endpoint band that $w_i\asymp1$ and $\max_iw_i=1$; that $H_X,M_X$ are uniformly positive and bounded; and that every distinct pair has uniformly bounded affine coefficients and derivatives of $h_R$, with $cg\le W_R\le C$ and no minimum width separation. The exact finite-scale tuning $h_R(-m_X)=0$ in the [endpoint design proof](#ou-native-two-width-endpoint-optimum) gives $W_R\asymp g$. Combining it with the physical legality bound yields $B/g\lesssim X^{-1/2}=o(1)$. The band is compact positive and contains at least two distinct widths. These are the band properties used by that cubic lower witness; its proof uses neither interiority of $1$ nor widths on opposite sides of $1$. The present window lies in its noise range:
 $$
-gB^2\le E_-\le E\le E_+\le\min\{B,B^2/g^2\}.
+gB^2=E_-\le E\le E_+\le\min\{B,B^2/g^2\}.
 $$
 
 To make the adaptive transfer explicit, choose sufficiently small fixed $\alpha,\eta>0$ and put
@@ -466,9 +493,30 @@ $$
 \asymp d\left(\frac{g^2E}{B^2}\right)^{1/3}.
 $$
 
-**Midpoint scale for actual zeta targets.** In the fixed left band $K=[r_-,1]$, take $X=(x_1+x_2)/2$. Along every actual coalescing target sequence with $g\log X\to0$, the [twice differentiated correction](#ou-native-two-width-zeta-shift) gives $\delta\sim4/\log X$, hence $\delta\to0$ and $g/\delta\to0$. The tuned physical comparison further gives
+**Midpoint scale for actual zeta targets.** In the fixed left band $K=[r_-,1]$, take $X=(x_1+x_2)/2$. Along every actual coalescing target sequence with $g\log X\to0$, the [twice differentiated correction](#ou-native-two-width-zeta-shift) gives $\delta\sim4/\log X$, hence $\delta\to0$ and $g/\delta\to0$. For every fixed $\nu>0$, the tuned physical comparison further gives
 $$
-\frac B{\delta^3}\lesssim X^{-1/2}g(\log X)^3
-=X^{-1/2}(g\log X)(\log X)^2\longrightarrow0.
+\frac B{\delta^\nu}\lesssim X^{-1/2}g(\log X)^\nu
+=X^{-1/2}(g\log X)(\log X)^{\nu-1}\longrightarrow0.
 $$
-The sharp window therefore applies in these actual near-target regimes. At the lower endpoint $E_-$, the matched order is $dg/\delta$. The preceding single radius $E_0=gB^2/\delta^2$ satisfies $E_0=\delta E_-<E_-$ and eventually lies strictly below the new window; its adaptive advantage retains its original upper-bound scope. A sharp adaptive formula valid at every endpoint-band noise radius remains open.
+The sharp window therefore applies in these actual near-target regimes, and at the lower endpoint $E_-$ the matched order is $dg$. The preceding special radius $E_0=gB^2/\delta^2$ satisfies $E_0/E_-=\delta^{-2}\to\infty$, while
+$$
+\frac{E_0}{B}=\frac{gB}{\delta^2}\longrightarrow0,\qquad
+\frac{E_0}{B^2/g^2}=\frac{g^3}{\delta^2}\longrightarrow0,\qquad
+\frac{E_0}{g\sqrt B\,\delta^{3/2}}
+=\frac{B^{3/2}}{\delta^{7/2}}\longrightarrow0.
+$$
+Thus $E_0$ eventually lies inside the enlarged window, with sharp order
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E_0)\asymp d\,\frac g{\delta^{2/3}}.
+$$
+Compared with the optimal predeclared risk at the same radius,
+$$
+\frac{\mathfrak R_X^{\mathrm{ad},2}(E_0)}{\inf_R\mathfrak R_X(R,\theta,d,s_\theta E_0)}
+\asymp\frac{g/\delta^{2/3}}{\min\{1,g/\delta^{3/2}\}}
+=\begin{cases}
+\delta^{5/6},&g/\delta^{3/2}\le1,\\
+g/\delta^{2/3},&g/\delta^{3/2}\ge1,
+\end{cases}
+\longrightarrow0.
+$$
+The second branch tends to zero because $g/\delta^{2/3}=(g/\delta)\delta^{1/3}\to0$. The preceding single-radius upper bound under $B/\delta^2=O(1)$ remains valid; this actual midpoint specialization strengthens it to matching upper and lower bounds. A sharp adaptive formula valid at every endpoint-band noise radius remains open.

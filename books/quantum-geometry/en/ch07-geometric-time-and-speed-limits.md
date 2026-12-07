@@ -455,6 +455,40 @@ The entry $p_1 = 0.853553$ in the row $\delta = \frac{\pi}{4}$ is the single-ste
 **First return: always 2 steps on average.** With $\delta = 45^\circ$ each column is the ledger after one more step: cyan is the probability of having returned, magenta of not yet, and every column reaches exactly the line at $1$ ([@prop-monitored-return-conservation]). The total magenta area is the mean return time; step by step it grows from $1$ towards $2$ ([@ex-first-return-qubit]). The dashed magenta staircase is the same ledger for the step $\delta = 90^\circ$: half comes back at the first step, a quite different shape, yet its magenta area also reaches $2$.
 :::
 
+### Which preparations are most likely to miss a return deadline? {#sec-monitored-two-phase-deadline}
+
+In the monitored-return model of [@ex-first-return-qubit], the mean is two probes whenever the preparation occupies two distinct phases. The probability of needing more than two probes varies with the preparation. If the two phases are antipodal, a state with equal weight in the two eigenspaces returns on probe two with certainty. An unequal preparation can leave a tail of late returns.
+
+::: {.theorem #thm-monitored-two-phase-deadline title="Sharp Missed-Return Probability at a Fixed Phase Gap" lean="D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredTwoPhaseDeadline.two_phase_law D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredTwoPhaseDeadline.sharp_deadline"}
+Let $\lambda$ and $\mu$ be the eigenvalues of the unitary step on two orthonormal eigenvectors. Prepare a unit vector in their span with weight $p$ on the first eigenspace. Monitor its return to the prepared ray after every unitary step. Write $\tau$ for the first return, $g=|\lambda-\mu|^2/4$ for the gap, and $r=4p(1-p)g$ for the probability of missing the first probe. For integers $N\ge1$,
+$$
+\Pr(\tau>N)=r(1-r)^{N-1}.
+$$
+For fixed eigenvalues the largest missed-return probability over preparations is $r_*(1-r_*)^{N-1}$, where $r_*=\min(g,1/N)$. It is attained exactly when $r=r_*$. For $g>0$, the maximizing weights are
+$$
+p=\frac{1\pm\sqrt{1-r_*/g}}{2}.
+$$
+They coalesce at $p=1/2$ when $g\le1/N$. At $g=0$ every preparation returns at the first probe.
+:::
+
+::: proof
+The first missed probe projects the state onto the line perpendicular to the prepared ray within the two-phase plane. Every subsequent missed probe multiplies the vector on that line by a scalar of squared modulus $1-r$. This gives the geometric tail. For fixed $g$, the weights $p\in[0,1]$ give every $r\in[0,g]$. When $N=1$ the survival increases with $r$. For $N\ge2$, its derivative on $0<r<1$ is $(1-r)^{N-2}(1-Nr)$. The maximum is therefore at $r_*$, and solving the quadratic relation for $p$ gives all the maximizing weights.
+:::
+
+::: {.theorem #thm-monitored-two-phase-excess title="Expected Probes Beyond the Deadline" lean="D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredTwoPhaseDeadline.excess_probes"}
+Under the same hypotheses with $r>0$, the expected excess number of probes beyond $N\ge1$, averaged over all runs, is
+$$
+\mathbb E[(\tau-N)_+]=(1-r)^{N-1}.
+$$
+For $r=0$ this expected excess is zero. Within the range of positive $r$, every deadline $N\ge2$ has strictly smaller expected excess as $r$ increases.
+:::
+
+::: proof
+A return at probe $\tau$ contributes one excess probe for each integer deadline $k$ with $N\le k<\tau$. Taking expectations gives the sum of the survival probabilities from $k=N$ onward. For $r>0$ this is a geometric series of ratio $1-r$ and first term $r(1-r)^{N-1}$.
+:::
+
+With antipodal phases, the preparations with $r=1/5$ and $r=4/5$ both miss the second probe deadline with probability $4/25$. At probe one the second is more likely to have missed. By probe three its chance of still waiting is $4/125$, compared with $16/125$ for the first. The expected excess distinguishes the preparations already at deadline two, where it is $4/5$ and $1/5$, respectively. The geometric first-return law also follows from the weighted generating function of Yin et al. (2019, §II B, equations 8–11). [Yin et al.](https://arxiv.org/html/1903.03394v4#S2.SS2)
+
 The Zeno effect says that if one looks often enough, the state cannot leave. The first-return ledger supplies the other half: however often one looks, the fact that it comes back once every two steps on average does not change, because what this number counts is not time but how many directions this qubit has to go.
 
 ::: {.film src="speed-limit-and-zeno"}

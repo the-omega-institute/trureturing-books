@@ -373,12 +373,11 @@ $$
 
 在同一双目标、共同正交标架及半径 $d$ 的合法盒模型中，端点向内的有限尺度位移还给出一个具有匹配上下界的噪声窗口。固定正宽度带 $K$ 以 $1$ 为端点，实际 $G_X$ 的局部极小点位于带内，距端点为 $\delta>0$。假设
 $$
-\delta\longrightarrow0,\qquad \frac g\delta\longrightarrow0,\qquad
-\frac B{\delta^3}\longrightarrow0.
+\delta\longrightarrow0,\qquad \frac g\delta\longrightarrow0.
 $$
 设 $X$、$B=B_X$ 和 $E=\xi/s_\theta$ 已知。对闭区间
 $$
-E_-:=\frac{gB^2}{\delta^3}\le E\le
+E_-:=gB^2\le E\le
 E_+:=\min\left\{B,\frac{B^2}{g^2},g\sqrt B\,\delta^{3/2}\right\},
 $$
 至多两次确定性自适应成对查询的极小极大误差满足
@@ -386,42 +385,70 @@ $$
 \mathfrak R_X^{\mathrm{ad},2}(E)
 \asymp d\left(\frac{g^2E}{B^2}\right)^{1/3}.
 $$
-这是书面推导。比较常数只依赖固定带及固定谱；当 $X$ 充分大且 $\delta$、$g/\delta$、$B/\delta^3$ 均小于充分小的固定常数后，对整个闭窗口、合法 $d$ 及 $0<\theta\le\pi/2$ 一致。窗口最终非空，且 $E_-/E_+\to0$，因为 $E_-$ 与 $E_+$ 中三个候选上端点的比值依次为
+这是书面推导。比较常数只依赖固定带及固定谱；当 $X$ 充分大且 $\delta$、$g/\delta$ 均小于充分小的固定常数后，对整个闭窗口、合法 $d$ 及 $0<\theta\le\pi/2$ 一致。[端点最优设计](#ou-native-two-width-endpoint-optimum)中的精确中点调谐给出 $W_R\asymp g$，物理合法性比较因而给出 $B/g\lesssim X^{-1/2}$。于是
 $$
-\frac{E_-}{B}=\frac g\delta\frac B{\delta^2},\qquad
-\frac{E_-}{B^2/g^2}=\left(\frac g\delta\right)^3,\qquad
+\frac B\delta=\frac Bg\frac g\delta\lesssim X^{-1/2}\frac g\delta\longrightarrow0.
+$$
+窗口最终非空，且 $E_-/E_+\to0$，因为 $E_-$ 与 $E_+$ 中三个候选上端点的比值依次为
+$$
+\frac{E_-}{B}=gB,\qquad
+\frac{E_-}{B^2/g^2}=g^3,\qquad
 \frac{E_-}{g\sqrt B\,\delta^{3/2}}
-=\left(\frac B{\delta^3}\right)^{3/2},
+=\left(\frac B\delta\right)^{3/2},
 $$
 都趋于零。又因 $E\le B^2/g^2$，所示立方根量级不超过 $d$。
 
-**上界。** 沿用[前节的试探读数及宽度调谐](#ou-native-two-width-endpoint-adaptive)：第一次宽度为 $1$，第二次宽度到 $1$ 的距离为 $\asymp\delta$。在满足 $w_*=1$ 的实际目标处，$h(-y_*)$ 的可调范围包含 $[-\varepsilon\delta,\varepsilon\delta]$，其中 $\varepsilon>0$ 固定。中点调谐给出 $h(-m_X)=0$ 和 $W_R\asymp g$。取该节的 $\ell$、试探量 $A$，并对每个与记录相容的合法拟合写 $q=2Bp=ch+t\ell$。我们已有
+**上界。** 第一次宽度仍取 $1$，并记 $\Phi_X(s)=G_X(1+\sigma s)$。在带内选一个充分小的固定 $s_0>0$，使 $0<c_0\le\Phi_X''\le C_0$ 在 $[0,s_0]$ 上一致成立。由于 $\Phi_X'(\delta)=0$，有
 $$
-\mathcal L_X(\ell)\asymp\delta^{-1},\qquad
-\operatorname{sgn}\ell(-y_*)=-\sigma,\qquad
+\Phi_X(\delta)-\Phi_X(0)\le-\frac{c_0}2\delta^2,\qquad
+\Phi_X(s_0)-\Phi_X(0)\ge-C_0\delta s_0+\frac{c_0}2s_0^2
+\ge\frac{c_0}4s_0^2
+$$
+对充分大的 $X$ 成立。让第二宽度 $r_2=1+\sigma s$ 在 $\delta\le s\le s_0$ 上变化，记 $h_s=I_{\{1,r_2\}}H_X$。拉格朗日恒等式给出
+$$
+h_s(-m_X)=\frac{(1+m_X)(r_2+m_X)}{r_2-1}
+\bigl[\Phi_X(0)-\Phi_X(s)\bigr].
+$$
+因此存在固定 $c_1,c_2>0$，使
+$$
+\sigma h_\delta(-m_X)\ge c_1\delta,\qquad
+-\sigma h_{s_0}(-m_X)\ge c_2.
+$$
+在满足 $w_*=1$ 的实际目标处，仿射导数界给出 $h_s(-y_*)=h_s(-m_X)+O(g)$，对整个 $s$ 区间一致。因 $g=o(\delta)$，连续函数 $s\mapsto h_s(-y_*)$ 的值域包含固定区间
+$$
+\{-\sigma u:0\le u\le c_2/2\}.
+$$
+这些宽度到 $1$ 的距离均至少为 $\delta$。[前节的精确中点调谐](#ou-native-two-width-endpoint-adaptive)仍可在距离 $\asymp\delta$ 处选取，满足 $h(-m_X)=0$ 和 $W_R\asymp g$。对所选宽度令 $h=h_s$ 及
+$$
+\ell(r)=H_X(r_2)\frac{r-1}{r_2-1}.
+$$
+于是 $\mathcal L_X(\ell)\le C/\delta$，且 $\ell(-y_i)$ 的符号为 $-\sigma$。
+
+沿用前节的归一化试探向量及试探量 $A$，对每个与记录相容的合法拟合写 $q=2Bp=ch+t\ell$。归一化试探向量为 $n+cm$，两次归一化向量之差为 $tm$，各自误差均为 $O(E)$，故不同共同标架的拟合也满足
+$$
 |A^2-c^2|\le CE,\qquad \bigl||t|-|t'|\bigr|\le CE.
 $$
-这些界对不同共同标架的拟合也成立：归一化试探向量为 $n+cm$，两次归一化向量之差为 $tm$，各自误差均为 $O(E)$。合法性及调谐设计的物理比较给出 $\|q\|_{\infty,K}\lesssim B/g\lesssim X^{-1/2}$，故用于平方范数估计的均值一致有界。
+这里合法性及调谐设计的物理比较给出 $\|q\|_{\infty,K}\lesssim B/g\lesssim X^{-1/2}$，故用于平方范数估计的均值一致有界。
 
-取充分大的固定 $C_0$，令
+取充分大的固定 $C_1$，令
 $$
-T=C_0(BE/g)^{1/3}\ge C_0\max\{B/\delta,\sqrt E\}.
+T=C_1(BE/g)^{1/3}\ge C_1\max\{B,\sqrt E\}.
 $$
-最后一个不等式分别来自 $E\ge E_-$ 和 $E\le B^2/g^2$。若 $A\le T$，在中点调谐并将每个拟合取向为 $t\ge0$；这也包含 $t=0$。于是 $|c|,|c'|\lesssim T$，且
+最后一个不等式分别来自 $E\ge gB^2$ 和 $E\le B^2/g^2$。若 $A\le T$，在中点调谐并将每个拟合取向为 $t\ge0$；这也包含 $t=0$。于是 $|c|,|c'|\lesssim T$，且
 $$
 \mathcal L_X(q-q')\lesssim gT+E/\delta.
 $$
 若 $A>T$，将每个拟合取向为 $c>0$。试探界给出 $c/A\in[1/2,2]$ 和 $|c-c'|\lesssim E/A$。选择第二宽度使
 $$
-h(-y_*)=\sigma\kappa B/A,\qquad \kappa\ge8.
+h(-y_*)=-\sigma\kappa B/A,\qquad \kappa\ge8.
 $$
-由于 $B/A<\delta/C_0$，固定足够大的 $C_0$ 使该选择位于上述可调范围。此时 $ch(-y_*)$ 的符号为 $\sigma$，绝对值至少为 $\kappa B/2>2B$；而 $\ell(-y_*)$ 的符号为 $-\sigma$。共同的合法约束 $|q(-y_*)|\le2B$ 因而迫使每个拟合均有 $t>0$，故在同一取向下 $|t-t'|\lesssim E$。仿射导数界还给出 $W_R\lesssim B/A+g$，所以
+由于 $B/A<1/C_1$，取充分大的固定 $C_1$，使 $\kappa/C_1<c_2/2$，该选择就位于上述固定可调区间。此时 $ch(-y_*)$ 与 $\ell(-y_*)$ 的符号同为 $-\sigma$，且前者的绝对值至少为 $\kappa B/2>2B$。共同的合法约束 $|q(-y_*)|\le2B$ 因而迫使每个拟合均有 $t<0$，故在同一取向下 $|t-t'|\lesssim E$。仿射导数界还给出 $W_R\lesssim B/A+g$，所以
 $$
 \mathcal L_X(q-q')\lesssim
 \frac E\delta+\frac{BE}{A^2}+\frac{gE}{A}
 \lesssim\frac E\delta+gT.
 $$
-这里 $BE/T^2=gT/C_0^3$ 且 $E/T\le T$。最后一个窗口约束恰好给出
+这里 $BE/T^2=gT/C_1^3$ 且 $E/T\le T$。最后一个窗口约束恰好给出
 $$
 E\le g\sqrt B\,\delta^{3/2}
 \quad\Longrightarrow\quad
@@ -429,9 +456,9 @@ E\le g\sqrt B\,\delta^{3/2}
 $$
 两种情形的拟合直径均为 $O(g(BE/g)^{1/3})$。真实模型相容，故可选取一个合法拟合；带符号留数公式将直径乘以 $d/(2B)$，得到所述模共同符号的上界，包括窗口两端。
 
-**下界的转移。** 使用[“两个聚并目标在全部噪声半径下的尖锐恢复”中的立方根下界构造](appendix-g-native-phase-band-quotient.md#两个聚并目标在全部噪声半径下的尖锐恢复)，并逐项核对其输入。[任意间距证明](#ou-native-two-width-proof)已在本端点带上证明：$w_i\asymp1$ 且 $\max_iw_i=1$；$H_X,M_X$ 一致正且有界；每个互异宽度对的 $h_R$ 系数及导数一致有界，且 $cg\le W_R\le C$，不要求最小宽度间距。[端点最优设计](#ou-native-two-width-endpoint-optimum)中的精确有限尺度调谐 $h_R(-m_X)=0$ 给出 $W_R\asymp g$，与物理合法性界合用得到 $B/g\lesssim X^{-1/2}=o(1)$。带是含至少两个互异宽度的正紧区间。这些就是该立方根下界用到的带性质；其证明不使用 $1$ 为带内点或两个宽度分居 $1$ 两侧。由于最终 $\delta<1$，本窗口满足其噪声范围
+**下界的转移。** 使用[“两个聚并目标在全部噪声半径下的尖锐恢复”中的立方根下界构造](appendix-g-native-phase-band-quotient.md#两个聚并目标在全部噪声半径下的尖锐恢复)，并逐项核对其输入。[任意间距证明](#ou-native-two-width-proof)已在本端点带上证明：$w_i\asymp1$ 且 $\max_iw_i=1$；$H_X,M_X$ 一致正且有界；每个互异宽度对的 $h_R$ 系数及导数一致有界，且 $cg\le W_R\le C$，不要求最小宽度间距。[端点最优设计](#ou-native-two-width-endpoint-optimum)中的精确有限尺度调谐 $h_R(-m_X)=0$ 给出 $W_R\asymp g$，与物理合法性界合用得到 $B/g\lesssim X^{-1/2}=o(1)$。带是含至少两个互异宽度的正紧区间。这些就是该立方根下界用到的带性质；其证明不使用 $1$ 为带内点或两个宽度分居 $1$ 两侧。本窗口满足其噪声范围
 $$
-gB^2\le E_-\le E\le E_+\le\min\{B,B^2/g^2\}.
+gB^2=E_-\le E\le E_+\le\min\{B,B^2/g^2\}.
 $$
 
 为明确自适应转移，取充分小的固定 $\alpha,\eta>0$，令
@@ -466,9 +493,30 @@ $$
 \asymp d\left(\frac{g^2E}{B^2}\right)^{1/3}.
 $$
 
-**实际 zeta 目标的中点尺度。** 在左侧固定带 $K=[r_-,1]$ 中取 $X=(x_1+x_2)/2$。沿每个满足 $g\log X\to0$ 的实际目标聚并序列，[两阶微分修正](#ou-native-two-width-zeta-shift)给出 $\delta\sim4/\log X$，故 $\delta\to0$ 及 $g/\delta\to0$。调谐设计的物理比较还给出
+**实际 zeta 目标的中点尺度。** 在左侧固定带 $K=[r_-,1]$ 中取 $X=(x_1+x_2)/2$。沿每个满足 $g\log X\to0$ 的实际目标聚并序列，[两阶微分修正](#ou-native-two-width-zeta-shift)给出 $\delta\sim4/\log X$，故 $\delta\to0$ 及 $g/\delta\to0$。对每个固定的 $\nu>0$，调谐设计的物理比较还给出
 $$
-\frac B{\delta^3}\lesssim X^{-1/2}g(\log X)^3
-=X^{-1/2}(g\log X)(\log X)^2\longrightarrow0.
+\frac B{\delta^\nu}\lesssim X^{-1/2}g(\log X)^\nu
+=X^{-1/2}(g\log X)(\log X)^{\nu-1}\longrightarrow0.
 $$
-因此这个尖锐窗口适用于这些实际近目标情形。在下端点 $E_-$，匹配量级为 $dg/\delta$。前节的单半径 $E_0=gB^2/\delta^2$ 满足 $E_0=\delta E_-<E_-$，最终严格位于新窗口下方；该半径的自适应优势仍保持原有的上界结论。端点带全部噪声半径的统一尖锐自适应公式仍开放。
+因此这个尖锐窗口适用于这些实际近目标情形，且下端点 $E_-$ 的匹配量级为 $dg$。前节的特殊半径 $E_0=gB^2/\delta^2$ 满足 $E_0/E_-=\delta^{-2}\to\infty$，而
+$$
+\frac{E_0}{B}=\frac{gB}{\delta^2}\longrightarrow0,\qquad
+\frac{E_0}{B^2/g^2}=\frac{g^3}{\delta^2}\longrightarrow0,\qquad
+\frac{E_0}{g\sqrt B\,\delta^{3/2}}
+=\frac{B^{3/2}}{\delta^{7/2}}\longrightarrow0.
+$$
+所以 $E_0$ 最终位于扩大后的窗口内，并有尖锐量级
+$$
+\mathfrak R_X^{\mathrm{ad},2}(E_0)\asymp d\,\frac g{\delta^{2/3}}.
+$$
+与同一半径的最优预先声明风险相比，
+$$
+\frac{\mathfrak R_X^{\mathrm{ad},2}(E_0)}{\inf_R\mathfrak R_X(R,\theta,d,s_\theta E_0)}
+\asymp\frac{g/\delta^{2/3}}{\min\{1,g/\delta^{3/2}\}}
+=\begin{cases}
+\delta^{5/6},&g/\delta^{3/2}\le1,\\
+g/\delta^{2/3},&g/\delta^{3/2}\ge1,
+\end{cases}
+\longrightarrow0.
+$$
+第二支的收敛由 $g/\delta^{2/3}=(g/\delta)\delta^{1/3}\to0$ 得到。前节在 $B/\delta^2=O(1)$ 假设下的单半径上界仍成立；这里的实际中点尺度特化将它加强为匹配上下界。端点带全部噪声半径的统一尖锐自适应公式仍开放。
