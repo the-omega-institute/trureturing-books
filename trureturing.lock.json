@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e94946573910cbac05addbaa642ee83dd8bbf688",
-  "pinned_at": "2026-12-07T06:34:32Z",
+  "commit": "170a07fa3b1ce7616af7e92b5b77dbaba62eef77",
+  "pinned_at": "2026-12-07T07:09:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1870,6 +1870,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient.endpoint_gap_quotient_unique": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingEndpointQuotient.endpoint_gap_quotient_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:d5f59a70750679f1fb50e27b3971b77ed84c257c942657e0eae3c70831869735",
+      "line": 456,
+      "signature": "theorem endpoint_gap_quotient_unique : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic",
@@ -1961,7 +1974,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.endpoint_coefficient_69_fails",
       "kind": "theorem",
-      "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
+      "statement_id": "sha256:6521cd9bb7a3fadc4b2927dd8022a2a8eeb76fa93116ca1c9e1e4a7b4d47ba5a",
       "line": 656,
       "signature": "theorem endpoint_coefficient_69_fails : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -1974,7 +1987,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
+      "statement_id": "sha256:6521cd9bb7a3fadc4b2927dd8022a2a8eeb76fa93116ca1c9e1e4a7b4d47ba5a",
       "line": 244,
       "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -1987,7 +2000,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_design_uniform_quadratic_gap",
       "kind": "theorem",
-      "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
+      "statement_id": "sha256:6521cd9bb7a3fadc4b2927dd8022a2a8eeb76fa93116ca1c9e1e4a7b4d47ba5a",
       "line": 641,
       "signature": "theorem three_design_uniform_quadratic_gap {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -7715,6 +7728,19 @@
       "line": 32,
       "signature": "@[reducible] def partitionTopology {X B : Type _} (readout : Concept X B) : TopologicalSpace X"
     },
+    "D5/S3/ConceptDynamics/Experiment/TwoFactorInteractionCalibration.feasible_iff": {
+      "module": "D5/S3/ConceptDynamics/Experiment/TwoFactorInteractionCalibration",
+      "name": "D5.S3.ConceptDynamics.Experiment.TwoFactorInteractionCalibration.feasible_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:70c3ae2410379e25e1256d67969a976f9baf37eeb6fd6e03169e13230c12b5cc",
+      "line": 37,
+      "signature": "theorem feasible_iff (measurement template bound : Cells) (gain : ℝ) (nonnegative : ∀ p r, 0 ≤ bound p r) : (∃ (row col : Bool → ℝ) (err : Cells), (∀ p r, measurement p r = row p + col r + gain * template p r + err p r) ∧ ∀ p r, |err p r| ≤ bound p r) ↔ |alternating measurement - gain * alternating template| ≤ errorBudget bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/ConceptDynamics/Information/ConditionalGiniDefect.conditional_gini_exact_defect": {
       "module": "D5/S3/ConceptDynamics/Information/ConditionalGiniDefect",
       "name": "D5.S3.ConceptDynamics.Information.ConditionalGiniDefect.conditional_gini_exact_defect",
@@ -11137,6 +11163,19 @@
       "statement_id": "sha256:508980eeb02e504aad17d15a215998a39c95a30d49ee67d86e225a97bef86c0c",
       "line": 122,
       "signature": "theorem negative_constrained_kinetic (p : Coefficients) (k : ℝ) (hm : 0 < p.planckSq) (ha : 0 < p.acceleration) (hc : 0 < p.clock) (hD : 0 < p.expansion) (hk : 0 < k) (window : |(2 / 3) * p.planckSq * (p.shear - p.expansion)| * k ^ 2 < p.rods) : let value",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/CompactWardDensity.ward_completion_iff": {
+      "module": "D5/S3/Geometry/Lorentz/CompactWardDensity",
+      "name": "D5.S3.Geometry.Lorentz.CompactWardDensity.ward_completion_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:424334f73632f952a9073b021f050f06c045b8ce32cd1a2ddce63b7d0ee7a821",
+      "line": 114,
+      "signature": "theorem ward_completion_iff [IsDomain R] (k half : R) (hk : k ≠ 0) (hhalf : half + half = 1) (rho : P) : (eval (fun _ => 1) rho = 0 ∧ ∀ i, eval (fun _ => 1) (pderiv i rho) = 0) ↔ ∃ J : ι → P, ∃ S : ι → ι → P, (∀ i j, S i j = S j i) ∧ C k * rho + ∑ i, (X i - 1) * J i = 0 ∧ ∀ j, C k * J j + ∑ i, (X i - 1) * S i j = 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
