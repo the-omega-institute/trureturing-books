@@ -2,7 +2,7 @@
 
 [第十五章](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes)区分了两件事：已知维数时，前若干阶精确迹能否唯一确定谱；带误差的同样数据能否排除重根。本附录给出第二问的正向证书。机制很具体：先把每个迹的误差传到特征多项式系数，再在每个候选根两侧保住相反符号。全部论证均为手工推导，不是新增的 Lean 验证；有限有理算例也不涉及实际 ζ 零点。
 
-幂矩之外，[Cauchy 采集专题](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-resolvent-acquisition)比较完整迹 resolvent 与带标签的图读数：总质量作为常数特征行接入 Pick 矩阵，但只有完整计数源才能把满秩读成单重性。其报告误差界与远移谱反例，说明精确唯一性和可用的测量精度为何仍须分开。
+幂矩之外，[Cauchy 采集专题](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-resolvent-acquisition)比较完整迹 resolvent 与带标签的图读数：总质量作为常数特征行接入 Pick 矩阵，但只有完整计数源才能把满秩读成单重性。[过小探针组的精确歧义](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-counting-probe-ambiguity)进一步说明：即使完整计数与紧支撑都已知，单重谱和重复谱仍可能给出同一个过小正定矩阵；这里的探针随谱构造。报告误差界与远移谱反例则说明精确唯一性和可用测量精度为何仍须分开。
 
 ## C.1 保留非线性项的 Newton 误差传播 {#sec-om-appc-newton-errors}
 
