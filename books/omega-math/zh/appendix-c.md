@@ -453,6 +453,106 @@ $$
 
 此 $Q$ 奇异半正定且 $\|Q-C\|=1/5$，达到一般下界；但两个重合实出现值的 Cauchy 矩阵全为一，与此 $Q$ 不同。
 
+**限制为真实源后，精度会改变（手工推导）。** 上述奇异相关矩阵未必可由实出现值实现。现在把两个候选都限制为同一源类：固定 $n\ge2$、$\alpha>0$ 和全部出现标签，记
+
+$$
+C(\lambda)_{jk}=\frac{\alpha}{\alpha-i(\lambda_j-\lambda_k)},\qquad
+R(\lambda)_{jk}=|C(\lambda)_{jk}|^2
+ =\frac{\alpha^2}{\alpha^2+(\lambda_j-\lambda_k)^2}.
+$$
+
+这里允许重复出现。复矩阵使用已校准的特征相位；各特征若另带未知独立相位，矩阵变为 $UC(\lambda)U^*$，其中 $U$ 为对角酉矩阵，这属于另一种信息模型。平方模矩阵不受此变换影响。以下完整矩阵的读数不由标量相位能量自动提供。
+
+先判定数据是否属于这个源类。对全部元素非零的复矩阵 $Z$，令 $W_{jk}=1/Z_{jk}$；这是逐元倒数，不是矩阵求逆。精确的充要条件是
+
+$$
+\operatorname{Re}W_{jk}=1,\qquad
+W_{jk}+W_{k\ell}-W_{j\ell}=1.
+$$
+
+条件遍及全部指标。必要性由 $W_{jk}=1-i(\lambda_j-\lambda_k)/\alpha$ 直接得到。反之，第二式取三个相同指标给出 $W_{jj}=1$。固定一个参考标签 $r$，令 $\lambda_j=-\alpha\operatorname{Im}W_{jr}$；第二式取 $\ell=r$，虚部相减便重建上述 $W_{jk}$，再取倒数得到 $Z=C(\lambda)$。因此源唯一到共同平移，Hermitian 对称、单位对角与半正定性都是结论。它们单独不足以刻画源类：上面的相关见证满足 $1/Q_{12}=(4+3i)/5$，实部不是一；即使逐对满足实部条件，差值 $1,1,3$ 也违反三点相加条件。
+
+平方模也有完整的实现判据。设实对称矩阵 $Z$ 满足 $Z_{jj}=1$、$0<Z_{jk}\le1$，置
+
+$$
+D_{jk}=\alpha^2(1/Z_{jk}-1),\qquad
+J=I-\frac1n\mathbf1\mathbf1^{\mathsf T},\qquad
+B=-\frac12JDJ.
+$$
+
+则 $Z=R(\lambda)$ 当且仅当 $B$ 半正定且秩至多为一。若 $D_{jk}=(\lambda_j-\lambda_k)^2$，展开即得 $B=(J\lambda)(J\lambda)^{\mathsf T}$。反之，令 $r_j$ 为 $D$ 的行均值、$m$ 为总均值；由对称性与零对角得
+
+$$
+B_{jk}=-\tfrac12(D_{jk}-r_j-r_k+m),\qquad
+B_{jj}=r_j-m/2,\qquad
+D_{jk}=B_{jj}+B_{kk}-2B_{jk}.
+$$
+
+有限实谱分解把秩至多一的半正定 $B$ 写为 $vv^{\mathsf T}$，包括 $v=0$；最后一式给出 $D_{jk}=(v_j-v_k)^2$，所以 $Z=R(v)$。非零秩一分解只差整体符号；源因此唯一到平移与反射。这是一维平方距离约束，不能只凭逐元倒数或半正定性省略。
+
+**到真实碰撞源的精确距离。** 令 $\lambda$ 互异，$g=\min_{j<k}|\lambda_j-\lambda_k|>0$，以 $\mathcal S$ 表示保留同一标签数、但至少有一次重复的实源列表。用最大元素模范数，精确距离为
+
+$$
+d_C:=\inf_{\nu\in\mathcal S}\|C(\lambda)-C(\nu)\|_{\max}
+ =\rho_C(g):=\frac{g}{\sqrt{\alpha^2+g^2}}.
+$$
+
+每个重复候选都有 $\nu_p=\nu_q$，相应矩阵元为一；它与原元的距离是 $|\lambda_p-\lambda_q|/\sqrt{\alpha^2+(\lambda_p-\lambda_q)^2}\ge\rho_C(g)$。单调性可平方后用正分母交叉相乘验证。为达到下界，选最近对 $p,q$，只把 $\lambda_p$ 移到 $\lambda_q$。这一真实源见证只改变第 $p$ 行列，碰撞对误差恰为 $\rho_C(g)$。对其他标签，令 $x=\lambda_p-\lambda_r$、$y=\lambda_q-\lambda_r$，有 $|x|,|y|\ge g$、$|x-y|=g$，所以
+
+$$
+\left|\frac{\alpha}{\alpha-ix}-\frac{\alpha}{\alpha-iy}\right|
+ =\frac{\alpha|x-y|}{\sqrt{\alpha^2+x^2}\sqrt{\alpha^2+y^2}}
+ \le\frac{\alpha g}{\alpha^2+g^2}\le\rho_C(g).
+$$
+
+因此下确界达到。每个元素模不超过算子范数；上述行列差矩阵的范数为其非对角向量的欧氏范数，故也有
+
+$$
+\rho_C(g)\le\inf_{\nu\in\mathcal S}\|C(\lambda)-C(\nu)\|_{\mathrm{op}}
+ \le\sqrt{n-1}\,\rho_C(g).
+$$
+
+于是固定高度的整簇 $\lambda_j=\lambda_0+\delta\mu_j$，其中互异 $\mu_j$ 固定，受真实源约束的距离在这两种范数下都为 $\delta$ 阶。此前任意奇异相关矩阵的距离却为 $\delta^{2(n-1)}$ 阶；差别在候选类，算子范数并未改变。
+
+精确源与测量报告必须分开。若独立证明 $\|\widehat Z-C(\lambda)\|_{\max}\le\eta$，则充分的后验非碰撞判据为
+
+$$
+|1-\widehat Z_{jk}|>\eta\quad(j<k).
+$$
+
+重复出现会使某个真实元素等于一，直接与此式矛盾。对固定真实源，若 $2\eta<\rho_C(g)$，反三角不等式使其误差球内的每个报告都通过。阈值对同时适用于简单源与重复源的可靠判定是锐的：把原矩阵与上述达到距离的碰撞源矩阵取算术中点，在半径 $\rho_C(g)/2$ 时便兼容两者。两个候选都来自真实源，中点报告本身不必属于源类。未知的真实 $g$ 只规定先验性能尺度；后验判据使用报告与已证误差。
+
+**丢掉相位以后，整簇与外部锚点不同。** 记 $d_R=\inf_{\nu\in\mathcal S}\|R(\lambda)-R(\nu)\|_{\max}$。碰撞元立即给出
+
+$$
+d_R\ge\rho_R(g):=\frac{g^2}{\alpha^2+g^2}.
+$$
+
+两点时塌缩达到此界，共同报告的精确歧义半径为 $\rho_R(g)/2$；一般多点不声称等号。对整簇 $\lambda_j=\lambda_0+\delta\mu_j$，令 $m=\min_{j<k}|\mu_j-\mu_k|>0$、$M=\max_{j<k}|\mu_j-\mu_k|$。仍塌缩最近对，受影响的新旧差值满足 $|x|,|y|\le\delta M$、$|x-y|=\delta m$。逐元恒等式给出
+
+$$
+\begin{aligned}
+\left|\frac{\alpha^2}{\alpha^2+x^2}-\frac{\alpha^2}{\alpha^2+y^2}\right|
+ &=\frac{\alpha^2|x-y||x+y|}{(\alpha^2+x^2)(\alpha^2+y^2)},\\
+\frac{\delta^2m^2}{\alpha^2+\delta^2m^2}
+ &\le d_R\le\frac{2\delta^2mM}{\alpha^2}.
+\end{aligned}
+$$
+
+因此整簇的平方模精度是 $\delta^2$ 阶：把后验判据中的真实矩阵换成 $R$，$2\eta<\rho_R(g)$ 保证全部报告通过；上述两个真实源的中点在同阶误差下产生歧义。这里匹配的是指数，不是一般多点最优常数。
+
+固定外部锚点则能恢复线性尺度。取 $\lambda=(0,\delta,b)$、$b>0$、$0<\delta\le b/2$，令 $F(t)=\alpha^2/(\alpha^2+t^2)$。若候选的前两标签碰撞，它们到锚点的两个元素必相同，故最大误差至少为两原元素差的一半，即
+
+$$
+\frac{|F(b)-F(b-\delta)|}{2}
+ =\frac{\alpha^2\delta(2b-\delta)}{2(\alpha^2+b^2)(\alpha^2+(b-\delta)^2)}
+ \ge c\delta,\qquad c=\frac{3\alpha^2b}{4(\alpha^2+b^2)^2}>0.
+$$
+
+若碰撞涉及锚点，对应原差值至少为 $b/2$，误差至少为 $q=b^2/(4\alpha^2+b^2)$。三种碰撞对穷尽全部重复三元源；又由 $\delta\le b/2$，下界为 $\min(c,2q/b)\delta$。塌缩前两点给出上界 $2b\delta/\alpha^2$：锚点元使用上述逐元差式，碰撞元使用 $\delta^2/(\alpha^2+\delta^2)\le\delta^2/\alpha^2$。故这个几何下的平方模精度为线性，而不是二次；被省略的外部数据会改变精度指数。
+
+这些均是有限真实源的手工结论。近似满足实现条件不等于精确属于源类；真实候选的来源证明与报告误差界是不同义务。相位规范、固定高度、完整标签与误差范数不能省略，也不能从标量能量恢复全部矩阵元。实际零点仍须非循环取得这些数据，不能先假定零点互异来构造一个“证明”互异的矩阵。
+
 **自适应高度与尚缺的采集。** 若 $h=\kappa\delta$、$\kappa>0$ 固定，则
 
 $$

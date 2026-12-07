@@ -453,6 +453,106 @@ $$
 
 This $Q$ is singular positive semidefinite and $\|Q-C\|=1/5$, attaining the general lower bound. The Cauchy matrix of two coincident real occurrences instead has every entry one, unlike this $Q$.
 
+**Real-source constraints change precision (manual derivation).** The singular correlation matrix above need not be realizable by real occurrence values. Now constrain both candidates to the same source class: fix $n\ge2$, $\alpha>0$ and all occurrence labels, and write
+
+$$
+C(\lambda)_{jk}=\frac{\alpha}{\alpha-i(\lambda_j-\lambda_k)},\qquad
+R(\lambda)_{jk}=|C(\lambda)_{jk}|^2
+ =\frac{\alpha^2}{\alpha^2+(\lambda_j-\lambda_k)^2}.
+$$
+
+Repeated occurrences are allowed. The complex matrix uses calibrated feature phases; independent unknown phases would replace it by $UC(\lambda)U^*$ for a diagonal unitary $U$, a different information model. The squared-modulus matrix is unchanged by that transformation. The scalar phase energy does not automatically supply the complete matrix readings used below.
+
+First decide whether data belong to this source class. For a complex matrix $Z$ with every entry nonzero, put $W_{jk}=1/Z_{jk}$, an entrywise reciprocal rather than a matrix inverse. The exact necessary and sufficient conditions are
+
+$$
+\operatorname{Re}W_{jk}=1,\qquad
+W_{jk}+W_{k\ell}-W_{j\ell}=1.
+$$
+
+The conditions hold for all indices. Necessity follows from $W_{jk}=1-i(\lambda_j-\lambda_k)/\alpha$. Conversely, taking three equal indices in the second condition gives $W_{jj}=1$. Fix a reference label $r$ and set $\lambda_j=-\alpha\operatorname{Im}W_{jr}$; taking $\ell=r$ in that condition and subtracting imaginary parts reconstructs the displayed $W_{jk}$, whose reciprocal gives $Z=C(\lambda)$. The source is therefore unique up to common translation; Hermitian symmetry, unit diagonal and positive semidefiniteness follow. Those properties alone do not characterize the class: the correlation witness above has $1/Q_{12}=(4+3i)/5$, with real part different from one. Even pairwise satisfaction of the real-part condition need not give additive differences: gaps $1,1,3$ violate the three-index condition.
+
+Squared moduli also admit a complete realizability criterion. Let a real symmetric matrix $Z$ satisfy $Z_{jj}=1$ and $0<Z_{jk}\le1$, and put
+
+$$
+D_{jk}=\alpha^2(1/Z_{jk}-1),\qquad
+J=I-\frac1n\mathbf1\mathbf1^{\mathsf T},\qquad
+B=-\frac12JDJ.
+$$
+
+Then $Z=R(\lambda)$ if and only if $B$ is positive semidefinite of rank at most one. If $D_{jk}=(\lambda_j-\lambda_k)^2$, expansion gives $B=(J\lambda)(J\lambda)^{\mathsf T}$. Conversely, let $r_j$ be the row means of $D$ and $m$ its overall mean; symmetry and zero diagonal give
+
+$$
+B_{jk}=-\tfrac12(D_{jk}-r_j-r_k+m),\qquad
+B_{jj}=r_j-m/2,\qquad
+D_{jk}=B_{jj}+B_{kk}-2B_{jk}.
+$$
+
+The finite real spectral decomposition writes a positive-semidefinite $B$ of rank at most one as $vv^{\mathsf T}$, including $v=0$. The last identity gives $D_{jk}=(v_j-v_k)^2$, hence $Z=R(v)$. Nonzero rank-one factorizations differ only by a common sign, so the source is unique up to translation and reflection. This one-dimensional squared-distance constraint cannot be replaced by entrywise reciprocals or positive semidefiniteness alone.
+
+**The exact distance to a real collision source.** Let $\lambda$ be distinct, put $g=\min_{j<k}|\lambda_j-\lambda_k|>0$, and let $\mathcal S$ be the real source lists with the same label count and at least one repetition. In the maximum-entry norm the exact distance is
+
+$$
+d_C:=\inf_{\nu\in\mathcal S}\|C(\lambda)-C(\nu)\|_{\max}
+ =\rho_C(g):=\frac{g}{\sqrt{\alpha^2+g^2}}.
+$$
+
+Every repeated candidate has some $\nu_p=\nu_q$, making that matrix entry one. Its distance from the original entry is $|\lambda_p-\lambda_q|/\sqrt{\alpha^2+(\lambda_p-\lambda_q)^2}\ge\rho_C(g)$. Squaring and cross multiplying positive denominators proves the monotonicity. To attain the bound, choose a closest pair $p,q$ and move only $\lambda_p$ to $\lambda_q$. This real-source witness changes only row and column $p$, with error exactly $\rho_C(g)$ at the collision pair. For any other label put $x=\lambda_p-\lambda_r$, $y=\lambda_q-\lambda_r$; then $|x|,|y|\ge g$ and $|x-y|=g$, so
+
+$$
+\left|\frac{\alpha}{\alpha-ix}-\frac{\alpha}{\alpha-iy}\right|
+ =\frac{\alpha|x-y|}{\sqrt{\alpha^2+x^2}\sqrt{\alpha^2+y^2}}
+ \le\frac{\alpha g}{\alpha^2+g^2}\le\rho_C(g).
+$$
+
+Thus the infimum is attained. Each entry modulus is bounded by the operator norm; the row-and-column difference above has norm equal to the Euclidean norm of its off-diagonal vector. Consequently,
+
+$$
+\rho_C(g)\le\inf_{\nu\in\mathcal S}\|C(\lambda)-C(\nu)\|_{\mathrm{op}}
+ \le\sqrt{n-1}\,\rho_C(g).
+$$
+
+For the whole fixed-height cluster $\lambda_j=\lambda_0+\delta\mu_j$, with distinct fixed $\mu_j$, the real-source distance therefore has order $\delta$ in both norms. The earlier distance to arbitrary singular correlation matrices has order $\delta^{2(n-1)}$. The candidate class has changed; the operator norm has not.
+
+Keep exact sources distinct from measurement reports. If $\|\widehat Z-C(\lambda)\|_{\max}\le\eta$ is independently proved, a sufficient a posteriori noncollision test is
+
+$$
+|1-\widehat Z_{jk}|>\eta\quad(j<k).
+$$
+
+A repeated occurrence would make some true entry one, immediately contradicting the test. For a fixed true source, the reverse triangle inequality makes every report in its error ball pass if $2\eta<\rho_C(g)$. This threshold is sharp for reliable decisions covering both simple and repeated sources: the arithmetic midpoint between the original matrix and the attaining collision-source matrix is compatible with both at radius $\rho_C(g)/2$. Both candidates are real sources; the midpoint report need not belong to the source class. The unknown true $g$ specifies an a priori performance scale; the a posteriori test uses the report and proved error.
+
+**After losing phase, a whole cluster and an external anchor differ.** Put $d_R=\inf_{\nu\in\mathcal S}\|R(\lambda)-R(\nu)\|_{\max}$. A collision entry immediately gives
+
+$$
+d_R\ge\rho_R(g):=\frac{g^2}{\alpha^2+g^2}.
+$$
+
+For two points collapse attains this bound, with exact common-report ambiguity radius $\rho_R(g)/2$; no equality is claimed for general multiple-point sources. For the whole cluster $\lambda_j=\lambda_0+\delta\mu_j$, put $m=\min_{j<k}|\mu_j-\mu_k|>0$, $M=\max_{j<k}|\mu_j-\mu_k|$. Collapse a closest pair again; affected old and new differences satisfy $|x|,|y|\le\delta M$ and $|x-y|=\delta m$. The entrywise identity gives
+
+$$
+\begin{aligned}
+\left|\frac{\alpha^2}{\alpha^2+x^2}-\frac{\alpha^2}{\alpha^2+y^2}\right|
+ &=\frac{\alpha^2|x-y||x+y|}{(\alpha^2+x^2)(\alpha^2+y^2)},\\
+\frac{\delta^2m^2}{\alpha^2+\delta^2m^2}
+ &\le d_R\le\frac{2\delta^2mM}{\alpha^2}.
+\end{aligned}
+$$
+
+Thus squared-modulus precision for this whole cluster has order $\delta^2$. Replacing the true matrix in the a posteriori test by $R$, the condition $2\eta<\rho_R(g)$ makes every report pass; the midpoint between the two real sources above gives ambiguity at an error of the same order. This matches the exponent, not an optimal general multiple-point constant.
+
+A fixed external anchor can restore a linear scale. Take $\lambda=(0,\delta,b)$ with $b>0$ and $0<\delta\le b/2$, and put $F(t)=\alpha^2/(\alpha^2+t^2)$. If a candidate's first two labels collide, their two anchor entries must coincide. The maximum error is therefore at least half the difference of the two original entries:
+
+$$
+\frac{|F(b)-F(b-\delta)|}{2}
+ =\frac{\alpha^2\delta(2b-\delta)}{2(\alpha^2+b^2)(\alpha^2+(b-\delta)^2)}
+ \ge c\delta,\qquad c=\frac{3\alpha^2b}{4(\alpha^2+b^2)^2}>0.
+$$
+
+If the collision involves the anchor, the corresponding original gap is at least $b/2$, giving error at least $q=b^2/(4\alpha^2+b^2)$. The three possible collision pairs exhaust all repeated triples; since $\delta\le b/2$, the lower bound is $\min(c,2q/b)\delta$. Collapsing the first pair gives the upper bound $2b\delta/\alpha^2$: use the entrywise difference identity for the anchor entries and $\delta^2/(\alpha^2+\delta^2)\le\delta^2/\alpha^2$ for the collision entry. Squared-modulus precision is therefore linear in this geometry, rather than quadratic; omitted exterior data can change the precision exponent.
+
+These are manual finite real-source results. Approximate satisfaction of the realizability conditions is not exact membership; establishing the true candidate's source and bounding report errors are separate obligations. The phase convention, fixed height, complete labels and error norm cannot be dropped, nor can scalar energy recover all matrix entries. Actual zero data must still be acquired noncircularly: assuming distinct zeros to construct a matrix cannot prove those zeros distinct.
+
 **Adaptive height and the missing acquisition.** If $h=\kappa\delta$ for fixed $\kappa>0$, then
 
 $$
