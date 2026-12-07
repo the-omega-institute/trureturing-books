@@ -166,6 +166,21 @@ For every $\rho$ with $0<\operatorname{Re}\rho<1$ and $\zeta(\rho)=0$, prove $\z
 
 Extensions across function families also require separating covered cases from general frontiers. For a finite abelian extension $K/\mathbb Q$, the classical factorization $\zeta_K(s)=\prod_\chi L(s,\chi)$, with $\chi$ ranging over the primitive Dirichlet characters attached to the characters of $\operatorname{Gal}(K/\mathbb Q)$, already reduces critical-strip zero localization to Dirichlet GRH (literature result; see L. C. Washington, *Introduction to Cyclotomic Fields*, second edition, Chapter 4, 1997, [10.1007/978-1-4612-1934-7](https://doi.org/10.1007/978-1-4612-1934-7)). Such Dedekind functions must not be relisted as unresolved cases. Still open are Dedekind GRH for general number fields, GRH for general unitarily normalized Hecke $L$-functions, including imaginary-quadratic characters outside the Dirichlet family, and GRH for general $\mathrm{GL}_2$ automorphic $L$-functions. Higher-dimensional Artin $L$-functions require separate treatment of holomorphy and zero localization. Neither the Dirichlet terminal statements above nor the Ramanujan bounds on this chapter's finite Hecke shells establish these general claims.
 
+::: {.remark #rem-ch15-post-grh-status-matrix title="Post-GRH status matrix: what is frozen, reduced, or still open"}
+The following matrix is an evidence map, not an additional RH theorem. `LEAN ✓` means that this book cites a frozen declaration with a concrete GID; `WRITTEN` records a literature reduction used here without a new frozen declaration; `OPEN` means that a new theorem would need genuinely new analytic or spectral input.
+
+| Family or question | Evidence carried by this book | Status after the frozen Dirichlet layer | Missing obligation |
+| --- | --- | --- | --- |
+| $\zeta(s)$ and Dirichlet $L(s,\chi)$ | The frozen declarations `D5/S3/Zeros/GRH.riemannHypothesis` and `D5/S3/Zeros/GRH.LFunction_eq_zero_re` cited in the companion volume | **LEAN ✓** for the stated classical and Dirichlet scopes | None for zero localization in those scopes; simplicity is separate |
+| Finite abelian $K/\mathbb Q$ | The factorization into primitive Dirichlet $L$-functions quoted above | **WRITTEN** reduction; no new book declaration | Track the factors and their multiplicities for any downstream claim |
+| General Dedekind $\zeta_K$ | No frozen declaration is cited here | **OPEN** (ERH) | A zero-localization theorem for arbitrary number fields |
+| General unitarily normalized Hecke $L$-functions | Analytic continuation and functional equations are established; the frozen Dirichlet theorem covers a subfamily | **OPEN** for general GRH | Critical-line localization beyond the covered subfamily |
+| Artin $L$-functions of dimension $>1$ | Finite Hecke-shell Ramanujan bounds do not supply Artin analytic continuation | **OPEN** | Holomorphy (where required) and zero localization, separately |
+| Simple zeros, pair correlation, and a Hilbert–Pólya operator | The multiplicity examples and the problem immediately above show why location alone is insufficient | **OPEN** | Multiplicity control, correlation limits, or a multiplicity-preserving self-adjoint spectral realization |
+
+This ordering prevents a common category error: a frozen theorem for a Dirichlet $L$-function can be consumed by a written factorization argument, but it cannot silently become a frozen theorem for every Dedekind, Hecke, or Artin $L$-function. The finite Toeplitz criterion [@thm-ch15-toeplitz-circle] and its Hecke specialization above supply an analogy and a test obligation; the global zero-localization theorem remains a separate input.
+:::
+
 ## 15.3 Complete Algebraic Proof of the Universal Norm-5 Eigenvalue Identity
 
 Let us now bring the abstract PSD criterion down to concrete, rock-solid integer algebra. On the fundamental spin-$1$ shell $V_1$ of $\mathrm{SO}(3, \mathbb{Q})$ (the Chebyshev character shell of [Chapter 10](ch10-peter-weyl-rational-spin-shells.md)), the homogeneous ray fidelity relative to $\mathbf{o} = (1, 0, 0, 0)$ is
