@@ -1,6 +1,6 @@
 # CM Comparison Weights: Feasibility and Limits
 
-The [eleven-sector integer-norm appendix](appendix-b-cm-eleven-sector.md#sec-ou-appb-cm-eleven-integer-norms) fixes the Hermitian decomposition, complete row suppliers and signed quartic norm test. This appendix proceeds from positive weights and exact updates to paired suppliers, then distinguishes weak and strict comparison feasibility, obstructions for all positive weights, and the feasible boundaries of positive affine families and shared parameters.
+The [eleven-sector integer-norm appendix](appendix-b-cm-eleven-sector.md#sec-ou-appb-cm-eleven-integer-norms) fixes the Hermitian decomposition, complete row suppliers and signed quartic norm test. This appendix proceeds from positive weights and exact updates to paired suppliers, then distinguishes weak and strict comparison feasibility, obstructions for all positive weights, and the feasible boundaries of positive affine families and shared parameters. The final section extends the two-action supplier to positive concave profiles and separates its abstract gain from its native zero-gain test.
 
 The [supplementary roots](appendix-b-cm-eleven-sector.md#sec-ou-appb-cm-eleven-supplementary-roots) and [original endpoints](appendix-b-cm-endpoints.md) retain the actual certificates; the [weighted form domain](appendix-b-cm-eleven-sector.md#sec-ou-appb-cm-eleven-form-domain) still governs infinite-carrier closure. The complete combinations below are manual arguments (`ARGUED`); the frozen complex row estimate supplies Lean evidence only for the explicitly cited step.
 
@@ -573,4 +573,96 @@ The [exact isolating intervals and active row indices](appendix-b-cm-endpoints.m
 
 To prove attainment, set $s_l=-B_l/A_l$ and $s_u=B_u/(-A_u)$. At every fixed $s>0$ the original row residual strictly decreases with $F$ on these intervals; hence $s_l$ strictly increases and $s_u$ strictly decreases. Continuity and the endpoint signs give a unique meeting $(F_*,s_*)$, the unique root of $E$ in the interval. Bound $s_*$ by $[\max(s_l(F_{\rm lo}),s_u(F_{\rm hi})),\min(s_l(F_{\rm hi}),s_u(F_{\rm lo}))]$. Each of the other $90110$ rows passes at both parameter endpoints at $F_{\rm hi}$. Affinity in $s$ and monotonicity in $F$ therefore preserve every inactive row at $(F_*,s_*)$, while the two active rows are equalities. Above $F_*$ those rows conflict; downward feasibility excludes every still higher target. Thus $F_*$ is an attained maximum for the shared-ratio comparison family. Each complete inactive-box audit passes $450552$ exact assertions. This does not optimize separate affine ratios, unrestricted positive weights or true CM energy, and does not imply general attainment at a zero-weight boundary.
 
-For $1137\le|p|\le1152$, the common ratio $19/8$ gives $W_{pi}=11v_{pi}+8q_p-19m_p$ and $C_{pi}=11c_{pi}+(8q_p-19m_p)b_{pi}$, with normalized weights in $[1,19/8]$, at most $58$ bits for weights/actions, and fully debited floor $>733/100$. The original floor is $27748755841393/4300800000000>129/20$; separately minimized all-ones paired, fixed diagonal-paired and affine floors are $27756450372643/4300800000000$, $7859677534567/1075200000000$ and $63099782385911/8601600000000>22/3$, all at $p=1143$. The affine gain over diagonal pairing is $27107/1048576$. The original-basis constant coefficient is negative on $1138,1140,1143,1144,1145,1147,1148,1152$; positive weights must still allow these signed coefficients. The [original endpoints and all four roots](appendix-b-cm-endpoints.md) reach $1151$ pairs; the mixed-floor table reaches $94$ conclusions. The [versioned sources, complete receipts and exact proof](https://github.com/the-omega-institute/trureturing-experiments/tree/11acdaa88c4ca5fe7b55427af3ba6c1f786e7e7a/experiments/cm-eleven-sector/p1137-1152) retain all $90112$ rows, real native exits $0$, $253800448$ upper-triangle entries and the $9680$/$80$ independent entry samples. All full Gamma tails, signed terms, primitive corrections, ordered endpoints, integer/sign/equality guards, the weighted domain and one crossing debit remain. These are manual `ARGUED` certificates, without new Lean verification or independent complete native replay.
+For $1137\le|p|\le1152$, the common ratio $19/8$ gives $W_{pi}=11v_{pi}+8q_p-19m_p$ and $C_{pi}=11c_{pi}+(8q_p-19m_p)b_{pi}$, with normalized weights in $[1,19/8]$, at most $58$ bits for weights/actions, and fully debited floor $>733/100$. The original floor is $27748755841393/4300800000000>129/20$; separately minimized all-ones paired, fixed diagonal-paired and affine floors are $27756450372643/4300800000000$, $7859677534567/1075200000000$ and $63099782385911/8601600000000>22/3$, all at $p=1143$. The affine gain over diagonal pairing is $27107/1048576$. The original-basis constant coefficient is negative on $1138,1140,1143,1144,1145,1147,1148,1152$; positive weights must still allow these signed coefficients. The [original endpoints and all four roots](appendix-b-cm-endpoints.md) through $p=1152$ contain $1151$ pairs; the corresponding mixed-floor prefix contains $94$ conclusions. The [versioned sources, complete receipts and exact proof](https://github.com/the-omega-institute/trureturing-experiments/tree/11acdaa88c4ca5fe7b55427af3ba6c1f786e7e7a/experiments/cm-eleven-sector/p1137-1152) retain all $90112$ rows, real native exits $0$, $253800448$ upper-triangle entries and the $9680$/$80$ independent entry samples. All full Gamma tails, signed terms, primitive corrections, ordered endpoints, integer/sign/equality guards, the weighted domain and one crossing debit remain. These are manual `ARGUED` certificates, without new Lean verification or independent complete native replay.
+
+## Two Complete Actions Bound Positive Concave Profiles {#sec-ou-appb-cm-eleven-concave-weights}
+
+Affine weights use only two endpoint values. Allowing the profile to bend upward in the interior still permits a conservative supplier from the same two complete actions, without another matrix multiplication. The following self-contained manual argument (`ARGUED`) gives strict examples beyond the affine family and retains the tests showing no gain on the native carriers.
+
+On a finite nonempty index set, let $M$ be entrywise nonnegative and $v_i>0$, retaining $b=M\mathbf1,c=Mv$. Suppose $m=\min v<q=\max v$, choose $m<k<q$, and define
+
+$$
+\begin{aligned}
+e_i&=v_i-m,\qquad f_i=q-v_i,\\
+t_i(k)&=\min\left(\frac{e_i}{k-m},\frac{f_i}{q-k}\right),\\
+h_i(k)&=\min\left(\frac{c_i-mb_i}{k-m},\frac{qb_i-c_i}{q-k}\right).
+\end{aligned}
+$$
+
+Entrywise nonnegativity gives $mb_i\le c_i\le qb_i$, hence $h_i(k)\ge0$. Multiply each of the two affine upper bounds on the tent profile $t_j(k)$ by $M_{ij}\ge0$ and sum to obtain $(Mt(k))_i\le h_i(k)$. Zero rows have $b_i=c_i=0$, with no division by $b_i$; symmetry is unnecessary at this stage.
+
+Take $\alpha,\beta>0,\gamma\ge0$. Since $e+f=(q-m)\mathbf1$, the weight $w=\alpha e+\beta f+\gamma t(k)$ satisfies $w_i\ge\min(\alpha,\beta)(q-m)>0$, and
+
+$$
+(Mw)_i\le\alpha(c_i-mb_i)+\beta(qb_i-c_i)+\gamma h_i(k).
+$$
+
+Retain $r\ge0,P>0,H_i\ge0$ and the sign conditions $d_i=2r^2-H_i\ge0$ from the [paired gate](#sec-ou-appb-cm-eleven-paired-gate). Set
+
+$$
+\begin{aligned}
+A_i&=d_i^2e_i-2P^2(c_i-mb_i),\\
+B_i&=d_i^2f_i-2P^2(qb_i-c_i),\\
+C_i(k)&=d_i^2t_i(k)-2P^2h_i(k).
+\end{aligned}
+$$
+
+The linear conditions $\alpha A_i+\beta B_i+\gamma C_i(k)\ge0$ imply $d_i^2w_i\ge2P^2(Mw)_i$. If $M,H$ also satisfy the complete Hermitian decomposition and original supplier hypotheses above, the paired gate gives $\|Q\|\le r/D$ in the original Euclidean norm; the moment conditions on an arbitrary nonnegative matrix alone do not imply this norm conclusion. Weak equality remains valid, while the strict Gamma lower endpoints separately give strict matching bounds. Setting $\gamma=0$ recovers every positive affine weight, including signed coefficients in the original $\{\mathbf1,v\}$ basis; negative $\gamma$ is outside the argument. This is an exact linear test for the stated conservative supplier, rather than exact optimization of the actual $Mt(k)$ or all positive weights.
+
+**Row-wise sharpness at retained knots and the complete concave cone.** For $b_i>0$, put $\mu=c_i/b_i$. If $k$ is an actual value of some $v_j$, distribute total mass $b_i$ between support points $m,k$ when $\mu\le k$, and between $k,q$ when $\mu\ge k$. Both constructions preserve first moment $c_i$ and attain $h_i(k)$. The zero row attains zero. Thus the bound is optimal row by row given only mass and first moment; these separately chosen rows need not assemble into one symmetric matrix.
+
+For several retained knots $k_j$ and $\gamma_j\ge0$, the summed upper bound is also attainable row by row: mix between adjacent distinct retained values bracketing $\mu$. Every supported tent is affine on that interval, so the same row attains all its upper bounds simultaneously. Write the distinct retained values as $x_0=m<\cdots<x_d=q$, and let $\sigma_j$ be the interpolation slope of a strictly positive concave profile on $[x_j,x_{j+1}]$. The profile equals its positive endpoint chord plus these tents, where
+
+$$
+\begin{aligned}
+\alpha&=\frac{w(q)}{q-m}>0,\qquad\beta=\frac{w(m)}{q-m}>0,\\
+\gamma_j&=(\sigma_{j-1}-\sigma_j)\frac{(x_j-m)(q-x_j)}{q-m}\ge0
+\qquad(1\le j<d).
+\end{aligned}
+$$
+
+The two sides have the same endpoint values and the same slope decrease at every interior knot, proving the decomposition at all retained values. Thus two complete actions give a finite linear feasibility problem for the entire positive concave-profile family. Sites with equal $v$ values still receive equal weights, and joint symmetry constraints on the unknown rows remain unused.
+
+A knot outside the retained support need not give a sharp bound. For $v=(1,3),k=2,b_i=1,c_i=2$, the tent vanishes at both retained points, so its actual action is zero whereas $h_i=1$. In general, the exact finite-support moment bound is the concave polygon through the retained profile values, evaluated at $\mu$ and multiplied by $b_i$. Concavity gives the upper bound and adjacent-point mixing attains it. A continuous tent with a knot in a support gap can lie strictly above this polygon.
+
+**Genuine Hermitian examples strictly separate concave and affine families.** Take
+
+$$
+\begin{aligned}
+J&=\operatorname{diag}\left(\begin{pmatrix}1&2\\2&4\end{pmatrix},\begin{pmatrix}4&2\\2&1\end{pmatrix}\right),\qquad v=(1,2,3,4),\\
+D&=P=1,\qquad H=0,\qquad r=2,\qquad Q=aJ,\qquad R=Q^2,\qquad M=2|R^2|=250a^4J.
+\end{aligned}
+$$
+
+Here $J^2=5J$. At $k=5/2$, $t=(0,2/3,2/3,0)$ and the weight is $w=\mathbf1+(3/2)t=(1,2,2,1)$. Each row is supported on one side of the knot, so $h=Mt$. For $a=2/5$, $Mw=32w$ attains the weak gate. For $a=39/100$, $M=(2313441/400000)J$, and
+
+$$
+\|Q\|=39/20<2,\qquad
+64w-2Mw=\left(\frac{246559}{40000},\frac{246559}{20000},\frac{246559}{20000},\frac{246559}{40000}\right)>0.
+$$
+
+Reversal preserves $M$ and feasibility. Averaging any positive affine weight with its reversal gives a positive constant vector; feasibility of the former would imply feasibility of the latter. But the maximum row sums in the two examples are $192/5$ and $6940323/200000$, both above the threshold $32$, excluding every positive affine weight. The same separating profile uses retained knots $2,3$: $t(2)=(0,1,1/2,0)$, $t(3)=(0,1/2,1,0)$, and $w=\mathbf1+(2/3)(t(2)+t(3))$; both moment bounds are exact.
+
+The separation survives nonzero coupling between every block. Replace the matrix by $Q=(39/100)J+(1/1000)\mathbf1\mathbf1^{\mathsf T}$, retaining the other parameters. Now $M=2|Q^4|$ is strictly positive entrywise and $\|Q\|\le977/500<2$. The preceding midpoint moment supplier gives the gate residual
+
+$$
+64w-2\left(\frac{c-mb}{3}+\frac{qb-c}{3}+\frac32h\right)
+=\left(\frac{16862955447}{3125000000},\frac{8641264283}{781250000},\frac{8641264283}{781250000},\frac{16862955447}{3125000000}\right)>0.
+$$
+
+Reversal symmetry persists, while the maximum row sum $546172520993/15625000000>32$ still excludes every positive affine weight. These are explicit Hermitian comparison examples, without a claimed realization by the fixed native CM blocks.
+
+**The rational midpoint test and native zero gain.** For $k=(m+q)/2$, use the proportional integer tent $T_i=2\min(e_i,f_i)$ with supplier $\widehat h_i=2\min(c_i-mb_i,qb_i-c_i)$, requiring no new complete matrix action. Positive scaling preserves the weight cone. Normalize $\alpha+\beta+\gamma=1$, then intersect the closed triangle $\alpha,\beta,\gamma\ge0$ with every rational row half-plane, retaining degenerate segments and points. The feasible polytope contains a point with $\alpha,\beta>0$ exactly when both coordinates are positive somewhere; averaging all its vertices makes both positive at once. Reject a polytope confined to a zero-endpoint face, while retaining the affine edge $\gamma=0$ and positive weak singleton cases. Increasing the radius on the nonnegative $d$ branch preserves feasibility; integer acceptance and preceding-integer rejection establish leastness only within this conservative midpoint family.
+
+Across all $90112$ rows on $1153\le p\le1168$, the midpoint integer radius equals the affine radius carrier by carrier, giving no native gain. The four separately minimized floors, each including one complete crossing debit, are
+
+$$
+\begin{aligned}
+F_{\rm original}&=\frac{281750777168599}{43008000000000}>\frac{131}{20},\\
+F_{\rm pair}&=\frac{70461862749181}{10752000000000},\qquad
+F_{\rm weighted}=\frac{153113200107737}{21504000000000},\\
+F_{\rm affine}&=F_{\rm midpoint}=\frac{307876335762349}{43008000000000}>\frac{143}{20}.
+\end{aligned}
+$$
+
+All four minima occur at $p=1161$; the affine gain over the fixed diagonal-paired floor is $40227/1048576$. Affine weights and actions require at most $125$ and $163$ bits respectively; postprocessing uses arbitrary-precision integers and inherits no native fixed-width guarantee. The [original sources, complete receipts and argument](https://github.com/the-omega-institute/trureturing-experiments/tree/703a1f1c8294c3e22dec7e33e5a7ab5a51bdd452/experiments/cm-eleven-sector/p1153-1168) retain every original endpoint, actual exit and complete-row acceptance and preceding-integer rejection. Original production covers $253800448$ upper-triangle entries; independent checks sample only $9680$ first-square entries and $80$ fourth-power entries, without a second complete native replay. Full Gamma tails, signed arithmetic, primitive corrections, ordered endpoints, integer/sign/equality guards, the weighted form domain and one crossing debit remain intact. This zero-gain test does not determine other concave shapes, actual tent actions, unrestricted positive weights or stronger true CM energy; the continuous $17/2$ target remains unresolved. None of these additions has new Lean verification.
