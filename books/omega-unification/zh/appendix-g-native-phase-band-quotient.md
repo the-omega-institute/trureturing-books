@@ -274,3 +274,35 @@ $$
 取几何增长的点列 $u_j\to\infty$，使其超出所有 $b_i$、目标和 $1/(4X)$。在未归一化的变换测度中加入尾部 $\nu_\varepsilon=\varepsilon\sum_j(1+u_j)^{-1}\delta_{u_j}$。其关于 $\psi_\ell$ 的矩向量为 $O(\varepsilon)$。用右逆将 $p_i$ 调整 $O(\varepsilon)$，使调整后的交错点质量与尾部的总矩向量精确为零。取充分小的正 $\varepsilon$，所有调整后的权重仍严格为正。
 
 对选定支撑上的每个 $u$，将未归一化变换测度的质量乘以 $X(1+u)/(1-u_{Xu}^2)$，恢复位于 $x=Xu$ 的原谱质量。变换后的尾部在每个 $u_j$ 的质量与 $\varepsilon X$ 同阶，因此总质量无穷，且关于 $(1+x)^{-1}$ 的加权质量有限。最后在每个 $x_i$ 加入正的原谱质量。由于 $Q(-y_i)=0$，其变换质量对所有测试函数的贡献为零。即使 $x_i=1/4$，对应变换质量为零，结论仍成立。除以 $S(X)$ 只引入公共正因子。最终所得 $\vartheta_X$ 满足所有消去方程，故 $H_X$ 在这些宽度上精确满足多项式相容性。
+
+## 接近盲测平面时的最优恢复界
+
+令 $0<\gamma_0\le1/4$ 随尺度变化，允许所有满足 $\gamma\in[\gamma_0,1/2]$ 的标架。在固定带宽内确定性恢复半径为 $d$ 的偏移盒时，极小极大误差的一致上界为
+$$
+ O\!\left(
+ d\min\left\{1,\ \xi
+  \left(\frac{1}{\gamma_0 B_X\beta_X}
+       +\frac{1}{\gamma_0^2\delta_X}\right)
+ \right\}\right).
+$$
+在完整合法偏移盒上，同一构造给出不截断的界，其中第二项的 $d/(\gamma_0^2\delta_X)$ 改为 $D/(\gamma_0^2\delta_X)$，$D=\max_i|d_i|$ 为真实偏移的最大幅值。若带宽区间的 $\beta_X$ 与 $\delta_X$ 都有一致正下界，半径为 $d$ 的偏移盒上，极小极大误差量级为
+$$
+ \Theta\!\left(
+ d\min\left\{1,\ \xi
+  \left(\frac{1}{\gamma_0 B_X}+\frac{1}{\gamma_0^2}\right)
+ \right\}\right).
+$$
+固定 $k$ 时，这些常数在充分大的 $X$ 上对 $\gamma_0$ 一致。下界允许在带内自适应选取宽度，其中用于法向分量校准的那一对模型只用到 $\gamma\in[\gamma_0,2\gamma_0]$。
+
+证明上界，使用原来的 $k+1$ 节点恢复法。$a$ 的误差为 $O(\xi/\delta_X)$，各 $z_i=d_i m_E$ 的误差为 $O(d\xi/(B_X\beta_X))$。将 $a$ 的估计投影到 $\gamma(a)\ge\gamma_0$ 的闭圆盘，保持原有误差量级。记投影及其法向分量幅值为 $\widehat a,\widehat\gamma$。$T_{\widehat a}$ 的算子范数至多为 $1/\gamma_0$。令 $f(s)=1/[s(1+s)]$，对真实的 $m_E$ 使用分解
+$$
+ T_{\widehat a}-T_a
+ = f(\widehat\gamma)(\widehat a\widehat a^{\mathsf T}-aa^{\mathsf T})
+  +[f(\widehat\gamma)-f(\gamma)]aa^{\mathsf T}.
+$$
+第一项作用在 $m_E$ 上的范数至多为 $2\|\widehat a-a\|/\gamma_0$。由正交关系得 $|a\cdot m_E|\le\gamma$，由 $f(s)=1/s-1/(1+s)$ 得 $|f(s)-f(t)|\le2|s-t|/(st)$。所以第二项的作用至多为 $C|\widehat\gamma-\gamma|/\widehat\gamma$。又有 $|\widehat\gamma-\gamma|\le2\|\widehat a-a\|/(\widehat\gamma+\gamma)$，从而
+$\|(T_{\widehat a}-T_a)m_E\|\lesssim\|\widehat a-a\|/\gamma_0^2$。因此变换后的向量近似 $d_iT_a m_E$，误差量级为 $O(d\xi/(\gamma_0 B_X\beta_X)+D\xi/(\gamma_0^2\delta_X))$。用最大范数向量确定公共方向，可在一个整体符号下恢复全部标量。对小偏移盒结合零估计器即可得到截断上界。
+
+第一项下界取平面内单位向量 $e$，用同一标架，其投影为 $a=\sqrt{1-\gamma_0^2}\,e$ 及 $m_E=\gamma_0e$。它们来自正交单位向量 $n=\sqrt{1-\gamma_0^2}\,e+\gamma_0e_\perp$ 和 $m=\gamma_0e-\sqrt{1-\gamma_0^2}\,e_\perp$，其中 $e_\perp$ 是平面的单位法向量。比较零偏移与多项式 $p=s$ 对应的偏移。由 $\mathcal L_X(1)=1$，第二个偏移向量的半径恰为 $sd$，其中 $0\le s\le1$。由于已知测量乘子有一致正下界，两组条件均值相差至多 $O(\gamma_0 B_Xs)$。用逐点中点作公共扰动响应，得到下界 $d\min(1,\xi/(\gamma_0 B_X))$ 的量级。
+
+第二项下界采用同样方式构造法向分量幅值为 $\gamma_0$ 和 $(1+h)\gamma_0$ 的两个标架，其中 $0\le h\le1$。分别取 $p=1$ 和 $p=1/(1+h)$，使两组 $p\,m_E$ 在所有宽度相同。乘以已知乘子后的平面均值只剩 $H_X(a_1-a_0)$ 的差，且因两个法向分量幅值都至多为 $1/2$，有 $\|a_1-a_0\|\lesssim h\gamma_0^2$。两个偏移半径为 $d$ 和 $d/(1+h)$，按整体符号取商后的距离为 $dh/(1+h)$。仍取公共的中点响应，令 $h$ 与 $\min(1,\xi/\gamma_0^2)$ 同阶。两个下界的最大值与截断后的和同阶。在 $\beta_X$ 和 $\delta_X$ 有正下界时，上界中这两个量只贡献固定常数，故上下界同阶。
