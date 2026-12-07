@@ -177,6 +177,7 @@
       - [Error bounds for three Bell readings of equal-time routes](appendix-a-waist-bell-error.md)
       - [The two one-corner coarsenings and their transported frames](appendix-a-two-coarsenings-clock-and-frame.md)
     - [Reading Matched-Clock Returns with Prime Phases](appendix-g-matched-clock-prime-readouts.md)
+    - [Registered Transport of Reflected Short Routes](appendix-g-reflected-route-transport.md)
   - [G.11 Tangent-Plane Clocks from Two Right Triangles](appendix-a-two-shape-tangent-clocks.md)
     - [Calibrating a Clock from Splits and Angular Speed](appendix-g-finite-clock-calibration.md)
       - [Interior observations on six-segment routes](appendix-g-six-segment-interior-observers.md)
