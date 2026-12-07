@@ -1,0 +1,272 @@
+# Two-width recovery at a band endpoint {#ou-native-two-width-band-endpoint}
+
+For two coalescing actual zeta targets at any two predeclared distinct widths, the sharp noisy recovery rate depends on both the nuisance interpolant and the width separation. We prove this rate and optimize the predeclared design over a band with endpoint $1$. The finite-scale correction to the actual zeta resolvent gives different optimal orders on the two sides, determined by the displacement of its local minimum from the endpoint.
+
+Keep the [two calibrated plane recovery model](appendix-g-native-phase-band-quotient.md#ou-native-signed-observer-two-planes) and the coalescing zeta interpolation argument on that page. The results and proofs below are written derivations. The spectral identification uses the book's frozen classical RH [@thm-ou-ch03-imported-rh]. The analytic input is the [real-axis resolvent](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale), with the required twice differentiated proof retained here.
+
+## Model and sharp two-width rate {#ou-native-two-width-rate}
+
+Let $\mu$ be the counting measure of the actual nontrivial zeta zeros at squared ordinates $x=\gamma_o^2$. Count both signs of the ordinates with analytic multiplicity, aggregating the mass at each squared location. Take two distinct target atoms $x_1<x_2$ with
+$$
+y_i=x_i/X\longrightarrow1,\qquad g=y_2-y_1>0,\qquad
+m_X=(y_1+y_2)/2.
+$$
+Fix a compact positive interval $K=[r_-,r_+]$ with nonempty interior. The physical squared width is $z=rX$, where $r\in K$. Write
+$$
+\begin{aligned}
+u_x&=\frac{\sqrt x}{x+1/4},&
+S(z)&=\int\frac{d\mu(x)}{x+z},&
+S_2(z)&=\int\frac{u_x^2\,d\mu(x)}{x+z},&v(z)&=S_2(z)/S(z),\\
+D_i&=u_{x_i}|x_2-x_1|,&D_{\min}&=\min_iD_i,&
+B=B_X&=\frac{dD_{\min}}{X^2S(X)},\\
+Q_Y(r)&=(r+y_1)(r+y_2),&
+F_X(r)&=Q_Y(r)S(rX)/S(X),\\
+H_X(r)&=(1-v(rX))F_X(r),&
+M_X(r)&=(1+v(rX))F_X(r).
+\end{aligned}
+$$
+The legal offsets are real signed changes $d_i$ from the symmetric allocation, supported on these two atoms, with $|d_i|\le d$ and $0<d\le\min_i\mu(\{x_i\})$. Represent them by an affine polynomial $p$ and put
+$$
+\begin{aligned}
+\rho_i&=\operatorname{sgn}\!\left(\prod_{j\ne i}(x_j-x_i)\right)\frac{D_{\min}}{D_i},&
+w_i&=|\rho_i|,\\
+\mathcal L_X(p)&=\max_i w_i|p(-y_i)|,&
+d_i&=d\rho_i p(-y_i).
+\end{aligned}
+$$
+Thus the legal box is exactly $\mathcal L_X(p)\le1$, includes zero offsets, and has $w_i\asymp1$ and $\max_iw_i=1$. The first comparison follows from $u_{x_1}/u_{x_2}\to1$.
+
+Two known observation planes $E_1,E_2$ observe the same preparation in common coordinates, with orthogonal projectors $P_1,P_2$. Their normal lines have angle $0<\theta\le\pi/2$. Put $s_\theta=\sqrt{1-\cos\theta}$ and $E=\xi/s_\theta$. The unknown real pair $(n,m)$ is orthonormal in $\mathbb R^3$ and is shared across all widths and both planes. The full multiplied mean is
+$$
+Y(r)=H_X(r)n+2Bp(r)m.
+$$
+The true conditional mean in plane $\ell$ is $P_\ell Y(r)/M_X(r)$. Each reading admits an arbitrary Euclidean error of size at most $\xi$ before multiplication, separately in each plane at each width. Reading both planes at one width counts as one paired width.
+
+Predeclare $R=(r_1,r_2)$ with $r_1<r_2$ and set
+$$
+L=r_2-r_1,\qquad h=h_R=I_RH_X,\qquad W=W_R=\mathcal L_X(h).
+$$
+Let $\mathfrak R_X(R,\theta,d,\xi)$ be the minimax value of $\min_{s=\pm1}\max_i|\widehat d_i-sd_i|$ over all shared orthonormal frames, the radius-$d$ offset box and the allowed noise. For sufficiently large $X$, every distinct width pair satisfies
+$$
+\mathfrak R_X(R,\theta,d,\xi)
+\asymp d\min\left\{1,\frac{\sqrt{WE/L}}{B}\right\}.
+$$
+The constants depend on the fixed band and fixed spectrum and are uniform in the width gap, target gap, admissible $d$, plane angle and all $\xi\ge0$. The nodes may depend on the known spectrum and target locations and may approach each other arbitrarily as $X$ varies. Recovery is exact at $E=0$. This is a predeclared two-width result. The optimal adaptive recovery order for bands touching $1$ remains open.
+
+## Proof for arbitrary separation {#ou-native-two-width-proof}
+
+First check that the interpolation estimates on the preceding page apply to endpoint bands. Its compactified Stieltjes representation gives
+$$
+H_X(r)=Q_Y(r)\int\frac{1+u}{r+u}\,d\vartheta_X(u),\qquad
+d\pi_*(u)=\frac{du}{\pi\sqrt u(1+u)},
+$$
+Here $\pi_X$ is the law of $u=x/X$ under the probability weights $d\mu(x)/[(x+X)S(X)]$, and $d\vartheta_X(u)=(1-u_{Xu}^2)\,d\pi_X(u)$. The preceding page proves $\pi_X\Rightarrow\pi_*$, and the positive measure $\pi_X-\vartheta_X$ has mass $v(X)=o(1)$. The kernel and its $r$ derivative are jointly continuous and bounded on a fixed positive compact interval times $[0,\infty]$. Hence $H_X\to H=(1+r)^2/\sqrt r$ in $C^1$. Affine divided differences are bounded by the derivative, so the coefficients of $h_R$ and its derivative on the negative target interval are uniformly bounded. They converge to the corresponding quantities for $h_R^0=I_RH$, uniformly over all distinct $R$, including their Hermite limits at collisions.
+
+To check the required positive lower bound, put $A_R(r)=(r-r_1)(r-r_2)$, $C_R=(1+r_1)(1+r_2)$ and $D_R(u)=(u+r_1)(u+r_2)$. The differentiated identity on the preceding page, at $k=2$, is
+$$
+(h_R^0)'(-1)-\frac{A_R'(-1)}{A_R(-1)}h_R^0(-1)
+=\frac{C_R}{\pi}\int_0^\infty\frac{u^{-1/2}}{D_R(u)}\,du\ge j_0>0.
+$$
+A common integrable bound and the positive compact interval give $j_0$ uniformly in $R$. Choose a target with $w_*=1$. Coefficient convergence and $y_*\to1$ give $|h_R^0(-1)|\le W+o(1)$. If $W$ is below a sufficiently small fixed threshold, the identity and boundedness of $A_R'/A_R$ imply $h_R'\ge j_0/4$ for large $X$. Thus
+$$
+g\,j_0/4\le|h_R(-y_1)-h_R(-y_2)|\le C W.
+$$
+If $W$ exceeds that threshold, $g\to0$ gives the same comparison. Consequently $W\gtrsim g>0$ and $W\le C$ for every distinct pair. This argument needs a positive compact band. The interiority of $1$ was used on the preceding page to construct a separated tuned design.
+
+The polynomial $h/W$ corresponds to a legal allocation with maximal offset exactly $d$. At the two nodes $h=H_X$, and the signed preparation ratio $t$ obeys
+$$
+t(r_jX)=\frac{B}{W}(1-v(r_jX)).
+$$
+The positive resolvent weights give $|t|\le\max_i u_{x_i}\lesssim X^{-1/2}$, while $1-v\to1$ uniformly on the band. Therefore
+$$
+B/W\lesssim X^{-1/2}.
+$$
+This physical legality comparison applies at the selected nodes regardless of their separation. Also $H_X$ and $M_X$ have uniform positive lower and finite upper bounds on the band.
+
+For the upper bound, the two-plane projection operator has smallest singular value $s_\theta$. Its left inverse recovers $Y(r_j)$ from the noisy projections with error $O(E)$. Both affine Lagrange coefficients at $-y_i$ have absolute value at most $C/L$. Interpolate and apply the signed weighted evaluation $T_iq=\rho_iq(-y_i)$ to obtain vectors
+$$
+Z_i=\rho_i h(-y_i)n+2B\rho_i p(-y_i)m,\qquad
+\|\widetilde Z_i-Z_i\|\le CE/L.
+$$
+Their true norms are $O(W+B)=O(W)$. Write $a_i=\rho_i p(-y_i)=d_i/d$ and $\omega_i=\rho_i h(-y_i)$. Orthonormality gives the exact Gram correction
+$$
+Z_i\cdot Z_j-\omega_i\omega_j=4B^2a_i a_j.
+$$
+Expanding the noisy inner products yields
+$$
+\|\widetilde G-4B^2aa^{\mathsf T}\|_{\mathrm F}
+\lesssim WE/L+(E/L)^2.
+$$
+Fit the offset outer product over the compact box $[-1,1]^2$. The true vector is feasible, so the fitted and true outer products differ by at most twice this bound. For real vectors $a,b$, orient the sign of $b$ so that $q=a\cdot b\ge0$, and put $A=\|a\|$, $D=\|b\|$. Then
+$$
+\begin{aligned}
+\|a-b\|^2&=(A-D)^2+2(AD-q)\\
+&\le|A^2-D^2|+2\sqrt{A^2D^2-q^2}\\
+&\le(1+\sqrt2)\|aa^{\mathsf T}-bb^{\mathsf T}\|_{\mathrm F}.
+\end{aligned}
+$$
+The last step uses the expansion $(A^2-D^2)^2+2(A^2D^2-q^2)$ of the squared Frobenius norm. Hence the offset error is at most
+$$
+C\frac dB\left(\sqrt{WE/L}+E/L\right)
+$$
+modulo one common sign. If $WE/L\le B^2$, then $E/L\le B^2/W\lesssim W/X$, so the linear term is absorbed into the square-root term. In the remaining case output zero to obtain the cap at $d$. At $E=0$ the Gram outer products agree exactly, and the same inequality gives exact recovery, including zero offsets.
+
+For the lower bound let $E>0$, fix a sufficiently small $\varepsilon>0$, and take
+$$
+\ell(r)=r-r_1,\qquad
+a=\varepsilon\min\left\{B/W,\sqrt{E/(WL)}\right\},\qquad
+t=aW>0,\qquad q=\sqrt{1+a^2}.
+$$
+Let $e$ be a unit eigenvector of $P_1+P_2$ for its weakest eigenvalue $s_\theta^2$, and let $f\perp e$ be a unit vector. Use the two fixed real orthonormal frames and polynomials
+$$
+\begin{aligned}
+n_\pm&=(e\mp af)/q,&m_\pm&=(\pm ae+f)/q,\\
+2Bp_\pm&=\pm ah+t\ell.
+\end{aligned}
+$$
+The two models use the same positive coefficient $t$. Since the negative targets and positive nodes lie in fixed compact intervals, $\mathcal L_X(\ell)\asymp1$. Thus $\mathcal L_X(2Bp_\pm)\le CaW\le2B$, and both models lie in the original legal box.
+
+At both nodes $h=H_X$, so direct expansion gives
+$$
+Y_\pm=qH_Xe+\frac{t\ell}{q}f\pm\frac{at\ell}{q}e.
+$$
+The common first reply is exact. At the second node return the midpoint of the two models' mean readings in each plane. Since $\|P_\ell e\|\le s_\theta$ and $M_X$ is bounded below, each plane's error before multiplication is at most
+$$
+Cs_\theta atL=Cs_\theta a^2WL\le C\varepsilon^2\xi\le\xi.
+$$
+The maximum norms of the difference and sum of the two offset vectors are $daW/B$ and $dt\mathcal L_X(\ell)/B$, respectively, both comparable to $daW/B$. Their distance modulo a common sign has the same order. The common complete transcript forces every estimator to have at least half this error under one model. This proves the lower bound. At $E=0$ the stated lower bound is zero, and the exact reconstruction above handles the boundary case.
+
+## Optimal predeclared design in an endpoint band {#ou-native-two-width-endpoint-optimum}
+
+Now let $K$ have endpoint $1$. Write $r=1+\sigma s$, where $\sigma\in\{-1,1\}$ points into the band, $0\le s\le b_K$ and $b_K>0$ is fixed, with the entire band positive. Put
+$$
+G_X(r)=\frac{H_X(r)}{r+m_X},\qquad G(r)=\frac{1+r}{\sqrt r}.
+$$
+On a fixed positive neighborhood of $1$, convergence $G_X\to G$ in $C^2$ gives a unique local critical point $r_*\to1$. Define
+$$
+\delta=\bigl(\sigma(r_*-1)\bigr)_+.
+$$
+For sufficiently large $X$, the design coefficient defined using this actual finite-scale critical point satisfies
+$$
+\inf_{r_1<r_2,\ r_i\in K}\frac{W_R}{r_2-r_1}
+\asymp\min\{1,g/\delta\},
+$$
+with the right side defined to be one when $\delta=0$. The arbitrary-separation rate gives the optimal predeclared two-width risk
+$$
+\inf_R\mathfrak R_X(R,\theta,d,\xi)
+\asymp d\min\left\{1,\frac{\sqrt{E\min\{1,g/\delta\}}}{B}\right\}.
+$$
+These comparisons use the actual critical point of $G_X$ at each sufficiently large finite $X$. They state uniform orders. The next section computes the asymptotic expansion of the critical point.
+
+To prove $C^2$ convergence, apply the compactified kernel argument on a slightly larger positive interval around $1$. For $j=0,1,2$,
+$$
+\partial_r^j\frac{1+u}{r+u}=(-1)^j j!\frac{1+u}{(r+u)^{j+1}}.
+$$
+These kernels are continuous and bounded on the compactified product. Weak convergence and the removed mass $v(X)=o(1)$ give pointwise derivative convergence, and a finite net makes it uniform. Together with $Q_Y\to(1+r)^2$ and $m_X\to1$, this gives the required $C^2$ convergence. Since $G'(1)=0$ and $G''(1)=1/2$, curvature has a positive lower bound on a fixed small neighborhood and the derivatives at its endpoints have opposite signs. Thus $r_*$ exists, is locally unique and tends to $1$.
+
+For every distinct pair, the affine derivative bound and $w_i\le1$ give $W\lesssim g+|h(-m_X)|$. Conversely, $w_i\asymp1$ and evaluation at the midpoint give $|h(-m_X)|\le CW$, and we have already proved $g\lesssim W$. Hence
+$$
+W\asymp g+|h(-m_X)|.
+$$
+Direct Lagrange evaluation gives
+$$
+h(-m_X)=\frac{(r_1+m_X)(r_2+m_X)}{r_2-r_1}
+\bigl[G_X(r_1)-G_X(r_2)\bigr].
+$$
+
+Put $\Phi_X(s)=G_X(1+\sigma s)$. If the critical point lies outside the band, integrate positive curvature from that point in the local neighborhood to get $\Phi_X'(s)\ge cs$. If it lies inside, integrate the uniform lower and upper curvature bounds up or down from $s=\delta$ to obtain
+$$
+\Phi_X'(s)\ge cs-C\delta.
+$$
+Away from a small neighborhood of zero, uniform derivative convergence and $\sigma G'(1+\sigma s)>0$ extend this bound across the band after decreasing $c$. The two nodes' $s$ coordinates also have gap $L$, so the mean derivative is at least $cL/2-C\delta$. Thus for $L\ge C'\delta$, one has $|h(-m_X)|\gtrsim L$ and $W/L\gtrsim1$, including when $\delta=0$. If $L<C'\delta$, the bound $W\gtrsim g$ gives $W/L\gtrsim g/\delta$. These two cases prove the lower bound.
+
+A fixed separated pair gives $W/L=O(1)$. If $\delta>0$, place one node at $s=0$ and seek the other after the minimum with $\Phi_X(s)=\Phi_X(0)$. On a fixed small neighborhood take $0<c_0\le\Phi_X''\le C_0$. We have $\Phi_X(\delta)<\Phi_X(0)$ and $\Phi_X'(0)\ge-C_0\delta$, while
+$$
+\Phi_X(s)-\Phi_X(0)\ge-C_0\delta s+c_0s^2/2.
+$$
+For fixed $M>2C_0/c_0$, the right side is strictly positive at $s=M\delta$. The intermediate value theorem supplies a matching node in $(\delta,M\delta)$, at distance $\asymp\delta$ from the endpoint and inside the band for sufficiently large $X$. This pair has $h(-m_X)=0$, hence $W\asymp g$ and $W/L\asymp g/\delta$. Choosing the better of this pair and the fixed separated pair proves the upper bound and the risk formula.
+
+## Twice differentiated correction for the actual zeta resolvent {#ou-native-two-width-zeta-shift}
+
+In this section set $X=(x_1+x_2)/2$, so $m_X=1$, and write $\Lambda_X=\log X-2\log(2\pi)$. The tangent admission page already gives the [finite-scale correction to the single-target optimal width](appendix-g-native-tangent-admission-mask.md#ou-native-signed-optimum-width). Here we control two derivatives of $S-S_2$ directly and compute the critical point for the two targets.
+
+With the stated convention of both signed ordinates and analytic multiplicities, Riemann–von Mangoldt gives the square-counting function
+$$
+N(x)=\mu((0,x])
+=\frac{\sqrt x}{\pi}\left(\log\frac{\sqrt x}{2\pi}-1\right)
++O(\log(2+x)).
+$$
+Call the displayed smooth term $N_0(x)$ and use it for all $x>0$. It tends to zero at zero, and
+$$
+N_0'(x)=\frac{\log x-2\log(2\pi)}{4\pi\sqrt x}
+$$
+is integrable near zero against the resolvent kernel. Put $R(x)=N(x)-N_0(x)$. For $j=0,1,2$, differentiation of the Stieltjes integral is valid locally at each positive $z$, since its derivatives are dominated by a constant times $(x+z)^{-1}$ and $S(z)<\infty$. Integration by parts for the remainder gives
+$$
+\begin{aligned}
+\frac{d^j}{dz^j}\left(S(z)-\int_0^\infty\frac{N_0'(x)}{x+z}\,dx\right)
+&=(-1)^j j!(j+1)\int_0^\infty\frac{R(x)}{(x+z)^{j+2}}\,dx,\\
+\left|\frac{d^j}{dz^j}\left(S(z)-\int_0^\infty\frac{N_0'(x)}{x+z}\,dx\right)\right|
+&\le C_j\int_0^\infty\frac{\log(2+x)}{(x+z)^{j+2}}\,dx\\
+&=O_j\!\left(\frac{\log z}{z^{j+1}}\right).
+\end{aligned}
+$$
+The boundary term at zero vanishes because $N(0)=N_0(0)=0$. The term at infinity vanishes by $R(x)=O(\log(2+x))$. The last estimate follows from $x=zu$ and integrability of $(1+u)^{-j-2}(1+\log(1+u))$ as $z\to\infty$.
+
+The same substitution $x=zu$ evaluates the smooth density integral exactly as
+$$
+\int_0^\infty\frac{N_0'(x)}{x+z}\,dx
+=\frac{\log z-2\log(2\pi)}{4\sqrt z}.
+$$
+Here $\int_0^\infty du/(\sqrt u(1+u))=\pi$, and the corresponding integral with $\log u$ vanishes because inversion $u\mapsto1/u$ changes its sign. The remainder bounds above control the zeroth, first and second derivatives of the error in this approximation to $S$.
+
+Also $u_x^2\lesssim(1+x)^{-1}$ on the zeta spectrum, so $\int u_x^2\,d\mu(x)<\infty$. Differentiation under the integral gives
+$$
+|S_2^{(j)}(z)|\le C_j z^{-j-1},\qquad j=0,1,2.
+$$
+With $z=rX$, each $j$th derivative in $r$ introduces a factor $X^j$. Dividing by $S(X)\sim\Lambda_X/(4\sqrt X)$ gives, as functions on a fixed positive neighborhood of $1$,
+$$
+\frac{S(rX)-S_2(rX)}{S(X)}
+=r^{-1/2}\left(1+\frac{\log r}{\Lambda_X}\right)
++O_{C^2}(X^{-1/2}).
+$$
+Thus the integration-by-parts estimates control the errors through both derivatives used below.
+
+Since $v=S_2/S$, we have $H_X=Q_Y(S(rX)-S_2(rX))/S(X)$. Midpoint normalization gives $y_1=1-g/2$ and $y_2=1+g/2$, hence
+$$
+G_X(r)=\left(r+1-\frac{g^2}{4(r+1)}\right)
+\frac{S(rX)-S_2(rX)}{S(X)}.
+$$
+Differentiating at $r=1$ gives
+$$
+G_X'(1)=\frac{2}{\Lambda_X}+\frac{g^2}{8}
+-\frac{g^2}{8\Lambda_X}+O(X^{-1/2})>0
+$$
+for sufficiently large $X$, with $g\to0$. Since $G_X''\to G''$ uniformly near $1$, $r_*\to1$ and $G''(1)=1/2$, the mean value theorem yields
+$$
+1-r_*=\left(\frac4{\Lambda_X}+\frac{g^2}{4}\right)(1+o(1)).
+$$
+The error $O(X^{-1/2})$ is $o(1/\Lambda_X+g^2)$. This equivalent therefore holds for every coalescence rate and retains the two-target $g^2$ term.
+
+## Risks on the two sides and their scope {#ou-native-two-width-endpoint-risk}
+
+For a band extending right from $1$, sufficiently large $X$ has $r_*<1$ and hence $\delta=0$. For a band extending left, $\delta=1-r_*\asymp1/\log X+g^2$. Consequently
+$$
+\inf_R\frac{W_R}{L}\asymp
+\begin{cases}
+1,&K=[1,r_+],\quad r_+>1,\\
+\min\{1,g\log X\},&K=[r_-,1],\quad 0<r_-<1.
+\end{cases}
+$$
+If $g\log X\le1$, then $g^2=O((\log X)^{-2})$, so the left-side value of $g/\delta$ is comparable to $g\log X$. If $g\log X\ge1$, then $\delta/g\lesssim1/(g\log X)+g\lesssim1$, making the capped coefficient comparable to one. This proves the orders on both sides for every coalescence rate.
+
+The corresponding optimal predeclared two-width risks are
+$$
+\inf_R\mathfrak R_X(R,\theta,d,\xi)\asymp
+\begin{cases}
+d\min\{1,\sqrt E/B\},&K=[1,r_+],\\
+d\min\{1,\sqrt{E\min\{1,g\log X\}}/B\},&K=[r_-,1].
+\end{cases}
+$$
+When $g\log X\to0$, the left-side design coefficient $W_R/L$ is of smaller order than the right-side coefficient, and the square-root noise coefficient improves by a factor of order $\sqrt{g\log X}$. The risk retains its cap at $d$. For positive noise sequences with $E/B^2=O(1)$, the ratio of the left-side risk to the right-side risk tends to zero. More generally, $E g\log X/B^2\to0$ still gives a strict improvement in risk order. Once $E\min\{1,g\log X\}\gtrsim B^2$, both sides have risk of order $d$.
+
+The endpoint designs use the finite-scale function $G_X$. Its limit $G$ has its minimum exactly at $1$, and the twice differentiated counting term determines the leftward displacement of the finite-scale minimum. This establishes the optimal predeclared two-width order. Optimal adaptive recovery on a band touching $1$, with the second width allowed to depend on the first noisy record, remains open.

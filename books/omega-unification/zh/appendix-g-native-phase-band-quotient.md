@@ -426,7 +426,7 @@ $$
 $$
 \mathfrak R_X^{\mathrm{ad}}\gtrsim d\max\left\{\min\left(\Delta,\frac{\sqrt{\Delta E}}B\right),\min\left(1,\frac EB\right)\right\}.
 $$
-因此固定模型常数下，低噪声范围尖锐，$E\ge C_0 B$ 时已有 $\Theta(d)$ 的饱和量级。下面的双目标结果解决 $1\in\operatorname{int}K$ 时的全部噪声半径。偶数 $k\ge4$ 的中间噪声尖锐自适应量级，以及偶数 $k$ 的带只在端点接触 $1$ 的情形，仍是开放问题。
+因此固定模型常数下，低噪声范围尖锐，$E\ge C_0 B$ 时已有 $\Theta(d)$ 的饱和量级。下面的双目标结果解决 $1\in\operatorname{int}K$ 时的全部噪声半径。偶数 $k\ge4$ 的中间噪声尖锐自适应量级仍开放。带只在端点接触 $1$ 时，偶数 $k$ 的最优自适应恢复仍开放，包括 $k=2$。[双宽度端点附录](appendix-g-native-width-band-endpoint.md#ou-native-two-width-band-endpoint)证明任意互异宽度对的尖锐量级，并求出最优预先声明双宽度的端点量级。
 
 这些恢复结论和下面的积分恒等式是书面证明。实际 zeta 谱的输入沿用前文的[实轴预解式渐近式](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale)及本页的紧化 Stieltjes 极限。书中冻结的经典 RH [@thm-ou-ch03-imported-rh] 用于将完整非平凡零点谱识别为临界线上的实纵坐标，实轴渐近式和下述奇偶性计算仍需各自的解析论证。
 
@@ -476,7 +476,7 @@ $$
 $$
 \sup_{R\text{ 互异}}\bigl|W_R-|F(R)|\bigr|\longrightarrow0.
 $$
-这证明奇数及严格单侧情形的 $W_R\asymp1$，不需要目标原子的定量间距。若偶数 $k$ 的带只在端点接触 $1$，同一符号比较表明，极限消去只能发生在所有节点都等于 $1$ 时。因此保持分离的设计没有极限消去，但所有节点仍可以趋于 $1$。上述保持分离的带噪声插值上界不适用于缩小的节点间距，不能由此推断噪声收益。
+这证明奇数及严格单侧情形的 $W_R\asymp1$，不需要目标原子的定量间距。若偶数 $k$ 的带只在端点接触 $1$，同一符号比较表明，极限消去只能发生在所有节点都等于 $1$ 时。因此保持分离的设计没有极限消去，随尺度变化的消去设计必须使所有节点趋于 $1$。对 $k=2$，[双宽度端点分析](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-optimum)将碰撞节点的有限尺度调谐与显式噪声放大结合，证明最优预先声明设计的量级。
 
 设 $k$ 为偶数且 $1\in\operatorname{int}K$。在 $1$ 附近选取 $k/2$ 对互异倒数宽度，得到内部的固定分离组 $R^0$。它满足 $D_R(u)=\prod_j(1+r_ju)$，故 $F(R^0)=0$。在任意偶数 $k$ 的零点处，改变一个节点 $r_j$，对积分求导并减去 $F/(1+r_j)=0$，有
 $$

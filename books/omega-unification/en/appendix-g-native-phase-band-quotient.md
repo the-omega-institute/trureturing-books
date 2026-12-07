@@ -706,7 +706,7 @@ Recovery is exact at $E=0$. For every $E\ge0$ there is also the monotone lower b
 $$
 \mathfrak R_X^{\mathrm{ad}}\gtrsim d\max\left\{\min\left(\Delta,\frac{\sqrt{\Delta E}}B\right),\min\left(1,\frac EB\right)\right\}.
 $$
-Thus, with model constants fixed, the low-noise range is sharp and the existing saturation order is $\Theta(d)$ for $E\ge C_0 B$. The two-target result below resolves every noise radius when $1\in\operatorname{int}K$. The sharp adaptive middle-noise order for even $k\ge4$, and the even-$k$ case of bands merely touching one, remain open.
+Thus, with model constants fixed, the low-noise range is sharp and the existing saturation order is $\Theta(d)$ for $E\ge C_0 B$. The two-target result below resolves every noise radius when $1\in\operatorname{int}K$. The sharp adaptive middle-noise order for even $k\ge4$ remains open. For bands merely touching one, optimal adaptive recovery remains open for even $k$, including $k=2$. The [two-width endpoint appendix](appendix-g-native-width-band-endpoint.md#ou-native-two-width-band-endpoint) proves the sharp rate for every distinct pair and the optimal predeclared two-width endpoint order.
 
 The recovery results and integral identities in this subsection are written proofs. The actual zeta input is the earlier [real-axis resolvent asymptotic](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale) and the compactified Stieltjes limit established on this page. The book's frozen classical RH [@thm-ou-ch03-imported-rh] identifies the complete nontrivial zero spectrum with real critical-line ordinates. The real-axis asymptotic and the parity calculation still require their respective analytic arguments.
 
@@ -756,7 +756,7 @@ If every $r_j<1$, then $u+r_j<1+r_ju$ gives $F>0$. If every $r_j>1$, the inequal
 $$
 \sup_{R\text{ distinct}}\bigl|W_R-|F(R)|\bigr|\longrightarrow0.
 $$
-This proves $W_R\asymp1$ in the odd and strictly one-sided regimes without a quantitative target-spacing condition. If an even-$k$ band merely touches one, the same sign comparison shows that limiting cancellation requires every node to equal one. Thus a separated design has no limiting cancellation, although all nodes may approach one. The separated-design upper bound for noisy interpolation does not apply to shrinking width gaps, so no noisy improvement follows from this limit alone.
+This proves $W_R\asymp1$ in the odd and strictly one-sided regimes without a quantitative target-spacing condition. If an even-$k$ band merely touches one, the same sign comparison shows that limiting cancellation requires every node to equal one. A separated design therefore has no limiting cancellation, and cancellation along a varying design forces all nodes toward one. For $k=2$, the [two-width endpoint analysis](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-optimum) combines finite-scale tuning of colliding nodes with explicit noise amplification and proves the optimal predeclared order.
 
 Suppose $k$ is even and $1\in\operatorname{int}K$. Choose $k/2$ distinct reciprocal pairs near one to form an interior tuple $R^0$ with a fixed positive separation. Then $D_R(u)=\prod_j(1+r_ju)$ and $F(R^0)=0$. At any even-$k$ zero, vary one node $r_j$, differentiate under the integral and subtract $F/(1+r_j)=0$ to get
 $$
