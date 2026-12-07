@@ -670,13 +670,13 @@ All four minima occur at $p=1161$; the affine gain over the fixed diagonal-paire
 
 ## Symmetry, box caps, and the exact relaxation boundary {#sec-ou-appb-cm-symmetry-box}
 
-The two-action bounds above use only rowwise information. A symmetric comparison matrix returns a second moment for every nonnegative action, and this gives a sharper, explicitly delimited supplier. Let $M$ be a finite real symmetric entrywise nonnegative matrix, let $v_i>0$, and retain the complete actions
+The two-action bounds above use only rowwise information. A symmetric comparison matrix returns a second moment for every nonnegative action, and this gives a sharper, explicitly delimited supplier. Let $M$ be a real symmetric entrywise nonnegative matrix on a nonempty finite index set, let $v_i>0$, and retain the complete actions
 $$
 b=M\mathbf 1,\qquad c=Mv.
 $$
 For a nonnegative profile $t$, write $y=Mt$ and assume an existing supplier $y\le h$. Put
 $$
-B=\sum_i b_i t_i,\qquad C=\sum_i c_i t_i,qquad m=\min_i v_i,\quad q=\max_i v_i.
+B=\sum_i b_i t_i,\qquad C=\sum_i c_i t_i,\qquad m=\min_i v_i,\quad q=\max_i v_i.
 $$
 Finite sum interchange and symmetry give $\sum_i y_i=B$ and $\sum_i v_i y_i=C$. Thus, for every site,
 $$
@@ -700,7 +700,7 @@ U_i=\min\!\left(h_i,B,\min_{\lambda<v_i}\frac{A_-(\lambda)}{v_i-\lambda},
 $$
 with empty minima imposing no restriction. Greedy filling of the other capacities proves necessity and sufficiency; convex interpolation fills every intermediate moment. Prefix and suffix sums reduce all coordinates to exact rational comparisons. The ratio sequences decrease and then increase because their derivative numerators are nondecreasing, so adjacent-ratio search takes $O(n\log n)$ arithmetic comparisons. This is an operation count, not a measured runtime claim.
 
-For the paired CM gate, retain $d_i=2r^2-H_i\ge0$ and the original Hermitian hypotheses. For $a,\beta>0$ and $\gamma\ge0$, set
+For the paired CM gate, assume $m<q$, $D>0$, $r\ge0$, $P>0$ and $H_i\ge0$, and retain $d_i=2r^2-H_i\ge0$ and the original Hermitian hypotheses. For $a,\beta>0$ and $\gamma\ge0$, set
 $$
 w_i=a(v_i-m)+\beta(q-v_i)+\gamma t_i,\qquad
 S_i=a(c_i-mb_i)+\beta(qb_i-c_i)+\gamma u_i.
@@ -711,6 +711,6 @@ A strict Hermitian example separates this supplier from the old rowwise tent. Ta
 
 Symmetry also gives the global energy identity
 $$
-\sum_i(v_i^2b_i-v_ic_i)=\sum_{j<k}M_{jk}(v_j-v_k)^2\ge0.
+E:=\sum_i(v_i^2b_i-v_ic_i)=\sum_{j<k}M_{jk}(v_j-v_k)^2\ge0.
 $$
-Adding only this aggregate quadratic budget to fixed mass and first-moment constraints cannot improve a concave row envelope: adjacent-support mixing maximizes every concave profile while minimizing the quadratic cost. Column capacities and joint symmetry are additional information and are not included in this no-gain statement. All claims in this section are manual (`ARGUED`); the exact finite proof is preserved in the Round-294 research checkpoint, with no new Lean declaration.
+Adding only the row upper budget $\sum_j x_j(v_j-v_i)^2\le E$ to a nonnegative row with fixed mass and first moment cannot improve a concave row envelope: adjacent-support mixing maximizes every concave profile while minimizing the quadratic cost. Column capacities and joint symmetry are additional information and are not included in this no-gain statement. All claims in this section are manual (`ARGUED`); the exact finite proof and original integer receipts are preserved in the [versioned experiment materials](https://github.com/the-omega-institute/trureturing-experiments/blob/0e19c9a457baa9a820e37f98f830774800f90d01/experiments/cm-eleven-sector/p1169-1184/proof-note.txt), with no new Lean declaration.
