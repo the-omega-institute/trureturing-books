@@ -28252,6 +28252,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/ResonantCommutator.tendsto_commutator_entry": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/ResonantCommutator",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.ResonantCommutator.tendsto_commutator_entry",
+      "kind": "theorem",
+      "statement_id": "sha256:3ef34a6b42af566ba4903dac515df36c932c2139e25a8b97ccf2daae50bcd87b",
+      "line": 28,
+      "signature": "theorem tendsto_commutator_entry {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] (A : E →L[ℂ] F) (x dx : ℕ → E) (y dy : ℕ → F) (energy boundX boundY : ℝ) (hx : ∀ n, ‖x n‖ ≤ boundX) (hy : ∀ n, ‖y n‖ ≤ boundY) (hix : Tendsto (fun n => ‖dx n - (energy : ℂ) • x n‖) atTop (𝓝 0)) (hfy : Tendsto (fun n => ‖dy n - (energy : ℂ) • y n‖) atTop (𝓝 0)) : let difference : ℂ → ℂ → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/WeylContraction.no_regular_weyl_contraction": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/WeylContraction",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.WeylContraction.no_regular_weyl_contraction",
