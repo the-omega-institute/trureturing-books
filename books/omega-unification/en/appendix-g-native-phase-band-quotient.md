@@ -706,7 +706,7 @@ Recovery is exact at $E=0$. For every $E\ge0$ there is also the monotone lower b
 $$
 \mathfrak R_X^{\mathrm{ad}}\gtrsim d\max\left\{\min\left(\Delta,\frac{\sqrt{\Delta E}}B\right),\min\left(1,\frac EB\right)\right\}.
 $$
-Thus, with model constants fixed, the low-noise range is sharp and the existing saturation order is $\Theta(d)$ for $E\ge C_0 B$. The sharp adaptive order in the middle noise range and for even-$k$ bands merely touching one remains open.
+Thus, with model constants fixed, the low-noise range is sharp and the existing saturation order is $\Theta(d)$ for $E\ge C_0 B$. The two-target result below resolves every noise radius when $1\in\operatorname{int}K$. The sharp adaptive middle-noise order for even $k\ge4$, and the even-$k$ case of bands merely touching one, remain open.
 
 The recovery results and integral identities in this subsection are written proofs. The actual zeta input is the earlier [real-axis resolvent asymptotic](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale) and the compactified Stieltjes limit established on this page. The book's frozen classical RH [@thm-ou-ch03-imported-rh] identifies the complete nontrivial zero spectrum with real critical-line ordinates. The real-axis asymptotic and the parity calculation still require their respective analytic arguments.
 
@@ -852,3 +852,118 @@ $$
 Y_1(r)-Y_0(r)=-2B_X\eta\sin\alpha\,e.
 $$
 Since $\|P_\ell e\|\le s_\theta$ and $M_X$ is bounded below, the true conditional planar differences are $O(s_\theta B_X^2\eta^2)$. Choosing $c$ small puts the fixed transcript in both admissible noise balls. The difference and sum of the offset vectors have maximal norms $d\lambda W_R$ and $d\eta$, respectively. Their distance modulo sign is therefore $d\min(\lambda W_R,\eta)\asymp d\eta$. This proves the lower bound for every deterministic adaptive strategy with at most $k$ queries. A fixed separated $k$-width design gives the matching upper bound.
+
+### Sharp recovery of two coalescing targets at every noise radius
+
+For $k=2$ and $1\in\operatorname{int}K$, the sharp deterministic minimax error with at most two adaptive paired-width queries is
+$$
+\mathfrak R_X^{\mathrm{ad}}\asymp
+d\min\left\{1,\max\left\{\frac EB,
+\min\left(\frac{\sqrt{gE}}B,\left(\frac{g^2E}{B^2}\right)^{1/3}\right)\right\}\right\},
+\qquad E=\xi/s_\theta\ge0.
+$$
+Here $g=y_2-y_1>0$ and $B=B_X>0$. This is a written result in the same common orthonormal frame model and legal radius-$d$ box. Its constants are uniform as above, including in $d$, $g$, $\theta$ and $E$, for sufficiently large $X$. At $E=0$ recovery is exact. The square-root and cubic terms meet at $E=gB^2$, and saturation occurs at $E_{\mathrm{cap}}=\min(B,B^2/g^2)$. The cubic and linear terms cross at $E=g\sqrt B$ if this lies below saturation.
+
+We first record the finite-scale facts used in the proof. The two weights satisfy $w_i\asymp1$ and $\max_iw_i=1$. Every distinct pair has $cg\le W_R\le C$, with a uniform bound on the derivative of its affine interpolant $h_R$, even when the widths approach each other. The midpoint design has $W_R\asymp g$. Applying the physical legality comparison to that design gives $B/g\lesssim X^{-1/2}=o(1)$. Also $H_X$ and $M_X$ have uniform positive lower and upper bounds on $K$.
+
+Fix an interior $a<1$ whose reciprocal is interior. The preceding tuning argument supplies a fixed closed interval of possible second widths $b>a$, near $1/a$, separated from $a$. For the exact finite-scale target $y_*$ with $w_*=1$, the continuous function $b\mapsto h_{a,b}(-y_*)$ has opposite signs of fixed size at the interval endpoints for large $X$. This follows from its uniform convergence to $F(a,b)$ and the strict negative derivative at the reciprocal root. Its range therefore contains $[-\varepsilon,\varepsilon]$ for a fixed $\varepsilon>0$. The same interval permits exact midpoint cancellation. For every such $b$, set
+$$
+h=h_{a,b},\qquad
+\ell(r)=\frac{H_X(b)(r-a)}{b-a},\qquad
+q(r)=2Bp(r)=c h(r)+t\ell(r).
+$$
+Then $\ell(a)=0$, $\ell(b)=H_X(b)$, and $-C\le\ell(-y_i)\le-c_1<0$ uniformly. Legality gives $\mathcal L_X(q)\le2B$. Since $w_i\asymp1$, interpolation at the two negative targets bounds $\|q\|_{\infty,K}\le CB/g=o(1)$, hence $c$ and $t$ are uniformly bounded for these separated positive widths.
+
+For the upper bound with $0<E\le E_{\mathrm{cap}}\le B=o(1)$, reconstruct full vectors with the preceding two-projector left inverse, and divide by $H_X$ at each node. Their errors are $O(E)$. The first query is at $a$. From its reconstructed normalized vector $\widetilde Z_a$, form the pilot
+$$
+A=\sqrt{\max(0,\|\widetilde Z_a\|^2-1)}.
+$$
+After the second query, choose a model minimizing the maximum planar discrepancy over the compact legal class. The true model is feasible at discrepancy $\xi$. Thus the true model and every legal fit with discrepancy at most $\xi$ obey
+$$
+Z_a=n+cm,\qquad Z_b=n+(c+t)m,\qquad
+|c^2-A^2|\le CE,\qquad
+\bigl||t|-|t'|\bigr|\le CE.
+$$
+Primes denote any second fit. The first inequality uses $\|n+cm\|^2=1+c^2$ and bounded legal means. The second follows from $Z_b-Z_a=tm$ and the reverse triangle inequality. These estimates hold for all fits, regardless of their frames.
+
+For $0\le E\le gB^2$, use the fixed midpoint design and its proved square-root upper bound. Now suppose $gB^2\le E\le E_{\mathrm{cap}}$ and put
+$$
+T=L(BE/g)^{1/3}.
+$$
+Choose the fixed constant $L$ large. Since $E\ge gB^2$ and $E\le B^2/g^2$, one has $T\ge L\max(B,\sqrt E)$. If $A\le T$, use midpoint tuning and orient each fit by the common sign change $(q,m)\mapsto(-q,-m)$ so that $t\ge0$. Then $|c|\le CT$, $|t-t'|\le CE$, and
+$$
+\mathcal L_X(q-q')\le C(gT+E).
+$$
+This orientation also covers $t=0$.
+
+If $A>T$, orient each fit with $c>0$. For large $L$ the pilot inequality gives $c/A\in[1/2,2]$ and $|c-c'|\le CE/A$. Choose the second width to satisfy
+$$
+h(-y_*)=\kappa B/A
+$$
+with fixed $\kappa\ge8$. This is feasible in the same interval because $B/A<1/L$. At this exact target, $ch(-y_*)\ge\kappa B/2>2B$ and $|q(-y_*)|\le2B$, so $\ell(-y_*)<0$ forces $t>0$ for every fit. The residual inequality therefore gives $|t-t'|\le CE$ in the same orientation as $c>0$. The derivative bound gives $W_R\le C(B/A+g)$, hence
+$$
+\mathcal L_X(q-q')\le C\left(E+\frac{BE}{A^2}+\frac{gE}{A}\right)
+\le C(E+gT).
+$$
+Indeed $BE/T^2=gT/L^3$ and $E/A\le E/T\le T$. In both branches the signed residue formula converts this into error $Cd(E+gT)/B$ modulo one sign. The inequality $\sqrt{gE}/B\le(g^2E/B^2)^{1/3}$ holds exactly when $E\le gB^2$. In that range $E/B\le\sqrt{gE}/B$ for large $X$. On the middle range, $(E+gT)/B$ is comparable to the maximum of the linear and cubic terms. Both terms are at most one up to $E_{\mathrm{cap}}$. For $E\ge E_{\mathrm{cap}}$ output zero, proving the claimed upper bound at every radius.
+
+For the lower bound, the existing low-noise adaptive result and $\Delta_w\asymp g$ give $d\sqrt{gE}/B$ up to a fixed multiple of $gB^2$. Monotonicity of the noise classes extends this order across the interval between that threshold and $E=gB^2$. The earlier lower bound $d\min(1,E/B)$ holds for arbitrarily many adaptive queries. It remains to prove the cubic lower bound for
+$$
+gB^2\le E\le E_{\mathrm{cap}}
+$$
+Before fixing a strategy, choose sufficiently small positive constants $\alpha,\eta$ and set
+$$
+a_0=\alpha(BE/g)^{1/3},\qquad z=ga_0,\qquad Q(c)=\sqrt{1+c^2}.
+$$
+Then $\alpha B\le a_0\le\alpha B/g=o(1)$ and $z\le\alpha B$. Choose a weakest unit direction $e$ with $\|P_\ell e\|\le s_\theta$ and a unit $f\perp e$. At the first query $r_1$, return the projections of $Q(a_0)H_X(r_1)e/M_X(r_1)$. This answer is fixed before the second width is chosen. After the strategy selects its second width, pad the distinct queried widths to two distinct nodes $R$ if necessary. For a stop after one query use $r_1$ and any other legal node. Put
+$$
+h=I_RH_X,\qquad W=\mathcal L_X(h),\qquad \ell(r)=r-r_1,\qquad
+n(c)=\frac{e-cf}{Q(c)},\qquad m(c)=\frac{ce+f}{Q(c)}.
+$$
+These are orthonormal frames fixed across the band, and $\mathcal L_X(\ell)\asymp1$, $\|\ell\|_{\infty,K}\le C$. A strategy issuing no query has the same empty transcript for zero offsets and any legal offset vector of norm $d$, which already gives a stronger lower bound.
+
+If $a_0W\le B$, use the two models with frames at $c=\pm a_0$ and
+$$
+q_\pm=\pm a_0h+t\ell,\qquad t=\eta z>0.
+$$
+The coefficient $t$ is the same in both models. They are legal because $\mathcal L_X(q_\pm)\le B+C\eta z\le2B$. At the selected nodes their full multiplied means are
+$$
+Y_\pm=Q(a_0)H_Xe+\frac{t\ell}{Q(a_0)}f
+\pm\frac{a_0t\ell}{Q(a_0)}e.
+$$
+The first reply is exact in both models since $\ell(r_1)=0$. Return their midpoint at the second node. The errors are in the weak direction and have magnitude at most $Ca_0t$ before projection. Since
+$$
+\frac{a_0z}{E}=\frac{\alpha^3B}{a_0}\le\alpha^2,
+$$
+division by $M_X$ and projection put them inside the noise radius $\xi$. The difference and sum of $q_+$ and $q_-$ give offset separation modulo one sign
+$$
+\frac dB\min\{a_0W,t\mathcal L_X(\ell)\}\ge c_2 dz/B,
+$$
+using $W\ge cg$.
+
+If $a_0W>B$, then $W>g/\alpha$. At the finite target with $w_*=1$, write $h_*=h(-y_*)$ and $\ell_*=\ell(-y_*)$. Uniform affine derivative bounds give $|h_*|\ge W-Cg\ge W/2$ for small $\alpha$. Set
+$$
+t_0=-a_0h_*/\ell_*,\qquad \delta=\eta z/W,\qquad
+q_c=c h+t_0\frac{Q(c)}{Q(a_0)}\ell,
+\qquad c\in\{a_0,a_0+\delta\}.
+$$
+Use the frame $(n(c),m(c))$ for each model. Here $|t_0|\le Ca_0W$, $\delta/a_0=\eta g/W<\eta\alpha$, and $a_0=o(1)$. The polynomial $q_{a_0}$ vanishes at $-y_*$ and has derivative $O(a_0)$, so $\mathcal L_X(q_{a_0})\le Cz$. Also $|Q(a_0+\delta)-Q(a_0)|\le Ca_0\delta$ gives $\mathcal L_X(q_{a_0+\delta}-q_{a_0})\le CW\delta$. Thus both models are legal for sufficiently small fixed constants. At the same target,
+$$
+q_{a_0+\delta}(-y_*)
+=h_*\left[\delta-a_0\left(\frac{Q(a_0+\delta)}{Q(a_0)}-1\right)\right],
+\qquad |q_{a_0+\delta}(-y_*)|\ge c_3\eta z.
+$$
+Since $q_{a_0}(-y_*)=0$, both the sum and difference have this lower bound there. Their offset distance modulo one sign is at least $c_4 dz/B$.
+
+At every selected node, direct expansion gives
+$$
+Y_c=\left[Q(c)H_X+\frac{ct_0\ell}{Q(a_0)}\right]e
++\frac{t_0\ell}{Q(a_0)}f.
+$$
+The two means differ only along $e$, by at most $Ca_0\delta$. At the first node the model with $c=a_0$ gives exactly the already issued reply. The other model's full first discrepancy, and the half discrepancy at a second-node midpoint reply, satisfy
+$$
+\frac{a_0\delta}{E}=\frac{\eta\alpha^3B}{a_0W}<\eta\alpha^3.
+$$
+Projection and division by $M_X$ therefore make both replies admissible. If the second width repeats $r_1$, return the first reply again. A stop after one reply needs no further answer. These rules apply in both cases and give one complete deterministic transcript under two legal models, even though the models are chosen after the adaptive second width. Every estimator has error at least half their distance modulo one sign, proving $\mathfrak R_X^{\mathrm{ad}}\gtrsim dz/B\asymp d(g^2E/B^2)^{1/3}$ on the middle range.
+
+At $E_{\mathrm{cap}}=B$, the linear lower bound is of order $d$. At $E_{\mathrm{cap}}=B^2/g^2\le B$, the cubic lower bound is of order $d$. Monotonicity supplies saturation thereafter. Combining these with the low-noise and linear bounds proves the formula for every $E\ge0$. The argument uses $1\in\operatorname{int}K$ and two targets throughout.
