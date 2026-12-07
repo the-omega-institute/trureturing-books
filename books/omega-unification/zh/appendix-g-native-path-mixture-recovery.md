@@ -808,3 +808,31 @@ $$
 R+M e^{v\omega_j^2/2}R\bigl((|\omega_j|+R)^2+1/4\bigr)e^{-\beta R^2/2}.
 $$
 在 $|\gamma-\omega_j|<R$ 内的贡献至多为 $R$。对其余部分，$r((|\omega_j|+r)^2+1/4)e^{-\beta r^2/2}$ 在 $r\ge R$ 递减，故可用临界线两侧纵坐标的反二次质量控制尾部。给定任意矩预算 $J>0$，先取 $R<J$，再取足够大的共同 $\beta$，使所有中心均满足预算。相对于理想增益，损失至多为 $(G+sJ)\sqrt{m\sum_w w^2V_w^2}$。高斯素数幂公式中的合成二次系数由 $v+1$ 改为 $v+\beta$。[高斯素数幂观测](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+## 用平滑素数幂读数恢复路径取向
+
+记原生路径的归一化有向体积为 $D$，令 $w=\langle x,V\rangle-\langle U,r\rangle$。取 $s=1/50000$、$v=(1/500000)^2$，两个频率中心为 $\omega_1=104719.75$ 与 $\omega_2=209439.75$。定义高斯调制读数
+$$
+C_\omega(u)=\sum_{\gamma}m_\gamma
+\exp\!\left(-v\gamma^2/2-(\gamma-\omega)^2/2+i\gamma u\right),
+$$
+其中取正负两侧纵坐标并计重数。把第三章扣除背景的高斯素数幂读数 $R_v(t+u)$ 乘以 $e^{-i\omega t}$，再按 $t$ 的标准正态密度积分并取负，即得 $C_\omega(u)$。取路径移位 $u=sw$，再按有向体积 $D$ 加权取均值，就得到恢复取向的复数对比。两个已验证的曲面片段上，分裂类的节点都是 $-1,-1/2,1/2,1$。
+
+也可直接从素数幂计算读数。令 $A=1+v$、$\mu=\omega/A$、$K=e^{-v\omega^2/(2A)}$，则
+$$
+F(z)=K e^{-A(z-\mu)^2/2+iuz},\qquad
+\widehat F(\ell)=K\sqrt{2\pi/A}\,e^{-(\ell-u)^2/(2A)+i\mu(u-\ell)}.
+$$
+采用角频率约定，对 $(F(z)+F(-z))/2$ 应用 Guinand–Weil 显式公式。由于零点测度及阿基米德项密度均为偶，求和和积分可直接用 $F$。令 $L(t)=\operatorname{Re}\psi(1/4+it/2)-\log\pi$，便有
+$$
+C_\omega(u)=F(i/2)+F(-i/2)+\frac1{2\pi}\int_{\mathbb R}F(t)L(t)\,dt
+-\frac1{2\pi}\sum_{n=p^k}\frac{\log p}{\sqrt n}
+\bigl(\widehat F(\log n)+\widehat F(-\log n)\bigr).
+$$
+复算在 $n=20000$ 截断素数幂和，使用 $\Lambda(n)/\sqrt n\le1$，并对以 $\log n$ 为变量的高斯二次指数取切线，以控制余项。由 digamma 级数得 $|L(t)|\le6+3|t|$，可控制 $|t-\mu|>12$ 的积分尾项。对复算用的移位，两个尾项上界之和小于 $2\cdot10^{-18}$。算术侧给出 $C_{\omega_1}(0)=3.70963256518\ldots$ 与 $C_{\omega_2}(0)=3.55515865803\ldots$。 [高斯素数幂观测](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+Hardy 符号区间保证每个中心的 $1/4$ 邻域内至少各有一个正纵坐标，因而 $C_\omega(0)>22/25$。按冻结的 RH 输入，正负纵坐标的逆二次质量为 $2+\gamma_E-\log(4\pi)<1/20$。当 $r=|\gamma-\omega|\ge12$ 时，$r((\omega+r)^2+1/4)e^{-r^2/2}$ 递减，故窗外对归一化一阶绝对矩的贡献小于 $10^{-19}$。由此对 $|w|\le1$，校准读数 $C_{\omega_j}(sw)/C_{\omega_j}(0)$ 与 $e^{i\theta_jw}$ 的差小于 $1/4000$，其中 $\theta_1=2\pi/3$、$\theta_2=4\pi/3$。在四个节点从算术侧直接复算，还可将差界缩至 $1/250000$。
+
+已知无向 Gram 分布后，扣除取向已确定的类。每个分裂类内两条路径有相同的 $w$ 和反号体积，因此只留下有向质量差乘以体积绝对值。两个曲面片段上的归一化增益分别超过 $0.128$ 与 $0.23$。孤立失效点只有一个分裂类，取任一中心即够。将 $|w|\le2$ 代入时，归一化响应的模大于 $999/1000$，该点的增益超过 $0.24$。未除以参考值的算术对比分别具有超过 $0.45$、$0.82$ 和 $0.86$ 的增益。因此无向总质量和校准精确时，任一片段上有向质量差的欧氏误差至多为两个未归一化读数联合误差的 $20/9$ 倍。
+
+[算术高斯窗复算](https://github.com/the-omega-institute/trureturing-experiments/blob/79024ac3d4bf02917281c02b1806f0ae4a2e6f62/experiments/ch39-omega-research/replay/acute-heap-orbit-prime-window.py)
