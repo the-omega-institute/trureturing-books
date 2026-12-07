@@ -135,6 +135,36 @@ $$
 **同样两个脉冲，次序一换，终点不同。** 两个面积 $\pi/2$ 的方波，先绕 $X$ 再绕 $Y$：北极走到 $-y$；白色虚线是先 $Y$ 后 $X$，走到 $+x$。这只是两个不对易转动的数值演示，不是下面 [@prop-ordered-pulse-error] 的积分核误差界。
 :::
 
+上图用北极作为初态。固定两次脉冲的面积后，还可以改变初态与第二条转轴。下面的定理给出两种次序的最大输出间距，以及实现这一间距的方向。
+
+::: {.theorem #thm-two-pulse-order-geometry title="交换两次脉冲次序的布洛赫球最大间距" lean="D5/S3/Quantum/Dynamics/TwoPulseOrder.order_geometry"}
+设 $\vv{u},\vv{v}$ 为单位转轴，$\alpha,\beta$ 为对应的转角。哈密顿四元数提升分别为 $A=\cos(\alpha/2)+\vv{u}\sin(\alpha/2)$ 和 $B=\cos(\beta/2)+\vv{v}\sin(\beta/2)$。令 $P=BA$、$Q=AB$、$C=\overline P Q$，取 $\vv{w}=\operatorname{Im}C$，并令
+$$
+t=\sin^2(\alpha/2)\sin^2(\beta/2)\bigl(1-(\vv{u}\cdot\vv{v})^2\bigr).
+$$
+对任一单位布洛赫初态 $\vv{x}$，两种次序的输出弦长平方为
+$$
+D(\vv{x})^2=4\bigl(\norm{\vv{w}}^2-(\vv{w}\cdot\vv{x})^2\bigr).
+$$
+最大值为 $16t(1-t)$，恰在 $\vv{w}\cdot\vv{x}=0$ 时取到。若 $\vv{w}\ne 0$，恰有沿 $\vv{w}$ 正反方向的两个单位初态使弦长为零。若 $t=0$ 或 $t=1$，每个初态都给出零弦长，相对提升分别为 $1$ 和 $-1$。
+:::
+
+::: proof
+两种次序的输出分别为 $P\vv{x}\overline P$ 和 $Q\vv{x}\overline Q$。将输出之差左乘 $\overline P$、右乘 $Q$，长度保持不变，并得到 $C\vv{x}-\vv{x}C$。这个交换子是纯四元数 $2\vv{w}\times\vv{x}$。由于 $Q-P$ 的模平方为 $4t$，得到 $\operatorname{Re}C=1-2t$ 和 $\norm{\vv{w}}^2=4t(1-t)$。完整证明由 Lean 内核检查。
+:::
+
+在上图两次正交四分之一转中，$\vv{w}=(-\vv{e}_1+\vv{e}_2+\vv{e}_3)/2$。以北极为初态，两种输出相距 $\sqrt2$。初态 $(\vv{e}_1+\vv{e}_2)/\sqrt2$ 垂直于 $\vv{w}$，实现最大弦长 $\sqrt3$。绕两条正交轴各转半圈时，$C=-1$，所以两种次序在布洛赫球上给出同一旋转。Aslanbaş、Alkan 与 Karpat 分析量子开关的并发度时，在式 (19)–(28) 和附录 A 给出了相关的相位与初态依赖。 [Aslanbaş–Alkan–Karpat](https://arxiv.org/abs/2609.00168v1)
+
+::: {.theorem #thm-two-pulse-fixed-area-optimum title="固定脉冲面积时的最优转轴和初态" lean="D5/S3/Quantum/Dynamics/TwoPulseOrder.fixed_area_optimum"}
+固定 $\alpha,\beta$ 和第一条单位轴 $\vv{u}$。设 $\lambda=\sin^2(\alpha/2)\sin^2(\beta/2)$，$m=\min(\lambda,1/2)$。第二条单位轴变化时，$t$ 的取值恰为 $[0,\lambda]$。对第二条轴与单位初态联合取最大值，得到弦长平方 $16m(1-m)$。
+
+若 $\lambda=0$，任意第二条轴和初态都达到最大值。若 $0<\lambda\le 1/2$，最优第二条轴垂直于 $\vv{u}$。若 $\lambda>1/2$，最优轴满足 $(\vv{u}\cdot\vv{v})^2=1-1/(2\lambda)$。在两个正值分支中，初态还须垂直于这对轴对应的相对向量 $\vv{w}$。
+:::
+
+::: proof
+选一个垂直于 $\vv{u}$ 的单位向量，与 $\vv{u}$ 作适当的单位线性组合，即可实现 $[-1,1]$ 内任意点积。因此 $[0,\lambda]$ 内每个 $t$ 都可实现。由 [@thm-two-pulse-order-geometry]，对每对轴，初态给出的最大弦长平方为 $16t(1-t)$。该二次函数在 $t=1/2$ 前递增，之后递减，故最优参数为 $m$，并得到所述等号条件。完整证明由 Lean 内核检查。
+:::
+
 为了在严格的数学分析层面刻画三段有序脉冲积分核与理想三矩阵乘积迹 $\Tr(ABC)$ 之间的定量偏差，Lean 模块 `OrderedThreePulseTrace` 针对有限指标集 $I$ 上的任意复方阵 $X \in M_I(\mathbb{C})$ 与实步长参数 $s \in \mathbb{R}$，定义了积分脉冲核 `pulse0`：
 
 $$
