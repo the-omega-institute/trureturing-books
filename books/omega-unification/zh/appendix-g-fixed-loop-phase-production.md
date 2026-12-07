@@ -533,3 +533,91 @@ $$
 令 $G(s,t)=F(s)-B(t)$。它的导数矩阵与常矩阵的差一致为 $O(L^2)$，该常矩阵的两列为 $h_F dN_p(e_1)$ 和 $-h_B dN_p(e_3)$，其中 $h_F,h_B$ 是实际步长。常矩阵的最小奇异值有 $L$ 的正倍数作为下界。沿参数矩形内的线段积分导数矩阵之差，知当 $L$ 充分小时，$\|G(s,t)-G(s',t')\|\ge c_0 L\|(s,t)-(s',t')\|$。步长和起点只用于证明，无须在估计时求其数值。
 
 由中间段长度，真实首、末接合点满足 $\|G(s_*,t_*)\|=O(L^3)$。在参数矩形上极小化 $\|\widehat F(s)-\widehat B(t)\|$。与 $(s_*,t_*)$ 比较可知极小点上的真实残差为 $O(L^3+\delta)$，因此两个序号的误差均为 $O((L^3+\delta)/L)$。在拟合序号处取 $\widehat B$ 并归一化，即得误差为 $O(L^3+\delta)$ 的最后接合点法向。终点亏量的误差仍为 $O(L^4+L\delta+\delta^2)$。只要各组内部等间隔且采样位置满足上述范围，两条外段的时钟偏置和增益都可以独立未知。
+
+## 两条校准路径的精确相干读出 {#ou-actual-balanced-exact-route-readout}
+
+`MODEL / ARGUED` 在接点后的快门处，两条路径的最后接点法向直线夹角为 $\delta=\arccos|J_2\cdot J_3|=\Theta(L^2)$。设 $R_i=I-2|J_i\rangle\langle J_i|$。一次查询给出待测路径的受控 $R_i$。校准已知基准直线 $J_3$、角度 $\delta$ 和有符号时滞 $d=\kappa[C_2(s_0L)-C_3(s_0L)]$。已知操作与基准反射免费时，精确判别的最坏查询次数为
+$$
+n=\left\lceil\frac{\pi}{4\delta}\right\rceil.
+$$
+[最后接点的法向分离](#ou-actual-balanced-last-join-reuse)
+
+令 $W_i=R_iR_3$。$W_3=I$，而 $W_2$ 在两法向张成的平面内转过大小 $2\delta$ 的角度。取 $b=\cos(2n\delta)\le0$ 和 $p=1/(1-b)$。制备 $|v\rangle=(\sqrt{1-p}|0\rangle+\sqrt p|1\rangle)|J_3\rangle$，在控制开启的支路上执行 $W_i^n$。路径三的输出仍为 $v$，路径二的输出与它的重叠为 $1-p+pb=0$。当 $2\delta<\pi/2$ 时，$2n\delta$ 是首个进入 $[\pi/2,\pi]$ 的倍数。当 $2\delta\ge\pi/2$ 时一次即到达该区间。控制关闭的支路提供了所需的不动分量，制备只需基准直线和夹角。用 $|v\rangle\langle v|$ 及其补投影可精确读出路径。
+
+为证最优性，把共同操作与测量膨胀为保留记录的等距操作，用关闭查询的支路补足提前停止的步骤。一次查询的两种实现的相对酉矩阵，其特征值属于 $\{1,e^{2i\delta},e^{-2i\delta}\}$。当 $\delta<\pi/4$ 时，该矩阵在任一单位态上的期望实部至少为 $\cos(2\delta)$。替换一次查询造成的射影角变化至多 $2\delta$。三角不等式把 $q$ 次查询的最终射影角界在 $2q\delta$。精确判别要求膨胀后的输出正交，故 $q\ge\pi/(4\delta)$。当 $\delta\ge\pi/4$ 时零次查询给出相同输出，一次查询即为最优。$\delta=0$ 时两个反射相同。
+
+### 可逆使用路径位
+
+设待测反射可由路径寄存器相干控制，保持路径不变，并在两条路径上遵循同一相位约定。令 $P_v=|v\rangle\langle v|$，用 $P_v\otimes I+(I-P_v)\otimes X$ 将判别结果写入干净量子位。路径二得到一，路径三得到零。该位控制有符号时滞 $d$，在比较臂上使用同一个标记 $\Gamma$ 写入相位 $e^{i\Gamma d}$。随后逆转位写入及反射序列，恢复探针和路径位。这个操作同样作用在路径叠加态上。正向判别用 $n$ 次待测反射，清除再用 $n$ 次。路径与时滞表固定时，可以用同一个位控制一串标记和比较，再统一清除。
+
+对非零时滞，已登记的有符号位移回波用 $z=\Gamma d/4$。固定弧图的位移上限为 $z_{\max}>0$ 时，一次回波覆盖 $|\Gamma|\le4z_{\max}/|d|$，此处 $|d|=\Theta(L^3)$。取固定的 $0<\Lambda\le4z_{\max}$，保留高度 $\Lambda/|d|$ 的有符号泊松频带。由截断二阶矩与一个足够小的固定子带，每次使用新标记得到暗端口事件的概率阶为 $|d|\log(1/|d|)$。构造需要受控最后接点反射、两条路径的校准和同标记有符号驱动。64 门对该反射的实现需要进一步核对。 [有符号回波及保留频带成本](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+### 校准精度
+
+设基准直线的射影角误差为 $\eta$，使用角度 $\widehat\delta\in(0,\pi/2]$，并令 $\widehat n=\lceil\pi/(4\widehat\delta)\rceil$。先只替换角度。路径三仍确定地得到零，路径二错误投影的振幅由余弦的 Lipschitz 界控制在 $2\widehat n|\delta-\widehat\delta|$。把探针、已知反射和判别投影中的参考直线也换成估计值。两个参考投影相差 $\sin\eta$，因此反射序列的混合论证给出至多 $2\widehat n\sin\eta$ 的误差，制备和最终判别还各有 $O(\eta)$ 的误差。合起来，路径位的相干写入对任意路径叠加以及纠缠辅助系统均有 $O(\widehat n(|\delta-\widehat\delta|+\eta))$ 的范数误差。
+
+记两条路径中最大的错误位振幅为 $\sigma$。上述估计给出
+$$
+\sigma\le \min(1,2\widehat n|\delta-\widehat\delta|+2\widehat n\sin\eta+2\sin(\eta/2)+2\sin\eta).
+$$
+在逆转判别器前减去正确位对应的理想程序，差算子在正确位分支上为零，在错误位分支上的范数至多为二。因此任意一串按路径位控制的操作及其后的清除，来自判别的相干范数误差至多为 $2\sigma$。对固定的经典路径，整个记录是正确位程序和错误位程序的完整记录律的混合。来自判别的总变差误差至多为 $\sigma^2$，整串记录只计一次。
+
+逐次替换标记相位给出的相干时滞误差至多为 $\min(2,|\widehat d-d|\sum_j|\Gamma_j|)$。对使用独立新标记的暗端口读出，还可利用平均谱矩。设 $D=|d|$，截止高度 $T=\Lambda/D$，且 $|\widehat d-d|\le rD$、$0\le r\le1$。暗概率 $p_T(x)=\mathbb E[\sin^2(\Gamma x/2)\mid |\Gamma|\le T]$ 的导数由 $|x|\mathbb E[\Gamma^2\mid|\Gamma|\le T]/2$ 控制。连接 $d$ 与 $\widehat d$ 的区间上 $|x|\le2D$，截断二阶矩为 $O(T\log T)$，故单次概率差为 $O_\Lambda(rD\log(1/D))$。对每次读出使用公共的均匀变量进行耦合，在 $O(1/[D\log(1/D)])$ 次比较的预算下，全记录的总变差误差至多 $\sigma^2+O_\Lambda(r)$。 [保留频带的谱矩](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+## 最后接点反射与双侧旋子门字 {#ou-actual-balanced-native-reflector}
+
+`MODEL / ARGUED` 在四模载体上采用带符号的实四元数端点矩阵。64 个字母都是 $x\mapsto ax\bar b$，其中 $a,b$ 是 Hurwitz 单位。每个门字保持取向。对单位法向直线 $J$ 记 $P_J=|J\rangle\langle J|$ 和 $R_J=I-2P_J$。任何门字端点与 $R_J$ 的算子范数距离恰为 $2$。相对正交映射的行列式为 $-1$，故有特征值 $-1$。 [64 门及其十二条探测直线](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
+
+再给定带符号的标量直线反射 $R_1(x)=-\bar x$。记 $H$ 为 24 个 Hurwitz 单位。四元数共轭交换双侧作用的两个因子，所以扩充后的门字形如 $ax\bar b$ 或 $-a\bar x b$，其中 $a,b\in H$。后一类用左乘 $a$ 共轭后化为 $x\mapsto-\bar x c$，$c=\bar a b\in H$。写 $c=\cos\alpha+u\sin\alpha$，其中 $u$ 为单位虚四元数且 $0\le\alpha\le\pi$。在 $\operatorname{span}(1,u)$ 上该映射是平面反射，在正交补上是右乘 $c$，即转过大小 $\alpha$ 的角。单位的实部给出 $\alpha\in\{0,\pi/3,\pi/2,2\pi/3,\pi\}$。
+
+当 $\alpha=0$ 时所得反射为 $R_a$。其余情况下，门字减去恒等的第二奇异值为 $2\sin(\alpha/2)\ge1$。$P_J$ 的核与前两个右奇异向量的张成空间相交，所以减去恒等的任意秩一扰动后，范数仍至少为第二奇异值。因此距任意秩一反射小于 $1$ 的门字只能是十二个 Hurwitz 直线反射之一。双侧门字生成 Hurwitz 双侧群，且 $R_a=L_aR_1L_a^{-1}$，所以十二个均可实现。
+
+两条不同 Hurwitz 直线的夹角至少为 $\pi/3$。对平衡路径令 $0<\delta=\arccos|J_2\cdot J_3|$，并设 $\sin\delta\le\sqrt3/4$。若两个扩充门字对 $R_{J_2},R_{J_3}$ 的最大误差 $e<\sin\delta$，它们都必须是 Hurwitz 直线反射。若两者相同，三角不等式与 $\|R_{J_2}-R_{J_3}\|=2\sin\delta$ 矛盾。若两者不同，它们的距离至少为 $\sqrt3$，但三角不等式给出至多 $2e+2\sin\delta<\sqrt3$。故 $e\ge\sin\delta$。在固定标架的单载体端点模型中，即使加入标量反射，仍无法以 $o(L^2)$ 的误差同时实现这对反射。 [平衡路径的接点分离](#ou-actual-balanced-last-join-reuse)
+
+### 实现所需反射的相干接口
+
+在同一四模载体上，若可逆制备 $A_i|1\rangle=|J_i\rangle$ 保持路径寄存器的相干性，则在受控 $R_1$ 之前执行 $A_i^\dagger$，之后执行 $A_i$，即可得到受控 $R_{J_i}$。每次反射用一次正向和一次逆向制备。两次制备的相位在每个分支上相消。另一做法是提供带固定支路相位的旗标翻转 $P_{J_i}\otimes I+(I-P_{J_i})\otimes X$。将旗标制备为 $|{-}\rangle$ 后相干调用，旗标原样返回，开启臂得到 $-R_{J_i}$。在该控制臂再乘 $-1$ 即可。此做法需要四模信号上完整的旗标算子及两臂之间的相位约定。已有固定环路模型在两模信号上使用类似的膨胀。原文规定的未读投影删除 $P$ 与 $I-P$ 之间的非对角块，复位则是替换通道，这两条通道规格无法确定四模相干旗标算子。 [联合读出与复位的原文契约](#mirror-arc-qomega-route-coherent-source-boundary)
+
+若只给 $k$ 份待测法向副本，任意公共确定性处理器都无法在任意输入上精确实现这对反射。将处理器膨胀为等距映射。输出信号为纯态，线性性使环境态 $e_i$ 与信号输入无关。保持两种程序输入之间的内积要求
+$$
+\langle J_2,J_3\rangle^k I=\langle e_2,e_3\rangle R_{J_2}^\dagger R_{J_3}.
+$$
+两条直线不同且成锐角时，左侧为非零标量矩阵，右侧的相对反射为非标量矩阵。这给出了有限副本的确定性精确实现障碍。
+
+### 带成功旗标的精确实现
+
+仍假定两条候选直线已校准。若允许消耗 $k\ge1$ 份程序副本，并允许失败时改变信号，则可用公共处理器在成功支路上精确执行一次反射。该操作适用于任意信号及其纠缠辅助。设 $c=\cos^k\delta$、$\theta=2\delta$。在两条路径和任意输入上取同一成功概率时，最优值为
+$$
+s_*=\begin{cases}
+1-c,&\theta\ge\pi/2,\\
+1-c\sin\theta,&\theta<\pi/2,\quad c(\cos\theta+\sin\theta)\le1,\\
+(1-c^2)/[2(1-c\cos\theta)],&\theta<\pi/2,\quad c(\cos\theta+\sin\theta)>1.
+\end{cases}
+$$
+受控反射具有相同的最优成功率。固定 $k$ 而令 $\delta\to0$，有 $s_*=k/(k+4)+O_k(\delta^2)$。该结论针对单次成功操作。失败后的信号没有恢复保证，故原精确路径判别所用的可复用接口仍需要独立实现。
+
+记目标算子为 $U_i$，相对算子为 $V=U_2^\dagger U_3$。把处理器膨胀到具有正交成功和失败旗标的公共等距映射。成功支路的环境态 $e_i$ 与信号无关，记 $z=\langle e_2,e_3\rangle$。成功率 $s$ 与输入无关，故归一化的失败支路 $F_i$ 也是等距映射。保持输入的交叉内积给出
+$$
+cI=szV+(1-s)F_2^\dagger F_3.
+$$
+当 $0<s<1$ 时，可行性等价于存在 $|z|\le1$ 使 $\|cI-szV\|\le1-s$。为证充分性，选取内积为 $z$ 的成功环境态。令 $K=(cI-szV)/(1-s)$，取 $F_2=(I,0)^{\mathsf T}$ 和 $F_3=(K,\sqrt{I-K^\dagger K})^{\mathsf T}$。它们满足 $F_2^\dagger F_3=K$。两条程序输入及任意信号在映射前后具有相同的 Gram 矩阵，因此在其联合张成空间上定义了公共等距映射，并可添加环境维数延拓。
+
+$V$ 的谱为 $1,e^{i\theta},e^{-i\theta}$，忽略重数。当 $\theta\ge\pi/2$ 时，谱的凸包含零。因此对任意 $w$，三个 $|c-w\lambda|$ 的最大值至少为 $c$。$w=0$ 达到该值。当 $\theta<\pi/2$ 时，对固定 $r=|w|$，$we^{i\theta}$ 与 $we^{-i\theta}$ 的较小实部至多为 $r\cos\theta$。取 $w=r$ 达到此界，且谱点 $1$ 的距离不更大。故在 $0\le r\le s$ 上取 $r=\min(s,c\cos\theta)$。若 $1-c\sin\theta\ge c\cos\theta$，最优点满足第二种公式。否则可行区间的右端低于 $c\cos\theta$，将 $\sqrt{c^2+s^2-2cs\cos\theta}\le1-s$ 平方即得第三种公式。最后由 $1-c^2=k\delta^2+O_k(\delta^4)$ 及 $2(1-c\cos(2\delta))=(k+4)\delta^2+O_k(\delta^4)$ 得到小角渐近式。
+
+### 失败后恢复信号
+
+若要求整个失败支路在计入所有恢复后精确返回原信号通道，则对两条不同的锐角直线，最大公共成功率为 $1-c=1-\cos^k\delta$。这个模型中的每个正概率精确成功支路都在膨胀环境中留下彼此正交的路径记录。
+
+恒等通道的膨胀形如 $F_i|x\rangle=|x\rangle|f_i\rangle$，其中 $f_i$ 与输入 $x$ 无关。交叉内积恒等式化为
+$$
+cI=szV+(1-s)\langle f_2,f_3\rangle I.
+$$
+$V$ 为非标量矩阵，故 $z=0$ 且 $c\le1-s$。取等号时，将两个程序态送到 $\sqrt{1-c}|1\rangle|i\rangle+\sqrt c|0\rangle|f\rangle$，其中成功记录 $|i\rangle$ 两两正交，失败态 $|f\rangle$ 公共。两输出的重叠恰为 $c$，因而此映射有等距延拓。由成功记录控制已校准的 $U_i$ 即完成构造。它在失败时保持原信号。若成功支路还需保留两条相干路径之间的非对角块，两个环境态须按给定相位一致，正交记录的要求迫使成功率为零。固定 $k$ 时，经典路径假设下的成功率为 $k\delta^2/2+O_k(\delta^4)$。
+
+若固定 $k$、保持常数成功率并要求成功时反射精确，则条件失败误差的最优阶为 $\delta$。以两个失败通道到恒等通道的半菱形距离的最大值度量该误差。为证下界，设任意输入上的成功率为 $s\ge s_0>0$，条件失败误差至多为 $\epsilon$。用新鲜程序模拟需要 $n=\lceil\pi/(4\delta)\rceil$ 次反射的精确判别器。已校准旋转平面和一个不变的正交方向时，可直接使用普通反射。最多尝试 $m=\lceil4n/s_0\rceil$ 次。若把失败通道全部换成恒等，则二项分布下尾给出成功不足 $n$ 次的概率至多 $e^{-9n/8}$，成功够 $n$ 次即精确判别。逐次替换给出每条路径上实际和理想结果的总变差距离至多 $m\epsilon$。实际协议至多消耗 $km$ 份副本，两个总程序态的迹距离至多 $\sqrt{1-\cos^{2km}\delta}\le\sqrt{km}\sin\delta=O(\sqrt\delta)$。由收缩性得
+$$
+1-2e^{-9n/8}-2m\epsilon\le\sqrt{1-\cos^{2km}\delta},
+$$
+所以 $\epsilon=\Omega(\delta)$。 [精确查询判别器](#ou-actual-balanced-exact-route-readout)
+
+上界取任意固定 $0<s<k/(k+4)$，在足够小的 $\delta$ 下取 $z=1$ 使用收缩算子构造。路径二的条件失败算子为 $I$。路径三的 Kraus 算子为 $K$ 和 $\sqrt{I-K^\dagger K}$，其中 $K=(cI-sV)/(1-s)$。由 $V$ 的酉性和 $c=1-O(\delta^2)$，有 $\|K-I\|=O(\delta)$、$\|I-K^\dagger K\|=O(\delta^2)$。即使输入与辅助系统纠缠，第一项与恒等通道的差也在迹范数下由 $(1+\|K\|)\|K-I\|$ 控制，第二项由 $\|I-K^\dagger K\|$ 控制。故条件失败误差为 $O(\delta)$。
