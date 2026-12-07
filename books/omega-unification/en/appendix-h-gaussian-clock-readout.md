@@ -63,6 +63,25 @@ The limiting worst-case squared gain decreases strictly as the half-width increa
 
 As $A\downarrow0$, the rescaled kernel converges uniformly to the constant $1$, so $L(A)\to1$. As $A\to\infty$, Plancherel gives $AL(A)\le2\pi$. Modulating a fixed unit vector by $e^{i\sqrt A u}$ shifts its frequencies by $\sqrt A$. Shifting back in the integral and applying dominated convergence gives $AL(A)\to2\pi$. The normalized squared gain of a wide window is therefore asymptotic to $\pi/A$.
 
+### A finite-width error bound {#sec-ou-gaussian-tail-window-deficit}
+
+The limiting squared gain at half-width $A$ is $L(A)/2$. Its difference from the wide-window approximation $\pi/A$ is $D(A)/(2A)$, where $D(A)=2\pi-A L(A)$.
+
+::: {.theorem #thm-ou-gaussian-tail-window-deficit title="Error of the wide-window Gaussian-tail gain" lean="D5/S3/Analytic/Fourier/CauchyWindowDeficit.physical_window_operator_deficit"}
+Let $L(A)=\|P_A\|$ for the complex $L^2$ operator and probability window above. For every $A>0$ and every integer $n\ge 1$,
+$$
+2\pi-A(1-e^{-2\pi/A})\ \le\ D(A)\ \le\ \frac{8\pi n}{A}+8\cdot4^{-n}.
+$$
+:::
+
+::: proof
+On the unit window, the Fourier density of a unit vector has mass $\pi$ and is bounded by one. The weight $e^{-2s/A}$ decreases on the positive half-line. With equal total mass, filling $[0,\pi]$ at height one maximizes the weighted integral under these two constraints. This bounds the norm from above and gives the lower bound on $D(A)$.
+
+For the reverse estimate, truncate $e^{-nu^2}$ to $[-1,1]$. Plancherel and the spatial and frequency tails of the Gaussian bound the mass lost from the frequency band $[-2n,2n]$. Modulation shifts the band to $[0,4n]$. Pairing opposite offsets about $2n$ retains at least the weight at the center. The resulting trial vector gives $A L(A)\ge 2\pi e^{-4n/A}(1-2e^{-2n})$. The bound $1-e^{-x}\le x$ and the exponential tail estimate give the stated upper bound.
+:::
+
+For $A\ge4$, choosing $n=\lceil\log_4 A\rceil$ bounds the error in the limiting squared gain by $(4\pi\lceil\log_4 A\rceil+4)/A^2$. This concerns the limiting gain obtained at each fixed $A$ under the cutoff assumptions above.
+
 ## A calibrated readout of the matched geometric delay
 
 The matched one-turn and two-turn paths have overlap-clock gap $K\log\rho$. Choose gain $z/(HK\log\rho)$ in the log-clock input and register the one-turn center at zero. The two-turn center is then one in the scaled window. At $A=1$ their limiting normalized squared energies are $\pi/8$ and $\arctan(2)/4$. Their difference is greater than $0.115$, as checked by the interval replay. This is a calibrated energy comparison of the signed tail on a log-clock interval. [Exact overlap-clock gap](appendix-g-zero-pis-signed-pointer.md#ou-zero-pis-literal-seam-turns)

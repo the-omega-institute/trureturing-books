@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ed8db186920094d80f326bff59b0096234650e7d",
-  "pinned_at": "2026-12-07T01:31:18Z",
+  "commit": "2c614fd41ce9258225fbca137b032a49ff884644",
+  "pinned_at": "2026-12-07T02:00:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1032,6 +1032,19 @@
       "statement_id": "sha256:e44b59bbf668d138e0346f714453db557953d8d141bfe82c2d55abc936a8154e",
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
+    },
+    "D5/S3/Analytic/Fourier/CauchyWindowDeficit.physical_window_operator_deficit": {
+      "module": "D5/S3/Analytic/Fourier/CauchyWindowDeficit",
+      "name": "D5.S3.Analytic.Fourier.CauchyWindowDeficit.physical_window_operator_deficit",
+      "kind": "theorem",
+      "statement_id": "sha256:7f11301cc17a1c56939f478b2ad7e735dd2b978f0ec397048bbf89003ee8d72c",
+      "line": 601,
+      "signature": "theorem physical_window_operator_deficit {A : ℝ} (hA : 0 < A) (n : ℕ) (hn : 1 ≤ n) : 2 * Real.pi - A * (1 - Real.exp (-(2 * Real.pi / A))) ≤ 2 * Real.pi - A * ‖physicalOperator hA‖ ∧ 2 * Real.pi - A * ‖physicalOperator hA‖ ≤ 8 * Real.pi * n / A + 8 * (1 / 4 : ℝ) ^ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Fourier/CauchyWindowOperator.physical_window_operator_strict_comparison": {
       "module": "D5/S3/Analytic/Fourier/CauchyWindowOperator",
@@ -15731,6 +15744,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/StaggeredUnequalMassBranch.strict_unequal_mass_staggered_small_branch": {
+      "module": "D5/S3/Geometry/Lorentz/StaggeredUnequalMassBranch",
+      "name": "D5.S3.Geometry.Lorentz.StaggeredUnequalMassBranch.strict_unequal_mass_staggered_small_branch",
+      "kind": "theorem",
+      "statement_id": "sha256:08366316038eec526e2751e7319272c7ca4b0703ba16a69935fea9afdef8b654",
+      "line": 251,
+      "signature": "theorem strict_unequal_mass_staggered_small_branch (weight : Fin 3 → ℝ) (hx : 0 < weight 0) (hy : 0 < weight 1) (_hz : 0 ≤ weight 2) (hcfl : (∑ i, weight i) < 1) (mLight mHeavy transverse : ℝ) (hL : 0 < mLight) (hH : mLight < mHeavy) (hP : 0 < transverse) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D.sixteen_timelike_ricci_design": {
       "module": "D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D",
       "name": "D5.S3.Geometry.Lorentz.TimelikeRicciDesign4D.sixteen_timelike_ricci_design",
@@ -16123,6 +16149,32 @@
       "statement_id": "sha256:9669d4236686da2c0a08f0847f97b3a1f5d9ae97bf930865b80a4b56cf68a645",
       "line": 411,
       "signature": "theorem urbantke_polynomial_identities (B : FormTriple K) : (urbantke B)ᵀ = urbantke B ∧ (urbantke B).det = (wedgeGram B).det ^ 2 / 64 ∧ exteriorSquare (urbantke B) * W K * B = density B • B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/WardGraphMinimax.indexed_ward_bipartite_risks_eq_empty": {
+      "module": "D5/S3/Geometry/Lorentz/WardGraphMinimax",
+      "name": "D5.S3.Geometry.Lorentz.WardGraphMinimax.indexed_ward_bipartite_risks_eq_empty",
+      "kind": "theorem",
+      "statement_id": "sha256:5f1c9ed8f2efc9806d120fd7a97a6d675f7cf71984ee12faf723b9e38eb4f0e3",
+      "line": 746,
+      "signature": "theorem indexed_ward_bipartite_risks_eq_empty (left right : E → V) (budget : E → ℝ) (loopless : ∀ e, left e ≠ right e) (hn : ∀ e, 0 ≤ budget e) (bipartite : (endpointGraph left right).IsBipartite) (root : V) : {radius : ℝ | ∃ estimate, Guarantees left right budget root estimate radius} = ∅",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/WardGraphMinimax.indexed_ward_minimax": {
+      "module": "D5/S3/Geometry/Lorentz/WardGraphMinimax",
+      "name": "D5.S3.Geometry.Lorentz.WardGraphMinimax.indexed_ward_minimax",
+      "kind": "theorem",
+      "statement_id": "sha256:5f1c9ed8f2efc9806d120fd7a97a6d675f7cf71984ee12faf723b9e38eb4f0e3",
+      "line": 716,
+      "signature": "theorem indexed_ward_minimax [Finite V] [Finite E] (left right : E → V) (budget : E → ℝ) (loopless : ∀ e, left e ≠ right e) (hn : ∀ e, 0 ≤ budget e) (hconn : (endpointGraph left right).Connected) (hnot : ¬ (endpointGraph left right).IsBipartite) (root : V) : let D",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
