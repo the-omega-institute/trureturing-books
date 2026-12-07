@@ -95,6 +95,7 @@ $$
 设第 $j$ 个输入的真实表和所选可行射影拟合表都在同一报告的均方根误差半径 $\varepsilon_j$ 内。可行指拟合表确实属于 $F(\mathcal P)$；任意带噪十二元组未必如此。三角不等式先给出每个输入的 $d_F$ 误差至多 $2\varepsilon_j$，再由复合界得到输出表误差至多 $2\sum_{j=1}^3\varepsilon_j$；共同半径 $\varepsilon$ 时为 $6\varepsilon$。这是已有报告误差界下的确定性保证，不提供可行拟合的存在性、采样置信度或额外输出测量的误差。标定与制备误差也须计入报告预算。
 
 对两个指定的不同候选射线，闭均方根误差球恰在 $2\varepsilon<d_F(x,y)$ 时不相交，等号时两张表的中点同时兼容。正交射线达到最大距离 $D/\sqrt6$，相同射线给出零距离；上面的输出误差也可用这个直径截断。射线 $[1+ti]$ 在非零有理数 $t\to0$ 时趋于 $[1]$，所以不存在区分全部不同输入的统一正误差半径。
+真实状态与候选同受坐标高度约束时，[有限高度的唯一标签条件](appendix-a-rational-height-separation.md#ou-rational-height-decoding)把这一中点判据用于 $qM$ 与 $qN'$。
 
 **随机射线的均值与纯度。** `ARGUED` 设每个参考使用同一个与参考无关的经典随机射线律 $\mu$，记 $\rho=\mathbb E P_X$。期望只涉及有界投影，适用于 $\mathcal P$ 上任意概率律。沿用[比较器的两种归一化](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)，Bell 取 $B=A,G=D$，Pauli 均值取 $B=A+D/3,G=2D/3$。写 $m_r=B+G p_r$、$p_r=r^{\mathsf T}\rho r$。已有第四矩恒等式及 $\sum_r p_r=3$ 给出
 
