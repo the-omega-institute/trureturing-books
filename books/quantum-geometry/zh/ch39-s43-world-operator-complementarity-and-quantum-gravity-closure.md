@@ -357,7 +357,19 @@ $$
 
 若先取瞬时局部二次密度，再对时间积分，得到的有限协方差问题由两个正定矩阵控制。将两个矩阵在正则坐标中化成 $\sqrt g I$ 和 $\operatorname{diag}(u,v)$，并把中心协方差的行列式下界归一为一。括号模长为 $c>0$ 时，联合中心 Wick 方差的最小值是 $c^2$ 乘以 $\sqrt{(g-uv)^2+g(u+v)^2}-(g+uv)$，仅在 $u=v$ 时为零。对带标记曲背景上两个严格分离的正钟窗，采用全环面的均匀空间测试，轴向模单独给出 $N^{13}$ 阶的联合方差下界。这个下界适用于任一共同正准自由态，减去常数无法消除。 [两窗口的时空方差下界](https://github.com/the-omega-institute/trureturing-experiments/tree/b2f41d229cbc5ec0cf53a3cfa88f267aff6f714d/experiments/quantum-geometry/spacetime-wick-window-obstruction) [两个正二次型的有限最小值](lean:D5/S3/Quantum/Analysis/NullConeGravity/TwoQuadraticWickCost.two_quadratic_cost)
 
-时空关系还可在水平投影上直接检验。沿 LRS 的对称轴取平均后，两个物质横向偏振都有精确的剪切方程。用同一个水平二阶导数与分量化涡量校正，把两个读数都运到固定参照时刻。对非负圆柱时空测试，类空分离保证水平支撑不相交，两个密度的谱投影对易。 [两个偏振的类空圆柱实验](https://github.com/the-omega-institute/trureturing-experiments/tree/50d091cd73fdb838ef23b28f59d282cbeeb26c95/experiments/quantum-geometry/two-polarization-horizontal-transport) 在同时有水平和竖直动量的斜向模中，引力移位约束含一个独立的张量振幅。这个振幅直接驱动物质位移，因此仅用瞬时剪切与涡量无法搬运这一偏振的读数。 [斜向引力移位的耦合](https://github.com/the-omega-institute/trureturing-experiments/tree/613a45da061ca147176c1c70215afd5ac9a6f72c/experiments/quantum-geometry/oblique-clock-mixing) 非零对称轴动量的全三维不同时刻代数与非线性作用仍待构造。
+时空关系还可在水平投影上直接检验。沿 LRS 的对称轴取平均后，两个物质横向偏振都有精确的剪切方程。用同一个水平二阶导数与分量化涡量校正，把两个读数都运到固定参照时刻。对非负圆柱时空测试，类空分离保证水平支撑不相交，两个密度的谱投影对易。 [两个偏振的类空圆柱实验](https://github.com/the-omega-institute/trureturing-experiments/tree/50d091cd73fdb838ef23b28f59d282cbeeb26c95/experiments/quantum-geometry/two-polarization-horizontal-transport) 在同时有水平和竖直动量的斜向模中，引力移位约束含一个独立的张量振幅。这个振幅直接驱动物质位移，因此仅用瞬时剪切与涡量无法搬运这一偏振的读数。 [斜向引力移位的耦合](https://github.com/the-omega-institute/trureturing-experiments/tree/613a45da061ca147176c1c70215afd5ac9a6f72c/experiments/quantum-geometry/oblique-clock-mixing)
+
+在带标记的轴对称背景上选取一个包含对称轴的平面，保留与垂直坐标无关的奇扇区。设斜向动量 $k=(k_x,0,k_z)$，且 $k_x k_z(H_x-H_z)\ne0$。守恒涡量 $V$ 给出物质动量。应变 $A$ 给出位移，其一阶固有时导数给出张量旋度，其二阶导数给出旋度速度。这四项重建线性引力–物质初值，以太场和媒介场另有独立初值。 [四项读数与初值重建](https://github.com/the-omega-institute/trureturing-experiments/tree/5b06834199dd5a5b84c8a8441aad414ed02b181e/experiments/quantum-geometry/oblique-gravity-material-jets)
+
+沿 $y$ 的等距方向约化后，张量旋度服从带物质动量源的波动方程。用材料读数消去旋度时，整个方程连同涡量项都含有空间傅里叶符号 $r=\gamma^{xx}k_x^2+\gamma^{zz}k_z^2$ 的平方因子。消去该因子得到应变的三阶局部微分方程。传播根是 $\pm\sqrt r$，材料根的传播速度为零。初值重建仍需逐模反演，且要求斜向动量和非零膨胀率差。 [斜向局部输运与精确复算](https://github.com/the-omega-institute/trureturing-experiments/tree/67cc626bc460ff121146f07273c714c234c17ac7/experiments/quantum-geometry/oblique-local-differential) [符号因子消去的 Lean 验证](lean:D5/S3/Quantum/Analysis/NullConeGravity/OddMaterialTransport.odd_material_transport)
+
+若保留该平面的全部模态，线性应变、涡量及其固有时导数的圆柱测试在度规类空分离时对易。直接删去轴向模会产生一个沿 $z$ 恒定的括号项。取两个在 $z$ 方向支撑不交的单位积分光滑窗，乘同一个 $\cos x$，可使原括号为零而截取斜向模后的括号为 $\gamma^{xx}/(2D_0)$，其中 $D_0$ 是守恒坐标粒子密度。[圆柱因果括号与轴向删模反例](https://github.com/the-omega-institute/trureturing-experiments/tree/4e1ceeeccca193f6f850e4bede5f3a3b3e84be2c/experiments/quantum-geometry/odd-causal-algebra)
+
+同一圆柱扇区也容许一个局部二次量。度规旋度受守恒物质动量驱动的部分按 $|k|^{-2}$ 衰减。即使物质动量协方差恒定，对旋度 Wick 平方作光滑时空涂抹后，截断序列也在有限模态、有限粒子的稠密域上按范数收敛。另取物质动量方差按 $\langle k\rangle^{-4}$ 衰减的纯准自由态，实值涂抹得到本质自伴算符，类空圆柱中两个算符的谱投影对易。 [局部旋度的 Wick 平方](https://github.com/the-omega-institute/trureturing-experiments/tree/3bdf9d8c2cb874328f4a555ab0462e0bed1297a7/experiments/quantum-geometry/odd-curvature-wick) [自伴性与谱投影的局域性](https://github.com/the-omega-institute/trureturing-experiments/tree/1750b035844c54123268c1e286214187761f14fb/experiments/quantum-geometry/odd-curvature-observables)
+
+再将水平旋度与散度用于度规、材料和电型动量，可以在任意三维支撑上定义同一偏振的局部线性读数。电型读数满足带守恒动量源的波动方程，其特征锥由完整的三维背景度规给出。等时括号是对全三维周期 Dirac 分布取空间导数，传播后仍保持度规因果支撑。纯竖直动量被水平导数消去，其他偏振仍需各自的构造。 [三维水平旋度与因果括号](https://github.com/the-omega-institute/trureturing-experiments/tree/d63ee7fdbdeba7e7464e6c7041d9d1d9ef0aeff9/experiments/quantum-geometry/3d-horizontal-curvature)
+
+覆盖全部物理偏振的三维不同时刻代数、瞬时材料 Wick 密度的去截断时空乘积与非线性作用仍待构造。
 
 若要求所有物质重标记荷为零，环面上的动量一形式既无涡量，也无绕环环量。此时它有全局标量势。在零荷面上再对保持物质体积形式的重标记取商。固定粒子总数并识别标量势的常数平移后，可用压强作用量描述同一引力耦合。两种描述的柯西辛形式一致。该约化保留声学压缩模，同时消去依赖标记的剪切读数。 [零重标记荷的精确标量约化](https://github.com/the-omega-institute/trureturing-experiments/tree/038f70d23b3fecb802e598dbcd40e5028853c691/experiments/quantum-geometry/zero-material-charge)
 
