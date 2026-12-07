@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "636132c3fea5c6148a16256b744192a16a0143cc",
-  "pinned_at": "2026-12-07T13:55:12Z",
+  "commit": "5c448623cc54702823b918437c2847067ecfa56f",
+  "pinned_at": "2026-12-07T14:23:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1926,14 +1926,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingOptimizerPaths.scale_optimizer_paths_at_one",
       "kind": "theorem",
-      "statement_id": "sha256:267a947f090229f3c48a15efd129f23c2bca6ac2a594375338da38d5d9a19ce1",
+      "statement_id": "sha256:5053558cc0c698f24f8a5a2b8ce7fa07d757b8005f7f676151fc8c855a0e00f9",
       "line": 486,
-      "signature": "theorem scale_optimizer_paths_at_one : let profile",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem scale_optimizer_paths_at_one : let profile"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic.original_minimizer_sharp_quadratic": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingQuadratic",
@@ -2055,6 +2050,19 @@
       "statement_id": "sha256:0477473e6537f546654307233b21c67eecc8ef2c4cdaf57acd05eaa0571d3213",
       "line": 877,
       "signature": "theorem three_design_scale_dependent_quadratic_gap {t : ℝ} (ht : t ∈ Ioc 0 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUnitSlope.unit_gap_coefficient_left_derivative": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUnitSlope",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUnitSlope.unit_gap_coefficient_left_derivative",
+      "kind": "theorem",
+      "statement_id": "sha256:efcf040942d8548d32eff9fed3b5b409b6d7d0ba3688e8631ae5bc02f5e5e5a6",
+      "line": 409,
+      "signature": "theorem unit_gap_coefficient_left_derivative : let profile",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -28043,6 +28051,19 @@
       "statement_id": "sha256:73f033cf50a0a9310ec4d52c3d82632dab1c9cf1dd079f348043d33852a08008",
       "line": 31,
       "signature": "abbrev quarterRoot (A : H →L[ℂ] H)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/WeylContraction.no_regular_weyl_contraction": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/WeylContraction",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.WeylContraction.no_regular_weyl_contraction",
+      "kind": "theorem",
+      "statement_id": "sha256:d6ffba2811ca66fa824fcb2f6b728cac5155aeba54f495661f17ab68fbb49de5",
+      "line": 33,
+      "signature": "theorem no_regular_weyl_contraction {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (U V : ℝ → E ≃ₗᵢ[ℂ] E) (ψ : E) (scale : ℝ) (hscale : |scale| < 1) (hψ : ‖ψ‖ = 1) (hU : U 0 = LinearIsometryEquiv.refl ℂ E) (hV : V 0 = LinearIsometryEquiv.refl ℂ E) (hcomm : ∀ a b : ℝ, ∀ v : E, U a (V b v) = Complex.exp ((↑(a * b) : ℂ) * I) • V b (U a v)) (hUcont : ContinuousAt (fun a : ℝ => ⟪ψ, U a ψ⟫_ℂ) 0) (hVcont : ContinuousAt (fun b : ℝ => ⟪ψ, V b ψ⟫_ℂ) 0) (hcontract : ∀ a : ℝ, ⟪ψ, U (scale * a) ψ⟫_ℂ = ⟪ψ, U a ψ⟫_ℂ) : False",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

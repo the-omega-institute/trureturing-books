@@ -124,3 +124,126 @@ The local endpoint construction used for the matched paths applies at this lengt
 Use the relative rotation logarithm divided by $L^2$ and transformed by the inverse curvature operator at the base, as in the matched-path construction. The regular body's positive sectional curvatures make this operator invertible. The resulting smooth map at $L=0$ is the difference of the area vectors in the developed frame, with a common sign convention. Its component along the Euclidean chord has nonzero derivative in $B$ of magnitude $AC_* /(2D)$. Indeed the triple area dotted with its chord is $\det(u,v,w)/2$, while the pair's area is perpendicular to that chord. The other derivatives in this component vanish at $B=q=\tau=0$. In the transverse plane, the $q$ derivative changes the aligned area difference with magnitude $AC_*/2$, from the planar areas $AC_*\sqrt{1-q^2}/2$ and $AC_*(1-q)/2$ at $B=0$. The twist derivative turns the nonzero area into the perpendicular direction. These three derivatives make the rotation equation locally invertible in $(B,q,\tau)$. Since the collapsed configuration solves it exactly for all $L$, the implicit function theorem forces $B=0$ in the neighborhood of the limit. This contradicts the positive middle lengths of the sequence and proves the uniform positive angle bound.
 
 The dependence on the outer-leg imbalance is necessary. In the exact matched family at a fixed off-waist base, the switched length root has limiting endpoint angles with cosine $2AC_* /(A^2+C_*^2)$ at both ends. Choose $A\downarrow1/2$ through unequal splits and then choose $L$ sufficiently small for each split. Both angles tend to zero along this sequence, with positive middle lengths and exact equality of length, signed transport and total overlap clock.
+
+## Exact clock and transport matches with equal outer legs {#ou-actual-balanced-one-two-match}
+
+`ARGUED` Fix a regular base off the waist. For every sufficiently small positive total length $L$, there are induced-geodesic routes with one and two right joins that share endpoints, total length, signed transport and the total reset clock. The three-leg route can have equal outer lengths and a positive middle length of order $L^3$. This follows by resolving the coalescence of the two length roots.
+
+In the developed frame use $u=Ae_1$, $v=Be_2$, $w=C(qe_1+\sqrt{1-q^2}e_3)$ with $A=(1-B)/2+d$ and $C=(1-B)/2-d$. Write $1/2+a$ for the first fraction of the two-leg route. At balance set $h=(e_1+e_3)/\sqrt2$, $k=(e_1-e_3)/\sqrt2$, $n=e_1\times e_3$ and $D_0=1/\sqrt2$. Mount the frame with $U\cdot h=0$ and $(U\cdot k)(U\cdot n)\ne0$, where $U$ is the meridian unit vector. Allow a rotation by $\theta$ in the $(h,k)$ plane from this mounting.
+
+For the implicit equations extend $L$ and $B$ locally through zero by signed geodesic flow along the indicated developed directions. Parallel transport and the endpoint-normal cost extend smoothly across zero leg length. The physical middle leg will be positive on the final solution.
+
+Use $q$ and two tilts of the pair frame to match the exact endpoints. At the balanced collapsed triangle the $q$ derivative has a nonzero chord component, since it contributes $e_1/2$ to the triple chord. The two tilts span the perpendicular plane. Use the remaining pair rotation $\tau$ about the Euclidean chord so that its zero value aligns the pair's area with the triple's projected area. These three rotation generators give local coordinates for the pair frame. The scaled actual endpoint equations extend smoothly to $L=0$ by normal coordinates, with their first $L$ derivatives zero there.
+
+Compare the two signed transports after their common short radial return. Divide the relative rotation logarithm by $L^2$ and apply the inverse base curvature operator, taking the sign triple minus pair at $L=0$. Write $\Omega$ for this smooth vector. At $L=0$ it is the difference of Euclidean area vectors. Use its $h,k$ components to solve for $B,\tau$ after the endpoint equations have been solved. The $h$ derivative in $B$ is $1/(8D_0)$ by the chord determinant, and its derivative in $\tau$ vanishes. The $k$ derivative in $\tau$ is nonzero because it rotates the nonzero pair area. Thus these two equations and the endpoint equations determine the five variables smoothly, with $L,d,a,\theta$ free. At $L=0$, $\Omega=Fn$ and the common chord $u+v+w$ has $n$ component $-B$. Therefore $-FB=\Omega\cdot(u+v+w)=ACB\sqrt{1-q^2}/2$. At the center $F=0$ and $AC/2=1/8$, so $B=0$ throughout the small neighborhood at $L=0$. The chord then lies in the $(h,k)$ plane and the pair area is aligned at $\tau=0$.
+
+Let $F=\Omega\cdot n$ after the elimination. With $x=1/4-d^2$ and $\beta=1/4-a^2$, exact Euclidean endpoint matching gives $q=1-\beta/x$ and
+
+$$
+ F(0,d,a,\theta)=\frac{\sqrt{\beta(2x-\beta)}-\beta}{2}
+ =(a-d)(a+d)\frac{\beta}{\sqrt{\beta(2x-\beta)}+\beta}.
+$$
+
+At $a=d$ the collapsed triple and pair coincide exactly at every small $L$, so smooth division gives $F=(a-d)G$. At the center $\partial_a G=1/2$. The transport condition therefore gives the collapsed root and a single second root $a_-(L,d,\theta)$, with $a_-(0,d,\theta)=-d$. The solved middle fraction likewise has the form $B=L(a-d)b(L,d,a,\theta)$, since it vanishes both on the collapsed root and identically at $L=0$.
+
+The scaled clock difference $\mathcal C=(C_3-C_2)/L^2$ also vanishes on $a=d$. Divide it by $a-d$ and restrict to the second root. At $L=0$ and $d\ne0$ the Euclidean switched-clock calculation gives $-2\langle S h_d,z_d\rangle/D_d$, where $h_d$ is the common chord direction, $D_d$ its norm, and $z_d=(AC/D_d)k_d$ the transverse component of the first vertex. Thus at the balanced center the divided clock is $-\langle S h,k\rangle$. Here $S=K_tI+(2-K_t)U\otimes U$ is the normal metric. The mounting makes the divided clock zero, with nonzero $\theta$ derivative $-(2-K_t)(U\cdot k)^2$. The implicit function theorem gives an exact clock-matched mounting $\theta(L,d)$ on the second root, including at $d=0$.
+
+To determine the length sign at balance, write $G_m=K_m$, $\Delta=K_t-K_m$, $\lambda=f'/f$, and $c=\Delta\lambda(U\cdot n)/(3G_m)\ne0$ at the centered mounting. First keep $B=\tau=0$ and solve only the endpoint equations. In the Euclidean limit at $d=a=0$, varying $a$ moves the pair's first vertex with derivative $h/D_0$. The common chord and both area vectors have zero first derivative in $a$. This follows from $q=O(a^2)$ and the chord component $(1/2+a)^2/D$, while the transverse component has zero first derivative. The difference of first area moments thus has $a$ derivative $-(h/D_0)\otimes(n/8)/3$. The cubic curvature term used in the matched-path proof gives
+
+$$
+ \partial_{La}\Omega\big|_{B=\tau=0}
+ =-\frac{1}{24D_0}\mathcal R^{-1}(\nabla_h\mathcal R)n
+ =-\frac{c}{8D_0}h.
+$$
+
+The last equality follows from $U\cdot h=n\cdot h=0$, $\nabla_h U=\lambda h$, and $\mathcal R=G_m I+\Delta U\otimes U$. Endpoint parameter corrections start at order $L^2$ and leave this mixed derivative unchanged. Solving the $h$ equation now gives $\partial_{La} B=c$. For the remaining $n$ component, the endpoint-solved $B$ derivative is $-1/4$, the derivative in $\tau$ is zero, and the direct mixed derivative displayed above has zero $n$ component. Indeed the area of the pair has fixed magnitude at fixed $a$, while the first-order change of the aligned triple area is the derivative of $AC/2$ at $A=C=(1-B)/2$. Thus $\partial_L G=-c/4$. Since $\partial_a G=1/2$, the second root at $d=0$ has $a_-(L,0,\theta(L,0))=(c/2)L+O(L^2)$. The mounting variation does not affect this first coefficient because $a_-(0,0,\theta)=0$ for every nearby $\theta$.
+
+It follows that $B=(c^2/2)L^2+O(L^3)$ at balance. Both outer fractions tend to $1/2$ and are equal identically by $d=0$. The positive middle length is $(c^2/2)L^3+O(L^4)$, with all endpoint, transport and clock equalities exact. The relative rotation logarithm vanishes and the continuous lifts near the identity give equality of the signed returns. With the same signed zero ordinate and calibrated gain, the two total spectral phases agree pointwise by equality of the total clock.
+
+The chord-tangent separation on this branch is linear in $L$. The solved twist, like $B$, vanishes at $L=0$ and on the collapsed root, so it is $O(L^2)$ at balance. The endpoint solution gives $q=O(a^2)+O(L^2)=O(L^2)$, and the forward chord tends to the mounted $h$ with an $O(L^2)$ error. At $L=0$ the pair directions have derivatives $2e_3$ and $-2e_1$ with respect to $a$. Indeed the pair displacement at the first vertex has derivative $h/D_0=e_1+e_3$, and the first length increases and the second decreases at unit rate. The actual endpoint corrections and the change from developed to radial frames are $O(L^2)$. Therefore the triple's arrival chord projection minus the pair's is $\sqrt2a+O(L^2)=cL/\sqrt2+O(L^2)$, and at departure the leading difference has the opposite sign. The sharp error radius for comparing the two calibrated arrival coordinates is half the absolute projection difference, so it is $|c|L/(2\sqrt2)+O(L^2)$.
+
+## Timing tolerance of the two endpoint contrasts {#ou-actual-balanced-prime-timing}
+
+`MODEL / ARGUED` On the equal-outer-leg branch, measure the departure and arrival projections onto the forward tangent of the common chord at each endpoint. Use the prime-2 probe with the complete 28 conjugate zero pairs at cutoff 96 and retain the full spectral normalization. At each endpoint the eight samples use one offset $u_j$ and the same spectral law. The two offsets may vary independently over a specified closed interval $I$. One unknown positive gain $g\ge g_{\min}$ multiplies both endpoint contrasts within each trial, and either route may be fitted with any such gain. Each four-value baseline cancels. The two eight-sample contrasts have independent errors in $[-K\epsilon,K\epsilon]$, where $K=4+8\cosh(\eta h)$ and $\epsilon$ bounds the errors in the individual means. Both limits of each contrast error are attainable by choosing individual errors proportional to the coefficient signs. [Four-value probe and finite reference](appendix-g-finite-prime-readout-calibration.md#ou-prime-two-window-signed-readout)
+
+Label the two clean projection pairs $(x_i,y_i)$ in order of increasing $x_i/y_i$. They lie in the positive quadrant for sufficiently short paths. Let $D_-$ and $D_+$ be the minimum and maximum of the finite spectral reference $D(u)$ on $I$, with $D_->0$. The two extreme vectors toward the other route are
+
+$$
+V_0=(D_+x_0,D_-y_0),\qquad V_1=(D_-x_1,D_+y_1).
+$$
+
+Write $\Delta=\det(V_1,V_0)$ and $S_i=V_{ix}+V_{iy}$. The exact critical per-sample error is
+
+$$
+ \epsilon_{\rm crit}=\frac{g_{\min}[\Delta]_+}{2K\min(S_0,S_1)}.
+$$
+
+If $\Delta\le0$, the intervals of attainable slopes overlap. Continuity of $D$ makes every intermediate scale available, and the common gain can increase to align magnitudes under the two candidate routes. This gives an exact collision. If $\Delta>0$, use the row $\ell_i=(V_{iy},-V_{ix})$. For any clean contrast vectors $w_0,w_1$, each row gives $\ell_i\cdot(w_1-w_0)\ge g_{\min}\Delta$. For $\ell_0$, the low route gives a nonpositive value and the high route gives at least $g_{\min}\Delta$ by monotonicity in its two endpoint scale factors. For $\ell_1$, the high route gives a nonnegative value and the low route gives at most $-g_{\min}\Delta$. Dividing the two bounds by the row norms gives distance at least $g_{\min}\Delta/\min(S_0,S_1)$ in the maximum norm. Fix the gain at its lower bound for the edge with the larger sum and scale the other edge to the same sum. Their difference achieves that distance. A threshold in the row with the smaller norm attains discrimination for $\epsilon<\epsilon_{\rm crit}$. At equality, the midpoint of the attaining pair is an admissible report for both routes.
+
+`CERT` At cutoff 96 the full-normalized reference has a strict local maximum at $u_*$ in $(0.00031860950,0.00031860951)$, with value $D_*$ in $(0.10407334,0.10407336)$ and $M=-D''(u_*)$ in $(632.45,632.46)$. The replay checks the complete count at 96, evaluates the derivative with opposite strict signs at the two rational endpoints, and encloses a negative second derivative throughout their interval enlarged by $1/4096$ on both sides. On that enlarged interval the value is positive. All bounds use 160-bit ball arithmetic on the finite cosine sum.
+
+Take $I=[u_* - \sigma,u_* + \sigma]$. For $\sigma=\rho\sqrt L$ and fixed $\rho\ge0$, Taylor's formula gives $D_+=D_*$ and $D_-=D_*-M\rho^2 L/2+O(L^{3/2})$. The balanced path expansions give $x_i,y_i=1/\sqrt2+O(L)$, with $x_1y_0-x_0y_1=|c|L+O(L^2)$. Substitution yields
+
+$$
+ \epsilon_{\rm crit}(L)=\frac{g_{\min}D_*}{2\sqrt2 K}
+ \left[|c|-\frac{M\rho^2}{2D_*}\right]_+ L+O(L^{3/2}).
+$$
+
+For $\rho<\sqrt{2D_*|c|/M}$ the threshold has a positive linear leading term. At $\rho>\sqrt{2D_*|c|/M}$ the two routes have a common noiseless report for all sufficiently small $L$. At the critical value the cubic derivative settles the sign. The replay gives $D'''(u_*)\in(-342.684,-342.683)$, so
+
+$$
+\left(D_+/D_-\right)^2=1+\frac{M\sigma^2}{D_*}+\frac{|D'''(u_*)|\sigma^3}{3D_*}+O(\sigma^4).
+$$
+
+Since $(x_1/y_1)/(x_0/y_0)=1+2|c|L+O(L^2)$, the positive cubic term gives a noiseless collision at the critical $\rho$ as well. The crossover coefficient divided by $\sqrt{|c|}$ lies in $(0.01814,0.01815)$. Any positive fixed independent offset interval about the peak eventually allows a noiseless collision. At a center where $D'(u)\ne0$, the expansion $\log(D_+/D_-)=2|D'(u)|\sigma/D(u)+O(\sigma^2)$ gives the critical first-order width $\sigma\sim |c|D(u)L/(2|D'(u)|)$. Stationary calibration allows the timing width to scale as $\sqrt L$. The width $\sigma$ includes both the error of centering at $u_*$ and the remaining endpoint timing deviations.
+
+The full RH spectrum gives a stationary reference as well. Write $D=P+E$ with $P(u)=2J\sinh(\eta r)\cosh(\eta u)/\eta$. In $E^{(j)}$ the two centered differences of the smooth background combine to the integral of $B^{(j+2)}$ over shifts in $[-h,h]\times[-r,r]$, averaged against the positive window $W_h$. Hence $|E^{(j)}|\le(\eta/Z)4rh\int W_h\sup|B^{(j+2)}|$. All lags stay in $[\log2-3h,\log2+3h]$. With $e^{-2s}<3/10$, the series for $B$ gives $|B'''|<32$, $|B''''|<207$. For each derivative, sum the first twelve terms of $\sum_{k\ge0}(2k+1/2)^j(3/10)^k$ and bound the tail by a geometric series of ratio $9/20$. The $2\cosh(s/2)$ term contributes less than one. Since $\int W_h<2h^2$ and $J>(2/5)\eta/Z$, the error bounds give $D'(-r)<0<D'(r)$ and $D''>0$ throughout. This gives a unique interior minimum, with $D_*>0$ by the full-spectrum slope bound. At this minimum $D'''=E'''-\eta^2 E'$. The integrated integrand $B^{(5)}-\eta^2B'''$ is strictly positive, since the hyperbolic term and the $k=0$ exponential cancel and each $k\ge1$ term is positive. Thus the same square-root law and critical noiseless collision hold with the full-spectrum values of $D_*$ and $M=D''(u_*)$.
+
+## Four programmed shifts give fourth-order timing tolerance
+
+`MODEL / CERT` Keep the finite spectrum at cutoff 96. At each endpoint use four copies of the eight-sample contrast with programmed offset shifts $s_j=(-19,-18,19,20)/1024$. The residual offset $u$ is common to these four copies at that endpoint. The cosine-sum formula defines $D(s_j+u)$ at all the programmed settings. For the four weights solve
+
+$$
+ \sum_j p_j=1,\qquad \sum_j p_jD^{(k)}(s_j)=0\quad(k=1,2,3),\qquad
+ R(u)=\sum_j p_j D(s_j+u).
+$$
+
+The exact system is nonsingular and its weights are positive, approximately $(0.3714218246,0.1312685812,0.4277642951,0.0695452990)$. Ball arithmetic gives $0.01669351<R(0)<0.01669353$, $-361254.10<R^{(4)}(0)<-361254.08$ and $31974.44<R^{(5)}(0)<31974.47$. These settings use 32 primitive means per endpoint. Because the weights are positive and sum to one, the weighted contrast still has the exact error interval $[-K\epsilon,K\epsilon]$. The common gain multiplies the weighted endpoint projections just as before, with $R$ replacing $D$.
+
+The center response $R(0)$ is maximal among positive or nonnegative mixtures on the grid $s=j/1024$, $-24\le j\le24$, with the same derivative constraints. Solve for a dual row whose value $\lambda_0+\sum_{k=1}^3\lambda_kD^{(k)}(s)$ equals $D(s)$ at the four chosen shifts. The replay certifies a strictly greater value at the other 45 shifts. Averaging the inequality with any feasible weights bounds their center response by $\lambda_0$, which the displayed mixture attains.
+
+Let $M_4=-R^{(4)}(0)>0$. For independent endpoint offsets $|u|\le\sigma=\rho L^{1/4}$, the exact cone-distance formula gives
+
+$$
+ \epsilon_{\rm crit}(L)=\frac{g_{\min}R(0)}{2\sqrt2 K}
+ \left[|c|-\frac{M_4\rho^4}{24R(0)}\right]_+L+O(L^{5/4}).
+$$
+
+The critical $\rho$ is $(24R(0)|c|/M_4)^{1/4}$, lying in $(0.0324516,0.0324517)|c|^{1/4}$. At this coefficient the offset-induced slope ratio has a positive term of order $L^{5/4}$ from $|R^{(5)}(0)|$, while the geometric ratio has remainder $O(L^2)$. The two route models therefore admit a common noiseless report at the critical coefficient. The leading subcritical bound is stable when both endpoints use the same calibrated weights with total $\ell^1$ error $o(L^{3/4})$, since on this timing scale the induced nonconstant part of the response perturbation is $O(\sigma\|\delta p\|_1)=o(L)$. The exact weights specify the critical statement.
+
+If the four settings at either endpoint also have independent residual errors $|e_j|\le\tau L$ on top of the common $u$, the leading bracket becomes
+
+$$
+ \left[|c|-\frac{M_4\rho^4/24+2Q\tau}{R(0)}\right]_+,
+ \qquad Q=\sum_j p_j|D'(s_j)|\in(7.39956,7.39957).
+$$
+
+Indeed, uniformly over $|u|\le\rho L^{1/4}$, the correction is $\sum_j p_j D'(s_j)e_j+O(L^{5/4})$. Choosing the independent signs realizes both endpoints of $[-Q\tau L,Q\tau L]$ to that order. The scale range therefore gains width $2Q\tau L$, and the cone-distance calculation gives the bracket above. This distinguishes the tolerance for the common offset from the tolerance for differences between settings.
+
+## Two shifts attain the maximum center response on a continuous interval
+
+`CERT` Allow any shifts in $[-24/1024,24/1024]$. Two positive weights suffice and attain the maximum possible center response among probability mixtures on this interval satisfying the three derivative constraints. Use weights $p,1-p$ and shifts $s_-,s_+$ near $(p,s_-,s_+)=(0.5026288082609661,-0.018301262909326276,0.018688614622100055)$. They are specified exactly by
+
+$$
+ pD^{(k)}(s_-)+(1-p)D^{(k)}(s_+)=0\qquad (k=1,2,3)
+$$
+
+in the cube of radius $10^{-12}$ about these displayed numbers. To verify existence and uniqueness there, multiply the three equations by a fixed matrix obtained from the midpoint inverse Jacobian. The map that subtracts this preconditioned residual from the parameter has maximum-norm derivative below $1/2$ on the cube and displaces its center by less than half the radius. The contraction theorem gives its unique fixed point. Invertibility of the preconditioner follows from the derivative bound and its square dimensions.
+
+For the maximum claim, set $Q(s)=\lambda_0+\sum_{k=1}^3\lambda_kD^{(k)}(s)-D(s)$ and solve for $Q(s_\pm)=Q'(s_\pm)=0$. The interval replay checks $Q''>0$ on fixed neighborhoods of both shifts and $Q>0$ on the complement in $[-24/1024,24/1024]$. A probability mixture with the three derivative constraints therefore has center response at most $\lambda_0$, with equality for the two contact shifts. Its weights are unique by the stationarity equations on those shifts.
+
+The two settings use 16 primitive means per endpoint. Their common-offset response $R$ has $0.01669734<R(0)<0.01669737$, $-361379<R^{(4)}(0)<-361378$ and $31979<R^{(5)}(0)<31980$. It obeys the same order-four timing law, with critical coefficient in $(0.0324506,0.0324509)|c|^{1/4}$. The positive fifth-order contribution to the offset range again gives a noiseless collision at this coefficient.
+
+Two settings are necessary for the three derivative constraints on this interval. The replay gives $D'>0$ on the part to the left of the certified maximum neighborhood and $D'<0$ to its right. Inside the neighborhood, $D''<0$. Thus the unique stationary single-shift reference has a nonzero second derivative.
+
+Order four is the largest order achievable by a probability mixture on this interval. The uniform ball bound $D^{(4)}(s)+8000D''(s)<-250000$ holds over the entire interval. Integrating it against any such mixture with $R''(0)=0$ gives $R^{(4)}(0)<-250000$.
