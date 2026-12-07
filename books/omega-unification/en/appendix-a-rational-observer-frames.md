@@ -848,6 +848,8 @@ When either component is zero, its phase is arbitrary and the same factorization
 
 If a map from $G$, with the real chord topology, to a metric space is continuous and constant on each $qM$, fix one fiber and approximate any other rational state by a sequence in that fiber. Uniqueness of metric limits forces the same value at that state. Thus such a map is constant. Products of dense fibers give the same assertion for a continuous two-point readout factoring through $(G/M)^2$. There is no positive uniform chord separation between distinct joint classes. Since the $N'$-fibers contain the $M$-fibers, the same continuity restriction applies there. These are topological facts about exact arithmetic labels, not measured error budgets.
 
+When both truth and candidates obey the same fixed-coordinate denominator bound, [finite-height separation and conditional decoding](appendix-a-rational-height-separation.md#ou-rational-height-result) give positive margins and sharp asymptotics for both records; the same page proves the [exact twelve-reference closed-error criterion](appendix-a-rational-height-separation.md#ou-rational-height-decoding).
+
 Signed transport also requires D.7's sign information: for a pair, a certified signed comparison strictly above $1/2$, or a full continuous rotation lift fixed at the identity along an interval. Squared comparisons alone cannot distinguish antipodes.
 
 D.7's signed sewing result assumes full ordered interval readings $A_{s,t}$, identity readings on zero-length intervals, a bi-invariant chord metric, and a uniform bound on every subdivision,

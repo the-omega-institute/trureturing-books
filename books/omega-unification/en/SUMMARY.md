@@ -171,6 +171,7 @@
       - [Native Cayley right routes and their Hopf projections](appendix-a-native-cayley-projections.md)
     - [Rational Arc-Body States and Matched Clocks](appendix-a-rational-arc-clock-classification.md)
       - [Rational Observer Frames and a Common Heap Quotient](appendix-a-rational-observer-frames.md)
+      - [Record Separation and Conditional Decoding at Finite Coordinate Height](appendix-a-rational-height-separation.md)
     - [Matched Clocks for Physical Geodesic Right Joins](appendix-a-induced-geodesic-orthogonal-clocks.md)
       - [Genus-one families of rational waist paths](appendix-a-waist-genus-one.md)
       - [Short waist matches and rational obstructions](appendix-a-waist-short-matches.md)
