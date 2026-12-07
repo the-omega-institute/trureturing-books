@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7192e3d2e73ea638210b4e5816cd4cd83fd8d452",
-  "pinned_at": "2026-12-07T10:33:01Z",
+  "commit": "0ad8fd4acbed13bf79849069bee4c66687fcc29d",
+  "pinned_at": "2026-12-07T12:24:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19816,9 +19816,22 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCHSH",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCHSH.optimal_spin_chsh_squared",
       "kind": "theorem",
-      "statement_id": "sha256:4ae159fa2a1d0e51753865cfc4375008cada5f95dbb4981517dca368fadd7325",
+      "statement_id": "sha256:0b6dbed002d109cc1d78952075a964728f0c4b0207402578c4d6d20ecfec8a02",
       "line": 386,
       "signature": "theorem optimal_spin_chsh_squared (P R : Law) : let optimum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCHSHUpper.maximal_spin_chsh_squared": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCHSHUpper",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCHSHUpper.maximal_spin_chsh_squared",
+      "kind": "theorem",
+      "statement_id": "sha256:52583d4d585cebbdfa083b2b6ca6d800a30c71159ac96ea514bd3d17b1da02b5",
+      "line": 590,
+      "signature": "theorem maximal_spin_chsh_squared (P R : Law) : let optimum",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
