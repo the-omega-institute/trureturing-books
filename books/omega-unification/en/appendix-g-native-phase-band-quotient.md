@@ -604,7 +604,7 @@ $$
 \mathfrak R_X(R,\theta,d,\xi)
 \asymp d\min\left\{1,\frac{\sqrt{W_R\xi/s_\theta}}{B_X}\right\}.
 $$
-The constants depend only on $K,\kappa,k,c,C$ and the fixed spectrum. They are uniform in the target gaps, plane geometry, admissible $d>0$ and $\xi\ge0$. For distinct targets at each finite scale, $W_R>0$. When $k=1$, $W_R=H_X(r_1)\asymp1$, recovering the original square-root order at one width. The optimal rate under arbitrary adaptive choices of $k$ noisy paired widths remains open in general. This $k$-width result concerns designs declared before the data.
+The constants depend only on $K,\kappa,k,c,C$ and the fixed spectrum. They are uniform in the target gaps, plane geometry, admissible $d>0$ and $\xi\ge0$. For distinct targets at each finite scale, $W_R>0$. When $k=1$, $W_R=H_X(r_1)\asymp1$, recovering the original square-root order at one width. The complete optimal rate under arbitrary adaptive choices of $k$ noisy paired widths remains open in general. The coalescing zeta parity analysis below gives several sharp adaptive regimes, while this $k$-width formula concerns designs declared before the data.
 
 At $k+1$ fixed paired widths, the error is at most $C d\min(1,\xi/(s_\theta B_X\beta_X))$. When $\beta_X$ has a positive lower bound, including for the coalescing zeta clusters above, the optimal order is
 $$
@@ -697,7 +697,16 @@ $$
 \inf_R\mathfrak R_X(R,\theta,d,\xi)
 \asymp d\min\left\{1,\frac{\sqrt{\Delta_w\xi/s_\theta}}{B_X}\right\}.
 $$
-A design with a fixed positive separation attains the optimal order in both displays, and the lower bounds cover all distinct designs. At every finite scale both $W_R$ and $\Delta_w$ are strictly positive. The adaptive optimum for even $k$ on bands crossing one or merely touching one remains open.
+A design with a fixed positive separation attains the optimal order in both displays, and the lower bounds cover all distinct designs. At every finite scale both $W_R$ and $\Delta_w$ are strictly positive. For even $k\ge2$ and $1\in\operatorname{int}K$, write $B=B_X$, $\Delta=\Delta_w$, $E=\xi/s_\theta$, and let $\mathfrak R_X^{\mathrm{ad}}$ denote the minimax error with at most $k$ deterministic adaptive paired queries. There is a $c_0>0$ depending only on the fixed model constants such that
+$$
+\mathfrak R_X^{\mathrm{ad}}\asymp\frac{d\sqrt{\Delta E}}{B}
+\quad\text{for }0<E\le c_0\Delta B^2.
+$$
+Recovery is exact at $E=0$. For every $E\ge0$ there is also the monotone lower bound
+$$
+\mathfrak R_X^{\mathrm{ad}}\gtrsim d\max\left\{\min\left(\Delta,\frac{\sqrt{\Delta E}}B\right),\min\left(1,\frac EB\right)\right\}.
+$$
+Thus, with model constants fixed, the low-noise range is sharp and the existing saturation order is $\Theta(d)$ for $E\ge C_0 B$. The sharp adaptive order in the middle noise range and for even-$k$ bands merely touching one remains open.
 
 The recovery results and integral identities in this subsection are written proofs. The actual zeta input is the earlier [real-axis resolvent asymptotic](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale) and the compactified Stieltjes limit established on this page. The book's frozen classical RH [@thm-ou-ch03-imported-rh] identifies the complete nontrivial zero spectrum with real critical-line ordinates. The real-axis asymptotic and the parity calculation still require their respective analytic arguments.
 
@@ -776,6 +785,39 @@ w_i|y_i-y_*|
 \le\frac8{j_0}W_R.
 $$
 Using $y_*$ as a candidate center gives $\Delta_w\le C W_R$. If $W_R$ is above the threshold, the uniform upper bound on $\Delta_w$ gives the same conclusion. Thus every design satisfies $W_R\gtrsim\Delta_w$, and the tuned design attains the reverse bound. All finite-scale weights are positive, and distinct targets cannot share one center, so $\Delta_w>0$. The fixed-design two-frame lower bound does not use width separation. Applying $W_R\gtrsim\Delta_w$ there and the upper bound for the tuned separated design proves the stated sharp risk over all predeclared designs.
+
+We prove the even-case low-noise adaptive lower bound. The estimates above give $c\Delta\le W_R\le C$ uniformly over all distinct tuples, including collision approaches, and the tuned separated design supplies the matching upper bound. Before choosing a strategy, choose a sufficiently small fixed $c_1>0$ and fix
+$$
+a=c_1\sqrt{E/\Delta},\qquad t=c_1\sqrt{\Delta E},\qquad q=\sqrt{1+a^2},
+$$
+together with a weakest unit direction $e$ satisfying $\|P_\ell e\|\le s_\theta$ and a unit $f\perp e$. Now fix any deterministic strategy with at most $k$ queries. At every issued query $r$ before the $k$th, return the two plane projections of $qH_X(r)e$ divided by $M_X(r)$. Before answering the $k$th query, or after an early stop, let $S$ be the distinct widths already answered and take
+$$
+\ell(r)=\prod_{u\in S}(r-u).
+$$
+The empty product is one. Pad all selected widths to $k$ distinct points $R$ and put $h=I_RH_X$. Since $|S|\le k-1$, one has $\ell\in\mathcal P_{k-1}$. After a stop at $j<k$ queries, every answered width is a root, including the case $j=0$. All roots lie in the fixed positive band, all negative targets lie in a fixed negative interval, and some $w_i=1$, so uniformly
+$$
+\mathcal L_X(\ell)=\max_i w_i\prod_{u\in S}(y_i+u)\asymp1,\qquad
+\|\ell\|_{\infty,K}\le C.
+$$
+Using one shared real frame throughout the band, construct
+$$
+p_\pm=\frac{\pm a h+t\ell}{2B},\qquad
+n_\pm=\frac{e\mp a f}{q},\qquad
+m_\pm=\frac{\pm a e+f}{q}.
+$$
+Each frame pair is orthonormal. Since $E\le c_0\Delta B^2$, $W_R\le C$ and $\Delta\le C$, sufficiently small fixed constants give
+$$
+aW_R+t\mathcal L_X(\ell)\le2B.
+$$
+Thus $\mathcal L_X(p_\pm)\le1$ and both models are legal. At every selected width $h=H_X$, and direct expansion gives
+$$
+Y_\pm=qH_Xe+\frac{t\ell}{q}f\pm\frac{at\ell}{q}e.
+$$
+Earlier replies are exact because $\ell=0$. If the $k$th query is issued, return the midpoint of the two models' planar readings there. In each plane the error before the multiplier is at most $C s_\theta at=Cc_1^2\xi\le\xi$. If this query repeats an earlier width, then $\ell=0$ and the same reply results. An early stop requires no further reply. The deterministic strategy therefore has one common complete transcript under both models. The signed residue formula gives offset separation modulo a common sign
+$$
+\frac dB\min\{aW_R,t\mathcal L_X(\ell)\}\gtrsim\frac{d\sqrt{\Delta E}}B.
+$$
+An estimate on the common transcript has at least half this error under one model, proving the lower bound. The tuned separated design gives the matching upper bound, and its exact Gram recovery covers $E=0$. Finally, admissible noise sets are nested as $E$ increases. Freeze the low-noise lower bound at $E=c_0\Delta B^2$ and combine it with the earlier all-band linear lower bound $d\min(1,E/B)$, valid for arbitrarily many adaptive queries, to obtain the stated monotone lower bound for all $E$.
 
 For $k=2$ the reciprocal and midpoint formulas are exact. At distinct limiting widths $a,b$,
 $$
