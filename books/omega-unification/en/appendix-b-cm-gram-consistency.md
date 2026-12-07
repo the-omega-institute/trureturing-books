@@ -532,6 +532,57 @@ $$
 
 The allocations cancel completely in this direction. Equivalently, set $\phi=\delta=0,\psi=-\theta$: the relaxed energy is this negative number times $L(\theta)$. Thus reallocating cannot repair this independent lower-product envelope; its failure does not mean that the exact source fails. Tighter endpoints can use actual integer squared-modulus defects, or retain correlations between products.
 
+**Retain the six variables of one source.** The same endpoints suffice: constructing $K$ from shared variables avoids the loss from independent product extrema. Fix the nonnegative diagonal $h_i$ and let $c=(a,d,h,u,w,z)$ range over the closed box $0\le\ell_i\le c_i\le u_i$. Fix one pair of real ratios throughout the box,
+
+$$
+\lambda\ge1,\qquad\mu\ge1,\qquad(\lambda-1)(\mu-1)\ge1,
+$$
+
+and take $\alpha(c)=\lambda Q_c(c),\beta(c)=\mu Q_c(c)$. These satisfy the allocation conditions pointwise, including $Q_c=0$. Each source variable occurs at most once in each weight, so every entry of $K(c)$ is affine in each $c_i$ separately; joint affinity in all six variables is not required.
+
+For $\ell_i<u_i$ take $t_i=(c_i-\ell_i)/(u_i-\ell_i)$; for $\ell_i=u_i$ take $t_i=0$. Both cases give $0\le t_i\le1$ and $c_i=(1-t_i)\ell_i+t_i u_i$. For $\varepsilon\in\{0,1\}^6$, let $c_\varepsilon$ have coordinate $i$ at the lower endpoint when $\varepsilon_i=0$ and the upper endpoint otherwise. Successive affine interpolation gives
+
+$$
+\begin{aligned}
+K(c)&=\sum_{\varepsilon\in\{0,1\}^6}\omega_\varepsilon K(c_\varepsilon),\\
+\omega_\varepsilon&=\prod_{i=1}^6 t_i^{\varepsilon_i}(1-t_i)^{1-\varepsilon_i},
+\qquad\omega_\varepsilon\ge0,\qquad\sum_\varepsilon\omega_\varepsilon=1.
+\end{aligned}
+$$
+
+Zeroth powers in these weights equal $1$. Thus, for any fixed real $m$, $K(c)-mI\succeq0$ throughout the box if and only if all $64$ vertices satisfy it: necessity follows by inclusion of the vertices, and sufficiency by taking each vector's quadratic form in the convex combination. This includes collapsed intervals, zero endpoints and singular PSD matrices. Interpolate the matrix, not its nonlinear determinant or principal minors; arbitrarily changing allocation ratios between vertices also invalidates this identity.
+
+For the same $C_0$, retain the exact diagonal $(92,5932,1910,2242)$. The six endpoints rejected by the independent product envelope are precisely
+
+| Variable | Lower endpoint | Upper endpoint |
+| --- | --- | --- |
+| $a$ | $5537/50$ | $114$ |
+| $d$ | $49/10$ | $6$ |
+| $h$ | $7007/50$ | $144$ |
+| $u$ | $18571/10$ | $1896$ |
+| $w$ | $163611/50$ | $3340$ |
+| $z$ | $15337/10$ | $1566$ |
+
+Take $\lambda=\mu=2$ and $m=400000000$. At each vertex compute all seven products from the same source coordinates, then compute $K-mI$. Its three leading principal minors have the following exact minima over all vertices; bit strings follow $(a,d,h,u,w,z)$, with $0$ for a lower endpoint and $1$ for an upper endpoint.
+
+| Principal indices | Minimum | A minimizing vertex |
+| --- | --- | --- |
+| $1$ | $951411023619871/1250$ | $111000$ |
+| $12$ | $203979073058571016886052241681/39062500$ | $000101$ |
+| $123$ | $404853072555959331846594362490903520216771/488281250000$ | $000101$ |
+
+These finite rational calculations require only substitution of the listed $64$ endpoint choices and expansion of three determinants; $50^4(K-mI)$ is an integer matrix at every vertex. All three minima are strictly positive, so Sylvester's criterion makes $K-mI$ positive definite at every vertex. Matrix interpolation and the preceding phase-energy identity therefore prove, for every modulus choice in the box and every Hermitian phase assignment,
+
+$$
+\det|H|-\det H\ge400000000\bigl(|x-1|^2+|y-1|^2+|s-1|^2\bigr).
+$$
+
+This does not require $H\succeq0$ or assert an optimal uniform margin. All six lower endpoints are positive. Hence the determinants are equal exactly when $x=y=s=1$, equivalently when diagonal unitary conjugation takes $H$ to $|H|$: necessity follows from the strict reserve and sufficiency from determinant invariance. Scaling both diagonal and off-diagonal data by $\kappa\ge0$ scales all seven weights, $K$ and the determinant difference by $\kappa^4$, giving margin $400000000\kappa^4$; at $\kappa=0$ the margin is zero and phases are arbitrary.
+
+A conditional Gram consequence follows: if $H\succeq0$ lies in this box, then $|H|\succeq0$. Its order-one principal minors are nonnegative and its order-two minors equal those of $H$. For order three, $\Re(H_{ij}H_{jk}H_{ki})\le|H_{ij}H_{jk}H_{ki}|$ makes each minor dominate its counterpart in $H$; the full determinant is nonnegative by the comparison just proved. Thus all principal minors of $|H|$ are nonnegative, and the preceding $\varepsilon I$ argument includes singular cases. This applies to actual moduli in this source box, does not transfer to arbitrary rounded majorants $U$, and does not assert that every Hermitian matrix in the box is itself PSD.
+
+The identical endpoints therefore give two different outcomes: the independent product relaxation always has the preceding negative direction, whereas every correlated network matrix has the strict reserve above. The surrounding box does not additionally impose $C_0$'s two complete actions on every source; the original example alone retains those actions and $F=7828$. This is a complete manual argument with finite exact arithmetic support, without Lean verification.
+
 The network test also rejects the earlier universal counterexample. The Gram matrix of rows $(1,0),(1,1),(0,1),(-1,1)$ has $\det H=0,\det|H|=-4$, but weights $(A,B,C_w,D,P,Q_c,R_c)=(0,0,0,0,0,1,0)$. Every admissible $\beta\ge1$ makes the middle diagonal entry of $K$ equal to $-\beta<0$. Hence this criterion asserts neither positivity preservation under entrywise modulus nor exact Gram structure for arbitrary rounded majorants. It supplies another source test alongside the rounding corrections below, without changing any carrier bound or the continuous $17/2$ target.
 
 ## Four-coordinate rounding corrections and an explicit reserve {#sec-ou-appb-cm-four-coordinate-defects}
