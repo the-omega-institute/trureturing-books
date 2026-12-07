@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a2b9838e2d3d68692442d0d6d4439d765658c91c",
-  "pinned_at": "2026-12-07T02:09:00Z",
+  "commit": "4d70782ee94f0d9882395321513d08d6e6ab98ac",
+  "pinned_at": "2026-12-07T03:02:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17202,6 +17202,71 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures.fixed_budgets": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantDistanceAndErasures.fixed_budgets",
+      "kind": "theorem",
+      "statement_id": "sha256:92b38e69565504fdbbfdf647364a64bf6087a884acfc3353b3a85cda47ec6086",
+      "line": 710,
+      "signature": "theorem fixed_budgets : (∀ refs : List DiagonalRotation, (∀ r ∈ refs, r ∈ rotations) → refs.length ≤ 5 → ¬ minimumDistanceAtLeast id refs 2) ∧ (∀ refs : List DiagonalRotation, (∀ r ∈ refs, r ∈ rotations) → refs.length ≤ 9 → ¬ minimumDistanceAtLeast id refs 3) ∧ (∃ refs : List DiagonalRotation, refs.length = 6 ∧ (∀ r ∈ refs, r ∈ rotations) ∧ minimumDistanceAtLeast trace refs 2 ∧ minimumDistanceAtLeast id refs 2) ∧ (∃ refs : List DiagonalRotation, refs.length = 10 ∧ (∀ r ∈ refs, r ∈ rotations) ∧ minimumDistanceAtLeast trace refs 3 ∧ minimumDistanceAtLeast id refs 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures.fixed_fault_criteria": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantDistanceAndErasures.fixed_fault_criteria",
+      "kind": "theorem",
+      "statement_id": "sha256:92b38e69565504fdbbfdf647364a64bf6087a884acfc3353b3a85cda47ec6086",
+      "line": 922,
+      "signature": "theorem fixed_fault_criteria {T : Type} [DecidableEq T] (read : RotationClass → T) (refs : List DiagonalRotation) (g h : DiagonalRotation) : (distance read refs g h ≤ 1 ↔ ∃ erased : Finset (Fin refs.length), erased.card ≤ 1 ∧ ∀ i, i ∉ erased → word read refs g i = word read refs h i) ∧ (distance read refs g h ≤ 2 ↔ ∃ received : Fin refs.length → T, hammingDist (word read refs g) received ≤ 1 ∧ hammingDist (word read refs h) received ≤ 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures.fixed_relative_bound": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantDistanceAndErasures.fixed_relative_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:92b38e69565504fdbbfdf647364a64bf6087a884acfc3353b3a85cda47ec6086",
+      "line": 110,
+      "signature": "theorem fixed_relative_bound (refs : List DiagonalRotation) (hr : ∀ r ∈ refs, r ∈ rotations) : (∃ g ∈ rotations, ∃ h ∈ rotations, g ≠ h ∧ distance trace refs g h ≤ 5 * refs.length / 12) ∧ (∃ g ∈ rotations, ∃ h ∈ rotations, g ≠ h ∧ distance id refs g h ≤ 5 * refs.length / 12)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures.marked_erasure_optimum": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantDistanceAndErasures.marked_erasure_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:92b38e69565504fdbbfdf647364a64bf6087a884acfc3353b3a85cda47ec6086",
+      "line": 829,
+      "signature": "theorem marked_erasure_optimum (e : Nat) : (¬ markedWins trace [3, -1, 0, 1] (3 + e) e rotations ∧ markedWins trace [3, -1, 0, 1] (4 + e) e rotations) ∧ (¬ markedWins id rotationClasses (3 + e) e rotations ∧ markedWins id rotationClasses (4 + e) e rotations)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures.repeated_scan_optimum": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantDistanceAndErasures",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantDistanceAndErasures.repeated_scan_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:92b38e69565504fdbbfdf647364a64bf6087a884acfc3353b3a85cda47ec6086",
+      "line": 769,
+      "signature": "theorem repeated_scan_optimum (k : Nat) : (fullScans k).length = 24*k ∧ minimumDistanceAtLeast trace (fullScans k) (10*k) ∧ minimumDistanceAtLeast id (fullScans k) (10*k) ∧ (∃ g ∈ rotations, ∃ h ∈ rotations, g ≠ h ∧ distance trace (fullScans k) g h = 10*k) ∧ (∃ g ∈ rotations, ∃ h ∈ rotations, g ≠ h ∧ distance id (fullScans k) g h = 10*k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantLoopOrder.shortest_references": {
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantLoopOrder",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantLoopOrder.shortest_references",
@@ -17209,6 +17274,19 @@
       "statement_id": "sha256:7d0a7078113ae5e7024ad3d89262d67a201898657e48b4b645963e995d1e730e",
       "line": 36,
       "signature": "theorem shortest_references : (∀ r ∈ ([1, x, x.transpose, y, y.transpose] : List TangentMatrix), SameReadout (r * (x * y)) (r * (y * x))) ∧ (let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantSubstitutionReadout.substitution_optimum": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/OctantSubstitutionReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.OctantSubstitutionReadout.substitution_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:0f432e3c5831ba32ab4b07edfa6bd0acf476e8ec71702364d47ff2de793dae4d",
+      "line": 924,
+      "signature": "theorem substitution_optimum : (¬ wins traceTable 6 emptyPosition ∧ wins traceTable 7 emptyPosition) ∧ (¬ wins fullTable 6 emptyPosition ∧ wins fullTable 7 emptyPosition)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
