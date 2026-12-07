@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7f1ce9871bfe2e97d319837a9d9bc2ebbe4587b6",
-  "pinned_at": "2026-12-07T21:21:26Z",
+  "commit": "e766aca5bbff01f5ac9f22e3d24bf8965657f10d",
+  "pinned_at": "2026-12-07T21:58:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28652,6 +28652,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/TwoClockWickCost.two_clock_cost": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/TwoClockWickCost",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.TwoClockWickCost.two_clock_cost",
+      "kind": "theorem",
+      "statement_id": "sha256:44a1f280557f1c2862b4bd0dc1f15f6138036538ec4c1c2c1f13b9af8ec0672c",
+      "line": 102,
+      "signature": "theorem two_clock_cost : let law : ℝ → ℝ → ℝ → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/VorticityVarianceThreshold.variance_threshold": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/VorticityVarianceThreshold",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.VorticityVarianceThreshold.variance_threshold",
@@ -28672,6 +28685,19 @@
       "statement_id": "sha256:d6ffba2811ca66fa824fcb2f6b728cac5155aeba54f495661f17ab68fbb49de5",
       "line": 33,
       "signature": "theorem no_regular_weyl_contraction {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (U V : ℝ → E ≃ₗᵢ[ℂ] E) (ψ : E) (scale : ℝ) (hscale : |scale| < 1) (hψ : ‖ψ‖ = 1) (hU : U 0 = LinearIsometryEquiv.refl ℂ E) (hV : V 0 = LinearIsometryEquiv.refl ℂ E) (hcomm : ∀ a b : ℝ, ∀ v : E, U a (V b v) = Complex.exp ((↑(a * b) : ℂ) * I) • V b (U a v)) (hUcont : ContinuousAt (fun a : ℝ => ⟪ψ, U a ψ⟫_ℂ) 0) (hVcont : ContinuousAt (fun b : ℝ => ⟪ψ, V b ψ⟫_ℂ) 0) (hcontract : ∀ a : ℝ, ⟪ψ, U (scale * a) ψ⟫_ℂ = ⟪ψ, U a ψ⟫_ℂ) : False",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/WickCovarianceBudget.wick_budget": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/WickCovarianceBudget",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.WickCovarianceBudget.wick_budget",
+      "kind": "theorem",
+      "statement_id": "sha256:777b88477c2c15a94a6668bc76b8c50ea68a46f6bfde700d8f4e7c9b7fb5faee",
+      "line": 181,
+      "signature": "theorem wick_budget : let law : Finset ℕ → (ℕ → ℝ) → Covariance → Covariance → Prop",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
