@@ -366,6 +366,7 @@
     - [J.5.19 一般的 $k+1$ 槽族：门槛 $\tfrac1{k+1}$ 与八格的 $7+1$ 分法](appendix-j-s05-s19-klein64-k-slot-family.md)
     - [J.5.20 保留率接近 $1$ 时纯态的门槛恰为 $\tfrac15$](appendix-j-s05-s20-klein64-threshold-near-one.md)
     - [J.5.21 对手任取八格：两拍的极值与平局轨道附近的结构](appendix-j-s05-s21-klein64-two-beat-extremum.md)
+    - [J.5.22 保留率很小时纯态的门槛恰为 $\tfrac15$](appendix-j-s05-s22-klein64-threshold-small-retention.md)
   - [J.6 独立退极化下的立方体翻面](appendix-j-s06-depolarized-cube-antipode.md)
   - [J.7 在圆盘与椭圆中采样制备秩](appendix-j-s07-klein64-preparation-rank-sampling.md)
   - [J.8 立方体对跖转换的精确成功率](appendix-j-s08-heralded-cube-conversions.md)
