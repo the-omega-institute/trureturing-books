@@ -440,6 +440,81 @@ The five-row contrast family gives an exact specification of the sharp radius. L
 
 At $t_*$ let $h$ be the difference of the two extremizing axes and $\sigma=(-1,-1,1,-1,1)^{\mathsf T}$. Then $G'(t_*)=d'(t_*)^{\mathsf T}Mh=0$. On the five selected rows, $d'_I$ spans the left nullspace of the rank-four matrix $[A_I\ \sigma]$. Hence there is a kernel shift with $(Mh+Ab)_I=\sigma G(t_*)$. The scalar on the right follows by pairing with the unit-gain contrast $d(t_*)$. Solving for $b$ on rows $(2,3,5)$ and enclosing it throughout the root interval gives $|(Mh+Ab)_j|<G(t_*)$ on each of the remaining three rows outside $I$. This constructs a matching collision at the lower bound and proves $e_*=w\sqrt{s}\,G(t_*)$.
 
+## Optimizing the readout over common mountings
+
+`ARGUED / CERT` At a common rotation radius of $3^\circ$, varying the nominal mounting raises the guaranteed single-report error tolerance to $0.00044702$ per trace. The optimum among mountings with opposite gate counts on the two caps is below $0.000456415$.
+
+Let $r=\lambda/2$ and $\theta=3^\circ$. For any nominal pair separated by $2r$, the nearest axes of its two caps lie on the geodesic between the centers. Their difference has Euclidean length $2\sin(r-\theta)$. By duality of the quotient norm,
+
+$$
+e_*\le 2w\sqrt{s}\sin(r-\theta)
+\max_{A^{\mathsf T}d=0,\;\|d\|_1\le1}\|M^{\mathsf T}d\|_2 .
+$$
+
+Each vertex of the dual polytope is supported on at most four rows. Within a fixed sign orthant, a vertex on the unit $\ell^1$ sphere solves the three kernel equations and one normalization equation. If its support had more than four rows, it would admit a nonzero direction preserving the four equations and the signs. The replay checks that each of the 70 four-row restrictions has a one-dimensional kernel of full support, which also excludes dependencies on smaller supports. Normalizing one generator of each restricted kernel by its $\ell^1$ norm and taking both signs enumerates the vertices. The squared maximum in the display is
+
+$$
+\frac{282914853139728672489528078123369245}
+     {132466340818484753141553738722727696}.
+$$
+
+The maximizing supports are $(1,3,5,6)$ and $(2,4,5,6)$. On the second support choose the sign giving the physical direction
+
+$$
+a=\left(-\frac{167215775596771825}{181979628542925618},
+         \frac{196479133465933507}{363959257085851236},1\right).
+$$
+
+For a feasible mounting, let $p$ be the positive ordered switching point with $z=37/200$ and $0.48887144<x-y<0.48887146$. Write $P(x,y,z)=(y,x,z)$. Before applying $P$, take the unit direction $n$ along the orthogonal projection of $-P a$ onto the tangent plane at $p$. The nominal pair is $P(\cos r\,p\pm\sin r\,n)$. Its separation is $2r$, so a common spatial rotation of the registered pair realizes the mounting. The coordinate swap preserves the gate-count score after folding to the ordered wedge.
+
+The direction $n$ makes an angle $\beta$ with the unit spherical gradient of $F$ at $p$. Write $\Gamma$ for the gradient norm and $R=|p\cdot\nabla F(p)|$. By the chord bound, both caps before swapping lie in the same positive ordered wedge as $p$. For an axis $p+h$ in the cap centered at $\cos r\,p\pm\sin r\,n$, its cap inequality gives
+
+$$
+\pm n\cdot h\ge
+\frac{\cos\theta-\cos r}{\sin r}+\frac{\cot r}{2}\|h\|^2.
+$$
+
+The spherical component of the gradient perpendicular to $n$ has length $\Gamma\sin\beta$. On the unit sphere $p\cdot h=-\|h\|^2/2$. The Cartesian Hessian bound of 8 therefore gives
+
+$$
+\pm F(p+h)\ge
+C+B\|h\|^2-\Gamma\sin\beta\,\|h\|,\qquad
+C=\Gamma\cos\beta\,\frac{\cos\theta-\cos r}{\sin r},
+\quad B=\frac{\Gamma\cos\beta\cot r-R-8}{2}.
+$$
+
+Rational interval bounds verify $B,C>0$ and $4BC>\Gamma^2\sin^2\beta$. The caps thus have strictly opposite gate counts even with the tilt. The same replay evaluates the extrema of the unit-gain contrast on the two swapped caps and bounds their gap times $w\sqrt{s}$ below by $0.00044702$. The gradient-normal mounting at $z=49/100$ with the same swap and contrast certifies $0.00043828$.
+
+The gate-count requirement excludes a neighborhood of every maximizing contrast direction. Take $n=a/\|a\|$ and use an orthonormal basis $(u,v)$ of $n^\perp$, with $u$ along $(a_y,-a_x,0)$ and $v=n\times u$. The midpoints
+
+$$
+p(t)=\frac{1-t^2}{1+t^2}u+\frac{2t}{1+t^2}v,\qquad -1\le t\le1
+$$
+
+cover half the great circle. Negating the midpoint negates both axes and exchanges the caps, which preserves the folded score. The other maximizing direction is covered by reflection in $x$ and reversal of $n$.
+
+For each cap, use its center $c_\pm=\cos r\,p\pm\sin r\,n$ and the four witnesses at angle $2.99^\circ$ from that center in directions $\pm(\cos r\,n\mp\sin r\,p)$ and $\pm(p\times n)$. The rational replay covers the parameter interval by 28 subintervals. On each one, some witness in each cap has score greater than $1/25$, or some witness in each cap has score less than $-1/25$, using the same side in both caps. Here the score is evaluated at $(|z|,||x|-|y||)$. Thus every midpoint in these directions fails the opposite gate-count requirement.
+
+The folded score is $7$-Lipschitz on the unit ball. On each sign and order region its squared gradient is bounded by $(4+15s)^2+2(4+5s)^2<49$, and the score agrees across the region boundaries. A rotation aligning the maximizing direction with a direction at chord distance at most $1/200$ moves each witness by at most $1/200$. Since $7/200<1/25$, both caps still admit the same strict sign.
+
+For any eligible mounting, the axial difference direction is therefore at chord distance greater than $1/200$ from all four signed maximizing directions. Their contributions to the dual norm are bounded by the maximal Euclidean norm times $1-1/80000$. The exact enumeration verifies the same upper bound for the Euclidean norm of every other vertex. Inserting this factor into the geodesic bound gives the eligible upper bound $0.000456415$.
+
+## The rotations that preserve the fixed report error
+
+`ARGUED / CERT` The quotient norm $\rho$ has precisely two proper rotational symmetries on the axis space. They are the identity and the half-turn $(x,y,z)\mapsto(x,-y,-z)$ about the $x$ axis. Both preserve the folded gate-count score. Neither sends a registered axis of zero latitude to one of nonzero latitude.
+
+The dual unit ball of $\rho$ is the image of the contrast polytope under $d\mapsto M^{\mathsf T}d$. Its four longest points form the unequal-sided rectangle with diagonally opposite vertices $\pm a$ and $\pm(-a_x,a_y,a_z)$. Consequently an orthogonal symmetry preserves each of the three lines along $e_x$, $b=(0,a_y,a_z)$ and $c=(0,-a_z,a_y)$. These are the three eigenspaces of the second-moment matrix of the four points, with distinct eigenvalues $4a_x^2$, $4\|b\|^2$ and $0$.
+
+Central inversion preserves every norm. Reflecting $x$ exchanges the two Haar rows of each pair. This permutation sends $M$ to its reflected version and sends the columns of $A$ to themselves with signs $(+,-,-)$. It preserves the error cube and the kernel, hence also $\rho$. Among the eight sign choices on the three lines, it remains to test the reflection $J$ that reverses $c$ and fixes $e_x,b$. Exact evaluation over the dual vertices gives $\rho(e_z)=1$ and $\rho(Je_z)>117/100$. The other three excluded choices differ from $J$ by the confirmed symmetries. Thus a common spatial rotation preserves the fixed report's quotient error metric exactly only in the two proper cases stated above.
+
+Any other proper rotation $U$ has some direction $h$ with $\rho(Uh)>\rho(h)$. If all directions were nonexpanding, $U$ would send the $\rho$ unit ball into itself. The volumes agree because $\det U=1$, and inclusion of full-dimensional compact convex bodies of equal volume implies equality. As an example, the rotation through $\lambda$ about $x$ sends $e_y$ to latitude $\lambda$ and sends $e_z$ to $(0,-\sin\lambda,\cos\lambda)$. The dual point $(0,-218309/296412,1)$ gives an axial error gain greater than $1.0784$ for that rotation.
+
+The full readout is covariant when the detector rows are rotated with the axis. For the rotated rows $M_U=MU^{\mathsf T}$ we have $WM_U Uq=WMq$ and $\min_b\|M_U Uh+Ab\|_\infty=\rho(h)$. This identifies the complete ideal signal and its error set in the co-rotating measurement.
+
+The nontrivial symmetry of the fixed report is native. The chronological addresses $1,33$ give the quaternion action $(w,x,y,z)\mapsto(w,x,-y,-z)$, with each step fixing the real unit. Conjugating all 64 native gates by this half-turn flips the two transverse sign bits of each quaternion factor. In the prime address it toggles divisibility by $3,5,11,13$. This permutation preserves gate products and their overlap clocks.
+
+The original and complementary $z$-half-turn reports, with independent errors at the same per-trace bound, have joint quotient norm $\max(\rho(h),\rho(R_z h))$, where $R_z=\operatorname{diag}(-1,-1,1)$. Their dual unit ball is the convex hull of the two single-view dual balls. Its eight longest points are all independent coordinate sign choices of $a$. Their second-moment matrix has three distinct coordinate eigenspaces because $a_x^2,a_y^2,a_z^2$ differ. Every coordinate sign choice preserves the joint norm, since it is generated by $x$ reflection, central inversion and the exchange of the two reports by $R_z$. Consequently the proper rotations are the identity and the three coordinate half-turns, realized by the native words $(1,33)$, $(1,65)$ and $(1,14)$. They all preserve absolute latitude.
+
 ## A relative error bound at large cutoffs
 
 Choose one distinct visible representative of each of the eight Haar rows and use its empirical conditional mean. Suppose the complete twelve-sign frequencies have relative errors at most $\epsilon\le1/2$. The exact native completion sets for an outer row are $(2\sigma,0,0)$, $(0,0,2)$, and two copies of $(\sigma,\tau,1)$. For an inner row they are two copies of $(\sigma,\tau,1)$, together with $(0,\tau,1)$ and $(0,0,1)$. These identities hold for all eight representatives of each target in each hidden pair.

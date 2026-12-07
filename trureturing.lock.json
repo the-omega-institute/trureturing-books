@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "04811c0157ebaf6a743945d1ac29cfb8fadf49a8",
-  "pinned_at": "2026-12-07T08:14:02Z",
+  "commit": "802e5c6b68d1e8775545fc75e6cb6f75fa511657",
+  "pinned_at": "2026-12-07T09:12:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1874,9 +1874,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingEndpointQuotient.endpoint_gap_quotient_unique",
       "kind": "theorem",
-      "statement_id": "sha256:d5f59a70750679f1fb50e27b3971b77ed84c257c942657e0eae3c70831869735",
-      "line": 456,
+      "statement_id": "sha256:528a7ba2fa9156b7cb10d6771aadfabd545b7eff49cb7837e61f59f125a06fc4",
+      "line": 486,
       "signature": "theorem endpoint_gap_quotient_unique : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient.scale_gap_quotient_unique": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingEndpointQuotient.scale_gap_quotient_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:528a7ba2fa9156b7cb10d6771aadfabd545b7eff49cb7837e61f59f125a06fc4",
+      "line": 816,
+      "signature": "theorem scale_gap_quotient_unique {t : ℝ} (ht : t ∈ Ioc 0 1) : let profile",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1996,13 +2009,13 @@
         "propext"
       ]
     },
-    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_design_uniform_quadratic_gap": {
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_design_scale_dependent_quadratic_gap": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_design_uniform_quadratic_gap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_design_scale_dependent_quadratic_gap",
       "kind": "theorem",
       "statement_id": "sha256:0477473e6537f546654307233b21c67eecc8ef2c4cdaf57acd05eaa0571d3213",
-      "line": 652,
-      "signature": "theorem three_design_uniform_quadratic_gap {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "line": 877,
+      "signature": "theorem three_design_scale_dependent_quadratic_gap {t : ℝ} (ht : t ∈ Ioc 0 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
