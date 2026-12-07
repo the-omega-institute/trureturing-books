@@ -110,3 +110,284 @@ $$
        \|p-\lambda H\|_{\infty,K}>0 .
 $$
 The zeta resolvent asymptotic gives $S(rX)/S(X)\to r^{-1/2}$ uniformly on $K$, and $v(rX)\to0$ there, so $H_X\to H$ uniformly. In addition, $\mathcal L_X(p)\to|p(-1)|$ uniformly on bounded coefficient sets. For the latter, all evaluation points converge to $-1$, all the weights are at most one, and one weight equals one. Since $H$ is not a polynomial of degree at most $k-1$ on $K$, the limiting norm on coefficient pairs is positive definite. Uniform convergence of the norms on the coefficient unit sphere bounds every family of normalized minimizers with bounded objective. A subsequential limit satisfies $|p(-1)|=1$ and gives the lower limit. For the upper limit, divide a minimizing pair for the limiting problem by $\mathcal L_X(p)\to1$. The limiting norm and the closed constraint also make the limiting value strictly positive.
+
+## Stability of signed recovery
+
+Fix the known normal magnitude $\gamma\in(0,1/2]$ and the maximum-determinant width design. Put $\delta_X=\operatorname{dist}_{\infty,K}(H_X,\mathcal P_{k-1})$, the positive distance from $H_X$ to the polynomials of degree at most $k-1$. If all planar conditional mean vectors at the selected widths have Euclidean error at most $\xi$ before the known multipliers are applied, the signed offsets admit estimates satisfying
+$$
+ \min_{s=\pm1}\max_i|\widehat d_i-sd_i|
+ \lesssim
+ \frac{d\,\xi}{B_X\beta_X}
+ +\left(\max_i |d_i|\right)\min(1,\xi/\delta_X).
+$$
+The implicit constant may depend on the fixed spectrum, band, scale bounds, $k$ and $\gamma$. The positive $d$ is any reference normalization used in $B_X$.
+
+After multiplication, interpolate the noisy readings as $H_X\widetilde a+\widetilde g$. The exact interpolation is $H_Xa+g$, where $g=2B_Xp\,m_E$. The norming inequality bounds the vector function error uniformly by $E=O(\xi)$. For any unit vector $f$ in the plane, the component in direction $f$ gives $|f\cdot(\widetilde a-a)|\delta_X\le E$ by the definition of $\delta_X$. The quotient inequality for the polynomial error gives $\beta_X\mathcal L_X(f\cdot(\widetilde g-g))\le E$. Maximizing over $f$ yields
+$$
+ \|\widetilde a-a\|\le E/\delta_X,\qquad
+ \max_i\frac{D_{\min}}{D_i}\|(\widetilde g-g)(-x_i/X)\|\le E/\beta_X.
+$$
+Writing $\sigma_i=\operatorname{sgn}(\prod_{j\ne i}(x_j-x_i))$, the estimates $\widetilde v_i=\frac{d}{2B_X}\sigma_i\frac{D_{\min}}{D_i}\widetilde g(-x_i/X)$ thus approximate $d_i m_E$ with error at most $d E/(2B_X\beta_X)$.
+
+Project $\widetilde a$ to the circle of radius $\sqrt{1-\gamma^2}$, using any circle point if $\widetilde a=0$, and write the result as $\widehat a$. The nearest-point inequality and the circle diameter give $\|\widehat a-a\|\lesssim\min(1,\xi/\delta_X)$. On this circle put $T_a=I+aa^{\mathsf T}/[\gamma(1+\gamma)]$. Its eigenvalues along $a$ and perpendicular to $a$ are $1/\gamma$ and $1$. Hence $T_a^2=I+aa^{\mathsf T}/\gamma^2$, and orthogonality of $n$ and $m$ gives $\|T_a m_E\|=1$. Also $a\mapsto T_a$ is Lipschitz on the circle. Thus $w_i=T_{\widehat a}\widetilde v_i$ differs from $d_i u$, for the common unit vector $u=T_a m_E$, by at most $\varepsilon$ of the order on the right of the proposed bound.
+
+Choose a unit vector $e$ along one of the largest nonzero $w_i$, and set $\widehat d_i=e\cdot w_i$. If all $w_i=0$, output zero. To bound the error for nonzero data, let $D=\max_i|d_i|$. If $D\le2\varepsilon$, choose a sign $s$ with $s(e\cdot u)\ge0$, giving error at most $\varepsilon+D$. If $D>2\varepsilon$, the selected $w_j$ has norm at least $D-\varepsilon$ and its exact scalar $d_j$ is nonzero. In this case $\|e-\operatorname{sgn}(d_j)u\|\le2\varepsilon/(D-\varepsilon)$. Projecting all vectors onto $e$ gives an error at most $\varepsilon+2D\varepsilon/(D-\varepsilon)\le5\varepsilon$ with this same sign.
+
+## Sharp deterministic stability at fixed normal magnitude
+
+Keep the fixed-band positive-spectrum experiment and the known normal magnitude $\gamma\in(0,1/2]$. In this recovery problem the offset class is the box $|d_i|\le\mu(\{x_i\})$, including the zero vector. Choose a reference size $0<d\le\min_i\mu(\{x_i\})$ in the definition of $B_X$. Suppose each conditional planar mean vector is perturbed by a deterministic Euclidean error at most $\xi$, measured before the known multiplier. At the $k+1$ maximum-determinant widths, fitting a legal model gives
+$$
+ \min_{s=\pm1}\max_i|\widehat d_i-sd_i|\lesssim
+ \frac{d\,\xi}{B_X\beta_X}
+$$
+for all sufficiently large $X$. The estimate holds for mean-vector errors at most $\xi$ and requires no lower bound on a nonzero offset. The constant can depend on the fixed data in the preceding stability result. For the subclass $\max_i|d_i|\le d$, the optimal worst-case error has order $\min(d,d\,\xi/(B_X\beta_X))$ at every error radius. The lower bound allows adaptive planar width choices throughout the band.
+
+To prove the upper bound, compare two legal models at the same normal magnitude. Write their multiplied mean functions as $H_Xa_j+2B_Xp_jm_E^j$ for $j=0,1$, and suppose the difference in supremum norm on $K$ is at most $E$. The quotient inequality and the signed residue formula give
+$$
+ \max_i\|d_i^1m_E^1-d_i^0m_E^0\|\le\varepsilon,
+ \qquad \varepsilon=C\,dE/(B_X\beta_X).
+$$
+Put $D=\max_{i,j}|d_i^j|$. If $D\le 2\varepsilon/\gamma$, the scalar bound follows from the triangle inequality. Otherwise choose an index and, after exchanging labels if needed, let $|d_i^1|=D$. Since $\|m_E^1\|\ge\gamma$, the vector in model $0$ at this index is nonzero. Reflect $m^0$ and all its signed changes together if needed. The normalized vectors $e_j=m_E^j/\|m_E^j\|$ can then be oriented so that $\|e_1-e_0\|=O_\gamma(\varepsilon/D)$, by normalizing the two signed vectors at that index.
+
+Let $e=e_1$ and $\ell_j=\|m_E^j\|$. At any fixed node in $K$, taking the component of the multiplied readings along $e^\perp$ gives
+$$
+ |(a_1-a_0)\cdot e^\perp|\lesssim E+X^{-1/2}\|e_1-e_0\|.
+$$
+Indeed $H_X$ is bounded below and for a legal split $|t|\le\max_i u_{x_i}=O(X^{-1/2})$, so $B_X|p_0|$ is of that order on $K$. The known normal magnitude gives $\|a_1\|=\|a_0\|$, hence
+$$
+ |(a_1\cdot e)^2-(a_0\cdot e)^2|
+ =|((a_1-a_0)\cdot e^\perp)((a_1+a_0)\cdot e^\perp)|.
+$$
+Use $\ell_j=(1+(a_j\cdot e_j)^2/\gamma^2)^{-1/2}$. Replacing $e_0$ by $e$ costs $O_\gamma(\varepsilon/D)$, and the squared-dot-product identity gives $D|\ell_1-\ell_0|\lesssim_\gamma DE+\varepsilon$. Since $D\le\max_i\mu(\{x_i\})\lesssim XS(X)$ and $D_{\min}=O(X^{k-3/2})$, we have $DB_X/d=O(X^{-1/2})$. With $\beta_X\le1$ this absorbs $DE$ into $\varepsilon$. Projecting the signed-vector estimate along $e$ and replacing $e_0$ by $e$ costs at most $O_\gamma(\varepsilon)$, as does replacing $\ell_0$ by $\ell_1$. Divide by $\ell_1\ge\gamma$ to obtain the scalar bound with the chosen common sign.
+
+A minimizer of the maximum discrepancy from the noisy nodal means exists because legal frames and offsets form a compact set. Its nodal discrepancy from the true model is at most $2\xi$. Bounded multipliers and the norming inequality give $E=O(\xi)$. On the subclass with maximum offset at most $d$, output zero when $\xi\ge B_X\beta_X$ to get the bound by $d$.
+
+For the lower bound, take a minimizing pair $(p,\lambda)$ for $\beta_X$ and flip both signs if needed to make $\lambda\ge0$. Scale the signed offsets and the nuisance shift $\tau=2B_X\lambda$ by $s\in[0,1]$. Apply the equal-normal construction at shift $s\tau$ to get a symmetric null and an alternative with maximum offset $sd$. At $s\tau=0$ take the same projection for the two models. Their conditional mean functions differ by at most $C s B_X\beta_X$ on the whole band. Choose $s=\min(1,\xi/(C B_X\beta_X))$. The pointwise midpoint is a permissible perturbed response under either law, including for adaptively selected widths. Since the two offset vectors differ by $sd$ in the maximum norm even modulo a common sign, at least one error is at least $sd/2$.
+
+## Scaled spectral support and band stability
+
+For the known positive spectrum, write $y_i=x_i/X$ and let $\pi_X$ be the law of $u=x/X$ under the normalized positive resolvent weights $d\mu(x)/[(x+X)S(X)]$. Put $d\vartheta_X(u)=(1-u_{Xu}^2)\,d\pi_X(u)$, $Q_Y(r)=\prod_i(r+y_i)$ and $G_Y(u)=(1+u)^{-k}\prod_i(u-y_i)$. The last expression extends to $u=\infty$ with value one. The distance from $H_X$ to polynomials of degree at most $k-1$ satisfies
+$$
+ c_0\int G_Y(u)^2\,d\vartheta_X(u)
+ \le \delta_X
+ \le C_0\int |G_Y(u)|\,d\vartheta_X(u).
+$$
+Both constants are uniform over $y_i\in[c,C]$. Moreover $\beta_X\gtrsim\delta_X$. When the $y_i$ are uniformly separated, $\beta_X\asymp\delta_X$ as $X\to\infty$.
+
+The exact integral identity is
+$$
+ H_X(r)=Q_Y(r)\int\frac{1+u}{r+u}\,d\vartheta_X(u).
+$$
+Choose $2k+1$ distinct fixed nodes $r_j\in K$. The linear functional
+$$
+ L(f)=\sum_j\frac{Q_Y(r_j)f(r_j)}{\prod_{\ell\ne j}(r_j-r_\ell)}
+$$
+annihilates every polynomial $p$ of degree at most $k-1$ by the interpolation formula for the leading coefficient of $Q_Yp$, whose degree is at most $2k-1$. The norm of $L$ on $C(K)$ is bounded uniformly in the target positions. Partial fractions give
+$$
+ \sum_j\frac{Q_Y(r_j)^2}{(u+r_j)\prod_{\ell\ne j}(r_j-r_\ell)}
+ =\frac{Q_Y(-u)^2}{\prod_j(u+r_j)}.
+$$
+Both sides have the same simple pole residues and decay at infinity. Thus $L(H_X)$ is the integral of $(1+u)Q_Y(-u)^2/\prod_j(u+r_j)$ against $\vartheta_X$. The ratios $(u+r_j)/(1+u)$ have fixed positive lower and upper bounds, so $L(H_X)\asymp\int G_Y^2\,d\vartheta_X$. The annihilation property gives $L(H_X)\le\|L\|\delta_X$.
+
+For an upper bound interpolate $H_X$ at $k$ distinct fixed nodes in $K$. For finite $u$ write $Q_Y(r)/(r+u)$ as a polynomial part and $Q_Y(-u)/(r+u)$. Interpolation reproduces the polynomial part. The interpolation remainder of the whole integrand is
+$$
+ (1+u)Q_Y(-u)\frac{(-1)^k\prod_j(r-r_j)}
+ {(r+u)\prod_j(r_j+u)}.
+$$
+To verify it, multiply the remainder of interpolation of $(r+u)^{-1}$ by $r+u$. The resulting polynomial vanishes at all $r_j$ and equals one at $r=-u$. The displayed remainder has absolute value at most $C_0 |G_Y(u)|$ on $K$ and extends continuously at infinity. Integrating it proves the upper bound.
+
+For the comparison with $\beta_X$, normalization requires $\|p\|_{\infty,K}\gtrsim\mathcal L_X(p)=1$ by fixed-degree polynomial interpolation. The uniform upper bound for $H_X$ then gives $|\lambda|\gtrsim1$ whenever $\|p-\lambda H_X\|_{\infty,K}$ is below a fixed positive constant. For such pairs the error is at least $|\lambda|\delta_X$. For the other pairs use the boundedness of $\delta_X$. If the $y_i$ are uniformly separated, $\mathcal L_X(p)\gtrsim\|p\|_{\infty,K}$ follows by interpolation at the negative target positions and the uniform positive lower bound on the ratios $D_{\min}/D_i$. A best polynomial approximant $p_*$ to $H_X$ has $\mathcal L_X(p_*)\gtrsim1$ when $\delta_X$ is below half the uniform positive lower bound for $H_X$. Normalize the pair $(p_*,1)$ to get $\beta_X\lesssim\delta_X$. In the other case use $\beta_X\le1$.
+
+There is a uniform comparison that also covers coalescence. Choose $k$ fixed distinct nodes in $K$ and write $h_X$ for the degree-at-most-$k-1$ interpolant of $H_X$ at these nodes. Then
+$$
+ \beta_X\asymp\frac{\delta_X}{\delta_X+\mathcal L_X(h_X)} .
+$$
+Indeed $\delta_X>0$ at every finite $X$, and the interpolation operator is a bounded projection onto the polynomial space. Hence $\|H_X-h_X\|_{\infty,K}\le C\delta_X$. For a pair with $\mathcal L_X(p)=1$ and error $E=\|p-\lambda H_X\|_{\infty,K}$, one has $|\lambda|\delta_X\le E$ and $\|p-\lambda h_X\|_{\infty,K}\le (1+C)E$. The evaluation seminorm on the polynomial space satisfies $\mathcal L_X(q)\le C'\|q\|_{\infty,K}$ uniformly, even when targets coalesce. Consequently $1\le C'' E+E\mathcal L_X(h_X)/\delta_X$. Conversely, $\beta_X\le1$, and when $\mathcal L_X(h_X)>0$ the pair $(h_X,1)/\mathcal L_X(h_X)$ gives $\beta_X\le C\delta_X/\mathcal L_X(h_X)$. This proves the comparison, including the case $\mathcal L_X(h_X)=0$. Along any admissible sequence, $\beta_X\to0$ exactly when $\mathcal L_X(h_X)/\delta_X\to\infty$.
+
+Along a subsequence where $\pi_X$ converges weakly on $[0,\infty]$ to a probability $\pi_*$ and $y_i\to y_i^*$, the nuisance column converges uniformly on $K$ to
+$$
+ H_*(r)=\prod_i(r+y_i^*)\int_{[0,\infty]}\frac{1+u}{r+u}\,d\pi_*(u).
+$$
+The kernel extends to one at infinity and is jointly continuous on the compact product. The earlier uniform estimate gives $v(rX)\to0$ on $K$, so the factor $1-v(rX)$ in $H_X$ converges uniformly to one. Thus the finite bounds apply to $H_*$ with $\pi_*$ in place of $\vartheta_X$. The distance for $H_*$ vanishes exactly when $\pi_*$ is supported on the finite set $\{y_i^*\}$. It follows that exterior mass forces $\beta_X$ to stay bounded away from zero along the subsequence. When the target limits are distinct, support on the target set also implies $\beta_X\to0$.
+
+For the zeta resolvent, the limiting law has density $u^{-1/2}/[\pi(1+u)]$ on the positive axis. Indeed its integral against $(1+u)/(r+u)$ is $r^{-1/2}$ by the substitution $u=rt^2$, matching the zeta asymptotic. The transform determines the probability on the compactification. Expanding at $r=1$ gives all the moments of $(1+u)^{-1}$, and polynomials are dense among continuous functions on $[0,1]$. This law gives positive mass outside every finite target set and hence keeps the quotient bounded away from zero.
+
+## Exact width count for a polynomial compatibility test
+
+Let $Q(r)=\prod_{i=1}^k(r+y_i)$ with all $y_i>0$, allowing
+multiplicity. Let $o$ be the number of distinct target locations
+having odd multiplicity. For an arbitrary positive probability law
+$\eta$ on $[0,\infty]$ set
+$H_\eta(r)=Q(r)\int (1+u)/(r+u)\,d\eta(u)$.
+The smallest number of distinct prescribed positive width readings
+that certifies, by testing exact agreement with an arbitrary polynomial
+of degree at most $k-1$, that $\eta$ is carried by the target set
+is $k+o+1$. For distinct targets this is $2k+1$. Here the readings and the polynomial agreement are exact. In the known-spectrum planar recovery experiment, the nuisance column $H_X$ is given in advance and the $k+1$ width design applies.
+
+For $n=k+o+1$ widths $r_j$ choose
+$P(u)=\prod_{y:\operatorname{mult}(y)\text{ odd}}(y-u)$
+and let $a_j$ be the partial fraction coefficients of
+$P(u)/\prod_{j=1}^n(u+r_j)$. Its decay $O(u^{-k-1})$
+at infinity gives $\sum_j a_j r_j^m=0$ for $0\le m\le k-1$.
+Polynomial division of $Q(r)$ by $r+u$ now gives
+$$
+ \sum_j a_j H_\eta(r_j)=
+ \int_{[0,\infty]} \frac{(1+u)Q(-u)P(u)}{\prod_{j=1}^n(u+r_j)}
+ \,d\eta(u).
+$$
+The left annihilates every polynomial of degree at most $k-1$.
+The integrand is nonnegative with exactly the distinct targets as
+its zero set, including the boundary checks at zero and infinity.
+At infinity its value is one,
+since the numerator and denominator have the same degree and
+$k+o$ is even. A law carried by the target set gives a polynomial
+on the whole positive axis by cancellation, so the test is exact.
+
+For $n\le k$ any readings admit a polynomial interpolant and no
+diagnosis of support follows. Suppose $k<n\le k+o$. Every functional
+$a$ on the readings annihilating the polynomial space satisfies
+$\sum_j a_j r_j^m=0$ for $0\le m\le k-1$. Consequently
+$\sum_j a_j/(u+r_j)$ has the common denominator
+$D(u)=\prod_{j=1}^n(u+r_j)$ and numerator degree at most
+$n-k-1\le o-1$. Choose $o+1$ increasing positive points $b_i$,
+one in each interval cut by the odd-multiplicity targets, avoiding
+the even-multiplicity targets. The values $Q(-b_i)$ alternate in
+sign. The divided-difference coefficients
+$w_i=1/\prod_{\ell\ne i}(b_i-b_\ell)$ also alternate, and
+$\sum_i w_i P_0(b_i)=0$ for every polynomial $P_0$ of degree
+at most $o-1$. Multiplying by $(-1)^o$, the numbers
+$w_iD(b_i)/[(1+b_i)Q(-b_i)]$ are strictly positive. Normalize
+them to probabilities at $b_i$. The displayed identity with the
+numerator for each $a$ shows that this entirely exterior law gives
+readings annihilated by all the polynomial-space annihilators.
+Hence its reading vector has a degree-at-most-$k-1$ interpolant.
+This witnesses failure for every prescribed set of fewer widths.
+
+## Coincident limiting supports can give different stability
+
+Support on the coalesced target need not decide whether the band
+degenerates, even for a fixed admissible infinite-mass spectrum.
+Take $k=2$, $M_n=2^{2^n}$ and $X_n=M_n^3$. At block $n$ put
+mass $M_n$ at each of $X_n$ and $X_n(1+g_n)$, with two choices
+of the fixed spectrum, $g_n=M_n^{-1/4}$ or $g_n=M_n^{-1}$. In
+both constructions the total mass is infinite and the weighted
+mass with weight $(1+x)^{-1}$ is finite by summing $O(M_n^{-2})$.
+At scale $X=X_n$, use the two atoms of block $n$ as the targets.
+
+Before normalization, the width-$X_n$ resolvent mass from the
+target block is of order $M_n/X_n=M_n^{-2}$. From earlier blocks,
+for $n\ge2$, it is of order $M_{n-1}/X_n$: all earlier positions
+are $o(X_n)$ uniformly and the mass sum is comparable to
+$M_{n-1}$. From later blocks the resolvent mass is at most
+$O(M_{n+1}^{-2})=O(M_n^{-4})$. Thus for the normalized law
+$\pi_{X_n}$, the respective masses have orders $1$,
+$\epsilon_n=M_n^{-1/2}$, and $O(M_n^{-2})$, where order $1$
+for the target block holds separately at each atom. The same
+estimates apply to $\vartheta_{X_n}$ because $1-u_x^2$ is
+uniformly bounded above and below on this spectrum. The target
+positions both converge to one and the exterior mass tends to
+zero, so both normalized laws converge weakly to the same
+point mass at one.
+
+The finite interpolation certificate gives
+$\delta_{X_n}\asymp\epsilon_n$. For its lower bound, all earlier
+positions after scaling satisfy $u=o(1)$ uniformly, so
+$G_Y(u)^2$ is bounded below there. For its upper bound, $G_Y$
+vanishes on the target block, is bounded uniformly elsewhere,
+and the exterior mass is $O(\epsilon_n)$.
+
+Let $T_n(r)=a_1(1+y_1)(r+y_2)+a_2(1+y_2)(r+y_1)$, where
+$a_i=\vartheta_{X_n}(\{y_i\})$. This is the exact target contribution
+to $H_{X_n}$, since the kernel numerator at $u=y_i$ is $1+y_i$.
+The exterior part of the nuisance column has uniform norm $O(\epsilon_n)$ on
+$K$ by boundedness of the compactified kernel. Since the fixed
+interpolation operator is bounded and reproduces $T_n$,
+$\|h_{X_n}-T_n\|_{\infty,K}=O(\epsilon_n)$. At the negative
+target evaluations, the magnitudes of $T_n$ are
+$a_1(1+y_1)g_n$ and $a_2(1+y_2)g_n$, with both
+$a_i(1+y_i)$ bounded above and away from zero.
+Here the evaluations have weights at most one, one of which
+equals one, so $\mathcal L_{X_n}(T_n)\asymp g_n$.
+The uniform evaluation bound implies
+$\big|\mathcal L_{X_n}(h_{X_n})-\mathcal L_{X_n}(T_n)\big|
+=O(\epsilon_n)$. For $g_n=M_n^{-1/4}\gg\epsilon_n$ the quotient
+is of order $\epsilon_n/g_n=M_n^{-1/4}\to0$. For
+$g_n=M_n^{-1}\ll\epsilon_n$ it is bounded below by a positive
+constant. The two examples have the same limit law and the same
+two limiting target locations with multiplicity. The rates of
+coalescence relative to exterior mass determine the difference.
+
+## Sharp recovery when the normal magnitude is unknown
+
+The sharp deterministic offset recovery bound extends to an unknown
+normal magnitude with a fixed positive lower bound
+$\gamma\ge\gamma_0>0$ in the planar experiment. The known-spectrum
+widths are unchanged. For the full legal box the upper bound remains
+$O_{\gamma_0}(d\xi/(B_X\beta_X))$. For the smaller box of radius $d$,
+the worst-case order is $\min(d,d\xi/(B_X\beta_X))$ whenever the
+allowed normal magnitudes include a fixed value in $(0,1/2]$.
+The same fixed-magnitude lower-bound subfamily is then admissible.
+
+Write $W_X=\mathcal L_X(h_X)$ for the fixed-node interpolant from
+the exact coalescing criterion. A comparison uniform in the target
+gaps is
+$$
+ \delta_X+W_X\gtrsim D_{\min}X^{-(k-3/2)}.                 \tag{1}
+$$
+The right side is bounded above by a constant by the gap and
+$u_x$ bounds. Hence the bound follows when $\delta_X$ exceeds
+a suitably small fixed constant. In the other case let
+$b(u)$ be the coefficient of $r^{k-1}$ in the interpolant of
+$(1+u)Q_Y(r)/(r+u)$ at the $k$ fixed positive nodes $r_j$.
+Polynomial division and the leading coefficient of interpolation
+of $(r+u)^{-1}$ give
+$$
+ b(u)=(1+u)\left(1+\frac{(-1)^{k-1}Q_Y(-u)}
+                                   {\prod_j(r_j+u)}\right).
+$$
+It is uniformly bounded on the compactified positive axis,
+since the values at the fixed nodes are uniformly bounded and
+the interpolation coefficients depend linearly on these values.
+On the set $|G_Y(u)|\le\eta$, with $\eta>0$ a small fixed constant,
+the absolute value of the fraction in parentheses is at most
+$1/2$, because $(1+u)^k/\prod_j(r_j+u)$ is uniformly bounded.
+Thus $b(u)\ge1/2$ there. The mass of the complement under
+$\vartheta_X$ is at most $C\delta_X/\eta^2$ by the squared
+certificate, whereas the total mass $1-v(X)$ is at least $1/2$
+for large $X$. With the fixed $\delta_X$ threshold small enough,
+integration gives that the leading coefficient of $h_X$ is
+bounded below by a positive constant. At the distinct finite-$X$
+negative targets, the Lagrange formula for that coefficient
+gives its absolute value at most
+$$
+ \sum_i\frac{|h_X(-y_i)|}{\prod_{j\ne i}|y_i-y_j|}
+ \le W_X\frac{X^{k-1}}{D_{\min}}\sum_i u_{x_i}
+ \lesssim W_X\frac{X^{k-3/2}}{D_{\min}}.
+$$
+This proves (1) without any lower bound on the target gaps.
+
+For any legal offsets put $D=\max_i|d_i|$. Then $D\lesssim XS(X)$
+and $D B_X/d\lesssim D_{\min}X^{-(k-1)}$. Combining (1) with the
+quotient comparison proves
+$$
+ \frac{D B_X\beta_X}{d\,\delta_X}\lesssim X^{-1/2}.
+$$
+To recover offsets, use the prior interpolation estimator at the
+$k+1$ norming widths. It estimates $a$ within $O(\xi/\delta_X)$
+and all vectors $d_i m_E$ within $O(d\xi/(B_X\beta_X))$.
+Instead of projecting the $a$ estimate to a circle of known
+radius, project it to the closed disk of radius
+$\sqrt{1-\gamma_0^2}$. On this disk use
+$\gamma(a)=\sqrt{1-\|a\|^2}$ in
+$T_a=I+aa^{\mathsf T}/[\gamma(a)(1+\gamma(a))]$.
+The map is bounded and Lipschitz with constants depending only
+on $\gamma_0$, and the true $T_a m_E$ is unit by orthogonality.
+The transformed vectors approximate $d_i$ times that common
+unit vector within
+$O_{\gamma_0}(d\xi/(B_X\beta_X)+D\min(1,\xi/\delta_X))$.
+The second term is absorbed by the first by the preceding
+display. Recover a common orientation up to sign by the
+largest-vector argument. For the smaller box, output zero when
+the error scale exceeds $d$. The lower bound follows by
+restricting the allowed normal magnitudes under both hypotheses
+to the same fixed value in $(0,1/2]$.

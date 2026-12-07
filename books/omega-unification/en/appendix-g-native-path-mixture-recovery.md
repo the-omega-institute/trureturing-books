@@ -638,3 +638,110 @@ $$
 A unit vector on the quadric has squared norm $1/2$ in each eigenspace. Aligning its two components with those of $p$ gives the maximizing cosine, since the squared norm imbalance of the normalized $p$ is $8/(310\sqrt6)$ in magnitude.
 
 [Exact first-failure replay](https://github.com/the-omega-institute/trureturing-experiments/blob/897caad1570eb7c452067fb862ee67a49c0436c1/experiments/ch39-omega-research/replay/acute-heap-orbit-first-failure.py)
+
+## Two critical-line ordinates recover the first lost orientations
+
+At the closest failure probe, fix the terminal and the unsigned Gram law. For terminals 3, 19, 44 and 60, exactly four Gram classes split into two opposite orientations, with two acute routes in each such class. All other Gram classes have a single orientation. With unit probe $x$ and ordered route $(x,U,V,r)$, put $w=\langle x,V\rangle-\langle U,r\rangle$ and $D=\det(x,U,V,r)$. The exact field replay reduces all Gram numerators modulo $\lambda^2-465\lambda+6$, where $\lambda=6t$. The four split classes have $w=-1,-1/2,1/2,1$. Their volume magnitudes share a value $v$ within each terminal, with $v>129/1000$ in all four cases.
+
+In the four classes write $\delta_j=m_{j,+}-m_{j,-}$ for the signed excess. With the unsigned totals fixed, flipping mass between the two orientations in each class gives four independent directions. This remains true after supplying any statistics that depend only on the Gram labels. At any fixed law with positive masses on both orientations in all four classes, fewer than four scalar linear expectations leave a nonzero perturbation with the same observations. Conversely, the real expectations of $D$ times
+$$
+1,\qquad \frac{7w-4w^3}{3},\qquad \frac{8w^2-5}{3},\qquad 4w^3-3w
+$$
+act on $\delta$ by $v$ times a four-by-four Hadamard matrix, up to contributions fixed by the Gram law. The gain is $2v$. This is optimal for four such multipliers bounded in magnitude by one on the four split classes, since the squared Frobenius norm of any resulting matrix is at most $16v^2$. The multipliers can be clipped to $[-1,1]$ on the rest of the catalogue without changing this gain.
+
+Two complex readings suffice. Consider the expectations of $D e^{i\theta w}$ at ideal angles $2\pi/3$ and $4\pi/3$. On the four nodes the cosine rows are mutually orthogonal with norm $1$, the sine rows are mutually orthogonal with norm $\sqrt3$, and even rows are orthogonal to odd rows. The least real singular value on $\delta$ is $v$. If both angles have errors at most $G$, the Frobenius norm of the perturbation is at most $vG\sqrt{2\sum_j w_j^2}=vG\sqrt5$. Thus the gain remains at least $v(1-\sqrt5 G)$.
+
+For the frozen RH input and the registered zero-gap bound of $100$, both angles can be replaced by scaled positive critical-line ordinates at every width $s\le1/50000$ with $G\le50s$. At the width $1/50000$ itself the replay additionally encloses positive Hardy $Z$ at $104719.5$ and $209439.5$ and negative Hardy $Z$ at $104720$ and $209440$. Each interval therefore contains a critical-line ordinate, and either interval gives displacement less than $1/50000$ at its corresponding angle. In both cases the gain exceeds $16/125$. With an exact Gram law and joint Euclidean reading error $\eta$, the error in the signed excess vector is at most $(125/16)\eta$. Two complex observations attain the lower bound within this class of observations.
+
+Adding the exact marginal of the first prefix state leaves only the two positive $w$ nodes unknown. Adding the exact marginal of the second leaves only the two negative nodes. The replay checks both incidence matrices by exact row reduction. On either two-node support the columns of a single ideal complex readout have normalized real inner product $\cos(\theta/2)=\pm1/2$. Either ordinate therefore suffices with gain at least $v(1/\sqrt2-G\sqrt5/2)>9/100$. The two-dimensional residual requires at least two real scalars. With both prefix marginals, all four signed excesses are already determined.
+
+The same two-ordinate gain extends across the full certified patch of the failure quadric. Let $x_*$ be the first failure point, $\hat p=p/\|p\|$, $\rho_*=\|x_*-\hat p\|$, and $R=0.005268$. For any unit $x$ on the quadric with $\|x-\hat p\|\le R$, use $A=I-tB$. Since $Ax_*=\hat p/(\hat p\cdot x_*)$ and both $A$ norms are one, expansion of $(x-x_*)^{\mathsf T}A(x-x_*)$ gives
+$$
+\|x-x_*\|^2\le
+\frac{R^2-\rho_*^2}{(1-t\sqrt6)(1-\rho_*^2/2)} < (1/22000)^2.
+$$
+The first-failure classification fixes the same four pairs on this patch. Each overlap difference of a listed pair vanishes identically on the quadric. Each of the listed determinants keeps its sign because changing the unit probe by $\varepsilon$ changes the determinant by at most $4\varepsilon$, by multilinearity and unit column norms. Any additional opposite-sign coincidence would contradict the same exact gradient exclusion used on the entire ball.
+
+The weight $w$ changes by at most $4\varepsilon$ as well, by bounding each of its two inner-product changes by $2\varepsilon$. For the two actual frequencies $\theta'_1,\theta'_2$, the change in the realified phase matrix before volume weighting is at most $8\varepsilon\sqrt{(\theta'_1)^2+(\theta'_2)^2}$. Each diagonal volume factor has magnitude at least $129/1000-4\varepsilon$. Inserting $\varepsilon=1/22000$ and the same $G\le 1/1000$ in these bounds proves gain greater than $16/125$ uniformly on the patch.
+
+[Critical-line orientation replay](https://github.com/the-omega-institute/trureturing-experiments/blob/b6647ef7775edb39885ab7f3b7c81804ba8d9314/experiments/ch39-omega-research/replay/acute-heap-orbit-first-failure-spectral.py)
+
+## The closest orientation failure outside the first quadric
+
+For the registered probe $\hat p=(1,2,4,17)/\sqrt{310}$, consider only strictly acute native three-gate paths. Outside the first failure quadric $q^{\mathsf T}Bq=0$, the closest probe where the unsigned Gram law loses orientation is a single algebraic point. Its chordal distance is $0.0205745913644\ldots$. Terminals 23 and 40 each have one Gram class with two opposite orientations there. Their normalized oriented volumes are approximately $\pm0.243621730925$.
+
+On the closed chordal ball of radius $R=21/1000$, the replay bounds each adjacent overlap below zero whenever the tangent-gradient estimate certifies that it cannot reach zero from its negative registered value. It then screens the remaining route pairs using the same estimate for overlap differences and discards pairs with identically equal volume polynomials. The survivors give 80 pairs on 13 systems of homogeneous quadratics. Three of those systems contain $q^{\mathsf T}Bq$. For nine others, a linear combination of the quadratics has a certified nonzero value throughout the ball. To check this, apply the same sphere estimate with $\|S\|_2$ bounded by the maximum absolute row sum of the symmetric matrix of the combination. The final system has four route pairs.
+
+Every point of the ball has positive fourth coordinate. In the chart $(a,b,z,1)$ the ball implies $1/5<z<27/100$. Exact lexicographic elimination gives the basis $296a+P(z),888b+Q(z),F(z)$, where
+$$
+F(z)=z^8-14z^7+40z^6+110z^5-66z^4-50z^3-8z^2+2z+1.
+$$
+The replay lists both coordinate polynomials $P,Q$ and verifies the entire basis against the three original quadratics. Sturm root counting gives exactly one root in that interval. Its rational isolation interval is $(0.255752488558956,0.255752488558959)$. Taking $(a,b,z)=(-P(z)/296,-Q(z)/888,z)$ and normalizing gives the claimed probe. A ball-arithmetic enclosure certifies that it is inside the screening ball and has $q^{\mathsf T}Bq<0$. Two of the four route pairs are excluded by a strictly negative adjacent overlap. The others are strictly acute with opposite volume signs. Any closer failure outside the first quadric would lie in the screening ball, where this is the only such point.
+
+With the unsigned Gram law fixed, the residual dimension is one at each of the two terminals. The expectation of signed volume recovers this single mass difference with gain greater than $243/1000$. The same gain is obtained by using the complex expectation of signed volume times $e^{i\theta w}$ at either of the preceding critical-line ordinates, since the two paths have a common $w$ and the phase has unit modulus.
+
+[Exact elimination and oriented-route replay](https://github.com/the-omega-institute/trureturing-experiments/blob/976f4ac6be8ad37dc4251de686360d2284051aba/experiments/ch39-omega-research/replay/acute-heap-orbit-next-failure.py)
+
+## The same two ordinates recover orientation on the second quadric
+
+Within chordal distance $R=3/125$ of the registered probe, every orientation-changing coincidence between strictly acute native three-gate paths lies on the first quadric, at the isolated point just found, or on the quadric $x^{\mathsf T}B_2x=0$, where
+$$
+B_2=\begin{pmatrix}
+0&1&1&2\\
+1&-2&0&1\\
+1&0&2&-1\\
+2&1&-1&0
+\end{pmatrix}.
+$$
+The exact sphere estimate leaves 150 pairs on 25 systems. Of the systems containing neither quadric, 11 are excluded by taking linear combinations with coefficients between $-4$ and $4$. The remaining system is the isolated one. The larger ball still maps into the same Sturm interval $1/5<z<27/100$.
+
+Here $B_2^2=6I$, $p^{\mathsf T}B_2p=36$, and $B_2p=(40,14,-8,0)$. The unique point of the second quadric nearest to the registered unit probe is the normalization of $p-tB_2p$, with
+$$
+t=\frac{36}{1860+\sqrt{1860^2-6\cdot36^2}}.
+$$
+The positive form $I+tB_2$ gives the nearest-point argument and the cap estimate just as for the first quadric. The nearest chordal distance is $\rho_2=0.02371307284486792328\ldots$. Every point of the second quadric in the radius-$R$ ball lies within $\varepsilon=3/800$ of this nearest point, by the bound
+$$
+\|x-x_2\|^2\le \frac{R^2-\rho_2^2}{(1-t\sqrt6)(1-\rho_2^2/2)}.
+$$
+The sphere estimate about $x_2$ excludes the first quadric and every extra system containing the second quadric on this patch.
+
+Exactly four Gram classes split into opposite orientations at each of terminals 1, 9, 54 and 62 across the patch. The sixteen route pairs belonging to the single-quadric system remain strictly acute and retain opposite volume signs. Each has $w=\langle x,V\rangle-\langle U,r\rangle$ identically equal to one of $-1,-1/2,1/2,1$ on the entire unit quadric. In fact the numerator of $2w-k$ for the corresponding $k\in\{-2,-1,1,2\}$ is a scalar multiple of $x^{\mathsf T}B_2x$. The same identity holds for the sixteen original split classes with the first quadric. At the second nearest point the normalized absolute volumes exceed $247/1000$. Multilinearity and unit column norms give the lower bound $247/1000-4\varepsilon$ throughout its patch.
+
+Consequently the phase matrix at $2\pi/3$ and $4\pi/3$ has the same unit least singular value before volume weighting throughout the patch. With the same two scaled ordinates and angular displacements at most $G=1/1000$, the least gain on signed excess throughout the patch is bounded below by
+$$
+(247/1000-4\varepsilon)(1-\sqrt5 G)>23/100.
+$$
+Thus one fixed pair of actual critical-line frequencies works across the first certified patch, the isolated failure, and the entire second patch. The four independent mass splits at each affected terminal of the second patch require four real linear readings when the unsigned Gram law is known.
+
+[Exact quadric and spectral replay](https://github.com/the-omega-institute/trureturing-experiments/blob/765a2e2776db6ce62dec4d2a38b136f5e7cfb2ea/experiments/ch39-omega-research/replay/acute-heap-orbit-second-quadric.py)
+
+## Near-optimal frequencies for orientation recovery
+
+Suppose four opposite-volume pairs have the contact labels $w=-1,-1/2,1/2,1$. With the unsigned Gram law fixed, factor the four nonzero volume magnitudes out of the columns and regard the two expectations of $D e^{i\theta_j w}$ as four real readings of the remaining mass differences. Here $D$ is the oriented volume. The best squared minimum singular value of the resulting unweighted matrix lies in $(1.08849,1.08850)$.
+
+Put $x=\cos(\theta_1/2)$ and $y=\cos(\theta_2/2)$. The orthonormal sum and difference basis for the labels $\pm 1/2,\pm 1$ separates the real Gram matrix into even and odd blocks. Write $u=1-x^2$, $v=1-y^2$, $z=2x^2-1$ and $s=2y^2-1$. The two blocks are
+$$
+E=2\begin{pmatrix}x^2+y^2&xz+ys\\ xz+ys&z^2+s^2\end{pmatrix},
+\qquad
+H=2\begin{pmatrix}u+v&2(xu+yv)\\2(xu+yv)&4(x^2u+y^2v)\end{pmatrix}.
+$$
+The smaller of their two least eigenvalues is the squared gain. At $(x,y)=(-229/20000,154893/200000)$, both blocks shifted by $1.08849 I$ have positive diagonal entries and positive determinants by exact rational arithmetic.
+
+Exchanging $x,y$ preserves the blocks. Simultaneously negating them conjugates both blocks by $\operatorname{diag}(1,-1)$. It suffices to cover $x\ge |y|$. At threshold $b=1.08850$, the outward interval replay bisects the longer side of each box, starting at $[0,1]\times[-1,1]$. It discards a box if it misses $x\ge|y|$ or if a diagonal entry or determinant of either shifted block is strictly negative on the box. It also tests the determinants using
+$$
+\det(E)=4(y-x)^2(1+2xy)^2,\qquad \det(H)=16uv(y-x)^2,
+\qquad \det(M-bI)=\det(M)-b\operatorname{tr}(M)+b^2.
+$$
+All boxes are excluded after 47,647 visits. Any candidate with squared gain at least $b$ would require both shifted blocks to be positive semidefinite.
+
+The witness uses angular targets approximately $3.164493154$ and $1.369854728$. Under the frozen RH input and the same zero-gap estimate, width $w_0\le 1/50000$ gives two scaled ordinate errors at most $G=50w_0$. The perturbation bound $\sqrt5G$ leaves normalized gain greater than $1.041$. The largest angular target is below $3.165$, so $3.165/w_0+50$ is a sufficient ordinate cutoff. On each of the two constant-contact quadrics, multiply the normalized gain by the smallest absolute path volume in the four split classes. The same column bound applies if those volumes vary within the patch.
+
+At width $1/50000$, the two intervals $[648088593,648088594]/4096$ and $[280545230,280545231]/4096$ each have opposite signs of Hardy $Z$ at their endpoints. For any ordinates in these intervals the outward cosine enclosures in the two blocks certify squared normalized gain greater than $1.088497$. In particular actual critical-line ordinates below $158225$ give normalized gain greater than $1.04331$.
+
+### Three frequencies attain the trace bound
+
+With $m$ complex observations the unweighted real Gram matrix has trace $4m$, so its least eigenvalue is at most $m$. For every $m\ge3$, take $\theta_j=(2j-1)\pi/m$ for $1\le j\le m$. The signed half-angle phases $\exp(\pm i\theta_j/2)$ are the $2m$ roots of $z^{2m}=-1$. Their first four power sums vanish. Every difference of distinct labels in the doubled set $\{-2,-1,1,2\}$ has absolute value between one and four. Hence the off-diagonal Gram entries vanish and the gain is exactly $\sqrt m$. Replacing the targets by scaled ordinates within $G$ lowers the gain divided by $\sqrt m$ by at most $\sqrt{5/2}\,G$, since $\sum_w w^2=5/2$.
+
+For $m=3$, attaining the bound forces the first three cosine sums to vanish. With $x_j=\cos(\theta_j/2)$, this gives $\sum_j x_j=\sum_j x_j^3=0$ and $\sum_j x_j^2=3/2$. The identity $\sum_j x_j^3=3x_1x_2x_3$ when their sum is zero forces one cosine to vanish. The other two are $\pm\sqrt3/2$. Therefore the smallest possible largest positive frequency for exact gain $\sqrt3$ is $5\pi/3$, attained at $\pi/3,\pi,5\pi/3$.
+
+[Exact frequency and critical-line replay](https://github.com/the-omega-institute/trureturing-experiments/blob/00f7274fb40878bf15e8a58bf5402e268b3004ff/experiments/ch39-omega-research/replay/acute-heap-orbit-orientation-frequency.py)
