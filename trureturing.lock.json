@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "40a9a37029b0249446af2c9b4ca589b90a648cf1",
-  "pinned_at": "2026-12-07T07:41:16Z",
+  "commit": "4a04c84dbf2d427a8eb8bf04584d8e81e046f3cd",
+  "pinned_at": "2026-12-07T08:24:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17656,6 +17656,96 @@
       "statement_id": "sha256:f3727ac218c16c70b66fdafe5f935e4c4b0efb6126710225868664aa385d2e35",
       "line": 502,
       "signature": "theorem triple_margin (a b c : Gate) : ((∀ n : Triple ℝ, margin*(mass n)^2 ≤ calibrated a b c n) ↔ wins (formClass a) (formClass b) (formClass c)=true) ∧ (∃ n : Triple ℝ, 0<mass n ∧ calibrated a b c n ≤ margin*(mass n)^2) ∧ Fintype.card OptimalSchedules=256",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.chart_split": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.chart_split",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 112,
+      "signature": "theorem chart_split (t : Face) : split (asTriangle t) = [asTriangle (child t (some 0)), asTriangle (child t (some 1)), asTriangle (child t (some 2)), asTriangle (rotateLabels (child t none))]",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.depth_parity": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.depth_parity",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 498,
+      "signature": "theorem depth_parity (L : Nat) (positive : 0 < L) : CompatibleSubgroup L ⊤ ↔ L % 2 = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.depth_three_fixed_counts": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.depth_three_fixed_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 569,
+      "signature": "theorem depth_three_fixed_counts : Fintype.card (Function.fixedPoints (wordPermutation 3 cyclic)) = 1 ∧ ∀ p : Equiv.Perm (Fin 8), p ^ 3 = 1 → 4 ≤ Fintype.card (Function.fixedPoints (Prod.map p p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.mesh_coordinates_natural": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.mesh_coordinates_natural",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 99,
+      "signature": "theorem mesh_coordinates_natural (g : Equiv.Perm (Fin 3)) {L : Nat} (w : Fin L → Digit) : octantFace (fun j => (w j).map g) = permuteFace g (octantFace w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.mirror_transpose": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.mirror_transpose",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 531,
+      "signature": "theorem mirror_transpose (L : Nat) (r : Equiv.Perm (Fin 3)) (reflection : IsReflection r) : ∃ e : (Fin L → Digit) ≃ Endpoints L × Endpoints L, ∀ w, e (wordPermutation L r w) = (e w).swap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.no_extension_of_transpose": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.no_extension_of_transpose",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 550,
+      "signature": "theorem no_extension_of_transpose {L : Nat} (positive : 0 < L) (r : Equiv.Perm (Fin 3)) (reflection : IsReflection r) (e : (Fin L → Digit) ≃ Endpoints L × Endpoints L) (mirror : ∀ w, e (wordPermutation L r w) = (e w).swap) : ¬ ∀ g : Equiv.Perm (Fin 3), RespectsSlots (e.permCongr (wordPermutation L g))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantAddressAction.odd_subgroups": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantAddressAction",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantAddressAction.odd_subgroups",
+      "kind": "theorem",
+      "statement_id": "sha256:fb3fdf906c4dd3c5009927d67b0ae2a97adabaf671251a8c659a070ee5771709",
+      "line": 507,
+      "signature": "theorem odd_subgroups (L : Nat) (odd : L % 2 = 1) (H : Subgroup (Equiv.Perm (Fin 3))) (compatible : CompatibleSubgroup L H) : (∀ g ∈ H, ∀ h ∈ H, g ≠ 1 → h ≠ 1 → g = h) ∧ (∀ g ∈ H, g ≠ 1 → IsReflection g)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
