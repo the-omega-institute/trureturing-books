@@ -4,7 +4,7 @@
 
 用 $24$ 个保持定向的带符号坐标置换矩阵作为标架。有限记录集上的总变差定义为两分布对同一事件的概率之差的绝对值的最大值。在[含 $24$ 种旋转的八面体相对作用模型](#mirror-arc-qomega-octahedral-parity-fidelity-optimum)中固定 $i\ne j$，记 $G_+,G_-$ 为绕 $e_i+e_j,e_i-e_j$ 所在直线的半转。两个矩阵在 $ij,ji$ 位置分别同为 $+1$ 或同为 $-1$，在剩余的对角位置取 $-1$，其余位置取零。在[零点时钟控制的切向标架制备](appendix-g-octant-path-clock-readouts.md#ou-zero-controlled-tangent-frame)中，取宽度一的零点时钟特征函数等于 $-1/2$ 的延迟。此时随机标架 $U$ 以 $1/4$ 概率取恒等矩阵，以各 $1/8$ 的概率取六种有向坐标四分之一转。一次实验完整记录经输运的路径矩阵 $U^\top G_\pm U$。再配上标记 $C$，使 $e_1\mapsto e_2$，$e_2\mapsto e_3$，$e_3\mapsto e_1$。
 
-::: {.proposition #prop-ou-shared-frame-marker title="共用标架的概率等于标记与路径联合读数的总变差" status="written-proof" proof="pf-ou-shared-frame-marker" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue #1616, comment 7437397853" request="https://github.com/the-omega-institute/trureturing-requests/issues/1619"}
+::: {.proposition #prop-ou-shared-frame-marker title="共用标架的概率等于标记与路径联合读数的总变差" lean="D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.identical_path_laws,D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.scalar_is_sign,D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.positive_score_mass,D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.full_joint_total_variation,D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.equal_prior_optimum,D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.path_mass_profile,D5/S3/Geometry/UnitQuaternions/Holonomy/SharedFrameMarker.three_markers_recover"}
 两种半转仅凭整张路径矩阵所得的分布相同。现于每次试验记录有序对 $(V^\top C V,U^\top G_\pm U)$。以概率 $\alpha\in[0,1]$ 选取共享分支，令 $V=U$。分支选择独立于输入和标架抽样。在其余试验中，$U,V$ 按上述标架律独立抽取，允许偶然相等。则完整联合记录的两种分布之间的总变差为 $\alpha$。两矩阵的弗罗贝尼乌斯内积 $B$ 只取 $\pm1$，且有 $\Pr_\pm(B=1)=(1\pm\alpha)/2$。在两个输入等先验时，读取一次 $B$ 的最优判别成功率为 $(1+\alpha)/2$。
 :::
 
