@@ -433,7 +433,7 @@ For $m=30/31$, the factor $B$ is $6$. Take $k=6$ and $C=102$. Then $186^2+102^2=
 
 The coherence criterion ranges over all heights. At a fixed height, the same primes give a way to remove factors from the retention numerator.
 
-::: {.theorem #thm-ch39-klein64-numerator-matrix-height title="Removing retention numerator factors at fixed matrix height" status="written-proof" proof="pf-ch39-klein64-numerator-matrix-height" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/4ea293cb64e95e1488cffada95ab3b104c3ef127" source="numerator-bad-factor-reduction.md, Removing inert and ramified numerator factors at every matrix height" request="https://github.com/the-omega-institute/trureturing-requests/issues/1621"}
+::: {.theorem #thm-ch39-klein64-numerator-matrix-height title="Removing retention numerator factors at fixed matrix height" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64BadNumeratorHeight.numerator_height_equivalence"}
 Let $0<p/q\le1$ be in lowest terms and write $p=ba$ with $\gcd(b,q)=1$. Suppose every prime dividing $b$ is either $2$ or an inert prime congruent to $3$ modulo $4$. For each fixed positive integer $M$, the map $(X',Z)\mapsto(bX',Z)$ is a bijection from rational outputs at retention $a/q$ of least even payload two and least matrix-entry denominator exactly $M$ to the corresponding outputs at retention $p/q$. This holds separately in the open and closed ellipses. The map fixes the vertical axis pointwise, including both poles in the closed ellipse.
 :::
 

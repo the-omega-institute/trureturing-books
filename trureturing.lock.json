@@ -22407,6 +22407,19 @@
       "line": 226,
       "signature": "theorem realizable_iff (n : ℕ) : (∃ a b c d : Fin n → ℚ, hasUnitGram a b c d) ↔ 7 ≤ n"
     },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64BadNumeratorHeight.numerator_height_equivalence": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64BadNumeratorHeight",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64BadNumeratorHeight.numerator_height_equivalence",
+      "kind": "theorem",
+      "statement_id": "sha256:9a25fff96fc3221e1581cf2bdd1a4e909eae5e92c6ef93f8659d39e3c3987a73",
+      "line": 190,
+      "signature": "theorem numerator_height_equivalence {b a q H : ℕ} (ha : 0 < a) (hq : 0 < q) (cop : b.Coprime q) (bad : BadFactors b) (strict : Bool) : ∃ e : {u : ℚ × ℚ // PayloadTwoAtHeight strict ((a:ℚ)/q) H u.1 u.2} ≃ {u : ℚ × ℚ // PayloadTwoAtHeight strict ((((b*a : ℕ):ℚ))/q) H u.1 u.2}, (∀ u, (e u).1 = ((b:ℚ)*u.1.1,u.1.2)) ∧ (∀ v, (e.symm v).1 = (v.1.1/(b:ℚ),v.1.2)) ∧ (∀ u, u.1.1 = 0 → (e u).1 = u.1) ∧ (∀ u, ∃ j : ℤ, (H:ℚ) * output u.1.1 u.1.2 (false, 0) (true, 0) = j ∧ (H:ℚ) * output (e u).1.1 (e u).1.2 (false, 0) (true, 0) = (b:ℚ)*j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64BoundaryCircleHeight.exact_heights": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64BoundaryCircleHeight",
       "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64BoundaryCircleHeight.exact_heights",
