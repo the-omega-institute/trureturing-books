@@ -163,3 +163,51 @@ Use $\ell_j=(1+(a_j\cdot e_j)^2/\gamma^2)^{-1/2}$. Replacing $e_0$ by $e$ costs 
 A minimizer of the maximum discrepancy from the noisy nodal means exists because legal frames and offsets form a compact set. Its nodal discrepancy from the true model is at most $2\xi$. Bounded multipliers and the norming inequality give $E=O(\xi)$. On the subclass with maximum offset at most $d$, output zero when $\xi\ge B_X\beta_X$ to get the bound by $d$.
 
 For the lower bound, take a minimizing pair $(p,\lambda)$ for $\beta_X$ and flip both signs if needed to make $\lambda\ge0$. Scale the signed offsets and the nuisance shift $\tau=2B_X\lambda$ by $s\in[0,1]$. Apply the equal-normal construction at shift $s\tau$ to get a symmetric null and an alternative with maximum offset $sd$. At $s\tau=0$ take the same projection for the two models. Their conditional mean functions differ by at most $C s B_X\beta_X$ on the whole band. Choose $s=\min(1,\xi/(C B_X\beta_X))$. The pointwise midpoint is a permissible perturbed response under either law, including for adaptively selected widths. Since the two offset vectors differ by $sd$ in the maximum norm even modulo a common sign, at least one error is at least $sd/2$.
+
+## Scaled spectral support and band stability
+
+For the known positive spectrum, write $y_i=x_i/X$ and let $\pi_X$ be the law of $u=x/X$ under the normalized positive resolvent weights $d\mu(x)/[(x+X)S(X)]$. Put $d\vartheta_X(u)=(1-u_{Xu}^2)\,d\pi_X(u)$, $Q_Y(r)=\prod_i(r+y_i)$ and $G_Y(u)=(1+u)^{-k}\prod_i(u-y_i)$. The last expression extends to $u=\infty$ with value one. The distance from $H_X$ to polynomials of degree at most $k-1$ satisfies
+$$
+ c_0\int G_Y(u)^2\,d\vartheta_X(u)
+ \le \delta_X
+ \le C_0\int |G_Y(u)|\,d\vartheta_X(u).
+$$
+Both constants are uniform over $y_i\in[c,C]$. Moreover $\beta_X\gtrsim\delta_X$. When the $y_i$ are uniformly separated, $\beta_X\asymp\delta_X$ as $X\to\infty$.
+
+The exact integral identity is
+$$
+ H_X(r)=Q_Y(r)\int\frac{1+u}{r+u}\,d\vartheta_X(u).
+$$
+Choose $2k+1$ distinct fixed nodes $r_j\in K$. The linear functional
+$$
+ L(f)=\sum_j\frac{Q_Y(r_j)f(r_j)}{\prod_{\ell\ne j}(r_j-r_\ell)}
+$$
+annihilates every polynomial $p$ of degree at most $k-1$ by the interpolation formula for the leading coefficient of $Q_Yp$, whose degree is at most $2k-1$. The norm of $L$ on $C(K)$ is bounded uniformly in the target positions. Partial fractions give
+$$
+ \sum_j\frac{Q_Y(r_j)^2}{(u+r_j)\prod_{\ell\ne j}(r_j-r_\ell)}
+ =\frac{Q_Y(-u)^2}{\prod_j(u+r_j)}.
+$$
+Both sides have the same simple pole residues and decay at infinity. Thus $L(H_X)$ is the integral of $(1+u)Q_Y(-u)^2/\prod_j(u+r_j)$ against $\vartheta_X$. The ratios $(u+r_j)/(1+u)$ have fixed positive lower and upper bounds, so $L(H_X)\asymp\int G_Y^2\,d\vartheta_X$. The annihilation property gives $L(H_X)\le\|L\|\delta_X$.
+
+For an upper bound interpolate $H_X$ at $k$ distinct fixed nodes in $K$. For finite $u$ write $Q_Y(r)/(r+u)$ as a polynomial part and $Q_Y(-u)/(r+u)$. Interpolation reproduces the polynomial part. The interpolation remainder of the whole integrand is
+$$
+ (1+u)Q_Y(-u)\frac{(-1)^k\prod_j(r-r_j)}
+ {(r+u)\prod_j(r_j+u)}.
+$$
+To verify it, multiply the remainder of interpolation of $(r+u)^{-1}$ by $r+u$. The resulting polynomial vanishes at all $r_j$ and equals one at $r=-u$. The displayed remainder has absolute value at most $C_0 |G_Y(u)|$ on $K$ and extends continuously at infinity. Integrating it proves the upper bound.
+
+For the comparison with $\beta_X$, normalization requires $\|p\|_{\infty,K}\gtrsim\mathcal L_X(p)=1$ by fixed-degree polynomial interpolation. The uniform upper bound for $H_X$ then gives $|\lambda|\gtrsim1$ whenever $\|p-\lambda H_X\|_{\infty,K}$ is below a fixed positive constant. For such pairs the error is at least $|\lambda|\delta_X$. For the other pairs use the boundedness of $\delta_X$. If the $y_i$ are uniformly separated, $\mathcal L_X(p)\gtrsim\|p\|_{\infty,K}$ follows by interpolation at the negative target positions and the uniform positive lower bound on the ratios $D_{\min}/D_i$. A best polynomial approximant $p_*$ to $H_X$ has $\mathcal L_X(p_*)\gtrsim1$ when $\delta_X$ is below half the uniform positive lower bound for $H_X$. Normalize the pair $(p_*,1)$ to get $\beta_X\lesssim\delta_X$. In the other case use $\beta_X\le1$.
+
+There is a uniform comparison that also covers coalescence. Choose $k$ fixed distinct nodes in $K$ and write $h_X$ for the degree-at-most-$k-1$ interpolant of $H_X$ at these nodes. Then
+$$
+ \beta_X\asymp\frac{\delta_X}{\delta_X+\mathcal L_X(h_X)} .
+$$
+Indeed $\delta_X>0$ at every finite $X$, and the interpolation operator is a bounded projection onto the polynomial space. Hence $\|H_X-h_X\|_{\infty,K}\le C\delta_X$. For a pair with $\mathcal L_X(p)=1$ and error $E=\|p-\lambda H_X\|_{\infty,K}$, one has $|\lambda|\delta_X\le E$ and $\|p-\lambda h_X\|_{\infty,K}\le (1+C)E$. The evaluation seminorm on the polynomial space satisfies $\mathcal L_X(q)\le C'\|q\|_{\infty,K}$ uniformly, even when targets coalesce. Consequently $1\le C'' E+E\mathcal L_X(h_X)/\delta_X$. Conversely, $\beta_X\le1$, and when $\mathcal L_X(h_X)>0$ the pair $(h_X,1)/\mathcal L_X(h_X)$ gives $\beta_X\le C\delta_X/\mathcal L_X(h_X)$. This proves the comparison, including the case $\mathcal L_X(h_X)=0$. Along any admissible sequence, $\beta_X\to0$ exactly when $\mathcal L_X(h_X)/\delta_X\to\infty$.
+
+Along a subsequence where $\pi_X$ converges weakly on $[0,\infty]$ to a probability $\pi_*$ and $y_i\to y_i^*$, the nuisance column converges uniformly on $K$ to
+$$
+ H_*(r)=\prod_i(r+y_i^*)\int_{[0,\infty]}\frac{1+u}{r+u}\,d\pi_*(u).
+$$
+The kernel extends to one at infinity and is jointly continuous on the compact product. The earlier uniform estimate gives $v(rX)\to0$ on $K$, so the factor $1-v(rX)$ in $H_X$ converges uniformly to one. Thus the finite bounds apply to $H_*$ with $\pi_*$ in place of $\vartheta_X$. The distance for $H_*$ vanishes exactly when $\pi_*$ is supported on the finite set $\{y_i^*\}$. It follows that exterior mass forces $\beta_X$ to stay bounded away from zero along the subsequence. When the target limits are distinct, support on the target set also implies $\beta_X\to0$.
+
+For the zeta resolvent, the limiting law has density $u^{-1/2}/[\pi(1+u)]$ on the positive axis. Indeed its integral against $(1+u)/(r+u)$ is $r^{-1/2}$ by the substitution $u=rt^2$, matching the zeta asymptotic. The transform determines the probability on the compactification. Expanding at $r=1$ gives all the moments of $(1+u)^{-1}$, and polynomials are dense among continuous functions on $[0,1]$. This law gives positive mass outside every finite target set and hence keeps the quotient bounded away from zero.
