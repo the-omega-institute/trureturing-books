@@ -200,11 +200,45 @@ The six-pillar audit spans twelve classes of four-dimensional gauge–gravity ca
 
 **Long-wave Regge tests on the flat periodic $A_4^*$ lattice (ARGUED / NUM).** Section 10.3.3 uses the flat Euclidean Gram matrix $g=I-J/5$ for the four oblique basis vectors, with all entries of $J$ equal to $1$, so the cell volume is $1/\sqrt{5}$. The five nonmetric modes form an invertible block at zero momentum with normalized determinant $-81/16$. After eliminating that block, the two-derivative expansion agrees with the Einstein–Hilbert vertices on the stated momentum probes. Vertex displacements give four linearized gauge zero modes on the flat background. At the Fourier character taking value $-1$ along all four basis directions (which requires even periods in every direction in a finite periodic box), deleting the four basis-edge rows and columns from the squared-edge Hessian normalized by the cell volume gives a principal minor of $30375/4$. At generic momentum the four basis-edge displacement readings are independent, so the rank is at most $11$. The minor is a finite Fourier polynomial with a nonzero value, giving rank $11$ on an open dense subset of the continuous momentum torus $(S^1)^4$. An interacting Lorentzian continuum measure remains an open condition for Question 4. [Section 10.3.3](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-a4star-3graviton-and-unimodular) · [Dittrich–Höhn, §4](https://arxiv.org/abs/0912.1817)
 
-**Tidal volume of a small proper-time diamond (direct calculation).** Take the Alexandrov interval between two events on a unit-speed timelike geodesic, with full tip-to-tip proper time $\tau$ and flat volume $V_0=\pi\tau^4/24$. In the comoving orthonormal frame at the midpoint, set $E_{ij}=C_{i0j0}$ and $B_{ij}=\tfrac12\epsilon_{jkl}C_{i0kl}$, with $E^2=E_{ij}E_{ij}$ and $B^2=B_{ij}B_{ij}$. For the constant-profile vacuum plane wave $-2\,\mathrm du\,\mathrm dv+\mathrm dx^2+\mathrm dy^2+\kappa(x^2-y^2)\,\mathrm du^2$, take $\kappa>0$ and both tips on the axis geodesic $x=y=0$, $u=v$. Write $L=\tau/\sqrt{2}$. At $u-u_{\mathrm{past}}=s$, the transverse Jacobi solutions from either tip use $\sinh$ in the $x$ direction and $\sin$ in the $y$ direction. Integrating over the allowed $v$ interval and transverse ellipse gives the fourth-order factor $1+\kappa^2[L^4-s^4-(L-s)^4]/180$ relative to the flat slice. Integrating with flat weight $s(L-s)$ gives $V/V_0=1+\tau^4 E^2/504+O(\tau^8)$, where $E^2=B^2=\kappa^2/2$. Thus, in a vacuum fourth-order expansion of the form $c_E E^2+c_B B^2$, this example reads out $c_E+c_B=1/504$. [Harte–Drivas, Eqs. (3.41), (3.90)–(3.93)](https://arxiv.org/pdf/1202.0540#page=16)
+**Tidal volume of a small proper-time causal diamond (`ARGUED`, with smooth vacuum continuum inputs marked `MODEL`).**
+Fix a smooth time-oriented four-dimensional Lorentzian metric of signature $(-+++)$, assume $\operatorname{Ric}=0$
+near the midpoint $p$, and fix a future unit timelike vector $u$. In a sufficiently small, relatively compact,
+causally convex convex normal neighborhood, take tips $p_\pm=\exp_p(\pm\tau u/2)$: $\tau$ is their full proper duration
+and $V_0=\pi\tau^4/24$. In a midpoint orthonormal frame with $e_0=u$, define $E_{ij}=C_{i0j0}$ and
+$B_{ij}=\tfrac12\epsilon_{jkl}C_{i0kl}$, with $\epsilon_{123}=1$. Writing $E^2=\sum_{ij}E_{ij}^2$ and
+$B^2=\sum_{ij}B_{ij}^2$, we obtain
 
-Radial free fall in the Schwarzschild exterior isolates the electric coefficient. Choose the midpoint at a radial turning point of areal radius $r_0>2M$, so the tips share the same spatial position at areal radius $r_{\mathrm{tip}}=r_0-M\tau^2/(8r_0^2)-M^2\tau^4/(192r_0^5)+O(\tau^6)$. In the optical metric with $f=1-2M/r$, a half-duration $h$ in coordinate time gives optical balls centered at that tip position with radius at most $h$. The four-volume is twice the integral of their weighted volumes over radii from $0$ to $h$, with spatial volume weight $f^2$. Expand the optical Jacobi determinant and the weight, then convert to the radial geodesic's proper-time parameter $\sigma$ using $\mathrm dt/\mathrm d\sigma=\sqrt{f(r_0)}/f(r)$. The relative quadratic term cancels and the quartic term is $17M^2\tau^4/(1680r_0^6)$. In this comoving frame $B^2=0$ and $E^2=6M^2/r_0^6$, giving $c_E=17/10080$. If the general four-dimensional vacuum term in this normalization is a linear combination of the two Weyl squared norms, the two backgrounds then give $c_B=1/3360$. [Optical-ball expansion and reproduction code](https://github.com/the-omega-institute/trureturing-books/issues/2491#issuecomment-7244311629)
+$$
+\frac{V(\tau)}{V_0(\tau)}
+=1+\tau^4\left(\frac{17}{10080}E^2+\frac{1}{3360}B^2\right)+O(\tau^6).
+$$
 
-In the same normalization, substituting $d=4$, $\ell=\tau/2$, $H^2=2B^2$ and $D^2=4E^2$ for the all-spatial components $D_{ijkl}=C_{ijkl}$ of the four-dimensional spacetime Weyl tensor into Wang's Eq. (79) gives $127/75600$ and $1/1680$. The electric coefficient is $1/151200$ below the Schwarzschild result and the sum is $11/37800$ above the axial plane-wave result. The two calculations establish the respective background values. The general vacuum formula and the discrepancy with the published expression remain open here. [Wang, §II, Eq. (1)](https://arxiv.org/pdf/1904.01034#page=2) · [Eq. (79)](https://arxiv.org/pdf/1904.01034#page=12) · [Berthiere–Gibbons–Solodukhin, optical metric and radial proper time in §§4 and 5.1.3](https://arxiv.org/pdf/1507.03619)
+[Appendix H.3](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-vacuum-causal-diamond) gives the full written argument.
+It first establishes a smooth volume functional for the actual moving null cones, vertices and joining edge. Metric
+jets, the vacuum divergence identities and invariance under the whole of $O(3)$ then exclude derivative scalars and
+mixed parity terms, proving that the quartic coefficient has the form $c_EE^2+c_BB^2$. The constant-profile vacuum
+plane wave gives $c_E+c_B=1/504$ when $E^2=B^2=\kappa^2/2$. The moving-tip optical-ball calculation at a Schwarzschild
+turning point gives $c_E=17/10080$, hence $c_B=1/3360$. Both exact calculations, the wave normalization
+$L_{\mathrm w}=\tau/\sqrt2$ and the Schwarzschild tip-radius shift appear in
+[H.3.4](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-diamond-plane-wave) and
+[H.3.5](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-diamond-schwarzschild).
+
+With the same ACD tips and full proper-duration convention, Wang (2019, arXiv:1904.01034v2, Eq. (79)) gives
+$127E^2/75600+B^2/1680$. The [literal comparison in H.3.7](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-diamond-wang-comparison)
+first verifies $\ell=\tau/2$, $H^2=2B^2$ and $D^2=4E^2$. It then locates the discrepancies in the Lorentzian index-raising
+sign of the electric mixed term in Eq. (77) and the final factor of two in the magnetic coefficient on passing from
+Eqs. (74), (77) to Eq. (79). The electric gap is $1/151200$; the gap in the sum is $11/37800$. Neither a duration conversion
+nor a frame change removes them. [Wang (2019), section II, Eq. (1); section III; section VI, Eqs. (73)--(79)](https://arxiv.org/abs/1904.01034v2).
+Full references and the actual scope supported by each primary source are given in
+[H.3.8](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-diamond-sources).
+
+The remainder is for a fixed metric, neighborhood, point and observer; it asserts neither uniformity over all metrics
+nor a convergent series. The quartic limit is nonnegative and vanishes exactly when $C(p)=0$. When $C(p)\ne0$, all
+sufficiently small diamonds have strictly greater volume than the flat value. Pointwise vanishing gives only the
+relative $O(\tau^6)$ statement; neighborhood flatness gives the exact flat volume, as proved in
+[H.3.6](appendix-h-vacuum-causal-diamond.md#sec-ou-apph-diamond-remainder). This is a local consistency benchmark within
+a given vacuum continuum. It derives neither the continuum nor the vacuum equation nor gravitational coupling, so it
+preserves the boundary of Question 4 and the book's **4/4 model witnesses and 0/4 first-principles derivations**.
 
 **Static relative entropy and the slow clock.** Comparing massless and massive scalar vacua first requires a common null-boundary symplectic algebra and a specified identification of the states. The four-dimensional Minkowski diamond has one independently established example. Brunetti–Moretti use mass-dependent Goursat maps to pull each free scalar bulk vacuum back from a common boundary state. For the different covariance comparison in the six-pillar audit, the division between $d=4,5$ and $d\ge6$ and its extensions to vector and tidal channels still require channel-specific checks. The proposed static factorization $T=A_\pm^{1/4}M_\pm A_\pm^{1/4}$ takes $M_\pm$ in the Hilbert–Schmidt class. A quantitative Araki relative entropy bound still requires specifying $A_\pm$, the state pair and a uniform positive coercivity constant, and proving the corresponding static entropy inequality. [Brunetti–Moretti, Theorem 4.2.3](https://arxiv.org/pdf/1009.4990v1#page=18)
 
