@@ -18395,6 +18395,71 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries.four_queries_cannot_identify_positive_tables": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ForwardQueries",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.four_queries_cannot_identify_positive_tables",
+      "kind": "theorem",
+      "statement_id": "sha256:1b2ea39fcbb24478b1430884099af6518d48183680b0c7f4814ab002bf318db1",
+      "line": 210,
+      "signature": "theorem four_queries_cannot_identify_positive_tables (p : Row → Column → ℝ) (positive : ∀ g h, 0 < p g h) : ∃ q : Row → Column → ℝ, (∀ g h, 0 < q g h) ∧ (∀ g, ∑ h : Column, q g h = ∑ h : Column, p g h) ∧ (∀ h, ∑ g : Row, q g h = ∑ g : Row, p g h) ∧ labelMass q ≠ labelMass p ∧ (∀ j : ℕ, j ≤ 4 → moment (labelMass q) j = moment (labelMass p) j) ∧ ∀ (I : Type) [Fintype I] {n : ℕ} (c : ForwardCircuit I n) (_hn : n ≤ 4) (i j : I), c.signedOutput (labelMass q - labelMass p) i j = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Harmonics.five_harmonics_identify": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Harmonics",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.five_harmonics_identify",
+      "kind": "theorem",
+      "statement_id": "sha256:e95fd53fe856737741fe931459e2dd9de9b0691f6c078fb1105415e433e06c9d",
+      "line": 87,
+      "signature": "theorem five_harmonics_identify (p q : Phase → ℝ) (same : ∀ j : ℕ, j ≤ 5 → moment p j = moment q j) : p = q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability.label_invisible_dimension": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.label_invisible_dimension",
+      "kind": "theorem",
+      "statement_id": "sha256:010ffc1f54a979fefb1eefca2cea95b5e2afe8a26ac94f8967fe49872735e431",
+      "line": 231,
+      "signature": "theorem label_invisible_dimension : Module.finrank ℝ (LinearMap.ker observables) = 180",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability.masked_invisible_dimension": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.masked_invisible_dimension",
+      "kind": "theorem",
+      "statement_id": "sha256:010ffc1f54a979fefb1eefca2cea95b5e2afe8a26ac94f8967fe49872735e431",
+      "line": 291,
+      "signature": "theorem masked_invisible_dimension : Module.finrank ℝ (LinearMap.ker maskedObservables) = 187",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarterTurnMask.fourth_moment_inverts_orbits": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/QuarterTurnMask",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.fourth_moment_inverts_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:151708d87873d4c639f6dc7884546c16dae292109614b6ac8f3d108531b478d6",
+      "line": 87,
+      "signature": "theorem fourth_moment_inverts_orbits (q : Phase → ℝ) (h : ∑ p : Phase, q p = 1) : collapse q 0 = (625*(moment q 4).re+527)/1152 ∧ collapse q 1-collapse q 2 = (625/336)*(moment q 4).im ∧ collapse q 1+collapse q 2 = 1-collapse q 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat.two_beat_sign_readings": {
       "module": "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat",
       "name": "D5.S3.Geometry.UnitQuaternions.PrimeRotorTwoBeat.two_beat_sign_readings",
@@ -20307,6 +20372,46 @@
       "axioms": [
         "propext"
       ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/AdjacentShift.adjacent_pair_shift_minimum": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/AdjacentShift",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.HellingerReadout.AdjacentShift.adjacent_pair_shift_minimum",
+      "kind": "theorem",
+      "statement_id": "sha256:8f696eec62a12e0f64c07dce2400663604b53ed7d7c4f024fbd40e84da835f7b",
+      "line": 456,
+      "signature": "theorem adjacent_pair_shift_minimum (e : Fin 3 ↪ ι) : ∃ Y : Matrix ι ι ℂ, Density Y ∧ hellingerSq (adjacentPairShiftTarget e) (physicalReadout Y) = 1 - Real.sqrt (1 - adjacentPairLambda ^ 2) ∧ ∀ Z : Matrix ι ι ℂ, Density Z → 1 - Real.sqrt (1 - adjacentPairLambda ^ 2) ≤ hellingerSq (adjacentPairShiftTarget e) (physicalReadout Z) ∧ 1 - Real.sqrt (1 - adjacentPairLambda ^ 2) ≤ D5.S3.TotalVariation.Pinsker.totalVariation (fun a : ι × ι => adjacentPairShiftTarget e a.1 a.2) (fun a : ι × ι => physicalReadout Z a.1 a.2)"
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/FourLabels.result": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/FourLabels",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.HellingerReadout.FourLabels.result",
+      "kind": "theorem",
+      "statement_id": "sha256:6edd4717e45d3dc1eef565b75d8f010b1d6c81502c835a18db33a18b1b243b25",
+      "line": 120,
+      "signature": "theorem result : ¬ claim"
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/Optimum.hellinger_minimum": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/Optimum",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.HellingerReadout.Optimum.hellinger_minimum",
+      "kind": "theorem",
+      "statement_id": "sha256:37618bdffc4eff48a83aefcaf320b5823d8e5fb039584e210186d084cded1d19",
+      "line": 373,
+      "signature": "theorem hellinger_minimum [Nonempty ι] (p : Matrix ι ι ℝ) (hp : ∀ i j, 0 ≤ p i j) (total : ∑ i, ∑ j, p i j = 1) : ∃ (M : Matrix ι ι ℂ) (lift : PhaseLift (symmetricRoots p) M) (Y : Matrix ι ι ℂ), Density Y ∧ hellingerSq p (physicalReadout Y) = 1 - ‖hermPosPart lift.1‖ ∧ (∀ Z : Matrix ι ι ℂ, Density Z → hellingerSq p (physicalReadout Y) ≤ hellingerSq p (physicalReadout Z)) ∧ ∀ (N : Matrix ι ι ℂ) (other : PhaseLift (symmetricRoots p) N), ‖hermPosPart other.1‖ ≤ ‖hermPosPart lift.1‖"
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/PhaseGauge.phase_forest_reduction": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/PhaseGauge",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.HellingerReadout.PhaseGauge.phase_forest_reduction",
+      "kind": "theorem",
+      "statement_id": "sha256:78e402cb2b4519a4fded68e2a15b7a5b83f5cdacdb53689512dafe97dc54bad9",
+      "line": 189,
+      "signature": "theorem phase_forest_reduction (s : Matrix ι ι ℝ) (sym : sᵀ = s) : ∃ (root : ι → ι) (parent : ι → Option ι) (height : ι → ℕ), (∀ i, (supportGraph sym).Reachable i (root i)) ∧ (∀ i j, (supportGraph sym).Reachable i j → root i = root j) ∧ (∀ i, parent i = none ↔ i = root i) ∧ (∀ i j, parent i = some j → i ≠ j ∧ s i j ≠ 0 ∧ height j < height i) ∧ ∀ (M : Matrix ι ι ℂ) (hm : PhaseLift s M), ∃ (N : Matrix ι ι ℂ) (hn : PhaseLift s N), ‖hermPosPart hn.1‖ = ‖hermPosPart hm.1‖ ∧ ∀ i j, parent i = some j → N j i = (s j i : ℂ)"
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/ThreeLabels.hellinger_minimum_three": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/ThreeLabels",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.HellingerReadout.ThreeLabels.hellinger_minimum_three",
+      "kind": "theorem",
+      "statement_id": "sha256:ebb51b4632147164905e54b5a654a00dd85a9643fe1eb89f060e38b57dcce983",
+      "line": 110,
+      "signature": "theorem hellinger_minimum_three (e : Fin 3 ↪ ι) (p : Matrix ι ι ℝ) (hp : ∀ i j, 0 ≤ p i j) (total : ∑ i, ∑ j, p i j = 1) (supported : ∀ i j, i ∉ Set.range e ∨ j ∉ Set.range e → p i j = 0) : ∃ (h : ((symmetricRoots p).map Complex.ofReal).IsHermitian) (Y : Matrix ι ι ℂ), Density Y ∧ hellingerSq p (physicalReadout Y) = 1 - ‖hermPosPart h‖ ∧ ∀ Z : Matrix ι ι ℂ, Density Z → hellingerSq p (physicalReadout Y) ≤ hellingerSq p (physicalReadout Z)"
     },
     "D5/S3/Quantum/AURICOmega/Klein64/MarkedLiftFibers.marked_lift_fibers": {
       "module": "D5/S3/Quantum/AURICOmega/Klein64/MarkedLiftFibers",
