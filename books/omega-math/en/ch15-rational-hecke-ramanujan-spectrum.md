@@ -180,6 +180,43 @@ $$
 
 Moreover, **every complete Hankel section** $H_n$ available from this common prefix, $1\le n\le\lceil d/2\rceil$, is identical and strictly positive definite for both: its highest power is $2n-2\le d-1$, and the rank formula above gives rank $n$ for each spectrum. Strict positivity of those sections therefore cannot supply the missing $d$-th trace. This is a worst-case bound for a consecutive exact prefix over the entire known-dimension matrix class. It does not say that every shorter prefix has both realizations, or address arbitrarily selected orders, noisy readings or infinite spectra. At $d=1$ the spectrum is always simple, so there is no lower-bound counterexample.
 
+**What precision does exact uniqueness require? (Manual derivation.)** Start with $A_0=2I_2$ and $A_t=\operatorname{diag}(2-\sqrt t,2+\sqrt t)$, where $0<t<1$. Both first traces are $4$; their second traces are $8$ and $8+2t$. The report $(4,8+t)$ has coordinate errors at most $t$ for both. The squared eigenvalue gap is $4t$. Even with known dimension and sufficiently many trace orders, exact uniqueness therefore supplies no uniform positive error tolerance.
+
+The obstruction occurs in every fixed dimension $d\ge2$. Given $0<L<U$, choose $a$ and pairwise distinct $b_1,\ldots,b_{d-2}$ in $(L,U)$, all different from $a$; use empty products when $d=2$. Set
+
+$$
+\begin{aligned}
+R(X)&=\prod_{i=1}^{d-2}(X-b_i),\qquad P(X)=(X-a)^2R(X),\\
+\sigma&=\operatorname{sign}R(a)\in\{-1,1\},\qquad Q_t(X)=P(X)-\sigma t.
+\end{aligned}
+$$
+
+Choose $\eta>0$ so that the closed intervals of radius $\eta$ centered at $a,b_i$ are disjoint and contained in $(L,U)$. Let $G$ be their endpoint set and take $\tau=\min_{x\in G}|P(x)|>0$. For $0<t<\tau$, $Q_t$ preserves the sign of $P$ at each endpoint. At both endpoints around $a$ the sign is $\sigma$, whereas $Q_t(a)=-\sigma t$; around each $b_i$ the endpoint signs are opposite. The intermediate value theorem gives one root on each side of $a$ and one in every other interval. These $d$ distinct real roots exhaust the degree, so all are simple. Make them the diagonal entries of a positive self-adjoint matrix $A_t$, and put $A_0=\operatorname{diag}(a,a,b_1,\ldots,b_{d-2})$. The perturbation sign ensures the real roots exist and cannot be reversed arbitrarily.
+
+Write $s_k(t)=\operatorname{Tr}(A_t^k)$. The Newton recurrence above shows that changing only the constant coefficient by $-\sigma t$ gives
+
+$$
+\begin{aligned}
+s_k(t)&=s_k(0),\qquad 0\le k<d,\\
+s_d(t)-s_d(0)&=d\sigma t,\qquad
+\|(s_k(t)-s_k(0))_{k=1}^d\|_\infty=dt.
+\end{aligned}
+$$
+
+The two coordinate error boxes of radius $\varepsilon$ consequently overlap if and only if $\varepsilon\ge dt/2$. The midpoint of the two trace vectors proves sufficiency; the infinity-norm triangle inequality proves necessity. For every $\varepsilon>0$, choosing $0<t<\min(\tau,2\varepsilon/d)$ gives a simple and a repeated spectrum of the same known dimension, in the same positive bounded interval, with one admissible report for both.
+
+The gap scale is quantitative as well. Put $m=\prod_i(|a-b_i|-\eta)>0$ and $M=\prod_i(|a-b_i|+\eta)$, and let $g(t)$ be the gap between the roots on opposite sides of $a$. At those roots, $|X-a|^2|R(X)|=t$ and $m\le|R(X)|\le M$, hence
+
+$$
+\begin{aligned}
+2\sqrt{t/M}&\le g(t)\le2\sqrt{t/m},\\
+\frac{dm}{4}g(t)^2&\le dt\le\frac{dM}{4}g(t)^2,\qquad
+\lim_{t\downarrow0}\frac{dt}{g(t)^2}=\frac{d|R(a)|}{4}.
+\end{aligned}
+$$
+
+For the limit, both roots tend to $a$ and continuity of $R$ makes each distance divided by $\sqrt t$ tend to $1/\sqrt{|R(a)|}$. This coefficient is a sharp limit along this pencil only; it is not claimed to be the optimal distance from arbitrary trace data to the repeated-spectrum locus. The quantifiers say that every positive error tolerance admits an indistinguishable pair. They do not exclude a robust certificate for a particular simple spectrum with a separation margin, and address neither $d=1$, infinite spectra nor actual zeta zeros. This precision argument uses no RH and acquires no Lean verification from the cited power-sum declaration.
+
 This connects trace and positivity routes to the same finite simplicity test and specifies the data it needs. Applying it to a finite zero family still requires a multiplicity-preserving spectral realization, its full dimension and the correct trace moments. An arbitrary finite positive-definite Gram matrix supplies none of those inputs. Apart from the separately identified power-sum declaration, these matrix arguments are manual proofs; they provide no Lean verification of simple zeta zeros.
 :::
 
