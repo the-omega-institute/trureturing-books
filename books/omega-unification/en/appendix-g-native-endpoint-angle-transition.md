@@ -920,7 +920,7 @@ The angular contribution reaches $B$ exactly when $E\ge BD$ and $E\ge E_5:=B^{4/
 $$
 E_{\mathrm{sat}}=\min\{E_c,\max(BD,E_5)\}.
 $$
-At this radius the preceding witnesses or the cubic cap give the lower bound. Monotonicity of the noise sets extends it to larger radii, and the zero estimator gives the upper bound $d$. If $B\le w^2D$, then $E_c\le BD$ and the cubic scale saturates for every angle. If $B>w^2D$, the angular term reaches the cap strictly earlier exactly when $s>\rho^2$. At $s=\rho^2$, $E_5=E_c$ and the two saturation radii agree. When $B=w^2D$, $BD=E_c$, with a tied cap for $s\ge\rho^2$ and a later angular cap for $s<\rho^2$. The two angular cap radii can agree at an admissible angle exactly when $B/D^3\le1$, and then equality holds at $s=B/D^3$. If also $B=w^2D$, then $s=\rho^2$ makes all three cap radii equal.
+At this radius the preceding witnesses or the cubic cap give the lower bound. Monotonicity of the noise sets extends it to larger radii, and the zero estimator gives the upper bound $d$. If $B\le w^2D$, then $E_c\le BD$ and the cubic scale saturates for every angle. If $B>w^2D$, the angular term reaches the cap strictly earlier exactly when $s>\rho^2$. In the case $B>w^2D$, the two saturation radii agree at $s=\rho^2$ because $E_5=E_c$. When $B=w^2D$, $BD=E_c$, with a tied cap for $s\ge\rho^2$ and a later angular cap for $s<\rho^2$. The two angular cap radii can agree at an admissible angle exactly when $B/D^3\le1$, and then equality holds at $s=B/D^3$. If also $B=w^2D$, then $s=\rho^2$ makes all three cap radii equal.
 
 The three pairwise equality radii before capping are
 $$
@@ -929,3 +929,40 @@ E_{L5}=\sqrt{Bs}\,D^{5/2},\qquad
 E_{C5}=\sqrt B\,w^{5/2}s^{-3/4}.
 $$
 If $s>(w/D)^2$, the envelope runs through cubic, linear and fifth-root branches, agreeing at each boundary until capped. Equality $s=(w/D)^2$ makes all three radii coincide. If $s<(w/D)^2$, the linear term never dominates, and the envelope passes directly from cubic to fifth root at $E_{C5}$ if still uncapped. At $E=wB^2$, the added term is at most $E/D\le wB$, and the low-noise and cubic values both equal $dw$. For $D=w$, $F_s>E/w$ requires $E<\sqrt{Bs}\,w^{5/2}$, whereas $F_s>C_E$ requires $E>\sqrt B\,w^{5/2}s^{-3/4}$. These cannot both hold for $s\le1$, so the formula reduces to the aligned expression with $w$ replacing $g$, including the triple equality at $s=1$. At $D=w=g$ it recovers that theorem exactly.
+
+## Actual zeta targets with three recovery regimes {#ou-native-signed-endpoint-actual-three-regimes}
+
+Fix a legal radius $0<d\le2$ and two fixed width bands with common endpoint $1$, one on each side. For the actual simple-zero pairs below, tune the common physical scale so that the finite-scale critical point lies at distance $(R-1)g$ from $1$, on either prescribed side. Then $D=Rg$. The band containing the critical point has $w=g$, and the other band has $w=D$. With at most two queries in each band, the infimum of the ratio of the containing band’s risk to the other band’s risk as the common positive noise radius varies is of order $R^{-2/3}$, uniformly over all positive plane angles. At fixed angle the containing band can exhibit uncapped cubic, linear and fifth-root regimes on separated noise intervals.
+
+Use the [simple-zero pairs with two-sided gap estimates](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-small-angle). That selection uses the frozen classical RH in identifying the full zero spectrum and in applying the [restricted-band pair estimate](appendix-a-native-observer-prime-residues.md). Write $A=(x_1+x_2)/2$, $\Lambda_Y=\log Y-2\log(2\pi)$, and vary $X$ over $[A/(1+8/\Lambda_A),A]$ as in the [aligned tuning](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise). Uniformly in this interval,
+$$
+g\asymp X^{-1/2}(\log X)^{-1},\qquad B/g\sim4d/(X\Lambda_X),\qquad \rho_g=g^3/B\asymp\Lambda_A^{-1}.
+$$
+The uniform curvature $G_X''\to G''$ near $1$, with $G''(1)=1/2$, converts the opposite endpoint derivatives of $G_X$ into displacements $+(4+o(1))/\Lambda_A$ and $-(4+o(1))/\Lambda_A$, respectively. The first width derivative is continuous in $X$ by domination of the resolvent integrals. Any subsequential limit of the critical points as $X_n\to X$ solves $G_X'(r)=0$ in the common neighborhood, where the root is unique. Thus $r_*(X)$ is continuous.
+
+Take $R=\Lambda_A^\beta$ for fixed $0<\beta<1/3$. Since $(R-1)g(X)=o(\Lambda_A^{-1})$ uniformly, each of the continuous functions $r_*(X)-1\mp(R-1)g(X)$ changes sign across the interval. At the corresponding scale, the displacement holds exactly and the critical point lies in the prescribed band. Both bands use the same $B$, $D$, weights, and physical error $\xi=sE$ because these depend only on the targets, common scale, displacement magnitude and plane angle. Both satisfy the signed theorem since
+$$
+\rho_D=D^3/B=R^3\rho_g\to0,\qquad
+\frac{B/D}{\rho_D^2}=R^{-7}\frac{B/g}{\rho_g^2}\to0,\qquad
+\frac{B/g}{\rho_g^2}\to0.
+$$
+
+For the band containing the critical point, the crossover scales are $E_{CL}=\sqrt B\,gD^{3/2}$ and $E_{L5}=\sqrt{Bs}\,D^{5/2}$. Write $E_5=B^{4/3}s^{-1/3}$ and $E_{c,\mathrm{in}}=B^2/g^2$. For fixed $s>0$,
+$$
+\frac{gB^2}{E_{CL}}=(B/D)^{3/2}\to0,\qquad
+\frac{E_{CL}}{E_{L5}}=\frac1{R\sqrt s}\to0,\qquad
+\frac{E_{L5}}{E_5}=(s\rho_D)^{5/6}\to0,\qquad
+\frac{E_5}{E_{c,\mathrm{in}}}=(\rho_g^2/s)^{1/3}\to0.
+$$
+Also $BD/E_5=(s\rho_D)^{1/3}\to0$. The three consecutive uncapped regimes run from $gB^2$ to $E_{CL}$, then to $E_{L5}$, and then to $E_5$. In the other band, $D=w$ and the cubic and fifth-root terms alone give the envelope.
+
+To compare the risks, omit their common factor $d/B$ and write $J(E)=\min(E/D,(BsE^3)^{1/5})$ for the shared angular term. The ratio of the comparison expressions is $R^{-1/2}$ up to $gB^2$. For $gB^2\le E\le DB^2$, the containing band has cubic expression $(Bg^2E)^{1/3}$, since $J(E)\le B^2=o(Bg)$ and the cubic term stays below $B$. The other band has square-root expression $\sqrt{DE}$. Their ratio decreases as $E^{-1/6}$ to $R^{-2/3}$ at $DB^2$. For $E\ge DB^2$, the cubic expressions have constant ratio $R^{-2/3}$. Taking both maxima with the same $J(E)$ and both caps at $B$ preserves the lower bound on their ratio. Uniform comparison in the signed theorem now gives
+$$
+\inf_{E>0}
+\frac{\mathfrak R_{\mathrm{in}}^{\mathrm{ad},2}(E)}
+     {\mathfrak R_{\mathrm{out}}^{\mathrm{ad},2}(E)}
+\asymp R^{-2/3},
+$$
+attained in order already at $E=DB^2$. Here “in” refers to the band containing the critical point, so the bands exchange roles when the displacement changes sign.
+
+For this fixed-$d$ target family the common signed sector forces $R\lesssim\Lambda_A^{1/3}$ through $\rho_D=R^3\rho_g\le\rho_0$. The same tuning attains $R=c\Lambda_A^{1/3}$ with fixed $c>0$ small enough that the last inequality holds uniformly. The remaining sector ratios still tend to zero. Thus $\Lambda_A^{-2/9}$ is the smallest order of the risk ratio in this tuning bracket under the common signed-sector assumptions. At this largest order of $R$, choosing $s=\Lambda_A^{-\alpha}$ with $0<\alpha<2/3$ makes the displayed crossover ratios tend to zero, so the three separated regimes and the smallest-order risk ratio occur for the same tuned targets.
