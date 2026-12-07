@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2ce48dea7ce2ec672873109b19d80df1357d1db7",
-  "pinned_at": "2026-12-07T05:16:09Z",
+  "commit": "7e24666ff5e8da8989a3a9cb4dce6d3963f3a19c",
+  "pinned_at": "2026-12-07T05:52:37Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1963,7 +1963,12 @@
       "kind": "theorem",
       "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
       "line": 656,
-      "signature": "theorem endpoint_coefficient_69_fails : let cost (z : ℝ × ℝ)"
+      "signature": "theorem endpoint_coefficient_69_fails : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
@@ -1971,7 +1976,12 @@
       "kind": "theorem",
       "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
       "line": 244,
-      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)"
+      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_design_uniform_quadratic_gap": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
@@ -1979,7 +1989,12 @@
       "kind": "theorem",
       "statement_id": "sha256:5467949e621323cec7895bd23d2dee39a3fea58571bcb5dd001a43e80fcaeb10",
       "line": 641,
-      "signature": "theorem three_design_uniform_quadratic_gap {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)"
+      "signature": "theorem three_design_uniform_quadratic_gap {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
@@ -19532,6 +19547,19 @@
       "statement_id": "sha256:0075257da77fe259e1ada786dc41a0f6ac3d9a1aafdae443e01400d6c3589984",
       "line": 101,
       "signature": "theorem exists_coupling_iff (P Q : StdSimplex ℝ (Fin 4)) : (∃ m, IsCoupling P.weights Q.weights m) ↔ ∀ k : Fin 4, k ≠ 0 → 1-Q.weights 0-Q.weights k ≤ 2 * min (P.weights 0+P.weights k) (1-P.weights 0-P.weights k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingNegativity.minimum_bell_weight_negativity": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingNegativity",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingNegativity.minimum_bell_weight_negativity",
+      "kind": "theorem",
+      "statement_id": "sha256:1e9181a8a5164d060f151be0699600090a4449c7b1a4212d00852fc68432ab3f",
+      "line": 171,
+      "signature": "theorem minimum_bell_weight_negativity (P : Law) (i : Fin 4) (hmax : ∀ j, P.weights j ≤ P.weights i) : let negativity (Q : Law)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
