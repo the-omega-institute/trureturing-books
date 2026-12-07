@@ -953,4 +953,42 @@ $$
 
 Every exact Hermitian fourth power therefore satisfies $F<C_3$; the preceding $F=7828$ example still proves nonemptiness. This does not determine its optimum or turn the attaining three-coordinate relaxation matrix into an exact fourth power. All added arguments are manual, without Lean verification.
 
+### Source-faithful Gram bounds after native chord rounding
+
+The native integer supplier is more structured than an arbitrary entrywise majorant. For a finite Gaussian-integer row matrix $R$, put $Z=RR^*$, $x_{ij}=\max(|\Re Z_{ij}|,|\Im Z_{ij}|)$, $y_{ij}=\min(|\Re Z_{ij}|,|\Im Z_{ij}|)$, and $U_{ij}=\chi(x_{ij},y_{ij})$, where
+\[
+\chi(x,y)=\begin{cases}2x+\lceil2y/5\rceil&12y\le5x,\\
+\lceil(7x+4y)/4\rceil&4y\le3x,\\
+\lceil(53x+46y)/35\rceil&\text{otherwise.}\end{cases}
+\]
+Write $G=2Z$, $C_{ij}=|G_{ij}|$, and $\eta_{ij}=U_{ij}^{2}-C_{ij}^{2}$. The three branch identities for the uncapped chord imply $U_{ij}\ge C_{ij}$, while the diagonal is exact: $\eta_{ii}=0$ and $U_{ii}=C_{ii}$.
+
+Consequently the actual rounded supplier satisfies the deformed pair and triple Gram inequalities
+\[
+U_{ij}^{2}\le U_{ii}U_{jj}+\eta_{ij},
+\qquad
+\det U_{\{i,j,k\}}+U_{ii}\eta_{jk}+U_{jj}\eta_{ik}+U_{kk}\eta_{ij}\ge0.
+\]
+For the second formula, $\det G_{\{i,j,k\}}\ge0$ and $\Re(G_{ij}G_{jk}G_{ki})\le C_{ij}C_{jk}C_{ik}$ first give $\det C_{\{i,j,k\}}\ge0$; subtracting the two determinant expansions gives the displayed correction. No division, nonsingularity or real-phase assumption is used. These are necessary source-faithful inequalities, not a positive-semidefinite claim for $U$.
+
+The angular distortion cannot be replaced by a one-unit ceiling error. Uniformly,
+\[
+\max(0,U_{ij}-34/35)^2\le(26/25)\,U_{ii}U_{jj},
+\quad
+0\le\eta_{ij}\le U_{ij}^{2}-{25\over26}\max(0,U_{ij}-34/35)^2.
+\]
+The factor $26/25$ is sharp: for $A=\bigl(\begin{smallmatrix}1&5-i\\5+i&26\end{smallmatrix}\bigr)$, $A^2=27A$, and $R=sA$ gives $U_{01}^{2}/(U_{00}U_{11})=26/25$ for every positive $5\mid s$.
+
+A triple test can fail even when all undeformed pair tests pass. The Gaussian-integer Hermitian input
+\[
+R=\begin{pmatrix}-5&1+5i&3+4i\\1-5i&0&-6+2i\\3-4i&-6-2i&-4\end{pmatrix}
+\]
+produces $U=\bigl(\begin{smallmatrix}152&116&155\\116&132&102\\155&102&162\end{smallmatrix}\bigr)$, with pair slacks $6608,599,10980$, but $\det U=-14292$. Its defects are $\eta_{01},\eta_{02},\eta_{12}=456,245,124$, and the corrected determinant is $110768>0$.
+
+For the retained four-site actions, if the $23$ minor is at least $-\sigma$ with $0\le\sigma\le3364$, and the $123$ determinant is at least $-\tau$, then the same remainder calculation yields
+\[
+F\le {17183599048\over2123535}+{\tau\over25482420}.
+\]
+A rounded source may use $\sigma=\eta_{23}$ and $\tau=U_{11}\eta_{23}+U_{22}\eta_{13}+U_{33}\eta_{12}$ when the stated defect bound holds. This publishes an error-stability bridge only; it establishes no native carrier improvement, Lean theorem or new GRH frontier.
+
 Finally, **entrywise majorants do not inherit Gram conditions**. The matrix $N$ above is a valid symmetric nonnegative majorant of the zero Hermitian matrix's fourth power, yet violates a pairwise condition. The native integer supplier retains a majorant; usable Gram constraints need a separate rounding-error argument before applying the exact-modulus result. Common symmetric completion certificates remain applicable to the same majorant's actual complete actions, but a norm conclusion still requires the original decomposition, Gamma tails, sign and integer guards, weighted form domain and one complete crossing debit. This advances neither the continuous $17/2$ target nor general Dedekind, Hecke or Artin GRH, zero simplicity, or an independent complete human proof.
