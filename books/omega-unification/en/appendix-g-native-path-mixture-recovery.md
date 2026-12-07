@@ -862,3 +862,41 @@ A third Gaussian-modulated prime-power reading centered at $\omega_3=730000$ com
 Throughout the intersection inside the slightly larger chordal radius $0.0157888$, the $A$ norm bounds the displacement from the nearest point by $\varepsilon=1/20000$. The same pair classification holds on this patch. The replay checks the margins for acuteness, volume signs, distinct Gram labels and the additional forbidden quadratics. The normalized first absolute moments about all three centers are below $13$ by the same tail argument. Hence $|C_\omega'(u)|\le C_\omega(0)(\omega+13)$. Both $w$ and $D$ change by at most $4\varepsilon$. Each complex matrix entry therefore changes by at most $4\varepsilon C_\omega(0)(1+s(\omega+13))$. The resulting Frobenius perturbation leaves unnormalized gain greater than $0.025$ throughout this patch.
 
 [Intersection and arithmetic recovery replay](https://github.com/the-omega-institute/trureturing-experiments/blob/2915305dcfd19485a130e92f293b17bfe295c549/experiments/ch39-omega-research/replay/acute-heap-orbit-quadric-intersection.py)
+
+## Joint noise in the Gram totals and the prime-power readings
+
+Fix a probe on the certified intersection patch and keep its Gram labels known. Suppose both their class probabilities and the three complex arithmetic readings have error. The target is the probability vector of oriented Gram classes.
+
+Use orthonormal coordinates $(u,a,z)$ for that vector. The coordinates $u$ are the masses of classes with a single orientation. For each binary split, $a_j=(m_{j,+}+m_{j,-})/\sqrt2$ and $z_j=(m_{j,+}-m_{j,-})/\sqrt2$. Let $L$ have the realified arithmetic columns of the classes with a single orientation. Let $M$ have complex coefficients $|D_j|C_\omega(sw_j)$ on the split classes, also realified. Weight the Gram totals by $\lambda>0$. The full observation map is
+$$
+T(u,a,z)=(\lambda u,\sqrt2\lambda a,Lu+\sqrt2 Mz).
+$$
+The two paths in a split have the same Gram label and opposite volumes, so its total mass makes no contribution to the arithmetic readings.
+
+For $0<g<\lambda$, the statement $\sigma_{\min}(T)\ge g$ is equivalent to
+$$
+2M^{\mathsf T}\!\left(I+\frac{LL^{\mathsf T}}{\lambda^2-g^2}\right)^{-1}\!M-g^2I\succeq0.
+$$
+The split-sum block already has gain $\sqrt2\lambda$. On the remaining blocks, take the Schur complement in $T^{\mathsf T}T-g^2I$ and apply the matrix inversion lemma. This reduces a comparison over all Gram classes to matrices of order at most six. The exact condition is in the ambient mass space and applies in particular to differences of probability laws.
+
+A route list covering every class gives a positive-semidefinite upper bound for $LL^{\mathsf T}$ by summing the outer products of all its arithmetic columns. One representative of each single-orientation class gives $LL^{\mathsf T}$ exactly. Inverting the Schur factor reverses the matrix order, so the route sum gives a lower gain certificate. The replay retains any route whose adjacent overlaps could become positive on the patch. For each such route it uses the calibrated carrier column at the central probe. The first absolute spectral moment about each frequency center is less than $13$, and both $w$ and the signed volume vary by at most four times the probe displacement. These bounds give a Frobenius bound $E$ on the difference between the carrier matrix $V$ and the true arithmetic matrix. With $\eta=1/100$, the replay uses
+$$
+LL^{\mathsf T}\preceq (1+\eta)VV^{\mathsf T}+(1+\eta^{-1})E^2I.
+$$
+The factor $(I+U/(\lambda^2-g^2))^{-1/2}$ for this majorant $U$ is a contraction, so the already certified split-matrix perturbation bound remains valid after conditioning.
+
+For actual reconstruction, let $b$ and $c$ be the reported single-orientation and split Gram totals, and let $y$ contain the reported arithmetic readings. Put $J=\sqrt2 M$ and $P=(I+LL^{\mathsf T}/\lambda^2)^{-1}$. Eliminating $u$ from weighted least squares leaves the normal equation
+$$
+J^{\mathsf T}P J\,\widehat z=J^{\mathsf T}P(y-Lb).
+$$
+Then $\widehat a=c/\sqrt2$ and $\widehat u=b+\lambda^{-2}L^{\mathsf T}P(y-Lb-J\widehat z)$. The two matrices inverted by this estimator also have order at most six.
+
+At the nearest intersection point, the joint least gain is greater than $0.0086$ with $\lambda=1$ at all twelve affected terminals. Throughout the certified intersection patch, it is greater than $0.035$ with $\lambda=32$. If $\delta_G$ and $\delta_A$ are Euclidean errors in the raw Gram totals and the realified arithmetic readings, the corresponding weighted least-squares estimate on the patch obeys
+$$
+\|\widehat m-m\|_2\le \frac{200}{7}\sqrt{32^2\delta_G^2+\delta_A^2}.
+$$
+Here $m$ is the full oriented class probability vector. Orthogonal projection of the estimate onto the probability simplex preserves this error bound. At the nearest point, the unit-weight certificate gives $(5000/43)\sqrt{\delta_G^2+\delta_A^2}$.
+
+The unit-weight amplification is also bounded from below. At terminal 3, the replay selects single-orientation representatives with disjoint Gram signatures and computes a rational perturbation on them and on the six split classes. It assigns the same adjustment to each split total so the net mass change is exactly zero. The certified ratio of observation change to mass change is $0.0088883047567\ldots<1/112$. A sufficiently small multiple of this direction can be added to and subtracted from a strictly positive law. Consequently any exact inverse on the probability simplex has a unit-weight Lipschitz constant greater than $112$ there. The largest required amplification over the affected terminals at the nearest point is thus between $112$ and $5000/43$.
+
+[Joint-noise and amplification replay](https://github.com/the-omega-institute/trureturing-experiments/blob/f06a6d5c801323f8de6506dbdf5ffc843ad7a515/experiments/ch39-omega-research/replay/acute-heap-orbit-joint-noise.py)
