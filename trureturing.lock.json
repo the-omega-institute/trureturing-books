@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cd0eb6e20b4a54da952b849882b3b1c246c619cc",
-  "pinned_at": "2026-12-08T06:18:49Z",
+  "commit": "ac472c616eaf9f9072a1cf413306b685c6b5faac",
+  "pinned_at": "2026-12-08T07:06:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18585,6 +18585,71 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw.labelled_branch_laws": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockBranchLaw.labelled_branch_laws",
+      "kind": "theorem",
+      "statement_id": "sha256:dcaa7eb8e0989743f005fbe724a017861a58496bcb870fbe782f9d2ce8541d3b",
+      "line": 79,
+      "signature": "theorem labelled_branch_laws (μ : Measure ℝ) (d c r : ℝ≥0) (A : Set (ℝ × ℝ)) (hA : MeasurableSet A) : labelledClockLaw μ d c r ({ClockBranch.direct} ×ˢ A) = (d : ℝ≥0∞) * shared μ A ∧ labelledClockLaw μ d c r ({ClockBranch.conjugate} ×ˢ A) = (c : ℝ≥0∞) * reversed μ A ∧ labelledClockLaw μ d c r ({ClockBranch.redraw} ×ˢ A) = (r : ℝ≥0∞) * μ.prod μ A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw.labelled_first_draw": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockBranchLaw.labelled_first_draw",
+      "kind": "theorem",
+      "statement_id": "sha256:dcaa7eb8e0989743f005fbe724a017861a58496bcb870fbe782f9d2ce8541d3b",
+      "line": 98,
+      "signature": "theorem labelled_first_draw (μ : Measure ℝ) [IsProbabilityMeasure μ] (d c r : ℝ≥0) (A : Set ℝ) (hA : MeasurableSet A) : labelledClockLaw μ d c r ({ClockBranch.direct} ×ˢ (A ×ˢ Set.univ)) = (d : ℝ≥0∞) * μ A ∧ labelledClockLaw μ d c r ({ClockBranch.conjugate} ×ˢ (A ×ˢ Set.univ)) = (c : ℝ≥0∞) * μ A ∧ labelledClockLaw μ d c r ({ClockBranch.redraw} ×ˢ (A ×ˢ Set.univ)) = (r : ℝ≥0∞) * μ A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture.actual_detector_jumps": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockMixture.actual_detector_jumps",
+      "kind": "theorem",
+      "statement_id": "sha256:febde8556cd8758bbc211b034d1684b455e6a5607177f184b703398c7b8f3a55",
+      "line": 915,
+      "signature": "theorem actual_detector_jumps (base perturbed : InteriorPreparation) (ε : ℝ) (reference perturbedReference : Point → (ℝ × ℝ) → Circle) (d c r : ℝ≥0) (cellChange : ∀ i, perturbed.cellWeight i = base.cellWeight i + ε * cycleVariation i) (total : (d:ℝ)+(c:ℝ)+(r:ℝ)=1) (gain baseBackground plusBackground minusBackground : ℝ → ℝ) (nonzero : ε ≠ 0) (gainNonzero : gain (Real.log 2/3) ≠ 0) (hg : DifferentiableAt ℝ gain (Real.log 2/3)) (hb : DifferentiableAt ℝ baseBackground (Real.log 2/3)) (hp : DifferentiableAt ℝ plusBackground (Real.log 2/3)) (hm : DifferentiableAt ℝ minusBackground (Real.log 2/3)) :",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture.actual_finite_identification": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockMixture.actual_finite_identification",
+      "kind": "theorem",
+      "statement_id": "sha256:febde8556cd8758bbc211b034d1684b455e6a5607177f184b703398c7b8f3a55",
+      "line": 884,
+      "signature": "theorem actual_finite_identification (base perturbed : InteriorPreparation) (ε gain : ℝ) (reference perturbedReference : Point → (ℝ × ℝ) → Circle) (d c r : ℝ≥0) (cellChange : ∀ i, perturbed.cellWeight i = base.cellWeight i + ε * cycleVariation i) (total : (d:ℝ)+(c:ℝ)+(r:ℝ)=1) (nonzero : ε ≠ 0) (gainNonzero : gain ≠ 0) (background : Fin 6 → ℝ) : let raw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture.actual_six_readings_robust": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.ClockMixture.actual_six_readings_robust",
+      "kind": "theorem",
+      "statement_id": "sha256:febde8556cd8758bbc211b034d1684b455e6a5607177f184b703398c7b8f3a55",
+      "line": 675,
+      "signature": "theorem actual_six_readings_robust (d c r baseline : ℝ) (raw : Fin 6 → ℝ) (hd : 0 ≤ d) (hc : 0 ≤ c) (hr : 0 ≤ r) (total : d+c+r=1) (nonzero : baseline ≠ 0) (accuracy : ∀ j, |raw j - baseline*trueReadings d c r j| ≤ (1/10000)*|baseline|) : let measured",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews.all_raw_joint_rank": {
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.all_raw_joint_rank",
@@ -23187,6 +23252,45 @@
       "statement_id": "sha256:679c8e7fbb41555cd44be0545a80c6bbbaeca984e02b1601d4ca48c17cd049bb",
       "line": 324,
       "signature": "theorem zero_retention_segment (k : ℕ) (N : State) : (∃ M : State, M.PosSemidef ∧ M.trace = 1 ∧ M.rank = 1 ∧ (step 0)^[k+1] M = N) ↔ ∃ Z : ℚ, Z^2 ≤ 1 ∧ N = output 0 Z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64SharpRetention.prescribed_outputs_strict": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64SharpRetention",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64SharpRetention.prescribed_outputs_strict",
+      "kind": "theorem",
+      "statement_id": "sha256:4c9e16e220783dc566eb75e547d3742bd03605b68567f08c97b3cf315642e2c1",
+      "line": 222,
+      "signature": "theorem prescribed_outputs_strict (m : ℚ) (positive : 0 < m) (allowed : m ≤ 1) : (PurePreparable 2 ((25*m/33)/m) (8/33) ∧ 0 < deficit ((25*m/33)/m) (8/33)) ∧ (PurePreparable 2 ((3*m/5)/m) 0 ∧ 0 < deficit ((3*m/5)/m) 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64SharpRetention.single_output_infinitely_many": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64SharpRetention",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64SharpRetention.single_output_infinitely_many",
+      "kind": "theorem",
+      "statement_id": "sha256:4c9e16e220783dc566eb75e547d3742bd03605b68567f08c97b3cf315642e2c1",
+      "line": 246,
+      "signature": "theorem single_output_infinitely_many (X Z m : ℚ) (positive : 0 < m) (allowed : m ≤ 1) (preparable : PurePreparable 2 (X/m) Z) (strict : 0 < deficit (X/m) Z) : {t : ℚ | 0 < t ∧ t ≤ 1 ∧ PurePreparable 2 (X/t) Z ∧ 0 < deficit (X/t) Z}.Infinite",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64SharpRetention.two_outputs_identify": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64SharpRetention",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.Klein64SharpRetention.two_outputs_identify",
+      "kind": "theorem",
+      "statement_id": "sha256:4c9e16e220783dc566eb75e547d3742bd03605b68567f08c97b3cf315642e2c1",
+      "line": 230,
+      "signature": "theorem two_outputs_identify (m₀ m : ℚ) (positive₀ : 0 < m₀) (allowed₀ : m₀ ≤ 1) (positive : 0 < m) (allowed : m ≤ 1) : (PurePreparable 2 ((25*m₀/33)/m) (8/33) ∧ PurePreparable 2 ((3*m₀/5)/m) 0) ↔ m = m₀",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -38404,6 +38508,19 @@
       "statement_id": "sha256:a4275e52b88c7d1ec1ae56a282baf957750987c72a75bedf7814e73456ced980",
       "line": 551,
       "signature": "theorem exists_background {η : ℝ} (hη : 0 < η) : ∃ B : ℝ → ℝ, ContDiffOn ℝ ∞ B (Ioo 0 (log 4)) ∧ ∀ t ∈ Ioo 0 (log 4), actualTrace η t = B t + (log 2 / sqrt 2) * clippedRamp η (log 2) t + (log 3 / sqrt 3) * clippedRamp η (log 3) t"
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/WidthOneCalibration.actual_calibration_intervals": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/WidthOneCalibration",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.WidthOneCalibration.actual_calibration_intervals",
+      "kind": "theorem",
+      "statement_id": "sha256:03e3e789bf59fbec9e9febc65183847a0b7518f4ec104b18f89ec801b872e96d",
+      "line": 431,
+      "signature": "theorem actual_calibration_intervals : let t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Weil/Mertens/IntegratedExplicit/PrimeAttainedCriticalWidth.prime_tail_zero_liminf_iff_le_critical_width": {
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PrimeAttainedCriticalWidth",
