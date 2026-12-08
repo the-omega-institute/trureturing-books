@@ -1,0 +1,178 @@
+# 有理热阈值与逃向无穷的碰撞 {#sec-appm-rational-heat-thresholds}
+
+[正文的热流讨论](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md#rem-ch34-heat-flow-strip)把两个问题分开：零点何时全部落在实轴上，以及到达临界时刻的零点是否单重。两个余弦已经足以说明，有理周期模型的临界碰撞不能直接传给无理频率极限。这里给出完整的手工分类；它既不是算术热族 $H_t$ 的替代物，也不解决真实黎曼零点的单重性。
+
+## 两个频率，一张阈值表
+
+::: {.remark #rem-appm-rational-heat-thresholds title="有理与无理频率的完整热阈值比较（手工推导）"}
+**手工推导，未在本书形式化。** 对 $0<\alpha<1$，令
+
+$$
+F_\alpha(t,z)=e^t\cos z+e^{\alpha^2t}\cos(\alpha z),\qquad
+d=1-\alpha^2,\qquad c=e^{-dt}.
+$$
+
+这是满足 $\partial_tF_\alpha=-\partial_z^2F_\alpha$ 的实整函数族。其零点全部为实数，当且仅当 $t\ge\Lambda_\alpha$。表中有理数 $\alpha=p/q$ 均已约分，$0<p<q$；重零点数按 $z$ 的一个周期 $2\pi q$ 计算，其余零点均单重。
+
+| 频率 | 阈值 $\Lambda_\alpha$ | 临界时刻的重零点 |
+| :--- | :--- | :--- |
+| $p,q$ 奇偶相反 | $0$ | 一个二重零点，$z=q\pi\pmod{2\pi q}$ |
+| $p,q$ 均奇，$q-p=2$ | $-\log(q/p)/d$ | 两个三重零点，$z=q\pi/2\pmod{\pi q}$ |
+| $p,q$ 均奇，$q-p\ge4$ | $-\log c_*/d$ | 四个二重零点 |
+| $\alpha$ 无理 | $0$ | 无；所有临界零点均单重 |
+
+第三行的参数由唯一的 $a_*\in(0,\pi/2)$ 确定：
+
+$$
+\begin{aligned}
+f_\alpha(a_*)&=\frac\pi q,&
+f_\alpha(a)&=a-\alpha\arctan(\alpha\tan a),\\
+c_*&=(1-d\sin^2a_*)^{-1/2},&1&<c_*<q/p.
+\end{aligned}
+$$
+
+当约分后的奇／奇比值 $p/q$ 位于任意固定紧集 $K\subset(0,1)$ 且 $q\to\infty$ 时，正的后退余量 $\tau_*=-\Lambda_{p/q}$ 有一致展开
+
+$$
+\tau_*=
+\frac{\pi^2}{2d^2q^2}
++\frac{(1+\alpha^2)\pi^4}{12d^4q^4}
++O_K(q^{-6}).
+$$
+
+若这些比值趋向无理数 $\alpha_0\in(0,1)$，则 $\Lambda_{p/q}\to0$，而每一个临界重零点都逃出每个固定有界区域。极限的临界零点却全部单重。以下证明只使用这个两频率模型；算术热族 $H_t$ 的单重性和逃逸速率需要各自的算术论证。
+:::
+
+## 有限周期为何强迫一次碰撞
+
+先除去非零因子 $e^t$。对任意 $0<\alpha<1$ 和 $0<c\le1$，$\cos z+c\cos(\alpha z)$ 没有非实零点。否则写 $z=x+iy$，$y\ne0$，分别比较实部、虚部，再平方相加，得到
+
+$$
+1=\cos^2x\left(\frac{\cosh y}{c\cosh(\alpha y)}\right)^2
++\sin^2x\left(\frac{\sinh y}{c\sinh(\alpha y)}\right)^2>1.
+$$
+
+两个比值的绝对值均大于一。若 $c<1$，零点与导数同时为零还会给出 $1=c^2[\cos^2(\alpha x)+\alpha^2\sin^2(\alpha x)]<1$，故所有零点单重。
+
+现在令 $\alpha=p/q$，$w=z/q$，则
+
+$$
+\begin{aligned}
+G_c(w)&=\cos(qw)+c\cos(pw),\\
+2v^qG_c(w)&=R_c(v)
+=v^{2q}+cv^{q+p}+cv^{q-p}+1,\qquad v=e^{iw}.
+\end{aligned}
+$$
+
+多项式 $R_c$ 的常数项为一，因而没有零根；每个非零复数都可写成 $e^{iw}$。所以 $G_c$ 的所有零点为实数，等价于 $R_c$ 的全部 $2q$ 个根（计重数）位于单位圆。指数映射局部导数非零，也保留零点重数。在 $c$ 的紧区间上，$R_c$ 及其倒数多项式的根界排除了根从零或无穷处出入。实系数与倒数对称把根 $v$ 映到 $1/\bar v$；单位圆上的单根在小的实参数扰动下仍留在圆上，因为其隔离邻域中只有一个根。离开单位圆必须经过实轴上的重零点。
+
+在 $c=1$，有
+
+$$
+G_1(w)=2\cos\frac{(q+p)w}{2}\cos\frac{(q-p)w}{2}.
+$$
+
+若 $p,q$ 奇偶相反，则 $q+p,q-p$ 是互素奇数；两个因子的公共零点恰为 $w=\pi\pmod{2\pi}$，且恰为二重。对每个 $c>1$，$w=\pi+iy$ 的零点方程化为 $\cosh(qy)/\cosh(py)=c$。这个比值在 $y>0$ 上从一严格增加到无穷，因为其对数导数 $q\tanh(qy)-p\tanh(py)>0$。故总有非实零点，第一行得证。
+
+若 $p,q$ 都奇，$c=1$ 没有重零点：零点与导数方程强迫 $\sin(pw)=\sin(qw)=0$，而互素性给出 $w\in\pi\mathbb Z$，此时两个余弦同号。有限多项式的单根稳定性于是给出一个严格正的后退余量。
+
+## 相位方程、重数与禁止重新进入
+
+对奇／奇情形，先考虑 $\cos(pw)\ne0$ 的实重零点。唯一写成
+
+$$
+a=pw-k\pi\in(-\pi/2,\pi/2),\qquad
+b=qw-l\pi\in(-\pi/2,\pi/2).
+$$
+
+零点方程强迫 $k,l$ 奇偶相反；零点与导数方程一起给出
+
+$$
+\begin{aligned}
+\cos b&=c\cos a,&\sin b&=c\alpha\sin a,\\
+b&=\arctan(\alpha\tan a),&
+f_\alpha(a)&=\frac{(pl-qk)\pi}{q},\\
+c&=(1-d\sin^2a)^{-1/2},&
+f_\alpha'(a)&=\frac{d}{1+\alpha^2\tan^2a}>0.
+\end{aligned}
+$$
+
+整数 $pl-qk$ 为奇数。$f_\alpha$ 为奇函数，其在 $a\uparrow\pi/2$ 时的极限是 $(1-\alpha)\pi/2$；$c$ 随 $|a|$ 严格增加。因此首次可能的常规碰撞对应 $|pl-qk|=1$，它在开区间内有解恰当 $q-p>2$。这也确实可达：选取满足 $pl-qk=1$ 的贝祖整数，置 $a=a_*$、$b=\arctan(\alpha\tan a_*)$ 和 $w=(k\pi+a_*)/p$。相位方程给出 $qw=l\pi+b$，整数的奇偶性保证原零点与导数方程成立。
+
+这些贝祖解相差 $(k,l)\mapsto(k+p,l+q)$，对应 $w\mapsto w+\pi$；负号给出反射点。因此每周期恰有四个首次常规碰撞点。它们不会重合：反射点若模 $\pi$ 重合，就会有 $w\in(\pi/2)\mathbb Z$，那里两个余弦或同号非零，或同时为零，都不属于此常规情形。在每个常规碰撞处，
+
+$$
+\partial_w^2G_c=c(q^2-p^2)\cos(pw)\ne0,
+$$
+
+故重数恰为二。
+
+剩余情形是两个余弦同时为零。互素性给出 $w=\pi/2\pmod\pi$；导数在正参数处消失恰当 $q-p\equiv2\pmod4$，此时 $c=q/p$。除去一个非零实符号，局部函数为 $\sin(qh)-c\sin(ph)$。在 $c=q/p$，其线性项为零，三次项为 $-q(q^2-p^2)h^3/6$，故零点恰为三重。$q-p=2$ 时没有更早的常规碰撞，因而它是首次碰撞，每周期有两个；$q-p\ge4$ 时，这类碰撞或不存在，或晚于 $c_*$。
+
+还须排除较晚重新全部实根的可能。在常规碰撞处，局部解出的参数曲线满足
+
+$$
+c(w)=-\frac{\cos(qw)}{\cos(pw)},\qquad
+c'(w_0)=0,\qquad c''(w_0)=-c_0(q^2-p^2)<0.
+$$
+
+所以随 $c$ 增加，两个实根合并后成为一对非实根。在三重碰撞处，固定根 $h=0$ 保留，而
+
+$$
+\frac{\sin(qh)}{\sin(ph)}
+=\frac qp\left(1-\frac{q^2-p^2}{6}h^2+O(h^4)\right)
+$$
+
+也使另外两个实根消失。这里列出了所有可能的实碰撞。令 $T_n$ 为第一类切比雪夫多项式，则 $G_c(w)=P_c(\cos w)$，$P_c=T_q+cT_p$。在奇／奇情形，$P_c(\pm1)\ne0$；其判别式是 $c$ 的多项式，且在 $c=1$ 非零，所以只有有限多个碰撞参数。每次跨过这些参数时，每周期的实根数只能减少；计入重数后，碰撞时的根数等于此前一侧。因而首次损失以后，不会出现全部实根的区间或孤立参数。根连续性也保证首次碰撞时仍全部实根。这证明了表中的精确半直线，而不预设半直线性质。
+
+三个可手算的端点为
+
+$$
+\begin{aligned}
+T_3(x)+3T_1(x)&=4x^3,\\
+T_5(x)+\tfrac54T_1(x)&=16x(x^2-\tfrac58)^2,\\
+T_5(x)+\tfrac53T_3(x)&=\tfrac83x^3(6x^2-5).
+\end{aligned}
+$$
+
+它们分别给出 $\alpha=1/3,1/5,3/5$ 的阈值 $-(9/8)\log3$、$-(25/24)\log(5/4)$、$-(25/16)\log(5/3)$，以及三重、二重、三重的临界碰撞。
+
+## 分母尺度与无理极限
+
+令 $s=\pi/q$。对 $\alpha\in K\subset(0,1)$，泰勒展开及一致的局部反函数给出
+
+$$
+\begin{aligned}
+f_\alpha(a)&=da-\frac{\alpha^2d}{3}a^3+O_K(a^5),\\
+a_*&=\frac{s}{d}+\frac{\alpha^2s^3}{3d^3}+O_K(s^5),\\
+\log c(a)&=\frac d2a^2+\frac{d(1-3\alpha^2)}{12}a^4+O_K(a^6).
+\end{aligned}
+$$
+
+一致性来自 $d$ 在 $K$ 上有正下界，故可在共同小邻域使用解析反函数定理。将第二式代入第三式，再除以 $d$，得到上面的两项展开。另有适用于每个奇／奇分数的精确下界。由 $(\log c)'=f_\alpha'\tan a$、$f_\alpha'\le d$ 及 $\tan a\ge a$，换元 $u=f_\alpha(a)$ 得到
+
+$$
+\log c_*\ge\int_0^{\pi/q}\frac{u}{d}\,du
+=\frac{\pi^2}{2dq^2},\qquad
+\tau_*\ge\frac{\pi^2}{2d^2q^2}.
+$$
+
+$q-p=2$ 时取 $a\uparrow\pi/2$ 的极限即可。
+
+无理频率的精确阈值也可直接证明。对每个 $c>1$，取正数 $y$ 使 $\cosh y/\cosh(\alpha y)=c$。由于 $\alpha$ 无理，可选整数 $n_j$ 使 $2\pi\alpha n_j\to\pi\pmod{2\pi}$；例如圆周上无理旋转的稠密性由抽屉原理得到任意小的非零步长，再用其倍数覆盖圆周。于是
+
+$$
+\cos(z+2\pi n_j)+c\cos(\alpha(z+2\pi n_j))
+\longrightarrow\cos z-c\cos(\alpha z)
+$$
+
+在紧集上一致收敛。极限在 $z=iy$ 有单零点，因为 $\sinh y-c\alpha\sinh(\alpha y)>0$，这等价于上述双曲余弦比值严格增加。在不交实轴的小圆周上应用儒歇定理，就得到原函数的非实零点。结合 $c\le1$ 的证明，阈值恰为零。此时
+
+$$
+F_\alpha(0,z)
+=2\cos\frac{(1+\alpha)z}{2}\cos\frac{(1-\alpha)z}{2}
+$$
+
+的全部零点为实数；若两个因子有公共零点，则 $z=\pi(k+l+1)$、$\alpha z=\pi(k-l)$，迫使 $\alpha$ 有理，矛盾。因此所有临界零点均单重。
+
+最后，令约分后的奇／奇分数 $p_n/q_n\to\alpha_0$ 无理；这样的逼近可用奇分母上的最近奇分子构造，约分只除去奇因子。必有 $q_n\to\infty$，一致展开给出 $\Lambda_n\to0$。若某列临界重零点 $z_n$ 有界，可取子列使其趋向实数 $z_0$。$F_\alpha$ 及其 $z$ 导数对 $(\alpha,t,z)$ 联合连续，因而 $F_{\alpha_0}(0,z_0)=\partial_zF_{\alpha_0}(0,z_0)=0$，与刚证得的单重性矛盾。所以对每个 $R>0$，充分后面的模型的所有临界重零点都满足 $|z|>R$。局部一致收敛只控制有界区域；有限周期中的碰撞见证可以离开这些区域，单重极限与有限模型的重端点因此完全相容。
