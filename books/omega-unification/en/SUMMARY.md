@@ -162,6 +162,7 @@
         - [Planar testing in a fixed width band](appendix-g-native-phase-band-quotient.md)
         - [Sharp adaptive recovery for an even number of targets](appendix-g-native-even-target-adaptive-width.md)
         - [Two-width recovery at a band endpoint](appendix-g-native-width-band-endpoint.md)
+        - [Optimal predeclared widths at an endpoint for even target counts](appendix-g-native-even-target-endpoint-width.md)
         - [Angle dependence at the fifth-root saturation radius](appendix-g-native-endpoint-angle-transition.md)
         - [Observer settings for the bilateral prototile register](appendix-g-prototile-observer-readouts.md)
         - [Reference frames, memory and rational clocks](appendix-g-prototile-reference-clocks.md)

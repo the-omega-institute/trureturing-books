@@ -162,6 +162,7 @@
         - [固定带宽区间内的平面检验](appendix-g-native-phase-band-quotient.md)
         - [偶数个目标的尖锐自适应恢复](appendix-g-native-even-target-adaptive-width.md)
         - [带端点处的双宽度恢复](appendix-g-native-width-band-endpoint.md)
+        - [偶数个目标在端点处的最优预先声明宽度](appendix-g-native-even-target-endpoint-width.md)
         - [五次根饱和半径处的夹角依赖](appendix-g-native-endpoint-angle-transition.md)
         - [双侧原胞寄存器的观测设置](appendix-g-prototile-observer-readouts.md)
         - [参照标架、记忆与有理时钟](appendix-g-prototile-reference-clocks.md)

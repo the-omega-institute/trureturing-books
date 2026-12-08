@@ -138,6 +138,8 @@ $$
 
 ## 端点带的最优预先声明设计 {#ou-native-two-width-endpoint-optimum}
 
+对每个固定偶数目标数，[端点宽度定理](appendix-g-native-even-target-endpoint-width.md#ou-native-even-target-endpoint-width)给出最优预先声明量级及实际中点尺度上的左右比较。
+
 现在令 $K$ 以 $1$ 为端点，写 $r=1+\sigma s$，其中 $\sigma\in\{-1,1\}$ 指向带内部，$0\le s\le b_K$，$b_K>0$ 固定，且整个带保持为正。令
 $$
 G_X(r)=\frac{H_X(r)}{r+m_X},\qquad G(r)=\frac{1+r}{\sqrt r}.
