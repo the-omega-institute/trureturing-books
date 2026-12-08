@@ -1,22 +1,15 @@
 # K.1 Actual counting distributions and phase sampling {#sec-ch15-s04-s01-phase-sampling}
 
 ::: {.corollary #cor-finite-poisson-period title="Finite Poisson Summation over an Additive Subgroup of ZMod m" lean="D5/S3/Fourier/FinitePoisson.finite_poisson_summation"}
-Let $m \in \mathbb{N}$ with `[NeZero m]`, let $H : \mathrm{AddSubgroup}(\mathrm{ZMod}\,m)$ be an additive subgroup, and let $f : \mathrm{ZMod}\,m \to \mathbb{C}$ be any complex-valued function. Then
+Let $m > 0$ be a positive integer, let $H \le \mathbb{Z}/m\mathbb{Z}$ be an additive subgroup, and let $f : \mathbb{Z}/m\mathbb{Z} \to \mathbb{C}$ be any complex-valued function. Then its sum over $H$ equals the scaled sum of its unnormalized discrete Fourier transform $\widehat{f}$ over the annihilator $H^\perp = \mathrm{annihilator}(H)$:
 
 $$
-\sum_{h : H} f(h.1) = \frac{(\mathrm{Fintype.card}\,H : \mathbb{C})}{(m : \mathbb{C})} \cdot \sum_{k : \mathrm{annihilator}(H)} \mathrm{ZMod.dft}\,f\,k.1.
+\sum_{h \in H} f(h) = \frac{|H|}{m} \cdot \sum_{k \in H^\perp} \widehat{f}(k).
 $$
 :::
 
 ::: proof
-Expanding `ZMod.dft` on the right-hand side and interchanging the finite sums over $k \in \mathrm{annihilator}(H)$ and $x \in \mathrm{ZMod}\,m$ gives
-
-$$
-\sum_{k : \mathrm{annihilator}(H)} \mathrm{ZMod.dft}\,f\,k.1
-= \sum_{x \in \mathrm{ZMod}\,m} f(x) \sum_{k : \mathrm{annihilator}(H)} \mathrm{character}(-k.1)(x).
-$$
-
-Since negation $k \mapsto -k$ is a bijection on the subgroup $\mathrm{annihilator}(H)$, [@prop-finite-character-cancellation] reduces the inner sum to $|\mathrm{annihilator}(H)|$ for $x \in H$ and $0$ for $x \notin H$. Multiplying by $\frac{|H|}{m}$ and using the cardinality identity $|H| \cdot |\mathrm{annihilator}(H)| = m$ cancels the prefactor to $1$, leaving $\sum_{h : H} f(h.1)$. The full proof is checked by the Lean kernel.
+Expanding the discrete Fourier transform on the right-hand side and interchanging the finite sums over $k \in H^\perp$ and $x \in \mathbb{Z}/m\mathbb{Z}$ yields $\sum_{x} f(x) \sum_{k \in H^\perp} \chi_{-k}(x)$. Since negation $k \mapsto -k$ is a bijection on $H^\perp$, [@prop-finite-character-cancellation] reduces the inner sum to $|H^\perp|$ for $x \in H$ and $0$ for $x \notin H$. Multiplying by $|H|/m$ and applying the cyclic cardinality identity $|H| \cdot |H^\perp| = m$ cancels the prefactor to $1$, leaving $\sum_{h \in H} f(h)$. The full proof is checked by the Lean kernel.
 :::
 
 
@@ -39,7 +32,7 @@ $$
 \operatorname{probability}\!\left(2^n,\frac{s.\operatorname{val}}{r},y\right).
 $$
 
-Here `normSquared` sums the squared moduli over every one of the $D$ physical target coordinates. The input is the record's computational basis vector at coordinate $1$; the equality gives the marginal probability of the specified counting outcome after summing over the entire work register.
+Here $\operatorname{normSquared}$ sums the squared moduli over every one of the $D$ physical target coordinates. The input is the record's computational basis vector at coordinate $1$; the equality gives the marginal probability of the specified counting outcome after summing over the entire work register.
 :::
 
 ::: proof
@@ -125,7 +118,7 @@ d_Q(\theta,j)&=\left\|\left(\theta-\frac{j.\operatorname{val}}Q:\mathbb R/\mathb
 \end{aligned}
 $$
 
-The last line is exactly Lean's `UnitAddCircle` norm: circular distance after reducing the error modulo integers, with values in $[0,1/2]$. We use $\varepsilon$ for the radius to distinguish it from the label reflection $\rho$ below.
+The last line is the circular distance after reducing the error modulo integers, with values in $[0,1/2]$. We use $\varepsilon$ for the radius to distinguish it from the label reflection $\rho$ below.
 
 ::: {.theorem #thm-qpe-circular-tail title="Circular-window tail for single-phase QPE" lean="D5/S3/Quantum/QPECircularTail.qpe_circular_tail_le"}
 For every $n\in\mathbb N$, every real phase $\theta\in\mathbb R$, and every real radius $\varepsilon>0$, put $Q=2^n$. Then
@@ -153,116 +146,40 @@ This applies the cited tail and normalization, without introducing another froze
 
 The supplied proof comes from QudeLeap Team's [Lean-QuantumAlg, fixed revision](https://github.com/QudeLeap/Lean-QuantumAlg/tree/971dc8be8a153a116b6d7cd748f984d545861b00), retaining its attribution and Apache 2.0 license. The single-shot estimate appears in Lin Lin, *Lecture Notes on Quantum Algorithms for Scientific Computation*, [arXiv:2201.08309v1](https://arxiv.org/abs/2201.08309v1), §3.5, equations (3.48)–(3.50). This sums only the existing inverse-Fourier single-phase kernel. The candidate-event bound below instead combines the actual mixture, the nearest-grid estimate, and number-theoretic recovery. The tail bound alone supplies no concentration result for every conditioned comb, repeated-sampling law, or factor-extraction guarantee. With a positive final $\mathcal F_+$, first reflect the label by $\rho(k)=(-k)\bmod Q$, as below, before using the same phase.
 
-::: {.remark #rem-shor-actual-input-marginal title="Actual-input derivation and the remaining Shor boundaries"}
-The following actual-input derivation explains the four statements about the marginal, normalization, and pointwise lower bounds. The later [@thm-shor-nearest-candidate] and [@thm-shor-coprime-candidate] give conditional continued-fraction candidate membership; we then use them to bound the probability that a single-run candidate list contains the true order. The boundaries for exact-order selection, repeated sampling, factor extraction, and full algorithmic complexity remain in [@rem-grover-qft-shor-literature].
+::: {.remark #rem-shor-actual-input-marginal title="Actual-input setup, sign reflection, and a non-divisible example"}
+The four frozen theorems above are already checked in full by the Lean kernel for the actual input $|1\rangle$; here we record the underlying physical setup, the sign reflection between $\mathcal F_+$ and $\mathcal F_-$, and a small non-divisible worked example. Conditional continued-fraction recovery follows in [@thm-shor-nearest-candidate] and [@thm-shor-coprime-candidate], while the full algorithmic boundaries remain in [@rem-grover-qft-shor-literature].
 
-**The actual input is $|1\rangle$.** Let the modulus be $N\ge2$ and the natural-number base $a$ satisfy $\gcd(a,N)=1$. The work register has $w$ qubits and dimension $D=2^w$, with only $N\le D$ required. Independently, the counting register has size $Q=2^n$ for any natural number $n$, including $0$. Work basis labels are $t\in\mathrm{Fin}\,D$; the padded modular permutation and its linear action are
-
-$$
-\begin{aligned}
-\pi_a(t)&=\begin{cases}at\bmod N,&t<N,\\t,&N\le t<D,\end{cases}\\
-U_a|t\rangle&=|\pi_a(t)\rangle.
-\end{aligned}
-$$
-
-Coprimality makes multiplication modulo $N$ a permutation, while the extra padding coordinates stay fixed. Set $r=\operatorname{orderOf}(a:\mathrm{ZMod}\,N)>0$ and write $t_j=a^j\bmod N$ for $0\le j<r$. These $r$ basis vectors are distinct, and $U_a|t_j\rangle=|t_{j+1\bmod r}\rangle$. The circuit starts in the basis vector $|1\rangle=|t_0\rangle$: it requires neither prior knowledge of $r$ nor preparation of an unknown eigenstate. The order $r$ is a parameter used to analyze this actual modular cycle.
-
-**Where does the uniform phase mixture come from?** On this cycle define the normalized Fourier vectors
+**Actual input and modular-orbit decomposition.** Let $N\ge 2$, $\gcd(a,N)=1$, work-register dimension $D=2^w\ge N$, and counting capacity $Q=2^n$ ($n\in\mathbb N$, including $n=0$). The padded modular permutation $\pi_a(t)=at\bmod N$ ($t<N$) and $\pi_a(t)=t$ ($N\le t<D$) induces $U_a|t\rangle=|\pi_a(t)\rangle$. The circuit starts in $|1\rangle=|t_0\rangle$ without prior knowledge of $r=\operatorname{orderOf}(a:\mathbb Z/N\mathbb Z)>0$ or preparation of an unknown eigenstate. On the length-$r$ modular cycle $t_j=a^j\bmod N$, the normalized Fourier vectors
 
 $$
-\begin{aligned}
-|u_s\rangle&=\frac{1}{\sqrt r}\sum_{j=0}^{r-1}e^{-2\pi i sj/r}|t_j\rangle,
-\qquad 0\le s<r,\\
-U_a|u_s\rangle&=e^{+2\pi i s/r}|u_s\rangle,\\
-\langle u_s\mid u_{s'}\rangle&=\delta_{ss'},
-\qquad |1\rangle=\frac{1}{\sqrt r}\sum_{s=0}^{r-1}|u_s\rangle.
-\end{aligned}
+|u_s\rangle=\frac{1}{\sqrt r}\sum_{j=0}^{r-1}e^{-2\pi i sj/r}|t_j\rangle\quad(0\le s<r),
+\qquad
+U_a|u_s\rangle=e^{+2\pi i s/r}|u_s\rangle,
+\qquad
+|1\rangle=\frac{1}{\sqrt r}\sum_{s=0}^{r-1}|u_s\rangle
 $$
 
-The negative sign in the first line matches the positive sign in the second: shifting the orbit index from $j$ to $j+1$ extracts $e^{+2\pi i s/r}$. Orthogonality follows by summing $r$th roots of unity. Summing over $s$ then leaves only $j=0$, yielding the last identity. This is a coherent decomposition of a pure state, without assuming an initially sampled classical phase. These vectors span the orbit subspace; they are not asserted to form an eigenbasis of the entire $D$-dimensional work space.
-
-**Two factors of $1/\sqrt Q$ give $1/Q$ in the amplitude.** After uniform preparation of the counting register, the binary control bits apply powers $U_a^{2^j}$. On branch $x=\sum_j x_j2^j$, their product is $U_a^x$. Thus the actual joint state before the Fourier transform is
+give a coherent pure-state decomposition of $|1\rangle$ (spanning only the orbit subspace, not claimed to be an eigenbasis of the full $D$-dimensional work space). Uniform counting preparation and controlled powers yield $|\Psi_{\mathrm{pre}}\rangle = Q^{-1/2}\sum_{x=0}^{Q-1}|x\rangle|a^x\bmod N\rangle$. Under the inverse Fourier transform $\mathcal F_-=\mathcal F_+^{-1}$ (matrix elements $Q^{-1/2}e^{-2\pi i kx/Q}$, combining with uniform preparation into the factor $1/Q$), the work vector and unconditional marginal probability at outcome $k$ are
 
 $$
-|\Psi_{\mathrm{pre}}\rangle
-=\frac{1}{\sqrt Q}\sum_{x=0}^{Q-1}|x\rangle U_a^x|1\rangle
-=\frac{1}{\sqrt Q}\sum_{x=0}^{Q-1}|x\rangle|a^x\bmod N\rangle.
+v_-(k)=\frac{1}{\sqrt r}\sum_{s=0}^{r-1}A_Q(s/r,k)|u_s\rangle,
+\qquad
+P_-(k)=\sum_{t=0}^{D-1}|v_-(k)(t)|^2=\frac{1}{r}\sum_{s=0}^{r-1}p_Q(s/r,k).
 $$
 
-First use the source's inverse transform $\mathcal F_- =\mathcal F_+^{-1}$, whose matrix elements are $Q^{-1/2}e^{-2\pi i kx/Q}$. Let $v_-(k)$ be the work vector at counting outcome $k$ after this transform. Then
+Coordinates outside the orbit, including padding, have zero amplitude, and the uniform weight $1/r$ arises from orbit-eigenstate orthogonality rather than a comb conditioned on a single work outcome; both this expansion and $\sum_k P_-(k)=1$ hold without assuming $r\mid Q$, $Q>r^2$, or $n>0$ (covering the edge cases $n=0$ and $r=1$). Whenever $b$ satisfies the circular nearest-grid condition $|\frac{s}{r}-\frac{b}{Q}-z|\le\frac{1}{2Q}$, the finite geometric sum yields $|A_Q(s/r,b)|\ge\frac{2}{\pi}$, giving the pointwise bound $P_-(b)\ge\frac{4}{r\pi^2}$; because distinct phases $s$ may select the same $b$ (especially for $Q<r$), these pointwise bounds cannot simply be added as distinct measurement events.
+
+**The chapter's positive-exponent convention reflects the output.** Write $\rho(k)=(-k)\bmod Q$ for the label-reflection involution under the least-nonnegative identification of $\mathrm{Fin}\,Q$ with $\mathbb Z/Q\mathbb Z$. Then the positive-exponent transform $\mathcal F_+$ and inverse transform $\mathcal F_-$ satisfy
 
 $$
-\begin{aligned}
-v_-(k)&=\frac{1}{Q}\sum_{x=0}^{Q-1}e^{-2\pi i kx/Q}|a^x\bmod N\rangle\\
-&=\frac{1}{\sqrt r}\sum_{s=0}^{r-1}A_Q(s/r,k)|u_s\rangle,\\
-A_Q(\theta,k)&=\frac{1}{Q}\sum_{x=0}^{Q-1}e^{2\pi i x(\theta-k/Q)},\\
-p_Q(\theta,k)&=|A_Q(\theta,k)|^2.
-\end{aligned}
+(\mathcal F_+f)(\rho(k))=(\mathcal F_-f)(k),
+\qquad
+v_+(\rho(k))=v_-(k),
+\qquad
+P_+(\rho(k))=P_-(k).
 $$
 
-The factor $1/Q$ includes both the $1/\sqrt Q$ from uniform input preparation and the $1/\sqrt Q$ from the inverse Fourier transform. Neither may be omitted.
-
-**The actual probability sums over every work outcome.** The unconditional counting-register marginal is
-
-$$
-\begin{aligned}
-P_-(k)&=\sum_{t=0}^{D-1}|v_-(k)(t)|^2\\
-&=\frac{1}{r}\sum_{s=0}^{r-1}p_Q(s/r,k).
-\end{aligned}
-$$
-
-The left side includes all $D$ coordinates. Coordinates outside the orbit, including the padding, have zero amplitude for this input. On the right, the uniform weight $1/r$ follows from eliminating cross terms with $\langle u_s\mid u_{s'}\rangle=\delta_{ss'}$. This is neither the probability for a single eigenphase nor the comb distribution conditioned on a particular work outcome. For any real phase $\theta$, expanding the square and using orthogonality of $Q$th roots of unity gives a direct normalization check:
-
-$$
-\begin{aligned}
-\sum_{k=0}^{Q-1}p_Q(\theta,k)
-&=\frac{1}{Q^2}\sum_{x,x'=0}^{Q-1}e^{2\pi i(x-x')\theta}
-  \sum_{k=0}^{Q-1}e^{-2\pi i k(x-x')/Q}\\
-&=\frac{1}{Q^2}\sum_{x=0}^{Q-1}Q=1,\\
-\sum_{k=0}^{Q-1}P_-(k)&=\frac{1}{r}\sum_{s=0}^{r-1}1=1.
-\end{aligned}
-$$
-
-Here $x,x'$ both range from $0$ to $Q-1$, so the inner sum is $Q$ precisely when $x=x'$ and is zero otherwise. At $n=0$, $Q=1$, the controlled-power sequence is empty, $A_1(\theta,0)=1$, and the sole counting outcome still has actual probability $P_-(0)=1$. At $r=1$, the orbit consists only of $|1\rangle$ and the mixture has just the phase-$0$ component, so $P_-(0)=1$ and every other counting outcome has probability zero. None of this uses $r\mid Q$, $Q>r^2$, or $n>0$.
-
-**The chapter's positive-exponent convention reflects the output.** Let $e:\mathrm{Fin}\,Q\simeq\mathrm{ZMod}\,Q$ be `ZMod.finEquiv`, identifying labels by their least nonnegative representatives, and write $\rho(k)=e^{-1}(-e(k))$, namely $(-k)\bmod Q$. For any coordinate function $f$ under this identification, the unnormalized negative-exponent `ZMod.dft` used in this section satisfies
-
-$$
-\begin{aligned}
-(\mathcal F_-f)(k)&=\frac{1}{\sqrt Q}(\mathrm{ZMod.dft}\,f)(e(k)),\\
-(\mathcal F_+f)(\rho(k))&=(\mathcal F_-f)(k).
-\end{aligned}
-$$
-
-Thus, if the final transform follows this chapter's $\mathcal F_+$ convention, the same work vector occurs at the reflected label: $v_+(\rho(k))=v_-(k)$, hence $P_+(\rho(k))=P_-(k)$. The phase label remains $s/r$. An inverse-transform outcome near $sQ/r$ corresponds to $\rho(k)$ for the positive transform; changing the Fourier sign cannot silently leave the peak label unchanged.
-
-**The nearest-grid lower bound is pointwise.** Fix any $s\in\mathrm{Fin}\,r$ and $b\in\mathrm{Fin}\,Q$ satisfying the circular nearest-grid condition
-
-$$
-\exists z\in\mathbb Z,\qquad
-\left|\frac{s}{r}-\frac{b}{Q}-z\right|\le\frac{1}{2Q}.
-$$
-
-Either midpoint choice is allowed, including a tie across the $0/1$ seam. Put $\delta=s/r-b/Q-z$; shifting the phase by an integer does not change $A_Q$. If $\delta=0$, then $A_Q(s/r,b)=1$. Otherwise, the finite geometric sum gives
-
-$$
-|A_Q(s/r,b)|
-=\frac{|\sin(\pi Q\delta)|}{Q|\sin(\pi\delta)|}
-\ge\frac{2Q|\delta|}{Q\pi|\delta|}
-=\frac{2}{\pi}.
-$$
-
-The inequalities are $|\sin u|\ge2|u|/\pi$ for $|\pi Q\delta|\le\pi/2$ and $|\sin u|\le|u|$. The denominator is strictly positive in this nonzero branch. Squaring gives separate bounds for a phase component and the actual marginal:
-
-$$
-\begin{aligned}
-p_Q(s/r,b)&\ge\frac{4}{\pi^2},\\
-P_-(b)&\ge\frac{1}{r}p_Q(s/r,b)\ge\frac{4}{r\pi^2},\\
-P_+(\rho(b))&\ge\frac{4}{r\pi^2}.
-\end{aligned}
-$$
-
-The quantifiers cover every $n\ge0$, every phase index $s<r$, and every $b<Q$ satisfying the nearest-grid condition. Different $s$ can select the same $b$, especially when $Q<r$. These pointwise bounds cannot simply be added as though they referred to distinct measurement events.
+Hence if the final transform uses this chapter's $\mathcal F_+$, an inverse-transform peak $k$ near $sQ/r$ moves to the reflected label $\rho(k)$ (with $P_+(\rho(b))\ge\frac{4}{r\pi^2}$); switching the Fourier sign cannot silently leave the peak label unchanged.
 
 **A small non-divisible example: $N=7,a=2,D=8,Q=4,r=3$.** The modular cycle is $1,2,4$, and the state before the transform is
 
@@ -289,7 +206,7 @@ Keep base 2 modulo 7, increase the counting space to eight positions, and report
 
 Each residue pairs two Fourier positions four apart. A cross term from an odd exponent difference changes sign between them and cancels. Exponents 2 and 5 therefore leave only diagonal terms, giving probability 1/4 to each residue. For exponents 0, 3, and 6, the cross term between 0 and 6 survives. It shifts the four residue probabilities by 1/6, 0, −1/6, and 0, respectively. The probability difference for an event is the sum of the differences for its residues. Only residue zero contributes a positive difference, so testing for zero attains the total variation distance of 1/6 between the two conditional distributions.
 
-The frozen mathematical source is [`D5/S3/Quantum/ShorCountingMarginal.lean`](https://github.com/the-omega-institute/trureturing/blob/0ee6636c21a9d8fb2bafd11c91a8fb6247154a25/D5/S3/Quantum/ShorCountingMarginal.lean) at the merged trureturing commit `0ee6636c21a9d8fb2bafd11c91a8fb6247154a25`: its `Parameters.shor_qpe_probability_mixture`, `shor_distribution_normalized`, and `shor_mixture_peak_lower_bound` are cited above, and its `QuantumPhaseEstimationGeneral.qpe_arbitrary_phase_lower_bound` supplies the per-phase estimate. The source parameters `modulus, base, width, dimension, period` correspond to $N,a,w,D,r$; `runQPE` uses $\mathcal F_-$, and `normSquared` sums squared coordinate moduli over the entire work register. The transplant preserves the supplier's Apache 2.0 notice and source reference in the Lean file. The literature basis for the surrounding algorithmic discussion is R. Cleve, A. Ekert, C. Macchiavello, and M. Mosca, *Quantum Algorithms Revisited*, [arXiv:quant-ph/9708016](https://arxiv.org/abs/quant-ph/9708016), §§5–6, Eqs. (5.2)–(5.4) and (6.1)–(6.4).
+The frozen declarations above retain their upstream Apache 2.0 notice and source attribution. The literature basis for the surrounding algorithmic discussion is R. Cleve, A. Ekert, C. Macchiavello, and M. Mosca, *Quantum Algorithms Revisited*, [arXiv:quant-ph/9708016](https://arxiv.org/abs/quant-ph/9708016), §§5–6, Eqs. (5.2)–(5.4) and (6.1)–(6.4).
 
-The derivation above gives the actual-input marginal, its normalization, and a pointwise nearest-grid lower bound. Below we add $N^2\le Q$, establish conditional candidate membership, and sum the same event within each phase component to obtain a single-run list-membership probability bound. An explicit independent-reset premise then yields an all-pairs least-common-multiple list-event bound for exactly two observations. Certification of each exact-order return, integer factorization, arbitrary correlated repetitions, and full gate complexity retain the boundaries in [@rem-grover-qft-shor-literature]. No guarantee for arbitrary non-power-of-two $Q$, every conditioned posterior comb, or hardware implementation follows here.
+The results above establish the actual-input marginal, its normalization, and a pointwise nearest-grid lower bound. Below we add $N^2\le Q$, establish conditional candidate membership, and sum the same event within each phase component to obtain a single-run list-membership probability bound. An explicit independent-reset premise then yields an all-pairs least-common-multiple list-event bound for exactly two observations. Certification of each exact-order return, integer factorization, arbitrary correlated repetitions, and full gate complexity retain the boundaries in [@rem-grover-qft-shor-literature]. No guarantee for arbitrary non-power-of-two $Q$, every conditioned posterior comb, or hardware implementation follows here.
 :::
