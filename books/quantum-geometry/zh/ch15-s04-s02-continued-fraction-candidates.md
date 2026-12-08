@@ -1,6 +1,5 @@
 # K.2 连分数候选与观察事件 {#sec-ch15-s04-s02-continued-fraction-candidates}
 
-
 从分布到后处理，还要跨过一道数论桥。上面的 $N=7,Q=4,r=3$ 算例只有边缘分布的意义：$N^2=49>4$，不能用于下面的恢复结论。现在增加分辨率条件 $N^2\le Q$，只问一个确定性问题：给定测到的整数，哪个有限列表保证包含所需分式？
 
 ::: {.definition #def-shor-observable-candidates title="可观察输入的有限连分数候选" lean="D5/S1/Depth/ContinuedFractions/FiniteRationalConvergents.candidates"}
@@ -135,7 +134,7 @@ k(s,y)&=p_Q(s.\operatorname{val}/r,y),\qquad A=\frac4{\pi^2}.
 \end{aligned}
 $$
 
-$E$ 对应源码的 `r ∈ (candidates y.val Q N).map Rat.den`。未知的 $r$ 只定义成功事件，候选计算的输入仍然只有 $y.\operatorname{val},Q,N$。所有比值均在把自然数转为实数后计算。由 [@thm-shor-distribution-normalized]，$\Pr_-(E)=\sum_{y\in E}p(y)$ 确实是这次实际计数测量的事件概率。下面逐步得到
+未知的 $r$ 只定义成功事件，候选计算的输入仍然只有 $y,Q,N$。所有比值均在把自然数转为实数后计算。由 [@thm-shor-distribution-normalized]，$\Pr_-(E)=\sum_{y\in E}p(y)$ 确实是这次实际计数测量的事件概率。下面逐步得到
 
 $$
 \Pr_-(E)\ge\frac4{\pi^2}\frac{\varphi(r)}r,
@@ -144,7 +143,7 @@ $$
 
 这个界由已引用结果结合有限计数得到。
 
-**先为每个相位找一个合法的最近标号。** 对 $s\in\mathrm{Fin}\,r$，取实数 $x=Qs.\operatorname{val}/r$ 的最近整数 $m$；最近整数估计 `abs_sub_round` 给出 $|x-m|\le1/2$。因为 $0<r<N$、$N^2\le Q$，有 $r<Q$，故
+**先为每个相位找一个合法的最近标号。** 对 $s\in\mathrm{Fin}\,r$，取实数 $x=Qs.\operatorname{val}/r$ 的最近整数 $m$，满足 $|x-m|\le1/2$。因为 $0<r<N$、$N^2\le Q$，有 $r<Q$，故
 
 $$
 \begin{aligned}
@@ -194,7 +193,7 @@ $$
 \end{aligned}
 $$
 
-最后一步是有限计数：`Fin.sum_univ_eq_sum_range` 将 $\mathrm{Fin}\,r$ 的求和改写为 $0\le s<r$ 的求和，`Nat.coprime_comm` 将互素谓词的顺序与 `Nat.totient` 的定义对齐，故 $|\mathcal C|=\#\{a\in\mathbb N:a<r,\ \gcd(r,a)=1\}=\varphi(r)$。这个比值来自同一实际输入的谱混合权重与互素相位的个数，不是假设另有一次均匀抽取隐含相位的随机实验。$r=1$ 时 $\mathcal C=\{0\}$、$\varphi(1)=1$，唯一相位为零，唯一有非零概率的计数结果也为零，且零候选的分母为 $1$；实际事件概率为 $1$，下界仍适用。整个推导不要求 $r\mid Q$，也没有在既有分辨率条件之外另加宽度限制。
+最后一步是有限计数：将 $\mathrm{Fin}\,r$ 索引对应到 $0\le s<r$ 并利用互素关系的对称性，得 $|\mathcal C|=\#\{a\in\mathbb N:a<r,\ \gcd(r,a)=1\}=\varphi(r)$。这个比值来自同一实际输入的谱混合权重与互素相位的个数，不是假设另有一次均匀抽取隐含相位的随机实验。$r=1$ 时 $\mathcal C=\{0\}$、$\varphi(1)=1$，唯一相位为零，唯一有非零概率的计数结果也为零，且零候选的分母为 $1$；实际事件概率为 $1$，下界仍适用。整个推导不要求 $r\mid Q$，也没有在既有分辨率条件之外另加宽度限制。
 
 **正指数输出用反射事件。** 若末端采用 $\mathcal F_+$，令 $b$ 为观察标号，使用前文的对合置换 $\rho(b)=(-b)\bmod Q$，则事件应写为
 
@@ -207,11 +206,11 @@ E_+&=\{b\in\mathrm{Fin}\,Q:\rho(b)\in E\},\\
 \end{aligned}
 $$
 
-等式使用 $P_+(b)=P_-(\rho(b))$ 与 $\rho^2=\mathrm{id}$。最近条件和候选计算均作用于反射后的 $\rho(b)$，即计算 `candidates (rho b).val Q N`；这里没有把未反射的正指数候选事件换成 $E$。
+等式使用 $P_+(b)=P_-(\rho(b))$ 与 $\rho^2=\mathrm{id}$。最近条件和候选计算均作用于反射后的 $\rho(b)$，即计算 $\operatorname{candidates}(\rho(b),Q,N)$；这里没有把未反射的正指数候选事件换成 $E$。
 
 这个下界保证一次实际测量所得的有限候选列表含有真阶的概率，不认证从列表中选出精确阶，也不说明所有候选分母都整除真阶。它本身没有指定两次测量的联合律；下面的应用显式加入两次独立重置的采样前提。理想相位采样的精确最小公倍数乘积律、因子提取、完整位复杂度或门复杂度、硬件实现与实测性能仍不在这一单次推导内；条件后验梳子的集中也没有随实际边缘事件一并得到证明。
 
-**应用：两次独立重置，把两份分母补成真阶。** 一次约分可能丢掉真阶的某些素因子；另一份分母可以把它们补回来。这里沿用 `ShorContinuedFractions` 源文的两次重置应用，所问的是从两个可观察整数算出的全配对最小公倍数列表是否含有真阶。
+**应用：两次独立重置，把两份分母补成真阶。** 一次约分可能丢掉真阶的某些素因子；另一份分母可以把它们补回来。下面考察两次独立重置下，从两个可观察整数算出的全配对最小公倍数列表是否含有真阶。
 
 固定同一个实际参数记录 $c$，令
 
@@ -256,7 +255,7 @@ L(y,z)&=\operatorname{flatMap}\!\left(D(y),
 \end{aligned}
 $$
 
-源码写法分别为 `(candidates y.val Q N).map Rat.den` 与 `(D y).flatMap (fun d => (D z).map (fun e => Nat.lcm d e))`：依次取第一份列表的每个 $d$，列出它与第二份列表全部 $e$ 的最小公倍数，再把这些小列表接起来。计算只使用 $y,z,Q,N$，既不接收未知 $r$，也不接收潜在相位指标。定义成功事件
+该计算依次取第一份列表的每个 $d$，列出它与第二份列表全部 $e$ 的最小公倍数，再把这些小列表接起来。计算只使用 $y,z,Q,N$，既不接收未知 $r$，也不接收潜在相位指标。定义成功事件
 
 $$
 E_2(y,z)\ \Longleftrightarrow\ r\in L(y,z),\qquad
@@ -279,7 +278,7 @@ d_s=\frac r{\gcd(s.\operatorname{val},r)}\in D(y_s),\qquad
 d_t=\frac r{\gcd(t.\operatorname{val},r)}\in D(y_t).
 $$
 
-两个最大公因数都整除 $r$。应用 `Nat.div_lcm_eq_div_gcd` 与 `Nat.gcd_gcd_gcd_right`，得到精确恒等式
+两个最大公因数都整除 $r$。由标准的整除最小公倍数与最大公因数恒等式，得到精确关系
 
 $$
 \operatorname{lcm}(d_s,d_t)
@@ -395,15 +394,13 @@ $$
 
 $$
 \begin{aligned}
-e&=(\operatorname{ZMod.finEquiv}\,Q).\operatorname{toEquiv},&
-\nu(y)&=e^{-1}(-e(y)),\\
 \nu(0)&=0,&\nu(\nu(y))&=y,\\
 \nu(y).\operatorname{val}
 &=\begin{cases}0,&y=0,\\Q-y.\operatorname{val},&y\ne0.\end{cases}
 \end{aligned}
 $$
 
-零分支不可省略：标号 $0$ 的反射仍为 $0$，不能把超出 $\mathrm{Fin}\,Q$ 的整数 $Q$ 当成结果。对同一 $V$ 的每个列向量，正指数核等于反射标号处的负指数核。非零分支中，两者的相位相差整数频率 $k.\operatorname{val}$；零分支直接相等。这正是原有 `phase_conj` 与 `phase_shift_int` 的应用，给出整个工作向量的精确等式
+零分支不可省略：标号 $0$ 的反射仍为 $0$，不能把超出 $\mathrm{Fin}\,Q$ 的整数 $Q$ 当成结果。对同一 $V$ 的每个列向量，正指数核等于反射标号处的负指数核。非零分支中，两者的相位相差整数频率 $k.\operatorname{val}$；零分支直接相等。由复共轭相位与整数移相不变性，给出整个工作向量的精确等式
 
 $$
 A_+(y)=A_-(\nu(y)).
@@ -436,7 +433,7 @@ $$
 
 这个正指数乘积律也非负且归一化。两个观察标号都要先反射，再送入候选计算；这里不对未反射的正指数事件 $r\in L(y,z)$ 宣称同一下界。整个论证反射的是实际观察值，不假设某个最近标号选择规则在反射下等变。
 
-[@thm-qft-circuit-action] 还把同一结论接到实际原生正指数电路。对任意 `OracleModel` 及其 `Interpretation`，令 $M_n$ 为 `Source.circuit oracles n` 经该解释的 `onBinaryLabels` 矩阵。所引声明在每个向量上把 $M_n$ 的作用等同于 $\operatorname{QFT}\,Q$，因此逐个作用于同一实际受控态的列 $k\mapsto V(k)(u)$，得到
+[@thm-qft-circuit-action] 还把同一结论接到实际原生正指数电路。对任意预言机模型及其解释，令 $M_n$ 为原生正指数电路在二进制标号基下的矩阵。所引声明在每个向量上把 $M_n$ 的作用等同于 $\operatorname{QFT}\,Q$，因此逐个作用于同一实际受控态的列 $k\mapsto V(k)(u)$，得到
 
 $$
 \sum_{k\in\mathrm{Fin}\,Q}(M_n)_{y,k}V(k)(u)
@@ -449,9 +446,9 @@ $$
 
 这个组合应用保证的恰是：在同一实际模乘模型的两次独立重置采样下，从两个观察值生成的完整全配对列表包含共同真阶的概率至少为 $8/\pi^4$。它没有给出从完整候选最小公倍数列表中认证精确阶的选择器，也没有认证把整份列表的所有项一起取最小公倍数就等于真阶；其他候选仍可能混入额外因子。任意相关重复、高效均匀单位采样、递归素因子分解、位或门复杂度、硬件表现均不由此给出。下文均匀单位群中的 Good 比例与同事件双侧 gcd 提取属于另一种抽样；若没有明确的共同联合律，不能把它与这里的量子事件概率直接相乘。
 
-连分数候选与列表长度结论取自所钉源码的 `ShorContinuedFractions`、`FiniteRationalConvergents` 与 `FiniteRationalConvergentsLength`；有理列表与长度证明由 aicyberg 提供，模块保留供给源 *Finite-register phase estimation and spectral Shor order finding*（[solanaqubits/leanbook，固定版本](https://github.com/solanaqubits/leanbook/tree/9b742770a2a5dbcf30cf9abc44e711194e957a00)）的来源与 Apache 2.0 许可。来源审计 [#30614](https://github.com/the-omega-institute/trureturing/issues/30614) 仍为三项已验证、一项未完成：更一般的时钟结论与独立理想采样乘积律没有因本节的模数界特化而一并解决。此前实际边缘分布的独立来源审计 [#30521](https://github.com/the-omega-institute/trureturing/issues/30521) 仍为三项已验证、五十九项未完成。这些审计状态描述覆盖范围，不是否定上述数学证明。上述单次列表成员事件的下界由条件成员资格、实际混合与互素计数组合得到；两次全配对列表事件则在显式独立重置前提下使用联合本原相位对的充分半密度界。下文另从有限循环群计数推导均匀单位底数的 Good 比例与同事件双侧因子证书。独立性始终是采样前提；任意相关重复、逐次精确性认证、经典位复杂度、完整量子门复杂度与硬件表现仍须保留 [@rem-grover-qft-shor-literature] 的边界。
+上述连分数候选与对数列表长度的形式化证明保留上游 *Finite-register phase estimation and spectral Shor order finding*（[solanaqubits/leanbook，固定版本](https://github.com/solanaqubits/leanbook/tree/9b742770a2a5dbcf30cf9abc44e711194e957a00)）的来源与 Apache 2.0 许可；更一般的时钟结论与独立理想采样乘积律并未因本节的模数界特化而一并解决。上面的单次列表成员事件下界由条件成员资格、实际混合与互素计数组合得到；两次全配对列表事件则在显式独立重置前提下使用联合本原相位对的充分半密度界。下文另从有限循环群计数推导均匀单位底数的 Good 比例与同事件双侧因子证书。独立性始终是采样前提；任意相关重复、逐次精确性认证、经典位复杂度、完整量子门复杂度与硬件表现仍须保留 [@rem-grover-qft-shor-literature] 的边界。
 
-**应用：只凭观察列表，选出通过检验的最小指数。** 前一应用把两份分母补成一张有限菜单，并给出了“真阶在菜单里”的概率下界。现在给这张菜单加一道确定的选择规则：先逐项做模幂检验，再在通过者中取最小值。下面沿用 `ShorContinuedFractions` 源文的选择器应用，用既有列表性质与乘法阶性质给出书面推导。
+**应用：只凭观察列表，选出通过检验的最小指数。** 前一应用把两份分母补成一张有限菜单，并给出了“真阶在菜单里”的概率下界。现在给这张菜单加一道确定的选择规则：先逐项做模幂检验，再在通过者中取最小值。下面直接由列表性质与乘法阶性质给出书面推导。
 
 对任意自然数 $a,N$ 与任意有限自然数列表 $L$，约定
 
@@ -463,40 +460,40 @@ select a N L =
 
 这是既有函数的组合：`filter` 保留正的、模幂检验通过的指数，`List.argmin id` 返回其中数值最小的 `some m`；若过滤后为空，返回 `none`。输入只有 $a,N,L$，没有未知真阶 $r$、潜在相位或“本次是否精确”的标志。列表的顺序、重复项与空列表都保留在定义域内，不先改成集合，也不假定列表里每项都整除真阶。
 
-**先把可执行检验接到实际乘法阶。** 要解释输出的阶意义，固定任意实际参数记录 $c:\operatorname{QuantumShorOrderFindingCore.Parameters}$，取
+**先把可执行检验接到实际乘法阶。** 要解释输出的阶意义，固定任意实际参数记录 $c$，取
 
 $$
 \begin{aligned}
 a&=c.\operatorname{base},&N&=c.\operatorname{modulus}\ge2,\\
 r&=c.\operatorname{period}
-=\operatorname{orderOf}(a:\operatorname{ZMod}N)>0.
+=\operatorname{orderOf}(a:\mathbb Z/N\mathbb Z)>0.
 \end{aligned}
 $$
 
-记录还给出 $\gcd(a,N)=1$ 与容纳模数的工作宽度；因此这里的 $r$ 是同一个底数、同一个模数的实际阶。以下列表论证与计数宽度、分辨率及 $L$ 的来历无关。由 `Nat.powMod_def`，检验计算的是自然数余数 $a^d\bmod N$。由于 $1<N$，余数 $1$ 正是标准代表元；`ZMod.natCast_eq_natCast_iff'` 与 `Nat.cast_pow` 给出
+记录还给出 $\gcd(a,N)=1$ 与容纳模数的工作宽度；因此这里的 $r$ 是同一个底数、同一个模数的实际阶。以下列表论证与计数宽度、分辨率及 $L$ 的来历无关。模幂计算给出自然数余数 $a^d\bmod N$；由于 $1<N$，余数 $1$ 正是标准代表元，模幂与剩余类环中的幂自然对应：
 
 $$
-\operatorname{Nat.powMod}(a,d,N)=1
+\operatorname{powMod}(a,d,N)=1
 \quad\Longleftrightarrow\quad
-(a:\operatorname{ZMod}N)^d=1.
+(a:\mathbb Z/N\mathbb Z)^d=1.
 $$
 
-记过滤后的列表为 $S$。若 $\operatorname{select}(a,N,L)=\operatorname{some}(m)$，`List.argmin_mem` 把 $m$ 放进 $S$，于是
+记过滤后的列表为 $S$。若 $\operatorname{select}(a,N,L)=\operatorname{some}(m)$，最小元成员性质把 $m$ 放进 $S$，于是
 
 $$
 m\in L,\qquad m>0,\qquad
-\operatorname{Nat.powMod}(a,m,N)=1,\qquad r\mid m.
+\operatorname{powMod}(a,m,N)=1,\qquad r\mid m.
 $$
 
-最后一项来自 `orderOf_dvd_of_pow_eq_one`。对每个 $d\in L$，若 $d>0$ 且模幂检验通过，则 $d\in S$；`List.le_of_mem_argmin` 因而给出
+最后一项来自乘法阶的整除性质。对每个 $d\in L$，若 $d>0$ 且模幂检验通过，则 $d\in S$，最小元性质因而给出
 
 $$
 \forall d\in L,\quad
-\bigl(d>0\ \land\ \operatorname{Nat.powMod}(a,d,N)=1\bigr)
+\bigl(d>0\ \land\ \operatorname{powMod}(a,d,N)=1\bigr)
 \ \Longrightarrow\ m\le d.
 $$
 
-这是**给定列表内通过者的最小性**。任何正的通过指数都是 $r$ 的正倍数，所以 $r\le m$；也可直接用 `orderOf_le_of_pow_eq_one` 得到这个不等式。未通过的项不参加比较，未出现的指数不被搜索。返回值由此认证正性、通过性、列表成员资格、列表内最小性以及 $r\mid m$；它本身没有给出 $m=r$ 的识别标志，也没有搜索列表之外更小的正返回指数。
+这是**给定列表内通过者的最小性**。任何正的通过指数都是 $r$ 的正倍数，所以直接有 $r\le m$。未通过的项不参加比较，未出现的指数不被搜索。返回值由此认证正性、通过性、列表成员资格、列表内最小性以及 $r\mid m$；它本身没有给出 $m=r$ 的识别标志，也没有搜索列表之外更小的正返回指数。
 
 **真阶在菜单里，当且仅当选择器返回真阶。** 对上述每个实际 $c$ 与每个有限 $L$，有精确对应
 
@@ -507,7 +504,7 @@ $$
 
 先看从左到右：返回的 $r$ 属于过滤列表 $S$，自然也属于原列表 $L$。
 
-再看从右到左。若 $r\in L$，则 $r>0$ 且 $(a:\operatorname{ZMod}N)^r=1$，所以模幂检验通过，$r\in S$。`List.argmin_eq_none` 说明仅当 $S=[]$ 才会返回 `none`；这里 $S$ 非空，故返回某个 `some m`。这个 $m$ 是正的通过指数，由阶的性质有 $r\le m$；另一方面，$r$ 本身是列表中的通过项，最小值性质给出 $m\le r$。两个不等式夹住同一个数，迫使 $m=r$。这里连接的是两个最小值：$r$ 是所有正返回指数的最小值，$m$ 是菜单内正返回指数的最小值；$r\in L$ 使它们重合。
+再看从右到左。若 $r\in L$，则 $r>0$ 且 $(a:\mathbb Z/N\mathbb Z)^r=1$，所以模幂检验通过，$r\in S$。仅当过滤列表 $S$ 为空时才返回 `none`；这里 $S$ 非空，故返回某个 `some m`。这个 $m$ 是正的通过指数，由阶的性质有 $r\le m$；另一方面，$r$ 本身是列表中的通过项，最小值性质给出 $m\le r$。两个不等式夹住同一个数，迫使 $m=r$。这里连接的是两个最小值：$r$ 是所有正返回指数的最小值，$m$ 是菜单内正返回指数的最小值；$r\in L$ 使它们重合。
 
 失败返回也有完整的等价式：
 
@@ -515,23 +512,12 @@ $$
 \operatorname{select}(a,N,L)=\operatorname{none}
 \quad\Longleftrightarrow\quad
 \forall d\in L,\ \neg\bigl(d>0\ \land\
-\operatorname{Nat.powMod}(a,d,N)=1\bigr).
+\operatorname{powMod}(a,d,N)=1\bigr).
 $$
 
-因为 `argmin` 返回 `none` 当且仅当 $S$ 为空，而过滤列表为空当且仅当原列表没有正的通过项。`none` 报告这份菜单失败；在实际参数记录下，真阶仍然存在。空列表直接返回 `none`，零指数被正性条件排除；重复的通过项仍是重复项。`argmin` 对并列最小值保留先出现者，但这里分数函数是自然数上的 `id`，并列者就是同一个指数值，所以不影响上述契约。$r=1$ 也包括在内。
+因为 `argmin` 返回 `none` 当且仅当 $S$ 为空，而过滤列表为空当且仅当原列表没有正的通过项。`none` 报告这份菜单失败；在实际参数记录下，真阶仍然存在。空列表直接返回 `none`，零指数被正性条件排除；重复的通过项仍是重复项。`argmin` 对并列最小值保留先出现者，但这里分数函数是自然数恒等映射，并列者就是同一个指数值，所以不影响上述契约。$r=1$ 也包括在内。
 
-**把成员概率逐项改写成精确输出概率。** 回到前一应用的同一个实际 $c$ 与同一个计数宽度 $n$，保持 $Q=2^n$、$N^2\le Q$。两次仍使用同一个 $c.\operatorname{modularOperator}$、同一个 $c.\operatorname{input}=|1\rangle$ 和同样的完整工作载体，包括补齐坐标。为明确选择器读到什么，重写前面的列表定义：
-
-$$
-\begin{aligned}
-D(y)&=\operatorname{map}\bigl(\operatorname{den},
-\operatorname{candidates}(y.\operatorname{val},Q,N)\bigr),\\
-L(y,z)&=\operatorname{flatMap}\!\left(D(y),
- d\mapsto\operatorname{map}\bigl(e\mapsto\operatorname{lcm}(d,e),D(z)\bigr)\right).
-\end{aligned}
-$$
-
-也就是 `(D y).flatMap (fun d => (D z).map (Nat.lcm d))`，保留所有配对及重复值。定义精确输出事件
+**把成员概率逐项改写成精确输出概率。** 回到前一应用的同一个实际 $c$、计数宽度 $n$（$Q=2^n\ge N^2$）、工作载体以及上文已定义的分母列表 $D(y)$ 与全配对列表 $L(y,z)$（保留全部配对及重复项），定义精确输出事件
 
 $$
 X_2(y,z)\ \Longleftrightarrow\
@@ -559,46 +545,22 @@ $$
 
 下界仍来自上面的实际相位混合、每个联合本原分量中的整个事件质量与 $2H_r\ge r^2$。没有另加独立抽取潜在相位的实验，也无需把最近标号的见证选成单射。一个观察对无论产生多少个 $r$、多少对成功分母，都只有一个精确输出指示函数。分辨率、工作补齐和实际输入均未改变，仍不要求 $r\mid Q$；一个或两个零观察标号同样适用。
 
-**原生正指数电路：先反射两个观察值，再选择。** 使用前面同一个
-
-$$
-V=\operatorname{runControlled}\,c.\operatorname{modularOperator}\,n\,c.\operatorname{input}
-$$
-
-以及 $A_+(y)(u)=\operatorname{QFT}\,Q\,(k\mapsto V(k)(u))\,y$、$p_+(y)=\operatorname{normSquared}(A_+(y))$。反射仍为通过 $\operatorname{ZMod.finEquiv}\,Q$ 实现的取负对合 $\nu$，包含 $\nu(0)=0$ 与 $\nu(\nu(y))=y$。同一受控态上的完整工作向量等式给出
-
-$$
-A_+(y)=A_-(\nu(y)),\qquad p_+(y)=p_-(\nu(y)).
-$$
-
-因此应定义
+**原生正指数电路：先反射两个观察值，再选择。** 沿用上文已对同一受控态 $V$ 证得的工作向量反射等式 $A_+(y)=A_-(\nu(y))$、边缘概率等式 $p_+(y)=p_-(\nu(y))$ 以及原生正指数电路的 [@thm-qft-circuit-action] 矩阵等同（从而原生电路给出同一个 $p_+$），在两次正指数独立重置下定义反射后的精确选择事件：
 
 $$
 X_{2,+}(y,z)\ \Longleftrightarrow\
 \operatorname{select}\bigl(a,N,L(\nu(y),\nu(z))\bigr)=\operatorname{some}(r).
 $$
 
-两个标号都先反射，零标号仍送到零。两次正指数实验也明确采用独立重置律 $p_+(y)p_+(z)$。按对合置换 $(y,z)\mapsto(\nu(y),\nu(z))$ 重排有限和，得到
+对上文的任意观察对谓词对合重排恒等式取 $F=X_2$，立即得
 
 $$
-\begin{aligned}
 \Pr_+^{(2)}(X_{2,+})
-&=\sum_{y,z\in\mathrm{Fin}\,Q}
-\mathbf1_{X_2(\nu(y),\nu(z))}p_+(y)p_+(z)\\
-&=\sum_{y,z\in\mathrm{Fin}\,Q}
-\mathbf1_{X_2(y,z)}p_-(y)p_-(z)\\
-&=\Pr_-^{(2)}(X_2)\ge\frac8{\pi^4}.
-\end{aligned}
+=\sum_{y,z\in\mathrm{Fin}\,Q}\mathbf1_{X_2(\nu(y),\nu(z))}p_+(y)p_+(z)
+=\Pr_-^{(2)}(X_2)\ge\frac8{\pi^4}.
 $$
 
-[@thm-qft-circuit-action] 对任意 `OracleModel` 及其 `Interpretation`，把原生正指数电路的 `onBinaryLabels` 矩阵 $M_n$ 作用于同一个列向量 $k\mapsto V(k)(u)$ 的结果等同于 $\operatorname{QFT}\,Q$。因而逐个工作坐标有
-
-$$
-\sum_{k\in\mathrm{Fin}\,Q}(M_n)_{y,k}V(k)(u)
-=A_+(y)(u)=A_-(\nu(y))(u).
-$$
-
-对完整载体求平方模和便是同一个 $p_+$，所以上述反射后的选择事件适用于这同一原生电路。这个概率等式依靠双坐标对合重排；它没有给未反射的正指数菜单 $L(y,z)$ 同一下界。未重置目标、相关重复或未指定的相关态也不能借用这里的乘积律。
+该等式适用于同一原生正指数电路，但同样不对未反射的正指数菜单 $L(y,z)$ 宣称此下界；未重置目标、相关重复或未指定的相关态亦不能套用这里的乘积律。
 
 **菜单里没有真阶，取最小值也补不出来。** 做一个有限的确定性计算。取
 
@@ -653,12 +615,12 @@ $$
 
 **概率保证与逐次证书。** 在明确的实际输入、分辨率及独立重置律下，返回值等于真阶的概率至少为 $8/\pi^4$。这是有界错误的精确输出概率保证。一次 `some m` 没有附带识别本次是否精确的标志；它可能是较大的正倍数，`none` 则只表示没有正的通过菜单项。这里没有得到每次返回都认证精确、每次失败都可识别的 Las Vegas 过程。仅仅重复这种返回也没有给出精确性证书；本应用不据此宣称成功概率的放大。
 
-若另有额外资源，可以检验精确性。既有 `orderOf_eq_of_pow_and_pow_div_prime` 说：对正的通过指数 $m$，若每个素因子 $p\mid m$ 都满足
+若另有额外资源，可以检验精确性。标准的素因子整除取阶判据说明：对正的通过指数 $m$，若每个素因子 $p\mid m$ 都满足
 
 $$
-(a:\operatorname{ZMod}N)^{m/p}\ne1
+(a:\mathbb Z/N\mathbb Z)^{m/p}\ne1
 \quad\Longleftrightarrow\quad
-\operatorname{Nat.powMod}(a,m/p,N)\ne1
+\operatorname{powMod}(a,m/p,N)\ne1
 $$
 
 则 $\operatorname{orderOf}(a:\operatorname{ZMod}N)=m$。机制也可直接看见：已知 $r\mid m$，写 $m=rk$；若 $k>1$，取某个素因子 $p\mid k$，则 $r\mid m/p$，该素数除法检验必返回 $1$，与要求矛盾。所以只能 $k=1$。要把这些检验作为有限证书使用，必须有 $m$ 的**完整且经过核验的素因子分解**，足以穷尽全部不同素因子；只试几个素数不够。$m=1$ 时素因子检验为空，正的通过性本身已迫使真阶为 $1$。取得完整分解与核验给定分解是两项不同任务，选择器并不提供前者；这里没有声称能高效取得这些因子。
