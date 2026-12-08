@@ -158,6 +158,33 @@ If $\theta<(m-1)/m$, any law $p$ assigns some group mass at most $1/m$. Its comp
 
 If $\theta\ge(m-1)/m$, take $D=m$ and sample uniformly. The only set with weight greater than $\theta$ is the whole library. Shrink one band to each alternating node, approaching $1$ from below. The moment matrix tends to the invertible matrix of point evaluations with constant $C_*$. This holds for any laws carried by those bands, including the conditioned arcsine laws below. Each such fixed library bounds the optimized upper limit by its coefficient. The universal midpoint construction supplies the matching lower limit uniformly over changing libraries.
 
+## The global threshold for several adaptive queries {#ou-native-paired-global-adaptive-band-threshold}
+
+Fix $1\le s\le m$ and error caps $\alpha,\beta\ge0$ with $\alpha+\beta<1$. Put $\theta=\alpha/(1-\beta)$. Let $\Delta_{\theta,s}(\eta)$ be the infimum separation for a test making at most $s$ band queries, over all finite ordered separated libraries at noise bound $\eta$. The library may depend on $\eta$. The test may randomize, adapt to previous replies, repeat bands, or stop early. Each band has one fixed additive error of magnitude at most $\eta$, chosen before the test's random seed is drawn. Then
+
+$$
+\begin{aligned}
+\theta\ge(m-s)/m&\ \Longrightarrow\
+ \lim_{\eta\downarrow0}\frac{\Delta_{\theta,s}(\eta)}{\eta^{1/N}}=2^{1/N}K_m,\\
+\theta<(m-s)/m&\ \Longrightarrow\
+ \liminf_{\eta\downarrow0}\frac{\Delta_{\theta,s}(\eta)}{\eta^{1/N}}>2^{1/N}K_m .
+\end{aligned}
+$$
+
+The positive gap in the second line has a lower bound depending only on $m$. To obtain a common null transcript, write $B_*$ for the coefficient vector of $P_\star/M_m$, with last coefficient $C_*$. Give a reciprocal input the fixed replies $y_i^0=-\eta\,r_{\nu_i}\cdot B_*$, which satisfy $|y_i^0|\le\eta$. For each of the $m$ groups above, apply the signed-moment separation bound to its complement $S_j$. It gives a uniformly bounded vector $B_j$ with last coefficient $\sigma>C_*$ and $|r_{\nu_i}\cdot B_j|\le1-\rho_m$ on $S_j$. For an empty complement take $B_j=\sigma e_{m-1}$. Put $Q_j=(B_*+B_j)/2$, with common last coefficient $C'=(C_*+\sigma)/2$.
+
+Set $t=2\eta$ and $h=t^{1/N}$. For alternative $j$, realize physical odd coefficients $tQ_j/2^k$ using a fixed simple-root approximation to the Chebyshev extremizer with rescaled last odd coefficient $C'/2^k$. The rescaled polynomial perturbations tend uniformly to zero since the $Q_j$ are uniformly bounded. The rescaled reciprocity distances can therefore be made arbitrarily close to $\mathcal B_k(C'/2^k)^{1/N}$. The denominator estimate gives the true readings $Y_i^{(j)}$ with
+
+$$
+Y_i^{(j)}-y_i^0=-\eta\,r_{\nu_i}\cdot B_j+O(\eta h^2).
+$$
+
+The remainder is uniform over the libraries. On $S_j$, the slack $\rho_m$ allows the alternative to return $y_i^0$ for all sufficiently small $\eta$. Use the error $y_i^0-Y_i^{(j)}$ there and zero on group $j$. This fixes the whole error vector before the draw, including replies to repeated queries.
+
+For each fixed seed, the null transcript visits at most $s$ groups. If the test accepts that transcript, it also accepts every alternative whose group was missed, since it receives identical replies up to stopping. Averaging over the $m$ alternatives and then over the seed gives false acceptance at least $(1-\beta)(m-s)/m$ for some alternative. If this exceeds $\alpha$, the test fails at the constructed separation. Uniformity and the simple-root approximation give the lower leading coefficient $2^{1/N}\mathcal B_k(C'/2^k)^{1/N}>2^{1/N}K_m$.
+
+When $\theta\ge(m-s)/m$, take $m$ fixed bands near the alternating extrema and sample $s$ distinct bands uniformly. Reject on a reply of magnitude above $\eta$, and otherwise reject with probability $\beta$. Above the full $m$-band radius at $2\eta$, at most $m-1$ bands can have true magnitude at most $2\eta$. The sample falls entirely among them with probability at most $\binom{m-1}s/\binom ms=(m-s)/m$, including zero for $s=m$. The rule meets both caps at equality of the threshold. Letting the fixed bands approach the extrema gives the upper limit, and the universal midpoint alternative supplies the lower limit uniformly over all libraries.
+
 ## Finite zeta spectra and the joint limit
 
 Under the frozen classical RH [@thm-ou-ch03-imported-rh] use the real positive ordinates $\gamma$ with multiplicity. The finite-scale normalized resolvent law gives $u=\gamma^2/X$ weights proportional to $(\gamma^2+X)^{-1}$. Set $U=(1+u)^{-1}$. The compactified Stieltjes limit in the [planar testing appendix](appendix-g-native-phase-band-quotient.md#ou-native-signed-observer-two-planes) sends this law to the quarter-circle arc-length law. Hence the squared amplitude $v=(2U-1)^2$ converges in law to $dv/(\pi\sqrt{v(1-v)})$. The reason is that $2U-1=\cos(2\theta)$ for $\theta$ uniform on $[0,\pi/2]$, so $v$ has the stated arcsine law. This uses the analytic compactified limit as well as reality of the ordinates. It applies to a theoretical conditional spectral readout with the specified resolvent weights.
@@ -167,3 +194,5 @@ Each fixed band of positive length in $(0,1)$ has positive limiting mass and end
 For a fixed library of $D$ bands of positive length and caps satisfying $\alpha\ge(1-\beta)q$, the randomized upper bound also holds in this joint limit with the maximum of the limiting coefficients over the $m$-band sublibraries. Each of the finitely many sublibraries satisfies the joint radius formula. The midpoint lower bound is uniform in the spectral scale.
 
 For a single randomized query with $\theta\ge(m-1)/D$, the sharp one-query formula also holds in this joint limit with $L(W)$ evaluated in the conditioned arcsine laws. For a rectangular set $S$, the upper bound follows from the square-band joint limits and the minimum over $W$. For the lower bound choose a maximizing vector for the limiting rectangular problem, keep fixed slack in its constraints, and use the same real-root perturbation. Convergence of all its band moments preserves the slack for large $X$. The finite set of joint radius limits and the uniform sphere lower bound for $p\notin\mathcal P_\theta$ give the joint limit of the optimized separation. If $\theta<(m-1)/D$, the sphere lower bound stays positive uniformly over all $X$ for which the band laws exist.
+
+The global $s$-query threshold also holds for libraries drawn from the finite zeta spectra in the joint limit $X\to\infty$, $\eta\downarrow0$. For the upper side use fixed bands of positive length tending toward the alternating nodes. Each such library exists for all sufficiently large $X$, and the joint square-band radius limit gives its upper coefficient. The coefficients tend to $K_m$ before the factor $2^{1/N}$ as the limiting arcsine bands narrow. Both lower bounds are uniform over band laws and so apply to libraries chosen using $X$ and $\eta$.
