@@ -779,6 +779,8 @@ $$
 
 The radius is the supremum on the all-zero transcript, including when a strategy depends on $\eta$. For $k=4$, the [four-real-root calculation](#ou-native-four-width-reciprocity-distance) gives $\mathcal B_4=1/2$, so the fixed-design formula reduces to $(C(V)/128)^{1/3}$.
 
+For six widths the geometric factor is $\mathcal B_6=3/(2\cdot216^{1/5})$. Every normalized maximizing list comes from the same root multiset up to reflection. The [six-width calculation](#ou-native-six-width-reciprocity-distance) derives this shape from the possible root collisions.
+
 ### A two-far-root argument
 
 Write $P_\tau(z)=\prod_j(z-\tau_j)$. For $k$ even, the reflected multiset is the root multiset of $P_\tau(-z)$. Set $h=\eta^{1/(k-1)}$. Suppose $\tau$ belongs to a sequence in the fixed compact interval, all its odd elementary symmetric coefficients are $O(\eta)$, and $r=\max_j|\tau_j|$ satisfies $r/h\to\infty$. Passing to a subsequence, the sorted list $\tau/r$ converges to a list of maximal magnitude one. Each limiting odd coefficient vanishes: for odd $j\le k-1$,
@@ -830,3 +832,66 @@ $$
 uniformly in $v\in[0,1]$. The exact paired formula consequently makes all the assigned zero replies legal for small $\eta$. The distance divided by $h$ tends to the chosen shape's distance. Taking the shape approximation and $\delta$ sufficiently small proves the fixed-design lower bound.
 
 For an arbitrary deterministic adaptive strategy, replace $B$ by $P_\star/M_m$, the monic weighted minimizer divided by its weighted norm. This has leading coefficient $1/M_m$ and $v^m|B(v)|\le1$ for every $v\in[0,1]$. The same fixed physical list permits the all-zero transcript along all allowed queries, including repeats and early stopping. The lower bound is uniform over the strategies. The fixed alternating design has $C(V)=1/M_m$ and attains the constant by the fixed-design upper bound.
+
+### Algebraic extremizers and the exact six-width constant {#ou-native-six-width-reciprocity-distance}
+
+The small-noise formula leaves a geometric maximization over real root lists with $e_1=e_3=\cdots=e_{k-3}=0$ and $|e_{k-1}|=1$. Its value $\mathcal B_k$ is a positive real algebraic number and every maximizing root list has a repeated entry. For $k\ge6$ every maximizing list has a root of multiplicity at least three or two distinct repeated roots. At $k=6$ this gives the exact value $\mathcal B_6=3/(2\cdot216^{1/5})>1/2$.
+
+#### A simple-root extremizer is impossible
+
+By reflection take the sign of $e_{k-1}$ to be fixed. The monic root polynomial is $P(z)=E(z)+c z$, where $E$ is even and $c\in\{-1,1\}$. Suppose a maximizing shape has only simple real roots. Small real perturbations of the even coefficients retain all $k$ distinct real roots. Isolate each root in a disjoint interval with opposite signs at the endpoints and preserve those signs. Thus the open simple-root part of this affine coefficient family admits perturbations of the coefficients of $1$ and $z^2$ independently.
+
+For sorted roots $t_1<\cdots<t_k$, choose $i$ with $|t_i+t_{k+1-i}|=2\mathcal B_k$, and write $j=k+1-i$. Since $\mathcal B_k>0$, the selected absolute sum is a differentiable function near the proposed maximizer and has a local maximum. Indeed it is always bounded above by the maximum of all opposite-pair absolute sums. Implicit differentiation with respect to the constant coefficient and the coefficient of $z^2$ gives, after removing the common nonzero sign,
+
+$$
+\frac1{P'(t_i)}+\frac1{P'(t_j)}=0,\qquad
+\frac{t_i^2}{P'(t_i)}+\frac{t_j^2}{P'(t_j)}=0.
+$$
+
+Therefore $t_i^2=t_j^2$. These roots are distinct because $k$ is even, so $t_i=-t_j$, contrary to the chosen nonzero sum. This proves the repeated-root assertion.
+
+#### Algebraicity and a six-width witness
+
+The sorted constraints and the equations for the elementary symmetric coefficients have rational polynomial coefficients. The condition $2s=\max_i|t_i+t_{k+1-i}|$ is a finite Boolean combination of polynomial equalities and inequalities with rational coefficients. By real quantifier elimination, the set of feasible $s$ is semialgebraic over $\mathbb Q$. Its finite largest element $\mathcal B_k$ is algebraic. Equivalently a quantifier-elimination computation on the feasibility and maximality formula describes the singleton $\{\mathcal B_k\}$ and can isolate its root. The repeated-root conclusion permits adding the discriminant-zero equation to the maximizing search without changing that largest value.
+
+For $k=6$, take the sorted list $(-5,-1,-1,-1,4,4)$. Its first and third power sums vanish, so $e_1=e_3=0$ by Newton's identities. Its fifth power sum is $-1080$, giving $e_5=-216$. The three opposite-pair sums are $-1,3,-2$, hence the distance is $3/2$. Normalizing by $216^{-1/5}$ gives the claimed feasible lower bound. The strict inequality against $1/2$ follows from $216<3^5$.
+
+#### A single double root is insufficient for six or more widths
+
+For $k\ge6$ a maximizer has either a root of multiplicity at least three or two distinct repeated roots. Suppose instead that its only repeated root $t$ is double, and all other roots are simple. The root $t$ is nonzero, since $P'(0)=c\ne0$, and $-t$ is not a root, since $P(t)=0$ and $P(-t)-P(t)=-2ct\ne0$. The locus preserving a double root near $t$ is a smooth hypersurface in the even coefficients. In fact the equations $P(t)=P'(t)=0$ can be solved for the constant coefficient and $t$ by the implicit function theorem, whose determinant in these two variables is $P''(t)\ne0$. The other roots stay simple and real near their original values. The multiplicity and the positions of the duplicated root in the sorted list stay fixed.
+
+A tangent polynomial $U$ in this family is any even polynomial of degree at most $k-2$ with $U(t)=0$. Along it a simple root $s$ moves with derivative $-U(s)/P'(s)$. The double root moves with derivative $-U'(t)/P''(t)$. Take
+
+$$
+U_0(z)=z^2-t^2,\qquad U_1(z)=z^2(z^2-t^2).
+$$
+
+For a simple root the derivative for $U_0$ is nonzero, and the $U_1$ derivative is its product with $s^2$. For the double root the $U_0$ derivative is also nonzero, because $t\ne0$, and the $U_1$ derivative is its product with $t^2$.
+
+Choose a pair of opposite positions reaching the nonzero maximum absolute sum. If they refer to the same double root, the derivative of their sum along $U_0$ is nonzero. If their values are distinct, their derivatives along $U_0$ must cancel at a maximum, and those along $U_1$ must cancel as well. The proportionality just proved would force their squares to be equal, so their sum would be zero. Both possibilities contradict a positive maximum. This excludes the one-double-root stratum.
+
+#### The two cases for six widths
+
+For $k=6$ normalize shapes by scaling and reflection as convenient, and optimize the scale-invariant ratio $d_{\rm rec}/|e_5|^{1/5}$. Every maximizing shape is in one or both of the following strata.
+
+##### A root of multiplicity at least three
+
+The repeated root is nonzero, so assume it is $-1$ with multiplicity at least three. The other three roots have sum $3$ and sum of cubes $3$, from $e_1=e_3=0$. If their second elementary symmetric coefficient is $s$, Newton's identities give their product $3s-8$. Their root polynomial is $Q(z)=z^3-3z^2+sz-3s+8$. Writing $u=z-1$ and $b=s-3$, this is $u^3+bu-2b$. Its discriminant is $-4b^2(b+27)$. The case $b=0$ gives the reciprocal triple $1,1,1$ and $e_5=0$. The nonnegative discriminant thus requires $b\le-27$.
+
+For $b\le-27$, the remaining roots in sorted order satisfy $x\le-5$ and $3<y\le4\le z$. Indeed the cubic in $u$ is nonnegative at $-6$, positive at $2$, and nonpositive at $3$. For $b<-27$ the sign changes locate one root in each of $(-\infty,-6)$, $(2,3)$ and $(3,\infty)$. At $b=-27$ the cubic is $(u+6)(u-3)^2$. In the full list $x,-1,-1,-1,y,z$, opposite-pair sums are $3-y,y-1,-2$. Hence $d_{\rm rec}=(y-1)/2\le3/2$. The coefficient of the linear term of $(z+1)^3Q(z)$ is $24-8s=-8b$, so $|e_5|=-8b\ge216$. Both bounds attain equality exactly at $b=-27$, where $Q(z)=(z+5)(z-4)^2$.
+
+##### Two distinct repeated roots
+
+Write the double roots $a,b$ and the remaining two roots $r,s$. Set $u=a+b$ and $v=ab$. If $u=0$, then $a=-b$ and $r=-s$ by the sum constraint, which is reciprocal. Otherwise the sum and cubic constraints give $r+s=-2u$ and $rs=u^2+v$. The real-root condition for $r,s$ gives $v\le0$. Equality would put a double root at zero, impossible because the fixed nonzero linear coefficient is $-e_5$. Scale so $v=-1$ and reflect if necessary so $u>0$. The roots then are the double pair
+
+$$
+a=\frac{u+\sqrt{u^2+4}}2,\qquad b=\frac{u-\sqrt{u^2+4}}2
+$$
+
+and the two roots $-u-1$ and $1-u$. The polynomial $(z^2-uz-1)^2(z^2+2uz+u^2-1)$ has linear coefficient $2u^3$, so $|e_5|=2u^3$.
+
+For $u\le3/2$ the sorted list is $(-u-1,b,b,1-u,a,a)$. Its pair sums are $-1-b,u,1-a$. Since $u=a+b$, $a\ge1$ and $b\ge-1$, both $1+b$ and $a-1$ are at most $u$. Consequently the ratio equals $2^{-6/5}u^{2/5}$, which increases to the junction. For $u\ge3/2$ the list is $(-u-1,1-u,b,b,a,a)$. The pair sums are $-1-b,1-b,2b$. The largest absolute value is $1-b$. Here $b$ increases with $u$, so the ratio $(1-b)/(2(2u^3)^{1/5})$ decreases from the junction. This covers every ordering, since $1-u=b$ exactly at $u=3/2$ and the other order relations are fixed. At the junction $(a,b)=(2,-1/2)$, the list is one half of the triple-root extremizer. The strict monotonicity on both sides and the equality condition for $b$ in the cubic case give the complete equality classification. In the normalization $|e_5|=1$, the two sorted extremizers are $216^{-1/5}(-5,-1,-1,-1,4,4)$ and its reflection in sorted order. The common value is
+
+$$
+\mathcal B_6=\frac{3}{2\cdot216^{1/5}}.
+$$
