@@ -14223,6 +14223,110 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "cubic-ternary-norm-3x3-sandbox",
+      "code": "OMEGA//CUBIC-3X3",
+      "title": "二次度规与三次体范数实验台",
+      "title_en": "Quadratic Metric and Cubic Volume Norm Sandbox",
+      "summary": "比较 3x² = 1 的二次球面与 3x³ = 1 的费马三次壳，用割线寻找壳上的有理点，再对照 8b + 7 的模 8 三平方障碍与正有理三立方表示。计算 ℚ[x]/(3x³ − 1) 的域范数，观察标量轴禁闭模型与循环行列式 N₃ 在 (1, 0, 0) 的归一化海森零锥（谱为 +2、+1、−1），最后用容斥计数 ζ(s)³ 的三元双曲面格点，计算 3 × 3 × 3 三线性核。",
+      "summary_en": "Compare the quadratic sphere at 3x² = 1 with the Fermat cubic shell at 3x³ = 1, and use secants to find rational points on the shell. Explore the mod-8 three-square obstruction at 8b + 7, positive rational three-cube representations, and field norms and a scalar-axis confinement model in ℚ[x]/(3x³ − 1). Trace the null cone of the normalized Hessian of circulant N₃ at (1, 0, 0), with spectrum (+2, +1, −1), then count ζ(s)³ ternary hyperboloid lattice points by inclusion–exclusion and evaluate a 3 × 3 × 3 trilinear kernel.",
+      "path": "cubic-ternary-norm-3x3-sandbox/",
+      "thumbnail": "cubic-ternary-norm-3x3-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-08",
+      "chapter": 32,
+      "section": "32.10",
+      "presets": [
+        "dimension-degree-split-fermat-cubic-shell",
+        "legendre-mod8-gap-vs-rational-three-cubes",
+        "cubic-ring-r3-quark-triality-confinement",
+        "circulant-determinant-emergent-lorentz-cone",
+        "zeta-cubed-hyperboloid-and-trilinear-attention"
+      ],
+      "preset_titles": {
+        "dimension-degree-split-fermat-cubic-shell": {
+          "zh": "拆开 2x² = 1 的维数—阶数简并：二次球面对比三次费马体壳 x₁³ + x₂³ + x₃³ = 1",
+          "en": "Splitting 2x² = 1: quadratic sphere vs cubic Fermat shell x₁³ + x₂³ + x₃³ = 1"
+        },
+        "legendre-mod8-gap-vs-rational-three-cubes": {
+          "zh": "二次球面的 8b+7 有理绝壁与三次费马壳的正有理三立方全谱激活",
+          "en": "Quadratic 8b+7 rational obstruction vs positive rational three-cubes on x³ + y³ + z³ = N"
+        },
+        "cubic-ring-r3-quark-triality-confinement": {
+          "zh": "三次纯扩域 ℚ[x]/(3x³ − 1)：单夸克与双夸克禁闭对比介子 q q̄ = 1 与三色重子 3x³ = 1",
+          "en": "Cubic field ℚ[x]/(3x³ − 1): quark & diquark confinement vs meson q q̄ = 1 and RGB baryon 3x³ = 1"
+        },
+        "circulant-determinant-emergent-lorentz-cone": {
+          "zh": "循环三次行列式 N₃ = x₁³ + x₂³ + x₃³ − 3x₁x₂x₃：无手填负号涌现 (2, 1) 洛伦兹海森光锥",
+          "en": "Circulant cubic N₃ = x₁³ + x₂³ + x₃³ − 3x₁x₂x₃: emergent (2, 1) Lorentzian Hessian cone with no hand-inserted minus sign"
+        },
+        "zeta-cubed-hyperboloid-and-trilinear-attention": {
+          "zh": "临界线仍锁 Re(s) = 1/2，体积切分升入 X¹ᐟ³：狄利克雷三元双曲面与三线性三段论核",
+          "en": "Critical line stays at Re(s) = 1/2 while volume split moves to X¹ᐟ³: 3-fold Dirichlet hyperboloid & trilinear kernel"
+        }
+      },
+      "tags": [
+        "费马三次壳",
+        "有理三立方",
+        "三次扩域",
+        "海森光锥",
+        "三元双曲面"
+      ],
+      "tags_en": [
+        "Fermat cubic shell",
+        "Rational three-cubes",
+        "Cubic field",
+        "Hessian light cone",
+        "Ternary hyperboloid"
+      ],
+      "theory": [
+        {
+          "label": "§32.10 · 从 2x² = 1 到 3x² = 1 与 3x³ = 1：二次度规与三次体范数的分野",
+          "label_en": "32.10 - From 2x² = 1 to 3x² = 1 and 3x³ = 1: Quadratic Metric vs. Cubic Volume Norm",
+          "href": "../zh/ch32-s10-cubic-ternary-norm-3x3-confinement-and-lorentz-cone.html#sec-ch32-cubic-ternary-norm-3x3-confinement-and-lorentz-cone",
+          "href_en": "../en/ch32-s10-cubic-ternary-norm-3x3-confinement-and-lorentz-cone.html#sec-ch32-cubic-ternary-norm-3x3-confinement-and-lorentz-cone"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line"
+        },
+        {
+          "gid": "D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_formula"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.orbital_quadrupole"
+        },
+        {
+          "gid": "D5/S3/PrimeForms/SumTwoSquaresClassification.eq_sq_add_sq_iff_even_factorization"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/SU5SO10GrandUnification4D.su5_electric_charge_traceless"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/E6TrinificationUnification4D.freudenthalCubic_homogeneous_degree_3"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/E6TrinificationUnification4D.freudenthalCubic_z3_cyclic_invariant"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
