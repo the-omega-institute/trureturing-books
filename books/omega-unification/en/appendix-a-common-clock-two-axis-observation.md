@@ -176,6 +176,41 @@ Every rotation in a finite set of stages is a signed word in the original double
 
 When $p=1$ and $\lambda\le\theta^3$, the inequality gives $a\le C\lambda^{1/3}$, including when $a>\theta$ because then $a\le C\lambda/\theta^2$. At $\lambda\ge\theta^3$, the preceding continuum transfer gives $D_1\le C L(\sqrt\eta+\theta)\le2C L\sqrt\eta$. For matching lower bounds, a chord tent of height $Lr$ has difference under either rotation bounded by $L\min(r,\theta)$ and supported on area $O(r^2)$. Use $r$ a small multiple of $\lambda^{1/3}$ in the first regime and of $\sqrt\eta$ in the second. The same sharp order holds under the paired six-prime retained-zero preparation, whose density is uniformly bounded above and below at sufficiently large $T$ under the RH input. The maximum of two antipodal tents gives an even witness and cancels the leading odd prime correction.
 
+## Sharp mean-power bounds at very fine errors
+
+For fixed $1<p<\infty$, put $S=\log(1/\theta)$ and $\lambda=\varepsilon/L$. There is $A_p>0$ such that, uniformly for sufficiently small $\theta$ and $0<\lambda\le\exp[-A_p S\log(S+2)]$,
+$$
+D_p(\theta,\varepsilon,L)\asymp_p L\lambda^{p/(p+2)}.
+$$
+This is the same cap scale that gives the general lower bound. The upper bound uses a variable number of disjoint shifts at each stage of the preceding proof.
+
+The exact Spin recurrence has one more identity. If $Q_j=w_j+z_j$ and $R=\operatorname{Ad}P$, then
+$$
+z_{j+1}\cdot z_j=w_j(Rz_j-z_j)\cdot z_j
+=-w_j(1-\cos\theta)|(z_j)_\perp|^2.
+$$
+Dividing by $|z_j||z_{j+1}|$ and using the commutator norm formula bounds the absolute dot product of adjacent unit axes by $C\theta$. At a maximum point $x_0$, at least one of any two such axes has speed bounded below by an absolute constant. Start with the mobile original axis at index $j_1=1$. At each next stage select one of the next two indices with this speed lower bound. Thus $j_i\le2i-1$, the word length is at most $C4^i$, and $\Delta_i=\delta_{j_i}$ satisfies $c\theta^2\Delta_i\le\Delta_{i+1}\le C\theta\Delta_i$.
+
+Use $r=c_0a$ for the initial cap, where $a=\|f-\int f\|_\infty/L$. The preceding cap estimate gives $a<\theta$ throughout the stated fine range for small enough $\theta$. At stage $i$ allow any number $n_i+1$ of shifts from zero through $n_i\le N_\theta=\lfloor b_*/\theta\rfloor$, with fixed small $b_*>0$. The cumulative displacement from $x_0$ is at most $N_\theta\sum_i\Delta_i\le 2b_*$. The selected axes therefore retain their speed lower bound at all used centers. Within each family of shifts, circle geometry separates centers by at least $\sigma\Delta_i$. Across distinct parents the previous separation $\sigma\Delta_{i-1}$ loses at most $2N_\theta\Delta_i$. Choose $b_*$ small enough that at least half the previous separation remains, which exceeds $\sigma\Delta_i$. Stop at the last $K$ with $\Delta_K\ge4r/\sigma$. The intermediate shifted unions used in each telescoping estimate are disjoint. The lower bound on successive angle ratios and the stopping rule give $\log(1/r)\le C(K+1)S$.
+
+Let $G_i$ be the restricted $L^p$ norm divided by $L$ on the stage-$i$ union, for the nonnegative signed deviation used above. Put $h_i=G_i/\lambda$ and take
+$$
+n_i=\min\left\{N_\theta,\
+\left\lfloor\left(\frac{h_{i-1}}{C_0 4^i}\right)^{p/(p-1)}\right\rfloor\right\}.
+$$
+For large enough fixed $C_0$, the disjoint-shift loss $n_i^{1-1/p}\ell_i\varepsilon$ is at most half the preceding norm, so $h_i\ge \tfrac12(n_i+1)^{1/p}h_{i-1}$. Suppose $h_0$ exceeds a sufficiently large constant. Before the first stage with $n_i=N_\theta$, write $b=p/(p-1)$ and use $\log h_i\ge b\log h_{i-1}-C_p(i+1)$. The series $\sum_{i\ge1}(i+1)b^{-i}$ converges, so $\log h_i\ge c_p b^i$ before that stage. The constant in the assumption on $h_0$ also makes all those multipliers at least eight. Therefore the first stage with $n_i=N_\theta$ occurs by $I_\theta=O_p(\log(S+2))$ whenever $K\ge I_\theta$. Once reached, the same choice persists. Its multiplier is at least eight while $C_04^i$ grows by four at each step.
+
+The preceding cap bound gives $a\le C_p(\lambda\theta^{-1+1/p})^{p/(p+2)}$. The fine-error hypothesis with large enough $A_p$ and the stopping bound therefore give $K\ge2(I_\theta+\lceil 2p\rceil+2)$. On each of at least $K/2+\lceil 2p\rceil$ stages the multiplier is $\tfrac12(N_\theta+1)^{1/p}\ge\theta^{-1/(2p)}$ and at least eight. Reserve $\lceil 2p\rceil$ stages to supply $\theta^{-1}$ and use the remaining geometric growth to dominate $(K+1)^c$, where $c$ is the fixed word-covering exponent. Thus $G_K\ge c_p\theta^{-1}(K+1)^cG_0$. In the global estimate $G_K\le C(\lambda/\theta)B$, split $\theta/\lambda=(\theta/G_0)h_0$. From $G_0\gtrsim_p r^{1+2/p}$ and the stopping estimate, $B\lesssim_p(K+1)^c(1+\log h_0)^c$. It follows that $h_0\lesssim_p(1+\log h_0)^c$, hence $h_0$ is bounded. Since $G_0\asymp_p a^{1+2/p}$, this proves the upper bound. A chord tent of radius a small constant times $\lambda^{p/(p+2)}$ gives the lower bound, by height times cap area in its discrepancy power. The uniformly bounded retained-zero density transfers the result under the RH input, with a fixed slack in $A_p$.
+
+### The loss at intermediate fine precision
+
+The independent sshx audit gives a finer estimate before the very-fine range. Set $\alpha=p/(p+2)$, $H=\log(1/\lambda)$ and $b=p/(p-1)$. For each $0<\kappa<(\alpha/2)\log b$ and $0<\lambda\le\theta^3$,
+$$
+D_p/L\lesssim_{p,\kappa}\lambda^\alpha
+     \exp\!\bigl[C_{p,\kappa}S\exp(-\kappa H/S)\bigr].
+$$
+It suffices to consider $3S\le H\le A_p S\log(S+2)$ by the preceding sharp bound. In this range the Haar estimate gives $\log h_i\le2S$ for every stage. Once the number of copies reaches its maximum, each step increases $h_i$ by at least $\theta^{-1/(2p)}$ and $h_i\ge1$ under the large-$h_0$ hypothesis. Thus at most $\lceil4p\rceil$ saturated stages can occur. Applying the unsaturated recurrence to the first $\max(0,K-\lceil4p\rceil-1)$ stages gives $\log h_0\le C_p+C_p S b^{-K}$. The stopping inequality in its explicit form is $\log(1/r)\le S+2K(S+\log(1/c_1))+C$, from $j_{K+1}\le2K+1$ and $\delta_{j+1}\ge c_1\theta\delta_j$. The preceding cap estimate also gives $\log(1/r)\ge\alpha H-(p-1)S/(p+2)-C_p$. These bounds imply $b^{-K}\lesssim_{p,\kappa}\exp(-\kappa H/S)$. Using $a\lesssim_p(\lambda h_0)^\alpha$ proves the claim. As $H/S\to\infty$, the multiplicative loss relative to the pure cap scale is at most $\theta^{-o(1)}$. Fixed upper and lower density bounds transfer the estimate with altered constants.
+
 ## Retained-zero preparation and finite paired readouts
 
 Partition the unit tangent sphere into eight equal height bands and eight equal azimuth sectors, each of normalized area $1/64$. Label the cells so address complement is antipodal reflection. Use the six-prime retained-zero law to select a cell and sample an independent uniform direction within it. Paired readouts use the same direction for the neutral and active settings. This conditional direction preparation is part of the observation model. [Static six-prime address law](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)
