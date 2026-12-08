@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1aa46bee8e1fd12f0a9b796d7ccb6e423f88202d",
-  "pinned_at": "2026-12-08T13:07:36Z",
+  "commit": "6c7958c1a9364a81a5d84f1ec67bd3484a2915ea",
+  "pinned_at": "2026-12-08T13:30:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -30232,6 +30232,19 @@
       "line": 217,
       "signature": "theorem projection_probability_flow (H P : Matrix n n ℂ) (rho : DensityState n) (hH : H.IsHermitian) (hP : IsStarProjection P) : (∀ t : ℝ, (projectionProbability H rho P t : ℂ) = bornProbability (evolvedDensity H rho t) P) ∧ (∀ t : ℝ, HasDerivAt (projectionProbability H rho P) (Complex.re (Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H)))) t ∧ ((Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H))).re : ℂ) = Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H))) ∧ (H * P - P * H = 0 → ∀ t : ℝ, projectionProbability H rho P t = projectionProbabili"
     },
+    "D5/S3/Quantum/Dynamics/PulseControl/VirtualZCorrection.virtualZ_correction": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/VirtualZCorrection",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.VirtualZCorrection.virtualZ_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:702d1acf43f0193788cea1bc650907940932d3fc751a2a90de2014ebf0ebbb20",
+      "line": 388,
+      "signature": "theorem virtualZ_correction {u v : ℍ[ℝ]} (hu : normSq u.im = 1) (hv : normSq v.im = 1) (huK : u.imK = 0) (hvK : v.imK = 0) (α β : ℝ) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Dynamics/TribonacciOpenPathGap.gap_tendsto_zero": {
       "module": "D5/S3/Quantum/Dynamics/TribonacciOpenPathGap",
       "name": "D5.S3.Quantum.Dynamics.TribonacciOpenPathGap.gap_tendsto_zero",
@@ -38015,6 +38028,19 @@
       "statement_id": "sha256:6ef01c8425d34312ad250663f615f7ce5f3af062d6df1b16c7889e7ef5e77fc1",
       "line": 36,
       "signature": "theorem fourth_moment_correction {d : ℕ} (μ : Measure (Fin d → ℝ)) [IsProbabilityMeasure μ] (hsphere : ∀ᵐ x ∂μ, (∑ k, (x k) ^ 2) = 1) (hperm : ∀ σ : Equiv.Perm (Fin d), μ.map (fun (x : Fin d → ℝ) k => x (σ k)) = μ) (hflip : ∀ k : Fin d, μ.map (fun (x : Fin d → ℝ) l => if l = k then -x l else x l) = μ) (i j : Fin d) (hij : i ≠ j) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.sharp_closed_tail": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.sharp_closed_tail",
+      "kind": "theorem",
+      "statement_id": "sha256:2d45456b488b5c7e73bc26fdf98dc7a81d0eff4ae42987f5e8e03dbd182d52c4",
+      "line": 763,
+      "signature": "theorem sharp_closed_tail {d : ℕ} (i : Fin d) {t : ℝ} (ht : 0 < t) (ht₁ : t ≤ 1) (c : ℝ) : (∀ μ : Measure (Fin d → ℝ), SphereLaw μ → (d : ℝ)*(∫ x, (x i)^4 ∂μ) = c → c ∈ Icc (1/(d : ℝ)) 1) ∧ (c ∈ Icc (1/(d : ℝ)) 1 → ∃ r, Boundary d t c r) ∧ ∀ r, Boundary d t c r → (∀ μ : Measure (Fin d → ℝ), SphereLaw μ → (d : ℝ)*(∫ x, (x i)^4 ∂μ) = c → tail μ i t ≤ r/(d : ℝ)) ∧ (∃ (a b : Fin d → ℝ) (w : ℝ), (∑ j, (a j)^2) = 1 ∧ (∑ j, (b j)^2) = 1 ∧ w ∈ Icc (0 : ℝ) 1 ∧ let μ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
