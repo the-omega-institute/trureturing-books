@@ -369,6 +369,98 @@ $$
 
 Rouché's theorem gives exactly one zero in $Q$ counted with multiplicity, so it is simple. Translating back gives $|\operatorname{Re}z-\pi q|<h/3$ and $h<\operatorname{Im}z<2h$. Taking $q=Q_\alpha(h/400)$ proves the desired upper bound. The vertical estimate confines all nonreal zeros to $|\operatorname{Im}z|<3h$; the witness then bounds the real coordinate needed for minimization to a compact rectangle. Since $f_\tau(0)=1+c>0$, its zeros are isolated and only finitely many lie in that rectangle. This proves that the minimum exists. Divergence of the return function also gives $R_\alpha(\tau)\to\infty$.
 
+**Two parity exponents give the full logarithmic law.** For integer pairs $(p,q)$, let $\mathcal P_{\mathrm{opp}}$ consist of those with $q\ge1$ and $p+q$ odd, and let $\mathcal P_{\mathrm{oo}}$ consist of those with $p,q$ both odd and $q\ge1$. For $c\in\{\mathrm{opp},\mathrm{oo}\}$ define the extended real number
+
+$$
+w_c(\alpha)=\sup\{v\ge0:\ \forall N\ge1\ \exists(p,q)\in\mathcal P_c,\
+ q>N,\ 0<|\alpha q-p|<q^{-v}\}.
+$$
+
+Reduced fractions are not required. Both exponents are at least one. The phase sandwich gives exactly
+
+$$
+\begin{aligned}
+\liminf_{\tau\downarrow0}\frac{\log R_\alpha(\tau)}{\log(1/\tau)}
+ &=\frac1{2w_{\mathrm{opp}}(\alpha)},\\
+\limsup_{\tau\downarrow0}\frac{\log R_\alpha(\tau)}{\log(1/\tau)}
+ &=\frac{w_{\mathrm{oo}}(\alpha)}2.
+\end{aligned}
+$$
+
+The conventions are $1/\infty=0$ and $\infty/2=\infty$. Here is the complete manual argument for this model statement.
+
+Write $\alpha=[0;a_1,a_2,\ldots]$, define its convergents by $(P_{-1},Q_{-1})=(1,0)$, $(P_0,Q_0)=(0,1)$ and the continued-fraction recurrence, and put $e_n=|\alpha Q_n-P_n|$. The recurrence and complete quotient $A_{n+1}=[a_{n+1};a_{n+2},\ldots]>a_{n+1}$ give, for $n\ge1$,
+
+$$
+\begin{aligned}
+P_{n+1}&=a_{n+1}P_n+P_{n-1},\\
+Q_{n+1}&=a_{n+1}Q_n+Q_{n-1},\\
+P_nQ_{n-1}-P_{n-1}Q_n&=(-1)^{n-1},\\
+\alpha&=\frac{P_nA_{n+1}+P_{n-1}}{Q_nA_{n+1}+Q_{n-1}},\\
+e_n&=\frac1{Q_nA_{n+1}+Q_{n-1}}<\frac1{Q_{n+1}},\\
+e_{n-1}&=A_{n+1}e_n,\qquad
+ e_{n-1}Q_n+e_nQ_{n-1}=1.
+\end{aligned}
+$$
+
+Induction gives the determinant identity; substituting the continued-fraction tail gives the expression for $\alpha$, and subtraction using the determinant yields the error identities. Signed errors alternate. Apart from $Q_0=Q_1=1$, denominators increase strictly and tend to infinity, so $e_n$ decreases strictly to zero. The determinant is nonzero modulo two. Consecutive vectors therefore cannot both be odd/odd; if both have opposite parity, their modulo-two vectors differ. There are consequently infinitely many opposite-parity convergents, giving $w_{\mathrm{opp}}\ge1$. Infinitely many odd/odd convergents similarly give $w_{\mathrm{oo}}\ge1$. Otherwise, for every sufficiently large $n$, the sum of consecutive convergents $(P,Q)=(P_n+P_{n+1},Q_n+Q_{n+1})$ is odd/odd and satisfies
+
+$$
+|\alpha Q-P|=|e_n-e_{n+1}|<\frac1{Q_{n+1}}<\frac2Q.
+$$
+
+For every $v<1$, eventually $2/Q<Q^{-v}$, again proving $w_{\mathrm{oo}}\ge1$. This does not assert that these sums have error less than $1/Q$.
+
+First consider the lower limit for fast returns. If $w_{\mathrm{opp}}<\infty$, then for every $v>w_{\mathrm{opp}}$ all opposite-parity pairs with sufficiently large denominators have $|\alpha q-p|\ge q^{-v}$. Since $Q_\alpha(\varepsilon)\to\infty$, its minimizing return eventually satisfies $Q_\alpha(\varepsilon)^{-v}\le\varepsilon$, making the lower logarithmic limit at least $1/v$. Conversely, for every $0<v<w_{\mathrm{opp}}$, there are opposite-parity denominators $q_j\to\infty$ with $d_j=|\alpha q_j-p_j|<q_j^{-v}$. Then $d_j\to0$ and $Q_\alpha(d_j)\le q_j$, making the lower logarithmic limit at most $1/v$. The approximation property is downward closed in $v$; letting $v$ approach the respective supremum gives
+
+$$
+\liminf_{\varepsilon\downarrow0}
+ \frac{\log Q_\alpha(\varepsilon)}{\log(1/\varepsilon)}
+ =\frac1{w_{\mathrm{opp}}(\alpha)}.
+$$
+
+If $w_{\mathrm{opp}}=\infty$, the latter argument applies to every finite $v>0$, and eventual nonnegativity of the ratio gives zero.
+
+Delayed returns come from the other parity class. Take any odd $P,Q$ with $Q>0$, and put $d=|\alpha Q-P|>0$. For every opposite-parity return $(p,q)$, the integer $Pq-pQ$ is odd and nonzero. If its error is at most $1/(2Q)$, then
+
+$$
+1\le|Pq-pQ|\le qd+Q|\alpha q-p|\le qd+\frac12,
+\qquad
+Q_\alpha\!\left(\frac1{2Q}\right)\ge\frac1{2d}.
+$$
+
+For every $0<v<w_{\mathrm{oo}}$, choose odd/odd approximants with unbounded denominators and $d<Q^{-v}$. At $\varepsilon=1/(2Q)$, the logarithmic ratio is at least $(v\log Q-\log2)/(\log Q+\log2)$. Its upper limit is therefore at least $w_{\mathrm{oo}}$, including the infinite case.
+
+A bound for every sufficiently small tolerance is still needed. Suppose $w_{\mathrm{oo}}<\infty$ and choose $v>w_{\mathrm{oo}}\ge1$. Every odd/odd pair of sufficiently large denominator has error at least $Q^{-v}$. For small $\varepsilon>0$, choose the first convergent with $e_n\le\varepsilon<e_{n-1}$. The identity above gives $Q_n<1/e_{n-1}<1/\varepsilon$. If $(P_n,Q_n)$ has opposite parity, it is an admissible return. If it is odd/odd, the next convergent has opposite parity and $e_{n+1}<e_n\le\varepsilon$. The two cases respectively give
+
+$$
+\begin{aligned}
+Q_\alpha(\varepsilon)&\le Q_n<\varepsilon^{-1}
+ \le\varepsilon^{-v},\\
+Q_\alpha(\varepsilon)&\le Q_{n+1}<e_n^{-1}
+ \le Q_n^v<\varepsilon^{-v}.
+\end{aligned}
+$$
+
+This covers every sufficiently small tolerance. Letting $v\downarrow w_{\mathrm{oo}}$ makes the upper logarithmic return limit exactly $w_{\mathrm{oo}}$. Treating an odd/odd convergent as an admissible return would incorrectly erase the delays.
+
+Finally, the phase sandwich and divergence of the return function give, for sufficiently small $h$,
+
+$$
+\frac\pi2Q_\alpha(2h)<R_\alpha(h^2)
+ <4Q_\alpha(h/400).
+$$
+
+Multiplying the tolerance or function value by a fixed positive constant leaves both limits relative to $\log(1/h)$ unchanged: $\log(1/(ch))/\log(1/h)\to1$, and fixed additive constants divided by $\log(1/h)$ vanish. This also applies to a zero lower limit or infinite upper limit. Using $\log(1/h^2)=2\log(1/h)$ now proves both stated heat-escape formulas.
+
+The ordinary irrationality exponent $\mu(\alpha)$, defined using $|\alpha-p/q|<q^{-\mu}$, satisfies
+
+$$
+\mu(\alpha)=1+\max\{w_{\mathrm{opp}}(\alpha),w_{\mathrm{oo}}(\alpha)\}.
+$$
+
+Indeed, reducing a fraction in either parity class removes only an odd common factor, preserves its class and improves any fixed positive-exponent approximation bound. Conversely, ordinary approximants can first be reduced; errors tending to zero cannot come from finitely many reduced fractions of bounded denominator. Every reduced pair has at least one odd entry and belongs to one of the two classes. At each exponent, at least one class contains infinitely many of the approximants. Multiplying the error by $q$ proves the equality. In particular $\mu=2$ forces both parity exponents to be one and the full logarithmic heat-escape limit to be $1/2$. It supplies no pair of fixed positive comparison constants valid at every small time. The earlier Pell argument gives the stronger uniform constant bounds.
+
 **One fixed computable counterexample.** Define
 
 $$
@@ -473,47 +565,19 @@ R_{\alpha_\dagger}(\tau)>\frac\pi{24h}-\pi h
  >\frac\pi{32h},\qquad h^2=\tau\le\frac1{100}<\frac1{96}.
 $$
 
-**Two sequences of times.** For even $n\ge4$, set $u_n=(400/q_n)^2$. Since $q_4=4805>4000$, we have $0<u_n<1/100$. At this index the numerator and denominator have opposite parity, and
+**Reading both examples through the general law.** The uniform opposite-parity lower bound excludes every opposite-parity exponent greater than one. Together with the general lower bound, it gives $w_{\mathrm{opp}}(\alpha_\dagger)=1$. The odd-index error bound gives $w_{\mathrm{oo}}(\alpha_\dagger)=\infty$. The two general formulas now yield the stated lower limit $1/2$ and infinite upper limit. The latter also excludes every eventual power-law upper bound $C\tau^{-M}$ with $C,M>0$, since such a bound would force the upper logarithmic limit to be at most $M$. The earlier $\pi/32$ lower bound at every small time remains a separate, stronger conclusion. For $\alpha_*$, the opposite-parity truncation errors give $w_{\mathrm{opp}}(\alpha_*)=\infty$, hence lower limit zero; its upper limit is not specified here.
+
+Explicit witness times are available as well. For even $n\ge4$, set $u_n=(400/q_n)^2$. Then $0<u_n<1/100$, and the opposite-parity convergent has error less than $1/q_n=\sqrt{u_n}/400$; the phase sandwich gives the first bound below. For odd $n\ge3$, set $v_n=1/(64q_n^2)$. If an opposite-parity return has error at most $1/(4q_n)=2\sqrt{v_n}$, the odd determinant gives $1<1/4+q/q_{n+1}$, hence $Q_{\alpha_\dagger}(2\sqrt{v_n})>3q_{n+1}/4$. The phase sandwich and $q_{n+1}>2q_n^{n+1}$ then give
 
 $$
-|\alpha_\dagger q_n-p_n|<\frac1{q_{n+1}}<\frac1{q_n}
- =\frac{\sqrt{u_n}}{400}.
-$$
-
-The upper half of the phase sandwich gives
-
-$$
-R_{\alpha_\dagger}(u_n)<\pi q_n+\frac{\sqrt{u_n}}3
- <\frac{401\pi}{\sqrt{u_n}}.
-$$
-
-Combining this with the lower bound at every time and taking logarithms proves the lower limit $1/2$.
-
-For odd $n\ge3$, set $v_n=1/(64q_n^2)$. If an opposite-parity pair with integer $p$ and positive integer $q$ satisfies $|\alpha_\dagger q-p|\le1/(4q_n)=2\sqrt{v_n}$, the same odd integer determinant satisfies
-
-$$
-1\le|p_nq-pq_n|
- \le q_n|\alpha_\dagger q-p|
-   +q_nq\left|\alpha_\dagger-\frac{p_n}{q_n}\right|
- <\frac14+\frac q{q_{n+1}}.
-$$
-
-Thus $Q_{\alpha_\dagger}(2\sqrt{v_n})>3q_{n+1}/4$. The lower half of the phase sandwich and the large partial quotients give
-
-$$
-R_{\alpha_\dagger}(v_n)>
- \frac{3\pi q_{n+1}}4-\frac\pi{8q_n}
+\begin{aligned}
+R_{\alpha_\dagger}(u_n)&<\frac{401\pi}{\sqrt{u_n}},\\
+R_{\alpha_\dagger}(v_n)&>\frac{3\pi q_{n+1}}4-\frac\pi{8q_n}
  >\pi q_n^{n+1}.
+\end{aligned}
 $$
 
-Both time sequences tend to zero. For every fixed $M>0$,
-
-$$
-R_{\alpha_\dagger}(v_n)v_n^M
- >\pi64^{-M}q_n^{n+1-2M}\longrightarrow\infty.
-$$
-
-Hence no upper bound $C\tau^{-M}$ with $C,M>0$ holds eventually. Dividing the logarithm of the preceding lower bound for $R_{\alpha_\dagger}(v_n)$ by $\log(1/v_n)=\log64+2\log q_n$ also directly proves that the logarithmic ratio has upper limit infinity. For $\alpha_*$, we already proved $R_{\alpha_*}(\tau)\to\infty$, making its logarithmic ratio eventually nonnegative. The fact that $R_{\alpha_*}(\tau_n)\tau_n^\varepsilon\to0$ for every $\varepsilon>0$ forces its lower limit to be zero. This completes the comparison.
+Both sequences tend to zero. For each fixed $M>0$, along odd indices we therefore have $R_{\alpha_\dagger}(v_n)v_n^M>\pi64^{-M}q_n^{n+1-2M}\to\infty$. These explicit times and constants retain more information than the logarithmic limits alone.
 
 The quadratic-irrational model's escape exponent requires additional arithmetic input. Even with the same ordinary irrationality exponent, parity restrictions on phase returns can change the answer. We now return to the actual $H_t$: neither these two-atom models nor any of their escape rates have been shown to apply to its arithmetic kernel.
 

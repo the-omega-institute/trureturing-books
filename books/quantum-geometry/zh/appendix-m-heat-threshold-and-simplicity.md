@@ -369,6 +369,98 @@ $$
 
 Rouché 定理给出 $Q$ 内恰好一个按重数计的零点，故它单重。平移后得到 $|\operatorname{Re}z-\pi q|<h/3$ 与 $h<\operatorname{Im}z<2h$。取 $q=Q_\alpha(h/400)$ 即得所需上界。竖直界把所有非实零点限制在 $|\operatorname{Im}z|<3h$；再用此见证限制实部，只须在一个紧矩形内取最小值。由于 $f_\tau(0)=1+c>0$，整函数的零点孤立，矩形内只有有限个零点。这就证明最小值存在。回返的发散性同时给出 $R_\alpha(\tau)\to\infty$。
 
+**两个奇偶逼近指数给出完整对数律。** 对整数对 $(p,q)$，令 $\mathcal P_{\mathrm{opp}}$ 表示 $q\ge1$ 且 $p+q$ 为奇数的类，$\mathcal P_{\mathrm{oo}}$ 表示 $p,q$ 都为奇数且 $q\ge1$ 的类。对 $c\in\{\mathrm{opp},\mathrm{oo}\}$ 定义扩展实数
+
+$$
+w_c(\alpha)=\sup\{v\ge0:\ \forall N\ge1\ \exists(p,q)\in\mathcal P_c,\
+ q>N,\ 0<|\alpha q-p|<q^{-v}\}.
+$$
+
+这里不要求分数既约。两个指数均至少为一。相位夹逼恰好给出
+
+$$
+\begin{aligned}
+\liminf_{\tau\downarrow0}\frac{\log R_\alpha(\tau)}{\log(1/\tau)}
+ &=\frac1{2w_{\mathrm{opp}}(\alpha)},\\
+\limsup_{\tau\downarrow0}\frac{\log R_\alpha(\tau)}{\log(1/\tau)}
+ &=\frac{w_{\mathrm{oo}}(\alpha)}2.
+\end{aligned}
+$$
+
+约定 $1/\infty=0$、$\infty/2=\infty$。下面给出这一模型结论的完整手工论证。
+
+写 $\alpha=[0;a_1,a_2,\ldots]$，用 $(P_{-1},Q_{-1})=(1,0)$、$(P_0,Q_0)=(0,1)$ 和连分数递推定义收敛子，记 $e_n=|\alpha Q_n-P_n|$。递推与完整商 $A_{n+1}=[a_{n+1};a_{n+2},\ldots]>a_{n+1}$ 给出（$n\ge1$）
+
+$$
+\begin{aligned}
+P_{n+1}&=a_{n+1}P_n+P_{n-1},\\
+Q_{n+1}&=a_{n+1}Q_n+Q_{n-1},\\
+P_nQ_{n-1}-P_{n-1}Q_n&=(-1)^{n-1},\\
+\alpha&=\frac{P_nA_{n+1}+P_{n-1}}{Q_nA_{n+1}+Q_{n-1}},\\
+e_n&=\frac1{Q_nA_{n+1}+Q_{n-1}}<\frac1{Q_{n+1}},\\
+e_{n-1}&=A_{n+1}e_n,\qquad
+ e_{n-1}Q_n+e_nQ_{n-1}=1.
+\end{aligned}
+$$
+
+行列式恒等式由递推归纳，$\alpha$ 的表达式由连分数尾部代入，误差恒等式由两者相减得到；有符号误差交替。除最初 $Q_0=Q_1=1$ 外，分母严格增加并趋于无穷，因此 $e_n$ 严格下降至零。行列式模二非零，故相邻向量不可能都为奇／奇；若两者都为异奇偶，则它们的模二向量不同。于是有无穷多个异奇偶收敛子，给出 $w_{\mathrm{opp}}\ge1$。若奇／奇收敛子无穷多，同理有 $w_{\mathrm{oo}}\ge1$；否则，对充分大的 $n$，相邻收敛子之和 $(P,Q)=(P_n+P_{n+1},Q_n+Q_{n+1})$ 为奇／奇，且
+
+$$
+|\alpha Q-P|=|e_n-e_{n+1}|<\frac1{Q_{n+1}}<\frac2Q.
+$$
+
+对每个 $v<1$，最终 $2/Q<Q^{-v}$，也就得到 $w_{\mathrm{oo}}\ge1$；这并未声称这些和满足误差小于 $1/Q$。
+
+先求快速回归的下极限。若 $w_{\mathrm{opp}}<\infty$，对任意 $v>w_{\mathrm{opp}}$，充分大分母的每个异奇偶对均有 $|\alpha q-p|\ge q^{-v}$。因 $Q_\alpha(\varepsilon)\to\infty$，其最小回归最终满足 $Q_\alpha(\varepsilon)^{-v}\le\varepsilon$，故对数比值下极限至少为 $1/v$。反向，对每个 $0<v<w_{\mathrm{opp}}$，有趋于无穷的异奇偶分母 $q_j$，使 $d_j=|\alpha q_j-p_j|<q_j^{-v}$。于是 $d_j\to0$、$Q_\alpha(d_j)\le q_j$，给出对数比值下极限至多为 $1/v$。利用逼近性质对 $v$ 的向下封闭性，再令 $v$ 趋于相应上确界，得到
+
+$$
+\liminf_{\varepsilon\downarrow0}
+ \frac{\log Q_\alpha(\varepsilon)}{\log(1/\varepsilon)}
+ =\frac1{w_{\mathrm{opp}}(\alpha)}.
+$$
+
+若 $w_{\mathrm{opp}}=\infty$，后半论证适用于任意有限 $v>0$，结合比值最终非负即得零。
+
+延迟回归来自另一奇偶类。取任意奇数 $P,Q$，其中 $Q>0$，记 $d=|\alpha Q-P|>0$。对每个异奇偶回归 $(p,q)$，$Pq-pQ$ 是非零奇整数。若其误差至多 $1/(2Q)$，则
+
+$$
+1\le|Pq-pQ|\le qd+Q|\alpha q-p|\le qd+\frac12,
+\qquad
+Q_\alpha\!\left(\frac1{2Q}\right)\ge\frac1{2d}.
+$$
+
+对每个 $0<v<w_{\mathrm{oo}}$，取无界分母的奇／奇逼近 $d<Q^{-v}$，在 $\varepsilon=1/(2Q)$ 上得到对数比值下界 $(v\log Q-\log2)/(\log Q+\log2)$。故回归比值的上极限至少为 $w_{\mathrm{oo}}$，包括无穷情形。
+
+还需控制每个充分小容限。设 $w_{\mathrm{oo}}<\infty$，取 $v>w_{\mathrm{oo}}\ge1$。充分大分母的每个奇／奇对均有误差至少 $Q^{-v}$。对小 $\varepsilon>0$，选首个满足 $e_n\le\varepsilon<e_{n-1}$ 的收敛子。恒等式给出 $Q_n<1/e_{n-1}<1/\varepsilon$。若 $(P_n,Q_n)$ 为异奇偶，它本身就是合格回归；若为奇／奇，则下一收敛子必为异奇偶，且 $e_{n+1}<e_n\le\varepsilon$。因此这两个情形分别给出
+
+$$
+\begin{aligned}
+Q_\alpha(\varepsilon)&\le Q_n<\varepsilon^{-1}
+ \le\varepsilon^{-v},\\
+Q_\alpha(\varepsilon)&\le Q_{n+1}<e_n^{-1}
+ \le Q_n^v<\varepsilon^{-v}.
+\end{aligned}
+$$
+
+这覆盖全部充分小容限。令 $v\downarrow w_{\mathrm{oo}}$，回归比值上极限便恰为 $w_{\mathrm{oo}}$。把奇／奇收敛子误当作合格回归，会错误地抹去上述延迟。
+
+最后，从相位夹逼与回归发散性，对充分小 $h$ 有
+
+$$
+\frac\pi2Q_\alpha(2h)<R_\alpha(h^2)
+ <4Q_\alpha(h/400).
+$$
+
+把容限或函数值乘固定正常数，不改变相对于 $\log(1/h)$ 的上下极限：$\log(1/(ch))/\log(1/h)\to1$，而固定加法常数除以 $\log(1/h)$ 趋零。这同样适用于零下极限与无穷上极限。再用 $\log(1/h^2)=2\log(1/h)$，即得两条所述热逃逸公式。
+
+普通无理性指数 $\mu(\alpha)$ 用 $|\alpha-p/q|<q^{-\mu}$ 定义，满足
+
+$$
+\mu(\alpha)=1+\max\{w_{\mathrm{opp}}(\alpha),w_{\mathrm{oo}}(\alpha)\}.
+$$
+
+事实上，两奇偶类中的约分只除去奇公因子，保留其类别并改善固定正指数的逼近界。反过来，普通逼近可先约分；趋零误差不可能只来自有限个有界分母的既约分数。每个既约对至少一项为奇数，故属于上述两类之一；对每个指数，无穷多个逼近中至少一类无穷多。再将误差乘以 $q$，便得到等式。特别地，$\mu=2$ 强制两个奇偶指数均为一，热逃逸的完整对数极限为 $1/2$；它并不提供处处成立的两个固定正比较常数。前面的 Pell 证明给出的是更强的统一常数界。
+
 **一个固定的可计算反例。** 令
 
 $$
@@ -473,47 +565,19 @@ R_{\alpha_\dagger}(\tau)>\frac\pi{24h}-\pi h
  >\frac\pi{32h},\qquad h^2=\tau\le\frac1{100}<\frac1{96}.
 $$
 
-**两个时间子列。** 对偶数 $n\ge4$，令 $u_n=(400/q_n)^2$。因 $q_4=4805>4000$，有 $0<u_n<1/100$；该下标的分子、分母异奇偶，且
+**用通用律读出两个例子。** 统一异奇偶下界排除了所有大于一的异奇偶指数；结合通用下界，得 $w_{\mathrm{opp}}(\alpha_\dagger)=1$。奇数下标的误差界则给出 $w_{\mathrm{oo}}(\alpha_\dagger)=\infty$。两条通用公式立即给出所述下极限 $1/2$ 与上极限无穷大；后者还排除每个最终成立的幂次上界 $C\tau^{-M}$（$C,M>0$），因为这种界会迫使对数比值上极限至多为 $M$。前面对全部小时间成立的 $\pi/32$ 下界仍是另外保留的更强结论。对 $\alpha_*$，异奇偶截断的误差给出 $w_{\mathrm{opp}}(\alpha_*)=\infty$，因此下极限为零；这里未指定它的上极限。
+
+还可保留明确的见证时间。对偶数 $n\ge4$ 令 $u_n=(400/q_n)^2$；有 $0<u_n<1/100$，异奇偶收敛子满足误差小于 $1/q_n=\sqrt{u_n}/400$，相位夹逼给出第一条界。对奇数 $n\ge3$ 令 $v_n=1/(64q_n^2)$。若异奇偶回归误差至多 $1/(4q_n)=2\sqrt{v_n}$，奇行列式给出 $1<1/4+q/q_{n+1}$，故 $Q_{\alpha_\dagger}(2\sqrt{v_n})>3q_{n+1}/4$。再用相位夹逼与 $q_{n+1}>2q_n^{n+1}$，得到
 
 $$
-|\alpha_\dagger q_n-p_n|<\frac1{q_{n+1}}<\frac1{q_n}
- =\frac{\sqrt{u_n}}{400}.
-$$
-
-由相位夹逼的上半部，
-
-$$
-R_{\alpha_\dagger}(u_n)<\pi q_n+\frac{\sqrt{u_n}}3
- <\frac{401\pi}{\sqrt{u_n}}.
-$$
-
-结合全时间下界并取对数，得到所述下极限 $1/2$。
-
-对奇数 $n\ge3$，令 $v_n=1/(64q_n^2)$。若整数 $p$ 与正整数 $q$ 构成的异奇偶对满足 $|\alpha_\dagger q-p|\le1/(4q_n)=2\sqrt{v_n}$，同一奇整数行列式满足
-
-$$
-1\le|p_nq-pq_n|
- \le q_n|\alpha_\dagger q-p|
-   +q_nq\left|\alpha_\dagger-\frac{p_n}{q_n}\right|
- <\frac14+\frac q{q_{n+1}}.
-$$
-
-因此 $Q_{\alpha_\dagger}(2\sqrt{v_n})>3q_{n+1}/4$。相位夹逼的下半部与大部分商给出
-
-$$
-R_{\alpha_\dagger}(v_n)>
- \frac{3\pi q_{n+1}}4-\frac\pi{8q_n}
+\begin{aligned}
+R_{\alpha_\dagger}(u_n)&<\frac{401\pi}{\sqrt{u_n}},\\
+R_{\alpha_\dagger}(v_n)&>\frac{3\pi q_{n+1}}4-\frac\pi{8q_n}
  >\pi q_n^{n+1}.
+\end{aligned}
 $$
 
-这两个子列均趋零。对每个固定 $M>0$，
-
-$$
-R_{\alpha_\dagger}(v_n)v_n^M
- >\pi64^{-M}q_n^{n+1-2M}\longrightarrow\infty.
-$$
-
-故不存在最终成立的幂次上界 $C\tau^{-M}$（$C,M>0$）。将前一式的对数除以 $\log(1/v_n)=\log64+2\log q_n$，也直接得到对数比值的上极限为无穷大。对 $\alpha_*$，前面已证 $R_{\alpha_*}(\tau)\to\infty$，故该对数比值最终非负；而对每个 $\varepsilon>0$ 都有 $R_{\alpha_*}(\tau_n)\tau_n^\varepsilon\to0$，迫使下极限为零。比较至此完整。
+两个子列均趋零；因而对每个固定 $M>0$，沿奇数下标有 $R_{\alpha_\dagger}(v_n)v_n^M>\pi64^{-M}q_n^{n+1-2M}\to\infty$。这些明确时间与常数比单独的对数极限携带更多信息。
 
 二次无理数模型的逃逸指数需要额外的算术输入；即使普通无理性指数相同，相位回归的奇偶限制仍会改变答案。下面转回实际 $H_t$：这里的两原子模型及其任何逃逸速率均未被证明适用于算术核。
 
