@@ -779,6 +779,21 @@
       "tools/tbook/viz.py",
       "@lean-links"
     ],
+    "cubic-ternary-norm-3x3-sandbox.test.mjs": [
+      "books/quantum-geometry/en/ch32-s10-cubic-ternary-norm-3x3-confinement-and-lorentz-cone.md",
+      "theme/viz/kit.js",
+      "theme/viz/shell.js",
+      "theme/viz/solid-core.js",
+      "theme/viz/theme.css",
+      "books/quantum-geometry/viz/cubic-ternary-norm-3x3-sandbox/index.html",
+      "books/quantum-geometry/viz/cubic-ternary-norm-3x3-sandbox/main.js",
+      "books/quantum-geometry/viz/cubic-ternary-norm-3x3-sandbox/style.css",
+      "books/quantum-geometry/viz/visualizations.json",
+      "books/quantum-geometry/zh/ch32-s10-cubic-ternary-norm-3x3-confinement-and-lorentz-cone.md",
+      "skills/local-viz-cards/SKILL.md",
+      "tools/node/viz-testkit.mjs",
+      "trureturing.lock.json"
+    ],
     "divine-psychology-dissociation-sandbox.test.mjs": [
       "@citations",
       "books/quantum-geometry/en/ch39-s18-psychology-of-god.md",
