@@ -235,3 +235,46 @@ $W_\tau(x)\ge\prod_j(1-\tau_j^2x^2)^{-1/2}\ge1+\tfrac12x^2\lVert\tau\rVert_2^2$.
 Integrating against the signed factor $x^{k-1}\log y$ bounds $c_J(0)-c_J(\tau)$ above and below by positive multiples of $\lVert\tau\rVert_2^2$. Because $L/T\to0$, the negative sign and quadratic size of the calibrated correction are uniform for all nonzero $\tau$, including reciprocal lists with zero paired contrast.
 
 For any fixed finite library let $b_X$ bound the maximum absolute calibrated correction, so $b_X=O(1/\log X)$. At each input the scalar reply box at error $\eta$ contains the paired reply box at $\eta-b_X$ for $\eta>b_X$, and is contained in the paired box at $\eta+b_X$. These inclusions follow by translating the prechosen per-band errors by the input's correction vector, so they also hold for adaptive histories. With the same budget of band replies and error caps, the optimal scalar separation is between the two paired separations. Thus any sharp joint asymptotic on the fixed library transfers when $\eta\log X\to\infty$. The scalar observation uses one evaluation per band and its exact known baseline. The paired observation uses the half-difference of two evaluations.
+
+## Testing reflection symmetry on finite support {#ou-native-finite-reflection-certificate}
+
+Suppose the amplitude $v=x^2$ in one band has $d\ge1$ known distinct values $v_i\in(0,1)$ with known masses $a_i>0$ summing to one. The question is whether the conditional law of $x$ in the band is reflection symmetric. For the reciprocal scalar calibrations below, deterministic testing with exact replies requires exactly $d$ queries, and randomization allows one query with zero error for each input fixed in advance. With bounded errors, $d$ alternating nodes achieve the sharp separation infimum. Even arbitrarily many randomized adaptive queries give the same infimum.
+
+Write $b_i=\Pr(x=\sqrt{v_i})-\Pr(x=-\sqrt{v_i})$. The masses on the two sides are $(a_i\pm b_i)/2$, so the physical parameters are exactly $|b_i|\le a_i$, and reflection symmetry is $b=0$. Take a reciprocal calibration list $\tau=(z,-z,0,\ldots,0)$ with $t=z^2\in I=[0,\tau_0^2]$. Then $Q_R(x)=1-tv$, the paired contrast is identically zero, and the scalar reading is
+
+$$
+F_b(t)=\sum_{i=1}^d\frac{c_i b_i}{1-v_i t},\qquad
+c_i=2^k v_i^{(k-1)/2}.
+$$
+
+Set $D(t)=\prod_i(1-v_i t)$, $P(t)=D(t)F_b(t)$ and $\omega_i=1/v_i>\tau_0^2$. Then $\deg P\le d-1$ and
+
+$$
+P(\omega_i)=c_i b_i\prod_{\ell\ne i}(1-v_\ell/v_i).
+$$
+
+The products are nonzero, and evaluation at the $d$ distinct $\omega_i$ gives interpolation coordinates for polynomials of degree at most $d-1$. Thus $b\mapsto P$ is a linear isomorphism.
+
+**Exact replies.** Query $d$ distinct points. If all readings vanish, $P=0$. A deterministic test using fewer queries follows a null history of zero replies that imposes fewer than $d$ homogeneous linear constraints. Take a nonzero solution and scale it into the physical box. This input produces the same queries and stopping history. For a single randomized query, reject at a nonzero reply. Under an atomless sampling law every nonzero $P$ has a finite zero set, which the query hits with probability zero. If $d\ge2$ and the sampling law has an atom at $t_*$, a physical input with $P$ a nonzero multiple of $t-t_*$ produces a zero there, so accepting the null almost surely forces a positive error probability on that input. When $d=1$, a nonzero $P$ is constant and any one point suffices.
+
+**Bounded errors.** Each input has reply function $F_b(t)+e(t)$ with a measurable error function $|e(t)|\le\eta$ fixed before the random seed is drawn. Take the alternative to be $\|b\|_\infty\ge\delta$, with false rejection and false acceptance caps whose sum is less than one. Normalize a degree-$d-1$ monic minimizer of $\|P/D\|_{\infty,I}$ by dividing it by its norm. The resulting polynomial $H$ satisfies $\|H/D\|_{\infty,I}=1$ and $H(\omega_i)>0$ as shown below. Define
+
+$$
+K_i=\frac{H(\omega_i)}
+ {c_i\left|\prod_{\ell\ne i}(1-v_\ell/v_i)\right|},\qquad
+C_{\rm ref}=\max_i K_i .
+$$
+
+For $0\le\eta\le\min_i a_i/(2K_i)$, with at least $d$ queries available, a positive separation $\delta$ is feasible exactly when $\delta>2\eta C_{\rm ref}$.
+
+A monic minimizer exists because $1/D$ is continuous and positive and bounded closed sets in this finite-dimensional norm are compact. Its normalization has $d$ alternating nodes $t_1<\cdots<t_d$. Indeed, if the signs on the extremal set $\{t\in I:|H(t)|=D(t)\}$ had fewer than $d$ alternating blocks, choose one root in each gap between successive blocks. The two sets of opposite-sign extrema are disjoint compact sets, so these gaps exist. The resulting polynomial has degree at most $d-2$ and can be signed to agree with $H$ at all extrema. Subtracting a sufficiently small positive multiple reduces the absolute value near the extrema. The remaining compact set has a strict margin below the maximum, so this reduces the norm while preserving the leading coefficient, a contradiction. The $d-1$ sign changes between nodes account for every root, and the leading coefficient is positive. Thus $H(t_j)=(-1)^{d-j}D(t_j)$ and $H(\omega_i)>0$. For $d=1$, $H$ is a positive constant and one node attaining its weighted norm suffices.
+
+For any $w>\tau_0^2$, the $j$th Lagrange basis value $L_j(w)$ for these nodes has sign $(-1)^{d-j}$. If $|P(t_j)|\le2\eta D(t_j)$ at each node, interpolation gives
+
+$$
+|P(w)|\le 2\eta\sum_j |L_j(w)|D(t_j)=2\eta H(w).
+$$
+
+Evaluation at the $\omega_i$ yields $\|b\|_\infty\le2\eta C_{\rm ref}$. Query the $d$ nodes and reject if any reply has magnitude greater than $\eta$. The null always passes. If $\delta>2\eta C_{\rm ref}$, an alternative has a true reading of magnitude greater than $2\eta$ at some node and is rejected under every allowed error.
+
+Conversely, take $P=2\eta H$. The corresponding input satisfies $|b_i|=2\eta K_i\le a_i$ and $\|b\|_\infty=2\eta C_{\rm ref}$. For $\eta>0$ and $0<\delta\le2\eta C_{\rm ref}$ it lies in the alternative. On all of $I$, $|F_b|\le2\eta$, so the fixed reply function $F_b/2$ is legal at both this input and the null. For every random seed the two inputs generate identical adaptive histories, making the sum of the two error probabilities one. The closed alternative therefore makes the infimum infeasible at equality for positive noise.
