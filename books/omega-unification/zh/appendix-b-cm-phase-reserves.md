@@ -424,6 +424,82 @@ $$
 
 先计算一次 $B^*B$，随后每阶段形成 $L^TL$ 并完成两种消元。最初 $\ell$ 次二分后，每个新阶段只需再二分一次上界。至 $k_*$ 的稠密算术次数为 $O((k_*+\ell+1)(mn^2+n^3))$，另加 $O(mn(k_*+1))$ 次整数平方根调用。这是运算次数，不是实测时间。约分有理算术或无分数消元的比特成本也在输入编码与 $k_*+\ell$ 上为多项式：清除至多 $n^2$ 个分母，增加的位数至多为其总位数；各 Schur 条目均为加边子式除以主行列式，同一 Leibniz 界控制两者整数及输出见证。Hermitian 消元使用对应的高斯整数子式，整数最大公因子及平方根均有多项式比特成本。这不约束未约分表达式树，不把余量精度界为仅依赖来源长度，也不提供原生数据采集法。整数高度界替代了对未知极大向量的搜索，并未消除下述上界格式障碍。
 
+**相等情形也能有限判定：由输入给出分离精度。** 上述逐次加密的严格证书本身不判定等号。对完整高斯有理来源，可以另用代数整数的共轭界给出足够精度，再用两个有理范数区间判定 $\delta<h$、$\delta=h$ 或 $\delta>h$。以下仍是完整手工推导（`ARGUED`），未经 Lean 验证。
+
+取正整数 $d$，同时清除 $B$ 的全部实虚部及目标 $h$ 的分母。定义
+
+$$
+\begin{aligned}
+C&=dB,&H&=dh\in\mathbb Z_{\ge0},&A&=|C|,\\
+s&=\min(m,n),&N&=mn,&
+R&=\max\left(1,\sum_{ij}(|\Re C_{ij}|+|\Im C_{ij}|)\right),\\
+T&=2R+H,&D&=4s^2\,2^r,&\mathrm{sep}&=T^{-(D-1)}.
+\end{aligned}
+$$
+
+这里 $r$ 是整数 $q_{ij}=|C_{ij}|^2$ 中互异非零非完全平方数的个数。整数平方根与去重即可计算 $r$，不需素因数分解，也不假定这些根式的平方类独立。于是
+
+$$
+\delta\ne h\quad\Longrightarrow\quad
+ |\delta-h|\ge\mathrm{sep}/d.
+$$
+
+证明如下。令 $K=\mathbb Q(\sqrt{q_{ij}}:q_{ij}\text{ nonsquare})$，则 $[K:\mathbb Q]\le2^r$，且每个嵌入把 $A$ 的元素送到其原模长的正负值，所以 $K$ 全实。$A$ 的元素都是代数整数。较小的 Gram 矩阵 $A^TA$ 或 $AA^T$ 的特征多项式首一、次数为 $s$，系数在 $K$ 的整数环中。代入 $X^2$ 后得到以 $\sigma_C:=\|A\|$ 为根的首一 $2s$ 次多项式，故 $\sigma_C$ 是代数整数，且 $[K(\sigma_C):K]\le2s$。$C$ 的较小 Hermitian Gram 的特征多项式系数是高斯整数；共轭把该矩阵变为其转置，保持特征多项式，所以系数也为实数，因而属于 $\mathbb Z$。同样代入 $X^2$，得到以 $\nu_C:=\|C\|$ 为根的首一整系数 $2s$ 次多项式。由整性的传递性及域次数塔公式，
+
+$$
+E=K(\sigma_C,\nu_C),\qquad [E:\mathbb Q]\le D,
+\qquad \alpha=\sigma_C-\nu_C-H=d(\delta-h)
+$$
+
+中的 $\alpha$ 是代数整数。对任意嵌入 $\tau:E\to\mathbb C$，$\tau(\sigma_C)^2$ 是 $\tau(A)$ 的实 Gram 的特征值；$\|\tau(A)\|_F=\|A\|_F\le R$，故 $|\tau(\sigma_C)|\le R$。这里不要求嵌入保持逐项非负性，也不要求它把最大奇异值送到最大奇异值。$\nu_C$ 所用整系数多项式的全部根为 $C$ 的奇异值及其负值，因此 $|\tau(\nu_C)|\le R$。于是 $|\tau(\alpha)|\le T$。若 $\alpha\ne0$，其域范数是非零有理整数；在原实嵌入处分离一个因子便有
+
+$$
+1\le|\operatorname{Norm}_{E/\mathbb Q}(\alpha)|
+ \le|\alpha|T^{[E:\mathbb Q]-1}
+ \le|\alpha|T^{D-1}.
+$$
+
+这证明分离界，包括零矩阵、重奇异值与奇异 Gram；嵌入按实际重数计入，无须假定扩域正规。
+
+现在完全以有理运算取得决定区间。取
+
+$$
+k=\left\lceil\log_2(2(N+2))\right\rceil
+ +(D-1)\left\lceil\log_2T\right\rceil,
+\qquad \varepsilon=2^{-k}\le\frac{\mathrm{sep}}{2(N+2)}.
+$$
+
+对整数 $u\ge2$，$\lceil\log_2u\rceil$ 就是 $u-1$ 的二进制位数，因此这不是浮点停止规则。取完整非负有理下界 $L_{ij}=\varepsilon\lfloor|C_{ij}|/\varepsilon\rfloor$，用整数平方根检查其逐项界；此处 $L$ 用于缩放后的来源 $C$。若 $\lambda=\|L\|$，则逐项范数控制与 Frobenius 界给出
+
+$$
+\lambda\le\sigma_C\le\lambda+N\varepsilon.
+$$
+
+分别对 $C$、$L$ 运行前述严格正定 Gram 二分，从 $0$ 与大于 $R$ 的二次幂开始，直到区间宽度为 $\varepsilon$。遇到零或负主元时，拒绝把该中点取作上端点；于是两个有理上界满足
+
+$$
+\nu_C<c_C\le\nu_C+\varepsilon,\qquad
+\lambda<c_L\le\lambda+\varepsilon.
+$$
+
+所以
+
+$$
+\begin{aligned}
+a&=c_L-c_C-H-\varepsilon\le\alpha,\\
+\alpha&\le b=c_L-c_C-H+(N+1)\varepsilon,\\
+b-a&=(N+2)\varepsilon\le\mathrm{sep}/2.
+\end{aligned}
+$$
+
+若 $a>0$，返回 $\delta>h$；若 $b<0$，返回 $\delta<h$；否则 $a\le0\le b$，故 $|\alpha|\le\mathrm{sep}/2<\mathrm{sep}$，分离界迫使 $\alpha=0$，返回 $\delta=h$。等号来自已证明的分离精度，不能仅由区间含零推断。
+
+严格大于目标时仍可取得原来的正向证书：此时 $\alpha\ge\mathrm{sep}$，所以 $\lambda-(c_C+H)\ge\alpha-(N+1)\varepsilon>\mathrm{sep}/2$。对 $(c_C+H)^2I-L^TL$ 的对称消元给出非负整数方向；将 $c_C,L$ 分别除以 $d$，并把完整上界因子的对角元除以 $d^2$，即得 $B,h$ 的证书。缩放后未必仍在原二进制网格上，故不改变下文关于指定网格格式的锐界。相等与低于目标的分支使用分离界和完整区间，不能把原来的严格正向检查器改名为等号检查器。
+
+例如 $B=\begin{pmatrix}3&4\\4&-3\end{pmatrix}$ 满足 $B^*B=25I$，而 $|B|$ 的特征值为 $7,-1$，所以 $\delta=2$。在 $h=2$ 时，上式给出 $d=1$、$R=14$、$T=30$、$r=0$、$D=16$、$k=79$，决定区间据分离界证明相等。粗精度下的半正定比较并不足够：同一来源取 $h=3/2$、$L=|B|$、有效上界 $c=6$，则 $(c+h)^2I-L^TL=\begin{pmatrix}125/4&-24\\-24&125/4\end{pmatrix}\succ0$，但实际仍有 $\delta>h$。分母因子也不可省略：把该来源除以 $d$，并取 $h=0$、$d=4\cdot28^{15}$，缩放后的整矩阵仍给出 $R=14$、$T=28$、$D=16$，但 $\delta=2/d<28^{-15}$。
+
+所有区间运算均为有理运算，不需构造证明中的数域。清分母后的输入位长仍是完整输入 $(B,h)$ 位长的多项式；$k=O(2^rs^2\log T+\log(N+2))$。两个完整 Gram、$O(\log R+k)$ 次正定测试及整数平方根，在约分或无分数精确运算下具有关于输入位长与 $k$ 的多项式位代价，所需行列式位长由前述余子式界控制。因此固定 $r$（包括实际模长均为有理数的 $r=0$）时，三分判定对完整输入为多项式位代价。一般 $r$ 这里只给出指数精度上界，不声称一般多项式复杂度、指数下界或实际速度。目标分母、全部来源坐标与共轭界不可省略；此判定仍不取得原生条目、连续尾部或正定性所需的上损失余量。
+
 **二进制上界格式的精度锐界。** 对整数 $q\ge0$，令 $t=2^{-q}$、$z=(1-t^2+2it)/(1+t^2)$，取 $B=\begin{pmatrix}1&1\\1&z\end{pmatrix}$。此时 $P$ 为全一矩阵，$\sigma=2$。令 $r=\sqrt{1+t^2}$，Gram 特征值为 $2\pm2/r$，故
 
 $$
