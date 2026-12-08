@@ -138,6 +138,8 @@ The maximum norms of the difference and sum of the two offset vectors are $daW/B
 
 ## Optimal predeclared design in an endpoint band {#ou-native-two-width-endpoint-optimum}
 
+For every fixed even target count, the [endpoint width theorem](appendix-g-native-even-target-endpoint-width.md#ou-native-even-target-endpoint-width) gives the optimal predeclared order and its actual midpoint left-right comparison.
+
 Now let $K$ have endpoint $1$. Write $r=1+\sigma s$, where $\sigma\in\{-1,1\}$ points into the band, $0\le s\le b_K$ and $b_K>0$ is fixed, with the entire band positive. Put
 $$
 G_X(r)=\frac{H_X(r)}{r+m_X},\qquad G(r)=\frac{1+r}{\sqrt r}.
