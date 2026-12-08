@@ -430,3 +430,234 @@ $$
 $$
 
 这一比较对所有正平面夹角一致，其中 $E=\xi/s_\theta$。共同窗口之外，风险比由带饱和截断的公式决定。右侧风险从 $E=B^2$ 起为 $d$ 的量级，左侧则到 $E\asymp B^2\sqrt X/(\log X)^{k-2}$ 才达到该量级。$E=0$ 时两侧都精确恢复，风险比没有定义。
+
+## 有利端点处的尖锐自适应立方根窗口 {#ou-native-even-endpoint-adaptive-cubic}
+
+当实际有符号插值值指向带内，且目标半径小于可用调谐距离时，端点允许立方根量级的自适应改进。保留上述模型，以 $\mathfrak R_X^{\mathrm{ad},k}(E)$ 记在 $K$ 内至多使用 $k$ 次配对查询的确定性策略的极小极大风险。每个宽度与停止决定都可以依赖此前回答。假设
+
+$$
+\delta_X=\bigl(\sigma(I_{(1,\ldots,1)}H_X)(-y_*)\bigr)_+>0,
+\qquad \frac{\Delta}{\delta_X}\longrightarrow0,
+\qquad \frac{B}{\Delta^2\delta_X^{k-1}}\longrightarrow0.
+$$
+
+**有利端点的尖锐窗口。** 对充分大的 $X$，
+
+$$
+\mathfrak R_X^{\mathrm{ad},k}(E)
+\asymp d\left(\frac{\Delta^2E}{B^2}\right)^{1/3},
+\qquad
+E_{\mathrm{lo}}=\frac{\Delta B^2}{\delta_X^3}
+\le E\le
+E_{\mathrm{hi}}=\frac{B^2}{\Delta^2}.
+$$
+
+常数只依赖固定的 $k,K,c,C$ 与 zeta 输入，对所有正平面夹角、合法半径及相对目标权重一致。窗口包含两个边界。其端点比为
+
+$$
+\frac{E_{\mathrm{hi}}}{E_{\mathrm{lo}}}
+=\left(\frac{\delta_X}{\Delta}\right)^3\longrightarrow\infty.
+$$
+
+饱和尺度为 $E_{\mathrm{hi}}$。确切地说，在 $E_{\mathrm{hi}}$ 及以上风险为 $\asymp d$，风险始终至多为 $d$，且只要 $E=o(E_{\mathrm{hi}})$ 就有风险 $o(d)$。在尖锐窗口以下，证明给出单调性上界
+
+$$
+\mathfrak R_X^{\mathrm{ad},k}(E)
+\lesssim d\frac{\Delta}{\delta_X}=o(d)
+\qquad(0\le E\le E_{\mathrm{lo}}).
+$$
+
+$E=0$ 时的精确恢复来自固定元组的 Gram 重建。这里不声称 $E_{\mathrm{lo}}$ 以下的尖锐量级。这些结论均为书面推导。
+
+这些条件有有限尺度的物理含义。有符号值使用实际已知列 $H_X$ 及指向带内的符号 $\sigma$。第一个小量条件使调谐插值多项式时仍能保留 $\delta_X$ 量级的宽度间距。第二个使残差噪声放大后，即使在上端饱和尺度也相对于 $B$ 可忽略。对应的物理噪声窗口为 $s_\theta E_{\mathrm{lo}}\le\xi\le s_\theta E_{\mathrm{hi}}$，所以无需对正平面夹角另设下界。
+
+### 最后一个宽度的分离区间
+
+用[端点调谐论证](#ou-native-even-endpoint-optimum)选取固定的互异正数 $v_j$ 及元组
+
+$$
+r_j^0=1+\sigma t_Xv_j,\qquad
+t_X\asymp\delta_X,\qquad h_{R^0}(-y_*)=0.
+$$
+
+这里及下文均记 $h_R=I_RH_X$。固定前 $k-1$ 个宽度。选取充分小的固定 $\eta_0>0$，允许最后一个向内距离在下列区间变化
+
+$$
+J_X=[t_Xv_k-\eta_0\delta_X,t_Xv_k+\eta_0\delta_X],
+\qquad r_k=1+\sigma s_k,\qquad s_k\in J_X.
+$$
+
+所有这样的元组都严格位于 $K$ 内，且所有宽度间距均为 $\asymp\delta_X$。[节点导数界](#ou-native-even-endpoint-derivatives)及上述有符号形式给出固定正常数 $c_1,C_1,c_2$，使得
+
+$$
+-C_1\le\frac{\partial}{\partial s_k}
+\bigl[\sigma h_R(-y_*)\bigr]\le-c_1<0,
+\qquad
+\{h_R(-y_*)\mid s_k\in J_X\}
+\supset[-c_2\delta_X,c_2\delta_X].
+$$
+
+所以零值及任一符号下充分小的指定值都可达到。$J_X$ 内的解唯一，这就确定了最后一个宽度的确定性选择。在直接零点 $h_R(-y_*)=0$ 处，上述加权导数界给出 $W_R=\mathcal L(h_R)\lesssim\Delta$。
+
+对这整个元组族，基数残差多项式为
+
+$$
+\ell_j(r)=H_X(r_j)\prod_{\ell\ne j}
+\frac{r-r_\ell}{r_j-r_\ell},\qquad 2\le j\le k,
+\qquad \mathcal L(\ell_j)\lesssim\delta_X^{-(k-1)}.
+$$
+
+分子在负目标区间上一致有界，分母为 $\delta_X^{k-1}$ 量级，且 $w_i\le1$。这是加权求值界，无需对目标权重求逆。调谐元组与前述物理合法性比较还给出
+
+$$
+\frac B\Delta\lesssim X^{-1/2}=o(1),\qquad
+\frac{E_{\mathrm{hi}}}{B}
+=\frac B{\Delta^2}=o(1).
+$$
+
+第二个断言来自假设中的小量条件及 $\delta_X\to0$。
+
+### 上界与共同残差符号
+
+固定闭窗口内的一个半径，令
+
+$$
+T=L(BE/\Delta)^{1/3},\qquad
+Z_c=(B\Delta^2E)^{1/3}=\Delta T/L,\qquad
+T\ge LB/\delta_X,\qquad T\ge L\sqrt E.
+$$
+
+选取充分大的固定常数 $L$。先查询 $r_1^0$，应用两平面左逆后再除以 $H_X(r_1^0)$。若 $\widetilde Z_1$ 为重建的归一化向量，则构造先导量
+
+$$
+A=\sqrt{\max(0,\|\widetilde Z_1\|^2-1)},\qquad
+c=\frac{q(r_1^0)}{H_X(r_1^0)},\qquad
+|c^2-A^2|\lesssim E.
+$$
+
+此式对每个相容合法拟合成立。物理合法性使归一化向量一致有界，而 $E\le E_{\mathrm{hi}}=o(B)=o(1)$ 论证了平方范数误差。再查询其余 $k-2$ 个固定宽度，并按下述规则在 $J_X$ 内选择最后一个宽度。恰好 $k$ 次配对查询已经足够。
+
+对每个相容拟合，写成
+
+$$
+q=ch_R+U,\qquad
+U=\sum_{j=2}^k t_j\ell_j,\qquad
+\frac{Y(r_j)}{H_X(r_j)}=n+(c+t_j)m.
+$$
+
+从其他归一化向量中减去第一个，可见任意两个相容拟合的完整残差向量在每个节点仅相差 $O(E)$。应用[一个自适应宽度给出的上界](appendix-g-native-even-target-adaptive-width.md#一个自适应宽度给出的上界)中证明的共同残差符号引理。该引理对齐一个最大残差，覆盖残差全零的情形，且不使用宽度分离。结合基数多项式界，可得一个符号 $\varepsilon$ 满足
+
+$$
+\max_{j\ge2}|t_j-\varepsilon t'_j|\lesssim E,
+\qquad
+\mathcal L(U-\varepsilon U')\lesssim
+\frac E{\delta_X^{k-1}}.
+$$
+
+若 $A\le T$，采用直接零点 $h_R(-y_*)=0$，并按这一残差符号定向两个拟合。先导量给出 $|c|,|c'|\lesssim T$。由 $W_R\lesssim\Delta$，
+
+$$
+\mathcal L(q-q')\lesssim
+\Delta T+\frac E{\delta_X^{k-1}}.
+$$
+
+若 $A>T$，将两个拟合都定向为 $c,c'>0$。先导量与 $T\ge L\sqrt E$ 给出 $c,c'\in[A/2,2A]$ 及 $|c-c'|\lesssim E/A$。固定 $\kappa>4$ 并调出
+
+$$
+h_R(-y_*)=\kappa B/A.
+$$
+
+由于 $B/A<\delta_X/L$，这个值可以达到，其中在 $\kappa$ 之后选择 $L$ 使 $\kappa/L<c_2$。在权重为一的目标处，合法性给出
+
+$$
+U(-y_*),\ U'(-y_*)\le(2-\kappa/2)B,
+\qquad
+\frac E{B\delta_X^{k-1}}
+\le\frac B{\Delta^2\delta_X^{k-1}}=o(1).
+$$
+
+若残差符号为 $-1$，其比较式会给出 $|U(-y_*)+U'(-y_*)|=o(B)$。两个负上界却使其和至多为 $-(\kappa-4)B$。这在充分大的 $X$ 下不可能，所以在 $c,c'>0$ 的定向中，残差符号为 $+1$。加权导数界于是给出 $W_R\lesssim\Delta+B/A$，从而
+
+$$
+\begin{aligned}
+\mathcal L(q-q')
+&\lesssim\frac E{\delta_X^{k-1}}
++\frac EA\left(\Delta+\frac BA\right)
+\lesssim\frac E{\delta_X^{k-1}}+\Delta T,\\
+E/T&\le T/L^2,\qquad BE/T^2=\Delta T/L^3,\\
+\frac{E/\delta_X^{k-1}}{Z_c}
+&\le\frac B{\Delta^2\delta_X^{k-1}}=o(1).
+\end{aligned}
+$$
+
+最后一个比值随 $E$ 递增，所以只需在 $E_{\mathrm{hi}}$ 处求值。按固定字典序逐坐标极小化，选取任意相容合法拟合。与所引上界证明相同，该集合在有限个标架与多项式坐标中非空且紧。两个分支在模去一个共同符号后，加权直径均为 $O(Z_c)$。用有符号留数公式乘以 $d/(2B)$ 即得上界。
+
+### 因果下界见证与饱和
+
+使用[共同因果记录构造](appendix-g-native-even-target-adaptive-width.md#下界与共同因果记录)中的两个中噪声见证，采用其中充分小的固定 $\alpha,\eta>0$。在这里，它们所需的前提为每个互异补齐元组都满足 $W_R\gtrsim\Delta$、穿过碰撞的系数与导数界、正且有界的 $H_X,M_X$、$w_i\le1$ 以及一个权重为一的目标。上述论证已在本端点带内建立全部前提。补齐节点只需一个正长度区间。两个见证均不使用查询宽度分离，也不需要宽度带跨过 $1$。
+
+为明确转用构造所需的尺度，以下参数不等式在整个窗口成立。
+
+$$
+\begin{aligned}
+a&=\alpha(BE/\Delta)^{1/3},\qquad z=\Delta a,\\
+\alpha B&\le a\le\alpha B/\Delta=o(1),\qquad
+z\le\alpha B,\qquad a^2z=\alpha^3BE,\qquad E\le B.
+\end{aligned}
+$$
+
+最后一个不等式来自 $E_{\mathrm{hi}}/B=o(1)$。特别地，它给出大 $W_R$ 见证中细化的扰动估计
+
+$$
+\frac{a^2}{W_R}<\frac{a^3}{B}
+=\frac{\alpha^3E}{\Delta}
+\le\frac{\alpha^3B}{\Delta}=o(1)
+\qquad(aW_R>B).
+$$
+
+对任意确定性策略，先按所引构造在最弱方向 $e$ 上给出与 $\sqrt{1+a^2}H_Xe/M_X$ 成比例的初步回答。最后一个宽度确定后，将查询集补齐为 $k$ 个互异节点，并取在所有互异初步宽度处消失的多项式。由宽度带的正性，该多项式的加权范数及其在 $-y_*$ 处的绝对值均为 $\asymp1$。若 $aW_R\le B$，所引多项式对 $q_\pm=\pm ah_R+\eta z\ell$ 合法，其和与差的加权范数均为 $\gtrsim z$。若 $aW_R>B$，所引构造在 $-y_*$ 处抵消，再将标架参数扰动 $\eta z/W_R$，得到相同分离。上式的扰动界验证了第二分支的合法性。强分量不变，且该构造的弱方向误差界使每个初步回答与最后的中点回答对两个固定模型都合法。重复宽度和提前停止遵循同一因果论证。每个平面的误差均用 $\|P_\ell e\|\le s_\theta$ 控制，所以常数对所有正夹角一致。
+
+留数双射把两个见证多项式都实现为所选 ζ 零点处的合法带符号扰动。在每个目标处，分别向 $+\sqrt{x_i}$ 和 $-\sqrt{x_i}$ 配置质量 $(\mu(\{x_i\})+d_i)/2$ 与 $(\mu(\{x_i\})-d_i)/2$，其余所有位置保持对称分配。由于 $|d_i|\le d\le\mu(\{x_i\})$，这些质量非负，平方位置上的测度仍为同一个实际 $\mu$。所以在所述物理模型内，共同记录给出模去符号后的偏移距离 $\gtrsim dz/B$。任一估计至少在两个模型之一中产生该距离一半的误差。这证明了包含 $E_{\mathrm{hi}}$ 在内的立方根下界。
+
+在 $E_{\mathrm{hi}}$ 处，下界为 $d$ 的量级。噪声类的嵌套性将它延伸到所有更大半径，而零估计的误差至多为 $d$。对 $E\le E_{\mathrm{lo}}$，由单调性及 $E_{\mathrm{lo}}$ 处的上界得到 $O(d\Delta/\delta_X)$。结合窗口内的立方根上界，就证明了每个 $E=o(E_{\mathrm{hi}})$ 下所述的 $o(d)$ 结论。
+
+### 左带内通常间距的实际目标簇
+
+取[实际单零点目标簇](#ou-native-even-endpoint-actual-cluster)，使用平方目标中点尺度，并固定合法的 $0<d\le2$。[中点展开](#ou-native-even-endpoint-midpoint)在每个固定左带内给出有利符号。$D_i$ 中的间距因子及 $S(X)\asymp X^{-1/2}\log X$ 给出
+
+$$
+\begin{aligned}
+\delta_X&\asymp(\log X)^{-1},\qquad
+\Delta\asymp X^{-1/2}(\log X)^{-1},\\
+B&\asymp dX^{-(k+1)/2}(\log X)^{-k},\\
+\frac{\Delta}{\delta_X}&\asymp X^{-1/2}\longrightarrow0,\qquad
+\frac{B}{\Delta^2\delta_X^{k-1}}
+\asymp dX^{-(k-1)/2}\log X\longrightarrow0.
+\end{aligned}
+$$
+
+因此这些相同的实际谱满足尖锐自适应窗口与饱和结论，且对所有正夹角一致。窗口边界的量级为
+
+$$
+E_{\mathrm{lo}}\asymp d^2X^{-k-3/2}(\log X)^{2-2k},
+\qquad
+E_{\mathrm{hi}}\asymp d^2X^{-k}(\log X)^{2-2k}.
+$$
+
+在左侧最优预先声明饱和尺度 $E_{\mathrm{fix}}=B^2/\Gamma_X$ 处还有一个直接比较。由于这些目标簇满足 $\Gamma_X\asymp\Delta/\delta_X^{k-1}$，
+
+$$
+\frac{E_{\mathrm{fix}}}{E_{\mathrm{lo}}}
+\asymp\frac{X}{(\log X)^k}\longrightarrow\infty,
+\qquad
+\frac{E_{\mathrm{fix}}}{E_{\mathrm{hi}}}
+\asymp X^{-1/2}(\log X)^{-k}\longrightarrow0.
+$$
+
+所以对充分大的 $X$，这一饱和尺度严格位于尖锐自适应窗口内。预先声明风险在此为 $\asymp d$，而
+
+$$
+\mathfrak R_X^{\mathrm{ad},k}(E_{\mathrm{fix}})
+\asymp d\left(\frac{\Delta^2}{\Gamma_X}\right)^{1/3}
+\asymp dX^{-1/6}(\log X)^{-k/3}=o(d).
+$$

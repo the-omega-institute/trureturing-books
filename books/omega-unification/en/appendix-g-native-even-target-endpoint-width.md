@@ -430,3 +430,234 @@ $$
 $$
 
 This comparison is uniform over all positive plane angles with $E=\xi/s_\theta$. Beyond the common window the capped formulas govern the ratio. The right risk has order $d$ from $E=B^2$, while the left reaches that order at $E\asymp B^2\sqrt X/(\log X)^{k-2}$. At $E=0$ both recover exactly and their ratio is undefined.
+
+## Sharp adaptive cubic window at a favorable endpoint {#ou-native-even-endpoint-adaptive-cubic}
+
+An endpoint permits the cubic adaptive improvement when its actual signed interpolation value points into the band and the target radius is smaller than the available tuning distance. Retain the model above and let $\mathfrak R_X^{\mathrm{ad},k}(E)$ be the minimax risk over deterministic strategies using at most $k$ paired queries in $K$. Each width and the stopping decision may depend on earlier replies. Assume
+
+$$
+\delta_X=\bigl(\sigma(I_{(1,\ldots,1)}H_X)(-y_*)\bigr)_+>0,
+\qquad \frac{\Delta}{\delta_X}\longrightarrow0,
+\qquad \frac{B}{\Delta^2\delta_X^{k-1}}\longrightarrow0.
+$$
+
+**Sharp favorable-endpoint window.** For sufficiently large $X$,
+
+$$
+\mathfrak R_X^{\mathrm{ad},k}(E)
+\asymp d\left(\frac{\Delta^2E}{B^2}\right)^{1/3},
+\qquad
+E_{\mathrm{lo}}=\frac{\Delta B^2}{\delta_X^3}
+\le E\le
+E_{\mathrm{hi}}=\frac{B^2}{\Delta^2}.
+$$
+
+The constants depend only on fixed $k,K,c,C$ and the zeta input, uniformly over all positive plane angles, legal radii and relative target weights. Both window boundaries are included. Its endpoint ratio is
+
+$$
+\frac{E_{\mathrm{hi}}}{E_{\mathrm{lo}}}
+=\left(\frac{\delta_X}{\Delta}\right)^3\longrightarrow\infty.
+$$
+
+The saturation scale is $E_{\mathrm{hi}}$. Precisely, the risk is $\asymp d$ at and beyond $E_{\mathrm{hi}}$, is always at most $d$, and is $o(d)$ whenever $E=o(E_{\mathrm{hi}})$. Below the sharp window the proof gives the monotone upper bound
+
+$$
+\mathfrak R_X^{\mathrm{ad},k}(E)
+\lesssim d\frac{\Delta}{\delta_X}=o(d)
+\qquad(0\le E\le E_{\mathrm{lo}}).
+$$
+
+Exact recovery at $E=0$ follows from the fixed-tuple Gram reconstruction. No sharp order below $E_{\mathrm{lo}}$ is asserted here. These are written derivations.
+
+The conditions have a finite-scale physical meaning. The signed value uses the actual known column $H_X$ and the inward sign $\sigma$. The first smallness condition leaves room to tune the interpolant while retaining width gaps of order $\delta_X$. The second makes amplified residual noise negligible relative to $B$ even at the upper cap. The corresponding physical noise window is $s_\theta E_{\mathrm{lo}}\le\xi\le s_\theta E_{\mathrm{hi}}$, so no lower bound on the positive plane angle is imposed.
+
+### A separated interval for the last width
+
+Use the [endpoint tuning argument](#ou-native-even-endpoint-optimum) to choose fixed distinct positive $v_j$ and a tuple
+
+$$
+r_j^0=1+\sigma t_Xv_j,\qquad
+t_X\asymp\delta_X,\qquad h_{R^0}(-y_*)=0.
+$$
+
+Here and below $h_R=I_RH_X$. Fix the first $k-1$ widths. Choose a sufficiently small fixed $\eta_0>0$ and allow the last inward distance to vary in
+
+$$
+J_X=[t_Xv_k-\eta_0\delta_X,t_Xv_k+\eta_0\delta_X],
+\qquad r_k=1+\sigma s_k,\qquad s_k\in J_X.
+$$
+
+Every such tuple lies strictly in $K$, and all its width gaps are $\asymp\delta_X$. The [node-derivative bounds](#ou-native-even-endpoint-derivatives) and their signed form above give fixed positive constants $c_1,C_1,c_2$ with
+
+$$
+-C_1\le\frac{\partial}{\partial s_k}
+\bigl[\sigma h_R(-y_*)\bigr]\le-c_1<0,
+\qquad
+\{h_R(-y_*)\mid s_k\in J_X\}
+\supset[-c_2\delta_X,c_2\delta_X].
+$$
+
+Thus zero and every sufficiently small prescribed value of either sign can be attained. The solution in $J_X$ is unique, which fixes a deterministic last-width choice. At the direct root $h_R(-y_*)=0$, the weighted derivative bound above gives $W_R=\mathcal L(h_R)\lesssim\Delta$.
+
+For this whole family the cardinal residual polynomials are
+
+$$
+\ell_j(r)=H_X(r_j)\prod_{\ell\ne j}
+\frac{r-r_\ell}{r_j-r_\ell},\qquad 2\le j\le k,
+\qquad \mathcal L(\ell_j)\lesssim\delta_X^{-(k-1)}.
+$$
+
+Their numerators are bounded on the negative target interval, their denominators have order $\delta_X^{k-1}$, and $w_i\le1$. This is a weighted evaluation bound and requires no inversion of the target weights. The tuned tuple and the earlier physical legality comparison also give
+
+$$
+\frac B\Delta\lesssim X^{-1/2}=o(1),\qquad
+\frac{E_{\mathrm{hi}}}{B}
+=\frac B{\Delta^2}=o(1).
+$$
+
+The second assertion follows from the assumed smallness and $\delta_X\to0$.
+
+### Upper bound and the common residual sign
+
+Fix a radius in the closed window and set
+
+$$
+T=L(BE/\Delta)^{1/3},\qquad
+Z_c=(B\Delta^2E)^{1/3}=\Delta T/L,\qquad
+T\ge LB/\delta_X,\qquad T\ge L\sqrt E.
+$$
+
+Choose the fixed constant $L$ sufficiently large. Query $r_1^0$ first and apply the two-plane left inverse, then divide by $H_X(r_1^0)$. If $\widetilde Z_1$ is the reconstructed normalized vector, form the pilot
+
+$$
+A=\sqrt{\max(0,\|\widetilde Z_1\|^2-1)},\qquad
+c=\frac{q(r_1^0)}{H_X(r_1^0)},\qquad
+|c^2-A^2|\lesssim E.
+$$
+
+This holds for every compatible legal fit. Physical legality bounds its normalized vector uniformly, and $E\le E_{\mathrm{hi}}=o(B)=o(1)$ justifies the squared-norm error. Query the other $k-2$ fixed widths and choose the last width in $J_X$ by the rule below. Exactly $k$ paired queries suffice.
+
+For each compatible fit write
+
+$$
+q=ch_R+U,\qquad
+U=\sum_{j=2}^k t_j\ell_j,\qquad
+\frac{Y(r_j)}{H_X(r_j)}=n+(c+t_j)m.
+$$
+
+Subtracting the first normalized vector from the others makes the full residual vectors of any two compatible fits differ by $O(E)$ at every node. Apply the common residual-sign lemma proved in [the upper bound with one adaptive width](appendix-g-native-even-target-adaptive-width.md#upper-bound-with-one-adaptive-width). It aligns a largest residual, covers the zero-residual case, and uses no width separation. Together with the cardinal bound it gives one sign $\varepsilon$ with
+
+$$
+\max_{j\ge2}|t_j-\varepsilon t'_j|\lesssim E,
+\qquad
+\mathcal L(U-\varepsilon U')\lesssim
+\frac E{\delta_X^{k-1}}.
+$$
+
+If $A\le T$, use the direct root $h_R(-y_*)=0$ and orient the two fits by this residual sign. The pilot gives $|c|,|c'|\lesssim T$. Since $W_R\lesssim\Delta$,
+
+$$
+\mathcal L(q-q')\lesssim
+\Delta T+\frac E{\delta_X^{k-1}}.
+$$
+
+If $A>T$, orient both fits so $c,c'>0$. The pilot and $T\ge L\sqrt E$ give $c,c'\in[A/2,2A]$ and $|c-c'|\lesssim E/A$. Fix $\kappa>4$ and tune
+
+$$
+h_R(-y_*)=\kappa B/A.
+$$
+
+This value is available because $B/A<\delta_X/L$, with $L$ chosen after $\kappa$ so $\kappa/L<c_2$. At the weight-one target, legality gives
+
+$$
+U(-y_*),\ U'(-y_*)\le(2-\kappa/2)B,
+\qquad
+\frac E{B\delta_X^{k-1}}
+\le\frac B{\Delta^2\delta_X^{k-1}}=o(1).
+$$
+
+If the residual sign were $-1$, its comparison would make $|U(-y_*)+U'(-y_*)|=o(B)$. The two negative bounds instead make their sum at most $-(\kappa-4)B$. This is impossible for large $X$, so the residual sign is $+1$ in the orientation $c,c'>0$. The weighted derivative bound now yields $W_R\lesssim\Delta+B/A$ and hence
+
+$$
+\begin{aligned}
+\mathcal L(q-q')
+&\lesssim\frac E{\delta_X^{k-1}}
++\frac EA\left(\Delta+\frac BA\right)
+\lesssim\frac E{\delta_X^{k-1}}+\Delta T,\\
+E/T&\le T/L^2,\qquad BE/T^2=\Delta T/L^3,\\
+\frac{E/\delta_X^{k-1}}{Z_c}
+&\le\frac B{\Delta^2\delta_X^{k-1}}=o(1).
+\end{aligned}
+$$
+
+The last ratio increases with $E$, so it suffices to evaluate it at $E_{\mathrm{hi}}$. Choose any compatible legal fit by successive minimization in a fixed lexicographic order. The set is nonempty and compact in the finite frame and polynomial coordinates, as in the cited upper proof. Both branches therefore have weighted diameter $O(Z_c)$ modulo one sign. Multiplication by $d/(2B)$ in the signed residue formula proves the upper bound.
+
+### Causal lower witnesses and saturation
+
+Use the two middle-noise witnesses in [the common causal transcript construction](appendix-g-native-even-target-adaptive-width.md#lower-bounds-and-a-common-causal-transcript), with its small fixed $\alpha,\eta>0$. Their hypotheses here are $W_R\gtrsim\Delta$ for every distinct padded tuple, coefficient and derivative bounds through collisions, positive bounded $H_X,M_X$, $w_i\le1$, and a weight-one target. All were established above for this endpoint band. Padding needs only an interval of positive length. Neither witness uses separated queried widths or a band extending across $1$.
+
+For clarity, the parameter inequalities needed to transfer those constructions hold throughout our window.
+
+$$
+\begin{aligned}
+a&=\alpha(BE/\Delta)^{1/3},\qquad z=\Delta a,\\
+\alpha B&\le a\le\alpha B/\Delta=o(1),\qquad
+z\le\alpha B,\qquad a^2z=\alpha^3BE,\qquad E\le B.
+\end{aligned}
+$$
+
+The last inequality follows from $E_{\mathrm{hi}}/B=o(1)$. In particular it supplies the refined perturbation estimate in the large-$W_R$ witness,
+
+$$
+\frac{a^2}{W_R}<\frac{a^3}{B}
+=\frac{\alpha^3E}{\Delta}
+\le\frac{\alpha^3B}{\Delta}=o(1)
+\qquad(aW_R>B).
+$$
+
+For any deterministic strategy, issue the cited preliminary replies proportional to $\sqrt{1+a^2}H_Xe/M_X$ in the weakest direction $e$. After the last width is fixed, pad the queried set to $k$ distinct nodes and take the polynomial vanishing at all distinct preliminary widths. Its weighted norm and its absolute value at $-y_*$ are $\asymp1$ by positivity of the band. If $aW_R\le B$, the cited pair $q_\pm=\pm ah_R+\eta z\ell$ is legal and its sum and difference have weighted norms $\gtrsim z$. If $aW_R>B$, the cited cancellation at $-y_*$ and perturbation of the frame parameter by $\eta z/W_R$ give the same separation. The displayed perturbation bound verifies legality in that second case. The unchanged strong components and the weak-direction error bounds in that construction make every preliminary reply and the final midpoint admissible for both fixed models. Repeated widths and early stopping follow the same causal argument. Each plane's error is bounded using $\|P_\ell e\|\le s_\theta$, so the constants remain uniform at every positive angle.
+
+The residue bijection makes both witness polynomials legal signed perturbations at the selected zeta targets. At each target put masses $(\mu(\{x_i\})+d_i)/2$ and $(\mu(\{x_i\})-d_i)/2$ at $+\sqrt{x_i}$ and $-\sqrt{x_i}$, respectively, and keep every other split symmetric. These masses are nonnegative because $|d_i|\le d\le\mu(\{x_i\})$, and their squared-location measure is the same actual $\mu$. Thus the common transcript gives offset distance $\gtrsim dz/B$ modulo sign within the stated physical model. Every estimator errs by at least half that distance in one of the two models. This proves the cubic lower bound including $E_{\mathrm{hi}}$.
+
+At $E_{\mathrm{hi}}$ the lower bound has order $d$. Nested noise classes extend it to every larger radius, while the zero estimator has error at most $d$. For $E\le E_{\mathrm{lo}}$, monotonicity and the upper bound at $E_{\mathrm{lo}}$ give $O(d\Delta/\delta_X)$. Together with the cubic upper bound inside the window, this proves the stated $o(d)$ conclusion at every $E=o(E_{\mathrm{hi}})$.
+
+### Actual ordinary-spacing clusters in the left band
+
+Take the [actual simple-zero clusters](#ou-native-even-endpoint-actual-cluster) at their squared-target midpoint and fix a legal $0<d\le2$. The [midpoint expansion](#ou-native-even-endpoint-midpoint) gives the favorable sign in every fixed left band. The gap factors in $D_i$ and $S(X)\asymp X^{-1/2}\log X$ give
+
+$$
+\begin{aligned}
+\delta_X&\asymp(\log X)^{-1},\qquad
+\Delta\asymp X^{-1/2}(\log X)^{-1},\\
+B&\asymp dX^{-(k+1)/2}(\log X)^{-k},\\
+\frac{\Delta}{\delta_X}&\asymp X^{-1/2}\longrightarrow0,\qquad
+\frac{B}{\Delta^2\delta_X^{k-1}}
+\asymp dX^{-(k-1)/2}\log X\longrightarrow0.
+\end{aligned}
+$$
+
+Hence the sharp adaptive window and saturation hold on these same actual spectra, uniformly in all positive angles. Its boundaries have orders
+
+$$
+E_{\mathrm{lo}}\asymp d^2X^{-k-3/2}(\log X)^{2-2k},
+\qquad
+E_{\mathrm{hi}}\asymp d^2X^{-k}(\log X)^{2-2k}.
+$$
+
+There is also a direct comparison at the optimal left predeclared cap $E_{\mathrm{fix}}=B^2/\Gamma_X$. Since $\Gamma_X\asymp\Delta/\delta_X^{k-1}$ on these clusters,
+
+$$
+\frac{E_{\mathrm{fix}}}{E_{\mathrm{lo}}}
+\asymp\frac{X}{(\log X)^k}\longrightarrow\infty,
+\qquad
+\frac{E_{\mathrm{fix}}}{E_{\mathrm{hi}}}
+\asymp X^{-1/2}(\log X)^{-k}\longrightarrow0.
+$$
+
+Thus this cap lies strictly inside the sharp adaptive window for large $X$. The predeclared risk there is $\asymp d$, whereas
+
+$$
+\mathfrak R_X^{\mathrm{ad},k}(E_{\mathrm{fix}})
+\asymp d\left(\frac{\Delta^2}{\Gamma_X}\right)^{1/3}
+\asymp dX^{-1/6}(\log X)^{-k/3}=o(d).
+$$
