@@ -359,3 +359,24 @@ $$
 $$
 
 权重可比来自 $u_{x_1}/u_{x_2}\to1$。代入后，在包含 $1$ 为内点的区间上，便恢复[既有的双目标全噪声规律](appendix-g-native-phase-band-quotient.md#ou-native-two-target-all-noise)，相差固定常数。上面的一般证明使用完整残差数组，对更大的偶数 $k$ 不要求权重可比。
+
+## 多一个预选宽度时的饱和尺度 {#ou-native-even-target-extra-width-saturation}
+
+对下文的实际单零点簇，最优的 $k$ 个预选宽度、$k$ 个自适应宽度和 $k+1$ 个预选宽度各有不同的饱和尺度。两种 $k$ 次查询实验都使用同一个内部含 $1$ 的固定宽度带。三种实验采用相同的合法半径、正夹角和物理噪声。
+
+用固定求值矩阵实现[多一个宽度的双平面恢复](appendix-g-native-phase-band-quotient.md#ou-native-signed-observer-two-planes)。一致上界来自 $H_X\to H=(1+r)^k/\sqrt r$ 在 $K$ 上的一致收敛。函数 $H,1,r,\ldots,r^{k-1}$ 线性无关。否则 $H$ 在 $K$ 上等于多项式 $p$，从而 $rp(r)^2=(1+r)^{2k}$ 是多项式恒等式，在零点代入即得矛盾。这 $k+1$ 个函数的逐点求值行向量张成 $\mathbb R^{k+1}$。在 $K$ 内取 $k+1$ 个互异固定宽度，使对应的行向量构成基。将 $H$ 替换为 $H_X$ 后，矩阵的逆在充分大的 $X$ 时一致有界。
+
+用双平面的左逆恢复 $Y(r_j)$，全向量误差为 $O(E)$。对求值矩阵求逆可得到 $q(r)m$ 的向量系数，误差同阶。负目标位于固定紧区间，且 $\lvert\rho_i\rvert\le1$，故求值并乘以 $\rho_i$ 保留该误差阶。向量数组的估计与 $2B(d_i/d)m$ 逐项相差 $O(E)$。若最大测量向量的模长为 $O(E)$，真数组的各项模长也都是 $O(E)$。否则用该最大向量的单位方向确定 $m$ 的整体符号与方向，两单位方向的欧氏误差至多为 $O(E)$ 除以该模长。各项真实模长至多为该模长加 $O(E)$，所以沿测得方向取标量投影后，在一个共同符号下的误差为 $O(E)$。乘上留数因子并在饱和处使用零估计，得到 $O(d\min(1,E/B))$，零噪声时精确恢复。上文的线性下界构造对每一宽度都成立，因此即使允许 $k+1$ 次自适应查询，该量级仍然最优。
+
+取固定 $0<d\le2$，沿用[普通间距的实际零点簇](appendix-g-native-even-target-endpoint-width.md#ou-native-even-endpoint-actual-cluster)。平方目标间距为 $\sqrt X/\log X$ 量级，留数权重可比，因而
+$$
+\Delta\asymp X^{-1/2}(\log X)^{-1},\qquad
+B\asymp d\,X^{-(k+1)/2}(\log X)^{-k}.
+$$
+第二个估计来自 $u_{x_i}\asymp X^{-1/2}$、$D_i$ 的 $k-1$ 个间距因子及 $S(X)\asymp X^{-1/2}\log X$。特别地，$\Delta^2/B\to\infty$。由[最优的 $k$ 个预选宽度定理](appendix-g-native-phase-band-quotient.md#ou-native-coalescing-target-parity)与上文的自适应规律可得
+$$
+E_{k,\mathrm{fix}}\asymp B^2/\Delta
+\ \ll\ E_{k,\mathrm{ad}}\asymp B^2/\Delta^2
+\ \ll\ E_{k+1,\mathrm{fix}}\asymp B .
+$$
+各饱和尺度表示风险达到 $d$ 量级的起始噪声。相邻尺度的增长倍数分别为 $\Delta^{-1}$ 与 $\Delta^2/B\asymp d^{-1}X^{(k-1)/2}(\log X)^{k-2}$ 量级。在 $E=B^2/\Delta^2$ 时，最优的 $k$ 次自适应查询误差为 $d$ 量级，多一个预选宽度可将风险降至 $dB/\Delta^2=o(d)$ 量级。这里沿用所引零点簇构造中的冻结经典黎曼猜想与单零点选取。
