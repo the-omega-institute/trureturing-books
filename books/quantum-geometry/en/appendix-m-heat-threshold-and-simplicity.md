@@ -541,6 +541,97 @@ $$
 
 with $1/0=\infty$. For finite $M$ this is the union of two rectangle edges; for $M=\infty$ it is $L=0$ or $U=\infty$. The ordinary exponent retains only the maximum of the two independent parity mechanisms.
 
+**Which escape behavior is typical?** Continuum many realizations of every exponent pair in every open interval do not make those pairs equally common in measure or category. Instead, the two notions of typicality select opposite corners of the rectangle.
+
+::: {.remark #rem-appm-typical-escape-laws title="Measure and category select opposite escape laws (manual derivation)"}
+Let $I=(1/2,3/4)$, retain the preceding $L(\alpha),U(\alpha)$, and define
+
+$$
+\begin{aligned}
+A&=\{\alpha\in I\setminus\mathbb Q:(L(\alpha),U(\alpha))=(1/2,1/2)\},\\
+G&=\{\alpha\in I\setminus\mathbb Q:(L(\alpha),U(\alpha))=(0,\infty)\}.
+\end{aligned}
+$$
+
+Density, category and measure in the table are relative to $I$; the dimension statements hold in every nonempty open subinterval.
+
+| Frequency set | Lebesgue measure | Baire category | Hausdorff dimension |
+| --- | --- | --- | --- |
+| $A$ | Full measure | Dense and meagre | $1$ |
+| $G$ | Measure zero | Dense $G_\delta$, comeagre | $0$ |
+
+In every such subinterval, $G$ still has continuum cardinality. For fixed $\alpha\in A$, $R_\alpha(\tau)=\tau^{-1/2+o(1)}$. For fixed $\alpha\in G$, escape still tends to infinity, but every eventual lower power envelope $c\tau^{-a}$ and every eventual upper power envelope $C\tau^{-b}$ fails, where $a,b,c,C>0$. This is a **manual derivation, not checked in Lean**; typicality concerns the model's frequency parameter, not time or the distribution of actual Riemann zeros.
+:::
+
+**One tail cover controls measure and dimension.** For $v\ge1$ and $q\ge2$, put
+
+$$
+\begin{aligned}
+B_q(v)&=I\cap\bigcup_{p=0}^{q}
+ (p/q-q^{-v-1},p/q+q^{-v-1}),\\
+E(v)&=\bigcap_{N\ge2}\bigcup_{q\ge N}B_q(v).
+\end{aligned}
+$$
+
+If $\alpha\in I$ satisfies $|\alpha q-p|<q^{-v}$, then $p\in\{0,\ldots,q\}$: the error is less than one and $q/2<\alpha q<3q/4$. Thus unbounded-denominator approximations in either parity class belong to this unrestricted cover, which also permits unreduced pairs. The $q$th layer has at most $q+1$ intervals of diameter $2q^{-v-1}$. Every denominator tail covers $E(v)$, so for $v>1$,
+
+$$
+\operatorname{Leb}^*(E(v))
+ \le4\sum_{q\ge N}q^{-v}
+ \le\frac{4(N-1)^{1-v}}{v-1}\longrightarrow0.
+$$
+
+The last step compares a decreasing power with its integral. More generally, if $s>0$ and $s(v+1)>2$, the same cover has maximum diameter at most $2N^{-v-1}\to0$, while its sum of $s$th powers of diameters satisfies
+
+$$
+2^{s+1}\sum_{q\ge N}q^{1-s(v+1)}
+ \le\frac{2^{s+1}(N-1)^{2-s(v+1)}}{s(v+1)-2}
+ \longrightarrow0.
+$$
+
+Consequently $E(v)$ has zero $s$-dimensional Hausdorff measure and $\dim_H E(v)\le2/(v+1)$. This uses only the diameter-cover definition of Hausdorff measure; fixed normalizations do not change null sets or dimension.
+
+Remove the rationals and all $E(1+1/m)$, $m\ge1$, from $I$. The remainder has full measure. For any remaining $\alpha$, an exponent $w_c>1$ would allow $1+1/m<w_c$; downward closure of the approximation property would force $\alpha\in E(1+1/m)$, a contradiction. Both parity exponents were already proved to be at least one. They therefore both equal one on the remainder, and the phase-transfer formulas give $L=U=1/2$. Conversely, that pair forces both exponents to equal one. Approximation conditions are countable unions and intersections of open intervals, intersected with the irrationals; testing the exponents at these countable thresholds also makes $A$ measurable. Hence $A$ has full measure and is dense in every nonempty open subinterval. Equality of its finite lower and upper limits means that, for every $\delta>0$, a threshold depending on $\alpha,\delta$ gives
+
+$$
+\tau^{-1/2+\delta}<R_\alpha(\tau)<\tau^{-1/2-\delta}
+$$
+
+at every sufficiently small $\tau>0$. No threshold uniform in frequency, or fixed comparison constants at exponent exactly $1/2$, are asserted. Every open subinterval meets $A$ in positive measure and therefore dimension one: for $0<s<1$, a cover by sets of diameter at most $\epsilon$ has $s$-cost at least $\epsilon^{s-1}$ times that positive outer measure. Let $\epsilon\downarrow0$ and use the dimension upper bound for the real line.
+
+**Density must be proved for each parity condition.** For $c\in\{\mathrm{opp},\mathrm{oo}\}$ and positive integers $k,N$, define
+
+$$
+O_c(k,N)=I\cap
+ \bigcup_{\substack{(p,q)\in\mathcal P_c\\q>N,\ q\ge2}}
+ (p/q-q^{-k-1},p/q+q^{-k-1}).
+$$
+
+These sets are relatively open and dense. Given an open interval in $I$ with midpoint $x$, choose arbitrarily large even denominators $q$ for the opposite-parity class, and arbitrarily large odd denominators for the odd/odd class. In each case choose an odd integer $p$ nearest $qx$. Then $|p/q-x|\le1/q$, so a sufficiently large denominator puts the center inside the given interval. The center belongs to the displayed interval of positive radius. No reduction of fractions is needed.
+
+The irrationals themselves are a dense $G_\delta$, obtained by deleting each rational singleton. Baire's theorem therefore makes
+
+$$
+G_0=(I\setminus\mathbb Q)\cap
+ \bigcap_{\substack{c\in\{\mathrm{opp},\mathrm{oo}\}\\k,N\ge1}}O_c(k,N)
+$$
+
+a dense $G_\delta$ and comeagre. Irrationality makes the errors strictly positive; the intersection says exactly that every positive integer exponent permits unbounded-denominator approximation in each class. Thus $G_0=\{w_{\mathrm{opp}}=w_{\mathrm{oo}}=\infty\}=G$, not merely a comeagre subset of $G$. Since $G$ is disjoint from full-measure $A$, it is null; since $A\subset I\setminus G$, it is meagre. Also $G\subset E(k)$ for every integer $k\ge1$. Given $s>0$, choose $s(k+1)>2$; the tail cover gives $\dim_H G=0$.
+
+Dimension zero does not imply countability. To establish the local cardinality explicitly, enumerate the dense open sets defining $G$ as $V_1,V_2,\ldots$ and choose a nondegenerate closed interval inside the prescribed open subinterval. At each step, inside every existing interval's interior intersected with the next $V_n$, choose two disjoint nondegenerate closed subintervals, with lengths at most $2^{-n}$ at level $n$. Density and openness ensure this is always possible. Every infinite binary sequence determines a unique nested limit point in all the $V_n$; distinct sequences separate at disjoint sibling intervals. This gives continuum many points of $G$ in that subinterval.
+
+The same cover bounds each exact heat-exponent level. If $w_c\ge M>1$, then $\alpha\in E(v)$ for every $1<v<M$. Letting $v\uparrow M$ gives dimension at most $2/(M+1)$. The dimension of the union of the two class sets is at most the maximum of their upper bounds. Thus, for an attainable $(\ell,u)$, put $M=\max\{1/(2\ell),2u\}$ to obtain
+
+$$
+\dim_H\{\alpha\in I\setminus\mathbb Q:
+ (L(\alpha),U(\alpha))=(\ell,u)\}
+ \le\frac2{1+M}.
+$$
+
+The right side is zero when $\ell=0$ or $u=\infty$; when $M=1$, use the ambient dimension bound one. The regular level attains dimension one. No matching lower bounds for the other finite levels, and hence no complete dimension spectrum, are proved here.
+
+Finally fix $\alpha\in G$. Lower limit zero gives arbitrarily small times with $R_\alpha(\tau)<\tau^{-\delta}$ for each $\delta>0$; infinite upper limit gives arbitrarily small times with $R_\alpha(\tau)>\tau^{-B}$ for each $B>0$. These need not be the same times. Choose $\delta=a/2$ and $B=b+1$, respectively, and take time sufficiently small to violate any specified lower envelope $c\tau^{-a}$ and upper envelope $C\tau^{-b}$. This coexists with escape tending to infinity and the vertical $O(\sqrt\tau)$ bound for every nonreal zero. The concrete frequencies below retain explicit witness times and constants that this typicality classification does not provide.
+
 **One fixed computable counterexample.** Define
 
 $$
