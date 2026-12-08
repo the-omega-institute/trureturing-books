@@ -547,7 +547,90 @@ Both Grams have trace $37$, while their determinants are $\det(C^*C)=5$ and $\de
 
 The cycle coefficient field can have exponential degree. For any $\beta\ge1$, choose distinct primes $p_j\equiv1\pmod4$ and Gaussian integers $z_j$ with $|z_j|^2=p_j$, and take the direct sum of blocks $\begin{pmatrix}1&1\\1&z_j\end{pmatrix}$. Each block contributes one support cycle and the polynomial $X^2-(p_j+3)X+p_j+1-2\sqrt{p_j}$. In the product polynomial, the coefficient of $X^{2\beta-2}$ is an integer minus $2\sum_j\sqrt{p_j}$. Prime valuations show that the distinct prime square classes are independent, giving all $2^\beta$ independent sign automorphisms; taking the difference under a single-root sign switch also proves linear independence of these roots. Hence that coefficient has $2^\beta$ distinct conjugates, and the full coefficient field has degree exactly $2^\beta$. This establishes sharpness only for the coefficient-field degree, not an exponential lower bound on top singular-value degree or decision complexity; a direct sum's top norm can come from just one block.
 
-All interval computations are rational and need not construct the number field used in the proof. Clearing denominators preserves a polynomial bit-length bound in the full input $(B,h)$. Constructing the forest and all cycle products also costs polynomial time: each product has at most the sum of the input edge bit lengths. Now $k=O(2^{b_0}s^2\log T+\log(N+2))$. The two complete Grams, $O(\log R+k)$ positive-definiteness tests and integer square roots have polynomial bit cost in the input length and $k$ under reduced or fraction-free exact arithmetic; the preceding minor bounds control determinant bit lengths. Thus at fixed $r$ or fixed support cycle rank $\beta$, the trichotomy has polynomial bit cost in the full input, even when the latter allows unboundedly many edge radicals. In general this gives only an exponential precision upper bound, with no claim of general polynomial complexity, an exponential lower bound or practical speed. Target denominators, every source coordinate and all-conjugate bounds remain essential. This decision still acquires neither native entries, continuous tails nor the upper loss reserve needed for positive definiteness.
+All interval computations are rational and need not construct the number field in the proof. Denominator clearing, the forest and cycle products have polynomial input bit length and construction cost; each product has at most the sum of the input edge bit lengths. Under reduced or fraction-free exact arithmetic, the preceding minor bounds make Grams, positive-definiteness tests and integer square roots polynomial in the full input $(B,h)$ and $k$. Thus $k=O(2^{b_0}s^2\log T+\log(N+2))$ already gives a polynomial bound at fixed global cycle rank. Disconnected support strengthens this condition to fixed maximum local cycle rank.
+
+**A disconnected source needs only one local cycle field.** If the support has no edges, compare $h$ directly with $\delta=0$, including empty dimensions. Otherwise split into blocks $C_j$ along nontrivial connected components, retaining isolated rows and columns as zero coordinates of the complete source. Row and column permutations are isometries, and cross-block entries are exactly zero. Put
+
+$$
+\begin{aligned}
+s_j&=\min(m_j,n_j),&N_j&=m_jn_j,&
+R_j&=\max\left(1,\sum_{ab\in C_j}(|\Re C_{ab}|+|\Im C_{ab}|)\right),\\
+b_j&=\min(r_j,t_j),&s_*&=\max_j s_j,&N_*&=\max_jN_j,\\
+R_*&=\max_jR_j,&D_*&=4s_*\max_j(s_j2^{b_j}),&
+T_*&=2R_*+H,\qquad \mathrm{sep}_*=T_*^{-(D_*-1)}.
+\end{aligned}
+$$
+
+Here $r_j,t_j$ are computed separately within each component by the preceding square tests and fundamental-cycle products. Set $\sigma_j=\||C_j|\|$, $\nu_j=\|C_j\|$. For any column-block decomposition of $x$, one has $\|Cx\|^2=\sum_j\|C_jx_j\|^2\le(\max_j\nu_j)^2\|x\|^2$. Extending a unit maximizing vector of a maximal block by zeros attains the bound; the same holds for the modulus matrix. Hence
+
+$$
+\sigma_C=\max_j\sigma_j,\qquad \nu_C=\max_j\nu_j,
+\qquad \sigma_C=\sigma_{j_+},\quad \nu_C=\nu_{j_-}
+$$
+
+selects two winners, which need not coincide. This is a choice in the proof; the algorithm need not identify the winners among irrational norms exactly.
+
+Apply the cycle-field expansion only to the modulus winner. Its coefficient field $F_{j_+}$ satisfies $[F_{j_+}:\mathbb Q]\le2^{b_{j_+}}$, and $\sigma_{j_+}$ satisfies a monic polynomial of degree $2s_{j_+}$ over its ring of integers. The signed winner instead has a Gaussian-integer Hermitian Gram whose real characteristic coefficients are integers. Thus $\nu_{j_-}$ satisfies a monic integer polynomial of degree $2s_{j_-}$, requiring no second component's cycle field. Consequently
+
+$$
+M=F_{j_+}(\sigma_{j_+},\nu_{j_-}),\qquad
+[M:\mathbb Q]\le4s_{j_+}s_{j_-}2^{b_{j_+}}\le D_*.
+$$
+
+Both norms and $\alpha=\sigma_{j_+}-\nu_{j_-}-H$ are algebraic integers. Extend any embedding of $M$, restricted to $F_{j_+}$, to that component's full edge-radical field. Edge sign changes still give a real matrix's PSD Gram, so $|\tau(\sigma_{j_+})|\le R_{j_+}$. All roots of the signed integer polynomial are signed singular values, giving $|\tau(\nu_{j_-})|\le R_{j_-}$. No embedding is required to preserve a maximal norm or positivity ordering. Every conjugate of $\alpha$ is therefore bounded by $T_*$; its nonzero integer norm gives
+
+$$
+1\le|\operatorname{Norm}_{M/\mathbb Q}(\alpha)|
+\le|\alpha|T_*^{D_*-1},\qquad
+\delta\ne h\Longrightarrow |\delta-h|\ge\mathrm{sep}_*/d.
+$$
+
+This constructs no compositum of all component cycle fields and removes neither singular-value extension factor.
+
+The rational algorithm processes every component. Take
+
+$$
+k=\left\lceil\log_2(2(N_*+2))\right\rceil
+ +(D_*-1)\left\lceil\log_2T_*\right\rceil,
+\qquad \varepsilon=2^{-k}\le\frac{\mathrm{sep}_*}{2(N_*+2)}.
+$$
+
+For every $C_j$, construct $L_j$ on this common grid by entrywise integer square root, leaving cross-block and isolated coordinates exactly zero. Each block error norm is at most $\sqrt{N_j}\varepsilon\le N_*\varepsilon$; orthogonal blocking makes the full error norm the maximum block error. For $\lambda=\|L\|=\max_j\|L_j\|$, this gives $\lambda\le\sigma_C\le\lambda+N_*\varepsilon$. Starting from zero and a power of two strictly greater than $R_*$, bisect each $C_j,L_j$ to strict rational caps $\nu_j<c_j\le\nu_j+\varepsilon$, $\|L_j\|<\ell_j\le\|L_j\|+\varepsilon$. Taking maxima of rational numbers suffices:
+
+$$
+\begin{aligned}
+c_C&=\max_jc_j,&\nu_C&<c_C\le\nu_C+\varepsilon,\\
+c_L&=\max_j\ell_j,&\lambda&<c_L\le\lambda+\varepsilon,\\
+a&=c_L-c_C-H-\varepsilon\le\alpha,&
+\alpha&\le b=c_L-c_C-H+(N_*+1)\varepsilon,\\
+b-a&=(N_*+2)\varepsilon\le\mathrm{sep}_*/2.
+\end{aligned}
+$$
+
+Strictness follows from the cap of a true maximal block exceeding its norm; every block cap is also at most the full maximal norm plus $\varepsilon$. Tied winners cause no difficulty. Use the same three branches $a>0$, $b<0$, or an interval containing zero; separation proves exact equality in the last branch.
+
+The positive branch also satisfies $\lambda-(c_C+H)\ge\alpha-(N_*+1)\varepsilon>\mathrm{sep}_*/2$. Eliminating $(c_C+H)^2I-L_j^TL_j$ block by block therefore returns a nonnegative integer strict witness in at least one block; extension by zeros gives a witness for the complete $L$. Upper factors must instead cover every signed block at the same global cap $c_C$, since $c_C>\nu_j$. Assemble the positive factors of all $c_C^2I-C_j^*C_j$ and the $c_C^2$ diagonal factors on isolated columns into the full Gram. Finally apply the preceding $d,d^2$ scaling. A lower witness occupying one block does not permit the upper certificate to omit other blocks.
+
+Why not take extrema of the block losses directly? Let $U=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $B=U\oplus[3/2]$. The modulus norm is $2$, the signed norm is $3/2$, and $\delta=1/2$. The block losses are $2-\sqrt2$ and zero; neither their maximum nor their minimum equals the full loss. Replacing the scalar by $2$ makes the full loss zero despite a strict-loss block. The exact identity is
+
+$$
+\delta(C)=\min_j\bigl[(\sigma_C-\sigma_j)+(\sigma_j-\nu_j)\bigr].
+$$
+
+Both terms are nonnegative, so zero loss is equivalent to the existence of a zero-loss block attaining the full modulus norm, consistent with the preceding balanced-component criterion.
+
+Each block in the independent-prime family above has $s_j=2$, $N_j=4$, $b_j=1$, giving $D_*=32$ regardless of the number of blocks. Write $z_j=a_j+iv_j$, so $R_j=3+|a_j|+|v_j|$. Since $v_j\ne0$, each signed determinant $p_j+1-2a_j$ strictly exceeds its modulus determinant $p_j+1-2\sqrt{p_j}$ at equal trace, proving $\sigma_j>\nu_j$ in every block. Evaluating at the signed winner gives the full $\sigma_C>\nu_C$. This is a strict-loss family, rather than a zero-loss forest shortcut around separation.
+
+For a concrete instance take
+
+$$
+(z_j)=(1+2i,2+3i,1+4i,2+5i,1+6i,4+5i),\qquad
+(p_j)=(5,13,17,29,37,41),\qquad H=0.
+$$
+
+Here $R_*=12$, $T_*=24$, $N_*=4$, so the local bound is $k=4+31\cdot5=159$. The global bound uses $s=12$, $b_0=6$, $R=54$, $N=144$, giving $D=36864$, $k=9+36863\cdot7=258050$. These compare proved sufficient precision bounds, not minimal precision or measured speed.
+
+In general, $k=O(s_*\max_j(s_j2^{b_j})\log T_*+\log(N_*+2))$. Blocking, square tests and cycle products remain polynomial in the input; each block needs $O(\log R_*+k)$ exact positive-definiteness tests, with the preceding integer-minor bounds controlling intermediate bit lengths. Thus fixed maximum local $b_j$, in particular fixed maximum local support cycle rank, gives polynomial total bit cost in the full input even with unbounded component count and total cycle rank. Component count still contributes input/output and arithmetic cost, and target denominators remain part of the input; no prime factorization or winning-block oracle is needed. General polynomial complexity or an exponential lower bound is still not claimed. This improvement requires exactly disconnected support: small nonzero cross-block entries can merge all components. Approximate blocking requires a separate error debit and does not justify deleting weak native entries. Every source coordinate and all-conjugate bound remain, without acquiring native entries, continuous tails or the upper loss reserve needed for positive definiteness.
 
 **Sharp precision for the dyadic cap format.** For integers $q\ge0$, put $t=2^{-q}$, $z=(1-t^2+2it)/(1+t^2)$ and $B=\begin{pmatrix}1&1\\1&z\end{pmatrix}$. Then $P$ is the all-ones matrix and $\sigma=2$. Writing $r=\sqrt{1+t^2}$, the Gram eigenvalues are $2\pm2/r$, hence
 
