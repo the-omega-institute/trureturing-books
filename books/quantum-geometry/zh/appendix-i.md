@@ -28,68 +28,68 @@ $$
 (p_2 - q_2) + \int_{1}^{p_2/q_2} \frac{p_2 - s q_2}{s}\,ds = (p_2 - q_2) + p_2 \ln\frac{p_2}{q_2} - (p_2 - q_2) = \frac{2}{3}\ln 2.
 $$
 
-两点相加得到总代价 $-\frac{1}{3}\ln 2 + \frac{2}{3}\ln 2 = \frac{1}{3}\ln 2$。任何其他能制备出同一对 $(\rho, \sigma)$ 的经典源经条件期望合并到后验坐标 $t \in [0, 1]$ 时，凸性都不会令闭透视代价增大，因此这枚集中于 $\{1/3, 2/3\}$ 的两原子矩族直接达到了扩展值下确界 $\frac{1}{3}\ln 2 \neq \perp$。
+两点相加得到总代价 $-\frac{1}{3}\ln 2 + \frac{2}{3}\ln 2 = \frac{1}{3}\ln 2$。任何其他能制备出同一对 $(\rho, \sigma)$ 的经典源经条件期望合并到后验坐标 $t \in [0, 1]$ 时，凸性都不会令闭透视代价增大，因此这枚集中于 $\{1/3, 2/3\}$ 的两原子矩族直接达到了扩展值下确界 $\frac{1}{3}\ln 2 > -\infty$。
 
-将上述结构精确化为冻结声明所使用的分析对象：
+将上述结构精确化为以下分析对象：
 
-1. **序正规泛函与冯·诺依曼代数载体**：设 $(H : \mathsf{Type}\;v)$ 为完备复内积空间，$M$ 为 $H$ 上的具体冯·诺依曼代数（`VonNeumannAlgebra H`），记其底层含幺 $C^*$-子代数为 $A := M.\mathrm{toStarSubalgebra}$。连续线性泛函 $\varphi \in \operatorname{StrongDual}\;\mathbb{C}\;A$ 称为**序正规**（`IsOrderNormal φ`），若对 $A$ 中任意非空、向上有向的正元子集 $s$（满足 $\forall x \in s,\; 0 \le x$）及其最小上界 $a$（`IsLUB s a`），以及任意 $\varepsilon > 0$，总存在 $b \in s$ 使得一切满足 $b \le x$ 的 $x \in s$ 均有 $\|\varphi(a - x)\| < \varepsilon$。定理假设 $\rho, \sigma \in \operatorname{StrongDual}\;\mathbb{C}\;A$ 满足正性（在复数偏序 `ComplexOrder` 下，$\forall a \ge 0,\; 0 \le \rho(a)$ 且 $0 \le \sigma(a)$）且和泛函满足 `IsOrderNormal (ρ + σ)`。
-2. **正半轴凸生成元与闭透视扩展值代价**：设函数 $f : \mathbb{R} \to \mathbb{R}$ 在开正半轴 $I_{>0} := (0, \infty)$（记作 `Positive`）上满足实凸性 `hf : ConvexOn ℝ (Ioi 0) f`（$f$ 在 $(-\infty, 0]$ 上的函数值完全不进入后续定义）。记右导数 $\operatorname{rightDeriv}(f, x) := \operatorname{derivWithin}\;f\;(x, \infty)\;x$；因 $f$ 在 $(0, \infty)$ 上凸，$\operatorname{rightDeriv}(f, \cdot)$ 单调且右连续，从而定义 $(0, \infty)$ 上的 Stieltjes 函数 `curvatureDistribution hf` 及其曲率测度 $\kappa_f := \operatorname{curvature}(hf)$。对任意 $u, v \in \mathbb{R}$，定义双侧折页曲率余项（取值于 $\mathbb{R}_{\ge 0}^\infty$）：
-
-   $$
-   \operatorname{curvatureRemainder}(hf, u, v) := \int_{(0, 1]}^{-} \operatorname{ofReal}(t v - u)\,d\kappa_f(t) + \int_{(1, \infty)}^{-} \operatorname{ofReal}(u - t v)\,d\kappa_f(t),
-   $$
-
-   其中 `ofReal` 将非正实数截断为 $0$。对可测空间 $\alpha$ 上的测度 $\nu$ 与实函数 $p, q : \alpha \to \mathbb{R}$，定义取值于扩展实数系 $\operatorname{EReal} = \mathbb{R} \cup \{\perp, \top\}$（即 $[-\infty, +\infty]$）的**闭透视代价**（`closedPerspectiveCost`）：
+1. **序正规泛函与冯·诺依曼代数载体**：设 $H$ 为完备复希尔伯特空间，$M$ 为 $H$ 上的具体冯·诺依曼代数（视为含幺 $C^*$-子代数），记 $M^*$ 为其连续线性对偶空间。连续线性泛函 $\varphi \in M^*$ 称为**序正规**，若对 $M$ 中任意非空、向上有向的正元子集 $s$（满足 $\forall x \in s,\; 0 \le x$）及其最小上界 $a$，以及任意 $\varepsilon > 0$，总存在 $b \in s$ 使得一切满足 $b \le x$ 的 $x \in s$ 均有 $\|\varphi(a - x)\| < \varepsilon$。定理假设 $\rho, \sigma \in M^*$ 均为正泛函（对一切 $a \ge 0$ 有 $\rho(a) \ge 0$ 且 $\sigma(a) \ge 0$），且和泛函 $\rho + \sigma$ 为序正规泛函。
+2. **正半轴凸生成元与闭透视扩展值代价**：设函数 $f : \mathbb{R} \to \mathbb{R}$ 在开正半轴 $(0, \infty)$ 上实凸（$f$ 在 $(-\infty, 0]$ 上的取值完全不进入后续构造）。其右导数 $f'_+(x)$ 在 $(0, \infty)$ 上单调且右连续，从而诱导出 $(0, \infty)$ 上的 Borel 曲率测度 $\kappa_f$。对任意 $u, v \in \mathbb{R}$，定义双侧折页曲率余项（取值于 $[0, +\infty]$）：
 
    $$
-   \operatorname{closedPerspectiveCost}(hf, \nu, p, q) := \left(\int_\alpha \bigl(f(1)\,q(x) + \operatorname{rightDeriv}(f, 1)\,(p(x) - q(x))\bigr)\,d\nu(x) : \operatorname{EReal}\right) + \int_\alpha^{-} \operatorname{curvatureRemainder}(hf, p(x), q(x))\,d\nu(x).
+   R_f(u, v) := \int_{(0, 1]} (t v - u)_+\,d\kappa_f(t) + \int_{(1, \infty)} (u - t v)_+\,d\kappa_f(t),
    $$
 
-   注意此处两项分别由 Bochner 实积分向 $\operatorname{EReal}$ 的嵌入与非负扩展实数 Lebesgue 积分给出，无需在零点处计算未定义的商或对数；当曲率余项积分发散时，代价合法地取 $+\infty = \top \in \operatorname{EReal}$。
-3. **后验矩相容族与正规 $L^1$ 逆测试**：记紧区间 $\operatorname{Interval} := [0, 1]$，连续后验坐标函数为 $\operatorname{posterior} \in C(\operatorname{Interval}, \mathbb{C})$，$t \mapsto t$。一个后验矩相容族 $F \in \operatorname{Family}(\rho, \sigma)$ 是映射 $F : C(\operatorname{Interval}, \mathbb{C}) \to \operatorname{WeakDual}\;\mathbb{C}\;A$，满足对函数加法与复数乘的线性性、逐点非负函数对正算子的保正性，以及两条边界矩等式 $F(1) = \rho + \sigma$ 与 $F(\operatorname{posterior}) = \rho$（由线性性自动推出 $F(1 - \operatorname{posterior}) = \sigma$）。其诱导强对偶线性映射记为 `linearMap F : C(Interval, ℂ) →ₗ[ℂ] StrongDual ℂ A`；紧支实连续函数 $u \mapsto \operatorname{Re}\bigl((\operatorname{linearMap}\;F\;u)(1)\bigr)$ 由 Riesz–Markov–Kakutani 表示定理诱导 $[0, 1]$ 上的 Borel 测度 `scalarMeasure F`，其提升到宇宙层级 $u$ 的 `ULift.{u} Interval` 推前测度记为 `liftedMeasure.{u} (scalarMeasure F)`，而族代价定义为
+   其中 $(r)_+ := \max(r, 0)$ 将非正实数截断为 $0$。对可测空间 $\alpha$ 上的测度 $\nu$ 与实函数 $p, q : \alpha \to \mathbb{R}$，定义取值于扩展实数系 $[-\infty, +\infty]$ 的**闭透视代价**：
 
    $$
-   \operatorname{familyCost}(hf, F) := \operatorname{closedPerspectiveCost}\bigl(hf,\, \operatorname{scalarMeasure}(F),\, (t \mapsto t),\, (t \mapsto 1 - t)\bigr).
+   C_f(\nu; p, q) := \int_\alpha \bigl(f(1)\,q(x) + f'_+(1)\,(p(x) - q(x))\bigr)\,d\nu(x) + \int_\alpha R_f(p(x), q(x))\,d\nu(x).
    $$
 
-   另一方面，给定可测空间 $(X, \mu)$，一个**正规 $L^1$ 制备** `NormalL1Preparation μ` 是 $\mathbb{C}$-线性映射 $\Gamma_0 : L^1(\mu; \mathbb{C}) \to \operatorname{StrongDual}\;\mathbb{C}\;A$，它将 $\mu$-几乎处处非负函数映为正泛函、满足质量恒等式 $\Gamma_0(h)(1) = \int_X h\,d\mu$，且每个输出 $\Gamma_0(h)$ 均满足 `IsOrderNormal`。一个**正规 $L^1$ 逆测试** `NormalL1ReverseTest ρ σ μ` 则由一个正规 $L^1$ 制备配上一对可测、$\mu$-可积、$\mu$-几乎处处非负的实函数 $p, q : X \to \mathbb{R}$ 组成，使其复值 $L^1$ 类在制备映射下分别等于 $\rho$ 与 $\sigma$。遍历宇宙 $u$ 中一切可测空间 $(X : \mathsf{Type}\;u)$、$\sigma$-有限测度 $\mu$、正规 $L^1$ 制备及满足 $\Gamma_0(p) = \rho$、$\Gamma_0(q) = \sigma$ 的 $\mu$-几乎处处非负函数对 $p, q \in L^1(\mu; \mathbb{C})$，所得闭透视代价集合记为 `attainableCosts.{u} hf ρ σ : Set EReal`。
+   两项分别由实 Bochner 积分与非负扩展实数 Lebesgue 积分给出，无需在零点处计算未定义的商或对数；当曲率余项积分发散时，代价合法地取 $+\infty$。
+3. **后验矩相容族与正规 $L^1$ 逆测试**：记紧区间 $I := [0, 1]$，后验坐标函数为 $\operatorname{id}(t) = t$。一个后验矩相容族 $F \in \mathcal{F}(\rho, \sigma)$ 是 $\mathbb{C}$-线性映射 $F : C([0, 1], \mathbb{C}) \to M^*$，将逐点非负连续函数映为正泛函，并满足两条边界矩等式 $F(1) = \rho + \sigma$ 与 $F(\operatorname{id}) = \rho$（由线性性自动推出 $F(1 - \operatorname{id}) = \sigma$）。对紧支实连续函数 $u \mapsto \operatorname{Re}\bigl(F(u)(1)\bigr)$ 应用 Riesz–Markov–Kakutani 表示定理，即得 $[0, 1]$ 上的标量 Borel 测度 $\nu_F$，其族代价定义为
+
+   $$
+   C_f(F) := C_f\bigl(\nu_F;\, t \mapsto t,\, t \mapsto 1 - t\bigr).
+   $$
+
+   另一方面，给定可测空间 $(X, \mu)$，一个**正规 $L^1$ 制备**是 $\mathbb{C}$-线性映射 $\Gamma_0 : L^1(\mu; \mathbb{C}) \to M^*$，它将 $\mu$-几乎处处非负函数映为正泛函、满足质量恒等式 $\Gamma_0(h)(1) = \int_X h\,d\mu$，且每个输出 $\Gamma_0(h)$ 均为序正规泛函。一个**正规 $L^1$ 逆测试**则由一个正规 $L^1$ 制备配上一对可测、$\mu$-可积、$\mu$-几乎处处非负的实函数 $p, q : X \to \mathbb{R}$ 组成，使得 $\Gamma_0(p) = \rho$ 且 $\Gamma_0(q) = \sigma$。在固定集合论宇宙层级内遍历一切可测空间 $(X, \mu)$（$\mu$ 为 $\sigma$-有限测度）、正规 $L^1$ 制备及制备 $(\rho, \sigma)$ 的非负密度对 $(p, q)$，所得闭透视代价集合记为 $\mathcal{A}_f(\rho, \sigma) \subseteq [-\infty, +\infty]$。
 
 ::: {.theorem #thm-appi-reverse-test-attainment lean="D5/S3/Quantum/Divergence/GeneralConvexReverseTestAttainment.original_reverse_test_extended_attainment" title="一般凸逆测试的扩展值最小代价可达性"}
-设 $u, v$ 为宇宙层级，$(H : \mathsf{Type}\;v)$ 为完备复内积空间，$M$ 为 $H$ 上的冯·诺依曼代数（`VonNeumannAlgebra H`），$\rho, \sigma \in \operatorname{StrongDual}\;\mathbb{C}\;M.\mathrm{toStarSubalgebra}$ 满足对一切 $a \ge 0$ 有 $0 \le \rho(a)$ 与 $0 \le \sigma(a)$，且满足序正规条件 `IsOrderNormal (ρ + σ)`。则对任意满足 `hf : ConvexOn ℝ (Ioi 0) f` 的函数 $f : \mathbb{R} \to \mathbb{R}$，存在后验矩相容族 $F \in \operatorname{Family}(\rho, \sigma)$，同时满足以下性质：
+设 $H$ 为完备复希尔伯特空间，$M$ 为 $H$ 上的具体冯·诺依曼代数，$\rho, \sigma \in M^*$ 为正泛函且 $\rho + \sigma$ 为序正规泛函。则对任意在开正半轴 $(0, \infty)$ 上凸的实函数 $f : \mathbb{R} \to \mathbb{R}$，存在后验矩相容族 $F \in \mathcal{F}(\rho, \sigma)$，同时满足以下性质：
 
 1. **族代价达到扩展值下确界**：
 
    $$
-   \operatorname{familyCost}(hf, F) = \inf \operatorname{attainableCosts}.\{u\}(hf, \rho, \sigma);
+   C_f(F) = \inf \mathcal{A}_f(\rho, \sigma);
    $$
 
-2. **下界非退化与零态归零**：$\inf \operatorname{attainableCosts}.\{u\}(hf, \rho, \sigma) \neq \perp$（严格排除 $-\infty$），且若 $\rho = 0$ 与 $\sigma = 0$ 同时成立，则 $\inf \operatorname{attainableCosts}.\{u\}(hf, \rho, \sigma) = 0$；
-3. **测度正则性与有限性**：标量矩测度 $\operatorname{scalarMeasure}(F)$ 为正则测度（`Regular`），且其宇宙提升测度 $\operatorname{liftedMeasure}.\{u\}(\operatorname{scalarMeasure}(F))$ 为有限测度（`IsFiniteMeasure`）；
-4. **达到下确界的正规 $L^1$ 逆测试实现**：在提升测度 $\mu_F := \operatorname{liftedMeasure}.\{u\}(\operatorname{scalarMeasure}(F))$ 上存在正规 $L^1$ 逆测试 $R : \operatorname{NormalL1ReverseTest}\;\rho\;\sigma\;\mu_F$，其密度函数为 $R.p(x) = x.\mathrm{down}.\mathrm{val}$ 与 $R.q(x) = 1 - x.\mathrm{down}.\mathrm{val}$，且
+2. **下界非退化与零态归零**：$\inf \mathcal{A}_f(\rho, \sigma) > -\infty$，且若 $\rho = 0$ 与 $\sigma = 0$ 同时成立，则 $\inf \mathcal{A}_f(\rho, \sigma) = 0$；
+3. **测度正则性与有限性**：标量矩测度 $\nu_F$ 为 $[0, 1]$ 上的正则有限 Borel 测度（将其提升至候选逆测试所在宇宙层级后仍为有限测度 $\mu_F$）；
+4. **达到下确界的正规 $L^1$ 逆测试实现**：在测度空间 $([0, 1], \mu_F)$ 上存在以 $p(t) = t$ 与 $q(t) = 1 - t$ 为密度函数的正规 $L^1$ 逆测试，制备 $(\rho, \sigma)$ 且满足
 
    $$
-   \operatorname{closedPerspectiveCost}(hf, \mu_F, R.p, R.q) = \inf \operatorname{attainableCosts}.\{u\}(hf, \rho, \sigma);
+   C_f(\mu_F; p, q) = \inf \mathcal{A}_f(\rho, \sigma);
    $$
 
-5. **区间 $L^1$ 上的压缩正规正算子延拓**：存在连续复线性算子
+5. **区间 $L^1$ 上的压缩正规正算子延拓**：存在有界复线性算子
 
    $$
-   \Gamma : L^1\bigl(\operatorname{Interval}, \operatorname{scalarMeasure}(F); \mathbb{C}\bigr) \longrightarrow_L \operatorname{StrongDual}\;\mathbb{C}\;M.\mathrm{toStarSubalgebra},
+   \Gamma : L^1\bigl([0, 1], \nu_F; \mathbb{C}\bigr) \longrightarrow M^*,
    $$
 
-   使得对所有 $g \in C(\operatorname{Interval}, \mathbb{C})$ 有 $\Gamma([g]_{L^1}) = \operatorname{linearMap}\;F\;g$；对所有 $h \in L^1$ 输出满足 `IsOrderNormal (Γ h)` 且满足质量恒等式 $(\Gamma h)(1) = \int_{\operatorname{Interval}} h(t)\,d\operatorname{scalarMeasure}(F)(t)$；若 $h$ 关于 $\operatorname{scalarMeasure}(F)$ 几乎处处满足 $0 \le h(t)$，则对一切正元 $a \ge 0$ 有 $0 \le (\Gamma h)(a)$；算子范数满足 $\|\Gamma\| \le 1$；且在后验坐标函数上精确制备目标泛函：
+   使得对所有 $g \in C([0, 1], \mathbb{C})$ 有 $\Gamma([g]_{L^1}) = F(g)$；对所有 $h \in L^1(\nu_F; \mathbb{C})$，输出 $\Gamma(h)$ 序正规且满足质量恒等式 $(\Gamma h)(1) = \int_0^1 h(t)\,d\nu_F(t)$；若 $h$ 关于 $\nu_F$ 几乎处处非负，则 $\Gamma(h)$ 为正泛函；算子范数满足 $\|\Gamma\| \le 1$；且在后验坐标函数上精确制备目标泛函：
 
    $$
-   \Gamma([\operatorname{posterior}]_{L^1}) = \rho, \qquad \Gamma([1 - \operatorname{posterior}]_{L^1}) = \sigma.
+   \Gamma([\operatorname{id}]_{L^1}) = \rho, \qquad \Gamma([1 - \operatorname{id}]_{L^1}) = \sigma.
    $$
 
 :::
 
 ::: proof
-证明分为下界归约与正规实现两步。首先，对任意候选 $\sigma$-有限可测空间 $(X, \mu)$ 上的正规 $L^1$ 制备及非负密度 $(p, q)$，利用源总质量 $m(x) = p(x)_+ + q(x)_+$ 对测度作正规化，并沿后验比值映射 $p/(p+q) \in [0, 1]$ 将源测度推前到紧区间 $\operatorname{Interval} = [0, 1]$；由 $f$ 在 $(0, \infty)$ 上的曲率折页表示与凸函数 Jensen 单调性，后验归并所得的矩族代价不超过原始候选逆测试的闭透视代价，而可积仿射基线与非负曲率余项积分保证下确界不可能落到 $\perp = -\infty$（当 $\rho = \sigma = 0$ 时零测度直接给出代价 $0$）。其次，在完备复内积空间 $H$ 上的具体冯·诺依曼代数 $M$ 中，利用 $\rho + \sigma$ 的序正规性与曲棍球棒（hockey-stick）谱分解族构造相容的后验矩族 $F \in \operatorname{Family}(\rho, \sigma)$，由紧区间上正线性泛函的 Riesz 表示提取正则有限测度 $\nu = \operatorname{scalarMeasure}(F)$。因连续函数在 $L^1(\nu)$ 中稠密，且正分解下泛函范数受 $L^1$ 范数压缩控制（$\|\operatorname{linearMap}\;F\;g\| \le \|g\|_{L^1(\nu)}$），可将 `linearMap F` 唯一连续延拓为满足 $\|\Gamma\| \le 1$、保正、保积分质量且保持序正规性的连续线性算子 $\Gamma$，其在 $\operatorname{posterior}$ 与 $1 - \operatorname{posterior}$ 的 $L^1$ 类上分别还原 $\rho$ 与 $\sigma$。最后通过 `ULift.{u}` 将区间测度无损嵌入目标宇宙层级 $u$，即得落入 `attainableCosts.{u}` 并精确达到扩展值下确界的逆测试 $R$。完整证明由 Lean 内核检查。
+证明分为下界归约与正规实现两步。首先，对任意候选 $\sigma$-有限可测空间 $(X, \mu)$ 上的正规 $L^1$ 制备及非负密度 $(p, q)$，利用源总质量 $m(x) = p(x)_+ + q(x)_+$ 对测度作正规化，并沿后验比值映射 $p/(p+q) \in [0, 1]$ 将源测度推前到紧区间 $[0, 1]$；由 $f$ 在 $(0, \infty)$ 上的曲率折页表示与凸函数 Jensen 单调性，后验归并所得的矩族代价不超过原始候选逆测试的闭透视代价，而可积仿射基线与非负曲率余项积分保证下确界不可能落到 $-\infty$（当 $\rho = \sigma = 0$ 时零测度直接给出代价 $0$）。其次，在具体冯·诺依曼代数 $M$ 上，利用 $\rho + \sigma$ 的序正规性与曲棍球棒（hockey-stick）谱分解族构造相容的后验矩族 $F \in \mathcal{F}(\rho, \sigma)$，由紧区间上正线性泛函的 Riesz 表示提取正则有限测度 $\nu_F$。因连续函数在 $L^1(\nu_F)$ 中稠密，且正分解下泛函范数受 $L^1$ 范数压缩控制（$\|F(g)\| \le \|g\|_{L^1(\nu_F)}$），可将 $F$ 唯一连续延拓为满足 $\|\Gamma\| \le 1$、保正、保积分质量且保持序正规性的有界线性算子 $\Gamma$，其在 $\operatorname{id}$ 与 $1 - \operatorname{id}$ 的 $L^1$ 类上分别还原 $\rho$ 与 $\sigma$。最后将 $[0, 1]$ 上的测度无损嵌入候选逆测试所在宇宙层级，即得精确达到扩展值下确界的正规 $L^1$ 逆测试。完整证明由 Lean 内核检查。
 :::
 
-审读 [@thm-appi-reverse-test-attainment] 时必须守住三条边界：第一，“扩展值可达”是指某个具体逆测试的代价等于 $\operatorname{EReal}$ 中的下确界并排除了 $-\infty$（$\perp$），**绝不蕴涵**该最小代价必然有限——当 $\rho$ 不受 $\sigma$ 适当控制时，下确界与最小族代价可以同时等于 $+\infty$；第二，最优标量测度 $\operatorname{scalarMeasure}(F)$ 是 $[0, 1]$ 上的正则有限 Borel 测度，定理**不声称**它在一般无限维代数上必为有限个离散原子之和；第三，存在性依赖非构造分析延拓，不提供计算最优逆测试的数值算法。
+审读 [@thm-appi-reverse-test-attainment] 时必须守住三条边界：第一，“扩展值可达”是指某个具体逆测试的代价等于 $[-\infty, +\infty]$ 中的下确界并排除了 $-\infty$，**绝不蕴涵**该最小代价必然有限——当 $\rho$ 不受 $\sigma$ 适当控制时，下确界与最小族代价可以同时等于 $+\infty$；第二，最优标量测度 $\nu_F$ 是 $[0, 1]$ 上的正则有限 Borel 测度，定理**不声称**它在一般无限维代数上必为有限个离散原子之和；第三，存在性依赖非构造分析延拓，不提供计算最优逆测试的数值算法。
 
 ---
 
@@ -117,49 +117,49 @@ $$
 
 当且仅当 $\sqrt{x} = 2$（即 $x = 4 = W$）时取到严格唯一最小值 $1$！注意若误用朴素算术平均 $X_{\mathrm{arith}} = \frac{1 + 9}{2} = 5$，目标值变为 $(\sqrt{5} - 2)^2 + 1 = 10 - 4\sqrt{5} \approx 1.0557 > 1$；对偶平衡条件 $\sum_j w_j T_j = 1$ 恰恰在平方根切空间上抵消了一阶变分项，把非线性最小化直接锁死在 $W = 4$ 处。
 
-在任意阶数 $m \in \mathbb{N}$ 的复矩阵空间 $M_m(\mathbb{C}) := \operatorname{Matrix}\;(\operatorname{Fin}\;m)\;(\operatorname{Fin}\;m)\;\mathbb{C}$ 上，冻结模块采用如下精确定义：
+在任意阶数 $m \in \mathbb{N}$ 的复矩阵空间 $M_m(\mathbb{C})$ 上，相关对象精确定义如下：
 
-1. **连续函数演算幂与 Bures–Wasserstein 距离**：对矩阵 $X \in M_m(\mathbb{C})$ 与实指数 $p \in \mathbb{R}$，谱幂定义为连续函数演算 $\operatorname{mpow}(X, p) := \operatorname{cfc}(t \mapsto t^p, X)$（以下对 $p = 1/2$ 简记为 $X^{1/2}$）。两矩阵 $A, B \in M_m(\mathbb{C})$ 的 **Bures–Wasserstein 距离**（`buresWassersteinDistance`）定义为总函数
+1. **连续函数演算幂与 Bures–Wasserstein 距离**：对矩阵 $X \in M_m(\mathbb{C})$ 与实指数 $p \in \mathbb{R}$，谱幂 $X^p$ 由连续函数演算给出（对 $p = 1/2$ 即矩阵平方根 $X^{1/2}$）。两矩阵 $A, B \in M_m(\mathbb{C})$ 的 **Bures–Wasserstein 距离**定义为
 
    $$
    d_{\mathrm{BW}}(A, B) := \sqrt{\operatorname{Re}\operatorname{Tr}(A + B) - 2\,\operatorname{Re}\operatorname{Tr}\!\left(\bigl(A^{1/2} B A^{1/2}\bigr)^{1/2}\right)},
    $$
 
-   其中实平方根 `Real.sqrt` 在正定输入上取非负算术平方根（在负输入上按标准库总函数约定取 $0$，而当 $A, B$ 正定时根号内恒非负）。
-2. **形式重心选择算子**：给定权重 $w : \operatorname{Fin}\;n \to \mathbb{R}$ 与矩阵族 $A : \operatorname{Fin}\;n \to M_m(\mathbb{C})$，函数 `wassersteinBarycenter w A` 由经典选择算子 `Classical.epsilon` 选取满足 `X.PosDef` 且对一切满足 `Y.PosDef` 的 $Y \in M_m(\mathbb{C})$ 均成立
+   其中实平方根在正定输入上取非负算术平方根（对负实数取 $0$ 的总函数延拓在正定锥内部恒不触发）。
+2. **形式重心选择算子**：给定权重 $w_1, \dots, w_n \in \mathbb{R}$ 与矩阵族 $A_1, \dots, A_n \in M_m(\mathbb{C})$，重心选择算子 $\operatorname{Bary}_{\mathrm{BW}}(w, A)$ 在正定锥内选取一个严格正定矩阵 $X \succ 0$，使其对一切严格正定矩阵 $Y \succ 0$ 均满足
 
    $$
-   \sum_{j \in \operatorname{Fin}\;n} w_j\,d_{\mathrm{BW}}(X, A_j)^2 \le \sum_{j \in \operatorname{Fin}\;n} w_j\,d_{\mathrm{BW}}(Y, A_j)^2
+   \sum_{j=1}^{n} w_j\,d_{\mathrm{BW}}(X, A_j)^2 \le \sum_{j=1}^{n} w_j\,d_{\mathrm{BW}}(Y, A_j)^2.
    $$
 
-   的矩阵 $X$。因为 `Classical.epsilon` 是总函数，只有在证明了正定锥内存在唯一最小点之后，该选择值才精确收束为唯一重心。
+   在确立正定锥内存在唯一最小点之后，这一由 Hilbert 选择给出的总函数便精确收束为唯一重心。
 
 ::: {.theorem #thm-appi-bures-dual-barycenter lean="D5/S3/Quantum/Matrix/BuresWassersteinTransport.finite_barycenter_of_dual" title="Bures–Wasserstein 重心的对偶证书"}
-设 $m, n \in \mathbb{N}$，权重 $w : \operatorname{Fin}\;n \to \mathbb{R}$ 满足对一切 $j$ 有 $0 < w_j$ 且 $\sum_{j} w_j = 1$（该归一等式蕴涵 $n \ge 1$）。设矩阵族 $A, T : \operatorname{Fin}\;n \to M_m(\mathbb{C})$ 与矩阵 $W \in M_m(\mathbb{C})$ 满足以下正定性与对偶运输平衡条件：
+设 $m, n \in \mathbb{N}$，权重 $w_1, \dots, w_n \in \mathbb{R}$ 满足对一切 $j$ 有 $w_j > 0$ 且 $\sum_{j=1}^n w_j = 1$（该归一等式蕴涵 $n \ge 1$）。设复矩阵 $A_1, \dots, A_n, T_1, \dots, T_n, W \in M_m(\mathbb{C})$ 满足以下严格正定性与对偶运输平衡条件：
 
-1. 对每个 $j \in \operatorname{Fin}\;n$，$A_j$ 与 $T_j$ 均为严格正定矩阵（`(A j).PosDef` 且 `(T j).PosDef`），且 $W$ 为严格正定矩阵（`W.PosDef`）；
-2. **运输配对恒等式**：对每个 $j \in \operatorname{Fin}\;n$，有 $T_j W T_j = A_j$；
-3. **加权平衡恒等式**：$\sum_{j} w_j \cdot T_j = I_m$。
+1. 对每个 $j = 1, \dots, n$，$A_j \succ 0$ 且 $T_j \succ 0$，并且 $W \succ 0$；
+2. **运输配对恒等式**：对每个 $j = 1, \dots, n$，有 $T_j W T_j = A_j$；
+3. **加权平衡恒等式**：$\sum_{j=1}^n w_j T_j = I_m$。
 
 则以下三条结论同时成立：
 
-1. **正定锥内的全局最优性**：对任意满足 `X.PosDef` 的矩阵 $X \in M_m(\mathbb{C})$，
+1. **正定锥内的全局最优性**：对任意严格正定矩阵 $X \succ 0$，
 
    $$
-   \sum_{j} w_j\,d_{\mathrm{BW}}(W, A_j)^2 \le \sum_{j} w_j\,d_{\mathrm{BW}}(X, A_j)^2;
+   \sum_{j=1}^n w_j\,d_{\mathrm{BW}}(W, A_j)^2 \le \sum_{j=1}^n w_j\,d_{\mathrm{BW}}(X, A_j)^2;
    $$
 
-2. **正定锥内的严格唯一性**：对任意满足 `X.PosDef` 的矩阵 $X \in M_m(\mathbb{C})$，
+2. **正定锥内的严格唯一性**：对任意严格正定矩阵 $X \succ 0$，
 
    $$
-   \sum_{j} w_j\,d_{\mathrm{BW}}(X, A_j)^2 \le \sum_{j} w_j\,d_{\mathrm{BW}}(W, A_j)^2 \iff X = W;
+   \sum_{j=1}^n w_j\,d_{\mathrm{BW}}(X, A_j)^2 \le \sum_{j=1}^n w_j\,d_{\mathrm{BW}}(W, A_j)^2 \iff X = W;
    $$
 
-3. **重心选择算子定值**：$\operatorname{wassersteinBarycenter}(w, A) = W$。
+3. **重心选择算子定值**：$\operatorname{Bary}_{\mathrm{BW}}(w, A) = W$。
 :::
 
 ::: proof
-在严格正定假设下，对每个指标 $j$，将 $A_j = T_j W T_j$ 代入 $W$ 处的保真交叉项 $\bigl(W^{1/2} A_j W^{1/2}\bigr)^{1/2} = \bigl((W^{1/2} T_j W^{1/2})^2\bigr)^{1/2} = W^{1/2} T_j W^{1/2}$，两边取迹实部得 $\operatorname{Re}\operatorname{Tr}\bigl((W^{1/2} A_j W^{1/2})^{1/2}\bigr) = \operatorname{Re}\operatorname{Tr}(W T_j)$。对任意正定竞争矩阵 $X$，矩阵保真运输不等式与算子 Young 刚性（`fidelity_transport` 与 `fidelity_young_rigid`）以正定算子 $T_j$ 为对偶标尺，给出交叉迹上界 $2\,\operatorname{Re}\operatorname{Tr}\bigl((X^{1/2} A_j X^{1/2})^{1/2}\bigr) \le \operatorname{Re}\operatorname{Tr}(X T_j + T_j^{-1} A_j) = \operatorname{Re}\operatorname{Tr}(X T_j + W T_j)$，且等号成立具有严格刚性。用严格正权重 $w_j > 0$ 对 $j$ 求和，并代入平衡条件 $\sum_j w_j T_j = I_m$ 与归一条件 $\sum_j w_j = 1$，线性项 $\sum_j w_j\,\operatorname{Re}\operatorname{Tr}(X T_j) = \operatorname{Re}\operatorname{Tr}(X)$ 与目标函数中的 $\operatorname{Re}\operatorname{Tr}(X)$ 精确相消，直接推出 $\sum_j w_j\,d_{\mathrm{BW}}(W, A_j)^2 \le \sum_j w_j\,d_{\mathrm{BW}}(X, A_j)^2$；一旦反向不等式成立，由于每个 $w_j > 0$，每一项运输不等式都必须取等，算子 Young 刚性迫使对某指标（进而全部指标）有 $X = W$。最后，$W$ 自身满足 `W.PosDef` 且是该谓词下的唯一极小元，故 `Classical.epsilon` 定义的 `wassersteinBarycenter w A` 必等于 $W$。完整证明由 Lean 内核检查。
+在严格正定假设下，对每个指标 $j$，将 $A_j = T_j W T_j$ 代入 $W$ 处的保真交叉项 $\bigl(W^{1/2} A_j W^{1/2}\bigr)^{1/2} = \bigl((W^{1/2} T_j W^{1/2})^2\bigr)^{1/2} = W^{1/2} T_j W^{1/2}$，两边取迹实部得 $\operatorname{Re}\operatorname{Tr}\bigl((W^{1/2} A_j W^{1/2})^{1/2}\bigr) = \operatorname{Re}\operatorname{Tr}(W T_j)$。对任意正定竞争矩阵 $X \succ 0$，以正定算子 $T_j$ 为对偶标尺应用矩阵保真运输不等式与算子 Young 等号刚性，得交叉迹上界 $2\,\operatorname{Re}\operatorname{Tr}\bigl((X^{1/2} A_j X^{1/2})^{1/2}\bigr) \le \operatorname{Re}\operatorname{Tr}(X T_j + T_j^{-1} A_j) = \operatorname{Re}\operatorname{Tr}(X T_j + W T_j)$，且等号成立具有严格刚性。用严格正权重 $w_j > 0$ 对 $j$ 求和，并代入平衡条件 $\sum_j w_j T_j = I_m$ 与归一条件 $\sum_j w_j = 1$，线性项 $\sum_j w_j\,\operatorname{Re}\operatorname{Tr}(X T_j) = \operatorname{Re}\operatorname{Tr}(X)$ 与目标函数中的 $\operatorname{Re}\operatorname{Tr}(X)$ 精确相消，直接推出 $\sum_j w_j\,d_{\mathrm{BW}}(W, A_j)^2 \le \sum_j w_j\,d_{\mathrm{BW}}(X, A_j)^2$；一旦反向不等式成立，由于每个 $w_j > 0$，每一项运输不等式都必须取等，算子 Young 刚性迫使 $X = W$。最后，$W$ 自身严格正定且是正定锥内的唯一极小元，故重心选择算子 $\operatorname{Bary}_{\mathrm{BW}}(w, A)$ 必等于 $W$。完整证明由 Lean 内核检查。
 :::
 
 注意 [@thm-appi-bures-dual-barycenter] 的精确管辖范围：它是一条**有证书充分性与唯一性定理**——给定正定元组 $(W, T)$ 满足 $T_j W T_j = A_j$ 与 $\sum_j w_j T_j = I_m$ 时，保证正定域内的唯一极小化。它并未从零构造该对偶证书的求解算法，也不将无条件唯一性外推到含零特征值的奇异半正定矩阵边界。
@@ -170,7 +170,7 @@ $$
 
 前两节刻画了量子态之间的比较散度与正定运输中心；但当观察者面对一个有限经典标签 $x \in X$ 制备的量子态系综 $\{p(x), \rho_x\}$，且只被允许在接收端 $B$ 执行一次正算子值测量（POVM）去猜测隐含标签 $x$ 时，什么信息量直接约束了最优猜测成功率 $p_{\mathrm{guess}}$？冯·诺依曼熵给出的是渐近多拷贝编码极限（Holevo 界方向），而在单拷贝紧致下界方向上，Jozsa–Robb–Wootters **子熵（subentropy）** $Q(\rho)$ 则刻画了沿随机正交测量方向平均可提取的互信息下界。本节展示：经典—量子联合记录态相对于边缘混合态的**条件子熵**，从下方精确夹住了单次猜测错误率 $1 - p_{\mathrm{guess}}$ 与负对数猜测界 $-\ln p_{\mathrm{guess}}$。
 
-先在双标签单量子比特系综（$X = \{0, 1\},\, p(0) = p(1) = 1/2,\, B = \operatorname{Fin}\;2$）上亲手推演两个极端情形，同时看清为什么子熵必须用行列式积分定义而不能草率套用朴素谱差公式。对矩阵 $A$，子熵核为 $k_A(t) = \frac{t}{1+t} - \frac{1}{\operatorname{Re}\det(I + t^{-1} A)}$（$t > 0$），矩阵子熵为 $Q(A) = \int_0^\infty k_A(t)\,dt$：
+先在双标签单量子比特系综（$X = \{0, 1\},\, p(0) = p(1) = 1/2,\, |B| = 2$）上亲手推演两个极端情形，同时看清为什么子熵必须用行列式积分定义而不能草率套用朴素谱差公式。对矩阵 $A$，子熵核为 $k_A(t) = \frac{t}{1+t} - \frac{1}{\operatorname{Re}\det(I + t^{-1} A)}$（$t > 0$），矩阵子熵为 $Q(A) = \int_0^\infty k_A(t)\,dt$：
 
 - 对任意秩一纯态（如 $|0\rangle\langle 0| = \operatorname{diag}(1, 0)$），$\det(I + t^{-1}\operatorname{diag}(1, 0)) = 1 + t^{-1} = \frac{1+t}{t}$，倒数恰好等于 $\frac{t}{1+t}$，核函数恒为 $0$，故 $Q(|0\rangle\langle 0|) = 0$。
 - 对等权二重简并谱（如最大混合态 $\operatorname{diag}(1/2, 1/2)$），两个特征值相等 $\lambda_1 = \lambda_2 = 1/2$：教科书中常见的互异特征值分式和 $-\sum_i \bigl(\prod_{j \neq i}\frac{\lambda_i}{\lambda_i - \lambda_j}\bigr)\lambda_i\ln\lambda_i$ 在此处会出现分母为零的奇点，但行列式积分核完全光滑：
@@ -194,45 +194,45 @@ $$
    \ln 2 - \frac{1}{2} \approx 0.1931 \;\le\; 1 - \frac{1}{2} = \frac{1}{2} \;\le\; -\ln\frac{1}{2} = \ln 2 \approx 0.6931.
    $$
 
-现列出冻结定理所依赖的形式化定义（其中 $X, B$ 为具可判定相等性的有限类型 `[Fintype X] [DecidableEq X] [Fintype B] [DecidableEq B]`）：
+现列出以下精确定义（其中 $X, B$ 为有限指标集）：
 
-1. **有限维密度态与经典—量子记录态**：在 $C^*$-矩阵代数 `CStarMatrix n n ℂ` 上，密度态定义为子类型 `DensityState n := {rho : CStarMatrix n n ℂ // 0 ≤ rho ∧ Matrix.trace rho = 1}`（借助标准星代数同构 `CStarMatrix.ofMatrix` 与原始矩阵 `Matrix n n ℂ` 互换）。给定非负归一概率分布 $p : X \to \mathbb{R}$（$\forall x,\; 0 \le p(x)$ 且 $\sum_x p(x) = 1$，后者自动蕴涵 $X$ 非空）与条件态族 $\rho : X \to \operatorname{DensityState}\;B$（迹为 $1$ 自动蕴涵 $B$ 非空），边缘混合态为 $\operatorname{mixtureState}(p, hp, hs, \rho) := \sum_{x \in X} p(x)\,\rho(x) \in \operatorname{DensityState}\;B$；以正交基指针态 $\operatorname{pointerState}(x) = |x\rangle\langle x|$ 与张量积 $\operatorname{productState}$ 构成的经典—量子记录态为
-
-   $$
-   \operatorname{recordState}(p, hp, hs, \rho) := \sum_{x \in X} p(x)\,\bigl(\operatorname{pointerState}(x) \otimes_k \rho(x)\bigr) \in \operatorname{DensityState}(X \times B).
-   $$
-
-2. **矩阵子熵与条件子熵**：对矩阵 $A \in \operatorname{Matrix}\;\iota\;\iota\;\mathbb{C}$，定义子熵核与正半轴积分：
+1. **有限维密度态与经典—量子记录态**：在有限维矩阵 $C^*$-代数 $M_B(\mathbb{C})$ 上，密度态集合记为 $\mathcal{D}(B) := \{\rho \in M_B(\mathbb{C}) \mid \rho \succeq 0 \land \operatorname{Tr}(\rho) = 1\}$。给定非负归一概率分布 $p : X \to \mathbb{R}$（$\forall x,\; p(x) \ge 0$ 且 $\sum_{x \in X} p(x) = 1$，后者自动蕴涵 $X$ 非空）与条件态族 $\rho : X \to \mathcal{D}(B)$（迹为 $1$ 自动蕴涵 $B$ 非空），边缘混合态为 $\bar{\rho}_B := \sum_{x \in X} p(x)\,\rho_x \in \mathcal{D}(B)$；以正交基指针态 $|x\rangle\langle x|$ 与张量积构成的经典—量子记录态为
 
    $$
-   \operatorname{subentropyKernel}(A, t) := \frac{t}{1 + t} - \Bigl(\operatorname{Re}\det\bigl(I + t^{-1} A\bigr)\Bigr)^{-1}, \qquad \operatorname{matrixSubentropy}(A) := \int_{(0, \infty)} \operatorname{subentropyKernel}(A, t)\,dt,
+   \rho_{XB} := \sum_{x \in X} p(x)\,\bigl(|x\rangle\langle x| \otimes \rho_x\bigr) \in \mathcal{D}(X \times B).
    $$
 
-   令 $\operatorname{subentropy}(\sigma) := \operatorname{matrixSubentropy}(\operatorname{ofMatrix}^{-1}(\sigma.1))$，并定义经典—量子**条件子熵**（`conditionalSubentropy`）为
+2. **矩阵子熵与条件子熵**：对有限阶复矩阵 $A$，定义子熵核与正半轴积分：
 
    $$
-   \operatorname{conditionalSubentropy}(p, hp, hs, \rho) := \operatorname{subentropy}\bigl(\operatorname{recordState}(p, hp, hs, \rho)\bigr) - \operatorname{subentropy}\bigl(\operatorname{mixtureState}(p, hp, hs, \rho)\bigr).
+   k_A(t) := \frac{t}{1 + t} - \Bigl(\operatorname{Re}\det\bigl(I + t^{-1} A\bigr)\Bigr)^{-1}, \qquad Q(A) := \int_{0}^{\infty} k_A(t)\,dt,
    $$
 
-3. **POVM 猜测成功率与上确界 `pGuess`**：对算子族 $M : X \to \operatorname{Matrix}\;B\;B\;\mathbb{C}$，定义成功概率泛函
+   并定义经典—量子**条件子熵**为
 
    $$
-   \operatorname{successProbability}(p, \rho, M) := \sum_{x \in X} p(x)\,\operatorname{Re}\operatorname{Tr}\!\left(M_x \cdot \operatorname{ofMatrix}^{-1}(\rho(x).1)\right).
+   Q(X \mid B)_{\mathrm{sub}} := Q(\rho_{XB}) - Q(\bar{\rho}_B).
    $$
 
-   记合法 POVM 成功率集合为 $\operatorname{successProbabilitySet}(p, \rho) := \bigl\{a \in \mathbb{R} \;\big|\; \exists M,\; (\forall x,\; M_x.\mathrm{PosSemidef}) \land \sum_{x} M_x = I_B \land a = \operatorname{successProbability}(p, \rho, M)\bigr\}$，最优**猜测概率**定义为实数集条件上确界 $\operatorname{pGuess}(p, \rho) := \operatorname{sSup}\bigl(\operatorname{successProbabilitySet}(p, \rho)\bigr)$。由于可取把单位算子集中于某一标签 $x_0$（满足 $p(x_0) > 0$）的平凡 POVM，且对一切合法 POVM 成功率均不超过 $\sum_x p(x) = 1$，该集合非空、有上界且满足 $0 < \operatorname{pGuess}(p, \rho) \le 1$；因此下方结论中的 `Real.log (pGuess p ρ)` 严格落在正实轴标准自然对数域内，不触发 `Real.log` 在非正输入上的总函数延拓。
+3. **POVM 猜测成功率与最优猜测概率**：对算子族 $M = \{M_x\}_{x \in X} \subseteq M_B(\mathbb{C})$，定义成功概率泛函
+
+   $$
+   P_{\mathrm{succ}}(p, \rho; M) := \sum_{x \in X} p(x)\,\operatorname{Re}\operatorname{Tr}(M_x \rho_x).
+   $$
+
+   遍历全体合法 POVM（满足对一切 $x$ 有 $M_x \succeq 0$ 且 $\sum_{x \in X} M_x = I_B$），最优**猜测概率**定义为条件上确界 $p_{\mathrm{guess}}(p, \rho) := \sup_M P_{\mathrm{succ}}(p, \rho; M)$。由于可取把单位算子集中于某一正权标签 $x_0$（$p(x_0) > 0$）的平凡 POVM，且对一切合法 POVM 成功率均不超过 $\sum_x p(x) = 1$，该集合非空、有上界且满足 $0 < p_{\mathrm{guess}}(p, \rho) \le 1$；因此下方结论中的 $\ln p_{\mathrm{guess}}(p, \rho)$ 严格落在正实轴标准自然对数域内，不触发实对数在非正输入上的总函数延拓。
 
 ::: {.theorem #thm-appi-subentropy-guessing lean="D5/S3/Quantum/Subentropy/POVMGram.cq_conditional_subentropy_guessing" title="条件子熵与猜测概率的界"}
-设 $X, B$ 为具有可判定相等性的有限类型（`[Fintype X] [DecidableEq X] [Fintype B] [DecidableEq B]`），$p : X \to \mathbb{R}$ 满足对一切 $x \in X$ 有 $0 \le p(x)$（`hp`）且 $\sum_{x \in X} p(x) = 1$（`hs`），$\rho : X \to \operatorname{DensityState}\;B$ 为有限密度态系综。则经典—量子条件子熵与最优猜测概率满足双层不等式：
+设 $X, B$ 为有限指标集，$p : X \to \mathbb{R}$ 满足对一切 $x \in X$ 有 $p(x) \ge 0$ 且 $\sum_{x \in X} p(x) = 1$，$\rho : X \to \mathcal{D}(B)$ 为有限密度态系综。则经典—量子条件子熵与最优猜测概率满足双层不等式：
 
 $$
-\operatorname{conditionalSubentropy}(p, hp, hs, \rho) \;\le\; 1 - \operatorname{pGuess}(p, \rho) \;\le\; -\operatorname{Real.log}\bigl(\operatorname{pGuess}(p, \rho)\bigr).
+Q(X \mid B)_{\mathrm{sub}} \;\le\; 1 - p_{\mathrm{guess}}(p, \rho) \;\le\; -\ln p_{\mathrm{guess}}(p, \rho).
 $$
 
 :::
 
 ::: proof
-任取一族满足 $\forall x,\; M_x.\mathrm{PosSemidef}$ 且 $\sum_{x \in X} M_x = I_B$ 的接收端 POVM $M$。借助经典—量子联合算子的 Naimark—Gram 表示与对角捏合间隙估计（`ClassicalQuantumGram` 与 `PinchingGap`），将联合记录态与边缘混合态的子熵差展开为正半轴 $t \in (0, \infty)$ 上行列式核的积分差，并按所选 POVM 将成功识别对角块与误差余项分离，可证对每一个合法 POVM $M$ 均有 $\operatorname{conditionalSubentropy}(p, hp, hs, \rho) \le 1 - \operatorname{successProbability}(p, \rho, M)$。因为 $\operatorname{successProbabilitySet}(p, \rho)$ 非空（由归一条件 $\sum_x p(x) = 1$ 保证 $X$ 非空，把 $I_B$ 赋给某个正权指标、其余赋 $0$ 即给出正成功率下界）且以 $1$ 为上界，对 $M$ 取条件上确界 `sSup` 即得第一条不等式 $\operatorname{conditionalSubentropy}(p, hp, hs, \rho) \le 1 - \operatorname{pGuess}(p, \rho)$，同时确立 $0 < \operatorname{pGuess}(p, \rho) \le 1$。再对严格正实数 $u = \operatorname{pGuess}(p, \rho) > 0$ 应用基本对数切线不等式 $\ln u \le u - 1$（等价于 $1 - u \le -\ln u$），即得第二条不等式。完整证明由 Lean 内核检查。
+任取一族满足 $M_x \succeq 0$ 且 $\sum_{x \in X} M_x = I_B$ 的接收端 POVM $M$。借助经典—量子联合算子的 Naimark–Gram 表示与对角捏合间隙估计，将联合记录态 $\rho_{XB}$ 与边缘混合态 $\bar{\rho}_B$ 的子熵差展开为正半轴 $t \in (0, \infty)$ 上行列式核的积分差，并按所选 POVM 将成功识别对角块与误差余项分离，可证对每一个合法 POVM $M$ 均有 $Q(X \mid B)_{\mathrm{sub}} \le 1 - P_{\mathrm{succ}}(p, \rho; M)$。因合法 POVM 的成功率集合非空（由归一条件 $\sum_x p(x) = 1$ 保证 $X$ 非空，把 $I_B$ 赋给某个正权指标、其余赋 $0$ 即给出正成功率下界）且以 $1$ 为上界，对 $M$ 取上确界即得第一条不等式 $Q(X \mid B)_{\mathrm{sub}} \le 1 - p_{\mathrm{guess}}(p, \rho)$，同时确立 $0 < p_{\mathrm{guess}}(p, \rho) \le 1$。再对严格正实数 $u = p_{\mathrm{guess}}(p, \rho) > 0$ 应用基本对数切线不等式 $\ln u \le u - 1$（等价于 $1 - u \le -\ln u$），即得第二条不等式。完整证明由 Lean 内核检查。
 :::
 
 读者在引用 [@thm-appi-subentropy-guessing] 时应注意：这里出现的是通过行列式积分定义的**条件子熵**，绝不能将它直接替换成冯·诺依曼条件熵 $S(X \mid B)$（在正交纯态例中二者虽同为 $0$，但在全同纯态例中冯·诺依曼条件熵为 $\ln 2 \approx 0.6931$，严格大于条件子熵 $\ln 2 - 1/2 \approx 0.1931$），也不能据此宣称子熵满足一般多体强次可加性。
@@ -243,7 +243,7 @@ $$
 
 回到[第 14 章 §14.3](ch14-s03-logical-recovery.md)的纠错恢复图景：当我们针对一组两两正交的可纠错误子空间设计恢复算子 $K_i$ 时，它们在受保护支撑投影 $P = \sum_i K_i^\dagger K_i$（满足 $P^\dagger = P$ 与 $P^2 = P$）上表现得像精确的等距逆映射；但如果 $P \neq I$，映射 $X \mapsto \sum_i K_i X K_i^\dagger$ 在整个输入希尔伯特空间上只是**迹不增（trace-nonincreasing）**的完全正子通道，一旦输入态含有落在正交补投影 $I - P$ 上的泄漏分量，输出迹就会亏损。要把这类子空间恢复族嵌入完整的量子电路或通道复合链中，必须先将它补全为全空间上严格保迹的量子通道（CPTP 映射）。最干净的构造方式是选定输出端的一个基准标签 $v \in b$，把正交补 $(I - P)$ 上测得的全部剩余迹质量一次性重置到固定纯态 $|v\rangle\langle v|$ 上。
 
-在二维矩阵空间 $a = b = \operatorname{Fin}\;2$ 上手算这一重置补全：取秩一投影 $P = \operatorname{diag}(1, 0) = |0\rangle\langle 0|$，单元素 Kraus 族 $K_0 = P$（满足 $K_0^\dagger K_0 = P^2 = P$），并指定重置目标指标 $v = 0 \in \operatorname{Fin}\;2$（对应矩阵基元 $E_{0,0} = \operatorname{Matrix.single}\;0\;0\;1 = \operatorname{diag}(1, 0)$）。对任意 $2 \times 2$ 复矩阵 $X = \begin{pmatrix} x_{00} & x_{01} \\ x_{10} & x_{11} \end{pmatrix}$，子空间 Kraus 分支保留左上角元 $P X P = \operatorname{diag}(x_{00}, 0)$，而正交补乘积 $(I_2 - P) X = \begin{pmatrix} 0 & 0 \\ x_{10} & x_{11} \end{pmatrix}$ 的复矩阵迹恰好拾取右下角元 $\operatorname{Tr}\bigl((I_2 - P) X\bigr) = x_{11}$。两项相加得到补全映射
+在二维矩阵空间 $M_2(\mathbb{C})$（指标集 $a = b = \{0, 1\}$）上手算这一重置补全：取秩一投影 $P = \operatorname{diag}(1, 0) = |0\rangle\langle 0|$，单元素 Kraus 族 $K_0 = P$（满足 $K_0^\dagger K_0 = P^2 = P$），并指定重置目标指标 $v = 0$（对应矩阵基元 $E_{0,0} = |0\rangle\langle 0| = \operatorname{diag}(1, 0)$）。对任意 $2 \times 2$ 复矩阵 $X = \begin{pmatrix} x_{00} & x_{01} \\ x_{10} & x_{11} \end{pmatrix}$，子空间 Kraus 分支保留左上角元 $P X P = \operatorname{diag}(x_{00}, 0)$，而正交补乘积 $(I_2 - P) X = \begin{pmatrix} 0 & 0 \\ x_{10} & x_{11} \end{pmatrix}$ 的复矩阵迹恰好拾取右下角元 $\operatorname{Tr}\bigl((I_2 - P) X\bigr) = x_{11}$。两项相加得到补全映射
 
 $$
 \Phi(X) = P X P + \operatorname{Tr}\bigl((I_2 - P) X\bigr)\,E_{0,0} = \begin{pmatrix} x_{00} + x_{11} & 0 \\ 0 & 0 \end{pmatrix} = (\operatorname{Tr} X)\,|0\rangle\langle 0|,
@@ -251,37 +251,36 @@ $$
 
 对任意复矩阵 $X$ 都精确满足 $\operatorname{Tr}(\Phi(X)) = x_{00} + x_{11} = \operatorname{Tr}(X)$。特别地，若输入对角密度矩阵 $X = \operatorname{diag}(1/3, 2/3)$，子空间分支输出 $\operatorname{diag}(1/3, 0)$，漏入正交补的质量 $2/3$ 被全部重置回 $|0\rangle\langle 0|$，最终输出合法密度态 $\operatorname{diag}(1, 0)$。
 
-在冻结模块 `FiniteStateChannel` 与 `KrausCompletion` 中，有限维量子通道结构 `QuantumChannel a b`（其中 `[Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]`）由两项字段组成：
-
-1. 一个完全正映射 `toCompletelyPositiveMap : CompletelyPositiveMap (CStarMatrix a a ℂ) (CStarMatrix b b ℂ)`；
-2. 全矩阵代数上的严格复迹保持性质 `trace_preserving : ∀ rho : CStarMatrix a a ℂ, Matrix.trace (toCompletelyPositiveMap rho) = Matrix.trace rho`。
+对有限指标集 $a, b$，有限维**量子通道** $\Phi : M_a(\mathbb{C}) \to M_b(\mathbb{C})$ 是同时满足完全正性与全矩阵代数上严格复迹保持性（$\forall X \in M_a(\mathbb{C}),\; \operatorname{Tr}(\Phi(X)) = \operatorname{Tr}(X)$）的线性映射。
 
 ::: {.theorem #thm-appi-kraus-channel-completion lean="D5/S3/Quantum/Recovery/KrausCompletion.complete_quantum_channel" title="投影支撑 Kraus 族的量子通道补全"}
-设 $a, b$ 为具有可判定相等性的有限指标类型（`[Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]`），$s$ 为有限指标类型（`[Fintype s]`）。给定算子族 $K : s \to \operatorname{Matrix}\;b\;a\;\mathbb{C}$、投影矩阵 $P \in \operatorname{Matrix}\;a\;a\;\mathbb{C}$ 以及显式指定的输出指标 $v \in b$，若满足自伴幂等条件 $P^\dagger = P$、$P \cdot P = P$ 以及支撑完备等式
+设 $a, b, s$ 为有限指标集。给定算子族 $\{K_i\}_{i \in s} \subseteq M_{b \times a}(\mathbb{C})$、投影矩阵 $P \in M_a(\mathbb{C})$ 以及显式指定的输出指标 $v \in b$，若满足自伴幂等条件 $P^\dagger = P$、$P^2 = P$ 以及支撑完备等式
 
 $$
 \sum_{i \in s} K_i^\dagger K_i = P,
 $$
 
-则存在量子通道 $\mathrm{channel} : \operatorname{QuantumChannel}\;a\;b$，使得对一切复矩阵 $X \in \operatorname{Matrix}\;a\;a\;\mathbb{C}$ 均有
+则存在完全正保迹量子通道 $\Phi : M_a(\mathbb{C}) \to M_b(\mathbb{C})$，使得对一切复矩阵 $X \in M_a(\mathbb{C})$ 均有
 
 $$
-\operatorname{ofMatrix}^{-1}\!\bigl(\mathrm{channel.toCompletelyPositiveMap}(\operatorname{ofMatrix}(X))\bigr) = \sum_{i \in s} K_i X K_i^\dagger + \operatorname{Matrix.trace}\bigl((I - P) X\bigr) \cdot \operatorname{Matrix.single}\;v\;v\;(1 : \mathbb{C}).
+\Phi(X) = \sum_{i \in s} K_i X K_i^\dagger + \operatorname{Tr}\bigl((I - P) X\bigr)\,E_{v,v},
 $$
+
+其中 $E_{v,v} = |v\rangle\langle v| \in M_b(\mathbb{C})$ 为 $(v, v)$ 处的秩一矩阵基元。
 
 :::
 
 ::: proof
-因 $P^\dagger = P$ 且 $P^2 = P$，互补矩阵 $Q := I - P$ 同样满足 $Q^\dagger = Q$ 与 $Q^2 = Q$。固定输出指标 $v \in b$，对每个输入基指标 $u \in a$ 构造秩一重置算子 $L_u := E_{v, u} Q \in \operatorname{Matrix}\;b\;a\;\mathbb{C}$，并将原指标集 $s$ 扩充为直和有限集 $s \oplus a$（左分支取 $K_i$，右分支取 $L_u$）。一方面，计算重置分支的 Kraus 求和：对任意矩阵 $X \in \operatorname{Matrix}\;a\;a\;\mathbb{C}$，$\sum_{u \in a} L_u X L_u^\dagger = \sum_{u \in a} E_{v,u} (Q X Q^\dagger) E_{u,v} = \operatorname{Tr}(Q X Q^\dagger)\,E_{v,v}$；由迹的循环性与 $Q^\dagger Q = Q^2 = Q = I - P$，得 $\operatorname{Tr}(Q X Q^\dagger) = \operatorname{Tr}((I - P) X)$，与目标公式完全一致。另一方面，核验扩充 Kraus 族的完备性：
+因 $P^\dagger = P$ 且 $P^2 = P$，互补矩阵 $Q := I - P$ 同样满足 $Q^\dagger = Q$ 与 $Q^2 = Q$。固定输出指标 $v \in b$，对每个输入基指标 $u \in a$ 构造秩一重置算子 $L_u := E_{v, u} Q \in M_{b \times a}(\mathbb{C})$，并将原指标集 $s$ 扩充为不交并 $s \sqcup a$（左分支取 $K_i$，右分支取 $L_u$）。一方面，计算重置分支的 Kraus 求和：对任意矩阵 $X \in M_a(\mathbb{C})$，$\sum_{u \in a} L_u X L_u^\dagger = \sum_{u \in a} E_{v,u} (Q X Q^\dagger) E_{u,v} = \operatorname{Tr}(Q X Q^\dagger)\,E_{v,v}$；由迹的循环性与 $Q^\dagger Q = Q^2 = Q = I - P$，得 $\operatorname{Tr}(Q X Q^\dagger) = \operatorname{Tr}((I - P) X)$，与目标公式完全一致。另一方面，核验扩充 Kraus 族的完备性：
 
 $$
 \sum_{i \in s} K_i^\dagger K_i + \sum_{u \in a} L_u^\dagger L_u = P + \sum_{u \in a} Q^\dagger E_{u,v} E_{v,u} Q = P + Q^\dagger I_a Q = P + Q^2 = P + (I - P) = I_a.
 $$
 
-由有限维 Kraus 完全正保迹通道构造定理（`FiniteKrausChannel`），该扩充 Kraus 族直接生成满足完全正性与全空间迹保持性的 `QuantumChannel a b`。完整证明由 Lean 内核检查。
+由有限维 Kraus 完全正保迹通道构造定理，该扩充 Kraus 族直接生成满足完全正性与全空间迹保持性的量子通道 $\Phi$。完整证明由 Lean 内核检查。
 :::
 
-这里有两处细节值得留意：其一，公式中的系数 $\operatorname{Matrix.trace}((I - P) X)$ 对一般复矩阵 $X$ 是复标量，等式在全部复矩阵上逐点成立；只有当 $X$ 是半正定密度态时，$\operatorname{Tr}((I - P)X) \in [0, 1]$ 才具有“落在支撑子空间之外的泄漏概率质量”这一统计解释，且输入参数 $v : b$ 显式保证了输出空间 $b$ 非空。其二，重置项把整个 $(I - P)$ 子空间压到同一个固定输出 $|v\rangle\langle v|$ 上——它解决的是**迹亏损子通道的物理合法化（CPTP 补全）**，绝不意味着该补全通道逆转了 $(I - P)$ 上的噪声或保留了原始相位信息。
+这里有两处细节值得留意：其一，公式中的系数 $\operatorname{Tr}((I - P) X)$ 对一般复矩阵 $X$ 是复标量，等式在全部复矩阵上逐点成立；只有当 $X$ 是半正定密度态时，$\operatorname{Tr}((I - P)X) \in [0, 1]$ 才具有“落在支撑子空间之外的泄漏概率质量”这一统计解释，且显式参数 $v \in b$ 保证了输出空间 $b$ 非空。其二，重置项把整个 $(I - P)$ 子空间压到同一个固定输出 $|v\rangle\langle v|$ 上——它解决的是**迹亏损子通道的物理合法化（CPTP 补全）**，绝不意味着该补全通道逆转了 $(I - P)$ 上的噪声或保留了原始相位信息。
 
 ---
 
@@ -320,58 +319,58 @@ $$
 
    一张负读数同时给出了纠缠不可分证书与精确的 Hilbert–Schmidt 距离平方 $1/4$！
 
-在冻结模块 `CompositeCones`、`CompositeConeDuality` 与 `SeparableConeResidualWitness` 中，任意自然数维 $m, n \in \mathbb{N}$（允许 $m = 0$ 或 $n = 0$ 的零维退化边界）上的精确对象定义如下：
+对任意自然数维 $m, n \in \mathbb{N}$（允许 $m = 0$ 或 $n = 0$ 的零维退化边界），相关对象精确定义如下：
 
-1. **复合矩阵空间、实 Hilbert–Schmidt 配对与坐标等距**：记复合复矩阵空间为 $\operatorname{CompositeMatrix}\;m\;n := \operatorname{Matrix}\;(\operatorname{Fin}\;m \times \operatorname{Fin}\;n)\;(\operatorname{Fin}\;m \times \operatorname{Fin}\;n)\;\mathbb{C}$。两矩阵 $S, W$ 的实内积配对定义为
+1. **复合矩阵空间与实 Hilbert–Schmidt 内积**：记双体复合复矩阵空间为 $M_{m,n}(\mathbb{C}) := M_m(\mathbb{C}) \otimes M_n(\mathbb{C}) \cong M_{mn}(\mathbb{C})$。两矩阵 $S, W \in M_{m,n}(\mathbb{C})$ 的实内积配对与平方距离定义为
 
    $$
-   \operatorname{pairing}(S, W) := \operatorname{Re}\operatorname{Tr}(S^\dagger W), \qquad \operatorname{distanceSq}(R, P) := \operatorname{pairing}(R - P, R - P).
+   \langle S, W\rangle_{\mathrm{HS}} := \operatorname{Re}\operatorname{Tr}(S^\dagger W), \qquad \|R - P\|_{\mathrm{HS}}^2 := \langle R - P, R - P\rangle_{\mathrm{HS}} = \sum_{i,j} \lvert (R - P)_{ij}\rvert^2.
    $$
 
-   同时，连续实线性等价 `entryEquiv : CompositeMatrix m n ≃L[ℝ] EntrySpace m n` 将矩阵按全部矩阵元重排至有限维欧氏复坐标空间 $\operatorname{EntrySpace}\;m\;n := \operatorname{EuclideanSpace}\;\mathbb{C}\;\bigl((\operatorname{Fin}\;m \times \operatorname{Fin}\;n) \times (\operatorname{Fin}\;m \times \operatorname{Fin}\;n)\bigr)$，因此范数平方 $\|\operatorname{entryEquiv}(r)\|^2$ 是实 Hilbert–Schmidt 坐标范数平方 $\sum_{i,j} \lvert r_{ij}\rvert^2 = \operatorname{pairing}(r, r)$，而非算子谱范数。
-2. **未归一化可分锥、块正性与最近点选择**：矩阵 $W \in \operatorname{CompositeMatrix}\;m\;n$ 属于**可分锥**（`separableCone W`），若存在自然数 $k \in \mathbb{N}$（允许 $k = 0$ 表示零矩阵）及矩阵族 $A : \operatorname{Fin}\;k \to M_m(\mathbb{C})$、$B : \operatorname{Fin}\;k \to M_n(\mathbb{C})$，使得每个指标 $i$ 满足 `(A i).PosSemidef ∧ (B i).PosSemidef` 且 $W = \sum_{i : \operatorname{Fin}\;k} A_i \otimes_k B_i$（不要求迹等于 $1$）。矩阵 $W$ 称为**块正**（`blockPositive W`），若对一切向量 $a : \operatorname{Fin}\;m \to \mathbb{C}$ 与 $b : \operatorname{Fin}\;n \to \mathbb{C}$ 均有
+   注意此处所用的是按全部矩阵元展开的实 Hilbert–Schmidt 坐标范数平方，而非算子谱范数。
+2. **未归一化可分锥、块正性与最近点投影**：矩阵 $W \in M_{m,n}(\mathbb{C})$ 属于**未归一化可分锥** $\mathcal{S}_{m,n}$，若存在 $k \in \mathbb{N}$（允许 $k = 0$ 表示零矩阵）及半正定矩阵族 $A_1, \dots, A_k \in M_m(\mathbb{C})$、$B_1, \dots, B_k \in M_n(\mathbb{C})$ 使得 $W = \sum_{i=1}^{k} A_i \otimes B_i$（不要求迹等于 $1$）。矩阵 $W$ 称为**块正**，若对一切向量 $a \in \mathbb{C}^m$ 与 $b \in \mathbb{C}^n$ 均有
 
    $$
    0 \le \operatorname{Re}\bigl\langle a \otimes b,\, W(a \otimes b)\bigr\rangle.
    $$
 
-   由于 `separableCone` 在 `EntrySpace m n` 中构成闭凸锥（`separableProperCone m n`），对每个 $R \in \operatorname{CompositeMatrix}\;m\;n$，最小化 $\operatorname{distanceSq}(R, Q)$（$Q \in \operatorname{separableCone}$）的锥点存在且唯一，由选择算子定义为 `nearestSeparable R`。
+   由于 $\mathcal{S}_{m,n}$ 在实 Hilbert–Schmidt 内积空间中构成闭凸锥，对每个 $R \in M_{m,n}(\mathbb{C})$，最小化 $\|R - Q\|_{\mathrm{HS}}^2$（$Q \in \mathcal{S}_{m,n}$）的锥点存在且唯一，记为 $\Pi_{\mathcal{S}}(R)$。
 
 ::: {.theorem #thm-appi-separable-residual-witness lean="D5/S3/Resource/SeparableConeResidualWitness.separable_cone_residual_witness" title="可分锥最近点的规范残差见证"}
-设 $m, n \in \mathbb{N}$，$R \in \operatorname{CompositeMatrix}\;m\;n$ 为半正定复合复矩阵（`hR : R.PosSemidef`）。记最近可分锥点为 $P := \operatorname{nearestSeparable}(R)$，逼近残差为 $r := R - P$，规范反残差见证为 $W := P - R$。则以下性质同时成立：
+设 $m, n \in \mathbb{N}$，$R \in M_{m,n}(\mathbb{C})$ 为半正定复合复矩阵（$R \succeq 0$）。记最近可分锥点为 $P := \Pi_{\mathcal{S}}(R)$，逼近残差为 $r := R - P$，规范反残差见证为 $W := P - R$。则以下性质同时成立：
 
-1. **可分分解与厄米块正性**：$\operatorname{separableCone}(P)$，$R = P + r$，$W$ 为厄米矩阵（`W.IsHermitian`），且满足块正性 `blockPositive W`；
-2. **锥投影正交性与极锥不等式**：$\operatorname{pairing}(P, r) = 0$，且对任意满足 $\operatorname{separableCone}(S)$ 的矩阵 $S \in \operatorname{CompositeMatrix}\;m\;n$，均有
+1. **可分分解与厄米块正性**：$P \in \mathcal{S}_{m,n}$，$R = P + r$，$W$ 为厄米矩阵（$W^\dagger = W$），且 $W$ 为块正算子；
+2. **锥投影正交性与极锥不等式**：$\langle P, r\rangle_{\mathrm{HS}} = 0$，且对任意 $S \in \mathcal{S}_{m,n}$，均有
 
    $$
-   \operatorname{pairing}(S, r) \le 0 \quad \text{且} \quad 0 \le \operatorname{pairing}(S, W);
+   \langle S, r\rangle_{\mathrm{HS}} \le 0 \quad \text{且} \quad 0 \le \langle S, W\rangle_{\mathrm{HS}};
    $$
 
 3. **残差范数对偶等式**：
 
    $$
-   \operatorname{pairing}(R, W) = -\operatorname{pairing}(r, r) \quad \text{且} \quad \operatorname{pairing}(R, W) = -\bigl\|\operatorname{entryEquiv}(r)\bigr\|^2;
+   \langle R, W\rangle_{\mathrm{HS}} = -\langle r, r\rangle_{\mathrm{HS}} = -\|r\|_{\mathrm{HS}}^2;
    $$
 
-4. **非可分算子的严格负分离证书**：若 $\neg\operatorname{separableCone}(R)$，则 $\operatorname{pairing}(R, W) < 0$。
+4. **非可分算子的严格负分离证书**：若 $R \notin \mathcal{S}_{m,n}$，则 $\langle R, W\rangle_{\mathrm{HS}} < 0$。
 :::
 
 ::: proof
-通过实连续线性等距 `entryEquiv`，复合矩阵空间配以实配对 $\operatorname{pairing}(S, W) = \operatorname{Re}\operatorname{Tr}(S^\dagger W)$ 同构于有限维实内积空间 `EntrySpace m n`，而未归一化可分锥在其下对应闭凸锥 `separableProperCone m n`（闭性由 Carathéodory 维数界与紧单位迹截面的闭锥提升 `isClosed_separableCone` 给出）。对闭凸锥应用实内积空间的 Moreau 正交分解与锥残差见证定理（`MoreauDecomposition` 与 `ConeResidualWitness`），唯一最近点 $P = \operatorname{nearestSeparable}(R)$ 满足分解 $R = P + r$、锥上正交条件 $\operatorname{pairing}(P, r) = 0$，以及极锥变分不等式：对一切 $S \in \operatorname{separableCone}$ 有 $\operatorname{pairing}(S, r) \le 0$，代入 $W = P - R = -r$ 即得 $0 \le \operatorname{pairing}(S, W)$。取秩一半正定乘积生成元 $S = |a\rangle\langle a| \otimes_k |b\rangle\langle b| \in \operatorname{separableCone}$，该非负配对直接化为双线性型实部非负，确立 `blockPositive W`。又因输入 $R$ 半正定故厄米（$R^\dagger = R$），而共轭转置保持可分锥与 Hilbert–Schmidt 距离不变，唯一性迫使最近点 $P$ 亦为厄米矩阵，故 $W = P - R$ 满足 `W.IsHermitian`。将 $R = P + r$ 与 $W = -r$ 代入 $\operatorname{pairing}(R, W)$ 并用 $\operatorname{pairing}(P, r) = 0$，即得 $\operatorname{pairing}(R, W) = -\operatorname{pairing}(r, r) = -\|\operatorname{entryEquiv}(r)\|^2$。最后，若 $\neg\operatorname{separableCone}(R)$，因 $P \in \operatorname{separableCone}$，必有 $r = R - P \neq 0$，故非零向量的欧氏范数平方 $\|\operatorname{entryEquiv}(r)\|^2 > 0$，从而 $\operatorname{pairing}(R, W) < 0$。完整证明由 Lean 内核检查。
+将复合矩阵空间 $M_{m,n}(\mathbb{C})$ 配以实内积 $\langle S, W\rangle_{\mathrm{HS}} = \operatorname{Re}\operatorname{Tr}(S^\dagger W)$ 视为有限维实欧氏内积空间，未归一化可分锥 $\mathcal{S}_{m,n}$ 在其中构成闭凸锥（闭性由 Carathéodory 维数界与紧单位迹截面的闭锥提升给出）。对其应用实内积空间的 Moreau 锥正交分解与残差见证定理，唯一最近点 $P = \Pi_{\mathcal{S}}(R)$ 满足分解 $R = P + r$、锥上正交条件 $\langle P, r\rangle_{\mathrm{HS}} = 0$，以及极锥变分不等式：对一切 $S \in \mathcal{S}_{m,n}$ 有 $\langle S, r\rangle_{\mathrm{HS}} \le 0$，代入 $W = P - R = -r$ 即得 $\langle S, W\rangle_{\mathrm{HS}} \ge 0$。取秩一半正定乘积生成元 $S = |a\rangle\langle a| \otimes |b\rangle\langle b| \in \mathcal{S}_{m,n}$，该非负配对直接化为双线性型实部非负，确立 $W$ 的块正性。又因输入 $R$ 半正定故厄米（$R^\dagger = R$），而共轭转置保持可分锥与 Hilbert–Schmidt 距离不变，唯一性迫使最近点 $P$ 亦为厄米矩阵，故 $W = P - R$ 厄米。将 $R = P + r$ 与 $W = -r$ 代入 $\langle R, W\rangle_{\mathrm{HS}}$ 并用 $\langle P, r\rangle_{\mathrm{HS}} = 0$，即得 $\langle R, W\rangle_{\mathrm{HS}} = -\langle r, r\rangle_{\mathrm{HS}} = -\|r\|_{\mathrm{HS}}^2$。最后，若 $R \notin \mathcal{S}_{m,n}$，因 $P \in \mathcal{S}_{m,n}$，必有 $r = R - P \neq 0$，故 $\|r\|_{\mathrm{HS}}^2 > 0$，从而 $\langle R, W\rangle_{\mathrm{HS}} < 0$。完整证明由 Lean 内核检查。
 :::
 
-将 [@thm-appi-kraus-channel-completion] 与 [@thm-appi-separable-residual-witness] 对照阅读时，必须保持清醒的逻辑分界：前者在投影支撑子空间上给出了迹保持量子通道的**构造性重置补全**，后者在复合矩阵空间上利用 Hilbert–Schmidt 最近锥投影给出了偏离可分锥的**规范负残差对偶证书**。两者在“何时能构造合法实现、何时存在不可逾越的锥逼近残差”这一认识论主题上遥相呼应，但定理本身既未把 `nearestSeparable` 变成有效数值求解算法（一般高维可分性判定具有熟知的计算复杂性障碍），也未把可分锥分离证书推广为任意量子噪声通道的统一近似恢复不等式。
+将 [@thm-appi-kraus-channel-completion] 与 [@thm-appi-separable-residual-witness] 对照阅读时，必须保持清醒的逻辑分界：前者在投影支撑子空间上给出了迹保持量子通道的**构造性重置补全**，后者在复合矩阵空间上利用 Hilbert–Schmidt 最近锥投影给出了偏离可分锥的**规范负残差对偶证书**。两者在“何时能构造合法实现、何时存在不可逾越的锥逼近残差”这一认识论主题上遥相呼应，但定理本身既未把最近点投影 $\Pi_{\mathcal{S}}$ 变成有效数值求解算法（一般高维可分性判定具有熟知的计算复杂性障碍），也未把可分锥分离证书推广为任意量子噪声通道的统一近似恢复不等式。
 
 ---
 
 ## I.6 五项结果的假设域、对象类型与认识论边界总表 {#sec-appendix-i-6}
 
-为便于读者与审阅者跨节核对每一条冻结定理的精确定义域、总函数保护条件与不可越界推论，下表对 I.1–I.5 作逐项汇总审计：
+为便于读者与审阅者跨节核对每一条定理的精确定义域、总函数保护条件与不可越界推论，下表对 I.1–I.5 作逐项汇总审计：
 
-| 节次与定理锚点 | 代数载体与维数范围 | 核心前提与总函数/归一化护栏 | 内核已验证结论（`LEAN ✓`） | 严禁越界外推的认识论边界 |
+| 节次与定理锚点 | 代数载体与维数范围 | 核心前提与总函数/归一化护栏 | 内核已验证结论 | 严禁越界外推的认识论边界 |
 | :--- | :--- | :--- | :--- | :--- |
-| **I.1** [@thm-appi-reverse-test-attainment] | 完备复内积空间 $(H : \mathsf{Type}\;v)$ 上的具体 `VonNeumannAlgebra H`（允许无限维）与宇宙 $u$ 候选测度空间 | $\rho, \sigma \ge 0$，`IsOrderNormal (ρ + σ)`，`ConvexOn ℝ (Ioi 0) f`；用 `closedPerspectiveCost` 折页积分取值于 `EReal` 避开非正对数与除零 | 存在后验矩族 $F$、$[0,1]$ 上正则有限标量测度、压缩序正规正延拓 $\Gamma$ 与正规 $L^1$ 逆测试达到 $\inf \operatorname{attainableCosts} \neq \perp$ | 下确界可为 $+\infty$（排除的仅是 $\perp = -\infty$）；一般无限维下不保证有限原子测度，也不提供数值求解算法 |
-| **I.2** [@thm-appi-bures-dual-barycenter] | 有限阶复矩阵 $M_m(\mathbb{C})$，$m, n \in \mathbb{N}$（$\sum_j w_j = 1$ 蕴涵 $n \ge 1$） | $\forall j,\; w_j > 0$，$\sum_j w_j = 1$；$A_j, T_j, W$ 与竞争元 $X$ 全为严格 `PosDef`；给定对偶证书 $T_j W T_j = A_j$ 与 $\sum_j w_j T_j = I_m$ | $W$ 在全体 `PosDef` 矩阵上唯一极小化加权 $d_{\mathrm{BW}}^2$，并将 `Classical.epsilon` 定义的 `wassersteinBarycenter w A` 锁定为 $W$ | 不从零证明无证书情形的存在求解算法；不将无条件唯一性外推到含零特征值的半正定奇异边界 |
-| **I.3** [@thm-appi-subentropy-guessing] | 可判定相等性的有限类型 `X, B` 上的 `CStarMatrix` 密度态（归一条件保证 `X, B` 非空） | $p \ge 0$，$\sum_x p(x) = 1$，$\rho : X \to \operatorname{DensityState}\;B$；子熵由 $(0,\infty)$ 行列式积分定义以兼容重根；$0 < p_{\mathrm{guess}} \le 1$ 保证 `Real.log` 为真对数 | $\operatorname{conditionalSubentropy}(p, hp, hs, \rho) \le 1 - p_{\mathrm{guess}} \le -\ln p_{\mathrm{guess}}$ | 不可把条件子熵偷换为冯·诺依曼条件熵，也不可宣称子熵满足一般三体强次可加性 |
-| **I.4** [@thm-appi-kraus-channel-completion] | 有限指标类型 `a, b, s` 上的复矩阵空间 `Matrix a a ℂ → Matrix b b ℂ` | $P^\dagger = P$，$P^2 = P$，$\sum_{i \in s} K_i^\dagger K_i = P$，显式给定重置指标 $v : b$；$\operatorname{Tr}((I-P)X)$ 对一般矩阵为复数、对密度态方为概率质量 | 将 $(I-P)$ 上的剩余复迹重置到 $E_{v,v}$ 可构造全空间严格保迹完全正通道 `QuantumChannel a b` | 重置补全仅恢复 CPTP 合法性，绝不逆转 $(I-P)$ 上的噪声，也不保留正交补子空间内的输入信息 |
-| **I.5** [@thm-appi-separable-residual-witness] | 有限复合复矩阵 `CompositeMatrix m n`，$m, n \in \mathbb{N}$（允许零维） | `R.PosSemidef`；距离为 `entryEquiv` 实 Hilbert–Schmidt 范数，配对为 $\operatorname{Re}\operatorname{Tr}(S^\dagger W)$；`separableCone` 允许 $k = 0$ 且**不要求迹为 $1$** | 最近可分锥点 $P$ 给出厄米块正反残差 $W = P - R$，对一切可分 $S$ 配对非负，且 $\langle R, W\rangle = -\|R - P\|_{\mathrm{HS}}^2$（非可分时严格 $< 0$） | $P$ 是未归一化可分锥最近点而非归一可分态最近点；`nearestSeparable` 非数值算法；不构成任意量子通道的近似恢复定理或 I.4 的严格优化对偶 |
+| **I.1** [@thm-appi-reverse-test-attainment] | 完备复希尔伯特空间 $H$ 上的具体冯·诺依曼代数 $M$（允许无限维）与候选测度空间 | $\rho, \sigma \ge 0$，$\rho + \sigma$ 序正规，$f$ 在 $(0, \infty)$ 上凸；用折页曲率积分在 $[-\infty, +\infty]$ 中定义闭透视代价，避开非正对数与除零 | 存在后验矩族 $F$、$[0,1]$ 上正则有限标量测度、压缩序正规正延拓 $\Gamma$ 与正规 $L^1$ 逆测试达到 $\inf \mathcal{A}_f(\rho, \sigma) > -\infty$ | 下确界可为 $+\infty$（排除的仅是 $-\infty$）；一般无限维下不保证有限原子测度，也不提供数值求解算法 |
+| **I.2** [@thm-appi-bures-dual-barycenter] | 有限阶复矩阵 $M_m(\mathbb{C})$，$m, n \in \mathbb{N}$（$\sum_j w_j = 1$ 蕴涵 $n \ge 1$） | $\forall j,\; w_j > 0$，$\sum_j w_j = 1$；$A_j, T_j, W$ 与竞争元 $X$ 全为严格正定；给定对偶证书 $T_j W T_j = A_j$ 与 $\sum_j w_j T_j = I_m$ | $W$ 在全体正定矩阵上唯一极小化加权 $d_{\mathrm{BW}}^2$，并将形式重心选择算子锁定为 $W$ | 不从零证明无证书情形的存在求解算法；不将无条件唯一性外推到含零特征值的半正定奇异边界 |
+| **I.3** [@thm-appi-subentropy-guessing] | 有限指标集 $X, B$ 上的有限维密度态（归一条件保证 $X, B$ 非空） | $p \ge 0$，$\sum_x p(x) = 1$，$\rho_x \in \mathcal{D}(B)$；子熵由 $(0,\infty)$ 行列式积分定义以兼容重根；$0 < p_{\mathrm{guess}} \le 1$ 保证自然对数域合法 | $Q(X \mid B)_{\mathrm{sub}} \le 1 - p_{\mathrm{guess}} \le -\ln p_{\mathrm{guess}}$ | 不可把条件子熵偷换为冯·诺依曼条件熵，也不可宣称子熵满足一般三体强次可加性 |
+| **I.4** [@thm-appi-kraus-channel-completion] | 有限指标集 $a, b, s$ 上的复矩阵空间 $M_a(\mathbb{C}) \to M_b(\mathbb{C})$ | $P^\dagger = P$，$P^2 = P$，$\sum_{i \in s} K_i^\dagger K_i = P$，显式给定重置指标 $v \in b$；$\operatorname{Tr}((I-P)X)$ 对一般矩阵为复数、对密度态方为概率质量 | 将 $(I-P)$ 上的剩余复迹重置到 $E_{v,v}$ 可构造全空间严格保迹完全正量子通道 | 重置补全仅恢复 CPTP 合法性，绝不逆转 $(I-P)$ 上的噪声，也不保留正交补子空间内的输入信息 |
+| **I.5** [@thm-appi-separable-residual-witness] | 有限复合复矩阵 $M_{m,n}(\mathbb{C})$，$m, n \in \mathbb{N}$（允许零维） | $R \succeq 0$；距离为实 Hilbert–Schmidt 坐标范数，配对为 $\operatorname{Re}\operatorname{Tr}(S^\dagger W)$；可分锥 $\mathcal{S}_{m,n}$ 允许 $k = 0$ 且**不要求迹为 $1$** | 最近可分锥点 $P$ 给出厄米块正反残差 $W = P - R$，对一切可分 $S$ 配对非负，且 $\langle R, W\rangle_{\mathrm{HS}} = -\|R - P\|_{\mathrm{HS}}^2$（非可分时严格 $< 0$） | $P$ 是未归一化可分锥最近点而非归一可分态最近点；最近点投影非数值算法；不构成任意量子通道的近似恢复定理或 I.4 的严格优化对偶 |
