@@ -176,6 +176,41 @@ $$
 
 当 $p=1$ 且 $\lambda\le\theta^3$ 时，该界给出 $a\le C\lambda^{1/3}$。若 $a>\theta$，则用 $a\le C\lambda/\theta^2\le C\lambda^{1/3}$。当 $\lambda\ge\theta^3$ 时，上文连续到有限步的估计给出 $D_1\le C L(\sqrt\eta+\theta)\le2C L\sqrt\eta$。为得匹配下界，取高度 $Lr$ 的弦距峰形函数。任一旋转导致的差值至多为 $L\min(r,\theta)$，且只支撑在面积为 $O(r^2)$ 的集合上。在前一个范围取 $r$ 为 $\lambda^{1/3}$ 的小常数倍，在后一个范围取为 $\sqrt\eta$ 的小常数倍。采用以黎曼猜想为输入的六素数保留零点配对制备时，充分大的 $T$ 给出一致有正下界和上界的密度，故最优阶仍成立。取两个对跖峰形函数的最大值可得偶见证，并抵消首阶的奇素数修正。
 
+## 极细误差尺度下的最优平均幂次界
+
+固定 $1<p<\infty$，设 $S=\log(1/\theta)$、$\lambda=\varepsilon/L$。存在 $A_p>0$，使得对充分小的 $\theta$ 和 $0<\lambda\le\exp[-A_p S\log(S+2)]$ 一致有
+$$
+D_p(\theta,\varepsilon,L)\asymp_p L\lambda^{p/(p+2)}.
+$$
+这一阶与一般的球冠下界相同。上界在前述证明的各阶段采用可变数量的互不相交移位。
+
+精确 Spin 递推还有一个恒等式。若 $Q_j=w_j+z_j$ 且 $R=\operatorname{Ad}P$，则
+$$
+z_{j+1}\cdot z_j=w_j(Rz_j-z_j)\cdot z_j
+=-w_j(1-\cos\theta)|(z_j)_\perp|^2.
+$$
+除以 $|z_j||z_{j+1}|$ 并使用交换子范数公式，得到相邻两根单位轴的内积绝对值至多为 $C\theta$。在最大点 $x_0$ 处，这样的两根轴至少有一根旋转速度一致有正下界。先取能移动 $x_0$ 的原始轴 $j_1=1$，再从接下来的两个指标中选一根有该速度下界的轴。于是 $j_i\le2i-1$，字长至多为 $C4^i$，而 $\Delta_i=\delta_{j_i}$ 满足 $c\theta^2\Delta_i\le\Delta_{i+1}\le C\theta\Delta_i$。
+
+在起始球冠中取 $r=c_0a$，其中 $a=\|f-\int f\|_\infty/L$。前述球冠界保证在此细误差范围内，小 $\theta$ 下有 $a<\theta$。第 $i$ 阶段允许从零到 $n_i$ 次施加所选旋转，其中 $n_i\le N_\theta=\lfloor b_*/\theta\rfloor$，$b_*>0$ 为小常数。各中心相对 $x_0$ 的累计偏移至多为 $N_\theta\sum_i\Delta_i\le2b_*$，所以所选旋转在各中心仍有速度下界。同一移位族的中心由圆轨道公式分开至少 $\sigma\Delta_i$。不同原中心之间，原有距离 $\sigma\Delta_{i-1}$ 至多减少 $2N_\theta\Delta_i$。取小 $b_*$，可保留一半原距离，仍不少于 $\sigma\Delta_i$。停在满足 $\Delta_K\ge4r/\sigma$ 的最后阶段 $K$。逐项相消所用的中间移位并集也互不相交。相邻角度比的下界和停止条件合起来给出 $\log(1/r)\le C(K+1)S$。
+
+以 $G_i$ 表示上述非负带符号偏差在阶段并集上的限制 $L^p$ 范数除以 $L$。令 $h_i=G_i/\lambda$，取
+$$
+n_i=\min\left\{N_\theta,\
+\left\lfloor\left(\frac{h_{i-1}}{C_0 4^i}\right)^{p/(p-1)}\right\rfloor\right\}.
+$$
+固定 $C_0$ 足够大，则互不相交移位的损失 $n_i^{1-1/p}\ell_i\varepsilon$ 至多为上一阶段范数的一半，故 $h_i\ge\tfrac12(n_i+1)^{1/p}h_{i-1}$。若 $h_0$ 超过充分大的常数，在首次 $n_i=N_\theta$ 之前令 $b=p/(p-1)$，得到 $\log h_i\ge b\log h_{i-1}-C_p(i+1)$。由于 $\sum_{i\ge1}(i+1)b^{-i}$ 收敛，首次达到上限之前有 $\log h_i\ge c_p b^i$。对 $h_0$ 所取的常数也使这些阶段的倍数至少为八。因此只要深度允许，首次达到 $n_i=N_\theta$ 的阶段不晚于 $I_\theta=O_p(\log(S+2))$。此后倍数至少为八，而分母 $C_04^i$ 每次只乘四，所以持续使用 $N_\theta$。
+
+前述球冠界给出 $a\le C_p(\lambda\theta^{-1+1/p})^{p/(p+2)}$。取充分大的 $A_p$，细误差假设与停止界即保证 $K\ge2(I_\theta+\lceil2p\rceil+2)$。至少 $K/2+\lceil2p\rceil$ 个阶段的倍数为 $\tfrac12(N_\theta+1)^{1/p}$，既不小于 $\theta^{-1/(2p)}$，也不小于八。取其中 $\lceil2p\rceil$ 个给出 $\theta^{-1}$ 因子，其余几何增长支配 $(K+1)^c$，其中 $c$ 为固定的字覆盖指数。于是 $G_K\ge c_p\theta^{-1}(K+1)^cG_0$。在总体界 $G_K\le C(\lambda/\theta)B$ 中，把 $\theta/\lambda$ 写成 $(\theta/G_0)h_0$。由 $G_0\gtrsim_p r^{1+2/p}$ 和停止界得到 $B\lesssim_p(K+1)^c(1+\log h_0)^c$。因此 $h_0\lesssim_p(1+\log h_0)^c$，所以 $h_0$ 一致有界。由 $G_0\asymp_p a^{1+2/p}$ 得到上界。取半径为 $\lambda^{p/(p+2)}$ 小常数倍的弦距峰形函数，其偏差幂由峰高的相应幂乘以球冠面积控制，给出下界。在黎曼猜想输入下，保留零点的密度有一致上下界，因此给 $A_p$ 留固定余量后，同一结论仍适用。
+
+### 中间细精度的损失
+
+sshx 的独立复核还给出极细范围之前的精细估计。设 $\alpha=p/(p+2)$、$H=\log(1/\lambda)$、$b=p/(p-1)$。对每个 $0<\kappa<(\alpha/2)\log b$ 及 $0<\lambda\le\theta^3$，
+$$
+D_p/L\lesssim_{p,\kappa}\lambda^\alpha
+     \exp\!\bigl[C_{p,\kappa}S\exp(-\kappa H/S)\bigr].
+$$
+由上文最优界，只需考虑 $3S\le H\le A_p S\log(S+2)$。此范围内，Haar 界给出每阶段 $\log h_i\le2S$。达到最多移位数后，每阶段将 $h_i$ 至少乘以 $\theta^{-1/(2p)}$。当 $h_0$ 超过前述固定阈值时，始终有 $h_i\ge1$，故最多有 $\lceil4p\rceil$ 个达到移位上限的阶段。对前 $\max(0,K-\lceil4p\rceil-1)$ 个阶段应用未达上限的递推，得 $\log h_0\le C_p+C_p S b^{-K}$。由 $j_{K+1}\le2K+1$ 与 $\delta_{j+1}\ge c_1\theta\delta_j$，停止界可写为 $\log(1/r)\le S+2K(S+\log(1/c_1))+C$。前述球冠界还给出 $\log(1/r)\ge\alpha H-(p-1)S/(p+2)-C_p$。两者推出 $b^{-K}\lesssim_{p,\kappa}\exp(-\kappa H/S)$。利用 $a\lesssim_p(\lambda h_0)^\alpha$ 即得结论。当 $H/S\to\infty$ 时，相对纯球冠尺度的乘性损失至多为 $\theta^{-o(1)}$。固定密度上下界仅改变常数。
+
 ## 保留零点制备与有限配对读数
 
 将单位切向球按八个等高带和八个等方位扇区划分，每区归一化面积为 $1/64$。给区块编号，使地址取补对应对跖反射。用六素数保留零点律选区，并在选中区内独立均匀取方向。中性与主动设置共用同一初始方向进行配对读数。这项条件输入制备属于观察模型。[静态六素数地址律](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)
