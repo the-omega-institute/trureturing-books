@@ -90,7 +90,7 @@ $$
 
 沿用[宽度一的零点钟](#ou-angular-prime-jump)。书中经典 RH 定理 [@thm-ou-ch03-imported-rh] 给出临界线上的带符号纵坐标，制备按重数赋予每次出现概率 $1/[Z(1+\gamma^2)]$。记 $F(t)=\mathbb E e^{it\Gamma}$。两种角向制备均先以固定概率 $d,c,r$ 独立于角向地址选择钟分支，其中 $r=1-d-c$。在每个正概率分支内，独立于角向地址，从上述完整带符号零点律抽取 $\Gamma_1$。直接分支令 $\Gamma_2=\Gamma_1$，共轭分支令 $\Gamma_2=-\Gamma_1$，重抽分支从同一分布再独立抽取 $\Gamma_2$，允许偶然重合或互为相反数。带符号延迟 $(u,v)$ 在相对相位中引入因子 $e^{iu\Gamma_1-iv\Gamma_2}$。
 
-::: {.proposition #prop-ou-angular-clock-mixture title="从素数 2 的斜率跳跃或六个有限读数辨认三种零点钟制备" status="written-proof" proof="pf-ou-angular-clock-mixture" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue #1604, comments 7436643637 and 7436702089" request="https://github.com/the-omega-institute/trureturing-requests/issues/1605"}
+::: {.proposition #prop-ou-angular-clock-mixture title="从素数 2 的斜率跳跃或六个有限读数辨认三种零点钟制备" lean="D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture.actual_detector_jumps D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture.actual_finite_identification D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockMixture.actual_six_readings_robust D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/WidthOneCalibration.actual_calibration_intervals D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw.labelled_branch_laws D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/ClockBranchLaw.labelled_first_draw"}
 记 $t_*=(\log 2)/3$。测两种角向制备在虚部读数上的均值之差。沿 $(3t,0),(t,2t),(t,-2t)$ 三种设置，其读数在 $t_*$ 处的右导数减左导数之比为 $1:c:d$。三条曲线可共用在该点非零的连续可微增益，各自可有连续可微的加性背景。
 
 若六种设置共用一个固定的非零增益，且每一设置的加性偏置在两种角向制备间相同，在 $(0,0),(t_*,0),(2t_*,0),(3t_*,0),(t_*,2t_*),(t_*,-2t_*)$ 的六个总体均值差也唯一确定 $d,c,r$。每个均值差的绝对误差若不超过真实零延迟均值差绝对值的 $10^{-4}$，则下述反演给出的 $d,c$ 绝对误差均小于 $0.00267$，$r$ 的绝对误差小于 $0.00175$。

@@ -45,7 +45,7 @@ For $(x,z)=(a/T,b/T)$ with integers $a,b$ and positive integer $T$, the deficit 
 
 Given two exact target pairs $(X,Z)$, ask which effective retention $m$ allows each target its own rational pure preparation with two coordinates per sheet.
 
-::: {.theorem #thm-klein64-sharp-retention-identification title="Sharp identification by two strict outputs" status="written-proof" proof="pf-klein64-sharp-retention-identification" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/6dd4c8799bded2bd9069e6ad085e9e5aa62173bc" source="simultaneous-retention-effective.md, Two strict outputs suffice, and this number is minimal" request="https://github.com/the-omega-institute/trureturing-requests/issues/1627"}
+::: {.theorem #thm-klein64-sharp-retention-identification title="Sharp identification by two strict outputs" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64SharpRetention.two_outputs_identify D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64SharpRetention.prescribed_outputs_strict D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64SharpRetention.single_output_infinitely_many"}
 For every rational $0<m_*\le1$, set
 $$
 (X_1,Z_1)=\left(\frac{25m_*}{33},\frac{8}{33}\right),
