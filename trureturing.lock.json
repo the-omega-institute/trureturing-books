@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "45655feb9505af7765264c57621100fa0aea4b9f",
-  "pinned_at": "2026-12-08T06:34:34Z",
+  "pinned_at": "2026-12-08T06:51:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -29145,6 +29145,32 @@
       "statement_id": "sha256:3ef34a6b42af566ba4903dac515df36c932c2139e25a8b97ccf2daae50bcd87b",
       "line": 28,
       "signature": "theorem tendsto_commutator_entry {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] (A : E →L[ℂ] F) (x dx : ℕ → E) (y dy : ℕ → F) (energy boundX boundY : ℝ) (hx : ∀ n, ‖x n‖ ≤ boundX) (hy : ∀ n, ‖y n‖ ≤ boundY) (hix : Tendsto (fun n => ‖dx n - (energy : ℂ) • x n‖) atTop (𝓝 0)) (hfy : Tendsto (fun n => ‖dy n - (energy : ℂ) • y n‖) atTop (𝓝 0)) : let difference : ℂ → ℂ → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/SharpCutoffMediator.sharp_cutoff_mediator": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/SharpCutoffMediator",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.SharpCutoffMediator.sharp_cutoff_mediator",
+      "kind": "theorem",
+      "statement_id": "sha256:f987ca213b2f444c8166174f04f7f4c1d6668cc4af53080a548bd5f27b264f80",
+      "line": 186,
+      "signature": "theorem sharp_cutoff_mediator : let readout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/TraceSliceWeylStabilizer.trace_slice_weyl_stabilizer": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/TraceSliceWeylStabilizer",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.TraceSliceWeylStabilizer.trace_slice_weyl_stabilizer",
+      "kind": "theorem",
+      "statement_id": "sha256:e45784bdd5121c08292d29b34679b7527102443cd3c9eab9338b251c3e5d47ac",
+      "line": 220,
+      "signature": "public theorem trace_slice_weyl_stabilizer (H : MvPolynomial (ι ⊕ ι) ℝ) (hbar : ℝ) (hh : hbar ≠ 0) (trace : Set (ι ⊕ ι)) : (∀ v : ι ⊕ ι → ℝ, (∀ i ∈ trace, v i = 0) → ∀ A, weylAt H hbar v A = 0) ↔ (∀ x, eval (tracePart trace x) H = eval x H) ∧ ∀ x, eval (-x) H = eval x H",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
