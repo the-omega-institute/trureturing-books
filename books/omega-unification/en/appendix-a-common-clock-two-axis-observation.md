@@ -125,6 +125,57 @@ X_i f_M(x)=\theta^{-1}\int_{\mathbb R} k(t)
 $$
 Minkowski and invariance of sphere area give $H_p(f_M)\le C\varepsilon/\theta$. Applying the continuum estimates to $f_M$ and adding the smoothing error proves the finite-step bound.
 
+## Sharp $L^1$ observation bounds across all shrinking scales
+
+Let $\lambda=\varepsilon/L$ and $\eta=\lambda/\theta$, with positive $L,\varepsilon$. For sufficiently small $\theta,\eta$, the largest oscillation of an $L$-Lipschitz observation with $L^1$ discrepancies at most $\varepsilon$ under the original two controls satisfies
+$$
+D_1(\theta,\varepsilon,L)\asymp L\max\{\lambda^{1/3},\sqrt{\eta}\}.
+$$
+The constants are uniform in both parameters. More generally, for each fixed $1\le p<\infty$, set $a=\|f-\int f\|_\infty/L$ and assume the discrepancies in $L^p$ are at most $\varepsilon$. Then
+$$
+a\min(a,\theta)^{2/p}\le C_p\lambda\,\theta^{-1+1/p}.
+$$
+
+Use the original word covering estimate with any fixed exponent it supplies, such as $c=\log 5/\log(3/2)$ from the elementary commutator net. Approximating each Haar rotation to accuracy $\eta$ and integrating its difference gives
+$$
+\|f-\textstyle\int f\|_p/L\le C(\lambda/\theta)B,\qquad
+B=\left[1+\frac{\log_+(\theta/\lambda)}{\log(1/\theta)}\right]^c.
+$$
+Choose $x_0$ attaining the largest absolute deviation and choose a sign so that the positive part $g$ of the signed centered observation attains $La$ there. The function $g$ has the same Lipschitz and discrepancy budgets and obeys the same global norm bound. Take the chord cap $E_0$ of radius $r=c_0\min(a,\theta)$ about $x_0$, with small fixed $c_0$. Its normalized restricted norm $G_0=\|\mathbf 1_{E_0}g\|_p/L$ is comparable to $a r^{2/p}$.
+
+The exact Spin commutator supplies rotations at arbitrarily small scales with controlled word lengths. Choose an original axis $v$ with $|v\cdot x_0|\le1/\sqrt2$, and write $u$ for the other axis. Let $Q_1$ lift the rotation about $v$ or its inverse, and let $P$ lift the rotation about $u$. All initial lifts have positive scalar part. Define $Q_{j+1}=PQ_jP^{-1}Q_j^{-1}$ and let $\delta_j$ be its unsigned rotation angle. If $Q_j=w_j+z_j$ and $R=\operatorname{Ad}P$ on the imaginary parts, quaternion multiplication gives
+$$
+|Q_{j+1}-1|=2\sin(\theta/2)|(z_j)_\perp|,\qquad
+|u\cdot z_{j+1}|=|\sin\theta|\,|(z_j)_\perp|^2 ,
+$$
+where $\perp$ means perpendicular to $u$. Also $|z_{j+1}|=|Q_{j+1}-1|\sqrt{1-|Q_{j+1}-1|^2/4}$. The chord distances to identity contract from $O(\theta)$, and the axes of every $Q_j$ have $u$ component $O(\theta)$ uniformly in $j$. Since the first axis is perpendicular to $u$, these identities inductively give
+$$
+c_1\theta\delta_j\le\delta_{j+1}\le C_1\theta\delta_j,\qquad
+\delta_1=\theta,\qquad |Q_j|_{\rm word}\le3\cdot2^{j-1}.
+$$
+
+Choose the sign of the first rotation so its orbit reaches the maximum of $|u\cdot x|$ for some time in $[0,\pi]$. That maximum is at least $1/\sqrt2$. Keep the $\theta$-spaced centers in a short fixed interval just after that time, where $|u\cdot x|\ge1/2$. There are at least $c/\theta$ such centers. All $\theta$-spaced centers from the start through this interval are separated by at least $\sigma\theta$ for a fixed $\sigma>0$. This follows from the circle chord formula and the lower bound on speed about $v$.
+
+At stage $j\ge2$ shift each preceding center by the rotation $Q_j$ through times $0,\ldots,\lfloor\kappa\delta_{j-1}/\delta_j\rfloor$, where $\kappa$ is a small positive constant. There are between $c/\theta$ and $C/\theta$ shifts. The cumulative displacement after the first stage is at most $\kappa\sum_{j\ge1}\delta_j=O(\theta)$, so the centers stay in $|u\cdot x|\ge1/3$. The axis bound therefore gives a uniform lower speed about $Q_j$ there. Within one family the same circle formula separates the centers by at least $\sigma\delta_j$, after fixing a small enough $\sigma$. Across families the previous separation $\sigma\delta_{j-1}$ loses at most $2\kappa\delta_{j-1}$ and remains at least $\sigma\delta_j$ for $\kappa\le\sigma/4$ and small $\theta$. The estimates give an invariant for the entire family at every stage. All centers lie in $|u\cdot x|\ge1/3$, and all pairs of distinct centers have distance at least $\sigma\delta_j$, including those whose parents belong to different earlier families. Fix $\theta$ small enough that $C_1\theta\le1/2$ and $c_0\le\sigma/8$. Use stages through the last $K$ with $\delta_K\ge4r/\sigma$. Then $K\ge1$ and all translated unions used in a stage, including the intermediate ones in the telescoping argument, are disjoint. The stopping rule and the lower contraction bound give $r>(\sigma/4)\theta(c_1\theta)^K$, hence $\log(1/r)\le C(K+1)\log(1/\theta)$.
+
+For any word $W$ of length $\ell$ and a set $F$ with disjoint shifts $F,WF,\ldots,W^nF$, telescoping on those shifts gives, for $1\le m\le n$,
+$$
+\|\mathbf1_F(g\circ W^m-g)\|_p^p
+\le m^{p-1}\sum_{i=0}^{m-1}\int_{W^iF}|g\circ W-g|^p
+\le m^{p-1}(\ell\varepsilon)^p.
+$$
+Thus a shifted copy can lose at most $n^{1-1/p}\ell\varepsilon$ of its restricted norm. Apply this first to the starting cap and then at every stage to the entire preceding union of caps. Put $d=\lambda\theta^{-1+1/p}$, and let $G_j$ be the restricted norm divided by $L$ on the union at stage $j$. Since every stage has order $\theta^{-1}$ shifts and the word lengths grow at most as $2^j$, we have
+$$
+G_j\ge(c_2/\theta)^{1/p}(G_{j-1}-C_p2^j d).
+$$
+If $G_0$ exceeds a sufficiently large constant times $d$, this implies $G_j\ge q^jG_0$ with $q=(c_2/\theta)^{1/p}/2\ge4$. Indeed the gain in each previous step leaves the next loss at most half the inherited norm.
+
+Put $x=G_0/d$ in this case. The lower estimate $G_0\ge c_p r^{1+2/p}$ and the stopping bound give $B\le C_p(K+1)^c(1+\log x)^c$ by splitting $\theta/\lambda=(\theta^{1/p}/G_0)x$. Also $q^K\ge c_p\theta^{-1/p}(K+1)^c$, since $q\theta^{1/p}$ is constant and $q^{K-1}$ grows geometrically. Compare $G_K\ge q^KG_0$ with the global norm bound $G_K\le C d\theta^{-1/p} B$. It follows that $x\le C_p(1+\log x)^c$, which bounds $x$ uniformly. This gives the claimed inequality for $a$ in both cases.
+
+Every rotation in a finite set of stages is a signed word in the original doubled returns. Concatenate their primitive type blocks to realize them and neutrality on one clock, with one active block at a time. A letter uses a same-sign pair when active and opposite signs when inactive. The compared menus hence retain all four pointwise clock histories.
+
+When $p=1$ and $\lambda\le\theta^3$, the inequality gives $a\le C\lambda^{1/3}$, including when $a>\theta$ because then $a\le C\lambda/\theta^2$. At $\lambda\ge\theta^3$, the preceding continuum transfer gives $D_1\le C L(\sqrt\eta+\theta)\le2C L\sqrt\eta$. For matching lower bounds, a chord tent of height $Lr$ has difference under either rotation bounded by $L\min(r,\theta)$ and supported on area $O(r^2)$. Use $r$ a small multiple of $\lambda^{1/3}$ in the first regime and of $\sqrt\eta$ in the second. The same sharp order holds under the paired six-prime retained-zero preparation, whose density is uniformly bounded above and below at sufficiently large $T$ under the RH input. The maximum of two antipodal tents gives an even witness and cancels the leading odd prime correction.
+
 ## Retained-zero preparation and finite paired readouts
 
 Partition the unit tangent sphere into eight equal height bands and eight equal azimuth sectors, each of normalized area $1/64$. Label the cells so address complement is antipodal reflection. Use the six-prime retained-zero law to select a cell and sample an independent uniform direction within it. Paired readouts use the same direction for the neutral and active settings. This conditional direction preparation is part of the observation model. [Static six-prime address law](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)
