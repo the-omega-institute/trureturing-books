@@ -336,3 +336,30 @@ $$
 每个最优原生参考态都有一个局部 Bloch 向量，其坐标绝对值为 $a,3a,a$ 的某种排列，其中 $a=2m_*/\sqrt3$。保持带符号已配准提升的共同双侧恢复字有相等的 Hurwitz 因子。每个非中心因子使该局部向量位移至少 $2\sqrt2\,a$。非平凡循环置换将绝对值为 $3a$ 的坐标移位，非平凡偶数符号翻转则使两个坐标至少各变化 $2a$。由偏迹收缩性，原生参考态的迹距离变化至少为 $\sqrt2\,a$。若共同恢复字的混合中非中心部分权重为 $p$，将局部位移投影到原向量即得下界 $2ap/\sqrt{11}$。中心因子保持定向。因此要同时精确恢复定向和原生参考态，需要可独立作用的恢复操作。
 
 [电荷一定向复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f6f1458a719b63248621c594a87a2e95a491829d/experiments/ch39-omega-research/replay/native-hopf-charge-one-orientation-return.py)
+
+### 带符号右圆的等钟坐标图
+
+设端口可执行转轴连续可调的定角纯右旋转。令 $v$ 为重叠约定中的带符号右 Bloch 向量。对于相对四元数 $h=\tfrac12+\tfrac{\sqrt3}{2}n$，已配准重叠为 $1/2$，辅助态虚部正交分量正比于 $n\cdot v$。因此位于 $v^\perp$ 的单位转轴满足两道门条件，反向段也满足。若当前前缀为 $P$，实际门 $PhP^{-1}$ 将两个重叠拉回这些相对门条件。转角仍为 $\pi/3$，故各段以固定速率运行时等时。
+
+在定向门平面内令 $n(\theta)=e_1\cos\theta+e_2\sin\theta$ 及 $k=e_1\times e_2$。配对 $g(\theta,s)=h(\theta+s)h(\theta)^{-1}$ 在 $s=0$ 的切向量为 $\sqrt3\,n'(\theta)/4+3k/4$。取间隔 $2\pi/3$ 的三个基角，三组配对的虚部端点雅可比矩阵满足 $JJ^\mathsf T=\operatorname{diag}(9/32,9/32,27/16)$，故 $\|J^{-1}\|<2$。利用因子单位范数及配对一、二阶导数范数 $\sqrt3/2$，可将三组配对映射的二阶导数范数界为小于 $3$。在半径 $1/16$ 的参数球内，固定雅可比的 Newton 映射的 Lipschitz 常数至多 $3/8$。若目标虚部范数至多 $1/64$，原点位移至多 $1/32$，所以该映射在球内收缩。端点实部保持为正，固定了带符号四元数。将 $[-\pi,\pi]$ 内的角度等分为 256 个子角，可用共 1536 段覆盖整个带符号右圆。将扰动置零得到等时的恒等排程。
+
+对任一固定带符号轴 $u$，近恒等处四段即可。取两个基角，使平面切向量沿 $u$ 的平面投影方向相反。选两组配对的切权 $x_0,x_1$，使其和为 $u$。至少一个切权非零。在两组配对的端点虚部除以目标角 $t$ 的方程中，令两组偏差为 $t x,t y$，并改变一个具有非零切权的基角。零点处，$x,y$ 的导数张成两个配对切向量所在的平面。基角导数为非零切权乘以 $\sqrt3 n''/4$，横截该平面。对目标 $(\sin t/t)u$ 使用隐函数定理，得解析解，因而对足够小的带符号 $t$，端点恰为 $e^{tu}$。两组互逆配对给出同钟参照。
+
+在每个严格最优参考态的标记坐标轴上，四段是近带符号恒等的下界。单段标量部为 $1/2$。若两段转轴点积为 $c$，积的标量部为 $1/4-3c/4$。当它趋于恒等时，虚部沿 $k$ 的平方比例趋于 $3/4$。在最优态上，该标记轴的平方比例为 $1/3$、$1/11$ 或 $9/11$。三段无法相乘为恒等，因为前两段若有 $c=-1/3$，则其积有非零出平面分量，而第三段的逆留在门平面内。由紧致性，三段排除恒等的一个邻域。连续倾斜转轴为物理端口的输入。若只提供标记轴，由于这些最优态的轴向 Bloch 分量非零，纯右轴向段无法通过严格门条件。
+
+### 在固定圆速下匹配两只 Berger 钟
+
+对四元数载体及其喉部像 $p=\bar q i$ 使用倾斜轴右旋坐标图。纯右段 $q(s)=q_0e^{sn}$ 对应 $p(s)=e^{-sn}p_0$。两种空间度量的竖直投影平方为 $(n\cdot i)^2$ 和 $(n\cdot p_0 i p_0^{-1})^2$，沿该段恒定。固定圆速 $v_{\rm round}$ 及共同槽长 $S=(\pi/3)/v_{\rm round}$，竖直比例为 $z$ 时的固有时损失为
+
+$$
+D(z)=S\left(1-\sqrt{1-(a v_{\rm round})^2(1+\lambda z)}\right),
+\qquad \lambda=(b/a)^2-1>0.
+$$
+
+在 $(a v_{\rm round})^2(1+\lambda)<1$ 的亚光速条件下，$D'(z)>0$。
+
+追加闭合四段绕行。先取相对轴 $a(\theta),b(\varphi)$，再反序经过两段逆弧。写 $i=\alpha k+\beta d$，其中 $k$ 是门平面的法向且 $\beta>0$，令 $e=k\times d$。严格最优态的 $\alpha,\beta$ 均非零。令 $a(\theta)=d\cos\theta+e\sin\theta$ 及 $b(\varphi)=e\cos\varphi+d\sin\varphi$。各段均满足两道端点门条件。当前面的坐标图回到带符号恒等时，两外段在两只钟上的竖直投影均为 $\beta\cos\theta$，中间两段的喉部投影为 $\beta\sin\varphi$。在 $\theta=\varphi=0$，中间两段的实体投影取适当段符号后为 $\sqrt3\,\alpha/2$，其 $\varphi$ 导数为 $\beta$，故投影平方的 $\varphi$ 导数非零。
+
+固定充分小的 $\theta_0>0$ 及 $\varphi_0=0$。第二只钟的损失对 $\theta$ 的导数为 $-2D'(\beta^2\cos^2\theta_0)\beta^2\sin(2\theta_0)$，非零，对 $\varphi$ 的导数为零。第一只钟的损失对 $\varphi$ 的导数保持非零。因此两种总固有时损失关于绕行双角的雅可比可逆。把绕行接在四段右旋坐标图之后，用隐函数定理调整双角，使两种固有时都等于 $t=0$ 时的固定恒等参照。两个排程都是八段，采用同一圆速与固定坐标时长，带符号端点分别为 $e^{ti}$ 和 $1$。绕行保持右旋端点，同时提供两个计时调节自由度。此构造要求实际 S 弧端口提供这些转轴连续可调的右旋驱动。
+
+[右旋坐标图复算](https://github.com/the-omega-institute/trureturing-experiments/blob/465c84d6b046931a0867c8b31a764f290e91a275/experiments/ch39-omega-research/replay/native-continuous-right-guard-chart-replay.py) · [双钟绕行复算](https://github.com/the-omega-institute/trureturing-experiments/blob/465c84d6b046931a0867c8b31a764f290e91a275/experiments/ch39-omega-research/replay/native-right-dual-clock-trim-replay.py)
