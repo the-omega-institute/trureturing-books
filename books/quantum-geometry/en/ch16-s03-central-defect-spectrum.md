@@ -70,9 +70,9 @@ Unit normalization gives $|\langle u,v\rangle|\le1$, while endpoint control give
 
 The real symmetric spectral theorem supplies the complete real root list, so the hypothesis is inhabited; the strictly positive conclusion then establishes that every root is simple. The estimate holds for every $n\ge1$, retains exterior energies, and uses no fixed-index asymptotic expansion as a uniform bound. In the usual asymptotic formulation it supplies the common constant $c=2\sqrt2/(1+\sqrt2)^2$ and threshold $N=1$.
 
-**How a finite shutter suppresses cross terms.** Each spectral line carries a rotating phase; choosing the observation time uniformly averages the probability over a finite shutter window. The actual spectral gap controls the cross terms, but we must also establish equal endpoint weights on each spectral line. The following is the weighted-path formulation of Childs et al., [arXiv:quant-ph/0209131v2, Section III.D, Lemma 1, equations (42)–(49), PDF pages 13–14](https://arxiv.org/abs/quant-ph/0209131v2), published under [10.1145/780542.780552](https://doi.org/10.1145/780542.780552). It is a reusable literature result; no mathematical novelty is claimed. At the current pin, [@thm-central-defect-spectral-gap] is Lean-verified. The full endpoint-average result below has a written proof; no matching frozen declaration was located at the current pin. Its formalization is registered in the existing [request #10](https://github.com/the-omega-institute/trureturing-requests/issues/10).
+**How a finite shutter suppresses cross terms.** Each spectral line carries a rotating phase; choosing the observation time uniformly averages the probability over a finite shutter window. The actual spectral gap controls the cross terms, but we must also establish equal endpoint weights on each spectral line. The following is the weighted-path formulation of Childs et al., [arXiv:quant-ph/0209131v2, Section III.D, Lemma 1, equations (42)–(49), PDF pages 13–14](https://arxiv.org/abs/quant-ph/0209131v2), published under [10.1145/780542.780552](https://doi.org/10.1145/780542.780552). Childs et al. use the sufficient horizon $4n/(\varepsilon\delta_n)$ in this path notation. The Lean-verified uniform bound below uses $2n/(\varepsilon\delta_n)$ by pairing the real endpoint coefficients before estimating the oscillatory terms.
 
-::: {.theorem #thm-central-defect-endpoint-average title="Finite-time endpoint average for the central-defect path" status="written-proof" proof="pf-central-defect-endpoint-average" doi="10.1145/780542.780552" source="Lemma 1 (Section III.D, Eqs. 42-49)" request="https://github.com/the-omega-institute/trureturing-requests/issues/10"}
+::: {.theorem #thm-central-defect-endpoint-average title="Finite-time endpoint average for the central-defect path" lean="D5/S3/Quantum/Matrix/Jacobi/ReflectedSpectralWindow.central_defect_endpoint_average"}
 Let $n\in\mathbb N$, $n\ge1$, and let $J_n$ be the real symmetric matrix indexed by $0,\ldots,2n-1$, with zero diagonal, nearest-neighbour weights $1$ except for the central edge $(n-1,n)$ and its symmetric entry, whose weight is $\sqrt2$, and all other entries zero. Let the real list $\lambda_0,\ldots,\lambda_{2n-1}$ be exactly its full eigenvalue multiset, retaining algebraic multiplicities, and define the actual minimum gap
 
 $$
@@ -83,7 +83,7 @@ $$
 Then $\delta_n>0$. Embed $J_n$ entrywise into the complex numbers to obtain $J_n^{\mathbb C}$, and let $U_n(t)=\exp(-itJ_n^{\mathbb C})$ be the actual matrix exponential. For every real $\varepsilon>0$ and every real
 
 $$
-\tau\ge\frac{4n}{\varepsilon\delta_n},
+\tau\ge\frac{2n}{\varepsilon\delta_n},
 $$
 
 the transition probability from coordinate $0$ to coordinate $2n-1$ has real uniform average over $[0,\tau]$ satisfying
@@ -95,7 +95,7 @@ $$
 $$
 :::
 
-::: {.proof #pf-central-defect-endpoint-average}
+::: proof
 We expand the reflection, normalization, and finite-window argument of Lemma 1 above, retaining the off-diagonal weight to explain strictness when the time threshold is attained exactly.
 
 Set $N=2n\ge2$. The real symmetric spectral theorem gives a real orthonormal eigenbasis $v_0,\ldots,v_{N-1}$ corresponding to the full eigenvalue list. Applying [@thm-central-defect-spectral-gap] with $m=n-1$ bounds every distinct-index eigenvalue distance below by $2\sqrt2/((1+\sqrt2)^2n^3)>0$. Thus every eigenvalue is simple. The set defining $\delta_n$ is finite and nonempty, so its minimum is strictly positive. Distinctness was derived rather than assumed.
@@ -122,14 +122,14 @@ A(t):=U_n(t)_{N-1,0}
 =\sum_j s_jw_j e^{-it\lambda_j}.
 $$
 
-The row is the arrival endpoint and the column the starting endpoint; the reflection signs remain in the amplitude. The function $|A(t)|^2$ is real and continuous, hence integrable on the finite interval. Since $\varepsilon,\delta_n>0$, the time hypothesis implies $\tau>0$. For a nonzero real frequency $\omega$, the finite-window factor is
+The row is the arrival endpoint and the column the starting endpoint; the reflection signs remain in the amplitude. The function $|A(t)|^2$ is real and continuous, hence integrable on the finite interval. Since $\varepsilon,\delta_n>0$, the time hypothesis implies $\tau>0$. The coefficients of the expansion are real, so the imaginary parts for $(i,j)$ and $(j,i)$ cancel. For a nonzero angular frequency $\omega$, the resulting uniform cosine factor is
 
 $$
 \begin{aligned}
 F_\tau(\omega)
-&:=\frac1\tau\int_0^\tau e^{-it\omega}\,dt
-=\frac{1-e^{-i\tau\omega}}{i\tau\omega},\\
-|F_\tau(\omega)|&\le\frac{2}{\tau|\omega|}.
+&:=\frac1\tau\int_0^\tau \cos(t\omega)\,dt
+=\frac{\sin(\tau\omega)}{\tau\omega},\\
+|F_\tau(\omega)|&\le\frac{1}{\tau|\omega|}.
 \end{aligned}
 $$
 
@@ -145,18 +145,18 @@ F_\tau(\lambda_i-\lambda_j).
 \end{aligned}
 $$
 
-The terms indexed by $(i,j)$ and $(j,i)$ are complex conjugates, so $Q_\tau$ is real. Every off-diagonal frequency has magnitude at least $\delta_n$. Retaining the total weight of those terms, the triangle inequality gives
+Every off-diagonal frequency has magnitude at least $\delta_n$. Retaining the total weight of those terms, the triangle inequality gives
 
 $$
 \begin{aligned}
 |Q_\tau|
-&\le\frac{2}{\tau\delta_n}\sum_{i\ne j}w_iw_j
-=\frac{2}{\tau\delta_n}(1-D),\\
+&\le\frac{1}{\tau\delta_n}\sum_{i\ne j}w_iw_j
+=\frac{1}{\tau\delta_n}(1-D),\\
 0&\le1-D<1.
 \end{aligned}
 $$
 
-Put $a=2/(\tau\delta_n)>0$. The time hypothesis gives exactly $a\le\varepsilon/N$. Since $D>0$,
+Put $a=1/(\tau\delta_n)>0$. The time hypothesis gives exactly $a\le\varepsilon/N$. Since $D>0$,
 
 $$
 \begin{aligned}
@@ -168,10 +168,52 @@ $$
 \end{aligned}
 $$
 
-The strict step uses $aD>0$, so it also holds at $\tau=4n/(\varepsilon\delta_n)$. The argument works for every $\varepsilon>0$, without imposing $\varepsilon<1$, and includes $n=1$. The source's equation (48) relaxes the off-diagonal total weight to $1$, leaving the non-strict bound displayed in equation (49); retaining $1-D$ supplies the strictness stated in Lemma 1. This written argument is the responsibility of the author and reviewers; it is not Lean kernel verification of the full result.
+The strict step uses $aD>0$, so it holds at $\tau=2n/(\varepsilon\delta_n)$. The argument includes every $\varepsilon>0$ and the two-site path $n=1$.
 :::
 
-**Applicability.** [@thm-central-defect-endpoint-average] controls this weighted-path matrix, starting at $0$ and observed at a uniformly random time in $[0,\tau]$; it gives no lower bound at every fixed time. Its time denominator is the actual minimum gap $\delta_n$. Substituting the smaller inverse-cubic lower bound demands a longer sufficient observation window and does not preserve the same time hypothesis. The matrix boundary case $n=1$ makes no additional graph-reduction claim. A glued-trees oracle algorithm still requires the graph-to-column reduction described above, a physical access model, Hamiltonian time normalization and efficient oracle simulation, together with the full `EXIT` identification, repetition, and success-probability argument. The classical lower bound requires a separate oracle argument. This written proof does not upgrade those steps to Lean verification; the complete algorithmic separation in [@rem-qsvt-walks-literature] retains its status as a literature result.
+**Applicability.** [@thm-central-defect-endpoint-average] controls this weighted-path matrix, starting at $0$ and observed at a uniformly random time in $[0,\tau]$; it gives no lower bound at every fixed time. Its time denominator is the actual minimum gap $\delta_n$. Substituting the smaller inverse-cubic lower bound demands a longer sufficient observation window and does not preserve the same time hypothesis. The matrix boundary case $n=1$ makes no additional graph-reduction claim. A glued-trees oracle algorithm still requires the graph-to-column reduction described above, a physical access model, Hamiltonian time normalization and efficient oracle simulation, together with the full `EXIT` identification, repetition, and success-probability argument. The classical lower bound requires a separate oracle argument. The complete algorithmic separation in [@rem-qsvt-walks-literature] remains a literature result.
+
+**A triangular observation window.** Draw two independent uniform times in $[0,T]$ and evolve for their absolute difference. For $T>0$, this gives the density $2(1-t/T)/T$ on the same interval. Its integrated cosine at angular frequency $\omega\ne0$ is
+
+$$
+\frac{2(1-\cos(\omega T))}{(\omega T)^2}.
+$$
+
+::: {.theorem #thm-triangular-spectral-window-relative-error title="Relative Error of the Triangular Spectral Window" lean="D5/S3/Quantum/Matrix/Jacobi/TriangularSpectralWindow.triangular_relative_error"}
+Let $\lambda_j$ be a finite list of real frequencies with $|\lambda_i-\lambda_j|\ge\delta>0$ for all distinct indices $i,j$, and let $c_j\in\mathbb R$. Define $D=\sum_j c_j^2$ and let $M_T$ be the triangular-window average of $\left|\sum_j c_j e^{-it\lambda_j}\right|^2$. For $T>0$,
+
+$$
+|M_T-D|\le \frac{\pi^2}{(\delta T)^2}\,D.
+$$
+:::
+
+::: {.theorem #thm-central-defect-triangular-window title="Triangular-Window Endpoint Probability for the Central-Defect Path" lean="D5/S3/Quantum/Matrix/Jacobi/CentralDefectTriangularWindow.central_defect_triangular_average"}
+For the actual weighted path $J_n$ with $n\ge1$, take $\delta_n$ to be the minimum spacing among its eigenvalues. Then $\delta_n\ge 2\sqrt2/((1+\sqrt2)^2 n^3)>0$. For every $\varepsilon>0$, if $T\ge\pi/(\delta_n\sqrt{\varepsilon})$, the triangular-window mean of $|(U_n(t))_{2n-1,0}|^2$ is at least $(1-\varepsilon)/(2n)$.
+:::
+
+For the central-defect path, apply the relative estimate to the real coefficients $c_j=v_j(2n-1)v_j(0)$.
+
+Reflection gives $D\ge 1/(2n)$. For $0<\varepsilon<1$, the single condition $T\ge\pi/(\delta_n\sqrt{\varepsilon})$ therefore guarantees $M_T\ge(1-\varepsilon)/(2n)$. For $\varepsilon\ge1$ the same conclusion follows from $M_T\ge0$.
+
+To see where the constant comes from, sort the spectral lines $\lambda_i$ and set $B_{ij}=|\lambda_i-\lambda_j|^{-2}$ for $i\ne j$, with $B_{ii}=0$. The complex vector $z_j=c_j e^{-i\lambda_jT}$ has the same squared norm $D$ as $c$. The cosine identity gives
+
+$$
+M_T-D=\frac{2}{T^2}\bigl(c^{\mathsf T}Bc-z^*Bz\bigr).
+$$
+
+For $s>0$ let $G_s(i,j)=e^{-s|\lambda_i-\lambda_j|}$, $q=e^{-s\delta_n}$ and $q_i=e^{-s(\lambda_i-\lambda_{i-1})}$ for $i>1$. The lower bidiagonal matrix $L_s$ with unit diagonal and subdiagonal $-q_i$ satisfies $L_s G_s L_s^{\mathsf T}=\operatorname{diag}(1,1-q_2^2,\ldots)$. Each diagonal entry on the right is at least $1-q^2$. Since the shift in $L_s$ has norm at most $q$, the norm of $L_s$ is at most $1+q$. Thus $G_s\ge(1-q)/(1+q)\,I$. The absolute row sums bound $G_s$ above by $(1+q)/(1-q)\,I$. Now $B=\int_0^\infty s(G_s-I)\,ds$. The diagonal terms cancel in the difference of equal-norm quadratic forms. Integrating the width $4q/(1-q^2)$ against $s\,ds$ gives $\pi^2/(2\delta_n^2)$, using the sum of the odd reciprocal squares.
+
+::: {.theorem #thm-triangular-window-sharp-constant title="Optimal Triangular-Window Constant for Real Symmetric Evolution" lean="D5/S3/Quantum/Matrix/Jacobi/CentralDefectTriangularWindow.triangular_matrix_coefficient_sharp"}
+For each $C<\pi^2$ there is an even-dimensional real symmetric matrix with unit-spaced spectrum and two distinct coordinate states whose triangular-window transition probability violates the relative bound with coefficient $C$. With $D$ the squared sum of their coordinate spectral coefficients, the examples satisfy $\pi^2(D-M_T)>CD$ at $T=\pi$.
+:::
+
+To construct the examples in even dimension $m$, use equally spaced spectral lines and choose the two rows of the eigenvector matrix to have entries $1/\sqrt m$ and $(-1)^j/\sqrt m$. Their inner product is zero, so they extend to an orthogonal matrix. At $\delta T=\pi$ the relative deficit times $(\delta T)^2$ is
+
+$$
+8\sum_{\substack{1\le d<m\\d\text{ odd}}}\frac{1-d/m}{d^2}\ \longrightarrow\ \pi^2.
+$$
+
+The central-defect path with just two sites has an exact relative error $4/(\delta_1T)^2$ at odd multiples of $\pi$ for $\delta_1T$.
 
 **The exact cubic asymptotic for the central-defect gap (`manual derivation`).** Put $b=\sqrt2$. In $H_\eta$ ($\eta=\pm1$), the boundary conditions are $y_0=0$ and $y_{n+1}=\eta b y_n$. For an in-band eigenvalue $2\cos\theta$, the recurrence gives $y_j\propto\sin(j\theta)$ and $\sin((n+1)\theta)=\eta b\sin(n\theta)$. The endpoints $\pm2$ would require $b=(n+1)/n$, which never occurs here. The positive exterior root solves $\sinh((n+1)t)/\sinh(nt)=b$, and alternating signs give its negative counterpart. The hyperbolic ratio strictly increases, exceeds $e^t$, and tends to $e^t$ at fixed $t>0$. The positive root, which exists for $n\ge3$, therefore tends to $\log b$. The exterior eigenvalues have limiting distance $b+b^{-1}-2>0$ from the band.
 

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "22c0ada93c42106cb4189947710ad6f1ac207327",
-  "pinned_at": "2026-12-08T01:23:39Z",
+  "commit": "e06a13acafb2078b0f9de23b9d7aeb845b287ea0",
+  "pinned_at": "2026-12-08T02:28:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20495,7 +20495,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.fixed_readout_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:c510158708671001ef1d06c047ef7e395853bf71ba09f68af8d56bba94c8befd",
+      "statement_id": "sha256:32c39f2eec6a225fc6ddc47f66f1178235381e0d76307b705812b71040060442",
       "line": 281,
       "signature": "theorem fixed_readout_sharp (δ : ℝ) (hδ : 0 ≤ δ) : let largest",
       "axioms": [
@@ -34836,6 +34836,53 @@
       "statement_id": "sha256:db4e46e74ee00801b8429452173160860d3d486955c18142ca6d4ae7401fd518",
       "line": 141,
       "signature": "theorem recurrence_endpoint_observability (n : ℕ) (hn : 1 ≤ n) (t b : ℝ) (y : ℕ → ℝ) (hzero : y 0 = 0) (hrec : ∀ j, j + 2 ≤ n + 1 → y (j + 2) = t * y (j + 1) - y j) (hboundary : y (n + 1) = b * y n) : (∑ j ∈ Finset.range n, y (j + 1) ^ 2) ≤ (1 + |b|) ^ 2 * (n : ℝ) ^ 3 * y n ^ 2"
+    },
+    "D5/S3/Quantum/Matrix/Jacobi/CentralDefectTriangularWindow.central_defect_triangular_average": {
+      "module": "D5/S3/Quantum/Matrix/Jacobi/CentralDefectTriangularWindow",
+      "name": "D5.S3.Quantum.Matrix.Jacobi.CentralDefectTriangularWindow.central_defect_triangular_average",
+      "kind": "theorem",
+      "statement_id": "sha256:73c084bf2bf0417c85f16c7ff2c607f93759fe9561aabdf34a3282639187e707",
+      "line": 90,
+      "signature": "theorem central_defect_triangular_average (n : ℕ) (T ε : ℝ) (hε : 0 < ε) : letI : Nontrivial (Fin (2 * (n + 1) - 1 + 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Matrix/Jacobi/CentralDefectTriangularWindow.triangular_matrix_coefficient_sharp": {
+      "module": "D5/S3/Quantum/Matrix/Jacobi/CentralDefectTriangularWindow",
+      "name": "D5.S3.Quantum.Matrix.Jacobi.CentralDefectTriangularWindow.triangular_matrix_coefficient_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:73c084bf2bf0417c85f16c7ff2c607f93759fe9561aabdf34a3282639187e707",
+      "line": 233,
+      "signature": "theorem triangular_matrix_coefficient_sharp (C : ℝ) (hC : C < Real.pi^2) : ∃ m : ℕ, 0 < m ∧ ∃ (A Q : _root_.Matrix (Fin (2*m)) (Fin (2*m)) ℝ) (x y : Fin (2*m)), x ≠ y ∧ A.IsSymm ∧ Q.transpose * Q = 1 ∧ A = Q * _root_.Matrix.diagonal (fun i => (i.val : ℝ)) * Q.transpose ∧ A.charpoly.roots = Finset.univ.val.map (fun i : Fin (2*m) => (i.val : ℝ)) ∧ let c (i : Fin (2*m))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Matrix/Jacobi/ReflectedSpectralWindow.central_defect_endpoint_average": {
+      "module": "D5/S3/Quantum/Matrix/Jacobi/ReflectedSpectralWindow",
+      "name": "D5.S3.Quantum.Matrix.Jacobi.ReflectedSpectralWindow.central_defect_endpoint_average",
+      "kind": "theorem",
+      "statement_id": "sha256:225a02dd6461d171609c5bb57f4b1e3eead456cf40a674dc0370e17b7d162cac",
+      "line": 381,
+      "signature": "theorem central_defect_endpoint_average (n : ℕ) (freq : Fin (2 * (n + 1) - 1 + 1) → ℝ) (hfreq : Finset.univ.val.map freq = (centralDefect (n + 1) (by omega)).charpoly.roots) (τ ε : ℝ) (hε : 0 < ε) : letI : Nontrivial (Fin (2 * (n + 1) - 1 + 1))"
+    },
+    "D5/S3/Quantum/Matrix/Jacobi/TriangularSpectralWindow.triangular_relative_error": {
+      "module": "D5/S3/Quantum/Matrix/Jacobi/TriangularSpectralWindow",
+      "name": "D5.S3.Quantum.Matrix.Jacobi.TriangularSpectralWindow.triangular_relative_error",
+      "kind": "theorem",
+      "statement_id": "sha256:57e187aa72f02deb689f48f62dea183e044bd8ac6da6be0fb7ca4aca4edfc834",
+      "line": 153,
+      "signature": "theorem triangular_relative_error {ι : Type*} [Fintype ι] (freq c : ι → ℝ) (T δ : ℝ) (hT : 0 < T) (hδ : 0 < δ) (hgap : ∀ i j, i ≠ j → δ ≤ |freq i-freq j|) : |triangularMean T (fun t => ∑ i, ∑ j, c i*c j*Real.cos ((freq i-freq j)*t)) - ∑ i, c i^2| ≤ Real.pi^2/(δ*T)^2 * ∑ i, c i^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Matrix/JacobiEndpointResolvent.firstColumn_eq_zero_iff": {
       "module": "D5/S3/Quantum/Matrix/JacobiEndpointResolvent",
