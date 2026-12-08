@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6e07cba0b5af97c331c16e9d5010839ab5b66af6",
-  "pinned_at": "2026-12-07T23:25:26Z",
+  "commit": "a582215d00f01f2b38294c21711c66dbd1d92b4c",
+  "pinned_at": "2026-12-08T00:02:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11,7 +11,12 @@
       "kind": "theorem",
       "statement_id": "sha256:1be9e9717ebd62e62d6dabc9b7194b5073aafbe674830219abd3b7de5b7c49cf",
       "line": 26,
-      "signature": "theorem finite_autocorrelation_normSq {N : Nat} (f : Fin N → ℂ) (z : ℂ) : (Complex.normSq (finiteSignal f z) : ℂ) = finiteAutocorrelation f z"
+      "signature": "theorem finite_autocorrelation_normSq {N : Nat} (f : Fin N → ℂ) (z : ℂ) : (Complex.normSq (finiteSignal f z) : ℂ) = finiteAutocorrelation f z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes": {
       "module": "D5/S0/Automata/BinaryZeckendorfLanguage",
@@ -1972,7 +1977,7 @@
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered",
       "kind": "theorem",
       "statement_id": "sha256:c38a990828e2bdcf35ded3c92e07d42abcd3a1a376fa12dabe8513dc80c9a173",
-      "line": 146,
+      "line": 135,
       "signature": "theorem three_anchored_optima_strictly_ordered {s t : ℝ} (hs : 0 < s) (hst : s < t) (ht : t ≤ 1) {z w : ℝ × ℝ} (hz : 0 < z.1 ∧ z.1 < z.2 ∧ z.2 ≤ 1) (hw : 0 < w.1 ∧ w.1 < w.2 ∧ w.2 ≤ 1) : let costS (p : ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
@@ -2037,8 +2042,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.endpoint_coefficient_69_fails",
       "kind": "theorem",
-      "statement_id": "sha256:0477473e6537f546654307233b21c67eecc8ef2c4cdaf57acd05eaa0571d3213",
-      "line": 667,
+      "statement_id": "sha256:7b5998898b0cb50204b5bff3294de5f13ff3e715d5df759513c50aeee4d243a3",
+      "line": 676,
       "signature": "theorem endpoint_coefficient_69_fails : let cost (z : ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
@@ -2050,7 +2055,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:0477473e6537f546654307233b21c67eecc8ef2c4cdaf57acd05eaa0571d3213",
+      "statement_id": "sha256:7b5998898b0cb50204b5bff3294de5f13ff3e715d5df759513c50aeee4d243a3",
       "line": 244,
       "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
@@ -2063,8 +2068,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_design_scale_dependent_quadratic_gap",
       "kind": "theorem",
-      "statement_id": "sha256:0477473e6537f546654307233b21c67eecc8ef2c4cdaf57acd05eaa0571d3213",
-      "line": 877,
+      "statement_id": "sha256:7b5998898b0cb50204b5bff3294de5f13ff3e715d5df759513c50aeee4d243a3",
+      "line": 886,
       "signature": "theorem three_design_scale_dependent_quadratic_gap {t : ℝ} (ht : t ∈ Ioc 0 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
@@ -28776,6 +28781,19 @@
       "statement_id": "sha256:44a1f280557f1c2862b4bd0dc1f15f6138036538ec4c1c2c1f13b9af8ec0672c",
       "line": 102,
       "signature": "theorem two_clock_cost : let law : ℝ → ℝ → ℝ → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/TwoQuadraticWickCost.two_quadratic_cost": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/TwoQuadraticWickCost",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.TwoQuadraticWickCost.two_quadratic_cost",
+      "kind": "theorem",
+      "statement_id": "sha256:93dcb13910c746759671e5b7b259089bb9fc26bfe1856c6e5689c435392cc54a",
+      "line": 150,
+      "signature": "theorem two_quadratic_cost : let law : ℝ → ℝ → ℝ → Prop",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
