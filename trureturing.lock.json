@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "bd6a97ae016b4fa95a6c24e2ea7d17ecb26165c6",
-  "pinned_at": "2026-12-08T11:43:42Z",
+  "commit": "a73aa8575e09d6c1fd15922a773cf8e901502fa0",
+  "pinned_at": "2026-12-08T12:19:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20758,6 +20758,19 @@
       "statement_id": "sha256:98e8922c901097dbd2e57a4b05e0f1fef9ca64049c17cd0ef94bdc962a467a28",
       "line": 186,
       "signature": "theorem uniform_cycle_tolerance (rev : Bool) (p : StdSimplex ℝ (Fin 4)) (hp : ∀ i, p.weights i = 1 / 4) (g : Fin 3 → ℝ) (hg : ∀ k, |g k| ≤ 1) : let tolerance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingFixedReplacement.fixed_replacement_cyclic_separation": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingFixedReplacement",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingFixedReplacement.fixed_replacement_cyclic_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:457f71c4270bb8b51d63eed5c22e6dcb2f11543d7c24751935807b6ab34e6665",
+      "line": 132,
+      "signature": "theorem fixed_replacement_cyclic_separation (p : StdSimplex ℝ (Fin 4)) (hp : ∀ i, p.weights i = 1 / 4) (k : Fin 3) : let readout",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
