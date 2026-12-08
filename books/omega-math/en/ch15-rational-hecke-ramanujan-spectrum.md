@@ -103,6 +103,8 @@ The rows below compare the mathematical obligations that an independent proof mu
 
 **Sources and status of the other routes.** Connes, *Trace formula in noncommutative geometry and the zeros of the Riemann zeta function* (1999, [arXiv:math/9811068v1](https://arxiv.org/abs/math/9811068v1)), interprets critical zeros as an absorption spectrum and possible noncritical zeros as resonances, a more precise claim than simply finding a spectrum. Burnol, *A lower bound in an approximation problem involving the zeros of the Riemann zeta function* (2002, [arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2)), supplies approximation obstructions; Báez-Duarte, *A strengthening of the Nyman–Beurling criterion for the Riemann Hypothesis* (2003, [arXiv:math/0202141v2](https://arxiv.org/abs/math/0202141v2), Theorem 1.1) supplies the closure criterion using integer dilations. These are literature results, not new independent RH proofs supplied here. The companion volume's [§31.3](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch34-s31-arc-calculus-riemann-and-hermite-biehler.md) gives the specific de Branges kernels, Weil-type zero forms and heat-flow criteria with their sources. Conrey–Li's analysis of additional positivity conditions underscores the need to check the precise condition ([arXiv:math/9812166v1](https://arxiv.org/abs/math/9812166v1)); the Rodgers–Tao lower bound is in *The de Bruijn–Newman constant is non-negative* (2020, §1, [10.1017/fmp.2020.6](https://doi.org/10.1017/fmp.2020.6)). None of these external sources acquires this book's frozen-verification badge through this remark.
 
+**Evidence ledger for the post-GRH frontier.** The frozen `LEAN ✓` entries in this chapter are the pinned classical terminal statements `riemannHypothesis` and `DirichletLZerosOnLine`; they certify the covered $\zeta$ and Dirichlet families, not any route in the table. The route descriptions, finite trace identities, phase countermodels and heat comparisons above are `Literature` or `manual derivation` unless a local declaration is cited explicitly. The remaining targets are `OPEN`: simplicity of the nontrivial $\zeta$ zeros, pair correlation and a canonical Hilbert–Pólya operator, extended RH for general Dedekind zeta functions, GRH for general Hecke and Artin factors (including the holomorphy needed to read their orders), and the corresponding $\mathrm{GL}_2$ and higher-rank/Grand RH problems. A criterion equivalent to RH, or a positive finite matrix, cannot be relabelled as a second proof or as a post-GRH theorem without its own global analytic and arithmetic bridge.
+
 **Location and multiplicity separate in a hand calculation.** Repeat one unit-circle point, $u_1=u_2=u$. For every $N\ge0$,
 
 $$
@@ -125,7 +127,13 @@ $$
 
 The resolvent has a first-order pole, but its residue projection has rank $2$ and its trace has residue $2$. A first-order resolvent pole therefore does not certify a simple eigenvalue. For a positive integer $m$, the local analytic factorization $f(s)=(s-\rho)^m g(s)$, with $g(\rho)\ne0$, gives $f'/f=m/(s-\rho)+g'/g$, hence $(s-\rho)f'(s)/f(s)\to m$. This scalar reading records multiplicity. These calculations are manual algebraic or local analytic derivations, not formalized in this remark.
 
+Readings must also distinguish complete traces from vector spectral measures. The appendix's [resolvent acquisition comparison](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-resolvent-acquisition) proves manually that $s$ prescribed distinct upper-half-plane complex probes identify a real measure with at most $s$ atoms; a complete $M$-occurrence counting source permits a direct Pick-rank simplicity test using $M-1$ complex readings and an exact mass row. With unit weight per occurrence and known compact support, [counting-polynomial reconstruction](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-optimal-fixed-probes) needs only $\lceil M/2\rceil$ designed fixed probes; every smaller prescribed bank admits simple/repeated ambiguity. Optimal design does not make every bank of that size good, and a coefficient-error bound does not automatically certify noisy simplicity. The [fixed-height precision bounds](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-clustered-resolvent-precision) give matching worst-case order $\Delta^M$: the designed bank has an explicit sufficient gap margin, while every nonempty fixed finite upper-half-plane bank has actual simple/repeated clusters attaining that order. All proofs are manual; the errors, complete counts and gap promise remain essential. Vector spectral weights may miss eigenspaces; the complete count, coordinates, background and tail errors for actual $\Xi$ still require independent acquisition, and arithmetic simplicity remains unresolved.
+
 They also identify additional inputs a spectral route to simplicity would need: a **multiplicity-preserving** correspondence between arithmetic zeros and the spectrum, followed by a condition excluding higher-dimensional eigenspaces. For example, if a finite-dimensional self-adjoint operator has a cyclic vector $b$, so that $b,Ab,A^2b,\ldots$ span the space, their projections onto any eigenspace $E_\gamma$ are all $\gamma^kP_\gamma b$. They span at most one dimension, so $\dim E_\gamma=1$. The arithmetic correspondence and cyclicity would still require proof. This finite-dimensional argument constructs no spectral operator for zeta.
+
+With a nonabelian commuting symmetry, the cyclicity test must distinguish the full space from its representation multiplicity spaces. [Appendix C §C.4](appendix-c.md#sec-om-appc-symmetry-multiplicity) proves the two exact seed counts and gives explicit $S_3$ operators whose group-orbit cyclicity agrees while their factorwise simplicity differs. Stronger rational positive-semidefinite counterexamples have the same complete characteristic polynomial and every ordinary trace, yet different simplicity in the standard multiplicity block; increasing ordinary moment order or precision cannot recover the missing representation labels. Character-resolved twisted traces recover each multiplicity block's moments, provided an isotypic projection trace is first divided by the irreducible representation dimension. The appendix gives the complete manual argument and the two-dimensional block test. Artin exponents then explain why the multiplicity target for a Dedekind product differs from that for an individual factor.
+
+Labels can also change the precision exponent at a collision. For two specified self-adjoint blocks, internal simplicity still permits a shared eigenvalue; Newton error bounds and a Sylvester determinant provide a separate certificate for disjointness, retaining every nonlinear error term. In the appendix's two positive-definite blocks of dimension two, the minimum cross-block gap is $2h$. Four labelled readings, the first two traces of each block, have linear-in-$h$ sufficient precision and common-report obstruction, whereas four ordinary traces of their direct sum have quadratic scales for both. This manual comparison concerns the specified collision family. An arithmetic application still requires a spectral correspondence preserving labels and multiplicities, with independently controlled errors.
 
 **From trace multiplicities to strict moment positivity (manual derivation).** Let $A$ be a self-adjoint $d\times d$ matrix, $d\ge1$, with real eigenvalues $\lambda_1,\ldots,\lambda_d$ listed with multiplicity and $r$ distinct values. Put $s_k=\operatorname{Tr}(A^k)$ for $k\ge0$ (so $s_0=d$), and for $n\ge1$ define the Hankel matrix $H_n=(s_{j+k})_{0\le j,k<n}$. Then
 
@@ -138,7 +146,96 @@ $$
 
 Here is a direct proof. Combine equal eigenvalues into distinct values $\gamma_\ell$ with multiplicities $m_\ell>0$, and set $W_{j\ell}=\gamma_\ell^j$. The spectral theorem gives $H_n=W\operatorname{diag}(m_\ell)W^{\mathsf T}$, so it is positive semidefinite. Choosing $\min(n,r)$ distinct nodes and the same number of powers starting at $0$ gives an invertible Vandermonde submatrix, proving the stated rank. At $n=d$, retain the repeated eigenvalue list and put $V_{ji}=\lambda_i^j$, so $H_d=VV^{\mathsf T}$. The Vandermonde determinant formula gives the product, including its zero value for repeated nodes. Thus $H_d\succ0$ exactly when all eigenvalues are simple, and $d-\operatorname{rank}H_d=\sum_{\ell=1}^r(m_\ell-1)$. For example, $A=\gamma I_2$ gives $H_2=2\bigl(\begin{smallmatrix}1&\gamma\\\gamma&\gamma^2\end{smallmatrix}\bigr)$ with determinant $0$; replacing it by $\operatorname{diag}(\gamma-\varepsilon,\gamma+\varepsilon)$, $\varepsilon>0$, gives determinant exactly $4\varepsilon^2$.
 
-This connects trace and positivity routes to the same finite simplicity test. Applying it to a finite zero family still requires a multiplicity-preserving spectral realization, its full dimension and the correct trace moments. An arbitrary finite positive-definite Gram matrix supplies none of those inputs. These matrix identities are proved manually; they provide no Lean verification of simple zeta zeros.
+**How many exact trace moments are needed?** Forming $H_d$ directly uses $s_{2d-2}$; a known dimension $d\ge3$ permits a shorter reading. For every known $d\ge1$, the first $d$ positive exact traces $s_1,\ldots,s_d$ determine the characteristic polynomial and hence whether the spectrum is simple. Write $P(X)=X^d+c_1X^{d-1}+\cdots+c_d$. Newton's identities
+
+$$
+s_k+c_1s_{k-1}+\cdots+c_{k-1}s_1+kc_k=0,
+\qquad 1\le k\le d
+$$
+
+recover its coefficients recursively; at $k=1$ the intervening sum is empty. The source theorem [`power_sums_determine_split_characteristic_polynomial`](trureturing:D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.lean) ([frozen state](trureturing:Golden/Frozen/state/D5/S0/Observation/NewtonPowerSumCharacteristicPolynomial.lean.json)) already proves that, over a characteristic-zero field, two enumerated spectra of $d$ elements counted with multiplicity have the same monic split polynomial if their first $d$ positive power sums agree. Here the self-adjoint spectral theorem separately converts traces into these power sums, and the manual test $\gcd(P,P')=1$ detects simplicity. Those two steps are outside the cited declaration.
+
+For every $d\ge2$, one fewer trace cannot decide uniformly over this matrix class, even with spectra restricted to $[1,3]$. The smallest example is $C=\operatorname{diag}(2+1/\sqrt2,2-1/\sqrt2)$ and $D=2I_2$: both have trace $4$, but only $C$ is simple. For the general construction, let $0\le j<d$ and take
+
+$$
+\begin{aligned}
+a_j&=\cos\frac{(2j+1)\pi}{2d},
+&b_j&=\cos\frac{(2j+1)\pi}{d},\\
+C&=\operatorname{diag}(2+a_j),
+&D&=\operatorname{diag}(2+b_j).
+\end{aligned}
+$$
+
+Both are strictly positive real self-adjoint matrices. The first-kind Chebyshev polynomial $T_d(\cos\theta)=\cos(d\theta)$ has leading coefficient $2^{d-1}$, giving
+
+$$
+\begin{aligned}
+P_C(X)&=2^{1-d}T_d(X-2),\\
+P_D(X)&=2^{1-d}\bigl(T_d(X-2)+1\bigr)
+       =P_C(X)+2^{1-d}.
+\end{aligned}
+$$
+
+Multiplicity needs proof here, not just a list of roots. The $a_j$ are distinct; the $b_j$ agree precisely in pairs $j\leftrightarrow d-1-j$, with the additional singleton $-1$ for odd $d$. Each paired value lies in $(-1,1)$ and satisfies $T_d'(\cos\theta)=d\sin(d\theta)/\sin\theta=0$, so it is at least a double root of $T_d+1$. These double roots and the odd singleton exhaust degree $d$, proving the displayed characteristic polynomials with their exact multiplicities. Thus $C$ is simple and $D$ has exactly $\lceil d/2\rceil$ distinct eigenvalues. Only the constant coefficients differ, so Newton's recurrence yields
+
+$$
+\begin{aligned}
+\operatorname{Tr}(C^k)&=\operatorname{Tr}(D^k),
+&&0\le k<d,\\
+\operatorname{Tr}(D^d)-\operatorname{Tr}(C^d)&=-\frac{d}{2^{d-1}}.
+\end{aligned}
+$$
+
+Moreover, **every complete Hankel section** $H_n$ available from this common prefix, $1\le n\le\lceil d/2\rceil$, is identical and strictly positive definite for both: its highest power is $2n-2\le d-1$, and the rank formula above gives rank $n$ for each spectrum. Strict positivity of those sections therefore cannot supply the missing $d$-th trace. This is a worst-case bound for a consecutive exact prefix over the entire known-dimension matrix class. It does not say that every shorter prefix has both realizations, or address arbitrarily selected orders, noisy readings or infinite spectra. At $d=1$ the spectrum is always simple, so there is no lower-bound counterexample.
+
+**What precision does exact uniqueness require? (Manual derivation.)** Start with $A_0=2I_2$ and $A_t=\operatorname{diag}(2-\sqrt t,2+\sqrt t)$, where $0<t<1$. Both first traces are $4$; their second traces are $8$ and $8+2t$. The report $(4,8+t)$ has coordinate errors at most $t$ for both. The squared eigenvalue gap is $4t$. Even with known dimension and sufficiently many trace orders, exact uniqueness therefore supplies no uniform positive error tolerance.
+
+The obstruction occurs in every fixed dimension $d\ge2$. Given $0<L<U$, choose $a$ and pairwise distinct $b_1,\ldots,b_{d-2}$ in $(L,U)$, all different from $a$; use empty products when $d=2$. Set
+
+$$
+\begin{aligned}
+R(X)&=\prod_{i=1}^{d-2}(X-b_i),\qquad P(X)=(X-a)^2R(X),\\
+\sigma&=\operatorname{sign}R(a)\in\{-1,1\},\qquad Q_t(X)=P(X)-\sigma t.
+\end{aligned}
+$$
+
+Choose $\eta>0$ so that the closed intervals of radius $\eta$ centered at $a,b_i$ are disjoint and contained in $(L,U)$. Let $G$ be their endpoint set and take $\tau=\min_{x\in G}|P(x)|>0$. For $0<t<\tau$, $Q_t$ preserves the sign of $P$ at each endpoint. At both endpoints around $a$ the sign is $\sigma$, whereas $Q_t(a)=-\sigma t$; around each $b_i$ the endpoint signs are opposite. The intermediate value theorem gives one root on each side of $a$ and one in every other interval. These $d$ distinct real roots exhaust the degree, so all are simple. Make them the diagonal entries of a positive self-adjoint matrix $A_t$, and put $A_0=\operatorname{diag}(a,a,b_1,\ldots,b_{d-2})$. The perturbation sign ensures the real roots exist and cannot be reversed arbitrarily.
+
+Write $s_k(t)=\operatorname{Tr}(A_t^k)$. The Newton recurrence above shows that changing only the constant coefficient by $-\sigma t$ gives
+
+$$
+\begin{aligned}
+s_k(t)&=s_k(0),\qquad 0\le k<d,\\
+s_d(t)-s_d(0)&=d\sigma t,\qquad
+\|(s_k(t)-s_k(0))_{k=1}^d\|_\infty=dt.
+\end{aligned}
+$$
+
+The two coordinate error boxes of radius $\varepsilon$ consequently overlap if and only if $\varepsilon\ge dt/2$. The midpoint of the two trace vectors proves sufficiency; the infinity-norm triangle inequality proves necessity. For every $\varepsilon>0$, choosing $0<t<\min(\tau,2\varepsilon/d)$ gives a simple and a repeated spectrum of the same known dimension, in the same positive bounded interval, with one admissible report for both.
+
+The gap scale is quantitative as well. Put $m=\prod_i(|a-b_i|-\eta)>0$ and $M=\prod_i(|a-b_i|+\eta)$, and let $g(t)$ be the gap between the roots on opposite sides of $a$. At those roots, $|X-a|^2|R(X)|=t$ and $m\le|R(X)|\le M$, hence
+
+$$
+\begin{aligned}
+2\sqrt{t/M}&\le g(t)\le2\sqrt{t/m},\\
+\frac{dm}{4}g(t)^2&\le dt\le\frac{dM}{4}g(t)^2,\qquad
+\lim_{t\downarrow0}\frac{dt}{g(t)^2}=\frac{d|R(a)|}{4}.
+\end{aligned}
+$$
+
+For the limit, both roots tend to $a$ and continuity of $R$ makes each distance divided by $\sqrt t$ tend to $1/\sqrt{|R(a)|}$. This coefficient is a sharp limit along this pencil only; it is not claimed to be the optimal distance from arbitrary trace data to the repeated-spectrum locus. The quantifiers say that every positive error tolerance admits an indistinguishable pair. They do not exclude a robust certificate for a particular simple spectrum with a separation margin, and address neither $d=1$, infinite spectra nor actual zeta zeros. This precision argument uses no RH and acquires no Lean verification from the cited power-sum declaration.
+
+**When are noisy data sufficient?** Once the dimension is known, the first $d$ traces and independently guaranteed error bounds yield complete nonlinear error bounds for the characteristic coefficients. If the reported polynomial has opposite endpoint signs on $d$ intervals with disjoint interiors, and endpoint magnitudes strictly exceed evaluation errors, it certifies that all roots are real and simple, with inter-interval gap bounds. [Appendix C](appendix-c.md#sec-om-appc-sign-certificate) gives the full manual proof and a rational example; along the isolated-double-root pencil above, a sufficient error radius has the order of the squared gap. For a fixed exact report with only its $d$th trace uncertain, the strict threshold is $dt$; the common midpoint report's $dt/2$ threshold has a different quantifier. These positive certificates preserve the preceding lack of uniform precision and do not settle actual zero simplicity.
+
+This connects trace and positivity routes to the same finite simplicity test and specifies the data it needs. Applying it to a finite zero family still requires a multiplicity-preserving spectral realization, its full dimension and the correct trace moments. An arbitrary finite positive-definite Gram matrix supplies none of those inputs. Apart from the separately identified power-sum declaration, these matrix arguments are manual proofs; they provide no Lean verification of simple zeta zeros.
+
+The bridge to the Hermite–Biehler route also has an exact determinant form. [Appendix C §C.2](appendix-c.md#sec-om-appc-sign-certificate) proves that, for a real-rooted polynomial of known degree, the derivative kernel built from $p+i\varepsilon p'$ has a Gram determinant at a full-dimensional set of distinct interior samples equal to the trace-Hankel determinant times an explicit sampling Vandermonde factor. Strict positivity below the full dimension cannot uniformly exclude repeated roots. In infinite dimension, $F(z)=\cos^2z$ even makes every finite interior Gram matrix strictly positive definite while retaining double real zeros. The missing reading is on the boundary: at a real zero of $F$, the kernel diagonal is $\varepsilon F'^2$. The appendix gives the complete manual proofs, separating interior positivity from a nonzero boundary derivative.
+
+The same appendix transports boundary multiplicity to the shifted phase reading $P_h(x)=-h\operatorname{Im}(F'/F)(x+ih)$. For an explicit real-zero product class, its value at a zero tends to that zero's multiplicity as $h\downarrow0$, so a complete interval cap strictly below $2$ excludes repeated zeros. Manual proofs give the two-zero peak, a sharp amplification factor from finite samples to the interval, and the function/derivative ratio-error bound. A global cap at fixed $h$ also forces at most linear zero counting, however, and zeta's counting growth rules it out even if every zero is simple. Adaptive finite-interval certificates remain possible; complete actual $\Xi$ tails, sample errors and positive denominator margins still have to be acquired. Using the supplied real-zero location, this comparison provides neither an independent RH proof nor actual simplicity.
+
+Phase also has an integrated kernel reading. For a finite target with known occurrence count $M$, the appendix manually proves that the normalized squared-phase integral is exactly $\operatorname{Tr}(C^2)$ for a Cauchy Gram matrix. A strict bound below $M+2$ excludes repeated occurrences and gives a sharp pair-gap lower bound. A finite-window upper bound for the complete function, with explicit leakage added, can certify this threshold while retaining all nonnegative exterior contributions. True multiplicity counts, a window buffer and denominator and error margins for the function ratio remain necessary inputs; this bridge supplies no actual $\Xi$ simplicity certificate.
+
+The full Cauchy matrix also separates a nonzero determinant from a measurable spectral margin. [Appendix C.2](appendix-c.md#sec-om-appc-sign-certificate) manually proves that, at fixed height, a tight cluster of $n$ distinct occurrences has determinant decay $\delta^{n(n-1)}$ but smallest-eigenvalue decay $\delta^{2(n-1)}$. An inverse-diagonal formula recovers the latter precision scale. Matching ambiguity bounds concern general correlation-matrix errors. If both candidates must instead arise from real sources with fixed labels, the maximum-entry distance from complete calibrated phase data to a collision source is exactly $g/\sqrt{\alpha^2+g^2}$, where $g$ is the smallest source gap and $\alpha>0$ is the fixed height parameter. This gives linear precision along the whole cluster. Squared-modulus data have quadratic precision along that cluster, while retaining a fixed external anchor can restore a linear scale. Unknown independent feature phases change the source class again: whole-cluster collision distance is quadratic, while mirror orientation with at least three distinct values is cubic. Rooted triangle products retain the orientation lost by squared moduli; a separated anchor still restores linear collision precision. The appendix supplies complete manual proofs, realizability criteria, real-source midpoint witnesses and an a posteriori noncollision test. Tree observations can still confuse distinct and repeated sources; fan intensities from two separated anchors recover all gaps. The [sparse-acquisition section](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-sparse-cauchy) also recovers oriented coordinates from fewer complex edges, but a genuine simple/repeated-source pair then has cubic ambiguity; a complete noisy certificate matches that exponent for the specified family. Complex edge counts do not measure total scalar acquisition cost, and every denominator-error margin remains explicit. Adaptive height removes this cluster's conditioning collapse, while noncircular acquisition of the required readings, complete occurrence counts and full error control remain separate requirements.
 :::
 
 Approximation theory supplies another reading of multiplicity: retaining the derivative constraints at a zero together can raise the cost from $m$ to $m^2$. [Appendix B §B.2.1](appendix-b.md#sec-om-appb-hilbert-multiplicity) derives this factor from a rational Hilbert matrix, converts Gram and target-correlation errors into a finite-scale distance lower bound, and derives jet Gram and target-correlation budgets from Burnol's unitary representation on the full half-line. An invertible triangular change of basis gives an exact oscillatory principal matrix while changing target correlations into derivatives of the product of the multiplier and target function. An explicit digamma remainder then determines the first target moment's sign at heights at least $14$; retaining it strengthens the numerator of the two-jet witness's distance lower bound. For conjugate double zeros, the cutoff kernel also supplies explicit height constants, making the complete distance lower bound evaluable from height and scale alone; an explicit sufficient logarithmic cutoff retains at least half of the pair's limiting cost. Multiplier derivatives, frequency separation and actual annihilation relations determine whether the certificate applies to arithmetic approximation; block orthogonality in the model limit alone does not settle simplicity.
