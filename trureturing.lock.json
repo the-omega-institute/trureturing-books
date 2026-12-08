@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "697f2d599e5031d83cfb553e1e5cfaf14ed437a4",
-  "pinned_at": "2026-12-08T16:17:49Z",
+  "commit": "c497475cd543e5cfc90696c5fc1573d4544897f0",
+  "pinned_at": "2026-12-08T17:01:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20657,6 +20657,19 @@
       "statement_id": "sha256:201d7cf38b6818f5b8708eec2f539f39315a22363db4cb73f636010dec3bd7cd",
       "line": 51,
       "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellCalibration.correlated_phase_bell_calibration": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellCalibration",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingBellCalibration.correlated_phase_bell_calibration",
+      "kind": "theorem",
+      "statement_id": "sha256:799c67a275f9ab8aec750657bdfc38ccc03703829fb7cadb0875902a5432b0a0",
+      "line": 610,
+      "signature": "theorem correlated_phase_bell_calibration (ε : ℝ) (he0 : 0 ≤ ε) (he1 : ε ≤ 1) (reverse : Bool) : let tolerance",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

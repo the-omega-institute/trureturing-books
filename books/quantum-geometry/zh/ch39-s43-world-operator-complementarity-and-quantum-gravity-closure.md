@@ -574,6 +574,12 @@ $$
 
    这组三项均值也可由同一个固定的双量子比特信道给出。令 $A=X\otimes Y$、$B=Y\otimes Z$、$C=Z\otimes X$，把每次输入替换为 $\rho=(I+A)(I+B)/4$。因为 $AB=BA=-C$，这是秩一态。两侧输出约化态均为 $I_2/2$，局域信道层析对应均匀泡利分布，原坐标系下的四个 Bell 概率也都是 $1/4$。以两端各自的正本征态作输入并沿制备轴读出时，三项乘积均值是 $(1,1,-1)$。因此在该协议下，能以 $\langle A+B-C\rangle$ 区分两种模型。共同经典泡利表的上界是 1，该固定量子过程给出 3。若把输出换成 $v\rho+(1-v)I_4/4$，则三组校准仍均匀，共同表的相容阈值是 $v=1/3$。若两侧独立平衡地选择正负输入并用输入符号校正输出，同一信道的三项读数都为零。[固定替换信道和经典误差阈值](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingFixedReplacement.fixed_replacement_cyclic_separation) · [两种协议的有理复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2147)
 
+   两种 Bell 校准可以给同一个信道不同的共享表判定。令 $S=\operatorname{diag}(1,i)$。信道以等概率用 $S\otimes S$ 或其伴随作共轭，再以固定权重 $\varepsilon\in[0,1]$ 混入完全退极化。两侧局部律均为 $(1-\varepsilon)(\delta_I+\delta_Z)/2+\varepsilon u$，其中 $u$ 是均匀四标签律。对任一循环方向，四种正负输入的交叉轴读数都为零，平衡符号修正后仍为零。
+
+   只用共享单态校准时，Bell 标签律为 $(1-\varepsilon)\delta_I+\varepsilon u$。共享表的最小逐项容差为 $\max(0,1-2\varepsilon)$。把标签分成 $\{I,Z\}$ 和 $\{X,Y\}$，XOR 律固定跨类质量为 $\varepsilon/2$，两个局部律把非常用标签之间的质量固定为 $\varepsilon/4$。在 $\{I,Z\}$ 内，造成阻碍的异轴符号失配还需要至多 $\varepsilon/4$ 的 XOR $Z$ 质量。因此失配总质量至多为 $\varepsilon$。显式非负表在低噪声取等，从 $\varepsilon=1/2$ 起用全均匀表插值可实现零读数。
+
+   若等概率制备四种 Bell 态并按输入和输出标签的 XOR 评分，无噪声的两支共轭固定 $I,Z$，交换 $X,Y$。所得 XOR 律与局部律相同。将两侧分别在 $\{I,Z\}$ 上独立均匀的表与全均匀表按噪声权重混合，可以同时实现三组校准和零读数。 [两种操作校准的精确容差](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellCalibration.correlated_phase_bell_calibration) · [33 个噪声值的复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2214)
+
    固定任意可由共同联合表实现的两侧边际和 XOR 分布后，还能精确限制某一符号型的概率。对选定循环的任一符号乘积为正的三元组 $t$，四个对应格恰好各交每个行、列、XOR 标签及三个二元 Klein 切割中的每个联合格一次。在四格中的每一格，取对应三个单标签概率和三个切割格概率的最小值，四个最小值之和是可达到的最大符号型概率。读数为 $h$ 时，该符号型概率等于 $(1+t\cdot h)/4$，因此上界可直接与三项读数对照。一组有理校准中，单标签概率允许上界 $1/3$，而切割约束使最大概率为零。[符号型概率的可达上界](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingPatternMass.sharp_pattern_mass) · [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2138)
 
    例如，取 $c=3/5$、$w=8/25$、$d=17/25$。在同一单胞信道下，所有各向同性输出均有 $t\ge9/25>1/3$，所以都含纠缠。另一个满足相同边缘的联合表给出三轴反关联强度 $(9/25,9/25,1/5)$。按这三个权重混合对应轴上的反向泡利本征乘积态，再把余下的 $2/25$ 给完全混合态，就得到可分输出。 [联合表与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9d16431d7bbc81e27d3d57a59e0ed5afb09c64e1/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md#全部-bell-对角输出的切割条件)
