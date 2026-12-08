@@ -275,3 +275,36 @@ On complete trimmed cells apply a second Abel sum with the weights $A=1/b$ and $
 For the exact mesh lower bound, use cells before the seam at distances $K_1h\le d\le d_0$, with $K_1$ large and $d_0$ small. In each cell place a positive triangular lobe $p$ of slope magnitude $1/4$ on the first half and its translated negative copy $-\lambda p$ on the second. Compare $w$ and $-w$. Their $U$ lapses are equal. The signed $V$ lapse difference is $-4CBw/[9(p_V(w)+p_V(-w))]$. The weight $CB/[2p_V(0)]$ equals $(3\pi^2/\sqrt2)d^2+O(d^4)$ and has derivative in $d$ of order $d$. The even change of the actual weight at $|w|=O(h)$ is $O(d^2h^2)$. At $\lambda=1$ the earlier lobe has larger weighted mass by at least $c h^3d$. At $\lambda=2$ the later lobe has larger mass, because the paired weights differ relatively by $O(h/d)$. The mass is $O(d^2h^2)$-Lipschitz in $\lambda$, so a cancelling $\lambda$ exists and satisfies $\lambda-1\ge c h/d$. The cell's unweighted integral consequently has magnitude at least $c h^3/d$ and one fixed sign. Reflect the construction oddly across the seam. The symmetry $V(1-x,-w)=V(x,w)$ preserves exact cumulative equality at every node, and the odd rates give the same signed terminal lift. The rate separation is of order $h$. The accumulated difference at the seam is at least $c h^2\log(1/h)$ by summing over the cells. The continuous cumulative-clock examples supply the noise lower bounds on the same meshes.
 
 [Lapse symmetry and mesh-weight replay](https://github.com/the-omega-institute/trureturing-experiments/blob/d12db360857de642a973b05eca7222d25d466d48/experiments/ch39-omega-research/replay/s-arc-sampled-cumulative-clock-inverse-replay.py)
+
+## Sorting retains the labels of the two cumulative clocks {#ou-s-arc-cumulative-clock-order}
+
+In the unit-slew Berger calibration, the raw S-arc cumulative clock is strictly greater than the cumulative clock of its throat image at every positive station. Thus sorting the accumulated values at each station is exactly a fixed relabeling. The continuous and finite-mesh cumulative inverses have the same sharp rates for sorted and labeled data.
+
+To prove the ordering, let $a=\min(x,1-x)$, so endpoint rest and the slew bound imply $|w|\le a$. On either half the squared-speed difference satisfies
+$$
+V-U=B(B/2-2w^2+2\sigma Cw)\ge g=B(B/2-2a^2-2Ca).
+$$
+The lapse difference equals $(V-U)/(9(p_U+p_V))$, whose denominator is between $6\sqrt5$ and $18$. A lower envelope $L$ is $g/18$ where $g\ge0$ and $5g/67$ where $g<0$. It is even about the seam. On the first half the factor $B/2-2a^2-2Ca$ strictly decreases and changes sign once at $\xi$. Thus $L$ is positive before $\xi$, negative between $\xi$ and $1-\xi$ except at the seam, and positive after $1-\xi$.
+
+Let $P$ and $N$ be the integrals of the positive and negative parts of $L$ on the first half. The rational enclosure gives
+$$
+P-2N\ge\frac{336191397913}{1326011023097856}>\frac1{5000}.
+$$
+The replay partitions the first half into 128 equal cells and bounds each cell's $g$ using the monotonicity of $C$ and $B$, the Machin series for $\pi$, and the Taylor remainder for cosine. The primitive of $L$ is positive through $\xi$. On $[\xi,1]$ it has minimum $P-2N$ at $1-\xi$. Integrating the lapse difference proves strict order. The two clocks tie at departure.
+
+### How sharing the phase control changes the RH-input error
+
+At a fixed $D>0$, partition the ordinates up to height $T$ into blocks $B_j$. Each block uses one shared rate history and different blocks can select independently. With a calibrated scalar charge $n\ne0$, the block phase $\phi_j$ contributes $S_j e^{in\phi_j}/T$ to the complex sum, where $S_j=\sum_{\gamma\in B_j}e^{-i\gamma D}$. Put $\Delta=\sqrt\eta+h^2\log(1/h)$ for the sampled cumulative phase discrepancy. On the even uniform meshes above, the sharp worst-case diameter of the complex sum compatible with one set of clock records is
+$$
+\Theta\!\left(\frac{\Delta}{T}\sum_j|S_j|\right).
+$$
+The upper bound follows from the clock inverse and the Lipschitz bound for the phase exponential. For the lower bound, choose one of the same-data examples with seam phases $\phi_0\pm A$, taking the stronger of its noise or mesh scales. At each block assign the two alternatives to the two competing histories in either order. Their sum difference is $2i e^{in\phi_0}\sin(nA)T^{-1}\sum_j s_jS_j$, where $s_j=\pm1$. Averaging $\sum_j|\operatorname{Re}(e^{-i\theta}S_j)|$ over $\theta$ gives $(2/\pi)\sum_j|S_j|$. The signs at a maximizing angle align those projections. This proves the lower bound at small $\eta,h$ for fixed nonzero $n$. For sorted cumulative data the same fixed permutation preserves the common record.
+
+For consecutive blocks $B_j=(t_{j-1},t_j]$ with $t_0=0$ and $t_M=T$, the fixed-base Landau estimate with RH as input gives $\sum_{0<\gamma\le t}e^{-i\gamma D}=c_Dt+O_D(\log^2(2+t))$, where $c_D=-\Lambda(e^D)/(2\pi e^{D/2})$. Subtract at the block ends and use the reverse triangle inequality to bound
+$$
+\left|\frac1T\sum_j|S_j|-|c_D|\right|
+\le O_D\!\left(\frac{M\log^2(2+T)}{T}\right).
+$$
+For one shared phase at a prime-power base the factor tends to $|c_D|$. For separate blocks at each distinct ordinate, all repeated occurrences of a height contribute the same unit phase, so the factor is $N(T)/T\sim\log T/(2\pi)$. The coherent phase coupling and the choice of shared controls are port assumptions.
+
+[Exact cumulative ordering replay](https://github.com/the-omega-institute/trureturing-experiments/blob/1a979735631d0361dcbdcc942dc0a402dbb124a2/experiments/ch39-omega-research/replay/s-arc-cumulative-clock-order-replay.py)
