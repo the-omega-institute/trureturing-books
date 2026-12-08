@@ -1,6 +1,6 @@
 # Actual Xi Scalar Acquisition and Finite-Window Simplicity Semidecision {#sec-om-appc-actual-xi-acquisition}
 
-The [upper-peak certificate for infinite occurrence spectra](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-infinite-adaptive-certificate) needs complete readings; a truncated zero list cannot stand in for the whole source. For the actual Riemann xi function, this section constructs a mathematically computable supplier: identify the exact scalar from the compensated zero expansion, obtain rational reports from a pole-free theta integral with proved errors, then compose with closed-window bisection. A second mechanism then dispenses with RH: a total contour count and disjoint one-zero disks. All new arguments are **manual derivations, not checked in Lean**. No certified xi evaluator is implemented or run here, no actual zero window has been certified simple, and no all-height simplicity theorem is proved.
+The [upper-peak certificate for infinite occurrence spectra](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-infinite-adaptive-certificate) needs complete readings; a truncated zero list cannot stand in for the whole source. For the actual Riemann xi function, this section constructs a mathematically computable supplier: identify the exact scalar from the compensated zero expansion, obtain rational reports from a pole-free theta integral with proved errors, then compose with closed-window bisection. Two further mechanisms dispense with RH: a total contour count with disjoint one-zero disks, and a finite cover directly excluding common zeros of the function and its derivative. All new arguments are **manual derivations, not checked in Lean**. No certified xi evaluator is implemented or run here, no actual zero window has been certified simple, and no all-height simplicity theorem is proved.
 
 ## The Actual Compensated Expansion Fixes the Complete Reading {#sec-om-appc-xi-scalar-identity}
 
@@ -287,6 +287,94 @@ The map $s=1/2+iz$ satisfies $\operatorname{Re}z=\operatorname{Im}s$, $\operator
 
 The construction needs no zero list, occurrence-count or gap oracle, and uses no RH. It replaces the positive real-zero measure by complex function enclosures, boundary nonvanishing, a total count and local isolation. It certifies simplicity alone, without proving critical-line location, so it is not an independent RH proof. The finite mathematical certificate construction remains unimplemented and unchecked in Lean; no actual band has been certified, no smaller or faster certificate is claimed, and no all-height simplicity decision follows.
 
+## A Joint Value/Derivative Margin Without Counting {#sec-om-appc-joint-margin-certificate}
+
+The contour certificate also returns a total zero count. If the question is only whether every zero in a closed window is simple, one can instead exclude common zeros of $f,f'$. Let the nondegenerate closed rational rectangle $K=[a,b]+i[c,d]$ lie in a compact convex rectangle $U$, with $f$ holomorphic on an open neighborhood of $U$. Fix a positive rational $\lambda$ and put
+
+$$
+J_f(z)=|f(z)|+\lambda|f'(z)|,\qquad
+m_f(K)=\min_{z\in K}J_f(z).
+$$
+
+Every zero in $K$ is simple exactly when $m_f(K)>0$. Indeed, $J_f$ is continuous, attains its minimum on this nonempty compact set, and vanishes exactly where $f=f'=0$. The local Taylor expansion identifies a simple zero with a nonzero derivative. The criterion includes a zero-free window; an identically zero function fails both sides. Simple zeros on sides or corners cause no exception, and the window boundary need not be zero-free.
+
+**Finite rational test.** Supply genuine positive rational bounds $|f'|\le M_1$, $|f''|\le M_2$ throughout $U$. Partition $K$ into finitely many closed rational rectangles $C_j$, with rational centers $q_j$ and rational radii $r_j$ at least half the width plus half the height. Thus $|z-q_j|\le r_j$ for every $z\in C_j$. Acquire rational complex reports with positive rational errors
+
+$$
+|v_{0j}-f(q_j)|\le\eta_{0j},\qquad
+|v_{1j}-f'(q_j)|\le\eta_{1j}.
+$$
+
+For $k=0,1$, rational square-root bisection supplies nonnegative rational $l_{kj}$ satisfying
+
+$$
+l_{kj}^2\le(\operatorname{Re}v_{kj})^2+(\operatorname{Im}v_{kj})^2
+\le(l_{kj}+\eta_{kj})^2.
+$$
+
+Set $L=M_1+\lambda M_2$. Accept only when every following rational number is strictly positive, returning $B=\min_jB_j>0$:
+
+$$
+B_j=l_{0j}+\lambda l_{1j}-\eta_{0j}-\lambda\eta_{1j}-Lr_j.
+$$
+
+Integrating along the segment in convex $U$ from the center to any point of its cell gives $|f(z)-f(q_j)|\le M_1r_j$ and $|f'(z)-f'(q_j)|\le M_2r_j$. Reverse triangle inequalities then give $J_f(z)\ge B_j$. The closed cells cover all of $K$, so $J_f\ge B>0$, including boundaries, corners and zeros missed by point sampling. Acquisition at $p_j$ with $|p_j-q_j|\le\sigma_j$ instead uses radius $r_j+\sigma_j$, provided the relevant points and connecting segments lie in $U$. Arithmetic tests cannot certify their own derivative bounds, evaluation errors or position bounds.
+
+**Completeness and stopping.** If every zero in the window is simple, then $m=m_f(K)>0$. Use an $n\times n$ uniform partition with common radius and error budget
+
+$$
+r=\frac{(b-a)+(d-c)}{2n},\qquad
+E=\eta_0+\lambda\eta_1.
+$$
+
+The norm brackets give $l_k\ge|f^{(k)}(q)|-2\eta_k$, hence
+
+$$
+B_j\ge J_f(q_j)-3E-Lr\ge m-3E-Lr.
+$$
+
+There are three error charges: the complex report, the norm bracket, and the error explicitly subtracted in the test. Taking $E<m/12$, $Lr<m/4$ gives $B_j>m/2$. The unknown $m$ need not enter the algorithm: successively take $n=2^t$, $\eta_0=\eta_1=2^{-t}$, making only finitely many requested-precision evaluations and rational tests at each stage. If each evaluation terminates, so does every stage, and a sufficiently late stage accepts. With a multiple zero, soundness prevents acceptance at every stage. This remains a **semidecision halting exactly when the window is simple**, with no finite negative answer for a multiple-zero window.
+
+If a margin $m_f(K)\ge m_*>0$ is supplied, $E<m_*/12$ and an integer $n>2L((b-a)+(d-c))/m_*$ suffice. This is a sufficient bound of $n^2$ joint value/derivative requests, or $2n^2$ separate complex evaluations, for this uniform cover; no optimality or polynomial-time claim follows. A two-dimensional cover may cost more than a contour or a scalar adaptive strategy with a separation promise.
+
+For actual $f(z)=\xi(1/2+iz)$, reuse the preceding raw theta evaluation construction and effective $M_1,M_2$, requiring no RH and no scalar quotient. With $K=[A,B]+i[-1/2,1/2]$, the same unconditional zero dictionary and multiplicity transport retain all nontrivial zeros in the closed ordinate band. Thus this test needs no real-zero location, zero table, total count, isolating disks or zero-free boundary. Its evaluator remains unimplemented and its proof manual; it supplies no actual-band certificate, critical-line location theorem or all-height simplicity theorem.
+
+## Perturbation Stability and Normalization Costs {#sec-om-appc-joint-margin-stability}
+
+The accepted $B$ also connects the certificate to stability in function spaces. If $g$ is holomorphic near $K$ and
+
+$$
+\sup_K|g-f|+\lambda\sup_K|g'-f'|<B,
+$$
+
+reverse triangle inequalities give $J_g>0$, so every $g$-zero in $K$ is simple. This preserves no root count: simple zeros can still cross the window boundary. If $f,g$ are holomorphic near the closed collar $K_\rho=\{z:\operatorname{dist}(z,K)\le\rho\}$, $\rho>0$, and $\sup_{K_\rho}|g-f|\le\delta$, Cauchy's derivative formula on each radius-$\rho$ circle centered at $z\in K$ gives $|g'(z)-f'(z)|\le\delta/\rho$. Thus
+
+$$
+\delta(1+\lambda/\rho)<B
+$$
+
+also suffices. The collar and holomorphy there are genuine hypotheses; value errors on $K$ alone cannot replace them.
+
+Numerical margins change with normalization. Let $g=uf$, where $u$ is holomorphic and nonvanishing near $K$, with $0<\alpha\le|u|\le A$, $|u'|\le\beta$ on $K$. The product rule and its triangular inverse give
+
+$$
+\frac{\alpha^2}{\alpha+\lambda\beta}J_f
+\le J_g\le(A+\lambda\beta)J_f.
+$$
+
+The upper bound uses $|g'|\le\beta|f|+A|f'|$. For the lower bound, $|f|\le|g|/\alpha$ and $|f'|\le|g'|/\alpha+\beta|g|/\alpha^2$ imply $J_f\le(1/\alpha+\lambda\beta/\alpha^2)J_g$. Multiplicities are unchanged, while margins, derivative bounds and acquisition costs change. For $h(z)=f(az+b)$, $a\ne0$, the exact weight relation is $J_{h,\lambda}(z)=J_{f,\lambda|a|}(az+b)$; the xi rotation has $|a|=1$.
+
+Full coverage and regularity cannot be omitted. For any finitely many distinct sample nodes $q_1,\ldots,q_N$, $N\ge1$, and an unsampled interior point $w$, put
+
+$$
+\begin{aligned}
+P(z)&=\prod_j(z-q_j)^2,& a_0&=-1/P(w),\\
+b_0&=-P'(w)a_0/P(w),& g(z)&=1+P(z)[a_0+b_0(z-w)].
+\end{aligned}
+$$
+
+Substitution gives $g(q_j)=1$, $g'(q_j)=0$, matching every sample of the zero-free function $f=1$, but $g(w)=g'(w)=0$. This polynomial is not asserted to satisfy any separately fixed derivative bounds; it certainly has finite derivative bounds on a compact set. The counterexample shows that finite exact samples cannot supply missing global bounds, and does not contradict the cover certificate with genuine derivative bounds.
+
 ## Collisions Still Limit Uniform Absolute Precision {#sec-om-appc-contour-collision}
 
 On a fixed rectangle containing $[-1,1]$, compare $f_\varepsilon(z)=z^2-\varepsilon^2$ for rational $0<\varepsilon<1$ with $f_0(z)=z^2$. The former has two simple zeros; the latter has a double zero at zero. Yet at every complex point
@@ -297,6 +385,8 @@ f_\varepsilon'=f_0'=2z.
 $$
 
 The common value report $z^2-\varepsilon^2/2$, with absolute error $\varepsilon^2/2$, and exact derivative report $2z$ are compatible with both, even with their shared exact total count of two. Thus no fixed positive absolute value-error budget universally distinguishes simple and double roots in this analytic class. This counterfamily is neither an alternate realization of actual xi nor a lower bound on actual-xi runtime.
+
+For $\lambda\ge\varepsilon/2$, the joint margin retains this quadratic scale exactly: $m_{f_\varepsilon}(K)=\varepsilon^2$. Put $r=|z|$. The reverse triangle inequality gives $J_{f_\varepsilon}(z)\ge|r^2-\varepsilon^2|+2\lambda r$. For $r\le\varepsilon$, the right side is $\varepsilon^2+r(2\lambda-r)\ge\varepsilon^2$; for $r\ge\varepsilon$, it increases and is at least $2\lambda\varepsilon\ge\varepsilon^2$. Equality holds at $z=0$. All positive-order derivatives of the two candidates agree, so exact derivative data do not remove the value-report collision ambiguity. With fixed $\lambda$, window and derivative bounds, the preceding sufficient uniform mesh can take $n=O(\varepsilon^{-2})$, or $O(\varepsilon^{-4})$ cells. This is a sufficient cost of that cover, not a lower bound for all certificates.
 
 For the simple roots $\pm\varepsilon$, use radius $r=\varepsilon/2$ and $M_2=2$. The exact local margin is $|f_\varepsilon'(\varepsilon)|r-M_2r^2/2=3\varepsilon^2/4$. With a value report centered at zero with error $e_0$ and a derivative report centered at $\pm2\varepsilon$ with error $e_1$, the local test passes whenever
 
