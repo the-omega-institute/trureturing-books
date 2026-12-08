@@ -48,6 +48,42 @@ D_r(\varepsilon,L)\ \le\ C\min\!\left\{L,\frac{\varepsilon}{\theta}
 $$
 Three Euler rotations about the two perpendicular Spin axes, rounded to multiples of $\theta$, give an initial net of operator-norm error $O(\theta)$ and word length $O(\theta^{-1})$. At error scale $\eta$, the logarithm of a target residual is $O(\eta)$. In imaginary quaternions it is the bracket of two vectors of norm $O(\sqrt\eta)$. Their exponentials' group commutator approximates the residual with error $O(\eta^{3/2})$. Substituting word approximations of error $\eta$ preserves this order because $VW-WV=[V-I,W-I]$. Each refinement multiplies word length by at most five and changes the error bound to $K\eta^{3/2}$ for a fixed $K$. Iteration from the initial error $O(\theta)$ gives word length at most $C\theta^{-1}[1+\log_+(1/\rho)/\log(1/\theta)]^c$ at target accuracy $\rho$. Apply the exact oscillation formula with $\rho=\varepsilon/(L\theta)$, using the diameter bound when this ratio is large.
 
+## Finer word covering with the original two controls
+
+Let $\varphi=(1+\sqrt5)/2$. For every $c>\log 2/\log\varphi$ there are $C_c,\theta_c>0$, uniform in $0<\theta\le\theta_c$, such that the original equal-angle controls satisfy
+$$
+D_r(\varepsilon,L)\le C_c\min\!\left\{L,\frac{\varepsilon}{\theta}
+\left[1+\frac{\log_+(L\theta/\varepsilon)}{\log(1/\theta)}\right]^c\right\}
+\qquad(\varepsilon,L>0).
+$$
+The sharp uniform order when $\varepsilon/L$ is smaller than every fixed power of $\theta$ remains open.
+
+Take angular distance on $\mathrm{SU}(2)$, and put $T=\log(1/\theta)$. The Euler net and the commutator refinement above give precision $e^{-t}$ at length $O(1/\theta)$ for $0\le t\le KT$, for every fixed $K$. Choose an Elkasapy word of length $\ell$ and exact conjugate cancellation order $n\ge2$ with $\log\ell/\log n<c$. Its displacement on two conjugates of spin angle $\psi$ with relative axis angle $b$ is $\psi^n(F(b)+O(\psi))$, uniformly in $b$. Indeed its logarithm has a homogeneous leading term of degree $n$, with a uniform Taylor remainder on the compact axis space. Invariance under simultaneous conjugation gives the continuous norm $F$. At aligned axes the word is the identity by its zero abelianization, and exact conjugate order gives $\max F>0$. [Kuperberg, §4 and Appendix 8](https://arxiv.org/abs/2306.13158)
+
+For every $t\ge T$ construct a word with displacement in $[e^{-t},2e^{-t}]$. Fix $A$ large enough that $(3/2)e^{-A}<\max F$. In the base range $T\le t\le nT+A$, round $B e^{-t/n}$ upward to a multiple of the generator spin angle $\theta/2$ and take that power of the first generator. With $B$ a sufficiently large fixed constant, the resulting $\psi$ is between $B e^{-t/n}$ and $(B+\tfrac12 e^{A/n})e^{-t/n}$. The desired leading coefficient $(3/2)e^{-t}/\psi^n$ ranges in a compact subinterval of $(0,\max F)$. Use a conjugator realizing it, and then round that conjugator with the coarse Euler net. The Taylor and rounding errors are uniformly $o(\psi^n)$ as $\theta\to0$, so the actual displacement lies in the required interval. This costs $O(1/\theta)$. For $t>nT+A$ use the preceding word at $t'=(t-A)/n$ as the common input and repeat the conjugation. Now the desired coefficient lies in $[(3/2)2^{-n}e^{-A},(3/2)e^{-A}]$. The length $S(t)$ obeys $S(t)\le\ell S(t')+O(1/\theta)$. Each step divides $t+A/(n-1)$ by $n$ until it reaches the base interval. Consequently $S(t)=O(\theta^{-1}(t/T)^c)$ with the constant uniform in $\theta$.
+
+For an arbitrary target, first approximate it to precision $e^{-u}$ for $u=(1-\beta)t$. Its residual is a product of two conjugates of the word at scale $u$. For two unit quaternions of the same spin angle $\psi$, the scalar part of their product ranges over $[\cos(2\psi),1]$ as their axes vary. Simultaneous conjugation sets the residual axis, and $\psi\ge e^{-u}$. Replacing the two conjugators by words of precision $e^{-v}$ changes the product by $O(e^{-u-v})$. This follows by conjugating the word minus the identity and bounding its norm by $O(e^{-u})$. Take $v=\beta t+B_0$ with $B_0$ fixed and large enough. The length satisfies
+$$
+W(t)\le W((1-\beta)t)+4W(\beta t+B_0)+2S((1-\beta)t).
+$$
+Choose $\beta>0$ small enough that $(1-\beta)^c+4\beta^c<1$. For $t>KT$, take $K$ large and the angle cutoff small enough that both arguments lie in $[T,t)$ and $(1-\beta)^c+4(\beta+B_0/t)^c$ stays strictly below one uniformly. The base net and this strict bound then give $W(t)=O(\theta^{-1}(t/T)^c)$ for $t\ge T$ by induction on recursion depth. In the oscillation formula take target precision $\varepsilon/(L\theta)$ when that ratio is small, and use the diameter bound otherwise.
+
+## Four calibrated rational controls
+
+A menu with two angles on each perpendicular axis gives a uniform upper bound of logarithmic order in the accuracy. Begin with the rational normal frame $N_0,v,e_2$ used for the reflected triangle. Write its two other vertices as
+$$
+V_\pm=\frac{(1-x^2-y^2)N_0+2xv\pm 2ye_2}{1+x^2+y^2}.
+$$
+If $E$ is the oriented area of the normal triangle, the determinant formula gives $\tan(E/2)=2xy/(1+x^2-y^2)$ in the positive orientation. For any sufficiently small positive rational $t=\tan(E/2)$, take $m=\lfloor t^{-1/2}\rfloor$, $Z=2m+t(1-m^2)$, $x=2(1-tm)/Z$, and $y=t(1+m^2)/Z$. These are rational and satisfy the conic equation by substitution. Both are positive and of order $\sqrt t$, so the arcs stay acute in the regular inverse-Gauss cap. Reversal realizes negative $t$. The reflected clock identities persist, the length is $O(\sqrt{|t|})$, and the double traversal has lift $(1+u_jt)/(1-u_jt)$ in its oriented axis $u_j$.
+
+Let $Q_j=\cos E_*+u_j\sin E_*$ be the fixed rational lifts above and $\alpha=E_*/(2\pi)$. For consecutive convergents $p_k/q_k,p_{k+1}/q_{k+1}$ of $\alpha$, realize $Q_j^{q_k},Q_j^{q_{k+1}}$ for each axis. The powers have rational coefficients and approach the identity with signed phase $2\pi(q_i\alpha-p_i)$. Their half-angle tangents are rational and give the required triangles. Use all four loop types in both passes of their slots, reversing the second pass in each unselected slot. Neutral reverses all four. The reflected traversal gives the same four clock histories throughout this 24-arc menu. The ordered bilateral phase-guard construction applies to its rational endpoints.
+
+The larger of the two unsigned rotation angles $\theta_k$ satisfies $\theta_k\asymp1/q_{k+1}$, by the consecutive-error bounds $1/(q_k+q_{k+1})<|q_k\alpha-p_k|<1/q_{k+1}$. The determinant identity $p_{k+1}q_k-p_kq_{k+1}=\pm1$ expresses each fixed $Q_j$ as an exact word of length $|p_k|+|p_{k+1}|=O(\theta_k^{-1})$ in the corresponding two shrinking lifts. For instance, $1/402$ and $7/2815$ give $2815-7\cdot402=1$. If the discrepancy per calibrated control is at most $\varepsilon$, the discrepancy of each fixed control is at most $C\varepsilon/\theta_k$. The fixed-pair spectral-gap estimate therefore gives
+$$
+D(\varepsilon,L)\le C'\min\!\left\{L,\frac{\varepsilon}{\theta_k}\left[1+\log_+(L\theta_k/\varepsilon)\right]\right\}.
+$$
+The constant is uniform for all sufficiently large $k$ in this four-control family.
+
 ## Retained-zero preparation and finite paired readouts
 
 Partition the unit tangent sphere into eight equal height bands and eight equal azimuth sectors, each of normalized area $1/64$. Label the cells so address complement is antipodal reflection. Use the six-prime retained-zero law to select a cell and sample an independent uniform direction within it. Paired readouts use the same direction for the neutral and active settings. This conditional direction preparation is part of the observation model. [Static six-prime address law](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)
