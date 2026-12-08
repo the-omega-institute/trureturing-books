@@ -344,6 +344,189 @@ $$
 
 第三阶段的两个旋子落在同一原生双侧轨道。除去公因子后，它们的整数代表是 $(2,5,3,16)$ 和 $(-11,8,10,-3)$，平方范数均为 $294$。从前一态出发，原生门字 $(3,5)$ 到达后一态，门字 $(3,10010)$ 也从前一态出发并回到其起点。两条路径的重叠都是 $(2/3,2/3)$，故时长同为 $2K\log(3/2)$。单个锐角门无法到达正交旋子，因为它与起始旋子的重叠为零。这里用两门等时实现了原生轨道关系，在固定标架用垂直于 $n$ 的探针仍可看见半转。
 
+## 绝对相位上限下的共同参照法向 {#ou-balanced-raw-echo-anchor}
+
+设两个校准单位法向 $X_2,X_3$ 的夹角为 $\delta$，两臂的时钟都用同一个第四法向 $W$ 设置。取单位校准增益，两臂直接施加时滞 $-\log(W\cdot X_i)$，并使用同一隐藏的带符号零点纵坐标 $\Gamma$。各臂在整个 $|\Gamma|\le T$ 内须满足绝对相位上限 $0<\lambda\le\pi$，故两重叠都至少为 $e^{-\lambda/T}$。暗概率为 $\sin^2(\Gamma D/2)$，其中 $D$ 为两个原始时滞之差的绝对值。两个输入法向位于实际弧体上固定正则法向的收缩邻域。 [已配准的带符号回波](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+令 $\alpha_T=\arccos(e^{-\lambda/T})$。两臂有共同参照法向的充要条件为 $\delta\le 2\alpha_T$。在所有单位参照中，最大的相对时滞为
+$$
+D_{\max}=\log \frac{\cos(\alpha_T-\delta)}{\cos\alpha_T}.
+$$
+最大弧图高度为 $T_{\max}=\lambda/[-\log\cos(\delta/2)]\sim8\lambda/\delta^2$。达到该高度时，唯一可行的参照为两射线的中点，因而对比为零。在较低的可行高度，最优法向位于两输入张成的平面内，从角平分线朝其中一个输入偏转 $\alpha_T-\delta/2$。非空保留谱的第一正纵坐标大于 $14$，而 $\lambda\le\pi$，所以各个可行 $T$ 都有 $\alpha_T<\pi/4$。记角平分线和横向单位矢量为 $u,v$，令 $\beta=\alpha_T-\delta/2$。两种偏转符号里，较小的标量坐标绝对值为 $\bigl||u_0|\cos\beta-|v_0|\sin\beta\bigr|$。$u$ 收敛到固定的正则起点法向，而 $|v_0|\sin\beta\le\sin\alpha_T<1/\sqrt2$，故较小值严格小于 $1/\sqrt2$。即使截止高度固定，两个最优参照里也至少有一个位于实际正则法向带内。 [最初零点纵坐标的区间](appendix-a-cayley-label-information.md)
+
+把 $W$ 沿角平分线及其垂直方向分解，分量记为 $x,y$。必要时交换两个标签使 $y\ge0$。两重叠为 $x\cos(\delta/2)\pm y\sin(\delta/2)$，其较小值至多为 $\cos(\delta/2)$。两者均为正时，重叠比随 $y/x$ 增大。固定此比值时，取 $x^2+y^2=1$ 可使较小重叠最大，因为其他方向的分量会按同一个正比例缩小两重叠。写 $x=\cos\beta$、$y=\sin\beta$，约束即 $\cos(\beta+\delta/2)\ge e^{-\lambda/T}$。取等号得 $\beta=\alpha_T-\delta/2$ 及上式。对整体配准同时施加正交变换，最优选择随之变换。 [实际逆高斯弧图](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+### 有限谱带及优化后的尖锐暗率
+
+引入 RH 所给的实际 Poisson 加权零点，令 $Z$ 为正纵坐标的全谱归一化常数，$I(y)=\int_0^y(1-\cos u)\,du/u^2$。由于 $TD_{\max}\le\lambda\le\pi$，对每个保留标记，暗概率都随时滞增大。上述最优参照也使平均暗率最大。
+
+若 $T\to\infty$ 且 $T\delta^2\to0$，则 $D_{\max}\sim\sqrt{2\lambda/T}\,\delta$，最优暗概率满足
+$$
+p_T\sim\frac{\lambda}{4\pi Z}\,\delta^2\log T.
+$$
+若 $T\delta^2\to x$ 且 $0<x<8\lambda$，令 $y=\sqrt{2\lambda x}-x/2$，则 $TD_{\max}\to y$，且
+$$
+\frac{p_T}{\delta^2\log T}\ \longrightarrow\ \frac{yI(y)}{4\pi Z x}.
+$$
+对两个小角的 $\log\cos$ 展开，并应用 Poisson 律的二次区与有限谱带公式，即得两式。沿可行参数使 $T\delta^2\to8\lambda$ 时，$TD_{\max}\to0$，归一化暗率趋于零。 [有限谱带 Poisson 律](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+允许截止高度随几何分离变化，尖锐渐近量为
+$$
+\sup_T p_T\ \sim\ \frac{\lambda}{2\pi Z}\,\delta^2\log(1/\delta).
+$$
+上界使用 $p_T\le D_{\max}^2\mathbb E_T[\Gamma^2]/4$，再由 $\log\cos$ 的导数给出 $D_{\max}\le\delta\tan\alpha_T$，由可行性给出 $\log T\le2\log(1/\delta)+O(1)$。有界谱带的贡献为 $O(\delta^2)$。在第一种参数区取 $T=\delta^{-2}/\log(1/\delta)$ 即达到上界的首项。
+
+一列截止高度达到该首项系数，当且仅当 $T\delta^2\to0$ 且 $\log T/\log(1/\delta)\to2$。若 $T\delta^2$ 有正的内部极限 $x$，则 $y^2/x=(\sqrt{2\lambda}-\sqrt{x}/2)^2<2\lambda$，仅用二次上界就会失去一个严格的比例。在阈值极限暗率趋于零。在 $T\delta^2\to0$ 的参数区，第一个暗率公式给出所需的对数条件及其充分性。
+
+在精确等 Gram 的切片，横向计算给出 $\delta=d_0 L^3+O(L^4)$，其中 $d_0=(c^2/4)\sqrt{2K_t/(A-b)}$。$\nu$ 分量为一的横向切矢之平方范数，是 $\operatorname{span}\{k,\nu\}$ 上法向度量的 Schur 补 $2K_t/(A-b)$。该平面上的度量本征值为 $2,K_t$。因此该切片优化后的暗概率渐近于 $3\lambda d_0^2 L^6\log(1/L)/(2\pi Z)$。此暗率计入两臂原始时滞各自的相位暴露。 [等 Gram 切片的纬度与横向分离](appendix-g-calibrated-path-noise.md#ou-actual-balanced-latitude-equal-gram)
+
+若已有可逆坐标记录，共同子午线上的腰面参照也可用于预补偿。以 $p_i=W\cdot X_i$ 为正重叠、$p_3$ 为校准参照，在施加标记驱动前编译带符号时滞 $-\log(p_i/p_3)$。可逆比值计算使用精确商，在参照路径上给出零。等 Gram 切片的非零时滞绝对值为 $D=\Theta(L^3)$。取 $T=\lambda/D$，一次有界相对回波给出 $p_T\sim D\log(1/D)I(\lambda)/(4\pi Z)$。此实现的谱带宽度由编译后的时滞决定。 [可逆比值与带符号相位](appendix-g-calibrated-path-noise.md#ou-actual-balanced-rational-lag-transfer)
+
+### 两个输入法向的最坏校准误差
+
+设每个实际法向都可在对应校准法向的角半径 $\eta$ 内独立变化，校准夹角记为 $\delta$。取足够小的角度，使这些邻域和所选参照均位于正则带内。两臂对所有允许输入都可行，须满足 $\alpha_T\ge\delta/2+\eta$。在 $0\le2\eta<\delta$ 时令 $a=\alpha_T-\eta$，则可保证的最大时滞绝对值是
+$$
+D_{\rm rob}=\left[\log\frac{\cos(|a-\delta|+\eta)}{\cos(a-\eta)}\right]_+ .
+$$
+若 $2\eta\ge\delta$，两个误差邻域相交，保证时滞为零。
+
+设参照到两个校准法向的较大角为 $\theta$。相位上限给出 $\theta\le a$，三角不等式给出较小角至少为 $|\theta-\delta|$。两个实际角各自在半径为 $\eta$ 的区间内变化。两钟最接近时，应减小较大角并增大小角，直到两个区间接触或到达端点。在间隙为正的区域，上界 $\log\cos(|\theta-\delta|+\eta)-\log\cos(\theta-\eta)$ 随 $\theta$ 增大。在 $\delta$ 以下，其导数为两个非负正切之和。在 $\delta$ 以上，导数为两个正切的正差，因为 $\delta>2\eta$。取 $\theta=a$，并把参照放在两个校准法向的大圆上，使近角为 $|a-\delta|$，即可达到上界，包括零间隙的情形。
+
+若 $T\delta^2\to0$ 且 $\eta/\delta\to q<1/2$，上述最优暗率的首项乘以 $(1-2q)^2$。这是因为 $a\gg\delta$ 且 $D_{\rm rob}\sim(\delta-2\eta)\sqrt{2\lambda/T}$，由截断零点谱的二阶矩即得该比例。
+
+### 同一标记多次比较时的谱带选择
+
+每次比较都按上述绝对上限暴露两臂的原始时滞。一组中用同一个隐藏标记作 $m$ 次比较，累加相对相位后读取亮暗结果。在独立抽取标记前选择截止高度 $T$ 及 $1\le m\le R$。组内可使用不同几何参照，累计时滞的绝对值 $d$ 至多为 $mD_{\max}(T,\delta)$。各次均用最大化参照可达到该端点。成本单位为一次双臂比较。
+
+当 $R\delta\to0$ 时，单位比较的最大暗概率具有尖锐渐近式
+$$
+\mathcal R\sim \frac{\lambda}{2\pi Z}\,R\delta^2\log\frac1{R\delta}.
+$$
+对给定的 $m$，令 $u=m\delta$。重复使用最大化参照时，一列截止高度达到该 $m$ 的首项暗率，当且仅当 $Tu^2\to0$ 且 $\log T/\log(1/u)\to2$。在 $m=R$ 时可取 $T=u^{-2}/\log(1/u)$。
+
+为证上界，记 $p_T(d)=\mathbb E_T\sin^2(\Gamma d/2)$，并用 $d\le u\tan\alpha_T$。有界谱带给出 $O(u^2)$。若 $T\to\infty$ 且 $Tu^2$ 有界，则截断二阶矩给出 $p_T(d)\le(\lambda/(4\pi Z)+o(1))u^2\log T$，且 $\log T\le2\log(1/u)+O(1)$。若 $Tu^2=v\to\infty$，由全谱 Poisson 界 $p_T(d)=O(d[1+\log(1/d)])$ 及 $d=O(u^2/\sqrt v)$，得到 $p_T(d)=o(u^2\log(1/u))$。若 $Tu^2$ 趋于有限正值，可再取子列使 $Td\to y$。此时 $p_T(d)/(u^2\log T)$ 的有限谱带系数为 $yI(y)/(4\pi Z v)$，其中 $y^2\le2\lambda v$。因 $y>0$ 时 $I(y)<y/2$、$y=0$ 时系数为零，此系数严格小于 $\lambda/(4\pi Z)$。
+
+为在一组内达到下界，取截止 $T=u^{-2}/\log(1/u)$ 并重复使用最大化参照。此时 $T\delta^2\to0$ 且 $Td\to0$，截断二阶矩给出 $p_T(d)\sim(\lambda/(2\pi Z))u^2\log(1/u)$。除以 $m$ 得到固定 $m$ 的暗率。各界沿任意允许的 $m$ 序列成立。在 $R\delta$ 充分小时，$m\log(1/(m\delta))$ 在 $1\le m\le R$ 上递增，故 $R$ 达到尖锐单位暗率。 [Poisson 尾界与标记复用](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+固定漏判容差 $\epsilon\in(0,1)$ 并要求假阳性为零，该协议最优的最坏比较次数渐近于
+$$
+\frac{2\pi Z\log(1/\epsilon)}
+ {\lambda R\delta^2\log(1/(R\delta))}.
+$$
+重复最优组长，在首个暗结果时停止。为证下界，给定协议的内部随机选择并沿全亮历史考察。对任意非空保留谱都有 $mD_{\max}=O(R\delta)$，故全谱上界使各组暗概率一致为 $o(1)$。漏判概率倒数的对数至多为 $(1+o(1))\mathcal R$ 乘已分配的总比较次数。即使谱带、组长和参照随先前读数改变，这个界也成立。
+
+当 $R\delta$ 有固定正下界时，固定判错率所需的比较次数为 $\Theta(\delta^{-1})$。为达上界，取包含最小正纵坐标的固定谱带，再将参照沿两校准法向的差方向倾斜一个固定小角，使之满足绝对上限且留在实际正则带。此时时滞为 $\delta$ 阶，重复 $\delta^{-1}$ 阶次数就在最小正纵坐标上得到固定的正暗概率。下界使用 $p_T(d)\le C m\delta\,\tan\alpha_T\,\mathbb E_T|\Gamma|$。由于截断一阶矩至多按 $1+\log^2 T$ 增长，且 $\tan\alpha_T=O(T^{-1/2})$，乘积 $\tan\alpha_T\,\mathbb E_T|\Gamma|$ 对 $T$ 一致有界。总暗概率至多为一个常数乘以 $\delta$ 与总比较次数。
+
+在校准的相对相位调用接口上，同样的成本阶也是相干控制的下界。此接口中参照调用为恒等，测试调用插入生成元范数至多 $D_{\max}$ 的相位。中间控制可以使用量子记忆，对标记的访问通过这些调用进行。整组等距映射关于 $\Gamma$ 的前两阶导数的范数至多为 $mD_{\max}$ 和 $m^2D_{\max}^2$。对等距映射和其伴随求导得到相应的通道界。对称标记平均消去零点处的一阶导数，故所得通道与参照的钻石距离至多为常数乘以 $\mathbb E_T\min\{1,(m\Gamma D_{\max})^2\}$。上述三种截止范围使其在小 $u=m\delta$ 时为 $O(u^2\log(1/u))$，而一阶矩论证给出一致的 $O(u)$。逐组替换并对较早的记录取条件，得到固定判错率的下界。亮暗构造达到这些阶。
+
+对于等 Gram 切片，$\delta\asymp L^3$。若复用预算 $R\asymp L^{-s}$ 且 $0\le s<3$ 固定，总比较次数为 $L^{-(6-s)}/\log(1/L)$ 阶。若 $R\gtrsim L^{-3}$，则为 $L^{-3}$ 阶。
+
+### 使次项最优的截止高度
+
+设 $u=m\delta\to0$，记 $B=\log(1/u)$、$x=Tu^2$。令 $a=1/\sqrt{2\lambda}$、$b=\lambda/18$、$h=-\log(2\pi)-1$。令 $x_*$ 解方程
+$$
+B\left(\frac{a\sqrt{x_*}}m+2b x_*\right)=1,\qquad
+\Phi_m=\log x_*-2B\left(\frac{a\sqrt{x_*}}m+b x_*\right).
+$$
+在固定 $m$ 或整数 $m$ 随尺度变化且 $m\delta\to0$ 时，组暗概率的最优值为
+$$
+\sup_{T,W}p_T(mD)
+=\frac{\lambda u^2}{4\pi Z}\,[2B+h+\Phi_m+o(1)].
+$$
+使用最大时滞参照时，截止高度达到该式至 $o(u^2)$ 的精度，当且仅当 $Tu^2/x_*\to1$。若 $m=o(\sqrt B)$，则 $T\sim2\lambda/(\delta^2B^2)$。若 $m/\sqrt B\to\infty$，则 $T\sim9/(\lambda B u^2)$。过渡区由 $x_*$ 的方程给出。
+
+零点计数律给出 $\mathbb E_T\Gamma^2=T(\log T+h)/(2\pi Z)+O(\log^2 T)$、$\mathbb E_T\Gamma^4\sim T^3\log T/(6\pi Z)$ 和 $\mathbb E_T\Gamma^6=O(T^5\log T)$。四阶矩首项的相对误差为 $O(1/\log T)$。二阶矩公式来自 $\sum_{0<\gamma\le T}\gamma^2/(1/4+\gamma^2)=N(T)-Z_T/4$，其中 $Z_T$ 是保留谱的归一化常数。更高阶矩可由零点计数的分部求和得到。
+
+在达到首项最优的区域 $x\to0$、$\log T/B\to2$，保留谱带上所有累积相位一致趋于零，暗概率随时滞增大。在 $\sin^2(m\Gamma D_{\max}/2)$ 的展开中使用精确的 $D_{\max}$，得到
+$$
+\frac{4\pi Z\,p_T}{\lambda u^2}
+=(\log T+h)\left[1-a\frac{\sqrt x}m-bx
++O\!\left((\sqrt x/m+x)^2+T^{-1}+x/\log T\right)\right]+o(1).
+$$
+$\sqrt x/m$ 的损失来自 $\log\cos(\alpha_T-\delta)-\log\cos\alpha_T$ 的 $\delta^2$ 项。$x$ 的损失来自四阶零点矩。取 $x=x_*$ 先得到 $2B-O(\log B)$。达到该数值量级的序列必须满足已证明的首项最优条件。上式进而给出 $|\log x|=O(\log B)$ 和 $B(\sqrt x/m+x)=O(\log B)$。因此余项为 $o(1)$，变量项为 $\log x-2B(a\sqrt x/m+bx)$。该函数关于 $\log x$ 严格凹，在 $x_*$ 处取最大值。令 $r=x/x_*$，最大值与当前值之差是 $2(\sqrt r-1)-\log r$ 和 $r-1-\log r$ 的凸组合。两函数仅在 $r=1$ 时为零，且在一的任意邻域外都有正下界，故得到所述截止条件。
+
+若 $m\le R$ 且 $R\delta\to0$，单位暗率同一展开的最优值由 $m=R$ 达到，精度为 $o(R\delta^2)$。两个惩罚系数 $B/m$ 与 $B$ 均随 $m$ 下降，故最大化后的变量项 $\Phi_m$ 随 $m$ 增大。设 $t=m/R$、$Y=2\log(1/(R\delta))+h+\Phi_R$，用 $\lambda R\delta^2/(4\pi Z)$ 作单位，则 $m$ 的暗率至多为 $t(Y+2\log(1/t))+o(1)$。由于 $Y$ 趋于无穷，该量至多为 $Y+o(1)$，重复使用组长 $R$ 可达。各组暗概率一致为 $O((R\delta)^2\log(1/(R\delta)))$，故将组暗概率替换为全亮概率的负对数只改变归一化暗率 $o(1)$。固定漏判容差 $\epsilon$ 时，总预算为 $4\pi Z\log(1/\epsilon)/[\lambda R\delta^2(Y+o(1))]$。
+
+### 饱和复用区的固定判错成本
+
+设 $R\delta\to a\in(0,\infty]$。对 $u>0$ 定义
+$$
+H(u)=\sup_{\substack{T\text{ 为正零点纵坐标}\\0\le d\le u\tan\alpha_T}}
+             -\log[1-p_T(d)] .
+$$
+约定 $-\log0=+\infty$。对 $h=\log(1/\epsilon)$，定义
+$$
+C(a,h)=\inf\left\{\sum_j u_j:\ 0<u_j\le a,\
+                     \sum_j H(u_j)\ge h,\ \text{有限列}\right\}.
+$$
+在各组使用独立新标记、假阳性为零、漏判概率至多为 $\epsilon$ 的亮暗协议中，最优最坏预算满足 $\delta N\to C(a,h)$。优化的是全亮概率的负对数，因此保留了单组暗概率达到常数甚至达到一时的影响。
+
+在相邻且不同的正零点纵坐标之间，保留谱律不变，而 $T$ 增大时相位约束收紧。故只需取各个区间的左端点。固定 $T$，令 $m\delta\to u>0$。由参照公式，允许的累计绝对时滞区间趋于 $[0,u\tan\alpha_T]$。从角平分线到最大化倾角的平面参照可实现整个区间。在最大倾角所选的符号在全段也满足正则带约束，因为标量坐标中的两项异号，且各自不超过 $1/\sqrt2$。逐一实现 $C$ 定义中的任何有限列即得上界。必要时用一个极小的附加组让全亮损失严格超过目标，故调用次数向整数舍入、在复用上限处略减组长，都不改变成本极限。
+
+为证下界，固定内部随机选择并沿全亮历史展开。漏判概率是各组全亮概率的乘积。具有最坏预算的随机协议，可以选取同预算的确定序列，使漏判概率任意接近随机协议的平均值或更低。若 $\sum_j m_j\delta$ 有界，极小的 $u=m_j\delta$ 各组由一致的 $O(u^2\log(1/u))$ 界可知，对总负对数的贡献可任意小。极高截止下也一样，因为 $p_T\le C u(1+\log^2 T)/\sqrt T$，这来自 $\tan\alpha_T\,\mathbb E_T|\Gamma|$。被去掉的组的暗概率一致趋于零，故相同的估计控制其负对数。剩下的组数有界，截止取自有限的零点集合。沿子列其成本及累计时滞收敛到 $C$ 定义中允许的值，暗概率达到一时的负对数在扩展实数意义下也连续。让丢弃项的上界趋于零时，补足其贡献只需一个成本趋于零的第一零点组，得到匹配的下界。
+
+**固定判错成本的双侧认证。** 令 $Q_a(U)$ 为总成本至多 $U$、每组成本至多 $a$ 时的漏判概率下确界。记 $b_T=\tan\alpha_T$，取截止上限 $M\ge e^4$、成本步长 $\Delta>0$，并置
+$$
+\beta_M=(225+1/4)\sqrt{\lambda/M}\,[\log M+(\log M)^2/2],
+\qquad A_M=b_{\gamma_1}^2 M^2/4.
+$$
+令 $r_k$ 为取正零点高度 $T\le M$、累计时滞 $0\le d\le k\Delta b_T$ 时最小的单组全亮概率。计算 $D_0=1$ 和
+$$
+D_j=\min\left(D_{j-1},\ \min_{\substack{1\le k\le j\\k\Delta\le a}} r_k D_{j-k}\right).
+$$
+当 $j=\lfloor U/\Delta\rfloor$ 时，有双侧界 $D_j-U(\beta_M+2A_M\Delta)\le Q_a(U)\le D_j$。令 $d/(k\Delta b_T)$ 只取 $1/n$ 的整数倍，并用零点区间求全亮概率，整个计算便只含有限项。时滞网格给误差界再加至多 $2A_M U^2/n$。若每个概率用高出真值至多 $\eta$ 的认证上界代入递推，并将上界截于一，则数值计算再加至多 $j\eta$。
+
+为控制谱尾，令 $s=1/2+T$、$T\ge14$。由 $\xi$ 在实轴上的预解式可得 $N(T)\le T\xi'(s)/\xi(s)$，其中 $N$ 按重数计正零点。每个高度 $\gamma\le T$ 的正零点对数导数贡献为 $2T/(T^2+\gamma^2)\ge1/T$。对伽马和泽塔因子，用伽马随机变量上的 Jensen 不等式得 $\psi(s/2)\le\log(s/2)$，用欧拉乘积得 $\zeta'(s)/\zeta(s)\le0$。两项有理式之和小于一，故 $\xi'(s)/\xi(s)\le1+\tfrac12\log T\le\log T$。高度 $14$ 以下没有正零点。分部求和给出 $\sum_{\gamma\le T}\gamma^{-1}\le\log T+(\log T)^2/2$。因 $\gamma_1<15$，保留权重的归一化常数至少为 $(225+1/4)^{-1}$。结合 $b_T/2\le\sqrt{\lambda/T}$、$\sin^2 x\le |x|$，当 $T>M$、$d\le ub_T$ 时有 $p_T(d)\le u\beta_M$。这里 $(\log T+(\log T)^2/2)/\sqrt T$ 在 $[e^4,\infty)$ 上递减。[实轴归一化预解式](lean:D5/S3/Zeros/Resolvent/XiNormalizedResolvent.xi_reading_normalized_resolvent_hasSum)
+
+对 $T\le M$，将一组成本从 $u$ 降至 $v$，时滞截于 $vb_T$。积分 $d\ge0$ 时的导数界 $|p_T'(d)|\le d\,\mathbb E_T[\Gamma^2]/2$，暗概率至多损失 $A_M(u^2-v^2)$。所以成本向下取整，每组损失至多 $2A_M\Delta u$，舍为零的组也满足该界。对 $[0,1]$ 概率的乘积，其变化至多为各因子变化的和，因此结论适用于任意组数。相同导数界也给出时滞网格的误差。对于目标 $\epsilon=e^{-h}$，漏判上界至多为 $\epsilon$ 的预算 $U$ 认证 $C(a,h)\le U$，漏判下界超过 $\epsilon$ 的预算认证 $C(a,h)\ge U$。当 $U>C(a,h)$ 时，可为成本低于 $U$ 的可行列附加一个只取第一正纵坐标的组，故 $Q_a(U)<\epsilon$。若 $U<C(a,h)$ 而 $Q_a(U)\le\epsilon$，同样可给逼近下确界的列加一个任意小的第一零点组，使成本仍低于 $C(a,h)$，与定义矛盾。由两侧的严格不等式，增大 $M,n$ 并减小 $\Delta,\eta$，即可用双侧预算得到任意精度。
+
+有限证书可以使用更小的舍入误差界。令 $\mu_2(T)=\mathbb E_T[\Gamma^2]$，在正零点高度上取 $\widehat A_M=\frac14\max_{T\le M}b_T^2\mu_2(T)$，并设 $V=\min(a,U)$。由 $\mu_2(T)\le N(T)/Z_T$ 和 $b_T^2\le4\lambda/T$，有 $\widehat A_M\le A_M$ 及 $\widehat A_M\le\lambda(225+1/4)\log M$。若 $Z_M$ 的认证下界 $\underline Z_M$ 至少为 $(225+1/4)^{-1}$，还可以使用改进的 $\widehat\beta_M=\sqrt{\lambda/M}[\log M+(\log M)^2/2]/\underline Z_M$。
+
+在时滞网格的单个区间上，$|p_T''|\le\mu_2(T)/2$。两端点的线性插值误差至多为 $\mu_2(T)(k\Delta b_T)^2/(16n^2)$，这是用同为零端点、二阶导数绝对值为 $\mu_2(T)/2$ 的抛物线夹住偏离量所得。求和使用 $\sum(k\Delta)^2\le UV$。若网格各点的概率用高出真值至多 $\eta\in[0,1]$ 的上界替代，至多 $j$ 组的乘积至多增加 $1-(1-\eta)^j$。事实上，令每个概率 $q$ 增至 $\min(1,q+\eta)$ 可使乘积差最大。求此极值时可把各 $q$ 限制在 $[0,1-\eta]$，而乘积差对每个变量分别为仿射函数，故可在顶点取极值。含零坐标的顶点给出至多 $\eta$ 的增量，全为 $1-\eta$ 的顶点给出 $1-(1-\eta)^j$。
+
+因此若 $\widetilde D_j$ 是采用网格概率认证上界的递推值，则
+$$
+\max(0,\widetilde D_j-E)\le Q_a(U)\le\widetilde D_j,\quad
+E=U\widehat\beta_M+2U\widehat A_M\Delta+\frac{\widehat A_M UV}{4n^2}+1-(1-\eta)^j.
+$$
+成本舍入误差对谱带上限的依赖由平方降低到对数，时滞网格的误差由分辨率的倒数降低到倒数平方。证明适用于任意有限组序列。
+
+保留更多零点可以降低饱和区的成本。对固定 $a>0$，当 $h\downarrow0$，
+$$
+C(a,h)\sim\sqrt{\frac{4\pi Z h}{\lambda\log(1/h)}} .
+$$
+这是因为小 $u$ 下 $H(u)\sim \lambda u^2\log(1/u)/(2\pi Z)$。上面三种截止情形的证明同样适用于 $d\le u\tan\alpha_T$，取 $T=u^{-2}/\log(1/u)$ 可达首项。小总成本 $U$ 时，极限实验中用一组即精确最优。对每个小的 $u>0$，高位截断界排除尾部，故最优截止存在。所有这类截止在 $u\to0$ 时满足 $Tu^2\to0$。在 $u\le v\le2u$ 上，该截止内的相位一致很小，$\sin^2 t/t$ 在此相位区间递增。因此 $p_T(v\tan\alpha_T)/v$ 在该区间递增，$-\log(1-p_T)/p_T$ 也递增，故 $H(v)/v\ge H(u)/u$。连接这些区间得到整个小成本区的单调性。若 $U\le a$，将它分组所得的负对数总和至多为 $H(U)$。反解即得公式。若截止只从固定有限集合选取，最优负对数一致为 $O(u^2)$，成本为 $\sqrt h$ 阶。
+
+最优谱带和成本次项都有显式常数。固定 $a>0$，当 $h\downarrow0$ 时，任一最优单组截止 $T_h$ 满足
+$$
+T_h\sim\frac{9}{2\pi Z h},\qquad
+C(a,h)^2=\frac{4\pi Z h}{\lambda\,[\log(1/h)+\log(9/(4\pi^2 Z))-2+o(1)]}.
+$$
+令 $x=Tu^2$、$B=\log(1/u)$、$K=\lambda/(4\pi Z)$。由首项最优条件，任一最优截止都满足 $x\to0$ 和 $\log T/B\to2$。此时保留相位一致很小，最优时滞取 $u\tan\alpha_T$。由二阶矩和四阶矩可得
+$$
+\frac{p_T(u\tan\alpha_T)}{Ku^2}
+=(2B+\log x-\log(2\pi)-1)
+\left[1-\frac{\lambda x}{18}+O\!\left(x^2+T^{-1}+x/\log T\right)\right]+o(1).
+$$
+这里使用 $\tan^2\alpha_T=e^{2\lambda/T}-1$。取试探截止 $x_*=9/(\lambda B)$ 可得 $2B-O(\log B)$，故最优点须满足 $|\log x|+Bx=O(\log B)$。此时变量项为 $\log x-\lambda Bx/9+o(1)$，相对最大值的损失为 $x/x_*-1-\log(x/x_*)$，从而 $x/x_*\to1$。若试探截止落在两个相邻零点高度之间，可降至较低的高度，保留谱律不变且可用时滞区间只会扩大。在 $u=0$ 附近，以全亮概率的负对数代替暗概率，对展开式的影响为 $o(u^2)$。
+
+令 $t=u^2$、$J=\log(1/t)$。最优时 $H(u)=Kt[J-\log J+\log(9/(\pi\lambda))-2+o(1)]$。单组最优满足 $H(C(a,h))=h$，此处的连续性由有界成本区间上对高位截止的一致控制得到。首项等价式给出 $J=\log(1/h)+\log\log(1/h)+\log K+o(1)$。代入后，成本分母中的两个迭代对数项相消。最后由 $T_h\sim18/(\lambda Jt)$ 得到谱带公式。
+
+只保留第一正纵坐标可用最小成本做出必暗组。该成本为 $u_\pi=\pi/(\gamma_1\tan\alpha_{\gamma_1})$。任意必暗组都要使第一纵坐标处的暗概率为一，因而累计时滞至少为 $\pi/\gamma_1$，且 $\alpha_T\le\alpha_{\gamma_1}$。若 $a\ge u_\pi$，则 $h\to\infty$ 时 $C(a,h)\to u_\pi$，因为低于 $u_\pi$ 一个固定量的总成本只能产生有界的总损失。若 $a<u_\pi$，高置信度的成本满足 $C(a,h)\sim h/\sup_{0<u\le a} H(u)/u$。有限截止紧化及不存在必暗组保证分母有限且为正。重复接近最优单位损失的一组即达上界。
+
+若 $a\ge u_\pi$，在有限的 $h$ 上，只保留第一正纵坐标的一组已经能达到充分高置信度的精确最优。对 $T\ge\gamma_2$ 且成本 $u\le u_\pi$，第一纵坐标对全亮概率的贡献至少为其全谱权重乘以 $\cos^2((\pi/2)\tan\alpha_{\gamma_2}/\tan\alpha_{\gamma_1})>0$。由一致的一阶矩单位暗率界，所有这些较高截止的负对数至多为 $M_2u$，其中 $M_2$ 有限。只取第一纵坐标时，$u<u_\pi$ 的负对数为 $F(u)=-2\log\cos(\gamma_1u\tan\alpha_{\gamma_1}/2)$。若总成本 $U<u_\pi$ 中有 $v$ 用于只取第一纵坐标的各组，则由凸性其负对数之和至多为 $F(v)$。其余组至多贡献 $M_2(U-v)$。在 $0\le v\le U$ 上再用凸性，得到上包络 $\max\{F(U),M_2U\}$。因此 $h>M_2u_\pi$ 时的精确极限成本为
+$$
+C(a,h)=\frac{2\arccos(e^{-h/2})}{\gamma_1\tan\alpha_{\gamma_1}} .
+$$
+
+### 终点参照与双半径读数各自的弧图上限
+
+取径向中点并用共同终点作参照，两臂时滞均为 $(A/8)L^2+O(L^3)$，差的绝对值为 $d_c L^3+O(L^4)$，其中 $d_c=|c|(A+b)(A-b)^2/(8Ab)$。最大截止为 $T\sim8\lambda/(A L^2)$，此处暗概率渐近于 $2\lambda d_c^2 L^4\log(1/L)/(\pi A Z)$。
+
+对第一个切点复位的双半径钟，令 $f=c^2(A+b)^2/(32A)$、$g=(A/b)^2 f$。两臂时滞的首项为 $fL^4,gL^4$。其最大截止为 $T\sim\lambda/(gL^4)$，于是 $TD\to\lambda(1-f/g)$，暗概率渐近于 $(g-f)I(\lambda(1-f/g))L^4\log(1/L)/(\pi Z)$。对这两种固定读数，把谱带增至弧图上限均为最优，因为条件归一化的谱带加入较高纵坐标时，会增加单调暗响应的均值。两种读数在绝对上限下达到同一阶。 [起点锚定的时钟](appendix-g-calibrated-path-noise.md#ou-actual-balanced-latitude-equal-gram)
+
+用同样两个切点还可以读取原有复位钟的增量。若一条路径的两个切点都在首段，增量精确等于 $\log[(1-r_-^2/2)/(1-r_+^2/2)]$，首项为 $jL^3$，其中 $j=|c|(A+b)/8$。另一条路径的末段从半径较小的接点出发，其增量首项为 $2gL^4$。这是因为两个切点距接点的弧长分别为 $\sqrt A(r_\pm-r_{\min})/b+O(L^3)$，而 $r_\pm-r_{\min}$ 分别为 $|r_2-r_3|$ 的四分之一和四分之三。若装置直接用这两个增量驱动回波，绝对上限允许 $T\sim\lambda/(jL^3)$，暗概率渐近于 $3jI(\lambda)L^3\log(1/L)/(4\pi Z)$。这里需要装置能够将这两个增量作为编程时滞。
+
 ## 符号指针可使用的信息 {#ou-zero-pis-cayley-sign-interface}
 
 记 $\rho_+,\rho_-$ 为记录符号前所有可访问寄存器的态。固定通道能写出精确正交符号记录，当且仅当两态的支撑正交。为证必要性，把正符号效应经通道回拉为 $0\le E\le I$。精确记录给出 $\operatorname{tr}((I-E)\rho_+)=\operatorname{tr}(E\rho_-)=0$。由正性，$I-E$ 在正支撑上为零，$E$ 在负支撑上为零，故两支撑落在自伴算子 $E$ 的不同特征空间。为证充分性，令 $Q_-$ 为负支撑投影且 $Q_+=I-Q_-$，酉算子 $Q_+\otimes I+Q_-\otimes X$ 可将相应位写入已初始化的指针。实施该操作需要可访问这些投影。
