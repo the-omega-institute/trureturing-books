@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "838f0a75ae45b23bb08f13a7ad364612b8696b6c",
-  "pinned_at": "2026-12-08T13:38:00Z",
+  "commit": "a717e153d852cfcf6a0d38d56b925cc3ba7f4411",
+  "pinned_at": "2026-12-08T14:03:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -25663,6 +25663,19 @@
       "statement_id": "sha256:e43a2a2f0dd1e73d6c089c1cded8ba006c57b0dac21697ebea4a535b41364509",
       "line": 135,
       "signature": "public theorem marked_acoustic_curvature : let observable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/MarkedRadiationAngular.marked_radiation_angular": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/MarkedRadiationAngular",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.MarkedRadiationAngular.marked_radiation_angular",
+      "kind": "theorem",
+      "statement_id": "sha256:c899d17d710fe091b52a7fd28f63c486aae9c1f456cb599b938c153fbf46801c",
+      "line": 185,
+      "signature": "public theorem marked_radiation_angular : let readout : Vec → Vec → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
