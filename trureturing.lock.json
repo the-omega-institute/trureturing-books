@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8eccbe42ea5130444858709b57d9e3f5e08823c5",
-  "pinned_at": "2026-12-07T23:34:36Z",
+  "commit": "5fb2cfcb74fe30595206c7940bfd0e8e20138d36",
+  "pinned_at": "2026-12-08T00:14:01Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28170,6 +28170,19 @@
       "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 308,
       "signature": "theorem trace_entropy_le_zero {β : ℝ} {E : n → ℝ} (ρ : TraceDensity β E) : traceEntropy ρ ≤ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/OddMaterialTransport.odd_material_transport": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/OddMaterialTransport",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.OddMaterialTransport.odd_material_transport",
+      "kind": "theorem",
+      "statement_id": "sha256:2c706d874d14b5aeee6ddbabf08aede930750fd980dab1e956ffebbcfc46df49",
+      "line": 181,
+      "signature": "theorem odd_material_transport : let readout",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
