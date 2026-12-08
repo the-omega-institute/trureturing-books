@@ -1317,6 +1317,12 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 附录 D | D.3 五大诠释注记 `rem-appendix-d-interpretations-ledger` 之后 | `quantum-interpretations-duel` · `five-way-duel`，随后完整实验室 |
 | 第三十章 | §30.13 末（全章收官转入第三十一章过渡段之后） | `cayley-klein-folded-resolution-f64-sandbox` 完整实验室 |
 | 第三十二章 | §32.9 末（全章收官转入第三十三章过渡段之后） | `klein64-why-three-dimensions-sieve-sandbox` 完整实验室 |
+| 第三十二章 | §32.10.1 第 1 条三锚格拉姆二次—三次交汇段之后、第 2 条之前 | `cubic-ternary-norm-3x3-sandbox` · `dimension-degree-split-fermat-cubic-shell` |
+| 第三十二章 | §32.10.2 第 1 条正有理三立方补缺算术边界注记之后、第 2 条之前 | `cubic-ternary-norm-3x3-sandbox` · `legendre-mod8-gap-vs-rational-three-cubes` |
+| 第三十二章 | §32.10.2 末（第 2 条 `MODEL` 标量子环色禁闭公设段之后、§32.10.3 之前） | `cubic-ternary-norm-3x3-sandbox` · `cubic-ring-r3-quark-triality-confinement` |
+| 第三十二章 | §32.10.3 第 1 条锚点 `(1,0,0)` 环境海森零光锥与全方向刚性段之后、第 2 条之前 | `cubic-ternary-norm-3x3-sandbox` · `circulant-determinant-emergent-lorentz-cone` |
+| 第三十二章 | §32.10.3 末（第 2 条尺度不变归一化三路赫尔德门 `κ₃` 段之后、§32.10.4 之前） | `cubic-ternary-norm-3x3-sandbox` · `zeta-cubed-hyperboloid-and-trilinear-attention` |
+| 第三十二章 | §32.10 末（全章收官转入第三十三章过渡段之后） | `cubic-ternary-norm-3x3-sandbox` 完整实验室 |
 | 第三十三章 | §33.11 末（第八部收官转入第三十四章过渡段之后） | `sorkin-pairwise-interference-vs-cubic-confinement-sandbox` 完整实验室 |
 | 第三十四章 | §34.12 末（全章收官转入第三十五章过渡段之后） | `meaning-order-preexisting-timeline-sandbox` 完整实验室 |
 | 第三十五章 | §35.8 末（全章收官转入第三十六章过渡段之后） | `cosmic-fibonacci-borromean-quasicrystal-sandbox` 完整实验室 |
