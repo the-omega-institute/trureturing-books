@@ -214,7 +214,7 @@ Even every untwisted subgroup average $e_H$ is nonnegative, without an exhaustiv
 
 To realize only the local-order interface, set $F_3(t)=t^{-1}$, $F_5(t)=t$ and every other $F_\chi(t)=1$. Each formal cyclic twisted product and fixed-field product has no pole; the regular product is $t^2$, while $F_3$ has a pole. These germs have no supplied arithmetic Euler factors, global growth, conductors or actual Hecke realization. They are **not a counterexample to Artin's conjecture**. They prove only that the finite observations stated here cannot extend the small-order argument to $m=2$, even after adding nonnegative orders for every subgroup product.
 
-## All subgroup twists: sharp thresholds {#sec-om-appc-all-subgroup-a5}
+## All subgroup twists: classifying integral ambiguities {#sec-om-appc-all-subgroup-a5}
 
 The degree-two model above requires only cyclic twists and untwisted averages for every subgroup to be nonnegative. It fails when noncyclic linear twists are retained: the multiplicity of the sign character in $\chi_5-\chi_3$ is $-1$ on either an $S_3$ or an order-ten dihedral $D_5$ subgroup. These additional readings also come from Hecke functions. We now determine the stronger interface's exact boundary, still by a manual finite-character argument.
 
@@ -286,43 +286,113 @@ $$
 
 This proves equivalence for all integer coefficients, and gives $m\ge0$, without a bounded enumeration.
 
-**Where can a negative coefficient first occur?** The cone already gives $a,e\ge0$. If $b<0$, integrality and $R_5\ge0$ imply $t=d+e\ge1$. Since $s\ge0$,
+**Thirteen atoms describe every integral ambiguity.** Let $M\subseteq\mathbb Z^5$ be the additive monoid of vectors whose seven readings are nonnegative. Take the five coordinate vectors $E_1,E_3,E_3',E_4,E_5$ and the eight signed vectors below; subscripts still denote irreducible degrees.
 
-$$
-m=a+3s+4t+e\ge4.
-$$
-
-The same argument applies to $c<0$. Equality forces $a=s=e=0,d=1$; using $b+c=0$ and $b,c\ge-1$, the only vectors with a negative coefficient are $(0,-1,1,1,0)$ and $(0,1,-1,1,0)$.
-
-If $d=-k<0$, $k\ge1$, then $m=R_2+3R_4+5e$. For $e\ge1$, $m\ge5$. For $e=0$, the inequalities $R_5,R_6\ge0$ give $b,c\ge k$, so $R_4=s-k\ge k$ and $m\ge3k\ge3$. Equality $m=3$ forces $k=1$, $R_2=0$ and $R_4=1$, giving the unique vector
-
-$$
-n_3=(1,1,1,-1,0),\qquad
-\Theta_3=1+\chi_3+\chi_3'-\chi_4.
-$$
-
-Its seven readings are $(1,0,0,2,1,0,0)$, all nonnegative. Thus every irreducible coefficient is nonnegative for $m\le2$, and the degree list further forces the vector $(m,0,0,0,0)$. At $m=3$, the possibilities besides $3\cdot1,\chi_3,\chi_3'$ consist of the single signed character $\Theta_3$.
-
-If also $a=0$, then $R_2=d\ge0$, so only $b$ or $c$ can be negative. The preceding proof moves the first signed degree to four, with equality precisely at
-
-$$
-n_4=(0,-1,1,1,0),\qquad
-\Theta_4=\chi_4+\chi_3'-\chi_3,
-$$
-
-or its exchange of $b,c$. The seven readings of $n_4$ are $(0,0,1,0,1,0,2)$; exchanging the labels preserves nonnegativity. This proves sharpness and classifies every signed equality case at threshold $3$, or threshold $4$ when the trivial-factor order is zero.
-
-Both examples even restrict to genuine characters on every proper subgroup. Let $\eta$ be the degree-three irreducible of $A_4$, $\sigma$ the degree-two standard character of $S_3$, and $\tau_1,\tau_2$ the degree-two rotation characters of $D_5$, labelled so that $\chi_3|_{D_5}=\varepsilon+\tau_1$. Then
-
-| Subgroup | Restriction of $\Theta_3$ | Restriction of $\Theta_4$ |
+| Name | $(a,b,c,d,e)$ | Total order $m$ |
 | --- | --- | --- |
-| $A_4$ | $\eta$ | $1+\eta$ |
-| $S_3$ | $\varepsilon+\sigma$ | $1+\varepsilon+\sigma$ |
-| $D_5$ | $1+2\varepsilon$ | $2\tau_2$ |
+| $T$ | $(1,1,1,-1,0)$ | $3$ |
+| $U,U'$ | $(0,-1,1,1,0)$; $(0,1,-1,1,0)$ | $4$ |
+| $V,V'$ | $(0,-1,1,0,1)$; $(0,1,-1,0,1)$ | $5$ |
+| $W,W'$ | $(1,1,0,-1,1)$; $(1,0,1,-1,1)$ | $5$ |
+| $Z$ | $(2,1,1,-2,1)$ | $5$ |
 
-Check term by term using $\chi_3|_{A_4}=\chi_3'|_{A_4}=\eta$, $\chi_4|_{A_4}=1+\eta$; $\chi_3|_{S_3}=\chi_3'|_{S_3}=\varepsilon+\sigma$, $\chi_4|_{S_3}=1+\varepsilon+\sigma$; and $\chi_3'|_{D_5}=\varepsilon+\tau_2$, $\chi_4|_{D_5}=\tau_1+\tau_2$. Each agrees with the character table. Every other proper subgroup lies in one of these types: $C_2,C_3,V_4$ lie in point stabilizers, and $C_5$ lies in its dihedral normalizer. Restriction preserves genuine characters. Thus even checking all irreducible multiplicities on every proper subgroup cannot exclude these negative global coefficients.
+Every vector in $M$ is a nonnegative integer combination of these thirteen vectors, and they are exactly its nonzero indecomposable elements. Thus they form the unique minimal Hilbert basis of this integral monoid. Decompositions need not be unique, and the thirteen atoms are not being identified with extremal rays of the real cone. The following complete manual proof uses no search bound.
 
-Local germs realize both order models exactly. Set $F_\chi(t)=t^{n_\chi}$, using $n_3$ or $n_4$. All subgroup linear-twist products are holomorphic; the regular products are $t^3,t^4$, while respectively $F_4$ or $F_3$ has a pole. Both preserve usual conjugation reality; exchanging the two real degree-three characters is a different character-table Galois symmetry. No common arithmetic Euler factors, global Hecke identities, functional equations or arithmetic realization are supplied. Sharpness concerns the specified local-order observation model, not a construction of actual Artin poles.
+**Generation: first take $d\ge0$.** Substitution verifies all seven inequalities for every proposed generator. If $b,c\ge0$, the five coordinate vectors suffice. Otherwise $s\ge0$ allows at most one negative coefficient. Suppose $b=-r<0$; then $c\ge r$ and $d+e\ge r$. Set
+
+$$
+x=\min(d,r),\qquad y=r-x.
+$$
+
+All of $x,y,c-r,d-x,e-y,a$ are nonnegative integers, and
+
+$$
+v=aE_1+(c-r)E_3'+(d-x)E_4+(e-y)E_5+xU+yV.
+$$
+
+For $c<0$, exchange $b,c$ and use $U',V'$.
+
+**Generation: reduce $d<0$ to a slice of bounded thickness.** Write $d=-k$, $k\ge1$. The seven conditions give $a\ge k$, $b+c\ge k$ and $b,c\ge k-e$. First subtract $(a-k)E_1$, leaving $a=k$. If $b=-r<0$, then $c,e\ge k+r$; subtracting $rV$ leaves $b=0$, new $c,e\ge k$, and unchanged $b+c$, so the residual vector still lies in $M$. For $c<0$, subtract $(-c)V'$ symmetrically; both cannot be negative. Now $b,c\ge0$. If $e>k$, subtract $(e-k)E_5$; the new $e=k$ still satisfies every condition. It remains to decompose
+
+$$
+a=k,\quad d=-k,\quad 0\le e\le k,\quad
+b,c\ge k-e,\quad b+c\ge k.
+$$
+
+For this residual vector define
+
+$$
+\begin{aligned}
+u&=k-e,&B&=b-u,&C&=c-u,\\
+w&=\max(0,e-B-C),&x&=u-w,\\
+y&=\min(B,e-w),&z&=e-w-y.
+\end{aligned}
+$$
+
+Here $u,B,C\ge0$ and $B+C\ge e-u$, so $0\le w\le\min(u,e)$. Also $e-w\le B+C$, giving $0\le y\le B$ and $0\le z\le C$. Every coefficient in the following identity is therefore a nonnegative integer:
+
+$$
+v=xT+yW+zW'+wZ+(B-y)E_3+(C-z)E_3'.
+$$
+
+Check each coordinate: $x+w=u$ and $y+z=e-w$, so both the $a$ and $-d$ coordinates are $x+y+z+2w=u+e=k$; the $e$ coordinate is $y+z+w=e$; the $b$ coordinate is $x+y+w+B-y=u+B=b$, and the $c$ coordinate is analogous. Adding the previously subtracted generators proves generation for every integer vector. The generator $Z$ cannot be omitted: using only $T,W,W'$ would incorrectly assume that $k-e$ copies of $T$ can always be removed while preserving $b+c+d\ge0$.
+
+**Indecomposability and minimality.** The thirteen generators have total orders
+
+$$
+(1,3,3,4,5,3,4,4,5,5,5,5,5),
+$$
+
+with the five coordinate vectors first, followed by $T,U,U',V,V',W,W',Z$. Generation therefore shows that every nonzero $v\in M$ has positive integer total order. The degree-one vector $E_1$ is indecomposable. A decomposition of $E_3,E_3',T$ into smaller positive degrees could use only $E_1$, but none is $3E_1$. A nontrivial decomposition of a degree-four vector $E_4,U,U'$ must contain $E_1$, because every other generator has degree at least three. This contradicts their $a=0$, since every vector in $M$ has $a\ge0$. The remaining six generators have $e=1,m=5$. Any decomposition must contain a summand with $e\ge1$; the identity
+
+$$
+m=R_2+3R_4+5e\ge5e
+$$
+
+already exhausts the total degree on that summand, leaving no other nonzero summand. All thirteen vectors are therefore indecomposable. Conversely, generation expresses every other nonzero vector as a sum of at least two generators, so no atom is missing.
+
+**Low-order boundaries follow directly from the classification.** For $m\le2$ one has only $v=mE_1$; at $m=3$ the possibilities are exactly $3E_1,E_3,E_3',T$. The sole vector with a negative coefficient is
+
+$$
+n_3=T,\qquad \Theta_3=1+\chi_3+\chi_3'-\chi_4.
+$$
+
+If $a=0$, no decomposition can use $E_1,T,W,W',Z$. The resulting monoid has exactly the eight atoms $E_3,E_3',E_4,E_5,U,U',V,V'$. Its first signed total order is consequently four, with equality precisely at
+
+$$
+n_4=U,\qquad \Theta_4=\chi_4+\chi_3'-\chi_3,
+$$
+
+or $U'$, obtained by exchanging $b,c$. The seven readings of $n_3,n_4$ are respectively $(1,0,0,2,1,0,0)$ and $(0,0,1,0,1,0,2)$. This retains and explains every signed equality case at thresholds $3$ and $4$. The face $e=0$ likewise has exactly the seven atoms $E_1,E_3,E_3',E_4,T,U,U'$.
+
+**Higher-dimensional proper-subgroup probes add no conditions.** Let $\eta$ be the degree-three irreducible of $A_4$, with $\omega,\omega^{-1}$ its nontrivial linear characters; let $\sigma$ be the degree-two standard character of $S_3$, and $\tau_1,\tau_2$ the degree-two irreducibles of $D_5$, labelled so that $\chi_3|_{D_5}=\varepsilon+\tau_1$. Inner products with the actual character table give
+
+| Irreducible | Restriction to $A_4$ | Restriction to $S_3$ | Restriction to $D_5$ |
+| --- | --- | --- | --- |
+| $1$ | $1$ | $1$ | $1$ |
+| $\chi_3$ | $\eta$ | $\varepsilon+\sigma$ | $\varepsilon+\tau_1$ |
+| $\chi_3'$ | $\eta$ | $\varepsilon+\sigma$ | $\varepsilon+\tau_2$ |
+| $\chi_4$ | $1+\eta$ | $1+\varepsilon+\sigma$ | $\tau_1+\tau_2$ |
+| $\chi_5$ | $\omega+\omega^{-1}+\eta$ | $1+2\sigma$ | $1+\tau_1+\tau_2$ |
+
+Combining these five rows with each signed generator's coefficients gives directly
+
+| Vector | Restriction to $A_4$ | Restriction to $S_3$ | Restriction to $D_5$ |
+| --- | --- | --- | --- |
+| $T$ | $\eta$ | $\varepsilon+\sigma$ | $1+2\varepsilon$ |
+| $U$ | $1+\eta$ | $1+\varepsilon+\sigma$ | $2\tau_2$ |
+| $U'$ | $1+\eta$ | $1+\varepsilon+\sigma$ | $2\tau_1$ |
+| $V$ | $\omega+\omega^{-1}+\eta$ | $1+2\sigma$ | $1+2\tau_2$ |
+| $V'$ | $\omega+\omega^{-1}+\eta$ | $1+2\sigma$ | $1+2\tau_1$ |
+| $W$ | $\omega+\omega^{-1}+\eta$ | $1+2\sigma$ | $2\cdot1+\varepsilon+\tau_1$ |
+| $W'$ | $\omega+\omega^{-1}+\eta$ | $1+2\sigma$ | $2\cdot1+\varepsilon+\tau_2$ |
+| $Z$ | $\omega+\omega^{-1}+\eta$ | $1+2\sigma$ | $3\cdot1+2\varepsilon$ |
+
+Every entry is a genuine character. The coordinate generators are already genuine global characters. Generation thus proves that every vector in $M$ restricts to a genuine character on every proper subgroup: each proper subgroup lies in one of these maximal types, and restriction and nonnegative integer combination preserve genuine characters. Conversely, if all proper-subgroup restrictions are genuine and the global trivial multiplicity $a\ge0$ is retained, every subgroup linear-twist reading is nonnegative, giving the seven inequalities. This is an exact equivalence of the two observation families.
+
+There is also a representation-theoretic explanation: $\eta$ is induced from a nontrivial linear character of $V_4$, $\sigma$ from one of $C_3$, and $\tau_1,\tau_2$ from characters of $C_5$. Frobenius reciprocity reduces these higher-dimensional multiplicities to the linear readings already monitored. No claim that arbitrary finite-group irreducibles are monomial is used. Each of the eight signed atoms fails to be a genuine global character because it has a negative irreducible coefficient. They classify indecomposable local ambiguities; sums of different atoms can cancel negative coefficients.
+
+Local germs still realize the two order models $n_3,n_4$ exactly. Set $F_\chi(t)=t^{n_\chi}$: every subgroup linear-twist product is holomorphic, and the regular products are $t^3,t^4$, while respectively $F_4$ or $F_3$ has a pole. Both models preserve usual conjugation reality; exchanging the two real degree-three characters is a different character-table Galois symmetry. No common arithmetic Euler factors, global Hecke identities, functional equations or arithmetic realization are supplied. Classification and sharpness concern the specified local-order observation model, not a construction of actual Artin poles. Any new necessary condition containing zero and all thirteen generators and closed under addition excludes no vector of $M$; non-additive conditions require separate analysis.
 
 ## Returning to actual arithmetic orders
 
