@@ -675,7 +675,102 @@ $$
 
 Separated sources therefore still pass at depth $D$, and a failed node has nominal reading at least $13/10$. Replace $45N/7$ by $90N/13$ in the level bound. Qualitative termination survives too, since $U\le1+N\ell^2/r^2$ eventually enters the same strict passing margin. Position certification at each shrinking height remains an acquisition obligation.
 
-Unknown additional nonnegative exterior terms preserve soundness but can keep windows failing, so neither termination nor query charging transfers automatically. Here $N$ includes every exterior occurrence in the complete finite list; further tails need separate pointwise and per-level budgets before passing and complexity guarantees transfer. Signed background or subtraction errors belong in the complete additive error. Infinite arithmetic sources have no such finite-$N$ charge. Actual application still needs the correct ordinate transform, chain-rule/centering factors, all multiplicities and tails, and certified scalars and positions at shrinking heights. Proved RH and Dirichlet GRH supply neither these data nor simplicity; general Hecke/Dedekind/Artin GRH and independent RH routes' realization, positivity and global transfer obligations remain separate. The following exact-complex-reading bad banks use another input contract.
+Unknown additional nonnegative exterior terms preserve soundness but can keep windows failing, so neither termination nor query charging transfers automatically. Here $N$ includes every exterior occurrence in the complete finite list; further tails need separate pointwise and per-level budgets before passing and complexity guarantees transfer. Signed background or subtraction errors belong in the complete additive error. Next use a finite local count and positive tail bound for infinite sources, before returning to exact-complex-reading bad banks with another input contract.
+
+### Infinite Occurrence Spectra: Summability and the Query Price of Tails {#sec-om-appc-infinite-adaptive-certificate}
+
+An infinite total count cannot enter the $9N$ level bound, but the readings can still be finite. What matters is the number of local occurrences and the exterior contribution at the current height. The following is a complete **manual derivation, not checked in Lean**; it supplies neither arithmetic-zero acquisition nor simplicity. Let $J$ be a countable occurrence index set, possibly finite or empty, with $\lambda_j\in\mathbb R$. Each occurrence has unit weight; equal values retain their separate indices. Begin with nonnegative extended sums:
+
+$$
+S=\sum_{j\in J}\frac1{1+\lambda_j^2},\qquad
+U_h(c)=\sum_{j\in J}\frac{h^2}{(\lambda_j-c)^2+h^2},\quad h>0.
+$$
+
+**The exact reading-finiteness condition.** The condition $S<\infty$ is equivalent to finiteness of one positive-height reading, and to finiteness of all such readings. Fix $c,h$ and put $L=\max(2,2c^2+h^2)$ and $K=\max(2,(1+2c^2)/h^2)$. The inequalities $(\lambda-c)^2\le2\lambda^2+2c^2$ and $\lambda^2\le2(\lambda-c)^2+2c^2$ give
+
+$$
+\frac{h^2/L}{1+\lambda^2}
+\le\frac{h^2}{(\lambda-c)^2+h^2}
+\le\frac{h^2K}{1+\lambda^2}.
+$$
+
+Both comparison constants are strictly positive; comparing finite partial sums proves the equivalence. A default real-valued sum for an unsummable series cannot represent a reading. Henceforth assume $S<\infty$. It also implies finitely many occurrence indices in every bounded interval, including all multiplicities: each term in $[-M,M]$ contributes at least $(1+M^2)^{-1}$ to $S$. Conversely, local finiteness is insufficient: the all-simple spectrum $\lambda_n=\sqrt n$ has $S=\sum_{n\ge1}(n+1)^{-1}=\infty$, so every positive-height reading is infinite. Dyadic harmonic blocks directly verify this divergence.
+
+The complete complex transform must retain compensation:
+
+$$
+F(z)=\sum_j\left(\frac1{\lambda_j-z}-\frac{\lambda_j}{1+\lambda_j^2}\right),\qquad
+h\operatorname{Im}F(c+ih)=U_h(c).
+$$
+
+To justify this as more than formally taking the imaginary part of a divergent resolvent, write the summand as $(1+\lambda_jz)/((\lambda_j-z)(1+\lambda_j^2))$. On a compact set off the real axis with $|z|\le M$, its modulus is at most $2(1+M)/(1+\lambda_j^2)$ when $|\lambda_j|\ge\max(1,2M)$. There are only finitely many remaining terms, whose denominators stay uniformly away from zero on that compact set. Thus the series converges absolutely and locally uniformly, independently of enumeration, and its sum is holomorphic. The subtraction is real, so termwise imaginary parts give the identity. The uncompensated series need not converge: for $\lambda_n=n$, its real terms at $z=i$ are $n/(n^2+1)\ge1/(2n)$, although the positive reading is finite.
+
+**A padded window and the complete exterior budget.** Fix a closed interval $I=[A,B]$, of width $W=B-A>0$, and $R>0$. Put $K_R=[A-R,B+R]$ and let $N_R$ be its finite occurrence count. The exterior coefficient satisfies
+
+$$
+\begin{aligned}
+C_R&=\sum_{\lambda_j\notin K_R}\operatorname{dist}(\lambda_j,I)^{-2}<\infty,\\
+0&\le U_h(c)-U_{h,\mathrm{local}}(c)\le h^2C_R\quad(c\in I).
+\end{aligned}
+$$
+
+Indeed, put $M=\max(|A|,|B|)$. An exterior distance $d>R$ obeys $|\lambda_j|\le d+M$, hence $(1+\lambda_j^2)/d^2\le2+(1+2M^2)/R^2$. This constant times the exterior part of $S$ bounds $C_R$. The termwise inequality $|\lambda_j-c|\ge d$ gives the second line. Repeated exterior values retain their full multiplicities; exterior simplicity or separation is unnecessary.
+
+Use the preceding bisection rule with nominal-reading error $|\widehat U-U_h(c)|\le e\le1/10$, $e\ge0$, accepting when $\widehat U+e<8/5$. Each in-window occurrence still contributes at least $4/5$, so local soundness and the closed-endpoint conclusions persist. The unbounded-depth procedure **halts exactly when every value in the closed interval $I$ is simple**, without requiring simplicity of the entire infinite source. Soundness proves necessity. For sufficiency, use only the finite occurrence list in $K_R$: its repeated values stay away from $I$, and distinct support values have positive minimum separation. Choose $r>0$ less than the distance of repeated values from $I$ and half the distinct-value separation, omitting vacuous restrictions. Every $c\in I$ then has at most one local occurrence within distance $r$, so
+
+$$
+U_h(c)\le1+h^2(N_R/r^2+C_R).
+$$
+
+At sufficiently deep levels the added term is at most $1/8$, and every allowed report satisfies $\widehat U+e\le53/40<8/5$. All windows therefore accept after finitely many levels. The empty local list is included. Conversely, an in-window repeated value belongs to a failed child at every depth, including shared endpoints, preventing termination. This remains a semidecision: nontermination is no finite negative answer, and existence of $r,C_R$ does not compute them from reports.
+
+**An executable depth needs an effective tail bound.** Separately supply $\Delta>0$, a promise that the occurrences in $K_R$ are pairwise $\Delta$-separated, and a finite real certified upper bound $T\ge C_R$. The preceding finite distance-ordering proof gives $U_{h,\mathrm{local}}\le1+8h^2/\Delta^2$. Take the least nonnegative integer $D$ with
+
+$$
+h_D=W2^{-D}\le\Delta/8,\qquad h_D^2T\le1/8.
+$$
+
+Every reached depth-$D$ window then satisfies $U\le5/4$ and $\widehat U+e\le29/20<8/5$. Both $D=0$ and $T=0$ are allowed. Computing the depth by rational comparisons requires rational $A<B$, a positive rational design value $\Delta$ and a rational certified bound $T$, or other effective bounds, or an integer $D$ already proved to satisfy the inequalities. Arbitrary real parameters do not constitute executable data. The finite-budget version may identify an unresolved leaf with repetition only under the explicit promise "the local $K_R$ occurrences are pairwise $\Delta$-separated, or a value in $I$ is repeated." A simple source outside the promise can remain inconclusive.
+
+**Charging levels to a local count and a tail.** At depth $d$ put $h_d=W2^{-d}$. The preceding center-spacing argument bounds one local occurrence's total contribution over queried centers by $9$, without source separation. There are at most $2^d$ centers, so the complete exterior contribution is at most $2^dh_d^2C_R=Wh_dC_R$. Nonnegative sums may be interchanged with the finite center sum; no infinite total count is used. Every failed query has true reading at least $7/5$. Setting $a=45N_R/7$ and $b=(5/7)W^2T$ therefore gives, for any finite depth budget $D$,
+
+$$
+\begin{aligned}
+F_d&\le\min(2^d,a+b2^{-d}),\\
+Q_D&=1+2\sum_{d<D}F_d
+\le1+2\sum_{d<D}\min(2^d,a+b2^{-d}).
+\end{aligned}
+$$
+
+The tree identity counts exactly two children for each failed node below depth $D$. This query bound does not require local separation. More precisely, $\min(x,a+y)\le\min(x,a)+\min(x,y)$ reduces the tail addition to square-root order:
+
+$$
+Q_D\le1+2\sum_{d<D}\min(2^d,45N_R/7)
++\min\left(\frac{20}{7}W^2T,\,6\sqrt{5/7}\,W\sqrt T\right).
+$$
+
+It suffices to bound $H(b)=\sum_{d\ge0}\min(2^d,b2^{-d})$. Always $H(b)\le2b$, with equality for $0\le b<1$. For $b\ge1$, put $k=\lfloor\log_2\sqrt b\rfloor$ and $t=2^k/\sqrt b\in(1/2,1]$. The two geometric sums give
+
+$$
+H(b)=2^{k+1}-1+b2^{-k}
+=\sqrt b(2t+1/t)-1\le3\sqrt b-1,
+$$
+
+where the last inequality is equivalent to $(2t-1)(t-1)\le0$. For $b<1$, use $2b\le2\sqrt b$, treating $b=0$ separately. Thus $2H(b)\le\min(4b,6\sqrt b)$, proving the query formula. The local part retains the preceding logarithmic-depth bound, with no additional tail logarithm. In particular, when $N_R=0$, qualitative termination already holds; applying the formula at the actual terminal depth bounds the entire unbounded-depth run by $1+\min(4b,6\sqrt b)$, without a depth input. Only scalar queries are counted, excluding acquisition of the tail bound, bit complexity, runtime and actual-function evaluation.
+
+**This strategy does require square-root tail cost.** For each integer $L\ge0$, take $I=[0,1]$ and $R=1$. Put $m=32\cdot4^L$, with one occurrence at each $3+k/m$, $0\le k<m$, and at every integer $5,6,\ldots$. The whole infinite source is simple and weighted-summable, with $N_R=0$, so every local separation promise is vacuous. Yet, for any $c\in I$ and $2^{-L}\le h\le1$, every cloud distance is less than $4$, giving
+
+$$
+U_h(c)\ge\frac{mh^2}{16+h^2}
+\ge\frac{32}{16+4^{-L}}\ge\frac{32}{17}>\frac85,\qquad
+\frac m9\le C_R\le\frac m4+\frac13.
+$$
+
+The first bound uses monotonicity of $x/(16+x)$. The second uses cloud distances to $I$ in $[2,3)$ and the integer tail $\sum_{k\ge4}k^{-2}\le\sum_{k\ge4}[k(k-1)]^{-1}=1/3$. Every allowed report fails at every node through depth $L$, already requiring $2^{L+1}-1$ queries, while $C_R$ has order $4^L$. This matches the square-root tail order for this upper-reading bisection strategy; it is no lower bound for arbitrary adaptive algorithms. Without a quantitative tail bound, $W,R,N_R$ and a local design gap alone cannot give a uniform stopping depth, even for globally simple sources.
+
+If the complete reading additionally contains a nonnegative background $\beta h^2$, $\beta\ge0$, replace $C_R,T$ with $C_R+\beta,T+\beta$ in the stopping and query bounds; quantitative use still needs a certified upper bound. Signed backgrounds, truncation and subtraction errors must enter the complete error and cannot erase repeated peaks. The constants above refer to nominal-position readings. Actual position errors must be certified and transferred into that error, or the preceding $L(\tau),R(\tau)$ rule must adjust thresholds and budgets. Its atomwise position comparison extends by nonnegative summation to infinite sources, but supplies no position or error certificate.
+
+An actual $\Xi$ application still needs a proved identification of the complete unit-multiplicity ordinate transform, compensation and chain-rule/centering factors, effective positive tail bounds, and reliable scalars and positions at shrinking heights. Weighted summability and qualitative existence supply none of those effective data. Proved RH and Dirichlet GRH supply no simplicity conclusion; general Hecke/Dedekind/Artin GRH and the independent RH routes' realization, positivity and global transfer obligations remain separate.
 
 ### Bad Banks Still Admit Exact Simple-versus-Repeated Ambiguity {#sec-om-appc-counting-probe-ambiguity}
 
