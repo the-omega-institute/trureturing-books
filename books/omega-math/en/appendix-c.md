@@ -948,3 +948,5 @@ $$
 $$
 
 If $L_{\mathrm{std}}$ has a simple zero at $s_0$ and the other factors are holomorphic and nonzero there, the two Dedekind orders are exactly $2$ and $1$. This conditional comparison exhibits no actual arithmetic zero. It explains why simplicity of each primitive factor differs from simplicity of a Dedekind product. A spectral approach must identify the correct multiplicity spaces and preserve arithmetic orders before applying the finite certificates. Neither the symmetry calculation nor Artin factorization supplies the missing holomorphy, general zero localization or factorwise simplicity results. The zeta-zero simplicity problem in Chapter 15 remains open.
+
+Enlarging one fixed-field product to all intermediate fields gives a sharper boundary for label loss. [Subfield orders and rational orbits](appendix-c-artin-subfield-orders.md#sec-om-appc-artin-subfields) supplies the complete manual reconstruction, separates the recoverable $S_3$ case from the remaining $C_3$ ambiguity, and retains signed orders and the independent holomorphy requirement.
