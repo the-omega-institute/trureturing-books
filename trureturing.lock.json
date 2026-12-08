@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "87d7b354f5eeca63c5f530407f1807885cdba422",
-  "pinned_at": "2026-12-08T08:10:46Z",
+  "commit": "fb6d58f2d9ae601eb7baefe7f21c24bbe4742a39",
+  "pinned_at": "2026-12-08T08:38:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20706,6 +20706,19 @@
       "statement_id": "sha256:b420e181c349ea1204b5a9eabd33f4fe641faa1b131340d37100339c2f6f080f",
       "line": 377,
       "signature": "theorem cyclic_record_compatibility (reverse : Bool) (p r q : StdSimplex ℝ (Fin 4)) (g : Fin 3 → ℝ) : let B : PauliCell → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCycleTolerance.uniform_cycle_tolerance": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCycleTolerance",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCycleTolerance.uniform_cycle_tolerance",
+      "kind": "theorem",
+      "statement_id": "sha256:98e8922c901097dbd2e57a4b05e0f1fef9ca64049c17cd0ef94bdc962a467a28",
+      "line": 186,
+      "signature": "theorem uniform_cycle_tolerance (rev : Bool) (p : StdSimplex ℝ (Fin 4)) (hp : ∀ i, p.weights i = 1 / 4) (g : Fin 3 → ℝ) (hg : ∀ k, |g k| ≤ 1) : let tolerance",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
