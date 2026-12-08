@@ -252,6 +252,30 @@ $$
 
 对 $X_i^4$ 使用马尔可夫不等式，对任意 $\varepsilon>0$ 得 $\Pr(\lvert X_i\rvert\ge\varepsilon)\le a/\varepsilon^4$。对照前面的二阶矩界，当 $\varepsilon^2>da$ 时，四阶矩给出的上界更小。以三维为例，坐标轴分布的 $a=1/3$，而均匀球面的 $a=1/5$。若以概率 $2/5$ 取带符号的坐标轴方向、以概率 $3/5$ 取归一化立方体的顶点，两组方向内均匀取样，便又得到 $a=(2/5)(1/3)+(3/5)(1/9)=1/5$。这个有限分布在 $\lvert X_1\rvert=1$ 处有 $2/15$ 的概率质量。相同的四阶矩可以对应不同的带外概率。
 
+球面条件还能给出比两个 Markov 估计更精确的答案。把每个坐标的能量记为 $y_i=X_i^2$。一次抽样里，这些能量的总和固定为一。因此，越过同一阈值的坐标数与四阶矩不能独立变化。
+
+::: {.theorem #thm-spherical-fourth-tail title="给定四阶矩的球面坐标尾概率上界" lean="D5/S3/Topology/Measures/SphericalFourthTail.sharp_closed_tail"}
+设 $d\ge1$，$X$ 取值于实单位球面，其概率律在坐标置换下不变。给定 $0<t\le1$ 和 $c=d\,\mathbb E X_i^4$。$c$ 的可行域为 $[1/d,1]$。在这个区间内，闭尾概率 $\Pr(X_i^2\ge t)$ 的最大值为 $F(c)/d$。
+
+令 $K=\min(d,\lfloor 1/t\rfloor)$ 及 $U=(1-(K-1)t)^2+(K-1)t^2$。当 $t>1/d$ 时，记
+$$
+L_j=jt^2+\frac{(1-jt)^2}{d-j}\qquad(0\le j\le K).
+$$
+对每个 $j<K$，在 $[L_j,L_{j+1}]$ 上，$F(c)$ 由端点值 $j$ 和 $j+1$ 线性插值得出。令 $m=L_K$。当 $t\le1/d$ 时，取 $m=1/d$，前述递增段为空。两种情形都满足
+$$
+F(c)=
+\begin{cases}
+K, & m\le c\le U,\\
+1+\dfrac{1-c}{2t-Kt^2}, & U\le c\le 1.
+\end{cases}
+$$
+各段在共享端点处取值一致。至多混合两个有限的带符号置换轨道，就能达到每个最大值。
+:::
+
+令 $k$ 为一次抽样里满足 $y_i\ge t$ 的坐标数，$q=\sum_i y_i^2$。置换不变性给出 $\mathbb E k=d\,\Pr(X_i^2\ge t)$ 及 $\mathbb E q=c$。从 $k\ge1$ 个计入的坐标中各减去 $t$，把剩下的质量集中到一个坐标，就得到固定 $k$ 的最大 $q$。当 $t>1/d$ 时，把未计入坐标的质量均分，并令计入的坐标恰好等于 $t$，就得到最小 $q=L_k$。由这些端点得到对 $k$ 的分段仿射界。对相邻端点的实现向量取平方根，作带符号置换平均，再按所需的 $c$ 混合，界便可达到。
+
+以三维为例，取 $a=1/5$ 与 $t=1/2$，于是 $c=3/5$。以 $4/5$ 的概率选平方坐标为 $(1/2,1/2,0)$ 的轨道，以 $1/5$ 的概率选坐标轴轨道。第一种有两个坐标达到闭阈值，第二种有一个，因此尾概率为 $(\frac45\cdot2+\frac15\cdot1)/3=3/5$。二阶和四阶 Markov 界分别给出 $2/3$ 和 $4/5$。
+
 与上述均匀球面测度集中和随机电路梯度定律**完全独立**，在算子层析与时频集中分析中还有另一类常被对比的数学问题：**当一个非负实数列 $\lambda : \mathbb{N} \to \mathbb{R}$ 可和且满足有限迹恒等式 $\sum_{j=0}^\infty \lambda_j = \frac{R W}{\pi}$ 时，如何从上界控制它超过给定阈值 $\tau > 0$ 的模式个数？** 在 Lean 模块 `FiniteRankConcentrationModeBound` 中，下面的冻结推论给出了这一**充分计数上界**：任何超过正阈值 $\tau > 0$ 的超水平集 $S_\tau = \{j \in \mathbb{N} \mid \tau \le \lambda_j\}$ 必然是有限集，且其基数受显式上界 $\frac{R W}{\pi \tau}$ 控制。（请务必注意边界：该定理只是一个关于非负可和序列的**充分计数上界**，既不是超水平集有限的必要条件——例如不可和的调和序列 $\lambda_j = \frac{1}{j+1}$ 总和发散，但对每个正阈值 $\tau > 0$ 同样只有有限项满足 $\lambda_j \ge \tau$——也不提供逃离贫瘠高原或保证电路梯度非零的机制，因为有限维密度矩阵天然迹为 $1$，且有限迹预算丝毫不能阻止常数目标函数的梯度恒为零。）
 
 ::: {.corollary #cor-finite-trace-mode-budget title="有限迹集中数列的超阈值模式有限性与基数上界" lean="D5/S3/Observer/Tomography/FiniteRankConcentrationModeBound.finite_rank_concentration_mode_bound"}
