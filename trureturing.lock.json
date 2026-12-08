@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "efca014b0eff6f850e97c5761d1cc35021ecd2cf",
-  "pinned_at": "2026-12-08T20:25:54Z",
+  "commit": "6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29",
+  "pinned_at": "2026-12-08T21:55:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1934,7 +1934,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionAnalytic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTransitionAnalytic.weighted_optimizer_root_analytic",
       "kind": "theorem",
-      "statement_id": "sha256:e794cf60fae0a84c2fba5df891a75c12133c385ae507f18d95924677cb658699",
+      "statement_id": "sha256:a2915c1bea85f7d1c72ff87bdd5ee8566c2cedfee7492be616839b92144c6e5c",
       "line": 361,
       "signature": "theorem weighted_optimizer_root_analytic {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Icc (0 : ℝ) α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : ∃ branch : ℝ → ℝ × ℝ, AnalyticAt ℝ branch 0 ∧ branch 0 = ((opt 0).1, 0) ∧ branch =ᶠ[𝓝[>] (0 : ℝ)] fun δ => ((opt δ).1, Real.sqrt (1 - (opt δ).2))",
       "axioms": [
@@ -20940,7 +20940,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingUnequal",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingUnequal.minimum_bell_weight_negativity",
       "kind": "theorem",
-      "statement_id": "sha256:28e7c307705f773ee3317d785e10e7e2733d0bbb9ebf71ba465f8e88c0a6021b",
+      "statement_id": "sha256:a41360080bea7574b234fbcac36c3c6b3dc7e6b5a131985fcccee886006a92e2",
       "line": 270,
       "signature": "theorem minimum_bell_weight_negativity (P R : StdSimplex ℝ (Fin 4)) : let negativity (m : JointTable)",
       "axioms": [
@@ -21354,6 +21354,45 @@
       "statement_id": "sha256:b589d40c0345693f9fcb64982cede6275a9aeb95fa56726aa37ce7de4f548289",
       "line": 49,
       "signature": "theorem sectors_recover (frame : Matrix Slot Slot ℝ) (symmetry : PermutationInvariant frame) : combineSectors (constantSector frame) (orthogonalSector frame)=frame",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitPairTomography.two_rebit_exact_separation": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitPairTomography",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitPairTomography.two_rebit_exact_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:56f0547dacab6498db1625182ebd801d8cd1d670193a74c3a83ba00a9912dce5",
+      "line": 112,
+      "signature": "theorem two_rebit_exact_separation (c : ℝ) : let ρplus",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitTomography.nextFrame_factors_iff_zero": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitTomography",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitTomography.nextFrame_factors_iff_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:4932b363d861bec74d3106c5a5864584b44443b141e224767e7f9bc131fec813",
+      "line": 587,
+      "signature": "theorem nextFrame_factors_iff_zero (c : ℝ) : let update",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitTomography.sharp_third_Z_tomography_diameter": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitTomography",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitTomography.sharp_third_Z_tomography_diameter",
+      "kind": "theorem",
+      "statement_id": "sha256:4932b363d861bec74d3106c5a5864584b44443b141e224767e7f9bc131fec813",
+      "line": 575,
+      "signature": "theorem sharp_third_Z_tomography_diameter (c : ℝ) : let readout",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
