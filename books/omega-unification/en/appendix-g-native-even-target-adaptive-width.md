@@ -986,3 +986,5 @@ For the lower bound, use the uniform all-zero-transcript construction at budget 
 The midpoint construction uses prechosen error functions. The upper bound only needs the magnitude bound per reading. The same limit therefore holds if an error is allowed to depend on the previous queries and answers.
 
 For separation measured in [logarithmic distance](#ou-native-paired-log-width-distance), the sharp constant is $2^{1+1/(2m-1)}K_m$. The acceptance rule uses the fixed-design logarithmic radius at budget $2\eta$. In the indistinguishability construction the alternatives have $\max_i|\tau_i|=O(\eta^{1/(2m-1)})$, so their logarithmic distance is twice their Cayley distance to leading order.
+
+Conditional averages over separated bands preserve the sharp paired-width law and apply to the finite-scale zeta spectrum. [Spectral-band readings](appendix-g-paired-reciprocity-spectral-bands.md#ou-native-paired-reciprocity-spectral-bands)
