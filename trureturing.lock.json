@@ -24505,6 +24505,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/CentralMomentumWickVariance.central_momentum_wick_variance": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/CentralMomentumWickVariance",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.CentralMomentumWickVariance.central_momentum_wick_variance",
+      "kind": "theorem",
+      "statement_id": "sha256:f18099b09370f3899a8498f2f8e1b06ebc93347255173792d4a94b2c3618d709",
+      "line": 146,
+      "signature": "theorem central_momentum_wick_variance : let readout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/ClosedTraceFinitenessBoundary.cycle_rearrangement_sign_flip": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ClosedTraceFinitenessBoundary",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ClosedTraceFinitenessBoundary.cycle_rearrangement_sign_flip",
@@ -28514,6 +28527,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/OddMaterialTransport.odd_material_transport": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/OddMaterialTransport",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.OddMaterialTransport.odd_material_transport",
+      "kind": "theorem",
+      "statement_id": "sha256:2c706d874d14b5aeee6ddbabf08aede930750fd980dab1e956ffebbcfc46df49",
+      "line": 181,
+      "signature": "theorem odd_material_transport : let readout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/PhaseResummationLogGerm.phase_contDiffAt_two": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/PhaseResummationLogGerm",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.PhaseResummationLogGerm.phase_contDiffAt_two",
@@ -29021,6 +29047,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/RadiationWickWindowCommutator.radiation_wick_window_commutator": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/RadiationWickWindowCommutator",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.RadiationWickWindowCommutator.radiation_wick_window_commutator",
+      "kind": "theorem",
+      "statement_id": "sha256:a3404066266c5bdb834c2bdefba1003e52f3acea83011bc2b5566cc7e0134777",
+      "line": 80,
+      "signature": "theorem radiation_wick_window_commutator : let readout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/RationalRecoilPhase.phase_distance_max": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/RationalRecoilPhase",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.RationalRecoilPhase.phase_distance_max",
@@ -29080,6 +29119,19 @@
       "statement_id": "sha256:2b6121b457e60e3e38b7e48cdf53237bceca8a3327b87f0df3e84f32b8e8cd47",
       "line": 114,
       "signature": "theorem variance_threshold : let law : ℝ → (ℕ → ℝ) → (ℕ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/WeightedFrozenJacobi.weighted_frozen_jacobi": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/WeightedFrozenJacobi",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.WeightedFrozenJacobi.weighted_frozen_jacobi",
+      "kind": "theorem",
+      "statement_id": "sha256:e7a39efcafc98563d2e7c0bde4ccd259337c4d43157fb72a92b90ddda09addb9",
+      "line": 121,
+      "signature": "theorem weighted_frozen_jacobi : let readout",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
