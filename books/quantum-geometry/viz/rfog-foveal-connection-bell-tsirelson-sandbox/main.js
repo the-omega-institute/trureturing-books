@@ -676,14 +676,14 @@
       ['有理贝尔—齐雷尔松阶梯', 'Rational Bell-Tsirelson ladder']
     ],
     predict: [
-      ['三条预言的可测量', 'Measurables of three predictions'],
-      ['Octarcon-64 的可证伪预言', 'Falsifiable Octarcon-64 predictions']
+      ['三个模型读数', 'Three model quantities'],
+      ['Octarcon-64 的观测方案', 'Octarcon-64 observational proposals']
     ]
   };
   const PRED = [
-    { name: ['预言 I · 有理赤字', 'Prediction I · rational deficit'], inv: () => `8 − ⟨C⟩<sub>max</sub>² = 4/c<sub>max</sub>² = ${fstr(bellAt(state.pell, 0).deficit)}` },
-    { name: ['预言 II · 喉回声的手性翻转', 'Prediction II · chiral throat echo'], inv: () => `${L('提升符号', 'lift sign')} ε<sub>p</sub> = (−1)<sup>p</sup>; P<sub>min</sub> = ${P_UNI_FLOOR}` },
-    { name: ['预言 III · 超视界阻尼', 'Prediction III · super-horizon damping'], inv: () => `(1 + r²)<sup>−2</sup>: ${DAMP.map((d) => fstr(d.f)).join(', ')}` }
+    { name: ['给定测角族的有理亏格', 'Rational deficit in the measurement family'], inv: () => `8 − ⟨C⟩<sub>max</sub>² = 4/c<sub>max</sub>² = ${fstr(bellAt(state.pell, 0).deficit)}` },
+    { name: ['穿喉提升符号', 'Throat lift sign'], inv: () => `${L('提升符号', 'lift sign')} ε<sub>p</sub> = (−1)<sup>p</sup>; P<sub>min</sub> = ${P_UNI_FLOOR}` },
+    { name: ['折叠度规因子', 'Folded metric factor'], inv: () => `(1 + r²)<sup>−2</sup>: ${DAMP.map((d) => fstr(d.f)).join(', ')}` }
   ];
   const tripleText = (j) => `(${PELL[j].a}, ${PELL[j].b}, ${PELL[j].c})`;
   function bigline(m) {
@@ -737,11 +737,11 @@
           : L(`Tr(ρ<sub>η</sub>C) = ${fstr(r.val)} = (a + b)/c · (2 − η)，平方 ${fstr(r.sqv)}；η<sub>c</sub> = 2 − 2c/(a + b) = ${fstr(r.etaC)}；纯度 Tr ρ² = ${fstr(r.purity)}。`, `Tr(ρ<sub>η</sub>C) = ${fstr(r.val)} = (a + b)/c · (2 − η), squared ${fstr(r.sqv)}; η<sub>c</sub> = 2 − 2c/(a + b) = ${fstr(r.etaC)}; purity Tr ρ² = ${fstr(r.purity)}.`);
       }
       default: {
-        if (!m.exact) return L('在两条预言之间。', 'Between two predictions.');
+        if (!m.exact) return L('正在切换读数。', 'Switching between model quantities.');
         return [
           L(`有限的三元组上限 c 留下严格为正的有理赤字：${tripleText(state.pell)} 给 4/c² = ${fstr(bellAt(state.pell, 0).deficit)}（MODEL：未经实验校准）。`, `A finite ceiling c on the triples leaves a strictly positive rational deficit: ${tripleText(state.pell)} gives 4/c² = ${fstr(bellAt(state.pell, 0).deficit)} (MODEL: not calibrated by experiment).`),
-          L(`均匀态在 η = 1 处的纯度下限 ${P_UNI_FLOOR}；每次奇数穿喉提升反号 (−1)<sup>p</sup>，回声的圆偏振交替翻转（MODEL）。`, `The purity floor of the uniform state at η = 1 is ${P_UNI_FLOOR}; every odd pass through the throat flips the lift (−1)<sup>p</sup>, and the circular polarization of the echoes alternates (MODEL).`),
-          L(`超视界模式按 (1 + r²)<sup>−2</sup> 衰减：r = 1、3、15 时为 ${DAMP.map((d) => fstr(d.f)).join('、')}（MODEL：低 ℓ 阻尼的预言）。`, `Super-horizon modes decay like (1 + r²)<sup>−2</sup>: ${DAMP.map((d) => fstr(d.f)).join(', ')} at r = 1, 3 and 15 (MODEL: a prediction of low-ℓ damping).`)
+          L(`均匀态在 η = 1 处的纯度下限为 ${P_UNI_FLOOR}。图中交替的是穿喉提升符号 (−1)<sup>p</sup>。引力波回声检验还需要偏振传播模型。`, `The uniform-state purity floor at η = 1 is ${P_UNI_FLOOR}. The alternating quantity is the throat lift sign (−1)<sup>p</sup>. A gravitational-wave echo test also needs a polarization propagation model.`),
+          L(`折叠度规因子为 (1 + r²)<sup>−2</sup>。在 r = 1、3、15 处依次为 ${DAMP.map((d) => fstr(d.f)).join('、')}。计算低多极矩功率还需要扰动转移函数。`, `The folded metric factor (1 + r²)<sup>−2</sup> is ${DAMP.map((d) => fstr(d.f)).join(', ')} at r = 1, 3 and 15. Computing low-multipole power also requires a perturbation transfer function.`)
         ][m.k];
       }
     }
@@ -767,8 +767,8 @@
         ['mg', L('赤字 4/c²', 'deficit 4/c²')]
       ],
       predict: [
-        ['cy', L('偶数次回声 +1 · 阻尼曲面', 'even echoes +1 · damping surface')],
-        ['vi', L('奇数次回声 −1 · 天花板 8', 'odd echoes −1 · ceiling 8')],
+        ['cy', L('偶数穿喉 +1 · 度规因子', 'Even passes +1 · metric factor')],
+        ['vi', L('奇数穿喉 −1 · CHSH 上界 8', 'Odd passes −1 · CHSH bound 8')],
         ['mg', L('赤字 4/c²', 'deficit 4/c²')]
       ]
     }[s];
@@ -812,10 +812,10 @@
       default:
         return {
           long: [
-            `三个预言站：左边的小阶梯留下有理赤字 4/c²；中间的回声列逐次穿喉，奇数次（紫）与偶数次（青）的圆偏振相反，纯度停在 ${P_UNI_FLOOR}；右边的曲面是 (1 + r²)<sup>−2</sup> 的阻尼，r 越大越平。三条都是本书的预言（MODEL），等待观测检验。`,
-            `Three prediction stations: the small staircase on the left leaves the rational deficit 4/c²; the echo train in the middle passes the throat again and again, odd passes (violet) and even ones (cyan) with opposite circular polarization, the purity resting at ${P_UNI_FLOOR}; the surface on the right is the damping (1 + r²)<sup>−2</sup>, flatter as r grows. All three are predictions of this book (MODEL), awaiting observation.`
+            `左图显示受限测角族的 4/c² 亏格。中图显示穿喉提升符号，紫色为奇数，青色为偶数。右图显示折叠度规因子 (1 + r²)<sup>−2</sup>。`,
+            `The left plot gives the deficit 4/c² for a restricted measurement family. The middle plot gives the throat lift sign, violet for odd passes and cyan for even passes. The right plot gives the folded metric factor (1 + r²)<sup>−2</sup>.`
           ],
-          fig: ['超视界阻尼 (1 + r²)<sup>−2</sup>：r = 1、3、15 时为 1/4、1/100、1/51076。', 'Super-horizon damping (1 + r²)<sup>−2</sup>: 1/4, 1/100 and 1/51076 at r = 1, 3 and 15.']
+          fig: ['折叠度规因子 (1 + r²)<sup>−2</sup>：r = 1、3、15 时为 1/4、1/100、1/51076。', 'Folded metric factor (1 + r²)<sup>−2</sup>: 1/4, 1/100 and 1/51076 at r = 1, 3 and 15.']
         };
     }
   }
@@ -1200,7 +1200,7 @@
     } else {
       const k = m.exact ? m.k : Math.round(m.t);
       if (k === 0) {
-        titleEl.textContent = L('预言 I：有理赤字 8 − ⟨C⟩² = 4/c² 随 c 缩小但不为零', 'Prediction I: the rational deficit 8 − ⟨C⟩² = 4/c² shrinks with c but is never zero');
+        titleEl.textContent = L('在给定测角族中，亏格 4/c² 随 c 增大而缩小', 'The deficit 4/c² shrinks as c increases in the chosen measurement family');
         meta.textContent = `c ≤ ${PELL[5].c}`;
         const g = kit.plot(cv, { x: [3, 50000], y: [1e-9, 1], logX: true, logY: true, pad: PAD });
         g.axes({ xTicks: [0, 2, 4].map((j) => [Number(PELL[j].c), String(PELL[j].c)]), yTicks: [[1e-8, '10⁻⁸'], [1e-6, '10⁻⁶'], [1e-4, '10⁻⁴'], [1e-2, '10⁻²'], [0.16, '4/25']] });
@@ -1210,14 +1210,14 @@
         }), P.magenta, { width: 2 });
         PELL.forEach((t, j) => g.dot(Number(t.c), fval(frac(4n, t.c * t.c)), j === state.pell ? P.amber : P.magenta, j === state.pell ? 5 : 3.5));
       } else if (k === 1) {
-        titleEl.textContent = L('预言 II：第 p 次穿喉的提升符号 (−1)ᵖ，回声的圆偏振交替', 'Prediction II: the sign (−1)ᵖ of the lift after p passes; the circular polarization of the echoes alternates');
+        titleEl.textContent = L('第 p 次穿喉的提升符号为 (−1)ᵖ', 'The lift sign after p throat passes is (−1)ᵖ');
         meta.textContent = `ε_p = (−1)ᵖ; P_min = ${P_UNI_FLOOR}`;
         const g = kit.plot(cv, { x: [0.4, 6.6], y: [-1.4, 1.4], pad: PAD });
         g.axes({ xTicks: ECHO.map((e) => [e.p, `p = ${e.p}`]), yTicks: [[-1, '−1'], [0, '0'], [1, '+1']] });
         g.hline(0, P.ink, { alpha: 0.4 });
         ECHO.forEach((e) => g.rect(e.p - 0.22, 0, e.p + 0.22, e.sign, e.sign < 0 ? P.violet : P.cyan, { alpha: 0.75 }));
       } else {
-        titleEl.textContent = L('预言 III：超视界阻尼 (1 + r²)⁻²，r = 15 时为 1/51076', 'Prediction III: the super-horizon damping (1 + r²)⁻², 1/51076 at r = 15');
+        titleEl.textContent = L('折叠度规因子在 r = 15 时为 1/51076', 'The folded metric factor is 1/51076 at r = 15');
         meta.textContent = 'MODEL';
         const g = kit.plot(cv, { x: [0.1, 30], y: [1e-6, 1.5], logX: true, logY: true, pad: PAD });
         g.axes({ xTicks: [0.1, 1, 3, 15].map((r) => [r, String(r)]), yTicks: [[1e-6, '10⁻⁶'], [1e-4, '10⁻⁴'], [1 / 100, '1/100'], [1 / 4, '1/4'], [1, '1']] });
