@@ -921,6 +921,26 @@ For $m=3$ the magnitudes in increasing order are $1/5,4/5,1$. After rescaling an
 
 For $m=4$, the Chebyshev combination is $(y+1)(24y^2-8y-4)/3$. The two interior magnitudes are $r_2=(2\sqrt7-1)/7$ and $r_3=(2\sqrt7+1)/7$. The full list can be written $(-1,-r_2,-r_2,1/7,1/7,1/7,r_3,r_3)$. The largest absolute opposite sum is $r_2-1/7$, since $r_2>3/5$ and $4/5<r_3<1$. The root coefficient has $7|e_7|^{1/7}=24^{3/7}$ from the formula for $|c|$. This gives $\mathcal B_8=(\sqrt7-1)/24^{3/7}$.
 
+#### Extremizing widths and readings {#ou-native-paired-width-extremizing-readings}
+
+Fix a design $V$ and write $h=\eta^{1/(k-1)}$, $L=(C(V)/2^k)^{1/(k-1)}$. Suppose a sequence of zero-compatible lists attains the leading radius, so $d_{\rm rec}(\tau)/h\to L\mathcal B_k$. Then $\tau/h$ approaches the two reflected Chebyshev extremizers scaled to $|e_{k-1}|=L^{k-1}$. The true paired readings have magnitudes $\eta(1+o(1))$ at every node and have alternating signs in increasing node order for sufficiently small $\eta$.
+
+Indeed, the two-far-root argument forces $\tau/h$ to stay bounded. Each limit has lower odd coefficients zero and $|e_{k-1}|\le L^{k-1}$. Since its distance is $L\mathcal B_k>0$, homogeneity forces equality in this coefficient bound. The equality classification then determines every limit, giving the stated approach to the two extremizers.
+
+Write $\gamma_i=[v_i^m\prod_{j\ne i}(v_i-v_j)]^{-1}$ and $\alpha_i=2^k v_i^m A_R(v_i)/\eta$. The zero-compatible constraints give $|\alpha_i|\le D_R(v_i)\le1$ and interpolation gives $2^k e_{k-1}(\tau)/\eta=\sum_i\gamma_i\alpha_i$. Its absolute value tends to $C(V)=\sum_i|\gamma_i|$. For $s=\operatorname{sgn}(e_{k-1}(\tau))$, the deficit is $\sum_i|\gamma_i|(1-s\,\operatorname{sgn}(\gamma_i)\alpha_i)$, a sum of nonnegative terms that tends to zero. Thus each $\alpha_i=s\,\operatorname{sgn}(\gamma_i)+o(1)$. As $D_R(v_i)\to1$, the response formula gives $F_R(\sqrt{v_i})/\eta=-s\,\operatorname{sgn}(\gamma_i)+o(1)$. The signs of the interpolation factors alternate.
+
+#### Logarithmic distance between physical widths {#ou-native-paired-log-width-distance}
+
+In physical coordinates use the bottleneck distance in $\log r$ to reciprocal width lists. Ordered matching gives
+
+$$
+d_{\log}(R)=\tfrac12\max_i|\log r_i+\log r_{k+1-i}| .
+$$
+
+A closest list in the same width band has entries $\sqrt{r_i/r_{k+1-i}}$. The logarithm is increasing, reciprocity acts as negation, and the attaining logarithms are the half-differences of the ordered logarithms.
+
+For fixed $V$ the sharp leading radius in this metric is $2L\mathcal B_k$. Indeed, $\log r_i=2\operatorname{artanh}\tau_i$ and the mean value theorem give $d_{\log}\le 2d_{\rm rec}/(1-\tau_0^2)$. Any sequence with $d_{\log}/h$ bounded away from zero therefore lies in the concentration regime $\max_i|\tau_i|=O(h)$, where $d_{\log}=2d_{\rm rec}+O(h^3)$. This gives the upper constant, and the concentrating lower construction attains it. For deterministic adaptive designs the universal lower construction also has $\max_i|\tau_i|=O(h)$ and the fixed alternating design attains the upper bound. Thus the optimal adaptive constant in logarithmic distance is twice the optimal one in Cayley distance.
+
 #### The optimal constant as the number of widths grows {#ou-native-large-even-width-design}
 
 Put $N=2m-1$ and let $\rho$ be the unique solution of $\tan\rho=\rho$ in $(\pi,3\pi/2)$. The geometric factor and the optimal leading constant $K_m=\mathcal B_{2m}(2^{2m}M_m)^{-1/N}$ satisfy
@@ -964,3 +984,5 @@ For the upper bound, use the $m$ optimal fixed alternating amplitudes and accept
 For the lower bound, use the uniform all-zero-transcript construction at budget $2\eta$. For every $\varepsilon>0$ and sufficiently small $\eta$, it gives one $\tau^\eta$ with $|F_{\tau^\eta}(\sqrt v)|\le2\eta$ simultaneously for all $v$, and $d_{\rm rec}(\tau^\eta)\ge(K_m-\varepsilon)(2\eta)^{1/(2m-1)}$. Take any null list and give it the fixed error function $F_{\tau^\eta}(\sqrt v)/2$. Give the alternative the opposite error function. Both budgets are valid and yield identical responses at every permitted amplitude. For each random seed the query sequence and decision agree, including repeated queries and early stopping. The two error probabilities sum to one, so both cannot be at most $\beta$. This proves the matching lower limit.
 
 The midpoint construction uses prechosen error functions. The upper bound only needs the magnitude bound per reading. The same limit therefore holds if an error is allowed to depend on the previous queries and answers.
+
+For separation measured in [logarithmic distance](#ou-native-paired-log-width-distance), the sharp constant is $2^{1+1/(2m-1)}K_m$. The acceptance rule uses the fixed-design logarithmic radius at budget $2\eta$. In the indistinguishability construction the alternatives have $\max_i|\tau_i|=O(\eta^{1/(2m-1)})$, so their logarithmic distance is twice their Cayley distance to leading order.
