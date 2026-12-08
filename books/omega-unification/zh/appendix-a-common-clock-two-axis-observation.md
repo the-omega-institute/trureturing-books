@@ -211,6 +211,61 @@ D_p/L\lesssim_{p,\kappa}\lambda^\alpha
 $$
 由上文最优界，只需考虑 $3S\le H\le A_p S\log(S+2)$。此范围内，Haar 界给出每阶段 $\log h_i\le2S$。达到最多移位数后，每阶段将 $h_i$ 至少乘以 $\theta^{-1/(2p)}$。当 $h_0$ 超过前述固定阈值时，始终有 $h_i\ge1$，故最多有 $\lceil4p\rceil$ 个达到移位上限的阶段。对前 $\max(0,K-\lceil4p\rceil-1)$ 个阶段应用未达上限的递推，得 $\log h_0\le C_p+C_p S b^{-K}$。由 $j_{K+1}\le2K+1$ 与 $\delta_{j+1}\ge c_1\theta\delta_j$，停止界可写为 $\log(1/r)\le S+2K(S+\log(1/c_1))+C$。前述球冠界还给出 $\log(1/r)\ge\alpha H-(p-1)S/(p+2)-C_p$。两者推出 $b^{-K}\lesssim_{p,\kappa}\exp(-\kappa H/S)$。利用 $a\lesssim_p(\lambda h_0)^\alpha$ 即得结论。当 $H/S\to\infty$ 时，相对纯球冠尺度的乘性损失至多为 $\theta^{-o(1)}$。固定密度上下界仅改变常数。
 
+## 中间误差尺度的周期观察
+
+原始两个控制允许构造振幅超过连续界与单球冠下界的观察。例如 $p=2$ 且 $\lambda=\varepsilon/L\asymp\theta^3$ 时，下述构造给出 $D_2\gtrsim L\theta^{10/7}$。此前单球冠和连续下界的幂次分别为 $3/2$ 和 $8/5$。
+
+### 以旋转步长为周期的脉冲
+
+在 $e_1$ 附近取关于 $e_2$ 的高度和经度，
+$$
+(x,y,z)=\bigl(\sqrt{1-y^2}\cos\phi,\ y,\ \sqrt{1-y^2}\sin\phi\bigr).
+$$
+归一化面积为 $dy\,d\phi/(4\pi)$。绕 $e_2$ 旋转保持 $y$ 并将 $\phi$ 平移 $\pm\theta$。绕 $e_1$ 的单位速度场 $X_1$ 满足 $X_1y=-z$、$X_1\phi=xy/(1-y^2)$。
+
+记 $T(t)=(1-|t|)_+$、$H_\phi(\phi)=T(\operatorname{dist}(\phi,\theta\mathbb Z)/a)$。在 $\theta\le R\ll1$、$R^3\le a\le R^2$ 且 $a\le\theta/8$ 时，取
+$$
+f(y,\phi)=c_0 L a\,T(y/R^2)T(\phi/R)H_\phi(\phi).
+$$
+在图册外延拓为零，振幅为 $c_0La$。最小的截断尺度是 $a$，故由图册和测地距离与弦距的比较，Lipschitz 常数至多为 $C c_0L$。取小 $c_0$ 满足 $L$ 的预算。数出 $|\phi|\le R$ 内的脉冲区间，得到支撑面积至多为 $C aR^3/\theta$。绕 $e_2$ 旋转严格保持 $H_\phi$，其包络改变量至多为 $\theta/R$。在 $|\phi|\le R+\theta$ 上计数，差值支撑也满足同一面积界。
+
+对第一控制，在导数支撑上有 $|X_1y|\lesssim R$ 和 $|X_1\phi|\lesssim R^2$，故
+$$
+|X_1f|\lesssim La(R/R^2+R^2/R+R^2/a)\lesssim La/R.
+$$
+沿保持面积的流积分得 $\|f\circ s_1-f\|_p\le\theta\|X_1 f\|_p$。因此两个偏差至多为 $C_p L\theta^{1-1/p}a^{1+1/p}R^{3/p-1}$。当 $R\ge16\theta$ 时，这个见证的第二偏差达到同阶。取 $|y|\le R^2/2$，在正向旋转前取 $R/4\le\phi\le R/2-\theta$ 内半径为 $a/2$ 的脉冲区间。包络恰好变化 $\theta/R$，其余因子至少为一半。
+
+对 $1<p<3$ 取 $R=\sqrt a$。若 $\lambda\asymp\theta^s$ 且 $3(p+1)/(2p)<s<2+4/p$，令 $a$ 为 $(\lambda\theta^{-1+1/p})^{2p/(p+5)}$ 的充分小常数倍。此时 $\theta^2\ll a\ll\theta$，两项偏差均满足预算。在这个区间，幂次 $2p(s-1+1/p)/(p+5)$ 严格小于 $ps/(p+2)$ 和 $2p(s-1)/(p+3)$。在 $p=3$ 且 $2<s<10/3$ 固定时，同一构造也改善包含对数因子的临界连续下界。对 $p>3$ 取 $R=a^{1/3}$，偏差至多为 $C_pL\theta^{1-1/p}a^{(2p+6)/(3p)}$。
+
+### 在高度和经度同时放置脉冲
+
+当 $\theta^3\le a\le\theta^2/8$ 时，再将 $f$ 乘以 $H_y(y)=T(\operatorname{dist}(y,\theta^2\mathbb Z)/a)$，取 $\theta\le R\le a^{1/3}$。Lipschitz 界和振幅保持同阶。数出两族脉冲，得到支撑面积至多为 $C a^2R^3/\theta^3$。绕 $e_2$ 旋转仍只改变经度包络。
+
+记绕 $e_1$ 旋转后的坐标为 $(y',\phi')$。在支撑及其旋转逆像的并集上，从任一属于支撑的端点出发，$(y,z)$ 平面内的短旋转轨道留在 $|y|\lesssim R^2$、$|\phi|\lesssim R$ 内。故 $|\phi'-\phi|\lesssim\theta R^2\le a\theta/R$。至少一个端点具有非零经度脉冲，因而 $\phi$ 与某个 $k\theta$ 相距至多 $Ca$。利用 $y'-y=(\cos\theta-1)y-\sin\theta\,z$ 和 $z=\phi+O(R^3)$，得到
+$$
+|y'-y+k\theta^2|
+\lesssim\theta a+\theta R^3+\theta^2R^2+\theta^3R
+\lesssim a\theta/R.
+$$
+$H_y$ 的周期性抵消整数倍的 $\theta^2$，高度脉冲变化至多为 $C\theta$。两个脉冲因子的变化均为 $O(\theta/R)$。由 $|y'-y|\lesssim\theta R$，包络也满足同一变化界。对差值支撑的并集积分，两个偏差范数均至多为 $C_p L\theta^{1-3/p}a^{1+2/p}R^{3/p-1}$。
+
+对 $3<p<6$ 取 $R=a^{1/3}$ 和 $a\asymp\theta^t$，其中 $\max(2,9/(9-p))<t<3$。在 $\lambda\asymp\theta^s$ 且 $s=1-3/p+(2p+9)t/(3p)$ 时，调整 $a$ 的常数即保证两项预算。此时 $D_p\gtrsim L\theta^t$，且 $t<ps/(p+2)$、$t<s-1$。例如 $p=4$、$t=5/2$ 时，在 $\lambda\asymp\theta^{91/24}$ 下得到至少为 $L\theta^{5/2}$ 量级的振幅。
+
+这些见证使用共用全部四个逐点时钟历程的两种切向返回。在黎曼猜想输入下，充分大的 $T$ 给出有一致正下界和上界的密度，因此结果推广到六素数保留零点配对制备。对见证与其对跖副本取最大值，得到同阶的偶见证，并抵消绝对配对幂中的首阶奇密度修正。
+
+### 切向秩退化平面之外的球冠估计
+
+设离球面均值的最大绝对偏差在满足 $|(e_1\times e_2)\cdot x_0|\ge\kappa>0$ 的点 $x_0$ 取得，其中 $\kappa$ 固定。记 $a=\|f-\int f\|_\infty/L$。互不相交移位的估计在此可加强为
+$$
+a\min(a,\theta)^{2/p}
+\le C_{\kappa,p}\lambda\theta^{-(p-1)^2/p^2}B,
+$$
+其中 $B$ 是总体字覆盖因子。特别地，$p=2$ 且 $\lambda\asymp\theta^3$ 时有 $a\lesssim_\kappa\theta^{11/8}$。
+
+映射 $(s,t)\mapsto R_2(t)R_1(s)x_0$ 在原点附近一个充分小的固定矩形上为双 Lipschitz。在原点，其微分的面积行列式绝对值至少为 $\kappa$。投影到 $x_0$ 的切平面保持原点处的微分，并在该矩形上使微分变化一致小。沿参数线段积分即得分离下界。在此网格中，绕第一根轴取 $n_1\asymp\theta^{-(p-1)/p}$ 步，绕第二根轴取 $n_2\asymp\theta^{-1}$ 步。中心的间距至少为 $c_\kappa\theta$，故半径为 $r=c'_\kappa\min(a,\theta)$ 的球冠在所有中间移位并集中互不相交。记起始限制范数除以 $L$ 为 $G_0\asymp_{\kappa,p}ar^{2/p}$。
+
+若 $G_0$ 超过 $\lambda\theta^{-(p-1)^2/p^2}$ 的一个充分大常数倍，则第一阶段每份的损失 $\lambda n_1^{1-1/p}$ 至多为继承范数的一半。第一并集的范数至少为 $\theta^{-(p-1)/p^2}G_0$ 的固定倍数，并超过第二阶段每份损失 $\lambda n_2^{1-1/p}$ 的两倍。最终并集因而放大 $n_1^{1/p}n_2^{1/p}$ 量级的因子。将总体范数界 $C(\lambda/\theta)B$ 除以此因子即得所述估计。$G_0$ 较小时由 $B\ge1$ 直接得到该界。
+
 ## 保留零点制备与有限配对读数
 
 将单位切向球按八个等高带和八个等方位扇区划分，每区归一化面积为 $1/64$。给区块编号，使地址取补对应对跖反射。用六素数保留零点律选区，并在选中区内独立均匀取方向。中性与主动设置共用同一初始方向进行配对读数。这项条件输入制备属于观察模型。[静态六素数地址律](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)

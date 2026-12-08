@@ -211,6 +211,61 @@ D_p/L\lesssim_{p,\kappa}\lambda^\alpha
 $$
 It suffices to consider $3S\le H\le A_p S\log(S+2)$ by the preceding sharp bound. In this range the Haar estimate gives $\log h_i\le2S$ for every stage. Once the number of copies reaches its maximum, each step increases $h_i$ by at least $\theta^{-1/(2p)}$ and $h_i\ge1$ under the large-$h_0$ hypothesis. Thus at most $\lceil4p\rceil$ saturated stages can occur. Applying the unsaturated recurrence to the first $\max(0,K-\lceil4p\rceil-1)$ stages gives $\log h_0\le C_p+C_p S b^{-K}$. The stopping inequality in its explicit form is $\log(1/r)\le S+2K(S+\log(1/c_1))+C$, from $j_{K+1}\le2K+1$ and $\delta_{j+1}\ge c_1\theta\delta_j$. The preceding cap estimate also gives $\log(1/r)\ge\alpha H-(p-1)S/(p+2)-C_p$. These bounds imply $b^{-K}\lesssim_{p,\kappa}\exp(-\kappa H/S)$. Using $a\lesssim_p(\lambda h_0)^\alpha$ proves the claim. As $H/S\to\infty$, the multiplicative loss relative to the pure cap scale is at most $\theta^{-o(1)}$. Fixed upper and lower density bounds transfer the estimate with altered constants.
 
+## Periodic observations at intermediate error scales
+
+The two original controls admit observations whose oscillation exceeds both the continuum and the isolated-cap lower scales. For example, when $p=2$ and $\lambda=\varepsilon/L\asymp\theta^3$, the following construction gives $D_2\gtrsim L\theta^{10/7}$. The respective powers for the preceding isolated-cap and continuum lower bounds are $3/2$ and $8/5$.
+
+### Pulses at the rotation spacing
+
+Near $e_1$ use height and longitude about $e_2$,
+$$
+(x,y,z)=\bigl(\sqrt{1-y^2}\cos\phi,\ y,\ \sqrt{1-y^2}\sin\phi\bigr).
+$$
+The normalized area is $dy\,d\phi/(4\pi)$. Rotation about $e_2$ fixes $y$ and translates $\phi$ by $\pm\theta$. The unit-speed field $X_1$ for rotation about $e_1$ satisfies $X_1y=-z$ and $X_1\phi=xy/(1-y^2)$.
+
+Write $T(t)=(1-|t|)_+$ and $H_\phi(\phi)=T(\operatorname{dist}(\phi,\theta\mathbb Z)/a)$. For $\theta\le R\ll1$, $R^3\le a\le R^2$ and $a\le\theta/8$, take
+$$
+f(y,\phi)=c_0 L a\,T(y/R^2)T(\phi/R)H_\phi(\phi).
+$$
+Extend $f$ by zero outside the chart. Its oscillation is $c_0La$. The smallest cutoff scale is $a$, and the chart and geodesic-to-chord comparisons bound its Lipschitz constant by $C c_0L$. Fix $c_0$ small enough for the budget $L$. The support area is at most $C aR^3/\theta$ by counting the pulse intervals in $|\phi|\le R$. Rotation about $e_2$ preserves $H_\phi$ exactly and changes its envelope by at most $\theta/R$. The difference support has the same area bound, using $|\phi|\le R+\theta$.
+
+For the first control, on the derivative support $|X_1y|\lesssim R$ and $|X_1\phi|\lesssim R^2$. The derivative bound is
+$$
+|X_1f|\lesssim La(R/R^2+R^2/R+R^2/a)\lesssim La/R.
+$$
+Integration along the area-preserving flow gives $\|f\circ s_1-f\|_p\le\theta\|X_1 f\|_p$. Thus both discrepancies are at most $C_p L\theta^{1-1/p}a^{1+1/p}R^{3/p-1}$. For $R\ge16\theta$, the second discrepancy has this order on the witness itself. Take $|y|\le R^2/2$ and pulse intervals of radius $a/2$ in $R/4\le\phi\le R/2-\theta$ before the positive step. The envelope changes there by exactly $\theta/R$, and the remaining factors are at least one half.
+
+For $1<p<3$, take $R=\sqrt a$. If $\lambda\asymp\theta^s$ with $3(p+1)/(2p)<s<2+4/p$, choose $a$ to be a sufficiently small constant times $(\lambda\theta^{-1+1/p})^{2p/(p+5)}$. Then $\theta^2\ll a\ll\theta$ and both discrepancy budgets hold. The exponent $2p(s-1+1/p)/(p+5)$ is strictly below both $ps/(p+2)$ and $2p(s-1)/(p+3)$ in this interval. For $p=3$, the same choice improves the critical continuum lower scale at fixed $2<s<10/3$, even with its logarithmic factor. For $p>3$, taking $R=a^{1/3}$ instead gives discrepancy at most $C_pL\theta^{1-1/p}a^{(2p+6)/(3p)}$.
+
+### Pulses in both height and longitude
+
+For $\theta^3\le a\le\theta^2/8$, also multiply $f$ by $H_y(y)=T(\operatorname{dist}(y,\theta^2\mathbb Z)/a)$. Take $\theta\le R\le a^{1/3}$. The Lipschitz and amplitude conclusions persist, and the support area is now at most $C a^2R^3/\theta^3$ by counting both pulse families. Rotation about $e_2$ still changes only the longitude envelope.
+
+Let $(y',\phi')$ be the coordinates after rotation about $e_1$. On the union of the support and its rotated pullback, the short trajectory stays in $|y|\lesssim R^2$, $|\phi|\lesssim R$. This follows by starting at whichever endpoint is in support and applying the plane rotation in $(y,z)$. Hence $|\phi'-\phi|\lesssim\theta R^2\le a\theta/R$, and $\phi$ is within $Ca$ of some $k\theta$ since a longitude pulse is active at one endpoint. The identity $y'-y=(\cos\theta-1)y-\sin\theta\,z$, with $z=\phi+O(R^3)$, gives
+$$
+|y'-y+k\theta^2|
+\lesssim\theta a+\theta R^3+\theta^2R^2+\theta^3R
+\lesssim a\theta/R.
+$$
+Periodicity of $H_y$ cancels the integer multiple of $\theta^2$. Both pulse changes are therefore $O(\theta/R)$. The envelope changes obey the same bound since $|y'-y|\lesssim\theta R$. Thus both discrepancy norms are at most $C_p L\theta^{1-3/p}a^{1+2/p}R^{3/p-1}$, by integrating over the support unions.
+
+For $3<p<6$ use $R=a^{1/3}$ and $a\asymp\theta^t$ with $\max(2,9/(9-p))<t<3$. At $\lambda\asymp\theta^s$ with $s=1-3/p+(2p+9)t/(3p)$, a constant adjustment of $a$ ensures the budgets. Then $D_p\gtrsim L\theta^t$, and $t<ps/(p+2)$ and $t<s-1$. For instance, at $p=4$, $t=5/2$ this gives oscillation at least of order $L\theta^{5/2}$ at $\lambda\asymp\theta^{91/24}$.
+
+The witnesses use the two tangent returns with all four pointwise clock histories held equal. Their bounds extend to the paired six-prime retained-zero preparation, since the RH input gives uniformly bounded positive density for large $T$. Taking the maximum with the antipodal copy yields even witnesses with the same orders and cancels the leading odd density correction in the absolute paired power.
+
+### A cap estimate away from the rank-defect plane
+
+Suppose the maximum absolute deviation from the sphere mean occurs at $x_0$ with $|(e_1\times e_2)\cdot x_0|\ge\kappa>0$ fixed, and let $a=\|f-\int f\|_\infty/L$. The disjoint-shift estimate improves here to
+$$
+a\min(a,\theta)^{2/p}
+\le C_{\kappa,p}\lambda\theta^{-(p-1)^2/p^2} B,
+$$
+where $B$ is the global word-covering factor. In particular, at $p=2$ and $\lambda\asymp\theta^3$, this gives $a\lesssim_\kappa\theta^{11/8}$.
+
+The map $(s,t)\mapsto R_2(t)R_1(s)x_0$ is bi-Lipschitz on a sufficiently small fixed rectangle at zero. Its derivative at zero has area determinant at least $\kappa$ in absolute value. Projecting to the tangent plane at $x_0$ keeps that derivative at zero and makes its variation uniformly small on the rectangle. Integration along parameter segments gives a uniform lower separation bound. In the resulting grid take $n_1\asymp\theta^{-(p-1)/p}$ steps about the first axis and $n_2\asymp\theta^{-1}$ about the second. The centers are separated by at least $c_\kappa\theta$, so all intermediate shifted unions of caps of radius $r=c'_\kappa\min(a,\theta)$ are disjoint. Write $G_0\asymp_{\kappa,p} ar^{2/p}$ for the initial restricted norm divided by $L$.
+
+If $G_0$ exceeds a sufficiently large constant times $\lambda\theta^{-(p-1)^2/p^2}$, the first per-copy loss $\lambda n_1^{1-1/p}$ leaves at least half its inherited norm. The first union then has norm at least a fixed multiple of $\theta^{-(p-1)/p^2}G_0$, which also exceeds twice the second per-copy loss $\lambda n_2^{1-1/p}$. Thus the final union amplifies by a factor of order $n_1^{1/p}n_2^{1/p}$. Dividing the global norm bound $C(\lambda/\theta)B$ by this factor gives the claimed estimate. The lower-$G_0$ case satisfies it directly since $B\ge1$.
+
 ## Retained-zero preparation and finite paired readouts
 
 Partition the unit tangent sphere into eight equal height bands and eight equal azimuth sectors, each of normalized area $1/64$. Label the cells so address complement is antipodal reflection. Use the six-prime retained-zero law to select a cell and sample an independent uniform direction within it. Paired readouts use the same direction for the neutral and active settings. This conditional direction preparation is part of the observation model. [Static six-prime address law](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)
