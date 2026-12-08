@@ -222,6 +222,30 @@ Uniform sphere measure is invariant under the $45^\circ$ rotation, so $\Delta=0$
 
 For any $\varepsilon>0$, Markov's inequality applied to $X_i^4$ gives $\Pr(\lvert X_i\rvert\ge\varepsilon)\le a/\varepsilon^4$. This is smaller than the second-moment bound above when $\varepsilon^2>da$. In three dimensions the axis law gives $a=1/3$, while the uniform sphere gives $a=1/5$. Choose a signed coordinate direction with probability $2/5$ and a normalized cube vertex with probability $3/5$, choosing uniformly within each group. The resulting law has $a=(2/5)(1/3)+(3/5)(1/9)=1/5$. It puts probability $2/15$ at $\lvert X_1\rvert=1$. Equal fourth moments can give different probabilities outside the belt.
 
+The sphere constraint gives a sharper answer than either Markov estimate. Write $y_i=X_i^2$ for the energy in coordinate $i$. The energies sum to one on every draw, so the number of coordinates that meet a threshold is constrained by the fourth moment.
+
+::: {.theorem #thm-spherical-fourth-tail title="Sharp spherical coordinate tail at a fixed fourth moment" lean="D5/S3/Topology/Measures/SphericalFourthTail.sharp_closed_tail"}
+Let $d\ge1$ and let $X$ have a probability law on the real unit sphere invariant under coordinate permutations. Fix $0<t\le1$ and $c=d\,\mathbb E X_i^4$. The possible values of $c$ are $[1/d,1]$. At a given $c$ in this interval the largest closed tail probability $\Pr(X_i^2\ge t)$ is $F(c)/d$.
+
+Set $K=\min(d,\lfloor 1/t\rfloor)$ and $U=(1-(K-1)t)^2+(K-1)t^2$. If $t>1/d$, set
+$$
+L_j=jt^2+\frac{(1-jt)^2}{d-j}\qquad(0\le j\le K).
+$$
+For each $j<K$, on $[L_j,L_{j+1}]$, interpolate linearly from $F(L_j)=j$ to $F(L_{j+1})=j+1$. Set $m=L_K$. If $t\le1/d$, take $m=1/d$ and omit those increasing segments. In both cases,
+$$
+F(c)=
+\begin{cases}
+K, & m\le c\le U,\\
+1+\dfrac{1-c}{2t-Kt^2}, & U\le c\le 1.
+\end{cases}
+$$
+The formulas agree at shared endpoints. A mixture of at most two finite signed-permutation orbit laws attains each maximum.
+:::
+
+Let $k$ be the number of coordinates with $y_i\ge t$ on one draw, and let $q=\sum_i y_i^2$. Permutation invariance gives $\mathbb E k=d\,\Pr(X_i^2\ge t)$ and $\mathbb E q=c$. For a fixed $k\ge1$, subtract $t$ from each counted coordinate and concentrate the remaining mass in one coordinate to get the largest $q$. When $t>1/d$, set each counted coordinate to $t$ and split the remaining mass equally to get the smallest $q=L_k$. These endpoints give piecewise affine bounds on the count. Take the square roots of the adjoining extremal profiles, average over signed permutations, and mix at weights that yield the prescribed $c$.
+
+For $d=3$, $a=1/5$ and $t=1/2$, we have $c=3/5$. Give weight $4/5$ to the orbit with squared coordinates $(1/2,1/2,0)$ and weight $1/5$ to the axis orbit. The first has two coordinates at the closed threshold and the second has one. The resulting tail is $(\frac45\cdot2+\frac15\cdot1)/3=3/5$. The second- and fourth-moment Markov bounds give $2/3$ and $4/5$, respectively.
+
 Separately from uniform sphere measure and random-circuit gradient laws, when a nonnegative summable sequence $\lambda_j \ge 0$ obeys a finite trace identity $\sum_{j=0}^\infty \lambda_j = \frac{R W}{\pi}$, the frozen theorem in `FiniteRankConcentrationModeBound` provides a **sufficient counting upper bound** on the number of modes above any threshold $\tau > 0$. (Keep its scope exact: summability is a sufficient condition for the upper bound $RW/(\pi\tau)$, not a necessary condition even for finite superlevel sets — for instance, the non-summable harmonic sequence $\lambda_j = 1/(j+1)$ also has finitely many terms above each $\tau > 0$ — and a finite trace budget neither prevents zero gradients nor provides an escape from barren plateaus, as finite-dimensional density matrices already have unit trace.)
 
 ::: {.corollary #cor-finite-trace-mode-budget title="Finiteness and Cardinality Bound for Super-Threshold Concentration Modes" lean="D5/S3/Observer/Tomography/FiniteRankConcentrationModeBound.finite_rank_concentration_mode_bound"}
