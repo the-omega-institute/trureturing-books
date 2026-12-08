@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2f4e7669414a92e73d929d617cc4264a4c0d3994",
-  "pinned_at": "2026-12-08T05:08:44Z",
+  "commit": "eac602012043b3147777039e52b0963c6c76fb87",
+  "pinned_at": "2026-12-08T05:51:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20599,8 +20599,8 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.cyclic_exact_fixed_law_diameter",
       "kind": "theorem",
-      "statement_id": "sha256:f87c2e53658dd881a017907091762ab64a6cb7a409623c0d44336c3e8b2c9106",
-      "line": 943,
+      "statement_id": "sha256:d27536c2ab2852a6cc5f6828211769df4f757320ef4ece717568aaced9894510",
+      "line": 921,
       "signature": "theorem cyclic_exact_fixed_law_diameter (reverse : Bool) (laws : StdSimplex ℝ (Fin 4) × StdSimplex ℝ (Fin 4) × StdSimplex ℝ (Fin 4)) (feasible : ∃ a, HasMarginals laws.1.weights laws.2.1.weights a ∧ ∀ k, xorWeight a k = laws.2.2.weights k) : let diameter",
       "axioms": [
         "Classical.choice",
@@ -20612,7 +20612,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.cyclic_exact_readout_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:f87c2e53658dd881a017907091762ab64a6cb7a409623c0d44336c3e8b2c9106",
+      "statement_id": "sha256:d27536c2ab2852a6cc5f6828211769df4f757320ef4ece717568aaced9894510",
       "line": 587,
       "signature": "theorem cyclic_exact_readout_sharp (reverse : Bool) (η : ℝ) (hη : 0 ≤ η) : let largest",
       "axioms": [
@@ -20625,7 +20625,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.fixed_readout_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:f87c2e53658dd881a017907091762ab64a6cb7a409623c0d44336c3e8b2c9106",
+      "statement_id": "sha256:d27536c2ab2852a6cc5f6828211769df4f757320ef4ece717568aaced9894510",
       "line": 281,
       "signature": "theorem fixed_readout_sharp (δ : ℝ) (hδ : 0 ≤ δ) : let largest",
       "axioms": [
@@ -20638,7 +20638,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.two_exact_readouts_obstruction",
       "kind": "theorem",
-      "statement_id": "sha256:f87c2e53658dd881a017907091762ab64a6cb7a409623c0d44336c3e8b2c9106",
+      "statement_id": "sha256:d27536c2ab2852a6cc5f6828211769df4f757320ef4ece717568aaced9894510",
       "line": 558,
       "signature": "theorem two_exact_readouts_obstruction (k l : Fin 6) (η : ℝ) (hη : 0 ≤ η) : let witnessDistance",
       "axioms": [
@@ -35875,6 +35875,97 @@
       "statement_id": "sha256:1396a851f817917ef47fd3aa1a4df96d02a7684c249c7649d0488dafd0fda888",
       "line": 486,
       "signature": "theorem decoded_round_iff_inverseCases (m12 m13 m23 τ κ : ℝ) : (∃ α β γ : ℝ, α ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ β ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ γ ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ (∀ r, let K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddInverse.positive_triangle_channel_iff": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddInverse",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddInverse.positive_triangle_channel_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3b24470654a1a65c62fa62938371114f67bdc64f3a173f207d0960689875f8f2",
+      "line": 155,
+      "signature": "theorem positive_triangle_channel_iff {r : ℕ} {m : PairData r} {i j k : Fin (2 * r + 1)} (h : Triangle m i j k) (τ κ : ℝ) : PairChannel m τ κ ↔ let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddInverse.sparse_channel_iff": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddInverse",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddInverse.sparse_channel_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3b24470654a1a65c62fa62938371114f67bdc64f3a173f207d0960689875f8f2",
+      "line": 362,
+      "signature": "theorem sparse_channel_iff {r : ℕ} {m : PairData r} {i j : Fin (2 * r + 1)} {a : ℝ} (hm : Sparse m i j a) (τ κ : ℝ) : PairChannel m τ κ ↔ SparseChannel r a τ κ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddInverse.syndrome_channel_iff": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddInverse",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddInverse.syndrome_channel_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3b24470654a1a65c62fa62938371114f67bdc64f3a173f207d0960689875f8f2",
+      "line": 469,
+      "signature": "theorem syndrome_channel_iff {r : ℕ} (hr : 1 ≤ r) (μ : Syndrome r → ℝ) (τ κ : ℝ) : (∃ θ, Angles θ ∧ μ = syndromeLaw (fun j => Real.cos (θ j)) ∧ ∀ ρ, decodedRound θ ρ = normalChannel τ κ ρ) ↔ CharacterIdentities μ ∧ ChannelCases (pairMoment μ) τ κ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddInverse.uniform_channel_iff": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddInverse",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddInverse.uniform_channel_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3b24470654a1a65c62fa62938371114f67bdc64f3a173f207d0960689875f8f2",
+      "line": 484,
+      "signature": "theorem uniform_channel_iff {r : ℕ} (hr : 1 ≤ r) (τ κ : ℝ) : (∃ θ, Angles θ ∧ (fun _ : Syndrome r => (2 : ℝ)⁻¹ ^ (2 * r)) = syndromeLaw (fun j => Real.cos (θ j)) ∧ ∀ ρ, decodedRound θ ρ = normalChannel τ κ ρ) ↔ SparseChannel r 0 τ κ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddRound.decoded_round_normal": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddRound",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddRound.decoded_round_normal",
+      "kind": "theorem",
+      "statement_id": "sha256:1ecb2cb6a881c6f84c153a72598a2a5ee8f105fb63a00d1bcd93e466d9b69834",
+      "line": 348,
+      "signature": "theorem decoded_round_normal {r : ℕ} (θ : Fin (2 * r + 1) → ℝ) : (∀ E : Representative r, (branch θ E)ᴴ * branch θ E = (syndromeWeight θ E : ℂ) • 1) ∧ ∀ ρ, decodedRound θ ρ = normalChannel (majority (fun j => Real.cos (θ j))) (-(tie r / 2) * ∏ j, Real.sin (θ j)) ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddSyndromeLaw.pair_moment_path": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddSyndromeLaw",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddSyndromeLaw.pair_moment_path",
+      "kind": "theorem",
+      "statement_id": "sha256:99c9985b705be335db337a05a348fed3f562798025d6fea259cf6de9c94d822a",
+      "line": 431,
+      "signature": "theorem pair_moment_path {r : ℕ} (μ : Syndrome r → ℝ) {i j : Fin (2 * r + 1)} (hij : i ≠ j) : pairMoment μ i j = ∑ s, μ s * pathSign s i j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddSyndromeLaw.perturbed_law_counterexample": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddSyndromeLaw",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddSyndromeLaw.perturbed_law_counterexample",
+      "kind": "theorem",
+      "statement_id": "sha256:99c9985b705be335db337a05a348fed3f562798025d6fea259cf6de9c94d822a",
+      "line": 500,
+      "signature": "theorem perturbed_law_counterexample (r : ℕ) (hr : 2 ≤ r) : (∀ s, 0 < perturbedLaw r s) ∧ (∑ s, perturbedLaw r s) = 1 ∧ (∀ i j, i ≠ j → pairMoment (perturbedLaw r) i j = 0) ∧ ¬ CharacterIdentities (perturbedLaw r)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
