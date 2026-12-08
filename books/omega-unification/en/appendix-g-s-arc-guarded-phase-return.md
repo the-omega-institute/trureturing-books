@@ -66,3 +66,25 @@ In transposed coordinates the total purifier is $A X'_1X'_2X'_3X_4 A^*$. Execute
 If the instrument supplies the marked spectral unitary $Z$ and its controlled action on the three rank-one purifier subspaces, use $I\otimes(I-P_j)+Z\otimes P_j$ in place of each scalar insertion. In each spectral fiber the compressed guard is $1/2$, so on the spectral register it is $(1/2)I$. The relative output is $Z$ and all intermediate operations commute with $Z\otimes I$. Hence crossed actual adjoints pass the same guards for a coherent spectral input. Choosing $Z=e^{i\log(p^r)\Gamma}$ with the calibrated geometric phase compensated preserves the height-normalized RH Landau readout.
 
 The four letters fit at the original laboratory duration in the product-clock model. At $c=a$ their length cost is $4a\pi/3$, giving common proper-time duration $\sqrt{P^2-(4a\pi/3)^2}$ when scheduled at speed proportional to the original proper-time density. In the same-register composition one may place the four letters after the common actual retrace to the registered lift $1$. The splice adds an identical clock segment to both arms. This use of the native port requires the controlled purifier and the coherent spectral reference. [Proof and interval replay](https://github.com/the-omega-institute/trureturing-experiments/tree/2f3d2b804e1edbda521832e38e263be01294f0e8/experiments/ch39-omega-research)
+
+## The same carrier at the original total duration {#ou-s-arc-four-step-same-carrier}
+
+**MODEL / ARGUED.** Let the two forward lifts share a new parametrization and use one Berger clock with $b/a=\sqrt3$. Keep the original total laboratory duration $T_0=3\pi a$. Write $L$ for the common forward length. The signed endpoint condition fixes the flux
+
+$$
+\frac2\pi\left(\lambda+\int_0^1\sqrt{\lambda^2+\frac{3+u^2}{4(1+u^2)^2}}\,du\right)=\frac{\sqrt3}{2}.
+$$
+
+At $\lambda=27/50$, rounding down the four right-endpoint values of the decreasing integrand to hundredths gives a sum of $342/100$. The flux is strictly increasing, and $27/50+342/400>\sqrt3\pi/4$. Hence $\lambda<27/50$. The forward speed formula and Cauchy–Schwarz give $(L/a)^2\le\pi^2[3/(4\sqrt2)+\lambda^2/2]<(13/5)^2$.
+
+The starting and terminal Hopf base points are antipodal. The relative quaternion of the common signed endpoint is therefore a pure imaginary unit perpendicular to $i$. A common horizontal return uses the quaternion arc of angle $\pi/2$, giving length $a\pi/2$. Its terminal left action is the inverse of the common forward terminal left action and restores the original auxiliary frame. Both arms receive the same charge contribution from this segment.
+
+For the address-7 first step put $X=(\pi/3)n$, where $n$ is the corresponding unit body diagonal, and set $\delta=\operatorname{sgn}(n\cdot i)/3$. Join the registered endpoints by the curve $q(u)=e^{(u-1)\delta i}e^{uX}e^{-(u-1)\delta i}$, $0\le u\le1$. Removing the marked-axis conjugation from its body velocity gives $X+\delta(\operatorname{Ad}_{e^{-uX}}i-i)$. The added vector is perpendicular to $X$, has $i$-component $B(u)=\tfrac23(\cos(2\pi u/3)-1)$ before multiplication by $\delta$, and has squared norm $-2B(u)$ before that multiplication. The squared Berger speed divided by $a^2$ is
+
+$$
+\frac{5(\pi/3)^2}{3}+B(u)\left(\frac{4|X\cdot i|}{3}-\frac29+\frac{2B(u)}9\right).
+$$
+
+Use $B\in[-1,0]$ and $\pi>157/50$ to bound the bracket below by $7/20$ and the mean of $-B$ below by $29/75$. The length $\ell_7$ satisfies $(\ell_7/a)^2\le 5(\pi/3)^2/3-(7/20)(29/75)<(131/100)^2$. Lift the registered path to the full endpoint operator via a continuous stabilizer factor of the initial state. The two actual forward and reverse pairs then have total length $4\ell_7$. Both branches use these same paths with the four-step purifier controls.
+
+The entire path length on either arm satisfies $(L+a\pi/2+4\ell_7)/a<13/5+11/7+4(131/100)<3\pi$. A common constant Berger speed over $T_0$ is strictly subluminal. The two forward lifts share the conversion from planar arclength to Berger arclength, and all later segments are common, so the two proper-time histories agree exactly. The phase readout and endpoint guards persist under this retiming. The construction uses retimed forward histories, a common horizontal return, one marked Berger clock and coherent access to the continuous gate path and its purifier. The separate two-labeled-clock obstruction concerns the forward histories before this retiming.
