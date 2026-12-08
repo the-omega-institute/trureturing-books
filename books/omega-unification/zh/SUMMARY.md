@@ -133,6 +133,7 @@
     - [闭合门误差的旋转代价](appendix-g-closed-gate-errors.md)
       - [标架与双侧旋子的旋转代价](appendix-g-frame-and-spinor-rotation-costs.md)
       - [已校准路径的余弦噪声与辨别](appendix-g-calibrated-path-noise.md)
+        - [平衡路径的复位计时与原生读数](appendix-g-actual-balanced-reset-ratio.md)
     - [半转环面与霍普夫读数给出的固有时](appendix-g-timed-hopf-proper-time.md)
     - [原生门商的相容提升](appendix-a-native-quotient-sections.md)
   - [G.8 霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
