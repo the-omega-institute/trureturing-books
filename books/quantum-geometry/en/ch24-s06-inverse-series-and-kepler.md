@@ -251,3 +251,55 @@ Half the time is spent, yet less than one sixth of the distance is covered: the 
 ::: {.figure src="ch24-half-fall"}
 **Half the time gone, less than a sixth of the way fallen.** The ink curve is the cycloid solution of radial free fall: $t/t_{\mathrm{ff}}$ across, $r/r_0$ up. Three points mark $\frac14, \frac12, \frac34$ of the time, at heights $0.961$, $0.837$ and $0.597$; the cyan half-time point sits at $\frac{1 + \sin\theta^*}{2}$, and the bracket on the right is the $0.163$ fallen by then. Computed from the formulas of the example above; the free-fall model itself is a literature result, not formalized in this book.
 :::
+
+## From remaining radius to remaining time {#sec-radial-collision-time-bounds}
+
+Write $\rho=r/r_0$ and $\tau=1-t/t_{\mathrm{ff}}$. At release, $(\rho,\tau)=(1,1)$, and at collision both are zero. The same dimensionless cycloid describes the radial evolution in Slepian and Philcox's homologous-collapse model. Their angle is $\eta/2$. [Slepian and Philcox, eq. (2)](https://arxiv.org/abs/2103.09823v2)
+
+::: {.theorem #thm-radial-kepler-remaining-time title="Time remaining in the radial cycloid" lean="D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.cycloidal_remainingTime"}
+For the trajectory above, with $0\le\eta\le\pi$ and positive initial radius, $\rho\in[0,1]$ and
+$$
+\tau(\rho)=\frac2\pi\left(\arcsin\sqrt{\rho}-\sqrt{\rho(1-\rho)}\right).
+$$
+:::
+
+::: {.proof #pf-radial-kepler-remaining-time}
+Set $E=\pi-\eta$. The half-angle identities give $\sqrt{\rho}=\sin(E/2)$ and $\sqrt{\rho(1-\rho)}=\frac{\sin E}{2}$. Thus the right-hand side is $(E-\sin E)/\pi$, including both endpoints. The full proof is checked by the Lean kernel.
+:::
+
+The two terms in parentheses have equal leading terms in $\sqrt{\rho}$. Differentiation of their difference on the open interval gives $\sqrt{\rho}/\sqrt{1-\rho}$. Integration from zero and rescaling give the normalized profile
+$$
+F(\rho)=\frac{\tau(\rho)}{\rho^{3/2}}
+=\frac2\pi\int_0^1\frac{\sqrt v}{\sqrt{1-\rho v}}\,\mathrm dv,
+\qquad 0<\rho\le1 .
+$$
+At collision define $F(0)=4/(3\pi)$, its continuous extension. Put
+$$
+a_n=\frac{4}{\pi(2n+3)}\frac{\binom{2n}{n}}{4^n},
+\quad P_N(\rho)=\sum_{n<N}a_n\rho^n .
+$$
+
+::: {.theorem #thm-radial-kepler-sharp-remainder title="Sharp all-order remainder constants" lean="D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.normalizedProfile_hasSum D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.normalizedTail_spec D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.sharp_remainder_bounds D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.remainingTime_bounds"}
+On $[0,1]$, $F(\rho)=\sum_{n\ge0}a_n\rho^n$ absolutely. For every natural $N$, the quotient $(F(\rho)-P_N(\rho))/\rho^N$ extends continuously to zero and strictly increases on $[0,1]$, with endpoint values $a_N$ and $1-P_N(1)$. Consequently, for real $L,U$, the pair of inequalities
+$$
+ L\rho^N\le F(\rho)-P_N(\rho)\le U\rho^N
+ \quad(0\le\rho\le1)
+$$
+holds exactly when $L\le a_N$ and $U\ge1-P_N(1)$. In particular,
+$$
+\frac{4}{3\pi}\rho^{3/2}\le\tau(\rho)\le\rho^{3/2}.
+$$
+:::
+
+::: {.proof #pf-radial-kepler-sharp-remainder}
+Expanding the binomial kernel and integrating gives the positive coefficients $a_n$. The endpoint majorant $(1-v)^{-1/2}$ is integrable. In Lean, summability follows from the telescoping bound on the coefficients given by the central binomial recurrence. The normalized remainder is the shifted series $\sum_{j\ge0}a_{N+j}\rho^j$. Its positive linear coefficient gives strict increase, and its values at zero and one give the optimal constants. The time inequalities follow at $N=0$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.example #ex-radial-kepler-half-radius title="The remaining time at half radius"}
+At $\rho=1/2$, the remaining time fraction is $\tau=1/2-1/\pi$. Using one term of the normalized profile and the first-remainder constants gives
+$$
+a_0+\frac{a_1}{2}\le 2\sqrt2\,\tau\le a_0+\frac{1-a_0}{2},
+\qquad a_0=\frac4{3\pi},\quad a_1=\frac2{5\pi}.
+$$
+Both estimates refer to the same remaining time and hold by the sharp bounds at $N=1$.
+:::

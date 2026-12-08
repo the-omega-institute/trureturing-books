@@ -953,6 +953,71 @@
         "propext"
       ]
     },
+    "D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.cycloidal_remainingTime": {
+      "module": "D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision",
+      "name": "OmegaMath.ExponentialRadialCoordinates.RadialKeplerCollision.cycloidal_remainingTime",
+      "kind": "theorem",
+      "statement_id": "sha256:ec41d34b01d53672c692c95c6441de93c23168203719e1268396fee34fdb8a47",
+      "line": 47,
+      "signature": "theorem cycloidal_remainingTime {M η : ℝ} (hM : 0 < M) (hη : η ∈ Icc 0 π) : let ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.normalizedProfile_hasSum": {
+      "module": "D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision",
+      "name": "OmegaMath.ExponentialRadialCoordinates.RadialKeplerCollision.normalizedProfile_hasSum",
+      "kind": "theorem",
+      "statement_id": "sha256:ec41d34b01d53672c692c95c6441de93c23168203719e1268396fee34fdb8a47",
+      "line": 214,
+      "signature": "theorem normalizedProfile_hasSum {ρ : ℝ} (hρ : ρ ∈ Icc 0 1) : Summable (fun n : ℕ => ‖coefficient n * ρ ^ n‖) ∧ HasSum (fun n : ℕ => coefficient n * ρ ^ n) (normalizedProfile ρ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.normalizedTail_spec": {
+      "module": "D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision",
+      "name": "OmegaMath.ExponentialRadialCoordinates.RadialKeplerCollision.normalizedTail_spec",
+      "kind": "theorem",
+      "statement_id": "sha256:ec41d34b01d53672c692c95c6441de93c23168203719e1268396fee34fdb8a47",
+      "line": 245,
+      "signature": "theorem normalizedTail_spec (N : ℕ) : ContinuousOn (normalizedTail N) (Icc 0 1) ∧ StrictMonoOn (normalizedTail N) (Icc 0 1) ∧ normalizedTail N 0 = coefficient N ∧ normalizedTail N 1 = 1 - truncation N 1 ∧ ∀ ρ ∈ Ioc (0 : ℝ) 1, normalizedTail N ρ = (normalizedProfile ρ - truncation N ρ) / ρ ^ N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.remainingTime_bounds": {
+      "module": "D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision",
+      "name": "OmegaMath.ExponentialRadialCoordinates.RadialKeplerCollision.remainingTime_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:ec41d34b01d53672c692c95c6441de93c23168203719e1268396fee34fdb8a47",
+      "line": 295,
+      "signature": "theorem remainingTime_bounds {ρ : ℝ} (hρ : ρ ∈ Icc 0 1) : (4 / (3 * π)) * (ρ * sqrt ρ) ≤ remainingTime ρ ∧ remainingTime ρ ≤ ρ * sqrt ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.sharp_remainder_bounds": {
+      "module": "D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision",
+      "name": "OmegaMath.ExponentialRadialCoordinates.RadialKeplerCollision.sharp_remainder_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:ec41d34b01d53672c692c95c6441de93c23168203719e1268396fee34fdb8a47",
+      "line": 265,
+      "signature": "theorem sharp_remainder_bounds (N : ℕ) (L U : ℝ) : (∀ ρ ∈ Icc (0 : ℝ) 1, L * ρ ^ N ≤ normalizedProfile ρ - truncation N ρ ∧ normalizedProfile ρ - truncation N ρ ≤ U * ρ ^ N) ↔ L ≤ coefficient N ∧ 1 - truncation N 1 ≤ U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Asymptotics/AccumulatedSagittaPhases.accumulated_sagitta_bounds": {
       "module": "D5/S3/Analytic/Asymptotics/AccumulatedSagittaPhases",
       "name": "D5.S3.Analytic.Asymptotics.AccumulatedSagittaPhases.accumulated_sagitta_bounds",
