@@ -429,3 +429,64 @@ To see the lower bound, suppose $M\|r-1\|_\infty\to\lambda$. At either endpoint 
 For sufficiency, when $\lambda>3\Delta^2/128$ choose a smooth compactly supported positive profile strictly below the endpoint envelope with integral greater than $\Delta/4$. Use it as $w/M$ at both ends with a common amplitude varying from zero to one. A small interior correction restores the outer arclength because its derivative against a supported bump is positive. The correction is $O(M^{-2})$ since the speed-ratio perturbation is $O(M^{-1})$ on length $O(M^{-1})$. The fibre integral varies continuously across $\pi/2$, and the strict margin of the profile gives both fibre caps. The interval replay encloses the constant between $0.0094158$ and $0.0094287$.
 
 [Standard-speed interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/85479a491f54de25b9f67a4e56f9b0f2e44aa00b/experiments/ch39-omega-research/replay/s-arc-bounded-independent-clock-replay.py) · [Sharp-constant proof](https://github.com/the-omega-institute/trureturing-experiments/blob/7bc45b81ebe2dcd79028ad2292a24bd2f8df20b5/experiments/ch39-omega-research/replay/s-arc-sharp-speed-ratio-cap-proof.txt) · [Rational enclosure replay](https://github.com/the-omega-institute/trureturing-experiments/blob/7bc45b81ebe2dcd79028ad2292a24bd2f8df20b5/experiments/ch39-omega-research/replay/s-arc-sharp-speed-ratio-cap-replay.py)
+
+## Required spectral action for a coherent marked return
+
+Keep the returned two-arm comparison. Suppose the signed height $x$ enters arm $j$ through a Hamiltonian term $xA_j(t)$ with bounded Hermitian $A_j(t)$. The rest of the program and its reference are fixed across heights. Put $E=\sum_j\int\|A_j(t)\|\,dt$. The complete reference overlap $f(x)$ extends to an entire function. The interaction-picture series and norm evolution give $|f(x+iy)|\le e^{E|y|}$, and Duhamel differentiation gives $|f'(x)|\le E$ on the real axis.
+
+If the two complete outputs agree up to phase at every positive Riemann ordinate, write $f^\#(z)=\overline{f(\bar z)}$. The entire defect $1-ff^\#$ vanishes at each distinct ordinate. A nonzero entire function with this exponential bound has $O(T)$ zeros in the disk of radius $T$ by Jensen's formula. The critical-line input and Littlewood's bound give multiplicity $O(\log T/\log\log T)$ on $[T/2,T]$, while Riemann–von Mangoldt counts order $T\log T$ occurrences there. Hence the defect vanishes identically. The entire logarithm of $f$ has real part bounded in magnitude by $E|\operatorname{Im}z|$ since $f^{-1}=f^\#$. This real part is harmonic and affine by the disk estimates for its second derivatives. It vanishes on the real axis. Thus $f(x)=e^{i(b+dx)}$ with real $b,d$ and $|d|\le E$.
+
+For cutoff-dependent programs, fix a uniform budget $E<|D|$ for the desired tone $e^{iDx}$. The real interval integral of $f(x)e^{-iDx}$ has magnitude at most $2/(|D|-E)$ by shifting a rectangular contour into the decaying half-plane. Partial summation with the smooth zero density and Littlewood's counting remainder yields
+
+$$
+\left|\frac1{N(T)}\sum_{0<\gamma\le T} f(\gamma)e^{-iD\gamma}\right|
+=O\!\left(\frac{1+E+|D|}{\log\log T}+\frac1{T(|D|-E)}\right).
+$$
+
+Thus the limiting inferior mean squared error on the individual ordinates is at least one. When both outputs return exactly to the same ray at every sampled mark, the worst complex error tends to two. Each point of $[T/2,T]$ is within $O(1/\log\log T)$ of a sampled ordinate. The derivative bound then keeps $|f|$ uniformly close to one on that interval. The continuous relative phase $\arg f(x)-Dx$ winds through an odd multiple of $\pi$ because $|\partial_x\arg f|\le E/|f|$. A nearby exact-return sample gives the stated error.
+
+The exposure threshold $|D|$ is attained in the interaction model by opposing scalar phases of slopes $\pm D/2$. With arm duration $\tau$ and interaction norm bounded by $\Lambda$ this requires $2\Lambda\tau\ge|D|$. For $D=\log(p^r)$ this gives the action required for the individual prime-power phase in the marked unitary. The result assumes the same controls across heights. Its error criterion compares individual marked amplitudes. The height-normalized Landau aggregate allows arithmetic cancellation.
+
+### A finite-band coherent controller from Cayley copies
+
+Suppose the only height-dependent input on the positive band $[T/2,T]$ consists of $n$ identical Cayley copies $|\psi_\gamma\rangle=(|0\rangle+(2\gamma)^{-1}|1\rangle)/\sqrt{1+(2\gamma)^{-2}}$. This resource permits coherent approximation to the phase $e^{iD\gamma}$ and joint copy return at a fixed uniform tolerance. The sharp order of $n$ for fixed $D\ne0$ and fixed trace-distance tolerance below $1/2$ is $T^4$.
+
+For necessity, take actual positive ordinates near $3T/4$ and $3T/4+\pi/|D|$. Littlewood's bound under the critical-line input ensures the offsets from these two heights tend to zero. The ideal output of path input $|+\rangle$ is nearly orthogonal for the two marks. The Cayley angles are $\alpha(\gamma)=\arctan(1/(2\gamma))$ and $\alpha'=-2/(4\gamma^2+1)$. Thus the single-copy squared overlap $s^2$ has $1-s^2=O_D(T^{-4})$. A fixed operation cannot increase the input trace distance $\sqrt{1-s^{2n}}$. Triangle inequality against the two ideal control outputs therefore forces $n=\Omega_{D,\epsilon}(T^4)$.
+
+For sufficiency, use each copy's $X$ basis, whose sign mean is $m(\gamma)=4\gamma/(4\gamma^2+1)$. Clip the sample mean to the band range of $m$ and invert it to estimate $\gamma$. Since $|m'|\ge 1/(2T^2)$ on the band for $T\ge2$, the root mean square estimate error is at most $2T^2/\sqrt n$. Implement the resulting phase on the path-one component by a diagonal unitary in the copy $X$ basis, with its phase determined by the sign sum. A reversible sign-count register can be uncomputed after the rotation. The joint vector error from the ideal phase and untouched copies is at most $2|D|T^2/\sqrt n$, uniformly also for entangled path inputs. The estimator uses fixed controls across heights. It requires supply of the copies and the count-controlled phase operation.
+
+### The exact-return transition near the action threshold
+
+Let $E_T\le |D|$ and suppose the two outputs agree up to phase at each sampled ordinate through $T$. If $T(|D|-E_T)\to c\in[0,\infty)$, the optimal worst complex error tends to $2\sin(\min(c,2\pi)/4)$.
+
+For the defect $g_T=1-f_T f_T^\#$, every disk of radius $T$ centered on $[0,T]$ contains all $K_T$ distinct positive ordinates through $T$. Jensen's formula on the concentric disk of radius $2T$ gives $|g_T|\le 2e^{4E_T T}2^{-K_T}$ on the real interval. The lower bound $K_T\gg T\log\log T$ makes this uniformly exponentially small. Hence the continuous relative phase on $[\eta T,T]$, for any fixed $\eta>0$, traverses an angle interval of length at least $c(1-\eta)-o(1)$ by the phase derivative bound. The actual ordinates have a vanishing covering radius there, so the sampled worst error approaches at least the best centered-circle error for that angle interval. Let $\eta$ tend to zero. For the upper bound take the scalar tone of slope $E_T$ in the target sign convention, with its relative angle centered at $T/2$. This realizes the limiting error in the supplied interaction model.
+
+### Precision and the two addressed guarded arms
+
+For a joint vector-error tolerance $\epsilon$, apply inner-product preservation to two Cayley programs in each control branch. If the ideal returned environmental vector at a given mark is common to the two branches, then
+
+$$
+|\langle p_\gamma,p_{\gamma'}\rangle|\,|1-e^{iD(\gamma'-\gamma)}|\le4\epsilon .
+$$
+
+The inequality holds even if the common environmental vector may depend on the mark. When the actual-ordinate covering radius in the band is at most $\epsilon/|D|$ and $\epsilon\le1/64$, choose two marks with phase gap between $14\epsilon$ and $18\epsilon$. Their program overlap must be below $1/2$. Since the one-copy angle gap is $O_D(\epsilon T^{-2})$, this needs $\Omega_D(T^4/\epsilon^2)$ copies and matches the coherent upper bound. The covering condition follows from Littlewood's estimate when $\epsilon$ is at least a suitable constant times $1/\log\log T$.
+
+Use the exact sign-count diagonal unitary on the copies as the spectral operator in the two-address comparison. On each copy-basis string the original scalar guard calculation holds with the eigenphase of that string. The two literal guards, common clock schedule and crossed adjoints then hold on arbitrary superpositions of those strings. On the actual Cayley input its discrepancy from the target phase has the preceding joint vector bound. This requires coherent control of the fixed sign-count phases on the purifier.
+
+[Spectral-action proof](https://github.com/the-omega-institute/trureturing-experiments/blob/85479a491f54de25b9f67a4e56f9b0f2e44aa00b/experiments/ch39-omega-research/replay/s-arc-spectral-exposure-rigidity-proof.txt) · [Cayley-program proof](https://github.com/the-omega-institute/trureturing-experiments/blob/85479a491f54de25b9f67a4e56f9b0f2e44aa00b/experiments/ch39-omega-research/replay/s-arc-cayley-coherent-copy-budget-proof.txt) · [Critical-window proof](https://github.com/the-omega-institute/trureturing-experiments/blob/7bc45b81ebe2dcd79028ad2292a24bd2f8df20b5/experiments/ch39-omega-research/replay/s-arc-spectral-action-critical-window-proof.txt) · [Coherent precision proof](https://github.com/the-omega-institute/trureturing-experiments/blob/7bc45b81ebe2dcd79028ad2292a24bd2f8df20b5/experiments/ch39-omega-research/replay/s-arc-cayley-copy-precision-proof.txt)
+
+### Height selection from finitely many subthreshold schedules
+
+Fix $E<|D|$ and supply $K$ schedules of action at most $E$. The reader may select a schedule by height. The selected schedule must give exact joint ray return at that mark. Even if the menu is rebuilt at every cutoff, the optimal worst complex error tends to $2\sin(\pi/(2K))$.
+
+For each schedule put $z=f(\gamma)e^{-iD\gamma}$, a value in the closed unit disk. The contour and zero-counting argument applied to $f^m$ shows that every fixed positive moment of $z$ has vanishing count-normalized mean, uniformly in the schedule. A schedule is successful at error $\epsilon$ only on the arc $|z-1|\le\epsilon$, $|z|=1$, whose normalized length is $(2/\pi)\arcsin(\epsilon/2)$. Take a nonnegative trigonometric majorant of this arc with mean arbitrarily close to its length, and extend it harmonically into the disk. Its mean on the data approaches its constant Fourier coefficient. Thus each schedule covers at most the length fraction of the marks in the limit. Summing over $K$ schedules gives the lower bound. Scalar tones of slope $E$ in the target sign convention, with $K$ equally spaced calibration offsets, attain it by nearest-angle selection.
+
+[Finite-menu proof](https://github.com/the-omega-institute/trureturing-experiments/blob/503e87d8e6c791337d41c29386950d211db3c1c5/experiments/ch39-omega-research/replay/s-arc-spectral-menu-exact-return-proof.txt)
+
+### Gain calibration at growing ordinate heights
+
+**MODEL / ARGUED.** Suppose the drive sees only $x=(1+d)\gamma$ with unknown $|d|\le\eta_T<1$. The target is $e^{ih\gamma}$ and the program must return up to phase at every admissible mark and gain. If $T\eta_T\to c$, the sharp limiting worst error is $2\sin(\min(|h|c,\pi)/2)$. The nominal pulse gives the upper bound. For the lower bound the same effective drive height $(1-\eta_T)T$ is compatible with true ordinates between $(1-\eta_T)T/(1+\eta_T)$ and $T$. RH gives a vanishing mesh on fixed intervals near $T$. The corresponding target phases fill an arc approaching angular length $2|h|c$, or the whole circle. One returned phase must cover that set.
+
+For a drift $d_T$ common to the catalogue, put $\lambda_T=h d_T T$. The fixed-frequency Landau sum is $A_h u+O_h(\log^2(2+u))$, where $A_h=-\log(p)/(2\pi p^{r/2})$ for $h=\log(p^r)$. Partial summation against $e^{i\lambda_T u/T}$ gives the main term $A_h\int_0^1e^{i\lambda_T v}\,dv$, with error $O_h((1+|\lambda_T|)\log^2(2+T)/T)$. If $\lambda_T\to\lambda$, the complex signed coefficient has the multiplier $e^{i\lambda/2}\sin(\lambda/2)/(\lambda/2)$. Its real part has multiplier $\sin(\lambda)/\lambda$. Both values are continuous at zero.
+
+[Gain calibration proof](https://github.com/the-omega-institute/trureturing-experiments/blob/bad49a0592c00684ae6fe302e95b830d51ae6690/experiments/ch39-omega-research/replay/s-arc-marked-gain-critical-window-proof.txt)
