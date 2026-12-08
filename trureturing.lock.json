@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b9a9ce848d3a4e82664e8d9424c3cdaec5f6fa30",
-  "pinned_at": "2026-12-08T21:42:03Z",
+  "commit": "c7d691b60a7ca84947617cee461ccf78ace823a9",
+  "pinned_at": "2026-12-08T22:32:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2012,9 +2012,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionInnerThreshold",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTransitionInnerThreshold.weighted_inner_threshold_contDiff",
       "kind": "theorem",
-      "statement_id": "sha256:a6163ab1273f4f580c0e81d87132c22549255c33a734c25b1d8853bb1012cfac",
+      "statement_id": "sha256:f2a6636eb5555306125c743df9b5cb9b2a8ac7287e245cbd203eed6ca46c7dab",
       "line": 331,
       "signature": "theorem weighted_inner_threshold_contDiff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ≤ α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionOuterRegularity.weighted_outer_depth_sharp_regularity": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionOuterRegularity",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTransitionOuterRegularity.weighted_outer_depth_sharp_regularity",
+      "kind": "theorem",
+      "statement_id": "sha256:96658428e48d2e533baa2f91154567790aeefe99a6a7e5b56c4282b44f19c97e",
+      "line": 79,
+      "signature": "theorem weighted_outer_depth_sharp_regularity {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ≤ α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
