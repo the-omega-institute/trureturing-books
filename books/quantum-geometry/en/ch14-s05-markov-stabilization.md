@@ -138,6 +138,44 @@ In every row the three counts agree, and the closed colorings on three strands a
 **$\sigma_1$ and $\sigma_1^3$ count differently.** $\sigma_1$ on the left, $\sigma_1^3$ on the right, both starting from $(0, 1)$: the left one clashes when closed up (magenta), the right one matches (cyan). Colorings that come back: $3$ on the left, $9$ on the right; since $3 \ne 9$, by [@thm-quandle-coloring-markov-invariant] the two are not Markov equivalent.
 :::
 
+## What the two-strand coloring counts recover {#sec-affine-two-strand-coloring-spectrum}
+
+The three-color example measures one crossing rule at three powers. For a finite field $\mathbb F_q$ of characteristic $p$, take a finite-dimensional color space $V$ with an invertible linear map $t$. Set $x\star y=(1-t)x+t y$ and write $T=-t$. In coordinates $(y,d)=(y,x-y)$, the crossing $B(x,y)=(x\star y,x)$ sends $(y,d)$ to $(y+d,Td)$. After $k\ge1$ crossings the first coordinate has advanced by $S_k(T)d$, where $S_k(X)=1+X+\cdots+X^{k-1}$. If that advance vanishes then $T^kd=d$, by $(X-1)S_k(X)=X^k-1$. Thus $y$ is free and the difference ranges over one kernel.
+
+::: {.theorem #thm-affine-two-strand-kernel title="The geometric-sum kernel counts closed colorings" lean="D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.coloring_count_zpow"}
+For the closed-coloring count $C_k$ of an integer braid power $B^k$, the formula is $C_k=q^{\dim V+\dim\ker S_{|k|}(T)}$, with $S_0=0$.
+:::
+
+::: {.proof #pf-affine-two-strand-kernel}
+For positive powers the block coordinates above identify the fixed colors with $V\times\ker S_k(T)$. The inverse of a bijection has the same fixed points. At zero, every color pair is fixed. The full proof is checked by the Lean kernel.
+:::
+
+For each multiplicative order $m$ of a nonzero eigenvalue of $T$, sum $\min(e,b)$ over its Jordan blocks of sizes $e$ over a splitting field, counting all conjugate roots. Write this sum $N_m(b)$. A rational block for an irreducible $f$ of degree $d$ contributes $d\min(e,b)$ at the order of a root of $f$. When $k=p^a u$ with $p\nmid u$, the exponent of the count is
+
+$$
+\dim V+N_1(p^a-1)+\sum_{\substack{m\mid u\\m>1}}N_m(p^a).
+$$
+
+The characteristic raises each root multiplicity to $p^a$. The division by $X-1$ removes one at the root $1$. The count at $k=1$ gives the dimension. Reading $k=p^a$ gives the order-one part. For every other order coprime to $p$, subtract the entries for proper divisors in increasing order. This is divisor Möbius inversion.
+
+::: {.theorem #thm-affine-two-strand-reconstruction title="The sampled block sums determine the count sequence" lean="D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.exists_primary_decomposition D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.coloring_count_sampled D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.closed_count_eq_iff"}
+Over a fixed finite field, two transports give the same closed-coloring count at every positive braid power if and only if their dimensions and sampled block sums agree. The samples are $N_1(p^a-1)$ and $N_m(p^a)$ for $m>1$ coprime to $p$, for every natural $a$.
+:::
+
+::: {.proof #pf-affine-two-strand-reconstruction}
+On a cyclic primary block $f^e$, the kernel of the geometric sum has dimension $\deg(f)\min(e,v_f(S_k))$. The geometric polynomial gives the displayed multiplicities. Recover the block sums in the stated divisor order. Conversely, substitute the equal sums into the formula. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-affine-two-strand-first-collision title="First collisions at a fixed scalar eigenvalue" lean="D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.block_fixed_scalar_spectrum D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.missed_depth_collision D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.fixed_scalar_reconstruction"}
+Fix a nonzero scalar $\lambda$ and suppose it is the sole eigenvalue of $T$ over a splitting field. Let $b+1$ be the first positive depth absent from the samples for that eigenvalue. Below dimension $2(b+1)$, the counts determine the transport up to linear similarity. At that dimension the block sizes $(b+2,b)$ and $(b+1,b+1)$ have equal counts and give distinct similarity classes. A zero-size block is omitted.
+:::
+
+::: {.proof #pf-affine-two-strand-first-collision}
+Successive differences recover the numbers of blocks of size at least $j$ for $1\le j\le b$. Below the bound at most one block exceeds $b$, and its size follows from the total dimension. The two partitions at the boundary agree at every sampled depth and differ at $b+1$. The full proof is checked by the Lean kernel.
+:::
+
+For a hand calculation, take $T$ on $\mathbb F_3^2$ with sole eigenvalue $1$. Compare $I_2$ with one Jordan block of size two. At $a=0$ the sample depth $3^a-1$ is zero. At $a\ge1$ the depth is at least two, so both operators give the full two-dimensional kernel. Each sequence has 9 colorings when $3\nmid k$ and 81 when $3\mid k$. The two operators have different dimensions of the kernel of $T-I$, so they belong to distinct similarity classes. The closure sequence reads the sampled depths in the formula.
+
 ::: {.remark #rem-alexander-markov-literature title="Artin, Alexander, and Markov: From Algebraic Markov Classes to Link Invariants (Literature Result, Not Formalized in This Book)"}
 **Literature result, not formalized in this book.** The statement of [@thm-quandle-coloring-markov-invariant] contains no geometric object. Reading it as an invariant of links takes three classical theorems (braids and links below are smooth or piecewise linear):
 
