@@ -141,6 +141,7 @@
         - [有限零点表与卦门频矩](appendix-g-finite-trigram-channel-moments.md)
       - [零 π S 弧接点的精确校准](appendix-g-s-arc-junction-calibration.md)
       - [从时钟与相位恢复原生路径混合](appendix-g-native-path-mixture-recovery.md)
+      - [S 弧的守卫相位回返](appendix-g-s-arc-guarded-phase-return.md)
     - [G.8.2 原生总体校准的稳定性](appendix-a-native-population-stability.md)
       - [完整观察者商上的配对锐容差](appendix-a-native-observer-normalizer.md)
       - [观察者商的素数留数](appendix-a-native-observer-prime-residues.md)

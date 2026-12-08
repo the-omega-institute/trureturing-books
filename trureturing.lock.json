@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ac472c616eaf9f9072a1cf413306b685c6b5faac",
-  "pinned_at": "2026-12-08T07:06:24Z",
+  "commit": "0e41422b7a9662895e8aeb26f0b2492abfb31133",
+  "pinned_at": "2026-12-08T07:39:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1892,7 +1892,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleQuadratic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.ZeroScaleQuadratic.gap_coefficient_right_quadratic",
       "kind": "theorem",
-      "statement_id": "sha256:26c2359b14bdbeac0dc3bbf9a517a0e0796e77fd0b2669ce0a179a02c0eab623",
+      "statement_id": "sha256:e03f7738dd6d0d92c76780575438862543f6fdf3161e803e8042086e876d5e81",
       "line": 264,
       "signature": "theorem gap_coefficient_right_quadratic : let profile",
       "axioms": [
@@ -2025,7 +2025,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingOptimizerPaths.scale_optimizer_paths_at_one",
       "kind": "theorem",
-      "statement_id": "sha256:57979297ac3a95ba3965304ec935d95873f61787ea45e0a67fa403dfda62a56e",
+      "statement_id": "sha256:e69e05e977191c4a00b883f415dfd4c4dea90cd6c0cd1a14b9223792020b21a4",
       "line": 486,
       "signature": "theorem scale_optimizer_paths_at_one : let profile"
     },
@@ -20651,9 +20651,22 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCycleFiber",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCycleFiber.cyclic_at_record_simplex_diameter",
       "kind": "theorem",
-      "statement_id": "sha256:17335eff886b0e0e1ddc30e3bb214c1e4c43669c0aad62c6e435b4e6bc3bb190",
-      "line": 272,
+      "statement_id": "sha256:b420e181c349ea1204b5a9eabd33f4fe641faa1b131340d37100339c2f6f080f",
+      "line": 271,
       "signature": "theorem cyclic_at_record_simplex_diameter (reverse : Bool) (base : PauliCell → ℝ) (hbase : ∀ ij, 0 ≤ base ij) (htotal : ∑ ij, base ij = 1) : let diameter",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCycleFiber.cyclic_record_compatibility": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCycleFiber",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCycleFiber.cyclic_record_compatibility",
+      "kind": "theorem",
+      "statement_id": "sha256:b420e181c349ea1204b5a9eabd33f4fe641faa1b131340d37100339c2f6f080f",
+      "line": 377,
+      "signature": "theorem cyclic_record_compatibility (reverse : Bool) (p r q : StdSimplex ℝ (Fin 4)) (g : Fin 3 → ℝ) : let B : PauliCell → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -20677,7 +20690,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.cyclic_exact_fixed_law_diameter",
       "kind": "theorem",
-      "statement_id": "sha256:d27536c2ab2852a6cc5f6828211769df4f757320ef4ece717568aaced9894510",
+      "statement_id": "sha256:9a712447b9126bae9bdf05ffbb42006cc818d894e0f0726bd95fbc699c244784",
       "line": 921,
       "signature": "theorem cyclic_exact_fixed_law_diameter (reverse : Bool) (laws : StdSimplex ℝ (Fin 4) × StdSimplex ℝ (Fin 4) × StdSimplex ℝ (Fin 4)) (feasible : ∃ a, HasMarginals laws.1.weights laws.2.1.weights a ∧ ∀ k, xorWeight a k = laws.2.2.weights k) : let diameter",
       "axioms": [
@@ -20690,7 +20703,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.cyclic_exact_readout_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:d27536c2ab2852a6cc5f6828211769df4f757320ef4ece717568aaced9894510",
+      "statement_id": "sha256:9a712447b9126bae9bdf05ffbb42006cc818d894e0f0726bd95fbc699c244784",
       "line": 587,
       "signature": "theorem cyclic_exact_readout_sharp (reverse : Bool) (η : ℝ) (hη : 0 ≤ η) : let largest",
       "axioms": [
@@ -20703,7 +20716,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.fixed_readout_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:d27536c2ab2852a6cc5f6828211769df4f757320ef4ece717568aaced9894510",
+      "statement_id": "sha256:9a712447b9126bae9bdf05ffbb42006cc818d894e0f0726bd95fbc699c244784",
       "line": 281,
       "signature": "theorem fixed_readout_sharp (δ : ℝ) (hδ : 0 ≤ δ) : let largest",
       "axioms": [
@@ -20716,7 +20729,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.two_exact_readouts_obstruction",
       "kind": "theorem",
-      "statement_id": "sha256:d27536c2ab2852a6cc5f6828211769df4f757320ef4ece717568aaced9894510",
+      "statement_id": "sha256:9a712447b9126bae9bdf05ffbb42006cc818d894e0f0726bd95fbc699c244784",
       "line": 558,
       "signature": "theorem two_exact_readouts_obstruction (k l : Fin 6) (η : ℝ) (hη : 0 ≤ η) : let witnessDistance",
       "axioms": [
