@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "fe99d15fa4643f16f1919da23ec54f7c05a4125a",
-  "pinned_at": "2026-12-08T10:28:37Z",
+  "commit": "bd6a97ae016b4fa95a6c24e2ea7d17ecb26165c6",
+  "pinned_at": "2026-12-08T11:13:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1875,6 +1875,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/NegativeGapDerivative.attained_gap_deriv_neg": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/NegativeGapDerivative",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.NegativeGapDerivative.attained_gap_deriv_neg",
+      "kind": "theorem",
+      "statement_id": "sha256:6e30bd5fb29c0ffbcae03379b816c308a7f6e5bddc95abe49d7f4f412c0c1fee",
+      "line": 261,
+      "signature": "theorem attained_gap_deriv_neg : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/PositiveScaleAnalytic.optimizer_analytic_at_positive": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/PositiveScaleAnalytic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.PositiveScaleAnalytic.optimizer_analytic_at_positive",
@@ -2035,7 +2048,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingIntermediateGapComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingIntermediateGapComparison.gap_strictAntiOn_from_three_quarters",
       "kind": "theorem",
-      "statement_id": "sha256:a5ccbf7657e01130cd78116b92a0ab1f343f0fc5e870f99692f1effdb790bdcd",
+      "statement_id": "sha256:649e8e0b19cfde9c238f2d9e6d36c3f13cb3620e9a53432f401e00f60cd51b62",
       "line": 673,
       "signature": "theorem gap_strictAntiOn_from_three_quarters : let profile"
     },
@@ -2043,7 +2056,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingLowGapComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingLowGapComparison.gap_strictAntiOn_all_positive",
       "kind": "theorem",
-      "statement_id": "sha256:d5c06f2f95af4cf197617fa12fecd38e41adf78c427e5e2ccc93026af1108b89",
+      "statement_id": "sha256:743205944e30f10f96b143bc239b32a528d38d5b0f99b0e020826ecd253c96b2",
       "line": 564,
       "signature": "theorem gap_strictAntiOn_all_positive : let profile",
       "axioms": [
