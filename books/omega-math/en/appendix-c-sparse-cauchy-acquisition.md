@@ -260,9 +260,107 @@ $$
 
 This follows directly from the rank formula and $\sum_jw_j=M$. For $M=1$ there are no probes and $G=[1]$. For general positive weights, $G\succ0$ only implies at least $q+1$ visible support values, not unit weights. Even vector readings at every nonreal probe can miss multiplicity: $A=\operatorname{diag}(1,2,3)$, $A'=\operatorname{diag}(1,2,2)$ and $v=(1,1,0)$ give identical vector resolvents in equal dimensions, although only the first spectrum is simple. Their complete traces differ.
 
-### Exact Simple-versus-Repeated Ambiguity with One Fewer Probe {#sec-om-appc-counting-probe-ambiguity}
+### Optimal Fixed Banks for Complete Unit-Count Spectra {#sec-om-appc-optimal-fixed-probes}
+
+Reading full Pick rank directly is not the only use of the same data. **All arguments here are manual derivations, not checked in Lean.** Fix a known integer $M\ge2$, real $c$ and $L>0$. The unknown source is a complete list of $M$ real occurrences in $[c-L,c+L]$, each with weight one, allowing repetitions. Choose the probes before observing the source and read both real quadratures of the complete complex resolvent $F(z)=\sum_{i=1}^M(\lambda_i-z)^{-1}$. A suitably designed fixed bank of $q=\lceil M/2\rceil$ readings recovers the entire counting polynomial and all multiplicities. Conversely, every prescribed smaller bank admits, in every nonempty real open interval, a simple spectrum and a spectrum with exactly one double value having identical readings. The lower-bound sources may depend on the bank; this is no adaptive or randomized lower bound. For $M=1$, simplicity needs no reading, although identifying the unknown location still needs one.
+
+**Design a bank, then reconstruct a polynomial.** Put $n=2q$, choose $R>(M+1)L$, and use all roots of $t^n+1$. Query only the $q$ upper-half-plane points; the remaining readings follow by conjugation for real sources and require no new observations. Normalize by
+
+$$
+\begin{aligned}
+\zeta_k&=\exp((2k+1)\pi i/n),&z_k&=c+R\zeta_k\quad(0\le k<n),\\
+\mu_i&=(\lambda_i-c)/R,&r&=L/R,\\
+g(t)&=\prod_{i=1}^M(t-\mu_i),&s(t)&=R F(c+Rt)=-g'(t)/g(t).
+\end{aligned}
+$$
+
+Since $n$ is even, no probe is real and $g$ vanishes at none of them. The minus sign follows by differentiating the product, including repeated factors. For $h(t)=\sum_{j=0}^{M-1}h_jt^j$ of degree less than $M$, define a discrete norm and an operator $D$:
+
+$$
+\begin{aligned}
+\|v\|_n^2&=\frac1n\sum_{k=0}^{n-1}|v(\zeta_k)|^2,&Dh&=th'-Mh,\\
+\|h\|_n^2&=\sum_{j=0}^{M-1}|h_j|^2,&\|Dh\|_n^2&=\sum_{j=0}^{M-1}(M-j)^2|h_j|^2\ge\|h\|_n^2.
+\end{aligned}
+$$
+
+Expand the squared modulus to prove these identities. The coefficient of a cross term is the average of $\zeta_k^{j-\ell}$: one for $j=\ell$, and zero otherwise by the geometric sum, since $0<|j-\ell|<n$. The offset phase has modulus one and leaves diagonal terms unchanged. At the unit-circle nodes, meanwhile,
+
+$$
+e(t)=tg'(t)/g(t)-M=\sum_i\frac{\mu_i}{t-\mu_i},\qquad
+|e(t)|\le\frac{Mr}{1-r}=\varepsilon<1.
+$$
+
+If another real monic degree-$M$ polynomial has the same defined logarithmic-derivative readings, let $h$ be the difference. Its degree is less than $M$, and $Dh=eh$ at all nodes. Thus $\|h\|_n\le\|Dh\|_n\le\varepsilon\|h\|_n$, forcing $h=0$. The competitor need not even have its roots in the given interval; the location bound on the true $g$ suffices.
+
+Write $g=t^M+p$ and recover the real coefficients of $p$, of degree less than $M$, from the linear equations
+
+$$
+(tp'+tsp)(\zeta_k)=-(Mt^M+ts t^M)(\zeta_k).
+$$
+
+Conjugate rows express the same real data. The homogeneous operator has lower bound $1-\varepsilon$, giving uniqueness; the true source supplies consistency. For odd $M$, there are $M+1$ real constraints on $M$ real coefficients. Recover multiplicities using $\gcd(g,g')$ or complete real-root isolation. For example, $M=4$ needs two probes about $c$ at radius $R>5L$ and angles $\pi/4,3\pi/4$; reading full mass-augmented Pick rank directly used three. The saving uses complete unit counts and the location bound and does not transfer to arbitrary positive weights.
+
+**Every smaller prescribed bank loses simplicity information.** Fix $q$ distinct upper-half-plane probes $z_j$ with $2q<M$ and a nonempty real open interval $I$. For $q=0$, choose any simple and exactly-double lists in the interval. Assume $q\ge1$. The following $2q$ real functions are linearly independent on $I$:
+
+$$
+\operatorname{Re}\frac1{(x-z_j)^2},\quad
+\operatorname{Im}\frac1{(x-z_j)^2}\qquad(1\le j\le q).
+$$
+
+Otherwise express a real linear relation as a rational function with double poles at $z_j,\overline{z_j}$ and clear denominators. The resulting polynomial vanishes throughout the interval and hence identically. The principal coefficient at each distinct double pole vanishes, forcing every original real coefficient to be zero. The evaluation vectors therefore span $\mathbb R^{2q}$, so successive basis selection gives $2q$ distinct evaluation points with an invertible matrix. Removing finitely many previously selected points cannot destroy spanning: a relation on the remaining points extends throughout the interval by continuity. Fill out to $M-1$ distinct points $x_j\in I$, put $a=x_1$, and define
+
+$$
+\begin{aligned}
+G(z)&=(z-a)^2\prod_{j=2}^{M-1}(z-x_j),&m_1&=2,\quad m_j=1\ (j>1),\\
+T_k(z)&=-m_kG(z)/(z-x_k)\quad(1\le k\le2q),&W_G(H)&=H'G-HG'.
+\end{aligned}
+$$
+
+Each $T_k$ is a real polynomial of degree $M-1$ with $T_k(a)=0$. Differentiating $T_k/G$ gives
+
+$$
+\frac{W_G(T_k)(z)}{G(z)^2}=\frac{m_k}{(z-x_k)^2}.
+$$
+
+The invertible evaluation matrix above, positive column factors $m_k$, and nonzero row factors $G(z_j)^2$ show that the real linear map from $2q$ real coefficients $u_k$ to the values $W_G(\sum_k u_kT_k)(z_j)$ is invertible. Choose its unique coefficients cancelling the probe values of $W_G(1)$, obtaining
+
+$$
+H=1+\sum_{k=1}^{2q}u_kT_k,\qquad H(a)=1,\qquad
+\deg H<M,\qquad W_G(H)(z_j)=0.
+$$
+
+This is a finite linear solve and needs no implicit-function theorem. Put $A=G/(z-a)^2$, so $A(a)\ne0$. Choose small disjoint closed brackets about each $x_j$ inside $I$. At the two endpoints $a-h,a+h$, $G$ has the sign of $A(a)$; every other bracket has opposite endpoint signs. No endpoint is a root. Choose nonzero $\tau$ of sign opposite $A(a)$ with
+
+$$
+0<|\tau|<\min_{\text{endpoints }x}\frac{|G(x)|}{1+|H(x)|},\qquad P=G+\tau H.
+$$
+
+All endpoint signs persist, while $P(a)=\tau$ has the opposite sign to both neighboring endpoints. The intermediate value theorem supplies a root in each of $(a-h,a)$, $(a,a+h)$ and the other $M-2$ brackets. These $M$ distinct real roots exhaust the monic degree-$M$ polynomial, so they are all simple and inside $I$; $G$ has exactly its specified double value and other simple values. Also $W_G(P)=\tau W_G(H)$ vanishes at every prescribed probe. Both polynomials have only real roots, so their denominators there are nonzero. Thus $P'/P=G'/G$ and their complete unit-count resolvents agree exactly, proving the lower bound. The auxiliary coefficients $u_k$ are not spectral weights.
+
+For example, at the already prescribed probe $i$, take $G(t)=t^3-t^2$ and $H(t)=1-t+4t^2$. Substitution gives $W_G(H)(i)=0$; the repeated list $\{0,0,1\}$ has reading $(1+5i)/2$. For $\tau=1/1000$, the values of $P=G+\tau H$ at $-1/10,0,1/10,9/10,1$ are respectively $-493/50000,1/1000,-806/100000,-7766/100000,1/250$. Its three roots therefore lie in $(-1/10,0)$, $(0,1/10)$ and $(9/10,1)$, are all simple, and retain the same reading at $i$. With Gaussian rational probes, the general construction also permits rational nodes, coefficients and $\tau$; the simple spectral values are real algebraic numbers and need not be rational.
+
+**A coefficient bound is not a simplicity tolerance.** For the designed bank above, suppose each upper report has $|\widehat F-F|\le\eta$. Fill conjugates, put $\delta=R\eta$, and require $\varepsilon+\delta<1$. The reported operator $\widehat A h=th'+t\widehat s h$ has lower bound $1-\varepsilon-\delta$. Let the real monic polynomial $\widehat g$ be the least-squares fit of the displayed equations; the strict lower bound gives existence and uniqueness. The reported residual at the true $g$ is at most $\delta\|g\|_n$, and least-squares minimality gives the same bound for the fitted residual. Subtracting the residuals and using $|g|\le(1+r)^M$ on the unit circle gives
+
+$$
+\|\operatorname{coeff}(\widehat g-g)\|_2
+\le\frac{2\delta\|g\|_n}{1-\varepsilon-\delta}
+\le\frac{2\delta(1+r)^M}{1-\varepsilon-\delta}.
+$$
+
+These coefficients use the normalized $t$ coordinate; returning to the original coordinate requires the affine scale factors. A noisy fit need not be real-rooted; a positive simplicity certificate still needs root isolation and strict sign or discriminant margins. Even with compact support, let two simple values $a\pm d$ approach a double value $a$, keeping every other occurrence fixed. The difference below tends to zero:
+
+$$
+F_{\mathrm{simple}}(z)-F_{\mathrm{repeated}}(z)
+=\frac{2d^2}{(a-z)((a-z)^2-d^2)}.
+$$
+
+There is therefore no uniform positive simplicity noise tolerance over all nearly colliding sources. The radius condition $R>(M+1)L$ is sufficient, not claimed optimal in radius or conditioning. No complete actual-$\Xi$ window count, correct coordinate conversion, or full exterior-zero, centering and background errors have been acquired here, and no arithmetic simplicity is proved.
+
+### Bad Banks Still Admit Exact Simple-versus-Repeated Ambiguity {#sec-om-appc-counting-probe-ambiguity}
 
 The guarantee for any $M-1$ distinct probes cannot uniformly be reduced to $M-2$. **Manual derivation:** for every $M\ge3$ and every nonempty real open interval $I$, there are two complete $M$-occurrence spectra supported inside $I$: one is simple, and the other has exactly one double value with all others simple. There are also $M-2$ distinct upper-half-plane probes at which their complete counting resolvents agree exactly. Every occurrence has weight one, and both masses equal $M$. The probes depend on the spectra; this does not prove failure for every prescribed bank, an optimal fixed bank or an adaptive procedure. Counterexamples with arbitrary positive weights do not settle this distinction.
+
+This is consistent with the optimal design above: for $M\ge4$, this bad bank already has at least $\lceil M/2\rceil$ probes. The same probe count can permit a good design and a design that loses simplicity information.
 
 **A polynomial pencil producing identical readings.** Put $k=M-2$, take integers $b_j=j$ and positive rational numbers $c_j$, with $c_1=1$, and define
 
