@@ -43,3 +43,7 @@
 - [Coda Six-Volume Comparison and Sister-Monograph Map](coda.md)
 - [Appendix A Index of Zero-Axiom OmegaInit and OmegaMath Modules and Frozen Declarations](appendix-a.md)
 - [Appendix B Classical-to-OmegaMath Dictionary and Evidence Ledger](appendix-b.md)
+- [Appendix C Finite Trace Precision and Simple-Spectrum Certificates](appendix-c.md)
+  - [Subfield Orders and Rational Orbits of Artin Factors](appendix-c-artin-subfield-orders.md)
+  - [Sparse Cauchy Acquisition and Cubic Simplicity Precision](appendix-c-sparse-cauchy-acquisition.md)
+  - [Actual Xi Scalar Acquisition and Finite-Window Simplicity Semidecision](appendix-c-actual-xi-acquisition.md)
