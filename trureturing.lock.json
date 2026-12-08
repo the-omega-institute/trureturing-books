@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "22c0ada93c42106cb4189947710ad6f1ac207327",
-  "pinned_at": "2026-12-08T01:23:39Z",
+  "commit": "2e5385e15ec2a81641f76b0142cddf9a750cac3b",
+  "pinned_at": "2026-12-08T02:07:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -24271,6 +24271,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/CentralMomentumWickVariance.central_momentum_wick_variance": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/CentralMomentumWickVariance",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.CentralMomentumWickVariance.central_momentum_wick_variance",
+      "kind": "theorem",
+      "statement_id": "sha256:f18099b09370f3899a8498f2f8e1b06ebc93347255173792d4a94b2c3618d709",
+      "line": 146,
+      "signature": "theorem central_momentum_wick_variance : let readout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/ClosedTraceFinitenessBoundary.cycle_rearrangement_sign_flip": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ClosedTraceFinitenessBoundary",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ClosedTraceFinitenessBoundary.cycle_rearrangement_sign_flip",
@@ -28280,6 +28293,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/OddMaterialTransport.odd_material_transport": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/OddMaterialTransport",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.OddMaterialTransport.odd_material_transport",
+      "kind": "theorem",
+      "statement_id": "sha256:2c706d874d14b5aeee6ddbabf08aede930750fd980dab1e956ffebbcfc46df49",
+      "line": 181,
+      "signature": "theorem odd_material_transport : let readout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/PhaseResummationLogGerm.phase_contDiffAt_two": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/PhaseResummationLogGerm",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.PhaseResummationLogGerm.phase_contDiffAt_two",
@@ -28781,6 +28807,19 @@
       "statement_id": "sha256:73f033cf50a0a9310ec4d52c3d82632dab1c9cf1dd079f348043d33852a08008",
       "line": 31,
       "signature": "abbrev quarterRoot (A : H →L[ℂ] H)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/RadiationWickWindowCommutator.radiation_wick_window_commutator": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/RadiationWickWindowCommutator",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.RadiationWickWindowCommutator.radiation_wick_window_commutator",
+      "kind": "theorem",
+      "statement_id": "sha256:a3404066266c5bdb834c2bdefba1003e52f3acea83011bc2b5566cc7e0134777",
+      "line": 80,
+      "signature": "theorem radiation_wick_window_commutator : let readout",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
