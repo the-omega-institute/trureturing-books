@@ -69,8 +69,37 @@ Every limit of $\tau/h$ has all lower odd elementary coefficients zero. The defi
 
 For the matching lower bound let $w$ be the last row of $M^{-1}$. Take a degree-at-most-$m-1$ polynomial $B(v)=\sum_j b_jv^j$ with $M b=(\operatorname{sgn}w_i)_i$. Its top coefficient is $C_{\boldsymbol{\nu}}>0$. Fix $0<\delta<1$. Approximate the extremizer for $\mathcal B_k$ by distinct real roots preserving its odd polynomial $c z$, as in the original paired-arc proof. Reflect and rescale that list so its only nonzero odd coefficient is $(1-\delta)2^{-k}C_{\boldsymbol{\nu}}$. Keep its even coefficients and perturb each lower odd elementary coefficient of order $2j+1$ to $(1-\delta)2^{-k} b_j h^{k-2-2j}$. These edits tend to zero and preserve all simple real roots for sufficiently small $h$, by the interval sign test. Scaling the new roots by $h$ gives a physical list $\tau=O(h)$ with $A_\tau(v)=\eta(1-\delta)2^{-k}B(v)$. Its band contrasts have magnitude at most $\eta(1-\delta)(1+O(h^2))$, by the saturation choice and $D_\tau(v)=1+O(h^2)$. The limiting normalized distance can be made arbitrarily close to the stated value by removing the simple-root approximation and then taking $\delta$ to zero.
 
+## Randomized band queries {#ou-native-paired-randomized-spectral-bands}
+
+Take a library of $D$ fixed, ordered, strictly separated bands, each with its own probability law. A query returns one reciprocal-width contrast. A test may choose up to $s$ queries, with $0\le s\le D$, using randomization and adaptation. Put $d=\min(m-1,D)$. With exact readings and false rejection at most $\beta$ on symmetric inputs, the minimum worst-case false acceptance on nonsymmetric inputs is
+
+$$
+(1-\beta)q,\qquad q=\frac{\binom d s}{\binom D s},
+$$
+
+where the numerator is zero for $s>d$. Every $m$-band matrix is invertible, so a nonsymmetric input has at most $d$ zero readings. Draw a uniformly random $s$-element subset. Reject at a nonzero reading and accept with probability $1-\beta$ if all readings are zero. This gives the upper bound.
+
+For the lower bound, prescribe a $d$-element set $T$ of bands and apply the earlier Borsuk–Ulam argument to these bands. Their reading map from the same fixed small sphere to $\mathbb R^d$ is continuous and odd. It therefore vanishes at some input on the sphere. If $d=D$, these are all the bands. If $d<D$, then $d=m-1$, and another zero reading would force reciprocity by the full-rank argument. Every sphere input is nonsymmetric, so the zero set is exactly $T$. The sphere depends only on the permitted width interval and the base polynomial, and can be used for every choice of band laws. Reciprocity distance is continuous and positive on this compact sphere, so its positive minimum is uniform over the laws.
+
+Fix the test's random seed and follow its all-zero history through stopping. Let $S$ be the set of distinct queried bands on this history. If the test accepts there, it also accepts every constructed input with $T\supseteq S$. A uniformly random $d$-element $T$ contains $S$ with probability $\binom d {|S|}/\binom D {|S|}$, which is at least $q$. Now average over the seed. Acceptance on the all-zero history has probability at least $1-\beta$, so some nonsymmetric input is accepted with probability at least $(1-\beta)q$.
+
+Allow contrast errors of magnitude at most $\eta$. Let the false-acceptance cap be $\alpha$ and the false-rejection cap $\beta$, with $\alpha+\beta<1$. If $\alpha<(1-\beta)q$, the minimum reciprocity distance on the fixed sphere bounds the separation below, since exact readings are admissible. If $\alpha\ge(1-\beta)q$, then $D\ge m$ and $s\ge1$. An alternative at separation $\delta$ must satisfy $d_{\rm rec}\ge\delta$. Let $\delta_\star(\eta)$ be the infimum of positive separations at which both caps can be met, and let $L(W)$ be the first-order coefficient at the start of this page for the $m$-band sublibrary $W$. With $N=k-1$,
+
+$$
+2^{1/N}K_m
+\le \liminf_{\eta\downarrow0}\frac{\delta_\star(\eta)}{\eta^{1/N}}
+\le \limsup_{\eta\downarrow0}\frac{\delta_\star(\eta)}{\eta^{1/N}}
+\le 2^{1/N}\max_{|W|=m}L(W).
+$$
+
+Here $K_m$ is the [optimal paired-reading all-zero coefficient](appendix-g-native-even-target-adaptive-width.md#ou-native-paired-reciprocity-testing). If the separation exceeds every $m$-band all-zero radius at budget $2\eta$, an alternative has at most $m-1$ bands with true magnitude at most $2\eta$. Draw a uniform $s$-element subset. Reject when a received magnitude exceeds $\eta$, and accept with probability $1-\beta$ if every received magnitude is at most $\eta$. This meets both caps. The finite collection of radius formulas gives the upper limit. For the lower bound, the paired-reading construction bounded by $2\eta$ at every amplitude also bounds every band average by $2\eta$. Choosing the midpoint response between that alternative and a symmetric input produces identical reading functions with admissible errors. The two error probabilities add to one, which gives the stated lower limit.
+
+For any positive false-acceptance cap $\alpha$, a library of size $D\ge\max\{m,(1-\beta)(m-1)/\alpha\}$ makes one random band query sufficient for the optimal noise exponent.
+
 ## Finite zeta spectra and the joint limit
 
 Under the frozen classical RH [@thm-ou-ch03-imported-rh] use the real positive ordinates $\gamma$ with multiplicity. The finite-scale normalized resolvent law gives $u=\gamma^2/X$ weights proportional to $(\gamma^2+X)^{-1}$. Set $U=(1+u)^{-1}$. The compactified Stieltjes limit in the [planar testing appendix](appendix-g-native-phase-band-quotient.md#ou-native-signed-observer-two-planes) sends this law to the quarter-circle arc-length law. Hence the squared amplitude $v=(2U-1)^2$ converges in law to $dv/(\pi\sqrt{v(1-v)})$. The reason is that $2U-1=\cos(2\theta)$ for $\theta$ uniform on $[0,\pi/2]$, so $v$ has the stated arcsine law. This uses the analytic compactified limit as well as reality of the ordinates. It applies to a theoretical conditional spectral readout with the specified resolvent weights.
 
 Each fixed band of positive length in $(0,1)$ has positive limiting mass and endpoints of mass zero. It follows that the conditional finite-scale band laws exist for all sufficiently large $X$ and converge to the corresponding conditioned arcsine laws. In particular their moment matrices and last-row constants converge. The sharp radius formula also holds in the joint limit $X\to\infty,\ \eta\downarrow0$ with $m$ and the bands fixed, using the limiting last-row constant on the right. The uniform determinant bounds and the uniform $O(h^2)$ difference between the two band matrices give the upper bound along any joint sequence. For the lower bound use the single polynomial $B$ fitted to the limiting band matrix, with the same fixed slack. Its finite-scale band integrals converge, and the denominator correction is uniform, so all inequalities remain valid for sufficiently large $X$ and small $h$ independently. The same physical-root construction then gives the joint lower bound.
+
+For a fixed library of $D$ bands of positive length and caps satisfying $\alpha\ge(1-\beta)q$, the randomized upper bound also holds in this joint limit with the maximum of the limiting coefficients over the $m$-band sublibraries. Each of the finitely many sublibraries satisfies the joint radius formula. The midpoint lower bound is uniform in the spectral scale.
