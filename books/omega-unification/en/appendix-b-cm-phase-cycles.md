@@ -2,6 +2,8 @@
 
 The [common-completion and Gram-consistency topic](appendix-b-cm-gram-consistency.md) first separates complete actions, exact moduli and native chord rounding. This page retains phases from one source: four-coordinate signed networks, correlated boxes and first-square certificates lead to a longer cycle missed by every proper principal block, followed by a sufficient repair using one common phase gauge. All added arguments are complete manual derivations (`ARGUED`), without Lean verification.
 
+The support-parity classification also raises a quantitative question: if only small entries leave a safe support, how much spectral reserve survives modulus? The leakage bounds, sharp constant and signed-tail obstruction below turn exact sparsity into a computable error certificate.
+
 The established background remains the [76,149-line `grh-compact` proof and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), with frozen certified scope classical RH and Dirichlet GRH. These finite Gram counterexamples extend neither that scope nor general Dedekind, Hecke or Artin GRH, zero simplicity, or an independent complete human proof.
 
 ## A signed-network test for the same entrywise modulus {#sec-ou-appb-cm-phase-network}
@@ -388,6 +390,155 @@ The proper-block conclusion concerns this specified order-$n$ block, not the who
 If $G$ contains a simple even cycle, place $K_n$ on its vertices and $4I$ on the remaining vertices, setting all other entries to zero. This positive definite integer Gram source is supported by $G$, even if the cycle has chords in $G$, and the alternating vector still gives a negative modulus quadratic form. This proves the first condition implies the second and completes the equivalence.
 
 Unbalanced odd cycles can therefore be safe, while arbitrarily long even cycles can hide a global obstruction. This criterion quantifies over all sources supported by the specified graph. These synthetic witnesses are not identified with native CM matrices and add no native operator-norm or fourth-power supplier conclusion. The six-dimensional square source and its dense variant below make this failure concrete.
+
+## Sharp leakage reserves near a safe support {#sec-ou-appb-cm-support-leakage}
+
+Nonedge entries that vanish in an ideal support may only have a small bound in an actual source. The following complete manual derivation (`ARGUED`, without Lean verification) quantifies that departure. It uses the preceding no-even-cycle support criterion, without requiring balanced source phases.
+
+Let $G$ be a finite simple graph with no simple even cycle, and let $A$ be a complex Hermitian matrix on its vertices with $A\succeq\mu I$, $\mu\ge0$. Write $M(A)_{ij}=|A_{ij}|$. Let $E$ retain only the off-diagonal entries of $A$ on nonedges of $G$, with zero diagonal, and put $B=A-E$. All norms in this section are Euclidean operator norms, and matrix inequalities use Loewner order. For real $s\ge\|E\|$, $t\ge\|M(E)\|$,
+
+$$
+\begin{aligned}
+M(A)&\succeq(\mu-s-t)I,\\
+\|E\|\le\|M(E)\|&\ \Longrightarrow\ M(A)\succeq(\mu-2t)I.
+\end{aligned}
+$$
+
+Thus $\mu=2t$ already guarantees PSD; strict inequality gives a positive spectral reserve. Setting $E=0$ recovers reserve preservation on an exact support. This does not assert $M(A)\succeq A$.
+
+**Load the sparse matrix diagonally.** Since
+
+$$
+X=B+(s-\mu)I=(A-\mu I)+(sI-E)\succeq0,
+$$
+
+the preceding support criterion gives $M(X)\succeq0$. Both $A$ and $X$ have nonnegative diagonal, so $M(X)=M(B)+(s-\mu)I$. The off-diagonal supports of $B,E$ are disjoint and $E$ has zero diagonal; hence $M(A)=M(B)+M(E)$. Adding $M(E)\succeq-tI$ proves the first bound. For every vector $x$, coordinatewise $|Ex|\le M(E)|x|$ gives
+
+$$
+\|Ex\|_2\le\|M(E)|x|\|_2\le\|M(E)\|\|x\|_2.
+$$
+
+Taking the supremum over unit vectors proves the second bound. This uses neither a Frobenius norm in place of the operator norm nor a simultaneous removal of all nonzero phases.
+
+**A weighted certificate without eigenvalue computation.** Choose any positive real weights $w_i$ and put
+
+$$
+r_i=\sum_j|E_{ij}|\frac{w_j}{w_i},\qquad R=\operatorname{diag}(r_i).
+$$
+
+The finer diagonal certificate is
+
+$$
+M(A)+2R-\mu I\succeq0.
+$$
+
+To prove it, write $E_{ij}=a e^{i\phi}$, $a>0$, for each unordered nonzero tail edge $ij$. Its contribution to $x^*(R-E)x$ is exactly
+
+$$
+a\left|\sqrt{\frac{w_j}{w_i}}x_i-e^{i\phi}\sqrt{\frac{w_i}{w_j}}x_j\right|^2.
+$$
+
+Its contribution to $x^*(R+M(E))x$ is the same square with the phase removed and the minus sign replaced by a plus sign. Summing over edges proves $R-E\succeq0$ and $R+M(E)\succeq0$. Thus
+
+$$
+Y=B+R-\mu I=(A-\mu I)+(R-E)\succeq0.
+$$
+
+This $Y$ is supported by $G$ and has nonnegative diagonal, so $M(Y)=M(B)+R-\mu I\succeq0$. Finally,
+
+$$
+M(A)+2R-\mu I=M(Y)+(R+M(E))\succeq0.
+$$
+
+In particular, $2\max_i r_i\le\mu$ guarantees PSD; strict inequality gives a positive reserve of at least $\mu-2\max_i r_i$. The weights need not come from an irreducible matrix or a positive Perron eigenvector. More generally, real diagonal loadings $S,T$ satisfying $S-E\succeq0$ and $T+M(E)\succeq0$ give $M(A)+S+T-\mu I\succeq0$ by the same argument.
+
+**The factor two is sharp for arbitrary Gram diagonals.** Even one omitted edge prevents a uniform improvement. For integers $m\ge1$, set
+
+$$
+\begin{aligned}
+H_m&=\begin{pmatrix}1&m&0&-1/4\\m&2m^2&m^2&0\\0&m^2&2m^2&m\\-1/4&0&m&1\end{pmatrix},\\
+\mu_m&=\frac{m^2}{4m^2+5},\qquad
+\nu_m=\frac{m^2}{4m^2+4},\qquad K_m=24H_m.
+\end{aligned}
+$$
+
+Take the safe support to be the path $0\!-\!1\!-\!2\!-\!3$, with omitted edge $03$. The signed and magnitude tail norms of $H_m$ both equal $1/4$; those of $K_m$ both equal $6$. This $K_m$ is the integer Gram matrix $C_m^TC_m$, where the nine rows of $C_m$ are
+
+$$
+\begin{gathered}
+(2,6m,6m,2),\quad(1,0,0,1),\quad(2,0,0,2),\\
+\text{three copies of }(2,2m,-2m,-2),\qquad
+\text{three copies of }(1,0,0,-1).
+\end{gathered}
+$$
+
+To verify the factorization directly, put $s_x=x_0+x_3$, $t_x=x_1+x_2$, $u_x=x_0-x_3$, $v_x=x_1-x_2$. Expansion gives
+
+$$
+24x^*H_mx=4|s_x+3mt_x|^2+5|s_x|^2+12|u_x+mv_x|^2+3|u_x|^2,
+$$
+
+exactly the squared rows above. Orthogonal decomposition into the symmetric and antisymmetric subspaces of coordinate reversal splits $H_m$ into
+
+$$
+P_m=\begin{pmatrix}3/4&m\\m&3m^2\end{pmatrix},\qquad
+N_m=\begin{pmatrix}5/4&m\\m&m^2\end{pmatrix}.
+$$
+
+The diagonal of $P_m-I/4$ is positive and its determinant is $m^2/2-1/8>0$. Also $\mu_m<1/4$ and
+
+$$
+\det N_m=\frac{m^2}{4}=(\operatorname{tr}N_m)\mu_m,
+\qquad\det(N_m-\mu_m I)=\mu_m^2>0.
+$$
+
+The first diagonal of $N_m-\mu_m I$ is positive too. Completing two-variable squares gives $H_m\succ\mu_m I$, hence $K_m\succ24\mu_m I$. Yet the explicit vector $z_m=(1,-1/m,1/m,-1)^T$ satisfies
+
+$$
+\frac{z_m^*M(H_m)z_m}{\|z_m\|^2}=-\nu_m.
+$$
+
+Expand directly, or note that deleting edge $03$ gives a path matrix annihilating $z_m$: making that edge positive instead gives quadratic form $-1/2$, while $\|z_m\|^2=2+2/m^2$. The loss from the guaranteed source reserve to this negative modulus direction, divided by the omitted-edge norm, is therefore at least
+
+$$
+4(\mu_m+\nu_m)
+=\frac{4m^2}{4m^2+5}+\frac{m^2}{m^2+1}
+>2-\frac{9}{4m^2}\longrightarrow2.
+$$
+
+For any proposed universal constant $c<2$, choose an integer $m$ with $m^2>9/[4(2-c)]$. Then
+
+$$
+z_m^*\bigl[M(K_m)-(24\mu_m-6c)I\bigr]z_m<0.
+$$
+
+This refutes the reserve with $c$ in place of $2$; no finite $m$ is claimed to attain the limiting equality. Every proper induced support is a forest, so its phases switch away and every proper principal modulus block retains its source's positive determinant. Dividing $K_m$ by $m^2$ also sends the tail norm to zero while its modulus remains indefinite: small absolute leakage must be compared with the source gap. Unequal diagonals are allowed here. Normalizing to unit diagonal is a diagonal congruence that changes both spectral reserve and tail operator norm, so this proof does not determine the optimal constant for correlation matrices. These integer Gram sources are not claimed to have native CM actions or tails.
+
+**No uniform signed-tail replacement constant.** Signed cancellation cannot by itself reduce the magnitude envelope. For an integer $r\ge1$, put $c=2^r$, $n=c^2$, and define the Walsh matrix on binary indices $i,j\in\{0,1\}^{2r}$ by
+
+$$
+W_{ij}=(-1)^{i\cdot j},\qquad
+E=\begin{pmatrix}0&W\\W^T&0\end{pmatrix},\qquad
+A=(c+1)I+E.
+$$
+
+The exponent uses the dot product modulo two. Equal rows have inner product $n$. For distinct rows, choose a bit where their binary indices differ and pair summands by flipping that bit: opposite signs cancel. Thus $WW^T=nI$, $E^2=c^2I$, and
+
+$$
+cI+E=\frac{(cI+E)^2}{2c}\succeq0,\qquad A\succeq I.
+$$
+
+Since $E$ has zero diagonal and trace, both eigenvalues $c,-c$ occur, and the minimum eigenvalue of $A$ is exactly $1$. Choose the empty graph as safe support; $E$ is precisely the full off-diagonal tail. Both nonzero blocks of $M(E)$ have every entry equal to $1$: its eigenvalues on the two constant-side vectors' span are $n,-n$, and it vanishes on vectors whose sum on each side is zero. Hence
+
+$$
+\begin{aligned}
+\|E\|&=c,&\|M(E)\|&=n,\\
+\lambda_{\min}M(A)&=c+1-n,&
+\frac{\lambda_{\min}A-\lambda_{\min}M(A)}{\|E\|}&=c-1\longrightarrow\infty.
+\end{aligned}
+$$
+
+All source entries are integers. Already $c\ge4$ refutes the incorrect $M(A)\succeq(1-2\|E\|)I$; the unbounded ratio rules out every dimension-independent signed-norm replacement constant. It violates neither the magnitude bounds nor the weighted certificate above. Exact sparsity, magnitude leakage and signed cancellation therefore have different guarantees. The six-cycle below makes the global omission concrete.
 
 ## Every proper principal block can still miss a cycle {#sec-ou-appb-cm-global-cycle-obstruction}
 
