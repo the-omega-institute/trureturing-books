@@ -394,6 +394,123 @@ There is also a representation-theoretic explanation: $\eta$ is induced from a n
 
 Local germs still realize the two order models $n_3,n_4$ exactly. Set $F_\chi(t)=t^{n_\chi}$: every subgroup linear-twist product is holomorphic, and the regular products are $t^3,t^4$, while respectively $F_4$ or $F_3$ has a pole. Both models preserve usual conjugation reality; exchanging the two real degree-three characters is a different character-table Galois symmetry. No common arithmetic Euler factors, global Hecke identities, functional equations or arithmetic realization are supplied. Classification and sharpness concern the specified local-order observation model, not a construction of actual Artin poles. Any new necessary condition containing zero and all thirteen generators and closed under addition excludes no vector of $M$; non-additive conditions require separate analysis.
 
+## Exact pole depths at fixed base-field order {#sec-om-appc-exact-a5-pole-depths}
+
+The first signed total order does not decide whether each prescribed multiplicity permits a pole. Integrality leaves isolated gaps: when the base-field order is zero, total orders four and five admit signed models, but total order six does not. The following complete manual derivation concerns the same seven inequalities and is not new Lean verification.
+
+Fix nonnegative integers $a,x$, with $x=m-a=3s+4d+5e$ and $s=b+c$. Every vector to be constructed must satisfy
+
+$$
+a,e,a+d,s,s+d,b+d+e,c+d+e\ge0.
+$$
+
+Every vector satisfying these conditions does have $x\ge0$: this is immediate for $d\ge0$, and follows from the depth bound below for $d<0$. First fix each potentially negative degree-three or degree-four coefficient, then combine the results.
+
+**Degree-three coefficients.** For a fixed integer $p\ge1$, such a vector with $b=-p$ exists if and only if
+
+$$
+\begin{cases}
+x\ge4,\quad x\ne6,&p=1,\\
+x\ge4p,&p\ge2.
+\end{cases}
+$$
+
+Exchanging $b,c$ gives the same conclusion, independently of $a$. For necessity put $t=d+e$. The seven inequalities give $t\ge p$ and $s,e\ge0$, so
+
+$$
+x=4t+e+3s\ge4p.
+$$
+
+If $p=1,x=6$, necessarily $t=1,e+3s=2$, hence $s=0,e=2,d=-1$, contradicting $s+d\ge0$. This vector cannot fill the order-six gap.
+
+For sufficiency when $p\ge2$, write $x-4p=3q+r$, with $q\ge0$ and $r\in\{0,1,2\}$, and take
+
+$$
+(b,c,d,e)=(-p,p+q,p-r,r).
+$$
+
+Here $d\ge0$, and substitution gives all seven nonnegative readings and the prescribed $x$. For $p=1$, the table covers every $x\ge4$ except six; take $b=-1,c=1+s$.
+
+| $x\bmod3$ | Minimum $x$ | $d$ | $e$ | $s$ |
+| --- | --- | --- | --- | --- |
+| $1$ | $4$ | $1$ | $0$ | $(x-4)/3$ |
+| $2$ | $5$ | $0$ | $1$ | $(x-5)/3$ |
+| $0$ | $9$ | $1$ | $1$ | $(x-9)/3$ |
+
+Each row has $s,d,e\ge0$ and $d+e\ge1$, verifying all seven inequalities.
+
+**Degree-four coefficients.** For a fixed integer $k\ge1$, such a vector with $d=-k$ exists if and only if $a\ge k$ and
+
+$$
+\begin{cases}
+x\ge2,\quad x\notin\{3,6\},&k=1,\\
+x\ge3,\quad x\ne5,&k=2,\\
+2x\ge3k,&k\ge3.
+\end{cases}
+$$
+
+With $d=-k$, the seven inequalities are equivalent to $a\ge k$ and
+
+$$
+e\ge0,\quad s\ge k,\quad s+2e\ge2k,\quad
+b,c\ge k-e,\quad b+c=s,\quad x=3s-4k+5e.
+$$
+
+Given $e,s$ satisfying the first three conditions, one can always take $b=k-e,c=s-k+e$. The necessary depth bound is
+
+$$
+2x-3k=(s-k)+5(s+2e-2k)\ge0.
+$$
+
+Small depths also have integer gaps. For $k=1$, the values $x=3,6$ require $3s+5e=7,10$, respectively. Neither $e=0$ nor $e=1$ gives an integer $s$; $e=2$ in the second equation gives $s=0<1$, and all other nonnegative $e$ exceed the available total. For $k=2,x=5$, one needs $3s+5e=13$: $e=0,1$ give no integer $s$, $e=2$ gives $s=1<2$, and the remaining values are too large.
+
+For sufficiency at $k=1,2$, use this table and the preceding $b,c$. Each row directly satisfies $s\ge k$ and $s+2e\ge2k$, covering every residue class not excluded above.
+
+| $k$ | $x\bmod3$ | Minimum $x$ | $e$ | $s$ |
+| --- | --- | --- | --- | --- |
+| $1$ | $2$ | $2$ | $0$ | $(x+4)/3$ |
+| $1$ | $1$ | $4$ | $1$ | $(x-1)/3$ |
+| $1$ | $0$ | $9$ | $2$ | $(x-6)/3$ |
+| $2$ | $0$ | $3$ | $1$ | $(x+3)/3$ |
+| $2$ | $1$ | $4$ | $0$ | $(x+8)/3$ |
+| $2$ | $2$ | $8$ | $2$ | $(x-2)/3$ |
+
+For $k=3$, the pairs $(e,s)=(1,4),(0,6),(2,3)$ give $x=5,6,7$, respectively. Increasing $s$ adds multiples of three, covering every $x\ge5$. For $k\ge4$, put
+
+$$
+\begin{aligned}
+h&=\lfloor k/2\rfloor,\qquad L=2k-h=\lceil3k/2\rceil,\\
+x-L&=3q+r,\quad q\ge0,\quad r\in\{0,1,2\},\\
+e&=h-r,\qquad s=2(k-e)+q.
+\end{aligned}
+$$
+
+Since $h\ge2$, we have $0\le e\le h$, $s\ge k$, $s+2e\ge2k$ and $3s-4k+5e=L+r+3q=x$. Every permitted input therefore has a witness, without a bounded enumeration. For prescribed $a\ge k$, the minimum total order is $a+\lceil3k/2\rceil$; the full conditions also retain the small-depth gaps above that minimum.
+
+**Which multiplicities force all coefficients nonnegative?** First, the input $a,x\ge0$ itself is feasible exactly when
+
+$$
+x=0;\qquad\text{or}\quad x=2,\ a\ge1;\qquad\text{or}\quad x\ge3.
+$$
+
+If $d\ge0$, the expression $x=3s+4d+5e$ cannot equal one or two. If $d=-k<0$, the depth bound excludes one, and $x=2$ forces $k=1,a\ge1$. Realize zero with $aE_1$ and two with $(a-1)E_1+T$. Every $x\ge3$ is $3u+4v+5w$ for nonnegative integers $u,v,w$: choose the representative $3,4$ or $5$ in its residue class modulo three and add multiples of three. Thus $aE_1+uE_3+vE_4+wE_5$ realizes every remaining input.
+
+Among these feasible inputs, every vector satisfying the seven inequalities is a genuine $A_5$ character with nonnegative coefficients if and only if
+
+$$
+x=0;\qquad\text{or}\quad a\in\{0,1\},\quad x\in\{3,6\}.
+$$
+
+Combine the two exact existence conditions for negative coefficients. The coefficients $a,e$ are already nonnegative; a degree-three coefficient can be negative exactly when $x\ge4,x\ne6$. The remaining feasible values are $x=0,2,3,6$. A negative degree-four coefficient requires exactly $a\ge1$ at two, or $a\ge2$ at three or six, and is impossible at zero. This proves both directions, with an earlier signed witness for every excluded feasible input. No vacuous conclusion at an infeasible input is counted.
+
+In the cases forcing nonnegativity, $x=3$ requires $d=e=0$ and $(b,c)=(1,0)$ or $(0,1)$; $x=6$ requires $d=e=0$ and
+
+$$
+(b,c)=(2,0),\ (1,1),\ (0,2).
+$$
+
+Indeed, the nonnegative degree sum $3b+3c+4d+5e=x$ admits no degree-four or degree-five term at three or six. Every signed witness can still be realized by meromorphic germs $F_\chi(t)=t^{n_\chi}$ whose monitored subgroup products are all holomorphic. They supply no arithmetic Euler factors, common Gamma factors, conductors or global functional equations. Completeness of the observation model is not existence of an actual Artin pole.
+
 ## Integral recovery and its single parity obstruction {#sec-om-appc-integral-hecke}
 
 Rational recovery of each label does not imply integral recovery. Retain the actual $A_5$ characters in the table, now allowing $n=(a,b,c,d,e)\in\mathbb Q^5$; a reading is still the dot product of a restriction-multiplicity row with $n$. Let $L\subseteq\mathbb Z^5$ be the integer span of all cyclic-subgroup linear-character rows. Then exactly
@@ -519,6 +636,14 @@ Every linear factor is holomorphic in the open strip, so $\zeta_A(\rho)\ne0$ for
 **Stronger local consequences for $A_5$.** The induction formula does not require cyclic $H$: every linear $\lambda$ of any $H\le G$ factors through $H/\ker\lambda$ and corresponds to a finite-order Hecke function over $K^H$. The same Brauer meromorphy, Artin induction and one-dimensional reciprocity inputs therefore give $\sum_\chi\langle\chi|_H,\lambda\rangle_H n_\chi\ge0$, without assuming higher-dimensional Artin holomorphy. For $G=A_5$, put $a=\operatorname{ord}_\rho\zeta_k$ and $m=\operatorname{ord}_\rho\zeta_K$ and apply the seven inequalities above.
 
 If $m\le2$, every irreducible factor is holomorphic, and only the trivial factor can have nonzero order, namely $a=m$. If $\zeta_k(\rho)\ne0$ and $m\le3$, every factor is again holomorphic; if $\rho$ is a zero of $\zeta_K$, then $m=3$ and exactly one degree-three factor has a simple zero, all others being nonzero. This follows from the nonnegative-coefficient degree sum $m=3b+3c+4d+5e$. Conversely, a pole in any factor requires $m\ge3$; equality permits only $n_3$, including a simple base-field zero. With nonvanishing base-field zeta it requires $m\ge4$, and equality at this local-order interface permits only $n_4$ and its label exchange. A simple zero of a degree-three factor can contribute a triple zero to the regular product; these are different simplicity questions. These are conditional local conclusions with standard analytic inputs retained. No actual point meeting their premises is exhibited, and no general Artin holomorphy, GRH or all-height simplicity is proved.
+
+The exact [fixed-order classification](#sec-om-appc-exact-a5-pole-depths) also gives a nonmonotone local holomorphy criterion. Retain the same nonzero meromorphic-germ, Artin induction and multiplicativity including ramified factors, one-dimensional Hecke holomorphy and regular Dedekind factorization inputs. The actual $a,m$ then satisfy all seven inequalities. Consequently every irreducible Artin factor is holomorphic at $\rho$ whenever
+
+$$
+m=a;\qquad\text{or}\quad a\in\{0,1\},\quad m-a\in\{3,6\}.
+$$
+
+In particular, if $\zeta_k(\rho)\ne0$ and $\operatorname{ord}_\rho\zeta_K=6$, the degree-three orders are exactly one of $(2,0),(1,1),(0,2)$, and all other nontrivial factors are nonzero. A simple base-field zero and total order seven give the same nontrivial-factor classification. An individual degree-three factor may still have a double zero. No Hecke GRH is used, and no actual zero or multiplicity is computed. Signed vectors permitted at other feasible multiplicities identify the boundary of the seven inequalities alone; they establish no arithmetic pole.
 
 ### Three divisor comparisons left by exact reconstruction {#sec-om-appc-artin-divisor-sandwich}
 
