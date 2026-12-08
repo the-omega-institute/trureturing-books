@@ -915,3 +915,34 @@ $$
 \int_0^\infty\left(1-\sqrt{\tfrac{1+\cos^m t}{2}}\right)\frac{dt}{t^2}.
 $$
 The even component's mean deficit follows from the rescaled zero count because the integrand's numerator is quadratic at zero and bounded in the tail. The odd component is $O(\min(|t|,1))$, so its mean is $O(h\log^2(1/h))$ and its square is lower order. For $m=1$ the integral is $1/2$. Substituting $t=2u$ and folding the even, $\pi$-periodic numerator gives half the integral of $(1-\cos u)/\sin^2 u$ from zero to $\pi/2$, which is $1/2$.
+
+## Landau readout through a finite phase grid {#ou-landau-finite-phase-grid}
+
+Use the zero–$\pi$ S arc and outer semicircle with the same proper-time history and the same signed arrival. The calibrated Hopf-height field produces contrast $D$. At a marked $\gamma$, set $\theta=\gamma D$. Let $Q_N(\theta)$ be the nearest $N$th-root phase with $N\ge2$, and put $\mu_N=\sin(\pi/N)/(\pi/N)$. The native common-reference model provides $N=12$ for the signed group and $N=6$ under the strict registered-lift guard.
+
+Draw a uniform independent angle $\alpha$ on the full circle, program $Q_N(\theta+\alpha)$, and retain $\alpha$ for the readout. The first Fourier coefficient of $Q_N$ is $\mu_N$. Within each cell $x=2\pi j/N+u$, the product $Q_N(x)e^{-ix}$ is $e^{-iu}$, for $-\pi/N\le u<\pi/N$. Thus
+$$
+\frac{\mathbb E_\alpha[e^{-i\alpha}Q_N(\theta+\alpha)]}{\mu_N}=e^{i\theta}.
+$$
+Choose the $X$ or $Y$ quadrature with equal probability in the balanced path experiment. For result $s\in\{\pm1\}$, record $2s\cos\alpha/\mu_N$ in the $X$ case or $2s\sin\alpha/\mu_N$ in the $Y$ case. Its mean at a given mark is $\cos(\gamma D)$ and its magnitude is at most $2/\mu_N$. The marked phase program uses the chosen angle and retains the common reference.
+
+For $M$ uniform midpoint offsets the angular quadrature has uniformly bounded error. The integrand $e^{-i\alpha}Q_N(\theta+\alpha)$ has total variation at most $2\pi+2N\sin(\pi/N)$. The midpoint quadrature error is at most this value divided by $2M$, by bounding each half-cell oscillation by its variation. A certified mark enclosure of radius $\eta$ adds at most $|D|\eta$ to the readout bias after the Fourier correction. For a fixed finite catalogue with exact inputs, a partition by its rounding boundaries also gives an exact finite integral by using the interval mean of $e^{-i\alpha}$.
+
+Average over signed zero occurrences uniformly through height $T$, counting multiplicities. With RH as input and $D=\log x>0$, the expectation rescaled by $N(T)/T$ tends to $-\Lambda_{\mathbb R}(x)/(2\pi\sqrt x)$. The bounded estimator gives order $(N(T)/T)^2\epsilon^{-2}\log(1/\delta)$ independent trials for additive tolerance $\epsilon$ and failure probability $\delta$ on the rescaled finite-height mean. The arithmetic remainder from the Landau limit is separate. [Fixed-base Landau sum](appendix-c.md)
+
+If finite marked and offset registers, their controlled phases, and their inverses are supplied, one can also estimate the same mean coherently. Keep the chosen offset and quadrature in the circuit, and with the bounded real outcome $Z$ rotate a flag to probability $(1+\mu_N Z/2)/2$. The success probability is $1/2+\mu_N G_T(D)/4$ for exact angular averaging. Here $G_T(D)$ is the unscaled cosine mean. Reflections about the preparation and success subspace give a two-dimensional rotation with eigenphases $\pm 2\arcsin\sqrt p$ for success probability $p$. Finite phase estimation and a median of independent rounds use order $(N(T)/T)\epsilon^{-1}\log(1/\delta)$ calls to the prepared port or its inverse at fixed grid order. This is a query count in the supplied finite circuit model. Coherent register construction and deterministic angle calibration have their own costs. The weighted readout and the coherent channel with the seed discarded are distinct observation maps.
+
+The strict six-phase grid has an equal-duration realization using three addresses per phase. Use the common product eigenray with left eigenphase $e^{i\pi/3}$ for $(1+i+j+k)/2$ and right eigenphase $e^{-i\pi/3}$ before conjugation for $(1+i+j-k)/2$. The chronological words below have overlap $1/2$ at every step from the registered lift. Exact signed quaternion products give their phases on that reference.
+
+| Exponent of $e^{i\pi/3}$ | Address word |
+| ---: | --- |
+| 0 | $(13,13,13)$ |
+| 1 | $(11,11,30)$ |
+| 2 | $(13,715,182)$ |
+| 3 | $(13,1001,11)$ |
+| 4 | $(13,13,2310)$ |
+| 5 | $(13,154,231)$ |
+
+Three addresses are minimal for a schedule returning one fixed initial reference ray with all six phases. An entangled reference gives only $\pm1$. A product reference attaining a primitive sixth phase uses body-diagonal eigenrays whose positive eigenangle generators have the same nonzero coset modulo the coordinate subgroup. If their powers are $x,y$ modulo six, the strict coset constraint is $x+y=0\bmod3$ and the relative phase is $e^{i(x-y)\pi/3}$. To get phase $-1$, this forces $(x,y)=(3,0)$ or $(0,3)$, both the signed action $-I$. Two literal trigrams cannot multiply to $-1$ on either side, since the second factor would have scalar part $-1/2$. This proves the lower bound.
+
+The angular offset can be drawn from one root cell of length $a=2\pi/N$, since $e^{-i\alpha}Q_N(\theta+\alpha)$ is periodic with that period. In this cell the midpoint bias of the normalized complex estimator is at most $(a+2\sin(a/2))/(2M\mu_N)$. Alternatively, for $N\ge3$ use only the $X$ analyzer with offsets $u+ka$, where $u$ is uniform in one cell and $k$ is uniform on all root indices. The first harmonic of $\operatorname{Re}Q_N$ has coefficient $\mu_N/2$, because averaging $\exp(-2ika)$ gives zero. Then $2s\cos\alpha/\mu_N$ alone is unbiased for $\cos\theta$. For the real two-root grid the gain is $\mu_2$ and the factor is $s\cos\alpha/\mu_2$.
