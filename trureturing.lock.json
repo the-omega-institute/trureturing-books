@@ -16124,6 +16124,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/ThreeEmitterExchange.modal_linewidth": {
+      "module": "D5/S3/Geometry/Lorentz/ThreeEmitterExchange",
+      "name": "D5.S3.Geometry.Lorentz.ThreeEmitterExchange.modal_linewidth",
+      "kind": "theorem",
+      "statement_id": "sha256:9879abc4a62ad538c0dade92effddb6131ccdf0f2d4d5ad1e4ceecbb25489b9e",
+      "line": 30,
+      "signature": "theorem modal_linewidth (x j a b : ℝ) (w : ℂ) (hw : w ^ 2 = ((x : ℂ) - (b : ℂ) / 2 * Complex.I) ^ 2 + 8 * ((j : ℂ) - (a : ℂ) / 2 * Complex.I) ^ 2) : let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/ThreeEmitterQuadrupole.min_rate_quartic": {
+      "module": "D5/S3/Geometry/Lorentz/ThreeEmitterQuadrupole",
+      "name": "D5.S3.Geometry.Lorentz.ThreeEmitterQuadrupole.min_rate_quartic",
+      "kind": "theorem",
+      "statement_id": "sha256:ba0316eadf446ca3d940f01dfc14523fcd9f990e15c6f090f1e2ab47b14f6f3b",
+      "line": 373,
+      "signature": "theorem min_rate_quartic : (∀ y : ℝ, y ≠ 0 → |y| ≤ 1 → |determinant y / y ^ 4 - 20 / 441| ≤ (5 / 24) * y ^ 2) ∧ Tendsto (fun y => determinant y / y ^ 4) (𝓝[≠] (0 : ℝ)) (𝓝 (20 / 441)) ∧ Tendsto (fun y => minRate y / y ^ 4) (𝓝[≠] (0 : ℝ)) (𝓝 (20 / 1323))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D.sixteen_timelike_ricci_design": {
       "module": "D5/S3/Geometry/Lorentz/TimelikeRicciDesign4D",
       "name": "D5.S3.Geometry.Lorentz.TimelikeRicciDesign4D.sixteen_timelike_ricci_design",
