@@ -920,3 +920,47 @@ The previously proved positive attainment now forces exactly $m$ distinct roots.
 For $m=3$ the magnitudes in increasing order are $1/5,4/5,1$. After rescaling and reflection the extremizer is $(-5,-1,-1,-1,4,4)$, with $d_{\rm rec}=3/2$ and $|e_5|=216$. Thus $\mathcal B_6=3/(2\cdot216^{1/5})$.
 
 For $m=4$, the Chebyshev combination is $(y+1)(24y^2-8y-4)/3$. The two interior magnitudes are $r_2=(2\sqrt7-1)/7$ and $r_3=(2\sqrt7+1)/7$. The full list can be written $(-1,-r_2,-r_2,1/7,1/7,1/7,r_3,r_3)$. The largest absolute opposite sum is $r_2-1/7$, since $r_2>3/5$ and $4/5<r_3<1$. The root coefficient has $7|e_7|^{1/7}=24^{3/7}$ from the formula for $|c|$. This gives $\mathcal B_8=(\sqrt7-1)/24^{3/7}$.
+
+#### The optimal constant as the number of widths grows {#ou-native-large-even-width-design}
+
+Put $N=2m-1$ and let $\rho$ be the unique solution of $\tan\rho=\rho$ in $(\pi,3\pi/2)$. The geometric factor and the optimal leading constant $K_m=\mathcal B_{2m}(2^{2m}M_m)^{-1/N}$ satisfy
+
+$$
+N\mathcal B_{2m}\longrightarrow \sqrt{1+\rho^2}-1,\qquad
+N K_m\longrightarrow \frac{8}{3\sqrt3}\big(\sqrt{1+\rho^2}-1\big).
+$$
+
+The coefficient $K_m$ is obtained by taking the small-noise limit at fixed $m$ before allowing $m$ to grow.
+
+Write the extremal magnitudes as $0<r_1<\cdots<r_m=1$. Start with the outer pair in the signed sorted list and work inward. The unique outermost magnitude $r_m$ pairs with one copy of $r_{m-1}$. Its other copy then pairs with one of $r_{m-2}$, continuing until $r_2$ pairs with one of the three copies of $r_1$. The two remaining copies form the middle pair. Hence $2d_{\rm rec}(t^\star)=\max(2r_1,r_{j+1}-r_j:1\le j<m)$.
+
+In the Chebyshev expression put $y=-\cos\phi$ and $u=N\phi/2$. The magnitudes are values of $r(u)=\sqrt{N^{-2}+(1-N^{-2})\sin^2(u/N)}$. The endpoints correspond to $u=0,N\pi/2$. The interior equation $\sin(m\phi)=\frac{m}{m-1}\sin((m-1)\phi)$ gives $\tan u=N\tan(u/N)$ on $0<u<N\pi/2$, since $\cos(\phi/2)>0$ and the equation rules out $\cos u=0$. For each $j=1,\ldots,m-2$ there is a solution $u_j\in(j\pi,(j+1/2)\pi)$, by the sign at the left endpoint and the pole at the right. Their count exhausts the $m-2$ interior roots.
+
+The phase $u_j-j\pi$ is at least $\arctan\pi$, since $N\tan(u_j/N)\ge u_j\ge\pi$. It is less than $\pi/2$, and the upper endpoint has phase $\pi/2$ at index $m-1$. All $u$-gaps after the first are at most $C=3\pi/2-\arctan\pi$. The derivative of $r$ lies in $[0,1/N]$, because $r(u)\ge\sqrt{1-N^{-2}}\sin(u/N)$. All later magnitude gaps are therefore at most $C/N$.
+
+On $[\pi,3\pi/2]$ we have uniform convergence $N\tan(u/N)\to u$ as $N\to\infty$. The pole and the left endpoint cannot be limit points of $u_1$, and $\tan u-u$ increases strictly in the open interval. Thus $u_1\to\rho$ and $N(r(u_1)-r(0))\to\sqrt{1+\rho^2}-1$. This limit exceeds $2$ and $C$. For the strict comparison, $\rho>3\pi/2-1/3$ follows from $\rho=\pi+\arctan\rho$ and $\pi>3$. Also $C<22/7+1/3$. The rational inequality $1+(3\cdot157/100-1/3)^2>(1+22/7+1/3)^2$, with $157/50<\pi$, gives the conclusion. For all sufficiently large $m$, the first gap gives the bottleneck distance. Finally, $|e_{2m-1}(t^\star)|^{1/N}=(2\sqrt{m/(m-1)})^{1/N}\sqrt{(1-N^{-2})/4}\to1/2$. This proves the geometric limit.
+
+To obtain the optimal design limit, let $n=m-1$ and let $J_m$ be the minimum of $\|x^mP\|_{L^2([0,1])}$ over monic degree-$n$ polynomials. The polynomial
+
+$$
+Q_n(x)=\frac{x^{-2m}}{n!}\frac{d^n}{dx^n}\big[x^{2m+n}(x-1)^n\big]
+$$
+
+has leading coefficient $L=\binom{2m+2n}{n}$. Integration by parts $n$ times against lower-degree polynomials gives orthogonality for weight $x^{2m}$. The bracket has zeros of order at least $n$ at both endpoints, so the boundary terms vanish. Integrating against $Q_n$ itself gives $\int_0^1 x^{2m}Q_n(x)^2\,dx=L\int_0^1 x^{2m+n}(1-x)^n\,dx=1/(2m+2n+1)$. Therefore the monic minimizer is $Q_n/L$ and $J_m=1/(\sqrt{4m-1}\binom{4m-2}{m-1})$.
+
+For any polynomial $R$ of degree at most $N$ on $[0,1]$, Markov's inequality gives $\|R'\|_\infty\le2N^2\|R\|_\infty$. Within distance $1/(4N^2)$ of a maximizer of $|R|$, its absolute value is at least half the maximum. The neighborhood inside $[0,1]$ has length at least $1/(4N^2)$, even at an endpoint. Thus $\|R\|_\infty\le4N\|R\|_2$. Applying this to $R=x^mQ_n/L$ and using $\|R\|_2\le\|R\|_\infty$ gives $J_m\le M_m\le4NJ_m$. Stirling's formula gives $M_m^{1/N}\to\sqrt{27}/16$. Together with $2^{2m/N}\to2$, this yields the stated limit for $K_m$.
+
+#### Sharp testing separation with bounded errors {#ou-native-paired-reciprocity-testing}
+
+Fix $m\ge2$, the same Cayley range, and an error probability budget $0\le\beta<1/2$. Test sign symmetry against $d_{\rm rec}(\tau)\ge\delta$ using at most $m$ paired readings. At amplitude $\sqrt v$ the answer is $F_\tau(\sqrt v)+e(v)$, where $e$ is any function bounded by $\eta$ and chosen independently of the test's random coins. Let $\delta_\star(\eta,\beta)$ be the infimum of the positive separations admitting a test with each error probability at most $\beta$ uniformly. For deterministic or randomized adaptive queries, the sharp limit is
+
+$$
+\lim_{\eta\downarrow0}\eta^{-1/(2m-1)}\delta_\star(\eta,\beta)
+=2^{1/(2m-1)}K_m.
+$$
+
+For the upper bound, use the $m$ optimal fixed alternating amplitudes and accept sign symmetry if each received reading has magnitude at most $\eta$. The paired readout is zero on sign-symmetric lists, so all null answers pass. An accepted candidate satisfies $|F_\tau(\sqrt{v_i})|\le2\eta$ at each fixed amplitude by the triangle inequality. All separations strictly larger than the radius of this feasible set admit a zero-error test. The fixed-design radius at budget $2\eta$ has the stated leading coefficient.
+
+For the lower bound, use the uniform all-zero-transcript construction at budget $2\eta$. For every $\varepsilon>0$ and sufficiently small $\eta$, it gives one $\tau^\eta$ with $|F_{\tau^\eta}(\sqrt v)|\le2\eta$ simultaneously for all $v$, and $d_{\rm rec}(\tau^\eta)\ge(K_m-\varepsilon)(2\eta)^{1/(2m-1)}$. Take any null list and give it the fixed error function $F_{\tau^\eta}(\sqrt v)/2$. Give the alternative the opposite error function. Both budgets are valid and yield identical responses at every permitted amplitude. For each random seed the query sequence and decision agree, including repeated queries and early stopping. The two error probabilities sum to one, so both cannot be at most $\beta$. This proves the matching lower limit.
+
+The midpoint construction uses prechosen error functions. The upper bound only needs the magnitude bound per reading. The same limit therefore holds if an error is allowed to depend on the previous queries and answers.

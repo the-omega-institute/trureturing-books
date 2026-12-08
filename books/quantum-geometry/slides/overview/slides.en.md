@@ -322,12 +322,12 @@ section: "Part IV · theorems"
 <div class="body">
   <p class="kicker">Theorem 13.11 · Corollary 13.9</p>
   <h2 class="t">Classical models cap at <em>2</em>, the CHSH operator at <em>2√2</em></h2>
-<TheoremCard class="compact mt-s" label="Theorem 13.11" title="The CHSH bound of finite deterministic fiber models is exactly 2" gid="D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_bound_is_exact" cite="thm-classical-chsh-bound-exact">
+<TheoremCard class="compact mt-s" label="Theorem 13.13" title="The CHSH bound of finite deterministic fiber models is exactly 2" gid="D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_bound_is_exact" cite="thm-classical-chsh-bound-exact">
 
 For a nonnegative normalized weight $\mu$ on a finite fiber, every deterministic fiber model has $\lvert\operatorname{classicalCHSH}(\mu, \mathrm{model})\rvert \le 2$, and $2$ is the greatest of these values.
 
 </TheoremCard>
-<TheoremCard class="compact mt-s" label="Corollary 13.9" title="The fixed two-qubit CHSH operator has maximum expectation 2√2" gid="D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest" cite="cor-fixed-chsh-tsirelson">
+<TheoremCard class="compact mt-s" label="Corollary 13.11" title="The fixed two-qubit CHSH operator has maximum expectation 2√2" gid="D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest" cite="cor-fixed-chsh-tsirelson">
 
 Over all two-qubit states $\rho$, the values of $\operatorname{Re}\operatorname{Tr}(\rho \cdot \mathrm{chshOperator})$ have greatest element $2\sqrt2$: some state attains it, none exceeds it.
 
