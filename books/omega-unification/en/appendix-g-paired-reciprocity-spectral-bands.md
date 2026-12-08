@@ -196,3 +196,42 @@ For a fixed library of $D$ bands of positive length and caps satisfying $\alpha\
 For a single randomized query with $\theta\ge(m-1)/D$, the sharp one-query formula also holds in this joint limit with $L(W)$ evaluated in the conditioned arcsine laws. For a rectangular set $S$, the upper bound follows from the square-band joint limits and the minimum over $W$. For the lower bound choose a maximizing vector for the limiting rectangular problem, keep fixed slack in its constraints, and use the same real-root perturbation. Convergence of all its band moments preserves the slack for large $X$. The finite set of joint radius limits and the uniform sphere lower bound for $p\notin\mathcal P_\theta$ give the joint limit of the optimized separation. If $\theta<(m-1)/D$, the sphere lower bound stays positive uniformly over all $X$ for which the band laws exist.
 
 The global $s$-query threshold also holds for libraries drawn from the finite zeta spectra in the joint limit $X\to\infty$, $\eta\downarrow0$. For the upper side use fixed bands of positive length tending toward the alternating nodes. Each such library exists for all sufficiently large $X$, and the joint square-band radius limit gives its upper coefficient. The coefficients tend to $K_m$ before the factor $2^{1/N}$ as the limiting arcsine bands narrow. Both lower bounds are uniform over band laws and so apply to libraries chosen using $X$ and $\eta$.
+
+## Scalar spectral readings and reflection symmetry {#ou-native-scalar-band-reflection-bias}
+
+A single scalar band mean equals its paired contrast for every width list exactly when the conditional law of $x=2U-1$ is invariant under $x\mapsto-x$. This equality holds in the limiting zeta law. On every fixed interior band at large finite scale, the scalar mean has a negative correction of order $1/\log X$. After subtracting the known scalar baseline at all widths one, the remaining correction has size comparable to $\lVert\tau\rVert_2^2/\log X$.
+
+Write $F_{X,J}(\tau)$ for the conditional scalar mean of $\phi_R$, and retain $Y_{X,J}(\tau)$ for the paired contrast. Set
+
+$$
+W_\tau(x)=\frac{Q_R(x)^{-1}+Q_R(-x)^{-1}}2,\qquad
+\Psi_\tau(x)=2^k x^{k-1} W_\tau(x).
+$$
+
+The reflection identity $\phi_{R^{-1}}(x)=-\phi_R(-x)$ gives $F_{X,J}(\tau)-Y_{X,J}(\tau)=\mathbf E_{X,J}\Psi_\tau(x)$. The integrand is odd, so a reflection-invariant law gives equality. Conversely, take $\tau=(z,0,\ldots,0)$ for $|z|<\tau_0$. Then $W_\tau(x)=(1-z^2x^2)^{-1}$. Equality for all such $z$ and power-series uniqueness give $\mathbf E[x^{k-1}(x^2)^n]=0$ for every $n\ge0$. Thus the signed difference of the positive and negative pushforwards to $v=x^2$, weighted by $v^{(k-1)/2}$, annihilates every polynomial. Polynomial density on the compact band forces that measure to vanish. The weight has positive minimum on the band, so the conditional law is reflection invariant. The limiting quarter-circle law stays invariant under this reflection when conditioned on an amplitude band.
+
+For the finite scale put $T=\sqrt X$, $y=\gamma/T$, $x(y)=(1-y^2)/(1+y^2)$ and $L=\log(T/(2\pi))$. For a fixed positive-length band $J\subset(0,1)$, the set $I_J=\{y>0:x(y)^2\in J\}$ consists of two compact intervals exchanged by $y\mapsto1/y$. Write $d\lambda=dy/(1+y^2)$ and $Z_J=\int_{I_J}d\lambda$. Inversion preserves $d\lambda$ and reverses the sign of $\log y$. For any $C^1$ function $g$ of $x$, Abel summation gives
+
+$$
+\mathbf E_{X,J}g(x)=\frac1{Z_J}\int_{I_J}g(x(y))\,d\lambda(y)
+ +\frac1{LZ_J}\int_{I_J}g(x(y))\log y\,d\lambda(y)
+ +O_J\!\left(\frac{\lVert g\rVert_{C^1}}{T}\right).
+$$
+
+The Riemann–von Mangoldt formula gives the positive-ordinate count $N_\zeta(t)=\frac{t}{2\pi}(\log(t/(2\pi))-1)+O(\log t)$. On the two scaled intervals the main term yields the weighted sum $\frac{T}{2\pi}\int_{I_J}g(x(y))(L+\log y)\,d\lambda(y)$. The counting remainder contributes $O_J(\lVert g\rVert_{C^1}\log T)$, including endpoint atoms whose multiplicities are $O_J(\log T)$. The common $T^{-2}$ resolvent factor cancels in the conditional mean. For $g=1$ the $\log y$ integral vanishes by inversion, and the remaining normalization gives the formula. [Counting asymptotic for the resolvent law](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale)
+
+Define $c_J(\tau)=Z_J^{-1}\int_{I_J}\Psi_\tau(x(y))\log y\,d\lambda(y)$. Then $F_{X,J}(\tau)-Y_{X,J}(\tau)=c_J(\tau)/L+O(T^{-1})$, uniformly on the parameter cube. The leading coefficient is strictly negative and bounded away from zero there because $x(y)$ and $\log y$ have opposite signs, are bounded away from zero in magnitude on $I_J$, and $W_\tau$ has a positive uniform lower bound.
+
+After subtracting $F_{X,J}(0)$ the same expansion applied to the odd difference $\Psi_\tau-\Psi_0$ gives
+
+$$
+F_{X,J}(\tau)-F_{X,J}(0)-Y_{X,J}(\tau)
+=\frac{c_J(\tau)-c_J(0)}{L}
+ +O\!\left(\frac{\lVert\tau\rVert_2^2}{T}\right).
+$$
+
+Smoothness and $W_{-\tau}=W_\tau$ bound $\lVert W_\tau-1\rVert_{C^1}$ by $O(\lVert\tau\rVert_2^2)$. The arithmetic–geometric mean inequality gives
+$W_\tau(x)\ge\prod_j(1-\tau_j^2x^2)^{-1/2}\ge1+\tfrac12x^2\lVert\tau\rVert_2^2$.
+Integrating against the signed factor $x^{k-1}\log y$ bounds $c_J(0)-c_J(\tau)$ above and below by positive multiples of $\lVert\tau\rVert_2^2$. Because $L/T\to0$, the negative sign and quadratic size of the calibrated correction are uniform for all nonzero $\tau$, including reciprocal lists with zero paired contrast.
+
+For any fixed finite library let $b_X$ bound the maximum absolute calibrated correction, so $b_X=O(1/\log X)$. At each input the scalar reply box at error $\eta$ contains the paired reply box at $\eta-b_X$ for $\eta>b_X$, and is contained in the paired box at $\eta+b_X$. These inclusions follow by translating the prechosen per-band errors by the input's correction vector, so they also hold for adaptive histories. With the same budget of band replies and error caps, the optimal scalar separation is between the two paired separations. Thus any sharp joint asymptotic on the fixed library transfers when $\eta\log X\to\infty$. The scalar observation uses one evaluation per band and its exact known baseline. The paired observation uses the half-difference of two evaluations.
