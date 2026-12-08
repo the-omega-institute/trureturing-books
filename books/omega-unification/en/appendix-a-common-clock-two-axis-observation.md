@@ -266,6 +266,90 @@ The map $(s,t)\mapsto R_2(t)R_1(s)x_0$ is bi-Lipschitz on a sufficiently small f
 
 If $G_0$ exceeds a sufficiently large constant times $\lambda\theta^{-(p-1)^2/p^2}$, the first per-copy loss $\lambda n_1^{1-1/p}$ leaves at least half its inherited norm. The first union then has norm at least a fixed multiple of $\theta^{-(p-1)/p^2}G_0$, which also exceeds twice the second per-copy loss $\lambda n_2^{1-1/p}$. Thus the final union amplifies by a factor of order $n_1^{1/p}n_2^{1/p}$. Dividing the global norm bound $C(\lambda/\theta)B$ by this factor gives the claimed estimate. The lower-$G_0$ case satisfies it directly since $B\ge1$.
 
+## A global upper bound at cubic error for $p=2$
+
+For the original two perpendicular tangent controls, suppose $\lambda=\varepsilon/L\asymp\theta^3$. Then
+$$
+D_2(\theta,\varepsilon,L)\lesssim L\theta^{15/11}.
+$$
+The constants are uniform for small $\theta$ with fixed comparison constants in the budget. Along with the periodic witness, this bounds the oscillation between orders $L\theta^{10/7}$ and $L\theta^{15/11}$.
+
+Let $a=\|f-\int f\|_\infty/L$. Choose a point $x_0$ attaining this deviation and let $g$ be the positive part of the signed centered observation, where the sign gives $g(x_0)=La$. The word-covering bound gives $\|g\|_2/L\lesssim\lambda/\theta$, since its logarithmic factor is bounded at these budgets. The preceding cap bound gives $a=O(\theta^{5/4})=o(\theta)$. If the absolute coordinate of $x_0$ perpendicular to the two axes is at least $1/4$, the bound from the regular patch gives $a=O(\theta^{11/8})$. We treat the other points using the radius about one of the axes.
+
+Among the two axes, take $u$ to have the larger absolute coordinate at $x_0$, and call the other $v$. Rotate first about $v$ in a sign for which the absolute normal coordinate of $x(s)=R_v(s)x_0$ grows at $s=0$. For $0\le s\le\tau$ with fixed small $\tau>0$, the $u$ coordinate stays bounded away from zero, and the normal coordinate $z(s)$ has fixed sign with $|z(s)|\asymp |z(0)|+s$. This follows from the derivative of the normal coordinate, which is the signed $u$ coordinate. The $v$ coordinate $w$ stays fixed.
+
+Take the starting chord cap of radius $r=c_0a$ with $c_0$ small. Its restricted norm divided by $L$ is $G_0\asymp a^2$. Set $M=G_0/\lambda$ and $n=\lfloor c_1\min(M^2,\theta^{-1})\rfloor$, with $c_1$ small. To rule out $a\ge K\theta^{15/11}$, assume this inequality for a fixed large $K$. Then $n$ tends to infinity, and $R=n\theta\le\tau$. The first $n+1$ shifted caps are disjoint since their centers have separation at least $c\theta$. The disjoint-shift bound gives normalized loss at most $\sqrt n\,\lambda\le G_0/2$ on each cap before any thinning.
+
+In the latter half of the first orbit segment, put $Z=|z(0)|+R$ and $\sigma=(w^2+Z^2)^{1/2}$. The radius $\rho(s)=(w^2+z(s)^2)^{1/2}$ about $u$ is comparable to $\sigma$, monotone there, and has derivative of absolute value at least $c Z/\sigma$. Retain one in every $k=\lceil C_2\max(1,r\sigma/(\theta Z))\rceil$ centers in this half. Large fixed $C_2$ ensures that their radial spacing is at least $4r$. There are order $n/k$ retained caps because $k=o(n)$ under the assumed lower bound on $a$, as shown below. Their union $F$ has restricted normalized norm $G_1\gtrsim G_0\sqrt{n/k}\gtrsim\lambda n/\sqrt k$.
+
+For the second propagation use a word of $m=\lceil C_3\max(1,r/(\theta\sigma))\rceil$ original steps about $u$, repeated up to $n_2=\lfloor\tau/(m\theta)\rfloor$ times. Within the shifts of any retained center the chord separation is at least $4r$ because its speed is comparable to $\sigma$. Across different centers the radius about $u$ stays fixed under every shift. That radius is a $1$-Lipschitz function of position, so radial spacing again ensures separation at least $4r$. Thus the whole intermediate shifted unions are disjoint.
+
+The product of strides satisfies
+$$
+k m\lesssim 1+\frac{a}{\theta R},\qquad
+\frac{\theta n^2}{km}\gtrsim\min\!\left(\theta n^2,\frac{\theta^3n^3}{a}\right).
+$$
+For the first bound multiply $1+O(a\sigma/(\theta Z))$ and $1+O(a/(\theta\sigma))$, using $R\le Z\le\sigma\lesssim1$ and $a=o(\theta)$. When $n\asymp a^4/\theta^6$, the two terms in the minimum have orders $a^8/\theta^{11}$ and $a^{11}/\theta^{15}$. The first grows uniformly under $a\ge K\theta^{15/11}$, and the second is bounded below by $K^{11}$ times a fixed constant. In the capped case $n\asymp1/\theta$, the terms have orders $1/\theta$ and $1/a$. The same stride bounds give $k=o(n)$ and $m\theta=o(1)$. In the uncapped case the pertinent bounds are $k/n\lesssim 1/n+\theta^{10}/a^7$ and $m\theta\lesssim\theta+\theta^5/a^3$. In the capped case both limits follow from $a=o(\theta)$.
+
+Since the $m$-step word costs at most $m\varepsilon$ in discrepancy, the second disjoint propagation has normalized loss per union at most $\lambda m\sqrt{n_2}\lesssim\lambda\sqrt{m/\theta}$. For sufficiently large $K$, the stride bound makes this at most $G_1/2$. The last union then gives
+$$
+\|g\|_2/L\gtrsim G_1\sqrt{n_2}
+\gtrsim(\lambda/\theta)\sqrt{\theta n^2/(km)},
+$$
+contradicting the global norm bound. Hence $a=O(\theta^{15/11})$, which gives the oscillation estimate. The same proof applies to the paired six-prime retained-zero preparation under RH, because its bounded positive density makes both discrepancy budgets comparable to their sphere-area values.
+
+### Extension to every fixed finite $p>1$
+
+Let $J=p^2+2p+3$ and let $B=[1+\log_+(\theta/\lambda)/\log(1/\theta)]^c$ be the original covering factor. For small enough $\theta$ and $0<\lambda\le c_p\theta^{2+1/p}$, the same orbit argument gives
+$$
+\frac{D_p}{L}\lesssim_p
+\max\left\{
+\lambda^{p/(p+2)}\theta^{-(p-1)^2/[p(p+2)]}B^{(p-1)/(p+2)},
+\bigl(\lambda^p\theta^{-(p-1)}\bigr)^{(p+1)/J}B^{p(p-1)/J}
+\right\}.
+$$
+Both terms improve the preceding all-scale cap exponent at every fixed polynomial budget strictly below $\theta^{2+1/p}$.
+
+The preceding cap estimate ensures $a<\theta$ for small $c_p$. Use $G_0\asymp a^{1+2/p}$ and choose $n=\lfloor c_1\min((G_0/\lambda)^{p/(p-1)},\theta^{-1})\rfloor$. This keeps the first loss $\lambda n^{1-1/p}$ below $G_0/2$. Near the rank-defect plane use the same strides $k,m$, so $km\lesssim1+a/(\theta^2n)$. On the fixed regular patch use $k=m=1$ and the regular two-angle rectangle. In both cases define
+$$
+X=\frac{\theta^{p-1}n^p}{km}
+\gtrsim\min\!\left(\theta^{p-1}n^p,\frac{\theta^{p+1}n^{p+1}}{a}\right).
+$$
+For large $X$, the inequalities $k/n\le(n\theta)^{p-1}/X$ and $m\theta\le(n\theta)^p/X$ give enough first centers and allow the full second interval of length $n_2\asymp1/(m\theta)$. The first retained norm is at least $c\lambda n/k^{1/p}$. The second per-copy loss is at most $C\lambda m^{1/p}\theta^{-1+1/p}$, with ratio to the retained norm at most $C X^{-1/p}$. Thus the final union has normalized norm at least $c(\lambda/\theta)X^{1/p}$. If $X$ exceeds a sufficiently large multiple of $B^p$, this contradicts the global Haar bound.
+
+In the uncapped case, substitute $n\asymp a^{(p+2)/(p-1)}\lambda^{-p/(p-1)}$. If $a$ exceeds a large fixed multiple of both displayed upper terms, each term in the lower bound for $X$ exceeds the required multiple of $B^p$. In the capped case, $X\gtrsim\theta^{-1}$. Above the very fine threshold $\exp[-A_pS\log(S+2)]$ with $S=\log(1/\theta)$, we have $B^p=O((\log(S+2))^{cp})=o(\theta^{-1})$. Below that threshold the sharp cap estimate from the adaptive propagation proof implies the new bound directly. This covers the full stated range.
+
+### Three propagations near an original axis
+
+At the cubic $p=2$ budget, suppose the point attaining the maximum absolute deviation lies within chord distance $C_*\theta^{5/36}$ of one of the original axis points or its antipode, with $C_*$ fixed. Then the normalized deviation is $a\lesssim_{C_*}\theta^{25/18}$.
+
+Assume $a\ge K\theta^{25/18}$ with $K$ a large fixed constant. The global $15/11$ bound ensures that the first length $n$ is uncapped, so $n\asymp a^4/\theta^6$ and $R=n\theta=O(\theta^{5/11})$. The subsequence of the first orbit gives $G_1\gtrsim\lambda n/\sqrt k$. For the second orbit use the same stride $m$, and now take
+$$
+j_2=\left\lfloor c_2\min\left\{\frac{n^2}{km^2},\frac{R}{m\theta\sigma}\right\}\right\rfloor.
+$$
+Small fixed $c_2$ keeps the loss per copy below $G_1/2$. Its angular extent is at most $c_2R/\sigma\le c_2$. All shifted unions are therefore disjoint. A second shift moves any center by at most $C\sigma m\theta j_2\le CR$. The first shift moves the center by at most $R$, and the cap radius satisfies $r/R=O(\theta^5/a^3)=o(1)$. Thus the whole resulting union $F_2$ lies within chord distance $C_*'R$ of $x_0$ for a fixed radius constant $C_*'$. Its normalized norm is at least $c\lambda n\sqrt{j_2/k}$.
+
+The two quantities determining whether this norm can survive a third propagation are
+$$
+X_a=\frac{\theta n^3}{k^2m^2},\qquad
+X_b=\frac{\theta n^2}{km\sigma}.
+$$
+The earlier product estimate gives $X_a\gtrsim\min\{a^{12}/\theta^{17},a^{18}/\theta^{25}\}$. For $X_b$ put $d=a/\theta$. The same stride estimates with their radius factors give $km\sigma\lesssim \sigma+d+d\sigma^2/R+d^2\sigma/R$. The last term is absorbed by $\sigma$ since $d^2/R\asymp\theta^3/a^2=o(1)$. Write $x_0=(u\cdot x_0)u+w v+z_0 N$ for the unit normal $N$ to the axis plane. Both projections $w,z_0$ vanish at $\pm u$, giving $|w|+|z_0|\le2d(x_0,\{\pm u\})$. The near-axis hypothesis and the bound on $R$ therefore give $\sigma\lesssim_{C_*}\theta^{5/36}$. Thus
+$$
+X_b\gtrsim\min\left\{\frac{a^8}{\theta^{11}\sigma},\
+                       \frac{a^7}{\theta^{10}},\
+                       \frac{a^{11}}{\theta^{15}\sigma^2}\right\}.
+$$
+Both $X_a$ and $X_b$ exceed any prescribed constant by taking $K$ sufficiently large and $\theta$ small. In particular the two expressions before the floor defining $j_2$ tend to infinity, since $\theta n=R=o(1)$. The first thinning likewise has $k/n\lesssim 1/n+\theta^{10}/a^7=o(1)$.
+
+For the third orbit return to axis $v$. Use a word of length $m_3=\lceil C_3 R/\theta\rceil$ for a fixed $C_3$ larger than the radius constant for $F_2$. The orbit of the enclosing cap center has speed bounded below, so the circle chord formula separates every pair of distinct shifted centers by at least $c m_3\theta$ in a fixed small angular interval. Taking $C_3$ larger than four times the radius constant divided by $c$ makes the enclosing caps disjoint. Every intermediate shifted union lies in its respective cap. There are $j_3\asymp 1/R$ such shifts, with normalized loss per shift at most $C\lambda m_3\sqrt{j_3}\lesssim\lambda\sqrt{n/\theta}$. By the bound on $j_2$, the ratio of $G_2$ to $\lambda\sqrt{n/\theta}$ is at least $c\sqrt{\min(X_a,X_b)}$. Taking $K$ large, the third propagation retains at least half the norm per copy. It gives global norm at least $c(\lambda/\theta)\sqrt{\min(X_a,X_b)}$, exceeding the Haar bound. This proves the near-axis estimate. The displayed one-period witness reaches its maximum at an axis point.
+
+The $11/8$ bound also holds uniformly at maxima with $|z_0|\ge c_*\theta^{3/8}$ for fixed $c_*>0$. For $|z_0|<1/4$ retain $Z$ in the two-orbit stride bound to get $km\lesssim1+a/(\theta Z)$. Under $a\ge K\theta^{11/8}$ the first length is uncapped, and $\theta n^2/(km)\gtrsim\min(a^8/\theta^{11},a^7Z/\theta^{10})$. The two terms are bounded below by fixed multiples of $K^8$ and $c_*K^7$, respectively. The same two-orbit contradiction applies. Together with the near-axis estimate, this confines maxima with deviations much larger than $L\theta^{11/8}$ to a shrinking band about the rank-defect plane outside the specified axis neighborhoods.
+
+### A sufficient Green function estimate for the sharp exponent
+
+In the $p=2$ case let $U_jf=f\circ s_j$ on normalized sphere area and use the lazy operator $P=I/2+(U_1+U_1^*+U_2+U_2^*)/8$. For a chord cap $C$ of radius $\rho$, set $h_C=\mathbf1_C-\mu(C)$. At each fixed rational shape its centered Green quantity is $G_\theta(C)=\langle h_C,(I-P)^{-1}h_C\rangle$, using the fixed-pair spectral gap for the inverse on mean-zero functions. The sshx audit reduces the upper bound at cubic error to the uniform sufficient estimate $G_\theta(C)\lesssim\rho^{5/2}/\theta$ for all cap centers at $\rho=\theta^{10/7}$. Indeed a cap at a maximizer of the appropriately signed centered $f$ satisfies $\langle f,h_C\rangle\ge(\max f-L\rho)\rho^2/4$. Spectral Cauchy–Schwarz and $\langle f,(I-P)f\rangle\le\varepsilon^2/4$ give $\max f\le L\rho+C\varepsilon\,\theta^{-1/2}\rho^{-3/4}$ if the Green estimate holds. At the chosen radius both terms are $O(L\theta^{10/7})$. The periodic witness with amplitude proportional to $L\rho$ has cap pairing of order $L\rho^3$ at the first axis and energy $O(L^2\theta\rho^{7/2})$. It therefore gives the matching Green lower order there. The uniform Green upper estimate remains open.
+
 ## Retained-zero preparation and finite paired readouts
 
 Partition the unit tangent sphere into eight equal height bands and eight equal azimuth sectors, each of normalized area $1/64$. Label the cells so address complement is antipodal reflection. Use the six-prime retained-zero law to select a cell and sample an independent uniform direction within it. Paired readouts use the same direction for the neutral and active settings. This conditional direction preparation is part of the observation model. [Static six-prime address law](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)

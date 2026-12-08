@@ -266,6 +266,90 @@ $$
 
 若 $G_0$ 超过 $\lambda\theta^{-(p-1)^2/p^2}$ 的一个充分大常数倍，则第一阶段每份的损失 $\lambda n_1^{1-1/p}$ 至多为继承范数的一半。第一并集的范数至少为 $\theta^{-(p-1)/p^2}G_0$ 的固定倍数，并超过第二阶段每份损失 $\lambda n_2^{1-1/p}$ 的两倍。最终并集因而放大 $n_1^{1/p}n_2^{1/p}$ 量级的因子。将总体范数界 $C(\lambda/\theta)B$ 除以此因子即得所述估计。$G_0$ 较小时由 $B\ge1$ 直接得到该界。
 
+## 三次误差下 $p=2$ 的全局上界
+
+对原始两种垂直轴切向控制，若 $\lambda=\varepsilon/L\asymp\theta^3$，则
+$$
+D_2(\theta,\varepsilon,L)\lesssim L\theta^{15/11}.
+$$
+当预算中的比较常数固定时，该界对小 $\theta$ 一致。结合周期见证，振幅下界为 $L\theta^{10/7}$ 量级，上界为 $L\theta^{15/11}$ 量级。
+
+记 $a=\|f-\int f\|_\infty/L$。取达到最大偏差的点 $x_0$，选择符号使中心化观察的正部 $g$ 满足 $g(x_0)=La$。字覆盖界的对数因子在此预算下有界，故 $\|g\|_2/L\lesssim\lambda/\theta$。前述球冠界给出 $a=O(\theta^{5/4})=o(\theta)$。若 $x_0$ 垂直于两旋转轴的坐标的绝对值至少为 $1/4$，则正则区域的估计给出 $a=O(\theta^{11/8})$。其余点使用到其中一根轴的径向距离。
+
+在两根轴中，令 $u$ 为 $x_0$ 的绝对坐标较大的轴，另一根记为 $v$。先绕 $v$ 旋转，选符号使 $x(s)=R_v(s)x_0$ 的法向坐标绝对值在 $s=0$ 开始增长。在固定小区间 $0\le s\le\tau$ 内，$u$ 坐标远离零，法向坐标 $z(s)$ 符号固定，且 $|z(s)|\asymp |z(0)|+s$。这是因为法向坐标的导数等于带固定符号的 $u$ 坐标。$v$ 坐标 $w$ 保持固定。
+
+取半径为 $r=c_0a$ 的起始弦距球冠，$c_0$ 为小常数。限制范数除以 $L$ 为 $G_0\asymp a^2$。令 $M=G_0/\lambda$，取 $n=\lfloor c_1\min(M^2,\theta^{-1})\rfloor$，$c_1$ 充分小。为排除 $a\ge K\theta^{15/11}$，先假设其对充分大的固定 $K$ 成立。则 $n$ 趋于无穷，且 $R=n\theta\le\tau$。前 $n+1$ 个移位的中心相距至少 $c\theta$，故球冠互不相交。由互不相交移位的估计，在筛选中心以前，每个球冠的归一化损失至多为 $\sqrt n\,\lambda\le G_0/2$。
+
+在第一段轨道的后半段，记 $Z=|z(0)|+R$、$\sigma=(w^2+Z^2)^{1/2}$。到 $u$ 轴的径向距离 $\rho(s)=(w^2+z(s)^2)^{1/2}$ 与 $\sigma$ 同阶且单调，导数绝对值至少为 $c Z/\sigma$。每隔 $k=\lceil C_2\max(1,r\sigma/(\theta Z))\rceil$ 个中心保留一个。固定 $C_2$ 充分大，便有至少 $4r$ 的径向间隔。下文给出 $k=o(n)$，所以保留球冠数为 $n/k$ 量级。其并集 $F$ 上的归一化限制范数满足 $G_1\gtrsim G_0\sqrt{n/k}\gtrsim\lambda n/\sqrt k$。
+
+第二次传播以绕 $u$ 的 $m=\lceil C_3\max(1,r/(\theta\sigma))\rceil$ 个原始步组成一个字，重复至 $n_2=\lfloor\tau/(m\theta)\rfloor$ 次。同一个中心的移位速度与 $\sigma$ 同阶，所以取足够大的固定 $C_3$ 后，弦距至少为 $4r$。不同中心到 $u$ 轴的径向距离在任意移位中保持固定。径向距离是位置的 $1$-Lipschitz 函数，故径向间隔也保证至少 $4r$ 的分离。整个中间移位并集因而互不相交。
+
+两步幅之积满足
+$$
+k m\lesssim 1+\frac{a}{\theta R},\qquad
+\frac{\theta n^2}{km}\gtrsim\min\!\left(\theta n^2,\frac{\theta^3n^3}{a}\right).
+$$
+第一式由 $1+O(a\sigma/(\theta Z))$ 与 $1+O(a/(\theta\sigma))$ 相乘得到，其中 $R\le Z\le\sigma\lesssim1$，且 $a=o(\theta)$。当 $n\asymp a^4/\theta^6$ 时，最小值的两项分别为 $a^8/\theta^{11}$ 和 $a^{11}/\theta^{15}$ 量级。在 $a\ge K\theta^{15/11}$ 下，第一项一致增长，第二项至少为 $K^{11}$ 的固定倍数。当 $n\asymp1/\theta$ 时，两项分别为 $1/\theta$ 和 $1/a$ 量级。同样的步幅界还给出 $k=o(n)$ 和 $m\theta=o(1)$。在未达到 $n$ 上限时，使用 $k/n\lesssim1/n+\theta^{10}/a^7$ 和 $m\theta\lesssim\theta+\theta^5/a^3$。达到上限时，两极限由 $a=o(\theta)$ 得到。
+
+由 $m$ 步组成的字的偏差至多为 $m\varepsilon$，所以第二次互不相交的传播中，每个并集的归一化损失至多为 $\lambda m\sqrt{n_2}\lesssim\lambda\sqrt{m/\theta}$。取足够大的 $K$，步幅比值界使它至多为 $G_1/2$。最后的并集给出
+$$
+\|g\|_2/L\gtrsim G_1\sqrt{n_2}
+\gtrsim(\lambda/\theta)\sqrt{\theta n^2/(km)},
+$$
+与总体范数界矛盾。故 $a=O(\theta^{15/11})$，得到振幅上界。在黎曼猜想输入下，六素数保留零点配对制备的密度具有一致正上下界，两种偏差预算与球面面积下的值同阶，因而结论也适用。
+
+### 推广到任意固定的有限 $p>1$
+
+记 $J=p^2+2p+3$，并令 $B=[1+\log_+(\theta/\lambda)/\log(1/\theta)]^c$ 为原始字覆盖因子。对充分小的 $\theta$ 和 $0<\lambda\le c_p\theta^{2+1/p}$，同一轨道论证给出
+$$
+\frac{D_p}{L}\lesssim_p
+\max\left\{
+\lambda^{p/(p+2)}\theta^{-(p-1)^2/[p(p+2)]}B^{(p-1)/(p+2)},
+\bigl(\lambda^p\theta^{-(p-1)}\bigr)^{(p+1)/J}B^{p(p-1)/J}
+\right\}.
+$$
+对严格低于 $\theta^{2+1/p}$ 的每个固定幂次预算，两项都改善了前述全尺度球冠上界的 $\theta$ 指数。
+
+取小 $c_p$，前述球冠界保证 $a<\theta$。用 $G_0\asymp a^{1+2/p}$，取 $n=\lfloor c_1\min((G_0/\lambda)^{p/(p-1)},\theta^{-1})\rfloor$，使第一段的损失 $\lambda n^{1-1/p}$ 小于 $G_0/2$。在秩退化平面附近沿用步幅 $k,m$，故 $km\lesssim1+a/(\theta^2n)$。在固定正则区域用 $k=m=1$ 和正则两角矩形。两种情形均令
+$$
+X=\frac{\theta^{p-1}n^p}{km}
+\gtrsim\min\!\left(\theta^{p-1}n^p,\frac{\theta^{p+1}n^{p+1}}{a}\right).
+$$
+当 $X$ 较大时，由 $k/n\le(n\theta)^{p-1}/X$ 和 $m\theta\le(n\theta)^p/X$，第一段保留足够多的中心，第二段也可取完整的 $n_2\asymp1/(m\theta)$ 个步幅。第一段保留范数至少为 $c\lambda n/k^{1/p}$。第二段每份损失至多为 $C\lambda m^{1/p}\theta^{-1+1/p}$，其与保留范数之比至多为 $C X^{-1/p}$。故最终并集的归一化范数至少为 $c(\lambda/\theta)X^{1/p}$。若 $X$ 超过 $B^p$ 的充分大倍数，即与 Haar 总体界矛盾。
+
+在 $n$ 未达到上限时，代入 $n\asymp a^{(p+2)/(p-1)}\lambda^{-p/(p-1)}$。若 $a$ 超过所列两项的充分大倍数，$X$ 下界中的两项均超过所需的 $B^p$ 倍数。在达到上限时，$X\gtrsim\theta^{-1}$。令 $S=\log(1/\theta)$，当误差处在极细阈值 $\exp[-A_pS\log(S+2)]$ 以上时，$B^p=O((\log(S+2))^{cp})=o(\theta^{-1})$。在阈值以下，自适应传播所得的最优球冠界直接推出新界。故结论覆盖所述全部范围。
+
+### 原始轴附近的三次传播
+
+在 $p=2$ 的三次误差预算下，若达到最大绝对偏差的点到某个原始轴端点或其对跖点的弦距至多为 $C_*\theta^{5/36}$，其中 $C_*$ 固定，则归一化偏差满足 $a\lesssim_{C_*}\theta^{25/18}$。
+
+假设 $a\ge K\theta^{25/18}$，其中 $K$ 为充分大的固定常数。全局 $15/11$ 界保证第一段长度 $n$ 未达到上限，故 $n\asymp a^4/\theta^6$、$R=n\theta=O(\theta^{5/11})$。第一轨道的保留子序列给出 $G_1\gtrsim\lambda n/\sqrt k$。第二轨道用同一步幅 $m$，但取
+$$
+j_2=\left\lfloor c_2\min\left\{\frac{n^2}{km^2},\frac{R}{m\theta\sigma}\right\}\right\rfloor.
+$$
+取小的固定 $c_2$，每份的损失至多为 $G_1/2$，总转角至多为 $c_2R/\sigma\le c_2$，故各移位并集互不相交。每个第二阶段中心相对其原中心移动至多 $C\sigma m\theta j_2\le CR$。第一段传播的偏移至多为 $R$，球冠半径满足 $r/R=O(\theta^5/a^3)=o(1)$。整个并集 $F_2$ 因而位于 $x_0$ 周围弦距 $CR$ 内，归一化范数至少为 $c\lambda n\sqrt{j_2/k}$。
+
+能否进行第三次传播由以下两项控制。
+$$
+X_a=\frac{\theta n^3}{k^2m^2},\qquad
+X_b=\frac{\theta n^2}{km\sigma}.
+$$
+前面的步幅乘积界给出 $X_a\gtrsim\min\{a^{12}/\theta^{17},a^{18}/\theta^{25}\}$。对 $X_b$，令 $d=a/\theta$。保留径向因子可得 $km\sigma\lesssim \sigma+d+d\sigma^2/R+d^2\sigma/R$。由 $d^2/R\asymp\theta^3/a^2=o(1)$，最后一项可并入 $\sigma$。以 $N$ 为轴平面的单位法向，写 $x_0=(u\cdot x_0)u+w v+z_0 N$。两项投影 $w,z_0$ 在 $\pm u$ 均为零，故 $|w|+|z_0|\le2d(x_0,\{\pm u\})$。由轴附近的假设和 $R$ 的界，得到 $\sigma\lesssim_{C_*}\theta^{5/36}$，于是
+$$
+X_b\gtrsim\min\left\{\frac{a^8}{\theta^{11}\sigma},\
+                       \frac{a^7}{\theta^{10}},\
+                       \frac{a^{11}}{\theta^{15}\sigma^2}\right\}.
+$$
+取足够大的 $K$ 和足够小的 $\theta$，$X_a,X_b$ 均可超过任意指定常数。由于 $\theta n=R=o(1)$，定义 $j_2$ 时取整前的两项均趋于无穷。第一阶段的抽取也满足 $k/n\lesssim 1/n+\theta^{10}/a^7=o(1)$。
+
+第三次传播回到 $v$ 轴。取字长 $m_3=\lceil C_3 R/\theta\rceil$，其中固定的 $C_3$ 大于 $F_2$ 的外接球冠半径常数。该球冠中心的轨道速度有正下界。由圆轨道弦距公式，在固定小角区间内任意两个移位中心至少相距 $c m_3\theta$。取 $C_3$ 大于半径常数的四倍除以 $c$，外接球冠便互不相交，每个中间移位并集均位于对应球冠内。可用移位数 $j_3\asymp1/R$，每份归一化损失至多为 $C\lambda m_3\sqrt{j_3}\lesssim\lambda\sqrt{n/\theta}$。由 $j_2$ 的界，$G_2$ 与 $\lambda\sqrt{n/\theta}$ 的比值至少为 $c\sqrt{\min(X_a,X_b)}$。取充分大的 $K$，第三次传播的每份至少保留一半范数，使总体范数至少为 $c(\lambda/\theta)\sqrt{\min(X_a,X_b)}$，超过 Haar 上界。由此得到轴附近的估计。所列单周期见证恰在原始轴端点达到最大值。
+
+对 $|z_0|\ge c_*\theta^{3/8}$ 的最大偏差点，$11/8$ 界仍一致成立，其中 $c_*>0$ 固定。若 $|z_0|<1/4$，在两段轨道的步幅界中保留 $Z$，得到 $km\lesssim1+a/(\theta Z)$。在 $a\ge K\theta^{11/8}$ 下，第一段未达到上限，且 $\theta n^2/(km)\gtrsim\min(a^8/\theta^{11},a^7Z/\theta^{10})$。两项分别至少为 $K^8$ 与 $c_*K^7$ 的固定倍数，故两段传播给出同一矛盾。结合轴附近的估计，远大于 $L\theta^{11/8}$ 的最大偏差只能出现在趋于秩退化平面的条带中，并且在上述轴邻域之外。
+
+### 最优指数的一个充分 Green 函数界
+
+当 $p=2$ 时，在归一化球面面积上记 $U_jf=f\circ s_j$，取惰性算子 $P=I/2+(U_1+U_1^*+U_2+U_2^*)/8$。对半径为 $\rho$ 的弦距球冠 $C$，令 $h_C=\mathbf1_C-\mu(C)$。每个固定有理形状下，固定控制对的谱隙使 $(I-P)^{-1}$ 在零均值函数上有界，故可定义中心化 Green 量 $G_\theta(C)=\langle h_C,(I-P)^{-1}h_C\rangle$。sshx 复核给出的充分条件是，在 $\rho=\theta^{10/7}$ 时，对所有球冠中心一致有 $G_\theta(C)\lesssim\rho^{5/2}/\theta$。在选好符号的中心化 $f$ 的最大点作球冠，可得 $\langle f,h_C\rangle\ge(\max f-L\rho)\rho^2/4$。谱 Cauchy–Schwarz 不等式与 $\langle f,(I-P)f\rangle\le\varepsilon^2/4$ 因而给出 $\max f\le L\rho+C\varepsilon\,\theta^{-1/2}\rho^{-3/4}$。在所取半径和三次误差下，两项均为 $O(L\theta^{10/7})$。振幅与 $L\rho$ 同阶的周期见证在第一根轴处的球冠配对为 $L\rho^3$ 量级，能量为 $O(L^2\theta\rho^{7/2})$，故该点的 Green 下界恰为所需尺度。一致 Green 上界仍待证明。
+
 ## 保留零点制备与有限配对读数
 
 将单位切向球按八个等高带和八个等方位扇区划分，每区归一化面积为 $1/64$。给区块编号，使地址取补对应对跖反射。用六素数保留零点律选区，并在选中区内独立均匀取方向。中性与主动设置共用同一初始方向进行配对读数。这项条件输入制备属于观察模型。[静态六素数地址律](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)
