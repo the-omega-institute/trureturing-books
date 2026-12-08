@@ -514,6 +514,90 @@ For fixed $M$, scaling source and probe coordinates by $s>0$ multiplies $h$ by $
 
 Actual-zero applications still require independently certified complete finite-window occurrence bounds, residues equal to unit zero multiplicities, the real-ordinate coordinate and every chain-rule factor, scalar acquisition at the required small shifts, and errors from every exterior zero, centering term and analytic background at each probe. The infinite centered $s$-coordinate $\Xi$ resolvent is not this finite uncentered ordinate transform. RH and Dirichlet GRH supply neither these acquisition data nor zero simplicity; general Hecke/Dedekind/Artin GRH remains a separate frontier. This finite certificate gives no new independent RH proof or arithmetic simplicity theorem.
 
+### A Predetermined Grid Certificate Without Counts or Source Centers {#sec-om-appc-count-free-grid}
+
+The empty-cell test needs a complete occurrence-count upper bound. Asking instead whether any peak is too high gives another use of positivity: a repeated value must leave a reading above the single-peak scale nearby. **All arguments below are manual derivations, not checked in Lean.** Retain the finite real unit-occurrence source and $f$ above, but do not supply its total count $N$ to the observer. Given a tested closed interval $[A,B]$, width $W=B-A>0$ and design scale $\Delta>0$, choose in advance
+
+$$
+\begin{aligned}
+h&=\Delta/8,&n&=\lceil W/h\rceil,&x_i&=A+iW/n\quad(0\le i\le n),\\
+U_h(x)&=h\operatorname{Im}f(x+ih)
+=\sum_{j=1}^N\frac{h^2}{(\lambda_j-x)^2+h^2},&k&=n+1\le8W/\Delta+2.
+\end{aligned}
+$$
+
+The grid depends only on the interval and design scale; $n\ge1$ and its mesh $W/n\le h$. Including both endpoints puts every interval value within $h/2$ of a center. Let real reports have proved errors $|\widehat U_i-U_h(x_i)|\le\epsilon_i$, with $\epsilon_i\ge0$. Require **every** center to pass the strict upper-peak test
+
+$$
+\widehat U_i+\epsilon_i<\frac85\qquad(0\le i\le n).
+$$
+
+If some $t$ in the interval occurs at least twice, those two terms sum to at least $2/(1+1/4)=8/5$ at a nearest center; all other terms are nonnegative. Hence that center has $U_h(x_i)\ge8/5$, contradicting the upper error bound. Every occurrence value in the interval is therefore simple; whole-source simplicity follows only with whole-source support in that interval. Soundness needs no count upper bound and allows arbitrary positive occurrences outside the interval.
+
+Strictness is necessary: when adjacent grid points have spacing exactly $h$, a double occurrence at their midpoint gives exactly $8/5$ at those nearest points and less at all others. Unrestricted positive occurrence weights cannot replace this unit-occurrence contract either: splitting a unit atom into two coincident half-weight atoms preserves every reading. An unbudgeted signed background can even cancel the whole double peak with a coincident weight $-2$ atom. A failed test is inconclusive; two close but distinct values can also make a high peak. The certificate neither reconstructs the source, estimates an unknown minimum gap nor certifies that the chosen $\Delta$ is a true gap.
+
+**Why separated sources pass uniformly.** Separately assume the complete source is pairwise $\Delta$-separated. For any real $x$, order the distances as $d_1\le\cdots\le d_N$. The first $r$ values lie in an interval of length $2d_r$ and their consecutive gaps are at least $\Delta$, so $d_r\ge(r-1)\Delta/2$. The nearest term is at most one. Bound the others using this inequality and a finite telescoping sum: for an integer $L\ge1$,
+
+$$
+\begin{aligned}
+\sum_{r=1}^L\frac1{r^2}
+&\le1+\sum_{r=2}^L\frac1{r(r-1)}=2-\frac1L\le2,\\
+U_h(x)&\le1+\frac{4h^2}{\Delta^2}\sum_{r=1}^{N-1}\frac1{r^2}
+\le1+\frac{8h^2}{\Delta^2}=\frac98.
+\end{aligned}
+$$
+
+For $N=0$ the reading is zero; for $N=1$ only the nearest-term bound is needed, without applying the telescoping formula to an empty sum. Every report with errors at most $\epsilon<19/80$ therefore passes, since $\widehat U_i+\epsilon_i\le9/8+2\epsilon<8/5$. The factor two allows the report to overestimate once and the test to add the error once more. Soundness has no gap hypothesis; uniform passing needs the complete-source separation promise. Error is absolute in unit-peak normalization, and these constants are not claimed optimal.
+
+**Arbitrary fixed heights cannot remove the query order.** Fix normalized error $\epsilon=1/10$ and consider any predetermined $k$ real centers $c_i$ with positive heights $h_i$. They may depend on the interval and $\Delta$, but not on the unknown source. For each candidate $p$, the reading is $U_i(p)=h_i\operatorname{Im}f_p(c_i+ih_i)$, where $f_p$ is its complete unit-occurrence transform. If $W>\Delta$ and
+
+$$
+6k\Delta<W-\Delta,
+$$
+
+there are a simple source $p_t=(t-\Delta/2,t+\Delta/2)$ and a double source $q_t=(t,t)$ inside the interval sharing a report of error at most $1/10$ at every probe. Both sources have exactly two unit occurrences, and the simple source has gap exactly $\Delta$.
+
+To prove this, the allowed midpoint interval $J=[A+\Delta/2,B-\Delta/2]$ has length $W-\Delta$. The union of the $k$ closed intervals $[c_i-3\Delta,c_i+3\Delta]$ has length at most $6k\Delta$; sorting, merging intersecting intervals and summing their lengths proves this finite bound directly. Thus choose $t\in J$ outside their union, with every $|t-c_i|>3\Delta$. Put $a=\Delta/2$, $d=t-c_i$ and $K_h(s)=h^2/(s^2+h^2)$. Direct differentiation and $(s^2+h^2)^2\ge4s^2h^2$ give
+
+$$
+\begin{aligned}
+K_h''(s)&=\frac{2h^2(3s^2-h^2)}{(s^2+h^2)^3},\\
+|K_h''(s)|&\le\frac{6h^2}{(s^2+h^2)^2}\le\frac3{2s^2}\quad(s\ne0),\\
+K_h(d+a)+K_h(d-a)-2K_h(d)
+&=\int_{-a}^a(a-|v|)K_h''(d+v)\,dv.
+\end{aligned}
+$$
+
+The last identity follows by applying the fundamental theorem of calculus twice. Since $|d|>3\Delta\ge2a$, throughout the integral $|d+v|\ge|d|/2$, so the second derivative is at most $6/d^2$ in modulus. The triangular weight has integral $a^2$. Uniformly over every $h_i>0$,
+
+$$
+|U_i(p_t)-U_i(q_t)|\le\frac{6a^2}{d^2}
+=\frac{3\Delta^2}{2d^2}<\frac16<\frac15.
+$$
+
+The componentwise midpoint report has error less than $1/12<1/10$ from each vector. Any nonadaptive scalar bank distinguishing all complete $\Delta$-separated simple sources from sources with an in-window repetition at this error must therefore have $k\ge(W-\Delta)/(6\Delta)$. Together with the grid upper bound, this gives query order $\Theta(W/\Delta)$ as $W/\Delta\to\infty$. It optimizes no constant and bounds no adaptive procedure, full complex reading, derivative, integral or query encoding many readings into one. It supplies no uniform passing guarantee for simple sources with arbitrarily small gaps.
+
+**Probe registration can also avoid the count.** Let nominal probes be $z_i=x_i+ih$, actual probes satisfy $|z_i'-z_i|\le d_i<h$, and put $\tau_i=d_i/h$. Keep the nominal $h$ in the actual scalar normalization. Let the report's complete additive error relative to that actual scalar be $\epsilon_i$; raw imaginary measurement error $\eta_i$ contributes $h\eta_i$. Define
+
+$$
+\begin{aligned}
+L(\tau)&=\frac{1-\tau}{(1+\tau)^2},&R(\tau)&=\frac{1+\tau}{(1-\tau)^2},\\
+L(\tau_i)U_h(x_i)&\le U_i'=h\operatorname{Im}f(z_i')\le R(\tau_i)U_h(x_i).
+\end{aligned}
+$$
+
+For each real atom, $|\lambda-z_i|\ge h$. The triangle inequality puts both the distance ratio $|\lambda-z_i'|/|\lambda-z_i|$ and the height ratio $\operatorname{Im}z_i'/h$ in $[1-\tau_i,1+\tau_i]$. Its actual-to-nominal positive term ratio is exactly $(\operatorname{Im}z_i'/h)|\lambda-z_i|^2/|\lambda-z_i'|^2$, hence lies in $[L,R]$. Summing atomwise proves the displayed bounds without dividing by a possibly zero total reading; the empty source is included.
+
+The sound certificate now requires $\widehat U_i+\epsilon_i<L(\tau_i)8/5$ for every $i$. For a complete separated source, a sufficient uniform passing condition is
+
+$$
+R(\tau_i)\frac98+2\epsilon_i<L(\tau_i)\frac85.
+$$
+
+For example, $\tau_i\le1/100$ and $\epsilon_i\le1/10$ suffice: $L$ decreases and $R$ increases on $[0,1)$, and rational comparison at the endpoint gives the strict inequality. This is a sufficient position budget of order $h=\Delta/8$, independent of $N$, without an optimality claim for registration.
+
+Additional nonnegative exterior terms at the actual probes only raise peaks and preserve soundness. Uniform passing still needs a proved upper bound $T_i$ for those terms, added to the left side of the last inequality. Include every signed analytic background or subtraction error in $\epsilon_i$, since it could otherwise erase a repeated peak. Actual-zero applications still lack identification of the positive unit-multiplicity ordinate transform, every coordinate factor, small-height acquisition, grid registration and complete exterior/analytic errors. The finite argument supplies none of these data and proves neither arithmetic simplicity nor independent RH. The following bad-bank comparison returns to the different contract of fixed counts and exact complex readings.
+
 ### Bad Banks Still Admit Exact Simple-versus-Repeated Ambiguity {#sec-om-appc-counting-probe-ambiguity}
 
 The guarantee for any $M-1$ distinct probes cannot uniformly be reduced to $M-2$. **Manual derivation:** for every $M\ge3$ and every nonempty real open interval $I$, there are two complete $M$-occurrence spectra supported inside $I$: one is simple, and the other has exactly one double value with all others simple. There are also $M-2$ distinct upper-half-plane probes at which their complete counting resolvents agree exactly. Every occurrence has weight one, and both masses equal $M$. The probes depend on the spectra; this does not prove failure for every prescribed bank, an optimal fixed bank or an adaptive procedure. Counterexamples with arbitrary positive weights do not settle this distinction.
