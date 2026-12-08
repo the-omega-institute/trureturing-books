@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "67263273917d8d62438c3b83af2990d98e632a08",
-  "pinned_at": "2026-12-08T08:09:29Z",
+  "commit": "87d7b354f5eeca63c5f530407f1807885cdba422",
+  "pinned_at": "2026-12-08T08:41:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1875,6 +1875,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/PositiveScaleAnalytic.optimizer_analytic_at_positive": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/PositiveScaleAnalytic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.PositiveScaleAnalytic.optimizer_analytic_at_positive",
+      "kind": "theorem",
+      "statement_id": "sha256:2aebaf94de0b1ff744ed90d30722d23071be5ee5c98ae006dabcc06f78057563",
+      "line": 224,
+      "signature": "theorem optimizer_analytic_at_positive : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/PositiveScaleCurvature.gap_quotient_curvature": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/PositiveScaleCurvature",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.PositiveScaleCurvature.gap_quotient_curvature",
@@ -1905,7 +1918,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleAnalytic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.ZeroScaleAnalytic.optimizer_analytic_at_zero",
       "kind": "theorem",
-      "statement_id": "sha256:faeb7bcd45fd4ee4f4d88a6654f1bd5d93a837afa1cd93946b5fdb64454a6a41",
+      "statement_id": "sha256:8f0d1d8200d53d7a75a6081e12bb5fb1830ffe1380b3094c85dccd8927375ff5",
       "line": 320,
       "signature": "theorem optimizer_analytic_at_zero : let profile",
       "axioms": [
@@ -2051,7 +2064,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingOptimizerPaths.scale_optimizer_paths_at_one",
       "kind": "theorem",
-      "statement_id": "sha256:e69e05e977191c4a00b883f415dfd4c4dea90cd6c0cd1a14b9223792020b21a4",
+      "statement_id": "sha256:e21823c1e1b8799253bbcfdc135279fc6ca256e5272d4b1c16a3d99e24ecefe5",
       "line": 486,
       "signature": "theorem scale_optimizer_paths_at_one : let profile"
     },
