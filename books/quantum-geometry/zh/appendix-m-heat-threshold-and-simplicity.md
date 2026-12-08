@@ -399,7 +399,123 @@ $$
 
 例如，当 $n\varepsilon\ge2$ 时，首项至多为 $\pi/q_n$，两项都趋零。因此不存在 $c>0,\varepsilon>0$ 使 $R_{\alpha_*}(\tau)\ge c\tau^{-\varepsilon}$ 对所有充分小的 $\tau>0$ 成立。这只否定最终一致的幂次下界，不声称每个小时间都有同样的上界。该单一模型仍有 $R_{\alpha_*}(\tau)\to\infty$、统一竖直收缩以及全单重的端点谱。
 
-由此，二次无理数模型的逃逸指数确实需要额外的算术输入，不能只从正性、单重性与热方程读出。下面转回实际 $H_t$：这里的两原子模型及其任何逃逸速率均未被证明适用于算术核。
+**普通无理性指数还遗漏了什么？** 上述 $p_n$ 为奇数而 $q_n$ 为二的幂，故分数既约；误差界使 $\alpha_*$ 成为 Liouville 数，即对每个 $N>0$ 都有任意大分母的既约分数满足 $0<|\alpha_*-p/q|<q^{-N}$。其普通无理性指数为无穷大。下面构造另一个具有相同普通无理性指数的固定频率，热逃逸行为却相反。关键是极好逼近落在哪个奇偶类中。以下仍为**手工推导，未经 Lean 检查**。
+
+::: {.remark #rem-appm-parity-liouville-escape title="同为 Liouville 频率，不同的热逃逸指数（手工推导）"}
+存在可计算的 Liouville 数 $\alpha_\dagger\in(2/3,3/4)$，使对所有 $0<\tau\le1/100$，
+
+$$
+R_{\alpha_\dagger}(\tau)>\frac{\pi}{32\sqrt\tau},\qquad
+\begin{aligned}
+\liminf_{\tau\downarrow0}\frac{\log R_{\alpha_\dagger}(\tau)}{\log(1/\tau)}&=\frac12,\\
+\limsup_{\tau\downarrow0}\frac{\log R_{\alpha_\dagger}(\tau)}{\log(1/\tau)}&=\infty.
+\end{aligned}
+$$
+
+而上面的 $\alpha_*$ 满足同一对数比值的下极限为零。因此普通无理性指数不能决定热逃逸的下对数指数。这两个模型都具有全单重的端点谱与统一的竖直 $O(\sqrt\tau)$ 界。
+:::
+
+**显式连分数。** 令 $\alpha_\dagger=[0;a_1,a_2,\ldots]$，以如下递推同时定义系数与收敛分数：
+
+$$
+\begin{aligned}
+&(p_{-1},q_{-1})=(1,0),\qquad(p_0,q_0)=(0,1),\qquad a_1=1,\quad a_2=2,\\
+&a_n=\begin{cases}2,&n\ge3\text{ 为奇数},\\2q_{n-1}^{\,n-1},&n\ge4\text{ 为偶数},\end{cases}\\
+&p_n=a_np_{n-1}+p_{n-2},\qquad q_n=a_nq_{n-1}+q_{n-2}\quad(n\ge1).
+\end{aligned}
+$$
+
+定义 $a_n$ 时所需的 $q_{n-1}$ 已算出。前五个分数为 $0/1,1/1,2/3,5/7,3432/4805$。递推归纳给出
+
+$$
+p_nq_{n-1}-p_{n-1}q_n=(-1)^{n-1}.
+$$
+
+故每个分数既约，相邻分数的距离为 $1/(q_nq_{n+1})$。分母从 $n=1$ 起严格递增且趋于无穷；每个新分数严格落在前两个之间，偶下标分数递增、奇下标分数递减。嵌套区间长度趋零，其公共极限严格位于每对相邻分数之间，因为后续两侧的分数已严格进入该区间。因此
+
+$$
+0<\left|\alpha_\dagger-\frac{p_n}{q_n}\right|
+ <\frac1{q_nq_{n+1}}\quad(n\ge1),\qquad
+\frac23<\alpha_\dagger<\frac57<\frac34.
+$$
+
+若极限为 $A/B$，它与各收敛分数的非零距离至少为 $1/(Bq_n)$，与 $q_{n+1}>B$ 时的上界矛盾。因此极限无理。计算嵌套有理区间直到长度小于给定有理容差，便得到有效逼近算法；这里不声称可行的复杂度界。
+
+从 $n=2$ 起所有 $a_n$ 均为偶数，故模二递推给出：偶下标的 $p_n$ 为偶数，奇下标的 $p_n$ 为奇数，而所有 $n\ge0$ 的 $q_n$ 都为奇数。对每个奇数 $n\ge3$，
+
+$$
+q_{n+1}>2q_n^{n+1},\qquad
+0<\left|\alpha_\dagger-\frac{p_n}{q_n}\right|
+ <\frac1{2q_n^{n+2}}.
+$$
+
+这证明 $\alpha_\dagger$ 为 Liouville 数，但这些极好逼近的分子、分母同为奇数。
+
+**异奇偶类的统一下界。** 对任意整数 $p$ 与正整数 $q$，若 $p+q$ 为奇数，则
+
+$$
+|\alpha_\dagger q-p|>\frac1{12q}.
+$$
+
+为证此式，取唯一奇数 $n\ge1$ 使 $q_n\le2q<q_{n+2}$，置 $A=q_{n+1}$、$B=q_{n+2}=2A+q_n<3A$。对任一奇下标 $k$，整数 $p_kq-pq_k$ 为奇数，故其绝对值至少为一；不需要 $p/q$ 既约。三角不等式给出
+
+$$
+|\alpha_\dagger q-p|\ge\frac1{q_k}
+ -q\left|\alpha_\dagger-\frac{p_k}{q_k}\right|.
+$$
+
+若 $q\le A/2$，取 $k=n$，右端严格大于 $1/q_n-q/(q_nA)\ge1/(2q_n)\ge1/(4q)$。若 $q>A/2$，取 $k=n+2$；由 $q<B/2$、$q_{n+3}>B$ 与 $B<3A<6q$，右端严格大于 $1/B-q/B^2>1/(2B)>1/(12q)$。两种情况覆盖全部分母。这不是对所有有理逼近的统一坏逼近界，因而与 Liouville 性不矛盾。
+
+于是 $Q_{\alpha_\dagger}(2h)>1/(24h)$。相位夹逼给出
+
+$$
+R_{\alpha_\dagger}(\tau)>\frac\pi{24h}-\pi h
+ >\frac\pi{32h},\qquad h^2=\tau\le\frac1{100}<\frac1{96}.
+$$
+
+**两个时间子列。** 对偶数 $n\ge4$，令 $u_n=(400/q_n)^2$。因 $q_4=4805>4000$，有 $0<u_n<1/100$；该下标的分子、分母异奇偶，且
+
+$$
+|\alpha_\dagger q_n-p_n|<\frac1{q_{n+1}}<\frac1{q_n}
+ =\frac{\sqrt{u_n}}{400}.
+$$
+
+由相位夹逼的上半部，
+
+$$
+R_{\alpha_\dagger}(u_n)<\pi q_n+\frac{\sqrt{u_n}}3
+ <\frac{401\pi}{\sqrt{u_n}}.
+$$
+
+结合全时间下界并取对数，得到所述下极限 $1/2$。
+
+对奇数 $n\ge3$，令 $v_n=1/(64q_n^2)$。若整数 $p$ 与正整数 $q$ 构成的异奇偶对满足 $|\alpha_\dagger q-p|\le1/(4q_n)=2\sqrt{v_n}$，同一奇整数行列式满足
+
+$$
+1\le|p_nq-pq_n|
+ \le q_n|\alpha_\dagger q-p|
+   +q_nq\left|\alpha_\dagger-\frac{p_n}{q_n}\right|
+ <\frac14+\frac q{q_{n+1}}.
+$$
+
+因此 $Q_{\alpha_\dagger}(2\sqrt{v_n})>3q_{n+1}/4$。相位夹逼的下半部与大部分商给出
+
+$$
+R_{\alpha_\dagger}(v_n)>
+ \frac{3\pi q_{n+1}}4-\frac\pi{8q_n}
+ >\pi q_n^{n+1}.
+$$
+
+这两个子列均趋零。对每个固定 $M>0$，
+
+$$
+R_{\alpha_\dagger}(v_n)v_n^M
+ >\pi64^{-M}q_n^{n+1-2M}\longrightarrow\infty.
+$$
+
+故不存在最终成立的幂次上界 $C\tau^{-M}$（$C,M>0$）。将前一式的对数除以 $\log(1/v_n)=\log64+2\log q_n$，也直接得到对数比值的上极限为无穷大。对 $\alpha_*$，前面已证 $R_{\alpha_*}(\tau)\to\infty$，故该对数比值最终非负；而对每个 $\varepsilon>0$ 都有 $R_{\alpha_*}(\tau_n)\tau_n^\varepsilon\to0$，迫使下极限为零。比较至此完整。
+
+二次无理数模型的逃逸指数需要额外的算术输入；即使普通无理性指数相同，相位回归的奇偶限制仍会改变答案。下面转回实际 $H_t$：这里的两原子模型及其任何逃逸速率均未被证明适用于算术核。
 
 ## 实际 ζ 热流：什么必须逃出有界区域？
 

@@ -399,7 +399,123 @@ $$
 
 For example, once $n\varepsilon\ge2$, the first term is at most $\pi/q_n$ and both terms tend to zero. Consequently there are no $c>0,\varepsilon>0$ such that $R_{\alpha_*}(\tau)\ge c\tau^{-\varepsilon}$ for all sufficiently small $\tau>0$. This rules out eventual uniform power-law lower bounds; it does not assert the same upper rate at every small time. This single model still has $R_{\alpha_*}(\tau)\to\infty$, uniform vertical shrinking and a wholly simple endpoint spectrum.
 
-The quadratic-irrational model's escape exponent therefore requires additional arithmetic input that positivity, simplicity and the heat equation do not supply. We now return to the actual $H_t$: neither these two-atom models nor any of their escape rates have been shown to apply to its arithmetic kernel.
+**What does the ordinary irrationality exponent miss?** Above, $p_n$ is odd and $q_n$ is a power of two, so the fractions are reduced. Their error bound makes $\alpha_*$ a Liouville number: for every $N>0$, reduced fractions with arbitrarily large denominators satisfy $0<|\alpha_*-p/q|<q^{-N}$. Its ordinary irrationality exponent is infinite. We now construct another fixed frequency with the same ordinary irrationality exponent but opposite heat-escape behavior. The decisive information is the parity class of the exceptionally good approximants. This remains a **manual derivation, not checked in Lean**.
+
+::: {.remark #rem-appm-parity-liouville-escape title="Liouville frequencies with different heat-escape exponents (manual derivation)"}
+There is a computable Liouville number $\alpha_\dagger\in(2/3,3/4)$ such that, for every $0<\tau\le1/100$,
+
+$$
+R_{\alpha_\dagger}(\tau)>\frac{\pi}{32\sqrt\tau},\qquad
+\begin{aligned}
+\liminf_{\tau\downarrow0}\frac{\log R_{\alpha_\dagger}(\tau)}{\log(1/\tau)}&=\frac12,\\
+\limsup_{\tau\downarrow0}\frac{\log R_{\alpha_\dagger}(\tau)}{\log(1/\tau)}&=\infty.
+\end{aligned}
+$$
+
+For $\alpha_*$ above, the same logarithmic ratio has lower limit zero. Thus the ordinary irrationality exponent does not determine the lower logarithmic heat-escape exponent. Both models have wholly simple endpoint spectra and the uniform vertical $O(\sqrt\tau)$ bound.
+:::
+
+**An explicit continued fraction.** Set $\alpha_\dagger=[0;a_1,a_2,\ldots]$, defining its coefficients and convergents together by
+
+$$
+\begin{aligned}
+&(p_{-1},q_{-1})=(1,0),\qquad(p_0,q_0)=(0,1),\qquad a_1=1,\quad a_2=2,\\
+&a_n=\begin{cases}2,&n\ge3\text{ odd},\\2q_{n-1}^{\,n-1},&n\ge4\text{ even},\end{cases}\\
+&p_n=a_np_{n-1}+p_{n-2},\qquad q_n=a_nq_{n-1}+q_{n-2}\quad(n\ge1).
+\end{aligned}
+$$
+
+The denominator $q_{n-1}$ is already known when $a_n$ is defined. The first five convergents are $0/1,1/1,2/3,5/7,3432/4805$. Induction in the recurrence gives
+
+$$
+p_nq_{n-1}-p_{n-1}q_n=(-1)^{n-1}.
+$$
+
+Hence each fraction is reduced, and consecutive convergents differ by $1/(q_nq_{n+1})$. The denominators increase strictly from $n=1$ and tend to infinity. Each new convergent lies strictly between the preceding two; the even convergents increase and the odd ones decrease. The nested intervals have lengths tending to zero. Their common limit lies strictly between each consecutive pair because subsequent convergents on both sides already lie strictly inside that interval. Therefore
+
+$$
+0<\left|\alpha_\dagger-\frac{p_n}{q_n}\right|
+ <\frac1{q_nq_{n+1}}\quad(n\ge1),\qquad
+\frac23<\alpha_\dagger<\frac57<\frac34.
+$$
+
+If the limit were $A/B$, its nonzero distance from each convergent would be at least $1/(Bq_n)$, contradicting the upper bound when $q_{n+1}>B$. Thus it is irrational. Computing nested rational intervals until their length is below any prescribed rational tolerance gives an effective approximation algorithm; no feasible complexity bound is claimed.
+
+All $a_n$ from $n=2$ onward are even. The recurrence modulo two therefore makes $p_n$ even at even indices and odd at odd indices, while every $q_n$ with $n\ge0$ is odd. For every odd $n\ge3$,
+
+$$
+q_{n+1}>2q_n^{n+1},\qquad
+0<\left|\alpha_\dagger-\frac{p_n}{q_n}\right|
+ <\frac1{2q_n^{n+2}}.
+$$
+
+This proves that $\alpha_\dagger$ is Liouville, but these exceptionally good approximants have both numerator and denominator odd.
+
+**A uniform bound in the opposite-parity class.** For every integer $p$ and positive integer $q$ with $p+q$ odd,
+
+$$
+|\alpha_\dagger q-p|>\frac1{12q}.
+$$
+
+To prove this, choose the unique odd $n\ge1$ with $q_n\le2q<q_{n+2}$, and put $A=q_{n+1}$ and $B=q_{n+2}=2A+q_n<3A$. For any odd index $k$, the integer $p_kq-pq_k$ is odd, hence has absolute value at least one; $p/q$ need not be reduced. The triangle inequality gives
+
+$$
+|\alpha_\dagger q-p|\ge\frac1{q_k}
+ -q\left|\alpha_\dagger-\frac{p_k}{q_k}\right|.
+$$
+
+If $q\le A/2$, take $k=n$. The right side is strictly greater than $1/q_n-q/(q_nA)\ge1/(2q_n)\ge1/(4q)$. If $q>A/2$, take $k=n+2$. Since $q<B/2$, $q_{n+3}>B$ and $B<3A<6q$, the right side is strictly greater than $1/B-q/B^2>1/(2B)>1/(12q)$. These cases cover every denominator. The bound applies to the restricted parity class, so it does not conflict with the Liouville property.
+
+Consequently $Q_{\alpha_\dagger}(2h)>1/(24h)$. The phase sandwich gives
+
+$$
+R_{\alpha_\dagger}(\tau)>\frac\pi{24h}-\pi h
+ >\frac\pi{32h},\qquad h^2=\tau\le\frac1{100}<\frac1{96}.
+$$
+
+**Two sequences of times.** For even $n\ge4$, set $u_n=(400/q_n)^2$. Since $q_4=4805>4000$, we have $0<u_n<1/100$. At this index the numerator and denominator have opposite parity, and
+
+$$
+|\alpha_\dagger q_n-p_n|<\frac1{q_{n+1}}<\frac1{q_n}
+ =\frac{\sqrt{u_n}}{400}.
+$$
+
+The upper half of the phase sandwich gives
+
+$$
+R_{\alpha_\dagger}(u_n)<\pi q_n+\frac{\sqrt{u_n}}3
+ <\frac{401\pi}{\sqrt{u_n}}.
+$$
+
+Combining this with the lower bound at every time and taking logarithms proves the lower limit $1/2$.
+
+For odd $n\ge3$, set $v_n=1/(64q_n^2)$. If an opposite-parity pair with integer $p$ and positive integer $q$ satisfies $|\alpha_\dagger q-p|\le1/(4q_n)=2\sqrt{v_n}$, the same odd integer determinant satisfies
+
+$$
+1\le|p_nq-pq_n|
+ \le q_n|\alpha_\dagger q-p|
+   +q_nq\left|\alpha_\dagger-\frac{p_n}{q_n}\right|
+ <\frac14+\frac q{q_{n+1}}.
+$$
+
+Thus $Q_{\alpha_\dagger}(2\sqrt{v_n})>3q_{n+1}/4$. The lower half of the phase sandwich and the large partial quotients give
+
+$$
+R_{\alpha_\dagger}(v_n)>
+ \frac{3\pi q_{n+1}}4-\frac\pi{8q_n}
+ >\pi q_n^{n+1}.
+$$
+
+Both time sequences tend to zero. For every fixed $M>0$,
+
+$$
+R_{\alpha_\dagger}(v_n)v_n^M
+ >\pi64^{-M}q_n^{n+1-2M}\longrightarrow\infty.
+$$
+
+Hence no upper bound $C\tau^{-M}$ with $C,M>0$ holds eventually. Dividing the logarithm of the preceding lower bound for $R_{\alpha_\dagger}(v_n)$ by $\log(1/v_n)=\log64+2\log q_n$ also directly proves that the logarithmic ratio has upper limit infinity. For $\alpha_*$, we already proved $R_{\alpha_*}(\tau)\to\infty$, making its logarithmic ratio eventually nonnegative. The fact that $R_{\alpha_*}(\tau_n)\tau_n^\varepsilon\to0$ for every $\varepsilon>0$ forces its lower limit to be zero. This completes the comparison.
+
+The quadratic-irrational model's escape exponent requires additional arithmetic input. Even with the same ordinary irrationality exponent, parity restrictions on phase returns can change the answer. We now return to the actual $H_t$: neither these two-atom models nor any of their escape rates have been shown to apply to its arithmetic kernel.
 
 ## The actual zeta heat flow: what must escape bounded regions?
 
