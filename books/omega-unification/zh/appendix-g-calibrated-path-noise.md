@@ -963,3 +963,25 @@ $$
 要返回固定起始参考射线并实现全部六相位，三条地址是最少的。纠缠参考态只能给出 $\pm1$。能够取得本原六阶相位的积参考态，其两个体对角线本征射线的正本征角生成元必须处于坐标子群模商的同一非零陪集。若两侧幂指数为 $x,y$ 模六，严格守卫要求 $x+y=0\bmod3$，相对相位为 $e^{i(x-y)\pi/3}$。相位 $-1$ 于是要求 $(x,y)=(3,0)$ 或 $(0,3)$，均对应带符号作用 $-I$。两个字母的卦旋子在任一侧相乘都无法给出 $-1$，否则第二因子的标量部为 $-1/2$。因此得到下界。
 
 偏置角也可只从长度 $a=2\pi/N$ 的一个格子中取，因为 $e^{-i\alpha}Q_N(\theta+\alpha)$ 以 $a$ 为周期。在该格内取 $M$ 个中点，归一化复估计量的偏差至多为 $(a+2\sin(a/2))/(2M\mu_N)$。对 $N\ge3$，也可只测 $X$。取均匀的格内偏置 $u$，并在全部根指数上均匀取 $k$，令 $\alpha=u+ka$。由于 $\exp(-2ika)$ 的平均为零，$\operatorname{Re}Q_N$ 的第一谐波系数为 $\mu_N/2$，故仅用 $2s\cos\alpha/\mu_N$ 即可无偏读出 $\cos\theta$。二根网格为实值，增益为 $\mu_2$，对应因子为 $s\cos\alpha/\mu_2$。
+
+### Landau 读数中的参考漂移
+
+`MODEL / ARGUED` 允许程序 $a$ 在标记 $\gamma$ 下的实际整周期操作为 $e^{i\gamma C_a}E_a(\gamma)$，其中 $E_a$ 在同一返回寄存器上酉作用。逆向曝光采用真实伴随，取 $C_+-C_-=D/2$。设 $W_\gamma=E_+(\gamma)^\dagger E_-(\gamma)$，公共参考 $R$ 的两个符号分支输出 $e^{\mp i\gamma D/2}W_\gamma^{\pm1}R$。平衡路径的复干涉项为 $e^{-i\gamma D}m_\gamma$，其中 $m_\gamma=\langle R,W_\gamma^2 R\rangle$。若偏置角只作用于标量相位，且 $W_\gamma$ 与偏置角独立，有限网格的偏置校正仍恢复这个乘积。
+
+假设截断高度 $T$ 前的所有标记均满足 $\|(W_\gamma-I)R\|\le\varepsilon_T$。在 $R$ 对应的 $W_\gamma$ 谱分布中，把本征值写成 $e^{iu}$。于是 $1-\operatorname{Re}m_\gamma=2\mathbb E\sin^2u\le2\varepsilon_T^2$，且 $|\operatorname{Im}m_\gamma|\le2\varepsilon_T$。以 RH 为输入并固定 $D>0$，当 $T\to\infty$ 时，$\gamma D$ 在圆周上等分布。每个非零 Fourier 指标下的固定基数 [Landau 和](appendix-c.md) 为 $O(T)$，而 $N(T)/T\to\infty$。允许漂移依赖标记和截断高度时，随 $\varepsilon_T\to0$，按 $1/T$ 归一化的实 Landau 读数最坏偏差为
+$$
+\left(\frac4\pi+o(1)\right)\frac{N(T)}T\varepsilon_T.
+$$
+虚部乘以 $\sin(\gamma D)$，其绝对值的平均趋于 $2/\pi$，实部误差是二阶。取 $u=2\arcsin(\varepsilon_T/2)$，按正弦符号选择标量 $W_\gamma=e^{iu\operatorname{sgn}(\sin(\gamma D))}I$，即可达到首项常数。正弦为零时可任选符号。
+
+若每个标记的 $m_\gamma$ 为实数，在 $0\le\varepsilon_T\le\sqrt2$ 时记 $q=2\varepsilon_T^2-\varepsilon_T^4/2$。对 $X=|e^{iu}-1|^2$，由凹性有 $1-m_\gamma=\mathbb E(2X-X^2/2)\le q$。分别把余弦的正部和负部求和，取两者中的较大值，乘以 $q/T$ 就是有限高度的最坏偏差。取二维参考 $R=(1,1)/\sqrt2$，在达到较大和的那一侧令 $W_\gamma=\operatorname{diag}(e^{iu},e^{-iu})$，其余取恒等，即可达到该界。两个单侧余弦平均均趋于 $1/\pi$。因此最坏偏差为 $(2/\pi+o(1))(N(T)/T)\varepsilon_T^2$。两个模型要一致保留算术极限，分别要求 $\varepsilon_T=o(1/\log T)$ 和 $\varepsilon_T=o(1/\sqrt{\log T})$。
+
+分支的参考返回误差为 $\|(W_\gamma-I)R\|$，而干涉取的是二次矩。例如 $W_\gamma=Z$ 作用于 $R=|+\rangle$ 时，干涉读数理想，但两个符号分支均把参考送到 $|-\rangle$。另一标记若取 $W=I$，参考仍为 $|+\rangle$，因此参考可以区分这两个标记。增设一条等时的静止分支可直接检验返回误差。补偿已知的标量相位后，把正分支与静止分支做 $X$ 干涉，负结果的概率恰为 $\|(W_\gamma-I)R\|^2/4$。此检验需要一条相干静止分支，能返回同一个实际参考。
+
+若每个标记 $j$ 的复干涉项均为理想值，则 $W_j^2R=R$。两分支均返回 $S_j=W_jR$，且 $\langle R,S_j\rangle$ 为实数。反过来，任意这样的单位向量 $S_j$ 都可由反射 $I-2P_{R-S_j}$ 实现，$S_j=R$ 时取恒等。舍去参考后，相对于理想的标量相位通道，标记密度矩阵的 $(i,j)$ 项乘以 $\langle S_j,S_i\rangle$。
+
+对有限目录，设 $\|S_j-R\|\le\varepsilon\le\sqrt2$，取 $c=1-\varepsilon^2/2$。标记通道与理想通道的最大半 diamond 距离恰为 $1-c^2$。把任意纯输入连同辅助系统压缩到权重为 $p_j$ 的正交标记分量上。理想与实际之差是秩一态减去正算子，迹为零，故半迹范数等于最大本征值。对单位变分向量 $v$，令 $q_j=\sqrt{p_j}\overline{v_j}$，则 $\sum_j|q_j|\le1$，对应二次型为 $|\sum q_j|^2-\|\sum q_j S_j\|^2$。取 $t=|\sum q_j|$。由于 $\langle R,S_j\rangle\in[c,1]$，向 $R$ 投影得 $\|\sum q_j S_j\|\ge (((1+c)t-(1-c))/2)_+$。所得上界在 $0\le t\le1$ 上递增至 $1-c^2$。令两个标记的 $S_\pm=cR\pm\sqrt{1-c^2}u$，其中 $u$ 是与 $R$ 正交的单位向量，平衡输入即达到此界。该构造需要两个标记和二维参考。
+
+严格原生例取辅助四元数参考 $1$，空闲门字为 $(13,2310)$。门字 $(11,5)$、$(13,715)$ 和 $(13,2)$ 均为对合，输出分别为 $-i$、$i$ 和 $-j$。按任一顺序串接空闲门字和所选门字，三种选择在两种顺序下的四步相邻重叠均为 $1/2$。各标记的两个符号分支因而具有相同持续时间与参考输出。选择输出 $-i$ 和 $-j$ 的门字可使跨标记参考记录正交。选择 $-i$ 和 $i$ 则在 $\varepsilon=\sqrt2$ 时达到半 diamond 上界。原生曝光作用于辅助参考寄存器，同时保留配对弧的运输。
+
+直接以原生门字实现非平凡的隐参考位移，最少需要两个地址。单地址的两个旋子立方均为 $-1$，故双侧作用 $M$ 满足 $M^3=I$。此时 $M^2R=R$ 必然推出 $MR=R$。
