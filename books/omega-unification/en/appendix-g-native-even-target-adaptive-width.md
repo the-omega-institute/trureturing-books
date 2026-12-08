@@ -621,3 +621,62 @@ x=\cos(2\theta)=\frac{n^4-6n^2+1}{(n^2+1)^2}.
 $$
 
 Its numerator differs from its denominator by $8n^2$. The denominator is odd and coprime to $n$, so the fraction is reduced. Thus $v=x^2$ has reduced denominator $q=(n^2+1)^4$. If $A_R\ne0$ and $A_R(v)=0$, the rational root theorem would force $q$ to divide the leading coefficient of $L A_R$. Its absolute value is at most $M_kH^k<q$, a contradiction. Also $Lq^{m-1}A_R(v)$ is a nonzero integer. Thus $|A_R(v)|\ge (Lq^{m-1})^{-1}\gtrsim_k H^{-km}$. Since $x$ is bounded below by a positive constant for $n\ge4$, this applies to the paired reading through its exact denominator formula. This gives a finite-height version with rational coordinates in both orthogonal directions.
+
+## Optimal paired arc magnitudes for a small-noise reciprocity certificate {#ou-native-optimal-paired-arc-magnitudes}
+
+Let $k=2m$ and consider the [paired arc model](#ou-native-paired-arc-reciprocity) with Cayley parameters $|\tau_j|\le\tau_0$, where $0<\tau_0<1$. Write $Q_R(x)=\prod_j(1+\tau_jx)$, $A_R(v)=(Q_R(x)-Q_R(-x))/(2x)$ at $v=x^2$, and denote by $a_{m-1}(R)$ the coefficient of $v^{m-1}$ in $A_R$. The native paired reading is
+
+$$
+F_R(\sqrt v)=-\frac{2^k v^m A_R(v)}{D_R(v)},\qquad
+D_R(v)=\prod_j(1-\tau_j^2v).
+$$
+
+This result determines the smallest worst possible value of $|a_{m-1}(R)|$ compatible with an all-zero transcript of $m$ paired readings and noise bound $\eta$, to first order as $\eta\downarrow0$. It concerns the highest odd coefficient of $Q_R$.
+
+For fixed distinct $0<v_1<\cdots<v_m\le1$, put
+
+$$
+C(V)=\sum_{i=1}^m\frac{1}{v_i^m\prod_{j\ne i}|v_i-v_j|}.
+$$
+
+The sharp all-zero transcript radius is
+
+$$
+\sup_{\substack{|\tau_j|\le\tau_0\\ |F_R(\sqrt{v_i})|\le\eta\ \forall i}}
+|a_{m-1}(R)|
+= \frac{\eta}{2^k}\bigl(C(V)+o(1)\bigr).
+$$
+
+Across all fixed $m$-point designs the smallest asymptotic coefficient is $1/(2^k M_m)$, where $M_m$ is the weighted minimax value
+
+$$
+M_m=\min_{\substack{P\text{ monic}\\\deg P=m-1}}\max_{0\le v\le1}v^m|P(v)|.
+$$
+
+An optimal design consists of the $m$ alternating extrema of the weighted minimizing polynomial, including $v_m=1$. The same minimum is sharp for deterministic adaptive strategies using at most $m$ paired queries. In particular at $k=4$ an optimal design uses $v_2=1$, $v_1=2a/3$, where the unique $a\in(0,1)$ satisfies $1-a=4a^3/27$.
+
+### Fixed design and physical sharpness
+
+Since $D_R(v_i)\le1$, an all-zero transcript gives $v_i^m|A_R(v_i)|\le\eta/2^k$. The leading coefficient in Lagrange interpolation is
+
+$$
+a_{m-1}(R)=\sum_i \frac{A_R(v_i)}{\prod_{j\ne i}(v_i-v_j)}.
+$$
+
+Taking absolute values gives the upper bound. Choose the polynomial $P_V$ of degree at most $m-1$ that takes values $v_i^{-m}\operatorname{sgn}\prod_{j\ne i}(v_i-v_j)$. Its leading coefficient is exactly $C(V)$.
+
+For a positive calibration slack $\delta<1$, start at an even product $Q_0(x)$ whose nonzero Cayley parameters are distinct and lie in opposite pairs sufficiently close to zero that $D_0(v)>1-\delta/2$ uniformly on $[0,1]$. Set
+
+$$
+Q_\eta(x)=Q_0(x)+x\,\eta(1-\delta)P_V(x^2)/2^k.
+$$
+
+The perturbation has degree at most $2m-1$, and the constant term is one. For small $\eta$, all $k$ distinct real roots of $Q_0$ persist in disjoint intervals, outside $[-1/\tau_0,1/\tau_0]$. Thus $Q_\eta$ factors into $1+\tau_jx$ with $|\tau_j|<\tau_0$, and its denominator satisfies $D_R(v)\ge1-\delta$ uniformly on $[0,1]$. Its odd quotient is exactly $\eta(1-\delta)P_V/2^k$. Consequently its readings obey the noise constraint at each selected magnitude and its coefficient is $\eta(1-\delta)C(V)/2^k$. Letting $\delta\downarrow0$ proves the limit.
+
+### Weighted alternation and deterministic adaptation
+
+On the affine space of monic polynomials the weighted supremum norm is coercive on the free coefficients, since values at $m$ fixed positive points control the coefficients. A minimizer exists and $M_m>0$. Its weighted graph has $m$ successive alternating extrema with absolute value $M_m$. To justify alternation, if its positive and negative extremal sets have fewer than $m$ successive sign runs, choose a degree-at-most-$(m-2)$ polynomial with one root in each gap between opposite runs, and match its sign to the weighted minimizer on the extremal sets. The extrema lie in a compact subinterval of $(0,1]$, and the sets of opposite signs are separated. Subtracting a sufficiently small positive multiple of this polynomial strictly lowers the norm by compactness, a contradiction. For $m=1$ there are no free coefficients and the one extremum is at one. For $m\ge2$, distinct interior extrema give distinct positive zeros of the derivative of $v^mP(v)$, which is $v^{m-1}$ times a polynomial of degree $m-1$. Thus the last of the $m$ alternating extrema is at one.
+
+For arbitrary $V$, interpolation of the monic weighted minimizer $P_\star$ gives $1\le M_m C(V)$. At its alternating extrema the summands in the leading coefficient identity have a common sign, so equality holds. This proves the design formula. At $m=2$, the minimizer is $v-a$; its interior weighted minimum is at $v=2a/3$, and alternation with $1$ gives the stated cubic.
+
+For any deterministic adaptive strategy, use the all-zero transcript to determine which magnitudes it would query. The perturbed physical product with $P_\star/M_m$ in place of $P_V$ gives $|F_R(\sqrt v)|\le\eta$ simultaneously at every $v\in[0,1]$. It is therefore consistent with all decisions on that transcript, regardless of repeated magnitudes or an early stop. Its coefficient approaches $\eta/(2^kM_m)$ in the same calibration-slack limit. The fixed alternating design attains this order and leading constant.
