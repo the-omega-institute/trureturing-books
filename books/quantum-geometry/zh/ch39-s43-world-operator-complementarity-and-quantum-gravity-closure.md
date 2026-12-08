@@ -113,6 +113,22 @@
 
 同一对制备还能用一次控制区分。将上一节的有理门 $(3Z_2+4X_2)/5$ 作用于第二比特，再按计算基测量它。对 $s_+$ 读到零的概率为 $37/50$，对 $s_-$ 为 $1/2$。初始曲率预算相同，门后的概率相差 $6/25$。若把这些占用概率解释为时钟读数，还需要独立标定它们与固有时的关系。[精确矩阵复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f99b85d123bb097e9669b88cf5c2433382cb528e/experiments/quantum-geometry/README.md#entanglement-at-a-fixed-3913-world-operator-budget)
 
+在[§39.11 的逐拍模型](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2)中，先对实密度矩阵 $\rho$ 做固定计算基捏合 $F_c(\rho)=c\rho+(1-c)\operatorname{diag}\rho$，再取 $T_c(\rho)=F_c(\rho)^2/\operatorname{Tr}(F_c(\rho)^2)$。这里 $c=1-\eta$ 是模型给定的保留率。取三个实二能级因子，局部乘积统计指所有实对称一胞矩阵的三重张量积期望。
+
+::: {.theorem #thm-ch39-klein64-sharp-third-site-tomography title="相同实局部乘积统计的一拍读数锐界" lean="D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitTomography.sharp_third_Z_tomography_diameter"}
+在与 $I_8/8$ 具有相同局部乘积统计的实密度矩阵中，更新后第三胞的 $Z$ 期望绝对值至多为 $c^2/(2+c^2)$。两张矩阵给出的期望恰相差 $2c^2/(2+c^2)$，所以这是这组状态在该读数下的精确直径。
+:::
+
+::: proof
+按第三胞的计算基拆分矩阵。其两个四维对角块只能各含一个实斜对称张量的系数。半正定性限制这两个系数。平方后，跨块项对两块的迹贡献相同。它增加归一化分母，并在迹差中相消。两张取等矩阵可写成 $(I_8+Y\otimes Y\otimes(I_2\pm Z)/2)/8$。两个 $Y$ 的张量积具有实系数。
+
+完整证明由 Lean 内核检查。
+:::
+
+当 $c=0$ 时，计算基乘积投影已确定原矩阵的对角元，进而确定整张下一拍矩阵。只要 $c\ne0$，上面的实密度态就使下一拍分开，因而整张下一拍矩阵不能由初始局部读数决定。[逐拍更新的充要条件](lean:D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitTomography.nextFrame_factors_iff_zero) 两胞时，$(I_4+(X\otimes X\pm Y\otimes Y)/2)/4$ 已给出同样的差值，这次测的是 $Z\otimes Z$。[两胞的冻结结果](lean:D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitPairTomography.two_rebit_exact_separation)
+
+实验舱用有理数复算两组见证。$c=1/2$ 时两组的指定读数均为 $-1/9$ 与 $1/9$。这给出了指定非线性更新中，初始局部乘积读数遗漏的信息怎样进入下一拍。 [实验舱复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba93a18309fafa4faef0aa307ca1453f9e7bd64d/experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py)
+
 把八个等概率钟记录平分为正负两组。用同样制备的钟测两个正交干涉模式：一个把八项等幅同相叠加，另一个将负组的四项反相。半捏合给出的概率分别为 $9/16$ 和 $1/16$。若同一制备上的质量计不接收钟的分组结果，对于预先选定的任一质量阈值，两组超过阈值的条件概率相差至多 $1-(\sqrt{9/16}-\sqrt{1/16})^2=3/4$。这个界可以达到：在一种两源制备中，钟的组别与源的正负标记以 $7/8$ 的概率一致。若独立校准还表明每种源制备内的质量均值与钟的组别无关，分组均值差至多为两源均值差的 $3/4$。检验这一预测需要同时校准钟的干涉概率与质量响应。[钟记录与质量分布](https://github.com/the-omega-institute/trureturing-experiments/blob/b9274adc17118a457fe2f3bdc12ab969058d7aab/experiments/quantum-geometry/interior-clock-mass/balanced-record-mass.md) · [径向质量响应](https://github.com/the-omega-institute/trureturing-experiments/blob/c996fa63316e5df6f7ac8e641ec5cc9d27c0a057/experiments/quantum-geometry/interior-clock-mass/radial-flux-mass.md)
 
 只占据三条等幅路径时，三对条纹的可见度和纯度也可能完全符合标量捏合。三条路径依次把同一真空模式位移到复平面上同一圆周的三个等分点，三个非对角元沿闭环的乘积便能带上一个重新选择路径相位也消不掉的相位。当位移后的平均占据数为 $\pi/(3\sqrt{3})$ 时，模型差别最大。即使重新拟合所有路径相位和 $\eta$，最小迹距离仍约为 $0.116559547$。用两个独立制备的拷贝测纯度，再用三个独立拷贝测循环置换的实部 $\operatorname{Tr}\rho^3$，即可检验模型。按泊松分布抽取一个经典随机整数来控制三条路径的相移，也能精确重现这个三路径态。把读数归因于引力辐射还需要独立的源与耦合校准。[三路径拟合与拷贝检验](https://github.com/the-omega-institute/trureturing-experiments/blob/3bdfca471cc2553f0feeac780675afa634aaa0bd/experiments/quantum-geometry/interior-clock-mass/tt-three-path-fit.md)

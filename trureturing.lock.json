@@ -21451,6 +21451,45 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitPairTomography.two_rebit_exact_separation": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitPairTomography",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitPairTomography.two_rebit_exact_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:56f0547dacab6498db1625182ebd801d8cd1d670193a74c3a83ba00a9912dce5",
+      "line": 112,
+      "signature": "theorem two_rebit_exact_separation (c : ℝ) : let ρplus",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitTomography.nextFrame_factors_iff_zero": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitTomography",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitTomography.nextFrame_factors_iff_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:4932b363d861bec74d3106c5a5864584b44443b141e224767e7f9bc131fec813",
+      "line": 587,
+      "signature": "theorem nextFrame_factors_iff_zero (c : ℝ) : let update",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitTomography.sharp_third_Z_tomography_diameter": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitTomography",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitTomography.sharp_third_Z_tomography_diameter",
+      "kind": "theorem",
+      "statement_id": "sha256:4932b363d861bec74d3106c5a5864584b44443b141e224767e7f9bc131fec813",
+      "line": 575,
+      "signature": "theorem sharp_third_Z_tomography_diameter (c : ℝ) : let readout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Klein64ProjectiveMarkedOrbits.projective_marked_orbit_count": {
       "module": "D5/S3/Quantum/AURICOmega/Klein64ProjectiveMarkedOrbits",
       "name": "D5.S3.Quantum.AURICOmega.Klein64ProjectiveMarkedOrbits.projective_marked_orbit_count",
