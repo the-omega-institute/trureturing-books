@@ -241,3 +241,7 @@ $$
 $$
 
 在本书的单形分工模型（`MODEL`）中，原胞腔内的三次闭合 $3x^3 = 1$ 给出了色单态强子成体的代数图景，而原胞之间的 `1`-单形双端共轭握手（$p = 2$）则由精确算术与冻结定理锚定出严守因果无信令的成对量子相干之海。手握这枚 `8 × 8` 世界算符与清晰的观测切面，现在让我们推开第九部的大门——翻开 **[第三十四章 万物皆为观察者与受限认知闭环](ch33-all-beings-observers-and-mutual-attractors.md)**！
+
+::: {.viz src="sorkin-pairwise-interference-vs-cubic-confinement-sandbox" height="620"}
+完整实验室（`OMEGA//SORKIN-I3`）：围绕玻恩二次双端握手（$p = 2$）与原胞内三次体禁闭（$3x^3 = 1$）的单形分工串联五张递进实验卡（`sorkin-three-slit-eight-mask-cancellation`、`convex-positivity-vs-cubic-negative-saddle`、`pythagorean-345-no-signaling-lock`、`bargmann-three-edge-loop-and-world-op64`、`simplex-edge-wave-vs-cubic-baryon-confinement`）与三缝 $A, B, C$ 开关、$2^3 = 8$ 掩模选择、四档幂次强度法则（$p = 2: (\sum\psi)^2$、$p = 3: (\sum\psi)^3$、$p = 3: \lvert\sum\psi\rvert^3$、$p = 4: (\sum\psi)^4$）及去相干率 $\eta$ 控制；双透镜切换在「`双端圆弧与单形几何读法`」与「`三缝干涉与无信令实验读法`」间原地对照而不改变物理状态；青色绘制两两玻恩干涉桥、打开的狭缝、$I_3 \equiv 0$ 二次条纹与 $(3, 4, 5)$ 旋转下守恒的未重整边缘幂和，品红绘制假想高次法则留下的三阶残差、负概率鞍坑、未重整边缘幂和亏损与去相干剥离的非对角质量，紫色绘制对角顶点槽、巴格曼三边闭环与 $\mathbb{Q}[x]/(3x^3 - 1)$ 禁闭腔，墨色绘制挡板、探测屏、参照球与经典单缝和，琥珀色专用于当前选项与舞台拖动进度手柄 `#stageHandle`，红色严格限于依据栏 `#basis` 与抽屉 `#drawerEvidence` 中的未决 `OPEN` 边界（[@prob-ch34-single-outcome-realization]、[@prob-ch34-sm-generations-and-couplings]、[@prob-ch39-af-gut-threshold-and-proton-stability]）。
+:::
