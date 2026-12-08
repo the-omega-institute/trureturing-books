@@ -170,6 +170,12 @@
 | $k = 4$ | $(696, 697, 985)$ | $\frac{2786}{985} \approx 2.828426$ | $\frac{7{,}761{,}796}{970{,}225} \approx 7.999996$ | $\frac{4}{970{,}225} \approx 4.12\times 10^{-6}$ | $\frac{816}{1393} \approx 0.585786$ |
 | $k \to \infty$ | $c_{k+1} = 6c_k - c_{k-1}$ | $\nearrow\; 2\sqrt{2}$（代数元 `QSqrt2.bell`） | **$\nearrow\; \mathbf{8} \equiv \dim\mathcal{H}_{\mathrm{Oct}}$** | $\searrow\; 0$ | $\nearrow\; 2 - \sqrt{2}$ |
 
+::: {.theorem #thm-ch39-rational-chsh-cutoff title="给定斜边上限时平面有理 CHSH 的最大平方值" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/RationalCHSHCutoff.sharp_rational_chsh_cutoff"}
+给定整数斜边上限 $C\ge5$，允许本节这族测量中所有满足 $c\le C$ 的正本原勾股三元组。令 $(m_1,n_1)=(2,1)$，按 $(m_{k+1},n_{k+1})=(2m_k+n_k,m_k)$ 递推。取 $c_k=m_k^2+n_k^2$ 为不超过 $C$ 的最后一档，则纯态最大平方读数为 $8-4/c_k^2$，在该档旋子上取等。比如 $C=13$ 时，最优斜边仍是 5，平方亏格为 $4/25$。
+:::
+
+用 Euclid 参数写出归一化边差 $D(m,n)=(m^2-2mn-n^2)/(m^2+n^2)$。它随比值 $n/m$ 严格递减，反射参数 $(m+n,m-n)$ 让 $D$ 变号。在 Pell 档，这两条边界射线张成行列式为 $\pm1$ 的整数基底。任何严格减小 $|D|$ 的整数参数，在该基底下有两个正整数系数。两系数各取 1 时，得到下一档 $(2m+n,m)$，也得到严格改善所需的最小斜边。把这一结论代入 $8-\langle\mathcal C\rangle_0^2=4D^2$ 即可逐档求出最大值。 [逐上限的精确复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2197)
+
 3. **固定 $(3,4,5)$ 测量的 CHSH 交叉点 $\eta_c = \frac{4}{7}$**：当观察者注意力捏合率 $\eta$ 从 $0$ 增大至 $1$ 时，跨卦限相干元 $\frac{1-\eta}{2}$ 被线性压低（[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection)）。令 $\langle\mathcal{C}\rangle_{\eta_c} = \frac{a+b}{c}(2 - \eta_c) = 2$，即得精确有理**该组测量的交叉点**：
 
    $$
@@ -244,7 +250,7 @@ $$
 | 工程／观测检验维度 | 标准平直连续统范式（$\mathbb{R}^{3,1}$ / 浮点极限） | `RFOG`（`Octarcon-64` / $\mathbb{F}_{64}$）范式与可证伪预言 | 判别量与实验／算法检验窗口 |
 | :--- | :--- | :--- | :--- |
 | **1. 计算工程范式（`Octarcon-64`）** | 浮点欧氏坐标 $[x,y,z]$、矩阵求逆与球极除零奇点，长程积分累积舍入漂移与梯度爆炸 | 本原齐次整四元数 $[w:x:y:z]$ 配免除零共轭输运 $\overline{a}\cdot p$ 与 $\mathbb{F}_{64}$ 雅可比有界度规 | $N$ 体天体力学、三维视觉 SLAM 相机位姿图与无梯度爆炸几何神经网络 |
-| **2. 物理预言 I：离散齐雷尔松有理亏格** | 任意物理系统假定可无限逼近实连续统上限 $\langle\mathcal{C}\rangle^2 = 8$（零本底截断亏格） | 有限素数／斜边寄存器上限 $c_{\max}$ 强制严格正的有理截断亏格 $\Delta_{\mathrm{CHSH}} := 8 - \langle\mathcal{C}\rangle_{\max}^2 = \frac{4}{c_{\max}^2} > 0$ | 超高统计精度无漏洞贝尔检验中的饱和顶棚系统性负偏离 |
+| **2. 物理预言 I：离散齐雷尔松有理亏格** | 任意物理系统假定可无限逼近实连续统上限 $\langle\mathcal{C}\rangle^2 = 8$（零本底截断亏格） | 在本节的正本原勾股测量族中，给定整数斜边上限 $C\ge5$，最小平方亏格为 $4/c_k^2$，其中 $c_k$ 是不超过 $C$ 的最后一档佩尔斜边。 | 若物理模型能独立定标实际斜边上限，才得到可和贝尔实验比较的数值亏格。 |
 | **3. 物理预言 II：克莱因喉道手性回声翻转** | 经典史瓦西视界单向吞噬（无回声），或可定向反射壁保持圆偏振手性不变 | 视界硬防火墙 $\mathcal{P}_{\min} = \frac{1}{8}$ 触发 `64 → 64` 不可定向穿喉回流（$\det\mathbf{U}_{\mathrm{Klein}} < 0$），奇次穿喉反转圆偏振旋向 | 致密天体并合引力波迟发回声（Echoes）中的左右旋手性交替翻号 |
 | **4. 物理预言 III：超视界折叠低 $\ell$ 阻尼** | 无界平坦暴胀功率谱向超视界长波 $k \to 0$ 外推，低多极矩需额外引入宇宙方差或特设截断 | $\mathbb{F}_{64}$ 外区 $r > 1$ 受雅可比折叠因子 $(1 + r^2)^{-2}$ 内禀压低（$r \ge 15$ 归并入单一 $\frac{1}{8}$ 喉道格） | 宇宙微波背景辐射（CMB）最大角尺度四极矩 $\ell = 2$ 与八极矩异常压低 |
 | **5. 未决数学物理边界（`OPEN`）** | 微扰引力紫外重整与强场奇点悬置 | 类空多原胞张量涌现、$c_{\max}$ 与 $M_\Omega$ 物理能标零拟合定标及连续统极限 | 对接 [@prob-ch34-sm-generations-and-couplings]、[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon] |
@@ -256,7 +262,7 @@ $$
 
 2. **第二层——外部经典文献与有限精确算术边界（`文献结果` + `手工推导` / `NUM`）**：循环域乘法上边缘希尔伯特定理 90 源出 D. Hilbert（*Jahresber. Deutsch. Math.-Verein.* **4**, 175–546, 1897, Satz 90）；旋量与扭量几何及非共线洛伦兹助推自旋进动见 É. Cartan（1913）、P. A. M. Dirac（1928）、R. Penrose（1967）、L. H. Thomas（*Nature* **117**, 514, 1926）与 E. P. Wigner（*Ann. of Math.* **40**, 149–204, 1939）；局域隐变量不等式、量子齐雷尔松界与对合算符平方代数见 J. S. Bell（*Physics* **1**, 195–200, 1964）、J. F. Clauser, M. A. Horne, A. Shimony & R. A. Holt（*Phys. Rev. Lett.* **23**, 880–884, 1969）、B. S. Cirel'son［Tsirelson］（*Lett. Math. Phys.* **4**, 93–100, 1980）与 L. J. Landau（*Phys. Lett. A* **120**, 54–56, 1987），二进制浮点与锥形精度替代格式见 `IEEE Std 754` 及 J. L. Gustafson & I. T. Yonemoto（2017），以上归入 **`文献结果`**；而四元数希尔伯特 90 折叠度规闭式、倒数反演等距、中央凹共轭联络、单胞 $\mathbb{Q}^8$ 上勾股 CHSH 迹公式与 [@ex-ch39-rfog-foveal-transport-and-pell-chsh-audit] 全部有理账本属 **`手工推导` / `NUM`**；
 
-3. **第三层——`RFOG` 模型架构与可证伪经验预言（`MODEL`）**：`RFOG` 五公理（[@def-ch39-rfog-five-axiom-and-foveal-spinor-model]）、`Octarcon-64` 齐次整数计算工程范式以及上表所列离散齐雷尔松亏格 $\Delta_{\mathrm{CHSH}} = 4/c_{\max}^2$、克莱因视界手性回声翻转与超视界 $(1+r^2)^{-2}$ 四极矩阻尼三项物理预言均属本书可检验 **`MODEL`** 命题（尚未由现行实验定标或证实）；
+3. **第三层——`RFOG` 模型架构与可证伪经验预言（`MODEL`）**：`RFOG` 五公理（[@def-ch39-rfog-five-axiom-and-foveal-spinor-model]）、`Octarcon-64` 齐次整数计算工程范式以及上表所列离散齐雷尔松亏格的物理预测（其数值需要独立定标上限 $C$）、克莱因视界手性回声翻转与超视界 $(1+r^2)^{-2}$ 四极矩阻尼三项物理预言均属本书可检验 **`MODEL`** 命题（尚未由现行实验定标或证实）；
 
 4. **第四层——四大红色未闭合开放问题（`OPEN`）**：
    - 不预设单胞内部三刀张量积分解、直接从类空分离多枚原胞比较动力学涌现非定域贝尔违背（承接[§30.12.4](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-12-4)）；

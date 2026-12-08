@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "08cefa1d2a5e69ce2347b3e7a399d76494ad896e",
-  "pinned_at": "2026-12-08T12:57:23Z",
+  "commit": "838f0a75ae45b23bb08f13a7ad364612b8696b6c",
+  "pinned_at": "2026-12-08T13:38:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -23421,6 +23421,19 @@
       "statement_id": "sha256:4c9e16e220783dc566eb75e547d3742bd03605b68567f08c97b3cf315642e2c1",
       "line": 230,
       "signature": "theorem two_outputs_identify (m₀ m : ℚ) (positive₀ : 0 < m₀) (allowed₀ : m₀ ≤ 1) (positive : 0 < m) (allowed : m ≤ 1) : (PurePreparable 2 ((25*m₀/33)/m) (8/33) ∧ PurePreparable 2 ((3*m₀/5)/m) 0) ↔ m = m₀",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RationalPreparation/RationalCHSHCutoff.sharp_rational_chsh_cutoff": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/RationalCHSHCutoff",
+      "name": "D5.S3.Quantum.AURICOmega.RationalPreparation.RationalCHSHCutoff.sharp_rational_chsh_cutoff",
+      "kind": "theorem",
+      "statement_id": "sha256:5e28b2cd6398c978dfd9db57315c07c53f7da9951ae5518a0dae3de40be598cc",
+      "line": 408,
+      "signature": "theorem sharp_rational_chsh_cutoff (C : ℤ) (hC : 5 ≤ C) : IsGreatest {s : ℝ | ∃ a b c : ℤ, positivePrimitive a b c ∧ c ≤ C ∧ squaredCHSH a b c = s} (cutoffValue C)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
