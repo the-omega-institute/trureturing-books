@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "efca014b0eff6f850e97c5761d1cc35021ecd2cf",
-  "pinned_at": "2026-12-08T20:25:54Z",
+  "commit": "b9a9ce848d3a4e82664e8d9424c3cdaec5f6fa30",
+  "pinned_at": "2026-12-08T21:42:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1934,9 +1934,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionAnalytic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTransitionAnalytic.weighted_optimizer_root_analytic",
       "kind": "theorem",
-      "statement_id": "sha256:e794cf60fae0a84c2fba5df891a75c12133c385ae507f18d95924677cb658699",
+      "statement_id": "sha256:a2915c1bea85f7d1c72ff87bdd5ee8566c2cedfee7492be616839b92144c6e5c",
       "line": 361,
       "signature": "theorem weighted_optimizer_root_analytic {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Icc (0 : ℝ) α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : ∃ branch : ℝ → ℝ × ℝ, AnalyticAt ℝ branch 0 ∧ branch 0 = ((opt 0).1, 0) ∧ branch =ᶠ[𝓝[>] (0 : ℝ)] fun δ => ((opt δ).1, Real.sqrt (1 - (opt δ).2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionInnerThreshold.weighted_inner_threshold_contDiff": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionInnerThreshold",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTransitionInnerThreshold.weighted_inner_threshold_contDiff",
+      "kind": "theorem",
+      "statement_id": "sha256:a6163ab1273f4f580c0e81d87132c22549255c33a734c25b1d8853bb1012cfac",
+      "line": 331,
+      "signature": "theorem weighted_inner_threshold_contDiff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ≤ α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -20940,7 +20953,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingUnequal",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingUnequal.minimum_bell_weight_negativity",
       "kind": "theorem",
-      "statement_id": "sha256:28e7c307705f773ee3317d785e10e7e2733d0bbb9ebf71ba465f8e88c0a6021b",
+      "statement_id": "sha256:a41360080bea7574b234fbcac36c3c6b3dc7e6b5a131985fcccee886006a92e2",
       "line": 270,
       "signature": "theorem minimum_bell_weight_negativity (P R : StdSimplex ℝ (Fin 4)) : let negativity (m : JointTable)",
       "axioms": [
