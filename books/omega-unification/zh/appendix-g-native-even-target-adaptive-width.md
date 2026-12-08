@@ -845,3 +845,5 @@ $$
 中点构造使用预先选定的误差函数。上界只要求每次读数满足绝对误差预算。因此，误差允许依赖先前查询及回答时，同一极限仍成立。
 
 若用[对数距离](#ou-native-paired-log-width-distance)衡量分离，尖锐常数为 $2^{1+1/(2m-1)}K_m$。接受规则使用预算 $2\eta$ 下的固定设计对数半径。不可区分构造中的备择参数满足 $\max_i|\tau_i|=O(\eta^{1/(2m-1)})$，所以其对数距离的首阶项是 Cayley 距离首阶项的两倍。
+
+分离谱带上的条件平均保留尖锐配对宽度律，并可用于有限尺度的 ζ 谱。 [谱带读数](appendix-g-paired-reciprocity-spectral-bands.md#ou-native-paired-reciprocity-spectral-bands)
