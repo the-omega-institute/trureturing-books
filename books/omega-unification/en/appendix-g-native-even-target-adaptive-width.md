@@ -1,6 +1,6 @@
 # Sharp adaptive recovery for an even number of targets {#ou-native-even-target-adaptive-width}
 
-For any fixed even number of distinct coalescing zeta targets, we determine the sharp recovery error at every noise radius using at most $k$ deterministic adaptive paired-width queries. One adaptive width improves the square-root error to a cubic order before either the linear noise term or saturation takes over. The proof uses a weighted target evaluation to synchronize all residual signs and two causal constructions for the matching lower bound.
+For any fixed even number of distinct coalescing zeta targets, we determine the sharp recovery error at every noise radius using at most $k$ deterministic adaptive paired-width queries. One adaptive width improves the square-root error to a cube-root order before either the linear noise term or saturation takes over. The proof uses a weighted target evaluation to synchronize all residual signs and two causal constructions for the matching lower bound.
 
 ## Model and recovery law
 
@@ -359,3 +359,24 @@ $$
 $$
 
 The comparison of weights follows from $u_{x_1}/u_{x_2}\to1$. Substitution recovers, up to fixed constants, the [existing all-noise two-target law](appendix-g-native-phase-band-quotient.md#ou-native-two-target-all-noise) on an interval with $1$ in its interior. The general proof above uses the full residual array and requires no weight comparability for larger even $k$.
+
+## Saturation with one additional predeclared width {#ou-native-even-target-extra-width-saturation}
+
+For the actual simple-zero clusters below, the best $k$ predeclared widths, $k$ adaptive widths and $k+1$ predeclared widths have three distinct saturation scales. Here both $k$-query experiments use the same fixed band with $1$ in its interior. Fix the same legal radius, positive plane angle, and physical noise for all three experiments.
+
+Apply the [two-plane reconstruction with one additional width](appendix-g-native-phase-band-quotient.md#ou-native-signed-observer-two-planes) using a fixed evaluation matrix. The uniform upper bound follows from $H_X\to H=(1+r)^k/\sqrt r$ on $K$. The functions $H,1,r,\ldots,r^{k-1}$ are linearly independent. Otherwise $H$ would equal a polynomial $p$ on $K$, and $rp(r)^2=(1+r)^{2k}$ would hold as a polynomial identity, which fails at zero. The row evaluation vectors of the $k+1$ functions therefore span $\mathbb R^{k+1}$. Choose $k+1$ basis rows at distinct fixed widths in $K$. Replacing $H$ by $H_X$ gives uniformly bounded inverses for large $X$.
+
+The plane inverse recovers the full $Y(r_j)$ with errors $O(E)$. Inverting the node matrix gives the vector coefficients of $q(r)m$ with the same order of error. Evaluation at the negative targets and multiplication by $\rho_i$ preserve that order since the targets lie in a fixed compact interval and $\lvert\rho_i\rvert\le1$. Thus the estimated vector array has entries within $O(E)$ of $2B(d_i/d)m$. A largest measured vector of size $O(E)$ implies that the entire true array has that size. Otherwise orient $m$ to agree with the measured unit direction to within Euclidean error $O(E)$ divided by that vector's length, and use scalar projections onto the measured direction. Since all true magnitudes are bounded by that length plus $O(E)$, the scalar error is $O(E)$ in a common sign. The residue factor and the zero estimator cap give $O(d\min(1,E/B))$, with exact recovery at zero. The linear lower witness above applies at every width, so this order is sharp even if the $k+1$ widths may be adaptive.
+
+Use the [ordinary-spacing actual clusters](appendix-g-native-even-target-endpoint-width.md#ou-native-even-endpoint-actual-cluster) at fixed $0<d\le2$. Their squared-target gaps have order $\sqrt X/\log X$, and comparable residue weights give
+$$
+\Delta\asymp X^{-1/2}(\log X)^{-1},\qquad
+B\asymp d\,X^{-(k+1)/2}(\log X)^{-k}.
+$$
+The second estimate follows from $u_{x_i}\asymp X^{-1/2}$, the $k-1$ gap factors in $D_i$, and $S(X)\asymp X^{-1/2}\log X$. In particular $\Delta^2/B\to\infty$. The [best predeclared $k$-width law](appendix-g-native-phase-band-quotient.md#ou-native-coalescing-target-parity) and the adaptive law above give
+$$
+E_{k,\mathrm{fix}}\asymp B^2/\Delta
+\ \ll\ E_{k,\mathrm{ad}}\asymp B^2/\Delta^2
+\ \ll\ E_{k+1,\mathrm{fix}}\asymp B .
+$$
+Here each saturation scale refers to the onset of risk of order $d$. The successive increases are of orders $\Delta^{-1}$ and $\Delta^2/B\asymp d^{-1}X^{(k-1)/2}(\log X)^{k-2}$. At $E=B^2/\Delta^2$, the optimal adaptive $k$-width risk has order $d$, while adding the predeclared width gives order $dB/\Delta^2=o(d)$. The same frozen RH and simple-zero selection apply as in the prescribed cluster construction.
