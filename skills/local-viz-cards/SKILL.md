@@ -477,6 +477,8 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 
 `cosmic-fibonacci-borromean-quasicrystal-sandbox`（`OMEGA//FIB-ORIGIN`）承接第三十五章 §35.8：青色与紫色给两族反向螺旋、中项向量、合法字与短边，品红给锁死的辐条、被剪掉的 `11` 与反号，紫色另标黄金方向与转轴，琥珀严格只给当前的量与舞台手柄 `#stageHandle`，红色严格只给右栏 `#basis` 与抽屉中的开放边界（`prob-ch34-past-hypothesis-and-cosmological-constant`、`prob-ch39-p2e-fractal-horizon`、`prob-ch34-gravity-dynamics-and-coupling`）。蓝色零公理与绿色 `LEAN ✓` 依据列出二十二条冻结声明；Vogel 叶序、Douady–Couder 互斥生长、Falbo 鹦鹉螺实测、Zeckendorf 唯一表示与 Cromwell 等博罗米恩矩形文献连同卡西尼手工推导标 `ARGUED`；BigInt 有理分数与自动机逐字核对标 `NUM`；反晶体四重本源与 `No-11` 因果链读法标 `MODEL`。
 
+`sorkin-pairwise-interference-vs-cubic-confinement-sandbox`（`OMEGA//SORKIN-I3`）承接第三十三章 §33.11 `#sec-ch33-pairwise-interference-sorkin-zero-and-edge-bulk-duality`：青色给两两玻恩干涉桥、打开的狭缝、`I₃ ≡ 0` 二次条纹与 `(3, 4, 5)` 旋转下守恒的未重整边缘幂和，品红给假想高次法则留下的三阶残差、负概率鞍坑、未重整边缘幂和亏损与去相干丢掉的非对角质量，紫色给对角顶点槽、巴格曼三边闭环与 `ℚ[x]/(3x³ − 1)` 禁闭腔，墨色给挡板、探测屏、参照球与经典单缝相加，琥珀严格只给当前选择与舞台手柄 `#stageHandle`，红色严格只给右栏 `#basis` 与抽屉中的三枚开放边界（`prob-ch34-single-outcome-realization`、`prob-ch34-sm-generations-and-couplings`、`prob-ch39-af-gut-threshold-and-proton-stability`）。蓝色零公理与绿色 `LEAN ✓` 依据严格限于正文两座定理盒所引的十二条冻结声明（四条蓝色 `axioms = []`：`orthogonal_triad_excess_quarter`、`var_cube`、`sum_d0_loop`、`d2_d1`；八条绿色 `LEAN ✓`：`sorkin_third_order_cancellation`、`inner_product_norm_parallelogram_law`、`complete_common_phase_polynomial_theorem`、`rank_one_born_pairing_weight`、`trace_local_right`、`pinching_hilbert_schmidt_pythagorean`、`three_anchor_gram_det_formula`、`bargmann_path_product`）；超出上述冻结声明范围的 Born（1926）、Jordan–von Neumann（1935）内积逆定理、Gleason（1957）、Bargmann（1964）一般射线几何相位、Sorkin（1994）干涉层级、Sinha 等（2010）与 Kauten 等（2017）实验界、Aaronson（2004）、Masanes–Müller（2011）、Gell-Mann–Zweig（1964）与 Wilson（1974）文献标 `ARGUED`；BigInt 逐位现算 `125` 组整数振幅容斥、奇次马鞍、`(3, 4, 5)` 转基边缘、`8 × 8` 板 `529 = 131 + 398` 与三次域范数标 `NUM`；双端共轭握手、`8 × 8` Octarcon 槽桥与单形“边传波 vs 体成物”夸克禁闭读法及过渡画法标 `MODEL`。
+
 
 ## 正文里的引用（中英文版本位置与卡名相同）
 
@@ -1315,6 +1317,7 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 附录 D | D.3 五大诠释注记 `rem-appendix-d-interpretations-ledger` 之后 | `quantum-interpretations-duel` · `five-way-duel`，随后完整实验室 |
 | 第三十章 | §30.13 末（全章收官转入第三十一章过渡段之后） | `cayley-klein-folded-resolution-f64-sandbox` 完整实验室 |
 | 第三十二章 | §32.9 末（全章收官转入第三十三章过渡段之后） | `klein64-why-three-dimensions-sieve-sandbox` 完整实验室 |
+| 第三十三章 | §33.11 末（第八部收官转入第三十四章过渡段之后） | `sorkin-pairwise-interference-vs-cubic-confinement-sandbox` 完整实验室 |
 | 第三十四章 | §34.12 末（全章收官转入第三十五章过渡段之后） | `meaning-order-preexisting-timeline-sandbox` 完整实验室 |
 | 第三十五章 | §35.8 末（全章收官转入第三十六章过渡段之后） | `cosmic-fibonacci-borromean-quasicrystal-sandbox` 完整实验室 |
 | 第三十七章 | §37.3 末（第九部收官转入第三十八章过渡段之后） | `octarcon-transformer-foveated-attention-sandbox` 完整实验室 |
