@@ -273,6 +273,122 @@ The certificate retains the exact rational minimum at $p=1231$, site $0$, sector
 
 The network test also rejects the four-row universal counterexample. The Gram matrix of rows $(1,0),(1,1),(0,1),(-1,1)$ has $\det H=0,\det|H|=-4$, but weights $(A,B,C_w,D,P,Q_c,R_c)=(0,0,0,0,0,1,0)$. Every admissible $\beta\ge1$ makes the middle diagonal entry of $K$ equal to $-\beta<0$. Hence this criterion asserts neither positivity preservation under entrywise modulus nor exact Gram structure for arbitrary rounded majorants. It and the [rounding corrections](appendix-b-cm-gram-consistency.md#sec-ou-appb-cm-four-coordinate-defects) test source phases and rounding losses separately, without changing any carrier bound or the continuous $17/2$ target.
 
+## The exact parity boundary of the support graph {#sec-ou-appb-cm-support-parity}
+
+The network test uses particular magnitudes. What universal guarantee can the support graph alone provide? Odd and even cycles enter the determinant with opposite signs, so unbalanced cycles need not all cause the same obstruction. The following complete manual derivation (`ARGUED`, without Lean verification) makes no priority claim.
+
+Fix a finite simple graph $G$. A Hermitian matrix $H$ is supported by it when all off-diagonal entries on nonedges vanish; allowed edges may also vanish. Put $M_{ij}=|H_{ij}|$, including the diagonal. The following are equivalent:
+
+1. Every $H\succeq0$ supported by $G$ has $M\succeq0$.
+2. $G$ has no simple even cycle of length at least four.
+3. Each edge belongs to at most one simple cycle, and every simple cycle is odd.
+
+For every supported $H\succeq0$ under these graph conditions, every vertex subset $S$ and every real $\delta\ge0$, respectively,
+
+$$
+\det M_S\ge\det H_S\ge0,\qquad
+H\succeq\delta I\ \Longrightarrow\ M\succeq\delta I.
+$$
+
+Thus the least eigenvalue does not decrease; this is not the matrix order comparison $M\succeq H$. An even cycle permits a failing source, without making every particular source fail.
+
+**Graph structure and phase choice.** Three internally disjoint paths between two distinct endpoints form a theta graph. Two of their lengths have the same parity, so their union is a simple even cycle. If two distinct simple cycles share at least two vertices, take a segment of the second with interior outside the first and join it to the two arcs between its endpoints in the first. This gives a theta graph; if every vertex lies on the first cycle, an edge belonging only to the second supplies the segment. Consequently, without even cycles, distinct cycles meet in at most one vertex and are odd, proving the second condition implies the third. The converse is immediate. Isolated vertices, bridges and multiple components are allowed.
+
+In the actual nonzero support of $H$, delete one edge from each cycle to obtain a spanning forest: each cycle is broken, while the alternative path around a deleted edge loses no other edge, so connectivity is unchanged. Choose a root in each component and set $d_{\rm root}=1$; along an oriented tree edge $ij$, propagate
+
+$$
+d_j=d_i\frac{\overline{H_{ij}}}{|H_{ij}|}.
+$$
+
+Then the diagonal unitary matrix $D=\operatorname{diag}(d_i)$ makes every tree edge of $D^*HD$ positive real, preserving positivity and all principal determinants. Each remaining chord belongs only to its own cycle, whose other edges are already positive real. Zero edges never enter a division.
+
+**Remove one odd-cycle phase, including singular cases.** Suppose a nonzero edge $e$ of a PSD Hermitian matrix $A$ belongs to exactly one simple cycle $C=(v_0,\ldots,v_{m-1},v_0)$, whose other edges are positive real. Replace $e$ and its conjugate entry by their positive moduli, giving $A'$. Put
+
+$$
+p_C=A_{v_0v_1}A_{v_1v_2}\cdots A_{v_{m-1}v_0}.
+$$
+
+For any vertex subset $S$, permutation expansion gives
+
+$$
+\det A'_S-\det A_S=
+\begin{cases}
+0,&C\not\subseteq S,\\
+2(-1)^{m-1}(|p_C|-\Re p_C)\det A_{S\setminus C},&C\subseteq S.
+\end{cases}
+$$
+
+Here $C$ in set operations denotes its vertex set, and the empty determinant is $1$. A permutation term using both directions of $e$ contains a transposition, with unchanged factor $|A_e|^2$. Otherwise the permutation cycle using $e$ has length at least three and must be exactly $C$ by uniqueness. Its two orientations both have sign $(-1)^{m-1}$ and sum to $2\Re p_C$; the remaining vertices contribute the complementary determinant. Removing the phase changes only $\Re p_C$ to $|p_C|$, proving the identity.
+
+For odd $m$, the right side is nonnegative: every complementary principal determinant of $A\succeq0$ is nonnegative, and $\Re p_C\le|p_C|$. Hence all principal minors of $A'$ are nonnegative and $A'\succeq0$. The criterion used here includes singular matrices. If all principal minors of a Hermitian matrix $T$ are nonnegative, then for $\varepsilon>0$ and every nonempty $S$,
+
+$$
+\det(T_S+\varepsilon I)
+=\sum_{U\subseteq S}\varepsilon^{|S|-|U|}\det T_U>0.
+$$
+
+The empty-set term is $\varepsilon^{|S|}$, so every leading principal minor of $T+\varepsilon I$ is strictly positive. The strict Sylvester criterion follows by completing the square in the first coordinate and inducting on the Schur complement. Thus $T+\varepsilon I\succ0$; taking $\varepsilon\to0$ in each quadratic form gives $T\succeq0$. Necessity follows by restricting a PSD quadratic form and multiplying its nonnegative eigenvalues. No possibly zero principal determinant is divided out.
+
+After the forest gauge, apply the odd-cycle identity to each remaining chord in turn. Cycle edges are disjoint, so a step leaves another cycle's positive real edges unchanged. Each step preserves PSD and increases every principal determinant, ending exactly at $M$. This proves the third condition implies the first, and the determinant comparison. Apply the same result to $H-\delta I$, whose modulus is $M-\delta I$, to obtain the spectral reserve. If $H\succ0$, complementary determinants stay strictly positive at every step, so $\det M=\det H$ holds exactly when every nonzero cycle product is positive real. This equality characterization is not asserted for singular sources, where complementary determinants can vanish.
+
+**An integer Gram counterexample on every even cycle.** Fix even $n\ge4$, with indices modulo $n$. Set $s_i=1$ for $i<n-1$, set $s_{n-1}=-1$, and let $T_{i,i+1}=s_i$, with all other entries zero. Put
+
+$$
+A=T+T^T,\qquad B=I+T,\qquad
+R=\sum_{k=0}^{n-1}(-T)^k.
+$$
+
+Then $T^n=-I$, and the geometric sum gives $RB=2I$. In any fixed row, the nonzero coordinate of $T^k$ visits every position once, so all entries of $R$ are $\pm1$. Expanding squares row by row gives the exact identity
+
+$$
+n^2\|y\|^2-\|Ry\|^2
+=\sum_i\sum_{j<k}|R_{ij}y_j-R_{ik}y_k|^2\ge0.
+$$
+
+Substitute $y=Bx$ and use $RBx=2x$ to obtain $\|Bx\|^2\ge4\|x\|^2/n^2$. Also $B^TB=2I+A$, so the symmetric integer matrix
+
+$$
+K_n=4n^2I+2(n^2+1)A=2(n^2+1)B^TB-4I
+$$
+
+has the following integer Gram factorization. Write $B_j$ for row $j$ of $B$. Form a rectangular integer matrix $C_n$ from every row $R_{ij}B_j-R_{ik}B_k$ for each $i$ and $j<k$, followed by $n^2+2$ copies of each row $B_j$. The square identity above gives
+
+$$
+\begin{aligned}
+K_n&=C_n^TC_n,\\
+x^*K_nx
+&=\sum_i\sum_{j<k}|(R_{ij}B_j-R_{ik}B_k)x|^2
++(n^2+2)\|Bx\|^2\\
+&\ge(4+8/n^2)\|x\|^2.
+\end{aligned}
+$$
+
+The last line also follows directly from $2(n^2+1)\|Bx\|^2-4\|x\|^2$ and the lower bound for $\|Bx\|$. There are no hidden irrational square roots, and the source is positive definite. Yet the alternating vector $v_i=(-1)^i$ satisfies
+
+$$
+|A|v=-2v,\qquad |K_n|v=-4v,\qquad v^T|K_n|v=-4n<0.
+$$
+
+Every nonempty proper induced support is a union of paths. Propagating signs along them gives $D_S$ with
+
+$$
+D_S(K_n)_SD_S=|K_n|_S\succeq(4+8/n^2)I,\qquad
+\det|K_n|_S=\det(K_n)_S>0.
+$$
+
+Thus, for any finite test order $k$, an even $n>k$ escapes every such smaller principal-block test. For an actual symmetric integer square, take
+
+$$
+Q_n=\begin{pmatrix}0&C_n^T\\C_n&0\end{pmatrix},\qquad
+(Q_n^2)_{\{0,\ldots,n-1\}}=K_n.
+$$
+
+The proper-block conclusion concerns this specified order-$n$ block, not the whole larger $Q_n^2$. The four-cycle also has a shorter square source: $A_4^2=2I$, so $(I+A_4)^2=3I+2A_4$ has determinant $1$, while its modulus has determinant $-63$. All its proper principal determinants equal their positive same-source values.
+
+If $G$ contains a simple even cycle, place $K_n$ on its vertices and $4I$ on the remaining vertices, setting all other entries to zero. This positive definite integer Gram source is supported by $G$, even if the cycle has chords in $G$, and the alternating vector still gives a negative modulus quadratic form. This proves the first condition implies the second and completes the equivalence.
+
+Unbalanced odd cycles can therefore be safe, while arbitrarily long even cycles can hide a global obstruction. This criterion quantifies over all sources supported by the specified graph. These synthetic witnesses are not identified with native CM matrices and add no native operator-norm or fourth-power supplier conclusion. The six-dimensional square source and its dense variant below make this failure concrete.
+
 ## Every proper principal block can still miss a cycle {#sec-ou-appb-cm-global-cycle-obstruction}
 
 Four-coordinate tests already detect the four-row counterexample. In higher dimension, even positivity of every proper principal modulus block, together with determinant domination over the same source, need not imply global positivity. The following complete manual construction (`ARGUED`) puts the missing information on one six-cycle.
