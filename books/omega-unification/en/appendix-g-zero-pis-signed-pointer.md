@@ -344,6 +344,189 @@ The relative rotation at the common third-stage time is a half-turn about the bo
 
 The third-stage pair lies in one native bilateral orbit. Their integer representatives after removing a common factor are $(2,5,3,16)$ and $(-11,8,10,-3)$, both of squared norm $294$. From the first state, the native word $(3,5)$ reaches the second, and the word $(3,10010)$, also started at the first state, closes there. Both words have overlaps $(2/3,2/3)$ and therefore duration $2K\log(3/2)$. One acute gate cannot reach the orthogonal spinor because its overlap with the initial spinor would be zero. This gives a two-gate equal-time realization of the native orbit relation, with the half-turn still observable to probes perpendicular to $n$ in a fixed frame.
 
+## Choosing a common normal under an absolute phase cap {#ou-balanced-raw-echo-anchor}
+
+Two calibrated unit normals $X_2,X_3$ have angle $\delta$. An apparatus sets both arm clocks by the same fourth normal $W$. Use unit calibrated gain and raw lags $-\log(W\cdot X_i)$ on the two arms, with the same hidden signed ordinate $\Gamma$. Each arm must fit absolute phase cap $0<\lambda\le\pi$ throughout $|\Gamma|\le T$, so both overlaps must be at least $e^{-\lambda/T}$. The observed dark probability is $\sin^2(\Gamma D/2)$ where $D$ is the absolute difference of the raw lags. Both input normals lie in a shrinking neighborhood of a fixed regular normal on the actual body. [Registered signed echo](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+Put $\alpha_T=\arccos(e^{-\lambda/T})$. The two arms admit a common anchor exactly when $\delta\le 2\alpha_T$. Among all unit anchors the largest relative lag is
+$$
+D_{\max}=\log \frac{\cos(\alpha_T-\delta)}{\cos\alpha_T}.
+$$
+The maximum chart height is $T_{\max}=\lambda/[-\log\cos(\delta/2)]\sim8\lambda/\delta^2$. At that height the feasible anchor is the midpoint of the two rays and gives zero contrast. At a feasible smaller height the maximizing normal is in their plane, at angle $\alpha_T-\delta/2$ from the bisector toward one input. For the nonempty retained zero law, the first positive ordinate is greater than $14$. Thus $\lambda\le\pi$ gives $\alpha_T<\pi/4$ for every admissible $T$. In the bisector and transverse coordinates $u,v$, the smaller absolute scalar coordinate of the two sign choices is $\bigl||u_0|\cos\beta-|v_0|\sin\beta\bigr|$ with $\beta=\alpha_T-\delta/2$. This is less than $1/\sqrt2$, because $u$ tends to the fixed regular start normal and $|v_0|\sin\beta\le\sin\alpha_T<1/\sqrt2$. At least one optimizing anchor therefore lies in the actual regular normal belt, also at fixed cutoff. [First enclosed ordinates](appendix-a-cayley-label-information.md)
+
+Resolve $W$ into its bisector component $x$ and signed transverse component $y$, choosing $y\ge0$ by relabeling. The overlaps are $x\cos(\delta/2)\pm y\sin(\delta/2)$ and their minimum is at most $\cos(\delta/2)$. Where both are positive the ratio increases with $y/x$. At fixed ratio, the largest minimum occurs for $x^2+y^2=1$, since a perpendicular component reduces both overlaps by the same positive factor. Writing $x=\cos\beta$, $y=\sin\beta$, the constraint becomes $\cos(\beta+\delta/2)\ge e^{-\lambda/T}$. Equality gives $\beta=\alpha_T-\delta/2$ and the optimum. Orthogonal rotations of the complete mounted configuration preserve this selection. [Actual inverse Gauss chart](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+### Sharp finite-band and optimized dark rates
+
+Retain the actual Poisson-weighted zeros furnished by the imported RH. Write $Z$ for their positive-ordinate full normalizer and $I(y)=\int_0^y(1-\cos u)\,du/u^2$. Since $TD_{\max}\le\lambda\le\pi$, the dark probability increases with the lag for every retained mark. The optimal anchor above therefore maximizes its average.
+
+If $T\to\infty$ and $T\delta^2\to0$, then $D_{\max}\sim\sqrt{2\lambda/T}\,\delta$ and the optimal dark probability satisfies
+$$
+p_T\sim\frac{\lambda}{4\pi Z}\,\delta^2\log T.
+$$
+If $T\delta^2\to x$ with $0<x<8\lambda$, put $y=\sqrt{2\lambda x}-x/2$. Then $TD_{\max}\to y$ and
+$$
+\frac{p_T}{\delta^2\log T}\ \longrightarrow\ \frac{yI(y)}{4\pi Z x}.
+$$
+These follow by expanding $\log\cos$ at the two small angles and using the quadratic and finite-band Poisson laws. If $T\delta^2\to8\lambda$ along feasible values, the limiting normalized rate is zero, since $TD_{\max}\to0$. [Finite-band Poisson law](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+Allow the cutoff to depend on the geometric separation. The sharp equivalent is
+$$
+\sup_T p_T\ \sim\ \frac{\lambda}{2\pi Z}\,\delta^2\log(1/\delta).
+$$
+The upper bound uses $p_T\le D_{\max}^2 \mathbb E_T[\Gamma^2]/4$, $D_{\max}\le\delta\tan\alpha_T$ from the derivative of $\log\cos$, and $\log T\le2\log(1/\delta)+O(1)$ from feasibility. Bounded cutoffs contribute $O(\delta^2)$. For a matching choice use $T=\delta^{-2}/\log(1/\delta)$ in the first regime.
+
+A sequence of cutoffs attains this leading constant precisely when $T\delta^2\to0$ and $\log T/\log(1/\delta)\to2$. Indeed at an interior positive limit $x$ the quadratic bound already loses a strict factor because $y^2/x=(\sqrt{2\lambda}-\sqrt{x}/2)^2<2\lambda$. The threshold limit gives zero. In the regime $T\delta^2\to0$, the first rate formula gives the stated logarithmic requirement and its sufficiency.
+
+At the exact equal-Gram cut, the transverse calculation gives $\delta=d_0 L^3+O(L^4)$ with $d_0=(c^2/4)\sqrt{2K_t/(A-b)}$. The squared norm of the transverse tangent of unit $\nu$ component is the Schur complement $2K_t/(A-b)$ of the normal metric on $\operatorname{span}\{k,\nu\}$. This plane has metric eigenvalues $2,K_t$. The optimized dark probability at that cut is therefore asymptotic to $3\lambda d_0^2 L^6\log(1/L)/(2\pi Z)$. This rate accounts for separate exposure of the two raw lags. [Latitude and transverse separation at the equal-Gram cut](appendix-g-calibrated-path-noise.md#ou-actual-balanced-latitude-equal-gram)
+
+The waist anchor on the common meridian also supports prior compensation when a reversible coordinate record is available. For its positive overlap $p_i=W\cdot X_i$ and the calibrated reference $p_3$, compile the signed lag $-\log(p_i/p_3)$ before applying the marked drive. The reversible ratio calculation takes the exact quotient and gives zero on the reference. Its nonzero lag has magnitude $D=\Theta(L^3)$ at the equal-Gram cut. At $T=\lambda/D$ one bounded relative echo then gives $p_T\sim D\log(1/D) I(\lambda)/(4\pi Z)$. The available bandwidth in this implementation is set by the compiled lag. [Reversible ratio and signed phase](appendix-g-calibrated-path-noise.md#ou-actual-balanced-rational-lag-transfer)
+
+### Worst-case calibration error in the two input normals
+
+Suppose each actual normal can lie anywhere within angle $\eta$ of its calibrated normal, independently. Denote their calibrated separation by $\delta$. Assume the angles are small enough that these neighborhoods and the selected anchors lie in the regular belt. Feasibility for both arms and all allowed inputs requires $\alpha_T\ge\delta/2+\eta$. For $0\le2\eta<\delta$, define $a=\alpha_T-\eta$. The maximum guaranteed absolute lag is
+$$
+D_{\rm rob}=\left[\log\frac{\cos(|a-\delta|+\eta)}{\cos(a-\eta)}\right]_+ .
+$$
+When $2\eta\ge\delta$, the uncertainty sets intersect and the guaranteed lag is zero.
+
+For the proof let $\theta$ be the larger nominal angle from the anchor to the two calibrated normals. The cap gives $\theta\le a$, and the smaller nominal angle is at least $|\theta-\delta|$ by the triangle inequality. The two true angles vary independently in their intervals of radius $\eta$. Their closest possible clock values are obtained by decreasing the larger nominal angle and increasing the smaller one until the intervals touch or the endpoints are reached. Where this gives a positive gap, its upper bound $\log\cos(|\theta-\delta|+\eta)-\log\cos(\theta-\eta)$ increases with $\theta$. Below $\delta$ its derivative is the sum of two nonnegative tangents, and above $\delta$ it is their positive difference since $\delta>2\eta$. Take $\theta=a$ and anchor on the great circle of the two nominal normals to attain the smallest possible near angle $|a-\delta|$. This attains the bound, including the zero-gap regime.
+
+In the range $T\delta^2\to0$ with $\eta/\delta\to q<1/2$, the optimal rate above is multiplied by $(1-2q)^2$ to leading order. Indeed $a\gg\delta$ and $D_{\rm rob}\sim(\delta-2\eta)\sqrt{2\lambda/T}$, so the truncated zero moment gives this factor.
+
+### Choosing a band when one mark is used for several comparisons
+
+One comparison exposes both raw arm lags with the absolute cap above. In a bright/dark block, make $m$ such comparisons on the same hidden mark and add their relative phases before reading the signal. Choose its retained cutoff $T$ and $1\le m\le R$ before the independent mark draw. Different geometric anchors can be used in the block. Their net absolute lag $d$ is bounded by $mD_{\max}(T,\delta)$, and using the maximizing anchor in all slots attains that endpoint. The charged cost unit is one two-arm comparison.
+
+When $R\delta\to0$, the maximal dark probability per charged slot has the sharp equivalent
+$$
+\mathcal R\sim \frac{\lambda}{2\pi Z}\,R\delta^2\log\frac1{R\delta}.
+$$
+For a fixed choice of $m$, put $u=m\delta$. The maximizing anchor repeated on a cutoff sequence attains the leading rate for that $m$ precisely when $Tu^2\to0$ and $\log T/\log(1/u)\to2$. One working choice at $m=R$ is $T=u^{-2}/\log(1/u)$.
+
+For the upper bound write $p_T(d)=\mathbb E_T\sin^2(\Gamma d/2)$ and use $d\le u\tan\alpha_T$. Bounded cutoffs give $O(u^2)$. If $T\to\infty$ and $Tu^2$ is bounded, then the truncated moment gives $p_T(d)\le(\lambda/(4\pi Z)+o(1))u^2\log T$, with $\log T\le2\log(1/u)+O(1)$. If $Tu^2=v\to\infty$, the full Poisson bound $p_T(d)=O(d[1+\log(1/d)])$ and $d=O(u^2/\sqrt v)$ give $p_T(d)=o(u^2\log(1/u))$. At a finite positive limit of $Tu^2$, pass to a further limit $y=Td$. The normalized finite-band coefficient of $p_T(d)/(u^2\log T)$ is $yI(y)/(4\pi Z v)$, with $y^2\le2\lambda v$. This is strictly below $\lambda/(4\pi Z)$, by $I(y)<y/2$ for $y>0$ and the zero coefficient at $y=0$.
+
+For the lower bound in a block take the repeated maximizing anchor with $T=u^{-2}/\log(1/u)$. Then $T\delta^2\to0$ and $Td\to0$, and its truncated second moment gives $p_T(d)\sim(\lambda/(2\pi Z))u^2\log(1/u)$. Dividing by $m$ gives the fixed-$m$ rate. The bounds apply along every sequence of admissible $m$. The scalar $m\log(1/(m\delta))$ is increasing over $1\le m\le R$ for small $R\delta$, yielding the sharp rate at $R$. [Poisson tails and reuse](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+At fixed missed-detection tolerance $\epsilon\in(0,1)$ and zero false detection, the minimum worst-case number of comparisons in this protocol is asymptotic to
+$$
+\frac{2\pi Z\log(1/\epsilon)}
+ {\lambda R\delta^2\log(1/(R\delta))}.
+$$
+Repeat the optimal block size and stop on the first dark. For the lower bound, condition on the protocol's private randomness and follow its all-bright history. The block dark probabilities are uniformly $o(1)$ because $mD_{\max}=O(R\delta)$ for every nonempty retained spectrum and the full Poisson bound applies. The logarithm of the reciprocal missed-detection probability is at most $(1+o(1))\mathcal R$ times the total announced comparisons. This also applies if the cutoff, block size and anchors depend on previous recorded outcomes.
+
+When $R\delta$ stays bounded below, the comparison cost for fixed error is $\Theta(\delta^{-1})$. For the upper bound choose a fixed cutoff above the first positive height and a fixed small anchor tilt toward the calibrated direction of the difference of normals. The tilt can be chosen to fit the absolute cap and the actual normal belt. This yields a lag of order $\delta$, so order $\delta^{-1}$ repetitions keep a fixed positive dark probability on the first ordinate. For the lower bound, $p_T(d)\le C m\delta\,\tan\alpha_T\,\mathbb E_T|\Gamma|$. The factor $\tan\alpha_T\,\mathbb E_T|\Gamma|$ is bounded uniformly in $T$ since the truncated first moment grows at most as $1+\log^2 T$ and $\tan\alpha_T=O(T^{-1/2})$. Total dark probability is therefore bounded by a constant times $\delta$ times the total number of slots.
+
+The same cost orders give a lower bound for coherent controls on a calibrated relative-phase slot interface. In this interface the reference slot is identity and a tested slot inserts a phase with generator norm at most $D_{\max}$. Intermediate controls can use quantum memory and do not separately access the mark. The first two derivatives of the block isometry in $\Gamma$ are bounded in norm by $mD_{\max}$ and $m^2D_{\max}^2$. The channel derivative bounds follow by differentiating the isometry and its adjoint. The symmetric mark average cancels the first derivative at zero. Thus its diamond distance from the reference is at most a constant times $\mathbb E_T\min\{1,(m\Gamma D_{\max})^2\}$. The same three cutoff ranges bound this by $O(u^2\log(1/u))$ for small $u=m\delta$, and the first-moment argument gives $O(u)$ uniformly. Replacing whole marked blocks one at a time and conditioning on earlier records gives the lower bounds at fixed testing error. The bright/dark construction attains their orders.
+
+For the equal-Gram cut $\delta\asymp L^3$. A reuse budget $R\asymp L^{-s}$ with fixed $0\le s<3$ gives order $L^{-(6-s)}/\log(1/L)$ comparisons. The order becomes $L^{-3}$ when $R\gtrsim L^{-3}$.
+
+### The cutoff that optimizes the second term
+
+For $u=m\delta\to0$ put $B=\log(1/u)$ and $x=Tu^2$. Set $a=1/\sqrt{2\lambda}$, $b=\lambda/18$, and $h=-\log(2\pi)-1$. Let $x_*$ solve
+$$
+B\left(\frac{a\sqrt{x_*}}m+2b x_*\right)=1,\qquad
+\Phi_m=\log x_*-2B\left(\frac{a\sqrt{x_*}}m+b x_*\right).
+$$
+For fixed $m$ or varying integer $m$ with $m\delta\to0$, the optimized block dark probability is
+$$
+\sup_{T,W}p_T(mD)
+=\frac{\lambda u^2}{4\pi Z}\,[2B+h+\Phi_m+o(1)].
+$$
+Using the maximizing anchor, a cutoff reaches this expansion to additive $o(u^2)$ precisely when $Tu^2/x_*\to1$. If $m=o(\sqrt B)$ this means $T\sim2\lambda/(\delta^2B^2)$. If $m/\sqrt B\to\infty$ it means $T\sim9/(\lambda B u^2)$. The equation for $x_*$ covers the transition.
+
+The counting law gives $\mathbb E_T\Gamma^2=T(\log T+h)/(2\pi Z)+O(\log^2 T)$, $\mathbb E_T\Gamma^4\sim T^3\log T/(6\pi Z)$, and $\mathbb E_T\Gamma^6=O(T^5\log T)$. In the fourth moment the relative error of its leading term is $O(1/\log T)$. The second-moment formula follows from $\sum_{0<\gamma\le T}\gamma^2/(1/4+\gamma^2)=N(T)-Z_T/4$, where $Z_T$ is the retained normalizer. The higher moments follow by partial summation of the zero count.
+
+In the leading-optimal region $x\to0$, $\log T/B\to2$, all retained accumulated phases tend uniformly to zero and the dark probability increases with the lag. Use the exact $D_{\max}$ in the expansion of $\sin^2(m\Gamma D_{\max}/2)$ to obtain
+$$
+\frac{4\pi Z\,p_T}{\lambda u^2}
+=(\log T+h)\left[1-a\frac{\sqrt x}m-bx
++O\!\left((\sqrt x/m+x)^2+T^{-1}+x/\log T\right)\right]+o(1).
+$$
+The $\sqrt x/m$ loss comes from the $\delta^2$ term of $\log\cos(\alpha_T-\delta)-\log\cos\alpha_T$. The $x$ loss comes from the fourth zero moment. The choice $x=x_*$ first gives a value $2B-O(\log B)$. Any sequence competitive with it must satisfy the leading-optimal conditions proved above. The last expansion then forces $|\log x|=O(\log B)$ and $B(\sqrt x/m+x)=O(\log B)$. Thus its remainder is $o(1)$ and the variable term is $\log x-2B(a\sqrt x/m+bx)$. This function is strictly concave in $\log x$ and has its maximum at $x_*$. For $r=x/x_*$, the loss from the maximum is a convex combination of $2(\sqrt r-1)-\log r$ and $r-1-\log r$. Both vanish only at one and are bounded away from zero outside each neighborhood of one, proving the cutoff assertion.
+
+For the slot rate with $m\le R$ and $R\delta\to0$, the same expansion is optimized at $m=R$ up to $o(R\delta^2)$. The maximized variable term $\Phi_m$ increases with $m$, since both penalty coefficients $B/m$ and $B$ decrease. Writing $t=m/R$ and $Y=2\log(1/(R\delta))+h+\Phi_R$, the normalized rate at $m$ is therefore at most $t(Y+2\log(1/t))+o(1)$ in units of $\lambda R\delta^2/(4\pi Z)$. This is at most $Y+o(1)$ because $Y$ tends to infinity. The repeated block at $R$ attains it. Each block probability is uniformly $O((R\delta)^2\log(1/(R\delta)))$. Replacing block probability by its all-bright logarithmic loss therefore changes the normalized rate by $o(1)$. The total budget at missed-detection tolerance $\epsilon$ is $4\pi Z\log(1/\epsilon)/[\lambda R\delta^2(Y+o(1))]$.
+
+### Fixed-error costs in the saturated reuse regime
+
+Suppose $R\delta\to a\in(0,\infty]$. For $u>0$ let
+$$
+H(u)=\sup_{\substack{T\text{ a positive zero height}\\0\le d\le u\tan\alpha_T}}
+             -\log[1-p_T(d)] .
+$$
+Here $-\log0=+\infty$. For $h=\log(1/\epsilon)$ define
+$$
+C(a,h)=\inf\left\{\sum_j u_j:\ 0<u_j\le a,\
+                     \sum_j H(u_j)\ge h,\ \text{finite list}\right\}.
+$$
+For the bright/dark protocol with fresh independent marks, zero false detection and miss probability at most $\epsilon$, the minimum worst-case budget obeys $\delta N\to C(a,h)$. The optimization uses the all-bright logarithmic loss, so it retains the effect of a block with finite or even unit dark probability.
+
+The retained distribution is constant between consecutive distinct positive zero heights, while the cap tightens as $T$ increases. Thus choosing the left endpoint of each such interval gives every needed cutoff. At a fixed $T$ and $m\delta\to u>0$, the interval of available absolute lags tends to $[0,u\tan\alpha_T]$ by the exact anchor formula. The planar anchors between the bisector and the maximizing tilt realize the interval. The sign chosen to fit the belt at the endpoint also fits throughout: the two scalar contributions have opposite signs, and each is individually bounded by $1/\sqrt2$. This proves the upper bound by implementing any finite list in the definition of $C$. A tiny extra block makes the hazard constraint strict when needed, so rounding to integer slots and shrinking a block at the reuse limit do not change the limiting cost.
+
+For the lower bound, fix the private randomness and follow the all-bright sequence of choices. Its miss probability is the product of the successive all-bright probabilities. A randomized protocol with a worst-case slot budget can approach its average miss probability along a deterministic choice with the same budget. With bounded normalized total cost $\sum_j m_j\delta$, blocks with $u=m_j\delta$ very small contribute arbitrarily little hazard by the uniform $O(u^2\log(1/u))$ bound. Blocks above a large cutoff contribute arbitrarily little by $p_T\le C u(1+\log^2 T)/\sqrt T$, using $\tan\alpha_T\,\mathbb E_T|\Gamma|$. Both bounds also control the logarithmic loss since the discarded block probabilities tend uniformly to zero. The remaining blocks have bounded count and use a finite set of heights. Along a subsequence their costs and effective lags converge to allowed ones in the definition of $C$, with the hazard continuous also at unit dark probability in the extended sense. An extra first-ordinate block with cost tending to zero supplies any missing hazard as the discarded bounds go to zero. This gives the matching lower bound.
+
+**Computing the fixed-error cost with certified truncation.** Let $Q_a(U)$ be the infimum miss probability at total cost at most $U$, with each block of cost at most $a$. Write $b_T=\tan\alpha_T$. For a cutoff ceiling $M\ge e^4$ and a cost step $\Delta>0$, put
+$$
+\beta_M=(225+1/4)\sqrt{\lambda/M}\,[\log M+(\log M)^2/2],
+\qquad A_M=b_{\gamma_1}^2 M^2/4.
+$$
+Let $r_k$ be the least single-block bright probability over the positive zero heights $T\le M$ and lags $0\le d\le k\Delta b_T$. Compute $D_0=1$ and
+$$
+D_j=\min\left(D_{j-1},\ \min_{\substack{1\le k\le j\\k\Delta\le a}} r_k D_{j-k}\right).
+$$
+With $j=\lfloor U/\Delta\rfloor$, the two-sided bound is $D_j-U(\beta_M+2A_M\Delta)\le Q_a(U)\le D_j$. Sampling $d/(k\Delta b_T)$ at multiples of $1/n$ and evaluating the bright probabilities from enclosed zeros gives a finite calculation. The lag grid adds at most $2A_M U^2/n$ to the error bound. If each evaluated probability has a certified upper bound within $\eta$ of its value, the numerical evaluation adds at most $j\eta$. Use these upper bounds in the recurrence, capping each at one.
+
+For the spectral bound, take $s=1/2+T$, $T\ge14$. The real-axis resolvent of $\xi$ gives $N(T)\le T\xi'(s)/\xi(s)$, where $N$ counts positive ordinates with multiplicity. Indeed each positive zero of height $\gamma\le T$ contributes $2T/(T^2+\gamma^2)\ge1/T$ to the logarithmic derivative. In the gamma and zeta factors of $\xi$, use $\psi(s/2)\le\log(s/2)$ by Jensen's inequality for a gamma variable, and $\zeta'(s)/\zeta(s)\le0$ from the Euler product. The two rational terms sum to less than one, so $\xi'(s)/\xi(s)\le1+\tfrac12\log T\le\log T$. There are no positive zeros below $14$. Partial summation gives $\sum_{\gamma\le T}\gamma^{-1}\le \log T+(\log T)^2/2$. The retained normalizer is at least $(225+1/4)^{-1}$ since $\gamma_1<15$. With $b_T/2\le\sqrt{\lambda/T}$ and $\sin^2 x\le |x|$, it follows that $p_T(d)\le u\beta_M$ for $T>M$ and $d\le u b_T$. Here $(\log T+(\log T)^2/2)/\sqrt T$ decreases on $[e^4,\infty)$. [Normalized real-axis resolvent](lean:D5/S3/Zeros/Resolvent/XiNormalizedResolvent.xi_reading_normalized_resolvent_hasSum)
+
+For $T\le M$, reducing a block cost from $u$ to $v$ clips its lag to $v b_T$ and loses at most $A_M(u^2-v^2)$ in dark probability, by integrating $|p_T'(d)|\le d\,\mathbb E_T[\Gamma^2]/2$ for $d\ge0$. Rounding down costs therefore loses at most $2A_M\Delta u$ per block, including blocks rounded to zero. The difference of two products of probabilities in $[0,1]$ is bounded by the sum of the individual differences. This proves the bound irrespective of the original block count. The same derivative estimate proves the lag-grid bound. For a target $\epsilon=e^{-h}$, a budget $U$ with an upper miss bound at most $\epsilon$ certifies $C(a,h)\le U$. A lower miss bound above $\epsilon$ certifies $C(a,h)\ge U$. Every $U>C(a,h)$ has $Q_a(U)<\epsilon$ by adding a positive first-ordinate block to a feasible list of cost below $U$. If $U<C(a,h)$ and $Q_a(U)\le\epsilon$, an arbitrarily small first-ordinate block could instead augment lists with miss approaching $Q_a(U)$, contradicting the definition of $C$. The strict inequalities on both sides give approximations to any required precision by increasing $M,n$, decreasing $\Delta,\eta$, and testing budgets on either side.
+
+The finite certificate can use a much smaller rounding bound. Write $\mu_2(T)=\mathbb E_T[\Gamma^2]$, set $\widehat A_M=\frac14\max_{T\le M} b_T^2\mu_2(T)$ over positive zero heights, and take $V=\min(a,U)$. We have $\widehat A_M\le A_M$ and $\widehat A_M\le\lambda(225+1/4)\log M$, because $\mu_2(T)\le N(T)/Z_T$ and $b_T^2\le4\lambda/T$. A certified lower bound $\underline Z_M$ on $Z_M$ of at least $(225+1/4)^{-1}$ also gives the improved $\widehat\beta_M=\sqrt{\lambda/M}[\log M+(\log M)^2/2]/\underline Z_M$.
+
+For a lag-grid cell, $|p_T''|\le\mu_2(T)/2$. Linear interpolation at its endpoints has error at most $\mu_2(T)(k\Delta b_T)^2/(16n^2)$. This follows by comparing the deviation from the interpolation line to the parabola of second derivative $\mu_2(T)/2$ in absolute value with the same zero endpoint values. Summing uses $\sum(k\Delta)^2\le UV$. If every grid-node probability is enclosed from above within $\eta\in[0,1]$, the product increase over at most $j$ blocks is at most $1-(1-\eta)^j$. Indeed, overestimating a factor $q$ by $\min(1,q+\eta)$ gives the largest possible product difference. In maximizing that difference one can restrict each $q$ to $[0,1-\eta]$, where the difference is affine in each factor separately. A vertex with any zero coordinate gives increase at most $\eta$, while the all-$(1-\eta)$ vertex gives $1-(1-\eta)^j$.
+
+Thus if $\widetilde D_j$ denotes the recurrence using certified grid values from above, the enclosure is
+$$
+\max(0,\widetilde D_j-E)\le Q_a(U)\le\widetilde D_j,\quad
+E=U\widehat\beta_M+2U\widehat A_M\Delta+\frac{\widehat A_M UV}{4n^2}+1-(1-\eta)^j.
+$$
+This reduces the dependence of rounding error on the spectral ceiling from quadratic to logarithmic and the lag-grid contribution from inverse-linear to inverse-quadratic in its resolution. The proof applies to every finite list of blocks.
+
+Keeping more zero heights can improve the saturated-regime cost. For fixed $a>0$, as $h\downarrow0$ one has
+$$
+C(a,h)\sim\sqrt{\frac{4\pi Z h}{\lambda\log(1/h)}} .
+$$
+Indeed $H(u)\sim \lambda u^2\log(1/u)/(2\pi Z)$ at small $u$, by the three-cutoff-range argument with $d\le u\tan\alpha_T$ and the choice $T=u^{-2}/\log(1/u)$. At small total cost $U$ one block is exactly optimal in the limiting experiment. For each small $u>0$ an optimizing cutoff exists, since the large-cutoff bound excludes the tail. Every such cutoff has $Tu^2\to0$ as $u\to0$. On $u\le v\le2u$ the retained phases at this cutoff are therefore uniformly small, and $\sin^2 t/t$ increases in that phase range. The ratio $p_T(v\tan\alpha_T)/v$ increases there, as does $-\log(1-p_T)/p_T$. Thus $H(v)/v\ge H(u)/u$. Chaining intervals gives monotonicity on the whole small-cost range. For $U\le a$, the sum of hazards over a split of $U$ is at most $H(U)$. Inversion gives the formula. With a fixed finite set of cutoffs the optimized hazard is uniformly $O(u^2)$ and the cost has order $\sqrt h$.
+
+The optimal band and the next term of the cost have explicit constants. At fixed $a>0$ and $h\downarrow0$, every optimal single-block cutoff $T_h$ satisfies
+$$
+T_h\sim\frac{9}{2\pi Z h},\qquad
+C(a,h)^2=\frac{4\pi Z h}{\lambda\,[\log(1/h)+\log(9/(4\pi^2 Z))-2+o(1)]}.
+$$
+To see this, set $x=Tu^2$, $B=\log(1/u)$, and $K=\lambda/(4\pi Z)$. Any optimizing cutoff satisfies $x\to0$ and $\log T/B\to2$ by the leading-optimality argument. Its lag is $u\tan\alpha_T$ since all retained phases are small. The second and fourth moments give
+$$
+\frac{p_T(u\tan\alpha_T)}{Ku^2}
+=(2B+\log x-\log(2\pi)-1)
+\left[1-\frac{\lambda x}{18}+O\!\left(x^2+T^{-1}+x/\log T\right)\right]+o(1).
+$$
+Here $\tan^2\alpha_T=e^{2\lambda/T}-1$. The trial cutoff $x_*=9/(\lambda B)$ gives $2B-O(\log B)$, so an optimizer must have $|\log x|+Bx=O(\log B)$. The variable term is then $\log x-\lambda Bx/9+o(1)$. It loses $x/x_*-1-\log(x/x_*)$ from its maximum, forcing $x/x_*\to1$. A trial cutoff between consecutive zero heights may be moved to the lower height, which keeps the same law and weakly expands the available lag. Near $u=0$, replacing the dark probability by its negative log bright probability changes the expansion by $o(u^2)$.
+
+Write $t=u^2$ and $J=\log(1/t)$. At the optimum the loss is $H(u)=Kt[J-\log J+\log(9/(\pi\lambda))-2+o(1)]$. The single-block optimum has $H(C(a,h))=h$. Continuity here follows from the uniform large-cutoff bound on bounded cost intervals. The leading equivalent gives $J=\log(1/h)+\log\log(1/h)+\log K+o(1)$. Substitution cancels the two iterated logarithms in the cost denominator. Finally $T_h\sim18/(\lambda Jt)$ gives the band formula.
+
+The first ordinate gives the least cost of a perfect block. That cost is $u_\pi=\pi/(\gamma_1\tan\alpha_{\gamma_1})$: any perfect block has to make the first ordinate dark, requires lag at least $\pi/\gamma_1$, and has $\alpha_T\le\alpha_{\gamma_1}$. Therefore $C(a,h)\to u_\pi$ as $h\to\infty$ if $a\ge u_\pi$. A cost bounded below $u_\pi$ has bounded aggregate hazard by the same small-block and large-cutoff estimates. If $a<u_\pi$, the high-confidence cost instead satisfies $C(a,h)\sim h/\sup_{0<u\le a} H(u)/u$. The denominator is finite and positive by the compact cutoff bounds and the exclusion of a perfect block. Repeating a block arbitrarily close to its optimum gives the upper bound.
+
+For $a\ge u_\pi$, sufficiently high confidence is attained optimally by a single first-ordinate block already at finite $h$. For $T\ge\gamma_2$ and cost $u\le u_\pi$, the first ordinate alone contributes at least its full-spectrum weight times $\cos^2((\pi/2)\tan\alpha_{\gamma_2}/\tan\alpha_{\gamma_1})>0$ to the bright probability. Hence all such higher-cutoff hazards are at most $M_2u$ for some finite $M_2$, using the uniform first-moment rate bound. By contrast, at the first ordinate the hazard is $F(u)=-2\log\cos(\gamma_1 u\tan\alpha_{\gamma_1}/2)$ for $u<u_\pi$. If the total cost is $U<u_\pi$ and a portion $v$ uses the first-ordinate cutoff, convexity bounds its summed hazard by $F(v)$. The remaining hazard is at most $M_2(U-v)$. Convexity on $0\le v\le U$ gives the upper envelope $\max\{F(U),M_2 U\}$. Consequently for $h>M_2u_\pi$ the exact limiting cost is
+$$
+C(a,h)=\frac{2\arccos(e^{-h/2})}{\gamma_1\tan\alpha_{\gamma_1}} .
+$$
+
+### Terminal and two-radius readouts at their own chart limits
+
+For the midpoint radial cut with the common terminal reference, both lags are $(A/8)L^2+O(L^3)$, while their absolute difference is $d_c L^3+O(L^4)$, with $d_c=|c|(A+b)(A-b)^2/(8Ab)$. The largest cutoff is $T\sim8\lambda/(A L^2)$. At this cutoff the dark probability is asymptotic to $2\lambda d_c^2 L^4\log(1/L)/(\pi A Z)$.
+
+For the two-radius clock reset at the first cut, put $f=c^2(A+b)^2/(32A)$ and $g=(A/b)^2 f$. The individual lags have leading terms $fL^4,gL^4$. Its greatest admissible cutoff is $T\sim\lambda/(gL^4)$, so $TD\to\lambda(1-f/g)$ and the dark probability is asymptotic to $(g-f)I(\lambda(1-f/g))L^4\log(1/L)/(\pi Z)$. Increasing the cutoff up to the chart limit is optimal for each fixed test, since adding heights increases the mean of its monotone dark response under the conditionally normalized spectrum. Both tests reach the same order under the absolute cap. [Start-anchored clocks](appendix-g-calibrated-path-noise.md#ou-actual-balanced-latitude-equal-gram)
+
+The same two cuts also give a different experiment that uses increments of the original reset clocks. On the route whose cuts fall in its first leg, the increment is exactly $\log[(1-r_-^2/2)/(1-r_+^2/2)]$, with leading term $jL^3$, where $j=|c|(A+b)/8$. On the other route its last leg starts at the join of smaller radius. Its increment has leading term $2gL^4$, because the two elapsed lengths after that join are $\sqrt A(r_\pm-r_{\min})/b+O(L^3)$ and $r_\pm-r_{\min}$ are respectively one and three quarters of $|r_2-r_3|$. Thus if the apparatus directly drives the two increments, their absolute cap permits $T\sim\lambda/(jL^3)$, and their dark probability is asymptotic to $3jI(\lambda)L^3\log(1/L)/(4\pi Z)$. The availability of those increments as programmed lags is the instrument input here.
+
 ## The information available to the sign pointer {#ou-zero-pis-cayley-sign-interface}
 
 Let $\rho_+$ and $\rho_-$ be the states of all accessible registers immediately before the sign is recorded. A fixed channel can write an exact orthogonal sign record precisely when the two supports are orthogonal. For necessity, pull the positive-sign effect back through the channel to $0\le E\le I$. Perfect recording gives $\operatorname{tr}((I-E)\rho_+)=\operatorname{tr}(E\rho_-)=0$. Positivity makes $I-E$ vanish on the positive support and $E$ vanish on the negative support, which lie in different eigenspaces of the self-adjoint $E$. For sufficiency let $Q_-$ be the negative support projection and $Q_+=I-Q_-$. The unitary $Q_+\otimes I+Q_-\otimes X$ writes the corresponding bit into an initialized pointer. Its use requires access to the indicated projectors.
