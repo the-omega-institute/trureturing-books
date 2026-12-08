@@ -380,3 +380,186 @@ E_{k,\mathrm{fix}}\asymp B^2/\Delta
 \ \ll\ E_{k+1,\mathrm{fix}}\asymp B .
 $$
 Here each saturation scale refers to the onset of risk of order $d$. The successive increases are of orders $\Delta^{-1}$ and $\Delta^2/B\asymp d^{-1}X^{(k-1)/2}(\log X)^{k-2}$. At $E=B^2/\Delta^2$, the optimal adaptive $k$-width risk has order $d$, while adding the predeclared width gives order $dB/\Delta^2=o(d)$. The same frozen RH and simple-zero selection apply as in the prescribed cluster construction.
+
+## Reciprocal cancellation widths for power-law Stieltjes limits {#ou-native-power-law-reciprocal-widths}
+
+For a fixed integer $k\ge2$ and $0<\nu<1$, put $H_\nu(r)=(1+r)^k r^{-\nu}$ for $r>0$. Let $F_\nu(R)=(I_RH_\nu)(-1)$, where $R=(r_1,\ldots,r_k)$ consists of positive widths and interpolation means Hermite interpolation at collisions. If $k$ is odd, $F_\nu(R)>0$ everywhere. If $k$ is even, $F_\nu$ is strictly decreasing in each width throughout the positive domain. There is a unique $r_\nu>0$ with $F_\nu(r_\nu,\ldots,r_\nu)=0$. The map $\nu\mapsto r_\nu$ is smooth, strictly increasing from zero to infinity, and satisfies $r_\nu r_{1-\nu}=1$. In particular $r_{1/2}=1$.
+
+Consequently a positive nondegenerate compact band admits a distinct limiting cancelling tuple for even $k$ exactly when $r_\nu$ lies in its interior. At a band endpoint the only cancelling tuple is the coincident one. For bands whose closure excludes $r_\nu$, the limiting value has a uniform nonzero sign. At an admissible cancellation the nuisance interpolant has strictly positive slope at the negative target, giving the weighted lower bound $W_R\gtrsim\Delta$ for coalescing finite target clusters as in the zeta model.
+
+### Resolvent representation and monotonicity
+
+Write $C_R=\prod_j(1+r_j)$, $D_R(u)=\prod_j(u+r_j)$, and $A_R(r)=\prod_j(r-r_j)$. The Stieltjes formula
+
+$$
+r^{-\nu}=\frac{\sin\pi\nu}{\pi}\int_0^\infty\frac{u^{-\nu}}{r+u}\,du
+$$
+
+and the [single-resolvent interpolation formula for zeta targets](appendix-g-native-phase-band-quotient.md#ou-native-coalescing-target-parity) give
+
+$$
+F_\nu(R)=\frac{\sin\pi\nu}{\pi}\int_0^\infty
+u^{-\nu}(1-u)^{k-1}\frac{C_R}{D_R(u)}\,du.
+$$
+
+The integrand is $O(u^{-\nu})$ at zero and $O(u^{-1-\nu})$ at infinity, uniformly on compact positive width domains. Node derivatives, with the factors $1/(1+r_j)-1/(u+r_j)$, have the same integrable bounds. Divided differences or the single-resolvent polynomial identity extend the interpolation and these expressions across all collisions. For odd $k$ positivity follows from the sign of $(1-u)^{k-1}$. For even $k$, differentiation gives the global identity
+
+$$
+\partial_{r_j}F_\nu(R)=-\frac{\sin\pi\nu}{\pi}\int_0^\infty
+\frac{u^{-\nu}(1-u)^k C_R}{(1+r_j)(u+r_j)D_R(u)}\,du<0 .
+$$
+
+On each compact positive width domain this derivative is bounded away from zero, by its integral on a fixed compact subinterval of $(0,1)$.
+
+On the diagonal $R=(t,\ldots,t)$, the positive part from $u\in[t,2t]$ is of order $t^{1-\nu-k}$ as $t\downarrow0$, whereas the negative part from $u>1$ remains bounded. Thus $F_\nu(t,\ldots,t)\to+\infty$. As $t\to\infty$ the positive part from $u<1$ is bounded, while the absolute negative contribution from $u\in[t,2t]$ has order $t^{k-\nu}$. Thus the same diagonal value tends to $-\infty$. Strict monotonicity and continuity give the unique diagonal root. Differentiating in $\nu$ at a zero removes the derivative of the sine factor and inserts $-\log u$ in the integral. Its product with $(1-u)^{k-1}$ is positive for $u\ne1$ when $k$ is even. Local domination in $\nu$ also holds with each fixed power of $\log u$. The implicit function theorem gives $r_\nu'>0$ and smoothness.
+
+Inverting $u$ in the integral yields the exact identity $F_\nu(R)=-F_{1-\nu}(R^{-1})$ for even $k$, where $R^{-1}=(r_1^{-1},\ldots,r_k^{-1})$. In fact $C_{R^{-1}}/D_{R^{-1}}(v)=C_R/\prod_j(1+r_jv)$ and the transformed weight is $-v^{-(1-\nu)}(1-v)^{k-1}$. The relation for the unique diagonal zeros follows. As $\nu\downarrow0$, for any fixed $t>0$, the Hermite interpolant of $(1+r)^k r^{-\nu}$ at $t$ tends to that of $(1+r)^k$. The latter is $(1+r)^k-(r-t)^k$, whose value at $-1$ is $-(1+t)^k$. Therefore $r_\nu\downarrow0$, and inversion gives $r_\nu\uparrow\infty$ as $\nu\uparrow1$.
+
+### Distinct width designs and finite-scale transfer
+
+For a band $[a,b]$, global strict monotonicity puts $F_\nu(R)$ between its values at the two diagonal corners. If a diagonal zero is at an endpoint, every tuple using at least one width strictly toward the band interior has a strictly signed value. If $a<r_\nu<b$, start at the cancelling diagonal. All node derivatives are equal there by permutation symmetry and are nonzero. Pick fixed distinct $v_1,\ldots,v_k$ with sum zero. Move the first $k-1$ widths to $r_\nu+\varepsilon v_j$, and solve $F_\nu=0$ for the remaining node. Its first derivative at $\varepsilon=0$ is $v_k$. Thus for one sufficiently small fixed nonzero $\varepsilon$ the tuple is interior and distinct. Uniform $C^1$ convergence in the node parameters preserves a zero nearby for finite-scale columns converging in $C^k$, by varying just the final width across the limiting zero.
+
+The corresponding identity for $h=I_R H_\nu$ is
+
+$$
+h'(-1)-\frac{A_R'(-1)}{A_R(-1)}F_\nu(R)
+=\frac{\sin\pi\nu}{\pi}\int_0^\infty
+u^{-\nu}(1-u)^{k-2}\frac{C_R}{D_R(u)}\,du .
+$$
+
+This is obtained by differentiating the single-resolvent interpolating polynomial at $-1$. For even $k$ the integrand has fixed positive sign, so the right side has a uniform positive lower bound on each compact positive band. At finite scales assume $H_X\to H_\nu$ in $C^k$ on a fixed compact positive width band and let $h_R=I_RH_X$. Take coalescing targets $y_i\to1$, normalized weights $0<w_i\le1$ with $\max_iw_i=1$, and a target $y_*$ of weight one. Set $\Delta=\min_t\max_i w_i|y_i-t|$. A small $W_R=\max_i w_i|h_R(-y_i)|$ then forces $h_R'$ to remain bounded below near the targets by uniform coefficient convergence. Hence $w_i|y_i-y_*|\lesssim W_R$, and minimizing over centers gives $\Delta\lesssim W_R$. When $W_R$ is bounded below the same inequality is immediate from coalescence.
+
+In the zeta setting $\nu=1/2$ is the exponent of the limiting resolvent after squaring ordinates. The diagonal centre $1$ is then fixed by reciprocal inversion. This argument identifies which part of the recovery phase diagram uses the spectral exponent and supplies the same endpoint interpolation geometry for any other model with the stated $C^k$ power-law column limit. Applying the recovery rates to another spectrum requires its legal-model and finite-scale noise hypotheses.
+
+### The diagonal root as a beta-distribution center
+
+For even $k$, there is also an exact finite-dimensional description of the diagonal root. Let $U$ have the beta distribution with parameters $(\nu,1-\nu)$ and set $p=t/(1+t)$. With $z=(r-t)/(1+t)$, write
+
+$$
+H_\nu(r)=(1+t)^k t^{-\nu}(1+z)^k(1+z/p)^{-\nu}.
+$$
+
+The diagonal Hermite interpolation is its Taylor polynomial through degree $k-1$ in $z$, evaluated at $z=-1$. For each $j\le k-1$, the coefficient from $(1+z/p)^{-\nu}$ is $(-1)^j(\nu)_j/(p^j j!)$. Summing the allowed binomial terms from $(1+z)^k$ at $z=-1$ uses $\sum_{i=0}^{k-1-j}(-1)^i\binom{k}{i}=(-1)^{k-1-j}\binom{k-1}{j}$. The beta integral gives $\mathbb E U^j=(\nu)_j/j!$. It follows that
+
+$$
+F_\nu(t,\ldots,t)=-(1+t)^k t^{-\nu}p^{-(k-1)}
+\,\mathbb E (p-U)^{k-1}.
+$$
+
+Thus $p_\nu=r_\nu/(1+r_\nu)$ is the unique minimizer of $\mathbb E|p-U|^k$, whose derivative is $k\,\mathbb E(p-U)^{k-1}$ and whose strictly increasing derivative changes sign on $[0,1]$. This gives $r_\nu=\nu/(1-\nu)$ at $k=2$, since $p_\nu=\mathbb E U=\nu$.
+
+At fixed $0<\nu<1$ and $k$ tending to infinity through even values,
+
+$$
+\log r_\nu
+=\frac{(2\nu-1)\log(2k)+\log\!\bigl(\Gamma(1-\nu)/\Gamma(\nu)\bigr)}{k}
++o(k^{-1}).
+$$
+
+To see that $p_\nu\to1/2$, the $L^k$ norm at $p=1/2$ is at most $1/2$. If $|p-1/2|\ge\epsilon>0$, an interval of $U$ of fixed positive mass near the farther endpoint has $|p-U|\ge 1/2+\epsilon/2$. Its $L^k$ contribution eventually exceeds $1/2$, uniformly on that set of $p$. At the root, the positive and negative contributions to the odd moment are equal. Cancelling the beta normalization, the left contribution is
+
+$$
+p^{k-1+\nu}\int_0^1 (1-v)^{k-1}v^{\nu-1}(1-pv)^{-\nu}\,dv
+=p^{k-1+\nu}\Gamma(\nu) k^{-\nu}(1+O_\nu(k^{-1})),
+$$
+
+where $p\in[1/4,3/4]$ at large $k$. The relative error follows from $(1-pv)^{-\nu}=1+O_\nu(v)$, the ratio of the two beta integrals, and the gamma ratio asymptotic. The right contribution is the reflected expression with $p$ and $\nu$ replaced by $1-p$ and $1-\nu$. Taking logs and using $p\to1/2$ gives the displayed asymptotic because $\log r_\nu=\log(p/(1-p))$.
+
+### Finite-scale logarithmic correction
+
+Fix even $k$ and a spectral exponent $0<\nu_0<1$. Suppose a family of known columns satisfies
+
+$$
+H_X=H_{\nu_0}+\varepsilon_X H_{\nu_0}\log r+o_{C^k}(\varepsilon_X)
+$$
+
+near $r_{\nu_0}$, with a target evaluation point $-y_*=-1+o(\varepsilon_X)$ and $\varepsilon_X\downarrow0$. Let $t_X$ solve $(I_{(t_X,\ldots,t_X)}H_X)(-y_*)=0$ in a fixed small neighborhood of $r_{\nu_0}$. The divided-difference convergence makes the diagonal derivative uniformly negative there, and the limiting signs at the neighborhood ends give a unique root. Since
+
+$$
+H_{\nu_0-\varepsilon_X}
+=H_{\nu_0}+\varepsilon_X H_{\nu_0}\log r+O_{C^k}(\varepsilon_X^2),
+$$
+
+the finite-scale evaluation at $r_{\nu_0-\varepsilon_X}$ is $o(\varepsilon_X)$. The derivative bound and differentiability of $r_\nu$ therefore give
+
+$$
+t_X=r_{\nu_0-\varepsilon_X}+o(\varepsilon_X)
+=r_{\nu_0}-\varepsilon_X r'_{\nu_0}+o(\varepsilon_X).
+$$
+
+In the [ordinary-spacing midpoint ζ family](appendix-g-native-even-target-endpoint-width.md#ou-native-even-endpoint-midpoint), $\nu_0=1/2$, $\varepsilon_X=1/\Lambda_X$, and $y_*-1=O((\sqrt X\log X)^{-1})$. For the additional width derivative, the counting remainder satisfies $|R(x)|\lesssim\log(2+x)$. After $j$ derivatives in $z$, integration by parts bounds the remainder in the resolvent by a constant times $z^{-j-1}+\int_0^\infty \log(2+x)(z+x)^{-j-2}\,dx=O_j(z^{-j-1}\log z)$ for each fixed $j\le k$. With $z=Xr$ the width factors $X^j$ leave the same $O(X^{-1}\log X)$ error for all these derivatives. The correction from the finite $u_x^2$ mass is $O(X^{-1})$ in the same derivative norm. Dividing by $S(X)\asymp\Lambda_X/\sqrt X$ and replacing the clustered factors by $(1+r)^k$ gives the claimed $C^k$ expansion with residual $O(X^{-1/2})=o(\Lambda_X^{-1})$. Thus the diagonal cancellation width is displaced to the left by $r'_{1/2}/\Lambda_X+o(\Lambda_X^{-1})$.
+
+The coefficient can be written explicitly using the change of variable $x=(1-u)/(1+u)$ in the two partial derivatives at the reciprocal fixed point. It is
+
+$$
+r'_{1/2}
+=\frac{2}{k}
+\frac{\displaystyle\int_{-1}^{1}
+\frac{x^{k-1}\log((1+x)/(1-x))}{\sqrt{1-x^2}}\,dx}
+{\displaystyle\int_{-1}^{1}
+\frac{x^{k}}{\sqrt{1-x^2}}\,dx}.
+$$
+
+Both integrals are finite and positive. In the two-target model this coefficient is $4$, in agreement with $r_\nu=\nu/(1-\nu)$.
+
+### Orthogonal components and symmetric finite measures
+
+Set $U=1/(1+u)$ in the integral. The normalized Stieltjes measure $(\sin\pi\nu/\pi)u^{-\nu}\,du/(1+u)$ becomes $\operatorname{Beta}(\nu,1-\nu)$. More generally, let $\mu$ be any probability measure on $[0,1]$ and let
+
+$$
+H_\mu(r)=(1+r)^k\int_{[0,1]}\frac{d\mu(U)}{1+(r-1)U}.
+$$
+
+The single-kernel interpolation identity, extended continuously at $U=0,1$, gives
+
+$$
+(I_RH_\mu)(-1)
+=\int_{[0,1]} (2U-1)^{k-1}
+\prod_{j=1}^k\frac{1+r_j}{1+(r_j-1)U}\,d\mu(U).
+$$
+
+For $k$ even and $\mu(\{1/2\})<1$, the derivative in each width is strictly negative. Indeed the logarithmic derivative of the corresponding product factor is $(1-2U)/[(1+r_j)(1+(r_j-1)U)]$, which multiplies the odd factor by another signed factor of opposite sign. This argument includes finite measures with positive mass away from the midpoint.
+
+The reflection $U\mapsto1-U$ sends the product for $R$ to the product for $R^{-1}$. Thus a measure invariant under this reflection gives exact cancellation for every reciprocal multiset of widths when $k$ is even, including the all-one tuple. Under $\mu(\{1/2\})<1$, the all-one tuple is the unique diagonal cancelling tuple by strict monotonicity. For $\operatorname{Beta}(\nu,1-\nu)$ the reflection sends $\nu$ to $1-\nu$, recovering the formula for $F_\nu$.
+
+To realize the reciprocal case by arc length, take the unit-speed quarter-circle $q(\theta)=\cos\theta\, e_1+\sin\theta\,e_2$ for $0\le\theta\le\pi/2$, with $e_1,e_2$ orthonormal. The squared coordinates are $U=\cos^2\theta$ and $1-U=\sin^2\theta$. Uniform arc length corresponds to $2\,d\theta/\pi$, and $u=\tan^2\theta$ pushes it forward to $du/(\pi\sqrt u(1+u))$, the normalized Stieltjes limit used for the squared ζ ordinates. Swapping the two orthogonal coordinates sends $\theta$ to $\pi/2-\theta$ and $u$ to $1/u$. The finite identity therefore applies to symmetric discrete approximations of this arc law as well as to the limiting spectral law itself.
+
+### Exact number of paired arc tests for reciprocal widths {#ou-native-paired-arc-reciprocity}
+
+Fix even $k$ and set $x=2U-1$, $\tau_j=(r_j-1)/(r_j+1)\in(-1,1)$. In these coordinates the symmetric two-point test at $x,-x$, with $0<x\le1$, gives
+
+$$
+\frac{2^{k-1}x^{k-1}}{Q_R(x)Q_R(-x)}
+\bigl[Q_R(-x)-Q_R(x)\bigr],
+\qquad Q_R(x)=\prod_{j=1}^k(1+\tau_j x).
+$$
+
+The denominators are positive on $[-1,1]$. The widths are a reciprocal multiset if and only if $Q_R$ is even. In fact replacement of each width by its reciprocal replaces $\tau_j$ by $-\tau_j$. The roots of $Q_R$ determine the nonzero $\tau_j$ with multiplicities, and $k-\deg Q_R$ gives the number of $\tau_j=0$. This proves both directions including repetitions and width one.
+
+Any $k/2$ distinct positive test parameters certify reciprocity when all their readings vanish. The odd difference $Q_R(x)-Q_R(-x)$ has degree at most $k-1$. After division by $x$, it is a polynomial in $x^2$ of degree at most $k/2-1$. The vanishing readings give $k/2$ distinct roots and force the polynomial to vanish identically.
+
+The count is sharp for every set of fewer than $k/2$ such tests. Start with an even product $Q_0(x)=\prod_{j=1}^{k/2}(1-\tau_j^2x^2)$ with distinct $0<\tau_j<1$. Given the $m<k/2$ tested magnitudes $x_1,\ldots,x_m$, perturb $Q_0$ by $\epsilon x\prod_{i=1}^m(x^2-x_i^2)$ with small nonzero real $\epsilon$. This odd perturbation has degree at most $k-1$ and preserves the constant coefficient one. Each simple root of $Q_0$ remains in a disjoint real neighborhood outside $[-1,1]$ by opposite signs at the endpoints of a small neighborhood. The resulting degree-$k$ product therefore has factors $1+\tau'_j x$ with $\tau'_j\in(-1,1)$ and represents positive widths. It passes all $m$ paired arc tests, but its odd part is nonzero. Thus the exact worst-case number of fixed paired tests is $k/2$.
+
+The bound also applies to deterministic adaptive tests with exact readings. Follow the all-zero transcript on the reciprocal product $Q_0$ until the strategy stops. Insert the distinct parameters it tested into the same perturbation. The nonreciprocal product produces the identical transcript, including the stopping decision. Hence adaptivity and repeated parameters cannot lower the worst-case count.
+
+### Sharp stability under noisy paired readings {#ou-native-paired-arc-reciprocity-stability}
+
+Let even $k\ge2$, choose any fixed $k/2$ distinct magnitudes $x_i\in(0,1]$, and bound the Cayley parameters by $|\tau_j|\le\tau_0$ for some $0<\tau_0<1$. If the true paired readings have absolute values at most $\eta$, then the bottleneck distance of the parameter multiset from a sign-symmetric multiset is $O(\eta^{1/(k-1)})$. The bound gives the same order in width coordinates on this compact positive interval. The exponent is optimal even when the readings at all magnitudes are simultaneously $O(\eta)$.
+
+The observation formula and positivity of the denominators give $|Q_R(x_i)-Q_R(-x_i)|\lesssim\eta$. Dividing by the fixed nonzero $x_i$ and applying the fixed inverse Vandermonde matrix on $x_i^2$ bounds every odd coefficient of $Q_R$ by $O(\eta)$. Let $P(z)=\prod_j(z-\tau_j)$ be the monic root polynomial. Since $P(z)=z^kQ_R(-1/z)$ and $k$ is even, all its odd coefficients are likewise $O(\eta)$. In particular the mean root $\overline\tau$ is $O(\eta)$, and
+
+$$
+|P(z)-P(-z)|\le C\eta|z|
+$$
+
+on every fixed bounded disk.
+
+For small positive $\eta$, set $h=A\eta^{1/(k-1)}$ with a sufficiently large fixed $A$. Group the sorted real roots of $P$ into consecutive clusters by separating at gaps greater than $2h$. Around each cluster take the complex rectangle with imaginary limits $\pm h$ and real limits $h$ beyond its extreme roots. The rectangles are disjoint and bounded, including at repeated roots. At any boundary point all distances $|z-\tau_j|$ are at least $h$. At least one of them is also at least $|z-\overline\tau|$. Consequently
+
+$$
+|P(z)|\gtrsim h^{k-1}\max(h,|z|)> |P(z)-P(-z)|
+$$
+
+for large enough $A$. For the first bound, if $|z|\ge 2C\eta$ use $|z-\overline\tau|\ge |z|/2$, and otherwise $h\gtrsim\eta$ suffices. Both polynomials are holomorphic and monic of degree $k$. Rouché's theorem gives equal root counts for $P(z)$ and $P(-z)$ in each rectangle. The latter roots are the reflected multiset. Each real cluster has diameter $O(kh)$, so the original and reflected sorted lists differ coordinatewise by $O(h)$. Averaging them gives the sign-symmetric list $b_i=(\tau_i-\tau_{k+1-i})/2$ within $O(h)$, still in $[-\tau_0,\tau_0]$.
+
+For sharpness start with a monic even polynomial with $k$ distinct paired roots strictly inside $(-\tau_0,\tau_0)$. Add a small fixed nonzero multiple of $z$, preserving its $k$ distinct real roots in the interval. The new root multiset $T$ is not sign-symmetric and has a fixed positive bottleneck distance from the closed set of symmetric multisets. Scale its roots by $h\downarrow0$. The only odd coefficient of the resulting monic root polynomial has order $h^{k-1}$. The relation to $Q_R$ and the uniform denominator bounds show that all paired readings, even with variable magnitudes, are $O(h^{k-1})$. Its distance from reciprocity is of order $h$, proving the claimed exponent. In the case $\eta=0$, the exact test theorem gives reciprocity.
