@@ -327,3 +327,46 @@ $$
 For the proof set $B_r=\binom{p+r-1}{r}$ and $V_{ri}=\xi_i^r$ for $0\le r<d$. Use coordinates $z_r=\varepsilon^r B_r\sum_i V_{ri}c_i b_i$. The inverse Vandermonde gives $\|b\|_\infty=O(\varepsilon^{-(d-1)}\|z\|_\infty)$. The first $d$ terms of the power series for $(1-\varepsilon\xi_i h)^{-p}$ have a uniform remainder $O(\varepsilon^d)$ on $[0,T]$, since $h$ is bounded. Multiplying by $Wc_i b_i$ and summing gives $G_{b,p}=W\sum_r z_r h^r+O(\varepsilon\|z\|_\infty)$ in sup norm. The norm $N(z)=\|W\sum_r z_r h^r\|_\infty$ is equivalent to the coefficient norm because $h$ is strictly increasing. Thus the exact response unit ball in $z$ is between dilations of the $N$-unit ball with factors tending to one.
 
 On those bounded balls, $\varepsilon^{d-1}b_i$ converges uniformly to $(V^{-1})_{i,d-1}z_{d-1}/(c_i^0 B_{d-1})$. The factor $(V^{-1})_{i,d-1}$ is the leading coefficient of the Lagrange polynomial at $\xi_i$, namely $\prod_{j\ne i}(\xi_i-\xi_j)^{-1}$. Taking the supremum on the converging balls proves the formula, with the empty product for $d=1$. Taking the maximum over $i$ gives the limit for $\varepsilon^{d-1}C_p$. For fixed positive masses, the noise cap of the sharp formula is of order $\varepsilon^{d-1}$.
+
+## Logarithmic stability on continuous amplitude bands {#ou-native-continuous-reflection-stability}
+
+Let $J=[A,B]\subset(0,1)$ be a fixed band of positive length and $\nu$ the known radial law on $J$. The unknown sign split assigns $(1\pm g)d\nu/2$ to the two signs, where $|g|\le1$. Use $c(v)=2^k v^{(k-1)/2}$ and write $\sigma=cg\,d\nu$. Reflection symmetry is $\sigma=0$. Measure separation by
+$$
+\|\sigma\|_{\rm BL}
+=\sup_{\|f\|_\infty\le1,\ \operatorname{Lip}(f)\le1}
+  \left|\int_J f\,d\sigma\right|.
+$$
+The norm of $g\,d\nu$ is comparable because $c$ and $1/c$ are bounded Lipschitz functions on $J$.
+
+For a fixed $1\le p\le m$, a query with reciprocal pairs $\mathbf t\in[0,T]^p$ has true mean $F_\sigma(\mathbf t)=\int_J\prod_j(1-vt_j)^{-1}\,d\sigma(v)$. The error is fixed before randomization and has magnitude at most $\eta$. Put $G_\sigma(t)=F_\sigma(t,\ldots,t)$. The simplex identity above passes through this bounded integral, so the full-cube and diagonal sup norms agree.
+
+For sufficiently small positive $\eta$, $O(\log(1/\eta))$ fixed diagonal queries test all alternatives separated in bounded Lipschitz norm by more than $C/\log(1/\eta)$, with zero errors. If $\nu$ dominates a positive multiple of Lebesgue measure on an interval, the order $1/\log(1/\eta)$ is sharp even with unrestricted randomized adaptive queries. In that case a fixed positive separation in total variation remains untestable at every positive noise level for error caps summing to less than one.
+
+**Upper bound.** Set $s=\|G_\sigma\|_{\infty,[0,T]}$. On every fixed disk $|z|\le R$ with $T<R<1/B$, the analytic continuation is uniformly bounded by a constant $M$, since $\|\sigma\|_{\rm TV}\le\max_J c$. For $0<r<T/4$, the two-constants theorem on this disk slit along $[T/2,3T/4]$ gives $\sup_{|z|=r}|G_\sigma(z)|\le M^{1-\theta}s^\theta$. Here $\theta>0$ is the minimum harmonic measure of the slit on the smaller circle. It is positive by the strong maximum principle and compactness. The analytic identity theorem covers $s=0$. The Taylor coefficient of order $n$ is $\binom{p+n-1}{n}\int v^n\,d\sigma(v)$, so Cauchy's formula gives $|\int v^n\,d\sigma(v)|\le M^{1-\theta}s^\theta r^{-n}$.
+
+For each test function $f$ in the norm, Jackson approximation on $J$ gives a polynomial $Q_n$ of degree at most $n$ with uniform error $O_J(1/n)$ and bounded sup norm. Its Chebyshev coefficients after rescaling $J$ to $[-1,1]$ are bounded by twice its sup norm. The three-term recurrence for the affine-transformed Chebyshev polynomials bounds the sum of absolute monomial coefficients by $C_0^n$, with a fixed $C_0>1$ after enlarging it to absorb the sum over degrees. Therefore
+$$
+\|\sigma\|_{\rm BL}\le C_J\big(n^{-1}+C_1^n s^\theta\big).
+$$
+Taking $n$ to be a sufficiently small positive multiple of $\log(1/s)$, rounded down, gives the upper modulus as $s\downarrow0$.
+
+To obtain that modulus from noisy queries, take a degree-$n$ Taylor polynomial of $G_\sigma$ at zero. Its uniform error on $[0,T]$ is at most $M(T/R)^{n+1}/(1-T/R)$, hence at most $\eta$ for some $n=O(\log(1/\eta))$. Query at the affine images of $\cos(j\pi/N)$ for $0\le j\le N$, with $N=\lceil\pi n\rceil$. A degree-$n$ polynomial composed with the affine image of $\cos\phi$ is trigonometric of degree at most $n$. Bernstein's derivative inequality and the nearest grid point give a sup norm at most twice the maximum at the nodes, since $n\pi/(2N)\le 1/2$. Reject if any reply has magnitude greater than $\eta$. At acceptance the true node values are bounded by $2\eta$, the Taylor polynomial at the nodes by $3\eta$, and the true full response by $7\eta$. The upper modulus bounds the separation of every accepted input, and the null always passes.
+
+**Lower bound.** Suppose $\nu$ dominates Lebesgue measure times a positive constant on $[a,b]\subset J$, with midpoint $a_*$ and half-length $\ell_*>0$. Set $\phi(v)=\arccos((v-a_*)/\ell_*)$ on $[a,b]$. For a sufficiently small fixed $h_0>0$, the signed measure $d\sigma_n=h_0\sin(n\phi(v))\,dv$ there, extended by zero, is physical because $h_0\,dv\le c\,d\nu$ on that interval. Write $\sigma_n=cg_n\,d\nu$. In the angle variable its density is $h_0\ell_*\sin(n\phi)\sin\phi$. This is proportional to $\cos((n-1)\phi)-\cos((n+1)\phi)$, so all moments below degree $n-1$ vanish. The tail of the kernel series in $v$ then gives $\|G_{\sigma_n}\|_\infty=O(q^n)$ for any fixed $BT<q<1$, which absorbs the polynomial growth of the binomial coefficients.
+
+The cumulative signed mass at $a_*+\ell_*\cos\phi$ for $n\ge2$ is
+$$
+S_n=\frac{h_0\ell_*}{2}
+\left(-\frac{\sin((n-1)\phi)}{n-1}+\frac{\sin((n+1)\phi)}{n+1}\right)
+=\frac{h_0\ell_*}{n}\cos(n\phi)\sin\phi+O(n^{-2}).
+$$
+The total signed mass is zero. Integration by parts gives $\|\sigma_n\|_{\rm BL}=\int_J|S_n(v)|\,dv$, with equality given by a function with derivative $-\operatorname{sgn}S_n$ and value zero at $A$. Its magnitude is at most $B-A<1$. On the middle half of the angle interval, $\sin\phi$ is bounded below and the full periods of $|\cos(n\phi)|$ give a uniform positive integral for large $n$. Thus the norm is bounded below by a positive multiple of $n^{-1}$. The integral of $|\sin(n\phi)|\sin\phi$ gives a uniform positive lower bound on the total variation. Choose $n=O(\log(1/\eta))$ large enough that the response on the full cube has magnitude at most $2\eta$. The midpoint reply with zero is allowed at both inputs, so every randomized adaptive strategy has identical transcript laws at the two inputs. The sum of its error probabilities on this pair is one. This proves the claimed lower bounds, using sufficiently large $n$ at any positive noise for the total variation conclusion.
+
+**Transfer to the finite $\zeta$ radial law.** The limiting conditional law on $J$ has density proportional to $1/\sqrt{v(1-v)}$ and satisfies the lower-bound hypothesis. For another known radial law $\nu_X$ on $J$, put $D_X=W_1(\nu_X,\nu)$ and take a coupling $(V_X,V)$ at that distance. Push a hard sign assignment forward by $g_X(V_X)=\mathbf E[g_n(V)\mid V_X]$, which has magnitude at most one. For a bounded Lipschitz test $f$, the change of its signed pairing is
+$$
+\left|\mathbf E\!\left[g_n(V)\big(c(V_X)f(V_X)-c(V)f(V)\big)\right]\right|
+\le \operatorname{Lip}(cf)D_X .
+$$
+This is $O(D_X)$ uniformly over the BL tests and over the full family of reciprocal query kernels. Choose the witness with continuum response at most $\eta$. If $\eta\ge C D_X$ for a sufficiently large fixed $C$, the finite response is at most $2\eta$ and the loss in BL separation is $O(\eta)$. The midpoint proof then supplies the same logarithmic lower order.
+
+For the finite resolvent law of the positive $\zeta$ ordinates, $D_X=O_J(X^{-1/2})$. In the Abel summation calculation for the scalar bias, use the radial test $f(x(y)^2)$ on the two intervals $I_J$. The product with $(1+y^2)^{-1}$ is Lipschitz on each interval, with variation bounded by a constant times $\|f\|_\infty+\operatorname{Lip}(f)$. The counting remainder is therefore $O_J((\|f\|_\infty+\operatorname{Lip}f)\log\sqrt X)$ in the weighted sum with its common resolvent factor cancelled, including endpoint atoms. The $\log y$ main-term correction vanishes by inversion for every such radial test and for the normalizing function $1$. The normalization has order $\sqrt X\log\sqrt X$. Subtracting $f(A)$ from each Lipschitz test bounds its supremum, and the dual formula for $W_1$ gives the rate. The actual finite radial law thus has the sharp logarithmic testing order when $\eta\downarrow0$ with $\eta\ge C_J X^{-1/2}$. The frozen classical RH [@thm-ou-ch03-imported-rh] supplies the real ordinate model. The unknown inputs for this test are the sign splits of the known radial law.
