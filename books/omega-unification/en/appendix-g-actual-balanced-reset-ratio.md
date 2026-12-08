@@ -314,3 +314,58 @@ Its meridian component is $\gamma K_t/(A-b)$ by $m\cdot h=0$ and $S=K_t I+(2-K_t
 A normal on the actual waist measures the missing component. Write $n=n_0a_0+\sigma W$, where $\sigma=\sqrt{1-n_0^2}$ and $W$ is the unit imaginary direction of the starting normal. It is reached along the common meridian. At equal start radius, $W\cdot(X_2-X_3)=-(n_0/\sigma)a_0\cdot(X_2-X_3)$ exactly. Since $W\cdot X_i=\sigma+O(L)>0$, the difference of the two waist-reference log clocks equals $(n_0/\sigma^2)a_0\cdot(X_2-X_3)+O(L^4)$. The base is off the waist, so this calibrated fourth normal gives a cubic lag and a dark rate of order $L^3\log(1/L)$ under the same RH transfer.
 
 In the calibrated same-mark relative phase model, a lag of absolute value $D$ gives dark probability $(1-F(D))/2\sim D\log(1/D)/(8Z)$ by the imported RH full-spectrum Poisson law. At fixed positive gain $\kappa$, the optimal single-cut dark rate has coefficient $3\kappa |c|K/(32 b Z)$ multiplying $L^3\log(1/L)$. The two radial cuts alone give order $L^4\log(1/L)$. [Terminal-reference Poisson asymptotic](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+## Equal-duration phase programs for the balanced prime-2 probe {#ou-actual-balanced-equal-time-phase}
+
+`MODEL / ARGUED` The balanced endpoint probe requires relative phases $e^{i\Gamma(s\pm rd)}$ on the analyzer eigenvalue $d\in\{-1,1\}$, where $r=1/128$ and one signed ordinate $\Gamma$ is drawn independently of the route. There are two equal-duration constructions under calibrated coherent controls. A fixed retraced meridian supplies the required positive reset lags by changing only its reset locations. Alternatively the calibrated signed S-arc comparator supplies the phase directly by an echo. This makes the two controls and their clock requirements explicit. [Balanced probe](appendix-g-finite-prime-readout-calibration.md#ou-actual-balanced-normal-prime-transducer)
+
+### A fixed physical path with moving reset locations
+
+At an actual regular base with latitude $|\lambda_0|<\pi/4$, use the meridian length element $b\,|d\lambda|$, where $b=1/\sqrt2$. Go inward by the angular length $\theta=\pi/6$ and retrace. At the waist choose either direction. The entire path stays in $|\lambda|<\pi/4$ even when the outward portion crosses the waist. Its physical length is $2b\theta$. Both outward travel and return are at the same fixed speed in every program. Parallel transport along the reverse leg is the inverse of transport along the forward leg, so the signed return is the identity with any reset positions.
+
+Split each half into positive angular lengths $x,\theta-x$. The overlap of the Gauss normals of a subleg of angular length $y$ is $\cos y$, so its reset increment is $F(y)=-\log\cos y$. A complete lap has reset clock $C(x)=2[F(x)+F(\theta-x)]$. The reference split $x=\theta/2$ minimizes it. Restrict to $x\in[\theta/2,\theta)$. The range of $C(x)-C(\theta/2)$ is $[0,D)$, with
+
+$$
+D=2\log\frac{\cos^2(\theta/2)}{\cos\theta}
+  >\frac{\theta^2}{2}.
+$$
+
+Strict convexity gives the range, and $F''=\sec^2$ gives the strict bound by integrating on the two halves. Equivalently $\cos x\cos(\theta-x)=\cos^2(\theta/2)-\sin^2(x-\theta/2)$. For $m$ identical laps and any requested excess $0\le a<mD$, take
+
+$$
+x=\frac{\theta}{2}
+  +\arcsin\!\left(\cos(\theta/2)\sqrt{1-e^{-a/(2m)}}\right).
+$$
+
+Use six laps, of common physical length $12b\theta$. Then $6D>\pi^2/12>4/5$. With the stencil step $h=1/64$, every programmed lag with the center at $\log 2$, stencil displacement at most $2h$, setting displacement at most $24/1024$, and analyzer displacement $r$ is positive and less than $4/5$, even with a common offset of magnitude at most $r$. For the reference run use the midpoint splits. For the probe run controlled by the analyzer label $d$, set $a=s\pm rd$. The physical itinerary and its full signed frame map are common, so the auxiliary carrier can be reused at either endpoint of either balanced route. [Finite-height timing calibration](appendix-g-calibrated-path-noise.md#ou-actual-balanced-prime-timing)
+
+To implement phases, assume a nonnegative reset increment $c$ can coherently write $e^{i\Gamma c}$ on the selected arm, using the same retained $\Gamma$ at every step. The reference and probe programs apply phases with exponents $6C(\theta/2)$ and $6C(x)$, respectively. Their ratio is $e^{i\Gamma(s\pm rd)}$. The reset controller must return to a common state, so its boundary labels leave no record distinguishing the interferometer arms. This is an operational clock coupling in addition to the geometric clock equality. The same carrier can implement a signed common offset by using a separate lap at an interior delay $a_0$ on the reference and $a_0+u$ on the probe, with the same $u$ shared across the stencil labels. This preserves the quartic offset law. Since $|C'(x)|\le 2\tan\theta$, label-specific angle errors of size $\delta$ create lag errors $O(\delta)$. At height at most $96$ the means have error $O(\delta)$ as well. Taking $\delta=o(L)$ preserves the leading balanced angular signal, and a sufficiently small multiple of $L$ suffices for strict separation with a fixed margin.
+
+### Phase kickback from the calibrated S-arc comparison
+
+Use the calibrated zero pi S relative call $U_a(\Gamma)=e^{a\Gamma f}e^{2a|\Gamma|e}$, where the two fixed coordinate axes $e,f$ are orthogonal and $a|\Gamma|\le\pi/4$. This version requires coherent access to the call and its inverse with the same positive duration $a$. Let $C$ be left multiplication by $e$, available from a two-gate word. Its conjugation fixes $e$ and reverses $f$. Consequently
+
+$$
+U_a(\Gamma)C U_a(\Gamma)^{-1}C^{-1}=e^{2a\Gamma f}.
+$$
+
+Conjugating this echo by $C$ gives the negative sign. For an entire register of lags $|a_*|<B$ and cutoff $|\Gamma|\le T$, set $t_\pm=(B\pm a_*)/2$. Use $n$ positive echoes each of exponent $t_+/n$ and $n$ negative echoes each of exponent $t_-/n$. Choose the common $n\ge 2BT/\pi$. Each relative call obeys the acute angle bound and the sum of physical call durations is $t_++t_-=B$. Every branch, including the reference $a_*=0$, uses the same sequence of steering controls and has the same exposure budget. The controls need branch-independent elapsed durations or their calibrated compensation. All calls retain the same drawn $\Gamma$. The resulting left action is $e^{a_*\Gamma f}$. On the complex $+i_{\mathbb C}$ eigenstate $(1-i_{\mathbb C}f)/\sqrt2$ of left multiplication by $f$ this returns the phase carrier times $e^{i\Gamma a_*}$. Coherently conditioning the program on the probe arm and analyzer eigenlabel supplies phase kickback with a common returned phase carrier. This uses the signed comparator as an input. Its sign-marked drive is supplied independently of the route and the prime-2 coefficient uses the frozen classical RH zero law. [Signed S-arc comparison](appendix-g-zero-pis-signed-pointer.md#ou-zero-pis-mounted-echo-optimal-duration)
+
+### Spectral magnitudes and the signed channel
+
+The real Hadamard mean of the applied phase is
+
+$$
+\frac{1+z}{2}\cos\bigl(\Gamma(s\pm r)\bigr)
++\frac{1-z}{2}\cos\bigl(\Gamma(s\mp r)\bigr),
+$$
+
+where $z$ is the real analyzer expectation. This expression is even in $\Gamma$ for each shot. A source reporting the positive magnitudes with their folded weights therefore suffices for every real primitive mean and for the full balanced decision test. Both phases must still reuse the same magnitude, with its draw independent of the route and of the coordinate mixture. The independently drawn symmetric sign can also be supplied by a fair private bit when the experiment only uses the unmarked signed law.
+
+If the sign must remain correlated with an external mark, let $\mathcal U_\pm$ be the two target channels on the control and analyzer-label registers at a fixed magnitude $\gamma$. Their unitaries are $\operatorname{diag}(1,1,e^{\pm i\gamma(s+r)},e^{\pm i\gamma(s-r)})$. Identical accessible source states for the two signs force the instrument to apply the same channel $\Lambda$. The triangle inequality gives worst full diamond error at least $\|\mathcal U_+-\mathcal U_-\|_\diamond/2$, and a fair mixture of the target channels attains that bound over arbitrary common channels. For the two diagonal unitaries the error is $\sqrt{1-\nu^2}$, where $\nu$ is the distance from zero to the convex hull of $1,e^{-2i\gamma(s+r)},e^{-2i\gamma(s-r)}$. Indeed the two output pure states on any purified input have overlap equal to a convex combination of these relative eigenvalues, and all such weights are attainable. Their trace norm separation is twice the square root of one minus the overlap modulus squared. The midpoint of the two active eigenvalues has modulus $|\cos(2\gamma r)|$. Consequently the minimax channel error is at least $|\sin(2\gamma r)|$ even though the real contrast can be reproduced exactly by the magnitude source.
+
+### Full-gate reset clocks with algebraic vertices
+
+Suppose the only allowed reset boundaries are algebraic unit normals and all legs have positive algebraic overlaps. With fixed positive algebraic clock gain $K$, any difference of reset settings is $K\log A$ for a positive algebraic number $A$. A common additive calibration cancels in the difference. Such a clock cannot exactly realize the two probe settings $s+r,s-r$. Their difference $2r$ is a nonzero rational, and $A=e^{2r/K}$ would contradict Hermite–Lindemann. This argument also applies when the two settings are compared as relative lags against a common reference clock.
+
+On the round carrier with seed $1$ and only full native gates, there is a quantitative bound. The orbit is contained in the Hurwitz units. A strictly positive overlap between distinct vertices is $1/2$, so all reset lag differences are multiples of $\log 2$. Since $2r<(\log 2)/2$, the distance from $2r$ to this lattice is $2r$. At arbitrary fixed gain $K$, the sharp maximum lag error with a free common additive calibration is $\tfrac12\operatorname{dist}(2r,K\log 2\,\mathbb Z)$. At unit gain this equals $r$. Taking the same lattice lag for both and centering the calibration attains this two-setting bound. Interior resets in the meridian construction supply the extra lag control.
