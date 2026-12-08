@@ -228,6 +228,29 @@ To implement virtual $Z$ gates without sign ambiguity, control software distingu
    with outcome probability $P(0) = 1$: omitting $R_z(\pi/2)$ and setting $\varphi_{\mathrm{phys}} = -\pi/2$ ($-Y$ pulse) rotates $\lvert +\rangle$ to $\lvert 0\rangle$ ($P(0) = 1$), whereas $+\pi/2$ ($+Y$ pulse) would rotate $\lvert +\rangle$ to $\lvert 1\rangle$ ($P(0) = 0$).
 :::
 
+Keep the angles and axes of both resonant pulses fixed, and compare the two orderings in a common Bloch frame. At each candidate slot, choose one ideal axial rotation $Z$ once for all inputs. The worst error is the maximum squared output chord over unit Bloch inputs.
+
+::: {.theorem #thm-virtual-z-pulse-order title="Error removable by virtual Z after reversing two pulses" lean="D5/S3/Quantum/Dynamics/PulseControl/VirtualZCorrection.virtualZ_correction"}
+Let $u,v$ be unit equatorial axes and $n$ the north-pole unit axis. Write the two unit pulse quaternions as $A=c_a+s_a u$ and $B=c_b+s_b v$, using their half-angle cosines and sines. The target word is $P=BA$ and the reversed word is $Q=AB$. Set
+$$
+a_\pm=c_a c_b\pm s_a s_b(u\cdot v),\qquad
+z=-s_a s_b(u\times v)\cdot n.
+$$
+The original worst squared error is $16z^2(1-z^2)$. Optimizing the axial rotation in either $ZAB$ or $ABZ$ gives a minimum of $16z^2(1-z^2-a_-^2)$. Optimizing in $AZB$ gives $16z^2(1-z^2-a_+^2)$.
+
+For any fixed corrected word $R$, let $D=P^*R$. The squared output chord at unit input $x$ is
+$$
+4\bigl(1-\operatorname{Re}(D)^2-(\operatorname{Im}(D)\cdot x)^2\bigr).
+$$
+The maximum occurs exactly at inputs perpendicular to $\operatorname{Im}(D)$. If that vector vanishes, every input attains the maximum.
+
+Two equal axial rotations, one at each end, always correct the reversed word. If $z^2$ is zero or one, the original words already give the same channel. When $0<z^2<1$, one insertion suffices if both pulses are half-turns modulo $2\pi$. Every other case with $0<z^2<1$ needs two insertions.
+:::
+
+For phase selection, move the target and the correction into one relative quaternion. Project it onto the plane spanned by $1$ and $n$. The length of this projection is the largest absolute scalar overlap with an axial unit quaternion. To find a maximizing input, use $D=P^*R$ in the common input frame. For exact correction at both ends, normalize $a_-+zn$ to obtain $W$. Then $WQW=P$. If the quantity to normalize vanishes, take $W=1$.
+
+For two quarter-turns about axes separated by $60^\circ$, reversing their order gives a worst squared error of $39/16$. With one virtual $Z$, the minimum is $9/4$ in either end slot and $3/4$ in the middle.
+
 ::: {.viz src="pulse-area-virtual-z" preset="sign" height="500"}
 **Shift the phase the wrong way and you land on the opposite pole.** The same circuit, but the pulse goes out at $\varphi + \lambda = +90^\circ$ ($+Y$): the solid path turns about $+Y$ to the south pole, $P(0) = 0$, while the white dashed path, what the circuit means, still ends at the north pole.
 :::
