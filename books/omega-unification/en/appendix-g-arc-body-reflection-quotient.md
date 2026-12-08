@@ -308,6 +308,26 @@ For $0<c_1<c_2$, attenuate all modes by amplitude $\sqrt{c_1/c_2}$ with their re
 
 For separate blocks the symmetric logarithmic derivative $A$ solves $\Delta=(\tau A+A\tau)/2$, so its entries are $2\Delta_{ij}/(\lambda_i+\lambda_j)$ and $\operatorname{tr}(\tau A^2)=I_B$. The same measurement Cauchy–Schwarz inequality and auxiliary-sign construction as in the one-copy case apply with $I_B$ in place of $d^2$. Full rank gives uniform boundedness of the scores for fixed $B$. Measuring $A$ gives a score equal to the observed eigenvalue and attains $I_B$. Its Gaussian likelihood limit therefore attains the adaptive separate-block upper bound and yields the stated cost.
 
+#### Large-copy information loss
+
+Let $I_{Z,B}$ be the information from measuring Pauli $Z$ on all copies of a single block. The information in the unreported sign and radius is $I_J$. For $K_J=\int_J(1-v)^{-1}\,d\nu(v)$,
+$$
+ \lim_{B\to\infty} B(I_J-I_B)
+ =\lim_{B\to\infty} B(I_J-I_{Z,B})=K_J.
+$$
+The best separate-block cost coefficient therefore equals the latent coefficient times $1+K_J/(BI_J)+o(B^{-1})$. The collective coefficient lies between the latent and separate coefficients, so the improvement is $O(B^{-1})$.
+
+Use meridian angle $\theta$ with $z=s\sqrt v=\cos\theta$. Its null density $\pi$ is smooth and positive on two compact intervals inside $(0,\pi)$. The latent score $U=-\operatorname{artanh}(\cos\theta)$ has derivative $1/\sin\theta$ and $\mathbb E[(U')^2]=K_J$. For each measurement the observed score is the conditional mean of $U$. Its information loss from $I_J$ equals the mean squared error of that conditional mean. The score measurement above optimizes the information, so $I_J-I_B$ is the best squared error over all block measurements.
+
+For any measurement of the pure block $\psi_\theta^{\otimes B}$, its outcome density $q_\theta(y)$ has conditional Fisher information at most $B$. With measurement density $M_y$, Cauchy–Schwarz bounds $(\partial_\theta q_\theta)^2/q_\theta$ by $4\|M_y^{1/2}\partial_\theta\psi_\theta^{\otimes B}\|^2$ where $q_\theta>0$, and the derivative vanishes at zeros. The $B$ tensor derivative terms are orthogonal and each has squared norm $1/4$. For a smooth weight $g$ of compact support inside the two intervals, integration by parts gives
+$$
+ \mathbb E[(\widehat U-U)(g'+g\pi'/\pi+g\,\partial_\theta\log q_\theta)]
+ =\mathbb E[g U'] .
+$$
+The second factor has second moment at most $B\mathbb E[g^2]+\mathbb E[(g'+g\pi'/\pi)^2]$, since the outcome score has conditional mean zero. Cauchy–Schwarz bounds the limit inferior of $B$ times the optimal risk below by $(\mathbb E[gU'])^2/\mathbb E[g^2]$. Approximating $U'$ in $L^2(\pi)$ by these weights gives $K_J$.
+
+For a matching upper bound let $M$ be the Pauli $Z$ sample mean. At $z$ it has variance $(1-z^2)/B$ and fourth centered moment $O(B^{-2})$. Apply a smooth bounded extension of $-\operatorname{artanh}$ to $M$, equal to that function on a neighborhood of the possible $z$. Taylor's formula and the fourth-moment bound give conditional risk $1/(B(1-z^2))+O_J(B^{-3/2})$. Averaging proves both limits. The latent experiment dominates every collective experiment by state preparation and gives the lower bound on its limiting cost. Expanding $I_B^{-1}$ gives the cost comparison.
+
 ### Resolving the discrete sign support with many copies {#ou-hopf-discrete-zeta-support}
 
 Keep the fixed band, preparation and error caps above. At a scale $X$ with positive band mass, let $\mathcal M_X$ be the finite set of actual Pauli $Z$ means $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$ on the band. The reflected law has support $-\mathcal M_X$, and the radially matched null is the equal mixture of the actual law and its reflection. Put

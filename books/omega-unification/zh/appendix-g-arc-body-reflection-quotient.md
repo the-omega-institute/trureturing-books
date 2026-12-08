@@ -308,6 +308,26 @@ $$
 
 对区块单独测量时，对称对数导数 $A$ 满足 $\Delta=(\tau A+A\tau)/2$，故矩阵元为 $2\Delta_{ij}/(\lambda_i+\lambda_j)$，且 $\operatorname{tr}(\tau A^2)=I_B$。单副本中的测量 Cauchy–Schwarz 不等式与辅助符号构造仍然适用，将 $d^2$ 换为 $I_B$ 即可。固定 $B$ 下由满秩保证得分一致有界。测量 $A$ 得到的得分恰为测得的特征值，从而达到 $I_B$。其高斯似然极限达到自适应单独测量的上界，得到所述常数。
 
+#### 大副本数下的信息损失
+
+令 $I_{Z,B}$ 为对区块全部副本测量泡利 $Z$ 所得的信息。未报告的符号与半径携带的信息为 $I_J$。记 $K_J=\int_J(1-v)^{-1}\,d\nu(v)$，则
+$$
+ \lim_{B\to\infty} B(I_J-I_B)
+ =\lim_{B\to\infty}B(I_J-I_{Z,B})=K_J.
+$$
+因此最优区块单独测量的常数等于潜变量常数乘以 $1+K_J/(BI_J)+o(B^{-1})$。集体测量的常数介于潜变量常数和单独测量常数之间，故其改善至多为 $O(B^{-1})$。
+
+用子午线角 $\theta$ 表示 $z=s\sqrt v=\cos\theta$。零假设密度 $\pi$ 在 $(0,\pi)$ 内的两个紧区间上光滑且为正。潜变量得分 $U=-\operatorname{artanh}(\cos\theta)$ 的导数为 $1/\sin\theta$，故 $\mathbb E[(U')^2]=K_J$。对每个测量，观测得分是给定观测时 $U$ 的条件均值。相对 $I_J$ 的信息损失等于该条件均值的均方误差。上面的得分测量使信息最大，故 $I_J-I_B$ 是区块测量能够达到的最小均方误差。
+
+对纯区块 $\psi_\theta^{\otimes B}$ 的任意测量，其结果密度 $q_\theta(y)$ 的条件 Fisher 信息至多为 $B$。记测量密度为 $M_y$。当 $q_\theta>0$ 时，由 Cauchy–Schwarz，$(\partial_\theta q_\theta)^2/q_\theta$ 至多为 $4\|M_y^{1/2}\partial_\theta\psi_\theta^{\otimes B}\|^2$，在 $q_\theta$ 的零点处其导数为零。张量求导的 $B$ 项两两正交，各项范数平方为 $1/4$。对紧支撑在两个区间内部的光滑权重 $g$，分部积分给出
+$$
+ \mathbb E[(\widehat U-U)(g'+g\pi'/\pi+g\,\partial_\theta\log q_\theta)]
+ =\mathbb E[g U'] .
+$$
+由于结果得分的条件均值为零，第二因子的二阶矩至多为 $B\mathbb E[g^2]+\mathbb E[(g'+g\pi'/\pi)^2]$。由 Cauchy–Schwarz，最优风险乘以 $B$ 的下极限至少为 $(\mathbb E[gU'])^2/\mathbb E[g^2]$。用这些权重在 $L^2(\pi)$ 中逼近 $U'$，得到下界 $K_J$。
+
+为得到匹配的上界，令 $M$ 为泡利 $Z$ 的样本均值。给定 $z$，其方差为 $(1-z^2)/B$，四阶中心矩为 $O(B^{-2})$。用 $-\operatorname{artanh}$ 的光滑有界延拓作用于 $M$，延拓在可能的 $z$ 的邻域上与原函数相等。Taylor 公式和四阶矩界给出条件风险 $1/(B(1-z^2))+O_J(B^{-3/2})$。取平均即证两个极限。通过制备量子态，潜变量实验支配任一集体实验，并给出其极限代价的下界。展开 $I_B^{-1}$ 即得代价比较。
+
 ### 用大量副本分辨离散符号支撑 {#ou-hopf-discrete-zeta-support}
 
 沿用上面的固定谱带、态制备及两类误差上限。在带内质量为正的尺度 $X$，记 $\mathcal M_X$ 为带内实际泡利 $Z$ 均值 $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$ 组成的有限集。反射律的支撑为 $-\mathcal M_X$，径向匹配的零假设是实际律与其反射的等权混合。置
