@@ -225,6 +225,78 @@ Every summand in the component formula is nonnegative. For $P\ne0$, therefore, $
 
 Even when every weight is strictly positive, phase-only optimization need not be exact. Take $B=\begin{pmatrix}1&1&1\\1&1&-1\end{pmatrix}$, so $P=\mathbf1_{2\times3}$, $\sigma=\sqrt6$, $\|B\|=2$, $u=(1,1)/\sqrt2$, $v=(1,1,1)/\sqrt3$. For fixed relative row phase $\alpha$, optimizing each column phase gives maximum real overlap $(2|1+e^{i\alpha}|+|1-e^{i\alpha}|)/\sqrt6=(4|\cos(\alpha/2)|+2|\sin(\alpha/2)|)/\sqrt6$. Cauchy–Schwarz gives its attained maximum $\sqrt{10/3}<2$, hence $E_*/2=\sqrt6-\sqrt{10/3}>\sqrt6-2=\delta$. This modulus is entrywise positive and its support connected.
 
+**A rational certificate of strict full-source loss.** The minimum formula above uses the actual operator norms. If the available inputs are a rational upper bound and a magnetic determinant, the spectral bracket width must be debited. The following is still a manual argument (`ARGUED`). Let $B$ be $m\times n$, with $m,n\ge1$, $d=m+n$ and $\nu=\|B\|$. Supply $S>0$ and positive weights $p,q$ covering every coordinate, with $Pq\le Sp$ and $P^Tp\le Sq$; also supply a nonzero real vector $b$ and a lower bound $Q_0$ for the complete-source determinant:
+
+$$
+\begin{aligned}
+\Lambda&=\frac{\|Pb\|^2}{\|b\|^2},\qquad
+Q_S=\det(SI-C_B),\qquad 0\le Q_0\le Q_S,\\
+\eta&=\frac{Q_0}{S^{d-2}}-(S^2-\Lambda),\qquad
+\delta\ge\frac{\max(\eta,0)}{2S}.
+\end{aligned}
+$$
+
+Thus $Q_0>S^{d-2}(S^2-\Lambda)$ proves strict loss; for a requested $h\ge0$, the condition $Q_0\ge S^{d-2}(S^2-\Lambda+2Sh)$ proves $\delta\ge h$. If $B$ is Gaussian-rational, its actual magnitude matrix $P$ is rational and the supplied inputs are rational, all these comparisons use rational arithmetic.
+
+**Proof and a stronger algebraic bound.** The Schur bound and actual modulus domination give $\nu\le\sigma\le S$, while the Rayleigh reading gives $0\le\Lambda\le\sigma^2$. If $m\ge n$, elimination at $SI_m$ gives $Q_S=S^{m-n}\det(S^2I_n-B^*B)$; for the other dimensions use $BB^*$. Put $k=\min(m,n)$. The smaller Gram matrix has eigenvalues $\lambda_1=\nu^2\ge\cdots\ge\lambda_k\ge0$, all at most $S^2$. Hence
+
+$$
+\begin{aligned}
+0\le Q_S&=S^{|m-n|}\prod_{\ell=1}^k(S^2-\lambda_\ell)
+ \le(S^2-\nu^2)S^{d-2}\le S^d,\\
+\eta&\le\Lambda-\nu^2\le\sigma^2-\nu^2
+ =(\sigma-\nu)(\sigma+\nu)\le2S\delta.
+\end{aligned}
+$$
+
+This proves the bound, including singular boundaries. Retaining square roots gives the stronger bound
+
+$$
+\delta\ge\max\left(0,\sqrt\Lambda-
+ \sqrt{S^2-Q_0/S^{d-2}}\right).
+$$
+
+Both radicands are nonnegative. When the difference is positive, rationalizing it gives a denominator at most $2S$, recovering the rational bound above. The bipartite positive/negative spectral pairing retains the exponent $d-2$.
+
+**Supplying $Q_0$ through rooted trees and unicycles.** Retain every row and column vertex, and put $w=(p,q)$, $D=\operatorname{diag}(w)$ and $r=(d_i,e_j)$. For a support edge $e=(i,m+j)$ take the column $a_e=\mathbf e_i-\bar z_{ij}\mathbf e_{m+j}$, and collect these columns in $J$. The preceding quadratic identity gives
+
+$$
+L_S=J\operatorname{diag}(W)J^*+\operatorname{diag}(r)
+ =D(SI-C_B)D.
+$$
+
+For a spanning subgraph with edge set $F$ and root set $R$, require each connected component to be a tree with exactly one root, or a rootless unicycle with possible attached trees. An isolated vertex must also be rooted. Along a cycle use $\bar z_{ij}$ from row to column and $z_{ij}$ in reverse, with product $H_C$. Then
+
+$$
+\begin{aligned}
+T(F,R)&=\prod_{e\in F}W_e\prod_{v\in R}r_v
+ \prod_C|1-H_C|^2,\\
+Q_S&=\frac{\sum_{(F,R)}T(F,R)}{\prod_i p_i^2\prod_jq_j^2}.
+\end{aligned}
+$$
+
+To prove the expansion, apply Cauchy–Binet to $[J,I]\operatorname{diag}(W,r)[J,I]^*$: each selection of $d$ columns contributes its weight product times the squared modulus of its minor determinant. A nonzero minor requires equal column and vertex counts in each component. A connected graph has at least one fewer edge than vertices, leaving exactly the two stated types. Leaf expansion reduces a rooted tree's squared determinant modulus to $1$. Removing attached trees from a unicycle leaves two cycle permutation terms; up to a unit factor their difference is $1-H_C$. This proves the full expansion, without an extra cycle-orientation factor. With nonnegative residuals, any one complete spanning term divided by the normalization product supplies $Q_0$. Signed residuals preserve the identity but do not permit dropping terms for a lower bound.
+
+**Rational strict-loss certificates are complete.** For Gaussian-rational $B$ with rational actual magnitudes, $\nu<\sigma$ holds exactly when some such rational inputs pass the strict threshold. For the constructive direction, strict loss gives $\sigma>0$ and positive Gram factors at $S=\sigma$, so $Q_\sigma>0$. Let rational $S$ approach $\sigma$ from above. The nonnegative matrix $C_P$ has operator norm $\sigma$, so
+
+$$
+w=(SI-C_P)^{-1}\mathbf1
+ =\sum_{j\ge0}S^{-j-1}C_P^j\mathbf1>0.
+$$
+
+The inverse of an invertible rational matrix is rational. Splitting into $p,q$ gives $Sp-Pq=Sq-P^Tp=\mathbf1$. Nonzero rational $b$ can approach a real maximizing right singular vector of $P$, giving $\Lambda\to\sigma^2$. Hence the threshold $S^{d-2}(S^2-\Lambda)\to0$ while $Q_S\to Q_\sigma>0$, eventually passing strictly. Soundness proves the reverse direction. Completeness even holds when only one complete spanning term is allowed: the support fixes a finite number $K\ge1$ of terms, and some normalized term is at least $Q_S/K$, still exceeding the vanishing threshold. This proves certificate existence, without a precision bound, enumeration efficiency or native acquisition method.
+
+**A rational example and indispensable inputs.** Take $B=\begin{pmatrix}1&1\\1&-2\end{pmatrix}$, $P=\begin{pmatrix}1&1\\1&2\end{pmatrix}$, $S=8/3$, $p=q=(15,24)$ and $b=(3,5)$. Direct multiplication gives $Sp-Pq=Sq-P^Tp=(1,1)$ and $Pb=(8,13)$, so
+
+$$
+\Lambda=233/34,\qquad Q_S=S^4-7S^2+9=793/81,\qquad
+\eta=1217/1088,\qquad \delta\ge3651/17408>0.
+$$
+
+The full four-cycle term alone gives $Q_0=8$, still proving $\delta\ge1061/6528>0$. A positive shifted determinant alone is insufficient: $B=P=[1]$, $S=2$ gives $Q_S=3$ and $\Lambda=1$, with the debit yielding exactly $\eta=0$. Substituting the magnitude envelope $[2]$ in the lower reading would give the false $\Lambda=4$ and positive loss. Nor can a principal block replace the complete source. In the preceding direct sum of a four-cycle and a tied scalar $2$, take $S=5/2$ and $b$ supported on the scalar column. Then $\Lambda=4$ and actual loss is zero. The complete $Q_S=(S^2-2)^2(S^2-4)$ gives $\eta=-756/625$; using only the four-cycle and its smaller dimension gives the false $\eta=16/25$.
+
+Adding an isolated vertex multiplies $Q_S$ by $S$ and increases $d$ by one, preserving the normalized certificate, but its root cannot be deleted. The zero matrix gives $\Lambda=0$, $Q_S=S^d$ and $\eta=0$; an empty side is a separate zero-loss branch. This is a lower loss certificate and cannot replace the upper loss bound needed for a positive-definiteness reserve. If a full $B^*B\preceq UI$ with $U<\Lambda$ is already supplied, direct comparison is simpler. Both methods require the actual complete source; neither supplies missing native entries, continuous tails or additional Lean verification.
+
 **A certificate with supplied approximate weights.** Now choose arbitrary nonnegative real vectors $u,v$, without unit or maximizing conditions, reset $w_{ij}=P_{ij}u_iv_j$, and compute $E$ from the same formula. Given a separately certified upper bound $S\ge\|P\|$, put $N=\|u\|^2+\|v\|^2>0$, $K=\sum_{ij}w_{ij}$. The test vector $h=(u\mathbin{\cdot}r,v\mathbin{\cdot}c)$ satisfies $h^*C_Bh=2K-E$, $\|h\|^2=N$, so
 
 $$

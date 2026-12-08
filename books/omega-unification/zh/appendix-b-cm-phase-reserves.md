@@ -225,6 +225,78 @@ $$
 
 即使所有权重严格为正，纯相位优化也未必精确。取 $B=\begin{pmatrix}1&1&1\\1&1&-1\end{pmatrix}$，则 $P=\mathbf1_{2\times3}$、$\sigma=\sqrt6$、$\|B\|=2$、$u=(1,1)/\sqrt2$、$v=(1,1,1)/\sqrt3$。固定两行的相对相位 $\alpha$，逐列优化相位后，最大实配对为 $(2|1+e^{i\alpha}|+|1-e^{i\alpha}|)/\sqrt6=(4|\cos(\alpha/2)|+2|\sin(\alpha/2)|)/\sqrt6$。Cauchy–Schwarz 给达到的最大值 $\sqrt{10/3}<2$，故 $E_*/2=\sqrt6-\sqrt{10/3}>\sqrt6-2=\delta$。此例的模逐项正且支撑连通。
 
+**完整来源的有理严格损失证书。** 上面的极小值公式使用真实算子范数。若可获得的是有理上界和磁行列式，则必须扣除谱括区间的宽度。以下仍为手工论证（`ARGUED`）。设 $B$ 为 $m\times n$ 矩阵，$m,n\ge1$，$d=m+n$，$\nu=\|B\|$。供给 $S>0$、覆盖全部坐标的正权重 $p,q$，满足 $Pq\le Sp$、$P^Tp\le Sq$；再供给非零实向量 $b$ 及完整来源行列式的下界 $Q_0$：
+
+$$
+\begin{aligned}
+\Lambda&=\frac{\|Pb\|^2}{\|b\|^2},\qquad
+Q_S=\det(SI-C_B),\qquad 0\le Q_0\le Q_S,\\
+\eta&=\frac{Q_0}{S^{d-2}}-(S^2-\Lambda),\qquad
+\delta\ge\frac{\max(\eta,0)}{2S}.
+\end{aligned}
+$$
+
+因此 $Q_0>S^{d-2}(S^2-\Lambda)$ 证明严格损失；对指定 $h\ge0$，条件 $Q_0\ge S^{d-2}(S^2-\Lambda+2Sh)$ 证明 $\delta\ge h$。若 $B$ 为高斯有理矩阵、其真实模矩阵 $P$ 也有理，且所供输入有理，则这些比较全部是有理运算。
+
+**证明及较强的代数界。** Schur 界和实际模支配给 $\nu\le\sigma\le S$，Rayleigh 读数给 $0\le\Lambda\le\sigma^2$。若 $m\ge n$，在块 $SI_m$ 上消元得 $Q_S=S^{m-n}\det(S^2I_n-B^*B)$；另一种尺寸改用 $BB^*$。令 $k=\min(m,n)$，较小 Gram 矩阵的特征值为 $\lambda_1=\nu^2\ge\cdots\ge\lambda_k\ge0$，均不超过 $S^2$。故
+
+$$
+\begin{aligned}
+0\le Q_S&=S^{|m-n|}\prod_{\ell=1}^k(S^2-\lambda_\ell)
+ \le(S^2-\nu^2)S^{d-2}\le S^d,\\
+\eta&\le\Lambda-\nu^2\le\sigma^2-\nu^2
+ =(\sigma-\nu)(\sigma+\nu)\le2S\delta.
+\end{aligned}
+$$
+
+这证明所述界，包括奇异边界。保留平方根还得较强界
+
+$$
+\delta\ge\max\left(0,\sqrt\Lambda-
+ \sqrt{S^2-Q_0/S^{d-2}}\right).
+$$
+
+两个根号内均非负。若根号之差为正，将其有理化，分母至多 $2S$，即推出前面的有理界。二分块的正负谱配对是保留指数 $d-2$ 的原因。
+
+**如何由根树与单圈供给 $Q_0$。** 保留每个行、列顶点，令 $w=(p,q)$、$D=\operatorname{diag}(w)$、$r=(d_i,e_j)$。对支撑边 $e=(i,m+j)$，取列 $a_e=\mathbf e_i-\bar z_{ij}\mathbf e_{m+j}$，将这些列组成 $J$。前面的二次型恒等式给出
+
+$$
+L_S=J\operatorname{diag}(W)J^*+\operatorname{diag}(r)
+ =D(SI-C_B)D.
+$$
+
+对生成子图的边集 $F$ 与根集 $R$，要求每个连通分量是恰有一个根的树，或没有根的单圈图（可附树枝）。孤立顶点也必须有根。沿圈行至列使用 $\bar z_{ij}$，反向使用 $z_{ij}$，令乘积为 $H_C$。则
+
+$$
+\begin{aligned}
+T(F,R)&=\prod_{e\in F}W_e\prod_{v\in R}r_v
+ \prod_C|1-H_C|^2,\\
+Q_S&=\frac{\sum_{(F,R)}T(F,R)}{\prod_i p_i^2\prod_jq_j^2}.
+\end{aligned}
+$$
+
+为证明展开式，对 $[J,I]\operatorname{diag}(W,r)[J,I]^*$ 应用 Cauchy–Binet：每个选择 $d$ 列的项是相应权重积乘子式行列式的模平方。非零子式在每个连通分量中必须使所选列数等于顶点数；连通图至少有“顶点数减一”条边，故恰好只有上述两类。根树逐叶展开后模平方为 $1$；单圈图先删树枝，剩余圈只有两个排列项，其差在单位相位因子外为 $1-H_C$。这给出完整展开，不另乘圈方向数。所有残差非负时，任一个完整生成项除以上述归一化积即可作为 $Q_0$；残差有负值时恒等式仍成立，但不可删项取下界。
+
+**严格损失的有理证书是完备的。** 对具有有理真实模的高斯有理 $B$，$\nu<\sigma$ 当且仅当存在上述有理输入通过严格阈值。必要的构造如下：严格损失给 $\sigma>0$，且全部 Gram 因子在 $S=\sigma$ 时为正，故 $Q_\sigma>0$。令有理 $S$ 从上方趋于 $\sigma$。非负矩阵 $C_P$ 的算子范数为 $\sigma$，所以
+
+$$
+w=(SI-C_P)^{-1}\mathbf1
+ =\sum_{j\ge0}S^{-j-1}C_P^j\mathbf1>0.
+$$
+
+有理可逆矩阵的逆仍有理；拆成 $p,q$ 后满足 $Sp-Pq=Sq-P^Tp=\mathbf1$。有理非零 $b$ 可逼近 $P$ 的实极大右奇异向量，使 $\Lambda\to\sigma^2$。于是阈值 $S^{d-2}(S^2-\Lambda)\to0$，而 $Q_S\to Q_\sigma>0$，最终严格通过。反向已由可靠性证明。甚至只允许一个完整生成项也完备：支撑图决定有限项数 $K\ge1$，总有某归一化项至少为 $Q_S/K$，仍胜过趋零阈值。这仅证明证书存在，不提供精度界、枚举效率或原生数据采集方法。
+
+**有理算例与不可省略的输入。** 取 $B=\begin{pmatrix}1&1\\1&-2\end{pmatrix}$、$P=\begin{pmatrix}1&1\\1&2\end{pmatrix}$、$S=8/3$、$p=q=(15,24)$、$b=(3,5)$。直接相乘给 $Sp-Pq=Sq-P^Tp=(1,1)$、$Pb=(8,13)$，故
+
+$$
+\Lambda=233/34,\qquad Q_S=S^4-7S^2+9=793/81,\qquad
+\eta=1217/1088,\qquad \delta\ge3651/17408>0.
+$$
+
+完整四圈项单独给 $Q_0=8$，仍证明 $\delta\ge1061/6528>0$。正移位行列式本身却不够：$B=P=[1]$、$S=2$ 时 $Q_S=3$、$\Lambda=1$，扣减恰使 $\eta=0$。若偷用模上包络 $[2]$ 计算下读数，会得到假的 $\Lambda=4$ 和正损失。完整来源也不能换成主块：在前述四圈与并列标量 $2$ 的直和中取 $S=5/2$、$b$ 支撑于标量列，则 $\Lambda=4$、真实损失为零；完整 $Q_S=(S^2-2)^2(S^2-4)$ 给 $\eta=-756/625$，仅用四圈及其尺寸却给假的 $\eta=16/25$。
+
+加一个孤立顶点会使 $Q_S$ 乘 $S$、$d$ 增一，故归一化证书不变，但其根不可删除。零矩阵给 $\Lambda=0$、$Q_S=S^d$、$\eta=0$；空侧另作零损失分支。此证书是损失的下界，不能替代正定性储备所需的损失上界。若已有完整 $B^*B\preceq UI$ 且 $U<\Lambda$，直接比较更简便。两种方法都要求真实完整来源，均不供给缺失的原生条目、连续尾部或额外 Lean 验证。
+
 **只供给近似权重时的证书。** 现在改取任意非负实向量 $u,v$，不要求单位或极大，重新置 $w_{ij}=P_{ij}u_iv_j$，并按同一公式计算 $E$。若另有已认证上界 $S\ge\|P\|$，令 $N=\|u\|^2+\|v\|^2>0$、$K=\sum_{ij}w_{ij}$。测试向量 $h=(u\mathbin{\cdot}r,v\mathbin{\cdot}c)$ 满足 $h^*C_Bh=2K-E$、$\|h\|^2=N$，故
 
 $$
