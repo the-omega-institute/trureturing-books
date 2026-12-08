@@ -563,3 +563,61 @@ $$
 for large enough $A$. For the first bound, if $|z|\ge 2C\eta$ use $|z-\overline\tau|\ge |z|/2$, and otherwise $h\gtrsim\eta$ suffices. Both polynomials are holomorphic and monic of degree $k$. Rouché's theorem gives equal root counts for $P(z)$ and $P(-z)$ in each rectangle. The latter roots are the reflected multiset. Each real cluster has diameter $O(kh)$, so the original and reflected sorted lists differ coordinatewise by $O(h)$. Averaging them gives the sign-symmetric list $b_i=(\tau_i-\tau_{k+1-i})/2$ within $O(h)$, still in $[-\tau_0,\tau_0]$.
 
 For sharpness start with a monic even polynomial with $k$ distinct paired roots strictly inside $(-\tau_0,\tau_0)$. Add a small fixed nonzero multiple of $z$, preserving its $k$ distinct real roots in the interval. The new root multiset $T$ is not sign-symmetric and has a fixed positive bottleneck distance from the closed set of symmetric multisets. Scale its roots by $h\downarrow0$. The only odd coefficient of the resulting monic root polynomial has order $h^{k-1}$. The relation to $Q_R$ and the uniform denominator bounds show that all paired readings, even with variable magnitudes, are $O(h^{k-1})$. Its distance from reciprocity is of order $h$, proving the claimed exponent. In the case $\eta=0$, the exact test theorem gives reciprocity.
+
+## Algebraic paired arc tests for rational widths {#ou-native-rational-paired-arc-tests}
+
+Let $k=2m$ with $m\ge1$. The unknown positive widths $r_1,\ldots,r_k$ have Cayley parameters $\tau_j=(r_j-1)/(r_j+1)\in(-1,1)$. Assume $\tau_j\in\mathbb Q$ and write $Q_R(x)=\prod_{j=1}^k(1+\tau_j x)$. A paired arc test at magnitude $x\in(0,1]$ is zero exactly when
+
+$$
+A_R(x^2)=0,\qquad
+A_R(x^2)=\frac{Q_R(x)-Q_R(-x)}{2x}.
+$$
+
+Here $A_R\in\mathbb Q[v]$, $\deg A_R\le m-1$, and the widths form a reciprocal multiset exactly when $A_R=0$.
+
+One exact paired test with $v=x^2$ of algebraic degree at least $m$ certifies reciprocity. A transcendental $v$ works as well. One test is necessary, since both reciprocal and nonreciprocal rational width multisets exist. For example, choose $v=2^{-1/m}$. Its degree is $m$ because its inverse is a root of the Eisenstein polynomial $z^m-2$. More generally several algebraic tests also suffice when the sum of the degrees of their distinct minimal polynomials is at least $m$, because vanishing forces their product to divide $A_R$.
+
+### Finite precision with bounded input height
+
+Assume $|\tau_j|\le \tau_0<1$ and write $\tau_j=a_j/b_j$ in lowest terms, $1\le b_j\le H$. Let $L=\prod_jb_j\le H^k$. The polynomial $L A_R$ has integer coefficients of size $O_k(L)$. Fix a test $v=x^2\in(0,1]$ of algebraic degree $d\ge m$ and let $a>0$ be the leading coefficient of its primitive integral minimal polynomial. Then $av$ is an algebraic integer. The polynomial
+
+$$
+G(w)=a^{m-1}L\,A_R(w/a)
+$$
+
+has integer coefficients. If $A_R\ne0$, then $G(av)\ne0$ by the degree bound. Its field norm is a nonzero integer. Each of the other $d-1$ values $G(av_j)$ at the conjugates $v_j$ is $O_{k,v}(L)$. Consequently
+
+$$
+|A_R(v)|\gtrsim_{k,v} L^{-d}\ge c_{k,v}H^{-kd}.
+$$
+
+The paired arc reading equals $-2^k x^k A_R(x^2)/(Q_R(x)Q_R(-x))$. For the fixed $x$ its denominator has uniform positive upper and lower bounds. Thus the same $H^{-kd}$ lower bound holds for any nonzero reading. It gives a finite guaranteed gap between reciprocal and nonreciprocal inputs at this height, and one bounded-error test distinguishes them whenever the native error is less than one third of that gap.
+
+### The robust obstruction without a height bound
+
+Fewer than $m$ fixed paired magnitudes give no uniform stability modulus over rational widths when their heights are unbounded. Fix any such list and a compact symmetric parameter interval $[-\tau_0,\tau_0]$ with $0<\tau_0<1$. The [real polynomial perturbation construction](#ou-native-paired-arc-reciprocity) gives a nonreciprocal real width multiset inside the interval that has zero readings at the chosen test parameters. In the original construction one may start with all reciprocal Cayley parameters strictly inside $(-\tau_0,\tau_0)$ and choose the perturbation small enough that each parameter remains there. Its bottleneck distance to the closed set of sign-symmetric multisets is a fixed positive number. Approximate each parameter by rationals within the interval. The readings tend to zero by continuity while the distance from reciprocity stays bounded below. The same argument applies to any deterministic adaptive strategy with a fixed positive noise allowance with fewer than $m$ queries: use the test list on its all-zero history, then choose a rational approximation accurate enough that the all-zero history is allowed for the nonreciprocal input.
+
+For any $m$ fixed pairwise distinct magnitudes in $(0,1]$, the [stability bound for real widths](#ou-native-paired-arc-reciprocity-stability) of order $\eta^{1/(k-1)}$ applies to these rational inputs too. Its exponent remains optimal on unbounded-height rational widths. In the real sharpness family the bottleneck distance has order $h$ and all magnitudes give readings $O(h^{k-1})$. Choose rational parameter approximations within $o(h^{k-1})$, staying inside the interval. The paired readings are uniformly Lipschitz in the parameters since each product denominator is uniformly positive on $x\in[0,1]$. All readings remain $O(h^{k-1})$ and the bottleneck distance still has order $h$.
+
+### A finite-height test with rational arc coordinates
+
+At known input height $H$, one can also choose a single rational arc pair with the same guaranteed gap order $H^{-km}$. This choice depends on $H$. Let $M_k$ bound the absolute coefficients of $L A_R$ by $M_kL$, and choose an even $n\ge4$ with
+
+$$
+(n^2+1)^4>M_kH^k,\qquad n\asymp_k H^{k/8}.
+$$
+
+Use the unit rational coordinates
+
+$$
+\cos\theta=\frac{n^2-1}{n^2+1},\qquad
+\sin\theta=\frac{2n}{n^2+1}.
+$$
+
+The two arc points exchange these coordinates. Their magnitude is
+
+$$
+x=\cos(2\theta)=\frac{n^4-6n^2+1}{(n^2+1)^2}.
+$$
+
+Its numerator differs from its denominator by $8n^2$. The denominator is odd and coprime to $n$, so the fraction is reduced. Thus $v=x^2$ has reduced denominator $q=(n^2+1)^4$. If $A_R\ne0$ and $A_R(v)=0$, the rational root theorem would force $q$ to divide the leading coefficient of $L A_R$. Its absolute value is at most $M_kH^k<q$, a contradiction. Also $Lq^{m-1}A_R(v)$ is a nonzero integer. Thus $|A_R(v)|\ge (Lq^{m-1})^{-1}\gtrsim_k H^{-km}$. Since $x$ is bounded below by a positive constant for $n\ge4$, this applies to the paired reading through its exact denominator formula. This gives a finite-height version with rational coordinates in both orthogonal directions.
