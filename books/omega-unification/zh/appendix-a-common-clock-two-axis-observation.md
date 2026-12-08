@@ -350,6 +350,50 @@ $$
 
 当 $p=2$ 时，在归一化球面面积上记 $U_jf=f\circ s_j$，取惰性算子 $P=I/2+(U_1+U_1^*+U_2+U_2^*)/8$。对半径为 $\rho$ 的弦距球冠 $C$，令 $h_C=\mathbf1_C-\mu(C)$。每个固定有理形状下，固定控制对的谱隙使 $(I-P)^{-1}$ 在零均值函数上有界，故可定义中心化 Green 量 $G_\theta(C)=\langle h_C,(I-P)^{-1}h_C\rangle$。sshx 复核给出的充分条件是，在 $\rho=\theta^{10/7}$ 时，对所有球冠中心一致有 $G_\theta(C)\lesssim\rho^{5/2}/\theta$。在选好符号的中心化 $f$ 的最大点作球冠，可得 $\langle f,h_C\rangle\ge(\max f-L\rho)\rho^2/4$。谱 Cauchy–Schwarz 不等式与 $\langle f,(I-P)f\rangle\le\varepsilon^2/4$ 因而给出 $\max f\le L\rho+C\varepsilon\,\theta^{-1/2}\rho^{-3/4}$。在所取半径和三次误差下，两项均为 $O(L\theta^{10/7})$。振幅与 $L\rho$ 同阶的周期见证在第一根轴处的球冠配对为 $L\rho^3$ 量级，能量为 $O(L^2\theta\rho^{7/2})$，故该点的 Green 下界恰为所需尺度。一致 Green 上界仍待证明。
 
+## 球冠 Green 函数的早期协方差与谱范围
+
+对原始等角垂直控制，沿用上述惰性算子 $P$。记 $C_\rho(y)$ 为弦距球冠、$\mu$ 为归一化球面面积、$h_C=\mathbf1_C-\mu(C)$。在 $\theta$ 充分小、$\theta^2\le\rho\le a\theta$ 时，取固定小常数 $a,b>0$ 以及 $N=\lfloor b\rho/\theta^2\rfloor$。则
+$$
+\sup_{y\in S^2}\sum_{n=0}^N\langle h_{C_\rho(y)},P^n h_{C_\rho(y)}\rangle
+ \asymp \frac{\rho^{5/2}}{\theta}.
+$$
+任一原始轴端点都达到下界的量级。
+
+### 短时返回与带符号桥
+
+对初始点 $x$，选原始轴 $v$ 使 $|v\times x|\ge1/\sqrt2$，向 $v\times x$ 的单位方向投影。给定所有轴与恒等步的选择以及另一根轴的符号，绕 $v$ 的 $m$ 次旋转仍各有独立公平的符号。在 $n\le c/\theta$ 时，每个前缀与后缀都在单位元的 $O(n\theta)$ 邻域。把一个 $v$ 符号从负改为正，末态投影变化恰为 $2\sin\theta\,w\cdot S(v\times x')$，其中 $w$ 是投影方向，$x'$ 为改动前位置，$S$ 为此步之后的旋转积。取小 $c$，该变化至少为 $c_1\theta$。若球冠直径 $2\rho<c_1\theta$，能进入该球冠的符号串构成反链。由 Sperner 不等式，条件概率为 $O((m+1)^{-1/2})$。对 $m\sim\operatorname{Bin}(n,1/4)$ 取平均得到 $P^n(x,C)\lesssim(n+1)^{-1/2}$，对起点和球冠一致。乘以 $\mu(C)=\rho^2/4$ 并求和到 $N$，即得上界。
+
+下界从另一根原始轴的端点 $u$ 出发。记 $S_i$ 为绕 $v$ 的带符号计数，补偿后的位置为 $Y_i=R_v(-\theta S_i)X_i$。给定步类型与全部 $v$ 符号，只有 $u$ 步改变 $Y_i$。它绕轴 $a_i=R_v(-\theta S_i)u$ 作独立公平的正负旋转。两种旋转的平均为 $I-(1-\cos\theta)\Pi_{a_i}^\perp$。由 $|\Pi_{a_i}^\perp u|\le\theta|S_i|$ 和 Young 不等式，条件平方距离 $D_i=\mathbb E|Y_i-u|^2$ 满足
+$$
+D_i\le(1+C\theta^2)D_{i-1}+C\theta^4 S_i^2.
+$$
+再给定 $S_n=0$，所选 $M$ 个 $v$ 符号构成零和桥。若 $M\ge2$，不同符号的乘积均值为 $-1/(M-1)$，故任一部分计数的二阶矩至多为 $n$。若 $M=0$，计数恒为零。递推给出 $\mathbb E[|X_n-u|^2\mid S_n=0]\lesssim\theta^4n^2$。特征函数 $(3/4+\cos(t)/4)^n$ 在零点附近的积分给出 $\Pr(S_n=0)\gtrsim(n+1)^{-1/2}$。取小 $b$，由 Markov 不等式，至少一半的桥返回 $u$ 的 $\rho/2$ 邻域。对 $C_{\rho/2}(u)$ 内的任一起点施加同一串旋转，弦距保持，因而返回 $C_\rho(u)$。积分后得到 $\rho^2(n+1)^{-1/2}$ 量级的协方差下界，中心化项 $\rho^4/16$ 在该区间一致为较小阶。
+
+一致逐点返回上界可延伸至 $n\le c'\theta^{-2}$。记单步矩阵为 $O_i$、前缀为 $M_i=O_i\cdots O_1$。鞅增量 $(O_i-\mathbb E O_i)M_{i-1}$ 为 $O(\theta)$，累计漂移为 $O(n\theta^2)$。对矩阵各元素用极大 Azuma–Hoeffding 不等式，前缀离开固定小单位元邻域的概率至多为 $C\exp[-c''/(n\theta^2)]$。取两个可比较且前缀均留在邻域内的符号串，按时间顺序逐个替换不同符号。每次替换使用较大串的前缀和较小串的后缀，二者均满足单次翻转公式的估计。故留在邻域且进入球冠的符号串仍构成反链。把独立步分为长度 $m=\lfloor n/2\rfloor$ 与 $n-m$ 的两段。若前段留在邻域，给定后段，目标的逆像仍为同半径球冠。若后段留在邻域，给定前段可固定后段起点。两种情形均适用反链界。若两段都离开邻域，保留前段离开邻域的条件，对后段使用无条件返回界。记 $F(n)=\sup_{x,y}P^n(x,C_\rho(y))$。对 $n\ge2$ 得
+$$
+F(n)\le C(n+1)^{-1/2}+p_{\rm bad}(m)F(n-m).
+$$
+在 $n\le c'\theta^{-2}$ 下取小 $c'$，由鞅界得 $p_{\rm bad}(m)\le1/4$。又因 $(n+1)/(n-m+1)\le2$，归纳即得整个范围上的返回上界。
+
+若起点 $x$ 满足 $|(u\times v)\cdot x|\ge\kappa>0$，可同时对两轴的符号计数。固定 $\kappa$，在 $\rho\le a_\kappa\theta$ 与 $n\le c_\kappa\theta^{-2}/\log(1/\theta)$ 时，球冠进入概率至多为 $C_\kappa/(n+1)$。给定步类型，将两个符号格分别分解为对称链。此分解可按符号数归纳。对链 $A_j,\ldots,A_{m-j}$，在末端添加 $A_{m-j}\cup\{e\}$，将其余含新坐标 $e$ 的副本组成第二条链。每条链经过中间秩恰好一次。
+
+在一对链的乘积中比较两个留在邻域的字，令前缀偏差至多为 $\delta\le\kappa/12$，两轴正号计数的变化为 $d_u,d_v$。每一根轴内部的改变方向相同。按时间顺序替换符号，将末态差除以 $2\sin\theta$，其主项为 $d_u u\times x+d_v v\times x$，误差范数至多为 $3\delta(|d_u|+|d_v|)$。两个切向列的行列式绝对值至少为 $\kappa$，最大奇异值至多为 $\sqrt2$，故主项范数至少为 $\kappa(|d_u|+|d_v|)/2$。取小 $a_\kappa$，每一对链的乘积中至多一个留在邻域的字进入球冠。对两项中央二项式之积取平均，并使用每根轴步数的二项分布下尾界，得到 $O(1/(n+1))$。在所述时段，离开邻域的概率也不超过同阶。因而在 $\rho=\theta^{10/7}$ 下，若球冠中心离秩退化平面有固定正距离，前 $N+1$ 项协方差之和仅为 $O_\kappa(\rho^2\log(N+2))$。
+
+### 外侧谐波与时间范围的上界
+
+各旋转保持球面谐波次数 $\ell$，且 $0\preceq P\preceq I$。若 $\ell\le1/\theta$，所有轴向频率满足 $|m\theta|\le1$，故精确 Dirichlet 型给出 $I-P$ 的下界 $c\theta^2(-X_u^2-X_v^2)$。用球面 Laplacian 与法轴频率界 $|m|\le\ell$，在该次数上有 $-X_u^2-X_v^2\succeq\ell I$。加法公式给出 $\|\Pi_\ell h_C\|_2^2\le(2\ell+1)\mu(C)^2$。将逆算子的界从 $1$ 求和到 $\lfloor1/\theta\rfloor$，低次部分的全时段协方差为 $O(\rho^4\theta^{-3})$。
+
+对每个 $\ell\ge1$，用原始覆盖估计将每个 Haar 旋转近似到角误差 $1/(4\ell)$，字长至多为 $T_\ell=C\theta^{-1}[1+\log(2\ell)/\log(1/\theta)]^{c_0}$。在次数 $\ell$ 上，旋转算子误差至多为角误差乘以 $\ell$。该次数上的 Haar 平均为零，故逐项相消给出 $\|g\|_2\le\|g\|_2/4+T_\ell\max_j\|g-g\circ s_j\|_2$。该次数的逆谱隙因而为 $O(T_\ell^2)$。
+
+对 $J\ge6$，球冠指示函数在 $J$ 以上的谐波平方质量为 $O(\rho/J)$。用上文的正中心三角核取平均，令 $M$ 与 $J$ 同阶，核的次数 $3(M-1)\le J$，第一角矩为 $O(1/M)$。旋转不变性使该平均在每个谐波次数上为标量。输出轨道的三角次数至多为 $3(M-1)$，故用最高频率 $\ell$ 检验即可看出高次部分被消去。球冠与转角为 $\alpha$ 的像的对称差面积至多为 $O(\rho\alpha)$，由弦距环带界可得。Jensen 不等式给出平均误差平方 $O(\rho/M)$。在二进次数区间上使用逆谱隙界，得全时段高次协方差界
+$$
+\sum_{n\ge0}\langle\Pi_{>J}h_C,P^n\Pi_{>J}h_C\rangle
+ \lesssim \theta^{-2}\frac{\rho}{J}
+       [1+\log(2J)/\log(1/\theta)]^{2c_0}.
+$$
+
+现在取 $\rho=\theta^{10/7}$ 和 $J=\lceil\theta^{-22/7}\rceil$。目标量级为 $\theta^{18/7}$。低次贡献更小，高于 $J$ 的贡献至多与目标同阶。中间次数的逆谱隙至多为 $O(\theta^{-2})$，故 $n\ge T_*=\lceil C_*\theta^{-2}\log(1/\theta)\rceil$ 的贡献至多为 $C\mu(C)\theta^{-2}e^{-c\theta^2 T_*}$，取大 $C_*$ 即低于目标。$I-P$ 中不小于 $(N+1)^{-1}$ 的谱隙在 $n>N$ 的贡献至多为 $(N+1)\langle h_C,P^Nh_C\rangle=O(\rho^{5/2}/\theta)$。剩余的等价估计只涉及次数 $\lfloor1/\theta\rfloor<\ell\le J$、时间 $N<n<T_*$ 和小于 $(N+1)^{-1}$ 的谱隙。这些谱范围上的协方差非负。此约化使用原始离散旋转。由黎曼猜想输入下的保留零点密度上下界，所得观察界可转移到该制备模型。
+
 ## 保留零点制备与有限配对读数
 
 将单位切向球按八个等高带和八个等方位扇区划分，每区归一化面积为 $1/64$。给区块编号，使地址取补对应对跖反射。用六素数保留零点律选区，并在选中区内独立均匀取方向。中性与主动设置共用同一初始方向进行配对读数。这项条件输入制备属于观察模型。[静态六素数地址律](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)
