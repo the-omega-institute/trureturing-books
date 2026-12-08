@@ -109,6 +109,126 @@ $$
 
 这里假定平坦时钟没有暗计数，且每次保持同一固定尺度。该尺度的对数因子来自完整零点谱，而球面常数来自正交标架的取样。
 
+### 固定旋转与零点边缘律时的最小短时滞损失 {#ou-quadratic-clock-coupling-minimax}
+
+在固定弧角的搬运标架实验中，取 $f(n)=n^{\mathsf T}Hn$，其中 $H$ 为固定的正定对称矩阵。两条路径使用同一方向速率，并在相位比较中使用同一个有符号纵坐标 $\Gamma$。旋转 $R$ 的边缘分布为 $SO(3)$ 上的 Haar 测度，允许与 $\Gamma$ 相关。记 $D(R)=f(Ru)+f(Rv)-2f(Rw)$ 为以一段钟时计的差，其中 $u,v$ 正交且为单位向量，$w$ 是其张成平面内的单位向量。矩阵 $uu^{\mathsf T}+vv^{\mathsf T}-2ww^{\mathsf T}$ 的特征值为 $1,-1,0$。因此 $D=b^{\mathsf T}Hb-c^{\mathsf T}Hc$，其中 $b,c$ 是 Haar 标架中的两个有序向量，且 $\mathbb E D^2=\frac25\|H-\frac13\operatorname{tr}(H)I\|_{\mathrm F}^2$。在此二次模型中，差值的分布与指定弧角无关。[固定弧角的标架与差值](appendix-a-two-shape-tangent-clocks.md#shape-ou-fixed-angle-direction-rate)
+
+对任意 $\tau>0$，纵坐标律有一个非零原子，就能对所有耦合一致地区分标量矩阵与各向异性矩阵。若 $H$ 各向异性，差值为非常数，每个等值集的 Haar 测度为零。在单位四元数上它是至多四次的多项式。在球极坐标图中，每个等值集对应 $\mathbb R^3$ 上非零多项式的零集，图外只余零测度点。若原子 $\gamma_0$ 的质量为 $p>0$，集合 $\{1-\cos(\tau\gamma_0D)<\eta\}$ 的 Haar 测度随 $\eta\downarrow0$ 趋于零。选 $\eta>0$ 使该测度小于 $p/2$，则每种耦合的期望损失至少为 $\eta p/2$。若 $H$ 是标量矩阵，则每个标架都有 $D=0$。
+
+二阶矩可直接计算。设 $X=b^{\mathsf T}Hb$、$Y=c^{\mathsf T}Hc$。球面四阶矩给出 $\mathbb E X^2=[(\operatorname{tr}H)^2+2\operatorname{tr}(H^2)]/15$。给定 $b$ 后，第二向量在其垂直圆上均匀，所以 $\mathbb E[Y\mid b]=(\operatorname{tr}H-X)/2$。代入 $2(\mathbb E X^2-\mathbb E XY)$ 即得上述二阶矩。
+
+使用全谱有符号 Poisson 零点律时，即使允许耦合随 $\tau$ 变化，也有精确的短时滞极限。令 $A=|\Gamma|$、$B=|D|$，以 $Q_A,Q_B$ 表示其递增分位数函数。对各向异性 $H$ 定义
+$$
+J_H=\int_0^1 Q_A(1-u)^2Q_B(u)^2\,du .
+$$
+则 $0<J_H<\infty$，且
+$$
+\lim_{\tau\downarrow0}\frac{\inf\mathbb E[1-\cos(\tau\Gamma D)]}{\tau^2}
+=\frac{J_H}{2}.
+$$
+下确界遍历指定标架律与有符号零点律的所有耦合。一个固定耦合就能达到此极限系数。
+
+为证有限性，令 $L=\lambda_{\max}(H)-\lambda_{\min}(H)>0$。给定垂直于 $b,c$ 的轴，这两向量的剩余转角 $\phi$ 均匀。将 $H$ 在该平面的压缩对角化，可将 $D$ 写成其特征值差乘以平移转角后的 $\cos(2\phi)$。该特征值差至多为 $L$，所以在 $0\le t\le L$ 上有 $\Pr(B\le t)\ge2\arcsin(t/L)/\pi$，从而 $Q_B(u)\le\pi Lu/2$。全谱 Poisson 权重与累积零点计数给出 $\Pr(A>t)=O(\log(2t)/t)$，故当 $u\downarrow0$ 时 $Q_A(1-u)=O(\log(2/u)/u)$。平方乘积在零附近由常数乘 $\log^2(2/u)$ 控制。纵坐标非零，且 $D=0$ 的集合为零测度，故积分严格为正。[全谱 Poisson 律及谱尾](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+对边缘律固定的非负变量 $X,Y$，可将 $\mathbb E[XY]$ 写为 $\Pr(X>s,Y>t)$ 在 $s,t\ge0$ 上的积分。相交概率至少为 $\max(\Pr(X>s)+\Pr(Y>t)-1,0)$，将分位数反向配对可同时达到所有这些下界。应用于 $A^2,B^2$，最小二阶矩即为 $J_H$。要在原始边缘律上实现它，先抽 Haar 标架，再用 $B$ 的连续分布函数置 $U=F_B(B)$，取 $A=Q_A(1-U)$，最后按给定 $A$ 的条件符号概率抽取符号。用可积的 $A^2B^2/2$ 作控制，支配收敛即给出上极限。
+
+为证下极限，$A,B$ 的边缘律固定，所以耦合族紧。在任意趋零的时滞序列中取损失与下确界相差 $o(\tau^2)$ 的耦合，并取具有相同边缘律的弱收敛子列。将归一化余弦损失乘一个在高度 $M$ 内为一、在 $2M$ 以上为零的连续截断。损失非负，因而该截断给出下界。由 $B\le L$，Taylor 展开在截断区域一致。弱收敛给出下极限至少为极限耦合的截断二阶矩的一半。再令 $M$ 增大，就得到至少 $J_H/2$。在这个 Haar 模型中，即使每个时滞都能重新配对零点与方向，平方阶仍是最小渐近阶。独立配对则给出 $\tau\log(1/\tau)$ 阶的正 Poisson 尖点项。[独立配对的固定弧角尖点项](appendix-a-two-shape-tangent-clocks.md#shape-ou-fixed-angle-direction-rate)
+
+对有限标架律，最小渐近阶由 $B=0$ 的质量决定。若该质量严格介于零和一之间，反向配对会把 $A$ 的整个高端尾部放入零差值，故 $J_H$ 有限且为正，同一极限证明依然适用。若所有差值都为零，则每种耦合的损失都为零。一个例子是将 $b,c$ 安装在坐标轴上，再使用原生带符号置换标架，取 $H=I+\epsilon(e_1e_2^{\mathsf T}+e_2e_1^{\mathsf T})$、$0<|\epsilon|<1$。这个二次型正定且各向异性，每根被采样的轴速率都为一。[原生旋子给出的坐标置换](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-four-scalar-gate)
+
+#### 有限标架的锐 Poisson 系数 {#ou-finite-frame-poisson-coefficients}
+
+令 $S$ 为 $B$ 的有限支撑，每个列出的值都有正概率。定义 $f_-(u)=\min_{b\in S}(1-\cos(bu))$ 和 $f_+(u)=\max_{b\in S}(1-\cos(bu))$。记遍历所有耦合时期望损失的下确界和上确界为 $C_-(\tau)$、$C_+(\tau)$。全谱有符号 Poisson 律在每个正零点出现项上的成对权重为 $2A_{\mathrm P}/\gamma^2+O(\gamma^{-4})$，其中 $A_{\mathrm P}=\sum_j p_j a/Z_j$。两个极值都满足
+$$
+C_\pm(\tau)=\frac{A_{\mathrm P}}{\pi}\tau\left[I_\pm\log(1/\tau)+K_\pm\right]
+ +O\!\left(\tau^2\log^3(1/\tau)\right),\qquad
+I_\pm=\int_0^\infty\frac{f_\pm(u)}{u^2}\,du,\quad
+K_\pm=\int_0^\infty\frac{f_\pm(u)\log(u/(2\pi))}{u^2}\,du .
+$$
+$S$ 不含零时，两个首项系数都为正。有限标架的各个概率可影响误差界，式中的两个系数仅取决于支撑。若 $0\in S$，下包络恒为零，更小的二次项由前面的分位数公式给出。[成对 Poisson 权重](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+对任一极值，先忽略各残差的概率限制，逐点包络就给出相应界。固定高度 $T_0$，使 $\Pr(A>T_0)$ 小于 $B$ 的最小原子概率。当 $A>T_0$ 时，按固定顺序从达到包络的残差中选择一个。每种残差占用的概率都小于其限额。在 $A\le T_0$ 时，按各残差剩余的概率比例抽取。在各残差类内按原条件律抽标架，并恢复给定 $A$ 时的原符号条件概率。两种边缘律由此保持。低段相位的绝对值至多为 $\tau T_0L$，所以这个耦合与逐点包络的差为 $O(\tau^2)$。
+
+谱和中有 $f_\pm(u)=O(\min(u^2,1))$。两函数局部 Lipschitz，且几乎处处有 $|f_\pm'(u)|\le L\min(1,Lu)$。由于 $\sum_\gamma\gamma^{-2}$ 对正零点出现项收敛，成对权重的误差贡献为 $O(\tau^2)$。对其余谱和，使用误差为 $O(\log^2 x)$ 的累积计数，以密度 $\log(x/(2\pi))/(2\pi)$ 代换。分部求和中，$x^{-2}f_\pm(\tau x)$ 的导数在 $1/\tau$ 以下为 $O(\tau^2/x)$，以上为 $O(\tau/x^2+x^{-3})$。固定高度的边界项为 $O(\tau^2)$，无穷远边界项为零，得到式中的误差。将密度积分下限延至零也只付出 $O(\tau^2)$。令 $u=\tau x$ 即得 $I_\pm,K_\pm$，两积分在两端均绝对收敛。[累积零点计数界](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error)
+
+将初始残差的两根轴安装在坐标轴上，取 $H=\operatorname{diag}(1,2,3)$。均匀原生四面体旋转产生 $S=\{1,2\}$，因为差值取自两个不同对角元之差。此时 $I_-=2\pi/3-\sqrt3/2$，$I_+=5\pi/6+\sqrt3/2$。求第一项时，用偶性延伸至实轴，再在一个周期内使用周期和 $\sum_{k\in\mathbb Z}(u+2\pi k)^{-2}=1/[4\sin^2(u/2)]$。两种余弦损失除以 $4\sin^2(u/2)$ 后分别为 $1/2$ 和 $1+\cos u$。后者恰在 $(2\pi/3,4\pi/3)$ 较小。把最小值在一周期上积分并除以二，即得 $I_-$。两个包络积分之和为 $3\pi/2$，从而得到 $I_+$。[原生四面体旋转](appendix-a-two-shape-tangent-clocks.md#shape-ou-finite-frame-clock)
+
+#### 用有理安装复现 Haar 二阶矩 {#ou-native-rational-quadratic-clock-mounts}
+
+令 $M=bb^{\mathsf T}-cc^{\mathsf T}$ 为初始差值张量。用 $M_d,M_o$ 表示它的对角与非对角部分，用 $H_d,H_o$ 表示 $H$ 的去迹部分的相应分量。对均匀原生四面体旋转 $R$，
+$$
+\mathbb E_R\bigl[\operatorname{tr}(H RMR^{\mathsf T})^2\bigr]
+=\frac{\|M_d\|_{\mathrm F}^2}{2}\|H_d\|_{\mathrm F}^2
++\frac{\|M_o\|_{\mathrm F}^2}{3}\|H_o\|_{\mathrm F}^2 .
+$$
+平方作用于迹的标量值。对偶数根轴变号取平均，消去混合项，并使三个非对角分量的协方差对角化。循环置换使三项权重相等。在零迹对角平面上，三阶循环以 $2\pi/3$ 旋转，与它交换的实对称协方差必为标量矩阵。该协方差的迹是 $\|M_d\|_{\mathrm F}^2$，所以得到式中的对角系数。恰在张量的两部分都非零时，两类各向异性都可检测。由于 $\|M\|_{\mathrm F}^2=2$，要使每个方向都具有 Haar 系数，必须有 $\|M_d\|_{\mathrm F}^2=4/5$。[坐标平面内的有限标架标定](appendix-a-two-shape-tangent-clocks.md#shape-ou-finite-frame-clock)
+
+单个有理安装达不到该条件。和为零的三个有理对角元可以写成 $(x,y,-x-y)$，于是要求 $x^2+xy+y^2=2/5$。写成互素整数坐标 $x=X/Z,y=Y/Z$，则 $5(X^2+XY+Y^2)=2Z^2$。由此先得 $5\mid Z$，再得 $5\mid X^2+XY+Y^2$。判别式 $-3$ 模 5 为非平方，所以 $X,Y$ 也都被 5 整除，与互素矛盾。
+
+两个有理安装足够。第一个取 $M=\operatorname{diag}(1,-1,0)$，第二个在前两根轴所在平面旋转，余弦 $3/5$、正弦 $4/5$。两种对角范数的平方分别为 $2$ 和 $98/625$。在施加均匀原生旋转之前，以 $67/192$、$125/192$ 的概率选择这两种安装。混合后的对角范数平方平均为 $4/5$，因此对每个 $H$ 都复现 Haar 二阶矩。第二个旋转使用 $2+k$ 的有理旋子射线，其偶范数整数代表 $(4,0,0,2)$ 满足原生门整除条件。在固定弧角实验中，直接方向 $w=xu+yv$ 取 $x=20/29$、$y=21/29$，就能在任一安装下使用有理初始切向，所对应的 $\cos a=20/21$。安装概率是额外标定的制备输入。[原生门的整数守卫](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-native-integer-gate-parity)
+
+#### 一致逼近独立 Poisson 首项系数 {#ou-native-quadratic-clock-cusp-calibration}
+
+独立抽取零点与标架时，$\tau\log(1/\tau)$ 的系数为 $(A_{\rm P}/2)\Phi(H)$，其中 $\Phi(H)=\mathbb E|\operatorname{tr}(HM)|$，$M$ 是标架旋转后的安装张量。取 $H=I+e_3e_3^{\mathsf T}$，则 Haar 下的 $\Phi$ 为 $4/(3\pi)$。球面坐标给出幅值 $(1-z^2)|\cos(2\phi)|$，其中 $z$ 在 $[-1,1]$ 上均匀，且与经度 $\phi$ 独立。上述两个有理安装的均值分别为 $2/3$ 与 $14/75$。按指定权重混合后得到 $17/48$，即 Haar 值的 $17\pi/64$，同时精确复现 Haar 二阶矩。[独立抽样的短时滞展开](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+事实上，任何支撑在至多 $N$ 个安装张量上的概率律，在去迹二次型的单位 Frobenius 球面上逼近 Haar 的 $\Phi$ 时，都有严格正的一致误差。取 $U=\operatorname{diag}(1,-1,0)/\sqrt2$ 和 $V=(e_1e_2^{\mathsf T}+e_2e_1^{\mathsf T})/\sqrt2$。$H_\theta=U\cos\theta+V\sin\theta$ 都是 $U$ 的旋转。在所有 $H_\theta$ 上加同一个足够大的标量矩阵，可以使它们正定而保持差值。由 Haar 不变性，圆上各点的 Haar 值同为 $c=\Phi_{\rm Haar}(U)$。由 $\mathbb E D^2=2/5$ 及 $|D|\le\sqrt2$ 有 $c\ge\sqrt2/5$。有限律给出至多 $N$ 项正弦函数的绝对值之和。每个非零项在圆上有两个零点，所以存在长为 $\pi/N$、内部无零点的区间。在此区间内，和式是单个正弦函数，其两个端点的平均等于中点值乘 $\cos(\pi/(2N))$。于是若一致误差为 $\varepsilon$，则
+$$
+\varepsilon\ \ge\ c\,\frac{1-\cos(\pi/(2N))}{1+\cos(\pi/(2N))}
+=c\tan^2\!\bigl(\pi/(4N)\bigr).
+$$
+
+另一方面，有限有理律可以精确复现 Haar 二阶矩，并使 $\Phi$ 的误差一致趋零。具体地，对任一整数 $m\ge1$，至多 $m+1$ 种有理安装加均匀原生四面体旋转，可将 $\Phi$ 的一致误差控制在 $18/\sqrt m$ 以内。安装概率均可取有理数。因此以 $H$ 的去迹部分的 Frobenius 范数为单位，Poisson 首项系数的绝对误差小于 $9A_{\rm P}/\sqrt m$。
+
+先对 $M=\operatorname{diag}(1,-1,0)$ 独立抽取 $m$ 个 Haar 安装，得到张量 $M_i$。对去迹二次型的单位 Frobenius 球，$|\operatorname{tr}(HM_i)|$ 的样本均值一致误差的期望至多为 $4\sqrt2/\sqrt m$。对称化带来因子二，因球内含零，绝对值上确界可再用因子二处理。对绝对值函数应用 Rademacher 压缩后，线性读数的相应上确界期望为 $\mathbb E\|\sum_i\epsilon_i M_i\|_{\rm F}/m\le\sqrt{2/m}$，其中 $\epsilon_i$ 是独立公平符号。单侧压缩可逐项证明。把正负符号对应的两个上确界之和写成对两个二次型取上确界，用 $||x|-|y||\le |x-y|$，再交换二次型来选择 $x-y$ 的符号。
+
+由 Haar 二阶矩恒等式，样本对角能量 $\alpha=m^{-1}\sum_i\|(M_i)_d\|_{\rm F}^2$ 的均值为 $4/5$，取值在 $[0,2]$。方差界给出其绝对误差的期望至多为 $1/\sqrt m$。所以存在样本使两种误差之和小于 $7/\sqrt m$。在样本的原生四面体轨道上取平均，保持对角能量，且 $\Phi$ 的一致误差不会增大。再以有理旋子射线逼近各原始安装，使张量的 Frobenius 误差小于 $1/(4\sqrt m)$。有理逼近四元数坐标后归一即可得到稠密射线。$\Phi$ 的误差至多增大该范数，对角能量的误差至多增大其 $2\sqrt2$ 倍，两种误差之和仍小于 $8/\sqrt m$。
+
+最后在所得有限律中混入前述两种有理安装之一，选取对角能量位于 $4/5$ 另一侧的安装。该能量与 $4/5$ 的距离至少为 $402/625$。若有理样本的对角能量为 $\alpha$，所加权重至多为 $(625/402)|\alpha-4/5|$。令最终能量恰为 $4/5$ 就能确定一个有理权重。单位球上的单项绝对读数在 $[0,\sqrt2]$，所以 $\Phi$ 的误差至多再增加该权重的 $\sqrt2$ 倍。最终误差小于 $18/\sqrt m$。每个有理射线都有可用于原生标架操作的偶范数整数代表。此标定要求制备能独立于实际零点抽样来选择有理重置安装。[原生标架制备](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-exact-prefix-cubature)
+
+#### 在每个小区域内匹配矩以加快逼近 {#ou-native-quadratic-clock-cusp-stratification}
+
+使用至多 $N$ 种有理安装加均匀原生四面体旋转，可以精确保持 Haar 二阶矩，并把 $\Phi$ 的一致误差降至 $O(N^{-1}\log N)$。这里 $H$ 的去迹部分范数至多为一，且 $N\to\infty$。Poisson 首项系数的误差界再乘 $A_{\rm P}/2$。在每个小区域内匹配线性差值后，只有差值同时取正、负的区域会产生误差。各区域独立抽取求积公式可进一步降低误差。
+
+为一致控制接近零的概率，将 Haar 标架中的 $b,c$ 在其平面内旋转 $45$ 度。差值 $D$ 与 $2v^{\mathsf T}Hu$ 同分布，其中 $u$ 在球面上均匀，$v$ 在其垂直圆上均匀。若 $H$ 的特征值 $\lambda_i$ 由小到大排列，去掉圆周因子与因子二后的幅值平方为
+$$
+\|Hu-(u^{\mathsf T}Hu)u\|^2
+=\sum_{i<j}(\lambda_i-\lambda_j)^2 u_i^2u_j^2 .
+$$
+当 $L=\lambda_3-\lambda_1>0$ 时，至少有一个极端特征值与另两个各相差至少 $L/2$，其对应坐标的绝对值 $z$ 在 $[0,1]$ 上均匀。所以 $D$ 的条件幅值至少为 $Lz\sqrt{1-z^2}$，且 $|D|\le t$ 的条件概率至多为 $\min(1,t/(Lz\sqrt{1-z^2}))$。这里用到 $0\le s\le1$ 时 $2\arcsin(s)/\pi\le s$。积分时，在 $z\le1/2$ 用 $2t/(Lz)$，在 $z\ge1/2$ 用 $2t/(L\sqrt{1-z})$。当 $0<t\le L$ 时得到 $O((t/L)\log(eL/t))$。去迹部分的 Frobenius 范数为一时，$L\ge1/\sqrt3$，所以该界一致成立。
+
+轴对称二次钟 $H=I+e_3e_3^{\mathsf T}$ 的小差值概率确实含有对数项。此时 $|D|=(1-z^2)|\cos(2\phi)|$，$z$ 在 $[0,1]$ 上均匀，且与经度 $\phi$ 独立。$a=1-z^2$ 的密度为 $1/(2\sqrt{1-a})$。$a\le2t$ 的贡献为 $O(t)$。在其余范围把 $2\arcsin(t/a)/\pi$ 展至线性项，余项 $O((t/a)^3)$ 的积分为 $O(t)$。线性项积分给出 $(t/\pi)\log(1/t)+O(t)$。
+
+把单位四元数划分为 $O(k^3)$ 个直径 $O(1/k)$ 的区域。例如按绝对值最大的坐标及其符号选图，将其余三个坐标除以该绝对值，再对所得立方体划分网格。归一化在各图上是 Lipschitz 的，张量映射 $q\mapsto R_qMR_q^{\mathsf T}$ 也是 Lipschitz 的，所以每块的张量直径至多为 $h=O(1/k)$。在每个 Haar 质量为正的区域，以去迹张量的五个坐标和标量 $\|M_d\|_{\rm F}^2$ 应用 Carathéodory 定理。区域闭包中至多七个带正权节点就能复现这六项条件均值，再把其权重乘区域质量。差值同号的区域对 $\Phi$ 的贡献精确。其余区域在 $\|H_0\|_{\rm F}=1$ 时全部落在 $|D|\le h$，且每块的误差至多为 $h$ 乘其质量。由小差值概率界，总误差为 $O(h^2\log(e/h))$。齐次性把一致界推广到单位球。对角能量仍精确为 $4/5$。[有限标架中的矩匹配](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-exact-prefix-cubature)
+
+为得到更小的误差，先在各区域内用有限测度逼近条件 Haar 律，并保留该区域原质量 $p_i$，使总体 $\Phi$ 和对角能量的误差各自不超过 $k^{-3}$。可以再细分区域，把每小块的质量移到张量距离 $O(k^{-3})$ 内的代表点，并选足够小的常数。对每个条件有限测度，固定其六项矩后，可行权重组成一个概率多面体。每个顶点至多有七项正权重，因为支撑更大就存在线性依赖，可以在保持归一和六项矩的同时双向移动。把原权重写成顶点的凸组合，在各区域独立按此组合抽取一个顶点。抽到的求积公式保持该有限测度的条件矩，期望仍为该测度。
+
+固定单位 $H_0$ 后，随机误差只来自差值异号的区域。区域 $i$ 的贡献取值区间长度至多为 $p_i h$。各坐标图在立方体上的球面密度有界，所以 $p_i=O(k^{-3})$。这些区间长度的平方和满足
+$$
+h^2\max_i p_i\,\Pr_{\rm Haar}(|D|\le h)=O(k^{-6}\log k).
+$$
+在单位 Frobenius 球面上选一个 $k^{-3}$ 网。它有 $O(k^{15})$ 个点。由 Hoeffding 不等式，每点误差超过 $C k^{-3}\log k$ 的概率至多为 $2\exp(-cC^2\log k)$，其中 $c>0$ 为绝对常数。取足够大的 $C$，就存在一组求积公式使误差界在整个网上同时成立。目标与求积均值关于 $H_0$ 都是 $\sqrt2$-Lipschitz 的，故误差界可延伸到整个球面。此时对角能量与有限测度相同，与 $4/5$ 至多相差 $k^{-3}$。
+
+用有理四元数射线逼近每个节点，使其张量移动至多 $k^{-3}/8$。旋转矩阵的各项是四元数坐标的齐次二次式除以模方，故为有理数。若共 $m$ 个节点，取整数分母 $Q\ge32mk^3$，将前 $m-1$ 个权重向下舍入到 $1/Q$ 的倍数，末项补足总质量。权重的绝对变化量之和至多 $2m/Q$。由于能量在 $[0,2]$ 内且关于张量是 $2\sqrt2$-Lipschitz 的，而单位球上单项 $\Phi$ 在 $[0,\sqrt2]$ 内且关于张量是 $1$-Lipschitz 的，两项误差各自至多再增加 $k^{-3}$。对四面体群取平均，再用上一构造中位于目标能量另一侧的有理安装把能量精确恢复到 $4/5$。新增权重为 $O(k^{-3})$。因此只需 $O(k^3)$ 种有理安装，误差为 $O(k^{-3}\log k)$。取 $k$ 与 $N^{1/3}$ 成比例且比例常数足够小，即得所述界。
+
+#### 由同一个零点相位选取标架 {#ou-same-zero-frame-selector}
+
+固定任意有限标架律，设其张量为 $M_j$，正权重为 $p_j$，并记 $d_j=\operatorname{tr}(HM_j)$。取全谱有符号 Poisson 律中的零点 $\Gamma$。存在一个与时滞无关的选取规则，使标架边际精确为 $(p_j)$，而期望损失为
+
+$$
+\mathbb E[1-\cos(\tau\Gamma d_J)]
+=\frac{A_{\rm P}}2\Bigl(\sum_j p_j|d_j|\Bigr)\tau\log(1/\tau)+O(\tau).
+$$
+
+误差在去迹形式的单位 Frobenius 球内一致。规则只在固定的低高度段内使用私有随机化。在高段，把 $|\Gamma|\log2\bmod 2\pi$ 所落的半开圆弧作为标签，弧长比例为 $p_j$。选固定 $T_0\ge2$ 使高段总质量小于 $\min_j p_j$。若高段中标签 $j$ 的质量为 $q_j$，低段便以概率 $(p_j-q_j)/\Pr(|\Gamma|\le T_0)$ 抽取 $j$。这要求能读取相位所在圆弧，并允许拆分低高度原子的概率。固定低段引入的损失差为 $O(\tau^2)$。
+
+在高度窗 $(X,X+h]$ 上，$X$ 充分大且 $0\le h\le X$。对 $1\le k\le\lfloor(\log_2 X)/2\rfloor$，在 $2^k$ 处相减两个尖锐截断 Landau 和，再用 RH 除以 $2^{k/2}$，第 $k$ 个相位和的主项为 $-h\log 2/(2\pi\,2^{k/2})$，误差为 $O(X^{1/4}\log^2 X)$。Erdős–Turán 区间差异界把窗内标签数与 $p_j$ 乘零点数之差控制在 $O(h+X^{1/4}\log^3 X)$，对弧端点一致。这里零点数除以谐波截断阶为 $O(h+\log X)$，而主项按 $1/k$ 加权可求和。将窗口按二倍高度累加，得到从固定低端起的累计差异 $O(X)$。[尖锐截断 Landau 和](appendix-c.md#尖截断的陆道和) · [累积零点计数](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error)
+
+比较每个标签的选取损失与按 $p_j$ 独立选取的损失。用成对主权重 $2A_{\rm P}/\gamma^2$ 替换实际权重只产生 $O(\tau^2)$ 误差。在 $T_0$ 到 $1/\tau$ 之间，对 $g_j(x)=x^{-2}(1-\cos(\tau x d_j))$ 分部求和，结合 $|g'_j(x)|=O(\tau^2/x)$ 和累计差异 $O(x)$，得误差 $O(\tau)$。从 $1/\tau$ 到 $\tau^{-2}$ 按长度 $1/\tau$ 分窗，末窗可缩短。每窗各前缀的差异为 $O(1/\tau)$。若左端为 $n/\tau$，则 $g_j$ 的上界与总变差均为 $O(\tau^2/n^2)$，所以再分部求和并对 $n$ 求和仍为 $O(\tau)$。$\tau^{-2}$ 以上的全部 Poisson 质量为 $O(\tau^2\log(1/\tau))$。因此对任意固定有限标架律，同一零点选取得到独立准备的主系数，并精确保留该律的二阶标架矩。取上节的有理标架律时，主系数对 Haar 的一致误差仍为 $O(N^{-1}\log N)$。[独立短时滞展开](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+允许随机化时，两次已校准的有符号相位设置便足以保留独立准备的线性项。令 $\theta=\Gamma\log2$，选 $c_1,c_2$ 使 $|c_1|+|c_2|=1$ 且 $F=c_1\sin\theta+c_2\sin(2\theta)$ 在全谱 Poisson 律下均值为零。这只需要校准两个总体正弦均值。按概率 $|c_k|$ 选一个设置，读取条件均值为 $\sin(k\theta)$ 的符号，再按 $c_k$ 的符号翻转读数。给定结果 $\pm1$，从 $(p_j\pm a_j)$ 抽取，其中 $\sum_j a_j=0$、$|a_j|\le p_j$。这样得到精确边际 $p_j$，也无需判定高度区间。至少有两个标签时可取非零 $(a_j)$，而相位等分布保证非零 $F$ 在零点上非常数。
+
+因 $F$ 为奇函数而余弦损失为偶函数，配对后读数的修正由正负权重差控制。每个正零点出现项的权重差为 $B/\gamma^3+O(\gamma^{-5})$，其中 $B$ 为常数，由有理 Poisson 核在无穷远展开得到。余项给出 $O(\tau^2)$。在 $2$ 和 $4$ 处取 Landau 和的虚部，得到正纵坐标的累积 $F$ 和为 $O(\log^2 X)$。对 $x^{-3}(1-\cos(\tau x d_j))$ 分部求和，其导数在 $1/\tau$ 以下为 $O(\tau^2/x^2)$，以上为 $O(\tau/x^3+x^{-4})$。两段合计与独立准备的损失差为 $O(\tau^2)$，在同一单位球内一致。这个选择器同时保留主系数和下一线性项。
+
 ## 扫描弧长，一个参考能读出多少分割信息？ {#ou-pure-axis-angle-scan-details}
 
 [推导与计算](appendix-a-rational-arc-clock-classification.md#ou-pure-axis-angle-scan-details-derivation)
