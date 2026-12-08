@@ -780,6 +780,26 @@ $$
 
 当 $m=4$ 时，Chebyshev 组合为 $(y+1)(24y^2-8y-4)/3$。两个内部绝对值为 $r_2=(2\sqrt7-1)/7$ 与 $r_3=(2\sqrt7+1)/7$。极值组可写为 $(-1,-r_2,-r_2,1/7,1/7,1/7,r_3,r_3)$。由 $r_2>3/5$、$4/5<r_3<1$，最大绝对反向配对和为 $r_2-1/7$。由 $|c|$ 的公式有 $7|e_7|^{1/7}=24^{3/7}$，所以 $\mathcal B_8=(\sqrt7-1)/24^{3/7}$。
 
+#### 趋近极值时的宽度与读数 {#ou-native-paired-width-extremizing-readings}
+
+固定设计 $V$，写 $h=\eta^{1/(k-1)}$、$L=(C(V)/2^k)^{1/(k-1)}$。设一列与全零记录相容的参数满足 $d_{\rm rec}(\tau)/h\to L\mathcal B_k$。则 $\tau/h$ 逼近两个互为反射的 Chebyshev 极值组，缩放满足 $|e_{k-1}|=L^{k-1}$。当 $\eta$ 充分小时，各节点真实成对读数的绝对值为 $\eta(1+o(1))$，符号按节点递增的顺序交替。
+
+两个远根的论证迫使 $\tau/h$ 保持有界。每个极限组的低阶奇数系数消失，且 $|e_{k-1}|\le L^{k-1}$。其距离为 $L\mathcal B_k>0$，故由齐次性，此系数界必须取等。取等情形的分类确定了每个极限组，因此缩放后的参数逼近上述两个极值组。
+
+记 $\gamma_i=[v_i^m\prod_{j\ne i}(v_i-v_j)]^{-1}$、$\alpha_i=2^k v_i^m A_R(v_i)/\eta$。全零相容性给出 $|\alpha_i|\le D_R(v_i)\le1$，而插值给出 $2^k e_{k-1}(\tau)/\eta=\sum_i\gamma_i\alpha_i$，其绝对值趋于 $C(V)=\sum_i|\gamma_i|$。令 $s=\operatorname{sgn}(e_{k-1}(\tau))$，则差值为 $\sum_i|\gamma_i|(1-s\,\operatorname{sgn}(\gamma_i)\alpha_i)$。各项非负而总和趋于零，故 $\alpha_i=s\,\operatorname{sgn}(\gamma_i)+o(1)$。由 $D_R(v_i)\to1$ 和读数公式，$F_R(\sqrt{v_i})/\eta=-s\,\operatorname{sgn}(\gamma_i)+o(1)$。插值因子的符号交替。
+
+#### 物理宽度的对数距离 {#ou-native-paired-log-width-distance}
+
+在物理坐标中，用 $\log r$ 坐标下到互反宽度组的瓶颈距离。有序匹配给出
+
+$$
+d_{\log}(R)=\tfrac12\max_i|\log r_i+\log r_{k+1-i}| .
+$$
+
+同一宽度范围内，一组最近的互反宽度为 $\sqrt{r_i/r_{k+1-i}}$。对数保持顺序，互反变成取负，达到最小距离的对数坐标由对应反向位置的对数半差给出。
+
+固定 $V$ 时，对数距离的尖锐首阶常数为 $2L\mathcal B_k$。由 $\log r_i=2\operatorname{artanh}\tau_i$ 和中值定理，有 $d_{\log}\le 2d_{\rm rec}/(1-\tau_0^2)$。因此，若一列参数的 $d_{\log}/h$ 有正下界，集中性给出 $\max_i|\tau_i|=O(h)$，从而 $d_{\log}=2d_{\rm rec}+O(h^3)$。这给出上界，集中在原点附近的下界构造达到这一常数。对确定性自适应设计，统一下界构造同样满足 $\max_i|\tau_i|=O(h)$，固定交替设计达到上界。因此，对数距离的最优自适应常数也是 Cayley 距离下的两倍。
+
 #### 宽度数增大时的最优常数 {#ou-native-large-even-width-design}
 
 令 $N=2m-1$，设 $\rho$ 为 $\tan\rho=\rho$ 在 $(\pi,3\pi/2)$ 中的唯一解。几何常数及最优首阶误差常数 $K_m=\mathcal B_{2m}(2^{2m}M_m)^{-1/N}$ 满足
@@ -823,3 +843,5 @@ $$
 下界用预算 $2\eta$ 的全零记录一致构造。对每个 $\varepsilon>0$ 和充分小的 $\eta$，构造给出同一个 $\tau^\eta$，对所有 $v$ 同时满足 $|F_{\tau^\eta}(\sqrt v)|\le2\eta$，并且 $d_{\rm rec}(\tau^\eta)\ge(K_m-\varepsilon)(2\eta)^{1/(2m-1)}$。取任意对称组，在原假设下使用固定误差函数 $F_{\tau^\eta}(\sqrt v)/2$，在备择下使用相反的误差函数。两函数都满足误差预算，且在所有允许幅度的回答完全一致。固定任意随机种子，查询序列与判决相同，包括重复查询和提前停止。两种错误概率之和为一，故无法同时不超过 $\beta$，得到匹配下界。
 
 中点构造使用预先选定的误差函数。上界只要求每次读数满足绝对误差预算。因此，误差允许依赖先前查询及回答时，同一极限仍成立。
+
+若用[对数距离](#ou-native-paired-log-width-distance)衡量分离，尖锐常数为 $2^{1+1/(2m-1)}K_m$。接受规则使用预算 $2\eta$ 下的固定设计对数半径。不可区分构造中的备择参数满足 $\max_i|\tau_i|=O(\eta^{1/(2m-1)})$，所以其对数距离的首阶项是 Cayley 距离首阶项的两倍。
