@@ -328,6 +328,32 @@ The second factor has second moment at most $B\mathbb E[g^2]+\mathbb E[(g'+g\pi'
 
 For a matching upper bound let $M$ be the Pauli $Z$ sample mean. At $z$ it has variance $(1-z^2)/B$ and fourth centered moment $O(B^{-2})$. Apply a smooth bounded extension of $-\operatorname{artanh}$ to $M$, equal to that function on a neighborhood of the possible $z$. Taylor's formula and the fourth-moment bound give conditional risk $1/(B(1-z^2))+O_J(B^{-3/2})$. Averaging proves both limits. The latent experiment dominates every collective experiment by state preparation and gives the lower bound on its limiting cost. Expanding $I_B^{-1}$ gives the cost comparison.
 
+### Finite interval records of the signed score {#ou-hopf-zeta-finite-score-record}
+
+Partition the score $U=-s a(v)$ into at most $m$ intervals and assign a representative score to each cell. Prepare the meridian qubit whose Pauli $Z$ mean is $-\tanh$ of that representative. Use the same map under both hypotheses. Each copy in the block carries this cell label through the same prepared direction.
+
+Under the continuous reference null, $U$ has density $f(u)=C_J\operatorname{sech}u$ on $K=[-a_1,-a_0]\cup[a_0,a_1]$, where $a_0=a(\inf J)$ and $a_1=a(\sup J)$. It vanishes elsewhere. Indeed $v=\tanh^2u$ and $|dv/du|=2|\tanh u|\operatorname{sech}^2u$. Multiply by the arcsine density $C_J/\sqrt{v(1-v)}$ and the probability $1/2$ of the sign. Write $D_m$ for the least squared error of reconstructing $U$ from a record with at most $m$ labels. For $m\ge2$ and $B_X\to\infty$, the optimal leading block cost over such interval preparations is
+$$
+ \frac{(z_{1-\alpha}+z_{1-\beta})^2}{I_J-D_m}.
+$$
+There is no upper growth restriction on $B_X$. The information loss satisfies
+$$
+ \lim_{m\to\infty}m^2D_m=\frac1{12}\left(\int_K f^{1/3}\right)^3 .
+$$
+If both $m_X\to\infty$ and $B_X\to\infty$, and $L^2 m_X/(T\log\log T)\to0$, there are interval preparations with leading constant $(z_{1-\alpha}+z_{1-\beta})^2/I_J$.
+
+For a record $Q$, the outcome score is $\mathbb E_0[U\mid Q]$ and its information is $I_J-\mathbb E_0[(U-\mathbb E_0[U\mid Q])^2]$. The minimum distortion is attained by a nearest-representative partition, since for any reconstruction list the squared loss is minimized pointwise by the nearest representative, giving intervals. One can minimize $\int_K \min_j (u-b_j)^2 f(u)\,du$ over lists in the compact interval $[-a_1,a_1]$. The continuous objective attains a minimum, and taking cell means can only lower the loss. In particular $D_m>0$ for finite $m$ because the score has a continuous law. Recording the two signs gives positive information. With one label both preparations are identical.
+
+To compare the finite and continuous record laws, use the RH-conditional counting bound $O(\log T/\log\log T)$ on the two scaled ordinate intervals. By Abel summation, every radial subinterval on either branch has finite and reference weighted probabilities differing by $O_J((T\log\log T)^{-1})$, including endpoint atoms. The same bound holds for the radial sum and its fair split under the null. Each score interval pulls back to at most one radial interval per branch, so the $N$-block record laws under either hypothesis differ by $O_J(Nm/(T\log\log T))$ in total variation. This also bounds decision error after state preparation for every copy cap. Observing the label dominates any quantum preparation of it. Even when the partition varies with $X$, the uniformly bounded reference scores have information at most $I_J-D_m$. The Gaussian likelihood argument on subsequences with convergent information gives the lower bound, using vanishing relative entropy if the information tends to zero. For a fixed optimum record, the Pauli $Z$ sample mean identifies its distinct representatives with error tending to zero by Chebyshev's inequality. Hence the conditional score given the count converges in mean square to the label score and attains the constant. [Conditional zero counting on the two branches](appendix-g-paired-reciprocity-spectral-bands.md#ou-native-finite-spectrum-reflection-moments)
+
+For the sharp coefficient, divide each component of $K$ into intervals of equal $f^{1/3}$-mass within that component, with half the cells on each side up to integer rounding. Each length is $O_J(m^{-1})$ because the density is bounded below. A midpoint reconstruction contributes squared error between the cell length cubed times the minimum and maximum densities divided by $12$. Their ratio tends uniformly to one. Equal $f^{1/3}$-mass and symmetry give the displayed upper constant. For the lower bound split any optimum nearest-representative cell that crosses the gap in $K$, giving at most $m+1$ pieces. A piece of length $\ell_j$ has distortion at least $\ell_j^3\inf_{J_j} f/12$ for any representative. The upper bound implies that the longest piece has length $O_J(m^{-2/3})$. By Hölder's inequality, the total distortion is at least
+$$
+ \frac{1}{12(m+1)^2}\left(\sum_j\ell_j(\inf_{J_j}f)^{1/3}\right)^3.
+$$
+The sum tends to $\int_Kf^{1/3}$ as the maximal length tends to zero. Thus the quantization coefficient is sharp.
+
+Finally the equal-mass cells have score error $O_J(m_X^{-1})$. The Pauli sample mean estimates the representative's $-\tanh$ with mean squared error at most $1/B_X$. Applying a bounded Lipschitz extension of $-\operatorname{artanh}$ recovers the original score to mean squared error $O_J(m_X^{-2}+B_X^{-1})$. The observed score under the reference has at most this error by conditional expectation. Since the $N$-block finite-to-reference error tends to zero for bounded $N/L^2$, the Gaussian likelihood limit attains the latent constant. This coarse preparation retains the latent statistical limit even when the copy cap would have resolved the spectrum under exact directions.
+
 ### Resolving the discrete sign support with many copies {#ou-hopf-discrete-zeta-support}
 
 Keep the fixed band, preparation and error caps above. At a scale $X$ with positive band mass, let $\mathcal M_X$ be the finite set of actual Pauli $Z$ means $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$ on the band. The reflected law has support $-\mathcal M_X$, and the radially matched null is the equal mixture of the actual law and its reflection. Put
