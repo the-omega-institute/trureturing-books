@@ -189,6 +189,7 @@
       - [两种单直角粗化与标架输运](appendix-a-two-coarsenings-clock-and-frame.md)
     - [用素数相位读取同钟回路](appendix-g-matched-clock-prime-readouts.md)
       - [同钟回路五均值读数的有限零点标定](appendix-g-finite-prime-readout-calibration.md)
+      - [静态角探测器与素数方向的损失](appendix-g-static-angle-detector-ranks.md)
     - [反射短路线的配准传输](appendix-g-reflected-route-transport.md)
     - [盲观测轴附近最优滚转的灵敏度](appendix-g-pole-roll-resolution.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
