@@ -249,6 +249,8 @@
       - [十一扇区 CM 边界、整数范数与混合下界](appendix-b-cm-eleven-sector.md)
       - [CM 比较权重：可行性与界限](appendix-b-cm-comparison-weights.md)
       - [CM 共同补全与 Gram 相容性](appendix-b-cm-gram-consistency.md)
+      - [CM 相位网络与全局环障碍](appendix-b-cm-phase-cycles.md)
+      - [CM 归一化相位余量与磁能商](appendix-b-cm-phase-reserves.md)
       - [I.4.1.1 十一扇区完整匹配块的精确端点](appendix-b-cm-endpoints.md)
   - [I.5 CM 格 Schur 证书与逆界](appendix-b-cm-schur-inverses.md)
   - [I.6 CM 多层消元与带符号 Gamma 比较](appendix-b-cm-multilevel-schur.md)
