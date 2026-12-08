@@ -45,3 +45,4 @@
 - [Appendix B Classical-to-OmegaMath Dictionary and Evidence Ledger](appendix-b.md)
 - [Appendix C Finite Trace Precision and Simple-Spectrum Certificates](appendix-c.md)
   - [Sparse Cauchy Acquisition and Cubic Simplicity Precision](appendix-c-sparse-cauchy-acquisition.md)
+  - [Actual Xi Scalar Acquisition and Finite-Window Simplicity Semidecision](appendix-c-actual-xi-acquisition.md)
