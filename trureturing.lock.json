@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "838f0a75ae45b23bb08f13a7ad364612b8696b6c",
-  "pinned_at": "2026-12-08T13:38:00Z",
+  "commit": "a717e153d852cfcf6a0d38d56b925cc3ba7f4411",
+  "pinned_at": "2026-12-08T14:28:32Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20784,6 +20784,19 @@
       "statement_id": "sha256:1e9181a8a5164d060f151be0699600090a4449c7b1a4212d00852fc68432ab3f",
       "line": 171,
       "signature": "theorem minimum_bell_weight_negativity (P : Law) (i : Fin 4) (hmax : ∀ j, P.weights j ≤ P.weights i) : let negativity (Q : Law)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingNonuniformTolerance.sharp_nonuniform_cyclic_tolerance": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingNonuniformTolerance",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingNonuniformTolerance.sharp_nonuniform_cyclic_tolerance",
+      "kind": "theorem",
+      "statement_id": "sha256:ceac7e909f2e3e3f372c4a3b5cc85351bbcc593981f1b9e1b2dd849d0c25c36e",
+      "line": 950,
+      "signature": "theorem sharp_nonuniform_cyclic_tolerance (rev : Bool) (p r q : StdSimplex ℝ (Fin 4)) (g : Fin 3 → ℝ) (hFeasible : ∃ h table, realizesCyclicRecord rev p.weights r.weights q.weights h table) : IsLeast {e : ℝ | ∃ h table, realizesCyclicRecord rev p.weights r.weights q.weights h table ∧ ∀ k, |h k - g k| ≤ e} (calibrationRadius rev p r q g)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

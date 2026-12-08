@@ -558,6 +558,10 @@ $$
 
    在三组分布都精确均匀时，还可算出误差容许到多大就无法排除共同联合表。设三项测得读数 $g$ 的每个分量都在 $[-1,1]$。对符号乘积为 $1$ 的四个三元组 $t$，计算 $1+g\cdot t$。把这四个数的最小值取负，再与零取较大者，记为 $d$。使三项记录同时相容所需的最小逐项误差是 $d/3$，且存在联合表达到这一容差。例如，测得 $(1,1,-1)$ 时，最小容差是 $2/3$，可由相容读数 $(1/3,1/3,-1/3)$ 达到。精确均匀校准下，若三项的同时误差上界都严格小于 $2/3$，该记录就排除了各设定共用一张经典联合表的假设。 [均匀循环记录的尖锐误差容差](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCycleTolerance.uniform_cycle_tolerance) · [有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2107)
 
+   对任意固定且可行的两侧边际和 XOR 分布，也能精确求出最小逐项容差。把有符号表代在观测值 $g$ 上，每个块选一格。所选四格之和乘以 16 记作 $c$，四格的已测符号三元组之和记作 $A$。对单条约束和等权合并后法向量沿坐标轴的约束对，分别计算 $-c/\|A\|_1$，其中合并时同时平均 $c$ 和 $A$。取这些数与零的最大值，便得到最小容差。零法向量无需计入。存在一张共同非负泡利表，在保持三组分布的同时以这一容差实现修正读数。 [固定任意可行分布的容差定理](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingNonuniformTolerance.sharp_nonuniform_cyclic_tolerance)
+
+   满支撑对照取 $p=(17,29,13,5)/64$、$r=(25,5,13,21)/64$、$q=(5,9,33,17)/64$，正向观测为 $(0,-1,0)$。最强单条下界为 $3/8$，约束对给出精确值 $9/16$，在修正读数 $(-1,-7,-1)/16$ 取等。 [两种循环的有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2194)
+
    这组三项均值也可由同一个固定的双量子比特信道给出。令 $A=X\otimes Y$、$B=Y\otimes Z$、$C=Z\otimes X$，把每次输入替换为 $\rho=(I+A)(I+B)/4$。因为 $AB=BA=-C$，这是秩一态。两侧输出约化态均为 $I_2/2$，局域信道层析对应均匀泡利分布，原坐标系下的四个 Bell 概率也都是 $1/4$。以两端各自的正本征态作输入并沿制备轴读出时，三项乘积均值是 $(1,1,-1)$。因此在该协议下，能以 $\langle A+B-C\rangle$ 区分两种模型。共同经典泡利表的上界是 1，该固定量子过程给出 3。若把输出换成 $v\rho+(1-v)I_4/4$，则三组校准仍均匀，共同表的相容阈值是 $v=1/3$。若两侧独立平衡地选择正负输入并用输入符号校正输出，同一信道的三项读数都为零。[固定替换信道和经典误差阈值](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingFixedReplacement.fixed_replacement_cyclic_separation) · [两种协议的有理复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2147)
 
    固定任意可由共同联合表实现的两侧边际和 XOR 分布后，还能精确限制某一符号型的概率。对选定循环的任一符号乘积为正的三元组 $t$，四个对应格恰好各交每个行、列、XOR 标签及三个二元 Klein 切割中的每个联合格一次。在四格中的每一格，取对应三个单标签概率和三个切割格概率的最小值，四个最小值之和是可达到的最大符号型概率。读数为 $h$ 时，该符号型概率等于 $(1+t\cdot h)/4$，因此上界可直接与三项读数对照。一组有理校准中，单标签概率允许上界 $1/3$，而切割约束使最大概率为零。[符号型概率的可达上界](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingPatternMass.sharp_pattern_mass) · [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2138)
