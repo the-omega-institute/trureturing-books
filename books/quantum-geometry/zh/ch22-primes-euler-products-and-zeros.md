@@ -20,6 +20,25 @@ $$
 **图 22。** 本章地图：第 I 栏，横走一步乘 $2$、竖走一步乘 $3$，每个整数是素数轴上的一个格点，青色的箭头走到 $12 = 2^2 \times 3$；第 II 栏，$1$ 到 $30$ 中只用 $2, 3, 5$ 乘得出的格子是青色，其余是品红，第一个品红格是 $7$（[@ex-prime-log-orthogonality-and-sieve]）；第 III 栏，临界带 $0 < \operatorname{Re}(s) < 1$ 中央的虚线是 $\sigma = \frac{1}{2}$，前十个灰色的零点（数值结果）都落在线上，$s = 1$ 处的叉是极点。绿色标签标出 [@conj-riemann-hypothesis] 确立的全体非平凡零点定位。
 :::
 
+**同一个临界线结论，不同的证明机制**
+
+本章的 [@conj-riemann-hypothesis] 给出经典 RH 与狄利克雷 GRH 的冻结定理。比较独立路线时，应追问**哪一个估计迫使零点定位，以及这个估计是否使用了已有 RH 证明**。检验同一份证明的不同内核增加了核验证据；压缩源码使同一论证更易阅读；两者都不自动产生新的数学机制。
+
+下表是源码与文献比较，未新增内核验证结果。「待完成」指独立证明方法的义务，不把已证 RH 重新列为猜想。
+
+| 路线 | 真正承担定位的数学步骤 | 证据与独立闭合义务 |
+| --- | --- | --- |
+| Alpöge：Stepanov／theta-lift | A「短形式」与 B「足够多形式」给出同一提升族协体积的上界，C「整形式必须长」给出下界；消去共同主项，得到单侧素数余项界，再用 Landau 判据排除零点 | 已完成的参照机制；[`grh-compact` 的固定主干源码](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean) 是这一机制的紧凑改写 |
+| Masullo：泛函分析／迹公式草稿 | 比较阿代尔函数空间上的全局迹与 $S$-局部迹，并计入完整零点贡献 | [固定形式化版本 §12.5](https://github.com/mccorvie/riemann-masullo/blob/ef8ada3cd3b5ce8002f5f2d8bcbc20cec85752d7/RiemannMasullo/Ch12_TraceGeometric/Sec5.lean) 的 `traceFormula_exteriorZeros` 仍未证明；它要求带外零点项相消，边界零点也计入带外 |
+| Weil 正性 | 从显式公式的素数幂、极点与无穷位项，直接证明完整允许测试类的二次型非负 | 经典判据；独立方法仍须建立算术侧正性，不能先由 RH 把零点侧写成平方和 |
+| Connes | 把阿代尔类空间的正则化迹与零点联系起来；临界零点作吸收谱，可能的非临界零点作共振 | 文献中的谱实现；所需全局迹比较与测试函数域仍须核对，局部公式本身不完成 RH 证明 |
+| Nyman／Burnol | 构造实际算术逼近，使整个半直线上的 $L^2$ 误差趋零，以排除零点造成的距离障碍 | 文献判据、冻结的有限距离事实与附录中的手工证书各有依据；有限 Gram 正定不提供所需趋零列 |
+| de Branges／Hermite–Biehler | 为匹配实际 $\xi$ 的具体结构函数建立再生核正性 | 文献等价式与本书手工推导不提供独立的算术正性估计；抽象正定核不能替换实际 $\xi$ 核 |
+| de Bruijn–Newman | 为实际向后热流直接证明 $H_0$ 零点全实，即 $\Lambda\le0$ | Rodgers–Tao 的文献定理给出 $\Lambda\ge0$；结合冻结 RH 得到 $\Lambda=0$，并未独立完成上界路线 |
+
+这张地图连接本章的定位定理、[§31.3 的正性与热流比较](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md)及姊妹卷 [《OMEGA MATH》第十五章的来源与重数分析](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes)。后者列出 Masullo 草稿版本、Connes（1999）、Burnol（2002）、Báez-Duarte（2003）、Conrey–Li 与 Rodgers–Tao（2020）的原始出处。上述比较不会把文献、草稿缺口或手工推导升级为冻结定理。
+
+**定位之后还有两类新问题。** 对同一个 $\zeta$ 函数，单重性还要求 $\zeta'(\rho)\ne0$；两点关联研究零点间距的二点统计，完整 GUE 纲领还涉及更高阶关联。对更大的函数族，一般 Hecke、戴德金与 Artin 的零点定位仍须分别处理，Artin 全纯性是另一问题。有限阿贝尔扩张 $K/\mathbb Q$ 的戴德金函数已由狄利克雷因子分解获得定位，不能再列为未解特例（Washington，*Introduction to Cyclotomic Fields*，第 2 版，第 4 章，[10.1007/978-1-4612-1934-7](https://doi.org/10.1007/978-1-4612-1934-7)）。其余一般性前沿保持开放；一个有限矩阵或有限零点表都不自动提供这些全局结论。
 - [22.1 算术正交基与因式分解消除无穷](ch22-s01-arithmetic-basis.md)
 - [22.2 极点留数、狄利克雷级数与欧拉乘积的形式化恒等式](ch22-s02-dirichlet-euler-identity.md)
 - [22.3 有限素数筛的“多面体截断余项”与相位共振手算](ch22-s03-finite-prime-sieves.md)
