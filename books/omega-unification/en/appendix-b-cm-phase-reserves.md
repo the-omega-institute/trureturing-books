@@ -157,29 +157,71 @@ A sufficient condition for positive definiteness is $\mu>E/2$. Equality can inde
 
 ## When does the magnetic quotient equal the loss? {#sec-ou-appb-cm-magnetic-quotient}
 
-Keep the maximizing singular vectors above. For arbitrary complex vectors $f,g$, set
+Maximizing singular vectors can have zero coordinates and omit part of the complete source. Choose positive weights on every coordinate and retain their diagonal residual potential to recover it. This standard finite-dimensional transform remains a manual argument (`ARGUED`), without additional Lean verification.
+
+Keep $P=|B|$ and the phases $z_{ij}$, but choose arbitrary real weights $p_i,q_j>0$ and any real $S$. For complex vectors $f,g$, define
 
 $$
 \begin{aligned}
-Q(f,g)&=\sum_{ij}w_{ij}|f_i-z_{ij}g_j|^2,\\
-N(f,g)&=\sum_i u_i^2|f_i|^2+\sum_jv_j^2|g_j|^2,\\
+W_{ij}&=P_{ij}p_iq_j,\\
+d_i&=Sp_i^2-\sum_jW_{ij},\qquad
+e_j=Sq_j^2-\sum_iW_{ij},\\
+N(f,g)&=\sum_i p_i^2|f_i|^2+\sum_jq_j^2|g_j|^2,\\
+F_z(f,g)&=\sum_{ij}W_{ij}|f_i-z_{ij}g_j|^2
+ +\sum_i d_i|f_i|^2+\sum_j e_j|g_j|^2,\\
 C_B&=\begin{pmatrix}0&B\\B^*&0\end{pmatrix},\qquad
-h=(u\mathbin{\cdot}f,v\mathbin{\cdot}g),\\
-Q(f,g)&=h^*(\sigma I-C_B)h,\qquad N(f,g)=\|h\|^2.
+\xi=(p\mathbin{\cdot}f,q\mathbin{\cdot}g),\\
+F_z(f,g)&=\xi^*(SI-C_B)\xi,\qquad N(f,g)=\|\xi\|^2.
 \end{aligned}
 $$
 
-The dot denotes coordinatewise multiplication. Expanding the squares, the coefficient of $|f_i|^2$ is $\sum_jP_{ij}u_iv_j=\sigma u_i^2$; the column term is analogous, and the cross term is $-2\Re\sum_{ij}w_{ij}\bar f_i z_{ij}g_j$. This proves the identity even with zero coordinates. The bipartite graph with these transport phases has vertex masses $u_i^2,v_j^2$ and weighted degrees equal to $\sigma$ times those masses.
+The dot denotes coordinatewise multiplication. Expand $|f-zg|^2=|f|^2+|g|^2-2\Re(\bar fzg)$: adding $d_i$ makes the row coefficient $Sp_i^2$, and the column coefficient follows in the same way. The cross term is exactly $-2\Re\sum_{ij}W_{ij}\bar f_i z_{ij}g_j$. This proves the identity with zero entries, isolated vertices, disconnected support and arbitrary $S$. Residuals may have either sign. Under $Pq\le Sp$ and $P^Tp\le Sq$, they are all nonnegative, so $F_z$ is magnetic edge energy plus nonnegative vertex potential. The identity always permits $p=q=\mathbf1$; taking $S$ at least the maximum absolute row and column sum then gives nonnegative residuals.
 
-If **every coordinate of this pair** $u,v$ **is strictly positive**, the substitution $(f,g)\mapsto h$ is a bijection of the entire coordinate space. The largest eigenvalue of $C_B$ is $\|B\|$: maximizing singular vectors give an eigenvector, while $2|x^*By|\le\|B\|(\|x\|^2+\|y\|^2)$ gives the upper bound. The finite-dimensional Rayleigh principle therefore gives the exact magnetic quotient
+**Attain the minimum directly.** Positive weights make $(f,g)\mapsto\xi$ onto the entire coordinate space, with inverse given by division by $p_i,q_j$. For $\xi=(x,y)$,
 
 $$
-\delta=\min_{N(f,g)>0}\frac{Q(f,g)}{N(f,g)}.
+2\Re(x^*By)\le2\|B\|\|x\|\|y\|
+\le\|B\|(\|x\|^2+\|y\|^2),
 $$
 
-Nonzero scalar rescaling makes this equivalent to minimizing on $N=1$, a compact set under strict positivity, so the minimum is attained. Restricting $f=r,g=c$ to unit phases forces $N=2$ and only recovers the upper certificate. The exact quotient also allows amplitudes to vary.
+so $F_z\ge(S-\|B\|)N$. If $B\ne0$, compactness of the unit sphere gives a unit $y$ with $\|By\|=\|B\|$; take $x=By/\|B\|$. Then $x$ is unit too, and both inequalities are equalities. Dividing by the weights produces minimizing $f,g$. If $B=0$, directly $F_z=SN$. Let $F_1$ replace every phase by one, keeping the same $P,p,q,S,d,e$. Thus
 
-**Two essential distinctions.** With zero coordinates the identity remains true but the substitution is not onto. Take $P=\operatorname{diag}(2\mathbf1_{2\times2},3)$, $B=\operatorname{diag}(2\begin{pmatrix}1&1\\1&-1\end{pmatrix},3)$ and $u=v=(1,1,0)/\sqrt2$. Then $\sigma=4$, $\|B\|=3$ and the complete loss is $1$; the quotient sees only the first block and has minimum $4-2\sqrt2>1$, with the strict inequality following from $9>8$. A simple largest singular value of the modulus cannot recover the omitted coordinates.
+$$
+\begin{aligned}
+\lambda_z&:=\min_{N(f,g)>0}\frac{F_z(f,g)}{N(f,g)}=S-\|B\|,\\
+\lambda_1&:=\min_{N(f,g)>0}\frac{F_1(f,g)}{N(f,g)}=S-\|P\|,\\
+\delta&=\lambda_z-\lambda_1\ge0.
+\end{aligned}
+$$
+
+No Perron theorem or spectral decomposition is needed. Changing weights reparametrizes the same full quadratic form; changing $S$ shifts both minima equally and leaves the loss unchanged. With nonnegative residuals the formulas also prove the Schur upper bound $S\ge\|P\|\ge\|B\|$. If exactly one side is empty, there are no edges and $F_z=F_1=SN$, so both minima equal $S$. If both sides are empty, the loss is zero but $N>0$ is an empty set: no attained minimum is asserted.
+
+A single shifted minimum is not the loss either. With $B=P=[1]$, $p=1,q=2,S=2$, one has $W=2,d=0,e=6$ and $F_z=F_1=2|f-g|^2+6|g|^2$. Both quotients attain $1$ at $f=1,g=1/2$, while the loss is zero. For this page's Gram source the full accounting is $\lambda_{\min}A=1-S+\lambda_z$, $\lambda_{\min}M(A)=1-S+\lambda_1$.
+
+Subtraction must stay outside the two minima. Indeed $F_z-F_1=\xi^*C_{P-B}\xi$, hence
+
+$$
+\min_{N>0}\frac{F_z-F_1}{N}=-\|P-B\|.
+$$
+
+The same operator bound gives the lower bound, attained by a norm-maximizing pair after reversing one side's sign. This value can be negative while the actual loss is nonnegative: the scalar $B=[-1]$, $P=[1]$ has zero loss, but this minimum is $-2$.
+
+**Recovering an omitted component.** If the maximizing singular vectors $u,v$ above are strictly positive, take $p=u,q=v,S=\sigma$. Then $d=e=0$, recovering the pure magnetic quotient $\delta=\min_{N>0}Q/N$, where $Q=\sum_{ij}w_{ij}|f_i-z_{ij}g_j|^2$. With zero coordinates the quadratic identity $Q=\xi^*(\sigma I-C_B)\xi$ still holds, but the substitution is not onto and the minimum formula can fail. Take $P=\operatorname{diag}(2\mathbf1_{2\times2},3)$, $B=\operatorname{diag}(2\begin{pmatrix}1&1\\1&-1\end{pmatrix},3)$ and $u=v=(1,1,0)/\sqrt2$. Then $\sigma=4$, $\|B\|=3$ and the complete loss is $1$; the old quotient sees only the first block, with minimum $4-2\sqrt2>1$, where the strict inequality follows from $9>8$. A simple largest singular value of the modulus cannot recover omitted coordinates.
+
+Instead take full positive weights $p=q=(1,1,1)$ and $S=4$. Both residual vectors are $(0,0,1)$. At $f=g=(0,0,1)$ the edge energy is zero, the potential is $2$ and $N=2$, so $\lambda_z=1$; also $\lambda_1=0$, giving exactly the complete loss $1$. Dropping the potential makes the pure edge quotient zero on the third component and falsely returns $\|B\|=4$. Replacing zero weights by positive ones without adding residuals does not repair the old quotient.
+
+**One balanced maximal component suffices for norm equality.** Regard $P_{ij}>0$ as edges of the bipartite support graph and decompose $P,B$ by connected components. Write $\tau_c=\|P_c\|$, $\nu_c=\|B_c\|$, both zero for an isolated vertex. A direct sum's norm is the maximum block norm, so when the total dimension is nonzero,
+
+$$
+\sigma=\max_c\tau_c,\qquad
+\delta=\min_c\bigl[(\sigma-\tau_c)+(\tau_c-\nu_c)\bigr].
+$$
+
+On a connected component with an edge, the preceding construction gives nonnegative maximizing singular vectors $p,q$ satisfying $P_cq=\tau_cp$, $P_c^Tp=\tau_cq$. A zero coordinate forces all neighbors to vanish; propagation through the connected graph contradicts unit norm, so the vectors are strictly positive. Set $S=\tau_c$, making the residuals zero. If $\nu_c=\tau_c$, an attained minimizing edge energy is zero, so $f_i=z_{ij}g_j$ on every edge. Connectivity makes all vertex amplitudes equal and nonzero. Dividing by that amplitude gives unit phases $r_i,c_j$ with $z_{ij}=r_i\bar c_j$. Conversely $B_c=\operatorname{diag}(r)P_c\operatorname{diag}(\bar c)$ preserves the norm by unitary invariance. Such phases exist exactly when every oriented support-cycle phase product is one: propagate along a spanning tree, then each remaining edge is consistent exactly when its cycle product is one.
+
+Every summand in the component formula is nonnegative. For $P\ne0$, therefore, $\|B\|=\|P\|$ holds exactly when there **exists** a balanced component with $\tau_c=\sigma$; all maximal components need not be balanced. For example, $P=\operatorname{diag}(\mathbf1_{2\times2},2)$, $B=\operatorname{diag}(\begin{pmatrix}1&1\\1&-1\end{pmatrix},2)$ both have norm $2$: the tied maximal scalar component is balanced, but the four-cycle is not. Conversely the preceding norm-$4$ versus norm-$3$ example shows that a balanced subdominant component is insufficient. For $P=0$, norm equality is immediate.
+
+**Phase-only minimization remains an upper bound.** For positive unit maximizing singular vectors set $p=u,q=v,S=\sigma$, then restrict $f=r,g=c$ to unit phases. This forces $N=2$ and only recovers the $E/2$ upper bound; the exact quotient also allows amplitudes to vary.
 
 Even when every weight is strictly positive, phase-only optimization need not be exact. Take $B=\begin{pmatrix}1&1&1\\1&1&-1\end{pmatrix}$, so $P=\mathbf1_{2\times3}$, $\sigma=\sqrt6$, $\|B\|=2$, $u=(1,1)/\sqrt2$, $v=(1,1,1)/\sqrt3$. For fixed relative row phase $\alpha$, optimizing each column phase gives maximum real overlap $(2|1+e^{i\alpha}|+|1-e^{i\alpha}|)/\sqrt6=(4|\cos(\alpha/2)|+2|\sin(\alpha/2)|)/\sqrt6$. Cauchy–Schwarz gives its attained maximum $\sqrt{10/3}<2$, hence $E_*/2=\sqrt6-\sqrt{10/3}>\sqrt6-2=\delta$. This modulus is entrywise positive and its support connected.
 
