@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "85857ce8e90e3141aac4f78b7af74303c9209a1c",
-  "pinned_at": "2026-12-08T07:32:07Z",
+  "commit": "67263273917d8d62438c3b83af2990d98e632a08",
+  "pinned_at": "2026-12-08T08:09:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -29145,6 +29145,19 @@
       "statement_id": "sha256:73f033cf50a0a9310ec4d52c3d82632dab1c9cf1dd079f348043d33852a08008",
       "line": 31,
       "signature": "abbrev quarterRoot (A : H →L[ℂ] H)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/RadiationTraceRoot.radiation_trace_root": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/RadiationTraceRoot",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.RadiationTraceRoot.radiation_trace_root",
+      "kind": "theorem",
+      "statement_id": "sha256:c2203b81f86461f4819167b7c500bcd7934bac93697041177548e339ced218cf",
+      "line": 104,
+      "signature": "public theorem radiation_trace_root : let readout",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

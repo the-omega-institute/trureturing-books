@@ -411,7 +411,7 @@ $$
 
 原始等时密度的迹动量项可直接从静止辐射材料的正密度根展开。纯迹动量的二次贡献为 $|\nabla P|_{\gamma_0}^2/(12hm_0)-hP^2/(4m_0)$，其中 $P$ 是适配的迹动量，$m_0$ 是背景材料能量密度。用方差 $\langle k\rangle^{-2s_0}$、$s_0>6$ 的独立迹高斯检验常权重时，双迹真空分量的范数平方按 $R^{4s_0+7}$ 增长。 [Lean 验证的辐射密度根二阶系数](lean:D5/S3/Quantum/Analysis/NullConeGravity/RadiationTraceRoot.radiation_trace_root) [原始密度的双迹真空检验](https://github.com/the-omega-institute/trureturing-experiments/pull/2103)
 
-完整二次密度在同一个联合准自由态中仍可检验。将正压强平方与正的密度根 Hessian 项一起保留，若迹坐标的傅里叶剖面带三阶权重几乎必然绝对可和，且其余适配正则场在每个频率块的方差和为 $O(\langle k\rangle^{21/2})$，则常权重下中心化的真空向量范数平方除以 $R^{31}$ 仍趋于无穷。这个界允许迹场与其他场相关。完整非线性密度的共同算符表示仍是开放问题。 [联合准自由态中的完整二次行](https://github.com/the-omega-institute/trureturing-experiments/pull/2117)
+在同一对齐辐射切片上，可直接在中心化正则联合准自由态中检验完整二次密度。保留压强根给出的线性化空间动量密度正平方项，以及密度根的正二阶导数项。若迹坐标的傅里叶系数几乎必然在三阶权重下绝对可和，且其余适配正则场在每个频率块的方差和为 $O(\langle k\rangle^{21/2})$，则常权重下中心化的真空向量范数平方除以 $R^{31}$ 仍趋于无穷。这个界允许迹场与其他场相关，也允许不同频率块之间有相关。完整非线性密度的共同算符表示仍是开放问题。 [联合准自由态中的完整二次行](https://github.com/the-omega-institute/trureturing-experiments/pull/2117)
 
 回到固定曲几何中的有限质量位置参照。限制制备能量可恢复类空对易。在固定曲几何的自由旋度模型中，取有正类空分离余量的光滑窗口，并令 $L_M$ 和 $E_M$ 分别约束归一化两态的平均场占据数与期望参照动能。要让每对这样的窗口都在此态类上均匀恢复类空对易，充要的极限条件为 $L_M/M\to0$ 及 $\min\{L_M,E_M/M\}\to0$。在线性占据数预算下，反向动量对即使保持参照动能为零，也能放大有限质量的矩阵元。若沿同一子序列，动能预算至少按质量线性增长且占据数预算有正下界，高动量单量子分量对应的类时参照漂移可使两窗落到声学传播关系上。 [有界动能的 $1/M$ 估计](https://github.com/the-omega-institute/trureturing-experiments/tree/682c2e89c16dab51dd14fb9dcfc6bb2504db970d/experiments/quantum-geometry/reference-energy) [占据数与动能的联合阈值](https://github.com/the-omega-institute/trureturing-experiments/tree/5663fc4721d85c138fb31d149d2da6286a5d3481/experiments/quantum-geometry/reference-occupation)
 
