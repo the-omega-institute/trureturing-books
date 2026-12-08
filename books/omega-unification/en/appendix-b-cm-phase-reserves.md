@@ -424,6 +424,131 @@ The algorithm does not need $g$ as input. When $\delta\le h$, one has $\|L\|\le\
 
 Compute $B^*B$ once, then form $L^TL$ and perform both eliminations at each stage. After the initial $\ell$ bisections, each new stage needs only one further cap bisection. Through $k_*$ the dense arithmetic count is $O((k_*+\ell+1)(mn^2+n^3))$, plus $O(mn(k_*+1))$ integer-square-root calls. These are operation counts, not measured times. Reduced rational or fraction-free arithmetic also has polynomial bit cost in the input encoding and $k_*+\ell$: clearing at most $n^2$ denominators adds at most their total bit length, and each Schur entry is a bordered minor divided by a principal determinant. The same Leibniz bounds control both integers and the output witness; the Hermitian elimination uses the corresponding Gaussian-integer minors. Integer gcd and square root have polynomial bit cost. This does not bound an unreduced expression tree, the margin precision by source length alone, or native-source acquisition. The integer height bound replaces a search for an unknown maximizing vector; it does not remove the cap-format obstruction below.
 
+**Decide equality as well: an input-derived separation precision.** The successive strict certificates above do not themselves decide equality. For a complete Gaussian-rational source, an algebraic-integer conjugate bound supplies sufficient precision; two rational norm intervals then decide $\delta<h$, $\delta=h$ or $\delta>h$. This remains a complete manual argument (`ARGUED`), without Lean verification.
+
+Choose a positive integer $d$ clearing all real and imaginary entry denominators of $B$ and the denominator of the target $h$. Define
+
+$$
+\begin{aligned}
+C&=dB,&H&=dh\in\mathbb Z_{\ge0},&A&=|C|,\\
+s&=\min(m,n),&N&=mn,&
+R&=\max\left(1,\sum_{ij}(|\Re C_{ij}|+|\Im C_{ij}|)\right),\\
+T&=2R+H,&D&=4s^2\,2^{b_0},&\mathrm{sep}&=T^{-(D-1)}.
+\end{aligned}
+$$
+
+Here $q_{ij}=|C_{ij}|^2$, and $r$ counts the distinct nonzero nonsquare integers among them. Form the bipartite support graph $G$ with separate row and column vertices and one edge per nonzero entry, retaining isolated vertices. Choose any spanning forest. Each omitted edge gives a fundamental cycle $Z_j$; their number is $\beta=|E(G)|-m-n+c(G)$, where $c(G)$ counts connected components. For each nonzero edge put $q_e=|C_e|^2>0$, and define
+
+$$
+Q_j=\prod_{e\in Z_j}q_e,\qquad
+t=\#\{Q_j:Q_j\text{ nonsquare}\},\qquad b_0=\min(r,t)\le\beta.
+$$
+
+The set count removes duplicate integers. Integer square root, deduplication and forest paths compute these quantities without prime factorization or an assumption of independent square classes. Any spanning forest gives a valid bound; an optimal forest is not required. Then
+
+$$
+\delta\ne h\quad\Longrightarrow\quad
+ |\delta-h|\ge\mathrm{sep}/d.
+$$
+
+**Why only cycle radicals are needed.** Put $K=\mathbb Q(\sqrt{q_e}:e\in E(G))$ and $F=\mathbb Q(\sqrt{Q_j}:1\le j\le\beta)$, taking positive roots in the original real embedding. Removing squares and duplicate integers gives $[K:\mathbb Q]\le2^r$ and $[F:\mathbb Q]\le2^t$. Since $\sqrt{Q_j}=\prod_{e\in Z_j}\sqrt{q_e}$, we have $F\subseteq K$ and therefore $[F:\mathbb Q]\le2^{b_0}$.
+
+An edge set $S$ with even degree at every vertex is a symmetric difference of fundamental cycles. Specifically, select the cycles whose omitted edge belongs to $S$. Their symmetric difference with $S$ has only forest edges and still has even degrees. A nonempty finite forest has a leaf, a contradiction, so this difference is empty. If $k_e$ counts occurrences of edge $e$ in the selected cycles, then
+
+$$
+\prod_{j\text{ selected}}\sqrt{Q_j}
+ =\left(\prod_{e\in S}\sqrt{q_e}\right)
+   \prod_e q_e^{\lfloor k_e/2\rfloor}.
+$$
+
+The last integer factor is nonzero, proving $\prod_{e\in S}\sqrt{q_e}\in F$. This proves field membership; division here does not establish integrality.
+
+Transpose $A$ if necessary so that it has $s$ columns. In the smaller Gram's characteristic polynomial $\chi_A(X)=\det(XI-A^TA)$, the coefficient of $X^{s-k}$ is $(-1)^k$ times the sum of its principal minors of size $k$. For a principal column set $J$, expand first by permutations $\pi$, then expand each Gram entry. Apart from its permutation sign, each resulting monomial is
+
+$$
+\prod_{j\in J}A_{f(j),j}A_{f(j),\pi(j)},
+\qquad f:J\longrightarrow\{\text{rows}\}.
+$$
+
+Each column occurs twice, and row $i$ occurs $2|f^{-1}(i)|$ times; row choices need not be distinct. Monomials containing a zero entry vanish. In every other term, collect even edge-root powers into integer powers. The edges of odd exponent have even incidence at every vertex, placing the displayed monomial in $F$. The empty principal minor is $1$. Thus every characteristic coefficient lies in $F$, without cancellation between different monomials. Independently, each entry of $A$ satisfies the monic integer equation $X^2-q_{ij}=0$, with $q_{ij}=0$ at zero entries. Determinants and finite sums preserve integrality, so these coefficients lie in the ring of integers of $F$.
+
+Substituting $X^2$ gives $\chi_A(X^2)$, a monic degree-$2s$ polynomial with root $\sigma_C:=\|A\|$ and coefficients in the ring of integers of $F$. Hence $\sigma_C$ is an algebraic integer and $[F(\sigma_C):F]\le2s$. The smaller Hermitian Gram of $C$ has Gaussian-integer characteristic coefficients. Conjugation sends this matrix to its transpose, preserving the characteristic polynomial, so the coefficients are also real and hence lie in $\mathbb Z$. Substitution of $X^2$ likewise gives a monic integer degree-$2s$ polynomial with root $\nu_C:=\|C\|$. Transitivity of integrality and the tower-degree formula give
+
+$$
+E=F(\sigma_C,\nu_C),\qquad [E:\mathbb Q]\le D,
+\qquad \alpha=\sigma_C-\nu_C-H=d(\delta-h)
+$$
+
+with $\alpha$ an algebraic integer. The field $E$ need not contain all entries of $A$. For any embedding $\tau:E\to\mathbb C$, extend its restriction on $F$ to $\widetilde\tau:K\to\mathbb C$; finite algebraic extensions in characteristic zero allow this extension. Each edge root goes to a real signed value, so $\widetilde\tau(A)$ is real and its Gram is positive semidefinite. Since the characteristic coefficients lie in $F$, the number $\tau(\sigma_C)^2$ is an eigenvalue of this Gram. Its Frobenius bound $\|\widetilde\tau(A)\|_F=\|A\|_F\le R$ gives $|\tau(\sigma_C)|\le R$. This requires neither preservation of entrywise nonnegativity nor a map from the largest singular value to the largest singular value. All roots of the integer polynomial used for $\nu_C$ are signed singular values of $C$, so $|\tau(\nu_C)|\le R$ too. Thus $|\tau(\alpha)|\le T$. If $\alpha\ne0$, its field norm is a nonzero rational integer. Isolating the factor at the original real embedding gives
+
+$$
+1\le|\operatorname{Norm}_{E/\mathbb Q}(\alpha)|
+ \le|\alpha|T^{[E:\mathbb Q]-1}
+ \le|\alpha|T^{D-1}.
+$$
+
+This proves the separation bound, including zero matrices, repeated singular values and singular Grams. Embeddings are counted with their actual multiplicities; no normal-extension assumption is needed.
+
+Now acquire a deciding interval using rational arithmetic throughout. Take
+
+$$
+k=\left\lceil\log_2(2(N+2))\right\rceil
+ +(D-1)\left\lceil\log_2T\right\rceil,
+\qquad \varepsilon=2^{-k}\le\frac{\mathrm{sep}}{2(N+2)}.
+$$
+
+For an integer $u\ge2$, $\lceil\log_2u\rceil$ is the binary bit length of $u-1$, so this is not a floating-point stopping rule. Take the complete nonnegative rational lower matrix $L_{ij}=\varepsilon\lfloor|C_{ij}|/\varepsilon\rfloor$, checking its entry bounds by integer square root; here $L$ applies to the scaled source $C$. With $\lambda=\|L\|$, entrywise norm domination and the Frobenius bound give
+
+$$
+\lambda\le\sigma_C\le\lambda+N\varepsilon.
+$$
+
+Run the preceding strict positive-definite Gram bisection separately on $C$ and $L$, starting at $0$ and a power of two greater than $R$, until the width is $\varepsilon$. A zero or negative pivot rejects the midpoint as an upper endpoint. The resulting rational caps satisfy
+
+$$
+\nu_C<c_C\le\nu_C+\varepsilon,\qquad
+\lambda<c_L\le\lambda+\varepsilon.
+$$
+
+Consequently
+
+$$
+\begin{aligned}
+a&=c_L-c_C-H-\varepsilon\le\alpha,\\
+\alpha&\le b=c_L-c_C-H+(N+1)\varepsilon,\\
+b-a&=(N+2)\varepsilon\le\mathrm{sep}/2.
+\end{aligned}
+$$
+
+If $a>0$, return $\delta>h$; if $b<0$, return $\delta<h$. Otherwise $a\le0\le b$, so $|\alpha|\le\mathrm{sep}/2<\mathrm{sep}$; separation forces $\alpha=0$, and the answer is $\delta=h$. Equality follows from the proved separation precision, not merely from an interval containing zero.
+
+The above-target outcome still supplies the original positive certificate. In that case $\alpha\ge\mathrm{sep}$, hence $\lambda-(c_C+H)\ge\alpha-(N+1)\varepsilon>\mathrm{sep}/2$. Symmetric elimination of $(c_C+H)^2I-L^TL$ supplies a nonnegative integer direction. Divide $c_C,L$ by $d$ and the complete upper factor's diagonal entries by $d^2$ to obtain a certificate for $B,h$. The scaled entries need not remain on the original dyadic grid, so this does not alter the sharp bounds for the specified grid format below. Equality and below-target outcomes use the separator and the full interval; the earlier strict positive checker cannot be relabeled an equality checker.
+
+For example, $B=\begin{pmatrix}3&4\\4&-3\end{pmatrix}$ has $B^*B=25I$, while $|B|$ has eigenvalues $7,-1$, so $\delta=2$. At $h=2$, the formulas give $d=1$, $R=14$, $T=30$, $r=0$, $D=16$, $k=79$; the deciding interval proves equality by separation. A coarse positive semidefinite comparison is insufficient: for the same source take $h=3/2$, $L=|B|$ and the valid cap $c=6$. Then $(c+h)^2I-L^TL=\begin{pmatrix}125/4&-24\\-24&125/4\end{pmatrix}\succ0$, although the actual loss still has $\delta>h$. The denominator factor is essential too: divide this source by $d$ and take $h=0$, $d=4\cdot28^{15}$. The scaled integral matrix still gives $R=14$, $T=28$, $D=16$, but $\delta=2/d<28^{-15}$.
+
+**Cycle rank controls precision; the coefficient field need not contain singular values.** A support forest admits a direct branch: start at one vertex in each component and choose unit vertex phases recursively along tree edges so that $C=D_{\mathrm{row}}AD_{\mathrm{column}}$, with diagonal unitaries on both sides. Without cycles there is no phase consistency obstruction, so $\delta=0$; return equality for $h=0$ and below target for $h>0$. Singular values can still be irrational. For example,
+
+$$
+C=\begin{pmatrix}1+i&2+i\\0&3+2i\end{pmatrix},\qquad
+A^TA=\begin{pmatrix}2&\sqrt{10}\\\sqrt{10}&18\end{pmatrix},\qquad
+\chi_A(X)=X^2-20X+26.
+$$
+
+Here $F=\mathbb Q$, but $\sigma_C^2=10+\sqrt{74}$ and $\sigma_C$ satisfies $X^4-20X^2+26=0$. Thus membership of the characteristic coefficients in $F$ does not justify removing the two degree-$2s$ adjoining factors.
+
+A single-cycle example with strict loss is
+
+$$
+C=\begin{pmatrix}1+i&1+2i\\2+3i&1+4i\end{pmatrix},\qquad h=0,
+\qquad(q_e)=(2,5,13,17),\qquad Q_1=2210.
+$$
+
+Both Grams have trace $37$, while their determinants are $\det(C^*C)=5$ and $\det(A^TA)=99-2\sqrt{2210}<5$, using $2210>47^2$. At fixed trace, a smaller determinant of a two-dimensional Gram gives a larger top eigenvalue, so $\delta(C)>0$. Here $R=15$, $T=30$, $r=4$, $t=\beta=b_0=1$, $D=32$ and $k=159$; counting individual edge radicals instead gives $D=256$ and $k=1279$. These are proved conservative precision horizons, not minimal required precision or a native runtime measurement.
+
+The cycle coefficient field can have exponential degree. For any $\beta\ge1$, choose distinct primes $p_j\equiv1\pmod4$ and Gaussian integers $z_j$ with $|z_j|^2=p_j$, and take the direct sum of blocks $\begin{pmatrix}1&1\\1&z_j\end{pmatrix}$. Each block contributes one support cycle and the polynomial $X^2-(p_j+3)X+p_j+1-2\sqrt{p_j}$. In the product polynomial, the coefficient of $X^{2\beta-2}$ is an integer minus $2\sum_j\sqrt{p_j}$. Prime valuations show that the distinct prime square classes are independent, giving all $2^\beta$ independent sign automorphisms; taking the difference under a single-root sign switch also proves linear independence of these roots. Hence that coefficient has $2^\beta$ distinct conjugates, and the full coefficient field has degree exactly $2^\beta$. This establishes sharpness only for the coefficient-field degree, not an exponential lower bound on top singular-value degree or decision complexity; a direct sum's top norm can come from just one block.
+
+All interval computations are rational and need not construct the number field used in the proof. Clearing denominators preserves a polynomial bit-length bound in the full input $(B,h)$. Constructing the forest and all cycle products also costs polynomial time: each product has at most the sum of the input edge bit lengths. Now $k=O(2^{b_0}s^2\log T+\log(N+2))$. The two complete Grams, $O(\log R+k)$ positive-definiteness tests and integer square roots have polynomial bit cost in the input length and $k$ under reduced or fraction-free exact arithmetic; the preceding minor bounds control determinant bit lengths. Thus at fixed $r$ or fixed support cycle rank $\beta$, the trichotomy has polynomial bit cost in the full input, even when the latter allows unboundedly many edge radicals. In general this gives only an exponential precision upper bound, with no claim of general polynomial complexity, an exponential lower bound or practical speed. Target denominators, every source coordinate and all-conjugate bounds remain essential. This decision still acquires neither native entries, continuous tails nor the upper loss reserve needed for positive definiteness.
+
 **Sharp precision for the dyadic cap format.** For integers $q\ge0$, put $t=2^{-q}$, $z=(1-t^2+2it)/(1+t^2)$ and $B=\begin{pmatrix}1&1\\1&z\end{pmatrix}$. Then $P$ is the all-ones matrix and $\sigma=2$. Writing $r=\sqrt{1+t^2}$, the Gram eigenvalues are $2\pm2/r$, hence
 
 $$
