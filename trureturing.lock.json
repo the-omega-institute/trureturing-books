@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a717e153d852cfcf6a0d38d56b925cc3ba7f4411",
-  "pinned_at": "2026-12-08T14:03:26Z",
+  "commit": "ad7c255e3a9b330e859c4deb8802ecb6bec4c338",
+  "pinned_at": "2026-12-08T14:46:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -29561,6 +29561,19 @@
       "statement_id": "sha256:777b88477c2c15a94a6668bc76b8c50ea68a46f6bfde700d8f4e7c9b7fb5faee",
       "line": 181,
       "signature": "theorem wick_budget : let law : Finset ℕ → (ℕ → ℝ) → Covariance → Covariance → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/WickTreeRouting.wick_tree_routing": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/WickTreeRouting",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.WickTreeRouting.wick_tree_routing",
+      "kind": "theorem",
+      "statement_id": "sha256:180583b0c063a8542c8d390ea3677183c4324af732f04ae7c6085cf69ec9744c",
+      "line": 275,
+      "signature": "public theorem wick_tree_routing : let capacity : ℕ → ℕ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
