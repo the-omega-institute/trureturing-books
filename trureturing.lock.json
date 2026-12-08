@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "60276949713f7d3308a8cece95a2c8483e382dfa",
-  "pinned_at": "2026-12-08T09:18:03Z",
+  "pinned_at": "2026-12-08T09:52:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -29275,6 +29275,32 @@
       "statement_id": "sha256:73f033cf50a0a9310ec4d52c3d82632dab1c9cf1dd079f348043d33852a08008",
       "line": 31,
       "signature": "abbrev quarterRoot (A : H →L[ℂ] H)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/RadiationPressureBranch.radiation_pressure_branch": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/RadiationPressureBranch",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.RadiationPressureBranch.radiation_pressure_branch",
+      "kind": "theorem",
+      "statement_id": "sha256:095bd393f474a774b25c6e103f6bbb92ae6ecc72551192f64521dd2de5d75e9f",
+      "line": 132,
+      "signature": "public theorem radiation_pressure_branch : let readout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/RadiationTraceRoot.radiation_trace_root": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/RadiationTraceRoot",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.RadiationTraceRoot.radiation_trace_root",
+      "kind": "theorem",
+      "statement_id": "sha256:c2203b81f86461f4819167b7c500bcd7934bac93697041177548e339ced218cf",
+      "line": 104,
+      "signature": "public theorem radiation_trace_root : let readout",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
