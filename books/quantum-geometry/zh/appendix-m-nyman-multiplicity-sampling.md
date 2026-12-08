@@ -140,8 +140,6 @@ $$
 固定 $r=x/y$，把代价写成一个分子除以 $(1-r)y^3$。分子随实际外深度 $ty$ 变化，分成锚点项、内侧读数项和外侧读数项。把锚点容差置零，已有的径向比较控制后两项。对锚点项的根式差作有理化。只要两次比较的外深度都至多为 $1/2$，两个倒数根式和之差便有与 $1-r$ 成正比的一致上界。这个上界控制了锚点项的下降，因此保留整个代价的不等式。完整证明由 Lean 内核检查。
 :::
 
-区间 $0<t\le1/2$ 是统一的充分范围。
-
 ::: {.theorem #thm-app-m-nyman-weighted-outer-transition title="最优设计的唯一性与外深度转折" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition"}
 在同一三点反演问题中，设 $\alpha,\gamma\ge0$ 且 $\beta>0$。对每个 $0<t\le1$，代价在 $0<x<y\le1$ 上有唯一的最优设计。记 $v_*$ 为尺度 $1$ 的最优设计的实际外深度。则尺度 $t$ 的最优设计的实际外深度满足
 $$

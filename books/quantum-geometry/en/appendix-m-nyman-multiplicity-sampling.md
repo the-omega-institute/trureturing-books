@@ -140,8 +140,6 @@ Use the same deterministic error model for linear inversion of three readings, w
 Fix $r=x/y$ and write the cost as a numerator divided by $(1-r)y^3$. The numerator depends on the physical outer depth $ty$ and separates into the anchor, inner-reading and outer-reading terms. The earlier radial comparison with zero anchor tolerance controls the last two terms. Rationalizing the square root differences in the anchor term gives a uniform bound proportional to $1-r$ on the difference between the reciprocal root sums, provided both outer depths are at most $1/2$. This gives the required decrease of the anchor term and preserves the strict comparison for the whole objective. The full proof is checked by the Lean kernel.
 :::
 
-The interval $0<t\le1/2$ is a uniform sufficient range.
-
 ::: {.theorem #thm-app-m-nyman-weighted-outer-transition title="Uniqueness and the outer-depth transition" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition"}
 In the same three-reading inversion problem, assume $\alpha,\gamma\ge0$ and $\beta>0$. For each $0<t\le1$, the cost has a unique minimizer over $0<x<y\le1$. Let $v_*$ be the actual outer depth at the scale-one optimum. Then the actual outer depth at scale $t$ satisfies
 $$
