@@ -363,3 +363,69 @@ $$
 固定充分小的 $\theta_0>0$ 及 $\varphi_0=0$。第二只钟的损失对 $\theta$ 的导数为 $-2D'(\beta^2\cos^2\theta_0)\beta^2\sin(2\theta_0)$，非零，对 $\varphi$ 的导数为零。第一只钟的损失对 $\varphi$ 的导数保持非零。因此两种总固有时损失关于绕行双角的雅可比可逆。把绕行接在四段右旋坐标图之后，用隐函数定理调整双角，使两种固有时都等于 $t=0$ 时的固定恒等参照。两个排程都是八段，采用同一圆速与固定坐标时长，带符号端点分别为 $e^{ti}$ 和 $1$。绕行保持右旋端点，同时提供两个计时调节自由度。此构造要求实际 S 弧端口提供这些转轴连续可调的右旋驱动。
 
 [右旋坐标图复算](https://github.com/the-omega-institute/trureturing-experiments/blob/465c84d6b046931a0867c8b31a764f290e91a275/experiments/ch39-omega-research/replay/native-continuous-right-guard-chart-replay.py) · [双钟绕行复算](https://github.com/the-omega-institute/trureturing-experiments/blob/465c84d6b046931a0867c8b31a764f290e91a275/experiments/ch39-omega-research/replay/native-right-dual-clock-trim-replay.py)
+
+### 回到实际原生标架后施加纯化相位
+
+在规范初始提升 $1$ 处，连续左输运 $q(s)$ 将原生左卦 $n$ 送到 $\operatorname{Ad}_{q(s)}n$。若它仍是实际卦 $m$，便有 $N(s)\cdot m=i\cdot n\in\{1,-1\}$，其中 $N(s)=q(s)i\bar q(s)$。在实际 S 弧上令 $u=\cos^2 s$。按固定坐标约定，带符号 Hopf 分量的大小为 $(2u,2\sqrt{u(1-u)},1-u)/(1+u)$。将符号吸收到卦中，得到必要方程
+
+$$
+(2e_1-e_3-c)u+(e_3-c)+2e_2\sqrt{u(1-u)}=0,
+\qquad e_1,e_2,e_3,c\in\{1,-1\}.
+$$
+
+平方并回查原式符号，仅有 $u\in\{0,1/5,1/2,1\}$。对固定纤维历史，它们是候选站点。在满足点积等式的站点，适当的标记纤维相位将原卦旋到选定目标。若两个不平行的左卦都需保持实际字母，则约束更强。24 个正定向带符号坐标置换在点积为 $1$ 或 $-1$ 的有序立方体顶点对上分别传递。固定两个不平行向量的旋转为恒等，故左输运须将标记轴送到坐标轴。在该 S 弧上，两卦构造只剩接缝及端点。
+
+在同寄存器上拼接时，取带符号终点相同的前向 S 弧和外弧。设两路均按左输运约定作用于原生载体，纯化寄存器在此期间保持空闲。两路对原辅助态的末端算子相同。随后在两条臂上应用同一固定 S 路径的实际逆程。这恢复比较开始时的已配准提升及精确纯化辅助态，并给两臂增加同一段钟历史。
+
+随后使用固定长度的纯化相位控制，重复实际门 $g=2$ 及其逆门。两条臂采用相同的载体字，一臂以相干纯化控制编译标量相位，另一臂使用恒等更新。各原生槽内的两道半重叠门均成立，已配准钟相同，末态共用射线并取得所编相位。相位可由带标记的几何积分和保留的谱标签编程。在所述补偿前向路径上，几何电荷贡献 $-n\pi/2$。原生部分从真实回返的标架开始，比较逆程使用各实际逆操作。此拼接的物理条件为连续左输运、保留相干控制及可独立寻址的纯化寄存器。
+
+### 前向双钟障碍与终值匹配
+
+令单位 S 弧与外半圆采用共同固定平面速率。对归一化 Berger 读数，令 $C=\sin^2s/(1+\cos^2s)$、$B=1-C^2$、$H=(1+C)^2/4$，以 $\sigma$ 表示两侧符号。S 臂的两读数为 $H+k^2w_S^2$ 和 $H+w_S^2+(k^2-1)(Cw_S+\sigma B/2)^2$，其中 $k=b/a$。外弧的 Hopf 轴在赤道上以单位基速运行。它的空间四元数角速度为 $N\times N'/2+w_O N$，故喉部竖直速率的绝对值为 $1/2$。外弧两读数为 $1/4+k^2w_O^2$ 和 $1/4+w_O^2+(k^2-1)/4$。
+
+在 $k\ne1$ 时，逐点匹配双钟历史给出
+
+$$
+(Cw_S+\sigma B/2)^2=\tfrac14-(H-\tfrac14)/k^2.
+$$
+
+若 $k^2<3$，右侧在接缝处为负。若 $k^2>3$，右侧处处为正。有界端点率固定两侧相反的开方符号，使接缝两侧极限不相容。故非各向同性情况下，只有 $k^2=3$ 允许有界连续匹配。此时 $w_S$ 的两个端点极限为 $-\sigma/6$，关于接缝反对称且积分为零。
+
+令 $A=\sqrt{(1-H)/3}$。在 $0<C<1$ 时，不等式 $(1-C)A<B/2<(1+C)A$ 给出 $|w_S|<A$ 和 $|w_O|<1/2$。两端各长 $\pi/6$ 的区间上有 $C\le1/7$，且 $(1/2-C/4)^2\le A^2\le (B/2)^2$，因此 $|w_S|\le1/4$、$|w_O|\le3/10$。从而 $|\int w_O|\le13\pi/30$。水平提升的带符号终点相差 $\pi/2$，所以即使放开端点静止，两条前向路径的带符号终点角差仍至少为 $\pi/15$。
+
+若允许转轴连续调节，终值可匹配。从带符号终点相同的已知单钟前向对出发，在两臂执行同一实际逆程。回到共同标架后，固定速率闭合绕行的双钟损失像包含基准值的一个开邻域。将剩余有限钟差除以充分大的整数，在一臂每次绕行实现该小损失差，另一臂重复基准绕行。每次绕行恢复同一已配准态和辅助态。两臂的坐标时长与两只 Berger 钟的总固有时相同，随后可在回返标架上运行实际原生纯化相位字。
+
+### 独立平面计时下的逐点双钟匹配
+
+取 $k^2=3$，允许 S 弧和外弧的瞬时平面速率独立变化，并要求坐标总时长相同。记 S 弧纤维率为 $w$，令 $Q=Cw+\sigma B/2$、$r=H+3Q^2$、$K=w^2+H/4-Q^2/4$。令外弧弧长对 S 弧弧长的导数为 $\sqrt r$，外弧纤维率为 $-\sqrt{K/r}$。此时外弧两只钟的平方速率乘以 $r$ 后恰等于 S 弧的对应读数。$K$ 对 $w$ 的最小值非负，因为 $H(4-C^2)-B^2=(1+C)^2 C(2-5C/4)$。在端点 $K=w^2$ 且 $r=1$，故 $w=0$ 也给出外弧纤维静止。两条实际路径走完且补偿带符号水平端点差，恰需
+
+$$
+\int_0^\pi\sqrt r\,ds=\pi,\qquad
+\int_0^\pi(w+\sqrt K)\,ds=\pi/2.
+$$
+
+从前一节的有界共同速率轮廓出发。它满足 $r=1$，第二个积分至多为 $13\pi/30$。在充分短的两端区间将它截断为端点静止。用内区间的非负凸起 $b$ 微调第一个积分。当支集位于 $Q>0$ 的前半段时，导数 $\int 3 C Q b/\sqrt r$ 为正。再在与 $b$ 不交的首端长度 $\ell$ 区间内加面积 $A\in[0,\pi]$ 的非负凸起。由于该处 $C=O(\ell^2)$，它对第一个积分的改变量一致为 $O(\ell^2)$。若峰值为 $O(\ell^{-1})$，对 $r$ 的逐点改变量为 $O(\ell)$。因此内区间修正可随 $A$ 连续地恢复第一个积分。当 $A=0$ 时，第二个积分仍小于 $\pi/2$。当 $A=\pi$ 时，$\int w$ 增加 $\pi$，且凸起区间内 $\int\sqrt K$ 的可能损失很小。因此某个 $A$ 使第二个积分也精确匹配。
+
+此轮廓使两条弧在同一坐标时间走完，双钟历史逐点相同，带符号终点也相同。缩短首末区间可使速率比 $\sqrt r$ 一致趋近一。取足够慢的整体时间尺度可使这个有界轮廓保持亚光速。构造采用独立平面计时，速率比趋近一时所需纤维峰值可增加。
+
+### 标准 S 弧速率下的有界排程
+
+在标准平面尺度 $av_S=1/3$ 下，独立计时方程有形如 $w(s)=A\sin s+B\sin s\cos s$ 的解。在以 $(0.2785,-0.2431)$ 为中心、半径 $0.005$ 的系数盒内，此形的解唯一。前半段取半角坐标 $x=\tan(s/2)$，后半段取 $x=\tan((\pi-s)/2)$。两段均有 $C=2x^2/(1+x^4)$。将 $w$ 写为 $xW$ 可得 $K=x^2\widetilde K$，其中有理函数 $\widetilde K$ 在盒内为正，因此相位积分在端点保持正则。
+
+每半段将 $x$ 等分为 8192 个小区间，用向外整数舍入包围两个积分及其系数导数。记弧长与相位方程的残差为 $F$，取两行为 $(0.2987,0.2836)$ 和 $(2.8810,-0.6089)$ 的有理 Newton 矩阵 $M$。映射 $p\mapsto p-MF(p)$ 的无穷范数 Lipschitz 常数小于 $0.111$，中心位移小于 $0.002030$，故在盒内收缩。区间回放还给出 $|w_S|<0.36$、$|w_O|<0.68$ 及 $0.80<\sqrt r<1.14$。按物理时间计，两项空间平方速率都小于 $1.30/9$。在该 S 弧速率下，独立计时使前向双钟历史、纤维端点静止和带符号终点同时匹配，外弧瞬时速率为 $v_S\sqrt r$。
+
+[移动卦的站点复算](https://github.com/the-omega-institute/trureturing-experiments/blob/a3456b4f59dbd95c89923e15e98421577470249e/experiments/ch39-omega-research/replay/s-arc-literal-purifier-splice-replay.py) · [共同速率障碍复算](https://github.com/the-omega-institute/trureturing-experiments/blob/a3456b4f59dbd95c89923e15e98421577470249e/experiments/ch39-omega-research/replay/s-arc-outer-dual-clock-obstruction-replay.py) · [独立计时复算](https://github.com/the-omega-institute/trureturing-experiments/blob/a3456b4f59dbd95c89923e15e98421577470249e/experiments/ch39-omega-research/replay/s-arc-independent-speed-dual-clock-replay.py)
+
+### 大纤维速率上限下的尖锐速率比代价
+
+要求前向双钟、带符号终点和纤维端点静止匹配，允许调整整体时标，并施加 $|w_S|,|w_O|\le M$。记 $\|r-1\|_\infty$ 的下确界为 $e(M)$。取有界共同速率基准 $A=\sqrt{(1-H)/3}$、$w_{\rm eq}=\sigma(A-B/2)/C$，并令 $J_{\rm eq}=\int_0^\pi \sqrt{K(s,w_{\rm eq})}\,ds$、$\Delta=\pi/2-J_{\rm eq}>0$。则
+
+$$
+\lim_{M\to\infty} M e(M)=\frac{3\Delta^2}{128}.
+$$
+
+为证下界，设 $M\|r-1\|_\infty\to\lambda$。在两端分别以 $y/M$ 表示端点距离。由 $C\sim y^2/(2M^2)$、$Q+\sigma A\to\sigma$ 及恒等式 $r-1=3C(w-w_{\rm eq})(Q+\sigma A)$，极限中 $|w|/M$ 受 $\min(1,2\lambda/(3y^2))$ 控制。在该伸缩区间，$K/M^2-(w/M)^2$ 一致趋零。两端给纤维积分绝对值的增量至多为 $8\sqrt{2\lambda/3}$。随伸缩区间扩大，区间外的误差趋零。端区用 $O(\|r-1\|_\infty/s^2)$ 的速率界，内区用固定开方支的连续性。带符号终点相同要求增量至少为 $\Delta$。
+
+若 $\lambda>3\Delta^2/128$，可取严格低于端点包络、积分大于 $\Delta/4$ 的光滑紧支正轮廓。将其用于两端的 $w/M$，共同振幅从零连续调至一。内区凸起的弧长导数为正，故用小修正恢复外弧弧长。速率比扰动为 $O(M^{-1})$ 且仅占 $O(M^{-1})$ 长度，因此修正为 $O(M^{-2})$。纤维积分连续跨过 $\pi/2$，轮廓的严格裕量保证两条臂的速率上限。区间回放给出常数介于 $0.0094158$ 和 $0.0094287$。
+
+[标准速率区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/85479a491f54de25b9f67a4e56f9b0f2e44aa00b/experiments/ch39-omega-research/replay/s-arc-bounded-independent-clock-replay.py) · [尖锐常数证明](https://github.com/the-omega-institute/trureturing-experiments/blob/7bc45b81ebe2dcd79028ad2292a24bd2f8df20b5/experiments/ch39-omega-research/replay/s-arc-sharp-speed-ratio-cap-proof.txt) · [有理包围复算](https://github.com/the-omega-institute/trureturing-experiments/blob/7bc45b81ebe2dcd79028ad2292a24bd2f8df20b5/experiments/ch39-omega-research/replay/s-arc-sharp-speed-ratio-cap-replay.py)
