@@ -427,6 +427,100 @@ The FIRST-square block is fixed and exceeds both native reserve thresholds. The 
 
 These synthetic sources do not satisfy native CM fixed-diagonal, complete-action or tail conditions. The conclusion distinguishes exact Gram lower bounds from modulus/chord-envelope certificates. It changes no missing fourth-power supplier entry, norm upper bound, cross-site or full $5632$ dimensional control, Gamma/tail budget or continuous $17/2$ target. The support classification below further identifies when the graph itself can prevent such modulus loss.
 
+## What survives truncation between powers? {#sec-ou-appb-cm-rounded-power-reserve}
+
+One rounding step separates exact powers from the actual supplier. The following complete manual derivation (`ARGUED`, without Lean verification) reuses the original magnitude envelope: truncation toward zero only shrinks off-diagonal moduli, so the weighted lower bound pays one diagonal rounding unit, rather than a full-matrix error norm.
+
+**Keep the supplier's operation order.** Let $A=Q_{\rm int}$ be a finite Gaussian-integer Hermitian matrix, $Q=A/D_0$, $Z=A^2$, and define
+
+$$
+\begin{aligned}
+D_0&=2^{20},&E&=4096,&P&=D_0^2/E=2^{28},\\
+R_{ij}&=\operatorname{trunc}(\Re Z_{ij}/P)
++i\operatorname{trunc}(\Im Z_{ij}/P),\\
+\widehat B_2&=2R_{SS}/E,&
+\widehat K_4&=2(R^2)_{SS}/E^2.
+\end{aligned}
+$$
+
+Here $\operatorname{trunc}$ truncates real numbers toward zero; floor is incorrect for negative inputs. Its oddness makes $R$ Hermitian, without requiring $R\succeq0$. Since $Z_{ii}$ is the sum of squared moduli of row $i$ of $A$, the FIRST-square block $H=2Z_{SS}/D_0^2$ satisfies
+
+$$
+0\le H_{ii}-(\widehat B_2)_{ii}<2/E,\qquad
+|(\widehat B_2)_{ij}|\le|H_{ij}|.
+$$
+
+For the second inequality, each component's absolute value shrinks; square and add. This does not assert $\widehat B_2\preceq H$.
+
+**Complete transfer proof with one diagonal unit.** Suppose a symmetric nonnegative envelope $a_{ij}\ge|H_{ij}|$ ($i\ne j$), positive weights $w_i$ and $\gamma\ge0$ satisfy
+
+$$
+\rho_i=H_{ii}-\sum_{j\ne i}a_{ij}w_j/w_i>\gamma+2/E.
+$$
+
+Then $d_i=(\widehat B_2)_{ii}-\sum_{j\ne i}a_{ij}w_j/w_i>\gamma$. For any complex vector $v$, put $u_i=|v_i|$. The preceding edge-square argument gives directly
+
+$$
+v^*\widehat B_2v\ge\sum_i d_i u_i^2
++\sum_{i<j}\frac{a_{ij}}{w_iw_j}(w_ju_i-w_iu_j)^2.
+$$
+
+For $v\ne0$, at least one $u_i>0$, proving $\widehat B_2\succ\gamma I$. Cauchy--Schwarz then gives
+
+$$
+\gamma\|v\|^2<v^*\widehat B_2v
+\le\|v\|\,\|\widehat B_2v\|.
+$$
+
+Divide by the positive $\|v\|$ and square. Since $\gamma\ge0$, this yields $\|\widehat B_2v\|^2>\gamma^2\|v\|^2$, including $\gamma=0$. Split $R$ by $S,S^c$ and put $Y_E=2R_{S,S^c}/E$. Then
+
+$$
+\widehat K_4=\frac{\widehat B_2^2+Y_EY_E^*}{2}
+\succ\frac{\gamma^2}{2}I.
+$$
+
+This follows from block multiplication and nonnegative squared norms. It needs no positivity of the full source, spectral decomposition, global rounding norm or upper bound for $\|Q\|$, and includes an empty complement.
+
+**Strict integer acceptance on the same endpoints.** Use the original square receipt and versioned positive weights linked above, with $a_{ij}=2q_{ij}/D_0^2$ and $\gamma=683/50$. The new conditions are exactly
+
+$$
+50E\left(2Z_{ii}w_i-2\sum_{j\ne i}q_{ij}w_j\right)
+>(683E+100)D_0^2w_i.
+$$
+
+All $32\cdot11=352$ hold strictly. The minimum original $\rho_i$ occurs at carrier $1218$, site $511$, row $0$. Its exact excess over the required threshold is
+
+$$
+\frac{18934128340056542669063}{1385946645475576774656}
+-\frac{683}{50}-\frac{2}{4096}
+=\frac{35510777491945144751}{34648666136889419366400}>0.
+$$
+
+Thus the same $32$ endpoints satisfy $\widehat B_2\succ(683/50)I$ and $\widehat K_4\succ(466489/5000)I$. These are lower bounds for the deterministic supplier derived from saved inputs, without claiming that the full $R$, $R^2$ or missing fourth-power receipts have been generated. All original $704$ FIRST-square inequalities remain. Since $P$ is integral, the diagonal debit can be sharpened to $2(P-1)/D_0^2$; the larger $2/E$ already leaves strict reserve here, without a claim of optimal native error.
+
+**Zero local rounding error still cannot bound fourth-power entry error.** Take twelve coordinates with $S=\{0,\ldots,10\}$. For any integer $t\ge0$, let the real symmetric integer matrix $A_t$ have only these nonzero entries:
+
+$$
+(A_t)_{0,11}=(A_t)_{11,0}=3D_0,\qquad
+(A_t)_{jj}=3D_0\ (1\le j\le10),\qquad
+(A_t)_{11,11}=D_0t+1.
+$$
+
+Set $Q_t=A_t/D_0$ and construct $R_t$ by the same rule. Direct multiplication, followed by $3E/D_0=3/256<1$, gives
+
+$$
+\begin{aligned}
+(Q_t^2)_{SS}&=(R_t/E)_{SS}=9I_{11},\\
+(Q_t^2)_{0,11}&=3t+3/D_0,&(R_t/E)_{0,11}&=3t,\\
+(2Q_t^4)_{SS}&=\operatorname{diag}(162+18(t+1/D_0)^2,162,\ldots,162),\\
+2(R_t^2)_{SS}/E^2&=\operatorname{diag}(162+18t^2,162,\ldots,162).
+\end{aligned}
+$$
+
+The physical FIRST-square block stays $18I_{11}$ and its local rounding error stays zero, but the first-entry difference between the two fourth powers is $36t/D_0+18/D_0^2$, unbounded with $t$. Even the full $F_t=Q_t^2-R_t/E$ is uniformly bounded: only entries $0,11$ and $11,0$ have error $3/D_0$, and entry $11,11$ has error in $[0,1/E)$. Absolute row sums give $\|F_t\|<259/D_0$. The power being approximated grows, rather than the rounding unit.
+
+This integer family is not claimed to pass native fixed-width range checks for arbitrarily large $t$ or reproduce CM coefficients, diagonals, actions or tails. In the preceding order-fifteen modulus counterexample, $EQ_t^2$ is integral for every integer $t$, so $R_t/E=Q_t^2$ with no rounding error anywhere; its fourth-power modulus still has eigenvalue $162(1-t^2)$. The result here preserves a rounded Gram lower bound at the specified endpoints. It supplies no modulus/chord positivity, missing supplier entries, norm upper bound, cross-site or full $5632$-dimensional certificate, and changes no Gamma/tail budget or continuous $17/2$ target. The support classification next asks a different question: when can the graph alone preserve modulus positivity?
+
 ## The exact parity boundary of the support graph {#sec-ou-appb-cm-support-parity}
 
 The network test uses particular magnitudes. What universal guarantee can the support graph alone provide? Odd and even cycles enter the determinant with opposite signs, so unbalanced cycles need not all cause the same obstruction. The following complete manual derivation (`ARGUED`, without Lean verification) makes no priority claim.
