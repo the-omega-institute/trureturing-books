@@ -20764,6 +20764,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingFixedReplacement.fixed_replacement_cyclic_separation": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingFixedReplacement",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingFixedReplacement.fixed_replacement_cyclic_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:457f71c4270bb8b51d63eed5c22e6dcb2f11543d7c24751935807b6ab34e6665",
+      "line": 132,
+      "signature": "theorem fixed_replacement_cyclic_separation (p : StdSimplex ℝ (Fin 4)) (hp : ∀ i, p.weights i = 1 / 4) (k : Fin 3) : let readout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingNegativity.minimum_bell_weight_negativity": {
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingNegativity",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingNegativity.minimum_bell_weight_negativity",
