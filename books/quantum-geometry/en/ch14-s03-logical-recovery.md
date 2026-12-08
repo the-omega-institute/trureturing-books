@@ -87,6 +87,41 @@ For instance, $(\pi/2,\pi/2,\pi/2)$, $(\pi/2,\pi/2,-\pi/2)$, and $(0,\pi/2,\pi/2
 
 Huang, Doherty, and Flammia give the forward channel calculation for nonuniform coherent rotations in § III C of their study of error correction with coherent noise. [Huang–Doherty–Flammia](https://arxiv.org/abs/1805.08227)
 
+**What the complete syndrome law determines at odd length**
+
+Take $n=2r+1\ge3$ physical qubits, encode $|b\rangle$ as $|b^n\rangle$, apply the independent rotations $e^{-i\theta_i X/2}$ with $|\theta_i|\le\pi/2$, and use the minimum-weight correction. Let $s_j\in\{1,-1\}$ be the measured parity between sites $j$ and $j+1$. Write
+$$
+x_i=\cos\theta_i,\qquad
+m_{ij}=\mathbb E\left[\prod_{h=i}^{j-1}s_h\right],\qquad
+b_n=\frac{\binom{2r}{r}}{2^{2r}}.
+$$
+Use the same $(\tau,\kappa)$ channel coordinates as in the three-qubit theorem. The majority expectation $T_n(x)$ is the expected sign of $\sum_i Z_i$ for independent signs $Z_i$ of means $x_i$.
+
+::: {.theorem #thm-odd-repetition-pair-inverse title="Logical channels compatible with odd repetition syndromes" lean="D5/S3/Quantum/Recovery/Repetition/OddInverse.positive_triangle_channel_iff D5/S3/Quantum/Recovery/Repetition/OddInverse.sparse_channel_iff D5/S3/Quantum/Recovery/Repetition/OddSyndromeLaw.pair_moment_path D5/S3/Quantum/Recovery/Repetition/OddRound.decoded_round_normal"}
+The pair moments are $m_{ij}=x_ix_j$. If three sites have all three pair moments positive, recover $x_i=\sqrt{m_{ij}m_{ik}/m_{jk}}$ at one of them and use its ratios to obtain every other cosine. Check every resulting value and product against $0\le x_i\le1$ and the observed moments. The compatible values are then
+$$
+\tau=T_n(x),\qquad \kappa=\pm\frac{b_n}{2}\prod_i\sqrt{1-x_i^2}.
+$$
+The two choices coincide when a cosine equals one. When a single pair moment is positive, write its value as $a$. When every pair moment is zero, set $a=0$. In these two cases the exact channel set for $0\le a\le1$ is
+$$
+2b_n\sqrt a\le\tau\le b_n(1+a),\qquad
+\tau^2+4\kappa^2=b_n^2(1+a)^2.
+$$
+Every point is attained. Other pair data are incompatible.
+:::
+
+The physical parity outcome groups a flip subset $E$ with its complement. The smaller subset's logical Kraus operator is $a_EI+a_{E^c}X$, where $a_E$ is the product of its single-site flip and no-flip amplitudes. The relative factor is purely imaginary, so its squared norm as an operator is $|a_E|^2+|a_{E^c}|^2$ times the identity. The total channel's commutator coefficient is $-(b_n/2)\prod_i\sin\theta_i$, obtained by summing the alternating binomial coefficients over the smaller representatives. In the sparse cases only two cosines $u,v$ can be nonzero. An odd majority has only odd-degree terms in its bias polynomial. Its linear coefficient is the probability $b_n$ that the other $2r$ fair signs tie. Thus $\tau=b_n(u+v)$ and $a=uv$. Solving the quadratic with these sum and product data gives roots in $[0,1]$ throughout the displayed arc.
+
+::: {.theorem #thm-odd-repetition-full-law title="Full-law consistency and the five-qubit uniform law" lean="D5/S3/Quantum/Recovery/Repetition/OddInverse.syndrome_channel_iff D5/S3/Quantum/Recovery/Repetition/OddInverse.uniform_channel_iff D5/S3/Quantum/Recovery/Repetition/OddSyndromeLaw.perturbed_law_counterexample"}
+Each even subset $i_1<\cdots<i_{2k}$ defines a syndrome character using the disjoint paths from $i_{2j-1}$ to $i_{2j}$. In the model its expected character is $\prod_j m_{i_{2j-1},i_{2j}}$. All such identities, together with pair feasibility, characterize membership in the model.
+
+For $n=5$ the uniform law permits $(0,3/16)$, $(0,-3/16)$, and $(3/8,0)$. The first two use boundary rotations at all five sites with opposite signs of their product of sines. The third sets one angle to zero. By contrast, the positive normalized law $2^{-4}(1+s_1s_3/2)$ has the same zero pair moments but gives $s_1s_3$ mean $1/2$, where the model requires $m_{12}m_{34}=0$.
+:::
+
+The signs $Z_i$ push forward to the measured parities $Z_iZ_{i+1}$, so these character expectations are products of the endpoint means. The characters form a complete Walsh basis for laws on the syndrome bits.
+
+Huang, Doherty, and Flammia derive forward logical channels for nonuniform coherent rotations. Wagner et al. use syndrome correlations and Fourier moments to identify binary or Pauli error parameters. The closed-boundary result here classifies the signed logical coherence together with the logical flip probability. [Forward channel](https://arxiv.org/pdf/1805.08227) · [Binary inversion](https://arxiv.org/pdf/2010.02243#page=6) · [Pauli moment identifiability](https://arxiv.org/pdf/2107.14252#page=12)
+
 Orthogonal syndromes are the clearest coordinate form: they assume the coefficient matrix is diagonal in advance. The frozen source also gives a finite rectangular construction without that assumption. Its input errors are $n\times d$ matrices, while the recovery operators are $d\times n$ matrices, so the result crosses the physical/logical dimension boundary explicitly.
 
 ::: {.theorem #thm-finite-kraus-recovery-sufficiency title="Finite Rectangular Kraus Scalar Products Give an Actual Recovery" lean="D5/S3/Quantum/Recovery/FiniteKrausReversibility.scalar_products_construct_left_inverse"}

@@ -87,6 +87,41 @@ $$
 
 Huang、Doherty 和 Flammia 在相干噪声下量子纠错的研究第 III C 节中给出了非均匀相干旋转到逻辑信道的正向计算。 [Huang–Doherty–Flammia](https://arxiv.org/abs/1805.08227)
 
+**奇数长度时，完整综合征分布能确定什么**
+
+取 $n=2r+1\ge3$ 个物理量子比特，将 $|b\rangle$ 编为 $|b^n\rangle$，各自施加 $e^{-i\theta_i X/2}$，其中 $|\theta_i|\le\pi/2$，然后采用最小重量纠正。以 $s_j\in\{1,-1\}$ 表示第 $j$ 与第 $j+1$ 个位点的奇偶测量结果。记
+$$
+x_i=\cos\theta_i,\qquad
+m_{ij}=\mathbb E\left[\prod_{h=i}^{j-1}s_h\right],\qquad
+b_n=\frac{\binom{2r}{r}}{2^{2r}}.
+$$
+沿用三比特定理中的信道坐标 $(\tau,\kappa)$。设 $Z_i$ 是均值为 $x_i$ 的独立符号变量，记 $T_n(x)$ 为 $\sum_i Z_i$ 的符号期望。
+
+::: {.theorem #thm-odd-repetition-pair-inverse title="奇数长度重复码的相容逻辑信道" lean="D5/S3/Quantum/Recovery/Repetition/OddInverse.positive_triangle_channel_iff D5/S3/Quantum/Recovery/Repetition/OddInverse.sparse_channel_iff D5/S3/Quantum/Recovery/Repetition/OddSyndromeLaw.pair_moment_path D5/S3/Quantum/Recovery/Repetition/OddRound.decoded_round_normal"}
+成对矩满足 $m_{ij}=x_ix_j$。若有三个不同位点的三条成对矩均为正，可由 $x_i=\sqrt{m_{ij}m_{ik}/m_{jk}}$ 确定其中一个余弦，然后求其余各项。检验所得余弦都在 $[0,1]$ 内，且所有乘积都符合观测。通过后，相容取值恰为
+$$
+\tau=T_n(x),\qquad \kappa=\pm\frac{b_n}{2}\prod_i\sqrt{1-x_i^2}.
+$$
+如果某个余弦等于一，两个符号给出同一个值。若恰有一条正成对矩，记其值为 $a$。若所有成对矩为零，令 $a=0$。在这两种情形下，当 $0\le a\le1$ 时，相容信道恰好满足
+$$
+2b_n\sqrt a\le\tau\le b_n(1+a),\qquad
+\tau^2+4\kappa^2=b_n^2(1+a)^2.
+$$
+弧上的每一点都可实现。其余成对数据不相容。
+:::
+
+物理奇偶结果将翻转子集 $E$ 与其补集归入同一综合征。较轻的代表对应逻辑 Kraus 算子 $a_EI+a_{E^c}X$，其中 $a_E$ 为各位点翻转或不翻转的振幅之积。交叉系数为纯虚数，所以算子的平方范数矩阵为 $(|a_E|^2+|a_{E^c}|^2)I$。对所有较轻代表求和，交错二项式和给出信道的对易项系数 $-(b_n/2)\prod_i\sin\theta_i$。稀疏情形下至多两个余弦 $u,v$ 非零。奇长度多数表决的均值多项式只含奇数次项，一次项系数就是其余 $2r$ 个公平符号打平的概率 $b_n$。于是 $\tau=b_n(u+v)$ 且 $a=uv$。由和与积组成的二次方程在弧上始终给出 $[0,1]$ 中的两个根。
+
+::: {.theorem #thm-odd-repetition-full-law title="完整概率律一致性和五比特均匀律" lean="D5/S3/Quantum/Recovery/Repetition/OddInverse.syndrome_channel_iff D5/S3/Quantum/Recovery/Repetition/OddInverse.uniform_channel_iff D5/S3/Quantum/Recovery/Repetition/OddSyndromeLaw.perturbed_law_counterexample"}
+每个偶数大小的位点集合 $i_1<\cdots<i_{2k}$ 定义一个综合征特征，取从 $i_{2j-1}$ 到 $i_{2j}$ 的不相交路径并乘起沿路的奇偶结果。在模型内，特征的期望等于 $\prod_j m_{i_{2j-1},i_{2j}}$。全部这些等式加上成对数据可实现，恰好刻画模型内的分布。
+
+在 $n=5$ 时，均匀综合征律允许 $(0,3/16)$、$(0,-3/16)$ 和 $(3/8,0)$。前两种情况在五个位置都使用边界角，正弦乘积的符号相反。第三种将一处旋转角置零。正且归一化的概率律 $2^{-4}(1+s_1s_3/2)$ 也有同样的全零成对矩，但其 $s_1s_3$ 期望为 $1/2$，模型要求的 $m_{12}m_{34}$ 却为零。
+:::
+
+因为测得的奇偶变量服从 $Z_iZ_{i+1}$ 的联合律，路径只留下端点符号。所有特征构成综合征位元概率律的完整 Walsh 基。
+
+Huang、Doherty 与 Flammia 推导了不等相干旋转的正向逻辑信道。Wagner 等人利用综合征关联和 Fourier 矩识别二元或泡利错误参数。这里刻画闭参数区间上带符号相干项和逻辑翻转概率的联合可达集合。[正向信道](https://arxiv.org/pdf/1805.08227) · [二元错误率反演](https://arxiv.org/pdf/2010.02243#page=6) · [泡利矩的可识别性](https://arxiv.org/pdf/2107.14252#page=12)
+
 正交综合征只是最透明的坐标形状：它把系数矩阵先验地写成对角形式。冻结源码还给出了不要求对角化的有限矩形版本。其输入 $E_a$ 是 $n\times d$ 矩阵，输出恢复算子是 $d\times n$ 矩阵；因此它真正跨越了物理空间与逻辑空间的维数边界。
 
 ::: {.theorem #thm-finite-kraus-recovery-sufficiency title="有限矩形 Kraus 标量条件给出充分的实际恢复" lean="D5/S3/Quantum/Recovery/FiniteKrausReversibility.scalar_products_construct_left_inverse"}
