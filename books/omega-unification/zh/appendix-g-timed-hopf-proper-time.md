@@ -275,3 +275,36 @@ $$
 精确采样的下界取接缝前距离在 $K_1h$ 与小常数 $d_0$ 之间的网格。每格前半放斜率绝对值为 $1/4$ 的正三角瓣 $p$，后半放平移后的负瓣 $-\lambda p$。比较速度 $w$ 与 $-w$，两条 $U$ 钟速率完全相同，$V$ 钟速率差为 $-4CBw/[9(p_V(w)+p_V(-w))]$。权重 $CB/[2p_V(0)]=(3\pi^2/\sqrt2)d^2+O(d^4)$，对 $d$ 的导数为 $d$ 阶。对称分母在 $|w|=O(h)$ 时造成的权重变化为 $O(d^2h^2)$。取 $\lambda=1$，前瓣的加权量至少多 $c h^3d$。取 $\lambda=2$，因配对权重的相对差为 $O(h/d)$，后瓣的加权量较大。加权量对 $\lambda$ 的 Lipschitz 常数为 $O(d^2h^2)$，故存在抵消值并满足 $\lambda-1\ge c h/d$。每格仍留下同号且绝对值至少为 $c h^3/d$ 的无权积分。关于接缝作奇反射，利用 $V(1-x,-w)=V(x,w)$ 保证所有站点的累计钟精确相同，两条速度的总积分为零也保证同一个带符号终点。速度差为 $h$ 阶，接缝相位差的下界由逐格相加得到 $c h^2\log(1/h)$。连续累计钟的例子在同一网格上给出独立的噪声项下界。
 
 [钟速对称与网格权重复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d12db360857de642a973b05eca7222d25d466d48/experiments/ch39-omega-research/replay/s-arc-sampled-cumulative-clock-inverse-replay.py)
+
+## 累计钟排序保留两条钟的标签 {#ou-s-arc-cumulative-clock-order}
+
+在单位斜率的 Berger 标定中，每个正站点的原始 S 弧累计钟都严格大于其喉部映像的累计钟。因此每站按累计值排序只施加同一个标签置换，连续与有限网格的累计钟反演在排序后仍有相同的锐利误差阶。
+
+令 $a=\min(x,1-x)$，由端点静止和斜率界得 $|w|\le a$。任一半弧上，空间速度平方之差满足
+$$
+V-U=B(B/2-2w^2+2\sigma Cw)\ge g=B(B/2-2a^2-2Ca).
+$$
+固有时速率差为 $(V-U)/(9(p_U+p_V))$，分母在 $6\sqrt5$ 与 $18$ 之间。取下包络 $L$，在 $g\ge0$ 时取 $g/18$，在 $g<0$ 时取 $5g/67$。它关于接缝为偶函数。前半弧的因子 $B/2-2a^2-2Ca$ 严格下降，在 $\xi$ 变号一次。因此 $L$ 在 $\xi$ 前为正，在 $\xi$ 和 $1-\xi$ 之间除接缝处的零点外为负，在 $1-\xi$ 后为正。
+
+令 $P,N$ 分别为 $L$ 的正部、负部在前半弧的积分。有理包围给出
+$$
+P-2N\ge\frac{336191397913}{1326011023097856}>\frac1{5000}.
+$$
+复算将前半弧分成 128 格，用 $C$、$B$ 的单调性、Machin 级数和余弦的 Taylor 余项得到每格 $g$ 的下界。$L$ 的原函数在 $\xi$ 前为正，在 $[\xi,1]$ 上的最小值为 $1-\xi$ 处的 $P-2N$。积分固有时速率差即得严格钟序。两只钟在起点同读零。
+
+### 分块共享相位控制对 RH 频率和的影响
+
+固定 $D>0$，将高度不超过 $T$ 的零点纵坐标分入各块 $B_j$。同一块共用一条允许的速度历史，不同块可独立选择。校准的标量电荷为 $n\ne0$ 时，第 $j$ 块的相位 $\phi_j$ 对复数频率和贡献 $S_j e^{in\phi_j}/T$，其中 $S_j=\sum_{\gamma\in B_j}e^{-i\gamma D}$。令 $\Delta=\sqrt\eta+h^2\log(1/h)$ 为有限采样累计钟的相位误差阶。在上述偶数等距网格上，同一组时钟记录相容的复数和的最坏直径为
+$$
+\Theta\!\left(\frac{\Delta}{T}\sum_j|S_j|\right).
+$$
+上界由钟反演和相位指数的 Lipschitz 界得出。下界取同读数、接缝相位为 $\phi_0\pm A$ 的两条历史，在噪声尺度与网格尺度中取较强者。每个块可按任一顺序把这两条历史赋给两个候选世界，得到和差 $2i e^{in\phi_0}\sin(nA)T^{-1}\sum_j s_jS_j$，其中 $s_j=\pm1$。对 $\theta$ 平均 $\sum_j|\operatorname{Re}(e^{-i\theta}S_j)|$，结果为 $(2/\pi)\sum_j|S_j|$。在最大化角度选择符号使投影同号。固定非零 $n$ 且 $\eta,h$ 充分小时，即得下界。累计钟排序施加同一个置换，保持共同读数。
+
+取连续高度块 $B_j=(t_{j-1},t_j]$，其中 $t_0=0$、$t_M=T$。以 RH 为输入的固定底数 Landau 估计给出 $\sum_{0<\gamma\le t}e^{-i\gamma D}=c_Dt+O_D(\log^2(2+t))$，其中 $c_D=-\Lambda(e^D)/(2\pi e^{D/2})$。在各块两端作差，再用反三角不等式，得到
+$$
+\left|\frac1T\sum_j|S_j|-|c_D|\right|
+\le O_D\!\left(\frac{M\log^2(2+T)}{T}\right).
+$$
+素数幂底数且全体共用一个相位时，放大因子趋于 $|c_D|$。每个不同高度各为一块时，重零点的每个计数贡献同一个单位相位，因此放大因子为 $N(T)/T\sim\log T/(2\pi)$。相干相位耦合和共享控制方式属于端口假设。
+
+[累计钟固定顺序精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/1a979735631d0361dcbdcc942dc0a402dbb124a2/experiments/ch39-omega-research/replay/s-arc-cumulative-clock-order-replay.py)
