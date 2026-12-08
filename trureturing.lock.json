@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f3534913ccc2620134e755a71e1636069765c65c",
-  "pinned_at": "2026-12-08T17:57:37Z",
+  "commit": "6fd091a19b421c13f015146d6f17885117ae8d0e",
+  "pinned_at": "2026-12-08T18:34:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1930,6 +1930,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionQuadratic.weighted_outer_quadratic_gap": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionQuadratic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTransitionQuadratic.weighted_outer_quadratic_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:46ad913583b1929619da7047e926036933482ab027dd846b00c78f3ad1d7ca2e",
+      "line": 295,
+      "signature": "theorem weighted_outer_quadratic_gap {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Icc (0 : ℝ) α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x₀",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleAnalytic.optimizer_analytic_at_zero": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleAnalytic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.ZeroScaleAnalytic.optimizer_analytic_at_zero",
@@ -2227,7 +2240,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_early_scale",
       "kind": "theorem",
-      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
+      "statement_id": "sha256:d37f6bbd107c691969839bac5037f900d946f13a673d576be52e5334ed22bd8e",
       "line": 619,
       "signature": "theorem weighted_outer_early_scale {α β γ t : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) (ht : t ∈ Ioc 0 (1/2 : ℝ)) : let cost"
     },
@@ -2235,7 +2248,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion",
       "kind": "theorem",
-      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
+      "statement_id": "sha256:d37f6bbd107c691969839bac5037f900d946f13a673d576be52e5334ed22bd8e",
       "line": 386,
       "signature": "theorem weighted_outer_endpoint_criterion {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost"
     },

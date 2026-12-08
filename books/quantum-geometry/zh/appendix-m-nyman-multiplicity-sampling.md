@@ -155,7 +155,7 @@ $$
 尺度上限在新坐标中只约束 $b$ 的上界。如果尺度 $1$ 的最优点满足这个上界，它仍是唯一的最优点。如果它超过上界，严格低于上界的任一候选点都能沿直线朝尺度 $1$ 的最优点移动到上界，并严格降低代价。因而最优外深度等于可用深度和 $v_*$ 中较小者。完整证明由 Lean 内核检查。
 :::
 
-当 $\alpha\le\gamma$ 时，$v_*=1$。当 $\gamma<\alpha$ 时，半尺度定理和尺度 $1$ 的端点排除共同给出 $1/2\le v_*<1$。此时直到 $t=v_*$，最优外深度都取允许的最大值。再增大 $t$，最优采样的两个实际深度都保持在尺度 $1$ 的最优设计。$v_*$ 随容差变化的显式公式仍待确定。
+当 $\alpha\le\gamma$ 时，$v_*=1$。当 $\gamma<\alpha$ 时，半尺度定理和尺度 $1$ 的端点排除共同给出 $1/2\le v_*<1$。此时直到 $t=v_*$，最优外深度都取允许的最大值。再增大 $t$，最优采样的两个实际深度都保持在尺度 $1$ 的最优设计。在容差相等的边界附近，固定锚读数容差 $\alpha>0$ 和内读数容差 $\beta>0$，记 $\delta=\alpha-\gamma>0$。设 $(x_\delta,v_\delta)$ 为尺度 $1$ 的最优设计，并记 $x_0$ 为 $\delta=0$ 时的最优内深度。令 $A_0=(\alpha+\beta)(1+\sqrt{1-x_0})/(2x_0^2)-\alpha/(4x_0)$，则 $C=(1-x_0)/(4A_0+\alpha(2-x_0))>0$。当 $\delta\downarrow0$ 时，$\sqrt{1-v_\delta}/\delta\to C$，因而 $1-v_\delta=C^2\delta^2+o(\delta^2)$。正的内读数容差把最优设计统一限制在远离内深度为零和节点碰撞的紧集内。最优设计收敛到容差相等时的唯一最优点。对外坐标 $\sqrt{1-v_\delta}$ 求导并利用驻点方程，得到上述系数。[外深度亏损的二次渐近](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionQuadratic.weighted_outer_quadratic_gap) 一般容差下 $v_*$ 的显式公式仍待确定。
 
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
