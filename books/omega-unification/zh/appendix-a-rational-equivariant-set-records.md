@@ -10,6 +10,10 @@
 [最大核页](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-statement)保留任意正规核所需的完整证明。
 九状态记录与那个实际堆记录的源关系不可比较，两个方向都没有与源映射交换的因子。
 
+这里的忠实性比较词在全部输入上是否给出同一变换。若还须在每条固定射线处精确保留任意两词的输出是否相等，
+则使用[逐输入原生词相等记录](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-result)：该任务的精确最小值为三百三十六。
+其[实际九、二十四状态比较](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-comparison)给出原词见证及源交换因子的完整判据。
+
 ## 源、记录范畴与九状态结论 {#ou-set-record-statement}
 
 取

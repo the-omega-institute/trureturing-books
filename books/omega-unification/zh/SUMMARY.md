@@ -178,6 +178,7 @@
       - [有理四元数射线的最粗原生忠实堆商](appendix-a-rational-projective-heap-quotients.md)
         - [有理四元数射线的最大原生忠实核](appendix-a-rational-minimum-kernel-uniqueness.md)
       - [有理四元数射线的原生等变集合记录](appendix-a-rational-equivariant-set-records.md)
+      - [在每条有理四元数射线上保持原生词输出相等的有限记录](appendix-a-rational-native-word-equality.md)
       - [有限坐标高度下的记录分离与条件解码](appendix-a-rational-height-separation.md)
     - [实际测地线的直角接合与等钟](appendix-a-induced-geodesic-orthogonal-clocks.md)
       - [有理等时腰圆路径的亏格一族](appendix-a-waist-genus-one.md)

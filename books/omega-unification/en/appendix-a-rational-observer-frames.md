@@ -9,6 +9,9 @@ For states on all nonzero rational quaternion rays, the [coarsest native-faithfu
 If the record need only be equivariant under native updates, [native-equivariant set records](appendix-a-rational-equivariant-set-records.md#ou-set-record-statement) have an exact nine-state minimum on all rays.
 Their complete proof classifies every minimum source map and establishes that there is no greatest faithful set relation; the [comparison with the actual heap record](appendix-a-rational-equivariant-set-records.md#ou-set-record-heap-comparison) proves incomparability with the relation of $W$.
 
+If equality between two native-word outputs must also be retained at each fixed input, [records preserving equality at every input](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-result) have exact minimum three hundred thirty-six,
+with six actual stabilizer orbits. Their complete proof classifies all finite source maps, relations, and factors, including the [actual nine- and twenty-four-state comparisons](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-comparison).
+
 ## States, frames, and existing classifications {#ou-rational-frame-setting}
 
 Let
@@ -870,6 +873,7 @@ The relevant consumer is [D7, "Native ternary descent" and "Which readout classe
 | The full projective native word transformation alone on signed $G$ | Unchanged dictionary on $G/N'$, twelve state classes | Same 144 transformations; minimal class count among heap quotients of $G$ for this task |
 | Native word transformations on all of $\mathcal P$, requiring a surjective heap record | $W\cong S_4$, twenty-four state classes | Greatest source kernel $L_*$; every finite or infinite faithful heap record maps uniquely to $W$, with a unique kernel at twenty-four states; $W$ has exact signed pullback $J$ |
 | A surjective native-equivariant set record on all of $\mathcal P$, with faithful target action | [Nine-state target $Y_9$](appendix-a-rational-equivariant-set-records.md#ou-set-record-statement), one fixed point and two four-point factor orbits | Exact minimum nine; all minimum maps in (15)--(20), distinct minimum relations have no faithful common coarsening; no source-commuting factor with $W$ in either direction |
+| Equality of any two native-word outputs at every fixed ray in $\mathcal P$, in surjective equivariant records | [Three hundred thirty-six states](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-result), in six orbits of sizes $144,72,48,48,12,12$ | Exact minimum; all finite maps, relations, and global relabelings classified; no greatest finite relation; nine-state factors have an exact parameter criterion, and every minimum relation is incomparable with the fixed $W$ relation |
 | Exact extension of the signed $M$ relation to $\mathcal P$ | $Q_M$, one hundred ninety-two state classes | Coarsest among all finite or infinite exact $M$ extensions |
 | Exact extension of fixed $N$ or $N'$ to $\mathcal P$ | None | Rational conjugation exchanges these distinct kernels |
 | Exact extension of the signed $R$ relation to $\mathcal P$ | $S_3$, six state classes | Minimum six; nonfaithful action loses native axial $V_4$ |
@@ -881,6 +885,7 @@ Retaining D.7's full projective or sign-resolved records already suffices for th
 
 On full $\mathcal P$, whether heap composition must be preserved determines which row applies.
 The smaller nine-state count does not make that record a coarsening of the twenty-four-class record; the [complete source-relation and factor proof](appendix-a-rational-equivariant-set-records.md#ou-set-record-factors) distinguishes maximality from greatestness and proves incomparability of the actual relations.
+Equality at each input is another requirement: it is equivalent to injectivity on each individual source orbit, and both old maps fail it. The [exact comparison](appendix-a-rational-native-word-equality.md#ou-native-word-equality-old-factors) distinguishes compatible nine-state families from the two fixed examples and proves that every minimum relation is incomparable with the fixed $W$ relation.
 
 The complete twelve-reference record has twelve numerical settings; its general state carrier is not a twelve-element set. By [D7] it is injective on $D^\times/\mathbb Q^\times$. On $G$, two rational scalar multiples both have norm one only when the scalar is $\pm1$. Its restriction therefore gives $G/\{\pm1\}$, which maps onto $G/M$ and retains strictly more arbitrary-state information, by (C79.15). The twelve projective Hurwitz endpoints are yet another carrier: they agree with the subgroup $C$ in (C79.31), whereas the aligned quotient maps these endpoints to only three classes. The oblique twelve-class quotient agrees bijectively with those native endpoints but still merges many other rational projective states.
 
