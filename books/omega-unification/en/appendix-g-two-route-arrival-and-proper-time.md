@@ -689,6 +689,31 @@ Thus every injective triple leaves one extremum uncovered. Take two points on th
 
 Adding the direct cosine address $30030$ gives the smaller radius $r_4(\epsilon)=\tfrac12\arcsin(2\sqrt2\,\epsilon)$. Allow an absolute overlap error at most $\eta<(1-1/\sqrt2)/4$, and admit a reported overlap only in $(\eta,1-\eta)$. At least one direct address is admitted since at least one quadrature has magnitude at most $1/\sqrt2$. If a direct address skips, its quadrature satisfies $|f|\ge1-4\eta>1/\sqrt2$. The corresponding one-sided address has overlap $f/2$, so its availability gives the sign of $f$ even with overlap error. The surviving direct quadrature lies in $[-1/\sqrt2,1/\sqrt2]$, where the inverse derivative for the ordinary angle is bounded by $\sqrt2$. If both pass, compatible unit vectors differ by at most $4\epsilon$ per coordinate, giving the stated phase radius from the chord length. For the matching lower bound, take $2\phi=\pi/4\pm d$, where $\sin d=2\sqrt2\,\epsilon$. The exact guard records agree at all 64 addresses, and each available probability differs by at most $2\epsilon$. Their midpoint reports give the lower bound even with access to all 64 exact guard bits.
 
+#### Signed phase replay with strictly guarded words {#ou-waist-strict-guard-zero-replay}
+
+Use the path qubit, four-mode complex carrier and relative phase convention of the [coherent endpoint comparison](appendix-g-calibrated-path-noise.md#ou-actual-balanced-native-phase-resolution). Choose schedules that pass the strict nonidentity guard at the registered lift $q=1$. Their controlled endpoints act on the separately prepared carrier state of that model.
+
+The admitted endpoints form the 96-element operator group of pairs $(L,R)$ with opposite cosets in $\mathcal H/Q_8$. After an accumulated operator $U$, the next letter $G$ passes precisely when $U^{-1}GU$ passes at $1$. Conjugation preserves the positive-scalar trigrams, giving the same 24 relative choices at each step. The choices at $1$ are closed under inversion. Fix the all-positive right trigram and use the three left trigrams that each differ from it by one sign. Quotients give pure left factors of zero scalar part, so they are coordinate-axis units. Cyclic permutation of $i,j,k$ generates the left $Q_8$. Interchanging sides gives the right $Q_8$. An original pair also generates the opposite-coset line in the quotient. Dividing by the common sign gives 96 operators.
+
+A relative word between two admitted endpoints remains in this group. When both factors are coordinate units, the spectrum lies in the fourth roots $\mu_4$. Otherwise the factors both have real parts $\pm1/2$ and the spectrum lies in the sixth roots $\mu_6$. The addresses $(2,10010)$ give an endpoint with eigenvalue $i$, and $(7,1001)$ give one with eigenvalue $e^{i\pi/3}$. Every step of both words has overlap $1/2$. Each power of either endpoint has an admitted word by group closure. Eigenstates and classical mixtures give exactly $\operatorname{conv}(\mu_4\cup\mu_6)$ as the available coherence multipliers. When $|\theta|\le\pi/3$, the optimal half-diamond error for $e^{i\theta}$ is half the Euclidean distance to the adjacent side, giving
+
+$$
+e(\theta)=\tfrac12[\cos(\pi/6-|\theta|)-\cos(\pi/6)]
+=\tfrac14|\theta|+O(\theta^2).
+$$
+
+Use the signed inverse-square zero law, keep $\Gamma$ as a classical record and take the conditional target multiplier $e^{i\Gamma h}$. Put $Y=\min(H,h^{-1})$ and let $h\downarrow0$ with $Y\to\infty$. When the word and carrier preparation may depend on the mark, the optimal joint channel error is
+
+$$
+\mathbb E e(\Gamma h)
+=\frac{h(\log Y)^2}{16\pi Z}+O(h\log Y),
+\qquad Z=\sum_{\gamma>0}m_\gamma/\gamma^2 .
+$$
+
+The classical output blocks are orthogonal. The common input $|+\rangle$ attains the distance in each block, so the block optima can be taken independently. The zero count and partial summation give $\sum_{\gamma\le Y}m_\gamma/\gamma=(\log Y)^2/(4\pi)+O(\log Y)$. Multiplication by $h/4$ and normalization give the main term. The Taylor remainder, the inverse-square tail above the cutoff band and the replacement of the truncated normalizer by $Z$ each contribute at most $O(h\log Y)$.
+
+When the record gives only $|\Gamma|=\gamma$, average the two equally weighted signs at each height before comparing channels. The target multiplier is $\cos(\gamma h)$. A height-dependent mixture of the vertices $1,-1$ replays this projected channel exactly. The registered zero–$\pi$ S arc supplies a continuous phase through its [signed displacement echo](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference) under the common spin-frame contract.
+
 ## Recording order in gate addresses and signed spin
 
 <a id="mirror-arc-clock-schedule-hexagram-parity"></a>
