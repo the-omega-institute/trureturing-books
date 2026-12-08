@@ -417,3 +417,23 @@ $$
 Consequently $\|G_\sigma\|_{\infty,[0,L]}\le3\eta A_\theta^n+\eta=O(\eta^{1/2})$. The earlier logarithmic modulus with $L$ in place of $T$ gives $\|\sigma\|_{\rm BL}\le C_\theta/\log(1/\eta)$. An alternative beyond this bound has $|E|<\theta L$, so its false acceptance is at most $\alpha$. The full-cube midpoint lower bound gives sharpness.
 
 For $\alpha=0$, follow a randomized strategy on exact zero replies at the null. Some number $0\le q\le Q$ of queries occurs with positive probability among seeds that accept, because total acceptance is at least $1-\beta$. Push the probability restricted to those seeds forward to the ordered $q$-tuples of query points and select a point of its support. At this tuple the rational-span construction gives a physical alternative at separation at least $c_4/(pQ+1)$ with true replies zero at every coordinate, under the same plateau mass condition. At $q=0$ the span is zero and the tuple space is a point. By continuity, on a product neighborhood of the chosen tuple, all those true replies have magnitude at most $\eta$. Fix the alternative's error function to be minus its response at every query point where the response magnitude is at most $\eta$, and zero elsewhere. It is measurable and admissible. The accepting seeds with tuples in this neighborhood have positive probability. Induction through the queries gives the same zero replies and the same accepting decision for them under the alternative. This forces the $1/Q$ budget lower bound for zero false acceptance. In the complementary finite $\zeta$ budget range the midpoint noise lower bound already controls $1/Q$, as in the deterministic result. Its grid also gives the randomized upper bound.
+
+## Optimal calibration for the actual finite zeta sign split {#ou-native-actual-zeta-reflection-calibration}
+
+Fix an interior band $J$ of positive length. Take the alternative to be the actual finite $\zeta$ sign assignment, with the reflection-symmetric null on the same radial law. For sufficiently large $X$, the scalar signal is strongest when every reciprocal pair takes the largest allowed squared Cayley parameter $T$. One query at that setting distinguishes the two hypotheses whenever the signal exceeds twice the noise bound. At or below that signal-to-noise threshold, the two hypotheses share an admissible reply function on the whole query cube.
+
+Let $\rho_X$ be the positive-side radial probability minus the negative-side radial probability of the actual conditional law. Both sides use the same band normalization. Let $\nu$ be the limiting conditional radial law and put $T_X=\sqrt X$, $L_X=\log(T_X/(2\pi))$. Then
+$$
+\left\|\rho_X+L_X^{-1}\operatorname{artanh}(\sqrt v)\,\nu\right\|_{\rm BL}
+=O_J(T_X^{-1}).
+$$
+In the Abel summation calculation above, take the signed test $f(x(y)^2)\operatorname{sgn}x(y)$. For a bounded Lipschitz $f$ it has bounded variation on each branch, uniformly for the norm's test class. The leading term cancels between the two branches by inversion. On both branches $\operatorname{sgn}x(y)\log y=-\operatorname{artanh}(\sqrt v)$, so the logarithmic term gives the displayed negative density with respect to $\nu$. The conditional normalization and endpoint bounds give the uniform remainder.
+
+Write $F_X(\mathbf t)=\int_J c(v)\prod_j(1-vt_j)^{-1}\,d\rho_X(v)$ for the actual scalar response. The weighted kernel and each of its first query derivatives have uniformly bounded Lipschitz norms in $v$ on the compact domain. They are also strictly positive there, with positive uniform minima because $J\subset(0,1)$. Applying the expansion to each gives $F_X<0$ and $\partial_{t_j}F_X<0$ uniformly for sufficiently large $X$. Thus the unique maximizing point for the absolute response is $(T,\ldots,T)$, and for $p$ pairs
+$$
+\|F_X\|_\infty
+=\frac1{L_X}\int_J
+\frac{c(v)\operatorname{artanh}(\sqrt v)}{(1-vT)^p}\,d\nu(v)
++O_J(T_X^{-1}).
+$$
+If up to $m$ pairs are allowed, embed the smaller cubes by padding with zeros. The maximum uses all $m$ pairs. For error caps summing to less than one, the test is feasible exactly when $2\eta<\|F_X\|_\infty$. At the maximizing query, reject when the reply magnitude exceeds $\eta$. If $2\eta\ge\|F_X\|_\infty$, the midpoint function $F_X/2$ is legal for both the actual assignment and the null at every query point. This blocks even unrestricted randomized adaptive testing, including at equality.
