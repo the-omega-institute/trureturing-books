@@ -209,3 +209,35 @@ $$
 在同一个标准 Pauli 基中，向量 $(-237802,-713406,237802,-237802,205944,365951,251879,237802,251880,-365950,205943,237802,-222163,-268099,222163)/10^6$ 给出一个正定密度，部分转置的行列式为负。它保留同一组六个共同地址以及两种共同步数。精确的六相位最小分数提高到 $118901\sqrt3/10^6$，从而得到 $\sqrt{397/250}<\varepsilon_{\mathrm{opt}}\le\sqrt{2-118901\sqrt3/500000}$。精确最优值仍开放。
 
 [整数上界复算](https://github.com/the-omega-institute/trureturing-experiments/blob/12885217fc7c6894ea230870c633f733fce728e9/experiments/ch39-omega-research/replay/native-quotient-guard-gap-replay.py) · [精确密度与步数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/12885217fc7c6894ea230870c633f733fce728e9/experiments/ch39-omega-research/replay/native-quotient-tensor-coherence-replay.py)
+
+## 双重演化守卫下的精确六相位最优值
+
+固定补偿 $K_g=S_g$、两边逐步重叠 $1/2$ 及六个标量校相。48 个射影类的最小校准分数的最大值为 $m_*=0.205942949254405\ldots$，相应的最优最坏联合返回误差为 $\sqrt{2-2m_*}$。一个秩三参考态达到该值，三维旁观寄存器即可将其纯化。
+
+把非恒等 Pauli 乘积按 $(I,X,Y,Z)^2$ 排序，令
+$$
+x=(-a,-3a,a,-a,m,b,c,a,c,-b,m,a,-d,-e,d),
+\qquad
+a=2m/\sqrt3,\quad c=3m-b,\quad d=1-2m-b,\quad e=1-2b.
+$$
+写 $G(m,b)=I+\sum_j x_jP_j$。精确参数 $(m_*,b_*)$ 是以 $(0.205942949254405,0.365951020051047)$ 为中心、各坐标半径 $10^{-11}$ 的盒中，$\det G$ 与 $\partial_b\det G$ 的唯一公共零点。有理区间复算核验该盒内的收缩映射及前三个顺序主子式为正。行列式为零给出秩三半正定矩阵。参考态 $G/4$ 在相对地址 $2,130,165,182,231,15015$ 上满足双重守卫，其乘积以共同的三步到达全部 48 个射影类。逐类精确校相均达 $m_*$，在 $X\otimes X$ 处取等。
+
+上界使用有理阈值 $q=10297147/50000000<m_*$。分数超过 $m_*$ 就须满足阈值 $q$ 的必要条件。谱筛对十个生成三元组代表留下 24640 种 Pauli 符号模式。局部 Pauli 因子 $1154700538/10^9<2/\sqrt3$ 给出必要不等式。用上估计 $18817/10864>\sqrt3$ 构造半单位端点的六个必要相位分支。证书含 2982 个直接符号证书及 172 棵相位树。高斯整数矩阵的严格正定性排除其余终端情形，留下十二个叶子。每个叶子的两个必要半单位分支都取实际重叠的正实部。
+
+这十二个叶子共用一个代数证书。复算把每个叶子用到的守卫等式及七个分数不等式，匹配到同一代表。匹配使用两侧独立的正常 Pauli 轴旋转、复共轭后交换张量因子及两侧同时旋量反转。这些变换保持半正定性。代表的三个守卫地址为 $2,182,130$。五个 Pauli 分数条件取 $IZ,-XI,XX,YI,YZ$，局部项保留因子 $\sqrt3/2$。另两项取三符对 $(-1,-1,-1)/(-1,-1,1)$ 与 $(-1,-1,1)/(1,1,-1)$ 的实际实部。
+
+在隔离根处令 $A=\operatorname{adj}G(m_*,b_*)$。它是支撑在 $G(m_*,b_*)$ 零空间上的半正定矩阵。向量 $-\operatorname{tr}(AP_j)$ 等于七个分数法向量的正系数组合加六个守卫法向量的实系数组合。解前十三行便可复算该恒等式，最后两行的残差分别为 $\tfrac12\partial_b\det G$ 和零。精确区间核验给出七个分数权重全为正。换成另一可行矩阵 $G'$ 时，守卫差为零。若其分数严格超过 $m_*$，七个分数差的加权和为正，故有 $-\operatorname{tr}(A(G'-G(m_*,b_*)))>0$。但 $A$ 与 $G'$ 都半正定，且 $\operatorname{tr}(AG(m_*,b_*))=0$，矛盾。因此每个代数叶子均满足同一个上界。
+
+[全局精确最优值复算](https://github.com/the-omega-institute/trureturing-experiments/blob/be8aea81090e5b7a6f1579630b35001b680fcd1d/experiments/ch39-omega-research/replay/native-quotient-exact-optimum-replay.py)
+
+### 最优秩与带符号的 Landau 读出
+
+代数上界取等时，所选七个分数条件均取等，候选矩阵之差 $H$ 还须满足 $H\operatorname{adj}G_*=0$。守卫与分数等式留下两个齐次方向。取 $H\operatorname{adj}G_*$ 第一个对角元素的实部及虚部，在这两个方向上形成的行列式经精确区间核验非零。代表叶子因而只有一个最优态。各个叶子的保秩映射覆盖全部最优态，因此最优参考的秩必为三，纯态制备至少需要三维旁观寄存器。
+
+[取等与秩复算](https://github.com/the-omega-institute/trureturing-experiments/blob/623bfe09e4df8c2023428f570d9f9250657a2056/experiments/ch39-omega-research/replay/native-quotient-optimal-rank-replay.py)
+
+两个最优参考 $\rho_+=G_*/4$ 和 $\rho_-=(Y\otimes Y)\overline{\rho_+}(Y\otimes Y)$ 在每个标签上具有相同的严格步程和校准分数。该反酉变换把每个字面返回重叠取复共轭，因此保持实守卫及共轭封闭的六相位最大值。两态之差只含两个彼此对易的局部项，Bloch 向量范数分别为 $\sqrt3\,a$ 和 $\sqrt{11}\,a$，故迹距离为 $2\sqrt{11/3}\,m_*$。
+
+字面程序 $(231,231,231)$ 与 $(231,715,2)$ 同为三步，并回到同一个带符号登记 lift。两程序分别实现 $I$ 和 $Z\otimes Z$。复算在两个演化参考上核验了各自的正向程序以及正向接另一程序实际伴随的两条路线。在带符号的 Landau 测试中使用标量对比 $D$，相对算子的平方为 $I$，两个参考在每个标记上的校正读出均为 $e^{-i\gamma D}$。因此在以 RH 为输入的极限中，它们给出同一个带符号的素数幂系数。再用字面探针 $(231,231,7,30,429)$ 实现 $iI\otimes Y$，两个期望分别为 $-3ia$ 和 $3ia$，校准的虚部在绝对误差小于 $3a$ 时便能区分两态。这个构造采用同一寄存器上的原生受控比较。
+
+[同程程序与带符号探针复算](https://github.com/the-omega-institute/trureturing-experiments/blob/623bfe09e4df8c2023428f570d9f9250657a2056/experiments/ch39-omega-research/replay/native-quotient-landau-spin-flip-replay.py)
