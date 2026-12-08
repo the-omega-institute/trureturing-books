@@ -715,6 +715,57 @@ $$
 
 若记录仅给出 $|\Gamma|=\gamma$，先对等权的两种符号取条件平均，目标乘子即为 $\cos(\gamma h)$。随高度配比混合顶点 $1,-1$ 可精确重放这一投影通道。注册零–$\pi$ S 弧的[带符号位移回波](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)在其共同自旋框架条件下提供连续相位。
 
+#### 给定符号信息量的最优重放 {#ou-waist-sign-information-replay}
+
+保留绝对高度 $\gamma$。给定该高度，真实符号 $S=\pm1$ 等概率，观测者可按高度选择从 $S$ 到记录 $J$ 的经典通道。编译器使用 $(\gamma,J)$。记 $\ell=\log2$，以纳特度量条件互信息 $I=I(S;J\mid\gamma)$。在一个输出块内，令 $k=|\mathbb E(S\mid\gamma,J)|$。该块的符号信息为 $f(k)=\ell-H_{\rm Ber}((1+k)/2)$，其中 $H_{\rm Ber}$ 是二元熵。其目标乘子为 $\cos(h\gamma)+i\mathbb E(S\mid\gamma,J)\sin(h\gamma)$。
+
+把相位折到 $t=\operatorname{dist}(h\gamma,\pi\mathbb Z)\in[0,\pi/2]$。多边形最近边给出该块的最优半 diamond 损失 $e_k=a(k-k_0)_+$。在 $0<t\le\pi/3$ 时，
+
+$$
+a=\tfrac14\sin t,\qquad k_0=\sqrt3\tan(t/2).
+$$
+
+在 $\pi/3<t\le\pi/2$ 时，$a=\sin(5\pi/12)\sin t/2$，$k_0=[1-(2-\sqrt3)\cos t]/\sin t$。两式分别由从 $1$ 到 $e^{i\pi/3}$ 及从 $e^{i\pi/3}$ 到 $i$ 的边给出。固定实部时，超过对应边的点位于该边与单位圆弧之间。它们到支撑直线的正投影均落在边上。$t=0$ 时取 $k_0=1$，此处全部符号信息均可精确重放。
+
+令 $F_\gamma=f(k_0)$ 与 $E_\gamma=e_1$。在同一高度上，指定平均信息 $r$ 时，最小损失在 $r\le F_\gamma$ 时为零，其后沿直线到达 $(\ell,E_\gamma)$。因为 $f$ 递增且凸，$f^{-1}$ 凹，损失随 $r$ 在阈值以上为凹函数。所述直线给出下凸包，故对随机后验取平均时也成立。用一个公开标记，在偏置为 $k_0$ 的对称翻转与完全公开之间随机选择，即达这条线。给定高度至多需要三个记录值。若单位后验的总权重 $t$ 满足 $t\le k_0(1-t)$，在两个偏置 $\pm k_0$ 间分配剩余权重以使后验均值为零。若 $t\ge k_0(1-t)$，让剩余权重只用一个偏置，再分配 $\pm1$。在正斜率线段内部，达到最优要求后验偏置的绝对值只取 $k_0,1$。两个记录值恰在 $t=k_0(1-t)$ 时能同时满足这个条件和零均值。
+
+记逆平方高度权重为 $w_\gamma=m_\gamma/(Z_H\gamma^2)$、总零损失容量为 $I_0=\sum w_\gamma F_\gamma$。若 $I\le I_0$，可完全消去损失。若 $I>I_0$，按斜率 $s_\gamma=E_\gamma/(\ell-F_\gamma)$ 从低到高分配 $I-I_0$ 纳特，各高度最多分得 $u_\gamma=w_\gamma(\ell-F_\gamma)$。跳过零容量项。可数谱用测度 $\sum u_\gamma\delta_{s_\gamma}$ 的分位阈值 $\lambda$，先用满阈值以下容量，再按需分配阈值处容量。任意同总量分配 $x$ 与此分配 $x^*$ 的代价差为 $\sum(s_\gamma-\lambda)(x_\gamma-x^*_\gamma)\ge0$。
+
+零损失容量随谱截断改变。若 $H\to\infty$ 且 $hH\to0$，小角展开为 $f(k_0(t))=3t^2/8+O(t^4)$，故 $I_0\sim3h^2H\log H/(16\pi Z)$。若 $hH\to R\in(0,\infty]$，则
+
+$$
+I_0\sim\frac{h\log(1/h)}{2\pi Z}
+\int_0^R f\bigl(k_0(\operatorname{dist}(t,\pi\mathbb Z))\bigr)\,\frac{dt}{t^2}.
+$$
+
+在紧的正比例高度区间用零点计数。靠近零时 $f(k_0(t))=O(t^2)$，大高度侧用 $f\le\ell$ 控制积分尾。离散的精确共振点属于极限计数测度的零测集。
+
+对恒定偏置 $0<k\le1$，取 $Y_k=\min(H,k/h)$。若 $Y_k\to\infty$，则平均损失为 $k h(\log Y_k)^2/(16\pi Z)+O(kh\log Y_k)$。在 $\gamma\le Y_k$ 上，近 $1$ 的边给出 $e_k(h\gamma)=kh\gamma/4+O(h^2\gamma^2)$。当 $k\le1/2$，只有距 $\pi\mathbb Z$ 为 $O(k)$ 的相位有损失，且损失处处为 $O(k^2)$。较大的 $k$ 也满足同一上界。把该上界用于 $Y_k$ 以上的逆平方尾，便得到所述余项。
+
+固定 $0<I<\ell$，令 $v_\gamma=m_\gamma/(Z\gamma^2)$，按高度从低到高分配 $0\le q_\gamma\le1$ 直到 $\sum v_\gamma q_\gamma=I/\ell$。可部分使用最后一个高度。令 $H\to\infty$ 且 $h\downarrow0$，最优损失 $L_h(I)$ 满足 $L_h(I)/h\to\frac14\sum v_\gamma\gamma q_\gamma$。对固定高度，$F_\gamma\to0$、$s_\gamma/h\to\gamma/(4\ell)$。有限前缀给出上界。下界中，前缀之外至多提供 $\ell$ 乘以其概率质量的信息，先在有限前缀上取极限，再扩大前缀。若同一符号通道必须用于所有高度，固定 $I$ 时的最优损失为 $(I/\ell)h\log^2(\min(H,h^{-1}))/(16\pi Z)$ 的渐近量。确切符号以概率 $I/\ell$ 独立公开即可达到。下界来自 $f(k)\le\ell k$ 与固定偏置的相位损失估计，在任何 $k\ge\delta>0$ 上该估计一致成立。
+
+若符号观测通道与高度无关，零损失要求每个后验偏置都不超过各保留高度中最小的阈值。有限谱的零损失容量因此恰为该最小阈值的 $f$ 值。固定 $h>0$ 并保留全谱时，逐个将 Landau 定频估计用于 $e^{2inh\gamma}$。对固定 $n\ne0$，指数和为 $O(T)$，除以 $N(T)\sim T\log T/(2\pi)$ 后趋于零。由 Weyl 判据，$h\gamma$ 模 $\pi$ 等分布，故最小阈值的下确界为零。此时任何正的符号信息都会产生正的重放损失。 [零点定频和](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+接近完全保留时，令 $\rho=\ell-I\downarrow0$ 并取 $Y=\min(H,h^{-1},\rho^{-1})\to\infty$。此时 $L_h(\ell-\rho)\sim h(\log Y)^2/(16\pi Z)$。在 $\gamma\le Y$ 内，分配信息缺口相对于完全公开至多降低 $O(hY\rho)$ 的损失，因为 $s_\gamma\le h\gamma/(4\ell)$。这给出下界。若 $Y=\rho^{-1}$，只公开到常数倍的 $\rho^{-1}\log(1/\rho)$ 高度，就能把舍弃的符号信息压在 $\rho$ 以内，且主项的对数只多出 $O(\log\log Y)$。另两个截止占优时完全公开的损失已给出同阶上界。
+
+#### 抹去符号后的一次与两次重复读出 {#ou-waist-strict-guard-two-read}
+
+保留绝对高度 $\gamma$，让两次相干调用共享同一个隐藏符号，并令 $\theta=h\gamma$。测试者可在编译器定下相对门字与载体的分布后选择一次或两次重复。在这两个测试里，目标暗端口概率为 $p^*_m=(1-\cos(m\theta))/2$。编译器的相对字在重复间保持同一个，因而用严格守卫群的本征相位 $\alpha$ 给出 $p_m=(1-\mathbb E\cos(m\alpha))/2$。
+
+这两个概率的可实现集合是五个点 $(x,4x(1-x))$ 的凸包，其中 $x=0,1/4,1/2,3/4,1$。令 $p=p^*_1$，并取包含它的相邻区间 $[a,b]$。记弦斜率 $s=4(1-a-b)$。两个测试中的最坏绝对概率误差，最优值为
+
+$$
+D(\theta)=\frac{4(p-a)(b-p)}{1+|s|}.
+$$
+
+目标第二坐标高出该弦 $4(p-a)(b-p)$，弦的半平面给出下界。把第一坐标向提高弦值的方向移动 $D$，并把第二坐标下移 $D$，即可落在弦段上，因为 $D\le\min(p-a,b-p)$。混合相邻本征相位实现该点。两个测试同时精确，恰在相位属于 $\mu_4\cup\mu_6$ 时成立。分别编译单个测试时，一次测试用本征相位 $1,-1$，两次测试用 $1,i$，都可通过混合精确给出所需概率。 [共用相对字的重复读出](appendix-g-calibrated-path-noise.md#ou-actual-balanced-native-phase-resolution)
+
+测试者知道高度且可逐高度选择较差的测试时，最优平均误差为逆平方律下的 $\mathbb E D(h\gamma)$。近零有 $D(t)=t^2/16+O(t^4)$。若 $H\to\infty$ 且 $Hh\to0$，均值渐近为 $h^2H\log H/(32\pi Z)$。若 $Hh\to R\in(0,\infty]$，则渐近为 $h\log(1/h)/(2\pi Z)$ 乘以 $\int_0^R D(t)\,dt/t^2$。用缩放零点计数，并以小角界及逆平方尾控制两端。
+
+全谱积分值为 $\pi/6-\sqrt3/8-1/4$。偶性和周期 $\pi$ 把积分折成 $\int_0^{\pi/2}D(t)\csc^2 t\,dt$。记 $c=\cos t$，在 $[0,\pi/3]$ 上被积函数为 $(2c-1)/(8(1+c))$，在 $[\pi/3,\pi/2]$ 上为 $c(1-2c)/(4(1-c^2))$。积分分别为 $(2\pi/3-\sqrt3)/8$ 与 $\pi/12-1/4$。
+
+若测试使用两个相干控制位，可允许两次调用选不同的严格守卫字 $A,B$ 而仍得到同一个精确相位阈值。取载体纯化 $\psi$，四个环境分支为 $\psi,A\psi,B\psi,BA\psi$。设 $c=\cos\theta$。目标的两个一次调用分支相等，且两次调用分支为一次调用分支的 $2c$ 倍减去零次分支，因为 $e^{\pm i\theta}$ 满足同一个二次式。通道完全相等会保持环境分支的 Gram 矩阵，故这些向量关系在每个正权重的编译分量中依然成立。于是 $A\psi=B\psi$ 且 $(B^2-2cB+I)\psi=0$。由严格守卫谱的约束，只有当 $e^{i\theta}\in\mu_4\cup\mu_6$ 时才可精确重放。等号处按目标符号概率选取原生本征相位，并在各次调用中保留它。
+
 ## 以卦门和带符号自旋保存次序
 
 <a id="mirror-arc-clock-schedule-hexagram-parity"></a>

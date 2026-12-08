@@ -714,6 +714,57 @@ The classical output blocks are orthogonal. The common input $|+\rangle$ attains
 
 When the record gives only $|\Gamma|=\gamma$, average the two equally weighted signs at each height before comparing channels. The target multiplier is $\cos(\gamma h)$. A height-dependent mixture of the vertices $1,-1$ replays this projected channel exactly. The registered zero–$\pi$ S arc supplies a continuous phase through its [signed displacement echo](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference) under the common spin-frame contract.
 
+#### Optimal replay at a prescribed amount of sign information {#ou-waist-sign-information-replay}
+
+Keep absolute height $\gamma$. Conditional on height the true sign $S=\pm1$ is fair, and the observer may choose a height-dependent classical channel from $S$ to $J$. The compiler sees $(\gamma,J)$. Write $\ell=\log2$ and use nats for $I=I(S;J\mid\gamma)$. In one output block put $k=|\mathbb E(S\mid\gamma,J)|$. The block contributes $f(k)=\ell-H_{\rm Ber}((1+k)/2)$ nats, where $H_{\rm Ber}$ is binary entropy. Its target multiplier is $\cos(h\gamma)+i\mathbb E(S\mid\gamma,J)\sin(h\gamma)$.
+
+Fold the phase to $t=\operatorname{dist}(h\gamma,\pi\mathbb Z)\in[0,\pi/2]$. The closest polygon side gives optimal half-diamond loss $e_k=a(k-k_0)_+$. For $0<t\le\pi/3$,
+
+$$
+a=\tfrac14\sin t,\qquad k_0=\sqrt3\tan(t/2).
+$$
+
+For $\pi/3<t\le\pi/2$, $a=\sin(5\pi/12)\sin t/2$ and $k_0=[1-(2-\sqrt3)\cos t]/\sin t$. The sides run from $1$ to $e^{i\pi/3}$ and from $e^{i\pi/3}$ to $i$. At the chosen real coordinate, points above the corresponding side lie between the side and the unit-circle arc. Their orthogonal projections onto its supporting line land on the side. For $t=0$, set $k_0=1$, since every bias is replayable there.
+
+Put $F_\gamma=f(k_0)$ and $E_\gamma=e_1$. At a single height the minimum loss at mean information $r$ is zero up to $F_\gamma$ and then linear to $(\ell,E_\gamma)$. The function $f$ is increasing and convex, so $f^{-1}$ is concave and the pointwise loss as a function of $r$ is concave above the threshold. The stated line gives its lower convex envelope, which also bounds averages over random posteriors. An independent public tag selects either a symmetric sign flip of bias $k_0$ or full disclosure and attains the line. Three record values per height suffice. When the total unit-posterior weight $t$ satisfies $t\le k_0(1-t)$, split the remaining weight between $\pm k_0$ to center the posterior mean. For $t\ge k_0(1-t)$, use one threshold bias and split the unit weight between $\pm1$. In the interior of the paid segment, equality forces posterior magnitudes $k_0,1$. With two record values the zero-mean condition requires exactly $t=k_0(1-t)$.
+
+For inverse-square weights $w_\gamma=m_\gamma/(Z_H\gamma^2)$, the total zero-loss capacity is $I_0=\sum w_\gamma F_\gamma$. For $I\le I_0$ the optimum is zero. For $I>I_0$ allocate $I-I_0$ nats in increasing order of slope $s_\gamma=E_\gamma/(\ell-F_\gamma)$, allowing capacity $u_\gamma=w_\gamma(\ell-F_\gamma)$ at each height. Omit zero capacities. On a countable spectrum, use a quantile $\lambda$ of $\sum u_\gamma\delta_{s_\gamma}$, fill below it and use the required fraction at equality. For another allocation $x$ of the same total information, its excess cost over this allocation $x^*$ is $\sum(s_\gamma-\lambda)(x_\gamma-x^*_\gamma)\ge0$.
+
+If $H\to\infty$ and $hH\to0$, then $f(k_0(t))=3t^2/8+O(t^4)$ at small positive angles, giving $I_0\sim3h^2H\log H/(16\pi Z)$. If $hH\to R\in(0,\infty]$, then
+
+$$
+I_0\sim\frac{h\log(1/h)}{2\pi Z}
+\int_0^R f\bigl(k_0(\operatorname{dist}(t,\pi\mathbb Z))\bigr)\,\frac{dt}{t^2}.
+$$
+
+Use the zero count on compact positive rescaled height intervals. The bound $f(k_0(t))=O(t^2)$ near zero and $f\le\ell$ above a large height control the two ends. The exact resonances form a null set for the limiting counting density.
+
+For constant bias $0<k\le1$, set $Y_k=\min(H,k/h)$. If $Y_k\to\infty$, the average loss is $k h(\log Y_k)^2/(16\pi Z)+O(kh\log Y_k)$. The side near $1$ gives $e_k(h\gamma)=kh\gamma/4+O(h^2\gamma^2)$ for $\gamma\le Y_k$. For $k\le1/2$, positive loss is confined to phases within $O(k)$ of $\pi\mathbb Z$ and is everywhere $O(k^2)$. The same global bound holds for larger $k$ by boundedness. Applying this bound to the inverse-square tail above $Y_k$ gives the stated remainder.
+
+For fixed $0<I<\ell$, write $v_\gamma=m_\gamma/(Z\gamma^2)$, and fill $0\le q_\gamma\le1$ in order of increasing height until $\sum v_\gamma q_\gamma=I/\ell$, with fractional use of the last height if needed. As $H\to\infty$ and $h\downarrow0$, the optimal loss satisfies $L_h(I)/h\to\frac14\sum v_\gamma\gamma q_\gamma$. At each fixed height, $F_\gamma\to0$ and $s_\gamma/h\to\gamma/(4\ell)$. A finite prefix supplies the upper bound. For the lower bound, the heights beyond a finite prefix supply at most $\ell$ times their probability mass in information. Take the finite-prefix limit before growing the prefix. If one sign channel must apply at all heights, the optimal loss at fixed $I$ is instead asymptotic to $(I/\ell)h\log^2(\min(H,h^{-1}))/(16\pi Z)$. Independent full disclosure with probability $I/\ell$ attains it. The lower bound uses $f(k)\le\ell k$ and the fixed-bias loss estimate, uniformly on any $k\ge\delta>0$.
+
+For a sign channel independent of height, every posterior bias must stay below the smallest retained threshold to attain zero loss. On a finite spectrum its exact zero-loss capacity is $f$ of that threshold. For fixed $h>0$ and the full spectrum, the fixed-frequency Landau bound gives $O(T)$ for the sum of $e^{2inh\gamma}$ at each fixed $n\ne0$, including prime-power frequencies. Dividing by $N(T)\sim T\log T/(2\pi)$ gives zero limiting Fourier coefficients. Weyl equidistribution of $h\gamma$ modulo $\pi$ makes the infimum of the thresholds zero. Any positive sign information from a common channel then incurs positive replay loss. [Fixed-frequency zero sums](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+Close to full retention, put $\rho=\ell-I\downarrow0$ and $Y=\min(H,h^{-1},\rho^{-1})\to\infty$. Then $L_h(\ell-\rho)\sim h(\log Y)^2/(16\pi Z)$. For $\gamma\le Y$, a deficit from full disclosure reduces the loss by at most $O(hY\rho)$ since $s_\gamma\le h\gamma/(4\ell)$. This gives the lower bound. If $Y=\rho^{-1}$, disclosing only below a sufficiently large multiple of $\rho^{-1}\log(1/\rho)$ loses at most $\rho$ nats and adds at most $O(\log\log Y)$ to the cutoff logarithm. If either other cutoff is smaller, full disclosure gives the matching upper bound.
+
+#### One and two repetitions after erasing the sign {#ou-waist-strict-guard-two-read}
+
+Keep absolute height $\gamma$, use the same hidden sign for both coherent calls and put $\theta=h\gamma$. The tester chooses one or two repetitions after the compiler commits to its distribution of relative words and carrier states. The target dark probabilities are $p^*_m=(1-\cos(m\theta))/2$. The compiler retains one relative word across the repetitions, giving $p_m=(1-\mathbb E\cos(m\alpha))/2$ with strict-guard eigenphase $\alpha$.
+
+The attainable probability pairs are the convex hull of $(x,4x(1-x))$ at $x=0,1/4,1/2,3/4,1$. Put $p=p^*_1$, take its adjacent interval $[a,b]$, and let $s=4(1-a-b)$ be the slope of the chord. The optimum worst absolute probability error over the two tests is
+
+$$
+D(\theta)=\frac{4(p-a)(b-p)}{1+|s|}.
+$$
+
+The ideal second coordinate lies $4(p-a)(b-p)$ above the chord, and its supporting half-plane gives the lower bound. Move the first coordinate by $D$ in the direction of increasing chord height and lower the second coordinate by $D$. This lands on the chord because $D\le\min(p-a,b-p)$. A mixture of its two native eigenphases realizes the pair. Both tests are exact together precisely at target phases in $\mu_4\cup\mu_6$. With a separate compiler for each test, a mixture of eigenphases $1,-1$ matches the one-call probability and a mixture of $1,i$ matches the two-call probability. [Repeated relative word](appendix-g-calibrated-path-noise.md#ou-actual-balanced-native-phase-resolution)
+
+When the tester sees the height and may select the worse conditional test, the optimum average error is $\mathbb E D(h\gamma)$ under the inverse-square weights. Near zero $D(t)=t^2/16+O(t^4)$. If $H\to\infty$ and $Hh\to0$, the mean is asymptotic to $h^2H\log H/(32\pi Z)$. If $Hh\to R\in(0,\infty]$, it is asymptotic to $h\log(1/h)/(2\pi Z)$ times $\int_0^R D(t)\,dt/t^2$. Apply the rescaled zero count, with the small-angle bound and the inverse-square tail controlling the ends.
+
+The full integral is $\pi/6-\sqrt3/8-1/4$. Evenness and period $\pi$ fold the integral to $\int_0^{\pi/2}D(t)\csc^2 t\,dt$. With $c=\cos t$, its integrand is $(2c-1)/(8(1+c))$ on $[0,\pi/3]$ and $c(1-2c)/(4(1-c^2))$ on $[\pi/3,\pi/2]$. The respective integrals are $(2\pi/3-\sqrt3)/8$ and $\pi/12-1/4$.
+
+The exact phase threshold survives different strict words $A,B$ on two coherent control bits. For a purification $\psi$ of the carrier the four environment branches are $\psi,A\psi,B\psi,BA\psi$. Put $c=\cos\theta$. In the target, the two weight-one branches agree and the weight-two branch equals $2c$ times the weight-one branch minus the weight-zero branch, since both $e^{\pm i\theta}$ satisfy the same quadratic. Channel equality preserves the branch Gram matrix and hence these vector relations in every positive-weight compiler component. Thus $A\psi=B\psi$ and $(B^2-2cB+I)\psi=0$. Its spectral support requires $e^{i\theta}\in\mu_4\cup\mu_6$. At those phases, choose the native eigenphase with the target sign probabilities and retain it across the calls.
+
 ## Recording order in gate addresses and signed spin
 
 <a id="mirror-arc-clock-schedule-hexagram-parity"></a>
