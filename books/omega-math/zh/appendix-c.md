@@ -6,6 +6,8 @@
 
 相对固定高度，[近实轴标量证书](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-near-real-scalar-certificate)利用正峰与完整发生次数上界，直接证明每个不交窗口恰有一次出现；它不要求预先取得简单参考谱。完整手工论证同时给出单位峰高尺度的容限、真实重根对照与名义探针位置误差，明确缩小高度所增加的采集要求。 [预定上峰网格](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-count-free-grid)进一步在局部认证中去掉计数与源中心输入；另加完整源间距承诺，才能保证每份报告都通过。其完整证明给出匹配的非自适应查询阶及无计数位置登记界，并区分正外部项与带符号误差。 [自适应二分证明](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-adaptive-scalar-certificate)随后只细分未通过窗口，以逐层峰值计费取得更少查询；它严格区分无计数／间距输入的半判定与设计深度下的有限承诺判别，保留定位及完整尾项要求。
 
+[实际 ξ 采集专题](appendix-c-actual-xi-acquisition.md#sec-om-appc-actual-xi-acquisition)随后从已有补偿 ξ 展开、无极点 θ 积分及有理商包围，在数学上供应完整标量。其完整手工证明区分逐查询终止与有限窗口单重性半判定；未提供已实现的评估器或实际零点证书。
+
 ## C.1 保留非线性项的 Newton 误差传播 {#sec-om-appc-newton-errors}
 
 设 $d\ge1$，$P(x)=\sum_{k=0}^dc_kx^{d-k}$ 为实首一多项式，$c_0=1$。其前 $d$ 个幂和记为 $p_i$；对于自伴 $d\times d$ 矩阵的特征多项式，$p_i=\operatorname{Tr}(A^i)$，特征值按重数计。Newton 恒等式给出

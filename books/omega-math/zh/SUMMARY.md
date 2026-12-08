@@ -45,3 +45,4 @@
 - [附录 B 传统数学与 OMEGA MATH 对照词典与证据总账](appendix-b.md)
 - [附录 C 有限迹精度与单谱证书](appendix-c.md)
   - [稀疏 Cauchy 采集与单重性三次精度](appendix-c-sparse-cauchy-acquisition.md)
+  - [实际 ξ 标量采集与有限窗口单重性半判定](appendix-c-actual-xi-acquisition.md)
