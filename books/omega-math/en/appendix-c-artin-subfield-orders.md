@@ -214,6 +214,116 @@ Even every untwisted subgroup average $e_H$ is nonnegative, without an exhaustiv
 
 To realize only the local-order interface, set $F_3(t)=t^{-1}$, $F_5(t)=t$ and every other $F_\chi(t)=1$. Each formal cyclic twisted product and fixed-field product has no pole; the regular product is $t^2$, while $F_3$ has a pole. These germs have no supplied arithmetic Euler factors, global growth, conductors or actual Hecke realization. They are **not a counterexample to Artin's conjecture**. They prove only that the finite observations stated here cannot extend the small-order argument to $m=2$, even after adding nonnegative orders for every subgroup product.
 
+## All subgroup twists: sharp thresholds {#sec-om-appc-all-subgroup-a5}
+
+The degree-two model above requires only cyclic twists and untwisted averages for every subgroup to be nonnegative. It fails when noncyclic linear twists are retained: the multiplicity of the sign character in $\chi_5-\chi_3$ is $-1$ on either an $S_3$ or an order-ten dihedral $D_5$ subgroup. These additional readings also come from Hecke functions. We now determine the stronger interface's exact boundary, still by a manual finite-character argument.
+
+Add $\chi_3'$ and $\chi_4$, ordering the complete irreducible family as $(1,\chi_3,\chi_3',\chi_4,\chi_5)$. The character $\chi_3'$ comes from conjugating the rotation representation by an odd permutation; $\chi_4$ is the five-letter permutation representation with its constant line removed. On the same class order their values are
+
+$$
+\chi_3'=(3,-1,0,\phi',\phi),\qquad
+\chi_4=(4,0,1,-1,-1).
+$$
+
+Together with the trivial character and the previous table, these rows are pairwise orthogonal of norm one; the constructions supply actual representations. Their squared degrees sum to $1+9+9+16+25=60$, proving completeness. Put
+
+$$
+\begin{aligned}
+\Theta&=a\,1+b\chi_3+c\chi_3'+d\chi_4+e\chi_5,\\
+s&=b+c,\qquad m=\Theta(1)=a+3s+4d+5e,
+\end{aligned}
+$$
+
+with integer coefficients. Write $v(H,\lambda)$ for the row of five restriction multiplicities $\langle\chi|_H,\lambda\rangle_H$; its dot product with $(a,b,c,d,e)$ is the twisted reading. The symbol $\varepsilon$ denotes the respective nontrivial sign character; each character sharing a cell gives that row separately.
+
+| Subgroup | Linear character | $v(H,\lambda)$ |
+| --- | --- | --- |
+| $1$ | $1$ | $(1,3,3,4,5)$ |
+| $C_2$ | $1$ | $(1,1,1,2,3)$ |
+| $C_2$ | $\varepsilon$ | $(0,2,2,2,2)$ |
+| $C_3$ | $1$ | $(1,1,1,2,1)$ |
+| $C_3$ | $\lambda,\lambda^{-1}$ | $(0,1,1,1,2)$ |
+| $C_5$ | $1$ | $(1,1,1,0,1)$ |
+| $C_5$ | $\lambda,\lambda^{-1}$ | $(0,1,0,1,1)$ |
+| $C_5$ | $\lambda^2,\lambda^{-2}$ | $(0,0,1,1,1)$ |
+| $V_4$ | $1$ | $(1,0,0,1,2)$ |
+| $V_4$ | Each nontrivial character | $(0,1,1,1,1)$ |
+| $S_3$ | $1$ | $(1,0,0,1,1)$ |
+| $S_3$ | $\varepsilon$ | $(0,1,1,1,0)$ |
+| $D_5$ | $1$ | $(1,0,0,0,1)$ |
+| $D_5$ | $\varepsilon$ | $(0,1,1,0,0)$ |
+| $A_4$ | $1$ | $(1,0,0,1,0)$ |
+| $A_4$ | $\omega,\omega^{-1}$ | $(0,0,0,0,1)$ |
+| $A_5$ | $1$ | $(1,0,0,0,0)$ |
+
+The $C_5$ label still satisfies $\chi_3|_{C_5}=1+\lambda+\lambda^{-1}$; swapping the five-cycle classes exchanges the two nontrivial pairs. Recompute the table exactly by averaging $|H|^{-1}\sum_{h\in H}\chi(h)\overline{\lambda(h)}$. An $S_3$ has three involutions and two elements of order three; a $D_5$ has five involutions and two elements in each five-cycle class; a $V_4$ has three involutions. An $A_4$ has three involutions and eight three-cycles; a nontrivial cubic character takes values $\omega,\omega^{-1}$ on two sets of four three-cycles, with sum $-1$. The cyclic rows follow from the preceding eigenvalue decompositions, and $\chi_4|_{C_5}$ is the sum of all four nontrivial characters. These averages give every displayed row.
+
+No subgroup type is omitted. The class sizes $1,15,20,12,12$ show that no nontrivial proper union of classes containing the identity has size dividing $60$, so $A_5$ is simple. Subgroups of orders $15,20,30$ would give faithful coset actions into $S_4,S_3,S_2$, contradicting orders. The remaining possible proper-subgroup orders are $1,2,3,4,5,6,10,12$. There are no elements of order $4,6,10$, so subgroups of those orders are respectively $V_4,S_3,D_5$. An order-twelve subgroup fixes a letter: otherwise its five-letter orbits must have sizes $3+2$, whose partition stabilizer in $A_5$ has order six. It is therefore a point stabilizer $A_4$. The averages depend only on these types and the specified five-cycle labels, covering every embedding.
+
+Define seven integers
+
+$$
+\begin{aligned}
+R_0&=a,&R_1&=e,&R_2&=a+d,\\
+R_3&=s,&R_4&=s+d,\\
+R_5&=b+d+e,&R_6&=c+d+e.
+\end{aligned}
+$$
+
+**The exact positivity cone.** Every subgroup linear-twist reading is nonnegative if and only if $R_0,\ldots,R_6\ge0$. Necessity uses actual rows: respectively $A_5$ trivial, $A_4$ nontrivial, $A_4$ trivial, $D_5$ sign, $S_3$ sign and the two nontrivial $C_5$ pairs. The following identities prove sufficiency completely; multiple entries follow the preceding table's row order.
+
+| Subgroup | Nonnegative integer combinations for the readings |
+| --- | --- |
+| $1$ | $m=R_2+3R_4+5R_1$ |
+| $C_2$ | $R_2+R_4+3R_1$; $2R_4+2R_1$ |
+| $C_3$ | $R_2+R_4+R_1$; $R_4+2R_1$ |
+| $C_5$ | $R_0+R_3+R_1$; $R_5$; $R_6$ |
+| $V_4$ | $R_2+2R_1$; $R_4+R_1$ |
+| $S_3$ | $R_2+R_1$; $R_4$ |
+| $D_5$ | $R_0+R_1$; $R_3$ |
+| $A_4$ | $R_2$; $R_1$ |
+| $A_5$ | $R_0$ |
+
+This proves equivalence for all integer coefficients, and gives $m\ge0$, without a bounded enumeration.
+
+**Where can a negative coefficient first occur?** The cone already gives $a,e\ge0$. If $b<0$, integrality and $R_5\ge0$ imply $t=d+e\ge1$. Since $s\ge0$,
+
+$$
+m=a+3s+4t+e\ge4.
+$$
+
+The same argument applies to $c<0$. Equality forces $a=s=e=0,d=1$; using $b+c=0$ and $b,c\ge-1$, the only vectors with a negative coefficient are $(0,-1,1,1,0)$ and $(0,1,-1,1,0)$.
+
+If $d=-k<0$, $k\ge1$, then $m=R_2+3R_4+5e$. For $e\ge1$, $m\ge5$. For $e=0$, the inequalities $R_5,R_6\ge0$ give $b,c\ge k$, so $R_4=s-k\ge k$ and $m\ge3k\ge3$. Equality $m=3$ forces $k=1$, $R_2=0$ and $R_4=1$, giving the unique vector
+
+$$
+n_3=(1,1,1,-1,0),\qquad
+\Theta_3=1+\chi_3+\chi_3'-\chi_4.
+$$
+
+Its seven readings are $(1,0,0,2,1,0,0)$, all nonnegative. Thus every irreducible coefficient is nonnegative for $m\le2$, and the degree list further forces the vector $(m,0,0,0,0)$. At $m=3$, the possibilities besides $3\cdot1,\chi_3,\chi_3'$ consist of the single signed character $\Theta_3$.
+
+If also $a=0$, then $R_2=d\ge0$, so only $b$ or $c$ can be negative. The preceding proof moves the first signed degree to four, with equality precisely at
+
+$$
+n_4=(0,-1,1,1,0),\qquad
+\Theta_4=\chi_4+\chi_3'-\chi_3,
+$$
+
+or its exchange of $b,c$. The seven readings of $n_4$ are $(0,0,1,0,1,0,2)$; exchanging the labels preserves nonnegativity. This proves sharpness and classifies every signed equality case at threshold $3$, or threshold $4$ when the trivial-factor order is zero.
+
+Both examples even restrict to genuine characters on every proper subgroup. Let $\eta$ be the degree-three irreducible of $A_4$, $\sigma$ the degree-two standard character of $S_3$, and $\tau_1,\tau_2$ the degree-two rotation characters of $D_5$, labelled so that $\chi_3|_{D_5}=\varepsilon+\tau_1$. Then
+
+| Subgroup | Restriction of $\Theta_3$ | Restriction of $\Theta_4$ |
+| --- | --- | --- |
+| $A_4$ | $\eta$ | $1+\eta$ |
+| $S_3$ | $\varepsilon+\sigma$ | $1+\varepsilon+\sigma$ |
+| $D_5$ | $1+2\varepsilon$ | $2\tau_2$ |
+
+Check term by term using $\chi_3|_{A_4}=\chi_3'|_{A_4}=\eta$, $\chi_4|_{A_4}=1+\eta$; $\chi_3|_{S_3}=\chi_3'|_{S_3}=\varepsilon+\sigma$, $\chi_4|_{S_3}=1+\varepsilon+\sigma$; and $\chi_3'|_{D_5}=\varepsilon+\tau_2$, $\chi_4|_{D_5}=\tau_1+\tau_2$. Each agrees with the character table. Every other proper subgroup lies in one of these types: $C_2,C_3,V_4$ lie in point stabilizers, and $C_5$ lies in its dihedral normalizer. Restriction preserves genuine characters. Thus even checking all irreducible multiplicities on every proper subgroup cannot exclude these negative global coefficients.
+
+Local germs realize both order models exactly. Set $F_\chi(t)=t^{n_\chi}$, using $n_3$ or $n_4$. All subgroup linear-twist products are holomorphic; the regular products are $t^3,t^4$, while respectively $F_4$ or $F_3$ has a pole. Both preserve usual conjugation reality; exchanging the two real degree-three characters is a different character-table Galois symmetry. No common arithmetic Euler factors, global Hecke identities, functional equations or arithmetic realization are supplied. Sharpness concerns the specified local-order observation model, not a construction of actual Artin poles.
+
 ## Returning to actual arithmetic orders
 
 Let $K/\mathbb Q$ be finite Galois with group $G$. At a point $0<\operatorname{Re}\rho<1$, assume the actual Artin functions have nonzero meromorphic germs. Artin formalism, including ramified factors, gives
@@ -258,6 +368,10 @@ $$
 \zeta_A(s)=\prod_{\chi(1)=1}L_k(s,\chi).
 $$
 
-Every linear factor is holomorphic in the open strip, so $\zeta_A(\rho)\ne0$ forces all linear orders to vanish. If the same point is a zero of $\zeta_K$, its order cannot be one and must be at least two. For perfect $G$, $A=k$. New Dedekind zeros in general nonabelian extensions thus have a different multiplicity target from an individual primitive factor. No such actual zero is exhibited here, and poles hidden at multiple zeros have not been excluded. The preceding $A_5$ germ model explains precisely why the finite constraints alone are insufficient.
+Every linear factor is holomorphic in the open strip, so $\zeta_A(\rho)\ne0$ forces all linear orders to vanish. If the same point is a zero of $\zeta_K$, its order cannot be one and must be at least two. For perfect $G$, $A=k$. New Dedekind zeros in general nonabelian extensions thus have a different multiplicity target from an individual primitive factor. No such actual zero is exhibited here. The degree-two cyclic obstruction and the degree-three/four obstructions for all subgroup twists have different input scopes.
+
+**Stronger local consequences for $A_5$.** The induction formula does not require cyclic $H$: every linear $\lambda$ of any $H\le G$ factors through $H/\ker\lambda$ and corresponds to a finite-order Hecke function over $K^H$. The same Brauer meromorphy, Artin induction and one-dimensional reciprocity inputs therefore give $\sum_\chi\langle\chi|_H,\lambda\rangle_H n_\chi\ge0$, without assuming higher-dimensional Artin holomorphy. For $G=A_5$, put $a=\operatorname{ord}_\rho\zeta_k$ and $m=\operatorname{ord}_\rho\zeta_K$ and apply the seven inequalities above.
+
+If $m\le2$, every irreducible factor is holomorphic, and only the trivial factor can have nonzero order, namely $a=m$. If $\zeta_k(\rho)\ne0$ and $m\le3$, every factor is again holomorphic; if $\rho$ is a zero of $\zeta_K$, then $m=3$ and exactly one degree-three factor has a simple zero, all others being nonzero. This follows from the nonnegative-coefficient degree sum $m=3b+3c+4d+5e$. Conversely, a pole in any factor requires $m\ge3$; equality permits only $n_3$, including a simple base-field zero. With nonvanishing base-field zeta it requires $m\ge4$, and equality at this local-order interface permits only $n_4$ and its label exchange. A simple zero of a degree-three factor can contribute a triple zero to the regular product; these are different simplicity questions. These are conditional local conclusions with standard analytic inputs retained. No actual point meeting their premises is exhibited, and no general Artin holomorphy, GRH or all-height simplicity is proved.
 
 For cyclic cubic extensions of $\mathbb Q$, these characters belong to Dirichlet theory, whose covered scope already supplies their strip holomorphy and zero localization. No new localization problem is asserted here. Simplicity of each actual factor's zeros remains a separate question. Neither the finite reconstruction nor the polynomial model resolves it, or the general Hecke, Dedekind or Artin frontiers.
