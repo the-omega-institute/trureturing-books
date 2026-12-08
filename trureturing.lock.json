@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "acbfc31cffe8313b058a7da8a5504a6fedbb7334",
-  "pinned_at": "2026-12-08T03:48:02Z",
+  "commit": "2f4e7669414a92e73d929d617cc4264a4c0d3994",
+  "pinned_at": "2026-12-08T05:08:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1888,11 +1888,24 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleQuadratic.gap_coefficient_right_quadratic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleQuadratic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.ZeroScaleQuadratic.gap_coefficient_right_quadratic",
+      "kind": "theorem",
+      "statement_id": "sha256:26c2359b14bdbeac0dc3bbf9a517a0e0796e77fd0b2669ce0a179a02c0eab623",
+      "line": 264,
+      "signature": "theorem gap_coefficient_right_quadratic : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleSlope.gap_coefficient_right_slope": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleSlope",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.ZeroScaleSlope.gap_coefficient_right_slope",
       "kind": "theorem",
-      "statement_id": "sha256:8c5c4600003a01ae2aeba7743fa9a0415cce890c91b9ae6d73ee1d223f69b41f",
+      "statement_id": "sha256:3f985a0728097ba0132878e0e556d360fed58f6abe0b736e3632765126d47bee",
       "line": 155,
       "signature": "theorem gap_coefficient_right_slope : let profile",
       "axioms": [
