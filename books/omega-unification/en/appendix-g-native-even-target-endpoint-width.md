@@ -737,3 +737,248 @@ On the left band $\delta\asymp1/\log X$ and $w=\Delta$. On the right band $\lamb
 In the inward regime $\Delta=o(\delta)$, width selection retains these sharp rates even if the function used to find the tuning level is a continuous proxy for $F_R$ of uniform error $O(\Delta)$ in the derivative neighborhood. The pilot reconstruction and fitting use the exact calibration. More generally, let the certified proxy error be $\epsilon_X$ and suppose a known bound $\rho\ge\Delta+\epsilon_X$ satisfies $\rho=o(\delta)$. Then the upper formula holds with $\rho$ in place of $w$.
 
 Indeed the proxy has a zero along the proportional inward ray between fixed positive multiples of $\delta$. Its true $W_R$ is $O(\rho)$ and its gaps remain of order $\delta$. Use this tuple for the near choice. Starting there and moving the last width inward, choose the proxy level $\kappa B/A+\epsilon_X$. By continuity the proxy reaches this level, and the true value belongs to $[\kappa B/A,\kappa B/A+2\epsilon_X]$. The legality test forces the same residual sign, and $W_R=O(\rho+B/A)$. The fit comparisons apply with $\rho$ since $B/(\rho^2\delta^{k-1})\le B/(\Delta^2\delta^{k-1})$. For error $O(\Delta)$ one can use $\rho\asymp\Delta$. For instance the uniform target-variable derivative bound gives this tolerance when width selection uses a nominal target within an interval of radius $O(\Delta)$ around the unit-weight target.
+
+## Width conditioning and the next nonlinear noise regime for fixed even target counts {#ou-native-even-endpoint-conditioning}
+
+Take the deterministic calibrated two-plane model, a fixed even $k\ge2$, a fixed positive width band with endpoint $1$, and at most $k$ adaptive paired queries. Use the [signed endpoint scales](#ou-native-even-endpoint-signed-all-noise) $w=\Delta+\lambda$, $D=w+\delta$, legal offset radius $d$, residue scale $B$, native noise radius $\xi$, and reconstructed noise scale $E=\xi/s_\theta$ for $s_\theta>0$. Here $\Delta$ is the weighted radius of the target cluster, and $\delta,\lambda$ are the inward and outward parts of the coincident-node interpolation deficit at a weight-one target. Assume $B=o(D^{k-1})$. Define
+
+$$
+Z(E,u)=\min\left\{B,\max\left\{(Bw^2 E)^{1/3},
+\min\left(\frac{u}{D^{k-1}},\big(B^{k-1}E^{k-1}u^2\big)^{1/(3k-1)}\right)\right\}\right\}.
+$$
+
+The low-noise risk is of order $d\sqrt{wE}/B$ for $0<E\le wB^2$, uniformly in positive plane angle. The noiseless risk is zero. For $E\ge w B^2$,
+
+$$
+\frac dB\max\{Z(E,\xi),\min(B,E)\}
+\ \lesssim\ \mathfrak R_X^{\mathrm{ad},k}(E)
+\ \lesssim\ \frac dB Z(E,E).
+$$
+
+The two bounds match for angles with $s_\theta$ bounded below. At $E=wB^2$ both envelopes match the low-noise rate since $B/D^{k-1}=o(1)$. Under the stronger $B=o(w^2D^{k-1})$, the cubic regime alone extends to saturation at every positive angle.
+
+### Finite-scale width geometry
+
+Use $h_R=I_RH_X$, $W_R=\max_iw_i|h_R(-y_i)|$, and the signed endpoint value $F_R=-\sigma h_R(-y_*)$, with $r_j=1+\sigma s_j$. The [even endpoint interpolation theorem](#ou-native-even-endpoint-derivatives) gives $W_R\gtrsim\Delta$, uniform coefficient and evaluation derivative bounds, and $W_R\le |F_R|+C\Delta$. The inward derivatives of $F_R$ are bounded between two fixed positive constants in a fixed neighborhood of the all-endpoint tuple, including collisions. On the compact complement the signed limiting value is bounded below by a positive constant. These facts imply
+
+$$
+W_R\gtrsim w,\qquad W_R=O(1),\qquad \operatorname{diam}R\lesssim D+W_R.
+$$
+
+Indeed an outward shift $\lambda$ bounds $F_R$ below in the neighborhood and the compact complement. In the neighborhood integration along the inward ray gives $F_R\ge -\delta+c\max_j s_j$, which yields the diameter bound there. The compact complement satisfies the same inequality up to constants.
+
+Choose a near tuple with inward distances $s_j=tv_j$ for fixed $0<v_1<\cdots<v_k$ and $t\asymp D$, giving $W_R=O(w)$. If $\delta>w$, choose the ray zero of $F_R$ at $t\asymp\delta$. If $\delta\le w$, any fixed multiple of $D$ suffices by the derivative bound and $|F_0|\le D$. The first near width is the pilot throughout. A separated design with the same first width and all other widths at fixed interior locations also exists. Legality of $p=h_R/W_R$ in the normalized offset model gives $B/w\lesssim X^{-1/2}$ by the positive-resolvent comparison.
+
+For any $S\ge D$ tending to zero, place the $k-1$ other widths at inward distances $s_1+S,\ldots,s_1+(k-1)S$ to obtain a spread tuple with $W_R=O(S)$. Either this tuple or the near tuple can serve as the start of a last-node tuning family. Move only the largest inward distance to a small fixed $s_0$ within the derivative neighborhood. Its separation from earlier nodes only grows. The signed value increases to a fixed positive level, and whenever the starting value is already above the desired positive level, use the starting tuple. Otherwise select the unique width attaining that level. If the starting diameter is of order $S$ and the starting norm bound is $v$, then the tuned width at specified level $b$ has $F_R\ge b$, $W_R\lesssim v+b$, and cardinal polynomial weighted norms $O(S^{-(k-1)})$. For the near tuple take $S=D,v=w$; for the spread tuple take $v=S$.
+
+### Upper bound
+
+The normalized readings are $Z_j=n+(c+t_j)m$, where $t_1=0$. Uniformly bounded compatible vectors and calibrated inverse error $O(E)$ give the pilot bound $|c^2-A^2|\lesssim E$, residual-vector discrepancy $O(E)$, and the inner-product bound $|ct_j-c't_j'|\lesssim E$ for any two compatible fits. Here $A=\sqrt{(\|\widetilde Z_1\|^2-1)_+}$. Aligning a largest residual gives one common sign in which all residual coefficient differences are $O(E)$. The fit polynomial is $q=ch_R+\sum_{j\ge2}t_j\ell_j$, where $\ell_j(r_i)=H_X(r_j)\mathbf1_{i=j}$.
+
+For $E\le wB^2$, use threshold $L\sqrt{E/w}$ for a large fixed $L$. Below the threshold the near design and common residual orientation give weighted diameter $O(\sqrt{wE}+E/D^{k-1})=O(\sqrt{wE})$. Above it, use the separated design and orient $c,c'>0$. The norm pilot gives $|c-c'|=O(E/A)$, while equal-sign residuals differ by $O(E)$ and opposite-sign residuals differ by $O(E/A)$ by the inner-product bound. The separated cardinal polynomials and $W_R=O(1)$ then give diameter $O(E+E/A)=O(\sqrt{wE})$. Fixed distinct widths suffice at zero noise by the corrected Gram identity.
+
+For $E\ge wB^2$, set $z=Z(E,E)$; if $z=B$, output zero. Otherwise, select the near starting tuple with $v=w, S=D$ if $E/z\le D^{k-1}$. If $E/z>D^{k-1}$, set $v=S=(E/z)^{1/(k-1)}$ and use the spread starting tuple. In the first case $z^3\ge BE w^2$. In the second case $z<E/D^{k-1}$ gives $z\ge (B^{k-1}E^{k+1})^{1/(3k-1)}$, whence $z^3\ge BE S^2$. Thus in both cases $E/S^{k-1}\le z$ and $z^3\ge BE v^2$. In the spread case one also has $z^2\ge B S^{k+1}$, so $S^{k+1}\le z^2/B<B\to0$; this makes the proposed widths admissible.
+
+With $T=Lz/v$ one has $T\ge L\max(B,\sqrt E)$ for large $X$. In the near case this follows from $E\ge w B^2$, $z^3\ge BE w^2$ and $z<B$, since the latter forces $E<B^2/w^2$. In the spread case $z/S\ge \sqrt{B S^{k-1}}\ge B$ by $B=o(D^{k-1})$. Also $S^{k+1}\le z^2/B<z$ implies $z/S\ge\sqrt{z S^{k-1}}=\sqrt E$.
+
+If $A\le T$, use the starting tuple and align residuals. The fit diameter is $O(vT+E/S^{k-1})=O(z)$. Otherwise orient both fits with $c,c'>0$ and use the last-node tuning at $b=\kappa B/A$. The fixed $\kappa$ is chosen first and then $L$ makes the level feasible. Each fit's residual evaluation at the weight-one target, multiplied by $-\sigma$, is at most $(2-\kappa/2)B$. Opposite common sign of the residuals would make their sum at most $C E/S^{k-1}\le Cz<CB$ in absolute value. Choose $\kappa$ to rule this out. With the residual signs aligned in the positive-pilot orientation, the diameter is
+
+$$
+O\left(E/S^{k-1}+(E/A)(v+B/A)\right)=O(z),
+$$
+
+using $v E/T\le vT$ and $BE/T^2\le z/L^2$. The cardinal coefficient bound depends only on the fixed geometry, so the order of choosing $\kappa$ and $L$ causes no circularity. Select any compatible fit and convert the weighted distance by $d/(2B)$.
+
+### Lower bound
+
+For $E\le wB^2$, the symmetric-frame pair from the [signed endpoint proof](#ou-native-even-endpoint-signed-all-noise) applies with $a=\alpha\sqrt{E/w}$ and last residual size $t=\alpha\sqrt{wE}$, since $W_R\gtrsim w$ for every padded tuple. It gives the matching low-noise order. The same two causal constructions give the cubic lower bound for $wB^2\le E\le B^2/w^2$, with $a=\alpha(BE/w)^{1/3}$, $z_0=wa$, and $a=o(1)$ because $B/w=o(1)$. For clarity, in the branch $aW_R>B$ the cancelling polynomial has residual coefficient $t_0=O(aW_R)$, using $|h_R(-y_*)|\le W_R$. Varying the frame by $b=\eta z_0/W_R$ changes the normalized residual multiplier by $O(ab)$ and the weighted residual polynomial by $O(a^2W_R b)$. This establishes legality and the requisite weak discrepancy $O(ab)=O(\eta\alpha^3 E)$ throughout the cubic interval. The zero estimator supplies the upper cap, and monotonicity supplies the cubic lower cap. An independent direct lower bound takes $q=0$ and $q=\eta\min(B,E)$ constant in one common frame with $m$ a weakest direction, giving polynomial error $\gtrsim\min(B,E)$.
+
+To prove the other part of $Z(E,\xi)$, put
+
+$$
+z=\beta\min\left\{B,\frac{\xi}{D^{k-1}},
+(B^{k-1}E^{k-1}\xi^2)^{1/(3k-1)}\right\},\quad
+S=(\xi/z)^{1/(k-1)},\quad a=z/S
+$$
+
+with small fixed $\beta>0$. Then $S\ge\beta^{-1/(k-1)}D$, $a\Delta\le\beta^{1/(k-1)}z$, and $a\le B/D=o(1)$. Choose orthonormal directions $e,f$ with $e$ weak, put $Q(c)=\sqrt{1+c^2}$, $n_c=(e-cf)/Q(c)$, $m_c=(ce+f)/Q(c)$, and issue normalized replies $Q(a)e$ at the first $k-1$ queries. After the last width has been selected, or the strategy stops early, include the distinct queried widths in a distinct tuple $R$ of size $k$. Let $L_R$ be the diameter of the distinct issued widths. If $L_R>0$, pad within their span. If $L_R=0$, pad within distance at most $S$ in the band. Choose $\ell$ as a monic polynomial of degree $k-1$ with roots at all the distinct preliminary widths and remaining roots in the span of the padded tuple. When the last width is new, take the roots to be precisely the other $k-1$ tuple nodes. With repetition or early stopping, some padding nodes may be unused roots and every issued width can be a root. In every case $\mathcal L(\ell)\asymp1$, $|\ell(-y_*)|\asymp1$, and the coefficient and derivative bounds are uniform on the fixed intervals. For a new final width $|\ell(r_k)|\le L_R^{k-1}$. Repeated widths have $\ell=0$.
+
+If $L_R\le S$, choose the cancelling baseline $q_a=ah_R-a h_R(-y_*)\ell/\ell(-y_*)$. It is legal since the weighted norm is $O(a\Delta)$ by the uniform derivative bound and cancellation. Compare it with $q_a+\eta z\ell$ in the same frame. All preliminary replies are exact. The final change in either projection is $O(\eta z S^{k-1})=O(\eta\xi)$, so midpoint replies are admissible for small $\eta$. The weight-one target implies separation $\gtrsim\eta z$ for either sign. An empty transcript directly gives error at least of order $d$.
+
+If $L_R>S$, the diameter bound and small $\beta$ give $W_R\gtrsim L_R$ and $aW_R\gtrsim z$. For $aW_R\le B$, use $q_\pm=\pm a h_R+\eta z\ell$ at frame parameters $\pm a$. They are legal, and the final weak discrepancy is bounded by
+
+$$
+C\eta a z L_R^{k-1}\lesssim \eta z B L_R^{k-2}
+\lesssim \eta z B .
+$$
+
+Dividing by $E$ gives $O(\eta B/D^{k-1})$ because $z\le\beta\xi/D^{k-1}$ and $\xi\le E$. The native midpoint rule is valid, and the sum and difference have weighted norms $\gtrsim z$.
+
+For $aW_R>B$, one has $W_R>B/a\ge (B/z)S\gg\Delta$, so $|h_R(-y_*)|\ge W_R/2$. Put $t_0=-a h_R(-y_*)/\ell(-y_*)$, $b=\eta z/W_R$ and choose the two polynomials
+
+$$
+q_c=c h_R+t_0Q(c)\ell/Q(a),\qquad c\in\{a,a+b\}.
+$$
+
+Here $b/a=\eta S/W_R=O(\eta)$. The baseline has weighted norm $O(a\Delta)$ and the change has weighted norm $O(W_R b)$, making both legal. At the cancelled target the change is $h_R(-y_*)[b-a(Q(a+b)/Q(a)-1)]$, of size $\gtrsim\eta z$ since $a=o(1)$. At each queried width the $f$-component of the multiplied mean is fixed as $c$ varies. Its weak component changes by $O(ab)$. The preliminary reply is exact for the baseline; for the perturbed model the noise ratio is bounded by
+
+$$
+\frac{ab}{E}\le\frac{\eta a^2 z}{BE}
+=\frac{\eta z^{(3k-1)/(k-1)}}{BE\xi^{2/(k-1)}}
+\le\eta\beta^{(3k-1)/(k-1)} .
+$$
+
+The same bound permits the final midpoint. A repeated final width uses its already-issued reply. At an early stop only preliminary replies need to be admissible. This completes the causal lower bound. For angles bounded below the lower envelope with $u=\xi$ and the upper envelope with $u=E$ differ by fixed constants, since $\xi=s_\theta E$.
+
+### Aligned actual zero clusters {#ou-native-even-endpoint-alignment-actual}
+
+Under the frozen classical RH input, take ordinary-spacing simple ζ clusters from the [fixed-design endpoint theorem](#ou-native-even-endpoint-actual-cluster) and set $A=k^{-1}\sum_i x_i$. At physical scale $X=A$, the coincident-column value $T_{k,y_*}H_X=(I_{(1,\ldots,1)}H_X)(-y_*)$ is $-c_k/\Lambda_X+O(X^{-1/2})$, with $c_k>0$ and $\Lambda_X=\log X-2\log(2\pi)$. Vary $X$ so $m=A/X=1+O(\Lambda_A^{-1})$. The weight-one target index can be held fixed because the residue weights use $D_i=u_{x_i}\prod_{j\ne i}|x_j-x_i|$, independent of $X$.
+
+The differentiated resolvent expansion gives, uniformly over this interval,
+
+$$
+H_X(r)=(r+m)^k r^{-1/2}(1+\Lambda_X^{-1}\log r)
++O_{C^{k-1}}(X^{-1/2}).
+$$
+
+Here replacing all $y_i$ by $m$ costs $O((\sqrt X\log X)^{-1})$ in the fixed derivative norm, and replacing $-y_*$ by $-m$ costs the same by bounded interpolation coefficients. Let $F(R)=(I_R((1+r)^kr^{-1/2}))(-1)$ be the limiting interpolation value. Rescaling $r=m v$, the leading term at the repeated width $1$ and evaluation point $-m$ is $m^{k-1/2}F(1/m,\ldots,1/m)$. Its derivative in $m$ at one equals $-\sum_j\partial_jF(1,\ldots,1)>0$. The logarithmic correction remains $(-c_k+o(1))/\Lambda_X$ by continuity, so the value is positive at $m=1+C/\Lambda_A$ for sufficiently large fixed $C$. The resolvent derivatives in the interpolation formula depend continuously on the positive scale $X$ by the fixed compact positive Stieltjes bounds. An intermediate scale therefore has exactly $T_{k,y_*}H_X=0$. Either endpoint orientation then has $w=D=\Delta$.
+
+For these clusters $D\asymp X^{-1/2}/\log X$ and $B\asymp d X^{-(k+1)/2}(\log X)^{-k}$. At fixed legal $d>0$, $B/D^{k-1}\to0$ and $B/D^{k+1}\asymp\log X\to\infty$. For angles bounded below, all three uncapped terms meet at $E_* =\sqrt B D^{(3k-1)/2}$. Below this scale in the middle range the cubic term dominates, and above it the term $(B^{k-1}E^{k+1})^{1/(3k-1)}$ dominates until it reaches $B$ at $E_{\rm sat}=B^{2k/(k+1)}$. This interval is nonempty with unbounded radius ratio
+
+$$
+E_{\rm sat}/E_*=(B/D^{k+1})^{(3k-1)/(2(k+1))}.
+$$
+
+At $k=2$ the polynomial noise term is the established fifth-root expression $(BE^3)^{1/5}$. For general fixed even $k$, its exponent in $E$ is $(k+1)/(3k-1)$.
+
+
+## The sharp angular transition at aligned endpoints for even target counts at least four {#ou-native-even-endpoint-aligned-angle}
+
+Fix even $k\ge4$, an aligned endpoint in the deterministic calibrated two-plane model, and at most $k$ adaptive paired queries. Alignment means the coincident nuisance interpolant vanishes at a unit-weight target. Thus the signed endpoint scales satisfy $D=w=\Delta$. Write $s=s_\theta\in(0,1]$, $E=\xi/s$, and set
+
+$$
+\rho=w^{k+1}/B,\qquad E_c=B^2/w^2,\qquad
+u_0=\rho^{2/(k-1)},\qquad
+a_X=\sup_{q\ \mathrm{legal},\ r\in K}|q(r)|/H_X(r).
+$$
+
+Assume $0<\rho\le\rho_0<1$, $B/w^2=o(1)$, and
+
+$$
+\max\{a_X,E_c,B/w^{k-1}\}\lesssim u_0.
+$$
+
+For $0<E\le wB^2$ the risk is of order $d\sqrt{wE}/B$. For $E\ge wB^2$, uniformly over all positive angles and noise radii, it is of order
+
+$$
+\frac dB\min\left\{B,\max\left\{(Bw^2E)^{1/3},\,
+\big(B^{k-1}s^2E^{k+1}\big)^{1/(3k-1)}\right\}\right\}.
+$$
+
+At zero noise the risk is zero. The additional nonlinear branch has a nonempty uncapped interval exactly when $s>\rho$. Its crossing and saturation radii are
+
+$$
+E_\times=\sqrt B\,w^{(3k-1)/2}s^{-3/2},
+\qquad E_{\rm sat}=\min\{E_c,\ B^{2k/(k+1)}s^{-2/(k+1)}\}.
+$$
+
+These are the transition radii of the matching order formula. The ordinary-spacing actual aligned ζ families satisfy the assumptions with $\rho\asymp1/\log X$ at each fixed legal radius. The case $k=2$ has its [two-target term](appendix-g-native-endpoint-angle-transition.md#ou-native-aligned-endpoint-all-noise) $(BsE^3)^{1/5}$ and transition threshold $s=\rho^2$.
+
+### Geometric input and lower bound
+
+The signed-endpoint width geometry gives a near tuple with separation of order $w$, interpolation norm $W_R=\mathcal L(h_R)=O(w)$, and first width near the endpoint at inward distance $O(w)$. For a spread scale $S>w$, keep the same pilot width and put the remaining nodes at distinct inward distances separated by $S$, giving $W_R=O(S)$. In either case moving the last width farther inward increases the signed weight-one evaluation $F_R=-\sigma h_R(-y_*)$ up to a fixed level. At a prescribed level $b$ choose a tuple with $F_R\ge b$, $W_R\lesssim v+b$, where $v=w$ for the near tuple and $v=S$ for a spread tuple. Its cardinal polynomials have weighted norms $O(v^{-(k-1)})$. The hypotheses imply $B=o(w^{k-1})$, since $B/w^{k-1}=w^2/\rho$ and either $\rho\to0$ with $B/w^{k-1}=O(u_0)$, or $\rho$ stays bounded below and $w\to0$. More explicitly any violating subsequence must have $\rho$ bounded below and then $w^2/\rho\to0$.
+
+Apply the [width-conditioning lower bound](#ou-native-even-endpoint-conditioning) at $D=w$. Its additional term is
+
+$$
+\min\left\{\xi/w^{k-1}, Z_s\right\},\qquad
+Z_s=(B^{k-1}s^2E^{k+1})^{1/(3k-1)}.
+$$
+
+The equations $Z_s=(Bw^2E)^{1/3}$ and $Z_s=\xi/w^{k-1}$ have the same unique solution $E_\times$. For $E\ge E_\times$ the conditioning cap $\xi/w^{k-1}$ is at least $Z_s$, because it grows linearly in $E$. For earlier radii the cubic term dominates $Z_s$. Therefore the lower envelope gives exactly the claimed capped order. The two expressions agree at the junction with the low-noise law since $(Z_s/(wB))^{3k-1}=s^2(B/w^{k-1})^2=o(1)$ at $E=wB^2$. Solving $Z_s=B$ and comparing with $E_c$ gives the threshold $s=\rho$.
+
+### A comparison using the strong components of all residuals
+
+After the calibrated projection inverse and known normalization write the first vector as $V=\alpha e+U=n+cm$. Here $e$ is a weakest direction and $U\perp e$. Put $x=|e\cdot\widetilde V|$ for the observed reconstruction and $A=\sqrt{(\|\widetilde V\|^2-1)_+}$. The native inverse has error $O(E)$ in the weak coordinate and $O(\xi)$ in the orthogonal components, since its other singular values are bounded below. Thus
+
+$$
+|c^2-A^2|\lesssim xE+E^2+\xi .
+$$
+
+Every normalized residual is $D_j=t_jm$. For two fits their strong components $P D_j,P D'_j$ differ by $O(\xi)$, where $P$ projects onto $e^\perp$.
+
+Suppose $x$ is sufficiently large relative to $a_X+E$, so $|\alpha|\asymp x$ and $|\alpha|-|c|\gtrsim x$ for all fits. Then $\|Pm\|\gtrsim x$. Indeed $\alpha(m\cdot e)+U\cdot Pm=c$, and either $|m\cdot e|\ge1/2$ gives the bound by taking $x$ a large multiple of $a_X+E$, or $\|Pm\|$ is bounded below directly. Write $\gamma=\|Pm\|$, $\gamma'=\|Pm'\|$, and let $p_R=\sum_{j\ge2}t_j\ell_j$ denote the residual polynomial. If all of one fit's strong residual magnitudes are $O(\xi)$, so are the other's, and both weighted residual polynomials are $O(\xi/(xv^{k-1}))$. Otherwise align the signs at an index $j_0$ where the second fit has maximal strong residual magnitude. Applying the vector triangle inequality at that index to the unit vectors $Pm/\gamma,Pm'/\gamma'$, and then at all nodes, gives $|\gamma t_j-\gamma't'_j|\lesssim\xi$ in that common orientation. For the original orientation the same statement has the corresponding common sign on the primed fit.
+
+In the aligned orientation at $j_0$, use $D_j=y e+D_{j,\perp}$ and $t_j=\varepsilon_j\sqrt{y^2+\|D_{j,\perp}\|^2}$, where $\varepsilon_j$ is the now common sign at $j_0$. The identity
+
+$$
+\alpha y+U\cdot D_{j,\perp}
+-\varepsilon_j c\sqrt{y^2+\|D_{j,\perp}\|^2}=0
+$$
+
+has inverse Lipschitz constant $O(x^{-1})$ in $y$, by the 1-Lipschitz norm and $|\alpha|-|c|\gtrsim x$. Evaluating the first equation at the second root, changing the strong residual by $O(\xi)$, costs $O((E+|c-c'|)|t'_j|+\xi)$, since the two $U$ differ by $O(\xi)$. The norm comparison gives
+
+$$
+|t_{j_0}-t'_{j_0}|\lesssim
+((E+|c-c'|)|t'_{j_0}|+\xi)/x .
+$$
+
+Comparing this with the scale factor $\gamma'/\gamma$ obtained from the strong residual gives
+
+$$
+\mathcal L(p_R-p'_R)\lesssim
+\frac{E+|c-c'|}{x}(B+|c'|W_R)
++ \frac{\xi}{xv^{k-1}}.
+$$
+
+In detail, write $t_j-t'_j=(\gamma'/\gamma-1)t'_j+O(\xi/x)$. The comparison at $j_0$ bounds the scalar factor by $O((E+|c-c'|)/x+\xi/(x|t'_{j_0}|))$. Since $j_0$ maximizes $|t'_j|$, interpolation gives $\mathcal L(p'_R)\lesssim |t'_{j_0}| v^{-(k-1)}$, while legality gives $\mathcal L(p'_R)\le2B+|c'|W_R$. These bounds yield the display without estimating cancellation between cardinal terms by the legal norm of individual terms.
+
+If $c,c'>0$ and both signed residual evaluations at the weight-one target are at most $-\kappa B$, a negative common orientation from the strong-vector comparison would give
+
+$$
+\left|p_R(-y_*)+\frac{\gamma'}\gamma p'_R(-y_*)\right|
+\lesssim \frac{\xi}{xv^{k-1}} .
+$$
+
+The two terms have the same sign, so this is impossible for sufficiently large $\kappa$ whenever the right side is $O(B)$. Thus in the large-pilot branch one can invoke the residual estimate directly in the positive-pilot orientation. When strong residuals are all small, their bound already gives the required difference in any orientation.
+
+### Angularly uniform adaptive upper bound
+
+The existing low-noise proof applies with $B=o(w^{k-1})$. For $E\ge wB^2$ put $z=\max\{(Bw^2E)^{1/3},Z_s\}$ and use the zero estimator if $z\ge B$. Otherwise $E<E_c$. Set $u=\max(s,u_0)$. Since $k-1\ge3$,
+
+$$
+z^{3k-1}\ge B^{k-1}u^{k-1}E^{k+1}.
+$$
+
+If $u=s$ this follows from $s^{k-1}\le s^2$; if $u=u_0$, the right side is at most the cubic term to the power $3k-1$ for $E\le E_c$, because the ratio at $E_c$ equals $u_0^{k-1}/\rho^2=1$.
+
+For a fixed sufficiently large $M$, first consider $x\le Mu$. The squared pilot error is $\epsilon=O(uE)$ by $E_c=O(u_0)$. Choose base scale $v=\max(w,(E/z)^{1/(k-1)})$, using the near tuple when $v=w$ and the spread tuple otherwise. Then $E/v^{k-1}\le z$. If $v=w$ the cubic term gives $B\epsilon v^2\lesssim z^3$. Otherwise the power inequality gives the same bound, as well as $z^2\ge B u v^{k+1}$. Set $T=Lz/v$ with large fixed $L$; it dominates fixed multiples of both $B$ and $\sqrt\epsilon$. For the former in the spread case, use $z/v\ge\sqrt{Bu v^{k-1}}\gtrsim B$ by $B/w^{k-1}=O(u_0)$. In the near case use $z\ge wB$. The second domination follows from $B\epsilon v^2\lesssim z^3$ and $z<B$. All base scales tend to zero, since $E/z\le E_c/B=B/w^2=o(1)$ by the cubic lower bound on $z$. For $A\le T$ align the full residual vectors up to one sign, giving diameter $O(vT+E/v^{k-1})$. For $A>T$ orient $c,c'>0$ and use last-node signed tuning at level $\kappa B/A$. Legality forces both signed residual evaluations below a fixed negative multiple of $B$. Their negative common orientation, with discrepancy $O(E/v^{k-1})$, is impossible for fixed sufficiently large $\kappa$. The resulting diameter is $O(E/v^{k-1}+v\epsilon/T+B\epsilon/T^2)=O(z)$.
+
+Now let $x>Mu$. Take $M$ large relative to the hypotheses so all strong-component estimates apply, and $\epsilon=O(xE)$. Use
+
+$$
+v=\max\left(w,\big(\xi/(xz)\big)^{1/(k-1)}\right),\qquad
+G=v+B/x,\qquad T=Lz/G.
+$$
+
+The base is admissible since $x\ge s$ and the previous base scale tends to zero. It gives $\xi/(xv^{k-1})\le z$. The inequalities $G\lesssim z/B$ and $B\epsilon G^2\lesssim z^3$ follow as follows. First, $B/x\lesssim w\le z/B$ since $B/w\le B/w^{k-1}=O(u_0)$ for small $w$. The contribution of $B/x$ to $B\epsilon G^2$ is $O(B^3 E/x)\lesssim B w^2 E$, because $B/w\lesssim x$ and $x$ is bounded. The near case $v=w$ is controlled by the same cubic term. Otherwise
+
+$$
+BxE v^2
+= \frac{BE\xi^{2/(k-1)}x^{(k-3)/(k-1)}}{z^{2/(k-1)}}
+\lesssim z^3
+$$
+
+by the term $Z_s$ and boundedness of $x$. Also $z^3\gtrsim BxE v^2=B(x^2/s)zv^{k+1}$. Hence $z/v\gtrsim\sqrt{B(x^2/s)v^{k-1}}\gtrsim B$, since $x^2/s\ge x\gtrsim u_0$. These inequalities make $T$ sufficiently large compared to $B,\sqrt\epsilon$.
+
+For $A\le T$, use the base, align strong residuals, and apply the comparison. Since $|c'|\lesssim x$ and $|c-c'|=O(T)$, the weighted fit diameter is $O(z+G(E+T))=O(z)$. For $A>T$, orient both $c,c'>0$, tune to level $\kappa B/A$, and rule out the negative common orientation as above. Then $c,c'\asymp A$, $|c-c'|\lesssim\epsilon/A$ and $W_R\lesssim v+B/A$. In the residual comparison $(B+|c'|W_R)/x\lesssim G$. Adding the nuisance term $|c-c'|W_R$ gives weighted diameter $O(z+GE+G\epsilon/T+B\epsilon/T^2)=O(z)$. Here $GE\lesssim zE/B=o(z)$ as $E_c/B=o(1)$. The choice of $\kappa$ uses the fixed interpolation and residual comparison constants, after which $L$ makes every signed level feasible. Any legal compatible fit attains the diameter bound, multiplied by $d/(2B)$.
+
+### Actual aligned clusters
+
+The [continuous physical-scale choice](#ou-native-even-endpoint-alignment-actual) for ordinary-spacing simple ζ clusters gives exactly aligned columns, $w\asymp X^{-1/2}/\log X$, and $B\asymp d X^{-(k+1)/2}(\log X)^{-k}$. For fixed legal $d>0$, $\rho\asymp1/\log X$, $B/w^{k-1}\asymp1/(X\log X)$, $B/w^2\to0$, and $E_c=O(X^{-k}(\log X)^{2-2k})$. The positive-resolvent legality estimate gives $a_X=O(X^{-1/2})$, so all three quantities are smaller than any fixed negative power of $\log X$. Hence the full angular law applies to the actual aligned family under the frozen classical RH input. At the fixed-angle saturation scale $E=B^{2k/(k+1)}$, the normalized risk is of order
+
+$$
+\max\left\{\rho^{2/(3(k+1))},\ s^{2/(3k-1)}\right\}.
+$$
+
+This follows by substituting that radius in the preceding rate, and gives a direct angle comparison on the same actual cluster.
