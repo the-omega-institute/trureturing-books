@@ -385,7 +385,11 @@ $$
 
 要把这里的一阶初值延伸成精确的固定粒子数周期初值族，须让每个空间方向的二次平移荷为零。单个行进声学模可携带非零荷，也可由反向荷的横向媒介模抵消。 [带声学参照的平移 Taub 判据](https://github.com/the-omega-institute/trureturing-experiments/tree/2d344eb90e85f22902de8cbdb401864ee5891888/experiments/quantum-geometry/reduced-taub)
 
-回到带标记模型时，三个常数重标记荷可以吸收这项平移反冲。在同一展开背景、固定物质绕数与粒子总数下，坐标平移的积分约束恰好是常数物质荷与以背景为中心的平移生成元之和。允许常数荷变化时，每个光滑的线性物理切向量都能延伸到局部精确初值族，反冲在二阶由相反的中心化平移荷给出。若固定三个常数荷为零，三项二次 Taub 判据恢复，即使非常数的物质荷仍可存在。反冲约束的量子实现仍是开放问题。 [常数物质荷吸收 Taub 反冲](https://github.com/the-omega-institute/trureturing-experiments/tree/f7ec487f742a777d9cbdb833de61746d37c90a87/experiments/quantum-geometry/marked-taub-recoil)
+回到带标记模型时，三个常数重标记荷可以吸收这项平移反冲。在同一展开背景、固定物质绕数与粒子总数下，坐标平移的积分约束恰好是常数物质荷与以背景为中心的平移生成元之和。允许常数荷变化时，每个光滑的线性物理切向量都能延伸到局部精确初值族，反冲在二阶由相反的中心化平移荷给出。若固定三个常数荷为零，三项二次 Taub 判据恢复，即使非常数的物质荷仍可存在。 [常数物质荷吸收 Taub 反冲](https://github.com/the-omega-institute/trureturing-experiments/tree/f7ec487f742a777d9cbdb833de61746d37c90a87/experiments/quantum-geometry/marked-taub-recoil)
+
+把恒等绕数下的常量材料位置量子化为三维环面转子，对联合平移取 Haar 平均，便精确施加平均约束 $Q+P=0$。物理空间保留全部场动量扇区，参考携带相反的荷。若固定 $Q=0$，则只保留场的零总动量扇区。相对于材料标记定义的 Wick 算符及其强预解式极限通过同一酉同构下降到物理空间。 [紧致反冲约束的量子约化](https://github.com/the-omega-institute/trureturing-experiments/tree/2309a212a89e495ca77bc7dbe30b2e52c6522d9e/experiments/quantum-geometry/marked-quantum-recoil)
+
+在给定的各向同性辐射背景上，均匀参考漂移的能量增量精确按 $a^{-1}$ 红移，二次系数由总焓决定。把补偿平均荷加到同一份非均匀初始数据时，还会出现混合项。横向材料切向给出负的四阶物质能量变化，横向媒介切向给出正值。这个比较固定度规、标签与无均值动量。完整的引力哈密顿量及其非线性量子演化仍待求解。 [总焓与辐射红移](https://github.com/the-omega-institute/trureturing-experiments/tree/0f7c77afcb67d0534c28b686edbe0f7fff1b85d6/experiments/quantum-geometry/material-enthalpy-recoil) [四阶混合能量](https://github.com/the-omega-institute/trureturing-experiments/tree/d8b116902efbb055bdc23691387d381ee8b6337f/experiments/quantum-geometry/mixed-recoil-energy)
 
 回到固定曲几何中的有限质量位置参照。限制制备能量可恢复类空对易。在固定曲几何的自由旋度模型中，取有正类空分离余量的光滑窗口，并令 $L_M$ 和 $E_M$ 分别约束归一化两态的平均场占据数与期望参照动能。要让每对这样的窗口都在此态类上均匀恢复类空对易，充要的极限条件为 $L_M/M\to0$ 及 $\min\{L_M,E_M/M\}\to0$。在线性占据数预算下，反向动量对即使保持参照动能为零，也能放大有限质量的矩阵元。若沿同一子序列，动能预算至少按质量线性增长且占据数预算有正下界，高动量单量子分量对应的类时参照漂移可使两窗落到声学传播关系上。 [有界动能的 $1/M$ 估计](https://github.com/the-omega-institute/trureturing-experiments/tree/682c2e89c16dab51dd14fb9dcfc6bb2504db970d/experiments/quantum-geometry/reference-energy) [占据数与动能的联合阈值](https://github.com/the-omega-institute/trureturing-experiments/tree/5663fc4721d85c138fb31d149d2da6286a5d3481/experiments/quantum-geometry/reference-occupation)
 
