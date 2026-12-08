@@ -84,6 +84,47 @@ D(\varepsilon,L)\le C'\min\!\left\{L,\frac{\varepsilon}{\theta_k}\left[1+\log_+(
 $$
 对这族四控制中充分大的 $k$，常数一致。
 
+## 小步长下的平均幂次观察最优界
+
+令 $D_p(\theta,\varepsilon,L)$ 表示两根垂直轴上的控制角均为 $\theta$ 时，弦距离 Lipschitz 常数至多为 $L$、两个 $L^p$ 偏差均至多为 $\varepsilon$ 的观察所能达到的最大振幅。设 $\eta=\varepsilon/(L\theta)$，并定义
+$$
+F_p(\eta)=
+\begin{cases}
+\eta^{2p/(p+3)},&1\le p<3,\\
+\eta[\log(1/\eta)]^{2/3},&p=3,\\
+\eta,&3<p<\infty.
+\end{cases}
+$$
+对充分小的正 $\eta,\theta$，有双侧界
+$$
+c_p L F_p(\eta)\le D_p(\theta,\varepsilon,L)
+\le C_p L\bigl(F_p(\eta)+\theta\bigr).
+$$
+对每个固定 $C_0$，在 $\theta\le C_0 F_p(\eta)$ 范围内因而得到一致的最优阶。
+
+记两根轴的旋转向量场为 $X_1,X_2$。在第一根轴与球面的交点附近用坐标 $(y,z)$，有 $X_1=-z\partial_y+y\partial_z$、$X_2=-x\partial_z$，其中 $x=\sqrt{1-y^2-z^2}$。半径函数 $\rho=(z^4+y^2)^{1/4}$ 在阈值 $r$ 下的面积为 $O(r^3)$，且 $|X_i\rho|\le C$，普通球面梯度至多为 $C/\rho$。当 $1\le p<3$ 时，取高度 $A$ 的峰形函数，使其在 $\rho\le r/2$ 恒为 $A$，再线性下降至 $\rho=r$ 处的零。其 Lipschitz 界为 $CA/r^2$，方向导数的 $L^p$ 范数至多为 $C_p A r^{3/p-1}$。取 $r=\eta^{p/(p+3)}$、$A=c_pLr^2$。当 $p=3$ 时，固定小 $R$，取 $r=\sqrt\eta$、$M=\log(R/r)$，将 $(A/M)\log(R/\rho)$ 截断到 $[0,A]$。其 Lipschitz 界为 $CA/(Mr^2)$。每个二进环带对 $\rho^{-3}$ 的积分贡献为 $O(1)$，所以方向导数范数至多为 $CA/M^{2/3}$。取 $A=cL\eta M^{2/3}$。当 $p>3$ 时，取系数为 $cL\eta$ 的线性坐标即可。对每个构造，沿旋转轨道积分导数并利用面积不变性，得到有限步的偏差界。
+
+连续情形的上界使用 $H_p(f)=\|X_1f\|_p+\|X_2f\|_p$。在赤道附近，两个场共同控制高度和经度坐标下的 $\partial_z$ 与 $z\partial_\phi$。对紧含于一张图内的区域，记两个方向的总周长为 $P$，经度投影长度为 $m$。沿 $z$ 切片得 $2m\le P$。区域位于 $|z|\le r$ 的面积至多为 $2rm$。在条带外，每个非空水平切片至少贡献 $2r$ 的加权周长，故其余面积至多为 $mP/(2r)$。取 $r=\sqrt P$ 得到 $2/3$ 的等周指数。在两极附近，向量场一致地张成切平面，平面周长不等式给出同一指数。用余面积公式和单位分解，可得 $\|g\|_{3/2}\le C(H_1(g)+\|g\|_1)$。若 $g\ge0$ 且正值集合的面积至多为一半，则可消去第二项。每个旋转按两根轴作有界总角度的欧拉分解，故对所有旋转取平均给出 $\|g-\int g\|_1\le C H_1(g)$。仅在零值集合上积分，这一范数也至少为 $\|g\|_1/2$。
+
+取 $f$ 减去其中位数后的正部或负部 $g$，定义 $a_j=\inf\{a\ge0:\mu(g>a)\le 2^{-j}\}$，其中 $\mu$ 为归一化球面面积。分位数随 $j$ 递增，且 $a_1=0$。对 $g-a_j$ 截断到 $[0,a_{j+1}-a_j]$ 后应用 $L^{3/2}$ 界。当 $a_{j+1}>a_j$ 时，导数只位于面积至多 $2^{-j}$ 的层 $E_j=\{a_j<g<a_{j+1}\}$ 上，平台面积至少为 $2^{-j-1}$。由 Hölder 不等式得
+$$
+a_{j+1}-a_j\le C\,2^{j(1/p-1/3)}H_p(g;E_j).
+$$
+当 $p<3$ 时，得 $a_j\le C_p H_p(f)2^{j(1/p-1/3)}$。当 $p=3$ 时，各层不交，故 $a_j\le Cj^{2/3}H_3(f)$。在最大值 $A=\max g$ 处，半径与 $A/L$ 同阶的弦距球冠上 $g\ge A/2$，于是 $A\le C H_3(f)[1+\log_+(L/A)]^{2/3}$。在 $H_3(f)\le CL\eta$ 下得到所述临界上界。当 $p>3$ 时，层系数可求和，直接得到 $\max g\le C_p H_p(f)$。
+
+对 $p<3$，令 $\delta=cA/L$。最大点处至少一个场的速度不小于 $1/\sqrt2$。关于该轴的高度和方位角给出一致的流盒。由 Lipschitz 界，长度与 $\delta$ 同阶的一条横截线段上 $g\ge3A/4$。沿其轨道运行时间 $r=\sqrt\delta$。若至少一半轨道在这段时间内达到 $g\le A/4$，沿轨道使用 Hölder 不等式得 $H_p(f)^p\ge c_p\delta A^p r^{1-p}$。否则 $g\ge A/4$ 的面积至少为 $c\delta r$，分位数界给出 $H_p(f)\ge c_p A(\delta r)^{1/p-1/3}$。两个式子均给出 $H_p(f)\ge c_p A(A/L)^{(3-p)/(2p)}$，所以 $H_p(f)\le CL\eta$ 时得到所述上界。
+
+为将连续界用于有限步，在 $\mathrm{SO}(3)$ 上用以 $[\sin(M\alpha/2)/\sin(\alpha/2)]^6$ 为权重的归一化中心核对 $f$ 取平均，$\alpha\in[0,\pi]$ 为旋转角。Haar 角密度正比于 $\sin^2(\alpha/2)$。正弦比的上界为 $C\min(M,\alpha^{-1})$，在 $\alpha\le1/M$ 上有下界 $cM$。因此归一化积分量级为 $M^3$，第一角矩为 $O(M^{-1})$。平均后的 $f_M$ 保持 $L$-Lipschitz，与 $f$ 相差 $O(L/M)$，且中心性保证原有偏差界。在每条旋转轨道上，$f_M$ 为次数至多 $3(M-1)$ 的三角多项式。把轨道旋转移到积分核上后，由正弦比的平方恒等式，积分核是 $\cos\alpha$ 的 $3(M-1)$ 次多项式，而 $\cos\alpha(RR_i(-t))=(\operatorname{tr}(RR_i(-t))-1)/2$ 关于 $t$ 的三角次数至多为一。
+
+取 $M$ 与 $\theta^{-1}$ 同阶且 $3(M-1)\theta\le1$。令 $k$ 为 $i\xi/(\exp(i\xi)-1)$ 经平滑截断后的可积逆傅里叶变换，截断在 $|\xi|\le1$ 上等于原函数，支集位于 $(-\pi,\pi)$。对轨道频率 $n$ 代入 $\xi=n\theta$ 即得
+$$
+X_i f_M(x)=\theta^{-1}\int_{\mathbb R} k(t)
+ \bigl[f_M(R_i(\theta(t+1))x)-f_M(R_i(\theta t)x)\bigr]\,dt,
+\qquad \int_{\mathbb R} k(t)e^{i\xi t}\,dt
+ =\frac{i\xi}{e^{i\xi}-1}\quad(|\xi|\le 1).
+$$
+由 Minkowski 不等式和球面面积不变性，得 $H_p(f_M)\le C\varepsilon/\theta$。对 $f_M$ 使用连续估计，再加上平滑误差，即得有限步上界。
+
 ## 保留零点制备与有限配对读数
 
 将单位切向球按八个等高带和八个等方位扇区划分，每区归一化面积为 $1/64$。给区块编号，使地址取补对应对跖反射。用六素数保留零点律选区，并在选中区内独立均匀取方向。中性与主动设置共用同一初始方向进行配对读数。这项条件输入制备属于观察模型。[静态六素数地址律](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)

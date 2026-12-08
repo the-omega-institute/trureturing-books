@@ -84,6 +84,47 @@ D(\varepsilon,L)\le C'\min\!\left\{L,\frac{\varepsilon}{\theta_k}\left[1+\log_+(
 $$
 The constant is uniform for all sufficiently large $k$ in this four-control family.
 
+## Sharp mean-power bounds for sufficiently small steps
+
+Let $D_p(\theta,\varepsilon,L)$ be the maximal oscillation under the two perpendicular controls of angle $\theta$, with each discrepancy bounded by $\varepsilon$ in $L^p$ and the observation chord-Lipschitz with constant $L$. Put $\eta=\varepsilon/(L\theta)$ and define
+$$
+F_p(\eta)=
+\begin{cases}
+\eta^{2p/(p+3)},&1\le p<3,\\
+\eta[\log(1/\eta)]^{2/3},&p=3,\\
+\eta,&3<p<\infty.
+\end{cases}
+$$
+For small positive $\eta,\theta$, the two-sided bound is
+$$
+c_p L F_p(\eta)\le D_p(\theta,\varepsilon,L)
+\le C_p L\bigl(F_p(\eta)+\theta\bigr).
+$$
+In particular, the order is sharp uniformly on $\theta\le C_0 F_p(\eta)$ for each fixed $C_0$.
+
+Use the rotation vector fields $X_1,X_2$ about the two axes. In coordinates $(y,z)$ near the first axis point, $X_1=-z\partial_y+y\partial_z$ and $X_2=-x\partial_z$ with $x=\sqrt{1-y^2-z^2}$. The radius $\rho=(z^4+y^2)^{1/4}$ has sublevel area $O(r^3)$ at radius $r$, satisfies $|X_i\rho|\le C$, and has ordinary spherical gradient bounded by $C/\rho$. For $1\le p<3$, a bump of height $A$, constant on $\rho\le r/2$ and decreasing linearly to zero at $\rho=r$, has Lipschitz bound $CA/r^2$ and derivative norms at most $C_p A r^{3/p-1}$. Take $r=\eta^{p/(p+3)}$ and $A=c_pLr^2$. For $p=3$, take $r=\sqrt\eta$, $M=\log(R/r)$ with fixed small $R$, and clip $(A/M)\log(R/\rho)$ to $[0,A]$. Its Lipschitz bound is $CA/(Mr^2)$. Each dyadic shell contributes $O(1)$ to the integral of $\rho^{-3}$, so the derivative norms are at most $CA/M^{2/3}$. Take $A=cL\eta M^{2/3}$. For $p>3$, a linear coordinate of amplitude $cL\eta$ suffices. Each construction meets the finite discrepancy budget by integrating the derivative over the rotation and using area invariance.
+
+For the continuum upper bound, write $H_p(f)=\|X_1f\|_p+\|X_2f\|_p$. Near the equator, the fields control $\partial_z$ and $z\partial_\phi$ in height and longitude coordinates. For a region with compact closure in one such chart, denote its combined directional perimeter by $P$, and the length of its longitude projection by $m$. Slicing in $z$ gives $2m\le P$. The area of the region in $|z|\le r$ is at most $2rm$. Outside that strip, a nonempty horizontal slice incurs weighted perimeter at least $2r$, giving area at most $mP/(2r)$. Take $r=\sqrt P$ to get the $2/3$ isoperimetric exponent. The fields span the tangent plane uniformly on the polar patches, which gives the same exponent by the planar perimeter inequality there. Coarea and a partition of unity give $\|g\|_{3/2}\le C(H_1(g)+\|g\|_1)$. For $g\ge0$ with positive set of area at most one half, remove the second term by averaging $g$ over all rotations. Each rotation has an Euler decomposition of bounded total angle about the two axes, so $\|g-\int g\|_1\le C H_1(g)$. On the zero set, this controls $\|g\|_1/2$.
+
+Take either positive or negative part $g$ about a median of $f$, and define $a_j=\inf\{a\ge0:\mu(g>a)\le 2^{-j}\}$, where $\mu$ is normalized sphere area. These levels increase with $j$ and $a_1=0$. Apply the $L^{3/2}$ estimate to $g-a_j$ clipped to $[0,a_{j+1}-a_j]$. When $a_{j+1}>a_j$, the derivative is supported on the layer $E_j=\{a_j<g<a_{j+1}\}$, of measure at most $2^{-j}$, and its plateau has measure at least $2^{-j-1}$. Hölder gives
+$$
+a_{j+1}-a_j\le C\,2^{j(1/p-1/3)}H_p(g;E_j).
+$$
+For $p<3$, this gives $a_j\le C_p H_p(f)2^{j(1/p-1/3)}$. For $p=3$, disjoint layers give $a_j\le Cj^{2/3}H_3(f)$. A chord cap of radius proportional to $A/L$ at $A=\max g$ has $g\ge A/2$, so $A\le C H_3(f)[1+\log_+(L/A)]^{2/3}$. This gives the stated critical upper order when $H_3(f)\le CL\eta$. For $p>3$ the layer weights are summable, giving $\max g\le C_p H_p(f)$.
+
+For $p<3$, take $\delta=cA/L$. At a maximum one of the two fields has speed at least $1/\sqrt2$. Its height and azimuth coordinates provide a uniform flow box, and a transverse segment of length comparable to $\delta$ has $g\ge3A/4$ by the Lipschitz bound. Follow its fibers for time $r=\sqrt\delta$. If at least half of the fibers reach $g\le A/4$, Hölder along those fibers gives $H_p(f)^p\ge c_p\delta A^p r^{1-p}$. Otherwise $g\ge A/4$ on area at least $c\delta r$, and the quantile bound gives $H_p(f)\ge c_p A(\delta r)^{1/p-1/3}$. Both give $H_p(f)\ge c_p A(A/L)^{(3-p)/(2p)}$, proving the upper order when $H_p(f)\le CL\eta$.
+
+To transfer the continuum estimate to finite steps, average $f$ against the normalized central kernel on $\mathrm{SO}(3)$ proportional to $[\sin(M\alpha/2)/\sin(\alpha/2)]^6$, where $\alpha\in[0,\pi]$ is the rotation angle. Haar angular density is proportional to $\sin^2(\alpha/2)$. Bounding the ratio by $C\min(M,\alpha^{-1})$ and below by $cM$ on $\alpha\le1/M$ gives normalization of order $M^3$ and first angular moment $O(M^{-1})$. The average $f_M$ is $L$-Lipschitz, stays within $O(L/M)$ of $f$, and retains the same discrepancy budget by centrality. On each rotation orbit it is a trigonometric polynomial of degree at most $3(M-1)$. To see this, transfer the orbit rotation onto the averaging kernel. The kernel is a polynomial in $\cos\alpha$ of degree $3(M-1)$ by the squared-sine ratio identity, and $\cos\alpha(RR_i(-t))=(\operatorname{tr}(RR_i(-t))-1)/2$ has degree at most one in $t$.
+
+Choose $M$ comparable to $\theta^{-1}$ with $3(M-1)\theta\le1$. Let $k$ be the integrable inverse Fourier transform of a smooth cutoff of $i\xi/(\exp(i\xi)-1)$ equal to that multiplier for $|\xi|\le1$ and supported in $(-\pi,\pi)$. On each orbit frequency $n$, taking $\xi=n\theta$ shows that
+$$
+X_i f_M(x)=\theta^{-1}\int_{\mathbb R} k(t)
+ \bigl[f_M(R_i(\theta(t+1))x)-f_M(R_i(\theta t)x)\bigr]\,dt,
+\qquad \int_{\mathbb R} k(t)e^{i\xi t}\,dt
+ =\frac{i\xi}{e^{i\xi}-1}\quad(|\xi|\le 1).
+$$
+Minkowski and invariance of sphere area give $H_p(f_M)\le C\varepsilon/\theta$. Applying the continuum estimates to $f_M$ and adding the smoothing error proves the finite-step bound.
+
 ## Retained-zero preparation and finite paired readouts
 
 Partition the unit tangent sphere into eight equal height bands and eight equal azimuth sectors, each of normalized area $1/64$. Label the cells so address complement is antipodal reflection. Use the six-prime retained-zero law to select a cell and sample an independent uniform direction within it. Paired readouts use the same direction for the neutral and active settings. This conditional direction preparation is part of the observation model. [Static six-prime address law](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)
