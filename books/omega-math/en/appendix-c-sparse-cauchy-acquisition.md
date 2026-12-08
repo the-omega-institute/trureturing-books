@@ -356,6 +356,87 @@ $$
 
 There is therefore no uniform positive simplicity noise tolerance over all nearly colliding sources. The radius condition $R>(M+1)L$ is sufficient, not claimed optimal in radius or conditioning. No complete actual-$\Xi$ window count, correct coordinate conversion, or full exterior-zero, centering and background errors have been acquired here, and no arithmetic simplicity is proved.
 
+### Sharp Clustered Precision at Fixed Heights {#sec-om-appc-clustered-resolvent-precision}
+
+The fewest exact readings do not determine the precision needed for reliable acquisition. **The following arguments remain manual derivations, not checked in Lean.** Retain the complete $M\ge2$ occurrences, unit weights, known interval and designed bank above. If a simple source has minimum gap $\Delta>0$, that bank separates it from every admissible repeated source by an explicit positive constant times $\Delta^M$. This exponent is sharp in the worst case: every nonempty fixed finite upper-half-plane bank has actual simple/repeated counting sources in the same interval with reading distance $\Theta(\Delta^M)$. Constants depend on $M$, the interval and probe geometry and are not claimed optimal. Simplicity is automatic for $M=1$, which is excluded here.
+
+**Compare coefficients of two actual sources.** Let $p,\widetilde p$ be the monic counting polynomials of two admissible sources in $t=(z-c)/R$, put $h=\widetilde p-p$, and set $s_p(t)=RF_p(c+Rt)=-p'(t)/p(t)$. Let $E$ be the maximum modulus of the difference of their exact $F$ readings on the queried upper bank. Conjugation for real coefficients supplies the same bound on the lower bank. In the preceding discrete norm,
+
+$$
+\begin{aligned}
+A_ph&=th'+ts_ph=Dh-e_ph,&|e_p|&\le\varepsilon,\\
+A_ph&=t(s_p-s_{\widetilde p})\widetilde p,&
+\|A_ph\|_n&\ge(1-\varepsilon)\|h\|_n,\\
+\|\operatorname{coeff}(\widetilde p-p)\|_2
+&\le\frac{RE(1+r)^M}{1-\varepsilon}.
+\end{aligned}
+$$
+
+The first line substitutes $e_p=tp'/p-M$; the second uses both logarithmic-derivative identities. Discrete Parseval and the reverse triangle inequality give the lower bound. The nodewise estimate $|\widetilde p|\le(1+r)^M$ proves the last line. Both comparison sources must obey the acquisition contract; this is stronger than treating an arbitrary noisy fit as an actual source, and declares no unknown power moments measured.
+
+**Exclude every repeated source with sign brackets.** Order the normalized simple roots of $p$ as $\mu_1<\cdots<\mu_M$, put $d=\Delta/R$, and surround them with disjoint open intervals $I_i=(\mu_i-d/3,\mu_i+d/3)$. At either endpoint, its own root factor has modulus $d/3$ and every other factor has modulus at least $2d/3$, so
+
+$$
+|p(x)|\ge b_M(d)=\frac{2^{M-1}d^M}{3^M},\qquad
+|h(x)|\le\sqrt{\sum_{j=0}^{M-1}|x|^{2j}}\,
+\|\operatorname{coeff}h\|_2\le\sqrt M\|\operatorname{coeff}h\|_2.
+$$
+
+For the last step, $d\le2r$ and $r<1/(M+1)$ put all endpoints at $|x|\le5r/3<1$. Each bracket contains exactly one simple root of $p$, so its endpoint signs are opposite. Therefore, if
+
+$$
+E<\tau_M(\Delta),\qquad
+\tau_M(\Delta)=
+\frac{(1-\varepsilon)2^{M-1}(\Delta/R)^M}
+{3^M\sqrt M\,R(1+r)^M}.
+$$
+
+then $|h|<|p|$ preserves both signs. The intermediate value theorem gives a root of $\widetilde p$ in every $I_i$. These $M$ distinct roots exhaust degree $M$, forcing each root to be simple. Every admissible repeated source consequently has reading distance at least $\tau_M(\Delta)$ from the reference source.
+
+If a common complex report has maximum absolute error at most $\eta$ from each source, the triangle inequality gives $E\le2\eta$. Thus $\eta<\tau_M(\Delta)/2$ excludes a repeated source sharing that report. This is separation relative to a certified simple reference, or between classes with a known minimum-gap promise. A practical fit still needs a proved coefficient enclosure and sign brackets; an arbitrary noisy least-squares output need not be real-rooted. If a real monic fit separately has coefficient-error bound $B$, the same sign argument applies when $\sqrt M B<b_M(d)$, without assuming that the fit is real-rooted.
+
+**Actual counting sources attaining the exponent.** For $0<a\le L$, use the first-kind Chebyshev polynomial $T_M(\cos\theta)=\cos(M\theta)$ and define in the original coordinate
+
+$$
+\begin{aligned}
+C_M&=2^{1-M},&K_a&=C_Ma^M,\\
+P_a(x)&=C_Ma^M T_M((x-c)/a),&Q_a(x)&=P_a(x)+K_a,\\
+\Delta_a&=\alpha_Ma,&\alpha_M&=2\sin(\pi/M)\sin(\pi/(2M))>0.
+\end{aligned}
+$$
+
+Both polynomials are monic of degree $M$. The simple roots of $P_a$ are $c+a\cos((2j-1)\pi/(2M))$, $1\le j\le M$. Consecutive gaps are $2a\sin(j\pi/M)\sin(\pi/(2M))$, whose minimum is exactly $\Delta_a$. The roots of $Q_a$ correspond to $\cos(k\pi/M)$ for odd $k\in\{1,\ldots,M\}$. At an interior value, differentiating the cosine identity gives $T_M'(\cos\theta)\sin\theta=M\sin(M\theta)=0$, so each interior root has multiplicity at least two. Even $M$ gives $M/2$ interior values; odd $M$ gives $(M-1)/2$ and the endpoint $c-a$. These minimum multiplicities exhaust the degree. Thus every interior root is exactly double and the odd endpoint is simple. Both sources count exactly $M$ occurrences in $[c-a,c+a]$, and $Q_a$ has repetitions; exactly one double value is not claimed when $M>3$.
+
+Only the constant coefficient changes. Newton's identities therefore give identical power sums through order $M-1$ and
+
+$$
+\sum_{Q_a(\nu)=0}\nu^M-\sum_{P_a(\lambda)=0}\lambda^M=-MK_a.
+$$
+
+Roots in these sums are counted with occurrence multiplicity; the zero-order counts agree too. This connects the trace-moment comparison to the present reading model without claiming that the probes acquired those moments.
+
+From $F_P=-P'/P$ and $Q_a'=P_a'$, each upper-half-plane probe satisfies
+
+$$
+\begin{aligned}
+F_{Q_a}(z)-F_{P_a}(z)&=\frac{K_aP_a'(z)}{P_a(z)Q_a(z)},\\
+|F_{Q_a}(z)-F_{P_a}(z)|&\le\frac{MC_Ma^M}{(\operatorname{Im}z)^{M+1}},\\
+\lim_{a\to0^+}\frac{F_{Q_a}(z)-F_{P_a}(z)}{a^M}
+&=\frac{MC_M}{(z-c)^{M+1}}\ne0.
+\end{aligned}
+$$
+
+Real root factorization gives $|Q_a(z)|\ge(\operatorname{Im}z)^M$ and $|P_a'/P_a|\le M/\operatorname{Im}z$, proving the bound. Coefficientwise convergence of $P_a,Q_a$ to $(x-c)^M$ and of $P_a'$ to $M(x-c)^{M-1}$ proves the limit. On a fixed finite nonempty bank $Z$, the normalized maximum therefore has a positive limit:
+
+$$
+\lim_{a\to0^+}\frac{\max_{z\in Z}|F_{Q_a}(z)-F_{P_a}(z)|}{a^M}
+=\max_{z\in Z}\frac{MC_M}{|z-c|^{M+1}}>0.
+$$
+
+Together with $\Delta_a=\alpha_Ma$, this gives reading distance $\Theta(\Delta_a^M)$. The componentwise midpoint report approximates both sources with maximum error exactly half that distance. This rules out a uniform positive tolerance without a gap promise and, with the sufficient designed-bank bound, proves worst-case sharpness of exponent $M$. It does not make every spectrum this ill-conditioned.
+
+Fixed height matters. Put $y_*=\min_{z\in Z}\operatorname{Im}z>0$; if probes approach the real axis with $a$, the factor $y_*^{-(M+1)}$ grows as $y_*\to0$, so the bound is no longer an $a^M$ precision budget with fixed constant. Adding probes to a fixed bank does not remove this family's exponent. Adaptive banks, heights scaled with the gap, relative errors, arbitrary real weights and unknown counts have different contracts. The cases $M=2,3$ give quadratic and cubic orders; an isolated two-root collision with the other roots held separated is a different local regime. No actual-$\Xi$ window counts, coordinate conversion, or complete exterior-zero, centering, background and complex-reading errors have been acquired here. Arithmetic zero simplicity remains open.
+
 ### Bad Banks Still Admit Exact Simple-versus-Repeated Ambiguity {#sec-om-appc-counting-probe-ambiguity}
 
 The guarantee for any $M-1$ distinct probes cannot uniformly be reduced to $M-2$. **Manual derivation:** for every $M\ge3$ and every nonempty real open interval $I$, there are two complete $M$-occurrence spectra supported inside $I$: one is simple, and the other has exactly one double value with all others simple. There are also $M-2$ distinct upper-half-plane probes at which their complete counting resolvents agree exactly. Every occurrence has weight one, and both masses equal $M$. The probes depend on the spectra; this does not prove failure for every prescribed bank, an optimal fixed bank or an adaptive procedure. Counterexamples with arbitrary positive weights do not settle this distinction.
