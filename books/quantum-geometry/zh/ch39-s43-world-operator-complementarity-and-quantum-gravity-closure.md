@@ -405,7 +405,7 @@ $$
 
 在纯 ADM 的平直三维环面上，均匀膨胀背景的非零线性无旋标量 Fourier 模可以和标准宇宙学直接比较。令标记流体满足 $p_{\mathrm f}=w\rho$，其中 $0<w<1$。用齐次对数体积作时间，两次随时间变化的正则动量变换抵消了四次波数项。换回固有时后，物理声速平方为 $w$。体积切片上的标量形状和动量共同决定流体正交切片上的共动曲率。适当归一化后，这是一个精确的正则变换，它把约化振子化为标准共动曲率振子。辐射时每个非零模式在共形时间里作匀频旋转。 [约化标量方程](https://github.com/the-omega-institute/trureturing-experiments/blob/44093a62cceaf24e8ebd44ffbaecc9572c2656b3/experiments/quantum-geometry/volume-scalar-sound/README.md) [共动曲率的正则变换](https://github.com/the-omega-institute/trureturing-experiments/blob/8b7bc9d001e54088eab2a65103986be46106c8c8/experiments/quantum-geometry/comoving-curvature/README.md) [平直流体的曲率作用量](https://arxiv.org/abs/hep-th/9904176)
 
-在远离零体积的闭区间上，实际声学传播的 Bogoliubov 创生系数按 $O(|k|^{-2})$ 衰减，在三维环面上平方可和。跨两个体积读数直接认同原有度规形状和动量，则产生三次增长的混合系数。 相互作用约束的共同能量定义域仍是开放问题。 [声学传播与原正则坐标比较](https://github.com/the-omega-institute/trureturing-experiments/blob/30e775294f81f2fd0ce63f086fb0330b31e7209d/experiments/quantum-geometry/acoustic-fock/README.md)
+在远离零体积的闭区间上，实际声学传播的 Bogoliubov 创生系数按 $O(|k|^{-2})$ 衰减，在三维环面上平方可和。跨两个体积读数直接认同原有度规形状和动量，则产生三次增长的混合系数。相互作用约束的共同能量定义域仍是开放问题。 [声学传播与原正则坐标比较](https://github.com/the-omega-institute/trureturing-experiments/blob/30e775294f81f2fd0ce63f086fb0330b31e7209d/experiments/quantum-geometry/acoustic-fock/README.md)
 
 在精确均匀的对角 Bianchi I 辐射模型中，直接按尺度半轴的 Schrödinger 排序量子化，只有 $|p_\beta|\le\hbar/(6\sqrt{A})$ 的形状动量纤维具有非负的 Friedrichs 实现，可定义密度的四分之三次谱幂，其中 $A=2/3+c_2$。在这些纤维上，固定正密度选定唯一的径向谱值，群平均所得的物理态由这个动量带上的平方可积形状振幅给出。Friedrichs 边界条件把大尺度处正负尺度动量波的振幅以固定相位联系起来。 [Hardy 阈值](https://github.com/the-omega-institute/trureturing-experiments/pull/2010) [固定密度的物理空间](https://github.com/the-omega-institute/trureturing-experiments/pull/2012)
 
