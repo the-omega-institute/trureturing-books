@@ -1,0 +1,652 @@
+# 稀疏 Cauchy 采集与单重性三次精度 {#sec-om-appc-sparse-cauchy}
+
+[C.2 的完整 Cauchy 矩阵](appendix-c.md#sec-om-appc-sign-certificate)保留的信息多于一个观测图。本节先比较两锚点平方模与稀疏复三角形读数，再比较完整迹 resolvent 的采集方式：后者把未知谱值放在 Cauchy 矩阵的列中，以复探针作为行。以下均为**手工推导，未经 Lean 检查**。图观测部分固定 $n\ge3$、$\alpha>0$ 及完整的带标签实出现列表 $\lambda_0,\ldots,\lambda_{n-1}$，允许重复。在观测边上取
+
+$$
+C_{ij}=\frac{\alpha}{\alpha-i(\lambda_i-\lambda_j)},\qquad Z_{ij}=u_iC_{ij}\overline{u_j},\qquad |u_i|=1.
+$$
+
+顶点相位在各边上必须一致；逐边独立的未知相位会破坏循环积。反向边取共轭。真实源类、固定高度与完整标签是前提，不是数值报告本身认证的事实。
+
+## 两锚点与树观测障碍
+
+**两锚点的稀疏采集（手工推导）。** 不必读取全部平方模。取源值分离的锚点 $p,q$，只读边 $pq$ 及其到其他每个标签的两条边，共 $2n-3$ 条。令 $R_{ij}=|C_{ij}|^2$、$D_{ij}=\alpha^2(1/R_{ij}-1)=(\lambda_i-\lambda_j)^2$，则
+
+$$
+\begin{aligned}
+d&=D_{pq}>0,&t_p&=0,&t_q&=1,\\
+t_i&=\frac{D_{pi}+d-D_{qi}}{2d}\quad(i\ne p,q),\\
+(\lambda_i-\lambda_j)^2&=d(t_i-t_j)^2\qquad(i,j\text{ arbitrary}).
+\end{aligned}
+$$
+
+证明是展开平方：置 $b=\lambda_q-\lambda_p$、$x=\lambda_i-\lambda_p$，分子为 $x^2+b^2-(x-b)^2=2bx$，故 $t_i=x/b$，包括两个锚点。所有带标签的碰撞类由此恢复，无须平方根。同读数的另一真实源具有相同的 $d,t_i$，锚点差只能为 $b$ 或 $-b$，所以恰相差平移或反射。平方模不能选择定向；若有第三个不同值，C.2 循环积公式中的三角形 $T_{pqi}$ 的虚部非零，额外知道其符号即可选定定向。这里不声称边数最优。
+
+因此，有至少三个不同值时，同轨道的源恰相差共同平移；至多两个不同值时，反射也在同一轨道，因为全部三角形均实且模不变，根三角形判据适用。全相等情形亦包括在内。已有冻结声明 [`exists_real_rephasing_iff_triple_products_real`](lean:D5/S3/Quantum/PureState/BargmannRealRephasing.exists_real_rephasing_iff_triple_products_real)针对具有非零一行的 Hermitian 矩阵，刻画何时可重相位为实矩阵；这里的手工特化是：Cauchy 源可如此重相位，当且仅当至多有两个不同值。本节与 C.2 的定量界不属于该声明。
+
+这也给出精确源成员判据。对候选非零 Hermitian 单位对角 $Z$，先对 $|Z_{ij}|^2$ 应用[C.2 的中心化秩一距离判据](appendix-c.md#sec-om-appc-sign-certificate)；若通过，重建源的两个可能定向，再逐项比较根三角形。至少一个定向通过，当且仅当 $Z$ 属于某个真实源轨道。近似满足等式不提供带噪稳定重建。
+
+**连通树仍会丢失碰撞信息。** 在任意至少三个顶点的树上选路径 $p-v-q$，给互异源在三点赋值 $0,1,2$，其余点赋不同且避开这三值的整数。删边 $vq$ 后，把含 $q$ 的分量内所有源值改为 $2-\lambda_i$。分量内边长不变，唯一跨边 $vq$ 的长度也不变，却有 $\nu_p=\nu_q=0$。两源的观测平方模完全相同。复边读数也不能补救未知的顶点一致相位：对等模非零 Hermitian 边场 $Z,W$，从根相位一递归取 $\overline{u_w}=Z_{vw}/(u_vW_{vw})$；每个比值模为一，树无额外环约束，故全部观测边满足 $Z_{vw}=u_vW_{vw}\overline{u_w}$。例如 $\alpha=1$、$\lambda=(0,1,2)$、$\nu=(0,1,0)$，在边 $01,12$ 上用 $U=\operatorname{diag}(1,1,i)$ 即得相等。仅观测限制等价；完整 Cauchy 矩阵的秩不同。校准相位时，连通树可从复元素恢复有符号间距，属于另一信息模型。
+
+## 稀疏三角形恢复有向坐标
+
+不再把两个锚点连到全部标签，而是观测以标签 $0$ 为根的若干三角形。在一个三角形 $(0,i,j)$ 内置 $x=\lambda_i-\lambda_0$、$y=\lambda_j-\lambda_0$，并定义
+
+$$
+\begin{aligned}
+R_{kl}&=|Z_{kl}|^2,&D_{kl}&=\alpha^2(1/R_{kl}-1),\\
+H&=(D_{0i}+D_{0j}-D_{ij})/2,&T&=Z_{0i}Z_{ij}Z_{j0},\\
+B&=\alpha^3\operatorname{Im}T/|T|^2.
+\end{aligned}
+$$
+
+相位在 $T$ 中相消，平方模给出 $D_{0i}=x^2$、$D_{0j}=y^2$、$D_{ij}=(x-y)^2$。按这个定向乘开三个分母，得
+
+$$
+\frac1T=1+\frac{x^2+y^2-xy}{\alpha^2}-i\frac{xy(x-y)}{\alpha^3},\qquad H=xy,\qquad B=xy(x-y).
+$$
+
+最后一个恒等式使用 $\operatorname{Im}(1/T)=-\operatorname{Im}T/|T|^2$。若某条观测间距为零，便已知道存在重复。否则 $x,y,x-y$ 均非零，有理运算即可恢复定向，无须平方根：
+
+$$
+v=B/H=x-y,\qquad s=(D_{0i}-D_{0j})/v=x+y,\qquad x=(s+v)/2,\quad y=(s-v)/2.
+$$
+
+当 $n=2k+1$，取 $(0,2r-1,2r)$、$1\le r\le k$，其边集两两不交。当 $n=2k+2$，先在前 $2k+1$ 个标签上如此取三角形，再加 $(0,1,2k+1)$，共享边 $01$。边数分别为 $3k$ 与 $3k+2$，均为 $\lceil3(n-1)/2\rceil$。若观测间距均非零，这些三角形重建相对 $\lambda_0$ 的全部坐标；逐对比较便能发现不同三角形之间的碰撞。重叠坐标一致，因为每个表达式都等于同一实际源坐标。与读数经顶点一致重相位后相同的另一源，具有相同 $R,T$，故坐标相同，只差平移。若某条观测间距为零，两候选均非单重；这里不宣称重建所有退化碰撞类。
+
+奇数 $n\ge5$ 与偶数 $n\ge6$ 时，边数少于 $2n-3$。这里每条复边含两个实正交分量，扇形则读取实平方模。因此边数较少不证明实标量采集总成本更低，也不证明图最优。
+
+## 保留全部分母误差的带噪分离
+
+**带完整分母误差的有限分离证书。** 假定读数来自上述真实源类，全部出现标签已齐全。每条扇形边取 $\varepsilon_e\ge0$，实报告满足 $|\widehat R_e-R_e|\le\varepsilon_e$，并要求 $\widehat R_e>\varepsilon_e$。计算
+
+$$
+\begin{aligned}
+\widehat D_e&=\alpha^2(1/\widehat R_e-1),&
+E_e&=\frac{\alpha^2\varepsilon_e}{\widehat R_e(\widehat R_e-\varepsilon_e)},\\
+\widehat d&=\widehat D_{pq},&d_-&=\widehat d-E_{pq}>0.
+\end{aligned}
+$$
+
+倒数差恒等式给出 $|\widehat D_e-D_e|\le E_e$，因为 $R_e\ge\widehat R_e-\varepsilon_e>0$。因此 $d\ge d_->0$、$\widehat d>0$，实际锚点确已分离。对非锚点置
+
+$$
+\begin{aligned}
+\widehat t_i&=\frac{\widehat D_{pi}+\widehat d-\widehat D_{qi}}{2\widehat d},&
+F_i&=\frac{E_{pi}+E_{pq}+E_{qi}+2|\widehat t_i|E_{pq}}{2d_-}.
+\end{aligned}
+$$
+
+锚点取 $\widehat t_p=0$、$\widehat t_q=1$、$F_p=F_q=0$。记 $N_i=D_{pi}+d-D_{qi}$、$\widehat N_i=2\widehat d\widehat t_i$，则 $2d(t_i-\widehat t_i)=(N_i-\widehat N_i)-2\widehat t_i(d-\widehat d)$；三角不等式即给 $|t_i-\widehat t_i|\le F_i$。故
+
+$$
+\kappa=\min_{i<j}(|\widehat t_i-\widehat t_j|-F_i-F_j)>0
+\quad\Longrightarrow\quad
+\min_{i<j}(\lambda_i-\lambda_j)^2\ge d_-\kappa^2>0.
+$$
+
+反三角不等式给 $|t_i-t_j|\ge\kappa$，再用精确间距公式证明结论。必须先有 $\kappa>0$ 才能平方；区间交叠或输入裕量失败只表示证书无结论。若最初复边误差为 $\eta_e$，由真实元素模至多一可取 $\varepsilon_e=2\eta_e+\eta_e^2$；定向符号仍另用随后的循环积预算，分离证书不需要它。证书不验证任意报告的源成员身份，也不提供实际 $\Xi$ 的非循环采集或算术单重性。
+
+**三角形报告。** 现在每条所选三角形边的复报告满足 $|\widehat z_e-Z_e|\le\eta_e$、$\eta_e\ge0$。以下量全部使用报告与已证误差。置 $m_e=|\operatorname{Re}\widehat z_e|+|\operatorname{Im}\widehat z_e|$ 及
+
+$$
+\begin{aligned}
+\widehat R_e&=|\widehat z_e|^2,&E_{R,e}&=(2m_e+\eta_e)\eta_e,\\
+\widehat D_e&=\alpha^2(1/\widehat R_e-1),&
+E_{D,e}&=\frac{\alpha^2E_{R,e}}{\widehat R_e(\widehat R_e-E_{R,e})}.
+\end{aligned}
+$$
+
+要求 $\widehat R_e>E_{R,e}$。平方模相减给出 $|\widehat R_e-R_e|\le E_{R,e}$，再用上述倒数差证明得 $|\widehat D_e-D_e|\le E_{D,e}$。将三个报告按定向相乘成 $\widehat T$，并置
+
+$$
+\begin{aligned}
+\tau&=\prod_{e\in\triangle}(1+\eta_e)-1,&m_T&=|\operatorname{Re}\widehat T|+|\operatorname{Im}\widehat T|,\\
+\widehat q&=|\widehat T|^2,&E_q&=(2m_T+\tau)\tau,&q_-&=\widehat q-E_q>0,\\
+\widehat B&=\alpha^3\operatorname{Im}\widehat T/\widehat q,&E_B&=\frac{\alpha^3\tau+|\widehat B|E_q}{q_-}.
+\end{aligned}
+$$
+
+展开真实元素与误差的乘积，保留每个非空误差项。真实元素模不超过一，故 $|\widehat T-T|\le\tau$、$|\widehat q-|T|^2|\le E_q$。因 $q=|T|^2\ge q_->0$，恒等式 $B-\widehat B=[\alpha^3(\operatorname{Im}T-\operatorname{Im}\widehat T)+\widehat B(\widehat q-q)]/q$ 证明 $|B-\widehat B|\le E_B$。对每个三角形继续取
+
+$$
+\begin{aligned}
+\widehat H&=(\widehat D_{0i}+\widehat D_{0j}-\widehat D_{ij})/2,&
+E_H&=(E_{D,0i}+E_{D,0j}+E_{D,ij})/2,\\
+H_-&=|\widehat H|-E_H>0,&\widehat v&=\widehat B/\widehat H,&
+E_v&=\frac{E_B+|\widehat v|E_H}{H_-},\\
+v_-&=|\widehat v|-E_v>0,&\widehat Q&=\widehat D_{0i}-\widehat D_{0j},&E_Q&=E_{D,0i}+E_{D,0j},\\
+\widehat s&=\widehat Q/\widehat v,&E_s&=\frac{E_Q+|\widehat s|E_v}{v_-},\\
+\widehat x_i&=(\widehat s+\widehat v)/2,&\widehat x_j&=(\widehat s-\widehat v)/2,&F_i=F_j&=(E_s+E_v)/2.
+\end{aligned}
+$$
+
+商恒等式 $v-\widehat v=[(B-\widehat B)-\widehat v(H-\widehat H)]/H$ 给出 $|v-\widehat v|\le E_v$。对 $s=Q/v$ 同用此式，得 $|s-\widehat s|\le E_s$，故 $|x_i-\widehat x_i|\le F_i$、$|x_j-\widehat x_j|\le F_j$。每个非根标签指定一个三角形，置 $\widehat x_0=F_0=0$；无需平均重叠估计。最后检验
+
+$$
+\kappa=\min_{i<j}(|\widehat x_i-\widehat x_j|-F_i-F_j)>0\quad\Longrightarrow\quad\min_{i<j}(\lambda_i-\lambda_j)^2\ge\kappa^2>0.
+$$
+
+结论由反三角不等式证明。分母裕量失败或区间交叠只表示无结论。高度、报告实虚部与误差界均有理时，整项检验只需有理运算。对任意固定的有限单重源，真实边平方模与循环积模均正，每个所选 $H,v$ 均非零。当全部 $\eta_e\to0$，误差趋零、坐标收敛，故充分准确的报告会通过。辅助模界对顶点一致相位一致成立。这是充分精度的存在性结论，不是源成员判定或实际 $\Xi$ 采集算法。
+
+## 单重性的三次歧义与匹配的充分精度
+
+缺少跨三角形边，会将先前的定向歧义变成实际单重性歧义。取三角形 $012,034$ 及两个真实源
+
+$$
+\lambda=\delta(0,1,2,3,-1),\qquad\nu=\delta(0,1,2,-3,1),\qquad\delta>0.
+$$
+
+第一源单重，最小间距为 $\delta$；第二源重复出现 $\delta$。六条观测边的平方模全部精确相同。第二个三角形被反射，其循环积互为共轭，且
+
+$$
+\operatorname{Im}T_{034}(\lambda)=-\frac{12\alpha^3\delta^3}{D},\qquad D=(\alpha^2+9\delta^2)(\alpha^2+16\delta^2)(\alpha^2+\delta^2).
+$$
+
+记 $d_G(\lambda,\nu)$ 为对第二源施加对角酉重相位后，六条边复元素最大差的下确界。模至多一的三因子乘积逐项相减，给出下界 $d_G\ge2|\operatorname{Im}T_{034}|/3$。上界取 $u_0=1$、$u_j=\overline{C(\lambda)_{0j}/C(\nu)_{0j}}$。根边等模使这些相位模为一，四条根边完全对齐。标签 $1,2$ 的相位为一，故边 $12$ 亦相同。仅边 $34$ 有残差；三角形乘积之差除以共同根边乘积，得
+
+$$
+r_\delta=\frac{24\alpha\delta^3}{(\alpha^2+16\delta^2)\sqrt{(\alpha^2+9\delta^2)(\alpha^2+\delta^2)}},\qquad d_G\le r_\delta.
+$$
+
+当 $0<\delta\le\alpha/4$，置 $t=\delta/\alpha$。$D/\alpha^6$ 的各因子至多为 $25/16,2,17/16$，乘积为 $425/128$。因此
+
+$$
+\frac{1024}{425}t^3\le d_G(\lambda,\nu)\le r_\delta\le24t^3.
+$$
+
+达到的上界 $r_\delta$ 不宣称是精确下确界。显式对齐的两组限制之中点，在半径 $r_\delta/2$ 同时兼容两源。因此仅接收该报告与半径的程序，不能对两候选都正确判断单重性。报告本身不必是源。与完整矩阵的镜像例子不同，这里包含一个重源。
+
+**全部兼容报告的充分三次半径。** 归一化为 $\alpha=1$，取上式单重源及 $0<\delta\le1/4$。假定全部 $\eta_e\le\eta\le\delta^3/10^6$。以下特意保守的界验证整个三角形证书，对真实的顶点一致相位一致成立。
+
+所有观测真实平方模至少为 $1/2$。因 $\eta\le1/1024$，报告模至多为 $1+\eta$，故 $m_e<3$、$E_{R,e}\le7\eta$、$\widehat R_e\ge7/16$、$\widehat R_e-E_{R,e}\ge3/8$。代入得 $E_{D,e}\le48\eta$、$E_H\le72\eta$、$E_Q\le96\eta$。两三角形均有 $|T|\ge1/2$，因为其分母乘积至多为 $425/128<4$ 与 $(17/16)^2(5/4)<4$。故 $\tau\le4\eta$、$m_T<3$、$|\widehat T|\ge7/16$、$E_q\le28\eta$、$q_-\ge1/8$。再由 $|B|\le12\delta^3$ 及 $|\operatorname{Im}T|=|B||T|^2\le12\delta^3$，得
+
+$$
+|\widehat B|\le8(12\delta^3+4\eta)\le97\delta^3,\qquad E_B\le8(4+97\cdot28/64)\eta<400\eta.
+$$
+
+真实 $|H|$ 为 $2\delta^2$ 或 $3\delta^2$，$|v|$ 为 $\delta$ 或 $4\delta$，且 $|Q|\le8\delta^2$。因此 $|\widehat H|,H_-\ge\delta^2$。直接将商相减并用证书公式，得
+
+$$
+\begin{aligned}
+|\widehat v-v|&\le(400+4\delta\cdot72)\eta/\delta^2\le472\eta/\delta^2,\\
+|\widehat v|&\le5\delta,&E_v&\le500\eta/\delta^2,&v_-&\ge\delta-972\eta/\delta^2\ge\delta/2,\\
+|\widehat Q|&\le9\delta^2,&|\widehat s|&\le18\delta,\\
+E_s&\le192\eta/\delta+18000\eta/\delta^2\le18048\eta/\delta^2,&F_i&\le10000\eta/\delta^2.
+\end{aligned}
+$$
+
+这里 $|\widehat v|\ge\delta/2$ 用于界定 $\widehat s$。每条真实间距至少为 $\delta$；坐标误差一次用于比较中心，另一次用于扣除区间宽度。因此
+
+$$
+\kappa\ge\delta-4\max_iF_i\ge\delta-40000\eta/\delta^2\ge24\delta/25>0.
+$$
+
+因此全部所需裕量均通过。这些真实源界证明性能；证书本身只使用报告与已证误差。一般 $\alpha$ 时将坐标按 $\alpha$ 缩放：充分的无量纲误差为 $(\delta/\alpha)^3/10^6$，坐标误差再乘 $\alpha$。歧义与充分半径匹配的是这一稀疏族的三次指数，不是最优常数或所有图。非循环采集、完整重数计数、全部外部零点及归一化误差仍是独立义务。本节没有证明算术零点单重性，也没有提供独立 RH 路线。
+
+## 完整迹 resolvent：探针、质量行与单重性 {#sec-om-appc-resolvent-acquisition}
+
+图观测逐项比较已给定的出现标签；另一种读数把全部谱值求和。设 $s\ge1$，$\mu=\sum_{j=1}^r w_j\delta_{\lambda_j}$ 有 $r\le s$ 个互异实支撑值及正权，定义
+
+$$
+F_\mu(z)=\sum_{j=1}^r\frac{w_j}{\lambda_j-z},\qquad
+W=\sum_{j=1}^r w_j,\qquad \operatorname{Im}z>0.
+$$
+
+完整的有限维计数迹 $\operatorname{Tr}(A-zI)^{-1}$ 中，$w_j$ 是本征值的正整数重数，$W=M$ 是完整维数。向量谱读数 $v^*(A-zI)^{-1}v$ 的权却是 $\|P_jv\|^2$；它可以为零，也不等于重数。以下识别测度的结论适用于正权；单重性推论另需完整计数源。
+
+### 精确识别为何需要支撑数上界
+
+任取 $s$ 个互异上半平面探针 $z_1,\ldots,z_s$，它们的精确复读数唯一确定至多 $s$ 原子的实测度。证明如下：两候选之差合并相同支撑后有 $t\le2s$ 个实极点，可写为实系数有理函数 $N(z)/D(z)$，其中 $\deg N\le t-1$。分母在非实探针处不为零。读数相等使 $N$ 在全部探针及其共轭处为零，共有 $2s$ 个互异根，故 $N=0$。在每个实支撑值处乘以 $\lambda-z$ 再取极限，即恢复相同的权。空支撑差直接为零。此唯一性证明只需实权；支撑数上界必须约束两候选。这是精确识别，不是稳定反演算法。
+
+即使预先给定同一正总质量，任意预定的 $s-1$ 个探针也不能统一识别测度。选 $2s$ 个严格递增实数 $x_1<\cdots<x_{2s}$，置
+
+$$
+\begin{aligned}
+P(z)&=\prod_{k=1}^{s-1}(z-z_k)(z-\overline{z_k}),&
+D(z)&=\prod_{j=1}^{2s}(z-x_j),\\
+c_j&=\frac{P(x_j)}{D'(x_j)},&
+\frac{P(z)}{D(z)}&=\sum_{j=1}^{2s}\frac{c_j}{z-x_j}.
+\end{aligned}
+$$
+
+最后一个等式乘以 $D$ 后，两侧次数至多为 $2s-1$，且在每个 $x_j$ 相等，故成立。实轴上 $P>0$，$D'(x_j)$ 的符号为 $(-1)^{2s-j}$，因此恰有 $s$ 个正 $c_j$ 和 $s$ 个负 $c_j$。因 $\deg P=2s-2$，无穷远的 $1/z$ 系数为零，故 $\sum_jc_j=0$。以正 $c_j$ 和负 $c_j$ 的相反数分别作权，得到支撑不交、各有 $s$ 原子、同正质量的两测度；其 $F$ 之差为 $-P/D$，在所有探针处为零。共同正缩放可给出任意指定的正总质量。此论证包括 $s=1$ 的空探针组。
+
+支撑与探针为有理数及高斯有理数时，权均有理，清分母可得正整数权。例如
+
+$$
+\mu=6\delta_1+10\delta_3,\qquad
+\nu=\delta_0+15\delta_2,\qquad W=16,\qquad F_\mu(i)=F_\nu(i)=6+4i.
+$$
+
+整数权与已知质量并未消除此类歧义。这里的锐阈值只针对预定探针上的整测度识别，既不是自适应查询下界，也不是固定维数中单重与重复计数谱的最少探针定理。一个复读数含两个实正交分量。
+
+### 同一质量行节省一个探针
+
+取 $q\ge0$ 个互异上半平面探针，记 $f_i=F_\mu(z_i)$、$f=(f_i)_{i=1}^q$，构造
+
+$$
+K_{ik}=\frac{f_i-\overline{f_k}}{z_i-\overline{z_k}},\qquad
+G=\begin{pmatrix}W&f^*\\f&K\end{pmatrix},\qquad
+V_{ij}=\frac1{\lambda_j-z_i}.
+$$
+
+直接相减给出 $K=V\operatorname{diag}(w_j)V^*$。给 $V$ 添加常数首行 $1$ 得矩阵 $B$，则 $G=B\operatorname{diag}(w_j)B^*$。特别地 $K_{ii}=\operatorname{Im}f_i/\operatorname{Im}z_i$，且
+
+$$
+\operatorname{rank}K=\min(q,r),\qquad
+\operatorname{rank}G=\min(q+1,r).
+$$
+
+秩公式不预设未知支撑已分离可测。为证明它，取 $Q(x)=\prod_{i=1}^q(x-z_i)$。$B$ 的第 $j$ 列乘以非零数 $Q(\lambda_j)$ 后，各行成为 $Q(x)$ 及 $Q(x)/(x-z_i)$ 在支撑处的取值。后 $q$ 个多项式次数小于 $q$，且在 $z_k$ 处求值只留下第 $k$ 个，其值为 $Q'(z_k)\ne0$；它们线性无关。加上首一 $q$ 次多项式 $Q$，得到次数至多 $q$ 的一组基。在 $q+1$ 个互异实点求值可逆，因为非零的至多 $q$ 次多项式不能有 $q+1$ 个根。支撑更少时仅取常数行及所需探针行，支撑更多时取任意 $q+1$ 列。正权的 Gram 分解保持秩。去掉常数行后，同样清分母证明普通 Cauchy 秩公式；$q=0$ 时 $G=[W]$。
+
+当 $r=q+1$ 时，还得到明确的行列式
+
+$$
+\det G=
+\frac{\displaystyle\prod_jw_j\prod_{i<k}|z_i-z_k|^2
+                 \prod_{j<\ell}(\lambda_j-\lambda_\ell)^2}
+     {\displaystyle\prod_{i,j}|\lambda_j-z_i|^2}.
+$$
+
+常数可由上述多项式基算出：后 $q$ 行的系数行列式模方为探针 Vandermonde 模方，因为在全部 $z_i$ 求值时成为对角矩阵，其行列式是 $\prod_iQ'(z_i)$；除以求值 Vandermonde 后，模方恰为 $\prod_{i<k}|z_i-z_k|^2$。首一最高次行贡献模一，支撑求值贡献实 Vandermonde 平方，清列分母给出分母。空乘积也包括在内。
+
+现在要求源是完整的 $M\ge1$ 次出现计数测度，权为正整数且 $W=M$。用 $q=M-1$ 个探针，$G$ 为 $M$ 阶半正定矩阵，所以
+
+$$
+G\succ0\quad\Longleftrightarrow\quad r=M
+\quad\Longleftrightarrow\quad w_j=1\ \text{for every }j.
+$$
+
+这是秩公式与 $\sum_jw_j=M$ 的直接结果；$M=1$ 时无探针，$G=[1]$。一般正权的 $G\succ0$ 只说明至少有 $q+1$ 个可见支撑值，不说明权为一。向量读数即使对所有非实探针已知也可能漏掉重数：$A=\operatorname{diag}(1,2,3)$、$A'=\operatorname{diag}(1,2,2)$ 与 $v=(1,1,0)$ 给出相同向量 resolvent，维数相同，但只有前者单重；完整迹则不同。
+
+### 完整单位计数谱的最优固定探针组 {#sec-om-appc-optimal-fixed-probes}
+
+直接读取 Pick 满秩，并不是利用同一数据的唯一办法。**以下均为手工推导，未由 Lean 检查。** 已知整数 $M\ge2$、实数 $c$ 和 $L>0$，未知源是区间 $[c-L,c+L]$ 内完整的 $M$ 次实出现，每次权重为一，允许重复。在观察源之前选定探针，读取完整复数 $F(z)=\sum_{i=1}^M(\lambda_i-z)^{-1}$ 的两个实分量。精心设计的固定组只需 $q=\lceil M/2\rceil$ 个读数，即可恢复整个计数多项式及所有重数。反之，对每个少于此数的预定组、每个非空实开区间，都有读数相同的单重谱与恰含一个二重值的谱。下界中的谱可依赖给定探针组；这不是自适应或随机程序的下界。$M=1$ 的单重性无须读数，未知位置的识别仍需一个读数。
+
+**先设计一组，再重构多项式。** 置 $n=2q$，选 $R>(M+1)L$，取 $t^n+1$ 的全部根。只查询上半平面的 $q$ 个点；实源的其余读数由共轭给出，无须新增观察。归一化为
+
+$$
+\begin{aligned}
+\zeta_k&=\exp((2k+1)\pi i/n),&z_k&=c+R\zeta_k\quad(0\le k<n),\\
+\mu_i&=(\lambda_i-c)/R,&r&=L/R,\\
+g(t)&=\prod_{i=1}^M(t-\mu_i),&s(t)&=R F(c+Rt)=-g'(t)/g(t).
+\end{aligned}
+$$
+
+$n$ 为偶数，故没有实探针；$g$ 在这些点不为零。最后的负号直接来自逐因子求导，重复因子也计入。对次数小于 $M$ 的 $h(t)=\sum_{j=0}^{M-1}h_jt^j$ 定义离散范数及算子 $D$：
+
+$$
+\begin{aligned}
+\|v\|_n^2&=\frac1n\sum_{k=0}^{n-1}|v(\zeta_k)|^2,&Dh&=th'-Mh,\\
+\|h\|_n^2&=\sum_{j=0}^{M-1}|h_j|^2,&\|Dh\|_n^2&=\sum_{j=0}^{M-1}(M-j)^2|h_j|^2\ge\|h\|_n^2.
+\end{aligned}
+$$
+
+展开平方模即可证明：交叉项的系数是 $\zeta_k^{j-\ell}$ 的平均。$j=\ell$ 时为一；否则 $0<|j-\ell|<n$，等比和为零。偏移相位模为一，不改变对角项。另一方面，在单位圆节点上
+
+$$
+e(t)=tg'(t)/g(t)-M=\sum_i\frac{\mu_i}{t-\mu_i},\qquad
+|e(t)|\le\frac{Mr}{1-r}=\varepsilon<1.
+$$
+
+若另一个实首一 $M$ 次多项式在这些探针处的对数导数已定义且相同，令 $h$ 为两多项式之差，则次数小于 $M$，且在所有节点上 $Dh=eh$。于是 $\|h\|_n\le\|Dh\|_n\le\varepsilon\|h\|_n$，迫使 $h=0$。这里甚至不要求竞争多项式的根也位于该区间；真实 $g$ 的位置界已足够。
+
+写 $g=t^M+p$，通过以下实系数线性方程恢复次数小于 $M$ 的 $p$：
+
+$$
+(tp'+tsp)(\zeta_k)=-(Mt^M+ts t^M)(\zeta_k).
+$$
+
+共轭行只是同一实数据的表达。齐次算子的下界为 $1-\varepsilon$，故解唯一；真实源保证相容。$M$ 为奇数时是 $M+1$ 个实约束确定 $M$ 个实系数。恢复后由 $\gcd(g,g')$ 或完整实根隔离判定重数。例如 $M=4$ 时，围绕 $c$、半径 $R>5L$、角度 $\pi/4,3\pi/4$ 的两个探针已足够；直接用质量增广 Pick 矩阵读取完整秩则用了三个。减少读数用到的是完整单位计数与位置界，不能转用到任意正权。
+
+**每个更小的预定组都丢失单重性信息。** 固定 $q$ 个互异上半平面探针 $z_j$，且 $2q<M$，任取非空实开区间 $I$。$q=0$ 时直接取区间中的任意单重与恰二重列表即可。设 $q\ge1$。以下 $2q$ 个实函数在 $I$ 上线性无关：
+
+$$
+\operatorname{Re}\frac1{(x-z_j)^2},\quad
+\operatorname{Im}\frac1{(x-z_j)^2}\qquad(1\le j\le q).
+$$
+
+否则将实线性关系写成在 $z_j,\overline{z_j}$ 处有二阶极点的有理函数，清去分母。所得多项式在整个区间为零，故恒为零；各互异二阶极点的主部系数为零，又迫使原来的每个实系数为零。因此这些函数的取值向量张成 $\mathbb R^{2q}$，可以逐次选取 $2q$ 个互异点，使求值矩阵可逆。删除有限个已选点不会破坏张成性：若其余点有线性关系，连续性将其延到整个区间。补足成 $M-1$ 个互异点 $x_j\in I$，令 $a=x_1$，定义
+
+$$
+\begin{aligned}
+G(z)&=(z-a)^2\prod_{j=2}^{M-1}(z-x_j),&m_1&=2,\quad m_j=1\ (j>1),\\
+T_k(z)&=-m_kG(z)/(z-x_k)\quad(1\le k\le2q),&W_G(H)&=H'G-HG'.
+\end{aligned}
+$$
+
+每个 $T_k$ 都是次数 $M-1$ 的实多项式，且 $T_k(a)=0$。对 $T_k/G$ 求导给出
+
+$$
+\frac{W_G(T_k)(z)}{G(z)^2}=\frac{m_k}{(z-x_k)^2}.
+$$
+
+前述可逆求值矩阵、正的列因子 $m_k$ 与非零的行因子 $G(z_j)^2$ 说明：从 $2q$ 个实系数 $u_k$ 到各 $W_G(\sum_k u_kT_k)(z_j)$ 的实线性映射可逆。因此可唯一选 $u_k$ 消去 $W_G(1)$ 的所有探针值，得到
+
+$$
+H=1+\sum_{k=1}^{2q}u_kT_k,\qquad H(a)=1,\qquad
+\deg H<M,\qquad W_G(H)(z_j)=0.
+$$
+
+这只是有限线性求解，不需要隐函数定理。置 $A=G/(z-a)^2$，则 $A(a)\ne0$。在 $I$ 内为每个 $x_j$ 选互不相交的小闭区间；$a$ 的两端 $a-h,a+h$ 上，$G$ 的符号均为 $A(a)$ 的符号，其余各区间的两端符号相反。端点均不为根。令非零 $\tau$ 与 $A(a)$ 异号，并取
+
+$$
+0<|\tau|<\min_{\text{endpoints }x}\frac{|G(x)|}{1+|H(x)|},\qquad P=G+\tau H.
+$$
+
+所有端点符号保留，而 $P(a)=\tau$ 与其两端异号。介值定理在 $(a-h,a)$、$(a,a+h)$ 及其余 $M-2$ 个区间各给一根。$P$ 首一且次数为 $M$，故这 $M$ 个互异实根已耗尽次数，全都单重且在 $I$ 内；$G$ 恰有指定的二重值与其余单重值。又 $W_G(P)=\tau W_G(H)$ 在所有预定探针处为零，两多项式只含实根，因而分母均非零。于是 $P'/P=G'/G$，两完整单位计数预解式精确一致，证明所述下界。辅助系数 $u_k$ 不是谱权。
+
+例如在已预定的探针 $i$ 处，取 $G(t)=t^3-t^2$、$H(t)=1-t+4t^2$。直接代入得 $W_G(H)(i)=0$；重复列表 $\{0,0,1\}$ 的读数为 $(1+5i)/2$。取 $\tau=1/1000$，$P=G+\tau H$ 在 $-1/10,0,1/10,9/10,1$ 处的值依次为 $-493/50000,1/1000,-806/100000,-7766/100000,1/250$。因此三个根分别位于 $(-1/10,0)$、$(0,1/10)$、$(9/10,1)$，全部单重，且在 $i$ 处读数不变。高斯有理探针下，一般构造也可选择有理节点、系数和 $\tau$；单重谱值是实代数数，不必有理。
+
+**系数误差界不等于单重性容限。** 对上面的设计组，设每个上半平面报告满足 $|\widehat F-F|\le\eta$，补共轭，置 $\delta=R\eta$，并要求 $\varepsilon+\delta<1$。报告算子 $\widehat A h=th'+t\widehat s h$ 的下界为 $1-\varepsilon-\delta$。令实首一多项式 $\widehat g$ 是上述方程的最小二乘拟合；这个严格下界保证存在唯一解。在真实 $g$ 处，报告残差至多 $\delta\|g\|_n$；最小二乘性给拟合残差同一上界。两残差相减，并用单位圆上 $|g|\le(1+r)^M$，得到
+
+$$
+\|\operatorname{coeff}(\widehat g-g)\|_2
+\le\frac{2\delta\|g\|_n}{1-\varepsilon-\delta}
+\le\frac{2\delta(1+r)^M}{1-\varepsilon-\delta}.
+$$
+
+这些是归一化 $t$ 坐标的系数；回到原坐标须保留仿射替换的尺度。带噪拟合未必全实根；正向单重证书还须根隔离及严格符号或判别式裕量。即使支撑紧，令两个单重值 $a\pm d$ 趋向二重值 $a$，其余出现保持相同，以下差值仍趋于零：
+
+$$
+F_{\mathrm{simple}}(z)-F_{\mathrm{repeated}}(z)
+=\frac{2d^2}{(a-z)((a-z)^2-d^2)}.
+$$
+
+故没有覆盖所有近碰撞源的统一正单重性噪声容限。半径条件 $R>(M+1)L$ 只是充分条件，不声称最优半径或条件数。这里没有取得实际 $\Xi$ 的完整窗口计数、正确坐标换算及全部外部零点、居中和背景误差，也没有证明算术单重性。
+
+### 固定高度的聚簇精度锐阶 {#sec-om-appc-clustered-resolvent-precision}
+
+最少精确读数并未决定可靠读出所需的位数。**以下仍是手工推导，未经 Lean 检查。** 保持上述完整 $M\ge2$ 次出现、单位权重、已知区间及设计组不变。若一个单谱的最小间距为 $\Delta>0$，该组将它与所有容许的重谱分开，距离下界为显式正常数乘 $\Delta^M$。这个指数是最坏情形的锐阶：对每个非空、固定、有限的上半平面探针组，都有同一区间内真实的单重／重根计数源，其读数距离恰为 $\Theta(\Delta^M)$。常数依赖 $M$、区间和探针位置，不宣称最优；$M=1$ 的单重性自动成立，不在此列。
+
+**从两份真实源比较系数。** 令 $p,\widetilde p$ 为两份容许源在 $t=(z-c)/R$ 坐标下的首一计数多项式，$h=\widetilde p-p$，且 $s_p(t)=RF_p(c+Rt)=-p'(t)/p(t)$。设 $E$ 为已查询的上半组上两份精确 $F$ 读数差的最大模。实系数的共轭对称把同一界传到下半组。沿用上面的离散范数，得到
+
+$$
+\begin{aligned}
+A_ph&=th'+ts_ph=Dh-e_ph,&|e_p|&\le\varepsilon,\\
+A_ph&=t(s_p-s_{\widetilde p})\widetilde p,&
+\|A_ph\|_n&\ge(1-\varepsilon)\|h\|_n,\\
+\|\operatorname{coeff}(\widetilde p-p)\|_2
+&\le\frac{RE(1+r)^M}{1-\varepsilon}.
+\end{aligned}
+$$
+
+第一行是 $e_p=tp'/p-M$ 的代入，第二行来自两份对数导数恒等式；离散 Parseval 等式和反三角不等式给出下界。节点上 $|\widetilde p|\le(1+r)^M$ 给出最后一行。两份比较源都须符合采集契约；这比把任意带噪拟合当作真实源更强，也没有把未知幂矩当成已测数据。
+
+**用符号括区间排除全部重谱。** 将 $p$ 的归一化单根排序为 $\mu_1<\cdots<\mu_M$，令 $d=\Delta/R$，围住每根的互不相交开区间为 $I_i=(\mu_i-d/3,\mu_i+d/3)$。任一端点处，本根因子模为 $d/3$，其余因子模至少 $2d/3$，所以
+
+$$
+|p(x)|\ge b_M(d)=\frac{2^{M-1}d^M}{3^M},\qquad
+|h(x)|\le\sqrt{\sum_{j=0}^{M-1}|x|^{2j}}\,
+\|\operatorname{coeff}h\|_2\le\sqrt M\|\operatorname{coeff}h\|_2.
+$$
+
+最后一步用到 $d\le2r$、$r<1/(M+1)$，故端点 $|x|\le5r/3<1$。每个括区间里恰有一个 $p$ 的单根，端点符号相反。于是若
+
+$$
+E<\tau_M(\Delta),\qquad
+\tau_M(\Delta)=
+\frac{(1-\varepsilon)2^{M-1}(\Delta/R)^M}
+{3^M\sqrt M\,R(1+r)^M}.
+$$
+
+则 $|h|<|p|$ 保留两端符号。介值定理在每个 $I_i$ 内产生一个 $\widetilde p$ 的根；$M$ 个互异根已耗尽次数 $M$，每根必为单根。因此每个容许重谱与该参考源的读数距离均至少 $\tau_M(\Delta)$。
+
+若同一复报告与两份源的最大绝对误差均不超过 $\eta$，三角不等式给出 $E\le2\eta$，所以 $\eta<\tau_M(\Delta)/2$ 排除共享报告的重谱。这是相对于已认证的单谱，或在已知最小间距承诺下的类间分离。实际拟合仍须给出经过证明的系数包围与符号括区间；任意噪声最小二乘输出不会自动实根化。若单独已有实首一拟合的系数误差界 $B$，同一符号论证在 $\sqrt M B<b_M(d)$ 时适用，不必预先假定拟合实根。
+
+**达到该指数的真实计数源。** 令 $0<a\le L$，取第一类切比雪夫多项式 $T_M(\cos\theta)=\cos(M\theta)$，在原坐标中定义
+
+$$
+\begin{aligned}
+C_M&=2^{1-M},&K_a&=C_Ma^M,\\
+P_a(x)&=C_Ma^M T_M((x-c)/a),&Q_a(x)&=P_a(x)+K_a,\\
+\Delta_a&=\alpha_Ma,&\alpha_M&=2\sin(\pi/M)\sin(\pi/(2M))>0.
+\end{aligned}
+$$
+
+两者均首一、次数为 $M$。$P_a$ 的单根为 $c+a\cos((2j-1)\pi/(2M))$，$1\le j\le M$；相邻差为 $2a\sin(j\pi/M)\sin(\pi/(2M))$，最小值正是 $\Delta_a$。$Q_a$ 的根对应于奇数 $k\in\{1,\ldots,M\}$ 的 $\cos(k\pi/M)$。内点处，对余弦恒等式求导给出 $T_M'(\cos\theta)\sin\theta=M\sin(M\theta)=0$，故每个内点根至少二重。偶数 $M$ 有 $M/2$ 个内点，奇数 $M$ 有 $(M-1)/2$ 个内点和端点 $c-a$；这些最低重数已耗尽次数。故内点恰为二重，奇数情形的端点恰为单根。两份源都完整计数 $M$ 次、全在 $[c-a,c+a]$，且 $Q_a$ 确有重根；不宣称 $M>3$ 时只重一处。
+
+只有常数项变化，牛顿恒等式因而给出两份源的前 $M-1$ 阶幂和相等，以及
+
+$$
+\sum_{Q_a(\nu)=0}\nu^M-\sum_{P_a(\lambda)=0}\lambda^M=-MK_a.
+$$
+
+这里根按出现次数求和；零阶计数也相等。这将迹矩比较接到当前读数模型，并不表示探针已取得这些矩。
+
+由 $F_P=-P'/P$ 与 $Q_a'=P_a'$，每个上半平面探针满足
+
+$$
+\begin{aligned}
+F_{Q_a}(z)-F_{P_a}(z)&=\frac{K_aP_a'(z)}{P_a(z)Q_a(z)},\\
+|F_{Q_a}(z)-F_{P_a}(z)|&\le\frac{MC_Ma^M}{(\operatorname{Im}z)^{M+1}},\\
+\lim_{a\to0^+}\frac{F_{Q_a}(z)-F_{P_a}(z)}{a^M}
+&=\frac{MC_M}{(z-c)^{M+1}}\ne0.
+\end{aligned}
+$$
+
+实根分解给出 $|Q_a(z)|\ge(\operatorname{Im}z)^M$、$|P_a'/P_a|\le M/\operatorname{Im}z$，证明第二行。$P_a,Q_a$ 逐系数趋向 $(x-c)^M$、$P_a'$ 趋向 $M(x-c)^{M-1}$，证明极限。固定有限非空组 $Z$ 上，最大模的归一化极限因此为正：
+
+$$
+\lim_{a\to0^+}\frac{\max_{z\in Z}|F_{Q_a}(z)-F_{P_a}(z)|}{a^M}
+=\max_{z\in Z}\frac{MC_M}{|z-c|^{M+1}}>0.
+$$
+
+结合 $\Delta_a=\alpha_Ma$，读数距离为 $\Theta(\Delta_a^M)$。逐分量中点报告同时逼近两份源，最大误差恰为距离的一半。这既说明没有无间距承诺的统一正误差容限，也与设计组的充分界一起证明最坏情形指数 $M$ 的锐性；并非每份谱都如此病态。
+
+固定高度是关键：令 $y_*=\min_{z\in Z}\operatorname{Im}z>0$；若探针随 $a$ 逼近实轴，$y_*^{-(M+1)}$ 随 $y_*\to0$ 增长，不能把上述界当作常数固定的 $a^M$ 精度预算。增加固定组内的探针数并不消除这个族的指数；自适应组、随间距缩放的高度、相对误差、任意实权重及未知总计数不在此契约内。$M=2,3$ 分别给出二次、三次阶；其他根保持分离的孤立两根碰撞是不同的局部情形。这里没有取得实际 $\Xi$ 的窗口计数、坐标换算及每个外部零点、中心化、背景和复读数的完整误差；算术零点单重性仍是开放问题。
+
+### 近实轴标量读数的无参考谱单重性证书 {#sec-om-appc-near-real-scalar-certificate}
+
+固定高度的病态并不排除另一种采集设计：把探针移近每个候选窗口，只读虚部。单个单位出现贡献一个正峰；若某窗为空，全部远处峰的总贡献仍有上界。**以下均为手工推导，未经 Lean 检查。** 中心的寻找与近实轴读数的取得都是独立输入，不是此证书的输出。
+
+**先排除空窗，再用完整计数穷尽所有出现。** 给定整数 $M\ge2$，未知源是完整的 $N\le M$ 个实数出现 $\lambda_j$，每次权重为一，允许重合。选择 $M$ 个两两不交的开区间 $I_i=(x_i-r_i,x_i+r_i)$，其中 $r_i>0$，并取 $h_i>0$。在名义探针处定义
+
+$$
+\begin{aligned}
+f(z)&=\sum_{j=1}^N\frac1{\lambda_j-z},\\
+u_i&=h_i\operatorname{Im}f(x_i+ih_i)
+=\sum_{j=1}^N\frac{h_i^2}{(\lambda_j-x_i)^2+h_i^2},\\
+B_i&=\frac{Mh_i^2}{r_i^2+h_i^2}.
+\end{aligned}
+$$
+
+实报告满足已证明的 $|\widehat u_i-u_i|\le\epsilon_i$、$\epsilon_i\ge0$。证书要求每个 $i$ 都有
+
+$$
+\widehat u_i-\epsilon_i>B_i.
+$$
+
+若 $I_i$ 为空，则所有 $|\lambda_j-x_i|\ge r_i$，每项至多 $h_i^2/(r_i^2+h_i^2)$，故 $u_i\le B_i$；但报告给出 $u_i\ge\widehat u_i-\epsilon_i>B_i$，矛盾。因此每窗至少有一次出现。从各窗选择一个出现指标；不交性使选择映射单射，故 $M\le N$。与输入 $N\le M$ 合用得 $N=M$，选择映射满射。任何窗内第二次出现或窗外出现都会留下未选指标，故各窗恰好一次、窗外没有出现。同值不可能位于两个不交窗口，因此整份源全部单重。这一可靠性证明没有预设简单参考谱，也不需要紧支撑；任意中心可使检验无结论。
+
+严格不等号不可改成非严格：取中心 $-1,1$、开半径一及零点处二次出现，两读数恰等于 $B_i=2h^2/(1+h^2)$，但两窗均空。完整发生次数上界也不可删：在各中心各放一次、令高度充分小即可通过；再添一次重复只增加所有正读数，仍会通过。任意正总质量上界不能替代单位发生次数：一个单位原子分成两个同位置的半权原子，所有读数完全不变。
+
+**设计高度及通过保证。** 若中心间距至少 $\Delta>0$，取
+
+$$
+r=\Delta/3,\qquad h=\frac{r}{\sqrt{2M-1}},\qquad B_i=\frac12.
+$$
+
+这些开窗不交；将 $h^2=r^2/(2M-1)$ 代入即得阈值。于是 $\widehat u_i-\epsilon_i>1/2$ 对所有不超过 $M$ 次的完整单位源都是可靠证书。为说明它确能通过，另假设每个中心恰有一次出现：自身贡献一，其余项非负，故 $u_i\ge1$。每个误差至多 $\epsilon<1/4$ 的报告都有 $\widehat u_i-\epsilon\ge1-2\epsilon>1/2$。原始虚部误差 $\eta$ 对应 $\epsilon=h\eta$，因此 $\eta<1/(4h)$ 足够。
+
+若每个中心距某次出现至多 $ah$，其中 $0\le a<1$，自身峰至少 $1/(1+a^2)$；同样的证明给出充分条件
+
+$$
+\epsilon<\frac12\left(\frac1{1+a^2}-\frac12\right).
+$$
+
+$a=1/2$ 时为 $\epsilon<3/20$。这是关于所给中心的条件性通过保证，并不寻找中心。由于 $ah<r$，同一次出现不能服务两个窗口。每个探针只采一个实标量；这里没有最优查询数或谱重构结论。
+
+**真实单重／重根源的同阶分离。** 固定中心恰为 $p=(x_1,\ldots,x_M)$ 的完整简单源，最小间距为 $\Delta$，以 $U(p)$ 记上述 $M$ 维归一化读数。任意重复的完整 $M$ 次源 $q$ 至多有 $M-1$ 个不同值，故至少一窗为空；在该指标 $U_i(q)\le1/2$，而 $U_i(p)\ge1$。反向构造则选 $p$ 中最近的相邻一对，把两次出现都移至中点，其他保持原位。两值之间没有其他值，所得源恰有一个二重值，且保持总计数及任何包含原谱的紧区间。每个归一化峰在 $[0,1]$ 内；每个探针上只变了两个峰，新旧两项和都在 $[0,2]$ 内。因此若 $D(p)$ 为到全部重复完整 $M$ 次源读数的下确界，便有
+
+$$
+\frac12\le D(p)=\inf_{q\ \mathrm{repeated}}\|U(p)-U(q)\|_\infty\le2.
+$$
+
+原始虚部读数的相应距离在 $1/(2h)$ 与 $2/h$ 之间。两个实向量有误差半径 $\epsilon$ 的共同报告，当且仅当距离至多 $2\epsilon$：必要性是三角不等式，充分性取逐分量中点。因此证书容许 $\epsilon<1/4$，而所构造的同计数单重／重根源在半径至多一时确有共同报告。这里只匹配精度尺度，不主张一般情形的最佳常数。
+
+**两次出现的精确距离。** 取 $p=(-\Delta/2,\Delta/2)$，在两个中心用相同高度 $h$ 读数，令 $t=\Delta^2/h^2>2$。简单源的两读数都是 $A=(t+2)/(t+1)$。每个重复二次源都是 $q=(v,v)$；$v$ 到至少一个中心的距离不小于 $\Delta/2$，该读数至多 $C=8/(t+4)$。因 $A-C>0$，最大坐标差至少 $A-C$；$v=0$ 时两坐标同时等于 $C$，恰好取到下界。因此
+
+$$
+\begin{aligned}
+D_2(t)&=\inf_{v\in\mathbb R}\|U(p)-U((v,v))\|_\infty
+=\frac{t(t-2)}{(t+1)(t+4)},\qquad t>2,\\
+D_2(27)&=\frac{675}{868}.
+\end{aligned}
+$$
+
+设计高度在 $M=2$ 时给 $t=27$；中点报告的精确歧义半径为 $675/1736$，更小半径排除任何重复二次源与此参考共享报告。它是相对该参考的报告类分离，区别于保守证书保证通过所用的 $1/4$。这里不对 $t\le2$ 断言同一公式。
+
+**把位置误差计入名义读数。** 设名义点 $z=x+ih$，实际点满足 $|z'-z|\le d<h$，在 $z'$ 取得的虚部读数有原始加性误差至多 $\eta$。报告仍乘以名义高度 $h$。对每个实出现，$|\lambda-z|\ge h$、$|\lambda-z'|\ge h-d$，故
+
+$$
+\begin{aligned}
+\left|\frac1{\lambda-z'}-\frac1{\lambda-z}\right|
+&\le\frac{d}{h(h-d)},\\
+|\widehat u-u|&\le h\eta+\frac{Md}{h-d}.
+\end{aligned}
+$$
+
+第一行由通分恒等式得到；求和后乘 $h$，再加测量误差得到第二行。将其右侧选作 $\epsilon$ 才覆盖实部及虚部的位置偏移。要使位置项小于给定 $b>0$，该界等价地要求 $d<bh/(M+b)$。若改用实际高度归一化，须另外计算高度变化项；外部零点或背景扣除的已证明名义归一化误差也须相加。
+
+固定 $M$ 时，同时把源和探针坐标缩放正因子 $s$，则 $h$ 乘 $s$、原始 resolvent 除以 $s$、$u$ 不变。所以这里的常数量级是单位出现峰高的归一化误差，原始虚部尺度为 $1/h$；它不是随 $M$ 一致的整个变换相对误差界，因为 $u$ 可大至 $M$。这与固定高度的 $\Delta^M$ 障碍不矛盾：现在 $h$ 随间距变小，中心知识须精确到 $ah$，统一位置误差界还要求约 $h/M$ 的登记精度。
+
+实际零点应用仍须独立取得完整有限窗发生次数上界、单位零点重数留数、真实纵坐标与全部链式因子、所要求小位移处的标量读数，以及每个探针处全部外部零点、中心化项和解析背景的误差。无限中心化的 $s$ 坐标 $\Xi$ resolvent 不能直接当作此有限未中心化纵坐标变换。RH 与 Dirichlet GRH 没有提供这些采集数据或零点单重性；一般 Hecke／Dedekind／Artin GRH 仍是另一类开放前沿。此有限证书没有给出新的独立 RH 证明或算术单重性定理。
+
+### 坏探针组仍可产生精确单重／重根歧义 {#sec-om-appc-counting-probe-ambiguity}
+
+上述任意 $M-1$ 个互异探针的保证不能统一降为 $M-2$ 个。**手工推导：** 对每个 $M\ge3$ 及每个非空实开区间 $I$，存在两个完整的 $M$ 次出现谱，支撑均在 $I$ 内：一个全部单重，另一个恰有一个二重值、其余单重；还存在 $M-2$ 个互异上半平面探针，使两个完整计数预解式在每个探针处精确相同。每次出现的权重都是一，总量均为 $M$。探针随谱构造；这里没有证明每个预定探针组、最优固定组或自适应程序都会失败。这个区别不能由任意正权测度的反例替代。
+
+这与前面的最优设计不矛盾：$M\ge4$ 时，这个坏组已有至少 $\lceil M/2\rceil$ 个探针。同样的数量可有好的设计，也可有读不出单重性的设计。
+
+**产生相同读数的多项式束。** 置 $k=M-2$，取整数 $b_j=j$ 与正有理数 $c_j$，其中 $c_1=1$，定义
+
+$$
+\begin{aligned}
+Q(z)&=\prod_{j=1}^k(z-b_j),&q(z)&=z^2Q(z),\\
+h(z)&=-Q(z)+\sum_{j=1}^kc_jz^2\frac{Q(z)}{z-b_j},&
+r(z)&=\frac{h(z)}{q(z)}=-\frac1{z^2}+\sum_{j=1}^k\frac{c_j}{z-b_j},\\
+\mathcal W(z)&=h'(z)q(z)-h(z)q'(z)=q(z)^2r'(z),&p_t(z)&=q(z)+t h(z).
+\end{aligned}
+$$
+
+$h$ 的表达式是多项式；其次数为 $M-1$，首项系数为 $C=\sum_jc_j>0$。$q,p_t$ 均为 $M$ 次首一多项式，而 $\mathcal W$ 为 $2M-2$ 次，首项系数为 $-C$。对实根首一多项式 $p=\prod_j(z-\lambda_j)$，乘积求导给完整计数读数 $F_p=-p'/p$，包括重根。因此
+
+$$
+F_{p_t}(z)-F_q(z)=-\frac{t\mathcal W(z)}{p_t(z)q(z)}.
+$$
+
+只须让 $\mathcal W$ 有 $M-2$ 个互异上半平面零点，并让 $p_t$ 全部实根且单重。
+
+**恰有两个实临界零点。** 在实极点外，
+
+$$
+r'(x)=\frac2{x^3}-\sum_j\frac{c_j}{(x-b_j)^2}.
+$$
+
+当 $x<0$ 时它严格为负。在 $(0,1)$ 内，$r''(x)=-6/x^4+2\sum_jc_j/(x-b_j)^3<0$，而两端极限分别为正、负无穷，所以恰有一个单零点 $a$。当 $x>1$ 且避开极点时，仅保留 $c_1=1$ 就有 $r'(x)\le2/x^3-1/(x-1)^2<0$：多项式 $x^3-2(x-1)^2$ 在 $x=1$ 时为一，其导数 $3x^2-4x+4$ 处处为正。在每个 $b_j$，$\mathcal W(b_j)=-c_jq'(b_j)^2<0$。在零处，$\mathcal W(z)=2Q(0)^2z+O(z^2)$，故零是单根。于是 $\mathcal W$ 的实零点恰为 $0,a$，均单重。
+
+还须排除非实重根，不能仅由实根数推断探针互异。$k=1$ 时直接得到
+
+$$
+q=z^2(z-1),\qquad h=z^2-z+1,\qquad
+\mathcal W=-z(z^3-2z^2+4z-2).
+$$
+
+三次因子的判别式为 $-76$，且在零处非零，所以全部临界零点单重。
+
+**有限参数选择排除全部非实重根。** 当 $k\ge2$，先仅用极点 $1,\ldots,k-1$，系数均为一，记所得对象为 $q_0,h_0,\mathcal W_0$ 及 $Q_0=q_0/z^2$。再加入极点 $b=k$、系数 $c>0$，直接展开给出
+
+$$
+\begin{aligned}
+q&=q_0(z)(z-b),&h&=h_0(z)(z-b)+c q_0(z),\\
+\mathcal W&=(z-b)^2\mathcal W_0-cq_0^2=z(A-cB),\\
+A&=(z-b)^2\mathcal W_0/z,&B&=q_0^2/z=z^3Q_0^2.
+\end{aligned}
+$$
+
+$A,B$ 均为 $d=2M-3$ 次多项式，且在复数域上互素。事实上，$B$ 的零点只有零与旧整数极点；$A(0)=2b^2Q_0(0)^2\ne0$，而在旧极点 $j$ 有 $A(j)=(j-b)^2\mathcal W_0(j)/j\ne0$。置 $D=A'B-AB'$；其最高次项相消，故 $\deg D\le2d-2=4M-8$，而
+
+$$
+[z^2]D=-3A(0)Q_0(0)^2=-6b^2Q_0(0)^4\ne0.
+$$
+
+若 $A-cB$ 有复重根 $u$，互素性保证 $B(u)\ne0$，两条根方程便给 $D(u)=0$、$c=A(u)/B(u)$。每个 $D$ 的根最多排除一个参数，所以坏参数至多 $4M-8$ 个。在 $1,\ldots,4M-7$ 中必能选择一个正整数 $c$，使 $A-cB$ 无重根；它在零处也非零。因此 $\mathcal W$ 无重根。旧 $\mathcal W_0$ 是否无重根无关紧要。这个有限选择可通过逐项计算 $\gcd(A-cB,(A-cB)')$ 完成，并不假定所有 $c_j=1$ 都有效。$c_j$ 只是辅助比值 $h/q$ 的系数，真实谱的每次出现权重仍是一。
+
+结合次数、两个实单根与复共轭对称性，$\mathcal W$ 恰有 $M-2$ 个互异上半平面零点。将它们取为探针，尚须核验另一个谱确实单重。
+
+**把二重值分裂为全部单实根。** 考察互不相交的开区间
+
+$$
+(-1/4,0),\quad(0,1/4),\quad
+(b_j-1/4,b_j+1/4)\quad(1\le j\le k).
+$$
+
+在这些区间的非零端点集合 $E$ 上，$q$ 均非零。选有理 $t>0$ 使每个端点满足 $t|h(x)|\le|q(x)|/2$。例如取 $1/100$ 与全部 $h(x)\ne0$ 时的正有理数 $|q(x)|/(2|h(x)|)$ 的最小值。于是 $p_t$ 在这些端点与 $q$ 同号，而 $p_t(0)=-tQ(0)$ 与 $q(\pm1/4)$ 异号。前两个区间各含一根；每个 $b_j$ 的两侧端点符号相反，故其区间也含一根。共 $M$ 个互不相交区间给出 $M$ 个不同实根，耗尽首一 $M$ 次多项式的全部根与重数。因此 $p_t$ 的谱全部实且单重，$q$ 则恰在零处二重。又有 $p_t(b_j)=tc_jq'(b_j)\ne0$，两者无公共根。所有探针非实，分母均不为零，前述恒等式证明完整计数读数精确相同。
+
+两谱均位于 $(-1/4,k+1/4)$，系数有理，根为实代数数。用有理 $A>0,B$ 作共同变换 $\lambda\mapsto A\lambda+B$，可把两谱放入任意指定的非空开区间 $I$；探针同时变为 $Az+B$，相应读数乘以 $A^{-1}$，所以相等性保留。这保留紧支撑，却没有保留一个事先固定的探针组。
+
+**三个出现值的显式例子。** 取 $t=1/100$，则
+
+$$
+p_t=z^3-\frac{99}{100}z^2-\frac1{100}z+\frac1{100}.
+$$
+
+它在 $-1/4,0,1/4,3/4,5/4$ 的值依次为 $-13/200,1/100,-31/800,-53/400,323/800$，故三个不同实根分别落在上述三个区间。重复谱为 $\{0,0,1\}$。取三次式 $z^3-2z^2+4z-2$ 的唯一上半平面根 $z_*$，两个完整计数读数在此精确相同，而质量增广矩阵在两谱上相同，且
+
+$$
+\det G=\frac2{|z_*|^2|1-z_*|^2}>0.
+$$
+
+一般构造也一样：$M-2$ 个探针形成 $M-1$ 阶 $G$；重复谱恰有 $M-1$ 个不同支撑值，前述秩公式使 $G\succ0$。单重谱读数与总量相同，故产生同一个正定矩阵。因此，完整计数、紧支撑和过小矩阵的严格正性仍不能统一排除重根。任意子组也保留歧义。不过额外数据可以分辨这对谱：$p_t$ 的一阶幂迹为 $\sum_jb_j-tC$，$q$ 的为 $\sum_jb_j$。这里既未固定单重谱的最小间距，也未声称加入该迹后仍不可分辨，更未构造实际算术零点。
+
+### 用报告和完整误差认证严格正性
+
+令同一源的 $W$ 精确已知，复报告满足 $|\widehat f_i-f_i|\le\varepsilon_i$、$\varepsilon_i\ge0$。用报告构造 Hermitian 矩阵 $\widehat G$，置 $y_i=\operatorname{Im}z_i>0$，并定义
+
+$$
+\begin{aligned}
+b_{00}&=0,&b_{0i}=b_{i0}&=\varepsilon_i,\\
+b_{ik}&=\frac{\varepsilon_i+\varepsilon_k}{y_i+y_k}\quad(i,k\ge1),&
+\rho&=\max_{0\le i\le q}\sum_{k=0}^q b_{ik}.
+\end{aligned}
+$$
+
+因 $|z_i-\overline{z_k}|\ge y_i+y_k$，差商直接给出 $|\widehat G_{ik}-G_{ik}|\le b_{ik}$。置 $E=\widehat G-G$，利用 $b_{ik}=b_{ki}$，对任意复向量 $u$ 有
+
+$$
+|u^*Eu|\le\sum_{i,k}b_{ik}|u_i||u_k|
+\le\frac12\sum_{i,k}b_{ik}(|u_i|^2+|u_k|^2)
+\le\rho\|u\|^2.
+$$
+
+故 $\widehat G-\rho I\succ0$ 蕴含 $G\succ0$，结合完整计数假设即可认证有限源单重。高斯有理探针与报告、有理质量及误差界下，严格的 $LDL^*$ 正主元提供精确有理检验；判据不需输入未知最小谱隙。若质量也只有报告，其已证误差必须计入 $b_{00}$。检验失败只表示无结论，不能证明重复。
+
+### 精确唯一性没有无条件的正噪声下限
+
+固定有限探针组，令 $|z_i|\le R$。比较同质量的完整两次出现源 $\{T-\delta,T+\delta\}$ 与 $\{T,T\}$，其中 $\delta>0$。置 $u=T-z$，直接通分得
+
+$$
+F_{\mathrm{simple}}(z)-F_{\mathrm{repeated}}(z)
+=\frac{2\delta^2}{u(u^2-\delta^2)}.
+$$
+
+若 $T>R$、$\delta\le(T-R)/2$，则 $|u|\ge T-R$、$|u^2-\delta^2|\ge3|u|^2/4$，因此
+
+$$
+\max_i|F_{\mathrm{simple}}(z_i)-F_{\mathrm{repeated}}(z_i)|
+\le\frac{8\delta^2}{3(T-R)^3}.
+$$
+
+两读数向量的中点在右侧界的一半半径内兼容两源。即使固定简单谱隙 $2\delta$，令 $T\to\infty$ 也排除无支撑位置约束时的任何统一正误差容限。一个探针时，前一行列式化为
+
+$$
+\det G_{\mathrm{simple}}=
+\frac{4\delta^2}{|T-\delta-z|^2|T+\delta-z|^2},\qquad
+\det G_{\mathrm{repeated}}=0.
+$$
+
+这与精确识别或后验严格正证书并不矛盾；谱位置与探针几何也是采集信息。
+
+**回到算术源。** 实际 $\Xi$ 应用须先取得正确纵标坐标中的对数导数、中心化和背景修正、包含重数的完整有限窗口计数 $M$，以及每个探针处全部外部零点和背景项的已证误差。已证明的 RH 提供实纵标，不能代替这些读数或单重性。无穷支撑即使处处重复，也可能使每个有限 Pick 矩阵严格正定；无穷总质量不能充当上述有限质量行。Alpöge 的 theta-lift 大小估计与 Masullo、Weil、Connes、Burnol 或 de Branges 路线仍须各自证明实际源实现、正性与全局传递。此有限采集比较没有补齐那些义务，也未解决一般 Hecke、Dedekind 或 Artin GRH。
