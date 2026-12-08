@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "a73aa8575e09d6c1fd15922a773cf8e901502fa0",
-  "pinned_at": "2026-12-08T12:08:24Z",
+  "pinned_at": "2026-12-08T12:19:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1869,6 +1869,19 @@
       "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 895,
       "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/NegativeGapDerivative.attained_gap_deriv_neg": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/NegativeGapDerivative",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.NegativeGapDerivative.attained_gap_deriv_neg",
+      "kind": "theorem",
+      "statement_id": "sha256:6e30bd5fb29c0ffbcae03379b816c308a7f6e5bddc95abe49d7f4f412c0c1fee",
+      "line": 261,
+      "signature": "theorem attained_gap_deriv_neg : let profile",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -16118,6 +16131,32 @@
       "statement_id": "sha256:08366316038eec526e2751e7319272c7ca4b0703ba16a69935fea9afdef8b654",
       "line": 251,
       "signature": "theorem strict_unequal_mass_staggered_small_branch (weight : Fin 3 → ℝ) (hx : 0 < weight 0) (hy : 0 < weight 1) (_hz : 0 ≤ weight 2) (hcfl : (∑ i, weight i) < 1) (mLight mHeavy transverse : ℝ) (hL : 0 < mLight) (hH : mLight < mHeavy) (hP : 0 < transverse) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/ThreeEmitterExchange.modal_linewidth": {
+      "module": "D5/S3/Geometry/Lorentz/ThreeEmitterExchange",
+      "name": "D5.S3.Geometry.Lorentz.ThreeEmitterExchange.modal_linewidth",
+      "kind": "theorem",
+      "statement_id": "sha256:9879abc4a62ad538c0dade92effddb6131ccdf0f2d4d5ad1e4ceecbb25489b9e",
+      "line": 30,
+      "signature": "theorem modal_linewidth (x j a b : ℝ) (w : ℂ) (hw : w ^ 2 = ((x : ℂ) - (b : ℂ) / 2 * Complex.I) ^ 2 + 8 * ((j : ℂ) - (a : ℂ) / 2 * Complex.I) ^ 2) : let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/ThreeEmitterQuadrupole.min_rate_quartic": {
+      "module": "D5/S3/Geometry/Lorentz/ThreeEmitterQuadrupole",
+      "name": "D5.S3.Geometry.Lorentz.ThreeEmitterQuadrupole.min_rate_quartic",
+      "kind": "theorem",
+      "statement_id": "sha256:ba0316eadf446ca3d940f01dfc14523fcd9f990e15c6f090f1e2ab47b14f6f3b",
+      "line": 373,
+      "signature": "theorem min_rate_quartic : (∀ y : ℝ, y ≠ 0 → |y| ≤ 1 → |determinant y / y ^ 4 - 20 / 441| ≤ (5 / 24) * y ^ 2) ∧ Tendsto (fun y => determinant y / y ^ 4) (𝓝[≠] (0 : ℝ)) (𝓝 (20 / 441)) ∧ Tendsto (fun y => minRate y / y ^ 4) (𝓝[≠] (0 : ℝ)) (𝓝 (20 / 1323))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
