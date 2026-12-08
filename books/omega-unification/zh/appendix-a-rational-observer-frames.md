@@ -4,7 +4,10 @@
 
 本页承接[三坐标圆的正规包](appendix-a-rational-arc-clock-classification.md#ou-rational-coordinate-circle-normal-closure)与[全部有理纯单位生成的连通分支](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-rational-quarter-components)，证明标架比较及其对 [D.7 读数选择](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent)的后果。两项已有子群分类的证明仍在所引位置。
 
-若状态扩大为全部非零有理四元数射线，[最粗原生忠实堆商](appendix-a-rational-projective-heap-quotients.md#ou-rational-projective-heap-quotients)给出全部有限或无限忠实记录的共同因子 $W\cong S_4$。任意抽象正规源核给出忠实作用，当且仅当它包含于显式最大核 $L_*$；每个记录都唯一满射到 $W$，与源映射交换。二十四类最小值及取等时的源关系唯一性由此得到，[完整最大核证明](appendix-a-rational-minimum-kernel-uniqueness.md#ou-rational-minimum-kernel-uniqueness)给出任意核所需的论证。精确保留本页联合关系 $M$ 的最粗延拓另有一百九十二类。本页的十二、四十八类结论始终以有符号范数一群 $G$ 为载体。
+若状态扩大为全部非零有理四元数射线，[最粗原生忠实堆商](appendix-a-rational-projective-heap-quotients.md#ou-rational-projective-heap-quotients)给出全部有限或无限忠实堆记录的共同因子 $W\cong S_4$。任意抽象正规源核给出忠实作用，当且仅当它包含于显式最大核 $L_*$；每个这样的堆记录都唯一满射到 $W$，与源映射交换。二十四类最小值及取等时的源关系唯一性由此得到，[完整最大核证明](appendix-a-rational-minimum-kernel-uniqueness.md#ou-rational-minimum-kernel-uniqueness)给出任意核所需的论证。精确保留本页联合关系 $M$ 的最粗延拓另有一百九十二类。本页的十二、四十八类结论始终以有符号范数一群 $G$ 为载体。
+
+若仅要求记录与原生更新等变相容，则[原生等变集合记录](appendix-a-rational-equivariant-set-records.md#ou-set-record-statement)在全部射线上有精确的九状态最小值。
+其完整证明分类全部最小源映射，并说明没有最大忠实集合关系；[与实际堆记录的比较](appendix-a-rational-equivariant-set-records.md#ou-set-record-heap-comparison)证明九状态关系与 $W$ 的关系不可比较。
 
 ## 状态、标架与已有分类 {#ou-rational-frame-setting}
 
@@ -826,7 +829,7 @@ $$
 \beta:Y\longrightarrow W,\qquad \beta\circ\pi=f,\qquad\beta(o)=I.
 $$
 
-因此所有忠实记录都确定二十四类记录。它们自己的精确源关系仍为 $[x]^{-1}[y]\in L$，
+因此所有忠实堆记录都确定二十四类记录。它们自己的精确源关系仍为 $[x]^{-1}[y]\in L$，
 细于 $c(x)^{\mathsf T}c(y)\in\{I,B\}$；两个关系对全部源点对相同，当且仅当 $L=L_*$。
 每条 $\beta$ 纤维的基数为 $[L_*:L]$，有限时 $|Y|=24[L_*:L]$。
 所以二十四类最小值只在 $L=L_*$ 达到，此时 $\beta$ 为唯一与源映射交换的锚定同构。
@@ -854,7 +857,8 @@ D.7 的[原生三元下降](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.
 | 全部标架关系的共同粗化 | $G/R\cong C_3$，三状态类 | 只剩循环平移；整个堆阿贝尔 |
 | 同一有符号 $G$ 输入的全部原标架观察 | $(qN,qN')$，四十八个兼容对，等价于 $qM$ | 最粗共同细化；保留全部一百四十四种射影原生词变换 |
 | 在有符号 $G$ 上只保留完整射影原生词变换 | 不改变字典的 $G/N'$，十二状态类 | 同样的一百四十四种变换；$G$ 的堆商对此任务的最小类数 |
-| 在全部 $\mathcal P$ 上保留原生词变换 | $W\cong S_4$，二十四状态类 | 最大源核 $L_*$；每个有限或无限忠实记录都唯一映到 $W$，二十四类取等核唯一；$W$ 的精确有符号拉回为 $J$ |
+| 在全部 $\mathcal P$ 上保留原生词变换，要求满射堆记录 | $W\cong S_4$，二十四状态类 | 最大源核 $L_*$；每个有限或无限忠实堆记录都唯一映到 $W$，二十四类取等核唯一；$W$ 的精确有符号拉回为 $J$ |
+| 在全部 $\mathcal P$ 上只要求满射原生等变集合记录，且目标作用忠实 | [九状态目标 $Y_9$](appendix-a-rational-equivariant-set-records.md#ou-set-record-statement)，一个不动点与两个四点因子轨道 | 精确最小值九；全部最小映射见 (15)–(20)，不同最小关系无忠实共同粗化；与 $W$ 无源交换因子，两个方向均不成立 |
 | 将有符号 $M$ 关系精确延拓到 $\mathcal P$ | $Q_M$，一百九十二状态类 | 所有有限或无限精确 $M$ 延拓的最粗者 |
 | 将固定 $N$ 或 $N'$ 关系精确延拓到 $\mathcal P$ | 不存在 | 有理共轭交换这两个不同核 |
 | 将有符号 $R$ 关系精确延拓到 $\mathcal P$ | $S_3$，六状态类 | 最少六类；作用不忠实，丢失原生轴向 $V_4$ |
@@ -865,6 +869,9 @@ D.7 的[原生三元下降](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.
 保留标架时，用 (12) 迁移十二类标签，并用 (15) 同时迁移门和参考。只有任务要求同一 $G$ 上的共同堆粗化，才必须合并 (20) 的四类纤维。在三类商中 $[x,y,z]=x-y+z=[z,y,x]$，所以任意堆输入的非交换性也丢失。这不是物理标架抹除原则，(23) 也排除了三类标签逐点不变的定向。
 
 D.7 现有完整射影或符号消歧记录，已经足够承担其原定的有序输运任务。在有符号有理范数一载体 $G$ 上，这里给出精确保留全标架信息的规范有限记录，以及仅要求固定字典的射影原生词作用时更便宜的充分商。$G$ 上的使用者应依这两种要求选择记录；没有增加已知原生群之外的变换。类数本身不提供新的制备、标定、噪声、吞吐率或硬件结论。
+
+对完整 $\mathcal P$，是否要求保持堆复合决定应使用表中的哪一项。
+九状态的较小类数不表示它是二十四类记录的粗化；其[完整源关系与因子证明](appendix-a-rational-equivariant-set-records.md#ou-set-record-factors)给出极大与最大之别，以及两个实际关系的不可比较性。
 
 完整十二参考记录有十二个数值设置，其一般状态载体不是十二元集合。由 D.7，该记录在 $D^\times/\mathbb Q^\times$ 上单射。在 $G$ 中，有理标量倍仍范数一只可能相差 $\pm1$，故其限制为 $G/\{\pm1\}$，满射到 $G/M$，并由 (C79.15) 严格保留更多任意状态信息。一般有理射线未必有有理范数一代表。十二条射影 Hurwitz 端点则对应 (C79.31) 的子群 $C$；对齐商只把它们送到三类，倾斜商虽在它们上双射，仍合并许多其他有理射影状态。
 
