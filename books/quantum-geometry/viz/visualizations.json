@@ -14119,6 +14119,110 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "sorkin-pairwise-interference-vs-cubic-confinement-sandbox",
+      "code": "OMEGA//SORKIN-I3",
+      "title": "两两玻恩干涉与三次禁闭实验台",
+      "title_en": "Pairwise Born Interference and Cubic Confinement Sandbox",
+      "summary": "用三缝的八个掩模比较平方与高次法则，观察三阶残差、负强度和有理旋转下的边缘和。再用巴格曼三边闭环与 8 × 8 算符追踪去相干，最后在三次域中比较标量轴与禁闭模型。",
+      "summary_en": "Use the eight masks of a three-slit experiment to compare quadratic and higher-power rules through the third-order residual, negative intensities, and the marginal under a rational rotation. Track dephasing with a Bargmann loop and an 8 × 8 operator, then explore the scalar axis in a cubic-field model of confinement.",
+      "path": "sorkin-pairwise-interference-vs-cubic-confinement-sandbox/",
+      "thumbnail": "sorkin-pairwise-interference-vs-cubic-confinement-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-06",
+      "chapter": 33,
+      "section": "33.11",
+      "presets": [
+        "sorkin-three-slit-eight-mask-cancellation",
+        "convex-positivity-vs-cubic-negative-saddle",
+        "pythagorean-345-no-signaling-lock",
+        "bargmann-three-edge-loop-and-world-op64",
+        "simplex-edge-wave-vs-cubic-baryon-confinement"
+      ],
+      "preset_titles": {
+        "sorkin-three-slit-eight-mask-cancellation": {
+          "zh": "索尔金三缝八掩模：相干对可非零 I₂ 而恒有 I₃ ≡ 0",
+          "en": "Sorkin three-slit eight masks: pairwise I₂ vs identical I₃ ≡ 0"
+        },
+        "convex-positivity-vs-cubic-negative-saddle": {
+          "zh": "外凸正性穹顶 vs 奇次负概率马鞍塌陷",
+          "en": "Outward-convex positivity vs odd-power negative saddle"
+        },
+        "pythagorean-345-no-signaling-lock": {
+          "zh": "(3, 4, 5) 远端正交旋转与无超光速信令锁",
+          "en": "(3, 4, 5) remote rotation and the no-signaling lock"
+        },
+        "bargmann-three-edge-loop-and-world-op64": {
+          "zh": "巴格曼三边闭环、射流 ε³ = 0 与 8 × 8 世界算符去相干",
+          "en": "Bargmann three-edge loop, jet ε³ = 0, and 8 × 8 operator dephasing"
+        },
+        "simplex-edge-wave-vs-cubic-baryon-confinement": {
+          "zh": "单形合龙：1-单形边传波 (2x² = 1) vs 胞内体成物 (3x³ = 1)",
+          "en": "Simplex synthesis: 1-simplex edge waves (2x² = 1) vs bulk baryons (3x³ = 1)"
+        }
+      },
+      "tags": [
+        "索尔金干涉",
+        "玻恩法则",
+        "无信令",
+        "去相干",
+        "三次域"
+      ],
+      "tags_en": [
+        "Sorkin interference",
+        "Born rule",
+        "No-signaling",
+        "Dephasing",
+        "Cubic field"
+      ],
+      "theory": [
+        {
+          "label": "§33.11 · 两两干涉、索尔金三阶相消与边—体对偶",
+          "label_en": "33.11 - Pairwise Interference, the Sorkin Zero, and Edge–Bulk Duality",
+          "href": "../zh/ch33-s11-pairwise-interference-sorkin-zero-and-edge-bulk-duality.html#sec-ch33-pairwise-interference-sorkin-zero-and-edge-bulk-duality",
+          "href_en": "../en/ch33-s11-pairwise-interference-sorkin-zero-and-edge-bulk-duality.html#sec-ch33-pairwise-interference-sorkin-zero-and-edge-bulk-duality"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/SorkinThirdOrder.sorkin_third_order_cancellation"
+        },
+        {
+          "gid": "D5/S3/QuantumContext/ParallelogramNormLaw.inner_product_norm_parallelogram_law"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/CommonPhasePolynomial.complete_common_phase_polynomial_theorem"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight"
+        },
+        {
+          "gid": "D5/S3/Quantum/Dynamics/KickedIsingNegativityRefutation.trace_local_right"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_formula"
+        },
+        {
+          "gid": "D5/S3/Quantum/Information/BargmannImaginaryMaximizers.bargmann_path_product"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
