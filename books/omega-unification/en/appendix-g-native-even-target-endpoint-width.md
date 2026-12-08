@@ -661,3 +661,79 @@ $$
 \asymp d\left(\frac{\Delta^2}{\Gamma_X}\right)^{1/3}
 \asymp dX^{-1/6}(\log X)^{-k/3}=o(d).
 $$
+
+## Sharp recovery at signed endpoints for all noise radii {#ou-native-even-endpoint-signed-all-noise}
+
+How does the side of the width band affect recovery with the same number of queries and targets? Fix even $k\ge2$ and use at most $k$ deterministic adaptive paired widths in the calibrated model above. For a weight-one target $y_*$, take the signed nuisance-column value and its inward and outward parts
+
+$$
+F_R=-\sigma h_R(-y_*),\qquad F_0=-\sigma(I_{(1,\ldots,1)}H_X)(-y_*),
+\qquad
+\delta=(-F_0)_+,\quad \lambda=(F_0)_+,\quad w=\Delta+\lambda,\quad D=w+\delta .
+$$
+
+The subscript $0$ denotes the repeated endpoint tuple. Under $B=o(w^2D^{k-1})$, the minimax error modulo common sign, uniformly in every positive observation-plane angle, is
+
+$$
+\mathfrak R_X^{\mathrm{ad},k}(E)\asymp \frac dB
+\begin{cases}
+\sqrt{wE}, & 0<E\le wB^2,\\[2pt]
+(Bw^2E)^{1/3}, & wB^2\le E\le B^2/w^2,\\[2pt]
+B, & E\ge B^2/w^2 .
+\end{cases}
+$$
+
+Here $E=\xi/s_\theta$, and exact recovery holds at $E=0$. Adjacent pieces agree at both positive transition radii. The outward displacement contributes to $w$ and changes both the onset of the cube-root law and its saturation scale. An inward displacement enlarges the available interval for selecting widths.
+
+### Near and separated widths with one common first query
+
+The [endpoint derivative bounds](#ou-native-even-endpoint-derivatives) give $W_R\gtrsim\Delta$, $W_R=O(1)$ and $W_R\le |F_R|+C\Delta$ for every distinct tuple. The last inequality uses $w_i|y_i-y_*|\le2\Delta$ and the uniform target-variable derivative bound. If $\lambda>0$, the inward derivatives of $F_R$ give $F_R\ge F_0=\lambda$ near the repeated endpoint. On the compact complement the strict sign of the limiting interpolation value gives $F_R\gtrsim1$, including on collision faces. Thus every tuple satisfies $W_R\gtrsim w$.
+
+Choose fixed $0<v_1<\cdots<v_k$ and a near tuple at inward distances $s_j=t v_j$. If $\delta>w$, the signed value starts at $-\delta$ and has derivative bounded between positive constants along the ray, so choose its zero at $t\asymp\delta$. If $\delta\le w$, take $t=D$, giving $|F_R|\le |F_0|+CD=O(w)$. The near tuple has $W_R=O(w)$ and gaps of order $D$. Its first width serves as the first query for all subsequent choices.
+
+For the tuning choice keep the first $k-1$ near nodes fixed and increase only the largest inward distance to a small fixed interior distance within the derivative neighborhood. The separations are still at least a fixed multiple of $D$. The signed value increases from its initial value of size $O(w)$ to a fixed positive level. Given $v\ge0$ below that level, retain the near tuple if its signed value is at least $v$. Otherwise choose the last width at $F_R=v$. This gives $F_R\ge v$ and $W_R\lesssim w+v$. Both the near and the tuning tuple have $\mathcal L(\ell_j)=O(D^{-(k-1)})$, since each cardinal denominator is a product of $k-1$ gaps. A separated tuple also shares the first width, with its $k-1$ other distances fixed in the interior. Its cardinal norms are $O(1)$.
+
+### Recovery from two compatible fits
+
+Use the first-query statistic $A=\sqrt{(\|\widetilde Z_1\|^2-1)_+}$ from the [calibrated reconstruction above](#ou-native-even-endpoint-adaptive-cubic). Write $Z_j=n+(c+t_j)m$, with $t_1=0$, and $q=ch_R+\sum_{j=2}^k t_j\ell_j$. Two legal fits of a common record satisfy
+
+$$
+|c^2-A^2|\lesssim E,\qquad
+\|t_jm-t'_jm'\|\lesssim E,\qquad
+|ct_j-c't'_j|\lesssim E .
+$$
+
+The product estimate follows by taking the inner product of $Z_1$ and $Z_j-Z_1$, using bounded normalized vectors. The residual-vector bound gives $\max_j|t_j-\varepsilon t'_j|=O(E)$ for one sign $\varepsilon$, by aligning a largest residual. If all residuals are $O(E)$, either sign gives that bound.
+
+For $0<E\le wB^2$, put $T=L\sqrt{E/w}$ for a large fixed $L$. If $A\le T$, use the near tuple and the common residual orientation. The weighted diameter is $O(wT+E/D^{k-1})=O(\sqrt{wE})$, since $E/D^{k-1}\le (B/D^{k-1})\sqrt{wE}$. If $A>T$, use the separated tuple and orient both fits with $c,c'>0$. Then $c,c'\asymp A$ and $|c-c'|=O(E/A)$. Residual coefficients with equal signs differ by $O(E)$ in magnitude. For opposite signs, the product estimate bounds their difference by $O(E/A)$. With bounded cardinal norms the diameter is $O(E+E/A)=O(\sqrt{wE})$.
+
+For $wB^2\le E\le B^2/w^2$, set $T=L(BE/w)^{1/3}$ and $z=(Bw^2E)^{1/3}$. Then $T\ge L\max(B,\sqrt E)$ and $E/(D^{k-1}z)\le B/(w^2D^{k-1})=o(1)$. If $A\le T$, the near tuple gives $O(wT+E/D^{k-1})=O(z)$. Otherwise orient $c,c'>0$ and tune with $v=\kappa B/A$ for a fixed $\kappa>4$, choosing $L$ after $\kappa$. Because $c,c'\ge A/2$, legality bounds each signed residual evaluation at $-y_*$ above by $(2-\kappa/2)B$. The negative common residual orientation would make their sum $O(E/D^{k-1})=o(B)$. The positive orientation therefore applies, and the weighted diameter is
+
+$$
+O\left(\frac{E}{D^{k-1}}+\frac EA\left(w+\frac BA\right)\right)=O(z).
+$$
+
+The bound uses $E/T\lesssim T$ and $BE/T^2=wT/L^3$. Select any compatible legal fit and multiply by $d/(2B)$ to obtain the offset error. The zero estimator gives the upper bound above saturation. At zero noise the corrected Gram identity at a distinct tuple gives exact recovery.
+
+### Causal lower bounds
+
+For $0<E\le wB^2$, set $a=\alpha\sqrt{E/w}$ and $t=\alpha\sqrt{wE}$ with small fixed $\alpha$. In a plane of frame parameters take a weakest unit direction $e$ and a unit direction $f\perp e$, with frames $n_c=(e-cf)/\sqrt{1+c^2}$ and $m_c=(ce+f)/\sqrt{1+c^2}$. Give the first $k-1$ issued queries the normalized reply $\sqrt{1+a^2}\,e$. Once the last width is selected or the strategy stops, pad the distinct queried widths to a distinct $k$-tuple $R$. Let $\ell(r)=\prod_{u}(r-u)$ over the distinct preliminary widths. The polynomial has degree at most $k-1$ and $\mathcal L(\ell)\asymp1$ because the positive widths are separated from the negative targets.
+
+The pair $q_\pm=\pm a h_R+t\ell$ in the frames $c=\pm a$ is legal by $a\le\alpha B$ and $W_R=O(1)$. All preliminary replies are exact for both. At a new last width the strong components agree, and the weak discrepancy is $2at\ell/(H_X\sqrt{1+a^2})$ in normalized coordinates. Since $at=\alpha^2E$, the midpoint requires noise $O(\alpha^2 s_\theta E)$ in each native plane. A repeated width keeps its preliminary reply, and early stopping uses only replies already issued. The weighted sum and difference have orders at least $\sqrt{wE}$ because $\mathcal L(\ell)\asymp1$ and $W_R\gtrsim w$. The empty record hides two legal offsets at distance $d$. This gives the matching low-noise error.
+
+For the cubic range use the [even-target causal constructions](appendix-g-native-even-target-adaptive-width.md#ou-native-even-target-adaptive-width) with $a=\alpha(BE/w)^{1/3}$ and $z_0=wa$. Their prerequisites are $\alpha B\le a\le\alpha B/w=o(1)$, $z_0\le\alpha B$, $a^2z_0=\alpha^3BE$, and $W_R\gtrsim w$. In the branch $aW_R\le B$, the same symmetric pair with $t=\eta z_0$ has separation $\gtrsim z_0$ and weak discrepancy $O(\eta az_0)$, with $az_0/E\le \alpha^2$. In the branch $aW_R>B$, one has $W_R>w/\alpha$ and $|h_R(-y_*)|\ge W_R-C\Delta\ge W_R/2$ for small $\alpha$. The baseline cancelling at $-y_*$ has weighted norm $O(a\Delta)\le O(z_0)$. A frame variation $b=\eta z_0/W_R$ on the curve with the strong component held fixed changes the polynomial by $O(W_R b)$ and its evaluation at $-y_*$ by at least a fixed multiple of $W_R b$. For the weight estimate in the linked construction, $a^2/W_R<a^3/B=\alpha^3 E/w=o(1)$ since $E\le B^2/w^2=o(B)$. Its weak discrepancy is $O(ab)$, with $ab/E<\eta\alpha^3$. The same causal reply convention applies in both branches. The resulting lower bound reaches order $d$ at the cubic cap and extends above it by monotonicity.
+
+### Midpoint clusters and tolerance of width selection
+
+The [actual simple-zero clusters](#ou-native-even-endpoint-actual-cluster) and [midpoint expansion](#ou-native-even-endpoint-midpoint), under the frozen classical RH input, give
+
+$$
+\Delta\asymp X^{-1/2}(\log X)^{-1},
+\qquad B\asymp dX^{-(k+1)/2}(\log X)^{-k}.
+$$
+
+On the left band $\delta\asymp1/\log X$ and $w=\Delta$. On the right band $\lambda\asymp1/\log X$ and $w\asymp1/\log X$. Both have $D\asymp1/\log X$. For fixed legal $d$ the hypothesis $B=o(w^2D^{k-1})$ follows on each side. The upper-to-lower endpoint ratio of the cubic interval has order $X^{3/2}(\log X)^3$ on the left and $(\log X)^3$ on the right. At the same positive angle on both bands, the saturation noise scale on the left exceeds the right by a factor of order $X$.
+
+In the inward regime $\Delta=o(\delta)$, width selection retains these sharp rates even if the function used to find the tuning level is a continuous proxy for $F_R$ of uniform error $O(\Delta)$ in the derivative neighborhood. The pilot reconstruction and fitting use the exact calibration. More generally, let the certified proxy error be $\epsilon_X$ and suppose a known bound $\rho\ge\Delta+\epsilon_X$ satisfies $\rho=o(\delta)$. Then the upper formula holds with $\rho$ in place of $w$.
+
+Indeed the proxy has a zero along the proportional inward ray between fixed positive multiples of $\delta$. Its true $W_R$ is $O(\rho)$ and its gaps remain of order $\delta$. Use this tuple for the near choice. Starting there and moving the last width inward, choose the proxy level $\kappa B/A+\epsilon_X$. By continuity the proxy reaches this level, and the true value belongs to $[\kappa B/A,\kappa B/A+2\epsilon_X]$. The legality test forces the same residual sign, and $W_R=O(\rho+B/A)$. The fit comparisons apply with $\rho$ since $B/(\rho^2\delta^{k-1})\le B/(\Delta^2\delta^{k-1})$. For error $O(\Delta)$ one can use $\rho\asymp\Delta$. For instance the uniform target-variable derivative bound gives this tolerance when width selection uses a nominal target within an interval of radius $O(\Delta)$ around the unit-weight target.
