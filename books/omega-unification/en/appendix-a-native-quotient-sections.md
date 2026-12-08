@@ -209,3 +209,35 @@ A sharper rational phase envelope uses $1351/780>\sqrt3$ and the local Pauli fac
 In the same standard Pauli basis, the vector $(-237802,-713406,237802,-237802,205944,365951,251879,237802,251880,-365950,205943,237802,-222163,-268099,222163)/10^6$ specifies a positive definite density with negative partial-transpose determinant. It keeps the same six common addresses and both common schedule lengths. The exact minimum six-phase score rises to $118901\sqrt3/10^6$, which gives the tighter bound $\sqrt{397/250}<\varepsilon_{\mathrm{opt}}\le\sqrt{2-118901\sqrt3/500000}$. The exact optimum remains open.
 
 [Integer upper-bound replay](https://github.com/the-omega-institute/trureturing-experiments/blob/12885217fc7c6894ea230870c633f733fce728e9/experiments/ch39-omega-research/replay/native-quotient-guard-gap-replay.py) · [Exact density and schedule replay](https://github.com/the-omega-institute/trureturing-experiments/blob/12885217fc7c6894ea230870c633f733fce728e9/experiments/ch39-omega-research/replay/native-quotient-tensor-coherence-replay.py)
+
+## The exact six-phase optimum with both evolving guards
+
+Keep the compensation $K_g=S_g$, the two strict overlaps $1/2$, and the six scalar corrections. The maximum of the minimum calibrated score over the 48 projective classes is $m_*=0.205942949254405\ldots$. The associated worst joint-return error is $\sqrt{2-2m_*}$. A rank-three reference attains it and can be purified with a three-dimensional spectator.
+
+Order the nonidentity Pauli products by $(I,X,Y,Z)^2$ and set
+$$
+x=(-a,-3a,a,-a,m,b,c,a,c,-b,m,a,-d,-e,d),
+\qquad
+a=2m/\sqrt3,\quad c=3m-b,\quad d=1-2m-b,\quad e=1-2b.
+$$
+Write $G(m,b)=I+\sum_j x_jP_j$. The exact pair $(m_*,b_*)$ is the unique joint zero of $\det G$ and $\partial_b\det G$ in the coordinate box of radius $10^{-11}$ about $(0.205942949254405,0.365951020051047)$. The rational interval check gives a contraction into the box and proves positivity of the first three leading minors. The zero determinant gives a positive semidefinite matrix of rank three. The reference $G/4$ satisfies both guards at the six common relative addresses $2,130,165,182,231,15015$. Their products reach all 48 projective classes at the common length three. Exact phase comparisons give score at least $m_*$ on each class, with equality at $X\otimes X$.
+
+For the upper bound, use the rational cutoff $q=10297147/50000000<m_*$. Any score above $m_*$ satisfies the necessary inequalities at $q$. The spectral sign test retains 24,640 Pauli sign patterns for the ten generating triple representatives. The local Pauli factor $1154700538/10^9<2/\sqrt3$ gives a necessary Pauli inequality. The upper estimate $18817/10864>\sqrt3$ gives a necessary disjunction over the six real phase expressions at a half-unit. The certificate uses 2,982 direct sign certificates and 172 phase trees. Positive definite Gaussian-integer matrices exclude every terminal case except twelve leaves. All twelve use two actual positive real half-unit expressions.
+
+The twelve leaves share one algebraic certificate. The replay matches their prescribed guard equalities and seven score inequalities to the canonical leaf via independent proper rotations of the two Pauli triples, conjugation followed by exchange of factors, and simultaneous spin flip. These maps preserve positive semidefiniteness. The match is on the rows used by the certificate. The canonical guards have representative addresses $2,182,130$. Its required score rows use $IZ,-XI,XX,YI,YZ$ with the local factor $\sqrt3/2$ and the two real half-unit overlaps with trigram pairs $(-1,-1,-1)/(-1,-1,1)$ and $(-1,-1,1)/(1,1,-1)$.
+
+At the isolated root, put $A=\operatorname{adj}G(m_*,b_*)$. This positive semidefinite matrix is supported on the kernel of $G(m_*,b_*)$. The negative Pauli coefficients $-\operatorname{tr}(AP_j)$ equal a positive combination of the seven score normals plus a real combination of the six guard normals. To verify the identity, solve its first thirteen rows. The two residuals are $\tfrac12\partial_b\det G$ and zero. Exact interval evaluation proves positivity of all seven score multipliers. For another feasible $G'$, the guard differences vanish. A score strictly above $m_*$ makes the weighted sum of the seven score differences positive, which would imply $-\operatorname{tr}(A(G'-G(m_*,b_*)))>0$. Positivity of both $A$ and $G'$ and the equality $\operatorname{tr}(AG(m_*,b_*))=0$ exclude that possibility. The same bound therefore holds at every algebraic leaf.
+
+[Exact global optimum replay](https://github.com/the-omega-institute/trureturing-experiments/blob/be8aea81090e5b7a6f1579630b35001b680fcd1d/experiments/ch39-omega-research/replay/native-quotient-exact-optimum-replay.py)
+
+### Optimal rank and the signed Landau readout
+
+Equality in the algebraic bound makes the seven selected score constraints tight. It also forces the candidate difference $H$ to satisfy $H\operatorname{adj}G_*=0$. The guard and score equations leave two homogeneous directions. The real and imaginary parts of the first diagonal entry of $H\operatorname{adj}G_*$ have nonzero determinant on those directions by exact interval evaluation. Hence the canonical leaf has a unique optimizer. Its images under the leaf maps cover all optimizers and preserve rank. Every optimum therefore uses a rank-three reference and a pure preparation requires a spectator of dimension at least three.
+
+[Equality and rank replay](https://github.com/the-omega-institute/trureturing-experiments/blob/623bfe09e4df8c2023428f570d9f9250657a2056/experiments/ch39-omega-research/replay/native-quotient-optimal-rank-replay.py)
+
+The two optimal references $\rho_+=G_*/4$ and $\rho_-=(Y\otimes Y)\overline{\rho_+}(Y\otimes Y)$ have the same strict schedules and calibrated score at every label. The antiunitary conjugates each literal return overlap. It thus preserves the real guard and the maximum over the six conjugation-invariant correction phases. The states have trace distance $2\sqrt{11/3}\,m_*$, since their difference consists of the two commuting local Bloch terms with norms $\sqrt3\,a$ and $\sqrt{11}\,a$.
+
+The literal programs $(231,231,231)$ and $(231,715,2)$ take three steps and close at the same signed registered lift. They implement $I$ and $Z\otimes Z$. The replay checks the two forward programs and both forward-then-adjoint concatenations on both evolving references. With scalar contrast $D$ in the signed Landau tester, the relative residual has square $I$. The corrected per-mark response is $e^{-i\gamma D}$ in both states, giving the same signed prime-power coefficient after taking the RH-input limit. The additional literal probe $(231,231,7,30,429)$ implements $iI\otimes Y$. Its expectations are $-3ia$ and $3ia$, so its calibrated imaginary component separates the alternatives at absolute error below $3a$. This construction uses the controlled native comparison on the same register.
+
+[Matched programs and signed probe replay](https://github.com/the-omega-institute/trureturing-experiments/blob/623bfe09e4df8c2023428f570d9f9250657a2056/experiments/ch39-omega-research/replay/native-quotient-landau-spin-flip-replay.py)
