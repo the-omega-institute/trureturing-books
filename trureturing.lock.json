@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8eccbe42ea5130444858709b57d9e3f5e08823c5",
-  "pinned_at": "2026-12-08T00:43:25Z",
+  "commit": "ca7cb1211fb0fdc38d3c48422be504c19ddb1f28",
+  "pinned_at": "2026-12-08T01:23:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18537,7 +18537,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.all_raw_joint_rank",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 360,
       "signature": "theorem all_raw_joint_rank : ((incidence rawSignature).map (Int.castRingHom ℝ)).rank = 66",
       "axioms": [
@@ -18550,7 +18550,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.any_two_raw_joint_rank_upper",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 709,
       "signature": "theorem any_two_raw_joint_rank_upper (p q : Port) (h : p < q) : ((incidence (pairLabel p q)).map (Int.castRingHom ℝ)).rank ≤ 53",
       "axioms": [
@@ -18563,7 +18563,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.best_raw_pair_rank_lower",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 512,
       "signature": "theorem best_raw_pair_rank_lower : 53 ≤ ((incidence (pairSignature 0 3)).map (Int.castRingHom ℝ)).rank",
       "axioms": [
@@ -18576,7 +18576,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.cyclic_joint_rank",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 905,
       "signature": "theorem cyclic_joint_rank : Module.finrank ℝ (Submodule.span ℝ (Set.range (fun (x : Perturbation) (i : Cell) => ∑ g : Fin 64, ∑ h : Fin 4, (if cyclicSignature (cellIndex (g, h)) = cyclicSignature i then (1 : ℝ) else 0) * cellChange x g h))) = 66",
       "axioms": [
@@ -18589,7 +18589,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.cyclic_separate_rank",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 940,
       "signature": "theorem cyclic_separate_rank : ((separateIncidence true).map (Int.castRingHom ℝ)).rank = 27",
       "axioms": [
@@ -18602,7 +18602,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.masked_contrast_witness",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 846,
       "signature": "theorem masked_contrast_witness : (∀ i : Cell, dotProduct witnessedDirection (((incidence maskedSignature).map (Int.castRingHom ℝ)).row i) = 0) ∧ dotProduct witnessedDirection (fun j => (contrastCoefficient j : ℝ)) = (16/5 : ℝ)",
       "axioms": [
@@ -18615,7 +18615,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.masked_joint_rank",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 944,
       "signature": "theorem masked_joint_rank : ((incidence maskedSignature).map (Int.castRingHom ℝ)).rank = 65",
       "axioms": [
@@ -18628,7 +18628,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.restored_joint_rank",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 859,
       "signature": "theorem restored_joint_rank : (Matrix.fromRows ((incidence maskedSignature).map (Int.castRingHom ℝ)) (fun (_ : Unit) j => (contrastCoefficient j : ℝ))).rank = 66",
       "axioms": [
@@ -18680,8 +18680,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.label_invisible_dimension",
       "kind": "theorem",
-      "statement_id": "sha256:010ffc1f54a979fefb1eefca2cea95b5e2afe8a26ac94f8967fe49872735e431",
-      "line": 231,
+      "statement_id": "sha256:7ec879e567173c7320d1046b41549cce5192ac4931e9cabf8005076879741b02",
+      "line": 232,
       "signature": "theorem label_invisible_dimension : Module.finrank ℝ (LinearMap.ker observables) = 180",
       "axioms": [
         "Classical.choice",
@@ -18693,8 +18693,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.masked_invisible_dimension",
       "kind": "theorem",
-      "statement_id": "sha256:010ffc1f54a979fefb1eefca2cea95b5e2afe8a26ac94f8967fe49872735e431",
-      "line": 291,
+      "statement_id": "sha256:7ec879e567173c7320d1046b41549cce5192ac4931e9cabf8005076879741b02",
+      "line": 292,
       "signature": "theorem masked_invisible_dimension : Module.finrank ℝ (LinearMap.ker maskedObservables) = 187",
       "axioms": [
         "Classical.choice",
@@ -18709,6 +18709,58 @@
       "statement_id": "sha256:151708d87873d4c639f6dc7884546c16dae292109614b6ac8f3d108531b478d6",
       "line": 87,
       "signature": "theorem fourth_moment_inverts_orbits (q : Phase → ℝ) (h : ∑ p : Phase, q p = 1) : collapse q 0 = (625*(moment q 4).re+527)/1152 ∧ collapse q 1-collapse q 2 = (625/336)*(moment q 4).im ∧ collapse q 1+collapse q 2 = 1-collapse q 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity.anchored_contrast_closed": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.SharedContrastCapacity.anchored_contrast_closed",
+      "kind": "theorem",
+      "statement_id": "sha256:3ac8d61c94a32f615f7c34ab7e2f4c396b7ab2cfb953c13913e9f81b2051de62",
+      "line": 462,
+      "signature": "theorem anchored_contrast_closed (p : Row → ℝ) (q : Column → ℝ) (P : Table) (t : ℝ) (start : admissible p q P) : (∃ Q, admissible p q Q ∧ sameMasked Q P ∧ phaseMean Q - phaseMean P = t * (16/5 : ℝ)) ↔ -plusMin P ≤ t ∧ t ≤ minusMin P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity.anchored_contrast_open": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.SharedContrastCapacity.anchored_contrast_open",
+      "kind": "theorem",
+      "statement_id": "sha256:3ac8d61c94a32f615f7c34ab7e2f4c396b7ab2cfb953c13913e9f81b2051de62",
+      "line": 490,
+      "signature": "theorem anchored_contrast_open (p : Row → ℝ) (q : Column → ℝ) (P : Table) (t : ℝ) (start : admissible p q P) (P_pos : ∀ g h, 0 < P g h) : (∃ Q, admissible p q Q ∧ (∀ g h, 0 < Q g h) ∧ sameMasked Q P ∧ phaseMean Q - phaseMean P = t * (16/5 : ℝ)) ↔ -plusMin P < t ∧ t < minusMin P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity.contrast_maximum": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.SharedContrastCapacity.contrast_maximum",
+      "kind": "theorem",
+      "statement_id": "sha256:3ac8d61c94a32f615f7c34ab7e2f4c396b7ab2cfb953c13913e9f81b2051de62",
+      "line": 627,
+      "signature": "theorem contrast_maximum (p : Row → ℝ) (q : Column → ℝ) (p_nonneg : ∀ g, 0 ≤ p g) (q_nonneg : ∀ h, 0 ≤ q h) (p_total : ∑ g, p g = 1) (q_total : ∑ h, q h = 1) : IsGreatest (absoluteGainSet p q) (budget p q * (16/5 : ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity.contrast_strict_supremum": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.SharedContrastCapacity.contrast_strict_supremum",
+      "kind": "theorem",
+      "statement_id": "sha256:3ac8d61c94a32f615f7c34ab7e2f4c396b7ab2cfb953c13913e9f81b2051de62",
+      "line": 639,
+      "signature": "theorem contrast_strict_supremum (p : Row → ℝ) (q : Column → ℝ) (p_pos : ∀ g, 0 < p g) (q_pos : ∀ h, 0 < q h) (p_total : ∑ g, p g = 1) (q_total : ∑ h, q h = 1) : IsLUB (strictAbsoluteGainSet p q) (budget p q * (16/5 : ℝ)) ∧ budget p q * (16/5 : ℝ) ∉ strictAbsoluteGainSet p q",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -20792,6 +20844,149 @@
       "statement_id": "sha256:53edc1fabf5ca19014bc8983477e8c84d67343f39370ed482141125fa899e15f",
       "line": 687,
       "signature": "theorem signed_marked_orbit_count (full : Bool) : signedOrbitCount full = if full then 32 else 44",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/HalfRetention.all_fixed_frames_rational": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/HalfRetention",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.HalfRetention.all_fixed_frames_rational",
+      "kind": "theorem",
+      "statement_id": "sha256:a27f05ee2e19cd472b8d0f602c536bb57935ab73074974fb10d13a4b67b016fa",
+      "line": 215,
+      "signature": "theorem all_fixed_frames_rational (frame : Frame) : FixedAtHalf frame ↔ ∃! i, ∀ x y, frame x y = (rationalFrame i x y : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/HalfRetention.twelve_fixed_frames": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/HalfRetention",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.HalfRetention.twelve_fixed_frames",
+      "kind": "theorem",
+      "statement_id": "sha256:a27f05ee2e19cd472b8d0f602c536bb57935ab73074974fb10d13a4b67b016fa",
+      "line": 190,
+      "signature": "theorem twelve_fixed_frames (frame : Frame) : FixedAtHalf frame ↔ ∃! i, frame=fixedFrame i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant.all_eight_address_classes": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.Invariant.all_eight_address_classes",
+      "kind": "theorem",
+      "statement_id": "sha256:b589d40c0345693f9fcb64982cede6275a9aeb95fa56726aa37ce7de4f548289",
+      "line": 381,
+      "signature": "theorem all_eight_address_classes : Function.Surjective classifyAddress ∧ Fintype.card AddressClass=8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant.combine_trace": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.Invariant.combine_trace",
+      "kind": "theorem",
+      "statement_id": "sha256:b589d40c0345693f9fcb64982cede6275a9aeb95fa56726aa37ce7de4f548289",
+      "line": 120,
+      "signature": "theorem combine_trace (u v : Sector) : (combineSectors u v).trace = u.trace+3*v.trace",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant.combined_posSemidef": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.Invariant.combined_posSemidef",
+      "kind": "theorem",
+      "statement_id": "sha256:b589d40c0345693f9fcb64982cede6275a9aeb95fa56726aa37ce7de4f548289",
+      "line": 175,
+      "signature": "theorem combined_posSemidef (u v : Sector) : (combineSectors u v).PosSemidef ↔ u.PosSemidef ∧ v.PosSemidef",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant.normalized_beat_density": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.Invariant.normalized_beat_density",
+      "kind": "theorem",
+      "statement_id": "sha256:b589d40c0345693f9fcb64982cede6275a9aeb95fa56726aa37ce7de4f548289",
+      "line": 308,
+      "signature": "theorem normalized_beat_density (c : ℝ) (frame : Frame) (symmetry : PermutationInvariant frame) (symmetric : frame.IsHermitian) : (PermutationInvariant (nextFrame c frame) ∧ (nextFrame c frame).PosSemidef ∧ (nextFrame c frame).trace = 1) ↔ retain c frame ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant.normalized_sector_recurrence": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.Invariant.normalized_sector_recurrence",
+      "kind": "theorem",
+      "statement_id": "sha256:b589d40c0345693f9fcb64982cede6275a9aeb95fa56726aa37ce7de4f548289",
+      "line": 282,
+      "signature": "theorem normalized_sector_recurrence (c : ℝ) (u v : Sector) : let u₁",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant.ordered_address_orbits": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.Invariant.ordered_address_orbits",
+      "kind": "theorem",
+      "statement_id": "sha256:b589d40c0345693f9fcb64982cede6275a9aeb95fa56726aa37ce7de4f548289",
+      "line": 368,
+      "signature": "theorem ordered_address_orbits (input output : Address) : classifyAddress input=classifyAddress output ↔ ∃ p : Equiv.Perm (Fin 4), relabel p input.1=output.1 ∧ relabel p input.2=output.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant.ordered_address_probabilities": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.Invariant.ordered_address_probabilities",
+      "kind": "theorem",
+      "statement_id": "sha256:b589d40c0345693f9fcb64982cede6275a9aeb95fa56726aa37ce7de4f548289",
+      "line": 294,
+      "signature": "theorem ordered_address_probabilities (c : ℝ) (u v : Sector) (a b : Fin 2) (i j : Fin 4) : let u₁",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant.retain_entries": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.Invariant.retain_entries",
+      "kind": "theorem",
+      "statement_id": "sha256:b589d40c0345693f9fcb64982cede6275a9aeb95fa56726aa37ce7de4f548289",
+      "line": 260,
+      "signature": "theorem retain_entries (c : ℝ) (i j : Slot) (frame : Frame) : retain c frame i j = if i=j then frame i i else c*frame i j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant.sectors_recover": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/Invariant",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.Invariant.sectors_recover",
+      "kind": "theorem",
+      "statement_id": "sha256:b589d40c0345693f9fcb64982cede6275a9aeb95fa56726aa37ce7de4f548289",
+      "line": 49,
+      "signature": "theorem sectors_recover (frame : Matrix Slot Slot ℝ) (symmetry : PermutationInvariant frame) : combineSectors (constantSector frame) (orthogonalSector frame)=frame",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
