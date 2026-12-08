@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "60276949713f7d3308a8cece95a2c8483e382dfa",
-  "pinned_at": "2026-12-08T09:52:05Z",
+  "commit": "92e42ce55d121c3b7cea1487d182ea923d33df38",
+  "pinned_at": "2026-12-08T10:32:01Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -25559,6 +25559,19 @@
       "statement_id": "sha256:a434a7e99222d5557f26036620cccaa1703a48c6c96abe09c6ccc386897a0702",
       "line": 84,
       "signature": "theorem integer_clock_phase_iff (a b c B : ℤ) (t : ℝ) (hg : 0 < Int.gcd (Int.gcd a b : ℤ) c) : let g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/MarkedAcousticCurvature.marked_acoustic_curvature": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/MarkedAcousticCurvature",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.MarkedAcousticCurvature.marked_acoustic_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:e43a2a2f0dd1e73d6c089c1cded8ba006c57b0dac21697ebea4a535b41364509",
+      "line": 135,
+      "signature": "public theorem marked_acoustic_curvature : let observable",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
