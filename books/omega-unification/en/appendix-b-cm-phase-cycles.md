@@ -786,6 +786,99 @@ $$
 
 All source entries are integers. Already $c\ge4$ refutes the incorrect $M(A)\succeq(1-2\|E\|)I$; the unbounded ratio rules out every dimension-independent signed-norm replacement constant. It violates neither the magnitude bounds nor the weighted certificate above. Exact sparsity, magnitude leakage and signed cancellation therefore have different guarantees. The six-cycle below makes the global omission concrete.
 
+## The optimal loss factor for a unit-diagonal four-cycle is one {#sec-ou-appb-cm-normalized-cycle-loss}
+
+The factor two for unequal diagonals need not remain optimal after normalization. The following complete manual derivation (`ARGUED`, without Lean verification) shows that, for a complex Hermitian four-cycle with diagonal entries $1$, the loss in the smallest eigenvalue under entrywise modulus is at most the smallest edge magnitude. This holds for every phase, and the factor one cannot be reduced.
+
+Pair the opposite vertices and write $A=\begin{pmatrix}I_2&B\\B^*&I_2\end{pmatrix}$, with $M(A)_{ij}=|A_{ij}|$. Thus $A_{01}=A_{23}=0$, while the four cross-side edges may vanish. All norms remain Euclidean operator norms. A singular value decomposition of $B$ unitarily conjugates $A$ to two blocks with eigenvalues $1\pm\sigma_j(B)$, so
+
+$$
+\begin{aligned}
+\lambda_{\min}A&=1-\|B\|,&\lambda_{\min}M(A)&=1-\|\,|B|\,\|,\\
+\delta:=\lambda_{\min}A-\lambda_{\min}M(A)&=\|\,|B|\,\|-\|B\|\ge0.
+\end{aligned}
+$$
+
+The last inequality follows from coordinatewise $|Bx|\le|B||x|$ and requires no $A\succeq0$. Choosing row and column unit phases successively along a three-edge path makes its entries nonnegative real numbers; zero edges require no division. We may therefore take
+
+$$
+B_z=\begin{pmatrix}a&tz\\b&c\end{pmatrix},\qquad a,b,c,t\ge0,\quad |z|=1.
+$$
+
+Put $x=a^2+b^2$, $y=t^2+c^2$. Solving the quadratic characteristic equation of $B_z^*B_z$ gives
+
+$$
+\|B_z\|^2=\frac{x+y+\sqrt{(x-y)^2+4|atz+bc|^2}}2.
+$$
+
+The reverse triangle inequality gives $|atz+bc|\ge|at-bc|$, hence $\|B_z\|\ge\|B_{-1}\|$: negative unit phase maximizes loss at fixed magnitudes. Write $p=\|B_{-1}\|$, $q=\|B_1\|$. The same characteristic equation, or squaring the following nonnegative sides, yields
+
+$$
+\begin{aligned}
+2p&=\sqrt{(a+c)^2+(b+t)^2}+\sqrt{(a-c)^2+(b-t)^2},\\
+2q&=\sqrt{(a+c)^2+(b-t)^2}+\sqrt{(a-c)^2+(b+t)^2}.
+\end{aligned}
+$$
+
+Indeed, the two radicands on each line sum to $2(a^2+b^2+c^2+t^2)$ and their product is the characteristic discriminant of the corresponding $B^*B$. The square of the half-sum of their square roots is therefore its largest eigenvalue, including zero or negative determinants of $B$. Define
+
+$$
+f(r)=\sqrt{r^2+(b+t)^2}-\sqrt{r^2+(b-t)^2},\qquad r\ge0.
+$$
+
+If $bt=0$, then $f=0$. Otherwise rationalization gives $f(r)=4bt/[\sqrt{r^2+(b+t)^2}+\sqrt{r^2+(b-t)^2}]$, with a positive denominator nondecreasing in $r$. Thus $f$ is nonnegative and nonincreasing. Applying the reverse triangle inequality to $(r,b+t)$ and $(r,|b-t|)$ also gives $f(r)\le2\min(b,t)$. Consequently,
+
+$$
+0\le\delta\le q-p=\frac{f(|a-c|)-f(a+c)}2\le\min(b,t).
+$$
+
+Swapping the columns and regauging the path sends $(a,b,c,t)$ to $(t,c,b,a)$ without changing either norm, so the same proof gives $\delta\le\min(a,c)$. Hence $0\le\delta\le\min(a,b,c,t)$. When all four edges are positive, $f(a+c)>0$ and both comparisons are strict. If any edge vanishes, either $bt=0$ or $a+c=|a-c|$, giving $\delta=0$. Singular sources are included.
+
+**Deleting one edge costs only once.** Choose any edge of magnitude $t$ as the tail $E$ outside the path. Its only entries are this conjugate pair, so $\|E\|=\|M(E)\|=t$. If $A\succeq\mu I$, the comparison above gives directly
+
+$$
+M(A)\succeq(\mu-t)I.
+$$
+
+Thus $\mu\ge t$ guarantees PSD and $\mu>t$ gives a strict reserve. This improvement depends on the unit-diagonal four-cycle and does not replace the factor two for general supports.
+
+**One rational family gives sharpness at two scales.** For integers $m\ge2$, put $d=m^2+1$, $u=(m^2-1)/d$, $v=2m/d$, so $u^2+v^2=1$. Let $B_r=r\begin{pmatrix}u&-v\\v&u\end{pmatrix}$, $0<r<1$, and form $A_r$ from it. Since $B_r^TB_r=r^2I_2$, the source minimum eigenvalue is exactly $\mu_r=1-r$. The modulus minimum is $1-r(u+v)$, attained on $(1,1,-1,-1)$. Delete edge $03$, with $t_r=rv$. Then
+
+$$
+\frac{\mu_r-\lambda_{\min}M(A_r)}{t_r}
+=\frac{u+v-1}{v}=1-\frac1m.
+$$
+
+For any $c<1$, choose an integer $m>1/(1-c)$. This vector makes the quadratic form of $M(A_r)-(\mu_r-ct_r)I$ negative. Thus the factor one is the supremum, with no equality when all four edges are positive. Two radial scales distinguish different phenomena.
+
+Take $r=u$. Then $\mu_r=2/d$, and
+
+$$
+\lambda_{\min}M(A_u)=-\frac{2m(m^2-2m-1)}{d^2}<0\qquad(m\ge3).
+$$
+
+Every proper induced support is a forest, so it switches to its own modulus and all proper principal modulus blocks remain positive definite. An integer Gram certificate is explicit: set $D=d^2$ and take
+
+$$
+C_m=\begin{pmatrix}
+D&0&(m^2-1)^2&-2m(m^2-1)\\
+0&D&2m(m^2-1)&(m^2-1)^2\\
+0&0&2md&0\\0&0&0&2md
+\end{pmatrix},\qquad C_m^TC_m=D^2A_u.
+$$
+
+Indeed, $C_m/D=\begin{pmatrix}I_2&B_u\\0&vI_2\end{pmatrix}$, which gives the identity by multiplication. The first indefinite modulus in this family, $m=3$, has source gap $1/5$ and modulus gap $-3/25$. Its source is the column Gram matrix of the matrix with integer rows $(25,0,16,-12)$, $(0,25,12,16)$, $(0,0,15,0)$, $(0,0,0,15)$, divided by $625$.
+
+Instead take $r=3/5$. The source gap remains $2/5$, its maximum eigenvalue remains $8/5$, and its condition number remains $4$, while the loss ratio is still $1-1/m$. The modulus stays positive definite because $u+v\le\sqrt2<5/3$. An integer Gram factor has rows $(5d,0,3(m^2-1),-6m)$, $(0,5d,6m,3(m^2-1))$, $(0,0,4d,0)$, $(0,0,0,4d)$. Its Gram matrix is $(5d)^2A_{3/5}$: the corresponding rational factor has lower-right block $(4/5)I_2$. Sharpness therefore does not depend on approaching a singular source. The first scale exhibits indefinite moduli; the second gives optimal loss at a fixed positive source gap.
+
+**Which metric does diagonal normalization preserve?** For a four-cycle source $H$ with diagonal $d_i>0$, put $D_0=\operatorname{diag}(d_i)$ and $A=D_0^{-1/2}HD_0^{-1/2}$. Positive diagonal congruence commutes with entrywise modulus, so $H\succeq\mu D_0$ implies
+
+$$
+M(H)\succeq\left(\mu-\frac{|H_{ij}|}{\sqrt{d_id_j}}\right)D_0
+$$
+
+for any omitted edge $ij$; the minimum normalized edge magnitude may also be used. This is a relative bound in the $D_0$ metric. It does not preserve the numerical unnormalized Euclidean gap or tail norm, and is consistent with factor-two sharpness above. These rational families assert no native CM realization, fixed-width range acceptance for arbitrary parameters, eleven-sector result or fourth-power improvement. We now return to global support: even a normalized four-cycle can have positive proper modulus blocks but an indefinite full modulus, while longer cycles can evade larger local tests.
+
 ## Every proper principal block can still miss a cycle {#sec-ou-appb-cm-global-cycle-obstruction}
 
 Four-coordinate tests already detect the four-row counterexample. In higher dimension, even positivity of every proper principal modulus block, together with determinant domination over the same source, need not imply global positivity. The following complete manual construction (`ARGUED`) puts the missing information on one six-cycle.
