@@ -6,6 +6,22 @@
 
 ---
 
+::: {.remark #rem-ch31-independent-rh-route-ledger title="从素数—零点对偶走向独立证明机制"}
+显式公式把素数与零点联系起来，却不自动给出另一条零点定位证明。姊妹卷[《OMEGA MATH》中文版第 15.2 节的路线比较](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes)逐一说明下列机制的来源与关键义务；此处先给出通向它们的阅读地图。
+
+| 路线 | 承担决定性估计的对象 | 证据与独立闭合所需的步骤 |
+| --- | --- | --- |
+| Alpöge 的 Stepanov / theta-lift | 整格与 theta-lift 族的协体积 | [§22.4](ch22-s04-critical-line-and-rh.md) 的冻结 RH 与狄利克雷零点定位定理；A、B 的上界与 C 的下界已完成这条证明链。 |
+| Masullo 的泛函分析 / 迹公式草案 | 阿代尔函数空间、谱投影及全局与局部迹 | 固定版本草案；须补齐全局到局部的比较，尤其是窄谱带之外零点的贡献，不能把未证接口记作书面证明。 |
+| Weil 正性 | 显式公式的检验函数二次型 | 文献判据；须直接从素数、极点和阿基米德项证明全检验类上的正性。 |
+| Connes | 阿代尔类空间的迹与吸收谱 | 文献框架；须完成含正则化与检验函数定义域的全局迹比较，局部公式本身不够。 |
+| Nyman / Burnol | Mellin / Fourier 希尔伯特空间中的逼近距离 | 文献判据与障碍界；须为实际算术函数构造趋于零的逼近误差上界，有限 Gram 正性不保证这个极限。 |
+| de Branges / Hermite–Biehler | 匹配 $\zeta$ 的整结构函数与再生核 | 文献框架；须核对定义域并独立建立所需核正性，不能把等价于 RH 的正性当作输入。 |
+| de Bruijn–Newman | 后向热流 $H_t$ 与阈值 $\Lambda$ | 文献热流判据；独立路线须证明 $H_0$ 全部零点为实，即 $\Lambda\le0$；Rodgers–Tao 的下界 $\Lambda\ge0$ 只控制另一方向。 |
+
+`LEAN ✓` 徽章只由所引定理条目的冻结声明生成；本评注不增加验证结果，其余行保留各自的草案或文献身份。独立内核重放增加的是同一证明的核验证据，机制的独立性则取决于是否独立完成关键估计。定位之后，零点单重性与无支集限制的 GUE 仍为 `OPEN`；Hilbert–Pólya 还须构造真实的自伴算子并证明其与算术零点的对应。函数族方面，有限阿贝尔扩张 $K/\mathbb Q$ 的 $\zeta_K=\prod_\chi L(s,\chi)$（$\chi$ 为 $\operatorname{Gal}(K/\mathbb Q)$ 各特征所对应的本原狄利克雷特征）已由文献分解归于狄利克雷 GRH；一般数域的戴德金 GRH、一般酉归一化 Hecke 与 $\mathrm{GL}_2$ GRH 仍开放，高维 Artin $L$ 函数还须分别处理全纯性与零点定位。路线比较与其后的函数族说明给出出处，[本节开放问题](#prob-ch31-hilbert-polya-and-full-gue-duality)继续保留这些边界；下面的几何与物理模型也保留其模型身份。
+:::
+
 ## 31.7.1 黎曼零点的计算与物理真身：素数寄存器阵列的全局协同暗态本征模 {#sec-ch31-7-1}
 
 在完备对称函数 $\xi(s) = \xi(1 - s)$ 的 $\{0, \frac{1}{2}, 1\}$ 因果射流腔体（[§39.6](ch39-s30-past-present-future-rational-jet-triad.md)）中，由内核冻结的**完备 $\zeta$ 对称 $\theta$-尾梅林重构定理** [`completed_zeta_mellin_reconstruction`](lean:D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction) 与**凯莱比单位圆中线充要判据** [`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line)，左极点 $s = 0$（留数 $-1$）对应 $0$ 阶过去静态锚，右极点 $s = 1$（留数 $+1$）对应 $1$ 阶未来闭合体，而连接两极的垂直中线 $\operatorname{Re}(s) = \frac{1}{2}$（凯莱像模长 $\lVert(s-1)/s\rVert = 1$）正是 $\frac{1}{2}$ 阶现在自对偶镜面——冻结定理 [@conj-riemann-hypothesis] 将全部非平凡零点 $\rho_n = \frac{1}{2} + \hat{\mathbf{i}}\gamma_n$ 悉数钉死在这面镜子上。与此同时，在康威 FRACTRAN 寄存器机器（Conway 1987）中，正整数状态空间 $\mathbb{N}_+$ 精确同构于以全体素数 $\mathbb{P}$ 为自由生成元的交换幺半群（[`pnat_free_comm_monoid_on_primes`](lean:D5/S3/Factorization/FreeCommMonoid.pnat_free_comm_monoid_on_primes)），每一条正有理跃迁指令 $q = \frac{a}{b} \in \mathbb{Q}_{>0}$ 则精确同构于有限支撑带符号素数指数账本（[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)）。在这一统一腔体内，对光滑紧支偶检验函数 $\varphi \in C_c^\infty(\mathbb{R})$（解析傅里叶—拉普拉斯变换 $\widehat{\varphi}(z) = \int_{\mathbb{R}}\varphi(u)e^{\hat{\mathbf{i}}z u}\,du$，记极点与阿基米德 $\Gamma$-位泛函总和为 $W_\infty(\varphi) := \widehat{\varphi}(\frac{\hat{\mathbf{i}}}{2}) + \widehat{\varphi}(-\frac{\hat{\mathbf{i}}}{2}) + W_{\mathbb{R}}(\varphi)$，零点按重数遍历全体实纵坐标 $\gamma_n \in \mathbb{R}$），**韦伊—吉南显式对偶公式**（Guinand 1948；Weil 1952；无条件积分形式由 [`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) 锁定）直接写出了局域素数寄存器与全局黎曼零点的位置—频谱全息对偶恒等式：
