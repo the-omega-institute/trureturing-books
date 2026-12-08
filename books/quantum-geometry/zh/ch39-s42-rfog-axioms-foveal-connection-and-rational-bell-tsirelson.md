@@ -301,7 +301,7 @@ $$
 | §39.12 离散 CHSH 亏格 | 给定真实的方向上限 $C$，固定 $C$ 后不再拟合亏格。 | Pell 末级给出距平方上界 $8$ 的差 $4/c_k^2$，同一测角限制下标准量子力学给出同值。 | 须独立标定方向限制，并把合成不确定度压到所测亏格以下。 |
 | §39.12 回声偏振 | 给出穿喉对螺旋度的作用、应变、延迟和源参数。 | 负行列式属于几何性质，须给出它如何作用于所探测的波。 | 已给模型输入推不出回声幅度和探测精度。 |
 | §39.12 CMB 低多极矩 | 指定 $r\mapsto k$、初始谱和辐射转移函数。 | $(1+r^2)^{-2}$ 属于局部几何权重，多极矩差值须经过辐射计算。 | 给出预期变化后才能用 $C_2,C_3$ 及其观测误差比较。 |
-| [薄壳相位与多次保持](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-1) | 固定路径、相位参照和源。钟读数还需要时间与体积标定。 | 薄壳和多次保持的读数依赖其模型输入。Overstreet 相位来自另一套明确的引力实验。 | 横向位移 $4$、$9\,\mathrm{cm}$ 时分别测得 $-125\pm24$ 和 $-182\pm28\,\mathrm{mrad}$。计算残差需要用同一源与路径。 [Overstreet 等](https://doi.org/10.1126/science.abl7152) |
+| [薄壳相位与多次保持](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-1) | 固定路径、相位参照和源。钟读数还需要时间与体积标定。 | 薄壳和多次保持的读数依赖其模型输入。Overstreet 相位来自另一套明确的引力实验。 | 横向位移 $4.31$、$8.95\,\mathrm{cm}$ 时分别测得 $-125\pm24$ 和 $-182\pm28\,\mathrm{mrad}$。计算残差需要用同一源与路径。 [Overstreet 等](https://doi.org/10.1126/science.abl7152) |
 | [纯度、体积钟与自由落体居中](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-2) | 固定种子、捏合基和保留率，独立校准时钟。 | 有限纯度与输运恒等式精确成立。引力解释还需钟或潮汐探针的尺度及动力学。 | 所引钟精度是参照。残差要求同一时间、源和截断。 |
 | [Pauli 与 Bell 校准](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-2) | 固定同一双比特 CPTP 信道、输入律、局部有符号读数与 XOR 测量。 | 精确得分 $3$ 与共同经典表的上界 $1$ 及可见度阈值 $1/3$ 区分指定校准方案。 | 有限信道证书已可复算。装置比较须独立界定同一协议的制备、信道与读出误差。 |
 | [窄路径的曲率重建](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-2) | 给定测量环与频率，控制联络导数和可见度。 | 有限误差界与重建针对所给联络。中心环与附加读数解决不同分量。 | 使用各协议给出的截断与测量联合误差，这些例子没有单一免拟合的实测残差。 |
