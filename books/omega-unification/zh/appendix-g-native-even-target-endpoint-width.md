@@ -737,3 +737,174 @@ $$
 在 $\Delta=o(\delta)$ 的向内情形下，即使选宽时用一个连续代理函数代替 $F_R$ 来定位调谐值，只要它在导数邻域内的误差为 $O(\Delta)$，仍保留上述最优速率。首读数重建和拟合继续使用精确校准。更一般地，设已证实的代理误差为 $\epsilon_X$，且有已知上界 $\rho\ge\Delta+\epsilon_X$ 以及 $\rho=o(\delta)$，则上界公式中的 $w$ 可换为 $\rho$。
 
 沿比例向内射线，代理函数在 $\delta$ 的两个固定正倍数之间有零点。该组的真实 $W_R$ 为 $O(\rho)$，间隔仍为 $\delta$ 量级，将它用作近端点组。从此处把末节点进一步移向带内，取代理值 $\kappa B/A+\epsilon_X$。由连续性可达到该代理值，真实值在 $[\kappa B/A,\kappa B/A+2\epsilon_X]$ 内。合法性迫使残差取同一个符号，并有 $W_R=O(\rho+B/A)$。由于 $B/(\rho^2\delta^{k-1})\le B/(\Delta^2\delta^{k-1})$，相容拟合的估计可直接用 $\rho$。误差为 $O(\Delta)$ 时可取 $\rho\asymp\Delta$。例如选宽采用名义目标，而权重为一的实际目标在离它 $O(\Delta)$ 的区间内，则目标变量的一致导数界给出所需容差。
+
+## 节点条件数与下一段非线性噪声律 {#ou-native-even-endpoint-conditioning}
+
+当节点间隔引起的误差与恢复误差同阶时，会出现新的噪声区间。沿用[带符号端点](#ou-native-even-endpoint-signed-all-noise)和其中的 $w,D$，固定任意偶数 $k\ge2$。在 $B=o(D^{k-1})$ 下，$0<E\le wB^2$ 的最优误差仍为 $d\sqrt{wE}/B$ 量级，且零噪声时精确恢复。对 $E\ge wB^2$，定义
+
+$$
+Z(E,u)=\min\left\{B,\max\left\{(Bw^2 E)^{1/3},
+ \min\left(\frac{u}{D^{k-1}},\big(B^{k-1}E^{k-1}u^2\big)^{1/(3k-1)}\right)\right\}\right\}.
+$$
+
+一致于所有正夹角，有
+
+$$
+\frac dB\max\{Z(E,\xi),\min(B,E)\}
+ \lesssim \mathfrak R_X^{\mathrm{ad},k}(E)
+ \lesssim \frac dB Z(E,E).
+$$
+
+夹角有正下界时两侧同阶。在 $E=wB^2$ 处，由 $B/D^{k-1}=o(1)$，两式均与低噪声段相接。更强的条件 $B=o(w^2D^{k-1})$ 使立方根段延伸到饱和。
+
+### 可调宽度与条件数
+
+沿用 $h_R=I_RH_X$、$W_R=\mathcal L(h_R)$ 和 $F_R=-\sigma h_R(-y_*)$。[端点导数界](#ou-native-even-endpoint-derivatives)给出 $W_R\gtrsim w$、$W_R=O(1)$ 及 $\operatorname{diam} R\lesssim D+W_R$。最后一式来自在端点邻域内沿向内射线积分得到 $F_R\ge-\delta+c\max_j s_j$，而在其紧补集上 $F_R$ 有一致正下界。[近端点设计](#ou-native-even-endpoint-signed-all-noise)的首个宽度记为 $r_1$，向内距离为 $s_1=O(D)$。该设计有 $W_R=O(w)$，间隔为 $D$ 量级。在归一化偏移量模型中对合法的 $p=h_R/W_R$ 应用正预解式界，得 $B/w\lesssim X^{-1/2}$。
+
+给定 $S\ge D$ 且 $S\to0$，共用 $r_1$，其余 $k-1$ 个节点取向内距离 $s_1+jS$，$1\le j\le k-1$。此时 $W_R=O(S)$。对这种设计或近端点设计，只增大末节点的向内距离，即可把 $F_R$ 调到固定的正水平，并保持间隔。若起点已经达到要求的正值 $b$，则保留起点。选出的组满足 $F_R\ge b$、$W_R\lesssim v+b$，且 $\mathcal L(\ell_j)=O(S^{-(k-1)})$。近端点组用 $S=D,v=w$，放宽节点间隔的组用 $v=S$。
+
+### 上界
+
+对 $E\le wB^2$，沿用[双拟合比较](#ou-native-even-endpoint-signed-all-noise)，阈值为 $L\sqrt{E/w}$。小首读数用近端点组，因 $E/D^{k-1}\le (B/D^{k-1})\sqrt{wE}$，直径为 $O(\sqrt{wE})$。大首读数用与首个宽度相同、其余节点间隔固定的组。利用 $|ct_j-c't'_j|\lesssim E$ 在 $c,c'>0$ 的定向下控制异号残差，仍得同阶直径。零噪声时用校正 Gram 恒等式。
+
+在 $E\ge wB^2$ 时，取 $z=Z(E,E)$。若 $z=B$，取零估计。若 $E/z\le D^{k-1}$，用近端点起点，取 $v=w,S=D$。否则取 $v=S=(E/z)^{1/(k-1)}$，用放宽间隔的起点。后者有 $z<E/D^{k-1}$，所以 $z\ge (B^{k-1}E^{k+1})^{1/(3k-1)}$。两种情形均满足 $E/S^{k-1}\le z$ 与 $z^3\ge BEv^2$。在后者，$z^2\ge B S^{k+1}$，故 $S^{k+1}\le z^2/B<B$，所取节点确在带内。
+
+用阈值 $T=Lz/v$。近端点分支由 $wB^2\le E<B^2/w^2$ 及 $z^3\ge BEw^2$ 得 $z/v\ge\max(B,\sqrt E)$。放宽间隔的分支由 $z^2\ge BS^{k+1}$ 和 $B=o(D^{k-1})$ 得 $z/S\ge B$，也由 $S^{k+1}\le z^2/B<z$ 得 $z/S\ge\sqrt E$。若 $A\le T$，起点组的直径为 $O(vT+E/S^{k-1})=O(z)$。若 $A>T$，令 $c,c'>0$，调谐到 $b=\kappa B/A$。两拟合在权重为一的目标上的带符号残差都小于固定的负倍数 $B$。相反的残差定向会使两者的和只有 $O(E/S^{k-1})=O(z)$。先选充分大的固定 $\kappa$ 排除此情形，再选 $L$ 使调谐值可达。于是直径为 $O(E/S^{k-1}+(E/A)(v+B/A))=O(z)$。最后用 $d/(2B)$ 将加权多项式误差换成偏移量误差。
+
+### 匹配的因果构造
+
+低噪声段沿用[对称标架构造](#ou-native-even-endpoint-signed-all-noise)，因为对所有补齐组均有 $W_R\gtrsim w$。相同的两个因果构造给出立方根下界。其参数为 $a=\alpha(BE/w)^{1/3}$ 与 $z_0=wa$。在 $wB^2\le E\le B^2/w^2$ 时，$\alpha B\le a\le\alpha B/w=o(1)$。若 $aW_R\le B$，对称标架对的间距为 $\gtrsim z_0$，弱差为 $O(\eta az_0)$，且 $az_0/E\le \alpha^2$。若 $aW_R>B$，在权重为一的目标处消去的残差系数为 $t_0=O(aW_R)$。标架参数变化 $b=\eta z_0/W_R$ 时，归一化残差乘数变动 $O(ab)$，因而残差多项式的加权变动为 $O(a^2W_R b)$。这给出合法性与弱差 $O(ab)=O(\eta\alpha^3 E)$，并得到偏移量下界。立方根上端的下界由单调性延伸到更高噪声。另取同一个标架中的 $q=0$ 和常值 $q=\eta\min(B,E)$，令 $m$ 沿最弱方向，得到多项式误差下界 $\gtrsim\min(B,E)$。
+
+为另一个下界，取充分小的固定 $\beta>0$，并设
+
+$$
+z=\beta\min\left\{B,\frac{\xi}{D^{k-1}},
+ (B^{k-1}E^{k-1}\xi^2)^{1/(3k-1)}\right\},\qquad
+S=(\xi/z)^{1/(k-1)},\qquad a=z/S.
+$$
+
+于是 $S\ge\beta^{-1/(k-1)}D$、$a\Delta\le\beta^{1/(k-1)}z$ 与 $a\le B/D=o(1)$。取最弱单位方向 $e$ 和垂直单位方向 $f$，写 $Q(c)=\sqrt{1+c^2}$、$n_c=(e-cf)/Q(c)$、$m_c=(ce+f)/Q(c)$。先对前 $k-1$ 次发出的查询统一给出归一化读数 $Q(a)e$。等最后宽度选定或策略提前停止后，将已发出的互异宽度补成互异 $k$ 元组 $R$。若实际宽度的直径 $L_R>0$，在其跨度内补齐，否则在原宽度的 $S$ 邻域内补齐。首一多项式 $\ell$ 的次数取 $k-1$，在所有先前宽度处为零。若最后宽度为新节点，$\ell$ 的根恰为该元组中其他节点，故 $|\ell(r_k)|\le L_R^{k-1}$。重复或提前停止时，根可覆盖全部发出的宽度。固定的正宽度带与负目标分离，给出 $\mathcal L(\ell)\asymp1$、$|\ell(-y_*)|\asymp1$ 及一致系数和导数界。
+
+若 $L_R\le S$，令 $q_a=ah_R-ah_R(-y_*)\ell/\ell(-y_*)$。它在权重为一的目标处为零，故由导数界得 $\mathcal L(q_a)=O(a\Delta)$。同一标架中改成 $q_a+\eta z\ell$，所有先前读数保持精确，最后在每个平面的变化为 $O(\eta z S^{k-1})=O(\eta\xi)$。小的固定 $\eta$ 保证合法性及中点答复的噪声预算，而在消去目标处的差给出模共同符号的间距 $\gtrsim\eta z$。若查询为空，合法盒直接给出 $d$ 量级的误差。
+
+若 $L_R>S$，由直径界和小的 $\beta$ 得 $W_R\gtrsim L_R$ 及 $aW_R\gtrsim z$。若同时 $aW_R\le B$，用 $c=\pm a$ 的对称标架和 $q_\pm=\pm ah_R+\eta z\ell$。末次的弱差为 $O(\eta a z L_R^{k-1})=O(\eta zB L_R^{k-2})$，除以 $E$ 后为 $O(\eta B/D^{k-1})$。先前读数精确，和与差的范数均为 $\gtrsim z$，因此中点构造有效。
+
+最后若 $aW_R>B$，则 $W_R>B/a\ge (B/z)S\gg\Delta$，所以 $|h_R(-y_*)|\ge W_R/2$。令 $t_0=-a h_R(-y_*)/\ell(-y_*)$，$b=\eta z/W_R$，并用
+
+$$
+q_c=ch_R+t_0Q(c)\ell/Q(a),\qquad c\in\{a,a+b\}.
+$$
+
+有 $b/a=\eta S/W_R=O(\eta)$。基准范数为 $O(a\Delta)$，差的范数为 $O(W_R b)$。在消去目标处的差为 $h_R(-y_*)[b-a(Q(a+b)/Q(a)-1)]$，其绝对值为 $\gtrsim\eta z$。每个宽度的强分量保持不变，弱差为 $O(ab)$，且
+
+$$
+\frac{ab}{E}\le \frac{\eta a^2 z}{BE}
+=\frac{\eta z^{(3k-1)/(k-1)}}{BE\xi^{2/(k-1)}}
+\le\eta\beta^{(3k-1)/(k-1)}.
+$$
+
+所以已发出的先前读数和最后的中点答复都合法。重复最后宽度沿用先前读数，提前停止只需已发出的读数。由此得到 $Z(E,\xi)$ 的下界。当 $s_\theta$ 有正下界时，$\xi=s_\theta E$ 使其与上界同阶。
+
+### 对准的实际 ζ 零点簇 {#ou-native-even-endpoint-alignment-actual}
+
+在冻结的经典 RH 输入下，取[普通间距的简单零点簇](#ou-native-even-endpoint-actual-cluster)，设 $A_0=k^{-1}\sum_i x_i$。当 $X=A_0$ 时，重合端点处的列值为 $-c_k/\Lambda_X+O(X^{-1/2})$，其中 $c_k>0$，$\Lambda_X=\log X-2\log(2\pi)$。令 $m=A_0/X$，考虑 $m=1+O(\Lambda_{A_0}^{-1})$。由于权重用 $D_i=u_{x_i}\prod_{j\ne i}|x_j-x_i|$ 定义，权重为一的目标索引可保持固定。预解式展开及其导数在此区间一致给出
+
+$$
+H_X(r)=(r+m)^k r^{-1/2}(1+\Lambda_X^{-1}\log r)+O_{C^{k-1}}(X^{-1/2}).
+$$
+
+把各 $y_i$ 换为 $m$，以及把求值点换为 $-m$，各只产生 $O((\sqrt X\log X)^{-1})$ 的误差。若 $F(R)=(I_R((1+r)^k r^{-1/2}))(-1)$，换元 $r=mv$ 后，重合宽度和求值点 $-m$ 的主项为 $m^{k-1/2}F(1/m,\ldots,1/m)$。它对 $m$ 在一处的导数为 $-\sum_j\partial_jF(1,\ldots,1)>0$。对数修正项仍为 $(-c_k+o(1))/\Lambda_X$，所以在充分大的固定 $C$ 下，$m=1+C/\Lambda_{A_0}$ 处的列值为正。预解式积分的导数对 $X$ 连续，故中间存在一个尺度使重合节点的列值精确为零。两个端点方向均有 $w=D=\Delta$。
+
+该簇满足 $D\asymp X^{-1/2}/\log X$ 和 $B\asymp dX^{-(k+1)/2}(\log X)^{-k}$。固定合法 $d>0$ 时，$B/D^{k-1}\to0$，而 $B/D^{k+1}\asymp\log X\to\infty$。对夹角有正下界的两平面，三个未截断项在 $E_*=\sqrt B D^{(3k-1)/2}$ 相交。较低的中噪声区由立方根项主导，较高的中噪声区由 $(B^{k-1}E^{k+1})^{1/(3k-1)}$ 主导，直至 $E_{\rm sat}=B^{2k/(k+1)}$。后一段半径比为 $(B/D^{k+1})^{(3k-1)/(2(k+1))}$，随 $X$ 无界增长。$k=2$ 时还原为 $(BE^3)^{1/5}$，一般偶数 $k$ 时对 $E$ 的指数为 $(k+1)/(3k-1)$。
+
+
+## 对准端点的尖锐夹角转换 {#ou-native-even-endpoint-aligned-angle}
+
+固定偶数 $k\ge4$。若重合端点处的插值列在权重为一的目标处为零，则 $w=D=\Delta$。写 $s=s_\theta\in(0,1]$、$E=\xi/s$，并令
+
+$$
+\rho=w^{k+1}/B,\quad E_c=B^2/w^2,\quad u_0=\rho^{2/(k-1)},\quad
+a_X=\sup_{q\ {\rm legal},\ r\in K}|q(r)|/H_X(r).
+$$
+
+假设 $0<\rho\le\rho_0<1$、$B/w^2=o(1)$，且 $\max\{a_X,E_c,B/w^{k-1}\}\lesssim u_0$。零噪声精确恢复。$0<E\le wB^2$ 时的最优误差为 $d\sqrt{wE}/B$ 量级。$E\ge wB^2$ 时，对所有正夹角与噪声半径一致有
+
+$$
+\mathfrak R_X^{\mathrm{ad},k}(E)
+\asymp \frac dB\min\left\{B,\max\left\{(Bw^2E)^{1/3},
+\big(B^{k-1}s^2E^{k+1}\big)^{1/(3k-1)}\right\}\right\}.
+$$
+
+附加非线性段在饱和前出现的充要条件是 $s>\rho$，交接点与饱和点为
+
+$$
+E_\times=\sqrt B\,w^{(3k-1)/2}s^{-3/2},\qquad
+E_{\rm sat}=\min\{E_c,B^{2k/(k+1)}s^{-2/(k+1)}\}.
+$$
+
+这是匹配量级公式的两个阈值。按[已证的两目标定理](appendix-g-native-endpoint-angle-transition.md#ou-native-aligned-endpoint-all-noise)，$k=2$ 的相应项为 $(BsE^3)^{1/5}$，而夹角阈值为 $s=\rho^2$。
+
+### 下界
+
+由 $B/w^{k-1}=w^2/\rho$ 及 $B/w^{k-1}=O(u_0)$ 得 $B=o(w^{k-1})$。确实，若某子序列上该比值有正下界，后一个界迫使 $\rho$ 有正下界，前一等式随即迫使比值趋零。因而可应用[条件数下界](#ou-native-even-endpoint-conditioning)。写 $Z_s=(B^{k-1}s^2E^{k+1})^{1/(3k-1)}$，该下界的附加项为 $\min\{\xi/w^{k-1},Z_s\}$。$Z_s=(Bw^2E)^{1/3}$ 与 $Z_s=\xi/w^{k-1}$ 两式有同一个唯一解 $E_\times$。在此点以后，线性项 $\xi/w^{k-1}$ 至少为 $Z_s$。在此点以前，立方根项支配 $Z_s$。所以条件数下界给出所述截断量级。$E=wB^2$ 时有 $(Z_s/(wB))^{3k-1}=s^2(B/w^{k-1})^2=o(1)$，与低噪声段相接。求解 $Z_s=B$ 并与 $E_c$ 比较，得到 $s=\rho$ 的夹角阈值。
+
+### 利用全部残差的强分量
+
+把首个归一化向量写成 $V=\alpha e+U=n+cm$，其中 $e$ 是最弱单位方向，$U\perp e$。设 $x=|e\cdot\widetilde V|$ 和 $A=\sqrt{(\|\widetilde V\|^2-1)_+}$。校准反演在弱坐标的误差为 $O(E)$，其余奇异值有正下界，强分量误差为 $O(\xi)$。因此 $|c^2-A^2|\lesssim xE+E^2+\xi$。用 $P$ 表示到 $e^\perp$ 的投影。归一化残差 $D_j=t_jm$ 的强分量 $PD_j$ 与相容拟合的 $PD'_j$ 相差 $O(\xi)$。
+
+若 $x$ 是 $a_X+E$ 的足够大倍数，则所有拟合有 $|\alpha|\asymp x$ 与 $|\alpha|-|c|\gtrsim x$，并有 $\gamma=\|Pm\|\gtrsim x$。这是因为 $\alpha(m\cdot e)+U\cdot Pm=c$。若 $|m\cdot e|\ge1/2$，有界的 $U$ 给出该下界，否则 $\|Pm\|$ 直接有正下界。类似定义 $\gamma'=\|Pm'\|$。若一个拟合的强残差均为 $O(\xi)$，另一拟合也如此，两者的加权残差多项式范数均为 $O(\xi/(xv^{k-1}))$，其中 $v$ 是所选节点组的基本间隔。否则在第二个拟合强残差绝对值最大的节点 $j_0$ 对齐符号。先在该节点比较单位向量 $Pm/\gamma$ 与 $Pm'/\gamma'$，再在其余节点应用三角不等式，得到一个共同定向下的 $|\gamma t_j-\gamma't'_j|=O(\xi)$。
+
+在 $j_0$，写 $D_j=y e+D_{j,\perp}$，并令 $t_j=\varepsilon_j\sqrt{y^2+\|D_{j,\perp}\|^2}$。两个拟合在此处共用符号 $\varepsilon_j$。方程
+
+$$
+\alpha y+U\cdot D_{j,\perp}
+-\varepsilon_j c\sqrt{y^2+\|D_{j,\perp}\|^2}=0
+$$
+
+在 $y$ 上有 $O(x^{-1})$ 的逆 Lipschitz 界，因为范数为 1-Lipschitz，且 $|\alpha|-|c|\gtrsim x$。在第一个方程代入第二个根，误差为 $O((E+|c-c'|)|t'_{j_0}|+\xi)$。由此 $|t_{j_0}-t'_{j_0}|\lesssim ((E+|c-c'|)|t'_{j_0}|+\xi)/x$。设 $p_R=\sum_{j\ge2}t_j\ell_j$。结合 $t_j-t'_j=(\gamma'/\gamma-1)t'_j+O(\xi/x)$ 并在 $j_0$ 除以 $|t'_{j_0}|$，得
+
+$$
+\mathcal L(p_R-p'_R)\lesssim
+\frac{E+|c-c'|}{x}(B+|c'|W_R)+\frac{\xi}{xv^{k-1}}.
+$$
+
+这里分别用了 $\mathcal L(p'_R)\lesssim |t'_{j_0}|v^{-(k-1)}$ 的插值界和 $\mathcal L(p'_R)\le2B+|c'|W_R$ 的合法性界。若 $c,c'>0$，且两个拟合在权重为一的目标处的带符号残差均至多为 $-\kappa B$，则强分量比较若选负定向，会有 $|p_R(-y_*)+(\gamma'/\gamma)p'_R(-y_*)|\lesssim\xi/(xv^{k-1})$。因为 $\gamma'/\gamma>0$，等号左边的两项同号，右边为 $O(B)$ 时，充分大的固定 $\kappa$ 排除负定向。强残差全部很小时，加权范数界在任一定向下已经足够。
+
+### 一致于夹角的上界
+
+低噪声段由[条件数定理](#ou-native-even-endpoint-conditioning)给出。对 $E\ge wB^2$，置 $z=\max\{(Bw^2E)^{1/3},Z_s\}$。若 $z\ge B$，取零估计。否则 $E<E_c$。设 $u=\max(s,u_0)$，则
+
+$$
+z^{3k-1}\ge B^{k-1}u^{k-1}E^{k+1}.
+$$
+
+当 $u=s$ 时由 $s^{k-1}\le s^2$ 得出。当 $u=u_0$ 时，右式与立方根项的 $3k-1$ 次方之比在 $E_c$ 为 $u_0^{k-1}/\rho^2=1$，在 $E<E_c$ 更小。
+
+取充分大的固定 $M$。若 $x\le Mu$，首读数的平方误差为 $\epsilon=O(uE)$。取基准尺度 $v=\max(w,(E/z)^{1/(k-1)})$，在 $v=w$ 时用近端点组，否则放宽节点间隔。于是 $E/v^{k-1}\le z$ 与 $B\epsilon v^2\lesssim z^3$。若放宽间隔，还得到 $z^2\ge Bu v^{k+1}$。取 $T=Lz/v$。在近端点情形，$z\ge wB$ 使 $T$ 大于 $B$ 的固定倍数。在另一情形，由 $z/v\ge\sqrt{Bu v^{k-1}}\gtrsim B$ 得同一结论，因为 $B/w^{k-1}=O(u_0)$。$B\epsilon v^2\lesssim z^3$ 与 $z<B$ 又给出 $T$ 大于 $\sqrt\epsilon$ 的固定倍数。所有基准尺度趋零，因为 $E/z\le E_c/B=B/w^2=o(1)$。小首读数 $A\le T$ 时，用基准组和共同残差定向，直径为 $O(vT+E/v^{k-1})$。$A>T$ 时令 $c,c'>0$ 并把末节点调至带符号值至少 $\kappa B/A$，以合法性排除负定向。此时直径为 $O(E/v^{k-1}+v\epsilon/T+B\epsilon/T^2)$。两者均为 $O(z)$。
+
+若 $x>Mu$，上述强分量估计成立，且 $\epsilon=O(xE)$。令
+
+$$
+v=\max\left(w,\big(\xi/(xz)\big)^{1/(k-1)}\right),
+\qquad G=v+B/x,\qquad T=Lz/G.
+$$
+
+因为 $x\ge s$，基准尺度仍可用，并有 $\xi/(xv^{k-1})\le z$。下面验证 $G\lesssim z/B$ 与 $B\epsilon G^2\lesssim z^3$。首先由 $B/w\le B/w^{k-1}=O(u_0)$ 得 $B/x\lesssim w\le z/B$。它对 $B\epsilon G^2$ 的贡献为 $O(B^3E/x)\lesssim Bw^2E$，因为 $B/w\lesssim x$ 且 $x$ 有界。$v=w$ 时也由立方根项控制。若 $v>w$，则
+
+$$
+BxE v^2=\frac{BE\xi^{2/(k-1)}x^{(k-3)/(k-1)}}{z^{2/(k-1)}}\lesssim z^3,
+$$
+
+其中用了 $Z_s$、$x$ 有界及 $k\ge4$。再写 $BxE v^2=B(x^2/s)zv^{k+1}$，得 $z/v\gtrsim\sqrt{B(x^2/s)v^{k-1}}\gtrsim B$，因为 $x^2/s\ge x\gtrsim u_0$。因此 $T$ 大于 $B$ 与 $\sqrt\epsilon$ 的所需固定倍数。
+
+若 $A\le T$，查询基准组，沿强残差定向，使用 $|c'|\lesssim x$ 与 $|c-c'|=O(T)$，得到直径 $O(z+G(E+T))=O(z)$。若 $A>T$，令 $c,c'>0$，调末节点到带符号值至少 $\kappa B/A$ 并由合法性排除负定向。此时 $c,c'\asymp A$、$|c-c'|\lesssim\epsilon/A$、$W_R\lesssim v+B/A$，且 $(B+|c'|W_R)/x\lesssim G$。强残差比较加上插值列误差给出直径 $O(z+GE+G\epsilon/T+B\epsilon/T^2)=O(z)$，因为 $GE\lesssim zE/B=o(z)$。先用固定的比较常数选 $\kappa$，再用 $L$ 使全部调谐值可达。最后选任一合法相容拟合，乘以 $d/(2B)$ 得结论。
+
+### 实际对准零点簇
+
+由[连续调尺度构造](#ou-native-even-endpoint-alignment-actual)可取普通间距的实际简单 ζ 零点簇，使端点精确对准，且 $w\asymp X^{-1/2}/\log X$、$B\asymp dX^{-(k+1)/2}(\log X)^{-k}$。固定合法 $d>0$ 时，$\rho\asymp1/\log X$、$B/w^{k-1}\asymp1/(X\log X)$、$B/w^2\to0$ 及 $E_c=O(X^{-k}(\log X)^{2-2k})$。正预解式的合法性估计给出 $a_X=O(X^{-1/2})$。故 $a_X,E_c,B/w^{k-1}$ 均比任意固定的负次对数幂小，夹角公式适用于冻结经典 RH 下的这族实际簇。取固定夹角的饱和噪声尺度 $E=B^{2k/(k+1)}$，除以 $d$ 的误差为
+
+$$
+\max\left\{\rho^{2/(3(k+1))},s^{2/(3k-1)}\right\}
+$$
+
+量级。它直接给出同一零点簇的误差随夹角的变化。
