@@ -160,6 +160,7 @@
         - [Invariant Recovery and Scaled Scalar Costs under Common History](appendix-g-native-invariant-profile-costs.md)
         - [Heralded exact readout of an addressed admission mask](appendix-g-native-tangent-admission-mask.md)
         - [Planar testing in a fixed width band](appendix-g-native-phase-band-quotient.md)
+        - [Sharp adaptive recovery for an even number of targets](appendix-g-native-even-target-adaptive-width.md)
         - [Two-width recovery at a band endpoint](appendix-g-native-width-band-endpoint.md)
         - [Angle dependence at the fifth-root saturation radius](appendix-g-native-endpoint-angle-transition.md)
         - [Observer settings for the bilateral prototile register](appendix-g-prototile-observer-readouts.md)
