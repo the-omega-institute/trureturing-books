@@ -213,33 +213,38 @@ The squared norm of this random vector is at most $4(n+1)^2/b_{B,n}^2$ by the ad
 
 ### Detecting the actual finite zeta sign split {#ou-hopf-actual-zeta-block-cost}
 
-Use the signed resolvent law on a fixed interior band $J\subset(0,1)$ of positive length. Let $\nu_X$ be its radial probability law, $\rho_X$ its positive-minus-negative radial probability, $L_X=\log(\sqrt X/(2\pi))$, and $\nu$ the limiting conditional arcsine law. The spectral estimates give $W_1(\nu_X,\nu)=O_J(X^{-1/2})$ and
-$$
-\bigl\|\rho_X+L_X^{-1}\operatorname{artanh}(\sqrt v)\nu\bigr\|_{\rm BL}=O_J(X^{-1/2}).
-$$
-These estimates use the book's frozen classical RH source for the real ordinate model. [Finite spectral law and signed expansion](appendix-g-paired-reciprocity-spectral-bands.md#ou-native-actual-zeta-reflection-calibration)
+How many independent blocks reveal the reflection asymmetry of the finite $\zeta$ spectrum? Fix a closed band $J\subset(0,1)$ of positive length and condition the finite resolvent law on $v=x^2\in J$. Write $\nu_X$ for its radial probability, $\rho_X$ for its positive-minus-negative radial measure, and $\nu$ for the limiting conditional arcsine probability. The alternative keeps the actual sign $s$ of $x$. The null gives each sign probability $1/2$ conditional on the same $\nu_X$. Each independent block draws an unreported pair $(v,s)$ and supplies at most $B$ pure qubit copies with Bloch direction $x_s(v)=(\sqrt{1-v},0,s\sqrt v)$. [Finite spectral law and signed expansion](appendix-g-paired-reciprocity-spectral-bands.md#ou-native-actual-zeta-reflection-calibration)
 
-Embed the signed radius as $x_s(v)=(\sqrt{1-v},0,s\sqrt v)$ with $s\in\{-1,+1\}$. The alternative is the actual signed law on this meridian. The null splits the same $\nu_X$ equally between the two directions. Each independent block draws an unreported direction and supplies at most $B$ conditionally independent pure qubit copies. Fix positive error caps $\alpha,\beta$ with $\alpha+\beta<1$. The optimal maximum number of blocks satisfies
+Let $T=\sqrt X$, $L=\log(T/(2\pi))$, $r_X=1/(T\log\log T)$, $a(v)=\operatorname{artanh}(\sqrt v)$, and $I_J=\int_J a(v)^2\,d\nu(v)$. Fix a null rejection cap $\alpha>0$ and alternative acceptance cap $\beta>0$ with $\alpha+\beta<1$. The optimal maximum number of independent blocks satisfies, uniformly in integer $B\ge1$ for large $X$,
 $$
-c\min\{L_X^2,\sqrt{X/B}\}\ \le N_*(X,B)\ \le C L_X^2
+ c\min\{L^2,(B r_X^2)^{-1}\}\le N_*(X,B)\le C L^2.
 $$
-for all integers $B\ge1$ and all sufficiently large $X$, with constants independent of $B$. For each fixed $C_0>0$, the order $(\log X)^2$ therefore holds uniformly for $1\le B\le C_0X/L_X^4$. The lower bound allows collective and adaptive measurements.
+In particular, the order $L^2$ persists for $B\le C_0/(L^2 r_X^2)$ with any fixed $C_0>0$. If $B=B_X\to\infty$ and $B_X L^2r_X^2\to0$, the leading constant is
+$$
+ \lim_{X\to\infty}\frac{N_*(X,B_X)}{L^2}
+ =\frac{(z_{1-\alpha}+z_{1-\beta})^2}{I_J},
+ \qquad z_p=\Phi^{-1}(p),
+$$
+where $\Phi$ is the standard normal distribution function. The lower bounds allow collective or adaptive measurements. Pauli $Z$ measurements followed by a likelihood-ratio test of the block counts attain the constant.
 
-Put $a(v)=\operatorname{artanh}(\sqrt v)$ and define reference laws $dP_0(v,s)=\tfrac12\,d\nu(v)$ and $dP_{1,X}(v,s)=\tfrac12(1-sa(v)/L_X)\,d\nu(v)$. These are probabilities for large $X$ because $a$ is bounded on $J$. The relative entropy $D(P_{1,X}\|P_0)$ is at most their chi-squared divergence $L_X^{-2}\int a^2\,d\nu$. Preparing the $B$-copy state from the latent pair $(v,s)$ is a channel. Relative-entropy additivity, data processing and Pinsker's inequality give half trace distance at most $C\sqrt N/L_X$ between the two $N$-block reference states.
+For the proof, take the continuous latent reference laws $dP_0(v,s)=d\nu(v)/2$ and $dP_{1,X}(v,s)=(1-sa(v)/L)\,d\nu(v)/2$. These are probabilities for large $X$. We compare cumulative probabilities on each branch. For $y=\gamma/T$ with $\gamma$ a positive $\zeta$ ordinate, $x(y)=(1-y^2)/(1+y^2)$. The preimage of $J\cap(-\infty,u]$ in each sign branch is an interval in a fixed compact range of $y>0$. The RH-conditional Riemann–von Mangoldt remainder $O(\log T/\log\log T)$ gives that error uniformly in the two ordinate endpoints, including one-sided counts. By Abel summation the same order bounds the error in the sum of $(1+y^2)^{-1}$, since the weight and its variation are uniformly bounded on those branches. The continuous weighted count uses $(T/(2\pi))(L+\log y)\,dy/(1+y^2)$. Inversion exchanges the full branches, preserves $dy/(1+y^2)$ and reverses $\log y$. On either branch $dy/(1+y^2)$ pushes forward to $dv/(4\sqrt{v(1-v)})$. The continuous band normalization thus has order $TL$, and on branch $s$ the identity $\log y=-s a(v)$ gives precisely $P_{1,X}$ after normalization. Dividing the cumulative error by the band normalization gives $O_J(r_X)$ on either branch. Adding the branches and splitting them equally gives the same estimate for the finite null relative to $P_0$. [Counting input on the frozen classical RH source](appendix-g-paired-reciprocity-spectral-bands.md#ou-native-finite-spectrum-reflection-moments)
 
-For unit Bloch directions $x,y$ the pure-copy states satisfy
-$$
-\left\|\rho_x^{\otimes B}-\rho_y^{\otimes B}\right\|_1
-=2\sqrt{1-\bigl((1+x\cdot y)/2\bigr)^B}
-\le \sqrt B\,|x-y|.
-$$
-The inequality uses $1-t^B\le B(1-t)$ for $t=(1+x\cdot y)/2$. The meridian maps are Lipschitz on $J$. Hence pairing $\rho_{x_s(v)}^{\otimes B}$ with any self-adjoint operator of norm at most one gives a function bounded by one, with Lipschitz constant at most $C_J\sqrt B$. The finite block states are integrals of the even sum of the two copy states against $\nu_X$, together with the signed difference against $\rho_X$ for the alternative. Here the sum and difference both include a factor $1/2$. The reference states replace $\nu_X$ by $\nu$ and $\rho_X$ by $-a(v)\nu/L_X$. Applying the radial and signed estimates to the operator pairings bounds the trace-norm error in either block state by $C_J\sqrt{B/X}$, by trace-norm duality.
+For either hypothesis, couple its finite and reference branch labels with mismatch probability $O_J(r_X)$. Each branch has mass bounded below, so the two conditional distribution functions on a common branch still differ uniformly by $O_J(r_X)$. The reference conditional density has a uniform positive lower bound. The common-quantile coupling therefore has $|v-v'|\le C_J r_X$ on matching branches, since a cumulative error $\varepsilon$ shifts the reference inverse by at most its Lipschitz constant times $\varepsilon$. The maps $x_s$ are Lipschitz on $J$.
 
-Telescoping the $N$-fold products bounds the half trace distance in the finite experiment by $C(\sqrt N/L_X+N\sqrt{B/X})$. An adaptive protocol with at most $N$ blocks is a channel of $N$ full $B$-copy blocks, since unused copies can be discarded. The error caps require half trace distance at least $1-\alpha-\beta$. Taking $N<c\min\{L_X^2,\sqrt{X/B}\}$ for sufficiently small $c>0$ contradicts that requirement.
+Couple the $N$ block draws independently. The chance of any branch mismatch is $O_J(Nr_X)$. For matched signs, let $x_j,x'_j$ be the coupled directions. The half trace distance between their pure $B$-copy block product states is
+$$
+ \sqrt{1-\prod_{j=1}^N (1-|x_j-x'_j|^2/4)^B}
+ \le \tfrac12\sqrt{B\sum_{j=1}^N |x_j-x'_j|^2}
+ \le C_J r_X\sqrt{NB}.
+$$
+Averaging gives a half trace distance of at most $C_J(Nr_X+r_X\sqrt{NB})$ between the finite and reference states under each hypothesis. The latent reference divergence satisfies $D(P_{1,X}\|P_0)\le I_J/L^2$ by the chi-squared bound. Data processing, additivity and Pinsker's inequality then bound the half trace distance of the finite experiment by $C_J(\sqrt N/L+Nr_X+r_X\sqrt{NB})$. Adaptive choices are channels of $N$ full blocks, since unused copies can be discarded. Success requires distance at least $1-\alpha-\beta$. Taking $N<c\min\{L^2,(B r_X^2)^{-1}\}$ contradicts this for small enough $c$ and large $X$, using $L^2r_X\to0$.
 
-One Pauli $Z$ measurement per block attains the order. Under the null its mean is zero. Under the actual alternative its mean is
+For a uniform upper bound, one Pauli $Z$ measurement per block has null mean zero. Its alternative mean is $\int_J\sqrt v\,d\rho_X=-L^{-1}\int_J\sqrt v\,a(v)\,d\nu(v)+O_J(T^{-1})$ by the signed expansion. The leading integral is positive. A threshold at half the leading negative mean and Hoeffding's inequality give $O_J(L^2)$ blocks.
+
+To obtain the constant, let $U=-s a(v)$ be the bounded latent score under $P_0$, of mean zero and second moment $I_J$. After any classical observation of the reference pair the likelihood ratio is $1+S/L$, where $S$ is the conditional expectation of $U$ under $P_0$. If $\mathbb E_0 S^2\to I_*>0$ and $N/L^2\to c_*>0$, the log likelihood ratio is
 $$
-\int_J\sqrt v\,d\rho_X
-=-L_X^{-1}\int_J\sqrt v\,\operatorname{artanh}(\sqrt v)\,d\nu(v)+O_J(X^{-1/2}).
+ L^{-1}\sum_{j=1}^N S_j-\frac1{2L^2}\sum_{j=1}^N S_j^2+O(N/L^3).
 $$
-The integral in the leading term is positive. Threshold the sample mean at half the leading negative mean. For large $X$ both margins are positive multiples of $L_X^{-1}$, so Hoeffding's inequality gives the fixed error caps using $O_J(L_X^2)$ independent blocks.
+Under the alternative the score has mean $\mathbb E_0S^2/L$ and its second moment differs from the null by $O(1/L)$. The scores are uniformly bounded. The central limit theorem for the linear term and the law of large numbers for the quadratic term give normal limits with means $\mp c_*I_*/2$ under null and alternative, respectively, and common variance $c_*I_*$. The Neyman–Pearson threshold therefore gives limiting alternative acceptance $\Phi(z_{1-\alpha}-\sqrt{c_*I_*})$ at null size tending to $\alpha$. Threshold randomization at atoms gives the same limit since the limiting null distribution is continuous and strictly increasing. If $N/L^2\to0$, the reference divergence tends to zero.
+
+Observing the latent pair itself gives $I_*=I_J$, and every quantum reference test is a randomized test of that pair sequence by state preparation. For the converse, measure all $B$ copies in Pauli $Z$ in each block. Their mean $M$ estimates $s\sqrt v$ with conditional mean squared error at most $1/B$. The function $-\operatorname{artanh}$ on $[-\sqrt{\sup J},\sqrt{\sup J}]$ has a bounded Lipschitz extension by clipping its argument. Evaluated at $M$ it estimates $U$ with mean squared error $O_J(B^{-1})$. The conditional expectation of $U$ given the count has at most this error by orthogonal projection, so its second moment tends to $I_J$. At bounded $N/L^2$ both finite error probabilities differ from the corresponding reference errors by $o(1)$ under the stated condition on $B_X$. The latent lower bound and the count test with strict margins on either side of the Gaussian threshold prove the limit.
