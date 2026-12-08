@@ -1,6 +1,6 @@
 # 热流阈值与局部零点重数 {#sec-appm-heat-threshold-simplicity}
 
-谱的位置与谱的重数是不同的读数。[§31.3 的热流](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md#rem-ch34-heat-flow-strip)给出全局实零点阈值；本节说明为何阈值恰为零仍未判定端点零点的重数。以下均为**手工推导，未由 Lean 检查**：先看单零点的局部延拓，再构造一个端点零点全都单重的整函数热流，最后把紧集稳定性应用于实际的 $H_t$。这与[有限迹的单重性判据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/appendix-c.md)中的信息边界相呼应：每个有限窗口上的控制不自动给出全局统一裕量。
+谱的位置与谱的重数是不同的读数。[§31.3 的热流](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md#rem-ch34-heat-flow-strip)给出全局实零点阈值；本节说明为何阈值恰为零仍未判定端点零点的重数。以下均为**手工推导，未由 Lean 检查**：先看单零点的局部延拓，再构造一个端点零点全都单重的整函数热流并量化其逃逸尺度，最后把紧集稳定性应用于实际的 $H_t$。这与[有限迹的单重性判据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/appendix-c.md)中的信息边界相呼应：每个有限窗口上的控制不自动给出全局统一裕量。
 
 ## 局部单零点与紧集上的时间裕量
 
@@ -84,6 +84,172 @@ $$
 
 这个反模型同时具有热方程、偶对称、正频率测度与零阈值，却没有多重端点零点。它的二原子测度不是 $H_t$ 的光滑算术核，不能据此判定实际 ζ 零点的单重性。$\square$
 :::
+
+## 双频反模型中的锐逃逸尺度
+
+上面的定性逃逸还可以量化。仍用同一个 $F$ 与 $\alpha$，令 $0<\tau\le1/100$、$h=\sqrt\tau$。以下为**手工推导，未由 Lean 检查**；常数取便于核对的值，锐性指指数。
+
+::: {.remark #rem-appm-quantitative-heat-escape title="非实零点横向逃至 τ⁻¹ᐟ² 阶，纵向统一缩至 √τ 阶（手工推导）"}
+$F(-\tau,\cdot)$ 的每个非实零点 $z=x+iy$ 都满足
+
+$$
+|x|>\frac1{2h},\qquad 0<|y|<3h.
+$$
+
+而且存在一个单零点 $z_+$ 满足
+
+$$
+|\operatorname{Re}z_+|<\frac{5000}{h},\qquad
+h<\operatorname{Im}z_+<2h.
+$$
+
+因此第一个非实零点的水平位置
+
+$$
+R(\tau):=\min\{|\operatorname{Re}z|:F(-\tau,z)=0,\ z\notin\mathbb R\}
+$$
+
+存在，并有 $1/(2\sqrt\tau)<R(\tau)<5000/\sqrt\tau$。共轭与偶对称给出其余反射零点。
+:::
+
+**所有非实零点的下界。** 除以非零标量 $e^{-\tau}$，所需零点恰为
+
+$$
+f_\tau(z)=\cos z+c\cos(\alpha z),\qquad c=e^{\tau/2}>1
+$$
+
+的零点。令 $u=|y|>0$，并置
+
+$$
+A=\frac{\cosh u}{\cosh(\alpha u)},\qquad
+B=\frac{\sinh u}{\sinh(\alpha u)}.
+$$
+
+实部、虚部方程分别是 $A\cos x=-c\cos(\alpha x)$、$B\sin x=-c\sin(\alpha x)$。因为 $A\ge1$，且 $\sinh v/v$ 递增使 $B\ge1/\alpha=\sqrt2$，平方相加给出
+
+$$
+\begin{aligned}
+c^2&=A^2\cos^2x+B^2\sin^2x\ge1+\sin^2x,\\
+c^{-2}&=\frac{\cos^2(\alpha x)}{A^2}
+          +\frac{\sin^2(\alpha x)}{B^2}
+       \le1-\tfrac12\sin^2(\alpha x).
+\end{aligned}
+$$
+
+于是 $\sin^2x\le e^\tau-1\le2\tau$，且 $\sin^2(\alpha x)\le2(1-e^{-\tau})\le2\tau$。取最邻近的整数相位 $n,m$，使 $r_1=x-\pi n$、$r_2=\alpha x-\pi m$ 均在 $[-\pi/2,\pi/2]$。弦界 $|\sin r|\ge2|r|/\pi$ 给出
+
+$$
+|r_1|,|r_2|\le\frac{\pi\sqrt2}{2}h<3h<\frac\pi2.
+$$
+
+实部方程使两余弦异号，所以 $n,m$ 奇偶相反。特别地二者不全为零；$\sqrt2$ 的无理性使非零整数 $n^2-2m^2$ 满足
+
+$$
+1\le|n^2-2m^2|=2|\alpha n-m|\,|\alpha n+m|.
+$$
+
+相位误差给出 $|\alpha n-m|\le(1+\alpha)\sqrt2h/2<3h/2$。另一方面，由 $\pi>3$、$\alpha<3/4$，
+
+$$
+2|\alpha n+m|
+ \le2(\alpha|n|+|m|)
+ \le\frac{4\alpha|x|+6(1+\alpha)h}{\pi}
+ <|x|+4h.
+$$
+
+若 $|x|\le1/(2h)$，上述整数的绝对值就小于
+
+$$
+\frac32h\left(\frac1{2h}+4h\right)
+ =\frac34+6\tau\le\frac{81}{100}<1,
+$$
+
+矛盾。这是对每个非实零点的界。
+
+**统一的纵向界。** $B/A=\tanh u/\tanh(\alpha u)>1$，故同一平方恒等式还给出 $c\ge A$。$A(u)$ 严格递增，且正项级数给出 $\cosh u-\cosh(\alpha u)\ge u^2/4$。由 $\cosh\alpha<2$，有 $A(1)>1+1/8$；但 $c\le1+\tau\le101/100$，所以 $u<1$。再用 $\cosh(\alpha u)<2$，得到 $A(u)>1+u^2/8$，从而 $u^2<8\tau<9\tau$。这里的 $e^\tau-1\le2\tau$、$e^{\tau/2}-1\le\tau$ 与 $\cosh1<2$ 均可直接由正项级数及几何级数上界得到。
+
+**Pell 相位的有限选择。** 沿用前面的整数递推，令 $r=3+2\sqrt2$、$p=22/7>\pi$。归纳得到
+
+$$
+M_k+\sqrt2N_k=r^k,\qquad\delta_k=r^{-k}.
+$$
+
+取最小的 $k\ge1$ 使 $\delta_k\le h/(100p)$。因 $\delta_0=1>h/(100p)$，最小性保证
+
+$$
+\frac{h}{100pr}<\delta_k\le\frac{h}{100p},\qquad
+x_k=2\pi N_k=\frac{\pi}{\sqrt2}(\delta_k^{-1}-\delta_k)
+ <\frac{100\pi pr}{\sqrt2h}.
+$$
+
+$M_k$ 为奇数，且 $\alpha x_k=\pi(M_k-\delta_k)$，故平移有精确表达式
+
+$$
+f_\tau(x_k+w)=g(w):=\cos w-c\cos(\alpha w-\pi\delta_k).
+$$
+
+当 $\tau$ 是有理数时，可在 $\mathbb Q(\sqrt2)$ 中精确比较 $\delta_k^2\le\tau/(100p)^2$，无需超越数相等测试。递推步数及所选整数的位数在 $\tau\downarrow0$ 时均为 $O(\log(1/\tau))$。这只给出相位选择，并非已实现的超越零点求值器；一般实数 $\tau$ 在此仍是数学参数。
+
+**矩形 Rouché 证书。** 取闭正方形 $Q$，中心为 $i\sqrt2h$，水平与竖直半宽均为 $h/3$。在边界上，
+
+$$
+\frac h3\le|w-i\sqrt2h|<\frac h2,\qquad
+|w|<2h,\qquad |v|<2h,\quad v=\alpha w-\pi\delta_k.
+$$
+
+比较二次多项式
+
+$$
+P(w)=-\frac\tau2-\frac{w^2}4
+ =-\frac14(w-i\sqrt2h)(w+i\sqrt2h).
+$$
+
+其正虚根在 $Q$ 内，负虚根在外；边界上 $|w+i\sqrt2h|>2h$，所以 $|P(w)|>\tau/6$。记 $E(u)=\cos u-1+u^2/2$。余弦级数的绝对值上界给出
+
+$$
+|E(u)|\le\frac{|u|^4\cosh|u|}{24}.
+$$
+
+由 $2h\le1/5$，两个余项的双曲余弦上界均小于二。直接展开得
+
+$$
+\begin{aligned}
+g(w)-P(w)={}&-(c-1-\tau/2)+(c-1)\alpha^2w^2/2\\
+ &-c\alpha\pi\delta_kw+c\pi^2\delta_k^2/2+E(w)-cE(v).
+\end{aligned}
+$$
+
+利用 $c<2$、$c-1\le\tau$、$|\pi\delta_k|<h/100$，右端前四项的模分别不超过 $\tau^2/4$、$\tau^2$、$\tau/25$、$\tau/10000$，最后两个余项的模之和不超过 $4\tau^2$。第一项使用指数余项界 $\tau^2e^{\tau/2}/8\le\tau^2/4$。所以在整个边界上，
+
+$$
+|g-P|\le\frac{21}4\tau^2+\frac{401}{10000}\tau
+ \le\frac{463}{5000}\tau<\frac\tau{10}<\frac\tau6<|P|.
+$$
+
+矩形 Rouché 定理使 $g$ 在 $Q$ 内恰有一个零点，按重数计；它因而单重。平移回来即有
+
+$$
+|\operatorname{Re}z_+-x_k|<h/3,\qquad
+(\sqrt2-1/3)h<\operatorname{Im}z_+<(\sqrt2+1/3)h.
+$$
+
+后式蕴含 $h<\operatorname{Im}z_+<2h$。由 $\pi p<p^2<10$、$r<6$、$\sqrt2>7/5$，
+
+$$
+h|\operatorname{Re}z_+|
+ <\frac{100\pi pr}{\sqrt2}+\frac\tau3
+ <\frac{30000}7+\frac1{300}<5000.
+$$
+
+对固定的 $\tau$，纵向界把全部非实零点限制在 $|y|<3h$。又 $f_\tau(0)=1+c>0$，所以它在紧矩形内只有有限个零点。用刚构造的零点限定矩形的水平宽度，再在其中的非空有限非实零点集中取最小值，就得到所述 $R(\tau)$。
+
+**有限高度裕量的意义。** 对每个 $R>0$，整个竖条 $|\operatorname{Re}z|\le R$ 内的零点在
+
+$$
+0\le\tau\le\min\left\{\frac1{100},\frac1{4R^2}\right\}
+$$
+
+时仍全为实数。反之，当 $R\ge50000$，时间 $\tau=(5000/R)^2\le1/100$ 已在该竖条内产生非实零点。因此这个模型的有限高度逆向稳定裕量恰为 $R^{-2}$ 阶。其来源是二次无理相位的整数下界与 Pell 逼近；热方程、偶性和正频率测度本身并不提供别的热流的同一速率。下面转回实际 $H_t$：上述常数与指数均未被证明适用于它。
 
 ## 实际 ζ 热流：什么必须逃出有界区域？
 
