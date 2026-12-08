@@ -43,3 +43,5 @@
 - [终章 六卷全景对照与姊妹卷导图](coda.md)
 - [附录 A OmegaInit 与 OmegaMath 零公理模块及冻结索引](appendix-a.md)
 - [附录 B 传统数学与 OMEGA MATH 对照词典与证据总账](appendix-b.md)
+- [附录 C 有限迹精度与单谱证书](appendix-c.md)
+  - [稀疏 Cauchy 采集与单重性三次精度](appendix-c-sparse-cauchy-acquisition.md)
