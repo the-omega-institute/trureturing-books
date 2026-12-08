@@ -378,7 +378,7 @@ $\operatorname{separationDeficit} \neq \emptyset,\quad \tau_0 \subsetneq \tau_{\
 $\sum_{n=1}^\infty n^{-s} = \prod_p (1 - p^{-s})^{-1}\quad (\operatorname{Re}(s) > 1)$
 
 **Epistemic Status:**
-`LEAN ✓` / `OPEN` (Ch 22)
+`LEAN ✓` (including the frozen Lean theorem [@conj-riemann-hypothesis], Ch 22)
 
 **Hilbert's 10th over $\mathbb{Q}$ & Quaternion Norms**
 
