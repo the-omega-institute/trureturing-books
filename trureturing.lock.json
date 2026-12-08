@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0e41422b7a9662895e8aeb26f0b2492abfb31133",
-  "pinned_at": "2026-12-08T06:53:32Z",
+  "commit": "85857ce8e90e3141aac4f78b7af74303c9209a1c",
+  "pinned_at": "2026-12-08T07:32:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1875,6 +1875,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/PositiveScaleCurvature.gap_quotient_curvature": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/PositiveScaleCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.PositiveScaleCurvature.gap_quotient_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:cd109b4aa7c3571f46965d1701a38530a42dc3474f809db99e5030f8c13d0d35",
+      "line": 131,
+      "signature": "theorem gap_quotient_curvature : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/QuotientMinimizerSlope.quotient_minimizer_right_slope": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/QuotientMinimizerSlope",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.QuotientMinimizerSlope.quotient_minimizer_right_slope",
@@ -1882,6 +1895,19 @@
       "statement_id": "sha256:594f948a9718fdcfc7075358f38a0fbf48f4002ee013de333cb017a700d9b8e8",
       "line": 158,
       "signature": "theorem quotient_minimizer_right_slope : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleAnalytic.optimizer_analytic_at_zero": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleAnalytic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.ZeroScaleAnalytic.optimizer_analytic_at_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:faeb7bcd45fd4ee4f4d88a6654f1bd5d93a837afa1cd93946b5fdb64454a6a41",
+      "line": 320,
+      "signature": "theorem optimizer_analytic_at_zero : let profile",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1931,7 +1957,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingEndpointQuotient.endpoint_gap_quotient_unique",
       "kind": "theorem",
-      "statement_id": "sha256:77c18a282d37d479169a1edb10f55fd1558c06e262eb681b1891de07d7c4527a",
+      "statement_id": "sha256:fcc68b8120e7b9134a257115bc334be1e8800892695b0abdb2f88bcf9e16f15d",
       "line": 482,
       "signature": "theorem endpoint_gap_quotient_unique : let profile",
       "axioms": [
@@ -1944,7 +1970,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingEndpointQuotient.scale_gap_quotient_minimizer_left",
       "kind": "theorem",
-      "statement_id": "sha256:77c18a282d37d479169a1edb10f55fd1558c06e262eb681b1891de07d7c4527a",
+      "statement_id": "sha256:fcc68b8120e7b9134a257115bc334be1e8800892695b0abdb2f88bcf9e16f15d",
       "line": 979,
       "signature": "theorem scale_gap_quotient_minimizer_left {t : ℝ} (ht : t ∈ Ioc 0 1) : let profile",
       "axioms": [
@@ -1957,7 +1983,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingEndpointQuotient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingEndpointQuotient.scale_gap_quotient_unique",
       "kind": "theorem",
-      "statement_id": "sha256:77c18a282d37d479169a1edb10f55fd1558c06e262eb681b1891de07d7c4527a",
+      "statement_id": "sha256:fcc68b8120e7b9134a257115bc334be1e8800892695b0abdb2f88bcf9e16f15d",
       "line": 822,
       "signature": "theorem scale_gap_quotient_unique {t : ℝ} (ht : t ∈ Ioc 0 1) : let profile",
       "axioms": [
