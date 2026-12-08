@@ -1,6 +1,6 @@
 # Subfield Orders and Rational Orbits of Artin Factors {#sec-om-appc-artin-subfields}
 
-The [representation-multiplicity comparison](appendix-c.md#sec-om-appc-symmetry-multiplicity) shows that complete regular traces can still lose factor labels. Arithmetic supplies a richer family of readings: the Dedekind functions of every intermediate field of one finite Galois extension. Can they separate the zero orders of individual Artin factors? The exact answer is controlled by cyclotomic Galois orbits of complex irreducible characters. We first see recovery for $S_3$, then prove its precise information boundary. Adding every cyclic twisted reading subsequently recovers individual labels. The classical Heilbronn-character argument shows how actual arithmetic constraints exclude hidden poles at total order zero or one, while these observations alone remain insufficient at total order two.
+The [representation-multiplicity comparison](appendix-c.md#sec-om-appc-symmetry-multiplicity) shows that complete regular traces can still lose factor labels. Arithmetic supplies a richer family of readings: the Dedekind functions of every intermediate field of one finite Galois extension. Can they separate the zero orders of individual Artin factors? The exact answer is controlled by cyclotomic Galois orbits of complex irreducible characters. We first see recovery for $S_3$, then prove its precise information boundary. Adding every cyclic twisted reading subsequently recovers individual labels. The classical Heilbronn-character argument shows how actual arithmetic constraints exclude hidden poles at total order zero or one, while these observations alone remain insufficient at total order two. All subgroup twists then give an exact integer positivity monoid; five selected Hecke readings separate integral reconstruction from the divisor comparisons still needed.
 
 Everything below is a **manual derivation, not checked in Lean**. It reconstructs from supplied exact orders, rather than acquiring noisy readings. Character averaging and orthogonality use the standard finite-group representation theory of J.-P. Serre, *Linear Representations of Finite Groups* (1977, Sections 2–3 and 12, [10.1007/978-1-4684-9458-7](https://doi.org/10.1007/978-1-4684-9458-7)). The reconstruction and its intermediate steps are given here without counting the written argument as new kernel verification.
 
@@ -394,6 +394,82 @@ There is also a representation-theoretic explanation: $\eta$ is induced from a n
 
 Local germs still realize the two order models $n_3,n_4$ exactly. Set $F_\chi(t)=t^{n_\chi}$: every subgroup linear-twist product is holomorphic, and the regular products are $t^3,t^4$, while respectively $F_4$ or $F_3$ has a pole. Both models preserve usual conjugation reality; exchanging the two real degree-three characters is a different character-table Galois symmetry. No common arithmetic Euler factors, global Hecke identities, functional equations or arithmetic realization are supplied. Classification and sharpness concern the specified local-order observation model, not a construction of actual Artin poles. Any new necessary condition containing zero and all thirteen generators and closed under addition excludes no vector of $M$; non-additive conditions require separate analysis.
 
+## Integral recovery and its single parity obstruction {#sec-om-appc-integral-hecke}
+
+Rational recovery of each label does not imply integral recovery. Retain the actual $A_5$ characters in the table, now allowing $n=(a,b,c,d,e)\in\mathbb Q^5$; a reading is still the dot product of a restriction-multiplicity row with $n$. Let $L\subseteq\mathbb Z^5$ be the integer span of all cyclic-subgroup linear-character rows. Then exactly
+
+$$
+L=\{x\in\mathbb Z^5:x_0+x_1+x_2+x_4\equiv0\pmod2\}.
+$$
+
+**Complete manual proof.** Each of the table's eight distinct cyclic rows satisfies this parity condition. Conversely, select five of them:
+
+$$
+\begin{aligned}
+q&=(0,1,1,1,2),&r&=(0,1,0,1,1),\\
+t&=(0,0,1,1,1),&u&=(1,1,1,0,1),\\
+v&=(1,1,1,2,3).
+\end{aligned}
+$$
+
+They come respectively from a nontrivial $C_3$ twist, the two nontrivial $C_5$ character pairs, the trivial $C_5$ twist and the trivial $C_2$ twist. The following integer rows also belong to $L$:
+
+$$
+\begin{aligned}
+D&=r+t-q=(0,0,0,1,0),\\
+B&=r-D=(0,1,0,0,1),\qquad C=t-D=(0,0,1,0,1),\\
+A&=u-B-C=(1,0,0,0,-1),\\
+E&=v-u-2D=(0,0,0,0,2).
+\end{aligned}
+$$
+
+If $x$ satisfies the parity condition, $k=(x_4+x_0-x_1-x_2)/2$ is an integer and $x=x_0A+x_1B+x_2C+x_3D+kE$. Thus these five rows already generate all of $L$. The parity homomorphism onto $\mathbb Z/2\mathbb Z$ is surjective, so $L$ has rank five and index exactly two.
+
+The dual gives the complete obstruction for arbitrary rational coefficients: every cyclic reading is an integer if and only if
+
+$$
+n\in\mathbb Z^5\ \cup\ (h+\mathbb Z^5),\qquad
+h=(1/2,1/2,1/2,0,1/2).
+$$
+
+Indeed, pairing with the five basis vectors shows that $d,b+e,c+e,a-e,2e$ are integers. If $2e$ is even, every coefficient is integral; if it is odd, the vector lies in the second coset. The converse follows directly from parity. The eight cyclic readings of $h$, in table order, are $(6,3,3,2,2,2,1,1)$, all nonnegative integers, yet $h$ is not a virtual character. This is a rational-coefficient observation model. Integrality of actual Artin local orders comes separately from Brauer meromorphy; it cannot be inferred merely from integral cyclic readings.
+
+One can also read five scalars directly. Temporarily let $q,r,t,u,v$ denote the readings on the five selected rows. Their unique rational inverse is
+
+$$
+\begin{aligned}
+d&=r+t-q,&e&=(v-u)/2-d,\\
+b&=q-t-e,&c&=q-r-e,&a&=v-r-t-e.
+\end{aligned}
+$$
+
+Thus integer readings come from integer coefficients exactly when $v-u$ is even. The remaining three cyclic rows are $u+2r+2t$, $u+2r+2t-v$ and $u+2r+2t-2q$, respectively for the trivial subgroup, the $C_2$ sign character and the trivial $C_3$ character; a full cyclic array must also satisfy these identities.
+
+**An integer inverse from five Hecke readings.** Allow noncyclic subgroups and select
+
+$$
+\begin{aligned}
+A&=a&&\quad(A_5,1),&H&=e&&\quad(A_4,\omega),\\
+P&=a+d&&\quad(A_4,1),&J&=b+c&&\quad(D_5,\varepsilon),\\
+R&=b+d+e&&\quad(C_5,\lambda).
+\end{aligned}
+$$
+
+Here $\omega$ is a nontrivial cubic character of $A_4/V_4$, and $\lambda$ retains the earlier five-cycle label. From here on, capital letters denote scalar readings rather than lattice basis vectors. The integer inverse is
+
+$$
+\begin{aligned}
+a&=A,&e&=H,&d&=P-A,\\
+b&=R-P+A-H,&c&=J-R+P-A+H.
+\end{aligned}
+$$
+
+Substitution makes both compositions the identity, so every five integer readings have a unique integer preimage, with no parity compatibility condition. The nontrivial $A_4$ row reads only $e$ and detects the half-integral model. Adding it to the cyclic lattice supplies every coordinate unit vector using the earlier lattice basis vectors $A,B,C,D$. The trivial $A_5$ row also completes the lattice, so noncyclic data give one sufficient repair, rather than the only possible extra information.
+
+Five is the minimum number of fixed scalar linear observations. Fewer than five rational rows have a nonzero rational kernel; clearing denominators gives a nonzero integer kernel vector $z$, so $0,z$ have identical readings. The lower bound holds even when recovery is required only on the seven-inequality monoid $M$. The vector $w=(1,1,1,1,1)$ is strictly positive on all seven rows, so a sufficiently large positive integer $N$ puts both $Nw,Nw+z$ in $M$, still indistinguishable. This does not assume that every vector in $M$ is arithmetically realizable.
+
+This bank also minimizes **the sum of the relative degrees over the base field of the fields carrying the individual Hecke factors, counting repeated use of a field once per factor**. Its five degrees are $1,5,5,6,12$, summing to $29$. The complete subgroup table proves optimality: every row except a nontrivial $C_5$ row has equal $\chi_3,\chi_3'$ coordinates. A full-rank bank must contain at least one such degree-$12$ reading and at least four other distinct rows. The four smallest remaining degrees are $1,5,5,6$, attained here. Repeated rows add no rank, and further rows only increase the positive degree sum. This is an exact algebraic cost for the specified observation class, not an estimate of runtime, conductors or actual acquisition cost.
+
 ## Returning to actual arithmetic orders
 
 Let $K/\mathbb Q$ be finite Galois with group $G$. At a point $0<\operatorname{Re}\rho<1$, assume the actual Artin functions have nonzero meromorphic germs. Artin formalism, including ramified factors, gives
@@ -443,5 +519,71 @@ Every linear factor is holomorphic in the open strip, so $\zeta_A(\rho)\ne0$ for
 **Stronger local consequences for $A_5$.** The induction formula does not require cyclic $H$: every linear $\lambda$ of any $H\le G$ factors through $H/\ker\lambda$ and corresponds to a finite-order Hecke function over $K^H$. The same Brauer meromorphy, Artin induction and one-dimensional reciprocity inputs therefore give $\sum_\chi\langle\chi|_H,\lambda\rangle_H n_\chi\ge0$, without assuming higher-dimensional Artin holomorphy. For $G=A_5$, put $a=\operatorname{ord}_\rho\zeta_k$ and $m=\operatorname{ord}_\rho\zeta_K$ and apply the seven inequalities above.
 
 If $m\le2$, every irreducible factor is holomorphic, and only the trivial factor can have nonzero order, namely $a=m$. If $\zeta_k(\rho)\ne0$ and $m\le3$, every factor is again holomorphic; if $\rho$ is a zero of $\zeta_K$, then $m=3$ and exactly one degree-three factor has a simple zero, all others being nonzero. This follows from the nonnegative-coefficient degree sum $m=3b+3c+4d+5e$. Conversely, a pole in any factor requires $m\ge3$; equality permits only $n_3$, including a simple base-field zero. With nonvanishing base-field zeta it requires $m\ge4$, and equality at this local-order interface permits only $n_4$ and its label exchange. A simple zero of a degree-three factor can contribute a triple zero to the regular product; these are different simplicity questions. These are conditional local conclusions with standard analytic inputs retained. No actual point meeting their premises is exhibited, and no general Artin holomorphy, GRH or all-height simplicity is proved.
+
+### Three divisor comparisons left by exact reconstruction {#sec-om-appc-artin-divisor-sandwich}
+
+Now specialize to $\operatorname{Gal}(K/k)=A_5$, retaining the preceding Brauer meromorphy, Artin induction and one-dimensional class field theory inputs. Put $F=K^{A_4}$, $D=K^{D_5}$, $E=K^{C_5}$ and define five actual functions:
+
+$$
+\begin{aligned}
+Z_0&=\zeta_k,&B_0&=\zeta_F,\\
+H_0&=L_F(s,\omega;K/F),&J_0&=L_D(s,\varepsilon;K/D),\\
+U_0&=L_E(s,\lambda;K/E).
+\end{aligned}
+$$
+
+The finite character table and Frobenius reciprocity give
+
+$$
+\begin{aligned}
+\operatorname{Ind}_{A_4}^{A_5}1&=1+\chi_4,&
+\operatorname{Ind}_{A_4}^{A_5}\omega&=\chi_5,\\
+\operatorname{Ind}_{D_5}^{A_5}\varepsilon&=\chi_3+\chi_3',&
+\operatorname{Ind}_{C_5}^{A_5}\lambda&=\chi_3+\chi_4+\chi_5.
+\end{aligned}
+$$
+
+Solving the Artin identities, including ramified factors, gives exactly
+
+$$
+\begin{aligned}
+L_k(s,1)&=Z_0,&L_k(s,\chi_5)&=H_0,\\
+L_k(s,\chi_4)&=B_0/Z_0,\\
+L_k(s,\chi_3)&=U_0Z_0/(B_0H_0),\\
+L_k(s,\chi_3')&=J_0B_0H_0/(U_0Z_0).
+\end{aligned}
+$$
+
+These are manual rearrangements of standard induction identities, not a new holomorphy theorem. Fix $0<\operatorname{Re}\rho<1$. Ordinary Hecke theory makes all five inputs holomorphic there, without general Hecke GRH. Their germs are nonzero, but their values at $\rho$ may vanish. Let $(A,H,P,J,R)$ be the respective local orders of $(Z_0,H_0,B_0,J_0,U_0)$. All are nonnegative integers, and the factor orders are exactly the preceding integer inverse. Consequently all five Artin factors are **holomorphic at $\rho$ if and only if**
+
+$$
+P\ge A,\qquad P+H\le R+A\le J+P+H.
+$$
+
+The complete local proof writes a nonzero meromorphic germ as $t^j$ times a holomorphic unit, with $t=s-\rho$. Products add orders, quotients subtract them, and absence of a pole is equivalent to $j\ge0$. The trivial and degree-five factors already have orders $A,H\ge0$; the other three give the three displayed comparisons, including equality and simultaneous zeros. No denominator is assumed nonzero at the selected point. In terms of zero divisors restricted to that point, the same condition is
+
+$$
+\operatorname{div}_{\rho}Z_0\le\operatorname{div}_{\rho}B_0,\qquad
+\operatorname{div}_{\rho}(B_0H_0)
+\le\operatorname{div}_{\rho}(U_0Z_0)
+\le\operatorname{div}_{\rho}(J_0B_0H_0).
+$$
+
+The seven-inequality monoid in these integer coordinates is exactly
+
+$$
+A,H,P,J,R\ge0,\qquad J+P-A\ge0,\qquad
+J-R+2P-2A+2H\ge0.
+$$
+
+This follows by substituting the integer inverse into the original seven inequalities. Even with all these observations nonnegative, each additional comparison remains independently missing:
+
+| Coefficient vector | Readings $(A,H,P,J,R)$ | Only failed comparison |
+| --- | --- | --- |
+| $T=(1,1,1,-1,0)$ | $(1,0,0,2,0)$ | $P\ge A$ |
+| $U=(0,-1,1,1,0)$ | $(0,0,1,0,0)$ | $R+A\ge P+H$ |
+| $U'=(0,1,-1,1,0)$ | $(0,0,1,0,2)$ | $R+A\le J+P+H$ |
+
+All three vectors are previous atoms, each satisfying the other two comparisons and restricting to a genuine character on every proper subgroup. Taking $t^A,t^H,t^P,t^J,t^R$ as the five holomorphic input germs and defining the factors by the quotient formulas realizes their local orders exactly. Such germs supply no arithmetic Euler products, conductors, Gamma factors or global functional equations; they are not number-field $L$-functions. Exact reconstruction identifies the divisor comparisons still requiring proof. Separate input holomorphy, or zero localization alone, supplies none of them.
 
 For cyclic cubic extensions of $\mathbb Q$, these characters belong to Dirichlet theory, whose covered scope already supplies their strip holomorphy and zero localization. No new localization problem is asserted here. Simplicity of each actual factor's zeros remains a separate question. Neither the finite reconstruction nor the polynomial model resolves it, or the general Hecke, Dedekind or Artin frontiers.
