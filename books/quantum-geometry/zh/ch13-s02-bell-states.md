@@ -100,6 +100,32 @@ $$
 | 纠缠（$S_{\max} \le 2$） | $\frac{9\pi}{8} - 1 - \frac{3\sqrt{2}}{2}$ | $0.412971$ | $1900$ | $15416$ |
 | 违背（$S_{\max} > 2$） | $\frac{3}{2} + \frac{3\sqrt{2}}{2} - \frac{9\pi}{8}$ | $0.087029$ | $700$ | $4184$ |
 
+由 Horodecki 判据，$\beta$ 等于两个最大相关分量平方之和的平方根。定理计算这个谱分数在 Bell 对角截面上的分布。
+
+::: {.theorem #thm-bell-diagonal-chsh-slice-distribution title="固定并发度下 Bell 对角态 CHSH 分数的分布" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/CornerTransport.signed_slice_iff D5/S3/Quantum/Entanglement/BellDiagonalCHSH/CornerTransport.cdf_eq_intrinsic D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Distribution.cdf_exact"}
+**固定并发度时的 CHSH 分布。** 固定 $0<c<1$，取一个 Bell 角。在 $\Phi^+$ 角内写成 $\mathbf t=(x,-y,z)$。最大的 Bell 权重为 $(1+c)/2$，其余三个权重为 $(x-c)/2$、$(y-c)/2$、$(z-c)/2$。该水平截面是三角形 $x,y,z\ge c$、$x+y+z=1+2c$，在上面取归一化欧氏面积。令 $\beta=S_{\max}/2$，表示最优自旋 CHSH 值的一半。
+
+令 $A=\sqrt{2}(1+2c)/3$、$B=(1+c)/\sqrt{2}$、$U=\sqrt{1+c^2}$。$\beta\le R$ 的面积比例在 $R\le A$ 时为零，在 $R\ge U$ 时为一。若 $A<R<U$，令 $k=(9A+\sqrt{10R^2-9A^2})/10$、$m=\min(B,R)$，并定义
+
+$$
+J_R(u)=\tfrac12\left(u\sqrt{R^2-u^2}+R^2\arcsin(u/R)\right).
+$$
+
+此时面积比例为
+
+$$
+\frac{12}{(1-c)^2}\left(\frac32(k-A)^2+J_R(m)-J_R(k)\right).
+$$
+:::
+
+按照坐标大小顺序把截面分为六区。坐标相等的边界面积为零。在 $x\ge y\ge z$ 的一区取 $u=(x+y)/\sqrt2$、$v=(x-y)/\sqrt2$。该区成为三角形 $A\le u\le B$、$0\le v\le3(u-A)$，且 $\beta^2=u^2+v^2$。条件 $\beta\le R$ 取出其中位于圆盘内的部分。其竖直截段从 $A$ 到 $k$ 由直线边给出，从 $k$ 到 $m$ 由圆弧给出。该区的投影面积为 $(1-c)^2/12$。投影面积与截面诱导面积之间的常数因子在比例中抵消。
+
+::: {.theorem #thm-bell-diagonal-chsh-slice-violation title="CHSH 违背面积比例的增长与端点极限" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation.violation_strictMono D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation.violation_saturated D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation.threshold_sublevel D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation.violation_half D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Endpoints.violation_quartic_limit D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Endpoints.violation_saturation_limit"}
+令 $P(c)$ 为 $\beta>1$ 的比例。它严格递增，直到 $c_*=(3/\sqrt{2}-1)/2$。此时只有截面重心取 CHSH 等号，面积为零。并发度从零开始增加时，$P(c)\sim3c^4/4$。当 $c$ 从下方趋向 $c_*$ 时，$1-P(c)\sim16(c_*-c)^2/(1-c_*)^2$。 当 $c_*\le c<1$ 时，比例等于 $1$。在 $c=1/2$ 时，比例恰为 $21/5-24\arctan(1/7)$。
+:::
+
+对正并发度水平的 $4(1-c)^2P(c)$ 积分，可得书中整个四面体的违反体积。权重来自截面面积、截面之间的法向间隔与四个全等角区。
+
 ### 13.2.1.2 纯态勾股纠缠守恒律与有理纯态族 {#sec-ch13-2-1-2-pure-state-pythagorean-lock}
 
 转向一般归一化双比特纯态 $\lvert\psi\rangle = \sum_{i,j=0}^1 c_{ij}\lvert ij\rangle$，将其四个振幅排成 $2 \times 2$ 矩阵 $A = (c_{ij})$（满足 $\|A\|_F^2 = 1$）。直接对第二个或第一个指标求和即得两个约化边缘态 $\rho_A = A A^*$ 与 $\rho_B = A^T \overline{A}$：两者共享迹 $1$ 与行列式 $|\det A|^2$，因而具有完全相同的二元特征谱 $\frac{1 \pm \sqrt{1 - C^2}}{2}$，其中 $C(\psi) := 2|\det A| = 2|c_{00}c_{11} - c_{01}c_{10}| \in [0, 1]$ 正是纯态并发度（Wootters 1998，Eq. (7)）。对照单比特布洛赫行列式 $\det\rho_A = \frac{1 - \|\vv{r}\|^2}{4}$，立得双侧局域布洛赫长度恒等且与并发度构成精确勾股关系 $\|\vv{r}\|^2 + C(\psi)^2 = 1$；再结合十六个双体泡利乘积的正交归一化关系 $4\Tr(\rho^2) = 1 + \|\vv{r}\|^2 + \|\vv{s}\|^2 + \|T\|_F^2 = 4$，关联扇区的弗罗贝尼乌斯平方范数被唯一锁定为 $\|T\|_F^2 = 1 + 2C(\psi)^2$。
@@ -174,6 +200,6 @@ $$
 | $\lvert\psi_{2,1}\rangle$ | $3/5$ | $1$ | $57/25$ | $4/5$ | $-2/5$ | $1 \to 4$ | $2\sqrt{41}/5$ |
 | $\lvert\Phi^+\rangle$ | $0$ | $1$ | $3$ | $1$ | $-1/2$ | $1 \to 4$ | $2\sqrt{2}$ |
 
-**证据边界。** 本小节的贝尔对角四面体与可分八面体体积比、CHSH 违背体积精确积分 $4 + 4\sqrt{2} - 3\pi$、纯态勾股守恒律、有理见证表与部分转置秩锐度示例均为书面推导与数值复核，并援引上列 Peres、Horodecki、Wootters、Werner 与 Gisin 的文献结果，不属于本书新增的 Lean 形式化定理（本节已由 Lean 内核验证的结论为 [@lemma-bell-mixed-marginal] 与 [@thm-partial-transpose-rank-saturation]）。
+**证据边界。** 本小节的贝尔对角四面体与可分八面体体积比、CHSH 违背体积精确积分 $4 + 4\sqrt{2} - 3\pi$、纯态勾股守恒律、有理见证表与部分转置秩锐度示例均为书面推导与数值复核，并援引上列 Peres、Horodecki、Wootters、Werner 与 Gisin 的文献结果，不属于本书新增的 Lean 形式化定理（本节已由 Lean 内核验证的结论为 [@lemma-bell-mixed-marginal] 与 [@thm-partial-transpose-rank-saturation]）。 固定并发度时的分布及其违背比例由 [@thm-bell-diagonal-chsh-slice-distribution] 与 [@thm-bell-diagonal-chsh-slice-violation] 核验。
 
 至此，球心边缘、关联张量与部分转置秩如何把可分态、纠缠 CHSH 局域态与 CHSH 违背态层层分开已经完全量化。带着 $S_{\max}(\rho) = 2\sqrt{M(\rho)}$ 与 $\rho_{\mathrm{cl}}$、$\lvert\Phi^+\rangle$ 的精确对照，下文 [§13.3](ch13-s03-chsh-commutator-area.md#sec-chsh-commutator-area) 将直接展开 CHSH 算子的平方，揭示超越经典上界 $2$ 的几何引擎如何来自两侧非对易测量尺的换位子面积。

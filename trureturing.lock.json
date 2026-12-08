@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cd0eb6e20b4a54da952b849882b3b1c246c619cc",
-  "pinned_at": "2026-12-08T06:18:49Z",
+  "commit": "45655feb9505af7765264c57621100fa0aea4b9f",
+  "pinned_at": "2026-12-08T06:51:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -29915,6 +29915,123 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/CornerTransport.cdf_eq_intrinsic": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/CornerTransport",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.cdf_eq_intrinsic",
+      "kind": "theorem",
+      "statement_id": "sha256:05ba114277160c6779111b505d07a0dc6a01f5750213fe9dc2dca221c576d964",
+      "line": 134,
+      "signature": "theorem cdf_eq_intrinsic (c r : ℝ) : cdf c r = volume.real (intrinsic c '' (slice c ∩ {p | score c p ≤ r})) / volume.real (intrinsic c '' slice c)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/CornerTransport.signed_slice_iff": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/CornerTransport",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.signed_slice_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:05ba114277160c6779111b505d07a0dc6a01f5750213fe9dc2dca221c576d964",
+      "line": 44,
+      "signature": "theorem signed_slice_iff (j : Fin 4) {c x y z : ℝ} (hc : 0 < c) : let w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Distribution.cdf_exact": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Distribution",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.cdf_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:69c3a7918e3feec15e960614642f224a35da664c95c57179088d80e8b8eaa8d6",
+      "line": 134,
+      "signature": "theorem cdf_exact {c : ℝ} (hc : 0 < c) (hc' : c < 1) (r : ℝ) : cdf c r = if r ≤ lower c then 0 else if upper c ≤ r then 1 else let k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Endpoints.violation_quartic_limit": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Endpoints",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.violation_quartic_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:176b4cd925b159a429def9a12be7a2d6384939dedd0945eee3e4ba70594d7cda",
+      "line": 156,
+      "signature": "theorem violation_quartic_limit : Tendsto (fun c => violation c / c^4) (𝓝[>] (0 : ℝ)) (𝓝 (3/4))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Endpoints.violation_saturation_limit": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Endpoints",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.violation_saturation_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:176b4cd925b159a429def9a12be7a2d6384939dedd0945eee3e4ba70594d7cda",
+      "line": 250,
+      "signature": "theorem violation_saturation_limit : Tendsto (fun c => (1 - violation c) / (critical-c)^2) (𝓝[<] critical) (𝓝 (16/(1-critical)^2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation.threshold_sublevel": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.threshold_sublevel",
+      "kind": "theorem",
+      "statement_id": "sha256:067fd34f1d51bc4309143e3efc9f1b801626549528756612a037cfbb32ff4741",
+      "line": 52,
+      "signature": "theorem threshold_sublevel : slice critical ∩ {p | score critical p ≤ 1} = {centroid critical}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation.violation_half": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.violation_half",
+      "kind": "theorem",
+      "statement_id": "sha256:067fd34f1d51bc4309143e3efc9f1b801626549528756612a037cfbb32ff4741",
+      "line": 310,
+      "signature": "theorem violation_half : violation (1/2) = 21/5 - 24 * Real.arctan (1/7)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation.violation_saturated": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.violation_saturated",
+      "kind": "theorem",
+      "statement_id": "sha256:067fd34f1d51bc4309143e3efc9f1b801626549528756612a037cfbb32ff4741",
+      "line": 42,
+      "signature": "theorem violation_saturated {c : ℝ} (hc : critical ≤ c) (hc' : c < 1) : violation c = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation.violation_strictMono": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.violation_strictMono",
+      "kind": "theorem",
+      "statement_id": "sha256:067fd34f1d51bc4309143e3efc9f1b801626549528756612a037cfbb32ff4741",
+      "line": 245,
+      "signature": "theorem violation_strictMono : StrictMonoOn violation (Ioc 0 critical)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal": {
       "module": "D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal",
       "name": "D5.S3.Quantum.Entanglement.BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal",
@@ -35914,6 +36031,97 @@
       "statement_id": "sha256:1396a851f817917ef47fd3aa1a4df96d02a7684c249c7649d0488dafd0fda888",
       "line": 486,
       "signature": "theorem decoded_round_iff_inverseCases (m12 m13 m23 τ κ : ℝ) : (∃ α β γ : ℝ, α ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ β ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ γ ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) ∧ (∀ r, let K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddInverse.positive_triangle_channel_iff": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddInverse",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddInverse.positive_triangle_channel_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3b24470654a1a65c62fa62938371114f67bdc64f3a173f207d0960689875f8f2",
+      "line": 155,
+      "signature": "theorem positive_triangle_channel_iff {r : ℕ} {m : PairData r} {i j k : Fin (2 * r + 1)} (h : Triangle m i j k) (τ κ : ℝ) : PairChannel m τ κ ↔ let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddInverse.sparse_channel_iff": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddInverse",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddInverse.sparse_channel_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3b24470654a1a65c62fa62938371114f67bdc64f3a173f207d0960689875f8f2",
+      "line": 362,
+      "signature": "theorem sparse_channel_iff {r : ℕ} {m : PairData r} {i j : Fin (2 * r + 1)} {a : ℝ} (hm : Sparse m i j a) (τ κ : ℝ) : PairChannel m τ κ ↔ SparseChannel r a τ κ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddInverse.syndrome_channel_iff": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddInverse",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddInverse.syndrome_channel_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3b24470654a1a65c62fa62938371114f67bdc64f3a173f207d0960689875f8f2",
+      "line": 469,
+      "signature": "theorem syndrome_channel_iff {r : ℕ} (hr : 1 ≤ r) (μ : Syndrome r → ℝ) (τ κ : ℝ) : (∃ θ, Angles θ ∧ μ = syndromeLaw (fun j => Real.cos (θ j)) ∧ ∀ ρ, decodedRound θ ρ = normalChannel τ κ ρ) ↔ CharacterIdentities μ ∧ ChannelCases (pairMoment μ) τ κ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddInverse.uniform_channel_iff": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddInverse",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddInverse.uniform_channel_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3b24470654a1a65c62fa62938371114f67bdc64f3a173f207d0960689875f8f2",
+      "line": 484,
+      "signature": "theorem uniform_channel_iff {r : ℕ} (hr : 1 ≤ r) (τ κ : ℝ) : (∃ θ, Angles θ ∧ (fun _ : Syndrome r => (2 : ℝ)⁻¹ ^ (2 * r)) = syndromeLaw (fun j => Real.cos (θ j)) ∧ ∀ ρ, decodedRound θ ρ = normalChannel τ κ ρ) ↔ SparseChannel r 0 τ κ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddRound.decoded_round_normal": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddRound",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddRound.decoded_round_normal",
+      "kind": "theorem",
+      "statement_id": "sha256:1ecb2cb6a881c6f84c153a72598a2a5ee8f105fb63a00d1bcd93e466d9b69834",
+      "line": 348,
+      "signature": "theorem decoded_round_normal {r : ℕ} (θ : Fin (2 * r + 1) → ℝ) : (∀ E : Representative r, (branch θ E)ᴴ * branch θ E = (syndromeWeight θ E : ℂ) • 1) ∧ ∀ ρ, decodedRound θ ρ = normalChannel (majority (fun j => Real.cos (θ j))) (-(tie r / 2) * ∏ j, Real.sin (θ j)) ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddSyndromeLaw.pair_moment_path": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddSyndromeLaw",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddSyndromeLaw.pair_moment_path",
+      "kind": "theorem",
+      "statement_id": "sha256:99c9985b705be335db337a05a348fed3f562798025d6fea259cf6de9c94d822a",
+      "line": 431,
+      "signature": "theorem pair_moment_path {r : ℕ} (μ : Syndrome r → ℝ) {i j : Fin (2 * r + 1)} (hij : i ≠ j) : pairMoment μ i j = ∑ s, μ s * pathSign s i j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/OddSyndromeLaw.perturbed_law_counterexample": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/OddSyndromeLaw",
+      "name": "D5.S3.Quantum.Recovery.Repetition.OddSyndromeLaw.perturbed_law_counterexample",
+      "kind": "theorem",
+      "statement_id": "sha256:99c9985b705be335db337a05a348fed3f562798025d6fea259cf6de9c94d822a",
+      "line": 500,
+      "signature": "theorem perturbed_law_counterexample (r : ℕ) (hr : 2 ≤ r) : (∀ s, 0 < perturbedLaw r s) ∧ (∑ s, perturbedLaw r s) = 1 ∧ (∀ i j, i ≠ j → pairMoment (perturbedLaw r) i j = 0) ∧ ¬ CharacterIdentities (perturbedLaw r)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
