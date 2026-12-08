@@ -341,6 +341,92 @@ The actual source $H_0$ and its entrywise modulus satisfy both bounds. The origi
 
 This controls the complete eleven-sector FIRST-square principal blocks at these two sites, not other sites, cross-site blocks or the full $5632$-dimensional matrix. It gives no operator-norm upper bound, supplies no missing fourth-power receipt entries and changes neither the complete Gamma/tail budget nor the continuous $17/2$ target. This source-specific magnitude certificate answers a different question from the universal classification of all supported sources below.
 
+## Which fourth-power block does one source's square block control? {#sec-ou-appb-cm-power-compression}
+
+The FIRST-square endpoint reserve does transfer to the same source's exact fourth power, as a bound on its Hermitian Gram block. The following complete manual derivation (`ARGUED`, without Lean verification) also shows that even fixing the entire positive definite FIRST-square block leaves arbitrarily negative directions in the fourth-power entrywise modulus.
+
+**Keep one source and its normalization.** For a finite complex Hermitian matrix $Q$, split the coordinates into the selected set $S$ and its complement:
+
+$$
+Q^2=\begin{pmatrix}B&X\\X^*&C\end{pmatrix},\qquad
+K=(Q^4)_{SS}=B^2+XX^*\succeq B^2.
+$$
+
+Here $v^*Bv=\|Q(v,0)\|^2\ge0$. Block multiplication gives the identity without an inverse, including singular $B$ and an empty complement. For the original integer source retain
+
+$$
+\begin{aligned}
+H_2&=2Q_{\rm int}^2/D_0^2,&H_4&=2Q_{\rm int}^4/D_0^4,\\
+B_2&=(H_2)_{SS},&Y&=(H_2)_{S,S^c},&K_4&=(H_4)_{SS}.
+\end{aligned}
+$$
+
+Since $H_2^2=2H_4$, we have $K_4=(B_2^2+YY^*)/2$. If $\gamma\ge0$ and $B_2\succeq\gamma I$, unitary diagonalization of $B_2$ and squaring each eigenvalue give $K_4\succeq\gamma^2I/2$; a strict premise gives a strict conclusion. This does not use monotonicity of squaring for arbitrary ordered matrices. Thus the preceding section's same $32$ eleven-coordinate endpoint blocks give
+
+$$
+\begin{aligned}
+B_2\succ(27/2)I&\ \Longrightarrow\ K_4\succ(729/8)I,\\
+B_2\succ(683/50)I&\ \Longrightarrow\ K_4\succ(466489/5000)I.
+\end{aligned}
+$$
+
+This concerns exact powers of the same unrounded $Q_{\rm int}$. A supplier rounding between powers needs its own analysis; this identity does not fill its missing entries.
+
+**Which fourth-power blocks can a fixed FIRST-square block realize?** Fix an $n\ge1$ dimensional $B\succeq0$ and a Hermitian matrix $K$. A Hermitian source $Q$ of order $2n$ with $(Q^2)_{SS}=B$ and $(Q^4)_{SS}=K$ exists if and only if
+
+$$
+E:=K-B^2\succeq0,\qquad \ker B\subseteq\ker E.
+$$
+
+For necessity, $E=XX^*\succeq0$. If $Bv=0$, the norm identity above forces $Q(v,0)=0$, hence $Q^2(v,0)=0$, so $X^*v=0$ and $Ev=0$. For sufficiency, take the positive semidefinite square root $R=B^{1/2}$. Let $R^\dagger$ invert $R$ on $(\ker B)^\perp$ and vanish on its kernel, and let $\Pi$ project onto that orthogonal complement. Finite-dimensional unitary diagonalization constructs these operators, with $RR^\dagger=R^\dagger R=\Pi$. Since $E$ is Hermitian and annihilates $\ker B$, its range lies in $(\ker B)^\perp$, giving $\Pi E\Pi=E$. Therefore
+
+$$
+T=(R^\dagger E R^\dagger)^{1/2},\qquad
+Q=\begin{pmatrix}0&R\\R&T\end{pmatrix},\qquad
+(Q^4)_{SS}=B^2+RT^2R=B^2+E.
+$$
+
+The inequality $R^\dagger E R^\dagger\succeq0$ ensures that the square root exists; the same block multiplication gives $(Q^2)_{SS}=R^2=B$. No commutation of $B,E$ is required. For $B\succ0$, the attainable set is exactly all $K\succeq B^2$; for $B=0$, only $K=0$ is possible. For example, $B=\operatorname{diag}(0,1)$ and $E=\operatorname{diag}(1,0)$ satisfy positivity but fail the kernel condition. In physical variables the equivalent conditions are $E_{\rm phys}:=K_4-B_2^2/2\succeq0$ and $\ker B_2\subseteq\ker E_{\rm phys}$: apply the result to $Q_{\rm int}/D_0$ with $B=B_2/2,K=K_4/2$. This is an existence result for arbitrary Hermitian completions, without an integer or native CM realization guarantee.
+
+**Why does the entrywise modulus still have no lower bound?** Use a four-cycle with one negative edge:
+
+$$
+\begin{aligned}
+A&=\begin{pmatrix}0&1&0&-1\\1&0&1&0\\0&1&0&1\\-1&0&1&0\end{pmatrix},&V&=I_4+A,\\
+A^2&=2I_4,&V^2&=3I_4+2A\succ0.
+\end{aligned}
+$$
+
+The last positivity follows from the eigenvalues $3\pm2\sqrt2>0$. Fix any $n\ge4$ dimensional $B\succ0$, let $J$ embed four coordinates, and set $K_t=B^2+t^2JV^2J^*$ for $t\ge0$. The characterization above realizes every $K_t$ by a Hermitian source whose FIRST-square block is exactly $B$. Extend $u=(1,-1,1,-1)^T$ by zero to all coordinates, and let $C_B$ be the sum of all $|(B^2)_{ij}|$ on these four embedded coordinates. Then
+
+$$
+u^*|K_t|u\le C_B-4t^2,\qquad
+\frac{u^*|K_t|u}{\|u\|^2}\le C_B/4-t^2\longrightarrow-\infty.
+$$
+
+For the proof, compare edges directly. The four diagonal contributions are those of $B^2$ plus $12t^2$. Each of the four cycle edges contributes at most $-4t^2+2|(B^2)_{ij}|$, since $u_i u_j=-1$. Each of the two chords contributes at most twice its absolute entry. Summing gives the bound. This also applies to abstract completions of each fixed exact positive native endpoint block, without reproducing the remaining native source data.
+
+A fully explicit common integer source is also available. Group coordinates as selected four, selected seven and unselected four, and for an integer $t\ge0$ take
+
+$$
+Q_{0,t}=\begin{pmatrix}0_4&0&I_4\\0&I_7&0\\I_4&0&tV\end{pmatrix},\qquad
+Q_{{\rm int},t}=3D_0Q_{0,t}.
+$$
+
+This is a real symmetric integer matrix of order $15$. Its null-vector equations successively force the last four, middle seven and first four coordinates to vanish, so it is invertible. Direct multiplication gives $(Q_{0,t}^2)_{SS}=I_{11}$ and $(Q_{0,t}^4)_{SS}=(I_4+t^2V^2)\oplus I_7$, hence
+
+$$
+\begin{aligned}
+B_2&=18I_{11},\\
+K_4&=162\bigl(\bigl[(1+3t^2)I_4+2t^2A\bigr]\oplus I_7\bigr),\\
+|K_4|(u,0)&=162(1-t^2)(u,0).
+\end{aligned}
+$$
+
+The FIRST-square block is fixed and exceeds both native reserve thresholds. The exact fourth-power block remains positive definite, while its entrywise modulus is singular at $t=1$ and indefinite for every integer $t\ge2$, with an unbounded negative eigenvalue. After removing the factor $162$, the four-coordinate source and modulus determinants are $(1+6t^2+t^4)^2$ and $(1-t^2)(1+7t^2)(1+3t^2)^2$, respectively. Every proper principal block leaves paths after deleting vertices, so vertex signs remove its phases and its determinant still equals that of the positive definite source.
+
+These synthetic sources do not satisfy native CM fixed-diagonal, complete-action or tail conditions. The conclusion distinguishes exact Gram lower bounds from modulus/chord-envelope certificates. It changes no missing fourth-power supplier entry, norm upper bound, cross-site or full $5632$ dimensional control, Gamma/tail budget or continuous $17/2$ target. The support classification below further identifies when the graph itself can prevent such modulus loss.
+
 ## The exact parity boundary of the support graph {#sec-ou-appb-cm-support-parity}
 
 The network test uses particular magnitudes. What universal guarantee can the support graph alone provide? Odd and even cycles enter the determinant with opposite signs, so unbalanced cycles need not all cause the same obstruction. The following complete manual derivation (`ARGUED`, without Lean verification) makes no priority claim.
