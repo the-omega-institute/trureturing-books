@@ -949,3 +949,18 @@ $$
 has leading coefficient $L=\binom{2m+2n}{n}$. Integration by parts $n$ times against lower-degree polynomials gives orthogonality for weight $x^{2m}$. The bracket has zeros of order at least $n$ at both endpoints, so the boundary terms vanish. Integrating against $Q_n$ itself gives $\int_0^1 x^{2m}Q_n(x)^2\,dx=L\int_0^1 x^{2m+n}(1-x)^n\,dx=1/(2m+2n+1)$. Therefore the monic minimizer is $Q_n/L$ and $J_m=1/(\sqrt{4m-1}\binom{4m-2}{m-1})$.
 
 For any polynomial $R$ of degree at most $N$ on $[0,1]$, Markov's inequality gives $\|R'\|_\infty\le2N^2\|R\|_\infty$. Within distance $1/(4N^2)$ of a maximizer of $|R|$, its absolute value is at least half the maximum. The neighborhood inside $[0,1]$ has length at least $1/(4N^2)$, even at an endpoint. Thus $\|R\|_\infty\le4N\|R\|_2$. Applying this to $R=x^mQ_n/L$ and using $\|R\|_2\le\|R\|_\infty$ gives $J_m\le M_m\le4NJ_m$. Stirling's formula gives $M_m^{1/N}\to\sqrt{27}/16$. Together with $2^{2m/N}\to2$, this yields the stated limit for $K_m$.
+
+#### Sharp testing separation with bounded errors {#ou-native-paired-reciprocity-testing}
+
+Fix $m\ge2$, the same Cayley range, and an error probability budget $0\le\beta<1/2$. Test sign symmetry against $d_{\rm rec}(\tau)\ge\delta$ using at most $m$ paired readings. At amplitude $\sqrt v$ the answer is $F_\tau(\sqrt v)+e(v)$, where $e$ is any function bounded by $\eta$ and chosen independently of the test's random coins. Let $\delta_\star(\eta,\beta)$ be the infimum of the positive separations admitting a test with each error probability at most $\beta$ uniformly. For deterministic or randomized adaptive queries, the sharp limit is
+
+$$
+\lim_{\eta\downarrow0}\eta^{-1/(2m-1)}\delta_\star(\eta,\beta)
+=2^{1/(2m-1)}K_m.
+$$
+
+For the upper bound, use the $m$ optimal fixed alternating amplitudes and accept sign symmetry if each received reading has magnitude at most $\eta$. The paired readout is zero on sign-symmetric lists, so all null answers pass. An accepted candidate satisfies $|F_\tau(\sqrt{v_i})|\le2\eta$ at each fixed amplitude by the triangle inequality. All separations strictly larger than the radius of this feasible set admit a zero-error test. The fixed-design radius at budget $2\eta$ has the stated leading coefficient.
+
+For the lower bound, use the uniform all-zero-transcript construction at budget $2\eta$. For every $\varepsilon>0$ and sufficiently small $\eta$, it gives one $\tau^\eta$ with $|F_{\tau^\eta}(\sqrt v)|\le2\eta$ simultaneously for all $v$, and $d_{\rm rec}(\tau^\eta)\ge(K_m-\varepsilon)(2\eta)^{1/(2m-1)}$. Take any null list and give it the fixed error function $F_{\tau^\eta}(\sqrt v)/2$. Give the alternative the opposite error function. Both budgets are valid and yield identical responses at every permitted amplitude. For each random seed the query sequence and decision agree, including repeated queries and early stopping. The two error probabilities sum to one, so both cannot be at most $\beta$. This proves the matching lower limit.
+
+The midpoint construction uses prechosen error functions. The upper bound only needs the magnitude bound per reading. The same limit therefore holds if an error is allowed to depend on the previous queries and answers.
