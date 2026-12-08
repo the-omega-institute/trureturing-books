@@ -4,7 +4,7 @@
 
 幂矩之外，[Cauchy 采集专题](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-resolvent-acquisition)比较完整迹 resolvent 与带标签的图读数：总质量作为常数特征行接入 Pick 矩阵，但只有完整计数源才能把满秩读成单重性。[最优固定组](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-optimal-fixed-probes)利用完整单位计数与已知紧支撑，由 $\lceil M/2\rceil$ 个精心设计的复读数恢复计数多项式；每个更小的预定组都存在单重／重根歧义。另一个[坏组构造](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-counting-probe-ambiguity)说明较多探针也不保证每个组都好。[聚簇精度证明](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-clustered-resolvent-precision)给出固定高度下匹配的最坏情形 $\Delta^M$ 阶，连接牛顿幂矩反例与 resolvent 读数。完整手工证明、显式分离裕量与真实碰撞源将精确探针数、直接秩证书和带噪单重性区分开来。
 
-相对固定高度，[近实轴标量证书](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-near-real-scalar-certificate)利用正峰与完整发生次数上界，直接证明每个不交窗口恰有一次出现；它不要求预先取得简单参考谱。完整手工论证同时给出单位峰高尺度的容限、真实重根对照与名义探针位置误差，明确缩小高度所增加的采集要求。 [预定上峰网格](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-count-free-grid)进一步在局部认证中去掉计数与源中心输入；另加完整源间距承诺，才能保证每份报告都通过。其完整证明给出匹配的非自适应查询阶及无计数位置登记界，并区分正外部项与带符号误差。
+相对固定高度，[近实轴标量证书](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-near-real-scalar-certificate)利用正峰与完整发生次数上界，直接证明每个不交窗口恰有一次出现；它不要求预先取得简单参考谱。完整手工论证同时给出单位峰高尺度的容限、真实重根对照与名义探针位置误差，明确缩小高度所增加的采集要求。 [预定上峰网格](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-count-free-grid)进一步在局部认证中去掉计数与源中心输入；另加完整源间距承诺，才能保证每份报告都通过。其完整证明给出匹配的非自适应查询阶及无计数位置登记界，并区分正外部项与带符号误差。 [自适应二分证明](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-adaptive-scalar-certificate)随后只细分未通过窗口，以逐层峰值计费取得更少查询；它严格区分无计数／间距输入的半判定与设计深度下的有限承诺判别，保留定位及完整尾项要求。
 
 ## C.1 保留非线性项的 Newton 误差传播 {#sec-om-appc-newton-errors}
 
