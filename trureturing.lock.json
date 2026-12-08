@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8eccbe42ea5130444858709b57d9e3f5e08823c5",
-  "pinned_at": "2026-12-08T00:43:25Z",
+  "commit": "22c0ada93c42106cb4189947710ad6f1ac207327",
+  "pinned_at": "2026-12-08T01:23:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18537,7 +18537,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.all_raw_joint_rank",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 360,
       "signature": "theorem all_raw_joint_rank : ((incidence rawSignature).map (Int.castRingHom ℝ)).rank = 66",
       "axioms": [
@@ -18550,7 +18550,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.any_two_raw_joint_rank_upper",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 709,
       "signature": "theorem any_two_raw_joint_rank_upper (p q : Port) (h : p < q) : ((incidence (pairLabel p q)).map (Int.castRingHom ℝ)).rank ≤ 53",
       "axioms": [
@@ -18563,7 +18563,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.best_raw_pair_rank_lower",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 512,
       "signature": "theorem best_raw_pair_rank_lower : 53 ≤ ((incidence (pairSignature 0 3)).map (Int.castRingHom ℝ)).rank",
       "axioms": [
@@ -18576,7 +18576,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.cyclic_joint_rank",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 905,
       "signature": "theorem cyclic_joint_rank : Module.finrank ℝ (Submodule.span ℝ (Set.range (fun (x : Perturbation) (i : Cell) => ∑ g : Fin 64, ∑ h : Fin 4, (if cyclicSignature (cellIndex (g, h)) = cyclicSignature i then (1 : ℝ) else 0) * cellChange x g h))) = 66",
       "axioms": [
@@ -18589,7 +18589,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.cyclic_separate_rank",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 940,
       "signature": "theorem cyclic_separate_rank : ((separateIncidence true).map (Int.castRingHom ℝ)).rank = 27",
       "axioms": [
@@ -18602,7 +18602,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.masked_contrast_witness",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 846,
       "signature": "theorem masked_contrast_witness : (∀ i : Cell, dotProduct witnessedDirection (((incidence maskedSignature).map (Int.castRingHom ℝ)).row i) = 0) ∧ dotProduct witnessedDirection (fun j => (contrastCoefficient j : ℝ)) = (16/5 : ℝ)",
       "axioms": [
@@ -18615,7 +18615,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.masked_joint_rank",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 944,
       "signature": "theorem masked_joint_rank : ((incidence maskedSignature).map (Int.castRingHom ℝ)).rank = 65",
       "axioms": [
@@ -18628,7 +18628,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/CyclicViews",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.CyclicViews.restored_joint_rank",
       "kind": "theorem",
-      "statement_id": "sha256:d49603289abc2f1567aaf2a2271f3c96eea7d03277923fd1d9c9aa6e776b0c91",
+      "statement_id": "sha256:b94410f0c7d4e5f67df42e6ed717a198977f1a6303afcf1c1ec397a05ad6ed71",
       "line": 859,
       "signature": "theorem restored_joint_rank : (Matrix.fromRows ((incidence maskedSignature).map (Int.castRingHom ℝ)) (fun (_ : Unit) j => (contrastCoefficient j : ℝ))).rank = 66",
       "axioms": [
@@ -18680,8 +18680,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.label_invisible_dimension",
       "kind": "theorem",
-      "statement_id": "sha256:010ffc1f54a979fefb1eefca2cea95b5e2afe8a26ac94f8967fe49872735e431",
-      "line": 231,
+      "statement_id": "sha256:7ec879e567173c7320d1046b41549cce5192ac4931e9cabf8005076879741b02",
+      "line": 232,
       "signature": "theorem label_invisible_dimension : Module.finrank ℝ (LinearMap.ker observables) = 180",
       "axioms": [
         "Classical.choice",
@@ -18693,8 +18693,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/Observability",
       "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.Observability.masked_invisible_dimension",
       "kind": "theorem",
-      "statement_id": "sha256:010ffc1f54a979fefb1eefca2cea95b5e2afe8a26ac94f8967fe49872735e431",
-      "line": 291,
+      "statement_id": "sha256:7ec879e567173c7320d1046b41549cce5192ac4931e9cabf8005076879741b02",
+      "line": 292,
       "signature": "theorem masked_invisible_dimension : Module.finrank ℝ (LinearMap.ker maskedObservables) = 187",
       "axioms": [
         "Classical.choice",
@@ -29400,13 +29400,53 @@
       "line": 75,
       "signature": "theorem result : ¬ claim"
     },
+    "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth.depth_le_iff_runCap": {
+      "module": "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth",
+      "name": "D5.S3.Quantum.Dynamics.OpenIntegrableCircuitMinDepth.depth_le_iff_runCap",
+      "kind": "theorem",
+      "statement_id": "sha256:bb6d3e9323dfe068b3478fe97b02f0480a91d62a83fb265cdcc67f9dcbba684e",
+      "line": 542,
+      "signature": "theorem depth_le_iff_runCap (N : ℕ) (S : Finset ℕ) (L : ℕ) : depth N (circuit N S) ≤ L ↔ RunCap N S L"
+    },
+    "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth.minDepth_all": {
+      "module": "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth",
+      "name": "D5.S3.Quantum.Dynamics.OpenIntegrableCircuitMinDepth.minDepth_all",
+      "kind": "theorem",
+      "statement_id": "sha256:bb6d3e9323dfe068b3478fe97b02f0480a91d62a83fb265cdcc67f9dcbba684e",
+      "line": 617,
+      "signature": "theorem minDepth_all (N κ : ℕ) (hκ : κ ≤ N) : minDepth N κ = N / (min κ (N - κ) + 1) + 1"
+    },
+    "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth.optimizer_eq_of_dvd": {
+      "module": "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth",
+      "name": "D5.S3.Quantum.Dynamics.OpenIntegrableCircuitMinDepth.optimizer_eq_of_dvd",
+      "kind": "theorem",
+      "statement_id": "sha256:bb6d3e9323dfe068b3478fe97b02f0480a91d62a83fb265cdcc67f9dcbba684e",
+      "line": 939,
+      "signature": "theorem optimizer_eq_of_dvd (N κ : ℕ) (hκ : κ ≤ N) (S : Finset ℕ) (hS : OptimalPlacement N κ S) (hd : min κ (N-κ)+1 ∣ N+1) : S = if κ ≤ N-κ then (Finset.Icc 1 N).filter (fun j => (N/(κ+1)+1) ∣ j) else Finset.Icc 1 N \\ (Finset.Icc 1 N).filter (fun j => (N/(N-κ+1)+1) ∣ j)"
+    },
     "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth.result": {
       "module": "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth",
       "name": "D5.S3.Quantum.Dynamics.OpenIntegrableCircuitMinDepth.result",
       "kind": "theorem",
-      "statement_id": "sha256:506538fadb7e769355523dcb17dd81c61ac7568f3887d3da683617ce1b58d8f1",
-      "line": 57,
+      "statement_id": "sha256:bb6d3e9323dfe068b3478fe97b02f0480a91d62a83fb265cdcc67f9dcbba684e",
+      "line": 324,
       "signature": "theorem result (N κ : ℕ) (hκ : 1 ≤ κ) (hN : 2 * κ ≤ N) : minDepth N κ = N / (κ + 1) + 1"
+    },
+    "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth.runsIn_iff_runCap": {
+      "module": "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth",
+      "name": "D5.S3.Quantum.Dynamics.OpenIntegrableCircuitMinDepth.runsIn_iff_runCap",
+      "kind": "theorem",
+      "statement_id": "sha256:bb6d3e9323dfe068b3478fe97b02f0480a91d62a83fb265cdcc67f9dcbba684e",
+      "line": 528,
+      "signature": "theorem runsIn_iff_runCap (N : ℕ) (S : Finset ℕ) (L : ℕ) : RunsIn N (circuit N S) L ↔ RunCap N S L"
+    },
+    "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth.unique_optimizer_iff": {
+      "module": "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth",
+      "name": "D5.S3.Quantum.Dynamics.OpenIntegrableCircuitMinDepth.unique_optimizer_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:bb6d3e9323dfe068b3478fe97b02f0480a91d62a83fb265cdcc67f9dcbba684e",
+      "line": 898,
+      "signature": "theorem unique_optimizer_iff (N κ : ℕ) (hκ : κ ≤ N) : (∃! S, OptimalPlacement N κ S) ↔ min κ (N-κ)+1 ∣ N+1"
     },
     "D5/S3/Quantum/Dynamics/OrderedThreePulseTrace.ordered_three_pulse_real_trace_bound": {
       "module": "D5/S3/Quantum/Dynamics/OrderedThreePulseTrace",
