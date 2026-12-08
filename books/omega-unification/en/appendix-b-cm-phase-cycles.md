@@ -275,6 +275,72 @@ The certificate retains the exact rational minimum at $p=1231$, site $0$, sector
 
 The network test also rejects the four-row universal counterexample. The Gram matrix of rows $(1,0),(1,1),(0,1),(-1,1)$ has $\det H=0,\det|H|=-4$, but weights $(A,B,C_w,D,P,Q_c,R_c)=(0,0,0,0,0,1,0)$. Every admissible $\beta\ge1$ makes the middle diagonal entry of $K$ equal to $-\beta<0$. Hence this criterion asserts neither positivity preservation under entrywise modulus nor exact Gram structure for arbitrary rounded majorants. It and the [rounding corrections](appendix-b-cm-gram-consistency.md#sec-ou-appb-cm-four-coordinate-defects) test source phases and rounding losses separately, without changing any carrier bound or the continuous $17/2$ target.
 
+## Weighted envelope reserves for all eleven sectors {#sec-ou-appb-cm-weighted-endpoint-envelopes}
+
+After the four-coordinate phase tests, ask whether retaining all eleven sectors at an endpoint already gives a positive reserve independent of phase. The following complete manual derivation (`ARGUED`, without Lean verification) answers yes. It compares the entire magnitude envelope directly, without first deleting edges, choosing a safe support or paying two leakage loadings.
+
+First give a certificate that can be checked directly. Let $H$ be a complex Hermitian matrix on a finite nonempty index set, with diagonal $h_i\ge0$. Let $U$ be a real symmetric nonnegative matrix with zero diagonal and $|H_{ij}|\le U_{ij}$ for $i\ne j$. If positive real weights $w_i$ satisfy
+
+$$
+r_i=\sum_jU_{ij}\frac{w_j}{w_i},\qquad
+h_i-r_i>\gamma\quad\text{for every }i,
+$$
+
+then $H\succ\gamma I$ and $|H|\succ\gamma I$, where $|H|$ always denotes entrywise modulus. This holds for the fixed diagonal, every smaller magnitude and every Hermitian phase assignment, without assuming source positivity.
+
+**Edge squares give the complete proof.** For any complex vector $x$, put $y_i=|x_i|$. Pair each off-diagonal term with its conjugate and bound its real part below by its negative magnitude:
+
+$$
+\begin{aligned}
+x^*Hx&\ge\sum_i h_i y_i^2-2\sum_{i<j}U_{ij}y_iy_j\\
+&=\sum_i(h_i-r_i)y_i^2
++\sum_{i<j}\frac{U_{ij}}{w_iw_j}(w_jy_i-w_iy_j)^2.
+\end{aligned}
+$$
+
+For the second line, expand each edge square and collect the coefficients of $y_i^2$. The squares are nonnegative, and $x\ne0$ makes at least one $y_i>0$. The right side therefore strictly exceeds $\gamma\|x\|_2^2$. The matrix $|H|$ is also Hermitian and has the same diagonal and off-diagonal envelope, so the same argument applies.
+
+**Apply this to the original FIRST-square endpoints.** Use the preceding section's [original square receipt](https://github.com/the-omega-institute/trureturing-experiments/blob/055704a6daf5a078e281303fcc4a6f01a1e41718/experiments/cm-eleven-sector/p1217-1232/r307-square-certificates.json). For each $p=1217,\ldots,1232$, take only sample $0$ at site $0$ and sample $4$ at site $511$. These give $32$ complete $11\times11$ Hermitian principal blocks $Z$, each retaining all $55$ off-diagonal pairs. Keep the physical normalization
+
+$$
+D_0=2^{20},\qquad H_0=\frac{2Z}{D_0^2},\qquad
+h_i=\frac{2Z_{ii}}{D_0^2}.
+$$
+
+For $Z_{ij}=a+ib$ with $i\ne j$, put $q_{ij}=\lceil\sqrt{a^2+b^2}\rceil$. With $u=\max(|a|,|b|)$ and $v=\min(|a|,|b|)$, define the original chord upper bound by
+
+$$
+\chi(a,b)=\begin{cases}
+2u+\lceil2v/5\rceil,&12v\le5u,\\
+\lceil(7u+4v)/4\rceil,&12v>5u,\ 4v\le3u,\\
+\lceil(53u+46v)/35\rceil,&\text{otherwise}.
+\end{cases}
+$$
+
+Both envelopes have zero diagonal; off the diagonal, set $U^{\rm tight}_{ij}=2q_{ij}/D_0^2$ and $U^{\rm chord}_{ij}=\chi(a,b)/D_0^2$. Integer squares check $q_{ij}^2\ge a^2+b^2$ and $\chi(a,b)^2\ge4(a^2+b^2)$ on every edge, so both bound $|(H_0)_{ij}|$.
+
+The [versioned positive integer weights and verifier](https://github.com/the-omega-institute/trureturing-experiments/tree/d5727fc542bf062dd4d199344c214364506c8e6d/experiments/cm-eleven-sector/p1217-1232/weighted-endpoint-envelopes) retain one eleven-entry vector $w$ for each endpoint block. No common vector across all blocks is claimed. The row acceptance conditions are exactly
+
+$$
+\begin{aligned}
+50\left(2Z_{ii}w_i-\sum_{j\ne i}2q_{ij}w_j\right)&>683D_0^2w_i,\\
+2\left(2Z_{ii}w_i-\sum_{j\ne i}\chi(\Re Z_{ij},\Im Z_{ij})w_j\right)&>27D_0^2w_i.
+\end{aligned}
+$$
+
+All $32\cdot11\cdot2=704$ integer inequalities hold strictly. Thus, for each block's fixed original diagonal, every Hermitian matrix $H$ satisfying the respective envelope obeys
+
+$$
+\begin{aligned}
+|H_{ij}|\le U^{\rm tight}_{ij}\ (i\ne j)&\ \Longrightarrow\ H,|H|\succ(683/50)I,\\
+|H_{ij}|\le U^{\rm chord}_{ij}\ (i\ne j)&\ \Longrightarrow\ H,|H|\succ(27/2)I.
+\end{aligned}
+$$
+
+The actual source $H_0$ and its entrywise modulus satisfy both bounds. The original positive chord-envelope matrix with that same diagonal satisfies the second bound. Verification reads only the existing receipt and saved weights and uses exact integer arithmetic; it requires neither another native matrix computation nor a numerical eigensolver.
+
+This controls the complete eleven-sector FIRST-square principal blocks at these two sites, not other sites, cross-site blocks or the full $5632$-dimensional matrix. It gives no operator-norm upper bound, supplies no missing fourth-power receipt entries and changes neither the complete Gamma/tail budget nor the continuous $17/2$ target. This source-specific magnitude certificate answers a different question from the universal classification of all supported sources below.
+
 ## The exact parity boundary of the support graph {#sec-ou-appb-cm-support-parity}
 
 The network test uses particular magnitudes. What universal guarantee can the support graph alone provide? Odd and even cycles enter the determinant with opposite signs, so unbalanced cycles need not all cause the same obstruction. The following complete manual derivation (`ARGUED`, without Lean verification) makes no priority claim.

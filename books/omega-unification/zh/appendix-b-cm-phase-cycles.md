@@ -275,6 +275,72 @@ $$
 
 网络判据同样拒绝四行普适反例：行向量 $(1,0),(1,1),(0,1),(-1,1)$ 的 Gram 矩阵满足 $\det H=0,\det|H|=-4$，权重却为 $(A,B,C_w,D,P,Q_c,R_c)=(0,0,0,0,0,1,0)$。任意可用 $\beta\ge1$ 都使 $K$ 中间对角为 $-\beta<0$。因此本判据既不声称逐项模保半正定，也不把任意舍入上界当作精确 Gram 来源。它与[舍入修正](appendix-b-cm-gram-consistency.md#sec-ou-appb-cm-four-coordinate-defects)分别检验来源相位与取整损失，未改变任何载波界或连续 $17/2$ 目标。
 
+## 完整十一扇区的加权包络余量 {#sec-ou-appb-cm-weighted-endpoint-envelopes}
+
+四坐标相位检验之后，可以直接问：保留端点的全部十一个扇区，是否已有不依赖相位的正余量？以下完整手工推导（`ARGUED`，未经 Lean 验证）给出肯定答案。这里直接比较整个幅度包络，不需要先删边、选安全支撑或支付两次泄漏负载。
+
+先给出可复核的一般证书。令 $H$ 为有限非空指标集上的复 Hermitian 矩阵，对角为 $h_i\ge0$。令 $U$ 为对角为零的实对称非负矩阵，且 $|H_{ij}|\le U_{ij}$（$i\ne j$）。若正实权重 $w_i$ 满足
+
+$$
+r_i=\sum_jU_{ij}\frac{w_j}{w_i},\qquad
+h_i-r_i>\gamma\quad\text{对每个 }i,
+$$
+
+则 $H\succ\gamma I$ 且 $|H|\succ\gamma I$，其中 $|H|$ 始终表示逐项模。此结论同时覆盖固定对角、任意较小幅度与任意 Hermitian 相位，不要求事先知道来源半正定。
+
+**逐边平方给出完整证明。** 对任意复向量 $x$ 置 $y_i=|x_i|$。将非对角项与其共轭配对，并用实部不小于负模长，有
+
+$$
+\begin{aligned}
+x^*Hx&\ge\sum_i h_i y_i^2-2\sum_{i<j}U_{ij}y_iy_j\\
+&=\sum_i(h_i-r_i)y_i^2
++\sum_{i<j}\frac{U_{ij}}{w_iw_j}(w_jy_i-w_iy_j)^2.
+\end{aligned}
+$$
+
+第二行只需展开每条边的平方，并收集 $y_i^2$ 的系数。平方非负，而 $x\ne0$ 时至少一个 $y_i>0$，故右侧严格大于 $\gamma\|x\|_2^2$。矩阵 $|H|$ 也是 Hermitian，具有相同对角与同一非对角包络，重复同一论证即可。
+
+**应用于原始首次平方端点。** 沿用前节的[原始平方回执](https://github.com/the-omega-institute/trureturing-experiments/blob/055704a6daf5a078e281303fcc4a6f01a1e41718/experiments/cm-eleven-sector/p1217-1232/r307-square-certificates.json)。对每个 $p=1217,\ldots,1232$，只取格点 $0$ 的样本 $0$ 与格点 $511$ 的样本 $4$；这给出 $32$ 个完整的 $11\times11$ Hermitian 主块 $Z$，每块均保留全部 $55$ 对非对角元素。保持物理归一化
+
+$$
+D_0=2^{20},\qquad H_0=\frac{2Z}{D_0^2},\qquad
+h_i=\frac{2Z_{ii}}{D_0^2}.
+$$
+
+对 $Z_{ij}=a+ib$（$i\ne j$）置 $q_{ij}=\lceil\sqrt{a^2+b^2}\rceil$。以 $u=\max(|a|,|b|)$、$v=\min(|a|,|b|)$ 定义原始弦上界
+
+$$
+\chi(a,b)=\begin{cases}
+2u+\lceil2v/5\rceil,&12v\le5u,\\
+\lceil(7u+4v)/4\rceil,&12v>5u,\ 4v\le3u,\\
+\lceil(53u+46v)/35\rceil,&\text{其他情形}.
+\end{cases}
+$$
+
+两种包络的对角均为零，非对角分别取 $U^{\rm tight}_{ij}=2q_{ij}/D_0^2$、$U^{\rm chord}_{ij}=\chi(a,b)/D_0^2$。每条边均用整数平方核对 $q_{ij}^2\ge a^2+b^2$ 与 $\chi(a,b)^2\ge4(a^2+b^2)$，故两者都支配 $|(H_0)_{ij}|$。
+
+[固定版本的正整数权重与复算程序](https://github.com/the-omega-institute/trureturing-experiments/tree/d5727fc542bf062dd4d199344c214364506c8e6d/experiments/cm-eleven-sector/p1217-1232/weighted-endpoint-envelopes)为每个端点块保存一个十一项向量 $w$；不声称所有块共用同一向量。逐行核对的接受条件恰为
+
+$$
+\begin{aligned}
+50\left(2Z_{ii}w_i-\sum_{j\ne i}2q_{ij}w_j\right)&>683D_0^2w_i,\\
+2\left(2Z_{ii}w_i-\sum_{j\ne i}\chi(\Re Z_{ij},\Im Z_{ij})w_j\right)&>27D_0^2w_i.
+\end{aligned}
+$$
+
+全部 $32\cdot11\cdot2=704$ 条整数不等式严格成立。因此，对每块固定的原始对角，任意满足相应包络的 Hermitian 矩阵 $H$ 都有
+
+$$
+\begin{aligned}
+|H_{ij}|\le U^{\rm tight}_{ij}\ (i\ne j)&\ \Longrightarrow\ H,|H|\succ(683/50)I,\\
+|H_{ij}|\le U^{\rm chord}_{ij}\ (i\ne j)&\ \Longrightarrow\ H,|H|\succ(27/2)I.
+\end{aligned}
+$$
+
+实际来源 $H_0$ 及其逐项模满足两条界；具有同一对角的原始非负弦包络矩阵满足第二条界。复算只读取既有回执与保存的权重，以精确整数运算检验，不需要重做原生矩阵计算或调用数值特征值算法。
+
+这控制的是首次平方在这两个格点的完整十一扇区主块，不是其他格点、跨格点块或完整 $5632$ 维矩阵。它不给出算子范数上界，不补出第四次幂回执中缺失的供应条目，也不改变完整 Gamma／尾部预算或连续 $17/2$ 目标。这个来源特定的幅度证书与下面对全部受支撑来源的普适分类回答不同的问题。
+
 ## 支撑图的精确奇偶边界 {#sec-ou-appb-cm-support-parity}
 
 网络判据利用具体大小；支撑图本身还能给出怎样的普适保证？奇环与偶环的行列式项符号相反，因而不能把所有未平衡的环都视为同一种障碍。下面给出完整手工推导（`ARGUED`，没有 Lean 验证），不作首创性主张。
