@@ -424,6 +424,82 @@ The algorithm does not need $g$ as input. When $\delta\le h$, one has $\|L\|\le\
 
 Compute $B^*B$ once, then form $L^TL$ and perform both eliminations at each stage. After the initial $\ell$ bisections, each new stage needs only one further cap bisection. Through $k_*$ the dense arithmetic count is $O((k_*+\ell+1)(mn^2+n^3))$, plus $O(mn(k_*+1))$ integer-square-root calls. These are operation counts, not measured times. Reduced rational or fraction-free arithmetic also has polynomial bit cost in the input encoding and $k_*+\ell$: clearing at most $n^2$ denominators adds at most their total bit length, and each Schur entry is a bordered minor divided by a principal determinant. The same Leibniz bounds control both integers and the output witness; the Hermitian elimination uses the corresponding Gaussian-integer minors. Integer gcd and square root have polynomial bit cost. This does not bound an unreduced expression tree, the margin precision by source length alone, or native-source acquisition. The integer height bound replaces a search for an unknown maximizing vector; it does not remove the cap-format obstruction below.
 
+**Decide equality as well: an input-derived separation precision.** The successive strict certificates above do not themselves decide equality. For a complete Gaussian-rational source, an algebraic-integer conjugate bound supplies sufficient precision; two rational norm intervals then decide $\delta<h$, $\delta=h$ or $\delta>h$. This remains a complete manual argument (`ARGUED`), without Lean verification.
+
+Choose a positive integer $d$ clearing all real and imaginary entry denominators of $B$ and the denominator of the target $h$. Define
+
+$$
+\begin{aligned}
+C&=dB,&H&=dh\in\mathbb Z_{\ge0},&A&=|C|,\\
+s&=\min(m,n),&N&=mn,&
+R&=\max\left(1,\sum_{ij}(|\Re C_{ij}|+|\Im C_{ij}|)\right),\\
+T&=2R+H,&D&=4s^2\,2^r,&\mathrm{sep}&=T^{-(D-1)}.
+\end{aligned}
+$$
+
+Here $r$ counts the distinct nonzero nonsquare integers among $q_{ij}=|C_{ij}|^2$. Integer square root and deduplication compute $r$, without prime factorization or an assumption that the radicals have independent square classes. Then
+
+$$
+\delta\ne h\quad\Longrightarrow\quad
+ |\delta-h|\ge\mathrm{sep}/d.
+$$
+
+To prove this, put $K=\mathbb Q(\sqrt{q_{ij}}:q_{ij}\text{ nonsquare})$. Then $[K:\mathbb Q]\le2^r$, and every embedding sends each entry of $A$ to a signed original magnitude, so $K$ is totally real. The entries of $A$ are algebraic integers. The characteristic polynomial of the smaller Gram, $A^TA$ or $AA^T$, is monic of degree $s$, with coefficients in the ring of integers of $K$. Substituting $X^2$ gives a monic degree-$2s$ polynomial with root $\sigma_C:=\|A\|$, so $\sigma_C$ is an algebraic integer and $[K(\sigma_C):K]\le2s$. The smaller Hermitian Gram of $C$ has Gaussian-integer characteristic coefficients. Conjugation sends this matrix to its transpose, preserving the characteristic polynomial, so the coefficients are also real and hence lie in $\mathbb Z$. Substitution of $X^2$ likewise gives a monic integer degree-$2s$ polynomial with root $\nu_C:=\|C\|$. Transitivity of integrality and the tower-degree formula give
+
+$$
+E=K(\sigma_C,\nu_C),\qquad [E:\mathbb Q]\le D,
+\qquad \alpha=\sigma_C-\nu_C-H=d(\delta-h)
+$$
+
+with $\alpha$ an algebraic integer. For any embedding $\tau:E\to\mathbb C$, the number $\tau(\sigma_C)^2$ is an eigenvalue of the real Gram of $\tau(A)$. Since $\|\tau(A)\|_F=\|A\|_F\le R$, we get $|\tau(\sigma_C)|\le R$. This requires neither preservation of entrywise nonnegativity nor a map from the largest singular value to the largest singular value. All roots of the integer polynomial used for $\nu_C$ are signed singular values of $C$, so $|\tau(\nu_C)|\le R$ too. Thus $|\tau(\alpha)|\le T$. If $\alpha\ne0$, its field norm is a nonzero rational integer. Isolating the factor at the original real embedding gives
+
+$$
+1\le|\operatorname{Norm}_{E/\mathbb Q}(\alpha)|
+ \le|\alpha|T^{[E:\mathbb Q]-1}
+ \le|\alpha|T^{D-1}.
+$$
+
+This proves the separation bound, including zero matrices, repeated singular values and singular Grams. Embeddings are counted with their actual multiplicities; no normal-extension assumption is needed.
+
+Now acquire a deciding interval using rational arithmetic throughout. Take
+
+$$
+k=\left\lceil\log_2(2(N+2))\right\rceil
+ +(D-1)\left\lceil\log_2T\right\rceil,
+\qquad \varepsilon=2^{-k}\le\frac{\mathrm{sep}}{2(N+2)}.
+$$
+
+For an integer $u\ge2$, $\lceil\log_2u\rceil$ is the binary bit length of $u-1$, so this is not a floating-point stopping rule. Take the complete nonnegative rational lower matrix $L_{ij}=\varepsilon\lfloor|C_{ij}|/\varepsilon\rfloor$, checking its entry bounds by integer square root; here $L$ applies to the scaled source $C$. With $\lambda=\|L\|$, entrywise norm domination and the Frobenius bound give
+
+$$
+\lambda\le\sigma_C\le\lambda+N\varepsilon.
+$$
+
+Run the preceding strict positive-definite Gram bisection separately on $C$ and $L$, starting at $0$ and a power of two greater than $R$, until the width is $\varepsilon$. A zero or negative pivot rejects the midpoint as an upper endpoint. The resulting rational caps satisfy
+
+$$
+\nu_C<c_C\le\nu_C+\varepsilon,\qquad
+\lambda<c_L\le\lambda+\varepsilon.
+$$
+
+Consequently
+
+$$
+\begin{aligned}
+a&=c_L-c_C-H-\varepsilon\le\alpha,\\
+\alpha&\le b=c_L-c_C-H+(N+1)\varepsilon,\\
+b-a&=(N+2)\varepsilon\le\mathrm{sep}/2.
+\end{aligned}
+$$
+
+If $a>0$, return $\delta>h$; if $b<0$, return $\delta<h$. Otherwise $a\le0\le b$, so $|\alpha|\le\mathrm{sep}/2<\mathrm{sep}$; separation forces $\alpha=0$, and the answer is $\delta=h$. Equality follows from the proved separation precision, not merely from an interval containing zero.
+
+The above-target outcome still supplies the original positive certificate. In that case $\alpha\ge\mathrm{sep}$, hence $\lambda-(c_C+H)\ge\alpha-(N+1)\varepsilon>\mathrm{sep}/2$. Symmetric elimination of $(c_C+H)^2I-L^TL$ supplies a nonnegative integer direction. Divide $c_C,L$ by $d$ and the complete upper factor's diagonal entries by $d^2$ to obtain a certificate for $B,h$. The scaled entries need not remain on the original dyadic grid, so this does not alter the sharp bounds for the specified grid format below. Equality and below-target outcomes use the separator and the full interval; the earlier strict positive checker cannot be relabeled an equality checker.
+
+For example, $B=\begin{pmatrix}3&4\\4&-3\end{pmatrix}$ has $B^*B=25I$, while $|B|$ has eigenvalues $7,-1$, so $\delta=2$. At $h=2$, the formulas give $d=1$, $R=14$, $T=30$, $r=0$, $D=16$, $k=79$; the deciding interval proves equality by separation. A coarse positive semidefinite comparison is insufficient: for the same source take $h=3/2$, $L=|B|$ and the valid cap $c=6$. Then $(c+h)^2I-L^TL=\begin{pmatrix}125/4&-24\\-24&125/4\end{pmatrix}\succ0$, although the actual loss still has $\delta>h$. The denominator factor is essential too: divide this source by $d$ and take $h=0$, $d=4\cdot28^{15}$. The scaled integral matrix still gives $R=14$, $T=28$, $D=16$, but $\delta=2/d<28^{-15}$.
+
+All interval computations are rational and need not construct the number field used in the proof. Clearing denominators preserves a polynomial bit-length bound in the full input $(B,h)$, and $k=O(2^rs^2\log T+\log(N+2))$. The two complete Grams, $O(\log R+k)$ positive-definiteness tests and integer square roots have polynomial bit cost in the input length and $k$ under reduced or fraction-free exact arithmetic; the preceding minor bounds control determinant bit lengths. Thus at fixed $r$, including rational actual magnitudes with $r=0$, the trichotomy has polynomial bit cost in the full input. For general $r$ this gives only an exponential precision upper bound, with no claim of general polynomial complexity, an exponential lower bound or practical speed. Target denominators, every source coordinate and all-conjugate bounds remain essential. This decision still acquires neither native entries, continuous tails nor the upper loss reserve needed for positive definiteness.
+
 **Sharp precision for the dyadic cap format.** For integers $q\ge0$, put $t=2^{-q}$, $z=(1-t^2+2it)/(1+t^2)$ and $B=\begin{pmatrix}1&1\\1&z\end{pmatrix}$. Then $P$ is the all-ones matrix and $\sigma=2$. Writing $r=\sqrt{1+t^2}$, the Gram eigenvalues are $2\pm2/r$, hence
 
 $$
