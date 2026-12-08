@@ -326,7 +326,91 @@ This example also has an independent check: $\Lambda>(29/10)^2$, while the two l
 
 A positive shifted determinant alone is insufficient: $B=P=[1]$, $S=2$ gives $Q_S=3$ and $\Lambda=1$, with the debit yielding exactly $\eta=0$. Substituting the magnitude envelope $[2]$ in the lower reading would give the false $\Lambda=4$ and positive loss. Nor can a principal block replace the complete source. In the preceding direct sum of a four-cycle and a tied scalar $2$, take $S=5/2$ and $b$ supported on the scalar column. Then $\Lambda=4$ and actual loss is zero. The complete $Q_S=(S^2-2)^2(S^2-4)$ gives $\eta=-756/625$; using only the four-cycle and its smaller dimension gives the false $\eta=16/25$.
 
-Adding an isolated vertex multiplies $Q_S$ by $S$ and increases $d$ by one, preserving the normalized certificate, but its root cannot be deleted. The zero matrix gives $\Lambda=0$, $Q_S=S^d$ and $\eta=0$; an empty side is a separate zero-loss branch. This is a lower loss certificate and cannot replace the upper loss bound needed for a positive-definiteness reserve. If a full $B^*B\preceq TI$ with scalar $T<\Lambda$ is already supplied, direct comparison is simpler. Both methods require the actual complete source; neither supplies missing native entries, continuous tails or additional Lean verification.
+Adding an isolated vertex multiplies $Q_S$ by $S$ and increases $d$ by one, preserving the normalized certificate, but its root cannot be deleted. The zero matrix gives $\Lambda=0$, $Q_S=S^d$ and $\eta=0$; an empty side is a separate zero-loss branch. The complete determinant remains useful when only spanning-term data are available. When a full Gram upper bound can be supplied directly, one can omit the upper magnitude enclosure and spectral-bracket debit and certify any requested strict loss margin.
+
+**Certify a strict margin with a full rational Gram factor.** Keep the complete $B\in\mathbb Q(i)^{m\times n}$, $m,n\ge1$, with $P=|B|$, $\sigma=\|P\|$ and $\nu=\|B\|$. For a rational target $h\ge0$, supply a nonnegative rational matrix $L$, a nonzero real rational vector $x$, a positive rational $c$, a Gaussian-rational matrix $Z$ and rationals $a_j\ge0$. Check entrywise and in full that
+
+$$
+\begin{aligned}
+L_{ij}^2&\le(\Re B_{ij})^2+(\Im B_{ij})^2,\\
+H_c:=c^2I_n-B^*B&=Z\operatorname{diag}(a)Z^*,\\
+\|Lx\|^2&>(c+h)^2\|x\|^2.
+\end{aligned}
+$$
+
+These checks use only rational equalities and inequalities and imply $\delta=\sigma-\nu>h$. Indeed, the entry comparisons give $0\le L\le P$; the earlier operator-norm argument gives $\|Lx\|\le\sigma\|x\|$, including signed $x$. The complete factor identity gives $y^*H_cy=\sum_j a_j|(Z^*y)_j|^2\ge0$, hence $\|By\|\le c\|y\|$, so $\nu\le c$. The strict lower reading then gives $\sigma>c+h$; subtraction proves the claim. Soundness requires neither invertible $Z$, nonsingular $B$, connected support nor a simple top singular value. Allowing $a_j=0$ still requires the strict comparison: $B=L=[1]$, $c=1$, $h=0$ and $a=0$ pass the weak comparison at zero loss.
+
+**Supplying the factor rationally.** If $c>\nu$, then $H_c$ is positive definite, and unpivoted $LDL^*$ elimination works entirely in $\mathbb Q(i)$. To prove this, induct on dimension. Write
+
+$$
+H_c=\begin{pmatrix}\alpha&r^*\\r&K\end{pmatrix},\qquad
+S_0=K-rr^*/\alpha.
+$$
+
+Positive definiteness gives a positive rational $\alpha$. Testing the quadratic form on $(-r^*z/\alpha,z)$ shows that $S_0$ is positive definite with Gaussian-rational entries. If induction gives $S_0=Z_1\operatorname{diag}(a_1)Z_1^*$, take
+
+$$
+Z=\begin{pmatrix}1&0\\r/\alpha&Z_1\end{pmatrix},\qquad
+\operatorname{diag}(a)=\operatorname{diag}(\alpha,a_1).
+$$
+
+Block multiplication proves the required identity; in dimension one take $Z=[1]$. Thus $Z$ is unit lower-triangular and every pivot is positive rational, with no square roots. A supplier encountering a nonpositive pivot may reject; the final certificate still checks the complete identity and every pivot sign. A positive determinant alone cannot replace this check: for $B=2I_2$ and $c=1$, $H_c=-3I_2$ has determinant $9>0$ but is not positive semidefinite.
+
+**Completeness for every strict target, with explicit precision.** Conversely, if $\delta>h$, such a certificate exists with dyadic $L,x,c$ and strictly positive rational pivots for $Z$. Choose a rational $R>0$ with $R\ge\|B\|_F$ and put
+
+$$
+g=\delta-h>0,\qquad C_*=mn+2Rn,\qquad D_*=2+C_*,\qquad
+\varepsilon=2^{-k}\le\frac{g}{4D_*},\qquad k\ge0.
+$$
+
+Take $L_{ij}=\varepsilon\lfloor P_{ij}/\varepsilon\rfloor$. Then $0\le L\le P$ and $\|P-L\|\le\sqrt{mn}\varepsilon$. The nonnegative real matrix $P$ has a nonnegative real unit maximizing right vector $v$: first use compactness for a real maximizer, then take coordinatewise absolute values, which cannot decrease its image norm. Put $x_j=\varepsilon\lfloor v_j/\varepsilon\rfloor$, so $e:=\|x-v\|\le\sqrt n\varepsilon$. Since $g\le\sigma\le R$ and $D_*>2Rn$, one has $\varepsilon<1/(8n)$, hence $e<1$ and $x\ne0$. The reverse triangle inequality gives $|1-\|x\||\le e$, so
+
+$$
+\begin{aligned}
+\left\|\frac{x}{\|x\|}-v\right\|&\le2e,\\
+\frac{\|Lx\|}{\|x\|}&\ge\sigma-2R\sqrt n\varepsilon-\sqrt{mn}\varepsilon
+ \ge\sigma-C_*\varepsilon\ge\sigma-g/4.
+\end{aligned}
+$$
+
+Now round strictly upwards to $c=\varepsilon(\lfloor\nu/\varepsilon\rfloor+1)$. Even when $\nu$ lies on the grid, $\nu<c\le\nu+\varepsilon$. Since $D_*\ge2$,
+
+$$
+c+h\le\sigma-g+\varepsilon\le\sigma-7g/8
+ <\sigma-g/4\le\frac{\|Lx\|}{\|x\|}.
+$$
+
+Both sides are nonnegative, so squaring gives the strict rational comparison; $c>\nu$ supplies positive pivots by elimination. This proves completeness, including singular matrices, disconnected supports and tied maximal components. Sufficient precision is $k=\lceil\log_2(4D_*/g)\rceil$. Here $g$ proves sufficient precision; it is not a known spectral gap supplied to the finite checker. This bounds data precision, supplies no maximizing vector, and proves neither efficient search nor termination at equality. Enumerating rational candidates guarantees a certificate only when $\delta>h$.
+
+**Sharp precision for the dyadic cap format.** For integers $q\ge0$, put $t=2^{-q}$, $z=(1-t^2+2it)/(1+t^2)$ and $B=\begin{pmatrix}1&1\\1&z\end{pmatrix}$. Then $P$ is the all-ones matrix and $\sigma=2$. Writing $r=\sqrt{1+t^2}$, the Gram eigenvalues are $2\pm2/r$, hence
+
+$$
+\nu=\sqrt{2+2/r},\qquad
+\frac{\delta}{t^2}=\frac{2}{r(r+1)(2+\nu)},\qquad
+\frac{t^2}{8}<\delta<\frac{t^2}{4}.
+$$
+
+The last bounds can be checked directly: $1<r\le\sqrt2<3/2$ and $\nu\le2$ make the denominator less than $15$, so the ratio exceeds $2/15>1/8$. Also $\nu\ge2/r$, because $2+2/r\ge4/r^2$, so the denominator is at least $2(r+1)^2>8$. For $h=0$, any passing certificate with $c$ a multiple of $2^{-k}$ has $\nu\le c<2$, giving
+
+$$
+2^{-k}\le2-c\le\delta<2^{-2q-2},\qquad k\ge2q+3.
+$$
+
+This bound is attained: take $k=2q+3$, $c=2-t^2/8$, $L=P$ and $x=(1,1)^T$. Then $\nu<c<2$, the lower comparison is strict, and elimination supplies positive pivots. This is sharpness of the dyadic norm-cap format, not a complexity lower bound for all rational representations or native-source acquisition.
+
+**A stronger reading of the same irrational-magnitude example.** For the earlier $B=\begin{pmatrix}1&1+i\\1-i&-2\end{pmatrix}$ and $L=\begin{pmatrix}1&7/5\\7/5&2\end{pmatrix}$, instead take $x=(5,7)^T$, $c=18/7$ and $h=2/5$. Direct multiplication gives
+
+$$
+\begin{aligned}
+Lx&=(74/5,21)^T,&\|x\|^2&=74,&
+\frac{\|Lx\|^2}{\|x\|^2}&=\frac{16501}{1850}>\left(\frac{104}{35}\right)^2=(c+h)^2,\\
+H_c&=\begin{pmatrix}177/49&1+i\\1-i&30/49\end{pmatrix},&
+Z&=\begin{pmatrix}1&0\\49(1-i)/177&1\end{pmatrix},&
+a&=(177/49,508/8673).
+\end{aligned}
+$$
+
+Since $49/25<2$, both pivots are positive and $H_c=Z\operatorname{diag}(a)Z^*$, the full rational certificate gives $\delta>2/5$, strengthening the same example's $7/30$ bound. The complete source is still essential: for $B=\operatorname{diag}(\begin{pmatrix}1&1\\1&-1\end{pmatrix},2)$, the four-cycle block alone permits $c=3/2$, but the last full $H_c$ pivot is $-7/4$ and the actual full-source loss is zero. Adding zero rows leaves $B^*B$ unchanged. Adding a zero column requires extending the factor to include the new $c^2$ diagonal entry and appending zero to $x$. An empty side or zero matrix has no strict certificate for $h\ge0$. Both routes certify a lower loss bound, which cannot replace the upper loss bound needed for a positive-definiteness reserve. They still require the actual complete source and supply neither missing native entries, continuous tails nor additional Lean verification.
 
 **A certificate with supplied approximate weights.** Now choose arbitrary nonnegative real vectors $u,v$, without unit or maximizing conditions, reset $w_{ij}=P_{ij}u_iv_j$, and compute $E$ from the same formula. Given a separately certified upper bound $S\ge\|P\|$, put $N=\|u\|^2+\|v\|^2>0$, $K=\sum_{ij}w_{ij}$. The test vector $h=(u\mathbin{\cdot}r,v\mathbin{\cdot}c)$ satisfies $h^*C_Bh=2K-E$, $\|h\|^2=N$, so
 

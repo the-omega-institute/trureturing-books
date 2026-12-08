@@ -326,7 +326,91 @@ $$
 
 正移位行列式本身却不够：$B=P=[1]$、$S=2$ 时 $Q_S=3$、$\Lambda=1$，扣减恰使 $\eta=0$。若偷用模上包络 $[2]$ 计算下读数，会得到假的 $\Lambda=4$ 和正损失。完整来源也不能换成主块：在前述四圈与并列标量 $2$ 的直和中取 $S=5/2$、$b$ 支撑于标量列，则 $\Lambda=4$、真实损失为零；完整 $Q_S=(S^2-2)^2(S^2-4)$ 给 $\eta=-756/625$，仅用四圈及其尺寸却给假的 $\eta=16/25$。
 
-加一个孤立顶点会使 $Q_S$ 乘 $S$、$d$ 增一，故归一化证书不变，但其根不可删除。零矩阵给 $\Lambda=0$、$Q_S=S^d$、$\eta=0$；空侧另作零损失分支。此证书是损失的下界，不能替代正定性储备所需的损失上界。若已有完整 $B^*B\preceq TI$ 且标量 $T<\Lambda$，直接比较更简便。两种方法都要求真实完整来源，均不供给缺失的原生条目、连续尾部或额外 Lean 验证。
+加一个孤立顶点会使 $Q_S$ 乘 $S$、$d$ 增一，故归一化证书不变，但其根不可删除。零矩阵给 $\Lambda=0$、$Q_S=S^d$、$\eta=0$；空侧另作零损失分支。完整行列式在只有生成项数据时仍有用；若可直接供给完整 Gram 上界，则可省去模上包围与谱括号扣减，并认证任意指定的严格损失裕度。
+
+**用完整有理 Gram 因子认证严格裕度。** 保持完整 $B\in\mathbb Q(i)^{m\times n}$，$m,n\ge1$，以及 $P=|B|$、$\sigma=\|P\|$、$\nu=\|B\|$。给定有理目标 $h\ge0$，供给非负有理矩阵 $L$、非零实有理向量 $x$、正有理数 $c$、高斯有理矩阵 $Z$ 和有理数 $a_j\ge0$，逐项及整体检查
+
+$$
+\begin{aligned}
+L_{ij}^2&\le(\Re B_{ij})^2+(\Im B_{ij})^2,\\
+H_c:=c^2I_n-B^*B&=Z\operatorname{diag}(a)Z^*,\\
+\|Lx\|^2&>(c+h)^2\|x\|^2.
+\end{aligned}
+$$
+
+这些检查只涉及有理等式与不等式，且推出 $\delta=\sigma-\nu>h$。证明如下：逐项比较给 $0\le L\le P$，前面的算子范数论证给 $\|Lx\|\le\sigma\|x\|$，包括有负坐标的 $x$。完整因子恒等式给 $y^*H_cy=\sum_j a_j|(Z^*y)_j|^2\ge0$，故 $\|By\|\le c\|y\|$，即 $\nu\le c$。严格下读数遂给 $\sigma>c+h$，相减即得结论。可靠性不要求 $Z$ 可逆、$B$ 非奇异、支撑连通或顶奇异值单重。允许 $a_j=0$ 时仍须保留严格比较：$B=L=[1]$、$c=1$、$h=0$、$a=0$ 会通过弱比较，却只有零损失。
+
+**因子的有理供给。** 若 $c>\nu$，则 $H_c$ 正定，可完全在 $\mathbb Q(i)$ 中作无主元 $LDL^*$ 消元。为证明此点，按维数归纳。写
+
+$$
+H_c=\begin{pmatrix}\alpha&r^*\\r&K\end{pmatrix},\qquad
+S_0=K-rr^*/\alpha.
+$$
+
+正定性给正有理数 $\alpha$；在向量 $(-r^*z/\alpha,z)$ 上测试二次型，得 $S_0$ 正定，且其条目仍为高斯有理数。若归纳给 $S_0=Z_1\operatorname{diag}(a_1)Z_1^*$，则取
+
+$$
+Z=\begin{pmatrix}1&0\\r/\alpha&Z_1\end{pmatrix},\qquad
+\operatorname{diag}(a)=\operatorname{diag}(\alpha,a_1).
+$$
+
+直接块乘法证明所需恒等式；一维情形取 $Z=[1]$ 即可。这样 $Z$ 为单位下三角矩阵，各主元严格为正有理数，无须开平方。供给算法遇到非正主元时可以拒绝；最终证书仍检查完整恒等式及每个主元的符号。仅正行列式不能替代此检查：$B=2I_2$、$c=1$ 时 $H_c=-3I_2$ 的行列式为 $9>0$，但并非半正定。
+
+**任意严格目标的完备性与显式精度。** 反之，若 $\delta>h$，则存在上述证书，且 $L,x,c$ 可取二进制有理数，$Z$ 的有理主元全为正。取有理 $R>0$ 满足 $R\ge\|B\|_F$，置
+
+$$
+g=\delta-h>0,\qquad C_*=mn+2Rn,\qquad D_*=2+C_*,\qquad
+\varepsilon=2^{-k}\le\frac{g}{4D_*},\qquad k\ge0.
+$$
+
+取 $L_{ij}=\varepsilon\lfloor P_{ij}/\varepsilon\rfloor$，则 $0\le L\le P$，且 $\|P-L\|\le\sqrt{mn}\varepsilon$。非负实矩阵 $P$ 有非负实单位极大右向量 $v$：先由紧性取实极大向量，再逐坐标取绝对值，其像范数不会减小。置 $x_j=\varepsilon\lfloor v_j/\varepsilon\rfloor$，则 $e:=\|x-v\|\le\sqrt n\varepsilon$。因 $g\le\sigma\le R$、$D_*>2Rn$，有 $\varepsilon<1/(8n)$，故 $e<1$，$x\ne0$。反三角不等式给 $|1-\|x\||\le e$，于是
+
+$$
+\begin{aligned}
+\left\|\frac{x}{\|x\|}-v\right\|&\le2e,\\
+\frac{\|Lx\|}{\|x\|}&\ge\sigma-2R\sqrt n\varepsilon-\sqrt{mn}\varepsilon
+ \ge\sigma-C_*\varepsilon\ge\sigma-g/4.
+\end{aligned}
+$$
+
+再取严格向上舍入 $c=\varepsilon(\lfloor\nu/\varepsilon\rfloor+1)$，即使 $\nu$ 已在网格上也有 $\nu<c\le\nu+\varepsilon$。因 $D_*\ge2$，有
+
+$$
+c+h\le\sigma-g+\varepsilon\le\sigma-7g/8
+ <\sigma-g/4\le\frac{\|Lx\|}{\|x\|}.
+$$
+
+两侧非负，平方即给严格有理比较；$c>\nu$ 则由消元供给正主元。这证明完备性，包括奇异矩阵、不连通支撑及并列极大分量。足够的精度为 $k=\lceil\log_2(4D_*/g)\rceil$。这里 $g$ 只用于证明精度充分，并非交给有限检查器的已知谱隙。此界约束数据精度，不供给极大向量，也不证明高效搜索或相等边界的终止。可枚举有理候选，仅在 $\delta>h$ 时保证找到证书。
+
+**二进制上界格式的精度锐界。** 对整数 $q\ge0$，令 $t=2^{-q}$、$z=(1-t^2+2it)/(1+t^2)$，取 $B=\begin{pmatrix}1&1\\1&z\end{pmatrix}$。此时 $P$ 为全一矩阵，$\sigma=2$。令 $r=\sqrt{1+t^2}$，Gram 特征值为 $2\pm2/r$，故
+
+$$
+\nu=\sqrt{2+2/r},\qquad
+\frac{\delta}{t^2}=\frac{2}{r(r+1)(2+\nu)},\qquad
+\frac{t^2}{8}<\delta<\frac{t^2}{4}.
+$$
+
+最后两界也可直接复核：$1<r\le\sqrt2<3/2$、$\nu\le2$ 使分母小于 $15$，故比值大于 $2/15>1/8$；而 $\nu\ge2/r$，因为 $2+2/r\ge4/r^2$，所以分母至少 $2(r+1)^2>8$。对 $h=0$，任一通过证书若 $c$ 是 $2^{-k}$ 的整数倍，则 $\nu\le c<2$，因此
+
+$$
+2^{-k}\le2-c\le\delta<2^{-2q-2},\qquad k\ge2q+3.
+$$
+
+此界恰可达到：取 $k=2q+3$、$c=2-t^2/8$、$L=P$、$x=(1,1)^T$，有 $\nu<c<2$，严格下比较成立，消元供给正主元。这只是二进制范数上界格式的锐界，不是所有有理表示或原生数据采集的复杂度下界。
+
+**同一无理模算例的更强读数。** 对前面的 $B=\begin{pmatrix}1&1+i\\1-i&-2\end{pmatrix}$ 和 $L=\begin{pmatrix}1&7/5\\7/5&2\end{pmatrix}$，改取 $x=(5,7)^T$、$c=18/7$、$h=2/5$。直接相乘得
+
+$$
+\begin{aligned}
+Lx&=(74/5,21)^T,&\|x\|^2&=74,&
+\frac{\|Lx\|^2}{\|x\|^2}&=\frac{16501}{1850}>\left(\frac{104}{35}\right)^2=(c+h)^2,\\
+H_c&=\begin{pmatrix}177/49&1+i\\1-i&30/49\end{pmatrix},&
+Z&=\begin{pmatrix}1&0\\49(1-i)/177&1\end{pmatrix},&
+a&=(177/49,508/8673).
+\end{aligned}
+$$
+
+因 $49/25<2$、两个主元均正，且 $H_c=Z\operatorname{diag}(a)Z^*$，完整有理证书给 $\delta>2/5$，加强同例的 $7/30$ 下界。完整来源仍不可省略：对 $B=\operatorname{diag}(\begin{pmatrix}1&1\\1&-1\end{pmatrix},2)$，四圈块单独允许 $c=3/2$，但完整 $H_c$ 的末主元为 $-7/4$，整源的真实损失为零。加零行不改变 $B^*B$；加零列时须把因子扩展以包含新的 $c^2$ 对角项，并在 $x$ 中补零。空侧或零矩阵没有 $h\ge0$ 的严格证书。两种路线都认证损失下界，不能替代正定性储备所需的损失上界；它们仍要求真实完整来源，不供给缺失原生条目、连续尾部或额外 Lean 验证。
 
 **只供给近似权重时的证书。** 现在改取任意非负实向量 $u,v$，不要求单位或极大，重新置 $w_{ij}=P_{ij}u_iv_j$，并按同一公式计算 $E$。若另有已认证上界 $S\ge\|P\|$，令 $N=\|u\|^2+\|v\|^2>0$、$K=\sum_{ij}w_{ij}$。测试向量 $h=(u\mathbin{\cdot}r,v\mathbin{\cdot}c)$ 满足 $h^*C_Bh=2K-E$、$\|h\|^2=N$，故
 
