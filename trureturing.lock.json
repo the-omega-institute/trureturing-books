@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b57250fab8bd99522dce0288ab9278322e916ae5",
-  "pinned_at": "2026-12-08T05:41:18Z",
+  "commit": "6e864838afd7917716898bf410ee19ef3054d91a",
+  "pinned_at": "2026-12-08T06:42:19Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1888,11 +1888,24 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleAnalytic.optimizer_analytic_at_zero": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleAnalytic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.ZeroScaleAnalytic.optimizer_analytic_at_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:faeb7bcd45fd4ee4f4d88a6654f1bd5d93a837afa1cd93946b5fdb64454a6a41",
+      "line": 320,
+      "signature": "theorem optimizer_analytic_at_zero : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleQuadratic.gap_coefficient_right_quadratic": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleQuadratic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.ZeroScaleQuadratic.gap_coefficient_right_quadratic",
       "kind": "theorem",
-      "statement_id": "sha256:26c2359b14bdbeac0dc3bbf9a517a0e0796e77fd0b2669ce0a179a02c0eab623",
+      "statement_id": "sha256:e03f7738dd6d0d92c76780575438862543f6fdf3161e803e8042086e876d5e81",
       "line": 264,
       "signature": "theorem gap_coefficient_right_quadratic : let profile",
       "axioms": [
@@ -2025,7 +2038,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingOptimizerPaths",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingOptimizerPaths.scale_optimizer_paths_at_one",
       "kind": "theorem",
-      "statement_id": "sha256:57979297ac3a95ba3965304ec935d95873f61787ea45e0a67fa403dfda62a56e",
+      "statement_id": "sha256:e69e05e977191c4a00b883f415dfd4c4dea90cd6c0cd1a14b9223792020b21a4",
       "line": 486,
       "signature": "theorem scale_optimizer_paths_at_one : let profile"
     },
