@@ -524,7 +524,7 @@ $$
 
 接续[六视角联合读数](#ou-angular-cyclic-views)，沿用[四位查表](#ou-nested-phase-address)，在原始坐标中以头三位构成行地址 $g=0,\ldots,63$，以末位 $h=0,\ldots,3$ 为列。制备由非负概率表 $P_{gh}$ 给出，行、列边际为 $p,q$。每次抽取一条位于胞界之外的射线，在六种坐标轴排列下同时读出，条件于该射线，六个端口的掩码指数相互独立，且各自在 $\{0,1,2,3\}$ 上均匀分布，单位为四分之一圈。要求两种制备在这一观测下具有相同的联合直方图。另作一次共用参考的读数，以端口 $0$ 表示原坐标，以端口 $3$ 表示循环坐标 $(y,z,x)$，此次读数可直接读取两相位，也可在两端同时施加同一个单位模相位因子，使之在乘积中抵消。考察虚部对比度 $M(P)=\mathbb E_P\operatorname{Im}(z_0\overline{z_3})$。
 
-::: {.proposition #prop-ou-angular-shared-capacity title="角向边际固定时共用参考读数的精确差值界" status="written-proof" proof="pf-ou-angular-shared-capacity" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7436837987" request="https://github.com/the-omega-institute/trureturing-requests/issues/1606"}
+::: {.proposition #prop-ou-angular-shared-capacity title="角向边际固定时共用参考读数的精确差值界" lean="D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity.anchored_contrast_closed D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity.anchored_contrast_open D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity.contrast_maximum D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/SharedContrastCapacity.contrast_strict_supremum"}
 固定两种非负制备的边际，在掩码直方图相同的所有表对中取最大值。共同直方图可随表对而变。则 $|M(P)-M(Q)|$ 的最大值为 $16T/5$，其中 $T=\min(p_{51},p_{55},p_{59},q_0,q_1,q_2)$。两组格子的行列地址依次为
 
 $$
