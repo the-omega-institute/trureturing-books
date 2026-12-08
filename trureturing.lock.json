@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "08cefa1d2a5e69ce2347b3e7a399d76494ad896e",
-  "pinned_at": "2026-12-08T12:16:57Z",
+  "pinned_at": "2026-12-08T12:57:23Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -24192,6 +24192,19 @@
       "statement_id": "sha256:0e2dbbae6d60c85f60929ffef2785684643d030c4d01badc7ab5bad07f046c4a",
       "line": 270,
       "signature": "theorem exists_unitaryRep_ker_subset {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] {U : Set G} (hU : U ∈ 𝓝 (1 : G)) : ∃ (n : ℕ) (ρ : G →ₜ* Matrix.unitaryGroup (Fin n) ℂ), ∀ g, ρ g = 1 → g ∈ U"
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/AcousticLatticeDetuning.acoustic_lattice_detuning": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/AcousticLatticeDetuning",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.AcousticLatticeDetuning.acoustic_lattice_detuning",
+      "kind": "theorem",
+      "statement_id": "sha256:daafe9be6b477d804bb8d3ce99f2cb1624ca5afb0b101621f67c881f2d5ef76a",
+      "line": 263,
+      "signature": "public theorem acoustic_lattice_detuning : let gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRAbsoluteValueHS.opAbs_sub": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRAbsoluteValueHS",
