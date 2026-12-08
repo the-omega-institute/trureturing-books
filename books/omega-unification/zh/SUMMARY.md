@@ -174,6 +174,7 @@
     - [圆弧体的反射商与固有时](appendix-g-arc-body-reflection-quotient.md)
   - [G.10 极小圆弧体上的边界输运与时钟](appendix-a-arc-body-transport.md)
     - [圆弧体上的有向直角对角线](appendix-g-oriented-right-angle-diagonals.md)
+    - [等时切向返回的观察不变量](appendix-a-common-clock-two-axis-observation.md)
     - [太极子弧的输运与时钟](appendix-a-arc-body-taiji-subarc-clocks.md)
       - [原生 Cayley 直角路径与霍普夫投影](appendix-a-native-cayley-projections.md)
     - [有理弧体状态与等钟输运](appendix-a-rational-arc-clock-classification.md)
