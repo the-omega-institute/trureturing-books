@@ -100,6 +100,32 @@ Pure integer comparisons $2 \cdot 7^2 = 98 < 100 = 10^2$ and $2 \cdot 5^2 = 50 >
 | Entangled ($S_{\max} \le 2$) | $\frac{9\pi}{8} - 1 - \frac{3\sqrt{2}}{2}$ | $0.412971$ | $1900$ | $15416$ |
 | Violating ($S_{\max} > 2$) | $\frac{3}{2} + \frac{3\sqrt{2}}{2} - \frac{9\pi}{8}$ | $0.087029$ | $700$ | $4184$ |
 
+The Horodecki criterion gives $\beta$ as the square root of the sum of the two largest squared correlations. The theorem evaluates that spectral score on the Bell-diagonal slice.
+
+::: {.theorem #thm-bell-diagonal-chsh-slice-distribution title="The Fixed-Concurrence Distribution of the Bell-Diagonal CHSH Score" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/CornerTransport.signed_slice_iff D5/S3/Quantum/Entanglement/BellDiagonalCHSH/CornerTransport.cdf_eq_intrinsic D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Distribution.cdf_exact"}
+**CHSH at fixed concurrence.** Fix $0<c<1$ and choose one Bell corner. In the $\Phi^+$ corner write $\mathbf t=(x,-y,z)$. The distinguished Bell weight is $(1+c)/2$ and the remaining three weights are $(x-c)/2$, $(y-c)/2$, and $(z-c)/2$, up to their order. The level slice is the triangle $x,y,z\ge c$, $x+y+z=1+2c$. Give it normalized Euclidean area. Write $\beta=S_{\max}/2$ for the optimal spin CHSH score divided by two.
+
+Put $A=\sqrt{2}(1+2c)/3$, $B=(1+c)/\sqrt{2}$, and $U=\sqrt{1+c^2}$. The fraction with $\beta\le R$ is zero for $R\le A$ and one for $R\ge U$. For $A<R<U$, set $k=(9A+\sqrt{10R^2-9A^2})/10$, $m=\min(B,R)$, and
+
+$$
+J_R(u)=\tfrac12\left(u\sqrt{R^2-u^2}+R^2\arcsin(u/R)\right).
+$$
+
+The fraction is
+
+$$
+\frac{12}{(1-c)^2}\left(\frac32(k-A)^2+J_R(m)-J_R(k)\right).
+$$
+:::
+
+To obtain the area, divide the slice into the six coordinate orders. Their boundary ties have zero area. In the sector $x\ge y\ge z$, use $u=(x+y)/\sqrt2$ and $v=(x-y)/\sqrt2$. The sector becomes the triangle $A\le u\le B$, $0\le v\le3(u-A)$, and $\beta^2=u^2+v^2$. The cap $\beta\le R$ cuts out the part inside a disk. Its vertical height follows the straight side from $A$ to $k$ and the circular arc from $k$ to $m$. The projected sector area is $(1-c)^2/12$. The common factor from projection to induced area cancels in the ratio.
+
+::: {.theorem #thm-bell-diagonal-chsh-slice-violation title="Growth and Endpoint Limits of the CHSH-Violating Area Fraction" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation.violation_strictMono D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation.violation_saturated D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation.threshold_sublevel D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Violation.violation_half D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Endpoints.violation_quartic_limit D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Endpoints.violation_saturation_limit"}
+Let $P(c)$ be the fraction with $\beta>1$. It increases strictly up to $c_*=(3/\sqrt{2}-1)/2$, where the remaining nonviolating state is the centroid, a set of zero area. At small positive concurrence, $P(c)\sim 3c^4/4$. As $c$ approaches $c_*$ from below, $1-P(c)\sim16(c_*-c)^2/(1-c_*)^2$. The fraction is $1$ for $c_*\le c<1$. At $c=1/2$ it is exactly $21/5-24\arctan(1/7)$.
+:::
+
+The book's total violating volume follows by integrating $4(1-c)^2P(c)$ over the positive concurrence levels. The weight comes from the area of each slice times the spacing of its plane and the four congruent corners.
+
 ### 13.2.1.2 Pure-State Pythagorean Lock and Rational Families {#sec-ch13-2-1-2-pure-state-pythagorean-lock}
 
 Turn now to an arbitrary normalized two-qubit pure state $\lvert\psi\rangle = \sum_{i,j=0}^1 c_{ij}\lvert ij\rangle$, arranged as the $2 \times 2$ amplitude matrix $A = (c_{ij})$ with $\|A\|_F^2 = 1$. Summing over the second or first index gives the reduced marginals $\rho_A = A A^*$ and $\rho_B = A^T \overline{A}$: both have trace $1$ and determinant $|\det A|^2$, hence the same two-point spectrum $\frac{1 \pm \sqrt{1 - C^2}}{2}$, where $C(\psi) := 2|\det A| = 2|c_{00}c_{11} - c_{01}c_{10}| \in [0, 1]$ is the pure-state concurrence (Wootters 1998, Eq. (7)). Comparing with the single-qubit Bloch determinant $\det\rho_A = \frac{1 - \|\vv{r}\|^2}{4}$ shows that both local Bloch lengths coincide and satisfy the exact Pythagorean lock $\|\vv{r}\|^2 + C(\psi)^2 = 1$; combining this with the Pauli orthogonality identity $4\Tr(\rho^2) = 1 + \|\vv{r}\|^2 + \|\vv{s}\|^2 + \|T\|_F^2 = 4$ locks the squared Frobenius norm of the correlation sector to $\|T\|_F^2 = 1 + 2C(\psi)^2$.
@@ -174,6 +200,6 @@ Writing $\rho_{\mathrm{cl}} := \mathrm{classicalCorrelatedDensity} = \frac{1}{4}
 | $\lvert\psi_{2,1}\rangle$ | $3/5$ | $1$ | $57/25$ | $4/5$ | $-2/5$ | $1 \to 4$ | $2\sqrt{41}/5$ |
 | $\lvert\Phi^+\rangle$ | $0$ | $1$ | $3$ | $1$ | $-1/2$ | $1 \to 4$ | $2\sqrt{2}$ |
 
-**Evidence boundary.** The Bell-diagonal tetrahedron and octahedron volume ratios, exact CHSH-violating volume integral $4 + 4\sqrt{2} - 3\pi$, pure-state Pythagorean conservation law, rational witness tables, and partial-transpose rank sharpness examples in this subsection are written derivations and numerical cross-checks drawing on the Peres, Horodecki, Wootters, Werner, and Gisin literature cited above; they are not additional Lean-formalized theorems in this book (the Lean-verified results in §13.2 are [@lemma-bell-mixed-marginal] and [@thm-partial-transpose-rank-saturation]).
+**Evidence boundary.** The Bell-diagonal tetrahedron and octahedron volume ratios, exact CHSH-violating volume integral $4 + 4\sqrt{2} - 3\pi$, pure-state Pythagorean conservation law, rational witness tables, and partial-transpose rank sharpness examples in this subsection are written derivations and numerical cross-checks drawing on the Peres, Horodecki, Wootters, Werner, and Gisin literature cited above; they are not additional Lean-formalized theorems in this book (the Lean-verified results in §13.2 are [@lemma-bell-mixed-marginal] and [@thm-partial-transpose-rank-saturation]). The fixed-concurrence distribution and violation fraction are verified in [@thm-bell-diagonal-chsh-slice-distribution] and [@thm-bell-diagonal-chsh-slice-violation].
 
 This quantifies how central marginals, correlation tensors, and partial-transpose ranks layer separable, entangled CHSH-local, and CHSH-violating states. Carrying $S_{\max}(\rho) = 2\sqrt{M(\rho)}$ and the contrast between $\rho_{\mathrm{cl}}$ and $\lvert\Phi^+\rangle$ directly into operator algebra, [§13.3](ch13-s03-chsh-commutator-area.md#sec-chsh-commutator-area) next squares the CHSH operator to show how the excess beyond the classical bound $2$ arises from the commutator area of noncommuting measurements on both sides.
