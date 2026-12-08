@@ -120,3 +120,67 @@ $$
 把相位 $z$ 插入前三个前缀投影，得乘积 $X'_1X'_2X'_3X_4=zI$。S 路和外路分别选用转置纯化 $A X'_1X'_2 A^*$ 和 $A X_4^* X_3'^* A^*$。前者是后者的 $z$ 倍。每个形如 $A X Y A^*$ 的乘积只用一次回程。实际步骤 $g,g^\dagger$ 的纯化更新依次是 $B Y A^*$ 和 $A X B^*$ 的转置。取伴随保持实迹守卫。两路均使用同样两个原生字母，两项逐步守卫均为 $1/2$，载体带符号终点一致。按外路、S 路的次序比较得到相位 $z$。在秩一插入上使用给定的受控谱酉，得到相对算子 $Z$ 以及谱寄存器上的压缩守卫 $(1/2)I$。$Z$ 与各受控因子交换，所以相干谱输入下两路交叉执行实际伴随仍满足守卫。
 
 在匹配的前向双钟构造中，$|w|<53/100$，且 $|A|=|Cw+\sigma(1-C^2)/2|\le(1+w^2)/2$。两只时钟的归一化空间速度平方均小于 $(29/20)^2$。共同水平回程在两种度量中的长度均为 $\pi a/2$。每个原生步可沿带符号体对角圆球弧行进，在两种度量中的长度均为 $(\pi/3)\sqrt{5/3}\,a$。把各段的最大时钟速度积分相加，严格小于 $(169/60)\pi a<3\pi a$。按该最大速度在原总时长内等速重排，两只带标签的固有时历程分别在两路间精确相等，且均严格类时。两路共用载体、带符号终点和精确原生回程。前向时钟使用新的计时安排。RH Landau 相位仍使用给定的相干谱操作与高度归一化。
+
+## 双钟计时内的平衡谱耦合 {#ou-s-arc-balanced-spectral-timing}
+
+**模型 / 已论证。** 在纯化寄存器添加空模 $P_0$，并设可对原秩三支撑中的选定秩一投影 $P$ 施加平衡脉冲 $e^{ix t(P-P_0)}$，其中 $x$ 为实谱标记。它在占据支撑上施加相位 $e^{ixt}$，在完整四维空间上的行列式为一。原先的固定酉 $U$ 在空模上以 $(\det U)^{-1}$ 扩张。这样保持占据支撑和精确守卫。若只有三个占据模，且各门行列式与标记无关，则无法产生精确相对相位 $e^{ihx}$ 所要求的行列式比 $e^{3ihx}$。
+
+保留纵坐标模型已给出有符号 Pauli 暴露。让它在另一量子位上取恒等作用，在 $(P,P_0,R_1,R_2)$ 基中将生成元定向为 $H_1=\operatorname{diag}(1,-1,1,-1)$。固定交换 $R_1,R_2$ 后，得到 $H_2=\operatorname{diag}(1,-1,-1,1)$。两者交换，平均恰为 $P-P_0$，所以两次半脉冲精确实现平衡脉冲，绝对作用量之和相同。固定交换与换基计入校准时长。 [保留纵坐标模型](appendix-g-fixed-loop-phase-production.md#ou-actual-balanced-coherent-overlap-reflections)
+
+将每个相对纯化更新写成固定酉 $C_k$ 乘有符号秩一脉冲 $D_k$，允许脉冲取恒等。在列向量约定下，实际两步为 $G_1=C_1D_1$ 和 $G_2=C_1D_1C_2D_2D_1^*C_1^*$，故 $G_2G_1=U_1U_2$。S 路用四个脉冲，外路的第二个相对脉冲为恒等，共用三个。两路可共用四个时间槽，外路留一个空槽。以强度 $\Lambda$ 运行时，脉冲共占 $4|h|/\Lambda$。两路在这些操作期间同时暂停载体，因此两只时钟所得的静止段分别相等。守卫仍在原字面端点检查。
+
+区间证书将前向双钟最大速度积分控制在 $3.018404a$ 以下。加上 $\pi a/2$ 的共同水平回程和总长 $(2\pi/3)\sqrt{5/3}\,a$ 的两个原生步后，在原时长 $3\pi a$ 内尚有严格多于 $2a$ 的时间可用于静止操作。于是当 $\tau_{\rm fix}+4|h|/\Lambda\le2a$ 时可完成整个程序，其中 $\tau_{\rm fix}$ 是补齐后的固定校准时长。该构造使用两只带标签的载体时钟和给定的平衡相互作用。显式程序的绝对作用量之和至多 $7|h|$，在该支撑不变的接口下，精确程序至少需要 $3|h|$。即便精确性只要求在所有正 RH 零点上，固定频率 Landau 平均仍使带符号作用量之差等于 $3h$。
+
+## 由原生半转实现平衡谱相位 {#ou-s-arc-native-balanced-masks}
+
+**模型 / 已论证。** 把四模纯化寄存器配准到四元数基，标量线 $P_0$ 为空，虚部的三条线 $P_i,P_j,P_k$ 被占据。取满足 $rs=u$ 的循环虚轴 $r,s,u$，令 $a'=(1+r+s-u)/2$、$a=(1-r+s+u)/2$。两个字面因子 $(a,a)(a',a')^{-1}$ 的乘积是绕 $u$ 的四元数共轭。它反转 $r,s$ 的符号，并固定 $1,u$。若能在纯化寄存器上对该有符号字相干选通，在控制比特上用 Hadamard 共轭即可得到条件翻转 $W_Q=(I-Q)\otimes I+Q\otimes X$，其中 $Q=P_r+P_s$。
+
+取 $Q=P_i+P_j$、$Q'=P_i+P_k$，在自己的净比特上使用保留标记驱动 $D(t)=e^{-it\Gamma Z/2}$。乘积 $W_{Q'}D(t)W_{P_j+P_k}D(t)W_Q$ 在每一模上都使驱动比特回到零态，并在纯化寄存器上精确给出 $e^{it\Gamma(P_i-P_0)}$。逆序执行实际逆门可得其伴随。两次脉冲的总生成元作用量为 $|t|$，选定线上的标记导数给出同一下界。若可直接相干选通双侧字，三个翻转合计六次受控字母调用。 [保留标记驱动](appendix-g-fixed-loop-phase-production.md#ou-actual-balanced-coherent-overlap-reflections)
+
+反射模型中的标量线反射 $J(q)=-\bar q$ 满足 $JL_bJ=R_{\bar b}$。因此两次有符号受控左乘与两次无条件 $J$ 给出受控双侧共轭。用已校准的选择器制备实现四元数共轭，可在虚部上得到任意固定实旋转。对占据空间的复校准 $U$，实正交地同时对角化 $U^{\mathsf T}U$ 的实虚部，即可将 $U$ 分解为两个实旋转和对角相位。对角相位仍使用同一翻转电路，只把带标记驱动换为普通比特相位。这样得到 $U$ 的四模平衡扩张及其实际逆门。 [标量线反射](appendix-g-fixed-loop-phase-production.md#ou-actual-balanced-native-reflector) · [校准选择器制备](appendix-g-fixed-loop-phase-production.md#ou-native-three-shutter-midpoint)
+
+编译后的因子保持两个带符号守卫和交叉实际伴随。若驱动暴露速率满足 $|\dot t|\le\kappa$，一次受控字母至多用时 $\lambda$，其余补齐后的固定校准用时 $\tau_{\rm fix}$，则 $8|h|/\kappa+24\lambda+\tau_{\rm fix}\le2a$ 足以满足共同静止时段。使用标量线反射实现时，按实际测得的反射和受控左乘用时替换受控字母项。该计时要求选择器、反射和驱动在同一个已配准的辅助纯化寄存器工作。若选择器只控制左乘，即使允许固定的无条件双侧门，两个回返标记的相对操作仍是左乘。保持实空线的左乘必为标量，无法只对一条占据线施加所需相位。
+
+[半转编译证明](https://github.com/the-omega-institute/trureturing-experiments/blob/503e87d8e6c791337d41c29386950d211db3c1c5/experiments/ch39-omega-research/replay/s-arc-native-balanced-mask-proof.txt) · [四元数与电路精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/503e87d8e6c791337d41c29386950d211db3c1c5/experiments/ch39-omega-research/replay/s-arc-native-balanced-mask-replay.py) · [实端口尖锐误差](https://github.com/the-omega-institute/trureturing-experiments/blob/503e87d8e6c791337d41c29386950d211db3c1c5/experiments/ch39-omega-research/replay/s-arc-native-real-port-sharp-error-proof.txt)
+
+### 两路各用四次标记驱动
+
+**模型 / 已论证。** S 路的两条输运标记线正交，所以终端平衡纯化算子可写成 $e^{ihx(A-2P_0)}K_S$，其中 $A$ 的秩为二。实际第一次更新是 $e^{ihx(B-P_0)}K_1$，其中 $B$ 的秩为一。固定校准保持 $P_0$。因此第二次实际更新与下式相等
+
+$$
+e^{ihx(A-I/2)}K_S K_1^*e^{ihx((I-B-P_0)-I/2)}.
+$$
+
+将空模相位与 $K_SK_1^*$ 交换后，可把全部空模指数放到右侧。把得到的两个秩二投影以 $I/2$ 为中心，标量相位相消。右侧再取占据空间内的互补对，使两项使用同一脉冲约定。外路的首次更新与终端各有一次负插入，它们的空模相位相消。因此可以先让两个秩一投影各加 $P_0$，再中心化。两路的第二次更新各用两次驱动，第一次也各用两次。中间的带符号守卫更新和两个交叉实际伴随均得以保持。
+
+每路使用七个掩码。设暴露速率上限为 $\kappa$、受控字母时长为 $\lambda$、补齐后的固定校准时长为 $\tau_{\rm fix}$，则 $4|h|/\kappa+14\lambda+\tau_{\rm fix}\le2a$ 足以满足静止时段。S 路标记作用量为 $2|h|$，完整平衡扩张的空模相位 $e^{-2ihx}$ 由导数给出同一下界。若只可相干选通地址 $30030$ 的辅助循环 $C$，它与无条件坐标半转 $B$ 的受控对易子在活动支路给出 $CBC^*B^*$，在空闲支路取恒等。三种 $B$ 生成所需掩码。此时以十四次受控循环和二十八次无条件字母替换受控字母时长项。
+
+[实际顺序作用量证明](https://github.com/the-omega-institute/trureturing-experiments/blob/bad49a0592c00684ae6fe302e95b830d51ae6690/experiments/ch39-omega-research/replay/s-arc-centered-mask-clock-optimum-proof.txt) · [相位精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/bad49a0592c00684ae6fe302e95b830d51ae6690/experiments/ch39-omega-research/replay/s-arc-centered-mask-clock-optimum-replay.py) · [单地址掩码](https://github.com/the-omega-institute/trureturing-experiments/blob/bad49a0592c00684ae6fe302e95b830d51ae6690/experiments/ch39-omega-research/replay/s-arc-single-address-coherent-masks-proof.txt)
+
+实际交叉读数中，先从前向暴露去掉标量钟相位，再记 $W=E_+^*E_-$。若残余钟差为 $C_+-C_-=D/2$，所测干涉是 $e^{-iD\gamma}\langle R,W^2R\rangle$。谱回返精确时，$W$ 在标记 $\gamma$ 的参照上作用为 $e^{ih\gamma}$，故所测频率为 $2h-D$。若要读出 $m=p^r$ 对应的正向素数幂频率，在校准后的控制器取 $h=(\log m+D)/2$。此时中心化排程的 S 路标记作用量为 $|\log m+D|$。 [交叉钟读数](appendix-g-calibrated-path-noise.md)
+
+### 深度一空间查询实现相干掩码
+
+**模型 / 已论证。** 将四元数基 $(1,i,j,k)$ 编成 $(00,01,10,11)$。三个带符号坐标半转分别为 $Z\otimes I$、$I\otimes Z$、$Z\otimes Z$。在深度一取布尔叶数据 $D(0)=0,D(1)=1$。空间查询的初始化作用把地址与总线基态 $|d,b\rangle$ 送到 $|d,b\oplus d\rangle$ 并恢复工作寄存器。以一条纯化位为地址、同一个带标记驱动位为总线，可直接实现条件翻转。乘积掩码用两条纯化位依次做两次净查询。该作用保持完整相干态，包括与保留标记的纠缠。所需端口须把纯化位和驱动位接到这些地址与总线角色。在每个静止掩码时段计入实际查询与逆向输运时间。 [已核验空间查询](https://github.com/the-omega-institute/trureturing-books/blob/456be146fcc5f6e78394744f6a7388196dada1a6/books/quantum-geometry/zh/ch38-s01-s01-routing-and-query.md#thm-ch38-spatial-qutrit-qram-correctness)
+
+即使允许自由选择空模，指定的 S 路顺序更新仍需标记作用量 $2|h|$。第一次更新在一条选中的占据线上给出范数为 $|h|$ 的标记导数。第二次更新在占据空间上，$e^{ihx}$ 的系数为 $AK(I-B)$，其中 $A$ 秩二、$B$ 秩一。$K(I-B)$ 的秩为二，而 $A$ 在占据空间中的核只有一维，故系数非零。矩阵元的整函数指数型界再给出 $|h|$ 的下界。
+
+[空间查询证明](https://github.com/the-omega-institute/trureturing-experiments/blob/ac06c5e8c2a844fdb4b467db4d7f11c84a0b580c/experiments/ch39-omega-research/replay/s-arc-spatial-routing-purifier-mask-proof.txt) · [精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ac06c5e8c2a844fdb4b467db4d7f11c84a0b580c/experiments/ch39-omega-research/replay/s-arc-spatial-routing-purifier-mask-replay.py) · [占据空间下界](https://github.com/the-omega-institute/trureturing-experiments/blob/ac06c5e8c2a844fdb4b467db4d7f11c84a0b580c/experiments/ch39-omega-research/replay/s-arc-centered-active-action-lower-bound.txt)
+
+### 固定 Hurwitz 壳上的精确相位
+
+**已论证。** 设两个控制块各自保持 24 个带符号的 Hurwitz 单位，且允许两块交换。壳自同构群阶为 $1152$，在四个实坐标上以有理矩阵作用。若本征值的阶为 $n$，则 $n\mid1152$ 且 $\varphi(n)\le4$。带符号坐标循环给出八次单位根，$q\mapsto(1+i+j+k)q\bar i/2$ 给出十二次单位根，故全壳本征相位为 $\mu_8\cup\mu_{12}$。交换两块后平方，在两个块上得到壳自同构的乘积，所以允许为每个目标选择回返向量时，单控制位模型的相位集合恰为 $\mu_{16}\cup\mu_{24}$。若要求固定乘积控制态与整个秩三纯化支撑回返，平方在该支撑上的标量相位只能为实数，故原相位属于 $\mu_4$。固定参照 $(1,i)/\sqrt2$ 配合带符号恒等块及交换可实现四种相位。由 RH 的素数幂相位稠密性，该放宽模型中精确回返的最坏复相位误差趋于 $2\sin(\pi/8)$。
+
+[有限相位证明](https://github.com/the-omega-institute/trureturing-experiments/blob/2154e3650d3fa6542022f34189af6d0bf555ca01/experiments/ch39-omega-research/replay/hurwitz-shell-exact-phase-menu-proof.txt) · [壳自同构精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/2154e3650d3fa6542022f34189af6d0bf555ca01/experiments/ch39-omega-research/replay/hurwitz-shell-exact-phase-menu-replay.py)
+
+## 相干相位副本提供的操作 {#ou-s-arc-coherent-phase-program}
+
+**模型 / 已论证。** 相位副本接口提供量子位 $c(z)=(|0\rangle+z|1\rangle)/\sqrt2$ 和固定酉控制。控制器访问相位副本及固定辅助态，零点标签对控制器不可访问。$n$ 个相同副本在 Dicke 层上写为 $p_z=\sum_{k=0}^n b_k z^k|k\rangle$，其中 $b_k^2=2^{-n}\binom nk$。令 $b=\sum_{k=0}^{n-1}b_kb_{k+1}$。对完整回返程序上的相对酉 $W$，实现标量 $z$ 的最坏范数误差至少为 $\sqrt{2-2b}$。这是因为 $\operatorname{Re}(\bar z\langle p_z,Wp_z\rangle)$ 的圆周均值是 $\operatorname{Re}\sum_k b_kb_{k+1}W_{k,k+1}\le b$。RH 和固定频率 Landau 平均给出的实际素数相位集合稠密，同一下界成立。循环置换 $|k\rangle\mapsto|k-1\rangle$（$k\ge1$）、$|0\rangle\mapsto|F\rangle$ 及 $|F\rangle\mapsto|n\rangle$ 达到该界，其中标志层 $F$ 初始为空。重叠恰为 $bz$。由二项分布的均值与方差可得 $2-2b\le 2/(n+1)+2^{1-n}$。
+
+若副本携带素数相位 $z=e^{ih\gamma}$，可在单回程电路中用该固定置换替代谱酉。算子守卫在置换的每个谱纤维上仍成立，相干输入也保持两个字面守卫与交叉伴随。高度归一化的 Landau 重叠恰乘以 $b$。一个量子位和一个空程序层已给出 $b=1/2$，而完整程序的回返仍具有上面的误差。此构造需要给定素数相位副本和对固定置换的相干控制。 [相位副本模型](appendix-g-finite-li-phase-access.md)
+
+在四元数程序辅助寄存器中取 $|1\rangle=i$、$|0\rangle=j$、$|F\rangle=k$，地址 $30030$ 的共轭循环 $i,j,k$，正好给出这个单副本置换。受守卫载体仍执行地址 $7$，电路需要对辅助置换进行相干选路。 [地址作用](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-gradient)
+
+若副本仅携带 Cayley 角 $\theta(\gamma)=2\arctan(1/(2\gamma))$，目标仍为 $e^{ih\gamma}$。对高度 $T$ 以下的正零点，用与实际标记无关的酉控制使完整回返误差一致趋零，当且仅当 $n/T^4\to\infty$。由 RH 的计数余项，可在 $[T/2,T]$ 内取两个间隔为 $\pi/|h|+o(1)$ 的实际零点纵坐标。它们的目标相位趋于对跖，Cayley 角之差为 $O_h(T^{-2})$。若 $n/T^4$ 有界，两程序的重叠保持为正。分别用目标输出计算 $\langle v_x,Wv_y\rangle$，得两误差至多 $\epsilon$ 时有 $|e^{ihx}-e^{ihy}|\,|\langle v_x,v_y\rangle|\le2\epsilon$。
+
+充分性使用维数 $n+2$ 的离散傅里叶基。相邻指标正交给出傅里叶格点概率的一阶圆矩 $b e^{i\theta}$，故平均弦误差平方是 $2-2b$。在已知 Cayley 弧上定义 $g_T(\theta)=\exp(ih/(2\tan(\theta/2)))$，在补弧上线性插值实相位，可作 Lipschitz 常数为 $O_h(T^2)$ 的周期延拓。在傅里叶基上施加固定的对角算子 $g_T$ 后，弦误差界给出 $O_h(T^2/\sqrt n)$ 的完整回返误差，所以 $n/T^4\to\infty$ 足够。该门槛计量的是指定相干模型的副本数。原端口能否实现固定傅里叶控制，以及它需要的时间，仍需另行确定。 [证明与区间复算](https://github.com/the-omega-institute/trureturing-experiments/tree/312948c5930c89a5718738d718702970d6de82ad/experiments/ch39-omega-research)
