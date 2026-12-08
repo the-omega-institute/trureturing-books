@@ -363,3 +363,69 @@ Append a closed four-leg detour with relative axes $a(\theta),b(\varphi)$ and th
 Fix $\theta_0>0$ sufficiently small and $\varphi_0=0$. The second-clock loss derivative in $\theta$ equals $-2D'(\beta^2\cos^2\theta_0)\beta^2\sin(2\theta_0)$ and is nonzero, while the derivative in $\varphi$ is zero. The first-clock derivative in $\varphi$ remains nonzero. The two total proper-time losses have an invertible Jacobian in the detour angles. Append the detour to the four-leg right chart. Vary the detour angles by the implicit function theorem so that the two proper times equal those of the fixed identity comparator at $t=0$. Both schedules have eight legs at the same round speed and fixed coordinate durations. Their signed endpoints are $e^{ti}$ and $1$. The detour preserves the right endpoint while providing the two timing adjustments. The actual S-arc port must supply these continuously tilted right drives for this construction.
 
 [Right-drive chart replay](https://github.com/the-omega-institute/trureturing-experiments/blob/465c84d6b046931a0867c8b31a764f290e91a275/experiments/ch39-omega-research/replay/native-continuous-right-guard-chart-replay.py) · [Two-clock detour replay](https://github.com/the-omega-institute/trureturing-experiments/blob/465c84d6b046931a0867c8b31a764f290e91a275/experiments/ch39-omega-research/replay/native-right-dual-clock-trim-replay.py)
+
+### Returning to the literal native frame for purified phase control
+
+At the canonical initial lift $1$, a continuous left transporter $q(s)$ moves a native left trigram $n$ to $\operatorname{Ad}_{q(s)}n$. For this to be a literal trigram $m$, it must satisfy $N(s)\cdot m=i\cdot n\in\{1,-1\}$, with $N(s)=q(s)i\bar q(s)$. On the actual S arc put $u=\cos^2 s$. In the fixed coordinate convention the signed Hopf components have magnitudes $(2u,2\sqrt{u(1-u)},1-u)/(1+u)$. Absorbing the signs into the trigram, the necessary equation is
+
+$$
+(2e_1-e_3-c)u+(e_3-c)+2e_2\sqrt{u(1-u)}=0,
+\qquad e_1,e_2,e_3,c\in\{1,-1\}.
+$$
+
+Squaring and testing the original signs leaves only $u\in\{0,1/5,1/2,1\}$. These are candidate stations for a fixed fibre history. At any of them with the dot-product equality, an appropriate marked fibre phase rotates the original trigram to the chosen target. If two nonparallel left trigrams must both remain literal, a stronger constraint applies. The 24 proper signed coordinate permutations act transitively on ordered cube pairs of either dot product $1$ or $-1$, and a rotation fixing a nonparallel pair is identity. Thus the left transporter must send the marked axis to a coordinate axis. On this S arc that limits the two-trigram construction to the seam and endpoints.
+
+For a same-register splice use a forward S and outer comparison with identical signed endpoints. Suppose both paths use the left-transport convention on the native carrier and leave the purification idle. Their final operators on the original auxiliary agree. Apply the actual reverse of the same fixed S path to both arms. This restores the registered lift and the exact purified auxiliary at the beginning of the comparison, with the same added clock history on both arms.
+
+Append the fixed-length purified phase control with repeated literal $g=2$ and its inverse. Use the same carrier word on the two arms, with coherent purifier controls compiling the desired scalar on one arm and identity updates on the other. Both literal half guards hold on every step in these slots, the registered clocks agree, and the final states share a ray with the prescribed phase. The phase can be programmed from the marked geometric integral and the retained spectral label. With the stated compensated forward paths the geometric charge contributes $-n\pi/2$. The native part starts in the actual returned frame, and reversing the comparison uses the actual inverses. The continuous left transport, retained coherent controls, and independently addressed purification are the physical premises of the splice.
+
+### The forward two-clock obstruction and terminal matching
+
+Use the unit S arc and outer semicircle at the same fixed planar speed. In the normalized Berger readings let $C=\sin^2s/(1+\cos^2s)$, $B=1-C^2$ and $H=(1+C)^2/4$, and write $\sigma$ for the side sign. The S-arm readings are $H+k^2w_S^2$ and $H+w_S^2+(k^2-1)(Cw_S+\sigma B/2)^2$, where $k=b/a$. The outer Hopf axis runs along the equator with unit base speed. Its spatial quaternion angular velocity is $N\times N'/2+w_O N$, so its throat vertical rate has magnitude $1/2$. Its readings are $1/4+k^2w_O^2$ and $1/4+w_O^2+(k^2-1)/4$.
+
+For $k\ne1$, matching both clock histories pointwise gives
+
+$$
+(Cw_S+\sigma B/2)^2=\tfrac14-(H-\tfrac14)/k^2.
+$$
+
+When $k^2<3$ the right side is negative at the seam. When $k^2>3$ it is positive everywhere. The bounded endpoint rates fix opposite square-root signs on the two sides and force incompatible limits at the seam. Thus $k^2=3$ is the only nonisotropic ratio with bounded continuous matching. At that ratio the forced endpoint limits of $w_S$ are $-\sigma/6$. The rate is antisymmetric and integrates to zero.
+
+Put $A=\sqrt{(1-H)/3}$. For $0<C<1$, the inequalities $(1-C)A<B/2<(1+C)A$ give $|w_S|<A$ and $|w_O|<1/2$. On the end intervals of length $\pi/6$ each, $C\le1/7$ and $(1/2-C/4)^2\le A^2\le (B/2)^2$. There $|w_S|\le1/4$ and $|w_O|\le3/10$. Thus $|\int w_O|\le13\pi/30$. The signed horizontal endpoint difference is $\pi/2$, so even without endpoint rest the forward signed endpoints differ by at least $\pi/15$ in angle.
+
+Terminal matching is attainable under the adjustable-axis controls. Start with the known one-clock forward pair that has common signed endpoints. Apply the same actual retrace on both arms. At the returned frame the fixed-speed closed detour has a two-clock loss image containing an open neighbourhood of its baseline value. Divide the remaining finite clock difference by a sufficiently large integer and realize that small loss adjustment per copy of the detour on one arm, using the baseline detour on the other. The detours return the same registered and auxiliary states after each copy. Coordinate times and both total Berger proper times agree, and the literal purified phase loop can then run at the returned frame.
+
+### Pointwise dual-clock matching with independent planar timing
+
+For $k^2=3$, allow the S and outer arcs to have independent instantaneous planar speeds and the same total coordinate time. Let $w$ be the S fibre rate, $Q=Cw+\sigma B/2$, $r=H+3Q^2$, and $K=w^2+H/4-Q^2/4$. Set the outer arclength derivative relative to S arclength to $\sqrt r$, and set the outer fibre rate to $-\sqrt{K/r}$. Then the outer squared speeds multiplied by $r$ are exactly the two S squared speeds. The minimum of $K$ over $w$ is nonnegative because $H(4-C^2)-B^2=(1+C)^2 C(2-5C/4)$. At the endpoints $K=w^2$ and $r=1$, so $w=0$ also gives outer fibre rest. Finishing both actual arcs and cancelling the signed horizontal endpoint difference requires
+
+$$
+\int_0^\pi\sqrt r\,ds=\pi,\qquad
+\int_0^\pi(w+\sqrt K)\,ds=\pi/2.
+$$
+
+Start with the bounded common-speed profile from the preceding obstruction. It has $r=1$ and the second integral at most $13\pi/30$. Cut it off on sufficiently short end intervals to impose rest. A small interior correction with nonnegative bump $b$ restores the first integral, since its derivative is $\int 3 C Q b/\sqrt r>0$ when the support lies on the first half with $Q>0$. Add a second nonnegative bump of variable area $A\in[0,\pi]$ supported on a first end interval of length $\ell$, disjoint from $b$. Because $C=O(\ell^2)$ there, it changes the first integral by $O(\ell^2)$ uniformly, and changes $r$ pointwise by $O(\ell)$ when its peak height is $O(\ell^{-1})$. The interior correction can therefore restore the first integral continuously for every $A$. At $A=0$ the second integral stays below $\pi/2$. At $A=\pi$ the term $\int w$ increases by $\pi$ and the possible loss of $\int\sqrt K$ on the bump interval is small. Thus some $A$ matches the second integral exactly.
+
+For this profile both planar arclengths finish at the same coordinate time. The two proper-time histories agree pointwise and both signed lifts have the same end. The speed ratio $\sqrt r$ can be chosen uniformly close to one by shortening the end intervals. A sufficiently slow overall time scale keeps the bounded profile subluminal. This construction uses independent planar timing and allows the required peak fibre rate to increase when the speed ratio approaches one.
+
+### A bounded schedule at the standard S-arc speed
+
+At the standard planar scale $av_S=1/3$, the independent-timing equations have a solution with $w(s)=A\sin s+B\sin s\cos s$. The solution in the coefficient box of radius $0.005$ about $(0.2785,-0.2431)$ is unique for this form. Use the half-angle coordinate $x=\tan(s/2)$ on the first half and $x=\tan((\pi-s)/2)$ on the second. On both halves $C=2x^2/(1+x^4)$. Writing $w=xW$ gives $K=x^2\widetilde K$ with a positive rational $\widetilde K$ throughout the box, which makes the phase integral regular at the endpoints.
+
+Enclose the two integrals and their coefficient derivatives by 8192 equal cells in $x$ on each half with outward integer rounding. For the two residuals $F$ of the arclength and phase equations, use the rational Newton matrix with rows $(0.2987,0.2836)$ and $(2.8810,-0.6089)$. The map $p\mapsto p-MF(p)$ has infinity-norm Lipschitz constant less than $0.111$ and centre displacement less than $0.002030$, so it contracts into the box. The interval replay also gives $|w_S|<0.36$, $|w_O|<0.68$ and $0.80<\sqrt r<1.14$. The two spatial squared speeds are below $1.30/9$ in the physical time convention. These bounds give both forward clock histories, fibre rest and the same signed endpoint at the stated S speed, with the outer instantaneous speed $v_S\sqrt r$.
+
+[Moving trigram replay](https://github.com/the-omega-institute/trureturing-experiments/blob/a3456b4f59dbd95c89923e15e98421577470249e/experiments/ch39-omega-research/replay/s-arc-literal-purifier-splice-replay.py) · [Common-speed obstruction replay](https://github.com/the-omega-institute/trureturing-experiments/blob/a3456b4f59dbd95c89923e15e98421577470249e/experiments/ch39-omega-research/replay/s-arc-outer-dual-clock-obstruction-replay.py) · [Independent-timing replay](https://github.com/the-omega-institute/trureturing-experiments/blob/a3456b4f59dbd95c89923e15e98421577470249e/experiments/ch39-omega-research/replay/s-arc-independent-speed-dual-clock-replay.py)
+
+### Sharp speed-ratio cost at a large fibre cap
+
+Let $e(M)$ be the infimum of $\|r-1\|_\infty$ for the two forward clock equalities, signed endpoint match and fibre rest, with $|w_S|,|w_O|\le M$ and an adjustable overall time scale. Put $A=\sqrt{(1-H)/3}$ and $w_{\rm eq}=\sigma(A-B/2)/C$, the bounded common-speed baseline. Let $J_{\rm eq}=\int_0^\pi \sqrt{K(s,w_{\rm eq})}\,ds$ and $\Delta=\pi/2-J_{\rm eq}>0$. Then
+
+$$
+\lim_{M\to\infty} M e(M)=\frac{3\Delta^2}{128}.
+$$
+
+To see the lower bound, suppose $M\|r-1\|_\infty\to\lambda$. At either endpoint use distance $y/M$ to that end. Since $C\sim y^2/(2M^2)$ and $Q+\sigma A\to\sigma$, the identity $r-1=3C(w-w_{\rm eq})(Q+\sigma A)$ and the cap bound $|w|/M$ by $\min(1,2\lambda/(3y^2))$ in the limit. In these scaled intervals $K/M^2-(w/M)^2$ tends uniformly to zero. The two ends can therefore add at most $8\sqrt{2\lambda/3}$ to the magnitude of the fibre integral. The error outside the scaled end intervals tends to zero as their scaled lengths grow. On the ends this follows from the $O(\|r-1\|_\infty/s^2)$ rate bound and on a fixed interior interval from continuity of the chosen square-root branch. Signed endpoint equality requires the addition to be at least $\Delta$.
+
+For sufficiency, when $\lambda>3\Delta^2/128$ choose a smooth compactly supported positive profile strictly below the endpoint envelope with integral greater than $\Delta/4$. Use it as $w/M$ at both ends with a common amplitude varying from zero to one. A small interior correction restores the outer arclength because its derivative against a supported bump is positive. The correction is $O(M^{-2})$ since the speed-ratio perturbation is $O(M^{-1})$ on length $O(M^{-1})$. The fibre integral varies continuously across $\pi/2$, and the strict margin of the profile gives both fibre caps. The interval replay encloses the constant between $0.0094158$ and $0.0094287$.
+
+[Standard-speed interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/85479a491f54de25b9f67a4e56f9b0f2e44aa00b/experiments/ch39-omega-research/replay/s-arc-bounded-independent-clock-replay.py) · [Sharp-constant proof](https://github.com/the-omega-institute/trureturing-experiments/blob/7bc45b81ebe2dcd79028ad2292a24bd2f8df20b5/experiments/ch39-omega-research/replay/s-arc-sharp-speed-ratio-cap-proof.txt) · [Rational enclosure replay](https://github.com/the-omega-institute/trureturing-experiments/blob/7bc45b81ebe2dcd79028ad2292a24bd2f8df20b5/experiments/ch39-omega-research/replay/s-arc-sharp-speed-ratio-cap-replay.py)
