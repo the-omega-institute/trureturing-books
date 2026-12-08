@@ -376,6 +376,40 @@ $$
 
 取 $a=b=c=d=1/3$。相位 $z=1$ 和 $z=-1$ 的最小实现维数都是四。两组态的两点与三点数据相同，定向四点乘积则分别为 $1/81$ 和 $-1/81$。Chien 与 Waldron 的例 2.5 给出了循环乘积的相位机制。Reff 的增益环谱也可推出等模长判据，把格拉姆矩阵写作 $I+rA$ 即可，其中 $A$ 为单位增益环的邻接矩阵。 [Chien–Waldron](https://arxiv.org/abs/1312.5393) · [Reff](https://arxiv.org/abs/1110.4554)
 
+取 $n\ge4$ 个有标号的单位向量，规定相邻内积模长为 $a_1,\ldots,a_n>0$，非相邻内积全为零。调整各向量的相位，使从 $1$ 到 $n$ 的路径条目为正实数。此时沿方向闭合的条目为 $a_nz$，其中 $|z|=1$。归一化环乘积就是 $z$。
+
+记 $B$ 为顶点 $2,\ldots,n-1$ 的主 Gram 块。其对角元为一，相邻条目为 $a_2,\ldots,a_{n-2}$。只要整个环可实现，$B$ 就正定。若 $B$ 有核向量，在两个端点补零后，它在整个半正定 Gram 下的二次型也为零，因此属于整个矩阵的核。第一个端点方程和沿路非零的相邻条目逐次迫使各坐标为零。
+
+::: {.theorem #thm-weighted-gram-cycle-phase title="带权环的可行相位与最小实现维数" lean="D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.raw_cycle_invariants D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.feasible_iff D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.rank_cases D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.realization_iff D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.phase_exists_and_tight"}
+设 $B$ 正定，$D=\det B$，$L$ 与 $R$ 分别为大小 $n-3$ 的首尾主块行列式。令 $C=\prod_{j=2}^{n-2}a_j$、$\sigma=(-1)^{n-1}$，并记
+$$
+s=1-a_1^2R/D,\qquad t=1-a_{n-1}^2L/D,\qquad
+\rho=a_1a_{n-1}C/D.
+$$
+可行相位恰好满足
+$$
+s,t\ge0,\qquad
+st\ge a_n^2+\rho^2-2\sigma a_n\rho\operatorname{Re}z.
+$$
+
+对给定权重，只要 $B$ 正定、$s,t\ge0$ 且 $st\ge(a_n-\rho)^2$，就有可行相位，反之也成立。相位 $z=\sigma$ 使右端取最小值。
+
+在内部块中配方，留下一个二维 Schur 补。它的对角元是 $s,t$，右上角是 $a_n\overline z-\sigma\rho$。最小实现维数等于 $n-2$ 加上这个块的秩。行列式不等式严格时，维数为 $n$。取等时维数为 $n-1$，除非 $s=t=0$、$a_n=\rho$ 且 $z=\sigma$。这三个等式成立时，维数为 $n-2$。
+:::
+
+::: {.theorem #thm-weighted-gram-cycle-completion title="最低秩与五态不等权构造" lean="D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.corank_two_iff D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.complete_corank_two D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.unequal_five_state"}
+要构造所有维数恰为 $n-2$ 的情形，任取一个正定的内部路径 $B$，并令
+$$
+a_1=\sqrt{D/R},\qquad a_{n-1}=\sqrt{D/L},\qquad
+a_n=C/\sqrt{LR},\qquad z=\sigma.
+$$
+这三个权重使 Schur 补为零。反过来，Schur 补为零也迫使三条模长与相位取上述值。
+
+例如五个顶点可取 $a_2=1/3$ 与 $a_3=1/2$。于是 $D=23/36$、$L=8/9$、$R=3/4$。五条边的模长平方依次为 $23/27,1/9,1/4,23/32,1/24$，彼此不同。这组权重只允许相位 $+1$，最小实现维数为三。
+:::
+
+Arroyo、Castro 与 Fillman 在周期 Jacobi 矩阵的闭合谱隙分类中已经给出五周期族，允许整体缩放与循环换标。上面的路径构造给出任意指定权重的实现判断和维数。[Arroyo–Castro–Fillman，定理 1.9(b)](https://arxiv.org/pdf/2308.12373#page=5)
+
 ### 10.4.1 无时间诠释：格拉姆几何如何约束因果相容空间？ {#sec-timeless-gram-causality}
 
 > **作者原话**：“顺序无关的本质就是根本不存在前后的时间......因果就是这样必然”,这句话直接把人类困扰了两千五百年的“时间之谜”与“休谟因果死结”一刀劈开了。
