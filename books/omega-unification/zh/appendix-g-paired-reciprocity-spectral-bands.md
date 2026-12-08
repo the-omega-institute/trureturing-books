@@ -329,3 +329,46 @@ $$
 为证明该式，置 $B_r=\binom{p+r-1}{r}$、$V_{ri}=\xi_i^r$，其中 $0\le r<d$。取坐标 $z_r=\varepsilon^r B_r\sum_i V_{ri}c_i b_i$。由逆 Vandermonde 矩阵得 $\|b\|_\infty=O(\varepsilon^{-(d-1)}\|z\|_\infty)$。在 $[0,T]$ 上，$h$ 有界，所以 $(1-\varepsilon\xi_i h)^{-p}$ 的幂级数取前 $d$ 项后有一致余项 $O(\varepsilon^d)$。乘以 $Wc_i b_i$ 并求和，以一致范数得 $G_{b,p}=W\sum_r z_r h^r+O(\varepsilon\|z\|_\infty)$。因 $h$ 严格递增，范数 $N(z)=\|W\sum_r z_r h^r\|_\infty$ 与系数范数等价。因此，在 $z$ 坐标中，应答的精确单位球夹在 $N$ 单位球的两个伸缩之间，伸缩因子都趋于一。
 
 在这些有界球内，$\varepsilon^{d-1}b_i$ 一致收敛至 $(V^{-1})_{i,d-1}z_{d-1}/(c_i^0 B_{d-1})$。$(V^{-1})_{i,d-1}$ 是 $\xi_i$ 处的拉格朗日插值多项式的最高次项系数，即 $\prod_{j\ne i}(\xi_i-\xi_j)^{-1}$。对收敛的球取上确界即得公式，当 $d=1$ 时使用空乘积。对 $i$ 取最大即得 $\varepsilon^{d-1}C_p$ 的极限。若正的振幅质量固定，尖锐公式中的噪声上限为 $\varepsilon^{d-1}$ 量级。
+
+## 连续振幅谱带的对数稳定性 {#ou-native-continuous-reflection-stability}
+
+令 $J=[A,B]\subset(0,1)$ 为固定的正长度谱带，$\nu$ 为 $J$ 上已知的径向律。符号分配未知，正负两侧的质量分别为 $(1\pm g)d\nu/2$，其中 $|g|\le1$。取 $c(v)=2^k v^{(k-1)/2}$，记 $\sigma=cg\,d\nu$。反射对称即 $\sigma=0$。以
+$$
+\|\sigma\|_{\rm BL}
+=\sup_{\|f\|_\infty\le1,\ \operatorname{Lip}(f)\le1}
+  \left|\int_J f\,d\sigma\right|
+$$
+衡量分离间隔。由于 $c$ 与 $1/c$ 在 $J$ 上都是有界 Lipschitz 函数，$g\,d\nu$ 的同一范数可与此范数比较。
+
+固定 $1\le p\le m$。以互反对 $\mathbf t\in[0,T]^p$ 查询，真实均值为 $F_\sigma(\mathbf t)=\int_J\prod_j(1-vt_j)^{-1}\,d\sigma(v)$。误差在抽取随机种子之前固定，绝对值至多为 $\eta$。记 $G_\sigma(t)=F_\sigma(t,\ldots,t)$。上面的单纯形恒等式可在此有界积分内使用，因此整个查询立方体上的一致范数等于对角线上的一致范数。
+
+对充分小的正 $\eta$，用 $O(\log(1/\eta))$ 个固定对角线查询，可以零误判地检验有界 Lipschitz 范数分离间隔大于 $C/\log(1/\eta)$ 的所有备择输入。若 $\nu$ 在某个区间上支配 Lebesgue 测度的一个正倍数，则即使允许任意多次随机自适应查询，$1/\log(1/\eta)$ 仍是尖锐阶。此时在任意正噪声下，一个固定的正全变差分离间隔仍不可检验，只要两类误判上限之和小于一。
+
+**上界。** 置 $s=\|G_\sigma\|_{\infty,[0,T]}$。对任意固定圆盘 $|z|\le R$，其中 $T<R<1/B$，解析延拓由同一常数 $M$ 控制，因为 $\|\sigma\|_{\rm TV}\le\max_J c$。取 $0<r<T/4$，在沿 $[T/2,3T/4]$ 切开的圆盘上应用两常数定理，得 $\sup_{|z|=r}|G_\sigma(z)|\le M^{1-\theta}s^\theta$，其中 $\theta>0$ 是割线的调和测度在小圆周上的最小值。强极大值原理与紧致性保证其为正。当 $s=0$ 时用解析函数恒等定理。$n$ 次 Taylor 系数为 $\binom{p+n-1}{n}\int v^n\,d\sigma(v)$，故 Cauchy 公式给出 $|\int v^n\,d\sigma(v)|\le M^{1-\theta}s^\theta r^{-n}$。
+
+对范数定义中的每个检验函数 $f$，Jackson 逼近在 $J$ 上给出次数至多为 $n$ 的多项式 $Q_n$，一致误差为 $O_J(1/n)$，且一致范数有界。将 $J$ 仿射变换至 $[-1,1]$ 后，$Q_n$ 的 Chebyshev 系数绝对值至多为该一致范数的两倍。对仿射变换后的 Chebyshev 多项式应用三项递推，单项式系数绝对值之和由 $C_0^n$ 控制，其中固定常数 $C_0>1$ 已吸收不同次数的求和。因此
+$$
+\|\sigma\|_{\rm BL}\le C_J\big(n^{-1}+C_1^n s^\theta\big).
+$$
+取 $\log(1/s)$ 的充分小固定正倍数并向下取整为 $n$，即得 $s\downarrow0$ 时的上界。
+
+为从带噪查询得到该上界，取 $G_\sigma$ 在零点的 $n$ 次 Taylor 多项式。在 $[0,T]$ 上，一致误差至多为 $M(T/R)^{n+1}/(1-T/R)$，故可取 $n=O(\log(1/\eta))$ 使误差至多为 $\eta$。在 $\cos(j\pi/N)$ 到 $[0,T]$ 的仿射像处查询，其中 $0\le j\le N$，$N=\lceil\pi n\rceil$。次数至多为 $n$ 的多项式与 $\cos\phi$ 的仿射像复合，所得三角多项式的次数至多为 $n$。由 Bernstein 导数不等式及最近的网格点，其一致范数至多为节点最大绝对值的两倍，因为 $n\pi/(2N)\le 1/2$。若有应答的绝对值大于 $\eta$，则拒绝原假设。在接受时，真实节点值绝对值至多为 $2\eta$，Taylor 多项式在节点处绝对值至多为 $3\eta$，完整真实应答的一致范数至多为 $7\eta$。对数上界控制一切被接受输入的分离间隔，原假设始终通过。
+
+**下界。** 设 $\nu$ 在 $[a,b]\subset J$ 上支配 Lebesgue 测度的正倍数，该区间的中点和半长分别为 $a_*$ 与 $\ell_*>0$。在 $[a,b]$ 上置 $\phi(v)=\arccos((v-a_*)/\ell_*)$。取充分小的固定 $h_0>0$，有符号测度 $d\sigma_n=h_0\sin(n\phi(v))\,dv$ 在区间外延拓为零。由于在该区间上 $h_0\,dv\le c\,d\nu$，它可由允许的符号分配实现，记 $\sigma_n=cg_n\,d\nu$。在角度坐标中，密度为 $h_0\ell_*\sin(n\phi)\sin\phi$。它正比于 $\cos((n-1)\phi)-\cos((n+1)\phi)$，故所有低于 $n-1$ 次的矩都为零。取任意固定 $BT<q<1$，核关于 $v$ 的级数尾项给出 $\|G_{\sigma_n}\|_\infty=O(q^n)$，其中较大的几何比吸收了二项式系数的多项式增长。
+
+当 $n\ge2$ 时，在 $a_*+\ell_*\cos\phi$ 处的累积有符号质量为
+$$
+S_n=\frac{h_0\ell_*}{2}
+\left(-\frac{\sin((n-1)\phi)}{n-1}+\frac{\sin((n+1)\phi)}{n+1}\right)
+=\frac{h_0\ell_*}{n}\cos(n\phi)\sin\phi+O(n^{-2}).
+$$
+总有符号质量为零。分部积分给出 $\|\sigma_n\|_{\rm BL}=\int_J|S_n(v)|\,dv$。取在 $A$ 处为零、导数为 $-\operatorname{sgn}S_n$ 的函数即可取等。其绝对值至多为 $B-A<1$。在角区间的中间一半内，$\sin\phi$ 有正下界，而充分大 $n$ 时 $|\cos(n\phi)|$ 的完整周期给出一致的正积分。因此该范数有 $n^{-1}$ 量级的正下界。对 $|\sin(n\phi)|\sin\phi$ 积分给出全变差的一致正下界。取足够大的 $n=O(\log(1/\eta))$，使整个查询立方体上的应答绝对值至多为 $2\eta$。它与零的中点在两种输入下均为允许应答，故任意随机自适应策略在两种输入下的应答历史同分布。它在该对输入上的两类错误概率之和为一。这给出所述下界。对任意正噪声，取 $n$ 充分大即可得到全变差结论。
+
+**向有限 $\zeta$ 径向律转移。** $J$ 上的极限条件律密度正比于 $1/\sqrt{v(1-v)}$，满足下界假设。对 $J$ 上另一已知径向律 $\nu_X$，令 $D_X=W_1(\nu_X,\nu)$，取达到该距离的耦合 $(V_X,V)$。令 $g_X(V_X)=\mathbf E[g_n(V)\mid V_X]$，它的绝对值至多为一。对有界 Lipschitz 检验函数 $f$，有符号积分的改变量为
+$$
+\left|\mathbf E\!\left[g_n(V)\big(c(V_X)f(V_X)-c(V)f(V)\big)\right]\right|
+\le \operatorname{Lip}(cf)D_X .
+$$
+这一估计对有界 Lipschitz 范数的检验函数和全部互反查询核一致为 $O(D_X)$。取连续律下的应答范数至多为 $\eta$ 的见证。若 $\eta\ge C D_X$ 且固定的 $C$ 充分大，则有限律下的应答至多为 $2\eta$，有界 Lipschitz 分离间隔只损失 $O(\eta)$。中点论证由此给出同一对数下界。
+
+对正 $\zeta$ 零点纵坐标的有限预解式谱律，有 $D_X=O_J(X^{-1/2})$。在标量偏差的 Abel 求和中，在两个区间 $I_J$ 上使用径向检验 $f(x(y)^2)$。该函数与 $(1+y^2)^{-1}$ 的乘积在各区间上都是 Lipschitz 函数，变差由 $\|f\|_\infty+\operatorname{Lip}(f)$ 的常数倍控制。因此在抵消共同预解式因子后的加权和中，计数余项为 $O_J((\|f\|_\infty+\operatorname{Lip}f)\log\sqrt X)$，包括端点原子。对任意这样的径向检验及归一化函数 $1$，主项中的 $\log y$ 修正因反演而消失。归一化量是 $\sqrt X\log\sqrt X$ 量级。从每个 Lipschitz 检验函数减去 $f(A)$ 可控制其上确界，再由 $W_1$ 的对偶公式得到所述速率。因此，对 $\eta\downarrow0$ 且 $\eta\ge C_J X^{-1/2}$，实际有限径向谱律具有尖锐的对数检验阶。冻结的经典 RH [@thm-ou-ch03-imported-rh] 提供实纵坐标模型。检验中的未知输入是已知径向律的符号分配。
