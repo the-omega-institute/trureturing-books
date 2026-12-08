@@ -678,6 +678,8 @@ In each plane the difference before the multiplier is at most $C s_\theta B_X^2\
 
 At $k+1$ widths use the norming design for $H_X,\mathcal P_{k-1}$ and apply the quotient inequality to the reconstructed vectors. The signed residue formula gives estimates of $d_i m$ with maximal vector error at most $C d\,\xi/(s_\theta B_X\beta_X)$. Since $m$ is unit, the longest-vector procedure above recovers the offsets modulo one sign with the same order of error. For the lower bound take a common frame with $m$ in the weak direction and compare $p=0$ with $p=t$, $0\le t\le1$. The two projected readings differ by at most $C s_\theta B_Xt$ at every width. Their pointwise midpoint gives the same perturbed reply under both laws, including along adaptive transcripts. The two offset vectors are distance $td$ apart modulo sign because $\mathcal L_X(1)=1$. Taking $t$ of order $\min(1,\xi/(s_\theta B_X))$ gives the lower bound.
 
+<a id="ou-native-coalescing-target-parity"></a>
+
 ### Band-qualified parity for coalescing zeta targets
 
 Now take a fixed number $k$ of actual zeta target atoms with $y_i=x_i/X\to1$, still distinct at every finite scale. Keep the shared orthonormal frame class, the two calibrated planes and deterministic bounded projection noise above. For every distinct width tuple $R$ in $K$, retain $h_R=I_RH_X$ and $W_R=\mathcal L_X(h_R)$. All orders in this subsection hold for sufficiently large $X$. Constants depend on the fixed $k,K,c,C$ and are uniform in width and target gaps, plane angle, admissible radius $d$ and noise radius.
@@ -706,7 +708,7 @@ Recovery is exact at $E=0$. For every $E\ge0$ there is also the monotone lower b
 $$
 \mathfrak R_X^{\mathrm{ad}}\gtrsim d\max\left\{\min\left(\Delta,\frac{\sqrt{\Delta E}}B\right),\min\left(1,\frac EB\right)\right\}.
 $$
-Thus, with model constants fixed, the low-noise range is sharp and the existing saturation order is $\Theta(d)$ for $E\ge C_0 B$. The two-target result below resolves every noise radius when $1\in\operatorname{int}K$. The sharp adaptive middle-noise order for even $k\ge4$ remains open. For endpoint bands, $k=2$ has a [sharp adaptive low-noise order](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-low-noise), an [angle-uniform cube-root window](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-cubic-window), and an [all-noise matching law when $s_\theta$ is bounded below, with uniform unequal bounds for arbitrary angles](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise). That section also gives the actual midpoint comparison, actual-zeta realization of the fifth-root range and an anisotropic counterexample to the angle-uniform $E$-only law. The exact order for vanishing angles outside the proved regimes remains open. The [endpoint appendix](appendix-g-native-width-band-endpoint.md#ou-native-two-width-band-endpoint) retains the sharp rate for every distinct pair and the optimal predeclared two-width endpoint order.
+The [sharp all-noise adaptive law for every fixed even $k$](appendix-g-native-even-target-adaptive-width.md#ou-native-even-target-adaptive-width) completes this result when $1\in\operatorname{int}K$, with the cubic middle range, the linear term and the exact saturation scale. The two-target proof below retains its direct construction. For two targets in an endpoint band, the [general endpoint bounds](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise) cover all noise radii and match for angles bounded below. The [signed all-angle theorem](appendix-g-native-endpoint-angle-transition.md#ou-native-signed-endpoint-all-noise) gives matching bounds within its scale sector and the [actual zeta construction](appendix-g-native-endpoint-angle-transition.md#ou-native-signed-endpoint-actual-three-regimes) realizes three recovery regimes. The [endpoint comparison](appendix-g-native-width-band-endpoint.md#ou-native-endpoint-optimal-adaptation-gain) gives the optimal gain over predeclared widths.
 
 The recovery results and integral identities in this subsection are written proofs. The actual zeta input is the earlier [real-axis resolvent asymptotic](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale) and the compactified Stieltjes limit established on this page. The book's frozen classical RH [@thm-ou-ch03-imported-rh] identifies the complete nontrivial zero spectrum with real critical-line ordinates. The real-axis asymptotic and the parity calculation still require their respective analytic arguments.
 
@@ -786,6 +788,8 @@ w_i|y_i-y_*|
 $$
 Using $y_*$ as a candidate center gives $\Delta_w\le C W_R$. If $W_R$ is above the threshold, the uniform upper bound on $\Delta_w$ gives the same conclusion. Thus every design satisfies $W_R\gtrsim\Delta_w$, and the tuned design attains the reverse bound. All finite-scale weights are positive, and distinct targets cannot share one center, so $\Delta_w>0$. The fixed-design two-frame lower bound does not use width separation. Applying $W_R\gtrsim\Delta_w$ there and the upper bound for the tuned separated design proves the stated sharp risk over all predeclared designs.
 
+<a id="ou-native-even-target-low-noise"></a>
+
 We prove the even-case low-noise adaptive lower bound. The estimates above give $c\Delta\le W_R\le C$ uniformly over all distinct tuples, including collision approaches, and the tuned separated design supplies the matching upper bound. Before choosing a strategy, choose a sufficiently small fixed $c_1>0$ and fix
 $$
 a=c_1\sqrt{E/\Delta},\qquad t=c_1\sqrt{\Delta E},\qquad q=\sqrt{1+a^2},
@@ -852,6 +856,8 @@ $$
 Y_1(r)-Y_0(r)=-2B_X\eta\sin\alpha\,e.
 $$
 Since $\|P_\ell e\|\le s_\theta$ and $M_X$ is bounded below, the true conditional planar differences are $O(s_\theta B_X^2\eta^2)$. Choosing $c$ small puts the fixed transcript in both admissible noise balls. The difference and sum of the offset vectors have maximal norms $d\lambda W_R$ and $d\eta$, respectively. Their distance modulo sign is therefore $d\min(\lambda W_R,\eta)\asymp d\eta$. This proves the lower bound for every deterministic adaptive strategy with at most $k$ queries. A fixed separated $k$-width design gives the matching upper bound.
+
+<a id="ou-native-two-target-all-noise"></a>
 
 ### Sharp recovery of two coalescing targets at every noise radius
 

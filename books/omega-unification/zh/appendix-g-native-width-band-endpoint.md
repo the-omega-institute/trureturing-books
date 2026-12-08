@@ -963,3 +963,23 @@ $$\frac{E_c}{B^{4/3}}\asymp(\log X)^{2/3}.$$
 在有界夹角的饱和半径 $E=B^{4/3}$，扇区定理给出匹配的小角风险
 $$\mathfrak R_X^{\mathrm{ad},2}(B^{4/3})\asymp d\left(\frac{g^3}{B}\right)^{2/9} \asymp d(\log X)^{-2/9},$$
 而小角上限要到 $E_c$ 才达到。这同时证明实际固定 $d$ 的可实现性和所要求的饱和半径分离。
+
+## 自适应选择第二宽度的最大收益 {#ou-native-endpoint-optimal-adaptation-gain}
+
+在确定性双目标端点模型中，设 $\mathfrak R_{\rm ad}(E)$ 为至多两次成对宽度查询的自适应风险，$\mathfrak R_{\rm fix}(E)$ 为最优预先选定宽度对的风险。若 $B^3\lesssim w^4D$，两者之比在 $E>0$ 上的下确界为 $(wD)^{1/3}$ 量级，对全部正夹角一致，并在 $E_f=B^2D/w$ 达到该量级。夹角有正下界时，整个端点模型中这个下确界为 $\max\{(wD)^{1/3},(BD)^{1/4}\}$ 的量级。两种实验使用相同的合法半径 $d$。
+
+[最优固定设计](#ou-native-two-width-endpoint-optimum)中的权重与 $w/D$ 同阶。若 $\delta=0$，则 $w/D=1$。若 $\delta>0$，则 $w=g$，且 $g/(g+\delta)\asymp\min(1,g/\delta)$。因此固定设计的风险为 $(d/B)\min(B,\sqrt{wE/D})$ 的量级，其饱和尺度为 $E_f$。记 $C(E)=(Bw^2E)^{1/3}$、$E_-=wB^2$、$E_c=B^2/w^2$，则 $E_-/E_f=w^2/D\to0$ 且 $E_f/E_c=wD\to0$。
+
+当 $0<E\le E_-$ 时，由[自适应低噪声结果](#ou-native-two-width-endpoint-low-noise)可得风险比为 $\sqrt D$ 的量级，且 $\sqrt D\ge(wD)^{1/3}$。当 $E_-\le E\le E_f$ 时，用[端点一般上下界](#ou-native-two-width-endpoint-all-noise)中的立方根下界除以固定设计的平方根表达式，得到
+$$
+\frac{C(E)}{\sqrt{wE/D}}=(wD)^{1/3}(E_f/E)^{1/6}.
+$$
+当 $E\ge E_f$ 时，截断立方根下界至少为它在 $E_f$ 的值，最优固定设计风险至多为 $d$。三段合起来给出对夹角一致的下界。在 $E_f$ 处，自适应上界中的立方根项为 $B(wD)^{1/3}$，角度项至多为 $E_f/D=B^2/w$。若 $B^3\lesssim w^4D$，后者至多为前者的常数倍。该处固定风险为 $d$ 的量级，因此得到匹配的风险比。
+
+更一般地，在自适应风险具有匹配包络时，令 $F_s(E)=(BsE^3)^{1/5}$。夹角有正下界时，比较公式可取 $s=1$。[带符号位移的全夹角定理](appendix-g-native-endpoint-angle-transition.md#ou-native-signed-endpoint-all-noise)在 $\rho=w^3/B\le\rho_0$、$B^3\le C_a w^7$ 的条件下使用 $s=s_\theta$。匹配的高噪声包络由 $C(E)$ 与 $\min(E/D,F_s(E))$ 取最大值后截断给出。
+
+在 $E_f$ 之前，这些自适应项均未截断，因为 $C(E_f)/B=(wD)^{1/3}\to0$，且 $E_f/(BD)=B/w\to0$。除以 $\sqrt{wE/D}$ 后，立方根项对应的比值按 $E^{-1/6}$ 下降，角度项对应的比值是 $E^{1/2}$ 与 $E^{1/10}$ 各乘正系数后取较小值，随 $E$ 上升。角度项首次达到立方根项时，$E/D$ 与 $F_s(E)$ 均已达到立方根项。令
+$$
+E_\times=\max\{\sqrt B\,wD^{3/2},\sqrt B\,w^{5/2}s^{-3/4}\},\qquad E_*=\min(E_f,E_\times).
+$$
+这里 $E_\times/E_-\ge(D/B)^{3/2}\to\infty$。结合低噪声比较及 $E_f$ 之后不减的自适应包络，风险比下确界为 $(wD)^{1/3}(E_f/E_*)^{1/6}$ 的量级。当 $s=1$ 时，$E_\times$ 中第一项较大或相等。由比较表达式可得，$E_\times<E_f$ 当且仅当 $B^3>w^4D$。代入可得该情形下风险比为 $(BD)^{1/4}$ 的量级，$E_\times\ge E_f$ 时则为 $(wD)^{1/3}$ 的量级。这两个尺度之比为 $(B^3/(w^4D))^{1/12}$，因此若要求立方根收益在一族参数中对所有正夹角一致成立，$B^3\lesssim w^4D$ 也是必要条件。
