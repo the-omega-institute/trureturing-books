@@ -461,6 +461,86 @@ $$
 
 Indeed, reducing a fraction in either parity class removes only an odd common factor, preserves its class and improves any fixed positive-exponent approximation bound. Conversely, ordinary approximants can first be reduced; errors tending to zero cannot come from finitely many reduced fractions of bounded denominator. Every reduced pair has at least one odd entry and belongs to one of the two classes. At each exponent, at least one class contains infinitely many of the approximants. Multiplying the error by $q$ proves the equality. In particular $\mu=2$ forces both parity exponents to be one and the full logarithmic heat-escape limit to be $1/2$. It supplies no pair of fixed positive comparison constants valid at every small time. The earlier Pell argument gives the stronger uniform constant bounds.
 
+**Can the two escape exponents be prescribed independently?** The preceding formulas reduce the analytic question to approximation in two parity classes. The next construction shows that there is no hidden exponent constraint between the classes. The concrete examples that follow retain stronger uniform constants and explicit witness times.
+
+::: {.remark #rem-appm-attainable-escape-spectrum title="The full escape-exponent spectrum of the two-frequency heat model (manual derivation)"}
+Let $L(\alpha)$ and $U(\alpha)$ denote the lower and upper limits of the preceding logarithmic heat-escape ratio. Then
+
+$$
+\{(L(\alpha),U(\alpha)):\alpha\in[1/2,3/4]\setminus\mathbb Q\}
+ =[0,1/2]\times[1/2,\infty].
+$$
+
+The second interval includes infinity. More strongly, every prescribed pair is realized by continuum many frequencies in every nonempty open subinterval of $(1/2,3/4)$. All these models retain wholly simple endpoint spectra and the preceding uniform vertical bound. This is a **manual derivation, not checked in Lean**; it gives no escape rate for the actual $\xi$ heat kernel.
+:::
+
+**It suffices to control convergents.** Retain $P_n,Q_n,e_n,A_{n+1}$, let $c(n)$ record the convergent's parity class, and put $b_n=-\log e_n/\log Q_n$ when $Q_n>1$. For class $c$, let $B_c$ be the upper limit of $b_n$ over its indices, with $B_c=1$ if the class has only finitely many indices. We first prove
+
+$$
+w_c(\alpha)=\max\{1,B_c\},\qquad
+\frac1{(a_{n+1}+2)Q_n}<e_n<\frac1{a_{n+1}Q_n}.
+$$
+
+The error bounds follow from $a_{n+1}<A_{n+1}<a_{n+1}+1$ and $Q_{n-1}\le Q_n$. To exclude exceptionally good approximants missed by the convergents, first prove that $0<q<Q_{n+1}$ implies $|\alpha q-p|\ge e_n$. Consecutive convergent vectors form a unimodular integer basis, so write $(p,q)=r(P_n,Q_n)+s(P_{n-1},Q_{n-1})$ with integers $r,s$. If the error were less than $e_n$, alternating errors would give $|r-sA_{n+1}|<1$. If $s=0$, positivity of $q$ forces $r\ge1$; $r=0$ or opposite signs also make the inequality impossible. Both cannot be negative because $q>0$. Hence $r,s\ge1$. Integrality and $A_{n+1}>a_{n+1}$ give $r\ge sa_{n+1}$ and thus $q\ge sQ_{n+1}$, a contradiction.
+
+For sufficiently large $q$, choose $Q_n\le q<Q_{n+1}$. If $e=|\alpha q-p|<1/(2q)$, the preceding lower bound gives
+
+$$
+|pQ_n-P_nq|\le Q_ne+qe_n\le(Q_n+q)e<1.
+$$
+
+The integer determinant vanishes, so $(p,q)=d(P_n,Q_n)$ for an integer $d\ge1$. If the original pair belongs to either permitted parity class, $d$ is odd and preserves that class. For each $v>1$, all sufficiently large denominators satisfying $e<q^{-v}$ therefore come from convergents in the same class, and
+
+$$
+e_n<d^{-v-1}Q_n^{-v}\le Q_n^{-v}.
+$$
+
+Unbounded approximant denominators force unbounded convergent denominators: otherwise there are only finitely many positive errors $e_n$, and $de_n$ cannot tend to zero. Consequently $v>\max\{1,B_c\}$ excludes unbounded-denominator approximations of this quality. Conversely, if the class has infinitely many indices, its convergents themselves supply approximations for every $0\le v<B_c$. The already proved $w_c\ge1$ handles the endpoint and finite-index cases. This proves the claimed equality, including an infinite upper limit.
+
+**An odd tail cycles through all three states.** Fix any finite continued-fraction prefix whose last denominator exceeds one. Choose every subsequent partial quotient odd. Modulo two, each convergent vector is one of $(0,1),(1,0),(1,1)$, and consecutive vectors differ. Odd partial quotients make the recurrence
+
+$$
+v_{n+1}=v_n+v_{n-1}\pmod2.
+$$
+
+After any consecutive states $u,v$, the successive states are $u+v,u,v,u+v,\ldots$. Thus every three tail steps contain one odd/odd index and two opposite-parity indices. The partial quotients' sizes do not change this schedule.
+
+Prescribe $W,V\in[1,\infty]$ independently as the targets $w_{\mathrm{opp}}=W$, $w_{\mathrm{oo}}=V$. At each tail index $n$, set $T_n$ to its class's target if finite, and to $n+2$ if that target is infinite. Let $k_n$ be the least positive odd integer at least $Q_n^{T_n-1}$, freely choose $\eta_n\in\{0,1\}$, and set
+
+$$
+a_{n+1}=k_n+2\eta_n,\qquad
+Q_n^{T_n-1}\le a_{n+1}<Q_n^{T_n-1}+4.
+$$
+
+This recursively defines an infinite simple continued fraction. Consecutive convergents give strict alternating brackets of length $1/(Q_nQ_{n+1})\to0$, determining a limit $\alpha$ with $0<|\alpha-P_n/Q_n|<1/(Q_nQ_{n+1})$. If the limit were rational $A/B$, that nonzero distance would be at least $1/(BQ_n)$, contradicting $Q_{n+1}\to\infty$. The limit is therefore irrational.
+
+For a class with finite target $S\ge1$, the error bounds give directly
+
+$$
+S<b_n<S+\frac{\log(1+6/Q_n^{S-1})}{\log Q_n}
+ \le S+\frac{\log7}{\log Q_n}.
+$$
+
+Thus $b_n\to S$ along that class, including $S=1$, where the partial quotient is only $1$ or $3$. For a class with infinite target, the same bounds give $b_n>n+2$. Each class has infinitely many indices, so the convergent formula proves $w_{\mathrm{opp}}=W$ and $w_{\mathrm{oo}}=V$, with no further constraint.
+
+**Local realization and the exponent spectrum.** At the first differing bit of two binary choice sequences, their preceding denominators and $k_n$ agree, but their next partial quotients differ by two. Repeated floor and reciprocal operations uniquely recover an irrational number's infinite simple continued fraction. Distinct sequences therefore give distinct frequencies, yielding continuum many in every fixed-prefix cylinder. To place a cylinder in a prescribed open interval $I\subset(1/2,3/4)$, take a sufficiently long prefix of any irrational number in $I$. Its cylinder has endpoints
+
+$$
+\frac{P_n}{Q_n},\qquad
+\frac{P_n+P_{n-1}}{Q_n+Q_{n-1}},\qquad
+\text{diameter}=\frac1{Q_n(Q_n+Q_{n-1})}\longrightarrow0.
+$$
+
+The chosen irrational lies in the cylinder's interior, so eventually its entire closure lies in $I$. Begin the odd-tail construction only after this prefix. For a finite rational target $S-1=r/s\ge0$, the comparison defining $k_n$ is exactly $k_n^s\ge Q_n^r$. Rational finite targets and infinite targets, together with a computable binary sequence, therefore give a computable frequency. General real targets give an existence statement, with no uniform computability or feasible complexity claim.
+
+Finally set $W=1/(2L)$, taking infinity when $L=0$, and $V=2U$. The preceding analytic escape formulas give the whole stated rectangle; the reverse inclusion follows because both parity exponents are at least one. Even after fixing the ordinary irrationality exponent $\mu=1+M$, the complete attainable spectrum is exactly characterized by
+
+$$
+\max\left\{\frac1{2L},2U\right\}=M
+$$
+
+with $1/0=\infty$. For finite $M$ this is the union of two rectangle edges; for $M=\infty$ it is $L=0$ or $U=\infty$. The ordinary exponent retains only the maximum of the two independent parity mechanisms.
+
 **One fixed computable counterexample.** Define
 
 $$
