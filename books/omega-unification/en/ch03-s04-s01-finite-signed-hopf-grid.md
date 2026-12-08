@@ -58,6 +58,153 @@ An integer quaternion gives a rational Hopf direction and cannot reach these dia
 
 For a finite calibration, $(0,8,3,-3)$ has $N=82$ and direction $(23,24,-24)/41$. Its least squared singular value is $529/3362$. An exact check of all $40{,}536$ nonzero labelled $D_4$ preparations with $N\le128$ finds no larger value. For $p=529/3362$ the test compares $\operatorname{tr}(B^{\mathsf T}B)-2p$ and $\det(B^{\mathsf T}B-pI)$ by rational arithmetic. Both would be strictly positive if both eigenvalues exceeded $p$. There are $96$ attainments, with least squared norm $82$.
 
+### Sharp denominator loss in Hopf phase inversion {#ou-hopf-conditioning-denominator-gap}
+
+`ARGUED` Use the memory-variance map of a fixed Hopf fiber and let $\lambda(x)$ be its smaller squared singular value. Write $\Delta(x)=1/6-\lambda(x)$ and $x=a/D$ for a rational unit direction with least positive denominator $D$. Then $\Delta(x)\ge1/(9D)$. The sharp lower-envelope constant for $D\Delta(x)$ as $D\to\infty$ is $2/(3\sqrt3)$. For integral quaternion rays in $D_4$ of squared norm $N$, one has $\Delta\ge2/(9N)$ and the sharp corresponding constant for $N\Delta$ is $4/(3\sqrt3)$. [Hopf memory-variance matrix and Pell preparations](#ou-finite-signed-hopf-memory-variance)
+
+Put $r_i=x_i^2$. The trace and determinant of the two-by-two Gram matrix are $(1+\sum_i r_i^2)/4$ and $3r_1 r_2 r_3/4$. If $r_i$ is minimal, evaluate the Rayleigh quotient on a unit vector perpendicular to row $i$ of the memory matrix. Its squared length there is $2 r_i r_j r_k/(1-r_i)^2\le r_i/2$, using $4r_jr_k\le(r_j+r_k)^2$. Hence $\lambda\le\min_i r_i/2$. With $m=\min_i|a_i|$, the three absolute integers cannot all coincide, since $D^2=3m^2$ has no positive integer solution. Thus $D^2\ge3m^2+2m+1$. If $m\ge D/3$, the Rayleigh bound gives $\Delta\ge(2m+1)/(6D^2)\ge1/(9D)$. If $m<D/3$, it gives $\Delta>1/9$.
+
+Along any sequence with $D\to\infty$ and $D\Delta$ bounded, that same Rayleigh bound gives $r_i=1/3+O(D^{-1})$. Put $u_i=r_i-1/3$, $S=\sum_i u_i^2$, and $P=u_1u_2u_3$. The exact Gram discriminant gives
+$$
+\Delta=\frac12\sqrt{2S/3-3P+S^2/16}-\frac{S}{8}.
+$$
+The absolute integer coordinates are $D/\sqrt3+O(1)$. Factoring their squared differences yields
+$$
+D^2 S=\frac49\sum_{i<j}(|a_i|-|a_j|)^2+o(1).
+$$
+Since the sum of integer squares is at least two, $\liminf D\Delta\ge2/(3\sqrt3)$. This sequence argument also gives a uniform bound with an arbitrarily small loss for all sufficiently large denominators.
+
+The Pell preparations $(0,A,B,-B)$ above have $N=A^2+2B^2=2D$ and reduced direction $(m,m+1,-m-1)/D$. Their smaller squared singular value is $m^2/(2D^2)$, so $D\Delta=(2m+1)/(3D)\to2/(3\sqrt3)$. For any integral $D_4$ quaternion the squared norm and all three Hopf numerators are even. The reduced denominator therefore satisfies $D\le N/2$. This gives the stated bound in $N$ and the lower-envelope constant by the same sequence argument, using the positive denominator bound on subsequences where $D$ stays bounded. The Pell preparations attain the constant with $N=2D$. The relative excess of the linear variance inversion gain over the real ideal is $3\Delta+O(\Delta^2)$.
+
+#### The directions near the sharp lower envelope
+
+Fix any $\tau$ strictly between $2/(3\sqrt3)$ and $2/3$. For all sufficiently large $D$, the directions with $D\Delta<\tau$ are exactly those whose sorted absolute numerators are $(m,m,m+1)$ or $(m,m+1,m+1)$. Indeed, for an ordered triple of distinct magnitudes or with a gap of at least two, the sum of squared pair differences is at least six. The same bounded-loss expansion then gives $\liminf D\Delta\ge2/3$. Either adjacent pattern gives the sum two and hence approaches the smaller constant.
+
+The denominators of these patterns are completely described by $u+D\sqrt3=(1+\sqrt3)(2+\sqrt3)^k$. Here $u=3m+1$ for $(m,m,m+1)$ and $u=3m+2$ for $(m,m+1,m+1)$. Both follow from $u^2-3D^2=-2$. For $D\ge2$, multiplication by $2-\sqrt3$ preserves the equation and gives a positive solution with smaller $D$, since $3D/2<u<2D$ and $u>D$. The terminal pair is $(u,D)=(1,1)$. The residue of $u$ modulo three alternates, so both patterns occur infinitely often, and the consecutive coordinates ensure the stated denominator is reduced.
+
+Both branches have a realization with $N=2D$. Start from $u+B\sqrt3=(1+\sqrt3)(2+\sqrt3)^k$. Setting $A=u+B$ gives the previously used ray, while $A=u-B$ gives $(A^2-2B^2,2AB,-2AB)=(-2AB-2,2AB,-2AB)$. In both cases $A$ is even. For these two realizations, the resulting Pell pair for the reduced direction is obtained by multiplying $(u+B\sqrt3)^2/2$ by $1+\sqrt3$ and by $-1+\sqrt3$, respectively. The exponents of $2+\sqrt3$ are therefore $2k+1$ and $2k$. Thus every sufficiently well-conditioned rational direction in the classification occurs on one of these $D_4$ ray families, up to signs and permutations of its direction coordinates.
+
+#### Common-frame transport of the Pell directions
+
+Let $\mathcal P$ be the rational unit directions with sorted absolute reduced numerators $(m,m,m+1)$ or $(m,m+1,m+1)$. A rotation $R\in SO(3)$ carries infinitely many points of $\mathcal P$ into $\mathcal P$ exactly when it is a signed coordinate permutation. For the forward implication take a subsequence with fixed source and target equality planes $x_i=\pm x_j$. The denominator on each side tends to infinity, so each sequence converges to an oriented body diagonal after a further subsequence. The two planes must map to each other because they share infinitely many transported points. Choose an orientation-preserving signed permutation that takes the source plane and its diagonal to the target plane and diagonal. After removing this permutation, the original rotation fixes the source diagonal and preserves its plane. The remaining rotation is the identity or the half turn about that diagonal.
+
+In the coordinates with positive diagonal and the unequal entry first, the half turn has matrix $2\boldsymbol 1\boldsymbol 1^{\mathsf T}/3-I$. It sends the two adjacent patterns to
+$$
+\frac{(3m+4,3m+1,3m+1)}{3D},\qquad
+\frac{(3m-1,3m+2,3m+2)}{3D},
+$$
+respectively for the original unequal entry $m$ or $m+1$. The new common denominator is reduced because the two numerators differ by three and are both prime to three. For $m\ge1$ the absolute numerator spread is three. Thus the half turn cannot carry an unbounded sequence into $\mathcal P$. Signed permutations preserve both the denominator and loss, giving the reverse implication. If no equality plane maps to another, the intersection test already gives at most 72 candidate oriented directions, since each pair of the six planes meets in one line.
+
+The fixed shorter rational waist example gives a stronger exclusion. Its two based return rays are $[1]$ and $[1960-369i+216j-108k]$. Let $M$ be the integer numerator matrix for the latter conjugation. For each source and target plane normal $n,n'\in\{e_i\pm e_j:i<j\}$, form the cross product $n\times M^{\mathsf T}n'$. In all 36 cases this is nonzero and has nonsquare squared norm. A line generated by a nonzero integer vector contains a rational unit direction exactly when its squared norm is an integer square. Thus no rational unit direction has a repeated absolute coordinate both before and after that relative return. [Fixed matched waist paths and their returns](appendix-a-waist-rational-closure.md#ou-waist-rational-equal-length-closure)
+
+#### Exclusion along the shrinking waist family
+
+Use the rational matched-length waist family parameterized by $v>0$ in the common frame of its registered returns. For all sufficiently small $v$, its relative rotation carries no point of $\mathcal P$ into $\mathcal P$. The rotation angle $\phi(v)>0$ tends to zero and its axis is the starting normal $A=a(1,-dt,d)$ up to sign, where $d,t>0$ tend to zero. The third component of $A$ is nonzero, and $|A_2|/|A_3|=t<1$. [Rational matched routes at arbitrarily small lengths](appendix-a-waist-rational-closure.md#ou-waist-rational-matched-small)
+
+Suppose a sequence $v\to0$ gives $x,R_vx\in\mathcal P$. If one of their denominators stays bounded on a subsequence, fix that direction and use the fact that the only accumulation points of $\mathcal P$ are the eight body diagonals. The other direction must eventually equal it. The fixed rational direction would then lie on $A(v)$ for infinitely many $v$, and the axis limit forces it to be $\pm e_1$. That is incompatible with the nonzero third component. Hence both denominators tend to infinity, and the source and image approach the same diagonal.
+
+Change coordinate signs so that the common diagonal is $\boldsymbol 1/\sqrt3$. Write $w_i=e_i-\boldsymbol 1/3$. The orthogonal projections of the source and image onto the diagonal's perpendicular plane are exactly $\eta w_i/D$ and $\eta' w_j/E$, where $D,E$ are their reduced denominators, and the sign records whether the unequal numerator is the larger or smaller one. Fix $i,j,\eta,\eta'$ on a subsequence. By the rotation formula, the projected displacement divided by $\phi$ tends to a nonzero multiple of $(0,-1,1)=w_3-w_2$, since the rotation axis tends to the first coordinate axis. It follows that $i\ne j$. In the basis $(w_2,w_3)$ the two limiting coefficient magnitudes are equal. In either of the bases $(w_1,w_2)$ and $(w_1,w_3)$ their ratio or its reciprocal is two, by $w_1+w_2+w_3=0$.
+
+Consequently $D/E$ is bounded above and away from zero, and its limit is among $1,2,1/2$. For the Pell sequence of denominators, any finite positive limiting ratio is an integral power of $2+\sqrt3$. This follows by taking a subsequence on which the bounded difference of the Pell exponents is constant. The only remaining case uses the unequal coordinates $2,3$ and has $D=E$ on that subsequence. The common denominator determines the adjacent pattern, so the source and image differ exactly by interchanging coordinates $2,3$ after their signs have been aligned with the diagonal. Preservation of the axis dot product forces $|A_2|=|A_3|$, contradicting the formula for $A$. This proves the exclusion for the shrinking family. By the sharp-envelope classification it also excludes simultaneous conditioning below any fixed threshold between $2/(3\sqrt3)$ and $2/3$ when both denominators are sufficiently large.
+
+#### Sharp angular margin for the shrinking family
+
+In this family let $\ell$ be the common arclength. The stated parameters give $d\asymp v$, $t\asymp v$, $\ell\asymp v$, and $\phi\sim16v^2$. There is a uniform constant $c>0$ such that for sufficiently small rational $v>0$,
+$$
+\|R_v x-y\|\ge c\ell^3\qquad(x,y\in\mathcal P).
+$$
+Suppose instead there were a sequence with residual $o(v^3)$. It is also $o(\phi)$, so the projected displacement argument still applies, with the same nonzero limiting coefficients. If one denominator stays bounded, discreteness away from the diagonals again gives $x=y$ fixed. For $x\ne\pm e_1$ its rotation chord is of order $\phi$. At $x=\pm e_1$ the chord has magnitude $2\sin(\phi/2)\sqrt{1-A_1^2}\asymp v^3$. For unbounded denominators the only remaining case again has $D=E$ and a swap in coordinates $2,3$. The coefficient limits give $D^{-1}\asymp\phi$. Since $R_v$ fixes its axis, the component of the residual along that axis has magnitude
+$$
+|A\cdot(R_vx-y)|=|A\cdot(x-y)|\ge \frac{||A_3|-|A_2||}{D}
+\asymp v\phi .
+$$
+Both cases contradict the assumed residual.
+
+The cubic order also occurs with arbitrarily large denominators on both arms. Take any growing Pell denominators $D$ and choose two positive adjacent-pattern directions that differ by swapping coordinates $2,3$, with the unequal coordinate in one of those slots. They have the same first coordinate. Choose their order so the rotation about the first axis in the required sense takes the first to the second. Its small angle $\theta_D$ satisfies $2\sqrt{1-x_1^2}\sin(\theta_D/2)=\sqrt2/D$, hence $\theta_D\sim\sqrt3/D$. By continuity and the quadratic asymptotic for $\phi$, choose a positive real parameter of order $D^{-1/2}$ with $\phi=\theta_D$, and choose a rational parameter close enough that $|\phi-\theta_D|=O(D^{-3/2})$. The actual axis differs from the signed first axis by $O(D^{-1/2})$. The rotation formula then gives residual $O(D^{-3/2})=O(\ell^3)$. Together the bounds give the cubic separation scale in the common frame, even when both probe denominators grow.
+
+The sharp normalized lower-envelope constant is $32\sqrt2$ for residual divided by $v^3$. To check it, consider any shrinking sequence with residual $O(v^3)$. The bounded-denominator case has $x=y=\pm e_1$ and residual asymptotic to $64v^3$, because $A_3/v\to4$ and $\phi/v^2\to16$. In the unbounded case, the limiting tangent coefficients of $w_3-w_2$ give $D\phi\to\sqrt3$. Thus the residual's absolute axis component is asymptotic to $64v^3/\sqrt3$. Let $d_0$ be the shared limiting unit diagonal and $z=R_vx-y$. Since $y\cdot z=-\|z\|^2/2$ and $y-d_0=O(v^2)$, the residual component along $d_0$ is $o(v^3)$. The axis projection onto $d_0^\perp$ has length tending to $\sqrt{2/3}$. Dividing the axis component by that length gives the lower constant $32\sqrt2$.
+
+For equality in the limit, use the positive-coordinate swapped directions and tune $\phi(v)=\theta_D+32v^3+o(v^3)$ instead of $\phi(v)=\theta_D$. This is possible with rational parameters because $\phi(v)-32v^3\sim16v^2$ is continuous and rational parameters are dense. As $A=e_1+4v e_3+o(v)$, expanding the rotation formula at $v=0$ gives the residual divided by $v^3$, up to an overall sign, as
+$$
+32(e_1\times d_0)+64(e_3\times d_0)+o(1).
+$$
+For $d_0=\boldsymbol 1/\sqrt3$ this vector tends to $32(-2,1,1)/\sqrt3$, of norm $32\sqrt2$. As $\ell/v\to12r_0$, the same lower-envelope constant in units of common arclength is $\sqrt2/(54r_0^3)$.
+
+#### The Pell angles governing the residual at each short length
+
+Restrict both probe denominators to be at least two, and let $G(v)$ be the infimum of $\|R_vx-y\|$ on those probes in $\mathcal P$. For each Pell denominator $D\ge2$, write $\theta_D$ for the positive first-axis angle between the two positive-coordinate probes that swap the unequal coordinate between slots $2$ and $3$. Then uniformly for small $v$,
+$$
+G(v)\asymp v^3 + \inf_{D\ge2}|\phi(v)-\theta_D|,
+$$
+where the infimum is over Pell denominators. For the upper bound, use the swapped probes at any such $D$, with their order chosen for the signed axis. Replacing the actual axis by the first axis costs $O(v^3)$ in operator norm and changing its angle costs at most the angle difference.
+
+For the lower bound, the angle infimum is at most $\phi(v)$ since $\theta_D$ tends to zero. Any sequence with residual of smaller order than the right side would thus have residual $o(\phi)$. A bounded denominator would force the two probes to be the same fixed rational direction. Since denominator one is excluded, its chord is of order $\phi$. With unbounded denominators the projected displacement argument forces the same-denominator swap. The sense of that first-axis swap agrees with the actual rotation for sufficiently small $v$, since the opposite sense would leave a residual of order $\phi$. Comparing both rotations about the first axis then gives $|\phi-\theta_D|=O(\|R_vx-y\|+v^3)$, using the circle radius tending to $\sqrt{2/3}$. The previous cubic lower bound absorbs $v^3$, proving the claimed uniform estimate.
+
+The centers $v_D$ of the cubic-accuracy intervals solve $\phi(v_D)=\theta_D$ with $v_D\sim\sqrt{\sqrt3/(16D)}$. Since $\phi'(v)\sim32v$, those intervals have width of order $v_D^2$ for a fixed positive angular tolerance multiple of $v^3$. The ratio of successive centers tends to $(2+\sqrt3)^{-1/2}$. At short lengths separated from all these angles by a fixed positive multiple of $v^2$, the best error for the nondegenerate Pell probes is of order $\ell^2$.
+
+#### Recovering the relative return from the reset clock
+
+On this waist family let $C$ be the one-turn reset clock minus the two-turn reset clock at unit gain. A common closing leg cancels from $C$. In the registered formulas write $c=\cos\beta$ and $\delta=1-c^2$. The one-turn overlap product is $a^2(c-\delta)$ and the two-turn product is $a^2c$, so
+$$
+C=-\log(1-\delta/c),\qquad \rho=1-e^{-C},\qquad c=\frac{\sqrt{4+\rho^2}-\rho}{2}.
+$$
+The last formula is the positive solution of $c^2+\rho c=1$. Given $c$, recover the two-turn mounting from the same branch by putting $h_0=1-c$ and
+$$
+x_0=\frac{2-h_0}{1+\sqrt{1+2h_0-h_0^2}},\qquad
+t=\sqrt{\frac{1-x_0}{1+x_0}},\qquad d=\sqrt{\frac{1-c^2}{1+t^2}}.
+$$
+These are the original positive parameters and give $A=(1,-dt,d)/\sqrt{1+\delta}$. The registered orientation and $phi=2\arctan(J/[(1+a)(1+b)])$ then specify the relative rotation in the common frame. The inversion assumes the fixed one-parameter family and its mounting. [Waist family and clock products](appendix-a-waist-rational-closure.md#ou-waist-rational-matched-small)
+
+At short length the exact formulas give $C=\delta+\delta^2+O(\delta^3)$ and $\phi=\delta+O(\delta^3)$. For the second expansion use $a=(1+\delta)^{-1/2}$, $b=a(c-\delta)$ and $J=a^2\delta(1+c)$. Both the ratio defining the clock and the half-angle tangent are regular at zero. It follows that $C-\phi=C^2+O(C^3)$. The cubic margin has lower-envelope constant $1/\sqrt2$ in units of $C^{3/2}$ since $C\sim16v^2$. Also, the best chord with both denominators at least two has order $C^{3/2}+\inf_D|C-\theta_D|$. Indeed replacing $\phi$ by $C$ changes the angular distance to the Pell set by at most $O(C^2)$, which is smaller than the cubic term. The exact clock centers are $C_D=C(v_D)=\theta_D+\theta_D^2+O(\theta_D^3)$.
+
+#### Sampling the cubic window with the signed Poisson clock
+
+Supply the same-mark coherent phases of the two reset clocks and a programmable reference lag. Use the symmetric full spectral law of width $1/2$ with the frozen RH input. The dark probability of one comparison with lag $u$ is $p(u)=(1-F(u))/2$, where $F$ is the signed characteristic function. To resolve the window of a known center $q=C_D$ consider actual lags $C$ in $|C-q|\le Mq^{3/2}$, where $M$ is fixed. Let $h=q^{3/2}$ and distinguish $|C-q|\le\alpha h$ from $\beta h\le|C-q|\le Mh$ for fixed $0\le\alpha<\beta\le M$. [Poisson delay cusp](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) · [Same-mark phase comparison and retained-band estimates](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+Fresh independent dark samples at the uncompensated lag $C$ require order $q^{-2}/\log(1/q)$ trials. In this interval the probability is of order $q\log(1/q)$ and its slope is of order $\log(1/q)$. The separation of the probability bands is of order $h\log(1/q)$. An empirical frequency at this resolution has bounded error probability after order $q\log(1/q)/(h\log(1/q))^2$ trials by its Bernoulli variance. A pair on the same side of the center has one-trial relative entropy at most a constant times the squared probability difference divided by $q\log(1/q)$, giving the matching order. These costs concern a fixed direct dark port with a fresh mark on each trial.
+
+With an ideal full-band net comparison the known lag $-q$ gives $p(C-q)$. For small residual $u$, $p(u)\sim |u|\log(1/|u|)/(8Z)$. Its two probability bands are separated by order $h\log(1/h)$, and both have this order as an upper bound. The required number of fresh independent comparisons is therefore of order $1/(h\log(1/h))$, with the matching fixed-port lower bound from the pair $C=q$ and $C=q+\beta h$.
+
+The same faster order is attainable using a chart-capped band without exposing either clock to the full spectrum. Retain $|\Gamma|\le T$ with $T=\Lambda/q$ and $\Lambda>0$ sufficiently small for each uncompensated arm and the compensating lag. Each use of the relative comparison has bounded segment cost. At a residual of order $h$, a fresh mark at each use gives quadratic dark probability of order $h^2 T\log T$. Instead reuse each mark for $m\asymp1/(Th)$ coherent comparisons on one balanced qubit, and then reset. Take the constant in $m$ small enough that $mTMh$ remains small. The two block probabilities then differ by order $m^2h^2T\log T$. This follows from the truncated second moment and the monotonic first interval of $\sin^2$, comparing the residual thresholds $\alpha h$ and $\beta h$. Their variances are at most of that order. A count test costs order $1/(m^2h^2T\log T)$ blocks and order $1/(h\log T)$ elementary comparisons. When all access to the hidden mark is through this phase query, the block hybrid bound for the pair $0,\beta h$ gives the matching cost, even with adaptive quantum memory. With a block cap $B$, the cost is order $\max\{1/(h\log T),1/(BT h^2\log T)\}$. In particular $m$ of order $q^{-1/2}$ attains the full-band rate. In units of $\ell$, the independent uncompensated port costs order $\ell^{-4}/\log(1/\ell)$ and the coherent compensated comparison costs order $\ell^{-3}/\log(1/\ell)$. The two rates use their specified reset and coherence contracts.
+
+The programmed angle $\theta_D$ can replace the exact clock center $q$ at this resolution, since $q-\theta_D=O(q^2)=o(h)$. More generally a deterministic lag error bounded by $\epsilon h$ keeps the same sample orders when $2\epsilon<\beta-\alpha$. The conditional comparison then uses the widened near threshold and the reduced far threshold, which still have a fixed positive gap.
+
+#### Reset references from the Pell preparations
+
+Fix $u+B\sqrt3=(1+\sqrt3)(2+\sqrt3)^k$ and use the two minimal-norm representatives $P_\sigma=(0,u+\sigma B,B,-B)$ for $\sigma=\pm1$. Their squared norms are $2D$, where $D$ is the reduced denominator in the corresponding adjacent family. Let $g_0(q)=jq\bar i$ and $g_\sigma(q)=jq\bar h_\sigma$, where
+$$
+h_+=( -1+i-j+k)/2,\qquad h_-=(-1+i+j-k)/2.
+$$
+Both endpoints can be prepared by two acute literal bilateral letters for sufficiently large $D$. Define $X_\sigma=2B(u+\sigma B)$. Their raw overlaps with the seed are exactly $X_\sigma$ and $X_\sigma-\sigma$. For example, as polynomials in $w=u/B$, the overlaps divided by $B^2$ are $2w+2\sigma$ and $2w+2\sigma+\sigma(w^2-3)/2$. The Pell equation therefore gives the unit difference. For sufficiently large $D$ the normalized overlaps lie in $(0,1)$.
+
+If the geometric interface supplies a direct round segment from the seed to each prepared endpoint and its reverse, the two outward-and-return clocks have absolute difference
+$$
+C_{\rm ref}=2\left|\log\frac{X_\sigma}{X_\sigma-\sigma}\right|
+          =\frac{\sqrt3}{D}+O(D^{-2}).
+$$
+For the expansion use $D/B^2=3+\sigma\sqrt3+O(B^{-2})$ and $X_\sigma/B^2=2(\sqrt3+\sigma)+O(B^{-2})$. The endpoints are reset to the seed on both routes. Thus the reference agrees with the target clock center to $O(D^{-2})$, inside the cubic tolerance. A calibrated small net exposure can use this explicit value on the same retained mark. The clock in this construction uses the direct segment between the prepared points.
+
+The literal per-letter reset clocks on this same seed orbit obey a different constraint. With equal-dimensional real representatives, any $g$ in the bilateral group that fixes the limiting direction $(0,\sqrt3+\sigma,1,-1)$ fixes separately its rational part and its $\sqrt3$ coefficient. Thus it fixes the whole branch pointwise. By finiteness of the group, the nontrivial acute single-step clocks have a uniform positive lower bound along the branch.
+
+There is also an obstruction to using the difference of two sums with a bounded number of literal positive-clock letters, at unit gain on the same shell. Put $\lambda=2+\sqrt3$, $p=4+\sqrt3$, and write $\bar p=4-\sqrt3$. The exact letter check gives the positive limiting raw overlaps after division by $B^2$
+$$
+\begin{array}{c|l}
++ & 1,\ \lambda,\ p,\ \lambda\bar p,\ \sqrt3\lambda,\ 4+3\sqrt3\,\\
+- & 1,\ \lambda^{-1},\ \bar p,\ \lambda^{-1}p,\ \sqrt3,\ -1+2\sqrt3 .
+\end{array}
+$$
+There are no zero limiting overlaps. The same palettes apply at every reached point because conjugation by bilateral Hurwitz units preserves the literal alphabet. At a fixed limiting value the overlap polynomial can vary only by its coefficient of $w^2-3$. This coefficient varies only in the respective levels $\sqrt3\lambda$ and $\sqrt3$, by multiples of $1/2$.
+
+Suppose two literal sums have a difference tending to zero. After taking a fixed-word subsequence, the products of their normalized limiting overlaps agree. The norm in $\mathbb Q(\sqrt3)$ of the common normalization $6+2\sigma\sqrt3$ is 24. All positive numerators in the table have odd norms, so the valuation at two forces equal word lengths. The valuations at three and eleven force equal counts of the $\sqrt3$ level and the last entry. The two norm-13 factors have equal respective counts as well. Cancel common factors and reduce at the two roots $\pm4$ of three modulo 13 to distinguish $p$ from $\bar p$. All other uncanceled factors are nonzero at those roots. The remaining unit equation forces equal counts of $\lambda^{\sigma}$, and then equal counts of one. Within each common limiting level all first-order clock differences vanish except for the two levels with variable $w^2-3$ coefficients. Thus the leading coefficient of the lag difference multiplied by $D$ is an integer multiple of $(1+\sqrt3)/\lambda$ in the plus branch and of $\sqrt3-1$ in the minus branch. Each has norm $-2$, so none of its integer multiples equals $\pm\sqrt3$. These literal-clock sums therefore miss the target center by order $D^{-1}$ whenever tuned to vanish and compared at unit gain and the same shell.
+
+The same obstruction holds if each word has at most $\epsilon\log D$ letters, for a fixed sufficiently small $\epsilon>0$. Each limiting normalized overlap is $a/(6+2\sigma\sqrt3)$ with $a$ in the table. For two different limiting products with at most $n$ factors each, clear denominators to obtain positive $U,V\in\mathbb Z[\sqrt3]$. Their values in both embeddings have absolute value at most $10^{2n}$. A nonzero difference has nonzero integer field norm, so $|U-V|\ge 1/(2\cdot10^{2n})$ and $|\log U-\log V|\ge 1/(2\cdot10^{4n})$. The actual total lag difference differs from its limit by $O(n/D)$, uniformly in the chosen words. If the actual difference is $O(D^{-1})$ and $n\le(8\log 10)^{-1}\log D$, the nonzero lower bound would be at least $D^{-1/2}/2$. Thus the limiting products must agree. In that case the same integer lattice of first coefficients applies with error $O(n/D^2)$. Its positive distance from $\sqrt3$ gives a uniform $D^{-1}$ lower bound on the error of a unit-gain clock reference at this word budget.
+
+A single fixed reference gain also gives a literal construction when a relative gain is available. In the positive branch choose two literal edges in the $3+2\sqrt3$ level whose $w^2-3$ coefficients differ by $1/2$, and in the negative branch do the same in the $\sqrt3$ level. The palette check gives both choices. Their raw overlaps differ by one along the Pell recurrence. Traverse each edge and its inverse. The absolute difference of their two summed reset clocks is
+$$
+\frac{2(\sqrt3-1)}{D}+O(D^{-2})
+$$
+in both branches, because $(1+\sqrt3)/\lambda=\sqrt3-1$. Multiplying only this known reference lag by the same fixed gain $(3+\sqrt3)/4$ in either branch gives $\sqrt3/D+O(D^{-2})$. Thus an independent fixed reference gain suffices to place these literal two-step returns inside the cubic window. The programmable small net lag can use the evaluated difference. Applying the two large accumulated phases separately at high spectral cutoffs would require a compatible phase port for each.
+
 **How far apart can two preparations be when the Hopf direction is also unknown?** Draw $d\ge2$ independent uniform native bilateral hexagram gates and retain the words that preserve preparation-side clock equivalence. Write $V$ for the nine rank-two conditional variances, $X(M)=(M_{rs}^2)$ for the squared entries, and $\mathcal D$ for the four even diagonal sign matrices. With maximum entrywise error $h=\|\Delta X\|_{\max}$, the formula $V_{rs}=1/12+(-1/2)^d(M_{rs}^2/4-1/12)$ gives the first equality below. For every pair of rotations $R,S$,
 
 $$
