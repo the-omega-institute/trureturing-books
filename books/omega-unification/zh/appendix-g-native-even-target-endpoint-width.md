@@ -661,3 +661,79 @@ $$
 \asymp d\left(\frac{\Delta^2}{\Gamma_X}\right)^{1/3}
 \asymp dX^{-1/6}(\log X)^{-k/3}=o(d).
 $$
+
+## 带符号端点上的全噪声最优恢复 {#ou-native-even-endpoint-signed-all-noise}
+
+查询次数与目标数相同时，宽度带在哪一侧会怎样影响恢复？固定偶数 $k\ge2$，在上述校准模型中允许最多 $k$ 次确定性自适应配对宽度查询。对权重为一的目标 $y_*$，定义插值列的带符号值及其向内、向外两部分
+
+$$
+F_R=-\sigma h_R(-y_*),\qquad F_0=-\sigma(I_{(1,\ldots,1)}H_X)(-y_*),
+\qquad
+\delta=(-F_0)_+,\quad \lambda=(F_0)_+,\quad w=\Delta+\lambda,\quad D=w+\delta .
+$$
+
+下标 $0$ 表示重合在端点的节点组。当 $B=o(w^2D^{k-1})$ 时，对所有正观测面夹角一致成立的模共同符号极小极大误差为
+
+$$
+\mathfrak R_X^{\mathrm{ad},k}(E)\asymp \frac dB
+\begin{cases}
+\sqrt{wE}, & 0<E\le wB^2,\\[2pt]
+(Bw^2E)^{1/3}, & wB^2\le E\le B^2/w^2,\\[2pt]
+B, & E\ge B^2/w^2 .
+\end{cases}
+$$
+
+其中 $E=\xi/s_\theta$，且 $E=0$ 时可以精确恢复。相邻两段在正噪声交接点处相等。向外位移计入 $w$，同时改变立方根律的起点和饱和尺度。向内位移扩大了可用于选择宽度的区间。
+
+### 共用首个查询的近端点与固定间隔设计
+
+[端点导数界](#ou-native-even-endpoint-derivatives)给出所有互异节点组的一致界 $W_R\gtrsim\Delta$ 与 $W_R=O(1)$。由 $w_i|y_i-y_*|\le2\Delta$ 和目标变量的一致导数界可知 $W_R\le |F_R|+C\Delta$。若 $\lambda>0$，则在重合端点附近，$F_R$ 的向内导数给出 $F_R\ge F_0=\lambda$。在该邻域的紧补集上，极限插值值的严格符号给出 $F_R\gtrsim1$，也覆盖节点碰撞面。因此所有节点组均满足 $W_R\gtrsim w$。
+
+固定 $0<v_1<\cdots<v_k$，取向内距离为 $s_j=t v_j$ 的近端点组。若 $\delta>w$，沿比例射线的带符号值从 $-\delta$ 出发，导数介于两个正常数之间，因此取零点 $t\asymp\delta$。若 $\delta\le w$，取 $t=D$，由 $|F_R|\le |F_0|+CD$ 得 $W_R=O(w)$。所得近端点组满足 $W_R=O(w)$，各节点间隔为 $D$ 量级。后续各选宽方案共用它的首个宽度。
+
+调谐时固定近端点组的前 $k-1$ 个节点，只把最靠带内的节点进一步移至导数邻域中一个固定的内点。节点间隔仍至少为 $D$ 的固定倍数。带符号值从绝对值为 $O(w)$ 的起点升至固定的正水平。给定低于该水平的 $v\ge0$，若起点已满足 $F_R\ge v$，就用近端点组。否则选择使 $F_R=v$ 的末节点。这样得到 $F_R\ge v$ 与 $W_R\lesssim w+v$。基插值多项式的每个分母都是 $k-1$ 个间隔的乘积，所以两种节点组都满足 $\mathcal L(\ell_j)=O(D^{-(k-1)})$。第三种节点组共用首个宽度，另外 $k-1$ 个节点取间隔固定的内点，其基插值多项式范数为 $O(1)$。
+
+### 从两个相容拟合恢复
+
+用[上述校准重建](#ou-native-even-endpoint-adaptive-cubic)的首读数统计量 $A=\sqrt{(\|\widetilde Z_1\|^2-1)_+}$。写 $Z_j=n+(c+t_j)m$，其中 $t_1=0$，且 $q=ch_R+\sum_{j=2}^k t_j\ell_j$。同一记录的任意两个合法拟合满足
+
+$$
+|c^2-A^2|\lesssim E,\qquad
+\|t_jm-t'_jm'\|\lesssim E,\qquad
+|ct_j-c't'_j|\lesssim E .
+$$
+
+乘积估计来自 $Z_1$ 与 $Z_j-Z_1$ 的内积及归一化向量的一致有界性。对齐绝对值最大的残差，残差向量界就给出一个共同符号 $\varepsilon$，使 $\max_j|t_j-\varepsilon t'_j|=O(E)$。若所有残差均为 $O(E)$，两种符号都给出该界。
+
+当 $0<E\le wB^2$ 时，对充分大的固定 $L$ 取 $T=L\sqrt{E/w}$。若 $A\le T$，用近端点组并沿共同残差符号定向。加权直径为 $O(wT+E/D^{k-1})=O(\sqrt{wE})$，因为 $E/D^{k-1}\le (B/D^{k-1})\sqrt{wE}$。若 $A>T$，用固定间隔组并让两个拟合满足 $c,c'>0$。此时 $c,c'\asymp A$，且 $|c-c'|=O(E/A)$。同号残差系数的绝对值相差 $O(E)$，异号残差系数由乘积估计得差值为 $O(E/A)$。结合有界的基插值多项式范数，直径为 $O(E+E/A)=O(\sqrt{wE})$。
+
+当 $wB^2\le E\le B^2/w^2$ 时，取 $T=L(BE/w)^{1/3}$ 与 $z=(Bw^2E)^{1/3}$。于是 $T\ge L\max(B,\sqrt E)$，且 $E/(D^{k-1}z)\le B/(w^2D^{k-1})=o(1)$。若 $A\le T$，近端点组给出 $O(wT+E/D^{k-1})=O(z)$。否则令 $c,c'>0$，对固定 $\kappa>4$ 取 $v=\kappa B/A$ 来调谐，并在选定 $\kappa$ 后选 $L$。由 $c,c'\ge A/2$ 及合法性，两个拟合在 $-y_*$ 处的带符号残差均至多为 $(2-\kappa/2)B$。若共同残差定向为负，两残差之和为 $O(E/D^{k-1})=o(B)$，与前述同号界矛盾。因此取正定向，得到加权直径
+
+$$
+O\left(\frac{E}{D^{k-1}}+\frac EA\left(w+\frac BA\right)\right)=O(z).
+$$
+
+这里用了 $E/T\lesssim T$ 和 $BE/T^2=wT/L^3$。选任一合法相容拟合，乘以 $d/(2B)$ 即得到偏移量误差。超过饱和尺度时，取零估计给出上界。零噪声下用互异节点组的校正 Gram 恒等式精确恢复。
+
+### 因果下界
+
+当 $0<E\le wB^2$ 时，取 $a=\alpha\sqrt{E/w}$ 与 $t=\alpha\sqrt{wE}$，其中 $\alpha$ 是充分小的固定常数。在标架参数平面中取最弱单位方向 $e$ 与垂直单位方向 $f$，并取标架 $n_c=(e-cf)/\sqrt{1+c^2}$ 和 $m_c=(ce+f)/\sqrt{1+c^2}$。前 $k-1$ 个发出的查询返回同一个归一化读数 $\sqrt{1+a^2}\,e$。策略选定最后一个宽度或提前停止后，将已查询的互异宽度补成互异的 $k$ 元组 $R$。取 $\ell(r)=\prod_{u}(r-u)$，乘积遍历此前返回上述读数的互异宽度。由于正宽度与负目标分离，$\ell$ 的次数至多为 $k-1$，且 $\mathcal L(\ell)\asymp1$。
+
+在 $c=\pm a$ 两个标架中，取 $q_\pm=\pm a h_R+t\ell$。由 $a\le\alpha B$ 和 $W_R=O(1)$，两者均合法，且此前的读数都精确成立。若最后查询了新宽度，两者的强分量相同，归一化弱分量相差 $2at\ell/(H_X\sqrt{1+a^2})$。因 $at=\alpha^2 E$，两观测平面中点读数所需的噪声均为 $O(\alpha^2 s_\theta E)$。重复宽度沿用原读数，提前停止时只用已返回的读数。由 $\mathcal L(\ell)\asymp1$ 与 $W_R\gtrsim w$，两多项式和与差的加权范数均至少为 $\sqrt{wE}$ 量级。空记录直接隐藏两组距离为 $d$ 的合法偏移量。这就给出匹配的低噪声误差下界。
+
+在立方根区间内，用[偶数目标的因果构造](appendix-g-native-even-target-adaptive-width.md#ou-native-even-target-adaptive-width)，令 $a=\alpha(BE/w)^{1/3}$ 与 $z_0=wa$。所需条件为 $\alpha B\le a\le\alpha B/w=o(1)$、$z_0\le\alpha B$、$a^2z_0=\alpha^3BE$ 及 $W_R\gtrsim w$。若 $aW_R\le B$，上面的对称构造取 $t=\eta z_0$，得到 $\gtrsim z_0$ 的间距和 $O(\eta az_0)$ 的弱分量差，并有 $az_0/E\le\alpha^2$。若 $aW_R>B$，则 $W_R>w/\alpha$，取足够小的 $\alpha$ 后 $|h_R(-y_*)|\ge W_R-C\Delta\ge W_R/2$。在 $-y_*$ 处消去的基准多项式加权范数为 $O(a\Delta)\le O(z_0)$。沿保持强分量不变的曲线使标架参数变化 $b=\eta z_0/W_R$，多项式的加权变化为 $O(W_R b)$，而 $-y_*$ 处的变化至少为 $W_R b$ 的固定倍数。所引构造的加权估计用到 $a^2/W_R<a^3/B=\alpha^3 E/w=o(1)$，这里 $E\le B^2/w^2=o(B)$。弱分量差为 $O(ab)$，并有 $ab/E<\eta\alpha^3$。两个情形都沿用上述因果答复规则。立方根上端的下界达到 $d$ 量级，由单调性延伸至更大的噪声半径。
+
+### 中点归一化的实际簇与选宽容差
+
+在冻结的经典 RH 输入下，[实际简单零点簇](#ou-native-even-endpoint-actual-cluster)及[中点展开](#ou-native-even-endpoint-midpoint)给出
+
+$$
+\Delta\asymp X^{-1/2}(\log X)^{-1},
+\qquad B\asymp dX^{-(k+1)/2}(\log X)^{-k}.
+$$
+
+左带满足 $\delta\asymp1/\log X$ 与 $w=\Delta$，右带满足 $\lambda\asymp1/\log X$ 与 $w\asymp1/\log X$。两侧均有 $D\asymp1/\log X$。固定合法 $d$ 时，两侧都满足 $B=o(w^2D^{k-1})$。立方根区间上端与下端的比值在左带为 $X^{3/2}(\log X)^3$ 量级，在右带为 $(\log X)^3$ 量级。两带观测面夹角取同一个正值时，左带的饱和噪声尺度约为右带的 $X$ 倍。
+
+在 $\Delta=o(\delta)$ 的向内情形下，即使选宽时用一个连续代理函数代替 $F_R$ 来定位调谐值，只要它在导数邻域内的误差为 $O(\Delta)$，仍保留上述最优速率。首读数重建和拟合继续使用精确校准。更一般地，设已证实的代理误差为 $\epsilon_X$，且有已知上界 $\rho\ge\Delta+\epsilon_X$ 以及 $\rho=o(\delta)$，则上界公式中的 $w$ 可换为 $\rho$。
+
+沿比例向内射线，代理函数在 $\delta$ 的两个固定正倍数之间有零点。该组的真实 $W_R$ 为 $O(\rho)$，间隔仍为 $\delta$ 量级，将它用作近端点组。从此处把末节点进一步移向带内，取代理值 $\kappa B/A+\epsilon_X$。由连续性可达到该代理值，真实值在 $[\kappa B/A,\kappa B/A+2\epsilon_X]$ 内。合法性迫使残差取同一个符号，并有 $W_R=O(\rho+B/A)$。由于 $B/(\rho^2\delta^{k-1})\le B/(\Delta^2\delta^{k-1})$，相容拟合的估计可直接用 $\rho$。误差为 $O(\Delta)$ 时可取 $\rho\asymp\Delta$。例如选宽采用名义目标，而权重为一的实际目标在离它 $O(\Delta)$ 的区间内，则目标变量的一致导数界给出所需容差。
