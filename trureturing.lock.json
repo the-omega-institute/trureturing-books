@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "22c0ada93c42106cb4189947710ad6f1ac207327",
-  "pinned_at": "2026-12-08T01:23:39Z",
+  "commit": "3063efb5d75642c325cc17bd7b5f910651137d0d",
+  "pinned_at": "2026-12-08T02:15:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1875,6 +1875,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleSlope.gap_coefficient_right_slope": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleSlope",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.ZeroScaleSlope.gap_coefficient_right_slope",
+      "kind": "theorem",
+      "statement_id": "sha256:90ce3d81e40b74ebf22aee77569f941697d35d5c3a1a55faf341cbe9eb631a57",
+      "line": 155,
+      "signature": "theorem gap_coefficient_right_slope : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingCubic.original_minimizer_sharp_cubic": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingCubic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingCubic.original_minimizer_sharp_cubic",
@@ -2152,6 +2165,19 @@
       "statement_id": "sha256:581ed9e7dc714d2a0501b4ef30aed3d765e5910c4ad0f89a6cd893136f0f6ffe",
       "line": 511,
       "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingZeroGap.optimizer_limits_at_zero": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingZeroGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingZeroGap.optimizer_limits_at_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:dc98128748cb74c7b5c0a5f853c955b72af24c65e5633096a6f73a98b39cd813",
+      "line": 126,
+      "signature": "theorem optimizer_limits_at_zero : let profile",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -20495,7 +20521,7 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.fixed_readout_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:c510158708671001ef1d06c047ef7e395853bf71ba09f68af8d56bba94c8befd",
+      "statement_id": "sha256:32c39f2eec6a225fc6ddc47f66f1178235381e0d76307b705812b71040060442",
       "line": 281,
       "signature": "theorem fixed_readout_sharp (δ : ℝ) (hδ : 0 ≤ δ) : let largest",
       "axioms": [
