@@ -1,6 +1,6 @@
 # The Coarsest Native-Faithful Heap Quotient of Rational Quaternion Rays {#ou-rational-projective-heap-quotients}
 
-`ARGUED` When the state carrier expands from rational norm-one quaternions to all nonzero rational quaternion rays, which equality relations retain every word transformation of the original native dictionary? There is a greatest admissible source relation: the rays whose conjugation matrix modulo four is $I$ or an explicit central involution $B$ form its kernel $L_*$. An arbitrary abstract normal kernel gives a faithful native action if and only if it is contained in $L_*$. Every finite or infinite faithful heap record therefore maps uniquely onto the same twenty-four-state quotient $W\cong S_4$, commuting with the source maps. The minimum of twenty-four classes and uniqueness of its attaining source kernel follow. If the record must also preserve exactly the joint relation $M$ of all frames on the original signed states, its coarsest exact extension has **192** states. The two tasks retain different information.
+`ARGUED` When the state carrier expands from rational norm-one quaternions to all nonzero rational quaternion rays, which heap congruences retain every word transformation of the original native dictionary? There is a greatest admissible heap source relation: the rays whose conjugation matrix modulo four is $I$ or an explicit central involution $B$ form its kernel $L_*$. An arbitrary abstract normal kernel gives a faithful native action if and only if it is contained in $L_*$. Every finite or infinite faithful heap record therefore maps uniquely onto the same twenty-four-state quotient $W\cong S_4$, commuting with the source maps. The minimum of twenty-four classes and uniqueness of its attaining source kernel follow. If the record must also preserve exactly the joint relation $M$ of all frames on the original signed states, its coarsest exact extension has **192** states. The two tasks retain different information.
 
 [Rational Observer Frames](appendix-a-rational-observer-frames.md#ou-rational-frame-c79-joint-record) already supplies twelve-class and forty-eight-class records on the signed norm-one group. This page constructs the coarsest faithful quotient on the full projective carrier used in D.6 and D.7, states its universal property, and proves the exact pullbacks and the one-hundred-ninety-two-class extension. The [complete greatest-kernel proof](appendix-a-rational-minimum-kernel-uniqueness.md#ou-rational-minimum-kernel-uniqueness) treats an arbitrary source kernel: the signed normal-subgroup theorem, dyadic square generation and a rational frame shear control its pullback; commutators and a centralizer then return to every ray. The evidence consists of written algebraic proofs, with no new Lean kernel verification.
 
@@ -375,7 +375,7 @@ The [complete proof of the necessary containment](appendix-a-rational-minimum-ke
 handles a central signed pullback directly. For a noncentral pullback, the signed Segev--Seitz theorem,
 local square generation and a frame shear put it inside $J$; norm-one commutators and $C_W(f(A))=1$
 then return to all of $\mathcal P$. Conversely $L_*\cap A=1$ and the first equivalence give sufficiency.
-Thus $L_*$ is the greatest source kernel among all finite or infinite native-faithful quotients.
+Thus $L_*$ is the greatest source kernel among all finite or infinite native-faithful heap quotients.
 
 For any surjective heap record $\pi:\mathcal P\twoheadrightarrow Y$, anchor at $o=\pi(1)$ and write $L$ for its normal kernel.
 Its native action is faithful if and only if there is a unique surjective heap map
@@ -820,11 +820,15 @@ instead have minima twenty-four for native faithfulness and one hundred
 ninety-two for exact $M$ extension. The forty-eight-element matrix image
 $\mathscr D$ and the forty-eight-element signed quotient $F=G/M$ are also distinct.
 
-Equation (20a) determines a common upper bound for every faithful source kernel, and (20b) gives its information meaning: every faithful record determines $W$.
+Equation (20a) determines a common upper bound for every faithful normal source kernel, and (20b) gives its information meaning: every faithful heap record determines $W$.
 Enlarging the source relation merges more states, so the greatest relation produces the coarsest quotient.
 Finer faithful records may be finite or infinite. Equations (21a) and (21c) are the twenty-four-state equality consequences.
 This containment criterion does not enumerate the normal subgroups inside $L_*$.
 The exact-$M$ task additionally prescribes its pullback relation; (41)--(42) give its own coarsest quotient, minimum and equality case.
+
+The universal properties and minima on this page apply to surjective heap records.
+For finite set records requiring only native equivariance, the complete classification and comparison with this actual $W$ relation are in [Native-Equivariant Set Records](appendix-a-rational-equivariant-set-records.md#ou-set-record-heap-comparison);
+the shared task selector remains in [Frames](appendix-a-rational-observer-frames.md#ou-rational-frame-readout-decision).
 
 All scalar and sign cases use the same formulas. If $\nu(h)=r^2$,
 $r\in\mathbb Q^\times$, then $h/r\in G$; conversely a rational norm-one
