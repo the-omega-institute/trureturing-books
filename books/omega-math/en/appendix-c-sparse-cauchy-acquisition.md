@@ -596,7 +596,86 @@ $$
 
 For example, $\tau_i\le1/100$ and $\epsilon_i\le1/10$ suffice: $L$ decreases and $R$ increases on $[0,1)$, and rational comparison at the endpoint gives the strict inequality. This is a sufficient position budget of order $h=\Delta/8$, independent of $N$, without an optimality claim for registration.
 
-Additional nonnegative exterior terms at the actual probes only raise peaks and preserve soundness. Uniform passing still needs a proved upper bound $T_i$ for those terms, added to the left side of the last inequality. Include every signed analytic background or subtraction error in $\epsilon_i$, since it could otherwise erase a repeated peak. Actual-zero applications still lack identification of the positive unit-multiplicity ordinate transform, every coordinate factor, small-height acquisition, grid registration and complete exterior/analytic errors. The finite argument supplies none of these data and proves neither arithmetic simplicity nor independent RH. The following bad-bank comparison returns to the different contract of fixed counts and exact complex readings.
+Additional nonnegative exterior terms at the actual probes only raise peaks and preserve soundness. Uniform passing still needs a proved upper bound $T_i$ for those terms, added to the left side of the last inequality. Include every signed analytic background or subtraction error in $\epsilon_i$, since it could otherwise erase a repeated peak. Actual-zero applications still lack identification of the positive unit-multiplicity ordinate transform, every coordinate factor, small-height acquisition, grid registration and complete exterior/analytic errors. The finite argument supplies none of these data and proves neither arithmetic simplicity nor independent RH. First consider choosing the next query from the reports, before returning to bad banks with fixed counts and exact complex readings.
+
+### Adaptive Bisection: Refine Only Windows That Have Not Passed {#sec-om-appc-adaptive-scalar-certificate}
+
+A predetermined grid pays for fine resolution even where there is no peak. The upper-peak certificate instead allows a broad first query, bisecting only windows that have not passed. The following is a complete **manual derivation, not checked in Lean**. The source remains a complete finite real occurrence list $\lambda_1,\ldots,\lambda_N$, each of weight one, permitting repetitions and $N=0$; $N$ is not an algorithm input. Test the closed interval $I=[A,B]$, of width $W=B-A>0$. Each query returns a real report $\widehat U$ and a proved error $e$ satisfying
+
+$$
+|\widehat U-U_h(c)|\le e,\qquad 0\le e\le\frac1{10}.
+$$
+
+Reports and errors may depend adversarially on the entire earlier transcript. Errors are absolute in nominal unit-peak normalization. Start with the single window $I$ and process unresolved closed windows $J=[a,b]$ breadth first. Set length $\ell=b-a$, center $c=(a+b)/2$ and height $h=\ell$. Accept the window exactly when
+
+$$
+\widehat U+e<\frac85
+$$
+
+Otherwise replace it by its two closed halves. Once all windows have been accepted, return SIMPLE ON $I$. A finite depth budget may instead return INCONCLUSIVE if any deepest window remains unresolved. Rational endpoints, reports and error bounds make windows, probes and strict comparisons rational operations; actual transform readings are still supplied by the acquisition contract.
+
+**Soundness and endpoints.** Each occurrence in $J$ satisfies $|\lambda-c|\le\ell/2$, contributing at least $4/5$ to $U_\ell(c)$. Two occurrences, equal or distinct, force $U_\ell(c)\ge8/5$. Every accepted window therefore contains at most one occurrence, counting multiplicity in the complete list. A finite accepted cover excludes every repeated value in $I$; whole-source simplicity additionally needs whole-source support in $I$. The closed halves overlap at their midpoint without compromising coverage or the conclusion: one occurrence can belong to both, but a repeated endpoint cannot belong to any accepted window.
+
+Strict inequality also protects the stronger at-most-one-occurrence invariant: exactly one occurrence at each endpoint gives true reading $8/5$ and cannot be accepted. Failure is no repetition witness, since two distinct close values can fail too. Positive unit occurrences, complete readings and proved errors remain indispensable.
+
+**Qualitative termination without a known gap.** The procedure with unbounded depth terminates if and only if every value in the closed interval $I$ is simple in the complete finite source. Necessity follows from soundness. For sufficiency, the empty source gives $\widehat U+e\le2e\le1/5$, so the root passes. Otherwise the repeated support values form a finite set $E$, disjoint from compact $I$ under local simplicity. Choose $r>0$ smaller than the distance from $E$ to $I$ and half the minimum distance between distinct support values; omit the corresponding constraints for an empty set or fewer than two distinct values. At most one occurrence is within distance $r$ of any $c\in I$: two distinct values violate separation, while equal occurrences violate the distance from $E$. Every other term is at most $\ell^2/r^2$, giving uniformly
+
+$$
+U_\ell(c)\le1+\frac{N\ell^2}{r^2}.
+$$
+
+Dyadic lengths tend to zero, making this bound at most $9/8$ at some finite depth. Every subsequent allowed report satisfies $\widehat U+e\le9/8+1/5=53/40<8/5$, so all windows accept after finitely many queries. Repeated values outside $I$ are allowed. Conversely, an in-window repeated value always belongs to an unaccepted child, preventing termination. This is a **semidecision**: it supplies finite positive certificates; nontermination is no finite negative answer. Nor has the transcript supplied an effective termination depth.
+
+**Separated-source depth and charging queries by level.** Separately assume the complete source is pairwise $\Delta$-separated, $\Delta>0$. The preceding distance ordering and finite telescoping sum give $U_h(c)\le1+8h^2/\Delta^2$ at any height. Define
+
+$$
+D=\min\{d\in\mathbb N:W2^{-d}\le\Delta/8\}.
+$$
+
+Every reached window at depth $D$ passes; $D=0$ is allowed. The unbounded algorithm does not read $\Delta$. The key is that query count need not equal the full depth-$D$ grid size. Nominal centers at depth $d$ have spacing $\ell=W2^{-d}$. Fix one occurrence $\lambda$ and order its distances to that level's queried center set $\mathcal C_d$ as $s_1\le\cdots\le s_K$. The first $k$ centers span at least $(k-1)\ell$ and at most $2s_k$, so $s_k\ge(k-1)\ell/2$. The nearest peak is at most one; the same finite reciprocal-square sum bounds the rest, giving, for $K\ge1$,
+
+$$
+\sum_{c\in\mathcal C_d}
+\frac{\ell^2}{(\lambda-c)^2+\ell^2}\le1+4\sum_{k=1}^{K-1}\frac1{k^2}\le9.
+$$
+
+The empty center set gives zero. Sum over all $N$ occurrences and interchange the two finite sums: the level's total true reading is at most $9N$. This step **needs no source separation**; repeated and exterior occurrences are charged with their full counts. A failed window has $\widehat U+e\ge8/5$, whereas $\widehat U+e\le U+2e\le U+1/5$, so its true reading is at least $7/5$. The failure count $F_d$ and query count $Q$ consequently satisfy
+
+$$
+F_d\le\min(2^d,45N/7),\qquad
+Q\le1+2\sum_{d=0}^{D-1}\min(2^d,45N/7).
+$$
+
+Every queried node is exactly the root or one of two children of a failed node below depth $D$; this proves the second bound, including queries at depth-$D$ leaves. For $D=0$ the empty sum gives $Q=1$; for $N=0$ the root accepts, also giving one. For $N\ge1$, put $C_N=45N/7$ and $d_0=\lceil\log_2 C_N\rceil$. The geometric sum below $d_0$ is less than $2C_N$, and each subsequent level costs at most $C_N$. Thus
+
+$$
+\begin{aligned}
+Q&\le1+2C_N\bigl(2+\max(0,D-d_0)\bigr),\\
+Q&=O\!\left(N\left[1+\log_+\!\frac{W}{N\Delta}\right]\right),
+\qquad \log_+t=\max(0,\log_2t).
+\end{aligned}
+$$
+
+To check positive parts and boundaries, $W/\Delta<1/8$ gives $D=0$. Otherwise $D\le1+\log_2(8W/\Delta)$ and $d_0\ge\log_2 C_N$, so $D-d_0\le1+\log_2((56/45)W/(N\Delta))$; its positive part is at most $2+\log_+(W/(N\Delta))$. Constants are absolute, and $N$ is only an analysis parameter.
+
+**A finite version fairly comparable with the nonadaptive lower bound.** Supply a design $\Delta$ solely to set the depth budget $D$, perform no further subdivision there, and return SIMPLE or INCONCLUSIVE. The level charge never required separation, so this finite query bound holds for every complete finite source, including repetitions. Only under the explicit promise “the complete source is globally $\Delta$-separated, or a repeated value lies in $I$” may INCONCLUSIVE be interpreted as the repeated branch: separated sources pass everywhere, whereas a repeated value leaves an unresolved leaf. Outside the promise it remains inconclusive.
+
+In particular, restrict both classes to complete two-occurrence sources inside $I$, with $W>\Delta$. This finite promise decision uses $O(1+\log(W/\Delta))$ queries for every allowed report. The preceding section proved that, at the same normalized error $1/10$, every nonadaptive scalar bank needs at least $(W-\Delta)/(6\Delta)$ queries. This gives a logarithmic-versus-linear adaptive advantage, without an optimal adaptive lower bound. A query is one scalar; query count does not include height/position certification, bit complexity, runtime, actual $\Xi$ evaluation or full complex acquisition cost.
+
+**Position errors and positive tails.** Retain nominal normalization $h=\ell$ and allow actual probe displacement at most $\tau h$, $0\le\tau\le1/100$. Error $e$ now refers to the actual scalar. Reuse the preceding atomwise proof of $L(\tau)U\le U'\le R(\tau)U$ and accept when $\widehat U+e<L(\tau)8/5$. Two in-window occurrences still prevent acceptance. The function $L$ decreases and $R$ increases; the two exact endpoint margins are
+
+$$
+\begin{aligned}
+L(1/100)\frac85-R(1/100)\frac98-\frac15
+&=\frac{21492197}{111088890}>0,\\
+\frac{L(1/100)8/5-1/5}{R(1/100)}-\frac{13}{10}
+&=\frac{6563549}{515150500}>0.
+\end{aligned}
+$$
+
+Separated sources therefore still pass at depth $D$, and a failed node has nominal reading at least $13/10$. Replace $45N/7$ by $90N/13$ in the level bound. Qualitative termination survives too, since $U\le1+N\ell^2/r^2$ eventually enters the same strict passing margin. Position certification at each shrinking height remains an acquisition obligation.
+
+Unknown additional nonnegative exterior terms preserve soundness but can keep windows failing, so neither termination nor query charging transfers automatically. Here $N$ includes every exterior occurrence in the complete finite list; further tails need separate pointwise and per-level budgets before passing and complexity guarantees transfer. Signed background or subtraction errors belong in the complete additive error. Infinite arithmetic sources have no such finite-$N$ charge. Actual application still needs the correct ordinate transform, chain-rule/centering factors, all multiplicities and tails, and certified scalars and positions at shrinking heights. Proved RH and Dirichlet GRH supply neither these data nor simplicity; general Hecke/Dedekind/Artin GRH and independent RH routes' realization, positivity and global transfer obligations remain separate. The following exact-complex-reading bad banks use another input contract.
 
 ### Bad Banks Still Admit Exact Simple-versus-Repeated Ambiguity {#sec-om-appc-counting-probe-ambiguity}
 
