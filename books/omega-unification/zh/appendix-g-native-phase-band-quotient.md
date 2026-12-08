@@ -398,6 +398,8 @@ $$
 
 使用 $k+1$ 个宽度时，取 $H_X,\mathcal P_{k-1}$ 的范数控制节点，对恢复的全向量应用商范数不等式。带符号的留数公式给出 $d_i m$ 的估计，最大向量误差至多为 $C d\,\xi/(s_\theta B_X\beta_X)$。因 $m$ 为单位向量，上文最长向量法在相同误差量级下恢复偏移，允许一个整体符号。证明下界时，在同一个标架中取 $m$ 沿最弱方向，比较 $p=0$ 与 $p=t$，其中 $0\le t\le1$。在任一宽度，两个投影读数的偏差至多为 $C s_\theta B_Xt$。逐点中值在两种模型下都可作为同一噪声回应，也适用于自适应观测记录。因为 $\mathcal L_X(1)=1$，两个偏移向量模去整体符号后相距 $td$。取 $t$ 为 $\min(1,\xi/(s_\theta B_X))$ 量级，得到下界。
 
+<a id="ou-native-coalescing-target-parity"></a>
+
 ### 聚并 zeta 目标的带宽奇偶性
 
 现在取固定 $k$ 个实际 zeta 目标原子，令 $y_i=x_i/X\to1$，每个有限尺度的 $y_i$ 仍互异。沿用上述共享正交标架类、两个已标定平面和确定性有界投影噪声。对 $K$ 内任意互异的宽度组 $R$，仍记 $h_R=I_RH_X$ 和 $W_R=\mathcal L_X(h_R)$。本节所有量级都适用于充分大的 $X$，常数依赖固定的 $k,K,c,C$，对宽度和目标间距、平面夹角、合法半径 $d$ 及噪声半径一致。
@@ -426,7 +428,7 @@ $$
 $$
 \mathfrak R_X^{\mathrm{ad}}\gtrsim d\max\left\{\min\left(\Delta,\frac{\sqrt{\Delta E}}B\right),\min\left(1,\frac EB\right)\right\}.
 $$
-因此固定模型常数下，低噪声范围尖锐，$E\ge C_0 B$ 时已有 $\Theta(d)$ 的饱和量级。下面的双目标结果解决 $1\in\operatorname{int}K$ 时的全部噪声半径。偶数 $k\ge4$ 的中间噪声尖锐自适应量级仍开放。对端点带，$k=2$ 已有[尖锐低噪声自适应阶](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-low-noise)、[夹角一致的立方根窗口](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-cubic-window)，以及[$s_\theta$ 有正下界时的全噪声匹配规律和任意夹角下的一致但未必匹配的上下界](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise)。该节还给出实际中点比较、五次根范围的实际 zeta 实现，以及否定夹角一致且仅依赖 $E$ 的公式的各向异性反例。夹角趋零且超出已证明区间时的精确阶仍开放。[端点附录](appendix-g-native-width-band-endpoint.md#ou-native-two-width-band-endpoint)保留任意互异宽度对的尖锐量级，并求出最优预先声明双宽度的端点量级。
+[任意固定偶数 $k$ 的尖锐全噪声自适应规律](appendix-g-native-even-target-adaptive-width.md#ou-native-even-target-adaptive-width)在 $1\in\operatorname{int}K$ 时补全这一结论，给出立方根中间范围、线性项和精确饱和尺度。下面的双目标证明保留其直接构造。对端点带内的两个目标，[一般端点上下界](appendix-g-native-width-band-endpoint.md#ou-native-two-width-endpoint-all-noise)覆盖全部噪声半径，并在夹角有正下界时匹配。[带符号位移的全夹角定理](appendix-g-native-endpoint-angle-transition.md#ou-native-signed-endpoint-all-noise)在其尺度扇区内给出匹配界，[实际 ζ 零点构造](appendix-g-native-endpoint-angle-transition.md#ou-native-signed-endpoint-actual-three-regimes)实现三个恢复区间。[端点风险比较](appendix-g-native-width-band-endpoint.md#ou-native-endpoint-optimal-adaptation-gain)给出自适应相对于预先选宽度的最优收益。
 
 这些恢复结论和下面的积分恒等式是书面证明。实际 zeta 谱的输入沿用前文的[实轴预解式渐近式](appendix-g-native-tangent-admission-mask.md#ou-native-signed-observer-cutoff-scale)及本页的紧化 Stieltjes 极限。书中冻结的经典 RH [@thm-ou-ch03-imported-rh] 用于将完整非平凡零点谱识别为临界线上的实纵坐标，实轴渐近式和下述奇偶性计算仍需各自的解析论证。
 
@@ -506,6 +508,8 @@ w_i|y_i-y_*|
 $$
 以 $y_*$ 为候选中心便得 $\Delta_w\le C W_R$。若 $W_R$ 大于该阈值，$\Delta_w$ 的统一上界给出同一结论。故每个设计都有 $W_R\gtrsim\Delta_w$，而调谐设计达到反向界。有限尺度的全部权重为正，互异目标不能同为一个中心，所以 $\Delta_w>0$。固定设计的双标架下界不使用宽度分离。将 $W_R\gtrsim\Delta_w$ 代入该下界，再用调谐分离设计的上界，就得到所述对全部预先声明设计的尖锐风险。
 
+<a id="ou-native-even-target-low-noise"></a>
+
 证明偶数情形的低噪声自适应下界。上面的估计对全部互异组一致给出 $c\Delta\le W_R\le C$，包括宽度趋于碰撞的组，而调谐分离设计给出匹配上界。在选定策略前，取充分小的固定 $c_1>0$ 并固定
 $$
 a=c_1\sqrt{E/\Delta},\qquad t=c_1\sqrt{\Delta E},\qquad q=\sqrt{1+a^2},
@@ -572,6 +576,8 @@ $$
 Y_1(r)-Y_0(r)=-2B_X\eta\sin\alpha\,e.
 $$
 由 $\|P_\ell e\|\le s_\theta$ 及 $M_X$ 的正下界，真实条件平面差为 $O(s_\theta B_X^2\eta^2)$。取 $c$ 足够小，固定记录在两模型下都落入允许的噪声球。偏移向量的差和和的最大范数分别为 $d\lambda W_R$ 和 $d\eta$，所以模去整体符号后的距离是 $d\min(\lambda W_R,\eta)\asymp d\eta$。这给出所有至多 $k$ 次确定性自适应查询的下界，固定分离的 $k$ 宽度设计给出匹配上界。
+
+<a id="ou-native-two-target-all-noise"></a>
 
 ### 两个聚并目标在全部噪声半径下的尖锐恢复
 
