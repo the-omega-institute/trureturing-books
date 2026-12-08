@@ -184,3 +184,37 @@ $$
 若副本仅携带 Cayley 角 $\theta(\gamma)=2\arctan(1/(2\gamma))$，目标仍为 $e^{ih\gamma}$。对高度 $T$ 以下的正零点，用与实际标记无关的酉控制使完整回返误差一致趋零，当且仅当 $n/T^4\to\infty$。由 RH 的计数余项，可在 $[T/2,T]$ 内取两个间隔为 $\pi/|h|+o(1)$ 的实际零点纵坐标。它们的目标相位趋于对跖，Cayley 角之差为 $O_h(T^{-2})$。若 $n/T^4$ 有界，两程序的重叠保持为正。分别用目标输出计算 $\langle v_x,Wv_y\rangle$，得两误差至多 $\epsilon$ 时有 $|e^{ihx}-e^{ihy}|\,|\langle v_x,v_y\rangle|\le2\epsilon$。
 
 充分性使用维数 $n+2$ 的离散傅里叶基。相邻指标正交给出傅里叶格点概率的一阶圆矩 $b e^{i\theta}$，故平均弦误差平方是 $2-2b$。在已知 Cayley 弧上定义 $g_T(\theta)=\exp(ih/(2\tan(\theta/2)))$，在补弧上线性插值实相位，可作 Lipschitz 常数为 $O_h(T^2)$ 的周期延拓。在傅里叶基上施加固定的对角算子 $g_T$ 后，弦误差界给出 $O_h(T^2/\sqrt n)$ 的完整回返误差，所以 $n/T^4\to\infty$ 足够。该门槛计量的是指定相干模型的副本数。原端口能否实现固定傅里叶控制，以及它需要的时间，仍需另行确定。 [证明与区间复算](https://github.com/the-omega-institute/trureturing-experiments/tree/312948c5930c89a5718738d718702970d6de82ad/experiments/ch39-omega-research)
+
+## 分段执行的原生程序循环 {#ou-s-arc-staged-prime-phase-copy}
+
+**模型 / 已论证。** 两路的两个地址 7 守卫步均使用 $z=1$ 的纯化程序。素数相位副本 $c(z)=(|0\rangle+z|1\rangle)/\sqrt2$ 在这两步期间保存在独立程序寄存器中。在载体共同静止的时间槽中，只在 S 路对这一辅助寄存器使用地址 $30030$。它的四元数作用循环 $i,j,k$。令 $|1\rangle=i$、$|0\rangle=j$、$|F\rangle=k$，相对程序作用 $C$ 给出 $\langle c(z),Cc(z)\rangle=z/2$。完成带符号比较的校准后，将复重叠乘以二，即得到精确的高度归一化素数幂 Landau 值。程序本身保留在两路的测量输出中，完整回返误差为一。
+
+新增程序作用与两路交叉实际伴随中的守卫载体操作及纯化操作交换。每个字面步上的程序重叠因子为一。空闲支路补齐相同的静止时长。区间界为该时间槽和固定校准留下严格多于 $2a$ 的时间，所以两项成本之和至多 $2a$ 时可保持原总时长。这个校准重叠使用给定素数相位副本及固定辅助选路。
+
+### 交叉读数取二阶矩
+
+上面的一次通过重叠与交叉读数使用不同的算子乘积。在交叉协议中，令 $W=E_+^*E_-$，其中两路校准后的前向暴露已去掉标量钟相位。若钟差为 $C_+-C_-=D/2$，两个交叉输出的干涉是 $e^{-iD\gamma}\langle R,W^2R\rangle$。共同的基准回返固定输入，所以前向程序施加 $C$ 时，二阶矩为 $\langle c,C^2c\rangle=\bar z/2$。当 $D=0$ 时，两者的带符号实 Landau 系数相同。若 $z=e^{ih\gamma}$ 且有残余钟相位，复振幅为 $e^{-i(D+h)\gamma}/2$。
+
+在前向阶段使用该程序循环的实际逆门即可选取另一取向。端点 $C^{-1}=C^2$ 对应字面地址 $1$，因为取共轭会反转地址 $30030$ 双侧提升的六个符号。此时交叉干涉为 $e^{i(h-D)\gamma}/2$。辅助时段须提供带符号校准的相干逆门。按目标相位对齐后，两路交叉输出的完整程序误差为一。 [交叉钟读数](appendix-g-calibrated-path-noise.md) · [双侧符号和地址编码](appendix-a-hopf-fiber-clocks.md)
+
+## 比较前的相干 Cayley 查询 {#ou-s-arc-cayley-query-preparation}
+
+**模型 / 已论证。** 设标记由 Cayley 查询 $\operatorname{diag}(1,e^{i\theta})$ 提供，其中 $\theta=2\arctan(1/(2\gamma))$。用至多 $n$ 次查询制备并保留相干程序，随后对程序施加固定相对酉。比较只能访问已制备的程序和固定辅助态，实际标记标签不可访问。以 $e^{ih\gamma}$ 为目标，要在高度 $T$ 以下使完整回返误差一致趋零，当且仅当 $n/T^2\to\infty$。
+
+对下界，将查询逐项相减得到程序范数距离至多 $n|\theta(\gamma)-\theta(\gamma')|$。若子序列上有 $n/T^2\le B$，用 RH 零点计数在 $3T/4$ 和 $3T/4+s$ 附近选取实际标记，其中固定 $s>0$ 满足 $4Bs<1/4$ 与 $|h|s<\pi$。在 $[T/2,T]$ 上，Cayley 导数的绝对值至多 $4/T^2$。两程序的重叠有正下界，而目标素数相位相差固定正量。固定相对酉的双向量不等式给出最坏误差的正下界。
+
+对上界，在 $0\le k\le n$ 上取归一化正弦权重 $b_k=\sqrt{2/(n+2)}\sin((k+1)\pi/(n+2))$。第 $j$ 次查询先把固定谓词 $k\ge j$ 计算到量子位，施加查询后再擦除谓词。所得程序为 $\sum_k b_ke^{ik\theta}|k\rangle$，由正弦递推得到相邻重叠 $\cos(\pi/(n+2))$。使用同一个 $n+2$ 维傅里叶控制和上文的周期函数 $g_T$。一阶圆矩给出弦误差平方 $2-2\cos(\pi/(n+2))$，因此完整范数误差为 $O_h(T^2/(n+2))$。这一资源计数计入相干制备的查询数。固定正弦制备及傅里叶控制仍需各自的物理计时。
+
+## 双钟静止余量中的可逆壳移位 {#ou-s-arc-signed-shell-shift-clock}
+
+**模型 / 已论证。** $M$ 个分支的 Hurwitz 壳相位菜单是 $1\le\ell\le M$ 的 $8\ell$ 次与 $12\ell$ 次单位根之并。固定乘积参考并要求完整秩三纯化支撑回返时，尖锐极限最坏复误差为 $2\sin(\pi/(4M))$，近似回返也满足此界。 [相位菜单证明](https://github.com/the-omega-institute/trureturing-experiments/blob/1f31b715694d394b51ebd93a02fd9c65bc922d11/experiments/ch39-omega-research/replay/hurwitz-shell-multibranch-phase-menu-proof.txt)
+
+令 $M=2^m$、$\omega=e^{\pi i/M}$、$k=\delta+Mw$，其中 $0\le\delta<M$。在选中的纯化线上，将分支 $b$ 送到 $(b+\delta)\bmod M$，并乘符号 $(-1)^{w+\lfloor(b+\delta)/M\rfloor}$。系数为 $\omega^{-b}/\sqrt M$ 的固定参考因此获得 $\omega^k$。可逆进位用 $4m$ 个 Toffoli 门、$4m$ 个 CNOT 门、一个 $Z$ 门和一个受控 $Z$ 门实现此脉冲，令参考和所有辅助位回返，并保留相干指标的基标签，同时施加所需的相对相位。 [电路及时钟证明](https://github.com/the-omega-institute/trureturing-experiments/blob/1f31b715694d394b51ebd93a02fd9c65bc922d11/experiments/ch39-omega-research/replay/hurwitz-shell-signed-shift-clock-proof.txt) · [整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/1f31b715694d394b51ebd93a02fd9c65bc922d11/experiments/ch39-omega-research/replay/hurwitz-shell-signed-shift-clock-replay.py)
+
+当 $\tau_{\mathrm{fix}}+\tau_{\mathrm{index}}+4[4m(\tau_T+\tau_{\mathrm{XOR}})+\tau_Z+\tau_{\mathrm{CZ}}]\le2a$ 时，四个共用脉冲槽适配原双钟时长，门时长包含实际逆门。最近网格选择使带符号 $2\pi/T$ 高度归一化零点和改变 $O(\log T/M)$。对交叉读数 $z^2e^{-i\gamma D}$，令 $h=(\log(p^r)+D)/2$ 并量化 $z=e^{i\gamma h}$，此读数至多使相位误差加倍。排程需要相干指标来源及同一静止纯化寄存器的门时长实测。
+
+### 有限 Cayley 指标与暴露成本 {#ou-s-arc-cayley-grid-exposure}
+
+**模型 / 已论证。** 对有限个不同 Cayley 角可相干地消去候选端点。长度为 $r$ 的阶段使用当前两端点的精确探针并保留记录。令 $d_r$ 为任意连续 $r$ 个角的最小跨度，共用补齐的制备至多需要 $\sum_{r=2}^J\lceil\pi/d_r\rceil$ 次查询。最终标签与保留的历史分离。可逆计算相位网格指标，执行带守卫的有符号移位，再逆算查表和制备。参考与辅助位回返。两向查询、固定控制及同一纯化寄存器的时长均计入。 [相干指标构造](https://github.com/the-omega-institute/trureturing-experiments/blob/53b2fd3898c3fa69c8352372bc036848484170fc/experiments/ch39-omega-research/replay/hurwitz-shell-cayley-index-return-proof.txt) · [精确有限复算](https://github.com/the-omega-institute/trureturing-experiments/blob/53b2fd3898c3fa69c8352372bc036848484170fc/experiments/ch39-omega-research/replay/cayley-endpoint-elimination-replay.py)
+
+固定非零程序频率时，Littlewood 的 RH 零点计数在网格边界两侧给出相距 $O(1/\log\log T)$ 的真实零点。若不同网格标签要求完整程序精确回返，则在普通 Cayley 查询模型中至少需要 $\Omega(T^2\log\log T)$ 个查询槽。若 $M/\log T\to\infty$，借助 Montgomery 已证明的受限频带估计，按零点重数计量聚类可找到间隔与 $1/\log T$ 同阶的一对。对其中 $a<b$，完整 Cayley 角差为 $2\arctan(2(b-a)/(1+4ab))$。量化后的目标相位仍相差 $1/\log T$ 量级。完整向量回返误差为 $o(1/\log T)$ 时，在固定相对比较模型中仍需 $\Omega(T^2\log T)$ 次查询。线性带标记哈密顿量模型的联合生成元谱直径积分也须达到同阶，并行查询层可以在给定钟时间内增大该直径。 [查询与暴露界](https://github.com/the-omega-institute/trureturing-experiments/blob/53b2fd3898c3fa69c8352372bc036848484170fc/experiments/ch39-omega-research/replay/hurwitz-shell-cayley-grid-query-lower-bound.txt) · [网格与重数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/53b2fd3898c3fa69c8352372bc036848484170fc/experiments/ch39-omega-research/replay/hurwitz-shell-cayley-grid-replay.py)
