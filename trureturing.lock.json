@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a582215d00f01f2b38294c21711c66dbd1d92b4c",
-  "pinned_at": "2026-12-07T22:56:56Z",
+  "commit": "5fb2cfcb74fe30595206c7940bfd0e8e20138d36",
+  "pinned_at": "2026-12-07T23:58:46Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1931,8 +1931,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingIntermediateGapComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingIntermediateGapComparison.gap_strictAntiOn_from_three_quarters",
       "kind": "theorem",
-      "statement_id": "sha256:5fe60d1f365855e82a3371b14a504b89d185e5b972767116d08f639bef1d933d",
-      "line": 643,
+      "statement_id": "sha256:a5ccbf7657e01130cd78116b92a0ab1f343f0fc5e870f99692f1effdb790bdcd",
+      "line": 673,
       "signature": "theorem gap_strictAntiOn_from_three_quarters : let profile"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingNearUnitComparison.near_unit_gap_strict_comparison": {
@@ -28131,6 +28131,19 @@
       "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 308,
       "signature": "theorem trace_entropy_le_zero {β : ℝ} {E : n → ℝ} (ρ : TraceDensity β E) : traceEntropy ρ ≤ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/OddMaterialTransport.odd_material_transport": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/OddMaterialTransport",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.OddMaterialTransport.odd_material_transport",
+      "kind": "theorem",
+      "statement_id": "sha256:2c706d874d14b5aeee6ddbabf08aede930750fd980dab1e956ffebbcfc46df49",
+      "line": 181,
+      "signature": "theorem odd_material_transport : let readout",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
