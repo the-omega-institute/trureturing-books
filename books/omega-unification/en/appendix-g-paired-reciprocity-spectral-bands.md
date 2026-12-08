@@ -128,6 +128,36 @@ $$
 
 Every $(m-1)$-element set has a zero-reading witness on the fixed sphere. A law outside $\mathcal P_\theta$ therefore incurs the same positive lower bound on the separation, while the uniform law's separation tends to zero. For $p\in\mathcal P_\theta$, every set of weight greater than $\theta$ has at least $m$ bands. The maximum and minimum in the formula preserve the uniform radius convergence over these finitely many sets. At $\theta=(m-1)/D$, the average weight of the $(m-1)$-element sets equals their cap, so their weights all coincide for $p\in\mathcal P_\theta$. Exchanging indices shows that the uniform law is the unique member of $\mathcal P_\theta$. The limiting maximum then reduces to $\max_{|W|=m}L(W)$ because adding constraints cannot enlarge a radius. If $\theta<(m-1)/D$, averaging produces an overweight $(m-1)$-element set for every law, so the separation has a positive lower bound uniform over the band laws.
 
+## The error cap for the global one-query optimum {#ou-native-paired-global-one-band-threshold}
+
+Fix $0<\theta<1$ and let $\Delta_\theta(\eta)$ be the infimum of the one-query separation over all finite libraries of ordered, strictly separated bands at noise bound $\eta$. The library can depend on $\eta$. If $\theta\ge(m-1)/m$, then $\Delta_\theta(\eta)/\eta^{1/N}$ tends to $2^{1/N}K_m$. Below this threshold its lower limit exceeds $2^{1/N}K_m$ by a positive gap depending only on $m$.
+
+Let $P_\star$ be a monic degree-$(m-1)$ polynomial minimizing $\lVert v^mP(v)\rVert_\infty$ on $[0,1]$, with minimum $M_m$. By [weighted alternation](appendix-g-native-even-target-adaptive-width.md#ou-native-optimal-paired-arc-magnitudes), the weighted polynomial attains absolute value $M_m$ at $m$ nodes $0<v_1<\cdots<v_m=1$ with alternating signs. These are all the extremal nodes. Its $m-1$ interior extrema exhaust the roots of the degree-$(m-1)$ factor in its derivative on $(0,1)$, and its value at zero vanishes. Set $C_*=1/M_m$ and $e=e_{m-1}$.
+
+Choose disjoint relative open neighborhoods $U_j$ of the nodes in $[0,1]$. A band belongs to group $j$ if its law gives $U_j$ mass greater than $1/2$, so each band belongs to at most one group. For a law $\nu$, write $r_\nu=(\int v^{m+\ell}\,d\nu)_{\ell=0}^{m-1}$. For any nonempty set $S$ of separated bands missing one group, the distance of $e/C_*$ to the convex hull of the signed rows $\pm r_{\nu_i}$ for $i\in S$ has a positive lower bound $d_m$ uniform over the bands and the missing group.
+
+Suppose otherwise. By Carathéodory's theorem, convex combinations of at most $m+1$ signed rows from libraries missing one fixed group would converge to $e/C_*$. Pass to a subsequence fixing the signs and order of the rows and taking limits of the weights and weak limits of the band laws. Rows from a repeated band keep the same law. Distinct bands retain ordered supports in the limit, because reversed support points would give disjoint neighborhoods with positive mass in reversed order before the limit. The limiting laws give the missing neighborhood mass at most $1/2$ by lower semicontinuity of mass on an open set.
+
+Apply the coefficient vector of $P_\star$ to the limiting combination. Its value is $M_m$, so every positive-weight signed row is supported on extremal nodes of its designated sign. Surviving rows from a repeated band must have the same sign. The signed weights at the $m$ nodes are uniquely determined by the moment equations. They are $1/C_*$ times the nonzero interpolation weights
+
+$$
+\frac{1}{v_j^m\prod_{\ell\ne j}(v_j-v_\ell)}.
+$$
+
+Every node must therefore be in the support of a surviving law. If a surviving law covered two nodes of the same sign, it would straddle a node of opposite sign covered by a different law, violating support order. Each surviving law is thus a point mass, including one at the missing node. That law gives the missing neighborhood mass one, a contradiction.
+
+Choose $\sigma>C_*$ with $\lVert e/\sigma-e/C_*\rVert<d_m/2$. The unit vector $b$ pointing from the nearest point of the convex hull to $e/\sigma$ satisfies
+
+$$
+e^{\mathsf T}b/\sigma \ \ge\ \max_{i\in S}|r_{\nu_i}\cdot b|+d_m/2.
+$$
+
+Rescale this vector to $B$ with last coefficient $\sigma$. Then $\lVert B\rVert\le2/d_m$ and $\max_{i\in S}|r_{\nu_i}\cdot B|\le1-\rho_m$, where $\rho_m=(d_m/2)/(\sqrt m+d_m/2)>0$ since each row has Euclidean norm at most $\sqrt m$.
+
+If $\theta<(m-1)/m$, any law $p$ assigns some group mass at most $1/m$. Its complement $S$ has weight greater than $\theta$. Apply the real-root construction at $t=2\eta$, fixing a simple-root approximation to the Chebyshev extremizer with last odd coefficient $\sigma/2^k$ in the rescaled roots. Use the vector $B$ to realize physical odd coefficients $tB/2^k$. All lower-coefficient edits in the rescaled polynomial tend uniformly to zero because $\lVert B\rVert$ is bounded. The denominator estimate and the fixed slack $\rho_m$ give $|Y_i|\le t$ for $i\in S$ uniformly over the libraries for small $t$. The distances of the rescaled root lists converge uniformly to that of the chosen simple-root approximation, which can be made arbitrarily close to $\mathcal B_k(\sigma/2^k)^{1/N}$ by choosing the approximation. The exact one-query formula gives the lower leading coefficient $2^{1/N}\mathcal B_k(\sigma/2^k)^{1/N}$, strictly above $2^{1/N}K_m$. Libraries with fewer than $m$ bands already have a uniform positive separation floor from the fixed sphere.
+
+If $\theta\ge(m-1)/m$, take $D=m$ and sample uniformly. The only set with weight greater than $\theta$ is the whole library. Shrink one band to each alternating node, approaching $1$ from below. The moment matrix tends to the invertible matrix of point evaluations with constant $C_*$. This holds for any laws carried by those bands, including the conditioned arcsine laws below. Each such fixed library bounds the optimized upper limit by its coefficient. The universal midpoint construction supplies the matching lower limit uniformly over changing libraries.
+
 ## Finite zeta spectra and the joint limit
 
 Under the frozen classical RH [@thm-ou-ch03-imported-rh] use the real positive ordinates $\gamma$ with multiplicity. The finite-scale normalized resolvent law gives $u=\gamma^2/X$ weights proportional to $(\gamma^2+X)^{-1}$. Set $U=(1+u)^{-1}$. The compactified Stieltjes limit in the [planar testing appendix](appendix-g-native-phase-band-quotient.md#ou-native-signed-observer-two-planes) sends this law to the quarter-circle arc-length law. Hence the squared amplitude $v=(2U-1)^2$ converges in law to $dv/(\pi\sqrt{v(1-v)})$. The reason is that $2U-1=\cos(2\theta)$ for $\theta$ uniform on $[0,\pi/2]$, so $v$ has the stated arcsine law. This uses the analytic compactified limit as well as reality of the ordinates. It applies to a theoretical conditional spectral readout with the specified resolvent weights.
