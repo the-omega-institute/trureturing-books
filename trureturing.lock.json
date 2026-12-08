@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "60276949713f7d3308a8cece95a2c8483e382dfa",
-  "pinned_at": "2026-12-08T09:52:05Z",
+  "commit": "fe99d15fa4643f16f1919da23ec54f7c05a4125a",
+  "pinned_at": "2026-12-08T10:28:37Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20732,6 +20732,19 @@
       "statement_id": "sha256:1e9181a8a5164d060f151be0699600090a4449c7b1a4212d00852fc68432ab3f",
       "line": 171,
       "signature": "theorem minimum_bell_weight_negativity (P : Law) (i : Fin 4) (hmax : ∀ j, P.weights j ≤ P.weights i) : let negativity (Q : Law)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingPatternMass.sharp_pattern_mass": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingPatternMass",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingPatternMass.sharp_pattern_mass",
+      "kind": "theorem",
+      "statement_id": "sha256:efbef5c4113eacc1a75b3dc67b19b774586f5790e18717e6216669f95c974fa6",
+      "line": 369,
+      "signature": "theorem sharp_pattern_mass (rev : Bool) (s : Fin 4) (base : JointTable) (hbase : ∀ i j, 0 ≤ base i j) (htotal : (∑ ij : PauliCell, base ij.1 ij.2) = 1) : let compatible",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
