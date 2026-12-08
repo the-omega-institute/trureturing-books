@@ -788,9 +788,9 @@ All source entries are integers. Already $c\ge4$ refutes the incorrect $M(A)\suc
 
 ## Sharp phase reserves in every dimension {#sec-ou-appb-cm-normalized-cycle-loss}
 
-The factor two for unequal diagonals need not remain optimal after normalization. The following complete manual derivation (`ARGUED`, without Lean verification) shows that changing one entry's phase in a rectangular matrix changes its operator norm by strictly less than that entry's positive magnitude. This gives phase-repair reserves for unit-diagonal bipartite sources in every dimension. For a four-cycle, the loss is at most the smallest edge magnitude, and the factor one cannot be reduced.
+The factor two for unequal diagonals need not remain optimal after normalization. This complete manual derivation (`ARGUED`, without Lean verification) uses equal magnitudes to cancel a diagonal entry in the squared Gram difference. It gives a half-chord bound in every dimension and, with one residual phase in a fixed gauge, a squared-sine modulus bound. The sharp minimum-edge bound for four-cycles follows.
 
-Pair the opposite vertices and write $A=\begin{pmatrix}I_2&B\\B^*&I_2\end{pmatrix}$, with $M(A)_{ij}=|A_{ij}|$. Thus $A_{01}=A_{23}=0$, while the four cross-side edges may vanish. All norms remain Euclidean operator norms. A singular value decomposition of $B$ unitarily conjugates $A$ to two blocks with eigenvalues $1\pm\sigma_j(B)$, so
+Let $A=\begin{pmatrix}I_h&B\\B^*&I_k\end{pmatrix}$, $B\in\mathbb C^{h\times k}$, $h,k\ge1$, and $M(A)_{ij}=|A_{ij}|$. All norms remain Euclidean operator norms. Singular value decomposition gives eigenvalues $1\pm\sigma_j(B)$, with extra eigenvalues $1$ when the dimensions differ, so
 
 $$
 \begin{aligned}
@@ -799,57 +799,41 @@ $$
 \end{aligned}
 $$
 
-The last inequality follows from coordinatewise $|Bx|\le|B||x|$ and requires no $A\succeq0$. Choosing row and column unit phases successively along a three-edge path makes its entries nonnegative real numbers; zero edges require no division. We may therefore take
+The last inequality follows from coordinatewise $|Bx|\le|B||x|$ and requires no $A\succeq0$.
+
+**The squared Gram difference acts on two orthogonal directions.** Let $X,Y\in\mathbb C^{h\times k}$ differ only at $(i,j)$, with $|X_{ij}|=|Y_{ij}|=t$. Put $d=X_{ij}-Y_{ij}$, $q=\|X\|$, $p=\|Y\|$, and define $r,c\ge0$ by $r^2=\sum_{\ell\ne j}|X_{i\ell}|^2,\quad c^2=\sum_{a\ne i}|X_{aj}|^2,\quad \alpha=\min(r,c),\quad\beta=\max(r,c)$.
+
+Take the coordinate unit vector $e=e_j$ and set $w_j=0$, $w_\ell=\overline{X_{i\ell}}$ for $\ell\ne j$. Then $w\perp e$ and $\|w\|=r$. Entrywise expansion gives $H:=X^*X-Y^*Y=dwe^*+\bar d ew^*,\qquad \|H\|=|d|r$.
+
+The $(j,j)$ entry cancels because the magnitudes agree. For every vector $v$, orthogonality gives $\|Hv\|^2=|d|^2(r^2|v_j|^2+|w^*v|^2)\le|d|^2r^2\|v\|^2$, using Cauchy–Schwarz only on the off-$j$ coordinates of $v$. Equality holds at $v=e$, including when $r=0$. From $\|X^*X\|=q^2$ and the reverse triangle inequality, $|q^2-p^2|\le|d|r$. Repeating on the adjoints gives the bound $|d|c$. Both norms dominate the Euclidean lengths of their selected row and column, so $q,p\ge\sqrt{t^2+\beta^2}$. If $d\ne0$, then $t>0$, hence
 
 $$
-B_z=\begin{pmatrix}a&tz\\b&c\end{pmatrix},\qquad a,b,c,t\ge0,\quad |z|=1.
+|q-p|\le\frac{|d|\alpha}{q+p}\le\frac{|d|\alpha}{2\sqrt{t^2+\beta^2}}<\frac{|d|}{2}=t\sin(\vartheta/2),\qquad0<\vartheta\le\pi,
 $$
 
-Put $x=a^2+b^2$, $y=t^2+c^2$. Solving the quadratic characteristic equation of $B_z^*B_z$ gives
+where $\vartheta$ is the principal phase separation. If $d=0$, the norms agree. If $r=0$ or $c=0$, the squared Gram calculation also gives $q=p$, including every one-dimensional side. No nonnegativity of the other entries, positive source or simple top singular value is needed.
+
+**One residual phase saves another sine factor for modulus.** First fix row and column unit phases making $B$ nonnegative real outside $(i,j)$, and write $B_{ij}=te^{i\theta}$, $P=|B|$. Define $r,c,\alpha,\beta$ using the row and column of $B$, and put $q=\|P\|$, $p=\|B\|$. There is a real nonnegative unit vector $v$ with $\|Pv\|=q$: finite-dimensional compactness gives a maximizing vector, and taking coordinatewise absolute values cannot decrease its image norm. Thus
 
 $$
-\|B_z\|^2=\frac{x+y+\sqrt{(x-y)^2+4|atz+bc|^2}}2.
+q^2-p^2\le\|Pv\|^2-\|Bv\|^2=2t(1-\cos\theta)v_j\sum_{\ell\ne j}P_{i\ell}v_\ell\le t(1-\cos\theta)r.
 $$
 
-The triangle and reverse triangle inequalities give $|at-bc|\le|atz+bc|\le at+bc$, hence $p\le\|B_z\|\le q$, where $p=\|B_{-1}\|$, $q=\|B_1\|$. The same characteristic equation, or squaring the following nonnegative sides, yields
+The last step uses Cauchy–Schwarz and $2v_j\|v_{\ne j}\|\le1$; the imaginary part cancels because $v$ is real. Repeating on the adjoints gives $c$, and division by the same positive denominator yields
 
 $$
-\begin{aligned}
-2p&=\sqrt{(a+c)^2+(b+t)^2}+\sqrt{(a-c)^2+(b-t)^2},\\
-2q&=\sqrt{(a+c)^2+(b-t)^2}+\sqrt{(a-c)^2+(b+t)^2}.
-\end{aligned}
+0\le\delta\le\frac{t(1-\cos\theta)\alpha}{q+p}<E:=t\sin^2(\theta/2)=\frac{|B_{ij}-t|^2}{4t}\qquad(E>0).
 $$
 
-Indeed, the two radicands on each line sum to $2(a^2+b^2+c^2+t^2)$ and their product is the characteristic discriminant of the corresponding $B^*B$. The square of the half-sum of their square roots is therefore its largest eigenvalue, including zero or negative determinants of $B$. Define
+Define $E=0$ when $t=0$. If $E=0$, then $B=P$ and $\delta=0$. Consequently $A\succeq\mu I$ implies $M(A)\succ(\mu-E)I$ for $E>0$; already $\mu\ge E>0$ guarantees positive definiteness, including threshold equality. A zero budget preserves the reserve. The angle and magnitude belong to this same gauge. When all four cycle edges are nonzero, choose any edge and gauge along the other three edges to obtain $\delta<t$. If an edge is missing, the support is a forest and all phases switch away, giving $\delta=0$. The loss is therefore at most the smallest of the four edge magnitudes, including singular sources.
+
+**Repair several phases in succession.** Fix row and column phases making all entries outside a finite set $F$ nonnegative. Replace entries in $F$ by their magnitudes one at a time, with principal phase separations $\vartheta_{ij}$, assigning angle zero to zero entries. Apply only the generic half-chord bound at each step and sum:
 
 $$
-f(r)=\sqrt{r^2+(b+t)^2}-\sqrt{r^2+(b-t)^2},\qquad r\ge0.
+T=\sum_{(i,j)\in F}|B_{ij}|\sin(\vartheta_{ij}/2),\qquad0\le\delta<T,\qquad M(A)\succ(\mu-T)I\quad(A\succeq\mu I,\ T>0).
 $$
 
-If $bt=0$, then $f=0$. Otherwise rationalization gives $f(r)=4bt/[\sqrt{r^2+(b+t)^2}+\sqrt{r^2+(b-t)^2}]$, with a positive denominator nondecreasing in $r$. Thus $f$ is nonnegative and nonincreasing. Applying the reverse triangle inequality to $(r,b+t)$ and $(r,|b-t|)$ also gives $f(r)\le2\min(b,t)$. Consequently,
-
-$$
-0\le\delta\le q-p=\frac{f(|a-c|)-f(a+c)}2\le\min(b,t).
-$$
-
-Swapping the columns and regauging the path sends $(a,b,c,t)$ to $(t,c,b,a)$ without changing either norm, so the same proof gives $\delta\le\min(a,c)$. Hence $0\le\delta\le\min(a,b,c,t)$. When all four edges are positive, $f(a+c)>0$ and both comparisons are strict. If any edge vanishes, either $bt=0$ or $a+c=|a-c|$, giving $\delta=0$. Singular sources are included.
-
-**A compression preserving both maximizing vectors.** Let $X,Y\in\mathbb C^{h\times k}$, $h,k\ge1$, differ only at $(i,j)$, with $|X_{ij}|=|Y_{ij}|=t>0$. If either dimension is $1$, the norm depends only on entry magnitudes and the two norms agree. Otherwise exchange them so that $q=\|X\|\ge\|Y\|$, and choose unit singular vectors $u,v$ with $u^*Xv=q$.
-
-Choose isometric embeddings $U=[e_i,a]$, $V=[e_j,b]$ with $u\in\operatorname{ran}U$, $v\in\operatorname{ran}V$. Specifically, normalize the component of $u$ in $e_i^\perp$ to obtain $a$; if that component vanishes, take any other coordinate unit vector. Construct $b$ in the same way. Thus $U^*u,V^*v$ are still unit vectors. Set $C=U^*XV$, $D=U^*YV$. Compression gives $\|C\|\le q$, $\|D\|\le\|Y\|$, while $(U^*u)^*C(V^*v)=q$, so $\|C\|=q$.
-
-Since $C-D=(X_{ij}-Y_{ij})E_{00}$, with $C_{00}=X_{ij}$, $D_{00}=Y_{ij}$, these blocks differ only at one corner of the same magnitude. Apply the same row and column phases along the forest of the other three corners. The scalar proof then applies even if those three entries were arbitrary complex numbers. Hence $0\le\|X\|-\|Y\|\le\|C\|-\|D\|<t$. When $t=0$, $X=Y$. This proves the strict single-entry phase bound in every dimension, without positivity or a requirement that other phases have already been repaired.
-
-**Repair several phases in succession.** Now let $A=\begin{pmatrix}I_h&B\\B^*&I_k\end{pmatrix}$ for arbitrary rectangular $B$. The same singular value decomposition gives the two minimum-eigenvalue formulas above, adding only eigenvalues $1$ when the dimensions differ. Fix row and column phases making all entries outside a finite set $F$ nonnegative, and put $T=\sum_{(i,j)\in F}|B_{ij}|$. Ignore zero entries, repair the phases on $F$ one at a time, apply the strict bound at each step, and sum to obtain
-
-$$
-\begin{aligned}
-0\le\delta&<T &&(T>0),\\
-A\succeq\mu I&\ \Longrightarrow\ M(A)\succ(\mu-T)I &&(T>0).
-\end{aligned}
-$$
-
-When $T=0$, $\delta=0$ and modulus preserves the source reserve. Thus $\mu\ge T>0$ already guarantees positive definiteness, including the threshold equality; $\mu=T=0$ guarantees only PSD. If deleting one edge leaves balanced cycle phases, take that edge as $F$, so $T=t$. Every chordless even cycle qualifies, since deletion leaves a path. On a four-cycle any edge may be chosen, and a missing edge gives zero loss. The budget $T$ is a sum of magnitudes, not a tail operator norm; on general masks it can even exceed twice that norm, so it does not replace the factor two for arbitrary tails.
+When $T=0$ the loss is zero. Thus $\mu\ge T>0$ guarantees positive definiteness, whereas $\mu=T=0$ guarantees only PSD. Since $T\le T_0:=\sum_F|B_{ij}|$, the earlier magnitude budget also survives: $\delta<T_0$ when $T_0>0$. If deleting one edge leaves balanced cycle phases, use the single-phase squared-sine bound; every chordless even cycle qualifies because deletion leaves a path. Intermediate targets generally retain other phases, so the squared-sine terms cannot simply replace the terms of $T$. Both budgets are weighted magnitude sums, not tail operator norms. On general masks a magnitude sum can exceed twice the tail norm and does not replace the factor two for arbitrary tails.
 
 **One rational family gives sharpness at two scales.** For integers $m\ge2$, put $d=m^2+1$, $u=(m^2-1)/d$, $v=2m/d$, so $u^2+v^2=1$. Let $B_r=r\begin{pmatrix}u&-v\\v&u\end{pmatrix}$, $0<r<1$, and form $A_r$ from it. Since $B_r^TB_r=r^2I_2$, the source minimum eigenvalue is exactly $\mu_r=1-r$. The modulus minimum is $1-r(u+v)$, attained on $(1,1,-1,-1)$. Delete edge $03$, with $t_r=rv$. Then
 
@@ -880,13 +864,27 @@ Indeed, $C_m/D=\begin{pmatrix}I_2&B_u\\0&vI_2\end{pmatrix}$, which gives the ide
 
 Instead take $r=3/5$. The source gap remains $2/5$, its maximum eigenvalue remains $8/5$, and its condition number remains $4$, while the loss ratio is still $1-1/m$. The modulus stays positive definite because $u+v\le\sqrt2<5/3$. An integer Gram factor has rows $(5d,0,3(m^2-1),-6m)$, $(0,5d,6m,3(m^2-1))$, $(0,0,4d,0)$, $(0,0,0,4d)$. Its Gram matrix is $(5d)^2A_{3/5}$: the corresponding rational factor has lower-right block $(4/5)I_2$. Sharpness therefore does not depend on approaching a singular source. The first scale exhibits indefinite moduli; the second gives optimal loss at a fixed positive source gap. Embedding $B_r$ by zeros in any rectangle with $h,k\ge2$ preserves both norms and the changed-entry magnitude, while adding only unit eigenvalues to the Gram source. Thus the factor one is optimal in every fixed rectangular dimension; this asserts no optimal constant for each individual longer chordless cycle.
 
-**Which metric does diagonal normalization preserve?** For a bipartite source $H$ with diagonal $d_i>0$, put $D_0=\operatorname{diag}(d_i)$ and $A=D_0^{-1/2}HD_0^{-1/2}$; within each part all off-diagonal entries vanish. Suppose deleting edge $ij$ leaves balanced cycle phases. Positive diagonal congruence commutes with entrywise modulus, so $H\succeq\mu D_0$ implies
+**Half-chord sharpness at every fixed nonzero angle.** In the family above with $r=3/5$, replace the negative entry $-rv$ by $-rve^{i\vartheta}$ to obtain $Y$, and write $X=B_r$. Set $s=\sin(\vartheta/2)>0$. Multiplication gives $\|X\|=r$, $\|Y\|=r\sqrt{1+2uvs}$, hence $\frac{\|Y\|-\|X\|}{rv s}=\frac{2u}{\sqrt{1+2uvs}+1}\longrightarrow1\qquad(m\longrightarrow\infty)$.
+
+The source gap is still exactly $2/5$ with condition number $4$. The target is positive definite too, since $\|Y\|\le r\sqrt2<1$. Zero embeddings give sharpness in every fixed rectangle with $h,k\ge2$. Except at $\vartheta=\pi$, however, $Y$ is not $|X|$; this family does not establish angle-wise modulus sharpness.
+
+**Modulus sharpness at every fixed nonzero angle.** For integers $m\ge2$, set $R=m^3$, $X_\theta=\begin{pmatrix}R&e^{i\theta}\\m&R\end{pmatrix}$, $P=|X_\theta|$. Put $s^2=\sin^2(\theta/2)>0$ and $D_\theta=4R^2(m^2+1+2m\cos\theta)+(m^2-1)^2,\qquad q_\theta=\sqrt{\frac{2R^2+m^2+1+\sqrt{D_\theta}}2}$.
+
+The characteristic equation gives $\|X_\theta\|=q_\theta$, $\|P\|=q_0$. Since $D_0-D_\theta=16R^2ms^2$, rationalizing twice gives
 
 $$
-M(H)\succeq\left(\mu-\frac{|H_{ij}|}{\sqrt{d_id_j}}\right)D_0
+\frac{q_0-q_\theta}{s^2}=\frac{8R^2m}{(\sqrt{D_0}+\sqrt{D_\theta})(q_0+q_\theta)}\ge\frac{2R^2m}{(2R(m+1)+m^2-1)(R+m)}\longrightarrow1.
 $$
 
-On a four-cycle the minimum normalized edge magnitude may be used. This is a relative bound in the $D_0$ metric. It does not preserve the numerical unnormalized Euclidean gap or tail norm, and is consistent with factor-two sharpness above. The block singular-value argument does not apply to general nonbipartite unit-diagonal sources. These rational families assert no native CM realization, fixed-width range acceptance for arbitrary parameters, eleven-sector result or fourth-power improvement. We now return to global support: even a normalized four-cycle can have positive proper modulus blocks but an indefinite full modulus, while longer cycles can evade larger local tests.
+Here $D_\theta\le D_0$, $\sqrt{D_0}\le2R(m+1)+m^2-1$, and $q_\theta\le q_0\le R+m$; the last bound follows by splitting off $RI$ and bounding the off-diagonal matrix by its norm $m$. The strict upper bound is already one, proving the squared-sine coefficient optimal at every nonzero phase. Scaling both matrices by $(3/5)/(R+m)$ gives bipartite Gram matrices with gap at least $2/5$ and condition number at most $4$. Zero embeddings give every fixed $h,k\ge2$. This asserts neither an exact gap $2/5$ nor an explicit integer Gram factor for this second family.
+
+**Which metric does diagonal normalization preserve?** For a bipartite source $H$ with diagonal $d_i>0$, put $D_0=\operatorname{diag}(d_i)$ and $A=D_0^{-1/2}HD_0^{-1/2}$; within each part all off-diagonal entries vanish. Positive diagonal congruence commutes with entrywise modulus. If deleting edge $ij$ leaves balanced cycle phases, first fix a gauge making the remaining entries nonnegative. Set $t=|H_{ij}|/\sqrt{d_id_j}$ and let $\theta$ be that normalized edge's residual phase. Then $H\succeq\mu D_0$ implies
+
+$$
+M(H)\succ(\mu-t\sin^2(\theta/2))D_0\qquad(t\sin^2(\theta/2)>0).
+$$
+
+A zero budget preserves the reserve. The weaker $M(H)\succeq(\mu-t)D_0$ and the four-cycle minimum-normalized-edge bound also survive. This is a relative bound in the $D_0$ metric. It does not preserve the numerical unnormalized Euclidean gap or tail norm, and is consistent with factor-two sharpness above. The block singular-value argument does not apply to general nonbipartite unit-diagonal sources. These rational families assert no native CM realization, fixed-width range acceptance for arbitrary parameters, eleven-sector result or fourth-power improvement. We now return to global support: even a normalized four-cycle can have positive proper modulus blocks but an indefinite full modulus, while longer cycles can evade larger local tests.
 
 ## Every proper principal block can still miss a cycle {#sec-ou-appb-cm-global-cycle-obstruction}
 
