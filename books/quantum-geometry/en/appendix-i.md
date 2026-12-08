@@ -2,7 +2,7 @@
 
 Across the main chapters of this monograph, several geometric threads already converged on the information ledger of irreversible quantum processes: [Chapter 4](ch04-decoherence.md) cast decoherence and quantum noise as contractions and pinchings that pull pure states on the spherical shell into truncated chords inside the ball; [Chapter 8](ch08-erasure-and-time-arrows.md) tracked the monotone dissipation of state distinguishability under erasure and coarse-graining; [Chapter 13](ch13-entanglement-and-chsh.md) separated the separable convex hull from quantum entanglement via correlation geometry; and [Chapter 14](ch14-cloning-codes-and-braids.md) together with [§14.3](ch14-s03-logical-recovery.md) constructed isometric logical recovery inside pairwise orthogonal syndrome subspaces. Once we press beyond those qualitative pictures toward sharp variational boundaries—**Can the convex divergence between two non-commuting positive normal functionals be achieved exactly by a concrete classical reverse test? How does a dual balance certificate certify the unique transport barycenter of positive-definite matrices? How much accessible information can a single measurement extract from a classical-quantum ensemble, and how tightly does it bound guessing error? How can a Kraus family supported only on a proper projector be completed into a trace-preserving quantum channel on the full space? And when a positive semidefinite bipartite operator lies outside the separable cone, how does conic projection produce an explicit separating witness without trial-and-error search?**—divergences, matrix transport geometry, subentropy bounds, channel completion, and conic residual witnesses must be audited side by side.
 
-To keep our epistemic boundaries unmistakable, we state the scope contract of this appendix upfront. Sections I.1–I.5 establish five kernel-verified pillars in sequence: **extended-value attainment for general convex reverse tests** (`I.1`), **dual-certified Bures–Wasserstein barycenters on positive-definite matrices** (`I.2`), **conditional subentropy and guessing-probability bounds for finite classical-quantum ensembles** (`I.3`), **trace-preserving quantum-channel completion of projection-supported Kraus families** (`I.4`), and **the canonical Hilbert–Schmidt residual witness of the nearest separable cone point** (`I.5`). Conceptually, these five results trace a progression from variational attainment representations to positive-definite matrix transport, accessible ensemble information, constructive channel completion, and conic approximation obstructions. The phrase "approximate recovery duality" in the appendix title names the thematic direction juxtaposing **constructive channel completion** (`I.4`) against **dual certificates of conic non-attainability** (`I.5`); it **does not** claim that the frozen theorems proven here establish a unified approximate-recovery master bound for arbitrary quantum channels, nor that `I.4` and `I.5` form primal and dual sides of a single recovery optimization problem. Section I.6 audits the carrier types, hypotheses, total-function guards, and non-claims of all five results in a single reference table.
+To keep our epistemic boundaries unmistakable, we state the scope contract of this appendix upfront. Sections I.1–I.5 establish five kernel-verified pillars in sequence: **extended-value attainment for general convex reverse tests** (I.1), **dual-certified Bures–Wasserstein barycenters on positive-definite matrices** (I.2), **conditional subentropy and guessing-probability bounds for finite classical-quantum ensembles** (I.3), **trace-preserving quantum-channel completion of projection-supported Kraus families** (I.4), and **the canonical Hilbert–Schmidt residual witness of the nearest separable cone point** (I.5). Conceptually, these five results trace a progression from variational attainment representations to positive-definite matrix transport, accessible ensemble information, constructive channel completion, and conic approximation obstructions. The phrase "approximate recovery duality" in the appendix title names the thematic direction juxtaposing **constructive channel completion** (I.4) against **dual certificates of conic non-attainability** (I.5); it **does not** claim that the theorems proven here establish a unified approximate-recovery master bound for arbitrary quantum channels, nor that I.4 and I.5 form primal and dual sides of a single recovery optimization problem. Section I.6 audits the carrier types, hypotheses, total-function guards, and non-claims of all five results in a single reference table.
 
 ---
 
@@ -28,68 +28,68 @@ $$
 (p_2 - q_2) + \int_{1}^{p_2/q_2} \frac{p_2 - s q_2}{s}\,ds = (p_2 - q_2) + p_2 \ln\frac{p_2}{q_2} - (p_2 - q_2) = \frac{2}{3}\ln 2.
 $$
 
-Summing the two atoms gives $-\frac{1}{3}\ln 2 + \frac{2}{3}\ln 2 = \frac{1}{3}\ln 2$. Because coarse-graining any classical preparation onto its posterior ratio $t \in [0, 1]$ can never increase the closed perspective cost by convexity, this two-atom posterior moment family achieves the exact extended-real infimum $\frac{1}{3}\ln 2 \neq \perp$.
+Summing the two atoms gives $-\frac{1}{3}\ln 2 + \frac{2}{3}\ln 2 = \frac{1}{3}\ln 2$. Because coarse-graining any classical preparation onto its posterior ratio $t \in [0, 1]$ can never increase the closed perspective cost by convexity, this two-atom posterior moment family achieves the exact extended-real infimum $\frac{1}{3}\ln 2 > -\infty$.
 
-We now spell out the exact analytical objects appearing in the frozen Lean signature:
+We now spell out the exact analytical objects appearing in the theorem:
 
-1. **Order-Normal Functionals on a Concrete von Neumann Algebra**: Let $(H : \mathsf{Type}\;v)$ be a complete complex inner-product space, let $M$ be a concrete von Neumann algebra on $H$ (`VonNeumannAlgebra H`), and write $A := M.\mathrm{toStarSubalgebra}$ for its underlying unital $C^*$-subalgebra. A continuous linear functional $\varphi \in \operatorname{StrongDual}\;\mathbb{C}\;A$ is **order-normal** (`IsOrderNormal φ`) if for every nonempty upward-directed subset $s \subseteq A$ of positive elements ($\forall x \in s,\; 0 \le x$) with least upper bound $a$ (`IsLUB s a`) and every $\varepsilon > 0$, there exists $b \in s$ such that $\|\varphi(a - x)\| < \varepsilon$ whenever $x \in s$ satisfies $b \le x$. The theorem assumes $\rho, \sigma \in \operatorname{StrongDual}\;\mathbb{C}\;A$ are positive on positive operators ($\forall a \ge 0,\; 0 \le \rho(a)$ and $0 \le \sigma(a)$ in `ComplexOrder`) and satisfy `IsOrderNormal (ρ + σ)`.
-2. **Positive-Ray Convex Generators and Extended-Real Closed Perspective Cost**: Let $f : \mathbb{R} \to \mathbb{R}$ satisfy `hf : ConvexOn ℝ (Ioi 0) f` on the open positive ray $I_{>0} := (0, \infty)$ (`Positive`; values of $f$ on $(-\infty, 0]$ never enter the construction). Its right derivative $\operatorname{rightDeriv}(f, x) := \operatorname{derivWithin}\;f\;(x, \infty)\;x$ is monotone and right-continuous on $(0, \infty)$, defining the Stieltjes function `curvatureDistribution hf` and its Borel curvature measure $\kappa_f := \operatorname{curvature}(hf)$ on $(0, \infty)$. For any $u, v \in \mathbb{R}$, the nonnegative extended-real hinge remainder (`curvatureRemainder`, valued in $\mathbb{R}_{\ge 0}^\infty$) is
-
-   $$
-   \operatorname{curvatureRemainder}(hf, u, v) := \int_{(0, 1]}^{-} \operatorname{ofReal}(t v - u)\,d\kappa_f(t) + \int_{(1, \infty)}^{-} \operatorname{ofReal}(u - t v)\,d\kappa_f(t),
-   $$
-
-   where `ofReal` truncates nonpositive reals to $0$. Given a measure $\nu$ on a measurable space $\alpha$ and real functions $p, q : \alpha \to \mathbb{R}$, the **closed perspective cost** (`closedPerspectiveCost`), valued in $\operatorname{EReal} = \mathbb{R} \cup \{\perp, \top\}$ (i.e., $[-\infty, +\infty]$), is defined by
+1. **Order-Normal Functionals on a Concrete von Neumann Algebra**: Let $H$ be a complete complex Hilbert space, let $M$ be a concrete von Neumann algebra on $H$ (viewed as a unital $C^*$-subalgebra), and write $M^*$ for its strong continuous dual. A continuous linear functional $\varphi \in M^*$ is **order-normal** if for every nonempty upward-directed subset $s \subseteq M$ of positive elements ($\forall x \in s,\; 0 \le x$) with least upper bound $a$ and every $\varepsilon > 0$, there exists $b \in s$ such that $\|\varphi(a - x)\| < \varepsilon$ whenever $x \in s$ satisfies $b \le x$. The theorem assumes $\rho, \sigma \in M^*$ are positive on positive operators ($\rho(a) \ge 0$ and $\sigma(a) \ge 0$ for all $a \ge 0$) and that their sum $\rho + \sigma$ is order-normal.
+2. **Positive-Ray Convex Generators and Extended-Real Closed Perspective Cost**: Let $f : \mathbb{R} \to \mathbb{R}$ be convex on the open positive ray $(0, \infty)$ (values of $f$ on $(-\infty, 0]$ never enter the construction). Its right derivative $f'_+(x)$ is monotone and right-continuous on $(0, \infty)$, generating a Borel curvature measure $\kappa_f$ on $(0, \infty)$. For any $u, v \in \mathbb{R}$, the nonnegative extended-real hinge remainder (valued in $[0, +\infty]$) is
 
    $$
-   \operatorname{closedPerspectiveCost}(hf, \nu, p, q) := \left(\int_\alpha \bigl(f(1)\,q(x) + \operatorname{rightDeriv}(f, 1)\,(p(x) - q(x))\bigr)\,d\nu(x) : \operatorname{EReal}\right) + \int_\alpha^{-} \operatorname{curvatureRemainder}(hf, p(x), q(x))\,d\nu(x).
+   R_f(u, v) := \int_{(0, 1]} (t v - u)_+\,d\kappa_f(t) + \int_{(1, \infty)} (u - t v)_+\,d\kappa_f(t),
    $$
 
-   Because this formula combines a real Bochner integral cast into $\operatorname{EReal}$ with an $\mathbb{R}_{\ge 0}^\infty$-valued Lebesgue hinge integral, it requires no division by zero or logarithm of nonpositive arguments at boundary points, and it legitimately takes the value $+\infty = \top \in \operatorname{EReal}$ whenever the curvature integral diverges.
-3. **Posterior Moment Families and Normal $L^1$ Reverse Tests**: Write $\operatorname{Interval} := [0, 1]$ and $\operatorname{posterior} \in C(\operatorname{Interval}, \mathbb{C})$ for $t \mapsto t$. A compatible posterior moment family $F \in \operatorname{Family}(\rho, \sigma)$ is a map $F : C(\operatorname{Interval}, \mathbb{C}) \to \operatorname{WeakDual}\;\mathbb{C}\;A$ that is $\mathbb{C}$-linear, sends pointwise nonnegative functions to positive functionals on $A$, and obeys the boundary moment identities $F(1) = \rho + \sigma$ and $F(\operatorname{posterior}) = \rho$ (whence $F(1 - \operatorname{posterior}) = \sigma$). Its promoted strong-dual map is `linearMap F : C(Interval, ℂ) →ₗ[ℂ] StrongDual ℂ A`; applying Riesz–Markov–Kakutani representation to $u \mapsto \operatorname{Re}\bigl((\operatorname{linearMap}\;F\;u)(1)\bigr)$ on $C_c(\operatorname{Interval}, \mathbb{R})$ produces the Borel measure `scalarMeasure F` on $[0, 1]$, its pushforward `liftedMeasure.{u} (scalarMeasure F)` onto `ULift.{u} Interval`, and the family cost
+   where $(r)_+ := \max(r, 0)$ truncates nonpositive reals to $0$. Given a measure $\nu$ on a measurable space $\alpha$ and real functions $p, q : \alpha \to \mathbb{R}$, the **closed perspective cost**, valued in $[-\infty, +\infty]$, is defined by
 
    $$
-   \operatorname{familyCost}(hf, F) := \operatorname{closedPerspectiveCost}\bigl(hf,\, \operatorname{scalarMeasure}(F),\, (t \mapsto t),\, (t \mapsto 1 - t)\bigr).
+   C_f(\nu; p, q) := \int_\alpha \bigl(f(1)\,q(x) + f'_+(1)\,(p(x) - q(x))\bigr)\,d\nu(x) + \int_\alpha R_f(p(x), q(x))\,d\nu(x).
    $$
 
-   On a measurable space $(X, \mu)$, a **normal $L^1$ preparation** `NormalL1Preparation μ` is a $\mathbb{C}$-linear map $\Gamma_0 : L^1(\mu; \mathbb{C}) \to \operatorname{StrongDual}\;\mathbb{C}\;A$ preserving positivity for $\mu$-a.e. nonnegative functions, satisfying $\Gamma_0(h)(1) = \int_X h\,d\mu$, and outputting order-normal functionals `IsOrderNormal (Γ₀ h)`. A **normal $L^1$ reverse test** `NormalL1ReverseTest ρ σ μ` pairs a normal $L^1$ preparation with measurable, $\mu$-integrable, $\mu$-a.e. nonnegative real functions $p, q : X \to \mathbb{R}$ whose complex $L^1$ classes map to $\rho$ and $\sigma$. Collecting `closedPerspectiveCost hf μ (re ∘ p) (re ∘ q)` over all measurable spaces $(X : \mathsf{Type}\;u)$, $\sigma$-finite measures $\mu$, normal $L^1$ preparations $\Gamma_0$, and $\mu$-a.e. nonnegative $p, q \in L^1(\mu; \mathbb{C})$ with $\Gamma_0(p) = \rho$ and $\Gamma_0(q) = \sigma$ yields `attainableCosts.{u} hf ρ σ : Set EReal`.
+   Because this formula combines a real Bochner integral with a $[0, +\infty]$-valued Lebesgue hinge integral, it requires no division by zero or logarithm of nonpositive arguments at boundary points, and it legitimately takes the value $+\infty$ whenever the curvature integral diverges.
+3. **Posterior Moment Families and Normal $L^1$ Reverse Tests**: Write $\operatorname{id}(t) = t$ for the posterior coordinate on $[0, 1]$. A compatible posterior moment family $F \in \mathcal{F}(\rho, \sigma)$ is a $\mathbb{C}$-linear map $F : C([0, 1], \mathbb{C}) \to M^*$ sending pointwise nonnegative continuous functions to positive functionals and obeying the boundary moment identities $F(1) = \rho + \sigma$ and $F(\operatorname{id}) = \rho$ (whence $F(1 - \operatorname{id}) = \sigma$). Applying the Riesz–Markov–Kakutani representation theorem to $u \mapsto \operatorname{Re}\bigl(F(u)(1)\bigr)$ on $C([0, 1], \mathbb{R})$ produces a scalar Borel measure $\nu_F$ on $[0, 1]$, with family cost
+
+   $$
+   C_f(F) := C_f\bigl(\nu_F;\, t \mapsto t,\, t \mapsto 1 - t\bigr).
+   $$
+
+   On a measurable space $(X, \mu)$, a **normal $L^1$ preparation** is a $\mathbb{C}$-linear map $\Gamma_0 : L^1(\mu; \mathbb{C}) \to M^*$ preserving positivity for $\mu$-a.e. nonnegative functions, satisfying $\Gamma_0(h)(1) = \int_X h\,d\mu$, and outputting order-normal functionals. A **normal $L^1$ reverse test** pairs a normal $L^1$ preparation with measurable, $\mu$-integrable, $\mu$-a.e. nonnegative real functions $p, q : X \to \mathbb{R}$ satisfying $\Gamma_0(p) = \rho$ and $\Gamma_0(q) = \sigma$. Collecting $C_f(\mu; p, q)$ over all $\sigma$-finite measurable spaces $(X, \mu)$ in a fixed universe level and all normal $L^1$ reverse tests preparing $(\rho, \sigma)$ yields the set of attainable costs $\mathcal{A}_f(\rho, \sigma) \subseteq [-\infty, +\infty]$.
 
 ::: {.theorem #thm-appi-reverse-test-attainment lean="D5/S3/Quantum/Divergence/GeneralConvexReverseTestAttainment.original_reverse_test_extended_attainment" title="Extended-Value Attainment for General Convex Reverse Tests"}
-Let $u, v$ be universe levels, let $(H : \mathsf{Type}\;v)$ be a complete complex inner-product space, let $M$ be a von Neumann algebra on $H$ (`VonNeumannAlgebra H`), and let $\rho, \sigma \in \operatorname{StrongDual}\;\mathbb{C}\;M.\mathrm{toStarSubalgebra}$ satisfy $0 \le \rho(a)$ and $0 \le \sigma(a)$ for all $a \ge 0$ together with `IsOrderNormal (ρ + σ)`. Then for every $f : \mathbb{R} \to \mathbb{R}$ satisfying `hf : ConvexOn ℝ (Ioi 0) f`, there exists a posterior moment family $F \in \operatorname{Family}(\rho, \sigma)$ satisfying all of the following:
+Let $H$ be a complete complex Hilbert space, let $M$ be a concrete von Neumann algebra on $H$, and let $\rho, \sigma \in M^*$ be positive functionals whose sum $\rho + \sigma$ is order-normal. Then for every $f : \mathbb{R} \to \mathbb{R}$ convex on $(0, \infty)$, there exists a posterior moment family $F \in \mathcal{F}(\rho, \sigma)$ satisfying all of the following:
 
 1. **Attainment of the Extended-Real Infimum by Family Cost**:
 
    $$
-   \operatorname{familyCost}(hf, F) = \inf \operatorname{attainableCosts}.\{u\}(hf, \rho, \sigma);
+   C_f(F) = \inf \mathcal{A}_f(\rho, \sigma);
    $$
 
-2. **Exclusion of $-\infty$ and Zero-State Normalization**: $\inf \operatorname{attainableCosts}.\{u\}(hf, \rho, \sigma) \neq \perp$, and if both $\rho = 0$ and $\sigma = 0$, then $\inf \operatorname{attainableCosts}.\{u\}(hf, \rho, \sigma) = 0$;
-3. **Regularity and Finiteness of the Scalar Measure**: $\operatorname{scalarMeasure}(F)$ is regular (`Regular`), and its universe-lifted pushforward $\operatorname{liftedMeasure}.\{u\}(\operatorname{scalarMeasure}(F))$ is a finite measure (`IsFiniteMeasure`);
-4. **Attaining Normal $L^1$ Reverse Test**: On $\mu_F := \operatorname{liftedMeasure}.\{u\}(\operatorname{scalarMeasure}(F))$, there exists $R : \operatorname{NormalL1ReverseTest}\;\rho\;\sigma\;\mu_F$ with densities $R.p(x) = x.\mathrm{down}.\mathrm{val}$ and $R.q(x) = 1 - x.\mathrm{down}.\mathrm{val}$ such that
+2. **Exclusion of $-\infty$ and Zero-State Normalization**: $\inf \mathcal{A}_f(\rho, \sigma) > -\infty$, and if both $\rho = 0$ and $\sigma = 0$, then $\inf \mathcal{A}_f(\rho, \sigma) = 0$;
+3. **Regularity and Finiteness of the Scalar Measure**: $\nu_F$ is a regular finite Borel measure on $[0, 1]$ (whose universe-lifted copy $\mu_F$ in the candidate universe remains finite);
+4. **Attaining Normal $L^1$ Reverse Test**: On $([0, 1], \mu_F)$, there exists a normal $L^1$ reverse test preparing $(\rho, \sigma)$ with densities $p(t) = t$ and $q(t) = 1 - t$ such that
 
    $$
-   \operatorname{closedPerspectiveCost}(hf, \mu_F, R.p, R.q) = \inf \operatorname{attainableCosts}.\{u\}(hf, \rho, \sigma);
+   C_f(\mu_F; p, q) = \inf \mathcal{A}_f(\rho, \sigma);
    $$
 
-5. **Contractive Normal Positive $L^1$ Preparation Extension**: There exists a continuous $\mathbb{C}$-linear map
+5. **Contractive Normal Positive $L^1$ Preparation Extension**: There exists a bounded $\mathbb{C}$-linear operator
 
    $$
-   \Gamma : L^1\bigl(\operatorname{Interval}, \operatorname{scalarMeasure}(F); \mathbb{C}\bigr) \longrightarrow_L \operatorname{StrongDual}\;\mathbb{C}\;M.\mathrm{toStarSubalgebra}
+   \Gamma : L^1\bigl([0, 1], \nu_F; \mathbb{C}\bigr) \longrightarrow M^*
    $$
 
-   extending `linearMap F` via $\Gamma([g]_{L^1}) = \operatorname{linearMap}\;F\;g$ for every $g \in C(\operatorname{Interval}, \mathbb{C})$, such that every output satisfies `IsOrderNormal (Γ h)` and $(\Gamma h)(1) = \int_{\operatorname{Interval}} h(t)\,d\operatorname{scalarMeasure}(F)(t)$, $\operatorname{scalarMeasure}(F)$-a.e. nonnegativity $0 \le h(t)$ implies $0 \le (\Gamma h)(a)$ for all $a \ge 0$, the operator norm obeys $\|\Gamma\| \le 1$, and
+   extending $F$ via $\Gamma([g]_{L^1}) = F(g)$ for every $g \in C([0, 1], \mathbb{C})$, such that every output $\Gamma(h)$ is order-normal and obeys $(\Gamma h)(1) = \int_0^1 h(t)\,d\nu_F(t)$, $\nu_F$-a.e. nonnegativity $h \ge 0$ implies $\Gamma(h) \ge 0$, the operator norm obeys $\|\Gamma\| \le 1$, and
 
    $$
-   \Gamma([\operatorname{posterior}]_{L^1}) = \rho, \qquad \Gamma([1 - \operatorname{posterior}]_{L^1}) = \sigma.
+   \Gamma([\operatorname{id}]_{L^1}) = \rho, \qquad \Gamma([1 - \operatorname{id}]_{L^1}) = \sigma.
    $$
 
 :::
 
 ::: proof
-The argument combines a variational lower-bound reduction with a concrete $W^*$-algebraic realization. First, given any candidate $\sigma$-finite normal $L^1$ reverse test on $(X, \mu)$ preparing $(\rho, \sigma)$, normalizing by total source mass $m(x) = p(x)_+ + q(x)_+$ and pushing forward along the posterior ratio $p/(p+q) \in [0, 1]$ compresses the test onto $\operatorname{Interval} = [0, 1]$; by the positive-hinge curvature representation of $f$ on $(0, \infty)$ and Jensen monotonicity, this posterior reduction never increases `closedPerspectiveCost`, while integrability of the affine baseline and nonnegativity of `curvatureRemainder` rule out $\perp = -\infty$ (with zero functionals yielding cost $0$). Second, on the concrete von Neumann algebra $M$ over the complete space $H$, order normality of $\rho + \sigma$ together with maximal hockey-stick / Radon–Nikodym spectral families constructs a compatible moment family $F \in \operatorname{Family}(\rho, \sigma)$, from which Riesz representation extracts the regular finite Borel measure $\nu = \operatorname{scalarMeasure}(F)$ on $[0, 1]$. Because $C([0, 1], \mathbb{C})$ is dense in $L^1(\nu; \mathbb{C})$ and positive decomposition bounds the strong-dual norm by the $L^1(\nu)$ norm ($\|\operatorname{linearMap}\;F\;g\| \le \|g\|_{L^1(\nu)}$), `linearMap F` extends uniquely by continuity to a norm-contractive ($\|\Gamma\| \le 1$), positive, mass-preserving, order-normal operator $\Gamma$ sending $[\operatorname{posterior}]_{L^1}$ and $[1 - \operatorname{posterior}]_{L^1}$ to $\rho$ and $\sigma$. Pushing $\nu$ onto `ULift.{u} Interval` embeds this canonical test into universe $u$, matching $\inf \operatorname{attainableCosts}.\{u\}$. The full proof is checked by the Lean kernel.
+The argument combines a variational lower-bound reduction with a concrete $W^*$-algebraic realization. First, given any candidate $\sigma$-finite normal $L^1$ reverse test on $(X, \mu)$ preparing $(\rho, \sigma)$, normalizing by total source mass $m(x) = p(x)_+ + q(x)_+$ and pushing forward along the posterior ratio $p/(p+q) \in [0, 1]$ compresses the test onto $[0, 1]$; by the positive-hinge curvature representation of $f$ on $(0, \infty)$ and Jensen monotonicity, this posterior reduction never increases the closed perspective cost, while integrability of the affine baseline and nonnegativity of the curvature remainder rule out $-\infty$ (with zero functionals yielding cost $0$). Second, on the concrete von Neumann algebra $M$, order normality of $\rho + \sigma$ together with maximal hockey-stick / Radon–Nikodym spectral families constructs a compatible moment family $F \in \mathcal{F}(\rho, \sigma)$, from which Riesz representation extracts the regular finite Borel measure $\nu_F$ on $[0, 1]$. Because $C([0, 1], \mathbb{C})$ is dense in $L^1(\nu_F; \mathbb{C})$ and positive decomposition bounds the dual norm by the $L^1(\nu_F)$ norm ($\|F(g)\| \le \|g\|_{L^1(\nu_F)}$), $F$ extends uniquely by continuity to a norm-contractive ($\|\Gamma\| \le 1$), positive, mass-preserving, order-normal operator $\Gamma$ sending $[\operatorname{id}]_{L^1}$ and $[1 - \operatorname{id}]_{L^1}$ to $\rho$ and $\sigma$. Lifting $\nu_F$ to the candidate universe embeds this canonical test into $\mathcal{A}_f(\rho, \sigma)$ and achieves the exact extended-real infimum. The full proof is checked by the Lean kernel.
 :::
 
-Three scope guardrails govern [@thm-appi-reverse-test-attainment]. First, extended-value attainment means the infimum in $\operatorname{EReal}$ is achieved by an actual reverse test and cannot be $\perp = -\infty$; it **does not** assert that the minimal divergence is finite—when $\rho$ fails appropriate domination by $\sigma$, both the infimum and `familyCost` can equal $+\infty$. Second, `scalarMeasure F` is a regular finite Borel measure on $[0, 1]$, **not** necessarily a finite sum of discrete atoms on infinite-dimensional algebras. Third, the theorem is non-constructive and supplies no numerical solver.
+Three scope guardrails govern [@thm-appi-reverse-test-attainment]. First, extended-value attainment means the infimum in $[-\infty, +\infty]$ is achieved by an actual reverse test and cannot be $-\infty$; it **does not** assert that the minimal divergence is finite—when $\rho$ fails appropriate domination by $\sigma$, both the infimum and $C_f(F)$ can equal $+\infty$. Second, $\nu_F$ is a regular finite Borel measure on $[0, 1]$, **not** necessarily a finite sum of discrete atoms on infinite-dimensional algebras. Third, the theorem is non-constructive and supplies no numerical solver.
 
 ---
 
@@ -117,49 +117,49 @@ $$
 
 which achieves its strict unique minimum $1$ on $(0, \infty)$ if and only if $\sqrt{x} = 2$, i.e., $x = 4 = W$. Notice that the arithmetic mean $X_{\mathrm{arith}} = \frac{1 + 9}{2} = 5$ incurs a strictly larger cost $(\sqrt{5} - 2)^2 + 1 = 10 - 4\sqrt{5} \approx 1.0557 > 1$; the balance identity $\sum_j w_j T_j = 1$ cancels the first-order variation in square-root coordinates and locks the minimum onto $W = 4$.
 
-On $m \times m$ complex matrices $M_m(\mathbb{C}) := \operatorname{Matrix}\;(\operatorname{Fin}\;m)\;(\operatorname{Fin}\;m)\;\mathbb{C}$ ($m \in \mathbb{N}$), the frozen declarations use the following definitions:
+On $m \times m$ complex matrices $M_m(\mathbb{C})$ ($m \in \mathbb{N}$), the objects are defined as follows:
 
-1. **Spectral Power and Bures–Wasserstein Distance**: For $X \in M_m(\mathbb{C})$ and $p \in \mathbb{R}$, the spectral power is defined via continuous functional calculus as $\operatorname{mpow}(X, p) := \operatorname{cfc}(t \mapsto t^p, X)$ (abbreviated $X^{1/2}$ at $p = 1/2$). For $A, B \in M_m(\mathbb{C})$, `buresWassersteinDistance` is the total real-valued function
+1. **Spectral Power and Bures–Wasserstein Distance**: For $X \in M_m(\mathbb{C})$ and $p \in \mathbb{R}$, the spectral power $X^p$ is defined via continuous functional calculus (with $X^{1/2}$ for $p = 1/2$). For $A, B \in M_m(\mathbb{C})$, the **Bures–Wasserstein distance** is the real-valued function
 
    $$
    d_{\mathrm{BW}}(A, B) := \sqrt{\operatorname{Re}\operatorname{Tr}(A + B) - 2\,\operatorname{Re}\operatorname{Tr}\!\left(\bigl(A^{1/2} B A^{1/2}\bigr)^{1/2}\right)},
    $$
 
-   where `Real.sqrt` takes the nonnegative square root on positive-definite inputs (its total-function zero convention on negative reals is never triggered inside the positive-definite cone).
-2. **Formal Barycenter Selector**: Given weights $w : \operatorname{Fin}\;n \to \mathbb{R}$ and matrices $A : \operatorname{Fin}\;n \to M_m(\mathbb{C})$, `wassersteinBarycenter w A` applies Hilbert's choice operator `Classical.epsilon` to select a matrix $X \in M_m(\mathbb{C})$ satisfying `X.PosDef` and
+   where the real square root takes the nonnegative square root on positive-definite inputs (its total-function zero convention on negative reals is never triggered inside the positive-definite cone).
+2. **Formal Barycenter Selector**: Given weights $w_1, \dots, w_n \in \mathbb{R}$ and matrices $A_1, \dots, A_n \in M_m(\mathbb{C})$, the barycenter selector $\operatorname{Bary}_{\mathrm{BW}}(w, A)$ uses Hilbert choice to pick a strictly positive-definite matrix $X \succ 0$ satisfying
 
    $$
-   \sum_{j \in \operatorname{Fin}\;n} w_j\,d_{\mathrm{BW}}(X, A_j)^2 \le \sum_{j \in \operatorname{Fin}\;n} w_j\,d_{\mathrm{BW}}(Y, A_j)^2
+   \sum_{j=1}^{n} w_j\,d_{\mathrm{BW}}(X, A_j)^2 \le \sum_{j=1}^{n} w_j\,d_{\mathrm{BW}}(Y, A_j)^2
    $$
 
-   for every $Y \in M_m(\mathbb{C})$ with `Y.PosDef`. Because `Classical.epsilon` is a total selector, its optimization semantics are fixed once existence and uniqueness of a `PosDef` minimizer are established.
+   for every strictly positive-definite $Y \succ 0$. Once existence and uniqueness of a positive-definite minimizer are established, this total selector is pinned uniquely to that minimizer.
 
 ::: {.theorem #thm-appi-bures-dual-barycenter lean="D5/S3/Quantum/Matrix/BuresWassersteinTransport.finite_barycenter_of_dual" title="Dual Certificate for a Bures–Wasserstein Barycenter"}
-Let $m, n \in \mathbb{N}$, and let weights $w : \operatorname{Fin}\;n \to \mathbb{R}$ satisfy $0 < w_j$ for all $j$ and $\sum_{j} w_j = 1$ (which forces $n \ge 1$). Let $A, T : \operatorname{Fin}\;n \to M_m(\mathbb{C})$ and $W \in M_m(\mathbb{C})$ satisfy the following strict positive-definiteness and dual transport-balance hypotheses:
+Let $m, n \in \mathbb{N}$, and let weights $w_1, \dots, w_n \in \mathbb{R}$ satisfy $w_j > 0$ for all $j$ and $\sum_{j=1}^n w_j = 1$ (which forces $n \ge 1$). Let $A_1, \dots, A_n, T_1, \dots, T_n, W \in M_m(\mathbb{C})$ satisfy the following strict positive-definiteness and dual transport-balance hypotheses:
 
-1. For every $j \in \operatorname{Fin}\;n$, `(A j).PosDef` and `(T j).PosDef` hold, together with `W.PosDef`;
-2. **Transport Identities**: For every $j \in \operatorname{Fin}\;n$, $T_j W T_j = A_j$;
-3. **Weighted Balance Identity**: $\sum_{j} w_j \cdot T_j = I_m$.
+1. For every $j = 1, \dots, n$, $A_j \succ 0$ and $T_j \succ 0$, together with $W \succ 0$;
+2. **Transport Identities**: For every $j = 1, \dots, n$, $T_j W T_j = A_j$;
+3. **Weighted Balance Identity**: $\sum_{j=1}^n w_j T_j = I_m$.
 
 Then all three conclusions hold:
 
-1. **Global Optimality Over the Positive-Definite Cone**: For every $X \in M_m(\mathbb{C})$ with `X.PosDef`,
+1. **Global Optimality Over the Positive-Definite Cone**: For every strictly positive-definite $X \succ 0$,
 
    $$
-   \sum_{j} w_j\,d_{\mathrm{BW}}(W, A_j)^2 \le \sum_{j} w_j\,d_{\mathrm{BW}}(X, A_j)^2;
+   \sum_{j=1}^n w_j\,d_{\mathrm{BW}}(W, A_j)^2 \le \sum_{j=1}^n w_j\,d_{\mathrm{BW}}(X, A_j)^2;
    $$
 
-2. **Strict Uniqueness Over the Positive-Definite Cone**: For every $X \in M_m(\mathbb{C})$ with `X.PosDef`,
+2. **Strict Uniqueness Over the Positive-Definite Cone**: For every strictly positive-definite $X \succ 0$,
 
    $$
-   \sum_{j} w_j\,d_{\mathrm{BW}}(X, A_j)^2 \le \sum_{j} w_j\,d_{\mathrm{BW}}(W, A_j)^2 \iff X = W;
+   \sum_{j=1}^n w_j\,d_{\mathrm{BW}}(X, A_j)^2 \le \sum_{j=1}^n w_j\,d_{\mathrm{BW}}(W, A_j)^2 \iff X = W;
    $$
 
-3. **Identification of the Barycenter Selector**: $\operatorname{wassersteinBarycenter}(w, A) = W$.
+3. **Identification of the Barycenter Selector**: $\operatorname{Bary}_{\mathrm{BW}}(w, A) = W$.
 :::
 
 ::: proof
-Under strict positive-definiteness, substituting $A_j = T_j W T_j$ into the fidelity root at $W$ yields $\bigl(W^{1/2} A_j W^{1/2}\bigr)^{1/2} = \bigl((W^{1/2} T_j W^{1/2})^2\bigr)^{1/2} = W^{1/2} T_j W^{1/2}$, whose real trace equals $\operatorname{Re}\operatorname{Tr}(W T_j)$. For any competitor $X$ satisfying `X.PosDef`, the operator fidelity-transport bound and Young equality rigidity (`fidelity_transport` and `fidelity_young_rigid`), gauged against the positive-definite operator $T_j$, upper-bound the cross-term via $2\,\operatorname{Re}\operatorname{Tr}\bigl((X^{1/2} A_j X^{1/2})^{1/2}\bigr) \le \operatorname{Re}\operatorname{Tr}(X T_j + T_j^{-1} A_j) = \operatorname{Re}\operatorname{Tr}(X T_j + W T_j)$. Summing over $j$ with strictly positive weights $w_j > 0$ and applying $\sum_j w_j T_j = I_m$ together with $\sum_j w_j = 1$ cancels $\sum_j w_j\,\operatorname{Re}\operatorname{Tr}(X T_j) = \operatorname{Re}\operatorname{Tr}(X)$ against $\operatorname{Re}\operatorname{Tr}(X)$ in the squared Bures–Wasserstein expansion, establishing $\sum_j w_j\,d_{\mathrm{BW}}(W, A_j)^2 \le \sum_j w_j\,d_{\mathrm{BW}}(X, A_j)^2$. Whenever the reverse inequality holds, positivity $w_j > 0$ forces equality for every $j$, and operator Young rigidity forces $X = W$. Because $W$ satisfies `W.PosDef` and uniquely minimizes the objective among all `PosDef` matrices, the `Classical.epsilon` selector `wassersteinBarycenter w A` equals $W$. The full proof is checked by the Lean kernel.
+Under strict positive-definiteness, substituting $A_j = T_j W T_j$ into the fidelity root at $W$ yields $\bigl(W^{1/2} A_j W^{1/2}\bigr)^{1/2} = \bigl((W^{1/2} T_j W^{1/2})^2\bigr)^{1/2} = W^{1/2} T_j W^{1/2}$, whose real trace equals $\operatorname{Re}\operatorname{Tr}(W T_j)$. For any strictly positive-definite competitor $X \succ 0$, the operator fidelity-transport bound and Young equality rigidity, gauged against the positive-definite operator $T_j$, upper-bound the cross-term via $2\,\operatorname{Re}\operatorname{Tr}\bigl((X^{1/2} A_j X^{1/2})^{1/2}\bigr) \le \operatorname{Re}\operatorname{Tr}(X T_j + T_j^{-1} A_j) = \operatorname{Re}\operatorname{Tr}(X T_j + W T_j)$. Summing over $j$ with strictly positive weights $w_j > 0$ and applying $\sum_j w_j T_j = I_m$ together with $\sum_j w_j = 1$ cancels $\sum_j w_j\,\operatorname{Re}\operatorname{Tr}(X T_j) = \operatorname{Re}\operatorname{Tr}(X)$ against $\operatorname{Re}\operatorname{Tr}(X)$ in the squared Bures–Wasserstein expansion, establishing $\sum_j w_j\,d_{\mathrm{BW}}(W, A_j)^2 \le \sum_j w_j\,d_{\mathrm{BW}}(X, A_j)^2$. Whenever the reverse inequality holds, positivity $w_j > 0$ forces equality for every $j$, and operator Young rigidity forces $X = W$. Because $W \succ 0$ uniquely minimizes the objective over the positive-definite cone, the barycenter selector $\operatorname{Bary}_{\mathrm{BW}}(w, A)$ equals $W$. The full proof is checked by the Lean kernel.
 :::
 
 Note the exact scope of [@thm-appi-bures-dual-barycenter]: it certifies optimality and uniqueness **given** a positive-definite dual witness $(W, T)$. It neither constructs an existence algorithm without a certificate nor extends unconditional uniqueness to singular positive semidefinite boundary matrices.
@@ -170,7 +170,7 @@ Note the exact scope of [@thm-appi-bures-dual-barycenter]: it certifies optimali
 
 Sections I.1 and I.2 analyzed divergences and transport centers between quantum states. Suppose now that a sender draws a classical label $x \in X$ from a finite prior $p(x)$ and prepares a quantum state $\rho_x$ on a finite-dimensional system $B$, while a receiver performs a single positive operator-valued measure (POVM) to guess $x$. Whereas von Neumann entropy governs asymptotic multi-copy coding rates (the Holevo direction), the Jozsa–Robb–Wootters **subentropy** $Q(\rho)$ captures a single-copy accessible-information lower benchmark. Here we show that the **conditional subentropy** of the classical-quantum record state relative to the marginal mixture sandwiches the single-shot guessing error $1 - p_{\mathrm{guess}}$ and its logarithmic upper bound $-\ln p_{\mathrm{guess}}$.
 
-Let us test two opposite two-label single-qubit ensembles ($X = \{0, 1\},\, p(0) = p(1) = 1/2,\, B = \operatorname{Fin}\;2$) by hand, seeing along the way why subentropy must be defined as a determinant integral rather than by a naive divided-difference sum. For a matrix $A$, the subentropy kernel is $k_A(t) = \frac{t}{1+t} - \frac{1}{\operatorname{Re}\det(I + t^{-1} A)}$ ($t > 0$) and $Q(A) = \int_0^\infty k_A(t)\,dt$:
+Let us test two opposite two-label single-qubit ensembles ($X = \{0, 1\},\, p(0) = p(1) = 1/2,\, |B| = 2$) by hand, seeing along the way why subentropy must be defined as a determinant integral rather than by a naive divided-difference sum. For a matrix $A$, the subentropy kernel is $k_A(t) = \frac{t}{1+t} - \frac{1}{\operatorname{Re}\det(I + t^{-1} A)}$ ($t > 0$) and $Q(A) = \int_0^\infty k_A(t)\,dt$:
 
 - For any rank-one pure state such as $|0\rangle\langle 0| = \operatorname{diag}(1, 0)$, $\det(I + t^{-1}\operatorname{diag}(1, 0)) = 1 + t^{-1} = \frac{1+t}{t}$, whose reciprocal equals $\frac{t}{1+t}$ identically, so $k_A(t) \equiv 0$ and $Q(|0\rangle\langle 0|) = 0$.
 - For a doubly degenerate spectrum such as $\operatorname{diag}(1/2, 1/2)$, $\lambda_1 = \lambda_2 = 1/2$: the familiar distinct-eigenvalue formula $-\sum_i \bigl(\prod_{j \neq i}\frac{\lambda_i}{\lambda_i - \lambda_j}\bigr)\lambda_i\ln\lambda_i$ divides by zero, whereas the determinant integral remains completely smooth:
@@ -194,45 +194,45 @@ Now evaluate the two extreme ensembles:
    \ln 2 - \frac{1}{2} \approx 0.1931 \;\le\; 1 - \frac{1}{2} = \frac{1}{2} \;\le\; -\ln\frac{1}{2} = \ln 2 \approx 0.6931.
    $$
 
-In the frozen modules (`[Fintype X] [DecidableEq X] [Fintype B] [DecidableEq B]`), the formal objects are defined as follows:
+For finite index sets $X, B$, the analytical objects are defined as follows:
 
-1. **Finite Density States and Classical-Quantum Record States**: On `CStarMatrix n n ℂ`, a density state is `DensityState n := {rho : CStarMatrix n n ℂ // 0 ≤ rho ∧ Matrix.trace rho = 1}` (converted to `Matrix n n ℂ` via `CStarMatrix.ofMatrix.symm`). Given $p : X \to \mathbb{R}$ with $\forall x,\; 0 \le p(x)$ and $\sum_x p(x) = 1$ (forcing $X$ nonempty) and $\rho : X \to \operatorname{DensityState}\;B$ (unit trace forcing $B$ nonempty), the marginal mixture is $\operatorname{mixtureState}(p, hp, hs, \rho) := \sum_{x \in X} p(x)\,\rho(x) \in \operatorname{DensityState}\;B$, and the classical-quantum record state built from orthogonal pointer states $\operatorname{pointerState}(x) = |x\rangle\langle x|$ and Kronecker products $\operatorname{productState}$ is
-
-   $$
-   \operatorname{recordState}(p, hp, hs, \rho) := \sum_{x \in X} p(x)\,\bigl(\operatorname{pointerState}(x) \otimes_k \rho(x)\bigr) \in \operatorname{DensityState}(X \times B).
-   $$
-
-2. **Matrix Subentropy and Conditional Subentropy**: For $A \in \operatorname{Matrix}\;\iota\;\iota\;\mathbb{C}$,
+1. **Finite Density States and Classical-Quantum Record States**: On the finite-dimensional matrix $C^*$-algebra $M_B(\mathbb{C})$, let $\mathcal{D}(B) := \{\rho \in M_B(\mathbb{C}) \mid \rho \succeq 0 \land \operatorname{Tr}(\rho) = 1\}$ denote the set of density states. Given $p : X \to \mathbb{R}$ with $p(x) \ge 0$ for all $x$ and $\sum_{x \in X} p(x) = 1$ (forcing $X$ nonempty) and $\rho : X \to \mathcal{D}(B)$ (unit trace forcing $B$ nonempty), the marginal mixture is $\bar{\rho}_B := \sum_{x \in X} p(x)\,\rho_x \in \mathcal{D}(B)$, and the classical-quantum record state built from orthogonal pointer states $|x\rangle\langle x|$ is
 
    $$
-   \operatorname{subentropyKernel}(A, t) := \frac{t}{1 + t} - \Bigl(\operatorname{Re}\det\bigl(I + t^{-1} A\bigr)\Bigr)^{-1}, \qquad \operatorname{matrixSubentropy}(A) := \int_{(0, \infty)} \operatorname{subentropyKernel}(A, t)\,dt,
+   \rho_{XB} := \sum_{x \in X} p(x)\,\bigl(|x\rangle\langle x| \otimes \rho_x\bigr) \in \mathcal{D}(X \times B).
    $$
 
-   $\operatorname{subentropy}(\sigma) := \operatorname{matrixSubentropy}(\operatorname{ofMatrix}^{-1}(\sigma.1))$, and the classical-quantum **conditional subentropy** (`conditionalSubentropy`) is
+2. **Matrix Subentropy and Conditional Subentropy**: For any finite complex matrix $A$,
 
    $$
-   \operatorname{conditionalSubentropy}(p, hp, hs, \rho) := \operatorname{subentropy}\bigl(\operatorname{recordState}(p, hp, hs, \rho)\bigr) - \operatorname{subentropy}\bigl(\operatorname{mixtureState}(p, hp, hs, \rho)\bigr).
+   k_A(t) := \frac{t}{1 + t} - \Bigl(\operatorname{Re}\det\bigl(I + t^{-1} A\bigr)\Bigr)^{-1}, \qquad Q(A) := \int_{0}^{\infty} k_A(t)\,dt,
    $$
 
-3. **POVM Success Probability and `pGuess`**: For $M : X \to \operatorname{Matrix}\;B\;B\;\mathbb{C}$, define
+   and the classical-quantum **conditional subentropy** is
 
    $$
-   \operatorname{successProbability}(p, \rho, M) := \sum_{x \in X} p(x)\,\operatorname{Re}\operatorname{Tr}\!\left(M_x \cdot \operatorname{ofMatrix}^{-1}(\rho(x).1)\right),
+   Q(X \mid B)_{\mathrm{sub}} := Q(\rho_{XB}) - Q(\bar{\rho}_B).
    $$
 
-   collect valid POVM values into $\operatorname{successProbabilitySet}(p, \rho) := \bigl\{a \in \mathbb{R} \;\big|\; \exists M,\; (\forall x,\; M_x.\mathrm{PosSemidef}) \land \sum_{x} M_x = I_B \land a = \operatorname{successProbability}(p, \rho, M)\bigr\}$, and set $\operatorname{pGuess}(p, \rho) := \operatorname{sSup}\bigl(\operatorname{successProbabilitySet}(p, \rho)\bigr)$. Assigning $I_B$ to a label with positive prior weight and $0$ elsewhere certifies a strictly positive lower bound, while completeness $\sum_x M_x = I_B$ caps every success probability at $1$; thus $0 < \operatorname{pGuess}(p, \rho) \le 1$, ensuring `Real.log (pGuess p ρ)` evaluates the genuine positive-argument natural logarithm rather than a nonpositive total-function fallback.
+3. **POVM Success Probability and Optimal Guessing Probability**: For an operator family $M = \{M_x\}_{x \in X} \subseteq M_B(\mathbb{C})$, define
+
+   $$
+   P_{\mathrm{succ}}(p, \rho; M) := \sum_{x \in X} p(x)\,\operatorname{Re}\operatorname{Tr}(M_x \rho_x),
+   $$
+
+   and set $p_{\mathrm{guess}}(p, \rho) := \sup_M P_{\mathrm{succ}}(p, \rho; M)$ over all valid POVMs ($M_x \succeq 0$ for every $x$ and $\sum_{x \in X} M_x = I_B$). Assigning $I_B$ to a label with positive prior weight and $0$ elsewhere certifies a strictly positive lower bound, while completeness $\sum_x M_x = I_B$ caps every success probability at $1$; thus $0 < p_{\mathrm{guess}}(p, \rho) \le 1$, ensuring $\ln p_{\mathrm{guess}}(p, \rho)$ evaluates the genuine positive-argument natural logarithm rather than a nonpositive total-function fallback.
 
 ::: {.theorem #thm-appi-subentropy-guessing lean="D5/S3/Quantum/Subentropy/POVMGram.cq_conditional_subentropy_guessing" title="Conditional Subentropy and Guessing-Probability Bounds"}
-Let $X, B$ be finite types with decidable equality (`[Fintype X] [DecidableEq X] [Fintype B] [DecidableEq B]`), let $p : X \to \mathbb{R}$ satisfy $0 \le p(x)$ for all $x \in X$ (`hp`) and $\sum_{x \in X} p(x) = 1$ (`hs`), and let $\rho : X \to \operatorname{DensityState}\;B$ be a finite ensemble of density states. Then
+Let $X, B$ be finite index sets, let $p : X \to \mathbb{R}$ satisfy $p(x) \ge 0$ for all $x \in X$ and $\sum_{x \in X} p(x) = 1$, and let $\rho : X \to \mathcal{D}(B)$ be a finite ensemble of density states. Then
 
 $$
-\operatorname{conditionalSubentropy}(p, hp, hs, \rho) \;\le\; 1 - \operatorname{pGuess}(p, \rho) \;\le\; -\operatorname{Real.log}\bigl(\operatorname{pGuess}(p, \rho)\bigr).
+Q(X \mid B)_{\mathrm{sub}} \;\le\; 1 - p_{\mathrm{guess}}(p, \rho) \;\le\; -\ln p_{\mathrm{guess}}(p, \rho).
 $$
 
 :::
 
 ::: proof
-Take any valid POVM $M$ satisfying $\forall x,\; M_x.\mathrm{PosSemidef}$ and $\sum_{x \in X} M_x = I_B$. Using the classical-quantum POVM Gram representation and diagonal pinching-gap estimates (`ClassicalQuantumGram` and `PinchingGap`), one expresses the difference of determinant-kernel integrals between `recordState` and `mixtureState` across $t \in (0, \infty)$ and separates the diagonal guessing weight from the off-block remainder, proving $\operatorname{conditionalSubentropy}(p, hp, hs, \rho) \le 1 - \operatorname{successProbability}(p, \rho, M)$ for every valid POVM $M$. Because `successProbabilitySet p ρ` is nonempty (putting $I_B$ on a positive-prior label witnesses positivity) and bounded above by $\sum_x p(x) = 1$, passing to the conditional supremum `pGuess p ρ = sSup ...` yields the first inequality together with $0 < \operatorname{pGuess}(p, \rho) \le 1$. Applying the elementary tangent bound $\ln u \le u - 1$ (equivalently $1 - u \le -\ln u$) at $u = \operatorname{pGuess}(p, \rho) > 0$ gives the second inequality. The full proof is checked by the Lean kernel.
+Take any valid POVM $M$ satisfying $M_x \succeq 0$ for all $x$ and $\sum_{x \in X} M_x = I_B$. Using the classical-quantum POVM Gram representation and diagonal pinching-gap estimates, one expresses the difference of determinant-kernel integrals between $\rho_{XB}$ and $\bar{\rho}_B$ across $t \in (0, \infty)$ and separates the diagonal guessing weight from the off-block remainder, proving $Q(X \mid B)_{\mathrm{sub}} \le 1 - P_{\mathrm{succ}}(p, \rho; M)$ for every valid POVM $M$. Because the set of valid POVM success probabilities is nonempty (putting $I_B$ on a positive-prior label witnesses positivity) and bounded above by $\sum_x p(x) = 1$, passing to the supremum $p_{\mathrm{guess}}(p, \rho)$ yields the first inequality together with $0 < p_{\mathrm{guess}}(p, \rho) \le 1$. Applying the elementary tangent bound $\ln u \le u - 1$ (equivalently $1 - u \le -\ln u$) at $u = p_{\mathrm{guess}}(p, \rho) > 0$ gives the second inequality. The full proof is checked by the Lean kernel.
 :::
 
 Keep in mind that [@thm-appi-subentropy-guessing] bounds the integral-defined **conditional subentropy**—it must never be conflated with von Neumann conditional entropy $S(X \mid B)$ (for identical pure states, $S(X \mid B) = \ln 2 \approx 0.6931$ strictly exceeds $\ln 2 - 1/2 \approx 0.1931$), nor read as asserting general tripartite strong subadditivity for subentropy.
@@ -243,7 +243,7 @@ Keep in mind that [@thm-appi-subentropy-guessing] bounds the integral-defined **
 
 Recall the error-correction recovery setting of [Chapter 14 §14.3](ch14-s03-logical-recovery.md): when recovery operators $K_i$ are tailored to pairwise orthogonal correctable subspaces, their completeness sum $\sum_i K_i^\dagger K_i = P$ equals a self-adjoint idempotent projector ($P^\dagger = P$, $P^2 = P$). Whenever $P \neq I$, however, the map $X \mapsto \sum_i K_i X K_i^\dagger$ is only a trace-nonincreasing completely positive subchannel on the full input space—any weight leaking into the orthogonal complement $I - P$ is lost from the trace. To embed a projection-supported Kraus family inside a valid quantum circuit, one completes it into a trace-preserving quantum channel (CPTP map) on the entire space by choosing a reference output label $v \in b$ and resetting all residual trace on $I - P$ onto $|v\rangle\langle v|$.
 
-Check this reset completion by hand on $2 \times 2$ matrices ($a = b = \operatorname{Fin}\;2$): take $P = \operatorname{diag}(1, 0) = |0\rangle\langle 0|$, a single Kraus operator $K_0 = P$ satisfying $K_0^\dagger K_0 = P$, and reset index $v = 0 \in \operatorname{Fin}\;2$ (`Matrix.single 0 0 1 = diag(1, 0)`). For any complex matrix $X = \begin{pmatrix} x_{00} & x_{01} \\ x_{10} & x_{11} \end{pmatrix}$, the projected Kraus branch retains $P X P = \operatorname{diag}(x_{00}, 0)$, while $(I_2 - P) X = \begin{pmatrix} 0 & 0 \\ x_{10} & x_{11} \end{pmatrix}$ has complex trace $\operatorname{Tr}\bigl((I_2 - P) X\bigr) = x_{11}$. Adding the reset term produces
+Check this reset completion by hand on $2 \times 2$ matrices (index sets $a = b = \{0, 1\}$): take $P = \operatorname{diag}(1, 0) = |0\rangle\langle 0|$, a single Kraus operator $K_0 = P$ satisfying $K_0^\dagger K_0 = P$, and reset index $v = 0$ (matrix unit $E_{0,0} = |0\rangle\langle 0| = \operatorname{diag}(1, 0)$). For any complex matrix $X = \begin{pmatrix} x_{00} & x_{01} \\ x_{10} & x_{11} \end{pmatrix}$, the projected Kraus branch retains $P X P = \operatorname{diag}(x_{00}, 0)$, while $(I_2 - P) X = \begin{pmatrix} 0 & 0 \\ x_{10} & x_{11} \end{pmatrix}$ has complex trace $\operatorname{Tr}\bigl((I_2 - P) X\bigr) = x_{11}$. Adding the reset term produces
 
 $$
 \Phi(X) = P X P + \operatorname{Tr}\bigl((I_2 - P) X\bigr)\,E_{0,0} = \begin{pmatrix} x_{00} + x_{11} & 0 \\ 0 & 0 \end{pmatrix} = (\operatorname{Tr} X)\,|0\rangle\langle 0|,
@@ -251,37 +251,36 @@ $$
 
 preserving complex trace $\operatorname{Tr}(\Phi(X)) = x_{00} + x_{11} = \operatorname{Tr}(X)$ identically for all $X \in M_2(\mathbb{C})$. On the diagonal density state $X = \operatorname{diag}(1/3, 2/3)$, the supported branch contributes $\operatorname{diag}(1/3, 0)$ and the leaked weight $2/3$ on $|1\rangle\langle 1|$ resets onto $|0\rangle\langle 0|$, outputting $\operatorname{diag}(1, 0)$.
 
-In `FiniteStateChannel` and `KrausCompletion`, for finite decidable index types `[Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]`, the structure `QuantumChannel a b` packages:
-
-1. a completely positive map `toCompletelyPositiveMap : CompletelyPositiveMap (CStarMatrix a a ℂ) (CStarMatrix b b ℂ)`; and
-2. exact complex trace preservation `trace_preserving : ∀ rho : CStarMatrix a a ℂ, Matrix.trace (toCompletelyPositiveMap rho) = Matrix.trace rho`.
+For finite index sets $a, b$, a finite-dimensional **quantum channel** $\Phi : M_a(\mathbb{C}) \to M_b(\mathbb{C})$ is a linear map that is both completely positive and strictly trace-preserving across all complex matrices ($\operatorname{Tr}(\Phi(X)) = \operatorname{Tr}(X)$ for every $X \in M_a(\mathbb{C})$).
 
 ::: {.theorem #thm-appi-kraus-channel-completion lean="D5/S3/Quantum/Recovery/KrausCompletion.complete_quantum_channel" title="Quantum-Channel Completion of a Projection-Supported Kraus Family"}
-Let $a, b$ be finite types with decidable equality (`[Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]`) and let $s$ be a finite index type (`[Fintype s]`). Given a Kraus family $K : s \to \operatorname{Matrix}\;b\;a\;\mathbb{C}$, a projector $P \in \operatorname{Matrix}\;a\;a\;\mathbb{C}$, and an explicit output index $v \in b$, suppose $P^\dagger = P$, $P \cdot P = P$, and
+Let $a, b, s$ be finite index sets. Given a Kraus family $\{K_i\}_{i \in s} \subseteq M_{b \times a}(\mathbb{C})$, a projector $P \in M_a(\mathbb{C})$, and an explicit output index $v \in b$, suppose $P^\dagger = P$, $P^2 = P$, and
 
 $$
 \sum_{i \in s} K_i^\dagger K_i = P.
 $$
 
-Then there exists $\mathrm{channel} : \operatorname{QuantumChannel}\;a\;b$ such that for every matrix $X \in \operatorname{Matrix}\;a\;a\;\mathbb{C}$,
+Then there exists a completely positive, trace-preserving quantum channel $\Phi : M_a(\mathbb{C}) \to M_b(\mathbb{C})$ such that for every matrix $X \in M_a(\mathbb{C})$,
 
 $$
-\operatorname{ofMatrix}^{-1}\!\bigl(\mathrm{channel.toCompletelyPositiveMap}(\operatorname{ofMatrix}(X))\bigr) = \sum_{i \in s} K_i X K_i^\dagger + \operatorname{Matrix.trace}\bigl((I - P) X\bigr) \cdot \operatorname{Matrix.single}\;v\;v\;(1 : \mathbb{C}).
+\Phi(X) = \sum_{i \in s} K_i X K_i^\dagger + \operatorname{Tr}\bigl((I - P) X\bigr)\,E_{v,v},
 $$
+
+where $E_{v,v} = |v\rangle\langle v| \in M_b(\mathbb{C})$ is the rank-one matrix unit at $(v, v)$.
 
 :::
 
 ::: proof
-Because $P^\dagger = P$ and $P^2 = P$, the complementary matrix $Q := I - P$ also satisfies $Q^\dagger = Q$ and $Q^2 = Q$. Using the given output index $v \in b$, adjoin for each input basis index $u \in a$ the rank-one reset operator $L_u := E_{v, u} Q \in \operatorname{Matrix}\;b\;a\;\mathbb{C}$, forming an extended Kraus family indexed by the finite sum type $s \oplus a$ ($K_i$ on $s$ and $L_u$ on $a$). On any $X \in \operatorname{Matrix}\;a\;a\;\mathbb{C}$, summing the reset operators gives $\sum_{u \in a} L_u X L_u^\dagger = \sum_{u \in a} E_{v,u} (Q X Q^\dagger) E_{u,v} = \operatorname{Tr}(Q X Q^\dagger)\,E_{v,v}$; cyclicity of the trace together with $Q^\dagger Q = Q^2 = Q = I - P$ yields $\operatorname{Tr}(Q X Q^\dagger) = \operatorname{Tr}((I - P) X)$, matching the stated formula. Meanwhile, completeness of the augmented Kraus family holds identically:
+Because $P^\dagger = P$ and $P^2 = P$, the complementary matrix $Q := I - P$ also satisfies $Q^\dagger = Q$ and $Q^2 = Q$. Using the given output index $v \in b$, adjoin for each input basis index $u \in a$ the rank-one reset operator $L_u := E_{v, u} Q \in M_{b \times a}(\mathbb{C})$, forming an extended Kraus family indexed by the disjoint union $s \sqcup a$ ($K_i$ on $s$ and $L_u$ on $a$). On any $X \in M_a(\mathbb{C})$, summing the reset operators gives $\sum_{u \in a} L_u X L_u^\dagger = \sum_{u \in a} E_{v,u} (Q X Q^\dagger) E_{u,v} = \operatorname{Tr}(Q X Q^\dagger)\,E_{v,v}$; cyclicity of the trace together with $Q^\dagger Q = Q^2 = Q = I - P$ yields $\operatorname{Tr}(Q X Q^\dagger) = \operatorname{Tr}((I - P) X)$, matching the stated formula. Meanwhile, completeness of the augmented Kraus family holds identically:
 
 $$
 \sum_{i \in s} K_i^\dagger K_i + \sum_{u \in a} L_u^\dagger L_u = P + \sum_{u \in a} Q^\dagger E_{u,v} E_{v,u} Q = P + Q^\dagger I_a Q = P + Q^2 = P + (I - P) = I_a.
 $$
 
-Applying the finite-dimensional Kraus channel constructor (`FiniteKrausChannel`) turns this identity-normalized Kraus family into a completely positive, trace-preserving `QuantumChannel a b`. The full proof is checked by the Lean kernel.
+By the finite-dimensional Kraus channel construction, this identity-normalized Kraus family yields a completely positive, trace-preserving quantum channel $\Phi : M_a(\mathbb{C}) \to M_b(\mathbb{C})$. The full proof is checked by the Lean kernel.
 :::
 
-Two subtleties deserve emphasis. First, $\operatorname{Matrix.trace}((I - P) X)$ is a complex scalar for arbitrary $X \in \operatorname{Matrix}\;a\;a\;\mathbb{C}$, acquiring a statistical interpretation as leaked probability mass only when $X$ is a density state, while the explicit parameter $v : b$ witnesses that the output carrier $b$ is nonempty. Second, sending the entire complement $I - P$ onto $|v\rangle\langle v|$ achieves **CPTP channel completion**, not noise inversion—all structure carried by $X$ outside $P$ is erased into the fixed reset state.
+Two subtleties deserve emphasis. First, $\operatorname{Tr}((I - P) X)$ is a complex scalar for arbitrary $X \in M_a(\mathbb{C})$, acquiring a statistical interpretation as leaked probability mass only when $X$ is a density state, while the explicit parameter $v \in b$ witnesses that the output index set $b$ is nonempty. Second, sending the entire complement $I - P$ onto $|v\rangle\langle v|$ achieves **CPTP channel completion**, not noise inversion—all structure carried by $X$ outside $P$ is erased into the fixed reset state.
 
 ---
 
@@ -303,7 +302,7 @@ Verify all four conic properties step by step (this explicit calculation serves 
    \bigl(|++\rangle\langle ++| + |--\rangle\langle --|\bigr) + \bigl(|00\rangle\langle 00| + |11\rangle\langle 11|\bigr) + \bigl(|+i,-i\rangle\langle +i,-i| + |-i,+i\rangle\langle -i,+i|\bigr) = \frac{3}{2} I \otimes I + \frac{1}{2}(X \otimes X - Y \otimes Y + Z \otimes Z) = 4 P.
    $$
 
-   Dividing by $4$ expresses $P$ as $1/4$ times a sum of six positive semidefinite Kronecker products, proving $P \in \operatorname{separableCone}$! Notice that $\operatorname{Tr}(P) = \frac{1}{2}\cdot 1 + \frac{1}{4}\cdot 4 = \frac{3}{2} > 1$: relaxing unit-trace normalization distinguishes nearest **cone** approximation from nearest normalized-state approximation.
+   Dividing by $4$ expresses $P$ as $1/4$ times a sum of six positive semidefinite Kronecker products, proving $P$ lies in the separable cone! Notice that $\operatorname{Tr}(P) = \frac{1}{2}\cdot 1 + \frac{1}{4}\cdot 4 = \frac{3}{2} > 1$: relaxing unit-trace normalization distinguishes nearest **cone** approximation from nearest normalized-state approximation.
 2. **Residual Orthogonality $\operatorname{Tr}(P r) = 0$**: Since $R^2 = R$ and $\operatorname{Tr}(R) = 1$, $P r = \bigl(\frac{1}{2}R + \frac{1}{4}I_4\bigr)\bigl(\frac{1}{2}R - \frac{1}{4}I_4\bigr) = \frac{1}{4}R - \frac{1}{16}I_4$, which has trace $\frac{1}{4}\cdot 1 - \frac{1}{16}\cdot 4 = 0$.
 3. **Block Positivity of $W$**: For any product vector $a \otimes b \in \mathbb{C}^2 \otimes \mathbb{C}^2$, Cauchy–Schwarz gives $\lvert\langle \Phi^+ \mid a \otimes b\rangle\rvert^2 = \frac{1}{2}\lvert a_0 b_0 + a_1 b_1\rvert^2 \le \frac{1}{2}\|a\|^2\|b\|^2$, whence
 
@@ -312,55 +311,55 @@ Verify all four conic properties step by step (this explicit calculation serves 
    $$
 
    so $\operatorname{Re}\operatorname{Tr}(S^\dagger W) \ge 0$ (and $\operatorname{Re}\operatorname{Tr}(S^\dagger r) \le 0$) for every $S$ in the separable cone.
-4. **Variational Optimality and Strict Negative Witness Pairing**: For every $Q \in \operatorname{separableCone}$, $\|R - Q\|_{\mathrm{HS}}^2 = \|r + (P - Q)\|_{\mathrm{HS}}^2 = \|r\|_{\mathrm{HS}}^2 + \|P - Q\|_{\mathrm{HS}}^2 - 2\,\operatorname{Re}\operatorname{Tr}(Q^\dagger r) \ge \|r\|_{\mathrm{HS}}^2$, confirming $P$ is the unique nearest separable cone point; meanwhile $\|r\|_{\mathrm{HS}}^2 = \operatorname{Tr}\bigl(\frac{1}{4}R - \frac{1}{4}R + \frac{1}{16}I_4\bigr) = \frac{1}{4}$ and
+4. **Variational Optimality and Strict Negative Witness Pairing**: For every $Q$ in the separable cone, $\|R - Q\|_{\mathrm{HS}}^2 = \|r + (P - Q)\|_{\mathrm{HS}}^2 = \|r\|_{\mathrm{HS}}^2 + \|P - Q\|_{\mathrm{HS}}^2 - 2\,\operatorname{Re}\operatorname{Tr}(Q^\dagger r) \ge \|r\|_{\mathrm{HS}}^2$, confirming $P$ is the unique nearest separable cone point; meanwhile $\|r\|_{\mathrm{HS}}^2 = \operatorname{Tr}\bigl(\frac{1}{4}R - \frac{1}{4}R + \frac{1}{16}I_4\bigr) = \frac{1}{4}$ and
 
    $$
    \operatorname{Tr}(R W) = \operatorname{Tr}\!\left(R\Bigl(\frac{1}{4}I_4 - \frac{1}{2}R\Bigr)\right) = \frac{1}{4} - \frac{1}{2} = -\frac{1}{4} = -\|r\|_{\mathrm{HS}}^2 < 0,
    $$
 
-   certifying $\neg\operatorname{separableCone}(R)$ and reading off the exact squared Hilbert–Schmidt distance $1/4$.
+   certifying that $R$ lies outside the separable cone and reading off the exact squared Hilbert–Schmidt distance $1/4$.
 
-In `CompositeCones`, `CompositeConeDuality`, and `SeparableConeResidualWitness`, for arbitrary natural dimensions $m, n \in \mathbb{N}$ (including $m = 0$ or $n = 0$), the formal objects are defined as follows:
+For arbitrary natural dimensions $m, n \in \mathbb{N}$ (including $m = 0$ or $n = 0$), the objects are defined as follows:
 
-1. **Composite Matrix Carrier, Real Hilbert–Schmidt Pairing, and Entrywise Isometry**: Set $\operatorname{CompositeMatrix}\;m\;n := \operatorname{Matrix}\;(\operatorname{Fin}\;m \times \operatorname{Fin}\;n)\;(\operatorname{Fin}\;m \times \operatorname{Fin}\;n)\;\mathbb{C}$, with real inner-product pairing
+1. **Composite Matrix Space and Real Hilbert–Schmidt Pairing**: Write $M_{m,n}(\mathbb{C}) := M_m(\mathbb{C}) \otimes M_n(\mathbb{C}) \cong M_{mn}(\mathbb{C})$ for the bipartite complex matrix space, equipped with the real Hilbert–Schmidt inner product and squared coordinate distance
 
    $$
-   \operatorname{pairing}(S, W) := \operatorname{Re}\operatorname{Tr}(S^\dagger W), \qquad \operatorname{distanceSq}(R, P) := \operatorname{pairing}(R - P, R - P).
+   \langle S, W\rangle_{\mathrm{HS}} := \operatorname{Re}\operatorname{Tr}(S^\dagger W), \qquad \|R - P\|_{\mathrm{HS}}^2 := \langle R - P, R - P\rangle_{\mathrm{HS}} = \sum_{i,j} \lvert (R - P)_{ij}\rvert^2.
    $$
 
-   The continuous $\mathbb{R}$-linear equivalence `entryEquiv : CompositeMatrix m n ≃L[ℝ] EntrySpace m n` flattens matrices into $\operatorname{EntrySpace}\;m\;n := \operatorname{EuclideanSpace}\;\mathbb{C}\;\bigl((\operatorname{Fin}\;m \times \operatorname{Fin}\;n) \times (\operatorname{Fin}\;m \times \operatorname{Fin}\;n)\bigr)$, so $\|\operatorname{entryEquiv}(r)\|^2$ is the squared Hilbert–Schmidt coordinate norm $\sum_{i,j} \lvert r_{ij}\rvert^2 = \operatorname{pairing}(r, r)$ rather than the default operator norm on `Matrix`.
-2. **Unnormalized Separable Cone, Block Positivity, and Metric Projection**: A matrix $W \in \operatorname{CompositeMatrix}\;m\;n$ belongs to `separableCone W` iff there exist $k \in \mathbb{N}$ (allowing $k = 0$ for the zero matrix) and $A : \operatorname{Fin}\;k \to M_m(\mathbb{C})$, $B : \operatorname{Fin}\;k \to M_n(\mathbb{C})$ with `(A i).PosSemidef ∧ (B i).PosSemidef` for all $i$ and $W = \sum_{i : \operatorname{Fin}\;k} A_i \otimes_k B_i$ (no unit-trace constraint is imposed). A matrix $W$ satisfies `blockPositive W` iff for all $a : \operatorname{Fin}\;m \to \mathbb{C}$ and $b : \operatorname{Fin}\;n \to \mathbb{C}$,
+   Notice that this uses the entrywise Euclidean (Hilbert–Schmidt) norm squared rather than the operator spectral norm.
+2. **Unnormalized Separable Cone, Block Positivity, and Metric Projection**: A matrix $W \in M_{m,n}(\mathbb{C})$ belongs to the **unnormalized separable cone** $\mathcal{S}_{m,n}$ iff there exist $k \in \mathbb{N}$ (allowing $k = 0$ for the zero matrix) and positive semidefinite matrices $A_1, \dots, A_k \in M_m(\mathbb{C})$, $B_1, \dots, B_k \in M_n(\mathbb{C})$ such that $W = \sum_{i=1}^{k} A_i \otimes B_i$ (no unit-trace constraint is imposed). A matrix $W$ is **block-positive** iff for all $a \in \mathbb{C}^m$ and $b \in \mathbb{C}^n$,
 
    $$
    0 \le \operatorname{Re}\bigl\langle a \otimes b,\, W(a \otimes b)\bigr\rangle.
    $$
 
-   Because `separableCone` forms a closed convex cone in `EntrySpace m n` (`separableProperCone m n`), every $R \in \operatorname{CompositeMatrix}\;m\;n$ admits a unique minimizer of $\operatorname{distanceSq}(R, Q)$ over `separableCone Q`, selected as `nearestSeparable R`.
+   Because $\mathcal{S}_{m,n}$ forms a closed convex cone under the real Hilbert–Schmidt inner product, every $R \in M_{m,n}(\mathbb{C})$ admits a unique nearest point $\Pi_{\mathcal{S}}(R) \in \mathcal{S}_{m,n}$ minimizing $\|R - Q\|_{\mathrm{HS}}^2$ over $Q \in \mathcal{S}_{m,n}$.
 
 ::: {.theorem #thm-appi-separable-residual-witness lean="D5/S3/Resource/SeparableConeResidualWitness.separable_cone_residual_witness" title="Canonical Residual Witness of the Nearest Separable Cone Point"}
-Let $m, n \in \mathbb{N}$ and let $R \in \operatorname{CompositeMatrix}\;m\;n$ be positive semidefinite (`hR : R.PosSemidef`). Set $P := \operatorname{nearestSeparable}(R)$, $r := R - P$, and $W := P - R$. Then all of the following hold:
+Let $m, n \in \mathbb{N}$ and let $R \in M_{m,n}(\mathbb{C})$ be positive semidefinite ($R \succeq 0$). Set $P := \Pi_{\mathcal{S}}(R)$, $r := R - P$, and $W := P - R$. Then all of the following hold:
 
-1. **Separable Decomposition and Hermitian Block Positivity**: $\operatorname{separableCone}(P)$, $R = P + r$, `W.IsHermitian`, and `blockPositive W`;
-2. **Residual Orthogonality and Polar Cone Inequalities**: $\operatorname{pairing}(P, r) = 0$, and for every $S \in \operatorname{CompositeMatrix}\;m\;n$ satisfying $\operatorname{separableCone}(S)$,
+1. **Separable Decomposition and Hermitian Block Positivity**: $P \in \mathcal{S}_{m,n}$, $R = P + r$, $W$ is Hermitian ($W^\dagger = W$), and $W$ is block-positive;
+2. **Residual Orthogonality and Polar Cone Inequalities**: $\langle P, r\rangle_{\mathrm{HS}} = 0$, and for every $S \in \mathcal{S}_{m,n}$,
 
    $$
-   \operatorname{pairing}(S, r) \le 0 \quad \text{and} \quad 0 \le \operatorname{pairing}(S, W);
+   \langle S, r\rangle_{\mathrm{HS}} \le 0 \quad \text{and} \quad 0 \le \langle S, W\rangle_{\mathrm{HS}};
    $$
 
 3. **Dual Residual-Norm Identities**:
 
    $$
-   \operatorname{pairing}(R, W) = -\operatorname{pairing}(r, r) \quad \text{and} \quad \operatorname{pairing}(R, W) = -\bigl\|\operatorname{entryEquiv}(r)\bigr\|^2;
+   \langle R, W\rangle_{\mathrm{HS}} = -\langle r, r\rangle_{\mathrm{HS}} = -\|r\|_{\mathrm{HS}}^2;
    $$
 
-4. **Strict Negative Separation Certificate**: If $\neg\operatorname{separableCone}(R)$, then $\operatorname{pairing}(R, W) < 0$.
+4. **Strict Negative Separation Certificate**: If $R \notin \mathcal{S}_{m,n}$, then $\langle R, W\rangle_{\mathrm{HS}} < 0$.
 :::
 
 ::: proof
-Under the real continuous linear equivalence `entryEquiv`, `CompositeMatrix m n` equipped with $\operatorname{pairing}(S, W) = \operatorname{Re}\operatorname{Tr}(S^\dagger W)$ identifies isometrically over $\mathbb{R}$ with the finite-dimensional real inner-product space `EntrySpace m n`, inside which `separableProperCone m n` is a closed convex cone (closedness follows from Carathéodory bounds on compact unit-trace slices lifted to the cone in `isClosed_separableCone`). Applying Moreau's conic orthogonal decomposition and residual-witness theorem (`MoreauDecomposition` and `ConeResidualWitness`) to $R$ produces the unique nearest cone point $P = \operatorname{nearestSeparable}(R)$ satisfying $R = P + r$, $\operatorname{pairing}(P, r) = 0$, and $\operatorname{pairing}(S, r) \le 0$—equivalently $0 \le \operatorname{pairing}(S, W)$ for $W = -r$—for every $S$ in `separableCone`. Evaluating $0 \le \operatorname{pairing}(S, W)$ on rank-one positive semidefinite product generators $S = |a\rangle\langle a| \otimes_k |b\rangle\langle b|$ yields `blockPositive W`. Because $R$ is positive semidefinite and hence Hermitian ($R^\dagger = R$), and conjugate transposition preserves both `separableCone` and `distanceSq`, uniqueness of the nearest cone point forces $P^\dagger = P$, whence $W = P - R$ satisfies `W.IsHermitian`. Expanding $\operatorname{pairing}(P + r, -r)$ with $\operatorname{pairing}(P, r) = 0$ gives $-\operatorname{pairing}(r, r) = -\|\operatorname{entryEquiv}(r)\|^2$. Finally, if $\neg\operatorname{separableCone}(R)$, membership $P \in \operatorname{separableCone}$ forces $r = R - P \neq 0$, so $\|\operatorname{entryEquiv}(r)\|^2 > 0$ and $\operatorname{pairing}(R, W) < 0$. The full proof is checked by the Lean kernel.
+Equipping $M_{m,n}(\mathbb{C})$ with the real inner product $\langle S, W\rangle_{\mathrm{HS}} = \operatorname{Re}\operatorname{Tr}(S^\dagger W)$ identifies it isometrically with a finite-dimensional real Euclidean space, inside which the unnormalized separable cone $\mathcal{S}_{m,n}$ is a closed convex cone (closedness follows from Carathéodory bounds on compact unit-trace slices lifted to the cone). Applying Moreau's conic orthogonal decomposition and residual-witness theorem to $R$ produces the unique nearest cone point $P = \Pi_{\mathcal{S}}(R)$ satisfying $R = P + r$, $\langle P, r\rangle_{\mathrm{HS}} = 0$, and $\langle S, r\rangle_{\mathrm{HS}} \le 0$—equivalently $\langle S, W\rangle_{\mathrm{HS}} \ge 0$ for $W = -r$—for every $S \in \mathcal{S}_{m,n}$. Evaluating $\langle S, W\rangle_{\mathrm{HS}} \ge 0$ on rank-one positive semidefinite product generators $S = |a\rangle\langle a| \otimes |b\rangle\langle b|$ yields block positivity of $W$. Because $R$ is positive semidefinite and hence Hermitian ($R^\dagger = R$), and conjugate transposition preserves both $\mathcal{S}_{m,n}$ and Hilbert–Schmidt distance, uniqueness of the nearest cone point forces $P^\dagger = P$, whence $W = P - R$ is Hermitian. Expanding $\langle P + r, -r\rangle_{\mathrm{HS}}$ with $\langle P, r\rangle_{\mathrm{HS}} = 0$ gives $-\langle r, r\rangle_{\mathrm{HS}} = -\|r\|_{\mathrm{HS}}^2$. Finally, if $R \notin \mathcal{S}_{m,n}$, membership $P \in \mathcal{S}_{m,n}$ forces $r = R - P \neq 0$, so $\|r\|_{\mathrm{HS}}^2 > 0$ and $\langle R, W\rangle_{\mathrm{HS}} < 0$. The full proof is checked by the Lean kernel.
 :::
 
-Reading [@thm-appi-kraus-channel-completion] alongside [@thm-appi-separable-residual-witness], keep their roles cleanly separated: Section I.4 provides a **constructive CPTP completion** for projection-supported Kraus families, whereas Section I.5 provides a **canonical conic separation certificate** via Hilbert–Schmidt projection onto the unnormalized separable cone. Together they illustrate constructive realizability versus dual non-attainability witnesses, without turning `nearestSeparable` into a tractable numerical algorithm or claiming a unified primal–dual approximate-recovery theorem for general quantum channels.
+Reading [@thm-appi-kraus-channel-completion] alongside [@thm-appi-separable-residual-witness], keep their roles cleanly separated: Section I.4 provides a **constructive CPTP completion** for projection-supported Kraus families, whereas Section I.5 provides a **canonical conic separation certificate** via Hilbert–Schmidt projection onto the unnormalized separable cone. Together they illustrate constructive realizability versus dual non-attainability witnesses, without turning $\Pi_{\mathcal{S}}$ into a tractable numerical algorithm or claiming a unified primal–dual approximate-recovery theorem for general quantum channels.
 
 ---
 
@@ -368,10 +367,10 @@ Reading [@thm-appi-kraus-channel-completion] alongside [@thm-appi-separable-resi
 
 To make cross-section auditing immediate, the table below summarizes the exact carrier types, hypotheses, total-function guards, verified conclusions, and excluded extrapolations for all five theorems in this appendix:
 
-| Section & Anchor | Carrier & Dimension Scope | Key Hypotheses & Total-Function / Normalization Guards | Kernel-Verified Conclusion (`LEAN ✓`) | Excluded Extrapolations & Scope Limits |
+| Section & Anchor | Carrier & Dimension Scope | Key Hypotheses & Total-Function / Normalization Guards | Kernel-Verified Conclusion | Excluded Extrapolations & Scope Limits |
 | :--- | :--- | :--- | :--- | :--- |
-| **I.1** [@thm-appi-reverse-test-attainment] | Concrete `VonNeumannAlgebra H` on complete $(H : \mathsf{Type}\;v)$ (including infinite dimensions) and universe-$u$ candidate spaces | $\rho, \sigma \ge 0$, `IsOrderNormal (ρ + σ)`, `ConvexOn ℝ (Ioi 0) f`; `closedPerspectiveCost` uses positive-hinge integrals in `EReal` to avoid division by zero or nonpositive `log` | Compatible moment family $F$, regular finite measure on $[0,1]$, contractive normal positive $L^1$ map $\Gamma$, and normal $L^1$ reverse test attaining $\inf \operatorname{attainableCosts} \neq \perp$ | Infimum may equal $+\infty$ (only $\perp = -\infty$ is excluded); does not guarantee finite-atom support in infinite dimensions or supply a solver |
-| **I.2** [@thm-appi-bures-dual-barycenter] | Finite complex matrices $M_m(\mathbb{C})$, $m, n \in \mathbb{N}$ ($\sum_j w_j = 1 \implies n \ge 1$) | $\forall j,\; w_j > 0$, $\sum_j w_j = 1$; $A_j, T_j, W$ and competitors $X$ strictly `PosDef`; explicit dual certificate $T_j W T_j = A_j$ and $\sum_j w_j T_j = I_m$ | $W$ uniquely minimizes weighted $d_{\mathrm{BW}}^2$ over all `PosDef` matrices and fixes the `Classical.epsilon` selector `wassersteinBarycenter w A = W` | Does not prove certificate-free existence algorithms or unconditional uniqueness on singular positive semidefinite boundaries |
-| **I.3** [@thm-appi-subentropy-guessing] | Finite decidable types `X, B` and `CStarMatrix` density states (normalization forces `X, B` nonempty) | $p \ge 0$, $\sum_x p(x) = 1$, $\rho : X \to \operatorname{DensityState}\;B$; determinant integral on $(0,\infty)$ handles repeated eigenvalues smoothly; $0 < p_{\mathrm{guess}} \le 1$ validates `Real.log` | $\operatorname{conditionalSubentropy}(p, hp, hs, \rho) \le 1 - p_{\mathrm{guess}} \le -\ln p_{\mathrm{guess}}$ | Must not replace subentropy with von Neumann conditional entropy or claim general tripartite strong subadditivity |
-| **I.4** [@thm-appi-kraus-channel-completion] | Finite matrix spaces `Matrix a a ℂ → Matrix b b ℂ` with finite `a, b, s` | $P^\dagger = P$, $P^2 = P$, $\sum_{i \in s} K_i^\dagger K_i = P$, explicit reset index $v : b$; $\operatorname{Tr}((I-P)X)$ is complex in general and a probability weight only on density states | Resetting residual trace on $I - P$ onto $E_{v,v}$ yields a trace-preserving completely positive `QuantumChannel a b` on all matrices | Reset completion enforces CPTP validity only; it neither inverts noise on $I - P$ nor preserves information outside $P$ |
-| **I.5** [@thm-appi-separable-residual-witness] | Finite bipartite matrices `CompositeMatrix m n`, $m, n \in \mathbb{N}$ (zero dimension permitted) | `R.PosSemidef`; distance uses `entryEquiv` real Hilbert–Schmidt norm, pairing is $\operatorname{Re}\operatorname{Tr}(S^\dagger W)$; `separableCone` allows $k = 0$ and **imposes no unit-trace constraint** | Nearest cone point $P$ yields Hermitian block-positive witness $W = P - R$ with $\langle S, W\rangle \ge 0$ on all separable $S$ and $\langle R, W\rangle = -\|R - P\|_{\mathrm{HS}}^2$ ($< 0$ if non-separable) | $P$ is the nearest unnormalized cone point (not nearest normalized state); `nearestSeparable` is non-algorithmic; not a general channel recovery theorem or optimization dual to I.4 |
+| **I.1** [@thm-appi-reverse-test-attainment] | Concrete von Neumann algebra $M$ on a complete complex Hilbert space $H$ (including infinite dimensions) and candidate measure spaces | $\rho, \sigma \ge 0$, $\rho + \sigma$ order-normal, $f$ convex on $(0, \infty)$; closed perspective cost uses positive-hinge integrals in $[-\infty, +\infty]$ to avoid division by zero or nonpositive logarithms | Compatible moment family $F$, regular finite measure on $[0,1]$, contractive normal positive $L^1$ map $\Gamma$, and normal $L^1$ reverse test attaining $\inf \mathcal{A}_f(\rho, \sigma) > -\infty$ | Infimum may equal $+\infty$ (only $-\infty$ is excluded); does not guarantee finite-atom support in infinite dimensions or supply a solver |
+| **I.2** [@thm-appi-bures-dual-barycenter] | Finite complex matrices $M_m(\mathbb{C})$, $m, n \in \mathbb{N}$ ($\sum_j w_j = 1 \implies n \ge 1$) | $\forall j,\; w_j > 0$, $\sum_j w_j = 1$; $A_j, T_j, W$ and competitors $X$ strictly positive definite; explicit dual certificate $T_j W T_j = A_j$ and $\sum_j w_j T_j = I_m$ | $W$ uniquely minimizes weighted $d_{\mathrm{BW}}^2$ over all positive-definite matrices and fixes the barycenter selector to $W$ | Does not prove certificate-free existence algorithms or unconditional uniqueness on singular positive semidefinite boundaries |
+| **I.3** [@thm-appi-subentropy-guessing] | Finite index sets $X, B$ and finite-dimensional density states (normalization forces $X, B$ nonempty) | $p \ge 0$, $\sum_x p(x) = 1$, $\rho_x \in \mathcal{D}(B)$; determinant integral on $(0,\infty)$ handles repeated eigenvalues smoothly; $0 < p_{\mathrm{guess}} \le 1$ validates the natural logarithm | $Q(X \mid B)_{\mathrm{sub}} \le 1 - p_{\mathrm{guess}} \le -\ln p_{\mathrm{guess}}$ | Must not replace subentropy with von Neumann conditional entropy or claim general tripartite strong subadditivity |
+| **I.4** [@thm-appi-kraus-channel-completion] | Finite matrix spaces $M_a(\mathbb{C}) \to M_b(\mathbb{C})$ with finite $a, b, s$ | $P^\dagger = P$, $P^2 = P$, $\sum_{i \in s} K_i^\dagger K_i = P$, explicit reset index $v \in b$; $\operatorname{Tr}((I-P)X)$ is complex in general and a probability weight only on density states | Resetting residual trace on $I - P$ onto $E_{v,v}$ yields a trace-preserving completely positive quantum channel on all matrices | Reset completion enforces CPTP validity only; it neither inverts noise on $I - P$ nor preserves information outside $P$ |
+| **I.5** [@thm-appi-separable-residual-witness] | Finite bipartite matrices $M_{m,n}(\mathbb{C})$, $m, n \in \mathbb{N}$ (zero dimension permitted) | $R \succeq 0$; distance uses real Hilbert–Schmidt coordinate norm, pairing is $\operatorname{Re}\operatorname{Tr}(S^\dagger W)$; $\mathcal{S}_{m,n}$ allows $k = 0$ and **imposes no unit-trace constraint** | Nearest cone point $P$ yields Hermitian block-positive witness $W = P - R$ with $\langle S, W\rangle_{\mathrm{HS}} \ge 0$ on all separable $S$ and $\langle R, W\rangle_{\mathrm{HS}} = -\|R - P\|_{\mathrm{HS}}^2$ ($< 0$ if non-separable) | $P$ is the nearest unnormalized cone point (not nearest normalized state); metric projection is non-algorithmic; not a general channel recovery theorem or optimization dual to I.4 |

@@ -1,6 +1,6 @@
 # 附录 B 克利福德代数速查手册 {#附录-b克利福德代数速查手册}
 
-本附录汇集了贯穿全书的克利福德几何代数（Clifford Geometric Algebra）核心恒等式：从单量子比特布洛赫球面所属的三维欧氏几何代数 $\mathcal{Cl}_{3,0}(\mathbb{R})$，到二维泡利辛相表 $\mathbb{F}_2^{2n}$，再到第五部狭义相对论与狄拉克旋量所使用的时空代数 $\mathcal{Cl}_{1,1}(\mathbb{R})$ 与 $\mathcal{Cl}_{1,3}(\mathbb{R})$。每一条恒等式均标注其精确的认识论状态：凡对应本仓库已锁定 `trureturing@dev` 定理的条目均附有 `LEAN ✓` 与 GID 链接，其余公理定义与经典代数背景则明确标为 `definition` 或 `文献结果`。
+本附录汇集了贯穿全书的克利福德几何代数（Clifford Geometric Algebra）核心恒等式：从单量子比特布洛赫球面所属的三维欧氏几何代数 $\mathcal{Cl}_{3,0}(\mathbb{R})$，到二维泡利辛相表 $\mathbb{F}_2^{2n}$，再到第五部狭义相对论与狄拉克旋量所使用的时空代数 $\mathcal{Cl}_{1,1}(\mathbb{R})$ 与 $\mathcal{Cl}_{1,3}(\mathbb{R})$。每一条恒等式均标注其精确的认识论状态：凡对应本书已锁定 Lean 4 冻结定理的条目均附有可点击的形式化声明链接，其余公理定义与经典代数背景则明确标为定义或文献结果。
 
 ---
 
@@ -186,43 +186,25 @@ $$
 **时空代数的偶数部分与 $\mathcal{Cl}_{3,0}(\mathbb{R})$ 的八块基片一一对上。** 顶上是生成元的平方 $\gamma_0^2 = +1$、$\gamma_1^2 = \gamma_2^2 = \gamma_3^2 = -1$。左列是 $\mathcal{Cl}_{1,3}(\mathbb{R})$ 偶数部分的基片，右列是 $\mathcal{Cl}_{3,0}(\mathbb{R})$ 的基片，线旁的小数字是两边的阶数，最右是两边相同的平方。青色线：时间—空间双向量 $\boldsymbol{\sigma}_k = \gamma_k\gamma_0$（阶数 $2$）对向量 $e_k$（阶数 $1$），平方 $+1$；品红线：纯空间双向量 $\boldsymbol{\sigma}_j\boldsymbol{\sigma}_k$ 对 $e_{jk}$，平方 $-1$；紫色线：$\boldsymbol{\sigma}_1\boldsymbol{\sigma}_2\boldsymbol{\sigma}_3 = \gamma_0\gamma_1\gamma_2\gamma_3$（阶数 $4$）对 $e_{123}$（阶数 $3$），平方 $-1$。脚本核对了这一对应逐格保持 B.2 的乘法表。文献结果，未在本书形式化。
 :::
 
-两次绕正交轴转动留下的那一项，可以从自由输运的完整标架读出来。在平直时空让旅行者从原点沿 $+e_y$ 出发，先绕 $+e_z$ 走一整圈，再绕 $+e_x$ 走一整圈，两圈各占总弧长 $L$ 的一半。拿一条同长的闭合平面路径来比较，要求它从同一事件出发，起终切向也都是 $+e_y$。若两路在弧长比例 $u=s/L$ 处都有相同的正速率，它们就有相同的返回事件和随行钟读数。每条路上携带两根有标签、不平行的陀螺轴。出发时逐轴对齐，终点时相对同一实验室的无旋助推标架读出两根轴的方向，由此确定完整空间姿态。两圈各自产生大小为 $A,B$ 的反向转角。旋子按行进次序相乘，
-
-$$
- q=(\cos(B/2)-i\sin(B/2))(\cos(A/2)-k\sin(A/2)),\qquad q_j=-\sin(A/2)\sin(B/2).
-$$
-
-单平面路径的法向始终垂直于初切向，所以它的旋子 $j$ 分量恒为零。用 $c([q],[r])=\min(\|q-r\|,\|q+r\|)$ 量终态标架的弦距。将 $q$ 正交投影到 $j=0$ 的截面。若投影非零，归一化便得到最近射影姿态。若投影为零，截面上的所有姿态都同样近。两种情形的距离都是 $D=\sqrt{2-2\sqrt{1-q_j^2}}$。
-
-例如，依 [@conj-riemann-hypothesis] 写实际正零点为 $\rho=1/2+i\gamma$，取 $\lambda=1/(4\gamma^2)$，令洛伦兹因子满足 $\Gamma-1=e^{-\lambda u}/100$。若 $g(t)=\int_0^1e^{-ts}\,ds$，以 $\Gamma-1$ 为权，分别对两段的有向曲率积分，得到 $A=(\pi/50)g(\lambda/2)$ 和 $B=Ae^{-\lambda/2}$。首枚正零点给 $D\approx0.000985403$。在这个正标尺上，允许自交、多次绕行的闭合平面路径可以达到该距离。若要求比较路径本身只走一个整圆，转角的大小便由总长和共同速率固定，能达到的最小距离约为 $0.0130274$。两只钟在两项比较中都同读，两根轴确定的终态标架仍能区分它们。这一算例采用费米–沃克输运的手工推导。[旋子距离、闭合取等轨迹与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7267236684)
-
-如果各次试验还要共用一条平面轨道，可以把法向固定为 $n=(i+k)/\sqrt2$。将双圈旋子 $q$ 投影到 $\operatorname{span}(1,n)$ 后归一化，所得姿态按上述弦距在这个固定平面内最优。给定任意有限组互异的实际正谱高，一条允许自交的闭合轨道可在每个标尺下达到各自的平面内最优姿态。把弧段等长配对，让每对在对应弧长处的切向互为反向，位移就逐对抵消。调节各对弧段的曲率，可以对以 $\Gamma-1$ 加权的有向转角做插值，使它在各标尺上取到所需的值。每次试验中，两路从同一事件出发，总长同为 $L$，起终切向同为 $+e_y$，并在同一 $u$ 处取相同速率，因此返回事件相同，实验室钟与随行钟的读数也分别相合。试验之间只更换两路共用的速率曲线。
-
-从任意无限组互异的实际谱高 $\gamma$ 中，都能选出趋于无穷的一列，标尺 $\lambda$ 沿这一列趋于零。权重 $\Gamma-1$ 一致趋于 $1/100$。对一条固定的、切向连续且总绝对曲率有限的闭合轨道，沿 $-n$ 计的陀螺转角此时趋于 $2\pi w/100$，其中 $w\in\mathbb Z$ 是切向绕法向的有向圈数。固定平面内的最优转角则趋于 $2\arctan(\sqrt2\tan(\pi/100))$。按 $2\pi$ 周期计，这个极限到所有可能的绕数角的最小距离约为 $0.0259966$ 弧度。因此，对每条这样的轨道，实际谱高充分大时，它的终态与该平面内最优终态之间的角隙至少为这个距离的一半。[手工推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7268354581)
-
-若把 §38.18 的同一个随机双侧卦门作用在两根有标签的非平行轴上，再擦去门标签，绕数限制也会出现在整体姿态的概率律中。沿用上文的起事件、初始标架、切向 $+\mathbf j$ 和共同速度处方 $\Gamma(u)=1+e^{-\lambda u}/100$，以实际零点的正纵坐标取 $\lambda=1/(4\gamma^2)$。每次试验中，双圈和平面闭路仍然同长、同钟。现在允许选平面法向，但必须在看任何谱高之前固定法向和整条闭路。以最短旋转角作代价，保留两个读数律的概率权重。对每个谱高求最优配对，再对全部谱高取上确界。如果配对的代价取最坏角距 $W_\infty$，绕一圈的圆便达到所有闭路中的最小值，约为 $0.0260713746$ 弧度，任何共同正门深都给出同一值。[全谱输运与绕数极限](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7269495097)
-
-若每次配对改取平均角距 $W_1$，简单闭路的最小值依然相同。它的切向只绕一周，绕数为 $+1$ 或 $-1$。允许自交后，在门深三可把最小值降至约 $0.0166566003$ 弧度。实现它的路线先后完成四十九圈，切向始终向同一方向转动。全谱高处的限制给出一个几何代价。任何改善原值的路线，其绕数模 $100$ 必须为 $49$ 或 $51$，故总绝对转角至少为 $98\pi$。四十八个小圆再接两段半圆和两段直线，可以让切向连续、路线闭合并恰好用足这个转角。这里的最坏谱值是随高度趋于无穷的极限。[取等路线与总转角下界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7269683463)
-
 ---
 
 ## B.6 核心恒等式与形式化状态总览表 {#sec-appendix-b-identity-catalog}
 
 ::: {.remark #rem-appendix-b-epistemic-boundary title="克利福德速查手册的形式化边界声明"}
-本速查手册混合两种证据等级。凡标注 `LEAN ✓` 并附有具体 GID 链接的恒等式（下表 B.1–B.10），均直接对应 `trureturing@dev` 提交 [{commit}](trureturing:) 下经由 Lean 4 内核验证并冻结的定理（详见 [附录 C](appendix-c.md)）。而一般维数克利福德代数 $\mathcal{Cl}_{p,q}(\mathbb{R})$ 的通用分级公理、3 比特掩码 $8\times 8$ 展开表的显式枚举以及四维时空代数 $\mathcal{Cl}_{1,3}(\mathbb{R})$ 的连续李代数括号（下表 B.11，标注为 `definition` 或 `文献结果`）则作为服务读者计算演练的经典代数参考工具呈现：
+本速查手册混合两种证据等级。凡标明“内核验证”并附有形式化链接的恒等式（下表 B.1–B.10），均直接对应所钉提交 [{commit}](trureturing:) 下经由 Lean 4 内核验证并冻结的定理（详见[附录 C](appendix-c.md)）。而一般维数克利福德代数 $\mathcal{Cl}_{p,q}(\mathbb{R})$ 的通用分级公理、3 比特掩码 $8\times 8$ 展开表的显式枚举以及四维时空代数 $\mathcal{Cl}_{1,3}(\mathbb{R})$ 的连续李代数括号（下表 B.11，标注为定义 / 文献结果）则作为服务读者计算演练的经典代数参考工具呈现：
 
-| 序号 | 代数体系 | 恒等式 / 定律名称 | 精确公式 | 认识论标签与 `trureturing@dev` 锚点 |
+| 序号 | 代数体系 | 恒等式 / 定律名称 | 精确公式 | 认识论状态与冻结声明锚点 |
 | :---: | :---: | :--- | :--- | :--- |
-| B.1 | $\mathcal{Cl}_{3,0}$ / $M_2(\mathbb{C})$ | 单比特外尔算子反对易与对合律 | $ZX = -XZ,\; X^\dagger = X,\; Z^\dagger = Z,\; X^2 = Z^2 = I$ | `LEAN ✓` ([`qubit_weyl_star`](lean:D5/S3/Quantum/FiniteDimensional.qubit_weyl_star)) |
-| B.2 | $M_2(\mathbb{C})$ | 量子比特代数无一维复特征标 | $\operatorname{IsEmpty}(M_2(\mathbb{C}) \to_{\mathbb{C}} \mathbb{C})$ | `LEAN ✓` ([`qubit_matrix_algebra_has_no_character`](lean:D5/S3/Quantum/FiniteDimensional.qubit_matrix_algebra_has_no_character)) |
-| B.3 | $M_2(\mathbb{C})$ | 非对易泡利算子无公共非零本征态 | $X\psi = x\psi \land Z\psi = z\psi \implies \psi = 0$ | `LEAN ✓` ([`pauli_observables_have_no_common_eigenvector`](lean:D5/S3/Quantum/QubitWitnesses.pauli_observables_have_no_common_eigenvector)) |
-| B.4 | $\mathcal{Cl}_{3,0}$ / Bloch | 反自伴幺正复结构平方等于 $-1$ | $J^\dagger = -J \land J^\dagger J = I \implies J^2 = -I$ | `LEAN ✓` ([`square_eq_neg_one_of_skewAdjoint_unitary`](lean:D5/S3/Quantum/Algebra/Unitary/BalancedUnitaryComplexStructure.square_eq_neg_one_of_skewAdjoint_unitary)) |
-| B.5 | $\mathcal{Cl}_{3,0}$ / Bloch | 平衡幺正和的叉积项反自伴性 | $\begin{aligned}&S=A+B,\\&SS^\dagger=I,\\&AA^\dagger=I/2,\\&BB^\dagger=I/2\\&\implies(AB^\dagger)^\dagger\\&\qquad=-AB^\dagger\end{aligned}$ | `LEAN ✓` ([`crossProduct_is_skewAdjoint_of_balanced_sum`](lean:D5/S3/Quantum/Algebra/Unitary/BalancedUnitarySum.crossProduct_is_skewAdjoint_of_balanced_sum)) |
-| B.6 | $\mathcal{Cl}_{3,0}$ / Bloch | 厄米量子态的实三维布洛赫分解 | $\rho = \frac{1}{2}(I + r_x X + r_y Y + r_z Z),\; \|\mathbf{r}\| \le \operatorname{Tr}(\rho)$ | `LEAN ✓` ([`bloch_geometry_of_isHermitian`](lean:D5/S3/Quantum/Information/ActualPureQubitGeometry.bloch_geometry_of_isHermitian), [`norm_bloch_le_trace_of_posSemidef`](lean:D5/S3/Quantum/Information/ActualPureQubitGeometry.norm_bloch_le_trace_of_posSemidef)) |
-| B.7 | $\mathbb{F}_2^{2n}$ / Pauli | 多比特泡利词乘法与对易秩恒等式 | $P(a)P(b) = \text{phase}(a,b)\,P(a \oplus b)$ | `LEAN ✓` ([`pauli_word_mul`](lean:D5/S3/Quantum/Codes/StabilizerGenuineEntanglementCommutationRank.pauli_word_mul)) |
-| B.8 | $\mathrm{SO}(3)$ | 双非共线轴完整转动圆的有限字生成 | $a,b\in\mathbb{R}^3,\ \langle a,b\rangle^2<\|a\|^2\|b\|^2$；任意 $R\in\mathrm{SO}(3)$ 都是绕 $a$ 或 $b$ 的转动组成的某个有限字之积 | `LEAN ✓` ([`two_axis_finite_word`](lean:D5/S3/Geometry/TwoAxisFiniteRotation.two_axis_finite_word)) |
-| B.9 | $\mathcal{Cl}_{1,1}$ / $\mathcal{Cl}_{1,3}$ | 博戈留波夫双曲旋量范数守恒 | $\cosh^2 r - \sinh^2 r = 1$（从而双曲旋量保闵氏差 $|\alpha'|^2 - |\beta'|^2 = |\alpha|^2 - |\beta|^2$，这一推论未形式化） | `LEAN ✓` ([`bogoliubov_norm_conservation`](lean:D5/S3/Quantum/Bogoliubov/BogoliubovNormConservation.bogoliubov_norm_conservation)) |
-| B.10 | $\mathcal{Cl}_{1,3}$ | $\mathbb R\times\mathbb R^d$ 上实二次型的闵氏零锥刚性 | $\begin{aligned}&(\forall v,\\&\eta(v,v)=0\\&\implies Q(v)=0)\\&\implies\exists c\in\mathbb{R},\\&Q=c\,\eta\end{aligned}$ | `LEAN ✓` ([`eq_smul_minkowski_of_null`](lean:D5/S0/Certificates/MinkowskiNullConeRigidity.eq_smul_minkowski_of_null)) |
-| B.11 | $\mathcal{Cl}_{3,0}$ / $\mathcal{Cl}_{1,3}$ | 8 维基片凯莱表、霍奇对偶与洛伦兹李括号 | $E_a E_b = (-1)^{\operatorname{inv}(a,b)}E_{a\oplus b},\; [K_i, K_j] = -\varepsilon_{ijk}J_k$ | `definition` / `文献结果`（标准克利福德代数教材恒等式） |
+| B.1 | $\mathcal{Cl}_{3,0}$ / $M_2(\mathbb{C})$ | 单比特外尔算子反对易与对合律 | $ZX = -XZ,\; X^\dagger = X,\; Z^\dagger = Z,\; X^2 = Z^2 = I$ | 内核验证（[`qubit_weyl_star`](lean:D5/S3/Quantum/FiniteDimensional.qubit_weyl_star)） |
+| B.2 | $M_2(\mathbb{C})$ | 量子比特代数无一维复特征标 | $\operatorname{IsEmpty}(M_2(\mathbb{C}) \to_{\mathbb{C}} \mathbb{C})$ | 内核验证（[`qubit_matrix_algebra_has_no_character`](lean:D5/S3/Quantum/FiniteDimensional.qubit_matrix_algebra_has_no_character)） |
+| B.3 | $M_2(\mathbb{C})$ | 非对易泡利算子无公共非零本征态 | $X\psi = x\psi \land Z\psi = z\psi \implies \psi = 0$ | 内核验证（[`pauli_observables_have_no_common_eigenvector`](lean:D5/S3/Quantum/QubitWitnesses.pauli_observables_have_no_common_eigenvector)） |
+| B.4 | $\mathcal{Cl}_{3,0}$ / Bloch | 反自伴幺正复结构平方等于 $-1$ | $J^\dagger = -J \land J^\dagger J = I \implies J^2 = -I$ | 内核验证（[`square_eq_neg_one_of_skewAdjoint_unitary`](lean:D5/S3/Quantum/Algebra/Unitary/BalancedUnitaryComplexStructure.square_eq_neg_one_of_skewAdjoint_unitary)） |
+| B.5 | $\mathcal{Cl}_{3,0}$ / Bloch | 平衡幺正和的叉积项反自伴性 | $\begin{aligned}&S=A+B,\\&SS^\dagger=I,\\&AA^\dagger=I/2,\\&BB^\dagger=I/2\\&\implies(AB^\dagger)^\dagger\\&\qquad=-AB^\dagger\end{aligned}$ | 内核验证（[`crossProduct_is_skewAdjoint_of_balanced_sum`](lean:D5/S3/Quantum/Algebra/Unitary/BalancedUnitarySum.crossProduct_is_skewAdjoint_of_balanced_sum)） |
+| B.6 | $\mathcal{Cl}_{3,0}$ / Bloch | 厄米量子态的实三维布洛赫分解 | $\rho = \frac{1}{2}(I + r_x X + r_y Y + r_z Z),\; \|\mathbf{r}\| \le \operatorname{Tr}(\rho)$ | 内核验证（[`bloch_geometry_of_isHermitian`](lean:D5/S3/Quantum/Information/ActualPureQubitGeometry.bloch_geometry_of_isHermitian)、[`norm_bloch_le_trace_of_posSemidef`](lean:D5/S3/Quantum/Information/ActualPureQubitGeometry.norm_bloch_le_trace_of_posSemidef)） |
+| B.7 | $\mathbb{F}_2^{2n}$ / Pauli | 多比特泡利词乘法与对易秩恒等式 | $P(a)P(b) = \text{phase}(a,b)\,P(a \oplus b)$ | 内核验证（[`pauli_word_mul`](lean:D5/S3/Quantum/Codes/StabilizerGenuineEntanglementCommutationRank.pauli_word_mul)） |
+| B.8 | $\mathrm{SO}(3)$ | 双非共线轴完整转动圆的有限字生成 | $a,b\in\mathbb{R}^3,\ \langle a,b\rangle^2<\|a\|^2\|b\|^2$；任意 $R\in\mathrm{SO}(3)$ 都是绕 $a$ 或 $b$ 的转动组成的某个有限字之积 | 内核验证（[`two_axis_finite_word`](lean:D5/S3/Geometry/TwoAxisFiniteRotation.two_axis_finite_word)） |
+| B.9 | $\mathcal{Cl}_{1,1}$ / $\mathcal{Cl}_{1,3}$ | 博戈留波夫双曲旋量范数守恒 | $\cosh^2 r - \sinh^2 r = 1$（从而双曲旋量保闵氏差 $|\alpha'|^2 - |\beta'|^2 = |\alpha|^2 - |\beta|^2$，这一推论未形式化） | 内核验证（[`bogoliubov_norm_conservation`](lean:D5/S3/Quantum/Bogoliubov/BogoliubovNormConservation.bogoliubov_norm_conservation)） |
+| B.10 | $\mathcal{Cl}_{1,3}$ | $\mathbb R\times\mathbb R^d$ 上实二次型的闵氏零锥刚性 | $\begin{aligned}&(\forall v,\\&\eta(v,v)=0\\&\implies Q(v)=0)\\&\implies\exists c\in\mathbb{R},\\&Q=c\,\eta\end{aligned}$ | 内核验证（[`eq_smul_minkowski_of_null`](lean:D5/S0/Certificates/MinkowskiNullConeRigidity.eq_smul_minkowski_of_null)） |
+| B.11 | $\mathcal{Cl}_{3,0}$ / $\mathcal{Cl}_{1,3}$ | 8 维基片凯莱表、霍奇对偶与洛伦兹李括号 | $E_a E_b = (-1)^{\operatorname{inv}(a,b)}E_{a\oplus b},\; [K_i, K_j] = -\varepsilon_{ijk}J_k$ | 定义 / 文献结果（标准克利福德代数教材恒等式） |
 
 :::
