@@ -370,6 +370,40 @@ Every triangle with three distinct labels contains an opposite pair, so its prod
 
 With $a=b=c=d=1/3$, the phases $z=1$ and $z=-1$ both give least dimension four. They give identical pair and triangle data and respective four-point products $1/81$ and $-1/81$. The cycle-product mechanism appears in Chien and Waldron, Example 2.5. Reff's gain-cycle spectrum gives the equal-modulus bound via the spectrum of $I+rA$, with $A$ the unit-gain cycle adjacency. [Chien–Waldron](https://arxiv.org/abs/1312.5393) · [Reff](https://arxiv.org/abs/1110.4554)
 
+Take $n\ge4$ labelled unit vectors whose consecutive overlap moduli are prescribed as $a_1,\ldots,a_n>0$. All nonneighbor overlaps vanish. Rephase the vectors so that the entries along the path from $1$ to $n$ are positive real. The oriented closing entry is then $a_nz$, where $|z|=1$. The normalized cycle product is $z$.
+
+Write $B$ for the principal Gram block on vertices $2,\ldots,n-1$. Its diagonal is one and its off-diagonals are $a_2,\ldots,a_{n-2}$. Any realization forces $B$ to be positive definite. A vector in the kernel of $B$, extended by zero to both endpoints, has zero quadratic form under the full positive semidefinite Gram. It therefore lies in the full kernel. The first endpoint equation and the consecutive nonzero edges force each coordinate to vanish.
+
+::: {.theorem #thm-weighted-gram-cycle-phase title="Feasible phases and least dimension for weighted cycles" lean="D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.raw_cycle_invariants D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.feasible_iff D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.rank_cases D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.realization_iff D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.phase_exists_and_tight"}
+For a positive definite $B$, let $D=\det B$. Let $L$ and $R$ be its leading and trailing principal determinants of size $n-3$. Put $C=\prod_{j=2}^{n-2}a_j$, $\sigma=(-1)^{n-1}$, and
+$$
+s=1-a_1^2R/D,\qquad t=1-a_{n-1}^2L/D,\qquad
+\rho=a_1a_{n-1}C/D.
+$$
+The feasible phase condition is
+$$
+s,t\ge0,\qquad
+st\ge a_n^2+\rho^2-2\sigma a_n\rho\operatorname{Re}z.
+$$
+
+For prescribed weights, some phase is feasible exactly when $B$ is positive definite, $s,t\ge0$, and $st\ge(a_n-\rho)^2$. The phase $z=\sigma$ attains the smallest right-hand side.
+
+Completing the square in the interior block leaves the two-dimensional Schur complement. Its diagonal is $s,t$, and its upper off-diagonal is $a_n\overline z-\sigma\rho$. The least realization dimension is $n-2$ plus the rank of that block. The determinant inequality is strict in dimension $n$. On equality the dimension is $n-1$ except when $s=t=0$, $a_n=\rho$ and $z=\sigma$, which gives dimension $n-2$.
+:::
+
+::: {.theorem #thm-weighted-gram-cycle-completion title="The least rank and an unequal five-state completion" lean="D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.corank_two_iff D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.complete_corank_two D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.unequal_five_state"}
+To construct all examples of dimension $n-2$, choose any positive definite interior path $B$ and take
+$$
+a_1=\sqrt{D/R},\qquad a_{n-1}=\sqrt{D/L},\qquad
+a_n=C/\sqrt{LR},\qquad z=\sigma.
+$$
+The three choices set the Schur block to zero. Conversely its vanishing forces all three moduli and the phase.
+
+For five vertices choose $a_2=1/3$ and $a_3=1/2$. Then $D=23/36$, $L=8/9$ and $R=3/4$. The successive squared moduli are $23/27,1/9,1/4,23/32,1/24$. They are all different, and they require phase $+1$ in minimum dimension three.
+:::
+
+Arroyo, Castro, and Fillman already obtain the five-period family, up to scaling and cyclic shift, in their classification of closed Jacobi gaps. The path construction above provides the realization test and dimension for arbitrary prescribed weights. [Arroyo–Castro–Fillman, Theorem 1.9(b)](https://arxiv.org/pdf/2308.12373#page=5)
+
 ### 10.4.1 A Timeless Interpretation: How Gram Geometry Constrains Causally Compatible Choices {#sec-timeless-gram-causality}
 
 > **Author's Original Words**: *"The essence of order-independence is that sequential before-and-after time simply does not exist at all... and that is why causality is so necessary."* This single sentence slices straight through the 2,500-year-old "riddle of time" and "Hume's knot of causality."
