@@ -437,6 +437,83 @@ Together with $\Delta_a=\alpha_Ma$, this gives reading distance $\Theta(\Delta_a
 
 Fixed height matters. Put $y_*=\min_{z\in Z}\operatorname{Im}z>0$; if probes approach the real axis with $a$, the factor $y_*^{-(M+1)}$ grows as $y_*\to0$, so the bound is no longer an $a^M$ precision budget with fixed constant. Adding probes to a fixed bank does not remove this family's exponent. Adaptive banks, heights scaled with the gap, relative errors, arbitrary real weights and unknown counts have different contracts. The cases $M=2,3$ give quadratic and cubic orders; an isolated two-root collision with the other roots held separated is a different local regime. No actual-$\Xi$ window counts, coordinate conversion, or complete exterior-zero, centering, background and complex-reading errors have been acquired here. Arithmetic zero simplicity remains open.
 
+### A Reference-Free Simplicity Certificate from Near-Real Scalar Readings {#sec-om-appc-near-real-scalar-certificate}
+
+Ill-conditioning at fixed heights leaves another acquisition design available: move a probe close to each candidate window and read only the imaginary part. Each unit occurrence contributes a positive peak; an empty window bounds the sum of all distant peaks. **All arguments below are manual derivations, not checked in Lean.** Finding the centers and acquiring the near-real readings are separate inputs, not outputs of this certificate.
+
+**Exclude empty cells, then exhaust the complete occurrence count.** Fix an integer $M\ge2$. The unknown source is a complete list of $N\le M$ real occurrences $\lambda_j$, each with weight one, allowing repetitions. Choose $M$ pairwise disjoint open intervals $I_i=(x_i-r_i,x_i+r_i)$, with $r_i>0$, and heights $h_i>0$. At the nominal probes define
+
+$$
+\begin{aligned}
+f(z)&=\sum_{j=1}^N\frac1{\lambda_j-z},\\
+u_i&=h_i\operatorname{Im}f(x_i+ih_i)
+=\sum_{j=1}^N\frac{h_i^2}{(\lambda_j-x_i)^2+h_i^2},\\
+B_i&=\frac{Mh_i^2}{r_i^2+h_i^2}.
+\end{aligned}
+$$
+
+Real reports satisfy proved bounds $|\widehat u_i-u_i|\le\epsilon_i$, with $\epsilon_i\ge0$. The certificate requires, for every $i$,
+
+$$
+\widehat u_i-\epsilon_i>B_i.
+$$
+
+If $I_i$ were empty, all $|\lambda_j-x_i|\ge r_i$, so each summand would be at most $h_i^2/(r_i^2+h_i^2)$ and $u_i\le B_i$. But the report gives $u_i\ge\widehat u_i-\epsilon_i>B_i$, a contradiction. Thus each cell contains an occurrence. Select one occurrence index from each cell; disjointness makes this selection injective, so $M\le N$. The input $N\le M$ forces $N=M$ and makes the selection surjective. A second occurrence in any cell, or one outside all cells, would leave an unselected index. Hence each cell contains exactly one occurrence and none lies outside. Equal values cannot occupy disjoint cells, so the entire source is simple. Soundness assumes neither a simple reference spectrum nor compact support; arbitrary centers may make the test inconclusive.
+
+Strictness is necessary: with centers $-1,1$, open radius-one cells and a double occurrence at zero, both readings equal $B_i=2h^2/(1+h^2)$, yet both cells are empty. The complete occurrence bound is also essential: one occurrence at each center passes at sufficiently small heights; adding a duplicate increases every positive reading and still passes. An arbitrary positive-mass bound cannot replace unit occurrence counts: splitting one unit atom into two coincident half-weight atoms leaves all readings unchanged.
+
+**Designed heights and a passing guarantee.** If the centers have separation at least $\Delta>0$, choose
+
+$$
+r=\Delta/3,\qquad h=\frac{r}{\sqrt{2M-1}},\qquad B_i=\frac12.
+$$
+
+The open cells are disjoint; substitution of $h^2=r^2/(2M-1)$ gives the threshold. Thus $\widehat u_i-\epsilon_i>1/2$ is sound for every complete unit source with at most $M$ occurrences. To show that it can pass, separately assume one occurrence at each center. Its own contribution is one and all others are nonnegative, so $u_i\ge1$. Every report with error at most $\epsilon<1/4$ satisfies $\widehat u_i-\epsilon\ge1-2\epsilon>1/2$. Raw imaginary-part error $\eta$ gives $\epsilon=h\eta$, so $\eta<1/(4h)$ suffices.
+
+If an occurrence lies within $ah$ of each center, where $0\le a<1$, its contribution is at least $1/(1+a^2)$. The same argument gives the sufficient condition
+
+$$
+\epsilon<\frac12\left(\frac1{1+a^2}-\frac12\right).
+$$
+
+For $a=1/2$ this is $\epsilon<3/20$. This conditional performance guarantee concerns supplied centers; it does not discover them. Since $ah<r$, the same occurrence cannot serve two cells. Each probe acquires one real scalar; no optimal query count or spectral reconstruction is asserted.
+
+**Matching-scale separation for actual simple and repeated sources.** Fix a complete simple source $p=(x_1,\ldots,x_M)$ exactly at the centers, with minimum gap $\Delta$, and write $U(p)$ for its $M$ normalized readings. Any repeated complete $M$-occurrence source $q$ has at most $M-1$ distinct values, leaving some cell empty. There $U_i(q)\le1/2$, whereas $U_i(p)\ge1$. Conversely, choose a closest adjacent pair in $p$ and move both occurrences to their midpoint, leaving all others fixed. No other value lies between the pair, so the result has exactly one double value and preserves the total count and any compact interval containing the original spectrum. Each normalized peak lies in $[0,1]$; at every probe only two peaks change, and their old and new sums both lie in $[0,2]$. Thus, writing $D(p)$ for the infimum of distances to all repeated complete $M$-occurrence reading vectors,
+
+$$
+\frac12\le D(p)=\inf_{q\ \mathrm{repeated}}\|U(p)-U(q)\|_\infty\le2.
+$$
+
+The corresponding raw imaginary-reading distance lies between $1/(2h)$ and $2/h$. Two real vectors admit a common report of error radius $\epsilon$ exactly when their distance is at most $2\epsilon$: necessity is the triangle inequality, and sufficiency uses the componentwise midpoint. The certificate therefore permits $\epsilon<1/4$, while the constructed same-count simple/repeated sources share a report at radius at most one. This matches the precision scale without claiming optimal general constants.
+
+**The exact two-occurrence distance.** Take $p=(-\Delta/2,\Delta/2)$, probe at both centers at height $h$, and put $t=\Delta^2/h^2>2$. Both simple-source readings equal $A=(t+2)/(t+1)$. Every repeated two-occurrence source is $q=(v,v)$. Its distance to at least one center is at least $\Delta/2$, so that reading is at most $C=8/(t+4)$. Since $A-C>0$, the maximum coordinate discrepancy is at least $A-C$. At $v=0$ both coordinates equal $C$, attaining the bound. Consequently
+
+$$
+\begin{aligned}
+D_2(t)&=\inf_{v\in\mathbb R}\|U(p)-U((v,v))\|_\infty
+=\frac{t(t-2)}{(t+1)(t+4)},\qquad t>2,\\
+D_2(27)&=\frac{675}{868}.
+\end{aligned}
+$$
+
+The designed height for $M=2$ gives $t=27$. A midpoint report has exact ambiguity radius $675/1736$; every smaller radius excludes any repeated two-occurrence source sharing a report with this reference. This is report-class separation relative to that reference, distinct from the conservative certificate's $1/4$ passing guarantee. No formula for $t\le2$ is asserted here.
+
+**Include position errors in the nominal reading.** Let the nominal probe be $z=x+ih$, the actual probe satisfy $|z'-z|\le d<h$, and the acquired imaginary reading at $z'$ have raw additive error at most $\eta$. Normalize the report by the nominal height $h$. For each real occurrence, $|\lambda-z|\ge h$ and $|\lambda-z'|\ge h-d$, so
+
+$$
+\begin{aligned}
+\left|\frac1{\lambda-z'}-\frac1{\lambda-z}\right|
+&\le\frac{d}{h(h-d)},\\
+|\widehat u-u|&\le h\eta+\frac{Md}{h-d}.
+\end{aligned}
+$$
+
+The first line follows by subtracting reciprocals. Sum, multiply by $h$ and add the measurement error to obtain the second. Choosing its right-hand side as $\epsilon$ covers both real and imaginary probe displacements. Making the position term smaller than a given $b>0$ is equivalent for this bound to $d<bh/(M+b)$. Actual-height normalization needs an additional height-change term; proved nominally normalized errors from exterior-zero or background subtraction must also be added.
+
+For fixed $M$, scaling source and probe coordinates by $s>0$ multiplies $h$ by $s$, divides the raw resolvent by $s$, and leaves $u$ unchanged. The constant scale here is therefore an error normalized to a unit occurrence's peak, with raw imaginary scale $1/h$. It is not an $M$-uniform relative-error bound for the whole transform, since $u$ can reach $M$. There is no contradiction with the fixed-height $\Delta^M$ obstruction: now $h$ shrinks with the gap, center knowledge must reach accuracy $ah$, and the uniform position budget can demand registration of order $h/M$.
+
+Actual-zero applications still require independently certified complete finite-window occurrence bounds, residues equal to unit zero multiplicities, the real-ordinate coordinate and every chain-rule factor, scalar acquisition at the required small shifts, and errors from every exterior zero, centering term and analytic background at each probe. The infinite centered $s$-coordinate $\Xi$ resolvent is not this finite uncentered ordinate transform. RH and Dirichlet GRH supply neither these acquisition data nor zero simplicity; general Hecke/Dedekind/Artin GRH remains a separate frontier. This finite certificate gives no new independent RH proof or arithmetic simplicity theorem.
+
 ### Bad Banks Still Admit Exact Simple-versus-Repeated Ambiguity {#sec-om-appc-counting-probe-ambiguity}
 
 The guarantee for any $M-1$ distinct probes cannot uniformly be reduced to $M-2$. **Manual derivation:** for every $M\ge3$ and every nonempty real open interval $I$, there are two complete $M$-occurrence spectra supported inside $I$: one is simple, and the other has exactly one double value with all others simple. There are also $M-2$ distinct upper-half-plane probes at which their complete counting resolvents agree exactly. Every occurrence has weight one, and both masses equal $M$. The probes depend on the spectra; this does not prove failure for every prescribed bank, an optimal fixed bank or an adaptive procedure. Counterexamples with arbitrary positive weights do not settle this distinction.
