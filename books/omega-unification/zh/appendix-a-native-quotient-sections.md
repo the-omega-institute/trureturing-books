@@ -241,3 +241,25 @@ $$
 字面程序 $(231,231,231)$ 与 $(231,715,2)$ 同为三步，并回到同一个带符号登记 lift。两程序分别实现 $I$ 和 $Z\otimes Z$。复算在两个演化参考上核验了各自的正向程序以及正向接另一程序实际伴随的两条路线。在带符号的 Landau 测试中使用标量对比 $D$，相对算子的平方为 $I$，两个参考在每个标记上的校正读出均为 $e^{-i\gamma D}$。因此在以 RH 为输入的极限中，它们给出同一个带符号的素数幂系数。再用字面探针 $(231,231,7,30,429)$ 实现 $iI\otimes Y$，两个期望分别为 $-3ia$ 和 $3ia$，校准的虚部在绝对误差小于 $3a$ 时便能区分两态。这个构造采用同一寄存器上的原生受控比较。
 
 [同程程序与带符号探针复算](https://github.com/the-omega-institute/trureturing-experiments/blob/623bfe09e4df8c2023428f570d9f9250657a2056/experiments/ch39-omega-research/replay/native-quotient-landau-spin-flip-replay.py)
+
+## 用秩三纯化实现精确受守卫相位 {#ou-native-purifier-phase-control}
+
+保留带符号登记旋量 $1$、两边严格重叠 $1/2$ 以及前述代表最优态 $\rho$。允许对它的三维纯化寄存器作相干酉控制。每个字面地址在登记旋量和原辅助上施加原生算子，同时对纯化寄存器施加程序指定的酉算子。辅助守卫在整个纯化态上测量。
+
+对通过登记守卫的相对地址 $g$，令 $M_g=\sqrt\rho S_g\sqrt\rho$ 作用在 $\rho$ 的支撑上。在 Schmidt 基中，纯化更新 $U$ 的联合重叠为 $\operatorname{tr}(M_gU^\mathsf{T})$，其可达值填满半径为 $\|M_g\|_1$ 的圆盘。奇异值分解给出最大模，取相同奇异基中的零对角循环置换便得零。酉群中的连续路径给出所有中间模，再乘标量即可调相。因此精确守卫可行当且仅当 $\|M_g\|_1\ge1/2$。
+
+精确区间复算在 24 个登记合法首地址中接受 22 个，只排除 $13$ 和 $2310$。复算以有理正密度 $\rho_c$ 逼近 $\rho$，满足 $\|\rho-\rho_c\|_1<10^{-7}$。Powers–Størmer 不等式及 Hilbert–Schmidt 乘积界给出重叠矩阵迹范数的变化小于 $2\sqrt{10^{-7}}<1/1000$。有理样本借助多项式变号分离三个奇异值平方，再用精确的迹约束余下一个。每个区间都与 $1/2$ 分离。自旋翻转具有相同的阈值分类。若改用独立的乘积方向更新，六个原共同地址的裸重叠为 $1/2$，其余十八个的模平方小于 $6/25$，因此只有方向重叠等于一的原六个地址能保持联合守卫。
+
+### 用两个原生字母精确生成相位
+
+使用共同字母 $g=2$ 及其逆字母。复算证明 $\rho(S_g\rho S_g^\dagger-S_g^\dagger\rho S_g)\rho$ 的第一个对角元严格为正，因而 $M=M_g$ 非正规。$M^\mathsf{T}$ 的两个 Hermitian 部分实线性无关，其实张成也不含恒等矩阵，否则两部分对易。
+
+守卫集合 $\mathcal K=\{U\in U(3):\operatorname{tr}(MU^\mathsf{T})=1/2\}$ 包含恒等。由两条独立的实方程与隐函数定理，单位元处有七维切空间 $T$。恒等矩阵不在约束矩阵的实张成中，所以 $T$ 有非零迹方向。由 $T$ 生成的李代数 $\mathfrak l$ 满足 $\dim(\mathfrak l\cap\mathfrak{su}(3))\ge6$。若交集为真子代数，则在 $\mathfrak{su}(3)$ 中的正交补为一或二维，并在伴随作用下不变。该斜对称作用的像至多一维，因而至少五维的核应与正交补中的某个非零无迹反 Hermitian 矩阵对易。但后者在 $\mathfrak{su}(3)$ 的中心化子至多四维，矛盾。因此 $\mathfrak l=\mathfrak u(3)$。
+
+令 $G_c$ 为 $\mathcal K$ 及其逆生成的子群。对 $P\in G_c$ 的所有 $\operatorname{Ad}_P T$ 作实张成，沿 $\mathcal K$ 中通过恒等的光滑曲线求导，知该空间对与 $T$ 取括号不变，故等于 $\mathfrak u(3)$。选九个线性无关的共轭切方向，取相应曲线的乘积。逆函数定理给出 $G_c$ 含恒等邻域，再由连通性得到 $G_c=U(3)$，每个元素都可用有限乘积精确实现。
+
+用字面两步回程 $(g,g^{-1})$ 及相对纯化更新 $(U,I)$ 实现 $U\in\mathcal K$。第一步按定义满足守卫，第二步的裸重叠是原实半重叠的共轭。同一对字母配 $(I,U^\dagger)$ 则用共轭的定义守卫实现逆更新。前缀纯化算子为 $P$ 时，相对更新 $U$ 的实际算子是 $PUP^\dagger$。每个回程都让原生载体算子回到恒等。选最终纯化算子 $e^{i\theta}I$，对照支路用同样数量的原生回程并保持纯化更新为恒等。两支路同一原生时长，带符号终点及辅助射线重合，留下指定标量相位。由于反向支路的初态只差标量，交叉实际伴随也保持严格守卫。恒等邻域给出有限乘积模板，把角度等分并重复即可对整个相位圆取得统一有限回程数。
+
+该模型赋予秩三纯化可独立编程的相干酉控制，并保持分支间程序相位。实际时长还要求纯化驱动适配相同的原生步时钟。与实际连续 S 弧以及带高度标记的 RH 比较同步，仍是实现条件。
+
+[纯化守卫复算](https://github.com/the-omega-institute/trureturing-experiments/blob/432911d149fdc99a7afedc11ab842fd8845f1150/experiments/ch39-omega-research/replay/native-purifier-guard-replay.py) · [乘积更新对照复算](https://github.com/the-omega-institute/trureturing-experiments/blob/432911d149fdc99a7afedc11ab842fd8845f1150/experiments/ch39-omega-research/replay/s-arc-path-charge-port-replay.py)
