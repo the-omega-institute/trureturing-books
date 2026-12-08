@@ -424,7 +424,7 @@ section: "第五部 · 依据"
       <p>边界区域的纠缠熵等于体时空极小曲面的面积除以 <Tex t="4G_N" />。本书只证明离散宽度三桥图上的最大流最小割，连续统公式与适用边界照文献引用。</p>
     </div>
     <div>
-      <TheoremCard class="compact" label="猜想20.5" title="复杂度等于体积" status="open" cite="conj-complexity-equals-volume">
+      <TheoremCard class="compact" label="猜想20.7" title="复杂度等于体积" status="open" cite="conj-complexity-equals-volume">
         <p>边界态在时刻 <Tex t="t" /> 的电路复杂度，与锚定于该时刻的最大体积类空切片的重整化体积成正比。</p>
       </TheoremCard>
       <p class="lead mt-s">同章另有两条开放猜想：<span class="hl-warn">ER=EPR</span> 与 <span class="hl-warn">P≠NP</span>，都不带 Lean 引用。</p>

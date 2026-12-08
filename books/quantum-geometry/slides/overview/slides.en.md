@@ -424,7 +424,7 @@ section: "Part V · warrant"
       <p>The entanglement entropy of a boundary region is the area of a minimal bulk surface over <Tex t="4G_N" />. The book proves only the discrete width-three max-flow min-cut; the continuum formula and its scope are cited.</p>
     </div>
     <div>
-      <TheoremCard class="compact" label="Conjecture 20.5" title="Complexity equals volume" status="open" cite="conj-complexity-equals-volume">
+      <TheoremCard class="compact" label="Conjecture 20.7" title="Complexity equals volume" status="open" cite="conj-complexity-equals-volume">
         <p>The circuit complexity of the boundary state at time <Tex t="t" /> is proportional to the renormalized volume of the maximal spacelike slice anchored at that time.</p>
       </TheoremCard>
       <p class="lead mt-s">The same chapter states two more open conjectures, <span class="hl-warn">ER=EPR</span> and <span class="hl-warn">P≠NP</span>, neither with a Lean reference.</p>

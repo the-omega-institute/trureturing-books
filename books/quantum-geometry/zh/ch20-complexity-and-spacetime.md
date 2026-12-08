@@ -61,6 +61,24 @@ $$
 
 请严格注意 [@thm-open-circuit-min-depth] 的数学含义：$\operatorname{minDepth}(N, \kappa)$ 是在**固定开放边界可积电路族** `circuit N S` 中遍历 $|S| = \kappa$ 配置所得的最优并行层数；它既不是合成任意目标酉矩阵所需的全局最小门数，也不是连续演化的物理时间 $t$。让我们用两组具体数值（$N = 8, \kappa = 2$ 与 $N = 11, \kappa = 2$）把每一道门落在哪一层亲手排出来。
 
+::: {.theorem #thm-open-circuit-placement-depth title="给定转折位置的精确电路深度" lean="D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth.runsIn_iff_runCap D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth.depth_le_iff_runCap"}
+对每个格点 $j\in\{1,\ldots,N\}$，若 $j\in S$ 就记为 $+$，否则记为 $-$。同号段的长度按边数计，空边列表的最长段长度取零。$\operatorname{circuit}(N,S)$ 的深度等于最长连续同号段的长度加一。因此，给定 $L\ge1$，一个摆法可以排进 $L$ 层，当且仅当每段连续的 $L$ 个符号都含有两个符号。当 $L>N$ 时，没有这样的区段需要检查。
+:::
+
+::: proof
+长度为 $r$ 的同号段对应一条含 $r+1$ 个门的有向链。这些门必须分处不同层。为了达到这个下界，把门 $i$ 的层号取为紧贴其左边的连续 $+$ 段长度和紧贴其右边的连续 $-$ 段长度中的较大者。对应段缺失时取零。沿 $+$ 边向右，第一个数增加一，且左端点的第二个数为零。沿 $-$ 边向左，第二个数增加一，且右端点的第一个数为零。这样就满足固定门列表中所有相交门的顺序。
+:::
+
+::: {.theorem #thm-open-circuit-unique-placement title="所有转折点数目的最优深度与唯一性" lean="D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth.minDepth_all D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth.unique_optimizer_iff D5/S3/Quantum/Dynamics/OpenIntegrableCircuitMinDepth.optimizer_eq_of_dvd"}
+给定 $0\le\kappa\le N$，令 $s=\min(\kappa,N-\kappa)$，$m=N-s$，$H=\lceil m/(s+1)\rceil$。在所有满足 $|S|=\kappa$ 的摆法中，最小深度为 $1+H=1+\lfloor N/(s+1)\rfloor$。 最优摆法唯一，当且仅当 $s+1$ 整除 $N+1$。 唯一情形下，少数符号位于 $1+H$ 的正整数倍处。若转折点对应少数符号，转折点集就是这些位置。其余情形取这些位置在链中的补集。
+:::
+
+::: proof
+较多的符号至多形成 $s+1$ 段。把这 $m$ 个符号尽可能均分，用 $s$ 个较少的符号隔开，就能使最长段的长度达到最小值 $H=\lceil m/(s+1)\rceil$。当两个符号一样多时，空段可以放在一端。 令 $d=(s+1)H-m$，即每个多数符号段最多容纳 $H$ 个符号时的总空位数。若 $d=0$，每段都必须填满，少数符号的位置只能是 $H+1,2(H+1),\ldots,s(H+1)$。若 $d>0$ 且 $H\ge2$，任选 $d$ 段让它们各少放一个符号即可。由于 $d\le s$，至少有两种选法。剩下的 $d>0$、$H=1$ 情形中，两种符号一样多，有两种交替摆法。
+:::
+
+当 $N=8$、$|S|=2$ 时，要达到三层，六个减号必须组成三段，每段两个。两个加号必须把三段隔开，所以唯一摆法是 $S=\{3,6\}$。当 $N=11$、$|S|=2$ 时，九个减号同理必须组成三段，每段三个，所以唯一摆法是 $S=\{4,8\}$。当 $N=10$、$|S|=2$ 时，深度为四的摆法有三段减号，长度 $2,3,3$ 可以按三种顺序排列，这三种摆法都是最优的。
+
 ::: {.example #ex-open-circuit-depths title="κ = 2 下 N = 8 与 N = 11 的显式层调度与最小深度"}
 固定 $\kappa = 2$（满足 $1 \le \kappa$ 且 $2\kappa = 4 \le N$），代入 [@thm-open-circuit-min-depth] 的整除公式 $\lfloor N / 3\rfloor + 1$：
 
@@ -330,7 +348,7 @@ $$
 
 ### 20.4.1 从时空门计数通往无时间因果与场线分野 {#sec-timeless-crystal-page-numbers}
 
-走到第五部收官处，本章经 Lean 4 内核形式化验证的四条结果——固定有序开放边界可积电路族在 $1 \le \kappa$、$2\kappa \le N$ 下的最小并行深度闭式解 $L = \lfloor N/(\kappa+1)\rfloor + 1$（[@thm-open-circuit-min-depth]）、两条文献深度公式的反例证伪（[@lemma-open-circuit-depth-refutation]）、对每个正整数 $n$，都存在 $2n$ 比特反射对称对角酉算子的显式困难见证，其在无辅助比特的固定门集 $\{\mathrm{CNOT}, R_z\}$ 下精确合成（允许全局因子）所需的指数级 $\mathrm{CNOT}$ 门计数下界为 $2^{2n-1} + 2n - 2$（[@prop-reflection-cnot-lower-bound]），以及偶圈图标准闭合遍历的精确步长（[@cor-even-cycle-length]）——与三大开放猜想（[@conj-complexity-equals-volume]、[@conj-er-equals-epr]、[@conj-p-neq-np]）共同立起了一座清晰的几何坐标：在各自的固定电路族与门集约束下，最少层数 $L$ 与困难见证的指数级双比特门数各有严格的适用边界；本书再从中读出局域观察者跨越空间纠缠割、对齐高维相位所付旋转代价的几何诠释。
+走到第五部收官处，本章经 Lean 4 内核形式化验证的六条结果——固定有序开放边界可积电路族在 $1 \le \kappa$、$2\kappa \le N$ 下的最小并行深度闭式解 $L = \lfloor N/(\kappa+1)\rfloor + 1$（[@thm-open-circuit-min-depth]）、给定摆法的精确深度（[@thm-open-circuit-placement-depth]）、所有转折点数目的最优深度与唯一性判据（[@thm-open-circuit-unique-placement]）、两条文献深度公式的反例证伪（[@lemma-open-circuit-depth-refutation]）、对每个正整数 $n$，都存在 $2n$ 比特反射对称对角酉算子的显式困难见证，其在无辅助比特的固定门集 $\{\mathrm{CNOT}, R_z\}$ 下精确合成（允许全局因子）所需的指数级 $\mathrm{CNOT}$ 门计数下界为 $2^{2n-1} + 2n - 2$（[@prop-reflection-cnot-lower-bound]），以及偶圈图标准闭合遍历的精确步长（[@cor-even-cycle-length]）——与三大开放猜想（[@conj-complexity-equals-volume]、[@conj-er-equals-epr]、[@conj-p-neq-np]）共同立起了一座清晰的几何坐标：在各自的固定电路族与门集约束下，最少层数 $L$ 与困难见证的指数级双比特门数各有严格的适用边界；本书再从中读出局域观察者跨越空间纠缠割、对齐高维相位所付旋转代价的几何诠释。
 
 这自然引出了一个更深层的本体论与复杂性追问：如果[第十章](ch10-gram-geometry-and-order.md)揭示的格拉姆矩阵重构具有“两两比较、永远一致、顺序无关”的无时间几何刚性，那么为什么局域观察者依然必须承受并行深度 $L$ 的硬下界与 $\mathrm{P} \stackrel{?}{=} \mathrm{NP}$ 的正交视界？在跨越第六部“球外之球”（对角线逃逸、素数谱与 $\psi = \psi(\psi)$）之后，我们将在**第七部“立极”（第 25–28 章）**给出完整的展开：
 
