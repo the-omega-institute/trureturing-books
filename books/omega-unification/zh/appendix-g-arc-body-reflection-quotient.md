@@ -211,7 +211,7 @@ $$
 $$
 由加法公式，该随机向量的范数平方至多为 $4(n+1)^2/b_{B,n}^2$。平均 $N$ 个数据块将均方估计误差界除以 $N$。零假设下均值向量为零。对备择，取 $n=\lceil C'/\delta\rceil$ 且 $C'$ 足够大，上文的球面 Jackson 逼近给出一个 $L^2$ 范数至多为二的 $n$ 次多项式，其与缺陷的配对至少为 $\delta/2$。因此真实矩向量的范数至少为 $\delta/4$。当估计范数大于 $\delta/8$ 时拒绝。取 $N\ge C(n+1)^2/(\delta^2 b_{B,n}^2)$，由 Markov 不等式得到两个误差上限。当 $B\ge2n$ 时，乘子倒数界给出所述块数。
 
-### 用固定副本数检验实际有限 ζ 符号分配 {#ou-hopf-actual-zeta-block-cost}
+### 检验实际有限 ζ 符号分配 {#ou-hopf-actual-zeta-block-cost}
 
 取固定的正长度内带 $J\subset(0,1)$ 上的带符号预解式概率律。记其径向概率为 $\nu_X$，正侧与负侧的径向概率之差为 $\rho_X$，$L_X=\log(\sqrt X/(2\pi))$，极限条件反正弦律为 $\nu$。谱估计给出 $W_1(\nu_X,\nu)=O_J(X^{-1/2})$ 与
 $$
@@ -219,22 +219,23 @@ $$
 $$
 其中的实纵坐标模型使用了书中冻结的经典 RH 来源。 [有限谱律与带符号展开](appendix-g-paired-reciprocity-spectral-bands.md#ou-native-actual-zeta-reflection-calibration)
 
-将带符号半径嵌入 Bloch 球，取 $x_\pm(v)=(\sqrt{1-v},0,\pm\sqrt v)$。备择是该子午线上的实际带符号概率律，零假设把同一个 $\nu_X$ 等分到两个方向。每个独立数据块抽取一个不公开的方向，并供给至多 $B$ 个条件独立的纯量子比特副本。对每个固定的 $B\ge1$ 和总和小于一的固定正误差上限，$X\to\infty$ 时最优独立块数为 $(\log X)^2$ 量级。下界允许跨块的联合测量和自适应测量。
+将带符号半径嵌入 Bloch 球，取 $x_s(v)=(\sqrt{1-v},0,s\sqrt v)$，其中 $s\in\{-1,+1\}$。备择是该子午线上的实际带符号概率律，零假设把同一个 $\nu_X$ 等分到两个方向。每个独立数据块抽取一个不公开的方向，并供给至多 $B$ 个条件独立的纯量子比特副本。固定满足 $\alpha+\beta<1$ 的正误差上限 $\alpha,\beta$。最优独立块数上限满足
+$$
+c\min\{L_X^2,\sqrt{X/B}\}\ \le N_*(X,B)\ \le C L_X^2,
+$$
+对所有整数 $B\ge1$ 和充分大的 $X$ 成立，常数与 $B$ 无关。因此对每个固定的 $C_0>0$，$(\log X)^2$ 量级在 $1\le B\le C_0X/L_X^4$ 内一致成立。下界允许联合测量和自适应测量。
 
-记 $R_\pm(v)=\rho_{x_\pm(v)}$，并将每块补齐为 $B$ 个副本。零假设状态及备择与其之差为
-$$
-\tau_{0,X}=\tfrac12\int_J(R_+^{\otimes B}+R_-^{\otimes B})\,d\nu_X,\qquad
-\Delta_X=\tau_{1,X}-\tau_{0,X}=\tfrac12\int_J(R_+^{\otimes B}-R_-^{\otimes B})\,d\rho_X.
-$$
-对固定 $B$，矩阵元素是 $J$ 上的有界 Lipschitz 函数。故 $\tau_{0,X}$ 在算子范数下收敛到 $\tau_{0,\infty}$，且 $\|\Delta_X\|_2=O_{J,B}(L_X^{-1})$，其中 $\|\cdot\|_2$ 为 Hilbert–Schmidt 范数。这些状态的支撑包含在 $B$ 副本对称子空间内。极限零假设状态在该子空间上正定。正支纯态的两个实坐标为 $\sqrt{(1+\sqrt v)/2}$ 和 $\sqrt{(1-\sqrt v)/2}$，两者的比值扫过一个非退化区间。用任一非零对称向量与该状态的张量幂配对，再除以第一坐标的 $B$ 次幂，得到比值的一个次数至多为 $B$ 的非零多项式。其模平方在 $\nu$ 下的积分为正。因此当 $X$ 充分大时，$\tau_{0,X}$ 在对称子空间上具有正的一致谱下界。
+置 $a(v)=\operatorname{artanh}(\sqrt v)$，定义参考概率律 $dP_0(v,s)=\tfrac12\,d\nu(v)$ 与 $dP_{1,X}(v,s)=\tfrac12(1-sa(v)/L_X)\,d\nu(v)$。由于 $a$ 在 $J$ 上有界，$X$ 充分大时，两者均为概率律。相对熵 $D(P_{1,X}\|P_0)$ 至多为它们的卡方散度 $L_X^{-2}\int a^2\,d\nu$。由隐藏变量对 $(v,s)$ 制备 $B$ 副本状态是一个通道。由相对熵可加性、数据处理和 Pinsker 不等式，两个 $N$ 块参考状态的半迹距离至多为 $C\sqrt N/L_X$。
 
-在 $\tau_1,\tau_0$ 的本征基中，记本征值为 $p_i,q_j$，基向量重叠的模平方为 $w_{ij}$。相对熵就是 $\log(p_i/q_j)$ 关于权重 $p_iw_{ij}$ 的期望。共同子空间上的 $q_j$ 为正。由 Jensen 不等式和 $\operatorname{tr}\Delta=0$，
+对单位 Bloch 方向 $x,y$，纯态副本满足
 $$
-D(\tau_1\|\tau_0)\le \log\operatorname{tr}(\tau_1^2\tau_0^{-1})
-=\log\bigl(1+\operatorname{tr}(\Delta^2\tau_0^{-1})\bigr)
-\le\operatorname{tr}(\Delta^2\tau_0^{-1}).
+\left\|\rho_x^{\otimes B}-\rho_y^{\otimes B}\right\|_1
+=2\sqrt{1-\bigl((1+x\cdot y)/2\bigr)^B}
+\le \sqrt B\,|x-y|.
 $$
-因此每个补齐后的数据块的相对熵为 $O_{J,B}(L_X^{-2})$。至多使用 $N$ 块的自适应方案是 $N$ 个完整块上的通道。相对熵可加性、数据处理和 Pinsker 不等式给出固定误差上限下的 $N=\Omega_{J,B}(L_X^2)$。
+最后一步用 $1-t^B\le B(1-t)$，其中 $t=(1+x\cdot y)/2$。子午线映射在 $J$ 上是 Lipschitz 的。故将 $\rho_{x_s(v)}^{\otimes B}$ 与任一算子范数至多为一的自伴算子配对，所得函数的绝对值至多为一，Lipschitz 常数至多为 $C_J\sqrt B$。有限块状态中，两个副本状态之和的半数对 $\nu_X$ 积分。对备择，还要加上两状态之差的半数对 $\rho_X$ 的积分。参考状态将 $\nu_X$ 换成 $\nu$，将 $\rho_X$ 换成 $-a(v)\nu/L_X$。将径向和带符号估计用于这些算子配对，再用迹范数对偶性，得到每种块状态的迹范数误差至多为 $C_J\sqrt{B/X}$。
+
+逐块替换 $N$ 重张量积中的状态，并将误差相加，得到有限实验的半迹距离至多为 $C(\sqrt N/L_X+N\sqrt{B/X})$。至多使用 $N$ 块的自适应方案可视为 $N$ 个完整 $B$ 副本块上的通道，因为可丢弃未用副本。两个误差上限要求半迹距离至少为 $1-\alpha-\beta$。当 $c>0$ 充分小，$N<c\min\{L_X^2,\sqrt{X/B}\}$ 无法满足这一要求。
 
 每块一次 Pauli $Z$ 测量即可达到此量级。在零假设下其均值为零，实际备择下的均值为
 $$
