@@ -744,3 +744,89 @@ $$
 uniformly in $v\in[0,1]$. If $v_i^2|P(v_i)|\le1$, its zero observations are allowed, and its normalized distance tends to $((1-\delta)p_1/128)^{1/3}$.
 
 For a fixed design, choose the sign-saturating interpolation polynomial from the [leading-coefficient problem](#ou-native-optimal-paired-arc-magnitudes), with $p_1=C(V)$, and let $\delta\downarrow0$. This proves the matching fixed-design lower bound. For any deterministic adaptive strategy use $P=P_\star/M_2$, where $P_\star=v-a$ is the weighted minimizer. Then $v^2|P(v)|\le1$ simultaneously at every magnitude. With fixed slack $\delta$ and small enough $\eta$, the same physical list produces the all-zero transcript whatever the queries and stopping decisions. Its leading coefficient $p_1=1/M_2$ yields the universal lower constant. The fixed two-point alternating design attains it by the preceding upper bound.
+
+## Sharp reciprocity distance for any fixed even number of real widths {#ou-native-even-width-reciprocity-distance}
+
+Fix $k=2m\ge4$ and $0<\tau_0<1$. Use the paired arc model with sorted Cayley parameters $\tau_j\in[-\tau_0,\tau_0]$. Write
+
+$$
+d_{\rm rec}(\tau)=\tfrac12\max_i|\tau_i+\tau_{k+1-i}|
+$$
+
+for the bottleneck distance to sign-symmetric multisets. The formula follows by ordered matching on the real line and the attaining sequence $(\tau_i-\tau_{k+1-i})/2$. Let
+
+$$
+\mathcal B_k=
+\max\{d_{\rm rec}(t):t\in\mathbb R^k,
+e_1(t)=e_3(t)=\cdots=e_{k-3}(t)=0,\ |e_{k-1}(t)|=1\}.
+$$
+
+The maximum exists, is finite and is positive. For $m$ fixed distinct squared arc magnitudes $V=(v_1,\ldots,v_m)\subset(0,1]$, the all-zero transcript under noise radius $\eta$ has sharp first-order reciprocity radius
+
+$$
+\lim_{\eta\downarrow0}\eta^{-1/(k-1)}
+\sup_{\substack{|\tau_j|\le\tau_0\\|F_R(\sqrt{v_i})|\le\eta,\ i\le m}}
+d_{\rm rec}(\tau)
+=\mathcal B_k\left(\frac{C(V)}{2^k}\right)^{1/(k-1)}.
+$$
+
+Here $C(V)=\sum_i [v_i^m\prod_{j\ne i}|v_i-v_j|]^{-1}$. The best deterministic adaptive strategy using at most $m$ queries has the same leading constant as the fixed alternating design, namely
+
+$$
+\mathcal B_k(2^k M_m)^{-1/(k-1)},\qquad
+M_m=\min_{\substack{P\text{ monic}\\\deg P=m-1}}\max_{[0,1]}v^m|P(v)|.
+$$
+
+The radius is the supremum on the all-zero transcript, including when a strategy depends on $\eta$. For $k=4$, the [four-real-root calculation](#ou-native-four-width-reciprocity-distance) gives $\mathcal B_4=1/2$, so the fixed-design formula reduces to $(C(V)/128)^{1/3}$.
+
+### A two-far-root argument
+
+Write $P_\tau(z)=\prod_j(z-\tau_j)$. For $k$ even, the reflected multiset is the root multiset of $P_\tau(-z)$. Set $h=\eta^{1/(k-1)}$. Suppose $\tau$ belongs to a sequence in the fixed compact interval, all its odd elementary symmetric coefficients are $O(\eta)$, and $r=\max_j|\tau_j|$ satisfies $r/h\to\infty$. Passing to a subsequence, the sorted list $\tau/r$ converges to a list of maximal magnitude one. Each limiting odd coefficient vanishes: for odd $j\le k-1$,
+
+$$
+e_j(\tau/r)=O(h^{k-1}/r^j)=o(1).
+$$
+
+This follows from $h/r\to0$ and $h^{k-1-j}\le1$ for small $h$. The limit root polynomial is even, so its multiset is symmetric and at least one pair is nonzero. At any one distinct limiting root value there are at least two entries at other values. Indeed a nonzero value has multiplicity at most $k/2$, while a zero value has at most $k-2$.
+
+Fix $\epsilon>0$, group consecutive roots of $P_\tau$ at gaps at most $2\epsilon h$, and enclose each group by a rectangle with real limits $\epsilon h$ beyond its outermost roots and imaginary limits $\pm\epsilon h$. Boundaries stay at distance at least $\epsilon h$ from all original roots. Each rectangle, divided by $r$, approaches a single limiting root value. Thus at least two factors in $P_\tau$ have magnitude at least $c r$ along that rectangle's boundary, with $c>0$ fixed along the subsequence. It follows that
+
+$$
+|P_\tau(z)|\gtrsim_\epsilon h^{k-2}r^2,\qquad
+|P_\tau(z)-P_\tau(-z)|\lesssim\eta |z|\lesssim h^{k-1}r .
+$$
+
+The difference bound uses the compact parameter range and the small odd coefficients. The first bound eventually dominates the second since $r/h\to\infty$. Rouché's theorem puts equal numbers of original and reflected roots in each rectangle. Consequently $d_{\rm rec}(\tau)=O_k(\epsilon h)$. Since $\epsilon$ is arbitrary, $d_{\rm rec}(\tau)/h\to0$ on every such subsequence.
+
+The same argument on the constraint set defining $\mathcal B_k$ shows that $d_{\rm rec}(t)\to0$ along any sequence with $r=\max_i|t_i|\to\infty$. Normalize by $r$ as above. The normalized even limit again has the two-far-root property. Use fixed-size $\epsilon$ rectangles and the exact difference $|P_t(z)-P_t(-z)|=2|z|$. The same comparison is now $c_\epsilon r^2$ versus $O(r)$. For positivity, start with a monic even polynomial with distinct nonzero real roots in opposite pairs. Adding a small nonzero multiple of $z$ preserves distinct real roots. Rescale those roots to make $|e_{k-1}|=1$. The resulting non-even polynomial has positive reciprocity distance. Thus the continuous distance attains its positive maximum on a bounded part of the closed constraint set.
+
+### Fixed-design upper bound
+
+Since $D_R(v)=\prod_j(1-\tau_j^2v)\le1$, the $m$ fixed zero observations imply $v_i^m|A_R(v_i)|\le\eta/2^k$, where
+
+$$
+A_R(v)=e_1(\tau)+e_3(\tau)v+\cdots+e_{k-1}(\tau)v^{m-1}.
+$$
+
+The fixed inverse Vandermonde matrix gives all these odd coefficients as $O(\eta)$, and Lagrange interpolation gives $|e_{k-1}(\tau)|\le C(V)\eta/2^k$. For sequences whose normalized distance has positive lower bound, the two-far-root argument forces $r=O(h)$. Extract a subsequential limit of $\tau/h$. Its odd coefficients up to $k-3$ vanish, since dividing their bounds by $h^j$ gives $O(h^{k-1-j})$. Its leading odd coefficient has magnitude at most $C(V)/2^k$. If that coefficient vanishes, the limit multiset is symmetric. Otherwise scale to the defining constraint of $\mathcal B_k$. This gives the required upper constant on every subsequence and hence for the full supremum.
+
+### Real-root approximation and matching lower bounds
+
+A maximizing shape for $\mathcal B_k$ may have repeated roots. It can be approximated by distinct real-root shapes preserving all its odd coefficients. For a real-rooted polynomial $P$, $P+cP'$ with real $c\ne0$ is real-rooted and changes a multiplicity $s$ at an old root to $s-1$. Its other roots are simple: away from the old roots their equation is $P'/P=-1/c$, and the sum of reciprocal differences is strictly decreasing, with one crossing in each interior gap and one in a complementary exterior interval. Applying $1-\lambda^2\partial_z^2=(1-\lambda\partial_z)(1+\lambda\partial_z)$ repeatedly removes all multiplicities after at most $k$ factors of this form. This operator preserves parity and fixes the odd part $\pm z$. With $\lambda\downarrow0$ the resulting roots tend to the original roots, all remain real, and the odd coefficient constraints are unchanged.
+
+Choose fixed design polynomial $B(v)=\sum_{j=0}^{m-1} b_jv^j$ with $v_i^m|B(v_i)|\le1$, $b_{m-1}=C(V)>0$. It is the sign-saturating interpolation polynomial. Fix a slack $\delta\in(0,1)$. Reflect the approximating real-root shape if necessary and scale it so that its only nonzero odd coefficient is $e_{k-1}=(1-\delta)b_{m-1}/2^k$. Its distance can be made arbitrarily close to $\mathcal B_k[(1-\delta)b_{m-1}/2^k]^{1/(k-1)}$. Keep the even coefficients of its monic polynomial and change each odd elementary symmetric coefficient of order $2j+1<k-1$ to
+
+$$
+(1-\delta)b_j h^{k-2-2j}/2^k .
+$$
+
+These changes tend to zero. Since the reference roots are distinct and real, the perturbed polynomial retains distinct real roots, which converge to them. Multiplying the roots by $h$ gives actual parameters $\tau$ in the compact allowed interval with
+
+$$
+A_R(v)=\eta(1-\delta)B(v)/2^k,\qquad
+D_R(v)=1+O(h^2)
+$$
+
+uniformly in $v\in[0,1]$. The exact paired formula consequently makes all the assigned zero replies legal for small $\eta$. The distance divided by $h$ tends to the chosen shape's distance. Taking the shape approximation and $\delta$ sufficiently small proves the fixed-design lower bound.
+
+For an arbitrary deterministic adaptive strategy, replace $B$ by $P_\star/M_m$, the monic weighted minimizer divided by its weighted norm. This has leading coefficient $1/M_m$ and $v^m|B(v)|\le1$ for every $v\in[0,1]$. The same fixed physical list permits the all-zero transcript along all allowed queries, including repeats and early stopping. The lower bound is uniform over the strategies. The fixed alternating design has $C(V)=1/M_m$ and attains the constant by the fixed-design upper bound.
