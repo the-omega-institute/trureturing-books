@@ -170,3 +170,108 @@ $$
 $$
 
 上界取线性与四分之一次估计中较小的一项。下界在交替速率构造中取 $b,b-2\delta$ 及两者均值 $b-\delta$，其中 $\delta=b/(4n)$。由 $W$ 的对称二次差分，相位容量增益至少为 $v^2\delta^2/[2(\eta+4v\delta)^{3/2}]$。弦差 $2\sin(\delta/(2n))$ 是 $\delta^2$ 阶，相邻 $n$ 对应的误差容限之比有界，故下界覆盖任意充分小的容限。[统一锐阶与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302153812)
+
+## 由两条 S 弧钟锐利恢复带符号纤维速度 {#ou-s-arc-clock-label-inverse}
+
+固定单位 S 弧、已标记的行进方向、共同的带符号初始旋量、Berger 标定 $(b/a)^2=3$ 与 $av=1/3$，令 $x=s/\pi$。带符号纤维速度 $w=\langle dq/ds,qi\rangle$ 的绝对值至多为一，对 $x$ 的 Lipschitz 常数至多为一，且在两端为零。两条钟同步读出 $q$ 与其喉部映像 $\bar q i$ 的瞬时空间速度平方，并除以 $(av)^2$。钟对记录的偏差至多 $\varepsilon$ 时，保留标签的最坏一致误差，速度为 $\varepsilon^{1/3}$ 阶，累积相位为 $\varepsilon^{2/3}$ 阶。若每一站只报告排序后的两值，锐利阶数分别变为 $\varepsilon^{1/4}$ 和 $\varepsilon^{1/2}$。两类精确记录都唯一决定速度。下界的两种制备共享带符号端点，且端点纤维速度均为零。[钟公式与近接缝例子](appendix-g-s-arc-common-native-readout.md#s-arc-clock-rest-cap)
+
+令 $C=\sin^2(\pi x)/(1+\cos^2(\pi x))$、$B=1-C^2$、$H=(1+C)^2/4$，并令 $\sigma$ 在接缝前为 $1$、之后为 $-1$。读数为 $U=H+3w^2$ 和 $V=H+w^2+2(Cw+\sigma B/2)^2$。由 $C+B/2\le1$，两者都在 $[0,4]$，故换成固有时速率 $\sqrt{1-U/9}$ 与 $\sqrt{1-V/9}$ 只改变误差中的常数。对两个候选速度 $w_1,w_2$，令 $\delta=|w_1-w_2|$。保留标签时有
+$$
+(V_1-V_2)-\frac{1+2C^2}{3}(U_1-U_2)=2\sigma CB(w_1-w_2),
+$$
+故 $CB\delta\le\varepsilon$。记 $d(x)=\operatorname{dist}(x,\{0,1/2,1\})$。利用正弦的弦下界及 $B=1-C^2$，有 $C\ge 2d^2$、$B\ge4d^2$、$CB\ge d^2$。取 $r=\varepsilon^{1/3}$，在 $J_r=\{x:d(x)\ge r\}$ 上有 $\delta\le r$，再用 Lipschitz 界得到全程 $\delta\le3r$。在 $J_r$ 上积 $\varepsilon/d(x)^2$，在其余部分积 $3r$，得到 $\int_0^1\delta\,dx\le4\varepsilon/r+12r^2$。到任一站为止的实值累积相位差至多为 $\pi\int_0^1\delta\,dx$。
+
+站点排序允许两个标签原位配对或交叉配对。原位配对沿用上一界。令
+$$
+m=-\frac{\sigma CB}{2(2+C^2)},\qquad
+D^2=\frac{B(4-C^2)}{4(2+C^2)^2},\qquad
+h=(w_1+w_2)/2-m.
+$$
+读数和的偏差至多 $2\varepsilon$，因式分解在 $\delta>0$ 时给出 $|h|\le\varepsilon/(4\delta)$。交叉配对时，两个带标签的读数差之和的绝对值也至多 $2\varepsilon$，其精确表达式为
+$$
+(U_1-V_1)+(U_2-V_2)=4B\left[h^2+(2m-\sigma C)h+\delta^2/4-D^2\right].
+$$
+由 $|h|\le5/4$、$|2m-\sigma C|\le3/2$ 和 $D^2\ge B/12$，在 $0<\delta\le D$ 时，交叉配对须满足
+$$
+\frac{B}{16}\le \frac{3\varepsilon}{4\delta}+\frac{\varepsilon}{2B}.
+$$
+
+取 $\varepsilon=r^4/4$ 且 $r\le1/32$。在 $J_r$ 上 $B\ge4r^2$、$CB\ge r^2$、$D\ge r/\sqrt3$。若 $\delta=D$，原位配对需要 $\varepsilon\ge r^3/\sqrt3$，交叉配对则要求 $r^2/4\le3\sqrt3 r^3/16+r^2/32$。两式都矛盾。在 $r$ 与 $1-r$ 两站，$C\le\pi^2r^2<1/100$，从而 $D^2\ge B/12>4r^2$。端点静止给出 $\delta\le2r<D$。由连续性，$J_r$ 的两段上始终有 $\delta<D$。相同的两条不等式排除 $r\le\delta<D$，再用 Lipschitz 界得到全程 $\delta\le3r$。在 $J_r$ 上 $B^2\ge64\varepsilon$，故交叉配对还给出 $\delta\le14\varepsilon/B$。任一配对下，$J_r$ 上均有 $\delta\le14\varepsilon/d(x)^2$，从而得到 $\int_0^1\delta\,dx\le56\varepsilon/r+12r^2$，即 $\varepsilon^{1/2}$ 阶。
+
+为证锐利性，令 $t=x-1/2$，取 $w_\pm=m\chi\pm p$，其中 $\chi=\max(0,\min(1,2-|t|/\ell))$、$p=\operatorname{sgn}(t)\max(0,\min(|t|,\ell-|t|))/4$。接缝附近 $m=O(t^2)$ 且两边导数各为 $O(|t|)$，故充分小的 $\ell$ 使两条速度满足幅值和斜率限制。它们关于接缝为奇函数，积分均为零。速度的最大差为 $\ell/4$，接缝处的实值累积相位差为 $\pi\ell^2/8$。在 $p$ 非零处，两速度的中点恰为 $m$，读数和相同，带标签的偏差为 $12|mp|=O(\ell^3)$，交叉配对的偏差为 $2B|p^2-D^2|=O(\ell^4)$。其余位置两速度相同。这给出所述钟模型下四个指数的下界。冻结的 RH 输入提供几何使用的单位 Cayley 半径。
+
+### 有限站点上的同步采样
+
+设站点包括 $0,1$，在归一化弧长坐标中的最大间距为 $h_0$。带标签时速度与相位的误差界变为 $O(\varepsilon^{1/3}+h_0)$ 与 $O(\varepsilon^{2/3}+h_0)$。排序数据的对应误差界为 $O(\varepsilon^{1/4}+h_0)$ 与 $O(\varepsilon^{1/2}+h_0)$。即便钟读数完全精确，均匀网格上的间距项仍为锐利阶。
+
+排序时取 $r=\max((4\varepsilon)^{1/4},32h_0)\le1/32$。在 $J_r$ 的站点，用上述两条读数条件排除整个区间 $D/2\le\delta\le D$。此处 $\delta\ge r/(2\sqrt3)$，交叉配对不等式的右端至多为 $3\sqrt3 r^3/8+r^2/32$，小于 $r^2/4$。当 $r$ 充分小时，$r$ 后第一个站点和 $1-r$ 前最后一个站点都由端点静止条件给出 $\delta<D/2$。函数 $D$ 的 Lipschitz 常数至多为十。把它写成 $|\cos(\pi x)|/(1+\cos^2(\pi x))$ 与 $\sqrt{4-C^2}/(2+C^2)$ 的乘积。第一项在 $[0,1/2]$，Lipschitz 常数至多为 $\pi$。第二项在 $[0,1]$，对 $C$ 的导数绝对值至多为二，且 $|C'|\le2\pi$。跨相邻站点，$\delta-D/2$ 的增量至多为 $7h_0$，小于到达站点处禁区的宽度 $D/2\ge r/(2\sqrt3)$。因此从两端逐站递推，$J_r$ 的站点始终满足 $\delta<D/2$。
+
+这些站点的原位或交叉配对不等式同时给出 $\delta<r$ 和 $\delta\le14\varepsilon/d(x)^2$。对带标签的数据直接使用 $CB\delta\le\varepsilon$，取 $r=\max(\varepsilon^{1/3},32h_0)$。由 Lipschitz 插值，全程 $\delta=O(r)$，而 $J_{2r}$ 上有 $\delta=O(\varepsilon/d(x)^2+h_0)$，因为 $h_0$ 内的近邻站点距端点和接缝至少 $d(x)/2$。积分给出实值累积相位误差 $O(\varepsilon/r+r^2+h_0)$，即所述误差界。
+
+为证明间距项的下界，使用偶数个等长区间。每个区间内放置斜率依次为 $1,-1$、两端为零的帐篷函数。一条速度在前半段取正帐篷、后半段取负帐篷，另一条速度把符号全部反转。两者所有站点读数相同，带符号终点也相同。最大速度差为 $h_0$，接缝处的累积相位差为 $\pi h_0/4$。前述近接缝构造在同样的网格上给出独立的噪声项下界。
+
+### 直接读取带标签的累积固有时
+
+现在记录两条带标签的累积固有时曲线，并用坐标时长归一化。两曲线的导数为 $p_U=\sqrt{1-U/9}$ 与 $p_V=\sqrt{1-V/9}$。累积读数的一致偏差为 $\eta$ 时，带符号速度和累积纤维相位的锐利阶数分别是 $\eta^{1/4}$ 与 $\eta^{1/2}$。
+
+对两个候选令 $\nu=w_1-w_2$、$F=2\sigma CB\nu$。利用 $U_1-U_2=-9(p_{U,1}+p_{U,2})(p_{U,1}-p_{U,2})$ 与 $V$ 的对应公式，上述恒等式把 $F$ 写成两条固有时速率差各乘 Lipschitz 系数之和。由于速率至少为 $\sqrt5/3$ 且几何函数与纤维速度都满足 Lipschitz 界，系数有共同上界。在任一区间分部积分均得 $|\int F|=O(\eta)$。
+
+令 $M=\|\nu\|_\infty$。在取到 $M$ 的站点两侧取半径 $M/8$ 的区间，速度差同号且绝对值至少 $3M/4$。由端点静止，该区间距两端至少 $3M/8$。删掉半径 $M/32$ 的接缝邻域，尚有一段长度至少为 $M/16$ 的子区间，其上 $CB\ge M^2/1024$ 且 $\sigma$ 恒定。$F$ 的区间积分绝对值至少为 $3M^4/32768$，由此得到速度界。
+
+为恢复相位，从退化站点各去掉半径 $r$ 的邻域。在每侧余下的区间上，$1/(2\sigma CB)$ 的上确界和总变差为 $O(r^{-2})$。这是因为 $C$ 在每侧单调，且 $C(1-C^2)$ 作为 $C$ 的函数仅有一个内部临界点。再用分部积分，每段截去端点后的相位积分界为 $O(\eta/r^2)$。被剪除邻域贡献 $O(rM)$，取 $r=\eta^{1/4}$ 即得相位界。相同的中心帐篷在长度 $2\ell$ 的支撑上给出 $O(\ell^3)$ 的带标签钟速率差，故累积固有时差为 $O(\ell^4)$。其速度差恰为 $\ell/4$，接缝处相位差恰为 $\pi\ell^2/8$，且共享带符号终点，因而得到两个下界。
+
+### 传递到带符号的零点频率和
+
+设一个相干端口在接缝处产生标量相位 $n\phi_\gamma$。这里 $n\ne0$ 为固定整数，而 $\phi_\gamma=\pi\int_0^{1/2}w_\gamma(x)\,dx$ 是每个零点纵坐标标记的右纤维累积相位。模型允许在各标记独立选取合法控制，已知水平相位可以纳入登记标定。固定 $D>0$，考察
+$$
+L_T=\frac1T\sum_{0<\gamma\le T}e^{-i\gamma D+i n\phi_\gamma}.
+$$
+在上述均匀网格上，对同一个有误差的时钟记录，所有相容历史给出的 $L_T$ 的最坏歧义阶为 $(N(T)/T)(\varepsilon^\alpha+h_0)$，带标签时 $\alpha=2/3$，排序时 $\alpha=1/2$。上界由相位误差和 $|e^{iu}-e^{iv}|\le|u-v|$ 得到。
+
+下界取前述任一对接缝相位为 $\phi_0\pm A$ 的历史。其时钟记录中点在给定误差内是共同读数。逐标记依 $\sin(\gamma D-n\phi_0)$ 的符号安排两种历史的先后，所得实部差的绝对值为 $2|\sin(nA)|T^{-1}\sum_{0<\gamma\le T}|\sin(\gamma D-n\phi_0)|$。把 RH 作为输入，固定底数的 Landau 估计对每个非零整数 $j$ 给出 $\sum_{0<\gamma\le T}e^{ij\gamma D}=O_{j,D}(T)$。由 Weyl 判别与 $N(T)/T\sim\log T/(2\pi)$，绝对正弦的均值为 $2/\pi+o(1)$，对相位平移一致。可先以三角多项式一致逼近绝对正弦，再平移该多项式。近接缝例给出 $\varepsilon^\alpha$ 阶的 $A$，离散例给出 $h_0$ 阶的 $A$。因此在此模型中，歧义一致趋于零的充要条件为 $\varepsilon^\alpha+h_0=o(1/\log T)$。相位耦合 $n\phi_\gamma$ 是几何钟方程之外的相干端口假设。
+
+[钟恒等式与网格精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/09b61b9d8d96d20a8357ac3a90c4c57689784375/experiments/ch39-omega-research/replay/s-arc-clock-label-inverse-replay.py)
+
+### 非零标量电荷所需的方向寄存器
+
+已通过守卫的程序 $(231,715,2)$ 在四模载体上实现 $D=Z\otimes Z$，并固定带符号登记旋量。右纤维旋转 $R(t)$ 为 $q\mapsto qe^{it}$。由于 $D$ 共轭四元数轴 $i$ 为 $-i$，有 $DR(t)D^\dagger=R(-t)$。设端口保持复合关系，同一个带符号算子总实现为同一算子，并且纤维旋转相对原生载体只附加标量 $e^{int}$。$D$ 的标量与其实际伴随相消。此时 $R(-t)$ 的两种处方是 $e^{int}R(-t)$ 与 $e^{-int}R(-t)$，算子范数距离为 $2|\sin(nt)|$。若要求在一个角度区间相等，必有 $n=0$。
+
+允许因子化的方向寄存器时，令 $C(t)$ 为圆的作用，$J$ 为随 $D$ 施加的对合。协变关系要求 $JC(t)J^\dagger=C(-t)$。若初态的电荷为 $n$，$J$ 将它送到电荷 $-n$。非零 $n$ 时两态正交，因此单次 $D$ 无法返回初始方向态。两个扇区足以实现标记的圆及反转。取 $C(t)=\operatorname{diag}(e^{int},e^{-int})$，由 $J$ 交换两扇区。完整共轭路线中的两次 $D$ 返回方向态，平方残差也返回方向态。若实际端口具备连续纤维驱动和相干方向寄存器，该构造给出一致的相干电荷约定。
+
+[守卫与电荷关系复算](https://github.com/the-omega-institute/trureturing-experiments/blob/c356053a65e6d0c35743ed2dcbb83855d5cf2116/experiments/ch39-omega-research/replay/native-hopf-oriented-charge-replay.py)
+
+### 扩展双侧群的最小电荷维数
+
+以完整右纤维圆 $R(t)$ 扩展带符号原生代数。地址 $231$ 的左因子为 $(1-i+j-k)/2$、右因子为 $(1+i+j-k)/2$。右因子将 $i$ 共轭为 $-k$，两个垂直轴的圆生成整个 $SU(2)_R$。消去右因子后余下左半单位与 $k$。该左半单位把 $k$ 共轭为 $i$，再把 $i$ 共轭为 $-j$，从而生成四元数群 $Q_8$ 及 24 元 Hurwitz 群 $H$ 的三个循环陪集。扩展的带符号算子群为 $(H\times SU(2)_R)/\{(1,1),(-1,-1)\}$。
+
+在因子化的辅助表示上，电荷 $n$ 需要一个与 $n$ 同奇偶且最高权 $d\ge|n|$ 的右不可约表示，其维数为 $d+1$。左 $H$ 与右群对易，因此作用在重数空间上。左右中心符号同时反转在商群中是恒等作用，故左侧 $-1$ 须作用为 $(-1)^d$。奇数 $d$ 时，由 $[i,j]=-1$，左侧标量表示无法满足此条件。因此最小辅助维数在偶数 $n$ 时为 $|n|+1$，在奇数 $n$ 时为 $2(|n|+1)$。取次数 $|n|$ 的右对称幂，偶数情形配左平凡作用，奇数情形配 $H$ 的二维基本作用，即可达到界。右极端权实现所需电荷，对角中心符号作用为恒等。
+
+扩展中的连续右纤维驱动是物理输入。通过守卫的整数门字给出有限群因子及中心相容条件。
+
+[Hurwitz 生成元复算](https://github.com/the-omega-institute/trureturing-experiments/blob/acc779e49d182ec41296ea812d2b772f62cdafcc/experiments/ch39-omega-research/replay/native-hopf-full-charge-dimension-replay.py)
+
+## 有限站点累计钟的锐利误差界 {#ou-s-arc-sampled-cumulative-clock-inverse}
+
+沿用[钟反演](#ou-s-arc-clock-label-inverse)的带符号纤维速度及 S 弧与喉部两条带标签的钟。采样站包含两端，归一化弧长的最大站距为 $h$。各站记录两只钟的累计固有时，并按坐标时长归一化。若两条允许的历史在站点读数的差至多为 $\eta$，则全程的速度差与实值累积相位差分别满足
+$$
+O(\eta^{1/4}+h),\qquad O(\eta^{1/2}+h^2\log(1/h)).
+$$
+偶数等距网格上，两阶都可达到，下界例也共享带符号终点。
+
+令 $p_U=\sqrt{1-U/9}$、$p_V=\sqrt{1-V/9}$，对 $j=U,V$ 令 $W_j=p_{j,1}+p_{j,2}$、$\Delta p_j=p_{j,1}-p_{j,2}$。速度差 $\nu=w_1-w_2$ 满足
+$$
+b\nu=K\Delta p_U-\Delta p_V,\qquad b=\frac{2\sigma CB}{9W_V},\qquad K=\frac{(1+2C^2)W_U}{3W_V}.
+$$
+记 $d$ 为到两端或接缝的最短距离。在任一半弧上，$|b|\asymp d^2$、$|b'|+|K'|=O(d)$，且 $|\Delta p_U|+|\Delta p_V|=O(|\nu|)$。两端附近由端点静止得 $w_j=O(d)$，故两种空间速度平方的导数均为 $O(d)$。接缝附近有 $V-U=B(-2w^2+2\sigma Cw+B/2)$，其中 $B=O(d^2)$。除以非零的速率之和后，$W_U-W_V$ 也等于 $B$ 乘以每半弧上有界的 Lipschitz 函数。这些关系给出导数界。
+
+在距退化站点至少 $2h$ 的连续整格上，用各格左节点的 $K$ 代替其格内值。对累计读数差作离散 Abel 求和得到 $O(\eta)$ 项，余项给出
+$$
+\left|\int b\nu\right|\le C\eta+Ch\int d|\nu|.
+$$
+若 $\nu$ 同号且 $d$ 大于适当的 $h$ 倍数，最后一项可吸收进左侧。若全程峰值 $M=\|\nu\|_\infty$ 大于适当的 $h$ 倍数，则在它的同号邻域可选出长度与 $M$ 同阶的整格区间，距退化站点至少为 $M$ 的固定倍数。由此得 $M^4=O(\eta)$。在 $d\ge r=K_0(\eta^{1/4}+h)$ 的点，若 $K_0$ 充分大，局部高度 $m$ 同样给出长度与 $\min(m,d)$ 同阶的整格区间。于是或者 $m=O(h)$，或者 $d^2m\min(m,d)=O(\eta)$。在该剪除尺度下，后者排除 $m\ge d$，故 $|\nu|=O(h+\sqrt\eta/d)$。
+
+再对完整的保留网格用权重 $A=1/b$ 和 $AK$ 作 Abel 求和。由 $|A'|=O(d^{-3})$，两权重的上确界和总变差为 $O(r^{-2})$，读数项因而为 $O(\eta/r^2)$。由 $|A'b|+|AK'|=O(d^{-1})$，逐格冻结系数的余项为 $O(h\int |\nu|/d)$。代入局部速度界得到 $O(h^2\log(1/r)+h\sqrt\eta/r)$，而剪除区间和边界残格的贡献为 $O(rM)$。合并即得相位界。
+
+精确采样的下界取接缝前距离在 $K_1h$ 与小常数 $d_0$ 之间的网格。每格前半放斜率绝对值为 $1/4$ 的正三角瓣 $p$，后半放平移后的负瓣 $-\lambda p$。比较速度 $w$ 与 $-w$，两条 $U$ 钟速率完全相同，$V$ 钟速率差为 $-4CBw/[9(p_V(w)+p_V(-w))]$。权重 $CB/[2p_V(0)]=(3\pi^2/\sqrt2)d^2+O(d^4)$，对 $d$ 的导数为 $d$ 阶。对称分母在 $|w|=O(h)$ 时造成的权重变化为 $O(d^2h^2)$。取 $\lambda=1$，前瓣的加权量至少多 $c h^3d$。取 $\lambda=2$，因配对权重的相对差为 $O(h/d)$，后瓣的加权量较大。加权量对 $\lambda$ 的 Lipschitz 常数为 $O(d^2h^2)$，故存在抵消值并满足 $\lambda-1\ge c h/d$。每格仍留下同号且绝对值至少为 $c h^3/d$ 的无权积分。关于接缝作奇反射，利用 $V(1-x,-w)=V(x,w)$ 保证所有站点的累计钟精确相同，两条速度的总积分为零也保证同一个带符号终点。速度差为 $h$ 阶，接缝相位差的下界由逐格相加得到 $c h^2\log(1/h)$。连续累计钟的例子在同一网格上给出独立的噪声项下界。
+
+[钟速对称与网格权重复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d12db360857de642a973b05eca7222d25d466d48/experiments/ch39-omega-research/replay/s-arc-sampled-cumulative-clock-inverse-replay.py)

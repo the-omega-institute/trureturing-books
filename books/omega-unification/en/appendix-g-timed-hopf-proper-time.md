@@ -170,3 +170,108 @@ $$
 $$
 
 The two preceding upper bounds give the smaller of the linear and quarter-power estimates. For the lower bound in the alternating-speed construction use $b,b-2\delta$ and their mean $b-\delta$, with $\delta=b/(4n)$. The capacity gain is at least $v^2\delta^2/[2(\eta+4v\delta)^{3/2}]$ by the symmetric second difference of $W$. The chord difference is $2\sin(\delta/(2n))$, of order $\delta^2$. Consecutive choices of $n$ change the tolerance by a bounded ratio, so the lower bound applies to every sufficiently small tolerance. [Uniform sharp order and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302153812)
+
+## Sharp recovery of the signed fiber rate from two S-arc clocks {#ou-s-arc-clock-label-inverse}
+
+Use the unit S-arc, the marked travel direction, a common signed initial spinor, the Berger calibration $(b/a)^2=3$ and $av=1/3$, and the normalized arclength $x=s/\pi$. Let the signed fiber rate $w=\langle dq/ds,qi\rangle$ have magnitude at most one, Lipschitz constant at most one in $x$, and zero endpoint rates. The clock pair reports synchronized squared spatial speeds of $q$ and its throat image $\bar q i$, divided by $(av)^2$. With the labels retained, the sharp worst-case errors from clock-pair discrepancy $\varepsilon$ are of order $\varepsilon^{1/3}$ for the rate and $\varepsilon^{2/3}$ for the accumulated phase, both in uniform norm. If each station reports the two speeds sorted by magnitude, the sharp orders become $\varepsilon^{1/4}$ and $\varepsilon^{1/2}$. Both cases determine the rate exactly from exact data. The lower examples share both signed endpoints and have zero endpoint fiber rates. [Clock formulas and earlier seam examples](appendix-g-s-arc-common-native-readout.md#s-arc-clock-rest-cap)
+
+Write $C=\sin^2(\pi x)/(1+\cos^2(\pi x))$, $B=1-C^2$, $H=(1+C)^2/4$, and let $\sigma$ be $1$ before the seam and $-1$ after it. The two labeled reports at rate $w$ are $U=H+3w^2$ and $V=H+w^2+2(Cw+\sigma B/2)^2$. Both lie in $[0,4]$ because $C+B/2\le1$. The proper-time rates $\sqrt{1-U/9}$ and $\sqrt{1-V/9}$ therefore give equivalent discrepancies up to fixed multiplicative constants. Compare two candidate rates $w_1,w_2$ and put $\delta=|w_1-w_2|$. The labeled discrepancies satisfy
+$$
+(V_1-V_2)-\frac{1+2C^2}{3}(U_1-U_2)=2\sigma CB(w_1-w_2).
+$$
+Thus $CB\delta\le\varepsilon$. For $d(x)=\operatorname{dist}(x,\{0,1/2,1\})$ one has $C\ge 2d^2$, $B\ge 4d^2$ and $CB\ge d^2$, by the chord bound for sine and $B=1-C^2$. On the set $J_r=\{x:d(x)\ge r\}$, taking $r=\varepsilon^{1/3}$ gives $\delta\le r$. The Lipschitz bound on the difference extends this to $\delta\le3r$ everywhere. Integrating $\varepsilon/d(x)^2$ on $J_r$ and $3r$ on its complement gives $\int_0^1\delta\,dx\le4\varepsilon/r+12r^2$. The unwrapped phase difference up to any station is bounded by $\pi\int_0^1\delta\,dx$.
+
+For sorted reports, at each station either the labels match to tolerance $\varepsilon$ or the two reports exchange to that tolerance. The direct match gives the preceding bound. Put
+$$
+m=-\frac{\sigma CB}{2(2+C^2)},\qquad
+D^2=\frac{B(4-C^2)}{4(2+C^2)^2},\qquad
+h=(w_1+w_2)/2-m .
+$$
+The sum discrepancy is at most $2\varepsilon$. Its factorization gives $|h|\le\varepsilon/(4\delta)$ when $\delta>0$. Under an exchanged match the sum of the labeled gaps has magnitude at most $2\varepsilon$, and its exact expression is
+$$
+(U_1-V_1)+(U_2-V_2)=4B\left[h^2+(2m-\sigma C)h+\delta^2/4-D^2\right].
+$$
+Here $|h|\le5/4$, $|2m-\sigma C|\le3/2$ and $D^2\ge B/12$. If $0<\delta\le D$, the exchanged match therefore requires
+$$
+\frac{B}{16}\le \frac{3\varepsilon}{4\delta}+\frac{\varepsilon}{2B}.
+$$
+
+Take $\varepsilon=r^4/4$ for $r\le1/32$. On $J_r$ one has $B\ge4r^2$, $CB\ge r^2$ and $D\ge r/\sqrt3$. The preceding necessary conditions rule out $\delta=D$ at every such station. Indeed the direct match would require $\varepsilon\ge r^3/\sqrt3$, and the exchanged inequality would bound $r^2/4$ by $3\sqrt3 r^3/16+r^2/32$. At $r$ and $1-r$, one has $C\le\pi^2r^2<1/100$ and hence $D^2\ge B/12>4r^2$. Endpoint rest then gives $\delta\le2r<D$. Continuity then gives $\delta<D$ on both components of $J_r$. The same two inequalities rule out $r\le\delta<D$ there. This gives $\delta\le3r$ globally by the Lipschitz estimate. For integration, $B^2\ge64\varepsilon$ on $J_r$, so the exchanged inequality also gives $\delta\le14\varepsilon/B$. In either matching, $\delta\le14\varepsilon/d(x)^2$ on $J_r$. Consequently $\int_0^1\delta\,dx\le56\varepsilon/r+12r^2$, of order $\varepsilon^{1/2}$.
+
+For sharpness let $t=x-1/2$ and use $w_\pm=m\chi\pm p$, where $\chi=\max(0,\min(1,2-|t|/\ell))$ and $p=\operatorname{sgn}(t)\max(0,\min(|t|,\ell-|t|))/4$. Near the seam $m=O(t^2)$ and its derivative is $O(|t|)$ on each side, so these profiles meet both the magnitude and slew bounds for small $\ell$. They are odd about the seam and integrate to zero. The rate separation is $\ell/4$ and the unwrapped phase separation at the seam is $\pi\ell^2/8$. Wherever $p$ is nonzero, the midpoint is $m$ exactly. There the report sums coincide, the labeled discrepancy is $12|mp|=O(\ell^3)$ and the exchanged discrepancy is $2B|p^2-D^2|=O(\ell^4)$. Elsewhere the two rates agree. These lower examples give all four sharp exponents within the stated clock model. Frozen RH enters through the unit Cayley radius used for this geometry.
+
+### Synchronized sampling at finitely many stations
+
+Suppose the stations include $0,1$ and have maximum arclength spacing $h_0$ in the normalized coordinate. The labeled bounds become $O(\varepsilon^{1/3}+h_0)$ for the rate and $O(\varepsilon^{2/3}+h_0)$ for phase. The sorted bounds become $O(\varepsilon^{1/4}+h_0)$ and $O(\varepsilon^{1/2}+h_0)$. The mesh terms are sharp on uniform meshes even with exact readings.
+
+For the sorted case choose $r=\max((4\varepsilon)^{1/4},32h_0)\le1/32$. At a station in $J_r$, the same two observed discrepancies exclude the entire interval $D/2\le\delta\le D$. This uses $\delta\ge r/(2\sqrt3)$, so the right hand side of the exchanged inequality is at most $3\sqrt3 r^3/8+r^2/32$, below $r^2/4$. The first station after $r$ and the last before $1-r$ satisfy $\delta<D/2$ by endpoint rest for small $r$. The function $D$ is $10$-Lipschitz. To see this, factor it as $|\cos(\pi x)|/(1+\cos^2(\pi x))$ times $\sqrt{4-C^2}/(2+C^2)$. The first factor lies in $[0,1/2]$ and has Lipschitz constant $\pi$. The second lies in $[0,1]$, its derivative in $C$ is bounded by two, and $|C'|\le2\pi$. Across consecutive stations the increase of $\delta-D/2$ is at most $7h_0$. This is smaller than the width $D/2\ge r/(2\sqrt3)$ of the forbidden interval at the destination station. Induction from the two ends therefore keeps the station differences below $D/2$ throughout $J_r$.
+
+At these stations the direct or exchanged inequality gives both $\delta<r$ and $\delta\le14\varepsilon/d(x)^2$. For labeled data the same argument starts directly with $CB\delta\le\varepsilon$ and $r=\max(\varepsilon^{1/3},32h_0)$. Lipschitz interpolation then gives $\delta=O(r)$ globally and $\delta=O(\varepsilon/d(x)^2+h_0)$ on $J_{2r}$, since a station within $h_0$ has distance at least $d(x)/2$ from the ends and seam. Integration gives $O(\varepsilon/r+r^2+h_0)$ for the unwrapped phase difference and yields the stated bounds.
+
+For the mesh lower bound use a uniform mesh with an even number of intervals. On each interval place a tent of slopes $1,-1$, starting and ending at zero. Use positive tents on the first half and negative tents on the second for one rate, and reverse all signs for the other. The rates share every sampled reading and have equal signed endpoints. Their maximum separation is $h_0$, and their integrated phase difference at the seam is $\pi h_0/4$. The preceding near-seam examples give the separate noise terms on the same meshes.
+
+### Using accumulated labeled proper times
+
+Suppose the data are the two accumulated proper-time curves with labels, after normalizing each by the coordinate duration. Their derivatives are $p_U=\sqrt{1-U/9}$ and $p_V=\sqrt{1-V/9}$. A uniform discrepancy $\eta$ between accumulated reports gives sharp inverse orders $\eta^{1/4}$ for the signed rate and $\eta^{1/2}$ for the accumulated fiber phase.
+
+For two candidates let $\nu=w_1-w_2$ and $F=2\sigma CB\nu$. The identity above expresses $F$ as a sum of Lipschitz multiples of the two lapse differences, using $U_1-U_2=-9(p_{U,1}+p_{U,2})(p_{U,1}-p_{U,2})$ and the corresponding equation for $V$. All multipliers have uniform Lipschitz bounds because the lapses are at least $\sqrt5/3$ and the geometry and rates are Lipschitz. Integration by parts on any interval gives $|\int F|=O(\eta)$.
+
+Let $M=\|\nu\|_\infty$. Around a station attaining $M$, take an interval of radius $M/8$. On it the difference has constant sign and magnitude at least $3M/4$. Endpoint rest puts it at distance at least $3M/8$ from the ends. Removing the seam interval of radius $M/32$ leaves a subinterval of length at least $M/16$. On that subinterval $CB\ge M^2/1024$ and $\sigma$ is constant. Its integral of $F$ has magnitude at least $3M^4/32768$, giving the rate bound.
+
+For phase, trim radius $r$ from each degenerate station. On either trimmed side, $1/(2\sigma CB)$ has supremum and total variation $O(r^{-2})$. The variation bound follows since $C$ is monotone there and $C(1-C^2)$ has a single interior critical point. Integrating this weight against $F$ bounds each trimmed partial integral by $O(\eta/r^2)$. The excluded intervals contribute $O(rM)$. Take $r=\eta^{1/4}$. For sharpness, the same centered seam tents have labeled lapse discrepancy $O(\ell^3)$ on support of length $2\ell$, so their accumulated proper-time curves differ by $O(\ell^4)$. Their exact rate gap $\ell/4$ and seam phase gap $\pi\ell^2/8$ give the lower orders with the same signed terminal lift.
+
+### Transfer to a signed zero-frequency sum
+
+Assume a coherent port whose scalar phase at the seam is exactly $n\phi_\gamma$, where $n\ne0$ is a fixed integer and $\phi_\gamma=\pi\int_0^{1/2}w_\gamma(x)\,dx$ is the accumulated right-fiber phase at each zero ordinate. The model permits an independent admissible control at each mark. A known horizontal phase may be included in the registered calibration. For a fixed $D>0$, use
+$$
+L_T=\frac1T\sum_{0<\gamma\le T}e^{-i\gamma D+i n\phi_\gamma}.
+$$
+Among histories compatible with one noisy clock record, the sharp worst-case ambiguity of $L_T$ has order $(N(T)/T)(\varepsilon^\alpha+h_0)$ on the uniform meshes above, with $\alpha=2/3$ for labeled and $1/2$ for sorted data. The phase bound and $|e^{iu}-e^{iv}|\le|u-v|$ give the upper bound.
+
+For the lower bound, take either of the two phase examples with seam phases $\phi_0\pm A$. The midpoint of their clock records is a common observation at the stated tolerance. Assign the two alternatives to the two competing histories at each mark in the order of the sign of $\sin(\gamma D-n\phi_0)$. The resulting real-part difference has magnitude $2|\sin(nA)|T^{-1}\sum_{0<\gamma\le T}|\sin(\gamma D-n\phi_0)|$. For every nonzero integer $j$, the fixed-base Landau estimate under the supplied RH input gives $\sum_{0<\gamma\le T}e^{ij\gamma D}=O_{j,D}(T)$. Weyl's criterion and $N(T)/T\sim\log T/(2\pi)$ give mean absolute sine $2/\pi+o(1)$ uniformly in the phase shift. Uniformity follows by a finite uniform approximation of absolute sine by a trigonometric polynomial and translating that polynomial. The near-seam pair gives $A$ of order $\varepsilon^\alpha$ and the mesh pair gives $A$ of order $h_0$. Thus the ambiguity tends uniformly to zero precisely when $\varepsilon^\alpha+h_0=o(1/\log T)$ in this model. The phase coupling $n\phi_\gamma$ is a coherent port assumption in addition to the geometric clock equations.
+
+[Exact clock identity and mesh replay](https://github.com/the-omega-institute/trureturing-experiments/blob/09b61b9d8d96d20a8357ac3a90c4c57689784375/experiments/ch39-omega-research/replay/s-arc-clock-label-inverse-replay.py)
+
+### The orientation required for a nonzero scalar charge
+
+The guarded program $(231,715,2)$ implements $D=Z\otimes Z$ on the four-mode carrier. It fixes the registered lift. The right-fiber rotation $R(t)$ acts by $q\mapsto qe^{it}$ and satisfies $DR(t)D^\dagger=R(-t)$ because $D$ conjugates the quaternion axis $i$ to $-i$. Suppose the same signed operator must give the same implemented operator under composition and the fiber lift differs from the native carrier only by the scalar $e^{int}$. A scalar on $D$ cancels with its actual adjoint. The two prescriptions for $R(-t)$ are then $e^{int}R(-t)$ and $e^{-int}R(-t)$, separated in operator norm by $2|\sin(nt)|$. Equality over an interval forces $n=0$.
+
+In a factored orientation register, let $C(t)$ be the circle action and $J$ the involution carried by $D$. Covariance requires $JC(t)J^\dagger=C(-t)$. If the initial orientation has charge $n$, its image under $J$ has charge $-n$. For nonzero $n$ these two states are orthogonal. A single use of $D$ therefore cannot return the initial orientation state. Two sectors suffice for the marked circle and its reversal. Take $C(t)=\operatorname{diag}(e^{int},e^{-int})$ and let $J$ exchange the sectors. The two appearances of $D$ in the full conjugation route return the orientation, as does a squared residual. The factorized construction supplies a coherent charge convention once the continuous fiber drive and orientation register are available on the actual port.
+
+[Guarded charge replay](https://github.com/the-omega-institute/trureturing-experiments/blob/c356053a65e6d0c35743ed2dcbb83855d5cf2116/experiments/ch39-omega-research/replay/native-hopf-oriented-charge-replay.py)
+
+### Minimum charge dimension for the extended bilateral group
+
+Enlarge the signed native algebra by the entire right circle $R(t)$. Address $231$ has left factor $(1-i+j-k)/2$ and right factor $(1+i+j-k)/2$. The right factor conjugates $i$ to $-k$, so two perpendicular circles generate all of $SU(2)_R$. Removing the right factors leaves the left half-unit and $k$. Its conjugations send $k$ to $i$ and then $i$ to $-j$, so they generate the quaternion group $Q_8$ and its three cyclic cosets in the 24-unit Hurwitz group $H$. The signed operator group of the extension is $(H\times SU(2)_R)/\{(1,1),(-1,-1)\}$.
+
+On a factored ancillary representation, a right circle charge $n$ needs an irreducible right highest weight $d\ge|n|$ of the same parity as $n$. Its dimension is $d+1$. The commuting left $H$ acts on its multiplicity space. The simultaneous central signs represent identity in the quotient, so the left central $-1$ must act as $(-1)^d$. When $d$ is odd, a scalar left action is impossible since the commutator $[i,j]$ equals $-1$. This gives minimum ancillary dimension $|n|+1$ for even $n$ and $2(|n|+1)$ for odd $n$. Take the right symmetric power of degree $|n|$, with the trivial left action for even $n$ or the fundamental two-dimensional action of $H$ for odd $n$. The extremal right weight realizes the charge and the diagonal central sign acts trivially.
+
+The continuous right drives in this extension are physical inputs. The guarded integer words supply the finite group factors and the center compatibility.
+
+[Hurwitz generator replay](https://github.com/the-omega-institute/trureturing-experiments/blob/acc779e49d182ec41296ea812d2b772f62cdafcc/experiments/ch39-omega-research/replay/native-hopf-full-charge-dimension-replay.py)
+
+## Sharp bounds for sampled labeled cumulative clocks {#ou-s-arc-sampled-cumulative-clock-inverse}
+
+Use the signed fiber rate and the two labeled S-arc and throat clocks of the [clock inverse](#ou-s-arc-clock-label-inverse). The stations include both ends, and their maximum spacing in normalized arclength is $h$. At each station record the two cumulative proper times divided by the coordinate duration. For two admissible histories whose records differ by at most $\eta$ at the stations, the uniform rate and unwrapped phase differences are at most
+$$
+O(\eta^{1/4}+h),\qquad O(\eta^{1/2}+h^2\log(1/h)),
+$$
+respectively. These orders are sharp on even uniform meshes, including with common signed endpoints.
+
+Let $p_U=\sqrt{1-U/9}$ and $p_V=\sqrt{1-V/9}$ be the lapse functions. Put $W_j=p_{j,1}+p_{j,2}$ and $\Delta p_j=p_{j,1}-p_{j,2}$ for $j=U,V$. The rate difference $\nu=w_1-w_2$ satisfies
+$$
+b\nu=K\Delta p_U-\Delta p_V,\qquad b=\frac{2\sigma CB}{9W_V},\qquad K=\frac{(1+2C^2)W_U}{3W_V}.
+$$
+On each half let $d$ be the distance to the ends or the seam. Then $|b|\asymp d^2$, $|b'|+|K'|=O(d)$ and $|\Delta p_U|+|\Delta p_V|=O(|\nu|)$. Near the ends, the endpoint rest condition gives $w_j=O(d)$, so both squared-speed derivatives are $O(d)$. Near the seam, $V-U=B(-2w^2+2\sigma Cw+B/2)$ and $B=O(d^2)$. Dividing by the sum of two positive lapses shows that $W_U-W_V$ is $B$ times a bounded Lipschitz function on each half. These facts give the derivative bounds.
+
+On a block of complete mesh cells at distance at least $2h$ from the degenerate stations, approximate $K$ by its left-node values. Discrete Abel summation bounds its sum against cumulative-clock differences by $O(\eta)$. The cell remainders give
+$$
+\left|\int b\nu\right|\le C\eta+Ch\int d|\nu|.
+$$
+If $\nu$ has one sign and $d$ exceeds a sufficiently large multiple of $h$, the last term absorbs into the left. A peak of height $M=\|\nu\|_\infty$ has a same-sign neighborhood of length comparable to $M$, at distance comparable to or greater than $M$ from the degenerate stations after trimming. If $M$ exceeds a sufficiently large multiple of $h$, complete cells there give $M^4=O(\eta)$. At a station of distance $d\ge r=K_0(\eta^{1/4}+h)$ with $K_0$ sufficiently large, a local peak of height $m$ similarly supplies a block of length comparable to $\min(m,d)$. Either $m=O(h)$ or $d^2m\min(m,d)=O(\eta)$. The latter condition excludes $m\ge d$ at this trim and gives $|\nu|=O(h+\sqrt\eta/d)$.
+
+On complete trimmed cells apply a second Abel sum with the weights $A=1/b$ and $AK$. Both weights have supremum and total variation $O(r^{-2})$, since $|A'|=O(d^{-3})$. The per-cell remainders from freezing the weights are bounded by $O(h\int |\nu|/d)$, using $|A' b|+|AK'|=O(d^{-1})$. Integration of the local rate bound gives $O(h^2\log(1/r)+h\sqrt\eta/r)$. Abbreviated end cells and removed intervals cost $O(rM)$. Adding the $O(\eta/r^2)$ Abel term proves the phase bound.
+
+For the exact mesh lower bound, use cells before the seam at distances $K_1h\le d\le d_0$, with $K_1$ large and $d_0$ small. In each cell place a positive triangular lobe $p$ of slope magnitude $1/4$ on the first half and its translated negative copy $-\lambda p$ on the second. Compare $w$ and $-w$. Their $U$ lapses are equal. The signed $V$ lapse difference is $-4CBw/[9(p_V(w)+p_V(-w))]$. The weight $CB/[2p_V(0)]$ equals $(3\pi^2/\sqrt2)d^2+O(d^4)$ and has derivative in $d$ of order $d$. The even change of the actual weight at $|w|=O(h)$ is $O(d^2h^2)$. At $\lambda=1$ the earlier lobe has larger weighted mass by at least $c h^3d$. At $\lambda=2$ the later lobe has larger mass, because the paired weights differ relatively by $O(h/d)$. The mass is $O(d^2h^2)$-Lipschitz in $\lambda$, so a cancelling $\lambda$ exists and satisfies $\lambda-1\ge c h/d$. The cell's unweighted integral consequently has magnitude at least $c h^3/d$ and one fixed sign. Reflect the construction oddly across the seam. The symmetry $V(1-x,-w)=V(x,w)$ preserves exact cumulative equality at every node, and the odd rates give the same signed terminal lift. The rate separation is of order $h$. The accumulated difference at the seam is at least $c h^2\log(1/h)$ by summing over the cells. The continuous cumulative-clock examples supply the noise lower bounds on the same meshes.
+
+[Lapse symmetry and mesh-weight replay](https://github.com/the-omega-institute/trureturing-experiments/blob/d12db360857de642a973b05eca7222d25d466d48/experiments/ch39-omega-research/replay/s-arc-sampled-cumulative-clock-inverse-replay.py)
