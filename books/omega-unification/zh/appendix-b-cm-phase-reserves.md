@@ -356,31 +356,73 @@ $$
 
 直接块乘法证明所需恒等式；一维情形取 $Z=[1]$ 即可。这样 $Z$ 为单位下三角矩阵，各主元严格为正有理数，无须开平方。供给算法遇到非正主元时可以拒绝；最终证书仍检查完整恒等式及每个主元的符号。仅正行列式不能替代此检查：$B=2I_2$、$c=1$ 时 $H_c=-3I_2$ 的行列式为 $9>0$，但并非半正定。
 
-**任意严格目标的完备性与显式精度。** 反之，若 $\delta>h$，则存在上述证书，且 $L,x,c$ 可取二进制有理数，$Z$ 的有理主元全为正。取有理 $R>0$ 满足 $R\ge\|B\|_F$，置
+**无需极大向量预言机地构造证书。** 严格目标的逆命题可以构造实现：精确对称消元供给非负整数 $x$，无须最大奇异值单重或内部谱隙。先证明寻找它所用的代数二择一。对任意对称有理矩阵 $Q$，用正公分母 $D$ 化成整数矩阵 $N=DQ$，置 $M=\max(1,\max_{ij}|N_{ij}|)$。算法返回有理恒等式 $N=T\operatorname{diag}(d)T^T$、$d_j\ge0$，或者返回非零整数向量，满足
 
 $$
-g=\delta-h>0,\qquad C_*=mn+2Rn,\qquad D_*=2+C_*,\qquad
-\varepsilon=2^{-k}\le\frac{g}{4D_*},\qquad k\ge0.
+x^TNx<0,\qquad \max_i|x_i|\le2n!M^n.
 $$
 
-取 $L_{ij}=\varepsilon\lfloor P_{ij}/\varepsilon\rfloor$，则 $0\le L\le P$，且 $\|P-L\|\le\sqrt{mn}\varepsilon$。非负实矩阵 $P$ 有非负实单位极大右向量 $v$：先由紧性取实极大向量，再逐坐标取绝对值，其像范数不会减小。置 $x_j=\varepsilon\lfloor v_j/\varepsilon\rfloor$，则 $e:=\|x-v\|\le\sqrt n\varepsilon$。因 $g\le\sigma\le R$、$D_*>2Rn$，有 $\varepsilon<1/(8n)$，故 $e<1$，$x\ne0$。反三角不等式给 $|1-\|x\||\le e$，于是
+证明时查看当前对称 Schur 残阵 $S$。若有负对角项，取对应坐标向量即得负方向。否则选任意正对角项 $a$，置换到首位，并使用
+
+$$
+S=\begin{pmatrix}a&r^T\\r&K\end{pmatrix},\qquad
+S_1=K-rr^T/a,\qquad
+(t,y)^TS(t,y)=a(t+r^Ty/a)^2+y^TS_1y.
+$$
+
+此恒等式把负向量提升为 $(-r^Ty/a,y)$，并以列 $(1,r/a)^T$ 扩展非负因子。若对角项既无正也无负，则全部为零；此时任一非零 $S_{ij}$ 给出 $z=e_i-\operatorname{sign}(S_{ij})e_j$，满足 $z^TSz=-2|S_{ij}|<0$。若也无此条目，则 $S=0$，返回零因子。每个主元消去一个坐标，因此至多 $n$ 次主元操作即终止。置换计入 $T$；零矩阵及奇异半正定矩阵返回因子分支。
+
+整数界直接从原矩阵得到，不必累积提升过程的分母。令 $F$ 为正主元所选的正定主块，大小为 $p$，写成
+
+$$
+N=\begin{pmatrix}F&C\\C^T&E\end{pmatrix},\qquad
+S=E-C^TF^{-1}C,\qquad \Delta=\det F>0.
+$$
+
+上述末端负向量 $z$ 至多有两个非零坐标，且各在 $\{-1,1\}$ 中。取
+
+$$
+x_F=-\operatorname{adj}(F)Cz,\qquad x_{\mathrm{rest}}=\Delta z,
+\qquad x^TNx=\Delta^2z^TSz<0.
+$$
+
+由克拉默法则，$\operatorname{adj}(F)C$ 的每个条目都是把 $F$ 一列换成 $C$ 一列所得的行列式，其中所有条目均取自 $N$。Leibniz 公式把这些行列式及 $\Delta$ 的绝对值界为 $p!M^p\le n!M^n$；$x_F$ 每个坐标至多含两项，故得所述界。若 $F$ 为空，取 $\Delta=1$、$x=z$。因子分支可独立用乘法核对；另一分支只需检查严格二次型比较。
+
+将此过程用于 $Q=(c+h)^2I-L^TL$，负整数向量即给 $\|Lx\|^2>(c+h)^2\|x\|^2$。因 $L\ge0$，将 $x$ 换成 $|x|$ 保持此不等式及坐标界：$|Lx|\le L|x|$、$\||x|\|=\|x\|$。因此可取非负见证。这依赖特殊的 Gram 比较；一般不定有理二次型未必有非负负方向，例如 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$。反之，若 $\|L\|>c+h$，则有实负方向，算法不可能返回非负因子。
+
+**严格上界与改进的精度界。** 取有理 $R\ge\|B\|_F$，例如 $R=1+\sum_{ij}(|\Re B_{ij}|+|\Im B_{ij}|)$，再取二次幂 $2^\ell>R$，其中整数 $\ell\ge0$。对 $t\ge0$，完整 $H_t=t^2I-B^*B$ 正定当且仅当 $t>\nu$。前述有理 $LDL^*$ 过程要求所有顺序主元均正，遇零或负主元立即拒绝，因而精确判定此条件。二分从端点 $0,2^\ell$ 出发，保持 $\mathrm{lower}\le\nu<\mathrm{upper}$：仅当中点对应的 $H_t$ 正定时，才将该中点接受为上端点。经过 $\ell+k$ 次二分，置 $\varepsilon=2^{-k}$、$c=\mathrm{upper}$，则
+
+$$
+\nu<c\le\nu+\varepsilon.
+$$
+
+即使 $\nu$ 恰在网格上也保持严格；接受的上界供给完整正有理因子。逐项写 $|B_{ij}|^2=u/v$，其中整数 $u\ge0$、$v>0$，并计算
+
+$$
+a_{ij}=\left\lfloor\sqrt{\left\lfloor2^{2k}u/v\right\rfloor}\right\rfloor,
+\qquad L_{ij}=2^{-k}a_{ij},\qquad
+ a_{ij}^2v\le2^{2k}u<(a_{ij}+1)^2v.
+$$
+
+整数平方根由此认证 $0\le P_{ij}-L_{ij}<\varepsilon$，无须无理平方根预言机。若 $g=\delta-h>0$，则
 
 $$
 \begin{aligned}
-\left\|\frac{x}{\|x\|}-v\right\|&\le2e,\\
-\frac{\|Lx\|}{\|x\|}&\ge\sigma-2R\sqrt n\varepsilon-\sqrt{mn}\varepsilon
- \ge\sigma-C_*\varepsilon\ge\sigma-g/4.
+\varepsilon&\le\frac{g}{2(mn+1)},\\
+\|L\|-(c+h)&\ge g-(\sqrt{mn}+1)\varepsilon
+ \ge g-(mn+1)\varepsilon\ge g/2>0.
 \end{aligned}
 $$
 
-再取严格向上舍入 $c=\varepsilon(\lfloor\nu/\varepsilon\rfloor+1)$，即使 $\nu$ 已在网格上也有 $\nu<c\le\nu+\varepsilon$。因 $D_*\ge2$，有
+这里范数估计使用 $\|P-L\|\le\|P-L\|_F\le\sqrt{mn}\varepsilon$。对称消元现可产生所需整数 $x$。依次尝试 $k=0,1,2,\ldots$ 并复用上界区间，得到确定性半判定过程：每个严格目标至迟在
 
 $$
-c+h\le\sigma-g+\varepsilon\le\sigma-7g/8
- <\sigma-g/4\le\frac{\|Lx\|}{\|x\|}.
+k_* =\max\left(0,\left\lceil\log_2\frac{2(mn+1)}{g}\right\rceil\right)
 $$
 
-两侧非负，平方即给严格有理比较；$c>\nu$ 则由消元供给正主元。这证明完备性，包括奇异矩阵、不连通支撑及并列极大分量。足够的精度为 $k=\lceil\log_2(4D_*/g)\rceil$。这里 $g$ 只用于证明精度充分，并非交给有限检查器的已知谱隙。此界约束数据精度，不供给极大向量，也不证明高效搜索或相等边界的终止。可枚举有理候选，仅在 $\delta>h$ 时保证找到证书。
+时取得证书。算法不以 $g$ 为输入。若 $\delta\le h$，则每阶段都有 $\|L\|\le\sigma\le\nu+h<c+h$，故绝不误认证；不声称在相等或低于目标时终止。奇异矩阵、不连通支撑及并列极大分量，除完整因子检查外均无须额外分支。
+
+先计算一次 $B^*B$，随后每阶段形成 $L^TL$ 并完成两种消元。最初 $\ell$ 次二分后，每个新阶段只需再二分一次上界。至 $k_*$ 的稠密算术次数为 $O((k_*+\ell+1)(mn^2+n^3))$，另加 $O(mn(k_*+1))$ 次整数平方根调用。这是运算次数，不是实测时间。约分有理算术或无分数消元的比特成本也在输入编码与 $k_*+\ell$ 上为多项式：清除至多 $n^2$ 个分母，增加的位数至多为其总位数；各 Schur 条目均为加边子式除以主行列式，同一 Leibniz 界控制两者整数及输出见证。Hermitian 消元使用对应的高斯整数子式，整数最大公因子及平方根均有多项式比特成本。这不约束未约分表达式树，不把余量精度界为仅依赖来源长度，也不提供原生数据采集法。整数高度界替代了对未知极大向量的搜索，并未消除下述上界格式障碍。
 
 **二进制上界格式的精度锐界。** 对整数 $q\ge0$，令 $t=2^{-q}$、$z=(1-t^2+2it)/(1+t^2)$，取 $B=\begin{pmatrix}1&1\\1&z\end{pmatrix}$。此时 $P$ 为全一矩阵，$\sigma=2$。令 $r=\sqrt{1+t^2}$，Gram 特征值为 $2\pm2/r$，故
 
@@ -410,7 +452,21 @@ a&=(177/49,508/8673).
 \end{aligned}
 $$
 
-因 $49/25<2$、两个主元均正，且 $H_c=Z\operatorname{diag}(a)Z^*$，完整有理证书给 $\delta>2/5$，加强同例的 $7/30$ 下界。完整来源仍不可省略：对 $B=\operatorname{diag}(\begin{pmatrix}1&1\\1&-1\end{pmatrix},2)$，四圈块单独允许 $c=3/2$，但完整 $H_c$ 的末主元为 $-7/4$，整源的真实损失为零。加零行不改变 $B^*B$；加零列时须把因子扩展以包含新的 $c^2$ 对角项，并在 $x$ 中补零。空侧或零矩阵没有 $h\ge0$ 的严格证书。两种路线都认证损失下界，不能替代正定性储备所需的损失上界；它们仍要求真实完整来源，不供给缺失原生条目、连续尾部或额外 Lean 验证。
+因 $49/25<2$、两个主元均正，且 $H_c=Z\operatorname{diag}(a)Z^*$，完整有理证书给 $\delta>2/5$，加强同例的 $7/30$ 下界。
+
+同例还可在 $k=4$、$h=2/5$ 时完全按上述算法取得见证：
+
+$$
+\begin{aligned}
+L&=\begin{pmatrix}1&11/8\\11/8&2\end{pmatrix},&c&=41/16,&x&=(26400,37669)^T,\\
+\frac{\|Lx\|^2}{\|x\|^2}&=\frac{1188958817297}{135418467904}
+ >\left(\frac{237}{80}\right)^2=(c+h)^2.
+\end{aligned}
+$$
+
+这里完整 $H_c$ 的两个顺序主元为 $913/256$、$1313/233728$，均正；$121/64<2$ 认证模下包络。较大的整数坐标换取较粗的二进制网格，无须手选向量或更紧的 $7/5$ 下界；不声称见证高度最优。
+
+完整来源仍不可省略：对 $B=\operatorname{diag}(\begin{pmatrix}1&1\\1&-1\end{pmatrix},2)$，四圈块单独允许 $c=3/2$，但完整 $H_c$ 的末主元为 $-7/4$，整源的真实损失为零。加零行不改变 $B^*B$；加零列时须把因子扩展以包含新的 $c^2$ 对角项，并在 $x$ 中补零。空侧或零矩阵没有 $h\ge0$ 的严格证书。两种路线都认证损失下界，不能替代正定性储备所需的损失上界；它们仍要求真实完整来源，不供给缺失原生条目、连续尾部或额外 Lean 验证。
 
 **只供给近似权重时的证书。** 现在改取任意非负实向量 $u,v$，不要求单位或极大，重新置 $w_{ij}=P_{ij}u_iv_j$，并按同一公式计算 $E$。若另有已认证上界 $S\ge\|P\|$，令 $N=\|u\|^2+\|v\|^2>0$、$K=\sum_{ij}w_{ij}$。测试向量 $h=(u\mathbin{\cdot}r,v\mathbin{\cdot}c)$ 满足 $h^*C_Bh=2K-E$、$\|h\|^2=N$，故
 

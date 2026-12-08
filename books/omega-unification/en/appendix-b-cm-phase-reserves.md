@@ -356,31 +356,73 @@ $$
 
 Block multiplication proves the required identity; in dimension one take $Z=[1]$. Thus $Z$ is unit lower-triangular and every pivot is positive rational, with no square roots. A supplier encountering a nonpositive pivot may reject; the final certificate still checks the complete identity and every pivot sign. A positive determinant alone cannot replace this check: for $B=2I_2$ and $c=1$, $H_c=-3I_2$ has determinant $9>0$ but is not positive semidefinite.
 
-**Completeness for every strict target, with explicit precision.** Conversely, if $\delta>h$, such a certificate exists with dyadic $L,x,c$ and strictly positive rational pivots for $Z$. Choose a rational $R>0$ with $R\ge\|B\|_F$ and put
+**Construct the certificate without a maximizing-vector oracle.** The strict-target converse is constructive: exact symmetric elimination supplies a nonnegative integer $x$, without a simple top singular value or an internal spectral gap. We first prove the algebraic alternative used to find it. For any symmetric rational $Q$, clear a positive common denominator $D$ to obtain the integer matrix $N=DQ$, and put $M=\max(1,\max_{ij}|N_{ij}|)$. The algorithm returns either a rational identity $N=T\operatorname{diag}(d)T^T$ with $d_j\ge0$, or a nonzero integer vector with
 
 $$
-g=\delta-h>0,\qquad C_*=mn+2Rn,\qquad D_*=2+C_*,\qquad
-\varepsilon=2^{-k}\le\frac{g}{4D_*},\qquad k\ge0.
+x^TNx<0,\qquad \max_i|x_i|\le2n!M^n.
 $$
 
-Take $L_{ij}=\varepsilon\lfloor P_{ij}/\varepsilon\rfloor$. Then $0\le L\le P$ and $\|P-L\|\le\sqrt{mn}\varepsilon$. The nonnegative real matrix $P$ has a nonnegative real unit maximizing right vector $v$: first use compactness for a real maximizer, then take coordinatewise absolute values, which cannot decrease its image norm. Put $x_j=\varepsilon\lfloor v_j/\varepsilon\rfloor$, so $e:=\|x-v\|\le\sqrt n\varepsilon$. Since $g\le\sigma\le R$ and $D_*>2Rn$, one has $\varepsilon<1/(8n)$, hence $e<1$ and $x\ne0$. The reverse triangle inequality gives $|1-\|x\||\le e$, so
+To prove this, examine the current symmetric Schur residual $S$. A negative diagonal supplies a negative coordinate vector. Otherwise pivot on any positive diagonal $a$, permuting it first, and use
+
+$$
+S=\begin{pmatrix}a&r^T\\r&K\end{pmatrix},\qquad
+S_1=K-rr^T/a,\qquad
+(t,y)^TS(t,y)=a(t+r^Ty/a)^2+y^TS_1y.
+$$
+
+This identity lifts a negative vector to $(-r^Ty/a,y)$ and extends a nonnegative factor by the column $(1,r/a)^T$. If no diagonal is positive or negative, all are zero. A nonzero $S_{ij}$ then gives $z=e_i-\operatorname{sign}(S_{ij})e_j$ with $z^TSz=-2|S_{ij}|<0$; if no such entry exists, $S=0$ gives the zero factor. Each pivot removes one coordinate, so these cases terminate after at most $n$ pivots. Permutations are included in $T$. Zero and singular positive semidefinite matrices return the factor alternative.
+
+The integer bound follows directly from the original matrix, without accumulating lifting denominators. Let $F$ be the positive definite principal block selected by the positive pivots, of size $p$, and write
+
+$$
+N=\begin{pmatrix}F&C\\C^T&E\end{pmatrix},\qquad
+S=E-C^TF^{-1}C,\qquad \Delta=\det F>0.
+$$
+
+The terminal negative vector $z$ above has at most two nonzero coordinates, each in $\{-1,1\}$. Take
+
+$$
+x_F=-\operatorname{adj}(F)Cz,\qquad x_{\mathrm{rest}}=\Delta z,
+\qquad x^TNx=\Delta^2z^TSz<0.
+$$
+
+By Cramer's rule, every entry of $\operatorname{adj}(F)C$ is a determinant obtained by replacing one column of $F$ with a column of $C$. All its entries come from $N$. The Leibniz formula bounds these determinants and $\Delta$ by $p!M^p\le n!M^n$. At most two terms enter each coordinate of $x_F$, proving the asserted bound. If $F$ is empty, use $\Delta=1$ and $x=z$. The factor alternative is independently checked by multiplication; the other alternative needs only the strict quadratic comparison.
+
+Apply this procedure to $Q=(c+h)^2I-L^TL$. A negative integer vector gives $\|Lx\|^2>(c+h)^2\|x\|^2$. Since $L\ge0$, replacing $x$ by $|x|$ preserves this inequality and the coordinate bound: $|Lx|\le L|x|$ and $\||x|\|=\|x\|$. Thus the witness may be nonnegative. This relies on the special Gram comparison; a general indefinite rational form need not have a nonnegative negative vector, as $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ shows. Conversely, if $\|L\|>c+h$, a real negative direction exists, so the algorithm cannot return a nonnegative factor.
+
+**Strict upper caps and the improved precision bound.** Choose a rational $R\ge\|B\|_F$, for example $R=1+\sum_{ij}(|\Re B_{ij}|+|\Im B_{ij}|)$, and a power $2^\ell>R$ with integer $\ell\ge0$. For $t\ge0$, the complete $H_t=t^2I-B^*B$ is positive definite exactly when $t>\nu$. The preceding rational $LDL^*$ procedure decides this by requiring every leading pivot to be positive, rejecting immediately at a zero or negative pivot. Bisection starts with endpoints $0,2^\ell$ and retains $\mathrm{lower}\le\nu<\mathrm{upper}$: accept a midpoint as the upper endpoint only when $H_t$ is positive definite. After $\ell+k$ bisections, set $\varepsilon=2^{-k}$ and $c=\mathrm{upper}$. Then
+
+$$
+\nu<c\le\nu+\varepsilon.
+$$
+
+This remains strict when $\nu$ lies exactly on the grid, and the accepted cap supplies the full positive rational factor. For each entry, write $|B_{ij}|^2=u/v$ with integers $u\ge0$, $v>0$, and compute
+
+$$
+a_{ij}=\left\lfloor\sqrt{\left\lfloor2^{2k}u/v\right\rfloor}\right\rfloor,
+\qquad L_{ij}=2^{-k}a_{ij},\qquad
+ a_{ij}^2v\le2^{2k}u<(a_{ij}+1)^2v.
+$$
+
+Integer square root therefore certifies $0\le P_{ij}-L_{ij}<\varepsilon$ without an irrational-root oracle. If $g=\delta-h>0$, then
 
 $$
 \begin{aligned}
-\left\|\frac{x}{\|x\|}-v\right\|&\le2e,\\
-\frac{\|Lx\|}{\|x\|}&\ge\sigma-2R\sqrt n\varepsilon-\sqrt{mn}\varepsilon
- \ge\sigma-C_*\varepsilon\ge\sigma-g/4.
+\varepsilon&\le\frac{g}{2(mn+1)},\\
+\|L\|-(c+h)&\ge g-(\sqrt{mn}+1)\varepsilon
+ \ge g-(mn+1)\varepsilon\ge g/2>0.
 \end{aligned}
 $$
 
-Now round strictly upwards to $c=\varepsilon(\lfloor\nu/\varepsilon\rfloor+1)$. Even when $\nu$ lies on the grid, $\nu<c\le\nu+\varepsilon$. Since $D_*\ge2$,
+The norm estimate uses $\|P-L\|\le\|P-L\|_F\le\sqrt{mn}\varepsilon$. Symmetric elimination now produces the required integer $x$. Trying $k=0,1,2,\ldots$ and reusing the cap bracket gives a deterministic semidecision procedure: every strict target acquires a certificate by
 
 $$
-c+h\le\sigma-g+\varepsilon\le\sigma-7g/8
- <\sigma-g/4\le\frac{\|Lx\|}{\|x\|}.
+k_* =\max\left(0,\left\lceil\log_2\frac{2(mn+1)}{g}\right\rceil\right)
 $$
 
-Both sides are nonnegative, so squaring gives the strict rational comparison; $c>\nu$ supplies positive pivots by elimination. This proves completeness, including singular matrices, disconnected supports and tied maximal components. Sufficient precision is $k=\lceil\log_2(4D_*/g)\rceil$. Here $g$ proves sufficient precision; it is not a known spectral gap supplied to the finite checker. This bounds data precision, supplies no maximizing vector, and proves neither efficient search nor termination at equality. Enumerating rational candidates guarantees a certificate only when $\delta>h$.
+The algorithm does not need $g$ as input. When $\delta\le h$, one has $\|L\|\le\sigma\le\nu+h<c+h$ at every stage, so it never falsely certifies; no termination at equality or below the target is asserted. Singular matrices, disconnected supports and tied maximal components require no additional branch beyond the complete factor test.
+
+Compute $B^*B$ once, then form $L^TL$ and perform both eliminations at each stage. After the initial $\ell$ bisections, each new stage needs only one further cap bisection. Through $k_*$ the dense arithmetic count is $O((k_*+\ell+1)(mn^2+n^3))$, plus $O(mn(k_*+1))$ integer-square-root calls. These are operation counts, not measured times. Reduced rational or fraction-free arithmetic also has polynomial bit cost in the input encoding and $k_*+\ell$: clearing at most $n^2$ denominators adds at most their total bit length, and each Schur entry is a bordered minor divided by a principal determinant. The same Leibniz bounds control both integers and the output witness; the Hermitian elimination uses the corresponding Gaussian-integer minors. Integer gcd and square root have polynomial bit cost. This does not bound an unreduced expression tree, the margin precision by source length alone, or native-source acquisition. The integer height bound replaces a search for an unknown maximizing vector; it does not remove the cap-format obstruction below.
 
 **Sharp precision for the dyadic cap format.** For integers $q\ge0$, put $t=2^{-q}$, $z=(1-t^2+2it)/(1+t^2)$ and $B=\begin{pmatrix}1&1\\1&z\end{pmatrix}$. Then $P$ is the all-ones matrix and $\sigma=2$. Writing $r=\sqrt{1+t^2}$, the Gram eigenvalues are $2\pm2/r$, hence
 
@@ -410,7 +452,21 @@ a&=(177/49,508/8673).
 \end{aligned}
 $$
 
-Since $49/25<2$, both pivots are positive and $H_c=Z\operatorname{diag}(a)Z^*$, the full rational certificate gives $\delta>2/5$, strengthening the same example's $7/30$ bound. The complete source is still essential: for $B=\operatorname{diag}(\begin{pmatrix}1&1\\1&-1\end{pmatrix},2)$, the four-cycle block alone permits $c=3/2$, but the last full $H_c$ pivot is $-7/4$ and the actual full-source loss is zero. Adding zero rows leaves $B^*B$ unchanged. Adding a zero column requires extending the factor to include the new $c^2$ diagonal entry and appending zero to $x$. An empty side or zero matrix has no strict certificate for $h\ge0$. Both routes certify a lower loss bound, which cannot replace the upper loss bound needed for a positive-definiteness reserve. They still require the actual complete source and supply neither missing native entries, continuous tails nor additional Lean verification.
+Since $49/25<2$, both pivots are positive and $H_c=Z\operatorname{diag}(a)Z^*$, the full rational certificate gives $\delta>2/5$, strengthening the same example's $7/30$ bound.
+
+The same example also acquires a witness entirely by the algorithm at $k=4$, $h=2/5$:
+
+$$
+\begin{aligned}
+L&=\begin{pmatrix}1&11/8\\11/8&2\end{pmatrix},&c&=41/16,&x&=(26400,37669)^T,\\
+\frac{\|Lx\|^2}{\|x\|^2}&=\frac{1188958817297}{135418467904}
+ >\left(\frac{237}{80}\right)^2=(c+h)^2.
+\end{aligned}
+$$
+
+The two leading pivots of the complete $H_c$ are $913/256$ and $1313/233728$, both positive; $121/64<2$ certifies the magnitude lower enclosure. Larger integer coordinates trade against a coarser dyadic grid, without a hand-selected vector or the tighter $7/5$ lower bound. No optimal witness height is claimed.
+
+The complete source is still essential: for $B=\operatorname{diag}(\begin{pmatrix}1&1\\1&-1\end{pmatrix},2)$, the four-cycle block alone permits $c=3/2$, but the last full $H_c$ pivot is $-7/4$ and the actual full-source loss is zero. Adding zero rows leaves $B^*B$ unchanged. Adding a zero column requires extending the factor to include the new $c^2$ diagonal entry and appending zero to $x$. An empty side or zero matrix has no strict certificate for $h\ge0$. Both routes certify a lower loss bound, which cannot replace the upper loss bound needed for a positive-definiteness reserve. They still require the actual complete source and supply neither missing native entries, continuous tails nor additional Lean verification.
 
 **A certificate with supplied approximate weights.** Now choose arbitrary nonnegative real vectors $u,v$, without unit or maximizing conditions, reset $w_{ij}=P_{ij}u_iv_j$, and compute $E$ from the same formula. Given a separately certified upper bound $S\ge\|P\|$, put $N=\|u\|^2+\|v\|^2>0$, $K=\sum_{ij}w_{ij}$. The test vector $h=(u\mathbin{\cdot}r,v\mathbin{\cdot}c)$ satisfies $h^*C_Bh=2K-E$, $\|h\|^2=N$, so
 
