@@ -211,7 +211,7 @@ $$
 $$
 The squared norm of this random vector is at most $4(n+1)^2/b_{B,n}^2$ by the addition formula. Averaging $N$ blocks divides the mean squared estimation error bound by $N$. The mean vector vanishes under the null. Under an alternative, the spherical Jackson approximation above supplies a degree-$n$ polynomial with $L^2$ norm at most two and defect pairing at least $\delta/2$, once $n=\lceil C'/\delta\rceil$ with $C'$ large enough. The true moment vector thus has norm at least $\delta/4$. Reject if the estimated norm exceeds $\delta/8$. Markov's inequality gives both error caps for $N\ge C(n+1)^2/(\delta^2 b_{B,n}^2)$. For $B\ge2n$ the reciprocal multiplier bound gives the claimed cost.
 
-### Fixed-copy detection of the actual finite zeta sign split {#ou-hopf-actual-zeta-block-cost}
+### Detecting the actual finite zeta sign split {#ou-hopf-actual-zeta-block-cost}
 
 Use the signed resolvent law on a fixed interior band $J\subset(0,1)$ of positive length. Let $\nu_X$ be its radial probability law, $\rho_X$ its positive-minus-negative radial probability, $L_X=\log(\sqrt X/(2\pi))$, and $\nu$ the limiting conditional arcsine law. The spectral estimates give $W_1(\nu_X,\nu)=O_J(X^{-1/2})$ and
 $$
@@ -219,22 +219,23 @@ $$
 $$
 These estimates use the book's frozen classical RH source for the real ordinate model. [Finite spectral law and signed expansion](appendix-g-paired-reciprocity-spectral-bands.md#ou-native-actual-zeta-reflection-calibration)
 
-Embed the signed radius as $x_\pm(v)=(\sqrt{1-v},0,\pm\sqrt v)$ on the Bloch sphere. The actual signed law in this meridian is the alternative. The null splits the same $\nu_X$ equally between the two directions. Each independent block draws an unreported direction and supplies at most $B$ conditionally independent pure qubit copies. For each fixed $B\ge1$ and fixed positive error caps with sum less than one, the optimal number of independent blocks is of order $(\log X)^2$ as $X\to\infty$. The lower bound allows collective and adaptive measurements across the blocks.
+Embed the signed radius as $x_s(v)=(\sqrt{1-v},0,s\sqrt v)$ with $s\in\{-1,+1\}$. The alternative is the actual signed law on this meridian. The null splits the same $\nu_X$ equally between the two directions. Each independent block draws an unreported direction and supplies at most $B$ conditionally independent pure qubit copies. Fix positive error caps $\alpha,\beta$ with $\alpha+\beta<1$. The optimal maximum number of blocks satisfies
+$$
+c\min\{L_X^2,\sqrt{X/B}\}\ \le N_*(X,B)\ \le C L_X^2
+$$
+for all integers $B\ge1$ and all sufficiently large $X$, with constants independent of $B$. For each fixed $C_0>0$, the order $(\log X)^2$ therefore holds uniformly for $1\le B\le C_0X/L_X^4$. The lower bound allows collective and adaptive measurements.
 
-Let $R_\pm(v)=\rho_{x_\pm(v)}$ and pad each block to $B$ copies. The null state and alternative difference are
-$$
-\tau_{0,X}=\tfrac12\int_J(R_+^{\otimes B}+R_-^{\otimes B})\,d\nu_X,\qquad
-\Delta_X=\tau_{1,X}-\tau_{0,X}=\tfrac12\int_J(R_+^{\otimes B}-R_-^{\otimes B})\,d\rho_X.
-$$
-For fixed $B$ the matrix entries are bounded Lipschitz functions on $J$, so $\tau_{0,X}$ converges to $\tau_{0,\infty}$ in operator norm and $\|\Delta_X\|_2=O_{J,B}(L_X^{-1})$ in Hilbert–Schmidt norm. These states are supported on the symmetric $B$-copy subspace. The limiting null is positive definite there. On the positive branch the two real coordinates of the pure state are $\sqrt{(1+\sqrt v)/2}$ and $\sqrt{(1-\sqrt v)/2}$. Their ratio ranges over an interval with nonempty interior. Pairing any nonzero symmetric vector with the tensor power of this state and dividing by the first coordinate to power $B$ gives a nonzero polynomial of degree at most $B$ in that ratio. Its squared modulus has positive integral under $\nu$. Thus $\tau_{0,X}$ has a positive spectral lower bound on the symmetric subspace for all sufficiently large $X$.
+Put $a(v)=\operatorname{artanh}(\sqrt v)$ and define reference laws $dP_0(v,s)=\tfrac12\,d\nu(v)$ and $dP_{1,X}(v,s)=\tfrac12(1-sa(v)/L_X)\,d\nu(v)$. These are probabilities for large $X$ because $a$ is bounded on $J$. The relative entropy $D(P_{1,X}\|P_0)$ is at most their chi-squared divergence $L_X^{-2}\int a^2\,d\nu$. Preparing the $B$-copy state from the latent pair $(v,s)$ is a channel. Relative-entropy additivity, data processing and Pinsker's inequality give half trace distance at most $C\sqrt N/L_X$ between the two $N$-block reference states.
 
-In the eigenbases of $\tau_1,\tau_0$, with eigenvalues $p_i,q_j$ and squared overlaps $w_{ij}$, the relative entropy is the expectation of $\log(p_i/q_j)$ under the weights $p_iw_{ij}$. The $q_j$ are positive on the shared subspace. Jensen's inequality and $\operatorname{tr}\Delta=0$ give
+For unit Bloch directions $x,y$ the pure-copy states satisfy
 $$
-D(\tau_1\|\tau_0)\le \log\operatorname{tr}(\tau_1^2\tau_0^{-1})
-=\log\bigl(1+\operatorname{tr}(\Delta^2\tau_0^{-1})\bigr)
-\le\operatorname{tr}(\Delta^2\tau_0^{-1}).
+\left\|\rho_x^{\otimes B}-\rho_y^{\otimes B}\right\|_1
+=2\sqrt{1-\bigl((1+x\cdot y)/2\bigr)^B}
+\le \sqrt B\,|x-y|.
 $$
-The relative entropy per padded block is therefore $O_{J,B}(L_X^{-2})$. An adaptive protocol using at most $N$ blocks is a channel of $N$ full blocks. Relative-entropy additivity, data processing and Pinsker's inequality give $N=\Omega_{J,B}(L_X^2)$ for fixed error caps.
+The inequality uses $1-t^B\le B(1-t)$ for $t=(1+x\cdot y)/2$. The meridian maps are Lipschitz on $J$. Hence pairing $\rho_{x_s(v)}^{\otimes B}$ with any self-adjoint operator of norm at most one gives a function bounded by one, with Lipschitz constant at most $C_J\sqrt B$. The finite block states are integrals of the even sum of the two copy states against $\nu_X$, together with the signed difference against $\rho_X$ for the alternative. Here the sum and difference both include a factor $1/2$. The reference states replace $\nu_X$ by $\nu$ and $\rho_X$ by $-a(v)\nu/L_X$. Applying the radial and signed estimates to the operator pairings bounds the trace-norm error in either block state by $C_J\sqrt{B/X}$, by trace-norm duality.
+
+Telescoping the $N$-fold products bounds the half trace distance in the finite experiment by $C(\sqrt N/L_X+N\sqrt{B/X})$. An adaptive protocol with at most $N$ blocks is a channel of $N$ full $B$-copy blocks, since unused copies can be discarded. The error caps require half trace distance at least $1-\alpha-\beta$. Taking $N<c\min\{L_X^2,\sqrt{X/B}\}$ for sufficiently small $c>0$ contradicts that requirement.
 
 One Pauli $Z$ measurement per block attains the order. Under the null its mean is zero. Under the actual alternative its mean is
 $$
