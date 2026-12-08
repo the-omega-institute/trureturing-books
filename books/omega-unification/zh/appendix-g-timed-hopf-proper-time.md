@@ -429,3 +429,64 @@ $$
 若 $\lambda>3\Delta^2/128$，可取严格低于端点包络、积分大于 $\Delta/4$ 的光滑紧支正轮廓。将其用于两端的 $w/M$，共同振幅从零连续调至一。内区凸起的弧长导数为正，故用小修正恢复外弧弧长。速率比扰动为 $O(M^{-1})$ 且仅占 $O(M^{-1})$ 长度，因此修正为 $O(M^{-2})$。纤维积分连续跨过 $\pi/2$，轮廓的严格裕量保证两条臂的速率上限。区间回放给出常数介于 $0.0094158$ 和 $0.0094287$。
 
 [标准速率区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/85479a491f54de25b9f67a4e56f9b0f2e44aa00b/experiments/ch39-omega-research/replay/s-arc-bounded-independent-clock-replay.py) · [尖锐常数证明](https://github.com/the-omega-institute/trureturing-experiments/blob/7bc45b81ebe2dcd79028ad2292a24bd2f8df20b5/experiments/ch39-omega-research/replay/s-arc-sharp-speed-ratio-cap-proof.txt) · [有理包围复算](https://github.com/the-omega-institute/trureturing-experiments/blob/7bc45b81ebe2dcd79028ad2292a24bd2f8df20b5/experiments/ch39-omega-research/replay/s-arc-sharp-speed-ratio-cap-replay.py)
+
+## 相干带标记回返所需的谱作用量
+
+沿用回返后的双臂比较。设带符号高度 $x$ 以有界厄米项 $xA_j(t)$ 进入第 $j$ 臂的 Hamiltonian，其余程序和参照态跨高度固定。令 $E=\sum_j\int\|A_j(t)\|\,dt$。完整参照态重叠 $f(x)$ 可延拓为整函数。相互作用绘景级数和范数演化给出 $|f(x+iy)|\le e^{E|y|}$，实轴上的 Duhamel 微分给出 $|f'(x)|\le E$。
+
+若在每个正黎曼零点纵坐标处，两臂的完整输出只差相位，令 $f^\#(z)=\overline{f(\bar z)}$。整函数 $1-ff^\#$ 在每个互异纵坐标处为零。由 Jensen 公式，同指数界的非零整函数在半径 $T$ 的圆盘内至多有 $O(T)$ 个零点。临界线输入与 Littlewood 界给出 $[T/2,T]$ 上的重数上界 $O(\log T/\log\log T)$，而 Riemann–von Mangoldt 公式计入重数给出 $T\log T$ 阶的计数。因此该整函数恒为零。由 $f^{-1}=f^\#$，$f$ 的整函数对数的实部绝对值至多为 $E|\operatorname{Im}z|$。此实部为调和函数，圆盘上的二阶导数估计说明它是仿射函数，且在实轴为零。因此 $f(x)=e^{i(b+dx)}$，其中 $b,d$ 为实数且 $|d|\le E$。
+
+程序可随截止高度重选。对目标 $e^{iDx}$，固定一致预算 $E<|D|$。将矩形积分路径移到衰减半平面，得任意实区间上的 $f(x)e^{-iDx}$ 积分模至多为 $2/(|D|-E)$。对光滑零点密度及 Littlewood 计数余项分别分部求和，得到
+
+$$
+\left|\frac1{N(T)}\sum_{0<\gamma\le T} f(\gamma)e^{-iD\gamma}\right|
+=O\!\left(\frac{1+E+|D|}{\log\log T}+\frac1{T(|D|-E)}\right).
+$$
+
+因此逐个纵坐标的均方误差下极限至少为一。若在每个采样标记上精确回到同一射线，最坏复振幅误差趋于二。$[T/2,T]$ 内每点距离一个采样纵坐标至多为 $O(1/\log\log T)$，导数界于是使整个区间上的 $|f|$ 一致趋近一。由 $|\partial_x\arg f|\le E/|f|$，连续相对相位 $\arg f(x)-Dx$ 经过一个奇数倍 $\pi$，其附近的精确回返采样点给出该误差。
+
+相互作用模型中，在双臂分别施加斜率为 $\pm D/2$ 的标量相位可达到作用量阈值 $|D|$。若臂的时长为 $\tau$、相互作用范数至多为 $\Lambda$，则需要 $2\Lambda\tau\ge|D|$。当 $D=\log(p^r)$，这给出带标记酉算子逐个实现素数幂相位所需的作用量。这里各高度共用同一套控制，误差针对各标记的单独振幅。按高度归一化的 Landau 总和仍可发生算术抵消。
+
+### 由 Cayley 副本构造有限频带相干控制
+
+设正频带 $[T/2,T]$ 中唯一随高度变化的输入是 $n$ 份相同的 Cayley 态 $|\psi_\gamma\rangle=(|0\rangle+(2\gamma)^{-1}|1\rangle)/\sqrt{1+(2\gamma)^{-2}}$。此资源可在给定统一容差内相干施加相位 $e^{iD\gamma}$，并联合返回副本。对固定 $D\ne0$ 及小于 $1/2$ 的固定迹距离容差，所需 $n$ 的尖锐阶为 $T^4$。
+
+下界取接近 $3T/4$ 和 $3T/4+\pi/|D|$ 的实际正纵坐标。临界线输入与 Littlewood 界保证两处偏差趋于零。路径输入 $|+\rangle$ 对应的两个理想输出趋于正交。Cayley 夹角为 $\alpha(\gamma)=\arctan(1/(2\gamma))$，且 $\alpha'=-2/(4\gamma^2+1)$。因此单份平方重叠 $s^2$ 满足 $1-s^2=O_D(T^{-4})$。固定操作无法增大输入迹距离 $\sqrt{1-s^{2n}}$。对两个理想控制输出使用三角不等式，得到 $n=\Omega_{D,\epsilon}(T^4)$。
+
+上界取各副本的 $X$ 基，符号均值为 $m(\gamma)=4\gamma/(4\gamma^2+1)$。将样本均值截到带内 $m$ 的取值区间，再作反演。对 $T\ge2$，带内有 $|m'|\ge1/(2T^2)$，故高度估计的均方根误差至多为 $2T^2/\sqrt n$。在副本 $X$ 基中用对角酉算子在路径一分量施相位，转角由符号和决定。旋转后可反算可逆计数寄存器。相对于理想相位及原副本的联合向量误差至多为 $2|D|T^2/\sqrt n$，统一覆盖带旁观寄存器纠缠的路径输入。此估计对各高度共用固定控制，需提供对应副本和计数受控相位操作。
+
+### 作用量阈值附近的精确回返过渡
+
+设 $E_T\le |D|$，两臂在 $T$ 以下的每个采样纵坐标处回到同一射线。若 $T(|D|-E_T)\to c\in[0,\infty)$，则最优最坏复振幅误差趋于 $2\sin(\min(c,2\pi)/4)$。
+
+对亏量 $g_T=1-f_T f_T^\#$，中心位于 $[0,T]$ 的半径 $T$ 圆盘覆盖 $T$ 以下全部 $K_T$ 个互异正纵坐标。由同心半径 $2T$ 圆盘的 Jensen 公式，实区间上有 $|g_T|\le 2e^{4E_T T}2^{-K_T}$。由 $K_T\gg T\log\log T$，此界一致呈指数衰减。对任意固定 $\eta>0$，相位导数界给出 $[\eta T,T]$ 上连续相对相位经过长度至少为 $c(1-\eta)-o(1)$ 的角区间。实际纵坐标在此区间的覆盖半径趋零，故采样最坏误差至少逼近该角区间居中时的圆周距离。再令 $\eta$ 趋零。上界取斜率绝对值为 $E_T$、符号同目标的标量相位，并在 $T/2$ 处居中相对角。这在所假定的相互作用模型内达到极限误差。
+
+### 精度与两地址守卫比较
+
+对联合向量误差容差 $\epsilon$，分别在两个控制分支上使用 Cayley 程序对的内积保持。若每一标记的理想环境回返态在两臂相同，则
+
+$$
+|\langle p_\gamma,p_{\gamma'}\rangle|\,|1-e^{iD(\gamma'-\gamma)}|\le4\epsilon .
+$$
+
+共用环境态可以随标记而变。若实际纵坐标在带内的覆盖半径至多为 $\epsilon/|D|$ 且 $\epsilon\le1/64$，可选相位差介于 $14\epsilon$ 和 $18\epsilon$ 的两个标记。其程序重叠必须小于 $1/2$。单份夹角差为 $O_D(\epsilon T^{-2})$，故需 $\Omega_D(T^4/\epsilon^2)$ 份，与相干上界匹配。当 $\epsilon$ 至少为 $1/\log\log T$ 的适当常数倍时，Littlewood 界给出所需覆盖条件。
+
+将副本上精确的符号计数对角酉算子作为两地址比较的谱算子。在副本基的每个字符串上，原有标量守卫计算使用该字符串的本征相位。因此各字符串任意叠加时，两道实际守卫、共同钟排程及交叉实际伴随均成立。对实际 Cayley 输入，与目标相位的差仍受前述联合向量界控制。实现需要把固定计数相位相干受控地作用于纯化寄存器。
+
+[谱作用量证明](https://github.com/the-omega-institute/trureturing-experiments/blob/85479a491f54de25b9f67a4e56f9b0f2e44aa00b/experiments/ch39-omega-research/replay/s-arc-spectral-exposure-rigidity-proof.txt) · [Cayley 程序证明](https://github.com/the-omega-institute/trureturing-experiments/blob/85479a491f54de25b9f67a4e56f9b0f2e44aa00b/experiments/ch39-omega-research/replay/s-arc-cayley-coherent-copy-budget-proof.txt) · [临界窗证明](https://github.com/the-omega-institute/trureturing-experiments/blob/7bc45b81ebe2dcd79028ad2292a24bd2f8df20b5/experiments/ch39-omega-research/replay/s-arc-spectral-action-critical-window-proof.txt) · [相干精度证明](https://github.com/the-omega-institute/trureturing-experiments/blob/7bc45b81ebe2dcd79028ad2292a24bd2f8df20b5/experiments/ch39-omega-research/replay/s-arc-cayley-copy-precision-proof.txt)
+
+### 从有限个低于阈值的排程中按高度选择
+
+固定 $E<|D|$，供应 $K$ 个作用量至多为 $E$ 的排程。读数器可按高度选择排程，所选排程须在该标记处联合回到同一射线。即使每个截止高度都可重选这组排程，最优最坏复振幅误差也趋于 $2\sin(\pi/(2K))$。
+
+对每个排程取闭单位圆盘上的 $z=f(\gamma)e^{-iD\gamma}$。对 $f^m$ 使用矩形积分与零点计数论证，得 $z$ 的每个固定正整数矩在计数归一化后均值趋零，且对排程一致。当误差至多为 $\epsilon$ 且精确回返时，$z$ 落在单位圆弧 $|z-1|\le\epsilon$ 上，归一化弧长为 $(2/\pi)\arcsin(\epsilon/2)$。取均值任意接近该弧长的非负三角多项式上界，并作圆盘内调和延拓。其数据均值趋近常数 Fourier 系数，故每个排程最多覆盖相应弧长比例的标记。对 $K$ 个排程相加即得下界。取斜率绝对值为 $E$、符号与目标一致的标量相位，并给出 $K$ 个均匀偏移的校准相位，按最近角选择即可达到该界。
+
+[有限排程证明](https://github.com/the-omega-institute/trureturing-experiments/blob/503e87d8e6c791337d41c29386950d211db3c1c5/experiments/ch39-omega-research/replay/s-arc-spectral-menu-exact-return-proof.txt)
+
+### 高纵坐标下的增益校准
+
+**模型 / 已论证。** 设驱动仅感知 $x=(1+d)\gamma$，其中未知增益误差满足 $|d|\le\eta_T<1$。目标为 $e^{ih\gamma}$，并要求程序在每个允许的标记和增益下回到同一射线。若 $T\eta_T\to c$，最优最坏误差趋于 $2\sin(\min(|h|c,\pi)/2)$。标称脉冲给出上界。对下界，同一个有效驱动高度 $(1-\eta_T)T$ 可对应 $(1-\eta_T)T/(1+\eta_T)$ 与 $T$ 间的真实纵坐标。由 RH，靠近 $T$ 的固定区间内网距趋零。这些目标相位填充角长趋于 $2|h|c$ 的圆弧，或填满圆周。回返的单个相位须覆盖全体可能值。
+
+若漂移 $d_T$ 在整个目录中相同，令 $\lambda_T=h d_T T$。固定频率 Landau 求和为 $A_h u+O_h(\log^2(2+u))$，其中 $h=\log(p^r)$ 时 $A_h=-\log(p)/(2\pi p^{r/2})$。对 $e^{i\lambda_T u/T}$ 分部求和，得主项 $A_h\int_0^1e^{i\lambda_T v}\,dv$，误差为 $O_h((1+|\lambda_T|)\log^2(2+T)/T)$。若 $\lambda_T\to\lambda$，带符号复系数乘以 $e^{i\lambda/2}\sin(\lambda/2)/(\lambda/2)$，其实际实部乘以 $\sin(\lambda)/\lambda$。两者在零处均取连续值。
+
+[增益校准证明](https://github.com/the-omega-institute/trureturing-experiments/blob/bad49a0592c00684ae6fe302e95b830d51ae6690/experiments/ch39-omega-research/replay/s-arc-marked-gain-critical-window-proof.txt)
