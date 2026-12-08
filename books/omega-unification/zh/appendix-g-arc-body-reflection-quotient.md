@@ -210,3 +210,35 @@ $$
 \qquad(\ell\le n\le B).
 $$
 由加法公式，该随机向量的范数平方至多为 $4(n+1)^2/b_{B,n}^2$。平均 $N$ 个数据块将均方估计误差界除以 $N$。零假设下均值向量为零。对备择，取 $n=\lceil C'/\delta\rceil$ 且 $C'$ 足够大，上文的球面 Jackson 逼近给出一个 $L^2$ 范数至多为二的 $n$ 次多项式，其与缺陷的配对至少为 $\delta/2$。因此真实矩向量的范数至少为 $\delta/4$。当估计范数大于 $\delta/8$ 时拒绝。取 $N\ge C(n+1)^2/(\delta^2 b_{B,n}^2)$，由 Markov 不等式得到两个误差上限。当 $B\ge2n$ 时，乘子倒数界给出所述块数。
+
+### 用固定副本数检验实际有限 ζ 符号分配 {#ou-hopf-actual-zeta-block-cost}
+
+取固定的正长度内带 $J\subset(0,1)$ 上的带符号预解式概率律。记其径向概率为 $\nu_X$，正侧与负侧的径向概率之差为 $\rho_X$，$L_X=\log(\sqrt X/(2\pi))$，极限条件反正弦律为 $\nu$。谱估计给出 $W_1(\nu_X,\nu)=O_J(X^{-1/2})$ 与
+$$
+\bigl\|\rho_X+L_X^{-1}\operatorname{artanh}(\sqrt v)\nu\bigr\|_{\rm BL}=O_J(X^{-1/2}).
+$$
+其中的实纵坐标模型使用了书中冻结的经典 RH 来源。 [有限谱律与带符号展开](appendix-g-paired-reciprocity-spectral-bands.md#ou-native-actual-zeta-reflection-calibration)
+
+将带符号半径嵌入 Bloch 球，取 $x_\pm(v)=(\sqrt{1-v},0,\pm\sqrt v)$。备择是该子午线上的实际带符号概率律，零假设把同一个 $\nu_X$ 等分到两个方向。每个独立数据块抽取一个不公开的方向，并供给至多 $B$ 个条件独立的纯量子比特副本。对每个固定的 $B\ge1$ 和总和小于一的固定正误差上限，$X\to\infty$ 时最优独立块数为 $(\log X)^2$ 量级。下界允许跨块的联合测量和自适应测量。
+
+记 $R_\pm(v)=\rho_{x_\pm(v)}$，并将每块补齐为 $B$ 个副本。零假设状态及备择与其之差为
+$$
+\tau_{0,X}=\tfrac12\int_J(R_+^{\otimes B}+R_-^{\otimes B})\,d\nu_X,\qquad
+\Delta_X=\tau_{1,X}-\tau_{0,X}=\tfrac12\int_J(R_+^{\otimes B}-R_-^{\otimes B})\,d\rho_X.
+$$
+对固定 $B$，矩阵元素是 $J$ 上的有界 Lipschitz 函数。故 $\tau_{0,X}$ 在算子范数下收敛到 $\tau_{0,\infty}$，且 $\|\Delta_X\|_2=O_{J,B}(L_X^{-1})$，其中 $\|\cdot\|_2$ 为 Hilbert–Schmidt 范数。这些状态的支撑包含在 $B$ 副本对称子空间内。极限零假设状态在该子空间上正定。正支纯态的两个实坐标为 $\sqrt{(1+\sqrt v)/2}$ 和 $\sqrt{(1-\sqrt v)/2}$，两者的比值扫过一个非退化区间。用任一非零对称向量与该状态的张量幂配对，再除以第一坐标的 $B$ 次幂，得到比值的一个次数至多为 $B$ 的非零多项式。其模平方在 $\nu$ 下的积分为正。因此当 $X$ 充分大时，$\tau_{0,X}$ 在对称子空间上具有正的一致谱下界。
+
+在 $\tau_1,\tau_0$ 的本征基中，记本征值为 $p_i,q_j$，基向量重叠的模平方为 $w_{ij}$。相对熵就是 $\log(p_i/q_j)$ 关于权重 $p_iw_{ij}$ 的期望。共同子空间上的 $q_j$ 为正。由 Jensen 不等式和 $\operatorname{tr}\Delta=0$，
+$$
+D(\tau_1\|\tau_0)\le \log\operatorname{tr}(\tau_1^2\tau_0^{-1})
+=\log\bigl(1+\operatorname{tr}(\Delta^2\tau_0^{-1})\bigr)
+\le\operatorname{tr}(\Delta^2\tau_0^{-1}).
+$$
+因此每个补齐后的数据块的相对熵为 $O_{J,B}(L_X^{-2})$。至多使用 $N$ 块的自适应方案是 $N$ 个完整块上的通道。相对熵可加性、数据处理和 Pinsker 不等式给出固定误差上限下的 $N=\Omega_{J,B}(L_X^2)$。
+
+每块一次 Pauli $Z$ 测量即可达到此量级。在零假设下其均值为零，实际备择下的均值为
+$$
+\int_J\sqrt v\,d\rho_X
+=-L_X^{-1}\int_J\sqrt v\,\operatorname{artanh}(\sqrt v)\,d\nu(v)+O_J(X^{-1/2}).
+$$
+主项中的积分为正。以主项负均值的一半作为样本均值的判别阈值。$X$ 充分大时，两侧到阈值的间隔均至少为 $L_X^{-1}$ 的正常数倍。由 Hoeffding 不等式，$O_J(L_X^2)$ 个独立块即可满足固定的误差上限。

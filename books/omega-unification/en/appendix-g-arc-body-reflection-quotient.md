@@ -210,3 +210,35 @@ $$
 \qquad(\ell\le n\le B).
 $$
 The squared norm of this random vector is at most $4(n+1)^2/b_{B,n}^2$ by the addition formula. Averaging $N$ blocks divides the mean squared estimation error bound by $N$. The mean vector vanishes under the null. Under an alternative, the spherical Jackson approximation above supplies a degree-$n$ polynomial with $L^2$ norm at most two and defect pairing at least $\delta/2$, once $n=\lceil C'/\delta\rceil$ with $C'$ large enough. The true moment vector thus has norm at least $\delta/4$. Reject if the estimated norm exceeds $\delta/8$. Markov's inequality gives both error caps for $N\ge C(n+1)^2/(\delta^2 b_{B,n}^2)$. For $B\ge2n$ the reciprocal multiplier bound gives the claimed cost.
+
+### Fixed-copy detection of the actual finite zeta sign split {#ou-hopf-actual-zeta-block-cost}
+
+Use the signed resolvent law on a fixed interior band $J\subset(0,1)$ of positive length. Let $\nu_X$ be its radial probability law, $\rho_X$ its positive-minus-negative radial probability, $L_X=\log(\sqrt X/(2\pi))$, and $\nu$ the limiting conditional arcsine law. The spectral estimates give $W_1(\nu_X,\nu)=O_J(X^{-1/2})$ and
+$$
+\bigl\|\rho_X+L_X^{-1}\operatorname{artanh}(\sqrt v)\nu\bigr\|_{\rm BL}=O_J(X^{-1/2}).
+$$
+These estimates use the book's frozen classical RH source for the real ordinate model. [Finite spectral law and signed expansion](appendix-g-paired-reciprocity-spectral-bands.md#ou-native-actual-zeta-reflection-calibration)
+
+Embed the signed radius as $x_\pm(v)=(\sqrt{1-v},0,\pm\sqrt v)$ on the Bloch sphere. The actual signed law in this meridian is the alternative. The null splits the same $\nu_X$ equally between the two directions. Each independent block draws an unreported direction and supplies at most $B$ conditionally independent pure qubit copies. For each fixed $B\ge1$ and fixed positive error caps with sum less than one, the optimal number of independent blocks is of order $(\log X)^2$ as $X\to\infty$. The lower bound allows collective and adaptive measurements across the blocks.
+
+Let $R_\pm(v)=\rho_{x_\pm(v)}$ and pad each block to $B$ copies. The null state and alternative difference are
+$$
+\tau_{0,X}=\tfrac12\int_J(R_+^{\otimes B}+R_-^{\otimes B})\,d\nu_X,\qquad
+\Delta_X=\tau_{1,X}-\tau_{0,X}=\tfrac12\int_J(R_+^{\otimes B}-R_-^{\otimes B})\,d\rho_X.
+$$
+For fixed $B$ the matrix entries are bounded Lipschitz functions on $J$, so $\tau_{0,X}$ converges to $\tau_{0,\infty}$ in operator norm and $\|\Delta_X\|_2=O_{J,B}(L_X^{-1})$ in Hilbert–Schmidt norm. These states are supported on the symmetric $B$-copy subspace. The limiting null is positive definite there. On the positive branch the two real coordinates of the pure state are $\sqrt{(1+\sqrt v)/2}$ and $\sqrt{(1-\sqrt v)/2}$. Their ratio ranges over an interval with nonempty interior. Pairing any nonzero symmetric vector with the tensor power of this state and dividing by the first coordinate to power $B$ gives a nonzero polynomial of degree at most $B$ in that ratio. Its squared modulus has positive integral under $\nu$. Thus $\tau_{0,X}$ has a positive spectral lower bound on the symmetric subspace for all sufficiently large $X$.
+
+In the eigenbases of $\tau_1,\tau_0$, with eigenvalues $p_i,q_j$ and squared overlaps $w_{ij}$, the relative entropy is the expectation of $\log(p_i/q_j)$ under the weights $p_iw_{ij}$. The $q_j$ are positive on the shared subspace. Jensen's inequality and $\operatorname{tr}\Delta=0$ give
+$$
+D(\tau_1\|\tau_0)\le \log\operatorname{tr}(\tau_1^2\tau_0^{-1})
+=\log\bigl(1+\operatorname{tr}(\Delta^2\tau_0^{-1})\bigr)
+\le\operatorname{tr}(\Delta^2\tau_0^{-1}).
+$$
+The relative entropy per padded block is therefore $O_{J,B}(L_X^{-2})$. An adaptive protocol using at most $N$ blocks is a channel of $N$ full blocks. Relative-entropy additivity, data processing and Pinsker's inequality give $N=\Omega_{J,B}(L_X^2)$ for fixed error caps.
+
+One Pauli $Z$ measurement per block attains the order. Under the null its mean is zero. Under the actual alternative its mean is
+$$
+\int_J\sqrt v\,d\rho_X
+=-L_X^{-1}\int_J\sqrt v\,\operatorname{artanh}(\sqrt v)\,d\nu(v)+O_J(X^{-1/2}).
+$$
+The integral in the leading term is positive. Threshold the sample mean at half the leading negative mean. For large $X$ both margins are positive multiples of $L_X^{-1}$, so Hoeffding's inequality gives the fixed error caps using $O_J(L_X^2)$ independent blocks.
