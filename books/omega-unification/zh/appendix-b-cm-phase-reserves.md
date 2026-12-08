@@ -1,0 +1,203 @@
+# CM 归一化相位余量与磁能商 {#sec-ou-appb-cm-phase-reserves}
+
+[相位网络与支撑奇偶性](appendix-b-cm-phase-cycles.md)区分了哪些支撑普遍保正。本页转向定量问题：一个来源取模后损失多少谱隙？先用单元素平方 Gram 消去得到严格半弦长与平方正弦界，再把全部相位放入同一加权能量。所有新增论证均为完整手工推导（`ARGUED`），未经 Lean 验证。
+
+背景仍是 [76,149 行的 `grh-compact` 及 Brox、Rubinstein 简化](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)与已有的经典 RH、Dirichlet GRH 冻结结论。以下有限矩阵论证不扩展到一般 Dedekind、Hecke、Artin GRH、零点单重性或独立的完整人类 RH 证明。
+
+## 任意维数中的锐相位余量 {#sec-ou-appb-cm-phase-edge-reserves}
+
+不等对角元的系数二并非归一化后仍最优。下面给出完整手工推导（`ARGUED`，未经 Lean 验证）：相同模长使平方 Gram 矩阵的一个对角差消失，得到任意维的半弦长界；若同一规约后只剩一个相位，取模损失还有平方正弦界。四环的最小边模长界及其锐性随之得到。
+
+令 $A=\begin{pmatrix}I_h&B\\B^*&I_k\end{pmatrix}$，$B\in\mathbb C^{h\times k}$，$h,k\ge1$，并令 $M(A)_{ij}=|A_{ij}|$。全部范数仍是欧氏算子范数。奇异值分解给出特征值 $1\pm\sigma_j(B)$，维数不等时只多出特征值 $1$，故
+
+$$
+\begin{aligned}
+\lambda_{\min}A&=1-\|B\|,&\lambda_{\min}M(A)&=1-\|\,|B|\,\|,\\
+\delta:=\lambda_{\min}A-\lambda_{\min}M(A)&=\|\,|B|\,\|-\|B\|\ge0.
+\end{aligned}
+$$
+
+最后一个不等式由逐坐标 $|Bx|\le|B||x|$ 得到，无需 $A\succeq0$。
+
+**平方 Gram 差只作用于两个正交方向。** 设 $X,Y\in\mathbb C^{h\times k}$ 仅在 $(i,j)$ 处不同，且 $|X_{ij}|=|Y_{ij}|=t$。置 $d=X_{ij}-Y_{ij}$、$q=\|X\|$、$p=\|Y\|$，并令 $r,c\ge0$、$r^2=\sum_{\ell\ne j}|X_{i\ell}|^2,\quad c^2=\sum_{a\ne i}|X_{aj}|^2,\quad \alpha=\min(r,c),\quad\beta=\max(r,c)$。
+
+取坐标单位向量 $e=e_j$，令 $w_j=0$、$w_\ell=\overline{X_{i\ell}}$（$\ell\ne j$），则 $w\perp e$、$\|w\|=r$。逐项展开得到 $H:=X^*X-Y^*Y=dwe^*+\bar d ew^*,\qquad \|H\|=|d|r$。
+
+这里 $(j,j)$ 元因相同模长而消失。对任意向量 $v$，正交性给出 $\|Hv\|^2=|d|^2(r^2|v_j|^2+|w^*v|^2)\le|d|^2r^2\|v\|^2$，其中 Cauchy–Schwarz 只用于 $v$ 的非 $j$ 分量；$v=e$ 时达到等号，$r=0$ 时同样成立。由 $\|X^*X\|=q^2$ 及逆三角不等式得 $|q^2-p^2|\le|d|r$。对伴随矩阵重复即得上界 $|d|c$。两个范数都不小于各自选定行、列的欧氏长度，故 $q,p\ge\sqrt{t^2+\beta^2}$。若 $d\ne0$，则 $t>0$，因而
+
+$$
+|q-p|\le\frac{|d|\alpha}{q+p}\le\frac{|d|\alpha}{2\sqrt{t^2+\beta^2}}<\frac{|d|}{2}=t\sin(\vartheta/2),\qquad0<\vartheta\le\pi,
+$$
+
+其中 $\vartheta$ 是两相位的主夹角。$d=0$ 时范数相同；$r=0$ 或 $c=0$ 时平方 Gram 计算也给出 $q=p$，包括任一维为一的情况。这个证明无需其他元素非负、来源正定或极大奇异值单重。
+
+**仅剩一个相位时，取模再省一个正弦因子。** 先固定行列单位相位，使 $B$ 除 $(i,j)$ 外均为非负实数，并写 $B_{ij}=te^{i\theta}$、$P=|B|$。按 $B$ 的行列定义 $r,c,\alpha,\beta$，现置 $q=\|P\|$、$p=\|B\|$。存在实非负单位向量 $v$ 使 $\|Pv\|=q$：有限维紧性先给极大向量，逐坐标取绝对值不减其像的范数。于是
+
+$$
+q^2-p^2\le\|Pv\|^2-\|Bv\|^2=2t(1-\cos\theta)v_j\sum_{\ell\ne j}P_{i\ell}v_\ell\le t(1-\cos\theta)r.
+$$
+
+最后一步用 Cauchy–Schwarz 及 $2v_j\|v_{\ne j}\|\le1$；虚部因 $v$ 为实数而消去。对伴随重复给出 $c$，再用相同正分母，得到
+
+$$
+0\le\delta\le\frac{t(1-\cos\theta)\alpha}{q+p}<E:=t\sin^2(\theta/2)=\frac{|B_{ij}-t|^2}{4t}\qquad(E>0).
+$$
+
+$t=0$ 时定义 $E=0$；$E=0$ 时 $B=P$、$\delta=0$。因此 $A\succeq\mu I$ 蕴含 $M(A)\succ(\mu-E)I$（$E>0$），$\mu\ge E>0$ 已保证正定，包括阈值等号；零预算保留原余量。角度和模长始终属于这同一个规约。四环四边均非零时，任取一边，沿其余三边的路径选相位，便有 $\delta<t$；若缺边，支撑为森林，全部相位可消去而 $\delta=0$。故损失不超过四条边的最小模长，也涵盖奇异来源。
+
+**多个相位逐次修复。** 固定一组行列相位，使有限集合 $F$ 外元素均非负。逐个把 $F$ 中元素改为其模长，记各步主夹角为 $\vartheta_{ij}$，零元素角度置零。每步只用一般半弦长界，相加得到
+
+$$
+T=\sum_{(i,j)\in F}|B_{ij}|\sin(\vartheta_{ij}/2),\qquad0\le\delta<T,\qquad M(A)\succ(\mu-T)I\quad(A\succeq\mu I,\ T>0).
+$$
+
+$T=0$ 时损失为零。故 $\mu\ge T>0$ 保证正定，而 $\mu=T=0$ 只保证半正定。$T\le T_0:=\sum_F|B_{ij}|$ 也保留此前的模长预算：$T_0>0$ 时 $\delta<T_0$。删一边后若余图环相位平衡，可用单相位平方正弦界；任意无弦偶环均满足，因为删边后是路径。多步中的目标通常还含别的相位，所以不能直接把 $T$ 换成平方正弦之和。两种预算都是加权模长和，并非尾部算子范数；一般掩码下模长和甚至超过尾范数两倍，不替换任意尾部的系数二。
+
+**同一有理族给出锐性及其两种尺度。** 对整数 $m\ge2$，置 $d=m^2+1$、$u=(m^2-1)/d$、$v=2m/d$，则 $u^2+v^2=1$。令 $B_r=r\begin{pmatrix}u&-v\\v&u\end{pmatrix}$，$0<r<1$，以此构成 $A_r$。由于 $B_r^TB_r=r^2I_2$，来源最小特征值恰为 $\mu_r=1-r$；模的最小特征值为 $1-r(u+v)$，可在向量 $(1,1,-1,-1)$ 上取到。删去 $03$ 边，$t_r=rv$，而
+
+$$
+\frac{\mu_r-\lambda_{\min}M(A_r)}{t_r}
+=\frac{u+v-1}{v}=1-\frac1m.
+$$
+
+任给 $c<1$，取整数 $m>1/(1-c)$，该向量就使 $M(A_r)-(\mu_r-ct_r)I$ 的二次型为负。故系数一是上确界，四条边均正时不会达到等号。两种径向尺度还区分了不同现象。
+
+取 $r=u$，则 $\mu_r=2/d$，且
+
+$$
+\lambda_{\min}M(A_u)=-\frac{2m(m^2-2m-1)}{d^2}<0\qquad(m\ge3).
+$$
+
+每个真主支撑都是森林，换规后等于自身模，故所有真主取模块仍正定。整数 Gram 证书也可显式写出：置 $D=d^2$，则
+
+$$
+C_m=\begin{pmatrix}
+D&0&(m^2-1)^2&-2m(m^2-1)\\
+0&D&2m(m^2-1)&(m^2-1)^2\\
+0&0&2md&0\\0&0&0&2md
+\end{pmatrix},\qquad C_m^TC_m=D^2A_u.
+$$
+
+事实上 $C_m/D=\begin{pmatrix}I_2&B_u\\0&vI_2\end{pmatrix}$，相乘即得恒等式。此族首个不定模例子 $m=3$ 有来源谱隙 $1/5$、模谱隙 $-3/25$；其中来源是四个整数行 $(25,0,16,-12)$、$(0,25,12,16)$、$(0,0,15,0)$、$(0,0,0,15)$ 所组成矩阵的列 Gram 矩阵除以 $625$。
+
+改取 $r=3/5$，来源谱隙恒为 $2/5$，最大特征值恒为 $8/5$，条件数恒为 $4$，损失比仍是 $1-1/m$。模保持正定，因为 $u+v\le\sqrt2<5/3$。整数 Gram 因子为四行 $(5d,0,3(m^2-1),-6m)$、$(0,5d,6m,3(m^2-1))$、$(0,0,4d,0)$、$(0,0,0,4d)$，其 Gram 矩阵等于 $(5d)^2A_{3/5}$：相应有理因子的右下块为 $(4/5)I_2$。因此锐性不依赖来源接近奇异；第一种尺度展示不定模，第二种尺度展示固定正谱隙下的最优损失。把 $B_r$ 补零嵌入任意 $h,k\ge2$ 的矩形，两个范数与所改单元素模长不变，Gram 来源只增加单位特征值，所以每个固定矩形维数中的系数一均最优；这不声称每种更长无弦环各自的最优常数。
+
+**固定非零夹角的半弦长锐性。** 在上述 $r=3/5$ 的族中，把负元素 $-rv$ 改为 $-rve^{i\vartheta}$，得到 $Y$；原矩阵记为 $X=B_r$。令 $s=\sin(\vartheta/2)>0$，直接相乘得 $\|X\|=r$、$\|Y\|=r\sqrt{1+2uvs}$，从而 $\frac{\|Y\|-\|X\|}{rv s}=\frac{2u}{\sqrt{1+2uvs}+1}\longrightarrow1\qquad(m\longrightarrow\infty)$。
+
+来源谱隙仍恰为 $2/5$、条件数为 $4$，目标也正定，因为 $\|Y\|\le r\sqrt2<1$。补零保持锐性于每个固定 $h,k\ge2$ 的矩形。但除 $\vartheta=\pi$ 外，此处 $Y$ 并非 $|X|$，不能用这个族声称每个角度的取模锐性。
+
+**固定非零夹角的取模锐性。** 对整数 $m\ge2$，置 $R=m^3$、$X_\theta=\begin{pmatrix}R&e^{i\theta}\\m&R\end{pmatrix}$、$P=|X_\theta|$。令 $s^2=\sin^2(\theta/2)>0$，并置 $D_\theta=4R^2(m^2+1+2m\cos\theta)+(m^2-1)^2,\qquad q_\theta=\sqrt{\frac{2R^2+m^2+1+\sqrt{D_\theta}}2}$。
+
+特征方程给出 $\|X_\theta\|=q_\theta$、$\|P\|=q_0$；由 $D_0-D_\theta=16R^2ms^2$ 连续有理化两次，得到
+
+$$
+\frac{q_0-q_\theta}{s^2}=\frac{8R^2m}{(\sqrt{D_0}+\sqrt{D_\theta})(q_0+q_\theta)}\ge\frac{2R^2m}{(2R(m+1)+m^2-1)(R+m)}\longrightarrow1.
+$$
+
+此处使用 $D_\theta\le D_0$、$\sqrt{D_0}\le2R(m+1)+m^2-1$ 及 $q_\theta\le q_0\le R+m$；最后一界来自对 $RI$ 与范数为 $m$ 的非对角矩阵使用三角不等式。严格上界已证为一，故每个非零相位的平方正弦系数一都最优。共同缩放 $(3/5)/(R+m)$ 后，两种二分 Gram 矩阵的谱隙至少 $2/5$、条件数至多 $4$；补零给出任意固定 $h,k\ge2$。这不声称谱隙恰为 $2/5$ 或此第二族有已给出的整数 Gram 因子。
+
+**对角归一化保留的是哪个度量？** 对二分来源 $H$，若对角 $d_i>0$，置 $D_0=\operatorname{diag}(d_i)$、$A=D_0^{-1/2}HD_0^{-1/2}$；两侧内部的非对角元均为零。正对角合同与逐项模可交换。删边 $ij$ 后若余图环相位平衡，先固定使余边非负的规约，再令 $t=|H_{ij}|/\sqrt{d_id_j}$、$\theta$ 为这条归一化边的剩余相位。于是 $H\succeq\mu D_0$ 蕴含
+
+$$
+M(H)\succ(\mu-t\sin^2(\theta/2))D_0\qquad(t\sin^2(\theta/2)>0).
+$$
+
+预算为零时保留原余量；较弱的 $M(H)\succeq(\mu-t)D_0$ 及四环最小归一化边模长界也保留。这是 $D_0$ 度量中的相对界，不能保持未归一化欧氏谱隙或尾范数的原数值，故与前节系数二的锐性相容。一般非二分单位对角来源不适用上述分块奇异值论证。上述有理族不声称原生 CM 实现、任意参数的固定宽度范围验收、十一扇区或四次幂改进。多个相位的共同控制则需要保留同一来源的模长与奇异向量权重。
+
+## 同一规约中的联合相位能量 {#sec-ou-appb-cm-joint-phase-energy}
+
+逐边修复中的中间矩阵可能仍带相位，因此不能直接累加平方正弦界。若保留整个模矩阵的极大奇异向量，则可在一次共同规约中得到二次能量证书；代价是需要额外的来源权重，而且这个新界不再严格。
+
+置 $P=|B|$、$\sigma=\|P\|$。空维数或 $P=0$ 时损失为零；其余情况取非负实单位向量 $u,v$ 使
+
+$$
+Pv=\sigma u,\qquad P^Tu=\sigma v,\qquad u^TPv=\sigma.
+$$
+
+这样的向量总存在，无需不可约性：单位球紧性给极大右向量，逐坐标取模不减其像的范数，故可取 $v\ge0$；令 $u=Pv/\sigma$。由 $\|P^T\|=\sigma$ 及 $v^TP^Tu=\sigma$，Cauchy–Schwarz 等号给出第二个方程。允许坐标为零。
+
+非零元素处令 $z_{ij}=B_{ij}/P_{ij}$，零元素处令 $z_{ij}=1$，并置 $w_{ij}=P_{ij}u_iv_j$。于是 $|z_{ij}|=1$、$\sum_{ij}w_{ij}=\sigma$。对任意单位行相位 $r_i$、列相位 $c_j$，定义
+
+$$
+\begin{aligned}
+E(r,c)&=\sum_{ij}w_{ij}|\bar r_i z_{ij}c_j-1|^2
+       =\sum_{ij}w_{ij}|r_i-z_{ij}c_j|^2,\\
+0\le\delta&=\sigma-\|B\|\le E(r,c)/2.
+\end{aligned}
+$$
+
+**完整证明与角度界。** 令 $x_i=u_ir_i$、$y_j=v_jc_j$，二者均为单位向量。由 $|q-1|^2=2-2\Re q$（$|q|=1$），直接展开得 $\Re(x^*By)=\sigma-E(r,c)/2\le|x^*By|\le\|B\|$，即得上界；下界仍由逐项模支配给出。有限个单位圆的乘积紧致，故连续函数 $E$ 达到最小值 $E_*$，同一上界也适用于 $E_*/2$。实际使用只需一个通过检验的规约，无需求解极小值。
+
+若这个共同规约的主剩余角为 $\psi_{ij}$，则
+
+$$
+\delta\le\sum_{ij}w_{ij}(1-\cos\psi_{ij})
+\le\tfrac12\sum_{ij}w_{ij}\psi_{ij}^2.
+$$
+
+特别是 $|\psi_{ij}|\le\eta\le\pi$ 时，$\delta\le\sigma(1-\cos\eta)$。森林支撑可沿边传播相位，令 $E=0$；一行或一列同样如此。一般地 $E_*=0$ 恰表示正权重支撑上的相位平衡，因为达到极小值时每项都非负。权重为零的边可能遮去实际来源元素，不能由此推断完整来源平衡。
+
+**锐性及不能接受的阈值等号。** 取 $a>0$、$-\pi\le\theta\le\pi$、$t=\theta/4$，并置
+
+$$
+B=a\begin{pmatrix}1&1\\1&e^{i\theta}\end{pmatrix},\quad
+u=v=(1,1)/\sqrt2,\quad
+r=(1,e^{2it}),\quad c=(e^{it},e^{-it}).
+$$
+
+规约后的四个相位为 $\begin{pmatrix}e^{it}&e^{-it}\\e^{-it}&e^{it}\end{pmatrix}$，每边权重为 $a/2$，故 $E=4a(1-\cos t)$。相乘得两个奇异值 $2a\cos t$、$2a|\sin t|$，前者在 $|t|\le\pi/4$ 时较大。因此 $\delta=2a(1-\cos t)=E/2$；结合已证上界，这个规约也达到 $E_*$。任一非零主夹角都证明系数 $1/2$ 最优；余弦展开给小角损失 $a\theta^2/16+O(\theta^4)$。这个秩一模族不加强前面的任意补全单元素常数。
+
+对前述二分 Gram 来源，联合证书给出
+
+$$
+A\succeq\mu I\quad\Longrightarrow\quad M(A)\succeq(\mu-E/2)I.
+$$
+
+正定性的充分条件是 $\mu>E/2$。等号处确实可能奇异：取 $a=1/2$、$q=(12+5i)/13$、$e^{i\theta}=q^4=(-239+28560i)/28561$。这里 $t=\arg q\in(0,\pi/4)$，故 $\|P\|=1$、$\|B\|=12/13$，来源谱隙 $\mu=1/13=E_*/2$，而 $\lambda_{\min}M(A)=0$。此非严格界不能继承前面单相位严格界接受等号的结论。
+
+## 磁能商何时精确等于损失？ {#sec-ou-appb-cm-magnetic-quotient}
+
+仍用上述极大奇异向量。对任意复向量 $f,g$，令
+
+$$
+\begin{aligned}
+Q(f,g)&=\sum_{ij}w_{ij}|f_i-z_{ij}g_j|^2,\\
+N(f,g)&=\sum_i u_i^2|f_i|^2+\sum_jv_j^2|g_j|^2,\\
+C_B&=\begin{pmatrix}0&B\\B^*&0\end{pmatrix},\qquad
+h=(u\mathbin{\cdot}f,v\mathbin{\cdot}g),\\
+Q(f,g)&=h^*(\sigma I-C_B)h,\qquad N(f,g)=\|h\|^2.
+\end{aligned}
+$$
+
+这里点乘逐坐标进行。平方展开中，$|f_i|^2$ 的系数为 $\sum_jP_{ij}u_iv_j=\sigma u_i^2$；列项同理，交叉项是 $-2\Re\sum_{ij}w_{ij}\bar f_i z_{ij}g_j$，故恒等式成立，也允许零坐标。这个带输运相位的二分图，其顶点质量为 $u_i^2,v_j^2$，加权度为质量的 $\sigma$ 倍。
+
+若这组 $u,v$ 的**每个坐标都严格为正**，则 $(f,g)\mapsto h$ 是整个坐标空间上的双射。$C_B$ 的最大特征值是 $\|B\|$：极大奇异向量给相应特征向量，反向上界由 $2|x^*By|\le\|B\|(\|x\|^2+\|y\|^2)$ 给出。有限维 Rayleigh 原理遂给精确磁能商
+
+$$
+\delta=\min_{N(f,g)>0}\frac{Q(f,g)}{N(f,g)}.
+$$
+
+按非零标量缩放，等价于在 $N=1$ 上极小化；严格正坐标使该集合紧致，故极小值达到。限制 $f=r,g=c$ 为单位相位时，$N=2$，只恢复前面的上界；精确商还允许振幅变化。
+
+**两个不能删去的区别。** 若坐标为零，恒等式仍成立，但替换不再满射。取 $P=\operatorname{diag}(2\mathbf1_{2\times2},3)$、$B=\operatorname{diag}(2\begin{pmatrix}1&1\\1&-1\end{pmatrix},3)$ 及 $u=v=(1,1,0)/\sqrt2$。这时 $\sigma=4$、$\|B\|=3$，完整损失为 $1$；商只看首块，其极小值为 $4-2\sqrt2>1$，最后一个严格号由 $9>8$ 得到。模矩阵的最大奇异值单重也不能补回遗漏坐标。
+
+即使所有权重严格为正，纯相位优化也未必精确。取 $B=\begin{pmatrix}1&1&1\\1&1&-1\end{pmatrix}$，则 $P=\mathbf1_{2\times3}$、$\sigma=\sqrt6$、$\|B\|=2$、$u=(1,1)/\sqrt2$、$v=(1,1,1)/\sqrt3$。固定两行的相对相位 $\alpha$，逐列优化相位后，最大实配对为 $(2|1+e^{i\alpha}|+|1-e^{i\alpha}|)/\sqrt6=(4|\cos(\alpha/2)|+2|\sin(\alpha/2)|)/\sqrt6$。Cauchy–Schwarz 给达到的最大值 $\sqrt{10/3}<2$，故 $E_*/2=\sqrt6-\sqrt{10/3}>\sqrt6-2=\delta$。此例的模逐项正且支撑连通。
+
+**只供给近似权重时的证书。** 现在改取任意非负实向量 $u,v$，不要求单位或极大，重新置 $w_{ij}=P_{ij}u_iv_j$，并按同一公式计算 $E$。若另有已认证上界 $S\ge\|P\|$，令 $N=\|u\|^2+\|v\|^2>0$、$K=\sum_{ij}w_{ij}$。测试向量 $h=(u\mathbin{\cdot}r,v\mathbin{\cdot}c)$ 满足 $h^*C_Bh=2K-E$、$\|h\|^2=N$，故
+
+$$
+0\le\delta\le S-\frac{2K}{N}+\frac{E}{N}.
+$$
+
+右端非负，因为 $2K\le\|P\|N\le SN$。一整个向量为零时，这只给平凡上界 $S$。近似权重本身不认证 $S$；一个充分供给是正权重 Schur 检验：若 $u_i,v_j>0$、$S\ge0$，且逐坐标 $Pv\le Su$、$P^Tu\le Sv$，则对任意 $x,y$，加权 $2ab\le a^2+b^2$ 给出
+
+$$
+2\sum_{ij}P_{ij}|x_i||y_j|
+\le\sum_i|x_i|^2\frac{(Pv)_i}{u_i}
+ +\sum_j|y_j|^2\frac{(P^Tu)_j}{v_j}
+\le S(\|x\|^2+\|y\|^2).
+$$
+
+取单位 $x,y$ 即有 $\|P\|\le S$。模长容许时，可用有理权重和有理相位坐标逐项检验这些有限条件；这不声称实际原生来源已提供它们。
+
+对正对角的二分来源 $H$，先归一化再应用联合界，就有 $M(H)\succeq(\mu-E/2)D_0$（$H\succeq\mu D_0$）；能量在这个归一化度量中计算。原欧氏谱隙及尾范数不原值转移。一般非二分支撑、原生舍入四次幂的缺失元素、完整 $5632$ 维算子与连续 $17/2$ 目标均保留其原有义务。有限来源的相位可控，并不能消除[全局环障碍](appendix-b-cm-phase-cycles.md#sec-ou-appb-cm-global-cycle-obstruction)。
