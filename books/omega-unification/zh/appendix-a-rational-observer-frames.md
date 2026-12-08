@@ -4,7 +4,7 @@
 
 本页承接[三坐标圆的正规包](appendix-a-rational-arc-clock-classification.md#ou-rational-coordinate-circle-normal-closure)与[全部有理纯单位生成的连通分支](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-rational-quarter-components)，证明标架比较及其对 [D.7 读数选择](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent)的后果。两项已有子群分类的证明仍在所引位置。
 
-若状态扩大为全部非零有理四元数射线，问题转为[有理射线的有限堆商](appendix-a-rational-projective-heap-quotients.md#ou-rational-projective-heap-quotients)：保留未改原生词变换的最少类数为二十四，达到最小值的源相等关系唯一，精确保留本页联合关系 $M$ 的最粗延拓则有一百九十二类。构造、下界与精确延拓泛性质在该页证明，[核唯一性的完整证明](appendix-a-rational-minimum-kernel-uniqueness.md#ou-rational-minimum-kernel-uniqueness)确定任意最小忠实商的同一个源核。本页的十二、四十八类结论始终以有符号范数一群 $G$ 为载体。
+若状态扩大为全部非零有理四元数射线，[最粗原生忠实堆商](appendix-a-rational-projective-heap-quotients.md#ou-rational-projective-heap-quotients)给出全部有限或无限忠实记录的共同因子 $W\cong S_4$。任意抽象正规源核给出忠实作用，当且仅当它包含于显式最大核 $L_*$；每个记录都唯一满射到 $W$，与源映射交换。二十四类最小值及取等时的源关系唯一性由此得到，[完整最大核证明](appendix-a-rational-minimum-kernel-uniqueness.md#ou-rational-minimum-kernel-uniqueness)给出任意核所需的论证。精确保留本页联合关系 $M$ 的最粗延拓另有一百九十二类。本页的十二、四十八类结论始终以有符号范数一群 $G$ 为载体。
 
 ## 状态、标架与已有分类 {#ou-rational-frame-setting}
 
@@ -536,7 +536,8 @@ C_e(t)=\frac{1-t^2+2te}{1+t^2},\qquad t\in2A
 \tag{C79.16}
 $$
 
-满足 $(1-t^2)^2+4t^2=(1+t^2)^2$，故范数为一。其虚部系数被四整除，标量部与 $1$ 之差 $-2t^2/(1+t^2)$ 被八整除；分母在二进处为奇数，在实数中为正。因此这些互异圆点都在 $M$，证明其无限性。两个中心符号都在 $M$，而 $i\in N\setminus M$，给出所述严格包含。
+满足 $(1-t^2)^2+4t^2=(1+t^2)^2$，故范数为一。其虚部系数被四整除，标量部与 $1$ 之差 $-2t^2/(1+t^2)$ 被八整除；分母在二进处为奇数，在实数中为正。若 $C_e(t)=a+be$，则 $1+a=2/(1+t^2)\ne0$，且 $t=b/(1+a)$；参数可以恢复，所以这些圆点互异。
+它们都在 $M$，证明其无限性。两个中心符号都在 $M$，而 $i\in N\setminus M$，给出所述严格包含。
 
 ### 四十八类的有理覆盖与两个因子
 
@@ -804,15 +805,36 @@ $$
 
 完整射影载体是 $\mathcal P=D^\times/\mathbb Q^\times$，并不限于 $G/\{\pm1\}$。
 例如 $1+i$ 的范数二不是有理平方，其射线没有有理范数一代表。
-[二十四类最小值与精确核](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-minimum)
-在每条有理射线上给出满射堆商 $W\cong S_4$，保留全部六十四个字母和一百四十四种原生词变换。
-对每个 $L\triangleleft\mathcal P$，指数二十四且原生作用忠实，当且仅当
-$L=L_*:=\{[h]:c(h)=I\text{ 或 }B\}$。
-所以所有这样的商在原射线上有同一个相等关系；以源单位元的像锚定后，
-到 $W$ 的识别由唯一与源映射交换的同构给出。
+[最大忠实源核与最粗商](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-minimum)
+在每条有理射线上给出满射堆商 $f:\mathcal P\to W\cong S_4$，保留全部六十四个字母和一百四十四种原生词变换。
+对每个抽象正规子群 $L\triangleleft\mathcal P$，
+
+$$
+\begin{aligned}
+&\text{原生作用在 }\mathcal P/L\text{ 上忠实}
+\quad\Longleftrightarrow\quad L\cap A=1\\
+&\quad\Longleftrightarrow\quad L\subseteq L_*:=\{[h]:c(h)=I\text{ 或 }B\}.
+\end{aligned}
+$$
+
+这里 $A\cong A_4$ 为原生 Hurwitz 单位的射影像，$c(h)$ 是共轭矩阵的模四余数，$B$ 为其中心对合。
 [完整任意核证明](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-arbitrary)
-没有预设余数因子化或有符号拉回。在有符号 $G$ 上，这个共同精确拉回是第三个核 $J$，不是 $N$ 或 $N'$。
-这个 $J$ 不表示第三种标架类型，也不同于本页 (7) 的生成并 $J=R$。
+不预设有限指数、连续性、余数因子化或有符号拉回。
+对任意到非空堆的满射忠实记录 $\pi:\mathcal P\to Y$，以 $o=\pi(1)$ 锚定并记其正规核为 $L$，存在唯一满射堆映射
+
+$$
+\beta:Y\longrightarrow W,\qquad \beta\circ\pi=f,\qquad\beta(o)=I.
+$$
+
+因此所有忠实记录都确定二十四类记录。它们自己的精确源关系仍为 $[x]^{-1}[y]\in L$，
+细于 $c(x)^{\mathsf T}c(y)\in\{I,B\}$；两个关系对全部源点对相同，当且仅当 $L=L_*$。
+每条 $\beta$ 纤维的基数为 $[L_*:L]$，有限时 $|Y|=24[L_*:L]$。
+所以二十四类最小值只在 $L=L_*$ 达到，此时 $\beta$ 为唯一与源映射交换的锚定同构。
+更细的忠实商仍可存在，例如 $L=1$ 的无限商；并非每个忠实靶群都为 $S_4$。
+
+构造 $W$ 在有符号 $G$ 上的精确拉回是第三个核 $J$，不同于 $N,N'$；
+一般忠实 $L$ 的拉回只须包含于这个 $J$。
+这里的 $J$ 不是第三种标架类型，也不同于本页 (7) 的生成并 $J=R$。
 [限制与不能延拓的关系](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-restrictions)
 证明固定 $N,N'$ 均不能精确延拓到任何完整载体堆商；精确 $R$ 延拓最少六类，但丢失原生轴向作用。
 
@@ -820,7 +842,7 @@ $L=L_*:=\{[h]:c(h)=I\text{ 或 }B\}$。
 是共轭在 $F=G/M$ 上的像 $Q_M$，恰有一百九十二个状态。
 任意有限或无限精确 $M$ 延拓都唯一自然满射到它；有限目标的类数至少一百九十二，取等当且仅当核为 $K_M$。
 自然粗化 $Q_M\to W$ 的纤维为八，在 $G$ 像上的纤维为四。
-遍及所有有限或无限原生忠实商的最大核问题仍[开放](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-boundaries)；二十四指数下的源核唯一性不证明这种最大性。
+这项指定拉回的泛性质，与全部忠实商都映到 $W$ 的最大核结论，各自保留其信息要求。
 
 ## D.7 应保留哪一种记录？ {#ou-rational-frame-readout-decision}
 
@@ -832,7 +854,7 @@ D.7 的[原生三元下降](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.
 | 全部标架关系的共同粗化 | $G/R\cong C_3$，三状态类 | 只剩循环平移；整个堆阿贝尔 |
 | 同一有符号 $G$ 输入的全部原标架观察 | $(qN,qN')$，四十八个兼容对，等价于 $qM$ | 最粗共同细化；保留全部一百四十四种射影原生词变换 |
 | 在有符号 $G$ 上只保留完整射影原生词变换 | 不改变字典的 $G/N'$，十二状态类 | 同样的一百四十四种变换；$G$ 的堆商对此任务的最小类数 |
-| 在全部 $\mathcal P$ 上保留原生词变换 | $W\cong S_4$，二十四状态类 | 唯一的最小忠实源关系，核 $L_*$；在 $G$ 上的精确核为第三个拉回 $J$ |
+| 在全部 $\mathcal P$ 上保留原生词变换 | $W\cong S_4$，二十四状态类 | 最大源核 $L_*$；每个有限或无限忠实记录都唯一映到 $W$，二十四类取等核唯一；$W$ 的精确有符号拉回为 $J$ |
 | 将有符号 $M$ 关系精确延拓到 $\mathcal P$ | $Q_M$，一百九十二状态类 | 所有有限或无限精确 $M$ 延拓的最粗者 |
 | 将固定 $N$ 或 $N'$ 关系精确延拓到 $\mathcal P$ | 不存在 | 有理共轭交换这两个不同核 |
 | 将有符号 $R$ 关系精确延拓到 $\mathcal P$ | $S_3$，六状态类 | 最少六类；作用不忠实，丢失原生轴向 $V_4$ |
@@ -891,7 +913,7 @@ $$
 
 正规包、$A_4$ 商与 $R/N\simeq V_4$ 来自[有理弧体状态与等钟输运](appendix-a-rational-arc-clock-classification.md#ou-rational-circle-closure-statement)，特别是[两个全局包含关系](appendix-a-rational-arc-clock-classification.md#ou-rational-circle-closure-global)及[纯单位比较](appendix-a-rational-arc-clock-classification.md#ou-rational-circle-closure-universal)。$R=G\cap\mathbb Z_{(2)}^4$ 和三阶商来自[三类标签](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-rational-quarter-path-three-classes)及[有限象限路径的连通分支](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-rational-quarter-components)。这些都是全部有符号有理单位、全部有理纯单位步和有限词上的书面结论。
 
-所引全局分类使用 Yoav Segev 与 Gary M. Seitz，*Anisotropic groups of type $A_n$ and the commuting graph of finite simple groups*，*Pacific Journal of Mathematics* **202**(1)（2002），125–225 页，[DOI 10.2140/pjm.2002.202.125](https://doi.org/10.2140/pjm.2002.202.125)，[出版社原文第 125–126 页](https://msp.org/pjm/2002/202-1/pjm-v202-n1-p07-s.pdf)。第 125 页的 Margulis–Platonov 陈述处理数域上单连通单群的非中心抽象正规子群，局部乘积仅取非阿基米德各向异性位，正规子群无需有限指数；第 126 页定理 2 证明 $\mathrm{SL}_{1,D}$ 情形。在有理 Hamilton 情形，$D$ 为维数四、次数二的中心除代数，范数一群为 $\mathrm{SL}_2$ 的单连通内形式，相关有限位集合为 $\{2\}$，不含实位。[正规包证明中的适用条件](appendix-a-rational-arc-clock-classification.md#ou-rational-circle-closure-mp)给出局部与非中心性核对。本页通过 (4) 使用这些分类，不另作该外部定理的应用或重证。最小源核唯一性的[独立有符号应用](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-signed-local)在其完整证明中核对任意拉回核的条件。
+所引全局分类使用 Yoav Segev 与 Gary M. Seitz，*Anisotropic groups of type $A_n$ and the commuting graph of finite simple groups*，*Pacific Journal of Mathematics* **202**(1)（2002），125–225 页，[DOI 10.2140/pjm.2002.202.125](https://doi.org/10.2140/pjm.2002.202.125)，[出版社原文第 125–126 页](https://msp.org/pjm/2002/202-1/pjm-v202-n1-p07-s.pdf)。第 125 页的 Margulis–Platonov 陈述处理数域上单连通单群的非中心抽象正规子群，局部乘积仅取非阿基米德各向异性位，正规子群无需有限指数；第 126 页定理 2 证明 $\mathrm{SL}_{1,D}$ 情形。在有理 Hamilton 情形，$D$ 为维数四、次数二的中心除代数，范数一群为 $\mathrm{SL}_2$ 的单连通内形式，相关有限位集合为 $\{2\}$，不含实位。[正规包证明中的适用条件](appendix-a-rational-arc-clock-classification.md#ou-rational-circle-closure-mp)给出局部与非中心性核对。本页通过 (4) 使用这些分类，不另作该外部定理的应用或重证。最大原生忠实核的[独立有符号应用](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-signed-local)在其完整证明中区分中心拉回，并对非中心拉回核逐项核对条件。
 
 原生作用沿用[《量子几何》§38.18 的字面八卦与双侧旋子](https://github.com/the-omega-institute/trureturing-books/blob/c1db5da55f992ce13107d8e534005702352a4c0e/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)及[六素数编码与原生群](https://github.com/the-omega-institute/trureturing-books/blob/c1db5da55f992ce13107d8e534005702352a4c0e/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)。二十四、二百八十八、一百四十四阶群是这些原文中的已有结构；(C79.29)、(C79.32)、(C79.37) 保留其符号和乘法次序。三十六类投影及其截面见[原生门商的相干提升](https://github.com/the-omega-institute/trureturing-books/blob/c1db5da55f992ce13107d8e534005702352a4c0e/books/omega-unification/zh/appendix-a-native-quotient-sections.md#ou-native-gate-quotient-sections)。该页的模整数单输入读数有不同载体，不与 (C79.34) 的端点界冲突。
 

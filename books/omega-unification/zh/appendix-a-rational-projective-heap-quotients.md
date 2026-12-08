@@ -1,8 +1,8 @@
-# 有理四元数射线的有限堆商 {#ou-rational-projective-heap-quotients}
+# 有理四元数射线的最粗原生忠实堆商 {#ou-rational-projective-heap-quotients}
 
-`ARGUED` 把状态从有理范数一四元数扩大到全部非零有理四元数射线后，最少多少个可复合状态类能保留原生字典的全部词变换？答案是 **24**，而且达到此最小值的源相等关系唯一：共轭矩阵模四为 $I$ 或显式中心对合 $B$ 的射线恰构成其核 $L_*$。每个这样的二十四类堆商，选源单位元的像为原点后，都经唯一与源映射交换的同构识别为 $W\cong S_4$。若另要求在原有符号状态上精确保留全部标架的联合关系 $M$，则最粗精确延拓有 **192** 个状态。前一任务只要求保留变换，后一任务还指定有符号拉回关系；两种最小性不同。
+`ARGUED` 把状态从有理范数一四元数扩大到全部非零有理四元数射线后，哪些相等关系仍能保留原生字典的全部词变换？存在一个最大的容许源关系：共轭矩阵模四为 $I$ 或显式中心对合 $B$ 的射线构成核 $L_*$。任意抽象正规核给出忠实原生作用，当且仅当它包含于 $L_*$。因此每个有限或无限的忠实堆记录都唯一满射到同一个二十四状态商 $W\cong S_4$，并与源映射交换；最少二十四类及达到下界的源核唯一性随之成立。若另要求在原有符号状态上精确保留全部标架的联合关系 $M$，则最粗精确延拓有 **192** 个状态。两个任务保留的信息不同。
 
-[有理观测标架](appendix-a-rational-observer-frames.md#ou-rational-frame-c79-joint-record)已经给出有符号范数一群上的十二类与四十八类记录。本页在 D.6、D.7 使用的完整射影载体上证明构造、下界、精确拉回与泛性质。先以二进整性得到每条有理射线上的模四矩阵，再用有理八面体子群强制二十四类下界；[核唯一性的完整证明](appendix-a-rational-minimum-kernel-uniqueness.md#ou-rational-minimum-kernel-uniqueness)从任意达到下界的核出发，确定同一个源关系。本页另计算在四十八类联合群上的共轭像，得到一百九十二类的最粗精确 $M$ 延拓。证据均为书面代数证明，不新增 Lean 内核验证。
+[有理观测标架](appendix-a-rational-observer-frames.md#ou-rational-frame-c79-joint-record)已经给出有符号范数一群上的十二类与四十八类记录。本页在 D.6、D.7 使用的完整射影载体上构造最粗忠实商，写出其泛性质，并证明各个精确拉回及一百九十二类延拓。[最大核的完整证明](appendix-a-rational-minimum-kernel-uniqueness.md#ou-rational-minimum-kernel-uniqueness)处理任意源核：有符号正规子群定理、二进平方生成和有理标架剪切控制其拉回，交换子与中心化子再将结论推广到全部射线。证据均为书面代数证明，不新增 Lean 内核验证。
 
 ## 载体、字典与堆商范畴 {#ou-projective-heap-setting}
 
@@ -48,11 +48,21 @@ $$
 六素数约定中，依次被 $2,3,5$ 整除给出左侧正号，
 依次被 $7,11,13$ 整除给出右侧正号。右因子使用逆元。
 
-容许的有限记录是从 $\mathcal P$ 到非空有限堆的满射堆映射，并带有 (2) 的下降作用。
-给目标选原点 $o=f(1)$，定义 $a\cdot b=[a,o,b]$、$a^{-1}=[o,a,o]$。
+容许的记录是从 $\mathcal P$ 到任意非空堆 $Y$ 的满射堆映射 $\pi$，并带有 (2) 的下降作用；目标可以有限或无限。
+给目标选原点 $o=\pi(1)$，定义 $a\cdot b=[a,o,b]$、$a^{-1}=[o,a,o]$。
 三元结合律给出结合律与单位元，逆元恒等式为
 $[a,o,[o,a,o]]=[a,a,o]=o$ 和 $[[o,a,o],o,a]=[o,a,a]=o$。
-同样的恒等式把原运算恢复为 $ab^{-1}c$。
+原运算也确实恢复，因为
+
+$$
+\begin{aligned}
+a\cdot b^{-1}\cdot c
+&=[a,o,[[o,b,o],o,c]]\\
+&=[a,o,[o,b,c]]\\
+&=[[a,o,o],b,c]=[a,b,c].
+\end{aligned}
+$$
+
 堆映射保持 $[x,1,y]=xy$，故在此原点下是群同态。
 
 等价地，群上的堆同余恰是正规子群的陪集关系。
@@ -249,7 +259,7 @@ c(h)=B^{e(h)}P(h),\qquad e(h)\in C_2,\quad P(h)\in W.
 $$
 
 对第二类型，乘 $B$ 消去每列的两个偶元素，保持其奇元素，行列式仍为一；
-第一类型无须乘 $B$。$B\notin W$ 保证唯一性。
+第一类型的模四余数 $c([h])$ 已是带符号置换矩阵，无须乘 $B$。$B\notin W$ 保证唯一性。
 $B$ 的中心性给出
 
 $$
@@ -276,7 +286,7 @@ $$
 故 (17) 的满射性是在实际有理点上证明的。
 这个四十八元矩阵像 $\mathscr D$ 与下文四十八元有符号状态商 $G/M$ 是不同对象。
 
-## 忠实保留原生作用的二十四类最小商 {#ou-projective-heap-minimum}
+## 最粗原生忠实商与二十四类取等情形 {#ou-projective-heap-minimum}
 
 定义
 
@@ -304,21 +314,62 @@ $$
 再与三循环交换便迫使平移为零。
 所以 (20) 保留全部一百四十四种变换、六十四个不同字母和 (10) 的精确词相等判据。
 
-对任意容许商证明下界。
-设 $L\triangleleft\mathcal P$，有限商中的原生作用忠实。
-纯左原生词迫使 $A\cap L=1$。
-于是 $T=L\cap O\triangleleft O$ 单射到 $O/A=C_2$。
-若 $T$ 的阶为二，其唯一非单位元在 $O$ 的全部共轭下固定，与 $Z(O)=1$ 矛盾。
-故 $T=1$，$O$ 的二十四个元素有不同陪集，因而
+这个构造具有更强的全域性质：对原群的**每个抽象正规子群** $L\triangleleft\mathcal P$，
 
 $$
-|\mathcal P/L|\ge24.
+\begin{aligned}
+&\text{原来的 }A_4\times A_4\text{ 在 }\mathcal P/L\text{ 上作用忠实}\\
+&\quad\Longleftrightarrow L\cap A=1
+\quad\Longleftrightarrow L\subseteq L_*.
+\end{aligned}
+\tag{20a}
+$$
+
+不要求有限指数、连续性、经 $c$ 或 $\theta$ 因子化，也不指定有符号拉回。
+第一个等价可直接从 (4)–(5) 看出：$A\cap L=1$ 时，$A$ 的像仍为中心平凡的 $A_4$，
+其与整个商的中心之交只能平凡；反向用纯左平移。
+必要包含 $L\subseteq L_*$ 的[完整证明](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-arbitrary)
+先将拉回的中心情形单独处理；非中心情形用有符号 Segev–Seitz 定理、局部平方生成与标架剪切证明拉回包含于 $J$，
+再用范数一交换子和 $C_W(f(A))=1$ 返回全部 $\mathcal P$。
+充分性由 $L_*\cap A=1$ 和第一个等价给出。
+因此 $L_*$ 是所有有限或无限原生忠实商中的最大源核。
+
+具体地，对任意满射堆记录 $\pi:\mathcal P\twoheadrightarrow Y$，以 $o=\pi(1)$ 锚定，记其正规核为 $L$。
+原生作用忠实当且仅当存在唯一满射堆映射
+
+$$
+\beta:Y\longrightarrow W,\qquad
+\beta(\pi(p))=f(p),\qquad \beta\circ\pi=f.
+\tag{20b}
+$$
+
+它把 $o$ 送到 $I$，且是锚定群之间的同态。
+方向是从较细的忠实记录到二十四类记录：$\mathcal P\to Y\to W$。
+包含 $L\subseteq\ker f$ 保证公式良定义；公式保持堆，$f$ 满射保证满射，$\pi$ 满射保证唯一性。
+反过来，因子等式在 $L$ 上给出 $f(\ell)=I$，所以 $L\subseteq L_*$，由 (20a) 得忠实性。
+每条纤维是 $L_*/L$ 的陪集，故
+
+$$
+|\beta^{-1}(w)|=[L_*:L]\quad(w\in W),\qquad
+|Y|=24[L_*:L]\quad\text{当 }Y\text{ 有限时}.
+\tag{20c}
+$$
+
+$\beta$ 为同构当且仅当 $L=L_*$。
+$\mathcal P$ 可数，所以无限满射目标必可数无限；二十四条纤维等势，因而每条也可数无限。
+从此源没有到不可数堆的满射。这一基数公式不声称每个二十四的有限倍数都能实现。
+
+二十四类下界也有直接的有限子群解释。
+若 $L\cap A=1$，则 $T=L\cap O\triangleleft O$ 单射到 $O/A=C_2$。
+若 $T$ 阶二，其唯一非单位元在 $O$ 全部共轭下固定，与 $Z(O)=1$ 矛盾。
+故 $T=1$，$O$ 的二十四个元素在商中互异。于是有限忠实商满足
+
+$$
+|\mathcal P/L|\ge24,
 \tag{21}
 $$
 
-(19) 达到下界。取等时，包含 $O\to\mathcal P/L$ 是同构，
-所以每个最小靶群都为 $S_4$，其中嵌入原生 $A_4$。
-更强地，对原群的**每个**正规子群 $L\triangleleft\mathcal P$，
+由 (19) 达到下界。(20c) 进一步给出精确取等条件
 
 $$
 \bigl([\mathcal P:L]=24\ \text{且原生 }A_4\times A_4\text{ 作用忠实}\bigr)
@@ -326,11 +377,11 @@ $$
 \tag{21a}
 $$
 
-这分类了全部达到忠实最小值的源核。对任意非零有理代表 $x,y$，相应关系恰为
+最大的忠实源关系，对任意非零有理代表 $x,y$，恰为
 
 $$
 \begin{aligned}
-x\sim y
+[x]\sim_*[y]
 &\Longleftrightarrow f([x])=f([y])\\
 &\Longleftrightarrow c(x)^{\mathsf T}c(y)\in\{I,B\}\\
 &\Longleftrightarrow c(y)=c(x)\ \text{或}\ c(y)=Bc(x).
@@ -338,20 +389,23 @@ x\sim y
 \tag{21b}
 $$
 
-等价地，任意满射堆映射 $\pi:\mathcal P\twoheadrightarrow Y$，若 $|Y|=24$，
-以 $o=\pi(1)$ 锚定，则其原生作用忠实当且仅当存在唯一群同构
+这是因为 $C(x^{-1}y)=C(x)^{\mathsf T}C(y)$，而 $B$ 中心且自逆。
+一般忠实商的精确关系仍是 $[x]^{-1}[y]\in L$；由 $L\subseteq L_*$，它细于 (21b)。
+两个关系对全部源点对相同，当且仅当其单位元类相同，即 $L=L_*$。
+例如 $L=1$ 给出无限忠实记录 $\mathcal P$，其中射线 $[1+ti]$ 随 $t\in\mathbb Q$ 互异。
+下节 (22)、(31) 的 $m=(-3+4i)/5\in M\subset J$ 在 (21b) 中与 $1$ 同类，但 $[m]\ne1$，使细化的严格性可见。
+抽象靶群同构与源关系相同是不同要求。
+
+特别地，若 $|Y|=24$，忠实性等价于存在唯一群同构（同时为堆同构）
 
 $$
-\eta:W\longrightarrow Y_o,\qquad \pi=\eta\circ f.
+\eta:W\longrightarrow Y_o,\qquad \pi=\eta\circ f,
+\qquad \eta(I)=o.
 \tag{21c}
 $$
 
-它同时是堆同构，且 $\eta(I)=o$；唯一性固定了两个源映射。
-[完整证明](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-arbitrary)
-从任意满足 (21a) 左侧的 $L$ 出发，不预设它经过 $c$ 或 $\theta$，
-也不预设其有符号拉回包含 $M$ 或等于下文的 $J$。
-其中先证明 $M$ 必被包含，再用有理标架剪切强制精确拉回为 $J$，
-最后由中心化子确定全部射线上的映射。所有有限或无限忠实商中是否有最大核，仍是独立开放问题。
+此时 $\eta=\beta^{-1}$，唯一性固定两个源映射。
+一般有限或无限 $Y$ 的自然因子是 (20b)，不预设 (21c) 的反向映射。
 
 ## 有符号限制、第三个拉回与不能延拓的关系 {#ou-projective-heap-restrictions}
 
@@ -668,7 +722,7 @@ $$
 因此 $K_M\subset L_*$，诱导满射 $Q_M\to W$ 的每条纤维有八个元素。
 在其 $G$ 像上，精确核为四阶的 $J/M$，故相应纤维为四。
 
-## 记录选择、边界与开放的最大核问题 {#ou-projective-heap-boundaries}
+## 记录选择、源关系与边界 {#ou-projective-heap-boundaries}
 
 D.7 的[原生三元下降](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent)
 与[完整十二参考复合](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition)
@@ -676,7 +730,7 @@ D.7 的[原生三元下降](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.
 
 | 所需信息与实际载体 | 已证结论 |
 |---|---|
-| 完整 $\mathcal P$ 的满射堆商保留全部未改原生词变换 | (19)–(21c)：最少二十四类，唯一源核 $L_*$，忠实群 $A_4\times A_4$ |
+| 完整 $\mathcal P$ 的满射堆商保留全部未改原生词变换 | (20a)–(21c)：忠实当且仅当 $L\subseteq L_*$；唯一自然满射 $Y\to W$，最少二十四类且取等核唯一 |
 | 此构造限制到有符号 $G$ | 精确核 $J$，十二类，与两种原标架核均不同 |
 | 精确延拓固定 $N$ 或 $N'$ 关系 | 所有完整载体堆商中均不可能，包括无限商 |
 | 精确延拓联合 $M$ 关系 | (36)–(42)：最粗延拓、精确最小值一百九十二及自然因子映射 |
@@ -689,19 +743,20 @@ D.7 的[原生三元下降](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.
 完整 $\mathcal P$ 上则分别有本页二十四类的原生任务与一百九十二类的精确 $M$ 延拓任务。
 矩阵像 $\mathscr D$ 的四十八与有符号商 $F=G/M$ 的四十八也不相混同。
 
-最少基数、最粗忠实商与最小商的分类是不同陈述。
-(21a)–(21c) 确定了最小值和唯一的最小忠实源关系。
-仍开放的是：遍及所有有限或无限目标，$\mathcal P$ 的原生忠实正规核中是否存在最大者，
-即是否有最粗原生忠实堆商。另一个忠实核未必与 $L_*$ 可比较，
-所以二十四指数下的唯一性不能推出这个最大性。
-相反，精确 $M$ 任务指定了拉回关系，(41)–(42) 因而同时证明最粗性、最小性与取等条件。
+(20a) 确定全部忠实源核的共同上界，(20b) 给出其信息意义：每个忠实记录都确定 $W$。
+增大源关系会合并更多状态，所以最大的关系产生最粗商；更细的忠实记录仍可有限或无限。
+(21a)、(21c) 是二十四类时的取等结论。该包含判据没有枚举 $L_*$ 内的全部正规子群。
+精确 $M$ 任务则额外指定拉回关系，(41)–(42) 给出它自己的最粗者、最小值与取等条件。
 
 全部标量和符号情形使用同一公式。
 若 $\nu(h)=r^2$、$r\in\mathbb Q^\times$，则 $h/r\in G$；
 反过来，射线若有有理范数一代表，其范数必为有理平方。
 (11)、(18) 的范数二、三给出真正额外的有理射线类。
 负数与任意非零有理重标度不改变 (12)、(15)、(19)、(36)。
-零因无逆而排除；纯虚标架、零坐标、逆标架及显示范数为偶数的情况均由 (12)–(13) 覆盖。
+纯虚标架在 (12) 中令标量部为零即可，任意虚坐标为零也只令相应项消失；正定范数保证非零代表的分母仍非零。
+逆标架由 $C(h^{-1})=C(h)^{\mathsf T}$ 给出，(13) 同时证明格与其逆像的相等。
+显示范数即使含任意二的幂，也先在有理数中约分，再以 (13) 证明的奇分母模四约化；没有偶范数的模四求逆。
+零是唯一因无逆而排除的代表。
 
 忠实作用是在全部输入上区分变换，不能从一个输出解码六十四个地址，也不保留自由词历史。
 有限商也不继承完整端点比较。
@@ -720,7 +775,7 @@ D.6 的[守卫与原始钟](ch03-s04-s05-integer-squares-and-spinor-reconstructi
 也保持自己的潜在状态和准备范围。
 
 本页的有限构造、下界与精确 $M$ 延拓计算不使用极限；
-[唯一性证明](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-force-m)
+[最大核证明](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-force-m)
 则在 $\mathbb Q_2$ 中明确证明稠密逼近及闭子群中的极限步骤。
 这些步骤不把算术标签送过 D.7 的有序缝合极限：后者在完备实单位旋子空间中进行，
 另有每个子区间上的一致度量缺陷与符号假设；有理状态并不因此完备。
@@ -741,4 +796,4 @@ RH 与 Dirichlet GRH 保留书中已证算术输入及所引公理范围，本�
 - **[D7] D.7 旋子时钟与原生门读数**，中文，[原生三元下降](https://github.com/the-omega-institute/trureturing-books/blob/e785a45c861bedfdb398c3aaeae93c1a4c2c36c2/books/omega-unification/zh/ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-ternary-descent)、[十二参考复合](https://github.com/the-omega-institute/trureturing-books/blob/e785a45c861bedfdb398c3aaeae93c1a4c2c36c2/books/omega-unification/zh/ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition)及其有序缝合论证。完整观测、符号提升与实完备度量各依原假设。
 - **[O] OMEGA MATH 第四章**，中文，[无原点堆、李三重曲率与带符号旋子双覆盖](https://github.com/the-omega-institute/trureturing-books/blob/e785a45c861bedfdb398c3aaeae93c1a4c2c36c2/books/omega-math/zh/ch04-heaps-and-lie-triple-curvature.md)，§4.1、§4.3.1。堆锚定与有理射影比较沿用其约定；(1)–(5) 已给出本页所需的全部群与同余论证，不从完整比较结构的形式验证推断本页有限商也有该读数。
 - **[V] John Voight，Quaternion algebras**，[作者版本 1.0.5](https://jvoight.github.io/quat-book-v1.0.5.pdf)，§§11.1–11.2，特别是引理 11.1.2、11.2.1 和正合列 (11.2.3)，印刷页 160–162。其有理 Hamilton 代数为 $(-1,-1)_{\mathbb Q}$、$k=ij$，给出 Hurwitz 整环、二十四个单位及中心符号商 $A_4$；本页用 (6)–(11) 的初等证明给出所需具体实现。
-- **[SS] Yoav Segev 与 Gary M. Seitz**，*Anisotropic groups of type $A_n$ and the commuting graph of finite simple groups*，*Pacific Journal of Mathematics* **202**(1) (2002)，125–225，[10.2140/pjm.2002.202.125](https://doi.org/10.2140/pjm.2002.202.125)，[出版社原文](https://msp.org/pjm/2002/202-1/pjm-v202-n1-p07-s.pdf)。第 125–126 页及定理 2 处理数域上单连通范数一群的非中心抽象正规子群，无有限指数前提。[A] 的正规包识别通过 (22) 继承；本页的有限映射、下界及精确延拓计算不另用该定理。(21a) 的[独立应用](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-signed-local)在有符号单连通群上核对中心除代数、次数二、唯一非阿基米德各向异性位二与任意拉回核的非中心性，并推导所需连续性。该外部定理支持这个正规子群步骤；新的源核分类由书内后续论证完成。
+- **[SS] Yoav Segev 与 Gary M. Seitz**，*Anisotropic groups of type $A_n$ and the commuting graph of finite simple groups*，*Pacific Journal of Mathematics* **202**(1) (2002)，125–225，[10.2140/pjm.2002.202.125](https://doi.org/10.2140/pjm.2002.202.125)，[出版社原文](https://msp.org/pjm/2002/202-1/pjm-v202-n1-p07-s.pdf)。第 125–126 页及定理 2 处理数域上单连通范数一群的非中心抽象正规子群，无有限指数前提。[A] 的正规包识别通过 (22) 继承；本页的有限映射、下界及精确延拓计算不另用该定理。(20a) 的[独立应用](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-signed-local)在有符号单连通群上核对中心除代数、次数二、唯一非阿基米德各向异性位二并区分中心拉回与非中心拉回；只有后者使用该定理，随后证明稠密性、局部不变性及平方生成。该外部定理支持非中心正规子群的抽象到局部步骤；(20a) 的最大性由书内后续论证完成。
