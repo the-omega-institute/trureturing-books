@@ -271,6 +271,43 @@ $$
    - 跨喉道辐射反作用下的动态视界幺正性（[@prob-appendix-d-time-horizon]）严格保持红色 **`OPEN`**。
 :::
 
+### 第 39 章的数值与观测对照 {#sec-ch39-numerical-comparisons}
+
+下表把每项计算所用的输入与读数放在一起。实测值旁的误差来自测量，精度门槛属于尚待实施的检验。
+
+| 读数与出处 | 输入与校准 | 比较对象 | 实测差距或所需精度 |
+| :--- | :--- | :--- | :--- |
+| [双旋子的前两级能量](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#sec-ch39-24-4) | 选取交换对称动能，能级比无拟合，绝对能标由外部给定。 | 前两级不同能量比为 $2$。另取 $b=2a$ 也得 $2$，首级重数从 $8$ 变为 $4$。 | 须分辨简并度才能区分这两种动能。此处没有实测能级残差。 |
+| [电弱混合角](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#sec-ch39-25-2) | 选择生成元归一化及耦合关系。 | $1/2$、$3/8$、$3/10$ 分别对应不同前提。固定归一化后仍需耦合比。 | 须统一尺度和方案才能与测量比较。 |
+| [跨能标味参数](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#sec-ch39-25-2) | 在 $1\,\mathrm{TeV}$ 拟合，再用标准模型演化至 $3$、$10$、$100\,\mathrm{TeV}$。 | 演化沿用对照的输入。原质量处方另给出 $m_u/m_c\simeq0.00849$。 | 原值高于 $1\,\mathrm{TeV}$ 的 $\overline{\mathrm{MS}}$ 区间 $[0.00190,0.00206]$ 上沿约 $0.00644$。 |
+| [标量谱](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#sec-ch39-25-2) | 在指定规范模型中冻结径向模。 | 谱中缺少希格斯通道观测到的自旋零粒子。 | 实测质量为 $125.13\pm0.11\,\mathrm{GeV}$。模型谱中没有可用于作差的对应质量。 [PDG 列表](https://pdg.lbl.gov/2026/listings/rpp2026-list-higgs-boson.pdf) |
+| [中性流轴向耦合](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#sec-ch39-25-2) | 全谱塔固定零接触项。三站源补全采用另一套源规则。 | 指定全塔给出约 $-0.744$。不同源补全可把读数移至实测区间附近，结果依赖所给源。 | CHARM II 给出 $-0.503\pm0.017$。全塔相差 $0.241$，约为报告总不确定度的 $14.2$ 倍。 |
+| [谱匹配尺度与能量加倍](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#sec-ch39-25-2) | 若要求物理能标，须独立标定能量到谱参数的换算。比值实验先定半响应点再加倍能量，并独立确认守恒横向源及光子、$Z$ 留数。 | 两个候选尺度的指定读数差大于 $0.00111$。半值校准后加倍能量，谱塔给出 $0.330835577$，树级单极点给出 $0.2$。 | 每个读数误差至多 $0.00055$ 可区分所选尺度。加倍对照的计算差为 $0.130835577$，尚缺匹配的源测量。 |
+| [十五设置与顺序回测](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#rem-ch39-fifteen-arithmetic-probes) | 固定半角概率读出，独立校准十个同相和源。顺序回测须在一轮内沿用同一旋子样本。 | 固定权重的单旋子混合逼近三十项概率时，最大误差在正交目标表上超过 $0.00140048$，在实际算术节点上超过 $0.00119783525450$。标准复量子读出复现两张目标表。 | 固定样本的 $i,j,i$ 回测至少有一对比吕德斯预测高逾 $0.02784487$。区分方案时，将对应读数的总误差控制在所用差距内。 |
+| [静态纵横响应](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#rem-ch39-isotropic-scale-response) | 固定算术轴向边缘、静态源的单位和零场归一化。 | $h=16$ 的横、纵读数约为 $0.780327$、$0.527664$。五个纵向读数的加权和约为 $-0.00002712547$，零场值有限的正谱给非负值。 | 每个归一化读数的绝对误差至多为 $0.000027$ 时，加权和仍为负。 |
+| [隐藏分量与三时刻读数](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#rem-ch39-projected-diffusion-memory) | 选同一平衡态和时距。四阶矩对照另用全内部正交对称和非退化扩散假设。 | 该扩散若给出自主的三分量马尔可夫过程，四阶矩比至少为 $3$。算术边缘给约 $2.791103$。 | 四阶矩比距阈值约 $0.208897$。直接测三时刻差时，估计值须超过两项绝对误差之和。 |
+| [有限频率与等时方差](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#rem-ch39-equal-time-variance) | 在同一零温态独立标定等时方差 $V$、零频增益 $D_0$ 和频率尺度 $M$。滤波另标定时间常数。 | $\lvert\omega\rvert/M=16$ 时，全谱响应要求 $V/(D_0M)\gtrsim12.4852241$。取滤波参数 $L=16$，归一化读数约为 $0.575087$，全谱给 $0.780327$。 | 该点两种频率响应相差约 $0.205240$。方差检验则使用同一态的独立误差界。 |
+| [偶极源的两距离检验](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#rem-ch39-dipole-source-identification) | 固定距离尺度、谱权与一次导数源族。第一处读数可容纳两个耦合。 | 两个候选在 $x_1=0.05$ 都给约 $0.49352296$，在 $x_2=0.10$ 分别给 $0.70031383$ 和 $0.80312728$。 | 第二处差约 $0.10281345$。其余标定精确时，两处归一化读数误差各至多 $\epsilon$ 给出小于 $0.00507370\,\epsilon$ 的耦合误差。 |
+| [中子旋子周期](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md#rem-ch39-axiom-omega-physical-examples) | 固定路径和自旋读出，取理想自旋转动。 | 旋子构造与标准量子力学都给出 $720^\circ$。 | Rauch 等测得 $716.8\pm3.8^\circ$，相对 $720^\circ$ 的残差为 $-3.2^\circ$。 |
+| [拉莫尔递推](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md#rem-ch39-axiom-omega-physical-examples) | 用实测磁旋比，选择磁场、采样时间与相位参考。 | 旋子半角与布洛赫全角对应两种标准读出。取 $1\,\mathrm T$ 和 $1\,\mathrm{ns}$ 时算得系数 $0.99106732$。 | 系数来自所选输入，正文没有该系数的实测残差。 |
+| [交换门](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md#rem-ch39-axiom-omega-physical-examples) | 两个量子点满足交换强度与时长条件 $Jt=\pi/4$。 | 标准交换演化给出 $\sqrt{\mathrm{SWAP}}$，指定乘积输入的并发度为 $1$。 | 引用装置实现了 $180\,\mathrm{ps}$ 的门。门时长是装置读数，未给出并发度的实测残差。 |
+| [光学互补性](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md#rem-ch39-axiom-omega-physical-examples) | 固定两个光学自由度，恒等式无拟合参数。 | 标准相干理论给出 $V^2+D^2+C^2=1$。 | 十三种态的实测和为 $0.987$ 至 $1.000$。第 1 态为 $0.993\pm0.002$，相对 $1$ 的残差为 $-0.007$。第 13 态为 $0.987\pm0.026$，残差为 $-0.013$。 [Qian、Vamivakas 与 Eberly 表 1](https://doi.org/10.1364/OPTICA.5.000942) |
+| [部分偏振器](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md#rem-ch39-axiom-omega-physical-examples) | 选 $T_{\max}=1$、$T_{\min}=0.25$ 与 $45^\circ$ 轴夹角。 | 标准偏振光学给出偏振度 $0.76837$ 和残余转角 $12.680^\circ$。 | 正文未给出这一残余转角的测量。 |
+| [各向同性转动扩散](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md#rem-ch39-axiom-omega-physical-examples) | 对两种读数施加同样的各向同性转动扩散，绝对速率依赖扩散常数。 | 标准角动量给出速率比 $3:8$。 | 须在同一噪声下测对比度与偏振，并报告误差。 |
+| [独立信源网络](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md#rem-ch39-axiom-omega-physical-examples) | 制备独立信源并实施纠缠交换。 | 见证区分指定实张量积理论与标准复量子力学。 | 超导和光学实验分别报告超过实数理论上界 $43$ 与大于 $4.5$ 个标准差。 [Chen 等](https://doi.org/10.1103/PhysRevLett.128.040403) · [Li 等](https://doi.org/10.1103/PhysRevLett.128.040402) |
+| [弱玻色子质量与德西特尺度](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md#rem-ch39-axiom-omega-physical-examples) | 给定实测质量或混合角以及重整化方案。Planck 推得的 $\Lambda$ 另作物理能标。 | $m_W=m_Z\cos\theta_W$ 是标准模型 $\rho=1$ 的树级关系。给定 $\Lambda$ 后，$\Lambda\ell^2=3$ 按所选认同换算半径。 | 正文的参照值为 $m_Z=91.1879(20)$、$m_W=80.3625(77)\,\mathrm{GeV}$ 和 $\Lambda=(1.089\pm0.021)\times10^{-52}\,\mathrm{m}^{-2}$。换算没有独立实测残差。 |
+| [穿喉符号、偏振维数与地址频率](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md#sec-ch39-40-3) | 选定几何提升、偏振空间与有限寄存器读出。 | 符号和计数在该几何下成立，地址频率依照 [§39.11 的读出规则](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2)。 | 与观测比较前需给出传播及探测量的映射。 |
+| [固定方向的 Bell 捏合](#sec-ch39-42-2) | 选 $\Phi^+$ 态、计算基退相干率 $\eta$ 和测量方向。 | 标准量子力学同样给出 $(a+b)(2-\eta)/c$。$(3,4,5)$ 方向在 $\eta=4/7$ 时读 $2$，此时 $(20,21,29)$ 的读数为 $410/203$。 | 两组方向在同一捏合率下相差 $4/203$。区分这两个读数须标定 $\eta$ 和测角，并使两项误差之和小于该差。 |
+| §39.12 离散 CHSH 亏格 | 给定真实的方向上限 $C$，固定 $C$ 后不再拟合亏格。 | Pell 末级给出距平方上界 $8$ 的差 $4/c_k^2$，同一测角限制下标准量子力学给出同值。 | 须独立标定方向限制，并把合成不确定度压到所测亏格以下。 |
+| §39.12 回声偏振 | 给出穿喉对螺旋度的作用、应变、延迟和源参数。 | 负行列式属于几何性质，须给出它如何作用于所探测的波。 | 已给模型输入推不出回声幅度和探测精度。 |
+| §39.12 CMB 低多极矩 | 指定 $r\mapsto k$、初始谱和辐射转移函数。 | $(1+r^2)^{-2}$ 属于局部几何权重，多极矩差值须经过辐射计算。 | 给出预期变化后才能用 $C_2,C_3$ 及其观测误差比较。 |
+| [薄壳相位与多次保持](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-1) | 固定路径、相位参照和源。钟读数还需要时间与体积标定。 | 薄壳和多次保持的读数依赖其模型输入。Overstreet 相位来自另一套明确的引力实验。 | 横向位移 $4$、$9\,\mathrm{cm}$ 时分别测得 $-125\pm24$ 和 $-182\pm28\,\mathrm{mrad}$。计算残差需要用同一源与路径。 [Overstreet 等](https://doi.org/10.1126/science.abl7152) |
+| [纯度、体积钟与自由落体居中](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-2) | 固定种子、捏合基和保留率，独立校准时钟。 | 有限纯度与输运恒等式精确成立。引力解释还需钟或潮汐探针的尺度及动力学。 | 所引钟精度是参照。残差要求同一时间、源和截断。 |
+| [Pauli 与 Bell 校准](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-2) | 固定同一双比特 CPTP 信道、输入律、局部有符号读数与 XOR 测量。 | 精确得分 $3$ 与共同经典表的上界 $1$ 及可见度阈值 $1/3$ 区分指定校准方案。 | 有限信道证书已可复算。装置比较须独立界定同一协议的制备、信道与读出误差。 |
+| [窄路径的曲率重建](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-2) | 给定测量环与频率，控制联络导数和可见度。 | 有限误差界与重建针对所给联络。中心环与附加读数解决不同分量。 | 使用各协议给出的截断与测量联合误差，这些例子没有单一免拟合的实测残差。 |
+| [双钟与双路径对照](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-3) | 独立制备输入，校准局部记录、共同驱动与允许的联合相互作用。 | 可分界为 $1$。示例值 $1.271091$ 和 $0.614448$ 比较两套明确指定的相互作用。 | 两模型的计算差为 $0.656643$。须实现相应源与探测器并控制其他耦合后才可与实测作差。 |
+| [协同辐射与振子读出](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-3) | 指定跃迁、源、浴和探测响应，或指定钟的制备及读出信道。 | 辐射与多干涉条纹的例子比较这些选择下的模型机制。 | 物理残差需独立标定各响应并给出测量误差。 |
+
 固定测量下的 CHSH 读数和固定基捏合后的线性熵，都可以从同一枚有限矩阵算出。[§39.13 $8 \times 8$ 有理世界算符 $\mathbf{\Omega}$、纠缠—曲率互补圆与量子引力模型](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)给出贝尔种子的互补圆，再用可复算的例子检验这些读数与几何的关系。
 
 ::: {.viz src="rfog-foveal-connection-bell-tsirelson-sandbox" height="620"}
