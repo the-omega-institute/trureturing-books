@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f850ff9eebc87c73079dd9bda0259f8e020da373",
-  "pinned_at": "2026-12-08T12:22:10Z",
+  "commit": "1aa46bee8e1fd12f0a9b796d7ccb6e423f88202d",
+  "pinned_at": "2026-12-08T13:07:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -25643,6 +25643,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/MarkedRadiationAngular.marked_radiation_angular": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/MarkedRadiationAngular",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.MarkedRadiationAngular.marked_radiation_angular",
+      "kind": "theorem",
+      "statement_id": "sha256:c899d17d710fe091b52a7fd28f63c486aae9c1f456cb599b938c153fbf46801c",
+      "line": 185,
+      "signature": "public theorem marked_radiation_angular : let readout : Vec → Vec → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/NoncommutingClockSublevel.noncommuting_sum_sublevel_rank_bound": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/NoncommutingClockSublevel",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.NoncommutingClockSublevel.noncommuting_sum_sublevel_rank_bound",
@@ -30231,7 +30244,7 @@
       "module": "D5/S3/Quantum/Dynamics/TwoPulseOrder",
       "name": "D5.S3.Quantum.Dynamics.TwoPulseOrder.fixed_area_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:f40f1c317ea9bba59c919543fdac7763a54bf9147a0625a25bbf5d64341d98e0",
+      "statement_id": "sha256:3e26f54b3417e78e4b72f6a40d1708d5fc55e6e8fd5b900722ce00035e3d9a21",
       "line": 372,
       "signature": "theorem fixed_area_optimum {u : ℍ[ℝ]} (hu : normSq u.im = 1) (α β : ℝ) : let area",
       "axioms": [
@@ -30244,7 +30257,7 @@
       "module": "D5/S3/Quantum/Dynamics/TwoPulseOrder",
       "name": "D5.S3.Quantum.Dynamics.TwoPulseOrder.order_geometry",
       "kind": "theorem",
-      "statement_id": "sha256:f40f1c317ea9bba59c919543fdac7763a54bf9147a0625a25bbf5d64341d98e0",
+      "statement_id": "sha256:3e26f54b3417e78e4b72f6a40d1708d5fc55e6e8fd5b900722ce00035e3d9a21",
       "line": 229,
       "signature": "theorem order_geometry {u v : ℍ[ℝ]} (hu : normSq u.im = 1) (hv : normSq v.im = 1) (α β : ℝ) : let C",
       "axioms": [
