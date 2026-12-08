@@ -779,7 +779,7 @@ $$
 
 The radius is the supremum on the all-zero transcript, including when a strategy depends on $\eta$. For $k=4$, the [four-real-root calculation](#ou-native-four-width-reciprocity-distance) gives $\mathcal B_4=1/2$, so the fixed-design formula reduces to $(C(V)/128)^{1/3}$.
 
-For six widths the geometric factor is $\mathcal B_6=3/(2\cdot216^{1/5})$. Every normalized maximizing list comes from the same root multiset up to reflection. The [six-width calculation](#ou-native-six-width-reciprocity-distance) derives this shape from the possible root collisions.
+For every even width count the [extremizer calculation](#ou-native-even-width-exact-extremizers) gives the geometric factor in terms of Chebyshev roots. At six and eight widths the factors simplify to $3/(2\cdot216^{1/5})$ and $(\sqrt7-1)/24^{3/7}$.
 
 ### A two-far-root argument
 
@@ -833,65 +833,90 @@ uniformly in $v\in[0,1]$. The exact paired formula consequently makes all the as
 
 For an arbitrary deterministic adaptive strategy, replace $B$ by $P_\star/M_m$, the monic weighted minimizer divided by its weighted norm. This has leading coefficient $1/M_m$ and $v^m|B(v)|\le1$ for every $v\in[0,1]$. The same fixed physical list permits the all-zero transcript along all allowed queries, including repeats and early stopping. The lower bound is uniform over the strategies. The fixed alternating design has $C(V)=1/M_m$ and attains the constant by the fixed-design upper bound.
 
-### Algebraic extremizers and the exact six-width constant {#ou-native-six-width-reciprocity-distance}
+### Exact extremizers for every even width count {#ou-native-even-width-exact-extremizers}
 
-The small-noise formula leaves a geometric maximization over real root lists with $e_1=e_3=\cdots=e_{k-3}=0$ and $|e_{k-1}|=1$. Its value $\mathcal B_k$ is a positive real algebraic number and every maximizing root list has a repeated entry. For $k\ge6$ every maximizing list has a root of multiplicity at least three or two distinct repeated roots. At $k=6$ this gives the exact value $\mathcal B_6=3/(2\cdot216^{1/5})>1/2$.
-
-#### A simple-root extremizer is impossible
-
-By reflection take the sign of $e_{k-1}$ to be fixed. The monic root polynomial is $P(z)=E(z)+c z$, where $E$ is even and $c\in\{-1,1\}$. Suppose a maximizing shape has only simple real roots. Small real perturbations of the even coefficients retain all $k$ distinct real roots. Isolate each root in a disjoint interval with opposite signs at the endpoints and preserve those signs. Thus the open simple-root part of this affine coefficient family admits perturbations of the coefficients of $1$ and $z^2$ independently.
-
-For sorted roots $t_1<\cdots<t_k$, choose $i$ with $|t_i+t_{k+1-i}|=2\mathcal B_k$, and write $j=k+1-i$. Since $\mathcal B_k>0$, the selected absolute sum is a differentiable function near the proposed maximizer and has a local maximum. Indeed it is always bounded above by the maximum of all opposite-pair absolute sums. Implicit differentiation with respect to the constant coefficient and the coefficient of $z^2$ gives, after removing the common nonzero sign,
+Every maximizing list for $\mathcal B_{2m}$ has $m$ distinct nonzero roots. In increasing order of absolute value the multiplicities are $3,2,\ldots,2,1$ and the signs alternate. Normalize the largest magnitude to one and put $p=(2m-1)^{-2}$, $h=(1-p)/4$, $b=(1+p)/2$. The squared magnitudes are $p$, $1$ and the $m-2$ interior roots in $(p,1)$ of
 
 $$
-\frac1{P'(t_i)}+\frac1{P'(t_j)}=0,\qquad
-\frac{t_i^2}{P'(t_i)}+\frac{t_j^2}{P'(t_j)}=0.
+U_{m-1}\!\left(\frac{x-b}{2h}\right)
+ +\frac{m}{m-1}U_{m-2}\!\left(\frac{x-b}{2h}\right),
 $$
 
-Therefore $t_i^2=t_j^2$. These roots are distinct because $k$ is even, so $t_i=-t_j$, contrary to the chosen nonzero sum. This proves the repeated-root assertion.
-
-#### Algebraicity and a six-width witness
-
-The sorted constraints and the equations for the elementary symmetric coefficients have rational polynomial coefficients. The condition $2s=\max_i|t_i+t_{k+1-i}|$ is a finite Boolean combination of polynomial equalities and inequalities with rational coefficients. By real quantifier elimination, the set of feasible $s$ is semialgebraic over $\mathbb Q$. Its finite largest element $\mathcal B_k$ is algebraic. Equivalently a quantifier-elimination computation on the feasibility and maximality formula describes the singleton $\{\mathcal B_k\}$ and can isolate its root. The repeated-root conclusion permits adding the discriminant-zero equation to the maximizing search without changing that largest value.
-
-For $k=6$, take the sorted list $(-5,-1,-1,-1,4,4)$. Its first and third power sums vanish, so $e_1=e_3=0$ by Newton's identities. Its fifth power sum is $-1080$, giving $e_5=-216$. The three opposite-pair sums are $-1,3,-2$, hence the distance is $3/2$. Normalizing by $216^{-1/5}$ gives the claimed feasible lower bound. The strict inequality against $1/2$ follows from $216<3^5$.
-
-#### A single double root is insufficient for six or more widths
-
-For $k\ge6$ a maximizer has either a root of multiplicity at least three or two distinct repeated roots. Suppose instead that its only repeated root $t$ is double, and all other roots are simple. The root $t$ is nonzero, since $P'(0)=c\ne0$, and $-t$ is not a root, since $P(t)=0$ and $P(-t)-P(t)=-2ct\ne0$. The locus preserving a double root near $t$ is a smooth hypersurface in the even coefficients. In fact the equations $P(t)=P'(t)=0$ can be solved for the constant coefficient and $t$ by the implicit function theorem, whose determinant in these two variables is $P''(t)\ne0$. The other roots stay simple and real near their original values. The multiplicity and the positions of the duplicated root in the sorted list stay fixed.
-
-A tangent polynomial $U$ in this family is any even polynomial of degree at most $k-2$ with $U(t)=0$. Along it a simple root $s$ moves with derivative $-U(s)/P'(s)$. The double root moves with derivative $-U'(t)/P''(t)$. Take
+where $U_j$ denotes the Chebyshev polynomial of the second kind. Sort the resulting list $t^\star$. The two sign choices give reflected lists. The exact geometric constant is
 
 $$
-U_0(z)=z^2-t^2,\qquad U_1(z)=z^2(z^2-t^2).
+\mathcal B_{2m}
+=\frac{d_{\rm rec}(t^\star)}
+ {\big(2\sqrt{m/(m-1)}\,h^{m-1/2}\big)^{1/(2m-1)}}.
 $$
 
-For a simple root the derivative for $U_0$ is nonzero, and the $U_1$ derivative is its product with $s^2$. For the double root the $U_0$ derivative is also nonzero, because $t\ne0$, and the $U_1$ derivative is its product with $t^2$.
+This also gives algebraicity of $\mathcal B_{2m}$. The extremal root collision is determined by the vanishing odd moments and a polynomial Pell identity.
 
-Choose a pair of opposite positions reaching the nonzero maximum absolute sum. If they refer to the same double root, the derivative of their sum along $U_0$ is nonzero. If their values are distinct, their derivatives along $U_0$ must cancel at a maximum, and those along $U_1$ must cancel as well. The proportionality just proved would force their squares to be equal, so their sum would be zero. Both possibilities contradict a positive maximum. This excludes the one-double-root stratum.
+#### The odd-moment equations and the number of distinct roots
 
-#### The two cases for six widths
-
-For $k=6$ normalize shapes by scaling and reflection as convenient, and optimize the scale-invariant ratio $d_{\rm rec}/|e_5|^{1/5}$. Every maximizing shape is in one or both of the following strata.
-
-##### A root of multiplicity at least three
-
-The repeated root is nonzero, so assume it is $-1$ with multiplicity at least three. The other three roots have sum $3$ and sum of cubes $3$, from $e_1=e_3=0$. If their second elementary symmetric coefficient is $s$, Newton's identities give their product $3s-8$. Their root polynomial is $Q(z)=z^3-3z^2+sz-3s+8$. Writing $u=z-1$ and $b=s-3$, this is $u^3+bu-2b$. Its discriminant is $-4b^2(b+27)$. The case $b=0$ gives the reciprocal triple $1,1,1$ and $e_5=0$. The nonnegative discriminant thus requires $b\le-27$.
-
-For $b\le-27$, the remaining roots in sorted order satisfy $x\le-5$ and $3<y\le4\le z$. Indeed the cubic in $u$ is nonnegative at $-6$, positive at $2$, and nonpositive at $3$. For $b<-27$ the sign changes locate one root in each of $(-\infty,-6)$, $(2,3)$ and $(3,\infty)$. At $b=-27$ the cubic is $(u+6)(u-3)^2$. In the full list $x,-1,-1,-1,y,z$, opposite-pair sums are $3-y,y-1,-2$. Hence $d_{\rm rec}=(y-1)/2\le3/2$. The coefficient of the linear term of $(z+1)^3Q(z)$ is $24-8s=-8b$, so $|e_5|=-8b\ge216$. Both bounds attain equality exactly at $b=-27$, where $Q(z)=(z+5)(z-4)^2$.
-
-##### Two distinct repeated roots
-
-Write the double roots $a,b$ and the remaining two roots $r,s$. Set $u=a+b$ and $v=ab$. If $u=0$, then $a=-b$ and $r=-s$ by the sum constraint, which is reciprocal. Otherwise the sum and cubic constraints give $r+s=-2u$ and $rs=u^2+v$. The real-root condition for $r,s$ gives $v\le0$. Equality would put a double root at zero, impossible because the fixed nonzero linear coefficient is $-e_5$. Scale so $v=-1$ and reflect if necessary so $u>0$. The roots then are the double pair
+Write the monic polynomial of a feasible root list as $P(z)=A(z^2)+cz$, with $c=-e_{2m-1}\ne0$. A nonzero root and its negative cannot both occur since $P(-z)-P(z)=-2cz$. Zero is simple since $P'(0)=c$. Denote the distinct roots by $a_i$, their multiplicities by $n_i$ and their distinct squares by $x_i$. For either fixed sign of $e_{2m-1}$, Newton's identities identify the constraints with
 
 $$
-a=\frac{u+\sqrt{u^2+4}}2,\qquad b=\frac{u-\sqrt{u^2+4}}2
+\sum_i n_i a_i x_i^j=0\quad(0\le j\le m-2),\qquad
+\sum_i n_i a_i x_i^{m-1}=\mu,\quad \mu=(2m-1)e_{2m-1}.
 $$
 
-and the two roots $-u-1$ and $1-u$. The polynomial $(z^2-uz-1)^2(z^2+2uz+u^2-1)$ has linear coefficient $2u^3$, so $|e_5|=2u^3$.
+At each odd degree, terms containing a smaller odd coefficient or odd power sum vanish, which gives the equivalence by induction. There are at least $m$ nonzero distinct values. With fewer, the lowest homogeneous moments form an invertible Vandermonde system on the nonzero weights $n_i a_i$, forcing $\mu=0$.
 
-For $u\le3/2$ the sorted list is $(-u-1,b,b,1-u,a,a)$. Its pair sums are $-1-b,u,1-a$. Since $u=a+b$, $a\ge1$ and $b\ge-1$, both $1+b$ and $a-1$ are at most $u$. Consequently the ratio equals $2^{-6/5}u^{2/5}$, which increases to the junction. For $u\ge3/2$ the list is $(-u-1,1-u,b,b,a,a)$. The pair sums are $-1-b,1-b,2b$. The largest absolute value is $1-b$. Here $b$ increases with $u$, so the ratio $(1-b)/(2(2u^3)^{1/5})$ decreases from the junction. This covers every ordering, since $1-u=b$ exactly at $u=3/2$ and the other order relations are fixed. At the junction $(a,b)=(2,-1/2)$, the list is one half of the triple-root extremizer. The strict monotonicity on both sides and the equality condition for $b$ in the cubic case give the complete equality classification. In the normalization $|e_5|=1$, the two sorted extremizers are $216^{-1/5}(-5,-1,-1,-1,4,4)$ and its reflection in sorted order. The common value is
+At a maximizer choose an opposite pair attaining the positive maximum absolute sum. If there are at least $m+2$ distinct values, choose $m$ other values as variables for the implicit function theorem. The Jacobian on those values has entries $(2j+1)n_i x_i^j$ and is invertible by the distinct squares. Move a selected value in either direction while solving for those $m$ other values. The signed order and multiplicities persist, so in one direction the selected absolute sum increases. This also excludes a pair using the same value twice when the total number of distinct values is $m+1$.
+
+Suppose there are $m+1$ distinct values and set $D_i=\prod_{\ell\ne i}(x_i-x_\ell)$. The leading coefficients in the Lagrange interpolation of $X^j$ give $\sum_i x_i^j/D_i=0$ for $j<m$ and one for $j=m$. The weight equations and the one-dimensional nullspace give $n_i a_i=\mu(x_i-\lambda)/D_i$ for some real $\lambda$. The tangent vector to the moment constraints has components $v_i=1/(n_iD_i)$. For two distinct values $a_i,a_j$ in an active opposite pair, stationarity gives $v_i+v_j=0$. If both are nonzero, multiplying by the nonzero factors $x_i-\lambda,x_j-\lambda$ yields $(a_i+a_j)(a_ia_j-\lambda)=0$. Hence $a_ia_j=\lambda$. If one is zero then the weight formula already gives $\lambda=0$.
+
+#### Multiplicities from the odd moments
+
+For the distinct nonzero roots $\epsilon_i r_i$, take $0<r_1<\cdots<r_s$ and $\epsilon_i=\pm1$. The integer-valued function $g(t)=\sum_{r_i>t}\epsilon_i n_i$ on $(0,r_s)$ satisfies $\int_0^{r_s}g(t)t^{2j}\,dt=0$ for $0\le j\le m-2$ by integrating each step. After zero intervals are omitted, $g$ has at least $m-1$ sign changes. With fewer, place one root in the squared variable at each sign change, using a boundary or a point of the intervening zero interval. A sign choice makes the resulting polynomial of degree at most $m-2$ agree in sign with $g$ on its nonzero intervals, contradicting the vanishing integral.
+
+Write its successive levels as $g_1,\ldots,g_s$, with $g_{s+1}=0$. Then $g_i-g_{i+1}=\epsilon_i n_i$. When $s=m$, all $m$ levels are nonzero and alternate, and the total nonzero multiplicity is $|g_1|+2\sum_{i=2}^m|g_i|$. Without a zero root this forces magnitudes $2,1,\ldots,1$ and multiplicities $3,2,\ldots,2,1$. With a simple zero root it forces all level magnitudes to equal one and gives nonzero multiplicities $2,\ldots,2,1$.
+
+Consider $m+1$ nonzero distinct values. The total variation through the terminal zero equals $2m$. Alternation of all $m+1$ nonzero levels would require at least $2m+1$. If all levels are nonzero, precisely one adjacent pair shares a sign. The baseline variation of $m$ alternating unit sign runs is $2m-1$. A run of distinct magnitudes $u,v$ after the first contributes $u+|u-v|+v=2\max(u,v)$, counting each opposite-sign edge as the sum of its endpoint magnitudes. Its excess over a unit run is at least two. The duplicated sign run must therefore be first, with $|u-v|+v\le2$, forcing $u=2,v=1$. The other magnitudes are one, giving multiplicities $1,2,\ldots,2,1$.
+
+If there is a zero level, the other $m$ levels alternate. An initial zero yields variation $2\sum_{g_i\ne0}|g_i|$, so each nonzero level magnitude is one and again the root multiplicities are $1,2,\ldots,2,1$. An interior zero preserves the variation of the alternating nonzero sequence. Its first magnitude is two and the others are one. The split jump across zero makes two successive signed roots agree in sign, so $n_i a_i=\mu(x_i-\lambda)/D_i$ forces $\lambda>0$, since the signs of $D_i$ alternate with $x_i$. The first level gives a majority of $m+1$ entries and a minority of $m-1$. Only the central opposite pair has matching signs. The value of smallest magnitude has the majority sign. Its multiplicity is two if the zero level immediately follows the first level, and three otherwise. For a positive majority the central pair consists of the first two positive entries, both copies of this value. Reflection gives the same conclusion for a negative majority. Since $\lambda>0$ forces an active pair to have matching signs and an active pair must use distinct values, the interior-zero case is impossible. The remaining case without zero has multiplicities $1,2,\ldots,2,1$.
+
+#### The squared polynomial
+
+In each remaining case, for suitable endpoints $p<q$ and a monic polynomial $B$ of degree $m-1$,
 
 $$
-\mathcal B_6=\frac{3}{2\cdot216^{1/5}}.
+A(x)^2-c^2 x=(x-p)(x-q)B(x)^2 .
 $$
+
+This follows by multiplying $P(z)P(-z)$ with $x=z^2$. For $m$ distinct values, $p,q$ are the least and greatest squares, and $B$ has a root at $p$ and $m-2$ inside $(p,q)$. For $m+1$ values without zero, the endpoints are the least and greatest squares and all roots of $B$ are interior. For $m+1$ values including zero, $p=0$, $q$ is the greatest square, and all roots of $B$ are interior.
+
+Put $h=(q-p)/4$, $b=(p+q)/2$, $x(w)=b+h(w+w^{-1})$, $S(w)=h(w-w^{-1})$. The Laurent polynomial $G(w)=A(x(w))+S(w)B(x(w))$ has highest exponent $m$ with coefficient $C=2h^m$. It satisfies $G(w)G(w^{-1})=c^2x(w)$. If $\ell$ is the lowest exponent of $G$, the highest exponent of this product is $m-\ell$, with a nonzero coefficient from the two endpoint exponents. Thus $\ell=m-1$ and $G(w)=Cw^{m-1}(w+\kappa)$, where coefficient comparison gives $c^2h=C^2\kappa$ and $b/h=\kappa+\kappa^{-1}$. In particular $\kappa>0$. Adding and subtracting the Laurent expressions gives, with $y=(x-b)/(2h)$,
+
+$$
+A(x)=C[T_m(y)+\kappa T_{m-1}(y)],\qquad
+B(x)=h^{m-1}[U_{m-1}(y)+\kappa U_{m-2}(y)],\qquad
+|c|=2\sqrt{\kappa}\,h^{m-1/2}.
+$$
+
+Here $T_j$ denotes the Chebyshev polynomial of the first kind. When $B(p)=0$, the equalities $x'(-1)=S(-1)=0$ give $G'(-1)=0$. Hence $\kappa=m/(m-1)$, and $b/h=\kappa+\kappa^{-1}$ yields $p/q=(2m-1)^{-2}$. When all roots of $B$ are interior, its sign at $p$ is $(-1)^{m-1}$, so $U_j(-1)=(-1)^j(j+1)$ gives $\kappa<m/(m-1)$. If $p=0$, $b/h=2$ gives $\kappa=1$.
+
+#### Excluding the remaining extra-root cases
+
+When $m+1$ values occur, $H(x)=2xA'(x)-A(x)$ has the factorization $H(x)=(2m-1)(x-\lambda)B(x)$. Indeed, $H(z^2)=zP'(z)-P(z)$ vanishes at each nonzero root to order one less than its multiplicity, giving the factor $B$. For the remaining root, Lagrange interpolation gives $p_{2m+1}=\mu(\sum_i x_i-\lambda)$, where $p_j=\sum_i n_i a_i^j$. Here $\sum_i x_i^{m+1}/D_i=\sum_i x_i$ by reducing $X^{m+1}$ modulo $\prod_i(X-x_i)$. Newton's identity gives $p_{2m+1}=-(2m+1)e_2e_{2m-1}$ from the lower odd constraints and $p_2=-2e_2$. The coefficient of $x^{m-1}$ in $H$ is $(2m-3)e_2$. Using $\sum_i n_i x_i=-2e_2$ shows that its remaining root is $\sum_i x_i+(2m+1)e_2/(2m-1)=\lambda$.
+
+In both extra-root cases the smallest root of $B$ is $x=b-2h\cos\phi$ with $0<\phi<\pi/m$. At $y=-1$ the Chebyshev combination has sign $(-1)^{m-1}$. At $y=-\cos(\pi/m)$ only the $U_{m-2}$ term survives and has sign $(-1)^{m-2}$. All roots are interior, so the first root lies in this interval. Its equation is $\sin(m\phi)=\kappa\sin((m-1)\phi)$. Thus
+
+$$
+\sqrt{x/q}=\frac{|1-\kappa e^{i\phi}|}{1+\kappa}
+=\frac{\sin\phi}{\sin((m-1)\phi)+\sin(m\phi)}
+>\frac1{2m-1}.
+$$
+
+The middle equality uses $\sin((m-1)\phi)-e^{i\phi}\sin(m\phi)=-e^{im\phi}\sin\phi$. The strict bound follows by expressing $\sin(j\phi)/\sin\phi$ as the sum of $j$ unit complex numbers, with strict inequality in absolute value for $j\ge2$ in this interval.
+
+With no zero, the squared identity at $0$ gives $|A(0)/B(0)|=\sqrt{pq}$, so $H(0)=-A(0)$ gives $|\lambda|=\sqrt{pq}/(2m-1)$. The product of any two distinct magnitudes is at least $\sqrt{p x}$, greater than $|\lambda|$. With zero, every active pair must use zero since its product equals $\lambda=0$. At zero the denominator satisfies $|D_0|=q|B(0)|=4h^m$. Because $n_iD_i=\mu a_i$ for each nonzero value, tangent cancellation with zero would require $|a_i|=|D_0|/|\mu|=\sqrt q/(2m-1)$. This is less than the smallest nonzero magnitude. Thus neither extra-root case can maximize.
+
+The previously proved positive attainment now forces exactly $m$ distinct roots. Their squared polynomial determines the unique normalized values and the sign of $c$ determines reflection. The multiplicity and sign description follows from the tail levels. Scaling to $|c|=1$ gives the displayed exact constant and all its equality cases.
+
+#### Six and eight widths {#ou-native-six-width-reciprocity-distance}
+
+For $m=3$ the magnitudes in increasing order are $1/5,4/5,1$. After rescaling and reflection the extremizer is $(-5,-1,-1,-1,4,4)$, with $d_{\rm rec}=3/2$ and $|e_5|=216$. Thus $\mathcal B_6=3/(2\cdot216^{1/5})$.
+
+For $m=4$, the Chebyshev combination is $(y+1)(24y^2-8y-4)/3$. The two interior magnitudes are $r_2=(2\sqrt7-1)/7$ and $r_3=(2\sqrt7+1)/7$. The full list can be written $(-1,-r_2,-r_2,1/7,1/7,1/7,r_3,r_3)$. The largest absolute opposite sum is $r_2-1/7$, since $r_2>3/5$ and $4/5<r_3<1$. The root coefficient has $7|e_7|^{1/7}=24^{3/7}$ from the formula for $|c|$. This gives $\mathcal B_8=(\sqrt7-1)/24^{3/7}$.
