@@ -278,3 +278,52 @@ $$
 Evaluation at the $\omega_i$ yields $\|b\|_\infty\le2\eta C_{\rm ref}$. Query the $d$ nodes and reject if any reply has magnitude greater than $\eta$. The null always passes. If $\delta>2\eta C_{\rm ref}$, an alternative has a true reading of magnitude greater than $2\eta$ at some node and is rejected under every allowed error.
 
 Conversely, take $P=2\eta H$. The corresponding input satisfies $|b_i|=2\eta K_i\le a_i$ and $\|b\|_\infty=2\eta C_{\rm ref}$. For $\eta>0$ and $0<\delta\le2\eta C_{\rm ref}$ it lies in the alternative. On all of $I$, $|F_b|\le2\eta$, so the fixed reply function $F_b/2$ is legal at both this input and the null. For every random seed the two inputs generate identical adaptive histories, making the sum of the two error probabilities one. The closed alternative therefore makes the infimum infeasible at equality for positive noise.
+
+## Optimal reflection tests with several reciprocal pairs {#ou-native-equal-pair-reflection}
+
+Keep the known amplitudes and masses, the unknown sign imbalances, and the raw scalar reply model of the preceding test. Order the amplitudes as $0<v_1<\cdots<v_d<1$ and set $T=\tau_0^2$. Allow $1\le p\le m$ reciprocal pairs in a calibration. Write $t_j$ for the squared Cayley parameter of pair $j$, and fill the remaining slots with zeros. The query is $\mathbf t\in[0,T]^p$, and its true scalar mean is
+
+$$
+F_{b,p}(\mathbf t)=\sum_{i=1}^d c_i b_i\prod_{j=1}^p(1-v_i t_j)^{-1},
+\qquad G_{b,p}(t)=F_{b,p}(t,\ldots,t).
+$$
+
+For bounded error in the range below, $d$ fixed queries with equal pairs suffice at every separation strictly above the sharp threshold for the full query cube. Allowing more pairs strictly lowers the threshold coefficient. If $d$ distinct amplitudes approach the same interior value at scale $\varepsilon$, the coefficient grows at order $\varepsilon^{-(d-1)}$ with the limit given below.
+
+**Reduction to equal pairs.** For positive $A_j$, integrate $\exp(-\sum_j A_j u_j)$ over the positive orthant. The integral equals $\prod_j A_j^{-1}$. Set $r=\sum_j u_j$ and $\lambda_j=u_j/r$. The Jacobian $r^{p-1}$ and integration over $r$ give $(p-1)!(\sum_j\lambda_j A_j)^{-p}$. The remaining integration is over the simplex in $\lambda_1,\ldots,\lambda_{p-1}$, with uniform probability density $(p-1)!$. For $p=1$ the simplex consists of one point. Applying this identity with $A_j=1-v_i t_j$ and summing over $i$ gives
+
+$$
+F_{b,p}(\mathbf t)=\mathbb E_\lambda G_{b,p}\!\left(\sum_j\lambda_j t_j\right),
+\qquad
+\|F_{b,p}\|_{\infty,[0,T]^p}=\|G_{b,p}\|_{\infty,[0,T]} .
+$$
+
+The mixture gives the upper bound on the full cube, and diagonal queries give equality.
+
+**Sharp threshold.** Put $f_i(t)=c_i(1-v_i t)^{-p}$. Every square minor of the evaluation matrix at distinct increasing nodes and increasing amplitude indices is positive. To see this, truncate the positive power series of the kernel. Cauchy–Binet expresses each minor as a sum of products of generalized Vandermonde determinants, with positive coefficient and column factors. For positive increasing arguments each such determinant is nonzero by Descartes' rule of signs, since a nonzero combination of $r$ ordered monomials has at most $r-1$ positive zeros. Its sign is constant on the connected domain. As the arguments coalesce at a positive point, the Taylor expansion gives the sign of the monomial Wronskian, whose sign is positive by the Vandermonde product of the exponents. Continuity gives nonnegativity if the first node is zero. The term with exponents $0,\ldots,r-1$ has two positive ordinary Vandermonde determinants, including at a zero node. Passing to the limit of the truncations proves strict positivity.
+
+Minimize $\|G_{b,p}\|_\infty$ under $b_d=1$ and normalize the minimizing vector to a vector $b^*$ with response $H=G_{b^*,p}$ of norm one. Evaluation at $d$ distinct nodes is invertible, so the response norm is equivalent to the coefficient norm and the positive minimum exists. The response $H$ has $d$ alternating extrema. Indeed, if its extremal set had $r<d$ successive sign blocks, choose one point in each gap between blocks. Evaluate $f_1,\ldots,f_r$ at those $r-1$ points and at the variable $t$, and take the determinant. The positive minors show that this function changes sign exactly at the chosen points. Choose its overall sign to agree with $H$ at all extrema. Subtracting a sufficiently small positive multiple strictly reduces the norm by the extremal-set argument above and preserves the last coefficient. This contradicts minimality.
+
+Write the alternating nodes as $t_1<\cdots<t_d$ and put $A_{ji}=f_i(t_j)$. The cofactor formula gives $\operatorname{sgn}(A^{-1})_{ij}=(-1)^{i+j}$, with empty cofactor equal to one. Since $b_d^*>0$, the alternating values are $H(t_j)=(-1)^{d-j}$. It follows that
+
+$$
+K_{p,i}:=\max_{\|G_{b,p}\|_\infty\le1}|b_i|
+       = |b_i^*|=\sum_j |(A^{-1})_{ij}|,\qquad
+C_p=\max_i K_{p,i}.
+$$
+
+The row sums bound each coefficient of any response bounded by one at the nodes, and $H$ attains every bound simultaneously. For $0\le\eta\le\min_i a_i/(2K_{p,i})$, the closed alternative $\|b\|_\infty\ge\delta$ at positive separation is testable exactly when $\delta>2\eta C_p$ if at least $d$ queries are available and the two error caps sum to less than one. Query the $d$ diagonal nodes and reject on a reply of magnitude greater than $\eta$. The row sums give the upper bound. For $\eta>0$, the physical vector $2\eta b^*$ gives a response on the full cube bounded by $2\eta$ in magnitude. Its midpoint with the null is a legal fixed reply function under either input. This proves the lower bound, including the boundary, for arbitrary randomized adaptive queries on the full cube. With exact replies and all nonzero physical inputs as alternatives, the rank argument on the zero history still requires $d$ deterministic queries. One atomless diagonal query suffices for each fixed input because a nonzero diagonal response is a nonzero rational function and has finitely many zeros.
+
+**Strict gain from more pairs.** For $1\le p<q\le m$, use the normalized $q$-pair extremizer and apply the simplex identity with $p$ coordinates equal to $t$ and the rest zero. Its $p$-pair diagonal mean is the average of its $q$-pair diagonal mean at $\lambda t$, where the sum $\lambda$ of the first $p$ simplex coordinates has positive mass in every open subinterval of $(0,1)$. The $q$-pair response is nonconstant because a nonzero coefficient supplies an uncancelled pole at its distinct $1/v_i$. Thus at every $t>0$ this average has magnitude strictly less than one. There is a positive $p$-pair alternating node when $d\ge2$. When $d=1$ the positive increasing kernel attains its maximum at $T$. Every entry of the inverse at the $p$-pair nodes has nonzero magnitude, so the coefficient bound is strict in every row for the $q$-pair extremizer. Hence $K_{q,i}<K_{p,i}$ for every $i$ and $C_q<C_p$.
+
+**Coalescing amplitudes.** Let $v_i=v_*+\varepsilon\xi_i$ for fixed increasing $\xi_i$ and fixed $v_*\in(0,1)$. Let $c_i\to c_i^0>0$ as $\varepsilon\downarrow0$. Put $h(t)=t/(1-v_*t)$, $W(t)=(1-v_*t)^{-p}$, and let $L_p$ be the maximum absolute coefficient of the term of degree $d-1$ among polynomials $Q$ of degree at most $d-1$ with $\|W Q(h)\|_{\infty,[0,T]}\le1$. Then
+
+$$
+\lim_{\varepsilon\downarrow0}\varepsilon^{d-1}K_{p,i}
+=\frac{L_p}{c_i^0\binom{p+d-2}{d-1}
+              \left|\prod_{j\ne i}(\xi_i-\xi_j)\right|}.
+$$
+
+For the proof set $B_r=\binom{p+r-1}{r}$ and $V_{ri}=\xi_i^r$ for $0\le r<d$. Use coordinates $z_r=\varepsilon^r B_r\sum_i V_{ri}c_i b_i$. The inverse Vandermonde gives $\|b\|_\infty=O(\varepsilon^{-(d-1)}\|z\|_\infty)$. The first $d$ terms of the power series for $(1-\varepsilon\xi_i h)^{-p}$ have a uniform remainder $O(\varepsilon^d)$ on $[0,T]$, since $h$ is bounded. Multiplying by $Wc_i b_i$ and summing gives $G_{b,p}=W\sum_r z_r h^r+O(\varepsilon\|z\|_\infty)$ in sup norm. The norm $N(z)=\|W\sum_r z_r h^r\|_\infty$ is equivalent to the coefficient norm because $h$ is strictly increasing. Thus the exact response unit ball in $z$ is between dilations of the $N$-unit ball with factors tending to one.
+
+On those bounded balls, $\varepsilon^{d-1}b_i$ converges uniformly to $(V^{-1})_{i,d-1}z_{d-1}/(c_i^0 B_{d-1})$. The factor $(V^{-1})_{i,d-1}$ is the leading coefficient of the Lagrange polynomial at $\xi_i$, namely $\prod_{j\ne i}(\xi_i-\xi_j)^{-1}$. Taking the supremum on the converging balls proves the formula, with the empty product for $d=1$. Taking the maximum over $i$ gives the limit for $\varepsilon^{d-1}C_p$. For fixed positive masses, the noise cap of the sharp formula is of order $\varepsilon^{d-1}$.
