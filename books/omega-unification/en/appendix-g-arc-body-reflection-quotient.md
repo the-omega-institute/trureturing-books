@@ -254,7 +254,7 @@ $$
  \lim_{X\to\infty}\frac{N_*(X,1)}{L^2}=\frac{4rh_*^2}{d^2}
  <\frac{(z_{1-\alpha}+z_{1-\beta})^2}{d^2}.
 $$
-The constant on the right is the cost of measuring Pauli $Z$ separately in every block. Joint measurements across blocks give a strict improvement.
+The right-hand constant is optimal among separate measurements that retain only classical memory, including adaptive choices. Measuring Pauli $Z$ in every block attains it.
 
 In rotated Pauli axes $X_0=-Z_P$, $Z_0=X_P$ and $Y_0=Y_P$, the continuous reference states are $(\mathrm{Id}+rZ_0)/2$ and $(\mathrm{Id}+rZ_0+(d/L)X_0)/2$. For $N=O(L^2)$ the finite and reference product states are within $o(1)$ in trace distance from the previous comparison. Rotate the null by $\theta_X=\arctan(d/(rL))$ about $Y_0$. The rotated state commutes with the reference alternative. Their Bloch lengths differ by $O(L^{-2})$, and both eigenvalue pairs are bounded away from zero. The common-basis chi-squared bound gives relative entropy $O(L^{-4})$ per block. Additivity and Pinsker give $o(1)$ trace distance on $N$ blocks.
 
@@ -270,6 +270,14 @@ $$
  =\exp\!\bigl(r\delta(x+y)-r\delta^2\bigr),\qquad \delta=\sqrt2 h .
 $$
 Indeed the coefficients of $-(x^2+y^2)$ and of $xy$ in the Gaussian exponent are $(1+p^2)/(2(1-p^2))$ and $2p/(1-p^2)$, with twice the first minus the second equal to $r$. The ratio varies on $x>q_\alpha$, $y<q_\alpha$ for $h>0$. Thus the cross-kernel of $\phi_h-\lambda\phi_0$ is nonzero for every finite $\lambda$, and the quadrature threshold projection fails the commutation condition for optimality. In the separate Pauli $Z$ experiment the null is fair and the reference alternative has mean $-d/L$. The classical likelihood limit gives power $1-\Phi(z_{1-\alpha}-d\sqrt c)$ at block ratio $c$. This equals the quadrature power at the corresponding displacement. At the separate-measurement constant it is $1-\beta$, so the strictly larger joint power and continuity give the claimed strict inequality.
+
+The separate Pauli test is optimal even among single-block measurements chosen adaptively with classical memory. In the rotated reference axes, write $\sigma_0=(\mathrm{Id}+rZ_0)/2$, $\dot\sigma=dX_0/2$ and $A=dX_0$. Then $\dot\sigma=(\sigma_0A+A\sigma_0)/2$. Conditional on any history, let the chosen measurement have outcome laws $dp_1=(1+s/L)\,dp_0$. Under the null, $s$ has mean zero and is uniformly bounded, since $\sigma_0$ has strictly positive minimum eigenvalue. Its conditional second moment $I$ is at most $d^2$. For a measurement density $M_y$ relative to its trace measure, $s=\operatorname{Re}\operatorname{tr}(M_y A\sigma_0)/\operatorname{tr}(M_y\sigma_0)$. Apply Cauchy–Schwarz to $M_y^{1/2}\sigma_0^{1/2}$ and $M_y^{1/2}A\sigma_0^{1/2}$. Integration gives $I\le\operatorname{tr}(\sigma_0 A^2)=d^2$.
+
+Augment the classical experiment at each step $j$ with an independent auxiliary sign conditional on the past. If its measurement information is $I_j$, the auxiliary score is $t_j=\sqrt{d^2-I_j}\,\xi_j$, where $\xi_j=\pm1$ is fair at the null and has alternative likelihood ratio $1+t_j/L$. The original policy sees no auxiliary signs, and discarding them recovers its original two transcript laws. Random seeds may be included with the same law under both hypotheses. A protocol with at most $N$ steps can be padded by discarding all remaining blocks. On the augmented experiment the log likelihood ratio is
+$$
+ L^{-1}\sum_{j=1}^N(s_j+t_j)-\frac1{2L^2}\sum_{j=1}^N(s_j^2+t_j^2)+O(N/L^3).
+$$
+The linear increments have null conditional mean zero and variance $d^2$. Under the alternative they have conditional mean $d^2/L$ and variance $d^2+O(L^{-1})$. The conditional expectations of the quadratic summands are $d^2$ and $d^2+O(L^{-1})$, respectively. Bounded scores give the martingale central limit theorem for the centered linear term and variance $O(N/L^4)$ for the centered quadratic term after scaling. For every sequence of policies with $N/L^2\to c>0$, the augmented likelihood has the two Gaussian limits with means $\mp cd^2/2$ and variance $cd^2$. Neyman–Pearson testing at null size tending to $\alpha$ therefore has limiting power $1-\Phi(z_{1-\alpha}-d\sqrt c)$. Removing the auxiliary signs can only lower power. The finite-to-reference comparison transfers the same upper bound to the finite experiment, and the fixed Pauli $Z$ test attains it. The vanishing-ratio case follows from the preceding divergence bound. Hence the strict inequality of constants holds against all adaptive separate measurements with classical memory.
 
 ### Resolving the discrete sign support with many copies {#ou-hopf-discrete-zeta-support}
 
