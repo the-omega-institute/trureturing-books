@@ -96,6 +96,38 @@ Here $K_m$ is the [optimal paired-reading all-zero coefficient](appendix-g-nativ
 
 For any positive false-acceptance cap $\alpha$, a library of size $D\ge\max\{m,(1-\beta)(m-1)/\alpha\}$ makes one random band query sufficient for the optimal noise exponent.
 
+## The sharp constant for one randomized band query {#ou-native-paired-one-band-constant}
+
+Fix $D\ge m$ and take one query in the preceding model. Set $\theta=\alpha/(1-\beta)$ and $N=k-1$. For a set $S$ of bands, let $R_S(t)$ be the maximum of $d_{\rm rec}(\tau)$ over lists with $|Y_i(\tau)|\le t$ for every $i\in S$. The maximum exists by continuity on the compact domain. Let $\Delta_D$ be the probability simplex and write $p(S)=\sum_{i\in S}p_i$. The exact optimal separation infimum at noise bound $\eta$ is
+
+$$
+\delta_\star(\eta)=
+ \min_{p\in\Delta_D}\ \max_{S:\,p(S)>\theta} R_S(2\eta).
+$$
+
+For any one-query procedure, let $\pi_i$ be the probability of querying band $i$. A branch with no query can draw and ignore an index. Conditional on the index, let $g_i$ be the supremum rejection probability over received values in $[-\eta,\eta]$, with $g_i=0$ if $\pi_i=0$. Under the null, an adversary can assign any one such value to each band before the query. Approximating these finitely many suprema gives $\sum_i\pi_i g_i\le\beta$. Let $w_i=\pi_i(1-g_i)$, $b=\sum_i w_i\ge1-\beta$, and $p_i=w_i/b$. For an alternative $\tau$, write $Z_\eta(\tau)=\{i:|Y_i(\tau)|\le2\eta\}$. On these bands the alternative's admissible reading interval intersects the null interval. Choosing values in the intersections in advance gives false acceptance at least $b\,p(Z_\eta(\tau))$.
+
+Conversely, for any $p$, sample a band with law $p$. Reject if the received magnitude exceeds $\eta$, and reject with probability $\beta$ otherwise. The worst false acceptance at $\tau$ is exactly $(1-\beta)p(Z_\eta(\tau))$. A set $S$ of weight greater than $\theta$ can lie in $Z_\eta(\tau)$ for some alternative with $d_{\rm rec}(\tau)\ge\delta$ exactly when $R_S(2\eta)\ge\delta$. Hence the threshold test with law $p$ succeeds for separations strictly above the displayed maximum. The lower bound for arbitrary procedures uses $p$ obtained by normalizing their acceptance weights. A minimizing law exists because the family of sets with $p(S)>\theta$ takes only finitely many values.
+
+For $\lvert S\rvert\ge m$, define $L(S)=\min_{W\subseteq S,\,\lvert W\rvert=m}L(W)$ using the square-band constants above. The radius for the rectangular set of constraints satisfies
+
+$$
+R_S(t)=L(S)t^{1/N}+o(t^{1/N}).
+$$
+
+To see this, let $M_S$ collect the unperturbed moment rows for $S$. Since the feasible set is symmetric, maximizing $\lvert b_{m-1}\rvert$ is equivalent to maximizing $b_{m-1}$. By linear programming duality the maximum under $\lVert M_S b\rVert_\infty\le1$ is the minimum of $\lVert\lambda\rVert_1$ under $M_S^{\mathsf T}\lambda=e_{m-1}$, where $e_{m-1}$ is the last coordinate vector with zero-based indices. Choose a minimizer with smallest support. If its support has more than $m$ elements, a null direction supported there gives an interval of allowable moves with fixed signs. The slope of the norm is zero since the minimizer is interior to that interval. Moving until a coefficient reaches zero reduces the support at equal cost. With $r<m$ nonzero coefficients, the equations for the first $r$ columns force those coefficients to vanish since the $r$-by-$r$ moment matrix is invertible by the determinant argument. Thus the minimum is attained on $m$ rows, where the norm is the absolute row sum of the last row of the inverse. The minimum over such subsets is the dual optimum.
+
+For the radius upper bound, retain any $m$ constraints and apply the square-band result. For the lower bound, take a maximizing vector $b$ in the rectangular problem with positive last coefficient, which exists because the feasible polytope is compact and symmetric and contains a neighborhood of zero. The real-root perturbation in the first-order proof realizes odd coefficient vector $(1-\varepsilon)t\,b/2^k$ for any fixed $0<\varepsilon<1$, with $\tau=O(t^{1/N})$. Since $\lVert M_S b\rVert_\infty\le1$, all $S$ contrasts then have magnitude at most $(1-\varepsilon)t(1+O(t^{2/N}))$. Removing the simple-root approximation and the slack gives the lower constant $L(S)$.
+
+Write $\mathcal P_\theta=\{p\in\Delta_D:p(T)\le\theta\text{ for every }\lvert T\rvert=m-1\}$. For $\theta\ge(m-1)/D$, this set contains the uniform law and
+
+$$
+\lim_{\eta\downarrow0}\frac{\delta_\star(\eta)}{\eta^{1/N}}
+ =2^{1/N}\min_{p\in\mathcal P_\theta}\ \max_{S:\,p(S)>\theta} L(S).
+$$
+
+Every $(m-1)$-element set has a zero-reading witness on the fixed sphere. A law outside $\mathcal P_\theta$ therefore incurs the same positive lower bound on the separation, while the uniform law's separation tends to zero. For $p\in\mathcal P_\theta$, every set of weight greater than $\theta$ has at least $m$ bands. The maximum and minimum in the formula preserve the uniform radius convergence over these finitely many sets. At $\theta=(m-1)/D$, the average weight of the $(m-1)$-element sets equals their cap, so their weights all coincide for $p\in\mathcal P_\theta$. Exchanging indices shows that the uniform law is the unique member of $\mathcal P_\theta$. The limiting maximum then reduces to $\max_{|W|=m}L(W)$ because adding constraints cannot enlarge a radius. If $\theta<(m-1)/D$, averaging produces an overweight $(m-1)$-element set for every law, so the separation has a positive lower bound uniform over the band laws.
+
 ## Finite zeta spectra and the joint limit
 
 Under the frozen classical RH [@thm-ou-ch03-imported-rh] use the real positive ordinates $\gamma$ with multiplicity. The finite-scale normalized resolvent law gives $u=\gamma^2/X$ weights proportional to $(\gamma^2+X)^{-1}$. Set $U=(1+u)^{-1}$. The compactified Stieltjes limit in the [planar testing appendix](appendix-g-native-phase-band-quotient.md#ou-native-signed-observer-two-planes) sends this law to the quarter-circle arc-length law. Hence the squared amplitude $v=(2U-1)^2$ converges in law to $dv/(\pi\sqrt{v(1-v)})$. The reason is that $2U-1=\cos(2\theta)$ for $\theta$ uniform on $[0,\pi/2]$, so $v$ has the stated arcsine law. This uses the analytic compactified limit as well as reality of the ordinates. It applies to a theoretical conditional spectral readout with the specified resolvent weights.
@@ -103,3 +135,5 @@ Under the frozen classical RH [@thm-ou-ch03-imported-rh] use the real positive o
 Each fixed band of positive length in $(0,1)$ has positive limiting mass and endpoints of mass zero. It follows that the conditional finite-scale band laws exist for all sufficiently large $X$ and converge to the corresponding conditioned arcsine laws. In particular their moment matrices and last-row constants converge. The sharp radius formula also holds in the joint limit $X\to\infty,\ \eta\downarrow0$ with $m$ and the bands fixed, using the limiting last-row constant on the right. The uniform determinant bounds and the uniform $O(h^2)$ difference between the two band matrices give the upper bound along any joint sequence. For the lower bound use the single polynomial $B$ fitted to the limiting band matrix, with the same fixed slack. Its finite-scale band integrals converge, and the denominator correction is uniform, so all inequalities remain valid for sufficiently large $X$ and small $h$ independently. The same physical-root construction then gives the joint lower bound.
 
 For a fixed library of $D$ bands of positive length and caps satisfying $\alpha\ge(1-\beta)q$, the randomized upper bound also holds in this joint limit with the maximum of the limiting coefficients over the $m$-band sublibraries. Each of the finitely many sublibraries satisfies the joint radius formula. The midpoint lower bound is uniform in the spectral scale.
+
+For a single randomized query with $\theta\ge(m-1)/D$, the sharp one-query formula also holds in this joint limit with $L(W)$ evaluated in the conditioned arcsine laws. For a rectangular set $S$, the upper bound follows from the square-band joint limits and the minimum over $W$. For the lower bound choose a maximizing vector for the limiting rectangular problem, keep fixed slack in its constraints, and use the same real-root perturbation. Convergence of all its band moments preserves the slack for large $X$. The finite set of joint radius limits and the uniform sphere lower bound for $p\notin\mathcal P_\theta$ give the joint limit of the optimized separation. If $\theta<(m-1)/D$, the sphere lower bound stays positive uniformly over all $X$ for which the band laws exist.
