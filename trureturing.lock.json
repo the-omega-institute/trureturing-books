@@ -20790,6 +20790,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingNonuniformTolerance.sharp_nonuniform_cyclic_tolerance": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingNonuniformTolerance",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingNonuniformTolerance.sharp_nonuniform_cyclic_tolerance",
+      "kind": "theorem",
+      "statement_id": "sha256:ceac7e909f2e3e3f372c4a3b5cc85351bbcc593981f1b9e1b2dd849d0c25c36e",
+      "line": 950,
+      "signature": "theorem sharp_nonuniform_cyclic_tolerance (rev : Bool) (p r q : StdSimplex ℝ (Fin 4)) (g : Fin 3 → ℝ) (hFeasible : ∃ h table, realizesCyclicRecord rev p.weights r.weights q.weights h table) : IsLeast {e : ℝ | ∃ h table, realizesCyclicRecord rev p.weights r.weights q.weights h table ∧ ∀ k, |h k - g k| ≤ e} (calibrationRadius rev p r q g)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingPatternMass.sharp_pattern_mass": {
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingPatternMass",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingPatternMass.sharp_pattern_mass",
