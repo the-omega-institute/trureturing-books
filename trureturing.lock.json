@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "92e42ce55d121c3b7cea1487d182ea923d33df38",
-  "pinned_at": "2026-12-08T11:07:43Z",
+  "commit": "08cefa1d2a5e69ce2347b3e7a399d76494ad896e",
+  "pinned_at": "2026-12-08T11:43:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2035,7 +2035,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingIntermediateGapComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingIntermediateGapComparison.gap_strictAntiOn_from_three_quarters",
       "kind": "theorem",
-      "statement_id": "sha256:a5ccbf7657e01130cd78116b92a0ab1f343f0fc5e870f99692f1effdb790bdcd",
+      "statement_id": "sha256:649e8e0b19cfde9c238f2d9e6d36c3f13cb3620e9a53432f401e00f60cd51b62",
       "line": 673,
       "signature": "theorem gap_strictAntiOn_from_three_quarters : let profile"
     },
@@ -2043,7 +2043,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingLowGapComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingLowGapComparison.gap_strictAntiOn_all_positive",
       "kind": "theorem",
-      "statement_id": "sha256:d5c06f2f95af4cf197617fa12fecd38e41adf78c427e5e2ccc93026af1108b89",
+      "statement_id": "sha256:743205944e30f10f96b143bc239b32a528d38d5b0f99b0e020826ecd253c96b2",
       "line": 564,
       "signature": "theorem gap_strictAntiOn_all_positive : let profile",
       "axioms": [
@@ -30167,6 +30167,19 @@
       "line": 217,
       "signature": "theorem projection_probability_flow (H P : Matrix n n ℂ) (rho : DensityState n) (hH : H.IsHermitian) (hP : IsStarProjection P) : (∀ t : ℝ, (projectionProbability H rho P t : ℂ) = bornProbability (evolvedDensity H rho t) P) ∧ (∀ t : ℝ, HasDerivAt (projectionProbability H rho P) (Complex.re (Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H)))) t ∧ ((Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H))).re : ℂ) = Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H))) ∧ (H * P - P * H = 0 → ∀ t : ℝ, projectionProbability H rho P t = projectionProbabili"
     },
+    "D5/S3/Quantum/Dynamics/PulseControl/VirtualZCorrection.virtualZ_correction": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/VirtualZCorrection",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.VirtualZCorrection.virtualZ_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:702d1acf43f0193788cea1bc650907940932d3fc751a2a90de2014ebf0ebbb20",
+      "line": 388,
+      "signature": "theorem virtualZ_correction {u v : ℍ[ℝ]} (hu : normSq u.im = 1) (hv : normSq v.im = 1) (huK : u.imK = 0) (hvK : v.imK = 0) (α β : ℝ) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Dynamics/TribonacciOpenPathGap.gap_tendsto_zero": {
       "module": "D5/S3/Quantum/Dynamics/TribonacciOpenPathGap",
       "name": "D5.S3.Quantum.Dynamics.TribonacciOpenPathGap.gap_tendsto_zero",
@@ -30179,7 +30192,7 @@
       "module": "D5/S3/Quantum/Dynamics/TwoPulseOrder",
       "name": "D5.S3.Quantum.Dynamics.TwoPulseOrder.fixed_area_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:f40f1c317ea9bba59c919543fdac7763a54bf9147a0625a25bbf5d64341d98e0",
+      "statement_id": "sha256:3e26f54b3417e78e4b72f6a40d1708d5fc55e6e8fd5b900722ce00035e3d9a21",
       "line": 372,
       "signature": "theorem fixed_area_optimum {u : ℍ[ℝ]} (hu : normSq u.im = 1) (α β : ℝ) : let area",
       "axioms": [
@@ -30192,7 +30205,7 @@
       "module": "D5/S3/Quantum/Dynamics/TwoPulseOrder",
       "name": "D5.S3.Quantum.Dynamics.TwoPulseOrder.order_geometry",
       "kind": "theorem",
-      "statement_id": "sha256:f40f1c317ea9bba59c919543fdac7763a54bf9147a0625a25bbf5d64341d98e0",
+      "statement_id": "sha256:3e26f54b3417e78e4b72f6a40d1708d5fc55e6e8fd5b900722ce00035e3d9a21",
       "line": 229,
       "signature": "theorem order_geometry {u v : ℍ[ℝ]} (hu : normSq u.im = 1) (hv : normSq v.im = 1) (α β : ℝ) : let C",
       "axioms": [
@@ -37950,6 +37963,19 @@
       "statement_id": "sha256:6ef01c8425d34312ad250663f615f7ce5f3af062d6df1b16c7889e7ef5e77fc1",
       "line": 36,
       "signature": "theorem fourth_moment_correction {d : ℕ} (μ : Measure (Fin d → ℝ)) [IsProbabilityMeasure μ] (hsphere : ∀ᵐ x ∂μ, (∑ k, (x k) ^ 2) = 1) (hperm : ∀ σ : Equiv.Perm (Fin d), μ.map (fun (x : Fin d → ℝ) k => x (σ k)) = μ) (hflip : ∀ k : Fin d, μ.map (fun (x : Fin d → ℝ) l => if l = k then -x l else x l) = μ) (i j : Fin d) (hij : i ≠ j) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthTail.sharp_closed_tail": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthTail.sharp_closed_tail",
+      "kind": "theorem",
+      "statement_id": "sha256:2d45456b488b5c7e73bc26fdf98dc7a81d0eff4ae42987f5e8e03dbd182d52c4",
+      "line": 763,
+      "signature": "theorem sharp_closed_tail {d : ℕ} (i : Fin d) {t : ℝ} (ht : 0 < t) (ht₁ : t ≤ 1) (c : ℝ) : (∀ μ : Measure (Fin d → ℝ), SphereLaw μ → (d : ℝ)*(∫ x, (x i)^4 ∂μ) = c → c ∈ Icc (1/(d : ℝ)) 1) ∧ (c ∈ Icc (1/(d : ℝ)) 1 → ∃ r, Boundary d t c r) ∧ ∀ r, Boundary d t c r → (∀ μ : Measure (Fin d → ℝ), SphereLaw μ → (d : ℝ)*(∫ x, (x i)^4 ∂μ) = c → tail μ i t ≤ r/(d : ℝ)) ∧ (∃ (a b : Fin d → ℝ) (w : ℝ), (∑ j, (a j)^2) = 1 ∧ (∑ j, (b j)^2) = 1 ∧ w ∈ Icc (0 : ℝ) 1 ∧ let μ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
