@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "fe99d15fa4643f16f1919da23ec54f7c05a4125a",
-  "pinned_at": "2026-12-08T10:28:37Z",
+  "commit": "a73aa8575e09d6c1fd15922a773cf8e901502fa0",
+  "pinned_at": "2026-12-08T11:07:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2035,7 +2035,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingIntermediateGapComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingIntermediateGapComparison.gap_strictAntiOn_from_three_quarters",
       "kind": "theorem",
-      "statement_id": "sha256:a5ccbf7657e01130cd78116b92a0ab1f343f0fc5e870f99692f1effdb790bdcd",
+      "statement_id": "sha256:649e8e0b19cfde9c238f2d9e6d36c3f13cb3620e9a53432f401e00f60cd51b62",
       "line": 673,
       "signature": "theorem gap_strictAntiOn_from_three_quarters : let profile"
     },
@@ -2043,7 +2043,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingLowGapComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingLowGapComparison.gap_strictAntiOn_all_positive",
       "kind": "theorem",
-      "statement_id": "sha256:d5c06f2f95af4cf197617fa12fecd38e41adf78c427e5e2ccc93026af1108b89",
+      "statement_id": "sha256:743205944e30f10f96b143bc239b32a528d38d5b0f99b0e020826ecd253c96b2",
       "line": 564,
       "signature": "theorem gap_strictAntiOn_all_positive : let profile",
       "axioms": [
@@ -20719,6 +20719,19 @@
       "statement_id": "sha256:98e8922c901097dbd2e57a4b05e0f1fef9ca64049c17cd0ef94bdc962a467a28",
       "line": 186,
       "signature": "theorem uniform_cycle_tolerance (rev : Bool) (p : StdSimplex ℝ (Fin 4)) (hp : ∀ i, p.weights i = 1 / 4) (g : Fin 3 → ℝ) (hg : ∀ k, |g k| ≤ 1) : let tolerance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingFixedReplacement.fixed_replacement_cyclic_separation": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingFixedReplacement",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingFixedReplacement.fixed_replacement_cyclic_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:457f71c4270bb8b51d63eed5c22e6dcb2f11543d7c24751935807b6ab34e6665",
+      "line": 132,
+      "signature": "theorem fixed_replacement_cyclic_separation (p : StdSimplex ℝ (Fin 4)) (hp : ∀ i, p.weights i = 1 / 4) (k : Fin 3) : let readout",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
