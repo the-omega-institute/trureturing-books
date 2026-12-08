@@ -133,6 +133,7 @@
     - [Rotation Cost of Closed Gate Errors](appendix-g-closed-gate-errors.md)
       - [Rotation costs for frames and bilateral spinors](appendix-g-frame-and-spinor-rotation-costs.md)
       - [Cosine Noise and Discrimination for Calibrated Paths](appendix-g-calibrated-path-noise.md)
+        - [Reset Timing and Native Readouts for Balanced Paths](appendix-g-actual-balanced-reset-ratio.md)
     - [Half-Turn Tori and Proper Time from Hopf Readings](appendix-g-timed-hopf-proper-time.md)
     - [Coherent Lifts of the Native Gate Quotient](appendix-a-native-quotient-sections.md)
   - [G.8 Timing the Hopf Fiber with Native Gates](appendix-a-hopf-fiber-clocks.md)
