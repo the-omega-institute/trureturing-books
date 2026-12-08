@@ -359,6 +359,10 @@ F\le {17183599048\over2123535}+{\tau\over25482420}.
 \]
 A rounded source may use $\sigma=\eta_{23}$ and $\tau=U_{11}\eta_{23}+U_{22}\eta_{13}+U_{33}\eta_{12}$ when the stated defect bound holds. This publishes an error-stability bridge only; it establishes no native carrier improvement, Lean theorem or new GRH frontier.
 
+## A signed-network test for the same entrywise modulus {#sec-ou-appb-cm-phase-network}
+
+The [phase-network and global-cycle topic](appendix-b-cm-phase-cycles.md#sec-ou-appb-cm-phase-network) retains the complete network proof, correlated source box and native first-square certificate, then tests the boundary of a local-to-global inference. Four-coordinate determinant comparisons require one common source; passing every proper principal block still leaves longer cycle phases unchecked. This page continues with four-coordinate defects after native chord rounding.
+
 ## Four-coordinate rounding corrections and an explicit reserve {#sec-ou-appb-cm-four-coordinate-defects}
 
 The pair and triple corrections have not yet joined the fourth coordinate to the same Gram source. The following manual derivation (`ARGUED`) supplies that step and a defect budget preserving $F<8081$. Let $H$ be a four-dimensional complex Hermitian positive semidefinite matrix, $C_{ij}=|H_{ij}|$, and $U$ a symmetric nonnegative matrix satisfying $U_{ii}=H_{ii}$ and $U_{ij}\ge C_{ij}$. Define $\eta_{ij}=U_{ij}^2-C_{ij}^2\ge0$. Keep the preceding coordinate arrangement, now reading $h_0,a,d,h,h_1,u,w,h_2,z,h_3$ as entries of $U$, and put
