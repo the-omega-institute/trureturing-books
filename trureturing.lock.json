@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a717e153d852cfcf6a0d38d56b925cc3ba7f4411",
-  "pinned_at": "2026-12-08T14:03:26Z",
+  "commit": "1d7f2c61b66389af9c0b99c9661eb68fb3ef56bc",
+  "pinned_at": "2026-12-08T15:16:28Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -38136,6 +38136,97 @@
       "statement_id": "sha256:74aa766338e48e1ea08b7b69b072dab4b909bbcfc0e018fcbfa9ae4a877ef218",
       "line": 342,
       "signature": "theorem quandle_coloring_markov_invariant [Finite Q] {b c : PositiveBraid} (h : MarkovEquivalent b c) : coloringCount Q b = coloringCount Q c"
+    },
+    "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.block_fixed_scalar_spectrum": {
+      "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
+      "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.block_fixed_scalar_spectrum",
+      "kind": "theorem",
+      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
+      "line": 664,
+      "signature": "theorem block_fixed_scalar_spectrum (lambda : Kˣ) {ι : Type} [Fintype ι] (size : ι → ℕ) : FixedScalarSpectrum lambda (blockTransport lambda size)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.closed_count_eq_iff": {
+      "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
+      "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.closed_count_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
+      "line": 459,
+      "signature": "theorem closed_count_eq_iff (t : V ≃ₗ[K] V) (s : W ≃ₗ[K] W) (D : PrimaryDecomposition t) (E : PrimaryDecomposition s) : (∀ k > 0, closedCount t k = closedCount s k) ↔ Module.finrank K V = Module.finrank K W ∧ (∀ a : ℕ, primarySize t D 1 (p ^ a - 1) = primarySize s E 1 (p ^ a - 1)) ∧ (∀ a m : ℕ, 1 < m → ¬ p ∣ m → primarySize t D m (p ^ a) = primarySize s E m (p ^ a))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.coloring_count_sampled": {
+      "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
+      "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.coloring_count_sampled",
+      "kind": "theorem",
+      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
+      "line": 422,
+      "signature": "theorem coloring_count_sampled (t : V ≃ₗ[K] V) (D : PrimaryDecomposition t) (a u : ℕ) (hu : ¬ p ∣ u) : closedCount t (p ^ a * u) = Nat.card K ^ (Module.finrank K V + primarySize t D 1 (p ^ a - 1) + ∑ m ∈ u.divisors.erase 1, primarySize t D m (p ^ a))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.coloring_count_zpow": {
+      "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
+      "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.coloring_count_zpow",
+      "kind": "theorem",
+      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
+      "line": 183,
+      "signature": "theorem coloring_count_zpow (t : V ≃ₗ[K] V) (k : ℤ) : letI",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.exists_primary_decomposition": {
+      "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
+      "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.exists_primary_decomposition",
+      "kind": "theorem",
+      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
+      "line": 234,
+      "signature": "theorem exists_primary_decomposition (t : V ≃ₗ[K] V) : Nonempty (PrimaryDecomposition t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.fixed_scalar_reconstruction": {
+      "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
+      "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.fixed_scalar_reconstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
+      "line": 977,
+      "signature": "theorem fixed_scalar_reconstruction (lambda : Kˣ) (t : V ≃ₗ[K] V) (s : W ≃ₗ[K] W) (ht : FixedScalarSpectrum lambda t) (hs : FixedScalarSpectrum lambda s) (b : ℕ) (hsamples : ∀ r, 0 < r → r ≤ b → ∃ a : ℕ, ((lambda : K) = 1 → p ^ a - 1 = r) ∧ ((lambda : K) ≠ 1 → p ^ a = r)) (hb : Module.finrank K V < 2 * (b + 1)) (h : ∀ k > 0, closedCount t k = closedCount s k) : LinearlySimilar t s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum.missed_depth_collision": {
+      "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
+      "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.missed_depth_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
+      "line": 774,
+      "signature": "theorem missed_depth_collision (lambda : Kˣ) (b : ℕ) (hgap : ∀ a : ℕ, ((lambda : K) = 1 → p ^ a - 1 ≠ b + 1) ∧ ((lambda : K) ≠ 1 → p ^ a ≠ b + 1)) : let sizes₁ : Fin 2 → ℕ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Topology/SphereOrthogonalityCover.sphere_two_open_orthogonality_free_cover_lower_six": {
       "module": "D5/S3/Topology/SphereOrthogonalityCover",
