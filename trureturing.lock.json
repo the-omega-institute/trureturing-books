@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3534f981e6f4913a803e2b2dfcae5a67356e2da4",
-  "pinned_at": "2026-12-08T02:42:33Z",
+  "commit": "16ce4fe3b8422b0542e46736327f4bcae9168545",
+  "pinned_at": "2026-12-08T03:20:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1875,6 +1875,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/QuotientMinimizerSlope.quotient_minimizer_right_slope": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/QuotientMinimizerSlope",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.QuotientMinimizerSlope.quotient_minimizer_right_slope",
+      "kind": "theorem",
+      "statement_id": "sha256:594f948a9718fdcfc7075358f38a0fbf48f4002ee013de333cb017a700d9b8e8",
+      "line": 158,
+      "signature": "theorem quotient_minimizer_right_slope : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleSlope.gap_coefficient_right_slope": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleSlope",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.ZeroScaleSlope.gap_coefficient_right_slope",
+      "kind": "theorem",
+      "statement_id": "sha256:8c5c4600003a01ae2aeba7743fa9a0415cce890c91b9ae6d73ee1d223f69b41f",
+      "line": 155,
+      "signature": "theorem gap_coefficient_right_slope : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingCubic.original_minimizer_sharp_cubic": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingCubic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingCubic.original_minimizer_sharp_cubic",
@@ -2152,6 +2178,19 @@
       "statement_id": "sha256:581ed9e7dc714d2a0501b4ef30aed3d765e5910c4ad0f89a6cd893136f0f6ffe",
       "line": 511,
       "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingZeroGap.optimizer_limits_at_zero": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingZeroGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingZeroGap.optimizer_limits_at_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:dc98128748cb74c7b5c0a5f853c955b72af24c65e5633096a6f73a98b39cd813",
+      "line": 126,
+      "signature": "theorem optimizer_limits_at_zero : let profile",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
