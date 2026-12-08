@@ -867,6 +867,58 @@ For full normalization the denominator is $S_\infty=(2+\gamma_{\rm E}-\log(4\pi)
 
 The interval calculation isolates the first 29 positive ordinates in ordered disjoint balls and checks the actual zero counts at 78 and 96. Divide $[-r,r]$ into 4096 cells. For the unnormalized sum, the second derivative has absolute value at most $M_N=\sum_{j\le N}|b_j|\gamma_j^2$. The minimum sampled lower bound minus $M_N(h/4096)^2/8$ bounds the continuous minimum from below by the linear interpolation remainder. The minimum sampled upper bound is an upper bound for the continuous minimum. At 160-bit ball precision these enclosures show the strict threshold at prefixes 20 and 28 and failure of the uniform ratio bound at every earlier nonempty prefix for the respective normalization.
 
+## Coordinate preparation for the balanced prime-2 readout {#ou-actual-balanced-normal-prime-transducer}
+
+`MODEL / ARGUED` Suppose the balanced two- and three-leg routes of common physical length $L$ can be queried for oriented Gauss normals at prescribed arclengths in a common registration. Each query has ambient Euclidean error at most $\eta$. The apparatus also has coherent control of the bilateral coordinate gates and a calibrated shared-zero phase source. Six normal samples suffice for the endpoint prime-2 comparison when $\eta$ is a sufficiently small multiple of $L^2$. The exact leading threshold for distinguishing the fixed pair from its normal traces is
+
+$$
+\frac{|c|}{4}\sqrt{K_t+(2-K_t)(U\cdot k)^2/2}\ L^2+O(L^3),
+$$
+
+where $c$ is the balanced length-splitting coefficient, $U$ is the meridian, $k=(e_1-e_3)/\sqrt2$, and $K_t$ is the angular eigenvalue of $dN_p^{\mathsf T}dN_p$. [Balanced routes](appendix-g-calibrated-path-noise.md#ou-actual-balanced-one-two-match)
+
+In physical normal coordinates at the common start, subtract the three-leg path from the two-leg path. The first switch of the two-leg path is at $L/2+cL^2/2+O(L^3)$, and the triple's switches are at $L/2+O(L^3)$. The leading differences of the developed outer velocities are $cLe_3$ and $-cLe_1$, with $O(L^2)$ remainders. In normal coordinates the connection is $O(L)$, so the developed and coordinate velocities differ by $O(L^2)$ on both paths. Integration from the common start and finish gives position differences $cLt e_3+O(L^3)$ before the switch band and $cL(L-t)e_1+O(L^3)$ after it. Within the band the leading difference of velocities is $e_1-e_3$ if the two-leg switch is later and its negative otherwise. The middle leg contributes at most $O(L^3)$ in position. Hence the difference in the band stays within $O(L^3)$ of the segment from $cL^2e_3/2$ to $cL^2 e_1/2$, with both endpoints attained to that accuracy.
+
+The Gauss-normal difference is the position difference acted on by $dN_p$, up to $O(L^3)$ uniformly. The norm of the resulting segment is maximized at an endpoint. The two endpoint norms agree since $dN_p^{\mathsf T}dN_p=K_t I+(2-K_t)U\otimes U$ and $U\cdot(e_1+e_3)=0$. This proves the expansion for half the maximum synchronous distance. Below this radius one query at a maximizing time distinguishes the fixed pair. At equality the pointwise midpoint is an admissible common report at every time, including under adaptive queries.
+
+To recover the two endpoint tangents, put $w=L/8$ and query at $0,w,2w,L-2w,L-w,L$. These times lie on the outer legs for small $L$. With the noisy normals substituted, form the two forward-oriented derivative estimates
+
+$$
+\frac{-3N(0)+4N(w)-N(2w)}{2w},
+\qquad
+\frac{3N(L)-4N(L-w)+N(L-2w)}{2w}.
+$$
+
+The truncation error is $O(w^2)$ and the query error is at most $4\eta/w$. Normalize the noisy endpoint normal, project to its tangent hyperplane, apply the inverse of the Gauss differential at the corresponding body point and normalize. Smoothness on the regular patch gives error $O(L^2+\eta/L)$ for each endpoint tangent. The forward intrinsic chord supplies the analyzers. If it is estimated from the noisy endpoints, the local geodesic logarithm has absolute error $O(\eta)$ and norm of order $L$, giving unit direction error $O(\eta/L)$.
+
+For the register write $u_s=(1+s_1 i+s_2 j+s_3 k)/2$ and $G_{s,t}(q)=u_s q\bar u_t$. A single gate from seed $1$ prepares each of the six signed coordinate Hopf states. The pairs $(s,t)$ for $+i,-i,+j,-j,+k,-k$ are $(+++,+++),(+++,+--),(++-,+--),(++-,+++),(+++,++-),(+++,+-+)$. Also $u_{+--}u_{++-}=i$, and cycling the imaginary basis gives $j,k$. Conjugates give the negatives and a unit times its conjugate gives the identity. The left and right products of two gates are independent, so each signed coordinate involution $A_a(q)=-a q i$ is a two-gate word. [Native coordinate states](appendix-a-complementary-calibration-design.md#mirror-pole-marking-hexagram-hours)
+
+Round a recovered unit direction $v$ to dyadic coordinates $\widehat v$ within $\delta$. For small $\delta$ it has $\|\widehat v\|_1<2$. Choose the signed coordinate $\operatorname{sgn}(\widehat v_j)e_j$ with probability $|\widehat v_j|/2$ and divide the remaining mass between $+i,-i$. The mean is $\widehat v/2$. With coordinates of denominator $2^b$ the probabilities have denominator dividing $2^{b+2}$. Use independent private draws for the tangent state and analyzer, both independent of the signed ordinate $\Gamma$. At fixed $\Gamma$ the real Hadamard-test mean for the selected state $q$ is
+
+$$
+\cos(\Gamma s)\cos(\Gamma r)
+\mp\langle a,qi\bar q\rangle\sin(\Gamma s)\sin(\Gamma r).
+$$
+
+The average replaces the angular input by exactly $\langle\widehat v_{\rm analyzer},\widehat v_{\rm tangent}\rangle/4$. The gain factor applies to both endpoints. A Hadamard, a controlled $A_a$ and a second Hadamard on a fresh auxiliary qubit distinguish the two eigenspaces coherently. On the probe arm apply $e^{i\Gamma(s\pm r)}$ and $e^{i\Gamma(s\mp r)}$ on the respective labels, then uncompute. This supplies the required phase relative to the reference arm. The pulse uses the same $\Gamma$ on both labels. Preparation and control durations must be compensated or included in the common-offset calibration across the private choices. [Prime-2 coherent contrast](#ou-prime-two-window-signed-readout)
+
+At each endpoint use the calibrated positive two-setting response $R(u)=R(0)+O(u^4)$ with $R(0)>0$. The two settings within an endpoint share an offset. The endpoint offsets may differ and are bounded by $\sigma$. With common gain at least $g_{\min}>0$ and primitive mean error $\epsilon$, the ratio of contrasts differs from the true endpoint projection ratio by
+
+$$
+O\bigl(L^2+\eta/L+\delta+\sigma^4+\epsilon/g_{\min}\bigr).
+$$
+
+Both true projections tend to $1/\sqrt2$ and their ratio gap between alternatives is $2|c|L+O(L^2)$. The denominator in the contrast ratio is bounded below by a fixed positive multiple of $g_{\min}$, including the factor $1/4$. Sufficiently small multiples of $L^2,L,L^{1/4},g_{\min}L$ for $\eta,\delta,\sigma,\epsilon$, respectively, therefore suffice. The frozen classical RH input enters through the calibrated finite-height prime-2 response. [Quartic timing calibration](appendix-g-calibrated-path-noise.md#ou-actual-balanced-prime-timing)
+
+If a digital controller can read the signed ordinate and effective time, the same real means have a discrete implementation. Given the coordinate Hopf label $B$ and analyzer $a$, sample $d\in\{-1,1\}$ with mean $\langle a,B\rangle$. This is a fixed sign for parallel axes and a fair bit for perpendicular axes. Report $\cos(\Gamma(s\pm rd))$. Its conditional expectation is
+
+$$
+\frac{1+\langle a,B\rangle}{2}\cos(\Gamma(s\pm r))
++\frac{1-\langle a,B\rangle}{2}\cos(\Gamma(s\mp r)).
+$$
+
+With fixed finite height and bounded times, the cosine is uniformly Lipschitz in the ordinate and time. Rounding the finite law changes a mean by at most twice the total variation error. Using $O(\log(1/L))$ bits for the weights, times, ordinates and cosine output can therefore control the total numerical mean error to a sufficiently small multiple of $L$.
+
 ## A relative error bound at large cutoffs
 
 Choose one distinct visible representative of each of the eight Haar rows and use its empirical conditional mean. Suppose the complete twelve-sign frequencies have relative errors at most $\epsilon\le1/2$. The exact native completion sets for an outer row are $(2\sigma,0,0)$, $(0,0,2)$, and two copies of $(\sigma,\tau,1)$. For an inner row they are two copies of $(\sigma,\tau,1)$, together with $(0,\tau,1)$ and $(0,0,1)$. These identities hold for all eight representatives of each target in each hidden pair.
