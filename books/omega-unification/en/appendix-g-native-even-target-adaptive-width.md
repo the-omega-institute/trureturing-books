@@ -680,3 +680,67 @@ On the affine space of monic polynomials the weighted supremum norm is coercive 
 For arbitrary $V$, interpolation of the monic weighted minimizer $P_\star$ gives $1\le M_m C(V)$. At its alternating extrema the summands in the leading coefficient identity have a common sign, so equality holds. This proves the design formula. At $m=2$, the minimizer is $v-a$; its interior weighted minimum is at $v=2a/3$, and alternation with $1$ gives the stated cubic.
 
 For any deterministic adaptive strategy, use the all-zero transcript to determine which magnitudes it would query. The perturbed physical product with $P_\star/M_m$ in place of $P_V$ gives $|F_R(\sqrt v)|\le\eta$ simultaneously at every $v\in[0,1]$. It is therefore consistent with all decisions on that transcript, regardless of repeated magnitudes or an early stop. Its coefficient approaches $\eta/(2^kM_m)$ in the same calibration-slack limit. The fixed alternating design attains this order and leading constant.
+
+## Sharp four-width reciprocity distance from two noisy paired readings {#ou-native-four-width-reciprocity-distance}
+
+Take four positive widths and write their Cayley parameters as a sorted list $\tau_1\le\tau_2\le\tau_3\le\tau_4$ in $[-\tau_0,\tau_0]$, where $0<\tau_0<1$. Let $d_{\rm rec}$ be the bottleneck distance of this list to a sign-symmetric multiset. For a pair $V=(v_1,v_2)$ of distinct squared arc magnitudes in $(0,1]$, define
+
+$$
+C(V)=\sum_{i=1}^2 \frac{1}{v_i^2\prod_{j\ne i}|v_i-v_j|}.
+$$
+
+The largest reciprocity distance compatible with two zero readings of noise radius $\eta$ satisfies
+
+$$
+\lim_{\eta\downarrow0}\eta^{-1/3}
+\sup_{\substack{|\tau_j|\le\tau_0\\ |F_R(\sqrt{v_i})|\le\eta,\ i=1,2}}
+d_{\rm rec}
+=\left(\frac{C(V)}{128}\right)^{1/3}.
+$$
+
+The smallest leading constant for any deterministic strategy using at most two paired queries is $(128M_2)^{-1/3}$, in the sense of the radius on its all-zero transcript. Here $M_2=\min_a\max_{v\in[0,1]}v^2|v-a|$. A fixed optimal design is $v_2=1,\ v_1=2a/3$, where $1-a=4a^3/27$.
+
+### Four real roots
+
+For sorted lists on the real line, the bottleneck distance is realized by matching in order. Hence the distance to a sign-symmetric multiset is exactly
+
+$$
+d_{\rm rec}=\tfrac12\max\{|\tau_1+\tau_4|,|\tau_2+\tau_3|\},
+$$
+
+because any symmetric list must be at least this distance away and the list $(\tau_i-\tau_{5-i})/2$ realizes equality. Put $\mu=(\sum_i\tau_i)/4$ and $t_i=\tau_i-\mu$. The centered list has the form
+
+$$
+(a-u,\,-a-v,\,-a+v,\,a+u),\qquad u\ge v\ge0,\quad u-v\ge2|a|.
+$$
+
+In particular its reciprocity distance is $|a|$, and translating back changes that distance by at most $|\mu|$. If $e_j$ denotes the $j$th elementary symmetric polynomial, direct multiplication gives $e_3(t)=2a(u^2-v^2)$, hence
+
+$$
+|e_3(t)|\ge 8|a|^3.
+$$
+
+Equality occurs at $v=0,\ u=2|a|$, for example the triple $(-a,-a,-a)$ with the fourth root $3a$ when $a>0$.
+
+### Upper bound at fixed measurements
+
+Since $A_R(v)=e_1(\tau)+e_3(\tau)v$, distinct sampling and the positive denominator bound imply $e_1(\tau)=O(\eta)$, $e_3(\tau)=O(\eta)$ and $|e_3(\tau)|\le C(V)\eta/16$. Translation changes $e_3$ by $2\mu e_2(t)+4\mu^3$, so $e_3(t)=O(\eta)$ on the fixed compact parameter interval. Consider a sequence on which the leading normalized distance is bounded below by a positive number. Then $|a|\gtrsim\eta^{1/3}$, and $u^2-v^2\lesssim\eta/|a|\lesssim\eta^{2/3}$. As $u-v\ge2|a|$, this yields $u+v=O(\eta^{1/3})$. All centered roots have that order. Thus $e_3(t)=e_3(\tau)+o(\eta)$ and $d_{\rm rec}=|a|+o(\eta^{1/3})$. The inequality for four real roots gives the desired upper leading constant. Sequences whose normalized distance tends to zero already satisfy it.
+
+### Matching physical lower bounds
+
+For any fixed polynomial $P(v)=p_0+p_1v$ with $p_1>0$, take a fixed $0<\delta<1$, put $h=\eta^{1/3}$ and $\mu=\eta(1-\delta)p_0/64$. Choose $a$ of order $h$ so that
+
+$$
+8a^3-12\mu a^2+4\mu^3=\eta(1-\delta)p_1/16 .
+$$
+
+After division by $h^3$, the left side with $a=h b$ converges uniformly for bounded $b$ to $8b^3$. The real root near $b=((1-\delta)p_1/128)^{1/3}$ exists by continuity and converges to that value. Set $\tau=(-a,-a,-a,3a)+\mu$. For small $\eta$ its entries belong to the allowed compact interval. Its elementary symmetric coefficients give
+
+$$
+A_R(v)=\eta(1-\delta)P(v)/16,\qquad
+D_R(v)=\prod_j(1-\tau_j^2v)=1+O(\eta^{2/3})
+$$
+
+uniformly in $v\in[0,1]$. If $v_i^2|P(v_i)|\le1$, its zero observations are allowed, and its normalized distance tends to $((1-\delta)p_1/128)^{1/3}$.
+
+For a fixed design, choose the sign-saturating interpolation polynomial from the [leading-coefficient problem](#ou-native-optimal-paired-arc-magnitudes), with $p_1=C(V)$, and let $\delta\downarrow0$. This proves the matching fixed-design lower bound. For any deterministic adaptive strategy use $P=P_\star/M_2$, where $P_\star=v-a$ is the weighted minimizer. Then $v^2|P(v)|\le1$ simultaneously at every magnitude. With fixed slack $\delta$ and small enough $\eta$, the same physical list produces the all-zero transcript whatever the queries and stopping decisions. Its leading coefficient $p_1=1/M_2$ yields the universal lower constant. The fixed two-point alternating design attains it by the preceding upper bound.

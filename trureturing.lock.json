@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "eac602012043b3147777039e52b0963c6c76fb87",
-  "pinned_at": "2026-12-08T05:51:07Z",
+  "pinned_at": "2026-12-08T06:18:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20576,6 +20576,19 @@
       "statement_id": "sha256:0075257da77fe259e1ada786dc41a0f6ac3d9a1aafdae443e01400d6c3589984",
       "line": 101,
       "signature": "theorem exists_coupling_iff (P Q : StdSimplex ℝ (Fin 4)) : (∃ m, IsCoupling P.weights Q.weights m) ↔ ∀ k : Fin 4, k ≠ 0 → 1-Q.weights 0-Q.weights k ≤ 2 * min (P.weights 0+P.weights k) (1-P.weights 0-P.weights k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCycleFiber.cyclic_at_record_simplex_diameter": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingCycleFiber",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingCycleFiber.cyclic_at_record_simplex_diameter",
+      "kind": "theorem",
+      "statement_id": "sha256:17335eff886b0e0e1ddc30e3bb214c1e4c43669c0aad62c6e435b4e6bc3bb190",
+      "line": 272,
+      "signature": "theorem cyclic_at_record_simplex_diameter (reverse : Bool) (base : PauliCell → ℝ) (hbase : ∀ ij, 0 ≤ base ij) (htotal : ∑ ij, base ij = 1) : let diameter",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
