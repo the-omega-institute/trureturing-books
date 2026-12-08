@@ -246,6 +246,7 @@
       - [Eleven-Sector CM Boundaries, Integer Norms, and Mixed Floors](appendix-b-cm-eleven-sector.md)
       - [CM Comparison Weights: Feasibility and Limits](appendix-b-cm-comparison-weights.md)
       - [CM Common Completion and Gram Consistency](appendix-b-cm-gram-consistency.md)
+      - [CM Phase Networks and Global Cycle Obstructions](appendix-b-cm-phase-cycles.md)
       - [I.4.1.1 Exact Endpoints for Complete Eleven-Sector Matching Blocks](appendix-b-cm-endpoints.md)
   - [I.5 CM Cell Schur Certificates and Inverse Bounds](appendix-b-cm-schur-inverses.md)
   - [I.6 CM Multilevel Elimination and Signed Gamma Comparison](appendix-b-cm-multilevel-schur.md)
