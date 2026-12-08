@@ -1,6 +1,6 @@
 # 热流阈值与局部零点重数 {#sec-appm-heat-threshold-simplicity}
 
-谱的位置与谱的重数是不同的读数。[§31.3 的热流](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md#rem-ch34-heat-flow-strip)给出全局实零点阈值；本节说明为何阈值恰为零仍未判定端点零点的重数。以下均为**手工推导，未由 Lean 检查**：先看单零点的局部延拓，再构造一个端点零点全都单重的整函数热流并量化其逃逸尺度，最后把紧集稳定性应用于实际的 $H_t$。这与[有限迹的单重性判据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/appendix-c.md)中的信息边界相呼应：每个有限窗口上的控制不自动给出全局统一裕量。
+谱的位置与谱的重数是不同的读数。[§31.3 的热流](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md#rem-ch34-heat-flow-strip)给出全局实零点阈值；本节说明为何阈值恰为零仍未判定端点零点的重数。以下均为**手工推导，未由 Lean 检查**：先看单零点的局部延拓，再构造一个端点零点全都单重的整函数热流，量化其逃逸尺度并分辨其中的算术输入，最后把紧集稳定性应用于实际的 $H_t$。这与[有限迹的单重性判据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/appendix-c.md)中的信息边界相呼应：每个有限窗口上的控制不自动给出全局统一裕量。
 
 ## 局部单零点与紧集上的时间裕量
 
@@ -249,7 +249,157 @@ $$
 0\le\tau\le\min\left\{\frac1{100},\frac1{4R^2}\right\}
 $$
 
-时仍全为实数。反之，当 $R\ge50000$，时间 $\tau=(5000/R)^2\le1/100$ 已在该竖条内产生非实零点。因此这个模型的有限高度逆向稳定裕量恰为 $R^{-2}$ 阶。其来源是二次无理相位的整数下界与 Pell 逼近；热方程、偶性和正频率测度本身并不提供别的热流的同一速率。下面转回实际 $H_t$：上述常数与指数均未被证明适用于它。
+时仍全为实数。反之，当 $R\ge50000$，时间 $\tau=(5000/R)^2\le1/100$ 已在该竖条内产生非实零点。因此这个模型的有限高度逆向稳定裕量恰为 $R^{-2}$ 阶。其来源是二次无理相位的整数下界与 Pell 逼近。改变频率比，可以直接检验这一算术输入为何不能由热方程、偶性或正频率测度替代。
+
+## 哪种算术输入决定逃逸指数？ {#sec-appm-phase-return-escape}
+
+把上一模型的频率比换成任意无理数 $\alpha\in[1/2,3/4]$，记 $\beta=1-\alpha^2$：
+
+$$
+F_\alpha(t,z)=e^t\cos z+e^{\alpha^2t}\cos(\alpha z).
+$$
+
+它仍联合整、关于 $z$ 为偶函数、保持共轭并满足 $\partial_tF_\alpha=-\partial_z^2F_\alpha$，频率测度仍只有两个正原子。以下继续是**手工推导，未由 Lean 检查**。关键读数是两个相位多快能接近奇偶性相反的整数：
+
+$$
+Q_\alpha(\varepsilon)=
+\min\{q\in\mathbb Z_{\ge1}:\exists p\in\mathbb Z,\ q+p\text{ 为奇数},\
+ |\alpha q-p|\le\varepsilon\},\qquad \varepsilon>0.
+$$
+
+**回返存在且必须远行。** 对任意小的 $\eta>0$，将有限多个 $\alpha$ 的整数倍的小数部分装入等长小区间，抽屉原理与必要时同时变号给出整数 $k\ne0,m$，使 $0<\delta=k\alpha-m<\eta$。取 $\eta<1/4$，令 $j$ 为离 $1/(2\delta)$ 最近的正整数；则 $|2j\delta-1|\le\delta$。于是 $q=2jk$ 为非零偶数，$p=2jm+1$ 为奇数，且 $|\alpha q-p|\le\delta$。若 $q<0$，同时改变 $q,p$ 的符号。让 $\eta<\varepsilon$ 即得所需正整数 $q$，良序性给出最小值。反之，任意有限个正整数 $q$ 到允许的整数 $p$ 的距离都有正的最小值，因为 $\alpha$ 无理。因此 $Q_\alpha(\varepsilon)\to\infty$ 当 $\varepsilon\downarrow0$。
+
+非负时间的零点仍全为实单根：时间零沿用前述余弦乘积分解，无理性排除两组零点的交叠；时间 $t>0$ 沿用实虚部与导数的平方和矛盾，只需将 $c$ 改为 $e^{-\beta t}<1$。每个负时间也都有非实零点。固定 $t<0$，令 $c=e^{-\beta t}>1$，取误差趋零的回返 $(q_j,p_j)$，则在每个复 $w$ 紧集上一致有
+
+$$
+(-1)^{q_j}e^{-t}F_\alpha(t,\pi q_j+w)
+ \longrightarrow L_t(w):=\cos w-c\cos(\alpha w).
+$$
+
+函数 $A(u)=\cosh u/\cosh(\alpha u)$ 在 $u>0$ 上从 $1$ 严格增至无穷，因其对数导数为 $\tanh u-\alpha\tanh(\alpha u)>0$。唯一满足 $A(y_t)=c$ 的 $y_t>0$ 给出 $L_t$ 的单零点 $iy_t$，其导数为
+
+$$
+L_t'(iy_t)=-i\cosh y_t\bigl(\tanh y_t-\alpha\tanh(\alpha y_t)\bigr)\ne0.
+$$
+
+在其周围取半径小于 $y_t/2$、不含其他零点的小圆盘，Rouché 定理把该非实零点转移到充分晚的每次平移。因此实零点时间集仍恰为 $[0,\infty)$，端点零点却全部单重。
+
+**统一的相位夹逼。** 令 $0<\tau\le1/100$、$h=\sqrt\tau$，并定义
+
+$$
+R_\alpha(\tau)=\min\{|\operatorname{Re}z|:
+ F_\alpha(-\tau,z)=0,\ \operatorname{Im}z\ne0\}.
+$$
+
+下面同时证明该最小值存在，以及
+
+$$
+\pi Q_\alpha(2h)-\pi h
+ <R_\alpha(\tau)
+ <\pi Q_\alpha(h/400)+h/3.
+$$
+
+每个非实零点还满足 $0<|\operatorname{Im}z|<3h$；右端有一个单零点见证，其虚部介于 $h$ 与 $2h$ 之间。这一区间内的竖直估计不依赖 $\alpha$ 的逼近性质。
+
+先证必要条件。除以 $e^{-\tau}$，置 $f_\tau(z)=\cos z+c\cos(\alpha z)$、$c=e^{\beta\tau}$。在非实零点 $z=x+iy$ 处置 $u=|y|$，并沿用 $A=\cosh u/\cosh(\alpha u)$、$B=\sinh u/\sinh(\alpha u)$。有
+
+$$
+\begin{aligned}
+A\cos x&=-c\cos(\alpha x),&
+B\sin x&=-c\sin(\alpha x),\\
+c^2&=A^2\cos^2x+B^2\sin^2x,&
+c^{-2}&=\frac{\cos^2(\alpha x)}{A^2}+
+ \frac{\sin^2(\alpha x)}{B^2}.
+\end{aligned}
+$$
+
+由于 $A\ge1$、$B\ge1/\alpha$ 及 $7/16\le\beta\le3/4$，平方和给出
+
+$$
+\sin^2x\le\frac{\alpha^2(e^{2\beta\tau}-1)}{\beta}
+ \le4\alpha^2\tau,\qquad
+\sin^2(\alpha x)\le\frac{1-e^{-2\beta\tau}}{\beta}\le2\tau.
+$$
+
+这里用了 $e^v-1\le2v$（$0\le v\le1/50$）。取最近整数相位 $q,p$，使 $r_1=x-\pi q$、$r_2=\alpha x-\pi p$ 落在 $[-\pi/2,\pi/2]$。弦界给出
+
+$$
+|r_1|\le\pi\alpha h,\qquad |r_2|\le\pi h/\sqrt2,\qquad
+|\alpha q-p|\le(\alpha^2+1/\sqrt2)h<2h.
+$$
+
+两相位误差均严格小于 $\pi/2$，实部方程使余弦异号，故 $q+p$ 为奇数。如果 $q=0$，则 $|p|<2h\le1/5$ 迫使 $p=0$，矛盾。同时变号不改变回返条件，因此 $|q|\ge Q_\alpha(2h)$，从而
+
+$$
+|x|\ge\pi|q|-|r_1|
+ \ge\pi Q_\alpha(2h)-\pi\alpha h
+ >\pi Q_\alpha(2h)-\pi h.
+$$
+
+又因 $B/A=\tanh u/\tanh(\alpha u)>1$，有 $c\ge A$。正项级数给出 $\cosh u-\cosh(\alpha u)\ge\beta u^2/2$。由 $\cosh\alpha<2$ 得 $A(1)>1+\beta/4$，但 $c\le1+2\beta\tau\le1+\beta/50$，故 $u<1$。此时 $\cosh(\alpha u)<2$，于是 $1+\beta u^2/4<A(u)\le c\le1+2\beta\tau$，得 $u^2<8\tau<9\tau$。
+
+再证充分条件。取正整数 $q$ 与整数 $p$，使 $q+p$ 为奇数且 $|\alpha q-p|\le h/400$。令 $\delta=\pi(\alpha q-p)$，则 $|\delta|<h/100$，且
+
+$$
+(-1)^q f_\tau(\pi q+w)=g(w):=\cos w-c\cos(\alpha w+\delta).
+$$
+
+取中心 $i\sqrt2h$、水平和竖直半宽均为 $h/3$ 的正方形 $Q$。在边界上有 $|w-i\sqrt2h|\ge h/3$、$|w+i\sqrt2h|>2h$、$|w|<2h$，且 $v=\alpha w+\delta$ 满足 $|v|<2h$。比较多项式
+
+$$
+P(w)=-\beta\tau-\frac{\beta w^2}{2}
+ =-\frac\beta2(w-i\sqrt2h)(w+i\sqrt2h)
+$$
+
+在 $Q$ 内恰有一个零点，且边界满足 $|P|>\beta\tau/3\ge7\tau/48$。置 $E(v)=\cos v-1+v^2/2$，余弦级数给出 $|E(v)|\le |v|^4\cosh|v|/24$。精确展开为
+
+$$
+\begin{aligned}
+g-P={}&-(c-1-\beta\tau)+(c-1)\alpha^2w^2/2\\
+ &+c\alpha\delta w+c\delta^2/2+E(w)-cE(v).
+\end{aligned}
+$$
+
+用 $c<2$、$c-1\le2\beta\tau$ 及 $2h\le1/5$，前四项与余项之和分别由 $\tau^2$、$4\tau^2$、$\tau/25$、$\tau/10000$、$4\tau^2$ 控制。首项用指数余项界 $\beta^2\tau^2e^{\beta\tau}/2<\tau^2$；最后一组用 $\cosh(2h)<2$。因此在整个边界上，
+
+$$
+|g-P|\le9\tau^2+\frac{401}{10000}\tau
+ \le\frac{1301}{10000}\tau<\frac7{48}\tau<|P|.
+$$
+
+Rouché 定理给出 $Q$ 内恰好一个按重数计的零点，故它单重。平移后得到 $|\operatorname{Re}z-\pi q|<h/3$ 与 $h<\operatorname{Im}z<2h$。取 $q=Q_\alpha(h/400)$ 即得所需上界。竖直界把所有非实零点限制在 $|\operatorname{Im}z|<3h$；再用此见证限制实部，只须在一个紧矩形内取最小值。由于 $f_\tau(0)=1+c>0$，整函数的零点孤立，矩形内只有有限个零点。这就证明最小值存在。回返的发散性同时给出 $R_\alpha(\tau)\to\infty$。
+
+**一个固定的可计算反例。** 令
+
+$$
+\alpha_*=\frac12+\sum_{k=3}^\infty2^{-2k!},\qquad
+q_n=2^{2n!},\qquad
+\frac{p_n}{q_n}=\frac12+\sum_{k=3}^n2^{-2k!},\qquad
+\tau_n=q_n^{-n}\quad(n\ge3).
+$$
+
+分子 $p_n$ 为奇数：最后一项贡献 $1$，之前各项的分子均为偶数；$q_n$ 为偶数。指数 $2k!$ 的相邻增量至少为二，故尾项的几何级数控制给出
+
+$$
+0<\alpha_*-\frac{p_n}{q_n}
+ <2q_n^{-(n+1)},\qquad
+0<\alpha_*q_n-p_n<2q_n^{-n}=2\tau_n.
+$$
+
+同一尾界给出有效的有理逼近算法，并使 $1/2<\alpha_*<1/2+2\cdot2^{-12}<3/4$。若 $\alpha_*=a/b$ 为有理数（$b>0$），其与 $p_n/q_n$ 的正差至少为 $1/(bq_n)$，上界却迫使 $q_n^n<2b$ 对所有 $n$ 成立，矛盾。因此 $\alpha_*$ 是一个固定的可计算无理数。
+
+置 $h_n=\sqrt{\tau_n}=2^{-nn!}\le2^{-18}$，有 $800h_n<1$，从而 $|\alpha_*q_n-p_n|<2h_n^2<h_n/400$。上述见证在每个 $\tau_n$ 都适用。对每个固定的 $\varepsilon>0$，
+
+$$
+0\le R_{\alpha_*}(\tau_n)\tau_n^\varepsilon
+ <\pi q_n^{1-n\varepsilon}
+   +\frac13q_n^{-n(\varepsilon+1/2)}
+ \longrightarrow0.
+$$
+
+例如，当 $n\varepsilon\ge2$ 时，首项至多为 $\pi/q_n$，两项都趋零。因此不存在 $c>0,\varepsilon>0$ 使 $R_{\alpha_*}(\tau)\ge c\tau^{-\varepsilon}$ 对所有充分小的 $\tau>0$ 成立。这只否定最终一致的幂次下界，不声称每个小时间都有同样的上界。该单一模型仍有 $R_{\alpha_*}(\tau)\to\infty$、统一竖直收缩以及全单重的端点谱。
+
+由此，二次无理数模型的逃逸指数确实需要额外的算术输入，不能只从正性、单重性与热方程读出。下面转回实际 $H_t$：这里的两原子模型及其任何逃逸速率均未被证明适用于算术核。
 
 ## 实际 ζ 热流：什么必须逃出有界区域？
 
