@@ -1,6 +1,6 @@
 # Actual Xi Scalar Acquisition and Finite-Window Simplicity Semidecision {#sec-om-appc-actual-xi-acquisition}
 
-The [upper-peak certificate for infinite occurrence spectra](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-infinite-adaptive-certificate) needs complete readings; a truncated zero list cannot stand in for the whole source. For the actual Riemann xi function, this section constructs a mathematically computable supplier: identify the exact scalar from the compensated zero expansion, obtain rational reports from a pole-free theta integral with proved errors, then compose with closed-window bisection. All new arguments are **manual derivations, not checked in Lean**. No certified xi evaluator is implemented or run here, no actual zero window has been certified simple, and no all-height simplicity theorem is proved.
+The [upper-peak certificate for infinite occurrence spectra](appendix-c-sparse-cauchy-acquisition.md#sec-om-appc-infinite-adaptive-certificate) needs complete readings; a truncated zero list cannot stand in for the whole source. For the actual Riemann xi function, this section constructs a mathematically computable supplier: identify the exact scalar from the compensated zero expansion, obtain rational reports from a pole-free theta integral with proved errors, then compose with closed-window bisection. A second mechanism then dispenses with RH: a total contour count and disjoint one-zero disks. All new arguments are **manual derivations, not checked in Lean**. No certified xi evaluator is implemented or run here, no actual zero window has been certified simple, and no all-height simplicity theorem is proved.
 
 ## The Actual Compensated Expansion Fixes the Complete Reading {#sec-om-appc-xi-scalar-identity}
 
@@ -11,7 +11,7 @@ $$
 \qquad \xi(0)=\xi(1)=\frac12.
 $$
 
-At poles of $\Gamma(s/2)$, the Gamma–zeta product in this formula is understood by analytic continuation, rather than by multiplying totalized special-function values. Every algorithmic probe below has $\operatorname{Re}s>1/2$ and avoids these poles.
+At poles of $\Gamma(s/2)$, the Gamma–zeta product in this formula is understood by analytic continuation, rather than by multiplying totalized special-function values. Every scalar upper-peak probe below has $\operatorname{Re}s>1/2$ and avoids these poles.
 
 Write $L=\xi'/\xi$, using the quotient only at nonzeros. The library's [normalized resolvent identity](https://github.com/the-omega-institute/trureturing/blob/1ae44ef889589c757a43a8c922bb91d4835d4638/D5/S3/Zeros/Resolvent/XiNormalizedResolvent.lean#L311) gives the absolutely convergent expansion for complete nontrivial-zero data
 
@@ -154,3 +154,154 @@ $$
 Only finitely many cells precede that level, each evaluation terminates, and every reached cell at that level accepts. The whole algorithm therefore **terminates exactly when all zeros in the closed window are simple**. A multiple zero leaves a failed child containing it at every level, including shared endpoints, preventing termination. The $r_0,N_R,C_R$ used in this termination proof are existential proof objects, not hidden algorithm inputs.
 
 This removes the oracle requirement for a single complete reading. The unimplemented mathematical construction is still not an executed certified program. An unfinished search gives no negative conclusion, no uniform stopping depth for arbitrary simple windows has been computed, and no all-height simplicity follows. With a supplied finite depth the search terminates and labels unresolved leaves INCONCLUSIVE. Only the preceding effective quantitative bounds and separation-or-repetition promise turn it into two-way finite discrimination. Rational probe positions are exact in this mathematical computation; physical registration still needs a position-error budget. General Hecke, Dedekind and Artin GRH, and the actual-source realization and global transfer problems of independent RH routes, remain separate.
+
+## Total Contour Counts and One-Zero Disks Without RH {#sec-om-appc-contour-certificate}
+
+Positive scalar peaks need real-zero location; a complex contour can count every zero inside the contour directly. The following **manual derivation** assembles the classical argument principle and Rouche method into a finite rational certificate. It claims neither a new complex-analysis principle nor an implemented verifier.
+
+Let $f$ be a nonzero entire function. Assume rational complex enclosures of $f,f'$ at every rational complex point can be obtained with any requested positive rational absolute error, with each request terminating. On every closed rational rectangle, assume computable positive rational bounds $M_1\ge|f'|,M_2\ge|f''|$. Fix a closed rational rectangle $K$, allowing a degenerate segment. A certificate chooses an open rational rectangle $R$ strictly containing $K$, certifies its boundary nonvanishing and total interior zero count $k\ge0$ with analytic multiplicities, then supplies $k$ pairwise-disjoint closed rational disks strictly inside $R$, each containing exactly one zero. The disks need not cover $K$ geometrically: the total count excludes all other zeros. The case $k=0$ certifies zero-freeness.
+
+**Errors on the entire boundary.** Subdivide $\partial R$ counterclockwise into rational axis-parallel panels, with consecutive vertices $z_j$ and the final vertex equal to the first. Put $d_j=z_{j+1}-z_j$, $\ell_j=|d_j|$, so $\ell_j$ is rational. At each left endpoint obtain
+
+$$
+|f(z_j)-a_j|\le e_{0j},\qquad
+|f'(z_j)-b_j|\le e_{1j},
+\qquad 0<r_j\le|a_j|,\quad A_j\ge|b_j|.
+$$
+
+Here $a_j,b_j$ are rational complex numbers; the other quantities are rational, with nonnegative errors. Squared comparisons and square-root bisection supply rational norm brackets. Use derivative bounds on closed $R$ and require a common rational $\delta>0$ such that
+
+$$
+r_j-e_{0j}-M_1\ell_j\ge\delta>0.
+$$
+
+Integrating $f'$ along each panel gives $|f|\ge\delta$ on the entire boundary, including every corner and the closing panel. Split the quotient difference as $(f'-b_j)/f+b_j(a_j-f)/(fa_j)$ to obtain the node error and boundary derivative bound
+
+$$
+\eta_j=\frac{e_{1j}}\delta+\frac{A_je_{0j}}{\delta r_j},\qquad
+\left|\frac{f'(z_j)}{f(z_j)}-\frac{b_j}{a_j}\right|\le\eta_j,
+\qquad B=\frac{M_2}\delta+\frac{M_1^2}{\delta^2}\ge|(f'/f)'|.
+$$
+
+The rational complex quadrature and rational error therefore satisfy
+
+$$
+Q=\sum_jd_j\frac{b_j}{a_j},\qquad
+E=\sum_j\ell_j\eta_j+\frac B2\sum_j\ell_j^2,
+\qquad
+\left|\int_{\partial R}\frac{f'}f\,dz-Q\right|\le E.
+$$
+
+For the last estimate, integrate $|g(z)-g(z_j)|\le B|z-z_j|$ on each panel, where $g=f'/f$. This contributes $B\ell_j^2/2$, and the node error adds $\ell_j\eta_j$. The complex increment $d_j$ retains orientation; the contour integral has not been replaced by an arc-length integral.
+
+**Recognizing an integer with rational inequalities.** Take a rational enclosure $|\pi-p_0|\le e_\pi$, with $p_-=p_0-e_\pi>0$. For a proposed integer $k\ge0$ define
+
+$$
+D_k=|\operatorname{Re}Q|+|\operatorname{Im}Q-2p_0k|+2ke_\pi,
+\qquad D_k+E<p_-.
+$$
+
+This strict test certifies exactly $k$ zeros in $R$, counting multiplicity. To explain the analytic input, divide $f$ by the factors $(z-\rho)^{m_\rho}$ for its finitely many zeros in the closed rectangle. Boundary nonvanishing makes the remaining factor holomorphic and nonzero on a neighborhood of that rectangle. Its logarithmic derivative has integral zero by Cauchy's theorem. Each zero factor contributes $2\pi i m_\rho$, so the true integral is $2\pi iN$, where $N$ is the actual nonnegative integer count. The error bounds give
+
+$$
+2\pi|N-k|\le E+D_k<p_-\le\pi,
+$$
+
+forcing $N=k$. The library already provides the [weighted rectangle argument principle](trureturing:D5/S3/Weil/ZetaAnalytic/RectangleLogDeriv.lean) with these analytic multiplicities; weight one supplies this analytic interface. The finite enclosures, integer test and simplicity assembly below remain unverified in Lean.
+
+**The local certificate for each disk.** For a rational center $q$ and radius $r>0$, obtain rational bounds $u\ge|f(q)|$, $0<v\le|f'(q)|$ from point enclosures: add the value error to a norm upper bound and subtract the derivative error from a norm lower bound. Require
+
+$$
+u+\frac{M_2}2r^2<vr.
+$$
+
+Integrating $f''$ twice along the segment from $q$ to $z$ gives $|f(z)-f(q)-f'(q)(z-q)|\le M_2|z-q|^2/2$. On the circle, the difference between $f$ and $f'(q)(z-q)$ is therefore strictly smaller in modulus than the latter. Explicitly,
+
+$$
+F_t(z)=f'(q)(z-q)+t\bigl[f(z)-f'(q)(z-q)\bigr],
+\qquad 0\le t\le1
+$$
+
+never vanishes on the circle. Compactness of the circle times the parameter interval gives a common positive denominator bound, so $\int F_t'/F_t$ depends continuously on $t$. The same factorization and Cauchy argument on a circle makes its quotient by $2\pi i$ an integer, hence constant. It is one at $t=0$, and thus one at $t=1$. A sum of positive analytic multiplicities equal to one means exactly one simple zero; the circle is zero-free too.
+
+Four coordinate inequalities check strict containment of each disk in $R$. For different disks require $|q_i-q_j|^2>(r_i+r_j)^2$, a rational comparison. The $k$ disks account for $k$ zeros with multiplicity, equal to the count in all of $R$, so none is missed. Every zero in $K$, including its boundary, is therefore simple.
+
+## When a Certificate Exists: Completeness on a Closed Window {#sec-om-appc-contour-completeness}
+
+Conversely, suppose every zero in $K$ is simple. A fixed compact neighborhood of $K$ has finitely many zeros. Its multiple zeros lie outside $K$, at positive distance from it. Choose a thin enough collar without multiple zeros, then a rational rectangle $R$ strictly containing $K$ inside that collar, with its four sides avoiding the finitely many zero coordinates. Only finitely many simple zeros lie in $R$; denote their count by $k$.
+
+Fix $M_2$ on closed $R$. For each zero $\rho$, put $d=|f'(\rho)|>0$. Choose a small positive rational radius $r$ and rational center $q$ with $|q-\rho|<r/8$, $M_2r\le d/8$, keeping all closed disks disjoint and strictly inside $R$. Taylor estimates give
+
+$$
+|f(q)|\le\frac{dr}8+\frac{M_2r^2}{128}
+\le\frac{129}{1024}dr<\frac{dr}4,
+\qquad
+|f'(q)|\ge d-\frac{M_2r}8\ge\frac{63}{64}d>\frac d2.
+$$
+
+Sufficiently precise point enclosures give $u<dr/4$, $v>d/2$. Since $M_2r^2/2\le dr/16$, the strict disk test passes. Unknown roots and $d$ occur only in this existence proof, not as algorithm inputs.
+
+On the boundary, $|f|$ has a positive minimum $\mu$. Fix rational $0<\delta<\mu/4$; fine enough panels and point errors satisfy the boundary lower bound. With $M_1,M_2,\delta$ fixed, mesh and error refinement give $E\to0$, $Q\to2\pi ik$. Refining the pi enclosure also gives $D_k\to0$, so the integer test passes. No disks are needed when $k=0$.
+
+Fairly enumerate finite rational rectangles, subdivisions, disks, integers, requested precisions and rational bounds. Each candidate makes finitely many prescribed-precision evaluation requests, each terminating; all other geometry and error tests use rational arithmetic. Reject a failed boundary lower bound instead of refining a quotient indefinitely inside a bad candidate. A simple $K$ has a successful finite candidate, eventually visited; soundness prevents acceptance if $K$ contains a multiple zero. Thus the search **terminates exactly when every zero in closed $K$ is simple**, including zero-free cases. An unfinished search gives no negative answer; this argument supplies no stopping bound from qualitative simplicity alone.
+
+## Effective Actual-Xi Bounds and the Complete Ordinate Band {#sec-om-appc-contour-actual-xi}
+
+Take $f(z)=\xi(1/2+iz)$. Since $f(i/2)=\xi(0)=1/2$, it is not identically zero. The pole-free theta expression above already supplies arbitrary-precision enclosures of $f,f'$ at every rational complex point. Only the raw entire-function evaluator, which uses no RH, is reused here; the scalar quotient supplier relying on RH for positivity and nonvanishing is not.
+
+Effective compact derivative bounds are also needed. Put $T=I''$ and differentiate the integral once more:
+
+$$
+\begin{aligned}
+T(s)&=\frac14\int_1^\infty\psi(x)(\log x)^2
+\bigl[x^{s/2-1}+x^{(1-s)/2-1}\bigr]\,dx,\\
+\xi''(s)&=I(s)+2(s-1/2)J(s)+a(s)T(s).
+\end{aligned}
+$$
+
+The same compact exponential domination permits both differentiations. On the transformed compact rectangle choose an integer $H\ge1$ with $|s|\le H$, then an integer $k\ge H$. For $x\ge1$, both powers have modulus at most $x^k$ and $\log x\le x$. Define positive rational numbers
+
+$$
+B_j=\sum_{v=0}^j\frac{j!}{(j-v)!3^{v+1}},\qquad
+\int_1^\infty x^je^{-3x}\,dx=e^{-3}B_j\le B_j.
+$$
+
+Integration by parts proves the identity recursively. With $\psi(x)\le2e^{-3x}$ this gives $|I|\le4B_k$, $|J|\le2B_{k+1}$, $|T|\le B_{k+2}$. Put $A_0=H(H+1)/2$, $A_1=H+1/2$. Valid bounds are
+
+$$
+\begin{aligned}
+M_1&=1+4A_1B_k+2A_0B_{k+1},\\
+M_2&=1+4B_k+4A_1B_{k+1}+A_0B_{k+2}.
+\end{aligned}
+$$
+
+Here $|a|\le A_0$, $|s-1/2|\le A_1$, and the chain-rule factors for $f',f''$ are $i,-1$, both of modulus one. On a given rational $z$ rectangle, any integer $H\ge1/2+\max|\operatorname{Re}z|+\max|\operatorname{Im}z|$ with $H\ge1$ suffices. These bounds use finite rational arithmetic but may be very large; they imply no practical efficiency claim.
+
+For rational $A<B$, take
+
+$$
+K=[A,B]+i[-1/2,1/2].
+$$
+
+The map $s=1/2+iz$ satisfies $\operatorname{Re}z=\operatorname{Im}s$, $\operatorname{Im}z=1/2-\operatorname{Re}s$. The [existing correspondence](trureturing:D5/S3/Analytic/ShiftedXiPoisson/ShiftedPoissonSemigroup.lean) between xi zeros and nontrivial zeta zeros uses no RH, so $K$ contains all nontrivial zeros in the closed ordinate band $[A,B]$. In the open critical strip the analytic factor relating xi and zeta is nonvanishing, and the affine coordinate derivative is $i\ne0$, preserving analytic multiplicity. A certificate therefore exists exactly when every nontrivial zeta zero in that closed band is simple; strict outer containment retains the boundary ordinates.
+
+The construction needs no zero list, occurrence-count or gap oracle, and uses no RH. It replaces the positive real-zero measure by complex function enclosures, boundary nonvanishing, a total count and local isolation. It certifies simplicity alone, without proving critical-line location, so it is not an independent RH proof. The finite mathematical certificate construction remains unimplemented and unchecked in Lean; no actual band has been certified, no smaller or faster certificate is claimed, and no all-height simplicity decision follows.
+
+## Collisions Still Limit Uniform Absolute Precision {#sec-om-appc-contour-collision}
+
+On a fixed rectangle containing $[-1,1]$, compare $f_\varepsilon(z)=z^2-\varepsilon^2$ for rational $0<\varepsilon<1$ with $f_0(z)=z^2$. The former has two simple zeros; the latter has a double zero at zero. Yet at every complex point
+
+$$
+|f_\varepsilon-f_0|=\varepsilon^2,\qquad
+f_\varepsilon'=f_0'=2z.
+$$
+
+The common value report $z^2-\varepsilon^2/2$, with absolute error $\varepsilon^2/2$, and exact derivative report $2z$ are compatible with both, even with their shared exact total count of two. Thus no fixed positive absolute value-error budget universally distinguishes simple and double roots in this analytic class. This counterfamily is neither an alternate realization of actual xi nor a lower bound on actual-xi runtime.
+
+For the simple roots $\pm\varepsilon$, use radius $r=\varepsilon/2$ and $M_2=2$. The exact local margin is $|f_\varepsilon'(\varepsilon)|r-M_2r^2/2=3\varepsilon^2/4$. With a value report centered at zero with error $e_0$ and a derivative report centered at $\pm2\varepsilon$ with error $e_1$, the local test passes whenever
+
+$$
+e_0+\frac\varepsilon2e_1<\frac34\varepsilon^2.
+$$
+
+This also ensures a positive derivative lower bound, displaying quadratic value precision and linear derivative precision for these disks. It claims no optimal complexity for all analytic certificates. Each accepted certificate has finite strict margins, consistently with unrestricted search remaining a semidecision.
