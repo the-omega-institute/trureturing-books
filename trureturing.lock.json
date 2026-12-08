@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "22c0ada93c42106cb4189947710ad6f1ac207327",
-  "pinned_at": "2026-12-08T01:23:39Z",
+  "commit": "3534f981e6f4913a803e2b2dfcae5a67356e2da4",
+  "pinned_at": "2026-12-08T02:06:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20491,13 +20491,39 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration.cyclic_exact_readout_sharp": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.cyclic_exact_readout_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:32c39f2eec6a225fc6ddc47f66f1178235381e0d76307b705812b71040060442",
+      "line": 587,
+      "signature": "theorem cyclic_exact_readout_sharp (reverse : Bool) (η : ℝ) (hη : 0 ≤ η) : let largest",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration.fixed_readout_sharp": {
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.fixed_readout_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:c510158708671001ef1d06c047ef7e395853bf71ba09f68af8d56bba94c8befd",
+      "statement_id": "sha256:32c39f2eec6a225fc6ddc47f66f1178235381e0d76307b705812b71040060442",
       "line": 281,
       "signature": "theorem fixed_readout_sharp (δ : ℝ) (hδ : 0 ≤ δ) : let largest",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration.two_exact_readouts_obstruction": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingReadoutCalibration",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingReadoutCalibration.two_exact_readouts_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:32c39f2eec6a225fc6ddc47f66f1178235381e0d76307b705812b71040060442",
+      "line": 558,
+      "signature": "theorem two_exact_readouts_obstruction (k l : Fin 6) (η : ℝ) (hη : 0 ≤ η) : let witnessDistance",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
