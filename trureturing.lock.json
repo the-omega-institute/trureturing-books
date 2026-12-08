@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "6fd091a19b421c13f015146d6f17885117ae8d0e",
-  "pinned_at": "2026-12-08T18:14:17Z",
+  "pinned_at": "2026-12-08T18:34:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20683,6 +20683,19 @@
       "statement_id": "sha256:799c67a275f9ab8aec750657bdfc38ccc03703829fb7cadb0875902a5432b0a0",
       "line": 610,
       "signature": "theorem correlated_phase_bell_calibration (ε : ℝ) (he0 : 0 ≤ ε) (he1 : ε ≤ 1) (reverse : Bool) : let tolerance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBiasedBell.biased_bell_calibration_obstruction": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBiasedBell",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingBiasedBell.biased_bell_calibration_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:9cba505e0ddad2861cd5927fd077f3403557723a8e808afde2e894c4d039a927",
+      "line": 706,
+      "signature": "theorem biased_bell_calibration_obstruction (axis : Fin 4) (μ : Fin 4 → ℝ) (hnn : ∀ a, 0 ≤ μ a) (htotal : ∑ a, μ a = 1) : let gap",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

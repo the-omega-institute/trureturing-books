@@ -580,6 +580,10 @@ $$
 
    若等概率制备四种 Bell 态并按输入和输出标签的 XOR 评分，无噪声的两支共轭固定 $I,Z$，交换 $X,Y$。所得 XOR 律与局部律相同。将两侧分别在 $\{I,Z\}$ 上独立均匀的表与全均匀表按噪声权重混合，可以同时实现三组校准和零读数。 [两种操作校准的精确容差](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellCalibration.correlated_phase_bell_calibration) · [33 个噪声值的复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2214)
 
+   偏置的 Bell 抽样还能使三组校准分布本身就排除同一张非负联合表。令 $\mu$ 为相对于单态标记的四个 Bell 输入标签的分布。若 $\mu$ 非均匀，至少有一个非单位泡利轴 $t$ 使 $\mu(I)+\mu(t)\ne 1/2$。记这对标签与其补对中较重一对的概率为 $M>1/2$。在两端都绕 $t$ 旋转，按哪一对较重选取同向或反向角度，再将同时反转两个角度所得的信道等权混合。这个混合使两端的局部泡利传输都对角化。令 $\lambda$ 为转角参数的平方正弦，两端局部校准律都是 $(1-\lambda)\delta_I+\lambda\delta_t$。Bell 抽样中，较重的一对以概率 $4\lambda(1-\lambda)$ 互换，其余一对保持原标签。因此同一信道测出的 XOR 质量为 $q(t)=4M\lambda(1-\lambda)$。
+
+   若共同非负表有这么两条局部边缘，出现 XOR $t$ 至少要求一端出现 $t$，故 $q(t)\le 2\lambda$。在 $\lambda=(2M-1)/(4M)$，观测超过此上界的差额为 $(2M-1)^2/(4M)>0$。这是固定轴上、该混合旋转族内所有角度与两种方向选择可达到的最大差额。例如，输入始终取单态时，$M=1$，在 $\lambda=1/4$ 有 $q(t)=3/4$，而共同表的上界是 $1/2$。这个反例只用两组局部校准与一组 Bell 校准。 [偏置 Bell 抽样的校准差额](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBiasedBell.biased_bell_calibration_obstruction) · [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2259)
+
    固定任意可由共同联合表实现的两侧边际和 XOR 分布后，还能精确限制某一符号型的概率。对选定循环的任一符号乘积为正的三元组 $t$，四个对应格恰好各交每个行、列、XOR 标签及三个二元 Klein 切割中的每个联合格一次。在四格中的每一格，取对应三个单标签概率和三个切割格概率的最小值，四个最小值之和是可达到的最大符号型概率。读数为 $h$ 时，该符号型概率等于 $(1+t\cdot h)/4$，因此上界可直接与三项读数对照。一组有理校准中，单标签概率允许上界 $1/3$，而切割约束使最大概率为零。[符号型概率的可达上界](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingPatternMass.sharp_pattern_mass) · [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2138)
 
    例如，取 $c=3/5$、$w=8/25$、$d=17/25$。在同一单胞信道下，所有各向同性输出均有 $t\ge9/25>1/3$，所以都含纠缠。另一个满足相同边缘的联合表给出三轴反关联强度 $(9/25,9/25,1/5)$。按这三个权重混合对应轴上的反向泡利本征乘积态，再把余下的 $2/25$ 给完全混合态，就得到可分输出。 [联合表与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9d16431d7bbc81e27d3d57a59e0ed5afb09c64e1/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md#全部-bell-对角输出的切割条件)
