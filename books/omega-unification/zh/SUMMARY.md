@@ -162,6 +162,7 @@
         - [指定门址准入掩码的带旗精确读取](appendix-g-native-tangent-admission-mask.md)
         - [固定带宽区间内的平面检验](appendix-g-native-phase-band-quotient.md)
         - [偶数个目标的尖锐自适应恢复](appendix-g-native-even-target-adaptive-width.md)
+          - [谱带读数下的尖锐宽度互反检验](appendix-g-paired-reciprocity-spectral-bands.md)
         - [带端点处的双宽度恢复](appendix-g-native-width-band-endpoint.md)
         - [偶数个目标在端点处的最优预先声明宽度](appendix-g-native-even-target-endpoint-width.md)
         - [五次根饱和半径处的夹角依赖](appendix-g-native-endpoint-angle-transition.md)

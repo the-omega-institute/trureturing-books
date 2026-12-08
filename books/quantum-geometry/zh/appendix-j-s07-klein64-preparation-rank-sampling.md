@@ -45,7 +45,7 @@ $$
 
 给定两个精确的目标坐标对 $(X,Z)$，问哪个有效保留率 $m$ 允许两个目标各自用每叶两个有理坐标纯制备。
 
-::: {.theorem #thm-klein64-sharp-retention-identification title="由两个输出确定保留率" status="written-proof" proof="pf-klein64-sharp-retention-identification" repository="https://gist.github.com/loning/dbf887d89e20a0bccbcec2c66aa3c168/6dd4c8799bded2bd9069e6ad085e9e5aa62173bc" source="simultaneous-retention-effective.md, Two strict outputs suffice, and this number is minimal" request="https://github.com/the-omega-institute/trureturing-requests/issues/1627"}
+::: {.theorem #thm-klein64-sharp-retention-identification title="由两个输出确定保留率" lean="D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64SharpRetention.two_outputs_identify D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64SharpRetention.prescribed_outputs_strict D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64SharpRetention.single_output_infinitely_many"}
 对任意有理数 $0<m_*\le1$，令
 $$
 (X_1,Z_1)=\left(\frac{25m_*}{33},\frac{8}{33}\right),
