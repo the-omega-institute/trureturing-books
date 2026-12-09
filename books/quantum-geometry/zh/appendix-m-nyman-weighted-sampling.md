@@ -78,6 +78,22 @@ $$
 
 特别地，在 $\delta<0$ 且 $0<r=o(|\delta|)$ 的路径上，$d=r$，故归一化成本差为 $(KC+o(1))|\delta|r$。此时 $r^2=o(|\delta|r)$。
 
+## 精确内读数
+
+::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="精确内读数下的外深度转折" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
+设 $\beta=0$、$\alpha>0$ 且 $\gamma>0$。对于每个 $0<t\le1$，原加权代价在 $0<x<y\le1$ 上有唯一最优点。其实际外深度为 $ty=\min(t,v_*)$，且 $v_*=1$ 当且仅当 $\alpha\le\gamma$。
+:::
+
+::: proof
+沿用上面的变换坐标，归一化代价分别以 $3\alpha/(4a)$ 和 $3\gamma/[4(b-a)]$ 为下界。锚点项使次水平集远离零内深度，外读数项使它远离节点碰撞。经过任意合法点的次水平集都包含于合法三角形内的一个紧集，因而最小值能够取到。外读数项的分母含 $b$ 和 $b-a$，两者共同确定 $(a,b)$。它们的负对数之和沿任意非退化线段严格凸。由同样的嵌套三角形论证得到精确的外深度上限。尺度一的端点比较在 $\gamma\ge\alpha$ 时利用锚点项严格下降，在 $\gamma<\alpha$ 时利用向内移动带来的改进。
+:::
+
+::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="仅锚点有公差时下确界不取到" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum"}
+若 $\alpha>0$ 且 $\beta=\gamma=0$，则对每个 $0<t\le1$，合法三角形上的代价下确界有限，但没有合法设计取到它。
+:::
+
+固定深度和 $a+b$，让两个深度各自向对方移动原间距的四分之一。两者的乘积增大，外深度降低，而且两个深度仍然不同。当深度和固定时，归一化锚点代价随深度乘积严格下降，因而每个合法设计都能这样改进。上面的局部解析结论和渐近结论各自带有正内公差的条件。
+
 ## 移动上限与临界切线
 
 当 $r$ 沿 $C\delta$ 的切线移动时，真实外根的二阶偏移决定它与上限的位置关系。
