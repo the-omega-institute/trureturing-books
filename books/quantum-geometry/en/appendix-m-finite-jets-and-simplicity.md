@@ -222,7 +222,223 @@ whose absolute value is at most $2/t^2$. The added kernel is positive semidefini
 
 To retain entire order one and an RH-shaped counting main term as well, instead use the paired tail of [the simple real-zero function $F_*$ below](#sec-appm-finite-jets-arithmetic-boundary), beyond sufficiently large $R$. Its inverse-square tail tends to zero, so the same bound preserves the negative witness. Removing finitely many supports and adding the finitely many zeros of $F_k$ changes the eventual count by $O_{k,R}(1)$ and retains order one. Arbitrary uncontrolled real-spectrum additions need not preserve a specified negative witness.
 
-The quantifier is one $F_k$ for each $k$, not a single function passing all orders. A known complete finite degree permits a matrix as large as the full root count; without such a source bound, no prescribed order cap suffices. These functions do not carry the required Euler product or arithmetic explicit formula, are not counterexamples for $\Xi$, and supply no missing arithmetic input to an independent RH route. We now return to the original all-real-zero class and the exact preservation of finite readings.
+The quantifier is one $F_k$ for each $k$, not a single function passing all orders. A known complete finite degree permits a matrix as large as the full root count; without such a source bound, no prescribed order cap suffices. These functions do not carry the required Euler product or arithmetic explicit formula, are not counterexamples for $\Xi$, and supply no missing arithmetic input to an independent RH route.
+
+**Two probes moving with a heat collision: complete manual derivation.** The obstruction in a fixed high half-plane does not imply failure for two probes approaching a collision. Let $F(t,z)$ be jointly holomorphic near $(0,a)$, with $a\in\mathbb R$, satisfying $F_t=-F_{zz}$ and $F(\bar t,\bar z)=\overline{F(t,z)}$, and suppose
+
+$$
+F(0,a+w)=a_mw^m+a_{m+1}w^{m+1}+\cdots,\qquad
+a_m\ne0,\quad m\ge1,\quad b=a_{m+1}/a_m\in\mathbb R.
+$$
+
+For real times and nonzero-value points, retain $h_t=-F_z/F$ and the original-real-axis kernel $K_t(z,w)=(h_t(z)-\overline{h_t(w)})/(z-\overline w)$. If $m\ge2$, fix $A>B$ above the largest root of the Hermite polynomial below. For all sufficiently small $\tau>0$, the function values at
+
+$$
+z_A(\tau)=a-2b\tau+iA\sqrt\tau,\qquad
+z_B(\tau)=a-2b\tau+iB\sqrt\tau
+$$
+
+satisfy $F(-\tau,z_A(\tau))\ne0$ and $F(-\tau,z_B(\tau))\ne0$. Their order-two matrix $[K_{-\tau}(z_j(\tau),z_k(\tau))]_{j,k\in\{A,B\}}$ has positive diagonal entries but strictly negative determinant. The choice $A=4m$, $B=2m$ works for every $m\ge2$. The following proof gives both the scaled limit and its error; it requires neither a finite global zero divisor nor reality of remote zeros.
+
+First define the local model by integer-coefficient polynomials:
+
+$$
+\begin{aligned}
+Q_m(u)&=\sum_{j=0}^{\lfloor m/2\rfloor}
+ \frac{m!}{j!(m-2j)!}u^{m-2j},\\
+P_m(y)&=\sum_{j=0}^{\lfloor m/2\rfloor}
+ \frac{(-1)^jm!}{j!(m-2j)!}y^{m-2j},\qquad Q_m(iy)=i^mP_m(y).
+\end{aligned}
+$$
+
+Comparing coefficients gives $Q_{m+1}=uQ_m+2Q_m'$, $Q_m'=mQ_{m-1}$ and $P_{m+1}=yP_m-2mP_{m-1}$. The polynomial $P_m$ is the characteristic polynomial of the real symmetric tridiagonal matrix $J_m$ with zero diagonal and adjacent off-diagonal entries $\sqrt{2j}$, $1\le j<m$: expanding the determinant along its last row gives the same recurrence and initial values $P_0=1,P_1=y$. Thus all roots are real. The first coordinate of an eigenvector determines every subsequent coordinate through the successive rows; if it vanishes, the vector is zero. Every eigenspace has dimension at most one, so diagonalizability of a real symmetric matrix makes all roots simple. Alternating coordinate signs conjugates $J_m$ to $-J_m$, giving opposite root pairs; for $m\ge2$ the matrix is nonzero, so at least one nonzero pair occurs. The maximum absolute row sum bounds each root modulus by $2\sqrt{2(m-1)}<2m$.
+
+Write the positive roots as $r_j>0$ and let $w_0\in\{0,1\}$ record the zero root. Then $Q_m(u)=u^{w_0}\prod_j(u^2+r_j^2)$. For $y>\max_jr_j$, put
+
+$$
+\begin{aligned}
+g(y)&=\frac{P_m'(y)}{P_m(y)}
+=\frac{w_0}{y}+\sum_j\frac{2y}{y^2-r_j^2}>0,\\
+g'(y)&=-\frac{w_0}{y^2}-\sum_j\frac{2(y^2+r_j^2)}{(y^2-r_j^2)^2}<0,\\
+(yg(y))'&=-\sum_j\frac{4yr_j^2}{(y^2-r_j^2)^2}<0.
+\end{aligned}
+$$
+
+The nonzero root pair makes the last two inequalities strict. Since $-Q_m'(iy)/Q_m(iy)=ig(y)$, the model matrix is
+
+$$
+L_m=\begin{pmatrix}
+g(A)/A&(g(A)+g(B))/(A+B)\\
+(g(A)+g(B))/(A+B)&g(B)/B
+\end{pmatrix}.
+$$
+
+Both diagonal entries are positive, whereas direct factorization gives
+
+$$
+\det L_m=
+\frac{(Ag(A)-Bg(B))(Ag(B)-Bg(A))}{AB(A+B)^2}<0.
+$$
+
+The first factor is negative because $yg(y)$ strictly decreases; the second is positive because $g(B)>g(A)>0$ and $A>B$. Two probes therefore already detect one negative direction, which a single positive diagonal reading cannot detect. For $m=1$, $Q_1=u$ and $g(y)=1/y$ give a positive semidefinite rank-one limiting matrix with determinant zero.
+
+The model must still be transferred to the original analytic function. Set $s=\sqrt\tau$. The heat equation gives the Taylor coefficient of $t^kw^\ell$ as $(-1)^k(\ell+2k)!a_{\ell+2k}/(k!\ell!)$, so every term of parabolic weight $\ell+2k<m$ vanishes. Convergence of the joint Taylor series therefore makes
+
+$$
+\frac{F(-s^2,a+su)}{a_ms^m}
+=Q_m(u)+bsQ_{m+1}(u)+O(s^2)
+$$
+
+extend holomorphically across $s=0$, locally uniformly for bounded $u$. This starts with an existing jointly holomorphic heat family; it does not assert convergent heat evolution for arbitrary analytic initial data. Apply the real horizontal drift correction and use $Q_{m+1}=uQ_m+2Q_m'$ to obtain
+
+$$
+\begin{aligned}
+G(s,u)&=\frac{F(-s^2,a-2bs^2+su)}{a_ms^m}
+=Q_m(u)(1+bsu)+O(s^2),\\
+r_s(u)&=-\frac{G_u(s,u)}{G(s,u)}
+=-\frac{Q_m'(u)}{Q_m(u)}-bs+O(s^2).
+\end{aligned}
+$$
+
+On sufficiently small closed neighborhoods of $iA,iB$, the polynomial $Q_m$ is nonzero. The locally uniform expansion and its $u$ derivative keep $G$ nonzero for small $s$ and justify the quotient expansion. The real constant $-bs$ cancels from the kernel numerator, and the drift center remains real. Hence
+
+$$
+\begin{aligned}
+s^2K_{-s^2}(a-2bs^2+su,a-2bs^2+sv)
+&=\frac{r_s(u)-\overline{r_s(v)}}{u-\overline v},\\
+\tau\bigl[K_{-\tau}(z_j(\tau),z_k(\tau))\bigr]_{j,k\in\{A,B\}}
+&=L_m+O(\tau).
+\end{aligned}
+$$
+
+The denominators are $i(A+B)$, $2iA$ or $2iB$, all nonzero. Reality makes the matrix Hermitian; continuity transfers the positive diagonals and negative determinant to the original family. Without the drift correction, the same limit holds, but the entry error supplied by this expansion is generally only $O(\sqrt\tau)$.
+
+**Error margin and scope.** At the fixed rational choice $A=4m,B=2m$, the identity $g=P_m'/P_m$ makes every entry of $L_m$ rational. Write $L_m=\left(\begin{smallmatrix}\alpha&c\\c&\beta\end{smallmatrix}\right)$ and $\Delta=c^2-\alpha\beta>0$. Then $v=(c,-\alpha)$ satisfies $v^TL_mv=-\alpha\Delta$. If the maximum absolute entry error of the scaled matrix is bounded by $E\tau$, then
+
+$$
+v^*\bigl(\tau[K_{-\tau}]+\tau N\bigr)v
+\le-\alpha\Delta+(E\tau+\tau\|N\|_{\max})(c+\alpha)^2.
+$$
+
+Thus a strict margin making the right side negative tolerates a Hermitian measurement perturbation $N$ of the original matrix; $\|N\|_{\max}$ denotes its maximum absolute entry. The constant $E$ and the expansion's valid time range depend on the original analytic germ and fixed bank, rather than giving a uniform effective bound for an unknown function. Even when a finite-time matrix already has negative determinant, the fixed model vector need not yet have a negative reading: the margin must actually hold. For $m=1$, the zero limiting determinant does not control the sign of smaller corrections. A negative reading at an arbitrary finite time is not itself a converse multiplicity criterion, because the analytic background and other zeros also contribute.
+
+**From one negative direction to the full inertia.** Two probes reveal one negative direction. Can all negative directions at the same collision be counted exactly? The following continues the manual derivation, with no additional Lean verification claim. Write inertia as the counts of positive, negative and zero eigenvalues $(n_+,n_-,n_0)$.
+
+First take distinct real supports $r_1,\ldots,r_d$ with positive weights $\omega_\ell$, and require the weighted support to be invariant under $r\mapsto-r$; one zero support is allowed. Put $R=\max_\ell|r_\ell|$, choose distinct fixed heights $x_1,\ldots,x_n>R$, and set
+
+$$
+\begin{aligned}
+g(x)&=\sum_{\ell=1}^d\frac{\omega_\ell}{x-r_\ell},\\
+L_{ik}&=\sum_{\ell=1}^d
+\frac{\omega_\ell}{(x_i-r_\ell)(x_k+r_\ell)}
+=\frac{g(x_i)+g(x_k)}{x_i+x_k}.
+\end{aligned}
+$$
+
+The last equality follows by a common denominator and reflection pairing; reflection also makes $L$ real symmetric. Write $V(x)=\prod_{i<k}(x_k-x_i)$ and let $V(r_S)$ be the Vandermonde product for a subset $S$ in its inherited order. The two Cauchy matrices $A_{i\ell}=1/(x_i-r_\ell)$ and $B_{i\ell}=1/(x_i+r_\ell)$ give $L=A\operatorname{diag}(\omega)B^T$, hence
+
+$$
+\det L=(-1)^{n(n-1)/2}V(x)^2
+\sum_{\substack{S\subset\{1,\ldots,d\}\\|S|=n}}
+\frac{V(r_S)^2\prod_{\ell\in S}\omega_\ell}
+{\prod_{i=1}^n\prod_{\ell\in S}(x_i^2-r_\ell^2)}.
+$$
+
+To check the sign, the two square minors are
+
+$$
+\det A_S=\frac{(-1)^{n(n-1)/2}V(x)V(r_S)}
+{\prod_{i,\ell\in S}(x_i-r_\ell)},\qquad
+\det B_S=\frac{V(x)V(r_S)}
+{\prod_{i,\ell\in S}(x_i+r_\ell)},
+$$
+
+where each abbreviated product runs over all $n$ heights in its first index. The ordinary plus-sign Cauchy formula has a direct proof: after clearing all denominators, the determinant is alternating in each variable family and has total degree $n(n-1)$, so it is a constant times the two Vandermonde products. Taking the residue at $x_n=-r_n$ cancels the cross factors and reduces the constant inductively to one at $n=1$. Replacing the second variable family by $-r$ gives the minus-sign formula. Now expand $A\operatorname{diag}(\omega)B^T$ by determinant multilinearity: repeated selected columns give zero, and grouping the remaining terms by their selected subset gives precisely the Cauchy–Binet sum above.
+
+For $n\le d$, every summand is strictly positive. Thus each leading principal minor $\Delta_k$ satisfies
+
+$$
+\operatorname{sgn}\Delta_k=(-1)^{k(k-1)/2},
+\qquad 1\le k\le n\le d,\qquad \Delta_0=1.
+$$
+
+Nonzero leading minors allow symmetric elimination, giving $L=TDT^T$ with $T$ invertible unit lower triangular and $D_{kk}=\Delta_k/\Delta_{k-1}$. At each step, eliminate the first column and row together using their nonzero pivot and recurse on the Schur complement; the pivot products are exactly the corresponding leading minors. The pivot signs are therefore $+,-,+,-,\ldots$. Invertible congruence preserves inertia, so
+
+$$
+\operatorname{inertia}(L)=
+\begin{cases}
+(\lceil n/2\rceil,\lfloor n/2\rfloor,0),&n\le d,\\
+(\lceil d/2\rceil,\lfloor d/2\rfloor,n-d),&n>d.
+\end{cases}
+$$
+
+The second line also uses the feature factorization's rank bound $d$ and nonsingularity of any principal $d$-node block: that block's positive and negative subspaces already exhaust the full matrix's nonzero rank. Reordering the heights does not affect the result. Reflection pairing with equal reflected weights is necessary for the symmetry and inertia argument.
+
+For the heat collision, use all $m$ real roots of $P_m$, including the negative roots and possible zero, with $d=m$ and $\omega_\ell=1$. Their distinctness and modulus bound below $2m$ were proved above, so rational heights $x_i=2m+i$, $1\le i\le n$, are available. Every entry of
+
+$$
+L_{ik}=\frac{P_m'(x_i)/P_m(x_i)+P_m'(x_k)/P_m(x_k)}{x_i+x_k}
+$$
+
+is then rational; approximating Hermite roots is unnecessary. The preceding analytic expansion works on every fixed finite bank by choosing root-free neighborhoods of all the $ix_i$. Consequently, for $z_i(\tau)=a-2b\tau+ix_i\sqrt\tau$,
+
+$$
+\tau[K_{-\tau}(z_i(\tau),z_k(\tau))]_{i,k=1}^n
+=L+O(\tau).
+$$
+
+If $n\le m$, the model has no zero eigenvalues. Continuity of Hermitian eigenvalues transfers its entire inertia for all sufficiently small $\tau>0$, rather than only one negative direction. Set $q=\lfloor m/2\rfloor\ge1$. Then $2q$ probes recover all $q$ model negative directions, while any smaller such fixed bank has at most $q-1$. Even multiplicity therefore needs $m$ probes, whereas odd multiplicity needs only $m-1$. This minimum concerns distinct fixed imaginary-axis model heights above the root strip and their small-time limit; it makes no claim about arbitrary complex probes, confluent jets or nodes inside the strip. Moreover, the same order-$n$ inertia occurs for every $m\ge n$: it provides no upper bound on an unknown multiplicity and does not distinguish $m=2q$ from $m=2q+1$. A complete negative-direction count still requires independently acquired multiplicity information.
+
+Rational elimination also supplies an explicit negative subspace. If the columns of $U$ are the even-position standard basis vectors, then $V=T^{-T}U$ satisfies $V^TLV=\operatorname{diag}(D_{22},D_{44},\ldots)\prec0$. To control the full inertia of the actual matrix, take any positive $M\ge\max_{i,k}|L_{ik}|$ and put
+
+$$
+B=nM,\qquad \delta_0=\frac{|\det L|}{B^{n-1}}>0
+\qquad(n\le m).
+$$
+
+The row-sum bound puts every eigenvalue's modulus below or equal to $B$, and their absolute product is $|\det L|$, so every modulus is at least $\delta_0$. Rational heights allow rational $M,\delta_0$. If the maximum entry error is bounded by $E\tau$ on an acquired interval $0<\tau<\tau_1$, and $N_\tau$ is Hermitian noise in the original matrix, a sufficient condition is
+
+$$
+n\tau\bigl(E+\|N_\tau\|_{\max}\bigr)<\delta_0.
+$$
+
+The left side bounds the total scaled perturbation's operator norm, so the straight-line path from $L$ to the perturbed matrix encounters no zero eigenvalue. The constants $E$ and $\tau_1$ must be supplied separately. An $O(\tau)$ expansion and a rational model gap alone give no uniform effective detection time for an unknown actual multiple zero.
+
+**Why the model's zero modes do not transfer with a fixed sign.** For $n>m$, continuity preserves at least $\lceil m/2\rceil$ positive and $\lfloor m/2\rfloor$ negative directions. The analytic background can determine the remaining signs. Consider the real polynomial heat family
+
+$$
+F_c(t,z)=z^2-2t+c(z^4-12tz^2+12t^2),\qquad c\ne0.
+$$
+
+Direct differentiation gives $F_t=-F_{zz}$. For either sign of $c$, the zero at $(t,z)=(0,0)$ has exact multiplicity two and $b=0$. The scaled polynomial is $Q_2(u)+c\tau Q_4(u)$. Put $v=c\tau$ and $R_v(y)=P_2(y)-vP_4(y)$, and at $x=(4,5,6)$ set
+
+$$
+A(v)_{ik}=\frac{R_v'(x_i)/R_v(x_i)+R_v'(x_k)/R_v(x_k)}{x_i+x_k}.
+$$
+
+This is the actual scaled order-three matrix, since $Q_2(iy)+vQ_4(iy)=-R_v(y)$. Here $P_2=y^2-2$ and $P_4=y^4-12y^2+12$. Substitution into these rational functions gives
+
+$$
+\begin{aligned}
+w&=(7,-23,17)^T,& A(0)w&=0,& \sum_iw_i&=1,\\
+w^TA'(0)w&=-2,&
+\left.\frac{d}{dv}\det A(v)\right|_{v=0}
+&=\frac4{49\cdot529\cdot289}>0.
+\end{aligned}
+$$
+
+For example, the derivative requires only $\left.\partial_v(R_v'/R_v)\right|_0=-(P_4/P_2)'=-2y-16y/(y^2-2)^2$. In the invertible basis $(e_1,e_2,w)$, the leading order-two block retains one positive and one negative direction near zero. Its cross terms with $w$ are $O(v)$, while the final diagonal entry is $-2v+O(v^2)$. The final Schur complement is therefore also $-2v+O(v^2)$. For all sufficiently small $\tau>0$,
+
+$$
+\operatorname{inertia}(A(c\tau))=
+\begin{cases}(1,2,0),&c>0,\\(2,1,0),&c<0.\end{cases}
+$$
+
+The same local double collision thus gives opposite signs for the extra direction. The $c>0$ initial polynomial already has distant nonreal roots. This refutes only an exact full-inertia claim for oversized banks under local heat hypotheses alone; it is not a counterexample under an additional global real-divisor assumption.
+
+These probes have heights proportional to $\sqrt\tau$ and eventually leave every fixed positive-height region, consistently with the high-half-plane counterexample above. This is a structural connection between local heat deformation and the original-axis Pick kernel. It supplies none of the compact RH proof's arithmetic upper-bound, spanning or determinant inputs, and neither establishes nor excludes multiple zeros of the actual $\Xi$. Classical RH and Dirichlet GRH retain their established proof status; this bridge does not resolve actual zero simplicity or the open general Hecke, Dedekind and Artin GRH frontiers.
+
+We now return to the original all-real-zero class and the exact preservation of finite readings.
 
 **Preserving the same matrix.** Suppose $F_\epsilon$ and $F$ have equal derivatives through order $p+1$ at a nonzero-value point $s$, and write $D=F_\epsilon-F$. In a neighborhood where both are nonzero,
 
@@ -245,6 +461,169 @@ $$
 $$
 
 This also holds for every $F_n$, however large the inserted $M$. Finitely many shifted-function readings can also be included as extra samples in $W$. Neither the strict Hermite–Biehler inequality nor finite positive definite kernels alone require the unshifted zeros to be simple.
+
+## How peak jets detect signed poles at one fixed height {#sec-appm-fixed-height-pole-certificate}
+
+Repeated zeros with positive weights can preserve every positive Pick matrix; an uncancelled pole of a quotient instead contributes a negative weight to its logarithmic-derivative kernel. These are different observation problems. The complete manual derivation below recovers the negative direction of each negative support even against an infinite positive background, keeping every ordinary sample on one prescribed high horizontal line. The costs are derivative order, sample spacing and precision; no additional Lean verification is claimed.
+
+Fix $Y>0$, distinct real points $p_1,\ldots,p_\kappa$, $\kappa\ge1$, and negative-atom weights $m_j>0$. The positive support $\mathcal L\subset\mathbb R\setminus\{p_j\}$ is finite or countable, with weights $w_\lambda>0$; it may be empty. For $\operatorname{Im}z>0$, consider
+
+$$
+\begin{aligned}
+h(z)&=az+b+\sum_{\lambda\in\mathcal L}w_\lambda
+ \left(\frac1{\lambda-z}-\frac\lambda{1+\lambda^2}\right)
+ -\sum_{j=1}^\kappa m_j
+ \left(\frac1{p_j-z}-\frac{p_j}{1+p_j^2}\right),\\
+a&\ge0,\qquad b\in\mathbb R,\qquad
+\sum_{\lambda\in\mathcal L}\frac{w_\lambda}{1+\lambda^2}<\infty.
+\end{aligned}
+$$
+
+On each compact subset of the upper half-plane, the normalized summands and each fixed derivative are bounded by a constant times $w_\lambda/(1+\lambda^2)$. Thus the series converges normally and admits the following termwise differences and derivatives. Keep the original real-axis denominator throughout:
+
+$$
+\begin{aligned}
+K(z,w)&=\frac{h(z)-\overline{h(w)}}{z-\bar w}\\
+&=a+\sum_{\lambda\in\mathcal L}
+ \frac{w_\lambda}{(z-\lambda)(\bar w-\lambda)}
+ -\sum_{j=1}^\kappa\frac{m_j}{(z-p_j)(\bar w-p_j)}.
+\end{aligned}
+$$
+
+For each negative support, a positive separation $\delta_j$ and a bound $B_j\ge0$ on the complete positive mass must already be available:
+
+$$
+|\lambda-p_j|\ge\delta_j>0,\qquad
+\sum_{\lambda\in\mathcal L}
+ \frac{w_\lambda Y^2}{(\lambda-p_j)^2+Y^2}\le B_j.
+$$
+
+Summability ensures that the full sum exists; an unknown constant or a finite partial sum is not a known upper bound. Put
+
+$$
+\begin{aligned}
+q_j&=\frac{Y^2}{Y^2+\delta_j^2},&m_*&=\min_jm_j,\\
+r&=\max_{j\ne l}\frac{Y}{\sqrt{Y^2+(p_j-p_l)^2}},&
+e_N&=(\kappa-1)r^N,\\
+T_N&=\sum_jB_jq_j^{N-1},&
+\gamma_N&=m_*(1-e_N)^2-T_N.
+\end{aligned}
+$$
+
+For $\kappa=1$, set $r=e_N=0$. Since $q_j,r<1$, an integer $N\ge2$ can be chosen with $e_N<1$ and $\gamma_N>0$. This is a sufficient order condition evaluated from acquired inputs, not a minimality claim. Let $\zeta_j=p_j+iY$ and define the peak functions on the real support by
+
+$$
+f_j(\lambda)=\left(\frac{iY}{\zeta_j-\lambda}\right)^N.
+$$
+
+Write $A_N$ for their signed Gram matrix. Its positive part $P_N$ is positive semidefinite, and the complete tail satisfies
+
+$$
+\sum_{\lambda\in\mathcal L}w_\lambda|f_j(\lambda)|^2
+\le B_jq_j^{N-1},\qquad
+\|P_N\|_2\le\operatorname{Tr}P_N\le T_N.
+$$
+
+The negative part is $V_N\operatorname{diag}(m_j)V_N^*$, where $V_N(j,l)=f_j(p_l)$. Its diagonal entries equal one and its off-diagonal moduli are at most $r^N$. The absolute row and column sums of $V_N-I$ are at most $e_N$, so its operator norm is at most $e_N$ and the smallest singular value of $V_N$ is at least $1-e_N$. Hence
+
+$$
+A_N=P_N-V_N\operatorname{diag}(m_j)V_N^*
+\preceq-\gamma_N I_\kappa.
+$$
+
+This matrix is exactly the confluent observation
+
+$$
+A_N(j,l)=\frac{Y^{2N}}{((N-1)!)^2}
+\partial_z^{N-1}\partial_{\bar w}^{N-1}K(\zeta_j,\zeta_l).
+$$
+
+The constant kernel $a$ disappears because $N\ge2$. This confluent matrix is not itself a matrix of $\kappa$ ordinary point values.
+
+### Distinct ordinary points on the same horizontal line
+
+Take a nonzero real step $s$, put $k=N-1$, and use $N$ points at each center:
+
+$$
+\begin{aligned}
+z_{j,l}&=p_j+ls+iY,\quad 0\le l\le k,&
+C_{j,l}&=\frac{(iY)^N(-1)^l\binom{k}{l}}{k!s^k},\\
+f_{j,s}(\lambda)&=\sum_{l=0}^k\frac{C_{j,l}}{z_{j,l}-\lambda}
+=\frac{(iY)^N}{\prod_{l=0}^k(\zeta_j+ls-\lambda)}.
+\end{aligned}
+$$
+
+To verify the last identity, multiply by all the denominators. At $\lambda=\zeta_j+ls$, the remaining denominator product is $(-1)^ll!(k-l)!s^k$, and both numerators agree. Their degrees are at most $k$, so agreement at $k+1$ points proves the identity. Also $\sum_lC_{j,l}=0$, which kills the constant kernel exactly at the finite-difference stage.
+
+Place the coefficients in disjoint row blocks to obtain a $\kappa\times\kappa N$ matrix $C$. The compression $A_{N,s}=CK_sC^*$ of the ordinary sample matrix $K_s$ is exactly the signed Gram matrix of the $f_{j,s}$. To bound the error, put
+
+$$
+\begin{aligned}
+g_j(\lambda)&=\frac{Y}{|\zeta_j-\lambda|},&
+D_j&=B_j+\sum_l\frac{m_lY^2}{(p_l-p_j)^2+Y^2},\\
+D&=\sum_jD_j,&\eta&=\frac{N(N-1)|s|}{2Y}.
+\end{aligned}
+$$
+
+Every shifted denominator has modulus at least $Y$, so $|f_{j,s}|,|f_j|\le g_j$. Telescope the differences of the remaining $N-1$ reciprocal factors, using
+
+$$
+\left|\frac1{d+ls}-\frac1d\right|
+\le\frac{l|s|}{Y|d|},\quad d=\zeta_j-\lambda,
+\qquad |f_{j,s}-f_j|\le\eta g_j,
+$$
+
+so each Gram-product difference is at most $2\eta g_jg_l$. Cauchy–Schwarz for the total-variation measure on the positive and negative supports, retaining the entire positive tail, gives
+
+$$
+\begin{aligned}
+|v^*(A_{N,s}-A_N)v|
+&\le2\eta\left(\sum_j|v_j|\sqrt{D_j}\right)^2
+\le2\eta D\|v\|_2^2,\\
+\|A_{N,s}-A_N\|_2&\le\frac{N(N-1)|s|D}{Y}=:E_s.
+\end{aligned}
+$$
+
+The same summable domination justifies the infinite Gram rearrangements. Choose $E_s<\gamma_N$; for $\kappa>1$, also choose $|s|<\min_{j\ne l}|p_j-p_l|/(2N)$ so that different point blocks are disjoint. Within each block $s\ne0$ ensures distinctness. All $\kappa N$ points have imaginary part **exactly $Y$**, and
+
+$$
+CK_sC^*\preceq-\Gamma I_\kappa,\qquad
+\Gamma=\gamma_N-E_s>0.
+$$
+
+Thus $C^*$ is injective and its image is a $\kappa$-dimensional negative subspace for $K_s$. Conversely, every ordinary matrix is a positive semidefinite form minus a form of rank at most $\kappa$, so it has at most $\kappa$ negative directions. This noiseless matrix therefore has exactly $\kappa$ negative eigenvalues, and the supremal negative index on the single fixed horizontal line also equals $\kappa$. This is a sufficient $\kappa N$-point design, not a minimum sample count. In a meromorphic canonical quotient, the $m_j$ are positive integer pole depths; they change weights without adding independent support columns.
+
+### Precision costs, strict endpoints and normalization
+
+If a Hermitian error in the ordinary matrix has entries bounded by $\epsilon$, the absolute coefficient sum in each row is
+
+$$
+L_{N,s}=\sum_l|C_{j,l}|
+=\frac{Y^N2^{N-1}}{(N-1)!|s|^{N-1}}.
+$$
+
+Each compressed-error entry is at most $\epsilon L_{N,s}^2$, so its operator norm is at most $\kappa\epsilon L_{N,s}^2$. Thus
+
+$$
+\kappa\epsilon L_{N,s}^2<\Gamma
+$$
+
+preserves at least $\kappa$ negative directions. Arbitrary noise can create additional negative signs in the remaining modes; the noisy matrix need not have index exactly $\kappa$. Decreasing $|s|$ improves the difference error but amplifies acquisition noise. Qualitative recovery at fixed height is not a uniformly stable finite measurement algorithm. Pole centers, separations, complete mass bounds and negative weights are inputs, not data automatically acquired from an unknown response by this argument.
+
+For a complete infinite-tail example, take $p=0,m=Y=1$, with unit positive atoms at $\lambda_n=10n$. Since $n^{-2}\le[n(n-1)]^{-1}$ for $n\ge2$, telescoping gives $\sum_{n\ge1}n^{-2}\le2$. Hence $B=1/50$, $\delta=10$ and $q=1/101$ are valid; already $N=2$ gives $\gamma_N=1-1/5050>0$.
+
+The order cannot be separated from positive mass. Take just one negative atom $-m$ at $p$ and one positive atom $M$ at $p+d$, with $d\ne0$ and $a=0$. Then
+
+$$
+q=\frac{Y^2}{d^2+Y^2},\qquad
+J_N=-m+Mq^N.
+$$
+
+At $M=mq^{-N}$ the energy is zero, so a strict margin is necessary. For any prescribed cutoff $N_0$, taking $M\ge mq^{-N_0}$ makes every diagonal peak energy through that order nonnegative despite the negative atom. This refutes a mass-independent order bound for this peak test; it asserts neither positivity of the complete mixed-jet matrix nor positivity of every small ordinary bank.
+
+Zero-free factors also require control. The pole-free function $F(z)=e^{z^2}$ has $h=-F'/F=-2z$ and $K=-2$, with one negative direction on every horizontal line; it violates $a\ge0$. A real-linear exponential factor changes only the cancelling real constant $b$, whereas a quadratic exponential changes $a$. Negative signs from arbitrary normalizations therefore cannot all be attributed to poles.
+
+For an actual self-dual completed quotient, the signed canonical identity, real normalization, complete factors and real-support hypotheses must first be proved, including the required gamma and trivial factors. Positive induced channels or Dirichlet GRH do not supply these inputs. This passage proves no actual Artin pole, Artin holomorphy, general Hecke, Dedekind or Artin GRH, actual zero simplicity, or an independent RH proof. Returning to the positive paired-product class, the next question is when infinitely many exact readings determine every multiplicity.
 
 ## When infinitely many exact readings determine every multiplicity {#sec-appm-infinite-pick-uniqueness}
 
