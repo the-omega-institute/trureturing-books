@@ -86,3 +86,19 @@ Now use $T_+$ for every observation and draw just these three frames, with the l
 For an edge whose normal velocity has coefficient vectors $c,d$, the frame replaces them by $F^{\mathsf T}c,F^{\mathsf T}d$. Give the rotated edge its original squared root-density jump weight times the frame probability. The resulting homogeneous slope is a sum of nonnegative multiples of absolute edge fluxes. In each of the three projective coordinate charts, the midpoint of each tested box supplies a linear supporting bound, constructed by choosing a fixed sign function along each edge. Certifying that the sum of these linear forms exceeds $1.19810\|v\|$ at each corner in units of $10^{-6}$ gives the same inequality throughout the box by linearity and the triangle inequality. Arb interval arithmetic covers all axes with 991 tested boxes. Evaluating at the axis proportional to $(-0.94474306810,-0.16791953471,1)$ gives an upper witness. Thus the minimum in units of $10^{-6}$ lies in $(1.19810,1.198105)$, and this design retains more than $99.88\%$ of $B_\square$.
 
 For any design using at most two proper cube frames, choose the axis that the heavier frame sends to $e_z$. At either cutoff, $10^6A_j(e_z)<0.644972$. The lighter frame sends this axis to a signed coordinate vector, where $10^6A_j<1.514334$ at either cutoff. The first bound applies to at least half the observations. The second bound exceeds the first, so the design has worst-axis slope less than $1.079653\cdot10^{-6}$. The strip bound above gives the same witness for optimized leading Chernoff information, bounded there by $(1+\rho)1.079653\cdot10^{-6}<0.901B_\square$. The uniform cube design has the same worst-axis Hellinger and leading Chernoff slopes. Three recorded proper cube frames are therefore necessary and sufficient to retain $99.88\%$ of the uniform cube benchmark in either slope.
+
+## Two arbitrary rotations fall short of the three-frame guarantee {#ou-sharp-arbitrary-two-frame-bound}
+
+Use the same two calibrated cutoffs and write $a_j=10^6 A_j$. Allow any two frames in $SO(3)$ and a cutoff distribution conditional on each frame. Over all unit axes $v$, the replay bounds $a_j(v)<1.70$ at both cutoffs. At the unit axis $v_*$ proportional to $(-0.195973,-0.078603,1)$ it bounds both slopes by $0.586390$. Relabel the frames so that the first has probability $w\ge1/2$. Choose the test axis $F_1^{-1}v_*$. Its two contributions are bounded by the tilted-axis estimate and the all-axis estimate, respectively. Therefore every two-frame design has worst-axis slope strictly below
+
+$$
+w\,0.586390+(1-w)1.70\le1.143195<0.954\,(10^6 B_\square).
+$$
+
+For the global upper bound, the absolute edge-flux formula on each representative arc uses a unit velocity coefficient $c_e\cos t+d_e\sin t$. The triangle inequality gives $|a_j(v)-a_j(v')|\le L_j\|v-v'\|$ with $L_j=\sum_e w_{je}\,\mathrm{length}(e)$. Cover the sphere up to reversal by the three projective charts with a fixed coordinate $+1$. On a dyadic rectangle, let $z$ be its chart midpoint and $\rho$ its half-diagonal length. For every chart vector $x$ in the rectangle, both $\|x\|$ and $\|z\|$ are at least one. The identity
+
+$$
+\|x-z\|^2=(\|x\|-\|z\|)^2+\|x\|\|z\|\left\|x/\|x\|-z/\|z\|\right\|^2
+$$
+
+then gives $a_j(x/\|x\|)\le a_j(z)/\|z\|+L_j\rho$. The replay recomputes the 60 antipodally paired arcs at the calibrated cutoffs. It encloses each midpoint flux with the signed endpoint speeds and subdivides until this upper bound is below $1.70$ for both cutoffs in every rectangle. Thus the bound covers all axes even when neither frame preserves the coordinate axes. Together with the exhibited design above, three recorded frames are the minimum to retain $99.88\%$ of $B_\square$ among arbitrary proper rotations.
