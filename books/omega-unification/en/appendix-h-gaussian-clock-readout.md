@@ -200,6 +200,41 @@ Subtracting the \(k\)-th component leaves the coordinates with \(i>k\) unchanged
 
 Apply the spectral gap estimate in the Dirichlet Airy basis. The first \(j-1\) coordinates vanish in the \(j\)-th limiting mode. Its energy is at most \(-a_j\), so the positive gap forces the residual off the \(j\)-th eigenline to vanish. The same limiting gain and mode hold if the earlier modes are removed by imposing orthogonality to the first \(j-1\) limiting profiles in the rescaled transformed frequency. [Written fixed-rank proof](https://github.com/the-omega-institute/trureturing-books/issues/9314#issuecomment-7551745410) · [Classical Dirichlet spectrum](https://arxiv.org/abs/2205.09275)
 
+### How many modes retain the trace? {#sec-ou-gaussian-tail-trace-capture}
+
+The complex operator \(P_A\) has trace one. In the unit probability window with measure \(du/2\), its quadratic form averages the Fourier energies \(|F_f(s)|^2\) with density \(r e^{-rs}\) on \(s>0\), where \(r=2/A\) and \(F_f(s)=\int_{-1}^1 f(u)e^{-isu}\,du/2\). Each Fourier phase has norm one. Parseval on an orthonormal basis and Tonelli give the trace as the integral of the density. As above, the Gaussian cutoff limit is taken at fixed \(A\) first.
+
+Write \(S_k(A)=\sum_{j=1}^k\mu_j(A)\), with \(S_0(A)=0\). It is the largest fraction of the trace retained by an orthogonal projection onto \(k\) modes. Set \(T=2\pi/A\) and \(b=T/(e^T-1)\). The finite-width estimate for every integer \(k\ge 0\) is
+$$
+0\le 1-e^{-Tk}-S_k(A)
+\le (1-b)(1-e^{-Tk})+\frac{2T}{\pi^2}\sum_{j=1}^k\frac{e^{-Tj}}{j}.
+$$
+The right side is bounded independently of \(k\) by \(E(T)=1-b+(2T/\pi^2)\log(1/(1-e^{-T}))=O(\log A/A)\) as \(A\to\infty\). In particular, if \(k/A\to c\ge0\), then \(S_k(A)\to1-e^{-2\pi c}\).
+
+The Ky Fan variational formula gives \(S_k\) as the maximum sum of quadratic forms on an orthonormal \(k\)-frame. Its summed Fourier density is at most one by Bessel's inequality and has total mass \(k\pi\) by angular Plancherel. Against the decreasing exponential weight on the positive half-line, filling \((0,k\pi)\) to density one yields the upper bound. For the lower bound, use the orthonormal modes \(f_j(u)=e^{i\pi ju}\) with \(1\le j\le k\). Their Fourier profiles are \(\operatorname{sinc}(s-\pi j)\).
+
+::: {.theorem #thm-ou-gaussian-tail-shifted-sinc-energy title="A lower bound for shifted sinc-square energy" lean="D5/S3/Analytic/Fourier/CauchyWindowSincTrace.shifted_sinc_sq_energy_ge"}
+For every \(r,R>0\), with \(\operatorname{sinc}(0)=1\),
+$$
+r e^{-rR}\left(\pi-\frac{2}{R}\right)
+\le \int_0^\infty r e^{-rs}\operatorname{sinc}^2(s-R)\,ds.
+$$
+:::
+
+::: proof
+In the energy integral, restrict to \(0<s<2R\) and pair the offsets \(s-R\) and \(R-s\). The average of their exponential factors after removing \(e^{-rR}\) is at least one. The full sinc-square mass is \(\pi\), and each tail outside \([-R,R]\) costs at most \(\int_R^\infty t^{-2}\,dt=1/R\).
+:::
+
+Apply the lower bound at \(r=2/A\) and \(R=\pi j\). The sum of the leading contributions is \(b(1-e^{-Tk})\). The remaining sum gives the displayed finite-width error.
+
+For a fixed \(0<\varepsilon<1\), let \(K_\varepsilon(A)\) be the least rank retaining \(1-\varepsilon\). Once \(E(T)<\varepsilon\), its bounds are
+$$
+\left\lceil\frac{\log(1/\varepsilon)}{T}\right\rceil
+\le K_\varepsilon(A)
+\le \left\lceil\frac{\log(1/(\varepsilon-E(T)))}{T}\right\rceil.
+$$
+The bounds give \(K_\varepsilon(A)=A\log(1/\varepsilon)/(2\pi)+O_\varepsilon(\log A)\). For example, retaining half the trace takes \(A\log 2/(2\pi)+O(\log A)\) modes. The individual gain at proportional rank satisfies \(A\mu_k(A)\to2\pi e^{-2\pi c}\) when \(k/A\to c>0\). Ordered eigenvalues bound the gain between averages over neighboring blocks of \(\lfloor hA\rfloor\) modes. First take \(A\to\infty\) at fixed \(0<h<c\), then let \(h\downarrow0\). [Written proof](https://github.com/the-omega-institute/trureturing-books/issues/9349#issuecomment-7560954236) · [Ky Fan's variational principle](https://doi.org/10.1073/pnas.37.11.760)
+
 ### When the window shrinks with the cutoff {#sec-ou-gaussian-tail-signed-crossover}
 
 Let $A,Z\in\mathbb R$ and let $R$ be a real offset with probability law $\mu$, finite second moment, mean $m$ and variance $\sigma^2$. On the unit probability window $[-1,1]$ with measure $du/2$, let $C$ be the complex integral operator with kernel
