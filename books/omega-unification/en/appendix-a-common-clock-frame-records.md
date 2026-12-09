@@ -54,3 +54,41 @@ H_i^2=\frac{\beta^2}{8}\int_{-1}^1(1-u^2)
               \left(\frac{d}{du}\sqrt{g_{i,a,h}(u)}\right)^2du+O_h(\beta^3).
 $$
 The horizontal rotation derivative contributes a squared azimuthal sine with mean $1/2$, normalized spherical height has density $1/2$, and Hellinger adds its factor $1/2$. The certified degree-two axial moment remains nonzero nearby and is multiplied by $e^{-6h^2}$ under the heat operator. Hence the integral stays positive, giving the stated quadratic order for fixed $h$.
+
+## Joint axial tilt and heat resolution
+
+Keep the physical comparison at its fixed nonzero angle. At either calibrated cutoff, let the hidden preparation axis tilt from its nominal cancellation axis by $\varepsilon$, let $\beta$ be the resulting output-axis separation, and apply spherical heat for time $h^2$. For small $\beta>0$ and $h\ge0$,
+$$
+H^2\asymp \beta^2\log\frac1{\beta+h},
+$$
+uniformly over tilt azimuth and the relative sizes of $\beta$ and $h$. The constants may depend on the fixed comparison and cutoff. The logarithm is cut off by $\beta$ when $h\le\beta$ and by $h$ when $h\ge\beta$. The affinity bounds give sample order $\log(1/\delta)/[\beta^2\log(1/(\beta+h))]$ when each error is at most $\delta<1/4$.
+
+For $h\le\beta$, heat commutes with the relative rotation and contracts its unheated squared density displacement in $L^2$. For $h\ge\beta$, split the axial density with smooth cutoffs into an interior height part and two polar parts. On a fixed interior strip, integrating the spherical Gaussian bound in azimuth gives a height kernel bounded by $Ch^{-1}\exp[-c(u-u')^2/h^2]$. The unheated rotation derivative is bounded there by a constant plus finitely many inverse-square-root singularities. Outside bands of width $h$ about those heights its squared norm is $O(1+\log(1/h))$. Inside each band the singularity has $L^1$ norm $O(\sqrt h)$, and its heat image has sup norm $O(h^{-1/2})$, giving bounded squared norm. Integrating the smoothed rotation derivative over the relative angle gives the stated interior upper bound. The unheated polar parts already have squared displacement $O(\beta^2)$ by the two-cell cap estimate, and heat contraction preserves this order. Uniform positive density bounds transfer the squared displacement estimates to Hellinger distance.
+
+### Coefficient of the isolated antipodal cusp pair
+
+Take the certified southern latitude cusp with nominal height $t_0$. Write $R_{\mathrm{lat}}=\sqrt7/4$, let $\Delta_\Sigma$ be the sum of the two adjacent latitude jumps, and set $a_{0,\perp}=\sqrt{a_{0,x}^2+a_{0,y}^2}$. The projected latitude displacement from its maximum is $R_{\mathrm{lat}}\sqrt{a_x^2+a_y^2}\,(1-\cos(\phi-\phi_a))$. At the tangency, original and projected azimuth speeds have ratio $R_{\mathrm{lat}}/\sqrt{1-t_a^2}$. Consequently the singular-side derivative has the form $D(a)/\sqrt s+O(1)$ for $s=t_a-u\ge C\beta$, where $D(a)$ is the signed jump sum times the longitude root coefficient divided by $4\pi$. At the nominal axis this means
+$$
+D(a_0)^2=\frac{R_{\mathrm{lat}}\Delta_\Sigma^2}{8\pi^2 a_{0,\perp}(1-t_0^2)} .
+$$
+
+Let $Z_b$ be the height derivative for the horizontal rotation taking one output axis to the other. On $C(\beta+h)\le s\le s_0$, heating and rotating the cusp germ gives density contrast $\beta D(a)Z_b/\sqrt s$ with error bounded by
+$$
+C\beta\left[1+(\beta+h)s^{-3/2}+s^{-1/2}\exp(-cs^2/h^2)\right].
+$$
+Indeed, within height distance $s/2$ the germ varies at rate $O(s^{-3/2})$ and the heat mean displacement is $O(h)$. Outside that window, the one-dimensional Gaussian bound integrates the inverse-square-root weight with the displayed exponential loss. Rotation along the derivation displaces height by $O(\beta)$. The error's square and its cross term contribute $O(\beta^2)$ after integration. The central band of width $O(\beta+h)$ also contributes $O(\beta^2)$. For $h\le\beta$ use the interior square-root modulus and for $h\ge\beta$ use the smoothed derivative bound $O(h^{-1/2})$. On the smooth side outside the central band the bounded derivative and the Gaussian tail again contribute $O(\beta^2)$.
+
+The squared-root contrast carries leading denominator $4g_{a_0}(t_0)$. Continuity at that height follows by integrating the original step density on projected latitude circles, whose intersections with the original boundaries are finite. The squared height speed averages to $(1-u^2)/2$ in azimuth. With normalized height measure $du/2$ and the extra $1/2$ in the Hellinger convention, the antipodal pair contributes leading coefficient
+$$
+\frac{(1-t_0^2)D(a_0)^2}{16g_{a_0}(t_0)}
+=\frac{R_{\mathrm{lat}}\Delta_\Sigma^2}
+       {128\pi^2 a_{0,\perp}g_{a_0}(t_0)}
+$$
+to $\beta^2\log(1/(\beta+h))$. This is strictly positive and gives a lower bound on the full experiment. Splitting the nominal latitude into 4096 angular intervals and enclosing all possible cell densities by ball arithmetic gives the following bounds for the selected cusp pair.
+
+| Comparison | $4597.82$ | $4597.83$ |
+|---|---:|---:|
+| Added pair | $(5.422,5.425)\cdot10^{-11}$ | $(2.439,2.442)\cdot10^{-11}$ |
+| Reversed order | $(5.378,5.383)\cdot10^{-9}$ | $(5.653,5.658)\cdot10^{-9}$ |
+
+In converting from $\beta$ to a preparation tilt, the actual relative rotation angle still enters through $\beta=2\arcsin(|\sin(\theta_*/2)\sin\varepsilon|)$.
