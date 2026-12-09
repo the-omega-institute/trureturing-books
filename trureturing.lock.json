@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "7f990361d4087d6793c81699ed596f39ca041443",
-  "pinned_at": "2026-12-09T11:13:46Z",
+  "pinned_at": "2026-12-09T11:50:18Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -30251,6 +30251,19 @@
       "statement_id": "sha256:cbd6cb9c51bba1fdbe3b53de67a7e65bc4016b1a4df3db91911e00d91f68dfee",
       "line": 38,
       "signature": "theorem uniform_completion_obstruction (S : I -> Submodule K H) [forall i, (S i).HasOrthogonalProjection] (stageFilter : Filter I) [NeBot stageFilter] (hProper : forall i, S i ≠ ⊤) : (forall i, ‖ContinuousLinearMap.id K H - (S i).starProjection‖ = 1) /\\ (¬ Tendsto (fun i => ‖ContinuousLinearMap.id K H - (S i).starProjection‖) stageFilter (nhds 0))"
+    },
+    "D5/S3/Quantum/Contextuality/DoilyOptimalAssignments.result": {
+      "module": "D5/S3/Quantum/Contextuality/DoilyOptimalAssignments",
+      "name": "D5.S3.Quantum.Contextuality.DoilyOptimalAssignments.result",
+      "kind": "theorem",
+      "statement_id": "sha256:d36b3f76cf63eaad6764b66d714370f7263a334935cac6045bfeff0174266e2b",
+      "line": 583,
+      "signature": "theorem result (s : Bits 15) : Classification s (mismatch s) where geometry",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Contextuality/LinearDoilyNegativeLineParity.result": {
       "module": "D5/S3/Quantum/Contextuality/LinearDoilyNegativeLineParity",

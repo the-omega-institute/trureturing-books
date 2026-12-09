@@ -177,6 +177,7 @@
     - [圆弧体上的有向直角对角线](appendix-g-oriented-right-angle-diagonals.md)
     - [等时切向返回的观察不变量](appendix-a-common-clock-two-axis-observation.md)
       - [校准零点截止的方向信息](appendix-a-common-clock-cutoff-information.md)
+      - [标架记录与同钟等价](appendix-a-common-clock-frame-records.md)
     - [太极子弧的输运与时钟](appendix-a-arc-body-taiji-subarc-clocks.md)
       - [原生 Cayley 直角路径与霍普夫投影](appendix-a-native-cayley-projections.md)
     - [有理弧体状态与等钟输运](appendix-a-rational-arc-clock-classification.md)
