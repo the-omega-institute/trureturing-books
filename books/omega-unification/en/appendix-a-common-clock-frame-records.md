@@ -202,3 +202,79 @@ $$
 Here $I_0(z)=(2\pi)^{-1}\int_0^{2\pi}e^{z\cos\phi}\,d\phi$. In fixed cusp annuli at distance at least $Ch$ below an endpoint, the regular contrast differs from its linear score by $O(h+h^2s^{-3/2})$. The squared error is $O(h^2)$, including the width-$O(h)$ central bands where the contrast is $O(\sqrt h)$. Thus the regular term remains linear at aggregate scale. In the equatorial pulse, the shift changes the rescaled height from $t$ to $t+u\cdot e_\phi$, where $e_\phi$ is the unit azimuthal vector in the tangent plane. The overlap of two Gaussian profiles displaced by $a$ and $b$ is $e^{-(a-b)^2/8}/(2\sqrt{2\pi})$. Averaging it over $\phi$ gives $F$. The mixed covariance is $O(nh\alpha)=o(1)$ because the regular contrast is $O(h)$ near the pulse and the pulse contrast has $L^1$ size $O(\alpha)$. The full relative contrasts tend uniformly to zero. On interior strips this follows from the regular profile continuity and the pulse sup norm $O(\alpha/h)$. Near a projected pole the tilted regular profile differs from its limiting constant by $O(\min(1,\alpha/s))$ at polar distance $s$. Heat controls the inner cap $s\le\sqrt{\alpha h}$ by its area and the outer contrast by $O(\sqrt{\alpha/h})$. Lindeberg and the quadratic log expansion therefore give the stated limit.
 
 In the compiled added-pair comparison with $\varepsilon\le c\theta$, the physical line shift satisfies $\beta=O(\alpha^2)$ and $\beta/h\to0$ at the balanced width. Thus finite $nh^2L$ gives $n\beta^2L\to0$ for the two specified words. The sample scale that yields a nonzero signal for the physical pair is the linear Gaussian regime above.
+
+## Finite-sample bounds for anisotropic readout {#ou-clock-frame-anisotropic-samples}
+
+Keep the conditional retained-zero preparation and either calibrated cutoff, $4597.82$ or $4597.83$, with RH as an input. The two candidate returns in each comparison keep the same scalar clock history. Use the same detector for both candidates, applied to their projective densities after the return. On the normalized round sphere write its diffusion as $Q_h=e^{-h^2B}$, where $B=-\operatorname{div}(D\nabla)$ and $D$ is a symmetric tangent tensor. Assume $\lambda I\le D\le\Lambda I$, a uniform Lipschitz bound on $D$, and covariance under the antipodal map. This detector preserves even laws, the uniform measure and the common upper and positive lower density bounds. The tensor may vary with the experiment within those bounds. This includes anisotropy for which the diffusion does not commute with the candidate rotations.
+
+Let $w$ be the pre-detector difference of the two output densities and let $A=-\Delta_{S^2}$. Write $F(h)$ for the order of the squared isotropic $L^2$ contrast. The preceding isotropic bounds apply to this quantity because the densities have common positive lower and upper bounds. Let $\beta$ be the output-axis separation and $\alpha$ the inclination from the limiting grid axis. With a sufficiently small fixed $c_0>0$ and a sufficiently small fixed upper width $h_0$, the two orders for positive tilt are
+
+$$
+\begin{aligned}
+ F_{\rm ord}(h)&=\frac{\beta^2}{\alpha+h}
+     [1+\log_+(\alpha/(\beta+h))],\\
+ F_{\rm add}(h)&=
+   \begin{cases}
+   \displaystyle\frac{\beta^2}{\alpha}[1+\log(\alpha/(\beta+h))],
+     &0\le h\le c_0\alpha,\\[3pt]
+   \beta^2[1+\log(1/h)+\alpha^2/h^3], &c_0\alpha<h\le h_0 .
+   \end{cases}
+\end{aligned}
+$$
+
+Here the two comparisons use their respective $\alpha$ and $\beta$. For $0<r\le h\le h_0$, either expression satisfies $F(r)\le C(h/r)^3 F(h)$. The order formula contributes at most a factor $h/r$ from its denominator and a factor $1+\log(h/r)$ from its logarithm. In the added-pair formula the narrow branch grows by at most $1+\log(h/r)$, while the wide branch has at most the cubic gain. The two added-pair branches have matching order at $c_0\alpha$, so the estimate across that width follows by applying it on both sides.
+
+For $h>0$ and $s=7/8$ or $1$, the isotropic resolvent satisfies
+
+$$
+ \|(I+h^2A)^{-s}w\|_2^2
+  =\frac{1}{\Gamma(2s)}\int_0^\infty
+       t^{2s-1}e^{-t}\|e^{-th^2 A/2}w\|_2^2\,dt
+  \asymp F(h).
+$$
+
+For $0<t\le2$, the integrand's squared contrast has bound $C(t/2)^{-3/2}F(h)$. This is integrable against the displayed weight because $2s>3/2$. For $t\ge2$, use contraction at the width $h$. Integrating on $1\le t\le2$ gives the lower bound by spectral monotonicity.
+
+Uniform $H^2$ elliptic regularity for Lipschitz divergence-form coefficients gives $\|v\|_{H^2}\le C(\|Bv\|_2+\|v\|_2)$, and the coefficient bounds give $\|Bv\|_2\le C\|v\|_{H^2}$. The constants are uniform for the stated tensor class on the fixed sphere. By the spectral theorem, for $0<h\le h_0\le1$, $\|(I+h^2B)v\|_2$ is equivalent to $\|v\|_2+h^2\|v\|_{H^2}$, which is also the graph norm of $I+h^2A$. Interpolating these graph norms with $L^2$ gives uniform equivalence for the two positive powers $s=7/8,1$. Duality gives the same comparison for their inverse powers in $L^2$. In particular $\|(I+h^2B)^{-s}w\|_2^2\asymp F(h)$ for both values of $s$.
+
+Let $E_{>M}$ be the spectral projection onto $h^2B>M$. Then
+
+$$
+ \|(I+h^2B)^{-1}E_{>M}w\|_2^2
+ \le(1+M)^{-1/4}\|(I+h^2B)^{-7/8}w\|_2^2 .
+$$
+
+A fixed $M$ large enough leaves at least half the squared norm of $(I+h^2B)^{-1}w$ in the complementary spectral range. There $e^{-x}\ge e^{-M}(1+x)^{-1}$ for $0\le x\le M$. The upper bound uses $e^{-x}\le (1+x)^{-1}$ on the full spectrum. Consequently $\|Q_hw\|_2^2\asymp F(h)$. At $h=0$ the conclusion follows from the unblurred comparison. The shared Markov diffusion preserves the density bounds, so the squared Hellinger distance $1-\rho$, with affinity $\rho=\int\sqrt{pq}$ for the two detected densities, also has order $F(h)$. In particular the order-axis latitude transition and the wide added-axis signed pulse retain their distinct contributions to the contrast estimates for this detector class.
+
+For the order comparison alone, the same bound holds for bounded measurable $D$ under the same ellipticity and symmetry assumptions. Indeed $F_{\rm ord}(r)/F_{\rm ord}(h)\le C(h/r)^{3/2}$. Use $s=7/16$ and $s=1/2$ in the Gamma integral and tail estimate. The form identity $\|(I+h^2B)^{1/2}v\|_2^2=\|v\|_2^2+h^2\int\langle D\nabla v,\nabla v\rangle$ gives the scaled comparison at $s=1/2$ on $H^1$. Interpolation and duality give it at $s=7/16$. The high-spectrum bound gains $(1+M)^{-1/8}$ in squared norm, sufficient to retain a fixed low-spectrum fraction.
+
+For both comparisons, a uniform $C^{0,\gamma}$ bound with $\gamma>1/2$ also suffices. To see this, put $T_A=I+h^2A$, $T_B=I+h^2B$ and $\|v\|_{X_A^r}=\|T_A^{r/2}v\|_2$, with the same notation for $B$. Negative spaces use completion. The form estimate identifies the two scales uniformly for $|r|\le1$. For $0<\sigma<1$, the additional $\sigma$ derivatives on the $A$ scale can be expressed by round rotations:
+
+$$
+ \|v\|_{X_A^{r+\sigma}}^2\asymp \|v\|_{X_A^r}^2+
+ h^{2\sigma}\int_0^h t^{-1-2\sigma}
+        \mathbb E_n\|(U_{t,n}-I)v\|_{X_A^r}^2\,dt .
+$$
+
+Here $U_{t,n}$ rotates by angle $t$ about a uniform random axis $n$. On degree $\ell$ spherical harmonics the average squared displacement multiplier is the trace $(2\ell+1)^{-1}\sum_{m=-\ell}^{\ell}|e^{imt}-1|^2$. Its upper bound is $C\min(1,\ell^2t^2)$. For $\ell h\ge1$, the interval $[1/(2\ell),1/\ell]$ contributes the lower bound of order $(h\ell)^{2\sigma}$ after weighting because a fixed proportion of the terms have $|mt|\in[1/4,1]$. The baseline norm gives the lower bound for $\ell h<1$.
+
+If $T_Bv=f$, rotating the form changes $D$ by at most $Ct^\gamma$ in sup norm. The resulting form difference has norm at most $Ct^\gamma$ from $X_A^1$ to $X_A^{-1}$, since its two gradients each carry a factor $h$. The form equation for the rotation difference thus bounds $\|(U_{t,n}-I)v\|_{X_A^1}$ by $C(\|(U_{t,n}-I)f\|_{X_A^{-1}}+t^\gamma\|v\|_{X_A^1})$. The reverse bound for the difference of $f$ follows from the same equation and boundedness of the form. Integrating these estimates gives a uniform isomorphism $T_B:X_A^{1+\sigma}\to X_A^{-1+\sigma}$ for $0<\sigma<\gamma$. In fact the squared coefficient error integrates to a constant times $h^{2\gamma}$, and form inversion gives existence and uniqueness for the data in $X_A^{-1+\sigma}$.
+
+On $X_B^{-1+\sigma}=X_A^{-1+\sigma}$ the spectral inverse of $T_B$ agrees with the form inverse by uniqueness. Its image is $X_B^{1+\sigma}$, so this space and $X_A^{1+\sigma}$ have equivalent scaled norms. By duality the inverse powers with $s=(1+\sigma)/2$ are comparable. Choose $1/2<\sigma_1<\sigma_2<\gamma$ and use their two values of $s$ in the Gamma integral and tail cutoff. The integral is finite because both $s>3/4$, and the tail is bounded by the squared norm at $s_1$ times $(1+M)^{-2(s_2-s_1)}$. This gives the same contrast laws.
+
+For $n$ independent observations, let $R_n$ be the optimum equal-prior error probability. Product affinity is $\rho^n$. Integrating $\min(p^{\otimes n},q^{\otimes n})$ gives the upper bound, and the affinity bound on total variation gives the lower bound,
+
+$$
+ \frac{\rho^{2n}}{4}\le\frac{1-\sqrt{1-\rho^{2n}}}{2}
+   \le R_n\le\frac{\rho^n}{2}.
+$$
+
+For $0<\delta\le1/8$, the minimum $n$ with $R_n\le\delta$ therefore has order $\log(1/\delta)/F(h)$. In fact it is bounded below by $\log(1/(4\delta))/(2[-\log\rho])$ and above by $\lceil\log(1/(2\delta))/[-\log\rho]\rceil$. The density bounds keep $\rho$ uniformly above zero, so $-\log\rho\asymp 1-\rho$. At exact alignment $\rho=1$ and $R_n=1/2$ for all $n$.
+
+Give both preparations the same tilt magnitude $0<\varepsilon\le c\theta$ and use the same error budget and width. Since $\alpha_{\rm ord}\asymp\alpha_{\rm add}\asymp\theta$, $\beta_{\rm ord}\asymp\theta^2\varepsilon$ and $\beta_{\rm add}\asymp\theta\varepsilon$, the ratio of order-reversal samples to added-pair samples is comparable to $F_{\rm add}/F_{\rm ord}$. At widths at most a fixed multiple of $\theta$ it has order $\theta^{-2}$ by the isotropic comparison. At widths at least a sufficiently large fixed multiple of $\theta$ it has order
+
+$$
+  \theta^{-2}h[1+\log(1/h)]+h^{-2}.
+$$
+
+The minimum over widths has order $\theta^{-4/3}[1+\log(1/\theta)]^{2/3}$, attained up to constants at $h=\theta^{2/3}[1+\log(1/\theta)]^{-1/3}$. At that width the two terms match up to constants. For smaller widths the inverse-square term is larger within the wide regime, and for larger widths $h[1+\log(1/h)]$ is increasing. Thus the isotropic power and logarithmic sample-cost separation persist for this class of anisotropic detectors.
