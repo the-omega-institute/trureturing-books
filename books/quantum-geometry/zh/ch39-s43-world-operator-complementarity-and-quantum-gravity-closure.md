@@ -115,6 +115,18 @@
 
 在[§39.11 的逐拍模型](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2)中，先对实密度矩阵 $\rho$ 做固定计算基捏合 $F_c(\rho)=c\rho+(1-c)\operatorname{diag}\rho$，再取 $T_c(\rho)=F_c(\rho)^2/\operatorname{Tr}(F_c(\rho)^2)$。这里 $c=1-\eta$ 是模型给定的保留率。取三个实二能级因子，局部乘积统计指所有实对称一胞矩阵的三重张量积期望。
 
+::: {.theorem #thm-ch39-conditional-retained-square title="双副本的精确条件态制备" lean="D5/S3/Quantum/Measurement/ConditionalPreparation/NormalizedSquareTwoCopy.physical_two_copy_iff"}
+给定同一个实二能级态的两份独立制备。一套固定的完全正迹不增操作能对每个这样的态以正概率接受，并在接受后返回 $T_c(\rho)$，当且仅当 $c=0$。
+:::
+
+::: proof
+$c=0$ 时，测量两个计算基标签，只接受标签相同的结果，再返回该标签对应的态。若第一项对角概率为 $p$，接受概率为 $p^2+(1-p)^2$。
+
+必要性可用七个输入验证。两个纯基态固定接受后的纯态输出。三个对角混合态 $p=1/3,1/2,2/3$ 迫使每个接受 Kraus 算符消去两个标签不同的输入基向量。此时，对角均为 $(1/2,1/2)$、实相干项分别为 $1/4$ 和 $-1/4$ 的两态给出相同的接受输出。目标态的相干项分别为 $2c/(4+c^2)$ 和 $-2c/(4+c^2)$。同时制备这两个目标要求 $c=0$。[七态精确复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2358)
+:::
+
+虚拟蒸馏利用副本测量求可观测量期望的比值。这里的判定针对接受操作实际返回的条件态。[Huggins 等的虚拟蒸馏](https://doi.org/10.1103/PhysRevX.11.041036)
+
 ::: {.theorem #thm-ch39-klein64-sharp-third-site-tomography title="相同实局部乘积统计的一拍读数锐界" lean="D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitTomography.sharp_third_Z_tomography_diameter"}
 在与 $I_8/8$ 具有相同局部乘积统计的实密度矩阵中，更新后第三胞的 $Z$ 期望绝对值至多为 $c^2/(2+c^2)$。两张矩阵给出的期望恰相差 $2c^2/(2+c^2)$，所以这是这组状态在该读数下的精确直径。
 :::
