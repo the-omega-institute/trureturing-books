@@ -131,6 +131,52 @@ $$
 
 这两个估计在整个尺度区间上给出内侧比例与最优代价的统一首项。在外侧比例 $y=1$ 且 $x$ 接近零时，代价中有 $x$ 阶和 $\eta^3/x^2$ 阶的两项。用 $u=x/\eta$ 表示，归一化超额的首项为 $(8-2t)/u^2+Bu$。原代价的标量恒等式把最优的 $u$ 限制在一个固定的正区间内，首项函数在该区间内的代价超额控制 $(u-r)^2$。
 
+## 固定总公差的分配
+
+### 固定总公差时的尺度一比较
+
+锚点与内读数的公差都可能放大内侧深度接近零时的逆算子代价。固定两者之和，比较全部公差分别落在内读数与锚点的两种设计。
+
+::: {.theorem #thm-app-m-nyman-anchor-transfer-at-one title="尺度一的公差转移" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShare.weighted_anchor_transfer_at_one"}
+固定 $t=1$、$\gamma>0$、$0<\eta\le1/168$，令 $\rho=\gamma\eta^3$。在 $0<x<y\le1$ 上，取原逆算子代价的任意最优设计 $(x_{\mathrm{i}},y_{\mathrm{i}})$ 与 $(x_{\mathrm{a}},y_{\mathrm{a}})$，两者的公差 $(\alpha,\beta,\gamma)$ 分别为 $(0,\rho,\gamma)$ 与 $(\rho,0,\gamma)$。记其代价为 $m_{\mathrm{i}}$ 与 $m_{\mathrm{a}}$，则 $x_{\mathrm{a}}<x_{\mathrm{i}}$ 且 $m_{\mathrm{a}}<m_{\mathrm{i}}$。
+:::
+
+两种设计的外侧比例都为 $1$。在该切片上，对同一内侧比例 $x$，把公差转给锚点会从代价中减去 $\rho[3/(2x)+3/(1-x)+1/2]$。这个减量为正，且在 $0<x\le1/3$ 上严格递减。最优性比较与锚点一侧的深度界给出内侧比例的次序。若两种设计在同一个内侧比例取最小值，两条曲线的导数都须为零，而减量的导数严格为负。这里比较的是尺度一的两种极端分配。
+
+### 固定总公差的二阶展开
+
+当锚点与内读数共用一份小公差预算时，两种来源在内侧深度接近零处给出同一个逆平方首项。调整两者的份额会改变下一阶。
+
+::: {.theorem #thm-app-m-nyman-tolerance-expansion title="固定总公差的统一二阶估计" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceExpansion.weighted_tolerance_expansion"}
+设 $\gamma>0$、$0<\eta\le1/32$、$0<t\le1$、$0\le p\le1$，取 $\alpha=\gamma\eta^3p$ 与 $\beta=\gamma\eta^3(1-p)$。对任意原加权逆算子代价的最优设计 $(x,y)$，记其代价为 $m$。令 $L=4(1+\sqrt{1-t})$、$B=L(1-t/4)$、$r=(4/(1+\sqrt{1-t}))^{1/3}$ 和 $a=1-(1+p)t/4$。设 $k=r^2(a-4)/6$ 与 $w=Br^2(1+a/2)$，则 $y=1$ 且
+
+$$
+\begin{aligned}
+|x-r\eta-k\eta^2|&\le 182\,\eta^3,\\
+|m/\gamma-L-\tfrac32Br\eta-w\eta^2|&\le 1546\,\eta^3.
+\end{aligned}
+$$
+
+:::
+
+固定 $t>0$ 时，锚点份额每增加 $\Delta p$，两个二阶系数分别减少 $r^2t\Delta p/24$ 和 $Br^2t\Delta p/8$。误差界同时适用于 $p=0$、$p=1$、$t=1$，以及趋近零的正尺度。证明在外侧比例为一的切片上把 $x/\eta$ 限制在正的固定区间，再清去驻点方程中的逆平方奇性。首项代价在其最优点有二次增量，因而内侧比例的一阶误差对最优代价只产生二阶影响。
+
+### 最优内侧比例的变号尺度
+
+固定总公差时，把份额移向锚点会降低最优代价。最优内侧比例的变化方向取决于取样尺度。
+
+::: {.theorem #thm-app-m-nyman-anchor-share-crossover title="锚点份额的精确变号尺度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceCrossover.weighted_anchor_share_crossover"}
+存在函数 $T$。对 $0<\eta\le1/32$，有 $0<T(\eta)\le1$。固定 $\gamma>0$、$0<t\le1$ 与 $0\le p_1<p_2\le1$，取 $\alpha_i=\gamma\eta^3p_i$、$\beta_i=\gamma\eta^3(1-p_i)$。从两组公差下各取一个原加权逆算子代价的合法最优设计，记其内侧比例为 $x_i$，代价为 $m_i$。则 $m_2<m_1$，且
+$$
+x_2<x_1 \iff t>T(\eta),\qquad
+x_2=x_1 \iff t=T(\eta),\qquad
+x_2>x_1 \iff t<T(\eta).
+$$
+当 $\eta\downarrow0$ 时，$T(\eta)/\eta^2\to4\cdot2^{2/3}$。
+:::
+
+外侧比例为一时，同一内侧比例上的代价差与份额差成正比，且该差对内侧比例的导数恰有一个零点。各分配方案在该点有共同斜率。最优点位于严格凸区间，因而共同斜率的符号决定最优比例的变化方向。把导数零点写成 $x=v/(1+v)$，其尺度为 $t=4v^2(1-v^2)$。在变号点所在区间，共同斜率为零的方程可化为关于 $v$ 的严格单调方程，其去除逆立方因子后的零端点值为 $2$。
+
 ## 移动上限与临界切线
 
 当上限变量 $r=\sqrt{1-t}$ 沿 $C\delta$ 的切线移动时，真实外根的二阶偏移决定它与上限的位置关系。
