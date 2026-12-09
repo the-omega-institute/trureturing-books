@@ -133,7 +133,7 @@ The estimates give the leading inner-ratio and cost laws uniformly over the full
 
 ## The moving cap along the threshold tangent
 
-When $r$ follows the tangent $C\delta$, the second-order displacement of the actual outer root determines whether the cap is active.
+When the cap root $r=\sqrt{1-t}$ follows the tangent $C\delta$, the second-order displacement of the actual outer root determines whether the cap is active.
 
 ::: {.theorem #thm-nyman-weighted-outer-root-second-order title="Positive second-order displacement of the scale-one outer root" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootSecondOrder.weighted_outer_root_second_order"}
 Fix positive tolerances $\alpha,\beta$. For each $\delta\in[0,\alpha]$, let $(x_\delta,v_\delta)$ be the optimal design for the original weighted inverse problem at scale $1$, with outer-reading tolerance $\gamma=\alpha-\delta$ and domain $0<x<v\le1$. Use the same $x_0,s,D,C$ and write $q(\delta)=\sqrt{1-v_\delta}$. As $\delta\downarrow0$,

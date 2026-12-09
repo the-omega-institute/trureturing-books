@@ -133,7 +133,7 @@ $$
 
 ## 移动上限与临界切线
 
-当 $r$ 沿 $C\delta$ 的切线移动时，真实外根的二阶偏移决定它与上限的位置关系。
+当上限变量 $r=\sqrt{1-t}$ 沿 $C\delta$ 的切线移动时，真实外根的二阶偏移决定它与上限的位置关系。
 
 ::: {.theorem #thm-nyman-weighted-outer-root-second-order title="尺度一外根的正二阶偏移" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootSecondOrder.weighted_outer_root_second_order"}
 固定正容差 $\alpha,\beta$。对每个 $\delta\in[0,\alpha]$，令 $(x_\delta,v_\delta)$ 为尺度 $1$、外读数容差 $\gamma=\alpha-\delta$ 时原加权逆问题在 $0<x<v\le1$ 上的最优设计。沿用 $x_0,s,D,C$，记 $q(\delta)=\sqrt{1-v_\delta}$。当 $\delta\downarrow0$ 时，
