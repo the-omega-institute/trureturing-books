@@ -141,6 +141,89 @@ $$
 
 If it vanishes, the rational function $\sum_i c_i/(x-z_i)$ vanishes at infinitely many distinct real support points. Its numerator after clearing denominators has degree at most $q-1$ and vanishes identically; evaluating the cleared identity at each $z_i$ gives every $c_i=0$. Every finite matrix is strictly positive definite, also after the finite factor changes. For confluent features $r!/(x-z_i)^{r+1}$, clear denominators again and use linear independence of principal parts at distinct poles. Strictness holds for nonrepeated $(z_i,r)$ indices; repeating a feature gives duplicate rows. Integer multiplicities are positive atomic masses here, without needing to equal one. The complex residue of $h_F$ at an $M$-fold zero is $-M$.
 
+**Every fixed matrix order can still miss nonreal zeros: manual derivation.** The formula above obtains positivity at all orders from real zeros. For the converse, even allowing probes throughout a whole high half-plane does not permit a fixed order cap independent of the complete degree. For each integer $k\ge1$ there is a normalized real-even polynomial $F_k$ whose zeros are all simple and lie in $|\operatorname{Im}z|\le1$, exactly four of them nonreal, yet every $K_{F_k}$ matrix at at most $k$ distinct nodes in
+
+$$
+D=\{z:\operatorname{Im}z\ge2\}
+$$
+
+is strictly positive definite. The denominator remains $z-\overline w$ for the original real axis; the axis is not moved to height two. Here is the complete construction, a written argument in an analytic comparison class, not Lean verification.
+
+Fix $k$ distinct nodes $z_i\in D$ and real anchors $t_j\in[j,j+1/4]$. Put $u_\rho=(1/(z_i-\rho))_i$, $C_T=(1/(z_i-t_j))_{ij}$ and $G_T=C_TC_T^*$. Rational interpolation gives
+
+$$
+\begin{aligned}
+u_\rho&=C_T\alpha(\rho),\\
+\alpha_j(\rho)&=
+\prod_{\ell\ne j}\frac{\rho-t_\ell}{t_j-t_\ell}
+\prod_{i=1}^k\frac{t_j-z_i}{\rho-z_i}.
+\end{aligned}
+$$
+
+Indeed, $1/(z-\rho)-\sum_j\alpha_j(\rho)/(z-t_j)$ equals
+
+$$
+\frac{\prod_\ell(\rho-t_\ell)}{\prod_i(\rho-z_i)}
+\frac{\prod_i(z-z_i)}{(z-\rho)\prod_\ell(z-t_\ell)}.
+$$
+
+The two sides have the same residues at every pole and tend to zero at infinity, so they agree; evaluate at each $z_i$. If $C_Tc=0$, clearing denominators gives a numerator of degree at most $k-1$ with $k$ distinct roots. It vanishes identically; residues give $c=0$. Thus $G_T$ is strictly positive definite.
+
+Let $\mathcal R=\{2+i,2-i,-2+i,-2-i\}$. For $\rho\in\mathcal R$, $|\rho-t_\ell|\le\ell+3$ and $|t_j-t_\ell|\ge|j-\ell|/2$. For $z\in D$, $|\rho-z|\ge1$, so $|(t_j-z)/(\rho-z)|\le j+4$. Define the positive integers
+
+$$
+\begin{aligned}
+A_j&=\prod_{\ell\ne j}\frac{\ell+3}{|j-\ell|}
+=\binom{k+3}{k-j}\binom{j+2}{3},\\
+S_k&=4^{k-1}\sum_{j=1}^k A_j^2(j+4)^{2k}.
+\end{aligned}
+$$
+
+Then $\|\alpha(\rho)\|_2^2\le S_k$. Cauchy–Schwarz gives $|v^*u_\rho|^2\le S_kv^*G_Tv$ for every vector $v$. This holds uniformly over all distinct banks, including arbitrarily close nodes, boundary nodes and nodes tending to infinity; no minimum probe separation is required.
+
+Take $Q(z)=((z-2)^2+1)((z+2)^2+1)/25$. It satisfies $Q(0)=1$ and has precisely the zeros $\mathcal R$. Each conjugate pair contributes $u_\rho u_{\bar\rho}^*+u_{\bar\rho}u_\rho^*$ to the kernel. From $2\operatorname{Re}(a\bar b)\ge-|a|^2-|b|^2$ and the four feature columns, each anchor group gives the matrix inequality $K_Q\ge-4S_kG_T$.
+
+Set $M=4S_k+1$ and choose, for $1\le r\le M$ and $1\le j\le k$,
+
+$$
+\begin{aligned}
+t_{j,r}&=j+\frac{r}{4(M+1)},\\
+F_k(z)&=Q(z)\prod_{r=1}^M\prod_{j=1}^k
+\left(1-\frac{z^2}{t_{j,r}^2}\right).
+\end{aligned}
+$$
+
+These positive real roots are distinct, as are their negatives, so all zeros are simple. Let $G_r$ be the Gram matrix of group $r$ of positive real roots. Sum the $M$ inequalities $K_Q\ge-4S_kG_r$ and add all the positive semidefinite real-root kernels to obtain
+
+$$
+K_{F_k}\ge\left(1-\frac{4S_k}{M}\right)\sum_rG_r
+=\frac1M\sum_rG_r>0.
+$$
+
+Pad a smaller distinct bank to $k$ nodes and take its positive definite principal submatrix. Repeated nodes guarantee only positive semidefiniteness. The interpolation coefficients depend on the bank: this comparison is not finite-rank kernel domination at all orders, and gives no uniform positive eigenvalue bound as nodes coalesce.
+
+**Larger matrices necessarily detect negative directions.** Put $d=2kM+4$ and list all distinct zeros as $\lambda_1,\ldots,\lambda_d$. At any $d$ distinct nodes in $D$, $C_{ij}=1/(z_i-\lambda_j)$ is invertible by the same numerator-degree argument. Partial fractions give
+
+$$
+K_{F_k}=CJC^*,\qquad
+\operatorname{inertia}(K_{F_k})=(2kM+2,2,0),
+$$
+
+where $J$ is identity on real roots and $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ on each nonreal conjugate pair. The inertia triple counts positive, negative and zero eigenvalues. Invertible congruence preserves inertia, so every such complete bank has two negative directions. Explicitly, take $z_\ell=(\ell+2)i$, $0\le\ell<d$, list the first conjugate pair first, and solve $C^*v=(1,-1,0,\ldots,0)$. Then $v^*K_{F_k}v=-2$. This is an exact finite construction, without claiming that all coordinates of this large vector have been evaluated for every $k$, or that $d$ is the smallest failing order.
+
+**An infinite simple real tail retains the obstruction.** At that fixed imaginary-axis bank, adding a real zero pair $\pm t$ adds the kernel entry
+
+$$
+\frac{2(t^2+xy)}{(t^2+x^2)(t^2+y^2)}
+\quad(z=ix,\ w=iy),
+$$
+
+whose absolute value is at most $2/t^2$. The added kernel is positive semidefinite at arbitrary complex nodes. Multiplication by $H_R(z)=\prod_{n\ge0}(1-z^2/(R2^n)^2)$ therefore retains strict positivity through order $k$ and adds at most $8\|v\|_1^2/(3R^2)$ at the fixed negative vector. Take $L=\sum_i(|\operatorname{Re}v_i|+|\operatorname{Im}v_i|)$ and $R=k+2+2L$; this bound is strictly below two, while $R>k+1$ avoids all existing real roots. The product converges locally uniformly, all zeros remain simple, and the four nonreal zeros and this negative witness survive.
+
+To retain entire order one and an RH-shaped counting main term as well, instead use the paired tail of [the simple real-zero function $F_*$ below](#sec-appm-finite-jets-arithmetic-boundary), beyond sufficiently large $R$. Its inverse-square tail tends to zero, so the same bound preserves the negative witness. Removing finitely many supports and adding the finitely many zeros of $F_k$ changes the eventual count by $O_{k,R}(1)$ and retains order one. Arbitrary uncontrolled real-spectrum additions need not preserve a specified negative witness.
+
+The quantifier is one $F_k$ for each $k$, not a single function passing all orders. A known complete finite degree permits a matrix as large as the full root count; without such a source bound, no prescribed order cap suffices. These functions do not carry the required Euler product or arithmetic explicit formula, are not counterexamples for $\Xi$, and supply no missing arithmetic input to an independent RH route. We now return to the original all-real-zero class and the exact preservation of finite readings.
+
 **Preserving the same matrix.** Suppose $F_\epsilon$ and $F$ have equal derivatives through order $p+1$ at a nonzero-value point $s$, and write $D=F_\epsilon-F$. In a neighborhood where both are nonzero,
 
 $$
