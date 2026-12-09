@@ -48,7 +48,7 @@
 | **$90^\circ$ 折角平直光锥小菱形 $\diamondsuit$** | 赤道折痕 $\Delta w' = -2$ 与切线耳朵体积虚胖 | 由短弧与长弧双路围成、赤道处处光滑外凸的原初极小圆弧时空体 $\mathcal{B}_\Omega$ |
 | **无限俄罗斯套娃同心球壳** | 无穷微缩回归或高维外嵌入依赖 | 穿喉尺度首尾倒数认同 `[1:k] <-> [k:1]`（`Output(L=3) ≡ Input(L'=0)`） |
 
-   借助希尔伯特 90 无根号折叠 $\Phi(\mathbf{u})$（[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)）与免除零中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$（[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)），远场杠杆误差被 $r^{-4}$ 雅可比因子折入单一枚 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$ 喉道吸收格，紫外与红外呈精确倒数等距：
+   借助希尔伯特 90 无根号折叠 $\Phi(\mathbf{u})$（[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)）与免除零中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$（[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)），可在完整折叠代表元上得到远场 $r^{-4}$ 阻尼与精确倒数等距。按选定的 $\frac18$ 量化器，$r\ge15$ 时标量进入最高壳 $b_w=7$，$r\ge16$ 时各方向均归入 `(7,0,0,0)`。
 
    $$
    \begin{aligned}
@@ -196,7 +196,7 @@ $$
 ::: {.example #ex-ch39-monadic-klein64-all-organs-rational-audit title="定量核验：典范单子实例横跨全部七大器官的精确有理算术与 u64 逐位审计全账本"}
 取典范单子实例 $\mathfrak{I}_{64} = \bigl(\frac{1}{2},\; \frac{1}{8},\; \frac{1}{3},\; \frac{1}{2},\; \frac{1}{8},\; 1,\; (1,0,1),\; (0,1,1),\; \mathtt{0x025BB7F000000000}\bigr)$，在零浮点近似下逐器官复核全部不变量（`手工推导` / `NUM`）：
 
-1. **器官 0 与器官 1（远场 $\frac{1}{8}$ 喉道吸收、紫外—红外反演等距与 $d = 3$ 零泄漏核验）**：远场轴向对 $(16, 1000)$ 与横向杠杆对 $((16,0), (16,8))$ 的折叠弦距均严格跌入单一 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$ 喉道格，宏微倒数对 $(8, 4) \leftrightarrow (\frac{1}{8}, \frac{1}{4})$ 精确等距，且 $d = 3$ 唯一锁定 `64 == 64` 与 $M_6 = 30{,}030$：
+1. **器官 0 与器官 1（远场 $\frac{1}{8}$ 喉道吸收、紫外—红外反演等距与 $d = 3$ 零泄漏核验）**：轴向点对 $(16,1000)$ 与横向点对 $((16,0),(16,8))$ 的各点半径均至少为 $16$，故选定的量化器把这四个点归入 `(7,0,0,0)`。弦距平方在完整折叠代表元上计算。宏微倒数对 $(8, 4) \leftrightarrow (\frac{1}{8}, \frac{1}{4})$ 精确等距，且 $d = 3$ 唯一锁定 `64 == 64` 与 $M_6 = 30{,}030$：
 
    $$
    d_{\mathbb{F}}^2(16, 1000) \;=\; \frac{968{,}256}{257 \times 1{,}000{,}001} \;=\; \mathbf{\frac{968{,}256}{257{,}000{,}257}} \;<\; \frac{1}{8}, \qquad d_{\mathbb{F}}^2\bigl((16,0),(16,8)\bigr) \;=\; \mathbf{\frac{64}{82{,}497}} \;<\; \frac{1}{8}, \qquad d_{\mathbb{F}}^2(8, 4) \;=\; d_{\mathbb{F}}^2\!\left(\frac{1}{8}, \frac{1}{4}\right) \;=\; \mathbf{\frac{16}{1105}}.

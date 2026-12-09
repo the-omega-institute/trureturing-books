@@ -210,7 +210,7 @@ $$
 
 Along this Base-64 shaft, all seven gears drive one closed Ouroboros transmission:
 
-- **Ring 1 $\to$ Ring 2**: Three orthogonal cuts fix the octant share $\frac{1}{8} = 2^{-3}$, corresponding in the model with its selected depth three to the three-step dyadic halting floor $L_{\max} = 3$ of nilpotent jet calculus $\eta^3 \equiv 0$;
+- **Ring 1 $\to$ Ring 2.** Three orthogonal cuts give the octant share $1/8=2^{-3}$. At the model's chosen depth $L_{\max}=3$, the dyadic step is also $2^{-3}$ and the quadtree has $4^3=64$ cells.
 - **Ring 2 $\to$ Ring 3**: Halting at $L_{\max} = 3$ locks $45$ primitive vertices onto the gap-free six-prime prefix $\{2\dots 13\}$, while the `1/2` Riemann circle and $p = 5$ Hecke margin $\frac{496}{25} > 0$ bar inward saddle dimples;
 - **Ring 3 $\to$ Ring 4**: The $4^3 = 64$ convex patches compile one-to-one into $8_L \times 8_R = 64$ bilateral rotor $\Omega$-FRACTRAN divisibility gates halting idempotently at $N_{16} = 22$;
 - **Ring 4 $\to$ Ring 5**: Column-swapped throat flipping $\mathbf{U}_{\mathrm{Klein}}$ enforces Yin–Yang Möbius sheet reversal, driving trace-$8$ ($8^2 = 64$) chiral `Spectre` and 3D `Chair44` aperiodic growth;

@@ -48,7 +48,7 @@ Condensing all four tiers of $\mathfrak{U}_{64}$ into a single boundaryless orga
 | **$90^\circ$-kinked flat causal diamond $\diamondsuit$** | Equatorial crease $\Delta w' = -2$ & tangent-ear bloat | Smooth outward-convex dual-arc spacetime spindle $\mathcal{B}_\Omega$ |
 | **Infinitely nested Russian-doll spheres** | Infinite shrinking regress or extrinsic embedding | Projective throat inversion `[1:k] <-> [k:1]` (`Output(L=3) ≡ Input(L'=0)`) |
 
-   Through radical-free Hilbert-90 stereographic folding $\Phi(\mathbf{u})$ ([§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)) and the division-free foveal spinor connection $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ ([§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)), far-field lever error damps via $r^{-4}$ Jacobian denominators into a single $\varepsilon_{\mathrm{self}} = \frac{1}{8}$ throat bin while UV and IR obey exact reciprocal isometry:
+   Through radical-free Hilbert-90 stereographic folding $\Phi(\mathbf{u})$ ([§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md)) and the division-free foveal spinor connection $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ ([§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)), the $r^{-4}$ far-field damping and exact reciprocal isometry concern the folded representatives. With the selected $\frac18$ quantizer, the scalar coordinate lies in shell $b_w=7$ for $r\ge15$, and all directions enter `(7,0,0,0)` for $r\ge16$.
 
    $$
    \begin{aligned}
@@ -196,7 +196,7 @@ $$
 ::: {.example #ex-ch39-monadic-klein64-all-organs-rational-audit title="Quantitative Audit: Exact Rational and u64 Bitwise Verification of the Canonical Monad Across All Seven Organs"}
 Evaluating the canonical monad instance $\mathfrak{I}_{64} = \bigl(\frac{1}{2},\; \frac{1}{8},\; \frac{1}{3},\; \frac{1}{2},\; \frac{1}{8},\; 1,\; (1,0,1),\; (0,1,1),\; \mathtt{0x025BB7F000000000}\bigr)$ with zero floating-point approximation verifies every organ invariant (`manual derivation` / `NUM`):
 
-1. **Organs 0 and 1 (Far-field $\frac{1}{8}$ throat absorption, UV–IR reciprocal isometry, and $d = 3$ zero leakage)**: Both axial pair $(16, 1000)$ and transverse lever pair $((16,0), (16,8))$ fold inside the single $\varepsilon_{\mathrm{self}} = \frac{1}{8}$ throat bin, reciprocal scales $(8, 4) \leftrightarrow (\frac{1}{8}, \frac{1}{4})$ match isometrically, and $d = 3$ uniquely locks `64 == 64` and $M_6 = 30{,}030$:
+1. **Organs 0 and 1 (Far-field $\frac{1}{8}$ throat absorption, UV–IR reciprocal isometry, and $d = 3$ zero leakage)**: Each point in the axial pair $(16, 1000)$ and transverse pair $((16,0),(16,8))$ has radius at least $16$, so the selected quantizer assigns all four to `(7,0,0,0)`. Their squared chord distances are measured on the full folded representatives. Reciprocal scales $(8, 4) \leftrightarrow (\frac{1}{8}, \frac{1}{4})$ match isometrically, and $d = 3$ uniquely locks `64 == 64` and $M_6 = 30{,}030$:
 
    $$
    d_{\mathbb{F}}^2(16, 1000) \;=\; \frac{968{,}256}{257 \times 1{,}000{,}001} \;=\; \mathbf{\frac{968{,}256}{257{,}000{,}257}} \;<\; \frac{1}{8}, \qquad d_{\mathbb{F}}^2\bigl((16,0),(16,8)\bigr) \;=\; \mathbf{\frac{64}{82{,}497}} \;<\; \frac{1}{8}, \qquad d_{\mathbb{F}}^2(8, 4) \;=\; d_{\mathbb{F}}^2\!\left(\frac{1}{8}, \frac{1}{4}\right) \;=\; \mathbf{\frac{16}{1105}}.
