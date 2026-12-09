@@ -81,11 +81,11 @@ In particular, along paths with $\delta<0$ and $0<r=o(|\delta|)$, we have $d=r$,
 ## Exact inner readings
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="The depth transition for exact inner readings" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
-Set $\beta=0$, with $\alpha>0$ and $\gamma>0$. For every $0<t\le1$, the original weighted cost has a unique minimizer over $0<x<y\le1$. Its actual outer depth is $ty=\min(t,v_*)$, and $v_*=1$ holds exactly when $\alpha\le\gamma$.
+Set $\beta=0$, with $\alpha>0$ and $\gamma>0$. For every $0<t\le1$, the original weighted cost has a unique minimizer over $0<x<y\le1$. Its actual outer depth is $ty=\min(t,v_*)$, with $1/2\le v_*\le1$ and $v_*=1$ exactly when $\alpha\le\gamma$.
 :::
 
 ::: proof
-In the transformed coordinates above, the normalized cost is bounded below by $3\alpha/(4a)$ and by $3\gamma/[4(b-a)]$. The anchor term keeps each sublevel set away from zero inner depth, and the outer term keeps it away from collision. A sublevel through any feasible point lies in a compact subset of the legal triangle, so the minimum is attained. The denominator of the outer term contains $b$ and $b-a$. Together they determine $(a,b)$, so their negative logarithms supply strict convexity along every nonconstant segment. The same nested triangles then give the exact depth cap. The scale-one endpoint comparison uses strict decrease of the anchor contribution when $\gamma\ge\alpha$, and an improvement into the interior when $\gamma<\alpha$.
+In the transformed coordinates above, the normalized cost is bounded below by $3\alpha/(4a)$ and by $3\gamma/[4(b-a)]$. The anchor term keeps each sublevel set away from zero inner depth, and the outer term keeps it away from collision. A sublevel through any feasible point lies in a compact subset of the legal triangle, so the minimum is attained. The denominator of the outer term contains $b$ and $b-a$. Together they determine $(a,b)$, so their negative logarithms supply strict convexity along every nonconstant segment. The same nested triangles then give the exact depth cap. The radial comparison at scale $1/2$ puts the optimum at the outer cap there, so $v_*\ge1/2$. The scale-one endpoint comparison uses strict decrease of the anchor contribution when $\gamma\ge\alpha$, and an improvement into the interior when $\gamma<\alpha$.
 :::
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="Nonattainment with only anchor uncertainty" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum"}

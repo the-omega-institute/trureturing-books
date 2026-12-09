@@ -81,11 +81,11 @@ $$
 ## 精确内读数
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="精确内读数下的外深度转折" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
-设 $\beta=0$、$\alpha>0$ 且 $\gamma>0$。对于每个 $0<t\le1$，原加权代价在 $0<x<y\le1$ 上有唯一最优点。其实际外深度为 $ty=\min(t,v_*)$，且 $v_*=1$ 当且仅当 $\alpha\le\gamma$。
+设 $\beta=0$、$\alpha>0$ 且 $\gamma>0$。对于每个 $0<t\le1$，原加权代价在 $0<x<y\le1$ 上有唯一最优点。其实际外深度为 $ty=\min(t,v_*)$，其中 $1/2\le v_*\le1$，且 $v_*=1$ 当且仅当 $\alpha\le\gamma$。
 :::
 
 ::: proof
-沿用上面的变换坐标，归一化代价分别以 $3\alpha/(4a)$ 和 $3\gamma/[4(b-a)]$ 为下界。锚点项使次水平集远离零内深度，外读数项使它远离节点碰撞。经过任意合法点的次水平集都包含于合法三角形内的一个紧集，因而最小值能够取到。外读数项的分母含 $b$ 和 $b-a$，两者共同确定 $(a,b)$。它们的负对数之和沿任意非退化线段严格凸。由同样的嵌套三角形论证得到精确的外深度上限。尺度一的端点比较在 $\gamma\ge\alpha$ 时利用锚点项严格下降，在 $\gamma<\alpha$ 时利用向内移动带来的改进。
+沿用上面的变换坐标，归一化代价分别以 $3\alpha/(4a)$ 和 $3\gamma/[4(b-a)]$ 为下界。锚点项使次水平集远离零内深度，外读数项使它远离节点碰撞。经过任意合法点的次水平集都包含于合法三角形内的一个紧集，因而最小值能够取到。外读数项的分母含 $b$ 和 $b-a$，两者共同确定 $(a,b)$。它们的负对数之和沿任意非退化线段严格凸。由同样的嵌套三角形论证得到精确的外深度上限。尺度 $1/2$ 的径向比较使最优点取到该尺度的外端点，因而 $v_*\ge1/2$。尺度一的端点比较在 $\gamma\ge\alpha$ 时利用锚点项严格下降，在 $\gamma<\alpha$ 时利用向内移动带来的改进。
 :::
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="仅锚点有公差时下确界不取到" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum"}
