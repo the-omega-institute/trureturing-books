@@ -1,6 +1,6 @@
 # Finite jets and the boundary of global simplicity {#sec-appm-finite-jets-and-simplicity}
 
-[Nyman multiplicity sampling](appendix-m-nyman-multiplicity-sampling.md) recovers weights from sufficiently many exact readings when a multiplicity bound is given. Without a complete finite spectral bound, even preserving an arbitrarily prescribed finite bank of samples, derivatives and positive matrices permits a multiple zero far away. The following is a complete manual derivation, not separately checked in Lean. It identifies an information boundary in an analytic comparison class; the actual arithmetic function carries additional structure.
+[Nyman multiplicity sampling](appendix-m-nyman-multiplicity-sampling.md) recovers weights from sufficiently many exact readings when a multiplicity bound is given. Without a complete finite spectral bound, even preserving an arbitrarily prescribed finite bank of samples, derivatives and positive matrices permits a multiple zero far away. Infinite exact sampling and all-height readings with error will also give different boundaries for simplicity. The following is a complete manual derivation, not separately checked in Lean. It identifies an information boundary in an analytic comparison class; the actual arithmetic function carries additional structure.
 
 ## What is preserved and what changes {#sec-appm-finite-jets-statement}
 
@@ -246,7 +246,109 @@ d_{G_T}(y)-d_G(y)=\frac{2M}{T^2+y^2},\qquad
 \sup_{y>0}|d_{G_T}(y)-d_G(y)|=\frac{2M}{T^2}.
 $$
 
-The supremum is approached as $y\downarrow0$. Given any fixed absolute tolerance $\varepsilon>0$, choose $2M/T^2<\varepsilon$. The same all-height report $r(y)=d_G(y)$ is then compatible with both the simple $G$ and nonsimple $G_T$ under the error model $|r(y)-d(y)|\le\varepsilon$. A method sound for the whole comparison class therefore cannot certify global simplicity from this report and tolerance alone, even when the report covers every positive height. The two exact profiles differ at every height, so there is no conflict with exact uniqueness. Relative, weighted or height-dependent tolerances specify different inputs; this counterexample does not exclude them collectively.
+The supremum is approached as $y\downarrow0$. Given any fixed absolute tolerance $\varepsilon>0$, choose $2M/T^2<\varepsilon$. The same all-height report $r(y)=d_G(y)$ is then compatible with both the simple $G$ and nonsimple $G_T$ under the error model $|r(y)-d(y)|\le\varepsilon$. A method sound for the whole comparison class therefore cannot certify global simplicity from this report and tolerance alone, even when the report covers every positive height. The two exact profiles differ at every height, so there is no conflict with exact uniqueness. This insertion alone does not exclude tolerances decaying with height; the equal-count replacement below addresses fixed polynomial decay.
+
+## Polynomially decaying errors at one fixed reference function {#sec-appm-infinite-pick-weighted-noise}
+
+Remote insertion leaves a $y^{-2}$ tail, so the preceding example's $(1+y^2)$-weighted error has supremum at least $2M$. To control every fixed polynomial weight, use an equal-count replacement: replace simple zeros by equally many repeated zeros while preserving increasingly many finite block moments. The following is again a **manual derivation, without additional Lean verification**. We construct one fixed normalized simple paired product $F$ and nonsimple products $F_n$ in the same class such that, for every fixed real $q\ge0$,
+
+$$
+\sup_{y>0}(1+y^2)^q|d_{F_n}(y)-d_F(y)|\longrightarrow0.
+$$
+
+Also $F_n\to F$ locally uniformly, and the zeros and multiplicities in every fixed compact disk eventually agree exactly. This is not a claim about every preassigned simple function, nor an additional claim of exact preservation of arbitrary finite point or derivative samples.
+
+**A finite block with the same count.** Reuse the classical first-kind Chebyshev polynomial $T_N(\cos\theta)=\cos(N\theta)$. For $N\ge2$ and $A>h>0$, put
+
+$$
+K=2^{1-N}h^N,\qquad
+P(x)=K T_N((x-A)/h),\qquad Q(x)=P(x)+K.
+$$
+
+Both are monic of degree $N$. Their roots, listed with multiplicity, are
+
+$$
+\begin{aligned}
+a_j&=A+h\cos\frac{(2j+1)\pi}{2N},\\
+b_j&=A+h\cos\frac{(2j+1)\pi}{N},\qquad 0\le j<N.
+\end{aligned}
+$$
+
+The $a_j$ are distinct. For even $N$, $Q$ has $N/2$ distinct double roots; for odd $N$, it has $(N-1)/2$ distinct double roots and the simple endpoint $A-h$. Second-order vanishing at the interior cosine extrema and the nonzero endpoint value of $T_N'$ give these multiplicities, which exhaust the degree. Every root lies in the positive interval $[A-h,A+h]$. Since $P,Q$ have identical coefficients except at the constant term, Newton's identities give
+
+$$
+\sum_{j=0}^{N-1}b_j^k=\sum_{j=0}^{N-1}a_j^k\quad(0\le k<N),
+\qquad
+\sum_{j=0}^{N-1}(b_j^N-a_j^N)=-NK.
+$$
+
+These are **squared-ordinate moments of a finite block**, not convergent power moments of the entire infinite spectrum; $k=0$ is equality of total count. Preserving the $N$th power moment as well would determine every coefficient by Newton's identities, excluding distinct monic polynomials.
+
+**The all-height bound and its critical weight.** Set $s=y^2$ and $b=A-h$. The diagonal difference between the normalized paired blocks $p(z)=P(z^2)/P(0)$ and $q_*(z)=Q(z^2)/Q(0)$ is exactly
+
+$$
+\Delta(y)=d_{q_*}(y)-d_p(y)
+=\frac{2KP'(-s)}{P(-s)Q(-s)}.
+$$
+
+Normalization constants cancel from logarithmic derivatives. Since every root is at least $b$,
+
+$$
+\left|\frac{P'(-s)}{P(-s)}\right|\le\frac{N}{s+b},\qquad
+|Q(-s)|\ge(s+b)^N,\qquad
+|\Delta(y)|\le\frac{2NK}{(y^2+b)^{N+1}}.
+$$
+
+For $b\ge1$ and $0\le q\le N+1$, use $(1+s)^q\le(b+s)^q$ to obtain
+
+$$
+\sup_{y>0}(1+y^2)^q|\Delta(y)|\le2NK b^{q-N-1}.
+$$
+
+Expanding the finite resolvents at infinity, the first unequal moment also gives
+
+$$
+\lim_{y\to\infty}y^{2N+2}\Delta(y)=(-1)^{N+1}2NK\ne0.
+$$
+
+Thus at $q=N+1$ the weighted supremum is **exactly** $2NK$: translating a fixed block cannot reduce it. For $q>N+1$ the supremum is infinite. The smallest example, $P(x)=(x-A)^2-r^2$ and $Q(x)=(x-A)^2$, with $A>r>0$, gives
+
+$$
+\Delta(y)=-\frac{4r^2}{(A+y^2)((A+y^2)^2-r^2)},
+$$
+
+with critical weight $q=3$ and limiting absolute coefficient $4r^2$.
+
+**Fix the reference first, then change one block.** Start with any normalized simple product $H$ in this comparison class. Its positive squared ordinates form a locally finite set, since otherwise inverse-square summability would fail. Set $N_n=n+2$, choose rational
+
+$$
+(e^{2^n}+1)^2<A_n<(e^{2^n}+2)^2,\qquad n\ge1,
+$$
+
+outside that set, and choose rational $0<h_n\le1$ so that the closed interval $I_n=[A_n-h_n,A_n+h_n]$ avoids the old support. The intervals are mutually disjoint by their separated heights. Local finiteness suffices; no uniform lower bound on old spectral gaps is needed. Define $P_n,Q_n,p_n,q_{*,n}$ with these parameters and define once
+
+$$
+\begin{aligned}
+F(z)&=H(z)\prod_{j\ge1}p_j(z),\\
+F_n(z)&=H(z)q_{*,n}(z)\prod_{j\ge1,\ j\ne n}p_j(z).
+\end{aligned}
+$$
+
+The added inverse-square sum is at most $\sum_nN_n/(A_n-h_n)<\infty$, so this directly defines entire functions and their complete divisors, without assuming a quotient is holomorphic. All zeros of $F$ are simple; $F_n$ has precisely the stated double roots in block $n$. Outside the replaced block, every zero and multiplicity is unchanged. The changed block tends to infinity, so compact divisors eventually agree. On each fixed disk $p_n,q_{*,n}\to1$, because the sum of their factor errors is at most a constant times $N_n/(A_n-h_n)\to0$. For large $n$, $p_n$ has no zeros there, so $F_n=Fq_{*,n}/p_n\to F$ uniformly on that disk.
+
+Every common logarithmic-derivative term cancels: $d_{F_n}-d_F$ is exactly block $n$'s $\Delta$. Fix $q\ge0$. Eventually $N_n\ge q$ and $b_n=A_n-h_n\ge1$. Since $h_n\le1$ and $2N_nK_n\le2$, the bound is at most $2/b_n\to0$. The same $n$ controls any prescribed finite collection of weights. **For each fixed $q$, the bound holds eventually**; an individual difference still has infinite weighted norm when $q>N_n+1$.
+
+The removed and inserted blocks each contain $N_n$ positive zeros counted with multiplicity. Their counting functions agree exactly below and above the changed band and differ by at most $N_n$ inside it. Their first $N_n-1$ squared-ordinate power moments also agree exactly. The total added count is $O((1+\log\log T)^2)$. For every $\epsilon>0$, the negative $\epsilon$th powers of the added ordinates are summable. The inequality $\log(1+x^2)\le C_\epsilon x^\epsilon$, for $0<\epsilon\le2$, shows that the added product has order zero. A paired product attains its maximum modulus on radius $r$ at $ir$, so multiplication adds logarithmic maximum moduli and preserves any finite positive order of $H$.
+
+In particular, take [the explicit simple function $F_*$ in the next section](#sec-appm-finite-jets-arithmetic-boundary) for $H$. Every function then has order one and the same RH-shaped counting main term with $O(\log T)$ error. Infinitely many distinct real supports and positive multiplicities also ensure all the strict finite Pick matrices and shifted Hermite–Biehler inequalities proved above. Double zeros remain possible.
+
+For fixed $q\ge0$ and any $\varepsilon>0$, sufficiently large $n$ makes the same exact reference report $r(y)=d_F(y)$ compatible with both simple $F$ and nonsimple $F_n$ under the error contract
+
+$$
+|r(y)-d(y)|\le\varepsilon(1+y^2)^{-q}\qquad(y>0).
+$$
+
+Even across the entire continuum of heights, this positive-tolerance contract therefore cannot certify global simplicity throughout the comparison class. Exact reports still distinguish the two divisors. Relative errors, faster-than-polynomial decay and additional arithmetic identities are outside this conclusion.
 
 ## Explicit comparison classes and the arithmetic boundary {#sec-appm-finite-jets-arithmetic-boundary}
 
