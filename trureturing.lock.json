@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "58a7718e8911e556c416d9dd62b3e3ad0050d880",
-  "pinned_at": "2026-12-09T20:19:07Z",
+  "commit": "80c389af74151f09fba7795f2755eaef7d88ff2e",
+  "pinned_at": "2026-12-09T20:17:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -38768,6 +38768,19 @@
       "statement_id": "sha256:b64cbfc7f241d6eca52067fa57f532696ef90458007cfb3acfeffe3c8a0d991a",
       "line": 74,
       "signature": "theorem qubit_subentropy_near_pure (A : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.PosSemidef) (htr : A.trace = 1) : let δ"
+    },
+    "D5/S3/Quantum/TensorNetworks/BridgeGraph/FiveSquareNonspanning.nonspanning_iff": {
+      "module": "D5/S3/Quantum/TensorNetworks/BridgeGraph/FiveSquareNonspanning",
+      "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.FiveSquareNonspanning.nonspanning_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:f7fc8736ce3f99492e1481c4d6b2273bc1dcffac442b3419f6571f489d1e9889",
+      "line": 375,
+      "signature": "theorem nonspanning_iff (ha : 0 < Fintype.card X) (hab : Fintype.card X < Fintype.card Y) (n : ℕ) (budget : n ≤ 5) : (∃ (I : T → Finset X) (J : T → Finset Y), (∀ t, (I t).card = (J t).card ∧ (I t).card < Fintype.card X) ∧ (∀ x y, ∃! t, x ∈ I t ∧ y ∈ J t) ∧ Fintype.card (Active J) = n) ↔ n = 5 ∧ 5 ≤ Fintype.card T ∧ ∃ d : ℕ, 0 < d ∧ ((Fintype.card X = 5 * d ∧ Fintype.card Y = 6 * d) ∨ (Fintype.card X = 6 * d ∧ Fintype.card Y = 7 * d))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourCliffordRankThree.clifford_kernel_four_bound": {
       "module": "D5/S3/Quantum/TensorNetworks/BridgeGraph/NativeFourCliffordRankThree",
