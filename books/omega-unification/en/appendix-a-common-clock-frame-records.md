@@ -730,3 +730,66 @@ Consequently some $\alpha\in[\alpha_0,A]$ has common lower-source pairing at lea
 Thus the detected Hellinger distance squared at the selected scale and heat width $h$ is at least $c\beta_{\rm add}^2 h^{-1}(A/h)^{2\nu}$. Hellinger contraction gives the same lower bound at every smaller width $h'\ge K\alpha$, while the order contrast is at most $C\beta_{\rm ord}^2/h'$. Since $\alpha\asymp A$, the sample ratio throughout this range is at least $c\theta^{-2}(\alpha/h)^{2\nu+1}$. Choose $\delta<1/(2\nu+2)$ to make this dominate $\theta^{-1-\delta}\log(e/\theta)$. Shorter widths use the form comparison. At all widths greater than $h$, the distant-cusp bound gives ratio at least $c\theta^{-2}h\log(e/h)$, which supplies the same lower order.
 
 If reflection covariance holds only in a fixed belt, average the tensor with its reflected tensor outside the belt by taking the global reflected average. The two operators agree on the belt, preserve antipodal covariance, and are uniformly elliptic. The cosine-wave localization of the heat operator gives an $L^2$ to local $H^1$ difference $O(e^{-c/h^2})$ on a smaller belt. Pairing this with the thin finite contrast costs $O(\beta\sqrt\alpha\, e^{-c/h^2})$ by integrating a first rotation derivative. Thus the pulse estimate transfers to the original detector. The regular and cusp estimates concern the original detector directly. This completes the fixed-window lower bound in both cases.
+
+## Reflected-window lower bounds under averaged asymmetry decay {#ou-clock-frame-averaged-reflection-defect}
+
+Use both calibrated cutoffs of the conditional retained-zero model, with the fixed physical tilt family $\varepsilon=\theta^3$. Let $D$ be a symmetric, antipodally covariant, bounded measurable uniformly elliptic detector tensor. Write $\mathcal R$ for reflection across the limiting output equator $E$. Suppose there are $C,\gamma>0$ such that, for every $p\in E$ and small $r$,
+$$
+ \frac{1}{r^2}\int_{B(p,r)}|D-\mathcal R_*D|\,d\mu\le C r^\gamma .
+$$
+Here tensor norms and spherical balls refer to the round metric. Then there are fixed $L_0>1$ and $\delta>0$ such that each sufficiently small window $[A/L_0,A]$ contains a common scale $\alpha$ where both cutoffs have sample ratio at least $c\theta^{-1-\delta}\log(e/\theta)$ throughout the small heat-width range. The form of the assumption permits a bounded reflection defect on sets whose area fractions decrease at a power rate.
+
+**Resolvent comparison with local coefficient means.** For a tensor $T$ write $B_T$ for its nonnegative self-adjoint divergence-form generator. In what follows $h$ denotes heat width, and the physical heat time is $h^2$. For two uniformly elliptic tensors $T,S$ the resolvent difference factors through the gradient and divergence of a vector field:
+$$
+ (z+B_T)^{-1}-(z+B_S)^{-1}
+    =(z+B_T)^{-1}(B_S-B_T)(z+B_S)^{-1}.
+$$
+Choose fixed contour rays with arguments $\pm\vartheta$ for $\pi/2<\vartheta<\pi$. The spectral theorem and the form estimate give
+$$
+ \|\nabla(z+B_T)^{-1}\operatorname{div}\|_{2\to2}\le C,\qquad
+ \|\nabla(z+B_S)^{-1}\|_{2\to2}\le C|z|^{-1/2}.
+$$
+These inequalities follow from the bounds for $\mu/|z+\mu|$ and $\sqrt\mu/|z+\mu|$, respectively, after factoring the gradients through the square roots of the generators.
+
+A local refinement uses an exponent $p_1>2$ from the elliptic higher-integrability estimate, and $q_1<\infty$ with $1/2=1/p_1+1/q_1$. Put $\ell=\min\{\ell_0,|z|^{-1/2}\}$ for a fixed small coordinate radius $\ell_0$. If $v=(z+B_S)^{-1}f$, the scaled interior estimate on a ball of radius $\ell$ is
+$$
+ \|\nabla v\|_{L^{p_1}(B_\ell)}
+ \le C\big[
+      \ell^{2/p_1-1}\|\nabla v\|_{L^2(B_{2\ell})}
+      +\ell^{2/p_1}\|f-zv\|_{L^2(B_{2\ell})}\big].
+$$
+This is the local Meyers estimate on the rescaled unit ball. The $L^2$ scalar source is admissible there as an element of $W^{-1,p_1}$ by the two-dimensional Sobolev inequality, after choosing $p_1$ sufficiently close to two. The estimate also holds in finitely many smooth round charts with uniform constants. This uses the interior gradient estimate of Meyers, *An Lᵖ-estimate for the gradient of solutions of second order elliptic divergence equations*.
+
+Using Hölder's inequality and a bounded-overlap cover, the local estimate implies
+$$
+ \|(T-S)\nabla v\|_2
+ \le C |z|^{-1/2}\|f\|_2
+       \sup_x\left(\frac{1}{\ell^2}
+                  \int_{B(x,2\ell)}|T-S|^{q_1}\,d\mu\right)^{1/q_1}.
+$$
+Indeed the powers of $\ell$ from the mean coefficient norm and the gradient estimate leave $\|\nabla v\|_2+\ell\|f-zv\|_2$, which is $O(|z|^{-1/2}\|f\|_2)$ by the resolvent spectral bounds. Insert this estimate into the resolvent difference and use the first gradient-divergence bound.
+
+**A hybrid tensor and finite propagation.** Let $S=(D+\mathcal R_*D)/2$. It is uniformly elliptic, antipodally covariant and exactly reflection symmetric. Choose $\rho<1$ close to one and a small $\eta>0$ so that $\rho(2+\gamma)>2(1+\eta)$. Set $r_h=h^\rho$. The hybrid $D_h$ equals $D$ in $|u|\le r_h$, equals $S$ in $|u|\ge2r_h$, and interpolates with an even smooth height cutoff. This preserves the common ellipticity constants. Its defect from $S$ is bounded, supported in the $2r_h$ belt, and controlled there by the original reflection defect.
+
+For any ball with radius $\ell$ between $h^{1+\eta}$ and $r_h$, its defect integral is at most $C r_h^{2+\gamma}$, by moving the center to a nearby equatorial point when the ball intersects the belt. For $\ell\ge r_h$, cover its belt intersection by $O(1+\ell/r_h)$ balls of radius comparable to $r_h$ centered on the equator. This yields a normalized defect mean bounded by $C r_h^\gamma$. Thus throughout $\ell\ge h^{1+\eta}$ the normalized $L^1$ defect mean is $O(h^\kappa)$ for some fixed $\kappa>0$. Boundedness of the tensors gives a normalized $L^{q_1}$ mean norm $O(h^{\kappa/q_1})$.
+
+Integrate the resolvent estimate on the heat contour. For $|z|\le h^{-2-2\eta}$ use the local defect means with $\ell\ge h^{1+\eta}$. For the remaining tail use the uniform boundedness of the defect and $e^{-c h^2|z|}$. There is a fixed $\sigma>0$ such that
+$$
+ \|\nabla(e^{-h^2B_{D_h}}-e^{-h^2B_S})\|_{2\to2}
+           \le C h^{-1+\sigma}.
+$$
+The contour may be closed by a small circle at zero. The constant mode cancels in the difference, and the estimated gradient resolvent is integrable there.
+
+The original and hybrid tensors agree throughout $|u|\le r_h$. For early wave times of order at most a sufficiently small multiple of $r_h$, their cosine evolutions agree on $|u|\le r_h/2$ by finite propagation. In the Gaussian wave representation of heat, the remaining time tail has $L^2$ to $H^1$ norm $O(e^{-c r_h^2/h^2})$ after absorbing polynomial factors. One integration by parts in the time variable controls the multiplier times the square root of the generator. Thus the two heat operators differ on the smaller belt by this amount in local $H^1$.
+
+**Transfer of the two-cutoff window.** For every sufficiently small $A$, the reflected-window argument for $B_S$ supplies a single $\alpha\in[A/L_0,A]$ and the width $h=A^{1-\delta}$ at which a unit-scale $L^2$ test has full contrast pairing at least $c\beta_i h^{-1/2}(A/h)^\nu$ for each cutoff. Here $\nu$ is fixed, $\beta_i$ is the added-pair angle at that comparison, and $\delta$ can be chosen sufficiently small. The lower bound comes from the thin pulse, with the regular test pairing $O(\beta_i h^{1/2})$.
+
+The actual finite pulse contrast is an integral of one rotation derivative and is supported in $|u|\le C\alpha$. Its action on a test is bounded by $C\beta_i\sqrt\alpha$ times the $L^2$ gradient norm in that belt. The two heat comparisons therefore cost at most $C\beta_i\sqrt\alpha\,h^{-1+\sigma}$ in the pulse pairing. Relative to the reflected lower bound this is at most $C h^\sigma(A/h)^{1/2-\nu}$, which tends to zero after decreasing $\delta$. The regular test pairing for the original tensor still has order $O(\beta_i h^{1/2})$, by positivity, the global Gaussian upper bound, the test's $L^1$ norm, and the regular input slope on the fixed belt.
+
+This transfers the Hellinger lower bound at the same joint scale. At intermediate smaller widths use heat contraction and the order upper bound. At narrow widths use form comparison. At larger widths use the distant cusp. Taking $\delta<1/(2\nu+2)$ if necessary gives the claimed sample-ratio lower bound. The conclusion applies in particular to any pointwise power bound on the reflection defect, and also applies when the pointwise defect stays large on sufficiently sparse parts of the shrinking belt.
+
+### Decay on one equatorial arc
+
+The same conclusion holds when the power bound for equator-centered balls is available on a single open arc of $E$. Antipodal covariance supplies its reflected copy. Choose a nonnegative smooth $\pi$-periodic angular cutoff $\chi$ supported strictly inside that arc and its copy, and use $c\chi$ in the initial reflected test. The same Gaussian first-moment estimate gives $F_h=(c\chi)F_h^++O(h^{1/2}R_h)$. Thus the angular product $cF_h$ has the required positive comparison to $c^2\chi\,h^{-1/2}R_h$ where $c^2\chi\ge Ch$. Where $c^2\chi<Ch$ it is $O(h^{1/2}R_h)$. Over the fixed log window the latter error is $O(h^{1/2})$. It is absorbed by the positive contribution of a fixed sector where $\chi$ and $|c|$ are bounded away from zero, after shrinking $\delta$ so that $h(h/A)^\nu\to0$. The reflected proof then gives the same joint lower bound with this localized initial test.
+
+In the hybrid tensor use a second smooth angular cutoff supported inside the arc and its antipodal copy, equal to one on a fixed buffer around the support of $\chi$. All defect covers now use equatorial centers within the given arc and its copy. The local defect estimate and resolvent comparison carry over. For the wave comparison, a point of the small pulse belt near the initial test support has its short propagation cone in the region of matching coefficients. Pulse points separated from that support by a fixed angular margin have zero short-wave solution for both tensors. The cutoffs can be chosen with overlapping buffers so these two cases cover the whole pulse belt. The short-wave terms thus agree on an open neighborhood of the rotating pulse support, and the same Gaussian tail bound applies to their weak gradients. The remaining transfer uses the localized test with the original detector.
