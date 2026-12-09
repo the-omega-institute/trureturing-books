@@ -862,3 +862,78 @@ $$
  \left(\int_0^\infty |v_n'(u)|^2\,du\right).
 $$
 The first integral tends to half its positive nonoscillatory counterpart. The second divided by $n^2$ tends to $\frac12\int_0^\infty\chi(u)^2/u^2\,du$ by expanding the derivative and using the variable $\log u$ in the oscillatory term. Therefore $W_1\ge c'/n$. The $O(n^{-4})$ data error excludes exponents above $1/4$. For any fixed finite collection of bands, the same perturbations satisfy the bound simultaneously, with the maximum of the finitely many constants, provided the scale interval covers each band.
+
+## Finite-height transfer from reflection angles to joint gaps {#ou-zeta-finite-height-gap-transfer}
+
+Joint gap sampling can target consecutive ordinates at finite height. Fix $0<a<b$ and compact ordinate intervals $I\subset\operatorname{int} I^+$ in $(0,\infty)$ with $[\sqrt a,\sqrt b]$ in the interior of $I$. For a sufficiently narrow fixed positive band $J=[\epsilon,2\epsilon]\subset(0,1/2)$, require both ordinate ranges used by the reflection formula for $x\in[a,b]$ to lie inside $I$. Write $\rho_T(h)=1+\log(h/(2\pi))/\log T$ and $D_T=T\log T/(2\pi)$. Partition $I$ into intervals with lengths comparable to $\ell=T^{-1/2}$. For each cell $A$ use all zeros with left endpoint $h_j=\gamma_j/T$ in $A$, with repetitions. Let $G_{T,h}$ for $h\in A$ be the equal-weight law of the associated consecutive gaps $D_T(h_{j+1}-h_j)$ divided by their sample mean in $A$. The next zero for the final cell can use $I^+$. For all sufficiently large $T$ these laws are well defined, have mean one, and have a uniformly bounded integrated second moment on $I$.
+
+The model $\mu_T^*$ has uniform $x\in[a,b]$ and conditional gap law $G_{T,\sqrt{x}}$. Compare its ideal equilibrium observation $\nu_{\mu_T^*}$ to the original band experiment using $Y_T=2\sqrt{x}\rho_T(\sqrt{x})Z_T$, with $Z_T=D_T$ times the nearest reflected angular distance. For the bounded observation metric
+$$
+ d_*((x,y),(x',y'))=|x-x'|+\min\{1,|\log(1+y)-\log(1+y')|\},
+$$
+the exact finite-height readout has discrepancy at most $C_{a,b,I,J}T^{-1/6}(\log T)^{1/3}+C_{a,b,I}\sqrt\epsilon$. Pauli blocks add $C_{a,b,I}D_T/\sqrt B$. Accordingly the fixed-moment sampling argument gives a recovery upper bound of order $N^{-1/4}+D_T^{1/2}B^{-1/4}+C_{a,b,I,J}T^{-1/12}(\log T)^{1/6}+\epsilon^{1/4}$ for this finite-height gap target. The target is directly defined at each $T$. [Finite-band sampling bound](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-joint-gap-raw-qubit-error)
+
+### Cell normalization
+
+On $I^+$ the empirical zero-occurrence measure $\lambda_T=D_T^{-1}\sum_{\gamma/T\in I^+}\delta_{\gamma/T}$ differs cumulatively from $\rho_T(h)\,dh$ by $O_I(T^{-1})$, including either endpoint convention. This follows by differentiating the Riemann–von Mangoldt main count and using $O(\log T)$ for the counting remainder, including the values just before and after a jump. The same remainder bounds the largest scaled gap in $I$ by $O_I(T^{-1})$ by comparing counts across a sufficiently large constant unscaled interval.
+
+Let $n_A$ be the occurrence count in a cell, and put $\overline\rho_A=|A|^{-1}\int_A\rho_T$. Then $n_A=D_T|A|\overline\rho_A+O_I(\log T)$. The sum of the consecutive scaled gap lengths with left endpoints in $A$ telescopes to $|A|+O_I(T^{-1})$ even when an endpoint is a repeated zero. Thus the sample mean $m_A$ of the normalized gaps equals $\overline\rho_A^{-1}(1+O_I((T\ell)^{-1}))$. In the cell, $m_A^{-1}/\rho_T(h)=1+O_I((T\ell)^{-1}+\ell/\log T)$. The moment bound for the actually listed gaps on $I^+$ controls $\int_I \int s^2\,dG_{T,h}(s)\,dh$ since $|A|/n_A\asymp D_T^{-1}$ and $m_A\asymp1$. That bound holds at finite $T$. [Finite-height moment bound](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-gap-wasserstein-tails)
+
+### Quantitative prefix comparison
+
+Let $P_T(u,t)=(b-a)\Pr(x\le u,Z_T\le t)$ for $u\in[a,b]$. The weighted actual-band normalization is, uniformly in $x$,
+$$
+ C_T(x)=\frac{C_J}{\sqrt x}\rho_T(\sqrt x)+O_{I,J}(T^{-1}).
+$$
+Indeed replace $\lambda_T$ by $\rho_T(g)\,dg$ in the interval integral using its bounded cumulative error and the smooth resolvent weight. The main integral becomes $\int_K \rho_T(\sqrt x v)/(1+v^2)\,dv/\sqrt x$. The term $\log v$ integrates to zero because $K$ and $dv/(1+v^2)$ are invariant under inversion. Both normalizations are bounded below at fixed $J$.
+
+Let $\nu_T=D_T^{-1}\sum_{h_j\in I}\delta_{(h_j,s_j)}$ with $s_j=D_T(h_{j+1}-h_j)$. With $C_{T,\rho}(x)=C_J\rho_T(\sqrt x)/\sqrt x$, repeat the gap-union argument for $a<x\le u$:
+$$
+ P_T(u,t)=\int\mathbf1_{\{a<gh\le u,\ \sqrt{g/h}\in K\}}
+ \frac{g\,\min\{s,t(g+h)\sqrt{gh}/g\}}{C_{T,\rho}(gh)(gh+g^2)}
+ \, d\lambda_T(g)\,d\nu_T(h,s)
+ + O_{a,b,I,J}\big((1+t^2)/D_T+1/T\big).
+$$
+This estimate holds uniformly for $0\le t\le T^{1/6}$. Here is the quantitative justification. In the $y=x/g$ coordinate each near-match root $h_j$ gives a symmetric interval of radius $t(g+h_j)\sqrt{gh_j}/(2gD_T)$ up to endpoint error $O(t^2/D_T^2)$ by the uniform second-derivative and inverse-derivative bounds. Summing the endpoint errors over $O(D_T)$ roots costs $O(t^2/D_T)$. Remove a strip of width $O(t/D_T)$ from every scale or band boundary of the admissible $y$ set. Away from it all nearby candidate roots have the same in-band condition as $y$. In the symmetric intervals the two endpoint functions of $h_j$ are increasing because the radius has Lipschitz constant $O(t/D_T)$. Therefore the covered length in a gap is the gap length clipped at the sum of the two radii. Replacing the second radius by the first costs at most $O((t/D_T)\sum_j(h_{j+1}-h_j))$. Freeze the smooth weight at the left endpoint and drop the bounded number of endpoint-crossing gaps at a combined $O_{I,J}(T^{-1})$ cost. Replacing $C_T$ by $C_{T,\rho}$ costs $O_J(T^{-1})$ in the original probability. These bounds also hold at zero tolerance.
+
+For each $(h,s)$ the integrand as a function of $g$ is supported on a union of a bounded number of intervals. Its supremum and total variation in $g$ are $O_{I,J}(t)$ uniformly in $s$ and $u$, since $\min(s,t(g+h)\sqrt{gh}/g)$ is bounded by $O(t)$ and Lipschitz in $g$ with constant $O(t)$. Replace $d\lambda_T(g)$ by $\rho_T(g)\,dg$ for error $O_J(t/T)$. The resulting test as a function of $(h,s)$ is bounded by $C_{I,J}t$ and is Lipschitz with constants $C_{I,J}t$ in $h$ and $C_{I,J}$ in $s$. For the first assertion on Lipschitz dependence, the endpoints of the eligible $g$ intervals are formed by intersecting the scaled bands $h K^2$ with $[a/h,u/h]$ and $I^+$, so any change of $h$ moves at most $O(|\Delta h|)$ of their length. The integrand itself has the same $O(t)$ Lipschitz bound away from these moving endpoints.
+
+Replace the mass in each cell of $\nu_T$ by $\rho_T(h)\,dh$ on that cell with the uniform choice of its empirical gap label. The cell masses differ by $O_I(T^{-1})$ before matching, totaling $O_I((T\ell)^{-1})$. Moving the $h$ coordinate costs $O_J(t\ell)$. In the matched law also replace the chosen $s_j$ by $s_j/(m_A\rho_T(h))$. Its change is bounded by $C_I s_j[(T\ell)^{-1}+\ell/\log T]$, which integrates to $O_I((T\ell)^{-1}+\ell/\log T)$ by the uniformly bounded first moment. These errors and the geometry remainder bound the cumulative discrepancy by
+$$
+ \delta_T(R)\le C_{a,b,I,J}\big((1+R)T^{-1/2}+(1+R^2)/D_T\big),\qquad 0\le t\le R\le T^{1/6}.
+$$
+
+After changing variables $x=gh$ and $v=\sqrt{g/h}$, the new comparison law has uniform $x$ and conditional $Z$ distribution function
+$$
+ \int_K
+ \frac{\rho_T(\sqrt xv)}{\rho_T(\sqrt x)}
+ f_{T,\sqrt{x}/v}\!\bigl(\rho_T(\sqrt{x}/v)\,t\sqrt x(1+v^{-2})\bigr)
+ \frac{dv}{C_J(1+v^2)}.
+$$
+Here $f_{T,h}(t)=\int\min(s,t)\,dG_{T,h}(s)$. The density $\rho_T(h)\,dh$ cancels its inverse in the clipped gap contribution. The factor $\rho_T(\sqrt{x}v)/\rho_T(\sqrt{x})$ integrates to one by the reciprocal invariance as before. The conditional cell means one therefore give a probability law. Its expected $Z$ is bounded uniformly in $T$ at fixed $J$, by the integrated second moment after the change $x/v^2=h^2$.
+
+### Transport and band error
+
+Compare the exact and comparison laws on $(x,Z)$ using $d_*$ before applying the output map. Their tails beyond $R$ are $O_J(1/R)+O(\delta_T(R))$ by the comparison first moment and the prefix discrepancy. Clipping $Z$ at $R$ costs at most the tail probabilities, since $d_*$ truncates the logarithmic distance at one. The clipped laws still have prefix discrepancy at most $\delta_T(R)/(b-a)$, including at the upper endpoint where the prefix probabilities equal the common height marginal. On $[a,b]\times[0,\log(1+R)]$ partition both coordinates into initial intervals of length at most one, then halve each interval at every level. Choose one representative per rectangle. A normalized $1$-Lipschitz test has bounded absolute value since $d_*$ has bounded diameter. Its initial step approximation pairs with the signed difference at cost $O((1+\log(1+R))\delta_T(R))$ by the rectangle discrepancy. The step approximation increment at level $k$ has sup norm $O(2^{-k})$ within the child cells. Since there are $O((1+\log(1+R))2^{2k})$ child cells, the integral of the increment is $O((1+\log(1+R))\delta_T(R)2^k)$. Sum this geometric series through the mesh width $q$, then bound the approximation remainder by $O(q)$. Optimizing $q$ gives
+$$
+ O_J\left(R^{-1}+\sqrt{\delta_T(R)(1+\log(1+R))}\right).
+$$
+For fixed $J$ choose $R=T^{1/6}(\log T)^{-1/3}$, giving $O_J(T^{-1/6}(\log T)^{1/3})$. The same order holds after sending $Z$ to $2\sqrt{x}\rho_T(\sqrt x)Z$. The scale factor and its reciprocal have bounded derivatives on $[a,b]$, and $\log(1+cZ)$ changes under a change in $c>0$ by at most $|\Delta\log c|$. For fixed $c$, its derivative with respect to $\log(1+Z)$ is uniformly bounded. These facts give a uniform Lipschitz bound in the bounded metric.
+
+To compare the resulting law to $\nu_{\mu_T^*}$, first remove the conditional tilt $\rho_T(\sqrt{x}v)/\rho_T(\sqrt{x})$ from the $v$ mixture. The change in total variation is $O_I(\sqrt\epsilon/\log T)$ since $|\log v|=O(\sqrt\epsilon)$. With this tilt removed, at fixed $v$ the comparison law draws $x$ uniformly and uses the equilibrium reading at $h=\sqrt{x}/v$ divided by $(1+v^{-2})\rho_T(h)/(2\rho_T(\sqrt{x}))$. The log of this factor is $O_I(|v-1|)$ uniformly. Couple $x/v^2$ to a point uniform on $[a,b]$ by the common part of the two densities. The unmatched probability, the first-coordinate displacement on the matched part, and the log-rescaling cost are all $O_{a,b,I}(|v-1|)$. Integrating gives the $O_{a,b,I}(\sqrt\epsilon)$ result. The Pauli measurement error bound follows from the variance of the sample mean and the uniformly bounded arcsine derivative on $|m|\le\sqrt{\sup J}$, as in the sampling estimate for untruncated readings.
+
+### Bandwidth varying with the sample size
+
+Fix a small upper bound $\epsilon_0$ making all ordinate ranges interior to $I$. Uniformly for $0<\epsilon\le\epsilon_0$, the two intervals making up $K$ are within $O(\sqrt\epsilon)$ of one and have total length comparable to $\sqrt\epsilon$. Hence $C_J\asymp\sqrt\epsilon$. The prefix comparison holds with explicit bound
+$$
+ \delta_T(R)\le \frac{C}{\sqrt\epsilon}
+ \left((1+R)T^{-1/2}+\frac{1+R^2}{D_T}\right).
+$$
+In the gap-union argument the derivatives of the angle and the diameter bounds are uniform in $\epsilon$ because the ordinate and scale ranges stay in the same compact sets. Only the inverse normalization contributes $\epsilon^{-1/2}$. The normalization replacement itself changes the true probability by $O((T\sqrt\epsilon)^{-1})$ via $C_T/C_{T,\rho}=1+O((T\sqrt\epsilon)^{-1})$. Each weight and each of its relevant derivatives is $O(\epsilon^{-1/2})$, and the band and scale endpoints remain a fixed finite family of uniformly Lipschitz functions. Thus the same factor bounds the error in replacement of the empirical first-coordinate measure and in moving the second ordinate within its cell. These uses need $T\sqrt\epsilon$ sufficiently large to ensure that the actual normalized experiment is defined on every scale. The comparison tail remains $O(1/R)$ uniformly, since the two rescaling factors are bounded and the $v$ mixture is a probability with bounded tilt. Integrating over $x$ at fixed $v$ uses the same integrated second-moment bound on $I$.
+
+Write $H=\sqrt{T\epsilon}/\log T$. In the range $H$ sufficiently large choose $R=H^{1/3}$ and dyadic mesh width $q$ comparable to $1/R$. Since $R\le T^{1/6}$, the prefix bound applies. Also $\sqrt\epsilon D_T\gg \sqrt{T\epsilon}$, and the terms from $D_T^{-1}$ are smaller than the displayed $R/\sqrt{T\epsilon}$ contribution throughout this range. Consequently the dyadic discrepancy term is $O(R^2\log T/\sqrt{T\epsilon})=O(1/R)$, and the tail and within-cell costs have the same order. The exact-to-comparison discrepancy is therefore
+$$
+ C\left(\frac{\log T}{\sqrt{T\epsilon}}\right)^{1/3}
+ =C\,(\log T)^{1/3}(T\epsilon)^{-1/6}.
+$$
+When $H$ stays bounded the same inequality follows from the fixed diameter whenever the experiment is defined. This gives a deterministic recovery contribution $C(\log T)^{1/6}(T\epsilon)^{-1/12}$ after optimizing the smoothing parameter. For all sufficiently large $N$, choose $\epsilon=c/N$ with fixed $c\in(0,\epsilon_0]$. The sample-order upper bound then follows whenever $N\lesssim T^{1/4}/(\log T)^{1/2}$ and $B\gtrsim D_T^2N$. In that regime the band is nonempty at every scale by the quantitative normalization count and all three observation error terms are $O(N^{-1/2})$ before the final square root.

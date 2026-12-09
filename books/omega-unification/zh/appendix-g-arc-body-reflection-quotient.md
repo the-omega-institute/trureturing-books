@@ -873,3 +873,78 @@ $$
  \left(\int_0^\infty |v_n'(u)|^2\,du\right).
 $$
 第一个积分趋于相应无振荡积分的一半，极限为正。展开 $v_n'$ 并对振荡项以 $\log u$ 为变量，得到第二个积分除以 $n^2$ 后趋于 $\frac12\int_0^\infty\chi(u)^2/u^2\,du>0$。故 $W_1$ 至少为 $c'/n$。与累计差的阶数合起来，这排除了大于 $1/4$ 的 Hölder 指数。同一对扰动适用于任意给定的有限组正带宽，条件是每个带宽都满足上述尺度覆盖，只需在有限组误差界中取最大的常数。
+
+## 有限高度下的反射角与联合间距恢复 {#ou-zeta-finite-height-gap-transfer}
+
+联合间距抽样可以直接以有限高度的相邻零点为目标。取 $0<a<b$ 和 $(0,\infty)$ 内的紧纵坐标区间 $I\subset\operatorname{int}I^+$，使 $[\sqrt a,\sqrt b]$ 位于 $I$ 的内部。取充分窄的正带宽 $J=[\epsilon,2\epsilon]\subset(0,1/2)$，使 $x\in[a,b]$ 时反射公式涉及的两侧纵坐标范围都在 $I$ 内。记 $\rho_T(h)=1+\log(h/(2\pi))/\log T$ 及 $D_T=T\log T/(2\pi)$。把 $I$ 划分为长度与 $\ell=T^{-1/2}$ 同阶的区间。每个小区间 $A$ 取左端零点 $h_j=\gamma_j/T$ 在 $A$ 内的所有相邻间距，按重数计，并把各 $D_T(h_{j+1}-h_j)$ 除以该区间的样本均值，得到等权律 $G_{T,h}$，其中 $h\in A$。最后一个区间的下一个零点可取自 $I^+$。充分大的 $T$ 下这些律都有定义，均值为一，在 $I$ 上的积分二阶矩一致有界。
+
+令 $\mu_T^*$ 的 $x$ 在 $[a,b]$ 上均匀分布，并令条件间距律为 $G_{T,\sqrt{x}}$。将其理想平衡观测律 $\nu_{\mu_T^*}$ 与原始带内实验比较。记 $Z_T$ 为最近反射角距离乘 $D_T$，并取 $Y_T=2\sqrt{x}\rho_T(\sqrt{x})Z_T$。沿用观测距离
+$$
+ d_*((x,y),(x',y'))=|x-x'|+\min\{1,|\log(1+y)-\log(1+y')|\},
+$$
+则精确有限高度读数的 $W_{1,d_*}$ 偏差至多为 $C_{a,b,I,J}T^{-1/6}(\log T)^{1/3}+C_{a,b,I}\sqrt\epsilon$。Pauli 块测量最多增加 $C_{a,b,I}D_T/\sqrt B$。因此在二阶矩有统一上界时，这个有限高度目标的恢复误差上界为 $N^{-1/4}+D_T^{1/2}B^{-1/4}+C_{a,b,I,J}T^{-1/12}(\log T)^{1/6}+\epsilon^{1/4}$ 的常数倍。目标在每个 $T$ 处直接定义。[有限带宽抽样界](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-joint-gap-raw-qubit-error)
+
+### 区间归一化
+
+在 $I^+$ 上，经验零点重数测度 $\lambda_T=D_T^{-1}\sum_{\gamma/T\in I^+}\delta_{\gamma/T}$ 与 $\rho_T(h)\,dh$ 的累计差为 $O_I(T^{-1})$，对端点的两种取法都成立。Riemann–von Mangoldt 公式主项的导数给出 $\rho_T$，而计数的跳跃两侧都满足 $O(\log T)$ 的余项界。同一余项界说明，充分长的固定未缩放区间必含零点，因此 $I$ 中的最大缩放间距为 $O_I(T^{-1})$。
+
+设小区间的重数计数为 $n_A$，令 $\overline\rho_A=|A|^{-1}\int_A\rho_T$。于是 $n_A=D_T|A|\overline\rho_A+O_I(\log T)$。左端点在 $A$ 内的相邻缩放间距之和经望远镜求和为 $|A|+O_I(T^{-1})$，端点为重零点时也成立。故归一化间距的样本均值 $m_A=\overline\rho_A^{-1}(1+O_I((T\ell)^{-1}))$。在区间内有 $m_A^{-1}/\rho_T(h)=1+O_I((T\ell)^{-1}+\ell/\log T)$。由于 $|A|/n_A\asymp D_T^{-1}$ 且 $m_A\asymp1$，$I^+$ 上实际间距的二阶矩估计就控制了 $\int_I \int s^2\,dG_{T,h}(s)\,dh$。该估计直接适用于有限 $T$。[有限高度二阶矩界](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-gap-wasserstein-tails)
+
+### 前缀概率的定量比较
+
+对 $u\in[a,b]$，记 $P_T(u,t)=(b-a)\Pr(x\le u,Z_T\le t)$。实际带权归一化量在所有 $x$ 上满足
+$$
+ C_T(x)=\frac{C_J}{\sqrt x}\rho_T(\sqrt x)+O_{I,J}(T^{-1}).
+$$
+用累计误差界和光滑预解权重，在区间积分中以 $\rho_T(g)\,dg$ 替代 $\lambda_T$。主项变为 $\int_K \rho_T(\sqrt x v)/(1+v^2)\,dv/\sqrt x$。由于 $K$ 及 $dv/(1+v^2)$ 在取倒数下不变，$\log v$ 项的积分为零。对固定 $J$，两个归一化量都有正下界。
+
+令 $\nu_T=D_T^{-1}\sum_{h_j\in I}\delta_{(h_j,s_j)}$，其中 $s_j=D_T(h_{j+1}-h_j)$。写 $C_{T,\rho}(x)=C_J\rho_T(\sqrt x)/\sqrt x$。在 $a<x\le u$ 上使用间距内的区间并集论证，得到
+$$
+ P_T(u,t)=\int\mathbf1_{\{a<gh\le u,\ \sqrt{g/h}\in K\}}
+ \frac{g\,\min\{s,t(g+h)\sqrt{gh}/g\}}{C_{T,\rho}(gh)(gh+g^2)}
+ \, d\lambda_T(g)\,d\nu_T(h,s)
+ + O_{a,b,I,J}\big((1+t^2)/D_T+1/T\big).
+$$
+此界在 $0\le t\le T^{1/6}$ 上一致成立。具体而言，在 $y=x/g$ 坐标中，每个可匹配的根 $h_j$ 对应半径 $t(g+h_j)\sqrt{gh_j}/(2gD_T)$ 的对称区间，端点误差由二阶导数界与逆导数界控制在 $O(t^2/D_T^2)$。对 $O(D_T)$ 个根求和，代价为 $O(t^2/D_T)$。在尺度和带宽的每个边界处去掉宽 $O(t/D_T)$ 的条带，余下各点的附近候选在同一带内。对于对称区间，半径的 Lipschitz 常数为 $O(t/D_T)$，故两个端点函数随 $h_j$ 单调递增。间距内的覆盖长度因此等于间距与两半径之和的较小值。用第一半径代替第二半径的代价至多为 $O((t/D_T)\sum_j(h_{j+1}-h_j))$。把光滑权重固定在左端并舍去跨边界的有界个数间距，总代价为 $O_{I,J}(T^{-1})$。在原概率中以 $C_{T,\rho}$ 替代 $C_T$ 的代价为 $O_J(T^{-1})$。零容差亦适用。
+
+固定 $(h,s)$ 时，被积函数在 $g$ 上只支撑于有界个数的区间。因为 $\min(s,t(g+h)\sqrt{gh}/g)$ 有 $O(t)$ 的界且对 $g$ 是 $O(t)$-Lipschitz 的，被积函数的上确界与总变差都为 $O_{I,J}(t)$，对 $s,u$ 一致。以 $\rho_T(g)\,dg$ 替代 $d\lambda_T(g)$ 的误差是 $O_J(t/T)$。所得 $(h,s)$ 测试函数有界于 $C_{I,J}t$，沿 $h$ 和 $s$ 的 Lipschitz 常数分别为 $C_{I,J}t$ 和 $C_{I,J}$。沿 $h$ 的估计来自两点。候选 $g$ 的区间由 $h K^2$、$[a/h,u/h]$ 与 $I^+$ 相交而成，随 $h$ 改变而增减的长度至多为 $O(|\Delta h|)$。在这些移动端点以外，被积函数自身的 Lipschitz 常数仍是 $O(t)$。
+
+将 $\nu_T$ 每个小区间中的高度质量换为该区间上的 $\rho_T(h)\,dh$，并均匀选择其中的经验间距标号。匹配前的区间质量差为 $O_I(T^{-1})$，累计为 $O_I((T\ell)^{-1})$。移动 $h$ 的代价为 $O_J(t\ell)$。在配对后将间距换为 $s_j/(m_A\rho_T(h))$，其变化由 $C_I s_j[(T\ell)^{-1}+\ell/\log T]$ 控制。由一致有界的一阶矩，积分误差为 $O_I((T\ell)^{-1}+\ell/\log T)$。计入并集余项即得累计差的界
+$$
+ \delta_T(R)\le C_{a,b,I,J}\big((1+R)T^{-1/2}+(1+R^2)/D_T\big),\qquad 0\le t\le R\le T^{1/6}.
+$$
+
+作代换 $x=gh$、$v=\sqrt{g/h}$，得到比较律的 $x$ 均匀分布，且 $Z$ 的条件分布函数为
+$$
+ \int_K
+ \frac{\rho_T(\sqrt xv)}{\rho_T(\sqrt x)}
+ f_{T,\sqrt{x}/v}\!\bigl(\rho_T(\sqrt{x}/v)\,t\sqrt x(1+v^{-2})\bigr)
+ \frac{dv}{C_J(1+v^2)}.
+$$
+这里 $f_{T,h}(t)=\int\min(s,t)\,dG_{T,h}(s)$。密度 $\rho_T(h)\,dh$ 抵消了间距截断项中的倒数因子。由同样的取倒数不变性，$\rho_T(\sqrt{x}v)/\rho_T(\sqrt{x})$ 在带内的归一化积分为一。各区间的条件均值为一，故所得为概率律。对固定 $J$，作代换 $x/v^2=h^2$ 后，由积分二阶矩界可知比较律的 $Z$ 期望对 $T$ 一致有界。
+
+### 运输距离与带宽误差
+
+先用 $d_*$ 比较 $(x,Z)$ 上的精确律和比较律。由比较律的一阶矩及前缀差界，两律在 $R$ 以外的尾质量均为 $O_J(1/R)+O(\delta_T(R))$。把 $Z$ 夹到 $R$ 的代价至多为相应尾概率，因为 $d_*$ 的对数距离以一为上界。截断后前缀差仍至多为 $\delta_T(R)/(b-a)$。在上端点处两个前缀概率都等于共同的高度边缘概率。把 $[a,b]\times[0,\log(1+R)]$ 的各坐标先划分为长度至多为一的区间，每层再把各区间二等分，并给每个矩形选代表点。归一化的 $1$-Lipschitz 测试函数由 $d_*$ 的有界直径控制。第一层阶梯函数与有符号律差的配对至多为 $O((1+\log(1+R))\delta_T(R))$，由矩形差界得到。第 $k$ 层阶梯函数的增量在各小矩形上为 $O(2^{-k})$，且小矩形有 $O((1+\log(1+R))2^{2k})$ 个，故增量的积分为 $O((1+\log(1+R))\delta_T(R)2^k)$。把几何和加到网格宽度 $q$，剩余近似误差为 $O(q)$。优化 $q$ 得到
+$$
+ O_J\left(R^{-1}+\sqrt{\delta_T(R)(1+\log(1+R))}\right).
+$$
+对固定 $J$ 取 $R=T^{1/6}(\log T)^{-1/3}$，得到 $O_J(T^{-1/6}(\log T)^{1/3})$。把 $Z$ 变换为 $2\sqrt{x}\rho_T(\sqrt x)Z$ 之后仍为同阶。尺度因子及其倒数在 $[a,b]$ 上的导数有界，且因子 $c>0$ 改变时，$\log(1+cZ)$ 的改变量至多为 $|\Delta\log c|$。固定 $c$ 时，它对 $\log(1+Z)$ 的导数一致有界。所以这一变换在有界距离下是统一 Lipschitz 的。
+
+为与 $\nu_{\mu_T^*}$ 比较，先去掉 $v$ 混合中的条件倾斜因子 $\rho_T(\sqrt{x}v)/\rho_T(\sqrt{x})$。因 $|\log v|=O(\sqrt\epsilon)$，其全变差代价为 $O_I(\sqrt\epsilon/\log T)$。去掉后，对固定 $v$，比较律均匀抽取 $x$，再用 $h=\sqrt{x}/v$ 处的平衡读数除以 $(1+v^{-2})\rho_T(h)/(2\rho_T(\sqrt{x}))$。该因子的对数一致为 $O_I(|v-1|)$。按密度公共部分把 $x/v^2$ 耦合到 $[a,b]$ 上的均匀点。未配对概率、配对部分的第一坐标位移及对数尺度变换代价都为 $O_{a,b,I}(|v-1|)$。积分给出 $O_{a,b,I}(\sqrt\epsilon)$。Pauli 测量误差界由样本均值的方差和 $|m|\le\sqrt{\sup J}$ 上反正弦函数的统一导数界得到，与未截断的抽样界相同。
+
+### 随样本数变化的带宽
+
+固定足够小的 $\epsilon_0$，使两个纵坐标范围始终在 $I$ 内。对 $0<\epsilon\le\epsilon_0$，$K$ 的两个区间距一为 $O(\sqrt\epsilon)$，总长度与 $\sqrt\epsilon$ 同阶，因此 $C_J\asymp\sqrt\epsilon$。前缀比较可写成显式界
+$$
+ \delta_T(R)\le \frac{C}{\sqrt\epsilon}
+ \left((1+R)T^{-1/2}+\frac{1+R^2}{D_T}\right).
+$$
+在间距并集论证中，角度导数及直径界对 $\epsilon$ 一致，因为纵坐标和尺度始终处在同一紧区间。只有归一化量的倒数贡献 $\epsilon^{-1/2}$。归一化替换通过 $C_T/C_{T,\rho}=1+O((T\sqrt\epsilon)^{-1})$ 使实际概率改变 $O((T\sqrt\epsilon)^{-1})$。每个权重及所用导数均为 $O(\epsilon^{-1/2})$，且带宽、尺度端点仍是固定有限个一致 Lipschitz 函数。因此第一纵坐标经验测度的替换及第二纵坐标的区间内移动也只需同一因子。这些估计要求 $T\sqrt\epsilon$ 充分大，使所有尺度上的带内归一化实验都有定义。比较律的尾部仍一致为 $O(1/R)$，因为两个重缩放因子有界，$v$ 的混合为概率且倾斜因子有界。对每个 $v$ 积分 $x$ 时使用 $I$ 上同一积分二阶矩界。
+
+记 $H=\sqrt{T\epsilon}/\log T$。当 $H$ 充分大，取 $R=H^{1/3}$ 及与 $1/R$ 同阶的二进网格宽度 $q$。因为 $R\le T^{1/6}$，前缀界适用。且 $\sqrt\epsilon D_T\gg\sqrt{T\epsilon}$，所以在此范围内，$D_T^{-1}$ 贡献的项小于主项 $R/\sqrt{T\epsilon}$。因此二进差项为 $O(R^2\log T/\sqrt{T\epsilon})=O(1/R)$，尾部和网格内代价亦同阶。精确律到比较律的偏差因而为
+$$
+ C\left(\frac{\log T}{\sqrt{T\epsilon}}\right)^{1/3}
+ =C\,(\log T)^{1/3}(T\epsilon)^{-1/6}.
+$$
+当 $H$ 保持有界且实验有定义时，由固定直径界亦得到同一不等式。优化平滑参数后，这一项对恢复误差的贡献为 $C(\log T)^{1/6}(T\epsilon)^{-1/12}$。对充分大的 $N$，可取 $\epsilon=c/N$，其中 $c\in(0,\epsilon_0]$ 固定。若 $N\lesssim T^{1/4}/(\log T)^{1/2}$ 且 $B\gtrsim D_T^2N$，则达到理想抽样速率的上界。在此范围，由定量归一化计数，每个尺度的带都非空，最后取平方根前的三项观测误差均为 $O(N^{-1/2})$。
