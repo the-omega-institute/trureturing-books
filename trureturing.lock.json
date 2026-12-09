@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "1541cec920cf1485e0ac342d2bf5e66c0d210147",
-  "pinned_at": "2026-12-09T05:21:22Z",
+  "pinned_at": "2026-12-09T05:42:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -10825,6 +10825,71 @@
       "statement_id": "sha256:12f25278e486d10fc459267c39cff3d41d88894c5fb67f394004b12c7b89239f",
       "line": 152,
       "signature": "theorem sharp_half_step : (∀ a b : ℤ, a≠0 ∨ b≠0 → 1/(4*(height a b:ℚ)) ≤ |gap a b|) ∧ (∀ j : ℕ, let (a,b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.closedBall_subset_hull": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.closedBall_subset_hull",
+      "kind": "theorem",
+      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "line": 223,
+      "signature": "theorem closedBall_subset_hull (n : ℕ) (r : ℝ) (hr : 0 ≤ r) : closedBall (0 : Space) r ⊆ hull n ↔ r ≤ margin n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.coveringRadius_eq": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.coveringRadius_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "line": 202,
+      "signature": "theorem coveringRadius_eq (n : ℕ) : coveringRadius n = Real.arccos (margin n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.exact_margins": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.exact_margins",
+      "kind": "theorem",
+      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "line": 346,
+      "signature": "theorem exact_margins (n : Fin 7) : margin n = ![-1, -1 / Real.sqrt 2, -1 / Real.sqrt (5-2*d), -1 / Real.sqrt (5+2*d), 0, 1 / Real.sqrt 7, 1 / Real.sqrt (5-2*d)] n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.mem_orbit_iff": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.mem_orbit_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "line": 107,
+      "signature": "theorem mem_orbit_iff (n : ℕ) (v : Space) : v ∈ orbit n ↔ ∃ w : List Gate, w.length ≤ n ∧ endpoint w = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.wrapping_thresholds": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.wrapping_thresholds",
+      "kind": "theorem",
+      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "line": 657,
+      "signature": "theorem wrapping_thresholds (n : ℕ) : ((0 : Space) ∈ hull n ↔ 4 ≤ n) ∧ ((0 : Space) ∈ interior (hull n) ↔ 5 ≤ n)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

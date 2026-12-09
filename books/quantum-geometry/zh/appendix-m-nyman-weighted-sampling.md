@@ -75,4 +75,4 @@ $$
 
 外根的精确驻点方程把 $q(\delta)/\delta$ 写成沿解析最优分支的商。基准处的内深度驻点方程使商法则中含内深度一阶导数的项相消，剩余导数为 $E$。
 
-固定 $\lambda$，取 $r=C\delta+\lambda\delta^2$。对充分小的正 $\delta$，若 $\lambda<E$，上限松弛，两最优值在归一化后相等。若 $\lambda>E$，上限严格截断，归一化最优成本严格增加。因此线性切线 $r=C\delta$ 落在松弛一侧。$\lambda=E$ 时的截断判定以及二次偏移路径上的四阶成本律仍待确定。
+**手工推导。** 固定 $\lambda$，取 $r=C\delta+\lambda\delta^2$。对充分小的正 $\delta$，若 $\lambda<E$，上限松弛，两最优值在归一化后相等。若 $\lambda>E$，上限严格截断，归一化最优成本严格增加。因此线性切线 $r=C\delta$ 落在松弛一侧。$\lambda=E$ 时的截断判定以及二次偏移路径上的四阶成本律仍待确定。 [精确外深度定律](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition)
