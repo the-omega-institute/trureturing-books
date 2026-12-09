@@ -60,3 +60,19 @@ $$
 :::
 
 Minimize over the inner depth for each fixed outer root. Testing each slice with the other slice's optimal inner depth bounds the cost difference above and below. The quadratic and mixed terms in both bounds have the same coefficients at the baseline, so completing the square gives the displayed expression. At $t=1$ the costs agree exactly, and at $\delta=0$ the leading term is $K(1-t)/2$. For $\delta>0$ the quadratic term vanishes when $r\le C\delta$. The cap increases the cost exactly when $r$ exceeds the actual scale-one outer root $\sqrt{1-v_\delta}$.
+
+## The moving cap along the threshold tangent
+
+When $r$ follows the tangent $C\delta$, the second-order displacement of the actual outer root determines whether the cap is active.
+
+::: {.theorem #thm-nyman-weighted-outer-root-second-order title="Positive second-order displacement of the scale-one outer root" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootSecondOrder.weighted_outer_root_second_order"}
+Fix positive tolerances $\alpha,\beta$. For each $\delta\in[0,\alpha]$, let $(x_\delta,v_\delta)$ be the optimal design for the original weighted inverse problem at scale $1$, with outer-reading tolerance $\gamma=\alpha-\delta$ and domain $0<x<v\le1$. Use the same $x_0,s,D,C$ and write $q(\delta)=\sqrt{1-v_\delta}$. As $\delta\downarrow0$,
+$$
+\frac{q(\delta)-C\delta}{\delta^2}\longrightarrow
+E=\frac{2s(2s+1)}{D^2}>0.
+$$
+:::
+
+The exact outer stationarity equation expresses $q(\delta)/\delta$ as a quotient along the analytic optimizer branch. At the baseline, inner stationarity cancels the terms in the quotient rule that contain the derivative of the inner depth. The remaining derivative is $E$.
+
+For fixed $\lambda$, take $r=C\delta+\lambda\delta^2$. For all sufficiently small positive $\delta$, the cap is slack when $\lambda<E$ and the normalized optimal costs agree. When $\lambda>E$, the cap clips the design and strictly raises the normalized optimal cost. Thus the linear tangent $r=C\delta$ lies on the slack side. Cap activity at $\lambda=E$ and the fourth-order cost law along these quadratic offsets remain open.

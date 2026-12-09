@@ -60,3 +60,19 @@ $$
 :::
 
 给定外根后，在内深度上最小化。将两个切片的最优内深度互换，分别给成本差一个上界和一个下界。两界的二次项与混合项在基准处具有相同系数，配平方后得到上述表达式。$t=1$ 时两成本完全相等，$\delta=0$ 时首项为 $K(1-t)/2$。对 $\delta>0$，当 $r\le C\delta$ 时二阶项为零。移动上限严格增加归一化最优成本，当且仅当 $r$ 大于尺度 $1$ 的实际外根 $\sqrt{1-v_\delta}$。
+
+## 移动上限与临界切线
+
+当 $r$ 沿 $C\delta$ 的切线移动时，真实外根的二阶偏移决定它与上限的位置关系。
+
+::: {.theorem #thm-nyman-weighted-outer-root-second-order title="尺度一外根的正二阶偏移" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootSecondOrder.weighted_outer_root_second_order"}
+固定正容差 $\alpha,\beta$。对每个 $\delta\in[0,\alpha]$，令 $(x_\delta,v_\delta)$ 为尺度 $1$、外读数容差 $\gamma=\alpha-\delta$ 时原加权逆问题在 $0<x<v\le1$ 上的最优设计。沿用 $x_0,s,D,C$，记 $q(\delta)=\sqrt{1-v_\delta}$。当 $\delta\downarrow0$ 时，
+$$
+\frac{q(\delta)-C\delta}{\delta^2}\longrightarrow
+E=\frac{2s(2s+1)}{D^2}>0.
+$$
+:::
+
+外根的精确驻点方程把 $q(\delta)/\delta$ 写成沿解析最优分支的商。基准处的内深度驻点方程使商法则中含内深度一阶导数的项相消，剩余导数为 $E$。
+
+固定 $\lambda$，取 $r=C\delta+\lambda\delta^2$。对充分小的正 $\delta$，若 $\lambda<E$，上限松弛，两最优值在归一化后相等。若 $\lambda>E$，上限严格截断，归一化最优成本严格增加。因此线性切线 $r=C\delta$ 落在松弛一侧。$\lambda=E$ 时的截断判定以及二次偏移路径上的四阶成本律仍待确定。
