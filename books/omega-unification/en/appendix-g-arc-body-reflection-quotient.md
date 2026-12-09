@@ -648,6 +648,33 @@ $$
 $$
 The remainder after $n$ terms has absolute value $2^{-n}f(t/2^{n/2})\le t\,2^{-3n/2}$. The right derivative $f'_+(t)=\mathcal G((t,\infty))$ follows by bounded convergence of the difference quotients of $\min(s,t)$, so the formula recovers the distribution including its atom at zero.
 
+**Sharp stability under contact error.** For a homogeneous probability law $\mathcal G$ on $[0,\infty)$, write $f(t)=\int\min(s,t)\,d\mathcal G(s)$ and $L(\eta)=\int_1^2 f(2\eta\sqrt x)\,dx$. For any two such laws, any $T_0>0$ and any $\delta\ge0$, the implication
+$$
+ \sup_{0\le\eta\le T_0/2}|L_1(\eta)-L_2(\eta)|\le\delta
+ \quad\Longrightarrow\quad
+ |f_1(t)-f_2(t)|\le C\sqrt{\delta t}\quad(0\le t\le T_0)
+$$
+holds with an absolute constant $C$. The exponent $1/2$ is optimal even among unit-mean laws, on any fixed positive interval $[0,T_0]$. The estimate concerns the clipped-mean function, whose right derivative is the gap tail. At atoms, a small error in contact data allows order-one error in the pointwise tail.
+
+Let $g=f_1-f_2$, $D(t)=L_1(t/2)-L_2(t/2)$, and $H(t)=t^2D(t)/2$. On $t>0$,
+$$
+ H(t)=\int_t^{\sqrt2 t}v g(v)\,dv,\qquad
+ H'(t)=t\bigl[2g(\sqrt2t)-g(t)\bigr].
+$$
+For $0\le x\le y$, each $f_i(y)-f_i(x)$ belongs to $[0,y-x]$. Thus $g$ is $1$-Lipschitz and $|g(t)|\le t$. Write $A(t)=H'(t)/t$. Both $\operatorname{Lip}(A)$ and $|A(t)|/t$ are at most $2\sqrt2+1$. For $0<h\le t/4$ and $0\le z\le h$, expand $(t+z)A(t+z)-tA(t)$ as $t[A(t+z)-A(t)]+zA(t+z)$. This bounds $|H'(t+z)-H'(t)|$ by $C_1 t z$. For $t\le T_0/\sqrt2$, we also have $t+h<T_0$. Consequently
+$$
+ |A(t)|\le
+ \frac{|H(t+h)-H(t)|}{th}+C_2 h
+ \le C_3\bigl(\delta t/h+h\bigr).
+$$
+If $t\ge16\delta>0$, take $h=\sqrt{\delta t}$. If $t<16\delta$, use $|A(t)|\le(2\sqrt2+1)t$. If $\delta=0$, $H$ and its derivative vanish on $(0,T_0)$. In every case $|A(t)|\le C_4\sqrt{\delta t}$ for $0<t\le T_0/\sqrt2$. Rearranging $2g(t)=A(t/\sqrt2)+g(t/\sqrt2)$ and iterating gives
+$$
+ g(t)=\sum_{j\ge1}2^{-j}A(t/2^{j/2}) \qquad(0<t\le T_0).
+$$
+The remainder after $n$ terms has magnitude at most $t2^{-3n/2}$. The resulting geometric sum proves the estimate, and $g(0)=0$.
+
+For optimality, fix $x\in(0,\min\{T_0,1\})$ and take $0<\epsilon<x/2$ with $x+\epsilon<T_0$. Use $\mathcal G_1=\frac12\delta_x+\frac12\delta_{2-x}$ and $\mathcal G_2=\frac14\delta_{x-\epsilon}+\frac14\delta_{x+\epsilon}+\frac12\delta_{2-x}$. Both have mean one. Their clipped means differ by a nonnegative triangle supported on $[x-\epsilon,x+\epsilon]$ with peak $\epsilon/4$. If the integration interval $[t,\sqrt2t]$ meets that support, $t\ge(x-\epsilon)/\sqrt2$, while $\int_{t}^{\sqrt2t}v g(v)\,dv\le (x+\epsilon)\epsilon^2/4$ by the area of the triangle. Hence $\|D\|_\infty\le C_5\epsilon^2/x$, and $g(x)=\epsilon/4$ excludes any Hölder exponent above $1/2$. For the pointwise tail, use instead the unit-mean laws $(\delta_{x+\epsilon}+\delta_{2-x-\epsilon})/2$ and $(\delta_{x-\epsilon}+\delta_{2-x+\epsilon})/2$ with $x+\epsilon<1$. Their tails at $x$ differ by $1/2$, yet their clipped-mean functions, and hence their contact data, differ uniformly by $O(\epsilon)$.
+
 **Localized scale windows.** Allow the average over $X$ to run through $[aY,bY]$, where $0<a<b$ and $[\sqrt a,\sqrt b]$ lies in the interior of $I$. Use the same density scale $D_T$ and tolerance $\eta/D_T$. For sufficiently narrow $J_\epsilon=[\epsilon,2\epsilon]$ the band ranges lie inside $I$. The gap proof applies with $a<gh<b$ in place of $1<gh<2$ and with the normalization factor $1/(b-a)$.
 
 Disintegrate the gap limit as $\nu(dh,ds)=dh\,\mathcal G_h(ds)$, and write $f_h(t)=\mathbb E_{s\sim\mathcal G_h}\min(s,t)$. In the gap formula substitute $g=u^2h$ with $h$ held fixed. This gives the contact probability
