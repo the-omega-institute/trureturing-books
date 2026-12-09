@@ -17,7 +17,7 @@ The [compact guide](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a4
 | Object | Existing conclusion | Outstanding obligation |
 | --- | --- | --- |
 | Classical $\zeta$ and all Dirichlet $L$-functions | RH and Dirichlet GRH in the frozen GIDs above, `LEAN ✓` | Preserve the nontrivial-zero, open-strip, and principal-character pole qualifications when using them. |
-| Dedekind $\zeta_K$ | Written deductions (`ARGUED`) for cases factored into Dirichlet functions in this book | General number-field ERH remains `OPEN`; covered quadratic cases do not cover every number field. |
+| Dedekind $\zeta_K$ | [Every finite abelian $K/\mathbb Q$](appendix-i-cyclic-hecke-cutouts.md) follows by the full primitive Dirichlet factorization, a written deduction (`ARGUED`) | General number-field ERH remains `OPEN`; cyclic over an arbitrary base is broader than abelian over $\mathbb Q$. |
 | General Hecke, Artin, and higher-rank automorphic $L$-functions | [I.2's norm descent and cubic-resolvent example](appendix-b-hecke-frontier.md#sec-ou-appb-cubic-hecke) identify unreduced factors | New zero control for irreducible dihedral factors and more general non-abelian and higher-rank families, `OPEN`. |
 | Zeta-zero simplicity, full pair correlation, and an independent spectral construction | The critical-line theorem permits positive analytic multiplicities | Prove $m(\rho)=1$, full pair correlation, or an arithmetic operator with spectral identification that does not assume zero locations; each remains `OPEN`. |
 | An independent complete human-readable proof | Reading guides and an outline from A/B/C to the endgame exist | Independently supply and check all arithmetic inputs A/B/C; an outline and Lean kernel acceptance meet different obligations, `OPEN`. |
@@ -26,7 +26,7 @@ The simplicity distinction has a direct calculation (`ARGUED`). Locally write $f
 
 ## I.0 Thematic Directory and Evidence Boundaries {#sec-ou-appi-index}
 
-The studies progress from **local inert-prime bounds and common prefactors (I.1, I.1.1) $\to$ Hecke special values, central characters, and the GRH norm-descent frontier (I.2, I.2.1) $\to$ CM explicit formulas, Weil localization, and multilevel Schur certificates (I.3–I.6)**:
+The studies progress from **local inert-prime bounds and common prefactors (I.1, I.1.1) $\to$ Hecke special values, central characters, and the GRH norm-descent frontier (I.2–I.2.2) $\to$ CM explicit formulas, Weil localization, and multilevel Schur certificates (I.3–I.6)**:
 
 | Section | Entry | Core Scope | Role in Mathematical Physics & Arithmetic Spectra |
 | :---: | :--- | :--- | :--- |
@@ -34,6 +34,7 @@ The studies progress from **local inert-prime bounds and common prefactors (I.1,
 | **I.1.1** | [Common prefactors and absolute scales in theta chains](appendix-i-common-prefactor-composites.md#sec-ou-common-prefactor) | Original seesaw common factors, denominator clearance, absolute scales and the lifted composite of one row | Connects local coefficients to one family's volume bounds under original Good, free-level and effective-input conditions |
 | **I.2** | [Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md) | Mixed Rallis inner-product formulas, split-place Hecke polynomial orthogonality, Cayley zero-phase gains, and the boundary between finite-order norm descent to Dirichlet GRH and unreduced characters | Automorphic Hecke spectral separation, Rallis inner products, and the reach of proved Dirichlet GRH |
 | **I.2.1** | [Chosen-Level Central Characters and Hecke Projections](appendix-b-hecke-central-characters.md) | Central-character decomposition and Hecke eigenspace projections at selected principal levels | Central-symmetry sector reduction and Hecke spectral projectors |
+| **I.2.2** | [Cyclic Class Fields and the Finite-Order Hecke Zero Boundary](appendix-i-cyclic-hecke-cutouts.md) | Full local factors, cyclic cutouts, nonnegative zero orders, and the abelian-over-$\mathbb Q$ case | The coupled finite-order Hecke/Dedekind frontier, with the cubic dihedral factor still open |
 | **I.3** | [CM Prime Errors, Explicit Formulas, and Weil Positivity](appendix-b-cm-arithmetic-tests.md) | Prime error terms, explicit-formula checks, and Weil quadratic-form positivity tests for CM $L$-functions | Prime-zero explicit formulas and spectral positivity (quantum-chaos trace duality) |
 | **I.4** | [CM Weil Localization and Short-Window Obstructions](appendix-b-cm-localization.md) | Sign obstructions and resolution lower bounds for CM Weil positivity inside short spectral windows | Localization barriers for band-limited test functions in spectral positivity |
 | **I.5** | [CM Cell Schur Certificates and Inverse Bounds](appendix-b-cm-schur-inverses.md) | Schur-complement positivity certificates and certified inverse operator-norm bounds on CM Gram matrices | Gram–Schur positivity certificates and linear-inversion conditioning |
