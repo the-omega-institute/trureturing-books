@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "13c555578ff0541c64a7c560649eb7989b488d94",
-  "pinned_at": "2026-12-09T09:31:10Z",
+  "pinned_at": "2026-12-09T10:07:32Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2067,6 +2067,32 @@
       "statement_id": "sha256:eece6db338ea4e77c19a4189a76e254ba59d0c709128b21c25e5cbfa4cfbaf7c",
       "line": 517,
       "signature": "theorem weighted_moving_scale_penalty {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ × ℝ → ℝ × ℝ) (hopt : ∀ p ∈ Ioc (0 : ℝ) 1 ×ˢ Iic α, opt p ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - p.2) p.1 z.1 z.2) legalRatios (opt p)) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic.weighted_outer_root_cubic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedOuterRootCubic.weighted_outer_root_cubic",
+      "kind": "theorem",
+      "statement_id": "sha256:2a6f920e65b015e24be726a3304cce2c668338329f2a97e9e76001dfe2d4d85a",
+      "line": 341,
+      "signature": "theorem weighted_outer_root_cubic {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ≤ α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic.weighted_quadratic_threshold_slack": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedOuterRootCubic.weighted_quadratic_threshold_slack",
+      "kind": "theorem",
+      "statement_id": "sha256:2a6f920e65b015e24be726a3304cce2c668338329f2a97e9e76001dfe2d4d85a",
+      "line": 467,
+      "signature": "theorem weighted_quadratic_threshold_slack {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ × ℝ → ℝ × ℝ) (hopt : ∀ p ∈ Ioc (0 : ℝ) 1 ×ˢ Iic α, opt p ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - p.2) p.1 z.1 z.2) legalRatios (opt p)) : let x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
