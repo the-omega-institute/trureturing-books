@@ -230,6 +230,23 @@ $$
 
 这里的“精确宽度”针对已构造的同一个 $U$：它的分解恰需 $|T_+|$ 项。另一个具有相同局部维数的酉算子能否使用更少项，仍须另行研究。也没有通过复合一次物理交换操作，把这里的局部空间换成另一种算子 Schmidt 分割。
 
+::: {.theorem #thm-bridge-square-block-small-partitions title="四块以内的方块分割分类" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.small_budget_iff"}
+设 $X,Y$ 为非空有限集，把 $X\times Y$ 分割成满足 $|I_t|=|J_t|$ 的直积块 $I_t\times J_t$，只计非空块。将下表中的每对维数同时乘以同一正整数，也可以交换两维。所得各对恰好是最少块数不超过四的维数组合。
+
+| 最少块数 | 维数组合 |
+| :--- | :--- |
+| 1 | $(1,1)$ |
+| 2 | $(1,2)$ |
+| 3 | $(1,3),(2,3)$ |
+| 4 | $(1,4),(2,5),(3,4),(3,5)$ |
+:::
+
+::: {.proof #pf-bridge-square-block-small-partitions}
+记 $a=|X|<b=|Y|$。假设没有一块覆盖全部 $a$ 行，每列便至少属于两块。每块所含的行数和列数相等，因此行与块的隶属关系至少有 $2b>2a$ 对。于是某一行至少属于三块。每列与这一行恰好共用一块，还必须属于这三块以外的一块。总数至多为四，外面最多只剩一块。它必须覆盖全部 $b$ 列，也就需要 $b$ 行，产生矛盾。所以有一块覆盖全部行，且恰好覆盖 $a$ 列。
+
+其余块避开这 $a$ 列。去掉方块后，剩余维数是 $a$ 与 $b-a$，块数少一。反过来，剩余部分的任意分割都能加回这一块。正方形只需一块。从正方形出发，依次加回至多三块，就得到表中所有维数以及它们第一次出现时的块数。
+:::
+
 ::: {.example #ex-bridge-rectangular-partition-5-6 title="一个恰需五项的三十维酉算子"}
 取 $X=\{0,1,2,3,4\}$、$Y=\{0,1,2,3,4,5\}$，按下表划分五个矩形：
 
@@ -270,6 +287,14 @@ $$
 以它们为重排矩阵的行指标，以各对坐标颠倒后的格点为列指标，得到实际的 $5\times5$ 单位子矩阵。五个块同时给出五项分解，所以下界确实达到。
 
 这个 $U$ 是三十维酉算子，并且它在所示原始局部分割下恰需五项。此例给出该维数下的五项实现；另一个同维酉算子能否用四项实现，在这里仍是开放问题。此例没有确定所有同维酉算子的全局最小项数。
+:::
+
+::: {.theorem #thm-bridge-square-block-five-by-six title="五乘六网格的五块路由下界" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.minimum_five"}
+把 $5\times6$ 网格分割成方形直积块，至少需要五个非空块。五块可以达到。
+:::
+
+::: {.proof #pf-bridge-square-block-five-by-six}
+长短边之比 $6/5$ 不在表中。上例用两个边长为三的块和三个边长为二的块达到五。根据 [@thm-bridge-rectangular-partition]，在这两个局域空间上，所有用这一路由构造得到的酉算符之中，最小的乘积分解宽度是五。相同局域维数下的一般酉算符仍是本节的开放问题。
 :::
 
 ::: {.theorem #thm-bridge-nonspanning-five-blocks title="首次无法剥去整条短边方块的情形" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/FiveSquareNonspanning.nonspanning_iff"}
