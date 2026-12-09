@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7f990361d4087d6793c81699ed596f39ca041443",
-  "pinned_at": "2026-12-09T12:04:55Z",
+  "commit": "1a7c26a49ede2db1af8644667c893d70a5e351ab",
+  "pinned_at": "2026-12-09T12:32:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1149,6 +1149,19 @@
       "statement_id": "sha256:436ee92b5c6223606c5c0bc2fbaa194f6ac34c44909deee7984c1a4e3efbedba",
       "line": 154,
       "signature": "theorem abs_trial_gap_sub_quadratic_le (b u : ℝ) (hb : 0 < b) (hz : sin (2 * b) = 0) : |2 * (intervalMean 1 (fun x => cos (b * x) * cos ((b + u) * x)) ^ 2 - intervalMean 1 (fun x => sin (b * x) * sin ((b + u) * x)) ^ 2) - cos (2 * b) * (u / b - u ^ 2 / (2 * b ^ 2))| ≤ (2 / (3 * b) + 7 / (2 * b ^ 3)) * |u| ^ 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/HeatDifferenceMoments.weightedMoment_add_le_liminf": {
+      "module": "D5/S3/Analytic/Fourier/HeatDifferenceMoments",
+      "name": "D5.S3.Analytic.Fourier.HeatDifferenceMoments.weightedMoment_add_le_liminf",
+      "kind": "theorem",
+      "statement_id": "sha256:ce3b7d6cc3a0d4db2d634108dcb90669f1fe3e1eaa2b18605142b46ade49115b",
+      "line": 46,
+      "signature": "theorem weightedMoment_add_le_liminf (μ : Measure ℝ) (a b : ℝ → ℝ≥0) (ha : AEMeasurable a μ) (hb : AEMeasurable b μ) (f g : Lp ℂ 2 μ) (gs : ℕ → Lp ℂ 2 μ) (hg : Tendsto gs atTop (𝓝 g)) (γ : ℕ → ℝ) (hγpos : ∀ n, 0 < γ n) (hγ : Tendsto γ atTop (𝓝 0)) : weightedMoment μ (fun x => (a x : ℝ≥0∞)) f + weightedMoment μ (fun x => (b x : ℝ≥0∞)) g ≤ liminf (fun n => weightedMoment μ (fun x => heatWeight (γ n) (a x)) f + weightedMoment μ (fun x => heatWeight (γ n) (b x)) (gs n)) atTop",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
