@@ -549,7 +549,7 @@ $$
 因此 [@prop-ch34-nyman-beurling-frozen-facts] 第 4 款排除了 $\tfrac12<\operatorname{Re}\rho<1$ 且 $\tfrac14\le|1-1/\rho|^2\le\tfrac34$ 的零点：该环带会迫使 $d_3^2\ge\tfrac3{16}$。矩形读法则取 $\delta=\tfrac14$、$h=\tfrac34$、$T=1$；此时 $K=\tfrac{136}{625}<B=\tfrac{144}{625}$ 且 $U_{256}<\tfrac3{16}<K$，故 [@rem-appm-nyman-rectangle-infimum] 排除 $\tfrac34\le\operatorname{Re}\rho<1$、$\tfrac34\le|\operatorname{Im}\rho|\le1$ 的非平凡零点，包含所列闭边界。这是低高度的教学算例，展示有限有理残差怎样调用零点下界；证据范围限于上述区域，单个有限证书只提供局部排零。
 :::
 
-有限误差证书限制零点的位置；当尺寸趋于无穷时，误差下降的首项还会限制同一位置能容纳的重数。这把 Nyman 逼近与 Li 质量接到了 RH 之后仍开放的单零点问题上。[有限射流与全局单重性的边界](appendix-m-finite-jets-and-simplicity.md)给出另一侧的完整手工反例：即使精确保留有限 Taylor 数据、固定圆盘的全部零点除子与两种严格正性，仍可在远处插入重零点。
+有限误差证书限制零点的位置；当尺寸趋于无穷时，误差下降的首项还会限制同一位置能容纳的重数。这把 Nyman 逼近与 Li 质量接到了 RH 之后仍开放的单零点问题上。[有限射流与全局单重性的边界](appendix-m-finite-jets-and-simplicity.md)给出另一侧的完整手工反例：即使精确保留任意指定的有限采样、同一 Pick 矩阵、固定圆盘的全部零点除子与两种严格正性，仍可在远处插入重零点。
 
 要将有限零点族与总质量比较，先给出一个不依赖 RH、且保留解析重数的计数界。
 
