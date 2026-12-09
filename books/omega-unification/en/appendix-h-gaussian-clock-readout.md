@@ -131,6 +131,42 @@ This derivative is negative for $b>0$, and $J(0)=\pi$.
 
 In the contour estimate, $b=s\tan\eta$ at physical frequency $s\ge0$. The integral supplies a factor of order $(1+s\eta)^{-1/2}$. Integrating the resulting leakage over all cutoffs up to the threshold costs $O((\log A)^{1/3})$ with $\eta$ of order $(\log A)^{-1/3}$. For the upper estimate for $D(A)$, use a trial state with a compact Fourier envelope of width $w$ and a fixed Gaussian multiplier in the transformed coordinate. Modulation by $(\log A)/\pi+w$ bounds the negative-frequency mass by $O(A^{-1})$. The real-space localization and the modulation shift cost order $(\log A)/w^2+w$, giving the same remainder at $w=(\log A)^{1/3}$. [Written norm proof](https://github.com/the-omega-institute/trureturing-books/issues/9255#issuecomment-7541430656) · [Angular bound](https://github.com/the-omega-institute/trureturing-books/issues/9255#issuecomment-7541490788)
 
+### The Airy coefficient in the wide-window gain {#sec-ou-gaussian-tail-airy}
+
+The written proof determines the next term in the wide-window deficit. Let \(\lambda_D\) be the minimum unit-vector energy of \(-d^2/d\rho^2+\rho\) on \((0,\infty)\), with zero boundary value at \(\rho=0\). It is the absolute value of the greatest negative zero of the Airy function \(\operatorname{Ai}\). Then
+$$
+A D(A)=4\log A+4\pi^{2/3}\lambda_D(\log A)^{1/3}
++o\bigl((\log A)^{1/3}\bigr).
+$$
+The limiting squared gain is therefore
+$$
+\frac{L(A)}2=\frac{\pi}{A}-\frac{2\log A}{A^2}
+-\frac{2\pi^{2/3}\lambda_D(\log A)^{1/3}}{A^2}
++o\!\left(\frac{(\log A)^{1/3}}{A^2}\right).
+$$
+The Gaussian-tail cutoff limit is taken at fixed \(A\).
+
+In the coordinate \(x=\tanh t\), set \(k=(\log A-3\log\log A)/\pi\) and \(w=k^{1/3}\). Center and scale both frequency variables by \(k\) and \(w\). The cubic term of \(\tanh t\) produces the limiting Airy kernel \(\operatorname{Ai}(\rho-\sigma)\) from transformed frequency \(\rho\) to physical frequency \(\sigma\). Near-minimizers concentrate on \(\rho\ge0\). In the physical frequency, the contour bound controls the first negative moment, and the increasing exact exponential multiplier controls the mass far to the right. These two estimates preserve the unit norm of the limiting profile.
+
+The weighted Airy identity expresses the limiting first spectral moment by two nonnegative heat differences. One has position weight \(\rho_+=\max(\rho,0)\). The other has frequency weight \(u^2\) and uses the Fourier transform of the exponentially damped profile. The following estimate passes to the limiting weighted energy.
+
+::: {.theorem #thm-ou-gaussian-tail-heat-moment title="Limiting weighted energy from two heat differences" lean="D5/S3/Analytic/Fourier/HeatDifferenceMoments.weightedMoment_add_le_liminf"}
+Let \(\mu\) be a measure on \(\mathbb R\), and let \(a,b\) be \(\mu\)-almost everywhere measurable nonnegative real weights. Let \(f,g,g_n\in L^2(\mu;\mathbb C)\) with \(g_n\to g\) in \(L^2\). For positive \(\gamma_n\to0\), write \(W_\gamma(z)=(1-e^{-\gamma z})/\gamma\) for \(z\ge0\). Then
+$$
+\int a|f|^2\,d\mu+\int b|g|^2\,d\mu
+\le \liminf_{n\to\infty}
+\left(\int W_{\gamma_n}(a)|f|^2\,d\mu
++\int W_{\gamma_n}(b)|g_n|^2\,d\mu\right).
+$$
+The moments and the lower limit are taken in the extended nonnegative reals.
+:::
+
+::: proof
+Choose a subsequence along which the sum approaches its lower limit. Strong \(L^2\) convergence gives a further subsequence with almost-everywhere convergence. Since \(W_\gamma(z)\to z\) for each \(z\ge0\), Fatou's lemma applied to the sum gives the claimed bound. In the Airy proof use Lebesgue measure, \(a(\rho)=\rho_+\), and \(b(u)=u^2\). Plancherel gives strong \(L^2\) convergence of the damped Fourier transforms. The sum of heat differences tends to the first spectral moment.
+:::
+
+The finite second frequency moment gives a weak derivative in \(L^2(\mathbb R)\). The zero extension is therefore continuous and has zero trace at the origin. This gives the Dirichlet energy in the lower bound. For the matching upper bound, a smooth frequency envelope supported in \(\rho>0\), multiplied in \(t\) by a fixed Gaussian, gives the same energy in the limit. [Written proof](https://github.com/the-omega-institute/trureturing-books/issues/9292#issuecomment-7547448332) · [Airy integral identity](https://arxiv.org/pdf/0906.3666#page=21)
+
 ### When the window shrinks with the cutoff {#sec-ou-gaussian-tail-signed-crossover}
 
 Let $A,Z\in\mathbb R$ and let $R$ be a real offset with probability law $\mu$, finite second moment, mean $m$ and variance $\sigma^2$. On the unit probability window $[-1,1]$ with measure $du/2$, let $C$ be the complex integral operator with kernel

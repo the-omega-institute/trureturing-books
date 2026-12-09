@@ -131,6 +131,42 @@ $$
 
 在围道估计中，物理频率 $s\ge0$ 对应 $b=s\tan\eta$。角积分给出 $(1+s\eta)^{-1/2}$ 阶的因子。取 $\eta$ 为 $(\log A)^{-1/3}$ 阶，并对阈值以下的各个频率截点积分，得到总泄漏为 $O((\log A)^{1/3})$。估计 $D(A)$ 的上界时，在变换后的坐标中选取频域包络有紧支集且宽度为 $w$ 的试探态，并乘上固定宽度的高斯函数。将频率平移 $(\log A)/\pi+w$ 后，负频质量为 $O(A^{-1})$。空间局域化与频移的代价为 $(\log A)/w^2+w$ 阶，取 $w=(\log A)^{1/3}$ 即得相同阶的余量。 [算子范数的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9255#issuecomment-7541430656) · [角积分上界](https://github.com/the-omega-institute/trureturing-books/issues/9255#issuecomment-7541490788)
 
+### 宽窗增益的 Airy 系数 {#sec-ou-gaussian-tail-airy}
+
+书面证明给出了宽窗误差的下一项。令 \(\lambda_D\) 为算子 \(-d^2/d\rho^2+\rho\) 在半轴 \((0,\infty)\) 上的单位向量最低能量，边界条件为 \(\rho=0\) 处取零。它等于 Airy 函数 \(\operatorname{Ai}\) 最大负零点的绝对值。于是
+$$
+A D(A)=4\log A+4\pi^{2/3}\lambda_D(\log A)^{1/3}
++o\bigl((\log A)^{1/3}\bigr).
+$$
+所以极限平方增益为
+$$
+\frac{L(A)}2=\frac{\pi}{A}-\frac{2\log A}{A^2}
+-\frac{2\pi^{2/3}\lambda_D(\log A)^{1/3}}{A^2}
++o\!\left(\frac{(\log A)^{1/3}}{A^2}\right).
+$$
+先在固定 \(A\) 下取高斯尾部的截尾极限。
+
+在坐标 \(x=\tanh t\) 中，令 \(k=(\log A-3\log\log A)/\pi\)、\(w=k^{1/3}\)。两个频率变量都以 \(k\) 为中心，按 \(w\) 缩放。\(\tanh t\) 的三次项给出从变换后频率 \(\rho\) 到物理频率 \(\sigma\) 的极限 Airy 核 \(\operatorname{Ai}(\rho-\sigma)\)。近极小试探态集中在 \(\rho\ge0\)。在物理频率中，围道估计控制负侧一阶矩，单调递增的精确指数乘子控制远右侧的质量。这两项估计共同保证极限态的范数为一。
+
+带权 Airy 恒等式把极限一阶谱矩写成两个非负的热差分。一个使用位置权重 \(\rho_+=\max(\rho,0)\)。另一个使用频率权重 \(u^2\)，作用在指数衰减后的试探态的傅里叶变换上。下面的估计给出极限的带权能量。
+
+::: {.theorem #thm-ou-gaussian-tail-heat-moment title="由两个热差分得到极限带权能量" lean="D5/S3/Analytic/Fourier/HeatDifferenceMoments.weightedMoment_add_le_liminf"}
+设 \(\mu\) 为 \(\mathbb R\) 上的测度，\(a,b\) 为关于 \(\mu\) 几乎处处可测的非负实权重。设 \(f,g,g_n\in L^2(\mu;\mathbb C)\)，且 \(g_n\) 在 \(L^2\) 中收敛到 \(g\)。设 \(\gamma_n>0\)、\(\gamma_n\to0\)，并对 \(z\ge0\) 记 \(W_\gamma(z)=(1-e^{-\gamma z})/\gamma\)。则
+$$
+\int a|f|^2\,d\mu+\int b|g|^2\,d\mu
+\le \liminf_{n\to\infty}
+\left(\int W_{\gamma_n}(a)|f|^2\,d\mu
++\int W_{\gamma_n}(b)|g_n|^2\,d\mu\right).
+$$
+各矩和下极限均在扩充非负实数中取值。
+:::
+
+::: proof
+先选取使两项之和趋向下极限的子列，再由 \(L^2\) 强收敛选取几乎处处收敛的子列。由于对每个 \(z\ge0\) 均有 \(W_\gamma(z)\to z\)，将 Fatou 引理用于两个被积函数之和即可。Airy 证明取 Lebesgue 测度、\(a(\rho)=\rho_+\) 和 \(b(u)=u^2\)。Plancherel 定理给出衰减后的傅里叶变换在 \(L^2\) 中的强收敛，两个热差分之和趋于一阶谱矩。
+:::
+
+有限的二阶频率矩给出 \(L^2(\mathbb R)\) 弱导数。因此零延拓有连续代表，并在原点取零。这使下界具有 Dirichlet 能量。为得到匹配的上界，取支撑于 \(\rho>0\) 的光滑频率包络，并在 \(t\) 坐标乘上固定高斯函数。该试探态在极限中给出相同的能量。 [书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9292#issuecomment-7547448332) · [Airy 积分恒等式](https://arxiv.org/pdf/0906.3666#page=21)
+
 ### 观测窗随截尾点缩小时 {#sec-ou-gaussian-tail-signed-crossover}
 
 令 $A,Z\in\mathbb R$。实偏移量 $R$ 的概率律为 $\mu$，且二阶矩有限。记均值和方差为 $m$ 与 $\sigma^2$。在带测度 $du/2$ 的单位概率窗 $[-1,1]$ 上，设 $C$ 是具有下列核的复积分算子。
