@@ -608,14 +608,81 @@ Flipping one sign changes the conditional density of $Y$ by $-2cr\theta_{jk}A((x
 
 The test $r A((x-x_j)/r)C((s-s_k)/r)$ pairs with the target minus the baseline as $-\kappa r^3\theta_{jk}$ for a fixed $\kappa>0$, since $\int CC''=-\int(C')^2$. Decode the sign from the corresponding signed pairing of an estimate minus the baseline, with a fixed convention at zero. Each erroneous sign incurs a discrepancy in this pairing of at least $\kappa r^3$. The sum of the tests with any signs has bounded Lipschitz constant, because the smooth supports are disjoint and their gradients are uniformly bounded. The joint $W_1$ error therefore bounds a fixed multiple of $r^3$ times the number of erroneous signs. Under the uniform prior on the signs, neighboring pairs give mean error probability at least $1/4$ for each sign by their total variation distance. The worst expected error is at least the prior average, which is bounded below by a positive multiple of $r^3 r^{-2}=r$.
 
-**Finite-band qubit readings.** The derivative $\partial_s q$ vanishes for $y\ge1/e$, since all its summands are supported below $2/(8e)+1/8$. This test has Lipschitz constant at most $C/e$ by the kernel derivative bound and bounded overlap of its gap supports. Hence for data with law $\widehat\nu$ on $(x,\min(Y,1/e))$, the expected error is at most $C_{a,b,M}(e+(N^{-1/2}+\eta)/e)$, where $\eta$ is the $W_1$ distance from $\widehat\nu$ to the clipped ideal observation law. To see this, couple each observed point to an independent ideal sample through an optimal coupling and average the test differences. Clipping ideal observations at $1/e$ preserves all test values. This comparison also works with arbitrarily near-optimal couplings.
+### Dependence on the second-moment bound {#ou-zeta-joint-gap-moment-budget}
 
-Apply the qubit block estimator above to each trial with $X/T^2=x$ uniform on $[a,b]$. Its integrated conditional tail bound gives $\mathbb E|\widehat Z-Z|\le C_J D_T/\sqrt B$, where $B$ is the number of copies per block. For $R=1/e$ and $J=[\epsilon,2\epsilon]$ sufficiently narrow, the clipped readout law has discrepancy
+**Small variance.** Let $0<v=M-1\le 1/4$ and put $d=\sqrt v$. The minimax expected joint $W_1$ error is comparable, with constants depending only on $[a,b]$, to
 $$
- \eta\le C_{a,b,J}\frac{D_T}{\sqrt B}
-           + o_{T\to\infty;J,R}(1)
-           + C_{a,b}(1+R)\sqrt\epsilon
+ \min\{d,\ d^{1/2}N^{-1/4}\}.
 $$
-along any gap-measure subsequence with the stated limit. For the middle term, the fixed-band probability formula on prefixes gives convergence of probabilities for all lower rectangles in $(x,Z)$. The limiting rectangle values are the joint law with uniform $x$ and conditional distribution function $\int f_{\sqrt{x}/v}(t\sqrt{x}(1+v^{-2}))\,dm(v)$, where $dm(v)=C_J^{-1}\mathbf1_K(v)\,dv/(1+v^2)$. The unit means give total mass one, and the marginals are continuous. This is weak convergence, which gives $W_1$ convergence after the continuous bounded transformation $(x,Z)\mapsto(x,\min(2\sqrt x Z,R))$.
+The integrated variance about $1$ is at most $d^2$ because every conditional mean is one. When $M=1$ the conditional gap is exactly $1$.
 
-For the last term, at a given $v$ set $y=x/v^2$. Then $y$ is uniform on $[a/v^2,b/v^2]$ and the unclipped second coordinate is the ideal equilibrium observation at height $\sqrt y$ divided by $(1+v^{-2})/2$. Couple $y$ to a uniform point in $[a,b]$ by the common part of the two densities. The exceptional probability is $O_{a,b}(|v-1|)$, and the clipped cost there is $O_{a,b}(1+R)$. On the common part use the same equilibrium observation. The scale difference in the first coordinate is $O_{a,b}(|v-1|)$, and clipping makes the difference from the second-coordinate rescaling at most $CR|v-1|$. On $K$, $|v-1|=O(\sqrt\epsilon)$. Integrating the coupling proves the bound and requires only measurability of the conditional gap law.
+**Upper bound.** The point mass at one at every height has error at most $d$. For a test $\varphi$, instead subtract the known value $\varphi(x,1)$, and write $\Phi(x,s)=\varphi(x,s_+)-\varphi(x,1)$ with $x$ clamped as before. Then $|\Phi|\le |s-1|$. Let $\nu_1$ be the equilibrium observation law for the unit point mass at every height, so its conditional density is $\mathbf1_{[0,1]}$. For a smooth test $q$,
+$$
+ \int[q(x,s)-q(x,1)]\,d\mu(x,s)
+ =\int\partial_s q\,d(\nu_\mu-\nu_1).
+$$
+This follows by applying the tail identity to both laws, whose height marginals are equal. Use the empirical measure in place of $\nu_\mu$.
+
+Center the previous dyadic partition at $s=1$ with initial scale $R_0=d$ and $R_j=2^jd$. For $e\le d/8$, retain those $R_j$ for which $r_j=e R_j^2/d^2\le R_j/8$ and smooth in both coordinates with radius $r_j$. The Lipschitz constants of the partitioned tests are uniform. Enlarged supports still have bounded overlap. Retained terms have approximation error at most $C e[1+(s-1)^2/d^2]$ at each $s$. The omitted part is bounded by $|s-1|\mathbf1_{\{|s-1|>d^2/(16e)\}}$, with expectation at most $16e$. The subtraction of $q(x,1)$ costs at most $Ce$ as only the first term contributes there. Thus the bias is $O(e)$ uniformly in $d$.
+
+The area in the integrated-variance bound is now $O_{a,b}((1+r_j)R_j)$. The probability of reaching this region is bounded by $\min(1,C R_j)$ because the gap survival density is at most one. For $r_j\le1$ the expected absolute pairing error on the shell is at most $C_{a,b}R_j/(\sqrt N r_j)=C_{a,b}d^2/(\sqrt N eR_j)$. Summing the geometric series gives $O_{a,b}(d/(\sqrt N e))$. For $r_j>1$ the bound is $C_{a,b}\sqrt{R_j/r_j}/\sqrt N=C_{a,b}d/\sqrt{N e R_j}$, summing to at most $C_{a,b}\sqrt d/(\sqrt N e^{1/4})$ because $R_j>d/\sqrt e$. This is at most $C_{a,b}d/(\sqrt N e)$ since $e\le d\le1$. The total uniform error after the same measurable fit is therefore $C_{a,b}(e+d/(\sqrt N e))$. Take $e=d^{1/2}N^{-1/4}$ if it is at most $d/8$. Otherwise use the point mass at one, whose error is within a fixed factor of the claimed bound.
+
+**Lower bound.** Center the baseline gap uniform law at one with half-width $d$, so its conditional density is $1/(2d)$. In the square construction of the joint lower bound use a gap rectangle strictly inside $[1-d/2,1+d/2]$ of width comparable to $d$. Use side $r=c_0\min\{d,d^{1/2}N^{-1/4}\}$ for small fixed $c_0$ and perturb with amplitude $c/d$ instead of a fixed amplitude. The support $[1-d,1+d]$ and the preserved mean imply variance at most $d^2$. There are order $d/r^2$ squares. The observation density difference between neighbors has amplitude $O(r/d)$ on area $O(r^2)$, with a fixed lower bound on the baseline survival throughout the perturbed region. The one-observation chi-squared divergence is $O(r^4/d^2)$, so the product distance is at most $1/2$ by choice of $c_0$. Each decoding error costs order $r^3/d$ in the disjoint Lipschitz tests. Averaging over the signs gives joint $W_1$ risk of order at least $r$, as claimed.
+
+**Larger moment bounds.** Let $N\ge1$ and $M\ge2$. There exist positive constants depending only on $[a,b]$ such that the minimax expected joint $W_1$ error is comparable, uniformly in $(M,N)$, to
+$$
+ \min\left\{1,\ N^{-1/4}+\left(\frac{\log(2+M)}{N}\right)^{1/3}\right\}.
+$$
+Here the model class retains the conditional mean-one constraint and the integrated bound $\int s^2\,d\mu\le M$. With the conditional means still fixed at one but no common moment bound, the minimax error has constant order, even for height-independent laws each with compact support.
+
+**Upper bound.** The estimator is given by a fit of estimated expectations of Lipschitz tests, as in the sharp sampling proof. Fix $x_0\in[a,b]$. After subtracting the known contribution $\varphi(x,0)$ for a $1$-Lipschitz test, decompose its remainder into
+$$
+ F_0(s)=\varphi(x_0,s)-\varphi(x_0,0),\qquad
+ \Psi(x,s)=\varphi(x,s)-\varphi(x,0)-F_0(s).
+$$
+The latter is bounded by $\min\{2s,2(b-a)\}$ for $s\ge0$, and is uniformly Lipschitz in both coordinates. Extend it by clamping $x$ and by using $s_+$, then carry out exactly the earlier dyadic smoothing with $r_j=eR_j$, $R_j\le1/(8e)$. On the retained shells the approximation error sums to at most $Ce\int(1+s)\,d\mu=2Ce$. On discarded shells the error is at most $2(b-a)\mathbf1_{\{s>1/(16e)\}}$, whose expectation is $O_{a,b}(e)$ by the unit mean. The $s=0$ anchor costs $O(e)$. For shell $j$ the earlier integrated-variance bound, with the probability factor bounded by one, becomes $C/(Nr_j^2)$. The area is $O_{a,b}(R_j)$, so the expected absolute pairing error is at most $C_{a,b}/(\sqrt N\,e\sqrt{R_j})$. The sum over $j$ is bounded by $C_{a,b}/(\sqrt N e)$. Thus the residual can be estimated to expected error $C_{a,b}N^{-1/4}$ uniformly over tests, independent of $M$.
+
+For $F_0$, the observation marginal density is $g(y)=\Pr_\mu(s>y)$. It is nonincreasing with $0\le g\le1$, integral one and first moment at most $M/2$. By the tail identity, $\mathbb E F_0(s)=\int F_0'(y)g(y)\,dy$. Estimate $g$ by empirical bin counts divided by their lengths. Partition $[0,1]$ into bins of width at most $u$ using at most $\lceil1/u\rceil$ equal bins, for $0<u\le1/2$. Above one use endpoints $t_j=(1+u)^j$ through the first endpoint at least $M/u$, and set the estimate to zero above that endpoint. The tail contributes at most $u/2$ by the first moment. Replacing $g$ by its bin means on $[0,1]$ costs at most $u[g(0)-g(1)]$ in $L^1$ by monotonicity. On the geometric bins the cost is at most $\sum_j u t_j[g(t_j)-g(t_{j+1})]\le2u$. Indeed summation by parts bounds the sum by $u[g(1)+\sum_{j\ge1}(t_j-t_{j-1})g(t_j)]$, and the bracket is at most two. There are $O(u^{-1}\log(2+M/u))$ bins, and the sum of expected bin-mass fluctuations is at most the square root of the bin count divided by $N$, since the total probability is at most one. Thus the expected $L^1$ error is bounded by $C(u+\sqrt{\log(2+M/u)/(Nu)})$.
+
+Write $Q=\log(2+M)+\log(2+N)$. If $Q/N$ is small enough, take $u=(Q/N)^{1/3}$, so $\log(2+M/u)\le C Q$ and the density error is $O((Q/N)^{1/3})$. The target rate absorbs the $\log(2+N)$ term since $(\log(2+N)/N)^{1/3}\le C N^{-1/4}$. If $Q/N$ is bounded below, the target rate is bounded below by an absolute constant as well, by that same inequality. An estimate coupling every gap to one at the same height then gives the necessary constant upper bound. Use the same measurable fit within a countable dense set. The new histogram contribution is measurable and continuous in each normalized test under local uniform convergence because each integral over a bin uses the difference of $F_0$ at its endpoints. Its uniform error is bounded by the $L^1$ error above, since $|F'_0|\le1$.
+
+**Lower bound.** The compact lower bound in the sharp sampling theorem can be taken at $M=2$ and hence gives $c_{a,b}N^{-1/4}$ uniformly for $M\ge2$. To obtain the other term, fix $K$ and set $R_j=4^j$ and $m_j=1/(4KR_j)$ for $1\le j\le K$. Use a height-independent baseline gap law with mass $m_j$ uniformly spread on $[R_j,2R_j]$. Place the remaining mass at $s_*=(1-3/8)/(1-\sum_j m_j)\in(0,1)$, so the mean is one. In each bin choose $L$ disjoint subintervals of length $r_j=R_j/(2L)$ within its middle half. At each subinterval with left endpoint $v_{jk}$ add the density $c\theta_{jk}(m_j/R_j) C''((s-v_{jk})/r_j)$ for independent signs, where $C$ is nonzero smooth and supported in $(0,1)$. Small fixed $c>0$ ensures positivity. The mass and first moment of each perturbation vanish. If $2\cdot4^K\le M$, the mean and support give second moment at most $M$.
+
+Changing one sign changes the observation density on that subinterval by a function of amplitude at most $C_0(m_j/R_j)r_j$, by integration of the density perturbation. The neighbor densities there are at least a constant times $m_j$, since the baseline tail from the bin is at least $m_j/4$ and the perturbation is smaller for small $c$. Perturbations in other subintervals contribute no survival change there, by their zero masses. The one-observation chi-squared divergence is at most $C_1 m_j r_j^3/R_j^2=C_2/(KL^3)$, including the independent common height. Take $L=\max(1,\lceil C_3(N/K)^{1/3}\rceil)$ with large fixed $C_3$. Neighboring product laws have total variation distance at most $1/2$ by the same product and Cauchy–Schwarz inequalities as before.
+
+The test $r_j C((s-v_{jk})/r_j)$ gives a signed pairing with the target minus baseline of magnitude $c(m_j/R_j)r_j^2\int(C')^2=c_4/(KL^2)$. Arbitrary signed sums of these disjoint tests have uniformly bounded Lipschitz constants. The earlier sign-decoding argument therefore gives expected $W_1$ risk at least $c_5 KL/(KL^2)=c_5/L\ge c_6\min\{1,(K/N)^{1/3}\}$. For $M\ge8$ take $K=\lfloor\log_4(M/2)\rfloor$, comparable to $\log(2+M)$. For $2\le M<8$ the compact lower bound already controls the claimed rate. Combining the two lower bounds proves the result. Without a common moment bound take $K\ge N$, giving a constant lower bound for individually compactly supported laws. Coupling at the same height to the unit point mass gives a constant upper bound.
+
+For $5/4\le M\le2$, nesting between the two endpoint classes gives the uniform order $N^{-1/4}$.
+
+### Finite-band qubit readings {#ou-zeta-joint-gap-raw-qubit-error}
+
+The retained tests in the sharp sampling proof are $F=\partial_s q$, where the dyadic terms $q_j=\rho_{eR_j}*\psi_j$ have $R_j=2^j$ and $\|\partial_s\psi_j\|_\infty\le C$. To compare the observed and limiting laws, use the bounded metric
+$$
+ d_*\big((x,y),(x',y')\big)=|x-x'|+
+ \min\{1,|\log(1+y)-\log(1+y')|\}.
+$$
+This metric induces the usual product topology on $[a,b]\times[0,\infty)$.
+
+The retained supports of $F_j=\partial_s q_j$ have bounded overlap, and on each of them $1+y\le C R_j$. Convolution places one derivative on $\psi_j$ and the next on the kernel. Hence $\|F_j\|_\infty\le C$ and $|\partial_xF_j|+|\partial_yF_j|\le C/(eR_j)$. Summing the active terms gives $\|F\|_\infty\le C$, $|\partial_x F|\le C/e$ and $(1+y)|\partial_yF|\le C/e$. Integrate along each coordinate in turn. For the vertical coordinate integrate in $\log(1+y)$ when that difference is less than one, and use the bound on $F$ otherwise. Thus $F$ is $C/e$-Lipschitz for $d_*$ on the whole observation domain. The empirical coupling argument yields
+$$
+ \mathbb E W_1(\mu,\widehat\mu)\le C_{a,b,M}
+ \left(e+\frac{N^{-1/2}+W_{1,d_*}(\widehat\nu,\nu_\mu)}{e}\right).
+$$
+Here $W_{1,d_*}$ uses $d_*$ as its transport cost. Combine the empirical expectation bound for ideal data with the Lipschitz comparison by independently coupling each observation to an ideal one. The result applies directly to the untruncated observations.
+
+The fixed-band formula on scale prefixes gives convergence of all lower-rectangle probabilities for $(x,Z)$. The limit has uniform $x$ and conditional distribution function
+$$
+ \int_K f_{\sqrt{x}/v}\bigl(t\sqrt{x}(1+v^{-2})\bigr)\,dm(v),
+ \qquad dm(v)=\frac{\mathbf1_K(v)\,dv}{C_J(1+v^2)}.
+$$
+The conditional means give total mass one, and the distribution function is continuous in $t$. After the continuous map $(x,Z)\mapsto(x,2\sqrt{x}Z)$ this gives weak convergence, hence convergence in $W_{1,d_*}$ because $d_*$ is bounded. Denote the distance to this fixed-band limit for the exact finite-height angle law by $\Delta_{T,J}$.
+
+For the band error, at fixed $v$ couple $x/v^2$, uniform on $[a/v^2,b/v^2]$, to a point uniform on $[a,b]$ using the common part of their densities. On the common part use the same ideal equilibrium observation $Y_h$ at the shared height. Its candidate second coordinates are $Y_h$ and $Y_h/c_v$, where $c_v=(1+v^{-2})/2$. For all $Y_h\ge0$ their log displacement is at most $|\log c_v|$ since $(1+Y_h/c_v)/(1+Y_h)$ lies between $1$ and $1/c_v$. The first-coordinate cost and the unmatched probability are each $O_{a,b}(|v-1|)$. The bounded diameter controls the unmatched contribution. Integrate against the band mixture and use $\sup_K|v-1|=O(\sqrt\epsilon)$ to obtain a uniform bound $C_{a,b}\sqrt\epsilon$ for the near-band comparison. The estimate requires no pointwise height regularity or uniform conditional second moment.
+
+For the measured-angle term use the Pauli block experiment with $x=X/T^2$ uniform on $[a,b]$ and $B$ copies per block. Couple the actual and estimated distances at the same sampled scale and ordinate. The distance function and $\log(1+y)$ are $1$-Lipschitz, and the worst derivative of arcsine on the clipped mean interval is $(1-\sup J)^{-1/2}$. This factor is bounded uniformly for $J=[\epsilon,2\epsilon]$ with $0<\epsilon<1/4$. Since the variance of a Pauli outcome is at most one, the expected coupling cost in $d_*$ is at most $C_{a,b}D_T/\sqrt B$. With $\Delta_{T,J}\to0$ on the given gap-measure subsequence, the resulting bound is
+$$
+ \mathbb E W_1(\mu,\widehat\mu)\ \le\
+ C_{a,b,M}\bigl(N^{-1/4}+D_T^{1/2}B^{-1/4}
+                  +\Delta_{T,J}^{1/2}+\epsilon^{1/4}\bigr).
+$$
+Indeed choose $e=\min\{1/8,(N^{-1/2}+D_T/\sqrt B+\Delta_{T,J}+\sqrt\epsilon)^{1/2}\}$. If the unconstrained optimum exceeds $1/8$, use the uniform diameter bound of the target model class in $W_1$, which follows by coupling at the same height and using the unit means. With the ideal sample rate as target, the band contribution is then compatible with $\epsilon$ of order $N^{-1}$, provided the finite-height and copy terms meet the same accuracy.
