@@ -147,6 +147,22 @@ $$
 
 $c=1/2$ 时，三、四、五胞的单点读数直径依次为 $2/9$、$6/11$、$14/15$。[Wootters，式 (21)–(24)](https://doi.org/10.1007/s10701-010-9488-1) · [复算两到五胞及有理旋转](https://github.com/the-omega-institute/trureturing-experiments/blob/fec9a9a4fbb0d30ca863ecfc04ae43f760b38d17/experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py)
 
+对两个非空实因子，设维数为 $d,n$。若实半正定态 $B$ 对每个实秩一乘积投影的期望都与 $I_{dn}/(dn)$ 相同，则可取一个恰有 $\operatorname{rank}B$ 行的 Gram 因子 $G$，使 $G^{\mathsf T}G=dn B$。因子诱导的双线性映射 $(x,y)\mapsto G(x\otimes y)$ 保持两输入范数的乘积。反过来，任一这样的映射都给出同秩、迹为一的平坦态。[最小 Gram 因子](lean:D5/S3/Quantum/Foundation/FlatRealCompositionGram.exists_rank_gram_of_flat) · [归一化 Gram 等价](lean:D5/S3/Quantum/Foundation/FlatRealCompositionGram.normalized_gram_density_iff)
+
+每个固定基方向给出一组正交单位列。对相应的投影求和，并允许交换两个因子，可得
+$B\preceq I_{dn}/\max(d,n)$ 和 $\operatorname{Tr}(B^2)\le 1/\max(d,n)$。纯度达到上界当且仅当秩为 $\max(d,n)$。这样的态存在当且仅当存在输出维数为 $\max(d,n)$ 的保范双线性乘法。[纯度上界与秩等号](lean:D5/S3/Quantum/Foundation/RealProductBlockPurity.normalized_purity_bound_and_rank) · [乘法判据](lean:D5/S3/Quantum/Foundation/RealProductBlockPurity.purity_cap_attained_iff_norm_composition)
+
+当 $d=n=3$ 时，正性限制三个反对称块各自的平方 Frobenius 范数，给出更尖锐的上界 $7/27$。点积和叉积给出的秩四态达到上界，归一化非零谱为 $(1/3,2/9,2/9,2/9)$。有理回放可以逐项核对其产物。[三能级锐上界](lean:D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/QutritSharpPurity.sharp_flat_purity) · [精确回放](https://github.com/the-omega-institute/trureturing-experiments/pull/2334)
+
+若把旁观部分视为一个 $n$ 维实系统，测试条件可以加强为对该系统的任意实秩一投影都给出均匀态的读数。设 $n\ge1$，用二能级因子的两个计算基标签排列矩阵。实对称矩阵 $B$ 是满足这些实乘积统计的半正定态，当且仅当存在唯一的实反对称矩阵 $K$，使
+$$
+2nB=\begin{pmatrix} I_n&K\\K^{\mathsf T}&I_n\end{pmatrix},
+\qquad I_n-K^{\mathsf T}K\succeq0.
+$$
+此时 $\operatorname{rank}B=n+\operatorname{rank}(I_n-K^{\mathsf T}K)$，其中的缺陷矩阵由 $B$ 的右上块确定。 [唯一的分块与秩](lean:D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_iff_unique_skew_contraction)
+
+这个条件强制 $\operatorname{Tr}B=1$。纯度的最大值为 $1/n-(n\bmod2)/(2n^2)$，等号恰在秩为 $n+(n\bmod2)$ 时成立。要取到这两个界，可把 $K$ 选为互不重叠的二维四分之一转，并在奇数维补一个零方向。例如 $n=3$ 时，最大纯度为 $5/18$，对应最小秩为 $4$。 [纯度锐界](lean:D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_purity_sharp) · [等号与秩](lean:D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_purity_eq_iff_rank) · [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2340)
+
 把八个等概率钟记录平分为正负两组。用同样制备的钟测两个正交干涉模式：一个把八项等幅同相叠加，另一个将负组的四项反相。半捏合给出的概率分别为 $9/16$ 和 $1/16$。若同一制备上的质量计不接收钟的分组结果，对于预先选定的任一质量阈值，两组超过阈值的条件概率相差至多 $1-(\sqrt{9/16}-\sqrt{1/16})^2=3/4$。这个界可以达到：在一种两源制备中，钟的组别与源的正负标记以 $7/8$ 的概率一致。若独立校准还表明每种源制备内的质量均值与钟的组别无关，分组均值差至多为两源均值差的 $3/4$。检验这一预测需要同时校准钟的干涉概率与质量响应。[钟记录与质量分布](https://github.com/the-omega-institute/trureturing-experiments/blob/b9274adc17118a457fe2f3bdc12ab969058d7aab/experiments/quantum-geometry/interior-clock-mass/balanced-record-mass.md) · [径向质量响应](https://github.com/the-omega-institute/trureturing-experiments/blob/c996fa63316e5df6f7ac8e641ec5cc9d27c0a057/experiments/quantum-geometry/interior-clock-mass/radial-flux-mass.md)
 
 只占据三条等幅路径时，三对条纹的可见度和纯度也可能完全符合标量捏合。三条路径依次把同一真空模式位移到复平面上同一圆周的三个等分点，三个非对角元沿闭环的乘积便能带上一个重新选择路径相位也消不掉的相位。当位移后的平均占据数为 $\pi/(3\sqrt{3})$ 时，模型差别最大。即使重新拟合所有路径相位和 $\eta$，最小迹距离仍约为 $0.116559547$。用两个独立制备的拷贝测纯度，再用三个独立拷贝测循环置换的实部 $\operatorname{Tr}\rho^3$，即可检验模型。按泊松分布抽取一个经典随机整数来控制三条路径的相移，也能精确重现这个三路径态。把读数归因于引力辐射还需要独立的源与耦合校准。[三路径拟合与拷贝检验](https://github.com/the-omega-institute/trureturing-experiments/blob/3bdfca471cc2553f0feeac780675afa634aaa0bd/experiments/quantum-geometry/interior-clock-mass/tt-three-path-fit.md)
