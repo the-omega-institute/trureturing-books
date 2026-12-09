@@ -102,6 +102,67 @@ For the reverse estimate, truncate $e^{-nu^2}$ to $[-1,1]$. Plancherel and the s
 
 For $A\ge4$, choosing $n=\lceil\log_4 A\rceil$ bounds the error in the limiting squared gain by $(4\pi\lceil\log_4 A\rceil+4)/A^2$. This concerns the limiting gain obtained at each fixed $A$ under the cutoff assumptions above.
 
+### When the window shrinks with the cutoff {#sec-ou-gaussian-tail-signed-crossover}
+
+Let $A,Z\in\mathbb R$ and let $R$ be a real offset with probability law $\mu$, finite second moment, mean $m$ and variance $\sigma^2$. On the unit probability window $[-1,1]$ with measure $du/2$, let $C$ be the complex integral operator with kernel
+$$
+C(u,w)=\int_{\mathbb R}\cos\bigl(A(Z+r/2)(u-w)\bigr)\,d\mu(r).
+$$
+For a physical half-width $A>0$, the coordinates $x=Au$ and $y=Aw$ carry the normalized measure $dx/(2A)$.
+
+::: {.theorem #thm-ou-gaussian-tail-signed-covariance title="Mean-centered comparison for the signed gain" lean="D5/S3/Analytic/Fourier/SignedCosineCovariance.abs_norm_signedCovariance_sub_sinc_le"}
+The operator norm satisfies
+$$
+\left|\|C\|-\frac{1+|\operatorname{sinc}(2AZ+Am)|}{2}\right|
+\le \frac{1/3+1/\sqrt5}{8}\,A^2\sigma^2.
+$$
+Here $\operatorname{sinc}(0)=1$, and $\operatorname{sinc}(t)=\sin(t)/t$ for $t\ne0$.
+:::
+
+::: proof
+At offset $m$, the two unit phase vectors are $u\mapsto e^{\pm i A(Z+m/2)u}$. Their overlap is $\operatorname{sinc}(2AZ+Am)$. The two-vector Gram matrix has eigenvalues $1\pm|\operatorname{sinc}(2AZ+Am)|$, and the covariance gives each phase vector weight $1/2$. Centering at $m$ cancels the average linear Taylor term. The remaining kernel is bounded in absolute value by $A^2\sigma^2(u-w)^2/8$. The operator with kernel $(u-w)^2$ has norm $1/3+1/\sqrt5$, obtained from its action on the span of $1,u,u^2$.
+:::
+
+In the positive Gaussian tail of this appendix, $Z=vH^2$ and $R=2vH(\gamma-H)$ for $\gamma>H$, under weights proportional to $m_\gamma e^{-v\gamma^2}$. The strict-tail moment estimate gives $m\to1$ and $\sigma^2\to1$ in the stated cutoff regime. For moments through order two, multiply the density by $r^j$ and apply the same Stieltjes integration by parts, with the right-continuous count at $H$. The smooth normalized moments tend to $j!$ by dominated convergence. [Moment derivation](https://github.com/the-omega-institute/trureturing-books/issues/9196#issuecomment-7533406339) Thus if $A\to0$ and $AZ\to\tau<\infty$, the normalized squared gain tends to $(1+|\operatorname{sinc}(2\tau)|)/2$. The value is $1$ at $\tau=0$ and $1/2$ at $\tau=k\pi/2$ for integers $k\ge1$. In particular, $v=H^{-3/2}$ and $A=H^{-1}$ give gain tending to $1$, while the function $L(A)/2$ from the fixed-width limit tends to $1/2$ along the same widths.
+
+### Even and odd gains near a sinc zero {#sec-ou-gaussian-tail-sinc-parity}
+
+At a nonzero zero of the sinc overlap, the even and odd trial modes each have gain $1/2$ in the deterministic reference. A random offset changes the two gains by different amounts. Write $t=A(Z+m/2)$, $X=R-m$ and $d=t-b$, where $b=n\pi/2$ with $n\ge1$. Reflection of the unit window preserves the covariance, so the full gain is the larger of the two sector gains.
+
+For a fixed offset $u$, let $I_e(b,u)$ be the mean of $\cos(bx)\cos((b+u)x)$ under $dx/2$ on $[-1,1]$. Define $I_o(b,u)$ with the two sine factors. The even and odd reference vectors at frequency $b$ have squared norm $1/2$. The difference of the trial gains at frequency $b+u$ is therefore $2(I_e^2-I_o^2)$.
+
+::: {.theorem #thm-ou-gaussian-tail-parity-gap title="Finite error in the parity trial gap" lean="D5/S3/Analytic/Fourier/GaussianParityTrialGap.abs_trial_gap_sub_quadratic_le"}
+For $b>0$ with $\sin(2b)=0$ and every real $u$,
+$$
+\left|2\big(I_e(b,u)^2-I_o(b,u)^2\big)
+-\cos(2b)\left(\frac{u}{b}-\frac{u^2}{2b^2}\right)\right|
+\le \left(\frac{2}{3b}+\frac{7}{2b^3}\right)|u|^3 .
+$$
+:::
+
+::: proof
+The product-to-sum formulas give $I_e+I_o=\operatorname{sinc}(u)$ and $I_e-I_o=\operatorname{sinc}(2b+u)$. When $|u|\le b$, their doubled product equals $2\cos(2b)u\operatorname{sinc}(u)^2/(2b+u)$. The bounds $|\operatorname{sinc}(u)|\le1$ and $1-\operatorname{sinc}(u)\le u^2/6$ control replacement of the squared sinc by one. Expanding the remaining rational function through degree two gives a cubic remainder. On $|u|>b$, the absolute error is bounded by $2+|u|/b+u^2/(2b^2)\le 7|u|^3/(2b^3)$.
+:::
+
+Here the offset is $u=d+AX/2$. Let $k=2b$, $s=(-1)^n$, and suppose $d/A^2\to\kappa$, $\mathbb E X^2\to\sigma^2$, and the squared centered offsets are uniformly integrable as $A\to0$. The even and odd gains are
+$$
+g_{e,o}=\frac12+
+ A^2\left[-\frac{\sigma^2}{24}+\frac{\sigma^2}{8k^2}
+ \ \pm\ s\left(\frac{\kappa}{k}-\frac{\sigma^2}{4k^2}\right)\right]+o(A^2),
+$$
+with the plus sign for the even sector. A positive signed term gives even dominance and a negative term gives odd dominance for sufficiently small $A$.
+
+For this expansion, the exact trial gain in each sector is the expectation of $\tfrac12(\operatorname{sinc}(u)\pm\operatorname{sinc}(k+u))^2$, by product-to-sum. Taylor expansion under the expectation gives the displayed two coefficients. Indeed its second-order remainder, divided by $u^2$, tends to zero at zero and is bounded, so uniform integrability controls large offsets. Each unperturbed sector is a positive rank-one operator with gap $1/2$. If its perturbation has norm $\varepsilon$, a unit trial vector with orthogonal component of norm $r$ has Rayleigh quotient at most its value along the reference vector plus $2\varepsilon r-(1/2-2\varepsilon)r^2$. Completing the square bounds the gain error by $O(\varepsilon^2)$. Here $\varepsilon=O(A^2)$ by mean centering and the phase detuning. This transfers the trial expansion to the true gains.
+
+When the third absolute moment is finite, averaging the finite bound controls the signed gap directly. The quadratic part averages to $s[d/b-(d^2+A^2\operatorname{Var}(X)/4)/(2b^2)]$. Its error for the true gap is at most $(2/(3b)+7/(2b^3))\mathbb E|u|^3+4\varepsilon^2$ when $\varepsilon\le1/8$, since both gain errors from the Rayleigh estimate lie in $[0,4\varepsilon^2]$.
+
+With bounded fourth moments and exact tuning $d=A^2\operatorname{Var}(X)/(4k)$, the gain difference is
+$$
+g_e-g_o =
+\frac{sA^3\mathbb E X^3}{4}\left(\frac{1}{k^3}-\frac{1}{3k}\right)+O(A^4).
+$$
+This follows by expanding the exact trial difference $2\mathbb E[\operatorname{sinc}(u)\operatorname{sinc}(k+u)]$ one order further. The strict Gaussian tail has centered third moment tending to $2$, with bounded fourth moments by strict-tail Stieltjes integration. Under this tuning the even sector wins for odd $n$ and the odd one for even $n$. The tuning uses the actual mean and variance of the strict tail. [Derivation and examples](https://github.com/the-omega-institute/trureturing-books/issues/9221#issuecomment-7537751831)
+
 ## A calibrated readout of the matched geometric delay
 
 The matched one-turn and two-turn paths have overlap-clock gap $K\log\rho$. Choose gain $z/(HK\log\rho)$ in the log-clock input and register the one-turn center at zero. The two-turn center is then one in the scaled window. At $A=1$ their limiting normalized squared energies are $\pi/8$ and $\arctan(2)/4$. Their difference is greater than $0.115$, as checked by the interval replay. This is a calibrated energy comparison of the signed tail on a log-clock interval. [Exact overlap-clock gap](appendix-g-zero-pis-signed-pointer.md#ou-zero-pis-literal-seam-turns)
