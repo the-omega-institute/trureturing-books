@@ -171,16 +171,32 @@ $$
 
 If $r\le4h$, then $e=0$, $0\le s\le2h$, and $s\le h+a$; if $r\ge4h$, then $s=0$, $0\le e\le h$, and $e\le h+a$. In both cases $s+e\le h+a$ and $0\le b,c\le h$, so all seven reports are nonnegative and $r=3s+4d+5e$. The vectors $(1,1,1,-1,0)$, $(0,1,0,0,0)$, and $(0,0,0,0,1)$ have $h=1$ and respectively $r=2,3,5$, proving sharpness of the general lower bound, the $a=0$ lower bound, and the upper bound, without asserting arithmetic realization. The vector $(0,-1,1,1,0)$ also satisfies all seven reports, with $a=0,h=1,r=4$, but has a three-dimensional Artin pole. Even a simple zero of this input therefore need not exclude on-line Artin poles.
 
-**Central parity and the minimal double-zero obstruction (manual derivation).** The preceding simple-zero model belongs at a noncentral point on the line; $s=1/2$ has an additional functional-equation constraint. With the [completion convention below](#sec-ou-appb-a5-conductor-comparison), quadratic conductor-discriminant and induction at each infinite place give the full meromorphic identity $\Lambda_{E_2}=\Lambda_{F_2}\Lambda_H$: a split real place contributes $\Gamma_{\mathbb R}(s)$, a real place becoming complex contributes $\Gamma_{\mathbb R}(s+1)$, and a complex place contributes $\Gamma_{\mathbb C}(s)$. The classical completed Dedekind functional equations have sign $+1$, so meromorphic division gives $\Lambda_H(s)=\Lambda_H(1-s)$; $\Lambda_k$ and $\Lambda_M/\Lambda_k$ are likewise symmetric about $1/2$. This divides germs rather than point values at zeros and requires no GRH.
+**Central parity and the minimal double-zero obstruction (manual derivation).** The preceding simple-zero model belongs at a noncentral point on the line. At $s=1/2$, all five Artin orders $a,b,c,d,e$ are in fact even, including negative orders; this also uses the classical orthogonal root-number theorem. First consider the irreducible representations of $A_5$: the classes $1,2A,3A,5A,5B$ have sizes $1,15,20,12,12$. Put $\phi=(1+\sqrt5)/2$, $\phi'=1-\phi$. The four nontrivial character rows are
 
-The conductor and gamma factors are analytic units near $1/2$ and preserve orders. For a nonzero holomorphic germ $f(t)=t^m u(t)$ with $u(0)\ne0$ and $f(-t)=f(t)$, cancel $t^m$ off zero and let $t\to0$ to obtain $(-1)^m=1$. Together with the established strip holomorphy, this makes central $a,h,r$ nonnegative even integers; order zero is allowed. The **exact projection** of the seven nonnegative reports with these three central parity conditions is
+| Character | $1$ | $2A$ | $3A$ | $5A$ | $5B$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| $\chi_3$ | $3$ | $-1$ | $0$ | $\phi$ | $\phi'$ |
+| $\chi_3'$ | $3$ | $-1$ | $0$ | $\phi'$ | $\phi$ |
+| $\chi_4$ | $4$ | $0$ | $1$ | $-1$ | $-1$ |
+| $\chi_5$ | $5$ | $1$ | $-1$ | $0$ | $0$ |
+
+Squaring sends involutions to the identity, preserves the order-three class and exchanges the order-five classes. Every row therefore satisfies
+
+$$
+60\nu_\chi=\sum_{g\in A_5}\chi(g^2)
+=16\chi(1)+20\chi(3A)+12\bigl(\chi(5A)+\chi(5B)\bigr)=60.
+$$
+
+The trivial character does too. Frobenius-Schur indicator $\nu_\chi=1$ supplies a real model; averaging a positive real inner product makes it orthogonal. The Fröhlich-Queyrut theorem states that an orthogonal Artin representation over a number field has **global** root number $+1$; it assumes no Artin holomorphy and does not assert that every local root number is $+1$. This is a literature result, not formalized in this book (Fröhlich and Queyrut, *Inventiones Mathematicae* 20 (1973), 125-138, [DOI:10.1007/BF01404061](https://doi.org/10.1007/BF01404061); see also the global statement in Rohrlich, [Root numbers](https://math.bu.edu/people/rohrlich/pcmi.pdf), printed p.65, paragraph following Exercise 3.2). Self-duality thus gives completed meromorphic germs $\Lambda_\chi(1/2+t)=\Lambda_\chi(1/2-t)$.
+
+With the [completion convention below](#sec-ou-appb-a5-conductor-comparison), the conductor factor and $\Gamma_{\mathbb R}(s)$, $\Gamma_{\mathbb R}(s+1)$, $\Gamma_{\mathbb C}(s)$ are analytic units near $1/2$ and preserve orders. For a nonzero meromorphic germ $f(t)=t^m u(t)$ with $u(0)\ne0$ and $f(-t)=f(t)$, comparing the leading Laurent terms gives $(-1)^m=1$, including for negative integers $m$. All five orders are therefore even. The intermediate Dedekind equations control permutation-character order sums; the orthogonal theorem here supplies the individual Artin parities directly. Together with the established strip holomorphy, central $a,h,r$ are nonnegative even integers, with order zero allowed. The **exact projection** of the seven nonnegative reports with all Artin coordinates even is
 
 $$
 a,h,r\in 2\mathbb Z_{\ge0},\qquad
 \max(2h,3h-a)\le r\le5h.
 $$
 
-Necessity follows from the existing order bounds and the parity just proved. For sufficiency, halve any admissible triple, apply the preceding integer construction, and double all five coordinates. Thus every Artin coordinate can be even; the additional even-order conditions for intermediate-field zetas do not shrink this projection. It classifies germs under these constraints, not actual arithmetic central zeros.
+Necessity follows from the existing order bounds and the parity just proved. For sufficiency, halve any admissible triple, apply the preceding integer construction, and double all five coordinates; the intermediate-field zeta parity conditions hold automatically. It classifies germs under these constraints, not actual arithmetic central zeros.
 
 The pole obstruction survives even at the smallest positive central detector order $h=2$. Take
 
@@ -188,7 +204,7 @@ $$
 (a,b,c,d,e)=(0,-2,2,2,0),\qquad h=2,\qquad r=8.
 $$
 
-The seven reports are exactly $(0,0,2,0,2,0,4)$. With $t=s-1/2$, the completed local germs $(1,t^{-2},t^2,t^2,1)$ are reflection-even and satisfy every induced product identity and nonnegative subgroup report, yet the $\chi_3$ factor has a pole of order two. Dividing by the completion units preserves the orders. At $a=0,h=2$, the projected possibilities are exactly $r=6,8,10$; this model attains the middle value. It supplies no arithmetic Euler-product realization and prescribes no complete set of Artin root numbers for a fixed extension; the conclusion is that central parity still does not eliminate on-line poles.
+The seven reports are exactly $(0,0,2,0,2,0,4)$. With $t=s-1/2$, the completed local germs $(1,t^{-2},t^2,t^2,1)$ are reflection-even and satisfy every induced product identity and nonnegative subgroup report, yet the $\chi_3$ factor has a pole of order two. Dividing by the completion units preserves the orders. At $a=0,h=2$, the projected possibilities are exactly $r=6,8,10$; this model attains the middle value. It respects the global root-number parity above but supplies no arithmetic Euler-product realization; central parity still does not eliminate on-line poles.
 
 Minimality of fifteen is restricted to the universal observation model of a **single Hecke function induced from a subgroup linear character**. By Lagrange, proper subgroup orders above four can only be $5,6,10,12,15,20,30$; the last three would embed the simple group $A_5$ into a symmetric group of order below sixty through the coset action, so are impossible. An order-twelve subgroup must fix a point in the natural five-point action and is therefore $A_4$; order-ten and order-six subgroups normalize their unique Sylow five- and three-subgroups, giving $D_5,S_3$. Thus the complete induced rows at field indices below fifteen are as follows, listing repeated conjugate-character rows once.
 
@@ -397,7 +413,7 @@ $$
 
 Here $d=(q-\varepsilon)/2\ge0$ and $\sigma=j-\varepsilon\ge0$: this is immediate for $j\ge1$; when $j=0$, the interval forces $w$ even and hence $\varepsilon=0$. Substitution gives all seven nonnegative reports and precisely the prescribed $u,v,r$, proving that every fixed split $w=u+v$ attains the entire integer interval. Attainment still refers only to abstract germs. This is not a congruence restriction on all $r$: for example, $w=2$ allows $r=4,5,6$. The subfield-zeta order is exactly $z=\sigma+e=r-2w$, so $w\bmod2\le z\le w$; the pure $\chi_4$ model with $u=v=1$ already has $z=0,r=4$.
 
-If $w=1$, then $w=\sigma+2d+2e$ forces $d=e=0,\sigma=1$. Thus $b=u,c=v$: exactly one matching three-dimensional Artin factor has a simple zero, and all other nontrivial factors have order zero. At $w=2$ a pole is already possible: $(a,b,c,d,e)=(0,-1,1,1,0)$ gives $(u,v)=(0,2)$, $z=0,r=4$, and seven reports $(0,0,1,0,1,0,2)$. At a noncentral point on the line, ordinary germs $(1,t^{-1},t,t,1)$, $t=s-\rho$, realize all products and nonnegative reports while $\chi_3$ has a pole. Combined order two is therefore the smallest value allowing an on-line pole in this base-nonzero model; it need not be a common zero of $U,V$. The central point also obeys completed functional equations and actual root-number constraints; this does not classify that sublattice or assert arithmetic realization.
+If $w=1$, then $w=\sigma+2d+2e$ forces $d=e=0,\sigma=1$. Thus $b=u,c=v$: exactly one matching three-dimensional Artin factor has a simple zero, and all other nontrivial factors have order zero. At $w=2$ a pole is already possible: $(a,b,c,d,e)=(0,-1,1,1,0)$ gives $(u,v)=(0,2)$, $z=0,r=4$, and seven reports $(0,0,1,0,1,0,2)$. At a noncentral point on the line, ordinary germs $(1,t^{-1},t,t,1)$, $t=s-\rho$, realize all products and nonnegative reports while $\chi_3$ has a pole. Combined order two is therefore the smallest value allowing an on-line pole in this base-nonzero model; it need not be a common zero of $U,V$. The central even lattice is classified below; these germs still assert no arithmetic realization.
 
 **Sharp total pole depth, including base zeros.** The interval for $r$ does not by itself show which Artin factor supplies the order. Now fix nonnegative integers $a,u,v$, allowing the base zeta to vanish at the point. Put $x_+=\max(0,x)$, $m=\min(u,v)$, $\Delta=|u-v|$, and $w=u+v$. Define the total pole depth of the four nontrivial irreducible Artin factors, without dimension weights, by
 
@@ -439,7 +455,66 @@ Now $a+d=0$, $b+c=\Delta-2j\ge a$, and $b+c+d\ge0$; the remaining reports are no
 
 Thus $a,u,v$ alone exclude poles for every admissible vector exactly when $a=0$ and $|u-v|\le1$. A nonzero base recovers $\mathcal P\le\lfloor|u-v|/2\rfloor$, including common zeros of arbitrarily large equal multiplicity, without a simplicity assumption. An imbalance of two, $(u,v)=(0,2)$, first allows depth one. If $a>0$, even when $u=v=0$, the first witness family permits a quartic pole of depth $a$: balancing the quintic multiplicities cannot remove the effect of a base zero.
 
-**The exact fibre at fixed relative order.** Fix also an integer $r$ and put $Q=3w-r$. From $r=3b+3c+4d+5e$ and $t=d+e$, every admissible vector has the unique form
+**Joint quadratic and quintic Hecke vanishing orders.** Knowing the quadratic function $H$'s order $h$ as well distinguishes forced poles from merely possible ones. This remains a manual derivation (`ARGUED`). Let $\mathcal A_3,\mathcal A_3',\mathcal A_4,\mathcal A_5$ denote the ordinary meromorphic Artin functions of the four nontrivial irreducible characters. Subtracting the existing induction rows, with the inertia-invariant argument retaining ramified factors, gives full meromorphic-germ identities
+
+$$
+\begin{aligned}
+\mathcal A_3&=H/V,&\mathcal A_3'&=H/U,\\
+\mathcal A_4&=UV/(HT),&\mathcal A_5&=T.
+\end{aligned}
+$$
+
+These quotients mean meromorphic germs even at zeros, rather than division of point values. Order additivity and the existing $R=H^2UVT$ give
+
+$$
+\begin{aligned}
+b&=h-v,&c&=h-u,\\
+d&=w-h-e,&r&=2h+w+e.
+\end{aligned}
+$$
+
+The seven reports become exactly $a,e,a+w-h-e,2h-w,h-e,u,v$. Thus, for prescribed integers $a,h,u,v$, the admissible fibre is nonempty exactly when
+
+$$
+a,h,u,v\ge0,\qquad w\le2h,\qquad h\le a+w.
+$$
+
+Every vector is then uniquely $(a,h-v,h-u,w-h-e,e)$, with integer $e$ ranging from $0$ to $e_{\max}=\min(h,a+w-h)$. Necessity follows from the seven nonnegative entries; conversely, every $e$ in this interval makes all seven nonnegative, proving sufficiency and every boundary. Local power germs realize these orders without arithmetic realization. At the center, impose also the even Artin orders already proved above, so $h,u,v,r$ and $e$ must be even too.
+
+Put $C=(\max(u,v)-h)_+$. Since $w\le2h$, both cubic orders cannot be negative simultaneously, while $e\ge0$. The joint reports therefore give the exact depth
+
+$$
+\mathcal P=C+(e+h-w)_+.
+$$
+
+As $e$ increases along its complete integer interval, the right side increases by zero or one at each step. Hence, in the joint fibre without additional central parity conditions, the possible depths are every integer between
+
+$$
+\begin{aligned}
+\mathcal P_{\min}&=C+(h-w)_+,\\
+\mathcal P_{\max}&=C+\min(2h-w,a).
+\end{aligned}
+$$
+
+The lower endpoint occurs at $e=0$; the upper occurs at $e=e_{\max}$, since $(e_{\max}+h-w)_+=\min(2h-w,a)$ and both arguments of the latter minimum are nonnegative. This also proves that no intermediate depth is missed. The joint reports force a pole exactly when $h<\max(u,v)$ or $h>w$; they exclude poles for every admissible vector exactly when $h\ge\max(u,v)$ and ($a=0$ or $w=2h$). These are respectively the conditions $\mathcal P_{\min}>0$ and $\mathcal P_{\max}=0$.
+
+In particular, if the base is nonzero, so $a=0$, then $h\le w$ and $e\le w-h$, giving $d,e\ge0$. The depth bound becomes the exact identity
+
+$$
+\mathcal P=(\max(u,v)-h)_+\qquad(a=0).
+$$
+
+The $\chi_3$ factor has a pole exactly when $v>h$, of depth $v-h$; for $\chi_3'$ the condition is $u>h$. For example, the same $a=0,u=0,v=2$ forces depth one at $h=1$ but excludes every pole at $h=2$. Eliminating the unobserved $h$, whose allowed range is $\lceil w/2\rceil\le h\le w$, recovers exactly the preceding depth set $0,\ldots,\lfloor|u-v|/2\rfloor$. No actual Hecke vanishing orders are acquired here; a conditional criterion forcing a pole is not an arithmetic counterexample to Artin's conjecture.
+
+Adding the relative Dedekind order $r$ recovers every nontrivial Artin order:
+
+$$
+(b,c,d,e)=(h-v,h-u,2w+h-r,r-2h-w).
+$$
+
+Under the displayed feasibility conditions, the allowed $r$ are exactly the integers $2h+w\le r\le2h+w+e_{\max}$; this just rewrites $0\le e\le e_{\max}$, without an extra congruence condition. A base zero can still leave ambiguity before $r$ is observed: $(a,h,u,v)=(1,1,0,1)$ permits $(b,c,d,e)=(0,1,0,0),(0,1,-1,1)$, of depths zero and one, distinguished by $r=3,4$.
+
+**The exact fibre at fixed relative order.** If the quadratic order is unobserved and an integer $r$ is fixed along with $a,u,v$, put $Q=3w-r$. From $r=3b+3c+4d+5e$ and $t=d+e$, every admissible vector has the unique form
 
 $$
 (b,c,d,e)=(u-t,v-t,Q-t,2t-Q).
@@ -457,7 +532,28 @@ $$
 
 Floors and ceilings have their mathematical meaning for negative values too; no extra condition $t\ge0$ is allowed. The fibre is nonempty exactly when $t_-\le t_+$. Its minimum and maximum depths are then $\mathcal P(t_-),\mathcal P(t_+)$, since both terms are nondecreasing. Intermediate depths can be missing: beyond both $m,Q$, each unit increase in $t$ increases depth by two. For example, $(a,u,v,r)=(1,0,3,9)$ gives $Q=0$ and only $t=0,1$, with $(b,c,d,e)=(0,3,0,0),(-1,2,-1,2)$. The depth set is exactly $\{0,2\}$, rather than an integer interval; both have total Dedekind order $a+r=10$.
 
-Under the stated classical analytic inputs, the bound and fibre constraints apply to actual orders. All depth-attainment witnesses use only abstract germs $(z^a,z^b,z^c,z^d,z^e)$ at a noncentral point, with local coordinate $z=s-\rho$; they supply no number-field realization. At the center, completed functional-equation and root-number parity can restrict attained depths without invalidating the necessary bound. For $k=\mathbb Q$, frozen classical RH locates the base zeros; it neither removes those zeros nor supplies their simplicity.
+**The exact central even-depth classification.** At $s=1/2$, the five even orders supplied by the orthogonal root-number argument make the entire seven-report model exactly twice the integer model. Fix nonnegative even $a,u,v$, still leaving $r$ free. Scaling both the preceding bound and its witnesses gives
+
+$$
+\begin{aligned}
+\mathcal P&\in\{0,2,\ldots,F_c(a,u,v)\},\\
+F_c(a,u,v)&=2F(a/2,u/2,v/2)
+=\max\left(a,2\left\lfloor\frac{a+\Delta}{4}\right\rfloor\right).
+\end{aligned}
+$$
+
+Indeed, halving any admissible even vector preserves all seven nonnegative reports and halves its pole depth; conversely, doubling each integer-depth witness for the halved inputs attains every listed even depth. This proves the complete classification without a bounded-range assumption. Thus the central $a,u,v$ exclude poles for every admissible vector exactly when $a=0$ and $|u-v|\le2$. With the base nonzero, combined order $u+v=2$ excludes poles, and order four first permits one: the preceding $(0,-2,2,2,0)$ has $(u,v,r)=(0,4,8)$ and depth two.
+
+If $r$ is also fixed, odd $r$ is impossible; even $r$ makes $Q=3w-r$ even, and all four nontrivial coordinates in the unique parameterization are even exactly when $t$ is even. The exact central fibre is consequently
+
+$$
+2\left\lceil Q/4\right\rceil\le t\le
+2\left\lfloor t_+/2\right\rfloor,\qquad t\in2\mathbb Z.
+$$
+
+Here $t_+$ retains its preceding definition and signed floor/ceiling conventions; a lower endpoint exceeding the upper one means an empty fibre. The depth remains $\mathcal P(t)$. Beyond both breakpoints, successive allowed parameters differ by two and depths differ by four. For example, $(a,u,v,r)=(2,0,6,18)$ allows only $t=0,2$, with $(b,c,d,e)=(0,6,0,0),(-2,4,-2,4)$ and depths exactly $\{0,4\}$: depth two is absent. Both have total Dedekind order $a+r=20$. Reflection-even germs $z^{n_\chi}$ realize these local products and parity conditions.
+
+Under the stated classical analytic inputs, the bound and fibre constraints apply to actual orders. Depth attainment holds only in the abstract germ model, supplying no number field or global Euler product. For $k=\mathbb Q$, the center in fact has $a=0$ without RH: pairing the alternating series gives $\eta(1/2)=\sum_{n\ge1}((2n-1)^{-1/2}-(2n)^{-1/2})>0$, while $\eta(1/2)=(1-\sqrt2)\zeta(1/2)$, so $\zeta(1/2)<0$. No actual $u,v$ are computed. Still with $k=\mathbb Q$, frozen classical RH locates the remaining base zeros, neither removing them nor supplying their simplicity; the central classification also leaves nonabelian Hecke GRH open.
 
 ## Off-line Artin divisor confinement and the on-line obstruction
 
