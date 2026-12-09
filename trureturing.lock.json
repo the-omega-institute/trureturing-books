@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1a994151cded1df3887da5236eb62d3dd2b3f04f",
-  "pinned_at": "2026-12-09T14:49:15Z",
+  "commit": "3097d2a7c2222f95ba2f7c1dc87ecb5cae4c8cd4",
+  "pinned_at": "2026-12-09T15:45:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2521,24 +2521,24 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_early_scale",
       "kind": "theorem",
-      "statement_id": "sha256:d37f6bbd107c691969839bac5037f900d946f13a673d576be52e5334ed22bd8e",
-      "line": 619,
+      "statement_id": "sha256:e7bc78b5cf21a7edd23402a5887ad7b7085381b4a6843a785284834377e9bd20",
+      "line": 680,
       "signature": "theorem weighted_outer_early_scale {α β γ t : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) (ht : t ∈ Ioc 0 (1/2 : ℝ)) : let cost"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion",
       "kind": "theorem",
-      "statement_id": "sha256:d37f6bbd107c691969839bac5037f900d946f13a673d576be52e5334ed22bd8e",
-      "line": 386,
+      "statement_id": "sha256:e7bc78b5cf21a7edd23402a5887ad7b7085381b4a6843a785284834377e9bd20",
+      "line": 433,
       "signature": "theorem weighted_outer_endpoint_criterion {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedTransition.weighted_outer_unique_transition",
       "kind": "theorem",
-      "statement_id": "sha256:70699bf3a8460d24ae5b60ded1ef2ab50a8d3c482fa65f3ca3f59929179383f7",
-      "line": 511,
+      "statement_id": "sha256:9ba6bd1fd9a891cf72996dc91cc6a17e733840874e4f3b171b9f1cc7600f803d",
+      "line": 604,
       "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
       "axioms": [
         "Classical.choice",
@@ -19764,6 +19764,19 @@
       "statement_id": "sha256:f00bfdacada7651bf5d492ca0b883feb2b39125eb4cdaa070969c5340e13ec84",
       "line": 41,
       "signature": "theorem nonnegative_of_directional_schur_bound (S : Submodule 𝕜 H) (B K : H →ₗ[𝕜] H) [(S.map B).HasOrthogonalProjection] (coarse : X → ℝ) (residual : X → H) (β τ : ℝ) (hτ : β < τ) (hB : ∀ u v, inner 𝕜 (B u) v = inner 𝕜 u (B v)) (hK : ∀ u v, inner 𝕜 (K u) v = inner 𝕜 u (K v)) (hKFloor : ∀ u, -(β * ‖u‖ ^ 2) ≤ re (inner 𝕜 u (K u))) (hMean : ∀ w, B w ∈ Sᗮ → τ * ‖B w‖ ^ 2 ≤ ‖w‖ ^ 2) (hFinite : ∀ x (y : S), let solution",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/HilbertBasisRayleighGap.rayleigh_gap": {
+      "module": "D5/S3/HilbertOperators/HilbertBasisRayleighGap",
+      "name": "D5.S3.HilbertOperators.HilbertBasisRayleighGap.rayleigh_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:4b8b0aae026d6ef51319e4cca92206cbea1d81a1be674e3a470474492ff0a13f",
+      "line": 38,
+      "signature": "theorem rayleigh_gap (e : HilbertBasis ℕ 𝕜 H) (k : ℕ) (w : ℕ → ℝ≥0∞) (a b : ℝ≥0) (hab : a ≤ b) (hk : w k = (a : ℝ≥0∞)) (htail : ∀ i, k < i → (b : ℝ≥0∞) ≤ w i) (f : H) (horth : ∀ i, i < k → ⟪e i, f⟫_𝕜 = 0) : (a : ℝ≥0∞) * ‖f‖ₑ ^ 2 + ((b - a : ℝ≥0) : ℝ≥0∞) * ‖f - ⟪e k, f⟫_𝕜 • e k‖ₑ ^ 2 ≤ weightedMoment e w f ∧ (a < b → (weightedMoment e w f ≤ (a : ℝ≥0∞) * ‖f‖ₑ ^ 2 ↔ f = ⟪e k, f⟫_𝕜 • e k))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

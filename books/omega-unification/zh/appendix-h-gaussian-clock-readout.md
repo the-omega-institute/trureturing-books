@@ -167,6 +167,39 @@ $$
 
 有限的二阶频率矩给出 \(L^2(\mathbb R)\) 弱导数。因此零延拓有连续代表，并在原点取零。这使下界具有 Dirichlet 能量。为得到匹配的上界，取支撑于 \(\rho>0\) 的光滑频率包络，并在 \(t\) 坐标乘上固定高斯函数。该试探态在极限中给出相同的能量。 [书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9292#issuecomment-7547448332) · [Airy 积分恒等式](https://arxiv.org/pdf/0906.3666#page=21)
 
+### 宽窗中的高阶读出模态 {#sec-ou-gaussian-tail-airy-modes}
+
+书面证明给出了每个固定谱序号的宽窗展开。令 \(\mu_j(A)\) 为 \(P_A\) 的第 \(j\) 大特征值，按重数计，并记 \(\operatorname{Ai}\) 的负零点为 \(a_1>a_2>\cdots\)。先在固定 \(A\) 下取高斯截尾极限，再增大 \(A\)。对固定的 \(j\ge1\)，记 \(L=\log A\)，则
+$$
+A[2\pi-A\mu_j(A)]
+=4L+4\pi^{2/3}(-a_j)L^{1/3}+o(L^{1/3}),
+$$
+$$
+\mu_j(A)-\mu_{j+1}(A)
+=\frac{4\pi^{2/3}(a_j-a_{j+1})L^{1/3}}{A^2}
++o(L^{1/3}/A^2).
+$$
+去掉前 \(j-1\) 个读出模态后，\(P_A\) 的最大 Rayleigh 商为 \(\mu_j(A)\)。相邻谱隙为正，因此当 \(A\) 充分大时，每个固定序号的特征值都是单重的。
+
+令 \(k=(L-3\log L)/\pi\)、\(w=k^{1/3}\)。在变换后频率中，第 \(j\) 个缩放模态所在的一维子空间收敛到 \(p_j(\rho)=\operatorname{Ai}(\rho+a_j)/|\operatorname{Ai}'(a_j)|\) 在 \(\rho>0\) 上的零延拓所张成的子空间。这里收敛指两个正交投影的算子范数之差趋于零。物理频率中的缩放模态对应的投影，收敛到 \(p_j\) 经 Airy 变换所得的一维子空间的投影。
+
+为求变分上界，将一个固定的 \(j\) 维光滑包络空间映射为高斯衰减的试探态。Gram 矩阵和能量矩阵的收敛给出该试探空间单位球面上范数和能量的一致收敛。为求下界，对前 \(j\) 个特征向量提取同一子列。有界能量的紧性论证给出强收敛，并保留这些向量的正交性。极限 \(j\) 维空间的最大 Airy 能量至少为 \(-a_j\)。
+
+::: {.theorem #thm-ou-gaussian-tail-airy-gap title="谱隙控制所选模态之外的残差" lean="D5/S3/HilbertOperators/HilbertBasisRayleighGap.rayleigh_gap"}
+设 \((e_i)_{i\ge0}\) 为实或复内积空间的一组 Hilbert 基。设 \(w_i\in[0,\infty]\)、\(0\le a\le b<\infty\)，且 \(w_k=a\)、当 \(i>k\) 时 \(w_i\ge b\)。若对 \(i<k\) 有 \(\langle e_i,f\rangle=0\)，则在扩充非负实数中有
+$$
+\sum_{i\ge0}w_i|\langle e_i,f\rangle|^2
+\ge a\|f\|^2+(b-a)\|f-\langle e_k,f\rangle e_k\|^2.
+$$
+当 \(a<b\) 时，上式左侧至多为 \(a\|f\|^2\)，当且仅当 \(f=\langle e_k,f\rangle e_k\)。
+:::
+
+::: proof
+减去第 \(k\) 个分量后，第 \(k\) 个坐标为零，后续坐标保持原值。前面的坐标由假设为零。分别对原向量和残差应用 Parseval 恒等式。所有非零坐标的权重至少为 \(a\)，后续坐标的权重再至少增加 \(b-a\)。谱隙严格为正时，达到能量阈值迫使残差为零。若向量在所选特征方向上，能量等于该阈值。
+:::
+
+在 Dirichlet Airy 基下应用谱隙估计。第 \(j\) 个极限模态的前 \(j-1\) 个坐标为零，能量至多为 \(-a_j\)，正谱隙迫使它在第 \(j\) 个特征方向之外的分量为零。若改为在缩放后的变换频率中要求与前 \(j-1\) 个极限模态正交，也得到相同的极限增益和模态。 [固定阶数的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9314#issuecomment-7551745410) · [经典 Dirichlet 谱](https://arxiv.org/abs/2205.09275)
+
 ### 观测窗随截尾点缩小时 {#sec-ou-gaussian-tail-signed-crossover}
 
 令 $A,Z\in\mathbb R$。实偏移量 $R$ 的概率律为 $\mu$，且二阶矩有限。记均值和方差为 $m$ 与 $\sigma^2$。在带测度 $du/2$ 的单位概率窗 $[-1,1]$ 上，设 $C$ 是具有下列核的复积分算子。

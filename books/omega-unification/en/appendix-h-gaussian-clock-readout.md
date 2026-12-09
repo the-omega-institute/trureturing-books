@@ -167,6 +167,39 @@ Choose a subsequence along which the sum approaches its lower limit. Strong \(L^
 
 The finite second frequency moment gives a weak derivative in \(L^2(\mathbb R)\). The zero extension is therefore continuous and has zero trace at the origin. This gives the Dirichlet energy in the lower bound. For the matching upper bound, a smooth frequency envelope supported in \(\rho>0\), multiplied in \(t\) by a fixed Gaussian, gives the same energy in the limit. [Written proof](https://github.com/the-omega-institute/trureturing-books/issues/9292#issuecomment-7547448332) · [Airy integral identity](https://arxiv.org/pdf/0906.3666#page=21)
 
+### Higher readout modes in a wide window {#sec-ou-gaussian-tail-airy-modes}
+
+The written proof gives the wide-window expansion at every fixed spectral index. Write \(\mu_j(A)\) for the \(j\)-th largest eigenvalue of \(P_A\), counted with multiplicity, and write \(a_1>a_2>\cdots\) for the negative zeros of \(\operatorname{Ai}\). The Gaussian cutoff limit is taken at fixed \(A\), before \(A\) grows. For fixed \(j\ge1\) and \(L=\log A\),
+$$
+A[2\pi-A\mu_j(A)]
+=4L+4\pi^{2/3}(-a_j)L^{1/3}+o(L^{1/3}),
+$$
+$$
+\mu_j(A)-\mu_{j+1}(A)
+=\frac{4\pi^{2/3}(a_j-a_{j+1})L^{1/3}}{A^2}
++o(L^{1/3}/A^2).
+$$
+Removing the first \(j-1\) readout modes leaves \(\mu_j(A)\) as the maximal Rayleigh quotient of \(P_A\). The positive adjacent gaps give a simple eigenvalue at each fixed index for sufficiently large \(A\).
+
+Let \(k=(L-3\log L)/\pi\) and \(w=k^{1/3}\). The rescaled transformed-frequency profile at index \(j\) converges as a line in \(L^2(\mathbb R)\) to the zero extension of \(p_j(\rho)=\operatorname{Ai}(\rho+a_j)/|\operatorname{Ai}'(a_j)|\) for \(\rho>0\). Here convergence of lines means operator-norm convergence of their orthogonal projections. The rescaled physical-frequency line converges to the projection onto the Airy transfer of \(p_j\).
+
+For the upper variational bound, map a fixed \(j\)-dimensional space of smooth envelopes to Gaussian-damped trial states. The norms and energies converge uniformly on the unit sphere of that trial space, by convergence of the Gram and form matrices. For the lower bound, extract a common subsequence for the first \(j\) eigenvectors. The bounded-energy compactness argument gives strong convergence and preserves their orthogonality. The limiting \(j\)-dimensional span has maximal Airy energy at least \(-a_j\).
+
+::: {.theorem #thm-ou-gaussian-tail-airy-gap title="A spectral gap bounds the residual off the selected mode" lean="D5/S3/HilbertOperators/HilbertBasisRayleighGap.rayleigh_gap"}
+Let \((e_i)_{i\ge0}\) be a Hilbert basis of a real or complex inner product space. Let \(w_i\in[0,\infty]\), let \(0\le a\le b<\infty\), and suppose \(w_k=a\) and \(w_i\ge b\) for \(i>k\). If \(\langle e_i,f\rangle=0\) for \(i<k\), then, in the extended nonnegative reals,
+$$
+\sum_{i\ge0}w_i|\langle e_i,f\rangle|^2
+\ge a\|f\|^2+(b-a)\|f-\langle e_k,f\rangle e_k\|^2.
+$$
+When \(a<b\), the sum is at most \(a\|f\|^2\) precisely when \(f=\langle e_k,f\rangle e_k\).
+:::
+
+::: proof
+Subtracting the \(k\)-th component leaves the coordinates with \(i>k\) unchanged and makes the \(k\)-th coordinate zero. The earlier coordinates vanish by assumption. Apply Parseval to the vector and to its residual. The weight \(a\) bounds the energy in all nonzero coordinates from below, and \(b-a\) is the extra lower bound on the later coordinates. A strictly positive gap forces the residual to vanish at the threshold. On the selected eigenline the energy equals the threshold.
+:::
+
+Apply the spectral gap estimate in the Dirichlet Airy basis. The first \(j-1\) coordinates vanish in the \(j\)-th limiting mode. Its energy is at most \(-a_j\), so the positive gap forces the residual off the \(j\)-th eigenline to vanish. The same limiting gain and mode hold if the earlier modes are removed by imposing orthogonality to the first \(j-1\) limiting profiles in the rescaled transformed frequency. [Written fixed-rank proof](https://github.com/the-omega-institute/trureturing-books/issues/9314#issuecomment-7551745410) · [Classical Dirichlet spectrum](https://arxiv.org/abs/2205.09275)
+
 ### When the window shrinks with the cutoff {#sec-ou-gaussian-tail-signed-crossover}
 
 Let $A,Z\in\mathbb R$ and let $R$ be a real offset with probability law $\mu$, finite second moment, mean $m$ and variance $\sigma^2$. On the unit probability window $[-1,1]$ with measure $du/2$, let $C$ be the complex integral operator with kernel
