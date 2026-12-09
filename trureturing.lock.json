@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1a7c26a49ede2db1af8644667c893d70a5e351ab",
-  "pinned_at": "2026-12-09T12:32:43Z",
+  "commit": "0baa2b6e7e12c650483481d129b8591e4a78d5a0",
+  "pinned_at": "2026-12-09T13:17:01Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2073,18 +2073,26 @@
         "propext"
       ]
     },
-    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty.weighted_moving_scale_penalty": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedMovingScalePenalty.weighted_moving_scale_penalty",
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedActualCapPenalty.weighted_actual_cap_penalty": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedActualCapPenalty",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedActualCapPenalty.weighted_actual_cap_penalty",
       "kind": "theorem",
-      "statement_id": "sha256:eece6db338ea4e77c19a4189a76e254ba59d0c709128b21c25e5cbfa4cfbaf7c",
-      "line": 517,
-      "signature": "theorem weighted_moving_scale_penalty {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ × ℝ → ℝ × ℝ) (hopt : ∀ p ∈ Ioc (0 : ℝ) 1 ×ˢ Iic α, opt p ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - p.2) p.1 z.1 z.2) legalRatios (opt p)) : let x",
+      "statement_id": "sha256:796143286d8e732a7e4280593a6460c9782626785b0dfa7d99e3a1ed4b072153",
+      "line": 162,
+      "signature": "theorem weighted_actual_cap_penalty {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ × ℝ → ℝ × ℝ) (hopt : ∀ p ∈ Ioc (0 : ℝ) 1 ×ˢ Iic α, opt p ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - p.2) p.1 z.1 z.2) legalRatios (opt p)) : let x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty.weighted_moving_scale_penalty": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedMovingScalePenalty.weighted_moving_scale_penalty",
+      "kind": "theorem",
+      "statement_id": "sha256:d1c80739daea021f11d62713eed54bafdfc92007d174b8e81a1cdccc5bb76229",
+      "line": 517,
+      "signature": "theorem weighted_moving_scale_penalty {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ × ℝ → ℝ × ℝ) (hopt : ∀ p ∈ Ioc (0 : ℝ) 1 ×ˢ Iic α, opt p ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - p.2) p.1 z.1 z.2) legalRatios (opt p)) : let x"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic.weighted_outer_root_cubic": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic",
@@ -2129,7 +2137,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedQuadraticCapPenalty",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedQuadraticCapPenalty.weighted_quartic_moving_cap",
       "kind": "theorem",
-      "statement_id": "sha256:b221cc941d35227e4b0f8baad6bfb842b2a6e2d41fed0ed64a112c050d6e29d4",
+      "statement_id": "sha256:bb11e92aab6a6e9fb853df7c76f629585e8f2572898c6aefd28486ac781c005b",
       "line": 106,
       "signature": "theorem weighted_quartic_moving_cap {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (offset : ℝ) (opt : ℝ × ℝ → ℝ × ℝ) (hopt : ∀ p ∈ Ioc (0 : ℝ) 1 ×ˢ Iic α, opt p ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - p.2) p.1 z.1 z.2) legalRatios (opt p)) : let x",
       "axioms": [
@@ -17147,7 +17155,7 @@
       "module": "D5/S3/Geometry/Orthogonality/RationalHalfFidelity",
       "name": "D5.S3.Geometry.Orthogonality.RationalHalfFidelity.characterization",
       "kind": "theorem",
-      "statement_id": "sha256:50616cd44630b681df7720edb30ccae913d8e1b898106a7821d2dfae4f12267b",
+      "statement_id": "sha256:f219874a999660db07dde916af4ef657d51556fddc5940f2bfadf7bf0cf12bd2",
       "line": 301,
       "signature": "theorem characterization : HalfFidelityLaw (quadraticProbe (ι",
       "axioms": [
