@@ -686,3 +686,40 @@ $$
                   +\Delta_{T,J}^{1/2}+\epsilon^{1/4}\bigr).
 $$
 Indeed choose $e=\min\{1/8,(N^{-1/2}+D_T/\sqrt B+\Delta_{T,J}+\sqrt\epsilon)^{1/2}\}$. If the unconstrained optimum exceeds $1/8$, use the uniform diameter bound of the target model class in $W_1$, which follows by coupling at the same height and using the unit means. With the ideal sample rate as target, the band contribution is then compatible with $\epsilon$ of order $N^{-1}$, provided the finite-height and copy terms meet the same accuracy.
+
+### Second-order error of Pauli block readings {#ou-zeta-joint-gap-pauli-bias}
+
+In the independent Pauli block experiment, clip the sample mean to $[-3/4,3/4]$, so the true mean is a fixed distance from either clipping endpoint when $\sup J\le1/2$. Use the nearest reflected reference query and the finite-height output factor $w_T(x)=2\sqrt{x}\rho_T(\sqrt x)$. [Finite-height normalization](appendix-g-arc-body-reflection-quotient.md#ou-zeta-finite-height-gap-transfer)
+
+For the sharp sampling estimator with tolerance parameter $0<e\le1/8$, the mean error introduced by using $B$ Pauli copies in a block is at most $C D_T^2/(B e^2)$ uniformly for $J=[\epsilon,2\epsilon]$ in a fixed narrow range and $T\sqrt\epsilon$ sufficiently large. Let $\eta_{\rm model}$ be the $W_{1,d_*}$ distance from the exact-angle law to the target equilibrium observation law. The expected recovery error is at most
+$$
+ C\left(e+\frac{N^{-1/2}+\eta_{\rm model}}{e}
+           +\frac{D_T^2}{B e^2}\right).
+$$
+Choosing $e$ of order $N^{-1/4}$ when the model discrepancy is $O(N^{-1/2})$ now permits $B$ of order $D_T^2N^{3/4}$.
+
+**Kinks of the nearest-reference distance.** For each exact scale $x$ the angular distance as a function of the query angle is continuous and piecewise affine with slopes of absolute value one. Its kinks are the reflected reference angles and the midpoints of adjacent distinct reference angles. Let $A$ be $D_T$ times the distance from the true query angle to the nearest kink. For a randomly sampled scale and actual zero occurrence,
+$$
+ \Pr(A\le u)\le C_{a,b,I}u \qquad(u\ge0),
+$$
+uniformly in the narrow band. To prove this, the scales at which the true angle lies within $u/D_T$ of a reference angle $-\theta_h(x)$ satisfy $|\theta_g(x)+\theta_h(x)|\le u/D_T$. For a midpoint the function is $\theta_g(x)+(\theta_h(x)+\theta_{h'}(x))/2$. Each function is strictly increasing with derivative bounded below on the compact ordinate and scale ranges, so the preimage has length $O(u/D_T)$ even if some scales make the labels ineligible.
+
+Count only label pairs or triples simultaneously eligible somewhere. Any two eligible ordinates lie within $O(\sqrt\epsilon)$ of one another in scaled height. The Riemann–von Mangoldt count bounds the number of occurrences in such a window by $O(D_T\sqrt\epsilon)$ for $T\sqrt\epsilon$ above a fixed constant. The number of possible single reference labels and the number of possible adjacent reference pairs are both $O(D_T)$. Within a connected band component the adjacent distinct ordinates are adjacent in the full ordered list of distinct ordinates. Between the two components, the pair consists of the last ordinate of the lower component and the first of the upper one. As $x$ varies, both endpoint indices move monotonically since the band boundaries are increasing multiples of $\sqrt x$. They therefore produce only $O(D_T)$ different pairs. Choices at a crossing scale can be ignored since the scale is continuous. Repetitions affect the actual occurrence weights, while the distinct reference list determines the kinks. Multiplying the $O(D_T^2\sqrt\epsilon)$ total candidate combinations by the preimage length and the actual per-occurrence weight $O((D_T\sqrt\epsilon)^{-1})$ gives the margin bound.
+
+**Bias of the smoothed tests.** Write $\Delta$ for the estimated angle minus the true angle. For each exact $(x,g)$, $\mathbb E\Delta=O(B^{-1})$ and $\mathbb E\Delta^2=O(B^{-1})$. Indeed the clipped arcsine map is smooth in a fixed neighborhood of the true mean with bounded first and second derivatives. The unclipped sample mean has zero centered first moment and variance at most $B^{-1}$. Outside that neighborhood its probability is exponentially small, so the Taylor remainder and clipping bias obey the same first and second moment bounds. The map is globally Lipschitz, giving conditional tails of $D_T|\Delta|$ bounded by $2\exp(-c z^2/\lambda^2)$ at level $z$, where $\lambda=D_T/\sqrt B$.
+
+Let $d_x$ be the nearest-angle distance function at scale $x$. For its slope $\sigma\in\{-1,1\}$ at the true query away from kinks,
+$$
+ d_x(\theta+\Delta)-d_x(\theta)=\sigma\Delta+R,
+ \qquad |R|\le2|\Delta|\mathbf1_{\{D_T|\Delta|\ge A\}}.
+$$
+Any slope convention at a kink is harmless since the margin gives zero mass there. Put $U=D_T|\Delta|$. Conditional integration of the tail gives
+$$
+ \mathbb E[U\mathbf1_{\{U\ge A\}}\mid x,g]
+ \le 2 A e^{-cA^2/\lambda^2}+2\int_A^\infty e^{-cz^2/\lambda^2}\,dz.
+$$
+The first term is bounded by $C\lambda e^{-c'A^2/\lambda^2}$, whose expectation is $O(\lambda^2)$ by the margin. For the second term interchange the expectation and integral and apply $\Pr(A\le z)\le Cz$. This gives $D_T\mathbb E|R|=O(\lambda^2)$.
+
+For the retained estimating test $F(x,y)=\partial_s q(x,y)$, the kernel derivative bounds and bounded overlap give $\|F_y\|_\infty\le C/e$ and $\|F_{yy}\|_\infty\le C/e^2$. Taylor-expand $F$ from the true output to the measured output at the same $x$. The first-order expectation through $\sigma\Delta$ is $O(D_T/(Be))$, the kink remainder contributes $O(\lambda^2/e)$, and the second-order Taylor term is $O(\lambda^2/e^2)$. The last order controls all three since $D_T\ge1$ and $e\le1$. This proves the claimed uniform bias.
+
+For empirical fluctuations, apply the estimator shell argument directly to the measured law. Its height marginal remains uniform. On shell $j$, use only probability at most one and area $O(R_j)$ with radius $eR_j$. The integrated variance is at most $C/(Ne^2R_j^2)$, yielding expected absolute pairing error at most $C/(\sqrt N e\sqrt{R_j})$. Its sum gives the usual $N^{-1/2}/e$ term without a moment assumption on measured outputs. The model discrepancy for the ideal exact-angle law still enters as $\eta_{\rm model}/e$. The probability-valued measurable fit is the same one used for the sharp bound.
