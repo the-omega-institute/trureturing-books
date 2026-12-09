@@ -261,7 +261,7 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 
 每个复数 $a+ib$ 都可换成行向量分别为 $(a,-b),(b,a)$ 的实二阶矩阵。对一个复联合态作此替换再除以二，便得到迹一的实联合态，母胞块的范数平方与全局纯度同时减半。这个逐态构造把子系统从 $h$ 个复能级增至 $2h$ 个实能级，并保留同一张母胞表。 [实化的 Lean 验证](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/Realification.realify_density)上述四标签例在 $h=1$ 时达到这个倍数。[有理反例与最近实态距离](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427200291)
 
-::: {.proposition #prop-klein64-unbounded-child title="八个母标签所需的精确子系统维数无上界" status="written-proof" proof="pf-klein64-unbounded-child" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Unbounded exact child dimension on eight labels" request="https://github.com/the-omega-institute/trureturing-requests/issues/1512"}
+::: {.proposition #prop-klein64-unbounded-child title="八个母标签所需的精确子系统维数无上界" lean="D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/ExactChildDimension.exact_child_dimension D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/RationalDistance.indexed_variation D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralLimit.tetrahedral_limit"}
 对每个整数 $k\ge1$，同一组 $64$ 个胞上都有一张有理概率表 $p_k$，使精确实现所需的最小子系统维数为 $k+1$。存在一张单用母系统即可得到的表 $p_\infty$，满足 $\operatorname{TV}(p_k,p_\infty)=\delta+\delta^2$，其中 $\delta=1/(4k+2)$。取 $k=100$，精确实现需要 $101$ 个能级，但与 $p_\infty$ 的总变差距离仅为 $403/161604<0.0025$。
 :::
 
@@ -275,7 +275,7 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 
 ### 四面体选胞表需要哪些数？ {#klein64-rational-tetrahedron}
 
-把八个母标签配成四对。每个对角胞的概率为 $1/16$，同一对中两个不同标签之间为零。来自不同对的两个标签同号时为 $1/48$，异号时为 $1/24$。取量子比特 Bloch 球上四个正四面体顶点及其对跖点，八个单位自旋向量的 Gram 矩阵经迹一归一化就给出这张表。若要求制备态的实部与虚部逐项有理，还需要多少子能级？
+把八个母标签配成四对。每个对角胞的概率为 $1/32$，同一对中两个不同标签之间为零。来自不同对的两个标签同号时为 $1/96$，异号时为 $1/48$。取量子比特 Bloch 球上四个正四面体顶点及其对跖点，八个单位自旋向量的 Gram 矩阵经迹一归一化就给出这张表。若要求制备态的实部与虚部逐项有理，还需要多少子能级？
 
 ::: {.theorem #thm-klein64-gaussian-tetra title="四面体表的有理实现" status="written-proof" proof="pf-klein64-gaussian-tetra" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Rational realizations of the tetrahedral table" request="https://github.com/the-omega-institute/trureturing-requests/issues/1518"}
 按母胞块的 Frobenius 范数平方归一化读数。若联合密度矩阵的条目限于高斯有理数 $\mathbb Q(i)$，则精确给出这张表所需的最小子系统维数为二。若条目限于实有理数，所需的最小维数恰为三。
