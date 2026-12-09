@@ -154,3 +154,51 @@ If $\alpha^2/h^3\ge\log(1/h)$, heat conservation and Gaussian tails give a heigh
 ### Comparing the two physical changes at equal tilt
 
 Give the two experiments the same tilt magnitude $0<\varepsilon\le c\theta$ from their own nominal axes. At widths $h\lesssim\theta$ their squared Hellinger ratio $H_{\mathrm{added}}^2/H_{\mathrm{order}}^2$ is of order $\theta^{-2}$. The logarithms in their thin-band formulas are comparable. When $h\le\theta\varepsilon$, their difference is at most $\log(1/\theta)$, which is controlled by $1+\log(1/\varepsilon)$, and for larger $h$ the denominators inside the logarithms are comparable. At widths above a fixed sufficiently large multiple of $\theta$, the ratio is of order $\theta^{-2}h[1+\log(1/h)]+h^{-2}$. Its minimum over the allowed widths has order $\theta^{-4/3}[1+\log(1/\theta)]^{2/3}$, attained up to constants at $h$ of order $\theta^{2/3}[1+\log(1/\theta)]^{-1/3}$. The two terms balance there, and $h[1+\log(1/h)]$ increases for $h<1$. The order-reversal sample count exceeds the added-pair sample count by these same orders.
+
+## Fisher coefficients at the balanced horizontal width
+
+Consider the horizontal-limit preparation with $\alpha/h\to0$ and $h\to0$. Along a convergent transverse direction $b$ near $z$, let $M=b\cdot M_i$ be the signed mass of the rescaled equatorial profile and $m_i$ the common positive side mean. The heated equatorial contribution at $u=ht$, multiplied by $h/\alpha$, tends to $M\varphi_2(t)$, where $\varphi_2$ is the centered normal density of variance two. The height derivative, multiplied by $h^2/\alpha$, tends to $M\varphi_2'(t)$. The local heat-kernel expansion in the height coordinate gives these limits, because the pulse support $|u'|\le\alpha$ collapses at scale $h$ and its signed mass divided by $\alpha$ tends to $M$. The Gaussian derivative bound controls the integral tails. The full heated density in this central window tends to $m_i$.
+
+For Fisher information of a unit horizontal rotation, the height speed squared has azimuthal average $(1-u^2)/2$. The height measure is $du/2$. The pulse contribution therefore equals $\alpha^2/h^3$ times a coefficient tending to
+$$
+C_i(b)=\frac{(b\cdot M_i)^2}{4m_i}\int_{\mathbb R}\varphi_2'(t)^2\,dt
+      =\frac{(b\cdot M_i)^2}{32m_i\sqrt{2\pi}}.
+$$
+The cross term with the regular derivative is $O(\alpha/h)=o(1)$, since the latter is bounded in the equatorial strip, the pulse derivative has $L^1$ norm $O(\alpha/h)$, and its tail outside the strip is exponentially small. Replacing the full density by the regular density in the regular Fisher denominator changes its integral by $o(1)$ for the same reason.
+
+### The four regular cusp pairs
+
+At the nominal axis $a=y$, the remaining positive critical heights are $t_k=\sqrt{1-z_k^2}$ for $z_k=-(3-k)/4$, $k=0,1,2$, and $t_{\mathrm{mer}}=1/\sqrt2$. The three latitude heights combine maxima from opposite latitude circles. With $f(k,j)$ the density at southern address $8k+j$, their polar-minus-interior weights are
+$$
+W_k=\sum_{j\in\{1,2,5,6\}}\bigl[f(k,j)-f(k+1,j)\bigr].
+$$
+The remaining height combines the maxima from $x=y$ and $x=-y$. The extra caps before that endpoint have outside sectors $0,3$ and inside sectors $1,2$ on the southern equatorial band, with the northern values taken from the sectors shifted by four. Hence its weight is
+$$
+W_{\mathrm{mer}}=f(3,0)-f(3,1)+f(3,3)-f(3,2)+f(3,4)-f(3,5)+f(3,7)-f(3,6).
+$$
+For a supporting circle of radius $R$ and projected amplitude $A$ with maximum at height $t$, the squared longitude root coefficient is $2R^2/[A(1-t^2)]$. The height derivative coefficient is that root coefficient times the signed jump sum divided by $4\pi$. Thus the logarithmic Fisher coefficient of all ordinary cusp pairs is
+$$
+K_i=\sum_{k=0}^2\frac{t_k W_k^2}{16\pi^2 g_{i,y}(t_k)}
+     +\frac{W_{\mathrm{mer}}^2}{16\pi^2 t_{\mathrm{mer}}g_{i,y}(t_{\mathrm{mer}})}.
+$$
+The antipodal pairs and the height probability measure are included. The endpoints split by $O(\alpha)$ as the axis moves, within the heat scale. On the singular side at distance $s\ge Ch$, their summed derivative has the nominal coefficient times $s^{-1/2}$ with error $O(1+(\alpha+h)s^{-3/2})$ after heat. Its error contributes bounded energy and a bounded cross integral. Width-$O(h)$ neighborhoods supply bounded energy by the truncated derivative estimate. The gaps and equator have bounded regular energy. The polar estimates with $h\gg\alpha$ handle the two projected poles. This gives the regular Fisher term $K_i\log(1/h)+o(\log(1/h))$.
+
+| Cutoff | Bound for $K_i$ | Bound for $C_i(z)$ |
+|---|---:|---:|
+| $4597.82$ | $(1.1400,1.1402)\cdot10^{-7}$ | $(6.5625,6.5627)\cdot10^{-9}$ |
+| $4597.83$ | $(1.0568,1.0571)\cdot10^{-7}$ | $(8.1121,8.1124)\cdot10^{-9}$ |
+
+These interval bounds use all 32 calibrated levels and the axial densities enclosed on the four critical circles. If $\alpha^2/[h^3\log(1/h)]\to r\in(0,\infty)$, the Fisher information divided by $L=\log(1/h)$ therefore tends to $K_i+rC_i(b)$ in every unit tangent direction. At scale $1/\sqrt{nL}$ with $nh^2L\to\infty$, finite-dimensional likelihoods converge to the Gaussian shift on the tangent plane with this scalar information. The per-observation normalized score has sup norm $O(1/(h\sqrt{nL}))$ and the second rotation derivative has $L^2$ norm $O(\sqrt L/h)$. These bounds make the centered linearization error and cubic log remainder vanish and give the triangular-array Lindeberg limit. With $n$ independent samples at each of the two cutoffs, their coefficients add.
+
+### Finite shifts at the heat scale
+
+If instead $nh^2L\to\lambda\in(0,\infty)$ at the same balanced width, a generic line can undergo a finite shift $hu$ in its tangent plane, with $u$ bounded. The finite-dimensional log likelihood is Gaussian with mean $-V(u,u)/2$ and covariance
+$$
+V(u,v)=\lambda K_i\,u\cdot v+
+\frac{\lambda r(b\cdot M_i)^2}{4m_i\sqrt{2\pi}}
+ \left[F(u-v)-F(u)-F(v)+1\right],\qquad
+F(w)=e^{-\|w\|^2/16} I_0(\|w\|^2/16).
+$$
+Here $I_0(z)=(2\pi)^{-1}\int_0^{2\pi}e^{z\cos\phi}\,d\phi$. In fixed cusp annuli at distance at least $Ch$ below an endpoint, the regular contrast differs from its linear score by $O(h+h^2s^{-3/2})$. The squared error is $O(h^2)$, including the width-$O(h)$ central bands where the contrast is $O(\sqrt h)$. Thus the regular term remains linear at aggregate scale. In the equatorial pulse, the shift changes the rescaled height from $t$ to $t+u\cdot e_\phi$, where $e_\phi$ is the unit azimuthal vector in the tangent plane. The overlap of two Gaussian profiles displaced by $a$ and $b$ is $e^{-(a-b)^2/8}/(2\sqrt{2\pi})$. Averaging it over $\phi$ gives $F$. The mixed covariance is $O(nh\alpha)=o(1)$ because the regular contrast is $O(h)$ near the pulse and the pulse contrast has $L^1$ size $O(\alpha)$. The full relative contrasts tend uniformly to zero. On interior strips this follows from the regular profile continuity and the pulse sup norm $O(\alpha/h)$. Near a projected pole the tilted regular profile differs from its limiting constant by $O(\min(1,\alpha/s))$ at polar distance $s$. Heat controls the inner cap $s\le\sqrt{\alpha h}$ by its area and the outer contrast by $O(\sqrt{\alpha/h})$. Lindeberg and the quadratic log expansion therefore give the stated limit.
+
+In the compiled added-pair comparison with $\varepsilon\le c\theta$, the physical line shift satisfies $\beta=O(\alpha^2)$ and $\beta/h\to0$ at the balanced width. Thus finite $nh^2L$ gives $n\beta^2L\to0$ for the two specified words. The sample scale that yields a nonzero signal for the physical pair is the linear Gaussian regime above.
