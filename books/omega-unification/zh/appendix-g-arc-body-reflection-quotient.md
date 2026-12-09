@@ -515,3 +515,102 @@ $$
 若极限满足 $|\tau|>\tau_q$，则单区块检验最终达到目标。若 $|\tau|<\tau_q$，则最终低于目标。这两条都由严格的极限不等式和功效收敛推出。
 
 **带端点。** 对正长度的带 $J=[v_-,v_+]$，同一论证也给出有纵坐标在 $X_0$ 落于带端点时的单侧极限。若最终 $\operatorname{sgn}(\varepsilon_B)=s$，保留带内部的纵坐标，并在 $s m_\gamma(X_0)>0$ 时保留下端点纵坐标，在 $s m_\gamma(X_0)<0$ 时保留上端点纵坐标。因为 $m_\gamma(X)^2$ 关于 $\log X$ 的导数为 $m_\gamma(X)(1-m_\gamma(X)^2)$，它在两个端点均非零。若单侧选出的集合有正质量，就在该集合上归一化并重复 Gram 论证。恰取 $X=X_0$ 时使用整个闭带和 $\tau=0$ 的构造。因此在 $\tau=0$ 时，不同入带行为可给出不同子序列极限。例如，令仅有的一对等重数倒数纵坐标落在窄带下端点。恰在 $X_0$ 时两者均入带，大小 $1/2$ 下单区块极限功效为 $p<1$。任一侧只保留一条纵坐标，它的实际与反射均值保持分离，故单区块极限功效为一。
+
+### 倒数配对的重叠与相邻零点间距 {#ou-hopf-zeta-reciprocal-spacings}
+
+沿用闭带 $J=[v_-,v_+]$，其中 $0<v_-<v_+<1$。记 $Y=T^2$、$x=X/Y$，并置
+$$
+ D_T=\frac{T\log T}{2\pi},\qquad
+ K=\left\{u>0:\left(\frac{1-u^2}{1+u^2}\right)^2\in J\right\},\qquad
+ C_J=\int_K\frac{du}{1+u^2}.
+$$
+令 $P_X(\gamma)$ 为带内正零点纵坐标的归一化逐重预解式权重，与 $1/(X+\gamma^2)$ 成正比。下文对零点的每个求和均计重数。记 $\theta_\gamma(X)=\arcsin m_\gamma(X)$，其中 $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$。若 $\lambda>0$，且整数序列 $B_T/D_T^2\to\lambda$，则 $B_T$ 副本实际态与各反射态的平方重叠之和，在对实际抽样和尺度取平均后具有如下极限。
+$$
+ \begin{aligned}
+ &\frac1Y\int_Y^{2Y}\ \sum_{\gamma\ {\rm in\ band}}P_X(\gamma)
+ \sum_{\gamma'\ {\rm in\ band}}
+ \cos^{2B_T}\!\left(\frac{\theta_\gamma(X)+\theta_{\gamma'}(X)}2\right)\,dX\\
+ &\hspace{1.6em}\longrightarrow
+ \frac{\sqrt{\pi/\lambda}}{C_J}
+ \left(\int_1^2\sqrt x\,dx\right)
+ \left(\int_K u^{-2}\,du\right).
+ \end{aligned}
+$$
+外层实际零点按原抽样律加权，内层每个反射候选按重数计入。
+
+**重叠极限的证明。** 令 $g=\gamma/T$、$h=\gamma'/T$、$M(g,x)=(x-g^2)/(x+g^2)$。当 $x\in[1,2]$ 时，所有可能入带的 $g,h$ 均落在同一个正紧区间 $I$ 的内部。由 Riemann–von Mangoldt 公式，逐重经验测度 $\mu_T=D_T^{-1}\sum_{\gamma/T\in I}\delta_{\gamma/T}$ 弱收敛到 $I$ 上的 Lebesgue 测度。因极限累计函数连续，单调性使累计质量一致收敛。于是
+$$
+ C_T(x)=\int_{\sqrt{x}K}\frac{d\mu_T(g)}{x+g^2}
+$$
+一致收敛到 $C_J/\sqrt x$。具体而言，$\sqrt{x}K$ 由两个区间组成。累计质量的一致误差控制端点的质量差，在两段上分部积分，再用权函数 $(x+g^2)^{-1}$ 的一致有界变差，即得归一化误差。故 $P_X(\gamma)=[D_TC_T(x)(x+g^2)]^{-1}$。
+
+记 $G_{g,h}(x)=\arcsin M(g,x)+\arcsin M(h,x)$。两个加数均随 $x$ 严格递增，且导数在共同紧范围内有正下界。唯一零点为 $x_0=gh$。因为 $M(g,x_0)=(h-g)/(h+g)$，且两个均值在 $x_0$ 的导数均为 $2/(g+h)^2$，故 $G'_{g,h}(x_0)=2/((g+h)\sqrt{x_0})$。所求尺度平均等于 $\int_{I^2} K_T(g,h)\,d\mu_T(g)d\mu_T(h)$，其中
+$$
+ K_T(g,h)=D_T\int_1^2
+ \frac{\mathbf1_{\{g,h\in\sqrt{x}K\}}}{C_T(x)(x+g^2)}
+ \cos^{2B_T}\bigl(G_{g,h}(x)/2\bigr)\,dx.
+$$
+换元 $z=D_TG_{g,h}(x)$。对有界 $z$，核 $\cos^{2B_T}(z/(2D_T))$ 趋于 $e^{-\lambda z^2/4}$。在共同紧参数范围内 $|G_{g,h}(x)/2|$ 一致小于 $\pi/2$，由 $\cos t\le e^{-t^2/2}$ 得到关于 $z$ 的一致可积高斯上界。逆导数和分母的一致界又给出 $K_T$ 的一致上界。当 $1<x_0<2$ 且 $((h-g)/(h+g))^2$ 位于 $J$ 内部时，
+$$
+ K_T(g,h)\longrightarrow
+ \frac{2\sqrt{\pi/\lambda}}{(C_J/\sqrt{x_0})(x_0+g^2)\,G'_{g,h}(x_0)}.
+$$
+若根严格在尺度窗之外，或在根处严格出带，极限为零。远离尺度与带的边界曲线时，先一致截去高斯尾部，再用有界 $z$ 将 $x$ 限制在距根 $O(D_T^{-1})$ 内，便得一致收敛。边界曲线的平面 Lebesgue 测度为零。乘积测度 $\mu_T\otimes\mu_T$ 弱收敛到 $I^2$ 上的平面 Lebesgue 测度，故边界曲线的闭邻域可取任意小的极限上质量。一致核界和邻域外的一致收敛允许对极限积分。
+
+最后在根集合上代入 $g=\sqrt{x}u$、$h=\sqrt{x}/u$，Jacobian 为 $1/u$。带条件化为 $u\in K$ 与 $u^{-1}\in K$，两者等价。因子 $1/[(C_J/\sqrt{x})(x+g^2)G'_{g,h}(x)]$ 化为 $\sqrt x/(2C_Ju)$，乘以高斯积分与 Jacobian 即得所示常数。若改用指示函数 $\mathbf1_{\{|D_TG_{g,h}(x)|\le\eta\}}$，同样的论证给出角容差 $\eta/D_T$ 内反射候选的加权期望数
+$$
+ \frac{\eta}{C_J}
+ \left(\int_1^2\sqrt x\,dx\right)\left(\int_Ku^{-2}\,du\right).
+$$
+这个期望数计入全部候选。以下用相邻纵坐标的间距求至少一个候选落入容差的概率。
+
+**至少一个反射候选的概率。** 用同一个逐重测度 $\mu_T$，按顺序列出纵坐标 $h_1\le\cdots\le h_M$，保留重复项。置
+$$
+ \nu_T=\frac1{D_T}\sum_{j=1}^{M-1}\delta_{(h_j,D_T(h_{j+1}-h_j))}.
+$$
+在 $[Y,2Y]$ 均匀抽取 $X$，再按 $P_X$ 抽取实际零点。沿任何使 $\nu_T\Rightarrow \nu$ 的子序列，存在一条带内反射角与实际角之差至多为 $\eta/D_T$ 的概率趋于
+$$
+ \int_{I\times I\times[0,\infty)}
+ \mathbf1_{\{1<gh<2,\ \sqrt{g/h}\in K^\circ\}}
+ \frac{g\,\min\{s,\,\eta(g+h)\sqrt{gh}/g\}}
+ {(C_J/\sqrt{gh})(gh+g^2)}\; dg\,d\nu(h,s).
+$$
+总质量和一阶矩的一致界保证存在间距测度的弱收敛子序列，每个极限的 $h$ 边际均为 $I$ 上的 Lebesgue 测度。若极限齐次，即 $\nu(dh,ds)=dh\,\mathcal G(ds)$，则概率极限化为
+$$
+ \frac1{C_J}\int_1^2\int_K
+ \frac{\mathbb E_{s\sim\mathcal G}\min\{s,\eta\sqrt{x}(1+u^{-2})\}}
+ {1+u^2}\,du\,dx.
+$$
+
+**间距公式的证明。** 实际纵坐标与尺度的联合测度为
+$$
+ \mathbf1_{\{g\in\sqrt{x}K,\ 1\le x\le2\}}
+ \frac{d\mu_T(g)\,dx}{C_T(x)(x+g^2)}.
+$$
+以 $C_J/\sqrt x$ 替换 $C_T(x)$ 的误差一致为 $o(1)$。固定 $g$，换元 $y=x/g$。在 $y=h_j$ 处，实际角与反射角重合。允许的 $y$ 集合 $I_g$ 由 $1\le gy\le2$ 和 $\sqrt{g/y}\in K$ 确定。其端点数有与 $g$ 无关的上界。对每个 $g$，距这些端点 $\delta$ 以内的积分代价至多为 $O(\delta)$。离开这些端点后，所有在角容差 $\eta/D_T$ 内的候选，其纵坐标距 $y$ 至多 $O(D_T^{-1})$，由 $K$ 的倒数不变性可知它们自动满足反射带条件。
+
+固定候选 $h_j$，让 $x=g y$ 变化。记带符号角差为 $G_{g,h_j}(x)$，在 $y=h_j$ 处关于 $y$ 的导数为
+$$
+ g G'_{g,h_j}(g h_j)=\frac{2g}{(g+h_j)\sqrt{g h_j}}.
+$$
+由 $\arcsin((x-g^2)/(x+g^2))=\pi/2-2\arctan(g/\sqrt x)$ 和正切加法公式，可直接得到
+$$
+ \tan\!\left(G_{g,h}(x)/2\right)=\frac{x-gh}{(g+h)\sqrt x},
+ \qquad
+ \cos^{2B}\!\left(G_{g,h}(x)/2\right)=
+ \left(1+\frac{(x-gh)^2}{(g+h)^2x}\right)^{-B}.
+$$
+在第一式中置 $x=(gh)\exp(e)$。角容差 $d\in(0,\pi)$ 给出精确界 $|e|\le 2\operatorname{arsinh}((g+h)\tan(d/2)/(2\sqrt{gh}))$。根附近的角差导数有一致正下界，二阶导数一致有界。故在角容差 $d=\eta/D_T$ 下，$y$ 区间的两个端点为
+$$
+ h_j\pm D_T^{-1}r(g,h_j)+O(D_T^{-2}),\qquad
+ r(g,h)=\frac{\eta(g+h)\sqrt{gh}}{2g}.
+$$
+共有 $O(D_T)$ 个候选区间，换成对称近似后总覆盖长度误差为 $O(D_T^{-1})$。由于 $r(g,\cdot)$ 一致为 Lipschitz 函数，大 $T$ 时近似区间的左端点和右端点都随中心有序。于是间距 $[h_j,h_{j+1}]$ 内的覆盖长度恰为
+$$
+ \frac{\min\{D_T(h_{j+1}-h_j),\,r(g,h_j)+r(g,h_{j+1})\}}{D_T}.
+$$
+重复纵坐标给出零间距。以 $r(g,h_j)$ 替换第二个半径时，总误差一致为 $O(D_T^{-1}\sum_j(h_{j+1}-h_j))=O(D_T^{-1})$。
+
+累计质量的一致收敛使 $I$ 内相邻缩放纵坐标的最大间距趋于零，这里也计入到 $I$ 两端的间距。在每个被覆盖的间距中，把权函数 $g/[(C_J/\sqrt{gy})(gy+g^2)]$ 冻结在 $h_j$。由一致连续性，该误差至多为趋零量乘 $I$ 的长度。去掉跨过 $I_g$ 端点的间距，其个数一致有界，长度至多为最大间距。令 $\delta\downarrow0$，便得到以 $d\mu_T(g)d\nu_T(h,s)$ 代替 $dg\,d\nu(h,s)$ 的所示积分，误差为 $o(1)$。
+
+由 Riemann–von Mangoldt 公式，$\nu_T$ 总质量为 $O(1)$。其 $s$ 的一阶矩为 $\sum_j(h_{j+1}-h_j)\le|I|$。由于 $I$ 紧，$\nu_T(s>L)\le |I|/L$ 给出紧性。其 $h$ 边际等于 $\mu_T-D_T^{-1}\delta_{h_M}$，故极限边际为 $I$ 上的 Lebesgue 测度。沿子序列乘积测度收敛到 $dg\,d\nu(h,s)$。截断被积函数有界，不连续点仅位于 $(g,h)$ 的尺度与带的边界曲线上方。这些曲线的平面 Lebesgue 测度为零，而平面 Lebesgue 测度正是极限乘积的 $(g,h)$ 边际，故可对极限积分。齐次时换元 $g=\sqrt{x}\,u$、$h=\sqrt{x}/u$。Jacobian $1/u$ 与权中的因子 $u$ 抵消，且 $2r(g,h)=\eta\sqrt{x}(1+u^{-2})$。
