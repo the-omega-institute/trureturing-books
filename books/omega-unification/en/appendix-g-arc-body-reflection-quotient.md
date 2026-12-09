@@ -675,6 +675,33 @@ The remainder after $n$ terms has magnitude at most $t2^{-3n/2}$. The resulting 
 
 For optimality, fix $x\in(0,\min\{T_0,1\})$ and take $0<\epsilon<x/2$ with $x+\epsilon<T_0$. Use $\mathcal G_1=\frac12\delta_x+\frac12\delta_{2-x}$ and $\mathcal G_2=\frac14\delta_{x-\epsilon}+\frac14\delta_{x+\epsilon}+\frac12\delta_{2-x}$. Both have mean one. Their clipped means differ by a nonnegative triangle supported on $[x-\epsilon,x+\epsilon]$ with peak $\epsilon/4$. If the integration interval $[t,\sqrt2t]$ meets that support, $t\ge(x-\epsilon)/\sqrt2$, while $\int_{t}^{\sqrt2t}v g(v)\,dv\le (x+\epsilon)\epsilon^2/4$ by the area of the triangle. Hence $\|D\|_\infty\le C_5\epsilon^2/x$, and $g(x)=\epsilon/4$ excludes any Hölder exponent above $1/2$. For the pointwise tail, use instead the unit-mean laws $(\delta_{x+\epsilon}+\delta_{2-x-\epsilon})/2$ and $(\delta_{x-\epsilon}+\delta_{2-x+\epsilon})/2$ with $x+\epsilon<1$. Their tails at $x$ differ by $1/2$, yet their clipped-mean functions, and hence their contact data, differ uniformly by $O(\epsilon)$.
 
+**Sharp stability of integrated gap tails.** Under the same contact error assumption, the difference of the gap tails satisfies
+$$
+ \int_0^{T_0}\left|\mathcal G_1((t,\infty))-\mathcal G_2((t,\infty))\right|\,dt
+ \le C T_0^{2/3}\delta^{1/3}.
+$$
+In particular, this bounds the Wasserstein-1 distance when both laws are supported on $[0,T_0]$. Indeed, the absolute tail difference at each level is at most the probability that a coupling straddles that level. The monotone quantile coupling attains equality simultaneously at all levels, and integration gives the Wasserstein-1 identity. The exponent $1/3$ is optimal even for unit-mean laws supported on $[0,2]$, with uniform error control of the contact curve on the whole positive axis.
+
+To prove the upper bound, retain $H,t,A,g$ from the preceding argument, so $H'=tA$. The derivative $g'$ is the difference of the two tails almost everywhere. It has sup norm at most one and total variation at most two. By $A(t)=2g(\sqrt2t)-g(t)$, the derivative $A'$ has bounded sup norm and total variation on the positive axis with absolute bounds. The function $H''=A+tA'$ thus has total variation $O(r)$ on $[3r/4,9r/4]$ for every $r>0$. The first term has that variation bound by Lipschitz continuity, and the product bound for total variation gives it for $tA'$.
+
+Set $U=T_0/\sqrt2$ and consider an interval $[r,2r]\subset(0,U]$. For $h\le r/4$, the centered second difference of $H$, divided by $h^2$, is the average of $H''(t+s)$ against the triangle kernel $(h-|s|)/h^2$ on $[-h,h]$. This follows by integrating $H''$ twice. For a function with total variation $V$ on the enlarged interval, the $L^1([r,2r])$ distance of its translate by $s$ is at most $V|s|$, by integrating the variation measure over the intervals between $t$ and $t+s$. Therefore the second difference approximates $H''$ in $L^1([r,2r])$ with error $O(rh)$. Since $2r+h\le9U/8<T_0$, the data bound $|H(t)|\le\delta t^2/2$ bounds the second difference itself in $L^1$ by $O(\delta r^3/h^2)$. Using $A'=H''/t-A/t$ and $|A(t)|\le C\sqrt{\delta t}$ gives
+$$
+ \int_r^{2r}|A'(t)|\,dt\le C\bigl(\delta r^2/h^2+h+\sqrt{\delta r}\bigr).
+$$
+For $0<\delta\le r/64$, take $h=(\delta r^2)^{1/3}$, yielding an upper bound $C\delta^{1/3}r^{2/3}$. If $\delta>r/64$, the boundedness of $A'$ gives the same bound from $O(r)$. The zero-error case follows from exact inversion. Summing over the dyadic intervals that partition $(0,U]$ gives $\|A'\|_{L^1(0,U)}\le C\delta^{1/3}T_0^{2/3}$. Differentiating the exact identity $g(t)=[A(t/\sqrt2)+g(t/\sqrt2)]/2$ almost everywhere and changing variables in each integral gives
+$$
+ \|g'\|_{L^1(0,T_0)}
+ \le\frac12\|A'\|_{L^1(0,U)}+\frac12\|g'\|_{L^1(0,U)}
+ \le\|A'\|_{L^1(0,U)}.
+$$
+The last inequality follows by moving the upper bound $\frac12\|g'\|_{L^1(0,T_0)}$ to the left. This proves the result.
+
+For optimality, fix a smooth cutoff $\chi$ supported in $(1/4,3/4)$ and equal to one on $[3/8,5/8]$. For positive integers $n$, put $g_n(t)=a n^{-2}\chi(t)\sin(nt)$ with $a>0$ fixed and small. The signed density $\sigma_n=-g_n''(t)\,dt$ has total mass and first moment zero by integration by parts, and has uniformly bounded total variation proportional to $a$. Its positive and negative parts have the same mass $b_n\le1/2$ and the same first moment $m_n$. Add the same atom of mass $1-b_n$ at $(1-m_n)/(1-b_n)$ to each part. The two resulting unit-mean probabilities are supported on $[0,2]$, since $0\le m_n\le(3/4)b_n$. Their clipped means differ by $g_n$, as both second derivatives agree with $g_n''$ in the difference and both the difference and its derivative vanish near zero. On $[3/8,5/8]$ the derivative of $g_n$ equals $a n^{-1}\cos(nt)$. Its integral in absolute value on this interval is bounded below by $c/n$ for all large $n$, by counting complete periods. On the other hand,
+$$
+ \left|\int_t^{\sqrt2t} v g_n(v)\,dv\right|=O(n^{-3})
+$$
+uniformly in $t>0$, by one integration by parts of $v\chi(v)\sin(nv)$. When the integral can be nonzero, $t\ge1/(4\sqrt2)$, so dividing by $t^2/2$ gives uniform contact error $O(n^{-3})$. This rules out an exponent above $1/3$ for integrated tails and Wasserstein-1.
+
 **Localized scale windows.** Allow the average over $X$ to run through $[aY,bY]$, where $0<a<b$ and $[\sqrt a,\sqrt b]$ lies in the interior of $I$. Use the same density scale $D_T$ and tolerance $\eta/D_T$. For sufficiently narrow $J_\epsilon=[\epsilon,2\epsilon]$ the band ranges lie inside $I$. The gap proof applies with $a<gh<b$ in place of $1<gh<2$ and with the normalization factor $1/(b-a)$.
 
 Disintegrate the gap limit as $\nu(dh,ds)=dh\,\mathcal G_h(ds)$, and write $f_h(t)=\mathbb E_{s\sim\mathcal G_h}\min(s,t)$. In the gap formula substitute $g=u^2h$ with $h$ held fixed. This gives the contact probability
