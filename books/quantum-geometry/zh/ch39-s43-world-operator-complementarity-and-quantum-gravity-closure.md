@@ -129,6 +129,24 @@
 
 实验舱用有理数复算两组见证。$c=1/2$ 时两组的指定读数均为 $-1/9$ 与 $1/9$。这给出了指定非线性更新中，初始局部乘积读数遗漏的信息怎样进入下一拍。 [实验舱复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba93a18309fafa4faef0aa307ca1453f9e7bd64d/experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py)
 
+上面的锐界还可写成任意胞数的单点结论。设共有 $k+1$ 个实二能级因子，其中 $k\ge1$，记 $m=2^k$。把读出胞放在最先的矩阵指标。初始实密度矩阵与 $I_{2m}/(2m)$ 在所有实秩一局部投影的乘积上有相同期望。实对称局部测试由秩一投影线性张成，因此给出同一条件。
+
+::: {.theorem #thm-ch39-real-throat-output-disk title="相同实局部乘积统计下的单点输出圆盘" lean="D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitOutputDisk.reaches_iff_disk"}
+对任意保留率 $c$，下一拍读出胞的两个实布洛赫分量 $(x,z)$ 的可达集合为
+$$
+x^2+z^2\le\left(\frac{c^2(m-2)}{4+c^2(m-2)}\right)^2.
+$$
+这里允许 $c$ 为任意实数。把保留步骤解释为退相干混合时，取 $0\le c\le1$。
+:::
+
+::: proof
+按读出胞的计算基投影取两个条件块。局部投影规定块的对角值与配对零元，所以归一化块的纯度至多为 $1/2$。平方后，跨块项进入分母，在 $Z$ 的分子中相消。一个块用 Wootters 的秩二态，另一个块用均匀态，达到边界。将这张态与均匀态混合可取遍半径，读出胞的实正交共轭可取遍方向。
+
+完整证明由 Lean 内核检查。
+:::
+
+$c=1/2$ 时，三、四、五胞的单点读数直径依次为 $2/9$、$6/11$、$14/15$。[Wootters，式 (21)–(24)](https://doi.org/10.1007/s10701-010-9488-1) · [复算两到五胞及有理旋转](https://github.com/the-omega-institute/trureturing-experiments/blob/fec9a9a4fbb0d30ca863ecfc04ae43f760b38d17/experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py)
+
 把八个等概率钟记录平分为正负两组。用同样制备的钟测两个正交干涉模式：一个把八项等幅同相叠加，另一个将负组的四项反相。半捏合给出的概率分别为 $9/16$ 和 $1/16$。若同一制备上的质量计不接收钟的分组结果，对于预先选定的任一质量阈值，两组超过阈值的条件概率相差至多 $1-(\sqrt{9/16}-\sqrt{1/16})^2=3/4$。这个界可以达到：在一种两源制备中，钟的组别与源的正负标记以 $7/8$ 的概率一致。若独立校准还表明每种源制备内的质量均值与钟的组别无关，分组均值差至多为两源均值差的 $3/4$。检验这一预测需要同时校准钟的干涉概率与质量响应。[钟记录与质量分布](https://github.com/the-omega-institute/trureturing-experiments/blob/b9274adc17118a457fe2f3bdc12ab969058d7aab/experiments/quantum-geometry/interior-clock-mass/balanced-record-mass.md) · [径向质量响应](https://github.com/the-omega-institute/trureturing-experiments/blob/c996fa63316e5df6f7ac8e641ec5cc9d27c0a057/experiments/quantum-geometry/interior-clock-mass/radial-flux-mass.md)
 
 只占据三条等幅路径时，三对条纹的可见度和纯度也可能完全符合标量捏合。三条路径依次把同一真空模式位移到复平面上同一圆周的三个等分点，三个非对角元沿闭环的乘积便能带上一个重新选择路径相位也消不掉的相位。当位移后的平均占据数为 $\pi/(3\sqrt{3})$ 时，模型差别最大。即使重新拟合所有路径相位和 $\eta$，最小迹距离仍约为 $0.116559547$。用两个独立制备的拷贝测纯度，再用三个独立拷贝测循环置换的实部 $\operatorname{Tr}\rho^3$，即可检验模型。按泊松分布抽取一个经典随机整数来控制三条路径的相移，也能精确重现这个三路径态。把读数归因于引力辐射还需要独立的源与耦合校准。[三路径拟合与拷贝检验](https://github.com/the-omega-institute/trureturing-experiments/blob/3bdfca471cc2553f0feeac780675afa634aaa0bd/experiments/quantum-geometry/interior-clock-mass/tt-three-path-fit.md)
