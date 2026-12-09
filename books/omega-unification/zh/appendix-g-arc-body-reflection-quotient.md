@@ -614,3 +614,36 @@ $$
 累计质量的一致收敛使 $I$ 内相邻缩放纵坐标的最大间距趋于零，这里也计入到 $I$ 两端的间距。在每个被覆盖的间距中，把权函数 $g/[(C_J/\sqrt{gy})(gy+g^2)]$ 冻结在 $h_j$。由一致连续性，该误差至多为趋零量乘 $I$ 的长度。去掉跨过 $I_g$ 端点的间距，其个数一致有界，长度至多为最大间距。令 $\delta\downarrow0$，便得到以 $d\mu_T(g)d\nu_T(h,s)$ 代替 $dg\,d\nu(h,s)$ 的所示积分，误差为 $o(1)$。
 
 由 Riemann–von Mangoldt 公式，$\nu_T$ 总质量为 $O(1)$。其 $s$ 的一阶矩为 $\sum_j(h_{j+1}-h_j)\le|I|$。由于 $I$ 紧，$\nu_T(s>L)\le |I|/L$ 给出紧性。其 $h$ 边际等于 $\mu_T-D_T^{-1}\delta_{h_M}$，故极限边际为 $I$ 上的 Lebesgue 测度。沿子序列乘积测度收敛到 $dg\,d\nu(h,s)$。截断被积函数有界，不连续点仅位于 $(g,h)$ 的尺度与带的边界曲线上方。这些曲线的平面 Lebesgue 测度为零，而平面 Lebesgue 测度正是极限乘积的 $(g,h)$ 边际，故可对极限积分。齐次时换元 $g=\sqrt{x}\,u$、$h=\sqrt{x}/u$。Jacobian $1/u$ 与权中的因子 $u$ 抵消，且 $2r(g,h)=\eta\sqrt{x}(1+u^{-2})$。
+
+### 由接近概率恢复相邻零点间距律 {#ou-hopf-zeta-gap-law-inversion}
+
+**一个尺度窗。** 假设在同一个紧区间 $I$ 上，子序列间距测度有齐次极限 $\nu(dh,ds)=dh\,\mathcal G(ds)$，并选用下述缩放纵坐标都在 $I$ 内的谱带。记 $f(t)=\mathbb E_{s\sim\mathcal G}\min(s,t)$。对每个固定 $J$，接近概率随 $\eta$ 单调不减且为凹函数。在零处的右导数为
+$$
+ (1-\mathcal G(\{0\}))
+ \frac{\left(\int_1^2\sqrt x\,dx\right)\left(\int_Ku^{-2}\,du\right)}{C_J}.
+$$
+由有界收敛，$f(t)/t\to\mathcal G((0,\infty))$。极限在零处的原子计入重复零点和归一化长度趋于零的正间距。
+
+令 $J_\epsilon=[\epsilon,2\epsilon]$，其中 $0<\epsilon\le\epsilon_0<1/2$，取 $\epsilon_0$ 足够小，使这些带的缩放纵坐标都落在 $I$ 内部。对每个固定带先取大 $T$ 的子序列极限，再令 $\epsilon\downarrow0$。相应 $K$ 中的 $u$ 一致趋于一。$C_{J_\epsilon}^{-1}\mathbf1_K(1+u^2)^{-1}du$ 为概率测度，且 $f$ 为 $1$-Lipschitz，故所得接近曲线是
+$$
+ L(\eta)=\int_1^2 f(2\eta\sqrt x)\,dx.
+$$
+这条曲线确定整个间距律。对 $t>0$ 令 $H(t)=t^2L(t/2)/2$。换元 $v=t\sqrt x$ 得 $H(t)=\int_t^{\sqrt2t}v f(v)\,dv$。由 $f$ 连续，$H'(t)/t=2f(\sqrt2t)-f(t)$。向零迭代该等式得到
+$$
+ f(t)=\sum_{j=1}^{\infty}2^{-j}\frac{H'(t/2^{j/2})}{t/2^{j/2}}.
+$$
+前 $n$ 项后的余项绝对值为 $2^{-n}f(t/2^{n/2})\le t\,2^{-3n/2}$。对 $\min(s,t)$ 的右差商使用有界收敛，得 $f'_+(t)=\mathcal G((t,\infty))$，从而恢复整个分布及其零点原子。
+
+**局部尺度窗。** 将 $X$ 的平均范围改为 $[aY,bY]$，其中 $0<a<b$，且 $[\sqrt a,\sqrt b]$ 在 $I$ 内部。仍使用密度尺度 $D_T$ 和容差 $\eta/D_T$。当 $J_\epsilon=[\epsilon,2\epsilon]$ 足够窄时，其带的范围均包含于 $I$。此前间距证明同样适用，只需用 $a<gh<b$ 代替 $1<gh<2$，并乘以归一化因子 $1/(b-a)$。
+
+将间距极限写成条件测度 $\nu(dh,ds)=dh\,\mathcal G_h(ds)$，令 $f_h(t)=\mathbb E_{s\sim\mathcal G_h}\min(s,t)$。在间距公式中固定 $h$ 并换元 $g=u^2h$，得到接近概率
+$$
+ \frac{1}{(b-a)C_J}\int_K\frac{du}{1+u^2}\int_I
+ \mathbf1_{\{a<u^2h^2<b\}}
+ 2u^2h\, f_h\!\bigl(\eta u h(1+u^{-2})\bigr)\,dh.
+$$
+此时 $dg=2uh\,du$，而权重 $g/[(C_J/\sqrt{gh})(gh+g^2)]$ 化为 $u/[C_J(1+u^2)]$。对每个固定 $\eta$，每个 $f_h$ 都为 $1$-Lipschitz。因而当 $u\to1$ 时，$h$ 积分内的被积函数几乎处处收敛，且在紧区间 $I$ 上一致有界。先取大 $T$ 的子序列极限，再令 $\epsilon\downarrow0$，得到
+$$
+ L_{a,b}(\eta)=\frac1{b-a}\int_a^b f_{\sqrt x}(2\eta\sqrt x)\,dx.
+$$
+$I$ 内部的平方区间内，各尺度窗对应的 $L_{a,b}(\eta)$ 确定几乎每个 $h$ 的 $\mathcal G_h$。对每个正有理 $\eta$，由 Lebesgue 微分定理，区间积分几乎处处确定 $x\mapsto f_{\sqrt x}(2\eta\sqrt x)$。取可数个满测集的交集，便得到几乎每个高度处所有正有理 $\eta$ 对应的值。再由 $f_h$ 连续，得到任意 $t>0$ 的值。右导数 $f'_{h,+}(t)=\mathcal G_h((t,\infty))$ 恢复尾分布，令 $t\downarrow0$ 即恢复零点原子。
