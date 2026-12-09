@@ -245,6 +245,7 @@
     - [I.1.1 Common prefactors and absolute scales in theta chains](appendix-i-common-prefactor-composites.md)
   - [I.2 Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
     - [I.2.1 Chosen-Level Central Characters and Hecke Projections](appendix-b-hecke-central-characters.md)
+    - [I.2.2 Cyclic Class Fields and the Finite-Order Hecke Zero Boundary](appendix-i-cyclic-hecke-cutouts.md)
     - [I.2.2 Comparison-Family First Exit and Conditional Hybrid Hecke Bounds](appendix-b-hecke-hybrid-and-exit.md)
   - [I.3 CM Prime Errors, Explicit Formulas, and Weil Positivity](appendix-b-cm-arithmetic-tests.md)
   - [I.4 CM Weil Localization and Short-Window Obstructions](appendix-b-cm-localization.md)
