@@ -734,3 +734,41 @@ $$
 综上，$|H'(t)|\le C(1/e+\log T)/\sqrt\epsilon$ 对 $[-t_0,t_0]$ 上几乎所有 $t$ 成立。由于 $H$ Lipschitz，在此区间积分即可控制 $|H(t)-H(0)|$。区间外由 $\|F\|_\infty\le C$ 同样可用 $C(1/e+\log T)|t|/\sqrt\epsilon$ 作上界。对正态移位取期望，得到 $C(1/e+\log T)/\sqrt{\epsilon B}$。加上正态比较代价，得到开头两项测量误差。
 
 对实际测量律使用平滑估计的二进分段方差界。只用每段命中的概率至多为一，即得总期望涨落 $C/(\sqrt N e)$。精确读数律与目标律的差由 $F$ 在 $d_*$ 下的 $C/e$-Lipschitz 界控制。结合目标平滑误差和同一个可测概率拟合规则，即得恢复界。
+
+### 半个计数的随机化 {#ou-zeta-joint-gap-pauli-dither}
+
+在计数转为角度前作随机化，可以进一步降低每块的拷贝量。记 $K$ 为 $B$ 次独立 Pauli 测量中正结果的个数，独立抽取 $U$，使其在 $[-1/2,1/2]$ 上均匀分布。将 $2(K+U)/B-1$ 夹取到 $[-3/4,3/4]$ 后取反正弦，使用同一参考查询。各块独立随机化时，恢复误差满足
+$$
+ \mathbb E W_1(\mu,\widehat\mu)
+ \le C\left[e+\frac{N^{-1/2}+\eta_{\rm model}}e
+ +\frac{D}{e}\left(\frac{\sqrt\epsilon}{B}+B^{-3/2}\right)
+ +\frac{1/e+\log T}{\sqrt{\epsilon B}}\right].
+$$
+有限高度方案 $\epsilon\asymp N^{-1}$、$N\lesssim T^{1/4}/\sqrt{\log T}$ 下，每块 $B\gtrsim D_T$ 份拷贝即可维持 $O(N^{-1/4})$ 的恢复速率。
+
+**局部正态近似。** 写 $K\sim\operatorname{Binomial}(B,p)$，其中 $p\in[1/4,3/4]$，置 $q=1-p$、$v=\sqrt{Bpq}$、$h=1/v$、$Z=(K-Bp+U)/v$。对于标准正态变量 $G$，有
+$$
+ W_1(\mathcal L(Z),\mathcal L(G))\le
+ C\left(|2p-1|/\sqrt B+1/B\right).
+$$
+证明时记 $z_k=(k-Bp)/v$、$I_k=[z_k-h/2,z_k+h/2)$、$a_k=\Pr(K=k)$（在 $0,\ldots,B$ 外取零），并令 $b_k=\int_{I_k}\phi(z)\,dz$，其中 $\phi$ 为标准正态密度。在 $|z_k|\le B^{1/12}$ 且 $B$ 充分大时，$r=k/B$ 落在 $[1/8,7/8]$。Stirling 公式给出
+$$
+ \log a_k=-B L_p(r)-\tfrac12\log(2\pi B r(1-r))+O(B^{-1}),
+ \quad L_p(r)=r\log(r/p)+(1-r)\log((1-r)/q).
+$$
+有 $L_p(p)=L_p'(p)=0$、$L_p''(p)=1/(pq)$、$L_p'''(p)=(2p-1)/(p^2q^2)$，四阶导数在上述区间一致有界。$\log(r(1-r))$ 在 $p$ 处的导数为 $(1-2p)/(pq)$。两项在 $p$ 处展开得到
+$$
+ \left|\log\frac{a_k}{h\phi(z_k)}\right|
+ \le C\left[\frac{|2p-1|(|z_k|+|z_k|^3)}{\sqrt B}
+              +\frac{1+z_k^2+z_k^4}{B}\right].
+$$
+右侧在中心区间一致趋于零，故亦界定 $a_k$ 的相对误差。由中点 Taylor 展开，在该区间有 $|b_k-h\phi(z_k)|\le Ch^3(1+z_k^2)\phi(z_k)$。高斯格点矩乘以 $h$ 后一致有界，与格点偏移无关。外围格点则由 Hoeffding 不等式及高斯尾积分控制加权一阶矩尾部，为 $O(B^{-1})$，因为截点为 $B^{1/12}$ 且标准化二项分布有一致的次高斯尾界。有限多个较小的 $B$ 可由一致一阶矩界吸收到常数中。因此
+$$
+ \sum_{k\in\mathbb Z}(1+|z_k|)|a_k-b_k|
+ \le C\left(|2p-1|/\sqrt B+1/B\right).
+$$
+$Z$ 的律在每一格内均匀分布质量 $a_k$。以零处取零的单位 Lipschitz 测试函数估计，可知改成每格均匀分布质量 $b_k$ 的律，$W_1$ 代价至多为 $\sum_k(|z_k|+h/2)|a_k-b_k|$。该律与高斯律可在各格内运输，代价至多为 $h\int_{I_k}|\phi-b_k/h|\le h^2\int_{I_k}|\phi'|$。求和得到 $O(B^{-1})$，即证所述近似。
+
+**角度误差。** 写 $m=2p-1$，令 $S=2(K+U)/B-1-m$。由独立有界中心化变量的四阶矩及 $U$ 有界，得 $\mathbb E S^2=O(B^{-1})$ 和 $\mathbb E|S|^3=O(B^{-3/2})$。对于夹取后的反正弦 $A$，Taylor 展开并减去 $A(m)+S/\sqrt{1-m^2}$ 后的余项至多为 $C(|m|S^2+|S|^3)$。在带内均值的固定光滑邻域内，这是因为 $A''(m)=m/(1-m^2)^{3/2}$；邻域外则由全局 Lipschitz 界和 $|S|$ 的固定正下界得到。因 $S/\sqrt{1-m^2}=Z/\sqrt B$，正态近似给出角度误差的条件 $W_1$ 距离 $C(|m|/B+B^{-3/2})$，比较正态律为独立于尺度和纵坐标的 $N(0,1/B)$。频带给出 $|m|\le\sqrt{2\epsilon}$，故估计测试中的高斯替换代价至多为 $CD(\sqrt\epsilon/B+B^{-3/2})/e$。前面的尺度积分将该高斯移位本身的代价界为 $C(1/e+\log T)/\sqrt{\epsilon B}$。经验涨落、平滑偏差及精确模型误差项均沿用原证明，于是得到所述恢复界。
+
+取 $e\asymp N^{-1/4}$、$\epsilon=c/N$，有限高度比较给出模型偏差 $O(N^{-1/2})$。若 $B\gtrsim D_T$，新的角度项为 $O(N^{-1/4}+N^{1/4}/\sqrt{D_T})=O(N^{-1/4})$。尺度项除以 $e$ 后至多为 $C(N^{1/4}+\log T)N^{3/4}/\sqrt{D_T}$，在上述高度范围内一致有界。同一范围内亦有 $T\sqrt\epsilon\gg1$ 和 $D_Te\sqrt\epsilon\gg1$。所增加的随机化为经典操作，不消耗额外拷贝。
