@@ -460,9 +460,151 @@ $$
 N_{F_n}(T)-N_F(T)=\mathbf1_{[a_n,b_n)}(T).
 $$
 
-Counts agree outside the band and differ by one inside it. No additional preservation of finite derivative samples or higher moments is asserted here. The added support has count $O(1+\log\log T)$, and its negative powers of every positive degree are summable. The preceding maximum-modulus estimate therefore makes the added product order zero. Taking [the next section's $F_*$](#sec-appm-finite-jets-arithmetic-boundary) for $H$ gives order-one examples with the same RH-shaped counting main term and $O(\log T)$ error. Strict finite Pick positivity and the shifted Hermite–Biehler inequality persist as well.
+Counts agree outside the band and differ by one inside it. No additional preservation of finite derivative samples or higher moments is asserted here. The added support has count $O(1+\log\log T)$, and its negative powers of every positive degree are summable. The preceding maximum-modulus estimate therefore makes the added product order zero. Taking [the arithmetic comparison $F_*$](#sec-appm-finite-jets-arithmetic-boundary) for $H$ gives order-one examples with the same RH-shaped counting main term and $O(\log T)$ error. Strict finite Pick positivity and the shifted Hermite–Biehler inequality persist as well.
 
 This boundary requires every real center and arbitrarily small positive heights. It is an identifiability result, not a finite query algorithm, and uses different data from the weighted-noise example on the fixed imaginary axis. Transfer to actual $\Xi$ also requires the full response identity and coordinate normalization. The comparison argument determines no actual zero multiplicity and settles no broader arithmetic GRH.
+
+## The exact distance between heat collisions at finite resolution {#sec-appm-heat-pick-resolution}
+
+Arbitrarily small heights reveal integer multiplicities, whereas a fixed positive height smooths nearby zeros. How do these observations meet along a genuine heat flow? The following **complete manual derivation, without additional Lean verification**, connects the preceding resolution boundary with the heat-flow viewpoint of [@rem-ch34-heat-flow-strip]. It uses an explicit periodic comparison family, kept distinct from the actual heat evolution of $\Xi$.
+
+**The heat equation, complete zeros and product.** For real time $t$, take
+
+$$
+H_t(z)=e^t\cos z+1,\qquad
+\partial_tH_t=-\partial_z^2H_t,\qquad
+F_t(z)=\frac{H_t(z)}{e^t+1}.
+$$
+
+The heat equation belongs to $H_t$. Its normalization $F_t$ preserves the zeros and logarithmic derivative but does not satisfy the same homogeneous heat equation. For $t\ge0$, put $a=\arccos(e^{-t})$, so $a(0)=0$ and $0<a<\pi/2$ when $t>0$. The identity
+
+$$
+\cos z+e^{-t}
+=2\cos\frac{z+a}{2}\cos\frac{z-a}{2}
+$$
+
+gives all complex zeros $z=(2n+1)\pi\pm a$, $n\in\mathbb Z$. For $t>0$ the two progressions are disjoint and every zero is real and simple; at $t=0$ every odd multiple of $\pi$ has exact multiplicity two. Completeness also follows by writing the equation as a quadratic in $e^{iz}$. For $t<0$ all zeros are $(2n+1)\pi\pm i\operatorname{arcosh}(e^{-t})$, so the real-zero time set of this model is exactly $[0,\infty)$.
+
+Put $b_n=(2n+1)\pi$, $n\ge0$. The [classical cosine product](https://dlmf.nist.gov/4.22.E2) gives
+
+$$
+F_t(z)=\prod_{n\ge0}
+\left(1-\frac{z^2}{(b_n-a)^2}\right)
+\left(1-\frac{z^2}{(b_n+a)^2}\right)
+\qquad(t\ge0).
+$$
+
+Specifically, multiply the products for $\cos((z+a)/2)$ and $\cos((z-a)/2)$, divide by $\cos^2(a/2)$, and use at each index
+
+$$
+\frac{[1-(z+a)^2/b^2][1-(z-a)^2/b^2]}{(1-a^2/b^2)^2}
+=\left(1-\frac{z^2}{(b-a)^2}\right)
+ \left(1-\frac{z^2}{(b+a)^2}\right).
+$$
+
+Inverse-square summability ensures locally uniform convergence and permits this pairing. Thus $F_t$ belongs to this page's normalized pure paired-product class; the two factors coincide at $t=0$. For every fixed $t\ge0$ its entire order is exactly one: an $O(e^{|z|})$ upper bound is matched by imaginary-axis growth asymptotic to a positive constant times $e^y$. Its positive-zero count with multiplicity is $T/\pi+O(1)$, rather than Riemann's counting main term. Each double zero at $b_n$ moves to $b_n\pm a$, so the count difference at every height has absolute value at most one.
+
+**An attained distance on the whole strip.** For $t\ge0$, $x\in\mathbb R$ and $y>0$, define the full diagonal reading without a height weight:
+
+$$
+h_t(z)=-\frac{F_t'(z)}{F_t(z)}
+=\frac{\sin z}{\cos z+e^{-t}},\qquad
+k_t(x,y)=\frac{\operatorname{Im}h_t(x+iy)}y.
+$$
+
+There are no upper-half-plane zeros, so this is well-defined. The product and its paired logarithmic derivative give
+
+$$
+k_t(x,y)=\sum_{\lambda}\frac{m_t(\lambda)}{(x-\lambda)^2+y^2},
+$$
+
+where the sum runs over the complete real zero support; the inverse-square tail bound gives absolute convergence. Infinite distinct support also makes every finite ordinary Pick matrix at distinct upper-half-plane nodes strictly positive definite by the earlier rational-function argument, including at the double-zero endpoint.
+
+For fixed $\eta>0$, the exact formula is
+
+$$
+\begin{aligned}
+\Delta_\eta(t)
+&:=\sup_{x\in\mathbb R,\ y\ge\eta}|k_0(x,y)-k_t(x,y)|\\
+&=\frac{\sinh\eta}{\eta}\,
+\frac{1-e^{-t}}{(\cosh\eta-1)(\cosh\eta-e^{-t})}.
+\end{aligned}
+$$
+
+The maximum is attained at $x=\pi\pmod{2\pi}$, $y=\eta$. Observing all real centers at the single height $\eta$ gives the same distance. It is zero at $t=0$ and strictly positive for $t>0$.
+
+To prove the maximum, rather than only an upper bound, put $\theta=x-\pi$ and take
+
+$$
+P_y(\theta)=\frac{\sinh y}{\cosh y-\cos\theta}
+=1+2\sum_{n\ge1}e^{-ny}\cos(n\theta).
+$$
+
+The second equality follows by adding two geometric series with ratio modulus $e^{-y}<1$; the series converges absolutely and uniformly in $\theta$. The logarithmic derivative of the cosine factorization then gives
+
+$$
+\begin{aligned}
+k_t(x,y)&=\frac{P_y(\theta+a)+P_y(\theta-a)}{2y},\\
+k_0(x,y)-k_t(x,y)
+&=\frac2y\sum_{n\ge1}e^{-ny}[1-\cos(na)]\cos(n\theta).
+\end{aligned}
+$$
+
+Every coefficient before a cosine is nonnegative. The triangle inequality therefore bounds the absolute value by its value at $\theta=0$, where equality holds. That value is exactly
+
+$$
+M_t(y)=\frac{\sinh y}{y}
+\left[\frac1{\cosh y-1}-\frac1{\cosh y-e^{-t}}\right].
+$$
+
+Every term $e^{-ny}[1-\cos(na)]/y$ in the series is nonincreasing with $y$, so $M_t(y)\le M_t(\eta)$. All denominators are positive, proving the whole-strip formula. The difference can be negative at other centers: the argument uses nonnegative Fourier coefficients, not pointwise nonnegativity of the difference.
+
+**Exactly half the distance as report noise.** Compare only these two specified functions, allowing an arbitrary real-valued report $r(x,y)$. For $\varepsilon\ge0$, a report satisfying both
+
+$$
+|r-k_0|\le\varepsilon,\qquad |r-k_t|\le\varepsilon
+\qquad(x\in\mathbb R,\ y\ge\eta)
+$$
+
+exists if and only if $\varepsilon\ge\Delta_\eta(t)/2$. Necessity is the triangle inequality; sufficiency uses $r=(k_0+k_t)/2$, including equality at the endpoint. The midpoint need not come from another integer-multiplicity product. If the report must equal one of the two candidates, the radius needed for compatibility with both becomes $\Delta_\eta(t)$. This is the exact separation threshold for two alternatives, not a simplicity decision algorithm for the entire analytic class. For fixed positive $\eta$,
+
+$$
+\lim_{t\downarrow0}\frac{\Delta_\eta(t)}t
+=\frac{\sinh\eta}{\eta(\cosh\eta-1)^2}.
+$$
+
+Thus every fixed positive absolute error permits a sufficiently near-collision simple-root function and the double-zero endpoint to share one report, even with all real centers and all larger heights available.
+
+**Heat time and height have noncommuting limits.** Set $J_\eta(t)=\eta^2\Delta_\eta(t)$. Here $\eta^2$ is a **fixed scaling at the observation floor**, not the variable weight $y^2$ over the strip. It also gives the exact all-center distance of the scaled readings $\eta^2k$ at the single height $\eta$. Put $B=\cosh\eta-1$ and $s=1-e^{-t}$. Then
+
+$$
+J_\eta(t)=\frac{\eta\sinh\eta}{B}\frac{s}{B+s}.
+$$
+
+As $\eta,t>0$ tend jointly to zero with $t/\eta^2\to r\in[0,\infty]$, we have $B/(\eta^2/2)\to1$, $s/t\to1$ and $\sinh\eta/\eta\to1$, hence
+
+$$
+J_\eta(t)\longrightarrow\frac{4r}{1+2r},
+\qquad\text{with value }2\text{ at }r=\infty.
+$$
+
+For $r=0$, use $s/B\to0$; for $r=\infty$, use $B/s\to0$. These positive ratios handle both endpoints without dividing by a limiting zero. The actual split-root gap is $g(t)=2a$. Since $1-\cos a=1-e^{-t}$, we obtain $a^2/(2t)\to1$ and $g(t)^2/t\to8$. Even when $t/\eta^2$ has no limit, the absolute asymptotic profile is
+
+$$
+J_\eta(t)-\frac{2a^2}{\eta^2+a^2}\longrightarrow0.
+$$
+
+Indeed, substitute $B=(\eta^2/2)(1+o(1))$ and $s=(a^2/2)(1+o(1))$ in the bounded positive ratio $s/(B+s)$. Multiplying its two inputs by factors tending to one changes it by $o(1)$ for any relative size. This is not an exact two-atom identity for the periodic family at finite parameters.
+
+In particular, for fixed $t>0$ first let $\eta\downarrow0$: the exact ratio tends to two. In reverse order, for fixed $\eta>0$ first let $t\downarrow0$: it tends to zero. Thus
+
+$$
+\lim_{\eta\downarrow0}\lim_{t\downarrow0}J_\eta(t)=0,
+\qquad
+\lim_{t\downarrow0}\lim_{\eta\downarrow0}J_\eta(t)=2.
+$$
+
+At the collision center, $y^2k_0(\pi,y)$ tends to two, while $y^2k_t(\pi,y)$ tends to zero for fixed $t>0$. This agrees with the preceding integer multiplicity signal: the heat splitting scale $a\sim\sqrt{2t}$ and the observation floor jointly determine resolution. The periodic model supplies an exact comparison between heat flow and Pick observations. It has neither an Euler product nor Riemann's counting main term, determines no actual $\Xi$ zero multiplicity, and supplies no independent RH proof.
 
 ## Explicit comparison classes and the arithmetic boundary {#sec-appm-finite-jets-arithmetic-boundary}
 
