@@ -600,6 +600,60 @@ $$
 
 在同一个线上模型中，$\operatorname{ord}Z_3=1$、$m=3$，且 $(\operatorname{ord}P,\operatorname{ord}Q,\operatorname{ord}T)=(0,1,0)$。非循环子群也不排除它：所有子群线性角色诱导行的非负性归结为 $a,e,a+d,b+c,b+c+d,b+d+e,c+d+e\ge0$，本模型的七项为 $(1,0,0,2,1,0,0)$。故单个 ζ 检测器同样保留线上极点障碍，不推出零点单重性。
 
+**从阶数比较到 Pick 核：正性不通过商保持。** 前述联合阶数恒等式 $b=h-v$ 还有一个解析模型：对数导数把乘积变为和、把商变为差。下面给出自足的有限有理模型（`MODEL / ARGUED`，手工推导）；它说明即使每个诱导通道的核都半正定，Artin 商的核仍可不定。
+
+取互异实数 $\gamma_\ell$ 与非零整数 $n_\ell$，令
+
+$$
+\begin{aligned}
+F(z)&=\prod_{\ell=1}^N(z-\gamma_\ell)^{n_\ell},&
+f(z)&=-F'(z)/F(z)=\sum_{\ell=1}^N\frac{n_\ell}{\gamma_\ell-z},\\
+P_f(z,w)&=\frac{f(z)-\overline{f(w)}}{z-\overline w}
+=\sum_{\ell=1}^N\frac{n_\ell}{(\gamma_\ell-z)(\gamma_\ell-\overline w)}.
+\end{aligned}
+$$
+
+这里 $\operatorname{Im}z,\operatorname{Im}w>0$；最后一步逐项相减即得。任意有限采样表的 Pick 矩阵为 $B\operatorname{diag}(n_\ell)B^*$，其中 $B_{i\ell}=1/(\gamma_\ell-z_i)$。所以非负权重给半正定核。若取 $N$ 个互异采样点，则 $B$ 可逆：$Bc=0$ 使有理函数 $\sum c_\ell/(\gamma_\ell-z)$ 的次数至多 $N-1$ 的分子有 $N$ 个互异零点，故分子恒零，再由各极点的系数得 $c=0$。由 Hermitian 合同的惯性不变性，矩阵的负惯性恰为负权重的个数。因此这个有限模型中，全部阶数的 Pick 正性等价于 $F$ 无极点；负方向计数的是不同极点位置，而不是极点深度。
+
+把前述七项子群读数应用于以下五个偶实有理函数，作为 Artin 因子的模型：
+
+$$
+\begin{aligned}
+\widetilde A_1&=\widetilde A_5=1,&
+\widetilde A_3&=\frac{(z^2-9)^6}{z^2-1},&
+\widetilde A_3'&=\widetilde A_4=z^2-1,\\
+\widetilde H&=(z^2-1)(z^2-9)^6,&
+\widetilde U&=(z^2-9)^6,&
+\widetilde V&=(z^2-1)^2,\\
+\widetilde T&=1,&\widetilde A_3&=\widetilde H/\widetilde V.
+\end{aligned}
+$$
+
+在 $\gamma=\pm1$，五个因子的阶数为 $(0,-1,1,1,0)$，七项读数为 $(0,0,1,0,1,0,2)$；在 $\gamma=\pm3$，阶数为 $(0,6,0,0,0)$，读数为 $(0,0,0,6,6,6,0)$。其余位置均无零极点。因此每个子群线性角色诱导的乘积都是只有实零点的多项式（允许常数），其 Pick 核在任意有限采样表上均半正定。但 $f_{\widetilde A_3}=f_{\widetilde H}-f_{\widetilde V}$ 在 $\pm1$ 的权重为 $-1$、在 $\pm3$ 为 $6$；减去正核不一定保持正性。
+
+甚至固定高度以上的所有标量测试都可能通过。对 $z=x+iy$，$y\ge1$，有
+
+$$
+P_{f_{\widetilde A_3}}(z,z)
+=\sum_{\varepsilon=\pm1}
+\left(\frac6{(x-3\varepsilon)^2+y^2}
+-\frac1{(x-\varepsilon)^2+y^2}\right)>0.
+$$
+
+逐项通分后的分子为 $5(x-3\varepsilon/5)^2+5y^2-24/5\ge1/5$，证明这一无界区域上的结论。不过同高度的 $z_1=i,z_2=1+i$ 已给
+
+$$
+P=\begin{pmatrix}
+1/5&(212+189i)/425\\
+(212-189i)/425&6/17
+\end{pmatrix},\qquad
+\det P=-47/125.
+$$
+
+两条对角线读数均为正，联合矩阵却不定。把所有支撑点与采样点同乘任意 $Y>0$，标量正性区域变为 $\operatorname{Im}z\ge Y$，而所示行列式变为 $-47/(125Y^4)$。在旋转坐标 $s=1/2+iz$ 中，$0<\operatorname{Im}z<1/2$ 才落在临界带左半部；例如 $Y=1/4$ 将两点都放入其中。这个模型在原点非零；它不预设奇数中心阶数。将全部五个因子取同一个正整数次幂 $p$，仍有全部诱导核半正定，而商核的最大负惯性始终为二，总极点深度却为 $2p$。
+
+这些有理函数不具有已给定的算术 Euler 乘积或数域实现，因而不构成 Artin 猜想的反例。它们揭示的是诱导通道之间的比较缺口。对实际 Artin 函数建立全局 Pick 核判据，还须证明相应典范乘积、实归一化、收敛及 gamma 因子的处理；无极点本身并不充分，例如 $F(z)=e^{z^2}$ 无零极点，但 $-F'/F=-2z$ 的核恒为 $-2$。冻结的 Dirichlet GRH 不提供这些额外接口，也不消除一般 Hecke、Dedekind、Artin GRH 或零点单重性的开放边界。
+
 ## 形式化边界
 
 本节是类域论、角色与解析延拓的手工论证。Mathlib 以总化理想 `LSeries` 定义的 `NumberField.dedekindZeta`，以及导入的 Hecke 理论在 $s=1$ 附近的实变量延拓，本身尚未提供这里所需的复临界带延拓。Artin 部分还需把完整局部诱导与非零亚纯芽的阶数接到实际算术函数。因此本节不增加冻结 GID 或 `LEAN ✓` 徽章；未来形式化须补齐这些解析与算术接口，不能只把它们作为假设便宣称一般 GRH 已获证明。
