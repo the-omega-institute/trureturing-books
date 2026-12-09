@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3097d2a7c2222f95ba2f7c1dc87ecb5cae4c8cd4",
-  "pinned_at": "2026-12-09T15:45:38Z",
+  "commit": "6c82041e5898ef7584f030378f93e729d478eeb0",
+  "pinned_at": "2026-12-09T16:25:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18027,6 +18027,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram.commutant_adjoint_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCharacterGram.commutant_adjoint_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:220a75a6c23e6585d0de4fe07375df7d6bfdb57b9082fa7bf28d4843855b26c0",
+      "line": 351,
+      "signature": "theorem commutant_adjoint_iff (A B : fixedAlgebra normalMove) : phaseFixedGram * B.val = A.val.transpose * phaseFixedGram ↔ ∀ t, Matrix.blockDiag (fourier B.val) t = (twelveCopyBlock t)⁻¹ * (Matrix.blockDiag (fourier A.val) t).transpose * twelveCopyBlock t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram.phase_fixed_character_pairing": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCharacterGram.phase_fixed_character_pairing",
+      "kind": "theorem",
+      "statement_id": "sha256:220a75a6c23e6585d0de4fe07375df7d6bfdb57b9082fa7bf28d4843855b26c0",
+      "line": 173,
+      "signature": "theorem phase_fixed_character_pairing (s t : Corner) (i j : Side) : phaseFixedPairing s t i j = (if s=t then twelveCopyBlock t i j else 0)/729",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.all_cones_iff": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCommutants.all_cones_iff",
@@ -19071,6 +19097,58 @@
       "statement_id": "sha256:9b845f2cb2158ee911cbd228fdd59f1f8663967ae5d88171581d2a289e12349e",
       "line": 74,
       "signature": "theorem unbounded_pell_rotors (bound : ℕ) : ∃ H x y z : ℤ, (bound:ℤ) < H ∧ 2*(x+y+z)^2-3*H^2 = -1 ∧ Quaternion.normSq (pureRotor H x y z) = 1 ∧ (H:ℚ)^2 * diagonalReading (pureRotor H x y z) = -1 ∧ Clears H (pureRotor H x y z) ∧ ∀ k : ℤ, Clears k (pureRotor H x y z) → H ∣ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularForwardDiscrimination.actual_optimal_forward_discrimination": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularForwardDiscrimination",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularForwardDiscrimination.actual_optimal_forward_discrimination",
+      "kind": "theorem",
+      "statement_id": "sha256:7326279bc1885576708df15a933cffc6094de2696368e9572db7f4084f83ef6e",
+      "line": 208,
+      "signature": "theorem actual_optimal_forward_discrimination (t : ℝ) : let μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment.actual_fourth_moments": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthMoment.actual_fourth_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:ee25c1089368d8e2126712f3ecf0891b03e73255ab0618f693e2bebadacf03d4",
+      "line": 79,
+      "signature": "theorem actual_fourth_moments (t : ℝ) : observedMoment held t = 0 ∧ observedMoment shuffled t = contrast * ↑(clockVisibility (4*t))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment.actual_prime_power_jump": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthMoment.actual_prime_power_jump",
+      "kind": "theorem",
+      "statement_id": "sha256:ee25c1089368d8e2126712f3ecf0891b03e73255ab0618f693e2bebadacf03d4",
+      "line": 85,
+      "signature": "theorem actual_prime_power_jump {n : ℕ} (hp : IsPrimePow n) : HasDerivAt (observedMoment held) 0 (Real.log n/4) ∧ ∃ l r : ℂ, HasDerivWithinAt (observedMoment shuffled) l (Iic (Real.log n/4)) (Real.log n/4) ∧ HasDerivWithinAt (observedMoment shuffled) r (Ici (Real.log n/4)) (Real.log n/4) ∧ r - l = 4 * contrast * ↑(ArithmeticFunction.vonMangoldt n / ((logDeriv xiReading (3/2 : ℂ)).re * Real.sqrt n))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable.same_marginals": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable",
+      "name": "D5.S3.Geometry.UnitQuaternions.PlanarPhaseAddress.AngularFourthTable.same_marginals",
+      "kind": "theorem",
+      "statement_id": "sha256:bd77fba75af7a5727694d79fcf95e5e43f4a250a25c21442ac911c278fc773fe",
+      "line": 86,
+      "signature": "theorem same_marginals : (∀ g : Row, (∑ h : Column, shuffled g h) = rowMass g) ∧ (∀ h : Column, (∑ g : Row, shuffled g h) = columnMass h)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -21918,8 +21996,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitOutputDisk",
       "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitOutputDisk.reaches_iff_disk",
       "kind": "theorem",
-      "statement_id": "sha256:8d1c5d9d9497761a85b88a7577f109556fbc8f693735795d930dbad68181286f",
-      "line": 609,
+      "statement_id": "sha256:0e0595107abfbc4bfc76df7cc588f0ca2eb52aeafc4574fc96e6751a86b5f0ae",
+      "line": 738,
       "signature": "theorem reaches_iff_disk (n : ℕ) (c x z : ℝ) : let readout",
       "axioms": [
         "Classical.choice",
@@ -40428,6 +40506,84 @@
       "statement_id": "sha256:a4275e52b88c7d1ec1ae56a282baf957750987c72a75bedf7814e73456ced980",
       "line": 551,
       "signature": "theorem exists_background {η : ℝ} (hη : 0 < η) : ∃ B : ℝ → ℝ, ContDiffOn ℝ ∞ B (Ioo 0 (log 4)) ∧ ∀ t ∈ Ioo 0 (log 4), actualTrace η t = B t + (log 2 / sqrt 2) * clippedRamp η (log 2) t + (log 3 / sqrt 3) * clippedRamp η (log 3) t"
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Calibration.actual_pooled_prime_reading": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Calibration",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.PrimeDelayAudit.actual_pooled_prime_reading",
+      "kind": "theorem",
+      "statement_id": "sha256:e17fa31b8f26a55bf699832540d0588fcffe284e4afa2ff0b060e0885815e5fb",
+      "line": 263,
+      "signature": "theorem actual_pooled_prime_reading {p j n : ℕ} (hp : p.Prime) (j0 : 0 < j) {a : ℕ → ℝ} (support : ∀ k, n < k → a k = 0) {gain pooledBackground referenceBackground : ℝ → ℝ} (hg : DifferentiableAt ℝ gain (log p/j)) (hb : DifferentiableAt ℝ pooledBackground (log p/j)) (hr : DifferentiableAt ℝ referenceBackground (log p/j)) (nonzero : gain (log p/j) ≠ 0) : let pooled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Calibration.recover_normalized_readings": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Calibration",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.PrimeDelayAudit.recover_normalized_readings",
+      "kind": "theorem",
+      "statement_id": "sha256:e17fa31b8f26a55bf699832540d0588fcffe284e4afa2ff0b060e0885815e5fb",
+      "line": 396,
+      "signature": "theorem recover_normalized_readings {n : ℕ} (q : ℝ) (readings : Fin n → ℝ) : ∃! x : Fin n → ℝ, ∀ j : Fin n, normalizedJump q (extendLags x) (j.val+1) = readings j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Stability.stable_at_thirteen": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Stability",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.PrimeDelayAudit.stable_at_thirteen",
+      "kind": "theorem",
+      "statement_id": "sha256:6ba6ce49ac48d44dc203c0fd1bd5952edb0230af949199376e4183a6bbfc285d",
+      "line": 173,
+      "signature": "theorem stable_at_thirteen {p D : ℝ} (p_min : 13 ≤ p) (D₀ : 0 ≤ D) (n : ℕ) (x : ℕ → ℝ) (origin : x 0 = 0) (support : ∀ i, n < i → x i = 0) (reading : ∀ j, 0 < j → j ≤ n → |normalizedJump (1/Real.sqrt p) x j| ≤ D) (i : ℕ) : |x i| ≤ (4785/1000)*D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Stability.stable_from_eleven": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Stability",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.PrimeDelayAudit.stable_from_eleven",
+      "kind": "theorem",
+      "statement_id": "sha256:6ba6ce49ac48d44dc203c0fd1bd5952edb0230af949199376e4183a6bbfc285d",
+      "line": 162,
+      "signature": "theorem stable_from_eleven {p D : ℝ} (p_min : 11 ≤ p) (D₀ : 0 ≤ D) (n : ℕ) (x : ℕ → ℝ) (origin : x 0 = 0) (support : ∀ i, n < i → x i = 0) (reading : ∀ j, 0 < j → j ≤ n → |normalizedJump (1/Real.sqrt p) x j| ≤ D) (i : ℕ) : |x i| ≤ (9231/1000)*D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Threshold.prime_uniform_stability_iff": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Threshold",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.PrimeDelayAudit.prime_uniform_stability_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:74a2d7a15add2ef6fc14834b3c44a4d35cbe8cda7c7319b6ef45dc09d3169437",
+      "line": 50,
+      "signature": "theorem prime_uniform_stability_iff {p : ℕ} (hp : p.Prime) : UniformInverseBound p ↔ 11 ≤ p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Threshold.small_prime_probability_instability": {
+      "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Threshold",
+      "name": "D5.S3.Weil.Mertens.IntegratedExplicit.PoissonTrace.PrimeDelayAudit.small_prime_probability_instability",
+      "kind": "theorem",
+      "statement_id": "sha256:74a2d7a15add2ef6fc14834b3c44a4d35cbe8cda7c7319b6ef45dc09d3169437",
+      "line": 36,
+      "signature": "theorem small_prime_probability_instability {p : ℕ} (hp : p.Prime) (h : p < 11) (C : ℝ) : ∃ n : ℕ, 0 < n ∧ ∃ a b : ℕ → ℝ, LagLaw n a ∧ LagLaw n b ∧ ∀ j, C * |normalizedJump (1/Real.sqrt p) (fun k => a k - b k) j| < |a 1-b 1|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/WidthOneCalibration.actual_calibration_intervals": {
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/WidthOneCalibration",
