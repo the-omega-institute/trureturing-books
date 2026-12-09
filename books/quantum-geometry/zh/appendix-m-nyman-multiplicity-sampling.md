@@ -114,6 +114,10 @@ $r<x_t$ 当且仅当 $T(r)<t$，而 $r=x_t$ 当且仅当 $T(r)=t$。设 $s=\sqrt
 
 三个读数的精度不同时，容差还决定外深度何时到达上限，以及上限移动时最优成本怎样变化。[三点加权取样的最优深度与成本](appendix-m-nyman-weighted-sampling.md)
 
+- <a id="thm-app-m-nyman-weighted-outer-endpoint"></a>[不等容差下的最优外深度](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-weighted-outer-endpoint)
+- <a id="thm-app-m-nyman-weighted-outer-early-scale"></a>[低尺度下的最优外端点](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-weighted-outer-early-scale)
+- <a id="thm-app-m-nyman-weighted-outer-transition"></a>[最优设计的唯一性与外深度转折](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-weighted-outer-transition)
+
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 先按取样位置排序，读数随之同序排列。设 $r=4k/(1+k)^2$。用 $1+k=2/(1+\sqrt{1-r})$，可把正读数写成
