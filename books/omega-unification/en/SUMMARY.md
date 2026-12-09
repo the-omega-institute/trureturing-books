@@ -175,6 +175,7 @@
   - [G.10 Boundary Transport and Clocks on the Minimal Arc Body](appendix-a-arc-body-transport.md)
     - [Oriented Right-Angle Diagonals on the Arc Body](appendix-g-oriented-right-angle-diagonals.md)
     - [Observer Invariance for Common-Clock Tangent Returns](appendix-a-common-clock-two-axis-observation.md)
+      - [Directional Information at the Calibrated Zero Cutoffs](appendix-a-common-clock-cutoff-information.md)
     - [Taiji Subarc Transport and Clocks](appendix-a-arc-body-taiji-subarc-clocks.md)
       - [Native Cayley right routes and their Hopf projections](appendix-a-native-cayley-projections.md)
     - [Rational Arc-Body States and Matched Clocks](appendix-a-rational-arc-clock-classification.md)
