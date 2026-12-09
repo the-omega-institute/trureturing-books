@@ -223,6 +223,122 @@ $$
 
 This bounds approximation of a transformed interior reading; it does not identify the function or certify global simplicity from finitely many samples. The divergence condition is sufficient. Its failure, for example at $y_n=2^n$, does not establish nonuniqueness in this paired-product class with positive integer weights.
 
+## Why all-order positivity high above the zeros must retain the original axis {#sec-appm-original-axis-pick-localization}
+
+The preceding section compares exact readings of two functions already known to have real zeros. Now allow nonreal zeros, but confine the complete divisor to a known horizontal strip. Can samples above that strip decide whether every zero is real? The following is a **complete manual derivation, without additional Lean verification**; finite interpolation and bounded-holomorphic uniqueness are classical tools.
+
+Consider the complete normalized paired product
+
+$$
+F(z)=\prod_j(1-z^2/a_j^2)^{m_j},\qquad
+a_j\ne0,\quad m_j\in\mathbb Z_{\ge1},\quad
+\sum_j\frac{m_j}{|a_j|^2}<\infty,\qquad
+|\operatorname{Im}a_j|\le b.
+$$
+
+Assume $b\ge0$, at least one factor, distinct zero pairs $\{a_j,-a_j\}$, and a complete divisor invariant under conjugation, including multiplicities. Finite products are allowed; no extra zero-free exponential factor is included. Summability gives locally uniform convergence, a real even entire function and $F(0)=1$. Put $h=-F'/F$. It is meromorphic in the upper half-plane, with residue $-m$ at a zero of multiplicity $m$; its paired logarithmic-derivative series converges locally uniformly off the divisor.
+
+Write $H_\eta=\{z:\operatorname{Im}z>\eta\}$. If $y>b$, every zero $\lambda$ satisfies
+
+$$
+\operatorname{Im}\frac1{\lambda-z}
+=\frac{y-\operatorname{Im}\lambda}{|\lambda-z|^2}>0,
+\qquad z=x+iy.
+$$
+
+Thus $h:H_b\to H_0$ is holomorphic; this is a mapping property on the entire safe half-plane. Real-even symmetry also gives $h(iy)=iyd(y)$, where $d(y)=\operatorname{Im}h(iy)/y>0$.
+
+Fix $\eta\ge b$ and distinct heights $y_n>\eta$. Put $t_n=y_n-\eta$ and assume $\sum_n t_n/(1+t_n^2)=\infty$, for example $y_n=\eta+n$. Keep the denominator anchored to the **original real axis**, and define
+
+$$
+P_N(j,k)=\frac{h(iy_j)-\overline{h(iy_k)}}{i(y_j+y_k)}
+=\frac{y_jd(y_j)+y_kd(y_k)}{y_j+y_k},\qquad 1\le j,k\le N.
+$$
+
+Then every zero of $F$ is real if and only if $P_N$ is positive semidefinite for every $N$. One exact real diagonal reading at each height supplies the whole matrix; a general non-even function does not permit this recovery of the complex value. The requirement covers **every finite order**, with no degree bound, finite total mass or simplicity assumption.
+
+**Finite interpolation, including singular semidefinite matrices.** For distinct unit-disk nodes $\alpha_j$ and unit-disk targets $\beta_j$, put
+
+$$
+T_{jk}=\frac{1-\beta_j\overline{\beta_k}}
+{1-\alpha_j\overline{\alpha_k}},\qquad
+\theta_c(v)=\frac{v-c}{1-\bar c v}.
+$$
+
+If $T$ is positive definite, set $A_j=\theta_{\alpha_1}(\alpha_j)$ and $B_j=\theta_{\beta_1}(\beta_j)$. The transformed Pick matrix is $DTD^*$, where $D_j=\sqrt{(1-|\beta_1|^2)/(1-|\alpha_1|^2)}(1-\overline{\alpha_1}\alpha_j)/(1-\overline{\beta_1}\beta_j)$; its first row and column are one. For $j\ge2$ set $c_j=B_j/A_j$. The Schur complement of the first entry is
+
+$$
+A_j\overline{A_k}\,
+\frac{1-c_j\overline{c_k}}{1-A_j\overline{A_k}}.
+$$
+
+The reduced Pick matrix is therefore positive definite, and its diagonal gives $|c_j|<1$. Inductively construct a disk-valued holomorphic $g$ with $g(A_j)=c_j$, then take $f(v)=\theta_{\beta_1}^{-1}(\theta_{\alpha_1}(v)g(\theta_{\alpha_1}(v)))$. It interpolates all original data; one node uses a constant function.
+
+If $T$ is only positive semidefinite, replace the targets by $r\beta_j$, $0<r<1$. The new matrix is
+
+$$
+T_r=r^2T+(1-r^2)S,\qquad
+S_{jk}=\frac1{1-\alpha_j\overline{\alpha_k}}.
+$$
+
+$S$ is positive definite: expand its quadratic form into squared power moments; the first $N$ moments and the Vandermonde determinant at distinct nodes already exclude a nonzero null vector. Construct $f_r$ and let $r\uparrow1$. Taylor coefficients of bounded disk functions have absolute value at most one. A diagonal subsequence makes each coefficient converge, and geometric tail bounds give uniform convergence on compact subdisks. The limit matches every target; its first value is strictly inside the disk, so the maximum principle excludes a boundary-valued constant limit. This proves disk-valued interpolation also for singular banks.
+
+For half-plane nodes $z_j$ and targets $w_j\in H_0$, take $\alpha_j=(z_j-i)/(z_j+i)$ and $\beta_j=(w_j-i)/(w_j+i)$. The disk and half-plane matrices are congruent through nonzero diagonal entries $(z_j+i)/(w_j+i)$. Thus every semidefinite $P_N$ has a holomorphic interpolant $q_N:H_0\to H_0$.
+
+**One extension from all finite interpolants.** First map the source domain $H_0$ conformally to the unit disk, then apply the same coefficient compactness argument to $(q_N-i)/(q_N+i)$ along a subsequence with $N\to\infty$. Their fixed interior-disk value at $iy_1$ keeps the limit strictly disk-valued. The inverse Cayley transform gives $q:H_0\to H_0$ matching every $h(iy_n)$. Compatibility of the finite interpolants must be obtained this way, rather than assumed.
+
+On $H_\eta$, both $B_h=(h-i)/(h+i)$ and $B_q=(q-i)/(q+i)$ are bounded by one. The finite Blaschke division proved in the preceding section, in shifted coordinates $\zeta=z-i\eta$, gives
+
+$$
+|B_h(z)-B_q(z)|\le2\prod_{n=1}^N
+\left|\frac{\zeta-it_n}{\zeta+it_n}\right|.
+$$
+
+The same estimate as before and $\sum_n t_n/(1+t_n^2)=\infty$ force the right side to zero. Hence $h=q$ on $H_\eta$, and the meromorphic identity theorem extends equality to connected $H_0$. Thus $h$ has no upper-half-plane pole. A nonreal zero of $F$, together with conjugation symmetry, would give an upper-half-plane zero. The local factorization $F(z)=(z-\lambda)^mG(z)$, $G(\lambda)\ne0$, gives a genuine pole $h=-m/(z-\lambda)-G'/G$, a contradiction. Conversely, the absolutely convergent real-support Gram expansion above makes every $P_N$ semidefinite. With infinite distinct real support they are even strictly positive definite, while positive integer multiplicities need not equal one.
+
+The safe mapping condition cannot be replaced by positive imaginary parts only at the nodes. For $\eta=1$, the function $h_{\mathrm{bad}}(z)=z+\sinh(\pi z)/(z-i/2)$ is holomorphic on $H_1$ and satisfies $h_{\mathrm{bad}}(iy_n)=iy_n$ at every $y_n=1+n$. Every original-axis matrix is the all-ones matrix. Yet it has a genuine pole at $i/2$, so it does not map all of $H_1$ into $H_0$. This is a negative control among general meromorphic functions, not a counterexample in the stated canonical-product class.
+
+**Moving the denominator loses the information being tested.** If instead one uses
+
+$$
+P_N^\eta(j,k)=\frac{h(iy_j)-\overline{h(iy_k)}}
+{i(y_j+y_k-2\eta)},
+$$
+
+all orders are semidefinite whether the strip's zeros are real or not. Here is a direct proof. For one zero put $g_\lambda(z)=1/(\lambda-z)$ and $\delta=\eta-\operatorname{Im}\lambda\ge0$, with $\zeta=z-i\eta$ and $\omega=w-i\eta$. Its shifted kernel is
+
+$$
+\frac{g_\lambda(z)-\overline{g_\lambda(w)}}
+{z-\bar w-2i\eta}
+=g_\lambda(z)\overline{g_\lambda(w)}
+\left(1+\frac{2\delta i}{\zeta-\bar\omega}\right),\qquad
+\frac{i}{\zeta-\bar\omega}
+=\int_0^\infty e^{i\zeta t}\overline{e^{i\omega t}}\,dt.
+$$
+
+This is a sum of a constant-feature Gram kernel and a nonnegative integral-feature Gram kernel. Sum with multiplicities over the complete divisor; the fixed strip bound and inverse-square summability give absolute convergence. Every shifted order therefore passes automatically and cannot establish localization to the original real axis.
+
+Even with the original denominator, **all high scalar diagonals are insufficient**. Take $0<b<\eta$ and $F(z)=1+z^2/b^2$, with zeros $\pm ib$. At every $z=x+iy$ with $y>b$,
+
+$$
+\frac{\operatorname{Im}h(z)}y
+=\frac{2(x^2+y^2-b^2)}{|z^2+b^2|^2}>0,\qquad
+\det P_2=-\frac{4b^2(y_1-y_2)^2}
+{(y_1^2-b^2)^2(y_2^2-b^2)^2}<0
+\quad(y_1\ne y_2).
+$$
+
+The relational two-point test detects nonreal roots missed by every scalar test. With the same $0<b<\eta$, no prescribed finite matrix can replace the all-order quantifier. Fix a base $H$ with infinite distinct real support and distinct nodes $z_1,\ldots,z_q\in H_\eta$. Its corresponding matrix has minimum eigenvalue $\delta_*>0$. Multiply by a remote quartet factor
+
+$$
+Q_{R,b}(z)=\frac{((z-R)^2+b^2)((z+R)^2+b^2)}{(R^2+b^2)^2},
+\qquad F_R=H Q_{R,b}.
+$$
+
+It has nonreal zeros at $\pm R\pm ib$. If $S=\max_j|z_j|$ and $R>2(S+b)$, conjugate reindexing expresses the original-axis kernel perturbation as four terms, each bounded by $4/R^2$. Its matrix operator norm is at most $16q/R^2$. Choosing also $16q/R^2<\delta_*$ keeps the prescribed matrix strictly positive definite. All high scalar diagonals remain positive as well: the quartet factor is the product of two translated two-root factors, to which the displayed scalar formula applies. Each finite prefix admits such a counterexample; each fixed nonreal function eventually has a failing prefix on the chosen infinite sequence. These quantifiers cannot be interchanged.
+
+The criterion localizes zeros while permitting repeated real zeros. For actual $\Xi$, one must supply the complete canonical product, zero strip and response identity in the same coordinate, then independently acquire every original-axis matrix inequality; the criterion does not acquire arithmetic positivity. Deriving these inequalities from the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) is a valid consequence, but supplies no independent proof and settles neither simplicity nor general Hecke, Dedekind or Artin GRH. We now return to this page's original **real-zero paired-product class** to examine the different information boundary created by error in the readings.
+
 ## Why fixed absolute noise still permits multiple zeros {#sec-appm-infinite-pick-noise}
 
 Uniqueness from infinitely many exact data and stable decisions from noisy data are different questions. Take a function $G$ in the same class with only simple zeros and $G(0)=1$, fix an integer $M\ge2$, and choose $T>0$ outside its positive zero support. Set

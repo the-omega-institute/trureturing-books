@@ -223,6 +223,122 @@ $$
 
 这是变换后内部读数的逼近界，不是有限采样确定全函数或认证全局单重。发散条件是充分条件；例如 $y_n=2^n$ 不满足它，并不能据此断言在当前正整数权配对乘积类中不唯一。
 
+## 高处的全阶正性为何必须锚定原实轴 {#sec-appm-original-axis-pick-localization}
+
+前节比较两个已知实零点函数的精确读数。现在允许零点离开实轴，但把全部零点限制在已知水平带内。问题变为：只在带上方采样，能否判定整个零点集是否实？以下是**完整手工推导，未经额外 Lean 验证**；有限插值与有界全纯函数唯一性是经典工具。
+
+考虑完整的归一化配对乘积
+
+$$
+F(z)=\prod_j(1-z^2/a_j^2)^{m_j},\qquad
+a_j\ne0,\quad m_j\in\mathbb Z_{\ge1},\quad
+\sum_j\frac{m_j}{|a_j|^2}<\infty,\qquad
+|\operatorname{Im}a_j|\le b.
+$$
+
+假定 $b\ge0$，至少有一个因子，不同指标代表不同的零点对 $\{a_j,-a_j\}$，且完整带重数零点集在共轭下不变。有限乘积也允许；不另乘无零点的指数因子。可和性给出局部一致收敛、实偶整函数与 $F(0)=1$。令 $h=-F'/F$。它在上半平面亚纯，在每个重数为 $m$ 的零点有留数 $-m$；成对求和的对数导数级数在零点集外局部一致收敛。
+
+写 $H_\eta=\{z:\operatorname{Im}z>\eta\}$。若 $y>b$，每个零点 $\lambda$ 都满足
+
+$$
+\operatorname{Im}\frac1{\lambda-z}
+=\frac{y-\operatorname{Im}\lambda}{|\lambda-z|^2}>0,
+\qquad z=x+iy.
+$$
+
+因此 $h:H_b\to H_0$ 全纯；这里用的是整个安全半平面的映射性质。实偶对称性还给出 $h(iy)=iyd(y)$，其中 $d(y)=\operatorname{Im}h(iy)/y>0$。
+
+固定 $\eta\ge b$，取互异高度 $y_n>\eta$，令 $t_n=y_n-\eta$ 并假定 $\sum_n t_n/(1+t_n^2)=\infty$，例如 $y_n=\eta+n$。保持分母锚定在**原实轴**，定义
+
+$$
+P_N(j,k)=\frac{h(iy_j)-\overline{h(iy_k)}}{i(y_j+y_k)}
+=\frac{y_jd(y_j)+y_kd(y_k)}{y_j+y_k},\qquad 1\le j,k\le N.
+$$
+
+则 $F$ 的全部零点实，当且仅当每个 $N$ 的 $P_N$ 都半正定。每个高度的一个精确实对角读数就给出整个矩阵；一般非偶函数不享有这种复值恢复。这里要求**所有有限阶**，不假定总次数、有限总质量或单重性。
+
+**有限插值，包括奇异半正定矩阵。** 对单位圆盘中互异节点 $\alpha_j$ 与目标 $\beta_j$，设
+
+$$
+T_{jk}=\frac{1-\beta_j\overline{\beta_k}}
+{1-\alpha_j\overline{\alpha_k}},\qquad
+\theta_c(v)=\frac{v-c}{1-\bar c v}.
+$$
+
+若 $T$ 正定，令 $A_j=\theta_{\alpha_1}(\alpha_j)$、$B_j=\theta_{\beta_1}(\beta_j)$。变换后的 Pick 矩阵为 $DTD^*$，其中 $D_j=\sqrt{(1-|\beta_1|^2)/(1-|\alpha_1|^2)}(1-\overline{\alpha_1}\alpha_j)/(1-\overline{\beta_1}\beta_j)$，且其首行、首列均为一。对 $j\ge2$ 令 $c_j=B_j/A_j$；首元的 Schur 补为
+
+$$
+A_j\overline{A_k}\,
+\frac{1-c_j\overline{c_k}}{1-A_j\overline{A_k}}.
+$$
+
+因此缩小后的 Pick 矩阵正定，且由对角元知 $|c_j|<1$。归纳构造圆盘值全纯函数 $g$，满足 $g(A_j)=c_j$，再取 $f(v)=\theta_{\beta_1}^{-1}(\theta_{\alpha_1}(v)g(\theta_{\alpha_1}(v)))$。它插值全部原数据；单节点情形取常函数。
+
+若 $T$ 仅半正定，以 $r\beta_j$ 代替目标，$0<r<1$。新矩阵为
+
+$$
+T_r=r^2T+(1-r^2)S,\qquad
+S_{jk}=\frac1{1-\alpha_j\overline{\alpha_k}}.
+$$
+
+$S$ 正定：展开为幂矩平方和，前 $N$ 个幂矩与互异节点的 Vandermonde 行列式已排除非零零向量。故可先构造 $f_r$，再令 $r\uparrow1$。圆盘有界全纯函数的 Taylor 系数绝对值至多一；逐系数取对角子列，以几何尾和控制紧子圆盘，得到局部一致收敛子列。极限插值全部目标，首个目标严格在圆盘内，最大值原理排除边界常值极限。于是奇异情形也有圆盘值插值。
+
+对半平面节点 $z_j$ 与目标 $w_j\in H_0$，取 $\alpha_j=(z_j-i)/(z_j+i)$、$\beta_j=(w_j-i)/(w_j+i)$。圆盘矩阵与半平面矩阵通过非零对角元 $(z_j+i)/(w_j+i)$ 合同。因此每个半正定 $P_N$ 都有全纯插值 $q_N:H_0\to H_0$。
+
+**把各阶插值变为同一个延拓。** 先把定义域 $H_0$ 共形映到单位圆盘，再对 $(q_N-i)/(q_N+i)$ 使用同一系数紧性论证，令子列的 $N\to\infty$。所有函数在 $iy_1$ 取同一个圆盘内值，故极限仍严格圆盘值。逆 Cayley 变换给出 $q:H_0\to H_0$，同时匹配全部 $h(iy_n)$；不能预先假定各阶插值彼此兼容。
+
+在 $H_\eta$ 上，$B_h=(h-i)/(h+i)$ 与 $B_q=(q-i)/(q+i)$ 都有界于一。用前节已证明的有限 Blaschke 除法，移坐标 $\zeta=z-i\eta$，得到
+
+$$
+|B_h(z)-B_q(z)|\le2\prod_{n=1}^N
+\left|\frac{\zeta-it_n}{\zeta+it_n}\right|.
+$$
+
+前节同一估计与 $\sum_n t_n/(1+t_n^2)=\infty$ 迫使右侧趋零。所以 $h=q$ 在 $H_\eta$ 成立，再由亚纯恒等定理延伸到连通的 $H_0$。因此 $h$ 在整个上半平面无极点。若 $F$ 有非实零点，共轭对称性给出上半平面零点；局部分解 $F(z)=(z-\lambda)^mG(z)$、$G(\lambda)\ne0$ 给出 $h=-m/(z-\lambda)-G'/G$ 的真实极点，矛盾。反向由前文实支撑的绝对收敛 Gram 展开得到全部 $P_N$ 半正定。无限不同实支撑时它们甚至严格正定，而正整数重数无需等于一。
+
+安全映射条件不能换成仅在节点的虚部为正。例如 $\eta=1$ 时，$h_{\mathrm{bad}}(z)=z+\sinh(\pi z)/(z-i/2)$ 在 $H_1$ 全纯，在每个 $y_n=1+n$ 都满足 $h_{\mathrm{bad}}(iy_n)=iy_n$，所有原轴矩阵都是全一矩阵。但它在 $i/2$ 有真实极点，故不满足整个 $H_1$ 上的映射条件。这只是一般亚纯函数的负对照，不是上述规范乘积类的反例。
+
+**移动分母会丢失所要判定的信息。** 若改用
+
+$$
+P_N^\eta(j,k)=\frac{h(iy_j)-\overline{h(iy_k)}}
+{i(y_j+y_k-2\eta)},
+$$
+
+则带内零点是否实都不影响全阶半正定性。直接证明如下。对一个零点置 $g_\lambda(z)=1/(\lambda-z)$、$\delta=\eta-\operatorname{Im}\lambda\ge0$，令 $\zeta=z-i\eta$、$\omega=w-i\eta$。其移轴核为
+
+$$
+\frac{g_\lambda(z)-\overline{g_\lambda(w)}}
+{z-\bar w-2i\eta}
+=g_\lambda(z)\overline{g_\lambda(w)}
+\left(1+\frac{2\delta i}{\zeta-\bar\omega}\right),\qquad
+\frac{i}{\zeta-\bar\omega}
+=\int_0^\infty e^{i\zeta t}\overline{e^{i\omega t}}\,dt.
+$$
+
+这是常数特征与非负积分特征的 Gram 核之和。完整核按重数求和；固定带宽与逆平方可和性保证绝对收敛。因此移轴后的所有阶自动通过，不能据此定位到原实轴。
+
+即使不移动分母，**只测所有高处的标量对角也不足够**。取 $0<b<\eta$ 与 $F(z)=1+z^2/b^2$，零点为 $\pm ib$，但每个 $z=x+iy$、$y>b$ 都有
+
+$$
+\frac{\operatorname{Im}h(z)}y
+=\frac{2(x^2+y^2-b^2)}{|z^2+b^2|^2}>0,\qquad
+\det P_2=-\frac{4b^2(y_1-y_2)^2}
+{(y_1^2-b^2)^2(y_2^2-b^2)^2}<0
+\quad(y_1\ne y_2).
+$$
+
+关系型的两点检验检出了全部标量检验遗漏的非实根。仍取 $0<b<\eta$，任何预设有限矩阵也不能取代全阶量词：固定一个具有无穷不同实支撑的原函数 $H$，以及互异节点 $z_1,\ldots,z_q\in H_\eta$；对应矩阵最小特征值为 $\delta_*>0$。乘上远处四根因子
+
+$$
+Q_{R,b}(z)=\frac{((z-R)^2+b^2)((z+R)^2+b^2)}{(R^2+b^2)^2},
+\qquad F_R=H Q_{R,b}.
+$$
+
+它在 $\pm R\pm ib$ 有非实零点。若 $S=\max_j|z_j|$、$R>2(S+b)$，共轭重排后的原轴核之四项各至多 $4/R^2$，故矩阵扰动算子范数至多 $16q/R^2$。再取 $16q/R^2<\delta_*$，给定矩阵仍严格正定。所有高处标量对角也仍为正：四根因子是两个移中心二根因子的乘积，应用上式即可。每个有限前缀各有这样的反例；但每个固定非实函数在所选无穷序列上终会出现失败前缀。这两个量词不能交换。
+
+这个准则定位零点，仍容许实重零点。用于实际 $\Xi$ 时，须提供同一坐标的完整规范乘积、零点带与响应恒等式，并独立取得所有原轴矩阵不等式；它本身没有取得算术正性。由[已冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)推出这些正性是有效后果，但不是另一条独立证明，也不解决单重性或更一般的 Hecke、Dedekind、Artin GRH。以下回到本页起初的**实零点配对乘积类**，考察读数带误差时的另一种信息边界。
+
 ## 固定绝对误差为何仍容许重零点 {#sec-appm-infinite-pick-noise}
 
 无穷精确数据的唯一性与带误差数据的稳定判定是两个问题。取同类中全部零点单重且 $G(0)=1$ 的函数，固定整数 $M\ge2$，并取不在其正零点支撑中的 $T>0$。令
