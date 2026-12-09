@@ -316,13 +316,13 @@ The ratio is asymptotic to $D_E|t|^5$ as $|t|\to\infty$. This compares conductor
 | --- | ---: | --- |
 | One subfield zeta | 20 | $\operatorname{ZL}(Z_3)$ |
 | One quadratic Hecke function, with base separate | 15 | $\operatorname{ZL}(\zeta_k)$ and $\operatorname{ZL}(H)$ |
-| The three quintic-cutout functions below | 12 | $\operatorname{ZL}(Z),\operatorname{ZL}(U),\operatorname{ZL}(V)$ |
+| The two quintic Hecke functions below, with base separate | 12 | $\operatorname{ZL}(\zeta_k),\operatorname{ZL}(U),\operatorname{ZL}(V)$ |
 
 For $k=\mathbb Q$, the frozen [classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies the base input; off the line $a=0$, sharpening the bounds to $3h\le r\le5h$. The normal closure of $F_2$ is $M$. This quadratic Hecke function over a nonnormal degree-fifteen field is not a rational Dirichlet function certified by Dirichlet GRH; its zero location remains `OPEN`. For general $k$, base-field GRH is also a separate input. This self-contained manual comparison adds no green certification.
 
-## One A5 extension and three Hecke functions {#sec-ou-appb-a5-quintic-cutout}
+## One A5 extension and two quintic Hecke inputs {#sec-ou-appb-a5-quintic-cutout}
 
-The quintic cutout offers a different tradeoff: the intermediate field's relative degree drops from twenty to twelve, while retaining three zero-location conditions. This is still a manual derivation (`ARGUED`). For the same $A_5$ extension $M/k$, choose $C_5=\langle c\rangle$, where $c=(0\,1\,2\,3\,4)$, and put $F=M^{C_5}$. Then $[F:k]=12$ and $M/F$ is cyclic of degree five. View a faithful character $\psi$ of $C_5$ as the corresponding primitive finite-order Hecke character of $F$, and write
+The quintic cutout lowers the intermediate field's relative degree from twenty to twelve. With the base zeta separate, only two nontrivial Hecke inputs over that degree-twelve field are needed; its subfield zeta needs no further zero-location assumption. This is still a manual derivation (`ARGUED`). For the same $A_5$ extension $M/k$, choose $C_5=\langle c\rangle$, where $c=(0\,1\,2\,3\,4)$, and put $F=M^{C_5}$. Then $[F:k]=12$ and $M/F$ is cyclic of degree five. View a faithful character $\psi$ of $C_5$ as the corresponding primitive finite-order Hecke character of $F$, and write
 
 $$
 Z(s)=\zeta_F(s),\qquad
@@ -349,9 +349,59 @@ $$
 
 Every term on the right is nonnegative. Thus $\operatorname{ZL}(\zeta_M)$ holds if and only if $\operatorname{ZL}(Z),\operatorname{ZL}(U),\operatorname{ZL}(V)$ all hold. When $k=\mathbb Q$, $F$ has degree twelve and normal closure $M$: the core of $C_5$ is a proper normal subgroup of the simple group $A_5$, hence trivial. These three functions therefore remain outside the proved Dirichlet family; cyclic over $F$ does not mean abelian over $\mathbb Q$.
 
+**Replacing the subfield zeta by the base input.** Put $K=UV$ and retain the preceding $R=\zeta_M/\zeta_k$, $P=\zeta_E$, cubic Hecke function $T$ and dihedral sign function $H_D$. The quotient still denotes continued meromorphic germs. In the order $(1,\chi_3,\chi_3',\chi_4,\chi_5)$, the induced rows for $U,V$ are $(0,1,0,1,1)$ and $(0,0,1,1,1)$. These are the two rows at index twelve above, also checked directly from the $C_5$ restrictions below. Thus $K$ has row $(0,1,1,2,2)$. Positive integer character identities give
+
+$$
+R=K^2H_DT,\qquad \zeta_k^2K^3=RP^2T.
+$$
+
+The first identity has row $(0,3,3,4,5)$ on both sides, and the second has row $(2,3,3,6,6)$. Equal characters determine isomorphic complex representations; the preceding inertia-invariant determinant argument retains every ramified factor, followed by continuation to obtain the full identities. All factors on the right are holomorphic on $S$, and the first identity also supplies holomorphy of $R$. Nonzero Euler products ensure finite orders. Write $a=\operatorname{ord}_\rho\zeta_k$, $u=\operatorname{ord}_\rho U$, $v=\operatorname{ord}_\rho V$, $w=u+v$, and $r=\operatorname{ord}_\rho R$. Then
+
+$$
+\begin{aligned}
+r&=2w+\operatorname{ord}_\rho H_D+\operatorname{ord}_\rho T,\\
+2a+3w&=r+2\operatorname{ord}_\rho P+\operatorname{ord}_\rho T,\\
+2w&\le r\le3w+2a.
+\end{aligned}
+$$
+
+If $a=0$, then $w=0$ if and only if $r=0$; holomorphy of $U,V$ makes $w=0$ equivalent to both being nonvanishing. Therefore
+
+$$
+\operatorname{ZL}(\zeta_M)
+\Longleftrightarrow
+\operatorname{ZL}(\zeta_k)\ \text{and}\ \operatorname{ZL}(U)\ \text{and}\ \operatorname{ZL}(V).
+$$
+
+The forward implication follows from the positive holomorphic products $\zeta_M=\zeta_kR$ and the original $\zeta_M=ZU^2V^2$. Conversely, each off-line point has $a=w=0$, so the order bound gives $r=0$ and hence $\operatorname{ord}_\rho\zeta_M=a+r=0$. For $k=\mathbb Q$, frozen classical RH supplies the base input; zero control for $U,V$ remains `OPEN`. The product $K$ packages two functions and is not a Hecke function induced from one linear character. This reduces the number of inputs in this degree-twelve scheme, leaving the preceding single-input degree minima and conductor comparison intact.
+
+Neither the base condition nor either selected input can simply be omitted. The vector $(a,b,c,d,e)=(1,1,1,-1,0)$ makes all seven subgroup reports nonnegative and has $u=v=0$, but $\operatorname{ord}_\rho\zeta_M=3$, displaying the obstruction at a base zero. The pure character $\chi_3$ gives $a=0,u=1,v=0,r=3$, while $\chi_3'$ exchanges $u,v$. These are local order models, not actual number-field zeros or lower bounds on other detection methods.
+
+**The exact integer interval when the base is nonzero.** Fix any nonnegative integers $u,v$ and put $w=u+v$. In the universal model with all seven subgroup reports nonnegative and $a=0$, the exact projection onto $r$ is
+
+$$
+2w+(w\bmod2)\le r\le3w,\qquad r\in\mathbb Z.
+$$
+
+For the proof put $\sigma=b+c$. The seven conditions now reduce to $\sigma,d,e,u,v\ge0$, with $w=\sigma+2d+2e$ and $r=3\sigma+4d+5e=2w+\sigma+e$. Thus $j=r-2w=\sigma+e$ satisfies $0\le j\le w$; if $j=0$, then $\sigma=e=0$, forcing $w=2d$ even. This proves the integer correction at the lower endpoint.
+
+Conversely, for any integer $r$ in the interval, take
+
+$$
+\begin{aligned}
+j&=r-2w,& q&=w-j,& \varepsilon&=q\bmod2,\\
+\tau&=(q+\varepsilon)/2,& e&=\varepsilon,& d&=\tau-\varepsilon,\\
+b&=u-\tau,&c&=v-\tau.&
+\end{aligned}
+$$
+
+Here $d=(q-\varepsilon)/2\ge0$ and $\sigma=j-\varepsilon\ge0$: this is immediate for $j\ge1$; when $j=0$, the interval forces $w$ even and hence $\varepsilon=0$. Substitution gives all seven nonnegative reports and precisely the prescribed $u,v,r$, proving that every fixed split $w=u+v$ attains the entire integer interval. Attainment still refers only to abstract germs. This is not a congruence restriction on all $r$: for example, $w=2$ allows $r=4,5,6$. The subfield-zeta order is exactly $z=\sigma+e=r-2w$, so $w\bmod2\le z\le w$; the pure $\chi_4$ model with $u=v=1$ already has $z=0,r=4$.
+
+If $w=1$, then $w=\sigma+2d+2e$ forces $d=e=0,\sigma=1$. Thus $b=u,c=v$: exactly one matching three-dimensional Artin factor has a simple zero, and all other nontrivial factors have order zero. At $w=2$ a pole is already possible: $(a,b,c,d,e)=(0,-1,1,1,0)$ gives $(u,v)=(0,2)$, $z=0,r=4$, and seven reports $(0,0,1,0,1,0,2)$. At a noncentral point on the line, ordinary germs $(1,t^{-1},t,t,1)$, $t=s-\rho$, realize all products and nonnegative reports while $\chi_3$ has a pole. Combined order two is therefore the smallest value allowing an on-line pole in this base-nonzero model; it need not be a common zero of $U,V$. The central point also obeys completed functional equations and actual root-number constraints; this does not classify that sublattice or assert arithmetic realization.
+
 ## Off-line Artin divisor confinement and the on-line obstruction
 
-The single cubic-resolvent zeta condition and the three quintic-cutout conditions are also equivalent to a precise Artin boundary. For each irreducible character $\chi$ of $A_5$, let $\mathcal A_\chi(s)=L_k(s,\chi)$ be its ordinary Artin function with the meromorphic continuation supplied by Brauer theory. Nonvanishing on $\operatorname{Re}s>1$ ensures a nonzero meromorphic germ at every point, with finite integer order $n_\chi=\operatorname{ord}_\rho\mathcal A_\chi$; negative order means a pole. The full regular-representation factorization gives
+Each equivalent zero-location supplier in the table is also equivalent to a precise Artin boundary. For each irreducible character $\chi$ of $A_5$, let $\mathcal A_\chi(s)=L_k(s,\chi)$ be its ordinary Artin function with the meromorphic continuation supplied by Brauer theory. Nonvanishing on $\operatorname{Re}s>1$ ensures a nonzero meromorphic germ at every point, with finite integer order $n_\chi=\operatorname{ord}_\rho\mathcal A_\chi$; negative order means a pole. The full regular-representation factorization gives
 
 $$
 \Theta=\sum_\chi n_\chi\chi,\qquad
@@ -370,7 +420,7 @@ $$
 
 The last step uses classical Hecke holomorphy, without assuming GRH for these functions. Induction also retains ramified factors: restrict the induced representation to a decomposition group and take inertia invariants. For a prime of residue degree $f$, its block cyclically permutes $f$ coefficient spaces, with wrap-around map equal to the prime's Frobenius map $B$. The identity $\det(1-tT)=\det(1-t^fB)$ gives its local factor, since $N\mathfrak q=(N\mathfrak p)^f$. Multiplying these blocks gives the full induction formula.
 
-If $\operatorname{ZL}(\zeta_M)$ holds and $\rho\in S$ is off the critical line, then $\Theta(1)=0$. On each cyclic subgroup, the nonnegative integer multiplicities $b_{D,\lambda}$ sum to zero, so all vanish. Every group element belongs to the cyclic subgroup it generates, hence $\Theta$ vanishes everywhere. Irreducible-character orthogonality gives $n_\chi=0$ for every $\chi$. The converse follows immediately from the regular-representation order sum. Thus the single $Z_3$ condition and the three quintic-cutout conditions are also equivalent to
+If $\operatorname{ZL}(\zeta_M)$ holds and $\rho\in S$ is off the critical line, then $\Theta(1)=0$. On each cyclic subgroup, the nonnegative integer multiplicities $b_{D,\lambda}$ sum to zero, so all vanish. Every group element belongs to the cyclic subgroup it generates, hence $\Theta$ vanishes everywhere. Irreducible-character orthogonality gives $n_\chi=0$ for every $\chi$. The converse follows immediately from the regular-representation order sum. Thus every supplier in the table is also equivalent to
 
 $$
 \operatorname{ord}_\rho\mathcal A_\chi=0

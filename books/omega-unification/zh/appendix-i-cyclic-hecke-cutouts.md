@@ -316,13 +316,13 @@ $$
 | --- | ---: | --- |
 | 一个子域 ζ | 20 | $\operatorname{ZL}(Z_3)$ |
 | 一个二次 Hecke 函数，另列基域 | 15 | $\operatorname{ZL}(\zeta_k)$ 与 $\operatorname{ZL}(H)$ |
-| 下述五次切出的三个函数 | 12 | $\operatorname{ZL}(Z),\operatorname{ZL}(U),\operatorname{ZL}(V)$ |
+| 下述五次切出的两个 Hecke 函数，另列基域 | 12 | $\operatorname{ZL}(\zeta_k),\operatorname{ZL}(U),\operatorname{ZL}(V)$ |
 
 当 $k=\mathbb Q$ 时，冻结的[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)提供基域输入，离线处 $a=0$，阶数界收紧为 $3h\le r\le5h$。$F_2$ 的正规闭包为 $M$；这个十五次非正规域上的二次 Hecke 函数并非已由 Dirichlet GRH 认证的有理域函数，其零点位置仍为 `OPEN`。对一般 $k$，基域 GRH 也仍是独立输入。以上比较是自足的手工约化，不增加绿色认证。
 
-## 一个 A5 扩张与三个 Hecke 函数 {#sec-ou-appb-a5-quintic-cutout}
+## 一个 A5 扩张与两个五次 Hecke 输入 {#sec-ou-appb-a5-quintic-cutout}
 
-五次切出提供另一种取舍：中间域的相对次数从二十降到十二，但保留三个函数的零点条件。以下仍为手工推导（`ARGUED`）。对同一个 $A_5$ 扩张 $M/k$，取 $C_5=\langle c\rangle$，其中 $c=(0\,1\,2\,3\,4)$，令 $F=M^{C_5}$，则 $[F:k]=12$，而 $M/F$ 为循环五次扩张。把 $C_5$ 的忠实角色 $\psi$ 视为 $F$ 上对应的本原有限阶 Hecke 角色，记
+五次切出把中间域的相对次数从二十降到十二。将基域 ζ 单独列出后，只须该十二次域上的两个非平凡 Hecke 输入，无需再假定其子域 ζ 的零点位置。以下仍为手工推导（`ARGUED`）。对同一个 $A_5$ 扩张 $M/k$，取 $C_5=\langle c\rangle$，其中 $c=(0\,1\,2\,3\,4)$，令 $F=M^{C_5}$，则 $[F:k]=12$，而 $M/F$ 为循环五次扩张。把 $C_5$ 的忠实角色 $\psi$ 视为 $F$ 上对应的本原有限阶 Hecke 角色，记
 
 $$
 Z(s)=\zeta_F(s),\qquad
@@ -349,9 +349,59 @@ $$
 
 右侧各项非负，因此 $\operatorname{ZL}(\zeta_M)$ 当且仅当 $\operatorname{ZL}(Z),\operatorname{ZL}(U),\operatorname{ZL}(V)$ 同时成立。若 $k=\mathbb Q$，$F$ 为十二次域，其正规闭包是 $M$：$C_5$ 的核交是单群 $A_5$ 的真正规子群，因而平凡。于是这三个函数仍在已证 Dirichlet 家族之外；“在 $F$ 上循环”并不意味着“在 $\mathbb Q$ 上阿贝尔”。
 
+**用基域输入替换子域 ζ。** 置 $K=UV$，并沿用前面的 $R=\zeta_M/\zeta_k$、$P=\zeta_E$、三次 Hecke 函数 $T$ 与二面体符号函数 $H_D$。商仍表示延拓的亚纯芽。按 $(1,\chi_3,\chi_3',\chi_4,\chi_5)$ 排列，$U,V$ 的诱导行分别为 $(0,1,0,1,1)$、$(0,0,1,1,1)$；这是前面次数十二的诱导表中的两行，也可由下文的 $C_5$ 限制直接核对。于是 $K$ 的行是 $(0,1,1,2,2)$。正整数角色恒等式给出
+
+$$
+R=K^2H_DT,\qquad \zeta_k^2K^3=RP^2T.
+$$
+
+第一式两侧的行均为 $(0,3,3,4,5)$，第二式均为 $(2,3,3,6,6)$。相同角色确定同构复表示；前面的惯性不变空间行列式论证保留所有分歧因子，再由延拓得到完整恒等式。所有右侧因子在 $S$ 内全纯，第一式也再次给出 $R$ 的全纯性。非零 Euler 乘积保证各阶数有限。令 $a=\operatorname{ord}_\rho\zeta_k$、$u=\operatorname{ord}_\rho U$、$v=\operatorname{ord}_\rho V$、$w=u+v$、$r=\operatorname{ord}_\rho R$，则
+
+$$
+\begin{aligned}
+r&=2w+\operatorname{ord}_\rho H_D+\operatorname{ord}_\rho T,\\
+2a+3w&=r+2\operatorname{ord}_\rho P+\operatorname{ord}_\rho T,\\
+2w&\le r\le3w+2a.
+\end{aligned}
+$$
+
+若 $a=0$，则 $w=0$ 当且仅当 $r=0$；由 $U,V$ 全纯，$w=0$ 又等价于它们同时非零。因此
+
+$$
+\operatorname{ZL}(\zeta_M)
+\Longleftrightarrow
+\operatorname{ZL}(\zeta_k)\ \text{且}\ \operatorname{ZL}(U)\ \text{且}\ \operatorname{ZL}(V).
+$$
+
+正方向由 $\zeta_M=\zeta_kR$ 及原来的 $\zeta_M=ZU^2V^2$ 的全纯正乘积得到。反方向在每个离线点有 $a=w=0$，阶数界遂给 $r=0$，所以 $\operatorname{ord}_\rho\zeta_M=a+r=0$。当 $k=\mathbb Q$ 时，冻结的经典 RH 提供基域输入；$U,V$ 的零点控制仍为 `OPEN`。$K$ 只是两个函数的乘积，不是单个线性角色诱导的 Hecke 函数；这里减少的是这个十二次域方案的输入数，不改变前面单输入的次数最小性或导子比较。
+
+基域条件与两个选定输入均不可直接删去。向量 $(a,b,c,d,e)=(1,1,1,-1,0)$ 满足所有七项子群读数非负，且 $u=v=0$，却有 $\operatorname{ord}_\rho\zeta_M=3$；它说明基域零点处的障碍。纯角色 $\chi_3$ 则给 $a=0,u=1,v=0,r=3$，而 $\chi_3'$ 交换 $u,v$。这些都是局部阶数模型，不是实际数域零点，也不是其他检测方法的下界。
+
+**基域非零时的精确整数区间。** 固定任意非负整数 $u,v$，置 $w=u+v$。在前述七项子群读数全部非负、且 $a=0$ 的通用模型中，$r$ 的精确投影为
+
+$$
+2w+(w\bmod2)\le r\le3w,\qquad r\in\mathbb Z.
+$$
+
+证明时令 $\sigma=b+c$。七项条件此时等价于 $\sigma,d,e,u,v\ge0$，且 $w=\sigma+2d+2e$、$r=3\sigma+4d+5e=2w+\sigma+e$。所以 $j=r-2w=\sigma+e$ 满足 $0\le j\le w$；若 $j=0$，则 $\sigma=e=0$，强迫 $w=2d$ 为偶数。这证明下端的整数修正。
+
+反之，对区间内任一整数 $r$，取
+
+$$
+\begin{aligned}
+j&=r-2w,& q&=w-j,& \varepsilon&=q\bmod2,\\
+\tau&=(q+\varepsilon)/2,& e&=\varepsilon,& d&=\tau-\varepsilon,\\
+b&=u-\tau,&c&=v-\tau.&
+\end{aligned}
+$$
+
+这里 $d=(q-\varepsilon)/2\ge0$，而 $\sigma=j-\varepsilon\ge0$：$j\ge1$ 时显然；$j=0$ 时区间强迫 $w$ 为偶数，故 $\varepsilon=0$。代回得七项读数均非负，且恰好实现所给 $u,v,r$，证明每种固定拆分 $w=u+v$ 都取到整个整数区间。这里“取到”仍只指抽象芽模型。它不是对所有 $r$ 的同余限制，例如 $w=2$ 时 $r=4,5,6$ 都允许。子域 ζ 阶数恰为 $z=\sigma+e=r-2w$，所以 $w\bmod2\le z\le w$；$u=v=1$ 的纯 $\chi_4$ 模型已有 $z=0,r=4$。
+
+若 $w=1$，则 $w=\sigma+2d+2e$ 强迫 $d=e=0,\sigma=1$；于是 $b=u,c=v$，恰有一个相应三维 Artin 因子为单零点，其余非平凡因子阶数全为零。但 $w=2$ 已允许极点：$(a,b,c,d,e)=(0,-1,1,1,0)$ 给 $(u,v)=(0,2)$、$z=0,r=4$，七项读数为 $(0,0,1,0,1,0,2)$。在非中心的线上点取 $t=s-\rho$，普通芽 $(1,t^{-1},t,t,1)$ 实现全部乘积与非负读数，而 $\chi_3$ 有极点。因此合并阶数二是这个基域非零模型允许线上极点的最小值，且不必是 $U,V$ 的公共零点。中心点还受完成函数方程与实际根数约束；这里不分类该子格，也不声称算术实现。
+
 ## Artin 零极点的离线排除与线上障碍
 
-单个三次切出 ζ 条件与上述三个五次切出条件，还都等价于 Artin 因子的精确边界。对 $A_5$ 的不可约角色 $\chi$，令 $\mathcal A_\chi(s)=L_k(s,\chi)$ 为通常的 Artin 函数，使用 Brauer 理论给出的亚纯延拓。它们在 $\operatorname{Re}s>1$ 非零，故每点的非零亚纯芽都有有限整数阶 $n_\chi=\operatorname{ord}_\rho\mathcal A_\chi$；负阶表示极点。正则表示的完整因子化给出
+上表中各组等价的零点位置输入，还都等价于 Artin 因子的精确边界。对 $A_5$ 的不可约角色 $\chi$，令 $\mathcal A_\chi(s)=L_k(s,\chi)$ 为通常的 Artin 函数，使用 Brauer 理论给出的亚纯延拓。它们在 $\operatorname{Re}s>1$ 非零，故每点的非零亚纯芽都有有限整数阶 $n_\chi=\operatorname{ord}_\rho\mathcal A_\chi$；负阶表示极点。正则表示的完整因子化给出
 
 $$
 \Theta=\sum_\chi n_\chi\chi,\qquad
@@ -370,7 +420,7 @@ $$
 
 最后一步仅用经典 Hecke 全纯性，不假定这些函数的 GRH。诱导恒等式也保留分歧处：把诱导表示限制到分解群，再取惯性不变空间；对一个剩余次数为 $f$ 的素理想，相应块循环置换 $f$ 个系数空间，绕回映射为该素理想的 Frobenius 映射 $B$。恒等式 $\det(1-tT)=\det(1-t^fB)$ 给出它的局部因子，因为 $N\mathfrak q=(N\mathfrak p)^f$。对这些块相乘即得完整诱导公式。
 
-若 $\operatorname{ZL}(\zeta_M)$ 成立，且 $\rho\in S$ 偏离临界线，则 $\Theta(1)=0$。在每个循环群上，角色分解的非负整数重数 $b_{D,\lambda}$ 之和正是零，故全为零。每个群元素都属于它生成的循环群，于是 $\Theta$ 处处为零；不可约角色正交性推出所有 $n_\chi=0$。反方向由正则表示的阶数和立即得到。因此，单个 $Z_3$ 零点条件与三个五次切出条件还都等价于
+若 $\operatorname{ZL}(\zeta_M)$ 成立，且 $\rho\in S$ 偏离临界线，则 $\Theta(1)=0$。在每个循环群上，角色分解的非负整数重数 $b_{D,\lambda}$ 之和正是零，故全为零。每个群元素都属于它生成的循环群，于是 $\Theta$ 处处为零；不可约角色正交性推出所有 $n_\chi=0$。反方向由正则表示的阶数和立即得到。因此，上表中各组输入还都等价于
 
 $$
 \operatorname{ord}_\rho\mathcal A_\chi=0
