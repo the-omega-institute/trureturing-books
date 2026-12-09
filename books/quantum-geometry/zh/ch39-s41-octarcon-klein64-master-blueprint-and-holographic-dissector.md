@@ -484,7 +484,7 @@ $$
 H_0=\begin{pmatrix}732&192\\192&732\end{pmatrix},\qquad
 H_1=\begin{pmatrix}728&-64\\-64&728\end{pmatrix}.
 $$
-事实上，同一四面体内不同顶点的内积为 $1/729$，两四面体间的非对跖内积为 $64/729$。对四个地址取常数向量或符号和即得两式。每块的物理伴随为 $X\mapsto H_i^{-1}X^TH_i$。
+事实上，同一四面体内不同顶点的内积为 $1/729$，两四面体间的非对跖内积为 $64/729$。对四个地址取常数向量或符号和即得两式。每块的物理伴随为 $X\mapsto H_i^{-1}X^TH_i$。 [特征标 Gram 配对](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram.phase_fixed_character_pairing) [Gram 伴随](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram.commutant_adjoint_iff)
 
 取去点 Klein 瓶的表示 $a^2 b^2\mu_1\mu_2\mu_3\mu_4=1$。将四个周线 $\mu_i$ 都送到 $\mathbb Z/2$ 的非零元，$a,b$ 的像可任取。得到四个连通二重覆盖，补点后每个周线映到 $\mu_i^2$，在纤维上作用为恒等。一次覆盖已因一个锥顶的非平凡半转而失败。这四个覆盖子群在 $S_4$ 中的像都是全群，否则指数二迫使其像为 $A_4$，而覆盖特征与符号特征在周线上取值不同。覆盖也不可定向，因为定向二重覆盖的特征在周线上取零。补点曲面的 Euler 示性数为 $2\chi(K)-4=-4$，故不可定向亏格为六。四个新锥角各为 $6\pi$，面内积分曲率 $8\pi$ 与顶点亏量 $-16\pi$ 合为 $2\pi\chi=-8\pi$。[平坦延拓与最小分支覆盖](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429766986) [最小覆盖次数的 Lean 证明](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/MinimumDegree.minimum_cover_degree) · [双覆盖保持完整和乐群的 Lean 证明](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/DevelopingTransport.branched_cover_full_holonomy)
 :::

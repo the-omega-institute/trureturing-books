@@ -66,14 +66,14 @@ $$
 
 书中经典黎曼猜想定理 [@thm-ou-ch03-imported-rh] 将每个非平凡零点写成 $1/2+i\gamma$。取其带符号纵坐标 $\gamma$。按重数，对每次出现的 $\gamma$ 赋予概率 $1/[Z(1+\gamma^2)]$，其中 $Z=\xi'(3/2)/\xi(3/2)>0$。每次试验都独立于角向地址抽一次 $\Gamma$，全次试验共用这个读数，记 $F(t)=\mathbb E e^{it\Gamma}$。
 
-::: {.proposition #prop-ou-angular-prime-jump title="素数幂处的斜率跳跃区分两种角向观测" status="written-proof" proof="pf-ou-angular-prime-jump" source="Issue #6142, comment 7435940303" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1596"}
+::: {.proposition #prop-ou-angular-prime-jump title="素数幂处的斜率跳跃区分两种角向观测" lean="D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthTable.same_marginals D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment.actual_fourth_moments D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularFourthMoment.actual_prime_power_jump D5/S3/Geometry/UnitQuaternions/PlanarPhaseAddress/AngularForwardDiscrimination.actual_optimal_forward_discrimination"}
 在同一射线和独立抽取边际的实验中，复相位 $z_{gh}e^{it\Gamma}$ 的四阶矩分别为 $0$ 和 $LF(4t)$，其中
 
 $$
 L=-\frac{221140365143}{6575631562500}-i\frac{92140796161}{17177160000000}.
 $$
 
-对于素数幂 $m>1$，在 $t=(\log m)/4$ 处，四阶矩右导数减左导数分别等于 $0$ 和 $4L\Lambda(m)/(Z\sqrt m)$，其中 $\Lambda$ 是冯·曼戈尔特函数。再乘一次试验共享的独立均匀四分之一圈相位 $i^K$，令 $z=i^K z_{gh}e^{it\Gamma}$。对于等先验的两种制备，三次以内正向查询 $\operatorname{diag}(1,z)$ 的最优判别成功率为 $1/2$，四次查询则为 $1/2+|LF(4t)|/4$。查询间允许使用与相位无关的辅助系统和等距操作。
+对于素数幂 $m>1$，在 $t=(\log m)/4$ 处，四阶矩右导数减左导数分别等于 $0$ 和 $4L\Lambda(m)/(Z\sqrt m)$，其中 $\Lambda$ 是冯·曼戈尔特函数。再乘一次试验共享的独立均匀四分之一圈相位 $i^K$，令 $z=i^K z_{gh}e^{it\Gamma}$。对于等先验的两种制备，三次以内正向查询 $\operatorname{diag}(1,z)$ 的最优判别成功率为 $1/2$，四次查询则为 $1/2+|LF(4t)|/4$。该上界适用于在每个单位相位下输出都归一化的有限维电路。查询间允许使用有限维辅助系统和与相位无关的等距操作。
 :::
 
 ::: {.proof #pf-ou-angular-prime-jump}
@@ -263,7 +263,7 @@ $$
 
 **不给每次观测保留延迟标签，还能检查各档延迟的抽取概率吗？** 在 [@prop-ou-positive-lag-frame] 的正延迟实验中，令 $a_k$ 为抽取 $ks$ 的概率，$1\le k\le n$。先独立于零点抽取延迟，再测量结果，整次扫描使用同一组概率。以本书冻结的经典黎曼猜想 [@thm-ou-ch03-imported-rh] 为输入，记 $F$ 为全谱、单位宽度、带符号零点钟的归一迹，合并读数为 $G(s)=\sum a_kF(ks)$。取素数 $p$，在 $s_j=\log(p)/j$ 比较 $G(s)$ 与参考钟 $F(js)$ 的右导数减左导数，把两跳之比记为 $Y_j$。两次扫描可带同一个在 $s_j$ 非零的可微增益，各自也可带可微加性背景。
 
-::: {.proposition #prop-ou-prime-delay-audit title="素数幂斜率对延迟概率的识别与一致稳定边界" status="written-proof" proof="pf-ou-prime-delay-audit" repository="https://github.com/the-omega-institute/trureturing-requests" source="Issue 1617, comments 7437496788, 7437518506 and 7437537987" request="https://github.com/the-omega-institute/trureturing-requests/issues/1620"}
+::: {.proposition #prop-ou-prime-delay-audit title="素数幂斜率对延迟概率的识别与一致稳定边界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Calibration.actual_pooled_prime_reading D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Calibration.recover_normalized_readings D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Threshold.prime_uniform_stability_iff D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Stability.stable_from_eleven D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Stability.stable_at_thirteen D5/S3/Weil/Mertens/IntegratedExplicit/PoissonTrace/PrimeDelayAudit/Threshold.small_prime_probability_instability"}
 对每个有限 $n\ge1$，任一素数都能通过以下上三角系统唯一恢复全部延迟概率，$q=p^{-1/2}$。
 
 $$Y_j=(T_na)_j=\sum_{m\le n/j}m q^{m-1}a_{jm},\qquad 1\le j\le n.$$
