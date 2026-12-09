@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "d5e7958988881db6eab3b5e3c34412b5d23acb2b",
-  "pinned_at": "2026-12-09T23:17:50Z",
+  "pinned_at": "2026-12-09T23:42:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1426,6 +1426,19 @@
       "statement_id": "sha256:03966d9b7e7de86fafb1660341879ce3bf1fa48b16af0a7656a4c8db74e86110",
       "line": 52,
       "signature": "theorem finite_moment_readout_injective {n : ℕ} {nodes : Fin n → K} (hNodes : Function.Injective nodes) : Function.Injective (finiteMomentReadout nodes)"
+    },
+    "D5/S3/Analytic/GoldenTomography/ShortMomentInvariance.short_moment_escape": {
+      "module": "D5/S3/Analytic/GoldenTomography/ShortMomentInvariance",
+      "name": "D5.S3.Analytic.GoldenTomography.ShortMomentInvariance.short_moment_escape",
+      "kind": "theorem",
+      "statement_id": "sha256:0d8e5a6cefd5b18223abe1201364882891955e860d7df4baf6a833459a35920c",
+      "line": 72,
+      "signature": "theorem short_moment_escape : let observe : (p : MomentProblem.{u}) → (Fin p.n → p.K) → (Fin p.m → p.K)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Interpolation/ConcaveKernelDividedDifference.three_node_slope_sub_slope_neg_of_lobe_bound": {
       "module": "D5/S3/Analytic/Interpolation/ConcaveKernelDividedDifference",
