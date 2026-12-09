@@ -439,3 +439,94 @@ $$
 +O_J(T_X^{-1}).
 $$
 若最多允许 $m$ 对，则以零填充将较小的立方体嵌入其中。最大值使用全部 $m$ 对。在两类误判上限之和小于一时，检验可行当且仅当 $2\eta<\|F_X\|_\infty$。在最大点查询，若应答的绝对值大于 $\eta$ 就拒绝原假设。若 $2\eta\ge\|F_X\|_\infty$，则对每个查询点，中点函数 $F_X/2$ 在实际分配与原假设下均合法。因此即使允许任意随机自适应查询也无法区分两者，包括等号情形。
+
+## 相邻零点间距律的稳定恢复 {#ou-zeta-gap-wasserstein-tails}
+
+取 $x=X/T^2\in[1,2]$、$D_T=T\log T/(2\pi)$ 和 $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$。固定正长度的闭频带 $J\subset(0,1)$，满足 $m_\gamma(X)^2\in J$ 的纵坐标才入带。其角坐标为 $\theta_\gamma(X)=\arcsin m_\gamma(X)$。记
+$$
+ K=\left\{u>0:\left(\frac{1-u^2}{1+u^2}\right)^2\in J\right\},\qquad
+ C_J=\int_K\frac{du}{1+u^2}.
+$$
+齐次相邻间距律 $\mathcal G$ 的窄带接触曲线为 $L(\eta)=\int_1^2 f(2\eta\sqrt{x})\,dx$，其中 $f(t)=\int\min(s,t)\,d\mathcal G(s)$。对两条这样的曲线，记 $g=f_1-f_2$、$H(t)=t^2[L_1(t/2)-L_2(t/2)]/2$、$A(t)=H'(t)/t$。恒等式 $2g(t)=A(t/\sqrt2)+g(t/\sqrt2)$ 和紧区间稳定性估计见[接触曲线的反演公式](appendix-g-arc-body-reflection-quotient.md#ou-hopf-zeta-gap-law-inversion)。
+
+**带尾部的实际间距律的全局稳定性。** 设 $\mathcal G_1,\mathcal G_2$ 均值为一，二阶矩均不超过 $M$。若两条齐次接触曲线在 $[0,T_0/2]$ 上的一致误差至多为 $\delta$，则
+
+$$
+ W_1(\mathcal G_1,\mathcal G_2)
+ \le C M^{2/3}\delta^{1/3}+\frac{2M}{T_0}.
+$$
+
+这里 $C$ 为绝对常数。观测区间为整个正半轴时，令 $T_0\to\infty$ 即消去 $2M/T_0$。[积分尾差证明](appendix-g-arc-body-reflection-quotient.md#ou-hopf-zeta-gap-law-inversion)中的紧支撑例子均值一且支撑在 $[0,2]$ 上，故二阶矩至多为二。它们已经说明，在有二阶矩界的概率律类中，全局指数 $1/3$ 是最优的。
+
+沿用刚定义的记号。由均值相同，$g(t)=-\int(s-t)_+\,d(\mathcal G_1-\mathcal G_2)(s)$，故 $|g(t)|\le2M/t$。在与 $r$ 同阶的区间内，$g'$ 的上确界范数和总变差均为 $O(M/r^2)$。总变差由两种概率律在区间左端以上的质量之和控制，再用 Markov 不等式。于是，在 $[3r/4,9r/4]$ 上，$A$ 为 $O(M/r)$，$A'$ 的上确界范数和总变差为 $O(M/r^2)$，$H''=A+tA'$ 的上确界范数和总变差为 $O(M/r)$。
+
+取 $U=T_0/\sqrt2$，考虑二进区间 $[r,2r]\subset(0,U]$。当 $r\le1$，用接触曲线反演证明中不加权的三角核估计，$\int_r^{2r}|A'|$ 至多为 $O(\delta^{1/3}r^{2/3})$。当 $r>1$，先设 $\delta r\le M/64$ 且 $\delta>0$。对任意 $t\in[r,2r]$，取步长 $k=\sqrt{\delta r^3/M}\le r/4$ 的向前差分，得到
+
+$$
+ |A(t)|\le C\bigl(\delta r/k+Mk/r^2\bigr)
+       \le C\sqrt{M\delta/r}.
+$$
+
+数据界控制 $H$ 的差商除以 $t$ 后的大小，$H''$ 的界除以 $t$ 后控制差商的误差。再取步长 $h=(\delta r^4/M)^{1/3}\le r/4$，用三角核论证在 $L^1([r,2r])$ 中估计 $H''$，数据项为 $O(\delta r^3/h^2)$，逼近项为 $O(Mh/r)$。由 $A'=H''/t-A/t$ 得
+
+$$
+ \int_r^{2r}|A'|\le C\bigl(\delta r^2/h^2+Mh/r^2+\sqrt{M\delta/r}\bigr)
+ \le C M^{2/3}\delta^{1/3}r^{-2/3}.
+$$
+
+由 $\delta r\le M/64$，平方根项也受最后一项控制。若 $\delta r>M/64$，对 $A'$ 的 $O(M/r^2)$ 界积分，得到的 $O(M/r)$ 仍满足同一估计。所有取样点都在 $(0,T_0)$ 内，因为 $2r+\max(h,k)\le9U/8$。由 $M\ge1$，求和得 $\|A'\|_{L^1(0,U)}\le C M^{2/3}\delta^{1/3}$。零误差情形由观测区间上的精确反演得到。对前述反演恒等式求导，即以该界控制 $\|g'\|_{L^1(0,T_0)}$。积分尾部则满足 $\int_{T_0}^\infty\mathcal G_i((t,\infty))\,dt=\int(s-T_0)_+\,d\mathcal G_i\le M/T_0$。由单调分位数耦合，积分尾差绝对值等于 $W_1$。
+
+**齐次 ζ 零点间距子序列极限满足所需的矩条件。** 固定正长度的紧区间 $I=[a,b]\subset(0,\infty)$。写 $\ell_T=\log T/(2\pi)$、$D_T=T\ell_T$，将 $TI$ 内的零点纵坐标 $\gamma_j$ 计重数排序。照前面的相邻间距测度 $\nu_T=D_T^{-1}\sum_j\delta_{(h_j,s_j)}$，记 $h_j=\gamma_j/T$、$s_j=\ell_T(\gamma_{j+1}-\gamma_j)$。对 $1\le x\le\ell_T$，取 $u=x/\ell_T\le1$。实际长度为 $d$ 的间距贡献 $(d-u)_+$ 的空窗起点。这些起点集跨不同间距互不重叠，端点除外。因此
+
+$$
+ \int(s-x)_+\,d\nu_T
+ \le T^{-1}\operatorname{meas}\{t\in TI:N(t+u)=N(t)\}
+ \ll_I \frac{\log(2+x)}{x^2}.
+$$
+
+最后一步使用 $TI$ 上的黎曼–冯·曼戈尔特公式。除可数个端点外，$N(t+u)-N(t)=x+S(t+u)-S(t)+O_I(u+T^{-1})$。对充分大的 $T$，空窗迫使 $|S(t+u)-S(t)|\ge x/2$。Fujii 在高度 $bT$ 的二阶矩估计给出平方差积分的 $O_I(T\log(2+x))$ 界，对 $0<u\le1$ 一致。 [Goldston、Lee、Schettler 与 Suriajaya，命题 2，式 (5.6)](https://arxiv.org/pdf/2503.15449v4#page=4)
+
+黎曼–冯·曼戈尔特余项 $S(t)=O(\log t)$ 也给出 $TI$ 内未归一化间距的固定上界。固定区间长度取得足够大时，计数主项将超过余项。因此 $s_j=O_I(\ell_T)$。对 $x>\ell_T$，截断余量由它在 $\ell_T$ 处的值控制，到 $C_I\ell_T$ 后为零。对 $0\le x\le1$，间距求和给出该量至多为 $\int s\,d\nu_T\le |I|$。对 $x$ 积分并使用 $s^2=2\int_0^\infty(s-x)_+\,dx$，得到 $\nu_T$ 的二阶矩一致有界。这也给出一阶矩的一致可积性。
+
+对 $I$ 上每个连续函数 $\varphi$，$\int\varphi(h)s\,d\nu_T=\sum_j\varphi(h_j)(h_{j+1}-h_j)$ 趋于 $\int_I\varphi(h)\,dh$。由同一计数估计，缩放纵坐标中的最大间距 $h_{j+1}-h_j$ 连同两端至最近纵坐标的距离都趋于零。一致可积性使该恒等式传到每个弱子序列极限 $\nu(dh,ds)=dh\,\mathcal G_h(ds)$。故对几乎每个 $h$，$\mathcal G_h$ 的均值为一，且它的二阶矩在 $I$ 上可积。若极限在 $I$ 上齐次，共同间距律 $\mathcal G$ 因而均值一且二阶矩有界。对任何两个这样的齐次律，取共同的二阶矩界就能应用全局 Wasserstein 稳定性结论。
+
+## 从量子比特块估计倒数接触曲线 {#ou-hopf-zeta-contact-qubit-estimation}
+
+固定正长度的频带 $J\subset(0,1)$。在 $N$ 次独立试验中的每一次，从 $[T^2,2T^2]$ 均匀抽取并记录 $X$，按归一化预解权重抽取实际带内纵坐标 $\gamma$，并接收以实际均值 $m_\gamma(X)$ 制备的 $B$ 个纯量子比特。在给定尺度 $X$ 处，反射参考集提供最近角度的查询，实际抽到的标签可以保持隐蔽。未观测的最近角距离乘上 $D_T$ 为
+
+$$
+ Z=D_T\min_{\gamma'\,\mathrm{in\,band}}
+   |\theta_\gamma(X)+\theta_{\gamma'}(X)|.
+$$
+
+写 $C_{T,J}(\eta)=\Pr(Z\le\eta)$。对充分大的 $T$ 和 $0<\alpha<1$，有一种块测量和经验曲线 $\widehat C$，使下式以至少 $1-\alpha$ 的概率成立。
+
+$$
+ \sup_{\eta\ge0}|\widehat C(\eta)-C_{T,J}(\eta)|
+ \le C_J'\frac{D_T}{\sqrt B}
+       +\sqrt{\frac{\log(2/\alpha)}{2N}} .
+$$
+
+常数 $C_J'$ 可以依赖固定频带。结论使用带地址的反射参考查询和独立块制备，实际标签的制备门词可以保持隐蔽。
+
+先证阈值邻域的一致界 $\Pr(|Z-\eta|\le e)\le K_J e$。若事件发生，则至少有一对合格纵坐标达到最小值，其缩放失配与 $\eta$ 相差至多 $e$。可能的缩放纵坐标 $g,h$ 落在固定紧区间 $I\subset(0,\infty)$。记 $G_{g,h}(x)=\arcsin((x-g^2)/(x+g^2))+\arcsin((x-h^2)/(x+h^2))$，其导数在 $x\in[1,2]$ 上有一致正下界。条件 $\big||D_TG_{g,h}(x)|-\eta\big|\le e$ 给出至多两个区间，其原像总长为 $O(e/D_T)$。计数公式给出 $O(D_T^2)$ 个计重数的有序候选对。[平均重叠证明](appendix-g-arc-body-reflection-quotient.md#ou-hopf-zeta-reciprocal-spacings)中的一致带质量估计又给出实际第一纵坐标在允许集合上的权重为 $O_J(D_T^{-1})$。对 $x$ 积分并对候选对求和，即对充分大的 $T$ 得到该界。
+
+对每个量子比特测 Pauli $Z$。结果属于 $\{-1,1\}$，均值为 $m_\gamma(X)$。把样本平均截到 $[-\sqrt{\sup J},\sqrt{\sup J}]$，再取反正弦得到 $\widehat\theta$。截断缩短到真均值的距离，而反正弦在该区间上的 Lipschitz 常数有限。用 $\widehat\theta$ 做最近参考查询，得到 $\widehat Z$。到固定集合的距离对查询角度为 $1$-Lipschitz，故给定 $X,\gamma$ 时，Hoeffding 不等式给出
+
+$$
+ \Pr(|\widehat Z-Z|\ge y\mid X,\gamma)
+ \le 2\exp(-c_JB y^2/D_T^2).
+$$
+
+若 $\widehat Z\le\eta$ 和 $Z\le\eta$ 两事件不同，则距离误差至少为 $M_\eta=|Z-\eta|$。条件估计给出两事件概率差至多为 $2\,\mathbb E e^{-aM_\eta^2}$，其中 $a=c_JB/D_T^2$。使用 $e^{-am^2}=\int_m^\infty 2ar e^{-ar^2}dr$ 和阈值邻域界，该期望对 $\eta$ 一致为 $O_J(a^{-1/2})$。故单次 $\widehat Z$ 的分布函数的一致误差为 $O_J(D_T/\sqrt B)$。再对 $N$ 个独立 $\widehat Z$ 的经验分布应用 Dvoretzky–Kiefer–Wolfowitz 不等式，即得所述估计。 [Massart 的最优常数](https://doi.org/10.1214/aop/1176990746)
+
+若共同紧纵坐标区间 $I$ 上的相邻间距子序列极限齐次，写为 $dh\,\mathcal G(ds)$，则**存在反射候选的概率**定理给出固定 $J$ 的 $C_{T,J}$ 逐点极限
+
+$$
+ \frac{1}{C_J}\int_1^2\int_K
+ \frac{f\bigl(\eta\sqrt{x}(1+u^{-2})\bigr)}{1+u^2}\,du\,dx.
+$$
+
+其证明按相邻反射纵坐标的间距计算覆盖并集长度，保留零间距和实际预解权重。记 $\Delta_{T,J}(T_0)=\sup_{0\le\eta\le T_0/2}|C_{T,J}(\eta)-L_\mathcal G(\eta)|$。由有限 $T$ 的阈值邻域界和有限网格，固定频带的收敛在紧容差区间上一致。当 $J=[\epsilon,2\epsilon]$ 时，$C_J^{-1}\mathbf1_K(1+u^2)^{-1}du$ 是概率测度，且 $|(1+u^{-2})-2|=O(\sqrt\epsilon)$ 在 $K$ 上一致。由截断均值的 Lipschitz 性，沿子序列有 $\limsup_T\Delta_{T,J}(T_0)\ll T_0\sqrt\epsilon$。 [最近候选间距公式及覆盖长度证明](appendix-g-arc-body-reflection-quotient.md#ou-hopf-zeta-reciprocal-spacings)
+
+恢复时，可以在均值一、二阶矩至多为 $M$ 的概率律中，取接触曲线在 $[0,T_0/2]$ 上最贴合 $\widehat C$ 的一条。由前面的矩估计，取足够大的 $M$ 后真律 $\mathcal G$ 属于该类。紧性、一阶矩的一致可积性及二阶矩的下半连续性给出这个类在 $W_1$ 中的紧性。因 $s\mapsto\min(s,t)$ 为 $1$-Lipschitz，概率律到接触曲线的映射以 $W_1$ 为输入、以一致范数为输出也是 $1$-Lipschitz，故最小值存在。要在任意正容差 $\xi$ 内给出可测拟合，在固定可数稠密表中取损失小于下确界加 $\xi$ 的第一个律。各损失都是可测的，因为右连续函数上的上确界可在一个固定可数稠密集连同右端点上求得。所得曲线同 $L_\mathcal G$ 的误差至多为 $\Delta_{T,J}(T_0)$ 与统计误差之和的两倍，再加 $\xi$。前面的反演界给出拟合律的 $W_1$ 误差至多为该曲线误差的立方根乘以 $CM^{2/3}$，再加 $2M/T_0$。先固定频带取大 $T$ 极限，再缩窄频带。每块拷贝数控制角度分辨率，块数控制独立抽样误差。
