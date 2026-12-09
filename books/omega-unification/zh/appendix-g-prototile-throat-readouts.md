@@ -396,7 +396,7 @@ $$
 $$
 [u]\ne[v],\qquad [u]\ne[Jv],\qquad u_x^2\lVert v\rVert^2=v_y^2\lVert u\rVert^2
 $$
-的排程。镜像倒序给出 $(Jv,Ju)$。独立的 Lean 复算对这一筛选清单计得 $60$ 条有序排程，取镜像代表后是 $30$ 对。[计数与复算来源](https://github.com/the-omega-institute/trureturing-requests/issues/1411#issuecomment-7403149801)
+的排程。镜像倒序给出 $(Jv,Ju)$。 整数条件选出 $60$ 条不同的有序排程。每对镜像取出发坐标按字典序在先的排程作代表，共有 $30$ 个代表。 [Lean 核验](lean:D5/S3/Geometry/UnitQuaternions/OctantLaunchCatalogue.native_counts)
 
 ::: {.theorem #thm-ou-octant-launch-ternary title="三值起步比较区分每一对合资格镜像" lean="D5/S3/Geometry/UnitQuaternions/OctantLaunchLabelCollision.result"}
 对每个合资格的 $(u,v)$，比较 $u_z$ 与 $u_y$ 得到的小于、等于或大于，与比较 $v_z$ 与 $v_x$ 得到的结果不同。
