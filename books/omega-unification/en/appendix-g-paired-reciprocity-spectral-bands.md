@@ -716,3 +716,41 @@ For an actual occurrence present on both sides, suppose its nearest reference ch
 Together the bounds give $|H'(t)|\le C(1/e+\log T)/\sqrt\epsilon$ for almost every $t$ in $[-t_0,t_0]$. Integrate using the Lipschitz continuity of $H$. Outside this interval the bound on $\|F\|_\infty$ gives the same estimate $|H(t)-H(0)|\le C(1/e+\log T)|t|/\sqrt\epsilon$. Taking the expectation over the Gaussian shift gives $C(1/e+\log T)/\sqrt{\epsilon B}$. Adding the Gaussian comparison cost proves the two stated measurement terms.
 
 For empirical fluctuations, apply the dyadic variance bound to the measured law. Bounding the probability of reaching each shell by one gives a sum of expected errors bounded by $C/(\sqrt N e)$. The exact-law discrepancy is controlled by the $C/e$ Lipschitz bound of $F$ for $d_*$. With the smoothing error for the target and the same measurable probability fit, this proves the recovery estimate.
+
+### Half-count randomization {#ou-zeta-joint-gap-pauli-dither}
+
+The per-block copy allocation can be reduced further by randomizing the Pauli count before converting it to an angle. If $K$ is the count of positive outcomes among $B$ independent copies, draw an independent $U$ uniformly from $[-1/2,1/2]$. Clip $2(K+U)/B-1$ to $[-3/4,3/4]$, apply arcsine, and use the same reference query. With independent randomizations in the blocks, the risk becomes
+$$
+ \mathbb E W_1(\mu,\widehat\mu)
+ \le C\left[e+\frac{N^{-1/2}+\eta_{\rm model}}e
+ +\frac{D}{e}\left(\frac{\sqrt\epsilon}{B}+B^{-3/2}\right)
+ +\frac{1/e+\log T}{\sqrt{\epsilon B}}\right].
+$$
+In the finite-height schedule $\epsilon\asymp N^{-1}$ and $N\lesssim T^{1/4}/\sqrt{\log T}$, $B\gtrsim D_T$ copies per block suffice for the same $O(N^{-1/4})$ recovery rate.
+
+**Local normal approximation.** Write $K\sim\operatorname{Binomial}(B,p)$, $p\in[1/4,3/4]$, $q=1-p$, $v=\sqrt{Bpq}$, $h=1/v$ and $Z=(K-Bp+U)/v$. For a standard normal $G$,
+$$
+ W_1(\mathcal L(Z),\mathcal L(G))\le
+ C\left(|2p-1|/\sqrt B+1/B\right).
+$$
+To prove this, put $z_k=(k-Bp)/v$, $I_k=[z_k-h/2,z_k+h/2)$, $a_k=\Pr(K=k)$ (zero outside $0,\ldots,B$) and $b_k=\int_{I_k}\phi(z)\,dz$, with $\phi$ the standard normal density. On $|z_k|\le B^{1/12}$ and for sufficiently large $B$, $r=k/B$ lies in $[1/8,7/8]$. Stirling's formula gives
+$$
+ \log a_k=-B L_p(r)-\tfrac12\log(2\pi B r(1-r))+O(B^{-1}),
+ \quad L_p(r)=r\log(r/p)+(1-r)\log((1-r)/q).
+$$
+Here $L_p(p)=L_p'(p)=0$, $L_p''(p)=1/(pq)$, $L_p'''(p)=(2p-1)/(p^2q^2)$ and the fourth derivative is uniformly bounded on the stated interval. The derivative of $\log(r(1-r))$ at $p$ is $(1-2p)/(pq)$. Expanding both terms at $p$ yields
+$$
+ \left|\log\frac{a_k}{h\phi(z_k)}\right|
+ \le C\left[\frac{|2p-1|(|z_k|+|z_k|^3)}{\sqrt B}
+              +\frac{1+z_k^2+z_k^4}{B}\right].
+$$
+The right side tends uniformly to zero on the central region, so the same bound holds for the relative error of $a_k$. By midpoint Taylor expansion, $|b_k-h\phi(z_k)|\le Ch^3(1+z_k^2)\phi(z_k)$ there. Gaussian lattice moments are uniformly bounded after multiplication by $h$, independently of the lattice offset. On the remaining cells, Hoeffding's inequality and Gaussian tail integration give weighted first-moment tails of order $O(B^{-1})$, since the cutoff is $B^{1/12}$ and the standardized binomial has uniformly sub-Gaussian tails. The same constant can absorb finitely many small $B$ by the uniform first-moment bounds. We obtain
+$$
+ \sum_{k\in\mathbb Z}(1+|z_k|)|a_k-b_k|
+ \le C\left(|2p-1|/\sqrt B+1/B\right).
+$$
+The law of $Z$ distributes mass $a_k$ uniformly within each cell. Replacing it by the uniform-in-cell law of masses $b_k$ costs at most $\sum_k(|z_k|+h/2)|a_k-b_k|$ in $W_1$, by testing against unit-Lipschitz functions vanishing at zero. To compare the latter law with the Gaussian, transport within each cell at cost at most $h\int_{I_k}|\phi-b_k/h|\le h^2\int_{I_k}|\phi'|$. Summing over cells gives $O(B^{-1})$, proving the stated approximation.
+
+**Angular error.** With $m=2p-1$, $S=2(K+U)/B-1-m$ has $\mathbb E S^2=O(B^{-1})$ and $\mathbb E|S|^3=O(B^{-3/2})$ by the fourth moment of the independent bounded centered summands and bounded $U$. For the clipped arcsine $A$, Taylor expansion gives a remainder bounded by $C(|m|S^2+|S|^3)$ after subtracting $A(m)+S/\sqrt{1-m^2}$. This holds in a fixed smooth neighborhood of the in-band mean because $A''(m)=m/(1-m^2)^{3/2}$, and outside it by the global Lipschitz bound and the positive lower bound on $|S|$. Since $S/\sqrt{1-m^2}=Z/\sqrt B$, the normal approximation shows that the randomized angle error is within $C(|m|/B+B^{-3/2})$ in conditional $W_1$ of $N(0,1/B)$, independently of the scale and ordinate. The band gives $|m|\le\sqrt{2\epsilon}$, so the estimating test has Gaussian replacement cost at most $CD(\sqrt\epsilon/B+B^{-3/2})/e$. The preceding scale integral controls the Gaussian shift itself by $C(1/e+\log T)/\sqrt{\epsilon B}$. The empirical, smoothing and exact-model error terms are unchanged, giving the claimed risk.
+
+For $e\asymp N^{-1/4}$ and $\epsilon=c/N$ the model error is $O(N^{-1/2})$ by the finite-height comparison. If $B\gtrsim D_T$, the new angular term is $O(N^{-1/4}+N^{1/4}/\sqrt D_T)=O(N^{-1/4})$. The scale term divided by $e$ is at most $C(N^{1/4}+\log T)N^{3/4}/\sqrt{D_T}$, uniformly bounded in the stated height range. The requisite bounds $T\sqrt\epsilon\gg1$ and $D_Te\sqrt\epsilon\gg1$ follow in the same range. The additional randomization is classical and uses no additional copies.

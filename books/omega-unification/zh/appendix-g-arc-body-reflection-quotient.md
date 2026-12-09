@@ -947,4 +947,4 @@ $$
  C\left(\frac{\log T}{\sqrt{T\epsilon}}\right)^{1/3}
  =C\,(\log T)^{1/3}(T\epsilon)^{-1/6}.
 $$
-当 $H$ 保持有界且实验有定义时，由固定直径界亦得到同一不等式。取 $\epsilon=c/N$，其中 $c>0$ 固定且充分小。若 $N\lesssim T^{1/4}/\sqrt{\log T}$，则每个尺度的带都非空，且确定性的模型偏差为 $O(N^{-1/2})$。取 $e\asymp N^{-1/4}$，在充分大的 $T$ 下有 $D_Te\sqrt\epsilon\gg1$。在尺度上对 Pauli 测量偏差取平均后，每块使用 $B\gtrsim D_T N^{1/2}$ 份独立拷贝即可使期望联合恢复误差为 $O(N^{-1/4})$。 [尺度平均后的 Pauli 偏差](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-joint-gap-pauli-bias)
+当 $H$ 保持有界且实验有定义时，由固定直径界亦得到同一不等式。取 $\epsilon=c/N$，其中 $c>0$ 固定且充分小。若 $N\lesssim T^{1/4}/\sqrt{\log T}$，则每个尺度的带都非空，且确定性的模型偏差为 $O(N^{-1/2})$。取 $e\asymp N^{-1/4}$，在充分大的 $T$ 下有 $D_Te\sqrt\epsilon\gg1$。在尺度上对 Pauli 测量偏差取平均后，每块使用 $B\gtrsim D_T N^{1/2}$ 份独立拷贝即可使期望联合恢复误差为 $O(N^{-1/4})$。 [尺度平均后的 Pauli 偏差](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-joint-gap-pauli-bias) 在角度转换前作独立的[半计数随机化](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-joint-gap-pauli-dither)，在同样的速率与取样条件下，每块的充分拷贝量进一步降为 $B\gtrsim D_T$。
