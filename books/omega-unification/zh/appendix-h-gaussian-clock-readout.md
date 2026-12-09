@@ -125,6 +125,44 @@ $$
 
 本附录的正频高斯尾部取 $Z=vH^2$。对 $\gamma>H$，偏移量为 $R=2vH(\gamma-H)$，权重正比于 $m_\gamma e^{-v\gamma^2}$。在本附录的截尾条件下，严格尾部的矩估计给出 $m\to1$ 和 $\sigma^2\to1$。计算不超过二阶的矩时，将密度乘以 $r^j$，并用相同的 Stieltjes 分部积分，在 $H$ 处取右连续的零点计数。由控制收敛，平滑部分归一化后的各阶矩趋于 $j!$。 [矩估计的推导](https://github.com/the-omega-institute/trureturing-books/issues/9196#issuecomment-7533406339)于是若 $A\to0$ 且 $AZ\to\tau<\infty$，归一化平方增益趋于 $(1+|\operatorname{sinc}(2\tau)|)/2$。在 $\tau=0$ 时极限为 $1$，在 $\tau=k\pi/2$ 且整数 $k\ge1$ 时为 $1/2$。特别地，取 $v=H^{-3/2}$ 和 $A=H^{-1}$，平方增益趋于 $1$，而把同一序列代入固定窗宽极限对应的函数 $L(A)/2$ 得到 $1/2$。
 
+### sinc 零点附近的偶、奇模态增益 {#sec-ou-gaussian-tail-sinc-parity}
+
+在 sinc 重叠的非零零点，确定性参考算子的偶、奇试探模态增益都为 $1/2$。随机偏移会以不同幅度改变这两个增益。令 $t=A(Z+m/2)$、$X=R-m$、$d=t-b$，其中 $b=n\pi/2$ 且 $n\ge1$。单位窗的反射保持协方差算子，因此总增益是偶、奇子空间增益的较大值。
+
+对于固定偏移 $u$，记 $I_e(b,u)$ 为 $\cos(bx)\cos((b+u)x)$ 在 $[-1,1]$ 上按 $dx/2$ 的均值。将两个余弦换成正弦即得 $I_o(b,u)$。频率 $b$ 的偶、奇参考向量的范数平方都为 $1/2$。因此频率 $b+u$ 下这两个试探增益之差为 $2(I_e^2-I_o^2)$。
+
+::: {.theorem #thm-ou-gaussian-tail-parity-gap title="偶奇试探增益差的有限误差界" lean="D5/S3/Analytic/Fourier/GaussianParityTrialGap.abs_trial_gap_sub_quadratic_le"}
+若 $b>0$ 且 $\sin(2b)=0$，则对每个实数 $u$，
+$$
+\left|2\big(I_e(b,u)^2-I_o(b,u)^2\big)
+-\cos(2b)\left(\frac{u}{b}-\frac{u^2}{2b^2}\right)\right|
+\le \left(\frac{2}{3b}+\frac{7}{2b^3}\right)|u|^3 .
+$$
+:::
+
+::: proof
+由积化和差公式，$I_e+I_o=\operatorname{sinc}(u)$，$I_e-I_o=\operatorname{sinc}(2b+u)$。当 $|u|\le b$ 时，这两个量乘积的两倍等于 $2\cos(2b)u\operatorname{sinc}(u)^2/(2b+u)$。利用 $|\operatorname{sinc}(u)|\le1$ 和 $1-\operatorname{sinc}(u)\le u^2/6$ 控制将 sinc 平方替换为 $1$ 的误差，再将所得有理式展开到二次项，余项为三阶。当 $|u|>b$ 时，绝对误差至多为 $2+|u|/b+u^2/(2b^2)\le 7|u|^3/(2b^3)$。
+:::
+
+这里的偏移是 $u=d+AX/2$。令 $k=2b$、$s=(-1)^n$。假设 $A\to0$ 时 $d/A^2\to\kappa$、$\mathbb E X^2\to\sigma^2$，且中心化偏移的平方一致可积。偶、奇模态的增益分别为
+$$
+g_{e,o}=\frac12+
+ A^2\left[-\frac{\sigma^2}{24}+\frac{\sigma^2}{8k^2}
+ \ \pm\ s\left(\frac{\kappa}{k}-\frac{\sigma^2}{4k^2}\right)\right]+o(A^2),
+$$
+其中偶模态取加号。带符号项为正时，充分小的 $A$ 下偶模态主导。该项为负时奇模态主导。
+
+由积化和差公式，各子空间的精确试探增益为 $\tfrac12(\operatorname{sinc}(u)\pm\operatorname{sinc}(k+u))^2$ 的期望。在期望内进行泰勒展开即可得到上述二阶项。二阶余项除以 $u^2$ 后有界，且在零点趋于零，因此可用一致可积性控制大的偏移。未扰动算子在每个子空间都是谱隙为 $1/2$ 的正秩一算子。若扰动的范数为 $\varepsilon$，且一个单位试探向量的正交分量范数为 $r$，它的瑞利商比参考向量的瑞利商至多大 $2\varepsilon r-(1/2-2\varepsilon)r^2$。配方得到增益误差为 $O(\varepsilon^2)$。中心化和相位偏移给出 $\varepsilon=O(A^2)$，从而把试探增益的展开转为实际增益的展开。
+
+若三阶绝对矩有限，对有限误差界取期望可直接控制带符号的增益差。二次近似的期望为 $s[d/b-(d^2+A^2\operatorname{Var}(X)/4)/(2b^2)]$。当 $\varepsilon\le1/8$ 时，瑞利商估计给出的两个增益误差都在 $[0,4\varepsilon^2]$ 内，因此实际增益差与二次近似之差的绝对值至多为 $(2/(3b)+7/(2b^3))\mathbb E|u|^3+4\varepsilon^2$。
+
+若四阶矩有界，并取精确调谐 $d=A^2\operatorname{Var}(X)/(4k)$，则增益之差满足
+$$
+g_e-g_o =
+\frac{sA^3\mathbb E X^3}{4}\left(\frac{1}{k^3}-\frac{1}{3k}\right)+O(A^4).
+$$
+将精确的试探增益差 $2\mathbb E[\operatorname{sinc}(u)\operatorname{sinc}(k+u)]$ 再展开一阶即可得到该式。严格高斯尾部的三阶中心矩趋于 $2$，四阶矩由严格尾部 Stieltjes 积分给出一致上界。在这一调谐下，$n$ 为奇数时偶模态主导，$n$ 为偶数时奇模态主导。调谐使用严格尾部分布的实际均值和方差。 [推导与例子](https://github.com/the-omega-institute/trureturing-books/issues/9221#issuecomment-7537751831)
+
 ## 匹配几何钟差的校准读法
 
 共终点的一转和二转有重叠钟差 $K\log\rho$。取对数钟输入的增益为 $z/(HK\log\rho)$，并将一转的中心登记为零。二转在缩放窗口的中心便为一。在 $A=1$ 时，两者归一化平方能量的极限分别是 $\pi/8$ 和 $\arctan(2)/4$。区间复演核验了差值大于 $0.115$。这是在校准对数钟区间上对带符号尾项进行的能量比较。[精确的重叠钟差](appendix-g-zero-pis-signed-pointer.md#ou-zero-pis-literal-seam-turns)

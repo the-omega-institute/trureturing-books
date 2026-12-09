@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "306ed810aa58fbdd5c0c02bdd35eb21204861179",
-  "pinned_at": "2026-12-09T07:16:44Z",
+  "commit": "83039f7541bac46782cc65848a73744ed52862ec",
+  "pinned_at": "2026-12-09T07:40:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1136,6 +1136,19 @@
       "statement_id": "sha256:b62342ddca267d3781d0abfb01467a3d41e50f569e2b672270755fdf2bb80f2b",
       "line": 576,
       "signature": "theorem physical_window_operator_short_expansion {A : ℝ} (hA : 0 < A) (hsmall : A ≤ 1 / 2) : 1 - A ^ 2 / 12 + 19 * A ^ 4 / 720 - (17 / 560) * A ^ 6 ≤ ‖physicalOperator hA‖ ∧ ‖physicalOperator hA‖ ≤ 1 - A ^ 2 / 12 + 19 * A ^ 4 / 720 + (35 / 1728) * A ^ 6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/GaussianParityTrialGap.abs_trial_gap_sub_quadratic_le": {
+      "module": "D5/S3/Analytic/Fourier/GaussianParityTrialGap",
+      "name": "D5.S3.Analytic.Fourier.GaussianParityTrialGap.abs_trial_gap_sub_quadratic_le",
+      "kind": "theorem",
+      "statement_id": "sha256:436ee92b5c6223606c5c0bc2fbaa194f6ac34c44909deee7984c1a4e3efbedba",
+      "line": 154,
+      "signature": "theorem abs_trial_gap_sub_quadratic_le (b u : ℝ) (hb : 0 < b) (hz : sin (2 * b) = 0) : |2 * (intervalMean 1 (fun x => cos (b * x) * cos ((b + u) * x)) ^ 2 - intervalMean 1 (fun x => sin (b * x) * sin ((b + u) * x)) ^ 2) - cos (2 * b) * (u / b - u ^ 2 / (2 * b ^ 2))| ≤ (2 / (3 * b) + 7 / (2 * b ^ 3)) * |u| ^ 3",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -21659,6 +21672,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/QutritSharpPurity.sharp_flat_purity": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/QutritSharpPurity",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.QutritSharpPurity.sharp_flat_purity",
+      "kind": "theorem",
+      "statement_id": "sha256:d4ae6efc318befc4768be08367251cd9876a10aac3a31f91d7876e1bb963d178",
+      "line": 219,
+      "signature": "theorem sharp_flat_purity : (IsGreatest {q : ℝ | ∃ C : State, C.PosSemidef ∧ Flat C ∧ (C * C).trace = q} 21) ∧ ∃ G : Matrix (Fin 4) (Fin 3 × Fin 3) ℝ, let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitOutputDisk.reaches_iff_disk": {
       "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitOutputDisk",
       "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitOutputDisk.reaches_iff_disk",
@@ -31416,6 +31442,32 @@
       "line": 476,
       "signature": "theorem traceDistance_triangle (rho sigma tau : DensityState ι) : traceDistance rho tau ≤ traceDistance rho sigma + traceDistance sigma tau"
     },
+    "D5/S3/Quantum/Foundation/FlatRealCompositionGram.exists_rank_gram_of_flat": {
+      "module": "D5/S3/Quantum/Foundation/FlatRealCompositionGram",
+      "name": "D5.S3.Quantum.Foundation.FlatRealCompositionGram.exists_rank_gram_of_flat",
+      "kind": "theorem",
+      "statement_id": "sha256:9d85c1a0cb6c7047ce8b0794f4ce6b978b5399598f95c5bc4d8e108e0eae1c3f",
+      "line": 142,
+      "signature": "theorem exists_rank_gram_of_flat {m n : Type*} [Fintype m] [Fintype n] [Nonempty m] [Nonempty n] (B : Matrix (m × n) (m × n) ℝ) (hB : B.PosSemidef) (hflat : ∀ (u : m → ℝ) (v : n → ℝ), productVector u v ⬝ᵥ (B *ᵥ productVector u v) = (Fintype.card (m × n) : ℝ)⁻¹ * ((u ⬝ᵥ u) * (v ⬝ᵥ v))) : ∃ H : Matrix (Fin B.rank) (m × n) ℝ, (Fintype.card (m × n) : ℝ) • B = Hᵀ * H ∧ H.rank = B.rank ∧ ∀ (u : m → ℝ) (v : n → ℝ), (H *ᵥ productVector u v) ⬝ᵥ (H *ᵥ productVector u v) = (u ⬝ᵥ u) * (v ⬝ᵥ v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Foundation/FlatRealCompositionGram.normalized_gram_density_iff": {
+      "module": "D5/S3/Quantum/Foundation/FlatRealCompositionGram",
+      "name": "D5.S3.Quantum.Foundation.FlatRealCompositionGram.normalized_gram_density_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:9d85c1a0cb6c7047ce8b0794f4ce6b978b5399598f95c5bc4d8e108e0eae1c3f",
+      "line": 58,
+      "signature": "theorem normalized_gram_density_iff {m n r : Type*} [Fintype m] [Fintype n] [Fintype r] [Nonempty m] [Nonempty n] (G : Matrix r (m × n) ℝ) : let d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Foundation/HermitianExclusionBall.all_pure_charts": {
       "module": "D5/S3/Quantum/Foundation/HermitianExclusionBall",
       "name": "D5.S3.Quantum.Foundation.HermitianExclusionBall.all_pure_charts",
@@ -31479,6 +31531,71 @@
       "statement_id": "sha256:33a591cb2edb3f9927d21a39fcf060aeddd8cc3c03d083195128c4f4d9347180",
       "line": 97,
       "signature": "theorem unitary_phase_of_connected_ray_tests (A : Matrix ι ι ℂ) (hA : A ∈ Matrix.unitaryGroup ι ℂ) (hcoord : ∀ i : ι, PreservesRay A (Pi.single i 1)) (tests : Set (ι → ℂ)) (htests : ∀ x ∈ tests, PreservesRay A x) (hconnect : RaySupportConnected tests) : ∃ c : ℂ, ‖c‖ = 1 ∧ A = c • (1 : Matrix ι ι ℂ)"
+    },
+    "D5/S3/Quantum/Foundation/RealProductBlockPurity.normalized_purity_bound_and_rank": {
+      "module": "D5/S3/Quantum/Foundation/RealProductBlockPurity",
+      "name": "D5.S3.Quantum.Foundation.RealProductBlockPurity.normalized_purity_bound_and_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:aed371ca4d79ea9a8ac4e1649c9d883a5339f4428f2884f2381f549ad48244c8",
+      "line": 281,
+      "signature": "theorem normalized_purity_bound_and_rank {m n : Type*} [Fintype m] [Fintype n] [Nonempty m] [Nonempty n] (B : Matrix (m × n) (m × n) ℝ) (hB : B.PosSemidef) (hflat : ∀ (u : m → ℝ) (v : n → ℝ), let w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Foundation/RealProductBlockPurity.purity_cap_attained_iff_norm_composition": {
+      "module": "D5/S3/Quantum/Foundation/RealProductBlockPurity",
+      "name": "D5.S3.Quantum.Foundation.RealProductBlockPurity.purity_cap_attained_iff_norm_composition",
+      "kind": "theorem",
+      "statement_id": "sha256:aed371ca4d79ea9a8ac4e1649c9d883a5339f4428f2884f2381f549ad48244c8",
+      "line": 349,
+      "signature": "theorem purity_cap_attained_iff_norm_composition {m n : Type*} [Fintype m] [Fintype n] [Nonempty m] [Nonempty n] : (∃ B : Matrix (m × n) (m × n) ℝ, B.PosSemidef ∧ (∀ (u : m → ℝ) (v : n → ℝ), let w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_iff_unique_skew_contraction": {
+      "module": "D5/S3/Quantum/Foundation/RectangularSkewPurity",
+      "name": "D5.S3.Quantum.Foundation.RectangularSkewPurity.normalized_flat2_iff_unique_skew_contraction",
+      "kind": "theorem",
+      "statement_id": "sha256:a79aef8eefa459897fd970685e3029eab7b11785b5c271c2a99187aedc4c262a",
+      "line": 487,
+      "signature": "theorem normalized_flat2_iff_unique_skew_contraction [DecidableEq ι] [Nonempty ι] (B : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) : let defect",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_purity_eq_iff_rank": {
+      "module": "D5/S3/Quantum/Foundation/RectangularSkewPurity",
+      "name": "D5.S3.Quantum.Foundation.RectangularSkewPurity.normalized_flat2_purity_eq_iff_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:a79aef8eefa459897fd970685e3029eab7b11785b5c271c2a99187aedc4c262a",
+      "line": 521,
+      "signature": "theorem normalized_flat2_purity_eq_iff_rank [Nonempty ι] (B : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) (hP : B.PosSemidef) (hF : UnitFlat2 B) : let rank",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_purity_sharp": {
+      "module": "D5/S3/Quantum/Foundation/RectangularSkewPurity",
+      "name": "D5.S3.Quantum.Foundation.RectangularSkewPurity.normalized_flat2_purity_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:a79aef8eefa459897fd970685e3029eab7b11785b5c271c2a99187aedc4c262a",
+      "line": 353,
+      "signature": "theorem normalized_flat2_purity_sharp [Nonempty ι] : IsGreatest {p : ℝ | ∃ B : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ, B.PosSemidef ∧ UnitFlat2 B ∧ (B*B).trace = p} ((Fintype.card ι : ℝ)⁻¹ - (Fintype.card ι % 2 : ℕ) / (2 * (Fintype.card ι : ℝ)^2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Foundation/TripleMatrixOrientation.PositiveMarginalMatrixComposition.TripleOrientation.align_bits": {
       "module": "D5/S3/Quantum/Foundation/TripleMatrixOrientation",
