@@ -555,6 +555,72 @@ $$
 
 在已述经典解析输入下，上界与纤维约束适用于实际阶数。深度取到性只在抽象芽模型中成立，不提供数域或全局 Euler 乘积实现。对 $k=\mathbb Q$，中心事实上有 $a=0$，无需 RH：交错级数逐对相加得 $\eta(1/2)=\sum_{n\ge1}((2n-1)^{-1/2}-(2n)^{-1/2})>0$，而 $\eta(1/2)=(1-\sqrt2)\zeta(1/2)$，故 $\zeta(1/2)<0$。这没有计算实际的 $u,v$。仍在 $k=\mathbb Q$ 时，冻结的经典 RH 定位其余基域零点，并不消除它们或提供其单重性；上述中心分类也没有解决非阿贝尔 Hecke GRH。
 
+## 完备单一 Hecke 包络与精确 Pick 边界 {#sec-ou-appb-completed-pick}
+
+对二次输入作完备化后，前面的阶数表给出条件式解析比较。以下为手工推导（`ARGUED`）。在 $(1,\chi_3,\chi_3',\chi_4,\chi_5)$ 的有序基底中，四个诱导行是
+
+$$
+\begin{aligned}
+H&=(0,1,1,1,1),&H_D&=(0,1,1,0,0),\\
+U&=(0,1,0,1,1),&V&=(0,0,1,1,1).
+\end{aligned}
+$$
+
+所以 $2H=H_D+U+V$ 且 $H-V=\chi_3$。采用原始因子、保留每个分歧 Euler 因子，并使用相容的 Artin/Hecke 完备化，角色恒等式变为
+
+$$
+\Lambda_H^2=\Lambda_{H_D}\Lambda_U\Lambda_V,
+\qquad \frac{\Lambda_H}{\Lambda_V}=\Lambda_{\chi_3},
+$$
+
+这里的商指消去可去奇点后的亚纯延拓。对表示 $W$，采用 $q_W=|D_k|^{\dim W}N_{k/\mathbb Q}(\mathfrak f_k(W))$ 和 $\Lambda_W(s)=q_W^{s/2}\Gamma_W(s)L_k(s,W)$，gamma 因子沿用前面的约定。包括野分歧项的导子和无穷位重数，都按同一表示恒等式相加；基域判别式的幂不能省去。
+
+经典 Hecke 理论给出非平凡 Hecke 完备化是阶不超过一的整函数。在任一点，其阶数 $h,d_H,u,v$ 非负且 $2h=d_H+u+v$。因此 $0\le v\le2h$ 且 $|h-v|\le h$：只要控制单个 $H$ 的全部零点位置，也就控制了 $V$，并以 $H$ 的阶数界住商的带符号阶数的绝对值。这是条件式桥梁。$\Lambda_H$ 的每个零点都在 $\operatorname{Re}s=1/2$ 的输入仍为 `OPEN`。从开条带 Hecke GRH 得到这一完整定位，还须保留经典函数方程、整条边界线 $\operatorname{Re}s=1$ 上的非零性，以及 $\operatorname{Re}s>1$ 的 Euler 乘积非零性。$H$ 的定义域相对 $k$ 为十五次，绝对次数为 $15[k:\mathbb Q]$；这一比较不需要另加基域 zeta 的 GRH。冻结的狄利克雷 GRH 不提供此 Hecke 输入，也不提供一般戴德金／Hecke／Artin GRH。
+
+假设该完整定位以及经典函数方程输入成立。对 $J=H,V$ 置 $\Phi_J(z)=\Lambda_J(1/2+iz)$。前面使用的正交全局根数定理，结合系数共轭与 $V$ 的正规化子恒等式，使这两个非零整函数为偶函数且具实型，其零点均为实数。阶不超过一的 Hadamard 分解于是为，其中 $m_{J,0}$ 是偶数中心阶数，$C_J\in\mathbb R\setminus\{0\}$：
+
+$$
+\Phi_J(z)=C_Jz^{m_{J,0}}\prod_{\gamma>0}
+ \left(1-\frac{z^2}{\gamma^2}\right)^{m_{J,\gamma}}.
+$$
+
+这里 $\gamma$ 遍历两个正零点支集的并集，未出现的阶数记零。因 $\sum_{\gamma>0}m_{H,\gamma}/\gamma^2<\infty$ 且 $m_{V,\gamma}\le2m_{H,\gamma}$，这些乘积正规收敛。将 $\pm\gamma$ 的 genus-one 因子成对，得到 $1-z^2/\gamma^2$；偶性再迫使余下的线性指数项为常数。
+
+令 $F=\Phi_H/\Phi_V=\Lambda_{\chi_3}(1/2+iz)$，$n_0=m_{H,0}-m_{V,0}$、$n_\gamma=m_{H,\gamma}-m_{V,\gamma}$ 且 $f=-F'/F$。上界 $|n_\gamma|\le m_{H,\gamma}$ 保证在实除子以外可局部一致地求导与作倒数差。于是在上半平面有
+
+$$
+f(z)=-\frac{n_0}{z}+\sum_{\gamma>0}\frac{2n_\gamma z}{\gamma^2-z^2}.
+$$
+
+于是完备 Pick 核是带符号的 Cauchy 和
+
+$$
+K(z,w)=\frac{f(z)-\overline{f(w)}}{z-\overline w}
+=\frac{n_0}{z\overline w}+\sum_{\gamma>0}n_\gamma\left(
+\frac1{(\gamma-z)(\gamma-\overline w)}+
+\frac1{(-\gamma-z)(-\gamma-\overline w)}\right).
+$$
+
+带符号系数是除子阶数（$f$ 在 $\gamma$ 处的留数为 $-n_\gamma$）。对每个固定 $\eta>0$，在 $0<\operatorname{Im}z<\eta$ 内取所有有限样本矩阵，其负特征值数的上确界恰为
+
+$$
+2\#\{\gamma>0:m_{H,\gamma}<m_{V,\gamma}\}
+ +\mathbf 1_{m_{H,0}<m_{V,0}},
+$$
+
+允许取无穷。具体地，每个负阶除子位置贡献一个负秩一项；其余正规收敛的正项之和半正定，给出上界。对任意有限个互异负阶位置 $t_j$，取 $z_j=t_j+i\varepsilon$。局部亚纯分解给出 $\varepsilon^2[K(z_i,z_j)]\to\operatorname{diag}(n_{t_j})$，极限负定；充分小的 $\varepsilon<\eta$ 便取得这些负方向，也证明无穷情形。因此，所有有限 Pick 矩阵半正定，当且仅当 $V$ 的完备除子被 $H$ 的完备除子支配，也就是完备三维 Artin 商为整函数。这里也等价于普通 Artin 整性：商的全部可能极点都在临界线上，而完备因子在那里为单位，gamma 因子的倒数又是整函数。中心极点的阶数虽为偶数，却贡献一个负方向；极点位置与极点深度仍是不同不变量。
+
+完备化不可省略。用普通函数写成
+
+$$
+f(z)=-i\left[\frac{\log q_{\chi_3}}2+
+\frac{\Gamma'_{\chi_3}(s)}{\Gamma_{\chi_3}(s)}+
+\frac{L'_{\chi_3}(s)}{L_{\chi_3}(s)}\right],
+\qquad s=\tfrac12+iz.
+$$
+
+导子项贡献 $-i\log(q_{\chi_3})/(z-\overline w)$，对角线为 $-\log(q_{\chi_3})/(2\operatorname{Im}z)$；实的加法常数会从核中消去，这个虚常数却不会。完备化保持开条带内的除子阶数，但会改变核。这是手工的条件式比较（`ARGUED`），没有新增 Lean 验证；它既未证明开放的 Hecke 输入，也未证明 Artin 全纯性、零点单重性或 RH 的独立人类证明。紧凑狄利克雷证明及其简化仍以[证明架构导读](appendix-i.md)为基线。
+
 ## Artin 零极点的离线排除与线上障碍
 
 上表中各组等价的零点位置输入，还都等价于 Artin 因子的精确边界。对 $A_5$ 的不可约角色 $\chi$，令 $\mathcal A_\chi(s)=L_k(s,\chi)$ 为通常的 Artin 函数，使用 Brauer 理论给出的亚纯延拓。它们在 $\operatorname{Re}s>1$ 非零，故每点的非零亚纯芽都有有限整数阶 $n_\chi=\operatorname{ord}_\rho\mathcal A_\chi$；负阶表示极点。正则表示的完整因子化给出

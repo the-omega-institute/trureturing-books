@@ -555,6 +555,72 @@ Here $t_+$ retains its preceding definition and signed floor/ceiling conventions
 
 Under the stated classical analytic inputs, the bound and fibre constraints apply to actual orders. Depth attainment holds only in the abstract germ model, supplying no number field or global Euler product. For $k=\mathbb Q$, the center in fact has $a=0$ without RH: pairing the alternating series gives $\eta(1/2)=\sum_{n\ge1}((2n-1)^{-1/2}-(2n)^{-1/2})>0$, while $\eta(1/2)=(1-\sqrt2)\zeta(1/2)$, so $\zeta(1/2)<0$. No actual $u,v$ are computed. Still with $k=\mathbb Q$, frozen classical RH locates the remaining base zeros, neither removing them nor supplying their simplicity; the central classification also leaves nonabelian Hecke GRH open.
 
+## Completed single-Hecke envelope and the exact Pick boundary {#sec-ou-appb-completed-pick}
+
+The preceding order table gives a conditional analytic comparison when the quadratic input is completed. This is a manual derivation (`ARGUED`). In the ordered basis $(1,\chi_3,\chi_3',\chi_4,\chi_5)$, the four induced rows are
+
+$$
+\begin{aligned}
+H&=(0,1,1,1,1),&H_D&=(0,1,1,0,0),\\
+U&=(0,1,0,1,1),&V&=(0,0,1,1,1).
+\end{aligned}
+$$
+
+so $2H=H_D+U+V$ and $H-V=\chi_3$. With primitive factors, every ramified Euler factor, and compatible Artin/Hecke completions, the character identities become
+
+$$
+\Lambda_H^2=\Lambda_{H_D}\Lambda_U\Lambda_V,
+\qquad \frac{\Lambda_H}{\Lambda_V}=\Lambda_{\chi_3},
+$$
+
+Here the quotient denotes meromorphic continuation with removable singularities resolved. For a representation $W$, use $q_W=|D_k|^{\dim W}N_{k/\mathbb Q}(\mathfrak f_k(W))$ and $\Lambda_W(s)=q_W^{s/2}\Gamma_W(s)L_k(s,W)$, with the gamma convention already given above. Conductors, including wild terms, and archimedean multiplicities add under the same representation identities; the base-discriminant powers are retained.
+
+The nontrivial Hecke completions are entire of order at most one by classical Hecke theory. At every point their orders $h,d_H,u,v$ are nonnegative and $2h=d_H+u+v$. Hence $0\le v\le2h$ and $|h-v|\le h$: complete zero confinement for the single function $H$ also confines $V$, and bounds the absolute signed quotient order by the order of $H$. This is a conditional bridge. The input that every zero of $\Lambda_H$ lies on $\operatorname{Re}s=1/2$ remains `OPEN`. Obtaining it from open-strip Hecke GRH retains the classical functional equation and nonvanishing on the whole boundary line $\operatorname{Re}s=1$, in addition to Euler-product nonvanishing for $\operatorname{Re}s>1$. The base field of $H$ has relative degree fifteen over $k$, hence absolute degree $15[k:\mathbb Q]$; this comparison needs no separate base-zeta GRH. Frozen Dirichlet GRH does not supply this Hecke input or general Dedekind/Hecke/Artin GRH.
+
+Assume that complete confinement and the classical functional-equation inputs hold. For $J=H,V$, put $\Phi_J(z)=\Lambda_J(1/2+iz)$. The orthogonal global root-number theorem used above, together with coefficient conjugation and the normalizer identity for $V$, makes these nonzero entire functions even and real type. Their zeros are real. Hadamard factorization for order at most one therefore gives, with $m_{J,0}$ the even central order and $C_J\in\mathbb R\setminus\{0\}$,
+
+$$
+\Phi_J(z)=C_Jz^{m_{J,0}}\prod_{\gamma>0}
+ \left(1-\frac{z^2}{\gamma^2}\right)^{m_{J,\gamma}}.
+$$
+
+Here $\gamma$ ranges over the union of positive zero supports, with absent orders zero. The products converge normally, since $\sum_{\gamma>0}m_{H,\gamma}/\gamma^2<\infty$ and $m_{V,\gamma}\le2m_{H,\gamma}$. Pairing the genus-one factors at $\pm\gamma$ gives $1-z^2/\gamma^2$; evenness then forces the remaining linear exponential to be constant.
+
+For $F=\Phi_H/\Phi_V=\Lambda_{\chi_3}(1/2+iz)$, set $n_0=m_{H,0}-m_{V,0}$, $n_\gamma=m_{H,\gamma}-m_{V,\gamma}$ and $f=-F'/F$. The bound $|n_\gamma|\le m_{H,\gamma}$ justifies differentiation and reciprocal subtraction locally uniformly away from the real divisor. On the upper half-plane this gives
+
+$$
+f(z)=-\frac{n_0}{z}+\sum_{\gamma>0}\frac{2n_\gamma z}{\gamma^2-z^2}.
+$$
+
+Thus the completed Pick kernel is the signed Cauchy sum
+
+$$
+K(z,w)=\frac{f(z)-\overline{f(w)}}{z-\overline w}
+=\frac{n_0}{z\overline w}+\sum_{\gamma>0}n_\gamma\left(
+\frac1{(\gamma-z)(\gamma-\overline w)}+
+\frac1{(-\gamma-z)(-\gamma-\overline w)}\right).
+$$
+
+The signed coefficients are divisor orders (the residue of $f$ at $\gamma$ is $-n_\gamma$). For each fixed $\eta>0$, the supremum of the number of negative eigenvalues over all finite sample matrices in $0<\operatorname{Im}z<\eta$ is exactly
+
+$$
+2\#\{\gamma>0:m_{H,\gamma}<m_{V,\gamma}\}
+ +\mathbf 1_{m_{H,0}<m_{V,0}},
+$$
+
+with infinity allowed. Indeed each negative divisor location contributes one negative rank-one term; the remaining normally convergent positive part is positive semidefinite, giving the upper bound. For any finite list of distinct negative locations $t_j$, take $z_j=t_j+i\varepsilon$. Local meromorphic factorization gives $\varepsilon^2[K(z_i,z_j)]\to\operatorname{diag}(n_{t_j})$, a negative definite limit. For sufficiently small $\varepsilon<\eta$, this attains all those negative directions, also proving the infinite alternative. Consequently all finite Pick matrices are positive semidefinite exactly when the completed divisor of $V$ is dominated by that of $H$, equivalently when the completed cubic Artin quotient is entire. This is also equivalent here to ordinary Artin entireness: all possible quotient poles lie on the critical line, where completion factors are units, and reciprocal gamma factors are entire. A central pole has even depth but contributes one negative direction; pole locations and pole depth remain different invariants.
+
+Completion is essential. In ordinary-function notation,
+
+$$
+f(z)=-i\left[\frac{\log q_{\chi_3}}2+
+\frac{\Gamma'_{\chi_3}(s)}{\Gamma_{\chi_3}(s)}+
+\frac{L'_{\chi_3}(s)}{L_{\chi_3}(s)}\right],
+\qquad s=\tfrac12+iz.
+$$
+
+The conductor term contributes $-i\log(q_{\chi_3})/(z-\overline w)$, with diagonal $-\log(q_{\chi_3})/(2\operatorname{Im}z)$; a real additive constant cancels from the kernel, but this imaginary one does not. Completion preserves divisor orders in the open strip, while changing the kernel. This is a manual conditional comparison (`ARGUED`), with no new Lean verification; it proves neither the open Hecke input nor Artin holomorphy, zero simplicity or an independent human proof of RH. The compact Dirichlet proof and its simplifications remain the baseline in the [proof architecture guide](appendix-i.md).
+
 ## Off-line Artin divisor confinement and the on-line obstruction
 
 Each equivalent zero-location supplier in the table is also equivalent to a precise Artin boundary. For each irreducible character $\chi$ of $A_5$, let $\mathcal A_\chi(s)=L_k(s,\chi)$ be its ordinary Artin function with the meromorphic continuation supplied by Brauer theory. Nonvanishing on $\operatorname{Re}s>1$ ensures a nonzero meromorphic germ at every point, with finite integer order $n_\chi=\operatorname{ord}_\rho\mathcal A_\chi$; negative order means a pole. The full regular-representation factorization gives
