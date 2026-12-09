@@ -159,3 +159,51 @@ Each nonzero term has the sign of \(\theta\). For real \(y\), the absolute value
 The first term vanishes at the final return. The signed spinor chord is at most the absolute phase error.
 
 For a real input angle, use a rational calibration \(\widehat\theta\). Each Cayley angle as a function of its input has derivative \(w_\ell/(1+(\theta w_\ell/2)^2)\), and the prefix weights sum to at most one. The calibration therefore changes any return phase and its affine interpolation by at most \(|\widehat\theta-\theta|\). On a retained zero window with \(\theta=\omega\Gamma\), uniform calibration error \(\varepsilon\) changes the square root of the conditional mean squared endpoint chord error by at most \(\varepsilon\), by the \(L^2\) triangle inequality. The exact arithmetic applies to the calibrated input. The actual-ordinate asymptotics above supply the spectral estimate under RH.
+
+### Farey calibration on a retained zero window {#cayley-farey-calibration}
+
+Use \(K\) equal active steps in the three-instruction clock. For example, \(M=N=K\) gives one tick per slot. An input \(\widehat\theta=2K v\) produces the unwrapped terminal phase \(F_K(v)=2K\arctan v\). Allow reduced fractions \(v\in[-1,1]\) with denominator at most \(B\), where \(B\) is an integer. Their primitive Gaussian rotors have integer numerator and norm at most \(2B^2\). The height cap here applies to the half-angle parameter of a single gate.
+
+Take a frequency \(\omega\) uniformly in a fixed interval \([a,b]\subset(0,\infty)\), independently of the signed retained-zero draw \(\Gamma\) with law \(\mu_H\). Put \(t=\omega\Gamma/(2K)\), so the ideal terminal phase is \(2Kt\). Let \(K,H\to\infty\), \(H=o(K)\) and \(B/K\to\infty\). The minimum mean squared unwrapped calibration error relative to \(F_K(t)\) is
+\[
+ L_{K,H,B}\sim
+ \frac{A(a+b)\zeta(2)}{12\pi\,\zeta(3)}
+ \frac{K(\log H)^2}{B^3},
+\]
+where \(A\) is the tail weight constant of the preceding signed zero law. Each pair \((\omega,\Gamma)\) is allowed its own nearest available unwrapped phase.
+
+To prove the coefficient, let \(d_B(x)\) denote the distance to the Farey fractions of order \(B\) in \([0,1]\). For any fixed \(0<a<b\), as \(\delta\to0\) and \(B\delta\to\infty\),
+\[
+ \int_{a\delta}^{b\delta}d_B(x)^2\,dx
+ \sim \frac{(b^2-a^2)\zeta(2)}{12\zeta(3)}\frac{\delta^2}{B^3}.
+\]
+A full gap of length \(l\) contributes \(l^3/12\). Consecutive fractions with denominators \(q,q'\) have gap \(1/(qq')\) and \(q+q'>B\). Assign each gap to the endpoint with smaller denominator. The mesh is at most \(1/B\), since all \(j/B\) are present. Every endpoint of a gap meeting the window therefore lies in \([a\delta/2,2b\delta]\) for all sufficiently large \(B\delta\). A fraction there has denominator at least \(1/(2b\delta)\). For a fixed denominator \(q\) there are \(O(\delta q)\) such fractions. At most two gaps attach to each, and each gap has length at most \(2/(qB)\). Consequently the contribution of assigned denominators greater than \(R/\delta\) is \(O(\delta^2/(RB^3))\).
+
+For \(q\le R/\delta\), with \(R\) fixed, both neighbors have denominator \(B(1+o(1))\) uniformly. The two gaps attached to such a fraction contribute \((1+o(1))/(6q^3B^3)\) when they are inside the window. For any fixed \(\eta\in(0,\min(a,(b-a)/2))\), use endpoints in \([(a+\eta)\delta,(b-\eta)\delta]\) for a lower bound and in \([(a-\eta)\delta,(b+\eta)\delta]\) for an upper bound. Since the gap mesh is \(o(\delta)\), these bounds include the clipped boundary gaps. The required endpoint sum is
+\[
+ \sum_{\substack{p/q\in[a\delta,b\delta]\\(p,q)=1}}q^{-3}
+ \sim \frac{(b^2-a^2)\delta^2}{2}\sum_{p\ge1}\frac{\varphi(p)}{p^3}.
+\]
+Indeed, at fixed \(p\) the coprime denominators between \(p/(b\delta)\) and \(p/(a\delta)\) have density \(\varphi(p)/p\), and the Riemann sum of \(q^{-3}\) gives the displayed term. Before imposing coprimality the sum for each \(p\) is at most \(C\delta^2/p^2\), so dominated convergence applies. The tail \(q>R/\delta\) costs \(O(\delta^2/R)\) by the same count per denominator. Let \(R\to\infty\) and \(\eta\to0\). The identity \(\sum_p\varphi(p)p^{-3}=\zeta(2)/\zeta(3)\) follows from \(\sum_{d\mid n}\varphi(d)=n\).
+
+For a fixed absolute ordinate \(g=|\Gamma|\), use \(\delta=g/(2K)\). The two bracketing Farey fractions suffice for the nearest phase because \(F_K\) is increasing. Their phase distances equal \(2K(1+o(1))\) times their parameter distances, since \(H=o(K)\). The frequency average of the squared phase distance is therefore asymptotic to \(K g(a+b)\zeta(2)/(6B^3\zeta(3))\). The estimates are uniform in the retained ordinates, since \(g\ge\gamma_1>0\), \(H/K\to0\) and \(B/K\to\infty\). The paired spectral weights and Riemann–von Mangoldt partial summation give \(\mathbb E_{\mu_H}|\Gamma|\sim A(\log H)^2/(2\pi)\). This proves the formula for \(L_{K,H,B}\). Every chosen unwrapped displacement is \(O(H/B)=o(1)\) by the maximum local Farey gap \(O(\delta/B)\). The signed squared chord has the same leading term.
+
+In the small-cutoff regime \(H=o(K^{2/3})\), the uncalibrated endpoint mean squared chord is asymptotic to \(AH^5\log H\,\mathbb E[\omega^6]/(720\pi K^4)\). Thus \(B^3\gg K^5\log H/H^5\), in the sense that the ratio tends to infinity, is exactly the condition for the calibration error norm to be of smaller order than the uncalibrated error norm within this height regime. The \(L^2\) triangle inequality then preserves the uncalibrated leading term.
+
+There is also a direct calibration to the ideal phase. Round to the nearest unwrapped phase for the parameter \(u=\tan t\). The clock now approximates \(F_K(u)=2Kt\) directly. At each \(g\) the positive parameter window is \([\tan(a\delta),\tan(b\delta)]\), and the frequency integration adds a density factor \(1/(1+u^2)=1+o(1)\). Fixed inner and outer intervals with endpoints \((a\pm\eta)\delta,(b\pm\eta)\delta\) squeeze the same Farey constant. The resulting endpoint mean squared chord is asymptotic to \(L_{K,H,B}\) throughout \(H=o(K)\). At each return the unwrapped phase error is the terminal error multiplied by the fraction of completed active steps. Each rational parameter chosen by this calibration compiles into the same three-instruction clock.
+
+The direct calibration also gives a bound for each fixed \(\omega\in[a,b]\). Suppose \(B\ge C K\) for a sufficiently large constant depending on \(a,\gamma_1\). Then \(1/B\le|\tan t|/2\) on the whole retained support. For \(u=|\tan t|\), both bracketing fractions lie in \([u/2,2u]\), so their smaller denominator is at least \(1/(2u)\). Their larger denominator exceeds \(B/2\), giving a gap at most \(4u/B\). Hence the squared endpoint error is \(O(g^2/B^2)\). Partial summation gives \(\mathbb E_{\mu_H}\Gamma^2=O(H\log H)\), so the conditional mean squared error is \(O(H\log H/B^2)\), uniformly in \(\omega\). In particular this is smaller than the uncalibrated error by a factor tending to zero when \(\sqrt K=o(H)\) and \(H=o(K)\), by the two cutoff regimes above. Conversely if \(B=o(K)\), every nonzero parameter produces an absolute unwrapped phase of at least \(2K\arctan(1/B)\to\infty\). The fixed positive first ordinate then selects zero phase and contributes a positive lower bound to the conditional unwrapped error. Thus \(B\) of order \(K\) is the sharp growth order for vanishing conditional unwrapped error in this cutoff range.
+
+At the linear scale \(B/K\to\beta\in(0,\infty)\), the first positive reachable phase tends to \(2/\beta\). For a fixed input magnitude \(\theta=|\omega\Gamma|>2/\beta\), rounding \(\cot(\theta/(2K))\) to an integer denominator for a unit numerator gives phase \(\theta+o(1)\). Equality uses the fraction \(1/B\). Below \(2/\beta\), the nearest phase is either zero or the first positive phase, giving limiting squared error \(\min(\theta,2/\beta-\theta)^2\). For \(g\) above a fixed sufficiently large height, the bracketing estimate applies and the total contribution is \(O(H\log H/K^2)=o(1)\). The other ordinates form a finite set, so the conditional mean squared error converges to the average of this limiting error under the full signed zero law, with zero contribution for \(\theta\ge2/\beta\). The sharp convergence condition is \(\liminf B/K\ge 2/(\omega\gamma_1)\) for fixed \(\omega\), or \(\liminf B/K\ge 2/(a\gamma_1)\) for the uniform frequency average.
+
+### Simultaneous denominator limits for two tick sizes {#cayley-two-tick-denominator}
+
+Suppose \(M=Nq+r\) with \(q\ge1\) and \(0<r<N\). Let \(z=\widehat\theta/(2M)\) be the common rational parameter, and apply the same reduced denominator bound \(B\) to \(qz\) and \((q+1)z\). The largest admissible reduced denominator of \(z\) is exactly
+\[
+ d_{\max}(B,q)=
+ \max_{\substack{u\mid q\\v\mid q+1}}
+ uv\left\lfloor\frac{B}{\max(u,v)}\right\rfloor .
+\]
+Indeed for a reduced denominator \(d\), put \(u=\gcd(d,q)\), \(v=\gcd(d,q+1)\). They are coprime and \(d=uvc\) for an integer \(c\). The two reduced denominators are \(vc\) and \(uc\), so \(c\le B/\max(u,v)\). Conversely every positive \(d=uvc\) in the stated range is admissible, since multiplying \(1/d\) by \(q\) cancels at least \(u\), and multiplying by \(q+1\) cancels at least \(v\). In particular, if \(P\) is the smaller of the largest divisors of \(q\) and \(q+1\) at most \(B\), then \(BP/2\le d_{\max}\le BP\).
+
+The smallest positive unwrapped terminal phase is obtained by \(z=1/d_{\max}\) in \(F(z)=2[(N-r)\arctan(qz)+r\arctan((q+1)z)]\). If \(d_{\max}/M\to0\) and \(N\to\infty\), this phase tends to infinity. It follows that any fixed first positive ordinate has a nonvanishing unwrapped calibration error. If \(d_{\max}/M\to\infty\) and \(H=o(N)\), invert \(F\) on the target window and round to the grid of spacing \(1/d_{\max}\). Every grid point still satisfies both denominator limits after reduction. Since \(F'\le 2M\), the uniform endpoint phase error is at most \(M/d_{\max}\to0\). For example, a prime \(q>B\) forces \(d_{\max}=B\) and rules out a denominator budget of order \(N\) when \(q/N\to\infty\), despite that budget sufficing for equal steps.
