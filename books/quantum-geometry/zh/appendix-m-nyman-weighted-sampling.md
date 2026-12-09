@@ -77,7 +77,7 @@ $$
 
 外根的精确驻点方程把 $q(\delta)/\delta$ 写成沿解析最优分支的商。基准处的内深度驻点方程使商法则中含内深度一阶导数的项相消，剩余导数为 $E$。
 
-**手工推导。** 固定 $\lambda$，取 $r=C\delta+\lambda\delta^2$。对充分小的正 $\delta$，若 $\lambda<E$，上限松弛，两最优值在归一化后相等。若 $\lambda>E$，上限严格截断，归一化最优成本严格增加。因此线性切线 $r=C\delta$ 落在松弛一侧。当 $\lambda=E$ 时，二阶外根极限尚不能判定上限最终是否截断。 [精确外深度定律](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition)
+**手工推导。** 固定 $\lambda$，取 $r=C\delta+\lambda\delta^2$。对充分小的正 $\delta$，若 $\lambda<E$，上限松弛，两最优值在归一化后相等。若 $\lambda>E$，上限严格截断，归一化最优成本严格增加。因此线性切线 $r=C\delta$ 落在松弛一侧。当 $\lambda=E$ 时，上限是否截断由三阶项决定。 [精确外深度定律](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition)
 
 这条切线上的成本差由实际截断距离决定。若尺度一的外根为 $q(\delta)$，移动上限使外根增加 $d=(r-q(\delta))_+$，而二阶外根定律给出 $d/\delta^2\to(\lambda-E)_+$。
 
@@ -91,4 +91,33 @@ $$
 
 :::
 
-先按给定外根在内深度上最小化。充分小的正 $\delta$ 下，所得成本在尺度一的实际外根 $q(\delta)$ 处驻定。以这个驻点为中心展开，成本增量为 $Kd^2/2+o(d^2)$。估计涵盖 $d=0$ 的情形，所以也适用于 $\lambda=E$。此时四阶极限为零，最终是否截断需要更高阶的外根比较。
+先按给定外根在内深度上最小化。充分小的正 $\delta$ 下，所得成本在尺度一的实际外根 $q(\delta)$ 处驻定。以这个驻点为中心展开，成本增量为 $Kd^2/2+o(d^2)$。估计涵盖 $d=0$ 的情形，所以也适用于 $\lambda=E$。此时四阶极限为零，因为上限最终松弛。
+
+### 精确的二阶阈值
+
+::: {.theorem #thm-nyman-weighted-outer-root-cubic title="尺度一外根的正三阶偏移" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic.weighted_outer_root_cubic"}
+固定正容差 $\alpha,\beta$。对每个 $\delta\le\alpha$，在 $0<x<v\le1$ 上取外读数容差为 $\gamma=\alpha-\delta$ 的原尺度一加权问题的最优设计 $(x_\delta,v_\delta)$。沿用 $s,D,C,E$ 与 $q(\delta)=\sqrt{1-v_\delta}$。令 $a$ 为最优内深度 $x_\delta$ 在零处的导数。当 $\delta\downarrow0$ 时，
+
+$$
+\frac{q(\delta)-C\delta-E\delta^2}{\delta^3}\longrightarrow
+\frac{2}{D}\left((2s+1)E+
+\left(3s+\frac12-\alpha sC\right)C^2+\frac{aC}{2s}\right)>0.
+$$
+
+:::
+
+沿充分小的正 $\delta$ 下与最优内深度重合的解析分支 $X(\delta)$，把 $q(\delta)/\delta$ 的精确驻点商的分子和分母展开到二次。基准处的内驻点方程消去 $X''(0)$，一阶导数则通过 $A''(x_0)a=1/(2s)$ 进入结果。这里 $A$ 是尺度一的内成本函数，$A(x_0)=A_0$。
+
+::: {.theorem #thm-nyman-weighted-quadratic-threshold-slack title="二次等号路径上的严格松弛" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic.weighted_quadratic_threshold_slack"}
+对每个尺度 $u\in(0,1]$ 与 $\delta\le\alpha$，记原加权问题在 $0<x<v\le1$ 上、外容差为 $\alpha-\delta$ 时的最优设计为 $(x_u(\delta),v_u(\delta))$，最优成本为 $m_u(\delta)$。沿用正容差 $\alpha,\beta$，基准内深度取 $x_0=x_1(0)$。令 $r(\delta)=C\delta+E\delta^2$、$t(\delta)=1-r(\delta)^2$。对充分小的正 $\delta$，
+
+$$
+0<t(\delta)\le1,\qquad
+v_1(\delta)<t(\delta),\qquad
+t(\delta)v_{t(\delta)}(\delta)=v_1(\delta),\qquad
+\frac{m_{t(\delta)}(\delta)}{t(\delta)^3}=m_1(\delta).
+$$
+
+:::
+
+三阶项为正，故尺度一外根严格高于上限外根。精确的上限定律保留尺度一的实际外深度，在同一外根处对内深度最小化便得到相同的归一化成本。
