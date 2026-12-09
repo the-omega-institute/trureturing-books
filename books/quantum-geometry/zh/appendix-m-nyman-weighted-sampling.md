@@ -67,12 +67,14 @@ $$
 
 ::: {.theorem #thm-nyman-weighted-outer-root-second-order title="尺度一外根的正二阶偏移" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootSecondOrder.weighted_outer_root_second_order"}
 固定正容差 $\alpha,\beta$。对每个 $\delta\in[0,\alpha]$，令 $(x_\delta,v_\delta)$ 为尺度 $1$、外读数容差 $\gamma=\alpha-\delta$ 时原加权逆问题在 $0<x<v\le1$ 上的最优设计。沿用 $x_0,s,D,C$，记 $q(\delta)=\sqrt{1-v_\delta}$。当 $\delta\downarrow0$ 时，
+
 $$
 \frac{q(\delta)-C\delta}{\delta^2}\longrightarrow
 E=\frac{2s(2s+1)}{D^2}>0.
 $$
+
 :::
 
 外根的精确驻点方程把 $q(\delta)/\delta$ 写成沿解析最优分支的商。基准处的内深度驻点方程使商法则中含内深度一阶导数的项相消，剩余导数为 $E$。
 
-**手工推导。** 固定 $\lambda$，取 $r=C\delta+\lambda\delta^2$。对充分小的正 $\delta$，若 $\lambda<E$，上限松弛，两最优值在归一化后相等。若 $\lambda>E$，上限严格截断，归一化最优成本严格增加。因此线性切线 $r=C\delta$ 落在松弛一侧。$\lambda=E$ 时的截断判定以及二次偏移路径上的四阶成本律仍待确定。 [精确外深度定律](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition)
+**手工推导。** 固定 $\lambda$，取 $r=C\delta+\lambda\delta^2$。对充分小的正 $\delta$，若 $\lambda<E$，上限松弛，两最优值在归一化后相等。若 $\lambda>E$，上限严格截断，归一化最优成本严格增加。因此线性切线 $r=C\delta$ 落在松弛一侧。当 $\lambda=E$ 时，二阶外根极限尚不能判定上限最终是否截断。 [精确外深度定律](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition)
