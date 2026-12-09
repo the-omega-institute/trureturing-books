@@ -278,6 +278,46 @@ Nothing in Wheeler's delayed choice reaches backward in time: prior to the final
 **Compare two readouts of the same unmeasured preparation.** $\alpha = 90^\circ$; the readout is chosen only after all hits are in. In playback the same stored hits are first shown under the path grouping, split into a “left” and a “right” row, both magenta humps without fringes; after a pause they are gathered back to show the alternative erasing-basis grouping. The picture stops there: both rows are cyan, the “read as +” row shows fringes and the “read as −” row anti-fringes shifted by half a period, while the top row, all the hits, is the same hump throughout. This is a comparison of alternative conditional groupings, not a path measurement followed by a re-read; once the path has actually been projected, a later complementary readout cannot restore those fringes. The later choice moves no hit on the screen; it only decides how they are sorted.
 :::
 
+**How often does one eraser result occur?** The two rows in the eraser picture each have full contrast. To count how many shots enter one row, let the path probabilities be $p$ and $q=1-p$. Write $g=|\langle r_L,r_R\rangle|$ for the overlap of the two unit marker states. The probability of one selected marker result is $s$. Write $v$ for the fringe visibility within that result.
+
+When $g<1$, choose the phase of the right path so the overlap is $g$. In the orthonormal basis formed by the left marker and the orthogonal part of the right marker, the two marker vectors have coordinates $(1,0)$ and $(g,\sqrt{1-g^2})$. A unit rank-one readout in this span has conjugated coordinates $(a,b)$. Its unnormalized conditional path amplitudes are
+
+$$
+(A_L,A_R)=\bigl(\sqrt p\,a,\sqrt q\,(ga+\sqrt{1-g^2}\,b)\bigr).
+$$
+
+The result occurs with probability $s=|A_L|^2+|A_R|^2$. When $s>0$, normalize to $(u_L,u_R)=(A_L,A_R)/\sqrt s$. At a balanced output port, scanning the phase produces sinusoidal contrast $v=2|u_Lu_R|$. Thus specifying $v$ fixes the left population $t=|u_L|^2$ up to two choices.
+
+::: {.theorem #thm-quantum-eraser-success-visibility title="Exact probability ranges at a fixed conditional visibility" lean="D5/S3/Quantum/PureState/SingleOutcomeQuantumErasure.probability_visibility"}
+Assume $0<p<1$ and $0\le g<1$. For $0\le v\le1$, set
+
+$$
+d=\sqrt{1-v^2},\qquad t_\pm=\frac{1\pm d}{2},\qquad
+\Delta=pq(1-g^2),\qquad B=\sqrt{pq}\,gv.
+$$
+
+For each $t=t_+$ or $t=t_-$, write $h_t=qt+p(1-t)$. The exact set of selection probabilities for unit readouts in the two-marker span is the union of
+
+$$
+\left[\frac{\Delta}{h_t+B},\frac{\Delta}{h_t-B}\right]
+\qquad(t=t_+,t_-).
+$$
+
+Both denominators are positive. The two intervals meet exactly when $|p-q|d\le2B$. Their upper endpoints differ exactly when the priors are unequal and $v<1$. The largest feasible probability is
+
+$$
+s_{\max}=\frac{2\Delta}{1-|p-q|d-2B}.
+$$
+
+Equality requires $(p-q)(2t-1)=|p-q|d$. When $B>0$, it also requires the two normalized path amplitudes to have the same phase in the chosen coordinates. When $B=0$, the phase adds no equality condition.
+:::
+
+::: proof
+The visibility equation yields $4t(1-t)=v^2$, giving the two populations. Solving the triangular marker equations for $(a,b)$ and imposing $|a|^2+|b|^2=1$ gives $s=\Delta/(h_t-B\cos\phi)$, where $\phi$ is the relative phase in the real-overlap coordinates. The denominator is positive because it is a positive multiple of the squared norm of the inverse image of a unit target. Each cosine value in $[-1,1]$ comes from a relative phase, and normalizing that inverse image constructs the corresponding unit readout. The denominator intervals have centers separated by $|p-q|d$ and half-width $B$. Their separation determines whether the probability intervals meet. The smallest denominator uses the smaller center and constructive alignment when the phase term is present. The full proof is checked by the Lean kernel.
+:::
+
+With the orthogonal, equally likely markers in the eraser picture, $g=0$ and $p=q=1/2$. For full visibility both intervals collapse to $s=1/2$. Readout along the sum and difference of the markers gives the two full-contrast rows. Their relative phases differ by $\pi$, so adding the two equally weighted rows cancels the oscillation. With orthogonal markers and $p=3/4$, choosing zero visibility leaves just the two rates $1/4$ and $3/4$. Each corresponds to reading one of the two records.
+
 ::: {.remark #rem-englert-greenberger-literature title="Wootters–Zurek, Greenberger–Yasin, and Englert Wave–Particle Duality Inequalities (Literature Result, Not Formalized in This Book)"}
 **Literature result, not formalized in this book.** In this chapter, [@thm-record-coherence-complementarity] proves the exact pure-record equality $D^2 + V^2 = 1$ where $V = |\langle r_L, r_R\rangle|$ and $D = \sqrt{1 - V^2}$ is defined from the unit record overlap. In the interferometry literature, the historical development and mixed-state generalizations proceed through three landmarks:
 
