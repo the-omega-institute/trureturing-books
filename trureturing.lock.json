@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ead5500f5f21ef21caed16f552db59e5e72f6cf1",
-  "pinned_at": "2026-12-09T17:47:57Z",
+  "commit": "ef9013c505bb9236cf840615f2b7a5354fc00a76",
+  "pinned_at": "2026-12-09T18:35:59Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18463,6 +18463,58 @@
       "statement_id": "sha256:98eeccffbf77bafbaad881c88bc8d5a06e52274978227c6a6264a078f52dc8df",
       "line": 37,
       "signature": "theorem pooled_response_decomposition (g : ℝ) (A : Frame) : pooledResponse g A = scalarPart A + ((1+g)/2) • traceFreeDiagonal A + ((2+g)/3) • skewPart A + ((1+2*g)/3) • symmetricOffDiagonal A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.common_lift_origin_equality": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.common_lift_origin_equality",
+      "kind": "theorem",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
+      "line": 834,
+      "signature": "theorem common_lift_origin_equality (n : ℕ) (hn : 0 < n) (a : ℕ → ℝ) (mass : ∑ k ∈ Finset.range (n+1), a k = 1) (origin : a 0=1/((n:ℝ)+1)) : (∀ θ, 0 ≤ commonLiftScore n a θ) ↔ ∀ k : ℕ, 1 ≤ k → k ≤ n → a k = 2*((n:ℝ)+1-k)/((n:ℝ)+1)^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.common_lift_origin_floor": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.common_lift_origin_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
+      "line": 802,
+      "signature": "theorem common_lift_origin_floor (n : ℕ) (a : ℕ → ℝ) (mass : ∑ k ∈ Finset.range (n+1), a k = 1) (stable : ∀ θ, 0 ≤ commonLiftScore n a θ) : 1/((n:ℝ)+1) ≤ a 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.eight_exposure_address_counts": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.eight_exposure_address_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
+      "line": 901,
+      "signature": "theorem eight_exposure_address_counts (d : Fin 8) : (Finset.univ.filter fun p : Fin 8 × Fin 8 => p.1.val-p.2.val+(p.2.val-p.1.val)=d.val).card = (![8,14,12,10,8,6,4,2] : Fin 8 → ℕ) d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.eight_exposure_schedule_attains": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.eight_exposure_schedule_attains",
+      "kind": "theorem",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
+      "line": 914,
+      "signature": "theorem eight_exposure_schedule_attains : (∑ k ∈ Finset.range (7+1), eightExposureWeight k) = 1 ∧ (∀ θ, 0 ≤ commonLiftScore 7 eightExposureWeight θ) ∧ eightExposureWeight 0 = 1/8",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -37007,6 +37059,84 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Diagonal.diagonal_linear_entropy_lower": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Diagonal",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PellMixedMemoryGate.Diagonal.diagonal_linear_entropy_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:1f54e47247ac3aab77df59617779e042cd33430125e692b281eba749e5dc8f73",
+      "line": 433,
+      "signature": "theorem diagonal_linear_entropy_lower {I : Type} [Fintype I] [DecidableEq I] (p : I → ℚ) (nonnegative : ∀ i, 0 ≤ p i) (mass : (∑ i, p i) = 1) (even : ∀ q : ℚ, 0 < q → Even (Fintype.card {i : I // p i = q})) : 1/2 ≤ 1 - (∑ i, (p i)^2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Diagonal.diagonal_memory_return_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Diagonal",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PellMixedMemoryGate.Diagonal.diagonal_memory_return_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:1f54e47247ac3aab77df59617779e042cd33430125e692b281eba749e5dc8f73",
+      "line": 417,
+      "signature": "theorem diagonal_memory_return_iff {I K : Type} [Fintype I] [DecidableEq I] [Fintype K] [DecidableEq K] [Nonempty K] (p : I → ℚ) (nonnegative : ∀ i, 0 ≤ p i) (J : Matrix K K ℚ) (skew : Jᵀ = -J) (square : J * J = -1) : (∃ U : Matrix (I × K) (I × K) ℚ, Uᵀ * U = 1 ∧ ∀ ρ : Matrix K K ℚ, ρ.PosSemidef → ρ.trace = 1 → U * (diagonal p ⊗ₖ ρ) * Uᵀ = diagonal p ⊗ₖ ((1/2 : ℚ) • ((1 + J) * ρ * (1 + J)ᵀ))) ↔ ∀ q : ℚ, 0 < q → Even (Fintype.card {i : I // p i = q})",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary.mixed_joint_reuse_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PellMixedMemoryGate.Stationary.mixed_joint_reuse_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5e1576a9ba90bd4deaaf4ca1bad8bc42d4f17329e4d3b4dedff9ceb56d9de7e7",
+      "line": 159,
+      "signature": "theorem mixed_joint_reuse_iff {K : Type} [Fintype K] [DecidableEq K] [Nonempty K] (D : Matrix (Fin 2) (Fin 2) ℚ) (J : Matrix K K ℚ) (skew : Jᵀ = -J) (square : J*J = -1) : let A : Matrix K K ℚ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary.mixed_state_denominator_bound": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PellMixedMemoryGate.Stationary.mixed_state_denominator_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:5e1576a9ba90bd4deaaf4ca1bad8bc42d4f17329e4d3b4dedff9ceb56d9de7e7",
+      "line": 124,
+      "signature": "theorem mixed_state_denominator_bound (a b : ℤ) (hb : b ≠ 0) (positive : (mixedState ((a : ℚ)/b)).PosSemidef) : 1/(2*(b : ℚ)^2) ≤ 1 - ((mixedState ((a : ℚ)/b))^2).trace",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary.mixed_state_pell_entropy": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PellMixedMemoryGate.Stationary.mixed_state_pell_entropy",
+      "kind": "theorem",
+      "statement_id": "sha256:5e1576a9ba90bd4deaaf4ca1bad8bc42d4f17329e4d3b4dedff9ceb56d9de7e7",
+      "line": 105,
+      "signature": "theorem mixed_state_pell_entropy (a b : ℤ) (pell : b^2-2*a^2=1) : (mixedState ((a : ℚ)/b)).PosSemidef ∧ (mixedState ((a : ℚ)/b)).trace = 1 ∧ 1 - ((mixedState ((a : ℚ)/b))^2).trace = 1/(2*(b : ℚ)^2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary.stationary_mixed_state_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PellMixedMemoryGate.Stationary.stationary_mixed_state_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5e1576a9ba90bd4deaaf4ca1bad8bc42d4f17329e4d3b4dedff9ceb56d9de7e7",
+      "line": 81,
+      "signature": "theorem stationary_mixed_state_iff (p q : ℚ) : (hadamard * !![p,q; q,1-p] * hadamard = (2 : ℚ) • !![p,q; q,1-p] ∧ (!![p,q; q,1-p] : Matrix (Fin 2) (Fin 2) ℚ).PosSemidef) ↔ ∃ t : ℚ, (!![p,q; q,1-p] : Matrix (Fin 2) (Fin 2) ℚ) = mixedState t ∧ 2*t^2 ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Measurement/Dephasing/PellPureMemoryGate.actual_schedule_miss": {
       "module": "D5/S3/Quantum/Measurement/Dephasing/PellPureMemoryGate",
       "name": "D5.S3.Quantum.Measurement.Dephasing.PellPureMemoryGate.actual_schedule_miss",
@@ -39087,7 +39217,7 @@
       "module": "D5/S3/QuantumBounds/SpectralTracePrefix",
       "name": "D5.S3.QuantumBounds.SpectralTracePrefix.matrix_deficit",
       "kind": "theorem",
-      "statement_id": "sha256:a88c8f7efa2e0ac5b7ff7a7cc61bf79f1662e57927a51d5af9966d4aa4ce6d57",
+      "statement_id": "sha256:9c57501923e308e3b4fde26abedd475bf1c12e3e46c5a082466f41ed84e53f01",
       "line": 58,
       "signature": "theorem matrix_deficit {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsHermitian) (r : ι) (hr : hA.eigenvalues r = 1) : let M",
       "axioms": [
@@ -39100,7 +39230,7 @@
       "module": "D5/S3/QuantumBounds/SpectralTracePrefix",
       "name": "D5.S3.QuantumBounds.SpectralTracePrefix.matrix_prefix",
       "kind": "theorem",
-      "statement_id": "sha256:a88c8f7efa2e0ac5b7ff7a7cc61bf79f1662e57927a51d5af9966d4aa4ce6d57",
+      "statement_id": "sha256:9c57501923e308e3b4fde26abedd475bf1c12e3e46c5a082466f41ed84e53f01",
       "line": 108,
       "signature": "theorem matrix_prefix {ι : Type*} [Fintype ι] [DecidableEq ι] {k : ℕ} (A : Fin (k + 1) → Matrix ι ι ℝ) (hA : ∀ i, (A i).IsHermitian) (r : Fin (k + 1) → ι) (hr : ∀ i, (hA i).eigenvalues (r i) = 1) (hspec : ∀ i j, (hA i).eigenvalues j ∈ Set.Icc (0 : ℝ) 1) (s₀ : ℝ) (hs₀ : 0 < s₀) (loss : Fin (k + 1) → ℝ) (hfirst : loss 0 * (A 0).trace = s₀) (hstep : ∀ i : Fin k, loss i.succ * (A i.succ).trace = (A i.castSucc ^ 2).trace) : let M",
       "axioms": [
