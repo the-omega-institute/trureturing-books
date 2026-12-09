@@ -78,6 +78,37 @@ $$
 
 特别地，在 $\delta<0$ 且 $0<r=o(|\delta|)$ 的路径上，$d=r$，故归一化成本差为 $(KC+o(1))|\delta|r$。此时 $r^2=o(|\delta|r)$。
 
+## 精确内读数
+
+::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="精确内读数下的外深度转折" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
+设 $\beta=0$、$\alpha>0$ 且 $\gamma>0$。对于每个 $0<t\le1$，原加权代价在 $0<x<y\le1$ 上有唯一最优点。其实际外深度为 $ty=\min(t,v_*)$，其中 $1/2\le v_*\le1$，且 $v_*=1$ 当且仅当 $\alpha\le\gamma$。
+:::
+
+::: proof
+沿用上面的变换坐标，归一化代价分别以 $3\alpha/(4a)$ 和 $3\gamma/[4(b-a)]$ 为下界。锚点项使次水平集远离零内深度，外读数项使它远离节点碰撞。经过任意合法点的次水平集都包含于合法三角形内的一个紧集，因而最小值能够取到。外读数项的分母含 $b$ 和 $b-a$，两者共同确定 $(a,b)$。它们的负对数之和沿任意非退化线段严格凸。由同样的嵌套三角形论证得到精确的外深度上限。尺度 $1/2$ 的径向比较使最优点取到该尺度的外端点，因而 $v_*\ge1/2$。尺度一的端点比较在 $\gamma\ge\alpha$ 时利用锚点项严格下降，在 $\gamma<\alpha$ 时利用向内移动带来的改进。
+:::
+
+::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="仅锚点有公差时下确界不取到" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum"}
+若 $\alpha>0$ 且 $\beta=\gamma=0$，则对每个 $0<t\le1$，合法三角形上的代价下确界有限，但没有合法设计取到它。
+:::
+
+固定深度和 $a+b$，让两个深度各自向对方移动原间距的四分之一。两者的乘积增大，外深度降低，而且两个深度仍然不同。当深度和固定时，归一化锚点代价随深度乘积严格下降，因而每个合法设计都能这样改进。上面的局部解析结论和渐近结论各自带有正内公差的条件。
+
+### 仅外读数有公差
+
+::: {.theorem #thm-app-m-nyman-weighted-outer-only-infimum title="仅外读数有公差时的精确下确界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterOnlyInfimum.weighted_outer_only_infimum"}
+固定 $0<t\le1$ 和 $\gamma>0$，令 $\alpha=\beta=0$。在 $0<x<y\le1$ 上，原加权代价 $C_t(x,y)$ 的下确界为 $L=4\gamma(1+\sqrt{1-t})$，每个合法点的代价都严格大于 $L$。对任意合法设计序列，代价趋于 $L$ 当且仅当采样比例趋于 $(0,1)$。
+:::
+
+原代价的标量公式给出
+
+$$
+C_t(x,y)=\frac{4\gamma(1+\sqrt{1-ty})}{y^3}
+\left(1+\left(1-\frac{ty}{4}\right)\frac{x}{y-x}\right).
+$$
+
+第一个因子至少为 $L/y^3$，且 $y^{-3}\ge1+3(1-y)$。由于 $ty\le1$ 和 $y-x\le1$，括号内的增量至少为 $3x/4$。合并得到 $C_t-L\ge L[3(1-y)+3x/4]$，因此代价超额同时控制两个坐标。即使在 $t=1$，上式也能连续延拓到 $(0,1)$。例如，取 $y_n=1$、$x_n=1/[2(n+1)]$，所得合法设计的代价趋于下确界。序列中的尺度保持固定。若外读数公差也为零，三个公差全部为零，每个合法设计的代价都为零。
+
 ## 移动上限与临界切线
 
 当 $r$ 沿 $C\delta$ 的切线移动时，真实外根的二阶偏移决定它与上限的位置关系。
