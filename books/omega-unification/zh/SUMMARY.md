@@ -249,6 +249,7 @@
   - [I.2 Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md)
     - [I.2.1 所选级别的中心特征与 Hecke 投影](appendix-b-hecke-central-characters.md)
     - [I.2.2 比较族零点首次离带与条件性混合 Hecke 高度界](appendix-b-hecke-hybrid-and-exit.md)
+    - [I.2.3 循环类域与有限阶 Hecke 的零点边界](appendix-i-cyclic-hecke-cutouts.md)
   - [I.3 CM 素数误差、显式公式与 Weil 正性](appendix-b-cm-arithmetic-tests.md)
   - [I.4 CM Weil 局部化与短窗障碍](appendix-b-cm-localization.md)
     - [I.4.1 五、七与九扇区的完整混合型下界](appendix-b-cm-five-sector.md)
