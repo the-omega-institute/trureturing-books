@@ -107,6 +107,7 @@
     - [D.8.3 有限零点样本中的门深度与首返拍](appendix-d-finite-gate-depth-and-return.md)
   - [原生门词中的带标记素数频率](appendix-d-marked-native-words.md)
   - [D.9 谱截断与三时刻路径记忆](appendix-a-window-cutoffs-and-path-memory.md)
+  - [非等步长旋转的谱截断](appendix-d-nonuniform-rotation-cutoff.md)
   - [临界谱带宽上的素数幂权重](appendix-a-prime-weights-at-critical-bandwidth.md)
   - [D.10 有限凯莱标签的最小互信息](appendix-a-cayley-label-information.md)
 - [附录 E CKM 质量重线趋于正交时的过渡区](appendix-e.md)
