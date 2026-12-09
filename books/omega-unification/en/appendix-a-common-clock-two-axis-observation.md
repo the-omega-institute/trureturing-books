@@ -654,3 +654,38 @@ Partition the unit tangent sphere into eight equal height bands and eight equal 
 Writing $F(s)=\sum_j\sigma_j(s)\log p_j/\sqrt{p_j}$, the prepared law has density $64P_T(s)=1-(2a_T/\pi)F(s)+O(e_T)$ on cell $s$, under the retained-zero RH input. For an integrable score $h$ with conditional cell means $h_s$, its prepared expectation differs from the sphere-area mean by $-(2a_T/(64\pi))\sum_s F(s)h_s+O(e_T\|h\|_1)$. The leading term vanishes for an antipodally even score. An odd score has sphere-area mean zero, and its expectation doubles when the reflected prepared law is subtracted. A bound on the paired $L^p$ discrepancy under the prepared law gives the sphere-area bound after multiplying by $(1-(2a_T/\pi)\|F\|_\infty-Ce_T)^{-1/p}$. For an even power score the factor improves to $(1-Ce_T)^{-1/p}$. Finite representatives within chord distance $h$ of their cells add at most $2Lh$ to the paired $L^p$ discrepancy.
 
 With exact paired reads at independent prepared directions, distinguishing both $L^p$ discrepancies at most $\varepsilon$ from at least one at least $2\varepsilon$ needs $\Theta_p((L/\varepsilon)^{2p/(p+2)}\log(1/\delta))$ directions for error probability $\delta<1/4$, uniformly for large $T$. To attain the bound, clip each absolute difference at $M=C L^{2/(p+2)}\varepsilon^{p/(p+2)}$. A difference above $M$ forces values at least $M/2$ on a chord cap of radius $M/(4L)$ because it is $2L$-Lipschitz. For large fixed $C$ the clipped mean power in that case is at least $(2\varepsilon)^p$. If there is no clipping, the mean power is the original one. After normalization by $M^p$, the bounded-variable Chernoff bound gives the claimed sample count. For the lower bound compare the zero function to a Lipschitz tent on a cap of radius proportional to $(\varepsilon/L)^{p/(p+2)}$ and away from one fixed axis. Its paired discrepancy meets the large alternative. The two transcripts agree whenever the prepared samples avoid the cap and its two rotated pullbacks, whose total mass has order at most the squared cap radius. This gives the matching sample count and logarithmic confidence factor.
+
+### Sharp fixed-normal projection error and the cubic cell obstruction {#ou-native-tangent-cubic}
+
+Fix a unit normal $n$. Let $x(0)=n$ and $x'=\omega e\times x$, where $e$ is a measurable horizontal unit axis perpendicular to $n$ and $\omega$ is integrable. Put $P=I-nn^{\mathsf T}$ and $y=\int\omega e\times n$. If $T=\int|\omega|\le\pi$ is the absolute physical $SO(3)$ angle, then
+$$
+\|Px(T)-y(T)\|\le T-\sin T\le T^3/6.
+$$
+Here the argument $T$ denotes the endpoint in accumulated absolute angle. The first bound is sharp for every $T$. For $N$ steps of equal absolute physical angle $\theta$, the sharp envelope has leading term $N^3\theta^3/6$ as $N\theta\to0$.
+
+Rotation preserves the norm of $x$. In arc-angle parameter $s$, write $z=x\cdot n$ and let $w$ be the unit horizontal direction of $\omega e\times n$. Then $(Px)'=zw$, $y'=w$, and $z\ge\cos s$ because the spherical distance from $n$ is at most $s$. Integrating $y'- (Px)'$ gives the bound. With constant $w=a$, the exact path is $x(s)=\cos s\,n+\sin s\,a$, and equality holds. The corresponding signed unit-quaternion lifts preserve the squared norm at each step, while the fixed-normal additive vector $n+y$ has squared norm $1+\|y\|^2$.
+
+The bound has a quantitative equality statement. For $0<T\le\pi$, put $\epsilon=T-\sin T-\|y(T)-Px(T)\|$. Choose $a$ along $y(T)-Px(T)$ when this vector is nonzero, and choose any unit horizontal $a$ otherwise. Then
+$$
+\begin{aligned}
+\epsilon&=\int_0^T(z-\cos s)\,ds+\int_0^T(1-z)(1-a\cdot w)\,ds,\\
+\int_0^T(1-\cos s)\|w-a\|^2\,ds&\le4\epsilon.
+\end{aligned}
+$$
+Both terms in the first line are nonnegative. To obtain the second line, use $1-\cos s=(1-z)+(z-\cos s)$ and $0\le1-a\cdot w\le2$. Thus equality forces $w=a$ almost everywhere. For $\epsilon>0$, split at $s_0=\epsilon^{1/3}\le T$ and use $1-\cos s\ge2s^2/\pi^2$. Cauchy–Schwarz on the second part gives
+$$
+\int_0^T\|w-a\|\,ds\le (2+\sqrt2\pi)\epsilon^{1/3}.
+$$
+The same bound controls the maximum chord distance of $x(s)$ from $\cos s\,n+\sin s\,a$. Indeed $x'=(n\times w)\times x$, so the variation-of-constants formula for the difference of the two rotation equations bounds the distance by the integral of the difference of the axes.
+
+For the two equal physical rotations $A=R_y(\theta)$ and $B=R_x(\theta)$ at $n=(0,0,1)$, one has
+$$
+\|ABn-BAn\|=\sqrt2\sin\theta(1-\cos\theta).
+$$
+For a chart $F$ with $\|F(u)-F(v)\|\ge m\|u-v\|$ and constant translation vectors $a_0,b_0$, put $d_A(x)=F(Ax)-F(x)-a_0$ and $d_B(x)=F(Bx)-F(x)-b_0$. Their four-term difference is
+$$
+F(ABx)-F(BAx)=d_A(Bx)+d_B(x)-d_B(Ax)-d_A(x).
+$$
+Consequently the maximum of the four defects on the cell based at $n$ is at least $m\sqrt2\sin\theta(1-\cos\theta)/4$. The orthographic chart attains the cubic order. For inputs at chord distance at most $2\theta$ from $n$, subtract the translations $(\sin\theta,0)$ and $(0,-\sin\theta)$. Each remaining coordinate defect has absolute value at most $3\theta^3$ by $1-z=\|x-n\|^2/2$ and $1-\cos\theta\le\theta^2/2$.
+
+For $0<\theta\le1/4$ let $C$ be the chord cap of radius $\theta/16$ and let $U=C\cup A(C)\cup B(C)$. With normalized spherical area $\mu$, the sharp order of the unconditioned $L^p(U,\mu)$ defects is $\theta^{3+2/p}$ for $1\le p\le\infty$. In fact $\|AB-BA\|\le2\theta^2$ and $\|(AB-BA)n\|\ge\theta^3/2$, so their chord gap on $C$ is at least $\theta^3/4$. Taking $L^p$ norms in the four-term identity and using area invariance bounds the maximum defect below by $m\theta^3\mu(C)^{1/p}/16$, with $\mu(C)=\theta^2/1024$. The orthographic bound on $U$ gives the matching power, since $\mu(U)\le3\mu(C)$. On the larger cap of angular radius $3\theta$ its lower distance constant is at least $\cos(3/4)>1/2$ by the graph formula for the sphere. Normalizing the area on $U$ gives order $\theta^3$.
