@@ -55,7 +55,9 @@ $$
 :::
 
 ::: {.proof #pf-klein64-six-mass-purity}
-把密度矩阵写成 $[S,T]$ 的列的 Gram 矩阵，每侧四列。归一化前，三块质量是 $\|SS^*\|_F^2,\|TT^*\|_F^2,2\operatorname{tr}(SS^*TT^*)$。Hilbert–Schmidt 柯西不等式给出上界。反过来，每侧只取一个角标，令二阶矩阵的对角元为 $\sqrt x,\sqrt y$，非对角元为 $\sqrt{z/2}$。给定不等式保证它半正定，除以迹后得到所需密度矩阵。
+六个归一化质量之和为一，两侧同时施加同一个角标置换时，各项质量保持不变。 [Lean 归一化证明](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.address_masses_normalize) · [Lean 标架不变性证明](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.address_masses_frame_invariant)
+
+把密度矩阵写成 $[S,T]$ 的列的 Gram 矩阵，每侧四列。归一化前，三块质量是 $\|SS^*\|_F^2,\|TT^*\|_F^2,2\operatorname{tr}(SS^*TT^*)$。Hilbert–Schmidt 柯西不等式给出上界。反过来，每侧只取一个角标，令二阶矩阵的对角元为 $\sqrt x,\sqrt y$，非对角元为 $\sqrt{z/2}$。给定不等式保证它半正定，除以迹后得到所需密度矩阵。 [粗投影可达域的 Lean 验证](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CoarseMassRegion.coarse_region_iff)
 
 纯态恰要求 $z=2\sqrt{xy}$ 并存在四维概率向量 $p,q$，使 $\alpha=\sum p_i^2$、$\beta=\sum q_i^2$、$\gamma=\sum p_iq_i$。这是两侧的条件布居；反向取实振幅 $x^{1/4}\sqrt{p_i},y^{1/4}\sqrt{q_i}$ 即可。减去均匀布居再用柯西不等式，得 $(\gamma-1/4)^2\le(\alpha-1/4)(\beta-1/4)$。两组布居沿均匀点到同一顶点的射线可达到 $\gamma$ 的上端。$\alpha=1$ 时 $p$ 集中在一角，$q$ 在对应角的分量就是 $\gamma$。另三个分量总和为 $1-\gamma$，其平方和在均分与集中之间连续取遍，给出所述充要区间。若只有一侧有质量，纯态在该侧的同角份额可取 $[1/4,1]$。
 

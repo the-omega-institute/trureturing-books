@@ -18079,6 +18079,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CoarseMassRegion.coarse_region_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CoarseMassRegion",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.CoarseMassRegion.coarse_region_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:a5f65b0fd0b0deaaecec4a08863d4d693b5e397ee3851f6cec10664168589ec6",
+      "line": 263,
+      "signature": "theorem coarse_region_iff (x y z : ℝ) : (∃ ρ : StateMatrix, ρ.PosSemidef ∧ ρ.trace = 1 ∧ coarseMass ρ = ![x,y,z]) ↔ 0 ≤ x ∧ 0 ≤ y ∧ 0 ≤ z ∧ x+y+z=1 ∧ z^2 ≤ 4*x*y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/DevelopingTransport.branched_cover_full_holonomy": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/DevelopingTransport",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.DevelopingTransport.branched_cover_full_holonomy",
@@ -18112,6 +18125,32 @@
       "statement_id": "sha256:c2f6b4aac1cc6e65b6215bf1875bbdffa4ce85348f66c4b310cc86df853eb675",
       "line": 98,
       "signature": "theorem original_meridians_commutant : fixedAlgebra addressMeridian = fixedAlgebra normalMove",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.address_masses_frame_invariant": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.address_masses_frame_invariant",
+      "kind": "theorem",
+      "statement_id": "sha256:c37948ad4b43f3cf8cdcddabe58c6e0a7426c4e3c441a8c52489124aa0da8e5b",
+      "line": 69,
+      "signature": "theorem address_masses_frame_invariant (ρ : StateMatrix) (p : Equiv.Perm Corner) (k : Slot) : addressMass (ρ.submatrix (transport p) (transport p)) k = addressMass ρ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.address_masses_normalize": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.address_masses_normalize",
+      "kind": "theorem",
+      "statement_id": "sha256:c37948ad4b43f3cf8cdcddabe58c6e0a7426c4e3c441a8c52489124aa0da8e5b",
+      "line": 63,
+      "signature": "theorem address_masses_normalize (ρ : StateMatrix) (nonzero : denominator ρ ≠ 0) : (∑ k, addressMass ρ k) = 1",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -18489,6 +18528,58 @@
       "statement_id": "sha256:98eeccffbf77bafbaad881c88bc8d5a06e52274978227c6a6264a078f52dc8df",
       "line": 37,
       "signature": "theorem pooled_response_decomposition (g : ℝ) (A : Frame) : pooledResponse g A = scalarPart A + ((1+g)/2) • traceFreeDiagonal A + ((2+g)/3) • skewPart A + ((1+2*g)/3) • symmetricOffDiagonal A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.common_lift_origin_equality": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.common_lift_origin_equality",
+      "kind": "theorem",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
+      "line": 834,
+      "signature": "theorem common_lift_origin_equality (n : ℕ) (hn : 0 < n) (a : ℕ → ℝ) (mass : ∑ k ∈ Finset.range (n+1), a k = 1) (origin : a 0=1/((n:ℝ)+1)) : (∀ θ, 0 ≤ commonLiftScore n a θ) ↔ ∀ k : ℕ, 1 ≤ k → k ≤ n → a k = 2*((n:ℝ)+1-k)/((n:ℝ)+1)^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.common_lift_origin_floor": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.common_lift_origin_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
+      "line": 802,
+      "signature": "theorem common_lift_origin_floor (n : ℕ) (a : ℕ → ℝ) (mass : ∑ k ∈ Finset.range (n+1), a k = 1) (stable : ∀ θ, 0 ≤ commonLiftScore n a θ) : 1/((n:ℝ)+1) ≤ a 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.eight_exposure_address_counts": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.eight_exposure_address_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
+      "line": 901,
+      "signature": "theorem eight_exposure_address_counts (d : Fin 8) : (Finset.univ.filter fun p : Fin 8 × Fin 8 => p.1.val-p.2.val+(p.2.val-p.1.val)=d.val).card = (![8,14,12,10,8,6,4,2] : Fin 8 → ℕ) d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.eight_exposure_schedule_attains": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.eight_exposure_schedule_attains",
+      "kind": "theorem",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
+      "line": 914,
+      "signature": "theorem eight_exposure_schedule_attains : (∑ k ∈ Finset.range (7+1), eightExposureWeight k) = 1 ∧ (∀ θ, 0 ≤ commonLiftScore 7 eightExposureWeight θ) ∧ eightExposureWeight 0 = 1/8",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -24402,6 +24493,45 @@
       "statement_id": "sha256:bae45999eeb41503842ce1f5dfa6b8f786114a5ec8d1011a8ae958b8e795cc48",
       "line": 108,
       "signature": "theorem realify_density {p : I → I → ℝ} (h : DensityAttainable (H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/ExactChildDimension.exact_child_dimension": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/ExactChildDimension",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.exact_child_dimension",
+      "kind": "theorem",
+      "statement_id": "sha256:bb57e9dd0c9c8a55fe91c2a2d8e4937cb9cf962f37a362dbc8ed39f2125d4951",
+      "line": 21,
+      "signature": "theorem exact_child_dimension (k h : ℕ) : DensityAttainable (H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/RationalDistance.indexed_variation": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/RationalDistance",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.indexed_variation",
+      "kind": "theorem",
+      "statement_id": "sha256:19362810a6d5961139b3b2de55d54e029ff9caa63ebfed427aaef97eb55b27fe",
+      "line": 129,
+      "signature": "theorem indexed_variation (k : ℕ) : totalVariation (fun a b => (rationalTable k a b : ℝ)) (parameterTable 0) = displacement k + displacement k ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralLimit.tetrahedral_limit": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralLimit",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.tetrahedral_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:858c15654bf9cb0a5de53542c6add0800273a4aa709dd8bb11e08b7d6d726a80",
+      "line": 151,
+      "signature": "theorem tetrahedral_limit : DensityAttainable (H",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -37027,6 +37157,84 @@
       "statement_id": "sha256:2ece0ce398ab6fcf56d8b322e4beccf82700571b074f708651c679ea8eba26a2",
       "line": 265,
       "signature": "theorem visibility_iff (d : ℕ) (s t : ℝ) : Realizable d s t ↔ Allowed d s t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Diagonal.diagonal_linear_entropy_lower": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Diagonal",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PellMixedMemoryGate.Diagonal.diagonal_linear_entropy_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:1f54e47247ac3aab77df59617779e042cd33430125e692b281eba749e5dc8f73",
+      "line": 433,
+      "signature": "theorem diagonal_linear_entropy_lower {I : Type} [Fintype I] [DecidableEq I] (p : I → ℚ) (nonnegative : ∀ i, 0 ≤ p i) (mass : (∑ i, p i) = 1) (even : ∀ q : ℚ, 0 < q → Even (Fintype.card {i : I // p i = q})) : 1/2 ≤ 1 - (∑ i, (p i)^2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Diagonal.diagonal_memory_return_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Diagonal",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PellMixedMemoryGate.Diagonal.diagonal_memory_return_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:1f54e47247ac3aab77df59617779e042cd33430125e692b281eba749e5dc8f73",
+      "line": 417,
+      "signature": "theorem diagonal_memory_return_iff {I K : Type} [Fintype I] [DecidableEq I] [Fintype K] [DecidableEq K] [Nonempty K] (p : I → ℚ) (nonnegative : ∀ i, 0 ≤ p i) (J : Matrix K K ℚ) (skew : Jᵀ = -J) (square : J * J = -1) : (∃ U : Matrix (I × K) (I × K) ℚ, Uᵀ * U = 1 ∧ ∀ ρ : Matrix K K ℚ, ρ.PosSemidef → ρ.trace = 1 → U * (diagonal p ⊗ₖ ρ) * Uᵀ = diagonal p ⊗ₖ ((1/2 : ℚ) • ((1 + J) * ρ * (1 + J)ᵀ))) ↔ ∀ q : ℚ, 0 < q → Even (Fintype.card {i : I // p i = q})",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary.mixed_joint_reuse_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PellMixedMemoryGate.Stationary.mixed_joint_reuse_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5e1576a9ba90bd4deaaf4ca1bad8bc42d4f17329e4d3b4dedff9ceb56d9de7e7",
+      "line": 159,
+      "signature": "theorem mixed_joint_reuse_iff {K : Type} [Fintype K] [DecidableEq K] [Nonempty K] (D : Matrix (Fin 2) (Fin 2) ℚ) (J : Matrix K K ℚ) (skew : Jᵀ = -J) (square : J*J = -1) : let A : Matrix K K ℚ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary.mixed_state_denominator_bound": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PellMixedMemoryGate.Stationary.mixed_state_denominator_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:5e1576a9ba90bd4deaaf4ca1bad8bc42d4f17329e4d3b4dedff9ceb56d9de7e7",
+      "line": 124,
+      "signature": "theorem mixed_state_denominator_bound (a b : ℤ) (hb : b ≠ 0) (positive : (mixedState ((a : ℚ)/b)).PosSemidef) : 1/(2*(b : ℚ)^2) ≤ 1 - ((mixedState ((a : ℚ)/b))^2).trace",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary.mixed_state_pell_entropy": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PellMixedMemoryGate.Stationary.mixed_state_pell_entropy",
+      "kind": "theorem",
+      "statement_id": "sha256:5e1576a9ba90bd4deaaf4ca1bad8bc42d4f17329e4d3b4dedff9ceb56d9de7e7",
+      "line": 105,
+      "signature": "theorem mixed_state_pell_entropy (a b : ℤ) (pell : b^2-2*a^2=1) : (mixedState ((a : ℚ)/b)).PosSemidef ∧ (mixedState ((a : ℚ)/b)).trace = 1 ∧ 1 - ((mixedState ((a : ℚ)/b))^2).trace = 1/(2*(b : ℚ)^2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary.stationary_mixed_state_iff": {
+      "module": "D5/S3/Quantum/Measurement/Dephasing/PellMixedMemoryGate/Stationary",
+      "name": "D5.S3.Quantum.Measurement.Dephasing.PellMixedMemoryGate.Stationary.stationary_mixed_state_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5e1576a9ba90bd4deaaf4ca1bad8bc42d4f17329e4d3b4dedff9ceb56d9de7e7",
+      "line": 81,
+      "signature": "theorem stationary_mixed_state_iff (p q : ℚ) : (hadamard * !![p,q; q,1-p] * hadamard = (2 : ℚ) • !![p,q; q,1-p] ∧ (!![p,q; q,1-p] : Matrix (Fin 2) (Fin 2) ℚ).PosSemidef) ↔ ∃ t : ℚ, (!![p,q; q,1-p] : Matrix (Fin 2) (Fin 2) ℚ) = mixedState t ∧ 2*t^2 ≤ 1",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
