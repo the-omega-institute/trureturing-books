@@ -705,39 +705,32 @@ $$
 $$
 取 $e=\min\{1/8,(N^{-1/2}+D_T/\sqrt B+\Delta_{T,J}+\sqrt\epsilon)^{1/2}\}$。若无约束的最优值超过 $1/8$，使用目标模型类的统一 $W_1$ 直径界即可。该直径界由在同一高度耦合与单位条件均值得到。以理想抽样速率为目标时，只要有限高度误差与副本项达到同等精度，带宽项允许 $\epsilon$ 取 $N^{-1}$ 量级。
 
-### Pauli 块读数的二阶误差 {#ou-zeta-joint-gap-pauli-bias}
+### 在取样尺度上平均 Pauli 块读数的偏差 {#ou-zeta-joint-gap-pauli-bias}
 
-在独立 Pauli 块实验中，先将样本均值夹到 $[-3/4,3/4]$，再应用反正弦。当 $\sup J\le1/2$ 时，真均值与夹取区间的两个端点都有固定正距离。仍使用最近反射参考的查询，并取有限高度输出因子 $w_T(x)=2\sqrt{x}\rho_T(\sqrt x)$。[有限高度归一化](appendix-g-arc-body-reflection-quotient.md#ou-zeta-finite-height-gap-transfer)
+沿用独立 Pauli 块实验，将每块的样本均值夹取到 $[-3/4,3/4]$ 后取反正弦，再查询最近的反射角。记 $D=D_T$，输出为角距离乘 $w(x)D$，其中 $w(x)=2\sqrt{x}\rho_T(\sqrt{x})$。若 $\eta_{\rm model}$ 是精确角度读数律与目标平衡观测律在 $d_*$ 下的 Wasserstein 距离，则平滑参数 $0<e\le1/8$ 的拟合满足
+$$
+ \mathbb E W_1(\mu,\widehat\mu)
+ \le C\left(e+\frac{N^{-1/2}+\eta_{\rm model}}{e}
+              +\frac{D}{Be}+\frac{1/e+\log T}{\sqrt{\epsilon B}}\right).
+$$
+常数对充分窄的 $J=[\epsilon,2\epsilon]$ 一致，要求 $T\sqrt\epsilon$ 与 $De\sqrt\epsilon$ 充分大。在有限高度方案 $\epsilon\asymp N^{-1}$、$N\lesssim T^{1/4}/\sqrt{\log T}$ 下，取 $e\asymp N^{-1/4}$ 和 $B\gtrsim D_T N^{1/2}$，上述条件成立，恢复误差为 $O(N^{-1/4})$。事实上，最后一项除以 $e$ 后至多为 $C(N^{1/4}+\log T)N^{1/2}/\sqrt D$，在该范围内有界。 [有限高度归一化与模型偏差](appendix-g-arc-body-reflection-quotient.md#ou-zeta-finite-height-gap-transfer)
 
-对抽样估计中的平滑参数 $0<e\le1/8$，每块用 $B$ 个 Pauli 副本造成的期望测试值偏差至多为 $C D_T^2/(B e^2)$，对固定窄带范围内的 $J=[\epsilon,2\epsilon]$ 一致，条件是 $T\sqrt\epsilon$ 充分大。设 $\eta_{\rm model}$ 为精确角度读数律到目标平衡观测律的 $W_{1,d_*}$ 距离，则期望恢复误差满足
-$$
- C\left(e+\frac{N^{-1/2}+\eta_{\rm model}}{e}
-           +\frac{D_T^2}{B e^2}\right).
-$$
-当模型偏差为 $O(N^{-1/2})$ 时，取与 $N^{-1/4}$ 同阶的 $e$，只需让 $B$ 达到 $D_T^2N^{3/4}$ 的量级即可维持同一恢复速率。
+**独立于尺度的正态比较。** 给定 $(x,g)$，其中 $g=\gamma/T$ 是实际零点出现项，记真角为 $\theta_g(x)$、Pauli 均值为 $m=\sin\theta_g(x)$、样本均值为 $\bar X$。夹取后的反正弦在 $m$ 的固定邻域内有一致有界的二阶导数，在邻域外也可用 $C|\bar X-m|^2$ 界定一阶展开的余项，因为 $|\bar X-m|$ 有固定正下界。角度误差与 $(\bar X-m)/\sqrt{1-m^2}$ 的期望绝对差因而为 $O(B^{-1})$。标准化后的单次测量均值零、方差一、四阶矩一致有界。由 Wasserstein 正态近似，标准化均值与 $t\sim\mathcal N(0,1/B)$ 的 $W_1$ 距离为 $O(B^{-1})$。反正弦的导数恰好消去方差中的 $1-m^2$ 因子，故比较用的移位律独立于 $(x,g)$。 [Ross，《Fundamentals of Stein’s Method》，定理 3.2](https://arxiv.org/abs/1109.1880)
 
-**最近参考距离的折点。** 对每个精确尺度 $x$，最近反射参考的角距离关于查询角连续且分段仿射，斜率的绝对值为一。折点是反射参考角和相邻不同参考角的中点。令 $A$ 为真查询角至最近折点的距离乘 $D_T$。在随机尺度和实际零点重数的抽样下，一致有
-$$
- \Pr(A\le u)\le C_{a,b,I}u \qquad(u\ge0).
-$$
-当真查询角距参考角 $-\theta_h(x)$ 不超过 $u/D_T$ 时，有 $|\theta_g(x)+\theta_h(x)|\le u/D_T$。对中点，相应函数为 $\theta_g(x)+(\theta_h(x)+\theta_{h'}(x))/2$。这些函数都是严格递增的，导数在固定的纵坐标和尺度范围内有正下界。故符合条件的尺度集长度为 $O(u/D_T)$，即使相关标号只在其中一部分尺度上合格，这个界也成立。
+**尺度导数。** 记 $d_x$ 为到带内反射角集合的距离，$y_t=wD\,d_x(\theta_g+t)$，$F=\partial_y q$ 为保留的估计函数。平滑核的导数界给出 $\|F\|_\infty\le C$、$\|F_x\|_\infty+\|F_y\|_\infty\le C/e$。因只保留 $R_j\le1/(8e)$ 的分段，有 $F(x,y)=0$ 对 $y>C_0/e$ 成立。记 $H(t)=\mathbb E_{x,g}F(x,y_t)$。它对 $t$ 的 Lipschitz 常数至多为 $CD/e$，故以正态移位替换真实角度误差，每个测试的期望至多改变 $CD/(Be)$。
 
-只数在某个尺度上同时带内的标号对或三元组。任意两个带内纵坐标相距 $O(\sqrt\epsilon)$。当 $T\sqrt\epsilon$ 大于固定常数时，Riemann–von Mangoldt 计数将这类窗口内的重数计数控制在 $O(D_T\sqrt\epsilon)$。单个参考标号以及可能相邻的不同参考角对各有 $O(D_T)$ 种。对每个带的连通分支，带内相邻的两个不同纵坐标也是全体不同纵坐标中的相邻项。跨两个分支的参考对，由低分支的最后一个纵坐标和高分支的第一个组成。两端索引随 $x$ 单调移动，因为带端点是 $\sqrt{x}$ 的固定增函数倍数，故这类参考对只有 $O(D_T)$ 种。尺度为连续变量，恰好落在端点交叉处的取法不改概率。重数影响实际抽取权重，折点由不同参考角确定。将 $O(D_T^2\sqrt\epsilon)$ 种组合乘以尺度原像长度，再乘实际单个重数的权重 $O((D_T\sqrt\epsilon)^{-1})$，即得折点概率界。
-
-**平滑测试函数的偏差。** 令 $\Delta$ 为估计角减真角。给定精确 $(x,g)$，有 $\mathbb E\Delta=O(B^{-1})$ 和 $\mathbb E\Delta^2=O(B^{-1})$。夹取后的反正弦在真均值的固定邻域内光滑，一阶、二阶导数都有界。未夹取的样本均值中心化后期望为零、方差至多为 $B^{-1}$。离开该邻域的概率指数衰减，故 Taylor 余项与夹取偏差都满足所述矩界。该映射在全域 Lipschitz，故给定 $(x,g)$ 后，$D_T|\Delta|$ 在 $z$ 处的尾概率至多为 $2\exp(-cz^2/\lambda^2)$，其中 $\lambda=D_T/\sqrt B$。
-
-令 $d_x$ 为尺度 $x$ 下的最近角距离函数。若真查询角不在折点处，取其斜率 $\sigma\in\{-1,1\}$。则
+固定一个充分小的常数 $t_0>0$。在 $|t|\le t_0$ 时，将每个 $g$ 的尺度区间按带内集合的变化点和最近距离的折点切分。在一段上 $y_t=\sigma DwR$，其中 $R=\theta_g+\theta_h+t$，$h$ 是最近参考项，$\sigma=\pm1$ 固定。由 $\theta_g'(x)=g/(\sqrt{x}(x+g^2))$ 知 $R'\ge c>0$、$|R''|\le C$，且带内角度给出 $|R|\le C\sqrt\epsilon+t_0$。减小带宽上界和 $t_0$ 后，$wR'+w'R$ 有一致正下界。定义 $J_R=w/(wR'+w'R)$，则 $|J_R|+|J_R'|\le C$，且
 $$
- d_x(\theta+\Delta)-d_x(\theta)=\sigma\Delta+R,
- \qquad |R|\le2|\Delta|\mathbf1_{\{D_T|\Delta|\ge A\}}.
+ \partial_t F(x,y_t)=J_R\left(\frac{d}{dx}F(x,y_t)-F_x(x,y_t)\right).
 $$
-折点概率界给出真查询角落在折点处的概率为零。令 $U=D_T|\Delta|$。用条件尾概率积分，得到
-$$
- \mathbb E[U\mathbf1_{\{U\ge A\}}\mid x,g]
- \le 2 A e^{-cA^2/\lambda^2}+2\int_A^\infty e^{-cz^2/\lambda^2}\,dz.
-$$
-第一项由 $C\lambda e^{-c'A^2/\lambda^2}$ 控制，其期望由折点概率界知为 $O(\lambda^2)$。第二项交换期望和积分，再用 $\Pr(A\le z)\le Cz$。因此 $D_T\mathbb E|R|=O(\lambda^2)$。
+角距离的 Lipschitz 界允许对 $H$ 在几乎处处的 $t$ 下在积分内求导。将上式按尺度以 $p_gJ_R$ 分段积分，其中 $p_g$ 是实际出现项的条件权重。在带内集合固定的段上 $|p_g'|\le Cp_g$，因为它们由 $(x+g^2)^{-1}$ 归一化得到。由 $\sum_g p_g=1$，分部积分后的积分项至多为 $C/e$，$[a,b]$ 的外端点贡献至多为 $C$。
 
-保留测试 $F(x,y)=\partial_s q(x,y)$ 的核导数界和有界重叠给出 $\|F_y\|_\infty\le C/e$、$\|F_{yy}\|_\infty\le C/e^2$。在同一 $x$ 上从真输出到测量输出作 Taylor 展开。$\sigma\Delta$ 对一阶期望的贡献为 $O(D_T/(Be))$，折点余项贡献 $O(\lambda^2/e)$，二阶项贡献 $O(\lambda^2/e^2)$。由 $D_T\ge1$、$e\le1$，最后一个量级控制三项，且对测试函数一致。
+**最近参考角的折点。** 在某一反射角本身处，符号改变，但 $J_R$ 与 $F(x,y_t)$ 连续，故左右边界项抵消。同一频带分支内两个相邻参考角的中点处，$F$ 连续，$J_R$ 的跳跃至多为 $C|h-h'|$。这由角度与尺度导数对参考纵坐标的一致 Lipschitz 界以及 $J_R$ 分母的正下界得到。固定一对参考项和一个 $g$，中点方程 $\theta_g+(\theta_h+\theta_{h'})/2+t=0$ 在尺度上至多有一解。可能同时带内的 $g$ 有 $O(D\sqrt\epsilon)$ 个，各权重至多为 $C/(D\sqrt\epsilon)$，故固定参考对的边界项至多为 $C|h-h'|$。同一分支内的相邻对在完整的不同纵坐标序列中也相邻，间距之和至多为 $|I|$。跨分支的两个反射角至少相隔 $2\arcsin\sqrt\epsilon$，在其中点读数 $y_t\ge cD\sqrt\epsilon$。当 $De\sqrt\epsilon$ 充分大时，这些中点已在 $F$ 的支撑之外。
 
-对经验波动，直接在测量律上应用分层估计。其高度边缘仍均匀。在第 $j$ 层，只用概率至多为一、面积为 $O(R_j)$ 和半径 $eR_j$。积分方差至多为 $C/(Ne^2R_j^2)$，故期望绝对配对误差至多为 $C/(\sqrt N e\sqrt{R_j})$，求和得到 $N^{-1/2}/e$ 项。这个估计对测量输出无需矩条件。精确角度律的模型偏差仍贡献 $\eta_{\rm model}/e$。沿用同一取值为概率律的可测拟合即可。
+**带内集合的切点。** 在每个切点，令 $k$ 为进出频带的零点出现项数，计入重数。两侧的归一化权重之差满足 $\sum_g|p_g^+-p_g^-|\le Ck/(D\sqrt\epsilon)$，其中不在相应侧频带内的项权重取零。因为归一化前各权重有一致正的上下界，两侧各有与 $D\sqrt\epsilon$ 同阶的出现项，移去或加入 $k$ 项只改变 $O(k)$ 的原始总质量。由每项至多穿过四个带端点，所有切点的 $\sum k=O(D)$，故换权的总边界代价为 $O(\epsilon^{-1/2})$。
+
+对于两侧均存在的实际项，若最近参考项改变且任一侧的 $F$ 非零，则至少一个进出频带的参考角在 $\theta_g+t$ 的 $C/(De)$ 以内。事实上，若两侧的最近项都留在带内，它们只能在恰成中点时换位。这只排除有限多个 $t$。若一侧的最近项进出频带而另一项一直在带内，前者在它存在的那侧至少和后者一样近。若两项都进出频带，直接取 $F$ 非零的一侧。对每个进出的参考项，$\theta_g(x)$ 对 $g$ 的导数绝对值有一致正下界，故上述邻近条件把 $g$ 限制在长度 $O(1/(De))$ 的纵坐标区间内。黎曼–冯·曼戈尔特计数给出至多 $C(1/e+\log T)$ 个出现项。乘以每项的权重和全部 $O(D)$ 次进出，总边界代价至多为 $C(1/e+\log T)/\sqrt\epsilon$。
+
+综上，$|H'(t)|\le C(1/e+\log T)/\sqrt\epsilon$ 对 $[-t_0,t_0]$ 上几乎所有 $t$ 成立。由于 $H$ Lipschitz，在此区间积分即可控制 $|H(t)-H(0)|$。区间外由 $\|F\|_\infty\le C$ 同样可用 $C(1/e+\log T)|t|/\sqrt\epsilon$ 作上界。对正态移位取期望，得到 $C(1/e+\log T)/\sqrt{\epsilon B}$。加上正态比较代价，得到开头两项测量误差。
+
+对实际测量律使用平滑估计的二进分段方差界。只用每段命中的概率至多为一，即得总期望涨落 $C/(\sqrt N e)$。精确读数律与目标律的差由 $F$ 在 $d_*$ 下的 $C/e$-Lipschitz 界控制。结合目标平滑误差和同一个可测概率拟合规则，即得恢复界。
