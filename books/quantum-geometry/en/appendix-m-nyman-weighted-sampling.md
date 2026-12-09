@@ -161,6 +161,22 @@ $$
 
 At each fixed $t>0$, increasing the anchor share by $\Delta p$ decreases the two second-order coefficients by $r^2t\Delta p/24$ and $Br^2t\Delta p/8$, respectively. The estimates include both endpoints of the share interval, scale one and positive scales approaching zero. On the slice with outer ratio one, the proof confines $x/\eta$ to a fixed positive interval and clears the inverse-square singularity in the stationary equation. The leading cost profile grows quadratically around its minimizer, so the first-order error in the rescaled ratio contributes only at second order to the rescaled cost.
 
+### The crossover scale for the optimal inner ratio
+
+At fixed total tolerance, transferring a share to the anchor lowers the optimal cost. The direction of the change in the optimal inner ratio depends on the sampling scale.
+
+::: {.theorem #thm-app-m-nyman-anchor-share-crossover title="Exact crossover under a change in anchor share" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceCrossover.weighted_anchor_share_crossover"}
+There is a function $T$ with $0<T(\eta)\le1$ for $0<\eta\le1/32$. Fix $\gamma>0$, $0<t\le1$, and $0\le p_1<p_2\le1$. Set $\alpha_i=\gamma\eta^3p_i$ and $\beta_i=\gamma\eta^3(1-p_i)$. For any legal minimizer of the original weighted inverse cost under each allocation, let $x_i$ be its inner ratio and $m_i$ its cost. Then $m_2<m_1$, and
+$$
+x_2<x_1 \iff t>T(\eta),\qquad
+x_2=x_1 \iff t=T(\eta),\qquad
+x_2>x_1 \iff t<T(\eta).
+$$
+As $\eta\downarrow0$, $T(\eta)/\eta^2\to4\cdot2^{2/3}$.
+:::
+
+At outer ratio one, the cost difference at a common inner ratio is proportional to the difference in shares. Its derivative in the inner ratio has exactly one zero. All allocations have the same slope there. The optimizing ratios lie in a strictly convex interval, so the sign of the common slope determines the order of the minimizers. Writing the zero as $x=v/(1+v)$ gives the scale $t=4v^2(1-v^2)$. On the interval containing the crossover, the common zero-slope equation is strictly monotone in $v$. After clearing the inverse-cube factor, its limiting numerator at zero is $2$.
+
 ## The moving cap along the threshold tangent
 
 When the cap root $r=\sqrt{1-t}$ follows the tangent $C\delta$, the second-order displacement of the actual outer root determines whether the cap is active.
