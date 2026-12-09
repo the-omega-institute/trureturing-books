@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a29cce98edc46a8b38cd830509def3a5deb8b0d9",
-  "pinned_at": "2026-12-08T23:29:42Z",
+  "commit": "dd06a8dfa44d985b88bc969d27ca6029e9092e9c",
+  "pinned_at": "2026-12-09T00:18:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2008,11 +2008,24 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionInnerCurvature.weighted_inner_depth_curvature_jump": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionInnerCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTransitionInnerCurvature.weighted_inner_depth_curvature_jump",
+      "kind": "theorem",
+      "statement_id": "sha256:c89724d6f5d23b18270e766fd4e1a4734b4bef430cd511f9244ed31819d6acc0",
+      "line": 487,
+      "signature": "theorem weighted_inner_depth_curvature_jump {α β ε : ℝ} (hα : 0 < α) (hβ : 0 < β) (hε : 0 < ε) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Ioo (-ε) ε, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionInnerThreshold.weighted_inner_threshold_contDiff": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionInnerThreshold",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTransitionInnerThreshold.weighted_inner_threshold_contDiff",
       "kind": "theorem",
-      "statement_id": "sha256:f2a6636eb5555306125c743df9b5cb9b2a8ac7287e245cbd203eed6ca46c7dab",
+      "statement_id": "sha256:7f021e53a9700d50e7ce605993c0d5cba6477a00e0142a90fad3b27d32dbda0f",
       "line": 331,
       "signature": "theorem weighted_inner_threshold_contDiff {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ≤ α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x",
       "axioms": [
@@ -2025,7 +2038,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionOuterRegularity",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTransitionOuterRegularity.weighted_outer_depth_sharp_regularity",
       "kind": "theorem",
-      "statement_id": "sha256:96658428e48d2e533baa2f91154567790aeefe99a6a7e5b56c4282b44f19c97e",
+      "statement_id": "sha256:02344019c3cf312980455a96596ed61b307c4c8d97a35c3d75c70100690e62a2",
       "line": 79,
       "signature": "theorem weighted_outer_depth_sharp_regularity {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ≤ α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x",
       "axioms": [
