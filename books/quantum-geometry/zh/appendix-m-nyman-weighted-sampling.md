@@ -78,3 +78,17 @@ $$
 外根的精确驻点方程把 $q(\delta)/\delta$ 写成沿解析最优分支的商。基准处的内深度驻点方程使商法则中含内深度一阶导数的项相消，剩余导数为 $E$。
 
 **手工推导。** 固定 $\lambda$，取 $r=C\delta+\lambda\delta^2$。对充分小的正 $\delta$，若 $\lambda<E$，上限松弛，两最优值在归一化后相等。若 $\lambda>E$，上限严格截断，归一化最优成本严格增加。因此线性切线 $r=C\delta$ 落在松弛一侧。当 $\lambda=E$ 时，二阶外根极限尚不能判定上限最终是否截断。 [精确外深度定律](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition)
+
+这条切线上的成本差由实际截断距离决定。若尺度一的外根为 $q(\delta)$，移动上限使外根增加 $d=(r-q(\delta))_+$，而二阶外根定律给出 $d/\delta^2\to(\lambda-E)_+$。
+
+::: {.theorem #thm-nyman-weighted-quartic-cap-cost title="二次上限偏移的四阶成本" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedQuadraticCapPenalty.weighted_quartic_moving_cap"}
+沿用正容差 $\alpha,\beta$、原三点加权成本及其最优值 $m_t(\delta)$，并沿用 $C,K,E$。固定任意实数 $\lambda$，令 $r(\delta)=C\delta+\lambda\delta^2$、$t(\delta)=1-r(\delta)^2$。当 $\delta\downarrow0$ 时，
+
+$$
+\frac{m_{t(\delta)}(\delta)/t(\delta)^3-m_1(\delta)}{\delta^4}
+\longrightarrow \frac K2(\lambda-E)_+^2.
+$$
+
+:::
+
+先按给定外根在内深度上最小化。充分小的正 $\delta$ 下，所得成本在尺度一的实际外根 $q(\delta)$ 处驻定。以这个驻点为中心展开，成本增量为 $Kd^2/2+o(d^2)$。估计涵盖 $d=0$ 的情形，所以也适用于 $\lambda=E$。此时四阶极限为零，最终是否截断需要更高阶的外根比较。

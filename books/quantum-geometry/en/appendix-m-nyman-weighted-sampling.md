@@ -78,3 +78,17 @@ $$
 The exact outer stationarity equation expresses $q(\delta)/\delta$ as a quotient along the analytic optimizer branch. At the baseline, inner stationarity cancels the terms in the quotient rule that contain the derivative of the inner depth. The remaining derivative is $E$.
 
 **Manual derivation.** For fixed $\lambda$, take $r=C\delta+\lambda\delta^2$. For all sufficiently small positive $\delta$, the cap is slack when $\lambda<E$ and the normalized optimal costs agree. When $\lambda>E$, the cap clips the design and strictly raises the normalized optimal cost. Thus the linear tangent $r=C\delta$ lies on the slack side. At $\lambda=E$, the second-order root limit leaves eventual cap activity undecided. [Exact outer-depth law](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition)
+
+The cost difference along the tangent depends on the actual clipping distance. If the scale-one outer root is $q(\delta)$, the moving cap increases that root by $d=(r-q(\delta))_+$. The second-order root law gives $d/\delta^2\to(\lambda-E)_+$.
+
+::: {.theorem #thm-nyman-weighted-quartic-cap-cost title="Fourth-order cost of a quadratic cap offset" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedQuadraticCapPenalty.weighted_quartic_moving_cap"}
+Keep the positive tolerances $\alpha,\beta$, the original weighted three-reading cost and its optimal values $m_t(\delta)$, and the constants $C,K,E$ above. For any fixed real $\lambda$, set $r(\delta)=C\delta+\lambda\delta^2$ and $t(\delta)=1-r(\delta)^2$. As $\delta\downarrow0$,
+
+$$
+\frac{m_{t(\delta)}(\delta)/t(\delta)^3-m_1(\delta)}{\delta^4}
+\longrightarrow \frac K2(\lambda-E)_+^2.
+$$
+
+:::
+
+Minimize over the inner depth at each fixed outer root. For sufficiently small positive $\delta$, the resulting cost is stationary at the actual scale-one root $q(\delta)$. Expanding about that stationary point gives the increment $Kd^2/2+o(d^2)$. The estimate covers $d=0$, so it also applies when $\lambda=E$. The fourth-order limit is zero there, and the eventual clipping decision requires a higher-order comparison of the outer roots.
