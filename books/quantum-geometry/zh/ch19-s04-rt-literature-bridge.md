@@ -313,6 +313,35 @@ $$
 对 $5d\times6d$，先分出 $3d$ 行和 $2d$ 行，再分别用两块和三块填满。对 $6d\times7d$，先分出宽 $3d$ 和宽 $4d$ 的两个列带。第一带用两个边长为 $3d$ 的方块。第二带用一个边长为 $4d$ 的方块，并在剩下的 $2d$ 行中放两个边长为 $2d$ 的方块。
 :::
 
+::: {.theorem #thm-bridge-square-block-budget-five title="五块预算下的完整分类" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.budget_five_iff"}
+令 $a\le b$ 为非空有限直积网格从小到大排列的两维。它可以用至多五个非空方形直积块分割，当且仅当至少满足下列一项。
+
+- $a=b$。
+- $a<b$，且维数为 $a$ 与 $b-a$ 的网格可以用至多四个非空方形直积块分割。
+- $(a,b)=(5d,6d)$ 或 $(6d,7d)$，其中 $d$ 为正整数。
+:::
+
+::: {.proof #pf-bridge-square-block-budget-five}
+正方形只需一块。对 $a<b$，若某一块覆盖全部行，它恰好占 $a$ 列。其他块分割的是维数为 $a$ 与 $b-a$ 的网格。反过来，任取 $a$ 列，先用至多四块分割剩余部分，再加入覆盖全部行的方块。若没有任何一块覆盖全部行，应用 [@thm-bridge-nonspanning-five-blocks]。
+:::
+
+::: {.theorem #thm-bridge-square-block-least-five title="最少需要五块的维数组合" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.least_five_iff"}
+非空方形直积块的最少块数恰好为五，当且仅当从小到大排列的两维等于下表中某一对数同时乘以同一正整数。
+
+| 短边 | 长边 |
+| :--- | :--- |
+| $1$ | $5$ |
+| $2$ | $7$ |
+| $3$ | $7$ 或 $8$ |
+| $4$ | $5$ 或 $7$ |
+| $5$ | $6$、$7$ 或 $8$ |
+| $6$ | $7$ |
+:::
+
+::: {.proof #pf-bridge-square-block-least-five}
+在 [@thm-bridge-square-block-small-partitions] 中取按大小排列的剩余维数 $(p,q)$。加回方块后，得到 $(p,p+q)$ 或 $(q,p+q)$，两维还可同时乘以同一正整数。对最少块数不超过三的剩余维数做这一步，得到的仍是四块以内的情形。其余四对剩余维数给出八个新比例。没有跨短边方块的两种比例给出另外两个。这十个比例互异，且都没有出现在四块分类中。
+:::
+
 ::: {.figure src="ch19-discrete-vs-rt"}
 **本章证明的只到左边为止。** 左边是宽度三桥图，绿色标签是锥域内的最大流等于最小割（[@thm-bridge-quantum-maxflow-mincut]）；右边圆盘是连续体时空的一张切片，青色的弧是边界区域 $A$，紫色的弧 $\gamma_A$ 从 $A$ 两端垂直于边界伸入内部，是 RT 公式里的极小曲面（文献结果，未在本书形式化）。中间被划掉的箭头：从左到右的连续极限，本书没有证明。
 :::

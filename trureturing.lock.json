@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "56c2fb04b75dcf7b192f7f280b750533a6ab7075",
-  "pinned_at": "2026-12-09T22:09:46Z",
+  "commit": "d5e7958988881db6eab3b5e3c34412b5d23acb2b",
+  "pinned_at": "2026-12-09T23:17:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -624,6 +624,97 @@
       "statement_id": "sha256:0711b0acf1a066d33ef6b75f82f22ba4f01249fa4455c41dba1a5eed0761f4c2",
       "line": 40,
       "signature": "theorem golden_fixed_point_unique : 0 < (1 + Real.sqrt 5) / 2 ∧ goldenReciprocalMap ((1 + Real.sqrt 5) / 2) = (1 + Real.sqrt 5) / 2 ∧ ∀ x : Real, 0 < x → (goldenReciprocalMap x = x ↔ x = (1 + Real.sqrt 5) / 2)"
+    },
+    "D5/S1/FixedPoints/CyclicFiniteChains.even_sign_reorientation": {
+      "module": "D5/S1/FixedPoints/CyclicFiniteChains",
+      "name": "D5.S1.FixedPoints.CyclicFiniteChains.even_sign_reorientation",
+      "kind": "theorem",
+      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "line": 896,
+      "signature": "theorem even_sign_reorientation (n : Fin k → ℕ) (hn : ∀ i, 0 < n i) (rev : Fin k → Bool) (he : Even (∑ d ∈ Finset.range k, if rev (d : Fin k) then (1 : ℕ) else 0)) : ∃ flip : Fin k → Prop, (∀ x, Valid n x → Valid n (reflect n flip x) ∧ reflect n flip (reflect n flip x) = x) ∧ (∀ g : Fin k → ℕ → ℕ, (∀ i a b, a ≤ b → b < n i → if rev i then g i b ≤ g i a else g i a ≤ g i b) → (∀ i a, a < n i → g i a < n (i+1)) → ∃ f : Fin k → ℕ → ℕ, (∀ i, Monotone (f i)) ∧ (∀ i a, a < n i → f i a < n (i+1)) ∧ ∀ x, Valid n x → tick f (reflect n flip x) = reflect n flip (tick g x)) ∧ (∀ f : Fin k → ℕ → ℕ, (∀ i, Mo",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/CyclicFiniteChains.period_spectrum": {
+      "module": "D5/S1/FixedPoints/CyclicFiniteChains",
+      "name": "D5.S1.FixedPoints.CyclicFiniteChains.period_spectrum",
+      "kind": "theorem",
+      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "line": 382,
+      "signature": "theorem period_spectrum (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (e₀ e₁ : Equilibria n f) (hne : e₀ ≠ e₁) (d : ℕ) (hd : 0 < d) : (∃ x : Fin k → ℕ, Valid n x ∧ minimalPeriod (tick f) x = d) ↔ d ∣ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/CyclicFiniteChains.periodicWord_tick": {
+      "module": "D5/S1/FixedPoints/CyclicFiniteChains",
+      "name": "D5.S1.FixedPoints.CyclicFiniteChains.periodicWord_tick",
+      "kind": "theorem",
+      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "line": 217,
+      "signature": "theorem periodicWord_tick (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (w : Fin k → Equilibria n f) : tick f ((periodicWord n f hf hb).symm w).val = ((periodicWord n f hf hb).symm (fun i => w (i - 1))).val",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/CyclicFiniteChains.periodic_iff_round_fixed": {
+      "module": "D5/S1/FixedPoints/CyclicFiniteChains",
+      "name": "D5.S1.FixedPoints.CyclicFiniteChains.periodic_iff_round_fixed",
+      "kind": "theorem",
+      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "line": 95,
+      "signature": "theorem periodic_iff_round_fixed (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (x : Fin k → ℕ) : x ∈ periodicPts (tick f) ↔ (tick f)^[k] x = x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/CyclicFiniteChains.synchronous_acceptance": {
+      "module": "D5/S1/FixedPoints/CyclicFiniteChains",
+      "name": "D5.S1.FixedPoints.CyclicFiniteChains.synchronous_acceptance",
+      "kind": "theorem",
+      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "line": 348,
+      "signature": "theorem synchronous_acceptance (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (m L : ℕ) (hnear : ∀ i, ∃ j, n j = m ∧ distance i j ≤ L) (x : Fin k → ℕ) (hx : Valid n x) : (tick f)^[k*(m - Nat.card (Equilibria n f)) + L] x ∈ periodicPts (tick f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/CyclicFiniteChains.synchronous_sharpness": {
+      "module": "D5/S1/FixedPoints/CyclicFiniteChains",
+      "name": "D5.S1.FixedPoints.CyclicFiniteChains.synchronous_sharpness",
+      "kind": "theorem",
+      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "line": 703,
+      "signature": "theorem synchronous_sharpness (n : Fin k → ℕ) : ∃ (m L : ℕ) (start : Fin k), (∀ i, m ≤ n i) ∧ (∀ i, ∃ j, n j = m ∧ distance i j ≤ L) ∧ L < k ∧ (∀ d < L, m < n (start+(d : Fin k))) ∧ n (start+(L : Fin k)) = m ∧ ∀ r : ℕ, 0 < r → r ≤ m → ∃ (f : Fin k → ℕ → ℕ) (x : Fin k → ℕ), (∀ i, Monotone (f i)) ∧ (∀ i a, a < n i → f i a < n (i+1)) ∧ Valid n x ∧ Nat.card (Equilibria n f) = r ∧ (tick f)^[k*(m-r)+L] x ∈ periodicPts (tick f) ∧ ∀ t < k*(m-r)+L, (tick f)^[t] x ∉ periodicPts (tick f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/CyclicFiniteChains.unique_equilibrium_settles": {
+      "module": "D5/S1/FixedPoints/CyclicFiniteChains",
+      "name": "D5.S1.FixedPoints.CyclicFiniteChains.unique_equilibrium_settles",
+      "kind": "theorem",
+      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "line": 434,
+      "signature": "theorem unique_equilibrium_settles (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (e : Equilibria n f) (hu : ∀ e' : Equilibria n f, e' = e) (m L : ℕ) (hnear : ∀ i, ∃ j, n j = m ∧ distance i j ≤ L) (x : Fin k → ℕ) (hx : Valid n x) : (tick f)^[k*(m - Nat.card (Equilibria n f)) + L] x = e.val",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/FixedPoints/FairPruningStabilization.exact_stabilization_time": {
       "module": "D5/S1/FixedPoints/FairPruningStabilization",
@@ -39014,6 +39105,32 @@
       "statement_id": "sha256:e1558dc48cab9c6ef75f05e01f53a07bcd79f9017ff09050e87645cda2c72a96",
       "line": 136,
       "signature": "theorem obstruction {a b c d : ℕ} (M : Fin 3 → Matrix (Fin a) (Fin b) ℂ) (N : Fin 3 → Matrix (Fin d) (Fin c) ℂ) (hc : 0 < c) (hab : 2 * a < b) (lam : ℝ) (hlam : 0 < lam) (hF : (QuantumMaxFlowBound.flow M N)ᴴ * QuantumMaxFlowBound.flow M N = (lam : ℂ) • 1) : 3 * c ≤ d"
+    },
+    "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.budget_five_iff": {
+      "module": "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions",
+      "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.SquareBlockSmallPartitions.budget_five_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:cdae5903e35014e882b8cae6f901a321f3d050f8d60b8f3e02bd4670c944c838",
+      "line": 405,
+      "signature": "theorem budget_five_iff {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y] : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.least_five_iff": {
+      "module": "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions",
+      "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.SquareBlockSmallPartitions.least_five_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:cdae5903e35014e882b8cae6f901a321f3d050f8d60b8f3e02bd4670c944c838",
+      "line": 421,
+      "signature": "theorem least_five_iff {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y] : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.minimum_five": {
       "module": "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions",
