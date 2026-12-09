@@ -61,6 +61,23 @@ $$
 
 给定外根后，在内深度上最小化。将两个切片的最优内深度互换，分别给成本差一个上界和一个下界。两界的二次项与混合项在基准处具有相同系数，配平方后得到上述表达式。$t=1$ 时两成本完全相等，$\delta=0$ 时首项为 $K(1-t)/2$。对 $\delta>0$，当 $r\le C\delta$ 时二阶项为零。移动上限严格增加归一化最优成本，当且仅当 $r$ 大于尺度 $1$ 的实际外根 $\sqrt{1-v_\delta}$。
 
+在 $r$ 接近实际外根时，需要把余项控制在截断距离本身的尺度上。
+
+::: {.theorem #thm-nyman-weighted-actual-cap-penalty title="实际截断距离上的联合成本增量" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedActualCapPenalty.weighted_actual_cap_penalty"}
+沿用正容差 $\alpha,\beta$、原加权问题的最优成本 $m_t(\delta)$ 和常数 $C,K$。令 $q(\delta)=\sqrt{1-v_1(\delta)}$，其中 $v_1(\delta)$ 是外读数容差为 $\alpha-\delta$ 时尺度一的最优外深度。记 $d=(r-q(\delta))_+$ 和 $\delta_-=(-\delta)_+$。在 $0<t\le1$、$\delta\le\alpha$ 内趋于 $(1,0)$ 时，
+
+$$
+\frac{m_t(\delta)}{t^3}-m_1(\delta)
+=\frac K2d^2+KC\delta_-d+o(d^2+\delta_-d).
+$$
+
+这里的余项指对任意 $\varepsilon>0$，在充分小的合法邻域内，误差的绝对值至多为 $\varepsilon(d^2+\delta_-d)$。因此该邻域内 $d=0$ 时归一化成本与尺度一成本完全相等。
+:::
+
+两个成本来自同一个按内深度最小化的函数，分别取外根 $q$ 与 $q+d$。对充分小的正 $\delta$，该函数在 $q$ 处驻定。对 $\delta\le0$，根 $q$ 固定在端点零，沿合法方向的斜率为 $\delta_-$ 乘以趋于 $KC$ 的系数。沿两根之间的线段展开，曲率趋于 $K$，给出统一余项。
+
+特别地，在 $\delta<0$ 且 $0<r=o(|\delta|)$ 的路径上，$d=r$，故归一化成本差为 $(KC+o(1))|\delta|r$。此时 $r^2=o(|\delta|r)$。
+
 ## 移动上限与临界切线
 
 当 $r$ 沿 $C\delta$ 的切线移动时，真实外根的二阶偏移决定它与上限的位置关系。
@@ -91,7 +108,7 @@ $$
 
 :::
 
-先按给定外根在内深度上最小化。充分小的正 $\delta$ 下，所得成本在尺度一的实际外根 $q(\delta)$ 处驻定。以这个驻点为中心展开，成本增量为 $Kd^2/2+o(d^2)$。估计涵盖 $d=0$ 的情形，所以也适用于 $\lambda=E$。此时四阶极限为零，因为上限最终松弛。
+将 $d/\delta^2\to(\lambda-E)_+$ 代入 [@thm-nyman-weighted-actual-cap-penalty] 的正侧估计即得四阶极限。$\lambda=E$ 时极限为零，上限最终严格松弛的结论见下文。
 
 ### 精确的二阶阈值
 
@@ -121,3 +138,12 @@ $$
 :::
 
 三阶项为正，故尺度一外根严格高于上限外根。精确的上限定律保留尺度一的实际外深度，在同一外根处对内深度最小化便得到相同的归一化成本。
+
+若再改变上限的三阶项，记 [@thm-nyman-weighted-outer-root-cubic] 中的极限为 $J$。对固定的实数 $\lambda$，取 $r=C\delta+E\delta^2+\lambda\delta^3$ 与 $t=1-r^2$。当 $\delta\downarrow0$ 时，$d/\delta^3\to(\lambda-J)_+$，因而由 [@thm-nyman-weighted-actual-cap-penalty] 得
+
+$$
+\frac{m_t(\delta)/t^3-m_1(\delta)}{\delta^6}
+\longrightarrow \frac K2(\lambda-J)_+^2.
+$$
+
+当 $\lambda<J$ 时上限最终严格松弛，当 $\lambda>J$ 时上限最终严格截断。等号路径 $\lambda=J$ 的六阶极限为零，其严格位置还需更高阶的外根信息。

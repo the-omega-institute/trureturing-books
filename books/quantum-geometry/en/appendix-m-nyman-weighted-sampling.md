@@ -61,6 +61,23 @@ $$
 
 Minimize over the inner depth for each fixed outer root. Testing each slice with the other slice's optimal inner depth bounds the cost difference above and below. The quadratic and mixed terms in both bounds have the same coefficients at the baseline, so completing the square gives the displayed expression. At $t=1$ the costs agree exactly, and at $\delta=0$ the leading term is $K(1-t)/2$. For $\delta>0$ the quadratic term vanishes when $r\le C\delta$. The cap increases the cost exactly when $r$ exceeds the actual scale-one outer root $\sqrt{1-v_\delta}$.
 
+When $r$ approaches the actual outer root, the remainder needs to be controlled on the scale of the clipping distance itself.
+
+::: {.theorem #thm-nyman-weighted-actual-cap-penalty title="Joint cost expansion on the actual clipping scale" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedActualCapPenalty.weighted_actual_cap_penalty"}
+Keep the positive tolerances $\alpha,\beta$, the attained cost $m_t(\delta)$ of the original weighted problem, and the constants $C,K$. Let $q(\delta)=\sqrt{1-v_1(\delta)}$, where $v_1(\delta)$ is the optimal outer depth at scale one with outer-reading tolerance $\alpha-\delta$. Write $d=(r-q(\delta))_+$ and $\delta_-=(-\delta)_+$. As $(t,\delta)$ approaches $(1,0)$ within $0<t\le1$ and $\delta\le\alpha$,
+
+$$
+\frac{m_t(\delta)}{t^3}-m_1(\delta)
+=\frac K2d^2+KC\delta_-d+o(d^2+\delta_-d).
+$$
+
+For every $\varepsilon>0$, the absolute error is at most $\varepsilon(d^2+\delta_-d)$ throughout a sufficiently small neighborhood in the legal domain. In that neighborhood the normalized cost agrees exactly with the scale-one cost at $d=0$.
+:::
+
+Both costs come from the same function minimized over the inner depth, evaluated at outer roots $q$ and $q+d$. For sufficiently small positive $\delta$, this function is stationary at $q$. For $\delta\le0$, the root stays at the endpoint zero, where the slope in the feasible direction is $\delta_-$ times a coefficient tending to $KC$. The curvature along the segment joining the two roots tends to $K$, giving the uniform Taylor remainder.
+
+In particular, along paths with $\delta<0$ and $0<r=o(|\delta|)$, we have $d=r$, and the normalized cost increase is $(KC+o(1))|\delta|r$. On these paths $r^2=o(|\delta|r)$.
+
 ## The moving cap along the threshold tangent
 
 When $r$ follows the tangent $C\delta$, the second-order displacement of the actual outer root determines whether the cap is active.
@@ -91,7 +108,7 @@ $$
 
 :::
 
-Minimize over the inner depth at each fixed outer root. For sufficiently small positive $\delta$, the resulting cost is stationary at the actual scale-one root $q(\delta)$. Expanding about that stationary point gives the increment $Kd^2/2+o(d^2)$. The estimate covers $d=0$, so it also applies when $\lambda=E$. The fourth-order limit is zero there because the cap is eventually slack.
+Substituting $d/\delta^2\to(\lambda-E)_+$ into the positive-side estimate of [@thm-nyman-weighted-actual-cap-penalty] gives the fourth-order limit. At $\lambda=E$, the limit is zero, and the next subsection establishes eventual strict slack.
 
 ### The exact quadratic threshold
 
@@ -121,3 +138,12 @@ $$
 :::
 
 The positive cubic term places the scale-one root above the cap root. The exact cap law therefore retains the scale-one physical outer depth, and the same minimized inner slice gives both normalized costs.
+
+To vary the cubic term in the cap, write $J$ for the limit in [@thm-nyman-weighted-outer-root-cubic]. For fixed real $\lambda$, set $r=C\delta+E\delta^2+\lambda\delta^3$ and $t=1-r^2$. As $\delta\downarrow0$, we have $d/\delta^3\to(\lambda-J)_+$, so [@thm-nyman-weighted-actual-cap-penalty] gives
+
+$$
+\frac{m_t(\delta)/t^3-m_1(\delta)}{\delta^6}
+\longrightarrow \frac K2(\lambda-J)_+^2.
+$$
+
+The cap is eventually strictly slack for $\lambda<J$ and eventually clips for $\lambda>J$. At equality $\lambda=J$, the sixth-order limit is zero and strict cap activity depends on higher-order information about the outer root.
