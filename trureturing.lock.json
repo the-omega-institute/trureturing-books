@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7b129a04d84b3a2cd736aa6ccc2975ae9e06f551",
-  "pinned_at": "2026-12-09T17:13:01Z",
+  "commit": "b0636ae9d21b8074c022da1fc883f54c7a45336d",
+  "pinned_at": "2026-12-09T17:47:31Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2086,6 +2086,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum",
+      "kind": "theorem",
+      "statement_id": "sha256:8e67e70f245a2b970a6d2ca805ffbef91335c905194aad081d96a9f67c4a4f60",
+      "line": 315,
+      "signature": "theorem weighted_anchor_only_infimum {α t : ℝ} (hα : 0 < α) (ht : t ∈ Ioc (0 : ℝ) 1) : let u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty.weighted_moving_scale_penalty": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedMovingScalePenalty.weighted_moving_scale_penalty",
@@ -2231,19 +2244,6 @@
       "statement_id": "sha256:826a0cac699d461661ae7f409cc99e8fa47b1d4d57f9541ae2a9bbdfd7927089",
       "line": 295,
       "signature": "theorem weighted_outer_quadratic_gap {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Icc (0 : ℝ) α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x₀",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum",
-      "kind": "theorem",
-      "statement_id": "sha256:9df24ca4a150199c393ea94bfe1b81b1b8f384ecda05490c908119b6ade54a43",
-      "line": 83,
-      "signature": "theorem weighted_anchor_only_no_minimum {α t : ℝ} (hα : 0 < α) (ht : t ∈ Ioc (0 : ℝ) 1) : let cost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -18447,7 +18447,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.minimax_attaining_clock",
       "kind": "theorem",
-      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
       "line": 772,
       "signature": "theorem minimax_attaining_clock (n : ℕ) (hn : 3 ≤ n) (w : ℕ → ℝ) (mass : ∑ k ∈ Finset.range n, w k = 1) : ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ Symmetric μ ∧ condition (pooled n w μ 1) = ((3 * (n : ℝ) / (n - 2) : ℝ) : WithTop ℝ)",
       "axioms": [
@@ -18460,7 +18460,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.one_or_two_singular",
       "kind": "theorem",
-      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
       "line": 780,
       "signature": "theorem one_or_two_singular (n : ℕ) (small : n = 1 ∨ n = 2) (w : ℕ → ℝ) (mass : ∑ k ∈ Finset.range n, w k = 1) : ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ Symmetric μ ∧ condition (pooled n w μ 1) = ⊤",
       "axioms": [
@@ -18473,7 +18473,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.triangle_positive_square",
       "kind": "theorem",
-      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
       "line": 179,
       "signature": "theorem triangle_positive_square {n : ℕ} (hn : 0 < n) (θ : ℝ) : 1/(n:ℝ) + (∑ k ∈ Finset.range n, triangle n k * Real.cos ((k+1 : ℕ)*θ)) = Complex.normSq (phasorSum n θ) / ((n:ℝ) * (n+1 : ℕ))",
       "axioms": [
@@ -18486,7 +18486,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.triangular_minimax_weights",
       "kind": "theorem",
-      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
       "line": 725,
       "signature": "theorem triangular_minimax_weights (n : ℕ) (hn : 3 ≤ n) (w : ℕ → ℝ) (positive : ∀ k ∈ Finset.range n, 0 ≤ w k) (mass : ∑ k ∈ Finset.range n, w k = 1) : MeetsBound n w ↔ ∀ k < n, w k = triangle n k",
       "axioms": [
@@ -39061,7 +39061,7 @@
       "module": "D5/S3/QuantumBounds/SpectralTracePrefix",
       "name": "D5.S3.QuantumBounds.SpectralTracePrefix.matrix_deficit",
       "kind": "theorem",
-      "statement_id": "sha256:a88c8f7efa2e0ac5b7ff7a7cc61bf79f1662e57927a51d5af9966d4aa4ce6d57",
+      "statement_id": "sha256:9c57501923e308e3b4fde26abedd475bf1c12e3e46c5a082466f41ed84e53f01",
       "line": 58,
       "signature": "theorem matrix_deficit {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsHermitian) (r : ι) (hr : hA.eigenvalues r = 1) : let M",
       "axioms": [
@@ -39074,7 +39074,7 @@
       "module": "D5/S3/QuantumBounds/SpectralTracePrefix",
       "name": "D5.S3.QuantumBounds.SpectralTracePrefix.matrix_prefix",
       "kind": "theorem",
-      "statement_id": "sha256:a88c8f7efa2e0ac5b7ff7a7cc61bf79f1662e57927a51d5af9966d4aa4ce6d57",
+      "statement_id": "sha256:9c57501923e308e3b4fde26abedd475bf1c12e3e46c5a082466f41ed84e53f01",
       "line": 108,
       "signature": "theorem matrix_prefix {ι : Type*} [Fintype ι] [DecidableEq ι] {k : ℕ} (A : Fin (k + 1) → Matrix ι ι ℝ) (hA : ∀ i, (A i).IsHermitian) (r : Fin (k + 1) → ι) (hr : ∀ i, (hA i).eigenvalues (r i) = 1) (hspec : ∀ i j, (hA i).eigenvalues j ∈ Set.Icc (0 : ℝ) 1) (s₀ : ℝ) (hs₀ : 0 < s₀) (loss : Fin (k + 1) → ℝ) (hfirst : loss 0 * (A 0).trace = s₀) (hstep : ∀ i : Fin k, loss i.succ * (A i.succ).trace = (A i.castSucc ^ 2).trace) : let M",
       "axioms": [
