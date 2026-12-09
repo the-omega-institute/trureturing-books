@@ -713,7 +713,7 @@ $$
  \le C\left(e+\frac{N^{-1/2}+\eta_{\rm model}}{e}
               +\frac{D}{Be}+\frac{1/e+\log T}{\sqrt{\epsilon B}}\right).
 $$
-常数对充分窄的 $J=[\epsilon,2\epsilon]$ 一致，要求 $T\sqrt\epsilon$ 与 $De\sqrt\epsilon$ 充分大。在有限高度方案 $\epsilon\asymp N^{-1}$、$N\lesssim T^{1/4}/\sqrt{\log T}$ 下，取 $e\asymp N^{-1/4}$ 和 $B\gtrsim D_T N^{1/2}$，上述条件成立，恢复误差为 $O(N^{-1/4})$。事实上，最后一项除以 $e$ 后至多为 $C(N^{1/4}+\log T)N^{1/2}/\sqrt D$，在该范围内有界。 [有限高度归一化与模型偏差](appendix-g-arc-body-reflection-quotient.md#ou-zeta-finite-height-gap-transfer)
+常数对充分窄的 $J=[\epsilon,2\epsilon]$ 一致，要求 $T\sqrt\epsilon$ 与 $De\sqrt\epsilon$ 充分大。在有限高度方案 $\epsilon\asymp N^{-1}$、$N\lesssim T^{1/2}$ 下，取 $e\asymp N^{-1/4}$ 和 $B\gtrsim D_T N^{1/2}$，上述条件成立，恢复误差为 $O(N^{-1/4})$。事实上，最后一项除以 $e$ 后至多为 $C(N^{1/4}+\log T)N^{1/2}/\sqrt D$，在该范围内有界。 [有限高度归一化与模型偏差](appendix-g-arc-body-reflection-quotient.md#ou-zeta-finite-height-gap-transfer)
 
 **独立于尺度的正态比较。** 给定 $(x,g)$，其中 $g=\gamma/T$ 是实际零点出现项，记真角为 $\theta_g(x)$、Pauli 均值为 $m=\sin\theta_g(x)$、样本均值为 $\bar X$。夹取后的反正弦在 $m$ 的固定邻域内有一致有界的二阶导数，在邻域外也可用 $C|\bar X-m|^2$ 界定一阶展开的余项，因为 $|\bar X-m|$ 有固定正下界。角度误差与 $(\bar X-m)/\sqrt{1-m^2}$ 的期望绝对差因而为 $O(B^{-1})$。标准化后的单次测量均值零、方差一、四阶矩一致有界。由 Wasserstein 正态近似，标准化均值与 $t\sim\mathcal N(0,1/B)$ 的 $W_1$ 距离为 $O(B^{-1})$。反正弦的导数恰好消去方差中的 $1-m^2$ 因子，故比较用的移位律独立于 $(x,g)$。 [Ross，《Fundamentals of Stein’s Method》，定理 3.2](https://arxiv.org/abs/1109.1880)
 
@@ -744,7 +744,7 @@ $$
  +\frac{D}{e}\left(\frac{\sqrt\epsilon}{B}+B^{-3/2}\right)
  +\frac{1/e+\log T}{\sqrt{\epsilon B}}\right].
 $$
-有限高度方案 $\epsilon\asymp N^{-1}$、$N\lesssim T^{1/4}/\sqrt{\log T}$ 下，每块 $B\gtrsim D_T$ 份拷贝即可维持 $O(N^{-1/4})$ 的恢复速率。
+有限高度方案 $\epsilon\asymp N^{-1}$、$N\lesssim T^{1/2}$ 下，每块 $B\gtrsim D_T$ 份拷贝即可维持 $O(N^{-1/4})$ 的恢复速率。
 
 **局部正态近似。** 写 $K\sim\operatorname{Binomial}(B,p)$，其中 $p\in[1/4,3/4]$，置 $q=1-p$、$v=\sqrt{Bpq}$、$h=1/v$、$Z=(K-Bp+U)/v$。对于标准正态变量 $G$，有
 $$

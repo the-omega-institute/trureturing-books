@@ -695,7 +695,7 @@ $$
  \le C\left(e+\frac{N^{-1/2}+\eta_{\rm model}}{e}
               +\frac{D}{Be}+\frac{1/e+\log T}{\sqrt{\epsilon B}}\right).
 $$
-The constant is uniform for sufficiently narrow $J=[\epsilon,2\epsilon]$ and sufficiently large $T\sqrt\epsilon$ and $De\sqrt\epsilon$. In the finite-height schedule $\epsilon\asymp N^{-1}$ and $N\lesssim T^{1/4}/\sqrt{\log T}$, take $e\asymp N^{-1/4}$ and $B\gtrsim D_T N^{1/2}$. These choices meet the two size conditions and give an $O(N^{-1/4})$ recovery error. Indeed, the last term divided by $e$ is at most $C(N^{1/4}+\log T)N^{1/2}/\sqrt D$, bounded throughout this range. [Finite-height normalization and model discrepancy](appendix-g-arc-body-reflection-quotient.md#ou-zeta-finite-height-gap-transfer)
+The constant is uniform for sufficiently narrow $J=[\epsilon,2\epsilon]$ and sufficiently large $T\sqrt\epsilon$ and $De\sqrt\epsilon$. In the finite-height schedule $\epsilon\asymp N^{-1}$ and $N\lesssim T^{1/2}$, take $e\asymp N^{-1/4}$ and $B\gtrsim D_T N^{1/2}$. These choices meet the two size conditions and give an $O(N^{-1/4})$ recovery error. Indeed, the last term divided by $e$ is at most $C(N^{1/4}+\log T)N^{1/2}/\sqrt D$, bounded throughout this range. [Finite-height normalization and model discrepancy](appendix-g-arc-body-reflection-quotient.md#ou-zeta-finite-height-gap-transfer)
 
 **Gaussian comparison independent of scale.** Condition on $(x,g)$, where $g=\gamma/T$ is the actual zero occurrence. Write $\theta_g(x)$ for its angle, $m=\sin\theta_g(x)$ for the Pauli mean and $\bar X$ for the sample mean. The clipped arcsine has uniformly bounded second derivative in a fixed neighborhood of $m$. Outside that neighborhood, $C|\bar X-m|^2$ still bounds the first-order Taylor remainder because $|\bar X-m|$ has a fixed positive lower bound. The angle error therefore differs from $(\bar X-m)/\sqrt{1-m^2}$ by $O(B^{-1})$ in expected absolute value. The standardized single outcomes have mean zero, variance one and uniformly bounded fourth moments. The Wasserstein normal approximation puts the standardized mean within $O(B^{-1})$ in $W_1$ of $t\sim\mathcal N(0,1/B)$. The arcsine derivative cancels the factor $1-m^2$ in the variance, so the comparison shift law is independent of $(x,g)$. [Ross, *Fundamentals of Stein’s Method*, Theorem 3.2](https://arxiv.org/abs/1109.1880)
 
@@ -726,7 +726,7 @@ $$
  +\frac{D}{e}\left(\frac{\sqrt\epsilon}{B}+B^{-3/2}\right)
  +\frac{1/e+\log T}{\sqrt{\epsilon B}}\right].
 $$
-In the finite-height schedule $\epsilon\asymp N^{-1}$ and $N\lesssim T^{1/4}/\sqrt{\log T}$, $B\gtrsim D_T$ copies per block suffice for the same $O(N^{-1/4})$ recovery rate.
+In the finite-height schedule $\epsilon\asymp N^{-1}$ and $N\lesssim T^{1/2}$, $B\gtrsim D_T$ copies per block suffice for the same $O(N^{-1/4})$ recovery rate.
 
 **Local normal approximation.** Write $K\sim\operatorname{Binomial}(B,p)$, $p\in[1/4,3/4]$, $q=1-p$, $v=\sqrt{Bpq}$, $h=1/v$ and $Z=(K-Bp+U)/v$. For a standard normal $G$,
 $$
