@@ -68,7 +68,7 @@
 从撤去尺子到落在单位四元数上，这条秩路线连同它在 §39.3 的射线核与 §39.4 的两点齐性，可以在下面的短片里一口气看完。
 
 ::: {.film src="axiom-omega-quaternions"}
-**没有尺子，只有比较：四元数（2 分 29 秒）。** 尺子与原点被拿走，只留两个动作：琥珀色箭头把从 $y$ 到 $x$ 的一步搬到 $z$ 上（平面示意），读数条从 $1$ 降到 $0$；这些规则本身以紫色模型标注呈现。取单位四元数 $1, -1, i, j, k$，读数表由 $1$、$\frac{1}{2}$ 与两个琥珀色的 $0$ 组成，行列式为 $\frac{1}{8}$，所以这些读数要五栏；任何非交换、链连通的结构都至少要五栏（[@thm-ch39-axiom-omega-rank-five-unit-quaternion-embedding] 第 4 款）。恰好五栏、触零且读数完备时，结构一点对一点就是单位四元数，任选的基点 $o$ 都被送到 $1$（[@thm-ch39-axiom-omega-complete-rank-five-isomorphism] 第 2 款）；画面上的 $S^3$ 只画出一个大圆，是示意。取 $x = 1$、$y = 0.6 + 0.8j$，沿相位圆相隔四分之一圈的两个读数像钟表指针的两道青色影子，相位转动时平方和始终是 $0.36$，布洛赫球上琥珀色的霍普夫像不动；这个射线核不理会相位，并等于两个旋量的玻恩权重（[@thm-ch39-axiom-omega-ray-kernel-born-weight] 第 2、4 款），把它读作概率仍是紫色的模型诠释。读数同为 $0.8$ 的两对点，商的实部都是 $0.6$，虚部是长 $0.8$ 的箭头，绕紫色转轴转四分之一圈就叠在一起；读数相同的两对点，总能由左右各乘一次互相送到（[@thm-ch39-axiom-omega-two-point-homogeneity] 第 2 款）。最后一幕画出圆周 $\cos t + i\sin t$ 上分母不超过 $65$ 的有理点与缺席的 $(1 + i)/\sqrt{2}$：去掉读数完备，有理单位四元数仍通过其余条款（手工推导反例）。片中的读数表与行列式、两个读数、商、转轴与 $p, q$ 都是屏幕上的计算。
+**没有尺子，只有比较：四元数（2 分 29 秒）。** 尺子与原点被拿走，只留两个动作：琥珀色箭头把从 $y$ 到 $x$ 的一步搬到 $z$ 上（平面示意），读数条从 $1$ 降到 $0$；这些规则本身以紫色模型标注呈现。取单位四元数 $1, -1, i, j, k$，读数表由 $1$、$\frac{1}{2}$ 与两个琥珀色的 $0$ 组成，行列式为 $\frac{1}{8}$，所以这些读数要五栏；任何非交换、链连通的结构都至少要五栏（[@thm-ch39-axiom-omega-rank-five-unit-quaternion-embedding] 第 4 款）。恰好五栏、触零且读数完备时，结构一点对一点就是单位四元数，任选的基点 $o$ 都被送到 $1$（[@thm-ch39-axiom-omega-complete-rank-five-isomorphism] 第 2 款）；画面上的 $S^3$ 只画出一个大圆，是示意。取 $x = 1$、$y = 0.6 + 0.8j$，沿相位圆相隔四分之一圈取两个读数，各自换成 $2\kappa-1$，就像钟表指针的两道青色影子，随相位转动时这两道影子的平方和始终是 $0.36$，布洛赫球上琥珀色的霍普夫像不动；这个射线核不理会相位，并等于两个旋量的玻恩权重（[@thm-ch39-axiom-omega-ray-kernel-born-weight] 第 2、4 款），把它读作概率仍是紫色的模型诠释。读数同为 $0.8$ 的两对点，商的实部都是 $0.6$，虚部是长 $0.8$ 的箭头，绕紫色转轴转四分之一圈就叠在一起；读数相同的两对点，总能由左右各乘一次互相送到（[@thm-ch39-axiom-omega-two-point-homogeneity] 第 2 款）。最后一幕画出圆周 $\cos t + i\sin t$ 上分母不超过 $65$ 的有理点与缺席的 $(1 + i)/\sqrt{2}$：去掉读数完备，有理单位四元数仍通过其余条款（手工推导反例）。片中的读数表与行列式、两个读数、商、转轴与 $p, q$ 都是屏幕上的计算。
 :::
 
 回到母公理本身，还需交代它与本节旧写法的关系。
@@ -368,7 +368,7 @@ $f$ 的 Haar 均值严格为正，故平凡表示占一维。中心群 $C$ 在�
 :::
 
 ::: proof
-第 1 款由诱导拓扑邻域交集与 $\lVert u - v\rVert^2 = 2 - 2\operatorname{Re}\langle u, v\rangle$ 得证（见[附录 E §E.2](appendix-e-s02-logic-and-quotients.md#sec-appe-logic)）。第 2 款由正算子平方根 $O = Q^{1/2}$ 与 $3\times 3$ 实格拉姆行列式展开得证（见[第 25 章](ch29-timeless-causality-and-gram-space.md)）。第 3 款前两项同 [@thm-ch39-nonlinear-ternion-representations-and-torsor] 第 1–2 款，第三项由展开 $S S^\dagger = I$ 消去对角块即得。第 4 款同 [@thm-ch39-af-gut-arc-field-unification] 与 [@thm-ch39-ternion-field-composition-and-hilbert-reprojection] 对应拓扑正合条款。完整证明由 Lean 内核检查。
+第 1 款由诱导拓扑邻域交集与 $\lVert u - v\rVert^2 = 2 - 2\operatorname{Re}\langle u, v\rangle$ 得证（见[附录 E §E.2](appendix-e-s02-logic-and-quotients.md#sec-appe-logic)）。第 2 款由正算子平方根 $O = Q^{1/2}$ 与 $3\times 3$ 实格拉姆行列式展开得证（见[第 25 章](ch29-timeless-causality-and-gram-space.md)）。第 3 款前两项同 [@thm-ch39-nonlinear-ternion-representations-and-torsor] 第 1–2 款，第三项由展开 $S S^\dagger = I$ 消去对角块即得。第 4 款的面边界圈正合见 [@thm-ch30-face-cycle-exact]，全单纯形二上链正合见 [@thm-ch39-af-gut-arc-field-unification] 与 [@thm-ch39-ternion-field-composition-and-hilbert-reprojection] 的相应条款。完整证明由 Lean 内核检查。
 :::
 
 ::: {.remark #rem-ch39-axiom-omega-prufer-cartan-bochner-literature title="普吕弗—贝尔—瑟坦三元流群、蒙哥马利—齐平定理、嘉当—米尔诺双不变度规分类与彼得—外尔正定核文献及附录 E 对齐说明"}
