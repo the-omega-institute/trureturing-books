@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d68e25793199fe0b675e0046f2e358c9fe3a8bf2",
-  "pinned_at": "2026-12-09T06:19:49Z",
+  "commit": "54af44713c0be5b958180b8f6166fd87135618dc",
+  "pinned_at": "2026-12-09T06:59:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1709,6 +1709,19 @@
       "statement_id": "sha256:ed227e8cd03bd1656ff1b56d0fe464acbe14908a8f967764e6b7d546dc59fff1",
       "line": 160,
       "signature": "theorem cos_iterate_tendsto : ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ (∀ t : ℝ, Real.cos t = t ↔ t = θ) ∧ ∀ x : ℝ, Tendsto (fun n : ℕ => Real.cos^[n] x) atTop (𝓝 θ) ∧ (∀ n : ℕ, |Real.cos^[n + 2] x - θ| ≤ Real.sin 1 ^ n * (1 - θ)) ∧ ((∀ n : ℕ, Real.cos^[n] x ≠ θ) → Tendsto (fun n : ℕ => (Real.cos^[n + 1] x - θ) / (Real.cos^[n] x - θ)) atTop (𝓝 (-Real.sin θ)))"
+    },
+    "D5/S3/Analytic/PowerSeries/DottieNewton.sharp_newton_error": {
+      "module": "D5/S3/Analytic/PowerSeries/DottieNewton",
+      "name": "D5.S3.Analytic.PowerSeries.DottieNewton.sharp_newton_error",
+      "kind": "theorem",
+      "statement_id": "sha256:ae386027ea64bcd25cfb93f560f2286a74517bb1fc7db87f20d9ac54cd171cab",
+      "line": 159,
+      "signature": "theorem sharp_newton_error (α : ℝ) (hc : Real.cos α = α) : 0 < α ∧ α < 1 ∧ (∀ x ∈ Icc (0 : ℝ) 1, newton x - α = errorFactor α x * (x - α)^2) ∧ ContinuousOn (errorFactor α) (Icc 0 1) ∧ StrictAntiOn (errorFactor α) (Icc 0 1) ∧ errorFactor α 0 = (1 - α) / α^2 ∧ errorFactor α α = α / (2 * (1 + Real.sin α)) ∧ errorFactor α 1 = (newton 1 - α) / (1 - α)^2 ∧ 0 < errorFactor α 1 ∧ (∀ c : ℝ, (∀ x ∈ Icc (0 : ℝ) 1, c * (x - α)^2 ≤ newton x - α) ↔ c ≤ errorFactor α 1) ∧ (∀ c : ℝ, (∀ x ∈ Icc (0 : ℝ) 1, newton x - α ≤ c * (x - α)^2) ↔ errorFactor α 0 ≤ c) ∧ (∀ c : ℝ, (∀ x ∈ Icc α 1, newton x - α ≤ c * (x - α",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Probability/BirkhoffPointwise.birkhoff_pointwise_ergodic": {
       "module": "D5/S3/Analytic/Probability/BirkhoffPointwise",
