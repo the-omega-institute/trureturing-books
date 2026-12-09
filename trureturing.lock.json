@@ -24577,6 +24577,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/GaussianTetrahedralLower.gaussian_density_error_lower": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/GaussianTetrahedralLower",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.gaussian_density_error_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:61717a8994efef83af02799361257c341c02d51e2f62c724e0a36a57dbf13230",
+      "line": 175,
+      "signature": "theorem gaussian_density_error_lower (Y : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) ℂ) (positive : Y.PosSemidef) (traceOne : Y.trace = 1) (G : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) GaussianInt) (d D : ℕ) (hd : 0 < d) (budget : d ≤ D) (rational : Y = (1 / (d : ℝ) : ℝ) • G.map GaussianInt.toComplex) : 2/(5 * (D : ℝ)^2) ≤ totalVariation (parameterTable 0) (densityReading Y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/RationalDistance.indexed_variation": {
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/RationalDistance",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.indexed_variation",

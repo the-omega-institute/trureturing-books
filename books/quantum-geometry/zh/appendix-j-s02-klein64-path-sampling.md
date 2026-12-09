@@ -306,7 +306,7 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 :::
 
 ::: {.proof #pf-klein64-tetra-denominator}
-设 $dY$ 的条目为整数（复情形为高斯整数）。全部胞的概率有公分母 $S=\operatorname{tr}((dY)^2)\le d^2\le D^2$。目标概率的分母均整除 $48$。由上文的精确实现障碍，至少有一个坐标与目标相差 $1/(48D^2)$ 或更多，故总变差距离亦有这个下界。
+设 $dY$ 的条目为整数（复情形为高斯整数）。全部胞的概率有公分母 $S=\operatorname{tr}((dY)^2)\le d^2\le D^2$。目标概率都是 $1/96$ 的整数倍。由上文的精确实现障碍，至少有一个坐标与目标相差 $1/(96D^2)$ 或更多，故总变差距离亦有这个下界。若只有一个高斯有理子能级，两个对称的非对角胞给出更强的下界 $2/(5D^2)$。[单子能级高斯有理下界](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/GaussianTetrahedralLower.gaussian_density_error_lower)
 
 为达到同阶上界，令 $\omega=(-1+i\sqrt3)/2$。取 $e_1$ 以及三个自旋向量 $(1,(1+i)\omega^r)/\sqrt3$，其中 $r=0,1,2$，再给每个向量 $v$ 配上正交伙伴 $(-\overline{v_2},\overline{v_1})$。异对正号向量的内积模方为 $1/3$，故八个向量归一化到迹一的 Gram 矩阵给出目标表。它可写成 $A+\sqrt3 B$，其中 $A,B$ 具有高斯有理条目。在域中固定 $i$ 并反转 $\sqrt3$ 的符号，该自同构与复共轭可交换。把它作用于 Gram 分解，所得 $A-\sqrt3 B$ 也是正半定的迹一矩阵。因此在整个 $|t|\le\sqrt3$ 段上，$A+tB$ 都是密度矩阵。由于纯度至少为 $1/8$，归一化后的各项读数在这段上是 $t$ 的 Lipschitz 函数。
 
