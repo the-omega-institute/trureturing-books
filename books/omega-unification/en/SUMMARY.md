@@ -86,6 +86,7 @@
     - [Prime-power jumps, clock calibration and stable recovery](ch03-s04-s09-prime-power-local-recovery.md)
     - [Identifying ordered clock rates from duration splits](ch03-s04-s09-clock-duration-splits.md)
   - [C.10 Composable Smoothing Windows](ch03-s04-s11-composable-smoothing-windows.md)
+    - [Hopf Vectors and Suffix-Bit Error Bounds](appendix-a-hopf-suffix-error-bounds.md)
   - [C.11 Winding certificates and critical counts for joint clock vacua](appendix-c-winding-vacua.md)
   - [C.12 First-Band Stability, Second-Band Hit Minimum, and Directional Flux](appendix-c-band-stability-and-flux.md)
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
