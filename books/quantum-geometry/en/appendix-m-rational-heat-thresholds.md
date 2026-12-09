@@ -137,6 +137,39 @@ $$
 
 They give the thresholds $-(9/8)\log3$, $-(25/24)\log(5/4)$, $-(25/16)\log(5/3)$ for $\alpha=1/3,1/5,3/5$, with triple, double, and triple critical collisions, respectively.
 
+## Modular inverses locate the collisions
+
+The threshold tells us when a collision occurs, but not how far it lies from the origin. Continue with coprime positive odd integers $p<q$. In the regular case set $b_*=\arctan(\alpha\tan a_*)$; when $q-p=2$, set $b_*=\pi/2$. Let $\ell\in\{1,\ldots,q-1\}$ be the inverse of $p$ modulo $q$, and define
+
+$$
+(r,\sigma)=
+\begin{cases}
+(\ell,1),&\ell<q/2,\\
+(q-\ell,-1),&\ell>q/2.
+\end{cases}
+\qquad
+Z_{p,q}=\pi r+\sigma b_*.
+$$
+
+Here $Z_{p,q}$ is exactly the shortest distance from the origin to any critical multiple zero. This manual formula separates two scales: the threshold margin is controlled by the denominator, while the collision location also depends on the centered modular inverse $r$.
+
+To prove the formula, put $k=(p\ell-1)/q$. The phase equation gives $z_+=\pi\ell+b_*$ and $\alpha z_+=\pi k+a_*$; since $k,\ell$ have opposite parity, both the function and derivative vanish at $z_+$. The complete phase classification above says that the regular critical multiple zeros are exactly
+
+$$
+\{\pi\ell+b_*+m\pi q,\ -\pi\ell-b_*+m\pi q:m\in\mathbb Z\}.
+$$
+
+Since $0<b_*<\pi/2$, the shortest distance is $\min(\pi\ell+b_*,\pi(q-\ell)-b_*)$. When $\ell<q/2$, the comparison follows from $\pi(q-2\ell)>2b_*$; on the other side it reverses, giving precisely the stated sign. When $q-p=2$, we have $\ell=(q-1)/2$, so the formula gives $Z_{p,q}=\pi q/2$. The two sets then coincide modulo $\pi q$: they are the previously classified triple zeros and must not be counted twice as double zeros. In every case $Z_{p,q}\le\pi q/2$, and an integer $s$ satisfies
+
+$$
+pr-qs=\sigma,\qquad
+1\le r<q/2,\qquad
+r-s\text{ is odd},\qquad
+\alpha r-s=\sigma/q.
+$$
+
+The integer $s$ may be zero. Although the original frequency is odd/odd, the integer relation locating its collision supplies an opposite-parity rational shadow.
+
 ## Denominator scale and the irrational limit
 
 Put $s=\pi/q$. For $\alpha\in K\subset(0,1)$, Taylor expansion and a uniform local inverse give
@@ -175,4 +208,70 @@ $$
 
 has only real zeros. A common zero of the factors would give $z=\pi(k+l+1)$ and $\alpha z=\pi(k-l)$, forcing $\alpha$ rational, a contradiction. Every critical zero is therefore simple.
 
-Finally, let reduced odd/odd fractions $p_n/q_n\to\alpha_0$ irrational. Such approximations can be made with nearest odd numerators over odd denominators; reduction removes only odd factors. Necessarily $q_n\to\infty$, and the uniform expansion gives $\Lambda_n\to0$. If a sequence of critical multiple zeros $z_n$ were bounded, a subsequence would tend to a real $z_0$. Joint continuity of $F_\alpha$ and its $z$ derivative in $(\alpha,t,z)$ would give $F_{\alpha_0}(0,z_0)=\partial_zF_{\alpha_0}(0,z_0)=0$, contradicting the simplicity just proved. Hence for every $R>0$, all critical multiple zeros of every sufficiently late model satisfy $|z|>R$. Local uniform convergence controls bounded regions; finite-period collision witnesses can leave them, so a simple limit is fully compatible with multiple endpoints in every finite model.
+Finally, let reduced odd/odd fractions $p_n/q_n\to\alpha_0$ irrational. Such approximations can be made with nearest odd numerators over odd denominators; reduction removes only odd factors. Necessarily $q_n\to\infty$, and the uniform expansion gives $\Lambda_n\to0$. The inverse formula explains the escape directly: if $r_n$ were bounded on a subsequence, then $\alpha_nr_n-s_n=\sigma_n/q_n$ would also bound the integers $s_n$. A further subsequence would fix $r,s,\sigma$, and the limit would give $\alpha_0r=s$, a contradiction. Thus $r_n\to\infty$, and $Z_n\ge\pi r_n-\pi/2\to\infty$. Hence for every $R>0$, all critical multiple zeros of every sufficiently late model satisfy $|z|>R$. Local uniform convergence controls bounded regions; finite-period collision witnesses can leave them, so a simple limit is fully compatible with multiple endpoints in every finite model.
+
+More precisely, the phase expansion gives $b_*=\alpha\pi/(dq)+O_K(q^{-3})$. Combining this with the threshold expansion and $r/q<1/2$ gives the uniform formula
+
+$$
+Z_{p,q}\sqrt{\tau_*}
+=\frac{\pi^2}{\sqrt2\,d}\frac rq+O_K(q^{-2}).
+$$
+
+The square root has relative error $O_K(q^{-2})$, which retains its order after multiplication by bounded $r/q$; the phase correction $b_*\sqrt{\tau_*}$ has the same order. Knowing only $\tau_*\asymp q^{-2}$ therefore does not determine the growth rate of collision height.
+
+## Continued fractions distinguish two escape scales
+
+Let $P_n/Q_n$ be the ordinary continued-fraction convergents of a fixed irrational $\alpha_0\in(0,1)$. Start with $P_{-1}=1,P_0=0,Q_{-1}=0,Q_0=1$, and use $X_n=a_nX_{n-1}+X_{n-2}$ for both integer sequences. At sufficiently large odd/odd indices, the determinant identity gives
+
+$$
+\begin{aligned}
+P_nQ_{n-1}-P_{n-1}Q_n&=(-1)^{n-1},\\
+r_n&=\min(Q_{n-1},Q_n-Q_{n-1}),\\
+Z_n&=\pi\min(Q_{n-1},Q_n-Q_{n-1})+O_{\alpha_0}(Q_n^{-1}).
+\end{aligned}
+$$
+
+The two candidate residues sum to the odd number $Q_n$, so they cannot tie. If $a_n\ge2$, then $r_n=Q_{n-1}$; if $a_n=1$ and $n\ge3$, then $r_n=Q_{n-2}$. A large $a_n$ can therefore make the normalized height tend to zero, but is not necessary: $a_n=1$ with a large preceding partial quotient can do so too.
+
+**A lower bound with controlled approximation quality.** Suppose the fixed $\alpha_0$ satisfies $|\alpha_0r-s|\ge c/r$ for some $c>0$ and all integers $r\ge1,s$, and put $\epsilon=|p/q-\alpha_0|$. The integer relation gives $c\le\epsilon r^2+r/q$. Under the additional bound $\epsilon q^2\le M$ for fixed $M>0$, solve the quadratic inequality in $x=r/q\ge0$ to obtain
+
+$$
+r\ge Lq,\qquad
+L=\frac{2c}{1+\sqrt{1+4Mc}}>0,\qquad
+\pi Lq-\pi/2\le Z_{p,q}\le\pi q/2.
+$$
+
+Along an infinite sequence of such approximations tending to $\alpha_0$, the collision height $Z_{p,q}$ consequently has order $\tau_*^{-1/2}$. The quality bound is a separate premise: bad approximability alone does not control how poorly arbitrary fractions are chosen. Convergents satisfy $M=1$, but we do not assume that infinitely many of them are odd/odd.
+
+For example, the odd/odd indices for $\alpha_0=(\sqrt5-1)/2=[0;1,1,\ldots]$ are exactly $n\equiv1\pmod3$. Omit $n=1$. The Fibonacci recurrence gives $Q_{n-2}/Q_n\to\alpha_0^2$: explicitly, $Q_n=(\varphi^{n+1}-(-\varphi)^{-n-1})/\sqrt5$, where $\varphi=1/\alpha_0$, as follows by checking the initial values and recurrence. Since $1-\alpha_0^2=\alpha_0$, the normalized formula gives the positive limit
+
+$$
+\lim_{n\equiv1\ (3)}Z_n\sqrt{\tau_n}
+=\frac{\pi^2\alpha_0}{\sqrt2}.
+$$
+
+**Slow escape for one fixed computable irrational.** In contrast, take $a_1=a_2=a_3=1$ and recursively define
+
+$$
+a_n=
+\begin{cases}
+2Q_{n-1}^{\,n}+1,&n\equiv1\pmod3,\\
+1,&\text{otherwise},
+\end{cases}
+\qquad n\ge4.
+$$
+
+Every partial quotient is odd. Modulo two, the convergent vectors cycle through $(0,1),(1,1),(1,0)$, so exactly the indices $n\equiv1\pmod3$ are odd/odd. The first selected term is $327/491$; after finitely many initial terms, all convergents lie in $(1/2,3/4)$. The infinite positive tail defines one irrational in this interval: the nested intervals between consecutive convergents shrink to a point, while a rational limit $A/B$ would contradict the strict error bound $|\alpha_0-P_n/Q_n|<1/(Q_nQ_{n+1})$ and the separation bound $1/(BQ_n)$ for distinct rationals. The infinite positive tail ensures that the limit is no finite convergent. This integer recursion computes a name for the real number by shrinking the intervals below any requested positive rational tolerance; no efficient complexity bound is claimed.
+
+At the selected indices $r_n=Q_{n-1}$ and $Q_n>Q_{n-1}^{n+1}$. The uniform expansion on a fixed compact interval therefore gives, for every fixed $\eta>0$,
+
+$$
+\begin{aligned}
+Z_n&\asymp Q_{n-1}\longrightarrow\infty,\\
+Z_n\tau_n^\eta
+&\le C_\eta Q_{n-1}Q_n^{-2\eta}
+\le C_\eta Q_{n-1}^{1-2\eta(n+1)}\longrightarrow0.
+\end{aligned}
+$$
+
+For the last step, take $n$ large enough that the exponent is at most $-1$. Thus, for this same irrational limit, every $\eta>0$ and $C>0$, an eventual bound $Z_n\ge C\tau_n^{-\eta}$ fails on the selected subsequence. These manual conclusions locate the endpoint collisions of rational approximants. They neither identify $Z_n$ with the first nonreal zero of the limiting irrational model at time $-\tau_n$ nor establish an escape rate or zero simplicity for the arithmetic family $H_t$.
