@@ -171,6 +171,25 @@ $$
 
 If $r\le4h$, then $e=0$, $0\le s\le2h$, and $s\le h+a$; if $r\ge4h$, then $s=0$, $0\le e\le h$, and $e\le h+a$. In both cases $s+e\le h+a$ and $0\le b,c\le h$, so all seven reports are nonnegative and $r=3s+4d+5e$. The vectors $(1,1,1,-1,0)$, $(0,1,0,0,0)$, and $(0,0,0,0,1)$ have $h=1$ and respectively $r=2,3,5$, proving sharpness of the general lower bound, the $a=0$ lower bound, and the upper bound, without asserting arithmetic realization. The vector $(0,-1,1,1,0)$ also satisfies all seven reports, with $a=0,h=1,r=4$, but has a three-dimensional Artin pole. Even a simple zero of this input therefore need not exclude on-line Artin poles.
 
+**Central parity and the minimal double-zero obstruction (manual derivation).** The preceding simple-zero model belongs at a noncentral point on the line; $s=1/2$ has an additional functional-equation constraint. With the [completion convention below](#sec-ou-appb-a5-conductor-comparison), quadratic conductor-discriminant and induction at each infinite place give the full meromorphic identity $\Lambda_{E_2}=\Lambda_{F_2}\Lambda_H$: a split real place contributes $\Gamma_{\mathbb R}(s)$, a real place becoming complex contributes $\Gamma_{\mathbb R}(s+1)$, and a complex place contributes $\Gamma_{\mathbb C}(s)$. The classical completed Dedekind functional equations have sign $+1$, so meromorphic division gives $\Lambda_H(s)=\Lambda_H(1-s)$; $\Lambda_k$ and $\Lambda_M/\Lambda_k$ are likewise symmetric about $1/2$. This divides germs rather than point values at zeros and requires no GRH.
+
+The conductor and gamma factors are analytic units near $1/2$ and preserve orders. For a nonzero holomorphic germ $f(t)=t^m u(t)$ with $u(0)\ne0$ and $f(-t)=f(t)$, cancel $t^m$ off zero and let $t\to0$ to obtain $(-1)^m=1$. Together with the established strip holomorphy, this makes central $a,h,r$ nonnegative even integers; order zero is allowed. The **exact projection** of the seven nonnegative reports with these three central parity conditions is
+
+$$
+a,h,r\in 2\mathbb Z_{\ge0},\qquad
+\max(2h,3h-a)\le r\le5h.
+$$
+
+Necessity follows from the existing order bounds and the parity just proved. For sufficiency, halve any admissible triple, apply the preceding integer construction, and double all five coordinates. Thus every Artin coordinate can be even; the additional even-order conditions for intermediate-field zetas do not shrink this projection. It classifies germs under these constraints, not actual arithmetic central zeros.
+
+The pole obstruction survives even at the smallest positive central detector order $h=2$. Take
+
+$$
+(a,b,c,d,e)=(0,-2,2,2,0),\qquad h=2,\qquad r=8.
+$$
+
+The seven reports are exactly $(0,0,2,0,2,0,4)$. With $t=s-1/2$, the completed local germs $(1,t^{-2},t^2,t^2,1)$ are reflection-even and satisfy every induced product identity and nonnegative subgroup report, yet the $\chi_3$ factor has a pole of order two. Dividing by the completion units preserves the orders. At $a=0,h=2$, the projected possibilities are exactly $r=6,8,10$; this model attains the middle value. It supplies no arithmetic Euler-product realization and prescribes no complete set of Artin root numbers for a fixed extension; the conclusion is that central parity still does not eliminate on-line poles.
+
 Minimality of fifteen is restricted to the universal observation model of a **single Hecke function induced from a subgroup linear character**. By Lagrange, proper subgroup orders above four can only be $5,6,10,12,15,20,30$; the last three would embed the simple group $A_5$ into a symmetric group of order below sixty through the coset action, so are impossible. An order-twelve subgroup must fix a point in the natural five-point action and is therefore $A_4$; order-ten and order-six subgroups normalize their unique Sylow five- and three-subgroups, giving $D_5,S_3$. Thus the complete induced rows at field indices below fifteen are as follows, listing repeated conjugate-character rows once.
 
 | Field index | Subgroup | Induced rows |
