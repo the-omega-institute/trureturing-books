@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "47dc72ab1283d9784e37c7c28ba7f14b1456a7fb",
-  "pinned_at": "2026-12-09T20:50:49Z",
+  "commit": "19b6fd102ea2650da43ba6e124f79a6314815c73",
+  "pinned_at": "2026-12-09T21:55:56Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1335,6 +1335,19 @@
       "statement_id": "sha256:03966d9b7e7de86fafb1660341879ce3bf1fa48b16af0a7656a4c8db74e86110",
       "line": 52,
       "signature": "theorem finite_moment_readout_injective {n : ℕ} {nodes : Fin n → K} (hNodes : Function.Injective nodes) : Function.Injective (finiteMomentReadout nodes)"
+    },
+    "D5/S3/Analytic/GoldenTomography/ShortMomentInvariance.short_moment_escape": {
+      "module": "D5/S3/Analytic/GoldenTomography/ShortMomentInvariance",
+      "name": "D5.S3.Analytic.GoldenTomography.ShortMomentInvariance.short_moment_escape",
+      "kind": "theorem",
+      "statement_id": "sha256:0d8e5a6cefd5b18223abe1201364882891955e860d7df4baf6a833459a35920c",
+      "line": 72,
+      "signature": "theorem short_moment_escape : let observe : (p : MomentProblem.{u}) → (Fin p.n → p.K) → (Fin p.m → p.K)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Interpolation/ConcaveKernelDividedDifference.three_node_slope_sub_slope_neg_of_lobe_bound": {
       "module": "D5/S3/Analytic/Interpolation/ConcaveKernelDividedDifference",
@@ -22192,7 +22205,7 @@
       "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitOutputDisk.reaches_iff_disk",
       "kind": "theorem",
       "statement_id": "sha256:0e0595107abfbc4bfc76df7cc588f0ca2eb52aeafc4574fc96e6751a86b5f0ae",
-      "line": 738,
+      "line": 681,
       "signature": "theorem reaches_iff_disk (n : ℕ) (c x z : ℝ) : let readout",
       "axioms": [
         "Classical.choice",
