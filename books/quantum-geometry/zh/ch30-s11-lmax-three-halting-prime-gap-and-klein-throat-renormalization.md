@@ -1,16 +1,16 @@
-# 30.11 八分球 $L_{\max} = 3$ 五重停机判据、$L = 4$ 素数谱断口与克莱因喉道重整 {#sec-ch30-lmax-three-halting-prime-gap-and-klein-throat-renormalization}
+# 30.11 八分球的三层模型截止、$L = 4$ 素数谱断口与克莱因喉道重整 {#sec-ch30-lmax-three-halting-prime-gap-and-klein-throat-renormalization}
 
 > *“在 $L_{\max} = 3$（$\varepsilon_{\mathrm{self}} = \frac{1}{8}$）处停机，绝非为了迁就视觉展示而随意设定的 UI 上限，而是因为在八分球原胞 $\mathcal{E}_{1/8}$ 上，$L = 3$ 恰好是孔径对齐、三阶幂零微积分、对称破缺封底、$64$ 态逻辑门双射与‘连续无缺口素数谱’五条独立数学定律同时锁死的唯一本原临界点；一旦不经重整强行跨入 $L = 4$，纯几何中点分裂就会当场撕开第一道素数寄存器断口（跳过 $31, 37, 47$），违背完备信息无缺口原则。”*
 
-在[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)第五张实验卡中，八分球的有理剖分演示在 $L=3$ 截止。每次边和剖分将一个三角胞分为四个，门深度 $L$ 是从根胞出发所作的剖分次数。这里比较五项读数为何在所选模型的第三层汇合，并计算同一标架下再剖分一次时出现的素数断口。[§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)的本源注意力模型提供背景。
+在[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)第五张实验卡中，八分球的有理剖分演示在 $L=3$ 截止。每次边和剖分将一个三角胞分为四个，门深度 $L$ 是从根胞出发所作的剖分次数。下文逐项交代题记中各读数的来由。本节取第三层作为单帧的模型截止，边和剖分在任意有限深度都有定义。这里的 $\varepsilon_{\mathrm{self}}=\frac18$ 取自根胞的面积份额，六素数乘积 $M_6$ 则记录本节的素因子谱。§30.7 另有一个以 $1/M_\Omega$ 为阈值的径向截止公式。若在那个公式中取 $M_\Omega=M_6$，所得径向深度是 $14$。本节在同一固定标架下比较第三层和再剖分一次所得的第四层。[§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)的本源注意力模型提供背景。
 
-在展开推导之前，我们严明本节的**四层认识论契约**：第一，支撑二阶有理射流三阶幂零律、自对偶腰环二阶射流、正交三射线四分之一体积余量、优先级 FRACTRAN 可执行步进与单步确定性及停机延步稳定、赫维茨十二晶核加倍模方恒四与无选择公理单纯二上链正合判据的 $8$ 条纯 `OmegaMath` 定理，在本版锁文件解析出的提交上传递公理闭包严格为空集（`axioms = []`），汇入 [@thm-ch30-lmax-three-omega-axiom-free-anchors] 并佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章；第二，支撑三射线格拉姆非负、射影圆保真互补与非零整缩放不变、双侧单位四元数换号核、欧几里得素数逃逸、有号素因子账本与正有理乘法群双射、素数阶乘余数单射反混叠充要门槛、各向同性史瓦西喉道反演等距、圆周双覆叠 $360^\circ$ 翻叶提升及泛螺线管喉道转移一上链恒等式的 $10$ 条通用冻结定理汇入 [@thm-ch30-lmax-three-prime-throat-hexagram-anchors]，佩戴绿色 **`LEAN ✓`** 徽章；第三，$\mathbb{F}_2^3 / \langle(1,1,1)\rangle \cong \mathbb{F}_2^2$ 陪集本原性证明（未约分 `split4` 在任意深度恒保 $\gcd(x,y,z) \equiv 1$ 与 $x^2+y^2+z^2 \equiv 1, 2 \pmod 4$）、稳定子破缺链 $S_3 \to C_s \to C_1 \to C_1$ 轨道计数（`1 → 2 → 5 → 15`）与首枚手性胞 $T_{1,2}$ 四子胞行列式、$L = 3$ 连续六素数谱 $\mathcal{P}_3 = \{2,3,5,7,11,13\}$（$M_6 = 30{,}030$）对比 $L = 4$ 三素数断口 $\{31, 37, 47\}$ 以及 $\kappa = \frac{81}{130}$ 喉道回流核算归入 **`手工推导` / `NUM`**（[@ex-ch30-lmax-three-prime-corridor-and-chiral-split-audit]）；第四，五重 $L_{\max} = 3$ 停机锁与克莱因喉道 `Output(L = 3) ≡ Input(L' = 0)` 四拍原胞呼吸模型（[@def-ch30-lmax-three-throat-renormalization-cycle]）属 **`MODEL`**，勒让德—高斯三平方和定理、斯特恩—布罗科特中位树、康威 FRACTRAN 与克莱因不可定向缝合单列于 [@rem-ch30-lmax-three-legendre-stern-brocot-audit]（`文献结果`），连续统四维引力动力学（[@prob-ch34-gravity-dynamics-and-coupling]）、视界幺正性（[@prob-appendix-d-time-horizon]）与分形视界纠缠标度（[@prob-ch39-p2e-fractal-horizon]）严格保持 **`OPEN`**。
+在展开推导之前，我们严明本节的**四层认识论契约**：第一，支撑二阶有理射流三阶幂零律、自对偶腰环二阶射流、正交三射线四分之一体积余量、优先级 FRACTRAN 可执行步进与单步确定性及停机延步稳定、赫维茨十二晶核加倍模方恒四与无选择公理单纯二上链正合判据的 $8$ 条纯 `OmegaMath` 定理，在本版锁文件解析出的提交上传递公理闭包严格为空集（`axioms = []`），汇入 [@thm-ch30-lmax-three-omega-axiom-free-anchors] 并佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章；第二，支撑三射线格拉姆非负、射影圆保真互补与非零整缩放不变、双侧单位四元数换号核、欧几里得素数逃逸、有号素因子账本与正有理乘法群双射、素数阶乘余数单射反混叠充要门槛、各向同性史瓦西喉道反演等距、圆周双覆叠 $360^\circ$ 翻叶提升及泛螺线管喉道转移一上链恒等式的 $10$ 条通用冻结定理汇入 [@thm-ch30-lmax-three-prime-throat-hexagram-anchors]，佩戴绿色 **`LEAN ✓`** 徽章；第三，$\mathbb{F}_2^3 / \langle(1,1,1)\rangle \cong \mathbb{F}_2^2$ 陪集本原性证明（未约分 `split4` 在任意深度恒保 $\gcd(x,y,z) \equiv 1$ 与 $x^2+y^2+z^2 \equiv 1, 2 \pmod 4$）、稳定子破缺链 $S_3 \to C_s \to C_1 \to C_1$ 轨道计数（`1 → 2 → 5 → 15`）与首枚手性胞 $T_{1,2}$ 四子胞行列式、$L = 3$ 连续六素数谱 $\mathcal{P}_3 = \{2,3,5,7,11,13\}$（$M_6 = 30{,}030$）对比 $L = 4$ 三素数断口 $\{31, 37, 47\}$ 以及 $\kappa = \frac{81}{130}$ 喉道回流核算归入 **`手工推导` / `NUM`**（[@ex-ch30-lmax-three-prime-corridor-and-chiral-split-audit]）；第四，选定的三层截止 $L_{\max} = 3$与克莱因喉道 `Output(L = 3) ≡ Input(L' = 0)` 四拍原胞呼吸模型（[@def-ch30-lmax-three-throat-renormalization-cycle]）属 **`MODEL`**，勒让德—高斯三平方和定理、斯特恩—布罗科特中位树、康威 FRACTRAN 与克莱因不可定向缝合单列于 [@rem-ch30-lmax-three-legendre-stern-brocot-audit]（`文献结果`），连续统四维引力动力学（[@prob-ch34-gravity-dynamics-and-coupling]）、视界幺正性（[@prob-appendix-d-time-horizon]）与分形视界纠缠标度（[@prob-ch39-p2e-fractal-horizon]）严格保持 **`OPEN`**。
 
 ---
 
-## 30.11.1 自指孔径对齐（$2^{-3} = \frac{1}{8}$）、三阶射流幂零 $\eta^3 \equiv 0$ 与 $S_3 \to C_s \to C_1 \to C_1$ 手性破缺封底 {#sec-ch30-11-1}
+## 30.11.1 名义孔径、二阶射流与手性胞的初现 {#sec-ch30-11-1}
 
-我们先将支撑三阶射流幂零截断、正交角胞曲率余量、三步确定性停机稳定、赫维茨晶核模方与单纯上链精确拼接的八条严格零公理定理（在本版锁文件解析出的提交上满足 `axioms = []`）正式定格，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
+我们先将支撑三阶射流幂零截断、正交角胞曲率余量、FRACTRAN 单步确定性与停机后稳定、赫维茨晶核模方与单纯上链精确拼接的八条严格零公理定理（在本版锁文件解析出的提交上满足 `axioms = []`）正式定格，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
 
 ::: {.theorem #thm-ch30-lmax-three-omega-axiom-free-anchors title="零公理二阶射流三阶幂零与腰环二阶射流、正交三射线四分之一余量与赫维茨晶核、FRACTRAN 步进确定性与停机延步稳定及单纯二上链正合定理组" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"}
 在 `OmegaMath` 零公理二阶射流微积分、四元数巴格曼合成、赫维茨与 FRACTRAN 自动机及单纯上边缘模块中，以下四组八项无公理命题严格成立：
@@ -30,24 +30,24 @@
 第 3 款对有限分数表结构归纳：首枚满足分母整除的指令唯一确定商状态，无匹配指令时 `Halts` 使后续任意 `extra` 步恒保持原状态；第 4 款以显式顶点锥同伦 $e(x, y) := F(\mathrm{base}, x, y)$ 配合上链恒等式 $d_1 H_2 + H_3 d_2 = \mathrm{id}$ 无选择公理地完成充要互推。完整证明由 Lean 内核检查。
 :::
 
-**第一重停机定律：自指孔径对齐（$2^{-3} = \frac{1}{8}$）与三拍 FRACTRAN 幂等锁（`MODEL` + `LEAN ✓ · 无公理`）。** 回顾[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)，三刀正交记忆切割将单位球面八等分，使单枚极小圆弧信息原胞 $\mathcal{E}_{1/8}$ 本身占据全球立体角份额 $\varepsilon_{\mathrm{self}} := \operatorname{Vol}(\mathcal{E}_{1/8})/\operatorname{Vol}(S^2) = (\frac{1}{2})^3 = \frac{1}{8}$。当沿着二进尺度阶梯 $r_L = 2^{-L}$ 对母原胞做自相似再切分时，$L = 1$（$r_1 = \frac{1}{2}$）与 $L = 2$（$r_2 = \frac{1}{4}$）尚未触及母原胞自身的定义孔径，而 **$L = 3$ 恰好是子胞线性孔径 $r_L = 2^{-L}$ 精确撞上母原胞自指分辨率底限 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$ 的唯一整数深度**；将三阶预算写成初态 $n_0 = 3^3 = 27$ 送入单指令有理自动机 `PROG = [2/3]`，每剥离一枚素因子 $3$ 即折算为一步二进减半，确定性地走完三拍并在 $8 = 2^3$ 处永久停机（[`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)、[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）：
+**孔径对齐（$2^{-3}=\frac18$，`MODEL`）与 FRACTRAN 轨迹（`手工推导`）。** 三道正交切割把单位球面八等分，根胞 $\mathcal{E}_{1/8}$ 占球面面积的 $\frac18$。模型令名义二进线尺度 $r_L=2^{-L}$ 与这份面积比例在数值上相等，解得 $L=3$。边和分点一般不等分圆弧。第三层 $\mathbf e_1$ 到 $\mathbf e_2$ 的边上，$(3,1,0)$ 与 $(2,1,0)$ 两个相继分点距 $\mathbf e_1$ 分别约 $18.4^\circ$ 与 $26.6^\circ$。把选定的步数写进 FRACTRAN 初态 $3^k$，程序 `[2/3]` 在 $j$ 步后读出 $2^j3^{k-j}$（$0\le j\le k$），恰在第 $k$ 步停机。取 $k=3$ 得下列轨迹。[@thm-ch30-lmax-three-omega-axiom-free-anchors] 第 3 款的 `LEAN ✓ · 无公理` 结论是通用的单步等价、确定性及停机后延步稳定性。
 
 $$
-r_L \;=\; 2^{-L} \;=\; \varepsilon_{\mathrm{self}} \;=\; \left(\frac{1}{2}\right)^3 \;=\; \frac{1}{8} \;\Longleftrightarrow\; L \;=\; L_{\max} \;=\; 3, \qquad 27 \;\xrightarrow{\times \frac{2}{3}}\; 18 \;\xrightarrow{\times \frac{2}{3}}\; 12 \;\xrightarrow{\times \frac{2}{3}}\; 8 \;\xrightarrow{\;3 \nmid 8\;}\; 8.
+r_L=\varepsilon_{\mathrm{self}}=\frac18\ \Longleftrightarrow\ L=3,\qquad 27\xrightarrow{\times\frac23}18\xrightarrow{\times\frac23}12\xrightarrow{\times\frac23}8\quad(3\nmid8).
 $$
 
-下面在第一张预设实验卡中检验孔径对齐 $2^{-3} = \frac{1}{8}$ 与 `27 → 18 → 12 → 8` 三拍幂等停机锁：
+第一张预设实验卡并排显示面积份额与名义线尺度的对齐，以及从 $27$ 出发的 FRACTRAN 轨迹。
 
 ::: {.viz src="octant-lmax-three-prime-gap-throat-sandbox" preset="aperture-eighth-and-fractran-halting-lock" height="540"}
 **自指孔径对齐（$2^{-3} = \frac{1}{8} = \operatorname{Vol}(\mathcal{E}_{1/8})/\operatorname{Vol}(S^2)$）与 FRACTRAN `[2/3]` 三拍停机锁实验卡（`aperture-eighth-and-fractran-halting-lock`）。** 舞台左侧三刀正交切割依次将单位球体积按 $1 \to \frac{1}{2} \to \frac{1}{4} \to \frac{1}{8}$ 折半收缩至紫色球面八分原胞 $\mathcal{E}_{1/8}$，墨色二进标尺 $2^{-L}$ 同步减半至刻度 $\frac{1}{8}$ 停机缺口；右侧两根青色素数寄存器柱 $3$ 与 $2$ 同步演示 `PROG = [2/3]` 由 $27 = 3^3 \to 18 \to 12 \to 8 = 2^3$ 三拍停机，继续步进恒留在不动点 $8$（蓝色 `LEAN ✓ · 无公理` 锚定 [`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)、[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic) 与 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）。
 :::
 
-**第二重停机定律：二阶有理射流幂零截断 $\eta^3 \equiv 0$ 与 $S_3 \to C_s \to C_1 \to C_1$ 手性破缺封底（`MODEL` + `手工推导`）。** 在微分代数侧，[@thm-ch30-lmax-three-omega-axiom-free-anchors] 第 1 款表明二阶有理射流环 $\mathcal{J}_2(\mathbb{Q}) = \mathbb{Q}[\eta]/(\eta^3)$ 恰好由零阶值、一阶切向斜率与二阶法向曲率三槽基 $\{1, \eta, \eta^2\}$（对应 `{0, 1/2, 1}` 处的 $\langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$）完备承载圆弧曲率，第四槽高阶余项被幂零律 $\eta^3 \equiv 0$（[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）当场归零。与之惊人同构的是，在 $\mathcal{E}_{1/8}$ 上对三轴整顶点三元组 $T = (a, b, c)$ 施行未约分边和四分剖分 $\operatorname{split}_4(T) = \{(a, a+b, a+c),\, (a+b, b, b+c),\, (a+c, b+c, c),\, (a+b, b+c, c+a)\}$ 时，三极置换群 $S_3$（阶数 $6$）下的子胞稳定子群沿深度恰好走完四级破缺链并在 **$L = 3$ 触及平凡群地板 $C_1$**：
+**射流阶数（`MODEL`）与稳定子计数（`手工推导`）。** 选定二阶有理射流商 $\mathcal{J}_2(\mathbb{Q})=\mathbb{Q}[\eta]/(\eta^3)$ 后，保留的三个系数对应 $1,\eta,\eta^2$，三次项归零。一般地，截到 $n$ 阶给出 $\eta^{n+1}=0$。[@thm-ch30-lmax-three-omega-axiom-free-anchors] 第 1 款验证二阶射流中的三次幂零，并给出腰点保真度的三个系数。在 $\mathcal{E}_{1/8}$ 上对整顶点三元组 $T = (a, b, c)$ 作未约分边和四分剖分 $\operatorname{split}_4(T) = \{(a, a+b, a+c),\, (a+b, b, b+c),\, (a+c, b+c, c),\, (a+b, b+c, c+a)\}$，便可逐层对照坐标置换群 $S_3$ 下的子胞稳定子。
 
 1. **$L = 0$（各向同性母胞，$S_3$）**：仅 $1$ 枚正交原胞 $T_0 = (\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$，稳定子为全群 $S_3$，$\operatorname{detGram3}(T_0) = 1$，共 $1$ 种曲率类、$0$ 枚手性胞；
 2. **$L = 1$（镜面反射破缺，$S_3 \to C_s$）**：裂变为 $4$ 枚子胞、$2$ 种无手性有理曲率类——$1$ 枚倒置中心等边胞 $((1,1,0),(0,1,1),(1,0,1))$（$\operatorname{detGram3} = \frac{1}{2}$，保 $S_3$）与 $3$ 枚顶角直角胞（$\operatorname{detGram3} = \frac{1}{4}$，[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)，保单镜面稳定子 $C_s \cong \mathbb{Z}_2$），手性胞仍为 $0$；
 3. **$L = 2$（手性破缺初生，$C_s \to C_1$）**：裂变为 $16$ 枚子胞、$5$ 种有理曲率类——$1$ 枚中心 $S_3$ 胞（$\operatorname{detGram3} = \frac{2}{27}$）、三族共 $3 \times 3 = 9$ 枚镜面对称 $C_s$ 胞（$\operatorname{detGram3} \in \{\frac{1}{18}, \frac{1}{25}, \frac{2}{75}\}$），以及**首枚严格手性球面三角形** $T_{1,2} = ((1,1,0), (2,1,1), (2,1,0))$（三顶点模方依次为 $2, 6, 5$，$\lvert\det\rvert = 1$，故 $\operatorname{detGram3}(T_{1,2}) = \frac{1}{2\cdot 6\cdot 5} = \frac{1}{60}$，稳定子降至平凡群 $C_1$，在 $S_3$ 作用下张成左旋 $3$ 枚 $\oplus$ 右旋 $3$ 枚共 $6$ 枚对映异构轨道）；
-4. **$L = 3$（手性破缺封底，$C_1 \to C_1$）**：裂变为 $64$ 枚子胞、$15$ 种有理曲率类（$1$ 枚中心 $S_3$ 胞 $+ 7 \times 3 = 21$ 枚镜面 $C_s$ 胞 $+ 7 \times 6 = 42$ 枚手性 $C_1$ 胞），其中手性母胞 $T_{1,2}$ 经边和 $(3,2,1), (4,2,1), (3,2,0)$（模方 $14, 21, 13$）一分为四，四枚子胞 `4/4` 全数保持互异严格手性（$C_1 \to C_1$），精确有理格拉姆行列式依次为：
+4. **$L = 3$（手性子胞继续细分，$C_1 \to C_1$）**：裂变为 $64$ 枚子胞、$15$ 种有理曲率类（$1$ 枚中心 $S_3$ 胞 $+ 7 \times 3 = 21$ 枚镜面 $C_s$ 胞 $+ 7 \times 6 = 42$ 枚手性 $C_1$ 胞），其中手性母胞 $T_{1,2}$ 经边和 $(3,2,1), (4,2,1), (3,2,0)$（模方 $14, 21, 13$）一分为四，四枚子胞 `4/4` 全数保持互异严格手性（$C_1 \to C_1$），精确有理格拉姆行列式依次为：
 
 $$
 \begin{aligned}
@@ -56,7 +56,7 @@ S_3\;(1\text{ 类},\, L=0) &\;\xrightarrow{L=1}\; C_s\;(2\text{ 类}) \;\xrighta
 \end{aligned}
 $$
 
-最小稳定子在 $L=2$ 已是 $C_1$。第三层的检验是所列 $T_{1,2}$ 的四个子胞均保持平凡稳定子。其余分枝仍可具有非平凡对称性，边和剖分也在任意有限深度有定义：
+平凡稳定子 $C_1$ 在 $L=2$ 首次出现。第三层中，所列 $T_{1,2}$ 的四个子胞继续保持平凡稳定子，别的分枝仍可保有非平凡对称性。第四层照常细分，可数出 $210$ 枚平凡稳定子胞。
 
 | 剖分深度 $L$ | 总胞数 $4^L$ | 稳定子轨道分解（$S_3 \oplus C_s \oplus C_1$） | 精确有理 `detGram3` 曲率类集合 | 手性子胞占比 |
 | :---: | :---: | :---: | :--- | :---: |
@@ -65,7 +65,7 @@ $$
 | $L = 2$ | $16$ | $1 \times S_3 \oplus 3 \times 3_{C_s} \oplus 1 \times 6_{C_1}$（$5$ 类） | $\{\frac{2}{27},\; \frac{1}{18},\; \frac{1}{25},\; \frac{2}{75},\; \frac{1}{60}\}$ | $6 / 16$ |
 | $L = 3$ | $64$ | $1 \times S_3 \oplus 7 \times 3_{C_s} \oplus 7 \times 6_{C_1}$（$15$ 类） | 含 $T_{1,2}$ 四手性子胞 $\{\frac{2}{1911},\; \frac{1}{364},\; \frac{1}{1764},\; \frac{1}{1365}\}$ 共 $15$ 值 | $42 / 64$ |
 
-下面在第二张预设实验卡中观察 $\eta^3 \equiv 0$ 射流截断与 $S_3 \to C_s \to C_1 \to C_1$ 手性破缺封底：
+第二张预设实验卡并列展示选定的二阶射流与 $T_{1,2}$ 的四个手性子胞。
 
 ::: {.viz src="octant-lmax-three-prime-gap-throat-sandbox" preset="jet-cubic-nilpotency-and-chiral-c1-floor" height="540"}
 **二阶射流三阶幂零律 $\eta^3 \equiv 0$ 与 $S_3 \to C_s \to C_1 \to C_1$ 手性子胞破缺封底实验卡（`jet-cubic-nilpotency-and-chiral-c1-floor`）。** 舞台左侧渲染紫色八分球弧壳 $\mathcal{E}_{1/8}$ 四级剖分与手性子胞放大视窗（青色标示 $S_3$ 等边中心核、淡紫色标示 $C_s$ 镜面角胞、紫色标示首枚手性母胞 $T_{1,2}$ 及其在 $L = 3$ 裂变出的四枚互异 $C_1$ 手性子胞谱系 $\frac{2}{1911}, \frac{1}{364}, \frac{1}{1764}, \frac{1}{1365}$、品红色标示镜面对映异构伴胞、墨色绘制坐标轴与剖分棱线），右侧并列射流阶梯 $1, \eta, \eta^2$ 与墨色半透明线框第四槽 $\eta^3 \equiv 0$（蓝色 `LEAN ✓ · 无公理` 锚定 [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 与 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）。
@@ -73,9 +73,9 @@ $$
 
 ---
 
-## 30.11.2 双侧 $64$ 卦门双射（$4^3 = 8_L \times 8_R = 64$）与连续六素数谱封顶对比 $L = 4$ 素数断口 $\{31, 37, 47\}$ {#sec-ch30-11-2}
+## 30.11.2 第三层的 $64$ 个地址、六素数前缀与第四层断口 $\{31, 37, 47\}$ {#sec-ch30-11-2}
 
-为了严格刻画 $L = 3$ 的 $64$ 门寄存器双射、连续六素数谱无缺口封顶与克莱因喉道几何反演，我们将本版锁文件解析出的提交上冻结的十条通用定理汇入第二座定理框，统一佩戴绿色 **`LEAN ✓`** 徽章：
+下列定理组给出四元数换号、素因子分解、余数读出与喉道反演所用的通用结论，均在本版锁文件解析出的提交上冻结，并佩戴绿色 **`LEAN ✓`** 徽章。
 
 ::: {.theorem #thm-ch30-lmax-three-prime-throat-hexagram-anchors title="三射线格拉姆非负与射影圆保真缩放、双侧四元数换号核、欧几里得素数逃逸与有理素因子账本、素数阶乘单射门槛及史瓦西喉道反演与双覆叠螺线管上链定理组" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals D5/S3/Arith/Coding/HorizontalCompletenessDepth.residue_reading_injOn_iff_primorial_gt D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift D5/S1/Solenoid/ThroatTransitionCocycle.three_lift_difference_cocycle"}
 在冻结库的巴格曼—格拉姆几何、射影圆闭包、四元数自同构、算术视界与素因子编码、洛伦兹喉道几何及双覆叠螺线管拓扑模块中，以下五组十项定理严格成立：
@@ -97,19 +97,19 @@ $$
 第 4 款若 $N \ge P_r\#$ 则 $0$ 与 $P_r\#$ 同余碰撞，反之由前 $r$ 枚互异素数中国剩余定理唯一恢复 $[0, P_r\# - 1]$ 内整数；第 5 款代入 $I_M'(r) = -\frac{M^2}{4r^2}$ 与 $(\sqrt{r} - \frac{M}{2\sqrt{r}})^2 \ge 0$ 证得喉道内外等距反演，并以半角提升 $\operatorname{Circle.exp}(\pi t)$ 及交换群减法伸缩恒等式证得翻叶与一上链闭合。完整证明由 Lean 内核检查。
 :::
 
-**第三重停机定律：$4^3 = 8_L \times 8_R = 2^6 = 64$ 双侧卦门与无平方因子寄存器双射（`MODEL` + `LEAN ✓`）。** 在深度 $L = 3$ 处，[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)的三重自相似基数同时抵达三座代数封顶：纵向 $2^3 = 8$ 枚子午纺锤一一对应赫维茨体对角八旋量卦核 $\mathcal{O}_8 = \{(\pm 1, \pm 1, \pm 1, \pm 1)/2\}/\!\{\pm 1\}$（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)）；横向球面 $4^3 = 64$ 枚极小圆弧子胞精确双射于[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)在双侧换号核 $\{(p, q), (-p, -q)\}$（[`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)）下的 $8_L \times 8_R = 64$ 枚 $\mathrm{SO}(4, \mathbb{Q})$ 重卦旋转门，同时双射于六素数阶乘 $M_6 = P_6\# = 2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13 = 30{,}030$ 的 $2^6 = 64$ 个无平方因子正因子字（[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)、[`residue_reading_injOn_iff_primorial_gt`](lean:D5/S3/Arith/Coding/HorizontalCompletenessDepth.residue_reading_injOn_iff_primorial_gt)）；而外接立方体 $8^3 = 512$ 颗内切太极子球则刚好拼成“全球 $8$ 卦限 $\times$ 每卦限 $64$ 门 $= 512$”的完备三维全息地址块：
+**$64$ 个地址的等势（`手工推导` / `MODEL`）。** 每层有 $4^L$ 张细面，也有 $2^L\times 2^L$ 个矩阵单位槽，两者在每个深度都等势。第三层可选一套编号，将细面、[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)的 $8_L\times8_R$ 双侧卦门与六素数乘积 $M_6=30{,}030$ 的 $2^6$ 个无平方因子正约数联动。同一深度的 $2^3=8$ 个纵向分支与赫维茨体对角八旋量卦核也等势，后者取四个坐标均为 $\pm\frac12$ 的旋量并按整体换号取商。六素数寄存器的等势条件 $2^{|\mathcal P_L|}=4^L$ 等价于 $|\mathcal P_L|=2L$，和下文的素因子计数共用同一份数据。[@thm-klein64-slot-symmetry] 给出了更强的对称性要求。若所有坐标置换都要保持矩阵单位所对应箭头的复合或反转复合次序，这样的编号恰在正偶数深度存在。第三层的一套编号至多保留由一个坐标镜面生成的子群。若把三个四选一的细分位解释为三个二能级因子上的泡利指标，泡利串与矩阵单位就是同一 $64$ 维复算符空间的两组基。
 
 $$
-2^3 \;=\; 8\;\text{（纺锤／八卦核 }\mathcal{O}_8\text{）}, \qquad 4^3 \;=\; 8_L \times 8_R \;=\; 2^6 \;=\; 64\;\text{（双侧卦门／}\operatorname{SqFree}(M_6)\text{）}, \qquad 8^3 \;=\; 8 \times 64 \;=\; 512\;\text{（全球太极核）}.
+4^3=8_L\times 8_R=2^6=64,\qquad 8\times4^3=8^3=512.
 $$
 
-下面在第三张预设实验卡中查验 $4^3 = 8_L \times 8_R = 2^6 = 64$ 双侧卦门与六素数无平方因子寄存器的逐胞双射：
+末一式是孔径对齐的计数形式。在三维，把 $8$ 个卦限各自的 $4^L$ 张细面合起来，数目与 $2^{3L}$ 个子立方体相等的条件同样是 $L=3$。第三张预设实验卡演示一套选定的编号。
 
 ::: {.viz src="octant-lmax-three-prime-gap-throat-sandbox" preset="bilateral-sixty-four-gate-register-bijection" height="540"}
 **$L = 3$ 球面 $4^3 = 64$ 子胞、$8_L \times 8_R = 64$ 双侧 $\mathrm{SO}(4,\mathbb{Q})$ 卦门与 $M_6 = 30{,}030$ 无平方因子寄存器双射实验卡（`bilateral-sixty-four-gate-register-bijection`）。** 舞台左侧球面 $64$ 枚四进制地址胞（选中胞上方叠起紫色 $8$ 层径向子核柱，$8 \times 64 = 512$，左下并列六位素因子柱标出 $M_6 = P_6\#$ 的无平方因子约数）与右侧 $8 \times 8$ 双侧重卦方阵（青色左旋量行 $8_L$ 交品红色右旋量列 $8_R$）一一联动高亮，点选球面胞或切换旋量 $\alpha \in 8_L, \beta \in 8_R$ 即可同步核验 $8_L \times 8_R = 64$ 门、$30{,}030$ 的 $64$ 个约数与 $8 \times 64 = 512$ 径向子核的精确双射（绿色 `LEAN ✓` 锚定 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)、[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals) 与 [`residue_reading_injOn_iff_primorial_gt`](lean:D5/S3/Arith/Coding/HorizontalCompletenessDepth.residue_reading_injOn_iff_primorial_gt)）。
 :::
 
-**第四重停机定律：连续六素数谱封顶 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$ 对比未重整 $L = 4$ 的 $\{31, 37, 47\}$ 素数断口（`手工推导` / `NUM`）。** 最具决定性的算术判据藏在未约分四叉树顶点集合 $\mathcal{V}_L$（顶点数 $V_L = \binom{2^L + 2}{2} = \frac{(2^L+1)(2^L+2)}{2}$）的欧氏模方谱 $\mathcal{N}_L := \{x^2 + y^2 + z^2 : (x, y, z) \in \mathcal{V}_L\}$ 及其素因子集合 $\mathcal{P}_L := \{p \in \mathbb{P} : \exists n \in \mathcal{N}_L,\; p \mid n\}$ 之中。我们先严格证明一条令人拍案叫绝的初等数论恒等律——**未约分边和分裂在一切深度 $L \ge 0$ 上无需任何最大公约数约分，自动令全部 $V_L$ 枚整顶点本原互素**：
+**六素数前缀与第四层断口（`手工推导` / `NUM`）。** 固定本节的边和规则。记未约分四叉树的顶点集为 $\mathcal V_L$，顶点数为 $V_L=\binom{2^L+2}{2}$。采用欧氏二次型得到模方集 $\mathcal N_L=\{x^2+y^2+z^2:(x,y,z)\in\mathcal V_L\}$，再取素因子集 $\mathcal P_L=\{p\in\mathbb P:\exists n\in\mathcal N_L,\ p\mid n\}$。这里计入一切正指数。先核对顶点的本原性。
 
 1. **行列式二幂律与 $\mathbb{F}_2^3 / \langle(1,1,1)\rangle \cong \mathbb{F}_2^2$ 陪集互素定理**：母胞 $T_0 = (\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$ 满足 $\det(T_0) = +1$；对任意胞 $T = (a, b, c)$，三枚顶角子胞满足 $\det(a, a+b, a+c) = \det(T)$，中心子胞满足 $\det(a+b, b+c, c+a) = 2\det(T)$，故第 $L$ 层凡经历 $k \le L$ 次中心分裂的子胞恒有 $\det(T) = +2^k$，从而每个顶点 $v = (x,y,z)$ 的坐标公因子必整除 $2^k$。另一方面在模 $2$ 空间 $\mathbb{F}_2^3$ 中，$\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3$ 恰好代表商空间 $\mathbb{F}_2^3 / \langle(1,1,1)\rangle \cong \mathbb{F}_2^2$ 的全部三个非零陪集 $\{[1,0,0],\, [0,1,0],\, [0,0,1]\}$；因 $\mathbb{F}_2^2$ 中任意两个互异非零元之和必等于第三个非零元，边和运算永远不会落入零陪集 $\{(0,0,0),\, (1,1,1)\} \pmod 2$！因此**每一枚顶点 $v = (x,y,z) \in \mathcal{V}_L$ 恒含恰好 $1$ 个或 $2$ 个奇坐标**，即 $2 \nmid \gcd(x,y,z)$；结合 $\gcd(x,y,z) \mid 2^k$，立证全树处处 $\gcd(x,y,z) \equiv 1$，且模方恒满足
 
@@ -117,7 +117,7 @@ $$
 \det(T) \;=\; +2^k \quad (0 \le k \le L), \qquad \gcd(x, y, z) \;\equiv\; 1, \qquad N(v) \;=\; x^2 + y^2 + z^2 \;\equiv\; 1 \text{ 或 } 2 \pmod 4.
 $$
 
-2. **$L = 0 \to 3$ 连续无缺口素数前缀结晶对比 $L = 4$ 断口爆发**：对 $L = 0, 1, 2, 3$ 的 $S_3$ 顶点轨道作完备枚举——$L = 0$（$V_0 = 3$）：$(1,0,0) \mapsto 1$；$L = 1$（$V_1 = 6$）新增 $(1,1,0) \mapsto 2$；$L = 2$（$V_2 = 15$）新增边界 $(2,1,0) \mapsto 5$ 与内部 $(2,1,1) \mapsto 6 = 2\cdot 3$；$L = 3$（$V_3 = 45$）新增全部六支 $S_3$ 边和轨道 $(3,1,0) \mapsto 10 = 2\cdot 5$、$(3,2,0) \mapsto 13$、$(3,2,1) \mapsto 14 = 2\cdot 7$、$(4,1,1) \mapsto 18 = 2\cdot 3^2$、$(4,2,1) \mapsto 21 = 3\cdot 7$ 与 $(2,3,3) \mapsto 22 = 2\cdot 11$——再与未重整 $L = 4$（$V_4 = 153$，$256$ 胞）逐项并置：
+2. **$L = 0 \to 3$ 的无缺口素数前缀与 $L = 4$ 的断口**：对 $L = 0, 1, 2, 3$ 的 $S_3$ 顶点轨道作完备枚举——$L = 0$（$V_0 = 3$）：$(1,0,0) \mapsto 1$；$L = 1$（$V_1 = 6$）新增 $(1,1,0) \mapsto 2$；$L = 2$（$V_2 = 15$）新增边界 $(2,1,0) \mapsto 5$ 与内部 $(2,1,1) \mapsto 6 = 2\cdot 3$；$L = 3$（$V_3 = 45$）新增全部六支 $S_3$ 边和轨道 $(3,1,0) \mapsto 10 = 2\cdot 5$、$(3,2,0) \mapsto 13$、$(3,2,1) \mapsto 14 = 2\cdot 7$、$(4,1,1) \mapsto 18 = 2\cdot 3^2$、$(4,2,1) \mapsto 21 = 3\cdot 7$ 与 $(2,3,3) \mapsto 22 = 2\cdot 11$——再与未重整 $L = 4$（$V_4 = 153$，$256$ 胞）逐项并置：
 
 $$
 \begin{aligned}
@@ -138,13 +138,15 @@ $$
 | $L = 3$（手性棱） | $(1, 2, 3)$／$(1, 2, 4)$ | $6 + 6$ | $14 = 2\cdot 7,\; 21 = 3\cdot 7$ | **双路合数模方救回勒让德受阻素数 $p_4 = 7$** |
 | $L = 3$（对称核） | $(1, 1, 4)$／$(2, 3, 3)$ | $3 + 3$ | $18 = 2\cdot 3^2,\; 22 = 2\cdot 11$ | 解锁 $p_5 = 11$，**零缺口合拢 $\mathcal{P}_3 = \{2,3,5,7,11,13\}$** |
 
-尽管素数 $7 \equiv 7 \pmod 8$ 受勒让德三平方和定理阻断（不可能写成 $x^2+y^2+z^2 = 7$），$L = 3$ 内部格点 $(1,2,3)$（与 $(3,2,1)$ 同属 $6$ 元 $S_3$ 轨道）及 $(1,2,4)$（与 $(4,2,1)$ 同轨道）却以合数模方 $14 = 2\cdot 7$ 与 $21 = 3\cdot 7$ 将 $7$ 准时救入寄存器，一字不漏地封顶于前六枚连续素数 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$！反之，一旦不经重整硬闯 $L = 4$，最大素数虽跳至 $53$（如 $(1,4,6)$ 给出 $53$），却在 $53$ 之下当场撕开三道素数断口 $\{31, 37, 47\}$：
+尽管素数 $7 \equiv 7 \pmod 8$ 受勒让德三平方和定理阻断（不可能写成 $x^2+y^2+z^2 = 7$），$L = 3$ 内部格点 $(1,2,3)$（与 $(3,2,1)$ 同属 $6$ 元 $S_3$ 轨道）及 $(1,2,4)$（与 $(4,2,1)$ 同轨道）却以合数模方 $14 = 2\cdot 7$ 与 $21 = 3\cdot 7$ 将 $7$ 纳入前六枚连续素数 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$！在固定标架下继续到 $L=4$，最大素数增至 $53$（如 $(1,4,6)$ 给出 $53$），其下缺少三个素数 $\{31, 37, 47\}$：
 
 - **$47 \equiv 7 \pmod 8$（三平方禁戒 $+$ 模方天花板双重封锁）**：勒让德定理禁止 $47 = x^2+y^2+z^2$，而满足 $\equiv 1, 2 \pmod 4$ 的最小倍数为 $2 \cdot 47 = 94 > 86 = \max\mathcal{N}_4$（$L = 4$ 全树模方极值落在四重中心胞顶点 $(5,6,5)$ 处的 $86$），在 $L = 4$ 绝对不可达；
-- **$31 \equiv 7 \pmod 8$（三平方禁戒 $+$ 中位树深度封锁）**：$31$ 同样不能表为三平方和，奇数倍 $3\cdot 31 = 93 > 86$ 超界，而偶倍数 $2\cdot 31 = 62 = 1^2+5^2+6^2 = 2^2+3^2+7^2$ 所需的本原格点在四叉树边和链上直至 $L = 6$ 方才生成；
+- **$31 \equiv 7 \pmod 8$**。$31$ 不能表为三平方和，$3\cdot31=93$ 已超出第四层模方上界。$62=1^2+5^2+6^2=2^2+3^2+7^2$ 的两种本原方向中，$(1,5,6)$ 到第六层才成为顶点，而 $(2,3,7)$ 是第五层某胞的中心方向。该胞的三个顶点 $(1,2,4),(3,5,12),(4,5,12)$ 之和是 $4(2,3,7)$。中心子胞保留同一中心方向，且该方向一直在胞的内部，故在整个树中都不会成为顶点。
 - **$37 \equiv 1 \pmod 4$（斯特恩—布罗科特边界步深封锁）**：$37$ 的三平方和分解唯一落在边界 $37 = 0^2+1^2+6^2$，但边界圆弧斯特恩—布罗科特树沿极轴支链 $(0,1,k)$ 向 $\mathbf{e}_3$ 收缩在 $L = 4$ 仅达 $(0,1,4)$（模方 $17$），抵达 $(0,1,6)$ 需 $L = 6$；而偶倍数 $2\cdot 37 = 74$（$(0,5,7), (1,3,8), (3,4,7)$）亦须等到 $L = 5$（$3\cdot 37 = 111 > 86$ 超界）。
 
-在[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)的余数读出中，连续前缀须满足 $N<P_r\#$ 才能避免混叠（[`residue_reading_injOn_iff_primorial_gt`](lean:D5/S3/Arith/Coding/HorizontalCompletenessDepth.residue_reading_injOn_iff_primorial_gt)）。第四层的连续前缀止于 $29$，尽管谱中还有 $41,43,53$。断口特指第四层：$37$ 在第五层出现，$31$ 与 $47$ 在第六层出现。第四张实验卡比较第三层和第四层：
+第三层的特点是 $\mathcal P_3$ 恰好等于前 $2L=6$ 个素数。按本节的顶点与模方定义，以精确整数逐层枚举并分解模方，$L=1,\ldots,12$ 的 $|\mathcal P_L|$ 依次为 $1,3,6,13,32,89,239,698,2075,6195,18715,57158$。在这十二层中，只有第三层满足 $|\mathcal P_L|=2L$，并且这六个素数恰是最小的六个。第一、二、三层都有无缺口前缀。这个计算依赖所取的二次型。例如，同一棵树改取 $xy+yz+zx$ 时，忽略坐标轴上的零值，第二层的正值只见到素因子 $2$ 与 $5$，缺少 $3$。
+
+在[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)的余数读出中，使用前 $r$ 枚素数时，$[0,N]$ 上的单射性等价于 $N<P_r\#$。这条冻结结论适用于给定前缀。第四层的连续前缀止于 $29$，谱中还有 $41,43,53$。第四层所缺的 $37$ 在第五层出现，$31$ 与 $47$ 在第六层出现。这些缺口刻画固定标架中的有限谱，第三层是否重置由模型指定。第四张实验卡比较第三层和第四层。
 
 ::: {.viz src="octant-lmax-three-prime-gap-throat-sandbox" preset="contiguous-six-prime-ceiling-vs-l4-fracture" height="540"}
 **$L = 3$ 连续六素数谱封顶（$\mathcal{P}_3 = \{2,3,5,7,11,13\},\; M_6 = 30{,}030$）对比未重整 $L = 4$ 素数断口 $\{31, 37, 47\}$ 实验卡（`contiguous-six-prime-ceiling-vs-l4-fracture`）。** 在 $L = 3$ 档位下，$45$ 枚本原格点的 $10$ 个模方立起六根青色连续无缺口素数晶柱 $\{2, 3, 5, 7, 11, 13\}$（含 $(1,2,3) \mapsto 14 = 2\cdot 7$ 与 $(1,2,4) \mapsto 21 = 3\cdot 7$ 对勒让德受阻素数 $7$ 的合数模方救援）；强行切入未重整 $L = 4$ 越界档位后，紫色外围素数柱 $\{17,19,23,29,41,43,53\}$ 虽升起，中间却当场暴露三根品红色缺失断口警报柱 $\{31, 37, 47\}$（绿色 `LEAN ✓` 锚定 [`euclid_prime_escape`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape) 与 [`residue_reading_injOn_iff_primorial_gt`](lean:D5/S3/Arith/Coding/HorizontalCompletenessDepth.residue_reading_injOn_iff_primorial_gt)）。
@@ -152,9 +154,9 @@ $$
 
 ---
 
-## 30.11.3 停机不是死墙：克莱因喉道重整（$L = 3 \mapsto L' = 0$）与四拍原胞呼吸循环 {#sec-ch30-11-3}
+## 30.11.3 第三层的克莱因喉道重整（$L = 3 \mapsto L' = 0$）与四拍原胞呼吸循环 {#sec-ch30-11-3}
 
-模型在第三层采用[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)的子午截面反射，把内缩尺度翻转为外扩尺度并重新编号。冻结的 Schwarzschild 喉道反演是一个独立的等距例子。若要在新标架中保持原球面读数，以选中胞的三个有序顶点为矩阵 $B$ 的列，将新坐标 $u$ 送回 $Bu/\|Bu\|$ 并传递取向。沿角胞 $000$ 的格拉姆行列式 $1/100$ 可用这一映射复算，直接换成标准八分球度量则得到 $1$。见[§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)及[重置的计算](https://github.com/the-omega-institute/trureturing-books/pull/6631)。
+模型在第三层采用[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)的子午截面反射，把内缩尺度翻转为外扩尺度并重新编号。在子午平面上，这个反射对任意 $k>0$ 都互换 $[k:1]$ 与 $[1:k]$，两者相对于腰环 $[1:1]$ 的保真度同为 $\frac{(k+1)^2}{2(k^2+1)}$。沿用第三层的名义尺度取 $k=2^3=8$，便得到 $\frac{81}{130}$。冻结的 Schwarzschild 喉道反演是一个独立的等距例子。若要在新标架中保持原球面读数，以选中胞的三个有序顶点为矩阵 $B$ 的列，将新坐标 $u$ 送回 $Bu/\|Bu\|$ 并传递取向。沿角胞 $000$ 的格拉姆行列式 $1/100$ 可用这一映射复算，直接换成标准八分球度量则得到 $1$。见[§30.10.1](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md#sec-ch30-10-1)。
 
 **ARGUED** 若从标准基射线出发，每帧都选中心地址 333 并继承度量，同一个素数会在哪些帧出现在两条不同顶点射线的内积平方中？在第 $k\ge1$ 个整帧，取 §30.8 的全中心格拉姆矩阵，代入深度 $L=3k$。对角元为 $N_k=(64^k+2)/3$，非对角元为 $N_k-1$。两者互素，故归一化内积平方的最简分母为 $N_k^2$。对 $p\ge5$，整除 $N_k$ 等价于 $2^{6k-1}\equiv-1\bmod p$。所以 $p$ 能出现当且仅当 $\operatorname{ord}_p(2)=2s$ 且 $\gcd(s,6)=1$，出现的帧恰为 $6k\equiv1\bmod s$。例如 11 每五帧出现一次，而 $11^2$ 首次整除 $N_k$ 要到第 46 帧。平方分母中的估值相应加倍。[全中心格拉姆矩阵](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#sec-ch30-8-3) · [素数幂的周期与估值](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7375776987)
 
@@ -162,10 +164,10 @@ $$
 
 **CERT** 在同一全 333 路径上，对全部 $p\le10^6$ 判定是否存在整帧 $k\ge1$。78,498 个素数中，用模幂求得 78,497 个奇素数的乘法阶，判得其中 14,273 个会出现。计入每个正帧都出现的素数 2，共 14,274 个。 [素数筛、降阶与首帧复算程序](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7375810845)
 
-::: {.definition #def-ch30-lmax-three-throat-renormalization-cycle title="八分球五重 L_max = 3 本原停机锁与克莱因喉道四拍重整呼吸模型（MODEL）"}
+::: {.definition #def-ch30-lmax-three-throat-renormalization-cycle title="八分球三层截止与克莱因喉道四拍重整呼吸模型（MODEL）"}
 **八分球停机—克莱因喉道重整模型** $\mathfrak{R}_{L_{\max}=3}$（标为 **`MODEL`**）在单枚八分球信息原胞 $\mathcal{E}_{1/8}$ 上规定以下三条耦合演化律：
 
-1. **五重 $L_{\max} = 3$ 本原停机锁**：单胞未重整边和剖分严格运行四拍 $L \in \{0, 1, 2, 3\}$，在 $L_{\max} = 3$ 处由五条独立判据同步锁死——（i）孔径对齐 $2^{-3} = \frac{1}{8} = \operatorname{Vol}(\mathcal{E}_{1/8})/\operatorname{Vol}(S^2)$ 与 `PROG = [2/3]` 在 $27 \to 18 \to 12 \to 8$ 停机；（ii）二阶射流环 $\mathcal{J}_2(\mathbb{Q}) = \mathbb{Q}[\eta]/(\eta^3)$ 三槽封顶且 $\eta^3 \equiv 0$；（iii）稳定子破缺链 $S_3 \to C_s \to C_1 \to C_1$ 在 $15$ 类子胞处触及平凡群地板；（iv）$4^3 = 8_L \times 8_R = 2^6 = 64$ 双射饱和双侧重卦门与 $\operatorname{SqFree}(M_6)$；（v）模方素因子谱封顶于连续无缺口六素数前缀 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$（$M_6 = 30{,}030$）；
+1. **单帧模型截止 $L_{\max}=3$。** 单枚八分球按边和规则走过 $L\in\{0,1,2,3\}$。孔径对齐是模型的尺度约定，FRACTRAN 初态 $27$ 写入三步预算，$\eta^3\equiv0$ 来自选定的二阶射流。稳定子计数表明平凡稳定子在第二层已出现。第三层的 $64$ 张细面与 $8_L\times8_R$ 个卦门等势，细面与 $2^6$ 个无平方因子约数的等势则正是本节的六素因子计数。
 
 2. **固定标架内的第四层**：模型在第三层执行重置。若改用未重整的 `split4` 再走一步，第四层的素因子谱缺少 $31,37,47$；
 
@@ -176,15 +178,15 @@ $$
    $$
 :::
 
-我们将本原四拍 $L = 0, 1, 2, 3$ 与强行越界的未重整 $L = 4$ 五维诊断指标汇总于下表：
+下表对照未重整的前五层，并标出模型选定的重置点。
 
-| 剖分深度 $L$ 与孔径 $2^{-L}$ | 胞数 $4^L$／顶点数 $V_L$ | 稳定子地板与曲率类数 | 模方集 $\mathcal{N}_L$ 规模与素因子谱 $\mathcal{P}_L$ | 完备性状态与重整动作 |
+| 剖分深度 $L$ 与名义尺度 $2^{-L}$ | 胞数 $4^L$／顶点数 $V_L$ | 最小稳定子与曲率类数 | 模方集 $\mathcal{N}_L$ 规模与素因子谱 $\mathcal{P}_L$ | 有限谱与模型动作 |
 | :---: | :---: | :---: | :--- | :--- |
 | **$L = 0$**（$1$） | $1$ 胞／$3$ 顶点 | $S_3$（$1$ 类，$0$ 手性胞） | $\mathcal{N}_0 = \{1\}$，$\mathcal{P}_0 = \emptyset$ | 各向同性母原胞起点 $\mathcal{E}_{1/8}$ |
 | **$L = 1$**（$\frac{1}{2}$） | $4$ 胞／$6$ 顶点 | $S_3 \to C_s$（$2$ 类，$0$ 手性胞） | $\mathcal{N}_1 = \{1, 2\}$，$\mathcal{P}_1 = \{2\}$（$P_1\# = 2$） | 偶素数破缺，连续前缀无缺口 |
 | **$L = 2$**（$\frac{1}{4}$） | $16$ 胞／$15$ 顶点 | $C_s \to C_1$（$5$ 类，$6$ 手性胞） | $\mathcal{N}_2 = \{1, 2, 5, 6\}$，$\mathcal{P}_2 = \{2, 3, 5\}$（$P_3\# = 30$） | 手性 $T_{1,2}$ 初生，三素数无缺口 |
-| **$L = 3$**（$\frac{1}{8} = \varepsilon_{\mathrm{self}}$） | $64$ 胞／$45$ 顶点 | $C_1 \to C_1$（$15$ 类，$42$ 手性胞） | $\lvert\mathcal{N}_3\rvert = 10$，$\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$（$M_6 = 30{,}030$） | **五重锁死 · 零缺口封顶** $\xrightarrow{\mathcal{J}} L' = 0$ |
-| **$L = 4$**（$\frac{1}{16}$，未重整越界） | $256$ 胞／$153$ 顶点 | 仍为 $C_1$（碎裂无新群相） | $\lvert\mathcal{N}_4\rvert = 28$（$\max = 86$），$13$ 素数至 $53$ | **违例报警：漏掉 $\{31, 37, 47\}$ 三素数断口！** |
+| **$L = 3$**（$\frac{1}{8} = \varepsilon_{\mathrm{self}}$） | $64$ 胞／$45$ 顶点 | $C_1 \to C_1$（$15$ 类，$42$ 手性胞） | $\lvert\mathcal{N}_3\rvert = 10$，$\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$（$M_6 = 30{,}030$） | **选定在此重置** $\xrightarrow{\mathcal{J}} L' = 0$ |
+| **$L = 4$**（$\frac{1}{16}$，未重整） | $256$ 胞／$153$ 顶点 | $C_1$（$51$ 类，$210$ 手性胞） | $\lvert\mathcal{N}_4\rvert = 28$（$\max = 86$），$13$ 素数至 $53$ | **缺 $\{31, 37, 47\}$** |
 
 下面在定量算例中逐笔核对模方谱、手性四子胞行列式与克莱因喉道 $\kappa = \frac{81}{130}$ 回流账本：
 
@@ -231,7 +233,7 @@ $$
 
 3. **精确有理与组合算术推导（`手工推导` / `NUM`）**：$\mathbb{F}_2^3 / \langle(1,1,1)\rangle \cong \mathbb{F}_2^2$ 陪集互素性（$\gcd(x,y,z) \equiv 1$ 与 $N(v) \equiv 1, 2 \pmod 4$）、稳定子破缺链 $S_3 \to C_s \to C_1 \to C_1$ 曲率类计数（`1 → 2 → 5 → 15`）、$T_{1,2}$ 四子胞行列式 $\{\frac{2}{1911}, \frac{1}{364}, \frac{1}{1764}, \frac{1}{1365}\}$、$\mathcal{N}_1 \dots \mathcal{N}_4$ 素数谱与 $\{31, 37, 47\}$ 断口成因及 $\kappa = \frac{81}{130}$ 喉道对账均由初等精确算术独立核验；
 
-4. **统一模型诠释与开放前沿边界（`MODEL` / `OPEN`）**：五重 $L_{\max} = 3$ 本原停机锁与克莱因喉道 `Output(L = 3) ≡ Input(L' = 0)` 四拍呼吸模型（[@def-ch30-lmax-three-throat-renormalization-cycle]）属 **`MODEL`**；连续统四维自旋-$2$ 爱因斯坦引力场方程涌现动力学（[@prob-ch34-gravity-dynamics-and-coupling]）、黑洞视界量子信息幺正性（[@prob-appendix-d-time-horizon]）及分形视界纠缠标度律（[@prob-ch39-p2e-fractal-horizon]）均严格保持 **`OPEN`**。
+4. **统一模型诠释与开放前沿边界（`MODEL` / `OPEN`）**：选定的三层截止 $L_{\max}=3$ 与克莱因喉道 `Output(L = 3) ≡ Input(L' = 0)` 四拍呼吸模型（[@def-ch30-lmax-three-throat-renormalization-cycle]）属 **`MODEL`**；连续统四维自旋-$2$ 爱因斯坦引力场方程涌现动力学（[@prob-ch34-gravity-dynamics-and-coupling]）、黑洞视界量子信息幺正性（[@prob-appendix-d-time-horizon]）及分形视界纠缠标度律（[@prob-ch39-p2e-fractal-horizon]）均严格保持 **`OPEN`**。
 :::
 
 第三十章从[§30.1](ch34-s26-chord-tunneling-and-pivot-renormalization.md)的内割弦枢轴与[§30.3](ch34-s30-arc-body-calculus-and-finite-stokes.md)的离散演算，走到[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)的八分球剖分和本节的深度读数。
@@ -245,8 +247,8 @@ $$
 \end{aligned}
 $$
 
-在正式迈入[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)（从[§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md)素数极小圆弧路径积分直至[§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)赤道自对偶拉锯谱守恒律）之前，让我们先携着这枚在 $L_{\max} = 3$ 淬炼成形、经克莱因喉道生生不息呼吸的八分球信息原胞步入本章收官节[§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-quantum-spacetime-prototile-and-attention-operator)，将 `64 = 56 + 8` 有理密度算符、`Chair44` 角插槽、克莱因奇偶统计门与同源 $\theta^*$ 抗引力合铸为基础量子时空原胞 $\mathcal{Q}_\Omega$！在此之前，请先在下方完整三栏交互实验室中探索五重停机判据、$\{31, 37, 47\}$ 素数断口与克莱因喉道重整呼吸：
+在正式迈入[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)（从[§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md)素数极小圆弧路径积分直至[§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)赤道自对偶拉锯谱守恒律）之前，让我们先携着这枚在 $L_{\max} = 3$ 淬炼成形、经克莱因喉道生生不息呼吸的八分球信息原胞步入本章收官节[§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-quantum-spacetime-prototile-and-attention-operator)，将 `64 = 56 + 8` 有理密度算符、`Chair44` 角插槽、克莱因奇偶统计门与同源 $\theta^*$ 抗引力合铸为基础量子时空原胞 $\mathcal{Q}_\Omega$！在此之前，请先在下方完整三栏交互实验室中探索模型截止与各项读数、$\{31, 37, 47\}$ 素数断口与克莱因喉道重整呼吸：
 
 ::: {.viz src="octant-lmax-three-prime-gap-throat-sandbox" height="620"}
-**八分球 $L_{\max} = 3$ 五重停机判据、$L = 4$ 素数谱断口与克莱因喉道重整完整交互实验室（`octant-lmax-three-prime-gap-throat-sandbox`）。** 完整三栏暗色实验室（`OMEGA//LMAX-3`）集成双视角认识论透镜切换、五张递进预设实验卡、中央三维五景舞台、底部孔径与自动机指数轨迹、$4^L$ 子胞与对称类计数、$64$ 门与约数映射、模方素数走廊及四拍喉道保真度连续对照小图条（`.strip`）、播放时间轴、右栏实时参数控制面板（`#ctlPanel`）以及形式化依据面板（`#basis`）与理论接口抽屉，支持自由切换深度 $L \in \{0, 1, 2, 3\}$ 与未重整 $L = 4$ 越界对比档位、点选子胞检视 `detGram3` 与稳定子群、追踪 $M_6 = 30{,}030$ 六素数前缀及启动克莱因喉道 `L = 3 ↦ L' = 0` 重整翻转（青色标示 FRACTRAN 素数寄存器 $2$ 与 $3$、连续无缺口六素数晶柱 $\{2,3,5,7,11,13\}$、$S_3$ 中心核、左旋量行 $8_L$ 与 `L' = 0` 重整新生原胞，品红色标示 $\{31, 37, 47\}$ 素数断口警报柱、对映异构手性伴胞与右旋量列 $8_R$，紫色渲染 $\mathcal{E}_{1/8}$ 八分球壳、$C_s$ 镜面角胞、手性母胞 $T_{1,2}$ 四分裂谱系、$8$ 层径向子核柱、克莱因喉道腰环及 $L = 4$ 外围素数柱 $\{17,19,23,29,41,43,53\}$，墨色绘制正交切割与 $\frac{1}{8}$ 停机标尺、$\eta^3 \equiv 0$ 半透明线框截断槽与未激活基座，琥珀色严格专用于当前激活实验卡、激活透镜半段、激活状态下的反事实 $L = 4$ 越界开关、时间轴滑块与舞台可拖手柄，红色严格专用于 `#basis` 依据面板内的三枚 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定八条零公理定理与十条通用冻结定理）。
+**八分球的三层截止 $L_{\max} = 3$、$L = 4$ 素数谱断口与克莱因喉道重整完整交互实验室（`octant-lmax-three-prime-gap-throat-sandbox`）。** 完整三栏暗色实验室（`OMEGA//LMAX-3`）集成双视角认识论透镜切换、五张递进预设实验卡、中央三维五景舞台、底部孔径与自动机指数轨迹、$4^L$ 子胞与对称类计数、$64$ 门与约数映射、模方素数走廊及四拍喉道保真度连续对照小图条（`.strip`）、播放时间轴、右栏实时参数控制面板（`#ctlPanel`）以及形式化依据面板（`#basis`）与理论接口抽屉，支持自由切换深度 $L \in \{0, 1, 2, 3\}$ 与未重整 $L = 4$ 越界对比档位、点选子胞检视 `detGram3` 与稳定子群、追踪 $M_6 = 30{,}030$ 六素数前缀及启动克莱因喉道 `L = 3 ↦ L' = 0` 重整翻转（青色标示 FRACTRAN 素数寄存器 $2$ 与 $3$、连续无缺口六素数晶柱 $\{2,3,5,7,11,13\}$、$S_3$ 中心核、左旋量行 $8_L$ 与 `L' = 0` 重整新生原胞，品红色标示 $\{31, 37, 47\}$ 素数断口警报柱、对映异构手性伴胞与右旋量列 $8_R$，紫色渲染 $\mathcal{E}_{1/8}$ 八分球壳、$C_s$ 镜面角胞、手性母胞 $T_{1,2}$ 四分裂谱系、$8$ 层径向子核柱、克莱因喉道腰环及 $L = 4$ 外围素数柱 $\{17,19,23,29,41,43,53\}$，墨色绘制正交切割与 $\frac{1}{8}$ 停机标尺、$\eta^3 \equiv 0$ 半透明线框截断槽与未激活基座，琥珀色严格专用于当前激活实验卡、激活透镜半段、激活状态下的反事实 $L = 4$ 越界开关、时间轴滑块与舞台可拖手柄，红色严格专用于 `#basis` 依据面板内的三枚 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定八条零公理定理与十条通用冻结定理）。
 :::
