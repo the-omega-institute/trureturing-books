@@ -10,7 +10,7 @@ This section establishes a rigorous two-level closure: **at the object level**, 
 
 ## 39.8.1 Object-Level De-Approximation Recompilation: Reducing the Monograph's Six Pillars to Zero-Axiom Rational OmegaMath {#sec-ch39-8-1}
 
-Throughout the preceding chapters, in order to maintain a transparent bilingual bridge to standard differential geometry, quantum mechanics, and analytic number theory, our exposition provisionally invoked radian angles $\theta$, cosine sagittae $1 - \cos\Delta\theta$, the transcendental Dottie root $\theta^* \approx 0.7391$, and prime logarithms $\ln p$ or radicals $\sqrt{p}$. Once these six pillars pass through the OmegaMath compiler built from canonical homogeneous integer ternions ($\mathbb{QP}^3$), reduced rationals, the nilpotent second-order jet ring $\mathbb{Q}[\eta]/(\eta^3)$, and integer-coefficient spherical characters, every transcendental function and infinite limit vanishes **identically** rather than by numerical truncation, exposing an exact zero-error rational skeleton underneath.
+Angles in radians, cosines, logarithms, and radicals connect the earlier chapters to classical treatments. On rational rays, some readings such as chord sagitta have exact algebraic expressions. Other constructions use a different finite object, such as a rational recurrence in place of the real cosine fixed point or a second-order jet for local coefficients. Each identity applies on the stated domain and at the stated truncation order.
 
 ### 39.8.1.1 Transcendental-Free Reduction of Least Action, the Self-Referential Fixed Point, and Spacetime–Quantum Postulates {#sec-ch39-8-1-1}
 

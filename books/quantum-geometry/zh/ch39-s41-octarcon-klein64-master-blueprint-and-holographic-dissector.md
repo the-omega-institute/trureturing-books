@@ -59,7 +59,7 @@ $$
 
 固定有理 $0\le\eta<1$，给定有理 $x,z$，令 $u=x/(1-\eta)$。对 $z\ne-1$，这次读数可实现，当且仅当 $1-u^2-z^2$ 是三个有理数的平方和。把 $a,b$ 看作四元数，$q=b\bar a/\|a\|^2$ 的实部为 $u/(1+z)$，虚部的模方为 $(1-u^2-z^2)/(1+z)^2$。反过来，用三个平方构造虚部，取 $(a,b)=(1,q)$ 后清分母即可。南极由 $a=0$ 给出，是 $z=-1$ 时唯一的读数。在 $\eta=0$ 时，$(x,z)=(1/4,0)$ 需要把 $15/16$ 写成三个有理平方之和，清分母并约去公共因子 $2$ 后，模 $8$ 的余数 $7$ 排除了这种表示。
 
-若允许调节有理 $\eta$，则实布洛赫圆盘的每个有理点都可实现。上例取 $a=b=1,\eta=3/4$ 即可。对盘内的 $x\ne0$，四平方定理给出球面 $\|q\|^2=(1-z)/(1+z)$ 上的一个有理点，过该点的有理方向直线再给出稠密的有理点。于是可令 $u=(1+z)\Re q$ 与 $x$ 同号且 $|u|>|x|$，再取 $\eta=1-x/u$。圆周取 $\eta=0$，三平方条件的右侧余量为零。固定 $\eta=1$ 时，四平方构造给出整条有理直径 $x=0$。对固定的 $x\ne0$，同一稠密性给出可实现有理强度的闭包 $[0,1-|x|/\sqrt{1-z^2}]$。[推导与整数算例](https://github.com/the-omega-institute/trureturing-books/issues/7349#issuecomment-7410823245)
+若允许调节有理 $\eta$，则实布洛赫圆盘的每个有理点都可实现。上例取 $a=b=1,\eta=3/4$ 即可。对盘内的 $x\ne0$，四平方定理给出球面 $\|q\|^2=(1-z)/(1+z)$ 上的一个有理点，过该点的有理方向直线再给出稠密的有理点。于是可令 $u=(1+z)\Re q$ 与 $x$ 同号且 $|u|>|x|$，再取 $\eta=1-x/u$。圆周取 $\eta=0$，三平方条件的右侧余量为零。固定 $\eta=1$ 时，四平方构造给出整条有理直径 $x=0$。对固定的 $x\ne0$，同一稠密性给出可实现有理强度的闭包 $[0,1-|x|/\sqrt{1-z^2}]$。未捏合时的三平方判据见 [@prop-ch39-klein64-rational-pure-marginal]。
 
 这个比特还可用同态重制的两个设置读出。条件于方向落在正八分球，分别只擦去三帧蓝图地址的中帧或末帧，各记录一次“可补成 Robin 余量低于 $17/100$ 的射线”。两种设置的精确条件概率唯一确定 $(x,z)$，因为恢复矩阵相应的两行与 $x,z$ 两列的子行列式在 $(6.3811,6.3813)\times10^{-11}$ 内。[两种擦除设置及其积分界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410868081) [§30.12.1 的单整除位读数](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-12-1)
 
@@ -976,12 +976,13 @@ $$
 **八分弧元（`Octarcon` / `Klein64`）九层全规格蓝图与四维定名合龙实验卡（`nine-tier-octarcon-klein64-master-blueprint`）。** 三维舞台同步点亮全部三大全息解剖图层——外凸 `64` 胞球面网、太极克莱因单侧腰环与喉道、`Superchair44`（`56 + 8`）骨架与 $8\times 8$ 密度场——环绕排布九大规格站位 `1..9`（`底层流形 QP³` 至 `本源引擎 θ*`）及四维定名读数（`Octarcon Q_Ω`、`Klein64 K_64`、`Kleinoplex Δ_Ω`、`Taiji Prototile T_Ω`）；拨动舞台琥珀色手柄逐站巡检九层精确不变量并停驻于第 `9` 站自指核 $\theta^*$（$\kappa^* = 1/2$，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 联合锚定全部二十六项冻结声明）。
 :::
 
-在交棒下一节建立有理折叠弧元几何动力学之前，我们按全书四层认识论契约对八分弧元总蓝图作严格证据封账：
-
 ::: {.remark #rem-ch39-octarcon-epistemic-boundary title="四层认识论边界审计：十项无公理锚点、十六项通用冻结定理、经典文献与有限算账及三大开放前沿（文献结果 / OPEN）"}
 1. **第一层——蓝色零公理内核锚点（`10` 项 `LEAN ✓ · 无公理`，`axioms = []`）**：在本版锁文件解析出的提交下，[@thm-ch39-octarcon-omega-axiom-free-anchors] 的十条声明传递公理闭包严格为空集，无近似锁定正交半步三射线余量 $\frac{1}{4}$、$p = 5$ 六素旋子模方 $5$ 与 $\kappa = \frac{1}{5}$、`Jet2` 中点射流 $\langle\frac{1}{2},-\frac{1}{2},\frac{1}{4}\rangle$ 与三阶幂零 $\eta^3 \equiv 0$、闭合顶点链归零、上边缘两阶幂零 $d_2 \circ d_1 \equiv 0$、无选择公理二上链正合、赫维茨十二核加倍模方 $4$ 及 FRACTRAN 步进等价与停机延步幂等稳定；
 
-2. **第二层——绿色通用冻结内核锚点（`16` 项 `LEAN ✓`，公理上界 $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$）**：[@thm-ch39-octarcon-klein64-general-anchors] 锁定齐次缩放不变 $\kappa(kp,kq) \approx \kappa(p,q)$（$k \neq 0$）、体对角六拍旋量轨道、格拉姆非负、射影圆保真—展度归一、经典黎曼猜想 `riemannHypothesis`、圆周双覆叠 $360^\circ$ 翻叶提升、约当—维格纳同格点反交换 `fullC_CAR`、二阶 `QubitMatrix` 捏合勾股守恒与舍弃相干质量及阿达马阻尼不动点（$c \neq 1$）、任意有限维 `Fintype n` 记录捏合幂等、有限指标沃尔什相符矩分解、跨语境客观主张公因子存在性、史瓦西喉道对合反演等距 $R_{\mathrm{areal}} \ge 2M$、劳维尔对角不动点及 Dottie 余弦全局收敛；
+2. **第二层——绿色通用冻结内核锚点（`16` 项 `LEAN ✓`，公理上界 $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$）**：[@thm-ch39-octarcon-klein64-general-anchors] 锁定齐次缩放不变 $\kappa(kp,kq) \approx \kappa(p,q)$（$k \neq 0$）、体对角六拍旋量轨道、格拉姆非负、射影圆保真—展度归一、经典黎曼猜想 `riemannHypothesis`、圆周双覆叠 $360^\circ$ 翻叶提升、约当—维格纳同格点反交换 `fullC_CAR`、二阶 `QubitMatrix` 捏合勾股守恒与舍弃相干质量及阿达马阻尼不动点（$c \neq 1$）、任意有限维 `Fintype n` 记录捏合幂等、有限指标沃尔什相符矩分解、跨语境客观主张公因子存在性、史瓦西喉道对合反演等距 $R_{\mathrm{areal}} \ge 2M$、劳维尔对角不动点及 Dottie 余弦全局收敛； 另有两组独立于细分截止与物理读法的 Klein64 结果。
+
+   - **带标记的克莱因环路与提升。** [`loop_iff`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_iff) 给出中心符号的判据，[`loop_sign_invariant`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.loop_sign_invariant) 给出改选代表时的不变性。固定标架的计数见 [`fixed_frame_counts`](lean:D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_frame_counts)。$576$ 对射影解中，$504$ 对可提升，$72$ 对受阻。带标记共轭类与提升纤维另见 [@thm-ch39-klein64-signed-marked-orbits] 和 [@thm-ch39-klein64-projective-marked-orbits]。
+   - **双叶信道。** 丢弃两叶共用的均匀门标签后，每个有理分块被送到其迹乘 $I_4/4$。正整数深度处的平方迹、完整有理输出椭圆及零保留率的线段见 [`two_sheet_purity`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_purity) 和 [`two_sheet_reachability`](lean:D5/S3/Quantum/AURICOmega/Klein64TwoSheetPurity.two_sheet_reachability)。输出平面正规化子的分裂见 [@prop-ch39-klein64-output-plane-symmetries]。
 
 3. **第三层——外部经典文献与有限精确算术边界（`文献结果` + `手工推导` / `NUM`）**：球面角盈与正曲率刚性（Girard 1629、Gauss–Bonnet 1827/1848、Hadamard 1897—Liebmann 1899）、克莱因单侧缝合与霍普夫双覆叠（Klein 1882、Clifford 1873、Hopf 1931）、二维 `Spectre`（D. Smith, J. S. Myers, C. S. Kaplan & C. Goodman-Strauss 2023）与三维 `Chair44`（I. Tsiokos 2026，`arXiv:2609.19214v1`）、旋量／扭量术语谱系与自旋统计（Cartan 1913、Dirac 1928、Jordan & Wigner 1928、Pauli 1940、Penrose 1967）、贝肯斯坦—霍金—雅各布森视界热力学、维格纳（1961）朋友思想实验及 L. Alpöge（2026.11）与 `lsernau/grh-lean` 形式化证明溯源属 **`文献结果`**；而同格点泡利幂零 $c_i^2 = 0$、捏合勾股律与沃尔什共轭 $\frac{1}{8}\mathbf{H}_8\boldsymbol{\rho}\mathbf{H}_8$ 向 $8 \times 8$ 矩阵的有限维线性代数推广、$L = 3$ 的 $64$ 重心、$15$ 种格拉姆行列式值（$22$ 类 $\mathrm{SO}(3)$ 有向全等型）与 $108$ 边上 $19$ 种边重叠度计数及 [@ex-ch39-octarcon-klein64-numerical-audit] 全部有理对账属 **`手工推导` / `NUM`**；
 
@@ -990,8 +991,6 @@ $$
    - **大尺度连续统 $3+1$ 维洛伦兹助推与自旋-$2$ 引力动力学（[@prob-ch34-gravity-dynamics-and-coupling]）**：从离散 `Klein64` 网格严格取连续统极限复现长程洛伦兹助推不变性与完整爱因斯坦场方程；
    - **黑洞视界动态蒸发与洛伦兹协变幺正性（[@prob-appendix-d-time-horizon]）**：在辐射反作用与多观察者跨喉道记录更新下建立完整的微观蒸发佩奇曲线与协变幺正演化。
 :::
-
-整座八分弧元 $\mathcal{Q}_\Omega$（`Octarcon` / `Klein64`）模型以八分片为局部几何起点：**一块三刀正交切出的 $\frac{1}{8}$ 外凸球面圆弧砖，靠 $L_{\max} = 3$ 的 $64$ 胞停机锁守住无断口的有限素数谱，八块同样的面片按指定边界配对闭合成太极克莱因瓶，靠 `Chair44` 的 $7 + 1 = 8$ 缺口分账同时容纳量子万象相融与相对论引力沉淀，并在自指核 $\theta^*$ 的永恒牵引下，一拍接一拍织出观察者眼中的物质、能量、空间与时间。**
 
 在下方三维交互式《八分弧元 `Octarcon`（`Klein64`）全息结构蓝图解剖仪》（`OMEGA//OCTARCON-64`）中，自由旋转、剖切并叠加三大核心图层，实时拨动 $(\eta, \nu, v)$ 见证整部专著三十九章的万千珠玉在一枚弧元内合而为一——接下来，让我们步入 **[§39.12 有理折叠弧元几何动力学（RFOG）](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)**，展开五公理基底、免除零旋子联络与有理贝尔—齐雷尔松纠缠律！
 
