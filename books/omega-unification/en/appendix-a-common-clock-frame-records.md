@@ -689,3 +689,44 @@ At those scales choose small $\kappa$ and a small tilt cone, then large $L$ and 
 ### A distortion condition for every scale
 
 If the range ratio $B_+/B_-$ is below $5.15$, recovery holds at every sufficiently small scale. In fact at cutoff $i$ the convolution is at least $B_- A_i-B_+ B_i$, with $A_i=\int_0^1 \xi(P_i')_+\,d\xi$ and $B_i=\int_0^1 \xi(P_i')_-\,d\xi$. The two certified ratios $A_i/B_i$ are both above $5.15$. The same error absorption therefore gives the full law at all widths and scales. For a conjugation with bi-Lipschitz bound $D$, the signed-distance ratio $q_\varphi(u)/u$ lies between $D^{-1}$ and $D(1+O(u^2))$, because the round distance to the input equator is $\arcsin|u|$. In particular $D^2<5.15$ suffices, for any image curve. The condition on $B$ also allows larger local distortion when its angular average varies little with height.
+
+## A logarithmic-window gap for reflection-symmetric diffusion {#ou-clock-frame-reflection-window-gap}
+
+Use both calibrated cutoffs of the conditional retained-zero model and choose a fixed physical transverse tilt direction with $\varepsilon=\theta^3$. Suppose the common post-return diffusion is symmetric, bounded measurable, uniformly elliptic, and antipodally covariant. In a fixed belt about the limiting output equator, assume that its tensor also commutes with reflection across the equator. Then fixed constants $L_0>1$ and $\delta>0$ exist such that every sufficiently small scale interval $[A/L_0,A]$ contains an $\alpha$ at which both cutoffs have equal-tilt sample ratio at least
+$$
+ c\,\theta^{-1-\delta}\log(e/\theta)
+$$
+throughout the small heat-width range. The detector may vary arbitrarily with both coordinates inside the belt subject to the reflection and ellipticity conditions.
+
+**An odd heat test.** Start with a globally reflection-symmetric detector. Its heat operator on functions odd in the signed input height $u$ restricts on $u>0$ to the Dirichlet heat operator of the hemisphere, by restriction of the symmetric quadratic form. Let $\phi_D$ be its positive first Dirichlet eigenfunction and define $R_h(\varphi,u)=\phi_D(\varphi,u)/\phi_D(\varphi,h)$. At time $h^2$, for $0<u<h$ and initial points of height comparable to $h$, the Dirichlet kernel has two-sided Gaussian bounds with prefactor $h^{-2}R_h(\varphi,u)$. The hemisphere is inner uniform, and the intrinsic metric and volumes are comparable to the round ones by ellipticity. In the boundary factors of the Dirichlet heat-kernel estimate one can use $\phi_D(\varphi,h)$ as the reference value at the output and replace the initial factor by order one, by the interior Harnack inequality at comparable depths. [Lierl and Saloff-Coste, Theorem 7.9](https://arxiv.org/abs/1210.4586)
+
+Let $c(\varphi)$ be the limiting first longitude harmonic of the comparison turn. Take initial test $h^{-1/2}c(\varphi) f(u/h)$ for $u>0$, with $f$ smooth nonnegative, supported in $[1,2]$ and positive on a subinterval. Extend it oddly across $u=0$. The test is antipodally even, has bounded $L^2$ norm and $L^1$ norm $O(h^{1/2})$. Its heat image on the positive side, denoted $F_h$, satisfies
+$$
+ F_h(\varphi,u)=c(\varphi)F_h^+(\varphi,u)
+                    + O(h^{1/2}R_h(\varphi,u)),
+ \qquad F_h^+\asymp h^{-1/2}R_h,
+$$
+where $F_h^+$ is the positive-side heat image with angular factor one. The lower bound for $F_h^+$ integrates over the initial patch of width and height comparable to $h$ around that longitude. The error uses the angular variation of $c$ and the first-distance moment of the same Gaussian upper bound. Hence $c F_h$ is bounded above and below by positive constants times $c^2 h^{-1/2}R_h$ when $|c|\ge C h$, with $C$ fixed large. On the remaining longitudes its absolute value is at most $C h^{3/2} R_h$.
+
+Boundary Hölder and Carleson estimates for the positive ground state give, for $a\le h/4$ and $0<u\le a/4$,
+$$
+ R_h(\varphi,u)\le C(u/a)^\gamma R_h(\varphi,a).
+$$
+On $u\in[a/4,a/2]$ the ratio is comparable to $R_h(\varphi,a)$ by interior Harnack. Also $R_h\le C$ on $u\le h/4$, and $R_h(\varphi,a)\ge c(a/h)^\nu$ for a fixed $\nu>0$ by a dyadic Harnack chain in height. The elliptic boundary estimates apply to the eigenfunction by lifting it to the positive harmonic function $e^{\sqrt{\lambda_D}t}\phi_D$ for the product elliptic form with one extra coordinate, where $\lambda_D$ is the first Dirichlet eigenvalue. In these local estimates the extended equatorial boundary is smooth, the coefficients are bounded, measurable and uniformly elliptic, and the Rayleigh quotient bounds $\lambda_D$. [Caffarelli, Fabes, Mortola and Salsa, boundary comparison](https://doi.org/10.1512/iumj.1981.30.30049)
+
+**A joint sign after scale averaging.** On positive normalized height let $J(v)=\min_i P_i'(v)$ and let $Q(v)=-\int_v^1J(s)\,ds$ for $0\le v\le1$, extended by zero for $v>1$. Arb gives $Q<0$ on $[0,1)$ by the four knot values and monotonicity between knots. For $\alpha_0=A/L_0$,
+$$
+ \int_{\alpha_0}^{A}\alpha^{-1}J(u/\alpha)\,\frac{d\alpha}{\alpha}
+ =\frac{Q(u/\alpha_0)-Q(u/A)}{u}.
+$$
+The right side is nonnegative for $u\ge\alpha_0$ and is at least $c/A$ on $[A/4,A/2]$ when $L_0>4$. On $0<u<\alpha_0$ its absolute value is at most $C/u$.
+
+Use $h=A^{1-\delta}$ with a small fixed $\delta>0$. At a longitude with $|c|\ge Ch$, integrate the averaged source against $cF_h$. The positive outer contribution is at least $c_1 c^2 h^{-1/2}R_h(\varphi,A)$. The possible negative inner contribution is at most $C_1 L_0^{-\gamma}c^2 h^{-1/2}R_h(\varphi,A)$ by the boundary estimate and integration of $(u/A)^\gamma/u$. A sufficiently large fixed $L_0$ absorbs it. On a fixed sector $|c|\ge c_2>0$, the remaining lower bound integrates to at least $c h^{-1/2}(A/h)^\nu$. On the set $|c|<Ch$ the error is $O(h^{3/2})$, using $R_h\le C$ and the uniform total variation of the profiles integrated over the fixed log window. This is smaller than the outer lower bound if $\delta$ is sufficiently small.
+
+Consequently some $\alpha\in[\alpha_0,A]$ has common lower-source pairing at least $c h^{-1/2}(A/h)^\nu$. At each such scale, the pairings with $P_i'$ are at least this common pairing up to $O(h^{3/2})$, since $cF_h\ge0$ outside the small-amplitude region and $J\le P_i'$. Oddness in height gives the same sign on the full sphere.
+
+**Physical turns and all widths.** In the chosen tilt family the normalized pulse differs uniformly from $P_i$ by $O(\sqrt\alpha)$. In the ring parametrization the points and threshold arguments move by $O(\alpha)$. Threshold events can change only within the finitely many width-$O(\alpha)$ value neighborhoods of the limiting trigonometric boundaries. Each such angular set has length $O(\sqrt\alpha)$, including at a tangency. The normalized reflected regular density has the same bound by the ring argument. The physical profile error in the derivative pairing is therefore $O(\alpha h^{-1})$ before the turn, by the $L^2$ profile error and the form gradient estimate. The first-harmonic direction error is $O(\theta)$ in this fixed family and the even metric factor differs from one by $O(\alpha^2)$. Their pairings are smaller. Center-axis replacement and finite rotation cost $O(\beta(\sqrt\varepsilon+\sqrt\beta)/h)$ after multiplication by $\beta$, using the $L^2$ version of the bounded-variation shift estimate. The regular contrast contributes $O(\beta h^{1/2})$ to the test by the local slope bound, Gaussian decay outside a fixed belt and the test's $L^1$ bound. These errors are all smaller than $\beta h^{-1/2}(A/h)^\nu$ after decreasing $\delta$.
+
+Thus the detected Hellinger distance squared at the selected scale and heat width $h$ is at least $c\beta_{\rm add}^2 h^{-1}(A/h)^{2\nu}$. Hellinger contraction gives the same lower bound at every smaller width $h'\ge K\alpha$, while the order contrast is at most $C\beta_{\rm ord}^2/h'$. Since $\alpha\asymp A$, the sample ratio throughout this range is at least $c\theta^{-2}(\alpha/h)^{2\nu+1}$. Choose $\delta<1/(2\nu+2)$ to make this dominate $\theta^{-1-\delta}\log(e/\theta)$. Shorter widths use the form comparison. At all widths greater than $h$, the distant-cusp bound gives ratio at least $c\theta^{-2}h\log(e/h)$, which supplies the same lower order.
+
+If reflection covariance holds only in a fixed belt, average the tensor with its reflected tensor outside the belt by taking the global reflected average. The two operators agree on the belt, preserve antipodal covariance, and are uniformly elliptic. The cosine-wave localization of the heat operator gives an $L^2$ to local $H^1$ difference $O(e^{-c/h^2})$ on a smaller belt. Pairing this with the thin finite contrast costs $O(\beta\sqrt\alpha\, e^{-c/h^2})$ by integrating a first rotation derivative. Thus the pulse estimate transfers to the original detector. The regular and cusp estimates concern the original detector directly. This completes the fixed-window lower bound in both cases.
