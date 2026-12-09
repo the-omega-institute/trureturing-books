@@ -486,7 +486,7 @@ Fix $0<a<b$ with $[\sqrt a,\sqrt b]$ in the interior of the scaled ordinate inte
 $$
  P(x,t)=(x-a)L_{a,x}(t)=\int_a^x\int\min(s,2t\sqrt y)\,d\mathcal G_{\sqrt y}(s)\,dy,
  \qquad P(a,t)=0 .
-$
+$$
 [Localized scale-window formula](appendix-g-arc-body-reflection-quotient.md#ou-hopf-zeta-gap-law-inversion)
 
 For two such laws assume $\int s^2\,d\mu_i\le M$. For $0<U\le\infty$, if $|P_1(x,t)-P_2(x,t)|\le\delta$ for $a\le x\le b$ and $0\le t\le U$, then

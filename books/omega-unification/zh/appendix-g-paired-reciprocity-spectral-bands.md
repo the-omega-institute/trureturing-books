@@ -496,7 +496,7 @@ $$
 $$
  P(x,t)=(x-a)L_{a,x}(t)=\int_a^x\int\min(s,2t\sqrt y)\,d\mathcal G_{\sqrt y}(s)\,dy,
  \qquad P(a,t)=0 .
-$
+$$
 [局域尺度窗公式](appendix-g-arc-body-reflection-quotient.md#ou-hopf-zeta-gap-law-inversion)
 
 对两个这样的联合律，设 $\int s^2\,d\mu_i\le M$。取 $0<U\le\infty$。若对 $a\le x\le b$、$0\le t\le U$ 有 $|P_1(x,t)-P_2(x,t)|\le\delta$，则
