@@ -572,7 +572,9 @@ The same proof, with the indicator $\mathbf1_{\{|D_TG_{g,h}(x)|\le\eta\}}$ in pl
 $$
  \frac{\eta}{C_J}
  \left(\int_1^2\sqrt x\,dx\right)\left(\int_Ku^{-2}\,du\right).
-$$ A matched-pair count combines contributions from all candidates. The next formula resolves the probability of at least one such candidate using consecutive ordinate gaps.
+$$
+
+A matched-pair count combines contributions from all candidates. The next formula resolves the probability of at least one such candidate using consecutive ordinate gaps.
 
 **Probability of a reflected candidate.** Use the same empirical measure $\mu_T$, taking $I$ large enough that all possible in-band $\gamma/T$ lie in its interior. List its ordinate locations as $h_1\le\cdots\le h_M$, with repetitions. Set
 $$
