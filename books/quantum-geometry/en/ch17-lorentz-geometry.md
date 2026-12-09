@@ -334,6 +334,29 @@ $$
 Segment-by-segment invariance of $q$ guarantees that every inertial frame computes $\tau(\gamma_{\mathrm{bent}}) = 8$ and $\tau(\gamma_{\mathrm{rest}}) = 10$, not that distinct worldlines sharing endpoints have equal proper time. Because spatial displacement enters $t^2 - \norm{\Delta w}^2$ with a minus sign, any spatial detour reduces total proper time. In the extreme null case $v_{\mathrm{null}} = (1, 1)$, $q(1, 1) = 1^2 - 1^2 = 0$ ($\Delta\tau = 0$), and a photon on the null cone admits no rest frame.
 :::
 
+**Fix the speed budget as well as the endpoints.** Let $T$ be the elapsed coordinate time in one inertial frame. For each inertial leg let $p_i$ be its duration divided by $T$ and let $v_i$ be its spatial velocity in units $c=1$. The mean velocity $m=\sum_i p_i v_i$ fixes the displacement $Tm$. An additional constraint fixes $s=\sum_i p_i\|v_i\|^2$, the time average of squared speed. We can vary the legs and their durations while keeping both quantities fixed.
+
+::: {.theorem #thm-worldline-proper-time-moments title="Exact proper-time interval at fixed velocity moments" lean="D5/S3/Geometry/Lorentz/WorldlineProperTimeMoments.properTime_moments"}
+In a nonzero real inner-product space, consider finite causal legs with $\|v_i\|\le1$. Write $a=\|m\|$. The given moments are feasible exactly when $a^2\le s\le1$. The exact interval of accumulated proper times is
+
+$$
+T\bigl[L(a,s),\,\sqrt{1-s}\bigr],\qquad
+L(a,s)=
+\begin{cases}
+1-s,& a\le s,\\[2pt]
+(1-a)\sqrt{\dfrac{1-s}{1-2a+s}},& s<a .
+\end{cases}
+$$
+
+Every value has a witness with at most five positive-duration collinear legs. The upper endpoint holds exactly when all positive-duration legs have squared speed $s$. For $a\le s$, the lower endpoint holds exactly when those legs have speed $0$ or $1$. For $s<a$, it holds exactly when all such legs point along $m$ and have speed $(a-s)/(1-a)$ or $1$.
+:::
+
+::: proof
+Cauchy–Schwarz bounds the mean of $\sqrt{1-\|v_i\|^2}$ by the square root of its second moment. The chord bound $\sqrt{1-r^2}\ge1-r^2$ gives the first lower endpoint, with rest and null legs as witnesses. For the second, write $\sqrt{1-r^2}=(1-r)\sqrt{(1+r)/(1-r)}$ for $r<1$. The tangent to the convex factor at $(a-s)/(1-a)$ gives the sharp lower bound after averaging, since the mean speed is at least $a$. The equality witness uses the tangent speed and the null speed, both along $m$. Allocating coordinate time between two extremizing paths realizes every intermediate value at the same two moments. The full proof is checked by the Lean kernel.
+:::
+
+In the two-leg example, $T=10$, $a=0$ and $s=9/25$. Both legs have speed $3/5$, so they attain the upper endpoint $8$. To attain the lower endpoint, spend $32/5$ units of coordinate time at rest and $9/5$ units on each of two opposite null legs. The total displacement is still zero and the second moment is still $9/25$. Only the rest leg adds proper time, giving $32/5$. The straight rest worldline spends all $10$ units at rest and has $s=0$.
+
 ::: {.viz src="rapidity-lightcone" preset="twins" height="500"}
 **Bent 4 + 4 = 8, rest 10.** The turning point $A$ moves from $(5, 0)$ to $(5, 3)$: the ticks on the cyan path drop from 10 to 8 (4 per leg), while the thick white rest worldline keeps all 10; each tick of the outbound leg sits on one of the faint cyan hyperbolas centred at $O$.
 :::

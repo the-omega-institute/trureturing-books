@@ -17091,6 +17091,19 @@
       "line": 681,
       "signature": "theorem weyl_null_screen_zero (ray : Fin 5 → FutureNullRay) (hr : Function.Injective ray) (C : Weyl4) : nullTidalSample ray C = 0 ↔ C = 0"
     },
+    "D5/S3/Geometry/Lorentz/WorldlineProperTimeMoments.properTime_moments": {
+      "module": "D5/S3/Geometry/Lorentz/WorldlineProperTimeMoments",
+      "name": "D5.S3.Geometry.Lorentz.WorldlineProperTimeMoments.properTime_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:bdc33cd54ae88bd466e5a3144deb7275a29f105c91430a7af0230f284a6085dc",
+      "line": 634,
+      "signature": "theorem properTime_moments [Nontrivial E] (m : E) (s : ℝ) : (∀ h : ℝ, (‖m‖ ^ 2 ≤ s ∧ s ≤ 1 ∧ lower ‖m‖ s ≤ h ∧ h ≤ Real.sqrt (1 - s)) ↔ ∃ e : E, ‖e‖ = 1 ∧ ∃ p : List (ℝ × E), p.length ≤ 5 ∧ Causal p ∧ (∀ z ∈ p, 0 < z.1 ∧ ∃ r : ℝ, z.2 = r • e) ∧ weightedSum p id = m ∧ weightedSum p (fun v => ‖v‖ ^ 2) = s ∧ properTime p = h) ∧ ((∃ p : List (ℝ × E), Causal p ∧ weightedSum p id = m ∧ weightedSum p (fun v => ‖v‖ ^ 2) = s) ↔ ‖m‖ ^ 2 ≤ s ∧ s ≤ 1) ∧ (‖m‖ ^ 2 ≤ s → s ≤ 1 → lower ‖m‖ s ≤ Real.sqrt (1 - s)) ∧ ∀ p : List (ℝ × E), Causal p → weightedSum p id = m → weightedSum p (fun v => ‖v‖ ^ 2) = s → low",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin.exact_margin": {
       "module": "D5/S3/Geometry/Orthogonality/CyclicSixAxisMargin",
       "name": "D5.S3.Geometry.Orthogonality.CyclicSixAxisMargin.exact_margin",
