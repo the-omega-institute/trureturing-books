@@ -1,4 +1,4 @@
-# I.2.2 循环类域与有限阶 Hecke 的零点边界 {#sec-ou-appb-cyclic-cutout}
+# I.2.3 循环类域与有限阶 Hecke 的零点边界 {#sec-ou-appb-cyclic-cutout}
 
 [I.2 的范数下降边界](appendix-b-hecke-frontier.md)留下一个自然问题：固定数域上的有限阶 Hecke GRH 与 Dedekind GRH 究竟怎样相连？以下是经典手工推导（`ARGUED`），循环类域使用 [Milne, Class Field Theory, V, Theorems 5.3、5.5 与 Corollary 5.6](https://www.jmilne.org/math/CourseNotes/CFT.pdf)，诱导性质使用 VIII §10。全文使用解析延拓后的普通 L 函数。
 
@@ -69,6 +69,78 @@ $$
 
 I.2 的书面 Dirichlet 分解已经覆盖二次因子 $\zeta_K$；新因子 $L_K(s,\psi)$ 正是尚未约化的二面体前沿。它的零点控制仍为 `OPEN`。这项约化同样未解决 ζ 零点单重性或独立完整的人类可读 RH 证明。
 
+## 一个 A5 扩张与三个 Hecke 函数 {#sec-ou-appb-a5-quintic-cutout}
+
+三次例子之后，可以用同一机制精确描述一个非可解扩张的零点边界。以下仍为手工推导（`ARGUED`）。设 $M/k$ 为数域的有限 Galois 扩张，群为 $A_5$。取 $C_5=\langle c\rangle$，其中 $c=(0\,1\,2\,3\,4)$，令 $F=M^{C_5}$，则 $[F:k]=12$，而 $M/F$ 为循环五次扩张。把 $C_5$ 的忠实角色 $\psi$ 视为 $F$ 上对应的本原有限阶 Hecke 角色，记
+
+$$
+Z(s)=\zeta_F(s),\qquad
+U(s)=L_F(s,\psi),\qquad V(s)=L_F(s,\psi^2).
+$$
+
+偶置换 $w=(1\,4)(2\,3)$ 满足 $wcw^{-1}=c^{-1}$，故在 $F$ 上诱导一个 $k$ 自同构。它保持理想的绝对范数，并共轭惯性与 Frobenius；类域互反律的等变性把 $\psi$ 送到 $\psi^{-1}$。在绝对收敛半平面按此自同构重排完整 Euler 乘积，再作解析延拓，得到同一 $s$ 处的恒等式
+
+$$
+\begin{aligned}
+L_F(s,\psi)&=L_F(s,\psi^4),\\
+L_F(s,\psi^2)&=L_F(s,\psi^3),\\
+\zeta_M(s)&=Z(s)U(s)^2V(s)^2.
+\end{aligned}
+$$
+
+这里的相等依赖正规化子作用；仅由复共轭只能得到同时共轭 $s$ 的关系。正规化子在角色上的轨道是 $\{0\},\{1,4\},\{2,3\}$，不把 $U$ 与 $V$ 识别。上面的局部行列式证明保留全部分歧处：对 $F$ 的素理想，令 $t=(N\mathfrak p)^{-s}$，局部分母为 $(1-t^f)^{5/(ef)}$；完全分歧时 $e=5,f=1$，分母恰为 $1-t$。
+
+三个因子在 $S=\{s:0<\operatorname{Re}s<1\}$ 内全纯，且不恒为零，故零点阶数满足
+
+$$
+m_{\zeta_M}(\rho)=m_Z(\rho)+2m_U(\rho)+2m_V(\rho).
+$$
+
+右侧各项非负，因此 $\operatorname{ZL}(\zeta_M)$ 当且仅当 $\operatorname{ZL}(Z),\operatorname{ZL}(U),\operatorname{ZL}(V)$ 同时成立。若 $k=\mathbb Q$，$F$ 为十二次域，其正规闭包是 $M$：$C_5$ 的核交是单群 $A_5$ 的真正规子群，因而平凡。于是这三个函数仍在已证 Dirichlet 家族之外；“在 $F$ 上循环”并不意味着“在 $\mathbb Q$ 上阿贝尔”。
+
+## Artin 零极点的离线排除与线上障碍
+
+还可将上述三个零点条件与 Artin 因子的精确边界接起来。对 $A_5$ 的不可约角色 $\chi$，令 $\mathcal A_\chi(s)=L_k(s,\chi)$ 为通常的 Artin 函数，使用 Brauer 理论给出的亚纯延拓。它们在 $\operatorname{Re}s>1$ 非零，故每点的非零亚纯芽都有有限整数阶 $n_\chi=\operatorname{ord}_\rho\mathcal A_\chi$；负阶表示极点。正则表示的完整因子化给出
+
+$$
+\Theta=\sum_\chi n_\chi\chi,\qquad
+\Theta(1)=\sum_\chi\chi(1)n_\chi
+          =\operatorname{ord}_\rho\zeta_M.
+$$
+
+关键输入是对**每个**循环子群 $D\le A_5$ 及其**每个**线性角色 $\lambda$ 使用诱导，而不只检查所选 $C_5$。完整 Artin 诱导与 Frobenius 互反律给出
+
+$$
+b_{D,\lambda}
+=\langle\operatorname{Res}_D\Theta,\lambda\rangle_D
+=\operatorname{ord}_\rho L_{M^D}(s,\lambda)\ge0
+\qquad(\rho\in S).
+$$
+
+最后一步仅用经典 Hecke 全纯性，不假定这些函数的 GRH。诱导恒等式也保留分歧处：把诱导表示限制到分解群，再取惯性不变空间；对一个剩余次数为 $f$ 的素理想，相应块循环置换 $f$ 个系数空间，绕回映射为该素理想的 Frobenius 映射 $B$。恒等式 $\det(1-tT)=\det(1-t^fB)$ 给出它的局部因子，因为 $N\mathfrak q=(N\mathfrak p)^f$。对这些块相乘即得完整诱导公式。
+
+若 $\operatorname{ZL}(\zeta_M)$ 成立，且 $\rho\in S$ 偏离临界线，则 $\Theta(1)=0$。在每个循环群上，角色分解的非负整数重数 $b_{D,\lambda}$ 之和正是零，故全为零。每个群元素都属于它生成的循环群，于是 $\Theta$ 处处为零；不可约角色正交性推出所有 $n_\chi=0$。反方向由正则表示的阶数和立即得到。因此，三个 Hecke 零点条件还等价于
+
+$$
+\operatorname{ord}_\rho\mathcal A_\chi=0
+\quad\text{对每个 }\chi\text{ 及每个 }
+\rho\in S,\ \operatorname{Re}\rho\ne1/2.
+$$
+
+阶数为零表示亚纯芽全纯且非零，同时排除了零点与极点；不是给极点处某个全函数化取值赋予意义。这是 Heilbronn 的零度虚角色论证，仍不排除临界线上的 Artin 极点，也不证明 Artin 整函数猜想。
+
+可用局部芽看清最后这项限制。将五个不可约角色按维数记为 $1,\chi_3,\chi_3',\chi_4,\chi_5$，标号使 $\chi_3|_{C_5}=1+\psi+\psi^4$。其余限制分别为 $1$、$1+\psi^2+\psi^3$、$\psi+\psi^2+\psi^3+\psi^4$、$1+\psi+\psi^2+\psi^3+\psi^4$。互反律因而给出
+
+$$
+\begin{aligned}
+\operatorname{Ind}_{C_5}^{A_5}1&=1+\chi_3+\chi_3'+\chi_5,\\
+\operatorname{Ind}_{C_5}^{A_5}\psi&=\chi_3+\chi_4+\chi_5,\\
+\operatorname{Ind}_{C_5}^{A_5}\psi^2&=\chi_3'+\chi_4+\chi_5.
+\end{aligned}
+$$
+
+取 $\rho$ 在线上，$t=s-\rho$，并以 $\mathcal A_j=t^{n_j}$ 作局部芽，阶数向量取 $(n_1,n_3,n_3',n_4,n_5)=(1,1,1,-1,0)$。三行诱导式给出 $(\operatorname{ord}Z,\operatorname{ord}U,\operatorname{ord}V)=(3,0,0)$；正则阶数是 $1+3+3-4=3$，但四维因子有极点。甚至每个循环限制的线性重数都非负：在 $C_2$ 上为 $(1,2)$，在 $C_3$ 上为 $(1,1,1)$，在 $C_5$ 上为 $(3,0,0,0,0)$。这些数由 $\Theta$ 在单位元、二阶、三阶及五阶元素上的值 $3,-1,0,3$ 直接作有限 Fourier 分解得到。它只是局部推理的障碍模型，没有断言这些芽是数域 $L$ 函数。临界线零点位置的控制与线上极点的消除，是不同的解析任务。
+
 ## 形式化边界
 
-本节是类域论与解析延拓的手工论证。Mathlib 以总化理想 `LSeries` 定义的 `NumberField.dedekindZeta`，以及导入的 Hecke 理论在 $s=1$ 附近的实变量延拓，本身尚未提供这里所需的复临界带延拓。因此本节不增加冻结 GID 或 `LEAN ✓` 徽章；未来形式化必须先补上这项延拓 API，才能在 Lean 中复用乘积论证。
+本节是类域论、角色与解析延拓的手工论证。Mathlib 以总化理想 `LSeries` 定义的 `NumberField.dedekindZeta`，以及导入的 Hecke 理论在 $s=1$ 附近的实变量延拓，本身尚未提供这里所需的复临界带延拓。Artin 部分还需把完整局部诱导与非零亚纯芽的阶数接到实际算术函数。因此本节不增加冻结 GID 或 `LEAN ✓` 徽章；未来形式化须补齐这些解析与算术接口，不能只把它们作为假设便宣称一般 GRH 已获证明。
